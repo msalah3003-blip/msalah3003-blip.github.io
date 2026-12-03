@@ -1,0 +1,217 @@
+"""Phone control app API part 8. NEW file: backend/app/ctl_api8.py. Needs ctl_api2 and ctl_api3 (already installed).
+ - GET  /api/ctl/health                 read: services up/down + quota counters + disk/RAM. Read-only, short timeouts, no secrets, no URLs in output.
+ - GET  /api/ctl/comments               read: comments joined to platform; ?state=unanswered|answered|all &platform=youtube
+ - POST /api/ctl/comments/{id}/reply    write (admin/editor + CSRF): STORES the reply text in comments.reply_draft and sets status='reply_queued'.
+                                        It posts NOTHING to any platform (no YouTube reply scope is installed). posted=false in the answer.
+ - enrich_payouts(rows)                 adds account_label, status, last_payout_at, payments_url to each /payouts row (called from ctl_api7 by a 4-line patch).
+No deletes. No secrets. No money movement."""
+import os, datetime, urllib.request, urllib.error, json
+from typing import Optional
+from fastapi import APIRouter, Header, HTTPException, Depends
+from pydantic import BaseModel
+from .ctl_api2 import _q, _guard, cols, first, redact, READ
+from .ctl_api3 import WRITE
+
+router = APIRouter(prefix="/api/ctl")
+
+# ---------------------------------------------------------------- health
+def _http(url, timeout=2.0):
+    """HTTP status code, or None when nothing answered."""
+    try:
+        req = urllib.request.Request(url, headers={"User-Agent": "empire-health"})
+        with urllib.request.urlopen(req, timeout=timeout) as r:
+            return r.status
+    except urllib.error.HTTPError as e:
+        return e.code
+    except Exception:
+        return None
+
+def _svc(name, url):
+    if not url:
+        return {"name": name, "status": "unknown", "detail": "not configured"}
+    code = _http(url)
+    if code is None:
+        return {"name": name, "status": "down", "detail": "no answer"}
+    if 200 <= code < 400:
+        return {"name": name, "status": "ok", "detail": "http %d" % code}
+    return {"name": name, "status": "reachable", "detail": "http %d" % code}
+
+def _gemini():
+    out = {"used": None, "limit": None, "exhausted": None, "note": "not measured: counter file not visible to the backend"}
+    cap = os.environ.get("GEMINI_DAILY_IMAGE_BUDGET", "")
+    if cap.isdigit() and int(cap) > 0:
+        out["limit"] = int(cap)
+    for p in (os.environ.get("GEMINI_BUDGET_FILE", ""), "/app/data/gemini_budget.json"):
+        if p and os.path.isfile(p):
+            try:
+                d = json.load(open(p, encoding="utf-8"))
+                out["used"] = d.get("used")
+                out["exhausted"] = d.get("exhausted")
+                out["note"] = "worker image budget file"
+            except Exception:
+                out["note"] = "budget file unreadable"
+            break
+    return out
+
+def _yt_upload():
+    out = {"used": None, "limit": 100,
+           "note": "uploads recorded today (Pacific day). limit 100 videos.insert/day is the DEFAULT per Google docs (developers.google.com/youtube/v3/determine_quota_cost); this project's real quota is not verified"}
+    try:
+        from zoneinfo import ZoneInfo
+        now = datetime.datetime.now(ZoneInfo("America/Los_Angeles"))
+        start = now.replace(hour=0, minute=0, second=0, microsecond=0)
+        code = first("platforms", ("code", "slug", "name"))
+        if cols("publications") and code:
+            r = _q("select count(*) n from public.publications p join public.platforms pl on pl.id=p.platform_id "
+                   "where lower(pl.%s)='youtube' and p.published_at >= %%s" % code, (start,))
+            out["used"] = int(r[0]["n"])
+    except Exception:
+        out["note"] += "; count failed"
+    return out
+
+def _disk_pct():
+    import shutil
+    for p in (os.environ.get("DATA_DIR", ""), "/app/data", "/"):
+        if p and os.path.isdir(p):
+            u = shutil.disk_usage(p)
+            return round(100.0 * u.used / u.total, 1)
+    return None
+
+def _ram_pct():
+    try:
+        m = {}
+        for ln in open("/proc/meminfo"):
+            k, v = ln.split(":", 1)
+            m[k] = int(v.strip().split()[0])
+        return round(100.0 * (m["MemTotal"] - m["MemAvailable"]) / m["MemTotal"], 1)
+    except Exception:
+        return None
+
+@router.get("/health")
+def health(x_requested_with: str = Header(""), session=Depends(READ)):
+    _guard(x_requested_with)
+    e = os.environ
+    services = [{"name": "backend", "status": "ok", "detail": "answering"}]
+    try:
+        _q("select 1")
+        services.append({"name": "database", "status": "ok", "detail": "select 1"})
+    except Exception:
+        services.append({"name": "database", "status": "down", "detail": "query failed"})
+    n8n = e.get("N8N_INTERNAL_URL", "").rstrip("/")
+    wk = e.get("WORKER_URL", "").rstrip("/")
+    ai = e.get("LOCAL_AI_URL", "").rstrip("/")
+    services.append(_svc("n8n", n8n + "/healthz" if n8n else ""))
+    services.append(_svc("worker", wk + "/health" if wk else ""))
+    services.append(_svc("local_ai", ai if ai else ""))
+    return {"as_of": datetime.datetime.now(datetime.timezone.utc).isoformat(timespec="seconds"),
+            "services": services,
+            "quotas": {"gemini": _gemini(), "youtube_upload": _yt_upload(),
+                       "disk_pct": {"value": _disk_pct(), "max": 100},
+                       "ram_pct": {"value": _ram_pct(), "max": 100, "note": "container view of the Docker VM memory"}}}
+
+# -------------------------------------------------------------- comments
+CLOSED = ("reply_queued", "replied", "answered", "ignored", "spam")
+
+@router.get("/comments")
+def comments(state: str = "unanswered", platform: str = "", limit: int = 100,
+             x_requested_with: str = Header(""), session=Depends(READ)):
+    _guard(x_requested_with)
+    if state not in ("unanswered", "answered", "all"):
+        raise HTTPException(400, "bad state")
+    if not cols("comments"):
+        return {"items": [], "note": "comments table missing"}
+    limit = max(1, min(int(limit), 200))
+    pcode = first("platforms", ("code", "slug", "name"))
+    plat_sql = "pl.%s" % pcode if pcode and cols("publications") else "null"
+    join = ("left join public.publications p on p.id=c.publication_id left join public.platforms pl on pl.id=p.platform_id"
+            if plat_sql != "null" else "")
+    where, args = [], []
+    if state == "unanswered":
+        where.append("(c.status is null or c.status not in %s)" % ("(" + ",".join(["%s"] * len(CLOSED)) + ")"))
+        args += list(CLOSED)
+    elif state == "answered":
+        where.append("c.status in %s" % ("(" + ",".join(["%s"] * len(CLOSED)) + ")"))
+        args += list(CLOSED)
+    if platform:
+        if plat_sql == "null":
+            return {"items": [], "note": "platform join unavailable"}
+        where.append("lower(%s)=%%s" % plat_sql)
+        args.append(platform.strip().lower())
+    sql = ("select c.id, c.publication_id, c.external_id, c.author, c.body, c.sentiment, c.reply_draft, c.status, "
+           "c.created_at, c.channel_id, %s as platform from public.comments c %s %s order by c.created_at desc limit %%s"
+           % (plat_sql, join, ("where " + " and ".join(where)) if where else ""))
+    args.append(limit)
+    try:
+        rows = _q(sql, tuple(args))
+    except Exception as ex:
+        raise HTTPException(502, redact(str(ex), 200))
+    items = []
+    for r in rows:
+        items.append({"id": r["id"], "platform": r.get("platform"), "publication_id": r.get("publication_id"),
+                      "channel_id": r.get("channel_id"), "author": redact(r.get("author") or "", 120),
+                      "text": redact(r.get("body") or "", 600), "sentiment": r.get("sentiment"),
+                      "suggested_reply": redact(r.get("reply_draft") or "", 600) or None,
+                      "status": r.get("status"), "created_at": r.get("created_at")})
+    return {"items": items, "state": state, "count": len(items)}
+
+class Reply(BaseModel):
+    text: str
+
+@router.post("/comments/{cid}/reply")
+def reply(cid: int, body: Reply, x_requested_with: str = Header(""), session=Depends(WRITE)):
+    _guard(x_requested_with)
+    t = (body.text or "").strip()
+    if not t or len(t) > 1000:
+        raise HTTPException(400, "reply text must be 1..1000 characters")
+    if not cols("comments"):
+        raise HTTPException(503, "comments table not created yet")
+    try:
+        r = _q("update public.comments set reply_draft=%s, status='reply_queued' where id=%s returning id", (t, cid))
+    except Exception as ex:
+        raise HTTPException(502, redact(str(ex), 200))
+    if not r:
+        raise HTTPException(404, "comment not found")
+    return {"ok": True, "id": cid, "queued": True, "posted": False,
+            "note": "stored only; nothing was sent to the platform"}
+
+# ------------------------------------------------------- payouts fields
+# Only URLs verified by opening the page. Others stay None until verified.
+PAYMENT_URLS = {"youtube": "https://support.google.com/adsense/answer/12496700?hl=en"}
+
+def _acct_labels():
+    out = {}
+    t = "account_connections"
+    if not cols(t):
+        return out
+    pc = first(t, ("provider", "provider_code", "platform"))
+    nc = first(t, ("account_name", "name", "display_name"))
+    if not pc or not nc:
+        return out
+    try:
+        for r in _q("select %s p, %s n from public.%s order by 1" % (pc, nc, t)):
+            out.setdefault(str(r["p"]).lower(), str(r["n"]))
+    except Exception:
+        pass
+    return out
+
+def _last_payouts():
+    out = {}
+    if cols("earnings_entries") and "source" in cols("earnings_entries"):
+        try:
+            for r in _q("select platform_code p, max(period_end) d from public.earnings_entries "
+                        "where not voided and source ilike 'payout%' group by 1"):
+                out[str(r["p"])] = r["d"].isoformat() if r["d"] else None
+        except Exception:
+            pass
+    return out
+
+def enrich_payouts(rows):
+    labels, last = _acct_labels(), _last_payouts()
+    for r in rows:
+        p = r.get("platform")
+        earned = any(v > 0 for v in (r.get("totals") or {}).values())
+        r["account_label"] = labels.get(p)
+        r["status"] = "active" if earned else "not_eligible"   # pending_review needs real application data, none exists yet
+        r["last_payout_at"] = last.get(p)
+        r["payments_url"] = PAYMENT_URLS.get(p)
+    return rows
