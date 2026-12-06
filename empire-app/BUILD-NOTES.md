@@ -99,3 +99,9 @@ The app's HTML is not published anywhere as a web page. The APK is the only dist
 - Backup export needs the secret again plus a separate passphrase (10 characters minimum). Import merges and never deletes. There is no unencrypted export.
 - Never log, toast, report or put a secret in a version string or a JS fallback. The screen is FLAG_SECURE while open. The clipboard is flagged sensitive and cleared after 30 seconds.
 - No real credentials are ever in this repo, the APK or latest.json. The vault ships empty.
+
+## First check when someone reports a missing feature
+
+1. Which version is running? Bottom bar المزيد, then the tile الإعدادات (group الحسابات والنظام). The card التحديث shows "الإصدار الحالي X (code)". The header of the المزيد page also shows the version under the title.
+2. A feature can exist in the code and still be unreachable. The المزيد page draws only the ids listed in its five fixed groups (`const G=` in `VIEWS.mo`). Adding `MORE.push` is not enough: the id must also be in a group. 2.5.0 shipped the vault without that and nobody could find it. 2.5.1 fixed it and also placed the older orphans (aa, mt, sug, refs, cmt, lks, subs, hlth).
+3. Before every release, list the `VIEWS.*` ids and confirm each is in a group, in TABS, or opened from a visible button. Then render the المزيد page and look at it.
