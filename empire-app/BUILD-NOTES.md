@@ -89,3 +89,13 @@ Publish to GitHub Pages, through the repository web UI:
    the one you built.
 
 The app's HTML is not published anywhere as a web page. The APK is the only distribution.
+
+## The vault (2.5.0) and the fail-closed rule
+
+- The vault is on-device only. `VaultBridge.java` is attached as `Vault` to its own WebView (`vault.html`) and nowhere else. The main UI and the lock screen never get it.
+- Crypto is in `VaultCore.java`: AES-256-GCM, key from PBKDF2-HMAC-SHA256 (600,000 iterations, random 16-byte salt). Only version, iterations, salt, IV and ciphertext are stored, in `vault.bin` in app-private storage. Nothing decrypted is written to disk. The key and entries live in memory while unlocked and are wiped on lock, on leaving the app, and on closing the screen.
+- The vault has its own secret, 8 characters minimum, enforced in the UI and in the bridge. Digits or a passphrase. It is separate from the 4-digit app-lock PIN, because a 4-digit key has only 10,000 possibilities.
+- FAIL CLOSED, the opposite of the app lock. No bridge, no secret or an unreadable state means the vault shows nothing and says so. There is no skip and no recovery. A forgotten secret means the data is gone: keep the encrypted backup.
+- Backup export needs the secret again plus a separate passphrase (10 characters minimum). Import merges and never deletes. There is no unencrypted export.
+- Never log, toast, report or put a secret in a version string or a JS fallback. The screen is FLAG_SECURE while open. The clipboard is flagged sensitive and cleared after 30 seconds.
+- No real credentials are ever in this repo, the APK or latest.json. The vault ships empty.
