@@ -105,3 +105,10 @@ The app's HTML is not published anywhere as a web page. The APK is the only dist
 1. Which version is running? Bottom bar المزيد, then the tile الإعدادات (group الحسابات والنظام). The card التحديث shows "الإصدار الحالي X (code)". The header of the المزيد page also shows the version under the title.
 2. A feature can exist in the code and still be unreachable. The المزيد page draws only the ids listed in its five fixed groups (`const G=` in `VIEWS.mo`). Adding `MORE.push` is not enough: the id must also be in a group. 2.5.0 shipped the vault without that and nobody could find it. 2.5.1 fixed it and also placed the older orphans (aa, mt, sug, refs, cmt, lks, subs, hlth).
 3. Before every release, list the `VIEWS.*` ids and confirm each is in a group, in TABS, or opened from a visible button. Then render the المزيد page and look at it.
+
+## Account list import (2.5.3)
+
+- The list of his accounts is never in this repo or in the APK. The APK is a public download, so anything bundled in it is public. The list is a private file, `empire-accounts-list.json`, sent to him in his own chat and picked from his phone with the vault button "استيراد قائمة حسابات من ملف".
+- Format: `{"format":"empire-accounts-list","version":1,"accounts":[{"name","url"}]}`. Names and sites only. The app makes one entry per name with username and password empty. It skips any name already in the vault (case-insensitive, deleted ones included), never overwrites, so a second import adds nothing.
+- Missing fields show in the list itself: red "ينقص: الاسم وكلمة المرور" or "ينقص: كلمة المرور", and a counter on top ("X من Y بدون كلمة مرور"). The state is computed from the entry, so it also applies to entries he adds by hand.
+- Left out of the list on purpose: API keys, bot tokens, backup codes, the master password. They are not accounts he logs into. The file names them under `excluded_not_accounts`.
