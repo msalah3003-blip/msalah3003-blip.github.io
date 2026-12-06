@@ -174,3 +174,42 @@ sheet, a tap still does.
   on `.cm-content` (ctrl+End, then ClipboardEvent with clipboardData).
 - GitHub Pages serves a new APK within seconds but `latest.json` can lag about a minute behind the raw file.
   `raw.githubusercontent.com` is the truth about the commit.
+
+## Money page reads the public feed (2.5.5)
+
+- `VIEWS.pa` now has two halves and they stay separate: the feed half (earnings.json and payouts.json from
+  `empire-app/data/`) and the server half (`/api/ctl/payouts`). Different shapes, different sources, labelled
+  "من السيرفر" so it is obvious which half a number came from.
+- The feed is fetched when the page opens, with a 9s AbortController timeout and `cache:'no-store'`, from
+  `raw.githubusercontent.com` (which sends `access-control-allow-origin: *`). The last good copy is kept in
+  `localStorage['feed_<name>']` with its save time. On failure the page shows the saved copy, when it was saved,
+  and the error; with no saved copy it shows no numbers at all.
+- `as_of` is per row and is NOT one value per file. On the 2026-12-06 pull it was 23:14:53 on 42 rows,
+  23:14:58 on 45, 23:15:00 on 12. Always take the newest, and never print a single time as if the whole file was
+  read at once. `as_of` may be a date or a datetime; tolerate both.
+- Every revenue row in the feed was null on that pull ("no revenue source connected"). The page says
+  "لا يوجد دخل مسجل بعد" with the read date. Never a dash, never a bare 0.
+- A source with no rows in the feed (Adsterra, Monetag, AdMaven, Payoneer) gets "لا مصدر بيانات موصول" and its
+  dashboard link, never a number.
+- Only links verified by an actual fetch go on that page. ExoClick's panel and the Noon affiliate dashboard were
+  left off because their pages refused the fetch. A dead link on a money page is the first thing he taps.
+- The fetch has not been run on a device. The app page is served from `http://app.local`, the app has INTERNET and
+  `MIXED_CONTENT_ALWAYS_ALLOW`, so it should work; the saved-copy path is what shows if it does not.
+
+## In-app browser: the one constraint that must not be relaxed
+
+If a webview inside this app ever gets a `JavascriptInterface` that can reach the vault, then every page he opens
+can ask the app for his passwords, including a phishing page. The vault is a separate webview today precisely so
+that cannot happen.
+
+The browser webview therefore gets no bridge at all. Filling is pushed, never pulled: the app holds the secret in
+Java for the length of one fill, writes it into the page's own fields, and lets go. The page can never ask the app
+for anything. An entry's fill button fills only that entry's own site, so a page cannot harvest a password by
+claiming to be another site.
+
+Anyone tempted to add a bridge to the browser webview for convenience is trading a feature for a hole. Write the
+fill path so it does not need one.
+
+Google and Facebook will never sign in from inside an app webview: Google blocks its sign-in there by policy
+(disallowed user agent), and Facebook treats it the same way in practice. The browser earns its place on the long
+tail of smaller sites, and that is what to tell him.
