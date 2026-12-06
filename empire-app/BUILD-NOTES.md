@@ -2,6 +2,36 @@
 
 Read this before touching the app. Most lines here are a bug that shipped.
 
+## Assistant bubble: it was never free (2.5.4)
+
+Two defects, both measured in headless Chrome against a stubbed bridge, not guessed.
+
+- **Horizontal drag was dead in every build from at least 2.3.4.** The stylesheet sets `.fab{right:12px}` and the
+  drag code sets an inline `left`. The document is `dir="rtl"`, so the box is over-constrained and CSS discards
+  `left`: the bubble could only move vertically. Measured: a -120px horizontal drag left x unchanged at 430 in
+  2.3.4. Fix: set `right:auto` wherever `left` is set (bubApply, bubMove, pointermove).
+- **A quick swipe opened the chat instead of moving.** A 2.5.x change added `if(moved&&dt>280)bubSnap(f);else openAs();`
+  so any drag shorter than 280ms opened the assistant sheet and never saved the position. The edge snap is gone
+  entirely; any real move now wins over a tap, and the position is written to `localStorage.bubPos` on release.
+
+Resting size is 46px (was 58), icon 20, badge 17, dot 9. `bubClamp` is size-aware: x in [4, W-50],
+y in [74, H-130], so it cannot be parked over the title bar or the tab bar. Default spot is bottom-right.
+Verified in 2.5.4: drag left+up lands at (4,367) and persists, drag right+down lands at (284,467) and persists,
+a drag no longer opens the sheet, a tap still does.
+
+Uploading to this repo prefixes the filename with a counter ("4-EmpireControl-2.5.4.apk"). latest.json must point
+at the real name; check the file list after every upload instead of assuming "1-".
+
+## Uploading through the GitHub web UI
+
+- The upload page commits with a POST. A stale page (opened minutes earlier, or after a failed attempt) returns
+  **HTTP ERROR 400** and lands on `chrome-error://chromewebdata/`. Nothing is committed. Navigate to the upload
+  page fresh and do upload → fill commit summary → click commit in one short sequence.
+- The commit summary field starts empty; fill it before clicking.
+- GitHub Pages serves the new APK within seconds but `latest.json` can lag about a minute behind the raw file.
+  Check both `raw.githubusercontent.com` and the Pages URL; the raw one is the truth about the commit.
+
+
 ## The lock screen
 
 - The lock is its own WebView (`lockView`). It must get
