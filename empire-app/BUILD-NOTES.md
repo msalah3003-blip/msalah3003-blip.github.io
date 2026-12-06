@@ -46,3 +46,46 @@ The app must never be able to lock the owner out of his own tool.
   Always download the published APK back and hash it before reporting a version.
 - There is no web entry point for the app. The interface needs the Android bridge and the tailnet server;
   only the APK can run it.
+
+## Build recipe (this is what produced vc67 / 2.4.1)
+
+Prerequisites: JDK 17, Android SDK with platform 34 and build-tools 33.0.1, Gradle 8.2. The keystore is a
+JKS with key alias `empire`. Its path and password come from environment variables; neither is written down here.
+
+`app/build.gradle` reads two variables:
+
+- `KS_FILE` - path to the keystore file
+- `KS_PASS` - keystore password, also used as the key password for alias `empire`
+
+Build:
+
+    cd app
+    JAVA_HOME=<jdk17> ANDROID_HOME=<android-sdk> KS_FILE=<keystore.jks> KS_PASS=<password> \
+      gradle --no-daemon -q assembleRelease
+    # output: app/build/outputs/apk/release/app-release.apk
+
+Check the build before publishing:
+
+    aapt2 dump badging app-release.apk | head -1        # versionCode and versionName
+    aapt2 dump permissions app-release.apk              # USE_BIOMETRIC must be listed
+    apksigner verify --print-certs app-release.apk      # signer SHA-256 c1d8b346...
+    sha256sum app-release.apk
+    unzip -p app-release.apk assets/index.html | grep "return '"   # JS fallback version must match
+
+Version bump, in the same commit as the change:
+
+1. `app/build.gradle`: `versionCode` plus one, `versionName` to the new number.
+2. `assets/index.html`: the JS fallback string `catch(e){return '<version>';}`.
+
+Publish to GitHub Pages, through the repository web UI:
+
+1. Upload the APK into `empire-app/`. GitHub stores it as `1-EmpireControl-<version>.apk`.
+2. Edit `empire-app/latest.json` to exactly this shape:
+
+       {"version":"<x.y.z>","versionCode":<n>,"url":"https://msalah3003-blip.github.io/empire-app/1-EmpireControl-<x.y.z>.apk","sha256":"<sha256>","size":<bytes>}
+
+3. Pages takes about 40 seconds. Poll `latest.json` with a cache-buster until it serves the new version,
+   then download the APK from the Pages URL and hash it. Report the hash you got back from the URL, never
+   the one you built.
+
+The app's HTML is not published anywhere as a web page. The APK is the only distribution.
