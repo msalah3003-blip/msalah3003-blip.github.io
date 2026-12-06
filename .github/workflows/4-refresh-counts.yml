@@ -1,0 +1,36 @@
+name: refresh published counts
+
+# The portfolio page prints live counts. They drift as the production line
+# publishes, so they are recomputed from the platforms themselves once a day.
+# If any source fails, refresh_counts.py exits non-zero and writes nothing:
+# the numbers and the "measured on" date stay as they were, and the failed
+# run shows in Actions (and GitHub emails the repo owner about it).
+
+on:
+  schedule:
+    - cron: "0 5 * * *"   # 07:00 Cairo
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  counts:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Recompute the counts from live sources
+        run: python3 .github/counts/refresh_counts.py
+
+      - name: Commit when the numbers moved
+        run: |
+          if git diff --quiet -- portfolio/index.html; then
+            echo "no change"
+            exit 0
+          fi
+          git config user.name "counts"
+          git config user.email "counts@users.noreply.github.com"
+          git add portfolio/index.html
+          git commit -m "counts: refresh the published figures"
+          git push
