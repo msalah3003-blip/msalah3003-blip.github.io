@@ -142,3 +142,35 @@ The app's HTML is not published anywhere as a web page. The APK is the only dist
 - Format: `{"format":"empire-accounts-list","version":1,"accounts":[{"name","url"}]}`. Names and sites only. The app makes one entry per name with username and password empty. It skips any name already in the vault (case-insensitive, deleted ones included), never overwrites, so a second import adds nothing.
 - Missing fields show in the list itself: red "ينقص: الاسم وكلمة المرور" or "ينقص: كلمة المرور", and a counter on top ("X من Y بدون كلمة مرور"). The state is computed from the entry, so it also applies to entries he adds by hand.
 - Left out of the list on purpose: API keys, bot tokens, backup codes, the master password. They are not accounts he logs into. The file names them under `excluded_not_accounts`.
+
+## Assistant bubble: it was never free (2.5.4)
+
+Two defects, both measured in headless Chrome against a stubbed bridge, not guessed.
+
+- **Horizontal drag was dead in every build from at least 2.3.4.** The stylesheet sets `.fab{right:12px}` and the
+  drag code sets an inline `left`. The document is `dir="rtl"`, so the box is over-constrained and CSS discards
+  `left`: the bubble could only move vertically. Measured in 2.3.4: a -120px horizontal drag left x unchanged at 430.
+  Fix: set `right:auto` wherever `left` is set (bubApply, bubMove, pointermove).
+- **A quick swipe opened the chat instead of moving.** A 2.5.x change added `if(moved&&dt>280)bubSnap(f);else openAs();`
+  so any drag shorter than 280ms opened the assistant sheet and never saved the position. The edge snap is gone
+  entirely; any real move now wins over a tap, and the position is written to `localStorage.bubPos` on release.
+
+Resting size is 46px (was 58), icon 20, badge 17, dot 9. `bubClamp` is size-aware: x in [4, W-50], y in [74, H-130],
+so it cannot be parked over the title bar or the tab bar. Default spot is bottom-right. Verified in 2.5.4: drag
+left+up lands at (4,367) and persists, drag right+down lands at (284,467) and persists, a drag no longer opens the
+sheet, a tap still does.
+
+## Uploading through the GitHub web UI
+
+- The upload page prefixes the filename with a counter (2.5.4 landed as `4-EmpireControl-2.5.4.apk`). latest.json must
+  point at the real name; check the file list after every upload instead of assuming `1-`.
+- The upload page commits with a POST. A stale page (opened minutes earlier, or after a failed attempt) returns
+  **HTTP ERROR 400** and lands on `chrome-error://chromewebdata/`. Nothing is committed. Navigate to the upload page
+  fresh and do upload, fill commit summary, click commit in one short sequence.
+- The commit summary field starts empty; fill it before clicking.
+- `form-input --mode=value` on the code editor can show the new text in the accessibility tree while the editor's
+  model keeps the old content, and the commit then writes the old file. Verify by fetching the raw file back and
+  comparing bytes, never by reading the editor. The reliable way to set editor content is a synthetic paste event
+  on `.cm-content` (ctrl+End, then ClipboardEvent with clipboardData).
+- GitHub Pages serves a new APK within seconds but `latest.json` can lag about a minute behind the raw file.
+  `raw.githubusercontent.com` is the truth about the commit.
