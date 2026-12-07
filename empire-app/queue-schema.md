@@ -31,7 +31,7 @@ Full URL: https://msalah3003-blip.github.io/empire-app/data/queue-96d876d33df4a5
 | `next` | object or null | null means nothing is queued |
 | `last` | object or null | the last thing that actually published |
 | `note` | string or null | optional short Arabic reason shown under the row |
-| `followers` | object or null | optional. `{value, read_at, note}`. `value` is an integer or null, `read_at` is when the line read it, `note` is why a null could not be read. A value without `read_at` is not shown, and a null never becomes a zero |
+| `followers` | object or null | optional. `{value, read_at, source, note}`. `value` is an integer or null, `read_at` is when the line read it, `source` is how the line read it (its own words), `note` is why a null could not be read. A value without `read_at` is not shown, and a null never becomes a zero |
 
 ### `next`
 | field | type | notes |
@@ -107,4 +107,5 @@ then these files are the fallback rather than the source.
 4. `last.url` renders only if it starts with `http`; otherwise `لا رابط`.
 5. Anything missing or unknown renders `غير متاح`. Never `0`, never a guess, never a stale time dressed as current.
 6. `followers.value` renders only with `followers.read_at`, with its age beside it. A count read longer ago than `stale_after_minutes` is marked `قديم` and is never shown as current.
+7. A reading whose `source` or `note` says it was read logged out, login-walled, hidden or not read is a reading that could not see the number. It renders as `تعذرت القراءة` with its reason and its read time, never as `0`. A zero that came from a measurement that could not see is a lie about the work.
 6. Server route first, then this file. Both paths apply these rules identically.
