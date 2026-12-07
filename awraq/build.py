@@ -5,6 +5,55 @@ import html, json, os, re
 ROOT = os.path.dirname(os.path.abspath(__file__))
 LRI, PDI = "\u2068", "\u2069"
 ISO_RE = re.compile(r"([A-Za-z][A-Za-z0-9 .,:/\-']*[A-Za-z0-9]|[0-9]+(?:[.,:/][0-9]+)*)")
+FOOTER_CSS = """
+footer.site{border-top:1px solid var(--line);margin-top:30px;padding:18px 0 40px;color:var(--muted);font-size:14px}
+footer.site .wrap.wide{max-width:760px;margin:0 auto;padding:0 18px;display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center}
+footer.site a{color:var(--accent-2);text-decoration:none}
+footer.site .spacer{margin-inline-start:auto}
+"""
+ABOUT = """<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>عن الموقع · {name} · عالم واحد</title>
+<meta name="description" content="عن {name}: ما يقدمه، الخصوصية، والتواصل.">
+<meta name="theme-color" content="{theme}">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top"><div class="wrap"><a class="brand" href="./">{name}<span>.</span></a><nav><a href="./">الرئيسية</a></nav></div></header>
+<main class="wrap">
+<h1>عن {name}</h1>
+<p class="lead">{desc}</p>
+<h2 id="about">ما هذا الموقع</h2>
+<p>{about}</p>
+<h2 id="privacy">الخصوصية</h2>
+<ul>
+<li>لا يجمع الموقع أي بيانات عن الزوار: لا أسماء ولا بريد ولا عناوين.</li>
+<li>لا ملفات تعريف (كوكيز) ولا تتبّع ولا إحصاءات ولا إعلانات.</li>
+<li>لا مشاركة لأي بيانات مع أي طرف ثالث، لأنه لا توجد بيانات تُشارك.</li>
+<li>الروابط الخارجية تفتح عند أصحابها، وسياستهم هي التي تسري هناك.</li>
+</ul>
+<h2 id="contact">تواصل</h2>
+<p>لأي سؤال أو تصحيح: <a href="mailto:m.salah3003@gmail.com"><bdi>m.salah3003@gmail.com</bdi></a>.</p>
+<p class="src">آخر تحديث: {updated}</p>
+</main>
+{footer}
+</body>
+</html>"""
+
+
+def footer(name, short, updated):
+    return ('<footer class="site"><div class="wrap wide">\n'
+            '  <span>%s · %s</span>\n'
+            '  <a href="about.html">عن الموقع</a>\n'
+            '  <a href="about.html#privacy">الخصوصية</a>\n'
+            '  <a href="about.html#contact">تواصل</a>\n'
+            '  <span class="spacer">آخر تحديث: %s</span>\n'
+            '</div></footer>' % (name, short, updated))
+
+
 MONTHS = ["يناير", "فبراير", "مارس", "أبريل", "مايو", "يونيو", "يوليو", "أغسطس", "سبتمبر", "أكتوبر", "نوفمبر", "ديسمبر"]
 
 
@@ -57,7 +106,7 @@ def main():
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>دليل الأوراق الرسمية — إيه المطلوب، وفين، وبكام</title>
+<title>دليل الأوراق الرسمية — إيه المطلوب، وفين، وبكام · عالم واحد</title>
 <meta name="description" content="دليل عربي للأوراق الرسمية في مصر: المستندات المطلوبة، المكان، المدة، والرسم إذا كان منشورًا على صفحة رسمية، مع رابط المصدر وتاريخ الفحص.">
 <meta property="og:title" content="دليل الأوراق الرسمية">
 <meta property="og:description" content="جواز السفر، الفيش، بطاقة الرقم القومي، شهادات الميلاد والوفاة، والتوكيل: الأوراق والمكان والرسم، بمصدر رسمي وتاريخ فحص.">
@@ -88,16 +137,23 @@ def main():
 </ul>
 </div>
 </main>
-<footer><div class="wrap"><p>دليل الأوراق الرسمية — أرقام مقروءة من صفحات وزارة الداخلية وقطاع الأحوال المدنية ومركز خدمات مصر، بتاريخ %s. الصفحة لا تقدم استشارة قانونية، ولا تحل محل الجهة الرسمية.</p></div></footer>
+@@FOOTER@@
 </body>
 </html>""" % (
         esc(len(docs)), esc(checked), jump, "".join(doc(d, checked) for d in docs),
         "".join('<li><span>%s</span><span>%s</span></li>' % (esc(n["label"]), esc(n["value"])) for n in data["numbers"]),
-        esc(checked), esc(checked))
+        esc(checked))
+    foot = footer("دليل الأوراق الرسمية", "أوراق رسمية بمصادرها", checked)
+    body = body.replace("@@FOOTER@@", foot)
+    about = ABOUT.format(name="دليل الأوراق الرسمية", theme="#14342b",
+        desc="أوراق رسمية في مصر: المستندات المطلوبة، والمكان، والمدة، والرسم إذا نُشر رسميًا.",
+        about="الصفحة تجمع الأوراق الرسمية الأكثر طلبًا، وكل ورقة فيها الأوراق المطلوبة والمكان والمدة. الرسم لا يُكتب إلا إذا قُرئ في صفحة رسمية، ومع كل ورقة تاريخ فحصها ومصدرها. الصفحة لا تقدم استشارة قانونية ولا تحل محل الجهة الرسمية.",
+        updated=checked, footer=foot)
     os.makedirs(os.path.join(ROOT, "dist"), exist_ok=True)
     open(os.path.join(ROOT, "dist", "index.html"), "w", encoding="utf-8").write(body)
     open(os.path.join(ROOT, "dist", "style.css"), "w", encoding="utf-8").write(
         open(os.path.join(ROOT, "style.css"), encoding="utf-8").read())
+    open(os.path.join(ROOT, "dist", "about.html"), "w", encoding="utf-8").write(about)
     print("built dist/index.html:", len(body), "bytes,", len(docs), "docs")
 
 
