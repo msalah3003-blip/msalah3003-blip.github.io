@@ -31,6 +31,7 @@ Full URL: https://msalah3003-blip.github.io/empire-app/data/queue-96d876d33df4a5
 | `next` | object or null | null means nothing is queued |
 | `last` | object or null | the last thing that actually published |
 | `note` | string or null | optional short Arabic reason shown under the row |
+| `followers` | object or null | optional. `{value, read_at}`. `value` is an integer or null, `read_at` is when the line read it. A value without `read_at` is not shown |
 
 ### `next`
 | field | type | notes |
@@ -76,7 +77,8 @@ this same schema inside it and holds only its own accounts.
 |---|---|---|
 | `data/q-96d876d33df4a5694f901ea85c172fdf/queue-youtube.json` | the YouTube line | 15 |
 | `data/q-96d876d33df4a5694f901ea85c172fdf/queue-facebook.json` | the Facebook line | 10 |
-| `data/q-96d876d33df4a5694f901ea85c172fdf/queue-blogs.json` | the blog and production line | 31 |
+| `data/q-96d876d33df4a5694f901ea85c172fdf/queue-blogs.json` | the blog and production line | 15 |
+| `data/q-96d876d33df4a5694f901ea85c172fdf/queue-money.json` | the money line (AdSense, affiliate) | 16 |
 | `data/q-96d876d33df4a5694f901ea85c172fdf/queue-social.json` | the social line (Bluesky, Telegram, X, LinkedIn, Pinterest, Tumblr) | 6 |
 
 Full URLs are those paths under `https://msalah3003-blip.github.io/empire-app/`.
@@ -86,8 +88,8 @@ by the Empire Control agent from the four shards, for anything that reads a sing
 file. The app reads the shards first and merges them in memory; it falls back to the
 snapshot only when no shard answers.
 
-`queue-blogs.json` also carries the AdSense, affiliate and one `other` row, because
-those accounts have no line of their own yet.
+`queue-blogs.json` holds blogs only. The AdSense and affiliate rows live in
+`queue-money.json`, owned by the money line.
 
 ## Who writes them
 
@@ -104,4 +106,5 @@ then these files are the fallback rather than the source.
 3. `read_at` older than `stale_after_minutes`: the row is **silent**. It says `صامت منذ <age>` and does not present the queued time as current.
 4. `last.url` renders only if it starts with `http`; otherwise `لا رابط`.
 5. Anything missing or unknown renders `غير متاح`. Never `0`, never a guess, never a stale time dressed as current.
+6. `followers.value` renders only with `followers.read_at`, with its age beside it. A count read longer ago than `stale_after_minutes` is marked `قديم` and is never shown as current.
 6. Server route first, then this file. Both paths apply these rules identically.
