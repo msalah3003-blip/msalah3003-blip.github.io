@@ -24,14 +24,14 @@ Full URL: https://msalah3003-blip.github.io/empire-app/data/queue-96d876d33df4a5
 | `id` | string, required | the queue's own stable key for the account. It never changes between writes, and it is not derived from any other file |
 | `earnings_property` | string or null | optional. When present it is the `property` string in `earnings.json`, which is how a queue row joins to a metrics row. Absent means this account has no earnings rows, which is normal and is not an error |
 | `name` | string, required | display name |
-| `platform` | string, required | `youtube`, `facebook`, `instagram`, `tiktok`, `bluesky`, `telegram`, `x`, `linkedin`, `pinterest`, `tumblr`, `wordpress`, `blogger`, `adsense`, `affiliate`, `other`. Blogs are `blogger` or `wordpress`; `other` is only for something that fits nothing above, and an unknown value renders as its raw text |
+| `platform` | string, required | `youtube`, `facebook`, `instagram`, `tiktok`, `bluesky`, `telegram`, `x`, `linkedin`, `pinterest`, `tumblr`, `mastodon`, `wordpress`, `blogger`, `adsense`, `affiliate`, `other`. Blogs are `blogger` or `wordpress`; `other` is only for something that fits nothing above, and an unknown value renders as its raw text |
 | `url` | string or null | the account's own page |
 | `mode` | string, required | `api` (unattended, official API), `browser` (daily browser line), `manual` (waiting on him), `unknown` (no line has declared it yet) |
 | `read_at` | ISO8601 or null | when a line last read this account's queue; null = never read |
 | `next` | object or null | null means nothing is queued |
 | `last` | object or null | the last thing that actually published |
 | `note` | string or null | optional short Arabic reason shown under the row |
-| `followers` | object or null | optional. `{value, read_at}`. `value` is an integer or null, `read_at` is when the line read it. A value without `read_at` is not shown |
+| `followers` | object or null | optional. `{value, read_at, note}`. `value` is an integer or null, `read_at` is when the line read it, `note` is why a null could not be read. A value without `read_at` is not shown, and a null never becomes a zero |
 
 ### `next`
 | field | type | notes |
