@@ -1,0 +1,62 @@
+# queue.json - schema `empire.queue/1`
+
+One row per account for the app's queue screen. Read by the app from the server
+route first (`GET /api/ctl/queue`), then from the published file.
+
+Published at: `empire-app/data/queue-96d876d33df4a5694f901ea85c172fdf.json`
+Full URL: https://msalah3003-blip.github.io/empire-app/data/queue-96d876d33df4a5694f901ea85c172fdf.json
+
+## Top level
+
+| field | type | notes |
+|---|---|---|
+| `schema` | string | always `empire.queue/1` |
+| `generated_at` | ISO8601 with offset | when this file was written |
+| `stale_after_minutes` | int | default `1440`; a row read longer ago than this is silent |
+| `note` | string or null | optional one-line Arabic note shown at the top |
+| `accounts` | array | account objects, below |
+| `platforms` | object | keyed by platform id, rollup below |
+
+## Account object
+
+| field | type | notes |
+|---|---|---|
+| `id` | string, required | the same id as `earnings.json` `accounts[].id` - the join key |
+| `name` | string, required | display name |
+| `platform` | string, required | `youtube`, `facebook`, `instagram`, `tiktok`, `adsense`, `affiliate`, `other`; a new value renders as its raw text |
+| `url` | string or null | the account's own page |
+| `mode` | string, required | `api` (unattended, official API), `browser` (daily browser line), `manual` (waiting on him), `unknown` (no line has declared it yet) |
+| `read_at` | ISO8601 or null | when a line last read this account's queue; null = never read |
+| `next` | object or null | null means nothing is queued |
+| `last` | object or null | the last thing that actually published |
+| `note` | string or null | optional short Arabic reason shown under the row |
+
+### `next`
+| field | type | notes |
+|---|---|---|
+| `title` | string | what is next, one short line |
+| `at` | ISO8601 or null | when it is due; null = not scheduled |
+| `read_at` | ISO8601, required | when this `next` was read - **without it the `next` is dropped** |
+| `state` | string | `queued`, `waiting_approval`, `blocked` |
+
+### `last`
+| field | type | notes |
+|---|---|---|
+| `title` | string | what published |
+| `url` | string or null | the live link; rendered only if it starts with `http` |
+| `published_at` | ISO8601 or null | |
+| `read_at` | ISO8601, required | when this `last` was read |
+
+## Platform rollup
+
+`platforms.<id>` = `{read_at, queued, next_at, next_account_id, last:{title,url,published_at}}`.
+`queued` is an int or null (null = not read, never 0).
+
+## Renderer rules (binding)
+
+1. **No figure without a read time.** A `next` or `last` with no `read_at` is treated as absent.
+2. `next` null or missing: the row says `لا شيء في الانتظار` and shows no time at all.
+3. `read_at` older than `stale_after_minutes`: the row is **silent**. It says `صامت منذ <age>` and does not present the queued time as current.
+4. `last.url` renders only if it starts with `http`; otherwise `لا رابط`.
+5. Anything missing or unknown renders `غير متاح`. Never `0`, never a guess, never a stale time dressed as current.
+6. Server route first, then this file. Both paths apply these rules identically.
