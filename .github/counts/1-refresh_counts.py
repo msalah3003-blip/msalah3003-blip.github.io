@@ -1,0 +1,176 @@
+#!/usr/bin/env python3
+"""Recompute the published counts on portfolio/index.html from live sources.
+
+Every number is read from the platform that owns it:
+  articles  = Blogger post totals (16 blogs) + WordPress post total
+  blogs     = 16 Blogger blogs + 1 WordPress site
+  videos    = sum of the video count on each YouTube channel's About panel
+  channels  = 15 (static: the count of channels in the account, not a live read)
+
+A number is only written when every source behind it answered. If any source
+fails, that number keeps its previous value and the "measured on" date does
+not move, and the run exits non-zero so the failure is not silent.
+"""
+
+import html as html_mod
+import json
+import re
+import sys
+import urllib.request
+from datetime import datetime, timezone, timedelta
+
+PAGE = "portfolio/index.html"
+UA = {"User-Agent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 Chrome/120 Safari/537.36",
+      "Accept-Language": "ar,en;q=0.8"}
+
+BLOGGER = ["tarikh-hadarat", "architecture-engineer", "english-bel-arabiyy", "sharh-bebasata",
+           "ulum-basita-science", "little-hearts-world-tv", "mostaqbal-alalam", "arabic-animal-world-ar",
+           "ghumood-wa-alghaz", "hekayat-alnojoom", "cairoontheline", "simple-science-explained",
+           "lemondeexplique", "unmundoexplicado", "ummundoexplicado", "9amazon"]
+
+CHANNEL_TOTAL = 15  # channels in the account, the same figure the page shows
+
+CHANNELS = ["UCLhKW7lh5FMIum6b0m42J3g", "UCMUxqlyXamx7oYv5cv4IyKQ", "UCU4RDytMW1I-sW8hX7B9zNg",
+            "UCGavIILx-JwoBVChQlQ4MtA", "UC-IX8wHjWiMW32Fi5Qklj7Q", "UCXpSGa-aMtJcBcqUthHWm2w",
+            "UCR31my52W1u6EO8yaQu4o6g", "UCcz4HpFQbDJs8GY3yHzL-xw", "UCUljN7NrnkK9OjHUHhxjj5Q",
+            "UC9tRFSF5RYQRNxKRxhn0xTQ", "UCu8KZUiwuY6AJrmKolysF7w", "UC2NlKF0lTfjAIiQt0AsDnPQ"]
+
+WP_SITE = "oneworldbyai.wordpress.com"
+AR_MONTHS = {1: "يناير", 2: "فبراير", 3: "مارس", 4: "أبريل", 5: "مايو", 6: "يونيو",
+             7: "يوليو", 8: "أغسطس", 9: "سبتمبر", 10: "أكتوبر", 11: "نوفمبر", 12: "ديسمبر"}
+
+errors = []
+
+
+def get(url, timeout=30):
+    req = urllib.request.Request(url, headers=UA)
+    return urllib.request.urlopen(req, timeout=timeout).read().decode("utf-8", "replace")
+
+
+def blogger_posts(sub):
+    j = json.loads(get("https://%s.blogspot.com/feeds/posts/default?alt=json&max-results=1" % sub))
+    return int(j["feed"]["openSearch$totalResults"]["$t"])
+
+
+def wordpress_posts():
+    j = json.loads(get("https://public-api.wordpress.com/rest/v1.1/sites/%s/posts/?number=1&fields=found" % WP_SITE))
+    return int(j["found"])
+
+
+def channel_videos(cid):
+    """Read the count YouTube itself prints on the channel's About panel."""
+    h = get("https://www.youtube.com/channel/%s/about" % cid)
+    m = re.search(r'"videoCountText":"([^"]+)"', h)
+    if not m:
+        raise ValueError("no video count on the page")
+    raw = m.group(1)
+    digits = re.search(r"(\d+)", raw)
+    if digits:
+        return int(digits.group(1))
+    if "واحد" in raw:
+        return 1
+    if "مقطعا" in raw or "مقطعان" in raw:
+        return 2
+    raise ValueError("unreadable video count: %r" % raw)
+
+
+def ar_date(d):
+    """The page prints Western digits everywhere, so the date matches it."""
+    return "%d %s %d" % (d.day, AR_MONTHS[d.month], d.year)
+
+
+def set_key(text, key, value):
+    pat = re.compile(r"(<!--count:%s-->)(.*?)(<!--/count:%s-->)" % (key, key), re.S)
+    if not pat.search(text):
+        raise SystemExit("marker missing from the page: count:%s" % key)
+    return pat.sub(lambda m: m.group(1) + value + m.group(3), text, count=1)
+
+
+PROSE_CLAIMS = [
+    ("articles", r"(\d+)\s*مقالاً?\s*منشور"),
+    ("blogs", r"(\d+)\s*مدونة?\s*على\s*بلوجر"),
+    ("videos", r"(\d+)\s*فيديو\s*منشور"),
+    ("channels", r"(\d+)\s*قناة\s*يوتيوب"),
+]
+
+
+def prose_text(page):
+    """The page as a reader sees it, with the marked figures taken out."""
+    t = re.sub(r"<!--count:(\w+)-->.*?<!--/count:\1-->", " ", page, flags=re.S)
+    t = re.sub(r"<(script|style).*?</\1>", " ", t, flags=re.S | re.I)
+    t = re.sub(r"<[^>]+>", " ", t)
+    t = html_mod.unescape(t)
+    return t.translate(str.maketrans("٠١٢٣٤٥٦٧٨٩", "0123456789"))
+
+
+def check_prose(page, values):
+    """A figure in the prose that claims a total must match the page's own figure.
+
+    Narrow on purpose: it looks for the same wording the stat labels use
+    ("N مقالاً منشوراً", "N فيديو منشور", "N مدونة على بلوجر", "N قناة يوتيوب"),
+    so a per-field count, a year, or a price never trips it.
+    """
+    text = prose_text(page)
+    for key, pat in PROSE_CLAIMS:
+        expected = CHANNEL_TOTAL if key == "channels" else values.get(key)
+        if expected is None:
+            continue
+        for m in re.finditer(pat, text):
+            if m.group(1) != str(expected):
+                errors.append("prose says %s where the page shows %s: %s"
+                              % (m.group(1), expected, " ".join(m.group(0).split())))
+
+
+def main():
+    check_only = "--check" in sys.argv
+    text = open(PAGE, encoding="utf-8").read()
+    values = {}
+
+    # articles and blogs
+    total = 0
+    for sub in BLOGGER:
+        try:
+            total += blogger_posts(sub)
+        except Exception as e:
+            errors.append("blogger %s: %s" % (sub, e))
+    try:
+        wp = wordpress_posts()
+    except Exception as e:
+        wp = None
+        errors.append("wordpress: %s" % e)
+    if not errors:
+        values["articles"] = str(total + wp)
+        values["blogs"] = str(len(BLOGGER) + 1)
+
+    # videos
+    vids, failed = 0, False
+    for cid in CHANNELS:
+        try:
+            vids += channel_videos(cid)
+        except Exception as e:
+            failed = True
+            errors.append("youtube %s: %s" % (cid, e))
+    if not failed:
+        values["videos"] = str(vids)
+
+    check_prose(text, values)
+
+    print(json.dumps({"computed": values, "errors": errors}, ensure_ascii=False, indent=2))
+
+    if check_only:
+        return 1 if errors else 0
+
+    if errors:
+        print("not updating: something failed, so the page stays exactly as it was", file=sys.stderr)
+        return 1
+
+    for k, v in values.items():
+        text = set_key(text, k, v)
+    text = set_key(text, "date", ar_date(datetime.now(timezone(timedelta(hours=2)))))
+    open(PAGE, "w", encoding="utf-8").write(text)
+    print("updated: %s" % values)
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())
