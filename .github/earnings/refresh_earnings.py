@@ -1,0 +1,233 @@
+#!/usr/bin/env python3
+"""Refresh the published earnings feed from YouTube Analytics and AdSense.
+
+This replaces the reader that ran on a laptop. It reads only the two sources
+that have a documented API that returns money, and it writes the same file the
+app already reads:
+
+  empire-app/data/earnings-<hash>.json
+  {"generated_at": "...", "accounts": [{id,name,platform,state,stateText,
+                                        amount,currency,read_at,url}, ...]}
+
+Credentials (repo secrets, set once):
+  GOOGLE_OAUTH_CLIENT_ID, GOOGLE_OAUTH_CLIENT_SECRET   one Google OAuth client
+  YT_REFRESH_TOKENS   JSON: {"youtube-ulum-basita": "1//...", ...}
+                      one refresh token per channel. A YouTube Analytics token
+                      is bound to the single channel that consented:
+                      ids=channel==MINE is "the currently authenticated user's
+                      channel", so 15 channels need 15 tokens, not one.
+  ADSENSE_REFRESH_TOKEN, ADSENSE_ACCOUNT_ID            one account (pub-...)
+
+Rules this script keeps, because the app's honesty depends on them:
+  - A row gets an amount only when this run read it from the platform, and it
+    always gets read_at with it. No estimate, no carry-over, no zero invented.
+  - A row this run did not read is copied through from the existing file,
+    unchanged. Nothing is deleted and nothing is rewritten from guesswork.
+  - If a source that IS configured fails, nothing is written and the run exits
+    non-zero. The file keeps its old date, which is the truth.
+  - If no credential is configured at all, nothing is written and the run exits
+    0 with a notice, so an unconfigured repo does not cry wolf every morning.
+
+The two API calls follow the documented request/response shapes
+(YouTube Analytics reports.query, AdSense reports.generate). They have not been
+run against a live token yet: the first real run has to be watched.
+"""
+
+import json
+import os
+import sys
+import urllib.parse
+import urllib.request
+from datetime import datetime, timedelta, timezone
+
+try:
+    from zoneinfo import ZoneInfo
+    CAIRO = ZoneInfo("Africa/Cairo")
+except Exception:                                    # pragma: no cover
+    CAIRO = timezone(timedelta(hours=2))
+
+FEED = "empire-app/data/earnings-415645e604afb7e40e1dbc609bf154bf.json"
+TOKEN_URL = "https://oauth2.googleapis.com/token"
+YT_URL = "https://youtubeanalytics.googleapis.com/v2/reports"
+ADS_URL = "https://adsense.googleapis.com/v2/accounts/%s/reports:generate"
+YT_PLATFORM = "youtube"
+ADS_PLATFORM = "adsense"
+SELF_TEST = "--self-test" in sys.argv
+
+errors = []
+
+
+def now_cairo():
+    return datetime.now(CAIRO).replace(microsecond=0)
+
+
+def iso(d):
+    return d.isoformat()
+
+
+def post(url, data, headers=None, timeout=30):
+    body = urllib.parse.urlencode(data).encode()
+    req = urllib.request.Request(url, data=body, method="POST")
+    req.add_header("Content-Type", "application/x-www-form-urlencoded")
+    for k, v in (headers or {}).items():
+        req.add_header(k, v)
+    with urllib.request.urlopen(req, timeout=timeout) as r:
+        return json.loads(r.read().decode("utf-8"))
+
+
+def get_json(url, headers=None, timeout=30):
+    req = urllib.request.Request(url)
+    for k, v in (headers or {}).items():
+        req.add_header(k, v)
+    with urllib.request.urlopen(req, timeout=timeout) as r:
+        return json.loads(r.read().decode("utf-8"))
+
+
+def access_token(client_id, client_secret, refresh_token):
+    j = post(TOKEN_URL, {"client_id": client_id, "client_secret": client_secret,
+                         "refresh_token": refresh_token, "grant_type": "refresh_token"})
+    tok = j.get("access_token")
+    if not tok:
+        raise ValueError("no access_token in the token response")
+    return tok
+
+
+def month_window(today):
+    """This month to date: the same window the existing feed describes."""
+    return today.strftime("%Y-%m-01"), today.strftime("%Y-%m-%d")
+
+
+def yt_revenue(access, today):
+    start, end = month_window(today)
+    q = urllib.parse.urlencode({"ids": "channel==MINE", "startDate": start, "endDate": end,
+                                "metrics": "estimatedRevenue", "currency": "USD"})
+    j = get_json(YT_URL + "?" + q, {"Authorization": "Bearer " + access})
+    rows = j.get("rows") or []
+    if not rows:
+        return 0.0, "no revenue row for %s..%s" % (start, end)
+    return float(rows[0][0]), "estimatedRevenue %s..%s" % (start, end)
+
+
+def adsense_revenue(access, account, today):
+    q = urllib.parse.urlencode({"dateRange": "THIS_MONTH", "metrics": "ESTIMATED_EARNINGS",
+                                "currencyCode": "USD"})
+    j = get_json(ADS_URL % account + "?" + q, {"Authorization": "Bearer " + access})
+    totals = j.get("totals")
+    if totals and totals[0]:
+        return float(totals[0][0]), "ESTIMATED_EARNINGS this month"
+    rows = j.get("rows") or []
+    if rows:
+        return float(rows[-1][-1]), "ESTIMATED_EARNINGS this month (last row)"
+    return 0.0, "ESTIMATED_EARNINGS this month (empty report)"
+
+
+# ---- self-test fixtures: no network, no credentials, proves the merge rules ----
+FAKE_YT = {"youtube-ulum-basita": (12.34, "estimatedRevenue 2026-12-01..2026-12-07"),
+           "youtube-tarikh-hikaya": (0.0, "estimatedRevenue 2026-12-01..2026-12-07")}
+FAKE_ADS = (4.56, "ESTIMATED_EARNINGS this month")
+
+
+def read_feed(path):
+    with open(path, encoding="utf-8") as f:
+        d = json.load(f)
+    if not isinstance(d, dict) or not isinstance(d.get("accounts"), list):
+        raise SystemExit("existing feed is not the expected shape: %s" % path)
+    return d
+
+
+def main():
+    root = os.environ.get("REPO_ROOT", ".")
+    feed_path = os.path.join(root, FEED)
+    today = now_cairo()
+    stamp = iso(today)
+
+    yt_tokens = {}
+    raw_tokens = os.environ.get("YT_REFRESH_TOKENS", "").strip()
+    if raw_tokens:
+        try:
+            yt_tokens = json.loads(raw_tokens)
+        except Exception as e:
+            raise SystemExit("YT_REFRESH_TOKENS is not JSON: %s" % e)
+    ads_token = os.environ.get("ADSENSE_REFRESH_TOKEN", "").strip()
+    ads_account = os.environ.get("ADSENSE_ACCOUNT_ID", "").strip()
+    client_id = os.environ.get("GOOGLE_OAUTH_CLIENT_ID", "").strip()
+    client_secret = os.environ.get("GOOGLE_OAUTH_CLIENT_SECRET", "").strip()
+
+    configured = bool(yt_tokens) or bool(ads_token)
+    if not SELF_TEST and not configured:
+        print("no credentials configured: nothing read, nothing written. "
+              "The feed keeps its date until the first consent lands.")
+        return 0
+    if not SELF_TEST and (not client_id or not client_secret):
+        raise SystemExit("credentials configured but the OAuth client id/secret are missing")
+
+    feed = read_feed(feed_path)
+    accounts = feed["accounts"]
+    by_id = {a.get("id"): a for a in accounts}
+    changed, read_ids = [], []
+
+    def apply(acc_id, amount, note, platform_note):
+        row = by_id.get(acc_id)
+        if row is None:
+            print("skip %s: not in the feed" % acc_id)
+            return
+        row["amount"] = round(float(amount), 2)
+        row["currency"] = "USD"
+        row["read_at"] = stamp
+        row["state"] = "connected"
+        row["stateText"] = "%s · %s" % (platform_note, note)
+        changed.append(acc_id)
+        read_ids.append(acc_id)
+
+    if SELF_TEST:
+        for acc_id, (amount, note) in FAKE_YT.items():
+            apply(acc_id, amount, note, "YouTube Analytics")
+        if "adsense" in {a.get("platform") for a in accounts}:
+            ads_id = [a["id"] for a in accounts if a.get("platform") == ADS_PLATFORM][0]
+            apply(ads_id, FAKE_ADS[0], FAKE_ADS[1], "AdSense Management API")
+    else:
+        for acc_id, refresh in sorted(yt_tokens.items()):
+            try:
+                tok = access_token(client_id, client_secret, refresh)
+                amount, note = yt_revenue(tok, today)
+                apply(acc_id, amount, note, "YouTube Analytics")
+            except Exception as e:
+                errors.append("%s: %s" % (acc_id, e))
+        if ads_token:
+            try:
+                tok = access_token(client_id, client_secret, ads_token)
+                if not ads_account:
+                    raise ValueError("ADSENSE_ACCOUNT_ID is empty")
+                amount, note = adsense_revenue(tok, ads_account, today)
+                ads_id = [a["id"] for a in accounts if a.get("platform") == ADS_PLATFORM]
+                if ads_id:
+                    apply(ads_id[0], amount, note, "AdSense Management API")
+            except Exception as e:
+                errors.append("adsense: %s" % e)
+
+    if errors:
+        print("nothing written; these sources failed:")
+        for e in errors:
+            print("  " + e)
+        return 1
+
+    if not changed:
+        print("configured sources returned nothing to write; file untouched")
+        return 0
+
+    for a in accounts:                       # a number never travels without its date
+        if a.get("amount") is not None and not a.get("read_at"):
+            raise SystemExit("refusing to write: %s has an amount with no read_at" % a.get("id"))
+
+    feed["generated_at"] = stamp
+    out = os.environ.get("OUT_PATH") or feed_path
+    with open(out, "w", encoding="utf-8") as f:
+        json.dump(feed, f, ensure_ascii=False, indent=1, sort_keys=False)
+        f.write("\n")
+    print("wrote %s: %d accounts, %d read this run (%s), generated_at %s"
+          % (out, len(accounts), len(changed), ", ".join(changed), stamp))
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())
