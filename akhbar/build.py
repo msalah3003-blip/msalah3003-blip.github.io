@@ -33,7 +33,12 @@ def item(n, checked):
 
 def main():
     data = json.load(open(os.path.join(ROOT, "content", "news.json"), encoding="utf-8"))
-    checked = ardate(data["updated"])
+    updated = ardate(data["updated"])
+    checked = ardate(data.get("checked") or data["updated"])
+    if data.get("checked") and data["checked"] != data["updated"]:
+        stamp = "آخر تحديث: %s، ومفيش جديد النهارده (%s). الأخبار اللي تحت هي آخر ما قُرئ كامل، ومصادرها مذكورة سطرًا بسطر." % (updated, checked)
+    else:
+        stamp = "آخر تحديث: %s. الأخبار اللي هنا من هذا اليوم، ومصادرها مذكورة سطرًا بسطر." % updated
     items = data["items"]
     seen = {}
     for n in items:
@@ -57,7 +62,7 @@ def main():
 <main class="wrap">
 <h1>أخبار بخمسة أسطر</h1>
 <p class="lead">%s أخبار، كل خبر في خمسة أسطر: اللي حصل، والأرقام، ومين قاله. مكتوبة بكلماتنا من المقال الأصلي، ورابط المصدر مع كل خبر.</p>
-<p class="stamp">آخر تحديث: %s. الأخبار اللي هنا من هذا اليوم، ومصادرها مذكورة سطرًا بسطر.</p>
+<p class="stamp">%s</p>
 <div class="jump">%s</div>
 %s
 <div class="box" id="how">
@@ -67,13 +72,14 @@ def main():
 <li>كل رقم أو تصريح في السطور منسوب لصاحبه كما ورد في المصدر.</li>
 <li>لو المصدر نقل عن وكالة، بنقول ذلك في السطر.</li>
 <li>الرابط في آخر كل خبر يوديك للمقال كامل عند صاحبه.</li>
-<li>القسم بيظهر بس لو فيه خبر قُرئ كامل في يومه. مفيش ملء من العناوين، ولو اليوم فاضي الصفحة بتقول كده بدل ما تعرض خبر قديم كأنه جديد.</li>
+<li>القسم بيظهر بس لو فيه خبر قُرئ كامل في يومه. مفيش ملء من العناوين.</li>
+<li>لو اليوم مفيش جديد، الصفحة بتسيب آخر أخبار مقروءة ظاهرة، وتكتب فوقها تاريخها وإن مفيش جديد النهارده.</li>
 </ul>
 </div>
 </main>
 <footer><div class="wrap"><p>أخبار بخمسة أسطر — ملخصات قصيرة بمصادرها، بتاريخ %s. الصفحة لا تنشر المقال كامل، والحق في النص لأصحابه.</p></div></footer>
 </body>
-</html>""" % (esc(len(items)), esc(checked), jump, "".join(item(n, checked) for n in items), esc(checked))
+</html>""" % (esc(len(items)), esc(stamp), jump, "".join(item(n, checked) for n in items), esc(checked))
     os.makedirs(os.path.join(ROOT, "dist"), exist_ok=True)
     open(os.path.join(ROOT, "dist", "index.html"), "w", encoding="utf-8").write(body)
     open(os.path.join(ROOT, "dist", "style.css"), "w", encoding="utf-8").write(open(os.path.join(ROOT, "style.css"), encoding="utf-8").read())
