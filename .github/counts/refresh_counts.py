@@ -81,11 +81,17 @@ def ar_date(d):
     return "%d %s %d" % (d.day, AR_MONTHS[d.month], d.year)
 
 
+def en_date(d):
+    return "%d %s %d" % (d.day, ("January February March April May June July August September "
+                                 "October November December").split()[d.month - 1], d.year)
+
+
 def set_key(text, key, value):
     pat = re.compile(r"(<!--count:%s-->)(.*?)(<!--/count:%s-->)" % (key, key), re.S)
     if not pat.search(text):
         raise SystemExit("marker missing from the page: count:%s" % key)
-    return pat.sub(lambda m: m.group(1) + value + m.group(3), text, count=1)
+    # every marker with this key gets the same value: the date appears in more than one sentence
+    return pat.sub(lambda m: m.group(1) + value + m.group(3), text)
 
 
 PROSE_CLAIMS = {
@@ -200,7 +206,9 @@ def main():
         text = ensure_channels_marker(pages[path])
         for k, v in values.items():
             text = set_key(text, k, v)
-        text = set_key(text, "date", ar_date(datetime.now(timezone(timedelta(hours=2)))))
+        now = datetime.now(timezone(timedelta(hours=2)))
+        stamp = en_date(now) if path.startswith("portfolio/en/") else ar_date(now)
+        text = set_key(text, "date", stamp)
         open(path, "w", encoding="utf-8").write(text)
     print("updated: %s" % values)
     return 0
