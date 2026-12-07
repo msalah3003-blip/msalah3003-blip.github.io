@@ -6,7 +6,7 @@ Every number is read from the platform that owns it:
   blogs     = 19 Blogger blogs (the stat label says Blogger, so the
               WordPress site counts in the articles total only)
   videos    = sum of the video count on each YouTube channel's About panel
-  channels  = 15 (static: the count of channels in the account, not a live read)
+  channels  = 17 (static: 12 publishing + 5 that have never published; not a live read)
 
 A number is only written when every source behind it answered. If any source
 fails, that number keeps its previous value and the "measured on" date does
@@ -30,7 +30,7 @@ BLOGGER = ["tarikh-hadarat", "architecture-engineer", "english-bel-arabiyy", "sh
            "lemondeexplique", "unmundoexplicado", "ummundoexplicado", "9amazon",
            "ilmondospiegato", "diewelterklaert", "dunyaaciklandi"]
 
-CHANNEL_TOTAL = 15  # channels in the account, the same figure the page shows
+CHANNEL_TOTAL = 17  # channels in the account: 12 publishing, 5 that have never published
 
 CHANNELS = ["UCLhKW7lh5FMIum6b0m42J3g", "UCMUxqlyXamx7oYv5cv4IyKQ", "UCU4RDytMW1I-sW8hX7B9zNg",
             "UCGavIILx-JwoBVChQlQ4MtA", "UC-IX8wHjWiMW32Fi5Qklj7Q", "UCXpSGa-aMtJcBcqUthHWm2w",
