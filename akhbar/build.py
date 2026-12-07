@@ -36,7 +36,7 @@ def main():
     updated = ardate(data["updated"])
     checked = ardate(data.get("checked") or data["updated"])
     if data.get("checked") and data["checked"] != data["updated"]:
-        stamp = "آخر تحديث: %s، ومفيش جديد النهارده (%s). الأخبار اللي تحت هي آخر ما قُرئ كامل، ومصادرها مذكورة سطرًا بسطر." % (updated, checked)
+        stamp = "آخر تحديث: %s، ومفيش جديد النهارده %s. الأخبار اللي تحت هي آخر ما قُرئ كامل، ومصادرها مذكورة سطرًا بسطر." % (updated, checked)
     else:
         stamp = "آخر تحديث: %s. الأخبار اللي هنا من هذا اليوم، ومصادرها مذكورة سطرًا بسطر." % updated
     items = data["items"]
