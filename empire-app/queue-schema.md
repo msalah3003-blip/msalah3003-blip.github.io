@@ -23,7 +23,7 @@ Full URL: https://msalah3003-blip.github.io/empire-app/data/queue-96d876d33df4a5
 |---|---|---|
 | `id` | string, required | the same id as `earnings.json` `accounts[].id` - the join key |
 | `name` | string, required | display name |
-| `platform` | string, required | `youtube`, `facebook`, `instagram`, `tiktok`, `adsense`, `affiliate`, `other`; a new value renders as its raw text |
+| `platform` | string, required | `youtube`, `facebook`, `instagram`, `tiktok`, `bluesky`, `telegram`, `x`, `linkedin`, `pinterest`, `tumblr`, `wordpress`, `blogger`, `adsense`, `affiliate`, `other`. `other` is the fallback for anything new, and an unknown value renders as its raw text |
 | `url` | string or null | the account's own page |
 | `mode` | string, required | `api` (unattended, official API), `browser` (daily browser line), `manual` (waiting on him), `unknown` (no line has declared it yet) |
 | `read_at` | ISO8601 or null | when a line last read this account's queue; null = never read |
@@ -51,6 +51,24 @@ Full URL: https://msalah3003-blip.github.io/empire-app/data/queue-96d876d33df4a5
 
 `platforms.<id>` = `{read_at, queued, next_at, next_account_id, last:{title,url,published_at}}`.
 `queued` is an int or null (null = not read, never 0).
+
+## Account list and ids
+
+The account list is not the earnings list. An account belongs here because it is one
+of his accounts, whether or not it has an earnings row to join to. The six social
+accounts (Bluesky, Telegram, X, LinkedIn, Pinterest, Tumblr) and the blogs have
+their own ids here even though `earnings.json` has no rows for them.
+
+`id` is the join key where an earnings row exists. Where it does not, the id is
+still the account's stable identity and must not change between writes.
+
+## Who writes this file
+
+For now the Empire Control agent is the only writer. Lines do not have write access
+to the repository and there is no server route yet, so each line sends its row-set
+and the agent commits it: `generated_at` moves, the path stays the same, every
+account keeps its id. This becomes a server route later, and then this file is the
+fallback rather than the source.
 
 ## Renderer rules (binding)
 
