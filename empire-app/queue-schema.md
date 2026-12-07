@@ -21,9 +21,10 @@ Full URL: https://msalah3003-blip.github.io/empire-app/data/queue-96d876d33df4a5
 
 | field | type | notes |
 |---|---|---|
-| `id` | string, required | the same id as `earnings.json` `accounts[].id` - the join key |
+| `id` | string, required | the queue's own stable key for the account. It never changes between writes, and it is not derived from any other file |
+| `earnings_property` | string or null | optional. When present it is the `property` string in `earnings.json`, which is how a queue row joins to a metrics row. Absent means this account has no earnings rows, which is normal and is not an error |
 | `name` | string, required | display name |
-| `platform` | string, required | `youtube`, `facebook`, `instagram`, `tiktok`, `bluesky`, `telegram`, `x`, `linkedin`, `pinterest`, `tumblr`, `wordpress`, `blogger`, `adsense`, `affiliate`, `other`. `other` is the fallback for anything new, and an unknown value renders as its raw text |
+| `platform` | string, required | `youtube`, `facebook`, `instagram`, `tiktok`, `bluesky`, `telegram`, `x`, `linkedin`, `pinterest`, `tumblr`, `wordpress`, `blogger`, `adsense`, `affiliate`, `other`. Blogs are `blogger` or `wordpress`; `other` is only for something that fits nothing above, and an unknown value renders as its raw text |
 | `url` | string or null | the account's own page |
 | `mode` | string, required | `api` (unattended, official API), `browser` (daily browser line), `manual` (waiting on him), `unknown` (no line has declared it yet) |
 | `read_at` | ISO8601 or null | when a line last read this account's queue; null = never read |
@@ -55,12 +56,16 @@ Full URL: https://msalah3003-blip.github.io/empire-app/data/queue-96d876d33df4a5
 ## Account list and ids
 
 The account list is not the earnings list. An account belongs here because it is one
-of his accounts, whether or not it has an earnings row to join to. The six social
-accounts (Bluesky, Telegram, X, LinkedIn, Pinterest, Tumblr) and the blogs have
-their own ids here even though `earnings.json` has no rows for them.
+of his accounts, whether or not it has earnings rows.
 
-`id` is the join key where an earnings row exists. Where it does not, the id is
-still the account's stable identity and must not change between writes.
+`id` is the queue's own stable key. Nothing else in the system defines it and it must
+not change between writes.
+
+`earnings.json` is a metrics array keyed by `property`, not a list of accounts with
+ids. A row that has earnings rows carries `earnings_property` with that exact
+`property` string; that is the join. A row without `earnings_property` simply has no
+earnings to show, and the screen shows the row quietly with no money on it. A missing
+join is never an error and never a reason to hide the account.
 
 ## Who writes this file
 
