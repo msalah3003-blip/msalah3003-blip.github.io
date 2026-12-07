@@ -67,13 +67,35 @@ ids. A row that has earnings rows carries `earnings_property` with that exact
 earnings to show, and the screen shows the row quietly with no money on it. A missing
 join is never an error and never a reason to hide the account.
 
-## Who writes this file
+## One file per line
+
+No two lines touch the same file, so no line can clobber another. Each shard carries
+this same schema inside it and holds only its own accounts.
+
+| file | owner | accounts now |
+|---|---|---|
+| `data/q-96d876d33df4a5694f901ea85c172fdf/queue-youtube.json` | the YouTube line | 15 |
+| `data/q-96d876d33df4a5694f901ea85c172fdf/queue-facebook.json` | the Facebook line | 10 |
+| `data/q-96d876d33df4a5694f901ea85c172fdf/queue-blogs.json` | the blog and production line | 31 |
+| `data/q-96d876d33df4a5694f901ea85c172fdf/queue-social.json` | the social line (Bluesky, Telegram, X, LinkedIn, Pinterest, Tumblr) | 6 |
+
+Full URLs are those paths under `https://msalah3003-blip.github.io/empire-app/`.
+
+`data/queue-96d876d33df4a5694f901ea85c172fdf.json` stays as a merged snapshot, generated
+by the Empire Control agent from the four shards, for anything that reads a single
+file. The app reads the shards first and merges them in memory; it falls back to the
+snapshot only when no shard answers.
+
+`queue-blogs.json` also carries the AdSense, affiliate and one `other` row, because
+those accounts have no line of their own yet.
+
+## Who writes them
 
 For now the Empire Control agent is the only writer. Lines do not have write access
 to the repository and there is no server route yet, so each line sends its row-set
-and the agent commits it: `generated_at` moves, the path stays the same, every
-account keeps its id. This becomes a server route later, and then this file is the
-fallback rather than the source.
+and the agent commits it to that line's own file: `generated_at` moves, the path
+stays the same, every account keeps its id. This becomes a server route later, and
+then these files are the fallback rather than the source.
 
 ## Renderer rules (binding)
 
