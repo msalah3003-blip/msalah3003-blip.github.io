@@ -12,6 +12,7 @@ fails, that number keeps its previous value and the "measured on" date does
 not move, and the run exits non-zero so the failure is not silent.
 """
 
+import html as html_mod
 import json
 import re
 import sys
@@ -26,6 +27,8 @@ BLOGGER = ["tarikh-hadarat", "architecture-engineer", "english-bel-arabiyy", "sh
            "ulum-basita-science", "little-hearts-world-tv", "mostaqbal-alalam", "arabic-animal-world-ar",
            "ghumood-wa-alghaz", "hekayat-alnojoom", "cairoontheline", "simple-science-explained",
            "lemondeexplique", "unmundoexplicado", "ummundoexplicado", "9amazon"]
+
+CHANNEL_TOTAL = 15  # channels in the account, the same figure the page shows
 
 CHANNELS = ["UCLhKW7lh5FMIum6b0m42J3g", "UCMUxqlyXamx7oYv5cv4IyKQ", "UCU4RDytMW1I-sW8hX7B9zNg",
             "UCGavIILx-JwoBVChQlQ4MtA", "UC-IX8wHjWiMW32Fi5Qklj7Q", "UCXpSGa-aMtJcBcqUthHWm2w",
@@ -83,6 +86,41 @@ def set_key(text, key, value):
     return pat.sub(lambda m: m.group(1) + value + m.group(3), text, count=1)
 
 
+PROSE_CLAIMS = [
+    ("articles", r"(\d+)\s*مقالاً?\s*منشور"),
+    ("blogs", r"(\d+)\s*مدونة?\s*على\s*بلوجر"),
+    ("videos", r"(\d+)\s*فيديو\s*منشور"),
+    ("channels", r"(\d+)\s*قناة\s*يوتيوب"),
+]
+
+
+def prose_text(page):
+    """The page as a reader sees it, with the marked figures taken out."""
+    t = re.sub(r"<!--count:(\w+)-->.*?<!--/count:\1-->", " ", page, flags=re.S)
+    t = re.sub(r"<(script|style).*?</\1>", " ", t, flags=re.S | re.I)
+    t = re.sub(r"<[^>]+>", " ", t)
+    t = html_mod.unescape(t)
+    return t.translate(str.maketrans("٠١٢٣٤٥٦٧٨٩", "0123456789"))
+
+
+def check_prose(page, values):
+    """A figure in the prose that claims a total must match the page's own figure.
+
+    Narrow on purpose: it looks for the same wording the stat labels use
+    ("N مقالاً منشوراً", "N فيديو منشور", "N مدونة على بلوجر", "N قناة يوتيوب"),
+    so a per-field count, a year, or a price never trips it.
+    """
+    text = prose_text(page)
+    for key, pat in PROSE_CLAIMS:
+        expected = CHANNEL_TOTAL if key == "channels" else values.get(key)
+        if expected is None:
+            continue
+        for m in re.finditer(pat, text):
+            if m.group(1) != str(expected):
+                errors.append("prose says %s where the page shows %s: %s"
+                              % (m.group(1), expected, " ".join(m.group(0).split())))
+
+
 def main():
     check_only = "--check" in sys.argv
     text = open(PAGE, encoding="utf-8").read()
@@ -115,13 +153,15 @@ def main():
     if not failed:
         values["videos"] = str(vids)
 
+    check_prose(text, values)
+
     print(json.dumps({"computed": values, "errors": errors}, ensure_ascii=False, indent=2))
 
     if check_only:
         return 1 if errors else 0
 
     if errors:
-        print("not updating: a source failed, so every number stays as it was", file=sys.stderr)
+        print("not updating: something failed, so the page stays exactly as it was", file=sys.stderr)
         return 1
 
     for k, v in values.items():
