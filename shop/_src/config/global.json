@@ -1,35 +1,208 @@
 {
-  "id": "global",
-  "base": "https://msalah3003-blip.github.io/shop/",
-  "lang": "en",
-  "dir": "ltr",
-  "name": "Open Shelf",
-  "tagline": "Products read straight from the maker's own spec sheet",
-  "intro": "Open Shelf lists products with the specification exactly as the maker prints it, the page it came from and the date we read it. No prices we did not read, no scores we did not measure, no star ratings.",
-  "country": null,
-  "currency": null,
-  "categories": {
-    "single-board": "Single-board computers",
-    "microcontroller": "Microcontrollers",
-    "camera": "Cameras for makers",
-    "laptop": "Laptops"
+ "id": "global",
+ "base": "https://msalah3003-blip.github.io/shop/",
+ "lang": "en",
+ "dir": "ltr",
+ "name": "Open Shelf",
+ "tagline": "Products read straight from the maker's own spec sheet",
+ "intro": "Open Shelf lists products with the specification exactly as the maker prints it, the page it came from and the date we read it. No prices we did not read, no scores we did not measure, no star ratings.",
+ "categories": {
+  "single-board": {
+   "name": "Single-board computers",
+   "blurb": "Small complete computers on one board, from the Raspberry Pi range.",
+   "facts": [
+    "Processor",
+    "Memory",
+    "Wireless",
+    "USB ports",
+    "Video output"
+   ]
   },
-  "s": {
-    "browse": "Browse the shelf",
-    "specs": "Specification",
-    "source": "Source",
-    "read_on": "read on",
-    "maker_page": "Open the maker's page",
-    "status_review": "Review only: no seller link yet",
-    "status_review_note": "We have no approved seller link for this product, so there is no Buy button and no price here. The maker's own page is linked below.",
-    "status_linked": "Seller link",
-    "price_read": "Price read on",
-    "not_say": "What this page does not tell you",
-    "not_say_items": ["The price. We do not print one we have not read from a seller's page on the day.", "How it performs in independent tests. We have not run any, and we do not repeat the maker's benchmark claims as fact.", "Whether it is the right one for you. Check the specification above against what you need."],
-    "how": "How we pick",
-    "disclosure": "Affiliate disclosure",
-    "privacy": "Privacy",
-    "about": "About",
-    "all_sites": "All sites"
+  "microcontroller": {
+   "name": "Microcontrollers",
+   "blurb": "Boards you program for one job: sensors, lights, motors and small connected devices.",
+   "facts": [
+    "Processor",
+    "Clock speed",
+    "SRAM",
+    "Flash",
+    "Wireless"
+   ]
+  },
+  "camera": {
+   "name": "Cameras for makers",
+   "blurb": "Camera boards and modules that connect to a Raspberry Pi or a microcontroller.",
+   "facts": [
+    "Sensor",
+    "Resolution",
+    "Field of view",
+    "Video modes",
+    "Focus"
+   ]
+  },
+  "laptop": {
+   "name": "Laptops",
+   "blurb": "Laptops built to be opened, upgraded and repaired.",
+   "facts": [
+    "Display",
+    "Processor",
+    "Maximum memory",
+    "Maximum storage",
+    "Weight"
+   ]
+  },
+  "desktop": {
+   "name": "Desktops",
+   "blurb": "Compact desktop computers built from standard parts.",
+   "facts": [
+    "Processor",
+    "Memory",
+    "Storage slots",
+    "Size",
+    "Network"
+   ]
   }
+ },
+ "s": {
+  "browse": "Browse the shelf",
+  "specs": "Specification",
+  "glance": "At a glance",
+  "source": "Source",
+  "read_on": "read on",
+  "maker_page": "Open the maker's page",
+  "status_review": "Review only: no seller link yet",
+  "status_review_note": "We have no approved seller link for this product, so there is no Buy button and no price here. The maker's own page is linked at the bottom.",
+  "status_linked": "Seller link",
+  "price_read": "Price read on",
+  "not_say": "What this page does not tell you",
+  "not_say_items": [
+   "The price. We do not print one we have not read from a seller's page on the day.",
+   "How it performs in independent tests. We have not run any, and we do not repeat the maker's benchmark claims as fact.",
+   "Whether it is the right one for you. Check the specification above against what you need."
+  ],
+  "how": "How we pick",
+  "disclosure": "Affiliate disclosure",
+  "privacy": "Privacy",
+  "about": "About",
+  "all_sites": "All sites",
+  "credits": "Photo credits",
+  "compare": "Compare",
+  "compare_h": "Side-by-side",
+  "not_stated": "Not stated on the page",
+  "search": "Search the shelf",
+  "search_ph": "Name, maker or a spec, for example USB 3.0",
+  "all": "All",
+  "count": "products shown",
+  "none": "Nothing on the shelf matches that.",
+  "new": "New",
+  "compare_pick": "Add to compare",
+  "compare_go": "Compare selected",
+  "compare_clear": "Clear",
+  "compare_max": "Pick up to 4 from the same category.",
+  "photo": "Photo",
+  "art": "Illustration, not a photo of this product",
+  "hub": "Category",
+  "view": "View specification",
+  "maker": "Maker",
+  "all_makers": "All makers",
+  "hero_k": "Read on 8 Dec 2026",
+  "ticker": [
+   "NEW: 22 products read on 8 Dec 2026",
+   "COMPARE: side-by-side spec tables for every category",
+   "SOURCE: every spec links to the maker's own page",
+   "NO invented prices, deals or ratings"
+  ],
+  "b1_k": "NEW",
+  "b1_h": "22 products on the shelf",
+  "b1_t": "Every one read in full from the maker's page this week.",
+  "b2_k": "COMPARE",
+  "b2_h": "Spec tables, side by side",
+  "b2_t": "Pick up to four and see the printed figures next to each other.",
+  "b3_k": "SPOTLIGHT",
+  "b3_h": "Raspberry Pi Zero 2 W",
+  "b3_t": "1GHz quad-core Cortex-A53 and 512MB, as the maker prints it.",
+  "b3_slug": "raspberry-pi-zero-2-w",
+  "credit_intro": "Photos are from Wikimedia Commons under the licences shown. Products without a photo show a plain illustration.",
+  "credit_by": "by",
+  "credit_lic": "licence",
+  "pick_cols": "Show or hide:",
+  "compare_lead": "Printed figures from each maker's page, side by side. Where a page does not state a fact, the cell says so.",
+  "compare_note": "Figures are copied from the maker's page on the read date shown in the table. We have not measured anything.",
+  "full_on_maker": "",
+  "updated": "Last updated",
+  "by": "By",
+  "author_name": "The Open Shelf editors",
+  "author_bio": "A small editorial desk in the One World network that reads maker specifications and writes them up without adding claims.",
+  "disc_line": "Some links on Open Shelf are affiliate links. If you buy through one, the seller pays us a commission. You pay the same price either way. Commission does not decide what goes on the shelf."
+ },
+ "pages": {
+  "how-we-pick": {
+   "title": "How we pick",
+   "paras": [
+    [
+     "",
+     "Every product here is described from the maker's own published specification. Each entry names the page we read it from and the date we read it. We do not print a price we did not read, a score we did not measure, or a rating we did not collect. Where we have tested something ourselves, the entry says what we tested and how. Where we have not, it says it is a specification entry. Affiliate links are marked. Commission never decides the order, and a product that stops matching its specification comes down."
+    ],
+    [
+     "Labels on the shelf",
+     "SPOTLIGHT points at one fact the maker prints. COMPARE links to tables of printed figures. None of them means a discount, a deal or a ranking."
+    ],
+    [
+     "Right now",
+     "We have tested none of these products ourselves. Every entry here is a specification entry."
+    ],
+    [
+     "Corrections",
+     "Makers change their pages. The read date tells you how old our copy is. If a page here is out of date, trust the maker's page over ours."
+    ]
+   ]
+  },
+  "disclosure": {
+   "title": "Affiliate disclosure",
+   "paras": [
+    [
+     "",
+     "Some product pages may carry a link to a seller. If you buy through one of those links the seller may pay us a commission. It costs you nothing extra."
+    ],
+    [
+     "Right now",
+     "No seller link on this site is live. Every product is a review only, with no Buy button. When a seller programme approves this site, the products it covers will gain a link marked as a seller link and a price with the date we read it."
+    ],
+    [
+     "What a commission does not change",
+     "A product is listed because it has a published specification, not because it pays. A product with no link stays on the shelf."
+    ]
+   ]
+  },
+  "privacy": {
+   "title": "Privacy",
+   "paras": [
+    [
+     "",
+     "This site does not use cookies, analytics, advertising scripts, fonts or other resources from outside its own address. Search and compare run in your browser and send nothing anywhere."
+    ],
+    [
+     "Hosting",
+     "The site is hosted on GitHub Pages. GitHub logs visitor IP addresses for security and operation under its own privacy statement. We do not see or use those logs."
+    ],
+    [
+     "Links out",
+     "When you follow a link to a maker or a seller, that site has its own privacy practice."
+    ]
+   ]
+  },
+  "about": {
+   "title": "About",
+   "paras": [
+    [
+     "",
+     "Open Shelf is one site in the One World network. It is built from a template that makes one storefront per country, each in its own language."
+    ],
+    [
+     "Who writes",
+     "The pages are written and checked inside the One World network from the maker's own pages. They are not copied from a store, a review site or a marketplace."
+    ]
+   ]
+  }
+ }
 }

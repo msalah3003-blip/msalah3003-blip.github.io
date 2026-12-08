@@ -1,25 +1,56 @@
 #!/usr/bin/env python3
-"""Open Shelf builder. One config per site (config/<id>.json), one products file
-(data/products.json or data/<id>.products.json). Output goes to the repo root.
-A product is a plain review until it carries an `affiliate` block:
-  {"network","url","price":{"amount","currency","read_at","source"}}
-Only then does the card show a seller link and a price with its date."""
-import html, json, os, sys, datetime
+"""Open Shelf template builder. python3 build.py <id>. Config config/<id>.json,
+products data/<id>.products.json (or data/products.json). A products file may carry
+"inherit": true so entries only add translated text to products with the same slug in data/products.json.
+A product is a plain review until it has an `affiliate` block {"network","url","price":{"amount","currency","read_at","source"}}."""
+import html, json, os, sys, shutil, datetime
 ROOT = os.path.dirname(os.path.abspath(__file__))
 SITE_ID = sys.argv[1] if len(sys.argv) > 1 else "global"
-cfg = json.load(open(os.path.join(ROOT, "config", SITE_ID + ".json"), encoding="utf-8"))
+J = lambda *a: json.load(open(os.path.join(ROOT, *a), encoding="utf-8"))
+cfg = J("config", SITE_ID + ".json"); S = cfg["s"]; BASE = cfg["base"]; CATS = cfg["categories"]
+base_products = {p["slug"]: p for p in J("data", "products.json")["products"]}
 pf = os.path.join(ROOT, "data", SITE_ID + ".products.json")
-if not os.path.exists(pf): pf = os.path.join(ROOT, "data", "products.json")
-products = json.load(open(pf, encoding="utf-8"))["products"]
-S = cfg["s"]; BASE = cfg["base"]; TODAY = datetime.date.today().isoformat()
-PARENT = os.path.dirname(ROOT) if os.path.basename(ROOT) == "_src" else ROOT
+if os.path.exists(pf):
+    raw = J("data", SITE_ID + ".products.json")["products"]
+    products = []
+    for r in raw:
+        b = dict(base_products[r["slug"]]) if r.get("inherit") else {}
+        b.update({k: v for k, v in r.items() if k != "inherit"}); b["_inherit"] = bool(r.get("inherit")); products.append(b)
+else:
+    products = [dict(p, _inherit=False) for p in base_products.values()]
+IMG = J("data", "images.json")
+TODAY = datetime.date.today().isoformat()
+UPDATED = max(p["read"] for p in products)
+PARENT = os.environ.get("OUTROOT") or (os.path.dirname(ROOT) if os.path.basename(ROOT) == "_src" else ROOT)
 OUT = PARENT if SITE_ID == "global" else os.path.join(PARENT, SITE_ID)
-os.makedirs(OUT, exist_ok=True)
+os.makedirs(OUT, exist_ok=True); os.makedirs(os.path.join(OUT, "img"), exist_ok=True)
 e = lambda t: html.escape(str(t), quote=True)
+bdi = lambda t: "<bdi>%s</bdi>" % e(t)
 def linked(p): return bool(p.get("affiliate") and p["affiliate"].get("url"))
+def ver(): return "6"
+def pcat(p): return CATS[p["category"]]
+def imgfile(p):
+    m = IMG.get(p["slug"])
+    return m
+def picture(p, big=False):
+    m = imgfile(p)
+    if m:
+        fn = os.path.basename(m["file"])
+        return '<img class="pic" src="img/%s" alt="%s" width="720" height="540" loading="lazy" decoding="async">' % (e(fn), e(p["name"]))
+    return '<img class="pic art" src="art-%s.svg" alt="" width="400" height="280" loading="lazy" decoding="async">' % p["category"]
+def credit_line(p):
+    m = imgfile(p)
+    if not m: return '<p class="credit">%s</p>' % e(S["art"])
+    return '<p class="credit">%s %s %s, %s <a rel="noopener" href="%s">%s</a></p>' % (e(S["photo"]), e(S["credit_by"]), bdi(m["author"]), bdi(m["license"]), e(m["page"]), e(S["credit_lic"]))
 
-def shell(title, desc, body, path):
-    nav = "".join('<a href="%s">%s</a>' % (h, e(t)) for h, t in [("index.html#shelf", S["browse"]), ("how-we-pick.html", S["how"]), ("disclosure.html", S["disclosure"])])
+PAGES = {}
+def shell(title, desc, body, path, bodyclass="", ld=None, crumbs=None):
+    ldj = ""
+    allld = list(ld or [])
+    cr = [(cfg["name"], BASE)] + [(n, BASE + u) for n, u in (crumbs or [])]
+    allld.append({"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": i + 1, "name": n, "item": u} for i, (n, u) in enumerate(cr)]})
+    ldj = "".join('<script type="application/ld+json">%s</script>\n' % json.dumps(x, ensure_ascii=False).replace("</", "<\\/") for x in allld)
+    nav = "".join('<a href="%s">%s</a>' % (h, e(t)) for h, t in [("index.html#shelf", S["browse"]), ("compare.html", S["compare"]), ("how-we-pick.html", S["how"]), ("disclosure.html", S["disclosure"])])
     return """<!DOCTYPE html>
 <html lang="%s" dir="%s">
 <head>
@@ -33,9 +64,10 @@ def shell(title, desc, body, path):
 <meta property="og:type" content="website">
 <meta name="theme-color" content="#0F172A">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="style.css?v=1">
-</head>
-<body>
+<link rel="stylesheet" href="style.css?v=%s">
+<script src="app.js?v=%s" defer></script>
+%s</head>
+<body class="%s">
 <header class="top"><div class="wrap bar">
 <a class="brand" href="index.html"><span class="mark"></span>%s</a>
 <nav class="nav">%s</nav>
@@ -45,7 +77,8 @@ def shell(title, desc, body, path):
 </main>
 <footer class="foot"><div class="wrap">
 <p class="foot-line">%s</p>
-<p class="foot-links"><a href="about.html">%s</a> · <a href="how-we-pick.html">%s</a> · <a href="disclosure.html">%s</a> · <a href="privacy.html">%s</a></p>
+<p class="foot-line">%s %s</p>
+<p class="foot-links"><a href="about.html">%s</a> · <a href="how-we-pick.html">%s</a> · <a href="disclosure.html">%s</a> · <a href="privacy.html">%s</a> · <a href="credits.html">%s</a></p>
 </div></footer>
 <div class="ow-network">
 <div class="ow-name">ONE WORLD</div>
@@ -53,68 +86,132 @@ def shell(title, desc, body, path):
 </div>
 </body>
 </html>
-""" % (cfg["lang"], cfg["dir"], e(title), e(desc), BASE, path, e(title), e(desc), e(cfg["name"]), nav, body,
-       e(cfg["tagline"]), e(S["about"]), e(S["how"]), e(S["disclosure"]), e(S["privacy"]), e(S["all_sites"]), e(S["about"]))
+""" % (cfg["lang"], cfg["dir"], e(title), e(desc), BASE, path, e(title), e(desc), ver(), ver(), ldj, bodyclass, e(cfg["name"]), nav, body,
+       e(cfg["tagline"]), e(S["updated"]), e(UPDATED), e(S["about"]), e(S["how"]), e(S["disclosure"]), e(S["privacy"]), e(S["credits"]), e(S["all_sites"]), e(S["about"]))
 
 def status(p):
     if linked(p):
-        a = p["affiliate"]; pr = a.get("price")
-        price = ""
+        a = p["affiliate"]; pr = a.get("price"); price = ""
         if pr: price = '<p class="price">%s %s <span>%s %s</span></p>' % (e(pr["amount"]), e(pr["currency"]), e(S["price_read"]), e(pr["read_at"]))
-        return '<div class="buy linked">%s<a class="btn" rel="sponsored noopener" href="%s">%s</a></div>' % (price, e(a["url"]), e(S["status_linked"]))
+        return '<div class="buy linked">%s<a class="btn" rel="sponsored nofollow noopener" href="%s">%s</a></div>' % (price, e(a["url"]), e(S["status_linked"]))
     return '<div class="buy review"><p class="tag">%s</p></div>' % e(S["status_review"])
 
-def card(p):
-    return ('<article class="card"><div class="glyph" aria-hidden="true">%s</div><div class="card-body"><p class="eyebrow">%s · %s</p>'
-            '<h3><a href="%s.html">%s</a></h3><p>%s</p>%s</div></article>') % (
-        e(p["maker"][0]), e(p["maker"]), e(cfg["categories"][p["category"]]), p["slug"], e(p["name"]), e(p["summary"]), status(p))
+def card(p, new=False):
+    cat = p["category"]
+    hay = " ".join([p["name"], p["maker"], pcat(p)["name"]] + [x for x in p["facts"] if x]).lower()
+    badge = '<span class="badge">%s</span>' % e(S["new"]) if new else ""
+    return ('<article class="card c-%s" data-cat="%s" data-maker="%s" data-q="%s"><a class="pic-wrap" href="%s.html" tabindex="-1" aria-hidden="true">%s</a>%s<div class="card-body">'
+            '<p class="eyebrow">%s · %s</p><h3><a href="%s.html">%s</a></h3><p class="sum">%s</p>%s<a class="more" href="%s.html">%s</a></div></article>') % (
+        cat, cat, e(p["maker"]), e(hay), p["slug"], picture(p), badge, bdi(p["maker"]), e(pcat(p)["name"]), p["slug"], bdi(p["name"]), e(p["summary"]), status(p), p["slug"], e(S["view"]))
 
-pages = {}
-cats = "".join('<a class="chip" href="#c-%s">%s</a>' % (k, e(v)) for k, v in cfg["categories"].items() if any(p["category"] == k for p in products))
-shelf = ""
-for k, v in cfg["categories"].items():
-    ps = [p for p in products if p["category"] == k]
-    if ps: shelf += '<section id="c-%s" class="cat"><h2>%s</h2><div class="grid">%s</div></section>' % (k, e(v), "".join(card(p) for p in ps))
-pages["index.html"] = shell(cfg["name"] + ": " + cfg["tagline"], cfg["intro"],
-    '<section class="hero"><div class="wrap"><h1>%s</h1><p class="lead">%s</p><div class="chips">%s</div></div></section><div class="wrap" id="shelf">%s</div>' % (e(cfg["tagline"]), e(cfg["intro"]), cats, shelf), "")
+DISC = '<p class="disc wrap">%s <a href="disclosure.html">%s</a></p>' % (e(S["disc_line"]), e(S["disclosure"]))
+def bycat(k): return [p for p in products if p["category"] == k]
+live_cats = [k for k in CATS if bycat(k)]
+makers = sorted({p["maker"] for p in products})
 
+
+AUTHOR = {"@type": "Organization", "name": S["author_name"], "description": S["author_bio"], "url": BASE}
+def itemlist(k):
+    return {"@context": "https://schema.org", "@type": "ItemList", "name": CATS[k]["name"], "itemListElement": [{"@type": "ListItem", "position": i + 1, "url": BASE + p["slug"] + ".html", "name": p["name"]} for i, p in enumerate(bycat(k))]}
+def product_ld(p):
+    prod = {"@context": "https://schema.org", "@type": "Product", "name": p["name"], "brand": {"@type": "Brand", "name": p["maker"]}, "category": CATS[p["category"]]["name"], "url": BASE + p["slug"] + ".html", "description": p["summary"]}
+    if linked(p) and p["affiliate"].get("price"):
+        pr = p["affiliate"]["price"]
+        prod["offers"] = {"@type": "Offer", "price": str(pr["amount"]), "priceCurrency": pr["currency"], "url": p["affiliate"]["url"], "priceValidUntil": None}
+        del prod["offers"]["priceValidUntil"]
+    art = {"@context": "https://schema.org", "@type": "Article", "headline": p["name"] + ": " + S["glance"], "inLanguage": cfg["lang"], "datePublished": p["read"], "dateModified": p["read"], "author": AUTHOR, "publisher": AUTHOR, "mainEntityOfPage": BASE + p["slug"] + ".html", "about": {"@type": "Product", "name": p["name"]}, "citation": p["source"]}
+    return [prod, art]
+
+# -- index
+chips = "".join('<a class="chip k-%s" href="cat-%s.html">%s <span>%d</span></a>' % (k, k, e(CATS[k]["name"]), len(bycat(k))) for k in live_cats)
+ticker_items = "".join("<span>%s</span>" % e(t) for t in S["ticker"])
+ticker = '<div class="ticker" aria-label="%s"><div class="ticker-in"><div class="tk">%s</div><div class="tk" aria-hidden="true">%s</div></div></div>' % (e(S["new"]), ticker_items, ticker_items)
+spot = next((p for p in products if p["slug"] == S["b3_slug"]), products[0])
+cmpcat = next((k for k in live_cats if len(bycat(k)) >= 2), live_cats[0])
+banners = ('<div class="banners wrap">'
+  '<a class="banner b-new" href="#shelf"><span class="bk">%s</span><strong>%s</strong><span>%s</span></a>'
+  '<a class="banner b-cmp" href="compare.html"><span class="bk">%s</span><strong>%s</strong><span>%s</span></a>'
+  '<a class="banner b-spot" href="%s.html"><span class="bk">%s</span><strong>%s</strong><span>%s</span></a></div>') % (
+  e(S["b1_k"]), e(S["b1_h"]), e(S["b1_t"]), e(S["b2_k"]), e(S["b2_h"]), e(S["b2_t"]), spot["slug"], e(S["b3_k"]), e(S["b3_h"]), e(S["b3_t"]))
+mk_opts = '<option value="">%s</option>' % e(S["all_makers"]) + "".join('<option value="%s">%s</option>' % (e(m), e(m)) for m in makers)
+cat_btns = '<button type="button" class="fbtn on" data-cat="">%s</button>' % e(S["all"]) + "".join('<button type="button" class="fbtn k-%s" data-cat="%s">%s</button>' % (k, k, e(CATS[k]["name"])) for k in live_cats)
+filters = ('<form class="filters wrap" role="search" onsubmit="return false"><label class="srch"><span>%s</span><input id="q" type="search" placeholder="%s" autocomplete="off"></label>'
+           '<label class="mk"><span>%s</span><select id="mk">%s</select></label><div class="fbtns">%s</div><p class="count" id="count" aria-live="polite"></p></form>') % (
+           e(S["search"]), e(S["search_ph"]), e(S["maker"]), mk_opts, cat_btns)
+shelf = "".join('<section id="c-%s" class="cat k-%s" data-sec="%s"><div class="wrap"><h2><a href="cat-%s.html">%s</a></h2><p class="blurb">%s</p><div class="grid">%s</div></div></section>' % (
+    k, k, k, k, e(CATS[k]["name"]), e(CATS[k]["blurb"]), "".join(card(p) for p in bycat(k))) for k in live_cats)
+hero = ('<section class="hero"><span class="sh s1"></span><span class="sh s2"></span><span class="sh s3"></span><span class="sh s4"></span><div class="wrap hero-in"><p class="kick">%s</p><h1>%s</h1><p class="lead">%s</p><div class="chips">%s</div></div></section>') % (
+    e(S["hero_k"]), e(cfg["tagline"]), e(cfg["intro"]), chips)
+PAGES["index.html"] = shell(cfg["name"] + ": " + cfg["tagline"], cfg["intro"],
+    hero + ticker + banners + '<div id="shelf">' + DISC + filters + '<p class="none wrap" id="none" hidden>%s</p>' % e(S["none"]) + shelf + "</div>", "", "home")
+
+# -- category hubs + compare
+def compare_table(ps, k):
+    labels = CATS[k]["facts"]
+    head = "".join('<th scope="col" data-col="%d"><a href="%s.html">%s</a></th>' % (i, p["slug"], bdi(p["name"])) for i, p in enumerate(ps))
+    rows = ""
+    for j, lab in enumerate(labels):
+        cells = "".join('<td data-col="%d" class="v">%s</td>' % (i, bdi(p["facts"][j]) if p["facts"][j] else '<span class="ns">%s</span>' % e(S["not_stated"])) for i, p in enumerate(ps))
+        rows += '<tr><th scope="row">%s</th>%s</tr>' % (e(lab), cells)
+    src = "".join('<td data-col="%d"><a rel="noopener" href="%s">%s</a><br><span class="ns">%s %s</span></td>' % (i, e(p["source"]), e(S["maker_page"]), e(S["read_on"]), e(p["read"])) for i, p in enumerate(ps))
+    rows += '<tr><th scope="row">%s</th>%s</tr>' % (e(S["source"]), src)
+    toggles = "".join('<label class="tg"><input type="checkbox" class="coltog" data-col="%d" checked> %s</label>' % (i, bdi(p["name"])) for i, p in enumerate(ps))
+    return '<div class="toggles"><span>%s</span>%s</div><div class="tablewrap"><table class="cmp"><thead><tr><th scope="col"></th>%s</tr></thead><tbody>%s</tbody></table></div>' % (e(S["pick_cols"]), toggles, head, rows)
+
+for k in live_cats:
+    ps = bycat(k); c = CATS[k]
+    cl = ('<p><a class="btn ghost" href="compare-%s.html">%s: %s</a></p>' % (k, e(S["compare"]), e(c["name"]))) if len(ps) >= 2 else ""
+    body = ('<section class="cathead k-%s"><span class="sh s2"></span><span class="sh s3"></span><div class="wrap"><p class="crumb"><a href="index.html">%s</a></p><h1>%s</h1><p class="lead">%s</p>%s</div></section>' + DISC + '<div class="wrap"><div class="grid">%s</div></div>') % (
+        k, e(cfg["name"]), e(c["name"]), e(c["blurb"]), cl, "".join(card(p) for p in ps))
+    PAGES["cat-%s.html" % k] = shell(c["name"] + " | " + cfg["name"], c["blurb"], body, "cat-%s.html" % k, "hub", ld=[itemlist(k)], crumbs=[(c["name"], "cat-%s.html" % k)])
+    if len(ps) >= 2:
+        body = ('<section class="cathead k-%s"><span class="sh s2"></span><div class="wrap"><p class="crumb"><a href="index.html">%s</a> / <a href="cat-%s.html">%s</a></p><h1>%s: %s</h1><p class="lead">%s</p></div></section><div class="wrap">%s<p class="note">%s</p></div>') % (
+            k, e(cfg["name"]), k, e(c["name"]), e(S["compare_h"]), e(c["name"]), e(S["compare_lead"]), compare_table(ps, k), e(S["compare_note"]))
+        PAGES["compare-%s.html" % k] = shell(S["compare_h"] + ": " + c["name"] + " | " + cfg["name"], S["compare_lead"], body, "compare-%s.html" % k, "cmpage", crumbs=[(c["name"], "cat-%s.html" % k), (S["compare_h"], "compare-%s.html" % k)])
+body = '<section class="cathead k-all"><span class="sh s2"></span><div class="wrap"><h1>%s</h1><p class="lead">%s</p></div></section><div class="wrap"><ul class="cmplist">%s</ul></div>' % (
+    e(S["compare_h"]), e(S["compare_lead"]), "".join('<li class="k-%s"><a href="compare-%s.html"><strong>%s</strong><span>%d</span></a></li>' % (k, k, e(CATS[k]["name"]), len(bycat(k))) for k in live_cats if len(bycat(k)) >= 2))
+PAGES["compare.html"] = shell(S["compare_h"] + " | " + cfg["name"], S["compare_lead"], body, "compare.html", "hub", crumbs=[(S["compare_h"], "compare.html")])
+
+# -- product pages
 for p in products:
-    rows = "".join("<li>%s</li>" % e(s) for s in p["specs"])
-    body = ('<div class="wrap prod"><p class="crumb"><a href="index.html">%s</a> / %s</p><h1>%s</h1><p class="eyebrow">%s</p><p class="lead">%s</p>%s%s'
-            '<h2>%s</h2><ul class="specs">%s</ul><p class="note">%s</p>'
+    c = CATS[p["category"]]
+    glance = "".join('<div class="gl"><dt>%s</dt><dd>%s</dd></div>' % (e(lab), bdi(v) if v else '<span class="ns">%s</span>' % e(S["not_stated"])) for lab, v in zip(c["facts"], p["facts"]))
+    full = ""
+    if not p["_inherit"]:
+        full = '<h2>%s</h2><ul class="specs">%s</ul>' % (e(S["specs"]), "".join("<li>%s</li>" % e(s) for s in p["specs"]))
+    else:
+        full = '<p class="note">%s</p>' % e(S["full_on_maker"])
+    others = [q for q in bycat(p["category"]) if q["slug"] != p["slug"]]
+    cmpl = '<p><a class="btn ghost" href="compare-%s.html">%s</a></p>' % (p["category"], e(S["compare"] + ": " + c["name"])) if len(bycat(p["category"])) >= 2 else ""
+    body = ('<section class="cathead k-%s"><span class="sh s2"></span><div class="wrap"><p class="crumb"><a href="index.html">%s</a> / <a href="cat-%s.html">%s</a></p><h1>%s</h1><p class="eyebrow">%s</p></div></section>'
+            '<div class="wrap prod"><div class="prod-top"><div class="prod-pic">%s%s</div><div><p class="lead">%s</p>%s%s</div></div>'
+            '<h2>%s</h2><dl class="glance">%s</dl>%s<p class="note">%s</p>%s'
             '<h2>%s</h2><ul>%s</ul>'
-            '<p class="source">%s: <a rel="noopener" href="%s">%s</a>, %s %s.</p></div>') % (
-        e(cfg["name"]), e(p["name"]), e(p["name"]), e(p["maker"]), e(p["summary"]), status(p),
-        "" if linked(p) else '<p class="note">%s</p>' % e(S["status_review_note"]),
-        e(S["specs"]), rows, e(p["caveat"]), e(S["not_say"]), "".join("<li>%s</li>" % e(x) for x in S["not_say_items"]),
-        e(S["source"]), e(p["source"]), e(p["source"]), e(S["read_on"]), e(p["read"]))
-    if not linked(p):
-        body = body.replace('</p></div>', '</p><p class="source"><a class="btn ghost" rel="noopener" href="%s">%s</a></p></div>' % (e(p["source"]), e(S["maker_page"])), 1) if False else body
-    pages[p["slug"] + ".html"] = shell(p["name"] + " specification | " + cfg["name"], p["summary"], body, p["slug"] + ".html")
+            '<p class="source">%s: <a rel="noopener" href="%s">%s</a>, %s %s.</p><p><a class="btn ghost" rel="noopener" href="%s">%s</a></p></div>') % (
+        p["category"], e(cfg["name"]), p["category"], e(c["name"]), bdi(p["name"]), bdi(p["maker"]),
+        picture(p, True), credit_line(p), e(p["summary"]), status(p), "" if linked(p) else '<p class="note">%s</p>' % e(S["status_review_note"]),
+        e(S["glance"]), glance, full, e(p["caveat"]), cmpl,
+        e(S["not_say"]), "".join("<li>%s</li>" % e(x) for x in S["not_say_items"]),
+        e(S["source"]), e(p["source"]), e(p["source"]), e(S["read_on"]), e(p["read"]), e(p["source"]), e(S["maker_page"]))
+    body = body.replace('<div class="wrap prod">', '<div class="wrap prod"><p class="byline">%s %s. %s · %s <time datetime="%s">%s</time></p>' % (e(S["by"]), bdi(S["author_name"]), e(S["author_bio"]), e(S["updated"]), e(p["read"]), e(p["read"])), 1)
+    PAGES[p["slug"] + ".html"] = shell(p["name"] + " | " + cfg["name"], p["summary"], body, p["slug"] + ".html", "product", ld=product_ld(p), crumbs=[(c["name"], "cat-%s.html" % p["category"]), (p["name"], p["slug"] + ".html")])
 
-def text_page(key, title, paras):
-    b = '<div class="wrap prose"><h1>%s</h1>%s</div>' % (e(title), "".join("<h2>%s</h2><p>%s</p>" % (e(h), e(t)) if h else "<p>%s</p>" % e(t) for h, t in paras))
-    pages[key + ".html"] = shell(title + " | " + cfg["name"], paras[0][1][:150], b, key + ".html")
-text_page("how-we-pick", S["how"], [
- ("", "Each product here is taken from the maker's own product page. We read the page in full and copy the specification as it is printed. The page address and the date we read it sit at the bottom of every product page."),
- ("What we leave out", "We do not print a price unless we read it from a seller's page on the day and can show the date. We do not give star ratings or scores, because we have not measured anything ourselves. We do not repeat a maker's speed claims as if they were test results."),
- ("What we choose to list", "We choose products with a published specification, from makers who document them in public. If a page does not state a fact, our page says it is not stated."),
- ("Corrections", "Makers change their pages. The read date tells you how old our copy is. If a page here is out of date, trust the maker's page over ours.")])
-text_page("disclosure", S["disclosure"], [
- ("", "Some product pages may carry a link to a seller. If you buy through one of those links the seller may pay us a commission. It costs you nothing extra."),
- ("Right now", "No seller link on this site is live. Every product is a review only, with no Buy button. When a seller programme approves this site, the products it covers will gain a link marked as a seller link and a price with the date we read it."),
- ("What a commission does not change", "A product is listed because it has a published specification, not because it pays. A product with no link stays on the shelf.")])
-text_page("privacy", S["privacy"], [
- ("", "This site does not use cookies, analytics, advertising scripts, fonts or other resources from outside its own address. Nothing you do on it is sent anywhere by the site."),
- ("Hosting", "The site is hosted on GitHub Pages. GitHub logs visitor IP addresses for security and operation under its own privacy statement. We do not see or use those logs."),
- ("Links out", "When you follow a link to a maker or a seller, that site has its own privacy practice.")])
-text_page("about", S["about"], [
- ("", "Open Shelf is one site in the One World network. It is built from a template that makes one storefront per country, each in its own language, each listing only products that country's buyers can read about from the maker."),
- ("Who writes", "The pages are written and checked inside the One World network from the maker's own pages. They are not copied from a store, a review site or a marketplace.")])
+# -- text pages
+def text_page(key):
+    t = cfg["pages"][key]; paras = t["paras"]
+    b = '<section class="cathead k-all"><span class="sh s2"></span><div class="wrap"><h1>%s</h1></div></section><div class="wrap prose">%s</div>' % (e(t["title"]), "".join("<h2>%s</h2><p>%s</p>" % (e(h), e(x)) if h else "<p>%s</p>" % e(x) for h, x in paras))
+    PAGES[key + ".html"] = shell(t["title"] + " | " + cfg["name"], paras[0][1][:150], b, key + ".html", "text", crumbs=[(t["title"], key + ".html")])
+for key in cfg["pages"]: text_page(key)
+cr = "".join('<li><a href="%s.html">%s</a>: %s %s, %s, <a rel="noopener" href="%s">%s</a></li>' % (p["slug"], bdi(p["name"]), e(S["credit_by"]), bdi(IMG[p["slug"]]["author"]), bdi(IMG[p["slug"]]["license"]), e(IMG[p["slug"]]["page"]), e(S["credit_lic"])) for p in products if p["slug"] in IMG)
+PAGES["credits.html"] = shell(S["credits"] + " | " + cfg["name"], S["credit_intro"], '<section class="cathead k-all"><span class="sh s2"></span><div class="wrap"><h1>%s</h1></div></section><div class="wrap prose"><p>%s</p><ul>%s</ul></div>' % (e(S["credits"]), e(S["credit_intro"]), cr), "credits.html", "text", crumbs=[(S["credits"], "credits.html")])
 
-for name, content in pages.items():
-    open(os.path.join(OUT, name), "w", encoding="utf-8").write(content)
-urls = list(pages)
+for name, content in PAGES.items(): open(os.path.join(OUT, name), "w", encoding="utf-8").write(content)
+for f in ["style.css", "app.js", "favicon.svg"] + ["art-%s.svg" % k for k in CATS]:
+    shutil.copy(os.path.join(ROOT, "assets", f), os.path.join(OUT, f))
+for p in products:
+    m = IMG.get(p["slug"])
+    if m: shutil.copy(os.path.join(ROOT, m["file"]), os.path.join(OUT, "img", os.path.basename(m["file"])))
+urls = list(PAGES)
 open(os.path.join(OUT, "sitemap.xml"), "w", encoding="utf-8").write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">' + "".join("<url><loc>%s%s</loc><lastmod>%s</lastmod></url>" % (BASE, "" if u == "index.html" else u, TODAY) for u in urls) + "</urlset>\n")
 open(os.path.join(OUT, "robots.txt"), "w").write("User-agent: *\nAllow: /\nSitemap: %ssitemap.xml\n" % BASE)
-print("built", len(pages), "pages for", SITE_ID)
+print("built", len(PAGES), "pages for", SITE_ID)

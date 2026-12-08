@@ -20,7 +20,162 @@
     "5V/5A USB-C power with Power Delivery support",
     "40-pin header, real-time clock, power button"
    ],
+   "facts": [
+    "BCM2712, quad-core Cortex-A76, 2.4GHz",
+    "1GB, 2GB, 4GB, 8GB or 16GB LPDDR4X-4267",
+    "Dual-band 802.11ac, Bluetooth 5.0, BLE",
+    "2 x USB 3.0, 2 x USB 2.0",
+    "Dual 4Kp60 HDMI"
+   ],
    "caveat": "The maker's page says Raspberry Pi OS Trixie and the legacy Bookworm work on it, and versions older than Bookworm do not."
+  },
+  {
+   "slug": "raspberry-pi-4-model-b",
+   "name": "Raspberry Pi 4 Model B",
+   "maker": "Raspberry Pi",
+   "category": "single-board",
+   "source": "https://www.raspberrypi.com/products/raspberry-pi-4-model-b/",
+   "read": "2026-12-08",
+   "summary": "A single-board computer with a Broadcom BCM2711 quad-core Cortex-A72 at 1.8GHz and 1GB to 8GB of LPDDR4 memory depending on model.",
+   "specs": [
+    "Broadcom BCM2711, quad-core Cortex-A72 (ARM v8) 64-bit SoC at 1.8GHz",
+    "1GB, 2GB, 3GB, 4GB or 8GB LPDDR4-3200 SDRAM (depending on model)",
+    "2.4 GHz and 5.0 GHz IEEE 802.11ac wireless, Bluetooth 5.0, BLE",
+    "Gigabit Ethernet",
+    "2 USB 3.0 ports and 2 USB 2.0 ports",
+    "2 x micro-HDMI ports (up to 4kp60 supported)",
+    "2-lane MIPI DSI display port and 2-lane MIPI CSI camera port",
+    "H.265 (4kp60 decode), H264 (1080p60 decode, 1080p30 encode)",
+    "OpenGL ES 3.1, Vulkan 1.0",
+    "5V DC via USB-C (minimum 3A) or via the GPIO header (minimum 3A)",
+    "PoE enabled (needs a separate PoE HAT)",
+    "Operating temperature 0 to 50 degrees C ambient"
+   ],
+   "facts": [
+    "BCM2711, quad-core Cortex-A72, 1.8GHz",
+    "1GB, 2GB, 3GB, 4GB or 8GB LPDDR4-3200 (depending on model)",
+    "2.4 and 5.0GHz 802.11ac, Bluetooth 5.0, BLE",
+    "2 x USB 3.0, 2 x USB 2.0",
+    "2 x micro-HDMI, up to 4kp60"
+   ],
+   "caveat": "The page notes that a good quality 2.5A supply can be used if USB peripherals draw less than 500mA in total."
+  },
+  {
+   "slug": "raspberry-pi-3-model-b-plus",
+   "name": "Raspberry Pi 3 Model B+",
+   "maker": "Raspberry Pi",
+   "category": "single-board",
+   "source": "https://www.raspberrypi.com/products/raspberry-pi-3-model-b-plus/",
+   "read": "2026-12-08",
+   "summary": "The final revision of the Raspberry Pi 3 range, with a 1.4GHz Cortex-A53 and 1GB of LPDDR2 memory.",
+   "specs": [
+    "Broadcom BCM2837B0, Cortex-A53 (ARMv8) 64-bit SoC at 1.4GHz",
+    "1GB LPDDR2 SDRAM",
+    "2.4GHz and 5GHz IEEE 802.11.b/g/n/ac wireless LAN, Bluetooth 4.2, BLE",
+    "Gigabit Ethernet over USB 2.0 (maximum throughput 300 Mbps)",
+    "Extended 40-pin GPIO header",
+    "Full-size HDMI",
+    "4 USB 2.0 ports",
+    "CSI camera port and DSI display port",
+    "5V/2.5A DC power input",
+    "PoE support (needs a separate PoE HAT)"
+   ],
+   "facts": [
+    "BCM2837B0, Cortex-A53, 1.4GHz",
+    "1GB LPDDR2",
+    "2.4 and 5GHz 802.11 b/g/n/ac, Bluetooth 4.2, BLE",
+    "4 x USB 2.0",
+    "Full-size HDMI"
+   ],
+   "caveat": "The maker's page calls this the final revision in the Raspberry Pi 3 range."
+  },
+  {
+   "slug": "raspberry-pi-zero-2-w",
+   "name": "Raspberry Pi Zero 2 W",
+   "maker": "Raspberry Pi",
+   "category": "single-board",
+   "source": "https://www.raspberrypi.com/products/raspberry-pi-zero-2-w/",
+   "read": "2026-12-08",
+   "summary": "A 65mm x 30mm board with a 1GHz quad-core Cortex-A53 and 512MB of memory, with 2.4GHz wireless.",
+   "specs": [
+    "1GHz quad-core 64-bit Arm Cortex-A53 CPU",
+    "512MB SDRAM",
+    "2.4GHz 802.11 b/g/n wireless LAN",
+    "Bluetooth 4.2, BLE, onboard antenna",
+    "Mini HDMI port and micro USB On-The-Go port",
+    "microSD card slot, CSI-2 camera connector",
+    "HAT-compatible 40-pin header footprint (unpopulated)",
+    "H.264, MPEG-4 decode (1080p30); H.264 encode (1080p30)",
+    "OpenGL ES 1.1, 2.0 graphics",
+    "Micro USB power",
+    "65mm x 30mm"
+   ],
+   "facts": [
+    "1GHz quad-core Cortex-A53",
+    "512MB SDRAM",
+    "2.4GHz 802.11 b/g/n, Bluetooth 4.2, BLE",
+    "1 x micro USB OTG",
+    "Mini HDMI"
+   ],
+   "caveat": "The 40-pin header is a footprint, not a fitted header, according to the page."
+  },
+  {
+   "slug": "raspberry-pi-zero-w",
+   "name": "Raspberry Pi Zero W",
+   "maker": "Raspberry Pi",
+   "category": "single-board",
+   "source": "https://www.raspberrypi.com/products/raspberry-pi-zero-w/",
+   "read": "2026-12-08",
+   "summary": "A small board with a 1GHz single-core CPU and 512MB of RAM, with 802.11 b/g/n wireless and Bluetooth 4.1.",
+   "specs": [
+    "802.11 b/g/n wireless LAN",
+    "Bluetooth 4.1 and Bluetooth Low Energy (BLE)",
+    "1GHz, single-core CPU",
+    "512MB RAM",
+    "Mini HDMI port and micro USB On-The-Go port",
+    "Micro USB power",
+    "HAT-compatible 40-pin header",
+    "Composite video and reset headers",
+    "CSI camera connector"
+   ],
+   "facts": [
+    "1GHz single-core",
+    "512MB",
+    "802.11 b/g/n, Bluetooth 4.1, BLE",
+    "1 x micro USB OTG",
+    "Mini HDMI"
+   ],
+   "caveat": "The maker's page states it will remain in production until at least January 2030."
+  },
+  {
+   "slug": "raspberry-pi-500",
+   "name": "Raspberry Pi 500",
+   "maker": "Raspberry Pi",
+   "category": "single-board",
+   "source": "https://www.raspberrypi.com/products/raspberry-pi-500/",
+   "read": "2026-12-08",
+   "summary": "A computer built into a compact keyboard, with a 2.4GHz quad-core Cortex-A76, 8GB of memory and a 32GB microSD card included.",
+   "specs": [
+    "2.4GHz quad-core 64-bit Arm Cortex-A76 CPU, 512KB per-core L2 caches and a 2MB shared L3 cache",
+    "8GB LPDDR4X-4267 SDRAM",
+    "Dual-band IEEE 802.11b/g/n/ac Wi-Fi, Bluetooth 5.0, BLE",
+    "32GB Class A2 microSD included",
+    "Gigabit Ethernet",
+    "2 x USB 3.0 and 1 x USB 2.0 port",
+    "Horizontal 40-pin GPIO header",
+    "2 x micro HDMI (up to 4Kp60), H.265 4Kp60 decode",
+    "OpenGL ES 3.1, Vulkan 1.3",
+    "78-, 79- or 83-key compact keyboard depending on regional variant",
+    "5V DC via USB connector"
+   ],
+   "facts": [
+    "2.4GHz quad-core Cortex-A76",
+    "8GB LPDDR4X-4267",
+    "Dual-band 802.11b/g/n/ac, Bluetooth 5.0, BLE",
+    "2 x USB 3.0, 1 x USB 2.0",
+    "2 x micro HDMI, up to 4Kp60"
+   ],
+   "caveat": "The keyboard layout depends on the regional variant, so check which one you are looking at."
   },
   {
    "slug": "raspberry-pi-pico-2",
@@ -29,7 +184,7 @@
    "category": "microcontroller",
    "source": "https://www.raspberrypi.com/products/raspberry-pi-pico-2/",
    "read": "2026-12-08",
-   "summary": "A microcontroller board built on the RP2350. The wireless variant, Pico 2 W, adds 2.4GHz 802.11n and Bluetooth 5.2. It is a microcontroller board, programmed in C/C++ or MicroPython, not a computer that runs a desktop system.",
+   "summary": "A microcontroller board built on the RP2350. The wireless variant, Pico 2 W, adds 2.4GHz 802.11n and Bluetooth 5.2. It is programmed in C/C++ or MicroPython, not a computer that runs a desktop system.",
    "specs": [
     "Dual Arm Cortex-M33 or dual Hazard3 RISC-V processors at 150MHz",
     "520 KB on-chip SRAM, 4 MB on-board QSPI flash",
@@ -40,7 +195,193 @@
     "12 x PIO state machines",
     "Operating temperature -20C to +85C, input voltage 1.8 to 5.5V DC"
    ],
+   "facts": [
+    "RP2350: dual Cortex-M33 or dual Hazard3 RISC-V",
+    "150MHz",
+    "520 KB",
+    "4 MB QSPI",
+    "Pico 2 W only: 2.4GHz 802.11n, Bluetooth 5.2"
+   ],
    "caveat": "Wireless is only on the W variant."
+  },
+  {
+   "slug": "raspberry-pi-pico",
+   "name": "Raspberry Pi Pico",
+   "maker": "Raspberry Pi",
+   "category": "microcontroller",
+   "source": "https://www.raspberrypi.com/products/raspberry-pi-pico/",
+   "read": "2026-12-08",
+   "summary": "A 21 mm x 51 mm microcontroller board built on the RP2040, with wireless on the W and WH variants only.",
+   "specs": [
+    "21 mm x 51 mm form factor",
+    "RP2040 microcontroller chip designed by Raspberry Pi",
+    "Dual-core Arm Cortex-M0+ processor, flexible clock up to 133 MHz",
+    "264kB on-chip SRAM, 2MB on-board QSPI flash",
+    "2.4GHz 802.11n wireless LAN and Bluetooth 5.2 (Pico W and WH only)",
+    "26 multifunction GPIO pins, including 3 analogue inputs",
+    "2 x UART, 2 x SPI, 2 x I2C, 16 x PWM channels",
+    "8 x PIO state machines",
+    "Supported input voltage 1.8 to 5.5V DC",
+    "Operating temperature -20C to +85C (Pico and Pico H); -20C to +70C (Pico W and Pico WH)"
+   ],
+   "facts": [
+    "RP2040: dual-core Cortex-M0+",
+    "up to 133MHz",
+    "264kB",
+    "2MB QSPI",
+    "Pico W and WH only: 2.4GHz 802.11n, Bluetooth 5.2"
+   ],
+   "caveat": "There are four variants (Pico, Pico H, Pico W, Pico WH). Only W and WH have wireless."
+  },
+  {
+   "slug": "arduino-uno-r4-wifi",
+   "name": "Arduino UNO R4 WiFi",
+   "maker": "Arduino",
+   "category": "microcontroller",
+   "source": "https://docs.arduino.cc/hardware/uno-r4-wifi/",
+   "read": "2026-12-08",
+   "summary": "An UNO-format board designed around the Renesas RA4M1 (Arm Cortex-M4) with an ESP32-S3 module for Wi-Fi and Bluetooth, a 12x8 LED matrix and a Qwiic connector.",
+   "specs": [
+    "Renesas RA4M1 (Arm Cortex-M4) at 48 MHz with 32 kB SRAM and 256 kB flash",
+    "Features an RTC, a DAC (12-bit) and a CAN bus, with USB HID support",
+    "ESP32-S3 for Wi-Fi and Bluetooth, separately programmable through a header",
+    "12x8 LED matrix and a Qwiic connector",
+    "5 V operating voltage",
+    "Input voltage 6-24 V through the VIN pin or the barrel jack",
+    "3 months of Cloud Maker plan included"
+   ],
+   "facts": [
+    "Renesas RA4M1 (Arm Cortex-M4), plus ESP32-S3 for wireless",
+    "48 MHz",
+    "32 kB",
+    "256 kB",
+    "Wi-Fi and Bluetooth through the ESP32-S3"
+   ],
+   "caveat": "The tech-specs tab of the maker's page is not part of the text we could read, so only the facts stated in the page's main text are listed."
+  },
+  {
+   "slug": "arduino-uno-r4-minima",
+   "name": "Arduino UNO R4 Minima",
+   "maker": "Arduino",
+   "category": "microcontroller",
+   "source": "https://docs.arduino.cc/hardware/uno-r4-minima/",
+   "read": "2026-12-08",
+   "summary": "The first UNO board with a 32-bit microcontroller, the Renesas RA4M1, running at 5 V.",
+   "specs": [
+    "Renesas RA4M1 (Arm Cortex-M4), 5 V operating voltage",
+    "14 digital I/O, 6 analog inputs with up to 14-bit resolution",
+    "48 MHz clock, 32 kB SRAM, 256 kB flash and 8 kB EEPROM",
+    "DAC (12-bit), RTC, and USB HID for keyboard and mouse emulation",
+    "USB-C connector",
+    "VIN supports 6-24 V",
+    "CAN bus (needs an external transceiver)"
+   ],
+   "facts": [
+    "Renesas RA4M1 (Arm Cortex-M4)",
+    "48 MHz",
+    "32 kB",
+    "256 kB (plus 8 kB EEPROM)",
+    null
+   ],
+   "caveat": "The page does not list wireless."
+  },
+  {
+   "slug": "arduino-nano-esp32",
+   "name": "Arduino Nano ESP32",
+   "maker": "Arduino",
+   "category": "microcontroller",
+   "source": "https://docs.arduino.cc/hardware/nano-esp32/",
+   "read": "2026-12-08",
+   "summary": "A Nano-format board with an ESP32-S3 chip inside a u-blox NORA-W106 module, USB-C and 16 MB of flash.",
+   "specs": [
+    "u-blox NORA-W106 module with an ESP32-S3 chip",
+    "16 MB (128 Mbit) of flash",
+    "Wi-Fi and Bluetooth (5.0 and above)",
+    "USB-C connector",
+    "Supports MicroPython and Arduino Cloud",
+    "Supports debugging with no additional hardware and the ESP-NOW protocol"
+   ],
+   "facts": [
+    "ESP32-S3 in a u-blox NORA-W106 module",
+    null,
+    null,
+    "16 MB (128 Mbit)",
+    "Wi-Fi and Bluetooth (5.0 and above)"
+   ],
+   "caveat": "Clock speed and SRAM are not stated in the text we could read."
+  },
+  {
+   "slug": "arduino-nano-33-ble",
+   "name": "Arduino Nano 33 BLE",
+   "maker": "Arduino",
+   "category": "microcontroller",
+   "source": "https://docs.arduino.cc/hardware/nano-33-ble/",
+   "read": "2026-12-08",
+   "summary": "A Nano-format board built on the nRF52840 with 1MB of CPU flash and a 9-axis IMU. The maker's page marks it End of Life.",
+   "specs": [
+    "nRF52840 microcontroller, 1MB CPU flash",
+    "Bluetooth 5 Low Energy module from u-blox with an internal antenna",
+    "LSM9DS1 9-axis IMU (3D accelerometer, gyroscope, magnetometer)",
+    "Runs Arm Mbed OS, MicroPython supported",
+    "Shares its pinout with the classic Arduino Nano"
+   ],
+   "facts": [
+    "nRF52840",
+    null,
+    null,
+    "1MB CPU flash",
+    "Bluetooth 5 Low Energy"
+   ],
+   "caveat": "The maker's page labels this board End of Life."
+  },
+  {
+   "slug": "arduino-nano-rp2040-connect",
+   "name": "Arduino Nano RP2040 Connect",
+   "maker": "Arduino",
+   "category": "microcontroller",
+   "source": "https://docs.arduino.cc/hardware/nano-rp2040-connect/",
+   "read": "2026-12-08",
+   "summary": "A Nano-format board with the Raspberry Pi RP2040 and a u-blox Nina W102 module for Wi-Fi and Bluetooth. The maker's page marks it End of Life.",
+   "specs": [
+    "Raspberry Pi RP2040, dual-core 32-bit Arm Cortex-M0+ clocked at 133 MHz",
+    "u-blox Nina W102 module for Bluetooth and Wi-Fi",
+    "LSM6DSOX 6-axis IMU with a machine learning core",
+    "MP34DT06JTR omnidirectional microphone, RGB LED",
+    "MicroPython support"
+   ],
+   "facts": [
+    "RP2040: dual-core Cortex-M0+",
+    "133 MHz",
+    null,
+    null,
+    "Wi-Fi and Bluetooth (u-blox Nina W102)"
+   ],
+   "caveat": "The maker's page labels this board End of Life."
+  },
+  {
+   "slug": "arduino-nicla-vision",
+   "name": "Arduino Nicla Vision",
+   "maker": "Arduino",
+   "category": "microcontroller",
+   "source": "https://docs.arduino.cc/hardware/nicla-vision/",
+   "read": "2026-12-08",
+   "summary": "A standalone camera board with a 2MP colour camera, a 6-axis motion sensor, a microphone and a distance sensor, built around an STM32H747AII6.",
+   "specs": [
+    "STM32H747AII6 dual Arm Cortex-M7 up to 480 MHz plus M4 up to 240 MHz",
+    "2MP colour camera (GC2145)",
+    "LSM6DSOXTR 6-axis IMU",
+    "MP34DT06JTR omnidirectional digital MEMS microphone",
+    "Distance sensor, WiFi and BLE, can be battery powered",
+    "MicroPython support"
+   ],
+   "facts": [
+    "STM32H747AII6: dual Cortex-M7 plus M4",
+    "M7 up to 480 MHz, M4 up to 240 MHz",
+    null,
+    null,
+    "WiFi and BLE"
+   ],
+   "caveat": "SRAM and flash sizes are not stated in the text we could read."
   },
   {
    "slug": "raspberry-pi-camera-module-3",
@@ -59,7 +400,94 @@
     "IR cut filter integrated in standard variants, absent in NoIR variants",
     "25 x 24 x 11.5mm (12.4mm high for Wide), 200mm ribbon cable"
    ],
-   "caveat": "There are four variants: standard, NoIR, Wide and NoIR Wide. Check which one you are looking at."
+   "facts": [
+    "Sony IMX708",
+    "11.9 megapixels",
+    "75 degrees (120 degrees for Wide)",
+    "1080p50, 720p120",
+    "Phase Detection Autofocus"
+   ],
+   "caveat": "There are four variants: standard, NoIR, Wide and NoIR Wide."
+  },
+  {
+   "slug": "raspberry-pi-high-quality-camera",
+   "name": "Raspberry Pi High Quality Camera",
+   "maker": "Raspberry Pi",
+   "category": "camera",
+   "source": "https://www.raspberrypi.com/products/raspberry-pi-high-quality-camera/",
+   "read": "2026-12-08",
+   "summary": "A 12.3-megapixel camera board that takes interchangeable lenses, in M12 and CS mount variants.",
+   "specs": [
+    "Sony IMX477R stacked, back-illuminated sensor, 12.3 megapixels, 7.9 mm diagonal, 1.55 x 1.55 micrometre pixels",
+    "Output RAW12/10/8",
+    "Back focus length 2.6mm-11.8mm (M12 variant), 12.5mm-22.4mm (CS variant)",
+    "Lens sensor format 1/2.3 inch (7.9mm) or larger",
+    "IR cut filter integrated, 200 mm ribbon cable",
+    "1/4 inch-20 tripod mount",
+    "Video modes 1080p50, 720p120"
+   ],
+   "facts": [
+    "Sony IMX477R",
+    "12.3 megapixels",
+    null,
+    "1080p50, 720p120",
+    "Set by the lens you fit (lens not covered on the page)"
+   ],
+   "caveat": "The page says the Zero models need a different camera cable from the one supplied."
+  },
+  {
+   "slug": "raspberry-pi-ai-camera",
+   "name": "Raspberry Pi AI Camera",
+   "maker": "Raspberry Pi",
+   "category": "camera",
+   "source": "https://www.raspberrypi.com/products/ai-camera/",
+   "read": "2026-12-08",
+   "summary": "A 12.3 MP camera module built around the Sony IMX500 intelligent vision sensor with a neural network accelerator.",
+   "specs": [
+    "12.3 MP Sony IMX500 Intelligent Vision Sensor with a neural network accelerator",
+    "2x2 binned 2028x1520 10-bit at 30fps; full resolution 4056x3040 10-bit at 10fps",
+    "7.857 mm sensor size, 1.55 x 1.55 micrometre pixels",
+    "78.3 (+/-3) degree field of view with manual/mechanical adjustable focus, F1.79",
+    "25 x 24 x 11.9 mm module",
+    "Integrated RP2040 for neural network firmware management",
+    "Works with all Raspberry Pi models, standard camera connector cable",
+    "Video mode 1080p30"
+   ],
+   "facts": [
+    "Sony IMX500",
+    "12.3 MP",
+    "78.3 (+/-3) degrees",
+    "1080p30",
+    "Manual/mechanical adjustable focus"
+   ],
+   "caveat": "The page lists framerates for two readout modes, 30fps binned and 10fps at full resolution."
+  },
+  {
+   "slug": "raspberry-pi-global-shutter-camera",
+   "name": "Raspberry Pi Global Shutter Camera",
+   "maker": "Raspberry Pi",
+   "category": "camera",
+   "source": "https://www.raspberrypi.com/products/raspberry-pi-global-shutter-camera/",
+   "read": "2026-12-08",
+   "summary": "A 1.58-megapixel colour camera with a global shutter sensor and CS/C lens mounts.",
+   "specs": [
+    "Sony IMX296LQR-C sensor, 1.58 megapixels (colour), 6.3mm diagonal, 3.45 x 3.45 micrometre pixels",
+    "Output RAW10",
+    "Back focus length adjustable (12.5-22.4mm), CS-Mount and C-Mount (C-CS adapter included)",
+    "IR cut filter integrated, 150mm ribbon cable",
+    "38 x 38 x 19.8mm, 34g (41g with adapter and dust cap)",
+    "1/4 inch-20 tripod mount",
+    "Video modes up to 1456 x 1088 at 60Hz",
+    "Included: C-CS mount adapter, screwdriver"
+   ],
+   "facts": [
+    "Sony IMX296LQR-C",
+    "1.58 megapixels (colour)",
+    null,
+    "Up to 1456 x 1088 at 60Hz",
+    null
+   ],
+   "caveat": "Resolution is 1.58 megapixels, much lower than the other cameras on this shelf."
   },
   {
    "slug": "framework-laptop-13",
@@ -79,7 +507,94 @@
     "296.63 x 228.98 x 15.85mm, under 1.3kg",
     "Expansion Card ports, chosen by the buyer"
    ],
+   "facts": [
+    "13.5 inch 3:2, 2.2K or 2.8K, matte",
+    "AMD Ryzen AI 300 Series, up to 12 cores",
+    "96GB DDR5",
+    "8TB (standard M.2 SSD)",
+    "Under 1.3kg"
+   ],
    "caveat": "The maker's page is for the current model on the day it was read. Other generations exist and are not covered here."
+  },
+  {
+   "slug": "framework-laptop-16",
+   "name": "Framework Laptop 16",
+   "maker": "Framework",
+   "category": "laptop",
+   "source": "https://frame.work/laptop16",
+   "read": "2026-12-08",
+   "summary": "A 16 inch laptop with an upgradeable graphics module, AMD Ryzen AI 300 Series processors and a choice of NVIDIA GeForce RTX 5070 or AMD Radeon RX 7700S graphics.",
+   "specs": [
+    "AMD Ryzen AI 300 Series, up to 12 cores, boost up to 5.1 GHz (Ryzen AI 9 HX 370)",
+    "2560x1600 display, 100% DCI-P3, up to 165Hz variable refresh, 500nit",
+    "Up to 96GB DDR5 across two SO-DIMM slots",
+    "Up to 10TB across two SSDs, plus 16TB more with a Dual M.2 Adapter in the Expansion Bay",
+    "Graphics: NVIDIA GeForce RTX 5070 Laptop GPU or AMD Radeon RX 7700S",
+    "85Wh battery, 240W USB-C power adapter",
+    "356.58 x 270.00 x 17.95mm, 2.1kg with Expansion Bay Shell; 356.58 x 290.20 x 20.95mm, 2.4kg with Graphics Module",
+    "6 Expansion Card slots, hardware privacy switches, AMD RZ717 Wi-Fi 7"
+   ],
+   "facts": [
+    "2560x1600, up to 165Hz, 500nit",
+    "AMD Ryzen AI 300 Series, up to 12 cores",
+    "96GB DDR5",
+    "10TB across two SSDs",
+    "2.1kg (Expansion Bay Shell), 2.4kg (Graphics Module)"
+   ],
+   "caveat": "The page quotes the maker's own benchmark comparisons. We do not repeat them."
+  },
+  {
+   "slug": "framework-laptop-12",
+   "name": "Framework Laptop 12",
+   "maker": "Framework",
+   "category": "laptop",
+   "source": "https://frame.work/laptop12",
+   "read": "2026-12-08",
+   "summary": "A 12.2 inch convertible touchscreen laptop with Intel Core Series 3 processors, two Thunderbolt 4 ports and pre-installed Fedora or a DIY Edition.",
+   "specs": [
+    "12.2 inch touchscreen, 1920x1200, over 400nit, USI 2.0 stylus support",
+    "Intel Core Series 3 processors up to 4.8GHz, 2P + 4 LPE cores",
+    "Up to 64GB DDR5 with a single SO-DIMM slot",
+    "Up to 2TB M.2 2230 NVMe SSDs",
+    "4 Expansion Card slots including 2x Thunderbolt 4 and a 3.5mm audio jack",
+    "Wi-Fi 7 with an upgradeable Intel BE213 card",
+    "360-degree hinge: clamshell, tent and tablet modes",
+    "Pre-built with Fedora, or DIY Edition; tested to MIL-STD-810"
+   ],
+   "facts": [
+    "12.2 inch touchscreen, 1920x1200, over 400nit",
+    "Intel Core Series 3, up to 4.8GHz",
+    "64GB DDR5",
+    "2TB (M.2 2230)",
+    null
+   ],
+   "caveat": "Weight is not in the part of the page we read."
+  },
+  {
+   "slug": "framework-desktop",
+   "name": "Framework Desktop",
+   "maker": "Framework",
+   "category": "desktop",
+   "source": "https://frame.work/desktop",
+   "read": "2026-12-08",
+   "summary": "A 4.5L workstation built on a standard Mini-ITX mainboard, with up to 192GB of LPDDR5X memory and the AMD Ryzen AI Max+ PRO 495.",
+   "specs": [
+    "AMD Ryzen AI Max+ PRO 495: 16 Zen 5 CPU cores, 40-CU GPU, 256-bit memory bus",
+    "32GB, 64GB, 128GB and 192GB LPDDR5X memory options",
+    "4.5L case, standard Mini-ITX mainboard, FlexATX power supply, 120mm CPU fan",
+    "Dual M.2 2280 slots",
+    "Rear I/O: 1x HDMI, 2x USB-C (USB4), 2x DisplayPort, 2x USB-A, 1x 5Gbit Ethernet, 1x 3.5mm audio",
+    "2 front Expansion Card slots",
+    "Pre-installed Fedora on pre-built, or DIY Edition with your own OS"
+   ],
+   "facts": [
+    "AMD Ryzen AI Max+ PRO 495, 16 Zen 5 cores",
+    "32GB, 64GB, 128GB or 192GB LPDDR5X",
+    "Dual M.2 2280",
+    "4.5L",
+    "1x 5Gbit Ethernet"
+   ],
+   "caveat": "The maker's page includes its own model-speed table. We do not repeat it, because we have not run it."
   }
  ]
 }
