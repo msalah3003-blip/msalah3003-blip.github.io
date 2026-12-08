@@ -1,9 +1,10 @@
 {
  "schema": "empire.plan/5",
- "generated_at": "2026-12-08T23:21:30+00:00",
+ "generated_at": "2026-12-08T23:42:58+00:00",
  "source": {
   "file_url": "https://files.instinct.com/izwap8et57yy",
-  "note": "regenerated on every publish"
+  "file_revision": "filerevision-01M9C0JYYNP45752616MXS1YPX",
+  "file_generation": "19"
  },
  "states_legend": [
   "شغال",
@@ -11,28 +12,6 @@
   "واقف على قراره",
   "متوقف"
  ],
- "counts": {
-  "states_legend": 4,
-  "start": 3,
-  "stages": 15,
-  "plans": 9,
-  "plans_extra": 16,
-  "products": 19,
-  "promo": 10,
-  "ai": 1,
-  "apps": 3,
-  "subscriptions": 8,
-  "ip": 2,
-  "ops": 5,
-  "devices": 6,
-  "sites": 16,
-  "age_policy": 5,
-  "cadence": 8,
-  "series": 1,
-  "events": 1,
-  "state": 15,
-  "how": 16
- },
  "start": [
   {
    "id": 1,
@@ -1037,7 +1016,7 @@
    "title": "Payoneer",
    "state": "محجوب علينا: محتاج تحقق هوية (KYC) يقدّمه هو.",
    "owner": "",
-   "cadence": "",
+   "cadence": "متوقف",
    "fields": {
     "opens": "استلام فلوس من المنصات اللي بتدفع من بره، وسحبها.",
     "price": "لسه مقروء من المزود."
@@ -1046,12 +1025,12 @@
   {
    "id": 2,
    "title": "Stripe",
-   "state": "محجوب علينا: محتاج تحقق تجاري وهوية.",
+   "state": "مش مسار دفع: الحساب اللي موجود sandbox تجريبي (Test mode) مربوط بـVocal، عملته USD وبلده United States، والإيميل والموبايل مش متأكدين، ومفيش بنك ولا تحويلات ولا مفاتيح غير test. ومفيش نسخة live من الدخول ده خالص. ومصر مش من الدول اللي Stripe بتشتغل فيها كتاجر.",
    "owner": "",
-   "cadence": "",
+   "cadence": "متوقف",
    "fields": {
-    "opens": "استلام مدفوعات على الموقع مباشرة.",
-    "price": "لسه مقروء من المزود."
+    "opens": "مسار دفع حقيقي على الموقع.",
+    "price": "لسه مقروء من المزود — ومينفعش نخطط على أساس «هنفعّله بعدين» من غير ما نسأل Stripe أو Vocal الأول."
    }
   },
   {
@@ -1059,7 +1038,7 @@
    "title": "حساب مطوّر Google Play",
    "state": "مش مستخدم. الأبليكيشن بيتوزع APK من قناة التحديث بس.",
    "owner": "",
-   "cadence": "",
+   "cadence": "متوقف",
    "fields": {
     "opens": "نشر الأبليكيشن والألعاب على متجر، ودخل إعلانات من التطبيقات.",
     "price": "لسه مقروء من المزود."
@@ -1070,7 +1049,7 @@
    "title": "Canva Pro",
    "state": "موقوف في السجل، بنستخدم المجاني.",
    "owner": "",
-   "cadence": "",
+   "cadence": "متوقف",
    "fields": {
     "opens": "قوالب التصميم والتصدير اللي بيتباعوا كمنتج.",
     "price": "لسه مقروء من المزود."
@@ -1081,7 +1060,7 @@
    "title": "Shopify",
    "state": "محجوب علينا: محتاج خطة مدفوعة ومنتجات قبل ما ينتج.",
    "owner": "",
-   "cadence": "",
+   "cadence": "متوقف",
    "fields": {
     "opens": "متجر كامل بدل صفحات ثابتة.",
     "price": "لسه مقروء من المزود."
@@ -1092,7 +1071,7 @@
    "title": "Snapchat Ads",
    "state": "محجوب علينا: محتاج إنفاق إعلاني وإذن منك.",
    "owner": "",
-   "cadence": "",
+   "cadence": "متوقف",
    "fields": {
     "opens": "حملات إعلانية مدفوعة.",
     "price": "لسه مقروء من المزود."
@@ -1103,7 +1082,7 @@
    "title": "Etsy",
    "state": "محجوب علينا: محتاج منتجات وبيانات دفع.",
    "owner": "",
-   "cadence": "",
+   "cadence": "متوقف",
    "fields": {
     "opens": "بيع منتجات رقمية ومطبوعة.",
     "price": "لسه مقروء من المزود."
@@ -1114,7 +1093,7 @@
    "title": "Midjourney",
    "state": "مش مستخدم.",
    "owner": "",
-   "cadence": "",
+   "cadence": "متوقف",
    "fields": {
     "opens": "صور وأصول بصرية.",
     "price": "لسه مقروء من المزود. صفحتنا بتقول من 10 دولار، بس دي مش قراءة من المزود نفسه."
@@ -2043,5 +2022,27 @@
     "output": "صفحة كتاب مفتوحة للشراء"
    }
   }
- ]
+ ],
+ "counts": {
+  "states_legend": 4,
+  "start": 3,
+  "stages": 15,
+  "plans": 9,
+  "plans_extra": 16,
+  "products": 19,
+  "promo": 10,
+  "ai": 1,
+  "apps": 3,
+  "subscriptions": 8,
+  "ip": 2,
+  "ops": 5,
+  "devices": 6,
+  "sites": 16,
+  "age_policy": 5,
+  "cadence": 8,
+  "series": 1,
+  "events": 1,
+  "state": 15,
+  "how": 16
+ }
 }
