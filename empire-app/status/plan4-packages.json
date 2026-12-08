@@ -1,20 +1,201 @@
 {
  "schema": "empire.plan4.packages/1",
- "updated_at": "2026-12-08T05:20:00Z",
- "note": "بيانات فقط: سلم الباقات كما طلبه هو، ومحتوى كل باقة وسعرها وصفحة عرضها لما تتحدد. السطر اللي لسه مش متحدد يفضل null ويظهر غير متاح، ومافيش محتوى ولا سعر بيتكتب من عندنا.",
+ "updated_at": "2026-12-08T06:50:00Z",
+ "note": "بيانات فقط: سلم الباقات ومحتوى كل باقة وسعرها ومدتها وما يحتاجه العميل وما لا يشمله، كما أقرّها هو في 8 ديسمبر 2026. الأسعار بالدولار على أساس مبنى 200 م2 ويوم عمل 120 دولار، والسعر يتحرك مع المساحة. الشغل كله داخل الاستوديو، ولا شيء يُسند لطرف خارجي.",
  "order_from": "تعليماته في 8 ديسمبر 2026: من قطعة الأرض والفكرة، لكراسات التنفيذ، لـ BIM، لدراسة الطاقة.",
  "packages": [
-  {"id": "concept", "order": 1, "title_ar": "المفهوم من قطعة الأرض والفكرة",
-   "subtitle_ar": "من قطعة الأرض والفكرة لشكل مبدئي", "includes": null, "price": null,
-   "offered_at": null, "offer_url": null},
-  {"id": "execution", "order": 2, "title_ar": "كراسات التنفيذ",
-   "subtitle_ar": "لوحات تنفيذ تتنفذ منها فعلا", "includes": null, "price": null,
-   "offered_at": null, "offer_url": null},
-  {"id": "bim", "order": 3, "title_ar": "BIM — نموذج معلومات المبنى",
-   "subtitle_ar": "موديل واحد يحمل البيانات", "includes": null, "price": null,
-   "offered_at": null, "offer_url": null},
-  {"id": "energy", "order": 4, "title_ar": "دراسة الطاقة",
-   "subtitle_ar": "حساب استهلاك وأداء المبنى", "includes": null, "price": null,
-   "offered_at": null, "offer_url": null}
- ]
+  {
+   "id": "concept",
+   "order": 1,
+   "title_ar": "المفهوم من قطعة الأرض والفكرة",
+   "subtitle_ar": "من قطعة الأرض والفكرة لشكل مبدئي",
+   "includes": [
+    "Site reading: the plot's dimensions, orientation, access and the setback lines, drawn on the plot plan.",
+    "Two concept options as sketch plans for every floor, each with its footprint and its areas.",
+    "One massing view of each option, taken from the same model as the plans.",
+    "An area schedule for each option.",
+    "A short written note on what each option trades: orientation, access, the garden side, and where the sun lands."
+   ],
+   "price": 480,
+   "offered_at": "2026-12-08T06:50:00Z",
+   "offer_url": "https://msalah3003-blip.github.io/portfolio/services/",
+   "title_en": "Idea and concept design",
+   "subtitle_en": "From the plot and the idea to a first shape",
+   "currency": "USD",
+   "delivery_days": 4,
+   "client_inputs": [
+    "The plot's dimensions, or the deed plan, and the site's location on a map.",
+    "What the building is for: the rooms you need, how many people, and anything that must be in it.",
+    "Any drawings, survey or photos of the site you already have."
+   ],
+   "excludes": [
+    "Structural design and execution drawings; those are the execution package.",
+    "Interior design and furniture selection.",
+    "Statutory approvals and the paperwork for them."
+   ],
+   "includes_ar": [
+    "قراءة الأرض: أبعاد القطعة واتجاهها ومناسيبها ومدخلها وخطوط الارتداد، مرسومة على مسقط الأرض.",
+    "بديلان للمفهوم كمساقط مبدئية لكل دور، كل بديل بمساحة البناء ومساحات الحجرات.",
+    "منظور كتلي لكل بديل، من نفس الموديل اللي طلعت منه المساقط.",
+    "جدول مساحات لكل بديل.",
+    "مذكرة قصيرة تشرح كل بديل بيكسب إيه ويخسر إيه: الاتجاه، والمدخل، وناحية الجنان، ومكان الشمس."
+   ],
+   "client_inputs_ar": [
+    "أبعاد القطعة أو مستند الملكية، وموقع الأرض على الخريطة.",
+    "المبنى ليه إيه: الحجرات المطلوبة، وعدد الأفراد، وأي شيء لازم يكون موجود.",
+    "أي رسومات أو رفع مساحي أو صور للأرض عندك."
+   ],
+   "excludes_ar": [
+    "التصميم الإنشائي وكراسات التنفيذ؛ دي باقة كراسات التنفيذ.",
+    "التصميم الداخلي واختيار الأثاث.",
+    "الموافقات الرسمية وأوراقها."
+   ]
+  },
+  {
+   "id": "execution",
+   "order": 2,
+   "title_ar": "كراسات التنفيذ",
+   "subtitle_ar": "لوحات تنفيذ تتنفذ منها فعلا",
+   "includes": [
+    "Architectural set: plans of every floor, four elevations, two sections, roof plan, wall and stair details, and the room, door and window schedules.",
+    "Structural set: foundation plan with footings and tie beams, column layout and schedule, beam layout with sizes, and a slab plan with thickness and reinforcement notes.",
+    "A site plan with the levels and the building set out from the plot boundaries.",
+    "A3 PDF sheets, dimensioned, numbered and drawn at one consistent scale, with the columns landing on the architectural grid."
+   ],
+   "price": 1680,
+   "offered_at": "2026-12-08T06:50:00Z",
+   "offer_url": "https://msalah3003-blip.github.io/portfolio/services/",
+   "title_en": "Full execution drawings",
+   "subtitle_en": "Sheets a contractor can build from",
+   "currency": "USD",
+   "delivery_days": 14,
+   "client_inputs": [
+    "The approved concept, or the plot and the brief if you are starting from here.",
+    "The plot survey with boundaries and levels.",
+    "The soil report or the local authority's structural requirements, if you have them."
+   ],
+   "excludes": [
+    "Quantities and cost estimates, tender documents, and contractor selection.",
+    "Mechanical, electrical and plumbing design.",
+    "Statutory submissions and their fees."
+   ],
+   "includes_ar": [
+    "الطقم المعماري: مساقط كل الأدوار، وأربع واجهات، وقطاعان، ومسقط السطح، وتفاصيل الحوائط والسلم، وجداول الحجرات والأبواب والشبابيك.",
+    "الطقم الإنشائي: مسقط الأساسات بالقواعد والميدات، وتوزيع الأعمدة وجدولها، وتوزيع الكمرات بمقاساتها، ومسقط البلاطة بسماكتها وملاحظات التسليح.",
+    "مسقط عام للأرض بالمناسيب، والمبنى موزّع من حدود القطعة.",
+    "لوحات PDF مقاس A3، بمقاسات مقفولة ومرقّمة وبمقياس واحد، والأعمدة واقعة على الشبكة المعمارية."
+   ],
+   "client_inputs_ar": [
+    "المفهوم المعتمد، أو القطعة والطلب لو هتبدأ من هنا.",
+    "الرفع المساحي للقطعة بحدودها ومناسيبها.",
+    "تقرير التربة أو اشتراطات الجهة المحلية للإنشاء، لو موجودين."
+   ],
+   "excludes_ar": [
+    "الكميات والمقايسات وكراسات الشروط واختيار المقاول.",
+    "التصميم الميكانيكي والكهربائي والصحي.",
+    "التقديم للجهات الرسمية ورسومها."
+   ]
+  },
+  {
+   "id": "bim",
+   "order": 3,
+   "title_ar": "BIM — نموذج معلومات المبنى",
+   "subtitle_ar": "موديل واحد يحمل البيانات",
+   "includes": [
+    "One coordinated model of the building: levels, grids, walls, slabs, columns, beams, openings and the main stair.",
+    "Architecture and structure in the same model, checked against each other.",
+    "Schedules taken from the model: rooms, doors, windows and columns.",
+    "A short clash report of what the model found between the two disciplines."
+   ],
+   "price": 1200,
+   "offered_at": "2026-12-08T06:50:00Z",
+   "offer_url": "https://msalah3003-blip.github.io/portfolio/services/",
+   "title_en": "BIM modelling",
+   "subtitle_en": "One model that carries the data",
+   "currency": "USD",
+   "delivery_days": 10,
+   "client_inputs": [
+    "The execution drawings, or the concept plus the structural design if you are starting from here.",
+    "Any grid or level conventions your office uses, so the model matches your drawings."
+   ],
+   "excludes": [
+    "MEP modelling, and federated coordination with other consultants' models.",
+    "A Revit-native file: the model is handed over as IFC with the schedules as PDF.",
+    "A priced bill of quantities."
+   ],
+   "includes_ar": [
+    "موديل واحد متكامل للمبنى: المناسيب والشبكات والحوائط والبلاطات والأعمدة والكمرات والفتحات والسلم.",
+    "المعماري والإنشائي في نفس الموديل، ومتشيّك كل واحد على التاني.",
+    "جداول مستخرجة من الموديل: الحجرات والأبواب والشبابيك والأعمدة.",
+    "تقرير تعارضات قصير باللي الموديل لقاه بين التخصصين."
+   ],
+   "client_inputs_ar": [
+    "كراسات التنفيذ، أو المفهوم مع التصميم الإنشائي لو هتبدأ من هنا.",
+    "أي نظام شبكات ومناسيب مكتبك شغال بيه، عشان الموديل يطابق رسوماتك."
+   ],
+   "excludes_ar": [
+    "نمذجة الأعمال الميكانيكية والكهربائية والصحية، والتنسيق مع موديلات مكاتب تانية.",
+    "ملف Revit أصلي: الموديل بيتسلّم IFC والجداول PDF.",
+    "حصر كميات مسعّر."
+   ]
+  },
+  {
+   "id": "energy",
+   "order": 4,
+   "title_ar": "دراسة الطاقة",
+   "subtitle_ar": "حساب استهلاك وأداء المبنى",
+   "includes": [
+    "An orientation and solar study of the building as designed: sun paths, and the hours of direct sun on each facade.",
+    "Shading design for the south and west glazing, drawn as geometry on the elevations.",
+    "Wall and glazing build-ups with their U-values, and the effect of each on the load.",
+    "An estimate of the annual cooling and heating demand for the design, with every assumption printed next to the number.",
+    "A one-page summary of what each change saves."
+   ],
+   "price": 720,
+   "offered_at": "2026-12-08T06:50:00Z",
+   "offer_url": "https://msalah3003-blip.github.io/portfolio/services/",
+   "title_en": "Environmental and energy design",
+   "subtitle_en": "How the building behaves in its climate",
+   "currency": "USD",
+   "delivery_days": 6,
+   "client_inputs": [
+    "The design as drawn, or the plot and the brief if you are starting from here.",
+    "The site's location, so the climate data is the site's own.",
+    "Any energy target or code the building has to meet."
+   ],
+   "excludes": [
+    "A certified simulation report stamped by a licensed assessor.",
+    "Renewable energy system design and its payback calculation.",
+    "As-built verification of how the finished building performs."
+   ],
+   "includes_ar": [
+    "دراسة اتجاه وشمس للمبنى زي ما هو مرسوم: مسار الشمس، وعدد ساعات الشمس المباشرة على كل واجهة.",
+    "تصميم التظليل لشبابيك الجنوب والغرب، مرسوم كهندسة على الواجهات.",
+    "قطاعات الحوائط والشبابيك بقيم U، وتأثير كل واحد على الأحمال.",
+    "تقدير استهلاك التبريد والتدفئة السنوي للتصميم، وكل فرضية مطبوعة جنب الرقم.",
+    "صفحة واحدة تلخّص كل تغيير بيوفّر إيه."
+   ],
+   "client_inputs_ar": [
+    "التصميم زي ما هو مرسوم، أو القطعة والطلب لو هتبدأ من هنا.",
+    "موقع الأرض، عشان بيانات المناخ تكون بتاعة المكان نفسه.",
+    "أي هدف أو كود طاقة المبنى لازم يلتزم بيه."
+   ],
+   "excludes_ar": [
+    "تقرير محاكاة معتمد ومختوم من مُقيّم مرخّص.",
+    "تصميم أنظمة الطاقة المتجددة وحساب فترة استردادها.",
+    "التحقق من أداء المبنى بعد التنفيذ."
+   ]
+  }
+ ],
+ "pricing": {
+  "currency": "USD",
+  "basis_m2": 200,
+  "day_rate_usd": 120,
+  "area_note_ar": "الأسعار بالدولار لمبنى 200 م2. السعر يتحرك مع المساحة، فاطلب رقمًا لمساحة مبناك.",
+  "area_note_en": "Prices are in USD for a 200 m2 building. The price moves with the area, so ask for a figure for your plot."
+ },
+ "studio": {
+  "note_ar": "كل باقة تُنتج داخل استوديو محمد صلاح. لا يُسند أي جزء منها لطرف خارجي.",
+  "note_en": "Every package is produced in house by Mohamed Salah's studio. Nothing is subcontracted."
+ }
 }
