@@ -17,7 +17,10 @@ not move, and the run exits non-zero so the failure is not silent.
 
 import html as html_mod
 import json
+import os
 import re
+import shutil
+import subprocess
 import sys
 import urllib.request
 from datetime import datetime, timezone, timedelta
@@ -252,7 +255,45 @@ def main():
         text = set_key(text, "date", stamp)
         open(path, "w", encoding="utf-8").write(text)
     print("updated: %s" % values)
+
+    # The two CV PDFs are prints of these two pages, so they carry the same
+    # figures and must be reprinted in the same run, or the PDF drifts from the
+    # page it claims to be. Then everything is staged here, because the workflow
+    # commits whatever is staged: the pages, the PDFs, one commit.
+    reprint_pdfs_and_stage()
     return 0
+
+
+PDFS = [("portfolio/index.html", "portfolio/cv.pdf"), ("portfolio/en/index.html", "portfolio/en/cv.pdf")]
+
+
+def reprint_pdfs_and_stage():
+    if not os.path.isdir(".git"):
+        print("not a git work tree: nothing staged", file=sys.stderr)
+        return
+    chrome = next((c for c in ("google-chrome", "google-chrome-stable", "chromium", "chromium-browser")
+                   if shutil.which(c)), None)
+    if chrome:
+        for page, pdf in PDFS:
+            try:
+                subprocess.run([chrome, "--headless=new", "--disable-gpu", "--no-sandbox",
+                                "--no-pdf-header-footer", "--virtual-time-budget=12000",
+                                "--print-to-pdf=" + pdf, "file://" + os.path.abspath(page)],
+                               check=True, capture_output=True, timeout=180)
+                print("reprinted %s" % pdf)
+            except Exception as e:
+                errors.append("pdf %s: %s" % (pdf, e))
+                print("PDF FAILED: %s (%s)" % (pdf, e), file=sys.stderr)
+    else:
+        print("no Chrome here: the PDFs are left alone and stay at their previous figures", file=sys.stderr)
+    files = ["portfolio/index.html", "portfolio/en/index.html"]
+    if chrome and not errors:
+        files += [pdf for _, pdf in PDFS]
+    try:
+        subprocess.run(["git", "add"] + files, check=True, capture_output=True)
+        print("staged: %s" % ", ".join(files))
+    except Exception as e:
+        print("git add failed: %s" % e, file=sys.stderr)
 
 
 if __name__ == "__main__":
