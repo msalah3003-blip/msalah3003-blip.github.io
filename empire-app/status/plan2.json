@@ -1,9 +1,10 @@
 {
  "schema": "empire.plan2/1",
  "plan": "خطة 2",
- "generated_at": "2026-12-08T02:11:20Z",
+ "generated_at": "2026-12-08T02:18:14Z",
  "refresh_seconds": 3600,
- "profiles_registered": 0,
+ "registry_read": true,
+ "profiles_registered": 1,
  "stages": [
   {
    "id": 1,
@@ -20,20 +21,28 @@
    "title_ar": "الملف الشخصي كامل",
    "done_rule_ar": "صورة، ونبذة مكتوبة، ومهارات، ولغة، وروابط الأعمال — كلها ظاهرة على الصفحة العامة.",
    "state": "unavailable",
-   "reason_ar": "لا رابط بروفايل عام مسجل لأي منصة، فالصفحة التي تُقرأ غير معروفة بعد.",
-   "source": "لا مصدر",
-   "fields": {},
-   "done": null
+   "source": "https://msalah3003-blip.github.io/empire-app/status/plan2-profiles.json",
+   "fields": {
+    "profiles_registered": 1,
+    "profiles_read": 0,
+    "urls": [
+     "https://www.fiverr.com/msalah3003"
+    ]
+   },
+   "done": null,
+   "reason_ar": "الروابط مسجلة، لكن لا صفحة قُرئت: Fiverr الصفحة لم تُقرأ: HTTP 403. سكربت الساعة يقرأ من مضيف لا يقبله فيفر (كابتشا)، فالقراءة تحتاج متصفح حقيقي."
   },
   {
    "id": 3,
    "title_ar": "الخدمات معروضة بسعر تقديمي",
    "done_rule_ar": "خدمة منشورة وظاهرة للعامة، بسعر تقديمي لأول عميل، وبوصف يقول ما سيحصل عليه المشتري.",
    "state": "unavailable",
-   "reason_ar": "لا رابط خدمة منشورة مسجل، فلا شيء يُقرأ. الخدمات تُكتب في هذه المرحلة ولم تُنشر بعد.",
-   "source": "لا مصدر",
-   "fields": {},
-   "done": null
+   "source": "https://msalah3003-blip.github.io/empire-app/status/plan2-profiles.json",
+   "fields": {
+    "gigs_seen": null
+   },
+   "done": null,
+   "reason_ar": "لا خدمة منشورة قُرئت. الصفحات التي فيها خدمات لم تُقرأ بعد، فلا عدد ولا سعر."
   },
   {
    "id": 4,
