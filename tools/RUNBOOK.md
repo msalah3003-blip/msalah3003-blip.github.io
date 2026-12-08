@@ -39,3 +39,15 @@ Workaround:
 - `analytics_beacon.py --check` reports which pages carry the beacon; `--token-file PATH --apply` inserts it before `</body>` on every page that lacks it, idempotently. One property covers the whole hostname, so the hub, preipo, ashum, awraq, akhbar, portfolio, empire-app and videos are one site. The other repos under the same hostname need the same line added in their own trees.
 - `analytics_read.py --dry-run` prints the GraphQL query; with CF_API_TOKEN (Account Analytics Read) and CF_ACCOUNT_ID it writes data/analytics/latest.json and prints per-site and total page loads.
 - Cookieless and consent-free, but blocked by some ad-blockers: the figure is page loads, undercounted, and never a count of people. Never add it to the Blogger pageviews total without labelling both sources.
+
+## Counting what a site actually has
+Two false defect reports in one day (8 Dec 2026) came from counting the wrong thing, not from a broken site:
+- `/trends/latest.json` reported 404: the path was guessed. The page fetches `../data/trends/latest.json`, which is `https://msalah3003-blip.github.io/data/trends/latest.json` and returns 200.
+- `/simple-science/` reported empty: its index builds the cards in JavaScript, so the raw HTML has no `.html` links to count. The repo has fifteen article pages, all live.
+
+Method, before reporting a site missing, empty or broken:
+1. Read the path the page itself fetches, not the path you expect it to fetch.
+2. For a JS-built index, count from the repo or from a rendered page, never from `grep href` on the raw HTML.
+3. Count matches, not lines: `grep -c '<loc>'` on a single-line sitemap returns 1 for any number of URLs.
+4. A missing sitemap is not a missing site. Open the pages.
+5. Say which of the two you did. "I counted the repo" and "I read the page" are different claims.
