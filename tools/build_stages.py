@@ -61,7 +61,7 @@ def parse_iso(s):
         return None
 
 def stage1():
-    url = "https://msalah3003-blip.github.io/trend-engine/data/latest.json"
+    url = "https://msalah3003-blip.github.io/data/trends/latest.json"
     out = {"id": 1, "title_ar": "اختيار الموضوع وجمع البيانات",
            "done_rule_ar": "موضوع مسمّى، وسبب لاختياره الآن، ومصادر مفتوحة مؤرخة تكفي الكاتب، محفوظة كحزمة واحدة.",
            "source": url, "refresh": "كل ساعة يقرأ الملف؛ والملف نفسه يُولَّد مرة يوميًا"}
