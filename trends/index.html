@@ -56,6 +56,7 @@ a{color:var(--accent)}
   function cairo(iso){try{return new Intl.DateTimeFormat('ar-EG',{dateStyle:'medium',timeStyle:'short',timeZone:'Africa/Cairo'}).format(new Date(iso))}catch(e){return iso}}
   function hours(iso){var h=(Date.now()-new Date(iso).getTime())/36e5;return isFinite(h)?h:null}
   function plural(n,one,two,few,many){if(n===1)return one;if(n===2)return two;if(n>=3&&n<=10)return few;return many}
+  function itemWords(n){return plural(n,'موضوع واحد','موضوعان',n+' مواضيع',n+' موضوعًا')}
   function ageWords(age){
     if(age==null)return '';
     if(age<1)return 'أقل من ساعة';
@@ -67,12 +68,12 @@ a{color:var(--accent)}
     var items=d.items||[];
     var age=hours(d.generated_at);
     var ageTxt=age==null?'':('عمرها '+ageWords(age));
-    document.getElementById('stamp').innerHTML='آخر توليد: <b><bdi dir="ltr">'+esc(d.generated_at)+'</bdi></b> UTC · '+esc(cairo(d.generated_at))+' القاهرة'+(ageTxt?' · '+esc(ageTxt):'')+' · '+items.length+' موضوعًا · نافذة '+esc(d.window_hours||24)+' ساعة';
+    document.getElementById('stamp').innerHTML='آخر توليد: <b><bdi dir="ltr">'+esc(d.generated_at)+'</bdi></b> UTC · '+esc(cairo(d.generated_at))+' القاهرة'+(ageTxt?' · '+esc(ageTxt):'')+' · '+esc(itemWords(items.length))+' · نافذة '+esc(d.window_hours||24)+' ساعة';
     var b='';
     if(age!=null&&age>24){
       b='<p class="stale"><b>هذه ليست صورة اليوم.</b> آخر قراءة للمحرك كانت قبل '+esc(ageWords(age))+' (<bdi dir="ltr">'+esc(d.generated_at)+'</bdi> UTC). القائمة أدناه هي آخر ما أنتجه المحرك، وليست ما يرتفع الآن.</p>';
     }
-    if(items.length<8){b+='<p class="note">قراءة رقيقة: '+items.length+' موضوعًا فقط في هذه القراءة. القائمة أقصر لأن المحرك لا يضيف ما لم يقسه.</p>';}
+    if(items.length<8){b+='<p class="note">قراءة رقيقة: '+esc(itemWords(items.length))+' فقط في هذه القراءة. القائمة أقصر لأن المحرك لا يضيف ما لم يقسه.</p>';}
     document.getElementById('banner').innerHTML=b;
     var t3=items.slice(0,3);
     document.getElementById('top3').innerHTML='<h2>أعلى ثلاث</h2><ol class="items">'+t3.map(function(i,n){
