@@ -124,7 +124,7 @@ A second-language page that is shorter or vaguer than the original is worse than
 
 # ===== HANDOVER (written 16:02, 8 Dec 2026) - read this first =====
 
-## COUNT: 37 of the 184 URLs carry a language layer (35 pages), measured by fetching the SERVED page at 16:26
+## COUNT: 39 of the 184 URLs carry a language layer (37 pages), measured by fetching the SERVED page at 16:28
 Denominator: /tmp/ow/urls-clean.txt (184 source URLs). Mirrors are extra URLs, not rows.
 Verify any single one with: bash /tmp/ow/check_one.sh <url>   (prints canonical / hreflang / x-default / title / body char counts)
 Full sweep of all 184: re-run the fetch loop that wrote /tmp/ow/hl-sweep.txt.
@@ -134,7 +134,7 @@ Full sweep of all 184: re-run the fetch loop that wrote /tmp/ow/hl-sweep.txt.
 - /laab/senet.html + /laab/en/senet.html
 - pre-ipo desk (all 20 URLs rebuilt this session so x-default points at Arabic): preipo/index.html, preipo/cap-table, preipo/lockup, preipo/pre-ipo-scams, preipo/dxyz-explained, preipo/anthropic-s1-filed, preipo/how-to-buy-anthropic, preipo/openai-852bn-tender, preipo/spacex-first-day-lesson, preipo/tender-price-vs-round-price - each with its /ar/ mirror
 - /simple-science/radon-home.html + /simple-science/en/radon-home.html
-- TIER 1 FRONT DOORS DONE (12 of 17): simple-science, adawatik, mozakra, thikaa, sharh-bebasata, ashum (16:07), laab (16:12), oneworld-explained (16:14), simple-explainers (16:22), architecture-engineer (16:22), english-bel-arabiyy (16:24), history-civilizations (16:25)
+- TIER 1 FRONT DOORS DONE (13 of 17): simple-science, adawatik, mozakra, thikaa, sharh-bebasata, ashum (16:07), laab (16:12), oneworld-explained (16:14), simple-explainers (16:22), architecture-engineer (16:22), english-bel-arabiyy (16:24), history-civilizations (16:25), mystery-puzzles (16:28)
 
 ## ASHUM DONE (16:07) - was the in-flight page, kept here for the route lesson
 - Published and verified live: https://msalah3003-blip.github.io/ashum/en/index.html (12,137 B served, self-canonical, hreflang ar+en, x-default to the Arabic) and https://msalah3003-blip.github.io/ashum/index.html (13,722 B served).
@@ -154,8 +154,8 @@ Full sweep of all 184: re-run the fetch loop that wrote /tmp/ow/hl-sweep.txt.
 - After the en/ commit the edit page sometimes 404s on the first try and works on a retry; and the editor can take 6-7s to mount ("Loading editor"), so read the page again rather than filling too early.
 - Deploy lag varies: laab went live in ~40s, simple-explainers was still serving the old page 2 minutes after both commits landed (raw.githubusercontent showed the new files immediately, so the commit was fine). Poll the served bytes, do not re-commit.
 
-## TIER 1 STILL OPEN (5 of 17), in the parent's order
-mystery-puzzles, arabic-animal-world, future-world, little-hearts-world, star-stories
+## TIER 1 STILL OPEN (4 of 17), in the parent's order
+arabic-animal-world, future-world, little-hearts-world, star-stories
 Then tier 3 money pages, then tier 2 posts - full lists above.
 
 ## PER-PAGE NOTES ADDED 16:07-16:26
@@ -164,6 +164,7 @@ Then tier 3 money pages, then tier 2 posts - full lists above.
 - simple-explainers: Egyptian colloquial source, translated to plain English; the property name شروحات ببساطة stays Arabic in the title and footer, the tagline translates. Its Pages build queued ~7 minutes behind a serialized run - the files were in the repo the whole time, so wait rather than re-commit.
 - architecture-engineer: 76 strings, network channel names kept in Arabic, everything else English.
 - english-bel-arabiyy and history-civilizations: their article titles mix Latin and Arabic fragments (For و Since, Much/Many/A lot of). Translate ONLY the Arabic fragments and leave the English words alone, or the titles come out half-translated. The build flags the split Latin fragments as "untranslated" - map them to themselves to clear it.
+- mystery-puzzles: the Wow-signal article title is ALREADY BROKEN on the Arabic source page - the source carries a double-escaped quote (&amp;quot; plus <bdi> wrappers), so it renders as "quot;واو&quot;". Left that one title in Arabic rather than translate a fragment; fixing the entity is a source-content fix, not a translation job.
 - A helper worth keeping: /tmp/ow/extract.py <file.html> prints the unique text nodes as a JSON array; /tmp/ow/check_one.sh <url> prints served bytes, canonical, hreflang, x-default, title and body counts.
 
 ## ORIGINAL IN-FLIGHT NOTE (superseded, kept for the ashum content detail)
