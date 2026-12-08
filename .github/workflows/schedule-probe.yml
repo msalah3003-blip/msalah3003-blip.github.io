@@ -1,0 +1,26 @@
+name: schedule probe
+
+# Throwaway. Answers one question: does `schedule` ever fire in this repo?
+# Nothing dispatches this by hand. Any run that appears was started by the cron.
+on:
+  schedule:
+    - cron: "*/10 * * * *"
+  workflow_dispatch: {}
+
+permissions:
+  contents: write
+
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Record that the cron fired
+        run: |
+          mkdir -p data/trends
+          echo "$(date -u +%Y-%m-%dT%H:%M:%SZ) fired" >> data/trends/probe.log
+          git config user.name "schedule-probe"
+          git config user.email "schedule-probe@users.noreply.github.com"
+          git add data/trends/probe.log
+          git commit -m "probe: cron fired"
+          git push
