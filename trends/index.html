@@ -74,6 +74,8 @@ a{color:var(--accent)}
       var tags='<span class="tag">'+esc(i.field||'عام')+'</span>';
       if(i.target_blog)tags+='<span class="tag">'+esc(i.target_blog)+'</span>';
       if(i.needs_new_site)tags+='<span class="tag flag">يحتاج بيتًا جديدًا</span>';
+      if(i.foreign_language_source)tags+='<span class="tag flag">مصدر أجنبي'+(i.title_language?' · '+esc(i.title_language):'')+'</span>';
+      if(i.story_sources>1)tags+='<span class="tag">'+esc(i.story_sources)+' نسخ من الخبر</span>';
       return '<li><span class="rk">'+esc(i.rank)+'</span><span><span class="ti">'+esc(i.title)+'</span><div class="meta">'+tags+'</div></span><span class="score">'+esc(i.score)+'</span></li>';
     }).join('')||'<li><span></span><span class="meta">لا موضوعات في هذه القراءة</span><span></span></li>';
     var np=(d.handoff&&d.handoff.new_sites_line)||[];
