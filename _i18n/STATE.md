@@ -124,7 +124,7 @@ A second-language page that is shorter or vaguer than the original is worse than
 
 # ===== HANDOVER (written 16:02, 8 Dec 2026) - read this first =====
 
-## COUNT: 31 of the 184 URLs carry a language layer (29 pages), measured by fetching the SERVED page at 16:18
+## COUNT: 37 of the 184 URLs carry a language layer (35 pages), measured by fetching the SERVED page at 16:26
 Denominator: /tmp/ow/urls-clean.txt (184 source URLs). Mirrors are extra URLs, not rows.
 Verify any single one with: bash /tmp/ow/check_one.sh <url>   (prints canonical / hreflang / x-default / title / body char counts)
 Full sweep of all 184: re-run the fetch loop that wrote /tmp/ow/hl-sweep.txt.
@@ -134,7 +134,7 @@ Full sweep of all 184: re-run the fetch loop that wrote /tmp/ow/hl-sweep.txt.
 - /laab/senet.html + /laab/en/senet.html
 - pre-ipo desk (all 20 URLs rebuilt this session so x-default points at Arabic): preipo/index.html, preipo/cap-table, preipo/lockup, preipo/pre-ipo-scams, preipo/dxyz-explained, preipo/anthropic-s1-filed, preipo/how-to-buy-anthropic, preipo/openai-852bn-tender, preipo/spacex-first-day-lesson, preipo/tender-price-vs-round-price - each with its /ar/ mirror
 - /simple-science/radon-home.html + /simple-science/en/radon-home.html
-- TIER 1 FRONT DOORS DONE (9 of 17): simple-science, adawatik, mozakra, thikaa, sharh-bebasata, ashum (16:07), laab (16:12), oneworld-explained (16:14), simple-explainers (16:15, files committed - Pages deploy was still pending at 16:18, re-check before reporting)
+- TIER 1 FRONT DOORS DONE (12 of 17): simple-science, adawatik, mozakra, thikaa, sharh-bebasata, ashum (16:07), laab (16:12), oneworld-explained (16:14), simple-explainers (16:22), architecture-engineer (16:22), english-bel-arabiyy (16:24), history-civilizations (16:25)
 
 ## ASHUM DONE (16:07) - was the in-flight page, kept here for the route lesson
 - Published and verified live: https://msalah3003-blip.github.io/ashum/en/index.html (12,137 B served, self-canonical, hreflang ar+en, x-default to the Arabic) and https://msalah3003-blip.github.io/ashum/index.html (13,722 B served).
@@ -154,10 +154,17 @@ Full sweep of all 184: re-run the fetch loop that wrote /tmp/ow/hl-sweep.txt.
 - After the en/ commit the edit page sometimes 404s on the first try and works on a retry; and the editor can take 6-7s to mount ("Loading editor"), so read the page again rather than filling too early.
 - Deploy lag varies: laab went live in ~40s, simple-explainers was still serving the old page 2 minutes after both commits landed (raw.githubusercontent showed the new files immediately, so the commit was fine). Poll the served bytes, do not re-commit.
 
-## PER-PAGE NOTES ADDED 16:07-16:18
+## TIER 1 STILL OPEN (5 of 17), in the parent's order
+mystery-puzzles, arabic-animal-world, future-world, little-hearts-world, star-stories
+Then tier 3 money pages, then tier 2 posts - full lists above.
+
+## PER-PAGE NOTES ADDED 16:07-16:26
 - laab: front door at /laab/ (repo laab). Game names translated (Backgammon, Fifteen, Mancala, Damma, Senet, Nine men's morris, Dominoes, Hex, Snakes and ladders); the property name لعب stays Arabic. Short strings of 2-3 characters (لعب, نيم) are DROPPED by an extractor that filters len<=3 - /tmp/ow/extract.py now keeps everything.
 - oneworld-explained: its front page IS the English edition of عالم واحد, half English half Arabic, with no pure Arabic page to pair with. The /en/ mirror is the same page fully in English (Arabic article titles, services block, dates translated; the brand عالم واحد stays). LIMIT: that page pulls its article list live from the Arabic blog's feed, so those titles arrive in Arabic in both versions. An English edition needs an English feed - its own item, not a translation job.
-- simple-explainers: Egyptian colloquial source, translated to plain English; the property name شروحات ببساطة stays Arabic in the title and footer, the tagline translates.
+- simple-explainers: Egyptian colloquial source, translated to plain English; the property name شروحات ببساطة stays Arabic in the title and footer, the tagline translates. Its Pages build queued ~7 minutes behind a serialized run - the files were in the repo the whole time, so wait rather than re-commit.
+- architecture-engineer: 76 strings, network channel names kept in Arabic, everything else English.
+- english-bel-arabiyy and history-civilizations: their article titles mix Latin and Arabic fragments (For و Since, Much/Many/A lot of). Translate ONLY the Arabic fragments and leave the English words alone, or the titles come out half-translated. The build flags the split Latin fragments as "untranslated" - map them to themselves to clear it.
+- A helper worth keeping: /tmp/ow/extract.py <file.html> prints the unique text nodes as a JSON array; /tmp/ow/check_one.sh <url> prints served bytes, canonical, hreflang, x-default, title and body counts.
 
 ## ORIGINAL IN-FLIGHT NOTE (superseded, kept for the ashum content detail)
 - /tmp/ow/fe-ashum/site/index.html fetched (12,940 B); /tmp/ow/fe-ashum/strings.json = 52 strings
