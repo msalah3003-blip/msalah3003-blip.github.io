@@ -77,6 +77,18 @@
     return it.route_to === PROPERTY || it.suggested_property === PROPERTY || it.property === PROPERTY;
   }
 
+  var ACRONYM = { ipo: 'IPO', gmp: 'GMP', ai: 'AI', us: 'US', uk: 'UK', eu: 'EU', fda: 'FDA', sec: 'SEC', sme: 'SME', hni: 'HNI', qib: 'QIB', ceo: 'CEO', gdp: 'GDP', nvidia: 'NVIDIA', openai: 'OpenAI', spacex: 'SpaceX', anthropic: 'Anthropic' };
+
+  /* the engine emits lowercase slugs as titles; a desk page should not print them raw */
+  function prettyTitle(it) {
+    if (LANG === 'ar') return it.title_ar || it.title;
+    return String(it.title || '').split(/\s+/).map(function (w) {
+      var key = w.toLowerCase().replace(/[^a-z0-9]/g, '');
+      if (ACRONYM[key]) return w.replace(new RegExp(key, 'i'), ACRONYM[key]);
+      return w.charAt(0).toUpperCase() + w.slice(1);
+    }).join(' ');
+  }
+
   function fieldOf(it) {
     var f = it.fields && it.fields.length ? it.fields : (it.field ? [it.field] : []);
     return f.filter(function (x) { return FIELDS.length === 0 || FIELDS.indexOf(x) > -1; })[0] || '';
@@ -92,7 +104,7 @@
       if (!f) continue;
       var title = norm(it.title);
       var termHit = TERMS.some(function (x) { return title.indexOf(x) > -1; });
-      if (routedTo(it) || termHit) out.push({ title: it.title, field: f, rank: out.length + 1 });
+      if (routedTo(it) || termHit) out.push({ title: it.title, pretty: prettyTitle(it), field: f, rank: out.length + 1 });
     }
     return out;
   }
@@ -132,7 +144,7 @@
         var li = node('li', null);
         li.appendChild(node('span', 'live-rank', topic.rank));
         var body = node('div');
-        body.appendChild(node('p', 'live-topic', topic.title));
+        body.appendChild(node('p', 'live-topic', topic.pretty));
         body.appendChild(node('p', 'live-field', t.fieldNames[topic.field] || topic.field));
         li.appendChild(body);
         list.appendChild(li);
