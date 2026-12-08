@@ -212,7 +212,8 @@ for f in ["style.css", "app.js", "favicon.svg"] + ["art-%s.svg" % k for k in CAT
 for p in products:
     m = IMG.get(p["slug"])
     if m: shutil.copy(os.path.join(ROOT, m["file"]), os.path.join(OUT, "img", os.path.basename(m["file"])))
-urls = list(PAGES)
+AR_ONLY = ["ar/", "ar/onlinetv-20.html", "ar/record-online-lectures.html"]  # hand-written, not built by this script
+urls = list(PAGES) + [u for u in AR_ONLY if os.path.exists(os.path.join(OUT, u))]
 open(os.path.join(OUT, "sitemap.xml"), "w", encoding="utf-8").write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">' + "".join("<url><loc>%s%s</loc><lastmod>%s</lastmod></url>" % (BASE, "" if u == "index.html" else u, TODAY) for u in urls) + "</urlset>\n")
 open(os.path.join(OUT, "robots.txt"), "w").write("User-agent: *\nAllow: /\nSitemap: %ssitemap.xml\n" % BASE)
 print("built", len(PAGES), "pages for", SITE_ID)
