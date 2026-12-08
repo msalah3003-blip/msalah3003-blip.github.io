@@ -24,3 +24,12 @@ Workaround:
 - Click the toolbar *Commit changes...* and the dialog's *Commit changes* by their bounding-box centres
   (`click-at --css-pixels`), not by ref.
 - Verify with `current-url` ending in `blob/main/<file>`, then check the served page with a cache-buster.
+
+## Pageviews (tools/pageviews.py)
+- Blogger exposes pageviews only as three windows: `7DAYS`, `30DAYS`, `all`. There is no daily series, so a trend can only come from storing a snapshot each day. That is what this script does.
+- Run: `python3 tools/pageviews.py` with `BLOGGER_TOKEN` in the environment, or `--token-file PATH`. `--dry-run` only resolves blog ids.
+- Blog ids are read from the public feeds, so resolving them needs no token; the snapshot does.
+- Writes `data/pageviews/blogs.json`, `history.json` (one entry per blog per date) and `latest.json` (newest snapshot plus network totals).
+- With no token it records nothing, says so, and exits 0: a missing credential must never fail the daily job, and no number is invented.
+- `refresh_counts.py` calls it at the end of every run and stages `data/pageviews`, so the existing daily workflow commits the snapshot in the same commit as the counts.
+- The API scope is `https://www.googleapis.com/auth/blogger`, the same one posting needs, so any token that can publish can read pageviews.

@@ -261,7 +261,31 @@ def main():
     # page it claims to be. Then everything is staged here, because the workflow
     # commits whatever is staged: the pages, the PDFs, one commit.
     reprint_pdfs_and_stage()
+    record_pageviews_and_stage()
     return 0
+
+
+def record_pageviews_and_stage():
+    """Store today's pageview snapshot. Needs a Blogger token; without one it
+    records nothing and says so, and the rest of the run is unaffected."""
+    script = os.path.join("tools", "pageviews.py")
+    if not os.path.exists(script):
+        print("no tools/pageviews.py: pageviews not recorded", file=sys.stderr)
+        return
+    try:
+        r = subprocess.run([sys.executable, script], capture_output=True, text=True, timeout=300)
+        for line in (r.stdout or "").splitlines():
+            print(line)
+        for line in (r.stderr or "").splitlines():
+            print(line, file=sys.stderr)
+    except Exception as e:
+        print("pageviews run failed: %s" % e, file=sys.stderr)
+        return
+    try:
+        subprocess.run(["git", "add", "data/pageviews"], check=True, capture_output=True)
+        print("staged: data/pageviews")
+    except Exception as e:
+        print("could not stage data/pageviews: %s" % e, file=sys.stderr)
 
 
 PDFS = [("portfolio/index.html", "portfolio/cv.pdf"), ("portfolio/en/index.html", "portfolio/en/cv.pdf")]
