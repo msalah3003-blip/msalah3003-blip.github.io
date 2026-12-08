@@ -25,12 +25,13 @@ jobs:
 
       - name: Commit when the numbers moved
         run: |
-          if [ -z "$(git status --porcelain -- index.html portfolio/index.html portfolio/en/index.html)" ]; then
+          git add index.html portfolio/index.html portfolio/en/index.html
+          if git diff --cached --quiet; then
             echo "no change"
             exit 0
           fi
           git config user.name "counts"
           git config user.email "counts@users.noreply.github.com"
-          git add index.html portfolio/index.html portfolio/en/index.html
-          git commit -m "counts: refresh the published figures on both pages"
+          git commit -m "counts: refresh the published figures on the pages"
+          git pull --rebase --autostash origin main
           git push
