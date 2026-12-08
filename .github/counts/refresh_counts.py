@@ -25,7 +25,7 @@ import sys
 import urllib.request
 from datetime import datetime, timezone, timedelta
 
-PAGES = ["portfolio/index.html", "portfolio/en/index.html"]  # one run writes both pages
+PAGES = ["portfolio/index.html", "portfolio/en/index.html", "index.html"]  # one run writes both pages
 UA = {"User-Agent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 Chrome/120 Safari/537.36",
       "Accept-Language": "ar,en;q=0.8"}
 
@@ -117,6 +117,12 @@ def set_key(text, key, value):
 
 
 PROSE_CLAIMS = {
+    "index.html": [
+        ("articles", r"(\d+)[ \t]*مقالاً?[ \t]*منشور"),
+        ("blogs", r"(\d+)[ \t]*مدونة?[ \t]*على[ \t]*بلوجر"),
+        ("videos", r"(\d+)[ \t]*فيديو[ \t]*منشور"),
+        ("channels", r"(\d+)[ \t]*قناة[ \t]*يوتيوب"),
+    ],
     "portfolio/index.html": [
         ("articles", r"(\d+)[ \t]*مقالاً?[ \t]*منشور"),
         ("blogs", r"(\d+)[ \t]*مدونة?[ \t]*على[ \t]*بلوجر"),
