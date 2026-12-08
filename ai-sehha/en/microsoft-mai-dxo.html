@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Microsoft&#x27;s diagnostic system: what was tested and what was not · ONE WORLD</title>
+<meta name="description" content="Microsoft&#x27;s MAI-DxO on 304 published cases with no real patients, and the limits its authors state. Sourced, not medical advice.">
+<link rel="canonical" href="https://msalah3003-blip.github.io/ai-sehha/en/microsoft-mai-dxo.html">
+<link rel="alternate" hreflang="ar" href="https://msalah3003-blip.github.io/ai-sehha/microsoft-mai-dxo.html">
+<link rel="alternate" hreflang="en" href="https://msalah3003-blip.github.io/ai-sehha/en/microsoft-mai-dxo.html">
+<link rel="alternate" hreflang="x-default" href="https://msalah3003-blip.github.io/ai-sehha/en/microsoft-mai-dxo.html">
+<meta property="og:title" content="Microsoft&#x27;s diagnostic system: what was tested and what was not"><meta property="og:description" content="Microsoft&#x27;s MAI-DxO on 304 published cases with no real patients, and the limits its authors state. Sourced, not medical advice."><meta property="og:type" content="article">
+<meta name="theme-color" content="#7a1f2b">
+<link rel="stylesheet" href="../style.css">
+<link rel="stylesheet" href="en.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Microsoft's diagnostic system: what was tested, and what was not", "description": "Microsoft's MAI-DxO on 304 published cases with no real patients, and the limits its authors state. Sourced, not medical advice.", "inLanguage": "en", "datePublished": "2026-12-08", "dateModified": "2026-12-08", "mainEntityOfPage": "https://msalah3003-blip.github.io/ai-sehha/en/microsoft-mai-dxo.html", "author": {"@type": "Organization", "name": "ONE WORLD team"}, "publisher": {"@type": "Organization", "name": "ONE WORLD"}, "citation": ["https://microsoft.ai/news/the-path-to-medical-superintelligence/", "https://arxiv.org/html/2506.22405v2"]}</script>
+</head>
+<body>
+<header class="top"><div class="wrap"><a class="brand" href="./">AI and Health<span>.</span></a><nav><a href="how-we-read.html">How we read</a> <a href="../" hreflang="ar" lang="ar">العربية</a></nav></div></header>
+<main class="wrap">
+
+<p class="crumb"><a href="./">AI and Health</a></p>
+<h1>Microsoft's diagnostic system: what was tested, and what was not</h1>
+<p class="lead">Microsoft says its MAI-DxO system diagnosed hard cases better than physicians. This is what the research actually did, in the company's own words, including the limits its authors list.</p>
+<p class="notmed">This explains what the sources say. It is not medical advice, and no test or treatment decision should be made from it.</p>
+<p class="stamp">Everything below comes from pages read in full on 8 December 2026.</p>
+
+<h2>The short version</h2>
+<ul class="sum">
+<li><strong>What it is:</strong> an orchestrator that turns a language model into a panel of virtual clinicians that ask questions, order tests and then commit to a diagnosis. <a href="https://microsoft.ai/news/the-path-to-medical-superintelligence/" rel="noopener">Microsoft's post</a></li>
+<li><strong>What was tested:</strong> 304 published clinicopathological cases from the New England Journal of Medicine, converted into step-by-step encounters. There were no real patients. <a href="https://arxiv.org/html/2506.22405v2" rel="noopener">the preprint</a></li>
+<li><strong>What the company says about use:</strong> a research demonstration, not approved for clinical use, not publicly available.</li>
+<li><strong>What the research cannot say:</strong> anything about healthy people or everyday complaints, because no such cases were in the test.</li>
+</ul>
+
+<h2>How the test worked</h2>
+<ul>
+<li>Each case opens with a short abstract. The participant asks for details and orders tests; a gatekeeper model reveals findings only when asked. Every test carries a virtual cost.</li>
+<li>21 physicians took part, all generalists: 17 primary care and 4 in-hospital. Median experience 12 years. They were told not to use search engines, language models or reference material, and they worked alone.</li>
+<li>The cases were chosen because they are hard and teaching-oriented, as the authors describe them.</li>
+</ul>
+
+<h2>What it found</h2>
+<ul>
+<li>Paired with OpenAI's o3, the system reached 80 per cent accuracy against a 20 per cent average for the physicians. Configured for maximum accuracy it reached 85.5 per cent. <a href="https://arxiv.org/html/2506.22405v2" rel="noopener">abstract</a></li>
+<li>Microsoft reports 20 per cent lower test costs than the physicians and 70 per cent lower than o3 alone. The costs are modelled from US prices and described in the paper as a first-order approximation.</li>
+</ul>
+
+<h2>Limits the authors state themselves</h2>
+<ul>
+<li>The cases are curated and difficult, and none involve healthy patients or benign conditions, so the authors say they cannot tell whether the gains carry over to everyday medicine, and could not measure false positives.</li>
+<li>The physicians were generalists who would in reality refer complex cases to specialists, and they were denied the tools they normally use.</li>
+<li>Costs are US estimates and exclude clinician time, travel and equipment.</li>
+<li>The paper says the results do not yet establish clinical efficacy; the post says evidence from real clinical settings and regulation are needed before any deployment. <a href="https://microsoft.ai/news/the-path-to-medical-superintelligence/" rel="noopener">post</a></li>
+<li>The authors are Microsoft staff, and Microsoft built the system. I read no independent review of the results.</li>
+</ul>
+
+<aside class="corr"><h2>Correction note: a later version with different numbers, from one unconfirmed source</h2><p>An article on Gadgets Now dated 23 October 2026 says the work appeared in the journal Science on 22 October, and reports different figures from the preprint: 83.2 per cent for the system against 36.1 per cent for physicians given reference material, and 80.3 per cent against 46.8 per cent in emergency-department scenarios. <a href="https://gadgetsnow.indiatimes.com/tech-news/microsoft-says-its-ai-diagnostic-tool-beat-doctors-but-the-test-used-simulated-patients-and-generalist-physicians/articleshow/135136409.cms" rel="noopener">the article</a></p><p>I could not open the journal page, so those numbers are single-source and unconfirmed here, and I have not used them. The figures above are the ones in the preprint I read in full. If you are quoting a number, open the journal version and check it first.</p></aside>
+
+<h2>Sources</h2>
+<ol class="srcs"><li><a href="https://microsoft.ai/news/the-path-to-medical-superintelligence/" rel="noopener">Microsoft AI: The Path to Medical Superintelligence, 30 June 2025</a><span class="read">read in full on 8 December 2026</span></li><li><a href="https://arxiv.org/html/2506.22405v2" rel="noopener">Sequential Diagnosis with Language Models, second version of the preprint on arXiv</a><span class="read">read in full on 8 December 2026</span></li><li><a href="https://gadgetsnow.indiatimes.com/tech-news/microsoft-says-its-ai-diagnostic-tool-beat-doctors-but-the-test-used-simulated-patients-and-generalist-physicians/articleshow/135136409.cms" rel="noopener">Gadgets Now, 23 October 2026: secondary report on the journal version, single source</a><span class="read">read in full on 8 December 2026</span></li></ol>
+<p class="notmed">This explains what the sources say. It is not medical advice, and no test or treatment decision should be made from it.</p>
+
+</main>
+<footer class="site"><div class="wrap wide"><span>AI and Health · sourced explainers</span><a href="how-we-read.html">How we read and correct</a><span class="spacer">Last updated: 8 December 2026</span></div></footer>
+<nav class="estate" aria-label="Site links">
+<a href="/">Home</a><a href="/en/index.html">ONE WORLD (EN)</a><a href="/akhbar/">News (AR)</a><a href="/awraq/">Papers (AR)</a><a href="/ai-sehha/">AI &amp; Health (AR)</a><a href="/namazij/">Forms (AR)</a><a href="/videos.html">Video</a><a href="/portfolio/">Portfolio</a><a href="/about/">About</a>
+</nav>
+
+<div id="ow-network">
+<div>ONE WORLD</div>
+<div>عالم واحد</div>
+<div><a href="https://msalah3003-blip.github.io/">All sites</a> · <a href="https://msalah3003-blip.github.io/about/">About</a> · <a href="https://msalah3003-blip.github.io/#channels">Channels</a></div>
+<div>Sites and channels that explain science, history, stories, language and tech simply, with a source for every number.</div>
+</div>
+</body>
+</html>

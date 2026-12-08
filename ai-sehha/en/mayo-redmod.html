@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mayo Clinic&#x27;s pancreatic cancer model: what it measured · ONE WORLD</title>
+<meta name="description" content="Mayo&#x27;s REDMOD on prediagnostic CT scans: 73 per cent sensitivity, a 475-day median lead, and false alarms not yet measured. Sourced, not medical advice.">
+<link rel="canonical" href="https://msalah3003-blip.github.io/ai-sehha/en/mayo-redmod.html">
+<link rel="alternate" hreflang="ar" href="https://msalah3003-blip.github.io/ai-sehha/mayo-redmod.html">
+<link rel="alternate" hreflang="en" href="https://msalah3003-blip.github.io/ai-sehha/en/mayo-redmod.html">
+<link rel="alternate" hreflang="x-default" href="https://msalah3003-blip.github.io/ai-sehha/en/mayo-redmod.html">
+<meta property="og:title" content="Mayo Clinic&#x27;s pancreatic cancer model: what it measured"><meta property="og:description" content="Mayo&#x27;s REDMOD on prediagnostic CT scans: 73 per cent sensitivity, a 475-day median lead, and false alarms not yet measured. Sourced, not medical advice."><meta property="og:type" content="article">
+<meta name="theme-color" content="#7a1f2b">
+<link rel="stylesheet" href="../style.css">
+<link rel="stylesheet" href="en.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Mayo Clinic's pancreatic cancer model: what it measured, and what it has not", "description": "Mayo's REDMOD on prediagnostic CT scans: 73 per cent sensitivity, a 475-day median lead, and false alarms not yet measured. Sourced, not medical advice.", "inLanguage": "en", "datePublished": "2026-12-08", "dateModified": "2026-12-08", "mainEntityOfPage": "https://msalah3003-blip.github.io/ai-sehha/en/mayo-redmod.html", "author": {"@type": "Organization", "name": "ONE WORLD team"}, "publisher": {"@type": "Organization", "name": "ONE WORLD"}, "citation": ["https://newsnetwork.mayoclinic.org/discussion/mayo-clinic-ai-detects-pancreatic-cancer-up-to-3-years-before-diagnosis-in-landmark-validation-study/", "https://gut.bmj.com/content/gutjnl/early/2026/04/22/gutjnl-2025-337266.full.pdf"]}</script>
+</head>
+<body>
+<header class="top"><div class="wrap"><a class="brand" href="./">AI and Health<span>.</span></a><nav><a href="how-we-read.html">How we read</a> <a href="../" hreflang="ar" lang="ar">العربية</a></nav></div></header>
+<main class="wrap">
+
+<p class="crumb"><a href="./">AI and Health</a></p>
+<h1>Mayo Clinic's pancreatic cancer model: what it measured, and what it has not</h1>
+<p class="lead">Mayo Clinic announced on 29 April 2026 that a model called REDMOD can help specialists spot pancreatic cancer on ordinary CT scans up to three years before diagnosis. This is what the published study did, and what it left untested.</p>
+<p class="notmed">This explains what the sources say. It is not medical advice, and no test or treatment decision should be made from it.</p>
+<p class="stamp">Everything below comes from pages read in full on 8 December 2026.</p>
+
+<h2>The short version</h2>
+<ul class="sum">
+<li><strong>What it is:</strong> software that analyses abdominal CT scans already reported as normal and looks for subtle texture changes in the pancreas.</li>
+<li><strong>What it found:</strong> it caught 73 per cent of the cancers later diagnosed, at a median of 475 days before diagnosis, against 38.9 per cent for two radiologists reading the same scans. <a href="https://gut.bmj.com/content/gutjnl/early/2026/04/22/gutjnl-2025-337266.full.pdf" rel="noopener">the study in Gut</a></li>
+<li><strong>What was not tested:</strong> this is a retrospective study on old scans from patients whose outcome was already known. No one has yet measured how many false alarms it raises in real use. A prospective trial, AI-PACED, is planned to do that.</li>
+<li><strong>What no source says:</strong> that the tool is available to a patient or a hospital, what it costs, or anything about Egypt.</li>
+</ul>
+
+<h2>What Mayo says</h2>
+<ul>
+<li>The model measures hundreds of quantitative features of tissue texture and runs automatically, without manual preparation. It is designed for scans taken for other reasons, particularly in higher-risk patients such as those with new-onset diabetes. <a href="https://newsnetwork.mayoclinic.org/discussion/mayo-clinic-ai-detects-pancreatic-cancer-up-to-3-years-before-diagnosis-in-landmark-validation-study/" rel="noopener">release</a></li>
+<li>Background from the release: more than 85 per cent of patients are diagnosed after the disease has spread, and five-year survival is under 15 per cent, citing the US National Cancer Institute.</li>
+<li>Funders named in the release: the National Institutes of Health, the Hoveida Family Foundation, the Mayo Clinic Comprehensive Cancer Center and the Champions for Hope Pancreas Cancer Research Program. It points to the paper for author disclosures.</li>
+</ul>
+
+<h2>How the study was built</h2>
+<ul>
+<li><strong>Cases:</strong> from about 3,500 patients with confirmed pancreatic cancer, the team took scans done 3 to 36 months before diagnosis that had been reported as normal, then had a radiologist re-review each one to confirm no visible mass. That left 219 scans. <a href="https://gut.bmj.com/content/gutjnl/early/2026/04/22/gutjnl-2025-337266.full.pdf" rel="noopener">study</a></li>
+<li><strong>Controls:</strong> 1,243 scans from people with no cancer who stayed free of a diagnosis for at least three years.</li>
+<li><strong>Split:</strong> 969 scans for training, 493 held back for testing, of which 63 were cancers and 430 controls. About 70 per cent of the case scans came from institutions outside Mayo.</li>
+</ul>
+
+<h2>The numbers</h2>
+<ul>
+<li><strong>Sensitivity:</strong> 73.0 per cent in the test set, AUC 0.82, against 38.9 per cent for the radiologists. For scans taken more than 24 months before diagnosis: 68.0 per cent against 23.0 per cent, on small groups the authors say do not support a formal statistical comparison.</li>
+<li><strong>Specificity:</strong> 81.1 per cent in the test set, 81.3 per cent (438 of 539) in an external set of controls, and 87.5 per cent on a public set of 80. In other words, about one in five healthy people in the test set was flagged.</li>
+<li><strong>Precision:</strong> 36.2 per cent. About two thirds of the flags in the test set were not cancer. The authors note this is above the 3 per cent NICE asks for at the first step of a UK cancer referral.</li>
+<li><strong>Stability:</strong> 90 to 92 per cent agreement between two scans of the same person.</li>
+</ul>
+
+<h2>Limits worth knowing</h2>
+<ul>
+<li><strong>Retrospective:</strong> cases were selected because the outcome was already known, and nobody was followed forward to see who develops cancer. The authors call for prospective validation in high-risk groups; Mayo says AI-PACED will measure early detection, false positives and outcomes. <a href="https://gut.bmj.com/content/gutjnl/early/2026/04/22/gutjnl-2025-337266.full.pdf" rel="noopener">study</a> · <a href="https://newsnetwork.mayoclinic.org/discussion/mayo-clinic-ai-detects-pancreatic-cancer-up-to-3-years-before-diagnosis-in-landmark-validation-study/" rel="noopener">release</a></li>
+<li><strong>Prevalence is not real-world:</strong> the test set ran about one cancer to six controls. In the highest-risk group the paper cites, new-onset diabetes, the three-year risk is about 3.6 per cent. The 36.2 per cent precision figure cannot be carried across to screening the general population.</li>
+<li><strong>Two radiologists</strong> were the comparison, working unaided, and they agreed poorly with each other, the paper says.</li>
+<li><strong>Automation bias:</strong> the paper says a reader may accept a flag uncritically, and that the upcoming trial will measure this.</li>
+<li><strong>Disclosures:</strong> the text I read ended before the competing-interests section, so I could not read it. The authors are from Mayo Clinic and elsewhere, and Mayo developed the model.</li>
+</ul>
+
+<aside class="corr"><h2>Correction note</h2><p>The Mayo headline says "up to three years before diagnosis". That is the longest lead time in the study; the median in the test set was 475 days, about 15 and a half months, and that is the figure used above. The claim of nearly double the specialists compares the model with two radiologists, as described. Press coverage from November and December 2026 was not read and is not relied on.</p></aside>
+
+<h2>Sources</h2>
+<ol class="srcs"><li><a href="https://newsnetwork.mayoclinic.org/discussion/mayo-clinic-ai-detects-pancreatic-cancer-up-to-3-years-before-diagnosis-in-landmark-validation-study/" rel="noopener">Mayo Clinic: AI helps specialists detect pancreatic cancer up to 3 years before diagnosis in landmark validation study, 29 April 2026</a><span class="read">read in full on 8 December 2026</span></li><li><a href="https://gut.bmj.com/content/gutjnl/early/2026/04/22/gutjnl-2025-337266.full.pdf" rel="noopener">Gut 2026: Next-generation AI for visually occult pancreatic cancer detection, full text PDF</a><span class="read">read in full on 8 December 2026</span></li></ol>
+<p class="notmed">This explains what the sources say. It is not medical advice, and no test or treatment decision should be made from it.</p>
+
+</main>
+<footer class="site"><div class="wrap wide"><span>AI and Health · sourced explainers</span><a href="how-we-read.html">How we read and correct</a><span class="spacer">Last updated: 8 December 2026</span></div></footer>
+<nav class="estate" aria-label="Site links">
+<a href="/">Home</a><a href="/en/index.html">ONE WORLD (EN)</a><a href="/akhbar/">News (AR)</a><a href="/awraq/">Papers (AR)</a><a href="/ai-sehha/">AI &amp; Health (AR)</a><a href="/namazij/">Forms (AR)</a><a href="/videos.html">Video</a><a href="/portfolio/">Portfolio</a><a href="/about/">About</a>
+</nav>
+
+<div id="ow-network">
+<div>ONE WORLD</div>
+<div>عالم واحد</div>
+<div><a href="https://msalah3003-blip.github.io/">All sites</a> · <a href="https://msalah3003-blip.github.io/about/">About</a> · <a href="https://msalah3003-blip.github.io/#channels">Channels</a></div>
+<div>Sites and channels that explain science, history, stories, language and tech simply, with a source for every number.</div>
+</div>
+</body>
+</html>

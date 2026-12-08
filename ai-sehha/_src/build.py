@@ -38,7 +38,7 @@ def shell(fn, title, desc, body, crumbs, article=None):
             '<title>%s · عالم واحد</title>\n<meta name="description" content="%s">\n<link rel="canonical" href="%s">\n'
             '<meta property="og:title" content="%s"><meta property="og:description" content="%s"><meta property="og:type" content="article">\n'
             '<meta name="theme-color" content="#7a1f2b">\n<link rel="stylesheet" href="style.css">\n%s\n</head>\n<body>\n'
-            '<header class="top"><div class="wrap"><a class="brand" href="./">الذكاء والصحة<span>.</span></a><nav><a href="how-we-read.html">كيف نقرأ</a></nav></div></header>\n'
+            '<header class="top"><div class="wrap"><a class="brand" href="./">الذكاء والصحة<span>.</span></a><nav><a href="how-we-read.html">كيف نقرأ</a> <a href="en/" hreflang="en" lang="en">English</a></nav></div></header>\n'
             '<main class="wrap">\n%s\n</main>\n'
             '<footer class="site"><div class="wrap wide"><span>الذكاء والصحة · شرح بالمصدر</span><a href="how-we-read.html">كيف نقرأ ونصحّح</a><span class="spacer">آخر تحديث: %s</span></div></footer>\n'
             '%s\n\n%s\n</body>\n</html>\n') % (
