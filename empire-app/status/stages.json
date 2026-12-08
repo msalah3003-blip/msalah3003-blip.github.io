@@ -1,13 +1,13 @@
 {
  "schema": "empire.stages/1",
- "generated_at": "2026-12-08T16:09:56Z",
+ "generated_at": "2026-12-08T16:23:34Z",
  "refresh_seconds": 3600,
  "production_source": {
   "file": "https://msalah3003-blip.github.io/data/production-line.json",
-  "checked_at": "2026-12-08T16:09:56Z",
+  "checked_at": "2026-12-08T16:23:34Z",
   "state": "present",
-  "note_ar": "data/production-line.json موجود؛ قيم المراحل أدناه ما زالت من قراءتها العامة حتى تُربط حقوله.",
-  "generated_at": "2026-12-08T15:06:51Z",
+  "note_ar": "قيم الإنتاج من data/production-line.json نفسه، مقروءة وقت التوليد. قيم المراحل أدناه من قراءتها العامة.",
+  "generated_at": "2026-12-08T16:19:34Z",
   "keys": [
    "articles",
    "floor",
@@ -16,7 +16,13 @@
    "owner",
    "queue",
    "schema"
-  ]
+  ],
+  "values": {
+   "articles_published_today": 24,
+   "blogs_publishing": 8,
+   "articles_per_fire_floor": 2,
+   "candidate_topics": 12
+  }
  },
  "stages": [
   {
@@ -30,15 +36,15 @@
     "topics_measured": 23,
     "candidates_seen": 4574,
     "generated_at": "2026-12-08T15:29:33Z",
-    "age_hours": 0.7,
+    "age_hours": 0.9,
     "source_window_hours": 24.0,
     "top_topic": "جامعة مدينة الكويت تستجيب لاحتياجات القوى العاملة من خلال درجة البكالوريوس لمدة ثلاث سنوات في الذكاء الاصطناعي",
     "top_score": 50.5,
     "top_route_to": "oneworld-explained"
    },
-   "value_ar": "محرك الترند قاس 23 موضوعًا من 4574 مرشحًا، آخر توليد 2026-12-08T15:29:33Z (عمره 0.7 ساعة). أعلى موضوع في القائمة: جامعة مدينة الكويت تستجيب لاحتياجات القوى العاملة من خلال درجة البكالوريوس لمدة ثلاث سنوات في الذكاء الاصطناعي",
+   "value_ar": "محرك الترند قاس 23 موضوعًا من 4574 مرشحًا، آخر توليد 2026-12-08T15:29:33Z (عمره 0.9 ساعة). أعلى موضوع في القائمة: جامعة مدينة الكويت تستجيب لاحتياجات القوى العاملة من خلال درجة البكالوريوس لمدة ثلاث سنوات في الذكاء الاصطناعي",
    "done": false,
-   "checked_at": "2026-12-08T16:09:56Z",
+   "checked_at": "2026-12-08T16:23:34Z",
    "state_basis": "live_read",
    "url": null,
    "owner_ar": "الوكيل نفسه، يدويًا كل جولة — مفيش خط إنتاج",
@@ -56,14 +62,14 @@
    "fields": {
     "blogs_read": 19,
     "blogs_failed": [],
-    "posts_total": 254,
-    "posts_last_24h": 38,
+    "posts_total": 256,
+    "posts_last_24h": 40,
     "wp_posts_in_feed": 10,
-    "newest_post_at": "2026-12-08T15:06:26Z"
+    "newest_post_at": "2026-12-08T16:17:28Z"
    },
-   "value_ar": "254 مقالًا منشورًا على 19 مدونة (38 في آخر 24 ساعة)، وأحدث مقال 2026-12-08T15:06:26Z",
+   "value_ar": "256 مقالًا منشورًا على 19 مدونة (40 في آخر 24 ساعة)، وأحدث مقال 2026-12-08T16:17:28Z",
    "done": true,
-   "checked_at": "2026-12-08T16:09:56Z",
+   "checked_at": "2026-12-08T16:23:34Z",
    "state_basis": "live_read",
    "url": null,
    "owner_ar": "خط المقالات + خط المدونات غير العربية",
@@ -80,12 +86,12 @@
    "state": "live",
    "fields": {
     "posts_checked": 19,
-    "posts_with_image": 9,
-    "posts_with_source_line": 6
+    "posts_with_image": 12,
+    "posts_with_source_line": 9
    },
-   "value_ar": "9 من 19 مقالًا (أحدث مقال في كل مدونة) فيه صورة، و6 منهم فيه سطر مصدر ظاهر",
+   "value_ar": "12 من 19 مقالًا (أحدث مقال في كل مدونة) فيه صورة، و9 منهم فيه سطر مصدر ظاهر",
    "done": false,
-   "checked_at": "2026-12-08T16:09:56Z",
+   "checked_at": "2026-12-08T16:23:34Z",
    "state_basis": "live_read",
    "url": null,
    "owner_ar": "بلا خط إنتاج — مفيش أداة توليد صور أو تحريك مربوطة بأي خط",
@@ -108,7 +114,7 @@
    },
    "value_ar": "1 تعليقًا على مدونات بلوجر، و33 على ووردبريس (أحدث تعليق 2026-12-05T21:14:54+02:00). التعليقات مفتوحة وتظهر بلا موافقة.",
    "done": true,
-   "checked_at": "2026-12-08T16:09:56Z",
+   "checked_at": "2026-12-08T16:23:34Z",
    "state_basis": "live_read",
    "url": null,
    "owner_ar": "خط الإنتاج كل ساعة",
@@ -132,7 +138,7 @@
    },
    "value_ar": "10 رفعًا على يوتيوب في آخر 24 ساعة عبر 17 قناة، وأحدث رفع 2026-12-08T15:24:30Z. فيسبوك غير مقروء من هذا المصدر.",
    "done": true,
-   "checked_at": "2026-12-08T16:09:56Z",
+   "checked_at": "2026-12-08T16:23:34Z",
    "state_basis": "live_read",
    "url": null,
    "owner_ar": "خط الشورتس + خط فيسبوك (Graph API) + خط التواصل",
@@ -154,7 +160,7 @@
    },
    "value_ar": "غير متاح: الحساب في المراجعة ولا وحدة إعلانية على أي صفحة.",
    "done": null,
-   "checked_at": "2026-12-08T16:09:56Z",
+   "checked_at": "2026-12-08T16:23:34Z",
    "state_basis": "no_source",
    "url": null,
    "owner_ar": "بلا خط — خط الإعلانات لسه مش موجود",
@@ -182,7 +188,7 @@
    "value_ar": "«الرقم اللي بيفرق» منشور على Lulu بسعر 2.99 USD، والصفحة مفتوحة للشراء.",
    "note_ar": "عدد المبيعات مش منشور على الصفحة العامة، فمفيش رقم بيع ومفيش عمولة محسوبة. Kotobati قيد المراجعة، وKDP مقفول من عندنا.",
    "done": true,
-   "checked_at": "2026-12-08T16:09:56Z",
+   "checked_at": "2026-12-08T16:23:34Z",
    "state_basis": "live_read",
    "url": "https://www.lulu.com/shop/%D9%85%D8%AD%D9%85%D8%AF-%D8%B5%D9%84%D8%A7%D8%AD/%D8%A7%D9%84%D8%B1%D9%82%D9%85-%D8%A7%D9%84%D9%84%D9%8A-%D8%A8%D9%8A%D9%81%D8%B1%D9%82/ebook/product-45zn54v.html",
    "owner_ar": "خط الكتب",
