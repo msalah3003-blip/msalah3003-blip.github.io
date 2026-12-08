@@ -1,6 +1,6 @@
 {
  "schema": "empire.plan2.profiles/1",
- "updated_at": "2026-12-08T02:21:00Z",
+ "updated_at": "2026-12-08T02:44:14Z",
  "note": "روابط الملفات العامة لكل منصة في خطة 2. هذا ملف بيانات: يتضاف إليه سطر لكل منصة من غير أي تغيير في الكود. السكربت يقرأ كل رابط كل ساعة ويكتب ما قرأه فعلا. ولو حد فتح الصفحة من متصفح حقيقي، يحط اللي شافه في observed بتوقيته، والسكربت يستخدمه بدل المحاولة الآلية.",
  "observed_shape": {
   "read_at": "ISO time of the browser read",
@@ -22,7 +22,10 @@
   "languages": [
    "as printed"
   ],
-  "headline": "the printed headline under the seller name, verbatim"
+  "headline": "the printed headline under the seller name, verbatim",
+  "view": "which view of the page was read, e.g. public view (viewMode=1)",
+  "rate": "the rate line exactly as printed, or null when the page prints none",
+  "location": "the location line as printed, or null"
  },
  "profiles": {
   "fiverr": {
@@ -57,6 +60,40 @@
      "Arabic",
      "English"
     ]
+   }
+  },
+  "upwork": {
+   "label": "Upwork",
+   "url": "https://www.upwork.com/freelancers/~0193e272f3ea9598d2",
+   "added_at": "2026-12-08T02:44:14Z",
+   "added_by": "freelance agent report; opened at the URL and read here",
+   "observed": {
+    "read_at": "2026-12-08T02:44:14Z",
+    "read_by": "browser",
+    "view": "public view (viewMode=1)",
+    "http_status": 200,
+    "display_name": "Mohamed Salah I.",
+    "headline": "Architectural CAD Drafter | AutoCAD & Revit Drawings",
+    "member_since": null,
+    "rate": "$15.00/hr",
+    "location": "Alexandria, Egypt",
+    "gigs": [],
+    "photo": true,
+    "bio": true,
+    "skills": [
+     "CAD",
+     "3D Modeling",
+     "Architectural Design",
+     "Autodesk AutoCAD",
+     "Autodesk Revit",
+     "Microsoft Excel",
+     "Microsoft Word"
+    ],
+    "languages": [
+     "English: Fluent",
+     "Arabic: Native or Bilingual"
+    ],
+    "notes": "no gigs, no project catalog and no work history published; the page prints an hourly rate instead"
    }
   }
  }
