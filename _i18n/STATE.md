@@ -213,3 +213,14 @@ CUT by the parent: 32 satellite blog posts; the 25 /brands/ pages (bilingual by 
 - No wake schedule and no wake subscription is active as of 16:02. Work continues on parent messages; create a cadence wake only if it should run autonomously.
 - No browser lease held. Acquire a fresh one before the next publish.
 - Screenshots still owed (browser session was unstable at 13:57): /en/awraq/ , /ar/preipo/anthropic-s1-filed/ , hub language bar at / .
+
+## SCHEDULE (set 9 Dec 01:57, parent's order: run unattended)
+- CADENCE: wakeschedule-01M9C1EKRG10BA3F2RF406RMY6, every 30 minutes. Trigger: STATE.md still lists an unbuilt tier-3 or tier-2 page. Prompt carries the tier order and the publish rule (en file first, Arabic source second).
+- ONE-SHOT REPORT: wakeschedule-01M9C1EM6DVFB0C5FNSVFVXS8Q at 09:15 Cairo (threshold 10 min) for the 09:30 report to main.
+- Both are the only wakes; check tools wake_schedule list before adding another.
+
+## VISITOR-FACING MEASURE (the only number that counts, parent 9 Dec 01:56)
+- /tmp/ow/visitor-count.py (workspace box) fetches every URL in /tmp/ow/urls-clean.txt, parses <link hreflang> in any attribute order, and requires the alternate URL to return 200. A mirror that does not load is NOT counted.
+- BASELINE 9 Dec 01:57: 39 of 184 pages serve a second language (ar+en, x-default on 37 of them). 23 of 29 properties have at least one bilingual page; none at all: about, brands, privacy-meta.html, privacy.html, terms.html, tiktok-privacy.html.
+- Languages live today: ar and en only. The other nine in pkg/registry.json are configured, not live, and must never be reported as live.
+- NOTE the difference from the "COUNT" line above: that counts URL rows including mirrors; this counts source pages a visitor can switch from. Report the visitor number.
