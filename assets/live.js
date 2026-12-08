@@ -6,7 +6,9 @@
   var root = document.getElementById('live');
   if (!root) return;
 
-  var FEED = root.getAttribute('data-feed') || 'https://msalah3003-blip.github.io/trend-engine/data/latest.json';
+  var FEED = root.getAttribute('data-feed') || 'https://msalah3003-blip.github.io/data/trends/latest.json';
+  /* the published copy is the address anyone reads; the trend-engine copy is the archive, kept as a fallback */
+  var FALLBACK = 'https://msalah3003-blip.github.io/trend-engine/data/latest.json';
   var LANG = root.getAttribute('data-lang') || 'en';
   var PROPERTY = root.getAttribute('data-property') || '';
   var FIELDS = (root.getAttribute('data-fields') || '').split(',').filter(Boolean);
@@ -159,11 +161,13 @@
     root.hidden = true;
   }
 
-  function load() {
+  function load() { tryFeed(FEED, true); }
+
+  function tryFeed(base, allowFallback) {
     hide();
     var ctrl = typeof AbortController !== 'undefined' ? new AbortController() : null;
     var timer = setTimeout(function () { if (ctrl) ctrl.abort(); }, 8000);
-    var url = FEED + (FEED.indexOf('?') > -1 ? '&' : '?') + 'run=' + Date.now();
+    var url = base + (base.indexOf('?') > -1 ? '&' : '?') + 'run=' + Date.now();
     fetch(url, { cache: 'no-store', signal: ctrl ? ctrl.signal : undefined })
       .then(function (r) {
         if (!r.ok) throw new Error('feed status ' + r.status);
@@ -175,6 +179,7 @@
       })
       .catch(function () {
         clearTimeout(timer);
+        if (allowFallback && base !== FALLBACK) { tryFeed(FALLBACK, false); return; }
         hide();
       });
   }

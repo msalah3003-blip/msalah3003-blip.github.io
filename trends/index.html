@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>نبض الترند: ما يرتفع الآن، بمصدره ووقته</title>
+<meta name="description" content="قائمة مرتّبة بما يرتفع الآن في أكثر من مجال، مع وقت كل قراءة ومصدرها، وما هو مقيس وما هو مقدّر. تُقرأ من محرك الترند عند فتح الصفحة.">
+<link rel="canonical" href="https://msalah3003-blip.github.io/trends/">
+<style>
+:root{--ink:#1b1b1b;--mute:#6b6b6b;--line:#e3ded4;--bg:#fbf9f4;--accent:#7a1f2b}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 -apple-system,"Segoe UI",Tahoma,Arial,sans-serif}
+.wrap{max-width:880px;margin:0 auto;padding:28px 20px 64px}
+header.top{border-bottom:1px solid var(--line);margin-bottom:24px;padding-bottom:14px}
+h1{font-size:26px;margin:0 0 6px}
+.lead{color:var(--mute);margin:0}
+.stamp{font-size:13px;color:var(--mute);margin-top:10px}
+.stamp b{color:var(--ink);font-weight:600}
+h2{font-size:18px;margin:30px 0 10px}
+ol.items{list-style:none;padding:0;margin:0;border-top:1px solid var(--line)}
+ol.items li{display:grid;grid-template-columns:38px 1fr auto;gap:10px;padding:12px 0;border-bottom:1px solid var(--line)}
+.rk{color:var(--accent);font-weight:700;font-variant-numeric:tabular-nums}
+.ti{font-weight:600}
+.meta{font-size:13px;color:var(--mute);margin-top:3px}
+.score{font-variant-numeric:tabular-nums;font-weight:700;text-align:left;white-space:nowrap}
+.tag{display:inline-block;font-size:12px;border:1px solid var(--line);border-radius:999px;padding:0 8px;margin-inline-end:6px;color:var(--mute)}
+.flag{color:var(--accent);border-color:var(--accent)}
+.note{font-size:13px;color:var(--mute);background:#fff;border:1px solid var(--line);border-radius:8px;padding:10px 12px}
+.err{color:var(--accent)}
+.stale{background:#fff4f2;border:1px solid var(--accent);color:var(--accent);border-radius:8px;padding:12px 14px;margin:0 0 18px;font-size:14px}
+.stale b{color:var(--accent)}
+a{color:var(--accent)}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap">
+<h1>نبض الترند</h1>
+<p class="lead">ما يرتفع الآن، مرتّبًا بما يستحق العمل عليه. كل رقم بمصدره ووقت قراءته.</p>
+<div class="stamp" id="stamp">جارٍ تحميل آخر قراءة…</div>
+</div></header>
+<main class="wrap">
+<div id="banner"></div>
+<div id="top3"></div>
+<h2>القائمة</h2>
+<ol class="items" id="items"></ol>
+<h2>ما لا يجد له بيتًا</h2>
+<ol class="items" id="newprop"></ol>
+<h2>كيف تُقرأ الأرقام</h2>
+<p class="note">الدرجة وزن مركّب: حجم الاهتمام وحركته ونوع المصدر. ليست قياس طلب؛ الطلب غير مقيس. المصادر مفتوحة فقط، وما لم يجب منها يُعلن فشله في نفس الملف.</p>
+<p class="note">الملف الخام: <a href="../data/trends/latest.json">latest.json</a> · سجل التشغيلات: <a href="../data/trends/history.json">history.json</a></p>
+</main>
+<script>
+(function(){
+  var FEED='../data/trends/latest.json';
+  function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+  function cairo(iso){try{return new Intl.DateTimeFormat('ar-EG',{dateStyle:'medium',timeStyle:'short',timeZone:'Africa/Cairo'}).format(new Date(iso))}catch(e){return iso}}
+  function hours(iso){var h=(Date.now()-new Date(iso).getTime())/36e5;return isFinite(h)?h:null}
+  fetch(FEED,{cache:'no-store'}).then(function(r){if(!r.ok)throw new Error('HTTP '+r.status);return r.json()}).then(function(d){
+    var items=d.items||[];
+    var age=hours(d.generated_at);
+    var ageTxt=age==null?'':('عمرها '+(age<1?'أقل من ساعة':(age<48?Math.round(age)+' ساعة':Math.round(age/24)+' يوم')));
+    document.getElementById('stamp').innerHTML='آخر توليد: <b>'+esc(d.generated_at)+'</b> UTC · '+esc(cairo(d.generated_at))+' القاهرة'+(ageTxt?' · '+esc(ageTxt):'')+' · '+items.length+' موضوعًا · نافذة '+esc(d.window_hours||24)+' ساعة';
+    var b='';
+    if(age!=null&&age>24){
+      b='<p class="stale"><b>هذه ليست صورة اليوم.</b> آخر قراءة للمحرك كانت قبل '+esc(Math.round(age/24*10)/10)+' يوم ('+esc(d.generated_at)+' UTC). القائمة أدناه هي آخر ما أنتجه المحرك، وليست ما يرتفع الآن.</p>';
+    }
+    if(items.length<8){b+='<p class="note">قراءة رقيقة: '+items.length+' موضوعًا فقط في هذه القراءة. القائمة أقصر لأن المحرك لا يضيف ما لم يقسه.</p>';}
+    document.getElementById('banner').innerHTML=b;
+    var t3=items.slice(0,3);
+    document.getElementById('top3').innerHTML='<h2>أعلى ثلاث</h2><ol class="items">'+t3.map(function(i,n){
+      return '<li><span class="rk">'+(n+1)+'</span><span><span class="ti">'+esc(i.title)+'</span><div class="meta">'+esc(i.field||'')+' · '+esc(i.route_to||i.target_blog||'—')+'</div></span><span class="score">'+esc(i.score)+'</span></li>';
+    }).join('')+'</ol>';
+    document.getElementById('items').innerHTML=items.map(function(i){
+      var tags='<span class="tag">'+esc(i.field||'عام')+'</span>';
+      if(i.target_blog)tags+='<span class="tag">'+esc(i.target_blog)+'</span>';
+      if(i.needs_new_site)tags+='<span class="tag flag">يحتاج بيتًا جديدًا</span>';
+      return '<li><span class="rk">'+esc(i.rank)+'</span><span><span class="ti">'+esc(i.title)+'</span><div class="meta">'+tags+'</div></span><span class="score">'+esc(i.score)+'</span></li>';
+    }).join('')||'<li><span></span><span class="meta">لا موضوعات في هذه القراءة</span><span></span></li>';
+    var np=(d.handoff&&d.handoff.new_sites_line)||[];
+    document.getElementById('newprop').innerHTML=np.length?np.slice(0,12).map(function(x,n){
+      return '<li><span class="rk">'+(n+1)+'</span><span><span class="ti">'+esc(x.title)+'</span><div class="meta">'+esc(x.new_site||'')+' · '+esc(x.route_to||'')+'</div></span><span class="score">'+esc(x.score==null?'':x.score)+'</span></li>';
+    }).join(''):'<li><span></span><span class="meta">لا شيء الآن</span><span></span></li>';
+  }).catch(function(e){
+    document.getElementById('stamp').innerHTML='<span class="err">تعذّر تحميل الملف ('+esc(e.message)+')</span>';
+    document.getElementById('banner').innerHTML='<p class="stale">الصفحة لم تقرأ الملف، فلا قائمة تُعرض. هذا ليس «لا شيء يرتفع»، بل قراءة فاشلة.</p>';
+  });
+})();
+</script>
+</body>
+</html>
