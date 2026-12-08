@@ -1,3 +1,4 @@
+
 ## Canonical pass (13:00-13:16, run ended at 35min limit)
 - 33 done / 25 pending / 2 skip. Lease L-yebevhxx2vtpn4ikkwdbi46vqlukcdqb reported and released 13:17.
 - Skips: adawatik/404.html, mozakra/404.html (canonical on a 404 page is pointless).
@@ -123,7 +124,7 @@ A second-language page that is shorter or vaguer than the original is worse than
 
 # ===== HANDOVER (written 16:02, 8 Dec 2026) - read this first =====
 
-## COUNT: 25 of the 184 URLs carry a language layer (23 pages), measured by fetching the SERVED page at 16:07
+## COUNT: 31 of the 184 URLs carry a language layer (29 pages), measured by fetching the SERVED page at 16:18
 Denominator: /tmp/ow/urls-clean.txt (184 source URLs). Mirrors are extra URLs, not rows.
 Verify any single one with: bash /tmp/ow/check_one.sh <url>   (prints canonical / hreflang / x-default / title / body char counts)
 Full sweep of all 184: re-run the fetch loop that wrote /tmp/ow/hl-sweep.txt.
@@ -133,19 +134,30 @@ Full sweep of all 184: re-run the fetch loop that wrote /tmp/ow/hl-sweep.txt.
 - /laab/senet.html + /laab/en/senet.html
 - pre-ipo desk (all 20 URLs rebuilt this session so x-default points at Arabic): preipo/index.html, preipo/cap-table, preipo/lockup, preipo/pre-ipo-scams, preipo/dxyz-explained, preipo/anthropic-s1-filed, preipo/how-to-buy-anthropic, preipo/openai-852bn-tender, preipo/spacex-first-day-lesson, preipo/tender-price-vs-round-price - each with its /ar/ mirror
 - /simple-science/radon-home.html + /simple-science/en/radon-home.html
-- TIER 1 FRONT DOORS DONE (6 of 17): simple-science, adawatik, mozakra, thikaa, sharh-bebasata, ashum (live 16:07)
+- TIER 1 FRONT DOORS DONE (9 of 17): simple-science, adawatik, mozakra, thikaa, sharh-bebasata, ashum (16:07), laab (16:12), oneworld-explained (16:14), simple-explainers (16:15, files committed - Pages deploy was still pending at 16:18, re-check before reporting)
 
 ## ASHUM DONE (16:07) - was the in-flight page, kept here for the route lesson
 - Published and verified live: https://msalah3003-blip.github.io/ashum/en/index.html (12,137 B served, self-canonical, hreflang ar+en, x-default to the Arabic) and https://msalah3003-blip.github.io/ashum/index.html (13,722 B served).
 
 ### ROUTE LESSON (cost an hour at 16:00-16:07) - read before publishing anything
-- There is NO repo per property for these. github.com/msalah3003-blip/ashum is a 404. Every property path is a FOLDER in the ONE pages repo: github.com/msalah3003-blip/msalah3003-blip.github.io
+- THE ADDRESS IS NOT UNIFORM - CHECK IT PER PROPERTY with: curl -s -o /dev/null -w '%{http_code}' https://github.com/msalah3003-blip/<name>
+  - ashum: a FOLDER inside the pages repo -> github.com/msalah3003-blip/msalah3003-blip.github.io/edit/main/ashum/index.html
+  - laab, oneworld-explained, simple-explainers: their OWN repos -> github.com/msalah3003-blip/<name>/edit/main/index.html
+- Publishing to the wrong address gives a GitHub 404 that renders as a near-empty page - that is what "the editor never loaded" looked like at 16:00. Check the URL before blaming the editor.
+- The old assumption that every property is a folder in the pages repo:
   - edit:      https://github.com/msalah3003-blip/msalah3003-blip.github.io/edit/main/<path>
   - new file:  https://github.com/msalah3003-blip/msalah3003-blip.github.io/new/main/<dir>   (type the filename in the "File name" box)
 - The old "empty shell page" was a 404, not a slow editor. Check the URL first: a 404 says "Page not found" in the accessibility tree.
 - The code editor mounts after a few seconds ("Loading editor"). Fill the textbox whose label starts "Editing <file> file contents" with --value-file.
 - The "Commit changes..." BUTTON IS OFFSHED at x=1741 and a plain click silently misses. Click it with execute-js (find the button whose text starts "Commit changes", .click()), then a dialog[open] appears and its own "Commit changes" button needs the same execute-js click. Then check current-url to confirm the commit landed.
 - The editor is a div, so form-input works on it, but a truncated ref extraction picks the wrong element: match the line containing "Editing <file> file contents Use" and regex the [ref=nNN] off that line.
+- After the en/ commit the edit page sometimes 404s on the first try and works on a retry; and the editor can take 6-7s to mount ("Loading editor"), so read the page again rather than filling too early.
+- Deploy lag varies: laab went live in ~40s, simple-explainers was still serving the old page 2 minutes after both commits landed (raw.githubusercontent showed the new files immediately, so the commit was fine). Poll the served bytes, do not re-commit.
+
+## PER-PAGE NOTES ADDED 16:07-16:18
+- laab: front door at /laab/ (repo laab). Game names translated (Backgammon, Fifteen, Mancala, Damma, Senet, Nine men's morris, Dominoes, Hex, Snakes and ladders); the property name لعب stays Arabic. Short strings of 2-3 characters (لعب, نيم) are DROPPED by an extractor that filters len<=3 - /tmp/ow/extract.py now keeps everything.
+- oneworld-explained: its front page IS the English edition of عالم واحد, half English half Arabic, with no pure Arabic page to pair with. The /en/ mirror is the same page fully in English (Arabic article titles, services block, dates translated; the brand عالم واحد stays). LIMIT: that page pulls its article list live from the Arabic blog's feed, so those titles arrive in Arabic in both versions. An English edition needs an English feed - its own item, not a translation job.
+- simple-explainers: Egyptian colloquial source, translated to plain English; the property name شروحات ببساطة stays Arabic in the title and footer, the tagline translates.
 
 ## ORIGINAL IN-FLIGHT NOTE (superseded, kept for the ashum content detail)
 - /tmp/ow/fe-ashum/site/index.html fetched (12,940 B); /tmp/ow/fe-ashum/strings.json = 52 strings
