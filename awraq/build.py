@@ -36,7 +36,7 @@ ABOUT = """<!doctype html>
 <li>الروابط الخارجية تفتح عند أصحابها، وسياستهم هي التي تسري هناك.</li>
 </ul>
 <h2 id="contact">تواصل</h2>
-<p>لأي سؤال أو تصحيح: <a href="mailto:m.salah3003@gmail.com"><bdi>m.salah3003@gmail.com</bdi></a>.</p>
+<p>لأي سؤال أو تصحيح: <a href="https://t.me/Oneworldbyai"><bdi>t.me/Oneworldbyai</bdi></a>.</p>
 <p class="src">آخر تحديث: {updated}</p>
 </main>
 {footer}
