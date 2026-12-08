@@ -82,6 +82,7 @@ def main():
     doc = {
         "schema": "posts.today/1",
         "generated_at": now.strftime("%Y-%m-%dT%H:%M:%SZ"),
+        "generated_by": "tools/build_today_posts.py (publishing line)",
         "date": today.isoformat(),
         "timezone": "Africa/Cairo",
         "count": len(rows),

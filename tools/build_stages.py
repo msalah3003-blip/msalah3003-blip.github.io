@@ -292,7 +292,9 @@ def main():
         "value_ar": "غير معروف من هذا الباني: لا يقرأ صفحة الكتاب، فليس عنده ما يقوله عن النشر. الرقم الصحيح يأتي من باني التطبيق الذي يقرأ صفحة الكتاب نفسها.",
         "done": False})
 
-    doc = {"schema": "empire.stages/1", "generated_at": iso(NOW), "refresh_seconds": 3600,
+    doc = {"schema": "empire.stages/1", "generated_at": iso(NOW),
+           "generated_by": "tools/build_stages.py (publishing line) - handoff facts only; the app status feed is written by the app line builder",
+           "refresh_seconds": 3600,
            "stages": stages,
            "notes": "كل رقم مقروء من مصدر عام وقت التوليد. المرحلة بلا مصدر مكتوبة unavailable بسبابها، لا صفرًا."}
     with open(out_path, "w", encoding="utf-8") as f:

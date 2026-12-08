@@ -249,6 +249,7 @@ def build(reg):
         "schema": "empire.plan2/1",
         "plan": "خطة 2",
         "generated_at": iso(NOW),
+        "generated_by": "tools/build_plan2.py (plan2 line)",
         "refresh_seconds": 3600,
         "registry_read": bool(reg),
         "profiles_registered": len((reg or {}).get("profiles") or {}),
