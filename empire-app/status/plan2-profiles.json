@@ -1,6 +1,6 @@
 {
  "schema": "empire.plan2.profiles/1",
- "updated_at": "2026-12-08T02:18:00Z",
+ "updated_at": "2026-12-08T02:21:00Z",
  "note": "روابط الملفات العامة لكل منصة في خطة 2. هذا ملف بيانات: يتضاف إليه سطر لكل منصة من غير أي تغيير في الكود. السكربت يقرأ كل رابط كل ساعة ويكتب ما قرأه فعلا. ولو حد فتح الصفحة من متصفح حقيقي، يحط اللي شافه في observed بتوقيته، والسكربت يستخدمه بدل المحاولة الآلية.",
  "observed_shape": {
   "read_at": "ISO time of the browser read",
@@ -8,11 +8,21 @@
   "http_status": 200,
   "display_name": "what the page shows as the seller name",
   "member_since": "as printed on the page",
-  "gigs": [{"title": "gig title", "from": "starting price as printed"}],
+  "gigs": [
+   {
+    "title": "gig title",
+    "from": "starting price as printed"
+   }
+  ],
   "photo": true,
   "bio": true,
-  "skills": ["as printed"],
-  "languages": ["as printed"]
+  "skills": [
+   "as printed"
+  ],
+  "languages": [
+   "as printed"
+  ],
+  "headline": "the printed headline under the seller name, verbatim"
  },
  "profiles": {
   "fiverr": {
@@ -20,7 +30,34 @@
    "url": "https://www.fiverr.com/msalah3003",
    "added_at": "2026-12-08T02:17:00Z",
    "added_by": "freelance agent report, opened and confirmed",
-   "observed": null
+   "observed": {
+    "read_at": "2026-12-08T02:20:27Z",
+    "read_by": "browser",
+    "http_status": 200,
+    "display_name": "Mohamed Salah",
+    "headline": "Architectural engineer, AutoCAD and Revit drawings",
+    "member_since": null,
+    "gigs": [
+     {
+      "title": "I will turn your articles into a formatted book PDF epub and cover",
+      "from": null
+     },
+     {
+      "title": "I will write a clear well researched arabic article 800 to 1000 words",
+      "from": null
+     }
+    ],
+    "photo": true,
+    "bio": true,
+    "skills": [
+     "Book Layout Design & Typesetting",
+     "Articles & Blog Posts"
+    ],
+    "languages": [
+     "Arabic",
+     "English"
+    ]
+   }
   }
  }
 }

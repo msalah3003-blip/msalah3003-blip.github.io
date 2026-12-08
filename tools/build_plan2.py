@@ -90,11 +90,20 @@ def parse_profile(html):
     return out
 
 
+def _age_words(h):
+    if h is None:
+        return "بلا وقت"
+    if h < 1:
+        return "أقل من ساعة"
+    if h < 48:
+        return "%d ساعة" % round(h)
+    return "%d يوم" % round(h / 24.0)
+
+
 def stage_from_profiles(reg):
     """Stage 2 (profile complete) and stage 3 (services offered at an intro price)."""
     profiles = reg.get("profiles") or {}
-    read, blocked, notes = [], [], []
-    gigs_total, prices = 0, []
+    read, blocked, notes, gigs, details = [], [], [], [], []
     for key, p in sorted(profiles.items()):
         label = p.get("label") or key
         url = p.get("url") or ""
@@ -103,11 +112,9 @@ def stage_from_profiles(reg):
             age = hours_since(obs["read_at"])
             if age is not None and age <= OBSERVED_MAX_HOURS:
                 read.append((label, "browser", age, obs))
+                details.append((label, obs, age))
                 for g in (obs.get("gigs") or []):
-                    gigs_total += 1
-                    if g.get("from"):
-                        prices.append(str(g.get("from")))
-                notes.append("%s: قراءة متصفح عمرها %s" % (label, "%d" % round(age) + " ساعة"))
+                    gigs.append((label, g.get("title"), g.get("from")))
                 continue
             notes.append("%s: قراءة المتصفح أقدم من %d ساعة" % (label, OBSERVED_MAX_HOURS))
         st, html = get(url) if url else (0, "")
@@ -115,19 +122,19 @@ def stage_from_profiles(reg):
             parsed = parse_profile(html)
             if parsed.get("display_name"):
                 read.append((label, "script", 0.0, parsed))
-                for _ in parsed.get("gig_slugs", []):
-                    gigs_total += 1
-                notes.append("%s: الصفحة العامة قُرئت الآن" % label)
+                details.append((label, parsed, 0.0))
+                for slug in parsed.get("gig_slugs", []):
+                    gigs.append((label, slug.replace("-", " "), None))
             else:
                 blocked.append((label, 200, "الصفحة ردت 200 لكن بلا بيانات ملف (غالبا صفحة تحقق)"))
         else:
             blocked.append((label, st, "الصفحة لم تُقرأ: %s" % (("HTTP %d" % st) if st else "لا رد")))
 
     n_reg, n_read = len(profiles), len(read)
+
     if n_reg == 0:
         s2 = dict(state="unavailable",
-                  reason_ar="لا رابط ملف عام مسجل لأي منصة بعد. السجل فارغ.",
-                  fields={})
+                  reason_ar="لا رابط ملف عام مسجل لأي منصة بعد. السجل فارغ.", fields={})
     elif n_read == 0:
         why = "; ".join("%s %s" % (b[0], b[2]) for b in blocked) or "لا قراءة"
         s2 = dict(state="unavailable",
@@ -136,17 +143,52 @@ def stage_from_profiles(reg):
                   fields={"profiles_registered": n_reg, "profiles_read": 0,
                           "urls": [p.get("url") for p in profiles.values() if p.get("url")]})
     else:
+        parts, missing, urls = [], [], []
+        for label, obs, age in details:
+            if obs.get("read_by") == "browser":
+                head = " — %s" % obs["headline"] if obs.get("headline") else ""
+                bits = []
+                bits.append("صورة: " + ("نعم" if obs.get("photo") else "لا"))
+                bits.append("نبذة: " + ("نعم" if obs.get("bio") else "لا"))
+                if obs.get("skills") is not None:
+                    bits.append("مهارات: %d" % len(obs.get("skills") or []))
+                if obs.get("languages") is not None:
+                    bits.append("لغات: %d" % len(obs.get("languages") or []))
+                if obs.get("member_since"):
+                    bits.append("عضو منذ %s" % obs["member_since"])
+                else:
+                    missing.append("تاريخ الانضمام غير مطبوع على الصفحة")
+                parts.append("%s: %s%s · %s · قراءة متصفح عمرها %s" % (
+                    label, obs.get("display_name") or "بلا اسم ظاهر", head,
+                    " · ".join(bits), _age_words(age)))
+            else:
+                parts.append("%s: الصفحة العامة قُرئت الآن" % label)
+        for label, p in sorted(profiles.items()):
+            if p.get("url"):
+                urls.append(p["url"])
         s2 = dict(state=("live" if n_read == n_reg else "partial"),
                   fields={"profiles_registered": n_reg, "profiles_read": n_read,
-                          "notes": notes},
-                  value_ar="%d من %d ملف مقروء. %s" % (n_read, n_reg, " · ".join(notes)))
+                          "notes": notes, "urls": urls},
+                  value_ar="%d من %d ملف مقروء. %s" % (n_read, n_reg, " · ".join(parts)))
         s2["reason_ar"] = None
+        if missing:
+            s2["state"] = "partial"
+            s2["reason_ar"] = " · ".join(sorted(set(missing)))
 
-    if gigs_total:
-        s3 = dict(state="live",
-                  fields={"gigs_seen": gigs_total, "prices": prices},
-                  value_ar="%d خدمة ظاهرة على الصفحات المقروءة." % gigs_total)
-        s3["reason_ar"] = None
+    if gigs:
+        priced = [g for g in gigs if g[2]]
+        titles = "؛ ".join(g[1] for g in gigs[:4])
+        if priced:
+            s3 = dict(state="live",
+                      fields={"gigs_seen": len(gigs), "gigs_priced": len(priced),
+                              "prices": [g[2] for g in priced]},
+                      value_ar="%d خدمة ظاهرة، %d منها بسعر مطبوع: %s" % (len(gigs), len(priced), titles))
+            s3["reason_ar"] = None
+        else:
+            s3 = dict(state="partial",
+                      fields={"gigs_seen": len(gigs), "gigs_priced": 0},
+                      value_ar="%d خدمة ظاهرة: %s. السعر التقديمي مش مطبوع على الصفحة العامة، فلا رقم." % (len(gigs), titles),
+                      reason_ar="السعر غير مطبوع على الصفحة، فلا يُكتب رقم من عندنا.")
     else:
         s3 = dict(state="unavailable",
                   reason_ar="لا خدمة منشورة قُرئت. الصفحات التي فيها خدمات لم تُقرأ بعد، فلا عدد ولا سعر.",
