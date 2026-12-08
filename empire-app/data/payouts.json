@@ -1,79 +1,78 @@
 {
-  "schema": "empire.payouts/3",
-  "generated_at": "2026-12-08T23:46:25+02:00",
-  "allowed_statuses": ["confirmed_working", "account_reported", "pending_review", "limited", "refused", "unknown"],
-  "methods": [
-    {
-      "method_id": "aaib_international_bank_transfer",
-      "name_ar": "تحويل بنكي دولي إلى AAIB",
-      "scope": "international",
-      "status": "account_reported",
-      "status_ar": "حساب مُسجّل",
-      "read_at": "2026-12-08T19:23:23+02:00",
-      "provenance": {"kind": "provider_page", "source": "Digistore24 payout settings read back after reload; setup complete. No payout received or transfer test reported."}
-    },
-    {
-      "method_id": "skrill",
-      "name_ar": "سكريل",
-      "scope": "international",
-      "status": "account_reported",
-      "status_ar": "حساب مُسجّل",
-      "read_at": "2026-12-08T23:40:55+02:00",
-      "provenance": {"kind": "user_report", "source": "User stated he has a Skrill account; no payer or withdrawal route was tested."}
-    },
-    {
-      "method_id": "western_union",
-      "name_ar": "ويسترن يونيون",
-      "scope": "international",
-      "status": "account_reported",
-      "status_ar": "حساب مُسجّل",
-      "read_at": "2026-12-08T23:42:39+02:00",
-      "provenance": {"kind": "user_report", "source": "User stated he collects via Western Union with national ID and phone; no platform payout route was verified."}
-    },
-    {
-      "method_id": "egypt_post",
-      "name_ar": "البريد المصري",
-      "scope": "international",
-      "status": "account_reported",
-      "status_ar": "حساب مُسجّل",
-      "read_at": "2026-12-08T23:42:39+02:00",
-      "provenance": {"kind": "user_report", "source": "User stated he collects at the post office with national ID and phone; no platform payout route was verified."}
-    },
-    {
-      "method_id": "instapay",
-      "name_ar": "إنستاباي",
-      "scope": "domestic",
-      "status": "account_reported",
-      "status_ar": "حساب مُسجّل",
-      "read_at": "2026-12-08T23:43:47+02:00",
-      "provenance": {"kind": "user_report", "source": "User stated he has InstaPay on his phone number; main clarified this is a domestic rail, not a route for an international transfer."}
-    },
-    {
-      "method_id": "mobile_wallets",
-      "name_ar": "المحافظ الإلكترونية",
-      "scope": "domestic",
-      "status": "account_reported",
-      "status_ar": "حساب مُسجّل",
-      "read_at": "2026-12-08T23:43:47+02:00",
-      "provenance": {"kind": "user_report", "source": "User stated he has mobile wallets on his phone number; main clarified these are domestic rails, not routes for an international transfer."}
-    },
-    {
-      "method_id": "paypal",
-      "name_ar": "باي بال",
-      "scope": "international",
-      "status": "unknown",
-      "status_ar": "غير معروف",
-      "read_at": null,
-      "provenance": {"kind": "unverified_prior_report", "source": "Not read in this run; an older summary called the account limited but current status and read time were not recoverable."}
-    },
-    {
-      "method_id": "payoneer",
-      "name_ar": "بايونير",
-      "scope": "international",
-      "status": "refused",
-      "status_ar": "مرفوض",
-      "read_at": "2026-12-08T05:56:00+02:00",
-      "provenance": {"kind": "main_report", "source": "Main reported Payoneer's final appeal refusal at 05:56 on 8 December; application closed, no further payment processing."}
-    }
-  ]
+ "schema": "empire.payouts/3",
+ "generated_at": "2026-12-08T23:46:25+02:00",
+ "allowed_statuses": [
+  "confirmed_working",
+  "account_reported",
+  "pending_review",
+  "limited",
+  "refused",
+  "unknown"
+ ],
+ "methods": [
+  {
+   "method_id": "aaib_international_bank_transfer",
+   "name_ar": "تحويل بنكي دولي إلى AAIB",
+   "scope": "international",
+   "status": "account_reported",
+   "status_ar": "حساب مُسجّل",
+   "read_at": "2026-12-08T19:23:23+02:00"
+  },
+  {
+   "method_id": "skrill",
+   "name_ar": "سكريل",
+   "scope": "international",
+   "status": "account_reported",
+   "status_ar": "حساب مُسجّل",
+   "read_at": "2026-12-08T23:40:55+02:00"
+  },
+  {
+   "method_id": "western_union",
+   "name_ar": "ويسترن يونيون",
+   "scope": "international",
+   "status": "account_reported",
+   "status_ar": "حساب مُسجّل",
+   "read_at": "2026-12-08T23:42:39+02:00"
+  },
+  {
+   "method_id": "egypt_post",
+   "name_ar": "البريد المصري",
+   "scope": "international",
+   "status": "account_reported",
+   "status_ar": "حساب مُسجّل",
+   "read_at": "2026-12-08T23:42:39+02:00"
+  },
+  {
+   "method_id": "instapay",
+   "name_ar": "إنستاباي",
+   "scope": "domestic",
+   "status": "account_reported",
+   "status_ar": "حساب مُسجّل",
+   "read_at": "2026-12-08T23:43:47+02:00"
+  },
+  {
+   "method_id": "mobile_wallets",
+   "name_ar": "المحافظ الإلكترونية",
+   "scope": "domestic",
+   "status": "account_reported",
+   "status_ar": "حساب مُسجّل",
+   "read_at": "2026-12-08T23:43:47+02:00"
+  },
+  {
+   "method_id": "paypal",
+   "name_ar": "باي بال",
+   "scope": "international",
+   "status": "unknown",
+   "status_ar": "غير معروف",
+   "read_at": null
+  },
+  {
+   "method_id": "payoneer",
+   "name_ar": "بايونير",
+   "scope": "international",
+   "status": "refused",
+   "status_ar": "مرفوض",
+   "read_at": "2026-12-08T05:56:00+02:00"
+  }
+ ]
 }
