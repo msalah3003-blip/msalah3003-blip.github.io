@@ -1,0 +1,123 @@
+{
+ "schema": "empire.stages/1",
+ "generated_at": "2026-12-08T02:00:45Z",
+ "refresh_seconds": 3600,
+ "stages": [
+  {
+   "id": 1,
+   "title_ar": "اختيار الموضوع وجمع البيانات",
+   "done_rule_ar": "موضوع مسمّى، وسبب لاختياره الآن، ومصادر مفتوحة مؤرخة تكفي الكاتب، محفوظة كحزمة واحدة.",
+   "source": "https://msalah3003-blip.github.io/trend-engine/data/latest.json",
+   "refresh": "كل ساعة يقرأ الملف؛ والملف نفسه يُولَّد مرة يوميًا",
+   "state": "live",
+   "fields": {
+    "topics_measured": 71,
+    "candidates_seen": 1393,
+    "generated_at": "2026-12-07T23:58:51Z",
+    "age_hours": 2.0,
+    "top_topic": "kalen deboer news",
+    "top_score": 53.5,
+    "top_route_to": "needs a new property"
+   },
+   "value_ar": "محرك الترند قاس 71 موضوعًا من 1393 مرشحًا، آخر توليد 2026-12-07T23:58:51Z (عمره 2.0 ساعة). أعلى موضوع في القائمة: kalen deboer news",
+   "done": false
+  },
+  {
+   "id": 2,
+   "title_ar": "كتابة المقال ونشره على المواقع والمدونات بلغات مختلفة",
+   "done_rule_ar": "مقال منشور ومقروء من الصفحة العامة نفسها، بعنوانه وفقرة أولى صحيحة، وكل رقم فيه بمصدره.",
+   "source": "تغذية كل مدونة https://<slug>.blogspot.com/feeds/posts/summary?alt=json — الحقلان openSearch$totalResults و published، مع تغذية ووردبريس",
+   "refresh": "كل ساعة",
+   "state": "live",
+   "fields": {
+    "blogs_read": 19,
+    "blogs_failed": [],
+    "posts_total": 222,
+    "posts_last_24h": 40,
+    "wp_posts_in_feed": 10,
+    "newest_post_at": "2026-12-08T01:22:42Z"
+   },
+   "value_ar": "222 مقالًا منشورًا على 19 مدونة (40 في آخر 24 ساعة)، وأحدث مقال 2026-12-08T01:22:42Z",
+   "done": true
+  },
+  {
+   "id": 3,
+   "title_ar": "الصور والأشكال المتحركة والخطوط",
+   "done_rule_ar": "مقال منشور صوره مرخّصة ومصدرها مذكور، والشكل المتحرك يشرح ولا يزيّن، والخط مقروء على الهاتف.",
+   "source": "أحدث مقال في كل مدونة /feeds/posts/default?alt=json — عدد <img> ووجود سطر مصدر",
+   "refresh": "كل ساعة",
+   "state": "live",
+   "fields": {
+    "posts_checked": 19,
+    "posts_with_image": 9,
+    "posts_with_source_line": 7
+   },
+   "value_ar": "9 من 19 مقالًا (أحدث مقال في كل مدونة) فيه صورة، و7 منهم فيه سطر مصدر ظاهر",
+   "done": false
+  },
+  {
+   "id": 4,
+   "title_ar": "مساحات التعليقات",
+   "done_rule_ar": "تعليق يُكتب فعلًا على مقال منشور، ويظهر بلا موافقة، ويُدار من مكان واحد.",
+   "source": "تغذية تعليقات كل مدونة /feeds/comments/default (openSearch$totalResults) + عدّاد ووردبريس X-WP-Total",
+   "refresh": "كل ساعة",
+   "state": "live",
+   "fields": {
+    "blogs_read": 19,
+    "comments_total": 0,
+    "wp_comments_total": 33,
+    "wp_newest_comment_at": "2026-12-05T21:14:54+02:00"
+   },
+   "value_ar": "0 تعليقًا على مدونات بلوجر، و33 على ووردبريس (أحدث تعليق 2026-12-05T21:14:54+02:00). التعليقات مفتوحة وتظهر بلا موافقة.",
+   "done": true
+  },
+  {
+   "id": 5,
+   "title_ar": "النشر على صفحات السوشيال: ريلز وشورتس ومنشورات وصور وشرح",
+   "done_rule_ar": "منشور ظاهر للعامة على المنصة، وقرأت عنوانه ونصه من الصفحة نفسها بعد النشر.",
+   "source": "YouTube: youtube.com/feeds/videos.xml?channel_id=… (حقل published) لكل قناة. فيسبوك: يحتاج توكن Graph API وليس هنا",
+   "refresh": "كل ساعة",
+   "state": "partial",
+   "fields": {
+    "channels_read": 17,
+    "channels_failed": [],
+    "uploads_last_24h": 13,
+    "newest_upload_at": "2026-12-07T13:30:40Z",
+    "facebook_pages": "unavailable"
+   },
+   "value_ar": "13 رفعًا على يوتيوب في آخر 24 ساعة عبر 17 قناة، وأحدث رفع 2026-12-07T13:30:40Z. فيسبوك غير مقروء من هذا المصدر.",
+   "done": true
+  },
+  {
+   "id": 6,
+   "title_ar": "الإعلانات على المواقع والمدونات",
+   "done_rule_ar": "إعلان يظهر فعلًا على صفحة عامة، بلا تحويل قسري ولا تحميل ملف، ورقم الدخل مقروء من حساب الإعلان.",
+   "source": "AdSense pub-3196295792867801 — لا مسار قراءة آلي متاح لهذا الوكيل",
+   "refresh": "لا شيء يُحدَّث: لا مصدر",
+   "state": "unavailable",
+   "reason_ar": "AdSense لسه في مراجعة جوجل، ومفيش وحدة إعلانية على أي صفحة، ومفيش أداة عندي تقرأ حساب AdSense. فالرقم غير متاح، ومش صفر.",
+   "fields": {
+    "ad_units_live": null,
+    "income": null
+   },
+   "value_ar": "غير متاح: الحساب في المراجعة ولا وحدة إعلانية على أي صفحة.",
+   "done": null
+  },
+  {
+   "id": 7,
+   "title_ar": "صناعة الكتاب ونشره على مواقع الكتب",
+   "done_rule_ar": "كتاب منشور على موقع كتب، وله صفحة عامة تفتح، وسعر أو تحميل يعمل.",
+   "source": "لا صفحة كتاب منشورة بعد؛ الخط الذي يملكها لم ينشر شيئًا وقت بناء هذه التغذية",
+   "refresh": "لا شيء يُحدَّث: لا مصدر",
+   "state": "unavailable",
+   "reason_ar": "مفيش كتاب منشور على أي موقع كتب لحد دلوقتي، فمفيش صفحة تتقرأ. أول ما تبقى فيه صفحة، رابطها بيتحط هنا والرقم بيتقرأ منها.",
+   "fields": {
+    "published_books": 0,
+    "book_url": null
+   },
+   "value_ar": "غير متاح: لا كتاب منشور بعد.",
+   "done": false
+  }
+ ],
+ "notes": "كل رقم مقروء من مصدر عام وقت التوليد. المرحلة بلا مصدر مكتوبة unavailable بسبابها، لا صفرًا."
+}
