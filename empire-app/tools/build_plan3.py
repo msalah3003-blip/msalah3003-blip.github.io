@@ -44,17 +44,20 @@ def get_json(url):
 
 def main():
     out = sys.argv[1] if len(sys.argv) > 1 else "plan3.json"
-    progs_path = sys.argv[2] if len(sys.argv) > 2 else "plan3-programs.json"
+    progs_path = sys.argv[2] if len(sys.argv) > 2 else None
     ea_path = sys.argv[3] if len(sys.argv) > 3 else None
 
     reg = {}
-    if os.path.exists(progs_path):
+    src = "Pages"
+    if progs_path and os.path.exists(progs_path):
         try:
             reg = json.load(open(progs_path, encoding="utf-8"))
+            src = progs_path
         except Exception:
             reg = {}
-    elif not ea_path:
+    else:
         reg, _ = get_json(PROG_URL) or {}
+    print("registry:", src, "| entries:", len(reg.get("programs") or {}))
 
     ea = None
     if ea_path and os.path.exists(ea_path):
