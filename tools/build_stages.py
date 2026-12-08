@@ -8,6 +8,10 @@ reader, so its stage 7 said "no book published" while the book was live - a fals
 number on the app's screen. It therefore refuses to write that file; run it with a
 path like stages.tools.json and hand the facts over instead.
 
+The publishing line's own numbers live in data/production-line.json, written by
+tools/build_production_line.py (articles published today, the queue, the floor, the
+timestamp). That is the file the app line reads for our side of the picture.
+
 Old docstring follows.
 
 Builds stages.json - the seven-stage status feed for the Empire Control app.
