@@ -124,7 +124,7 @@ A second-language page that is shorter or vaguer than the original is worse than
 
 # ===== HANDOVER (written 16:02, 8 Dec 2026) - read this first =====
 
-## COUNT: 39 of the 184 URLs carry a language layer (37 pages), measured by fetching the SERVED page at 16:28
+## COUNT: 41 of the 184 URLs carry a language layer (39 pages), measured by fetching the SERVED page at 20:03
 Denominator: /tmp/ow/urls-clean.txt (184 source URLs). Mirrors are extra URLs, not rows.
 Verify any single one with: bash /tmp/ow/check_one.sh <url>   (prints canonical / hreflang / x-default / title / body char counts)
 Full sweep of all 184: re-run the fetch loop that wrote /tmp/ow/hl-sweep.txt.
@@ -134,7 +134,7 @@ Full sweep of all 184: re-run the fetch loop that wrote /tmp/ow/hl-sweep.txt.
 - /laab/senet.html + /laab/en/senet.html
 - pre-ipo desk (all 20 URLs rebuilt this session so x-default points at Arabic): preipo/index.html, preipo/cap-table, preipo/lockup, preipo/pre-ipo-scams, preipo/dxyz-explained, preipo/anthropic-s1-filed, preipo/how-to-buy-anthropic, preipo/openai-852bn-tender, preipo/spacex-first-day-lesson, preipo/tender-price-vs-round-price - each with its /ar/ mirror
 - /simple-science/radon-home.html + /simple-science/en/radon-home.html
-- TIER 1 FRONT DOORS DONE (13 of 17): simple-science, adawatik, mozakra, thikaa, sharh-bebasata, ashum (16:07), laab (16:12), oneworld-explained (16:14), simple-explainers (16:22), architecture-engineer (16:22), english-bel-arabiyy (16:24), history-civilizations (16:25), mystery-puzzles (16:28)
+- TIER 1 FRONT DOORS DONE (14 of 17): simple-science, adawatik, mozakra, thikaa, sharh-bebasata, ashum (16:07), laab (16:12), oneworld-explained (16:14), simple-explainers (16:22), architecture-engineer (16:22), english-bel-arabiyy (16:24), history-civilizations (16:25), mystery-puzzles (16:28), arabic-animal-world (20:03)
 
 ## ASHUM DONE (16:07) - was the in-flight page, kept here for the route lesson
 - Published and verified live: https://msalah3003-blip.github.io/ashum/en/index.html (12,137 B served, self-canonical, hreflang ar+en, x-default to the Arabic) and https://msalah3003-blip.github.io/ashum/index.html (13,722 B served).
@@ -154,8 +154,8 @@ Full sweep of all 184: re-run the fetch loop that wrote /tmp/ow/hl-sweep.txt.
 - After the en/ commit the edit page sometimes 404s on the first try and works on a retry; and the editor can take 6-7s to mount ("Loading editor"), so read the page again rather than filling too early.
 - Deploy lag varies: laab went live in ~40s, simple-explainers was still serving the old page 2 minutes after both commits landed (raw.githubusercontent showed the new files immediately, so the commit was fine). Poll the served bytes, do not re-commit.
 
-## TIER 1 STILL OPEN (4 of 17), in the parent's order
-arabic-animal-world, future-world, little-hearts-world, star-stories
+## TIER 1 STILL OPEN (3 of 17), in the parent's order
+future-world, little-hearts-world, star-stories
 Then tier 3 money pages, then tier 2 posts - full lists above.
 
 ## PER-PAGE NOTES ADDED 16:07-16:26
@@ -177,7 +177,7 @@ Then tier 3 money pages, then tier 2 posts - full lists above.
 - ashum keeps a live "what moved today / last engine run" block and the date 8 December 2026 - dates stay the date of the read (parent 15:57).
 
 ## TIER ORDER (parent, 15:31 approved as ranked)
-1. Remaining tier-1 front doors (4), in this order: arabic-animal-world, future-world, little-hearts-world, star-stories. (The 13 done are listed under COUNT above.)
+1. Remaining tier-1 front doors (3), in this order: future-world, little-hearts-world, star-stories. (The 13 done are listed under COUNT above.)
 2. Then tier 3, the 10 money pages: ashum/broker-check, diversification, first-account, five-questions, guaranteed-profit, index-fund-or-stock, read-report, real-cost + sharh-bebasata/heat-index.html + uv-index.html
 3. Then tier 2, the 46 posts: simple-science 14, mozakra 12, adawatik 10, thikaa 10
 CUT by the parent: 32 satellite blog posts; the 25 /brands/ pages (bilingual by hand - needs hreflang + reciprocal canonical as its own template job, only after the 73); all 404 pages. About/privacy/terms only on properties that already have one.
