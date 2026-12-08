@@ -59,10 +59,10 @@ a{color:var(--accent)}
     var items=d.items||[];
     var age=hours(d.generated_at);
     var ageTxt=age==null?'':('عمرها '+(age<1?'أقل من ساعة':(age<48?Math.round(age)+' ساعة':Math.round(age/24)+' يوم')));
-    document.getElementById('stamp').innerHTML='آخر توليد: <b>'+esc(d.generated_at)+'</b> UTC · '+esc(cairo(d.generated_at))+' القاهرة'+(ageTxt?' · '+esc(ageTxt):'')+' · '+items.length+' موضوعًا · نافذة '+esc(d.window_hours||24)+' ساعة';
+    document.getElementById('stamp').innerHTML='آخر توليد: <b><bdi dir="ltr">'+esc(d.generated_at)+'</bdi></b> UTC · '+esc(cairo(d.generated_at))+' القاهرة'+(ageTxt?' · '+esc(ageTxt):'')+' · '+items.length+' موضوعًا · نافذة '+esc(d.window_hours||24)+' ساعة';
     var b='';
     if(age!=null&&age>24){
-      b='<p class="stale"><b>هذه ليست صورة اليوم.</b> آخر قراءة للمحرك كانت قبل '+esc(Math.round(age/24*10)/10)+' يوم ('+esc(d.generated_at)+' UTC). القائمة أدناه هي آخر ما أنتجه المحرك، وليست ما يرتفع الآن.</p>';
+      b='<p class="stale"><b>هذه ليست صورة اليوم.</b> آخر قراءة للمحرك كانت قبل '+esc(Math.round(age/24*10)/10)+' يوم (<bdi dir="ltr">'+esc(d.generated_at)+'</bdi> UTC). القائمة أدناه هي آخر ما أنتجه المحرك، وليست ما يرتفع الآن.</p>';
     }
     if(items.length<8){b+='<p class="note">قراءة رقيقة: '+items.length+' موضوعًا فقط في هذه القراءة. القائمة أقصر لأن المحرك لا يضيف ما لم يقسه.</p>';}
     document.getElementById('banner').innerHTML=b;
