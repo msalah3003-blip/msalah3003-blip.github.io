@@ -55,14 +55,22 @@ a{color:var(--accent)}
   function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
   function cairo(iso){try{return new Intl.DateTimeFormat('ar-EG',{dateStyle:'medium',timeStyle:'short',timeZone:'Africa/Cairo'}).format(new Date(iso))}catch(e){return iso}}
   function hours(iso){var h=(Date.now()-new Date(iso).getTime())/36e5;return isFinite(h)?h:null}
+  function plural(n,one,two,few,many){if(n===1)return one;if(n===2)return two;if(n>=3&&n<=10)return few;return many}
+  function ageWords(age){
+    if(age==null)return '';
+    if(age<1)return 'أقل من ساعة';
+    if(age<24){var h=Math.round(age);return plural(h,'ساعة','ساعتين',h+' ساعات',h+' ساعة')}
+    var d=Math.round(age/24);
+    return plural(d,'يوم','يومين',d+' أيام',d+' يومًا');
+  }
   fetch(FEED,{cache:'no-store'}).then(function(r){if(!r.ok)throw new Error('HTTP '+r.status);return r.json()}).then(function(d){
     var items=d.items||[];
     var age=hours(d.generated_at);
-    var ageTxt=age==null?'':('عمرها '+(age<1?'أقل من ساعة':(age<48?Math.round(age)+' ساعة':Math.round(age/24)+' يوم')));
+    var ageTxt=age==null?'':('عمرها '+ageWords(age));
     document.getElementById('stamp').innerHTML='آخر توليد: <b><bdi dir="ltr">'+esc(d.generated_at)+'</bdi></b> UTC · '+esc(cairo(d.generated_at))+' القاهرة'+(ageTxt?' · '+esc(ageTxt):'')+' · '+items.length+' موضوعًا · نافذة '+esc(d.window_hours||24)+' ساعة';
     var b='';
     if(age!=null&&age>24){
-      b='<p class="stale"><b>هذه ليست صورة اليوم.</b> آخر قراءة للمحرك كانت قبل '+esc(Math.round(age/24*10)/10)+' يوم (<bdi dir="ltr">'+esc(d.generated_at)+'</bdi> UTC). القائمة أدناه هي آخر ما أنتجه المحرك، وليست ما يرتفع الآن.</p>';
+      b='<p class="stale"><b>هذه ليست صورة اليوم.</b> آخر قراءة للمحرك كانت قبل '+esc(ageWords(age))+' (<bdi dir="ltr">'+esc(d.generated_at)+'</bdi> UTC). القائمة أدناه هي آخر ما أنتجه المحرك، وليست ما يرتفع الآن.</p>';
     }
     if(items.length<8){b+='<p class="note">قراءة رقيقة: '+items.length+' موضوعًا فقط في هذه القراءة. القائمة أقصر لأن المحرك لا يضيف ما لم يقسه.</p>';}
     document.getElementById('banner').innerHTML=b;
