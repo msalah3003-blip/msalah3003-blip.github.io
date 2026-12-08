@@ -1,12 +1,22 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""Builds stages.json - the seven-stage status feed for the Empire Control app.
+"""Builds a handoff file of stage facts - NOT the Empire Control app's status feed.
+
+empire-app/status/stages.json has exactly one writer: the app line's builder, which
+reads the real surfaces (including the book page on Lulu). This script has no book
+reader, so its stage 7 said "no book published" while the book was live - a false
+number on the app's screen. It therefore refuses to write that file; run it with a
+path like stages.tools.json and hand the facts over instead.
+
+Old docstring follows.
+
+Builds stages.json - the seven-stage status feed for the Empire Control app.
 
 Every number is read live from a public source at run time. A stage with no
 readable source is written as unavailable with a reason, never as a zero.
 Usage: python3 build_stages.py [out.json]
 """
-import json, re, sys, urllib.request, concurrent.futures, datetime
+import json, os, re, sys, urllib.request, concurrent.futures, datetime
 
 UA = {"User-Agent": "Mozilla/5.0 (compatible; empire-status/1.0)"}
 NOW = datetime.datetime.now(datetime.timezone.utc)
@@ -177,7 +187,13 @@ def yt_uploads(handle):
         return {"handle": handle, "ok": False, "err": str(e)}
 
 def main():
-    out_path = sys.argv[1] if len(sys.argv) > 1 else "stages.json"
+    out_path = sys.argv[1] if len(sys.argv) > 1 else "stages.tools.json"
+    target = os.path.abspath(out_path)
+    if os.path.basename(target) == "stages.json":
+        raise SystemExit(
+            "refusing to write %s: empire-app/status/stages.json belongs to the app line's builder, "
+            "which reads the real surfaces including the book page. Write a handoff file instead "
+            "(e.g. stages.tools.json) and hand the facts over." % out_path)
     stages = []
     posts = run_pool(blog_posts, BLOGS)
     comments = run_pool(blog_comments, BLOGS)
@@ -273,7 +289,7 @@ def main():
         "state": "unavailable",
         "reason_ar": "مفيش كتاب منشور على أي موقع كتب لحد دلوقتي، فمفيش صفحة تتقرأ. أول ما تبقى فيه صفحة، رابطها بيتحط هنا والرقم بيتقرأ منها.",
         "fields": {"published_books": 0, "book_url": None},
-        "value_ar": "غير متاح: لا كتاب منشور بعد.",
+        "value_ar": "غير معروف من هذا الباني: لا يقرأ صفحة الكتاب، فليس عنده ما يقوله عن النشر. الرقم الصحيح يأتي من باني التطبيق الذي يقرأ صفحة الكتاب نفسها.",
         "done": False})
 
     doc = {"schema": "empire.stages/1", "generated_at": iso(NOW), "refresh_seconds": 3600,
