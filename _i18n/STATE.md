@@ -1,0 +1,189 @@
+## Canonical pass (13:00-13:16, run ended at 35min limit)
+- 33 done / 25 pending / 2 skip. Lease L-yebevhxx2vtpn4ikkwdbi46vqlukcdqb reported and released 13:17.
+- Skips: adawatik/404.html, mozakra/404.html (canonical on a 404 page is pointless).
+- Re-check first in verification: simple-science/why-two-tides-a-day.html (marked done 13:02 but served no canonical).
+- Next run: reacquire config-a, continue grep '^pending' /tmp/ow/canon-manifest.tsv in 4-page batches, then regenerate /tmp/ow/urls.txt from the plan and run python3 /tmp/ow/scan.py.
+- Manifest: /tmp/ow/canon-manifest.tsv (pipe-delimited status|url|repo|path). Patched files: /tmp/ow/canon/<repo>/<path> in the workspace box.
+
+## Handover note: the two 404 pages (parent agreed 13:17)
+- adawatik/404.html and mozakra/404.html are skipped on purpose and must NOT be given a canonical later.
+- Reason: a canonical on an error page points search engines at a page that should never be indexed. Parent's ruling: "no canonical on an error page".
+- They are the only two entries with status `skip` in /tmp/ow/canon-manifest.tsv; anything else not done is genuinely outstanding.
+
+## Canonical pass COMPLETE (13:28)
+- 58 pages given a self-canonical, 2 skipped on purpose (adawatik/404.html, mozakra/404.html).
+- Full sitewide HTTP sweep, 184 URLs (empire-app dropped): all 200; 182 serve a self-canonical; the only two without are the 404 pages. star-stories/ needed ~2 min of Pages lag before its tag appeared.
+- Sweep files in the workspace box: /tmp/ow/sweepall.txt (all 184), /tmp/ow/sweep58.txt.
+- NOTE: /tmp/ow/urls.txt has CRLF line endings - run `tr -d '\r'` before curl loops or every URL returns 000.
+- Open item: three screenshots (English awraq guide, Arabic S-1 page, hub language bar). Attempted 13:29-13:31: config-a browser session wedged (navigate/current-url timeouts on a fresh lease). Leases released; nothing held.
+
+## preipo/how-to-buy-anthropic - Arabic BUILT, not published (13:33)
+- Translation: /tmp/ow/preipo2/site/i18n/preipo/how-to-buy-anthropic/index.html.ar.json (53 strings, 0 untranslated; only brands, the dot and RSS stay English).
+- Built page: /tmp/ow/preipo2/site/ar/preipo/how-to-buy-anthropic/index.html - lang=ar dir=rtl, translated title/description, self-canonical /ar/preipo/how-to-buy-anthropic/index.html, hreflang ar/en/x-default, language bar, no English body text, absolute assets. Same shape as the live ar S-1 page.
+- Source sha c0125993e8230ec68ed1aa8cf800ddd99627edc1d41a2805ed430d5569195315 (source already had a canonical, so built WITHOUT --patch-source).
+- Build: python3 /tmp/ow/pkg/i18n-build.py --site-root /tmp/ow/preipo2/site --page .../site/preipo/how-to-buy-anthropic/index.html --out .../site --registry /tmp/ow/pkg/registry.json --base-url https://msalah3003-blip.github.io --langs ar --script-src https://msalah3003-blip.github.io/i18n.js --default-lang en
+- Publish pending: estate browser pool full (5/5) at 13:34. Publish by creating ar/preipo/how-to-buy-anthropic/index.html in msalah3003-blip/msalah3003-blip.github.io via the web editor, then curl the ar URL for 200 + canonical.
+- Tier-A languages de, fr, zh-Hans, ko not started for this page; ar/en is the pattern every other page has followed.
+
+## Lease hygiene (both learned the hard way 13:29-13:34)
+- An acquire that times out at the client may still have created the lease. Check before retrying or you hold two for one job.
+- A release with a TRUNCATED lease id answers "released" without freeing anything. Always use the full id.
+
+## Settled rollout order (parent, 13:35) - do not re-argue
+- Every page goes ar/en FIRST, all 184, before any third language. Parent: "184 pages covered in two languages beats six pages covered in five."
+- The other four tier-A languages (de, fr, zh-Hans, ko) are a SECOND pass, over the pages that matter most, once ar/en coverage is complete.
+- So a tier-A page is not behind if it has only ar/en today.
+
+## PUBLISH QUEUE (both pages built and verified locally, 13:37) - 4 files to write in msalah3003-blip/msalah3003-blip.github.io
+1. preipo/how-to-buy-anthropic/index.html  <- /tmp/ow/preipo2/site/source/preipo/how-to-buy-anthropic/index.html   (existing page, gains the language bar + hreflang; body unchanged)
+2. ar/preipo/how-to-buy-anthropic/index.html <- /tmp/ow/preipo2/site/ar/preipo/how-to-buy-anthropic/index.html     (new Arabic page)
+3. akhbar/index.html                        <- /tmp/ow/akhbar/site/source/akhbar/index.html                         (existing page, gains the bar + hreflang)
+4. en/akhbar/index.html                     <- /tmp/ow/akhbar/site/en/akhbar/index.html                             (new English page, 89 strings, 0 untranslated)
+Then curl each: /ar/preipo/how-to-buy-anthropic/, /en/akhbar/ for 200 + self-canonical, and /akhbar/, /preipo/how-to-buy-anthropic/ for the hreflang trio.
+
+## i18n-build.py --patch-source: how it actually behaves (learned 13:36)
+- It does NOT edit the source in place. It writes a patched copy to <out>/source/<rel>, and THAT copy is what you publish as the original. Your pristine source stays clean, so the recorded source_sha256 keeps matching and the build never falsely reports STALE-SOURCE.
+- Run it in the same invocation that builds the translation, from the pristine source. Do NOT patch first and rebuild: the rebuilt translation then carries two language bars.
+- Pass --site-root . with a relative --page (cd into the site root first). Absolute paths made the patch write a filesystem path into the hreflang hrefs.
+- The bar's class is ow-lang (not lang-bar). Count `class="ow-lang"` to check for duplicates; the right number is 1 per page.
+
+## PUBLISH QUEUE (updated 13:38) - SIX files, all built and verified locally
+In msalah3003-blip/msalah3003-blip.github.io:
+1. preipo/how-to-buy-anthropic/index.html    <- /tmp/ow/preipo2/site/source/preipo/how-to-buy-anthropic/index.html   (replaces existing; adds bar + hreflang)
+2. ar/preipo/how-to-buy-anthropic/index.html <- /tmp/ow/preipo2/site/ar/preipo/how-to-buy-anthropic/index.html     (NEW, Arabic, 53 strings)
+3. akhbar/index.html                         <- /tmp/ow/akhbar/site/source/akhbar/index.html                         (replaces existing; adds bar + hreflang)
+4. en/akhbar/index.html                      <- /tmp/ow/akhbar/site/en/akhbar/index.html                             (NEW, English, 89 strings)
+5. preipo/openai-852bn-tender/index.html     <- /tmp/ow/preipo3/site/source/preipo/openai-852bn-tender/index.html   (replaces existing; adds bar + hreflang)
+6. ar/preipo/openai-852bn-tender/index.html  <- /tmp/ow/preipo3/site/ar/preipo/openai-852bn-tender/index.html      (NEW, Arabic, 50 strings)
+Verify after: /ar/preipo/how-to-buy-anthropic/, /en/akhbar/, /ar/preipo/openai-852bn-tender/ for 200 + self-canonical; the three originals for the hreflang trio.
+
+## akhbar English wording (parent ruling 13:37)
+- The English edition must NOT say "not a translation". Parent: on an English page that sentence is untrue of the page itself.
+- Line now reads: "We read the original article in full, then write five lines in our own words. The summaries are written in Arabic first, and this page is their English edition." The meta description says the same. Zero occurrences of "not a translation" left on /en/akhbar/.
+- The Arabic original keeps its own wording; only the English edition changed.
+7. preipo/spacex-first-day-lesson/index.html  <- /tmp/ow/preipo4/site/source/preipo/spacex-first-day-lesson/index.html (replaces existing; adds bar + hreflang)
+8. ar/preipo/spacex-first-day-lesson/index.html <- /tmp/ow/preipo4/site/ar/preipo/spacex-first-day-lesson/index.html (NEW, Arabic, 50 strings)
+Verified locally: dir=rtl, self-canonical, 3 hreflang, 1 bar, no English left, 0 untranslated.
+
+## Pages done so far (translation)
+- hub / (en), awraq (en), preipo/anthropic-s1-filed (ar) - LIVE in both languages.
+- preipo/how-to-buy-anthropic (ar), akhbar (en), preipo/openai-852bn-tender (ar), preipo/spacex-first-day-lesson (ar) - built, in the publish queue.
+- Next in plan order: preipo/tender-price-vs-round-price, preipo/dxyz-explained, preipo/pre-ipo-scams, then the other sections.
+9. preipo/tender-price-vs-round-price/index.html  <- /tmp/ow/preipo5/site/source/preipo/tender-price-vs-round-price/index.html (replaces existing; adds bar + hreflang)
+10. ar/preipo/tender-price-vs-round-price/index.html <- /tmp/ow/preipo5/site/ar/preipo/tender-price-vs-round-price/index.html (NEW, Arabic, 49 strings)
+
+## Standing decisions from parent (13:39)
+- Shared furniture (nav, section labels, footer, "More from the desk", disclaimer) must read IDENTICALLY across every page of a desk. One publication, not one translation per page. Reuse the same wording.
+- Do NOT start a new page's translation while the publish queue is unpublishable. Parent: rather than translate a fifth page that cannot go up, tell them and they will free a specific lease.
+
+## NEW-FILE FLOW (cracked 13:48) - use this for every translated page
+1. Navigate to https://github.com/msalah3003-blip/msalah3003-blip.github.io/new/main/<DIRECTORY>/  (trailing slash, NO filename).
+2. Fill the "Name your file..." textbox with the BASENAME only ("index.html"). Do not type the full path: the page already carries the directory, so a full path doubles it.
+3. Fill the code editor (the textbox whose text starts with "Editing") TWICE with the file content.
+4. Click the button whose text starts with "Commit changes" (by ref), then fill the message in the dialog and click the LAST button whose text is exactly "Commit changes" (by coordinate).
+5. After committing, the URL lands on /tree/main/<dir>, NOT /blob/main/<file>. That is normal - do not read it as a failure. Verify with a curl of the repo blob URL instead.
+Doing step 2 wrong creates junk at doubled paths. I made four such files at 13:40-13:43 and deleted all four by 13:46 (verified 404). Delete flow: navigate to /delete/main/<path>, click "Commit changes...", fill the message, click the green "Commit changes".
+
+## Publish progress 13:49
+- IN REPO (repo blob 200): en/akhbar/index.html, ar/preipo/how-to-buy-anthropic/index.html. Live Pages URLs still 404 at 13:49 - Pages lag, re-check.
+- STILL TO PUBLISH: ar/preipo/openai-852bn-tender/index.html, ar/preipo/spacex-first-day-lesson/index.html, ar/preipo/tender-price-vs-round-price/index.html (new-file flow), and the five originals (edit flow, unchanged): preipo/how-to-buy-anthropic, akhbar, preipo/openai-852bn-tender, preipo/spacex-first-day-lesson, preipo/tender-price-vs-round-price, each from its /source/ copy.
+- Screenshots still owed.
+
+## PUBLISHED AND VERIFIED 13:56 - five pages live in both languages
+All ten writes are committed and live. Verified with cache-busted fetches:
+- /ar/preipo/how-to-buy-anthropic/ , /en/akhbar/ , /ar/preipo/openai-852bn-tender/ , /ar/preipo/spacex-first-day-lesson/ , /ar/preipo/tender-price-vs-round-price/ : all 200, each with its own self-canonical, 3 hreflang links and one language bar.
+- Originals /preipo/how-to-buy-anthropic/ , /akhbar/ , /preipo/openai-852bn-tender/ , /preipo/spacex-first-day-lesson/ , /preipo/tender-price-vs-round-price/ : all 200, self-canonical intact, and now carrying the language bar and the three hreflang links.
+
+## Pages deploy: how it actually works (13:52) - IMPORTANT
+- No deploy workflow of ours. GitHub's built-in "pages build and deployment" run fires on every commit to main.
+- EACH NEW COMMIT CANCELS THE BUILD IN FLIGHT. A burst of commits is fine (the last build contains everything) but nothing is live until that last build finishes.
+- Check status with: curl https://api.github.com/repos/msalah3003-blip/msalah3003-blip.github.io/actions/runs?per_page=3 - a run shows completed/success when the deploy landed.
+- Then verify with a cache-busted fetch. A 404 straight after a commit usually means the build was cancelled or had not finished, NOT that the write failed.
+
+## Screenshots: BLOCKED by an unstable browser session (13:57)
+- The cloud browser kept replacing its session (CDP reconnect), invalidating tabs; captures came back blank (7.8 KB) or of the user's own YouTube tab.
+- The profile is full of the user's real tabs (Blogger, AdSense, YouTube, studio). Retrying risks clicking in their live sessions, so I stopped.
+- Three shots still owed: /en/awraq/ , /ar/preipo/anthropic-s1-filed/ , hub language bar at / .
+
+## LANGUAGE-LAYER COUNT (measured 14:00, sweep of all 184 source URLs for hreflang)
+- 11 of 184 URLs carry a language layer = 10 pages (portfolio counts as two rows, one pair). 173 without.
+- Covered: / , /akhbar/ , /awraq/ , /laab/senet.html , /portfolio/ (+/portfolio/en/, pre-existing), /preipo/anthropic-s1-filed/ , /preipo/how-to-buy-anthropic/ , /preipo/openai-852bn-tender/ , /preipo/spacex-first-day-lesson/ , /preipo/tender-price-vs-round-price/.
+- Sweep data: /tmp/ow/hl-sweep.txt (YES|url|langs or NO|url). urls.txt holds 184 SOURCE urls only, no /ar/ or /en/ entries - it is the right denominator.
+- Next best by plan order: preipo/dxyz-explained (741w), preipo/index.html (738w, desk front), videos.html (712w), radon-home.html (684w), preipo/cap-table (666w), snow-forms.html (648w), preipo/pre-ipo-scams (638w), earthquake-magnitude.html (622w).
+- Argument for finishing preipo first: it is the desk the user actually works in, 4 of its pages are done, and the rest would make one whole desk bilingual rather than five pages scattered across five sections.
+
+## NEXT RUN: the pre-ipo desk (parent's order, 14:01)
+Order: the remaining preipo pages first, preipo/index.html LAST so the desk front page switches over when everything behind it is already bilingual. Then videos.html, then radon-home.html. Then STOP and report the number - do not carry on down the list on my own judgement.
+- Remaining preipo pages: preipo/index.html (front, do last), preipo/cap-table, preipo/lockup, preipo/pre-ipo-scams, plus any other preipo rows in pkg/i18n-plan.csv without a layer.
+- dxyz-explained: BUILT AND PUBLISHED 14:01 (ar page + patched original), needs the usual HTTP check once Pages finishes.
+- Report must include: (1) the count out of 184 measured by fetching and reading the served page for hreflang, (2) any page where the translation says LESS than the original - a shortened second version is worse than none, and the parent wants to know.
+
+## Translation fidelity rule (parent, 14:01)
+A second-language page that is shorter or vaguer than the original is worse than no second page. Translate the whole thing; if a sentence cannot carry over, keep its meaning even at the cost of length, and flag it in the report.
+
+# ===== HANDOVER (written 16:02, 8 Dec 2026) - read this first =====
+
+## COUNT: 25 of the 184 URLs carry a language layer (23 pages), measured by fetching the SERVED page at 16:07
+Denominator: /tmp/ow/urls-clean.txt (184 source URLs). Mirrors are extra URLs, not rows.
+Verify any single one with: bash /tmp/ow/check_one.sh <url>   (prints canonical / hreflang / x-default / title / body char counts)
+Full sweep of all 184: re-run the fetch loop that wrote /tmp/ow/hl-sweep.txt.
+
+### Done, live, verified
+- Hub: / , /en/ ; /akhbar/ + /en/akhbar/ ; /videos.html + /en/videos.html ; /awraq/ + /en/awraq/ ; /portfolio/ + /portfolio/en/
+- /laab/senet.html + /laab/en/senet.html
+- pre-ipo desk (all 20 URLs rebuilt this session so x-default points at Arabic): preipo/index.html, preipo/cap-table, preipo/lockup, preipo/pre-ipo-scams, preipo/dxyz-explained, preipo/anthropic-s1-filed, preipo/how-to-buy-anthropic, preipo/openai-852bn-tender, preipo/spacex-first-day-lesson, preipo/tender-price-vs-round-price - each with its /ar/ mirror
+- /simple-science/radon-home.html + /simple-science/en/radon-home.html
+- TIER 1 FRONT DOORS DONE (6 of 17): simple-science, adawatik, mozakra, thikaa, sharh-bebasata, ashum (live 16:07)
+
+## ASHUM DONE (16:07) - was the in-flight page, kept here for the route lesson
+- Published and verified live: https://msalah3003-blip.github.io/ashum/en/index.html (12,137 B served, self-canonical, hreflang ar+en, x-default to the Arabic) and https://msalah3003-blip.github.io/ashum/index.html (13,722 B served).
+
+### ROUTE LESSON (cost an hour at 16:00-16:07) - read before publishing anything
+- There is NO repo per property for these. github.com/msalah3003-blip/ashum is a 404. Every property path is a FOLDER in the ONE pages repo: github.com/msalah3003-blip/msalah3003-blip.github.io
+  - edit:      https://github.com/msalah3003-blip/msalah3003-blip.github.io/edit/main/<path>
+  - new file:  https://github.com/msalah3003-blip/msalah3003-blip.github.io/new/main/<dir>   (type the filename in the "File name" box)
+- The old "empty shell page" was a 404, not a slow editor. Check the URL first: a 404 says "Page not found" in the accessibility tree.
+- The code editor mounts after a few seconds ("Loading editor"). Fill the textbox whose label starts "Editing <file> file contents" with --value-file.
+- The "Commit changes..." BUTTON IS OFFSHED at x=1741 and a plain click silently misses. Click it with execute-js (find the button whose text starts "Commit changes", .click()), then a dialog[open] appears and its own "Commit changes" button needs the same execute-js click. Then check current-url to confirm the commit landed.
+- The editor is a div, so form-input works on it, but a truncated ref extraction picks the wrong element: match the line containing "Editing <file> file contents Use" and regex the [ref=nNN] off that line.
+
+## ORIGINAL IN-FLIGHT NOTE (superseded, kept for the ashum content detail)
+- /tmp/ow/fe-ashum/site/index.html fetched (12,940 B); /tmp/ow/fe-ashum/strings.json = 52 strings
+- /tmp/ow/fe-ashum/site/i18n/index.html.en.json WRITTEN and the build RAN CLEAN: /tmp/ow/fe-ashum/site/en/index.html (12,138 B) and patched source (13,723 B), untranslated 0
+- NOT PUBLISHED. Two commits still owed: ashum/index.html (edit existing) and ashum/en/index.html (new file).
+- BLOCKER seen at 16:00: on github.com/.../edit/main/index.html the code editor (.cm-content) never rendered within 10s and every find for the textbox came back empty, so nothing was typed and no commit landed. Try the edit page again (read-page first, look for the "file contents" textbox ref) before assuming a site block.
+- ashum keeps a live "what moved today / last engine run" block and the date 8 December 2026 - dates stay the date of the read (parent 15:57).
+
+## TIER ORDER (parent, 15:31 approved as ranked)
+1. Remaining tier-1 front doors (12), in this order: laab, oneworld-explained, simple-explainers, architecture-engineer, english-bel-arabiyy, history-civilizations, mystery-puzzles, arabic-animal-world, future-world, little-hearts-world, star-stories. (ashum was #6 and is built-but-unpublished.)
+2. Then tier 3, the 10 money pages: ashum/broker-check, diversification, first-account, five-questions, guaranteed-profit, index-fund-or-stock, read-report, real-cost + sharh-bebasata/heat-index.html + uv-index.html
+3. Then tier 2, the 46 posts: simple-science 14, mozakra 12, adawatik 10, thikaa 10
+CUT by the parent: 32 satellite blog posts; the 25 /brands/ pages (bilingual by hand - needs hreflang + reciprocal canonical as its own template job, only after the 73); all 404 pages. About/privacy/terms only on properties that already have one.
+
+## STANDING RULES ADDED AFTER 14:01 (all parent rulings, do not re-argue)
+- x-default = Arabic everywhere, applied once in the build (pkg/i18n-build.py, done 14:32), not per page.
+- The "·" separator in generated titles is still NOT dropped in i18n-build.py - cosmetic, fix it next time you are in that file, not as its own run.
+- A "last checked" date, a price, or a count of tools stays the date/price/count of the real read on EVERY language version. Never re-date a translated page.
+- Shared furniture (nav, section labels, footer, "More from the desk", disclaimer) must read identically across every page of a property - one publication, not one translation per page.
+- A translated page must not say less than its original.
+- A switcher link hands off through ?lang= (a plain link leaves no stored choice and the next page auto-flips the reader back).
+
+## ALSO DONE THIS SESSION (context, not todos)
+- Three /docs/ duplicate pages deleted, 404 confirmed, originals 200. Content-hash sweep of all 326 estate pages (estate-urls2.txt) found exactly those three duplicates and no others.
+- Three laab canonicals added.
+- Sweep measured: 326 pages across 19 repos; 10 without a canonical (parent retired 60 of the candidates as out of scope).
+
+## BUILD RECIPE - every property is a FOLDER in msalah3003-blip/msalah3003-blip.github.io
+1. fetch <repo>/index.html into /tmp/ow/fe-<name>/site/index.html ; extract strings to strings.json
+2. write site/i18n/index.html.en.json  {lang, source_sha256, title, description, strings}
+3. cd site && python3 /tmp/ow/pkg/i18n-build.py --site-root . --page index.html --out . --registry /tmp/ow/pkg/registry.json --base-url https://msalah3003-blip.github.io/<repo> --langs en --script-src https://msalah3003-blip.github.io/i18n.js --default-lang ar --patch-source
+4. publish site/en/index.html as <path>/en/index.html (new file) FIRST, then site/source/index.html over <path>/index.html (edit) - that order means the Arabic page never points at a missing mirror
+5. wait for the LAST Pages build to show completed/success, then verify with check_one.sh on both URLs
+- Each new commit CANCELS the build in flight; nothing is live until the last run finishes.
+- Deploy status: curl -s 'https://api.github.com/repos/msalah3003-blip/msalah3003-blip.github.io/actions/runs?per_page=2' (the runs endpoint returned null for a few minutes at 16:07 while the deploy was in flight - the served page is the real check)
+- Jekyll drops paths starting with _ ; .nojekyll at repo root wherever a translated path could start with _.
+
+## HOUSEKEEPING
+- No wake schedule and no wake subscription is active as of 16:02. Work continues on parent messages; create a cadence wake only if it should run autonomously.
+- No browser lease held. Acquire a fresh one before the next publish.
+- Screenshots still owed (browser session was unstable at 13:57): /en/awraq/ , /ar/preipo/anthropic-s1-filed/ , hub language bar at / .
