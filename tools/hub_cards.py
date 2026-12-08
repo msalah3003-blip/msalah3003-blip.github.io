@@ -85,13 +85,15 @@ def extract():
     for (sid_a, a), (sid_e, e) in zip(ar, en):
         if sid_a != sid_e:
             raise SystemExit("section order differs: %s vs %s" % (sid_a, sid_e))
-        if a["url"] != e["url"]:
-            raise SystemExit("card urls differ at %s: %s vs %s" % (sid_a, a["url"], e["url"]))
-        data["sections"].append({
+        card = {
             "section": sid_a, "url": a["url"], "img": a["img"], "extra": a.get("extra", []),
             "ar": {k: a[k] for k in ("title", "kicker", "p_attrs", "blurb", "label", "extra_text")},
             "en": {k: e[k] for k in ("title", "kicker", "p_attrs", "blurb", "label", "extra_text")},
-        })
+        }
+        # a card may point each language at its own page (ai-sehha: /ai-sehha/ vs /ai-sehha/en/)
+        if e["url"] != a["url"]:
+            card["en_url"] = e["url"]
+        data["sections"].append(card)
     open(CARDS, "w", encoding="utf-8").write(json.dumps(data, ensure_ascii=False, indent=1) + "\n")
     print("wrote %s with %d cards" % (CARDS, len(data["sections"])))
 
@@ -110,7 +112,7 @@ def render_text(lang, text, data):
             continue
         gend = chunk.rfind(GRID_CLOSE, g)
         cards = [c for c in data["sections"] if c["section"] == sid]
-        body = "\n".join(render_card({"url": c["url"], "img": c["img"], "extra": c.get("extra", []), **c[lang]}) for c in cards)
+        body = "\n".join(render_card({"url": c.get(lang + "_url") or c["url"], "img": c["img"], "extra": c.get("extra", []), **c[lang]}) for c in cards)
         out.append(chunk[:g + len(GRID_OPEN)] + body + chunk[gend:])
         pos = end
     out.append(text[pos:])
