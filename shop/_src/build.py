@@ -92,7 +92,7 @@ def shell(title, desc, body, path, bodyclass="", ld=None, crumbs=None):
 def status(p):
     if linked(p):
         a = p["affiliate"]; pr = a.get("price"); price = ""
-        if pr: price = '<p class="price">%s %s <span>%s %s</span></p>' % (e(pr["amount"]), e(pr["currency"]), e(S["price_read"]), e(pr["read_at"]))
+        if pr: price = '<p class="price">%s %s%s <span>%s %s</span></p>' % (e(pr["amount"]), e(pr["currency"]), (" " + e(pr["per"])) if pr.get("per") else "", e(S["price_read"]), e(pr["read_at"]))
         return '<div class="buy linked">%s<a class="btn" rel="sponsored nofollow noopener" href="%s">%s</a></div>' % (price, e(a["url"]), e(S["status_linked"]))
     return '<div class="buy review"><p class="tag">%s</p></div>' % e(S["status_review"])
 
