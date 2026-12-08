@@ -5,6 +5,8 @@ Every number is read from the platform that owns it:
   articles  = Blogger post totals (19 blogs) + WordPress post total
   blogs     = 19 Blogger blogs (the stat label says Blogger, so the
               WordPress site counts in the articles total only)
+  pages     = sum of each blog's pages feed (about, contact, privacy)
+  sitearticles = article URLs in the five sites' sitemaps, chrome excluded
   videos    = sum of the video count on each YouTube channel's About panel
   channels  = 17 (static: 12 publishing + 5 that have never published; not a live read)
 
@@ -38,6 +40,10 @@ CHANNELS = ["UCLhKW7lh5FMIum6b0m42J3g", "UCMUxqlyXamx7oYv5cv4IyKQ", "UCU4RDytMW1
             "UC9tRFSF5RYQRNxKRxhn0xTQ", "UCu8KZUiwuY6AJrmKolysF7w", "UC2NlKF0lTfjAIiQt0AsDnPQ"]
 
 WP_SITE = "oneworldbyai.wordpress.com"
+
+# the sites that publish articles and carry a sitemap; the count is article URLs only
+SITES = ["adawatik", "mozakra", "thikaa", "preipo", "ashum"]
+SITE_CHROME = ("about", "privacy", "terms", "disclaimer", "contact", "index", "sitemap", "404", "cv")
 AR_MONTHS = {1: "يناير", 2: "فبراير", 3: "مارس", 4: "أبريل", 5: "مايو", 6: "يونيو",
              7: "يوليو", 8: "أغسطس", 9: "سبتمبر", 10: "أكتوبر", 11: "نوفمبر", 12: "ديسمبر"}
 
@@ -57,6 +63,19 @@ def blogger_posts(sub):
 def wordpress_posts():
     j = json.loads(get("https://public-api.wordpress.com/rest/v1.1/sites/%s/posts/?number=1&fields=found" % WP_SITE))
     return int(j["found"])
+
+
+def blogger_pages(sub):
+    j = json.loads(get("https://%s.blogspot.com/feeds/pages/default?alt=json&max-results=50" % sub))
+    return len(j["feed"].get("entry", []))
+
+
+def site_articles(slug):
+    xml = get("https://msalah3003-blip.github.io/%s/sitemap.xml" % slug)
+    base = "https://msalah3003-blip.github.io/%s/" % slug
+    locs = re.findall(r"<loc>([^<]+)</loc>", xml)
+    rel = [l.replace(base, "").strip("/") for l in locs]
+    return len([r for r in rel if r and not any(c in r.lower() for c in SITE_CHROME)])
 
 
 def channel_videos(cid):
@@ -189,6 +208,28 @@ def main():
         values["videos"] = str(vids)
 
     values["channels"] = str(CHANNEL_TOTAL)
+
+    # static pages: every blog's own pages feed
+    pgs, failed = 0, False
+    for sub in BLOGGER:
+        try:
+            pgs += blogger_pages(sub)
+        except Exception as e:
+            failed = True
+            errors.append("blogger pages %s: %s" % (sub, e))
+    if not failed:
+        values["pages"] = str(pgs)
+
+    # articles on the sites: article URLs in the sitemaps, chrome pages excluded
+    arts, failed = 0, False
+    for slug in SITES:
+        try:
+            arts += site_articles(slug)
+        except Exception as e:
+            failed = True
+            errors.append("site %s: %s" % (slug, e))
+    if not failed:
+        values["sitearticles"] = str(arts)
 
     for path in PAGES:
         check_prose(path, pages[path], values)
