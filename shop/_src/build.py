@@ -12,7 +12,8 @@ pf = os.path.join(ROOT, "data", SITE_ID + ".products.json")
 if not os.path.exists(pf): pf = os.path.join(ROOT, "data", "products.json")
 products = json.load(open(pf, encoding="utf-8"))["products"]
 S = cfg["s"]; BASE = cfg["base"]; TODAY = datetime.date.today().isoformat()
-OUT = ROOT if SITE_ID == "global" else os.path.join(ROOT, "dist", SITE_ID)
+PARENT = os.path.dirname(ROOT) if os.path.basename(ROOT) == "_src" else ROOT
+OUT = PARENT if SITE_ID == "global" else os.path.join(PARENT, SITE_ID)
 os.makedirs(OUT, exist_ok=True)
 e = lambda t: html.escape(str(t), quote=True)
 def linked(p): return bool(p.get("affiliate") and p["affiliate"].get("url"))
