@@ -66,7 +66,7 @@ def stage1():
            "done_rule_ar": "موضوع مسمّى، وسبب لاختياره الآن، ومصادر مفتوحة مؤرخة تكفي الكاتب، محفوظة كحزمة واحدة.",
            "source": url, "refresh": "كل ساعة يقرأ الملف؛ والملف نفسه يُولَّد مرة يوميًا"}
     try:
-        d = jget(url)
+        d = jget(url + "?cb=%d" % int(NOW.timestamp()))
         gen = d.get("generated_at")
         run = d.get("run") or {}
         items = d.get("items") or []
