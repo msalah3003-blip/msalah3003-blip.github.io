@@ -33,3 +33,9 @@ Workaround:
 - With no token it records nothing, says so, and exits 0: a missing credential must never fail the daily job, and no number is invented.
 - `refresh_counts.py` calls it at the end of every run and stages `data/pageviews`, so the existing daily workflow commits the snapshot in the same commit as the counts.
 - The API scope is `https://www.googleapis.com/auth/blogger`, the same one posting needs, so any token that can publish can read pageviews.
+
+## Cloudflare Web Analytics (tools/analytics_beacon.py, tools/analytics_read.py)
+- Prepared, not installed. Needs a Cloudflare account and one site token, which is a decision, not a task.
+- `analytics_beacon.py --check` reports which pages carry the beacon; `--token-file PATH --apply` inserts it before `</body>` on every page that lacks it, idempotently. One property covers the whole hostname, so the hub, preipo, ashum, awraq, akhbar, portfolio, empire-app and videos are one site. The other repos under the same hostname need the same line added in their own trees.
+- `analytics_read.py --dry-run` prints the GraphQL query; with CF_API_TOKEN (Account Analytics Read) and CF_ACCOUNT_ID it writes data/analytics/latest.json and prints per-site and total page loads.
+- Cookieless and consent-free, but blocked by some ad-blockers: the figure is page loads, undercounted, and never a count of people. Never add it to the Blogger pageviews total without labelling both sources.
