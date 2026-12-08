@@ -193,6 +193,7 @@ for p in products:
         e(S["glance"]), glance, full, e(p["caveat"]), cmpl,
         e(S["not_say"]), "".join("<li>%s</li>" % e(x) for x in S["not_say_items"]),
         e(S["source"]), e(p["source"]), e(p["source"]), e(S["read_on"]), e(p["read"]), e(p["source"]), e(S["maker_page"]))
+    if linked(p): body = body.replace('<h1>', '<h1>', 1).replace('</section><div class="wrap prod">', '</section>' + DISC + '<div class="wrap prod">', 1)
     body = body.replace('<div class="wrap prod">', '<div class="wrap prod"><p class="byline">%s %s. %s · %s <time datetime="%s">%s</time></p>' % (e(S["by"]), bdi(S["author_name"]), e(S["author_bio"]), e(S["updated"]), e(p["read"]), e(p["read"])), 1)
     PAGES[p["slug"] + ".html"] = shell(p["name"] + " | " + cfg["name"], p["summary"], body, p["slug"] + ".html", "product", ld=product_ld(p), crumbs=[(c["name"], "cat-%s.html" % p["category"]), (p["name"], p["slug"] + ".html")])
 
