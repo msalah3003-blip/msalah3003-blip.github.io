@@ -124,7 +124,7 @@ A second-language page that is shorter or vaguer than the original is worse than
 
 # ===== HANDOVER (written 16:02, 8 Dec 2026) - read this first =====
 
-## COUNT: 53 of the 184 URLs carry a language layer (51 pages), measured by fetching the SERVED page at 20:19
+## COUNT: 55 of the 184 URLs carry a language layer (53 pages), measured by fetching the SERVED page at 20:23
 Denominator: /tmp/ow/urls-clean.txt (184 source URLs). Mirrors are extra URLs, not rows.
 Verify any single one with: bash /tmp/ow/check_one.sh <url>   (prints canonical / hreflang / x-default / title / body char counts)
 Full sweep of all 184: re-run the fetch loop that wrote /tmp/ow/hl-sweep.txt.
@@ -155,9 +155,9 @@ Full sweep of all 184: re-run the fetch loop that wrote /tmp/ow/hl-sweep.txt.
 - Deploy lag varies: laab went live in ~40s, simple-explainers was still serving the old page 2 minutes after both commits landed (raw.githubusercontent showed the new files immediately, so the commit was fine). Poll the served bytes, do not re-commit.
 
 ## TIER 1 IS FINISHED - all 17 front doors carry ar+en, self-canonical, reciprocal hreflang, x-default to the Arabic.
-## TIER 3 IN PROGRESS (3 of 10 done): ashum/broker-check (20:13), ashum/diversification (20:17), ashum/first-account (20:19)
-## TIER 3 STILL OPEN (7), in the parent's order
-ashum/five-questions, ashum/guaranteed-profit, ashum/index-fund-or-stock, ashum/read-report, ashum/real-cost, sharh-bebasata/heat-index.html, sharh-bebasata/uv-index.html
+## TIER 3 IN PROGRESS (4 of 10 done): ashum/broker-check (20:13), ashum/diversification (20:17), ashum/first-account (20:19), ashum/five-questions (20:23)
+## TIER 3 STILL OPEN (6), in the parent's order
+ashum/guaranteed-profit, ashum/index-fund-or-stock, ashum/read-report, ashum/real-cost, sharh-bebasata/heat-index.html, sharh-bebasata/uv-index.html
 - ashum/* are FILES inside the ashum folder of the pages repo (msalah3003-blip/msalah3003-blip.github.io), not a separate repo - check the address per property as the route lesson says.
 - Then TIER 2: 46 posts (simple-science 14, mozakra 12, adawatik 10, thikaa 10).
 Then tier 3 money pages, then tier 2 posts - full lists above.
