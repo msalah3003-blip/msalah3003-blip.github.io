@@ -126,3 +126,20 @@ a:hover{color:var(--accent)}
 .live-topic{margin:0;font-size:17px;line-height:1.35}
 .live-field{margin:2px 0 0;font-family:var(--sans);font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--accent)}
 .live-note{margin:10px 0 0;font-family:var(--sans);font-size:13px;line-height:1.5;color:var(--muted)}
+
+/* ===== ONE WORLD estate layer ===== */
+:root{--brand:#8a2b16;--serif:'Source Serif 4',Georgia,serif;
+      --sans:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+.mast{background:var(--brand)}
+.mast,.mast a,.mast p,.mast span,.mast li,.mast .brand,.mast .brand a{color:#fff}
+.mast a{opacity:.9}
+body{font-size:19px;line-height:1.75}
+.piece .prose{border-inline-start:3px solid var(--brand);padding-inline-start:1.6rem;max-width:36rem}
+.prose h2{position:relative;padding-inline-start:.9rem}
+.prose h2::before{content:"";position:absolute;inset-inline-start:0;top:.55em;
+  width:.36rem;height:.36rem;background:var(--brand)}
+.prose p.lede{font-size:1.15rem;line-height:1.6}
+@media (max-width:520px){
+  .piece .prose{border-inline-start:0;padding-inline-start:0}
+  .mast .brand{font-size:1.3rem;letter-spacing:.06em}
+}
