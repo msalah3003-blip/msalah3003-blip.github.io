@@ -1,6 +1,6 @@
 {
  "schema": "empire.plan3.programs/1",
- "updated_at": "2026-12-08T05:43:55Z",
+ "updated_at": "2026-12-08T06:23:37Z",
  "note": "بيانات فقط: نسبة كل برنامج كما هي مطبوعة على صفحته، وتاريخ قراءتها. السطر اللي مش متقرأ يفضل null ويظهر غير متاح. ولا رقم بيتكتب من عندنا.",
  "rate_shape": {
   "pct": "the commission rate as a number, e.g. 8 for 8%",
@@ -53,5 +53,35 @@
    "note_ar": "الصفحة العامة للبرنامج قُرئت كاملة، ومفيش عليها أي رقم دفع مطبوع؛ كل اللي عليها كلام تسويقي (زي وصف أرباح عالية أو نسبة تحسين). النسبة الحقيقية بتظهر بعد الدخول للوحة، فمفيش رقم يتكتب هنا."
   }
  },
- "rate_checked_note": "خمس صفحات عامة اتقرأت بنفسي (٢ بالجلب و٣ بمتصفح حقيقي)، ومفيش واحدة فيهم بتطبع رقم دفع. السجل بيسجل إن الصفحة اتقرأت وامتى، وإن الرقم مش موجود، بدل ما يفضل السطر صامت."
+ "rate_checked_note": "خمس صفحات عامة اتقرأت بنفسي (٢ بالجلب و٣ بمتصفح حقيقي)، ومفيش واحدة فيهم بتطبع رقم دفع. السجل بيسجل إن الصفحة اتقرأت وامتى، وإن الرقم مش موجود، بدل ما يفضل السطر صامت.",
+ "min_payout": {
+  "adsterra-network": {
+   "amount": 5,
+   "currency": "USD",
+   "text": "أقل مبلغ للسحب 5 دولار (عبر Paxum)، كما هو مطبوع على صفحة الناشرين.",
+   "source": "https://adsterra.com/publishers/",
+   "read_at": "2026-12-08T06:23:37Z"
+  },
+  "publisher-monetag": {
+   "amount": 5,
+   "currency": "USD",
+   "text": "أقل مبلغ للسحب 5 دولار، والدفع أسبوعي، كما هو مطبوع على صفحة الناشرين.",
+   "source": "https://www.monetag.com/publishers/",
+   "read_at": "2026-12-08T06:23:37Z"
+  }
+ },
+ "min_payout_shape": {
+  "amount": "the number printed",
+  "currency": "as printed",
+  "text": "the line in Arabic, saying what the page prints",
+  "source": "the page URL",
+  "read_at": "ISO time of that read"
+ },
+ "next_development": [],
+ "next_development_shape": {
+  "item_ar": "what to do next",
+  "why_ar": "why it matters now",
+  "added_at": "ISO time",
+  "source": "where it came from"
+ }
 }
