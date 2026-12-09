@@ -100,6 +100,9 @@ def head(title, description, canonical, published=None, source=None):
 <meta property="og:type" content="article">
 <meta name="theme-color" content="#12263a">
 <link rel="stylesheet" href="style.css">
+<link rel="icon" type="image/svg+xml" href="assets/brand/favicon.svg">
+<link rel="icon" type="image/png" sizes="32x32" href="assets/brand/favicon-32.png">
+<link rel="apple-touch-icon" sizes="192x192" href="assets/brand/favicon-192.png">
 <script type="application/ld+json">%s</script>
 </head>
 """ % (escattr(canonical), esc(title), NAME, escattr(description), escattr(title),

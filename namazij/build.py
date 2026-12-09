@@ -25,6 +25,9 @@ HEAD = """<!DOCTYPE html>
 <meta property="og:title" content="{title}"><meta property="og:type" content="article">
 <meta name="theme-color" content="#14342b">
 <link rel="stylesheet" href="style.css">
+<link rel="icon" type="image/svg+xml" href="assets/brand/favicon.svg">
+<link rel="icon" type="image/png" sizes="32x32" href="assets/brand/favicon-32.png">
+<link rel="apple-touch-icon" sizes="192x192" href="assets/brand/favicon-192.png">
 <script type="application/ld+json">{ld}</script>
 </head>
 <body>

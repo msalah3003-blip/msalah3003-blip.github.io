@@ -20,6 +20,9 @@ ABOUT = """<!doctype html>
 <meta name="description" content="عن {name}: ما يقدمه، الخصوصية، والتواصل.">
 <meta name="theme-color" content="{theme}">
 <link rel="stylesheet" href="style.css">
+<link rel="icon" type="image/svg+xml" href="assets/brand/favicon.svg">
+<link rel="icon" type="image/png" sizes="32x32" href="assets/brand/favicon-32.png">
+<link rel="apple-touch-icon" sizes="192x192" href="assets/brand/favicon-192.png">
 </head>
 <body>
 <header class="top"><div class="wrap"><a class="brand" href="./">{name}<span>.</span></a><nav><a href="./">الرئيسية</a></nav></div></header>
@@ -105,6 +108,9 @@ def main():
 <meta property="og:type" content="website">
 <meta name="theme-color" content="#12263a">
 <link rel="stylesheet" href="style.css">
+<link rel="icon" type="image/svg+xml" href="assets/brand/favicon.svg">
+<link rel="icon" type="image/png" sizes="32x32" href="assets/brand/favicon-32.png">
+<link rel="apple-touch-icon" sizes="192x192" href="assets/brand/favicon-192.png">
 </head>
 <body>
 <header class="top"><div class="wrap"><a class="brand" href="./">أخبار بخمسة أسطر<span>.</span></a><nav><a href="#how">إزاي بنكتب</a></nav></div></header>
