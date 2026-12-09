@@ -360,3 +360,15 @@ Before this, canonical + the ow-lang bar + the i18n.js script lived only in the 
 ## OPEN ITEM 3 (decision, not a defect): the six pages missing from the index card list
 - fridge-safety, handwashing-20-seconds, how-planes-fly, longer-summer-days, why-ocean-salty, why-two-tides-a-day are not cards on the English index. They are not cards on the Arabic index either: both list the same nine articles plus black-holes-light, which only exists on the blogspot blog.
 - Adding them to one index only would make the two versions differ again. Needs cards in both at once, and a decision on black-holes-light, which has no local page yet. Left alone on purpose.
+
+## PER-PAGE NOTES: mozakra/light.html (9 Dec 06:18)
+- 53 strings, en 9,989 B + patched source 11,292 B, 0 untranslated, quiz in English (all five answers index 0), app.js?v=4.
+- Figures kept: 30 degrees incidence and reflection, 60 degrees between the two rays, 120 degrees for the surface-measured version, the quiz options 40/50/80/140 and 25/50/65/155, and 6 December 2026 as the date the source was read.
+- The formula `f = R ÷ 2` is identity-mapped in both places it appears (the paragraph and the summary list). "virtual" already sat in Latin inside the Arabic sentence and stays as is.
+- The quiz explanations carry their own arithmetic inside <bdi dir="ltr"> blocks; those are copied unchanged and only the words around them are translated. The "Check my answers" wording in the lesson text matches the button label in app.js.
+- mozakra is now 9 of 12. Remaining: primes, python, ratio. Tier 2 total: 25 of 46.
+
+## DONE (9 Dec 06:19): Google site verification meta tag on the hub index
+- Requested by the parent: one line in the <head> of index.html in msalah3003-blip/msalah3003-blip.github.io, nothing else in the file changed. The line is the google-site-verification meta with the token from the Google page.
+- Done by fetching the repo file, inserting the line directly after <meta charset="utf-8">, and committing the whole file. The committed file was read back from the repo and compared byte for byte with the intended file: identical, 69,637 B, one line added.
+- The hub index already carries an older <meta name="mitgo-verification"> line from before today. Left untouched. No other verification line added anywhere.
