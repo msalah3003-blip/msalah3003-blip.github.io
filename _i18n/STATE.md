@@ -399,3 +399,8 @@ Before this, canonical + the ow-lang bar + the i18n.js script lived only in the 
 - Money: the Arabic says جنيه, meaning Egyptian pounds. The English page writes the unit as EGP throughout (EGP 12, EGP 3 per pen, EGP 27) so it cannot be misread as pounds sterling. Every number is unchanged: 12 ÷ 4 = 3, 9 × 3 = 27, 4 × 2.25 = 27, 12 × 2.25 = 27, 3 kilos for EGP 45, 7 kilos for EGP 105.
 - The worked example has three methods, each its own string; the cross-multiplication formulas are identity-mapped.
 - mozakra is now 12 of 12, COMPLETE. Tier 2 total: 28 of 46.
+
+## NEXT STEP (9 Dec 06:31): mozakra is finished, so the stylesheet pass is now due
+- Order from here: (1) the /en/ stylesheet pass, with the i18n-build.py read-next rewrite carried in the same change, because both live in the builder; (2) adawatik, 10 pages; (3) thikaa, 10 pages. That leaves tier 2 at 28 of 46 today.
+- The stylesheet work: the English pages carry one inline <style> block and no external stylesheet, while the Arabic pages use the shared style.css / article.css. Start with simple-science since all 16 of its pages are already bilingual, then mozakra's 12. For each, find the inline block in the en build, point it at the same stylesheet the Arabic page uses, and rebuild through i18n-build.py so the change lives in the builder and not in hand-edited files. Verify each property before moving on: the served page must still return 200, the hreflang pair must be intact, and the page must look the same as before in a screenshot.
+- Do not rebuild an Arabic page as part of this: the point is to change the builder, not the Arabic bytes.
