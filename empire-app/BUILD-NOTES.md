@@ -323,3 +323,9 @@ account signs in with a Google session, and «دخول بكود إيميل أو 
 the four numbers: accounts, password in the vault, Google, email-code/SSO (189 / 146 / 36 / 7 on the 9 Dec
 file). The chip is wide enough to read its full label, and a row with no password reads «دخول من الموقع» under
 the open button instead of «لا باسورد».
+
+## 2.6.147 (versionCode 221)
+
+«الخزنة» carries an «استيراد ملف محدّث» button above the counters, so a newer account file can be imported
+from that screen itself instead of going back to the accounts screen. The import replaces the phone-only
+login map; nothing is uploaded.
