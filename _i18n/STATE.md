@@ -156,8 +156,8 @@ Full sweep of all 184: re-run the fetch loop that wrote /tmp/ow/hl-sweep.txt.
 
 ## TIER 1 IS FINISHED - all 17 front doors carry ar+en, self-canonical, reciprocal hreflang, x-default to the Arabic.
 ## TIER 3 COMPLETE (10 of 10): ashum/broker-check (20:13), ashum/diversification (20:17), ashum/first-account (20:19), ashum/five-questions (20:23), ashum/guaranteed-profit (9 Dec 02:00), ashum/index-fund-or-stock (02:18), ashum/read-report (02:21), ashum/real-cost (02:47), sharh-bebasata/heat-index.html (02:51), sharh-bebasata/uv-index.html (02:53)
-## TIER 2 IN PROGRESS (15 of 46 done). simple-science is COMPLETE, 16 of 16: climate-evidence (9 Dec 03:19), earthquake-magnitude (03:19), fridge-safety (03:23), handwashing-20-seconds (03:23), how-many-oceans (03:25), how-planes-fly (03:25), lightning-thunder (03:48), longer-summer-days (03:48), recycling-line (03:51), sky-blue (03:51), radon-home (04:47), snow-forms (05:24), water-ice (05:26), why-ocean-salty (05:28), why-two-tides-a-day (05:30). Next property: mozakra (12).
-- simple-science: nothing left. Next up mozakra (12): all, cell, circuits, circulation, curriculum, density, digestion, equations, light, primes, python, ratio.
+## TIER 2 IN PROGRESS (16 of 46 done). simple-science COMPLETE 16 of 16; mozakra started (1 of 12: all, 9 Dec 05:33). simple-science list: climate-evidence (9 Dec 03:19), earthquake-magnitude (03:19), fridge-safety (03:23), handwashing-20-seconds (03:23), how-many-oceans (03:25), how-planes-fly (03:25), lightning-thunder (03:48), longer-summer-days (03:48), recycling-line (03:51), sky-blue (03:51), radon-home (04:47), snow-forms (05:24), water-ice (05:26), why-ocean-salty (05:28), why-two-tides-a-day (05:30). Next property: mozakra (12).
+- simple-science: nothing left. mozakra (11 left): cell, circuits, circulation, curriculum, density, digestion, equations, light, primes, python, ratio.
 - Then mozakra (12): all, cell, circuits, circulation, curriculum, density, digestion, equations, light, primes, python, ratio.
 - Then adawatik (10): age, bmi, currency, hijri, loan, pregnancy, units, vat, words, zakat.
 - Then thikaa (10): canva-ai, chatgpt, claude, copilot, gemini, midjourney, notebooklm, perplexity, tarjama, whisper.
@@ -310,3 +310,9 @@ Before this, canonical + the ow-lang bar + the i18n.js script lived only in the 
 - why-two-tides-a-day.html: en 7,283 B + patched source 8,593 B, 30 strings. Figures kept: 12 hours 25 minutes, 24 hours 50 minutes, 50 extra minutes, 6 hours 12 minutes, half the moon's tidal force, cube of distance, 31 thousand miles, 2 January and 2 July. Its source block is three separate strings ("Source:", "NOAA - Tides and Water Levels", the companion-page line), so the English keeps the NOAA title as-is and translates only the companion line.
 - All three: 0 untranslated, served bytes identical to the builds, hreflang ar,en + x-default to the Arabic, one ow-lang bar each, absolute i18n.js URL.
 - simple-science is now 16 of 16 pages bilingual. Tier 2 total: 15 of 46.
+
+## PER-PAGE NOTES: mozakra/all.html (9 Dec 05:33)
+- mozakra/all.html: en 5,903 B + patched source 6,476 B, 47 strings, 0 untranslated. Served bytes identical to the builds, hreflang ar,en + x-default to the Arabic, one ow-lang bar.
+- The property name مذاكرة stays Arabic in the title, in the footer tagline and in the sentence that says where the article was published. Subject names, level labels (Primary, Preparatory, Secondary) and lesson titles are translated; the level and question-count metadata on each lesson is unchanged.
+- "Last updated: 6 December 2026" is copied as the page's own date on both versions, not re-dated.
+- mozakra is its own repo (github.com/msalah3003-blip/mozakra), mirror at en/all.html. Its build.py already emits the layer, so the guard will not fight this publish.
