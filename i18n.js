@@ -165,7 +165,7 @@
      * default page. A link straight to a language page is itself an explicit choice,
      * so a shared /en/ link opens in English even for a reader who picked Arabic. */
     var path = (doc.location && doc.location.pathname) || '';
-    var onDefault = !/(^|\/)(en|ar)(\/|$)/i.test(path);
+    var onDefault = !/(^|\/)(en|ar|es|fr|it|de|tr|pt)(\/|$)/i.test(path);
     if (stored && onDefault && alts[stored] && stored !== here && !alreadyThere(alts[stored], doc) && !hoppingBack(alts[stored], now)) {
       markHop(alts[stored], now);
       return { action: 'redirect-stored', lang: stored, to: alts[stored] };
