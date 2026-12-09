@@ -299,3 +299,18 @@ screen: «القائمة فيها 15 قناة: 10 مقروءة و5 لسه من �
 at that moment, the screen now says so in a warning card instead of quietly showing the server's count as if
 it were the whole list. 2.6.143 could show 10 of 10 for exactly that reason: the registry was still 404 at
 the CDN when the screen was opened.
+
+## 2.6.145 (versionCode 219)
+
+The three trend and audience screens were only reachable inside «الأقسام», which itself sits at the bottom
+of «الأرباح»; that is why he could not find them. «جذب الجمهور», «ترند المحتوى» and «ترند المنتجات» are now
+cards at the top of «الرئيسية» as well, and the copies inside «الأقسام» stay. «الأقسام» no longer shows a
+bare «لا أقسام» when the reading fails: it keeps the last successful reading with its date and says the
+numbers are from then, not from now.
+
+New screen «الخزنة» (id vz): the account list, read only from the file imported on the phone
+(`localStorage.login_map`, the same import the accounts screen uses) and never shipped in the APK or the
+repo. It shows the name, the site, the login type chip, and the password state, with a counter of accounts,
+with-password and without. «افتح الموقع» opens the site in the in-app browser. «شوف الباسورد» appears only
+when an entry carries a live copy link, with its expiry date printed beside it; otherwise the row reads
+«محفوظ». No password value is ever shown, stored or sent by this screen.
