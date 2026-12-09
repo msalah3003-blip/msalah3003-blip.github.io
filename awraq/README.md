@@ -9,4 +9,9 @@
 - المحتوى في content/docs.json، والبناء بـbuild.py، والأنماط في style.css وحده.
 
 ## البناء
-    python3 build.py     # ينتج dist/index.html و dist/style.css
+    python3 build.py               # ينتج dist/index.html و dist/style.css (معاينة فقط؛ مش بيكتب على index.html)
+    python3 tools/make_doc_pages.py  # يبني صفحات الأوراق المفردة من content/docs.json + هيكل index.html
+
+صفحات الأوراق المفردة (passport.html وغيره) كانت نسخ من index.html بأرتيكل مقطوع
+ووسم إغلاق main مكرر؛ الملف ده هو المولّد بتاعها، فلو المحتوى اتغير في docs.json
+شغّله بدل ما تعدّل الصفحات بإيدك.
