@@ -89,6 +89,10 @@
   function markHop(target, now) { sess(HOP, normUrl(target) + '|' + now); }
 
   function banner(doc, alts, target, labels, onPick, onDismiss) {
+    /* a page may already carry its own language bar; never stack a second one on it */
+    try {
+      if (doc.querySelector && doc.querySelector('.ow-lang, #ow-lang-bar')) return;
+    } catch (e) {}
     var bar = doc.createElement('div');
     bar.setAttribute('id', 'ow-lang-bar');
     bar.setAttribute('dir', target === 'ar' ? 'rtl' : 'ltr');
@@ -123,11 +127,23 @@
     try { q = new URLSearchParams(doc.location.search).get('lang'); } catch (e) {}
     if (q && alts[norm(q)]) {
       store(STORE, norm(q));
+      var clean = '';
       try {
         var u = new URL(doc.location.href);
         u.searchParams.delete('lang');
-        doc.history.replaceState(null, '', u.pathname + u.search + u.hash);
-      } catch (e) {}
+        clean = u.pathname + u.search + u.hash;
+        doc.history.replaceState(null, '', clean);
+      } catch (e) { clean = ''; }
+      /* Some browsers refuse replaceState, or drop it while throttling. The lang
+       * parameter must not survive in the address bar: a saved or forwarded link
+       * would then keep re-storing that language. If it is still there, ask the
+       * bootstrap to navigate once to the clean URL (guarded so it cannot repeat). */
+      var still = '';
+      try { still = new URLSearchParams(doc.location.search).get('lang') || ''; } catch (e) {}
+      if (still && clean && sess('ow_q') !== clean) {
+        sess('ow_q', clean);
+        return { action: 'follow-param', lang: norm(q), cleanUrl: clean };
+      }
       return { action: 'follow-param', lang: norm(q) };
     }
 
@@ -187,12 +203,16 @@
   }
 
   /* bootstrap: runs on every page that includes the script */
+  var BOOTED = false;
   function boot() {
+    if (BOOTED) return;   /* some pages include the script twice; boot once */
+    BOOTED = true;
     var mode = 'auto';
     var meta = root.document.querySelector('meta[name="ow-lang-mode"]');
     if (meta) mode = meta.getAttribute('content') || 'auto';
     wireSwitchers(root.document);
     var r = run({ mode: mode });
+    if (r && r.cleanUrl) { root.location.replace(r.cleanUrl); return; }
     if (r && (r.action === 'redirect-stored' || r.action === 'redirect-detected') && r.to) {
       root.location.replace(r.to);
     }
