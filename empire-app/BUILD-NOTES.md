@@ -253,3 +253,16 @@ a typed password in memory, the value is written to the vault entry for that hos
 - Every null shows «غير متاح» with the reason the file itself carries in `gaps[]`, never a zero.
 - If `products.json` returns 404 the screen falls back to `product-trends.json`; if neither reads it says
   so with the server's status.
+
+## 2.6.139 (versionCode 213)
+
+New screen «جذب الجمهور» (`jd`), ready for `empire-app/data/audience.json` before that file is published:
+
+- The file's hour suggestion is one card on top (who, what, audience, keyword, why now, next step, deadline, status).
+- Then one card per account or platform: the target audience, the keyword its people search, and up to three
+  steps with the expected effect under each.
+- Every null shows «غير متاح» with the reason the file carries in `gaps[]`.
+- Until the file is published the screen says so and shows the server's status, and the fields stay
+  «غير متاح» because of it, never a zero. The screen reads the file at open time, so publishing it needs
+  no new app build.
+- Field names are read from a set of candidates, so the exact schema can settle when the file lands.
