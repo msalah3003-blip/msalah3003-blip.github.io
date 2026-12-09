@@ -90,6 +90,47 @@ NAV = ('<nav class="estate" aria-label="روابط الموقع">\n'
        '<a href="/namazij/">نماذج</a><a href="/thikaa/">ذكاء</a><a href="/videos.html">فيديو</a>'
        '<a href="/portfolio/">أعمال</a><a href="/about/">من نحن</a>'
        '<a href="/privacy.html">الخصوصية</a><a href="/terms.html">الشروط</a>\n</nav>\n')
+I18N_SRC = "https://msalah3003-blip.github.io/i18n.js?v=7443d7a2"
+LANG_BAR = ('<nav class="ow-lang" aria-label="Language" dir="rtl" style="padding:10px 16px;'
+            'font:14px/1.6 system-ui,sans-serif;text-align:center;background:#eef3f5;color:#1a1a1a;'
+            'border-bottom:1px solid #dbe4e8"><span class="ow-lang-on" aria-current="true" '
+            'style="font-weight:700">العربية</span> · '
+            '<a href="%s?lang=en" hreflang="en" lang="en">English</a></nav>\n')
+
+# العلامات اللي مش مسموح للبناء يمسحها من صفحة منشورة
+PROTECT = ('rel="canonical"', 'rel="alternate"', 'class="ow-lang"', 'i18n.js',
+           'id="ow-network"', 'application/ld+json', 'aria-label="روابط الموقع"')
+
+
+def layer(name):
+    """طبقة اللغة: بتظهر بس لو فيه نسخة إنجليزية في المستودع (en/<name>)."""
+    en_name = "index.html" if name in ("", "index.html") else name
+    if not os.path.exists(os.path.join(os.path.dirname(os.path.abspath(__file__)), "en", en_name)):
+        return "", ""
+    ar = BASE + ("" if en_name == "index.html" else en_name)
+    en = BASE + "en/" + ("" if en_name == "index.html" else en_name)
+    head_extra = ('<link rel="alternate" hreflang="ar" href="%s">\n'
+                  '<link rel="alternate" hreflang="en" href="%s">\n'
+                  '<link rel="alternate" hreflang="x-default" href="%s">\n'
+                  '<script src="%s" defer></script>\n' % (ar, en, ar, I18N_SRC))
+    return head_extra, (LANG_BAR % en)
+
+
+def guard(name, new_html):
+    """يرفض الكتابة لو الناتج الجديد هيمسح علامة موجودة في الصفحة المنشورة."""
+    if not os.path.exists(name):
+        return
+    old = open(name, encoding="utf-8").read()
+    lost = [t for t in PROTECT if old.count(t) > new_html.count(t)]
+    if lost:
+        raise SystemExit("البناء هيمسح من %s: %s — وقف بدل ما يمسح." % (name, ", ".join(lost)))
+
+
+def put(name, new_html):
+    guard(name, new_html)
+    open(name, "w", encoding="utf-8").write(new_html)
+
+
 OW = ('<div id="ow-network">\n<div>عالم واحد</div>\n<div>ONE WORLD</div>\n'
       '<div><a href="https://msalah3003-blip.github.io/">كل المواقع</a> · '
       '<a href="https://msalah3003-blip.github.io/about/">من نحن</a> · '
@@ -98,17 +139,19 @@ OW = ('<div id="ow-network">\n<div>عالم واحد</div>\n<div>ONE WORLD</div>
       '<div>مواقع وقنوات تشرح العلوم والتاريخ والقصص واللغة والتقنية ببساطة، وكل رقم فيه مصدره.</div>\n</div>\n')
 
 def head(title, desc, canon, kind="website", ld=None):
+    lang_head, bar = layer(canon[len(BASE):])
     return ('<!DOCTYPE html>\n<html lang="ar" dir="rtl">\n<head>\n<meta charset="utf-8">\n'
             '<meta name="viewport" content="width=device-width,initial-scale=1">\n'
             f'<title>{E(title)}</title>\n<meta name="description" content="{E(desc)}">\n'
             f'<link rel="canonical" href="{canon}">\n'
+            + lang_head +
             f'<meta property="og:title" content="{E(title)}"><meta property="og:type" content="{kind}">\n'
             '<meta name="theme-color" content="#14342b">\n<link rel="stylesheet" href="style.css">\n'
             '<link rel="icon" type="image/svg+xml" href="assets/brand/favicon.svg">\n'
             '<link rel="icon" type="image/png" sizes="32x32" href="assets/brand/favicon-32.png">\n'
             '<link rel="apple-touch-icon" sizes="192x192" href="assets/brand/favicon-192.png">\n'
             + (f'<script type="application/ld+json">{json.dumps(ld, ensure_ascii=False)}</script>\n' if ld else '')
-            + '</head>\n<body>\n<header class="top"><div class="wrap"><a href="index.html">ثغرات</a></div></header>\n')
+            + '</head>\n<body>\n' + bar + '<header class="top"><div class="wrap"><a href="index.html">ثغرات</a></div></header>\n')
 
 FOOT = ('<footer><div class="wrap">ثغرات · أمن الذكاء الاصطناعي · كل خبر مقروء بالكامل من مصدره · '
         f'آخر تحديث: {READ_ON}</div>\n<div class="wrap">ONE WORLD · '
@@ -176,9 +219,9 @@ def sitemap():
 
 if __name__ == "__main__":
     open("style.css", "w", encoding="utf-8").write(CSS)
-    open("index.html", "w", encoding="utf-8").write(index_page())
-    open("about.html", "w", encoding="utf-8").write(about_page())
+    put("index.html", index_page())
+    put("about.html", about_page())
     for s in STORIES:
-        open(s["slug"] + ".html", "w", encoding="utf-8").write(story_page(s))
+        put(s["slug"] + ".html", story_page(s))
     n = sitemap()
     print("built", 2 + len(STORIES), "pages, sitemap urls", n)
