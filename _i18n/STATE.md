@@ -156,8 +156,8 @@ Full sweep of all 184: re-run the fetch loop that wrote /tmp/ow/hl-sweep.txt.
 
 ## TIER 1 IS FINISHED - all 17 front doors carry ar+en, self-canonical, reciprocal hreflang, x-default to the Arabic.
 ## TIER 3 COMPLETE (10 of 10): ashum/broker-check (20:13), ashum/diversification (20:17), ashum/first-account (20:19), ashum/five-questions (20:23), ashum/guaranteed-profit (9 Dec 02:00), ashum/index-fund-or-stock (02:18), ashum/read-report (02:21), ashum/real-cost (02:47), sharh-bebasata/heat-index.html (02:51), sharh-bebasata/uv-index.html (02:53)
-## TIER 2 IN PROGRESS (23 of 46 done). simple-science COMPLETE 16 of 16; mozakra 7 of 12 (all 05:33, cell 05:50, circuits 05:52, circulation 05:54, curriculum 05:56, density 05:58, digestion 06:00). simple-science list: climate-evidence (9 Dec 03:19), earthquake-magnitude (03:19), fridge-safety (03:23), handwashing-20-seconds (03:23), how-many-oceans (03:25), how-planes-fly (03:25), lightning-thunder (03:48), longer-summer-days (03:48), recycling-line (03:51), sky-blue (03:51), radon-home (04:47), snow-forms (05:24), water-ice (05:26), why-ocean-salty (05:28), why-two-tides-a-day (05:30). Next property: mozakra (12).
-- simple-science: nothing left. mozakra (5 left): equations, light, primes, python, ratio.
+## TIER 2 IN PROGRESS (24 of 46 done). simple-science COMPLETE 16 of 16; mozakra 8 of 12 (all 05:33, cell 05:50, circuits 05:52, circulation 05:54, curriculum 05:56, density 05:58, digestion 06:00, equations 06:03). simple-science list: climate-evidence (9 Dec 03:19), earthquake-magnitude (03:19), fridge-safety (03:23), handwashing-20-seconds (03:23), how-many-oceans (03:25), how-planes-fly (03:25), lightning-thunder (03:48), longer-summer-days (03:48), recycling-line (03:51), sky-blue (03:51), radon-home (04:47), snow-forms (05:24), water-ice (05:26), why-ocean-salty (05:28), why-two-tides-a-day (05:30). Next property: mozakra (12).
+- simple-science: nothing left. mozakra (4 left): light, primes, python, ratio.
 - Then mozakra (12): all, cell, circuits, circulation, curriculum, density, digestion, equations, light, primes, python, ratio.
 - Then adawatik (10): age, bmi, currency, hijri, loan, pregnancy, units, vat, words, zakat.
 - Then thikaa (10): canva-ai, chatgpt, claude, copilot, gemini, midjourney, notebooklm, perplexity, tarjama, whisper.
@@ -333,3 +333,14 @@ Before this, canonical + the ow-lang bar + the i18n.js script lived only in the 
 - digestion.html: 49 strings, en 9,537 B + source 10,984 B. Figures: the five stops of the journey, the bread example, NIDDK as the source.
 - STRING-SPLITTING TRAP: the NIDDK source line sits inside a link whose text contains a bare "&". The builder splits that text at " & ", so the single extracted key never matches and the build reports 2 untranslated even though the translation is there. Fix: after writing the strings map, also add the split halves as their own keys. Worth checking the build's untranslated count on every page rather than trusting the file size.
 - New file deploy lag: a fresh en/<page>.html can 404 for 30-60 seconds before Pages picks it up. Do not re-commit; poll again. Seen twice today (curriculum, density).
+
+## PER-PAGE NOTES: mozakra/equations.html (9 Dec 06:03)
+- 70 strings, en 9,950 B + source 11,097 B, 0 untranslated, quiz in English, app.js?v=4.
+- This page is mostly formulas interleaved with prose: the worked solutions arrive as separate strings (4x − 4, 2x − 4 = 6, 2x = 10, x = 5) plus two multi-line blocks holding the whole solution path. Every one of those is identity-mapped; only the words between them are translated. The numbers in the checks (16 on both sides, 17 in both) are as written.
+- The quiz's wrong options carry their own explanations (225 comes from multiplying instead of dividing), translated as written.
+
+## OPEN ITEM (parent, 9 Dec 06:02): the /en/ pages do not use the shared stylesheet
+- The English pages carry one inline <style> block and no external stylesheet; the index also pulls Google Fonts. The single-file rule (style.css / article.css) was applied to the Arabic only, so the two versions of every page are not the same thing.
+- Why it matters: if Arabic is unified and English is not, every future style change has to be made twice and one of the two will be forgotten.
+- Plan: after mozakra is finished, or in a 10-minute gap between pages. Check one property at a time, starting with simple-science (16 pages) since it is complete, then mozakra. For each: find the inline block in the en build, point it at the same stylesheet the Arabic page uses, and rebuild through i18n-build.py so the change lives in the build rather than in hand-edited files.
+- Not started. Nothing changed yet.
