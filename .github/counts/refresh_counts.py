@@ -25,7 +25,7 @@ import sys
 import urllib.request
 from datetime import datetime, timezone, timedelta
 
-PAGES = ["portfolio/index.html", "portfolio/en/index.html", "index.html"]  # one run writes both pages
+PAGES = ["portfolio/index.html", "portfolio/en/index.html", "index.html", "en/index.html"]  # every page that prints the figures
 UA = {"User-Agent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 Chrome/120 Safari/537.36",
       "Accept-Language": "ar,en;q=0.8"}
 
@@ -128,6 +128,12 @@ PROSE_CLAIMS = {
         ("blogs", r"(\d+)[ \t]*مدونة?[ \t]*على[ \t]*بلوجر"),
         ("videos", r"(\d+)[ \t]*فيديو[ \t]*منشور"),
         ("channels", r"(\d+)[ \t]*قناة[ \t]*يوتيوب"),
+    ],
+    "en/index.html": [
+        ("articles", r"(\d+)[ \t]*published[ \t]*articles"),
+        ("blogs", r"(\d+)[ \t]*blogs"),
+        ("videos", r"(\d+)[ \t]*published[ \t]*videos"),
+        ("channels", r"(\d+)[ \t]*YouTube[ \t]*channels"),
     ],
     "portfolio/en/index.html": [
         ("articles", r"(\d+)[ \t]*published[ \t]*articles"),
@@ -257,7 +263,7 @@ def main():
         for k, v in values.items():
             text = set_key(text, k, v)
         now = datetime.now(timezone(timedelta(hours=2)))
-        stamp = en_date(now) if path.startswith("portfolio/en/") else ar_date(now)
+        stamp = ar_date(now) if path in ("portfolio/index.html", "index.html") else en_date(now)
         text = set_key(text, "date", stamp)
         open(path, "w", encoding="utf-8").write(text)
     print("updated: %s" % values)
