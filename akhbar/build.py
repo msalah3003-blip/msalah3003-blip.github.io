@@ -17,7 +17,7 @@ ABOUT = """<!doctype html>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>عن الموقع · {name} · عالم واحد</title>
-<meta name="description" content="عن {name}: ما يقدمه، الخصوصية، والتواصل.">
+<meta name="description" content="عن {name}: ما يقدمه، الخصوصية، والتواصل. · عالم واحد">
 <meta name="theme-color" content="{theme}">
 <link rel="stylesheet" href="style.css">
 <link rel="icon" type="image/svg+xml" href="assets/brand/favicon.svg">
@@ -57,6 +57,59 @@ def footer(name, short, updated):
             '</div></footer>' % (name, short, updated))
 
 
+
+I18N_SRC = "https://msalah3003-blip.github.io/i18n.js?v=7443d7a2"
+ESTATE = '<nav aria-label="روابط الموقع" style="max-width:1120px;margin:40px auto 24px;padding:18px 20px;border-top:1px solid rgba(255,255,255,.14);display:flex;flex-wrap:wrap;gap:10px 18px;font-family:\'Cairo\',system-ui,sans-serif;font-size:14px;line-height:1.9">\n<a href="/">الرئيسية</a><a href="/akhbar/">أخبار</a><a href="/awraq/">أوراق</a><a href="/videos.html">فيديو</a><a href="/portfolio/">أعمال</a><a href="/about/">من نحن</a><a href="/privacy.html">الخصوصية</a><a href="/terms.html">الشروط</a>\n</nav>'
+OW = '<div id="ow-network" style="max-width:1000px;margin:36px auto 18px;padding:20px 18px 0;border-top:1px solid rgba(128,128,128,.32);text-align:center;font-size:15px;line-height:1.9;direction:rtl">\n<div style="font-weight:700;font-size:17px">عالم واحد</div>\n<div style="font-size:12px;letter-spacing:.14em;opacity:.65;margin-top:2px">ONE WORLD</div>\n<div style="margin-top:10px;opacity:.85"><a href="https://msalah3003-blip.github.io/">كل المواقع</a> · <a href="https://msalah3003-blip.github.io/about/">من نحن</a> · <a href="https://msalah3003-blip.github.io/#channels">القنوات</a> · <a href="https://msalah3003-blip.github.io/#blogs">المدونات</a></div>\n<div style="margin-top:8px;font-size:13px;opacity:.6">مواقع وقنوات تشرح العلوم والتاريخ والقصص واللغة والتقنية ببساطة، وكل رقم فيه مصدره.</div>\n</div>'
+LD_ABOUT = '{"@context": "https://schema.org", "@type": "WebPage", "@id": "https://msalah3003-blip.github.io/akhbar/about.html#webpage", "url": "https://msalah3003-blip.github.io/akhbar/about.html", "name": "عن الموقع · أخبار بخمسة أسطر · عالم واحد", "inLanguage": "ar", "isPartOf": {"@id": "https://msalah3003-blip.github.io/#website"}, "publisher": {"@id": "https://msalah3003-blip.github.io/#org"}, "description": "عن أخبار بخمسة أسطر: ما يقدمه، الخصوصية، والتواصل."}'
+AR = "https://msalah3003-blip.github.io/akhbar/"
+EN = "https://msalah3003-blip.github.io/en/akhbar/index.html"
+
+
+def alts():
+    """hreflang للنسخة الإنجليزية، بشرط إنها موجودة فعلاً في المستودع."""
+    if not os.path.exists(os.path.join(ROOT, "..", "en", "akhbar", "index.html")):
+        return ""
+    return ('<link rel="alternate" hreflang="ar" href="' + AR + 'index.html">\n'
+            '<link rel="alternate" hreflang="en" href="' + EN + '">\n'
+            '<link rel="alternate" hreflang="x-default" href="' + AR + 'index.html">\n')
+
+
+def bar():
+    if not alts():
+        return ""
+    return ('<nav class="ow-lang" aria-label="Language" dir="rtl" style="padding:10px 16px;'
+            'font:14px/1.6 system-ui,sans-serif;text-align:center;background:#eef3f5;color:#1a1a1a;'
+            'border-bottom:1px solid #dbe4e8"><span class="ow-lang-on" aria-current="true" '
+            'style="font-weight:700">العربية</span> · '
+            '<a href="' + EN + '?lang=en" hreflang="en" lang="en">English</a></nav>\n')
+
+
+def ld_index(title, desc):
+    return json.dumps({"@context": "https://schema.org", "@type": "WebPage",
+                       "@id": AR + "#webpage", "url": AR, "name": title, "inLanguage": "ar",
+                       "isPartOf": {"@id": "https://msalah3003-blip.github.io/#website"},
+                       "publisher": {"@id": "https://msalah3003-blip.github.io/#org"},
+                       "description": desc}, ensure_ascii=False)
+
+
+def decorate(html, ld, layer, canon):
+    """شبكة عالم واحد وطبقة اللغة جوه المولّد، مش خطوة تانية على الصفحة المبنية."""
+    html = html.replace('<a href="about.html#privacy">الخصوصية</a>',
+                        '<a href="about.html#privacy">الخصوصية</a><a href="disclaimer.html">تنبيه</a>', 1)
+    head = '<script type="application/ld+json">' + ld + '</script>\n'
+    if layer:
+        head = head + alts()
+    html = html.replace('</head>', head + '</head>', 1)
+    html = html.replace('<head>\n', '<head>\n<link rel="canonical" href="' + canon + '">\n\n', 1)
+    if layer:
+        html = html.replace('<body>\n', '<body>\n' + bar(), 1)
+    html = html.replace('</body>', '\n' + ESTATE + '\n\n' + OW + '\n</body>', 1)
+    if layer:
+        html = html.replace('</body>', '<script src="' + I18N_SRC + '" defer></script>\n</body>', 1)
+    return html if html.endswith("\n") else html + "\n"
+
+
 MONTHS = ["يناير", "فبراير", "مارس", "أبريل", "مايو", "يونيو", "يوليو", "أغسطس", "سبتمبر", "أكتوبر", "نوفمبر", "ديسمبر"]
 
 
@@ -83,6 +136,27 @@ def item(n, checked):
     return "".join(out)
 
 
+PROTECT = ('rel="canonical"', 'rel="alternate"', 'class="ow-lang"', 'i18n.js',
+           'id="ow-network"', 'application/ld+json', 'aria-label="روابط الموقع"',
+           'disclaimer.html')
+
+
+def guard(new_html, live_path):
+    """يرفض البناء لو الناتج الجديد هيمسح علامة موجودة في الصفحة المنشورة.
+
+    المولّد مش صاحب كل حاجة في الصفحة: شبكة عالم واحد، وسوم canonical/hreflang،
+    وسكربت i18n.js بتتضاف بأدوات تانية. البناء اللي بيمسحها بلا ما يقول بيدمّر شغل،
+    فبيفشل هنا بصوت عالي وبيسرد اللي هيمسحه.
+    """
+    if not os.path.exists(live_path):
+        return
+    old = open(live_path, encoding="utf-8").read()
+    lost = [t for t in PROTECT if old.count(t) > new_html.count(t)]
+    if lost:
+        raise SystemExit("البناء هيمسح من %s: %s — وقف بدل ما يمسح. لازم المولّد ينتج العلامات دي بنفسه." % (
+            os.path.basename(live_path), ", ".join(lost)))
+
+
 def main():
     data = json.load(open(os.path.join(ROOT, "content", "news.json"), encoding="utf-8"))
     updated = ardate(data["updated"])
@@ -102,7 +176,7 @@ def main():
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>أخبار بخمسة أسطر — الخبر في خمسة سطور ومصدره · عالم واحد</title>
-<meta name="description" content="أخبار اليوم في خمسة أسطر لكل خبر: اللي حصل، والأرقام، ومين قاله، والمصدر بتاريخه. ملخص مكتوب بكلماتنا وليس نقلًا.">
+<meta name="description" content="أخبار اليوم في خمسة أسطر لكل خبر: اللي حصل، والأرقام، ومين قاله، والمصدر بتاريخه. ملخص مكتوب بكلماتنا وليس نقلًا. · عالم واحد">
 <meta property="og:title" content="أخبار بخمسة أسطر">
 <meta property="og:description" content="كل خبر في خمسة أسطر، بمصدره وتاريخه. بلا تسجيل وبلا إعلانات.">
 <meta property="og:type" content="website">
@@ -137,13 +211,17 @@ def main():
 </html>""" % (esc(len(items)), esc(stamp), jump, "".join(item(n, checked) for n in items))
     foot = footer("أخبار بخمسة أسطر", "ملخصات قصيرة بمصادرها", checked)
     body = body.replace("@@FOOTER@@", foot)
+    body = decorate(body, ld_index("أخبار بخمسة أسطر — الخبر في خمسة سطور ومصدره · عالم واحد", "أخبار اليوم في خمسة أسطر لكل خبر: اللي حصل، والأرقام، ومين قاله، والمصدر بتاريخه. ملخص مكتوب بكلماتنا وليس نقلًا."), True, AR)
     about = ABOUT.format(name="أخبار بخمسة أسطر", theme="#12263a",
         desc="أخبار اليوم في خمسة أسطر لكل خبر، بمصدره وتاريخه.",
         about="الصفحة تختار أخبار اليوم من تغذيات عامة، وتقرأ كل مقال كامل قبل أن تكتب خمسة أسطر بكلماتها. لا نقل ولا قص ولصق، والحق في النص لأصحابه، ورابط المصدر مع كل خبر.",
         updated=checked, footer=foot)
+    about = decorate(about, LD_ABOUT, False, AR + "about.html")
     os.makedirs(os.path.join(ROOT, "dist"), exist_ok=True)
+    guard(body, os.path.join(ROOT, "index.html"))
     open(os.path.join(ROOT, "dist", "index.html"), "w", encoding="utf-8").write(body)
     open(os.path.join(ROOT, "dist", "style.css"), "w", encoding="utf-8").write(open(os.path.join(ROOT, "style.css"), encoding="utf-8").read())
+    guard(about, os.path.join(ROOT, "about.html"))
     open(os.path.join(ROOT, "dist", "about.html"), "w", encoding="utf-8").write(about)
     print("built:", len(body), "bytes,", len(items), "items")
 
