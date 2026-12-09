@@ -329,3 +329,9 @@ the open button instead of «لا باسورد».
 «الخزنة» carries an «استيراد ملف محدّث» button above the counters, so a newer account file can be imported
 from that screen itself instead of going back to the accounts screen. The import replaces the phone-only
 login map; nothing is uploaded.
+
+## 2.6.148 (versionCode 222)
+- شاشة «شبكة الحسابات»: المطابقة بقت بالدومين (بعد شيل www وblogspot وgithub.io) والمقبض (/@name و/user/..)
+  والإيميل ومعرّف القناة، والمفاتيح بتتجمع من كل قيمة نصية في صف السجل مش من أسماء حقول محددة.
+- قسم واحد «عناصر مش في السجل» بعددها، وتحت كل عنصر سبب واحد واضح (مفيش رابط / المنصة مالهاش صف / رابط موقع أو مدونة / فيه رابط ومفيش صف مطابق). مفيش قطع عند 20.
+- شاشة الخزنة الأصلية: اتشال كارت «خزنة الموبايل: N من M مدخل بلا كلمة مرور» وكارت «بجلسة جوجل»؛ مفيش أي رقم بيتحسب من المدخلات المحفوظة على التليفون. الشيب بقى «من غير باسورد محفوظ» بدل «ينقص».
