@@ -156,8 +156,8 @@ Full sweep of all 184: re-run the fetch loop that wrote /tmp/ow/hl-sweep.txt.
 
 ## TIER 1 IS FINISHED - all 17 front doors carry ar+en, self-canonical, reciprocal hreflang, x-default to the Arabic.
 ## TIER 3 COMPLETE (10 of 10): ashum/broker-check (20:13), ashum/diversification (20:17), ashum/first-account (20:19), ashum/five-questions (20:23), ashum/guaranteed-profit (9 Dec 02:00), ashum/index-fund-or-stock (02:18), ashum/read-report (02:21), ashum/real-cost (02:47), sharh-bebasata/heat-index.html (02:51), sharh-bebasata/uv-index.html (02:53)
-## TIER 2 IN PROGRESS (12 of 46 done): simple-science climate-evidence (9 Dec 03:19), earthquake-magnitude (03:19), fridge-safety (03:23), handwashing-20-seconds (03:23), how-many-oceans (03:25), how-planes-fly (03:25), lightning-thunder (03:48), longer-summer-days (03:48), recycling-line (03:51), sky-blue (03:51), radon-home (04:47), snow-forms (05:24)
-- Remaining simple-science (3): water-ice, why-ocean-salty, why-two-tides-a-day.
+## TIER 2 IN PROGRESS (15 of 46 done). simple-science is COMPLETE, 16 of 16: climate-evidence (9 Dec 03:19), earthquake-magnitude (03:19), fridge-safety (03:23), handwashing-20-seconds (03:23), how-many-oceans (03:25), how-planes-fly (03:25), lightning-thunder (03:48), longer-summer-days (03:48), recycling-line (03:51), sky-blue (03:51), radon-home (04:47), snow-forms (05:24), water-ice (05:26), why-ocean-salty (05:28), why-two-tides-a-day (05:30). Next property: mozakra (12).
+- simple-science: nothing left. Next up mozakra (12): all, cell, circuits, circulation, curriculum, density, digestion, equations, light, primes, python, ratio.
 - Then mozakra (12): all, cell, circuits, circulation, curriculum, density, digestion, equations, light, primes, python, ratio.
 - Then adawatik (10): age, bmi, currency, hijri, loan, pregnancy, units, vat, words, zakat.
 - Then thikaa (10): canva-ai, chatgpt, claude, copilot, gemini, midjourney, notebooklm, perplexity, tarjama, whisper.
@@ -303,3 +303,10 @@ Before this, canonical + the ow-lang bar + the i18n.js script lived only in the 
 - Figures kept verbatim: below zero Celsius, 0.76 cm for sleet, 46 million square kilometres of annual snow cover, 25 December 2017, 152 cm at Erie in two days. The NSIDC URL is copied unchanged.
 - Property name علوم بسيطة stays Arabic inside the English sentence that says where the article was published.
 - REPO LESSON (cost two commits and a delete): simple-science is its OWN repo (github.com/msalah3003-blip/simple-science), NOT a folder in the pages repo. I first committed en/snow-forms.html into the pages repo by mistake and had to delete it. Check the property's address before publishing, as the route lesson already says.
+
+## PER-PAGE NOTES: simple-science water-ice, why-ocean-salty, why-two-tides-a-day (9 Dec 05:26-05:30)
+- water-ice.html: en 6,754 B + patched source 8,406 B, 28 strings. USGS figures copied as written: 0.99987 / 1.00000 / 0.95865 g per cubic centimetre, 0.9998395 g per millilitre at 4.0 degrees, the 9 percent density drop on freezing, 10.6 percent for heavy water D2O.
+- why-ocean-salty.html: en 5,867 B + patched source 7,083 B, 30 strings. NOAA figures kept: 85 percent chloride and sodium, 10 percent magnesium and sulphate, 35 parts per thousand (3.5 percent), the 240-foot seep at Flower Garden Banks.
+- why-two-tides-a-day.html: en 7,283 B + patched source 8,593 B, 30 strings. Figures kept: 12 hours 25 minutes, 24 hours 50 minutes, 50 extra minutes, 6 hours 12 minutes, half the moon's tidal force, cube of distance, 31 thousand miles, 2 January and 2 July. Its source block is three separate strings ("Source:", "NOAA - Tides and Water Levels", the companion-page line), so the English keeps the NOAA title as-is and translates only the companion line.
+- All three: 0 untranslated, served bytes identical to the builds, hreflang ar,en + x-default to the Arabic, one ow-lang bar each, absolute i18n.js URL.
+- simple-science is now 16 of 16 pages bilingual. Tier 2 total: 15 of 46.
