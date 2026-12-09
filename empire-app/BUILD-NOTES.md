@@ -229,3 +229,11 @@ a typed password in memory, the value is written to the vault entry for that hos
 - The save is never silent: the strip says "اتحفظ في الخزنة على ..." every time.
 - An unchanged password is not rewritten ("الباسورد المحفوظ هو نفسه"), and a changed one keeps the old value as
   `prevPass` inside the same entry.
+
+## 2.6.136 - «القواعد» and the vault-entry count on the accounts screen
+
+- New screen `qw` «القواعد», first entry in «المزيد»: his six standing rules, verbatim, one card each. Read only.
+- The accounts screen now answers "does every account have a vault entry" itself: a card with «مدخل الخزنة: X من Y حساب»
+  and, when something is missing, the names and hosts of the rows still without one. A row without a vault entry
+  carries a «ناقص مدخل في الخزنة» chip instead of the neutral one. Rows with no host are left out of the ratio and
+  said so. With the vault locked the card says it cannot read the count rather than guessing.
