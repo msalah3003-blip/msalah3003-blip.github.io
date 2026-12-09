@@ -1,10 +1,10 @@
 name: refresh published counts
 
-# The hub and the two portfolio pages print live counts. They drift as the
+# The two hubs and the two portfolio pages print live counts. They drift as the
 # production line publishes, so they are recomputed from the platforms
 # themselves. GitHub's scheduler can delay or drop a cron slot, so the job runs
-# every hour and again whenever a rebuild replaces the hub, and the hub's
-# counter block is put back if a rebuild has dropped it.
+# every hour and again whenever a rebuild replaces a hub, and a hub's counter
+# block is put back if a rebuild has dropped it.
 # If any source fails, refresh_counts.py exits non-zero and writes nothing:
 # the numbers and the "measured on" date stay as they were, and the failed
 # run shows in Actions (and GitHub emails the repo owner about it).
@@ -16,6 +16,7 @@ on:
     branches: [main]
     paths:
       - index.html
+      - en/index.html
   workflow_dispatch:
 
 permissions:
@@ -33,32 +34,41 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
-      - name: Put the hub counter block back if a rebuild dropped it
+      - name: Put the counter block back if a rebuild dropped it
         run: |
-          if grep -q 'count:videos' index.html; then
-            echo "the hub still has its counter block"
-            exit 0
-          fi
           python3 - <<'PY'
           import pathlib, re
-          block = ('    <p class="lead" style="margin:14px 0 0">'
-                   '<b><!--count:channels-->17<!--/count:channels--></b> قناة يوتيوب · '
-                   '<b><!--count:videos-->87<!--/count:videos--></b> فيديو منشور · '
-                   '<b><!--count:articles-->313<!--/count:articles--></b> مقالاً منشوراً على '
-                   '<b><!--count:blogs-->19<!--/count:blogs--></b> مدونة على بلوجر · '
-                   '<b><!--count:pages-->59<!--/count:pages--></b> صفحة ثابتة · '
-                   '<b><!--count:sitearticles-->51<!--/count:sitearticles--></b> مقالاً في المواقع · '
-                   'قيس يوم <!--count:date-->9 ديسمبر 2026<!--/count:date--></p>\n')
-          page = pathlib.Path("index.html")
-          text = page.read_text(encoding="utf-8")
-          m = re.search(r'<div class="hero">.*?</div>', text, re.S)
-          if not m:
-              raise SystemExit("no hero in index.html, so the block has nowhere to go")
-          hero = m.group(0)
-          at = hero.rfind("</div>")
-          new = hero[:at] + block + hero[at:]
-          page.write_text(text[:m.start()] + new + text[m.end():], encoding="utf-8")
-          print("put the counter block back into the hub hero")
+          AR = ('    <p class="lead" style="margin:14px 0 0">'
+                '<b><!--count:channels-->17<!--/count:channels--></b> قناة يوتيوب · '
+                '<b><!--count:videos-->87<!--/count:videos--></b> فيديو منشور · '
+                '<b><!--count:articles-->313<!--/count:articles--></b> مقالاً منشوراً على '
+                '<b><!--count:blogs-->19<!--/count:blogs--></b> مدونة على بلوجر · '
+                '<b><!--count:pages-->59<!--/count:pages--></b> صفحة ثابتة · '
+                '<b><!--count:sitearticles-->51<!--/count:sitearticles--></b> مقالاً في المواقع · '
+                'قيس يوم <!--count:date-->9 ديسمبر 2026<!--/count:date--></p>\n')
+          EN = ('    <p class="lead" style="margin:14px 0 0">'
+                '<b><!--count:channels-->17<!--/count:channels--></b> YouTube channels · '
+                '<b><!--count:videos-->87<!--/count:videos--></b> published videos · '
+                '<b><!--count:articles-->313<!--/count:articles--></b> published articles across '
+                '<b><!--count:blogs-->19<!--/count:blogs--></b> blogs · '
+                '<b><!--count:pages-->59<!--/count:pages--></b> static pages · '
+                '<b><!--count:sitearticles-->51<!--/count:sitearticles--></b> site articles · '
+                'measured <!--count:date-->9 December 2026<!--/count:date--></p>\n')
+          for path, block in (("index.html", AR), ("en/index.html", EN)):
+              page = pathlib.Path(path)
+              if not page.exists():
+                  continue
+              text = page.read_text(encoding="utf-8")
+              if "<!--count:videos-->" in text:
+                  continue
+              m = re.search(r'<div class="hero">.*?</div>', text, re.S)
+              if not m:
+                  raise SystemExit("no hero in %s, so the block has nowhere to go" % path)
+              hero = m.group(0)
+              at = hero.rfind("</div>")
+              new = hero[:at] + block + hero[at:]
+              page.write_text(text[:m.start()] + new + text[m.end():], encoding="utf-8")
+              print("put the counter block back into the hero of %s" % path)
           PY
 
       - name: Recompute the counts from live sources
@@ -66,7 +76,7 @@ jobs:
 
       - name: Commit when the numbers moved
         run: |
-          git add index.html portfolio/index.html portfolio/en/index.html
+          git add index.html en/index.html portfolio/index.html portfolio/en/index.html
           if git diff --cached --quiet; then
             echo "no change"
             exit 0
