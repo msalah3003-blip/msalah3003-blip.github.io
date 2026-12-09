@@ -31,3 +31,18 @@ nav.estate{max-width:1120px;margin:40px auto 24px;padding:18px 20px;border-top:1
 .docs li{background:#fff;border:1px solid var(--line);border-radius:12px;padding:14px 16px;margin:12px 0}
 .docs a{font-weight:800;color:var(--k);text-decoration:none;font-size:20px}
 .docs p{margin:6px 0 0;color:var(--muted);font-size:16px;line-height:1.7}
+
+/* نماذج قريبة + خانة إعلان */
+.related{margin:30px 0 0;padding-top:16px;border-top:1px solid var(--line)}
+.related ul{list-style:none;padding:0;margin:0;display:flex;flex-wrap:wrap;gap:8px}
+.related a{display:inline-block;background:#fff;border:1px solid var(--line);border-radius:99px;padding:6px 12px;text-decoration:none;color:var(--k);font-weight:600;font-size:16px}
+.related a:hover{border-color:var(--k)}
+.ad{margin:24px 0}
+.ad:empty{display:none}
+
+/* روابط الموقع في الفوتر وشبكة عالم واحد: بلون الموقع مش أزرق المتصفح */
+nav.estate a{color:var(--muted);text-decoration:none;border-bottom:1px solid transparent;padding-bottom:1px}
+nav.estate a:hover{color:var(--k);border-bottom-color:var(--k)}
+#ow-network a{color:var(--k);text-decoration:none}
+#ow-network a:hover{text-decoration:underline}
+footer a{color:var(--k);text-decoration:none}
