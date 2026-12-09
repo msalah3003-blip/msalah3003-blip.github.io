@@ -188,7 +188,7 @@ def main():
 <link rel="apple-touch-icon" sizes="192x192" href="assets/brand/favicon-192.png">
 </head>
 <body>
-<header class="top"><div class="wrap"><a class="brand" href="./">أخبار بخمسة أسطر<span>.</span></a><nav><a href="#how">إزاي بنكتب</a></nav></div></header>
+<header class="top"><div class="wrap"><a class="brand" href="./">أخبار بخمسة أسطر<span>.</span></a><nav><a href="./#how">إزاي بنكتب</a></nav></div></header>
 <main class="wrap">
 <h1>أخبار بخمسة أسطر</h1>
 <p class="lead">%s أخبار، كل خبر في خمسة أسطر: اللي حصل، والأرقام، ومين قاله. مكتوبة بكلماتنا من المقال الأصلي، ورابط المصدر مع كل خبر.</p>

@@ -40,6 +40,8 @@ def main():
     checked = B.ardate(data["checked"])
     hub = open(os.path.join(ROOT, "index.html"), encoding="utf-8").read()
     head0 = hub[:hub.index('<main class="wrap">')]
+    # قسم الأرقام على الرئيسية بس، فلازم رابط الشريط العلوي يشاور عليها
+    head0 = head0.replace('href="#numbers"', 'href="./#numbers"')
     tail = hub[hub.index('<footer class="site">'):]
 
     for d in docs:
