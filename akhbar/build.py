@@ -63,26 +63,27 @@ ESTATE = '<nav aria-label="روابط الموقع" style="max-width:1120px;marg
 OW = '<div id="ow-network" style="max-width:1000px;margin:36px auto 18px;padding:20px 18px 0;border-top:1px solid rgba(128,128,128,.32);text-align:center;font-size:15px;line-height:1.9;direction:rtl">\n<div style="font-weight:700;font-size:17px">عالم واحد</div>\n<div style="font-size:12px;letter-spacing:.14em;opacity:.65;margin-top:2px">ONE WORLD</div>\n<div style="margin-top:10px;opacity:.85"><a href="https://msalah3003-blip.github.io/">كل المواقع</a> · <a href="https://msalah3003-blip.github.io/about/">من نحن</a> · <a href="https://msalah3003-blip.github.io/#channels">القنوات</a> · <a href="https://msalah3003-blip.github.io/#blogs">المدونات</a></div>\n<div style="margin-top:8px;font-size:13px;opacity:.6">مواقع وقنوات تشرح العلوم والتاريخ والقصص واللغة والتقنية ببساطة، وكل رقم فيه مصدره.</div>\n</div>'
 LD_ABOUT = '{"@context": "https://schema.org", "@type": "WebPage", "@id": "https://msalah3003-blip.github.io/akhbar/about.html#webpage", "url": "https://msalah3003-blip.github.io/akhbar/about.html", "name": "عن الموقع · أخبار بخمسة أسطر · عالم واحد", "inLanguage": "ar", "isPartOf": {"@id": "https://msalah3003-blip.github.io/#website"}, "publisher": {"@id": "https://msalah3003-blip.github.io/#org"}, "description": "عن أخبار بخمسة أسطر: ما يقدمه، الخصوصية، والتواصل."}'
 AR = "https://msalah3003-blip.github.io/akhbar/"
-EN = "https://msalah3003-blip.github.io/en/akhbar/index.html"
+EN_BASE = "https://msalah3003-blip.github.io/en/akhbar/"
+EN = EN_BASE + "index.html"
 
 
-def alts():
-    """hreflang للنسخة الإنجليزية، بشرط إنها موجودة فعلاً في المستودع."""
-    if not os.path.exists(os.path.join(ROOT, "..", "en", "akhbar", "index.html")):
+def alts(page="index.html"):
+    """hreflang للنسخة الإنجليزية، بشرط إنها موجودة فعلاً في المستودع، لنفس الصفحة."""
+    if not os.path.exists(os.path.join(ROOT, "..", "en", "akhbar", page)):
         return ""
-    return ('<link rel="alternate" hreflang="ar" href="' + AR + 'index.html">\n'
-            '<link rel="alternate" hreflang="en" href="' + EN + '">\n'
-            '<link rel="alternate" hreflang="x-default" href="' + AR + 'index.html">\n')
+    return ('<link rel="alternate" hreflang="ar" href="' + AR + page + '">\n'
+            '<link rel="alternate" hreflang="en" href="' + EN_BASE + page + '">\n'
+            '<link rel="alternate" hreflang="x-default" href="' + AR + page + '">\n')
 
 
-def bar():
-    if not alts():
+def bar(page="index.html"):
+    if not alts(page):
         return ""
     return ('<nav class="ow-lang" aria-label="Language" dir="rtl" style="padding:10px 16px;'
             'font:14px/1.6 system-ui,sans-serif;text-align:center;background:#eef3f5;color:#1a1a1a;'
             'border-bottom:1px solid #dbe4e8"><span class="ow-lang-on" aria-current="true" '
             'style="font-weight:700">العربية</span> · '
-            '<a href="' + EN + '?lang=en" hreflang="en" lang="en">English</a></nav>\n')
+            '<a href="' + EN_BASE + page + '?lang=en" hreflang="en" lang="en">English</a></nav>\n')
 
 
 def ld_index(title, desc):
@@ -93,17 +94,17 @@ def ld_index(title, desc):
                        "description": desc}, ensure_ascii=False)
 
 
-def decorate(html, ld, layer, canon):
+def decorate(html, ld, layer, canon, page="index.html"):
     """شبكة عالم واحد وطبقة اللغة جوه المولّد، مش خطوة تانية على الصفحة المبنية."""
     html = html.replace('<a href="about.html#privacy">الخصوصية</a>',
                         '<a href="about.html#privacy">الخصوصية</a><a href="disclaimer.html">تنبيه</a>', 1)
     head = '<script type="application/ld+json">' + ld + '</script>\n'
     if layer:
-        head = head + alts()
+        head = head + alts(page)
     html = html.replace('</head>', head + '</head>', 1)
     html = html.replace('<head>\n', '<head>\n<link rel="canonical" href="' + canon + '">\n\n', 1)
     if layer:
-        html = html.replace('<body>\n', '<body>\n' + bar(), 1)
+        html = html.replace('<body>\n', '<body>\n' + bar(page), 1)
     html = html.replace('</body>', '\n' + ESTATE + '\n\n' + OW + '\n</body>', 1)
     if layer:
         html = html.replace('</body>', '<script src="' + I18N_SRC + '" defer></script>\n</body>', 1)
@@ -216,7 +217,7 @@ def main():
         desc="أخبار اليوم في خمسة أسطر لكل خبر، بمصدره وتاريخه.",
         about="الصفحة تختار أخبار اليوم من تغذيات عامة، وتقرأ كل مقال كامل قبل أن تكتب خمسة أسطر بكلماتها. لا نقل ولا قص ولصق، والحق في النص لأصحابه، ورابط المصدر مع كل خبر.",
         updated=checked, footer=foot)
-    about = decorate(about, LD_ABOUT, False, AR + "about.html")
+    about = decorate(about, LD_ABOUT, True, AR + "about.html", "about.html")
     os.makedirs(os.path.join(ROOT, "dist"), exist_ok=True)
     guard(body, os.path.join(ROOT, "index.html"))
     open(os.path.join(ROOT, "dist", "index.html"), "w", encoding="utf-8").write(body)
