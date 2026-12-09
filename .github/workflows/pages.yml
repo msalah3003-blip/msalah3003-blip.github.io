@@ -1,0 +1,57 @@
+name: Deploy to GitHub Pages
+
+# نشر مباشر من ملفات الريبو نفسها: مفيش Jekyll ومفيش أي معالجة،
+# الملفات بتترفع كـartifact وتتنشر زي ما هي.
+# السبب: الباني القديم (legacy) كان بيفشل في جزء كبير من الدفعات،
+# فالموقع كان بيفضل قديم من غير ما حد ياخد باله.
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Stage site files
+        run: |
+          mkdir -p _site
+          rsync -a \
+            --exclude='.git' \
+            --exclude='_site' \
+            --exclude='.github' \
+            --exclude='node_modules' \
+            ./ _site/
+          echo "staged files: $(find _site -type f | wc -l)"
+
+      - name: Configure Pages
+        uses: actions/configure-pages@v5
+
+      - name: Upload artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
