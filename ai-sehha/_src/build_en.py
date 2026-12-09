@@ -313,19 +313,5 @@ nav.estate{justify-content:flex-start}
 """
 open(os.path.join(OUT, "en.css"), "w", encoding="utf-8").write(CSS)
 
-# hreflang alternates into the Arabic pages
-AR_MAP = {"index.html": "", "oxford-cari-heart.html": "oxford-cari-heart.html",
-          "microsoft-mai-dxo.html": "microsoft-mai-dxo.html", "mayo-redmod.html": "mayo-redmod.html",
-          "how-we-read.html": "how-we-read.html"}
-for fn, en_fn in AR_MAP.items():
-    p = "/tmp/out/ai-sehha/" + fn
-    s = open(p, encoding="utf-8").read()
-    s = re.sub(r'\n<link rel="alternate"[^\n]*', '', s)
-    ar = "https://msalah3003-blip.github.io/ai-sehha/" + ("" if fn == "index.html" else fn)
-    en = "https://msalah3003-blip.github.io/ai-sehha/en/" + ("" if en_fn == "" else en_fn)
-    tags = ('\n<link rel="alternate" hreflang="ar" href="%s">'
-            '\n<link rel="alternate" hreflang="en" href="%s">'
-            '\n<link rel="alternate" hreflang="x-default" href="%s">') % (ar, en, ar)
-    s = s.replace('<link rel="canonical"', tags + '\n<link rel="canonical"', 1)
-    open(p, "w", encoding="utf-8").write(s)
+# وسوم hreflang بقت جزء من build.py نفسه، مش خطوة لاحقة على صفحات مبنية
 print("built en pages", len(pages))
