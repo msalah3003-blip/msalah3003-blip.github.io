@@ -155,9 +155,9 @@ Full sweep of all 184: re-run the fetch loop that wrote /tmp/ow/hl-sweep.txt.
 - Deploy lag varies: laab went live in ~40s, simple-explainers was still serving the old page 2 minutes after both commits landed (raw.githubusercontent showed the new files immediately, so the commit was fine). Poll the served bytes, do not re-commit.
 
 ## TIER 1 IS FINISHED - all 17 front doors carry ar+en, self-canonical, reciprocal hreflang, x-default to the Arabic.
-## TIER 3 IN PROGRESS (4 of 10 done): ashum/broker-check (20:13), ashum/diversification (20:17), ashum/first-account (20:19), ashum/five-questions (20:23)
-## TIER 3 STILL OPEN (6), in the parent's order
-ashum/guaranteed-profit, ashum/index-fund-or-stock, ashum/read-report, ashum/real-cost, sharh-bebasata/heat-index.html, sharh-bebasata/uv-index.html
+## TIER 3 IN PROGRESS (5 of 10 done): ashum/broker-check (20:13), ashum/diversification (20:17), ashum/first-account (20:19), ashum/five-questions (20:23), ashum/guaranteed-profit (live and verified 9 Dec 02:00)
+## TIER 3 STILL OPEN (5), in the parent's order
+ashum/index-fund-or-stock, ashum/read-report, ashum/real-cost, sharh-bebasata/heat-index.html, sharh-bebasata/uv-index.html
 - ashum/* are FILES inside the ashum folder of the pages repo (msalah3003-blip/msalah3003-blip.github.io), not a separate repo - check the address per property as the route lesson says.
 - Then TIER 2: 46 posts (simple-science 14, mozakra 12, adawatik 10, thikaa 10).
 Then tier 3 money pages, then tier 2 posts - full lists above.
@@ -221,6 +221,11 @@ CUT by the parent: 32 satellite blog posts; the 25 /brands/ pages (bilingual by 
 
 ## VISITOR-FACING MEASURE (the only number that counts, parent 9 Dec 01:56)
 - /tmp/ow/visitor-count.py (workspace box) fetches every URL in /tmp/ow/urls-clean.txt, parses <link hreflang> in any attribute order, and requires the alternate URL to return 200. A mirror that does not load is NOT counted.
+- MEASURED 9 Dec 02:00 (after ashum/guaranteed-profit): 40 of 184 pages serve a second language (ar+en, x-default on 38). ashum now 6 of 12.
 - BASELINE 9 Dec 01:57: 39 of 184 pages serve a second language (ar+en, x-default on 37 of them). 23 of 29 properties have at least one bilingual page; none at all: about, brands, privacy-meta.html, privacy.html, terms.html, tiktok-privacy.html.
 - Languages live today: ar and en only. The other nine in pkg/registry.json are configured, not live, and must never be reported as live.
 - NOTE the difference from the "COUNT" line above: that counts URL rows including mirrors; this counts source pages a visitor can switch from. Report the visitor number.
+
+## PER-PAGE NOTE: ashum/guaranteed-profit (9 Dec 02:00)
+- Both files live: /ashum/guaranteed-profit/en/index.html (9,932 B) and /ashum/guaranteed-profit/index.html (11,032 B, Arabic source over the original). check_one.sh: en and ar each list ar,en, with x-default to the Arabic. Pages took ~2 min after the second commit (three polls of 9,379/10,178, then 9,933/11,033).
+- Same build recipe as the other four ashum money pages; the ashum folder is inside the pages repo, so publish through /new/main/ashum/guaranteed-profit/en/ first, then /edit/main/ashum/guaranteed-profit/index.html.
