@@ -266,3 +266,13 @@ New screen «جذب الجمهور» (`jd`), ready for `empire-app/data/audience
   «غير متاح» because of it, never a zero. The screen reads the file at open time, so publishing it needs
   no new app build.
 - Field names are read from a set of candidates, so the exact schema can settle when the file lands.
+
+## 2.6.140 (versionCode 214)
+
+«جذب الجمهور» (`jd`) now reads the published `empire-app/data/audience.json` (41 accounts) with its real
+field names: the hour suggestion card uses `who_ar`, `action_ar`, `audience_ar`, `keyword`, `why_now_ar`,
+`next_step_ar`, `deadline` and `status`; each account card shows `field_ar`, `audience_ar`, the keyword with
+its demand and read age from `keywords[]`, `metrics` (subscribers, videos, views, top video, each with its
+read age), `content_type_ar`, `content_evidence_ar` and the three `steps[]` with `effect_ar` and the read
+time. Anything null shows «غير متاح» with the reason the file carries, and the file's own `gaps[]` are
+printed per account. A counts card and the engine's rule and last read close the screen.
