@@ -156,7 +156,13 @@ Full sweep of all 184: re-run the fetch loop that wrote /tmp/ow/hl-sweep.txt.
 
 ## TIER 1 IS FINISHED - all 17 front doors carry ar+en, self-canonical, reciprocal hreflang, x-default to the Arabic.
 ## TIER 3 COMPLETE (10 of 10): ashum/broker-check (20:13), ashum/diversification (20:17), ashum/first-account (20:19), ashum/five-questions (20:23), ashum/guaranteed-profit (9 Dec 02:00), ashum/index-fund-or-stock (02:18), ashum/read-report (02:21), ashum/real-cost (02:47), sharh-bebasata/heat-index.html (02:51), sharh-bebasata/uv-index.html (02:53)
-## NEXT: TIER 2, the 46 posts - simple-science 14, mozakra 12, adawatik 10, thikaa 10. Tier 3 is finished; nothing there is open.
+## TIER 2 IN PROGRESS (2 of 46 done): simple-science/climate-evidence.html (9 Dec 03:19), simple-science/earthquake-magnitude.html (03:19)
+- Remaining simple-science (12): fridge-safety, handwashing-20-seconds, how-many-oceans, how-planes-fly, lightning-thunder, longer-summer-days, recycling-line, sky-blue, snow-forms, water-ice, why-ocean-salty, why-two-tides-a-day.
+- Then mozakra (12): all, cell, circuits, circulation, curriculum, density, digestion, equations, light, primes, python, ratio.
+- Then adawatik (10): age, bmi, currency, hijri, loan, pregnancy, units, vat, words, zakat.
+- Then thikaa (10): canva-ai, chatgpt, claude, copilot, gemini, midjourney, notebooklm, perplexity, tarjama, whisper.
+- All four tier-2 properties are OWN repos (github.com/msalah3003-blip/<name> = 200), so the mirror goes at <repo>/en/<file>.html, published at /new/main/en then the patched Arabic at /edit/main/<file>.html.
+- simple-science / mozakra / adawatik / thikaa pages are plain <name>.html files, not folders: pass --page <name>.html and --base-url https://msalah3003-blip.github.io/<property>.
 - ashum/* are FILES inside the ashum folder of the pages repo (msalah3003-blip/msalah3003-blip.github.io), not a separate repo - check the address per property as the route lesson says.
 - Then TIER 2: 46 posts (simple-science 14, mozakra 12, adawatik 10, thikaa 10).
 Then tier 3 money pages, then tier 2 posts - full lists above.
@@ -220,6 +226,7 @@ CUT by the parent: 32 satellite blog posts; the 25 /brands/ pages (bilingual by 
 
 ## VISITOR-FACING MEASURE (the only number that counts, parent 9 Dec 01:56)
 - /tmp/ow/visitor-count.py (workspace box) fetches every URL in /tmp/ow/urls-clean.txt, parses <link hreflang> in any attribute order, and requires the alternate URL to return 200. A mirror that does not load is NOT counted.
+- MEASURED 9 Dec 03:20 (after the first two simple-science posts): 47 of 184 pages serve a second language (ar+en, x-default on 45). simple-science 4 of 16.
 - MEASURED 9 Dec 02:54 (after the two sharh-bebasata money pages, tier 3 complete): 45 of 184 pages serve a second language (ar+en, x-default on 43). ashum 9 of 12, sharh-bebasata 3 of 13.
 - MEASURED 9 Dec 02:48 (after ashum/real-cost): 43 of 184 pages serve a second language (ar+en, x-default on 41). ashum 9 of 12.
 - MEASURED 9 Dec 02:22 (after ashum/read-report): 42 of 184 pages serve a second language (ar+en, x-default on 40). ashum 8 of 12.
@@ -259,3 +266,8 @@ CUT by the parent: 32 satellite blog posts; the 25 /brands/ pages (bilingual by 
 - sharh-bebasata is its OWN repo (github.com/msalah3003-blip/sharh-bebasata returns 200), so the mirror is en/<file>.html in that repo, not en/ inside the pages repo. Publish en first at /new/main/en, then the patched Arabic at /edit/main/<file>.html.
 - The property name شروحات ببساطة stays Arabic on the English pages (parent ruling for this property); taglines and body translate. It appears three times in the English page and that is correct.
 - Both verified: served bytes identical to the builds, hreflang ar,en + x-default to the Arabic, one ow-lang bar each.
+
+## PER-PAGE NOTES: first tier-2 posts (9 Dec 03:19)
+- simple-science/climate-evidence.html: en 6,875 B + patched source 7,958 B. 28 strings, 0 untranslated. The Arabic keeps its own date and read-date lines (14 January 2026, 6 December 2026, 29 January 2026); those are the source's real read dates and must not be re-dated in English.
+- simple-science/earthquake-magnitude.html: en 8,684 B + patched source 9,789 B. 30 strings, 0 untranslated. The USGS URL inside the source line is copied unchanged.
+- Both verified: served bytes identical to the builds, hreflang ar,en + x-default to the Arabic, one ow-lang bar each. علوم بسيطة stays Arabic on the English pages (property name).
