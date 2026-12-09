@@ -372,3 +372,16 @@ Before this, canonical + the ow-lang bar + the i18n.js script lived only in the 
 - Requested by the parent: one line in the <head> of index.html in msalah3003-blip/msalah3003-blip.github.io, nothing else in the file changed. The line is the google-site-verification meta with the token from the Google page.
 - Done by fetching the repo file, inserting the line directly after <meta charset="utf-8">, and committing the whole file. The committed file was read back from the repo and compared byte for byte with the intended file: identical, 69,637 B, one line added.
 - The hub index already carries an older <meta name="mitgo-verification"> line from before today. Left untouched. No other verification line added anywhere.
+
+## PER-PAGE NOTES: mozakra/primes.html (9 Dec 06:24)
+- 59 strings, en 9,834 B + patched source 10,970 B, 0 untranslated, quiz in English, app.js?v=4.
+- The quiz answer positions are NOT all the first option on this page: [2, 2, 0, 0, 1]. Every other lesson so far had index 0 everywhere, so read each page's own blob instead of assuming.
+- The lesson splits mid-sentence in six places (the 12 divided by 3 example, the square-root paragraph, the 97 worked example, and the factorisation line). Those fragments are translated as fragments and the formulas between them are identity-mapped, so the English sentence reads straight through.
+- Figures kept: the factors of 12, 91 = 7 x 13, the square roots 9.5 and 9.8 and 7.3, 97 prime, 60 = 2 squared x 3 x 5, the wrong options 30/40/45, and 6 December 2026 as the date the source was read.
+- This is the first lesson in the curriculum, so it has no "previous lesson" link; the note that says so is translated in both languages.
+- mozakra is now 10 of 12. Remaining: python, ratio. Tier 2 total: 26 of 46.
+
+## DEPLOY NOTE (9 Dec 06:25): mozakra Pages builds queued for 6-7 minutes
+- Four commits went in back to back (light en + ar, primes en + ar) and the served pages stayed on the old bytes for about seven minutes. The repo files were right the whole time: each was read back through the GitHub API and compared byte for byte with the build, all four identical.
+- The mozakra Pages settings page said "currently being built" throughout, and Actions showed one run in progress with another pending behind it. Nothing was re-committed.
+- So on mozakra, verify with a cache-busted fetch and allow several minutes before suspecting a bad commit. A 404 on a fresh en file is not evidence of a missing commit.
