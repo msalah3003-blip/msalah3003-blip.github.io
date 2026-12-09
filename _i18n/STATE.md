@@ -155,9 +155,9 @@ Full sweep of all 184: re-run the fetch loop that wrote /tmp/ow/hl-sweep.txt.
 - Deploy lag varies: laab went live in ~40s, simple-explainers was still serving the old page 2 minutes after both commits landed (raw.githubusercontent showed the new files immediately, so the commit was fine). Poll the served bytes, do not re-commit.
 
 ## TIER 1 IS FINISHED - all 17 front doors carry ar+en, self-canonical, reciprocal hreflang, x-default to the Arabic.
-## TIER 3 IN PROGRESS (7 of 10 done): ashum/broker-check (20:13), ashum/diversification (20:17), ashum/first-account (20:19), ashum/five-questions (20:23), ashum/guaranteed-profit (9 Dec 02:00), ashum/index-fund-or-stock (9 Dec 02:18), ashum/read-report (9 Dec 02:21)
-## TIER 3 STILL OPEN (3), in the parent's order
-ashum/real-cost, sharh-bebasata/heat-index.html, sharh-bebasata/uv-index.html
+## TIER 3 IN PROGRESS (8 of 10 done): ashum/broker-check (20:13), ashum/diversification (20:17), ashum/first-account (20:19), ashum/five-questions (20:23), ashum/guaranteed-profit (9 Dec 02:00), ashum/index-fund-or-stock (9 Dec 02:18), ashum/read-report (9 Dec 02:21), ashum/real-cost (9 Dec 02:47)
+## TIER 3 STILL OPEN (2), in the parent's order
+sharh-bebasata/heat-index.html, sharh-bebasata/uv-index.html
 - ashum/* are FILES inside the ashum folder of the pages repo (msalah3003-blip/msalah3003-blip.github.io), not a separate repo - check the address per property as the route lesson says.
 - Then TIER 2: 46 posts (simple-science 14, mozakra 12, adawatik 10, thikaa 10).
 Then tier 3 money pages, then tier 2 posts - full lists above.
@@ -221,6 +221,7 @@ CUT by the parent: 32 satellite blog posts; the 25 /brands/ pages (bilingual by 
 
 ## VISITOR-FACING MEASURE (the only number that counts, parent 9 Dec 01:56)
 - /tmp/ow/visitor-count.py (workspace box) fetches every URL in /tmp/ow/urls-clean.txt, parses <link hreflang> in any attribute order, and requires the alternate URL to return 200. A mirror that does not load is NOT counted.
+- MEASURED 9 Dec 02:48 (after ashum/real-cost): 43 of 184 pages serve a second language (ar+en, x-default on 41). ashum 9 of 12.
 - MEASURED 9 Dec 02:22 (after ashum/read-report): 42 of 184 pages serve a second language (ar+en, x-default on 40). ashum 8 of 12.
 - MEASURED 9 Dec 02:18 (after ashum/index-fund-or-stock): 41 of 184 pages serve a second language (ar+en, x-default on 39). ashum 7 of 12.
 - MEASURED 9 Dec 02:00 (after ashum/guaranteed-profit): 40 of 184 pages serve a second language (ar+en, x-default on 38). ashum now 6 of 12.
@@ -247,3 +248,7 @@ CUT by the parent: 32 satellite blog posts; the 25 /brands/ pages (bilingual by 
 - Rule applied (parent): change the meta tag only, never the visible wording, and verify the served bytes on one page before rolling out. read-report was the test page: the diff against the previous live version was exactly one line.
 - The other 7 pages were patched from their LIVE bytes (fetch served -> replace that one meta -> commit), so nothing visible could move. All 8 verified served and byte-identical to what was committed: /ashum/en/, broker-check, diversification, first-account, five-questions, guaranteed-profit, index-fund-or-stock, read-report. Patched files: /tmp/ow/ogfix/.
 - A new English page on another property that ever gains an og:site_name tag gets the same treatment for free.
+
+## PER-PAGE NOTE: ashum/real-cost (9 Dec 02:47)
+- /ashum/real-cost/en/index.html (9,579 B) + /ashum/real-cost/index.html (11,011 B). Served bytes diffed against the local builds: identical both sides. hreflang ar,en + x-default to the Arabic, one ow-lang bar each. First page built with the og:site_name fix, so its preview reads "The shares guide".
+- 47 strings, 0 untranslated (16 new, the rest reused from the desk's shared nav/footer strings).
