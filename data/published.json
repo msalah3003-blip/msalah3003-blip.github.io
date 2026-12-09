@@ -1094,5 +1094,12 @@
    "source": "channel-rss"
   }
  ],
- "article_ledger": "data/trends/published.json"
+ "article_ledger": "data/trends/published.json",
+ "youtube_edit_steps": [
+  "العنوان: form-input --ref=<title textbox> --value=\"<العنوان كامل>\" (وضع value بيكتب ويحفظ). ممنوع --mode=keystrokes على العنوان: بيقطع في نص الكلمة وبيحفظ عنوان ناقص.",
+  "الوصف: execute-js يحدد مكان المؤشر (range على أول عقدة نص، offset 0 أو 3 لو فيه زيادة)، وبعدين form-input --mode=keystrokes بالهاشتاجات + سطرين فاضي، وبعدين click «حفظ».",
+  "أي تعديل في الوصف لازم keystrokes؛ قيمة واحدة (value) بتظهر صح في الصفحة وبتتبعت للخادم فاضية.",
+  "بعد كل حفظ: اقرا الصفحة تاني (execute-js على [contenteditable=true]) وتأكد إن العنوان كامل والوصف زي ما هو، قبل ما تسيب الصفحة."
+ ],
+ "edit_steps_updated_at": "2026-12-09T17:24:36Z"
 }
