@@ -1,6 +1,6 @@
 {
  "schema": "empire.money/1",
- "generated_at": "2026-12-09T16:36:47+02:00",
+ "generated_at": "2026-12-09T16:45:47+02:00",
  "stale_after_minutes": 1440,
  "note": "كل رقم هنا مقروء من المنصة نفسها في الوقت المكتوب جانبه. اللي مكتوب unread معناه ما اتقراش، مش صفر.",
  "accounts": [
@@ -165,9 +165,9 @@
    "figure_date": null,
    "period": null,
    "read_at": "2026-12-09T16:36:00+02:00",
-   "state": "unread",
+   "state": "unverified",
    "source": "accounts.clickbank.com dashboard/overview (signed-in session on config-c)",
-   "reason": "دخلت الحساب فعلًا. الداشبورد بيعرض بانر «Time to Verify» والناف بس، ومفيش أي صف أرباح أو رصيد معروض، لأن الحساب مش متحقق فمفيش مبيعات ممكنة أصلًا. مفيش رقم أقرأه."
+   "reason": "الحساب مش متحقق. دخلت الحساب فعلًا: صفحة البروفايل بتقول «Your profile is complete… click Verify» وبانر الداشبورد «Time to Verify»، والتحقق عند ClickBank بيمشي على Veriff (مستند هوية + سيلفي من موبايل). لحد ما يتم، الحساب ما يقدرش يبيع، فمفيش أرباح ولا رصيد معروض. مفيش رقم أقرأه."
   },
   {
    "id": "publisher-exoclick",
@@ -273,6 +273,52 @@
    "state": "unread",
    "source": "none",
    "reason": "لم تُقرأ بعد: لا جلسة مفتوحة لهذا الحساب."
+  },
+  {
+   "earned": null,
+   "currency": null,
+   "figure_date": null,
+   "period": null,
+   "id": "product-digistore24-730547",
+   "kind": "product",
+   "platform": "digistore24",
+   "name": "كورس A1 عربي-إنجليزي — Arabic-English Language Course A1 (Digistore24)",
+   "product_name": "Arabic-English Language Course A1 Lessons 1-50 with Audio",
+   "product_id": "730547",
+   "vendor": "nowdigitalproducts",
+   "price": "14.90 EUR",
+   "commission": "50%",
+   "commission_net": "7.45 EUR per sale",
+   "url": "https://www.checkout-ds24.com/redir/730547/msalah3003adbd/",
+   "placed_on": "english-bel-arabiyy — لسه متحطش (مستني مسار الـAPI)",
+   "read_at": "2026-12-09T16:36:00+02:00",
+   "state": "product",
+   "source": "Digistore24 marketplace product page (signed-in affiliate session on config-c)",
+   "reason": "عمولة 50% وسعر 14.90 يورو، مقروءين من صفحة المنتج. الشراكة مقبولة واللينك المتتبع بيفتح صفحة المنتج.",
+   "order": 19
+  },
+  {
+   "earned": null,
+   "currency": null,
+   "figure_date": null,
+   "period": null,
+   "id": "product-digistore24-689173",
+   "kind": "product",
+   "platform": "digistore24",
+   "name": "Ebook - Natürliche Klimafaktoren der Erde (Digistore24)",
+   "product_name": "Ebook - Natürliche Klimafaktoren der Erde",
+   "product_id": "689173",
+   "vendor": "joebgesbuchverleger39ac",
+   "price": "7.08 USD",
+   "commission": "50%",
+   "commission_net": "3.55 USD per sale",
+   "url": "https://www.checkout-ds24.com/redir/689173/msalah3003adbd/",
+   "placed_on": "diewelterklaert — 3 مقالات ألمانية (Föhn، Tal grau، Stadt wärmer)",
+   "read_at": "2026-12-09T15:12:00+02:00",
+   "state": "product",
+   "source": "Digistore24 marketplace product page (signed-in affiliate session on config-c)",
+   "reason": "عمولة 50% وسعر 7.08 دولار، مقروءين من صفحة المنتج. اللينك محطوط على 3 مقالات ومتأكد منه في الـDOM.",
+   "order": 20
   }
  ]
 }
