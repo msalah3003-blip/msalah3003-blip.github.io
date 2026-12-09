@@ -1,21 +1,23 @@
 {
  "schema": "empire.register/1",
- "register_generation": 24,
- "generated_at": "2026-12-09T00:07:26+00:00",
+ "register_generation": 25,
+ "generated_at": "2026-12-09T00:11:53+00:00",
  "note_ar": "الجيل 24: نفس صفوف الجيل 23، ومجمّعين في أربع مجموعات: الأصل المرسوم في التطبيق، صفوف السجل الحية، صفوف السجل اللي بلا أصل، والمش مقروء. سبب عدم دمج صفّي تيك توك مكتوب في الصف نفسه.",
  "counts": {
   "total": 170,
-  "in_line": 62,
-  "stopped": 100,
+  "in_line": 63,
+  "stopped": 98,
   "blocked": 7,
   "unread": 1,
   "blocked_on_him": 0,
   "groups": {
-   "register_only": 107,
-   "live_register": 6,
+   "register_only": 106,
+   "live_register": 7,
    "unread": 1,
    "asset": 56
-  }
+  },
+  "unconfirmed": 1,
+  "with_reason": 19
  },
  "changes_ar": [
   "رامبل: المقبض من m.salah3003 إلى MohamedSala7oo، والقديم مكتوب في نفس الصف.",
@@ -42,22 +44,30 @@
    "detail": "ad-maven.com",
    "state": "موقوف",
    "state_key": "stopped",
-   "reason": null,
+   "reason": "بوابة الناشر مش متاحة، والموقع العام بيعرض تسجيل دخول المعلن بس.",
    "line": null,
    "activity_at_read": null,
    "source": "register gen 21",
-   "group": "register_only"
+   "group": "register_only",
+   "wake_cost": "unknown",
+   "login_url": "",
+   "reason_read_at": "2026-12-09T02:11:00+02:00",
+   "reason_source": "خط الإيقاظ، الدفعة الأولى (مجموعة الأموال)"
   },
   {
    "name": "Admitad publisher",
    "detail": "admitad.com",
    "state": "موقوف",
    "state_key": "stopped",
-   "reason": null,
+   "reason": "تسجيل الدخول Keycloak SSO على login.mitgo.com.",
    "line": null,
    "activity_at_read": null,
    "source": "register gen 21",
-   "group": "register_only"
+   "group": "register_only",
+   "wake_cost": "sso",
+   "login_url": "https://login.mitgo.com",
+   "reason_read_at": "2026-12-09T02:11:00+02:00",
+   "reason_source": "خط الإيقاظ، الدفعة الأولى (مجموعة الأموال)"
   },
   {
    "name": "Adobe login",
@@ -75,11 +85,15 @@
    "detail": "adsterra.com",
    "state": "موقوف",
    "state_key": "stopped",
-   "reason": null,
+   "reason": "كلمة السر المخزّنة اترفضت عند تسجيل الدخول، محاولة واحدة.",
    "line": null,
    "activity_at_read": null,
    "source": "register gen 21",
-   "group": "register_only"
+   "group": "register_only",
+   "wake_cost": "password",
+   "login_url": "",
+   "reason_read_at": "2026-12-09T02:11:00+02:00",
+   "reason_source": "خط الإيقاظ، الدفعة الأولى (مجموعة الأموال)"
   },
   {
    "name": "Alamy login",
@@ -130,11 +144,15 @@
    "detail": "awin.com",
    "state": "موقوف",
    "state_key": "stopped",
-   "reason": null,
+   "reason": "الإيميل اتقبل، وكلمة السر المخزّنة اترفضت (We don't recognise those details)، محاولة واحدة.",
    "line": null,
    "activity_at_read": null,
    "source": "register gen 21",
-   "group": "register_only"
+   "group": "register_only",
+   "wake_cost": "password",
+   "login_url": "",
+   "reason_read_at": "2026-12-09T02:11:00+02:00",
+   "reason_source": "خط الإيقاظ، الدفعة الأولى (مجموعة الأموال)"
   },
   {
    "name": "beehiiv",
@@ -183,13 +201,17 @@
   {
    "name": "CJ Affiliate login",
    "detail": "cj.com",
-   "state": "موقوف",
-   "state_key": "stopped",
-   "reason": null,
+   "state": "غير مؤكد",
+   "state_key": "unconfirmed",
+   "reason": "الإيميل اتقبل وكلمة السر اتبعتت، وبعدها CJ رجّع «الرابط اللي فتحته مش فعّال». مش كلمة سر غلط، والنتيجة مش مؤكدة.",
    "line": null,
    "activity_at_read": null,
    "source": "register gen 21",
-   "group": "register_only"
+   "group": "register_only",
+   "wake_cost": "password",
+   "login_url": "",
+   "reason_read_at": "2026-12-09T02:11:00+02:00",
+   "reason_source": "خط الإيقاظ، الدفعة الأولى (مجموعة الأموال)"
   },
   {
    "name": "Clarity login",
@@ -207,11 +229,15 @@
    "detail": "clickbank.com",
    "state": "موقوف",
    "state_key": "stopped",
-   "reason": null,
+   "reason": "فورم تسجيل الدخول تحت الشاشة، ماتوصلناش.",
    "line": null,
    "activity_at_read": null,
    "source": "register gen 21",
-   "group": "register_only"
+   "group": "register_only",
+   "wake_cost": "unknown",
+   "login_url": "",
+   "reason_read_at": "2026-12-09T02:11:00+02:00",
+   "reason_source": "خط الإيقاظ، الدفعة الأولى (مجموعة الأموال)"
   },
   {
    "name": "Clickworker",
@@ -342,11 +368,15 @@
    "detail": "exoclick.com",
    "state": "موقوف",
    "state_key": "stopped",
-   "reason": null,
+   "reason": "كلمة السر المخزّنة اترفضت (Incorrect access details)، محاولة واحدة.",
    "line": null,
    "activity_at_read": null,
    "source": "register gen 21",
-   "group": "register_only"
+   "group": "register_only",
+   "wake_cost": "password",
+   "login_url": "",
+   "reason_read_at": "2026-12-09T02:11:00+02:00",
+   "reason_source": "خط الإيقاظ، الدفعة الأولى (مجموعة الأموال)"
   },
   {
    "name": "Facebook (m.salah3003)",
@@ -507,22 +537,30 @@
    "detail": "impact.com",
    "state": "موقوف",
    "state_key": "stopped",
-   "reason": null,
+   "reason": "تسجيل الدخول عبر Google SSO.",
    "line": null,
    "activity_at_read": null,
    "source": "register gen 21",
-   "group": "register_only"
+   "group": "register_only",
+   "wake_cost": "google_sso",
+   "login_url": "",
+   "reason_read_at": "2026-12-09T02:11:00+02:00",
+   "reason_source": "خط الإيقاظ، الدفعة الأولى (مجموعة الأموال)"
   },
   {
    "name": "Infolinks publisher",
    "detail": "infolinks.com",
    "state": "موقوف",
    "state_key": "stopped",
-   "reason": null,
+   "reason": "publishers.infolinks.com بيحوّل على /denied.",
    "line": null,
    "activity_at_read": null,
    "source": "register gen 21",
-   "group": "register_only"
+   "group": "register_only",
+   "wake_cost": "unknown",
+   "login_url": "https://publishers.infolinks.com",
+   "reason_read_at": "2026-12-09T02:11:00+02:00",
+   "reason_source": "خط الإيقاظ، الدفعة الأولى (مجموعة الأموال)"
   },
   {
    "name": "Inkitt login",
@@ -708,13 +746,18 @@
   {
    "name": "Monetag publisher",
    "detail": "monetag.com",
-   "state": "موقوف",
-   "state_key": "stopped",
-   "reason": null,
-   "line": null,
+   "state": "في خط",
+   "state_key": "in_line",
+   "reason": "مسجّل دخول، ولوحة الناشر فتحت على الجلسة المحفوظة. قراءة 2:00 ص.",
+   "line": "خط الأموال",
    "activity_at_read": null,
    "source": "register gen 21",
-   "group": "register_only"
+   "group": "live_register",
+   "wake_cost": "session_live",
+   "login_url": "https://publishers.monetag.com",
+   "reason_read_at": "2026-12-09T02:11:00+02:00",
+   "reason_source": "خط الإيقاظ، الدفعة الأولى (مجموعة الأموال)",
+   "login_note": "الخط قرأ إن لوحة الناشر على publishers.monetag.com."
   },
   {
    "name": "Odysee",
@@ -875,11 +918,15 @@
    "detail": "rakutenadvertising.com",
    "state": "موقوف",
    "state_key": "stopped",
-   "reason": null,
+   "reason": "الصفحة الرئيسية بس، مفيش محاولة تسجيل دخول.",
    "line": null,
    "activity_at_read": null,
    "source": "register gen 21",
-   "group": "register_only"
+   "group": "register_only",
+   "wake_cost": "unknown",
+   "login_url": "",
+   "reason_read_at": "2026-12-09T02:11:00+02:00",
+   "reason_source": "خط الإيقاظ، الدفعة الأولى (مجموعة الأموال)"
   },
   {
    "name": "Redbubble login",
@@ -1965,5 +2012,15 @@
    "name_derived": false,
    "group": "asset"
   }
- ]
+ ],
+ "structural_ar": [
+  "عمود التفاصيل فيه دومين، والدومين مش عنوان تسجيل دخول. ستة من العشرة ماتوصلوش لفورم دخول: تلاتة اتحوّلوا SSO (أدميتاد عن طريق mitgo، إمباكت عن طريق جوجل) واتنين بوابة الناشر عندهم على هوست تاني (publishers.monetag.com، publishers.infolinks.com).",
+  "أرخص حسابات تتفتح هي اللي مش محتاجة كلمة سر: جلسة حية أو دخول بحساب جوجل. لازم يتجرّبوا الأول قبل أي حساب محتاج كلمة سر.",
+  "login_url بيتكتب لما خط الإيقاظ يقرأ العنوان الحقيقي. الفاضي معناه مش معروف، مش معناه مفيش عنوان."
+ ],
+ "field_notes": {
+  "login_url": "عنوان تسجيل الدخول المقروء من الخط. فاضي = مش معروف.",
+  "wake_cost": "session_live جلسة حية، google_sso دخول بجوجل، sso مزوّد هوية، password محتاج كلمة سر، unknown مش معروف.",
+  "reason": "السبب المقروء من الخط. فاضي = لسه مجاش."
+ }
 }
