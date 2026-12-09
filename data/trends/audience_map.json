@@ -1,8 +1,8 @@
 {
- "generated_at": "2026-12-09T20:17:59Z",
+ "generated_at": "2026-12-09T21:25:09Z",
  "note": "one row per field: the audiences that search it by language and country, the queries they actually type, the interest measured on the encyclopedia page over two weeks, the competition already answering the top query, the platforms in the estate that carry the field and the format each is written in. Every number carries its endpoint and the time it was read. Rebuilt weekly, not every pass.",
  "refresh_hours": 168,
- "count": 12,
+ "count": 19,
  "calls": {
   "google_suggest": 72,
   "google_news_searches": 12,
@@ -2877,6 +2877,950 @@
    "opportunity": null,
    "opportunity_note": "not given per field: a whole field is too broad for one number. The opportunity to appear is measured per topic in handoff.demand_list, on the topic's own query and its own competition.",
    "unavailable": []
+  },
+  {
+   "field": "kitchen",
+   "field_ar": "مطبخ",
+   "seed_ar": "أدوات مطبخ",
+   "platforms": [],
+   "best_platform": null,
+   "best_platform_basis": "no property in our estate covers this field yet; it is a product/marketplace field, not a blog field",
+   "audiences": [
+    {
+     "locale": "ar-EG",
+     "language": "ar",
+     "language_name": "Arabic",
+     "country": "EG",
+     "who": "people searching in ar-EG, in Arabic; the thing they ask for most is «أدوات مطبخ»",
+     "queries_seen": 10,
+     "demand": {
+      "type": "google_suggest_completions",
+      "value": 10,
+      "locale": "ar-EG",
+      "endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&hl=ar&gl=EG&q=%D8%A3%D8%AF%D9%88%D8%A7%D8%AA%20%D9%85%D8%B7%D8%A8%D8%AE",
+      "fetched_at": "2026-12-09T21:24:31Z",
+      "note": "completions Google returned for this field's seed words in this locale (كلمة بذرة واحدة: جوجل بترجع 10 اقتراحات كحد أقصى للبذرة)"
+     }
+    },
+    {
+     "locale": "ar-SA",
+     "language": "ar",
+     "language_name": "Arabic",
+     "country": "SA",
+     "who": "people searching in ar-SA, in Arabic; the thing they ask for most is «أدوات مطبخ رخيصة»",
+     "queries_seen": 10,
+     "demand": {
+      "type": "google_suggest_completions",
+      "value": 10,
+      "locale": "ar-SA",
+      "endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&hl=ar&gl=SA&q=%D8%A3%D8%AF%D9%88%D8%A7%D8%AA%20%D9%85%D8%B7%D8%A8%D8%AE",
+      "fetched_at": "2026-12-09T21:24:32Z",
+      "note": "completions Google returned for this field's seed words in this locale (كلمة بذرة واحدة: جوجل بترجع 10 اقتراحات كحد أقصى للبذرة)"
+     }
+    }
+   ],
+   "audiences_count": 2,
+   "keywords": {
+    "ar-EG": [
+     {
+      "query": "أدوات مطبخ",
+      "seed": "أدوات مطبخ",
+      "endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&hl=ar&gl=EG&q=%D8%A3%D8%AF%D9%88%D8%A7%D8%AA%20%D9%85%D8%B7%D8%A8%D8%AE",
+      "fetched_at": "2026-12-09T21:24:31Z"
+     },
+     {
+      "query": "أدوات مطبخ للاطفال",
+      "seed": "أدوات مطبخ",
+      "endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&hl=ar&gl=EG&q=%D8%A3%D8%AF%D9%88%D8%A7%D8%AA%20%D9%85%D8%B7%D8%A8%D8%AE",
+      "fetched_at": "2026-12-09T21:24:31Z"
+     },
+     {
+      "query": "ادوات مطبخ كهربائية",
+      "seed": "أدوات مطبخ",
+      "endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&hl=ar&gl=EG&q=%D8%A3%D8%AF%D9%88%D8%A7%D8%AA%20%D9%85%D8%B7%D8%A8%D8%AE",
+      "fetched_at": "2026-12-09T21:24:31Z"
+     },
+     {
+      "query": "أدوات مطبخ تركي",
+      "seed": "أدوات مطبخ",
+      "endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&hl=ar&gl=EG&q=%D8%A3%D8%AF%D9%88%D8%A7%D8%AA%20%D9%85%D8%B7%D8%A8%D8%AE",
+      "fetched_at": "2026-12-09T21:24:31Z"
+     },
+     {
+      "query": "أدوات مطبخ رخيصة",
+      "seed": "أدوات مطبخ",
+      "endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&hl=ar&gl=EG&q=%D8%A3%D8%AF%D9%88%D8%A7%D8%AA%20%D9%85%D8%B7%D8%A8%D8%AE",
+      "fetched_at": "2026-12-09T21:24:31Z"
+     },
+     {
+      "query": "أدوات مطبخ بالانجليزي",
+      "seed": "أدوات مطبخ",
+      "endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&hl=ar&gl=EG&q=%D8%A3%D8%AF%D9%88%D8%A7%D8%AA%20%D9%85%D8%B7%D8%A8%D8%AE",
+      "fetched_at": "2026-12-09T21:24:31Z"
+     },
+     {
+      "query": "أدوات مطبخ منها القدر والمقلاة والصحون كلمات متقاطعة",
+      "seed": "أدوات مطبخ",
+      "endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&hl=ar&gl=EG&q=%D8%A3%D8%AF%D9%88%D8%A7%D8%AA%20%D9%85%D8%B7%D8%A8%D8%AE",
+      "fetched_at": "2026-12-09T21:24:31Z"
+     },
+     {
+      "query": "أدوات مطبخ ايكيا",
+      "seed": "أدوات مطبخ",
+      "endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&hl=ar&gl=EG&q=%D8%A3%D8%AF%D9%88%D8%A7%D8%AA%20%D9%85%D8%B7%D8%A8%D8%AE",
+      "fetched_at": "2026-12-09T21:24:31Z"
+     }
+    ]
+   },
+   "languages": [
+    "ar-EG",
+    "ar-SA"
+   ],
+   "interest": {
+    "measure": "wikipedia_pageviews",
+    "seed": "أدوات مطبخ",
+    "article": "مطبخ",
+    "views_7d": 31,
+    "views_prev_7d": 36,
+    "change_pct": -13.9,
+    "endpoint": "https://wikimedia.org/api/rest_v1/metrics/pageviews/per-article/ar.wikipedia/all-access/user/%D9%85%D8%B7%D8%A8%D8%AE/daily/20261125/20261209",
+    "fetched_at": "2026-12-09T21:24:33Z",
+    "error": null
+   },
+   "direction": "down",
+   "competition": {
+    "news_results_for_top_query": 74,
+    "news_results_cap": 100,
+    "probes": [
+     {
+      "query": "أدوات مطبخ",
+      "news_results": 74,
+      "endpoint": "https://news.google.com/rss/search?q=%22%D8%A3%D8%AF%D9%88%D8%A7%D8%AA%20%D9%85%D8%B7%D8%A8%D8%AE%22&hl=ar&gl=EG&ceid=EG:ar",
+      "fetched_at": "2026-12-09T21:24:33Z",
+      "error": null
+     }
+    ],
+    "note": "the news results already answering the field's top query, in the language and country it is asked in"
+   },
+   "opportunity": null,
+   "opportunity_note": "not given per field: a whole field is too broad for one number. The opportunity to appear is measured per topic in handoff.demand_list, on the topic's own query and its own competition.",
+   "unavailable": [],
+   "added_at": "2026-12-09T21:24:33Z",
+   "added_by": "audience engine (product fields)"
+  },
+  {
+   "field": "gifts",
+   "field_ar": "هدايا",
+   "seed_ar": "هدايا",
+   "platforms": [],
+   "best_platform": null,
+   "best_platform_basis": "no property in our estate covers this field yet; it is a product/marketplace field, not a blog field",
+   "audiences": [
+    {
+     "locale": "ar-EG",
+     "language": "ar",
+     "language_name": "Arabic",
+     "country": "EG",
+     "who": "people searching in ar-EG, in Arabic; the thing they ask for most is «هدايا رجالي»",
+     "queries_seen": 10,
+     "demand": {
+      "type": "google_suggest_completions",
+      "value": 10,
+      "locale": "ar-EG",
+      "endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&hl=ar&gl=EG&q=%D9%87%D8%AF%D8%A7%D9%8A%D8%A7",
+      "fetched_at": "2026-12-09T21:24:34Z",
+      "note": "completions Google returned for this field's seed words in this locale (كلمة بذرة واحدة: جوجل بترجع 10 اقتراحات كحد أقصى للبذرة)"
+     }
+    },
+    {
+     "locale": "ar-SA",
+     "language": "ar",
+     "language_name": "Arabic",
+     "country": "SA",
+     "who": "people searching in ar-SA, in Arabic; the thing they ask for most is «هدايا سنتر»",
+     "queries_seen": 10,
+     "demand": {
+      "type": "google_suggest_completions",
+      "value": 10,
+      "locale": "ar-SA",
+      "endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&hl=ar&gl=SA&q=%D9%87%D8%AF%D8%A7%D9%8A%D8%A7",
+      "fetched_at": "2026-12-09T21:24:36Z",
+      "note": "completions Google returned for this field's seed words in this locale (كلمة بذرة واحدة: جوجل بترجع 10 اقتراحات كحد أقصى للبذرة)"
+     }
+    }
+   ],
+   "audiences_count": 2,
+   "keywords": {
+    "ar-EG": [
+     {
+      "query": "هدايا رجالي",
+      "seed": "هدايا",
+      "endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&hl=ar&gl=EG&q=%D9%87%D8%AF%D8%A7%D9%8A%D8%A7",
+      "fetched_at": "2026-12-09T21:24:34Z"
+     },
+     {
+      "query": "هدايا",
+      "seed": "هدايا",
+      "endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&hl=ar&gl=EG&q=%D9%87%D8%AF%D8%A7%D9%8A%D8%A7",
+      "fetched_at": "2026-12-09T21:24:34Z"
+     },
+     {
+      "query": "هدايا عيد ميلاد للبنات",
+      "seed": "هدايا",
+      "endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&hl=ar&gl=EG&q=%D9%87%D8%AF%D8%A7%D9%8A%D8%A7",
+      "fetched_at": "2026-12-09T21:24:34Z"
+     },
+     {
+      "query": "هدايا عيد ميلاد",
+      "seed": "هدايا",
+      "endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&hl=ar&gl=EG&q=%D9%87%D8%AF%D8%A7%D9%8A%D8%A7",
+      "fetched_at": "2026-12-09T21:24:34Z"
+     },
+     {
+      "query": "هدايا فودافون",
+      "seed": "هدايا",
+      "endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&hl=ar&gl=EG&q=%D9%87%D8%AF%D8%A7%D9%8A%D8%A7",
+      "fetched_at": "2026-12-09T21:24:34Z"
+     },
+     {
+      "query": "هدايا بنات",
+      "seed": "هدايا",
+      "endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&hl=ar&gl=EG&q=%D9%87%D8%AF%D8%A7%D9%8A%D8%A7",
+      "fetched_at": "2026-12-09T21:24:34Z"
+     },
+     {
+      "query": "هدايا كريسماس",
+      "seed": "هدايا",
+      "endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&hl=ar&gl=EG&q=%D9%87%D8%AF%D8%A7%D9%8A%D8%A7",
+      "fetched_at": "2026-12-09T21:24:34Z"
+     },
+     {
+      "query": "هدايا اورنج ببلاش 2026",
+      "seed": "هدايا",
+      "endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&hl=ar&gl=EG&q=%D9%87%D8%AF%D8%A7%D9%8A%D8%A7",
+      "fetched_at": "2026-12-09T21:24:34Z"
+     }
+    ]
+   },
+   "languages": [
+    "ar-EG",
+    "ar-SA"
+   ],
+   "interest": {
+    "measure": "wikipedia_pageviews",
+    "seed": "هدايا",
+    "article": "هدية",
+    "views_7d": 19,
+    "views_prev_7d": 13,
+    "change_pct": 46.2,
+    "endpoint": "https://wikimedia.org/api/rest_v1/metrics/pageviews/per-article/ar.wikipedia/all-access/user/%D9%87%D8%AF%D9%8A%D8%A9/daily/20261125/20261209",
+    "fetched_at": "2026-12-09T21:24:37Z",
+    "error": null
+   },
+   "direction": "up",
+   "competition": {
+    "news_results_for_top_query": 3,
+    "news_results_cap": 100,
+    "probes": [
+     {
+      "query": "هدايا رجالي",
+      "news_results": 3,
+      "endpoint": "https://news.google.com/rss/search?q=%22%D9%87%D8%AF%D8%A7%D9%8A%D8%A7%20%D8%B1%D8%AC%D8%A7%D9%84%D9%8A%22&hl=ar&gl=EG&ceid=EG:ar",
+      "fetched_at": "2026-12-09T21:24:37Z",
+      "error": null
+     }
+    ],
+    "note": "the news results already answering the field's top query, in the language and country it is asked in"
+   },
+   "opportunity": null,
+   "opportunity_note": "not given per field: a whole field is too broad for one number. The opportunity to appear is measured per topic in handoff.demand_list, on the topic's own query and its own competition.",
+   "unavailable": [],
+   "added_at": "2026-12-09T21:24:37Z",
+   "added_by": "audience engine (product fields)"
+  },
+  {
+   "field": "prayer",
+   "field_ar": "صلاة",
+   "seed_ar": "سجادة صلاة",
+   "platforms": [],
+   "best_platform": null,
+   "best_platform_basis": "no property in our estate covers this field yet; it is a product/marketplace field, not a blog field",
+   "audiences": [
+    {
+     "locale": "ar-EG",
+     "language": "ar",
+     "language_name": "Arabic",
+     "country": "EG",
+     "who": "people searching in ar-EG, in Arabic; the thing they ask for most is «سجادة صلاة»",
+     "queries_seen": 10,
+     "demand": {
+      "type": "google_suggest_completions",
+      "value": 10,
+      "locale": "ar-EG",
+      "endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&hl=ar&gl=EG&q=%D8%B3%D8%AC%D8%A7%D8%AF%D8%A9%20%D8%B5%D9%84%D8%A7%D8%A9",
+      "fetched_at": "2026-12-09T21:24:38Z",
+      "note": "completions Google returned for this field's seed words in this locale (كلمة بذرة واحدة: جوجل بترجع 10 اقتراحات كحد أقصى للبذرة)"
+     }
+    },
+    {
+     "locale": "ar-SA",
+     "language": "ar",
+     "language_name": "Arabic",
+     "country": "SA",
+     "who": "people searching in ar-SA, in Arabic; the thing they ask for most is «سجادة صلاة»",
+     "queries_seen": 10,
+     "demand": {
+      "type": "google_suggest_completions",
+      "value": 10,
+      "locale": "ar-SA",
+      "endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&hl=ar&gl=SA&q=%D8%B3%D8%AC%D8%A7%D8%AF%D8%A9%20%D8%B5%D9%84%D8%A7%D8%A9",
+      "fetched_at": "2026-12-09T21:24:39Z",
+      "note": "completions Google returned for this field's seed words in this locale (كلمة بذرة واحدة: جوجل بترجع 10 اقتراحات كحد أقصى للبذرة)"
+     }
+    }
+   ],
+   "audiences_count": 2,
+   "keywords": {
+    "ar-EG": [
+     {
+      "query": "سجادة صلاة",
+      "seed": "سجادة صلاة",
+      "endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&hl=ar&gl=EG&q=%D8%B3%D8%AC%D8%A7%D8%AF%D8%A9%20%D8%B5%D9%84%D8%A7%D8%A9",
+      "fetched_at": "2026-12-09T21:24:38Z"
+     },
+     {
+      "query": "سجادة صلاة مبطنة",
+      "seed": "سجادة صلاة",
+      "endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&hl=ar&gl=EG&q=%D8%B3%D8%AC%D8%A7%D8%AF%D8%A9%20%D8%B5%D9%84%D8%A7%D8%A9",
+      "fetched_at": "2026-12-09T21:24:38Z"
+     },
+     {
+      "query": "سجادة صلاة بمسند",
+      "seed": "سجادة صلاة",
+      "endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&hl=ar&gl=EG&q=%D8%B3%D8%AC%D8%A7%D8%AF%D8%A9%20%D8%B5%D9%84%D8%A7%D8%A9",
+      "fetched_at": "2026-12-09T21:24:38Z"
+     },
+     {
+      "query": "سجادة صلاة مبطنة طبية",
+      "seed": "سجادة صلاة",
+      "endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&hl=ar&gl=EG&q=%D8%B3%D8%AC%D8%A7%D8%AF%D8%A9%20%D8%B5%D9%84%D8%A7%D8%A9",
+      "fetched_at": "2026-12-09T21:24:38Z"
+     },
+     {
+      "query": "سجادة صلاة بمسند ظهر",
+      "seed": "سجادة صلاة",
+      "endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&hl=ar&gl=EG&q=%D8%B3%D8%AC%D8%A7%D8%AF%D8%A9%20%D8%B5%D9%84%D8%A7%D8%A9",
+      "fetched_at": "2026-12-09T21:24:38Z"
+     },
+     {
+      "query": "سجادة صلاة مبطنة اسفنج",
+      "seed": "سجادة صلاة",
+      "endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&hl=ar&gl=EG&q=%D8%B3%D8%AC%D8%A7%D8%AF%D8%A9%20%D8%B5%D9%84%D8%A7%D8%A9",
+      "fetched_at": "2026-12-09T21:24:38Z"
+     },
+     {
+      "query": "سجادة صلاة طبية",
+      "seed": "سجادة صلاة",
+      "endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&hl=ar&gl=EG&q=%D8%B3%D8%AC%D8%A7%D8%AF%D8%A9%20%D8%B5%D9%84%D8%A7%D8%A9",
+      "fetched_at": "2026-12-09T21:24:38Z"
+     },
+     {
+      "query": "سجادة صلاة بالانجليزي",
+      "seed": "سجادة صلاة",
+      "endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&hl=ar&gl=EG&q=%D8%B3%D8%AC%D8%A7%D8%AF%D8%A9%20%D8%B5%D9%84%D8%A7%D8%A9",
+      "fetched_at": "2026-12-09T21:24:38Z"
+     }
+    ]
+   },
+   "languages": [
+    "ar-EG",
+    "ar-SA"
+   ],
+   "interest": {
+    "measure": "wikipedia_pageviews",
+    "seed": "سجادة صلاة",
+    "article": "صلاة",
+    "views_7d": 130,
+    "views_prev_7d": 150,
+    "change_pct": -13.3,
+    "endpoint": "https://wikimedia.org/api/rest_v1/metrics/pageviews/per-article/ar.wikipedia/all-access/user/%D8%B5%D9%84%D8%A7%D8%A9/daily/20261125/20261209",
+    "fetched_at": "2026-12-09T21:24:40Z",
+    "error": null
+   },
+   "direction": "down",
+   "competition": {
+    "news_results_for_top_query": 93,
+    "news_results_cap": 100,
+    "probes": [
+     {
+      "query": "سجادة صلاة",
+      "news_results": 93,
+      "endpoint": "https://news.google.com/rss/search?q=%22%D8%B3%D8%AC%D8%A7%D8%AF%D8%A9%20%D8%B5%D9%84%D8%A7%D8%A9%22&hl=ar&gl=EG&ceid=EG:ar",
+      "fetched_at": "2026-12-09T21:24:41Z",
+      "error": null
+     }
+    ],
+    "note": "the news results already answering the field's top query, in the language and country it is asked in"
+   },
+   "opportunity": null,
+   "opportunity_note": "not given per field: a whole field is too broad for one number. The opportunity to appear is measured per topic in handoff.demand_list, on the topic's own query and its own competition.",
+   "unavailable": [],
+   "added_at": "2026-12-09T21:24:41Z",
+   "added_by": "audience engine (product fields)"
+  },
+  {
+   "field": "accessories",
+   "field_ar": "إكسسوار",
+   "seed_ar": "إكسسوارات",
+   "platforms": [],
+   "best_platform": null,
+   "best_platform_basis": "no property in our estate covers this field yet; it is a product/marketplace field, not a blog field",
+   "audiences": [
+    {
+     "locale": "ar-EG",
+     "language": "ar",
+     "language_name": "Arabic",
+     "country": "EG",
+     "who": "people searching in ar-EG, in Arabic; the thing they ask for most is «إكسسوارات»",
+     "queries_seen": 10,
+     "demand": {
+      "type": "google_suggest_completions",
+      "value": 10,
+      "locale": "ar-EG",
+      "endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&hl=ar&gl=EG&q=%D8%A5%D9%83%D8%B3%D8%B3%D9%88%D8%A7%D8%B1%D8%A7%D8%AA",
+      "fetched_at": "2026-12-09T21:24:42Z",
+      "note": "completions Google returned for this field's seed words in this locale (كلمة بذرة واحدة: جوجل بترجع 10 اقتراحات كحد أقصى للبذرة)"
+     }
+    },
+    {
+     "locale": "ar-SA",
+     "language": "ar",
+     "language_name": "Arabic",
+     "country": "SA",
+     "who": "people searching in ar-SA, in Arabic; the thing they ask for most is «إكسسوارات»",
+     "queries_seen": 10,
+     "demand": {
+      "type": "google_suggest_completions",
+      "value": 10,
+      "locale": "ar-SA",
+      "endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&hl=ar&gl=SA&q=%D8%A5%D9%83%D8%B3%D8%B3%D9%88%D8%A7%D8%B1%D8%A7%D8%AA",
+      "fetched_at": "2026-12-09T21:24:43Z",
+      "note": "completions Google returned for this field's seed words in this locale (كلمة بذرة واحدة: جوجل بترجع 10 اقتراحات كحد أقصى للبذرة)"
+     }
+    }
+   ],
+   "audiences_count": 2,
+   "keywords": {
+    "ar-EG": [
+     {
+      "query": "إكسسوارات",
+      "seed": "إكسسوارات",
+      "endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&hl=ar&gl=EG&q=%D8%A5%D9%83%D8%B3%D8%B3%D9%88%D8%A7%D8%B1%D8%A7%D8%AA",
+      "fetched_at": "2026-12-09T21:24:42Z"
+     },
+     {
+      "query": "إكسسوارات بالانجليزي",
+      "seed": "إكسسوارات",
+      "endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&hl=ar&gl=EG&q=%D8%A5%D9%83%D8%B3%D8%B3%D9%88%D8%A7%D8%B1%D8%A7%D8%AA",
+      "fetched_at": "2026-12-09T21:24:42Z"
+     },
+     {
+      "query": "إكسسوارات الحمامات الحديثة",
+      "seed": "إكسسوارات",
+      "endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&hl=ar&gl=EG&q=%D8%A5%D9%83%D8%B3%D8%B3%D9%88%D8%A7%D8%B1%D8%A7%D8%AA",
+      "fetched_at": "2026-12-09T21:24:42Z"
+     },
+     {
+      "query": "إكسسوارات تجهيز محلات",
+      "seed": "إكسسوارات",
+      "endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&hl=ar&gl=EG&q=%D8%A5%D9%83%D8%B3%D8%B3%D9%88%D8%A7%D8%B1%D8%A7%D8%AA",
+      "fetched_at": "2026-12-09T21:24:42Z"
+     },
+     {
+      "query": "إكسسوارات نحاس هاند ميد",
+      "seed": "إكسسوارات",
+      "endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&hl=ar&gl=EG&q=%D8%A5%D9%83%D8%B3%D8%B3%D9%88%D8%A7%D8%B1%D8%A7%D8%AA",
+      "fetched_at": "2026-12-09T21:24:42Z"
+     },
+     {
+      "query": "اكسسوارات سكوتر كهربائي",
+      "seed": "إكسسوارات",
+      "endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&hl=ar&gl=EG&q=%D8%A5%D9%83%D8%B3%D8%B3%D9%88%D8%A7%D8%B1%D8%A7%D8%AA",
+      "fetched_at": "2026-12-09T21:24:42Z"
+     },
+     {
+      "query": "اكسسوارات ستائر ويفي",
+      "seed": "إكسسوارات",
+      "endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&hl=ar&gl=EG&q=%D8%A5%D9%83%D8%B3%D8%B3%D9%88%D8%A7%D8%B1%D8%A7%D8%AA",
+      "fetched_at": "2026-12-09T21:24:42Z"
+     },
+     {
+      "query": "إكسسوارات ساعات سمارت حريمي",
+      "seed": "إكسسوارات",
+      "endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&hl=ar&gl=EG&q=%D8%A5%D9%83%D8%B3%D8%B3%D9%88%D8%A7%D8%B1%D8%A7%D8%AA",
+      "fetched_at": "2026-12-09T21:24:42Z"
+     }
+    ]
+   },
+   "languages": [
+    "ar-EG",
+    "ar-SA"
+   ],
+   "interest": {
+    "measure": "wikipedia_pageviews",
+    "seed": "إكسسوار",
+    "article": "حلي",
+    "views_7d": 10,
+    "views_prev_7d": 21,
+    "change_pct": -52.4,
+    "endpoint": "https://wikimedia.org/api/rest_v1/metrics/pageviews/per-article/ar.wikipedia/all-access/user/%D8%AD%D9%84%D9%8A/daily/20261125/20261209",
+    "fetched_at": "2026-12-09T21:25:09Z",
+    "error": null,
+    "article_basis_ar": "«إكسسوار» صفحة بذرة بـ4 أيام و0 مشاهدة، و«إكسسوارات» 404 — فاتقرأ «حلي» (14 يوم كاملة)"
+   },
+   "direction": "down",
+   "competition": {
+    "news_results_for_top_query": 100,
+    "news_results_cap": 100,
+    "probes": [
+     {
+      "query": "إكسسوارات",
+      "news_results": 100,
+      "endpoint": "https://news.google.com/rss/search?q=%22%D8%A5%D9%83%D8%B3%D8%B3%D9%88%D8%A7%D8%B1%D8%A7%D8%AA%22&hl=ar&gl=EG&ceid=EG:ar",
+      "fetched_at": "2026-12-09T21:24:45Z",
+      "error": null
+     }
+    ],
+    "note": "the news results already answering the field's top query, in the language and country it is asked in"
+   },
+   "opportunity": null,
+   "opportunity_note": "not given per field: a whole field is too broad for one number. The opportunity to appear is measured per topic in handoff.demand_list, on the topic's own query and its own competition.",
+   "unavailable": [],
+   "added_at": "2026-12-09T21:24:45Z",
+   "added_by": "audience engine (product fields)"
+  },
+  {
+   "field": "clothing",
+   "field_ar": "ملابس",
+   "seed_ar": "ملابس",
+   "platforms": [],
+   "best_platform": null,
+   "best_platform_basis": "no property in our estate covers this field yet; it is a product/marketplace field, not a blog field",
+   "audiences": [
+    {
+     "locale": "ar-EG",
+     "language": "ar",
+     "language_name": "Arabic",
+     "country": "EG",
+     "who": "people searching in ar-EG, in Arabic; the thing they ask for most is «ملابس»",
+     "queries_seen": 10,
+     "demand": {
+      "type": "google_suggest_completions",
+      "value": 10,
+      "locale": "ar-EG",
+      "endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&hl=ar&gl=EG&q=%D9%85%D9%84%D8%A7%D8%A8%D8%B3",
+      "fetched_at": "2026-12-09T21:24:46Z",
+      "note": "completions Google returned for this field's seed words in this locale (كلمة بذرة واحدة: جوجل بترجع 10 اقتراحات كحد أقصى للبذرة)"
+     }
+    },
+    {
+     "locale": "ar-SA",
+     "language": "ar",
+     "language_name": "Arabic",
+     "country": "SA",
+     "who": "people searching in ar-SA, in Arabic; the thing they ask for most is «ملابس»",
+     "queries_seen": 10,
+     "demand": {
+      "type": "google_suggest_completions",
+      "value": 10,
+      "locale": "ar-SA",
+      "endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&hl=ar&gl=SA&q=%D9%85%D9%84%D8%A7%D8%A8%D8%B3",
+      "fetched_at": "2026-12-09T21:24:47Z",
+      "note": "completions Google returned for this field's seed words in this locale (كلمة بذرة واحدة: جوجل بترجع 10 اقتراحات كحد أقصى للبذرة)"
+     }
+    }
+   ],
+   "audiences_count": 2,
+   "keywords": {
+    "ar-EG": [
+     {
+      "query": "ملابس",
+      "seed": "ملابس",
+      "endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&hl=ar&gl=EG&q=%D9%85%D9%84%D8%A7%D8%A8%D8%B3",
+      "fetched_at": "2026-12-09T21:24:46Z"
+     },
+     {
+      "query": "ملابس اطفال",
+      "seed": "ملابس",
+      "endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&hl=ar&gl=EG&q=%D9%85%D9%84%D8%A7%D8%A8%D8%B3",
+      "fetched_at": "2026-12-09T21:24:46Z"
+     },
+     {
+      "query": "ملابس داخليه نسائيه",
+      "seed": "ملابس",
+      "endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&hl=ar&gl=EG&q=%D9%85%D9%84%D8%A7%D8%A8%D8%B3",
+      "fetched_at": "2026-12-09T21:24:46Z"
+     },
+     {
+      "query": "ملابس شتوي رجالي 2026",
+      "seed": "ملابس",
+      "endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&hl=ar&gl=EG&q=%D9%85%D9%84%D8%A7%D8%A8%D8%B3",
+      "fetched_at": "2026-12-09T21:24:46Z"
+     },
+     {
+      "query": "ملابس بالانجليزي",
+      "seed": "ملابس",
+      "endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&hl=ar&gl=EG&q=%D9%85%D9%84%D8%A7%D8%A8%D8%B3",
+      "fetched_at": "2026-12-09T21:24:46Z"
+     },
+     {
+      "query": "ملابس رجالي",
+      "seed": "ملابس",
+      "endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&hl=ar&gl=EG&q=%D9%85%D9%84%D8%A7%D8%A8%D8%B3",
+      "fetched_at": "2026-12-09T21:24:46Z"
+     },
+     {
+      "query": "ملابس محجبات خروج",
+      "seed": "ملابس",
+      "endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&hl=ar&gl=EG&q=%D9%85%D9%84%D8%A7%D8%A8%D8%B3",
+      "fetched_at": "2026-12-09T21:24:46Z"
+     },
+     {
+      "query": "ملابس أطفال بنات خروج شتوي 2026",
+      "seed": "ملابس",
+      "endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&hl=ar&gl=EG&q=%D9%85%D9%84%D8%A7%D8%A8%D8%B3",
+      "fetched_at": "2026-12-09T21:24:46Z"
+     }
+    ]
+   },
+   "languages": [
+    "ar-EG",
+    "ar-SA"
+   ],
+   "interest": {
+    "measure": "wikipedia_pageviews",
+    "seed": "ملابس",
+    "article": "ملابس",
+    "views_7d": 66,
+    "views_prev_7d": 60,
+    "change_pct": 10.0,
+    "endpoint": "https://wikimedia.org/api/rest_v1/metrics/pageviews/per-article/ar.wikipedia/all-access/user/%D9%85%D9%84%D8%A7%D8%A8%D8%B3/daily/20261125/20261209",
+    "fetched_at": "2026-12-09T21:24:48Z",
+    "error": null
+   },
+   "direction": "up",
+   "competition": {
+    "news_results_for_top_query": 100,
+    "news_results_cap": 100,
+    "probes": [
+     {
+      "query": "ملابس",
+      "news_results": 100,
+      "endpoint": "https://news.google.com/rss/search?q=%22%D9%85%D9%84%D8%A7%D8%A8%D8%B3%22&hl=ar&gl=EG&ceid=EG:ar",
+      "fetched_at": "2026-12-09T21:24:48Z",
+      "error": null
+     }
+    ],
+    "note": "the news results already answering the field's top query, in the language and country it is asked in"
+   },
+   "opportunity": null,
+   "opportunity_note": "not given per field: a whole field is too broad for one number. The opportunity to appear is measured per topic in handoff.demand_list, on the topic's own query and its own competition.",
+   "unavailable": [],
+   "added_at": "2026-12-09T21:24:48Z",
+   "added_by": "audience engine (product fields)"
+  },
+  {
+   "field": "stationery",
+   "field_ar": "ورقيات",
+   "seed_ar": "قرطاسية",
+   "platforms": [],
+   "best_platform": null,
+   "best_platform_basis": "no property in our estate covers this field yet; it is a product/marketplace field, not a blog field",
+   "audiences": [
+    {
+     "locale": "ar-EG",
+     "language": "ar",
+     "language_name": "Arabic",
+     "country": "EG",
+     "who": "people searching in ar-EG, in Arabic; the thing they ask for most is «قرطاسية»",
+     "queries_seen": 10,
+     "demand": {
+      "type": "google_suggest_completions",
+      "value": 10,
+      "locale": "ar-EG",
+      "endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&hl=ar&gl=EG&q=%D9%82%D8%B1%D8%B7%D8%A7%D8%B3%D9%8A%D8%A9",
+      "fetched_at": "2026-12-09T21:24:50Z",
+      "note": "completions Google returned for this field's seed words in this locale (كلمة بذرة واحدة: جوجل بترجع 10 اقتراحات كحد أقصى للبذرة)"
+     }
+    },
+    {
+     "locale": "ar-SA",
+     "language": "ar",
+     "language_name": "Arabic",
+     "country": "SA",
+     "who": "people searching in ar-SA, in Arabic; the thing they ask for most is «قرطاسية»",
+     "queries_seen": 10,
+     "demand": {
+      "type": "google_suggest_completions",
+      "value": 10,
+      "locale": "ar-SA",
+      "endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&hl=ar&gl=SA&q=%D9%82%D8%B1%D8%B7%D8%A7%D8%B3%D9%8A%D8%A9",
+      "fetched_at": "2026-12-09T21:24:51Z",
+      "note": "completions Google returned for this field's seed words in this locale (كلمة بذرة واحدة: جوجل بترجع 10 اقتراحات كحد أقصى للبذرة)"
+     }
+    }
+   ],
+   "audiences_count": 2,
+   "keywords": {
+    "ar-EG": [
+     {
+      "query": "قرطاسية",
+      "seed": "قرطاسية",
+      "endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&hl=ar&gl=EG&q=%D9%82%D8%B1%D8%B7%D8%A7%D8%B3%D9%8A%D8%A9",
+      "fetched_at": "2026-12-09T21:24:49Z"
+     },
+     {
+      "query": "قرطاسية الفجالة",
+      "seed": "قرطاسية",
+      "endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&hl=ar&gl=EG&q=%D9%82%D8%B1%D8%B7%D8%A7%D8%B3%D9%8A%D8%A9",
+      "fetched_at": "2026-12-09T21:24:49Z"
+     },
+     {
+      "query": "قرطاسية بالانجليزي",
+      "seed": "قرطاسية",
+      "endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&hl=ar&gl=EG&q=%D9%82%D8%B1%D8%B7%D8%A7%D8%B3%D9%8A%D8%A9",
+      "fetched_at": "2026-12-09T21:24:49Z"
+     },
+     {
+      "query": "قرطاسية دوت كوم",
+      "seed": "قرطاسية",
+      "endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&hl=ar&gl=EG&q=%D9%82%D8%B1%D8%B7%D8%A7%D8%B3%D9%8A%D8%A9",
+      "fetched_at": "2026-12-09T21:24:49Z"
+     },
+     {
+      "query": "قرطاسية المدرسة",
+      "seed": "قرطاسية",
+      "endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&hl=ar&gl=EG&q=%D9%82%D8%B1%D8%B7%D8%A7%D8%B3%D9%8A%D8%A9",
+      "fetched_at": "2026-12-09T21:24:49Z"
+     },
+     {
+      "query": "قرطاسية قريبة مني",
+      "seed": "قرطاسية",
+      "endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&hl=ar&gl=EG&q=%D9%82%D8%B1%D8%B7%D8%A7%D8%B3%D9%8A%D8%A9",
+      "fetched_at": "2026-12-09T21:24:49Z"
+     },
+     {
+      "query": "قرطاسية مكتبة",
+      "seed": "قرطاسية",
+      "endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&hl=ar&gl=EG&q=%D9%82%D8%B1%D8%B7%D8%A7%D8%B3%D9%8A%D8%A9",
+      "fetched_at": "2026-12-09T21:24:49Z"
+     },
+     {
+      "query": "قرطاسية روان",
+      "seed": "قرطاسية",
+      "endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&hl=ar&gl=EG&q=%D9%82%D8%B1%D8%B7%D8%A7%D8%B3%D9%8A%D8%A9",
+      "fetched_at": "2026-12-09T21:24:49Z"
+     }
+    ]
+   },
+   "languages": [
+    "ar-EG",
+    "ar-SA"
+   ],
+   "interest": {
+    "measure": "wikipedia_pageviews",
+    "seed": "قرطاسية",
+    "article": "قرطاسية",
+    "views_7d": 19,
+    "views_prev_7d": 14,
+    "change_pct": 35.7,
+    "endpoint": "https://wikimedia.org/api/rest_v1/metrics/pageviews/per-article/ar.wikipedia/all-access/user/%D9%82%D8%B1%D8%B7%D8%A7%D8%B3%D9%8A%D8%A9/daily/20261125/20261209",
+    "fetched_at": "2026-12-09T21:24:52Z",
+    "error": null
+   },
+   "direction": "up",
+   "competition": {
+    "news_results_for_top_query": 96,
+    "news_results_cap": 100,
+    "probes": [
+     {
+      "query": "قرطاسية",
+      "news_results": 96,
+      "endpoint": "https://news.google.com/rss/search?q=%22%D9%82%D8%B1%D8%B7%D8%A7%D8%B3%D9%8A%D8%A9%22&hl=ar&gl=EG&ceid=EG:ar",
+      "fetched_at": "2026-12-09T21:24:52Z",
+      "error": null
+     }
+    ],
+    "note": "the news results already answering the field's top query, in the language and country it is asked in"
+   },
+   "opportunity": null,
+   "opportunity_note": "not given per field: a whole field is too broad for one number. The opportunity to appear is measured per topic in handoff.demand_list, on the topic's own query and its own competition.",
+   "unavailable": [],
+   "added_at": "2026-12-09T21:24:52Z",
+   "added_by": "audience engine (product fields)"
+  },
+  {
+   "field": "care",
+   "field_ar": "عناية",
+   "seed_ar": "عناية بالبشرة",
+   "platforms": [],
+   "best_platform": null,
+   "best_platform_basis": "no property in our estate covers this field yet; it is a product/marketplace field, not a blog field",
+   "audiences": [
+    {
+     "locale": "ar-EG",
+     "language": "ar",
+     "language_name": "Arabic",
+     "country": "EG",
+     "who": "people searching in ar-EG, in Arabic; the thing they ask for most is «عناية بالبشرة»",
+     "queries_seen": 10,
+     "demand": {
+      "type": "google_suggest_completions",
+      "value": 10,
+      "locale": "ar-EG",
+      "endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&hl=ar&gl=EG&q=%D8%B9%D9%86%D8%A7%D9%8A%D8%A9%20%D8%A8%D8%A7%D9%84%D8%A8%D8%B4%D8%B1%D8%A9",
+      "fetched_at": "2026-12-09T21:24:53Z",
+      "note": "completions Google returned for this field's seed words in this locale (كلمة بذرة واحدة: جوجل بترجع 10 اقتراحات كحد أقصى للبذرة)"
+     }
+    },
+    {
+     "locale": "ar-SA",
+     "language": "ar",
+     "language_name": "Arabic",
+     "country": "SA",
+     "who": "people searching in ar-SA, in Arabic; the thing they ask for most is «عناية بالبشرة»",
+     "queries_seen": 10,
+     "demand": {
+      "type": "google_suggest_completions",
+      "value": 10,
+      "locale": "ar-SA",
+      "endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&hl=ar&gl=SA&q=%D8%B9%D9%86%D8%A7%D9%8A%D8%A9%20%D8%A8%D8%A7%D9%84%D8%A8%D8%B4%D8%B1%D8%A9",
+      "fetched_at": "2026-12-09T21:24:55Z",
+      "note": "completions Google returned for this field's seed words in this locale (كلمة بذرة واحدة: جوجل بترجع 10 اقتراحات كحد أقصى للبذرة)"
+     }
+    }
+   ],
+   "audiences_count": 2,
+   "keywords": {
+    "ar-EG": [
+     {
+      "query": "عناية بالبشرة",
+      "seed": "عناية بالبشرة",
+      "endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&hl=ar&gl=EG&q=%D8%B9%D9%86%D8%A7%D9%8A%D8%A9%20%D8%A8%D8%A7%D9%84%D8%A8%D8%B4%D8%B1%D8%A9",
+      "fetched_at": "2026-12-09T21:24:53Z"
+     },
+     {
+      "query": "عناية بالبشرة بالانجليزي",
+      "seed": "عناية بالبشرة",
+      "endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&hl=ar&gl=EG&q=%D8%B9%D9%86%D8%A7%D9%8A%D8%A9%20%D8%A8%D8%A7%D9%84%D8%A8%D8%B4%D8%B1%D8%A9",
+      "fetched_at": "2026-12-09T21:24:53Z"
+     },
+     {
+      "query": "عناية بالبشرة الدهنية",
+      "seed": "عناية بالبشرة",
+      "endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&hl=ar&gl=EG&q=%D8%B9%D9%86%D8%A7%D9%8A%D8%A9%20%D8%A8%D8%A7%D9%84%D8%A8%D8%B4%D8%B1%D8%A9",
+      "fetched_at": "2026-12-09T21:24:53Z"
+     },
+     {
+      "query": "عناية بالبشرة للرجال",
+      "seed": "عناية بالبشرة",
+      "endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&hl=ar&gl=EG&q=%D8%B9%D9%86%D8%A7%D9%8A%D8%A9%20%D8%A8%D8%A7%D9%84%D8%A8%D8%B4%D8%B1%D8%A9",
+      "fetched_at": "2026-12-09T21:24:53Z"
+     },
+     {
+      "query": "عناية بالبشرة المختلطة",
+      "seed": "عناية بالبشرة",
+      "endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&hl=ar&gl=EG&q=%D8%B9%D9%86%D8%A7%D9%8A%D8%A9%20%D8%A8%D8%A7%D9%84%D8%A8%D8%B4%D8%B1%D8%A9",
+      "fetched_at": "2026-12-09T21:24:53Z"
+     },
+     {
+      "query": "عناية بالبشرة منتجات",
+      "seed": "عناية بالبشرة",
+      "endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&hl=ar&gl=EG&q=%D8%B9%D9%86%D8%A7%D9%8A%D8%A9%20%D8%A8%D8%A7%D9%84%D8%A8%D8%B4%D8%B1%D8%A9",
+      "fetched_at": "2026-12-09T21:24:53Z"
+     },
+     {
+      "query": "عناية بالبشرة الجافة",
+      "seed": "عناية بالبشرة",
+      "endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&hl=ar&gl=EG&q=%D8%B9%D9%86%D8%A7%D9%8A%D8%A9%20%D8%A8%D8%A7%D9%84%D8%A8%D8%B4%D8%B1%D8%A9",
+      "fetched_at": "2026-12-09T21:24:53Z"
+     },
+     {
+      "query": "عناية بالبشرة في المنزل",
+      "seed": "عناية بالبشرة",
+      "endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&hl=ar&gl=EG&q=%D8%B9%D9%86%D8%A7%D9%8A%D8%A9%20%D8%A8%D8%A7%D9%84%D8%A8%D8%B4%D8%B1%D8%A9",
+      "fetched_at": "2026-12-09T21:24:53Z"
+     }
+    ]
+   },
+   "languages": [
+    "ar-EG",
+    "ar-SA"
+   ],
+   "interest": {
+    "measure": "wikipedia_pageviews",
+    "seed": "عناية بالبشرة",
+    "article": "بشرة",
+    "views_7d": 22,
+    "views_prev_7d": 47,
+    "change_pct": -53.2,
+    "endpoint": "https://wikimedia.org/api/rest_v1/metrics/pageviews/per-article/ar.wikipedia/all-access/user/%D8%A8%D8%B4%D8%B1%D8%A9/daily/20261125/20261209",
+    "fetched_at": "2026-12-09T21:24:56Z",
+    "error": null
+   },
+   "direction": "down",
+   "competition": {
+    "news_results_for_top_query": 100,
+    "news_results_cap": 100,
+    "probes": [
+     {
+      "query": "عناية بالبشرة",
+      "news_results": 100,
+      "endpoint": "https://news.google.com/rss/search?q=%22%D8%B9%D9%86%D8%A7%D9%8A%D8%A9%20%D8%A8%D8%A7%D9%84%D8%A8%D8%B4%D8%B1%D8%A9%22&hl=ar&gl=EG&ceid=EG:ar",
+      "fetched_at": "2026-12-09T21:24:56Z",
+      "error": null
+     }
+    ],
+    "note": "the news results already answering the field's top query, in the language and country it is asked in"
+   },
+   "opportunity": null,
+   "opportunity_note": "not given per field: a whole field is too broad for one number. The opportunity to appear is measured per topic in handoff.demand_list, on the topic's own query and its own competition.",
+   "unavailable": [],
+   "added_at": "2026-12-09T21:24:56Z",
+   "added_by": "audience engine (product fields)"
   }
- ]
+ ],
+ "product_fields_added_at": "2026-12-09T21:25:09Z",
+ "product_fields_added": [
+  "kitchen",
+  "gifts",
+  "prayer",
+  "accessories",
+  "clothing",
+  "stationery",
+  "care"
+ ],
+ "product_fields_note_ar": "7 حقول منتجات اتضافت (مطبخ، هدايا، صلاة، إكسسوار، ملابس، ورقيات، عناية) عشان 13 منتج في products.json كانوا من غير حقل. كل رقم فيهم مقروء من نفس نقاط النهاية اللي الحقول الـ12 بتستخدمها، ومفيش حقل منهم ليه property في الاستيت (منتج/سوق مش بلوج).",
+ "fields_shape": {
+  "note_ar": "شكل كل صف في fields[] — نفس الشكل للحقول الـ12 القديمة والـ7 الجديدة، من غير أي فرق.",
+  "keys": {
+   "field": "معرّف إنجليزي قصير للحقل",
+   "field_ar": "اسم الحقل بالعربي (زودته للحقول الجديدة عشان محرك المنتجات يطابقه بالعربي)",
+   "seed_ar": "كلمة البذرة اللي قرينا بيها الاقتراحات",
+   "platforms[]": "{platform, property, url, language, format, basis} — كل property عندنا بتغطي الحقل؛ [] لو مفيش",
+   "best_platform": "أكتر منصة عندنا بتغطي الحقل، أو null",
+   "best_platform_basis": "سبب اختيار best_platform (عدد الخصائص في الاستيت، مش تفضيل مقاس)",
+   "audiences[]": "{locale, language, language_name, country, who, queries_seen, demand{type,value,locale,endpoint,fetched_at,note}}",
+   "audiences_count": "عدد صفوف الجمهور",
+   "keywords{locale:[{query,seed,endpoint,fetched_at}]}": "الاقتراحات اللي جوجل رجعها",
+   "languages[]": "لغات الجمهور",
+   "interest": "{measure, seed, article, views_7d, views_prev_7d, change_pct, endpoint, fetched_at, error} — مشاهدة صفحة الموسوعة العربية 14 يوم مقسومة نصين",
+   "direction": "up / down / flat من تغير المشاهدات (عتبة 10%)",
+   "competition": "{news_results_for_top_query, news_results_cap, probes[], note} — نتايج الأخبار اللي بتجاوب على أشهر كلمة",
+   "opportunity": "null للحقل كله (الحقل واسع أوي لرقم واحد)",
+   "opportunity_note": "سبب إن opportunity فاضي",
+   "unavailable[]": "{what, reason} — أي قراءة فشلت، عشان يبان الفراغ مش صفر"
+  },
+  "example_query_path": "fields[] -> keywords['ar-EG'][0].query"
+ }
 }
