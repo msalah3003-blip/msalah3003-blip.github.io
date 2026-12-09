@@ -110,7 +110,9 @@ a:hover{color:var(--accent)}
 
 /* live strip: the engine run behind this desk */
 .live{padding:26px 0 24px;border-bottom:1px solid var(--rule)}
-.live-head{display:flex;align-items:baseline;justify-content:space-between;gap:10px;flex-wrap:wrap;border-bottom:1px solid var(--ink);padding-bottom:8px}
+.live-head{display:flex;align-items:baseline;justify-content:space-between;gap:10px;flex-wrap:wrap;border-bottom:1px solid var(--ink);padding-bottom:8px;min-width:0}
+.live-head>*{min-width:0}
+.live-meta{overflow-wrap:anywhere}
 .live .sechead{margin:0;border:0;padding:0}
 .live-meta{font-family:var(--sans);font-size:12px;color:var(--muted);margin:0}
 .live-meta b{font-weight:600;color:var(--ink)}
@@ -125,6 +127,10 @@ a:hover{color:var(--accent)}
 .live-topic{margin:0;font-size:18px;line-height:1.4}
 .live-field{margin:4px 0 0;font-family:var(--sans);font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--accent)}
 .live-note{font-family:var(--sans);font-size:12.5px;color:var(--muted);margin:14px 0 0}
+@media(max-width:640px){
+  .live-head{display:block}
+  .live-head .live-meta{margin-top:6px}
+}
 @media(max-width:520px){
   .live-stats{gap:8px}
   .live-stat{padding:6px 10px}
