@@ -1,6 +1,6 @@
 {
  "schema": "empire.products/1",
- "generated_at": "2026-12-09T22:25:31+02:00",
+ "generated_at": "2026-12-09T23:21:37+02:00",
  "feed": "https://msalah3003-blip.github.io/empire-app/data/products.json",
  "note_ar": "جرد منتجات مصنعة/قابلة للتصنيع تنفع تتباع من مصر. كل رقم معاه رابطه ووقت قراءته. أي رقم مفيش له مصدر مقروء = null وسببه في gaps، والتطبيق يعرضه «غير متاح». البحث بس: مفيش شراء ولا تواصل مع أي مورد ولا حجز تصنيع.",
  "fx": {
@@ -11,14 +11,14 @@
  },
  "counts": {
   "products": 20,
-  "with_cost": 13,
-  "with_margin": 8,
+  "with_cost": 18,
+  "with_margin": 12,
   "with_demand_signal": 18,
-  "viable": 5,
+  "viable": 8,
   "thin": 1,
-  "not_viable": 1,
+  "not_viable": 2,
   "partial": 1,
-  "unknown": 12
+  "unknown": 8
  },
  "products": [
   {
@@ -63,7 +63,7 @@
     "moq": 1,
     "source_url": "https://www.zinkprint.co/en/products/6404a00984423400115e0342",
     "source_kind": "search_excerpt",
-    "read_at": "2026-12-09T22:25:31+02:00",
+    "read_at": "2026-12-09T23:21:37+02:00",
     "note_ar": "98 جنيه شنطة قماش دك مطبوعة سابليميشن من خدمة طباعة مصرية بالطلب (Zink)؛ السعر من نتيجة بحث لأن الصفحة نفسها مش مقروءة آليًا. الطباعة داخلة، الشحن مش داخل."
    },
    "margin": {
@@ -233,7 +233,7 @@
     "moq": 1,
     "source_url": "https://printlyeg.com/products/classic-mug",
     "source_kind": "page_read",
-    "read_at": "2026-12-09T22:25:31+02:00",
+    "read_at": "2026-12-09T23:21:37+02:00",
     "note_ar": "240 جنيه مج سيراميك أبيض مطبوع من خدمة طباعة مصرية (Printly)، الطباعة داخلة والشحن مش داخل"
    },
    "margin": {
@@ -305,7 +305,16 @@
     "note_ar": "من أرخص طقم على جوميا لأغلى طقم"
    },
    "price_export": null,
-   "cost": null,
+   "cost": {
+    "unit_egp_min": 450.0,
+    "unit_egp_max": 450.0,
+    "basis": "egypt_wholesale",
+    "moq": 1,
+    "source_url": "https://joumla-eg.com/shop/%d8%b3%d9%84%d8%b3%d9%84%d9%87-%d8%b3%d8%aa%d8%a7%d9%86%d9%84%d8%b3-%d8%a7%d8%b5%d9%84%d9%8a-%d8%b9%d9%8a%d8%a7%d8%b1-316",
+    "source_kind": "search_excerpt",
+    "read_at": "2026-12-09T23:21:37+02:00",
+    "note_ar": "450 جنيه لطقم ملاءات سرير 4 قطع قطن من موقع جملة مصري (ملاية قطن مفردة 300، استك 550). الخامة قطن مش كتان."
+   },
    "margin": null,
    "competitors": [
     {
@@ -329,6 +338,10 @@
     {
      "field": "margin",
      "reason_ar": "الهامش محتاج تكلفة المتر والتشغيل وهي غير متاحة"
+    },
+    {
+     "field": "margin",
+     "reason_ar": "سعر الجملة المتاح لطقم قطن مش كتان، والكتان أغلى — مفيش هامش محسوب على نفس المنتج"
     },
     {
      "field": "cost",
@@ -376,7 +389,7 @@
     "moq": 25,
     "source_url": "https://gomlaexpress.com/shop/furnishings/towels-and-towels/25-kg-x-100-pure-cotton-towel",
     "source_kind": "search_excerpt",
-    "read_at": "2026-12-09T22:25:31+02:00",
+    "read_at": "2026-12-09T23:21:37+02:00",
     "note_ar": "25 كيلو فوط قطن 100% بـ6250 جنيه = 250 جنيه للكيلو؛ فوطة 70×140 وزنها 600 جرام (مقاس معلن عند Banotex) = 150 جنيه للفوطة. محسوب من سعر الكيلو."
    },
    "margin": null,
@@ -526,8 +539,24 @@
     "read_at": "2026-12-09T22:00:00+02:00",
     "note_ar": "12 دولار FOB لسجادة قطن مصري من مصدّر مصري (سعر تصدير معلن)"
    },
-   "cost": null,
-   "margin": null,
+   "cost": {
+    "unit_egp_min": 70.0,
+    "unit_egp_max": 70.0,
+    "basis": "egypt_wholesale",
+    "moq": 1,
+    "source_url": "https://shop.rishagroup.net/products/details/%D8%B3%D8%AC%D8%A7%D8%AF%D8%A9-%D8%B5%D9%84%D8%A7%D8%A9-23",
+    "source_kind": "page_read",
+    "read_at": "2026-12-09T23:21:37+02:00",
+    "note_ar": "70 جنيه للسجادة من صفحة مجموعة الريشة للتصدير والتسويق (السعر المعروض 70 والسعر الأصلي 140) — صفحة مقروءة. الشحن والتغليف مش داخلين."
+   },
+   "margin": {
+    "local_pct_low": 79.9,
+    "local_pct_high": 94.2,
+    "formula_ar": "(سعر البيع - تكلفة الوحدة) ÷ سعر البيع، على أرخص وأغلى سعر معروض",
+    "price_basis_ar": "349 جنيه على Almos7f و510–1200 جنيه على جوميا",
+    "excludes_ar": "قبل الشحن وعمولة المنصة والتسويق",
+    "cost_complete": true
+   },
    "competitors": [
     {
      "name": "Almos7f",
@@ -556,17 +585,13 @@
     {
      "field": "cost",
      "reason_ar": "مفيش تكلفة تصنيع مقروءة للسجادة محليًا؛ المتاح سعر تصدير مش تكلفة"
-    },
-    {
-     "field": "margin",
-     "reason_ar": "الهامش محتاج تكلفة الوحدة"
     }
    ],
    "cost_alt": [],
    "what_ar": "سجادة صلاة قطن أو مخمل 70×110 سم ببطانة مانعة للانزلاق وحافظة.",
-   "status": "unknown",
-   "status_ar": "غير متاح",
-   "status_reason_ar": "مفيش تكلفة وحدة مقروءة، فالهامش مش محسوب"
+   "status": "viable",
+   "status_ar": "مجدي",
+   "status_reason_ar": "هامش موجب على أرخص سعر في السوق"
   },
   {
    "id": "modal-hijab-scarf",
@@ -596,8 +621,24 @@
     "note_ar": "من أرخص طرحة (100 جنيه) لأغلى مودال تايلاندي (325 جنيه)"
    },
    "price_export": null,
-   "cost": null,
-   "margin": null,
+   "cost": {
+    "unit_egp_min": 130.0,
+    "unit_egp_max": 130.0,
+    "basis": "egypt_wholesale",
+    "moq": 1,
+    "source_url": "https://joumla-eg.com/shop/%d8%b3%d9%84%d8%b3%d9%84%d9%87-%d8%b3%d8%aa%d8%a7%d9%86%d9%84%d8%b3-%d8%a7%d8%b5%d9%84%d9%8a-%d8%b9%d9%8a%d8%a7%d8%b1-316",
+    "source_kind": "search_excerpt",
+    "read_at": "2026-12-09T23:21:37+02:00",
+    "note_ar": "130 جنيه لطرحة قطن كوبي من موقع جملة مصري (كريب شيفون 175، ديجيتال 255)؛ الطرحة المودال نفسها مش مسعّرة جملة، فده أقرب سعر خامة/طرحة."
+   },
+   "margin": {
+    "local_pct_low": -30.0,
+    "local_pct_high": 60.0,
+    "formula_ar": "(سعر البيع - تكلفة الوحدة) ÷ سعر البيع، على أرخص وأغلى سعر معروض",
+    "price_basis_ar": "100–325 جنيه أسعار الطرح على متاجر مصرية (Arazone 100، Soly 120، Farah 170–325)",
+    "excludes_ar": "قبل الشحن وعمولة المنصة والتسويق؛ التكلفة لطرحة قطن/كريب مش مودال",
+    "cost_complete": true
+   },
    "competitors": [
     {
      "name": "Farah",
@@ -620,17 +661,13 @@
     {
      "field": "cost",
      "reason_ar": "مفيش سعر مقروء لمتر المودال من مصنع/تاجر جملة"
-    },
-    {
-     "field": "margin",
-     "reason_ar": "الهامش محتاج سعر المتر والتشغيل"
     }
    ],
    "cost_alt": [],
    "what_ar": "طرحة مودال 2×0.6 متر بحواف مخيطة، ألوان سادة ومطبوعة.",
-   "status": "unknown",
-   "status_ar": "غير متاح",
-   "status_reason_ar": "مفيش تكلفة وحدة مقروءة، فالهامش مش محسوب"
+   "status": "not_viable",
+   "status_ar": "مش مجدي",
+   "status_reason_ar": "الهامش سالب على أرخص سعر في السوق"
   },
   {
    "id": "macrame-wall-hanging",
@@ -667,7 +704,7 @@
     "moq": 1,
     "source_url": "https://abdelrady.com/product/%d9%85%d9%83%d8%b1%d9%85%d9%8a%d8%a9-%d9%82%d8%b7%d9%86-%d8%a7%d9%84%d9%81%d8%ac%d8%b1-2",
     "source_kind": "search_excerpt",
-    "read_at": "2026-12-09T22:25:31+02:00",
+    "read_at": "2026-12-09T23:21:37+02:00",
     "note_ar": "بكرة خيط قطن 250 جرام بـ40 جنيه (Abdelrady) و500 جرام بـ105 جنيه (Noury Craft)؛ خامة بس، الشغل اليدوي مش مسعّر."
    },
    "margin": null,
@@ -812,8 +849,24 @@
     "note_ar": "200–390 جنيه حسب التصميم وعدد القطع"
    },
    "price_export": null,
-   "cost": null,
-   "margin": null,
+   "cost": {
+    "unit_egp_min": 55.0,
+    "unit_egp_max": 55.0,
+    "basis": "egypt_wholesale",
+    "moq": 1,
+    "source_url": "https://joumla-eg.com/shop/%d8%b3%d9%84%d8%b3%d9%84%d9%87-%d8%b3%d8%aa%d8%a7%d9%86%d9%84%d8%b3-%d8%a7%d8%b5%d9%84%d9%8a-%d8%b9%d9%8a%d8%a7%d8%b1-316",
+    "source_kind": "search_excerpt",
+    "read_at": "2026-12-09T23:21:37+02:00",
+    "note_ar": "55 جنيه لإسورة لولي/خرز من موقع جملة مصري (وفي طقم أساور 35 و85 جنيه)؛ السعر من نتيجة بحث."
+   },
+   "margin": {
+    "local_pct_low": 72.5,
+    "local_pct_high": 85.9,
+    "formula_ar": "(سعر البيع - تكلفة الوحدة) ÷ سعر البيع، على أرخص وأغلى سعر معروض",
+    "price_basis_ar": "200–390 جنيه على متاجر HaidyMade وGurrandi وTwinkles وNoor",
+    "excludes_ar": "قبل الشحن وعمولة المنصة والتسويق",
+    "cost_complete": true
+   },
    "competitors": [
     {
      "name": "HaidyMade",
@@ -836,17 +889,13 @@
     {
      "field": "cost",
      "reason_ar": "مفيش سعر مقروء للخرز والخيط بالجملة"
-    },
-    {
-     "field": "margin",
-     "reason_ar": "الهامش محتاج تكلفة الخامات"
     }
    ],
    "cost_alt": [],
    "what_ar": "إسوارة خرز صغيرة بعين زرقاء بخيط مطاط أو قابل للتعديل.",
-   "status": "unknown",
-   "status_ar": "غير متاح",
-   "status_reason_ar": "مفيش تكلفة وحدة مقروءة، فالهامش مش محسوب"
+   "status": "viable",
+   "status_ar": "مجدي",
+   "status_reason_ar": "هامش موجب على أرخص سعر في السوق"
   },
   {
    "id": "printed-phone-case",
@@ -985,6 +1034,10 @@
      "reason_ar": "الهامش محتاج تكلفة الخامات"
     },
     {
+     "field": "resin_material_price",
+     "reason_ar": "سعر الريزن الخام مقروء (400–550 جنيه للكيلو) بس كمية الريزن في الميدالية مش مقاسة، فمينفعش نطلع تكلفة القطعة"
+    },
+    {
      "field": "cost_floor_evidence",
      "reason_ar": "أرخص بائع ميدالية ريزن في مصر بيبيع 75–80 جنيه، فتكلفة الخامة أقل من كده بكتير — مفيش سعر خامة مقروء"
     }
@@ -1030,7 +1083,7 @@
     "moq": 1,
     "source_url": "https://printlyeg.com/products/cushion-40x40",
     "source_kind": "page_read",
-    "read_at": "2026-12-09T22:25:31+02:00",
+    "read_at": "2026-12-09T23:21:37+02:00",
     "note_ar": "380 جنيه كيس مخدة 40×40 مطبوع من خدمة طباعة مصرية (Printly). رقم البحث القديم كان 150 جنيه والصفحة الحية بتقول 380، فالمعتمد هو 380."
    },
    "margin": {
@@ -1098,8 +1151,24 @@
     "note_ar": "150–250 جنيه على أمازون، 1300–2850 جنيه على متاجر مصرية متخصصة"
    },
    "price_export": null,
-   "cost": null,
-   "margin": null,
+   "cost": {
+    "unit_egp_min": 30.0,
+    "unit_egp_max": 30.0,
+    "basis": "egypt_wholesale",
+    "moq": 1,
+    "source_url": "https://joumla-eg.com/shop/%d8%b3%d9%84%d8%b3%d9%84%d9%87-%d8%b3%d8%aa%d8%a7%d9%86%d9%84%d8%b3-%d8%a7%d8%b5%d9%84%d9%8a-%d8%b9%d9%8a%d8%a7%d8%b1-316",
+    "source_kind": "search_excerpt",
+    "read_at": "2026-12-09T23:21:37+02:00",
+    "note_ar": "30 جنيه لمريلة مطبخ قماشية من موقع جملة مصري (المريلة الكتان الفاخرة بتتكلف أكتر — دي قماش عادي)."
+   },
+   "margin": {
+    "local_pct_low": 80.0,
+    "local_pct_high": 88.0,
+    "formula_ar": "(سعر البيع - تكلفة الوحدة) ÷ سعر البيع، على أرخص وأغلى سعر معروض",
+    "price_basis_ar": "150–250 جنيه أسعار المرايل على أمازون مصر (نفس مستوى المريلة القماش). المرايل الكتان الفاخرة 1300–2850 جنيه على متاجر مصرية وليها تكلفة خامة أعلى مش مسعّرة هنا.",
+    "excludes_ar": "قبل الشحن وعمولة المنصة والتسويق؛ الهامش محسوب على المريلة القماش مش الكتان الفاخر",
+    "cost_complete": true
+   },
    "competitors": [
     {
      "name": "Pretty Things",
@@ -1122,17 +1191,13 @@
     {
      "field": "cost",
      "reason_ar": "مفيش سعر مقروء لمتر الكتان أو تشغيل الخياطة"
-    },
-    {
-     "field": "margin",
-     "reason_ar": "الهامش محتاج التكلفة"
     }
    ],
    "cost_alt": [],
    "what_ar": "مريلة مطبخ كتان بجيوب وحزام قابل للتعديل بلون واحد.",
-   "status": "unknown",
-   "status_ar": "غير متاح",
-   "status_reason_ar": "مفيش تكلفة وحدة مقروءة، فالهامش مش محسوب"
+   "status": "viable",
+   "status_ar": "مجدي",
+   "status_reason_ar": "هامش موجب على أرخص سعر في السوق"
   },
   {
    "id": "montessori-busy-board",
@@ -1169,7 +1234,7 @@
     "moq": 1,
     "source_url": "https://foxgroup-egy.com/product/%d9%84%d9%88%d8%ad-%d8%b4%d9%8a%d8%a8%d9%88%d8%b1%d8%af-1-22-%d8%b9%d8%b1%d8%b62-80-%d9%85%d8%aa%d8%b1-%d8%b7%d9%88%d9%84",
     "source_kind": "search_excerpt",
-    "read_at": "2026-12-09T22:25:31+02:00",
+    "read_at": "2026-12-09T23:21:37+02:00",
     "note_ar": "لوح شيبورد 5 مللي 1.22×2.80 م بـ1250 جنيه؛ اللوح يكفي 6–12 لوح = 104–208 جنيه خامة للوح. القص والتجميع والدهان مش مسعّرين."
    },
    "margin": null,
@@ -1311,7 +1376,7 @@
     "moq": 12,
     "source_url": "https://gomlaexpress.com/shop/ready-made-clothes/childrens-clothing/1-dozen-x-baby-crochet-set",
     "source_kind": "search_excerpt",
-    "read_at": "2026-12-09T22:25:31+02:00",
+    "read_at": "2026-12-09T23:21:37+02:00",
     "note_ar": "دستة (12 طقم) كروشيه أطفال بـ1920 جنيه على موقع جملة مصري = 160 جنيه للطقم. من نتيجة بحث؛ الصفحة محتاجة قراءة قبل أي طلب."
    },
    "margin": {
@@ -1472,7 +1537,7 @@
     "moq": 1,
     "source_url": "https://joumla-eg.com/shop/%d8%b3%d9%84%d8%b3%d9%84%d9%87-%d8%b3%d8%aa%d8%a7%d9%86%d9%84%d8%b3-%d8%a7%d8%b5%d9%84%d9%8a-%d8%b9%d9%8a%d8%a7%d8%b1-316",
     "source_kind": "search_excerpt",
-    "read_at": "2026-12-09T22:25:31+02:00",
+    "read_at": "2026-12-09T23:21:37+02:00",
     "note_ar": "سلسلة ستانلس 316 فارغة 75–150 جنيه من متاجر جملة مصرية؛ قص/كتابة الاسم مش داخل."
    },
    "margin": {
@@ -1523,31 +1588,31 @@
   }
  ],
  "hour_suggestion": {
-  "decided_at": "2026-12-09T22:25:31+02:00",
-  "product_id": "crochet-baby-set",
-  "name_ar": "طقم بيبي كروشيه",
-  "what_ar": "طقم كروشيه مولود 3–4 قطع (جاكيت، بونيه، حذاء، بطانية صغيرة) بخيط قطن.",
-  "make_cost_egp": 160.0,
-  "make_cost_egp_max": 160.0,
-  "make_cost_basis_ar": "دستة (12 طقم) كروشيه أطفال بـ1920 جنيه على موقع جملة مصري = 160 جنيه للطقم. من نتيجة بحث؛ الصفحة محتاجة قراءة قبل أي طلب.",
-  "make_cost_source_url": "https://gomlaexpress.com/shop/ready-made-clothes/childrens-clothing/1-dozen-x-baby-crochet-set",
+  "decided_at": "2026-12-09T23:21:37+02:00",
+  "product_id": "linen-apron",
+  "name_ar": "مريلة مطبخ كتان",
+  "what_ar": "مريلة مطبخ كتان بجيوب وحزام قابل للتعديل بلون واحد.",
+  "make_cost_egp": 30.0,
+  "make_cost_egp_max": 30.0,
+  "make_cost_basis_ar": "30 جنيه لمريلة مطبخ قماشية من موقع جملة مصري (المريلة الكتان الفاخرة بتتكلف أكتر — دي قماش عادي).",
+  "make_cost_source_url": "https://joumla-eg.com/shop/%d8%b3%d9%84%d8%b3%d9%84%d9%87-%d8%b3%d8%aa%d8%a7%d9%86%d9%84%d8%b3-%d8%a7%d8%b5%d9%84%d9%8a-%d8%b9%d9%8a%d8%a7%d8%b1-316",
   "make_cost_source_kind": "search_excerpt",
-  "sell_price_egp": 450,
-  "sell_price_egp_max": 3499,
-  "sell_price_basis_ar": "450 جنيه على Baby Bliss، 2400 على Gomla Express، 3499 على Tuvamira",
-  "sell_price_source_url": "https://babybliss-eg.com/products/classic-crochet-baby-outfit",
-  "gross_margin_pct": 64.4,
-  "gross_margin_pct_high": 95.4,
-  "gross_margin_note_ar": "قبل الشحن وعمولة المنصة والتسويق — 450 جنيه على Baby Bliss، 2400 على Gomla Express لطقم 7 قطع، 3499 على Tuvamira",
-  "audience_ar": "أمهات، هدايا مولود، تصدير",
-  "why_now_ar": "ترتيب #2 بالهامش المحسوب في الجرد (64.4%–95.4%). إشارة الطلب: أمازون مصر: إعلانات عليهم 200+ و50+ شراء في الشهر الماضي في بحث طقم بيبي كروشيه. الحالة: مجدي.",
+  "sell_price_egp": 150,
+  "sell_price_egp_max": 2850,
+  "sell_price_basis_ar": "150–250 جنيه على أمازون، 1300–2850 جنيه على متاجر مصرية متخصصة",
+  "sell_price_source_url": "https://www.prettythings-eg.com/products/pretty-chef-apron",
+  "gross_margin_pct": 80.0,
+  "gross_margin_pct_high": 88.0,
+  "gross_margin_note_ar": "قبل الشحن وعمولة المنصة والتسويق؛ الهامش محسوب على المريلة القماش مش الكتان الفاخر — 150–250 جنيه أسعار المرايل على أمازون مصر (نفس مستوى المريلة القماش). المرايل الكتان الفاخرة 1300–2850 جنيه على متاجر مصرية وليها تكلفة خامة أعلى مش مسعّرة هنا.",
+  "audience_ar": "عرايس، هدايا، محتوى طبخ، تصدير",
+  "why_now_ar": "ترتيب #2 بالهامش المحسوب في الجرد (80.0%–88.0%). إشارة الطلب: أمازون مصر: إعلان عليه 500+ شراء في الشهر الماضي في بحث مريلة مطبخ. الحالة: مجدي.",
   "next_hour_ar": "قراءة صفحة المصدر للتأكد من الرقم، وسعر شحن القطعة داخل مصر، وتكلفة التغليف — قبل أي كلام عن مبلغ أو مورد.",
-  "deadline": "2026-12-09T23:25:31+02:00",
+  "deadline": "2026-12-10T00:21:37+02:00",
   "status": "research_only",
   "sources": [
-   "https://gomlaexpress.com/shop/ready-made-clothes/childrens-clothing/1-dozen-x-baby-crochet-set",
-   "https://babybliss-eg.com/products/classic-crochet-baby-outfit",
-   "https://www.amazon.eg/s?k=crochet+baby+set"
+   "https://joumla-eg.com/shop/%d8%b3%d9%84%d8%b3%d9%84%d9%87-%d8%b3%d8%aa%d8%a7%d9%86%d9%84%d8%b3-%d8%a7%d8%b5%d9%84%d9%8a-%d8%b9%d9%8a%d8%a7%d8%b1-316",
+   "https://www.prettythings-eg.com/products/pretty-chef-apron",
+   "https://www.amazon.eg/s?k=kitchen+apron+linen"
   ]
  },
  "ranking": [
@@ -1562,6 +1627,33 @@
   },
   {
    "rank": 2,
+   "product_id": "linen-apron",
+   "name_ar": "مريلة مطبخ كتان",
+   "margin_low": 80.0,
+   "margin_high": 88.0,
+   "status": "viable",
+   "status_ar": "مجدي"
+  },
+  {
+   "rank": 3,
+   "product_id": "prayer-mat",
+   "name_ar": "سجادة صلاة",
+   "margin_low": 79.9,
+   "margin_high": 94.2,
+   "status": "viable",
+   "status_ar": "مجدي"
+  },
+  {
+   "rank": 4,
+   "product_id": "evil-eye-bracelet",
+   "name_ar": "إسوارة خرز عين زرقاء",
+   "margin_low": 72.5,
+   "margin_high": 85.9,
+   "status": "viable",
+   "status_ar": "مجدي"
+  },
+  {
+   "rank": 5,
    "product_id": "crochet-baby-set",
    "name_ar": "طقم بيبي كروشيه",
    "margin_low": 64.4,
@@ -1570,7 +1662,7 @@
    "status_ar": "مجدي"
   },
   {
-   "rank": 3,
+   "rank": 6,
    "product_id": "printed-cotton-tshirt",
    "name_ar": "تيشيرت قطن مطبوع",
    "margin_low": 60.8,
@@ -1579,7 +1671,7 @@
    "status_ar": "مجدي"
   },
   {
-   "rank": 4,
+   "rank": 7,
    "product_id": "stainless-name-necklace",
    "name_ar": "سلسلة بالاسم ستانلس",
    "margin_low": 57.1,
@@ -1588,7 +1680,7 @@
    "status_ar": "هامش على تكلفة جزئية"
   },
   {
-   "rank": 5,
+   "rank": 8,
    "product_id": "cotton-tote-bag",
    "name_ar": "شنطة قماش تويت مطبوعة",
    "margin_low": 51.0,
@@ -1597,7 +1689,7 @@
    "status_ar": "مجدي"
   },
   {
-   "rank": 6,
+   "rank": 9,
    "product_id": "printed-phone-case",
    "name_ar": "كفر موبايل مطبوع",
    "margin_low": 42.2,
@@ -1606,7 +1698,7 @@
    "status_ar": "مجدي"
   },
   {
-   "rank": 7,
+   "rank": 10,
    "product_id": "ceramic-mug",
    "name_ar": "مج سيراميك مطبوع",
    "margin_low": 4.0,
@@ -1615,11 +1707,20 @@
    "status_ar": "هامش ضعيف"
   },
   {
-   "rank": 8,
+   "rank": 11,
    "product_id": "printed-cushion-cover",
    "name_ar": "كيس مخدة مطبوع",
    "margin_low": -18.8,
    "margin_high": 41.4,
+   "status": "not_viable",
+   "status_ar": "مش مجدي"
+  },
+  {
+   "rank": 12,
+   "product_id": "modal-hijab-scarf",
+   "name_ar": "طرحة مودال",
+   "margin_low": -30.0,
+   "margin_high": 60.0,
    "status": "not_viable",
    "status_ar": "مش مجدي"
   }
