@@ -2,14 +2,15 @@
 # Builds ai-sehha/ : Arabic explainers on AI and health. One stylesheet, no inline styles.
 import os, re, json, html
 OUT = os.environ.get("OUTROOT", "/tmp/gh") + "/ai-sehha"
+ROOT = os.path.dirname(os.path.abspath(__file__))
 BASE = "https://msalah3003-blip.github.io/ai-sehha/"
 TODAY = "2026-12-08"
 TODAY_AR = "8 ديسمبر 2026"
 os.makedirs(OUT, exist_ok=True)
 e = html.escape
 
-NAV = re.sub(r'\s*style="[^"]*"', "", open("/tmp/ais/nav.html", encoding="utf-8").read())
-OW = re.sub(r'\s*style="[^"]*"', "", open("/tmp/ais/ow.html", encoding="utf-8").read())
+NAV = re.sub(r'\s*style="[^"]*"', "", open(os.path.join(ROOT, "fragments", "nav.html"), encoding="utf-8").read())
+OW = open(os.path.join(ROOT, "fragments", "ow.html"), encoding="utf-8").read()
 NAV = NAV.replace("<nav ", '<nav class="estate" ', 1)
 
 STANDING = "هذا شرح لما تقوله المصادر، وليس نصيحة طبية. لا تتخذ قرار فحص أو علاج بناءً عليه، واسأل طبيبك."
@@ -19,6 +20,37 @@ def a(url, text):
 
 def ld(obj):
     return '<script type="application/ld+json">%s</script>' % json.dumps(obj, ensure_ascii=False)
+
+I18N_SRC = "https://msalah3003-blip.github.io/i18n.js?v=7443d7a2"
+LANG_BAR = ('<nav class="ow-lang" aria-label="Language" dir="rtl" style="padding:10px 16px;'
+            'font:14px/1.6 system-ui,sans-serif;text-align:center;background:#eef3f5;color:#1a1a1a;'
+            'border-bottom:1px solid #dbe4e8"><span class="ow-lang-on" aria-current="true" '
+            'style="font-weight:700">العربية</span> · '
+            '<a href="%s?lang=en" hreflang="en" lang="en">English</a></nav>\n')
+# النسخة الإنجليزية لكل صفحة عربية (نفس ما يبنيه build_en.py)
+EN_MAP = {"index.html": "", "oxford-cari-heart.html": "oxford-cari-heart.html",
+          "microsoft-mai-dxo.html": "microsoft-mai-dxo.html", "mayo-redmod.html": "mayo-redmod.html",
+          "how-we-read.html": "how-we-read.html"}
+
+
+def layerize(fn, html):
+    """طبقة اللغة داخل المولّد نفسه: hreflang وشريط اللغة وسكربت i18n.js.
+
+    قبل كده كانت وسوم hreflang تُحقن في build_en.py بعد البناء، فأي تشغيل
+    لـ build.py وحده كان بيمسحها.
+    """
+    if fn not in EN_MAP:
+        return html
+    ar = BASE + ("" if fn == "index.html" else fn)
+    en = BASE + "en/" + EN_MAP[fn]
+    tags = ('<link rel="alternate" hreflang="ar" href="%s">\n'
+            '<link rel="alternate" hreflang="en" href="%s">\n'
+            '<link rel="alternate" hreflang="x-default" href="%s">\n'
+            '<script src="%s" defer></script>\n' % (ar, en, ar, I18N_SRC))
+    html = html.replace('<link rel="canonical"', tags + '<link rel="canonical"', 1)
+    html = html.replace('<body>\n', '<body>\n' + (LANG_BAR % en), 1)
+    return html
+
 
 def shell(fn, title, desc, body, crumbs, article=None):
     url = BASE + ("" if fn == "index.html" else fn)
@@ -34,7 +66,7 @@ def shell(fn, title, desc, body, crumbs, article=None):
                       "citation": article["cites"]})
     else:
         graph.append({"@context": "https://schema.org", "@type": "WebPage", "name": title, "url": url, "inLanguage": "ar", "dateModified": TODAY})
-    return ('<!doctype html>\n<html lang="ar" dir="rtl">\n<head>\n<meta charset="utf-8">\n<meta name="viewport" content="width=device-width,initial-scale=1">\n'
+    html = ('<!doctype html>\n<html lang="ar" dir="rtl">\n<head>\n<meta charset="utf-8">\n<meta name="viewport" content="width=device-width,initial-scale=1">\n'
             '<title>%s · عالم واحد</title>\n<meta name="description" content="%s">\n<link rel="canonical" href="%s">\n'
             '<meta property="og:title" content="%s"><meta property="og:description" content="%s"><meta property="og:type" content="article">\n'
             '<meta name="theme-color" content="#7a1f2b">\n<link rel="stylesheet" href="style.css">\n%s\n</head>\n<body>\n'
@@ -43,6 +75,7 @@ def shell(fn, title, desc, body, crumbs, article=None):
             '<footer class="site"><div class="wrap wide"><span>الذكاء والصحة · شرح بالمصدر</span><a href="how-we-read.html">كيف نقرأ ونصحّح</a><span class="spacer">آخر تحديث: %s</span></div></footer>\n'
             '%s\n\n%s\n</body>\n</html>\n') % (
         e(title), e(desc), url, e(title), e(desc), "\n".join(ld(g) for g in graph), body, TODAY_AR, NAV, OW)
+    return layerize(fn, html)
 
 def src_list(rows):
     return '<ol class="srcs">%s</ol>' % "".join(
@@ -294,6 +327,24 @@ pages = {
  "mayo-redmod.html": ("أداة مايو كلينك لكشف سرطان البنكرياس مبكرًا: ماذا قيس وما الذي لم يُقَس", "نموذج REDMOD من مايو كلينك: دراسة Gut بأثر رجعي على أشعة قديمة، حساسية 73 في المئة، ودقة إيجابية 36.2 في المئة في مجموعة اختبار غير ممثلة للواقع. شرح بالمصدر وليس نصيحة طبية.", p3, [("أداة مايو كلينك", "mayo-redmod.html")], {"h": "أداة مايو كلينك لاكتشاف سرطان البنكرياس مبكرًا: ماذا قيس وما الذي لم يُقَس", "cites": cites3}),
  "how-we-read.html": ("كيف نقرأ ونصحّح: قواعد الموقع وسجل التصحيحات", "قواعد موقع الذكاء والصحة: كل ادعاء بمصدره المقروء كاملًا، لا نصيحة طبية، ومربع تصحيح للمصدر الواحد.", how, [("كيف نقرأ", "how-we-read.html")], None),
 }
+LIVE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+PROTECT = ('rel="canonical"', 'rel="alternate"', 'class="ow-lang"', 'i18n.js',
+           'application/ld+json', 'nav.estate', 'id="ow-network"')
+
+
+def guard(fn, new_html):
+    """يرفض البناء لو الناتج هيمسح علامة موجودة في الصفحة المنشورة."""
+    live = os.path.join(LIVE, fn)
+    if not os.path.exists(live):
+        return
+    old = open(live, encoding="utf-8").read()
+    lost = [t for t in PROTECT if old.count(t) > new_html.count(t)]
+    if lost:
+        raise SystemExit("البناء هيمسح من %s: %s — وقف بدل ما يمسح." % (fn, ", ".join(lost)))
+
+
 for fn, (t, d, body, cr, art) in pages.items():
-    open(os.path.join(OUT, fn), "w", encoding="utf-8").write(shell(fn, t, d, body, cr, art))
+    html = shell(fn, t, d, body, cr, art)
+    guard(fn, html)
+    open(os.path.join(OUT, fn), "w", encoding="utf-8").write(html)
 print("built", len(pages))
