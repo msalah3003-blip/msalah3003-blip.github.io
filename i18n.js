@@ -61,6 +61,32 @@
   function pageLang(doc) { return norm(doc.documentElement.getAttribute('lang')) || 'ar'; }
 
   function store(key, val) { try { if (val === undefined) return localStorage.getItem(key); localStorage.setItem(key, val); } catch (e) { return null; } }
+  function sess(key, val) { try { if (val === undefined) return sessionStorage.getItem(key); sessionStorage.setItem(key, val); } catch (e) { return null; } }
+
+  /* absolute, trailing-slash-insensitive form of a URL, for comparing "am I already there?" */
+  function normUrl(u) {
+    var s = String(u || '').trim();
+    try { s = new URL(s, (root.document && root.document.location && root.document.location.href) || 'https://example.invalid/').href; } catch (e) {}
+    return norm(s).replace(/\/+$/, '');
+  }
+
+  /* the page we are on is the language version we want: nothing to do */
+  function alreadyThere(target, doc) {
+    var cur = normUrl(doc.location ? doc.location.href : '');
+    return !!target && !!cur && normUrl(target) === cur;
+  }
+
+  /* hop guard: refuse to bounce to the same URL twice inside a few seconds */
+  var HOP = 'ow_hop';
+  function hoppingBack(target, now) {
+    var raw = sess(HOP);
+    if (!raw) return false;
+    var parts = String(raw).split('|');
+    if (parts[0] !== normUrl(target)) return false;
+    var t = parseInt(parts[1], 10) || 0;
+    return (now - t) < 5000;
+  }
+  function markHop(target, now) { sess(HOP, normUrl(target) + '|' + now); }
 
   function banner(doc, alts, target, labels, onPick, onDismiss) {
     var bar = doc.createElement('div');
@@ -105,9 +131,22 @@
       return { action: 'follow-param', lang: norm(q) };
     }
 
-    /* 2. a stored choice is obeyed on every page of every property */
+    /* 2. a stored choice is obeyed on every page of every property.
+     *    An explicit choice always beats the browser language, and we never move a
+     *    reader who is already on that language's URL, nor bounce to a URL we just
+     *    sent them to. Those two guards are what keep an explicit choice from
+     *    turning into a redirect loop. */
+    var now = opts.now || Date.now();
     var stored = norm(store(STORE));
-    if (stored && alts[stored] && stored !== here) return { action: 'redirect-stored', lang: stored, to: alts[stored] };
+    if (stored && alts[stored] && stored !== here && !alreadyThere(alts[stored], doc) && !hoppingBack(alts[stored], now)) {
+      markHop(alts[stored], now);
+      return { action: 'redirect-stored', lang: stored, to: alts[stored] };
+    }
+
+    /* 2b. an explicit choice is final: once the reader has picked a language, the
+     *     browser language never moves them again. This is the line that stops the
+     *     loop where ow_lang says ar and the browser says en-US. */
+    if (stored) return { action: 'none', reason: 'stored-choice', lang: stored };
 
     /* 3. never move a crawler */
     if (isBot(nav)) return { action: 'none', reason: 'bot' };
@@ -120,7 +159,11 @@
 
     if (store(OPTOUT) === '1') return { action: 'none', reason: 'asked-before' };
 
-    if (mode === 'auto') return { action: 'redirect-detected', lang: best.code, to: alts[best.code] };
+    if (mode === 'auto') {
+      if (alreadyThere(alts[best.code], doc) || hoppingBack(alts[best.code], now)) return { action: 'none', reason: 'already-there' };
+      markHop(alts[best.code], now);
+      return { action: 'redirect-detected', lang: best.code, to: alts[best.code] };
+    }
 
     banner(doc, alts, best.code, opts.labels || {}, function (l) { store(STORE, l); },
            function () { store(OPTOUT, '1'); });
@@ -128,11 +171,27 @@
   }
 
 
+  /* a click on any language switcher link is an explicit choice: remember it, so the
+   * page we land on does not send the reader back to the language they just left. */
+  function wireSwitchers(doc) {
+    if (!doc || !doc.addEventListener) return;
+    doc.addEventListener('click', function (ev) {
+      var a = ev.target;
+      while (a && a.tagName !== 'A') a = a.parentNode;
+      if (!a || !a.getAttribute) return;
+      var hl = norm(a.getAttribute('hreflang'));
+      if (!hl) return;
+      var known = alternates(doc);
+      if (known[hl]) { store(STORE, hl); sess(HOP, ''); }
+    }, true);
+  }
+
   /* bootstrap: runs on every page that includes the script */
   function boot() {
     var mode = 'auto';
     var meta = root.document.querySelector('meta[name="ow-lang-mode"]');
     if (meta) mode = meta.getAttribute('content') || 'auto';
+    wireSwitchers(root.document);
     var r = run({ mode: mode });
     if (r && (r.action === 'redirect-stored' || r.action === 'redirect-detected') && r.to) {
       root.location.replace(r.to);
@@ -143,7 +202,7 @@
     else boot();
   }
 
-  var api = { pickLanguage: pickLanguage, isBot: isBot, alternates: alternates, pageLang: pageLang, run: run, STORE: STORE, OPTOUT: OPTOUT };
+  var api = { pickLanguage: pickLanguage, isBot: isBot, alternates: alternates, pageLang: pageLang, run: run, normUrl: normUrl, STORE: STORE, OPTOUT: OPTOUT };
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
   root.OW_I18N = api;
 })(typeof globalThis !== 'undefined' ? globalThis : this);
