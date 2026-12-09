@@ -492,3 +492,15 @@ Before this, canonical + the ow-lang bar + the i18n.js script lived only in the 
 - The currency unit is written EGP on the English page, the same call made on ratio.html, so it cannot be misread as pounds sterling.
 - Every figure in the worked example is unchanged: 200,000 EGP, 21% a year, 60 months, monthly rate 0.0175, instalment about 5,411, total about 324,640, interest 124,640. The "flat rate" warning is translated in full, including the point that a flat-rate instalment comes out higher by the same proportion.
 - adawatik is 5 of 10: age, bmi, currency, hijri, loan. Remaining: pregnancy, units, vat, words, zakat.
+
+## PER-PAGE NOTES: adawatik/vat.html, words.html, zakat.html (9 Dec 07:57) — adawatik is 10 of 10
+- vat: 51 strings, en 10,692 B, ar 11,840 B. Two calculators on one page (VAT add/extract and discount); the English script carries the two validation messages, the VAT result block and the discount block. Kept exactly: 14% default, the worked 1,140 → 1,000 + 140 example (and the point that the tax is NOT 14% of 1,140), the 25% on 500 example, Law 67 of 2016 and eta.gov.eg, 6 December 2026.
+- words: 43 strings, en 8,504 B, ar 9,433 B. The counter script has no Arabic literals at all (it only prints numbers), so the English page reuses it unchanged; the only edit was the textarea placeholder, which is an attribute and therefore invisible to extract.py: "اكتب أو الصق النص هنا..." → "Type or paste your text here...". CHECK PLACEHOLDERS BY HAND on every page, they never appear in the string list.
+- zakat: 51 strings, en 10,992 B, ar 12,342 B. English script carries the two errors, the nisab line, the reached/below branches and the lunar-year condition. Kept: 20 mithqal = 85 g of 21-carat, 2.5%, the worked example (150,000 − 20,000 against a 527,000 nisab at 6,200/g, needing 397,000 more), Dar al-Ifta and dar-alifta.org, 6 December 2026.
+- All six files verified served byte-identical with the correct cluster and app.js?v=2.
+- adawatik is COMPLETE: age, bmi, currency, hijri, loan, pregnancy, units, vat, words, zakat, plus the index.
+
+## DONE (9 Dec 08:00): the English adawatik index was linking to the Arabic tools
+- /adawatik/en/ linked every tool as /adawatik/<page>.html, i.e. the Arabic page. i18n.js redirects a human back to English from there, so a visitor did not notice, but the link graph from the English index pointed at the Arabic pages and every click cost a redirect hop.
+- Rewrote the ten tool links to /adawatik/en/<page>.html in en/index.html. about, contact, privacy and disclaimer stay on the Arabic URLs because no English versions of those four exist yet; that is a separate gap, not something to invent.
+- This is the same class of defect as a head that points at the wrong URL: the page is translated, the way into it is not.
