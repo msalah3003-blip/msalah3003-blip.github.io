@@ -413,3 +413,13 @@ Before this, canonical + the ow-lang bar + the i18n.js script lived only in the 
 - All 11 verified served byte-identical to the published file, each loading ../article.css with zero inline style blocks, and the three warm pages serving <body class="warm">.
 - OWED: no screenshot check yet. The cloud browser session dropped and was moved to a fresh browser twice during this pass (CDP reconnect failures, then a daemon timeout), so the evidence is structural rather than visual. Take one screenshot of /simple-science/en/climate-evidence.html and one of /simple-science/en/fridge-safety.html (warm) on a healthy lease, compare each against its Arabic counterpart, and only then call this closed.
 - The /en/ pages on the other properties have not been measured yet (adawatik, thikaa, awraq, akhbar, the rest). Run the same check per property before changing anything: inline style block vs stylesheet link, and the body class.
+
+## MEASURED (9 Dec 07:00): adawatik's /en/ pages — the stylesheet is fine, the calculator is the work
+- adawatik is its own repo. Every Arabic page loads /adawatik/style.css with no inline style block, so a new en page inherits the same stylesheet from the head. There is nothing to unify here. index already has an en page.
+- The 10 pages (age, bmi, currency, hijri, loan, pregnancy, units, vat, words, zakat) have no en page at all, so this is straight translation work, not a stylesheet fix.
+- BUT they are not shaped like mozakra's lessons. Each page carries its calculator output inside an inline <script>, with the result sentences and the weekday names written in Arabic there (age.html alone has 228 Arabic characters in that script), and the shared /adawatik/app.js holds the Arabic month names plus dateAr and hijriAr. Translating only the HTML would publish a page whose buttons are English and whose answers come back Arabic.
+- So the adawatik stage needs, in this order:
+  1. app.js made language-aware the way mozakra's quiz app.js was: read document.documentElement.lang, keep every Arabic string byte-identical, add English month names plus an English date formatter and an English Hijri formatter (en-u-ca-islamic-umalqura), and bump the ?v= on the pages that load it. Run node --check, and confirm the Arabic pages still print the same output.
+  2. Per page, translate the inline script's result sentences and weekday names behind the same language check.
+  3. Then the HTML strings, the JSON-LD name and its inLanguage, and the hreflang pair, through i18n-build.py.
+- Do not publish a page whose HTML is English while its calculator still answers in Arabic. That is the same "looks translated, is not" defect the quiz blob caused on mozakra.
