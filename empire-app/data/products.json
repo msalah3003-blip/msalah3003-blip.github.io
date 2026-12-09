@@ -1,6 +1,6 @@
 {
  "schema": "empire.products/1",
- "generated_at": "2026-12-09T22:09:21+02:00",
+ "generated_at": "2026-12-09T22:22:09+02:00",
  "feed": "https://msalah3003-blip.github.io/empire-app/data/products.json",
  "note_ar": "جرد منتجات مصنعة/قابلة للتصنيع تنفع تتباع من مصر. كل رقم معاه رابطه ووقت قراءته. أي رقم مفيش له مصدر مقروء = null وسببه في gaps، والتطبيق يعرضه «غير متاح». البحث بس: مفيش شراء ولا تواصل مع أي مورد ولا حجز تصنيع.",
  "fx": {
@@ -11,8 +11,8 @@
  },
  "counts": {
   "products": 20,
-  "with_cost": 6,
-  "with_margin": 3,
+  "with_cost": 8,
+  "with_margin": 6,
   "with_demand_signal": 18
  },
  "products": [
@@ -52,16 +52,22 @@
     "note_ar": "سعر بيع تجزئة أمريكي لشنطة تويت POD بعد الشحن (مرجع سعري للتجزئة مش تكلفة)"
    },
    "cost": {
-    "unit_egp_min": 21,
-    "unit_egp_max": 46,
-    "basis": "china_fob",
-    "moq": 1000,
-    "source_url": "https://ai-mich.en.made-in-china.com/product/DfrYavsuglkq/China-AI-MICH-Promotional-Bag-Eco-friendly-Custom-logo-Natural-plain-Cotton-Canvas-Shopping-Tote-Bag.html",
+    "unit_egp_min": 98.0,
+    "unit_egp_max": 98.0,
+    "basis": "egypt_pod",
+    "moq": 1,
+    "source_url": "https://www.zinkprint.co/en/products/6404a00984423400115e0342",
     "source_kind": "search_excerpt",
-    "read_at": "2026-12-09T22:00:00+02:00",
-    "note_ar": "FOB من الصين 0.39–0.85 دولار عند 1000 قطعة، محوّلة بـ 53.98 جنيه/دولار؛ التغليف والشحن والجمارك مش داخلين"
+    "read_at": "2026-12-09T22:22:09+02:00",
+    "note_ar": "98 جنيه شنطة قماش دك مطبوعة سابليميشن من خدمة طباعة مصرية بالطلب (Zink)؛ السعر من نتيجة بحث لأن الصفحة نفسها مش مقروءة آليًا. الطباعة داخلة، الشحن مش داخل."
    },
-   "margin": null,
+   "margin": {
+    "local_pct_low": 51.0,
+    "local_pct_high": 59.2,
+    "formula_ar": "(سعر البيع - تكلفة الوحدة) ÷ سعر البيع، على أرخص وأغلى سعر معروض",
+    "price_basis_ar": "سعر بيع شنطة مطبوعة على خدمة طباعة مصرية: 200 جنيه (Printly، صفحة مقروءة) و240 جنيه (Printly homepage). أسعار جوميا 79–178 جنيه لشنط سادة مش مطبوعة، فمش أساس للمقارنة.",
+    "excludes_ar": "قبل الشحن وعمولة المنصة والتسويق؛ التكلفة من خدمة POD مش من مصنع"
+   },
    "competitors": [
     {
      "name": "SHEIN على جوميا",
@@ -88,12 +94,24 @@
    ],
    "gaps": [
     {
-     "field": "margin",
-     "reason_ar": "نطاق سعر التجزئة واسع (أحجام وخامات مختلفة) والتكلفة لمقاس واحد، فمفيش هامش محسوب"
+     "field": "cost_factory",
+     "reason_ar": "مفيش سعر معلن مقروء لمصنع قماش مصري بالجملة؛ المتاح سعر خدمة طباعة بالطلب (98 جنيه للقطعة) وسعر FOB صيني"
     },
     {
-     "field": "cost_egypt",
-     "reason_ar": "مفيش سعر معلن مقروء لمصنع مصري للشنطة القماش"
+     "field": "shipping_cost",
+     "reason_ar": "مفيش رقم مقروء لشحن الشنطة داخل مصر"
+    }
+   ],
+   "cost_alt": [
+    {
+     "unit_egp_min": 21,
+     "unit_egp_max": 46,
+     "basis": "china_fob",
+     "moq": 1000,
+     "source_url": "https://ai-mich.en.made-in-china.com/product/DfrYavsuglkq/China-AI-MICH-Promotional-Bag-Eco-friendly-Custom-logo-Natural-plain-Cotton-Canvas-Shopping-Tote-Bag.html",
+     "source_kind": "search_excerpt",
+     "read_at": "2026-12-09T22:00:00+02:00",
+     "note_ar": "FOB من الصين 0.39–0.85 دولار عند 1000 قطعة، محوّلة بـ 53.98 جنيه/دولار؛ التغليف والشحن والجمارك مش داخلين"
     }
    ]
   },
@@ -164,12 +182,9 @@
     {
      "field": "margin",
      "reason_ar": "أسعار جوميا لأحجام مختلفة (شمعة 80 جم مقابل 75 جم بشمع عود) والتكلفة لمقاس واحد، فمفيش هامش محسوب"
-    },
-    {
-     "field": "price_export",
-     "reason_ar": "مفيش سعر تصدير مقروء لهذا المنتج في هذا الإصدار"
     }
-   ]
+   ],
+   "cost_alt": []
   },
   {
    "id": "ceramic-mug",
@@ -198,8 +213,23 @@
     "note_ar": "أسعار جوميا للمج السيراميك"
    },
    "price_export": null,
-   "cost": null,
-   "margin": null,
+   "cost": {
+    "unit_egp_min": 240.0,
+    "unit_egp_max": 240.0,
+    "basis": "egypt_pod",
+    "moq": 1,
+    "source_url": "https://printlyeg.com/products/classic-mug",
+    "source_kind": "page_read",
+    "read_at": "2026-12-09T22:22:09+02:00",
+    "note_ar": "240 جنيه مج سيراميك أبيض مطبوع من خدمة طباعة مصرية (Printly)، الطباعة داخلة والشحن مش داخل"
+   },
+   "margin": {
+    "local_pct_low": 4.0,
+    "local_pct_high": 40.0,
+    "formula_ar": "(سعر البيع - تكلفة الوحدة) ÷ سعر البيع، على أرخص وأغلى سعر معروض",
+    "price_basis_ar": "أسعار جوميا للمج 250–400 جنيه",
+    "excludes_ar": "قبل الشحن وعمولة المنصة والتسويق"
+   },
    "competitors": [
     {
      "name": "Crazy Art",
@@ -220,18 +250,15 @@
    ],
    "gaps": [
     {
-     "field": "cost",
-     "reason_ar": "مفيش سعر تصنيع مقروء لمج سيراميك في مصر (المصانع مش ناشرة أسعار)"
+     "field": "cost_factory",
+     "reason_ar": "مفيش سعر مقروء لمج من مصنع سيراميك مصري بالجملة؛ المتاح سعر خدمة طباعة بالطلب (240 جنيه)"
     },
     {
-     "field": "margin",
-     "reason_ar": "الهامش محتاج تكلفة الوحدة وهي غير متاحة"
-    },
-    {
-     "field": "price_export",
-     "reason_ar": "مفيش سعر تصدير مقروء لهذا المنتج في هذا الإصدار"
+     "field": "margin_note",
+     "reason_ar": "الهامش ضعيف على أرخص سعر (4%) لأن تكلفة الطباعة بالطلب قريبة من سعر السوق"
     }
-   ]
+   ],
+   "cost_alt": []
   },
   {
    "id": "linen-sheet-set",
@@ -289,12 +316,9 @@
     {
      "field": "margin",
      "reason_ar": "الهامش محتاج تكلفة المتر والتشغيل وهي غير متاحة"
-    },
-    {
-     "field": "price_export",
-     "reason_ar": "مفيش سعر تصدير مقروء لهذا المنتج في هذا الإصدار"
     }
-   ]
+   ],
+   "cost_alt": []
   },
   {
    "id": "egyptian-cotton-towel-set",
@@ -358,12 +382,9 @@
     {
      "field": "margin",
      "reason_ar": "الهامش محتاج سعر الجملة"
-    },
-    {
-     "field": "price_export",
-     "reason_ar": "مفيش سعر تصدير مقروء لهذا المنتج في هذا الإصدار"
     }
-   ]
+   ],
+   "cost_alt": []
   },
   {
    "id": "leather-cardholder",
@@ -428,12 +449,9 @@
     {
      "field": "margin",
      "reason_ar": "الأسعار المعروضة على جوميا مش محددة المقاس/الجلد، والتكلفة FOB صيني؛ الهامش محتاج مقارنة على نفس المنتج"
-    },
-    {
-     "field": "price_export",
-     "reason_ar": "مفيش سعر تصدير مقروء لهذا المنتج في هذا الإصدار"
     }
-   ]
+   ],
+   "cost_alt": []
   },
   {
    "id": "prayer-mat",
@@ -488,6 +506,12 @@
      "platform": "rowadelshareq.com",
      "url": "https://rowadelshareq.com/clothing/carpet-005",
      "note_ar": "سعر FOB معلن 12 دولار، حد أدنى للطلب مذكور على الصفحة"
+    },
+    {
+     "name": "Grand Bed Egypt",
+     "platform": "expoegypt.gov.eg",
+     "url": "http://www.expoegypt.gov.eg/products/i/",
+     "note_ar": "ملف على بوابة الصادرات المصرية، أقل كمية 2500 قطعة"
     }
    ],
    "gaps": [
@@ -499,7 +523,8 @@
      "field": "margin",
      "reason_ar": "الهامش محتاج تكلفة الوحدة"
     }
-   ]
+   ],
+   "cost_alt": []
   },
   {
    "id": "modal-hijab-scarf",
@@ -557,12 +582,9 @@
     {
      "field": "margin",
      "reason_ar": "الهامش محتاج سعر المتر والتشغيل"
-    },
-    {
-     "field": "price_export",
-     "reason_ar": "مفيش سعر تصدير مقروء لهذا المنتج في هذا الإصدار"
     }
-   ]
+   ],
+   "cost_alt": []
   },
   {
    "id": "macrame-wall-hanging",
@@ -620,12 +642,9 @@
     {
      "field": "margin",
      "reason_ar": "الهامش محتاج تكلفة الخيط والشغل"
-    },
-    {
-     "field": "price_export",
-     "reason_ar": "مفيش سعر تصدير مقروء لهذا المنتج في هذا الإصدار"
     }
-   ]
+   ],
+   "cost_alt": []
   },
   {
    "id": "olive-oil-soap-bar",
@@ -669,7 +688,7 @@
     "local_pct_low": 92.2,
     "local_pct_high": 92.2,
     "formula_ar": "(سعر البيع - تكلفة الوحدة) ÷ سعر البيع، بأرخص وأغلى تكلفة مقروءة",
-    "price_basis_egp": 55,
+    "price_basis_ar": "سعر البيع المستخدم في الحساب: 55 جنيه",
     "excludes_ar": "قبل التغليف والطباعة والشحن وعمولة المنصة والتسويق؛ التكلفة غير مغلفة"
    },
    "competitors": [
@@ -698,12 +717,9 @@
     {
      "field": "shipping_cost",
      "reason_ar": "مفيش رقم مقروء لتكلفة الشحن داخل مصر أو للخارج"
-    },
-    {
-     "field": "price_export",
-     "reason_ar": "مفيش سعر تصدير مقروء لهذا المنتج في هذا الإصدار"
     }
-   ]
+   ],
+   "cost_alt": []
   },
   {
    "id": "evil-eye-bracelet",
@@ -761,12 +777,9 @@
     {
      "field": "margin",
      "reason_ar": "الهامش محتاج تكلفة الخامات"
-    },
-    {
-     "field": "price_export",
-     "reason_ar": "مفيش سعر تصدير مقروء لهذا المنتج في هذا الإصدار"
     }
-   ]
+   ],
+   "cost_alt": []
   },
   {
    "id": "printed-phone-case",
@@ -809,7 +822,7 @@
     "local_pct_low": 42.2,
     "local_pct_high": 42.2,
     "formula_ar": "(سعر البيع - تكلفة الوحدة) ÷ سعر البيع، بأرخص وأغلى تكلفة مقروءة",
-    "price_basis_egp": 225,
+    "price_basis_ar": "سعر البيع المستخدم في الحساب: 225 جنيه",
     "excludes_ar": "قبل الشحن وعمولة المنصة والتسويق"
    },
    "competitors": [
@@ -840,12 +853,9 @@
     {
      "field": "demand_value",
      "reason_ar": "مفيش رقم بيع مقروء للكفر على أمازون مصر"
-    },
-    {
-     "field": "price_export",
-     "reason_ar": "مفيش سعر تصدير مقروء لهذا المنتج في هذا الإصدار"
     }
-   ]
+   ],
+   "cost_alt": []
   },
   {
    "id": "resin-keychain",
@@ -902,12 +912,9 @@
     {
      "field": "margin",
      "reason_ar": "الهامش محتاج تكلفة الخامات"
-    },
-    {
-     "field": "price_export",
-     "reason_ar": "مفيش سعر تصدير مقروء لهذا المنتج في هذا الإصدار"
     }
-   ]
+   ],
+   "cost_alt": []
   },
   {
    "id": "printed-cushion-cover",
@@ -937,8 +944,23 @@
     "note_ar": "39–50 جنيه على Malaika Linens، و320 جنيه على Serat، و499–649 جنيه على أمازون"
    },
    "price_export": null,
-   "cost": null,
-   "margin": null,
+   "cost": {
+    "unit_egp_min": 380.0,
+    "unit_egp_max": 380.0,
+    "basis": "egypt_pod",
+    "moq": 1,
+    "source_url": "https://printlyeg.com/products/cushion-40x40",
+    "source_kind": "page_read",
+    "read_at": "2026-12-09T22:22:09+02:00",
+    "note_ar": "380 جنيه كيس مخدة 40×40 مطبوع من خدمة طباعة مصرية (Printly). رقم البحث القديم كان 150 جنيه والصفحة الحية بتقول 380، فالمعتمد هو 380."
+   },
+   "margin": {
+    "local_pct_low": -18.8,
+    "local_pct_high": 41.4,
+    "formula_ar": "(سعر البيع - تكلفة الوحدة) ÷ سعر البيع، على أرخص وأغلى سعر معروض",
+    "price_basis_ar": "أسعار السوق: 320 جنيه على Serat، و499–649 جنيه على أمازون مصر",
+    "excludes_ar": "قبل الشحن وعمولة المنصة والتسويق"
+   },
    "competitors": [
     {
      "name": "Malaika Linens",
@@ -959,18 +981,11 @@
    ],
    "gaps": [
     {
-     "field": "cost",
-     "reason_ar": "مفيش سعر مقروء للكيس من مصنع"
-    },
-    {
-     "field": "margin",
-     "reason_ar": "الهامش محتاج تكلفة الوحدة"
-    },
-    {
-     "field": "price_export",
-     "reason_ar": "مفيش سعر تصدير مقروء لهذا المنتج في هذا الإصدار"
+     "field": "margin_note",
+     "reason_ar": "الهامش سالب على أرخص سعر في السوق (320 جنيه) لأن الطباعة بالطلب أغلى من كيس مخدة جاهز مطبوع بالمصنع"
     }
-   ]
+   ],
+   "cost_alt": []
   },
   {
    "id": "linen-apron",
@@ -1028,12 +1043,9 @@
     {
      "field": "margin",
      "reason_ar": "الهامش محتاج التكلفة"
-    },
-    {
-     "field": "price_export",
-     "reason_ar": "مفيش سعر تصدير مقروء لهذا المنتج في هذا الإصدار"
     }
-   ]
+   ],
+   "cost_alt": []
   },
   {
    "id": "montessori-busy-board",
@@ -1097,12 +1109,9 @@
     {
      "field": "margin",
      "reason_ar": "الهامش محتاج التكلفة"
-    },
-    {
-     "field": "price_export",
-     "reason_ar": "مفيش سعر تصدير مقروء لهذا المنتج في هذا الإصدار"
     }
-   ]
+   ],
+   "cost_alt": []
   },
   {
    "id": "satin-scrunchie-set",
@@ -1159,12 +1168,9 @@
     {
      "field": "margin",
      "reason_ar": "الهامش محتاج تكلفة المتر والتشغيل"
-    },
-    {
-     "field": "price_export",
-     "reason_ar": "مفيش سعر تصدير مقروء لهذا المنتج في هذا الإصدار"
     }
-   ]
+   ],
+   "cost_alt": []
   },
   {
    "id": "crochet-baby-set",
@@ -1222,12 +1228,9 @@
     {
      "field": "margin",
      "reason_ar": "الهامش محتاج تكلفة الخيوط والشغل"
-    },
-    {
-     "field": "price_export",
-     "reason_ar": "مفيش سعر تصدير مقروء لهذا المنتج في هذا الإصدار"
     }
-   ]
+   ],
+   "cost_alt": []
   },
   {
    "id": "printed-cotton-tshirt",
@@ -1271,7 +1274,7 @@
     "local_pct_low": 60.8,
     "local_pct_high": 88.2,
     "formula_ar": "(سعر البيع - تكلفة الوحدة) ÷ سعر البيع، بأرخص وأغلى تكلفة مقروءة",
-    "price_basis_egp": 510,
+    "price_basis_ar": "سعر البيع المستخدم في الحساب: 510 جنيه",
     "excludes_ar": "قبل الشحن وعمولة المنصة والتسويق؛ لو السعر مش شامل التيشيرت الفاضي الهامش أقل"
    },
    "competitors": [
@@ -1302,12 +1305,9 @@
     {
      "field": "cost_scope",
      "reason_ar": "سعر الـ60–200 جنيه هو سعر طباعة بالجملة، ومش مؤكد إنه شامل التيشيرت"
-    },
-    {
-     "field": "price_export",
-     "reason_ar": "مفيش سعر تصدير مقروء لهذا المنتج في هذا الإصدار"
     }
-   ]
+   ],
+   "cost_alt": []
   },
   {
    "id": "stainless-name-necklace",
@@ -1369,38 +1369,34 @@
     {
      "field": "margin",
      "reason_ar": "الهامش محتاج التكلفة"
-    },
-    {
-     "field": "price_export",
-     "reason_ar": "مفيش سعر تصدير مقروء لهذا المنتج في هذا الإصدار"
     }
-   ]
+   ],
+   "cost_alt": []
   }
  ],
  "hour_suggestion": {
-  "decided_at": "2026-12-09T22:09:21+02:00",
-  "product_id": "olive-oil-soap-bar",
-  "name_ar": "بار صابون زيت زيتون 100–125 جم",
-  "what_ar": "بار صابون زيت زيتون مغلف بورق مطبوع، 100–125 جم، بريحة واحدة أو اتنين، بيع فردي وباقات 3 و6 قطع.",
-  "make_cost_egp": 4.3,
-  "make_cost_basis_ar": "4.30 جنيه للبار من صانع صابون في 6 أكتوبر، أقل كمية 50 بار (مقتبس من نتيجة بحث، يتأكد بقراءة الصفحة قبل أي طلب)",
-  "make_cost_source_url": "https://www.salons10.com/EG/Cairo/361286583958255/Olive-Oil-Soap-Bars",
-  "sell_price_egp": 55.0,
-  "sell_price_basis_ar": "55 جنيه على جوميا و57 جنيه على موقع Nabulsi Shaheen لبار 125 جم؛ وأمازون مصر بتبيع باقة 10 قطع بـ130 جنيه (13 جنيه للبار)",
-  "sell_price_source_url": "https://www.jumia.com.eg/nabulsi-shaheen-100-olive-oil-soap-134601205.html",
-  "gross_margin_pct": 92.2,
-  "gross_margin_note_ar": "قبل التغليف والطباعة والشحن وعمولة المنصة والتسويق؛ الرقم بعدهم أقل",
-  "audience_ar": "نساء 25–45 بيدوروا على طبيعي/بشرة حساسة، وهدايا صغيرة، ومصر والخليج",
-  "why_now_ar": "أمازون مصر: باقة 10 قطع عليها 400+ شراء في الشهر الماضي وباقة 6 قطع 200+، وسوق الصابون العضوي عالميًا 490.6 مليون دولار في 2026 بنمو 8.6% سنويًا. أرخص مدخل تصنيع في الجرد كله (4.30 جنيه للبار) وأعلى هامش قبل التغليف.",
-  "next_hour_ar": "قراءة صفحة المورد للتأكد من سعر الـ4.30 جنيه وحد الطلب، وسعر ورق التغليف والاستيكر، وسعر شحن بار 125 جم داخل مصر — قبل أي كلام عن مبلغ أو مورد.",
-  "deadline": "2026-12-09T23:09:21+02:00",
+  "decided_at": "2026-12-09T22:22:09+02:00",
+  "product_id": "cotton-tote-bag",
+  "name_ar": "شنطة قماش تويت مطبوعة",
+  "what_ar": "شنطة قماش دك/كانفاس 35×40 سم مطبوعة تصميم واحد، بجيب داخلي صغير، تتباع كشنطة يومية أو هدية أو شنطة ماركة صغيرة.",
+  "make_cost_egp": 98.0,
+  "make_cost_basis_ar": "98 جنيه للشنطة المطبوعة من خدمة طباعة مصرية بالطلب (Zink، سابليميشن، الطباعة داخلة، الشحن مش داخل). مقتبس من نتيجة بحث، يتأكد على الصفحة قبل أي طلب.",
+  "make_cost_source_url": "https://www.zinkprint.co/en/products/6404a00984423400115e0342",
+  "sell_price_egp": 200.0,
+  "sell_price_basis_ar": "200 جنيه سعر بيع شنطة قماش مطبوعة DTF على خدمة طباعة مصرية تانية (Printly، صفحة مقروءة)، و240 جنيه على صفحتهم الرئيسية. جوميا بتبيع الشنطة السادة 79–178 جنيه، فالسعر ده للمطبوعة.",
+  "sell_price_source_url": "https://printlyeg.com/products/canvas-tote-dtf",
+  "gross_margin_pct": 51.0,
+  "gross_margin_note_ar": "قبل الشحن وعمولة المنصة والتسويق؛ لو الشحن 40–60 جنيه الهامش الصافي يقل حوالي 20–30 نقطة",
+  "audience_ar": "طلبة وجامعات، هدايا، ماركات صغيرة عايزة شنط بهويتها، سياحة",
+  "why_now_ar": "الرقم اللي اتأكد الساعة دي: تكلفة تصنيع مصرية بالطلب 98 جنيه للشنطة المطبوعة (مش FOB صيني ولا استيراد)، والسوق بيبيعها 200–240 جنيه، وأمازون مصر فيه إعلان شنطة تويت عليه 50+ شراء في الشهر الماضي. أول منتج في الجرد بقى له هامش محسوب على تصنيع مصري مش على استيراد.",
+  "next_hour_ar": "قراءة صفحة Zink للتأكد من الـ98 جنيه ووقت الإنتاج، وسعر شحن شنطة 200–300 جرام داخل مصر، وسعر مصنع قماش مصري بالجملة (1000 قطعة) لمقارنة التصنيع بالجملة مع الطباعة بالطلب.",
+  "deadline": "2026-12-09T23:22:09+02:00",
   "status": "research_only",
   "sources": [
-   "https://www.amazon.eg/s?k=olive+oil+soap+bar",
-   "https://www.grandviewresearch.com/industry-analysis/organic-soaps-market",
-   "https://www.jumia.com.eg/nabulsi-shaheen-100-olive-oil-soap-134601205.html",
-   "https://nabulsishaheen.com/products/nabulsi-shaheen-100-olive-oil-soap-125g-traditional-natural-soap",
-   "https://www.salons10.com/EG/Cairo/361286583958255/Olive-Oil-Soap-Bars"
+   "https://www.zinkprint.co/en/products/6404a00984423400115e0342",
+   "https://printlyeg.com/products/canvas-tote-dtf",
+   "https://www.jumia.com.eg/catalog/?q=tote%20bag",
+   "https://www.amazon.eg/s?k=cotton+tote+bag"
   ]
  }
 }
