@@ -1,8 +1,8 @@
 {
  "schema": "empire.register/1",
- "register_generation": 29,
- "generated_at": "2026-12-09T01:45:52+00:00",
- "note_ar": "الجيل 29: الصفوف بقت تقول إزاي الحساب بيدخل، مش بس هل في كلمة سر في الخزنة. اتضاف حقل login_method: 21 صف قنوات يوتيوب ومدونات Blogger بيدخلوا بحساب Google (m.salah3003@gmail.com)، وLeonardo AI login كمان بحساب Google؛ Clarity login وSuperprof login وSubstack login (email code) دخولهم بكود على الميل؛ Dhawwi login وPlayground AI login وOutlier (email link) دخولهم برابط على الميل؛ وCanva login بقى له كلمة سر في الخزنة، فبقى معلّم «كلمة محفوظة». يعني الصف اللي بيدخل بجوجل أو بكود مش «ناقص كلمة سر»: طريقة دخوله مكتوبة في الصف. الحالات والأرقام ما اتغيّرتش: 164 صف، 124 عليهم كلمة في الخزنة، 40 من غيرها، ومفيش صف اتشال.",
+ "register_generation": 30,
+ "generated_at": "2026-12-09T01:48:01+00:00",
+ "note_ar": "الجيل 27: كل صف بقى معاه handle منظّم (المضيف والمسار، من غير https ولا www ولا / في الآخر)، وستة صفوف أصول اندمجت في صفوفها: Rumble و Reddit و Medium و Dailymotion (صفين) وإنستجرام. العدد نزل من 170 لـ165 لأنه كان فيه صف واحد بيتحسب مرتين، مش لأن حساب اختفى. | جيل 28: كل صف معاه login_method (باسورد / كود على الميل / رابط على الميل / دخول بجوجل) و login_method_source. اللي بيدخل بجوجل أو بكود أو برابط مش بيتحسب ناقص باسورد. الفاضي = الطريقة مش مقروءة. | جيل 29: login_method اتضاف، والتعيينات المقبولة اتكتبت (12 صف)، وسناب شات أخد خط الإعلانات المدفوعة من غير وظيفة لحد ما يرد صاحبه. جيل 28 كان بتاع خط الأبليكيشن (has_password_in_vault) واتنقل هنا كمان. | جيل 30: ده محتوى جيل 29 من خط السجل زي ما هو (login_method وlogin_method_source والتعيينات)، اتنشر كجيل 30 بعد ما كان جيل 29 نسخة مؤقتة بحقل login_method بالإنجليزي. وحقل has_password_in_vault اتشال من الملف خلاص: بيتحسب من login_method، وبيبقاله باسورد بس لما الطريقة «باسورد».",
  "counts": {
   "total": 164,
   "in_line": 58,
@@ -17,15 +17,25 @@
    "asset": 50
   },
   "unconfirmed": 1,
-  "with_reason": 19
+  "with_reason": 19,
+  "login_method": {
+   "باسورد": 134,
+   "كود على الميل": 3,
+   "رابط على الميل": 3,
+   "دخول بجوجل": 22,
+   "None": 2
+  },
+  "not_missing_password": 28,
+  "login_method_unknown": 2,
+  "with_line": 65,
+  "with_function": 12
  },
  "changes_ar": [
   "handle اتضاف لكل صف.",
   "اندمج: Dailymotion (أصل) + دايلي موشن في Dailymotion (msalah3003).",
   "اندمج: Rumble في Rumble (MohamedSala7oo)، وReddit في Reddit login، وMedium في Medium (mohamedsala7oo)، وإنستجرام في Instagram login (mohamedsala77o).",
   "صفوف الأصول كانت «في خط» وصفوف السجل «موقوف/محجوب/مش مقروء». الحالة الباقية هي حالة صف السجل، وحالة الأصل محفوظة في merged_rows جوه الصف.",
-  "الجيل 28: 19 صف اتعلّموا has_password_in_vault بعد قبول سجل الخزنة بالمضيف أو بالحساب اللي بيدخلوا بيه: صفحة فيسبوك 1، صفحة فيسبوك 2، صفحة فيسبوك 3، صفحة فيسبوك 4، صفحة فيسبوك 5، صفحة فيسبوك 6، صفحة فيسبوك 7، صفحة فيسبوك 8، صفحة فيسبوك 9، صفحة فيسبوك 10, Facebook (حساب شخصي), Instagram login (mohamedsala77o), Tumblr (m.salah3003), تمبلر, X, بينترست, بلوسكاي, LinkedIn, تيك توك. الصفوف الـ41 الباقية من غير كلمة في الخزنة زي ما هي.",
-  "الجيل 29: حقل login_method اتحط على 28 صف (google 22 منهم بحساب m.salah3003@gmail.com، email_code 3، email_link 3)، وCanva login بقى has_password_in_vault=true بعد ما كلمة السر اتخزنت في الخزنة."
+  "الجيل 30: اتنشر جيل 29 من خط السجل (login_method، login_method_source، google_account، والتعيينات: 65 صف في خط و12 بوصف وظيفة)، وhas_password_in_vault اتشال من كل صف لأنه بيتحسب من login_method."
  ],
  "accounts": [
   {
@@ -39,7 +49,8 @@
    "source": "register gen 21",
    "group": "register_only",
    "handle": "99designs.com",
-   "has_password_in_vault": true
+   "login_method": "باسورد",
+   "login_method_source": "vault: الإدخال فيه باسورد متخزن"
   },
   {
    "name": "AdMaven publisher",
@@ -56,7 +67,8 @@
    "reason_read_at": "2026-12-09T02:11:00+02:00",
    "reason_source": "خط الإيقاظ، الدفعة الأولى (مجموعة الأموال)",
    "handle": "ad-maven.com",
-   "has_password_in_vault": true
+   "login_method": "باسورد",
+   "login_method_source": "vault: الإدخال فيه باسورد متخزن"
   },
   {
    "name": "Admitad publisher",
@@ -74,7 +86,8 @@
    "reason_source": "دخول فعلي من المتصفح (config-c) بالخزنة",
    "login_note": "العنوان الصح اتقرأ من زرار Login في admitad.com: store.admitad.com/en/sso/login/ ثم Keycloak على login.mitgo.com/auth/realms/users. العنوان القديم login.mitgo.com بالجذر كان بيفتح موقع الشركة.",
    "handle": "admitad.com",
-   "has_password_in_vault": true
+   "login_method": "باسورد",
+   "login_method_source": "vault: الإدخال فيه باسورد متخزن"
   },
   {
    "name": "Adobe login",
@@ -87,7 +100,8 @@
    "source": "register gen 21",
    "group": "register_only",
    "handle": "adobe.com",
-   "has_password_in_vault": true
+   "login_method": "باسورد",
+   "login_method_source": "vault: الإدخال فيه باسورد متخزن"
   },
   {
    "name": "Adsterra publisher",
@@ -104,7 +118,8 @@
    "reason_read_at": "2026-12-09T02:11:00+02:00",
    "reason_source": "خط الإيقاظ، الدفعة الأولى (مجموعة الأموال)",
    "handle": "adsterra.com",
-   "has_password_in_vault": true
+   "login_method": "باسورد",
+   "login_method_source": "vault: الإدخال فيه باسورد متخزن"
   },
   {
    "name": "Alamy login",
@@ -117,7 +132,8 @@
    "source": "register gen 21",
    "group": "register_only",
    "handle": "alamy.com",
-   "has_password_in_vault": true
+   "login_method": "باسورد",
+   "login_method_source": "vault: الإدخال فيه باسورد متخزن"
   },
   {
    "name": "Amaze Commerce",
@@ -130,7 +146,8 @@
    "source": "register gen 21",
    "group": "register_only",
    "handle": "amazecommerce.com",
-   "has_password_in_vault": true
+   "login_method": "باسورد",
+   "login_method_source": "vault: الإدخال فيه باسورد متخزن"
   },
   {
    "name": "AmazingTalker",
@@ -143,7 +160,8 @@
    "source": "register gen 21",
    "group": "register_only",
    "handle": "amazingtalker.com",
-   "has_password_in_vault": true
+   "login_method": "باسورد",
+   "login_method_source": "vault: الإدخال فيه باسورد متخزن"
   },
   {
    "name": "Appen login",
@@ -156,7 +174,8 @@
    "source": "register gen 21",
    "group": "register_only",
    "handle": "appen.com",
-   "has_password_in_vault": true
+   "login_method": "باسورد",
+   "login_method_source": "vault: الإدخال فيه باسورد متخزن"
   },
   {
    "name": "Awin",
@@ -173,7 +192,8 @@
    "reason_read_at": "2026-12-09T02:11:00+02:00",
    "reason_source": "خط الإيقاظ، الدفعة الأولى (مجموعة الأموال)",
    "handle": "awin.com",
-   "has_password_in_vault": true
+   "login_method": "باسورد",
+   "login_method_source": "vault: الإدخال فيه باسورد متخزن"
   },
   {
    "name": "beehiiv",
@@ -186,7 +206,8 @@
    "source": "register gen 21",
    "group": "register_only",
    "handle": "beehiiv.com",
-   "has_password_in_vault": true
+   "login_method": "باسورد",
+   "login_method_source": "vault: الإدخال فيه باسورد متخزن"
   },
   {
    "name": "Bitly login",
@@ -199,7 +220,8 @@
    "source": "register gen 21",
    "group": "register_only",
    "handle": "bitly.com",
-   "has_password_in_vault": true
+   "login_method": "باسورد",
+   "login_method_source": "vault: الإدخال فيه باسورد متخزن"
   },
   {
    "name": "Bluesky (m.salah3003)",
@@ -212,7 +234,8 @@
    "source": "register gen 21",
    "group": "register_only",
    "handle": "bsky.app",
-   "has_password_in_vault": true
+   "login_method": "باسورد",
+   "login_method_source": "vault: الإدخال فيه باسورد متخزن"
   },
   {
    "name": "Canva login",
@@ -225,8 +248,8 @@
    "source": "register gen 21",
    "group": "register_only",
    "handle": "canva.com",
-   "login_method": "password",
-   "has_password_in_vault": true
+   "login_method": "باسورد",
+   "login_method_source": "read: باسورد اتعمل على الموقع الليلة واتخزن في الڤولت"
   },
   {
    "name": "CJ Affiliate login",
@@ -234,7 +257,7 @@
    "state": "غير مؤكد",
    "state_key": "unconfirmed",
    "reason": "الإيميل اتقبل وكلمة السر اتبعتت، وبعدها CJ رجّع «الرابط اللي فتحته مش فعّال». مش كلمة سر غلط، والنتيجة مش مؤكدة.",
-   "line": null,
+   "line": "خط الأموال",
    "activity_at_read": null,
    "source": "register gen 21",
    "group": "register_only",
@@ -243,7 +266,9 @@
    "reason_read_at": "2026-12-09T02:11:00+02:00",
    "reason_source": "خط الإيقاظ، الدفعة الأولى (مجموعة الأموال)",
    "handle": "cj.com",
-   "has_password_in_vault": true
+   "login_method": "باسورد",
+   "login_method_source": "vault: الإدخال فيه باسورد متخزن",
+   "function_ar": "تسويق بالعمولة"
   },
   {
    "name": "Clarity login",
@@ -256,7 +281,8 @@
    "source": "register gen 21",
    "group": "register_only",
    "handle": "clarity.fm",
-   "login_method": "email_code"
+   "login_method": "كود على الميل",
+   "login_method_source": "read: الموقع بيبعت كود على الميل"
   },
   {
    "name": "ClickBank",
@@ -273,7 +299,8 @@
    "reason_read_at": "2026-12-09T02:11:00+02:00",
    "reason_source": "خط الإيقاظ، الدفعة الأولى (مجموعة الأموال)",
    "handle": "clickbank.com",
-   "has_password_in_vault": true
+   "login_method": "باسورد",
+   "login_method_source": "vault: الإدخال فيه باسورد متخزن"
   },
   {
    "name": "Clickworker",
@@ -286,7 +313,8 @@
    "source": "register gen 21",
    "group": "register_only",
    "handle": "clickworker.com",
-   "has_password_in_vault": true
+   "login_method": "باسورد",
+   "login_method_source": "vault: الإدخال فيه باسورد متخزن"
   },
   {
    "name": "Contra login",
@@ -299,7 +327,8 @@
    "source": "register gen 21",
    "group": "register_only",
    "handle": "contra.com",
-   "has_password_in_vault": true
+   "login_method": "باسورد",
+   "login_method_source": "vault: الإدخال فيه باسورد متخزن"
   },
   {
    "name": "Creative Market",
@@ -312,7 +341,8 @@
    "source": "register gen 21",
    "group": "register_only",
    "handle": "creativemarket.com",
-   "has_password_in_vault": true
+   "login_method": "باسورد",
+   "login_method_source": "vault: الإدخال فيه باسورد متخزن"
   },
   {
    "name": "Dailymotion (msalah3003)",
@@ -344,7 +374,8 @@
      "group": "asset"
     }
    ],
-   "has_password_in_vault": true
+   "login_method": "باسورد",
+   "login_method_source": "vault: الإدخال فيه باسورد متخزن"
   },
   {
    "name": "Depositphotos login",
@@ -357,7 +388,8 @@
    "source": "register gen 21",
    "group": "register_only",
    "handle": "depositphotos.com",
-   "has_password_in_vault": true
+   "login_method": "باسورد",
+   "login_method_source": "vault: الإدخال فيه باسورد متخزن"
   },
   {
    "name": "Dhawwi login",
@@ -370,7 +402,8 @@
    "source": "register gen 21",
    "group": "register_only",
    "handle": "dhawwi.com",
-   "login_method": "email_link"
+   "login_method": "رابط على الميل",
+   "login_method_source": "read: الموقع بيبعت رابط دخول على الميل"
   },
   {
    "name": "Displate login",
@@ -383,7 +416,8 @@
    "source": "register gen 21",
    "group": "register_only",
    "handle": "displate.com",
-   "has_password_in_vault": true
+   "login_method": "باسورد",
+   "login_method_source": "vault: الإدخال فيه باسورد متخزن"
   },
   {
    "name": "Draft2Digital login",
@@ -396,7 +430,8 @@
    "source": "register gen 21",
    "group": "register_only",
    "handle": "draft2digital.com",
-   "has_password_in_vault": true
+   "login_method": "باسورد",
+   "login_method_source": "vault: الإدخال فيه باسورد متخزن"
   },
   {
    "name": "Dreamstime login",
@@ -409,7 +444,8 @@
    "source": "register gen 21",
    "group": "register_only",
    "handle": "dreamstime.com",
-   "has_password_in_vault": true
+   "login_method": "باسورد",
+   "login_method_source": "vault: الإدخال فيه باسورد متخزن"
   },
   {
    "name": "Dribbble login",
@@ -422,7 +458,8 @@
    "source": "register gen 21",
    "group": "register_only",
    "handle": "dribbble.com",
-   "has_password_in_vault": true
+   "login_method": "باسورد",
+   "login_method_source": "vault: الإدخال فيه باسورد متخزن"
   },
   {
    "name": "Etsy login",
@@ -435,7 +472,8 @@
    "source": "register gen 21",
    "group": "register_only",
    "handle": "etsy.com",
-   "has_password_in_vault": true
+   "login_method": "باسورد",
+   "login_method_source": "vault: الإدخال فيه باسورد متخزن"
   },
   {
    "name": "ExoClick publisher",
@@ -452,7 +490,8 @@
    "reason_read_at": "2026-12-09T02:11:00+02:00",
    "reason_source": "خط الإيقاظ، الدفعة الأولى (مجموعة الأموال)",
    "handle": "exoclick.com",
-   "has_password_in_vault": true
+   "login_method": "باسورد",
+   "login_method_source": "vault: الإدخال فيه باسورد متخزن"
   },
   {
    "name": "Facebook (m.salah3003)",
@@ -460,12 +499,14 @@
    "state": "في خط",
    "state_key": "in_line",
    "reason": null,
-   "line": null,
+   "line": "خط فيسبوك",
    "activity_at_read": null,
    "source": "register gen 21",
    "group": "live_register",
    "handle": "facebook.com",
-   "has_password_in_vault": true
+   "login_method": "باسورد",
+   "login_method_source": "vault: الإدخال فيه باسورد متخزن",
+   "function_ar": "الحساب اللي بينشر على فيسبوك يومي"
   },
   {
    "name": "Figma login",
@@ -478,7 +519,8 @@
    "source": "register gen 21",
    "group": "register_only",
    "handle": "figma.com",
-   "has_password_in_vault": true
+   "login_method": "باسورد",
+   "login_method_source": "vault: الإدخال فيه باسورد متخزن"
   },
   {
    "name": "Fiverr",
@@ -491,7 +533,8 @@
    "source": "register gen 21",
    "group": "register_only",
    "handle": "fiverr.com",
-   "has_password_in_vault": true
+   "login_method": "باسورد",
+   "login_method_source": "vault: الإدخال فيه باسورد متخزن"
   },
   {
    "name": "Flickr",
@@ -504,7 +547,8 @@
    "source": "register gen 21",
    "group": "register_only",
    "handle": "flickr.com",
-   "has_password_in_vault": true
+   "login_method": "باسورد",
+   "login_method_source": "vault: الإدخال فيه باسورد متخزن"
   },
   {
    "name": "Flipboard",
@@ -517,7 +561,8 @@
    "source": "register gen 21",
    "group": "register_only",
    "handle": "flipboard.com",
-   "has_password_in_vault": true
+   "login_method": "باسورد",
+   "login_method_source": "vault: الإدخال فيه باسورد متخزن"
   },
   {
    "name": "Freelancer.com",
@@ -530,7 +575,8 @@
    "source": "register gen 21",
    "group": "register_only",
    "handle": "freelancer.com",
-   "has_password_in_vault": true
+   "login_method": "باسورد",
+   "login_method_source": "vault: الإدخال فيه باسورد متخزن"
   },
   {
    "name": "Gengo login",
@@ -543,7 +589,8 @@
    "source": "register gen 21",
    "group": "register_only",
    "handle": "gengo.com",
-   "has_password_in_vault": true
+   "login_method": "باسورد",
+   "login_method_source": "vault: الإدخال فيه باسورد متخزن"
   },
   {
    "name": "GitHub (m.salah3003)",
@@ -551,12 +598,14 @@
    "state": "في خط",
    "state_key": "in_line",
    "reason": null,
-   "line": null,
+   "line": "خط الأبليكيشن والنشر",
    "activity_at_read": null,
    "source": "register gen 21",
    "group": "live_register",
    "handle": "github.com/msalah3003-blip",
-   "has_password_in_vault": true
+   "login_method": "باسورد",
+   "login_method_source": "vault: الإدخال فيه باسورد متخزن",
+   "function_ar": "مستودع الموقع والأبليكيشن والنشر على GitHub Pages"
   },
   {
    "name": "Google m.salah3003",
@@ -564,12 +613,14 @@
    "state": "في خط",
    "state_key": "in_line",
    "reason": null,
-   "line": null,
+   "line": "خط النشر على يوتيوب",
    "activity_at_read": null,
    "source": "register gen 21",
    "group": "live_register",
    "handle": "google.com",
-   "has_password_in_vault": true
+   "login_method": "باسورد",
+   "login_method_source": "vault: الإدخال فيه باسورد متخزن",
+   "function_ar": "الحساب الأساسي اللي قنوات اليوتيوب والمدونات شغالة عليه"
   },
   {
    "name": "Gumroad login",
@@ -582,7 +633,8 @@
    "source": "register gen 21",
    "group": "register_only",
    "handle": "gumroad.com",
-   "has_password_in_vault": true
+   "login_method": "باسورد",
+   "login_method_source": "vault: الإدخال فيه باسورد متخزن"
   },
   {
    "name": "Guru login",
@@ -595,7 +647,8 @@
    "source": "register gen 21",
    "group": "register_only",
    "handle": "guru.com",
-   "has_password_in_vault": true
+   "login_method": "باسورد",
+   "login_method_source": "vault: الإدخال فيه باسورد متخزن"
   },
   {
    "name": "Hadaef login",
@@ -608,7 +661,8 @@
    "source": "register gen 21",
    "group": "register_only",
    "handle": "hadaef.com",
-   "has_password_in_vault": true
+   "login_method": "باسورد",
+   "login_method_source": "vault: الإدخال فيه باسورد متخزن"
   },
   {
    "name": "Hsoub",
@@ -621,7 +675,8 @@
    "source": "register gen 21",
    "group": "register_only",
    "handle": "hsoub.com",
-   "has_password_in_vault": true
+   "login_method": "باسورد",
+   "login_method_source": "vault: الإدخال فيه باسورد متخزن"
   },
   {
    "name": "Ideogram",
@@ -634,7 +689,8 @@
    "source": "register gen 21",
    "group": "register_only",
    "handle": "ideogram.ai",
-   "has_password_in_vault": true
+   "login_method": "باسورد",
+   "login_method_source": "vault: الإدخال فيه باسورد متخزن"
   },
   {
    "name": "impact.com",
@@ -651,7 +707,8 @@
    "reason_read_at": "2026-12-09T02:11:00+02:00",
    "reason_source": "خط الإيقاظ، الدفعة الأولى (مجموعة الأموال)",
    "handle": "impact.com",
-   "has_password_in_vault": true
+   "login_method": "باسورد",
+   "login_method_source": "vault: الإدخال فيه باسورد متخزن"
   },
   {
    "name": "Infolinks publisher",
@@ -668,7 +725,8 @@
    "reason_read_at": "2026-12-09T02:11:00+02:00",
    "reason_source": "خط الإيقاظ، الدفعة الأولى (مجموعة الأموال)",
    "handle": "infolinks.com",
-   "has_password_in_vault": true
+   "login_method": "باسورد",
+   "login_method_source": "vault: الإدخال فيه باسورد متخزن"
   },
   {
    "name": "Inkitt login",
@@ -681,7 +739,8 @@
    "source": "register gen 21",
    "group": "register_only",
    "handle": "inkitt.com",
-   "has_password_in_vault": true
+   "login_method": "باسورد",
+   "login_method_source": "vault: الإدخال فيه باسورد متخزن"
   },
   {
    "name": "Instagram login (mohamedsala77o)",
@@ -689,7 +748,7 @@
    "state": "محجوب عليك",
    "state_key": "blocked",
    "reason": "الحساب موجود، وربطه بخط التواصل قراره",
-   "line": null,
+   "line": "خط المنصات التانية",
    "activity_at_read": null,
    "source": "register gen 21",
    "name_derived": true,
@@ -708,7 +767,9 @@
      "group": "asset"
     }
    ],
-   "has_password_in_vault": true
+   "login_method": "باسورد",
+   "login_method_source": "vault: الإدخال فيه باسورد متخزن",
+   "function_ar": "نشر إنستجرام، وهو كمان الحساب اللي ثريدز بتدخل بيه"
   },
   {
    "name": "iStock login",
@@ -721,7 +782,8 @@
    "source": "register gen 21",
    "group": "register_only",
    "handle": "istockphoto.com",
-   "has_password_in_vault": true
+   "login_method": "باسورد",
+   "login_method_source": "vault: الإدخال فيه باسورد متخزن"
   },
   {
    "name": "italki login",
@@ -734,7 +796,8 @@
    "source": "register gen 21",
    "group": "register_only",
    "handle": "italki.com",
-   "has_password_in_vault": true
+   "login_method": "باسورد",
+   "login_method_source": "vault: الإدخال فيه باسورد متخزن"
   },
   {
    "name": "Kafiil login",
@@ -747,7 +810,8 @@
    "source": "register gen 21",
    "group": "register_only",
    "handle": "kafiil.com",
-   "has_password_in_vault": true
+   "login_method": "باسورد",
+   "login_method_source": "vault: الإدخال فيه باسورد متخزن"
   },
   {
    "name": "Ko-fi login",
@@ -760,7 +824,8 @@
    "source": "register gen 21",
    "group": "register_only",
    "handle": "ko-fi.com",
-   "has_password_in_vault": true
+   "login_method": "باسورد",
+   "login_method_source": "vault: الإدخال فيه باسورد متخزن"
   },
   {
    "name": "Kobo Writing Life login",
@@ -773,7 +838,8 @@
    "source": "register gen 21",
    "group": "register_only",
    "handle": "kobo.com",
-   "has_password_in_vault": true
+   "login_method": "باسورد",
+   "login_method_source": "vault: الإدخال فيه باسورد متخزن"
   },
   {
    "name": "Kotobati login",
@@ -786,7 +852,8 @@
    "source": "register gen 21",
    "group": "register_only",
    "handle": "ktobati.com",
-   "has_password_in_vault": true
+   "login_method": "باسورد",
+   "login_method_source": "vault: الإدخال فيه باسورد متخزن"
   },
   {
    "name": "Leanpub login",
@@ -799,7 +866,8 @@
    "source": "register gen 21",
    "group": "register_only",
    "handle": "leanpub.com",
-   "has_password_in_vault": true
+   "login_method": "باسورد",
+   "login_method_source": "vault: الإدخال فيه باسورد متخزن"
   },
   {
    "name": "Legiit",
@@ -812,7 +880,8 @@
    "source": "register gen 21",
    "group": "register_only",
    "handle": "legiit.com",
-   "has_password_in_vault": true
+   "login_method": "باسورد",
+   "login_method_source": "vault: الإدخال فيه باسورد متخزن"
   },
   {
    "name": "Leonardo AI login",
@@ -825,8 +894,9 @@
    "source": "register gen 21",
    "group": "register_only",
    "handle": "leonardo.ai",
-   "login_method": "google",
-   "google_account": "m.salah3003@gmail.com"
+   "google_account": "m.salah3003@gmail.com",
+   "login_method": "دخول بجوجل",
+   "login_method_source": "read: إعدادات الموقع مافيهاش باسورد، والدخول بجوجل"
   },
   {
    "name": "LinkedIn (m.salah3003)",
@@ -839,7 +909,8 @@
    "source": "register gen 21",
    "group": "register_only",
    "handle": "linkedin.com",
-   "has_password_in_vault": true
+   "login_method": "باسورد",
+   "login_method_source": "vault: الإدخال فيه باسورد متخزن"
   },
   {
    "name": "Lulu login",
@@ -852,7 +923,8 @@
    "source": "register gen 21",
    "group": "register_only",
    "handle": "lulu.com",
-   "has_password_in_vault": true
+   "login_method": "باسورد",
+   "login_method_source": "vault: الإدخال فيه باسورد متخزن"
   },
   {
    "name": "Magnific (Freepik contributor)",
@@ -865,7 +937,8 @@
    "source": "register gen 21",
    "group": "register_only",
    "handle": "magnific.com",
-   "has_password_in_vault": true
+   "login_method": "باسورد",
+   "login_method_source": "vault: الإدخال فيه باسورد متخزن"
   },
   {
    "name": "Mastodon",
@@ -878,7 +951,8 @@
    "source": "register gen 21",
    "group": "register_only",
    "handle": "mastodon.social",
-   "has_password_in_vault": true
+   "login_method": "باسورد",
+   "login_method_source": "vault: الإدخال فيه باسورد متخزن"
   },
   {
    "name": "Microns",
@@ -891,7 +965,8 @@
    "source": "register gen 21",
    "group": "register_only",
    "handle": "microns.io",
-   "has_password_in_vault": true
+   "login_method": "باسورد",
+   "login_method_source": "vault: الإدخال فيه باسورد متخزن"
   },
   {
    "name": "Monetag publisher",
@@ -909,7 +984,8 @@
    "reason_source": "خط الإيقاظ، الدفعة الأولى (مجموعة الأموال)",
    "login_note": "الخط قرأ إن لوحة الناشر على publishers.monetag.com.",
    "handle": "monetag.com",
-   "has_password_in_vault": true
+   "login_method": "باسورد",
+   "login_method_source": "vault: الإدخال فيه باسورد متخزن"
   },
   {
    "name": "Odysee",
@@ -922,7 +998,8 @@
    "source": "register gen 21",
    "group": "register_only",
    "handle": "odysee.com",
-   "has_password_in_vault": true
+   "login_method": "باسورد",
+   "login_method_source": "vault: الإدخال فيه باسورد متخزن"
   },
   {
    "name": "Outlier (email link)",
@@ -935,7 +1012,8 @@
    "source": "register gen 21",
    "group": "register_only",
    "handle": "outlier.ai",
-   "login_method": "email_link"
+   "login_method": "رابط على الميل",
+   "login_method_source": "read: الموقع بيبعت رابط دخول على الميل"
   },
   {
    "name": "Patreon",
@@ -948,7 +1026,8 @@
    "source": "register gen 21",
    "group": "register_only",
    "handle": "patreon.com",
-   "has_password_in_vault": true
+   "login_method": "باسورد",
+   "login_method_source": "vault: الإدخال فيه باسورد متخزن"
   },
   {
    "name": "Payhip login",
@@ -961,7 +1040,8 @@
    "source": "register gen 21",
    "group": "register_only",
    "handle": "payhip.com",
-   "has_password_in_vault": true
+   "login_method": "باسورد",
+   "login_method_source": "vault: الإدخال فيه باسورد متخزن"
   },
   {
    "name": "Payoneer login",
@@ -969,12 +1049,14 @@
    "state": "محجوب عليك",
    "state_key": "blocked",
    "reason": "يحتاج تحقق هوية (KYC) يقدّمه هو",
-   "line": null,
+   "line": "خط الأموال",
    "activity_at_read": null,
    "source": "register gen 21",
    "group": "register_only",
    "handle": "payoneer.com",
-   "has_password_in_vault": true
+   "login_method": "باسورد",
+   "login_method_source": "vault: الإدخال فيه باسورد متخزن",
+   "function_ar": "استلام المدفوعات من المنصات"
   },
   {
    "name": "PeoplePerHour login",
@@ -987,7 +1069,8 @@
    "source": "register gen 21",
    "group": "register_only",
    "handle": "peopleperhour.com",
-   "has_password_in_vault": true
+   "login_method": "باسورد",
+   "login_method_source": "vault: الإدخال فيه باسورد متخزن"
   },
   {
    "name": "Pinterest (m.salah3003)",
@@ -1000,7 +1083,8 @@
    "source": "register gen 21",
    "group": "register_only",
    "handle": "pinterest.com",
-   "has_password_in_vault": true
+   "login_method": "باسورد",
+   "login_method_source": "vault: الإدخال فيه باسورد متخزن"
   },
   {
    "name": "Playground AI login",
@@ -1013,7 +1097,8 @@
    "source": "register gen 21",
    "group": "register_only",
    "handle": "playgroundai.com",
-   "login_method": "email_link"
+   "login_method": "رابط على الميل",
+   "login_method_source": "read: الموقع بيبعت رابط دخول على الميل"
   },
   {
    "name": "Pond5 login",
@@ -1026,7 +1111,8 @@
    "source": "register gen 21",
    "group": "register_only",
    "handle": "pond5.com",
-   "has_password_in_vault": true
+   "login_method": "باسورد",
+   "login_method_source": "vault: الإدخال فيه باسورد متخزن"
   },
   {
    "name": "Preply login",
@@ -1039,7 +1125,8 @@
    "source": "register gen 21",
    "group": "register_only",
    "handle": "preply.com",
-   "has_password_in_vault": true
+   "login_method": "باسورد",
+   "login_method_source": "vault: الإدخال فيه باسورد متخزن"
   },
   {
    "name": "Printify",
@@ -1052,7 +1139,8 @@
    "source": "register gen 21",
    "group": "register_only",
    "handle": "printify.com",
-   "has_password_in_vault": true
+   "login_method": "باسورد",
+   "login_method_source": "vault: الإدخال فيه باسورد متخزن"
   },
   {
    "name": "ProZ.com login",
@@ -1065,7 +1153,8 @@
    "source": "register gen 21",
    "group": "register_only",
    "handle": "proz.com",
-   "has_password_in_vault": true
+   "login_method": "باسورد",
+   "login_method_source": "vault: الإدخال فيه باسورد متخزن"
   },
   {
    "name": "PublishDrive login",
@@ -1078,7 +1167,8 @@
    "source": "register gen 21",
    "group": "register_only",
    "handle": "publishdrive.com",
-   "has_password_in_vault": true
+   "login_method": "باسورد",
+   "login_method_source": "vault: الإدخال فيه باسورد متخزن"
   },
   {
    "name": "Quora",
@@ -1091,7 +1181,8 @@
    "source": "register gen 21",
    "group": "register_only",
    "handle": "quora.com",
-   "has_password_in_vault": true
+   "login_method": "باسورد",
+   "login_method_source": "vault: الإدخال فيه باسورد متخزن"
   },
   {
    "name": "Rakuten Advertising login",
@@ -1108,7 +1199,8 @@
    "reason_read_at": "2026-12-09T02:11:00+02:00",
    "reason_source": "خط الإيقاظ، الدفعة الأولى (مجموعة الأموال)",
    "handle": "rakutenadvertising.com",
-   "has_password_in_vault": true
+   "login_method": "باسورد",
+   "login_method_source": "vault: الإدخال فيه باسورد متخزن"
   },
   {
    "name": "Redbubble login",
@@ -1121,7 +1213,8 @@
    "source": "register gen 21",
    "group": "register_only",
    "handle": "redbubble.com",
-   "has_password_in_vault": true
+   "login_method": "باسورد",
+   "login_method_source": "vault: الإدخال فيه باسورد متخزن"
   },
   {
    "name": "Reddit login",
@@ -1145,7 +1238,8 @@
    "merged_from": [
     "Reddit"
    ],
-   "has_password_in_vault": true
+   "login_method": "باسورد",
+   "login_method_source": "vault: الإدخال فيه باسورد متخزن"
   },
   {
    "name": "Reedsy login",
@@ -1158,7 +1252,8 @@
    "source": "register gen 21",
    "group": "register_only",
    "handle": "reedsy.com",
-   "has_password_in_vault": true
+   "login_method": "باسورد",
+   "login_method_source": "vault: الإدخال فيه باسورد متخزن"
   },
   {
    "name": "Royal Road login",
@@ -1171,7 +1266,8 @@
    "source": "register gen 21",
    "group": "register_only",
    "handle": "royalroad.com",
-   "has_password_in_vault": true
+   "login_method": "باسورد",
+   "login_method_source": "vault: الإدخال فيه باسورد متخزن"
   },
   {
    "name": "Rumble (MohamedSala7oo)",
@@ -1196,7 +1292,8 @@
      "group": "asset"
     }
    ],
-   "has_password_in_vault": true
+   "login_method": "باسورد",
+   "login_method_source": "vault: الإدخال فيه باسورد متخزن"
   },
   {
    "name": "Runway",
@@ -1209,7 +1306,8 @@
    "source": "register gen 21",
    "group": "register_only",
    "handle": "runwayml.com",
-   "has_password_in_vault": true
+   "login_method": "باسورد",
+   "login_method_source": "vault: الإدخال فيه باسورد متخزن"
   },
   {
    "name": "Scribd",
@@ -1222,7 +1320,8 @@
    "source": "register gen 21",
    "group": "register_only",
    "handle": "scribd.com",
-   "has_password_in_vault": true
+   "login_method": "باسورد",
+   "login_method_source": "vault: الإدخال فيه باسورد متخزن"
   },
   {
    "name": "Shopify",
@@ -1235,7 +1334,8 @@
    "source": "register gen 21",
    "group": "register_only",
    "handle": "shopify.com",
-   "has_password_in_vault": true
+   "login_method": "باسورد",
+   "login_method_source": "vault: الإدخال فيه باسورد متخزن"
   },
   {
    "name": "Shutterstock login",
@@ -1248,7 +1348,8 @@
    "source": "register gen 21",
    "group": "register_only",
    "handle": "shutterstock.com",
-   "has_password_in_vault": true
+   "login_method": "باسورد",
+   "login_method_source": "vault: الإدخال فيه باسورد متخزن"
   },
   {
    "name": "Skillshare login",
@@ -1261,7 +1362,8 @@
    "source": "register gen 21",
    "group": "register_only",
    "handle": "skillshare.com",
-   "has_password_in_vault": true
+   "login_method": "باسورد",
+   "login_method_source": "vault: الإدخال فيه باسورد متخزن"
   },
   {
    "name": "Snapchat Ads login",
@@ -1269,12 +1371,15 @@
    "state": "محجوب عليك",
    "state_key": "blocked",
    "reason": "يحتاج إنفاقًا إعلانيًا، ولا إذن بمال في هذه الجولة",
-   "line": null,
+   "line": "خط الإعلانات المدفوعة",
    "activity_at_read": null,
    "source": "register gen 21",
    "group": "register_only",
    "handle": "snapchat.com",
-   "has_password_in_vault": true
+   "login_method": "باسورد",
+   "login_method_source": "vault: الإدخال فيه باسورد متخزن",
+   "function_ar": null,
+   "function_pending_ar": "مستني رد صاحبه: إعلانات سناب بتاعة إيه بالظبط"
   },
   {
    "name": "Speechify",
@@ -1287,7 +1392,8 @@
    "source": "register gen 21",
    "group": "register_only",
    "handle": "speechify.com",
-   "has_password_in_vault": true
+   "login_method": "باسورد",
+   "login_method_source": "vault: الإدخال فيه باسورد متخزن"
   },
   {
    "name": "StreetLib login",
@@ -1300,7 +1406,8 @@
    "source": "register gen 21",
    "group": "register_only",
    "handle": "streetlib.com",
-   "has_password_in_vault": true
+   "login_method": "باسورد",
+   "login_method_source": "vault: الإدخال فيه باسورد متخزن"
   },
   {
    "name": "Stripe (Vocal payouts)",
@@ -1308,12 +1415,14 @@
    "state": "محجوب عليك",
    "state_key": "blocked",
    "reason": "يحتاج تحققًا تجاريًا وهوية يقدّمها هو",
-   "line": null,
+   "line": "خط الأموال",
    "activity_at_read": null,
    "source": "register gen 21",
    "group": "register_only",
    "handle": "stripe.com",
-   "has_password_in_vault": true
+   "login_method": "باسورد",
+   "login_method_source": "vault: الإدخال فيه باسورد متخزن",
+   "function_ar": "تحصيل أرباح Vocal"
   },
   {
    "name": "Substack login (email code)",
@@ -1321,12 +1430,14 @@
    "state": "محجوب عليك",
    "state_key": "blocked",
    "reason": "الحساب موجود والنشرة بصفر منشورات: النشر أو الإيقاف قراره",
-   "line": null,
+   "line": "خط الكلمات/المدونات باللغات",
    "activity_at_read": null,
    "source": "register gen 21",
    "group": "register_only",
    "handle": "oneworldbyai.substack.com",
-   "login_method": "email_code"
+   "login_method": "كود على الميل",
+   "login_method_source": "read: الموقع بيبعت كود على الميل",
+   "function_ar": "نشرة oneworldbyai على صبستاك"
   },
   {
    "name": "Superprof login",
@@ -1339,7 +1450,8 @@
    "source": "register gen 21",
    "group": "register_only",
    "handle": "superprof.com",
-   "login_method": "email_code"
+   "login_method": "كود على الميل",
+   "login_method_source": "read: الموقع بيبعت كود على الميل"
   },
   {
    "name": "Teachable login",
@@ -1352,7 +1464,8 @@
    "source": "register gen 21",
    "group": "register_only",
    "handle": "teachable.com",
-   "has_password_in_vault": true
+   "login_method": "باسورد",
+   "login_method_source": "vault: الإدخال فيه باسورد متخزن"
   },
   {
    "name": "Teachers Pay Teachers",
@@ -1365,7 +1478,8 @@
    "source": "register gen 21",
    "group": "register_only",
    "handle": "teacherspayteachers.com",
-   "has_password_in_vault": true
+   "login_method": "باسورد",
+   "login_method_source": "vault: الإدخال فيه باسورد متخزن"
   },
   {
    "name": "TeePublic login",
@@ -1378,7 +1492,8 @@
    "source": "register gen 21",
    "group": "register_only",
    "handle": "teepublic.com",
-   "has_password_in_vault": true
+   "login_method": "باسورد",
+   "login_method_source": "vault: الإدخال فيه باسورد متخزن"
   },
   {
    "name": "TikTok for Developers (m.salah3003)",
@@ -1392,7 +1507,8 @@
    "group": "register_only",
    "do_not_merge_ar": "متدمجش مع الصف التاني: ده تسجيل تطبيق للـAPI، والتاني حساب نشر. دمجهم بيخلّي الخط يحاول تسجيل دخول واحد مكان اتنين.",
    "handle": "tiktok.com",
-   "has_password_in_vault": true
+   "login_method": "باسورد",
+   "login_method_source": "vault: الإدخال فيه باسورد متخزن"
   },
   {
    "name": "TikTok login (kids.video240)",
@@ -1406,7 +1522,8 @@
    "group": "register_only",
    "do_not_merge_ar": "متدمجش مع الصف التاني: ده حساب نشر، والتاني تسجيل تطبيق للـAPI. دمجهم بيخلّي الخط يحاول تسجيل دخول واحد مكان اتنين.",
    "handle": "tiktok.com",
-   "has_password_in_vault": true
+   "login_method": "باسورد",
+   "login_method_source": "vault: الإدخال فيه باسورد متخزن"
   },
   {
    "name": "Toptal",
@@ -1419,7 +1536,8 @@
    "source": "register gen 21",
    "group": "register_only",
    "handle": "toptal.com",
-   "has_password_in_vault": true
+   "login_method": "باسورد",
+   "login_method_source": "vault: الإدخال فيه باسورد متخزن"
   },
   {
    "name": "TranslatorsCafe login",
@@ -1432,7 +1550,8 @@
    "source": "register gen 21",
    "group": "register_only",
    "handle": "translatorscafe.com",
-   "has_password_in_vault": true
+   "login_method": "باسورد",
+   "login_method_source": "vault: الإدخال فيه باسورد متخزن"
   },
   {
    "name": "Truelancer login",
@@ -1445,7 +1564,8 @@
    "source": "register gen 21",
    "group": "register_only",
    "handle": "truelancer.com",
-   "has_password_in_vault": true
+   "login_method": "باسورد",
+   "login_method_source": "vault: الإدخال فيه باسورد متخزن"
   },
   {
    "name": "Tumblr (m.salah3003)",
@@ -1453,12 +1573,14 @@
    "state": "في خط",
    "state_key": "in_line",
    "reason": null,
-   "line": null,
+   "line": "خط المنصات التانية",
    "activity_at_read": null,
    "source": "register gen 21",
    "group": "live_register",
    "handle": "msalah3003.tumblr.com",
-   "has_password_in_vault": true
+   "login_method": "باسورد",
+   "login_method_source": "vault: إدخال Tumblr (m.salah3003) فيه باسورد متخزن",
+   "function_ar": "إعادة نشر المحتوى على تمبلر"
   },
   {
    "name": "Twitch",
@@ -1471,7 +1593,8 @@
    "source": "register gen 21",
    "group": "register_only",
    "handle": "twitch.tv",
-   "has_password_in_vault": true
+   "login_method": "باسورد",
+   "login_method_source": "vault: الإدخال فيه باسورد متخزن"
   },
   {
    "name": "Upwork",
@@ -1484,7 +1607,8 @@
    "source": "register gen 21",
    "group": "register_only",
    "handle": "upwork.com",
-   "has_password_in_vault": true
+   "login_method": "باسورد",
+   "login_method_source": "vault: الإدخال فيه باسورد متخزن"
   },
   {
    "name": "Ureed",
@@ -1497,7 +1621,8 @@
    "source": "register gen 21",
    "group": "register_only",
    "handle": "ureed.com",
-   "has_password_in_vault": true
+   "login_method": "باسورد",
+   "login_method_source": "vault: الإدخال فيه باسورد متخزن"
   },
   {
    "name": "Vecteezy login",
@@ -1510,7 +1635,8 @@
    "source": "register gen 21",
    "group": "register_only",
    "handle": "vecteezy.com",
-   "has_password_in_vault": true
+   "login_method": "باسورد",
+   "login_method_source": "vault: الإدخال فيه باسورد متخزن"
   },
   {
    "name": "Vocal login",
@@ -1523,7 +1649,8 @@
    "source": "register gen 21",
    "group": "register_only",
    "handle": "vocal.media",
-   "has_password_in_vault": true
+   "login_method": "باسورد",
+   "login_method_source": "vault: الإدخال فيه باسورد متخزن"
   },
   {
    "name": "Wellfound",
@@ -1536,7 +1663,8 @@
    "source": "register gen 21",
    "group": "register_only",
    "handle": "wellfound.com",
-   "has_password_in_vault": true
+   "login_method": "باسورد",
+   "login_method_source": "vault: الإدخال فيه باسورد متخزن"
   },
   {
    "name": "WordPress (oneworldbyai)",
@@ -1544,12 +1672,14 @@
    "state": "في خط",
    "state_key": "in_line",
    "reason": null,
-   "line": null,
+   "line": "خط الكلمات/المدونات باللغات",
    "activity_at_read": null,
    "source": "register gen 21",
    "group": "live_register",
    "handle": "oneworldbyai.wordpress.com",
-   "has_password_in_vault": true
+   "login_method": "باسورد",
+   "login_method_source": "vault: الإدخال فيه باسورد متخزن",
+   "function_ar": "مدونة oneworldbyai"
   },
   {
    "name": "X (twitter)",
@@ -1557,12 +1687,14 @@
    "state": "في خط",
    "state_key": "in_line",
    "reason": null,
-   "line": null,
+   "line": "خط المنصات التانية",
    "activity_at_read": null,
    "source": "register gen 21",
    "group": "live_register",
    "handle": "x.com/mohamedsala7o",
-   "has_password_in_vault": true
+   "login_method": "باسورد",
+   "login_method_source": "vault: الإدخال فيه باسورد متخزن",
+   "function_ar": "حساب التوزيع والنشر على إكس"
   },
   {
    "name": "Zazzle login",
@@ -1575,7 +1707,8 @@
    "source": "register gen 21",
    "group": "register_only",
    "handle": "zazzle.com",
-   "has_password_in_vault": true
+   "login_method": "باسورد",
+   "login_method_source": "vault: الإدخال فيه باسورد متخزن"
   },
   {
    "name": "Zid",
@@ -1588,7 +1721,8 @@
    "source": "register gen 21",
    "group": "register_only",
    "handle": "zid.sa",
-   "has_password_in_vault": true
+   "login_method": "باسورد",
+   "login_method_source": "vault: الإدخال فيه باسورد متخزن"
   },
   {
    "name": "أموالي",
@@ -1601,7 +1735,8 @@
    "source": "register gen 21",
    "group": "register_only",
    "handle": "amwaly.com",
-   "has_password_in_vault": true
+   "login_method": "باسورد",
+   "login_method_source": "vault: الإدخال فيه باسورد متخزن"
   },
   {
    "name": "Medium (mohamedsala7oo)",
@@ -1609,7 +1744,7 @@
    "state": "مش مقروء",
    "state_key": "unread",
    "reason": "مفيش قراءة للحساب ولا خط بيغطيه",
-   "line": null,
+   "line": "خط الكلمات/المدونات باللغات",
    "activity_at_read": null,
    "source": "added 9 dec",
    "group": "unread",
@@ -1624,7 +1759,10 @@
    ],
    "merged_from": [
     "Medium"
-   ]
+   ],
+   "login_method": null,
+   "login_method_source": null,
+   "function_ar": "نشر المقالات باسم @mohamedsala7oo"
   },
   {
    "name": "قناة الأطفال",
@@ -1638,8 +1776,9 @@
    "name_derived": true,
    "group": "asset",
    "handle": "youtube.com/channel/uc2nlkf0ltfjaiiqt0asdnpq",
-   "login_method": "google",
-   "google_account": "m.salah3003@gmail.com"
+   "google_account": "m.salah3003@gmail.com",
+   "login_method": "دخول بجوجل",
+   "login_method_source": "derived: خاصية على حساب جوجل"
   },
   {
    "name": "علوم بسيطة",
@@ -1653,8 +1792,9 @@
    "name_derived": true,
    "group": "asset",
    "handle": "youtube.com/channel/ucgaviilx-jwobvchqlq4mta",
-   "login_method": "google",
-   "google_account": "m.salah3003@gmail.com"
+   "google_account": "m.salah3003@gmail.com",
+   "login_method": "دخول بجوجل",
+   "login_method_source": "derived: خاصية على حساب جوجل"
   },
   {
    "name": "شروحات ببساطة",
@@ -1668,8 +1808,9 @@
    "name_derived": true,
    "group": "asset",
    "handle": "youtube.com/channel/uc-ix8whjwimw32fi5qklj7q",
-   "login_method": "google",
-   "google_account": "m.salah3003@gmail.com"
+   "google_account": "m.salah3003@gmail.com",
+   "login_method": "دخول بجوجل",
+   "login_method_source": "derived: خاصية على حساب جوجل"
   },
   {
    "name": "حكايات النجوم",
@@ -1683,8 +1824,9 @@
    "name_derived": true,
    "group": "asset",
    "handle": "youtube.com/channel/ucxpsga-amtjcbcquthhwm2w",
-   "login_method": "google",
-   "google_account": "m.salah3003@gmail.com"
+   "google_account": "m.salah3003@gmail.com",
+   "login_method": "دخول بجوجل",
+   "login_method_source": "derived: خاصية على حساب جوجل"
   },
   {
    "name": "إنجليزي بالعربي",
@@ -1698,8 +1840,9 @@
    "name_derived": true,
    "group": "asset",
    "handle": "youtube.com/channel/ucr31my52w1u6eo8yaqu4o6g",
-   "login_method": "google",
-   "google_account": "m.salah3003@gmail.com"
+   "google_account": "m.salah3003@gmail.com",
+   "login_method": "دخول بجوجل",
+   "login_method_source": "derived: خاصية على حساب جوجل"
   },
   {
    "name": "عالم الحيوان",
@@ -1713,8 +1856,9 @@
    "name_derived": true,
    "group": "asset",
    "handle": "youtube.com/channel/ucu4rdytmw1i-sw8hx7b9zng",
-   "login_method": "google",
-   "google_account": "m.salah3003@gmail.com"
+   "google_account": "m.salah3003@gmail.com",
+   "login_method": "دخول بجوجل",
+   "login_method_source": "derived: خاصية على حساب جوجل"
   },
   {
    "name": "تاريخ وحضارات",
@@ -1728,8 +1872,9 @@
    "name_derived": true,
    "group": "asset",
    "handle": "youtube.com/channel/uccz4hpfqbdjs8gy3yhzl-xw",
-   "login_method": "google",
-   "google_account": "m.salah3003@gmail.com"
+   "google_account": "m.salah3003@gmail.com",
+   "login_method": "دخول بجوجل",
+   "login_method_source": "derived: خاصية على حساب جوجل"
   },
   {
    "name": "Architecture Engineer",
@@ -1743,8 +1888,9 @@
    "name_derived": true,
    "group": "asset",
    "handle": "youtube.com/channel/uculjn7nrnkk9ojhuhhxjj5q",
-   "login_method": "google",
-   "google_account": "m.salah3003@gmail.com"
+   "google_account": "m.salah3003@gmail.com",
+   "login_method": "دخول بجوجل",
+   "login_method_source": "derived: خاصية على حساب جوجل"
   },
   {
    "name": "مستقبل العالم",
@@ -1758,8 +1904,9 @@
    "name_derived": true,
    "group": "asset",
    "handle": "youtube.com/channel/uc9trfsf5ryqrnxkrxhn0xtq",
-   "login_method": "google",
-   "google_account": "m.salah3003@gmail.com"
+   "google_account": "m.salah3003@gmail.com",
+   "login_method": "دخول بجوجل",
+   "login_method_source": "derived: خاصية على حساب جوجل"
   },
   {
    "name": "غموض وألغاز",
@@ -1773,8 +1920,9 @@
    "name_derived": true,
    "group": "asset",
    "handle": "youtube.com/channel/ucu8kzuiwuy6ajrmkolysf7w",
-   "login_method": "google",
-   "google_account": "m.salah3003@gmail.com"
+   "google_account": "m.salah3003@gmail.com",
+   "login_method": "دخول بجوجل",
+   "login_method_source": "derived: خاصية على حساب جوجل"
   },
   {
    "name": "مدونة علوم بسيطة",
@@ -1788,8 +1936,9 @@
    "name_derived": true,
    "group": "asset",
    "handle": "ulum-basita-science.blogspot.com",
-   "login_method": "google",
-   "google_account": "m.salah3003@gmail.com"
+   "google_account": "m.salah3003@gmail.com",
+   "login_method": "دخول بجوجل",
+   "login_method_source": "derived: خاصية على حساب جوجل"
   },
   {
    "name": "مدونة عالم الحيوان",
@@ -1803,8 +1952,9 @@
    "name_derived": true,
    "group": "asset",
    "handle": "arabic-animal-world-ar.blogspot.com",
-   "login_method": "google",
-   "google_account": "m.salah3003@gmail.com"
+   "google_account": "m.salah3003@gmail.com",
+   "login_method": "دخول بجوجل",
+   "login_method_source": "derived: خاصية على حساب جوجل"
   },
   {
    "name": "مدونة شروحات ببساطة",
@@ -1818,8 +1968,9 @@
    "name_derived": true,
    "group": "asset",
    "handle": "sharh-bebasata.blogspot.com",
-   "login_method": "google",
-   "google_account": "m.salah3003@gmail.com"
+   "google_account": "m.salah3003@gmail.com",
+   "login_method": "دخول بجوجل",
+   "login_method_source": "derived: خاصية على حساب جوجل"
   },
   {
    "name": "مدونة تاريخ وحضارات",
@@ -1833,8 +1984,9 @@
    "name_derived": true,
    "group": "asset",
    "handle": "tarikh-hadarat.blogspot.com",
-   "login_method": "google",
-   "google_account": "m.salah3003@gmail.com"
+   "google_account": "m.salah3003@gmail.com",
+   "login_method": "دخول بجوجل",
+   "login_method_source": "derived: خاصية على حساب جوجل"
   },
   {
    "name": "مدونة إنجليزي بالعربي",
@@ -1848,8 +2000,9 @@
    "name_derived": true,
    "group": "asset",
    "handle": "english-bel-arabiyy.blogspot.com",
-   "login_method": "google",
-   "google_account": "m.salah3003@gmail.com"
+   "google_account": "m.salah3003@gmail.com",
+   "login_method": "دخول بجوجل",
+   "login_method_source": "derived: خاصية على حساب جوجل"
   },
   {
    "name": "مدونة قناة الأطفال",
@@ -1863,8 +2016,9 @@
    "name_derived": true,
    "group": "asset",
    "handle": "little-hearts-world-tv.blogspot.com",
-   "login_method": "google",
-   "google_account": "m.salah3003@gmail.com"
+   "google_account": "m.salah3003@gmail.com",
+   "login_method": "دخول بجوجل",
+   "login_method_source": "derived: خاصية على حساب جوجل"
   },
   {
    "name": "مدونة حكايات النجوم",
@@ -1878,8 +2032,9 @@
    "name_derived": true,
    "group": "asset",
    "handle": "hekayat-alnojoom.blogspot.com",
-   "login_method": "google",
-   "google_account": "m.salah3003@gmail.com"
+   "google_account": "m.salah3003@gmail.com",
+   "login_method": "دخول بجوجل",
+   "login_method_source": "derived: خاصية على حساب جوجل"
   },
   {
    "name": "مدونة مستقبل العالم",
@@ -1893,8 +2048,9 @@
    "name_derived": true,
    "group": "asset",
    "handle": "mostaqbal-alalam.blogspot.com",
-   "login_method": "google",
-   "google_account": "m.salah3003@gmail.com"
+   "google_account": "m.salah3003@gmail.com",
+   "login_method": "دخول بجوجل",
+   "login_method_source": "derived: خاصية على حساب جوجل"
   },
   {
    "name": "مدونة غموض وألغاز",
@@ -1908,8 +2064,9 @@
    "name_derived": true,
    "group": "asset",
    "handle": "ghumood-wa-alghaz.blogspot.com",
-   "login_method": "google",
-   "google_account": "m.salah3003@gmail.com"
+   "google_account": "m.salah3003@gmail.com",
+   "login_method": "دخول بجوجل",
+   "login_method_source": "derived: خاصية على حساب جوجل"
   },
   {
    "name": "مدونة Architecture Engineer",
@@ -1923,8 +2080,9 @@
    "name_derived": true,
    "group": "asset",
    "handle": "architecture-engineer.blogspot.com",
-   "login_method": "google",
-   "google_account": "m.salah3003@gmail.com"
+   "google_account": "m.salah3003@gmail.com",
+   "login_method": "دخول بجوجل",
+   "login_method_source": "derived: خاصية على حساب جوجل"
   },
   {
    "name": "صفحة فيسبوك 1",
@@ -1938,7 +2096,8 @@
    "name_derived": true,
    "group": "asset",
    "handle": "facebook.com/littleheartsworldtv",
-   "has_password_in_vault": true
+   "login_method": "باسورد",
+   "login_method_source": "vault: الإدخال فيه باسورد متخزن"
   },
   {
    "name": "صفحة فيسبوك 2",
@@ -1952,7 +2111,8 @@
    "name_derived": true,
    "group": "asset",
    "handle": "facebook.com/simplesciencear",
-   "has_password_in_vault": true
+   "login_method": "باسورد",
+   "login_method_source": "vault: الإدخال فيه باسورد متخزن"
   },
   {
    "name": "صفحة فيسبوك 3",
@@ -1966,7 +2126,8 @@
    "name_derived": true,
    "group": "asset",
    "handle": "facebook.com/profile.php",
-   "has_password_in_vault": true
+   "login_method": "باسورد",
+   "login_method_source": "vault: الإدخال فيه باسورد متخزن"
   },
   {
    "name": "صفحة فيسبوك 4",
@@ -1980,7 +2141,8 @@
    "name_derived": true,
    "group": "asset",
    "handle": "facebook.com/profile.php",
-   "has_password_in_vault": true
+   "login_method": "باسورد",
+   "login_method_source": "vault: الإدخال فيه باسورد متخزن"
   },
   {
    "name": "صفحة فيسبوك 5",
@@ -1994,7 +2156,8 @@
    "name_derived": true,
    "group": "asset",
    "handle": "facebook.com/profile.php",
-   "has_password_in_vault": true
+   "login_method": "باسورد",
+   "login_method_source": "vault: الإدخال فيه باسورد متخزن"
   },
   {
    "name": "صفحة فيسبوك 6",
@@ -2008,7 +2171,8 @@
    "name_derived": true,
    "group": "asset",
    "handle": "facebook.com/simple.explainers",
-   "has_password_in_vault": true
+   "login_method": "باسورد",
+   "login_method_source": "vault: الإدخال فيه باسورد متخزن"
   },
   {
    "name": "صفحة فيسبوك 7",
@@ -2022,7 +2186,8 @@
    "name_derived": true,
    "group": "asset",
    "handle": "facebook.com/mostaqbal.alalam",
-   "has_password_in_vault": true
+   "login_method": "باسورد",
+   "login_method_source": "vault: الإدخال فيه باسورد متخزن"
   },
   {
    "name": "صفحة فيسبوك 8",
@@ -2036,7 +2201,8 @@
    "name_derived": true,
    "group": "asset",
    "handle": "facebook.com/tarikh.hadarat",
-   "has_password_in_vault": true
+   "login_method": "باسورد",
+   "login_method_source": "vault: الإدخال فيه باسورد متخزن"
   },
   {
    "name": "صفحة فيسبوك 9",
@@ -2050,7 +2216,8 @@
    "name_derived": true,
    "group": "asset",
    "handle": "facebook.com/profile.php",
-   "has_password_in_vault": true
+   "login_method": "باسورد",
+   "login_method_source": "vault: الإدخال فيه باسورد متخزن"
   },
   {
    "name": "صفحة فيسبوك 10",
@@ -2064,7 +2231,8 @@
    "name_derived": true,
    "group": "asset",
    "handle": "facebook.com/profile.php",
-   "has_password_in_vault": true
+   "login_method": "باسورد",
+   "login_method_source": "vault: الإدخال فيه باسورد متخزن"
   },
   {
    "name": "X",
@@ -2078,7 +2246,8 @@
    "name_derived": true,
    "group": "asset",
    "handle": "x.com/mohamedsala7o",
-   "has_password_in_vault": true
+   "login_method": "باسورد",
+   "login_method_source": "vault: الإدخال فيه باسورد متخزن"
   },
   {
    "name": "بينترست",
@@ -2092,7 +2261,8 @@
    "name_derived": true,
    "group": "asset",
    "handle": "pinterest.com/msalah3003",
-   "has_password_in_vault": true
+   "login_method": "باسورد",
+   "login_method_source": "vault: الإدخال فيه باسورد متخزن"
   },
   {
    "name": "تيك توك",
@@ -2106,7 +2276,8 @@
    "name_derived": true,
    "group": "asset",
    "handle": "tiktok.com/@kids.video240",
-   "has_password_in_vault": true
+   "login_method": "باسورد",
+   "login_method_source": "vault: الإدخال فيه باسورد متخزن"
   },
   {
    "name": "ثريدز",
@@ -2119,7 +2290,9 @@
    "platform": "threads",
    "name_derived": true,
    "group": "asset",
-   "handle": "threads.com/@mohamedsala77o"
+   "handle": "threads.com/@mohamedsala77o",
+   "login_method": null,
+   "login_method_source": null
   },
   {
    "name": "بلوسكاي",
@@ -2133,7 +2306,8 @@
    "name_derived": true,
    "group": "asset",
    "handle": "bsky.app/profile/mohamedsala7o.bsky.social",
-   "has_password_in_vault": true
+   "login_method": "باسورد",
+   "login_method_source": "vault: الإدخال فيه باسورد متخزن"
   },
   {
    "name": "تمبلر",
@@ -2147,7 +2321,8 @@
    "name_derived": true,
    "group": "asset",
    "handle": "msalah3003.tumblr.com",
-   "has_password_in_vault": true
+   "login_method": "باسورد",
+   "login_method_source": "vault: إدخال Tumblr (m.salah3003) فيه باسورد متخزن"
   },
   {
    "name": "الموقع الرئيسي (Hub)",
@@ -2160,7 +2335,9 @@
    "platform": "sites",
    "name_derived": false,
    "group": "asset",
-   "handle": "msalah3003-blip.github.io"
+   "handle": "msalah3003-blip.github.io",
+   "login_method": "باسورد",
+   "login_method_source": "vault: الصفحة بتتنشر من حساب GitHub، والإدخال فيه باسورد متخزن"
   },
   {
    "name": "Simple Science",
@@ -2173,7 +2350,9 @@
    "platform": "sites",
    "name_derived": false,
    "group": "asset",
-   "handle": "msalah3003-blip.github.io/simple-science"
+   "handle": "msalah3003-blip.github.io/simple-science",
+   "login_method": "باسورد",
+   "login_method_source": "vault: الصفحة بتتنشر من حساب GitHub، والإدخال فيه باسورد متخزن"
   },
   {
    "name": "Star Stories",
@@ -2186,7 +2365,9 @@
    "platform": "sites",
    "name_derived": false,
    "group": "asset",
-   "handle": "msalah3003-blip.github.io/star-stories"
+   "handle": "msalah3003-blip.github.io/star-stories",
+   "login_method": "باسورد",
+   "login_method_source": "vault: الصفحة بتتنشر من حساب GitHub، والإدخال فيه باسورد متخزن"
   },
   {
    "name": "Arabic Animal World",
@@ -2199,7 +2380,9 @@
    "platform": "sites",
    "name_derived": false,
    "group": "asset",
-   "handle": "msalah3003-blip.github.io/arabic-animal-world"
+   "handle": "msalah3003-blip.github.io/arabic-animal-world",
+   "login_method": "باسورد",
+   "login_method_source": "vault: الصفحة بتتنشر من حساب GitHub، والإدخال فيه باسورد متخزن"
   },
   {
    "name": "Architecture Engineer",
@@ -2212,7 +2395,9 @@
    "platform": "sites",
    "name_derived": false,
    "group": "asset",
-   "handle": "msalah3003-blip.github.io/architecture-engineer"
+   "handle": "msalah3003-blip.github.io/architecture-engineer",
+   "login_method": "باسورد",
+   "login_method_source": "vault: الصفحة بتتنشر من حساب GitHub، والإدخال فيه باسورد متخزن"
   },
   {
    "name": "Simple Explainers",
@@ -2225,7 +2410,9 @@
    "platform": "sites",
    "name_derived": false,
    "group": "asset",
-   "handle": "msalah3003-blip.github.io/simple-explainers"
+   "handle": "msalah3003-blip.github.io/simple-explainers",
+   "login_method": "باسورد",
+   "login_method_source": "vault: الصفحة بتتنشر من حساب GitHub، والإدخال فيه باسورد متخزن"
   },
   {
    "name": "History & Civilizations",
@@ -2238,7 +2425,9 @@
    "platform": "sites",
    "name_derived": false,
    "group": "asset",
-   "handle": "msalah3003-blip.github.io/history-civilizations"
+   "handle": "msalah3003-blip.github.io/history-civilizations",
+   "login_method": "باسورد",
+   "login_method_source": "vault: الصفحة بتتنشر من حساب GitHub، والإدخال فيه باسورد متخزن"
   },
   {
    "name": "English bel Arabiyy",
@@ -2251,7 +2440,9 @@
    "platform": "sites",
    "name_derived": false,
    "group": "asset",
-   "handle": "msalah3003-blip.github.io/english-bel-arabiyy"
+   "handle": "msalah3003-blip.github.io/english-bel-arabiyy",
+   "login_method": "باسورد",
+   "login_method_source": "vault: الصفحة بتتنشر من حساب GitHub، والإدخال فيه باسورد متخزن"
   },
   {
    "name": "Mystery Puzzles",
@@ -2264,7 +2455,9 @@
    "platform": "sites",
    "name_derived": false,
    "group": "asset",
-   "handle": "msalah3003-blip.github.io/mystery-puzzles"
+   "handle": "msalah3003-blip.github.io/mystery-puzzles",
+   "login_method": "باسورد",
+   "login_method_source": "vault: الصفحة بتتنشر من حساب GitHub، والإدخال فيه باسورد متخزن"
   },
   {
    "name": "Future World",
@@ -2277,7 +2470,9 @@
    "platform": "sites",
    "name_derived": false,
    "group": "asset",
-   "handle": "msalah3003-blip.github.io/future-world"
+   "handle": "msalah3003-blip.github.io/future-world",
+   "login_method": "باسورد",
+   "login_method_source": "vault: الصفحة بتتنشر من حساب GitHub، والإدخال فيه باسورد متخزن"
   },
   {
    "name": "Facebook (حساب شخصي)",
@@ -2291,7 +2486,8 @@
    "name_derived": false,
    "group": "asset",
    "handle": "facebook.com/profile.php",
-   "has_password_in_vault": true
+   "login_method": "باسورد",
+   "login_method_source": "vault: الإدخال فيه باسورد متخزن"
   },
   {
    "name": "Tumblr",
@@ -2305,7 +2501,8 @@
    "name_derived": false,
    "group": "asset",
    "handle": "tumblr.com/msalah3003",
-   "has_password_in_vault": true
+   "login_method": "باسورد",
+   "login_method_source": "vault: الإدخال فيه باسورد متخزن"
   },
   {
    "name": "LinkedIn",
@@ -2319,7 +2516,8 @@
    "name_derived": false,
    "group": "asset",
    "handle": "linkedin.com",
-   "has_password_in_vault": true
+   "login_method": "باسورد",
+   "login_method_source": "vault: الإدخال فيه باسورد متخزن"
   },
   {
    "name": "YouTube: Little Hearts World",
@@ -2333,8 +2531,9 @@
    "name_derived": false,
    "group": "asset",
    "handle": "youtube.com/@little-hearts-world-k8k",
-   "login_method": "google",
-   "google_account": "m.salah3003@gmail.com"
+   "google_account": "m.salah3003@gmail.com",
+   "login_method": "دخول بجوجل",
+   "login_method_source": "derived: خاصية على حساب جوجل"
   }
  ],
  "structural_ar": [
@@ -2345,8 +2544,12 @@
  "field_notes": {
   "login_url": "عنوان تسجيل الدخول المقروء من الخط. فاضي = مش معروف.",
   "wake_cost": "session_live جلسة حية، google_sso دخول بجوجل، sso مزوّد هوية، password محتاج كلمة سر، unknown مش معروف.",
-  "reason": "السبب المقروء من الخط. فاضي = لسه مجاش.",
-  "has_password_in_vault": "true معناها فيه صف في الخزنة على نفس مضيف الحساب وفيه كلمة سر مخزّنة، ومتحقق إنه لنفس الصف. الحقل بيتكتب بس لما يتحقق؛ غيابه معناه إنه مش متحقق من السجل، مش معناه مفيش كلمة سر.",
-  "handle": "المقبض مطبَّع: الهوست والمسار، من غير scheme ومن غير www ومن غير شرطة في الآخر. ده المفتاح اللي بيطابق عناصر الشبكة في التطبيق."
+  "reason": "السبب المقروء من الخط. فاضي = لسه مجاش."
+ },
+ "login_method_vocab": {
+  "باسورد": "باسورد متخزن في الڤولت",
+  "كود على الميل": "الموقع بيبعت كود من ٦ أرقام على m.salah3003@gmail.com",
+  "رابط على الميل": "الموقع بيبعت رابط دخول على m.salah3003@gmail.com",
+  "دخول بجوجل": "الدخول بحساب جوجل m.salah3003@gmail.com، مفيش باسورد للموقع"
  }
 }
