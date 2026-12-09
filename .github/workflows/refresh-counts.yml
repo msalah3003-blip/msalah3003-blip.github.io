@@ -2,9 +2,13 @@ name: refresh published counts
 
 # The two hubs and the two portfolio pages print live counts. They drift as the
 # production line publishes, so they are recomputed from the platforms
-# themselves. GitHub's scheduler can delay or drop a cron slot, so the job runs
-# every hour and again whenever a rebuild replaces a hub, and a hub's counter
-# block is put back if a rebuild has dropped it.
+# themselves.
+# GitHub's scheduler has not fired this workflow at its slot: the one scheduled
+# run ever (8 December) arrived eleven hours late. So the line's own commits are
+# the clock: any push can start the job, and a run is skipped when the figures
+# were already refreshed in the last 50 minutes. The hourly cron stays as a
+# backstop for a quiet day, and a hub rewrite always gets a run because a hub
+# that lost its counter block must be repaired whatever the throttle says.
 # If any source fails, refresh_counts.py exits non-zero and writes nothing:
 # the numbers and the "measured on" date stay as they were, and the failed
 # run shows in Actions (and GitHub emails the repo owner about it).
@@ -14,9 +18,6 @@ on:
     - cron: "25 * * * *"   # hourly, off the hour: GitHub delays or skips crons at the top of the hour
   push:
     branches: [main]
-    paths:
-      - index.html
-      - en/index.html
   workflow_dispatch:
 
 permissions:
@@ -29,12 +30,42 @@ concurrency:
 jobs:
   counts:
     runs-on: ubuntu-latest
-    # the commit this job pushes must not start another run of itself
-    if: "${{ github.event_name != 'push' || !contains(github.event.head_commit.message, 'counts: refresh') }}"
     steps:
       - uses: actions/checkout@v4
 
+      - name: Decide whether this run is needed
+        id: gate
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if [ "${{ github.event_name }}" != "push" ]; then
+            echo "run=yes" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          missing=no
+          for f in index.html en/index.html; do
+            if [ -f "$f" ] && ! grep -q 'count:videos' "$f"; then missing=yes; fi
+          done
+          if [ "$missing" = "yes" ]; then
+            echo "a hub has lost its counter block, so this run happens"
+            echo "run=yes" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          last=$(curl -s -H "Authorization: Bearer $GH_TOKEN" \
+            "https://api.github.com/repos/${{ github.repository }}/commits?per_page=40" \
+            | jq -r '[.[] | select(.commit.message | startswith("counts: refresh"))][0].commit.committer.date // empty')
+          if [ -n "$last" ]; then
+            age=$(( $(date -u +%s) - $(date -u -d "$last" +%s) ))
+            if [ "$age" -lt 3000 ]; then
+              echo "the figures were refreshed ${age}s ago, so this push does not need a run"
+              echo "run=no" >> "$GITHUB_OUTPUT"
+              exit 0
+            fi
+          fi
+          echo "run=yes" >> "$GITHUB_OUTPUT"
+
       - name: Put the counter block back if a rebuild dropped it
+        if: steps.gate.outputs.run == 'yes'
         run: |
           python3 - <<'PY'
           import pathlib, re
@@ -72,9 +103,11 @@ jobs:
           PY
 
       - name: Recompute the counts from live sources
+        if: steps.gate.outputs.run == 'yes'
         run: python3 .github/counts/refresh_counts.py
 
       - name: Commit when the numbers moved
+        if: steps.gate.outputs.run == 'yes'
         run: |
           git add index.html en/index.html portfolio/index.html portfolio/en/index.html
           if git diff --cached --quiet; then
