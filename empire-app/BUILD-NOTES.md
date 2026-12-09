@@ -291,3 +291,11 @@ Futuro (es), Gelecegin Dunyasi (tr) and Load Logic (en), each with its name, han
 a channel the server has not read yet appears with its name, handle and id and its numbers as «غير متاح» with
 the reason, never a zero. The unified numbers screen counts them in the list total and says how many of the
 list are read, and it says that the totals come from the read channels only.
+
+## 2.6.144 (versionCode 218)
+
+The channel list on «كل الأرقام» counts the registry, not only what the server has read, and says so on the
+screen: «القائمة فيها 15 قناة: 10 مقروءة و5 لسه من غير قراءة». When the registry file itself cannot be read
+at that moment, the screen now says so in a warning card instead of quietly showing the server's count as if
+it were the whole list. 2.6.143 could show 10 of 10 for exactly that reason: the registry was still 404 at
+the CDN when the screen was opened.
