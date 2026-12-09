@@ -156,8 +156,8 @@ Full sweep of all 184: re-run the fetch loop that wrote /tmp/ow/hl-sweep.txt.
 
 ## TIER 1 IS FINISHED - all 17 front doors carry ar+en, self-canonical, reciprocal hreflang, x-default to the Arabic.
 ## TIER 3 COMPLETE (10 of 10): ashum/broker-check (20:13), ashum/diversification (20:17), ashum/first-account (20:19), ashum/five-questions (20:23), ashum/guaranteed-profit (9 Dec 02:00), ashum/index-fund-or-stock (02:18), ashum/read-report (02:21), ashum/real-cost (02:47), sharh-bebasata/heat-index.html (02:51), sharh-bebasata/uv-index.html (02:53)
-## TIER 2 IN PROGRESS (6 of 46 done): simple-science climate-evidence (9 Dec 03:19), earthquake-magnitude (03:19), fridge-safety (03:23), handwashing-20-seconds (03:23), how-many-oceans (03:25), how-planes-fly (03:25)
-- Remaining simple-science (8): lightning-thunder, longer-summer-days, recycling-line, sky-blue, snow-forms, water-ice, why-ocean-salty, why-two-tides-a-day.
+## TIER 2 IN PROGRESS (10 of 46 done): simple-science climate-evidence (9 Dec 03:19), earthquake-magnitude (03:19), fridge-safety (03:23), handwashing-20-seconds (03:23), how-many-oceans (03:25), how-planes-fly (03:25), lightning-thunder (03:48), longer-summer-days (03:48), recycling-line (03:51), sky-blue (03:51)
+- Remaining simple-science (4): snow-forms, water-ice, why-ocean-salty, why-two-tides-a-day.
 - Then mozakra (12): all, cell, circuits, circulation, curriculum, density, digestion, equations, light, primes, python, ratio.
 - Then adawatik (10): age, bmi, currency, hijri, loan, pregnancy, units, vat, words, zakat.
 - Then thikaa (10): canva-ai, chatgpt, claude, copilot, gemini, midjourney, notebooklm, perplexity, tarjama, whisper.
@@ -226,6 +226,7 @@ CUT by the parent: 32 satellite blog posts; the 25 /brands/ pages (bilingual by 
 
 ## VISITOR-FACING MEASURE (the only number that counts, parent 9 Dec 01:56)
 - /tmp/ow/visitor-count.py (workspace box) fetches every URL in /tmp/ow/urls-clean.txt, parses <link hreflang> in any attribute order, and requires the alternate URL to return 200. A mirror that does not load is NOT counted.
+- MEASURED 9 Dec 03:53 (after ten simple-science posts): 55 of 184 pages serve a second language (ar+en, x-default on 53). simple-science 12 of 16.
 - MEASURED 9 Dec 03:26 (after six simple-science posts): 51 of 184 pages serve a second language (ar+en, x-default on 49). simple-science 8 of 16.
 - MEASURED 9 Dec 03:20 (after the first two simple-science posts): 47 of 184 pages serve a second language (ar+en, x-default on 45). simple-science 4 of 16.
 - MEASURED 9 Dec 02:54 (after the two sharh-bebasata money pages, tier 3 complete): 45 of 184 pages serve a second language (ar+en, x-default on 43). ashum 9 of 12, sharh-bebasata 3 of 13.
@@ -278,3 +279,12 @@ CUT by the parent: 32 satellite blog posts; the 25 /brands/ pages (bilingual by 
 - All four: 0 untranslated, served bytes identical to the builds, hreflang ar,en + x-default to the Arabic, one ow-lang bar each.
 - BUILD LESSON: a bare source URL that sits in its own text node counts as an untranslated string. Map it to itself in the strings dict (url -> url) and the build reports 0 untranslated instead of 1.
 - handwashing-20-seconds keeps every figure of the original: 20 seconds, the five steps, 60% alcohol, the four-day leftovers rule is fridge-safety's. No number was rounded or reworded.
+## LEASE LESSON (9 Dec 03:28, learned the hard way twice)
+- Never run a filler `cloud_browser_scheduler acquire` (even with a throwaway task description) just to "wait". It creates a REAL lease and holds a browser slot; two of mine survived as L-zocitoscsqcgpaf4sfed4a2ocjvgr4oq / task "x" and had to be released later.
+- If a dummy acquire already happened, release it by id at the end of the run. Check with the release reminder or the acquire output, not by guessing.
+
+## PER-PAGE NOTES: simple-science posts 7-10 (9 Dec 03:48-03:51)
+- lightning-thunder.html: en 8,218 B + source 9,158 B, 29 strings. longer-summer-days.html: en 6,819 B + source 7,706 B, 29 strings. recycling-line.html: en 6,873 B + source 7,926 B, 34 strings. sky-blue.html: en 7,512 B + source 8,431 B, 32 strings.
+- All four: 0 untranslated, served bytes identical to the builds, hreflang ar,en + x-default to the Arabic, one ow-lang bar each.
+- sky-blue carries "Read next" links to three pages that are now all bilingual (climate-evidence, how-many-oceans, recycling-line) - those link titles were translated with the same wording used on their own pages, so the titles match across pages.
+- Figures kept verbatim: 25 million flashes, 50,000 F, 5 seconds per mile, 91.4/94.5 million miles, 322 gallons, 152 million BTU, 1,024 gallons, 21 barrels, 25 hours, 2018.
