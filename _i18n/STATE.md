@@ -344,12 +344,19 @@ Before this, canonical + the ow-lang bar + the i18n.js script lived only in the 
 - Why it matters: if Arabic is unified and English is not, every future style change has to be made twice and one of the two will be forgotten.
 - Plan: after mozakra is finished, or in a 10-minute gap between pages. Check one property at a time, starting with simple-science (16 pages) since it is complete, then mozakra. For each: find the inline block in the en build, point it at the same stylesheet the Arabic page uses, and rebuild through i18n-build.py so the change lives in the build rather than in hand-edited files.
 - Not started. Nothing changed yet.
-## OPEN DECISION: simple-science index feed (9 Dec 06:07, raised by main)
-- Fact: /simple-science/index.html carries an inline script that replaces the #feed-arts card list with the blog's newest ten posts. For any visitor with JavaScript, every card then links to simple-science-explained.blogspot.com, not to the site's own copies.
-- Blog feed read 9 Dec 06:06 (alt=json, max-results=60): 19 posts. Five have no local copy on the site - 1989 (8 Dec), blog-post_08 (8 Dec), blog-post (7 Dec), same-side-of-the-moon (6 Dec), black-holes-light (6 Dec).
-- Effect: the site hands readers off-site for every card, and four of the ten it shows do not exist on the site at all. The archive page does not fix this; it is a decision.
-- Main's words: "السكريبت بيستبدل كروت الموقع بآخر عشرة بوستات من المدونة، وده معناه إن أي زائر عنده جافاسكريبت بيشوف لينكات لمدونة، وأربعة من اللي بيشوفهم مش موجودين على الموقع أصلاً. يعني الموقع بيبعت الناس لمكان تاني أكتر مما بيقدم نفسه. ده مش هيحل بالـarchive. ده قرار، وخده بكرة معايا: يا إما الأربعة الجداد يتعملهم نسخ محلية (وده شغل كتابة، مكانه في الدورة الأسبوعية)، يا إما الفيد يتقصر على البوستات اللي ليها نسخة محلية بس."
-- Options: (a) local copies of the new posts - writing work, belongs in the weekly rotation; or (b) limit the feed to posts that already have a local copy.
-- Not changed tonight. Recorded here so it is not lost.
-- Done tonight instead: /simple-science/archive.html lists all 15 local articles, newest first, with dates, and the index links it above the feed. Six articles were unreachable from any index in either language before it: fridge-safety, handwashing-20-seconds, how-planes-fly, longer-summer-days, why-ocean-salty, why-two-tides-a-day.
-- Also found: simple-science has no sitemap.xml (404) and none of its 16 URLs appear in the root sitemap. That is a discoverability gap for whoever owns the root sitemap.
+
+## FIXED (9 Dec 06:05, from the parent's list of /simple-science/en/ defects)
+- /en/index.html REBUILT from the current Arabic index rather than patched: 83 strings, 0 untranslated. Its nine cards are local now (climate-evidence, earthquake-magnitude, how-many-oceans, lightning-thunder, radon-home, recycling-line, sky-blue, snow-forms, water-ice) and the old blogspot feed block that filled the cards at runtime is gone, so no card sends a visitor off the site. The Arabic "و" that sat between AutoCAD and Revit is now "and". The page loads the shared ../style.css (200), so the index matches the Arabic one in structure.
+- One post-process step is needed on any rebuilt index: the builder rewrites same-folder links to ../<slug>.html, which from /en/ points at the ARABIC page. Rewrite those back to <slug>.html after the build. Same for the JS template href="../' + link + '".
+- /en/climate-evidence.html: the three Arabic semicolons «؛» are now ";". Served page has 0.
+- Brand «علوم بسيطة» and the «العربية» switcher are correct on the English pages; leave them alone.
+
+## ITEM 2 (found 9 Dec 06:06, FIXED on the one page that has them, 9 Dec 06:07): "Read next" links on English pages point at the Arabic page
+- Example: /simple-science/en/sky-blue.html links to /simple-science/climate-evidence.html (Arabic) rather than /simple-science/en/climate-evidence.html. An English reader is dropped into Arabic without asking for it. Same class of defect as the off-site cards.
+- Scope measured: only /simple-science/en/sky-blue.html has a Read next block (3 links: climate-evidence, how-many-oceans, recycling-line). Every other en page's only links to the Arabic are the hreflang ar and x-default tags in the head, which are correct and must not be touched.
+- Fixed on that page: the three links now point at the en versions, published and verified served. If an en counterpart ever does not exist, the link should stay on the Arabic page rather than 404, and be recorded here.
+- STILL OWED at build level: i18n-build.py should do this rewrite itself, so the next rebuild of any en page keeps pointing at en. Do it with the stylesheet pass.
+
+## OPEN ITEM 3 (decision, not a defect): the six pages missing from the index card list
+- fridge-safety, handwashing-20-seconds, how-planes-fly, longer-summer-days, why-ocean-salty, why-two-tides-a-day are not cards on the English index. They are not cards on the Arabic index either: both list the same nine articles plus black-holes-light, which only exists on the blogspot blog.
+- Adding them to one index only would make the two versions differ again. Needs cards in both at once, and a decision on black-holes-light, which has no local page yet. Left alone on purpose.
