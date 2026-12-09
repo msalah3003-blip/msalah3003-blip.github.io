@@ -14,6 +14,8 @@
   var PROPERTY = root.getAttribute('data-property') || '';
   var FIELDS = (root.getAttribute('data-fields') || '').split(',').filter(Boolean);
   var MAX = 3;
+  /* a desk whose strip is a single line of topics can drop the rank and the field label */
+  var BARE = root.getAttribute('data-bare') === '1';
 
   var TEXT = {
     en: {
@@ -145,10 +147,10 @@
       list.textContent = '';
       found.forEach(function (topic) {
         var li = node('li', null);
-        li.appendChild(node('span', 'live-rank', topic.rank));
+        if (!BARE) li.appendChild(node('span', 'live-rank', topic.rank));
         var body = node('div');
         body.appendChild(node('p', 'live-topic', topic.pretty));
-        body.appendChild(node('p', 'live-field', t.fieldNames[topic.field] || topic.field));
+        if (!BARE) body.appendChild(node('p', 'live-field', t.fieldNames[topic.field] || topic.field));
         li.appendChild(body);
         list.appendChild(li);
       });
