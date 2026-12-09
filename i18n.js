@@ -70,6 +70,13 @@
     return norm(s).replace(/\/+$/, '');
   }
 
+  /* two URLs name the same page when they differ only by a trailing /index.html */
+  function samePage(a, b) {
+    var x = normUrl(a).replace(/\/index\.html$/, '');
+    var y = normUrl(b).replace(/\/index\.html$/, '');
+    return !!x && x === y;
+  }
+
   /* the page we are on is the language version we want: nothing to do */
   function alreadyThere(target, doc) {
     var cur = normUrl(doc.location ? doc.location.href : '');
@@ -154,7 +161,12 @@
      *    turning into a redirect loop. */
     var now = opts.now || Date.now();
     var stored = norm(store(STORE));
-    if (stored && alts[stored] && stored !== here && !alreadyThere(alts[stored], doc) && !hoppingBack(alts[stored], now)) {
+    /* The stored choice applies only where the URL names no language: the property's
+     * default page. A link straight to a language page is itself an explicit choice,
+     * so a shared /en/ link opens in English even for a reader who picked Arabic. */
+    var path = (doc.location && doc.location.pathname) || '';
+    var onDefault = !/(^|\/)(en|ar)(\/|$)/i.test(path);
+    if (stored && onDefault && alts[stored] && stored !== here && !alreadyThere(alts[stored], doc) && !hoppingBack(alts[stored], now)) {
       markHop(alts[stored], now);
       return { action: 'redirect-stored', lang: stored, to: alts[stored] };
     }
