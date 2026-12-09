@@ -5,10 +5,12 @@ name: refresh published counts
 # themselves.
 # GitHub's scheduler has not fired this workflow at its slot: the one scheduled
 # run ever (8 December) arrived eleven hours late. So the line's own commits are
-# the clock: any push can start the job, and a run is skipped when the figures
-# were already refreshed in the last 50 minutes. The hourly cron stays as a
-# backstop for a quiet day, and a hub rewrite always gets a run because a hub
-# that lost its counter block must be repaired whatever the throttle says.
+# the clock: any push can start the job, and a push is skipped when a run of this
+# workflow succeeded in the last 50 minutes (read from the Actions runs API, not
+# from commit messages, because the line commits under its own name). The hourly
+# cron stays as a backstop for a quiet day, and a hub rewrite always gets a run
+# because a hub that lost its counter block must be repaired whatever the
+# throttle says.
 # If any source fails, refresh_counts.py exits non-zero and writes nothing:
 # the numbers and the "measured on" date stay as they were, and the failed
 # run shows in Actions (and GitHub emails the repo owner about it).
@@ -52,12 +54,12 @@ jobs:
             exit 0
           fi
           last=$(curl -s -H "Authorization: Bearer $GH_TOKEN" \
-            "https://api.github.com/repos/${{ github.repository }}/commits?per_page=40" \
-            | jq -r '[.[] | select(.commit.message | startswith("counts: refresh"))][0].commit.committer.date // empty')
+            "https://api.github.com/repos/${{ github.repository }}/actions/workflows/443461224/runs?per_page=20" \
+            | jq -r --arg cur "${{ github.run_id }}" '[.workflow_runs[] | select((.id|tostring) != $cur) | select(.conclusion == "success") | .created_at][0] // empty')
           if [ -n "$last" ]; then
             age=$(( $(date -u +%s) - $(date -u -d "$last" +%s) ))
             if [ "$age" -lt 3000 ]; then
-              echo "the figures were refreshed ${age}s ago, so this push does not need a run"
+              echo "a run finished ${age}s ago, so this push does not need one"
               echo "run=no" >> "$GITHUB_OUTPUT"
               exit 0
             fi
