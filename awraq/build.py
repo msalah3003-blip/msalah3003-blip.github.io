@@ -95,6 +95,28 @@ def doc(d, checked):
     return "".join(out)
 
 
+PROTECT = ('rel="canonical"', 'rel="alternate"', 'class="ow-lang"', 'i18n.js',
+           'id="ow-network"', 'application/ld+json', 'aria-label="روابط الموقع"',
+           'disclaimer.html', 'class="docs"', 'class="nums"',
+           'assets/brand/favicon.svg')
+
+
+def guard(new_html, live_path):
+    """يرفض البناء لو الناتج الجديد هيمسح حاجة موجودة في الصفحة المنشورة.
+
+    المولّد ده متأخر عن الصفحة اللي بتتخدم: الصفحة فيها شبكة عالم واحد وطبقة لغة
+    وقائمة أوراق بروابط لكل ورقة وأرقام رسمية، ومفيش حاجة منها في القالب.
+    فبدل ما البناء يمسحها بلا ما يقول، بيفشل وبيسمّي اللي هيمسحه.
+    """
+    if not os.path.exists(live_path):
+        return
+    old = open(live_path, encoding="utf-8").read()
+    lost = [t for t in PROTECT if old.count(t) > new_html.count(t)]
+    if lost:
+        raise SystemExit("البناء هيمسح من %s: %s — وقف بدل ما يمسح. لازم المولّد ينتج العلامات دي بنفسه." % (
+            os.path.basename(live_path), ", ".join(lost)))
+
+
 def main():
     with open(os.path.join(ROOT, "content", "docs.json"), encoding="utf-8") as f:
         data = json.load(f)
@@ -150,9 +172,11 @@ def main():
         about="الصفحة تجمع الأوراق الرسمية الأكثر طلبًا، وكل ورقة فيها الأوراق المطلوبة والمكان والمدة. الرسم لا يُكتب إلا إذا قُرئ في صفحة رسمية، ومع كل ورقة تاريخ فحصها ومصدرها. الصفحة لا تقدم استشارة قانونية ولا تحل محل الجهة الرسمية.",
         updated=checked, footer=foot)
     os.makedirs(os.path.join(ROOT, "dist"), exist_ok=True)
+    guard(body, os.path.join(ROOT, "index.html"))
     open(os.path.join(ROOT, "dist", "index.html"), "w", encoding="utf-8").write(body)
     open(os.path.join(ROOT, "dist", "style.css"), "w", encoding="utf-8").write(
         open(os.path.join(ROOT, "style.css"), encoding="utf-8").read())
+    guard(about, os.path.join(ROOT, "about.html"))
     open(os.path.join(ROOT, "dist", "about.html"), "w", encoding="utf-8").write(about)
     print("built dist/index.html:", len(body), "bytes,", len(docs), "docs")
 
