@@ -1,24 +1,65 @@
 name: refresh published counts
 
-# The portfolio page prints live counts. They drift as the production line
-# publishes, so they are recomputed from the platforms themselves once a day.
+# The hub and the two portfolio pages print live counts. They drift as the
+# production line publishes, so they are recomputed from the platforms
+# themselves. GitHub's scheduler can delay or drop a cron slot, so the job runs
+# every hour and again whenever a rebuild replaces the hub, and the hub's
+# counter block is put back if a rebuild has dropped it.
 # If any source fails, refresh_counts.py exits non-zero and writes nothing:
 # the numbers and the "measured on" date stay as they were, and the failed
 # run shows in Actions (and GitHub emails the repo owner about it).
 
 on:
   schedule:
-    - cron: "17 5 * * *"   # 07:17 Cairo, off the hour: GitHub delays or skips crons at the top of the hour
+    - cron: "25 * * * *"   # hourly, off the hour: GitHub delays or skips crons at the top of the hour
+  push:
+    branches: [main]
+    paths:
+      - index.html
   workflow_dispatch:
 
 permissions:
   contents: write
 
+concurrency:
+  group: refresh-counts
+  cancel-in-progress: false
+
 jobs:
   counts:
     runs-on: ubuntu-latest
+    # the commit this job pushes must not start another run of itself
+    if: "${{ github.event_name != 'push' || !contains(github.event.head_commit.message, 'counts: refresh') }}"
     steps:
       - uses: actions/checkout@v4
+
+      - name: Put the hub counter block back if a rebuild dropped it
+        run: |
+          if grep -q 'count:videos' index.html; then
+            echo "the hub still has its counter block"
+            exit 0
+          fi
+          python3 - <<'PY'
+          import pathlib, re
+          block = ('    <p class="lead" style="margin:14px 0 0">'
+                   '<b><!--count:channels-->17<!--/count:channels--></b> قناة يوتيوب · '
+                   '<b><!--count:videos-->87<!--/count:videos--></b> فيديو منشور · '
+                   '<b><!--count:articles-->313<!--/count:articles--></b> مقالاً منشوراً على '
+                   '<b><!--count:blogs-->19<!--/count:blogs--></b> مدونة على بلوجر · '
+                   '<b><!--count:pages-->59<!--/count:pages--></b> صفحة ثابتة · '
+                   '<b><!--count:sitearticles-->51<!--/count:sitearticles--></b> مقالاً في المواقع · '
+                   'قيس يوم <!--count:date-->9 ديسمبر 2026<!--/count:date--></p>\n')
+          page = pathlib.Path("index.html")
+          text = page.read_text(encoding="utf-8")
+          m = re.search(r'<div class="hero">.*?</div>', text, re.S)
+          if not m:
+              raise SystemExit("no hero in index.html, so the block has nowhere to go")
+          hero = m.group(0)
+          at = hero.rfind("</div>")
+          new = hero[:at] + block + hero[at:]
+          page.write_text(text[:m.start()] + new + text[m.end():], encoding="utf-8")
+          print("put the counter block back into the hub hero")
+          PY
 
       - name: Recompute the counts from live sources
         run: python3 .github/counts/refresh_counts.py
@@ -33,5 +74,9 @@ jobs:
           git config user.name "counts"
           git config user.email "counts@users.noreply.github.com"
           git commit -m "counts: refresh the published figures on the pages"
-          git pull --rebase --autostash origin main
-          git push
+          for i in 1 2 3 4 5; do
+            git pull --rebase --autostash origin main && git push && exit 0
+            sleep 15
+          done
+          echo "could not push after five tries" >&2
+          exit 1
