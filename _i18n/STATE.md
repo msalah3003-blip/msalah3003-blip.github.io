@@ -344,3 +344,12 @@ Before this, canonical + the ow-lang bar + the i18n.js script lived only in the 
 - Why it matters: if Arabic is unified and English is not, every future style change has to be made twice and one of the two will be forgotten.
 - Plan: after mozakra is finished, or in a 10-minute gap between pages. Check one property at a time, starting with simple-science (16 pages) since it is complete, then mozakra. For each: find the inline block in the en build, point it at the same stylesheet the Arabic page uses, and rebuild through i18n-build.py so the change lives in the build rather than in hand-edited files.
 - Not started. Nothing changed yet.
+## OPEN DECISION: simple-science index feed (9 Dec 06:07, raised by main)
+- Fact: /simple-science/index.html carries an inline script that replaces the #feed-arts card list with the blog's newest ten posts. For any visitor with JavaScript, every card then links to simple-science-explained.blogspot.com, not to the site's own copies.
+- Blog feed read 9 Dec 06:06 (alt=json, max-results=60): 19 posts. Five have no local copy on the site - 1989 (8 Dec), blog-post_08 (8 Dec), blog-post (7 Dec), same-side-of-the-moon (6 Dec), black-holes-light (6 Dec).
+- Effect: the site hands readers off-site for every card, and four of the ten it shows do not exist on the site at all. The archive page does not fix this; it is a decision.
+- Main's words: "السكريبت بيستبدل كروت الموقع بآخر عشرة بوستات من المدونة، وده معناه إن أي زائر عنده جافاسكريبت بيشوف لينكات لمدونة، وأربعة من اللي بيشوفهم مش موجودين على الموقع أصلاً. يعني الموقع بيبعت الناس لمكان تاني أكتر مما بيقدم نفسه. ده مش هيحل بالـarchive. ده قرار، وخده بكرة معايا: يا إما الأربعة الجداد يتعملهم نسخ محلية (وده شغل كتابة، مكانه في الدورة الأسبوعية)، يا إما الفيد يتقصر على البوستات اللي ليها نسخة محلية بس."
+- Options: (a) local copies of the new posts - writing work, belongs in the weekly rotation; or (b) limit the feed to posts that already have a local copy.
+- Not changed tonight. Recorded here so it is not lost.
+- Done tonight instead: /simple-science/archive.html lists all 15 local articles, newest first, with dates, and the index links it above the feed. Six articles were unreachable from any index in either language before it: fridge-safety, handwashing-20-seconds, how-planes-fly, longer-summer-days, why-ocean-salty, why-two-tides-a-day.
+- Also found: simple-science has no sitemap.xml (404) and none of its 16 URLs appear in the root sitemap. That is a discoverability gap for whoever owns the root sitemap.
