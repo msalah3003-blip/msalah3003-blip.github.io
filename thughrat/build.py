@@ -1,0 +1,184 @@
+#!/usr/bin/env python3
+# ثغرات · أمن الذكاء الاصطناعي — صفحة لكل خبر، من ملف واحد.
+import html, os, json
+
+BASE = "https://msalah3003-blip.github.io/thughrat/"
+SITE = "ثغرات"
+READ_ON = "9 ديسمبر 2026"
+E = html.escape
+
+STORIES = [
+    dict(
+        slug="2026-12-05-fbi-artex",
+        date="5 ديسمبر 2026",
+        title="FBI: قراصنة بيشغّلوا هجمات كاملة بأدوات «ذكاء فائق»",
+        dek="تحذير رسمي من مكتب التحقيقات الفيدرالي يقول إن أدوات آلية بتدير الهجوم من الاستطلاع لحد سحب البيانات.",
+        lines=[
+            "مكتب التحقيقات الفيدرالي الأميركي (FBI) أصدر تحذيرًا علنيًا يوم 5 ديسمبر 2026 يقول فيه إن جهات هجومية بتستخدم أدوات «ذكاء فائق» (Super Intelligence) لتنفيذ هجمات إلكترونية آلية على قطاعين حكومي وخاص.",
+            "التحذير بيقول إن الحملات دي شغّالة من أكتوبر 2026 على الأقل، وبتستهدف مؤسسات في دول مختلفة وقطاعات بنية تحتية حيوية، منها الحكومة وإنفاذ القانون.",
+            "الأداة اللي سمّاها التحذير بالاسم هي ARTEX، وربطها بتحذير سابق صادر في 13 نوفمبر 2026، وقال إن الهجمات بتغطي مراحل الاختراق كلها: من الاستطلاع لحد سحب البيانات.",
+            "العلامات اللي طلب التحذير من المؤسسات تراقبها: قرارات أسرع من البشر، تعديل سريع للطلبات اللي بتفشل، استخدام بيانات دخول جديدة، أسماء ملفات زي artex-auth-pentest، وإنشاء حسابات في ثوانٍ.",
+            "التحذير طلب من المؤسسات، خصوصًا اللي عندها تطبيقات مكشوفة على الإنترنت، تطبيق توصياته، ونبّه إن عناوين IP اللي نشرها لازم تتحقق قبل حجبها لأنها ممكن تكون عناوين سحابية بتتغير.",
+        ],
+        source=("FBI / مركز شكاوى الجرائم الإلكترونية IC3، التحذير رقم I-120526-PSA، بتاريخ 5 ديسمبر 2026",
+                "https://www.ic3.gov/PSA/2026/PSA261205"),
+    ),
+    dict(
+        slug="2026-12-door-dash",
+        date="نوفمبر 2026 (إعلان الشركة)",
+        title="DoorDash: اختراق ببيانات تواصل، ومفيش كروت ولا كلمات مرور",
+        dek="شركة التوصيل قالت في صفحة الدعم الرسمية إن متسللين استخدموا أدوات ذكاء اصطناعي آلية للوصول لبيانات المستخدمين.",
+        lines=[
+            "DoorDash أكدت في صفحة الدعم الرسمية على موقعها إن متسللين استخدموا أدوات ذكاء اصطناعي آلية للوصول لمعلومات المستخدمين، وإن الحادثة اتكشفت في نوفمبر 2026.",
+            "الشركة قالت إن الجزء الأكبر من اللي اتأثر بيانات تواصل: أسماء وبريد إلكتروني وأرقام تليفون وعناوين توصيل أو نقاط تسليم.",
+            "ونص كلامها إنه مفيش بيانات حساب بنكي كاملة ولا بيانات كروت دفع ولا كلمات مرور اتوصل ليها في الحادثة.",
+            "الرد اللي أعلنته: إيقاف الوصول غير المصرح به، فتح تحقيق، إصلاح الأنظمة المصابة، ومراقبة مستمرة، مع تحذير للمستخدمين من رسائل التصيد.",
+            "الصفحة اللي قرأناها ما ذكرتش عدد المتأثرين. أرقام بتتناقل في تغطية صحفية عن حجم البيانات لم نتأكد منها من مصدر رسمي، فما ننشرهاش هنا.",
+        ],
+        source=("DoorDash Help Center: What to know about a recent DoorDash security incident",
+                "https://help.doordash.com/en-us/consumers/article/november-2026-security-incident"),
+    ),
+    dict(
+        slug="2026-12-04-nytimes-artex",
+        date="4 ديسمبر 2026",
+        title="نيويورك تايمز: مسؤولون أميركيون «أكثر ثقة» إن قراصنة مرتبطين بالصين هاجموا وكالات فيدرالية",
+        dek="التقرير استند لاستخدام منصة ذكاء اصطناعي مفتوحة المصدر اسمها Artex — والاتهام لسه مش إعلان رسمي.",
+        lines=[
+            "صحيفة نيويورك تايمز نقلت عن مسؤولين أميركيين إنهم «أكثر ثقة» إن أفرادًا لهم صلات بالصين هم اللي نفّذوا الهجمات الإلكترونية الأخيرة على وكالات فيدرالية.",
+            "الاستناد في التقرير كان استخدام منصة ذكاء اصطناعي مفتوحة المصدر اسمها Artex، وبتستخدمها جهات هجومية كأداة تشغيل آلية.",
+            "الخبر نقلته The Verge في 4 ديسمبر 2026، ونسبت المعلومة للصحيفة وللمسؤولين، مش لبيان رسمي.",
+            "الفرق مهم: تحذير FBI اللي صدر بعدها بيوم بيتكلم عن أسلوب الهجوم وأدواته، وما نسبش الهجوم لدولة أو جماعة بالاسم.",
+            "اللي يهم القارئ العربي إن الأداة مفتوحة المصدر ومتاحة للجميع، فاللي بيحمي المؤسسة هو الإجراءات والمراقبة، مش إن الأداة سر.",
+        ],
+        source=("The Verge نقلًا عن The New York Times، 4 ديسمبر 2026",
+                "https://www.theverge.com/ai-artificial-intelligence/1050787/china-linked-hackers-may-have-used-ai-to-attack-fbi-and-cia-nyt-report"),
+    ),
+]
+
+CSS = """/* ثغرات · أمن الذكاء الاصطناعي · عالم واحد */
+:root{--ink:#16211c;--mut:#5b6b63;--line:#dfe6e1;--bg:#f7f8f6;--acc:#14342b;--warn:#7c2d12;--warnbg:#fffbeb}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.85 "Segoe UI",Tahoma,Arial,sans-serif}
+a{color:var(--acc)}
+.top{background:var(--acc);color:#fff}
+.top .wrap{max-width:820px;margin:0 auto;padding:14px 20px}
+.top a{color:#fff;text-decoration:none;font-weight:700;font-size:1.1rem}
+main{max-width:820px;margin:0 auto;padding:28px 20px 60px}
+h1{font-size:1.6rem;line-height:1.45;margin:.3em 0}
+h2{font-size:1.15rem;margin:1.9em 0 .5em}
+.lead{font-size:1.05rem;color:var(--ink)}
+.meta{color:var(--mut);font-size:.92rem}
+.card{border:1px solid var(--line);border-radius:10px;background:#fff;padding:18px 20px;margin:0 0 18px}
+.card h2{margin:.1em 0 .4em;font-size:1.18rem}
+.card h2 a{text-decoration:none}
+ol.lines{margin:.4em 0 .8em;padding-inline-start:1.2em}
+ol.lines li{margin:.35em 0}
+.src{color:var(--mut);font-size:.9rem;border-top:1px solid var(--line);padding-top:.7em;margin:0}
+.note{background:var(--warnbg);border:2px solid #b45309;border-radius:10px;padding:14px 18px;margin:0 0 26px}
+.note strong{color:var(--warn)}
+footer{background:#eef1ee;color:var(--mut);font-size:.9rem}
+footer .wrap{max-width:820px;margin:0 auto;padding:16px 20px}
+nav.estate{max-width:820px;margin:0 auto;padding:10px 20px 26px;font-size:.92rem}
+nav.estate a{margin-inline-end:12px;text-decoration:none;color:var(--mut)}
+#ow-network{max-width:820px;margin:0 auto 30px;padding:16px 20px;border-top:1px solid var(--line);color:var(--mut);font-size:.9rem;line-height:1.8}
+#ow-network div:first-child{font-weight:700;color:var(--ink)}
+@media (max-width:520px){body{font-size:16px}h1{font-size:1.35rem}}
+"""
+
+NAV = ('<nav class="estate" aria-label="روابط الموقع">\n'
+       '<a href="/">الرئيسية</a><a href="/akhbar/">أخبار</a><a href="/awraq/">أوراق</a>'
+       '<a href="/namazij/">نماذج</a><a href="/thikaa/">ذكاء</a><a href="/videos.html">فيديو</a>'
+       '<a href="/portfolio/">أعمال</a><a href="/about/">من نحن</a>'
+       '<a href="/privacy.html">الخصوصية</a><a href="/terms.html">الشروط</a>\n</nav>\n')
+OW = ('<div id="ow-network">\n<div>عالم واحد</div>\n<div>ONE WORLD</div>\n'
+      '<div><a href="https://msalah3003-blip.github.io/">كل المواقع</a> · '
+      '<a href="https://msalah3003-blip.github.io/about/">من نحن</a> · '
+      '<a href="https://msalah3003-blip.github.io/#channels">القنوات</a> · '
+      '<a href="https://msalah3003-blip.github.io/#blogs">المدونات</a></div>\n'
+      '<div>مواقع وقنوات تشرح العلوم والتاريخ والقصص واللغة والتقنية ببساطة، وكل رقم فيه مصدره.</div>\n</div>\n')
+
+def head(title, desc, canon, kind="website", ld=None):
+    return ('<!DOCTYPE html>\n<html lang="ar" dir="rtl">\n<head>\n<meta charset="utf-8">\n'
+            '<meta name="viewport" content="width=device-width,initial-scale=1">\n'
+            f'<title>{E(title)}</title>\n<meta name="description" content="{E(desc)}">\n'
+            f'<link rel="canonical" href="{canon}">\n'
+            f'<meta property="og:title" content="{E(title)}"><meta property="og:type" content="{kind}">\n'
+            '<meta name="theme-color" content="#14342b">\n<link rel="stylesheet" href="style.css">\n'
+            '<link rel="icon" type="image/svg+xml" href="assets/brand/favicon.svg">\n'
+            '<link rel="icon" type="image/png" sizes="32x32" href="assets/brand/favicon-32.png">\n'
+            '<link rel="apple-touch-icon" sizes="192x192" href="assets/brand/favicon-192.png">\n'
+            + (f'<script type="application/ld+json">{json.dumps(ld, ensure_ascii=False)}</script>\n' if ld else '')
+            + '</head>\n<body>\n<header class="top"><div class="wrap"><a href="index.html">ثغرات</a></div></header>\n')
+
+FOOT = ('<footer><div class="wrap">ثغرات · أمن الذكاء الاصطناعي · كل خبر مقروء بالكامل من مصدره · '
+        f'آخر تحديث: {READ_ON}</div>\n<div class="wrap">ONE WORLD · '
+        '<a href="https://msalah3003-blip.github.io/">الرئيسية</a></div></footer>\n')
+
+def story_page(s):
+    body = [f'<main class="wrap">', f'<p class="meta">{E(s["date"])}</p>', f'<h1>{E(s["title"])}</h1>',
+            f'<p class="lead">{E(s["dek"])}</p>', '<ol class="lines">']
+    body += [f'<li>{E(x)}</li>' for x in s["lines"]]
+    body += ['</ol>',
+             f'<p class="src">المصدر: <a rel="noopener" href="{E(s["source"][1])}">{E(s["source"][0])}</a>. '
+             f'قُرئ بالكامل في {READ_ON}.</p>',
+             '<p class="src"><a href="index.html">كل الأخبار</a></p>', '</main>']
+    ld = {"@context": "https://schema.org", "@type": "NewsArticle", "headline": s["title"],
+          "inLanguage": "ar", "url": BASE + s["slug"] + ".html",
+          "isPartOf": {"@id": "https://msalah3003-blip.github.io/#website"}}
+    return head(s["title"] + " · ثغرات", s["dek"], BASE + s["slug"] + ".html", "article", ld) + "\n".join(body) + "\n" + FOOT + NAV + OW + "</body>\n</html>\n"
+
+def index_page():
+    cards = []
+    for s in STORIES:
+        items = "".join(f"<li>{E(x)}</li>" for x in s["lines"])
+        cards.append(
+            f'<article class="card">\n<p class="meta">{E(s["date"])}</p>\n'
+            f'<h2><a href="{s["slug"]}.html">{E(s["title"])}</a></h2>\n'
+            f'<p>{E(s["dek"])}</p>\n<ol class="lines">{items}</ol>\n'
+            f'<p class="src">المصدر: <a rel="noopener" href="{E(s["source"][1])}">{E(s["source"][0])}</a> · '
+            f'قُرئ بالكامل في {READ_ON}.</p>\n</article>')
+    ld = {"@context": "https://schema.org", "@type": "CollectionPage", "name": "ثغرات",
+          "inLanguage": "ar", "url": BASE, "isPartOf": {"@id": "https://msalah3003-blip.github.io/#website"}}
+    body = f"""<main class="wrap">
+<h1>ثغرات: أمن الذكاء الاصطناعي بالعربي</h1>
+<p class="lead">كل خبر هنا مكتوب في خمسة أسطر: اللي حصل، والتفاصيل، ومين قاله، واللي يهم القارئ العربي. كل خبر مقروء بالكامل من مصدره، والمصدر وتاريخ قراءته مذكورين تحته.</p>
+<div class="note"><strong>قاعدة الصفحة:</strong> ما ننشرش رقمًا أو اتهامًا لم نقرأه في مصدره. التحذير الرسمي بيتكلم عن أسلوب الهجوم، والتقارير الصحفية بتنسب معلوماتها لمسؤولين، وإحنا بنفرّق بين الاتنين في كل سطر.</div>
+{''.join(cards)}
+<p class="src">ثغرات بيكتب عن الهجمات اللي بتستخدم أدوات ذكاء اصطناعي، والاختراقات اللي بتحصل بيها، واللي بيحمي منها. الصفحة دي مش استشارة أمنية، وكل توصية فيها منسوبة لمصدرها.</p>
+</main>
+"""
+    return head("ثغرات · أمن الذكاء الاصطناعي: اللي بيحصل ومين وراه · عالم واحد",
+                "أمن الذكاء الاصطناعي بالعربي: هجمات بأدوات آلية، اختراقات، وتحذيرات رسمية، كل خبر في خمسة أسطر بمصدره وتاريخ قراءته.",
+                BASE, "website", ld) + body + FOOT + NAV + OW + "</body>\n</html>\n"
+
+def about_page():
+    body = """<main class="wrap">
+<h1>عن ثغرات</h1>
+<p class="lead">ثغرات صفحة عربية بتتابع حاجة واحدة: الهجمات الإلكترونية اللي بتشتغل بأدوات ذكاء اصطناعي، والاختراقات اللي بتنتج عنها، واللي بيحمي المؤسسات والأفراد منها.</p>
+<h2>إيه اللي بننشره</h2>
+<p>خبر في خمسة أسطر: اللي حصل، الأرقام والتفاصيل، مين قاله، واللي يهم القارئ العربي. مع كل خبر رابط المصدر وتاريخ قراءته.</p>
+<h2>إيه اللي ما بنعملهوش</h2>
+<p>ما بننشرش خبرًا من عنوانه. ما بننشرش رقمًا لم نقره في مصدره. ما بنحوّلش تحذيرًا رسميًا لاتهام لدولة أو جماعة، وما بنقدّمش نصايح أمنية من عندنا: كل توصية منسوبة لجهة أصدرتها. والصفحة مش استشارة أمنية.</p>
+<h2>اللغات والمصادر</h2>
+<p>بنقرأ التحذيرات الرسمية بالإنجليزي (زي تحذيرات FBI عبر IC3)، والتغطية العربية والأجنبية، وبنكتب بالعربي الفصيح المبسط.</p>
+<p class="src"><a href="index.html">آخر الأخبار</a></p>
+</main>
+"""
+    return head("عن ثغرات · عالم واحد", "ثغرات: صفحة عربية لمتابعة أمن الذكاء الاصطناعي، بمصادر وتواريخ قراءة.", BASE + "about.html") + body + FOOT + NAV + OW + "</body>\n</html>\n"
+
+def sitemap():
+    urls = [BASE, BASE + "about.html"] + [BASE + s["slug"] + ".html" for s in STORIES]
+    body = ('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'
+            + "".join(f"<url><loc>{u}</loc><lastmod>2026-12-09</lastmod></url>" for u in urls) + "</urlset>\n")
+    open("sitemap.xml", "w", encoding="utf-8").write(body)
+    open("robots.txt", "w", encoding="utf-8").write("User-agent: *\nAllow: /\nSitemap: %ssitemap.xml\n" % BASE)
+    return len(urls)
+
+if __name__ == "__main__":
+    open("style.css", "w", encoding="utf-8").write(CSS)
+    open("index.html", "w", encoding="utf-8").write(index_page())
+    open("about.html", "w", encoding="utf-8").write(about_page())
+    for s in STORIES:
+        open(s["slug"] + ".html", "w", encoding="utf-8").write(story_page(s))
+    n = sitemap()
+    print("built", 2 + len(STORIES), "pages, sitemap urls", n)
