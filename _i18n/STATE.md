@@ -453,3 +453,20 @@ Before this, canonical + the ow-lang bar + the i18n.js script lived only in the 
 - Republished the corrected archive.html from that build copy. The committed file is right: one canonical (archive.html) and hreflang ar -> archive.html, en -> en/archive.html, x-default -> archive.html.
 - Pages was still serving the old bytes at 07:23 (7,885 B, the double canonical still present) while the repo file was already correct. Known queue lag; not re-committed. Re-check with a cache-busted fetch later.
 - Lesson: the head of an Arabic page can carry stale canonical/hreflang from whatever it was cloned off. When a page's head is touched, read every canonical and alternate line on the SERVED page, not just the ones the build emits.
+
+## PER-PAGE NOTES: adawatik/hijri.html (9 Dec 07:27)
+- 62 strings, en 11,353 B + patched source 12,353 B, 0 untranslated. en https://msalah3003-blip.github.io/adawatik/en/hijri.html , ar https://msalah3003-blip.github.io/adawatik/hijri.html . Both on app.js?v=2, hreflang pair + x-default verified on the served pages.
+- The twelve month names in the <select> are translated (Muharram ... Dhu al-Hijjah) and the values stay 1-12, so the calculator's month index is untouched. The day names come from the inline script's DAYS array, which the English page carries in English.
+- The page text said "with the day name in Arabic"; the English page says "with the day of the week named", because the English page shows English day names. Everything else is a straight translation: 1900-2100 range, 1320-1520 Hijri year range, 1-30 day check, Umm al-Qura arithmetic calendar, Dar al-Ifta sighting note, 6 December 2026 as the read date.
+- en/hijri.html was in the repo at 07:29 but the served URL 404'd for about two minutes (Pages lag on a brand-new file). Verified after: 200 and byte-identical to the build.
+- adawatik is 4 of 10: age, bmi, currency, hijri. Remaining: loan, pregnancy, units, vat, words, zakat.
+
+## AUDIT (9 Dec 07:29): canonical and hreflang across all 184 published pages
+- Requested by the parent after the Arabic archive head was found carrying the index's tags. Method: a script that reads the SERVED html of every URL in /tmp/ow/all-urls.txt and checks (a) exactly one canonical, (b) canonical is the page itself, (c) ar/en/x-default point at the right pages, (d) the two pages of a pair point at each other, (e) each target returns 200 and is self-canonical. The reciprocity check is the one that catches the archive-style defect; (c) alone does not.
+- Scripts kept at /tmp/audit3.py (canonical/hreflang/reciprocity) and /tmp/audit4.py (pages with no hreflang at all but a live English twin). Results in /tmp/audit3.txt and /tmp/audit4.txt.
+- RESULT: 178 of 184 clean. Six pages with problems, three groups:
+  1. brands: /brands/, /brands/ar/, /brands/ar/{about,contact,privacy,terms}/ each have a live English twin under /brands/en/ and NO hreflang in either direction. 12 lines to fix, not done (outside the assigned pages, waiting for the parent).
+  2. portfolio: /portfolio/ and /portfolio/en/ have a correct reciprocal ar/en pair but no x-default. 2 lines.
+  3. adawatik/hijri.html had a dead en target for two minutes during its own publish; resolved.
+- NOT defects: /brands/ is a 1,385-byte redirect stub whose canonical is the relative "/brands/ar/" (intentional, resolves correctly; the only relative canonical in the estate). /adawatik/404.html and /mozakra/404.html carry no canonical and are noindex error pages.
+- URL FORM TRAP: preipo, awraq and akhbar keep their English pages under /en/<property>/ and Arabic under /ar/<property>/, not /<property>/en/. A check that assumes one URL shape reports those as broken when they are correct. Always verify the actual target (200 + self-canonical + reciprocity) instead of constructing the expected URL.
