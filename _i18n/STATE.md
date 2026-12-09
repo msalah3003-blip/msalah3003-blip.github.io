@@ -470,3 +470,25 @@ Before this, canonical + the ow-lang bar + the i18n.js script lived only in the 
   3. adawatik/hijri.html had a dead en target for two minutes during its own publish; resolved.
 - NOT defects: /brands/ is a 1,385-byte redirect stub whose canonical is the relative "/brands/ar/" (intentional, resolves correctly; the only relative canonical in the estate). /adawatik/404.html and /mozakra/404.html carry no canonical and are noindex error pages.
 - URL FORM TRAP: preipo, awraq and akhbar keep their English pages under /en/<property>/ and Arabic under /ar/<property>/, not /<property>/en/. A check that assumes one URL shape reports those as broken when they are correct. Always verify the actual target (200 + self-canonical + reciprocity) instead of constructing the expected URL.
+
+## PENDING (9 Dec 07:34): brands and portfolio hreflang — patches ready, NOT committed
+- The parent approved the fix. The 12 patched files are written and verified locally in /tmp/fix:
+  brands_ar_index.html, brands_en_index.html, brands_ar_{about,contact,privacy,terms}_index.html, brands_en_{about,contact,privacy,terms}_index.html, portfolio_index.html, portfolio_en_index.html.
+- brands is its own repo (msalah3003-blip/brands, served at /brands/ because the repo is named brands). Its pages have NO generator in the repo: the heads come from whatever produced them elsewhere, so a regeneration will drop the hreflang lines again. The generator has to emit them.
+- portfolio lives in the hub repo: portfolio/index.html and portfolio/en/index.html.
+- Each patch adds three lines right after the canonical: hreflang ar, en, x-default (x-default always the Arabic URL). Portfolio only needed x-default (its ar/en pair was already right).
+- BLOCKED BY SPEED, not by the browser: committing through the GitHub web editor costs about 30 s per file (navigate, find the editor, fill, open the dialog, confirm), and a single bash call is capped at 120 s. Two attempts with 4 files per call both hit the cap with zero commits landing. Land them 2 files per call in the next run, and verify each pair is complete before moving to the next one: a one-sided cluster (ar pointing at en, en with nothing) is worse than none.
+- After landing: re-run /tmp/audit3.py restricted to the 6 URLs, per the parent's instruction, and confirm the pair is reciprocal both ways.
+
+## ORDER FROM THE PARENT (9 Dec 07:34): adawatik first, brands in its own round later
+- "brands قبل adawatik؟ لأ. brands موقع ثانوي و6 صفحات، وadawatik فيه 6 صفحات فاضلة من موقع شغال. اخلص adawatik الأول - الستة الباقيين - وبعدين brands في جولة لوحده." Reason given: if the brands fix is a patch that can be removed, it is worth less than work that is built once.
+- So the queue is: adawatik loan, pregnancy, units, vat, words, zakat; then thikaa; then one dedicated round for brands and portfolio (patches already prepared in /tmp/fix).
+- The brands hreflang fix must be recorded as a patch, not a repair, in these words: brands has no generator inside its repo, so any regeneration of those pages will drop the hreflang lines again until the generator itself is found and changed. The parent said do not spend time hunting the generator today.
+- STILL TO DO when the browser is next available: commit this STATE.md block (it was appended locally after the 07:29 commit, so the repo copy is one block behind).
+
+## PER-PAGE NOTES: adawatik/loan.html (9 Dec 07:49)
+- 41 strings, en 9,567 B + patched source 10,398 B, 0 untranslated. en https://msalah3003-blip.github.io/adawatik/en/loan.html , ar https://msalah3003-blip.github.io/adawatik/loan.html . Both app.js?v=2, hreflang pair + x-default checked before publishing.
+- The inline calculator script has an English twin: the three validation messages, the four result labels and the flat-rate note. The numbers are untouched: 1,000 EGP minimum, rate 0-100, term 1-360 months, and the annuity formula itself is identical code.
+- The currency unit is written EGP on the English page, the same call made on ratio.html, so it cannot be misread as pounds sterling.
+- Every figure in the worked example is unchanged: 200,000 EGP, 21% a year, 60 months, monthly rate 0.0175, instalment about 5,411, total about 324,640, interest 124,640. The "flat rate" warning is translated in full, including the point that a flat-rate instalment comes out higher by the same proportion.
+- adawatik is 5 of 10: age, bmi, currency, hijri, loan. Remaining: pregnancy, units, vat, words, zakat.
