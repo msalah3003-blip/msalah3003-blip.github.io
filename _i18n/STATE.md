@@ -156,8 +156,8 @@ Full sweep of all 184: re-run the fetch loop that wrote /tmp/ow/hl-sweep.txt.
 
 ## TIER 1 IS FINISHED - all 17 front doors carry ar+en, self-canonical, reciprocal hreflang, x-default to the Arabic.
 ## TIER 3 COMPLETE (10 of 10): ashum/broker-check (20:13), ashum/diversification (20:17), ashum/first-account (20:19), ashum/five-questions (20:23), ashum/guaranteed-profit (9 Dec 02:00), ashum/index-fund-or-stock (02:18), ashum/read-report (02:21), ashum/real-cost (02:47), sharh-bebasata/heat-index.html (02:51), sharh-bebasata/uv-index.html (02:53)
-## TIER 2 IN PROGRESS (10 of 46 done): simple-science climate-evidence (9 Dec 03:19), earthquake-magnitude (03:19), fridge-safety (03:23), handwashing-20-seconds (03:23), how-many-oceans (03:25), how-planes-fly (03:25), lightning-thunder (03:48), longer-summer-days (03:48), recycling-line (03:51), sky-blue (03:51)
-- Remaining simple-science (4): snow-forms, water-ice, why-ocean-salty, why-two-tides-a-day.
+## TIER 2 IN PROGRESS (12 of 46 done): simple-science climate-evidence (9 Dec 03:19), earthquake-magnitude (03:19), fridge-safety (03:23), handwashing-20-seconds (03:23), how-many-oceans (03:25), how-planes-fly (03:25), lightning-thunder (03:48), longer-summer-days (03:48), recycling-line (03:51), sky-blue (03:51), radon-home (04:47), snow-forms (05:24)
+- Remaining simple-science (3): water-ice, why-ocean-salty, why-two-tides-a-day.
 - Then mozakra (12): all, cell, circuits, circulation, curriculum, density, digestion, equations, light, primes, python, ratio.
 - Then adawatik (10): age, bmi, currency, hijri, loan, pregnancy, units, vat, words, zakat.
 - Then thikaa (10): canva-ai, chatgpt, claude, copilot, gemini, midjourney, notebooklm, perplexity, tarjama, whisper.
@@ -297,3 +297,9 @@ Before this, canonical + the ow-lang bar + the i18n.js script lived only in the 
 - awraq/build.py: GUARD ONLY, on purpose. The served index has been restructured into an الأوراق section with <ul class="docs"> and <ul class="nums"> that build.py does not generate, so folding it now would fight the page. To do later: rebuild the doc-list from the served page and prove it by diffing the rebuild against the served index.
 - ai-sehha/_src/fragments/{nav.html,ow.html} are now in the repo (they used to be read from /tmp/ais, which would have broken the first build on any other machine).
 - One URL form per site: the absolute https://msalah3003-blip.github.io/i18n.js?v=7443d7a2 everywhere. No mix of absolute and root-relative within a site.
+
+## PER-PAGE NOTES: simple-science snow-forms (9 Dec 05:24)
+- snow-forms.html: en 7,575 B + patched source 9,592 B, 30 strings, 0 untranslated. Both served bytes identical to the builds, hreflang ar,en + x-default to the Arabic, one ow-lang bar, absolute i18n.js URL.
+- Figures kept verbatim: below zero Celsius, 0.76 cm for sleet, 46 million square kilometres of annual snow cover, 25 December 2017, 152 cm at Erie in two days. The NSIDC URL is copied unchanged.
+- Property name علوم بسيطة stays Arabic inside the English sentence that says where the article was published.
+- REPO LESSON (cost two commits and a delete): simple-science is its OWN repo (github.com/msalah3003-blip/simple-science), NOT a folder in the pages repo. I first committed en/snow-forms.html into the pages repo by mistake and had to delete it. Check the property's address before publishing, as the route lesson already says.
