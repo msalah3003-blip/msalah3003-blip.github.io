@@ -1,18 +1,18 @@
 {
  "schema": "empire.register/1",
- "register_generation": 25,
- "generated_at": "2026-12-09T00:11:53+00:00",
- "note_ar": "الجيل 24: نفس صفوف الجيل 23، ومجمّعين في أربع مجموعات: الأصل المرسوم في التطبيق، صفوف السجل الحية، صفوف السجل اللي بلا أصل، والمش مقروء. سبب عدم دمج صفّي تيك توك مكتوب في الصف نفسه.",
+ "register_generation": 26,
+ "generated_at": "2026-12-09T01:07:51+00:00",
+ "note_ar": "الجيل 26: أدميتاد اتفتح فعلًا واتقرأ رصيده (0 دولار، مفيش مدفوعات، مفيش بيانات النهاردة ولا الشهر)، وعنوان دخوله اتصحّح. الباقي زي الجيل 25.",
  "counts": {
   "total": 170,
-  "in_line": 63,
-  "stopped": 98,
+  "in_line": 64,
+  "stopped": 97,
   "blocked": 7,
   "unread": 1,
   "blocked_on_him": 0,
   "groups": {
-   "register_only": 106,
-   "live_register": 7,
+   "register_only": 105,
+   "live_register": 8,
    "unread": 1,
    "asset": 56
   },
@@ -37,7 +37,8 @@
    "line": null,
    "activity_at_read": null,
    "source": "register gen 21",
-   "group": "register_only"
+   "group": "register_only",
+   "has_password_in_vault": true
   },
   {
    "name": "AdMaven publisher",
@@ -52,22 +53,25 @@
    "wake_cost": "unknown",
    "login_url": "",
    "reason_read_at": "2026-12-09T02:11:00+02:00",
-   "reason_source": "خط الإيقاظ، الدفعة الأولى (مجموعة الأموال)"
+   "reason_source": "خط الإيقاظ، الدفعة الأولى (مجموعة الأموال)",
+   "has_password_in_vault": true
   },
   {
    "name": "Admitad publisher",
    "detail": "admitad.com",
-   "state": "موقوف",
-   "state_key": "stopped",
-   "reason": "تسجيل الدخول Keycloak SSO على login.mitgo.com.",
-   "line": null,
+   "state": "في خط",
+   "state_key": "in_line",
+   "reason": "مسجّل دخول 3:05 ص. الرصيد الجاهز للسحب 0 دولار، سجل المدفوعات فاضي («Nothing is found»)، وتقرير النهاردة والشهر «There is no data». رقم مقروء من اللوحة نفسها، مش صفر مفترض.",
+   "line": "خط الأموال",
    "activity_at_read": null,
    "source": "register gen 21",
-   "group": "register_only",
-   "wake_cost": "sso",
-   "login_url": "https://login.mitgo.com",
-   "reason_read_at": "2026-12-09T02:11:00+02:00",
-   "reason_source": "خط الإيقاظ، الدفعة الأولى (مجموعة الأموال)"
+   "group": "live_register",
+   "wake_cost": "password",
+   "login_url": "https://store.admitad.com/en/sso/login/",
+   "reason_read_at": "2026-12-09T03:05:00+02:00",
+   "reason_source": "دخول فعلي من المتصفح (config-c) بالخزنة",
+   "login_note": "العنوان الصح اتقرأ من زرار Login في admitad.com: store.admitad.com/en/sso/login/ ثم Keycloak على login.mitgo.com/auth/realms/users. العنوان القديم login.mitgo.com بالجذر كان بيفتح موقع الشركة.",
+   "has_password_in_vault": true
   },
   {
    "name": "Adobe login",
@@ -78,7 +82,8 @@
    "line": null,
    "activity_at_read": null,
    "source": "register gen 21",
-   "group": "register_only"
+   "group": "register_only",
+   "has_password_in_vault": true
   },
   {
    "name": "Adsterra publisher",
@@ -93,7 +98,8 @@
    "wake_cost": "password",
    "login_url": "",
    "reason_read_at": "2026-12-09T02:11:00+02:00",
-   "reason_source": "خط الإيقاظ، الدفعة الأولى (مجموعة الأموال)"
+   "reason_source": "خط الإيقاظ، الدفعة الأولى (مجموعة الأموال)",
+   "has_password_in_vault": true
   },
   {
    "name": "Alamy login",
@@ -104,7 +110,8 @@
    "line": null,
    "activity_at_read": null,
    "source": "register gen 21",
-   "group": "register_only"
+   "group": "register_only",
+   "has_password_in_vault": true
   },
   {
    "name": "Amaze Commerce",
@@ -115,7 +122,8 @@
    "line": null,
    "activity_at_read": null,
    "source": "register gen 21",
-   "group": "register_only"
+   "group": "register_only",
+   "has_password_in_vault": true
   },
   {
    "name": "AmazingTalker",
@@ -126,7 +134,8 @@
    "line": null,
    "activity_at_read": null,
    "source": "register gen 21",
-   "group": "register_only"
+   "group": "register_only",
+   "has_password_in_vault": true
   },
   {
    "name": "Appen login",
@@ -137,7 +146,8 @@
    "line": null,
    "activity_at_read": null,
    "source": "register gen 21",
-   "group": "register_only"
+   "group": "register_only",
+   "has_password_in_vault": true
   },
   {
    "name": "Awin",
@@ -152,7 +162,8 @@
    "wake_cost": "password",
    "login_url": "",
    "reason_read_at": "2026-12-09T02:11:00+02:00",
-   "reason_source": "خط الإيقاظ، الدفعة الأولى (مجموعة الأموال)"
+   "reason_source": "خط الإيقاظ، الدفعة الأولى (مجموعة الأموال)",
+   "has_password_in_vault": true
   },
   {
    "name": "beehiiv",
@@ -163,7 +174,8 @@
    "line": null,
    "activity_at_read": null,
    "source": "register gen 21",
-   "group": "register_only"
+   "group": "register_only",
+   "has_password_in_vault": true
   },
   {
    "name": "Bitly login",
@@ -174,7 +186,8 @@
    "line": null,
    "activity_at_read": null,
    "source": "register gen 21",
-   "group": "register_only"
+   "group": "register_only",
+   "has_password_in_vault": true
   },
   {
    "name": "Bluesky (m.salah3003)",
@@ -185,7 +198,8 @@
    "line": null,
    "activity_at_read": null,
    "source": "register gen 21",
-   "group": "register_only"
+   "group": "register_only",
+   "has_password_in_vault": true
   },
   {
    "name": "Canva login",
@@ -211,7 +225,8 @@
    "wake_cost": "password",
    "login_url": "",
    "reason_read_at": "2026-12-09T02:11:00+02:00",
-   "reason_source": "خط الإيقاظ، الدفعة الأولى (مجموعة الأموال)"
+   "reason_source": "خط الإيقاظ، الدفعة الأولى (مجموعة الأموال)",
+   "has_password_in_vault": true
   },
   {
    "name": "Clarity login",
@@ -237,7 +252,8 @@
    "wake_cost": "unknown",
    "login_url": "",
    "reason_read_at": "2026-12-09T02:11:00+02:00",
-   "reason_source": "خط الإيقاظ، الدفعة الأولى (مجموعة الأموال)"
+   "reason_source": "خط الإيقاظ، الدفعة الأولى (مجموعة الأموال)",
+   "has_password_in_vault": true
   },
   {
    "name": "Clickworker",
@@ -248,7 +264,8 @@
    "line": null,
    "activity_at_read": null,
    "source": "register gen 21",
-   "group": "register_only"
+   "group": "register_only",
+   "has_password_in_vault": true
   },
   {
    "name": "Contra login",
@@ -259,7 +276,8 @@
    "line": null,
    "activity_at_read": null,
    "source": "register gen 21",
-   "group": "register_only"
+   "group": "register_only",
+   "has_password_in_vault": true
   },
   {
    "name": "Creative Market",
@@ -270,7 +288,8 @@
    "line": null,
    "activity_at_read": null,
    "source": "register gen 21",
-   "group": "register_only"
+   "group": "register_only",
+   "has_password_in_vault": true
   },
   {
    "name": "Dailymotion (msalah3003)",
@@ -284,7 +303,8 @@
    "merged_from": [
     "Dailymotion (m.salah3003)"
    ],
-   "group": "register_only"
+   "group": "register_only",
+   "has_password_in_vault": true
   },
   {
    "name": "Depositphotos login",
@@ -295,7 +315,8 @@
    "line": null,
    "activity_at_read": null,
    "source": "register gen 21",
-   "group": "register_only"
+   "group": "register_only",
+   "has_password_in_vault": true
   },
   {
    "name": "Dhawwi login",
@@ -317,7 +338,8 @@
    "line": null,
    "activity_at_read": null,
    "source": "register gen 21",
-   "group": "register_only"
+   "group": "register_only",
+   "has_password_in_vault": true
   },
   {
    "name": "Draft2Digital login",
@@ -328,7 +350,8 @@
    "line": null,
    "activity_at_read": null,
    "source": "register gen 21",
-   "group": "register_only"
+   "group": "register_only",
+   "has_password_in_vault": true
   },
   {
    "name": "Dreamstime login",
@@ -339,7 +362,8 @@
    "line": null,
    "activity_at_read": null,
    "source": "register gen 21",
-   "group": "register_only"
+   "group": "register_only",
+   "has_password_in_vault": true
   },
   {
    "name": "Dribbble login",
@@ -350,7 +374,8 @@
    "line": null,
    "activity_at_read": null,
    "source": "register gen 21",
-   "group": "register_only"
+   "group": "register_only",
+   "has_password_in_vault": true
   },
   {
    "name": "Etsy login",
@@ -361,7 +386,8 @@
    "line": null,
    "activity_at_read": null,
    "source": "register gen 21",
-   "group": "register_only"
+   "group": "register_only",
+   "has_password_in_vault": true
   },
   {
    "name": "ExoClick publisher",
@@ -376,7 +402,8 @@
    "wake_cost": "password",
    "login_url": "",
    "reason_read_at": "2026-12-09T02:11:00+02:00",
-   "reason_source": "خط الإيقاظ، الدفعة الأولى (مجموعة الأموال)"
+   "reason_source": "خط الإيقاظ، الدفعة الأولى (مجموعة الأموال)",
+   "has_password_in_vault": true
   },
   {
    "name": "Facebook (m.salah3003)",
@@ -387,7 +414,8 @@
    "line": null,
    "activity_at_read": null,
    "source": "register gen 21",
-   "group": "live_register"
+   "group": "live_register",
+   "has_password_in_vault": true
   },
   {
    "name": "Figma login",
@@ -398,7 +426,8 @@
    "line": null,
    "activity_at_read": null,
    "source": "register gen 21",
-   "group": "register_only"
+   "group": "register_only",
+   "has_password_in_vault": true
   },
   {
    "name": "Fiverr",
@@ -409,7 +438,8 @@
    "line": null,
    "activity_at_read": null,
    "source": "register gen 21",
-   "group": "register_only"
+   "group": "register_only",
+   "has_password_in_vault": true
   },
   {
    "name": "Flickr",
@@ -420,7 +450,8 @@
    "line": null,
    "activity_at_read": null,
    "source": "register gen 21",
-   "group": "register_only"
+   "group": "register_only",
+   "has_password_in_vault": true
   },
   {
    "name": "Flipboard",
@@ -431,7 +462,8 @@
    "line": null,
    "activity_at_read": null,
    "source": "register gen 21",
-   "group": "register_only"
+   "group": "register_only",
+   "has_password_in_vault": true
   },
   {
    "name": "Freelancer.com",
@@ -442,7 +474,8 @@
    "line": null,
    "activity_at_read": null,
    "source": "register gen 21",
-   "group": "register_only"
+   "group": "register_only",
+   "has_password_in_vault": true
   },
   {
    "name": "Gengo login",
@@ -453,7 +486,8 @@
    "line": null,
    "activity_at_read": null,
    "source": "register gen 21",
-   "group": "register_only"
+   "group": "register_only",
+   "has_password_in_vault": true
   },
   {
    "name": "GitHub (m.salah3003)",
@@ -464,7 +498,8 @@
    "line": null,
    "activity_at_read": null,
    "source": "register gen 21",
-   "group": "live_register"
+   "group": "live_register",
+   "has_password_in_vault": true
   },
   {
    "name": "Google m.salah3003",
@@ -475,7 +510,8 @@
    "line": null,
    "activity_at_read": null,
    "source": "register gen 21",
-   "group": "live_register"
+   "group": "live_register",
+   "has_password_in_vault": true
   },
   {
    "name": "Gumroad login",
@@ -486,7 +522,8 @@
    "line": null,
    "activity_at_read": null,
    "source": "register gen 21",
-   "group": "register_only"
+   "group": "register_only",
+   "has_password_in_vault": true
   },
   {
    "name": "Guru login",
@@ -497,7 +534,8 @@
    "line": null,
    "activity_at_read": null,
    "source": "register gen 21",
-   "group": "register_only"
+   "group": "register_only",
+   "has_password_in_vault": true
   },
   {
    "name": "Hadaef login",
@@ -508,7 +546,8 @@
    "line": null,
    "activity_at_read": null,
    "source": "register gen 21",
-   "group": "register_only"
+   "group": "register_only",
+   "has_password_in_vault": true
   },
   {
    "name": "Hsoub",
@@ -519,7 +558,8 @@
    "line": null,
    "activity_at_read": null,
    "source": "register gen 21",
-   "group": "register_only"
+   "group": "register_only",
+   "has_password_in_vault": true
   },
   {
    "name": "Ideogram",
@@ -530,7 +570,8 @@
    "line": null,
    "activity_at_read": null,
    "source": "register gen 21",
-   "group": "register_only"
+   "group": "register_only",
+   "has_password_in_vault": true
   },
   {
    "name": "impact.com",
@@ -545,7 +586,8 @@
    "wake_cost": "google_sso",
    "login_url": "",
    "reason_read_at": "2026-12-09T02:11:00+02:00",
-   "reason_source": "خط الإيقاظ، الدفعة الأولى (مجموعة الأموال)"
+   "reason_source": "خط الإيقاظ، الدفعة الأولى (مجموعة الأموال)",
+   "has_password_in_vault": true
   },
   {
    "name": "Infolinks publisher",
@@ -560,7 +602,8 @@
    "wake_cost": "unknown",
    "login_url": "https://publishers.infolinks.com",
    "reason_read_at": "2026-12-09T02:11:00+02:00",
-   "reason_source": "خط الإيقاظ، الدفعة الأولى (مجموعة الأموال)"
+   "reason_source": "خط الإيقاظ، الدفعة الأولى (مجموعة الأموال)",
+   "has_password_in_vault": true
   },
   {
    "name": "Inkitt login",
@@ -571,7 +614,8 @@
    "line": null,
    "activity_at_read": null,
    "source": "register gen 21",
-   "group": "register_only"
+   "group": "register_only",
+   "has_password_in_vault": true
   },
   {
    "name": "Instagram login (mohamedsala77o)",
@@ -598,7 +642,8 @@
    "line": null,
    "activity_at_read": null,
    "source": "register gen 21",
-   "group": "register_only"
+   "group": "register_only",
+   "has_password_in_vault": true
   },
   {
    "name": "italki login",
@@ -609,7 +654,8 @@
    "line": null,
    "activity_at_read": null,
    "source": "register gen 21",
-   "group": "register_only"
+   "group": "register_only",
+   "has_password_in_vault": true
   },
   {
    "name": "Kafiil login",
@@ -620,7 +666,8 @@
    "line": null,
    "activity_at_read": null,
    "source": "register gen 21",
-   "group": "register_only"
+   "group": "register_only",
+   "has_password_in_vault": true
   },
   {
    "name": "Ko-fi login",
@@ -631,7 +678,8 @@
    "line": null,
    "activity_at_read": null,
    "source": "register gen 21",
-   "group": "register_only"
+   "group": "register_only",
+   "has_password_in_vault": true
   },
   {
    "name": "Kobo Writing Life login",
@@ -642,7 +690,8 @@
    "line": null,
    "activity_at_read": null,
    "source": "register gen 21",
-   "group": "register_only"
+   "group": "register_only",
+   "has_password_in_vault": true
   },
   {
    "name": "Kotobati login",
@@ -653,7 +702,8 @@
    "line": null,
    "activity_at_read": null,
    "source": "register gen 21",
-   "group": "register_only"
+   "group": "register_only",
+   "has_password_in_vault": true
   },
   {
    "name": "Leanpub login",
@@ -664,7 +714,8 @@
    "line": null,
    "activity_at_read": null,
    "source": "register gen 21",
-   "group": "register_only"
+   "group": "register_only",
+   "has_password_in_vault": true
   },
   {
    "name": "Legiit",
@@ -675,7 +726,8 @@
    "line": null,
    "activity_at_read": null,
    "source": "register gen 21",
-   "group": "register_only"
+   "group": "register_only",
+   "has_password_in_vault": true
   },
   {
    "name": "Leonardo AI login",
@@ -697,7 +749,8 @@
    "line": null,
    "activity_at_read": null,
    "source": "register gen 21",
-   "group": "register_only"
+   "group": "register_only",
+   "has_password_in_vault": true
   },
   {
    "name": "Lulu login",
@@ -708,7 +761,8 @@
    "line": null,
    "activity_at_read": null,
    "source": "register gen 21",
-   "group": "register_only"
+   "group": "register_only",
+   "has_password_in_vault": true
   },
   {
    "name": "Magnific (Freepik contributor)",
@@ -719,7 +773,8 @@
    "line": null,
    "activity_at_read": null,
    "source": "register gen 21",
-   "group": "register_only"
+   "group": "register_only",
+   "has_password_in_vault": true
   },
   {
    "name": "Mastodon",
@@ -730,7 +785,8 @@
    "line": null,
    "activity_at_read": null,
    "source": "register gen 21",
-   "group": "register_only"
+   "group": "register_only",
+   "has_password_in_vault": true
   },
   {
    "name": "Microns",
@@ -741,7 +797,8 @@
    "line": null,
    "activity_at_read": null,
    "source": "register gen 21",
-   "group": "register_only"
+   "group": "register_only",
+   "has_password_in_vault": true
   },
   {
    "name": "Monetag publisher",
@@ -757,7 +814,8 @@
    "login_url": "https://publishers.monetag.com",
    "reason_read_at": "2026-12-09T02:11:00+02:00",
    "reason_source": "خط الإيقاظ، الدفعة الأولى (مجموعة الأموال)",
-   "login_note": "الخط قرأ إن لوحة الناشر على publishers.monetag.com."
+   "login_note": "الخط قرأ إن لوحة الناشر على publishers.monetag.com.",
+   "has_password_in_vault": true
   },
   {
    "name": "Odysee",
@@ -768,7 +826,8 @@
    "line": null,
    "activity_at_read": null,
    "source": "register gen 21",
-   "group": "register_only"
+   "group": "register_only",
+   "has_password_in_vault": true
   },
   {
    "name": "Outlier (email link)",
@@ -790,7 +849,8 @@
    "line": null,
    "activity_at_read": null,
    "source": "register gen 21",
-   "group": "register_only"
+   "group": "register_only",
+   "has_password_in_vault": true
   },
   {
    "name": "Payhip login",
@@ -801,7 +861,8 @@
    "line": null,
    "activity_at_read": null,
    "source": "register gen 21",
-   "group": "register_only"
+   "group": "register_only",
+   "has_password_in_vault": true
   },
   {
    "name": "Payoneer login",
@@ -812,7 +873,8 @@
    "line": null,
    "activity_at_read": null,
    "source": "register gen 21",
-   "group": "register_only"
+   "group": "register_only",
+   "has_password_in_vault": true
   },
   {
    "name": "PeoplePerHour login",
@@ -823,7 +885,8 @@
    "line": null,
    "activity_at_read": null,
    "source": "register gen 21",
-   "group": "register_only"
+   "group": "register_only",
+   "has_password_in_vault": true
   },
   {
    "name": "Pinterest (m.salah3003)",
@@ -834,7 +897,8 @@
    "line": null,
    "activity_at_read": null,
    "source": "register gen 21",
-   "group": "register_only"
+   "group": "register_only",
+   "has_password_in_vault": true
   },
   {
    "name": "Playground AI login",
@@ -856,7 +920,8 @@
    "line": null,
    "activity_at_read": null,
    "source": "register gen 21",
-   "group": "register_only"
+   "group": "register_only",
+   "has_password_in_vault": true
   },
   {
    "name": "Preply login",
@@ -867,7 +932,8 @@
    "line": null,
    "activity_at_read": null,
    "source": "register gen 21",
-   "group": "register_only"
+   "group": "register_only",
+   "has_password_in_vault": true
   },
   {
    "name": "Printify",
@@ -878,7 +944,8 @@
    "line": null,
    "activity_at_read": null,
    "source": "register gen 21",
-   "group": "register_only"
+   "group": "register_only",
+   "has_password_in_vault": true
   },
   {
    "name": "ProZ.com login",
@@ -889,7 +956,8 @@
    "line": null,
    "activity_at_read": null,
    "source": "register gen 21",
-   "group": "register_only"
+   "group": "register_only",
+   "has_password_in_vault": true
   },
   {
    "name": "PublishDrive login",
@@ -900,7 +968,8 @@
    "line": null,
    "activity_at_read": null,
    "source": "register gen 21",
-   "group": "register_only"
+   "group": "register_only",
+   "has_password_in_vault": true
   },
   {
    "name": "Quora",
@@ -911,7 +980,8 @@
    "line": null,
    "activity_at_read": null,
    "source": "register gen 21",
-   "group": "register_only"
+   "group": "register_only",
+   "has_password_in_vault": true
   },
   {
    "name": "Rakuten Advertising login",
@@ -926,7 +996,8 @@
    "wake_cost": "unknown",
    "login_url": "",
    "reason_read_at": "2026-12-09T02:11:00+02:00",
-   "reason_source": "خط الإيقاظ، الدفعة الأولى (مجموعة الأموال)"
+   "reason_source": "خط الإيقاظ، الدفعة الأولى (مجموعة الأموال)",
+   "has_password_in_vault": true
   },
   {
    "name": "Redbubble login",
@@ -937,7 +1008,8 @@
    "line": null,
    "activity_at_read": null,
    "source": "register gen 21",
-   "group": "register_only"
+   "group": "register_only",
+   "has_password_in_vault": true
   },
   {
    "name": "Reddit login",
@@ -948,7 +1020,8 @@
    "line": null,
    "activity_at_read": null,
    "source": "register gen 21",
-   "group": "register_only"
+   "group": "register_only",
+   "has_password_in_vault": true
   },
   {
    "name": "Reedsy login",
@@ -959,7 +1032,8 @@
    "line": null,
    "activity_at_read": null,
    "source": "register gen 21",
-   "group": "register_only"
+   "group": "register_only",
+   "has_password_in_vault": true
   },
   {
    "name": "Royal Road login",
@@ -970,7 +1044,8 @@
    "line": null,
    "activity_at_read": null,
    "source": "register gen 21",
-   "group": "register_only"
+   "group": "register_only",
+   "has_password_in_vault": true
   },
   {
    "name": "Rumble (MohamedSala7oo)",
@@ -984,7 +1059,8 @@
    "merged_from": [
     "Rumble (m.salah3003)"
    ],
-   "group": "register_only"
+   "group": "register_only",
+   "has_password_in_vault": true
   },
   {
    "name": "Runway",
@@ -995,7 +1071,8 @@
    "line": null,
    "activity_at_read": null,
    "source": "register gen 21",
-   "group": "register_only"
+   "group": "register_only",
+   "has_password_in_vault": true
   },
   {
    "name": "Scribd",
@@ -1006,7 +1083,8 @@
    "line": null,
    "activity_at_read": null,
    "source": "register gen 21",
-   "group": "register_only"
+   "group": "register_only",
+   "has_password_in_vault": true
   },
   {
    "name": "Shopify",
@@ -1017,7 +1095,8 @@
    "line": null,
    "activity_at_read": null,
    "source": "register gen 21",
-   "group": "register_only"
+   "group": "register_only",
+   "has_password_in_vault": true
   },
   {
    "name": "Shutterstock login",
@@ -1028,7 +1107,8 @@
    "line": null,
    "activity_at_read": null,
    "source": "register gen 21",
-   "group": "register_only"
+   "group": "register_only",
+   "has_password_in_vault": true
   },
   {
    "name": "Skillshare login",
@@ -1039,7 +1119,8 @@
    "line": null,
    "activity_at_read": null,
    "source": "register gen 21",
-   "group": "register_only"
+   "group": "register_only",
+   "has_password_in_vault": true
   },
   {
    "name": "Snapchat Ads login",
@@ -1050,7 +1131,8 @@
    "line": null,
    "activity_at_read": null,
    "source": "register gen 21",
-   "group": "register_only"
+   "group": "register_only",
+   "has_password_in_vault": true
   },
   {
    "name": "Speechify",
@@ -1061,7 +1143,8 @@
    "line": null,
    "activity_at_read": null,
    "source": "register gen 21",
-   "group": "register_only"
+   "group": "register_only",
+   "has_password_in_vault": true
   },
   {
    "name": "StreetLib login",
@@ -1072,7 +1155,8 @@
    "line": null,
    "activity_at_read": null,
    "source": "register gen 21",
-   "group": "register_only"
+   "group": "register_only",
+   "has_password_in_vault": true
   },
   {
    "name": "Stripe (Vocal payouts)",
@@ -1083,7 +1167,8 @@
    "line": null,
    "activity_at_read": null,
    "source": "register gen 21",
-   "group": "register_only"
+   "group": "register_only",
+   "has_password_in_vault": true
   },
   {
    "name": "Substack login (email code)",
@@ -1116,7 +1201,8 @@
    "line": null,
    "activity_at_read": null,
    "source": "register gen 21",
-   "group": "register_only"
+   "group": "register_only",
+   "has_password_in_vault": true
   },
   {
    "name": "Teachers Pay Teachers",
@@ -1127,7 +1213,8 @@
    "line": null,
    "activity_at_read": null,
    "source": "register gen 21",
-   "group": "register_only"
+   "group": "register_only",
+   "has_password_in_vault": true
   },
   {
    "name": "TeePublic login",
@@ -1138,7 +1225,8 @@
    "line": null,
    "activity_at_read": null,
    "source": "register gen 21",
-   "group": "register_only"
+   "group": "register_only",
+   "has_password_in_vault": true
   },
   {
    "name": "TikTok for Developers (m.salah3003)",
@@ -1150,7 +1238,8 @@
    "activity_at_read": null,
    "source": "register gen 21",
    "group": "register_only",
-   "do_not_merge_ar": "متدمجش مع الصف التاني: ده تسجيل تطبيق للـAPI، والتاني حساب نشر. دمجهم بيخلّي الخط يحاول تسجيل دخول واحد مكان اتنين."
+   "do_not_merge_ar": "متدمجش مع الصف التاني: ده تسجيل تطبيق للـAPI، والتاني حساب نشر. دمجهم بيخلّي الخط يحاول تسجيل دخول واحد مكان اتنين.",
+   "has_password_in_vault": true
   },
   {
    "name": "TikTok login (kids.video240)",
@@ -1162,7 +1251,8 @@
    "activity_at_read": null,
    "source": "register gen 21",
    "group": "register_only",
-   "do_not_merge_ar": "متدمجش مع الصف التاني: ده حساب نشر، والتاني تسجيل تطبيق للـAPI. دمجهم بيخلّي الخط يحاول تسجيل دخول واحد مكان اتنين."
+   "do_not_merge_ar": "متدمجش مع الصف التاني: ده حساب نشر، والتاني تسجيل تطبيق للـAPI. دمجهم بيخلّي الخط يحاول تسجيل دخول واحد مكان اتنين.",
+   "has_password_in_vault": true
   },
   {
    "name": "Toptal",
@@ -1173,7 +1263,8 @@
    "line": null,
    "activity_at_read": null,
    "source": "register gen 21",
-   "group": "register_only"
+   "group": "register_only",
+   "has_password_in_vault": true
   },
   {
    "name": "TranslatorsCafe login",
@@ -1184,7 +1275,8 @@
    "line": null,
    "activity_at_read": null,
    "source": "register gen 21",
-   "group": "register_only"
+   "group": "register_only",
+   "has_password_in_vault": true
   },
   {
    "name": "Truelancer login",
@@ -1195,7 +1287,8 @@
    "line": null,
    "activity_at_read": null,
    "source": "register gen 21",
-   "group": "register_only"
+   "group": "register_only",
+   "has_password_in_vault": true
   },
   {
    "name": "Tumblr (m.salah3003)",
@@ -1217,7 +1310,8 @@
    "line": null,
    "activity_at_read": null,
    "source": "register gen 21",
-   "group": "register_only"
+   "group": "register_only",
+   "has_password_in_vault": true
   },
   {
    "name": "Upwork",
@@ -1228,7 +1322,8 @@
    "line": null,
    "activity_at_read": null,
    "source": "register gen 21",
-   "group": "register_only"
+   "group": "register_only",
+   "has_password_in_vault": true
   },
   {
    "name": "Ureed",
@@ -1239,7 +1334,8 @@
    "line": null,
    "activity_at_read": null,
    "source": "register gen 21",
-   "group": "register_only"
+   "group": "register_only",
+   "has_password_in_vault": true
   },
   {
    "name": "Vecteezy login",
@@ -1250,7 +1346,8 @@
    "line": null,
    "activity_at_read": null,
    "source": "register gen 21",
-   "group": "register_only"
+   "group": "register_only",
+   "has_password_in_vault": true
   },
   {
    "name": "Vocal login",
@@ -1261,7 +1358,8 @@
    "line": null,
    "activity_at_read": null,
    "source": "register gen 21",
-   "group": "register_only"
+   "group": "register_only",
+   "has_password_in_vault": true
   },
   {
    "name": "Wellfound",
@@ -1272,7 +1370,8 @@
    "line": null,
    "activity_at_read": null,
    "source": "register gen 21",
-   "group": "register_only"
+   "group": "register_only",
+   "has_password_in_vault": true
   },
   {
    "name": "WordPress (oneworldbyai)",
@@ -1283,7 +1382,8 @@
    "line": null,
    "activity_at_read": null,
    "source": "register gen 21",
-   "group": "live_register"
+   "group": "live_register",
+   "has_password_in_vault": true
   },
   {
    "name": "X (twitter)",
@@ -1294,7 +1394,8 @@
    "line": null,
    "activity_at_read": null,
    "source": "register gen 21",
-   "group": "live_register"
+   "group": "live_register",
+   "has_password_in_vault": true
   },
   {
    "name": "Zazzle login",
@@ -1305,7 +1406,8 @@
    "line": null,
    "activity_at_read": null,
    "source": "register gen 21",
-   "group": "register_only"
+   "group": "register_only",
+   "has_password_in_vault": true
   },
   {
    "name": "Zid",
@@ -1316,7 +1418,8 @@
    "line": null,
    "activity_at_read": null,
    "source": "register gen 21",
-   "group": "register_only"
+   "group": "register_only",
+   "has_password_in_vault": true
   },
   {
    "name": "أموالي",
@@ -1327,7 +1430,8 @@
    "line": null,
    "activity_at_read": null,
    "source": "register gen 21",
-   "group": "register_only"
+   "group": "register_only",
+   "has_password_in_vault": true
   },
   {
    "name": "Medium (mohamedsala7oo)",
@@ -1974,7 +2078,8 @@
    "source": "app element list",
    "platform": "tumblr",
    "name_derived": false,
-   "group": "asset"
+   "group": "asset",
+   "has_password_in_vault": true
   },
   {
    "name": "Dailymotion",
@@ -2021,6 +2126,7 @@
  "field_notes": {
   "login_url": "عنوان تسجيل الدخول المقروء من الخط. فاضي = مش معروف.",
   "wake_cost": "session_live جلسة حية، google_sso دخول بجوجل، sso مزوّد هوية، password محتاج كلمة سر، unknown مش معروف.",
-  "reason": "السبب المقروء من الخط. فاضي = لسه مجاش."
+  "reason": "السبب المقروء من الخط. فاضي = لسه مجاش.",
+  "has_password_in_vault": "true معناها فيه صف في الخزنة على نفس مضيف الحساب وفيه كلمة سر مخزّنة، ومتحقق إنه لنفس الصف. الحقل بيتكتب بس لما يتحقق؛ غيابه معناه إنه مش متحقق من السجل، مش معناه مفيش كلمة سر."
  }
 }
