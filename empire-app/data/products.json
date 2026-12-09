@@ -1,0 +1,1406 @@
+{
+ "schema": "empire.products/1",
+ "generated_at": "2026-12-09T22:09:21+02:00",
+ "feed": "https://msalah3003-blip.github.io/empire-app/data/products.json",
+ "note_ar": "جرد منتجات مصنعة/قابلة للتصنيع تنفع تتباع من مصر. كل رقم معاه رابطه ووقت قراءته. أي رقم مفيش له مصدر مقروء = null وسببه في gaps، والتطبيق يعرضه «غير متاح». البحث بس: مفيش شراء ولا تواصل مع أي مورد ولا حجز تصنيع.",
+ "fx": {
+  "usd_egp": 53.975909,
+  "source_url": "https://open.er-api.com/v6/latest/USD",
+  "read_at": "2026-12-09T00:02:32Z",
+  "note_ar": "سعر التحويل المستخدم في أي تحويل دولار/جنيه في هذا الملف"
+ },
+ "counts": {
+  "products": 20,
+  "with_cost": 6,
+  "with_margin": 3,
+  "with_demand_signal": 18
+ },
+ "products": [
+  {
+   "id": "cotton-tote-bag",
+   "name_ar": "شنطة قماش تويت مطبوعة",
+   "name_en": "Printed cotton canvas tote bag",
+   "category_ar": "شنط وأكياس قماش",
+   "audience_ar": "طلبة وجامعات، هدايا، ماركات صغيرة، سياحة",
+   "channels": [
+    "local",
+    "export"
+   ],
+   "demand": {
+    "signal_ar": "أمازون مصر: إعلان عليه 50+ عملية شراء في الشهر الماضي في بحث شنطة تويت قطن؛ وجوميا فيها 20+ بائع بنفس النوع",
+    "metric": "bought_per_month_single_listing",
+    "value": 50,
+    "unit": "orders/month",
+    "source_url": "https://www.amazon.eg/s?k=cotton+tote+bag",
+    "source_kind": "page_read",
+    "read_at": "2026-12-09T22:00:00+02:00"
+   },
+   "price_local": {
+    "min_egp": 79,
+    "max_egp": 499,
+    "source_url": "https://www.jumia.com.eg/catalog/?q=tote%20bag",
+    "source_kind": "page_read",
+    "read_at": "2026-12-09T22:00:00+02:00",
+    "note_ar": "أرخص وأغلى سعر ظاهر في نتيجة البحث"
+   },
+   "price_export": {
+    "min_usd": 15.02,
+    "max_usd": 15.02,
+    "source_url": "https://bestprintondemand.co/products/tote-bag",
+    "source_kind": "search_excerpt",
+    "read_at": "2026-12-09T22:00:00+02:00",
+    "note_ar": "سعر بيع تجزئة أمريكي لشنطة تويت POD بعد الشحن (مرجع سعري للتجزئة مش تكلفة)"
+   },
+   "cost": {
+    "unit_egp_min": 21,
+    "unit_egp_max": 46,
+    "basis": "china_fob",
+    "moq": 1000,
+    "source_url": "https://ai-mich.en.made-in-china.com/product/DfrYavsuglkq/China-AI-MICH-Promotional-Bag-Eco-friendly-Custom-logo-Natural-plain-Cotton-Canvas-Shopping-Tote-Bag.html",
+    "source_kind": "search_excerpt",
+    "read_at": "2026-12-09T22:00:00+02:00",
+    "note_ar": "FOB من الصين 0.39–0.85 دولار عند 1000 قطعة، محوّلة بـ 53.98 جنيه/دولار؛ التغليف والشحن والجمارك مش داخلين"
+   },
+   "margin": null,
+   "competitors": [
+    {
+     "name": "SHEIN على جوميا",
+     "url": "https://www.jumia.com.eg/catalog/?q=tote%20bag"
+    },
+    {
+     "name": "B.S Collection",
+     "url": "https://www.amazon.eg/s?k=cotton+tote+bag"
+    }
+   ],
+   "suppliers": [
+    {
+     "name": "AI-MICH",
+     "platform": "made-in-china.com",
+     "url": "https://ai-mich.en.made-in-china.com/product/DfrYavsuglkq/China-AI-MICH-Promotional-Bag-Eco-friendly-Custom-logo-Natural-plain-Cotton-Canvas-Shopping-Tote-Bag.html",
+     "note_ar": "مورد صيني، سعر معلن على صفحة المنتج"
+    },
+    {
+     "name": "Hefei Youze Package",
+     "platform": "made-in-china.com",
+     "url": "https://youzebag.en.made-in-china.com/",
+     "note_ar": "مصنع شنط قماش"
+    }
+   ],
+   "gaps": [
+    {
+     "field": "margin",
+     "reason_ar": "نطاق سعر التجزئة واسع (أحجام وخامات مختلفة) والتكلفة لمقاس واحد، فمفيش هامش محسوب"
+    },
+    {
+     "field": "cost_egypt",
+     "reason_ar": "مفيش سعر معلن مقروء لمصنع مصري للشنطة القماش"
+    }
+   ]
+  },
+  {
+   "id": "scented-soy-candle",
+   "name_ar": "شمعة صويا معطرة",
+   "name_en": "Scented soy wax candle in glass jar",
+   "category_ar": "منزل وهدايا",
+   "audience_ar": "هدايا، ديكور، عرايس، نساء 22–45",
+   "channels": [
+    "local",
+    "export"
+   ],
+   "demand": {
+    "signal_ar": "سوق الشموع المعطرة عالميًا 6.4 مليار دولار في 2026 بنمو 5.5% سنويًا (Grand View Research)؛ وأمازون مصر فيه إعلان عليه 100+ شراء في الشهر",
+    "metric": "market_size_usd",
+    "value": 6400000000,
+    "unit": "USD 2026",
+    "source_url": "https://www.grandviewresearch.com/industry-analysis/scented-candles-market",
+    "source_kind": "page_read",
+    "read_at": "2026-12-09T22:00:00+02:00"
+   },
+   "price_local": {
+    "min_egp": 49.98,
+    "max_egp": 400,
+    "source_url": "https://www.jumia.com.eg/catalog/?q=scented%20candle",
+    "source_kind": "page_read",
+    "read_at": "2026-12-09T22:00:00+02:00",
+    "note_ar": "أرخص سعر لشمعة صغيرة وأغلى سعر لشمعة 75 جم بشمع عود"
+   },
+   "price_export": null,
+   "cost": {
+    "unit_egp_min": 86,
+    "unit_egp_max": 189,
+    "basis": "china_fob",
+    "moq": 500,
+    "source_url": "https://c0e137cd2c1e137c.en.made-in-china.com/product/wdKfyTqOlUpY/China-Customized-Natural-Soy-Wax-Scented-Candles-with-ISO-Certification.html",
+    "source_kind": "search_excerpt",
+    "read_at": "2026-12-09T22:00:00+02:00",
+    "note_ar": "1.60–3.50 دولار للشمعة في برطمان عند 500–1000 قطعة؛ تحويل بسعر البنك المركزي اليوم"
+   },
+   "margin": null,
+   "competitors": [
+    {
+     "name": "Caramel Vanilla Books Candle",
+     "url": null
+    },
+    {
+     "name": "handmade Oud candle",
+     "url": null
+    }
+   ],
+   "suppliers": [
+    {
+     "name": "Guangzhou Zhishanmei",
+     "platform": "made-in-china.com",
+     "url": "https://guangzhouzhishanmei.en.made-in-china.com/product/MTbRNeConupU/China-Industry-Preferred-Choice-Hand-Poured-Craft-Natural-Soy-Wax-Soy-Wax-Candles-for-Home-Fragrance.html",
+     "note_ar": "سعر معلن 2.30–2.50 دولار"
+    },
+    {
+     "name": "Global Sources listing",
+     "platform": "globalsources.com",
+     "url": "https://www.globalsources.com/Scented-candle/Private-Label-Soy-Wax-Candles-1234838227p.htm",
+     "note_ar": "2.03–2.22 دولار عند 1000+"
+    }
+   ],
+   "gaps": [
+    {
+     "field": "margin",
+     "reason_ar": "أسعار جوميا لأحجام مختلفة (شمعة 80 جم مقابل 75 جم بشمع عود) والتكلفة لمقاس واحد، فمفيش هامش محسوب"
+    },
+    {
+     "field": "price_export",
+     "reason_ar": "مفيش سعر تصدير مقروء لهذا المنتج في هذا الإصدار"
+    }
+   ]
+  },
+  {
+   "id": "ceramic-mug",
+   "name_ar": "مج سيراميك مطبوع",
+   "name_en": "Printed ceramic mug",
+   "category_ar": "منزل وهدايا",
+   "audience_ar": "هدايا شخصية، مكاتب، طلبة",
+   "channels": [
+    "local"
+   ],
+   "demand": {
+    "signal_ar": "أمازون مصر: إعلانات عليها 200+ و100+ شراء في الشهر الماضي في بحث مج سيراميك",
+    "metric": "bought_per_month_single_listing",
+    "value": 200,
+    "unit": "orders/month",
+    "source_url": "https://www.amazon.eg/s?k=ceramic+mug",
+    "source_kind": "page_read",
+    "read_at": "2026-12-09T22:00:00+02:00"
+   },
+   "price_local": {
+    "min_egp": 250,
+    "max_egp": 400,
+    "source_url": "https://www.jumia.com.eg/catalog/?q=ceramic%20mug",
+    "source_kind": "page_read",
+    "read_at": "2026-12-09T22:00:00+02:00",
+    "note_ar": "أسعار جوميا للمج السيراميك"
+   },
+   "price_export": null,
+   "cost": null,
+   "margin": null,
+   "competitors": [
+    {
+     "name": "Crazy Art",
+     "url": "https://ccrazyart.com/product/ceramic-regular-mug-6/"
+    },
+    {
+     "name": "RAQEEM",
+     "url": "https://raqeem.art/en/products/drinkware"
+    }
+   ],
+   "suppliers": [
+    {
+     "name": "Crazy Art (مورد مصري)",
+     "platform": "ccrazyart.com",
+     "url": "https://ccrazyart.com/product/ceramic-regular-mug-6/",
+     "note_ar": "سعر معلن 220 جنيه للمج، حد أدنى للطلب مش مذكور"
+    }
+   ],
+   "gaps": [
+    {
+     "field": "cost",
+     "reason_ar": "مفيش سعر تصنيع مقروء لمج سيراميك في مصر (المصانع مش ناشرة أسعار)"
+    },
+    {
+     "field": "margin",
+     "reason_ar": "الهامش محتاج تكلفة الوحدة وهي غير متاحة"
+    },
+    {
+     "field": "price_export",
+     "reason_ar": "مفيش سعر تصدير مقروء لهذا المنتج في هذا الإصدار"
+    }
+   ]
+  },
+  {
+   "id": "linen-sheet-set",
+   "name_ar": "طقم ملاءات كتان",
+   "name_en": "Washed linen sheet set",
+   "category_ar": "مفروشات",
+   "audience_ar": "عرايس، Airbnb، شقق جديدة، تصدير للخليج وأوروبا",
+   "channels": [
+    "local",
+    "export"
+   ],
+   "demand": {
+    "signal_ar": "أمازون مصر: إعلان عليه 50+ شراء في الشهر الماضي في بحث طقم ملاءات كتان",
+    "metric": "bought_per_month_single_listing",
+    "value": 50,
+    "unit": "orders/month",
+    "source_url": "https://www.amazon.eg/s?k=linen+bedding+set",
+    "source_kind": "page_read",
+    "read_at": "2026-12-09T22:00:00+02:00"
+   },
+   "price_local": {
+    "min_egp": 725,
+    "max_egp": 3625,
+    "source_url": "https://www.jumia.com.eg/catalog/?q=linen%20sheet%20set",
+    "source_kind": "page_read",
+    "read_at": "2026-12-09T22:00:00+02:00",
+    "note_ar": "من أرخص طقم على جوميا لأغلى طقم"
+   },
+   "price_export": null,
+   "cost": null,
+   "margin": null,
+   "competitors": [
+    {
+     "name": "Tefnu",
+     "url": "https://tefnu-eg.com/products/washed-linen-sheet-set-queen"
+    },
+    {
+     "name": "Elbadrawi Home",
+     "url": "https://elbadrawihome.com/products/linen-fitted-sheet-set"
+    }
+   ],
+   "suppliers": [
+    {
+     "name": "Tefnu (علامة مصرية تبيع كتان)",
+     "platform": "tefnu-eg.com",
+     "url": "https://tefnu-eg.com/products/washed-linen-sheet-set-queen",
+     "note_ar": "سعر بيع 2468 جنيه للطقم كوين؛ مش مورد تصنيع"
+    }
+   ],
+   "gaps": [
+    {
+     "field": "cost",
+     "reason_ar": "مفيش سعر مقروء لمتر الكتان المغسول من مصنع مصري"
+    },
+    {
+     "field": "margin",
+     "reason_ar": "الهامش محتاج تكلفة المتر والتشغيل وهي غير متاحة"
+    },
+    {
+     "field": "price_export",
+     "reason_ar": "مفيش سعر تصدير مقروء لهذا المنتج في هذا الإصدار"
+    }
+   ]
+  },
+  {
+   "id": "egyptian-cotton-towel-set",
+   "name_ar": "طقم فوط قطن مصري",
+   "name_en": "Egyptian cotton towel set",
+   "category_ar": "منزل ومفروشات",
+   "audience_ar": "عرايس، فنادق صغيرة، تصدير",
+   "channels": [
+    "local",
+    "export"
+   ],
+   "demand": {
+    "signal_ar": "أمازون مصر: 3 إعلانات عليهم 100+ شراء في الشهر الماضي في بحث طقم فوط قطن",
+    "metric": "bought_per_month_single_listing",
+    "value": 100,
+    "unit": "orders/month",
+    "source_url": "https://www.amazon.eg/s?k=bath+towel+set+cotton",
+    "source_kind": "page_read",
+    "read_at": "2026-12-09T22:00:00+02:00"
+   },
+   "price_local": {
+    "min_egp": 251,
+    "max_egp": 2028,
+    "source_url": "https://www.jumia.com.eg/catalog/?q=bath%20towel%20set",
+    "source_kind": "page_read",
+    "read_at": "2026-12-09T22:00:00+02:00",
+    "note_ar": "من أرخص طقم على جوميا لأغلى طقم 3 فوط 600 جرام"
+   },
+   "price_export": null,
+   "cost": null,
+   "margin": null,
+   "competitors": [
+    {
+     "name": "Naggar Textile",
+     "url": "https://naggar-textile.com/products/froa"
+    },
+    {
+     "name": "Banotex",
+     "url": "https://eg.banotex.com/en/product/lux-towel-set/"
+    }
+   ],
+   "suppliers": [
+    {
+     "name": "Banotex",
+     "platform": "eg.banotex.com",
+     "url": "https://eg.banotex.com/en/product/lux-towel-set/",
+     "note_ar": "مصنع/علامة مصرية بأسعار معلنة على الموقع"
+    },
+    {
+     "name": "Naggar Textile",
+     "platform": "naggar-textile.com",
+     "url": "https://naggar-textile.com/products/froa",
+     "note_ar": "أسعار معلنة 840–960 جنيه للطقم"
+    }
+   ],
+   "gaps": [
+    {
+     "field": "cost",
+     "reason_ar": "مفيش سعر جملة مقروء للفوطة من المصنع (الأسعار المعروضة تجزئة)"
+    },
+    {
+     "field": "margin",
+     "reason_ar": "الهامش محتاج سعر الجملة"
+    },
+    {
+     "field": "price_export",
+     "reason_ar": "مفيش سعر تصدير مقروء لهذا المنتج في هذا الإصدار"
+    }
+   ]
+  },
+  {
+   "id": "leather-cardholder",
+   "name_ar": "محفظة كروت جلد",
+   "name_en": "Leather card holder",
+   "category_ar": "جلديات",
+   "audience_ar": "رجال ونساء 20–40، هدايا، تصدير",
+   "channels": [
+    "local",
+    "export"
+   ],
+   "demand": {
+    "signal_ar": "أمازون مصر: إعلانات عليهم 100+ شراء في الشهر الماضي في بحث محفظة جلد",
+    "metric": "bought_per_month_single_listing",
+    "value": 100,
+    "unit": "orders/month",
+    "source_url": "https://www.amazon.eg/s?k=leather+wallet",
+    "source_kind": "page_read",
+    "read_at": "2026-12-09T22:00:00+02:00"
+   },
+   "price_local": {
+    "min_egp": 193,
+    "max_egp": 399,
+    "source_url": "https://www.jumia.com.eg/catalog/?q=leather%20wallet",
+    "source_kind": "page_read",
+    "read_at": "2026-12-09T22:00:00+02:00",
+    "note_ar": "أسعار جوميا للمحافظ الجلد"
+   },
+   "price_export": null,
+   "cost": {
+    "unit_egp_min": 123,
+    "unit_egp_max": 215,
+    "basis": "china_fob",
+    "moq": 100,
+    "source_url": "https://www.alibaba.co.uk/product-detail/Leather-Card-Holder-Slim-Wallet-RFID_10000009099088.html",
+    "source_kind": "search_excerpt",
+    "read_at": "2026-12-09T22:00:00+02:00",
+    "note_ar": "2.28–3.99 دولار للقطعة عند 100–500 قطعة، محوّلة بـ 53.98 جنيه/دولار"
+   },
+   "margin": null,
+   "competitors": [
+    {
+     "name": "محافظ جوميا العامة",
+     "url": "https://www.jumia.com.eg/catalog/?q=leather%20wallet"
+    }
+   ],
+   "suppliers": [
+    {
+     "name": "Guangzhou Zhengcheng",
+     "platform": "alibaba.com",
+     "url": "https://www.alibaba.com/product-detail/Custom-Logo-OEM-ODM-Slim-Card_60831941711.html",
+     "note_ar": "مورد صيني، أسعار على صفحة المنتج"
+    },
+    {
+     "name": "Handmade vintage wallet supplier",
+     "platform": "alibaba.co.uk",
+     "url": "https://www.alibaba.co.uk/product-detail/Handmade-Men-s-Vintage-Genuine-Leather_10000040588219.html",
+     "note_ar": "2.79–3.09 دولار عند 250+"
+    }
+   ],
+   "gaps": [
+    {
+     "field": "margin",
+     "reason_ar": "الأسعار المعروضة على جوميا مش محددة المقاس/الجلد، والتكلفة FOB صيني؛ الهامش محتاج مقارنة على نفس المنتج"
+    },
+    {
+     "field": "price_export",
+     "reason_ar": "مفيش سعر تصدير مقروء لهذا المنتج في هذا الإصدار"
+    }
+   ]
+  },
+  {
+   "id": "prayer-mat",
+   "name_ar": "سجادة صلاة",
+   "name_en": "Prayer mat",
+   "category_ar": "مفروشات وهدايا دينية",
+   "audience_ar": "مصر والخليج، هدايا رمضان والحج، مساجد",
+   "channels": [
+    "local",
+    "export"
+   ],
+   "demand": {
+    "signal_ar": "أمازون مصر: إعلانات عليهم 50+ شراء في الشهر الماضي في بحث سجادة صلاة",
+    "metric": "bought_per_month_single_listing",
+    "value": 50,
+    "unit": "orders/month",
+    "source_url": "https://www.amazon.eg/s?k=prayer+mat",
+    "source_kind": "page_read",
+    "read_at": "2026-12-09T22:00:00+02:00"
+   },
+   "price_local": {
+    "min_egp": 349,
+    "max_egp": 1200,
+    "source_url": "https://www.jumia.com.eg/catalog/?q=prayer%20mat",
+    "source_kind": "page_read",
+    "read_at": "2026-12-09T22:00:00+02:00",
+    "note_ar": "أسعار جوميا؛ وفيه عروض أرخص على متاجر صغيرة من 70 جنيه"
+   },
+   "price_export": {
+    "min_usd": 12.0,
+    "max_usd": 12.0,
+    "source_url": "https://rowadelshareq.com/clothing/carpet-005",
+    "source_kind": "search_excerpt",
+    "read_at": "2026-12-09T22:00:00+02:00",
+    "note_ar": "12 دولار FOB لسجادة قطن مصري من مصدّر مصري (سعر تصدير معلن)"
+   },
+   "cost": null,
+   "margin": null,
+   "competitors": [
+    {
+     "name": "Almos7f",
+     "url": "https://almos7f.com/product/prayer-mat-velvet/"
+    },
+    {
+     "name": "Risha Group",
+     "url": "https://shop.rishagroup.net/products/details/%D8%B3%D8%AC%D8%A7%D8%AF%D8%A9-%D8%B5%D9%84%D8%A7%D8%A9-23"
+    }
+   ],
+   "suppliers": [
+    {
+     "name": "Rowad El Shareq (مصدّر مصري)",
+     "platform": "rowadelshareq.com",
+     "url": "https://rowadelshareq.com/clothing/carpet-005",
+     "note_ar": "سعر FOB معلن 12 دولار، حد أدنى للطلب مذكور على الصفحة"
+    }
+   ],
+   "gaps": [
+    {
+     "field": "cost",
+     "reason_ar": "مفيش تكلفة تصنيع مقروءة للسجادة محليًا؛ المتاح سعر تصدير مش تكلفة"
+    },
+    {
+     "field": "margin",
+     "reason_ar": "الهامش محتاج تكلفة الوحدة"
+    }
+   ]
+  },
+  {
+   "id": "modal-hijab-scarf",
+   "name_ar": "طرحة مودال",
+   "name_en": "Modal hijab scarf",
+   "category_ar": "ملابس ومحجبات",
+   "audience_ar": "نساء محجبات 18–45، مصر والخليج",
+   "channels": [
+    "local",
+    "export"
+   ],
+   "demand": {
+    "signal_ar": "أمازون مصر: إعلانات عليهم 400+ و300+ شراء في الشهر الماضي في بحث طرحة حجاب",
+    "metric": "bought_per_month_single_listing",
+    "value": 400,
+    "unit": "orders/month",
+    "source_url": "https://www.amazon.eg/s?k=hijab+scarf",
+    "source_kind": "page_read",
+    "read_at": "2026-12-09T22:00:00+02:00"
+   },
+   "price_local": {
+    "min_egp": 100,
+    "max_egp": 325,
+    "source_url": "https://arazone-shop.com/women/shop-shop-item-2026-6",
+    "source_kind": "search_excerpt",
+    "read_at": "2026-12-09T22:00:00+02:00",
+    "note_ar": "من أرخص طرحة (100 جنيه) لأغلى مودال تايلاندي (325 جنيه)"
+   },
+   "price_export": null,
+   "cost": null,
+   "margin": null,
+   "competitors": [
+    {
+     "name": "Farah",
+     "url": "https://farah.eg/en/product/modal-scarf/"
+    },
+    {
+     "name": "Soly",
+     "url": "https://solyeg.com/product/modal-hijab"
+    }
+   ],
+   "suppliers": [
+    {
+     "name": "Farah (علامة مصرية)",
+     "platform": "farah.eg",
+     "url": "https://farah.eg/en/product/modal-scarf/",
+     "note_ar": "أسعار تجزئة معلنة 170–325 جنيه"
+    }
+   ],
+   "gaps": [
+    {
+     "field": "cost",
+     "reason_ar": "مفيش سعر مقروء لمتر المودال من مصنع/تاجر جملة"
+    },
+    {
+     "field": "margin",
+     "reason_ar": "الهامش محتاج سعر المتر والتشغيل"
+    },
+    {
+     "field": "price_export",
+     "reason_ar": "مفيش سعر تصدير مقروء لهذا المنتج في هذا الإصدار"
+    }
+   ]
+  },
+  {
+   "id": "macrame-wall-hanging",
+   "name_ar": "لوحة ماكراميه",
+   "name_en": "Macramé wall hanging",
+   "category_ar": "ديكور يدوي",
+   "audience_ar": "عرايس، ديكور بوهيمي، تصدير Etsy",
+   "channels": [
+    "local",
+    "export"
+   ],
+   "demand": {
+    "signal_ar": "أمازون مصر: إعلان عليه 100+ شراء في الشهر الماضي في بحث لوحة ماكراميه",
+    "metric": "bought_per_month_single_listing",
+    "value": 100,
+    "unit": "orders/month",
+    "source_url": "https://www.amazon.eg/s?k=macrame+wall+hanging",
+    "source_kind": "page_read",
+    "read_at": "2026-12-09T22:00:00+02:00"
+   },
+   "price_local": {
+    "min_egp": 350,
+    "max_egp": 1200,
+    "source_url": "https://crafida.com/en/products/handmade-macrame-wall-hanging",
+    "source_kind": "search_excerpt",
+    "read_at": "2026-12-09T22:00:00+02:00",
+    "note_ar": "من 350 جنيه (Getkhoos) لـ1200 جنيه (Crafida)؛ وجوميا 637 جنيه"
+   },
+   "price_export": null,
+   "cost": null,
+   "margin": null,
+   "competitors": [
+    {
+     "name": "Crafida",
+     "url": "https://crafida.com/en/products/handmade-macrame-wall-hanging"
+    },
+    {
+     "name": "Sana Handmade",
+     "url": "https://sana-handmade.store-eg.com/en/product/sana-macrame-wall"
+    }
+   ],
+   "suppliers": [
+    {
+     "name": "Getkhoos",
+     "platform": "getkhoos.com",
+     "url": "https://getkhoos.com/products/m3-star",
+     "note_ar": "متجر مصري بأسعار معلنة 350 جنيه"
+    }
+   ],
+   "gaps": [
+    {
+     "field": "cost",
+     "reason_ar": "مفيش سعر مقروء لخيط القطن أو تكلفة الشغل اليدوي بالساعة"
+    },
+    {
+     "field": "margin",
+     "reason_ar": "الهامش محتاج تكلفة الخيط والشغل"
+    },
+    {
+     "field": "price_export",
+     "reason_ar": "مفيش سعر تصدير مقروء لهذا المنتج في هذا الإصدار"
+    }
+   ]
+  },
+  {
+   "id": "olive-oil-soap-bar",
+   "name_ar": "بار صابون زيت زيتون",
+   "name_en": "Olive oil soap bar",
+   "category_ar": "عناية شخصية",
+   "audience_ar": "بشرة حساسة، طبيعي/أورجانيك، هدايا، مصر والخليج وأوروبا",
+   "channels": [
+    "local",
+    "export"
+   ],
+   "demand": {
+    "signal_ar": "أمازون مصر: باقة 10 قطع عليها 400+ شراء في الشهر الماضي، وباقة 6 قطع 200+، وبارات مفردة 100+ و200+؛ وسوق الصابون العضوي عالميًا 490.6 مليون دولار في 2026 بنمو 8.6% سنويًا",
+    "metric": "bought_per_month_single_listing",
+    "value": 400,
+    "unit": "orders/month",
+    "source_url": "https://www.amazon.eg/s?k=olive+oil+soap+bar",
+    "source_kind": "page_read",
+    "read_at": "2026-12-09T22:00:00+02:00"
+   },
+   "price_local": {
+    "min_egp": 55,
+    "max_egp": 57,
+    "source_url": "https://www.jumia.com.eg/nabulsi-shaheen-100-olive-oil-soap-134601205.html",
+    "source_kind": "page_read",
+    "read_at": "2026-12-09T22:00:00+02:00",
+    "note_ar": "55 جنيه على جوميا و57 جنيه على موقع العلامة لبار 125 جم"
+   },
+   "price_export": null,
+   "cost": {
+    "unit_egp_min": 4.3,
+    "unit_egp_max": 4.3,
+    "basis": "egypt_supplier",
+    "moq": 50,
+    "source_url": "https://www.salons10.com/EG/Cairo/361286583958255/Olive-Oil-Soap-Bars",
+    "source_kind": "search_excerpt",
+    "read_at": "2026-12-09T22:00:00+02:00",
+    "note_ar": "4.30 جنيه للبار عند حد أدنى 50 بار من صانع صابون في 6 أكتوبر (مقتبس من نتيجة بحث؛ الصفحة نفسها مش مقروءة آليًا)"
+   },
+   "margin": {
+    "local_pct_low": 92.2,
+    "local_pct_high": 92.2,
+    "formula_ar": "(سعر البيع - تكلفة الوحدة) ÷ سعر البيع، بأرخص وأغلى تكلفة مقروءة",
+    "price_basis_egp": 55,
+    "excludes_ar": "قبل التغليف والطباعة والشحن وعمولة المنصة والتسويق؛ التكلفة غير مغلفة"
+   },
+   "competitors": [
+    {
+     "name": "Nabulsi Shaheen",
+     "url": "https://nabulsishaheen.com/products/nabulsi-shaheen-100-olive-oil-soap-125g-traditional-natural-soap"
+    },
+    {
+     "name": "Savon de Siwa",
+     "url": "https://www.amazon.eg/s?k=olive+oil+soap+bar"
+    }
+   ],
+   "suppliers": [
+    {
+     "name": "صانع صابون في 6 أكتوبر",
+     "platform": "salons10.com",
+     "url": "https://www.salons10.com/EG/Cairo/361286583958255/Olive-Oil-Soap-Bars",
+     "note_ar": "4.30 جنيه/بار، أقل كمية 50 بار، مفيش تواصل"
+    }
+   ],
+   "gaps": [
+    {
+     "field": "packaging_cost",
+     "reason_ar": "مفيش رقم مقروء لتكلفة التغليف/الاستيكر"
+    },
+    {
+     "field": "shipping_cost",
+     "reason_ar": "مفيش رقم مقروء لتكلفة الشحن داخل مصر أو للخارج"
+    },
+    {
+     "field": "price_export",
+     "reason_ar": "مفيش سعر تصدير مقروء لهذا المنتج في هذا الإصدار"
+    }
+   ]
+  },
+  {
+   "id": "evil-eye-bracelet",
+   "name_ar": "إسوارة خرز عين زرقاء",
+   "name_en": "Evil eye beaded bracelet",
+   "category_ar": "إكسسوارات يدوية",
+   "audience_ar": "بنات ونساء 15–35، هدايا، تصدير",
+   "channels": [
+    "local",
+    "export"
+   ],
+   "demand": {
+    "signal_ar": "أمازون مصر: إعلان عليه 100+ شراء في الشهر الماضي في بحث إسوارة عين",
+    "metric": "bought_per_month_single_listing",
+    "value": 100,
+    "unit": "orders/month",
+    "source_url": "https://www.amazon.eg/s?k=evil+eye+bracelet",
+    "source_kind": "page_read",
+    "read_at": "2026-12-09T22:00:00+02:00"
+   },
+   "price_local": {
+    "min_egp": 200,
+    "max_egp": 390,
+    "source_url": "https://haidymade.com/products/haidy-handmade-black-beaded-necklace-with-blue-evil-eye",
+    "source_kind": "search_excerpt",
+    "read_at": "2026-12-09T22:00:00+02:00",
+    "note_ar": "200–390 جنيه حسب التصميم وعدد القطع"
+   },
+   "price_export": null,
+   "cost": null,
+   "margin": null,
+   "competitors": [
+    {
+     "name": "HaidyMade",
+     "url": "https://haidymade.com/products/haidy-handmade-black-beaded-necklace-with-blue-evil-eye"
+    },
+    {
+     "name": "Gurrandi",
+     "url": "https://www.gurrandi.com/products/evil-eye-tiny-seed-beads-blue"
+    }
+   ],
+   "suppliers": [
+    {
+     "name": "Gurrandi",
+     "platform": "gurrandi.com",
+     "url": "https://www.gurrandi.com/products/evil-eye-tiny-seed-beads-blue",
+     "note_ar": "متجر مصري، 350 جنيه للإسوارة"
+    }
+   ],
+   "gaps": [
+    {
+     "field": "cost",
+     "reason_ar": "مفيش سعر مقروء للخرز والخيط بالجملة"
+    },
+    {
+     "field": "margin",
+     "reason_ar": "الهامش محتاج تكلفة الخامات"
+    },
+    {
+     "field": "price_export",
+     "reason_ar": "مفيش سعر تصدير مقروء لهذا المنتج في هذا الإصدار"
+    }
+   ]
+  },
+  {
+   "id": "printed-phone-case",
+   "name_ar": "كفر موبايل مطبوع",
+   "name_en": "Printed phone case (TPU)",
+   "category_ar": "إكسسوارات موبايل",
+   "audience_ar": "شباب 15–30، هدايا، مطبوع بالاسم/الصورة",
+   "channels": [
+    "local"
+   ],
+   "demand": {
+    "signal_ar": "جوميا فيها عشرات البائعين للكفر المطبوع بأسعار 74–400 جنيه؛ أمازون مصر مبيظهرش عليه شارة شراء في الشهر، فالإشارة من العرض مش من البيع",
+    "metric": "marketplace_sellers",
+    "value": null,
+    "unit": "sellers",
+    "source_url": "https://www.jumia.com.eg/catalog/?q=phone%20case",
+    "source_kind": "page_read",
+    "read_at": "2026-12-09T22:00:00+02:00"
+   },
+   "price_local": {
+    "min_egp": 74,
+    "max_egp": 400,
+    "source_url": "https://www.jumia.com.eg/catalog/?q=phone%20case",
+    "source_kind": "page_read",
+    "read_at": "2026-12-09T22:00:00+02:00",
+    "note_ar": "أسعار جوميا للكفرات"
+   },
+   "price_export": null,
+   "cost": {
+    "unit_egp_min": 130.0,
+    "unit_egp_max": 130.0,
+    "basis": "egypt_supplier",
+    "moq": 1,
+    "source_url": "https://printlyeg.com/products/phone-case-clear",
+    "source_kind": "page_read",
+    "read_at": "2026-12-09T22:00:00+02:00",
+    "note_ar": "130 جنيه سعر الكفر الشفاف المطبوع من خدمة طباعة مصرية (Printly)، الطباعة والكمية تتحدد في الاستوديو"
+   },
+   "margin": {
+    "local_pct_low": 42.2,
+    "local_pct_high": 42.2,
+    "formula_ar": "(سعر البيع - تكلفة الوحدة) ÷ سعر البيع، بأرخص وأغلى تكلفة مقروءة",
+    "price_basis_egp": 225,
+    "excludes_ar": "قبل الشحن وعمولة المنصة والتسويق"
+   },
+   "competitors": [
+    {
+     "name": "Zink Print",
+     "url": "https://www.zinkprint.co/en/products/6408a913cb01ff0011a3755a"
+    },
+    {
+     "name": "Gebnalk",
+     "url": "https://gebnalk.store/"
+    }
+   ],
+   "suppliers": [
+    {
+     "name": "Printly Egypt",
+     "platform": "printlyeg.com",
+     "url": "https://printlyeg.com/products/phone-case-clear",
+     "note_ar": "130 جنيه للكفر المطبوع، تسليم 4–7 أيام"
+    },
+    {
+     "name": "Zink Print",
+     "platform": "zinkprint.co",
+     "url": "https://www.zinkprint.co/en/products/6408a913cb01ff0011a3755a",
+     "note_ar": "من 82 جنيه للكفر المطبوع"
+    }
+   ],
+   "gaps": [
+    {
+     "field": "demand_value",
+     "reason_ar": "مفيش رقم بيع مقروء للكفر على أمازون مصر"
+    },
+    {
+     "field": "price_export",
+     "reason_ar": "مفيش سعر تصدير مقروء لهذا المنتج في هذا الإصدار"
+    }
+   ]
+  },
+  {
+   "id": "resin-keychain",
+   "name_ar": "ميدالية مفاتيح ريزن",
+   "name_en": "Resin keychain",
+   "category_ar": "هدايا صغيرة",
+   "audience_ar": "هدايا تخرج وأعياد ميلاد، بنات 15–30",
+   "channels": [
+    "local"
+   ],
+   "demand": {
+    "signal_ar": "أمازون مصر: إعلان عليه 200+ شراء في الشهر الماضي في بحث ميدالية ريزن",
+    "metric": "bought_per_month_single_listing",
+    "value": 200,
+    "unit": "orders/month",
+    "source_url": "https://www.amazon.eg/s?k=resin+keychain",
+    "source_kind": "page_read",
+    "read_at": "2026-12-09T22:00:00+02:00"
+   },
+   "price_local": {
+    "min_egp": 104,
+    "max_egp": 180,
+    "source_url": "https://taifshops.com/product/resin-initial-keychain",
+    "source_kind": "search_excerpt",
+    "read_at": "2026-12-09T22:00:00+02:00",
+    "note_ar": "104–180 جنيه حسب التصميم"
+   },
+   "price_export": null,
+   "cost": null,
+   "margin": null,
+   "competitors": [
+    {
+     "name": "Taif Shops",
+     "url": "https://taifshops.com/product/resin-initial-keychain"
+    },
+    {
+     "name": "After Next Gallery",
+     "url": "https://afternextgallery.com/products/resin-letters-keychain-copy-7"
+    }
+   ],
+   "suppliers": [
+    {
+     "name": "Marketchino",
+     "platform": "marketchino.com",
+     "url": "https://www.marketchino.com/en/resin-flowers-keychain.html",
+     "note_ar": "170 جنيه للميدالية، سعر تجزئة"
+    }
+   ],
+   "gaps": [
+    {
+     "field": "cost",
+     "reason_ar": "مفيش سعر مقروء لراتنج/قوالب بالجملة"
+    },
+    {
+     "field": "margin",
+     "reason_ar": "الهامش محتاج تكلفة الخامات"
+    },
+    {
+     "field": "price_export",
+     "reason_ar": "مفيش سعر تصدير مقروء لهذا المنتج في هذا الإصدار"
+    }
+   ]
+  },
+  {
+   "id": "printed-cushion-cover",
+   "name_ar": "كيس مخدة مطبوع",
+   "name_en": "Printed cushion cover",
+   "category_ar": "مفروشات وديكور",
+   "audience_ar": "عرايس، ديكور، Airbnb",
+   "channels": [
+    "local",
+    "export"
+   ],
+   "demand": {
+    "signal_ar": "أمازون مصر: إعلانات عليهم 50+ شراء في الشهر الماضي في بحث كيس مخدة",
+    "metric": "bought_per_month_single_listing",
+    "value": 50,
+    "unit": "orders/month",
+    "source_url": "https://www.amazon.eg/s?k=cushion+cover",
+    "source_kind": "page_read",
+    "read_at": "2026-12-09T22:00:00+02:00"
+   },
+   "price_local": {
+    "min_egp": 39,
+    "max_egp": 649,
+    "source_url": "https://egypt.malaikalinens.com/products/printed-cushion-cover-zig-zag",
+    "source_kind": "search_excerpt",
+    "read_at": "2026-12-09T22:00:00+02:00",
+    "note_ar": "39–50 جنيه على Malaika Linens، و320 جنيه على Serat، و499–649 جنيه على أمازون"
+   },
+   "price_export": null,
+   "cost": null,
+   "margin": null,
+   "competitors": [
+    {
+     "name": "Malaika Linens",
+     "url": "https://egypt.malaikalinens.com/products/printed-cushion-cover-zig-zag"
+    },
+    {
+     "name": "Serat Studio",
+     "url": "https://seratstudio.com/products/cushion-cover-15265"
+    }
+   ],
+   "suppliers": [
+    {
+     "name": "Malaika Linens",
+     "platform": "egypt.malaikalinens.com",
+     "url": "https://egypt.malaikalinens.com/products/printed-cushion-cover-zig-zag",
+     "note_ar": "أسعار 39–50 جنيه، أقرب لسعر جملة"
+    }
+   ],
+   "gaps": [
+    {
+     "field": "cost",
+     "reason_ar": "مفيش سعر مقروء للكيس من مصنع"
+    },
+    {
+     "field": "margin",
+     "reason_ar": "الهامش محتاج تكلفة الوحدة"
+    },
+    {
+     "field": "price_export",
+     "reason_ar": "مفيش سعر تصدير مقروء لهذا المنتج في هذا الإصدار"
+    }
+   ]
+  },
+  {
+   "id": "linen-apron",
+   "name_ar": "مريلة مطبخ كتان",
+   "name_en": "Linen kitchen apron",
+   "category_ar": "مطبخ وهدايا",
+   "audience_ar": "عرايس، هدايا، محتوى طبخ، تصدير",
+   "channels": [
+    "local",
+    "export"
+   ],
+   "demand": {
+    "signal_ar": "أمازون مصر: إعلان عليه 500+ شراء في الشهر الماضي في بحث مريلة مطبخ",
+    "metric": "bought_per_month_single_listing",
+    "value": 500,
+    "unit": "orders/month",
+    "source_url": "https://www.amazon.eg/s?k=kitchen+apron+linen",
+    "source_kind": "page_read",
+    "read_at": "2026-12-09T22:00:00+02:00"
+   },
+   "price_local": {
+    "min_egp": 150,
+    "max_egp": 2850,
+    "source_url": "https://www.prettythings-eg.com/products/pretty-chef-apron",
+    "source_kind": "search_excerpt",
+    "read_at": "2026-12-09T22:00:00+02:00",
+    "note_ar": "150–250 جنيه على أمازون، 1300–2850 جنيه على متاجر مصرية متخصصة"
+   },
+   "price_export": null,
+   "cost": null,
+   "margin": null,
+   "competitors": [
+    {
+     "name": "Pretty Things",
+     "url": "https://www.prettythings-eg.com/products/pretty-chef-apron"
+    },
+    {
+     "name": "I Make This",
+     "url": "https://imkthis.com/product/blue-apron-set/"
+    }
+   ],
+   "suppliers": [
+    {
+     "name": "Pretty Things",
+     "platform": "prettythings-eg.com",
+     "url": "https://www.prettythings-eg.com/products/pretty-chef-apron",
+     "note_ar": "1300–1400 جنيه للمريلة الكتان، سعر تجزئة"
+    }
+   ],
+   "gaps": [
+    {
+     "field": "cost",
+     "reason_ar": "مفيش سعر مقروء لمتر الكتان أو تشغيل الخياطة"
+    },
+    {
+     "field": "margin",
+     "reason_ar": "الهامش محتاج التكلفة"
+    },
+    {
+     "field": "price_export",
+     "reason_ar": "مفيش سعر تصدير مقروء لهذا المنتج في هذا الإصدار"
+    }
+   ]
+  },
+  {
+   "id": "montessori-busy-board",
+   "name_ar": "لوح مونتيسوري خشب",
+   "name_en": "Montessori busy board",
+   "category_ar": "ألعاب تعليمية",
+   "audience_ar": "أمهات أطفال 1–4 سنين، هدايا",
+   "channels": [
+    "local",
+    "export"
+   ],
+   "demand": {
+    "signal_ar": "أمازون مصر: 6 إعلانات عليهم 100+ و50+ شراء في الشهر الماضي في بحث لوح مونتيسوري",
+    "metric": "bought_per_month_single_listing",
+    "value": 100,
+    "unit": "orders/month",
+    "source_url": "https://www.amazon.eg/s?k=montessori+busy+board",
+    "source_kind": "page_read",
+    "read_at": "2026-12-09T22:00:00+02:00"
+   },
+   "price_local": {
+    "min_egp": 400,
+    "max_egp": 2100,
+    "source_url": "https://www.jumia.com.eg/catalog/?q=montessori%20busy%20board",
+    "source_kind": "page_read",
+    "read_at": "2026-12-09T22:00:00+02:00",
+    "note_ar": "من 400 جنيه على جوميا لـ2100 جنيه عند Tutoy"
+   },
+   "price_export": null,
+   "cost": null,
+   "margin": null,
+   "competitors": [
+    {
+     "name": "Kidovo Toys",
+     "url": "https://kidovotoys.com/products/montessori-busy-board-for-children"
+    },
+    {
+     "name": "Kiddy Wood",
+     "url": "https://kiddywood.net/product/montessori-latch-boards"
+    }
+   ],
+   "suppliers": [
+    {
+     "name": "Tutoy (نجار واستورجي)",
+     "platform": "tutoy.naggar-and-estorgy.com",
+     "url": "https://tutoy.naggar-and-estorgy.com/product/product",
+     "note_ar": "2100 جنيه، خشب MDF، تسليم 15–20 يوم"
+    },
+    {
+     "name": "Kiddy Wood",
+     "platform": "kiddywood.net",
+     "url": "https://kiddywood.net/product/montessori-latch-boards",
+     "note_ar": "1405 جنيه، سعر تجزئة"
+    }
+   ],
+   "gaps": [
+    {
+     "field": "cost",
+     "reason_ar": "مفيش سعر مقروء للمتر الخشب والتشغيل"
+    },
+    {
+     "field": "margin",
+     "reason_ar": "الهامش محتاج التكلفة"
+    },
+    {
+     "field": "price_export",
+     "reason_ar": "مفيش سعر تصدير مقروء لهذا المنتج في هذا الإصدار"
+    }
+   ]
+  },
+  {
+   "id": "satin-scrunchie-set",
+   "name_ar": "طقم سكرانشي ساتان",
+   "name_en": "Satin scrunchie set",
+   "category_ar": "إكسسوارات شعر",
+   "audience_ar": "بنات ونساء 15–35، هدايا صغيرة",
+   "channels": [
+    "local"
+   ],
+   "demand": {
+    "signal_ar": "أمازون مصر: إعلانات عليهم 900+ و300+ و200+ شراء في الشهر الماضي في بحث سكرانشي ساتان",
+    "metric": "bought_per_month_single_listing",
+    "value": 900,
+    "unit": "orders/month",
+    "source_url": "https://www.amazon.eg/s?k=satin+scrunchie+hair",
+    "source_kind": "page_read",
+    "read_at": "2026-12-09T22:00:00+02:00"
+   },
+   "price_local": {
+    "min_egp": 60,
+    "max_egp": 169,
+    "source_url": "https://hairlabcairo.com/products/satin-scrunchies-set-of-3",
+    "source_kind": "search_excerpt",
+    "read_at": "2026-12-09T22:00:00+02:00",
+    "note_ar": "60–169 جنيه للطقم حسب عدد القطع"
+   },
+   "price_export": null,
+   "cost": null,
+   "margin": null,
+   "competitors": [
+    {
+     "name": "Hair Lab Cairo",
+     "url": "https://hairlabcairo.com/products/satin-scrunchies-set-of-3"
+    },
+    {
+     "name": "XOXO",
+     "url": "https://xoxo-eg.com/products/fragrance-fabric-satin-scrunchie-set-of-two"
+    }
+   ],
+   "suppliers": [
+    {
+     "name": "Ward Ballady",
+     "platform": "wardballady.com",
+     "url": "https://wardballady.com/products/satin-scrunchie-set",
+     "note_ar": "120 جنيه لطقم 3 مقاسات"
+    }
+   ],
+   "gaps": [
+    {
+     "field": "cost",
+     "reason_ar": "مفيش سعر مقروء لمتر الساتان بالجملة"
+    },
+    {
+     "field": "margin",
+     "reason_ar": "الهامش محتاج تكلفة المتر والتشغيل"
+    },
+    {
+     "field": "price_export",
+     "reason_ar": "مفيش سعر تصدير مقروء لهذا المنتج في هذا الإصدار"
+    }
+   ]
+  },
+  {
+   "id": "crochet-baby-set",
+   "name_ar": "طقم بيبي كروشيه",
+   "name_en": "Crochet baby set",
+   "category_ar": "ملابس أطفال",
+   "audience_ar": "أمهات، هدايا مولود، تصدير",
+   "channels": [
+    "local",
+    "export"
+   ],
+   "demand": {
+    "signal_ar": "أمازون مصر: إعلانات عليهم 200+ و50+ شراء في الشهر الماضي في بحث طقم بيبي كروشيه",
+    "metric": "bought_per_month_single_listing",
+    "value": 200,
+    "unit": "orders/month",
+    "source_url": "https://www.amazon.eg/s?k=crochet+baby+set",
+    "source_kind": "page_read",
+    "read_at": "2026-12-09T22:00:00+02:00"
+   },
+   "price_local": {
+    "min_egp": 450,
+    "max_egp": 3499,
+    "source_url": "https://babybliss-eg.com/products/classic-crochet-baby-outfit",
+    "source_kind": "search_excerpt",
+    "read_at": "2026-12-09T22:00:00+02:00",
+    "note_ar": "450 جنيه على Baby Bliss، 2400 على Gomla Express، 3499 على Tuvamira"
+   },
+   "price_export": null,
+   "cost": null,
+   "margin": null,
+   "competitors": [
+    {
+     "name": "Baby Bliss",
+     "url": "https://babybliss-eg.com/products/classic-crochet-baby-outfit"
+    },
+    {
+     "name": "Tuvamira",
+     "url": "https://tuvamira-handmade.com/product/winter-crochet-baby-set-3"
+    }
+   ],
+   "suppliers": [
+    {
+     "name": "Gomla Express",
+     "platform": "gomlaexpress.com",
+     "url": "https://gomlaexpress.com/shop/ready-made-clothes/childrens-clothing/elegant-handmade-crochet-baby-set-7-pieces",
+     "note_ar": "طقم 7 قطع 2400 جنيه، أقرب لسعر جملة"
+    }
+   ],
+   "gaps": [
+    {
+     "field": "cost",
+     "reason_ar": "مفيش سعر مقروء لخيوط الكروشيه أو أجر الشغل اليدوي"
+    },
+    {
+     "field": "margin",
+     "reason_ar": "الهامش محتاج تكلفة الخيوط والشغل"
+    },
+    {
+     "field": "price_export",
+     "reason_ar": "مفيش سعر تصدير مقروء لهذا المنتج في هذا الإصدار"
+    }
+   ]
+  },
+  {
+   "id": "printed-cotton-tshirt",
+   "name_ar": "تيشيرت قطن مطبوع",
+   "name_en": "Printed cotton t-shirt",
+   "category_ar": "ملابس مطبوعة",
+   "audience_ar": "شباب 15–35، براندات صغيرة، هدايا وفعاليات",
+   "channels": [
+    "local",
+    "export"
+   ],
+   "demand": {
+    "signal_ar": "أمازون مصر: إعلان عليه 50+ شراء في الشهر الماضي في بحث تيشيرت قطن مطبوع",
+    "metric": "bought_per_month_single_listing",
+    "value": 50,
+    "unit": "orders/month",
+    "source_url": "https://www.amazon.eg/s?k=cotton+t+shirt+printed",
+    "source_kind": "page_read",
+    "read_at": "2026-12-09T22:00:00+02:00"
+   },
+   "price_local": {
+    "min_egp": 505,
+    "max_egp": 655,
+    "source_url": "https://printlyeg.com/products/regular-t-shirt",
+    "source_kind": "page_read",
+    "read_at": "2026-12-09T22:00:00+02:00",
+    "note_ar": "510 جنيه على Printly شاملة طباعة وجه واحد (120 جنيه)، و505–655 على Zayzin"
+   },
+   "price_export": null,
+   "cost": {
+    "unit_egp_min": 60.0,
+    "unit_egp_max": 200.0,
+    "basis": "egypt_supplier",
+    "moq": 1,
+    "source_url": "https://epushagency.eg/ar/blog/%d8%a3%d8%b3%d8%b9%d8%a7%d8%b1-%d8%b7%d8%a8%d8%a7%d8%b9%d8%a9-%d8%a7%d9%84%d8%aa%d9%8a%d8%b4%d9%8a%d8%b1%d8%aa%d8%a7%d8%aa-%d8%a8%d8%a7%d9%84%d8%ac%d9%85%d9%84%d8%a9-%d9%81%d9%8a-%d9%85%d8%b5%d8%b1/",
+    "source_kind": "search_excerpt",
+    "read_at": "2026-12-09T22:00:00+02:00",
+    "note_ar": "أسعار طباعة التيشيرتات بالجملة في مصر 60–200 جنيه للقطعة حسب الكمية (مقال وكالة طباعة)؛ مش واضح إذا كان شامل التيشيرت الفاضي"
+   },
+   "margin": {
+    "local_pct_low": 60.8,
+    "local_pct_high": 88.2,
+    "formula_ar": "(سعر البيع - تكلفة الوحدة) ÷ سعر البيع، بأرخص وأغلى تكلفة مقروءة",
+    "price_basis_egp": 510,
+    "excludes_ar": "قبل الشحن وعمولة المنصة والتسويق؛ لو السعر مش شامل التيشيرت الفاضي الهامش أقل"
+   },
+   "competitors": [
+    {
+     "name": "Printly Egypt",
+     "url": "https://printlyeg.com/products/regular-t-shirt"
+    },
+    {
+     "name": "Zayzin",
+     "url": "https://zayzin.com/products/t-shirt"
+    }
+   ],
+   "suppliers": [
+    {
+     "name": "Printly Egypt",
+     "platform": "printlyeg.com",
+     "url": "https://printlyeg.com/products/regular-t-shirt",
+     "note_ar": "510 جنيه للتيشيرت المطبوع وجه واحد، تسليم 4–7 أيام"
+    },
+    {
+     "name": "ePush Agency",
+     "platform": "epushagency.eg",
+     "url": "https://epushagency.eg/ar/blog/%d8%a3%d8%b3%d8%b9%d8%a7%d8%b1-%d8%b7%d8%a8%d8%a7%d8%b9%d8%a9-%d8%a7%d9%84%d8%aa%d9%8a%d8%b4%d9%8a%d8%b1%d8%aa%d8%a7%d8%aa-%d8%a8%d8%a7%d9%84%d8%ac%d9%85%d9%84%d8%a9-%d9%81%d9%8a-%d9%85%d8%b5%d8%b1/",
+     "note_ar": "أسعار طباعة بالجملة 60–200 جنيه/قطعة"
+    }
+   ],
+   "gaps": [
+    {
+     "field": "cost_scope",
+     "reason_ar": "سعر الـ60–200 جنيه هو سعر طباعة بالجملة، ومش مؤكد إنه شامل التيشيرت"
+    },
+    {
+     "field": "price_export",
+     "reason_ar": "مفيش سعر تصدير مقروء لهذا المنتج في هذا الإصدار"
+    }
+   ]
+  },
+  {
+   "id": "stainless-name-necklace",
+   "name_ar": "سلسلة بالاسم ستانلس",
+   "name_en": "Stainless steel name necklace",
+   "category_ar": "إكسسوارات شخصية",
+   "audience_ar": "بنات ونساء 15–35، هدايا باسم شخص",
+   "channels": [
+    "local",
+    "export"
+   ],
+   "demand": {
+    "signal_ar": "أسعار معروضة على أمازون مصر 199–555 جنيه؛ مفيش شارة شراء في الشهر على نتائج البحث، فالإشارة من العرض مش من البيع",
+    "metric": "marketplace_sellers",
+    "value": null,
+    "unit": "sellers",
+    "source_url": "https://www.amazon.eg/s?k=name+necklace",
+    "source_kind": "page_read",
+    "read_at": "2026-12-09T22:00:00+02:00"
+   },
+   "price_local": {
+    "min_egp": 199,
+    "max_egp": 920,
+    "source_url": "https://naggatsilver.com/products/personalized-necklace-name",
+    "source_kind": "search_excerpt",
+    "read_at": "2026-12-09T22:00:00+02:00",
+    "note_ar": "350 جنيه على Naggat Silver وBella، و920 جنيه على متجر تاني، و199–555 على أمازون"
+   },
+   "price_export": null,
+   "cost": null,
+   "margin": null,
+   "competitors": [
+    {
+     "name": "Naggat Silver",
+     "url": "https://naggatsilver.com/products/personalized-necklace-name"
+    },
+    {
+     "name": "Saglamour",
+     "url": "https://saglamour.shop/products/customized-name-necklace"
+    }
+   ],
+   "suppliers": [
+    {
+     "name": "Naggat Silver",
+     "platform": "naggatsilver.com",
+     "url": "https://naggatsilver.com/products/personalized-necklace-name",
+     "note_ar": "350 جنيه للستانلس/مطلي، سعر تجزئة"
+    }
+   ],
+   "gaps": [
+    {
+     "field": "demand_value",
+     "reason_ar": "مفيش رقم بيع مقروء للسلسلة على أمازون مصر"
+    },
+    {
+     "field": "cost",
+     "reason_ar": "مفيش سعر مقروء للسلسلة الفاضية بالجملة أو تكلفة القص بالليزر"
+    },
+    {
+     "field": "margin",
+     "reason_ar": "الهامش محتاج التكلفة"
+    },
+    {
+     "field": "price_export",
+     "reason_ar": "مفيش سعر تصدير مقروء لهذا المنتج في هذا الإصدار"
+    }
+   ]
+  }
+ ],
+ "hour_suggestion": {
+  "decided_at": "2026-12-09T22:09:21+02:00",
+  "product_id": "olive-oil-soap-bar",
+  "name_ar": "بار صابون زيت زيتون 100–125 جم",
+  "what_ar": "بار صابون زيت زيتون مغلف بورق مطبوع، 100–125 جم، بريحة واحدة أو اتنين، بيع فردي وباقات 3 و6 قطع.",
+  "make_cost_egp": 4.3,
+  "make_cost_basis_ar": "4.30 جنيه للبار من صانع صابون في 6 أكتوبر، أقل كمية 50 بار (مقتبس من نتيجة بحث، يتأكد بقراءة الصفحة قبل أي طلب)",
+  "make_cost_source_url": "https://www.salons10.com/EG/Cairo/361286583958255/Olive-Oil-Soap-Bars",
+  "sell_price_egp": 55.0,
+  "sell_price_basis_ar": "55 جنيه على جوميا و57 جنيه على موقع Nabulsi Shaheen لبار 125 جم؛ وأمازون مصر بتبيع باقة 10 قطع بـ130 جنيه (13 جنيه للبار)",
+  "sell_price_source_url": "https://www.jumia.com.eg/nabulsi-shaheen-100-olive-oil-soap-134601205.html",
+  "gross_margin_pct": 92.2,
+  "gross_margin_note_ar": "قبل التغليف والطباعة والشحن وعمولة المنصة والتسويق؛ الرقم بعدهم أقل",
+  "audience_ar": "نساء 25–45 بيدوروا على طبيعي/بشرة حساسة، وهدايا صغيرة، ومصر والخليج",
+  "why_now_ar": "أمازون مصر: باقة 10 قطع عليها 400+ شراء في الشهر الماضي وباقة 6 قطع 200+، وسوق الصابون العضوي عالميًا 490.6 مليون دولار في 2026 بنمو 8.6% سنويًا. أرخص مدخل تصنيع في الجرد كله (4.30 جنيه للبار) وأعلى هامش قبل التغليف.",
+  "next_hour_ar": "قراءة صفحة المورد للتأكد من سعر الـ4.30 جنيه وحد الطلب، وسعر ورق التغليف والاستيكر، وسعر شحن بار 125 جم داخل مصر — قبل أي كلام عن مبلغ أو مورد.",
+  "deadline": "2026-12-09T23:09:21+02:00",
+  "status": "research_only",
+  "sources": [
+   "https://www.amazon.eg/s?k=olive+oil+soap+bar",
+   "https://www.grandviewresearch.com/industry-analysis/organic-soaps-market",
+   "https://www.jumia.com.eg/nabulsi-shaheen-100-olive-oil-soap-134601205.html",
+   "https://nabulsishaheen.com/products/nabulsi-shaheen-100-olive-oil-soap-125g-traditional-natural-soap",
+   "https://www.salons10.com/EG/Cairo/361286583958255/Olive-Oil-Soap-Bars"
+  ]
+ }
+}
