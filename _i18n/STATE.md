@@ -431,3 +431,25 @@ Before this, canonical + the ow-lang bar + the i18n.js script lived only in the 
 - The page's own inline script builds the calculator's result. The English page carries an English version of it (English result sentences, English weekday names, A.date/A.hijri instead of A.dateAr/A.hijriAr). The Arabic page's script is untouched. The JSON-LD name and inLanguage are translated by the builder.
 - The shared script reference is bumped to /adawatik/app.js?v=2 on both pages.
 - HREFLANG BUG CAUGHT AFTER THE FIRST PUBLISH: the first build of en/age.html emitted hreflang ar and x-default pointing at the ENGLISH url, so the pair was wrong. A clean rebuild in a fresh copy of the same inputs produced the right cluster; that rebuilt file was re-published and verified served. The cause is not pinned down, so on every remaining adawatik page: after the build, read the three hreflang lines and the canonical in en/<page>.html and confirm ar and x-default point at the Arabic URL before publishing. The same check passed on mozakra and simple-science pages, so it is not known to affect other properties, but check it there when touching them.
+
+## PER-PAGE NOTES: adawatik/bmi.html (9 Dec 07:14)
+- 51 strings, 0 untranslated. en https://msalah3003-blip.github.io/adawatik/en/bmi.html (served 9,824 B, canonical en/bmi.html, hreflang ar -> bmi.html, x-default -> bmi.html). ar https://msalah3003-blip.github.io/adawatik/bmi.html
+- The page has its own inline calculator script (weight/height -> BMI plus the category sentence). The English page carries an English twin of that script: the category labels and the "to be in the healthy range you would need to weigh between X and Y kg" sentences are English, the numbers are the same numbers.
+- Categories and limits are kept exactly as the WHO writes them (under 18.5 underweight, 18.5-24.9 healthy, 25-29.9 overweight, 30 and over obese). The healthy range in the calculator uses 18.5 and 24.9, not 25, so the range sentence agrees with the category table on the same page.
+- Both pages reference /adawatik/app.js?v=2 (the language-aware app.js from the age page).
+- hreflang cluster read and checked before publishing, per the age-page note. Clean on the first build.
+
+## DONE (9 Dec 07:19): simple-science/en/archive.html
+- https://msalah3003-blip.github.io/simple-science/en/archive.html - served 7,636 B at publish time, byte-identical to the build. canonical en/archive.html, hreflang ar -> archive.html, hreflang en -> itself, x-default -> archive.html.
+- Built from the spec the parent attached (15 articles, verbatim English titles and dates, newest first, the why-two-tides-a-day card with no date). Order is the Arabic archive's exact order, water-ice first and why-two-tides-a-day last.
+- LINK REWRITE: the builder rewrites same-folder links upward (../<slug>.html), which is right for /en/<article>.html but wrong for a page that lives in /en/ and links to its siblings. All 17 links on the archive were rewritten from ../<slug>.html to <slug>.html after the build. Any future archive-shaped page needs the same post-process, so it belongs in the builder eventually.
+- Content check the parent asked for: all 15 articles exist in both languages. Nothing in the Arabic archive is missing from the English one, so nothing was added or dropped.
+
+## DONE (9 Dec 07:21): the English index links the archive
+- /simple-science/en/index.html carries a p.more block linking archive.html ("All articles on one page - newest first") immediately before <div class="arts" id="feed-arts">, the same place the Arabic index puts it. Served page verified: 200, the link is present, hreflang cluster intact.
+
+## DONE (9 Dec 07:22): the Arabic archive's head was carrying the index's tags
+- Found while building the English archive: the live /simple-science/archive.html had TWO canonical links (its own, plus https://msalah3003-blip.github.io/simple-science/ inherited from the index) and an hreflang cluster pointing at index.html instead of at the two archives. The local build copy already had this fixed; the Arabic page had simply never been republished.
+- Republished the corrected archive.html from that build copy. The committed file is right: one canonical (archive.html) and hreflang ar -> archive.html, en -> en/archive.html, x-default -> archive.html.
+- Pages was still serving the old bytes at 07:23 (7,885 B, the double canonical still present) while the repo file was already correct. Known queue lag; not re-committed. Re-check with a cache-busted fetch later.
+- Lesson: the head of an Arabic page can carry stale canonical/hreflang from whatever it was cloned off. When a page's head is touched, read every canonical and alternate line on the SERVED page, not just the ones the build emits.
