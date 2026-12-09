@@ -274,3 +274,11 @@ dropping the file's extra fields. It prints the handle and host, each metric wit
 views note, the metric sources, every keyword with its demand, unit, source and read time (or the file's reason
 for the gap), and each step's source and read time. Nothing from `metrics`, `keywords`, `source` or `read_at`
 is dropped any more.
+
+## 2.6.142 (versionCode 216)
+
+«جذب الجمهور»: the reasons shown for a missing number are now plain Egyptian Arabic instead of the engine's
+internal wording. A busy browser reads «المتصفح مشغول — هنجيب الرقم في الدورة الجاية», and any reason carrying a
+system name, a lease id or a file name reads «الرقم مش متاح دلوقتي — هنجيبه في الدورة الجاية». A reason that is
+already plain Arabic is shown as it is. Step and keyword sources show a host for a URL and «فحص محلي» otherwise,
+so no internal file names reach the screen.
