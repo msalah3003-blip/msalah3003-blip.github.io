@@ -240,3 +240,10 @@ CUT by the parent: 32 satellite blog posts; the 25 /brands/ pages (bilingual by 
 ## PER-PAGE NOTE: ashum/read-report (9 Dec 02:21)
 - /ashum/read-report/en/index.html (9,347 B) + /ashum/read-report/index.html (10,632 B). Served bytes diffed against the local builds: identical both sides. hreflang ar,en + x-default to the Arabic, one ow-lang bar each.
 - 47 strings, 0 untranslated. Known cosmetic gap (reported to main): the build does not translate meta tags, so og:site_name stays "دليل الأسهم" on English pages. Invisible to a visitor, visible in a link preview. Fix would be in i18n-build.py, not per page.
+
+## og:site_name fix (parent's order 9 Dec 02:22, done 02:28)
+- Problem: the ashum template carries <meta property="og:site_name" content="دليل الأسهم"> and i18n-build.py translated og:title and og:description but NOT the site name, so all 8 ashum English pages showed an Arabic site name over an English title in a link preview. No other property's template has this tag (checked all 42 English pages: 34 have no og:site_name, the 8 ashum ones did).
+- Fix in the build: after the description patch, i18n-build.py now maps the og:site_name content through the page's own strings dict (strings.get(content, content)). Backup of the old script: /tmp/ow/pkg/i18n-build.py.bak-0223. Future pages are correct automatically.
+- Rule applied (parent): change the meta tag only, never the visible wording, and verify the served bytes on one page before rolling out. read-report was the test page: the diff against the previous live version was exactly one line.
+- The other 7 pages were patched from their LIVE bytes (fetch served -> replace that one meta -> commit), so nothing visible could move. All 8 verified served and byte-identical to what was committed: /ashum/en/, broker-check, diversification, first-account, five-questions, guaranteed-profit, index-fund-or-stock, read-report. Patched files: /tmp/ow/ogfix/.
+- A new English page on another property that ever gains an og:site_name tag gets the same treatment for free.
