@@ -213,3 +213,19 @@ fill path so it does not need one.
 Google and Facebook will never sign in from inside an app webview: Google blocks its sign-in there by policy
 (disallowed user agent), and Facebook treats it the same way in practice. The browser earns its place on the long
 tail of smaller sites, and that is what to tell him.
+
+## 2.6.135 - a password typed in the in-app browser is saved without a tap
+
+His rule, in his words: every password entered goes into the vault immediately, and it is part of the law, not a
+button he has to remember. So `BrowserActivity` no longer offers to save: the moment the sign-in page is left with
+a typed password in memory, the value is written to the vault entry for that host.
+
+- Same detection as before: `capture.js` is pulled on a timer, the page still gets no bridge, and the typed value
+  lives in memory only until the save. `onPause` still drops it.
+- A failed attempt is still never saved: the login log records FAIL and the save is skipped.
+- Vault locked at that instant: the fingerprint prompt opens in place, and the save runs as soon as the key
+  arrives (`VaultBridge.unlockBioNow`, added for this path because the browser has no web callback). With no
+  fingerprint on the phone the strip says plainly that nothing was saved and what to do instead.
+- The save is never silent: the strip says "اتحفظ في الخزنة على ..." every time.
+- An unchanged password is not rewritten ("الباسورد المحفوظ هو نفسه"), and a changed one keeps the old value as
+  `prevPass` inside the same entry.
