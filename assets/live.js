@@ -7,8 +7,9 @@
   if (!root) return;
 
   var FEED = root.getAttribute('data-feed') || 'https://msalah3003-blip.github.io/data/trends/latest.json';
-  /* the published copy is the address anyone reads; the trend-engine copy is the archive, kept as a fallback */
-  var FALLBACK = 'https://msalah3003-blip.github.io/trend-engine/data/latest.json';
+  /* One feed, no fallback. The trend-engine copy was retired on 2026-12-09: a second address that can
+     go stale without anyone noticing is how a live strip shows last night's run to a real visitor. If
+     this feed cannot be read the section stays hidden, which is what it did when the fallback failed. */
   var LANG = root.getAttribute('data-lang') || 'en';
   var PROPERTY = root.getAttribute('data-property') || '';
   var FIELDS = (root.getAttribute('data-fields') || '').split(',').filter(Boolean);
@@ -161,9 +162,9 @@
     root.hidden = true;
   }
 
-  function load() { tryFeed(FEED, true); }
+  function load() { tryFeed(FEED); }
 
-  function tryFeed(base, allowFallback) {
+  function tryFeed(base) {
     hide();
     var ctrl = typeof AbortController !== 'undefined' ? new AbortController() : null;
     var timer = setTimeout(function () { if (ctrl) ctrl.abort(); }, 8000);
@@ -179,7 +180,6 @@
       })
       .catch(function () {
         clearTimeout(timer);
-        if (allowFallback && base !== FALLBACK) { tryFeed(FALLBACK, false); return; }
         hide();
       });
   }
