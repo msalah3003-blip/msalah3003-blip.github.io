@@ -237,3 +237,28 @@ a typed password in memory, the value is written to the vault entry for that hos
   and, when something is missing, the names and hosts of the rows still without one. A row without a vault entry
   carries a «ناقص مدخل في الخزنة» chip instead of the neutral one. Rows with no host are left out of the ratio and
   said so. With the vault locked the card says it cannot read the count rather than guessing.
+
+## 2.6.137 (versionCode 211)
+
+Two new screens, both reading only published files:
+
+- «ترند المحتوى» (`tc`): reads `empire-app/data/trends.json` (the trend server's file). The single
+  current pick is one clear card on top (topic, keyword, country and language, demand with its read age,
+  direction, target site, decision, deadline), and the remaining picks follow below as compact rows.
+  Also reads `data/production-line.json` for the day's publishing line and `data/trends/audience_map.json`
+  for the audience by country and language. Every number prints from its own source with the read time.
+  `direction` is `unknown` on every row, so the screen never draws an up or down arrow; the indicator is
+  `direction_score`. The server's English decision reason and next-hour instruction are not printed; the
+  numbers above them are.
+- «ترند المنتجات» (`tp`): an independent product system — product, demand, price, expected margin,
+  competitors and manufacturing source — plus the current hour. It reads its own file,
+  `empire-app/data/product-trends.json`, and holds up when that file is absent: the screen names the
+  file and the server's status, and the system fields stay «غير متاح» with their reason rather than
+  showing a zero. The published affiliate offers are shown as they are (vendor, stated price, checked
+  date); their system fields stay «غير متاح».
+
+Both screens carry the publishing-hour suggestion. It is computed from the user's own published posts and
+their measured views (an hour needs at least 3 measured posts). With no measured posts or no server answer
+it says «غير متاح» and why; it never estimates.
+
+Both are reachable from «الأقسام» as two new cards.
