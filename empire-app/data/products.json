@@ -1,6 +1,6 @@
 {
  "schema": "empire.products/1",
- "generated_at": "2026-12-09T23:23:52+02:00",
+ "generated_at": "2026-12-10T00:22:25+02:00",
  "feed": "https://msalah3003-blip.github.io/empire-app/data/products.json",
  "note_ar": "جرد منتجات مصنعة/قابلة للتصنيع تنفع تتباع من مصر. كل رقم معاه رابطه ووقت قراءته. أي رقم مفيش له مصدر مقروء = null وسببه في gaps، والتطبيق يعرضه «غير متاح». البحث بس: مفيش شراء ولا تواصل مع أي مورد ولا حجز تصنيع.",
  "fx": {
@@ -12,13 +12,13 @@
  "counts": {
   "products": 20,
   "with_cost": 18,
-  "with_margin": 12,
+  "with_margin": 14,
   "with_demand_signal": 18,
-  "viable": 8,
+  "viable": 10,
   "thin": 1,
   "not_viable": 2,
   "partial": 1,
-  "unknown": 8
+  "unknown": 6
  },
  "products": [
   {
@@ -63,7 +63,7 @@
     "moq": 1,
     "source_url": "https://www.zinkprint.co/en/products/6404a00984423400115e0342",
     "source_kind": "search_excerpt",
-    "read_at": "2026-12-09T23:23:52+02:00",
+    "read_at": "2026-12-10T00:22:25+02:00",
     "note_ar": "98 جنيه شنطة قماش دك مطبوعة سابليميشن من خدمة طباعة مصرية بالطلب (Zink)؛ السعر من نتيجة بحث لأن الصفحة نفسها مش مقروءة آليًا. الطباعة داخلة، الشحن مش داخل."
    },
    "margin": {
@@ -164,12 +164,12 @@
     "read_at": "2026-12-09T22:00:00+02:00"
    },
    "price_local": {
-    "min_egp": 49.98,
-    "max_egp": 400,
-    "source_url": "https://www.jumia.com.eg/catalog/?q=scented%20candle",
+    "min_egp": 300,
+    "max_egp": 300,
+    "source_url": "https://www.jumia.com.eg/gaia-beauty-soy-beeswax-candle-honeycomb-200-g-133904118.html",
     "source_kind": "page_read",
-    "read_at": "2026-12-09T22:00:00+02:00",
-    "note_ar": "أرخص سعر لشمعة صغيرة وأغلى سعر لشمعة 75 جم بشمع عود"
+    "read_at": "2026-12-10T00:22:25+02:00",
+    "note_ar": "شمعة صوي وشمع نحل 200 جرام بـ300 جنيه على جوميا (صفحة مقروءة). مقاس واحد بس مقروء، فالسعر المستخدم سعر واحد مش نطاق"
    },
    "price_export": null,
    "cost": {
@@ -182,7 +182,14 @@
     "read_at": "2026-12-09T22:00:00+02:00",
     "note_ar": "1.60–3.50 دولار للشمعة في برطمان عند 500–1000 قطعة؛ تحويل بسعر البنك المركزي اليوم"
    },
-   "margin": null,
+   "margin": {
+    "local_pct_low": 37.0,
+    "local_pct_high": 71.3,
+    "formula_ar": "(سعر البيع - تكلفة الوحدة) ÷ سعر البيع، على أرخص وأغلى سعر معروض",
+    "price_basis_ar": "300 جنيه لشمعة صوي 200 جرام على جوميا (صفحة مقروءة)",
+    "excludes_ar": "قبل الشحن والجمارك وعمولة المنصة والتسويق؛ التكلفة FOB صيني 86–189 جنيه مش سعر تصنيع مصري",
+    "cost_complete": true
+   },
    "competitors": [
     {
      "name": "Caramel Vanilla Books Candle",
@@ -207,32 +214,37 @@
      "note_ar": "2.03–2.22 دولار عند 1000+"
     }
    ],
-   "gaps": [
+   "gaps": [],
+   "cost_alt": [
     {
-     "field": "margin",
-     "reason_ar": "أسعار جوميا لأحجام مختلفة (شمعة 80 جم مقابل 75 جم بشمع عود) والتكلفة لمقاس واحد، فمفيش هامش محسوب"
+     "basis": "egypt_bulk_favor",
+     "unit_egp": 120.0,
+     "moq": 50,
+     "source_url": "https://aromatica-eg.com/",
+     "source_kind": "page_read",
+     "read_at": "2026-12-10T00:22:25+02:00",
+     "note_ar": "مصنع شموع في القاهرة: صندوق شمعة دبدوب بـ6000 جنيه لأقل 50 قطعة = 120 جنيه للقطعة. الشكل والمقاس مختلفين عن برطمان 200 جرام، فمش داخل الهامش"
     }
    ],
-   "cost_alt": [],
    "what_ar": "شمعة شمع صويا في برطمان زجاج 150–200 جرام بريحة واحدة بغطا وملصق.",
-   "status": "unknown",
-   "status_ar": "غير متاح",
-   "status_reason_ar": "مفيش تكلفة وحدة مقروءة، فالهامش مش محسوب",
+   "status": "viable",
+   "status_ar": "مجدي",
+   "status_reason_ar": "هامش موجب على أرخص سعر في السوق",
    "production": {
     "spec_ar": "شمعة شمع صويا في برطمان زجاج 150–200 جرام بريحة واحدة بغطا وملصق.",
     "unit_cost_egp": 86,
     "unit_cost_egp_max": 189,
     "unit_cost_source_url": "https://c0e137cd2c1e137c.en.made-in-china.com/product/wdKfyTqOlUpY/China-Customized-Natural-Soy-Wax-Scented-Candles-with-ISO-Certification.html",
     "unit_cost_source_kind": "search_excerpt",
-    "target_price_egp": 49.98,
-    "target_price_egp_max": 400,
-    "target_price_source_url": "https://www.jumia.com.eg/catalog/?q=scented%20candle",
+    "target_price_egp": 300,
+    "target_price_egp_max": 300,
+    "target_price_source_url": "https://www.jumia.com.eg/gaia-beauty-soy-beeswax-candle-honeycomb-200-g-133904118.html",
     "first_batch_qty": 500,
     "first_batch_basis_ar": "أقل كمية معلنة عند المورد",
     "batch_cost_egp": 94500,
-    "gross_margin_pct": null,
-    "gross_margin_pct_high": null,
-    "ready": false,
+    "gross_margin_pct": 37.0,
+    "gross_margin_pct_high": 71.3,
+    "ready": true,
     "needs_user_approval": true,
     "blockers_ar": [
      "موافقة محمد على المبلغ والجهة قبل أي دفع أو تواصل مع مورد أو حجز تصنيع"
@@ -273,7 +285,7 @@
     "moq": 1,
     "source_url": "https://printlyeg.com/products/classic-mug",
     "source_kind": "page_read",
-    "read_at": "2026-12-09T23:23:52+02:00",
+    "read_at": "2026-12-10T00:22:25+02:00",
     "note_ar": "240 جنيه مج سيراميك أبيض مطبوع من خدمة طباعة مصرية (Printly)، الطباعة داخلة والشحن مش داخل"
    },
    "margin": {
@@ -372,7 +384,7 @@
     "moq": 1,
     "source_url": "https://joumla-eg.com/shop/%d8%b3%d9%84%d8%b3%d9%84%d9%87-%d8%b3%d8%aa%d8%a7%d9%86%d9%84%d8%b3-%d8%a7%d8%b5%d9%84%d9%8a-%d8%b9%d9%8a%d8%a7%d8%b1-316",
     "source_kind": "search_excerpt",
-    "read_at": "2026-12-09T23:23:52+02:00",
+    "read_at": "2026-12-10T00:22:25+02:00",
     "note_ar": "450 جنيه لطقم ملاءات سرير 4 قطع قطن من موقع جملة مصري (ملاية قطن مفردة 300، استك 550). الخامة قطن مش كتان."
    },
    "margin": null,
@@ -469,7 +481,7 @@
     "moq": 25,
     "source_url": "https://gomlaexpress.com/shop/furnishings/towels-and-towels/25-kg-x-100-pure-cotton-towel",
     "source_kind": "search_excerpt",
-    "read_at": "2026-12-09T23:23:52+02:00",
+    "read_at": "2026-12-10T00:22:25+02:00",
     "note_ar": "25 كيلو فوط قطن 100% بـ6250 جنيه = 250 جنيه للكيلو؛ فوطة 70×140 وزنها 600 جرام (مقاس معلن عند Banotex) = 150 جنيه للفوطة. محسوب من سعر الكيلو."
    },
    "margin": null,
@@ -554,24 +566,31 @@
    },
    "price_local": {
     "min_egp": 193,
-    "max_egp": 399,
-    "source_url": "https://www.jumia.com.eg/catalog/?q=leather%20wallet",
+    "max_egp": 450,
+    "source_url": "https://drkeyworld.com/product/300xl",
     "source_kind": "page_read",
-    "read_at": "2026-12-09T22:00:00+02:00",
-    "note_ar": "أسعار جوميا للمحافظ الجلد"
+    "read_at": "2026-12-10T00:22:25+02:00",
+    "note_ar": "450 جنيه على Dr.Key لمحفظة كروت جلد طبيعي (صفحة مقروءة)؛ 193 جنيه أرخص محفظة على جوميا (https://www.jumia.com.eg/catalog/?q=leather%20wallet) ومش محددة الجلد"
    },
    "price_export": null,
    "cost": {
-    "unit_egp_min": 123,
-    "unit_egp_max": 215,
-    "basis": "china_fob",
-    "moq": 100,
-    "source_url": "https://www.alibaba.co.uk/product-detail/Leather-Card-Holder-Slim-Wallet-RFID_10000009099088.html",
-    "source_kind": "search_excerpt",
-    "read_at": "2026-12-09T22:00:00+02:00",
-    "note_ar": "2.28–3.99 دولار للقطعة عند 100–500 قطعة، محوّلة بـ 53.98 جنيه/دولار"
+    "unit_egp_min": 120.0,
+    "unit_egp_max": 120.0,
+    "basis": "egypt_wholesale_ready_made",
+    "moq": 6,
+    "source_url": "https://gomlaexpress.com/shop/shoes-and-bags/accessories/tima-brown-card-holder",
+    "source_kind": "page_read",
+    "read_at": "2026-12-10T00:22:25+02:00",
+    "note_ar": "صفحة جملة إكسبريس: 720 جنيه لأقل طلب 6 قطع = 120 جنيه للقطعة، جلد طبيعي هاند ميد (Tima). ده سعر شراء المنتج جاهز من تاجر جملة مصري، مش تكلفة تصنيعه عندنا."
    },
-   "margin": null,
+   "margin": {
+    "local_pct_low": 37.8,
+    "local_pct_high": 73.3,
+    "formula_ar": "(سعر البيع - تكلفة الوحدة) ÷ سعر البيع، على أرخص وأغلى سعر معروض",
+    "price_basis_ar": "450 جنيه على Dr.Key لجلد طبيعي، و193 جنيه أرخص محفظة على جوميا",
+    "excludes_ar": "قبل الشحن وعمولة المنصة والتسويق؛ الـ193 جنيه لمحفظة مش محددة الجلد فالهامش الحقيقي أقرب للرقم الأعلى",
+    "cost_complete": true
+   },
    "competitors": [
     {
      "name": "محافظ جوميا العامة",
@@ -592,32 +611,27 @@
      "note_ar": "2.79–3.09 دولار عند 250+"
     }
    ],
-   "gaps": [
-    {
-     "field": "margin",
-     "reason_ar": "الأسعار المعروضة على جوميا مش محددة المقاس/الجلد، والتكلفة FOB صيني؛ الهامش محتاج مقارنة على نفس المنتج"
-    }
-   ],
+   "gaps": [],
    "cost_alt": [],
    "what_ar": "محفظة كروت جلد طبيعي 6 جيوب بخياطة يدوية وحرف أول الاسم.",
-   "status": "unknown",
-   "status_ar": "غير متاح",
-   "status_reason_ar": "مفيش تكلفة وحدة مقروءة، فالهامش مش محسوب",
+   "status": "viable",
+   "status_ar": "مجدي",
+   "status_reason_ar": "هامش موجب على أرخص سعر في السوق",
    "production": {
     "spec_ar": "محفظة كروت جلد طبيعي 6 جيوب بخياطة يدوية وحرف أول الاسم.",
-    "unit_cost_egp": 123,
-    "unit_cost_egp_max": 215,
-    "unit_cost_source_url": "https://www.alibaba.co.uk/product-detail/Leather-Card-Holder-Slim-Wallet-RFID_10000009099088.html",
-    "unit_cost_source_kind": "search_excerpt",
+    "unit_cost_egp": 120.0,
+    "unit_cost_egp_max": 120.0,
+    "unit_cost_source_url": "https://gomlaexpress.com/shop/shoes-and-bags/accessories/tima-brown-card-holder",
+    "unit_cost_source_kind": "page_read",
     "target_price_egp": 193,
-    "target_price_egp_max": 399,
-    "target_price_source_url": "https://www.jumia.com.eg/catalog/?q=leather%20wallet",
-    "first_batch_qty": 100,
+    "target_price_egp_max": 450,
+    "target_price_source_url": "https://drkeyworld.com/product/300xl",
+    "first_batch_qty": 6,
     "first_batch_basis_ar": "أقل كمية معلنة عند المورد",
-    "batch_cost_egp": 21500,
-    "gross_margin_pct": null,
-    "gross_margin_pct_high": null,
-    "ready": false,
+    "batch_cost_egp": 720.0,
+    "gross_margin_pct": 37.8,
+    "gross_margin_pct_high": 73.3,
+    "ready": true,
     "needs_user_approval": true,
     "blockers_ar": [
      "موافقة محمد على المبلغ والجهة قبل أي دفع أو تواصل مع مورد أو حجز تصنيع"
@@ -666,7 +680,7 @@
     "moq": 1,
     "source_url": "https://shop.rishagroup.net/products/details/%D8%B3%D8%AC%D8%A7%D8%AF%D8%A9-%D8%B5%D9%84%D8%A7%D8%A9-23",
     "source_kind": "page_read",
-    "read_at": "2026-12-09T23:23:52+02:00",
+    "read_at": "2026-12-10T00:22:25+02:00",
     "note_ar": "70 جنيه للسجادة من صفحة مجموعة الريشة للتصدير والتسويق (السعر المعروض 70 والسعر الأصلي 140) — صفحة مقروءة. الشحن والتغليف مش داخلين."
    },
    "margin": {
@@ -768,7 +782,7 @@
     "moq": 1,
     "source_url": "https://joumla-eg.com/shop/%d8%b3%d9%84%d8%b3%d9%84%d9%87-%d8%b3%d8%aa%d8%a7%d9%86%d9%84%d8%b3-%d8%a7%d8%b5%d9%84%d9%8a-%d8%b9%d9%8a%d8%a7%d8%b1-316",
     "source_kind": "search_excerpt",
-    "read_at": "2026-12-09T23:23:52+02:00",
+    "read_at": "2026-12-10T00:22:25+02:00",
     "note_ar": "130 جنيه لطرحة قطن كوبي من موقع جملة مصري (كريب شيفون 175، ديجيتال 255)؛ الطرحة المودال نفسها مش مسعّرة جملة، فده أقرب سعر خامة/طرحة."
    },
    "margin": {
@@ -850,11 +864,11 @@
    },
    "price_local": {
     "min_egp": 350,
-    "max_egp": 1200,
-    "source_url": "https://crafida.com/en/products/handmade-macrame-wall-hanging",
-    "source_kind": "search_excerpt",
-    "read_at": "2026-12-09T22:00:00+02:00",
-    "note_ar": "من 350 جنيه (Getkhoos) لـ1200 جنيه (Crafida)؛ وجوميا 637 جنيه"
+    "max_egp": 850,
+    "source_url": "https://crafida.com/ar/products/macrame-wall-hanging",
+    "source_kind": "page_read",
+    "read_at": "2026-12-10T00:22:25+02:00",
+    "note_ar": "850 جنيه على كرافيدا (صفحة مقروءة، 900 جنيه سعر مشطوب)، و350 جنيه أرخص سعر على Getkhoos من نتيجة بحث"
    },
    "price_export": null,
    "cost": {
@@ -864,7 +878,7 @@
     "moq": 1,
     "source_url": "https://abdelrady.com/product/%d9%85%d9%83%d8%b1%d9%85%d9%8a%d8%a9-%d9%82%d8%b7%d9%86-%d8%a7%d9%84%d9%81%d8%ac%d8%b1-2",
     "source_kind": "search_excerpt",
-    "read_at": "2026-12-09T23:23:52+02:00",
+    "read_at": "2026-12-10T00:22:25+02:00",
     "note_ar": "بكرة خيط قطن 250 جرام بـ40 جنيه (Abdelrady) و500 جرام بـ105 جنيه (Noury Craft)؛ خامة بس، الشغل اليدوي مش مسعّر."
    },
    "margin": null,
@@ -908,8 +922,8 @@
     "unit_cost_source_url": "https://abdelrady.com/product/%d9%85%d9%83%d8%b1%d9%85%d9%8a%d8%a9-%d9%82%d8%b7%d9%86-%d8%a7%d9%84%d9%81%d8%ac%d8%b1-2",
     "unit_cost_source_kind": "search_excerpt",
     "target_price_egp": 350,
-    "target_price_egp_max": 1200,
-    "target_price_source_url": "https://crafida.com/en/products/handmade-macrame-wall-hanging",
+    "target_price_egp_max": 850,
+    "target_price_source_url": "https://crafida.com/ar/products/macrame-wall-hanging",
     "first_batch_qty": 1,
     "first_batch_basis_ar": "أقل كمية معلنة عند المورد",
     "batch_cost_egp": 105.0,
@@ -1056,7 +1070,7 @@
     "moq": 1,
     "source_url": "https://joumla-eg.com/shop/%d8%b3%d9%84%d8%b3%d9%84%d9%87-%d8%b3%d8%aa%d8%a7%d9%86%d9%84%d8%b3-%d8%a7%d8%b5%d9%84%d9%8a-%d8%b9%d9%8a%d8%a7%d8%b1-316",
     "source_kind": "search_excerpt",
-    "read_at": "2026-12-09T23:23:52+02:00",
+    "read_at": "2026-12-10T00:22:25+02:00",
     "note_ar": "55 جنيه لإسورة لولي/خرز من موقع جملة مصري (وفي طقم أساور 35 و85 جنيه)؛ السعر من نتيجة بحث."
    },
    "margin": {
@@ -1343,7 +1357,7 @@
     "moq": 1,
     "source_url": "https://printlyeg.com/products/cushion-40x40",
     "source_kind": "page_read",
-    "read_at": "2026-12-09T23:23:52+02:00",
+    "read_at": "2026-12-10T00:22:25+02:00",
     "note_ar": "380 جنيه كيس مخدة 40×40 مطبوع من خدمة طباعة مصرية (Printly). رقم البحث القديم كان 150 جنيه والصفحة الحية بتقول 380، فالمعتمد هو 380."
    },
    "margin": {
@@ -1438,7 +1452,7 @@
     "moq": 1,
     "source_url": "https://joumla-eg.com/shop/%d8%b3%d9%84%d8%b3%d9%84%d9%87-%d8%b3%d8%aa%d8%a7%d9%86%d9%84%d8%b3-%d8%a7%d8%b5%d9%84%d9%8a-%d8%b9%d9%8a%d8%a7%d8%b1-316",
     "source_kind": "search_excerpt",
-    "read_at": "2026-12-09T23:23:52+02:00",
+    "read_at": "2026-12-10T00:22:25+02:00",
     "note_ar": "30 جنيه لمريلة مطبخ قماشية من موقع جملة مصري (المريلة الكتان الفاخرة بتتكلف أكتر — دي قماش عادي)."
    },
    "margin": {
@@ -1534,7 +1548,7 @@
     "moq": 1,
     "source_url": "https://foxgroup-egy.com/product/%d9%84%d9%88%d8%ad-%d8%b4%d9%8a%d8%a8%d9%88%d8%b1%d8%af-1-22-%d8%b9%d8%b1%d8%b62-80-%d9%85%d8%aa%d8%b1-%d8%b7%d9%88%d9%84",
     "source_kind": "search_excerpt",
-    "read_at": "2026-12-09T23:23:52+02:00",
+    "read_at": "2026-12-10T00:22:25+02:00",
     "note_ar": "لوح شيبورد 5 مللي 1.22×2.80 م بـ1250 جنيه؛ اللوح يكفي 6–12 لوح = 104–208 جنيه خامة للوح. القص والتجميع والدهان مش مسعّرين."
    },
    "margin": null,
@@ -1716,7 +1730,7 @@
     "moq": 12,
     "source_url": "https://gomlaexpress.com/shop/ready-made-clothes/childrens-clothing/1-dozen-x-baby-crochet-set",
     "source_kind": "search_excerpt",
-    "read_at": "2026-12-09T23:23:52+02:00",
+    "read_at": "2026-12-10T00:22:25+02:00",
     "note_ar": "دستة (12 طقم) كروشيه أطفال بـ1920 جنيه على موقع جملة مصري = 160 جنيه للطقم. من نتيجة بحث؛ الصفحة محتاجة قراءة قبل أي طلب."
    },
    "margin": {
@@ -1917,7 +1931,7 @@
     "moq": 1,
     "source_url": "https://joumla-eg.com/shop/%d8%b3%d9%84%d8%b3%d9%84%d9%87-%d8%b3%d8%aa%d8%a7%d9%86%d9%84%d8%b3-%d8%a7%d8%b5%d9%84%d9%8a-%d8%b9%d9%8a%d8%a7%d8%b1-316",
     "source_kind": "search_excerpt",
-    "read_at": "2026-12-09T23:23:52+02:00",
+    "read_at": "2026-12-10T00:22:25+02:00",
     "note_ar": "سلسلة ستانلس 316 فارغة 75–150 جنيه من متاجر جملة مصرية؛ قص/كتابة الاسم مش داخل."
    },
    "margin": {
@@ -1988,31 +2002,31 @@
   }
  ],
  "hour_suggestion": {
-  "decided_at": "2026-12-09T23:23:52+02:00",
-  "product_id": "prayer-mat",
-  "name_ar": "سجادة صلاة",
-  "what_ar": "سجادة صلاة قطن أو مخمل 70×110 سم ببطانة مانعة للانزلاق وحافظة.",
-  "make_cost_egp": 70.0,
-  "make_cost_egp_max": 70.0,
-  "make_cost_basis_ar": "70 جنيه للسجادة من صفحة مجموعة الريشة للتصدير والتسويق (السعر المعروض 70 والسعر الأصلي 140) — صفحة مقروءة. الشحن والتغليف مش داخلين.",
-  "make_cost_source_url": "https://shop.rishagroup.net/products/details/%D8%B3%D8%AC%D8%A7%D8%AF%D8%A9-%D8%B5%D9%84%D8%A7%D8%A9-23",
-  "make_cost_source_kind": "page_read",
-  "sell_price_egp": 349,
-  "sell_price_egp_max": 1200,
-  "sell_price_basis_ar": "أسعار جوميا؛ وفيه عروض أرخص على متاجر صغيرة من 70 جنيه",
-  "sell_price_source_url": "https://www.jumia.com.eg/catalog/?q=prayer%20mat",
-  "gross_margin_pct": 79.9,
-  "gross_margin_pct_high": 94.2,
-  "gross_margin_note_ar": "قبل الشحن وعمولة المنصة والتسويق — 349 جنيه على Almos7f و510–1200 جنيه على جوميا",
-  "audience_ar": "مصر والخليج، هدايا رمضان والحج، مساجد",
-  "why_now_ar": "ترتيب #3 بالهامش المحسوب في الجرد (79.9%–94.2%). إشارة الطلب: أمازون مصر: إعلانات عليهم 50+ شراء في الشهر الماضي في بحث سجادة صلاة. الحالة: مجدي.",
+  "decided_at": "2026-12-10T00:22:25+02:00",
+  "product_id": "evil-eye-bracelet",
+  "name_ar": "إسوارة خرز عين زرقاء",
+  "what_ar": "إسوارة خرز صغيرة بعين زرقاء بخيط مطاط أو قابل للتعديل.",
+  "make_cost_egp": 55.0,
+  "make_cost_egp_max": 55.0,
+  "make_cost_basis_ar": "55 جنيه لإسورة لولي/خرز من موقع جملة مصري (وفي طقم أساور 35 و85 جنيه)؛ السعر من نتيجة بحث.",
+  "make_cost_source_url": "https://joumla-eg.com/shop/%d8%b3%d9%84%d8%b3%d9%84%d9%87-%d8%b3%d8%aa%d8%a7%d9%86%d9%84%d8%b3-%d8%a7%d8%b5%d9%84%d9%8a-%d8%b9%d9%8a%d8%a7%d8%b1-316",
+  "make_cost_source_kind": "search_excerpt",
+  "sell_price_egp": 200,
+  "sell_price_egp_max": 390,
+  "sell_price_basis_ar": "200–390 جنيه حسب التصميم وعدد القطع",
+  "sell_price_source_url": "https://haidymade.com/products/haidy-handmade-black-beaded-necklace-with-blue-evil-eye",
+  "gross_margin_pct": 72.5,
+  "gross_margin_pct_high": 85.9,
+  "gross_margin_note_ar": "قبل الشحن وعمولة المنصة والتسويق — 200–390 جنيه على متاجر HaidyMade وGurrandi وTwinkles وNoor",
+  "audience_ar": "بنات ونساء 15–35، هدايا، تصدير",
+  "why_now_ar": "ترتيب #4 بالهامش المحسوب في الجرد (72.5%–85.9%). إشارة الطلب: أمازون مصر: إعلان عليه 100+ شراء في الشهر الماضي في بحث إسوارة عين. الحالة: مجدي.",
   "next_hour_ar": "قراءة صفحة المصدر للتأكد من الرقم، وسعر شحن القطعة داخل مصر، وتكلفة التغليف — قبل أي كلام عن مبلغ أو مورد.",
-  "deadline": "2026-12-10T00:23:52+02:00",
+  "deadline": "2026-12-10T01:22:25+02:00",
   "status": "research_only",
   "sources": [
-   "https://shop.rishagroup.net/products/details/%D8%B3%D8%AC%D8%A7%D8%AF%D8%A9-%D8%B5%D9%84%D8%A7%D8%A9-23",
-   "https://www.jumia.com.eg/catalog/?q=prayer%20mat",
-   "https://www.amazon.eg/s?k=prayer+mat"
+   "https://joumla-eg.com/shop/%d8%b3%d9%84%d8%b3%d9%84%d9%87-%d8%b3%d8%aa%d8%a7%d9%86%d9%84%d8%b3-%d8%a7%d8%b5%d9%84%d9%8a-%d8%b9%d9%8a%d8%a7%d8%b1-316",
+   "https://haidymade.com/products/haidy-handmade-black-beaded-necklace-with-blue-evil-eye",
+   "https://www.amazon.eg/s?k=evil+eye+bracelet"
   ]
  },
  "ranking": [
@@ -2099,6 +2113,24 @@
   },
   {
    "rank": 10,
+   "product_id": "leather-cardholder",
+   "name_ar": "محفظة كروت جلد",
+   "margin_low": 37.8,
+   "margin_high": 73.3,
+   "status": "viable",
+   "status_ar": "مجدي"
+  },
+  {
+   "rank": 11,
+   "product_id": "scented-soy-candle",
+   "name_ar": "شمعة صويا معطرة",
+   "margin_low": 37.0,
+   "margin_high": 71.3,
+   "status": "viable",
+   "status_ar": "مجدي"
+  },
+  {
+   "rank": 12,
    "product_id": "ceramic-mug",
    "name_ar": "مج سيراميك مطبوع",
    "margin_low": 4.0,
@@ -2107,7 +2139,7 @@
    "status_ar": "هامش ضعيف"
   },
   {
-   "rank": 11,
+   "rank": 13,
    "product_id": "printed-cushion-cover",
    "name_ar": "كيس مخدة مطبوع",
    "margin_low": -18.8,
@@ -2116,7 +2148,7 @@
    "status_ar": "مش مجدي"
   },
   {
-   "rank": 12,
+   "rank": 14,
    "product_id": "modal-hijab-scarf",
    "name_ar": "طرحة مودال",
    "margin_low": -30.0,
@@ -2127,7 +2159,7 @@
  ],
  "selection_rule_ar": "الاقتراح = أعلى هامش محسوب (على أرخص سعر في السوق) من المنتجات اللي مالهاش اقتراح في آخر 6 ساعات؛ لو كلهم اتقترحوا، يبقى الأعلى هامش.",
  "production_plan": {
-  "generated_at": "2026-12-09T23:23:52+02:00",
+  "generated_at": "2026-12-10T00:22:25+02:00",
   "note_ar": "خطة إنتاج جاهزة للاستهلاك: كل بند فيه يتصنع إيه، بكام، أول كمية، سعر البيع المستهدف، الجمهور، والمصادر. مفيش بند بيتنفذ قبل موافقة محمد على المبلغ والجهة.",
   "inputs": {
    "audience_plan": {
@@ -2516,6 +2548,88 @@
    },
    {
     "rank": 10,
+    "product_id": "leather-cardholder",
+    "name_ar": "محفظة كروت جلد",
+    "action": "make_first_batch",
+    "spec_ar": "محفظة كروت جلد طبيعي 6 جيوب بخياطة يدوية وحرف أول الاسم.",
+    "unit_cost_egp": 120.0,
+    "unit_cost_egp_max": 120.0,
+    "unit_cost_source_url": "https://gomlaexpress.com/shop/shoes-and-bags/accessories/tima-brown-card-holder",
+    "unit_cost_source_kind": "page_read",
+    "target_price_egp": 193,
+    "target_price_source_url": "https://drkeyworld.com/product/300xl",
+    "first_batch_qty": 6,
+    "first_batch_basis_ar": "أقل كمية معلنة عند المورد",
+    "batch_cost_egp": 720.0,
+    "gross_margin_pct": 37.8,
+    "gross_margin_pct_high": 73.3,
+    "status": "viable",
+    "status_ar": "مجدي",
+    "audience": {
+     "field": null,
+     "segment_ar": "رجال ونساء 20–40، هدايا، تصدير",
+     "market": "EG",
+     "evidence_ar": "أمازون مصر: إعلانات عليهم 100+ شراء في الشهر الماضي في بحث محفظة جلد",
+     "evidence_source_url": "https://www.amazon.eg/s?k=leather+wallet",
+     "audience_plan_row": null,
+     "note_ar": "خريطة الجمهور مالهاش حقل للمنتج ده؛ الجمهور مأخوذ من إشارة الطلب بتاعته على السوق المصري"
+    },
+    "supplier": {
+     "name": "Guangzhou Zhengcheng",
+     "platform": "alibaba.com",
+     "url": "https://www.alibaba.com/product-detail/Custom-Logo-OEM-ODM-Slim-Card_60831941711.html"
+    },
+    "blockers_ar": [
+     "موافقة محمد على المبلغ والجهة قبل أي دفع أو تواصل مع مورد أو حجز تصنيع"
+    ],
+    "needs_user_approval": true
+   },
+   {
+    "rank": 11,
+    "product_id": "scented-soy-candle",
+    "name_ar": "شمعة صويا معطرة",
+    "action": "make_first_batch",
+    "spec_ar": "شمعة شمع صويا في برطمان زجاج 150–200 جرام بريحة واحدة بغطا وملصق.",
+    "unit_cost_egp": 86,
+    "unit_cost_egp_max": 189,
+    "unit_cost_source_url": "https://c0e137cd2c1e137c.en.made-in-china.com/product/wdKfyTqOlUpY/China-Customized-Natural-Soy-Wax-Scented-Candles-with-ISO-Certification.html",
+    "unit_cost_source_kind": "search_excerpt",
+    "target_price_egp": 300,
+    "target_price_source_url": "https://www.jumia.com.eg/gaia-beauty-soy-beeswax-candle-honeycomb-200-g-133904118.html",
+    "first_batch_qty": 500,
+    "first_batch_basis_ar": "أقل كمية معلنة عند المورد",
+    "batch_cost_egp": 94500,
+    "gross_margin_pct": 37.0,
+    "gross_margin_pct_high": 71.3,
+    "status": "viable",
+    "status_ar": "مجدي",
+    "audience": {
+     "field": "home",
+     "segment_ar": "هدايا، ديكور، عرايس، نساء 22–45",
+     "market": "EG",
+     "evidence_ar": "سوق الشموع المعطرة عالميًا 6.4 مليار دولار في 2026 بنمو 5.5% سنويًا (Grand View Research)؛ وأمازون مصر فيه إعلان عليه 100+ شراء في الشهر",
+     "evidence_source_url": "https://www.grandviewresearch.com/industry-analysis/scented-candles-market",
+     "audience_plan_row": {
+      "who": "people searching in ar-EG, in Arabic; the thing they ask for most is «المنزلة»",
+      "queries_seen": 15,
+      "demand_value": 30,
+      "demand_endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&hl=ar&gl=EG&q=%D8%A7%D9%84%D9%85%D9%86%D8%B2%D9%84",
+      "read_from": "https://msalah3003-blip.github.io/data/trends/audience_map.json"
+     },
+     "note_ar": "حقل «home» في خريطة الجمهور، سوق ar-EG"
+    },
+    "supplier": {
+     "name": "Guangzhou Zhishanmei",
+     "platform": "made-in-china.com",
+     "url": "https://guangzhouzhishanmei.en.made-in-china.com/product/MTbRNeConupU/China-Industry-Preferred-Choice-Hand-Poured-Craft-Natural-Soy-Wax-Soy-Wax-Candles-for-Home-Fragrance.html"
+    },
+    "blockers_ar": [
+     "موافقة محمد على المبلغ والجهة قبل أي دفع أو تواصل مع مورد أو حجز تصنيع"
+    ],
+    "needs_user_approval": true
+   },
+   {
+    "rank": 12,
     "product_id": "ceramic-mug",
     "name_ar": "مج سيراميك مطبوع",
     "action": "make_first_batch",
@@ -2577,13 +2691,6 @@
   ],
   "needs_data_items": [
    {
-    "product_id": "scented-soy-candle",
-    "name_ar": "شمعة صويا معطرة",
-    "missing": [
-     "margin"
-    ]
-   },
-   {
     "product_id": "linen-sheet-set",
     "name_ar": "طقم ملاءات كتان",
     "missing": [
@@ -2597,13 +2704,6 @@
     "name_ar": "طقم فوط قطن مصري",
     "missing": [
      "cost",
-     "margin"
-    ]
-   },
-   {
-    "product_id": "leather-cardholder",
-    "name_ar": "محفظة كروت جلد",
-    "missing": [
      "margin"
     ]
    },
