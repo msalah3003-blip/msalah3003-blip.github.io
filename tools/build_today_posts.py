@@ -13,6 +13,7 @@ ROOT = os.path.dirname(HERE)
 CARDS = os.path.join(HERE, "hub_cards.json")
 OUT = os.path.join(ROOT, "data", "posts", "today.json")
 CAIRO = datetime.timezone(datetime.timedelta(hours=2))  # EET in December
+NEVER_TOUCH = {"lemondeexplique.blogspot.com", "unmundoexplicado.blogspot.com", "ummundoexplicado.blogspot.com"}
 ARABIC = re.compile(r'[\u0600-\u06FF]')
 
 
@@ -20,9 +21,11 @@ def blogs():
     data = json.load(open(CARDS, encoding="utf-8"))
     out = []
     for c in data["sections"]:
-        if c["section"] != "blogs":
+        if c["section"] not in ("blogs", "languages"):
             continue
         host = c["url"].split("//", 1)[1].rstrip("/")
+        if host in NEVER_TOUCH:
+            continue
         out.append({"host": host, "url": c["url"], "name_en": c["en"]["title"], "name_ar": c["ar"]["title"]})
     return out
 
