@@ -1,0 +1,92 @@
+# products.json - schema `empire.products/1`
+
+The product research and production feed. Read by the app and by the production line.
+
+Published at: `empire-app/data/products.json`
+Full URL: https://msalah3003-blip.github.io/empire-app/data/products.json
+
+## Rules the reader applies
+
+1. A number without a readable source is `null`, and the reason is in the product's `gaps`. The screen shows «غير متاح» plus the reason; it never fills the gap itself.
+2. `source_kind` says how a number was read: `page_read` (the page itself was fetched and read) or `search_excerpt` (the price came from a search-result excerpt; the page still needs reading before any order).
+3. Nothing in this file approves anything. Every production item carries `needs_user_approval: true`; money, supplier contact and manufacturing bookings happen only after Mohamed approves the amount and the party in a real channel.
+4. `status` is computed, never set by hand: `viable` (positive margin at the cheapest market price), `thin` (under 15%), `not_viable` (negative), `partial` (cost is missing a component), `unknown` (no unit cost).
+
+## Top level
+
+| field | type | notes |
+|---|---|---|
+| `schema` | string | always `empire.products/1` |
+| `generated_at` | ISO8601 with offset | when this file was written |
+| `feed` | string | this file's public URL |
+| `note_ar` | string | what the file is and the no-invention rule |
+| `fx` | object | `{usd_egp, source_url, read_at, note_ar}` - the rate used for any dollar conversion |
+| `counts` | object | products, with_cost, with_margin, with_demand_signal, viable, thin, not_viable, partial, unknown |
+| `products` | array | product objects, below |
+| `ranking` | array | computed order by `margin.local_pct_low`: `{rank, product_id, name_ar, margin_low, margin_high, status, status_ar}` |
+| `selection_rule_ar` | string | how the hour suggestion is chosen |
+| `hour_suggestion` | object | one product, the hour's pick, below |
+| `production_plan` | object | the consumable production plan, below |
+
+## Product object
+
+| field | type | notes |
+|---|---|---|
+| `id` | string | stable key |
+| `name_ar`, `name_en` | string | display names |
+| `category_ar` | string | category |
+| `audience_ar` | string | who buys it |
+| `what_ar` | string | what gets made, one line - the production spec |
+| `channels` | array | `local`, `export` |
+| `demand` | object | `{signal_ar, metric, value, unit, source_url, source_kind, read_at}`; `value` may be null |
+| `price_local` | object | `{min_egp, max_egp, source_url, source_kind, read_at, note_ar}` |
+| `price_export` | object or null | `{min_usd, max_usd, source_url, source_kind, read_at, note_ar}` |
+| `cost` | object or null | `{unit_egp_min, unit_egp_max, basis, moq, source_url, source_kind, read_at, note_ar}` |
+| `cost_alt` | array | other cost bases found (e.g. China FOB next to an Egyptian POD price) |
+| `margin` | object or null | `{local_pct_low, local_pct_high, formula_ar, price_basis_ar, excludes_ar, cost_complete}` |
+| `status`, `status_ar`, `status_reason_ar` | string | computed viability |
+| `competitors` | array | `{name, url}` |
+| `suppliers` | array | `{name, platform, url, note_ar}` - research only, nobody contacted |
+| `gaps` | array | `{field, reason_ar}` - one row per missing number |
+| `production` | object | per-product production block, below |
+
+### `production`
+`{spec_ar, unit_cost_egp, unit_cost_egp_max, unit_cost_source_url, unit_cost_source_kind, target_price_egp, target_price_egp_max, target_price_source_url, first_batch_qty, first_batch_basis_ar, batch_cost_egp, gross_margin_pct, gross_margin_pct_high, ready, needs_user_approval, blockers_ar}`
+
+`first_batch_qty` is the supplier's published minimum order when one exists, otherwise null. `batch_cost_egp` is `first_batch_qty x unit_cost_egp_max` and is null when the quantity is unknown - it is never an invented batch size.
+
+## `hour_suggestion`
+
+One product, chosen by `selection_rule_ar` (highest computed margin among products not suggested in the last six hours).
+`{decided_at, product_id, name_ar, what_ar, make_cost_egp, make_cost_egp_max, make_cost_basis_ar, make_cost_source_url, make_cost_source_kind, sell_price_egp, sell_price_egp_max, sell_price_basis_ar, sell_price_source_url, gross_margin_pct, gross_margin_pct_high, gross_margin_note_ar, audience_ar, why_now_ar, next_hour_ar, deadline, status, sources[]}`
+
+## `production_plan`
+
+The shape the production line consumes directly.
+
+| field | type | notes |
+|---|---|---|
+| `generated_at` | ISO8601 | |
+| `note_ar` | string | no item runs before Mohamed approves amount and party |
+| `inputs` | object | `audience_plan` and `trend_plan`: `{file, generated_at, note_ar, fields_used?}` |
+| `rule_ar` | string | how items are ordered and what goes to the other two arrays |
+| `items` | array | ready-to-approve production items, highest margin first |
+| `blocked_items` | array | `{product_id, name_ar, status, status_ar, reason_ar}` - not viable at current numbers |
+| `needs_data_items` | array | `{product_id, name_ar, missing[]}` - what to read next |
+
+### `items[]`
+| field | type | notes |
+|---|---|---|
+| `rank` | int | order to run |
+| `product_id`, `name_ar` | string | |
+| `action` | string | `make_first_batch` |
+| `spec_ar` | string | what to make |
+| `unit_cost_egp`, `unit_cost_egp_max` | number or null | with `unit_cost_source_url`, `unit_cost_source_kind` |
+| `target_price_egp` | number | cheapest observed market price, with `target_price_source_url` |
+| `first_batch_qty`, `first_batch_basis_ar`, `batch_cost_egp` | number or null | from the supplier's published MOQ |
+| `gross_margin_pct`, `gross_margin_pct_high` | number | before shipping, platform fees and marketing |
+| `status`, `status_ar` | string | |
+| `audience` | object | `{field, segment_ar, market, evidence_ar, evidence_source_url, audience_plan_row, note_ar}` |
+| `supplier` | object or null | `{name, platform, url}` - research only |
+| `blockers_ar` | array | includes the approval line |
+| `needs_user_approval` | bool | always true |
