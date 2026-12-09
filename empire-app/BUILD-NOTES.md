@@ -314,3 +314,12 @@ repo. It shows the name, the site, the login type chip, and the password state, 
 with-password and without. «افتح الموقع» opens the site in the in-app browser. «شوف الباسورد» appears only
 when an entry carries a live copy link, with its expiry date printed beside it; otherwise the row reads
 «محفوظ». No password value is ever shown, stored or sent by this screen.
+
+## 2.6.146 (versionCode 220)
+
+«الخزنة» now classifies every account into one of three buckets and shows one chip, never a «ناقص» state or a
+warning mark: «باسورد في الخزنة» (green) when the vault holds a password, «دخول بحساب جوجل» (blue) when the
+account signs in with a Google session, and «دخول بكود إيميل أو SSO» (purple) for the rest. The counter row is
+the four numbers: accounts, password in the vault, Google, email-code/SSO (189 / 146 / 36 / 7 on the 9 Dec
+file). The chip is wide enough to read its full label, and a row with no password reads «دخول من الموقع» under
+the open button instead of «لا باسورد».
