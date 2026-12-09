@@ -385,3 +385,17 @@ Before this, canonical + the ow-lang bar + the i18n.js script lived only in the 
 - Four commits went in back to back (light en + ar, primes en + ar) and the served pages stayed on the old bytes for about seven minutes. The repo files were right the whole time: each was read back through the GitHub API and compared byte for byte with the build, all four identical.
 - The mozakra Pages settings page said "currently being built" throughout, and Actions showed one run in progress with another pending behind it. Nothing was re-committed.
 - So on mozakra, verify with a cache-busted fetch and allow several minutes before suspecting a bad commit. A 404 on a fresh en file is not evidence of a missing commit.
+
+## PER-PAGE NOTES: mozakra/python.html (9 Dec 06:27)
+- 68 strings, en 9,143 B + patched source 10,029 B, 0 untranslated, quiz in English (all answers index 0), app.js?v=4.
+- The code samples are identity-mapped with one deliberate exception: the first program prints "Hello" on the English page instead of "مرحبا". It is the same one-line program, and an English reader should see a greeting they can read. Recorded here because it is the only place a code string changed.
+- The lesson splits mid-sentence around every inline code tag (int, float, str, /, //, %, while, for). Those tags are identity-mapped and the prose fragments read continuously in English. The fragment "، و" is one key used twice, before // and before %.
+- Figures kept: 8/5 = 1.6, 17//3 = 5, 17%3 = 2, 2**7 = 128, the range(1, 6) sum = 15, and 6 December 2026 as the read date.
+- It is the last lesson in the curriculum, so its second link is "Back to the curriculum" rather than a next lesson.
+- mozakra 11 of 12 at that point. Tier 2 total: 27 of 46.
+
+## PER-PAGE NOTES: mozakra/ratio.html (9 Dec 06:28)
+- 59 strings, en 9,445 B + patched source 10,622 B, 0 untranslated, quiz in English (answers [0, 1, 0, 0, 0], so the second question's right answer is the second option), app.js?v=4.
+- Money: the Arabic says جنيه, meaning Egyptian pounds. The English page writes the unit as EGP throughout (EGP 12, EGP 3 per pen, EGP 27) so it cannot be misread as pounds sterling. Every number is unchanged: 12 ÷ 4 = 3, 9 × 3 = 27, 4 × 2.25 = 27, 12 × 2.25 = 27, 3 kilos for EGP 45, 7 kilos for EGP 105.
+- The worked example has three methods, each its own string; the cross-multiplication formulas are identity-mapped.
+- mozakra is now 12 of 12, COMPLETE. Tier 2 total: 28 of 46.
