@@ -14,6 +14,48 @@ ROOT = os.path.dirname(os.path.abspath(__file__))
 BASE = "https://msalah3003-blip.github.io/namazij/"
 UPDATED = "8 ديسمبر 2026"
 
+I18N_SRC = "https://msalah3003-blip.github.io/i18n.js?v=7443d7a2"
+LANG_BAR = ('<nav class="ow-lang" aria-label="Language" dir="rtl" style="padding:10px 16px;'
+            'font:14px/1.6 system-ui,sans-serif;text-align:center;background:#eef3f5;color:#1a1a1a;'
+            'border-bottom:1px solid #dbe4e8"><span class="ow-lang-on" aria-current="true" '
+            'style="font-weight:700">العربية</span> · '
+            '<a href="%s?lang=en" hreflang="en" lang="en">English</a></nav>\n')
+
+PROTECT = ('rel="canonical"', 'rel="alternate"', 'class="ow-lang"', 'i18n.js',
+           'id="ow-network"', 'application/ld+json', 'aria-label="روابط الموقع"')
+
+
+def layer(name):
+    """طبقة اللغة: بتظهر بس لو فيه نسخة إنجليزية في المستودع (en/<name>)."""
+    if not os.path.exists(os.path.join(ROOT, "en", name)):
+        return {"lang_head": "", "bar": ""}
+    ar = BASE + ("" if name == "index.html" else name)
+    en = BASE + "en/" + ("" if name == "index.html" else name)
+    return {
+        "lang_head": ('<link rel="alternate" hreflang="ar" href="%s">\n'
+                      '<link rel="alternate" hreflang="en" href="%s">\n'
+                      '<link rel="alternate" hreflang="x-default" href="%s">\n'
+                      '<script src="%s" defer></script>\n' % (ar, en, ar, I18N_SRC)),
+        "bar": LANG_BAR % en,
+    }
+
+
+def guard(name, new_html):
+    """يرفض الكتابة لو الناتج الجديد هيمسح علامة موجودة في الصفحة المنشورة."""
+    path = os.path.join(ROOT, name)
+    if not os.path.exists(path):
+        return
+    old = open(path, encoding="utf-8").read()
+    lost = [t for t in PROTECT if old.count(t) > new_html.count(t)]
+    if lost:
+        raise SystemExit("البناء هيمسح من %s: %s — وقف بدل ما يمسح." % (name, ", ".join(lost)))
+
+
+def put(name, new_html):
+    guard(name, new_html)
+    open(os.path.join(ROOT, name), "w", encoding="utf-8").write(new_html)
+
+
 HEAD = """<!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
@@ -22,7 +64,7 @@ HEAD = """<!DOCTYPE html>
 <title>{title} · نماذج ووثائق · عالم واحد</title>
 <meta name="description" content="{desc}">
 <link rel="canonical" href="{url}">
-<meta property="og:title" content="{title}"><meta property="og:type" content="article">
+{lang_head}<meta property="og:title" content="{title}"><meta property="og:type" content="article">
 <meta name="theme-color" content="#14342b">
 <link rel="stylesheet" href="style.css">
 <link rel="icon" type="image/svg+xml" href="assets/brand/favicon.svg">
@@ -31,7 +73,7 @@ HEAD = """<!DOCTYPE html>
 <script type="application/ld+json">{ld}</script>
 </head>
 <body>
-<header class="top"><div class="wrap"><a href="index.html">نماذج ووثائق</a></div></header>
+{bar}<header class="top"><div class="wrap"><a href="index.html">نماذج ووثائق</a></div></header>
 <main class="wrap">
 """
 
@@ -379,7 +421,7 @@ def page(doc):
     ld = ('{"@context": "https://schema.org", "@type": "HowTo", "name": "%s", "inLanguage": "ar", '
           '"dateModified": "2026-12-08", "url": "%s", "author": {"@type": "Organization", "name": "فريق عالم واحد"}}'
           % (doc["title"], url))
-    out = [HEAD.format(title=doc["title"], desc=doc["desc"], url=url, ld=ld)]
+    out = [HEAD.format(title=doc["title"], desc=doc["desc"], url=url, ld=ld, **layer(doc["slug"] + ".html"))]
     out.append("<h1>%s</h1>\n<p class=\"lead\">%s</p>\n%s\n" % (doc["title"], doc["lead"], WARN))
     out.append("<h2>متى تستخدمه</h2>\n<p>%s</p>\n" % doc["when"])
     out.append("<h2>الخانات خانة خانة</h2>\n<ul class=\"fields\">\n")
@@ -405,7 +447,7 @@ def index(docs):
     ld = ('{"@context": "https://schema.org", "@type": "CollectionPage", "name": "نماذج ووثائق", '
           '"inLanguage": "ar", "url": "%s", "isPartOf": {"@id": "https://msalah3003-blip.github.io/#website"}}' % url)
     out = [HEAD.format(title="نماذج ووثائق: عشرة نماذج مكتوبة بالعربي",
-                       desc="عشرة نماذج عربية جاهزة للنسخ والطباعة: شكوى، إجازة، تظلم، إقرار استلام، تعريف بالراتب، نقل خدمة، شكوى شركة، استرداد، تقسيط، استقالة.", url=url, ld=ld)]
+                       desc="عشرة نماذج عربية جاهزة للنسخ والطباعة: شكوى، إجازة، تظلم، إقرار استلام، تعريف بالراتب، نقل خدمة، شكوى شركة، استرداد، تقسيط، استقالة.", url=url, ld=ld, **layer("index.html"))]
     out.append("<h1>نماذج ووثائق</h1>\n<p class=\"lead\">%s</p>\n" % INDEX_LEAD)
     out.append(WARN + "\n<h2>النماذج</h2>\n<ul class=\"docs\">\n")
     for d in docs:
@@ -420,8 +462,8 @@ def index(docs):
 
 def main():
     for d in DOCS:
-        open(os.path.join(ROOT, d["slug"] + ".html"), "w", encoding="utf-8").write(page(d))
-    open(os.path.join(ROOT, "index.html"), "w", encoding="utf-8").write(index(DOCS))
+        put(d["slug"] + ".html", page(d))
+    put("index.html", index(DOCS))
     urls = [BASE] + [BASE + d["slug"] + ".html" for d in DOCS]
     open(os.path.join(ROOT, "sitemap.xml"), "w", encoding="utf-8").write(
         '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
