@@ -1,6 +1,6 @@
 {
  "schema": "empire.money/1",
- "generated_at": "2026-12-09T16:52:29+02:00",
+ "generated_at": "2026-12-09T17:00:42+02:00",
  "stale_after_minutes": 1440,
  "note": "كل رقم هنا مقروء من المنصة نفسها في الوقت المكتوب جانبه. اللي مكتوب unread معناه ما اتقراش، مش صفر.",
  "accounts": [
@@ -119,10 +119,10 @@
    "currency": null,
    "figure_date": null,
    "period": null,
-   "read_at": "2026-12-09T16:36:00+02:00",
-   "state": "unread",
-   "source": "beta.publishers.adsterra.com login (config-c)",
-   "reason": "قبل الإيميل والباسورد من الخزنة وطلب كود تحقق ٦ أرقام على الشاشة، ومستني الكود من صاحبه. مفيش قراءة."
+   "read_at": "2026-12-09T17:00:00+02:00",
+   "state": "blocked",
+   "source": "beta.publishers.adsterra.com (config-c ثم config-b)",
+   "reason": "المنصة بترفض الدخول الآلي (Cloudflare Turnstile) من المتصفح، مش الباسورد: الباسورد والإيميل من الخزنة بيتملوا صح، بس توكن التحقق بيفضل صفر والزرار معطّل، والصفحة بترمي «Verification failed». على config-b الجلسة القديمة انتهت والتحقق ما خلصش. اتوقف عند حد اتنين config ومفيش محاولة زيادة. محتاج جلسة حقيقية يدخلها صاحب الحساب عشان الرقم يتقرأ."
   },
   {
    "id": "affiliate-awin",
