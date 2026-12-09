@@ -43,6 +43,39 @@ def credit_line(p):
     if not m: return '<p class="credit">%s</p>' % e(S["art"])
     return '<p class="credit">%s %s %s, %s <a rel="noopener" href="%s">%s</a></p>' % (e(S["photo"]), e(S["credit_by"]), bdi(m["author"]), bdi(m["license"]), e(m["page"]), e(S["credit_lic"]))
 
+PROTECT = ('rel="canonical"', 'rel="alternate"', 'class="ow-lang"', 'i18n.js',
+           'id="ow-network"', 'application/ld+json', 'aria-label="روابط الموقع"',
+           'disclaimer.html')
+
+
+def guard(new_html, live_path):
+    """يرفض البناء لو الناتج الجديد هيمسح علامة موجودة في الصفحة المنشورة.
+
+    المولّد مش صاحب كل حاجة في الصفحة: شبكة عالم واحد، وسوم canonical/hreflang،
+    وسكربت i18n.js بتتضاف بأدوات تانية. البناء اللي بيمسحها بلا ما يقول بيدمّر شغل،
+    فبيفشل هنا بصوت عالي وبيسرد اللي هيمسحه.
+    """
+    if not os.path.exists(live_path):
+        return
+    old = open(live_path, encoding="utf-8").read()
+    lost = [t for t in PROTECT if old.count(t) > new_html.count(t)]
+    if lost:
+        raise SystemExit("البناء هيمسح من %s: %s — وقف بدل ما يمسح. لازم المولّد ينتج العلامات دي بنفسه." % (
+            os.path.basename(live_path), ", ".join(lost)))
+
+
+def alts(path):
+    """hreflang للنسخة العربية اليدوية تحت ar/ — بتظهر بس لو الصفحة العربية موجودة."""
+    ar_rel = "ar/index.html" if path == "index.html" else "ar/" + path
+    if not os.path.exists(os.path.join(OUT, ar_rel)):
+        return ""
+    tail = "" if path == "index.html" else path
+    ar, en = BASE + "ar/" + tail, BASE + tail
+    return ('<link rel="alternate" hreflang="ar" href="%s">\n'
+            '<link rel="alternate" hreflang="en" href="%s">\n'
+            '<link rel="alternate" hreflang="x-default" href="%s">\n' % (ar, en, en))
+
+
 PAGES = {}
 def shell(title, desc, body, path, bodyclass="", ld=None, crumbs=None):
     ldj = ""
@@ -51,7 +84,7 @@ def shell(title, desc, body, path, bodyclass="", ld=None, crumbs=None):
     allld.append({"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": i + 1, "name": n, "item": u} for i, (n, u) in enumerate(cr)]})
     ldj = "".join('<script type="application/ld+json">%s</script>\n' % json.dumps(x, ensure_ascii=False).replace("</", "<\\/") for x in allld)
     nav = "".join('<a href="%s">%s</a>' % (h, e(t)) for h, t in [("index.html#shelf", S["browse"]), ("compare.html", S["compare"]), ("how-we-pick.html", S["how"]), ("disclosure.html", S["disclosure"])])
-    return """<!DOCTYPE html>
+    html = """<!DOCTYPE html>
 <html lang="%s" dir="%s">
 <head>
 <meta charset="utf-8">
@@ -88,6 +121,11 @@ def shell(title, desc, body, path, bodyclass="", ld=None, crumbs=None):
 </html>
 """ % (cfg["lang"], cfg["dir"], e(title), e(desc), BASE, path, e(title), e(desc), ver(), ver(), ldj, bodyclass, e(cfg["name"]), nav, body,
        e(cfg["tagline"]), e(S["updated"]), e(UPDATED), e(S["about"]), e(S["how"]), e(S["disclosure"]), e(S["privacy"]), e(S["credits"]), e(S["all_sites"]), e(S["about"]))
+
+    # رابط النسخة العربية في شريط التنقّل، زي الصفحة المنشورة
+    if path in ("", "index.html") and os.path.exists(os.path.join(OUT, "ar", "index.html")):
+        html = html.replace("</nav>", '<a href="ar/" hreflang="ar" lang="ar">العربية</a></nav>', 1)
+    return html.replace('<meta property="og:title"', alts(path) + '<meta property="og:title"', 1)
 
 def status(p):
     if linked(p):
@@ -206,7 +244,9 @@ for key in cfg["pages"]: text_page(key)
 cr = "".join('<li><a href="%s.html">%s</a>: %s %s, %s, <a rel="noopener" href="%s">%s</a></li>' % (p["slug"], bdi(p["name"]), e(S["credit_by"]), bdi(IMG[p["slug"]]["author"]), bdi(IMG[p["slug"]]["license"]), e(IMG[p["slug"]]["page"]), e(S["credit_lic"])) for p in products if p["slug"] in IMG)
 PAGES["credits.html"] = shell(S["credits"] + " | " + cfg["name"], S["credit_intro"], '<section class="cathead k-all"><span class="sh s2"></span><div class="wrap"><h1>%s</h1></div></section><div class="wrap prose"><p>%s</p><ul>%s</ul></div>' % (e(S["credits"]), e(S["credit_intro"]), cr), "credits.html", "text", crumbs=[(S["credits"], "credits.html")])
 
-for name, content in PAGES.items(): open(os.path.join(OUT, name), "w", encoding="utf-8").write(content)
+for name, content in PAGES.items():
+    guard(content, os.path.join(OUT, name))
+    open(os.path.join(OUT, name), "w", encoding="utf-8").write(content)
 for f in ["style.css", "app.js", "favicon.svg"] + ["art-%s.svg" % k for k in CATS]:
     shutil.copy(os.path.join(ROOT, "assets", f), os.path.join(OUT, f))
 for p in products:
