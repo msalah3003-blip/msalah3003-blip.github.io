@@ -129,9 +129,20 @@ jobs:
           git config user.name "counts"
           git config user.email "counts@users.noreply.github.com"
           git commit -m "counts: refresh the published figures on the pages"
+          # An if-statement survives `bash -e`, so a rejected push is retried
+          # instead of killing the step. Two runs can start close together; the
+          # slower one loses the race and must not fail the build.
           for i in 1 2 3 4 5; do
-            git pull --rebase --autostash origin main && git push && exit 0
+            if git pull --rebase --autostash origin main && git push; then
+              echo "pushed on attempt $i"
+              exit 0
+            fi
             sleep 15
           done
+          git fetch origin main
+          if [ -z "$(git log origin/main..HEAD --oneline)" ]; then
+            echo "the commit is already on the branch, so this run has nothing left to push"
+            exit 0
+          fi
           echo "could not push after five tries" >&2
           exit 1
