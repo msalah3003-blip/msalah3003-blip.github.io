@@ -282,3 +282,12 @@ internal wording. A busy browser reads «المتصفح مشغول — هنجي�
 system name, a lease id or a file name reads «الرقم مش متاح دلوقتي — هنجيبه في الدورة الجاية». A reason that is
 already plain Arabic is shown as it is. Step and keyword sources show a host for a URL and «فحص محلي» otherwise,
 so no internal file names reach the screen.
+
+## 2.6.143 (versionCode 217)
+
+Five channels are registered in the app: Le Monde du Futur (fr), Die Welt der Zukunft (de), El Mundo del
+Futuro (es), Gelecegin Dunyasi (tr) and Load Logic (en), each with its name, handle and channel id in
+`empire-app/data/channels-registry.json`. The channel list merges the registry with the server's reading:
+a channel the server has not read yet appears with its name, handle and id and its numbers as «غير متاح» with
+the reason, never a zero. The unified numbers screen counts them in the list total and says how many of the
+list are read, and it says that the totals come from the read channels only.
