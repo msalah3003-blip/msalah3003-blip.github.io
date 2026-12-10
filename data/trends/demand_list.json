@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-09T22:14:28Z",
+ "generated_at": "2026-12-10T00:08:32Z",
  "engine": {
   "name": "trend-engine",
   "version": "1.0",
@@ -10,7 +10,7 @@
  "feed": "https://msalah3003-blip.github.io/data/trends/demand_list.json",
  "note": "one row per topic with the last seven days measured on YouTube in Arabic: videos made this week, the median views of those videos, and the age of the newest one. The order is that median, not a sum, because one hit video is a name and a spread of videos is a topic. A row whose week leans on one video, or whose seed names a country or a person, is listed as excluded with its reason and is not taken. Volume stays the Arabic Suggest count beside it, never zero when unmeasured.",
  "count": 11,
- "topics_probed": 35,
+ "topics_probed": 20,
  "locales": [
   "ar-EG",
   "ar-SA",
@@ -22,33 +22,365 @@
   "pt-BR"
  ],
  "calls": {
-  "google_suggest": 447,
-  "youtube_suggest": 258,
-  "youtube_searches": 17,
-  "google_news_searches": 25,
-  "wikipedia_pageviews": 4,
-  "wikidata_lookups": 70,
+  "google_suggest": 267,
+  "youtube_suggest": 148,
+  "youtube_searches": 11,
+  "google_news_searches": 18,
+  "wikipedia_pageviews": 5,
+  "wikidata_lookups": 41,
   "google_trends_requests": 1,
-  "failed": 46
+  "failed": 24
  },
  "cache": {
-  "hits": 799,
-  "oldest_age_seconds": 7195,
-  "probe_cache_hits": 96,
-  "probe_cache_misses": 839,
-  "run_elapsed_seconds": 284,
+  "hits": 812,
+  "oldest_age_seconds": 7162,
+  "probe_cache_hits": 105,
+  "probe_cache_misses": 505,
+  "run_elapsed_seconds": 241,
   "path": "/home/sandbox/trend-run/code/data/cache/demand.json",
   "hours": 20,
   "note": "probes are reused for 20 hours, so a two-hourly pass does not ask Google the same question twelve times a day. probe_cache_hits and probe_cache_misses count probe reads served from that cache against probe reads that had to be fetched; hits counts HTTP responses served from the half-hour response cache"
  },
  "rows": [
   {
+   "topic": "تحت عنوان «العلوم الأساسية وتطبيقاتها لحماية البيئة والتنمية المستدامة» كلية علوم الزقازيق تعقد مؤتمرها الدولي الحادي والعشرين",
+   "topic_en": "تحت عنوان «العلوم الأساسية وتطبيقاتها لحماية البيئة والتنمية المستدامة» كلية علوم الزقازيق تعقد مؤتمرها الدولي الحادي والعشرين",
+   "title_ar": "تحت عنوان «العلوم الأساسية وتطبيقاتها لحماية البيئة والتنمية المستدامة» كلية علوم الزقازيق تعقد مؤتمرها الدولي الحادي والعشرين",
+   "field": "tech",
+   "score": 42.2,
+   "rank": 19,
+   "route_to": "ulum-basita-science",
+   "target_blog": "ulum-basita-science",
+   "channel": {
+    "slug": "ulum-basita-science",
+    "language": "ar",
+    "basis": "matched on the topic's own words: ",
+    "note": "the Arabic property in the estate that carries this topic; never a language channel and never a property that does not exist yet"
+   },
+   "search": {
+    "phrase": "عنوان العلوم",
+    "seed": "العلوم",
+    "needle": "عنوان",
+    "phrase_probes": [
+     {
+      "phrase": "تحت عنوان",
+      "count": 6,
+      "endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&hl=ar&gl=EG&q=%D8%AA%D8%AD%D8%AA%20%D8%B9%D9%86%D9%88%D8%A7%D9%86",
+      "fetched_at": "2026-12-10T00:09:38Z",
+      "error": null
+     },
+     {
+      "phrase": "عنوان العلوم",
+      "count": 10,
+      "endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&hl=ar&gl=EG&q=%D8%B9%D9%86%D9%88%D8%A7%D9%86%20%D8%A7%D9%84%D8%B9%D9%84%D9%88%D9%85",
+      "fetched_at": "2026-12-10T00:09:38Z",
+      "error": null
+     },
+     {
+      "phrase": "العلوم الأساسية",
+      "count": 10,
+      "endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&hl=ar&gl=EG&q=%D8%A7%D9%84%D8%B9%D9%84%D9%88%D9%85%20%D8%A7%D9%84%D8%A3%D8%B3%D8%A7%D8%B3%D9%8A%D8%A9",
+      "fetched_at": "2026-12-10T00:09:38Z",
+      "error": null
+     }
+    ]
+   },
+   "volume": {
+    "value": 20,
+    "number": 20,
+    "type": "google_youtube_suggest_ar_eg",
+    "locale": "ar-EG",
+    "endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&hl=ar&gl=EG&q=%D8%A7%D9%84%D8%B9%D9%84%D9%88%D9%85",
+    "fetched_at": "2026-12-09T16:12:44Z",
+    "matched": "Google 10 + YouTube 10 completions for the Arabic seed"
+   },
+   "volume_note": "the Arabic demand number: Google Suggest and YouTube Suggest completions for this topic's Arabic seed, read from Egypt",
+   "arabic_volume": {
+    "value": 20,
+    "unit": "suggest_completions",
+    "wikipedia_ar": {
+     "match": null,
+     "entity": null,
+     "basis": null,
+     "why_weak": null,
+     "article": null,
+     "views_7d": null,
+     "views_prev_7d": null,
+     "change_pct": null,
+     "endpoint": null,
+     "fetched_at": "2026-12-10T00:09:40Z",
+     "error": "no name in the headline resolved to an Arabic encyclopedia article through Wikidata"
+    },
+    "google_suggest_ar_eg": {
+     "count": 10,
+     "rank": null,
+     "matched_on": null,
+     "endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&hl=ar&gl=EG&q=%D8%A7%D9%84%D8%B9%D9%84%D9%88%D9%85",
+     "fetched_at": "2026-12-09T16:12:44Z",
+     "error": null
+    },
+    "youtube_suggest_ar_eg": {
+     "count": 10,
+     "rank": null,
+     "matched_on": null,
+     "endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&ds=yt&hl=ar&gl=EG&q=%D8%A7%D9%84%D8%B9%D9%84%D9%88%D9%85",
+     "fetched_at": "2026-12-09T16:12:46Z",
+     "error": null
+    },
+    "locale": "ar-EG",
+    "note": "the value is the Google plus YouTube completions for the Arabic seed read from Egypt, because that number is tied to the topic itself. wikipedia_ar carries the Arabic encyclopedia reads beside it with the article they were read from and its own match: strong when the article carries a word from the subject position of the headline, weak when it is a look-alike."
+   },
+   "match": "strong",
+   "match_basis": "the number is the Arabic Suggest count for the topic's own seed: Google and YouTube complete it 20 way(s) from Egypt",
+   "suggest": {
+    "locales_probed": [
+     "ar-EG",
+     "ar-SA",
+     "en-US",
+     "es-ES",
+     "de-DE",
+     "tr-TR",
+     "fr-FR",
+     "pt-BR"
+    ],
+    "locales_demanding": [],
+    "by_locale": {
+     "ar-EG": {
+      "count": 10,
+      "rank": null,
+      "matched_on": null,
+      "in_locale_script": false,
+      "top": "العلوم",
+      "endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&hl=ar&gl=EG&q=%D8%A7%D9%84%D8%B9%D9%84%D9%88%D9%85",
+      "fetched_at": "2026-12-09T16:12:44Z",
+      "error": null
+     },
+     "ar-SA": {
+      "count": 10,
+      "rank": null,
+      "matched_on": null,
+      "in_locale_script": false,
+      "top": "العلوم",
+      "endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&hl=ar&gl=SA&q=%D8%A7%D9%84%D8%B9%D9%84%D9%88%D9%85",
+      "fetched_at": "2026-12-09T16:12:44Z",
+      "error": null
+     },
+     "en-US": {
+      "count": 10,
+      "rank": null,
+      "matched_on": null,
+      "in_locale_script": false,
+      "top": "العلوم التطبيقية",
+      "endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&hl=en&gl=US&q=%D8%A7%D9%84%D8%B9%D9%84%D9%88%D9%85",
+      "fetched_at": "2026-12-09T16:12:45Z",
+      "error": null
+     },
+     "es-ES": {
+      "count": 10,
+      "rank": null,
+      "matched_on": null,
+      "in_locale_script": false,
+      "top": "العلوم",
+      "endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&hl=es&gl=ES&q=%D8%A7%D9%84%D8%B9%D9%84%D9%88%D9%85",
+      "fetched_at": "2026-12-09T16:12:45Z",
+      "error": null
+     },
+     "de-DE": {
+      "count": 10,
+      "rank": null,
+      "matched_on": null,
+      "in_locale_script": false,
+      "top": "العلوم السياسية",
+      "endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&hl=de&gl=DE&q=%D8%A7%D9%84%D8%B9%D9%84%D9%88%D9%85",
+      "fetched_at": "2026-12-09T16:12:45Z",
+      "error": null
+     },
+     "tr-TR": {
+      "count": 10,
+      "rank": null,
+      "matched_on": null,
+      "in_locale_script": false,
+      "top": "العلوم",
+      "endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&hl=tr&gl=TR&q=%D8%A7%D9%84%D8%B9%D9%84%D9%88%D9%85",
+      "fetched_at": "2026-12-09T16:12:45Z",
+      "error": null
+     },
+     "fr-FR": {
+      "count": 10,
+      "rank": null,
+      "matched_on": null,
+      "in_locale_script": false,
+      "top": "العلوم الشرعية",
+      "endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&hl=fr&gl=FR&q=%D8%A7%D9%84%D8%B9%D9%84%D9%88%D9%85",
+      "fetched_at": "2026-12-09T16:12:45Z",
+      "error": null
+     },
+     "pt-BR": {
+      "count": 10,
+      "rank": null,
+      "matched_on": null,
+      "in_locale_script": false,
+      "top": "العلوم",
+      "endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&hl=pt&gl=BR&q=%D8%A7%D9%84%D8%B9%D9%84%D9%88%D9%85",
+      "fetched_at": "2026-12-09T16:12:46Z",
+      "error": null
+     }
+    },
+    "note": "a locale counts when Google completes the seed to this topic in that locale's own script; rank is the completion's position, 1 is first"
+   },
+   "youtube_suggest": {
+    "count": 10,
+    "rank": null,
+    "matched_on": null,
+    "endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&ds=yt&hl=ar&gl=EG&q=%D8%A7%D9%84%D8%B9%D9%84%D9%88%D9%85",
+    "fetched_at": "2026-12-09T16:12:46Z",
+    "error": null
+   },
+   "demand_locales": [],
+   "attention": {
+    "views_7d": null,
+    "article": null,
+    "lang": null,
+    "days": 7,
+    "probed": null,
+    "endpoint": null,
+    "search_endpoint": null,
+    "fetched_at": "2026-12-10T00:09:40Z",
+    "error": "no name in the headline resolved to an Arabic encyclopedia article through Wikidata"
+   },
+   "attention_note": null,
+   "direction": {
+    "signal_score": 42.2,
+    "pattern": "unknown",
+    "sustained": 45.0,
+    "basis": "our own score and the sustained component; pattern is the run history",
+    "endpoint": "https://msalah3003-blip.github.io/data/trends/latest.json",
+    "fetched_at": "2026-12-10T00:09:40Z"
+   },
+   "competition": {
+    "outlets_covering": 3,
+    "saturation": "thin",
+    "score": 18,
+    "news_results_for_phrase": 50,
+    "news_results_cap": 100,
+    "news_results_note": "a loose phrase match from the Arabic news search, not verified answers; the RSS page holds at most 100 items, so 100 means 100 or more; saturation is read from the outlet count",
+    "endpoint": "https://news.google.com/rss/search?q=%22%D9%83%D9%8A%D9%81%20%D8%A7%D9%84%D8%B9%D9%84%D9%88%D9%85%22&hl=ar&gl=EG&ceid=EG:ar",
+    "fetched_at": "2026-12-10T00:09:40Z",
+    "error": null
+   },
+   "opportunity": null,
+   "question_ar": "كيف العلوم",
+   "question_kind": "what people type in Google Suggest",
+   "questions_seen": [
+    {
+     "query": "كيف العلوم",
+     "kind": "how",
+     "endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&hl=ar&gl=EG&q=%D9%83%D9%8A%D9%81%20%D8%A7%D9%84%D8%B9%D9%84%D9%88%D9%85",
+     "fetched_at": "2026-12-10T00:09:38Z",
+     "asked_of": "العلوم",
+     "surface": "google_suggest",
+     "locale": "ar-EG"
+    },
+    {
+     "query": "كيف تكتب العلوم بالانجليزي",
+     "kind": "how",
+     "endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&hl=ar&gl=EG&q=%D9%83%D9%8A%D9%81%20%D8%A7%D9%84%D8%B9%D9%84%D9%88%D9%85",
+     "fetched_at": "2026-12-10T00:09:38Z",
+     "asked_of": "العلوم",
+     "surface": "google_suggest",
+     "locale": "ar-EG"
+    },
+    {
+     "query": "كيف اذاكر العلوم",
+     "kind": "how",
+     "endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&hl=ar&gl=EG&q=%D9%83%D9%8A%D9%81%20%D8%A7%D9%84%D8%B9%D9%84%D9%88%D9%85",
+     "fetched_at": "2026-12-10T00:09:38Z",
+     "asked_of": "العلوم",
+     "surface": "google_suggest",
+     "locale": "ar-EG"
+    },
+    {
+     "query": "كيف تشكل العلوم جزءا من حياتك اليوميه",
+     "kind": "how",
+     "endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&hl=ar&gl=EG&q=%D9%83%D9%8A%D9%81%20%D8%A7%D9%84%D8%B9%D9%84%D9%88%D9%85",
+     "fetched_at": "2026-12-10T00:09:38Z",
+     "asked_of": "العلوم",
+     "surface": "google_suggest",
+     "locale": "ar-EG"
+    },
+    {
+     "query": "كيف تدرس العلوم الطبيعية بكالوريا",
+     "kind": "how",
+     "endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&ds=yt&hl=ar&gl=EG&q=%D9%83%D9%8A%D9%81%20%D8%A7%D9%84%D8%B9%D9%84%D9%88%D9%85",
+     "fetched_at": "2026-12-10T00:09:38Z",
+     "asked_of": "العلوم",
+     "surface": "youtube_suggest",
+     "locale": "ar-EG"
+    }
+   ],
+   "why_it_can_rank": "Google completes «العلوم» to a query with «عنوان» in 0 of 8 locales probed; 3 outlets covered it in 24h; on the Arabic surface Google and YouTube complete the seed 20 way(s) from Egypt",
+   "unavailable": [
+    "google_trends_traffic: no traffic figure for this query in the geographies read",
+    "suggestions: no locale completed the seed to this topic in its own script",
+    "youtube_suggest: no completion carrying the topic on the video surface",
+    "attention: no name in the headline resolved to an Arabic encyclopedia article through Wikidata"
+   ],
+   "source_url": "https://news.google.com/rss/search?q=%22%D8%B9%D9%84%D9%88%D9%85%22%20OR%20%22%D9%81%D9%8A%D8%B2%D9%8A%D8%A7%D8%A1%22%20OR%20%22science%22&hl=ar&gl=EG&ceid=EG:ar",
+   "source_url_kind": "feed",
+   "source": "our list",
+   "yt_recent": {
+    "phrase": "عنوان العلوم",
+    "endpoint": "https://www.youtube.com/results?search_query=%D8%B9%D9%86%D9%88%D8%A7%D9%86%20%D8%A7%D9%84%D8%B9%D9%84%D9%88%D9%85&hl=ar&gl=EG&sp=EgIIAw%3D%3D",
+    "fetched_at": "2026-12-10T00:09:40Z",
+    "window_days": 7,
+    "pages": 2,
+    "videos_7d": 17,
+    "views_median_7d": 103388,
+    "views_sum_7d": 2102540,
+    "top_share_7d": 0.135,
+    "newest_age_hours": 24.0,
+    "result_count_7d": 347763,
+    "title_series_share": 0.294,
+    "top_channel_share": 0.118,
+    "error": null,
+    "note": "search filtered to uploads from the last seven days, first page and the page after it; each result's own date is read too, so nothing older enters. Median views rank the row, the sum is kept for the reading only, and the series share says whether the week is one title skeleton repeated.",
+    "top_channel": "ناجحون ومتفوقون"
+   },
+   "demand_axis": "yt_recent",
+   "seed_entity": {
+    "name": "عنوان العلوم",
+    "qid": null,
+    "label": null,
+    "kind": null,
+    "label_match": null,
+    "instance_of": [],
+    "wikidata_endpoint": "https://www.wikidata.org/w/api.php?action=wbsearchentities&search=%D8%B9%D9%86%D9%88%D8%A7%D9%86%20%D8%A7%D9%84%D8%B9%D9%84%D9%88%D9%85&language=ar&uselang=ar&format=json&limit=3&origin=*"
+   },
+   "coverage": {
+    "sources": [
+     "pnews_simple-science-video",
+     "pnews_ulum-basita-science"
+    ],
+    "external": [
+     "pnews_simple-science-video",
+     "pnews_ulum-basita-science"
+    ],
+    "outlets": [
+     "صدى البلد"
+    ]
+   },
+   "event_age_hours": 6.8,
+   "event_date": "2026-12-09T17:21:41Z",
+   "age_days": 0.28,
+   "date_basis": "newest publication date among the signals that carried the story; the event's own date is not in the feed"
+  },
+  {
    "topic": "حل للآباء.. ميزة جديدة فى ساعة أبل لتتبع الأطفال والتواصل معهم دون هاتف",
    "topic_en": "حل للآباء.. ميزة جديدة فى ساعة أبل لتتبع الأطفال والتواصل معهم دون هاتف",
    "title_ar": "حل للآباء.. ميزة جديدة فى ساعة أبل لتتبع الأطفال والتواصل معهم دون هاتف",
    "field": "kids",
    "score": 42.0,
-   "rank": 22,
+   "rank": 20,
    "route_to": "little-hearts-world-tv",
    "target_blog": "little-hearts-world-tv",
    "channel": {
@@ -66,21 +398,21 @@
       "phrase": "للآباء ميزة",
       "count": 0,
       "endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&hl=ar&gl=EG&q=%D9%84%D9%84%D8%A2%D8%A8%D8%A7%D8%A1%20%D9%85%D9%8A%D8%B2%D8%A9",
-      "fetched_at": "2026-12-09T22:15:21Z",
+      "fetched_at": "2026-12-10T00:09:41Z",
       "error": null
      },
      {
       "phrase": "ميزة جديدة",
       "count": 10,
       "endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&hl=ar&gl=EG&q=%D9%85%D9%8A%D8%B2%D8%A9%20%D8%AC%D8%AF%D9%8A%D8%AF%D8%A9",
-      "fetched_at": "2026-12-09T22:15:22Z",
+      "fetched_at": "2026-12-10T00:09:41Z",
       "error": null
      },
      {
       "phrase": "جديدة ساعة",
       "count": 10,
       "endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&hl=ar&gl=EG&q=%D8%AC%D8%AF%D9%8A%D8%AF%D8%A9%20%D8%B3%D8%A7%D8%B9%D8%A9",
-      "fetched_at": "2026-12-09T22:15:22Z",
+      "fetched_at": "2026-12-10T00:09:41Z",
       "error": null
      }
     ]
@@ -91,7 +423,7 @@
     "type": "google_youtube_suggest_ar_eg",
     "locale": "ar-EG",
     "endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&hl=ar&gl=EG&q=%D8%AC%D8%AF%D9%8A%D8%AF%D8%A9",
-    "fetched_at": "2026-12-09T22:15:22Z",
+    "fetched_at": "2026-12-10T00:09:41Z",
     "matched": "Google 10 + YouTube 10 completions for the Arabic seed"
    },
    "volume_note": "the Arabic demand number: Google Suggest and YouTube Suggest completions for this topic's Arabic seed, read from Egypt",
@@ -112,11 +444,11 @@
      "basis": "the article of the entity Wikidata resolved from «ساعة أبل», whose label is exactly the name",
      "why_weak": null,
      "article": "ساعة أبل",
-     "views_7d": 44,
+     "views_7d": 42,
      "views_prev_7d": null,
-     "change_pct": 76.0,
-     "endpoint": "https://wikimedia.org/api/rest_v1/metrics/pageviews/per-article/ar.wikipedia/all-access/user/%D8%B3%D8%A7%D8%B9%D8%A9_%D8%A3%D8%A8%D9%84/daily/20261125/20261209",
-     "fetched_at": "2026-12-09T22:15:31Z",
+     "change_pct": 100.0,
+     "endpoint": "https://wikimedia.org/api/rest_v1/metrics/pageviews/per-article/ar.wikipedia/all-access/user/%D8%B3%D8%A7%D8%B9%D8%A9_%D8%A3%D8%A8%D9%84/daily/20261126/20261210",
+     "fetched_at": "2026-12-10T00:09:41Z",
      "error": null
     },
     "google_suggest_ar_eg": {
@@ -124,7 +456,7 @@
      "rank": null,
      "matched_on": null,
      "endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&hl=ar&gl=EG&q=%D8%AC%D8%AF%D9%8A%D8%AF%D8%A9",
-     "fetched_at": "2026-12-09T22:15:22Z",
+     "fetched_at": "2026-12-10T00:09:41Z",
      "error": null
     },
     "youtube_suggest_ar_eg": {
@@ -132,7 +464,7 @@
      "rank": null,
      "matched_on": null,
      "endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&ds=yt&hl=ar&gl=EG&q=%D8%AC%D8%AF%D9%8A%D8%AF%D8%A9",
-     "fetched_at": "2026-12-09T22:15:24Z",
+     "fetched_at": "2026-12-10T00:09:41Z",
      "error": null
     },
     "locale": "ar-EG",
@@ -160,7 +492,7 @@
       "in_locale_script": false,
       "top": "جديدة أفلام",
       "endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&hl=ar&gl=EG&q=%D8%AC%D8%AF%D9%8A%D8%AF%D8%A9",
-      "fetched_at": "2026-12-09T22:15:22Z",
+      "fetched_at": "2026-12-10T00:09:41Z",
       "error": null
      },
      "ar-SA": {
@@ -170,7 +502,7 @@
       "in_locale_script": false,
       "top": "جديدة",
       "endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&hl=ar&gl=SA&q=%D8%AC%D8%AF%D9%8A%D8%AF%D8%A9",
-      "fetched_at": "2026-12-09T22:15:22Z",
+      "fetched_at": "2026-12-10T00:09:41Z",
       "error": null
      },
      "en-US": {
@@ -180,7 +512,7 @@
       "in_locale_script": false,
       "top": "جديدة عرطوز",
       "endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&hl=en&gl=US&q=%D8%AC%D8%AF%D9%8A%D8%AF%D8%A9",
-      "fetched_at": "2026-12-09T22:15:22Z",
+      "fetched_at": "2026-12-10T00:09:41Z",
       "error": null
      },
      "es-ES": {
@@ -190,7 +522,7 @@
       "in_locale_script": false,
       "top": "جديدة المغرب",
       "endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&hl=es&gl=ES&q=%D8%AC%D8%AF%D9%8A%D8%AF%D8%A9",
-      "fetched_at": "2026-12-09T22:15:23Z",
+      "fetched_at": "2026-12-10T00:09:41Z",
       "error": null
      },
      "de-DE": {
@@ -200,7 +532,7 @@
       "in_locale_script": false,
       "top": "جديدة عرطوز",
       "endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&hl=de&gl=DE&q=%D8%AC%D8%AF%D9%8A%D8%AF%D8%A9",
-      "fetched_at": "2026-12-09T22:15:23Z",
+      "fetched_at": "2026-12-10T00:09:41Z",
       "error": null
      },
      "tr-TR": {
@@ -210,7 +542,7 @@
       "in_locale_script": false,
       "top": "جديدة عرطوز",
       "endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&hl=tr&gl=TR&q=%D8%AC%D8%AF%D9%8A%D8%AF%D8%A9",
-      "fetched_at": "2026-12-09T22:15:23Z",
+      "fetched_at": "2026-12-10T00:09:41Z",
       "error": null
      },
      "fr-FR": {
@@ -220,7 +552,7 @@
       "in_locale_script": false,
       "top": "جديدة",
       "endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&hl=fr&gl=FR&q=%D8%AC%D8%AF%D9%8A%D8%AF%D8%A9",
-      "fetched_at": "2026-12-09T22:15:23Z",
+      "fetched_at": "2026-12-10T00:09:41Z",
       "error": null
      },
      "pt-BR": {
@@ -230,7 +562,7 @@
       "in_locale_script": false,
       "top": "d max 6 ativos em 1 para que serve",
       "endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&hl=pt&gl=BR&q=%D8%AC%D8%AF%D9%8A%D8%AF%D8%A9",
-      "fetched_at": "2026-12-09T22:15:23Z",
+      "fetched_at": "2026-12-10T00:09:41Z",
       "error": null
      }
     },
@@ -241,19 +573,19 @@
     "rank": null,
     "matched_on": null,
     "endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&ds=yt&hl=ar&gl=EG&q=%D8%AC%D8%AF%D9%8A%D8%AF%D8%A9",
-    "fetched_at": "2026-12-09T22:15:24Z",
+    "fetched_at": "2026-12-10T00:09:41Z",
     "error": null
    },
    "demand_locales": [],
    "attention": {
-    "views_7d": 44,
+    "views_7d": 42,
     "article": "ساعة أبل",
     "lang": "ar",
     "days": 14,
     "probed": null,
-    "endpoint": "https://wikimedia.org/api/rest_v1/metrics/pageviews/per-article/ar.wikipedia/all-access/user/%D8%B3%D8%A7%D8%B9%D8%A9_%D8%A3%D8%A8%D9%84/daily/20261125/20261209",
+    "endpoint": "https://wikimedia.org/api/rest_v1/metrics/pageviews/per-article/ar.wikipedia/all-access/user/%D8%B3%D8%A7%D8%B9%D8%A9_%D8%A3%D8%A8%D9%84/daily/20261126/20261210",
     "search_endpoint": null,
-    "fetched_at": "2026-12-09T22:15:31Z",
+    "fetched_at": "2026-12-10T00:09:41Z",
     "error": null
    },
    "attention_note": null,
@@ -263,7 +595,7 @@
     "sustained": 45.0,
     "basis": "our own score and the sustained component; pattern is the run history",
     "endpoint": "https://msalah3003-blip.github.io/data/trends/latest.json",
-    "fetched_at": "2026-12-09T22:15:31Z"
+    "fetched_at": "2026-12-10T00:09:42Z"
    },
    "competition": {
     "outlets_covering": 15,
@@ -273,7 +605,7 @@
     "news_results_cap": 100,
     "news_results_note": "a loose phrase match from the Arabic news search, not verified answers; the RSS page holds at most 100 items, so 100 means 100 or more; saturation is read from the outlet count",
     "endpoint": "https://news.google.com/rss/search?q=%22%D9%83%D9%8A%D9%81%20%D8%A7%D9%86%D8%B2%D8%B9%20%D9%85%D9%8A%D8%B2%D8%A9%20%D8%AC%D8%AF%D9%8A%D8%AF%D8%A9%20%D9%81%D9%8A%20%D8%A7%D9%86%D8%B3%D8%AA%D8%A7%22&hl=ar&gl=EG&ceid=EG:ar",
-    "fetched_at": "2026-12-09T22:15:31Z",
+    "fetched_at": "2026-12-10T00:09:42Z",
     "error": null
    },
    "opportunity": 5.3,
@@ -284,7 +616,7 @@
      "query": "كيف انزع ميزة جديدة في انستا",
      "kind": "how",
      "endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&ds=yt&hl=ar&gl=EG&q=%D9%83%D9%8A%D9%81%20%D9%85%D9%8A%D8%B2%D8%A9%20%D8%AC%D8%AF%D9%8A%D8%AF%D8%A9",
-     "fetched_at": "2026-12-09T22:15:24Z",
+     "fetched_at": "2026-12-10T00:09:41Z",
      "asked_of": "ميزة جديدة",
      "surface": "youtube_suggest",
      "locale": "ar-EG"
@@ -293,13 +625,13 @@
      "query": "كيف انزع ميزة جديدة في انستقرام",
      "kind": "how",
      "endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&ds=yt&hl=ar&gl=EG&q=%D9%83%D9%8A%D9%81%20%D9%85%D9%8A%D8%B2%D8%A9%20%D8%AC%D8%AF%D9%8A%D8%AF%D8%A9",
-     "fetched_at": "2026-12-09T22:15:24Z",
+     "fetched_at": "2026-12-10T00:09:41Z",
      "asked_of": "ميزة جديدة",
      "surface": "youtube_suggest",
      "locale": "ar-EG"
     }
    ],
-   "why_it_can_rank": "Google completes «جديدة» to a query with «ميزة» in 0 of 8 locales probed; 15 outlets covered it in 24h; the ar article «ساعة أبل» was read 44 times in 14 days; on the Arabic surface Google and YouTube complete the seed 20 way(s) from Egypt",
+   "why_it_can_rank": "Google completes «جديدة» to a query with «ميزة» in 0 of 8 locales probed; 15 outlets covered it in 24h; the ar article «ساعة أبل» was read 42 times in 14 days; on the Arabic surface Google and YouTube complete the seed 20 way(s) from Egypt",
    "unavailable": [
     "google_trends_traffic: no traffic figure for this query in the geographies read",
     "suggestions: no locale completed the seed to this topic in its own script",
@@ -311,17 +643,17 @@
    "yt_recent": {
     "phrase": "ميزة جديدة",
     "endpoint": "https://www.youtube.com/results?search_query=%D9%85%D9%8A%D8%B2%D8%A9%20%D8%AC%D8%AF%D9%8A%D8%AF%D8%A9&hl=ar&gl=EG&sp=EgIIAw%3D%3D",
-    "fetched_at": "2026-12-09T22:15:31Z",
+    "fetched_at": "2026-12-10T00:09:42Z",
     "window_days": 7,
     "pages": 2,
-    "videos_7d": 16,
-    "views_median_7d": 18827,
-    "views_sum_7d": 1261758,
-    "top_share_7d": 0.482,
-    "newest_age_hours": 17.0,
+    "videos_7d": 17,
+    "views_median_7d": 16467,
+    "views_sum_7d": 1059537,
+    "top_share_7d": 0.574,
+    "newest_age_hours": 1.0,
     "result_count_7d": 205262,
-    "title_series_share": 0.062,
-    "top_channel_share": 0.125,
+    "title_series_share": 0.059,
+    "top_channel_share": 0.176,
     "error": null,
     "note": "search filtered to uploads from the last seven days, first page and the page after it; each result's own date is read too, so nothing older enters. Median views rank the row, the sum is kept for the reading only, and the series share says whether the week is one title skeleton repeated.",
     "top_channel": "Vaibhav Sisinty"
@@ -351,50 +683,50 @@
      "اليوم السابع"
     ]
    },
-   "event_age_hours": 3.3,
-   "event_date": "2026-12-09T18:57:33Z",
-   "age_days": 0.14,
+   "event_age_hours": 5.2,
+   "event_date": "2026-12-09T18:57:42Z",
+   "age_days": 0.22,
    "date_basis": "newest publication date among the signals that carried the story; the event's own date is not in the feed"
   },
   {
-   "topic": "وسط غموض مستقبله الكروي.. كريم بنزيما يفجر مفاجأة باستثمار ضخم",
-   "topic_en": "وسط غموض مستقبله الكروي.. كريم بنزيما يفجر مفاجأة باستثمار ضخم",
-   "title_ar": "وسط غموض مستقبله الكروي.. كريم بنزيما يفجر مفاجأة باستثمار ضخم",
-   "field": "money",
-   "score": 38.6,
-   "rank": 35,
-   "route_to": "ghumood-wa-alghaz",
-   "target_blog": "ghumood-wa-alghaz",
+   "topic": "حوار: مدير Quantus يشرح مخاطر تشفير الذكاء الاصطناعي وتهديدات الكم لبيتكوين",
+   "topic_en": "حوار: مدير Quantus يشرح مخاطر تشفير الذكاء الاصطناعي وتهديدات الكم لبيتكوين",
+   "title_ar": "حوار: مدير Quantus يشرح مخاطر تشفير الذكاء الاصطناعي وتهديدات الكم لبيتكوين",
+   "field": "ai",
+   "score": 43.4,
+   "rank": 15,
+   "route_to": "mostaqbal-alalam",
+   "target_blog": "mostaqbal-alalam",
    "channel": {
-    "slug": "ghumood-wa-alghaz",
+    "slug": "mostaqbal-alalam",
     "language": "ar",
     "basis": "matched on the topic's own words: ",
     "note": "the Arabic property in the estate that carries this topic; never a language channel and never a property that does not exist yet"
    },
    "search": {
-    "phrase": "وسط غموض",
-    "seed": "غموض",
-    "needle": "وسط",
+    "phrase": "حوار مدير",
+    "seed": "حوار",
+    "needle": "مدير",
     "phrase_probes": [
      {
-      "phrase": "وسط غموض",
-      "count": 0,
-      "endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&hl=ar&gl=EG&q=%D9%88%D8%B3%D8%B7%20%D8%BA%D9%85%D9%88%D8%B6",
-      "fetched_at": "2026-12-09T22:16:11Z",
+      "phrase": "حوار مدير",
+      "count": 10,
+      "endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&hl=ar&gl=EG&q=%D8%AD%D9%88%D8%A7%D8%B1%20%D9%85%D8%AF%D9%8A%D8%B1",
+      "fetched_at": "2026-12-10T00:09:18Z",
       "error": null
      },
      {
-      "phrase": "غموض مستقبله",
+      "phrase": "مدير quantus",
       "count": 0,
-      "endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&hl=ar&gl=EG&q=%D8%BA%D9%85%D9%88%D8%B6%20%D9%85%D8%B3%D8%AA%D9%82%D8%A8%D9%84%D9%87",
-      "fetched_at": "2026-12-09T22:16:11Z",
+      "endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&hl=ar&gl=EG&q=%D9%85%D8%AF%D9%8A%D8%B1%20quantus",
+      "fetched_at": "2026-12-10T00:09:18Z",
       "error": null
      },
      {
-      "phrase": "مستقبله الكروي",
+      "phrase": "quantus يشرح",
       "count": 0,
-      "endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&hl=ar&gl=EG&q=%D9%85%D8%B3%D8%AA%D9%82%D8%A8%D9%84%D9%87%20%D8%A7%D9%84%D9%83%D8%B1%D9%88%D9%8A",
-      "fetched_at": "2026-12-09T22:16:11Z",
+      "endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&hl=ar&gl=EG&q=quantus%20%D9%8A%D8%B4%D8%B1%D8%AD",
+      "fetched_at": "2026-12-10T00:09:18Z",
       "error": null
      }
     ]
@@ -404,8 +736,8 @@
     "number": 20,
     "type": "google_youtube_suggest_ar_eg",
     "locale": "ar-EG",
-    "endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&hl=ar&gl=EG&q=%D8%BA%D9%85%D9%88%D8%B6",
-    "fetched_at": "2026-12-09T22:16:11Z",
+    "endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&hl=ar&gl=EG&q=%D8%AD%D9%88%D8%A7%D8%B1",
+    "fetched_at": "2026-12-10T00:09:18Z",
     "matched": "Google 10 + YouTube 10 completions for the Arabic seed"
    },
    "volume_note": "the Arabic demand number: Google Suggest and YouTube Suggest completions for this topic's Arabic seed, read from Egypt",
@@ -422,23 +754,315 @@
      "views_prev_7d": null,
      "change_pct": null,
      "endpoint": null,
-     "fetched_at": "2026-12-09T22:16:19Z",
+     "fetched_at": "2026-12-10T00:09:26Z",
      "error": "no name in the headline resolved to an Arabic encyclopedia article through Wikidata"
     },
     "google_suggest_ar_eg": {
      "count": 10,
-     "rank": null,
-     "matched_on": null,
-     "endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&hl=ar&gl=EG&q=%D8%BA%D9%85%D9%88%D8%B6",
-     "fetched_at": "2026-12-09T22:16:11Z",
+     "rank": 4,
+     "matched_on": "حوار مع مدير المدرسة في الإذاعة المدرسية",
+     "endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&hl=ar&gl=EG&q=%D8%AD%D9%88%D8%A7%D8%B1",
+     "fetched_at": "2026-12-10T00:09:18Z",
      "error": null
     },
     "youtube_suggest_ar_eg": {
      "count": 10,
      "rank": null,
      "matched_on": null,
-     "endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&ds=yt&hl=ar&gl=EG&q=%D8%BA%D9%85%D9%88%D8%B6",
-     "fetched_at": "2026-12-09T22:16:13Z",
+     "endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&ds=yt&hl=ar&gl=EG&q=%D8%AD%D9%88%D8%A7%D8%B1",
+     "fetched_at": "2026-12-10T00:09:20Z",
+     "error": null
+    },
+    "locale": "ar-EG",
+    "note": "the value is the Google plus YouTube completions for the Arabic seed read from Egypt, because that number is tied to the topic itself. wikipedia_ar carries the Arabic encyclopedia reads beside it with the article they were read from and its own match: strong when the article carries a word from the subject position of the headline, weak when it is a look-alike."
+   },
+   "match": "strong",
+   "match_basis": "the number is the Arabic Suggest count for the topic's own seed: Google and YouTube complete it 20 way(s) from Egypt",
+   "suggest": {
+    "locales_probed": [
+     "ar-EG",
+     "ar-SA",
+     "en-US",
+     "es-ES",
+     "de-DE",
+     "tr-TR",
+     "fr-FR",
+     "pt-BR"
+    ],
+    "locales_demanding": [
+     "ar-EG"
+    ],
+    "by_locale": {
+     "ar-EG": {
+      "count": 10,
+      "rank": 4,
+      "matched_on": "حوار مع مدير المدرسة في الإذاعة المدرسية",
+      "in_locale_script": true,
+      "top": "حوارات",
+      "endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&hl=ar&gl=EG&q=%D8%AD%D9%88%D8%A7%D8%B1",
+      "fetched_at": "2026-12-10T00:09:18Z",
+      "error": null
+     },
+     "ar-SA": {
+      "count": 10,
+      "rank": null,
+      "matched_on": null,
+      "in_locale_script": false,
+      "top": "حوار",
+      "endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&hl=ar&gl=SA&q=%D8%AD%D9%88%D8%A7%D8%B1",
+      "fetched_at": "2026-12-10T00:09:18Z",
+      "error": null
+     },
+     "en-US": {
+      "count": 10,
+      "rank": null,
+      "matched_on": null,
+      "in_locale_script": false,
+      "top": "حوار مع صديقي الملحد",
+      "endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&hl=en&gl=US&q=%D8%AD%D9%88%D8%A7%D8%B1",
+      "fetched_at": "2026-12-10T00:09:19Z",
+      "error": null
+     },
+     "es-ES": {
+      "count": 10,
+      "rank": null,
+      "matched_on": null,
+      "in_locale_script": false,
+      "top": "حوار مع صديقي الملحد",
+      "endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&hl=es&gl=ES&q=%D8%AD%D9%88%D8%A7%D8%B1",
+      "fetched_at": "2026-12-10T00:09:19Z",
+      "error": null
+     },
+     "de-DE": {
+      "count": 10,
+      "rank": null,
+      "matched_on": null,
+      "in_locale_script": false,
+      "top": "حوار مع صديقي الملحد",
+      "endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&hl=de&gl=DE&q=%D8%AD%D9%88%D8%A7%D8%B1",
+      "fetched_at": "2026-12-10T00:09:19Z",
+      "error": null
+     },
+     "tr-TR": {
+      "count": 10,
+      "rank": null,
+      "matched_on": null,
+      "in_locale_script": false,
+      "top": "حوار",
+      "endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&hl=tr&gl=TR&q=%D8%AD%D9%88%D8%A7%D8%B1",
+      "fetched_at": "2026-12-10T00:09:19Z",
+      "error": null
+     },
+     "fr-FR": {
+      "count": 10,
+      "rank": null,
+      "matched_on": null,
+      "in_locale_script": false,
+      "top": "حوار مع صديقي الملحد",
+      "endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&hl=fr&gl=FR&q=%D8%AD%D9%88%D8%A7%D8%B1",
+      "fetched_at": "2026-12-10T00:09:19Z",
+      "error": null
+     },
+     "pt-BR": {
+      "count": 10,
+      "rank": null,
+      "matched_on": null,
+      "in_locale_script": false,
+      "top": "حوار",
+      "endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&hl=pt&gl=BR&q=%D8%AD%D9%88%D8%A7%D8%B1",
+      "fetched_at": "2026-12-10T00:09:20Z",
+      "error": null
+     }
+    },
+    "note": "a locale counts when Google completes the seed to this topic in that locale's own script; rank is the completion's position, 1 is first"
+   },
+   "youtube_suggest": {
+    "count": 10,
+    "rank": null,
+    "matched_on": null,
+    "endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&ds=yt&hl=ar&gl=EG&q=%D8%AD%D9%88%D8%A7%D8%B1",
+    "fetched_at": "2026-12-10T00:09:20Z",
+    "error": null
+   },
+   "demand_locales": [
+    "ar-EG"
+   ],
+   "attention": {
+    "views_7d": null,
+    "article": null,
+    "lang": null,
+    "days": 7,
+    "probed": null,
+    "endpoint": null,
+    "search_endpoint": null,
+    "fetched_at": "2026-12-10T00:09:26Z",
+    "error": "no name in the headline resolved to an Arabic encyclopedia article through Wikidata"
+   },
+   "attention_note": null,
+   "direction": {
+    "signal_score": 43.4,
+    "pattern": "unknown",
+    "sustained": 45.0,
+    "basis": "our own score and the sustained component; pattern is the run history",
+    "endpoint": "https://msalah3003-blip.github.io/data/trends/latest.json",
+    "fetched_at": "2026-12-10T00:09:27Z"
+   },
+   "competition": {
+    "outlets_covering": 1,
+    "saturation": "thin",
+    "score": 6,
+    "news_results_for_phrase": 100,
+    "news_results_cap": 100,
+    "news_results_note": "a loose phrase match from the Arabic news search, not verified answers; the RSS page holds at most 100 items, so 100 means 100 or more; saturation is read from the outlet count",
+    "endpoint": "https://news.google.com/rss/search?q=%22%D8%AD%D9%88%D8%A7%D8%B1%20%D9%85%D8%AF%D9%8A%D8%B1%22&hl=ar&gl=EG&ceid=EG:ar",
+    "fetched_at": "2026-12-10T00:09:26Z",
+    "error": null
+   },
+   "opportunity": 11.3,
+   "question_ar": "إيه اللي بيحصل في «حوار: مدير Quantus يشرح مخاطر تشفير الذكاء الاصطناعي وتهديدات الكم لبيتكوين» وإيه اللي لسه مش معروف؟",
+   "question_kind": "template",
+   "questions_seen": [],
+   "why_it_can_rank": "Google completes «حوار» to a query with «مدير» in 1 of 8 locales probed; 1 outlets covered it in 24h; on the Arabic surface Google and YouTube complete the seed 20 way(s) from Egypt: the Arabic explainer is the gap",
+   "unavailable": [
+    "google_trends_traffic: no traffic figure for this query in the geographies read",
+    "question: no suggestion came back, so the row carries a template question",
+    "youtube_suggest: no completion carrying the topic on the video surface",
+    "attention: no name in the headline resolved to an Arabic encyclopedia article through Wikidata"
+   ],
+   "source_url": "https://news.google.com/rss/search?q=%22%D8%B4%D8%B1%D8%AD%22%20OR%20%22%D8%A5%D8%B2%D8%A7%D9%8A%20%D8%A8%D9%8A%D8%B4%D8%AA%D8%BA%D9%84%22%20OR%20%22science%22&hl=ar&gl=EG&ceid=EG:ar",
+   "source_url_kind": "feed",
+   "source": "our list",
+   "yt_recent": {
+    "phrase": "حوار مدير",
+    "endpoint": "https://www.youtube.com/results?search_query=%D8%AD%D9%88%D8%A7%D8%B1%20%D9%85%D8%AF%D9%8A%D8%B1&hl=ar&gl=EG&sp=EgIIAw%3D%3D",
+    "fetched_at": "2026-12-10T00:09:27Z",
+    "window_days": 7,
+    "pages": 2,
+    "videos_7d": 40,
+    "views_median_7d": 5469,
+    "views_sum_7d": 1144032,
+    "top_share_7d": 0.265,
+    "newest_age_hours": 3.0,
+    "result_count_7d": 69159,
+    "title_series_share": 0.05,
+    "top_channel_share": 0.05,
+    "error": null,
+    "note": "search filtered to uploads from the last seven days, first page and the page after it; each result's own date is read too, so nothing older enters. Median views rank the row, the sum is kept for the reading only, and the series share says whether the week is one title skeleton repeated.",
+    "top_channel": "eXtra news"
+   },
+   "demand_axis": "yt_recent",
+   "seed_entity": {
+    "name": "حوار مدير",
+    "qid": null,
+    "label": null,
+    "kind": null,
+    "label_match": null,
+    "instance_of": [],
+    "wikidata_endpoint": "https://www.wikidata.org/w/api.php?action=wbsearchentities&search=%D8%AD%D9%88%D8%A7%D8%B1%20%D9%85%D8%AF%D9%8A%D8%B1&language=ar&uselang=ar&format=json&limit=3&origin=*"
+   },
+   "coverage": {
+    "sources": [
+     "pnews_sharh-bebasata",
+     "pnews_sharh-bebasata-video",
+     "pnews_simple-explainers"
+    ],
+    "external": [
+     "pnews_sharh-bebasata",
+     "pnews_sharh-bebasata-video",
+     "pnews_simple-explainers"
+    ],
+    "outlets": [
+     "Invezz"
+    ]
+   },
+   "event_age_hours": 13.6,
+   "event_date": "2026-12-09T10:33:28Z",
+   "age_days": 0.57,
+   "date_basis": "newest publication date among the signals that carried the story; the event's own date is not in the feed"
+  },
+  {
+   "topic": "مطالب المواطنين على طاولة رئيس أبو زنيمة.. استجابة فورية لعدد من الشكاوى وإحالة أخرى للدراسة",
+   "topic_en": "مطالب المواطنين على طاولة رئيس أبو زنيمة.. استجابة فورية لعدد من الشكاوى وإحالة أخرى للدراسة",
+   "title_ar": "مطالب المواطنين على طاولة رئيس أبو زنيمة.. استجابة فورية لعدد من الشكاوى وإحالة أخرى للدراسة",
+   "field": "education",
+   "score": 42.7,
+   "rank": 17,
+   "route_to": "cairoontheline",
+   "target_blog": "cairoontheline",
+   "channel": {
+    "slug": "cairoontheline",
+    "language": "ar",
+    "basis": "matched on the topic's own words: ",
+    "note": "the Arabic property in the estate that carries this topic; never a language channel and never a property that does not exist yet"
+   },
+   "search": {
+    "phrase": "طاولة رئيس",
+    "seed": "طاولة",
+    "needle": "رئيس",
+    "phrase_probes": [
+     {
+      "phrase": "مطالب المواطنين",
+      "count": 1,
+      "endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&hl=ar&gl=EG&q=%D9%85%D8%B7%D8%A7%D9%84%D8%A8%20%D8%A7%D9%84%D9%85%D9%88%D8%A7%D8%B7%D9%86%D9%8A%D9%86",
+      "fetched_at": "2026-12-10T00:09:28Z",
+      "error": null
+     },
+     {
+      "phrase": "المواطنين طاولة",
+      "count": 0,
+      "endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&hl=ar&gl=EG&q=%D8%A7%D9%84%D9%85%D9%88%D8%A7%D8%B7%D9%86%D9%8A%D9%86%20%D8%B7%D8%A7%D9%88%D9%84%D8%A9",
+      "fetched_at": "2026-12-10T00:09:28Z",
+      "error": null
+     },
+     {
+      "phrase": "طاولة رئيس",
+      "count": 2,
+      "endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&hl=ar&gl=EG&q=%D8%B7%D8%A7%D9%88%D9%84%D8%A9%20%D8%B1%D8%A6%D9%8A%D8%B3",
+      "fetched_at": "2026-12-10T00:09:28Z",
+      "error": null
+     }
+    ]
+   },
+   "volume": {
+    "value": 20,
+    "number": 20,
+    "type": "google_youtube_suggest_ar_eg",
+    "locale": "ar-EG",
+    "endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&hl=ar&gl=EG&q=%D8%B7%D8%A7%D9%88%D9%84%D8%A9",
+    "fetched_at": "2026-12-10T00:09:28Z",
+    "matched": "Google 10 + YouTube 10 completions for the Arabic seed"
+   },
+   "volume_note": "the Arabic demand number: Google Suggest and YouTube Suggest completions for this topic's Arabic seed, read from Egypt",
+   "arabic_volume": {
+    "value": 20,
+    "unit": "suggest_completions",
+    "wikipedia_ar": {
+     "match": null,
+     "entity": null,
+     "basis": null,
+     "why_weak": null,
+     "article": null,
+     "views_7d": null,
+     "views_prev_7d": null,
+     "change_pct": null,
+     "endpoint": null,
+     "fetched_at": "2026-12-10T00:09:28Z",
+     "error": "no name in the headline resolved to an Arabic encyclopedia article through Wikidata"
+    },
+    "google_suggest_ar_eg": {
+     "count": 10,
+     "rank": null,
+     "matched_on": null,
+     "endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&hl=ar&gl=EG&q=%D8%B7%D8%A7%D9%88%D9%84%D8%A9",
+     "fetched_at": "2026-12-10T00:09:28Z",
+     "error": null
+    },
+    "youtube_suggest_ar_eg": {
+     "count": 10,
+     "rank": null,
+     "matched_on": null,
+     "endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&ds=yt&hl=ar&gl=EG&q=%D8%B7%D8%A7%D9%88%D9%84%D8%A9",
+     "fetched_at": "2026-12-10T00:09:28Z",
      "error": null
     },
     "locale": "ar-EG",
@@ -464,9 +1088,9 @@
       "rank": null,
       "matched_on": null,
       "in_locale_script": false,
-      "top": "غموض",
-      "endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&hl=ar&gl=EG&q=%D8%BA%D9%85%D9%88%D8%B6",
-      "fetched_at": "2026-12-09T22:16:11Z",
+      "top": "طاولة",
+      "endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&hl=ar&gl=EG&q=%D8%B7%D8%A7%D9%88%D9%84%D8%A9",
+      "fetched_at": "2026-12-10T00:09:28Z",
       "error": null
      },
      "ar-SA": {
@@ -474,9 +1098,9 @@
       "rank": null,
       "matched_on": null,
       "in_locale_script": false,
-      "top": "غموض",
-      "endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&hl=ar&gl=SA&q=%D8%BA%D9%85%D9%88%D8%B6",
-      "fetched_at": "2026-12-09T22:16:11Z",
+      "top": "طاولة تلفزيون",
+      "endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&hl=ar&gl=SA&q=%D8%B7%D8%A7%D9%88%D9%84%D8%A9",
+      "fetched_at": "2026-12-10T00:09:28Z",
       "error": null
      },
      "en-US": {
@@ -484,19 +1108,19 @@
       "rank": null,
       "matched_on": null,
       "in_locale_script": false,
-      "top": "غموض بالانجليزي",
-      "endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&hl=en&gl=US&q=%D8%BA%D9%85%D9%88%D8%B6",
-      "fetched_at": "2026-12-09T22:16:12Z",
+      "top": "طاولة زهر",
+      "endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&hl=en&gl=US&q=%D8%B7%D8%A7%D9%88%D9%84%D8%A9",
+      "fetched_at": "2026-12-10T00:09:28Z",
       "error": null
      },
      "es-ES": {
-      "count": 2,
+      "count": 10,
       "rank": null,
       "matched_on": null,
       "in_locale_script": false,
-      "top": "yl que talla es",
-      "endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&hl=es&gl=ES&q=%D8%BA%D9%85%D9%88%D8%B6",
-      "fetched_at": "2026-12-09T22:16:12Z",
+      "top": "طاولة",
+      "endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&hl=es&gl=ES&q=%D8%B7%D8%A7%D9%88%D9%84%D8%A9",
+      "fetched_at": "2026-12-10T00:09:28Z",
       "error": null
      },
      "de-DE": {
@@ -504,9 +1128,9 @@
       "rank": null,
       "matched_on": null,
       "in_locale_script": false,
-      "top": "غموض",
-      "endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&hl=de&gl=DE&q=%D8%BA%D9%85%D9%88%D8%B6",
-      "fetched_at": "2026-12-09T22:16:12Z",
+      "top": "طاولة زهر",
+      "endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&hl=de&gl=DE&q=%D8%B7%D8%A7%D9%88%D9%84%D8%A9",
+      "fetched_at": "2026-12-10T00:09:28Z",
       "error": null
      },
      "tr-TR": {
@@ -514,9 +1138,9 @@
       "rank": null,
       "matched_on": null,
       "in_locale_script": false,
-      "top": "غموض الحب",
-      "endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&hl=tr&gl=TR&q=%D8%BA%D9%85%D9%88%D8%B6",
-      "fetched_at": "2026-12-09T22:16:12Z",
+      "top": "طاولة",
+      "endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&hl=tr&gl=TR&q=%D8%B7%D8%A7%D9%88%D9%84%D8%A9",
+      "fetched_at": "2026-12-10T00:09:28Z",
       "error": null
      },
      "fr-FR": {
@@ -524,19 +1148,19 @@
       "rank": null,
       "matched_on": null,
       "in_locale_script": false,
-      "top": "غموض بالفرنسية",
-      "endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&hl=fr&gl=FR&q=%D8%BA%D9%85%D9%88%D8%B6",
-      "fetched_at": "2026-12-09T22:16:12Z",
+      "top": "طاولة زهر",
+      "endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&hl=fr&gl=FR&q=%D8%B7%D8%A7%D9%88%D9%84%D8%A9",
+      "fetched_at": "2026-12-10T00:09:28Z",
       "error": null
      },
      "pt-BR": {
-      "count": 10,
+      "count": 1,
       "rank": null,
       "matched_on": null,
       "in_locale_script": false,
-      "top": "غموض",
-      "endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&hl=pt&gl=BR&q=%D8%BA%D9%85%D9%88%D8%B6",
-      "fetched_at": "2026-12-09T22:16:13Z",
+      "top": "h gmail",
+      "endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&hl=pt&gl=BR&q=%D8%B7%D8%A7%D9%88%D9%84%D8%A9",
+      "fetched_at": "2026-12-10T00:09:28Z",
       "error": null
      }
     },
@@ -546,8 +1170,8 @@
     "count": 10,
     "rank": null,
     "matched_on": null,
-    "endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&ds=yt&hl=ar&gl=EG&q=%D8%BA%D9%85%D9%88%D8%B6",
-    "fetched_at": "2026-12-09T22:16:13Z",
+    "endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&ds=yt&hl=ar&gl=EG&q=%D8%B7%D8%A7%D9%88%D9%84%D8%A9",
+    "fetched_at": "2026-12-10T00:09:28Z",
     "error": null
    },
    "demand_locales": [],
@@ -559,17 +1183,17 @@
     "probed": null,
     "endpoint": null,
     "search_endpoint": null,
-    "fetched_at": "2026-12-09T22:16:19Z",
+    "fetched_at": "2026-12-10T00:09:28Z",
     "error": "no name in the headline resolved to an Arabic encyclopedia article through Wikidata"
    },
    "attention_note": null,
    "direction": {
-    "signal_score": 38.6,
+    "signal_score": 42.7,
     "pattern": "unknown",
     "sustained": 45.0,
     "basis": "our own score and the sustained component; pattern is the run history",
     "endpoint": "https://msalah3003-blip.github.io/data/trends/latest.json",
-    "fetched_at": "2026-12-09T22:16:20Z"
+    "fetched_at": "2026-12-10T00:09:28Z"
    },
    "competition": {
     "outlets_covering": 2,
@@ -578,15 +1202,15 @@
     "news_results_for_phrase": 100,
     "news_results_cap": 100,
     "news_results_note": "a loose phrase match from the Arabic news search, not verified answers; the RSS page holds at most 100 items, so 100 means 100 or more; saturation is read from the outlet count",
-    "endpoint": "https://news.google.com/rss/search?q=%22%D9%88%D8%B3%D8%B7%20%D8%BA%D9%85%D9%88%D8%B6%22&hl=ar&gl=EG&ceid=EG:ar",
-    "fetched_at": "2026-12-09T22:16:19Z",
+    "endpoint": "https://news.google.com/rss/search?q=%22%D8%B7%D8%A7%D9%88%D9%84%D8%A9%20%D8%B1%D8%A6%D9%8A%D8%B3%22&hl=ar&gl=EG&ceid=EG:ar",
+    "fetched_at": "2026-12-10T00:09:28Z",
     "error": null
    },
    "opportunity": null,
-   "question_ar": "إيه اللي بيحصل في «وسط غموض مستقبله الكروي.. كريم بنزيما يفجر مفاجأة باستثمار ضخم» وإيه اللي لسه مش معروف؟",
+   "question_ar": "إيه اللي بيحصل في «مطالب المواطنين على طاولة رئيس أبو زنيمة.. استجابة فورية لعدد من الشكاوى وإحالة أخرى للدراسة» وإيه اللي لسه مش معروف؟",
    "question_kind": "template",
    "questions_seen": [],
-   "why_it_can_rank": "Google completes «غموض» to a query with «وسط» in 0 of 8 locales probed; 2 outlets covered it in 24h; on the Arabic surface Google and YouTube complete the seed 20 way(s) from Egypt",
+   "why_it_can_rank": "Google completes «طاولة» to a query with «رئيس» in 0 of 8 locales probed; 2 outlets covered it in 24h; on the Arabic surface Google and YouTube complete the seed 20 way(s) from Egypt",
    "unavailable": [
     "google_trends_traffic: no traffic figure for this query in the geographies read",
     "suggestions: no locale completed the seed to this topic in its own script",
@@ -594,94 +1218,92 @@
     "youtube_suggest: no completion carrying the topic on the video surface",
     "attention: no name in the headline resolved to an Arabic encyclopedia article through Wikidata"
    ],
-   "source_url": "https://news.google.com/rss/search?q=%22%D8%BA%D9%85%D9%88%D8%B6%22%20OR%20%22%D8%A3%D9%84%D8%BA%D8%A7%D8%B2%22%20OR%20%22mystery%22&hl=ar&gl=EG&ceid=EG:ar",
+   "source_url": "https://news.google.com/rss/search?q=%22%D8%B7%D8%A7%D9%88%D9%84%D8%A9%22%20OR%20%22%D8%B3%D9%8A%D9%86%D9%8A%D8%AA%22&hl=ar&gl=EG&ceid=EG:ar",
    "source_url_kind": "feed",
    "source": "our list",
    "yt_recent": {
-    "phrase": "وسط غموض",
-    "endpoint": "https://www.youtube.com/results?search_query=%D9%88%D8%B3%D8%B7%20%D8%BA%D9%85%D9%88%D8%B6&hl=ar&gl=EG&sp=EgIIAw%3D%3D",
-    "fetched_at": "2026-12-09T22:16:20Z",
+    "phrase": "طاولة رئيس",
+    "endpoint": "https://www.youtube.com/results?search_query=%D8%B7%D8%A7%D9%88%D9%84%D8%A9%20%D8%B1%D8%A6%D9%8A%D8%B3&hl=ar&gl=EG&sp=EgIIAw%3D%3D",
+    "fetched_at": "2026-12-10T00:09:28Z",
     "window_days": 7,
     "pages": 2,
-    "videos_7d": 3,
-    "views_median_7d": 10614,
-    "views_sum_7d": 40590,
-    "top_share_7d": 0.532,
-    "newest_age_hours": 24.0,
-    "result_count_7d": 76412,
-    "title_series_share": 0.333,
-    "top_channel_share": 0.333,
+    "videos_7d": 38,
+    "views_median_7d": 1430,
+    "views_sum_7d": 381812,
+    "top_share_7d": 0.222,
+    "newest_age_hours": 11.0,
+    "result_count_7d": 1973,
+    "title_series_share": 0.026,
+    "top_channel_share": 0.105,
     "error": null,
     "note": "search filtered to uploads from the last seven days, first page and the page after it; each result's own date is read too, so nothing older enters. Median views rank the row, the sum is kept for the reading only, and the series share says whether the week is one title skeleton repeated.",
-    "top_channel": "AlArabiya العربية"
+    "top_channel": "Global Front"
    },
    "demand_axis": "yt_recent",
    "seed_entity": {
-    "name": "وسط غموض",
+    "name": "طاولة رئيس",
     "qid": null,
     "label": null,
     "kind": null,
     "label_match": null,
     "instance_of": [],
-    "wikidata_endpoint": "https://www.wikidata.org/w/api.php?action=wbsearchentities&search=%D9%88%D8%B3%D8%B7%20%D8%BA%D9%85%D9%88%D8%B6&language=ar&uselang=ar&format=json&limit=3&origin=*"
+    "wikidata_endpoint": "https://www.wikidata.org/w/api.php?action=wbsearchentities&search=%D8%B7%D8%A7%D9%88%D9%84%D8%A9%20%D8%B1%D8%A6%D9%8A%D8%B3&language=ar&uselang=ar&format=json&limit=3&origin=*"
    },
    "coverage": {
     "sources": [
-     "pnews_ghumood-wa-alghaz",
-     "pnews_mystery-puzzles-video"
+     "pnews_laab"
     ],
     "external": [
-     "pnews_ghumood-wa-alghaz",
-     "pnews_mystery-puzzles-video"
+     "pnews_laab"
     ],
     "outlets": [
-     "يلاكورة"
+     "شبكة تواصل الإخبارية"
     ]
    },
-   "event_age_hours": 72.7,
-   "event_date": "2026-12-06T21:34:21Z",
-   "age_days": 3.03,
+   "event_age_hours": 3.6,
+   "event_date": "2026-12-09T20:33:29Z",
+   "age_days": 0.15,
    "date_basis": "newest publication date among the signals that carried the story; the event's own date is not in the feed"
   },
   {
-   "topic": "مواجهة كونية بين خمسة نجوم عملاقة وقعت قبل 52 ألف عام",
-   "topic_en": "مواجهة كونية بين خمسة نجوم عملاقة وقعت قبل 52 ألف عام",
-   "title_ar": "مواجهة كونية بين خمسة نجوم عملاقة وقعت قبل 52 ألف عام",
-   "field": "mystery",
-   "score": 47.0,
-   "rank": 7,
-   "route_to": "hekayat-alnojoom",
-   "target_blog": "hekayat-alnojoom",
+   "topic": "«BBC»: تركي آل الشيخ مستعد للاستحواذ على نادٍ إنجليزي...",
+   "topic_en": "«BBC»: تركي آل الشيخ مستعد للاستحواذ على نادٍ إنجليزي...",
+   "title_ar": "«BBC»: تركي آل الشيخ مستعد للاستحواذ على نادٍ إنجليزي...",
+   "field": "business",
+   "score": 45.3,
+   "rank": 8,
+   "route_to": "english-bel-arabiyy",
+   "target_blog": "english-bel-arabiyy",
    "channel": {
-    "slug": "hekayat-alnojoom",
+    "slug": "english-bel-arabiyy",
     "language": "ar",
     "basis": "matched on the topic's own words: ",
     "note": "the Arabic property in the estate that carries this topic; never a language channel and never a property that does not exist yet"
    },
    "search": {
-    "phrase": "مواجهة كونية",
-    "seed": "مواجهة",
-    "needle": "كونية",
+    "phrase": "bbc تركي",
+    "seed": "تركي",
+    "needle": "bbc",
     "phrase_probes": [
      {
-      "phrase": "مواجهة كونية",
-      "count": 0,
-      "endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&hl=ar&gl=EG&q=%D9%85%D9%88%D8%A7%D8%AC%D9%87%D8%A9%20%D9%83%D9%88%D9%86%D9%8A%D8%A9",
-      "fetched_at": "2026-12-09T22:14:38Z",
+      "phrase": "bbc تركي",
+      "count": 10,
+      "endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&hl=ar&gl=EG&q=bbc%20%D8%AA%D8%B1%D9%83%D9%8A",
+      "fetched_at": "2026-12-10T00:08:37Z",
       "error": null
      },
      {
-      "phrase": "كونية بين",
-      "count": 0,
-      "endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&hl=ar&gl=EG&q=%D9%83%D9%88%D9%86%D9%8A%D8%A9%20%D8%A8%D9%8A%D9%86",
-      "fetched_at": "2026-12-09T22:14:38Z",
+      "phrase": "تركي الشيخ",
+      "count": 10,
+      "endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&hl=ar&gl=EG&q=%D8%AA%D8%B1%D9%83%D9%8A%20%D8%A7%D9%84%D8%B4%D9%8A%D8%AE",
+      "fetched_at": "2026-12-10T00:08:37Z",
       "error": null
      },
      {
-      "phrase": "بين خمسة",
+      "phrase": "الشيخ مستعد",
       "count": 0,
-      "endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&hl=ar&gl=EG&q=%D8%A8%D9%8A%D9%86%20%D8%AE%D9%85%D8%B3%D8%A9",
-      "fetched_at": "2026-12-09T22:14:38Z",
+      "endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&hl=ar&gl=EG&q=%D8%A7%D9%84%D8%B4%D9%8A%D8%AE%20%D9%85%D8%B3%D8%AA%D8%B9%D8%AF",
+      "fetched_at": "2026-12-10T00:08:37Z",
       "error": null
      }
     ]
@@ -691,8 +1313,8 @@
     "number": 20,
     "type": "google_youtube_suggest_ar_eg",
     "locale": "ar-EG",
-    "endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&hl=ar&gl=EG&q=%D9%85%D9%88%D8%A7%D8%AC%D9%87%D8%A9",
-    "fetched_at": "2026-12-09T22:14:38Z",
+    "endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&hl=ar&gl=EG&q=%D8%AA%D8%B1%D9%83%D9%8A",
+    "fetched_at": "2026-12-10T00:08:37Z",
     "matched": "Google 10 + YouTube 10 completions for the Arabic seed"
    },
    "volume_note": "the Arabic demand number: Google Suggest and YouTube Suggest completions for this topic's Arabic seed, read from Egypt",
@@ -700,32 +1322,40 @@
     "value": 20,
     "unit": "suggest_completions",
     "wikipedia_ar": {
-     "match": null,
-     "entity": null,
-     "basis": null,
+     "match": "strong",
+     "entity": {
+      "name": "تركي الشيخ",
+      "qid": "Q40353584",
+      "label": "تركي آل الشيخ",
+      "label_match": "exact",
+      "description": "رئيس الهيئة العامة للترفيه في المملكة العربية السعودية",
+      "wikidata_endpoint": "https://www.wikidata.org/w/api.php?action=wbsearchentities&search=%D8%AA%D8%B1%D9%83%D9%8A%20%D8%A7%D9%84%D8%B4%D9%8A%D8%AE&language=ar&uselang=ar&format=json&limit=3&origin=*",
+      "entity_endpoint": "https://www.wikidata.org/w/api.php?action=wbgetentities&ids=Q40353584&props=sitelinks|descriptions|labels&sitefilter=arwiki&format=json&origin=*"
+     },
+     "basis": "the article of the entity Wikidata resolved from «تركي الشيخ», whose label is exactly the name",
      "why_weak": null,
-     "article": null,
-     "views_7d": null,
+     "article": "تركي آل الشيخ",
+     "views_7d": 3188,
      "views_prev_7d": null,
-     "change_pct": null,
-     "endpoint": null,
-     "fetched_at": "2026-12-09T22:14:38Z",
-     "error": "no name in the headline resolved to an Arabic encyclopedia article through Wikidata"
+     "change_pct": -58.7,
+     "endpoint": "https://wikimedia.org/api/rest_v1/metrics/pageviews/per-article/ar.wikipedia/all-access/user/%D8%AA%D8%B1%D9%83%D9%8A_%D8%A2%D9%84_%D8%A7%D9%84%D8%B4%D9%8A%D8%AE/daily/20261126/20261210",
+     "fetched_at": "2026-12-10T00:08:45Z",
+     "error": null
     },
     "google_suggest_ar_eg": {
      "count": 10,
      "rank": null,
      "matched_on": null,
-     "endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&hl=ar&gl=EG&q=%D9%85%D9%88%D8%A7%D8%AC%D9%87%D8%A9",
-     "fetched_at": "2026-12-09T22:14:38Z",
+     "endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&hl=ar&gl=EG&q=%D8%AA%D8%B1%D9%83%D9%8A",
+     "fetched_at": "2026-12-10T00:08:37Z",
      "error": null
     },
     "youtube_suggest_ar_eg": {
      "count": 10,
      "rank": null,
      "matched_on": null,
-     "endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&ds=yt&hl=ar&gl=EG&q=%D9%85%D9%88%D8%A7%D8%AC%D9%87%D8%A9",
-     "fetched_at": "2026-12-09T22:14:38Z",
+     "endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&ds=yt&hl=ar&gl=EG&q=%D8%AA%D8%B1%D9%83%D9%8A",
+     "fetched_at": "2026-12-10T00:08:39Z",
      "error": null
     },
     "locale": "ar-EG",
@@ -751,9 +1381,9 @@
       "rank": null,
       "matched_on": null,
       "in_locale_script": false,
-      "top": "مواجهة الأبطال-mlbb",
-      "endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&hl=ar&gl=EG&q=%D9%85%D9%88%D8%A7%D8%AC%D9%87%D8%A9",
-      "fetched_at": "2026-12-09T22:14:38Z",
+      "top": "تركيا",
+      "endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&hl=ar&gl=EG&q=%D8%AA%D8%B1%D9%83%D9%8A",
+      "fetched_at": "2026-12-10T00:08:37Z",
       "error": null
      },
      "ar-SA": {
@@ -761,9 +1391,9 @@
       "rank": null,
       "matched_on": null,
       "in_locale_script": false,
-      "top": "مواجهة ال تشابو",
-      "endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&hl=ar&gl=SA&q=%D9%85%D9%88%D8%A7%D8%AC%D9%87%D8%A9",
-      "fetched_at": "2026-12-09T22:14:38Z",
+      "top": "تركيا",
+      "endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&hl=ar&gl=SA&q=%D8%AA%D8%B1%D9%83%D9%8A",
+      "fetched_at": "2026-12-10T00:08:37Z",
       "error": null
      },
      "en-US": {
@@ -771,9 +1401,9 @@
       "rank": null,
       "matched_on": null,
       "in_locale_script": false,
-      "top": "مواجهة ال تشابو",
-      "endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&hl=en&gl=US&q=%D9%85%D9%88%D8%A7%D8%AC%D9%87%D8%A9",
-      "fetched_at": "2026-12-09T22:14:38Z",
+      "top": "تركيا",
+      "endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&hl=en&gl=US&q=%D8%AA%D8%B1%D9%83%D9%8A",
+      "fetched_at": "2026-12-10T00:08:38Z",
       "error": null
      },
      "es-ES": {
@@ -781,9 +1411,9 @@
       "rank": null,
       "matched_on": null,
       "in_locale_script": false,
-      "top": "مواجهة الأبطال-mlbb",
-      "endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&hl=es&gl=ES&q=%D9%85%D9%88%D8%A7%D8%AC%D9%87%D8%A9",
-      "fetched_at": "2026-12-09T22:14:38Z",
+      "top": "تركيا",
+      "endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&hl=es&gl=ES&q=%D8%AA%D8%B1%D9%83%D9%8A",
+      "fetched_at": "2026-12-10T00:08:38Z",
       "error": null
      },
      "de-DE": {
@@ -791,9 +1421,9 @@
       "rank": null,
       "matched_on": null,
       "in_locale_script": false,
-      "top": "مواجهة الأبطال-mlbb",
-      "endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&hl=de&gl=DE&q=%D9%85%D9%88%D8%A7%D8%AC%D9%87%D8%A9",
-      "fetched_at": "2026-12-09T22:14:38Z",
+      "top": "تركيا",
+      "endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&hl=de&gl=DE&q=%D8%AA%D8%B1%D9%83%D9%8A",
+      "fetched_at": "2026-12-10T00:08:38Z",
       "error": null
      },
      "tr-TR": {
@@ -801,9 +1431,9 @@
       "rank": null,
       "matched_on": null,
       "in_locale_script": false,
-      "top": "مواجهة الأبطال-mlbb",
-      "endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&hl=tr&gl=TR&q=%D9%85%D9%88%D8%A7%D8%AC%D9%87%D8%A9",
-      "fetched_at": "2026-12-09T22:14:38Z",
+      "top": "تركيا",
+      "endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&hl=tr&gl=TR&q=%D8%AA%D8%B1%D9%83%D9%8A",
+      "fetched_at": "2026-12-10T00:08:38Z",
       "error": null
      },
      "fr-FR": {
@@ -811,9 +1441,9 @@
       "rank": null,
       "matched_on": null,
       "in_locale_script": false,
-      "top": "مواجهة بالفرنسية",
-      "endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&hl=fr&gl=FR&q=%D9%85%D9%88%D8%A7%D8%AC%D9%87%D8%A9",
-      "fetched_at": "2026-12-09T22:14:38Z",
+      "top": "تركيا",
+      "endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&hl=fr&gl=FR&q=%D8%AA%D8%B1%D9%83%D9%8A",
+      "fetched_at": "2026-12-10T00:08:38Z",
       "error": null
      },
      "pt-BR": {
@@ -821,9 +1451,9 @@
       "rank": null,
       "matched_on": null,
       "in_locale_script": false,
-      "top": "مواجهة الأبطال-mlbb",
-      "endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&hl=pt&gl=BR&q=%D9%85%D9%88%D8%A7%D8%AC%D9%87%D8%A9",
-      "fetched_at": "2026-12-09T22:14:38Z",
+      "top": "تركيا",
+      "endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&hl=pt&gl=BR&q=%D8%AA%D8%B1%D9%83%D9%8A",
+      "fetched_at": "2026-12-10T00:08:39Z",
       "error": null
      }
     },
@@ -833,146 +1463,151 @@
     "count": 10,
     "rank": null,
     "matched_on": null,
-    "endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&ds=yt&hl=ar&gl=EG&q=%D9%85%D9%88%D8%A7%D8%AC%D9%87%D8%A9",
-    "fetched_at": "2026-12-09T22:14:38Z",
+    "endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&ds=yt&hl=ar&gl=EG&q=%D8%AA%D8%B1%D9%83%D9%8A",
+    "fetched_at": "2026-12-10T00:08:39Z",
     "error": null
    },
    "demand_locales": [],
    "attention": {
-    "views_7d": null,
-    "article": null,
-    "lang": null,
-    "days": 7,
+    "views_7d": 3188,
+    "article": "تركي آل الشيخ",
+    "lang": "ar",
+    "days": 14,
     "probed": null,
-    "endpoint": null,
+    "endpoint": "https://wikimedia.org/api/rest_v1/metrics/pageviews/per-article/ar.wikipedia/all-access/user/%D8%AA%D8%B1%D9%83%D9%8A_%D8%A2%D9%84_%D8%A7%D9%84%D8%B4%D9%8A%D8%AE/daily/20261126/20261210",
     "search_endpoint": null,
-    "fetched_at": "2026-12-09T22:14:38Z",
-    "error": "no name in the headline resolved to an Arabic encyclopedia article through Wikidata"
+    "fetched_at": "2026-12-10T00:08:45Z",
+    "error": null
    },
    "attention_note": null,
    "direction": {
-    "signal_score": 47.0,
+    "signal_score": 45.3,
     "pattern": "unknown",
     "sustained": 45.0,
     "basis": "our own score and the sustained component; pattern is the run history",
     "endpoint": "https://msalah3003-blip.github.io/data/trends/latest.json",
-    "fetched_at": "2026-12-09T22:14:38Z"
+    "fetched_at": "2026-12-10T00:08:45Z"
    },
    "competition": {
-    "outlets_covering": 2,
-    "saturation": "thin",
-    "score": 12,
-    "news_results_for_phrase": 44,
+    "outlets_covering": 5,
+    "saturation": "some coverage",
+    "score": 30,
+    "news_results_for_phrase": 0,
     "news_results_cap": 100,
     "news_results_note": "a loose phrase match from the Arabic news search, not verified answers; the RSS page holds at most 100 items, so 100 means 100 or more; saturation is read from the outlet count",
-    "endpoint": "https://news.google.com/rss/search?q=%22%D9%85%D9%88%D8%A7%D8%AC%D9%87%D8%A9%20%D9%83%D9%88%D9%86%D9%8A%D8%A9%22&hl=ar&gl=EG&ceid=EG:ar",
-    "fetched_at": "2026-12-09T22:14:38Z",
+    "endpoint": "https://news.google.com/rss/search?q=%22%D9%84%D9%85%D8%A7%D8%B0%D8%A7%20%D8%AA%D8%B1%D9%83%D9%8A%20%D8%A7%D9%84%20%D8%A7%D9%84%D8%B4%D9%8A%D8%AE%20%D9%8A%D9%84%D8%A8%D8%B3%20%D9%86%D8%B8%D8%A7%D8%B1%D8%A9%20%D8%B3%D9%88%D8%AF%D8%A7%D8%A1%22&hl=ar&gl=EG&ceid=EG:ar",
+    "fetched_at": "2026-12-10T00:08:45Z",
     "error": null
    },
-   "opportunity": null,
-   "question_ar": "إيه اللي بيحصل في «مواجهة كونية بين خمسة نجوم عملاقة وقعت قبل 52 ألف عام» وإيه اللي لسه مش معروف؟",
-   "question_kind": "template",
-   "questions_seen": [],
-   "why_it_can_rank": "Google completes «مواجهة» to a query with «كونية» in 0 of 8 locales probed; 2 outlets covered it in 24h; on the Arabic surface Google and YouTube complete the seed 20 way(s) from Egypt",
+   "opportunity": 34.6,
+   "question_ar": "لماذا تركي ال الشيخ يلبس نظارة سوداء",
+   "question_kind": "what people type in Google Suggest",
+   "questions_seen": [
+    {
+     "query": "لماذا تركي ال الشيخ يلبس نظارة سوداء",
+     "kind": "why",
+     "endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&hl=ar&gl=EG&q=%D9%84%D9%85%D8%A7%D8%B0%D8%A7%20%D8%AA%D8%B1%D9%83%D9%8A",
+     "fetched_at": "2026-12-10T00:08:40Z",
+     "asked_of": "تركي",
+     "surface": "google_suggest",
+     "locale": "ar-EG"
+    }
+   ],
+   "why_it_can_rank": "Google completes «تركي» to a query with «bbc» in 0 of 8 locales probed; 5 outlets covered it in 24h; the ar article «تركي آل الشيخ» was read 3188 times in 14 days; on the Arabic surface Google and YouTube complete the seed 20 way(s) from Egypt",
    "unavailable": [
     "google_trends_traffic: no traffic figure for this query in the geographies read",
     "suggestions: no locale completed the seed to this topic in its own script",
-    "question: no suggestion came back, so the row carries a template question",
-    "youtube_suggest: no completion carrying the topic on the video surface",
-    "attention: no name in the headline resolved to an Arabic encyclopedia article through Wikidata"
+    "youtube_suggest: no completion carrying the topic on the video surface"
    ],
-   "source_url": "https://news.google.com/rss/search?q=%22%D8%B9%D9%84%D9%88%D9%85%22%20OR%20%22%D9%81%D9%8A%D8%B2%D9%8A%D8%A7%D8%A1%22%20OR%20%22science%22&hl=ar&gl=EG&ceid=EG:ar",
+   "source_url": "https://news.google.com/rss/search?q=%22%D8%A5%D9%86%D8%AC%D9%84%D9%8A%D8%B2%D9%8A%22%20OR%20%22%D9%82%D9%88%D8%A7%D8%B9%D8%AF%20%D8%A7%D9%84%D8%A5%D9%86%D8%AC%D9%84%D9%8A%D8%B2%D9%8A%D8%A9%22%20OR%20%22english%22&hl=ar&gl=EG&ceid=EG:ar",
    "source_url_kind": "feed",
    "source": "our list",
    "yt_recent": {
-    "phrase": "مواجهة كونية",
-    "endpoint": "https://www.youtube.com/results?search_query=%D9%85%D9%88%D8%A7%D8%AC%D9%87%D8%A9%20%D9%83%D9%88%D9%86%D9%8A%D8%A9&hl=ar&gl=EG&sp=EgIIAw%3D%3D",
-    "fetched_at": "2026-12-09T22:14:38Z",
+    "phrase": "bbc تركي",
+    "endpoint": "https://www.youtube.com/results?search_query=bbc%20%D8%AA%D8%B1%D9%83%D9%8A&hl=ar&gl=EG&sp=EgIIAw%3D%3D",
+    "fetched_at": "2026-12-10T00:08:45Z",
     "window_days": 7,
     "pages": 2,
-    "videos_7d": 35,
-    "views_median_7d": 7442,
-    "views_sum_7d": 1654169,
-    "top_share_7d": 0.486,
-    "newest_age_hours": 1.0,
-    "result_count_7d": 361,
-    "title_series_share": 0.029,
-    "top_channel_share": 0.057,
+    "videos_7d": 38,
+    "views_median_7d": 1236,
+    "views_sum_7d": 781458,
+    "top_share_7d": 0.33,
+    "newest_age_hours": 4.0,
+    "result_count_7d": 1124,
+    "title_series_share": 0.053,
+    "top_channel_share": 0.053,
     "error": null,
     "note": "search filtered to uploads from the last seven days, first page and the page after it; each result's own date is read too, so nothing older enters. Median views rank the row, the sum is kept for the reading only, and the series share says whether the week is one title skeleton repeated.",
-    "top_channel": "Lavvy explain"
+    "top_channel": "BBC News Nepali"
    },
    "demand_axis": "yt_recent",
    "seed_entity": {
-    "name": "مواجهة كونية",
+    "name": "bbc تركي",
     "qid": null,
     "label": null,
     "kind": null,
     "label_match": null,
     "instance_of": [],
-    "wikidata_endpoint": "https://www.wikidata.org/w/api.php?action=wbsearchentities&search=%D9%85%D9%88%D8%A7%D8%AC%D9%87%D8%A9%20%D9%83%D9%88%D9%86%D9%8A%D8%A9&language=ar&uselang=ar&format=json&limit=3&origin=*"
+    "wikidata_endpoint": "https://www.wikidata.org/w/api.php?action=wbsearchentities&search=bbc%20%D8%AA%D8%B1%D9%83%D9%8A&language=ar&uselang=ar&format=json&limit=3&origin=*"
    },
    "coverage": {
     "sources": [
-     "pnews_hekayat-alnojoom",
-     "pnews_simple-science-video",
-     "pnews_star-stories-video",
-     "pnews_ulum-basita-science"
+     "pnews_english-bel-arabiyy",
+     "pnews_english-bel-arabiyy-video"
     ],
     "external": [
-     "pnews_hekayat-alnojoom",
-     "pnews_simple-science-video",
-     "pnews_star-stories-video",
-     "pnews_ulum-basita-science"
+     "pnews_english-bel-arabiyy",
+     "pnews_english-bel-arabiyy-video"
     ],
     "outlets": [
-     "الجزيرة نت"
+     "ngmalgmahir.com",
+     "المصري اليوم"
     ]
    },
-   "event_age_hours": 57.9,
-   "event_date": "2026-12-07T12:20:39Z",
-   "age_days": 2.41,
+   "event_age_hours": 110.3,
+   "event_date": "2026-12-05T09:50:47Z",
+   "age_days": 4.6,
    "date_basis": "newest publication date among the signals that carried the story; the event's own date is not in the feed"
   },
   {
-   "topic": "ضعف السيولة يدفع مؤشرات البورصة المصرية للتحرك عرضياً",
-   "topic_en": "ضعف السيولة يدفع مؤشرات البورصة المصرية للتحرك عرضياً",
-   "title_ar": "ضعف السيولة يدفع مؤشرات البورصة المصرية للتحرك عرضياً",
-   "field": "money",
-   "score": 40.3,
-   "rank": 28,
-   "route_to": "ashum",
-   "target_blog": "ashum",
+   "topic": "يشرح مدير إدارة الإنشاءات في هانوي سبب حفر الأرصفة ورصفها في نهاية كل عام.",
+   "topic_en": "يشرح مدير إدارة الإنشاءات في هانوي سبب حفر الأرصفة ورصفها في نهاية كل عام.",
+   "title_ar": "يشرح مدير إدارة الإنشاءات في هانوي سبب حفر الأرصفة ورصفها في نهاية كل عام.",
+   "field": "education",
+   "score": 44.7,
+   "rank": 10,
+   "route_to": "architecture-engineer",
+   "target_blog": "architecture-engineer",
    "channel": {
-    "slug": "ashum",
+    "slug": "architecture-engineer",
     "language": "ar",
     "basis": "matched on the topic's own words: ",
     "note": "the Arabic property in the estate that carries this topic; never a language channel and never a property that does not exist yet"
    },
    "search": {
-    "phrase": "ضعف السيولة",
-    "seed": "السيولة",
-    "needle": "ضعف",
+    "phrase": "مدير إدارة",
+    "seed": "إدارة",
+    "needle": "مدير",
     "phrase_probes": [
      {
-      "phrase": "ضعف السيولة",
-      "count": 2,
-      "endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&hl=ar&gl=EG&q=%D8%B6%D8%B9%D9%81%20%D8%A7%D9%84%D8%B3%D9%8A%D9%88%D9%84%D8%A9",
-      "fetched_at": "2026-12-09T22:16:01Z",
+      "phrase": "يشرح مدير",
+      "count": 0,
+      "endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&hl=ar&gl=EG&q=%D9%8A%D8%B4%D8%B1%D8%AD%20%D9%85%D8%AF%D9%8A%D8%B1",
+      "fetched_at": "2026-12-10T00:08:57Z",
       "error": null
      },
      {
-      "phrase": "السيولة يدفع",
-      "count": 0,
-      "endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&hl=ar&gl=EG&q=%D8%A7%D9%84%D8%B3%D9%8A%D9%88%D9%84%D8%A9%20%D9%8A%D8%AF%D9%81%D8%B9",
-      "fetched_at": "2026-12-09T22:16:01Z",
+      "phrase": "مدير إدارة",
+      "count": 10,
+      "endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&hl=ar&gl=EG&q=%D9%85%D8%AF%D9%8A%D8%B1%20%D8%A5%D8%AF%D8%A7%D8%B1%D8%A9",
+      "fetched_at": "2026-12-10T00:08:57Z",
       "error": null
      },
      {
-      "phrase": "يدفع مؤشرات",
-      "count": 0,
-      "endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&hl=ar&gl=EG&q=%D9%8A%D8%AF%D9%81%D8%B9%20%D9%85%D8%A4%D8%B4%D8%B1%D8%A7%D8%AA",
-      "fetched_at": "2026-12-09T22:16:01Z",
+      "phrase": "إدارة الإنشاءات",
+      "count": 10,
+      "endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&hl=ar&gl=EG&q=%D8%A5%D8%AF%D8%A7%D8%B1%D8%A9%20%D8%A7%D9%84%D8%A5%D9%86%D8%B4%D8%A7%D8%A1%D8%A7%D8%AA",
+      "fetched_at": "2026-12-10T00:08:57Z",
       "error": null
      }
     ]
@@ -982,293 +1617,8 @@
     "number": 20,
     "type": "google_youtube_suggest_ar_eg",
     "locale": "ar-EG",
-    "endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&hl=ar&gl=EG&q=%D8%A7%D9%84%D8%B3%D9%8A%D9%88%D9%84%D8%A9",
-    "fetched_at": "2026-12-09T22:16:01Z",
-    "matched": "Google 10 + YouTube 10 completions for the Arabic seed"
-   },
-   "volume_note": "the Arabic demand number: Google Suggest and YouTube Suggest completions for this topic's Arabic seed, read from Egypt",
-   "arabic_volume": {
-    "value": 20,
-    "unit": "suggest_completions",
-    "wikipedia_ar": {
-     "match": null,
-     "entity": null,
-     "basis": null,
-     "why_weak": null,
-     "article": null,
-     "views_7d": null,
-     "views_prev_7d": null,
-     "change_pct": null,
-     "endpoint": null,
-     "fetched_at": "2026-12-09T22:16:09Z",
-     "error": "no name in the headline resolved to an Arabic encyclopedia article through Wikidata"
-    },
-    "google_suggest_ar_eg": {
-     "count": 10,
-     "rank": null,
-     "matched_on": null,
-     "endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&hl=ar&gl=EG&q=%D8%A7%D9%84%D8%B3%D9%8A%D9%88%D9%84%D8%A9",
-     "fetched_at": "2026-12-09T22:16:01Z",
-     "error": null
-    },
-    "youtube_suggest_ar_eg": {
-     "count": 10,
-     "rank": null,
-     "matched_on": null,
-     "endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&ds=yt&hl=ar&gl=EG&q=%D8%A7%D9%84%D8%B3%D9%8A%D9%88%D9%84%D8%A9",
-     "fetched_at": "2026-12-09T22:16:03Z",
-     "error": null
-    },
-    "locale": "ar-EG",
-    "note": "the value is the Google plus YouTube completions for the Arabic seed read from Egypt, because that number is tied to the topic itself. wikipedia_ar carries the Arabic encyclopedia reads beside it with the article they were read from and its own match: strong when the article carries a word from the subject position of the headline, weak when it is a look-alike."
-   },
-   "match": "strong",
-   "match_basis": "the number is the Arabic Suggest count for the topic's own seed: Google and YouTube complete it 20 way(s) from Egypt",
-   "suggest": {
-    "locales_probed": [
-     "ar-EG",
-     "ar-SA",
-     "en-US",
-     "es-ES",
-     "de-DE",
-     "tr-TR",
-     "fr-FR",
-     "pt-BR"
-    ],
-    "locales_demanding": [],
-    "by_locale": {
-     "ar-EG": {
-      "count": 10,
-      "rank": null,
-      "matched_on": null,
-      "in_locale_script": false,
-      "top": "السيولة في الدم",
-      "endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&hl=ar&gl=EG&q=%D8%A7%D9%84%D8%B3%D9%8A%D9%88%D9%84%D8%A9",
-      "fetched_at": "2026-12-09T22:16:01Z",
-      "error": null
-     },
-     "ar-SA": {
-      "count": 10,
-      "rank": null,
-      "matched_on": null,
-      "in_locale_script": false,
-      "top": "السيولة",
-      "endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&hl=ar&gl=SA&q=%D8%A7%D9%84%D8%B3%D9%8A%D9%88%D9%84%D8%A9",
-      "fetched_at": "2026-12-09T22:16:02Z",
-      "error": null
-     },
-     "en-US": {
-      "count": 10,
-      "rank": null,
-      "matched_on": null,
-      "in_locale_script": false,
-      "top": "السيولة",
-      "endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&hl=en&gl=US&q=%D8%A7%D9%84%D8%B3%D9%8A%D9%88%D9%84%D8%A9",
-      "fetched_at": "2026-12-09T22:16:02Z",
-      "error": null
-     },
-     "es-ES": {
-      "count": 10,
-      "rank": null,
-      "matched_on": null,
-      "in_locale_script": false,
-      "top": "السيولة",
-      "endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&hl=es&gl=ES&q=%D8%A7%D9%84%D8%B3%D9%8A%D9%88%D9%84%D8%A9",
-      "fetched_at": "2026-12-09T22:16:02Z",
-      "error": null
-     },
-     "de-DE": {
-      "count": 10,
-      "rank": null,
-      "matched_on": null,
-      "in_locale_script": false,
-      "top": "السيولة",
-      "endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&hl=de&gl=DE&q=%D8%A7%D9%84%D8%B3%D9%8A%D9%88%D9%84%D8%A9",
-      "fetched_at": "2026-12-09T22:16:02Z",
-      "error": null
-     },
-     "tr-TR": {
-      "count": 10,
-      "rank": null,
-      "matched_on": null,
-      "in_locale_script": false,
-      "top": "السيولة",
-      "endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&hl=tr&gl=TR&q=%D8%A7%D9%84%D8%B3%D9%8A%D9%88%D9%84%D8%A9",
-      "fetched_at": "2026-12-09T22:16:02Z",
-      "error": null
-     },
-     "fr-FR": {
-      "count": 10,
-      "rank": null,
-      "matched_on": null,
-      "in_locale_script": false,
-      "top": "السيولة",
-      "endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&hl=fr&gl=FR&q=%D8%A7%D9%84%D8%B3%D9%8A%D9%88%D9%84%D8%A9",
-      "fetched_at": "2026-12-09T22:16:03Z",
-      "error": null
-     },
-     "pt-BR": {
-      "count": 10,
-      "rank": null,
-      "matched_on": null,
-      "in_locale_script": false,
-      "top": "السيولة",
-      "endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&hl=pt&gl=BR&q=%D8%A7%D9%84%D8%B3%D9%8A%D9%88%D9%84%D8%A9",
-      "fetched_at": "2026-12-09T22:16:03Z",
-      "error": null
-     }
-    },
-    "note": "a locale counts when Google completes the seed to this topic in that locale's own script; rank is the completion's position, 1 is first"
-   },
-   "youtube_suggest": {
-    "count": 10,
-    "rank": null,
-    "matched_on": null,
-    "endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&ds=yt&hl=ar&gl=EG&q=%D8%A7%D9%84%D8%B3%D9%8A%D9%88%D9%84%D8%A9",
-    "fetched_at": "2026-12-09T22:16:03Z",
-    "error": null
-   },
-   "demand_locales": [],
-   "attention": {
-    "views_7d": null,
-    "article": null,
-    "lang": null,
-    "days": 7,
-    "probed": null,
-    "endpoint": null,
-    "search_endpoint": null,
-    "fetched_at": "2026-12-09T22:16:09Z",
-    "error": "no name in the headline resolved to an Arabic encyclopedia article through Wikidata"
-   },
-   "attention_note": null,
-   "direction": {
-    "signal_score": 40.3,
-    "pattern": "unknown",
-    "sustained": 45.0,
-    "basis": "our own score and the sustained component; pattern is the run history",
-    "endpoint": "https://msalah3003-blip.github.io/data/trends/latest.json",
-    "fetched_at": "2026-12-09T22:16:10Z"
-   },
-   "competition": {
-    "outlets_covering": 4,
-    "saturation": "thin",
-    "score": 24,
-    "news_results_for_phrase": 68,
-    "news_results_cap": 100,
-    "news_results_note": "a loose phrase match from the Arabic news search, not verified answers; the RSS page holds at most 100 items, so 100 means 100 or more; saturation is read from the outlet count",
-    "endpoint": "https://news.google.com/rss/search?q=%22%D8%B6%D8%B9%D9%81%20%D8%A7%D9%84%D8%B3%D9%8A%D9%88%D9%84%D8%A9%22&hl=ar&gl=EG&ceid=EG:ar",
-    "fetched_at": "2026-12-09T22:16:09Z",
-    "error": null
-   },
-   "opportunity": null,
-   "question_ar": "إيه اللي بيحصل في «ضعف السيولة يدفع مؤشرات البورصة المصرية للتحرك عرضياً» وإيه اللي لسه مش معروف؟",
-   "question_kind": "template",
-   "questions_seen": [],
-   "why_it_can_rank": "Google completes «السيولة» to a query with «ضعف» in 0 of 8 locales probed; 4 outlets covered it in 24h; on the Arabic surface Google and YouTube complete the seed 20 way(s) from Egypt",
-   "unavailable": [
-    "google_trends_traffic: no traffic figure for this query in the geographies read",
-    "suggestions: no locale completed the seed to this topic in its own script",
-    "question: no suggestion came back, so the row carries a template question",
-    "youtube_suggest: no completion carrying the topic on the video surface",
-    "attention: no name in the headline resolved to an Arabic encyclopedia article through Wikidata"
-   ],
-   "source_url": "https://news.google.com/rss/search?q=%22%D8%B4%D8%B1%D8%A7%D8%A1%20%D8%A3%D8%B3%D9%87%D9%85%22%20OR%20%22%D8%A7%D9%84%D8%A8%D9%88%D8%B1%D8%B5%D8%A9%22&hl=ar&gl=EG&ceid=EG:ar",
-   "source_url_kind": "feed",
-   "source": "our list",
-   "yt_recent": {
-    "phrase": "ضعف السيولة",
-    "endpoint": "https://www.youtube.com/results?search_query=%D8%B6%D8%B9%D9%81%20%D8%A7%D9%84%D8%B3%D9%8A%D9%88%D9%84%D8%A9&hl=ar&gl=EG&sp=EgIIAw%3D%3D",
-    "fetched_at": "2026-12-09T22:16:10Z",
-    "window_days": 7,
-    "pages": 2,
-    "videos_7d": 23,
-    "views_median_7d": 3356,
-    "views_sum_7d": 319278,
-    "top_share_7d": 0.411,
-    "newest_age_hours": 1.0,
-    "result_count_7d": 431,
-    "title_series_share": 0.043,
-    "top_channel_share": 0.217,
-    "error": null,
-    "note": "search filtered to uploads from the last seven days, first page and the page after it; each result's own date is read too, so nothing older enters. Median views rank the row, the sum is kept for the reading only, and the series share says whether the week is one title skeleton repeated.",
-    "top_channel": "اقتصاد ونص"
-   },
-   "demand_axis": "yt_recent",
-   "seed_entity": {
-    "name": "ضعف السيولة",
-    "qid": null,
-    "label": null,
-    "kind": null,
-    "label_match": null,
-    "instance_of": [],
-    "wikidata_endpoint": "https://www.wikidata.org/w/api.php?action=wbsearchentities&search=%D8%B6%D8%B9%D9%81%20%D8%A7%D9%84%D8%B3%D9%8A%D9%88%D9%84%D8%A9&language=ar&uselang=ar&format=json&limit=3&origin=*"
-   },
-   "coverage": {
-    "sources": [
-     "pnews_ashum"
-    ],
-    "external": [
-     "pnews_ashum"
-    ],
-    "outlets": [
-     "العربية"
-    ]
-   },
-   "event_age_hours": 9.4,
-   "event_date": "2026-12-09T12:52:11Z",
-   "age_days": 0.39,
-   "date_basis": "newest publication date among the signals that carried the story; the event's own date is not in the feed"
-  },
-  {
-   "topic": "اختتام قمة الطب الدقيق ومستقبل علوم الجينوم 2026",
-   "topic_en": "اختتام قمة الطب الدقيق ومستقبل علوم الجينوم 2026",
-   "title_ar": "اختتام قمة الطب الدقيق ومستقبل علوم الجينوم 2026",
-   "field": "health",
-   "score": 40.5,
-   "rank": 26,
-   "route_to": "ulum-basita-science",
-   "target_blog": "ulum-basita-science",
-   "channel": {
-    "slug": "ulum-basita-science",
-    "language": "ar",
-    "basis": "matched on the topic's own words: ",
-    "note": "the Arabic property in the estate that carries this topic; never a language channel and never a property that does not exist yet"
-   },
-   "search": {
-    "phrase": "قمة الطب",
-    "seed": "الطب",
-    "needle": "قمة",
-    "phrase_probes": [
-     {
-      "phrase": "اختتام قمة",
-      "count": 0,
-      "endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&hl=ar&gl=EG&q=%D8%A7%D8%AE%D8%AA%D8%AA%D8%A7%D9%85%20%D9%82%D9%85%D8%A9",
-      "fetched_at": "2026-12-09T22:15:41Z",
-      "error": null
-     },
-     {
-      "phrase": "قمة الطب",
-      "count": 10,
-      "endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&hl=ar&gl=EG&q=%D9%82%D9%85%D8%A9%20%D8%A7%D9%84%D8%B7%D8%A8",
-      "fetched_at": "2026-12-09T22:15:41Z",
-      "error": null
-     },
-     {
-      "phrase": "الطب الدقيق",
-      "count": 10,
-      "endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&hl=ar&gl=EG&q=%D8%A7%D9%84%D8%B7%D8%A8%20%D8%A7%D9%84%D8%AF%D9%82%D9%8A%D9%82",
-      "fetched_at": "2026-12-09T22:15:41Z",
-      "error": null
-     }
-    ]
-   },
-   "volume": {
-    "value": 20,
-    "number": 20,
-    "type": "google_youtube_suggest_ar_eg",
-    "locale": "ar-EG",
-    "endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&hl=ar&gl=EG&q=%D8%A7%D9%84%D8%B7%D8%A8",
-    "fetched_at": "2026-12-09T22:15:41Z",
+    "endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&hl=ar&gl=EG&q=%D8%A5%D8%AF%D8%A7%D8%B1%D8%A9",
+    "fetched_at": "2026-12-10T00:08:57Z",
     "matched": "Google 10 + YouTube 10 completions for the Arabic seed"
    },
    "volume_note": "the Arabic demand number: Google Suggest and YouTube Suggest completions for this topic's Arabic seed, read from Egypt",
@@ -1278,38 +1628,38 @@
     "wikipedia_ar": {
      "match": "weak",
      "entity": {
-      "name": "الطب الدقيق",
-      "qid": "Q2072214",
-      "label": "طب شخصي",
-      "label_match": "other",
-      "description": "نموذج طبي يفصل الناس إلى مجموعات مختلفة",
-      "wikidata_endpoint": "https://www.wikidata.org/w/api.php?action=wbsearchentities&search=%D8%A7%D9%84%D8%B7%D8%A8%20%D8%A7%D9%84%D8%AF%D9%82%D9%8A%D9%82&language=ar&uselang=ar&format=json&limit=3&origin=*",
-      "entity_endpoint": "https://www.wikidata.org/w/api.php?action=wbgetentities&ids=Q2072214&props=sitelinks|descriptions|labels&sitefilter=arwiki&format=json&origin=*"
+      "name": "مدير إدارة",
+      "qid": "Q15623718",
+      "label": "مدير إدارة الأعمال الصغيرة",
+      "label_match": "prefix",
+      "description": "U.S. federal government official",
+      "wikidata_endpoint": "https://www.wikidata.org/w/api.php?action=wbsearchentities&search=%D9%85%D8%AF%D9%8A%D8%B1%20%D8%A5%D8%AF%D8%A7%D8%B1%D8%A9&language=ar&uselang=ar&format=json&limit=3&origin=*",
+      "entity_endpoint": "https://www.wikidata.org/w/api.php?action=wbgetentities&ids=Q15623718&props=sitelinks|descriptions|labels&sitefilter=arwiki&format=json&origin=*"
      },
-     "basis": "the article of the entity Wikidata resolved from «الطب الدقيق», whose label is not exactly the name",
-     "why_weak": "Wikidata resolved «الطب الدقيق» to «طب شخصي», which is not the same name, so the number stays weak",
-     "article": "طب شخصي",
+     "basis": "the article of the entity Wikidata resolved from «مدير إدارة», whose label is not exactly the name",
+     "why_weak": "Wikidata resolved «مدير إدارة» to «مدير إدارة الأعمال الصغيرة», which is not the same name, so the number stays weak",
+     "article": "مدير إدارة الأعمال الصغيرة",
      "views_7d": 8,
      "views_prev_7d": null,
-     "change_pct": 0.0,
-     "endpoint": "https://wikimedia.org/api/rest_v1/metrics/pageviews/per-article/ar.wikipedia/all-access/user/%D8%B7%D8%A8_%D8%B4%D8%AE%D8%B5%D9%8A/daily/20261125/20261209",
-     "fetched_at": "2026-12-09T22:15:50Z",
+     "change_pct": 60.0,
+     "endpoint": "https://wikimedia.org/api/rest_v1/metrics/pageviews/per-article/ar.wikipedia/all-access/user/%D9%85%D8%AF%D9%8A%D8%B1_%D8%A5%D8%AF%D8%A7%D8%B1%D8%A9_%D8%A7%D9%84%D8%A3%D8%B9%D9%85%D8%A7%D9%84_%D8%A7%D9%84%D8%B5%D8%BA%D9%8A%D8%B1%D8%A9/daily/20261126/20261210",
+     "fetched_at": "2026-12-10T00:09:05Z",
      "error": null
     },
     "google_suggest_ar_eg": {
      "count": 10,
      "rank": null,
      "matched_on": null,
-     "endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&hl=ar&gl=EG&q=%D8%A7%D9%84%D8%B7%D8%A8",
-     "fetched_at": "2026-12-09T22:15:41Z",
+     "endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&hl=ar&gl=EG&q=%D8%A5%D8%AF%D8%A7%D8%B1%D8%A9",
+     "fetched_at": "2026-12-10T00:08:57Z",
      "error": null
     },
     "youtube_suggest_ar_eg": {
      "count": 10,
      "rank": null,
      "matched_on": null,
-     "endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&ds=yt&hl=ar&gl=EG&q=%D8%A7%D9%84%D8%B7%D8%A8",
-     "fetched_at": "2026-12-09T22:15:43Z",
+     "endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&ds=yt&hl=ar&gl=EG&q=%D8%A5%D8%AF%D8%A7%D8%B1%D8%A9",
+     "fetched_at": "2026-12-10T00:08:59Z",
      "error": null
     },
     "locale": "ar-EG",
@@ -1335,9 +1685,9 @@
       "rank": null,
       "matched_on": null,
       "in_locale_script": false,
-      "top": "الطبلاوي",
-      "endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&hl=ar&gl=EG&q=%D8%A7%D9%84%D8%B7%D8%A8",
-      "fetched_at": "2026-12-09T22:15:41Z",
+      "top": "إدارة التجنيد والتعبئة استعلام",
+      "endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&hl=ar&gl=EG&q=%D8%A5%D8%AF%D8%A7%D8%B1%D8%A9",
+      "fetched_at": "2026-12-10T00:08:57Z",
       "error": null
      },
      "ar-SA": {
@@ -1345,9 +1695,9 @@
       "rank": null,
       "matched_on": null,
       "in_locale_script": false,
-      "top": "الطبي الدولي",
-      "endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&hl=ar&gl=SA&q=%D8%A7%D9%84%D8%B7%D8%A8",
-      "fetched_at": "2026-12-09T22:15:41Z",
+      "top": "إدارة الموارد البشرية",
+      "endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&hl=ar&gl=SA&q=%D8%A5%D8%AF%D8%A7%D8%B1%D8%A9",
+      "fetched_at": "2026-12-10T00:08:57Z",
       "error": null
      },
      "en-US": {
@@ -1355,9 +1705,9 @@
       "rank": null,
       "matched_on": null,
       "in_locale_script": false,
-      "top": "الطبيب المعجزة",
-      "endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&hl=en&gl=US&q=%D8%A7%D9%84%D8%B7%D8%A8",
-      "fetched_at": "2026-12-09T22:15:42Z",
+      "top": "إدارة التنفيذ القضائي",
+      "endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&hl=en&gl=US&q=%D8%A5%D8%AF%D8%A7%D8%B1%D8%A9",
+      "fetched_at": "2026-12-10T00:08:57Z",
       "error": null
      },
      "es-ES": {
@@ -1365,9 +1715,9 @@
       "rank": null,
       "matched_on": null,
       "in_locale_script": false,
-      "top": "الطبيب المعجزة",
-      "endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&hl=es&gl=ES&q=%D8%A7%D9%84%D8%B7%D8%A8",
-      "fetched_at": "2026-12-09T22:15:42Z",
+      "top": "إدارة الجمارك والضرائب غير المباشرة",
+      "endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&hl=es&gl=ES&q=%D8%A5%D8%AF%D8%A7%D8%B1%D8%A9",
+      "fetched_at": "2026-12-10T00:08:58Z",
       "error": null
      },
      "de-DE": {
@@ -1375,9 +1725,9 @@
       "rank": null,
       "matched_on": null,
       "in_locale_script": false,
-      "top": "الطبيب المعجزة",
-      "endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&hl=de&gl=DE&q=%D8%A7%D9%84%D8%B7%D8%A8",
-      "fetched_at": "2026-12-09T22:15:42Z",
+      "top": "إدارة الهجرة والجوازات السورية دمشق",
+      "endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&hl=de&gl=DE&q=%D8%A5%D8%AF%D8%A7%D8%B1%D8%A9",
+      "fetched_at": "2026-12-10T00:08:58Z",
       "error": null
      },
      "tr-TR": {
@@ -1385,9 +1735,9 @@
       "rank": null,
       "matched_on": null,
       "in_locale_script": false,
-      "top": "الطبقات الكبرى",
-      "endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&hl=tr&gl=TR&q=%D8%A7%D9%84%D8%B7%D8%A8",
-      "fetched_at": "2026-12-09T22:15:42Z",
+      "top": "إدارة الهجرة في تركيا",
+      "endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&hl=tr&gl=TR&q=%D8%A5%D8%AF%D8%A7%D8%B1%D8%A9",
+      "fetched_at": "2026-12-10T00:08:58Z",
       "error": null
      },
      "fr-FR": {
@@ -1395,9 +1745,9 @@
       "rank": null,
       "matched_on": null,
       "in_locale_script": false,
-      "top": "الطبيب المعجزة",
-      "endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&hl=fr&gl=FR&q=%D8%A7%D9%84%D8%B7%D8%A8",
-      "fetched_at": "2026-12-09T22:15:42Z",
+      "top": "إدارة الموارد البشرية",
+      "endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&hl=fr&gl=FR&q=%D8%A5%D8%AF%D8%A7%D8%B1%D8%A9",
+      "fetched_at": "2026-12-10T00:08:58Z",
       "error": null
      },
      "pt-BR": {
@@ -1405,9 +1755,9 @@
       "rank": null,
       "matched_on": null,
       "in_locale_script": false,
-      "top": "الطبيب المعجزة",
-      "endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&hl=pt&gl=BR&q=%D8%A7%D9%84%D8%B7%D8%A8",
-      "fetched_at": "2026-12-09T22:15:43Z",
+      "top": "إدارة التجنيد والتعبئة استعلام",
+      "endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&hl=pt&gl=BR&q=%D8%A5%D8%AF%D8%A7%D8%B1%D8%A9",
+      "fetched_at": "2026-12-10T00:08:58Z",
       "error": null
      }
     },
@@ -1417,102 +1767,105 @@
     "count": 10,
     "rank": null,
     "matched_on": null,
-    "endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&ds=yt&hl=ar&gl=EG&q=%D8%A7%D9%84%D8%B7%D8%A8",
-    "fetched_at": "2026-12-09T22:15:43Z",
+    "endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&ds=yt&hl=ar&gl=EG&q=%D8%A5%D8%AF%D8%A7%D8%B1%D8%A9",
+    "fetched_at": "2026-12-10T00:08:59Z",
     "error": null
    },
    "demand_locales": [],
    "attention": {
     "views_7d": 8,
-    "article": "طب شخصي",
+    "article": "مدير إدارة الأعمال الصغيرة",
     "lang": "ar",
     "days": 14,
     "probed": null,
-    "endpoint": "https://wikimedia.org/api/rest_v1/metrics/pageviews/per-article/ar.wikipedia/all-access/user/%D8%B7%D8%A8_%D8%B4%D8%AE%D8%B5%D9%8A/daily/20261125/20261209",
+    "endpoint": "https://wikimedia.org/api/rest_v1/metrics/pageviews/per-article/ar.wikipedia/all-access/user/%D9%85%D8%AF%D9%8A%D8%B1_%D8%A5%D8%AF%D8%A7%D8%B1%D8%A9_%D8%A7%D9%84%D8%A3%D8%B9%D9%85%D8%A7%D9%84_%D8%A7%D9%84%D8%B5%D8%BA%D9%8A%D8%B1%D8%A9/daily/20261126/20261210",
     "search_endpoint": null,
-    "fetched_at": "2026-12-09T22:15:50Z",
+    "fetched_at": "2026-12-10T00:09:05Z",
     "error": null
    },
    "attention_note": null,
    "direction": {
-    "signal_score": 40.5,
+    "signal_score": 44.7,
     "pattern": "unknown",
     "sustained": 45.0,
     "basis": "our own score and the sustained component; pattern is the run history",
     "endpoint": "https://msalah3003-blip.github.io/data/trends/latest.json",
-    "fetched_at": "2026-12-09T22:15:50Z"
+    "fetched_at": "2026-12-10T00:09:06Z"
    },
    "competition": {
-    "outlets_covering": 5,
-    "saturation": "some coverage",
-    "score": 30,
-    "news_results_for_phrase": 33,
+    "outlets_covering": 1,
+    "saturation": "thin",
+    "score": 6,
+    "news_results_for_phrase": 100,
     "news_results_cap": 100,
     "news_results_note": "a loose phrase match from the Arabic news search, not verified answers; the RSS page holds at most 100 items, so 100 means 100 or more; saturation is read from the outlet count",
-    "endpoint": "https://news.google.com/rss/search?q=%22%D9%82%D9%85%D8%A9%20%D8%A7%D9%84%D8%B7%D8%A8%22&hl=ar&gl=EG&ceid=EG:ar",
-    "fetched_at": "2026-12-09T22:15:50Z",
+    "endpoint": "https://news.google.com/rss/search?q=%22%D9%85%D8%AF%D9%8A%D8%B1%20%D8%A5%D8%AF%D8%A7%D8%B1%D8%A9%22&hl=ar&gl=EG&ceid=EG:ar",
+    "fetched_at": "2026-12-10T00:09:06Z",
     "error": null
    },
    "opportunity": null,
-   "question_ar": "إيه اللي بيحصل في «اختتام قمة الطب الدقيق ومستقبل علوم الجينوم 2026» وإيه اللي لسه مش معروف؟",
+   "question_ar": "إيه اللي بيحصل في «يشرح مدير إدارة الإنشاءات في هانوي سبب حفر الأرصفة ورصفها في نهاية كل عام.» وإيه اللي لسه مش معروف؟",
    "question_kind": "template",
    "questions_seen": [],
-   "why_it_can_rank": "Google completes «الطب» to a query with «قمة» in 0 of 8 locales probed; 5 outlets covered it in 24h; the ar article «طب شخصي» was read 8 times in 14 days; on the Arabic surface Google and YouTube complete the seed 20 way(s) from Egypt",
+   "why_it_can_rank": "Google completes «إدارة» to a query with «مدير» in 0 of 8 locales probed; 1 outlets covered it in 24h; the ar article «مدير إدارة الأعمال الصغيرة» was read 8 times in 14 days; on the Arabic surface Google and YouTube complete the seed 20 way(s) from Egypt",
    "unavailable": [
     "google_trends_traffic: no traffic figure for this query in the geographies read",
     "suggestions: no locale completed the seed to this topic in its own script",
     "question: no suggestion came back, so the row carries a template question",
     "youtube_suggest: no completion carrying the topic on the video surface"
    ],
-   "source_url": "https://news.google.com/rss/search?q=%22%D8%B9%D9%84%D9%88%D9%85%22%20OR%20%22%D9%81%D9%8A%D8%B2%D9%8A%D8%A7%D8%A1%22%20OR%20%22science%22&hl=ar&gl=EG&ceid=EG:ar",
+   "source_url": "https://news.google.com/rss/search?q=%22%D8%B4%D8%B1%D8%AD%22%20OR%20%22%D8%A5%D8%B2%D8%A7%D9%8A%20%D8%A8%D9%8A%D8%B4%D8%AA%D8%BA%D9%84%22%20OR%20%22science%22&hl=ar&gl=EG&ceid=EG:ar",
    "source_url_kind": "feed",
    "source": "our list",
    "yt_recent": {
-    "phrase": "قمة الطب",
-    "endpoint": "https://www.youtube.com/results?search_query=%D9%82%D9%85%D8%A9%20%D8%A7%D9%84%D8%B7%D8%A8&hl=ar&gl=EG&sp=EgIIAw%3D%3D",
-    "fetched_at": "2026-12-09T22:15:50Z",
+    "phrase": "مدير إدارة",
+    "endpoint": "https://www.youtube.com/results?search_query=%D9%85%D8%AF%D9%8A%D8%B1%20%D8%A5%D8%AF%D8%A7%D8%B1%D8%A9&hl=ar&gl=EG&sp=EgIIAw%3D%3D",
+    "fetched_at": "2026-12-10T00:09:06Z",
     "window_days": 7,
     "pages": 2,
-    "videos_7d": 31,
-    "views_median_7d": 862,
-    "views_sum_7d": 343566,
-    "top_share_7d": 0.291,
-    "newest_age_hours": 3.0,
-    "result_count_7d": 691,
-    "title_series_share": 0.032,
-    "top_channel_share": 0.065,
+    "videos_7d": 6,
+    "views_median_7d": 817,
+    "views_sum_7d": 120011,
+    "top_share_7d": 0.971,
+    "newest_age_hours": 8.0,
+    "result_count_7d": 190082,
+    "title_series_share": 0.167,
+    "top_channel_share": 0.167,
     "error": null,
     "note": "search filtered to uploads from the last seven days, first page and the page after it; each result's own date is read too, so nothing older enters. Median views rank the row, the sum is kept for the reading only, and the series share says whether the week is one title skeleton repeated.",
-    "top_channel": "Forbes"
+    "top_channel": "Oman News Center مركز الأخبار"
    },
    "demand_axis": "yt_recent",
    "seed_entity": {
-    "name": "قمة الطب",
-    "qid": null,
-    "label": null,
+    "name": "مدير إدارة",
+    "qid": "Q15623718",
+    "label": "مدير إدارة الأعمال الصغيرة",
     "kind": null,
-    "label_match": null,
-    "instance_of": [],
-    "wikidata_endpoint": "https://www.wikidata.org/w/api.php?action=wbsearchentities&search=%D9%82%D9%85%D8%A9%20%D8%A7%D9%84%D8%B7%D8%A8&language=ar&uselang=ar&format=json&limit=3&origin=*"
+    "label_match": "prefix",
+    "instance_of": [
+     "Q4164871",
+     "Q294414"
+    ],
+    "wikidata_endpoint": "https://www.wikidata.org/w/api.php?action=wbsearchentities&search=%D9%85%D8%AF%D9%8A%D8%B1%20%D8%A5%D8%AF%D8%A7%D8%B1%D8%A9&language=ar&uselang=ar&format=json&limit=3&origin=*"
    },
    "coverage": {
     "sources": [
-     "pnews_mostaqbal-alalam",
-     "pnews_simple-science-video",
-     "pnews_ulum-basita-science"
+     "pnews_sharh-bebasata",
+     "pnews_sharh-bebasata-video",
+     "pnews_simple-explainers"
     ],
     "external": [
-     "pnews_mostaqbal-alalam",
-     "pnews_simple-science-video",
-     "pnews_ulum-basita-science"
+     "pnews_sharh-bebasata",
+     "pnews_sharh-bebasata-video",
+     "pnews_simple-explainers"
     ],
     "outlets": [
-     "جريدة الشرق"
+     "Vietnam.vn"
     ]
    },
-   "event_age_hours": 3.7,
-   "event_date": "2026-12-09T18:33:51Z",
-   "age_days": 0.15,
+   "event_age_hours": 14.4,
+   "event_date": "2026-12-09T09:45:07Z",
+   "age_days": 0.6,
    "date_basis": "newest publication date among the signals that carried the story; the event's own date is not in the feed"
   },
   {
@@ -1521,7 +1874,7 @@
    "title_ar": "«الصحة» تكشف تفاصيل مبادرة «نور صغير» للكشف المبكر وعلاج أورام الأطفال",
    "field": "health",
    "score": 44.0,
-   "rank": 12,
+   "rank": 11,
    "route_to": "little-hearts-world-tv",
    "target_blog": "little-hearts-world-tv",
    "channel": {
@@ -1539,21 +1892,21 @@
       "phrase": "الصحة تكشف",
       "count": 0,
       "endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&hl=ar&gl=EG&q=%D8%A7%D9%84%D8%B5%D8%AD%D8%A9%20%D8%AA%D9%83%D8%B4%D9%81",
-      "fetched_at": "2026-12-09T22:14:39Z",
+      "fetched_at": "2026-12-10T00:09:07Z",
       "error": null
      },
      {
       "phrase": "تكشف مبادرة",
       "count": 0,
       "endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&hl=ar&gl=EG&q=%D8%AA%D9%83%D8%B4%D9%81%20%D9%85%D8%A8%D8%A7%D8%AF%D8%B1%D8%A9",
-      "fetched_at": "2026-12-09T22:14:40Z",
+      "fetched_at": "2026-12-10T00:09:07Z",
       "error": null
      },
      {
       "phrase": "مبادرة نور",
       "count": 10,
       "endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&hl=ar&gl=EG&q=%D9%85%D8%A8%D8%A7%D8%AF%D8%B1%D8%A9%20%D9%86%D9%88%D8%B1",
-      "fetched_at": "2026-12-09T22:14:40Z",
+      "fetched_at": "2026-12-10T00:09:07Z",
       "error": null
      }
     ]
@@ -1564,7 +1917,7 @@
     "type": "google_youtube_suggest_ar_eg",
     "locale": "ar-EG",
     "endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&hl=ar&gl=EG&q=%D9%85%D8%A8%D8%A7%D8%AF%D8%B1%D8%A9",
-    "fetched_at": "2026-12-09T22:14:40Z",
+    "fetched_at": "2026-12-10T00:09:07Z",
     "matched": "Google 10 + YouTube 10 completions for the Arabic seed"
    },
    "volume_note": "the Arabic demand number: Google Suggest and YouTube Suggest completions for this topic's Arabic seed, read from Egypt",
@@ -1581,7 +1934,7 @@
      "views_prev_7d": null,
      "change_pct": null,
      "endpoint": null,
-     "fetched_at": "2026-12-09T22:14:48Z",
+     "fetched_at": "2026-12-10T00:09:07Z",
      "error": "no name in the headline resolved to an Arabic encyclopedia article through Wikidata"
     },
     "google_suggest_ar_eg": {
@@ -1589,7 +1942,7 @@
      "rank": null,
      "matched_on": null,
      "endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&hl=ar&gl=EG&q=%D9%85%D8%A8%D8%A7%D8%AF%D8%B1%D8%A9",
-     "fetched_at": "2026-12-09T22:14:40Z",
+     "fetched_at": "2026-12-10T00:09:07Z",
      "error": null
     },
     "youtube_suggest_ar_eg": {
@@ -1597,7 +1950,7 @@
      "rank": null,
      "matched_on": null,
      "endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&ds=yt&hl=ar&gl=EG&q=%D9%85%D8%A8%D8%A7%D8%AF%D8%B1%D8%A9",
-     "fetched_at": "2026-12-09T22:14:42Z",
+     "fetched_at": "2026-12-10T00:09:07Z",
      "error": null
     },
     "locale": "ar-EG",
@@ -1625,7 +1978,7 @@
       "in_locale_script": false,
       "top": "مبادرة احلال السيارات 2026",
       "endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&hl=ar&gl=EG&q=%D9%85%D8%A8%D8%A7%D8%AF%D8%B1%D8%A9",
-      "fetched_at": "2026-12-09T22:14:40Z",
+      "fetched_at": "2026-12-10T00:09:07Z",
       "error": null
      },
      "ar-SA": {
@@ -1635,7 +1988,7 @@
       "in_locale_script": false,
       "top": "مبادرة استرداد",
       "endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&hl=ar&gl=SA&q=%D9%85%D8%A8%D8%A7%D8%AF%D8%B1%D8%A9",
-      "fetched_at": "2026-12-09T22:14:40Z",
+      "fetched_at": "2026-12-10T00:09:07Z",
       "error": null
      },
      "en-US": {
@@ -1645,7 +1998,7 @@
       "in_locale_script": false,
       "top": "مبادرة وطن",
       "endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&hl=en&gl=US&q=%D9%85%D8%A8%D8%A7%D8%AF%D8%B1%D8%A9",
-      "fetched_at": "2026-12-09T22:14:40Z",
+      "fetched_at": "2026-12-10T00:09:07Z",
       "error": null
      },
      "es-ES": {
@@ -1655,7 +2008,7 @@
       "in_locale_script": false,
       "top": "مبادرة احلال السيارات 2026",
       "endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&hl=es&gl=ES&q=%D9%85%D8%A8%D8%A7%D8%AF%D8%B1%D8%A9",
-      "fetched_at": "2026-12-09T22:14:41Z",
+      "fetched_at": "2026-12-10T00:09:07Z",
       "error": null
      },
      "de-DE": {
@@ -1665,7 +2018,7 @@
       "in_locale_script": false,
       "top": "مبادرة وطن",
       "endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&hl=de&gl=DE&q=%D9%85%D8%A8%D8%A7%D8%AF%D8%B1%D8%A9",
-      "fetched_at": "2026-12-09T22:14:41Z",
+      "fetched_at": "2026-12-10T00:09:07Z",
       "error": null
      },
      "tr-TR": {
@@ -1675,7 +2028,7 @@
       "in_locale_script": false,
       "top": "مبادرة وطن",
       "endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&hl=tr&gl=TR&q=%D9%85%D8%A8%D8%A7%D8%AF%D8%B1%D8%A9",
-      "fetched_at": "2026-12-09T22:14:41Z",
+      "fetched_at": "2026-12-10T00:09:07Z",
       "error": null
      },
      "fr-FR": {
@@ -1685,7 +2038,7 @@
       "in_locale_script": false,
       "top": "مبادرة بالفرنسية",
       "endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&hl=fr&gl=FR&q=%D9%85%D8%A8%D8%A7%D8%AF%D8%B1%D8%A9",
-      "fetched_at": "2026-12-09T22:14:41Z",
+      "fetched_at": "2026-12-10T00:09:07Z",
       "error": null
      },
      "pt-BR": {
@@ -1695,7 +2048,7 @@
       "in_locale_script": false,
       "top": "مبادرة احلال السيارات 2026",
       "endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&hl=pt&gl=BR&q=%D9%85%D8%A8%D8%A7%D8%AF%D8%B1%D8%A9",
-      "fetched_at": "2026-12-09T22:14:41Z",
+      "fetched_at": "2026-12-10T00:09:07Z",
       "error": null
      }
     },
@@ -1706,7 +2059,7 @@
     "rank": null,
     "matched_on": null,
     "endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&ds=yt&hl=ar&gl=EG&q=%D9%85%D8%A8%D8%A7%D8%AF%D8%B1%D8%A9",
-    "fetched_at": "2026-12-09T22:14:42Z",
+    "fetched_at": "2026-12-10T00:09:07Z",
     "error": null
    },
    "demand_locales": [],
@@ -1718,7 +2071,7 @@
     "probed": null,
     "endpoint": null,
     "search_endpoint": null,
-    "fetched_at": "2026-12-09T22:14:48Z",
+    "fetched_at": "2026-12-10T00:09:07Z",
     "error": "no name in the headline resolved to an Arabic encyclopedia article through Wikidata"
    },
    "attention_note": null,
@@ -1728,7 +2081,7 @@
     "sustained": 45.0,
     "basis": "our own score and the sustained component; pattern is the run history",
     "endpoint": "https://msalah3003-blip.github.io/data/trends/latest.json",
-    "fetched_at": "2026-12-09T22:14:48Z"
+    "fetched_at": "2026-12-10T00:09:07Z"
    },
    "competition": {
     "outlets_covering": 12,
@@ -1738,7 +2091,7 @@
     "news_results_cap": 100,
     "news_results_note": "a loose phrase match from the Arabic news search, not verified answers; the RSS page holds at most 100 items, so 100 means 100 or more; saturation is read from the outlet count",
     "endpoint": "https://news.google.com/rss/search?q=%22%D9%85%D8%A8%D8%A7%D8%AF%D8%B1%D8%A9%20%D9%86%D9%88%D8%B1%22&hl=ar&gl=EG&ceid=EG:ar",
-    "fetched_at": "2026-12-09T22:14:48Z",
+    "fetched_at": "2026-12-10T00:09:07Z",
     "error": null
    },
    "opportunity": null,
@@ -1759,20 +2112,20 @@
    "yt_recent": {
     "phrase": "مبادرة نور",
     "endpoint": "https://www.youtube.com/results?search_query=%D9%85%D8%A8%D8%A7%D8%AF%D8%B1%D8%A9%20%D9%86%D9%88%D8%B1&hl=ar&gl=EG&sp=EgIIAw%3D%3D",
-    "fetched_at": "2026-12-09T22:14:48Z",
+    "fetched_at": "2026-12-10T00:09:07Z",
     "window_days": 7,
     "pages": 2,
-    "videos_7d": 24,
-    "views_median_7d": 527,
-    "views_sum_7d": 230965,
-    "top_share_7d": 0.29,
-    "newest_age_hours": 3.0,
+    "videos_7d": 23,
+    "views_median_7d": 428,
+    "views_sum_7d": 166425,
+    "top_share_7d": 0.402,
+    "newest_age_hours": 5.0,
     "result_count_7d": 325,
-    "title_series_share": 0.083,
-    "top_channel_share": 0.083,
+    "title_series_share": 0.043,
+    "top_channel_share": 0.087,
     "error": null,
     "note": "search filtered to uploads from the last seven days, first page and the page after it; each result's own date is read too, so nothing older enters. Median views rank the row, the sum is kept for the reading only, and the series share says whether the week is one title skeleton repeated.",
-    "top_channel": "Achrafieh News | الأشرفية نيوز"
+    "top_channel": "Noor Dubai I نور دبي"
    },
    "demand_axis": "yt_recent",
    "seed_entity": {
@@ -1797,924 +2150,9 @@
      "الهيئة الوطنية للإعلام"
     ]
    },
-   "event_age_hours": 6.6,
-   "event_date": "2026-12-09T15:38:50Z",
-   "age_days": 0.27,
-   "date_basis": "newest publication date among the signals that carried the story; the event's own date is not in the feed"
-  },
-  {
-   "topic": "تقنية واعدة تدخل على خط مواجهة سرطان البنكرياس",
-   "topic_en": "تقنية واعدة تدخل على خط مواجهة سرطان البنكرياس",
-   "title_ar": "تقنية واعدة تدخل على خط مواجهة سرطان البنكرياس",
-   "field": "health",
-   "score": 47.4,
-   "rank": 5,
-   "route_to": "mostaqbal-alalam",
-   "target_blog": "mostaqbal-alalam",
-   "channel": {
-    "slug": "mostaqbal-alalam",
-    "language": "ar",
-    "basis": "matched on the topic's own words: ",
-    "note": "the Arabic property in the estate that carries this topic; never a language channel and never a property that does not exist yet"
-   },
-   "search": {
-    "phrase": "تقنية واعدة",
-    "seed": "تقنية",
-    "needle": "واعدة",
-    "phrase_probes": [
-     {
-      "phrase": "تقنية واعدة",
-      "count": 0,
-      "endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&hl=ar&gl=EG&q=%D8%AA%D9%82%D9%86%D9%8A%D8%A9%20%D9%88%D8%A7%D8%B9%D8%AF%D8%A9",
-      "fetched_at": "2026-12-09T22:14:32Z",
-      "error": null
-     },
-     {
-      "phrase": "واعدة تدخل",
-      "count": 0,
-      "endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&hl=ar&gl=EG&q=%D9%88%D8%A7%D8%B9%D8%AF%D8%A9%20%D8%AA%D8%AF%D8%AE%D9%84",
-      "fetched_at": "2026-12-09T22:14:32Z",
-      "error": null
-     },
-     {
-      "phrase": "تدخل مواجهة",
-      "count": 0,
-      "endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&hl=ar&gl=EG&q=%D8%AA%D8%AF%D8%AE%D9%84%20%D9%85%D9%88%D8%A7%D8%AC%D9%87%D8%A9",
-      "fetched_at": "2026-12-09T22:14:32Z",
-      "error": null
-     }
-    ]
-   },
-   "volume": {
-    "value": 20,
-    "number": 20,
-    "type": "google_youtube_suggest_ar_eg",
-    "locale": "ar-EG",
-    "endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&hl=ar&gl=EG&q=%D8%AA%D9%82%D9%86%D9%8A%D8%A9",
-    "fetched_at": "2026-12-09T22:14:32Z",
-    "matched": "Google 10 + YouTube 10 completions for the Arabic seed"
-   },
-   "volume_note": "the Arabic demand number: Google Suggest and YouTube Suggest completions for this topic's Arabic seed, read from Egypt",
-   "arabic_volume": {
-    "value": 20,
-    "unit": "suggest_completions",
-    "wikipedia_ar": {
-     "match": null,
-     "entity": null,
-     "basis": null,
-     "why_weak": null,
-     "article": null,
-     "views_7d": null,
-     "views_prev_7d": null,
-     "change_pct": null,
-     "endpoint": null,
-     "fetched_at": "2026-12-09T22:14:32Z",
-     "error": "no name in the headline resolved to an Arabic encyclopedia article through Wikidata"
-    },
-    "google_suggest_ar_eg": {
-     "count": 10,
-     "rank": null,
-     "matched_on": null,
-     "endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&hl=ar&gl=EG&q=%D8%AA%D9%82%D9%86%D9%8A%D8%A9",
-     "fetched_at": "2026-12-09T22:14:32Z",
-     "error": null
-    },
-    "youtube_suggest_ar_eg": {
-     "count": 10,
-     "rank": null,
-     "matched_on": null,
-     "endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&ds=yt&hl=ar&gl=EG&q=%D8%AA%D9%82%D9%86%D9%8A%D8%A9",
-     "fetched_at": "2026-12-09T22:14:32Z",
-     "error": null
-    },
-    "locale": "ar-EG",
-    "note": "the value is the Google plus YouTube completions for the Arabic seed read from Egypt, because that number is tied to the topic itself. wikipedia_ar carries the Arabic encyclopedia reads beside it with the article they were read from and its own match: strong when the article carries a word from the subject position of the headline, weak when it is a look-alike."
-   },
-   "match": "strong",
-   "match_basis": "the number is the Arabic Suggest count for the topic's own seed: Google and YouTube complete it 20 way(s) from Egypt",
-   "suggest": {
-    "locales_probed": [
-     "ar-EG",
-     "ar-SA",
-     "en-US",
-     "es-ES",
-     "de-DE",
-     "tr-TR",
-     "fr-FR",
-     "pt-BR"
-    ],
-    "locales_demanding": [],
-    "by_locale": {
-     "ar-EG": {
-      "count": 10,
-      "rank": null,
-      "matched_on": null,
-      "in_locale_script": false,
-      "top": "تقنية العرب",
-      "endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&hl=ar&gl=EG&q=%D8%AA%D9%82%D9%86%D9%8A%D8%A9",
-      "fetched_at": "2026-12-09T22:14:32Z",
-      "error": null
-     },
-     "ar-SA": {
-      "count": 10,
-      "rank": null,
-      "matched_on": null,
-      "in_locale_script": false,
-      "top": "تقنية خالد",
-      "endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&hl=ar&gl=SA&q=%D8%AA%D9%82%D9%86%D9%8A%D8%A9",
-      "fetched_at": "2026-12-09T22:14:32Z",
-      "error": null
-     },
-     "en-US": {
-      "count": 10,
-      "rank": null,
-      "matched_on": null,
-      "in_locale_script": false,
-      "top": "تقنية العرب",
-      "endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&hl=en&gl=US&q=%D8%AA%D9%82%D9%86%D9%8A%D8%A9",
-      "fetched_at": "2026-12-09T22:14:32Z",
-      "error": null
-     },
-     "es-ES": {
-      "count": 10,
-      "rank": null,
-      "matched_on": null,
-      "in_locale_script": false,
-      "top": "تقنية العرب",
-      "endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&hl=es&gl=ES&q=%D8%AA%D9%82%D9%86%D9%8A%D8%A9",
-      "fetched_at": "2026-12-09T22:14:32Z",
-      "error": null
-     },
-     "de-DE": {
-      "count": 10,
-      "rank": null,
-      "matched_on": null,
-      "in_locale_script": false,
-      "top": "تقنية العرب",
-      "endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&hl=de&gl=DE&q=%D8%AA%D9%82%D9%86%D9%8A%D8%A9",
-      "fetched_at": "2026-12-09T22:14:32Z",
-      "error": null
-     },
-     "tr-TR": {
-      "count": 10,
-      "rank": null,
-      "matched_on": null,
-      "in_locale_script": false,
-      "top": "تقنية العرب",
-      "endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&hl=tr&gl=TR&q=%D8%AA%D9%82%D9%86%D9%8A%D8%A9",
-      "fetched_at": "2026-12-09T22:14:32Z",
-      "error": null
-     },
-     "fr-FR": {
-      "count": 10,
-      "rank": null,
-      "matched_on": null,
-      "in_locale_script": false,
-      "top": "تقنية العرب",
-      "endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&hl=fr&gl=FR&q=%D8%AA%D9%82%D9%86%D9%8A%D8%A9",
-      "fetched_at": "2026-12-09T22:14:32Z",
-      "error": null
-     },
-     "pt-BR": {
-      "count": 10,
-      "rank": null,
-      "matched_on": null,
-      "in_locale_script": false,
-      "top": "تقنية العرب",
-      "endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&hl=pt&gl=BR&q=%D8%AA%D9%82%D9%86%D9%8A%D8%A9",
-      "fetched_at": "2026-12-09T22:14:32Z",
-      "error": null
-     }
-    },
-    "note": "a locale counts when Google completes the seed to this topic in that locale's own script; rank is the completion's position, 1 is first"
-   },
-   "youtube_suggest": {
-    "count": 10,
-    "rank": null,
-    "matched_on": null,
-    "endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&ds=yt&hl=ar&gl=EG&q=%D8%AA%D9%82%D9%86%D9%8A%D8%A9",
-    "fetched_at": "2026-12-09T22:14:32Z",
-    "error": null
-   },
-   "demand_locales": [],
-   "attention": {
-    "views_7d": null,
-    "article": null,
-    "lang": null,
-    "days": 7,
-    "probed": null,
-    "endpoint": null,
-    "search_endpoint": null,
-    "fetched_at": "2026-12-09T22:14:32Z",
-    "error": "no name in the headline resolved to an Arabic encyclopedia article through Wikidata"
-   },
-   "attention_note": null,
-   "direction": {
-    "signal_score": 47.4,
-    "pattern": "unknown",
-    "sustained": 45.0,
-    "basis": "our own score and the sustained component; pattern is the run history",
-    "endpoint": "https://msalah3003-blip.github.io/data/trends/latest.json",
-    "fetched_at": "2026-12-09T22:14:32Z"
-   },
-   "competition": {
-    "outlets_covering": 18,
-    "saturation": "saturated",
-    "score": 100,
-    "news_results_for_phrase": 78,
-    "news_results_cap": 100,
-    "news_results_note": "a loose phrase match from the Arabic news search, not verified answers; the RSS page holds at most 100 items, so 100 means 100 or more; saturation is read from the outlet count",
-    "endpoint": "https://news.google.com/rss/search?q=%22%D8%AA%D9%82%D9%86%D9%8A%D8%A9%20%D9%88%D8%A7%D8%B9%D8%AF%D8%A9%22&hl=ar&gl=EG&ceid=EG:ar",
-    "fetched_at": "2026-12-09T22:14:32Z",
-    "error": null
-   },
-   "opportunity": null,
-   "question_ar": "إيه اللي بيحصل في «تقنية واعدة تدخل على خط مواجهة سرطان البنكرياس» وإيه اللي لسه مش معروف؟",
-   "question_kind": "template",
-   "questions_seen": [],
-   "why_it_can_rank": "Google completes «تقنية» to a query with «واعدة» in 0 of 8 locales probed; 18 outlets covered it in 24h; on the Arabic surface Google and YouTube complete the seed 20 way(s) from Egypt",
-   "unavailable": [
-    "google_trends_traffic: no traffic figure for this query in the geographies read",
-    "suggestions: no locale completed the seed to this topic in its own script",
-    "question: no suggestion came back, so the row carries a template question",
-    "youtube_suggest: no completion carrying the topic on the video surface",
-    "attention: no name in the headline resolved to an Arabic encyclopedia article through Wikidata"
-   ],
-   "source_url": "https://news.google.com/rss/search?q=%22%D8%B9%D9%84%D9%88%D9%85%22%20OR%20%22%D9%81%D9%8A%D8%B2%D9%8A%D8%A7%D8%A1%22%20OR%20%22science%22&hl=ar&gl=EG&ceid=EG:ar",
-   "source_url_kind": "feed",
-   "source": "our list",
-   "yt_recent": {
-    "phrase": "تقنية واعدة",
-    "endpoint": "https://www.youtube.com/results?search_query=%D8%AA%D9%82%D9%86%D9%8A%D8%A9%20%D9%88%D8%A7%D8%B9%D8%AF%D8%A9&hl=ar&gl=EG&sp=EgIIAw%3D%3D",
-    "fetched_at": "2026-12-09T22:14:32Z",
-    "window_days": 7,
-    "pages": 2,
-    "videos_7d": 13,
-    "views_median_7d": 337,
-    "views_sum_7d": 163246,
-    "top_share_7d": 0.412,
-    "newest_age_hours": 10.0,
-    "result_count_7d": 383,
-    "title_series_share": 0.077,
-    "top_channel_share": 0.077,
-    "error": null,
-    "note": "search filtered to uploads from the last seven days, first page and the page after it; each result's own date is read too, so nothing older enters. Median views rank the row, the sum is kept for the reading only, and the series share says whether the week is one title skeleton repeated.",
-    "top_channel": "Ourouba22 عروبة٢٢"
-   },
-   "demand_axis": "yt_recent",
-   "seed_entity": {
-    "name": "تقنية واعدة",
-    "qid": null,
-    "label": null,
-    "kind": null,
-    "label_match": null,
-    "instance_of": [],
-    "wikidata_endpoint": "https://www.wikidata.org/w/api.php?action=wbsearchentities&search=%D8%AA%D9%82%D9%86%D9%8A%D8%A9%20%D9%88%D8%A7%D8%B9%D8%AF%D8%A9&language=ar&uselang=ar&format=json&limit=3&origin=*"
-   },
-   "coverage": {
-    "sources": [
-     "pnews_mostaqbal-alalam",
-     "pnews_simple-science-video",
-     "pnews_ulum-basita-science"
-    ],
-    "external": [
-     "pnews_mostaqbal-alalam",
-     "pnews_simple-science-video",
-     "pnews_ulum-basita-science"
-    ],
-    "outlets": [
-     "سكاي نيوز عربية"
-    ]
-   },
-   "event_age_hours": 34.1,
-   "event_date": "2026-12-08T12:08:32Z",
-   "age_days": 1.42,
-   "date_basis": "newest publication date among the signals that carried the story; the event's own date is not in the feed"
-  },
-  {
-   "topic": "كاسبرسكي: هجمات تنتحل أدوات الذكاء الاصطناعي تتضاعف ثلاث مرات",
-   "topic_en": "كاسبرسكي: هجمات تنتحل أدوات الذكاء الاصطناعي تتضاعف ثلاث مرات",
-   "title_ar": "كاسبرسكي: هجمات تنتحل أدوات الذكاء الاصطناعي تتضاعف ثلاث مرات",
-   "field": "ai",
-   "score": 40.3,
-   "rank": 27,
-   "route_to": "mostaqbal-alalam",
-   "target_blog": "mostaqbal-alalam",
-   "channel": {
-    "slug": "mostaqbal-alalam",
-    "language": "ar",
-    "basis": "matched on the topic's own words: ",
-    "note": "the Arabic property in the estate that carries this topic; never a language channel and never a property that does not exist yet"
-   },
-   "search": {
-    "phrase": "كاسبرسكي هجمات",
-    "seed": "كاسبرسكي",
-    "needle": "هجمات",
-    "phrase_probes": [
-     {
-      "phrase": "كاسبرسكي هجمات",
-      "count": 0,
-      "endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&hl=ar&gl=EG&q=%D9%83%D8%A7%D8%B3%D8%A8%D8%B1%D8%B3%D9%83%D9%8A%20%D9%87%D8%AC%D9%85%D8%A7%D8%AA",
-      "fetched_at": "2026-12-09T22:15:51Z",
-      "error": null
-     },
-     {
-      "phrase": "هجمات تنتحل",
-      "count": 0,
-      "endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&hl=ar&gl=EG&q=%D9%87%D8%AC%D9%85%D8%A7%D8%AA%20%D8%AA%D9%86%D8%AA%D8%AD%D9%84",
-      "fetched_at": "2026-12-09T22:15:51Z",
-      "error": null
-     },
-     {
-      "phrase": "تنتحل أدوات",
-      "count": 0,
-      "endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&hl=ar&gl=EG&q=%D8%AA%D9%86%D8%AA%D8%AD%D9%84%20%D8%A3%D8%AF%D9%88%D8%A7%D8%AA",
-      "fetched_at": "2026-12-09T22:15:51Z",
-      "error": null
-     }
-    ]
-   },
-   "volume": {
-    "value": 16,
-    "number": 16,
-    "type": "google_youtube_suggest_ar_eg",
-    "locale": "ar-EG",
-    "endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&hl=ar&gl=EG&q=%D9%83%D8%A7%D8%B3%D8%A8%D8%B1%D8%B3%D9%83%D9%8A",
-    "fetched_at": "2026-12-09T22:15:52Z",
-    "matched": "Google 10 + YouTube 6 completions for the Arabic seed"
-   },
-   "volume_note": "the Arabic demand number: Google Suggest and YouTube Suggest completions for this topic's Arabic seed, read from Egypt",
-   "arabic_volume": {
-    "value": 16,
-    "unit": "suggest_completions",
-    "wikipedia_ar": {
-     "match": null,
-     "entity": null,
-     "basis": null,
-     "why_weak": null,
-     "article": null,
-     "views_7d": null,
-     "views_prev_7d": null,
-     "change_pct": null,
-     "endpoint": null,
-     "fetched_at": "2026-12-09T22:16:00Z",
-     "error": "no name in the headline resolved to an Arabic encyclopedia article through Wikidata"
-    },
-    "google_suggest_ar_eg": {
-     "count": 10,
-     "rank": null,
-     "matched_on": null,
-     "endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&hl=ar&gl=EG&q=%D9%83%D8%A7%D8%B3%D8%A8%D8%B1%D8%B3%D9%83%D9%8A",
-     "fetched_at": "2026-12-09T22:15:52Z",
-     "error": null
-    },
-    "youtube_suggest_ar_eg": {
-     "count": 6,
-     "rank": null,
-     "matched_on": null,
-     "endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&ds=yt&hl=ar&gl=EG&q=%D9%83%D8%A7%D8%B3%D8%A8%D8%B1%D8%B3%D9%83%D9%8A",
-     "fetched_at": "2026-12-09T22:15:53Z",
-     "error": null
-    },
-    "locale": "ar-EG",
-    "note": "the value is the Google plus YouTube completions for the Arabic seed read from Egypt, because that number is tied to the topic itself. wikipedia_ar carries the Arabic encyclopedia reads beside it with the article they were read from and its own match: strong when the article carries a word from the subject position of the headline, weak when it is a look-alike."
-   },
-   "match": "strong",
-   "match_basis": "the number is the Arabic Suggest count for the topic's own seed: Google and YouTube complete it 16 way(s) from Egypt",
-   "suggest": {
-    "locales_probed": [
-     "ar-EG",
-     "ar-SA",
-     "en-US",
-     "es-ES",
-     "de-DE",
-     "tr-TR",
-     "fr-FR",
-     "pt-BR"
-    ],
-    "locales_demanding": [],
-    "by_locale": {
-     "ar-EG": {
-      "count": 10,
-      "rank": null,
-      "matched_on": null,
-      "in_locale_script": false,
-      "top": "كاسبرسكي",
-      "endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&hl=ar&gl=EG&q=%D9%83%D8%A7%D8%B3%D8%A8%D8%B1%D8%B3%D9%83%D9%8A",
-      "fetched_at": "2026-12-09T22:15:52Z",
-      "error": null
-     },
-     "ar-SA": {
-      "count": 8,
-      "rank": null,
-      "matched_on": null,
-      "in_locale_script": false,
-      "top": "كاسبرسكي",
-      "endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&hl=ar&gl=SA&q=%D9%83%D8%A7%D8%B3%D8%A8%D8%B1%D8%B3%D9%83%D9%8A",
-      "fetched_at": "2026-12-09T22:15:52Z",
-      "error": null
-     },
-     "en-US": {
-      "count": 10,
-      "rank": null,
-      "matched_on": null,
-      "in_locale_script": false,
-      "top": "كاسبرسكي أنتي فيرس",
-      "endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&hl=en&gl=US&q=%D9%83%D8%A7%D8%B3%D8%A8%D8%B1%D8%B3%D9%83%D9%8A",
-      "fetched_at": "2026-12-09T22:15:52Z",
-      "error": null
-     },
-     "es-ES": {
-      "count": 10,
-      "rank": null,
-      "matched_on": null,
-      "in_locale_script": false,
-      "top": "كاسبرسكي",
-      "endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&hl=es&gl=ES&q=%D9%83%D8%A7%D8%B3%D8%A8%D8%B1%D8%B3%D9%83%D9%8A",
-      "fetched_at": "2026-12-09T22:15:52Z",
-      "error": null
-     },
-     "de-DE": {
-      "count": 10,
-      "rank": null,
-      "matched_on": null,
-      "in_locale_script": false,
-      "top": "كاسبرسكي",
-      "endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&hl=de&gl=DE&q=%D9%83%D8%A7%D8%B3%D8%A8%D8%B1%D8%B3%D9%83%D9%8A",
-      "fetched_at": "2026-12-09T22:15:52Z",
-      "error": null
-     },
-     "tr-TR": {
-      "count": 10,
-      "rank": null,
-      "matched_on": null,
-      "in_locale_script": false,
-      "top": "كاسبرسكي",
-      "endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&hl=tr&gl=TR&q=%D9%83%D8%A7%D8%B3%D8%A8%D8%B1%D8%B3%D9%83%D9%8A",
-      "fetched_at": "2026-12-09T22:15:53Z",
-      "error": null
-     },
-     "fr-FR": {
-      "count": 10,
-      "rank": null,
-      "matched_on": null,
-      "in_locale_script": false,
-      "top": "كاسبرسكي",
-      "endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&hl=fr&gl=FR&q=%D9%83%D8%A7%D8%B3%D8%A8%D8%B1%D8%B3%D9%83%D9%8A",
-      "fetched_at": "2026-12-09T22:15:53Z",
-      "error": null
-     },
-     "pt-BR": {
-      "count": 10,
-      "rank": null,
-      "matched_on": null,
-      "in_locale_script": false,
-      "top": "كاسبرسكي",
-      "endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&hl=pt&gl=BR&q=%D9%83%D8%A7%D8%B3%D8%A8%D8%B1%D8%B3%D9%83%D9%8A",
-      "fetched_at": "2026-12-09T22:15:53Z",
-      "error": null
-     }
-    },
-    "note": "a locale counts when Google completes the seed to this topic in that locale's own script; rank is the completion's position, 1 is first"
-   },
-   "youtube_suggest": {
-    "count": 6,
-    "rank": null,
-    "matched_on": null,
-    "endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&ds=yt&hl=ar&gl=EG&q=%D9%83%D8%A7%D8%B3%D8%A8%D8%B1%D8%B3%D9%83%D9%8A",
-    "fetched_at": "2026-12-09T22:15:53Z",
-    "error": null
-   },
-   "demand_locales": [],
-   "attention": {
-    "views_7d": null,
-    "article": null,
-    "lang": null,
-    "days": 7,
-    "probed": null,
-    "endpoint": null,
-    "search_endpoint": null,
-    "fetched_at": "2026-12-09T22:16:00Z",
-    "error": "no name in the headline resolved to an Arabic encyclopedia article through Wikidata"
-   },
-   "attention_note": null,
-   "direction": {
-    "signal_score": 40.3,
-    "pattern": "unknown",
-    "sustained": 45.0,
-    "basis": "our own score and the sustained component; pattern is the run history",
-    "endpoint": "https://msalah3003-blip.github.io/data/trends/latest.json",
-    "fetched_at": "2026-12-09T22:16:00Z"
-   },
-   "competition": {
-    "outlets_covering": 3,
-    "saturation": "thin",
-    "score": 18,
-    "news_results_for_phrase": 33,
-    "news_results_cap": 100,
-    "news_results_note": "a loose phrase match from the Arabic news search, not verified answers; the RSS page holds at most 100 items, so 100 means 100 or more; saturation is read from the outlet count",
-    "endpoint": "https://news.google.com/rss/search?q=%22%D9%83%D8%A7%D8%B3%D8%A8%D8%B1%D8%B3%D9%83%D9%8A%20%D9%87%D8%AC%D9%85%D8%A7%D8%AA%22&hl=ar&gl=EG&ceid=EG:ar",
-    "fetched_at": "2026-12-09T22:16:00Z",
-    "error": null
-   },
-   "opportunity": null,
-   "question_ar": "إيه اللي بيحصل في «كاسبرسكي: هجمات تنتحل أدوات الذكاء الاصطناعي تتضاعف ثلاث مرات» وإيه اللي لسه مش معروف؟",
-   "question_kind": "template",
-   "questions_seen": [],
-   "why_it_can_rank": "Google completes «كاسبرسكي» to a query with «هجمات» in 0 of 8 locales probed; 3 outlets covered it in 24h; on the Arabic surface Google and YouTube complete the seed 16 way(s) from Egypt",
-   "unavailable": [
-    "google_trends_traffic: no traffic figure for this query in the geographies read",
-    "suggestions: no locale completed the seed to this topic in its own script",
-    "question: no suggestion came back, so the row carries a template question",
-    "youtube_suggest: no completion carrying the topic on the video surface",
-    "attention: no name in the headline resolved to an Arabic encyclopedia article through Wikidata"
-   ],
-   "source_url": "https://news.google.com/rss/search?q=%22%D8%A3%D8%AF%D8%A7%D8%A9%20%D8%B0%D9%83%D8%A7%D8%A1%20%D8%A7%D8%B5%D8%B7%D9%86%D8%A7%D8%B9%D9%8A%22%20OR%20%22%D8%A3%D8%AF%D9%88%D8%A7%D8%AA%20AI%20%D9%85%D8%AC%D8%A7%D9%86%D9%8A%D8%A9%22%20OR%20%22%D8%A3%D8%AF%D9%88%D8%A7%D8%AA%20%D8%B0%D9%83%D8%A7%D8%A1%20%D8%A7%D8%B5%D8%B7%D9%86%D8%A7%D8%B9%D9%8A%22&hl=ar&gl=EG&ceid=EG:ar",
-   "source_url_kind": "feed",
-   "source": "our list",
-   "yt_recent": {
-    "phrase": "كاسبرسكي هجمات",
-    "endpoint": "https://www.youtube.com/results?search_query=%D9%83%D8%A7%D8%B3%D8%A8%D8%B1%D8%B3%D9%83%D9%8A%20%D9%87%D8%AC%D9%85%D8%A7%D8%AA&hl=ar&gl=EG&sp=EgIIAw%3D%3D",
-    "fetched_at": "2026-12-09T22:16:00Z",
-    "window_days": 7,
-    "pages": 2,
-    "videos_7d": 12,
-    "views_median_7d": 140,
-    "views_sum_7d": 10184,
-    "top_share_7d": 0.429,
-    "newest_age_hours": 24.0,
-    "result_count_7d": 19,
-    "title_series_share": 0.083,
-    "top_channel_share": 0.083,
-    "error": null,
-    "note": "search filtered to uploads from the last seven days, first page and the page after it; each result's own date is read too, so nothing older enters. Median views rank the row, the sum is kept for the reading only, and the series share says whether the week is one title skeleton repeated.",
-    "top_channel": "SecureTechIn"
-   },
-   "demand_axis": "yt_recent",
-   "seed_entity": {
-    "name": "كاسبرسكي هجمات",
-    "qid": null,
-    "label": null,
-    "kind": null,
-    "label_match": null,
-    "instance_of": [],
-    "wikidata_endpoint": "https://www.wikidata.org/w/api.php?action=wbsearchentities&search=%D9%83%D8%A7%D8%B3%D8%A8%D8%B1%D8%B3%D9%83%D9%8A%20%D9%87%D8%AC%D9%85%D8%A7%D8%AA&language=ar&uselang=ar&format=json&limit=3&origin=*"
-   },
-   "coverage": {
-    "sources": [
-     "pnews_thikaa"
-    ],
-    "external": [
-     "pnews_thikaa"
-    ],
-    "outlets": [
-     "تكنت"
-    ]
-   },
-   "event_age_hours": 5.2,
-   "event_date": "2026-12-09T17:04:01Z",
-   "age_days": 0.22,
-   "date_basis": "newest publication date among the signals that carried the story; the event's own date is not in the feed"
-  },
-  {
-   "topic": "جامعة كفر الشيخ توضح حقيقة الفيديو المتداول لطلبة علوم الرياضة على مواقع التواصل الاجتماعي",
-   "topic_en": "جامعة كفر الشيخ توضح حقيقة الفيديو المتداول لطلبة علوم الرياضة على مواقع التواصل الاجتماعي",
-   "title_ar": "جامعة كفر الشيخ توضح حقيقة الفيديو المتداول لطلبة علوم الرياضة على مواقع التواصل الاجتماعي",
-   "field": "education",
-   "score": 42.7,
-   "rank": 17,
-   "route_to": "ulum-basita-science",
-   "target_blog": "ulum-basita-science",
-   "channel": {
-    "slug": "ulum-basita-science",
-    "language": "ar",
-    "basis": "matched on the topic's own words: ",
-    "note": "the Arabic property in the estate that carries this topic; never a language channel and never a property that does not exist yet"
-   },
-   "search": {
-    "phrase": "جامعة كفر",
-    "seed": "جامعة",
-    "needle": "كفر",
-    "phrase_probes": [
-     {
-      "phrase": "جامعة كفر",
-      "count": 10,
-      "endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&hl=ar&gl=EG&q=%D8%AC%D8%A7%D9%85%D8%B9%D8%A9%20%D9%83%D9%81%D8%B1",
-      "fetched_at": "2026-12-09T22:15:01Z",
-      "error": null
-     },
-     {
-      "phrase": "كفر الشيخ",
-      "count": 10,
-      "endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&hl=ar&gl=EG&q=%D9%83%D9%81%D8%B1%20%D8%A7%D9%84%D8%B4%D9%8A%D8%AE",
-      "fetched_at": "2026-12-09T22:15:01Z",
-      "error": null
-     },
-     {
-      "phrase": "الشيخ توضح",
-      "count": 0,
-      "endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&hl=ar&gl=EG&q=%D8%A7%D9%84%D8%B4%D9%8A%D8%AE%20%D8%AA%D9%88%D8%B6%D8%AD",
-      "fetched_at": "2026-12-09T22:15:01Z",
-      "error": null
-     }
-    ]
-   },
-   "volume": {
-    "value": 20,
-    "number": 20,
-    "type": "google_youtube_suggest_ar_eg",
-    "locale": "ar-EG",
-    "endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&hl=ar&gl=EG&q=%D8%AC%D8%A7%D9%85%D8%B9%D8%A9",
-    "fetched_at": "2026-12-09T22:15:01Z",
-    "matched": "Google 10 + YouTube 10 completions for the Arabic seed"
-   },
-   "volume_note": "the Arabic demand number: Google Suggest and YouTube Suggest completions for this topic's Arabic seed, read from Egypt",
-   "arabic_volume": {
-    "value": 20,
-    "unit": "suggest_completions",
-    "wikipedia_ar": {
-     "match": "strong",
-     "entity": {
-      "name": "كفر الشيخ",
-      "qid": "Q328176",
-      "label": "كفر الشيخ",
-      "label_match": "exact",
-      "description": "مدينة مصرية وعاصمة محافظة كفر الشيخ بمصر",
-      "wikidata_endpoint": "https://www.wikidata.org/w/api.php?action=wbsearchentities&search=%D9%83%D9%81%D8%B1%20%D8%A7%D9%84%D8%B4%D9%8A%D8%AE&language=ar&uselang=ar&format=json&limit=3&origin=*",
-      "entity_endpoint": "https://www.wikidata.org/w/api.php?action=wbgetentities&ids=Q328176&props=sitelinks|descriptions|labels&sitefilter=arwiki&format=json&origin=*"
-     },
-     "basis": "the article of the entity Wikidata resolved from «كفر الشيخ», whose label is exactly the name",
-     "why_weak": null,
-     "article": "كفر الشيخ (مدينة)",
-     "views_7d": 215,
-     "views_prev_7d": null,
-     "change_pct": 4.9,
-     "endpoint": "https://wikimedia.org/api/rest_v1/metrics/pageviews/per-article/ar.wikipedia/all-access/user/%D9%83%D9%81%D8%B1_%D8%A7%D9%84%D8%B4%D9%8A%D8%AE_%28%D9%85%D8%AF%D9%8A%D9%86%D8%A9%29/daily/20261125/20261209",
-     "fetched_at": "2026-12-09T22:15:01Z",
-     "error": null
-    },
-    "google_suggest_ar_eg": {
-     "count": 10,
-     "rank": null,
-     "matched_on": null,
-     "endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&hl=ar&gl=EG&q=%D8%AC%D8%A7%D9%85%D8%B9%D8%A9",
-     "fetched_at": "2026-12-09T22:15:01Z",
-     "error": null
-    },
-    "youtube_suggest_ar_eg": {
-     "count": 10,
-     "rank": null,
-     "matched_on": null,
-     "endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&ds=yt&hl=ar&gl=EG&q=%D8%AC%D8%A7%D9%85%D8%B9%D8%A9",
-     "fetched_at": "2026-12-09T22:15:01Z",
-     "error": null
-    },
-    "locale": "ar-EG",
-    "note": "the value is the Google plus YouTube completions for the Arabic seed read from Egypt, because that number is tied to the topic itself. wikipedia_ar carries the Arabic encyclopedia reads beside it with the article they were read from and its own match: strong when the article carries a word from the subject position of the headline, weak when it is a look-alike."
-   },
-   "match": "strong",
-   "match_basis": "the number is the Arabic Suggest count for the topic's own seed: Google and YouTube complete it 20 way(s) from Egypt",
-   "suggest": {
-    "locales_probed": [
-     "ar-EG",
-     "ar-SA",
-     "en-US",
-     "es-ES",
-     "de-DE",
-     "tr-TR",
-     "fr-FR",
-     "pt-BR"
-    ],
-    "locales_demanding": [],
-    "by_locale": {
-     "ar-EG": {
-      "count": 10,
-      "rank": null,
-      "matched_on": null,
-      "in_locale_script": false,
-      "top": "جامعة",
-      "endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&hl=ar&gl=EG&q=%D8%AC%D8%A7%D9%85%D8%B9%D8%A9",
-      "fetched_at": "2026-12-09T22:15:01Z",
-      "error": null
-     },
-     "ar-SA": {
-      "count": 10,
-      "rank": null,
-      "matched_on": null,
-      "in_locale_script": false,
-      "top": "جامعة ام القرى",
-      "endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&hl=ar&gl=SA&q=%D8%AC%D8%A7%D9%85%D8%B9%D8%A9",
-      "fetched_at": "2026-12-09T22:15:01Z",
-      "error": null
-     },
-     "en-US": {
-      "count": 10,
-      "rank": null,
-      "matched_on": null,
-      "in_locale_script": false,
-      "top": "جامعة",
-      "endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&hl=en&gl=US&q=%D8%AC%D8%A7%D9%85%D8%B9%D8%A9",
-      "fetched_at": "2026-12-09T22:15:01Z",
-      "error": null
-     },
-     "es-ES": {
-      "count": 10,
-      "rank": null,
-      "matched_on": null,
-      "in_locale_script": false,
-      "top": "جامعة القرويين",
-      "endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&hl=es&gl=ES&q=%D8%AC%D8%A7%D9%85%D8%B9%D8%A9",
-      "fetched_at": "2026-12-09T22:15:01Z",
-      "error": null
-     },
-     "de-DE": {
-      "count": 10,
-      "rank": null,
-      "matched_on": null,
-      "in_locale_script": false,
-      "top": "جامعة دمشق",
-      "endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&hl=de&gl=DE&q=%D8%AC%D8%A7%D9%85%D8%B9%D8%A9",
-      "fetched_at": "2026-12-09T22:15:01Z",
-      "error": null
-     },
-     "tr-TR": {
-      "count": 10,
-      "rank": null,
-      "matched_on": null,
-      "in_locale_script": false,
-      "top": "جامعة بوغازيتشي",
-      "endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&hl=tr&gl=TR&q=%D8%AC%D8%A7%D9%85%D8%B9%D8%A9",
-      "fetched_at": "2026-12-09T22:15:01Z",
-      "error": null
-     },
-     "fr-FR": {
-      "count": 10,
-      "rank": null,
-      "matched_on": null,
-      "in_locale_script": false,
-      "top": "جامعة القرويين",
-      "endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&hl=fr&gl=FR&q=%D8%AC%D8%A7%D9%85%D8%B9%D8%A9",
-      "fetched_at": "2026-12-09T22:15:01Z",
-      "error": null
-     },
-     "pt-BR": {
-      "count": 3,
-      "rank": null,
-      "matched_on": null,
-      "in_locale_script": false,
-      "top": "hluma",
-      "endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&hl=pt&gl=BR&q=%D8%AC%D8%A7%D9%85%D8%B9%D8%A9",
-      "fetched_at": "2026-12-09T22:15:01Z",
-      "error": null
-     }
-    },
-    "note": "a locale counts when Google completes the seed to this topic in that locale's own script; rank is the completion's position, 1 is first"
-   },
-   "youtube_suggest": {
-    "count": 10,
-    "rank": null,
-    "matched_on": null,
-    "endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&ds=yt&hl=ar&gl=EG&q=%D8%AC%D8%A7%D9%85%D8%B9%D8%A9",
-    "fetched_at": "2026-12-09T22:15:01Z",
-    "error": null
-   },
-   "demand_locales": [],
-   "attention": {
-    "views_7d": 215,
-    "article": "كفر الشيخ (مدينة)",
-    "lang": "ar",
-    "days": 14,
-    "probed": null,
-    "endpoint": "https://wikimedia.org/api/rest_v1/metrics/pageviews/per-article/ar.wikipedia/all-access/user/%D9%83%D9%81%D8%B1_%D8%A7%D9%84%D8%B4%D9%8A%D8%AE_%28%D9%85%D8%AF%D9%8A%D9%86%D8%A9%29/daily/20261125/20261209",
-    "search_endpoint": null,
-    "fetched_at": "2026-12-09T22:15:01Z",
-    "error": null
-   },
-   "attention_note": null,
-   "direction": {
-    "signal_score": 42.7,
-    "pattern": "unknown",
-    "sustained": 45.0,
-    "basis": "our own score and the sustained component; pattern is the run history",
-    "endpoint": "https://msalah3003-blip.github.io/data/trends/latest.json",
-    "fetched_at": "2026-12-09T22:15:01Z"
-   },
-   "competition": {
-    "outlets_covering": 5,
-    "saturation": "some coverage",
-    "score": 30,
-    "news_results_for_phrase": 7,
-    "news_results_cap": 100,
-    "news_results_note": "a loose phrase match from the Arabic news search, not verified answers; the RSS page holds at most 100 items, so 100 means 100 or more; saturation is read from the outlet count",
-    "endpoint": "https://news.google.com/rss/search?q=%22%D9%87%D9%84%20%D8%AC%D8%A7%D9%85%D8%B9%D8%A9%20%D9%85%D8%B5%D8%B1%20%D9%84%D9%84%D8%B9%D9%84%D9%88%D9%85%20%D9%88%D8%A7%D9%84%D8%AA%D9%83%D9%86%D9%88%D9%84%D9%88%D8%AC%D9%8A%D8%A7%20%D9%85%D8%B9%D8%AA%D9%85%D8%AF%D8%A9%22&hl=ar&gl=EG&ceid=EG:ar",
-    "fetched_at": "2026-12-09T22:15:01Z",
-    "error": null
-   },
-   "opportunity": 19.2,
-   "question_ar": "هل جامعة مصر للعلوم والتكنولوجيا معتمدة",
-   "question_kind": "what people type in Google Suggest",
-   "questions_seen": [
-    {
-     "query": "هل جامعة مصر للعلوم والتكنولوجيا معتمدة",
-     "kind": "is_it",
-     "endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&hl=ar&gl=EG&q=%D9%87%D9%84%20%D8%AC%D8%A7%D9%85%D8%B9%D8%A9",
-     "fetched_at": "2026-12-09T22:15:01Z",
-     "asked_of": "جامعة",
-     "surface": "google_suggest",
-     "locale": "ar-EG"
-    },
-    {
-     "query": "هل جامعة كفر الشيخ معتمدة دوليا",
-     "kind": "is_it",
-     "endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&hl=ar&gl=EG&q=%D9%87%D9%84%20%D8%AC%D8%A7%D9%85%D8%B9%D8%A9%20%D9%83%D9%81%D8%B1",
-     "fetched_at": "2026-12-09T22:15:01Z",
-     "asked_of": "جامعة كفر",
-     "surface": "google_suggest",
-     "locale": "ar-EG"
-    },
-    {
-     "query": "هل جامعة كفر الشيخ معتمدة",
-     "kind": "is_it",
-     "endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&hl=ar&gl=EG&q=%D9%87%D9%84%20%D8%AC%D8%A7%D9%85%D8%B9%D8%A9%20%D9%83%D9%81%D8%B1",
-     "fetched_at": "2026-12-09T22:15:01Z",
-     "asked_of": "جامعة كفر",
-     "surface": "google_suggest",
-     "locale": "ar-EG"
-    },
-    {
-     "query": "هل جامعة كفر الشيخ الاهليه معتمدة دوليا",
-     "kind": "is_it",
-     "endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&hl=ar&gl=EG&q=%D9%87%D9%84%20%D8%AC%D8%A7%D9%85%D8%B9%D8%A9%20%D9%83%D9%81%D8%B1",
-     "fetched_at": "2026-12-09T22:15:01Z",
-     "asked_of": "جامعة كفر",
-     "surface": "google_suggest",
-     "locale": "ar-EG"
-    },
-    {
-     "query": "هل جامعة كفر الشيخ الأهلية معتمدة",
-     "kind": "is_it",
-     "endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&hl=ar&gl=EG&q=%D9%87%D9%84%20%D8%AC%D8%A7%D9%85%D8%B9%D8%A9%20%D9%83%D9%81%D8%B1",
-     "fetched_at": "2026-12-09T22:15:01Z",
-     "asked_of": "جامعة كفر",
-     "surface": "google_suggest",
-     "locale": "ar-EG"
-    }
-   ],
-   "why_it_can_rank": "Google completes «جامعة» to a query with «كفر» in 0 of 8 locales probed; 5 outlets covered it in 24h; the ar article «كفر الشيخ (مدينة)» was read 215 times in 14 days; on the Arabic surface Google and YouTube complete the seed 20 way(s) from Egypt",
-   "unavailable": [
-    "google_trends_traffic: no traffic figure for this query in the geographies read",
-    "suggestions: no locale completed the seed to this topic in its own script",
-    "youtube_suggest: no completion carrying the topic on the video surface"
-   ],
-   "source_url": "https://news.google.com/rss/search?q=%22%D8%B9%D9%84%D9%88%D9%85%22%20OR%20%22%D9%81%D9%8A%D8%B2%D9%8A%D8%A7%D8%A1%22%20OR%20%22science%22&hl=ar&gl=EG&ceid=EG:ar",
-   "source_url_kind": "feed",
-   "source": "our list",
-   "yt_recent": {
-    "phrase": "جامعة كفر",
-    "endpoint": "https://www.youtube.com/results?search_query=%D8%AC%D8%A7%D9%85%D8%B9%D8%A9%20%D9%83%D9%81%D8%B1&hl=ar&gl=EG&sp=EgIIAw%3D%3D",
-    "fetched_at": "2026-12-09T22:15:01Z",
-    "window_days": 7,
-    "pages": 2,
-    "videos_7d": 7,
-    "views_median_7d": 82,
-    "views_sum_7d": 1222,
-    "top_share_7d": 0.661,
-    "newest_age_hours": 0.3,
-    "result_count_7d": 36218,
-    "title_series_share": 0.143,
-    "top_channel_share": 0.143,
-    "error": null,
-    "note": "search filtered to uploads from the last seven days, first page and the page after it; each result's own date is read too, so nothing older enters. Median views rank the row, the sum is kept for the reading only, and the series share says whether the week is one title skeleton repeated.",
-    "top_channel": "Ach Tari"
-   },
-   "demand_axis": "yt_recent",
-   "seed_entity": {
-    "name": "جامعة كفر",
-    "qid": "Q4115998",
-    "label": "جامعة كفر الشيخ",
-    "kind": null,
-    "label_match": "prefix",
-    "instance_of": [
-     "Q3918"
-    ],
-    "wikidata_endpoint": "https://www.wikidata.org/w/api.php?action=wbsearchentities&search=%D8%AC%D8%A7%D9%85%D8%B9%D8%A9%20%D9%83%D9%81%D8%B1&language=ar&uselang=ar&format=json&limit=3&origin=*"
-   },
-   "coverage": {
-    "sources": [
-     "pnews_simple-science-video",
-     "pnews_ulum-basita-science"
-    ],
-    "external": [
-     "pnews_simple-science-video",
-     "pnews_ulum-basita-science"
-    ],
-    "outlets": [
-     "بوابة الأهرام"
-    ]
-   },
-   "event_age_hours": 4.3,
-   "event_date": "2026-12-09T17:57:01Z",
-   "age_days": 0.18,
+   "event_age_hours": 8.5,
+   "event_date": "2026-12-09T15:39:08Z",
+   "age_days": 0.35,
    "date_basis": "newest publication date among the signals that carried the story; the event's own date is not in the feed"
   },
   {
@@ -2722,7 +2160,7 @@
    "topic_en": "البورصة تستحدث إدارة متخصصة لتعزيز التنافسية الدولية",
    "title_ar": "البورصة تستحدث إدارة متخصصة لتعزيز التنافسية الدولية",
    "field": "money",
-   "score": 46.2,
+   "score": 45.1,
    "rank": 9,
    "route_to": "ashum",
    "target_blog": "ashum",
@@ -2741,21 +2179,21 @@
       "phrase": "البورصة تستحدث",
       "count": 0,
       "endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&hl=ar&gl=EG&q=%D8%A7%D9%84%D8%A8%D9%88%D8%B1%D8%B5%D8%A9%20%D8%AA%D8%B3%D8%AA%D8%AD%D8%AF%D8%AB",
-      "fetched_at": "2026-12-09T22:14:39Z",
+      "fetched_at": "2026-12-10T00:08:47Z",
       "error": null
      },
      {
       "phrase": "تستحدث إدارة",
       "count": 0,
       "endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&hl=ar&gl=EG&q=%D8%AA%D8%B3%D8%AA%D8%AD%D8%AF%D8%AB%20%D8%A5%D8%AF%D8%A7%D8%B1%D8%A9",
-      "fetched_at": "2026-12-09T22:14:39Z",
+      "fetched_at": "2026-12-10T00:08:47Z",
       "error": null
      },
      {
       "phrase": "إدارة متخصصة",
       "count": 3,
       "endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&hl=ar&gl=EG&q=%D8%A5%D8%AF%D8%A7%D8%B1%D8%A9%20%D9%85%D8%AA%D8%AE%D8%B5%D8%B5%D8%A9",
-      "fetched_at": "2026-12-09T22:14:39Z",
+      "fetched_at": "2026-12-10T00:08:47Z",
       "error": null
      }
     ]
@@ -2766,7 +2204,7 @@
     "type": "google_youtube_suggest_ar_eg",
     "locale": "ar-EG",
     "endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&hl=ar&gl=EG&q=%D9%85%D8%AA%D8%AE%D8%B5%D8%B5%D8%A9",
-    "fetched_at": "2026-12-09T22:14:39Z",
+    "fetched_at": "2026-12-10T00:08:47Z",
     "matched": "Google 10 + YouTube 8 completions for the Arabic seed"
    },
    "volume_note": "the Arabic demand number: Google Suggest and YouTube Suggest completions for this topic's Arabic seed, read from Egypt",
@@ -2783,7 +2221,7 @@
      "views_prev_7d": null,
      "change_pct": null,
      "endpoint": null,
-     "fetched_at": "2026-12-09T22:14:39Z",
+     "fetched_at": "2026-12-10T00:08:55Z",
      "error": "no name in the headline resolved to an Arabic encyclopedia article through Wikidata"
     },
     "google_suggest_ar_eg": {
@@ -2791,7 +2229,7 @@
      "rank": null,
      "matched_on": null,
      "endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&hl=ar&gl=EG&q=%D9%85%D8%AA%D8%AE%D8%B5%D8%B5%D8%A9",
-     "fetched_at": "2026-12-09T22:14:39Z",
+     "fetched_at": "2026-12-10T00:08:47Z",
      "error": null
     },
     "youtube_suggest_ar_eg": {
@@ -2799,7 +2237,7 @@
      "rank": null,
      "matched_on": null,
      "endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&ds=yt&hl=ar&gl=EG&q=%D9%85%D8%AA%D8%AE%D8%B5%D8%B5%D8%A9",
-     "fetched_at": "2026-12-09T22:14:39Z",
+     "fetched_at": "2026-12-10T00:08:49Z",
      "error": null
     },
     "locale": "ar-EG",
@@ -2827,7 +2265,7 @@
       "in_locale_script": false,
       "top": "متخصصة",
       "endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&hl=ar&gl=EG&q=%D9%85%D8%AA%D8%AE%D8%B5%D8%B5%D8%A9",
-      "fetched_at": "2026-12-09T22:14:39Z",
+      "fetched_at": "2026-12-10T00:08:47Z",
       "error": null
      },
      "ar-SA": {
@@ -2837,7 +2275,7 @@
       "in_locale_script": false,
       "top": "متخصصة",
       "endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&hl=ar&gl=SA&q=%D9%85%D8%AA%D8%AE%D8%B5%D8%B5%D8%A9",
-      "fetched_at": "2026-12-09T22:14:39Z",
+      "fetched_at": "2026-12-10T00:08:47Z",
       "error": null
      },
      "en-US": {
@@ -2847,7 +2285,7 @@
       "in_locale_script": false,
       "top": "متخصصة",
       "endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&hl=en&gl=US&q=%D9%85%D8%AA%D8%AE%D8%B5%D8%B5%D8%A9",
-      "fetched_at": "2026-12-09T22:14:39Z",
+      "fetched_at": "2026-12-10T00:08:48Z",
       "error": null
      },
      "es-ES": {
@@ -2857,7 +2295,7 @@
       "in_locale_script": false,
       "top": "متخصصة",
       "endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&hl=es&gl=ES&q=%D9%85%D8%AA%D8%AE%D8%B5%D8%B5%D8%A9",
-      "fetched_at": "2026-12-09T22:14:39Z",
+      "fetched_at": "2026-12-10T00:08:48Z",
       "error": null
      },
      "de-DE": {
@@ -2867,7 +2305,7 @@
       "in_locale_script": false,
       "top": "متخصصة",
       "endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&hl=de&gl=DE&q=%D9%85%D8%AA%D8%AE%D8%B5%D8%B5%D8%A9",
-      "fetched_at": "2026-12-09T22:14:39Z",
+      "fetched_at": "2026-12-10T00:08:48Z",
       "error": null
      },
      "tr-TR": {
@@ -2877,7 +2315,7 @@
       "in_locale_script": false,
       "top": "متخصصة",
       "endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&hl=tr&gl=TR&q=%D9%85%D8%AA%D8%AE%D8%B5%D8%B5%D8%A9",
-      "fetched_at": "2026-12-09T22:14:39Z",
+      "fetched_at": "2026-12-10T00:08:48Z",
       "error": null
      },
      "fr-FR": {
@@ -2887,7 +2325,7 @@
       "in_locale_script": false,
       "top": "متخصصة",
       "endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&hl=fr&gl=FR&q=%D9%85%D8%AA%D8%AE%D8%B5%D8%B5%D8%A9",
-      "fetched_at": "2026-12-09T22:14:39Z",
+      "fetched_at": "2026-12-10T00:08:48Z",
       "error": null
      },
      "pt-BR": {
@@ -2897,7 +2335,7 @@
       "in_locale_script": false,
       "top": "متخصصة",
       "endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&hl=pt&gl=BR&q=%D9%85%D8%AA%D8%AE%D8%B5%D8%B5%D8%A9",
-      "fetched_at": "2026-12-09T22:14:39Z",
+      "fetched_at": "2026-12-10T00:08:49Z",
       "error": null
      }
     },
@@ -2908,7 +2346,7 @@
     "rank": null,
     "matched_on": null,
     "endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&ds=yt&hl=ar&gl=EG&q=%D9%85%D8%AA%D8%AE%D8%B5%D8%B5%D8%A9",
-    "fetched_at": "2026-12-09T22:14:39Z",
+    "fetched_at": "2026-12-10T00:08:49Z",
     "error": null
    },
    "demand_locales": [],
@@ -2920,27 +2358,27 @@
     "probed": null,
     "endpoint": null,
     "search_endpoint": null,
-    "fetched_at": "2026-12-09T22:14:39Z",
+    "fetched_at": "2026-12-10T00:08:55Z",
     "error": "no name in the headline resolved to an Arabic encyclopedia article through Wikidata"
    },
    "attention_note": null,
    "direction": {
-    "signal_score": 46.2,
+    "signal_score": 45.1,
     "pattern": "unknown",
     "sustained": 45.0,
     "basis": "our own score and the sustained component; pattern is the run history",
     "endpoint": "https://msalah3003-blip.github.io/data/trends/latest.json",
-    "fetched_at": "2026-12-09T22:14:39Z"
+    "fetched_at": "2026-12-10T00:08:56Z"
    },
    "competition": {
     "outlets_covering": 11,
     "saturation": "some coverage",
     "score": 66,
-    "news_results_for_phrase": 59,
+    "news_results_for_phrase": 58,
     "news_results_cap": 100,
     "news_results_note": "a loose phrase match from the Arabic news search, not verified answers; the RSS page holds at most 100 items, so 100 means 100 or more; saturation is read from the outlet count",
     "endpoint": "https://news.google.com/rss/search?q=%22%D8%A5%D8%AF%D8%A7%D8%B1%D8%A9%20%D9%85%D8%AA%D8%AE%D8%B5%D8%B5%D8%A9%22&hl=ar&gl=EG&ceid=EG:ar",
-    "fetched_at": "2026-12-09T22:14:39Z",
+    "fetched_at": "2026-12-10T00:08:55Z",
     "error": null
    },
    "opportunity": null,
@@ -2961,20 +2399,20 @@
    "yt_recent": {
     "phrase": "إدارة متخصصة",
     "endpoint": "https://www.youtube.com/results?search_query=%D8%A5%D8%AF%D8%A7%D8%B1%D8%A9%20%D9%85%D8%AA%D8%AE%D8%B5%D8%B5%D8%A9&hl=ar&gl=EG&sp=EgIIAw%3D%3D",
-    "fetched_at": "2026-12-09T22:14:39Z",
+    "fetched_at": "2026-12-10T00:08:56Z",
     "window_days": 7,
     "pages": 2,
-    "videos_7d": 13,
-    "views_median_7d": 80,
-    "views_sum_7d": 308816,
-    "top_share_7d": 0.849,
-    "newest_age_hours": 9.0,
-    "result_count_7d": 1956,
-    "title_series_share": 0.077,
-    "top_channel_share": 0.077,
+    "videos_7d": 7,
+    "views_median_7d": 401,
+    "views_sum_7d": 3842,
+    "top_share_7d": 0.415,
+    "newest_age_hours": 6.0,
+    "result_count_7d": 1807,
+    "title_series_share": 0.143,
+    "top_channel_share": 0.286,
     "error": null,
     "note": "search filtered to uploads from the last seven days, first page and the page after it; each result's own date is read too, so nothing older enters. Median views rank the row, the sum is kept for the reading only, and the series share says whether the week is one title skeleton repeated.",
-    "top_channel": "VIDEOCOMUNICACION UNED CR Canal 1"
+    "top_channel": "AlNahar Ryada"
    },
    "demand_axis": "yt_recent",
    "seed_entity": {
@@ -2997,9 +2435,350 @@
      "جريدة البورصة"
     ]
    },
-   "event_age_hours": 9.6,
-   "event_date": "2026-12-09T12:38:39Z",
-   "age_days": 0.4,
+   "event_age_hours": 11.5,
+   "event_date": "2026-12-09T12:38:57Z",
+   "age_days": 0.48,
+   "date_basis": "newest publication date among the signals that carried the story; the event's own date is not in the feed"
+  },
+  {
+   "topic": "جامعة كفر الشيخ توضح حقيقة الفيديو المتداول لطلبة علوم الرياضة على مواقع التواصل الاجتماعي",
+   "topic_en": "جامعة كفر الشيخ توضح حقيقة الفيديو المتداول لطلبة علوم الرياضة على مواقع التواصل الاجتماعي",
+   "title_ar": "جامعة كفر الشيخ توضح حقيقة الفيديو المتداول لطلبة علوم الرياضة على مواقع التواصل الاجتماعي",
+   "field": "education",
+   "score": 42.7,
+   "rank": 18,
+   "route_to": "ulum-basita-science",
+   "target_blog": "ulum-basita-science",
+   "channel": {
+    "slug": "ulum-basita-science",
+    "language": "ar",
+    "basis": "matched on the topic's own words: ",
+    "note": "the Arabic property in the estate that carries this topic; never a language channel and never a property that does not exist yet"
+   },
+   "search": {
+    "phrase": "جامعة كفر",
+    "seed": "جامعة",
+    "needle": "كفر",
+    "phrase_probes": [
+     {
+      "phrase": "جامعة كفر",
+      "count": 10,
+      "endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&hl=ar&gl=EG&q=%D8%AC%D8%A7%D9%85%D8%B9%D8%A9%20%D9%83%D9%81%D8%B1",
+      "fetched_at": "2026-12-10T00:09:29Z",
+      "error": null
+     },
+     {
+      "phrase": "كفر الشيخ",
+      "count": 10,
+      "endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&hl=ar&gl=EG&q=%D9%83%D9%81%D8%B1%20%D8%A7%D9%84%D8%B4%D9%8A%D8%AE",
+      "fetched_at": "2026-12-10T00:09:29Z",
+      "error": null
+     },
+     {
+      "phrase": "الشيخ توضح",
+      "count": 0,
+      "endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&hl=ar&gl=EG&q=%D8%A7%D9%84%D8%B4%D9%8A%D8%AE%20%D8%AA%D9%88%D8%B6%D8%AD",
+      "fetched_at": "2026-12-10T00:09:29Z",
+      "error": null
+     }
+    ]
+   },
+   "volume": {
+    "value": 20,
+    "number": 20,
+    "type": "google_youtube_suggest_ar_eg",
+    "locale": "ar-EG",
+    "endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&hl=ar&gl=EG&q=%D8%AC%D8%A7%D9%85%D8%B9%D8%A9",
+    "fetched_at": "2026-12-10T00:09:29Z",
+    "matched": "Google 10 + YouTube 10 completions for the Arabic seed"
+   },
+   "volume_note": "the Arabic demand number: Google Suggest and YouTube Suggest completions for this topic's Arabic seed, read from Egypt",
+   "arabic_volume": {
+    "value": 20,
+    "unit": "suggest_completions",
+    "wikipedia_ar": {
+     "match": "strong",
+     "entity": {
+      "name": "كفر الشيخ",
+      "qid": "Q328176",
+      "label": "كفر الشيخ",
+      "label_match": "exact",
+      "description": "مدينة مصرية وعاصمة محافظة كفر الشيخ بمصر",
+      "wikidata_endpoint": "https://www.wikidata.org/w/api.php?action=wbsearchentities&search=%D9%83%D9%81%D8%B1%20%D8%A7%D9%84%D8%B4%D9%8A%D8%AE&language=ar&uselang=ar&format=json&limit=3&origin=*",
+      "entity_endpoint": "https://www.wikidata.org/w/api.php?action=wbgetentities&ids=Q328176&props=sitelinks|descriptions|labels&sitefilter=arwiki&format=json&origin=*"
+     },
+     "basis": "the article of the entity Wikidata resolved from «كفر الشيخ», whose label is exactly the name",
+     "why_weak": null,
+     "article": "كفر الشيخ (مدينة)",
+     "views_7d": 178,
+     "views_prev_7d": null,
+     "change_pct": -14.0,
+     "endpoint": "https://wikimedia.org/api/rest_v1/metrics/pageviews/per-article/ar.wikipedia/all-access/user/%D9%83%D9%81%D8%B1_%D8%A7%D9%84%D8%B4%D9%8A%D8%AE_%28%D9%85%D8%AF%D9%8A%D9%86%D8%A9%29/daily/20261126/20261210",
+     "fetched_at": "2026-12-10T00:09:36Z",
+     "error": null
+    },
+    "google_suggest_ar_eg": {
+     "count": 10,
+     "rank": null,
+     "matched_on": null,
+     "endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&hl=ar&gl=EG&q=%D8%AC%D8%A7%D9%85%D8%B9%D8%A9",
+     "fetched_at": "2026-12-10T00:09:29Z",
+     "error": null
+    },
+    "youtube_suggest_ar_eg": {
+     "count": 10,
+     "rank": null,
+     "matched_on": null,
+     "endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&ds=yt&hl=ar&gl=EG&q=%D8%AC%D8%A7%D9%85%D8%B9%D8%A9",
+     "fetched_at": "2026-12-10T00:09:31Z",
+     "error": null
+    },
+    "locale": "ar-EG",
+    "note": "the value is the Google plus YouTube completions for the Arabic seed read from Egypt, because that number is tied to the topic itself. wikipedia_ar carries the Arabic encyclopedia reads beside it with the article they were read from and its own match: strong when the article carries a word from the subject position of the headline, weak when it is a look-alike."
+   },
+   "match": "strong",
+   "match_basis": "the number is the Arabic Suggest count for the topic's own seed: Google and YouTube complete it 20 way(s) from Egypt",
+   "suggest": {
+    "locales_probed": [
+     "ar-EG",
+     "ar-SA",
+     "en-US",
+     "es-ES",
+     "de-DE",
+     "tr-TR",
+     "fr-FR",
+     "pt-BR"
+    ],
+    "locales_demanding": [],
+    "by_locale": {
+     "ar-EG": {
+      "count": 10,
+      "rank": null,
+      "matched_on": null,
+      "in_locale_script": false,
+      "top": "جامعة",
+      "endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&hl=ar&gl=EG&q=%D8%AC%D8%A7%D9%85%D8%B9%D8%A9",
+      "fetched_at": "2026-12-10T00:09:29Z",
+      "error": null
+     },
+     "ar-SA": {
+      "count": 10,
+      "rank": null,
+      "matched_on": null,
+      "in_locale_script": false,
+      "top": "جامعة ام القرى",
+      "endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&hl=ar&gl=SA&q=%D8%AC%D8%A7%D9%85%D8%B9%D8%A9",
+      "fetched_at": "2026-12-10T00:09:30Z",
+      "error": null
+     },
+     "en-US": {
+      "count": 10,
+      "rank": null,
+      "matched_on": null,
+      "in_locale_script": false,
+      "top": "جامعة",
+      "endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&hl=en&gl=US&q=%D8%AC%D8%A7%D9%85%D8%B9%D8%A9",
+      "fetched_at": "2026-12-10T00:09:30Z",
+      "error": null
+     },
+     "es-ES": {
+      "count": 10,
+      "rank": null,
+      "matched_on": null,
+      "in_locale_script": false,
+      "top": "جامعة القرويين",
+      "endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&hl=es&gl=ES&q=%D8%AC%D8%A7%D9%85%D8%B9%D8%A9",
+      "fetched_at": "2026-12-10T00:09:30Z",
+      "error": null
+     },
+     "de-DE": {
+      "count": 10,
+      "rank": null,
+      "matched_on": null,
+      "in_locale_script": false,
+      "top": "جامعة دمشق",
+      "endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&hl=de&gl=DE&q=%D8%AC%D8%A7%D9%85%D8%B9%D8%A9",
+      "fetched_at": "2026-12-10T00:09:30Z",
+      "error": null
+     },
+     "tr-TR": {
+      "count": 10,
+      "rank": null,
+      "matched_on": null,
+      "in_locale_script": false,
+      "top": "جامعة بوغازيتشي",
+      "endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&hl=tr&gl=TR&q=%D8%AC%D8%A7%D9%85%D8%B9%D8%A9",
+      "fetched_at": "2026-12-10T00:09:30Z",
+      "error": null
+     },
+     "fr-FR": {
+      "count": 10,
+      "rank": null,
+      "matched_on": null,
+      "in_locale_script": false,
+      "top": "جامعة القرويين",
+      "endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&hl=fr&gl=FR&q=%D8%AC%D8%A7%D9%85%D8%B9%D8%A9",
+      "fetched_at": "2026-12-10T00:09:31Z",
+      "error": null
+     },
+     "pt-BR": {
+      "count": 3,
+      "rank": null,
+      "matched_on": null,
+      "in_locale_script": false,
+      "top": "hluma",
+      "endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&hl=pt&gl=BR&q=%D8%AC%D8%A7%D9%85%D8%B9%D8%A9",
+      "fetched_at": "2026-12-10T00:09:31Z",
+      "error": null
+     }
+    },
+    "note": "a locale counts when Google completes the seed to this topic in that locale's own script; rank is the completion's position, 1 is first"
+   },
+   "youtube_suggest": {
+    "count": 10,
+    "rank": null,
+    "matched_on": null,
+    "endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&ds=yt&hl=ar&gl=EG&q=%D8%AC%D8%A7%D9%85%D8%B9%D8%A9",
+    "fetched_at": "2026-12-10T00:09:31Z",
+    "error": null
+   },
+   "demand_locales": [],
+   "attention": {
+    "views_7d": 178,
+    "article": "كفر الشيخ (مدينة)",
+    "lang": "ar",
+    "days": 14,
+    "probed": null,
+    "endpoint": "https://wikimedia.org/api/rest_v1/metrics/pageviews/per-article/ar.wikipedia/all-access/user/%D9%83%D9%81%D8%B1_%D8%A7%D9%84%D8%B4%D9%8A%D8%AE_%28%D9%85%D8%AF%D9%8A%D9%86%D8%A9%29/daily/20261126/20261210",
+    "search_endpoint": null,
+    "fetched_at": "2026-12-10T00:09:36Z",
+    "error": null
+   },
+   "attention_note": null,
+   "direction": {
+    "signal_score": 42.7,
+    "pattern": "unknown",
+    "sustained": 45.0,
+    "basis": "our own score and the sustained component; pattern is the run history",
+    "endpoint": "https://msalah3003-blip.github.io/data/trends/latest.json",
+    "fetched_at": "2026-12-10T00:09:36Z"
+   },
+   "competition": {
+    "outlets_covering": 5,
+    "saturation": "some coverage",
+    "score": 30,
+    "news_results_for_phrase": 7,
+    "news_results_cap": 100,
+    "news_results_note": "a loose phrase match from the Arabic news search, not verified answers; the RSS page holds at most 100 items, so 100 means 100 or more; saturation is read from the outlet count",
+    "endpoint": "https://news.google.com/rss/search?q=%22%D9%87%D9%84%20%D8%AC%D8%A7%D9%85%D8%B9%D8%A9%20%D9%85%D8%B5%D8%B1%20%D9%84%D9%84%D8%B9%D9%84%D9%88%D9%85%20%D9%88%D8%A7%D9%84%D8%AA%D9%83%D9%86%D9%88%D9%84%D9%88%D8%AC%D9%8A%D8%A7%20%D9%85%D8%B9%D8%AA%D9%85%D8%AF%D8%A9%22&hl=ar&gl=EG&ceid=EG:ar",
+    "fetched_at": "2026-12-10T00:09:36Z",
+    "error": null
+   },
+   "opportunity": 19.2,
+   "question_ar": "هل جامعة مصر للعلوم والتكنولوجيا معتمدة",
+   "question_kind": "what people type in Google Suggest",
+   "questions_seen": [
+    {
+     "query": "هل جامعة مصر للعلوم والتكنولوجيا معتمدة",
+     "kind": "is_it",
+     "endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&hl=ar&gl=EG&q=%D9%87%D9%84%20%D8%AC%D8%A7%D9%85%D8%B9%D8%A9",
+     "fetched_at": "2026-12-10T00:09:33Z",
+     "asked_of": "جامعة",
+     "surface": "google_suggest",
+     "locale": "ar-EG"
+    },
+    {
+     "query": "هل جامعة كفر الشيخ معتمدة دوليا",
+     "kind": "is_it",
+     "endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&hl=ar&gl=EG&q=%D9%87%D9%84%20%D8%AC%D8%A7%D9%85%D8%B9%D8%A9%20%D9%83%D9%81%D8%B1",
+     "fetched_at": "2026-12-10T00:09:33Z",
+     "asked_of": "جامعة كفر",
+     "surface": "google_suggest",
+     "locale": "ar-EG"
+    },
+    {
+     "query": "هل جامعة كفر الشيخ معتمدة",
+     "kind": "is_it",
+     "endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&hl=ar&gl=EG&q=%D9%87%D9%84%20%D8%AC%D8%A7%D9%85%D8%B9%D8%A9%20%D9%83%D9%81%D8%B1",
+     "fetched_at": "2026-12-10T00:09:33Z",
+     "asked_of": "جامعة كفر",
+     "surface": "google_suggest",
+     "locale": "ar-EG"
+    },
+    {
+     "query": "هل جامعة كفر الشيخ الاهليه معتمدة دوليا",
+     "kind": "is_it",
+     "endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&hl=ar&gl=EG&q=%D9%87%D9%84%20%D8%AC%D8%A7%D9%85%D8%B9%D8%A9%20%D9%83%D9%81%D8%B1",
+     "fetched_at": "2026-12-10T00:09:33Z",
+     "asked_of": "جامعة كفر",
+     "surface": "google_suggest",
+     "locale": "ar-EG"
+    },
+    {
+     "query": "هل جامعة كفر الشيخ الأهلية معتمدة",
+     "kind": "is_it",
+     "endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&hl=ar&gl=EG&q=%D9%87%D9%84%20%D8%AC%D8%A7%D9%85%D8%B9%D8%A9%20%D9%83%D9%81%D8%B1",
+     "fetched_at": "2026-12-10T00:09:33Z",
+     "asked_of": "جامعة كفر",
+     "surface": "google_suggest",
+     "locale": "ar-EG"
+    }
+   ],
+   "why_it_can_rank": "Google completes «جامعة» to a query with «كفر» in 0 of 8 locales probed; 5 outlets covered it in 24h; the ar article «كفر الشيخ (مدينة)» was read 178 times in 14 days; on the Arabic surface Google and YouTube complete the seed 20 way(s) from Egypt",
+   "unavailable": [
+    "google_trends_traffic: no traffic figure for this query in the geographies read",
+    "suggestions: no locale completed the seed to this topic in its own script",
+    "youtube_suggest: no completion carrying the topic on the video surface"
+   ],
+   "source_url": "https://news.google.com/rss/search?q=%22%D8%B9%D9%84%D9%88%D9%85%22%20OR%20%22%D9%81%D9%8A%D8%B2%D9%8A%D8%A7%D8%A1%22%20OR%20%22science%22&hl=ar&gl=EG&ceid=EG:ar",
+   "source_url_kind": "feed",
+   "source": "our list",
+   "yt_recent": {
+    "phrase": "جامعة كفر",
+    "endpoint": "https://www.youtube.com/results?search_query=%D8%AC%D8%A7%D9%85%D8%B9%D8%A9%20%D9%83%D9%81%D8%B1&hl=ar&gl=EG&sp=EgIIAw%3D%3D",
+    "fetched_at": "2026-12-10T00:09:36Z",
+    "window_days": 7,
+    "pages": 2,
+    "videos_7d": 40,
+    "views_median_7d": 285,
+    "views_sum_7d": 25011,
+    "top_share_7d": 0.241,
+    "newest_age_hours": 0.6,
+    "result_count_7d": 19786,
+    "title_series_share": 0.025,
+    "top_channel_share": 0.05,
+    "error": null,
+    "note": "search filtered to uploads from the last seven days, first page and the page after it; each result's own date is read too, so nothing older enters. Median views rank the row, the sum is kept for the reading only, and the series share says whether the week is one title skeleton repeated.",
+    "top_channel": "عين على العالم"
+   },
+   "demand_axis": "yt_recent",
+   "seed_entity": {
+    "name": "جامعة كفر",
+    "qid": "Q4115998",
+    "label": "جامعة كفر الشيخ",
+    "kind": null,
+    "label_match": "prefix",
+    "instance_of": [
+     "Q3918"
+    ],
+    "wikidata_endpoint": "https://www.wikidata.org/w/api.php?action=wbsearchentities&search=%D8%AC%D8%A7%D9%85%D8%B9%D8%A9%20%D9%83%D9%81%D8%B1&language=ar&uselang=ar&format=json&limit=3&origin=*"
+   },
+   "coverage": {
+    "sources": [
+     "pnews_simple-science-video",
+     "pnews_ulum-basita-science"
+    ],
+    "external": [
+     "pnews_simple-science-video",
+     "pnews_ulum-basita-science"
+    ],
+    "outlets": [
+     "بوابة الأهرام"
+    ]
+   },
+   "event_age_hours": 6.2,
+   "event_date": "2026-12-09T17:57:38Z",
+   "age_days": 0.26,
    "date_basis": "newest publication date among the signals that carried the story; the event's own date is not in the feed"
   },
   {
@@ -3008,7 +2787,7 @@
    "title_ar": "تراجع المؤشرات اليابانية بضغط نزول أسهم ​شركات الرقائق الإلكترونية",
    "field": "business",
    "score": 43.7,
-   "rank": 13,
+   "rank": 12,
    "route_to": "mostaqbal-alalam",
    "target_blog": "mostaqbal-alalam",
    "channel": {
@@ -3026,21 +2805,21 @@
       "phrase": "تراجع المؤشرات",
       "count": 0,
       "endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&hl=ar&gl=EG&q=%D8%AA%D8%B1%D8%A7%D8%AC%D8%B9%20%D8%A7%D9%84%D9%85%D8%A4%D8%B4%D8%B1%D8%A7%D8%AA",
-      "fetched_at": "2026-12-09T22:14:50Z",
+      "fetched_at": "2026-12-10T00:09:08Z",
       "error": null
      },
      {
       "phrase": "المؤشرات اليابانية",
       "count": 1,
       "endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&hl=ar&gl=EG&q=%D8%A7%D9%84%D9%85%D8%A4%D8%B4%D8%B1%D8%A7%D8%AA%20%D8%A7%D9%84%D9%8A%D8%A7%D8%A8%D8%A7%D9%86%D9%8A%D8%A9",
-      "fetched_at": "2026-12-09T22:14:50Z",
+      "fetched_at": "2026-12-10T00:09:08Z",
       "error": null
      },
      {
       "phrase": "اليابانية بضغط",
       "count": 0,
       "endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&hl=ar&gl=EG&q=%D8%A7%D9%84%D9%8A%D8%A7%D8%A8%D8%A7%D9%86%D9%8A%D8%A9%20%D8%A8%D8%B6%D8%BA%D8%B7",
-      "fetched_at": "2026-12-09T22:14:50Z",
+      "fetched_at": "2026-12-10T00:09:08Z",
       "error": null
      }
     ]
@@ -3051,7 +2830,7 @@
     "type": "google_youtube_suggest_ar_eg",
     "locale": "ar-EG",
     "endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&hl=ar&gl=EG&q=%D8%A7%D9%84%D9%8A%D8%A7%D8%A8%D8%A7%D9%86%D9%8A%D8%A9",
-    "fetched_at": "2026-12-09T22:14:50Z",
+    "fetched_at": "2026-12-10T00:09:08Z",
     "matched": "Google 10 + YouTube 10 completions for the Arabic seed"
    },
    "volume_note": "the Arabic demand number: Google Suggest and YouTube Suggest completions for this topic's Arabic seed, read from Egypt",
@@ -3068,7 +2847,7 @@
      "views_prev_7d": null,
      "change_pct": null,
      "endpoint": null,
-     "fetched_at": "2026-12-09T22:14:50Z",
+     "fetched_at": "2026-12-10T00:09:16Z",
      "error": "no name in the headline resolved to an Arabic encyclopedia article through Wikidata"
     },
     "google_suggest_ar_eg": {
@@ -3076,7 +2855,7 @@
      "rank": null,
      "matched_on": null,
      "endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&hl=ar&gl=EG&q=%D8%A7%D9%84%D9%8A%D8%A7%D8%A8%D8%A7%D9%86%D9%8A%D8%A9",
-     "fetched_at": "2026-12-09T22:14:50Z",
+     "fetched_at": "2026-12-10T00:09:08Z",
      "error": null
     },
     "youtube_suggest_ar_eg": {
@@ -3084,7 +2863,7 @@
      "rank": null,
      "matched_on": null,
      "endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&ds=yt&hl=ar&gl=EG&q=%D8%A7%D9%84%D9%8A%D8%A7%D8%A8%D8%A7%D9%86%D9%8A%D8%A9",
-     "fetched_at": "2026-12-09T22:14:50Z",
+     "fetched_at": "2026-12-10T00:09:10Z",
      "error": null
     },
     "locale": "ar-EG",
@@ -3112,7 +2891,7 @@
       "in_locale_script": false,
       "top": "اليابانية",
       "endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&hl=ar&gl=EG&q=%D8%A7%D9%84%D9%8A%D8%A7%D8%A8%D8%A7%D9%86%D9%8A%D8%A9",
-      "fetched_at": "2026-12-09T22:14:50Z",
+      "fetched_at": "2026-12-10T00:09:08Z",
       "error": null
      },
      "ar-SA": {
@@ -3122,7 +2901,7 @@
       "in_locale_script": false,
       "top": "اليابانية",
       "endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&hl=ar&gl=SA&q=%D8%A7%D9%84%D9%8A%D8%A7%D8%A8%D8%A7%D9%86%D9%8A%D8%A9",
-      "fetched_at": "2026-12-09T22:14:50Z",
+      "fetched_at": "2026-12-10T00:09:08Z",
       "error": null
      },
      "en-US": {
@@ -3132,7 +2911,7 @@
       "in_locale_script": false,
       "top": "اليابانية",
       "endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&hl=en&gl=US&q=%D8%A7%D9%84%D9%8A%D8%A7%D8%A8%D8%A7%D9%86%D9%8A%D8%A9",
-      "fetched_at": "2026-12-09T22:14:50Z",
+      "fetched_at": "2026-12-10T00:09:09Z",
       "error": null
      },
      "es-ES": {
@@ -3142,7 +2921,7 @@
       "in_locale_script": false,
       "top": "اليابانية",
       "endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&hl=es&gl=ES&q=%D8%A7%D9%84%D9%8A%D8%A7%D8%A8%D8%A7%D9%86%D9%8A%D8%A9",
-      "fetched_at": "2026-12-09T22:14:50Z",
+      "fetched_at": "2026-12-10T00:09:09Z",
       "error": null
      },
      "de-DE": {
@@ -3152,7 +2931,7 @@
       "in_locale_script": false,
       "top": "اليابانية",
       "endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&hl=de&gl=DE&q=%D8%A7%D9%84%D9%8A%D8%A7%D8%A8%D8%A7%D9%86%D9%8A%D8%A9",
-      "fetched_at": "2026-12-09T22:14:50Z",
+      "fetched_at": "2026-12-10T00:09:09Z",
       "error": null
      },
      "tr-TR": {
@@ -3162,7 +2941,7 @@
       "in_locale_script": false,
       "top": "اليابانية",
       "endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&hl=tr&gl=TR&q=%D8%A7%D9%84%D9%8A%D8%A7%D8%A8%D8%A7%D9%86%D9%8A%D8%A9",
-      "fetched_at": "2026-12-09T22:14:50Z",
+      "fetched_at": "2026-12-10T00:09:09Z",
       "error": null
      },
      "fr-FR": {
@@ -3172,7 +2951,7 @@
       "in_locale_script": false,
       "top": "اليابانية",
       "endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&hl=fr&gl=FR&q=%D8%A7%D9%84%D9%8A%D8%A7%D8%A8%D8%A7%D9%86%D9%8A%D8%A9",
-      "fetched_at": "2026-12-09T22:14:50Z",
+      "fetched_at": "2026-12-10T00:09:09Z",
       "error": null
      },
      "pt-BR": {
@@ -3182,7 +2961,7 @@
       "in_locale_script": false,
       "top": "اليابانية",
       "endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&hl=pt&gl=BR&q=%D8%A7%D9%84%D9%8A%D8%A7%D8%A8%D8%A7%D9%86%D9%8A%D8%A9",
-      "fetched_at": "2026-12-09T22:14:50Z",
+      "fetched_at": "2026-12-10T00:09:10Z",
       "error": null
      }
     },
@@ -3193,7 +2972,7 @@
     "rank": null,
     "matched_on": null,
     "endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&ds=yt&hl=ar&gl=EG&q=%D8%A7%D9%84%D9%8A%D8%A7%D8%A8%D8%A7%D9%86%D9%8A%D8%A9",
-    "fetched_at": "2026-12-09T22:14:50Z",
+    "fetched_at": "2026-12-10T00:09:10Z",
     "error": null
    },
    "demand_locales": [],
@@ -3205,7 +2984,7 @@
     "probed": null,
     "endpoint": null,
     "search_endpoint": null,
-    "fetched_at": "2026-12-09T22:14:50Z",
+    "fetched_at": "2026-12-10T00:09:16Z",
     "error": "no name in the headline resolved to an Arabic encyclopedia article through Wikidata"
    },
    "attention_note": null,
@@ -3215,7 +2994,7 @@
     "sustained": 45.0,
     "basis": "our own score and the sustained component; pattern is the run history",
     "endpoint": "https://msalah3003-blip.github.io/data/trends/latest.json",
-    "fetched_at": "2026-12-09T22:14:50Z"
+    "fetched_at": "2026-12-10T00:09:17Z"
    },
    "competition": {
     "outlets_covering": 4,
@@ -3225,7 +3004,7 @@
     "news_results_cap": 100,
     "news_results_note": "a loose phrase match from the Arabic news search, not verified answers; the RSS page holds at most 100 items, so 100 means 100 or more; saturation is read from the outlet count",
     "endpoint": "https://news.google.com/rss/search?q=%22%D8%A7%D9%84%D9%85%D8%A4%D8%B4%D8%B1%D8%A7%D8%AA%20%D8%A7%D9%84%D9%8A%D8%A7%D8%A8%D8%A7%D9%86%D9%8A%D8%A9%22&hl=ar&gl=EG&ceid=EG:ar",
-    "fetched_at": "2026-12-09T22:14:50Z",
+    "fetched_at": "2026-12-10T00:09:16Z",
     "error": null
    },
    "opportunity": null,
@@ -3246,20 +3025,20 @@
    "yt_recent": {
     "phrase": "المؤشرات اليابانية",
     "endpoint": "https://www.youtube.com/results?search_query=%D8%A7%D9%84%D9%85%D8%A4%D8%B4%D8%B1%D8%A7%D8%AA%20%D8%A7%D9%84%D9%8A%D8%A7%D8%A8%D8%A7%D9%86%D9%8A%D8%A9&hl=ar&gl=EG&sp=EgIIAw%3D%3D",
-    "fetched_at": "2026-12-09T22:14:50Z",
+    "fetched_at": "2026-12-10T00:09:17Z",
     "window_days": 7,
     "pages": 2,
     "videos_7d": 8,
-    "views_median_7d": 57,
-    "views_sum_7d": 16308,
-    "top_share_7d": 0.971,
+    "views_median_7d": 26,
+    "views_sum_7d": 16755,
+    "top_share_7d": 0.984,
     "newest_age_hours": 24.0,
-    "result_count_7d": 845,
+    "result_count_7d": 727,
     "title_series_share": 0.125,
-    "top_channel_share": 0.125,
+    "top_channel_share": 0.25,
     "error": null,
     "note": "search filtered to uploads from the last seven days, first page and the page after it; each result's own date is read too, so nothing older enters. Median views rank the row, the sum is kept for the reading only, and the series share says whether the week is one title skeleton repeated.",
-    "top_channel": "لوتس"
+    "top_channel": "Mr. Analyst"
    },
    "demand_axis": "yt_recent",
    "seed_entity": {
@@ -3282,9 +3061,322 @@
      "البيان"
     ]
    },
-   "event_age_hours": 13.5,
-   "event_date": "2026-12-09T08:44:50Z",
-   "age_days": 0.56,
+   "event_age_hours": 15.4,
+   "event_date": "2026-12-09T08:45:18Z",
+   "age_days": 0.64,
+   "date_basis": "newest publication date among the signals that carried the story; the event's own date is not in the feed"
+  },
+  {
+   "topic": "علوم وتقنيات / “سدايا” تسلط الضوء على علاقة الذكاء الاصطناعي بالحركة الثقافية في معرض الرياض الدولي للكتاب 2026",
+   "topic_en": "علوم وتقنيات / “سدايا” تسلط الضوء على علاقة الذكاء الاصطناعي بالحركة الثقافية في معرض الرياض الدولي للكتاب 2026",
+   "title_ar": "علوم وتقنيات / “سدايا” تسلط الضوء على علاقة الذكاء الاصطناعي بالحركة الثقافية في معرض الرياض الدولي للكتاب 2026",
+   "field": "ai",
+   "score": 47.3,
+   "rank": 6,
+   "route_to": "mostaqbal-alalam",
+   "target_blog": "mostaqbal-alalam",
+   "channel": {
+    "slug": "mostaqbal-alalam",
+    "language": "ar",
+    "basis": "matched on the topic's own words: ",
+    "note": "the Arabic property in the estate that carries this topic; never a language channel and never a property that does not exist yet"
+   },
+   "search": {
+    "phrase": "علوم وتقنيات",
+    "seed": "وتقنيات",
+    "needle": "علوم",
+    "phrase_probes": [
+     {
+      "phrase": "علوم وتقنيات",
+      "count": 10,
+      "endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&hl=ar&gl=EG&q=%D8%B9%D9%84%D9%88%D9%85%20%D9%88%D8%AA%D9%82%D9%86%D9%8A%D8%A7%D8%AA",
+      "fetched_at": "2026-12-10T00:08:32Z",
+      "error": null
+     },
+     {
+      "phrase": "وتقنيات سدايا",
+      "count": 0,
+      "endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&hl=ar&gl=EG&q=%D9%88%D8%AA%D9%82%D9%86%D9%8A%D8%A7%D8%AA%20%D8%B3%D8%AF%D8%A7%D9%8A%D8%A7",
+      "fetched_at": "2026-12-10T00:08:32Z",
+      "error": null
+     },
+     {
+      "phrase": "سدايا تسلط",
+      "count": 0,
+      "endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&hl=ar&gl=EG&q=%D8%B3%D8%AF%D8%A7%D9%8A%D8%A7%20%D8%AA%D8%B3%D9%84%D8%B7",
+      "fetched_at": "2026-12-10T00:08:33Z",
+      "error": null
+     }
+    ]
+   },
+   "volume": {
+    "value": 5,
+    "number": 5,
+    "type": "google_youtube_suggest_ar_eg",
+    "locale": "ar-EG",
+    "endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&hl=ar&gl=EG&q=%D9%88%D8%AA%D9%82%D9%86%D9%8A%D8%A7%D8%AA",
+    "fetched_at": "2026-12-10T00:08:33Z",
+    "matched": "Google 4 + YouTube 1 completions for the Arabic seed"
+   },
+   "volume_note": "the Arabic demand number: Google Suggest and YouTube Suggest completions for this topic's Arabic seed, read from Egypt",
+   "arabic_volume": {
+    "value": 5,
+    "unit": "suggest_completions",
+    "wikipedia_ar": {
+     "match": null,
+     "entity": null,
+     "basis": null,
+     "why_weak": null,
+     "article": null,
+     "views_7d": null,
+     "views_prev_7d": null,
+     "change_pct": null,
+     "endpoint": null,
+     "fetched_at": "2026-12-10T00:08:36Z",
+     "error": "no name in the headline resolved to an Arabic encyclopedia article through Wikidata"
+    },
+    "google_suggest_ar_eg": {
+     "count": 4,
+     "rank": 4,
+     "matched_on": "علوم وتقنيات",
+     "endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&hl=ar&gl=EG&q=%D9%88%D8%AA%D9%82%D9%86%D9%8A%D8%A7%D8%AA",
+     "fetched_at": "2026-12-10T00:08:33Z",
+     "error": null
+    },
+    "youtube_suggest_ar_eg": {
+     "count": 1,
+     "rank": 1,
+     "matched_on": "علوم وتقنيات",
+     "endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&ds=yt&hl=ar&gl=EG&q=%D9%88%D8%AA%D9%82%D9%86%D9%8A%D8%A7%D8%AA",
+     "fetched_at": "2026-12-10T00:08:34Z",
+     "error": null
+    },
+    "locale": "ar-EG",
+    "note": "the value is the Google plus YouTube completions for the Arabic seed read from Egypt, because that number is tied to the topic itself. wikipedia_ar carries the Arabic encyclopedia reads beside it with the article they were read from and its own match: strong when the article carries a word from the subject position of the headline, weak when it is a look-alike."
+   },
+   "match": "strong",
+   "match_basis": "the number is the Arabic Suggest count for the topic's own seed: Google and YouTube complete it 5 way(s) from Egypt",
+   "suggest": {
+    "locales_probed": [
+     "ar-EG",
+     "ar-SA",
+     "en-US",
+     "es-ES",
+     "de-DE",
+     "tr-TR",
+     "fr-FR",
+     "pt-BR"
+    ],
+    "locales_demanding": [
+     "ar-EG",
+     "ar-SA"
+    ],
+    "by_locale": {
+     "ar-EG": {
+      "count": 4,
+      "rank": 4,
+      "matched_on": "علوم وتقنيات",
+      "in_locale_script": true,
+      "top": "وتقنيات",
+      "endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&hl=ar&gl=EG&q=%D9%88%D8%AA%D9%82%D9%86%D9%8A%D8%A7%D8%AA",
+      "fetched_at": "2026-12-10T00:08:33Z",
+      "error": null
+     },
+     "ar-SA": {
+      "count": 4,
+      "rank": 4,
+      "matched_on": "علوم وتقنيات",
+      "in_locale_script": true,
+      "top": "وتقنيات",
+      "endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&hl=ar&gl=SA&q=%D9%88%D8%AA%D9%82%D9%86%D9%8A%D8%A7%D8%AA",
+      "fetched_at": "2026-12-10T00:08:33Z",
+      "error": null
+     },
+     "en-US": {
+      "count": 4,
+      "rank": 4,
+      "matched_on": "علوم وتقنيات",
+      "in_locale_script": false,
+      "top": "وتقنيات",
+      "endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&hl=en&gl=US&q=%D9%88%D8%AA%D9%82%D9%86%D9%8A%D8%A7%D8%AA",
+      "fetched_at": "2026-12-10T00:08:33Z",
+      "error": null
+     },
+     "es-ES": {
+      "count": 4,
+      "rank": 4,
+      "matched_on": "علوم وتقنيات",
+      "in_locale_script": false,
+      "top": "وتقنيات",
+      "endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&hl=es&gl=ES&q=%D9%88%D8%AA%D9%82%D9%86%D9%8A%D8%A7%D8%AA",
+      "fetched_at": "2026-12-10T00:08:33Z",
+      "error": null
+     },
+     "de-DE": {
+      "count": 4,
+      "rank": 4,
+      "matched_on": "علوم وتقنيات",
+      "in_locale_script": false,
+      "top": "وتقنيات",
+      "endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&hl=de&gl=DE&q=%D9%88%D8%AA%D9%82%D9%86%D9%8A%D8%A7%D8%AA",
+      "fetched_at": "2026-12-10T00:08:34Z",
+      "error": null
+     },
+     "tr-TR": {
+      "count": 4,
+      "rank": 4,
+      "matched_on": "علوم وتقنيات",
+      "in_locale_script": false,
+      "top": "وتقنيات",
+      "endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&hl=tr&gl=TR&q=%D9%88%D8%AA%D9%82%D9%86%D9%8A%D8%A7%D8%AA",
+      "fetched_at": "2026-12-10T00:08:34Z",
+      "error": null
+     },
+     "fr-FR": {
+      "count": 4,
+      "rank": 4,
+      "matched_on": "علوم وتقنيات",
+      "in_locale_script": false,
+      "top": "وتقنيات",
+      "endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&hl=fr&gl=FR&q=%D9%88%D8%AA%D9%82%D9%86%D9%8A%D8%A7%D8%AA",
+      "fetched_at": "2026-12-10T00:08:34Z",
+      "error": null
+     },
+     "pt-BR": {
+      "count": 4,
+      "rank": 4,
+      "matched_on": "علوم وتقنيات",
+      "in_locale_script": false,
+      "top": "وتقنيات",
+      "endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&hl=pt&gl=BR&q=%D9%88%D8%AA%D9%82%D9%86%D9%8A%D8%A7%D8%AA",
+      "fetched_at": "2026-12-10T00:08:34Z",
+      "error": null
+     }
+    },
+    "note": "a locale counts when Google completes the seed to this topic in that locale's own script; rank is the completion's position, 1 is first"
+   },
+   "youtube_suggest": {
+    "count": 1,
+    "rank": 1,
+    "matched_on": "علوم وتقنيات",
+    "endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&ds=yt&hl=ar&gl=EG&q=%D9%88%D8%AA%D9%82%D9%86%D9%8A%D8%A7%D8%AA",
+    "fetched_at": "2026-12-10T00:08:34Z",
+    "error": null
+   },
+   "demand_locales": [
+    "ar-EG",
+    "ar-SA"
+   ],
+   "attention": {
+    "views_7d": null,
+    "article": null,
+    "lang": null,
+    "days": 7,
+    "probed": null,
+    "endpoint": null,
+    "search_endpoint": null,
+    "fetched_at": "2026-12-10T00:08:36Z",
+    "error": "no name in the headline resolved to an Arabic encyclopedia article through Wikidata"
+   },
+   "attention_note": null,
+   "direction": {
+    "signal_score": 47.3,
+    "pattern": "unknown",
+    "sustained": 45.0,
+    "basis": "our own score and the sustained component; pattern is the run history",
+    "endpoint": "https://msalah3003-blip.github.io/data/trends/latest.json",
+    "fetched_at": "2026-12-10T00:08:36Z"
+   },
+   "competition": {
+    "outlets_covering": 2,
+    "saturation": "thin",
+    "score": 12,
+    "news_results_for_phrase": 0,
+    "news_results_cap": 100,
+    "news_results_note": "a loose phrase match from the Arabic news search, not verified answers; the RSS page holds at most 100 items, so 100 means 100 or more; saturation is read from the outlet count",
+    "endpoint": "https://news.google.com/rss/search?q=%22%D9%85%D8%A7%20%D9%87%D9%88%20%D8%AA%D8%AE%D8%B5%D8%B5%20%D8%B9%D9%84%D9%88%D9%85%20%D9%88%D8%AA%D9%82%D9%86%D9%8A%D8%A7%D8%AA%20%D8%A7%D9%84%D9%86%D8%B4%D8%A7%D8%B7%D8%A7%D8%AA%20%D8%A7%D9%84%D8%A8%D8%AF%D9%86%D9%8A%D8%A9%20%D9%88%D8%A7%D9%84%D8%B1%D9%8A%D8%A7%D8%B6%D9%8A%D8%A9%22&hl=ar&gl=EG&ceid=EG:ar",
+    "fetched_at": "2026-12-10T00:08:36Z",
+    "error": null
+   },
+   "opportunity": 30.4,
+   "question_ar": "ما هو تخصص علوم وتقنيات النشاطات البدنية والرياضية",
+   "question_kind": "what people type in Google Suggest",
+   "questions_seen": [
+    {
+     "query": "ما هو تخصص علوم وتقنيات النشاطات البدنية والرياضية",
+     "kind": "what_is",
+     "endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&hl=ar&gl=EG&q=%D9%85%D8%A7%20%D9%87%D9%88%20%D9%88%D8%AA%D9%82%D9%86%D9%8A%D8%A7%D8%AA",
+     "fetched_at": "2026-12-10T00:08:35Z",
+     "asked_of": "وتقنيات",
+     "surface": "google_suggest",
+     "locale": "ar-EG"
+    },
+    {
+     "query": "ما هو قسم المعلومات وتقنيات المعرفة",
+     "kind": "what_is",
+     "endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&hl=ar&gl=EG&q=%D9%85%D8%A7%20%D9%87%D9%88%20%D9%88%D8%AA%D9%82%D9%86%D9%8A%D8%A7%D8%AA",
+     "fetched_at": "2026-12-10T00:08:35Z",
+     "asked_of": "وتقنيات",
+     "surface": "google_suggest",
+     "locale": "ar-EG"
+    }
+   ],
+   "why_it_can_rank": "Google completes «وتقنيات» to a query with «علوم» in 2 of 8 locales probed; 2 outlets covered it in 24h; YouTube Suggest completes it 1 way(s); on the Arabic surface Google and YouTube complete the seed 5 way(s) from Egypt: the Arabic explainer is the gap",
+   "unavailable": [
+    "google_trends_traffic: no traffic figure for this query in the geographies read",
+    "attention: no name in the headline resolved to an Arabic encyclopedia article through Wikidata"
+   ],
+   "source_url": "https://news.google.com/rss/search?q=%22%D8%B9%D9%84%D9%88%D9%85%22%20OR%20%22%D9%81%D9%8A%D8%B2%D9%8A%D8%A7%D8%A1%22%20OR%20%22science%22&hl=ar&gl=EG&ceid=EG:ar",
+   "source_url_kind": "feed",
+   "source": "our list",
+   "yt_recent": {
+    "phrase": "علوم وتقنيات",
+    "endpoint": "https://www.youtube.com/results?search_query=%D8%B9%D9%84%D9%88%D9%85%20%D9%88%D8%AA%D9%82%D9%86%D9%8A%D8%A7%D8%AA&hl=ar&gl=EG&sp=EgIIAw%3D%3D",
+    "fetched_at": "2026-12-10T00:08:36Z",
+    "window_days": 7,
+    "pages": 0,
+    "videos_7d": 0,
+    "views_median_7d": null,
+    "views_sum_7d": null,
+    "top_share_7d": null,
+    "newest_age_hours": null,
+    "result_count_7d": null,
+    "title_series_share": null,
+    "top_channel_share": null,
+    "error": "no ytInitialData on the page",
+    "note": "search filtered to uploads from the last seven days, first page and the page after it; each result's own date is read too, so nothing older enters. Median views rank the row, the sum is kept for the reading only, and the series share says whether the week is one title skeleton repeated."
+   },
+   "demand_axis": "yt_recent",
+   "seed_entity": {
+    "name": "علوم وتقنيات",
+    "qid": "Q96271815",
+    "label": "LR11ES50",
+    "kind": null,
+    "label_match": "other",
+    "instance_of": [
+     "Q483242"
+    ],
+    "wikidata_endpoint": "https://www.wikidata.org/w/api.php?action=wbsearchentities&search=%D8%B9%D9%84%D9%88%D9%85%20%D9%88%D8%AA%D9%82%D9%86%D9%8A%D8%A7%D8%AA&language=ar&uselang=ar&format=json&limit=3&origin=*"
+   },
+   "coverage": {
+    "sources": [
+     "pnews_future-world-video",
+     "pnews_simple-science-video",
+     "pnews_ulum-basita-science"
+    ],
+    "external": [
+     "pnews_future-world-video",
+     "pnews_simple-science-video",
+     "pnews_ulum-basita-science"
+    ],
+    "outlets": [
+     "شبكة تواصل الإخبارية",
+     "صحيفة سويفت نيوز"
+    ]
+   },
+   "event_age_hours": 7.0,
+   "event_date": "2026-12-09T17:08:37Z",
+   "age_days": 0.29,
    "date_basis": "newest publication date among the signals that carried the story; the event's own date is not in the feed"
   }
  ]
