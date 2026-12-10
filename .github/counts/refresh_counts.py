@@ -293,7 +293,10 @@ def record_pageviews_and_stage():
         print("could not stage data/pageviews: %s" % e, file=sys.stderr)
 
 
-PDFS = [("portfolio/index.html", "portfolio/cv.pdf", ()),
+# cv.pdf is the English CV linked from the services pages, so it is printed
+# from the English page. Printing the Arabic page here used to hand the job to
+# the live site through i18n.js and bake in whatever numbers were live then.
+PDFS = [("portfolio/en/index.html", "portfolio/cv.pdf", ()),
         ("portfolio/en/index.html", "portfolio/en/cv.pdf", ()),
         ("portfolio/index.html", "portfolio/cv-ar.pdf", ("--lang=ar-EG", "--accept-lang=ar-EG,ar"))]
 
@@ -301,15 +304,23 @@ PDFS = [("portfolio/index.html", "portfolio/cv.pdf", ()),
 SITE = "https://msalah3003-blip.github.io/"
 
 
+I18N_SCRIPT = re.compile(r'<script[^>]*i18n\.js[^>]*>\s*</script>', re.I)
+
+
 def print_source(page):
     """A copy of the page carrying an absolute <base>, so the links inside the
-    printed PDF are real web addresses instead of paths on the build machine."""
+    printed PDF are real web addresses instead of paths on the build machine.
+
+    The language layer is dropped from the copy: left in, it sends the printer
+    to the live site in the browser's language, so the PDF would carry whatever
+    the site said at that moment instead of this file's own figures."""
     src = open(page, encoding="utf-8").read()
     if "<base" in src or "<head>" not in src:
         return page
     folder = os.path.dirname(page)
     base = SITE + (folder + "/" if folder else "")
     src = src.replace("<head>", '<head>\n<base href="%s">' % base, 1)
+    src = I18N_SCRIPT.sub("", src)
     tmp = page + ".print.html"
     open(tmp, "w", encoding="utf-8").write(src)
     return tmp
