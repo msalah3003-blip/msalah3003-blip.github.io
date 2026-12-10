@@ -1,0 +1,218 @@
+{
+ "schema": "empire.construction/1",
+ "generated_at": "2026-12-10T09:18:47Z",
+ "rule_ar": "مفيش رقم أو كود أو معيار إنشائي في الشاشة دي من غير مصدر رسمي متحقق. اللي مصدره مش متحقق بيقول كده صريح.",
+ "counts": {
+  "disciplines": 16,
+  "verified": 7,
+  "needs_source": 9,
+  "refs": 10
+ },
+ "items": [
+  {
+   "id": "arch",
+   "name_ar": "العمارة",
+   "what_ar": "التصميم المعماري والمساقط والواجهات والتفاصيل.",
+   "refs": [],
+   "state": "needs_source",
+   "note_ar": "مفيش مصدر رسمي اتأكدت منه للتصميم المعماري بعد، فالشاشة مش هتعرض أي كود أو رقم معماري."
+  },
+  {
+   "id": "civil",
+   "name_ar": "مدني وإنشائي",
+   "what_ar": "الخرسانة المسلحة والمنشآت الفولاذية والحمل والأحمال.",
+   "refs": [
+    {
+     "title": "ACI 318 — كود الخرسانة المسلحة",
+     "issuer": "ACI",
+     "url": "https://www.concrete.org/topicsinconcrete/topicdetail/318",
+     "verified": true,
+     "note_ar": "صفحة ACI الرسمية عن 318. النسخة والبنود نفسها مش مقروءة من هنا، فمفيش أرقام في التطبيق."
+    },
+    {
+     "title": "AISC — معهد المنشآت الفولاذية",
+     "issuer": "AISC",
+     "url": "https://www.aisc.org/",
+     "verified": true,
+     "note_ar": "الموقع الرسمي."
+    }
+   ],
+   "state": "sources_verified",
+   "note_ar": ""
+  },
+  {
+   "id": "mech",
+   "name_ar": "ميكانيكا",
+   "what_ar": "التكييف والتهوية والسباكة ومكافحة الحريق.",
+   "refs": [
+    {
+     "title": "ASHRAE — التكييف والتبريد",
+     "issuer": "ASHRAE",
+     "url": "https://www.ashrae.org/",
+     "verified": true,
+     "note_ar": "الموقع الرسمي."
+    }
+   ],
+   "state": "sources_verified",
+   "note_ar": "ASHRAE متحقق، لكن أكواد الحريق والسباكة المصرية لسه من غير مصدر متحقق."
+  },
+  {
+   "id": "elec",
+   "name_ar": "كهرباء",
+   "what_ar": "التوزيع واللوحات والإضاءة والجهد المنخفض.",
+   "refs": [],
+   "state": "needs_source",
+   "note_ar": "صفحة IEC رجعت 403 من هنا، فمفيش مصدر متحقق. الشاشة مش هتعرض أي جهد أو مقطع كابل."
+  },
+  {
+   "id": "telecom",
+   "name_ar": "اتصالات",
+   "what_ar": "الكابلات المنظمة والشبكات وغرف الاتصالات.",
+   "refs": [
+    {
+     "title": "TIA — صناعة الاتصالات",
+     "issuer": "TIA",
+     "url": "https://tiaonline.org/",
+     "verified": true,
+     "note_ar": "الموقع الرسمي."
+    }
+   ],
+   "state": "sources_verified",
+   "note_ar": ""
+  },
+  {
+   "id": "bim",
+   "name_ar": "BIM",
+   "what_ar": "نمذجة معلومات البناء وإدارة المعلومات والتنسيق بين التخصصات.",
+   "refs": [
+    {
+     "title": "ISO 19650-1:2018 — إدارة المعلومات باستخدام BIM",
+     "issuer": "ISO",
+     "url": "https://www.iso.org/standard/68078.html",
+     "verified": true,
+     "note_ar": "اتأكدت الصفحة الرسمية: العنوان بيقول إدارة المعلومات للمباني والأعمال المدنية باستخدام نمذجة معلومات البناء."
+    },
+    {
+     "title": "What Is BIM",
+     "issuer": "Autodesk",
+     "url": "https://www.autodesk.com/solutions/bim",
+     "verified": true,
+     "note_ar": "صفحة تعريفية من الشركة المنتجة لأدوات BIM."
+    }
+   ],
+   "state": "sources_verified",
+   "note_ar": ""
+  },
+  {
+   "id": "env",
+   "name_ar": "بيئة واستدامة",
+   "what_ar": "تقييم الاستدامة والمباني الخضراء والطاقة.",
+   "refs": [
+    {
+     "title": "LEED",
+     "issuer": "U.S. Green Building Council",
+     "url": "https://www.usgbc.org/leed",
+     "verified": true,
+     "note_ar": "صفحة نظام التقييم الرسمية."
+    },
+    {
+     "title": "EDGE Green Building Certification",
+     "issuer": "IFC",
+     "url": "https://edgebuildings.com/",
+     "verified": true,
+     "note_ar": "نظام تقييم المباني الخضراء التابع لمؤسسة التمويل الدولية."
+    }
+   ],
+   "state": "sources_verified",
+   "note_ar": ""
+  },
+  {
+   "id": "infra",
+   "name_ar": "بنية تحتية",
+   "what_ar": "الطرق والصرف والمياه والمرافق.",
+   "refs": [],
+   "state": "needs_source",
+   "note_ar": "محتاج مصدر رسمي للبنية التحتية؛ مفيش رقم أو معيار معروض هنا."
+  },
+  {
+   "id": "pm",
+   "name_ar": "إدارة مشروعات",
+   "what_ar": "العقود والجدول الزمني وإدارة التغيير.",
+   "refs": [
+    {
+     "title": "FIDIC — عقود التشييد",
+     "issuer": "FIDIC",
+     "url": "https://fidic.org/",
+     "verified": true,
+     "note_ar": "الموقع الرسمي للاتحاد الدولي للمهندسين الاستشاريين."
+    }
+   ],
+   "state": "sources_verified",
+   "note_ar": ""
+  },
+  {
+   "id": "tech_office",
+   "name_ar": "مكتب فني",
+   "what_ar": "اللوحات التنفيذية وحصر الكميات والمراجعة.",
+   "refs": [],
+   "state": "needs_source",
+   "note_ar": "اللوحات التنفيذية مالهاش مصدر معياري واحد؛ الشاشة مش هتعرض أي مقاس أو حصر مخترع."
+  },
+  {
+   "id": "exec",
+   "name_ar": "تنفيذ",
+   "what_ar": "التنفيذ والجودة والتسليم.",
+   "refs": [],
+   "state": "needs_source",
+   "note_ar": "محتاج مصدر للجودة والتسليم."
+  },
+  {
+   "id": "survey",
+   "name_ar": "مساحة",
+   "what_ar": "الرفع المساحي والتوقيع والمنايب.",
+   "refs": [],
+   "state": "needs_source",
+   "note_ar": "محتاج مصدر للمساحة؛ مفيش أرقام دقة معروضة."
+  },
+  {
+   "id": "soil",
+   "name_ar": "ميكانيكا التربة",
+   "what_ar": "الاختبارات والتأسيس.",
+   "refs": [
+    {
+     "title": "ASTM International — مواصفات واختبارات",
+     "issuer": "ASTM",
+     "url": "https://www.astm.org/",
+     "verified": true,
+     "note_ar": "الموقع الرسمي."
+    }
+   ],
+   "state": "sources_verified",
+   "note_ar": ""
+  },
+  {
+   "id": "interior",
+   "name_ar": "تصميم داخلي وديكور",
+   "what_ar": "التصميم الداخلي والخامات والتشطيبات.",
+   "refs": [],
+   "state": "needs_source",
+   "note_ar": "محتاج مصدر للخامات والتشطيبات."
+  },
+  {
+   "id": "materials",
+   "name_ar": "مواد حديثة وتكنولوجيا البناء",
+   "what_ar": "المواد الجديدة وطرق البناء.",
+   "refs": [],
+   "state": "needs_source",
+   "note_ar": "محتاج مصدر للمواد؛ الشاشة مش هتعرض أي مقاومة أو خلطة."
+  },
+  {
+   "id": "render",
+   "name_ar": "ريندر واقعي",
+   "what_ar": "إخراج الصور الواقعية واللوحات.",
+   "refs": [],
+   "state": "needs_source",
+   "note_ar": "الريندر شغل إخراج مش معيار، فمالوش مصدر معياري."
+  }
+ ]
+}
