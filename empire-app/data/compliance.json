@@ -1,6 +1,6 @@
 {
  "schema": "empire.compliance/1",
- "generated_at": "2026-12-10T05:51:38+0200",
+ "generated_at": "2026-12-10T05:53:16+0200",
  "feed": "https://msalah3003-blip.github.io/empire-app/data/compliance.json",
  "note_ar": "سجل القوانين والالتزام. كل قاعدة هنا مقروءة من صفحة المنصة نفسها النهاردة، ومعاها رابطها ووقت قراءتها ونص مقتطف منها. أي قاعدة مش مقروءة من المصدر بتتكتب «غير متحقق» ومابتوقفش نشر. الفحص بيرجع block/warn/pass، ولما ميقدرش يفحص قاعدة بيقول manual مش pass.",
  "method_ar": "القراءة بطلبات HTTP عادية بوكيل متصفح، الصفحة بتتحفظ ونصها بيتقرأ، والمقتطف بيتقص من الصفحة نفسها بالسكربت. الصفحات المحجوبة (400/403) مسجلة بحالتها وسببها ومش مستنتج منها أي قاعدة.",
@@ -24,7 +24,7 @@
   "rules_auto": 19,
   "rules_manual": 6,
   "platforms": 21,
-  "platforms_verified": 10,
+  "platforms_verified": 12,
   "assets": 81,
   "assets_unverified_coverage": 59,
   "risks_block": 6,
@@ -429,6 +429,8 @@
    "sources": [],
    "rules": [],
    "rules_verified": 0,
+   "rules_inherited_from": [],
+   "own_policy_read": false,
    "state": "unverified"
   },
   {
@@ -446,6 +448,8 @@
     "youtube.engagement_manipulation"
    ],
    "rules_verified": 3,
+   "rules_inherited_from": [],
+   "own_policy_read": true,
    "state": "verified"
   },
   {
@@ -456,9 +460,23 @@
     "blogger_42673",
     "blogger_api_using"
    ],
-   "rules": [],
-   "rules_verified": 0,
-   "state": "unverified"
+   "rules": [
+    "google.scaled_content",
+    "google.scraped_republish",
+    "google.doorway",
+    "google.thin_affiliate",
+    "adsense.invalid_clicks",
+    "adsense.replicated_content",
+    "adsense.ad_heavy",
+    "adsense.misrepresentation"
+   ],
+   "rules_verified": 8,
+   "rules_inherited_from": [
+    "google",
+    "adsense"
+   ],
+   "own_policy_read": true,
+   "state": "verified"
   },
   {
    "id": "other",
@@ -467,6 +485,8 @@
    "sources": [],
    "rules": [],
    "rules_verified": 0,
+   "rules_inherited_from": [],
+   "own_policy_read": false,
    "state": "unverified"
   },
   {
@@ -478,6 +498,8 @@
    ],
    "rules": [],
    "rules_verified": 0,
+   "rules_inherited_from": [],
+   "own_policy_read": false,
    "state": "unverified"
   },
   {
@@ -487,6 +509,8 @@
    "sources": [],
    "rules": [],
    "rules_verified": 0,
+   "rules_inherited_from": [],
+   "own_policy_read": false,
    "state": "unverified"
   },
   {
@@ -498,6 +522,8 @@
    ],
    "rules": [],
    "rules_verified": 0,
+   "rules_inherited_from": [],
+   "own_policy_read": false,
    "state": "unverified"
   },
   {
@@ -507,9 +533,23 @@
    "sources": [
     "wordpress_com_guidelines"
    ],
-   "rules": [],
-   "rules_verified": 0,
-   "state": "unverified"
+   "rules": [
+    "google.scaled_content",
+    "google.scraped_republish",
+    "google.doorway",
+    "google.thin_affiliate",
+    "adsense.invalid_clicks",
+    "adsense.replicated_content",
+    "adsense.ad_heavy",
+    "adsense.misrepresentation"
+   ],
+   "rules_verified": 8,
+   "rules_inherited_from": [
+    "google",
+    "adsense"
+   ],
+   "own_policy_read": false,
+   "state": "verified"
   },
   {
    "id": "adsense",
@@ -526,6 +566,8 @@
     "adsense.misrepresentation"
    ],
    "rules_verified": 4,
+   "rules_inherited_from": [],
+   "own_policy_read": true,
    "state": "verified"
   },
   {
@@ -535,6 +577,8 @@
    "sources": [],
    "rules": [],
    "rules_verified": 0,
+   "rules_inherited_from": [],
+   "own_policy_read": false,
    "state": "unverified"
   },
   {
@@ -549,6 +593,8 @@
     "telegram.giveaway_scam"
    ],
    "rules_verified": 2,
+   "rules_inherited_from": [],
+   "own_policy_read": true,
    "state": "verified"
   },
   {
@@ -560,6 +606,8 @@
    ],
    "rules": [],
    "rules_verified": 0,
+   "rules_inherited_from": [],
+   "own_policy_read": false,
    "state": "unverified"
   },
   {
@@ -574,6 +622,8 @@
     "linkedin.false_content"
    ],
    "rules_verified": 2,
+   "rules_inherited_from": [],
+   "own_policy_read": true,
    "state": "verified"
   },
   {
@@ -585,6 +635,8 @@
    ],
    "rules": [],
    "rules_verified": 0,
+   "rules_inherited_from": [],
+   "own_policy_read": false,
    "state": "unverified"
   },
   {
@@ -598,6 +650,8 @@
     "tumblr.spam"
    ],
    "rules_verified": 1,
+   "rules_inherited_from": [],
+   "own_policy_read": true,
    "state": "verified"
   },
   {
@@ -611,6 +665,8 @@
     "tiktok.unoriginal"
    ],
    "rules_verified": 1,
+   "rules_inherited_from": [],
+   "own_policy_read": true,
    "state": "verified"
   },
   {
@@ -620,6 +676,8 @@
    "sources": [],
    "rules": [],
    "rules_verified": 0,
+   "rules_inherited_from": [],
+   "own_policy_read": false,
    "state": "unverified"
   },
   {
@@ -636,6 +694,8 @@
     "google.thin_affiliate"
    ],
    "rules_verified": 4,
+   "rules_inherited_from": [],
+   "own_policy_read": true,
    "state": "verified"
   },
   {
@@ -651,6 +711,8 @@
     "kdp.poor_customer_experience"
    ],
    "rules_verified": 3,
+   "rules_inherited_from": [],
+   "own_policy_read": true,
    "state": "verified"
   },
   {
@@ -666,6 +728,8 @@
     "kobo.public_domain_undifferentiated"
    ],
    "rules_verified": 3,
+   "rules_inherited_from": [],
+   "own_policy_read": true,
    "state": "verified"
   },
   {
@@ -681,6 +745,8 @@
     "monetag.third_party_rights"
    ],
    "rules_verified": 2,
+   "rules_inherited_from": [],
+   "own_policy_read": true,
    "state": "verified"
   }
  ],
@@ -2486,7 +2552,7 @@
    "pass": 111,
    "block": 3
   },
-  "when": "2026-12-10T05:51:38+0200",
+  "when": "2026-12-10T05:53:16+0200",
   "what_ar": "شغّلت البوابة على آخر 114 منشور من 19 مدونة (6 لكل مدونة) بنصوصها من فيدات المدونات نفسها."
  }
 }
