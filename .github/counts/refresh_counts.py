@@ -26,7 +26,7 @@ import sys
 import urllib.request
 from datetime import datetime, timezone, timedelta
 
-PAGES = ["portfolio/index.html", "portfolio/en/index.html", "index.html", "en/index.html"]  # every page that prints the figures
+PAGES = ["portfolio/index.html", "portfolio/en/index.html", "index.html", "en/index.html", "portfolio/cv-print.html", "portfolio/cv-print-ar.html"]  # every page that prints the figures
 UA = {"User-Agent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 Chrome/120 Safari/537.36",
       "Accept-Language": "ar,en;q=0.8"}
 
@@ -159,7 +159,7 @@ def check_prose(path, page, values):
     so a per-field count, a year, or a price never trips it.
     """
     text = prose_text(page)
-    for key, pat in PROSE_CLAIMS.get(path, ()):
+    for key, pat in PROSE_CLAIMS[path]:
         expected = values.get(key)
         if expected is None:
             continue
@@ -255,7 +255,7 @@ def main():
         for k, v in values.items():
             text = set_key(text, k, v)
         now = datetime.now(timezone(timedelta(hours=2)))
-        stamp = ar_date(now) if path in ("portfolio/index.html", "index.html") else en_date(now)
+        stamp = ar_date(now) if path in ("portfolio/index.html", "index.html") or path.endswith("-ar.html") else en_date(now)
         text = set_key(text, "date", stamp)
         open(path, "w", encoding="utf-8").write(text)
     print("updated: %s" % values)
@@ -292,12 +292,13 @@ def record_pageviews_and_stage():
         print("could not stage data/pageviews: %s" % e, file=sys.stderr)
 
 
-# cv.pdf is the English CV linked from the services pages, so it is printed
+# cv.pdf is a print of the dedicated CV page (portfolio/cv-print.html), not of the whole hub,
+# so the CV stays a readable one page instead of a seven page print of the portfolio. It is printed
 # from the English page. Printing the Arabic page here used to hand the job to
 # the live site through i18n.js and bake in whatever numbers were live then.
-PDFS = [("portfolio/en/index.html", "portfolio/cv.pdf", ()),
-        ("portfolio/en/index.html", "portfolio/en/cv.pdf", ()),
-        ("portfolio/index.html", "portfolio/cv-ar.pdf", ("--lang=ar-EG", "--accept-lang=ar-EG,ar"))]
+PDFS = [("portfolio/cv-print.html", "portfolio/cv.pdf", ()),
+        ("portfolio/cv-print.html", "portfolio/en/cv.pdf", ()),
+        ("portfolio/cv-print-ar.html", "portfolio/cv-ar.pdf", ("--lang=ar-EG", "--accept-lang=ar-EG,ar"))]
 
 
 SITE = "https://msalah3003-blip.github.io/"
