@@ -8,7 +8,8 @@ Every number is read from the platform that owns it:
   pages     = sum of each blog's pages feed (about, contact, privacy)
   sitearticles = article URLs in the five sites' sitemaps, chrome excluded
   videos    = sum of each channel's own video count, from the app's channel read
-  channels  = every channel in that read; a channel with zero videos still counts
+  channels  = the channels in that read that have at least one video; a channel
+              with no videos yet is not counted (the page explains the total in prose)
 
 A number is only written when every source behind it answered. If any source
 fails, that number keeps its previous value and the "measured on" date does
@@ -81,9 +82,9 @@ def site_articles(slug):
 def channel_reads():
     """The channel figures come from the app's own read of every channel.
 
-    A channel that has never published reports zero videos and still counts;
-    a read that did not land is an error, so the numbers hold instead of
-    dropping the channel.
+    The channel figure counts channels that have at least one video; a channel
+    that has never published reports zero videos and is left out. A read that
+    did not land is an error, so the numbers hold instead of dropping channels.
     """
     with open(CHANNEL_FEED, encoding="utf-8") as fh:
         feed = json.load(fh)
@@ -91,7 +92,8 @@ def channel_reads():
     bad = [r.get("name", "?") for r in rows if r.get("videos_read_ok") is False]
     if bad:
         raise ValueError("channel read did not land: %s" % ", ".join(bad))
-    return len(rows), sum(int(r.get("videos") or 0) for r in rows)
+    with_video = [r for r in rows if int(r.get("videos") or 0) > 0]
+    return len(with_video), sum(int(r.get("videos") or 0) for r in rows)
 
 
 def ar_date(d):
