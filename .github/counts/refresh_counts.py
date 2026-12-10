@@ -305,6 +305,23 @@ PDFS = [("portfolio/index.html", "portfolio/cv.pdf", ()),
         ("portfolio/index.html", "portfolio/cv-ar.pdf", ("--lang=ar-EG", "--accept-lang=ar-EG,ar"))]
 
 
+SITE = "https://msalah3003-blip.github.io/"
+
+
+def print_source(page):
+    """A copy of the page carrying an absolute <base>, so the links inside the
+    printed PDF are real web addresses instead of paths on the build machine."""
+    src = open(page, encoding="utf-8").read()
+    if "<base" in src or "<head>" not in src:
+        return page
+    folder = os.path.dirname(page)
+    base = SITE + (folder + "/" if folder else "")
+    src = src.replace("<head>", '<head>\n<base href="%s">' % base, 1)
+    tmp = page + ".print.html"
+    open(tmp, "w", encoding="utf-8").write(src)
+    return tmp
+
+
 def reprint_pdfs_and_stage():
     if not os.path.isdir(".git"):
         print("not a git work tree: nothing staged", file=sys.stderr)
@@ -313,16 +330,21 @@ def reprint_pdfs_and_stage():
                    if shutil.which(c)), None)
     if chrome:
         for page, pdf, extra in PDFS:
+            src = page
             try:
+                src = print_source(page)
                 subprocess.run([chrome, "--headless=new", "--disable-gpu", "--no-sandbox",
                                 "--no-pdf-header-footer", "--virtual-time-budget=12000"]
                                + list(extra)
-                               + ["--print-to-pdf=" + pdf, "file://" + os.path.abspath(page)],
+                               + ["--print-to-pdf=" + pdf, "file://" + os.path.abspath(src)],
                                check=True, capture_output=True, timeout=180)
                 print("reprinted %s" % pdf)
             except Exception as e:
                 errors.append("pdf %s: %s" % (pdf, e))
                 print("PDF FAILED: %s (%s)" % (pdf, e), file=sys.stderr)
+            finally:
+                if src != page:
+                    os.remove(src)
     else:
         print("no Chrome here: the PDFs are left alone and stay at their previous figures", file=sys.stderr)
     files = ["portfolio/index.html", "portfolio/en/index.html"]
