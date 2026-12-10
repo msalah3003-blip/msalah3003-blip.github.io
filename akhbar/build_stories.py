@@ -146,12 +146,15 @@ def main():
         keep = os.path.join(arch_dir, "%s.json" % d)
         if os.path.exists(keep):
             kept = json.load(open(keep, encoding="utf-8"))
-            known = {k.get("id") for k in kept.get("items", [])}
-            fresh = [k for k in kept.get("items", [])]
+            # the feed is the source of truth for its own items: a corrected headline or
+            # category replaces the archived copy, and a new item is added at the top
+            order = [k.get("id") for k in kept.get("items", [])]
+            by_id = {k.get("id"): k for k in kept.get("items", [])}
             for n in items:
-                if n.get("id") not in known:
-                    fresh.insert(0, n)
-            kept["items"] = fresh
+                if n.get("id") not in by_id:
+                    order.insert(0, n.get("id"))
+                by_id[n.get("id")] = n
+            kept["items"] = [by_id[i] for i in order]
             kept["updated"] = d
             write(keep, json.dumps(kept, ensure_ascii=False, indent=1))
         else:
