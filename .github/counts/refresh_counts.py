@@ -7,8 +7,8 @@ Every number is read from the platform that owns it:
               WordPress site counts in the articles total only)
   pages     = sum of each blog's pages feed (about, contact, privacy)
   sitearticles = article URLs in the five sites' sitemaps, chrome excluded
-  videos    = sum of the video count on each YouTube channel's About panel
-  channels  = 17 (static: 12 publishing + 5 that have never published; not a live read)
+  videos    = sum of each channel's own video count, from the app's channel read
+  channels  = every channel in that read; a channel with zero videos still counts
 
 A number is only written when every source behind it answered. If any source
 fails, that number keeps its previous value and the "measured on" date does
@@ -35,18 +35,8 @@ BLOGGER = ["tarikh-hadarat", "architecture-engineer", "english-bel-arabiyy", "sh
            "lemondeexplique", "unmundoexplicado", "ummundoexplicado", "9amazon",
            "ilmondospiegato", "diewelterklaert", "dunyaaciklandi"]
 
-# كل قناة في الحساب: الـ17 في data/published.json + الأربع قنوات بلغات تانية في
-# empire-app/data/channels-registry.json. العدد من القائمة نفسها، مش رقم مكتوب بإيد.
-CHANNELS = [
-            "UC2NlKF0lTfjAIiQt0AsDnPQ", "UCGavIILx-JwoBVChQlQ4MtA", "UC-IX8wHjWiMW32Fi5Qklj7Q",
-            "UCUljN7NrnkK9OjHUHhxjj5Q", "UCu8KZUiwuY6AJrmKolysF7w", "UCU4RDytMW1I-sW8hX7B9zNg",
-            "UC9tRFSF5RYQRNxKRxhn0xTQ", "UCcz4HpFQbDJs8GY3yHzL-xw", "UC9N-Y8PuoMHx-WWiqXTM_OQ",
-            "UCLhKW7lh5FMIum6b0m42J3g", "UCXpSGa-aMtJcBcqUthHWm2w", "UCR31my52W1u6EO8yaQu4o6g",
-            "UCDGHOxXXxwI5JV9GCOWjd4Q", "UCkiM4bCK3LrtddIIUfGrWzA", "UCAyeLRExaX0own-DoW4llLw",
-            "UCMUxqlyXamx7oYv5cv4IyKQ", "UCKvRK5kjgwOeOmotrvCTLWg", "UC8IczfO4iR8ExdMYZdBfz2A",
-            "UCg4XKiWq6ejDjoOROp4GXEA", "UCho-X62KTMBjgv2keEHR2yg", "UCAnz74k5qQjq9Uk3O66waTA",
-]
-CHANNEL_TOTAL = len(CHANNELS)
+CHANNEL_FEED = os.path.join(os.path.dirname(os.path.abspath(__file__)), "channels.json")
+# one read per channel in the account: name, id, video count, read_at, source
 
 WP_SITE = "oneworldbyai.wordpress.com"
 
@@ -87,30 +77,20 @@ def site_articles(slug):
     return len([r for r in rel if r and not any(c in r.lower() for c in SITE_CHROME)])
 
 
-NO_COUNT = []  # channels whose About panel prints no video count at all
+def channel_reads():
+    """The channel figures come from the app's own read of every channel.
 
-
-def channel_videos(cid):
-    """Read the count YouTube itself prints on the channel's About panel.
-
-    A channel with nothing published prints no count at all, and that is a real
-    zero rather than a failed read. One such channel in a run is normal; several
-    means YouTube changed the markup, so the run stops instead of writing zeros.
+    A channel that has never published reports zero videos and still counts;
+    a read that did not land is an error, so the numbers hold instead of
+    dropping the channel.
     """
-    h = get("https://www.youtube.com/channel/%s/about" % cid)
-    m = re.search(r'"videoCountText":"([^"]+)"', h)
-    if not m:
-        NO_COUNT.append(cid)
-        return 0
-    raw = m.group(1)
-    digits = re.search(r"(\d+)", raw)
-    if digits:
-        return int(digits.group(1))
-    if "واحد" in raw:
-        return 1
-    if "مقطعا" in raw or "مقطعان" in raw:
-        return 2
-    raise ValueError("unreadable video count: %r" % raw)
+    with open(CHANNEL_FEED, encoding="utf-8") as fh:
+        feed = json.load(fh)
+    rows = feed["channels"]
+    bad = [r.get("name", "?") for r in rows if r.get("videos_read_ok") is False]
+    if bad:
+        raise ValueError("channel read did not land: %s" % ", ".join(bad))
+    return len(rows), sum(int(r.get("videos") or 0) for r in rows)
 
 
 def ar_date(d):
@@ -186,7 +166,7 @@ def check_prose(path, page, values):
                               % (m.group(1), expected, " ".join(m.group(0).split())))
 
 
-def ensure_channels_marker(text):
+def ensure_channels_marker(text, total):
     """One-time: give the channel figure a marker like the other three have.
 
     Added when the channel count stopped being a bare number on the page. Once
@@ -194,9 +174,9 @@ def ensure_channels_marker(text):
     """
     if "<!--count:channels-->" in text:
         return text
-    old = '<div class="stat"><b>%d</b><i>قناة يوتيوب</i></div>' % CHANNEL_TOTAL
+    old = '<div class="stat"><b>%d</b><i>قناة يوتيوب</i></div>' % total
     new = ('<div class="stat"><b><!--count:channels-->%d<!--/count:channels--></b>'
-           '<i>قناة يوتيوب</i></div>' % CHANNEL_TOTAL)
+           '<i>قناة يوتيوب</i></div>' % total)
     if old in text:
         print("adding the marker around the channel figure", file=sys.stderr)
         return text.replace(old, new, 1)
@@ -226,22 +206,13 @@ def main():
         values["articles"] = str(total + wp)
         values["blogs"] = str(len(BLOGGER))  # the label says Blogger, so the WordPress site is not counted here
 
-    # videos
-    vids, failed = 0, False
-    for cid in CHANNELS:
-        try:
-            vids += channel_videos(cid)
-        except Exception as e:
-            failed = True
-            errors.append("youtube %s: %s" % (cid, e))
-    if len(NO_COUNT) > 1:
-        failed = True
-        errors.append("no video count on %d channels, which looks like a markup change: %s"
-                      % (len(NO_COUNT), ", ".join(NO_COUNT)))
-    if not failed:
+    # channels and videos: one read per channel, written by the app
+    try:
+        n_channels, vids = channel_reads()
+        values["channels"] = str(n_channels)
         values["videos"] = str(vids)
-
-    values["channels"] = str(CHANNEL_TOTAL)
+    except Exception as e:
+        errors.append("channels: %s" % e)
 
     # static pages: every blog's own pages feed
     pgs, failed = 0, False
@@ -278,7 +249,7 @@ def main():
         return 1
 
     for path in PAGES:
-        text = ensure_channels_marker(pages[path])
+        text = ensure_channels_marker(pages[path], int(values.get("channels", 0)))
         for k, v in values.items():
             text = set_key(text, k, v)
         now = datetime.now(timezone(timedelta(hours=2)))
