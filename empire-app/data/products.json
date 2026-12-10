@@ -1,6 +1,6 @@
 {
  "schema": "empire.products/1",
- "generated_at": "2026-12-10T12:21:41+02:00",
+ "generated_at": "2026-12-10T12:23:01+02:00",
  "feed": "https://msalah3003-blip.github.io/empire-app/data/products.json",
  "note_ar": "جرد منتجات مصنعة/قابلة للتصنيع تنفع تتباع من مصر. كل رقم معاه رابطه ووقت قراءته. أي رقم مفيش له مصدر مقروء = null وسببه في gaps، والتطبيق يعرضه «غير متاح». البحث بس: مفيش شراء ولا تواصل مع أي مورد ولا حجز تصنيع.",
  "fx": {
@@ -63,7 +63,7 @@
     "moq": 1,
     "source_url": "https://www.zinkprint.co/en/products/6404a00984423400115e0342",
     "source_kind": "page_read",
-    "read_at": "2026-12-10T12:21:40+02:00",
+    "read_at": "2026-12-10T12:23:01+02:00",
     "note_ar": "شنطة قماش دك مطبوعة سابليميشن بـ98 جنيه من خدمة طباعة مصرية بالطلب (Zink) — الصفحة مقروءة."
    },
    "margin": {
@@ -143,25 +143,114 @@
     "needs_user_approval": true,
     "blockers_ar": [
      "موافقة محمد على المبلغ والجهة قبل أي دفع أو تواصل مع مورد أو حجز تصنيع"
-    ],
-    "audience": {
-     "field": "accessories",
-     "segment_ar": "طلبة وجامعات، هدايا، ماركات صغيرة، سياحة",
-     "market": "EG",
-     "evidence_ar": "أمازون مصر: إعلان عليه 50+ عملية شراء في الشهر الماضي في بحث شنطة تويت قطن؛ وجوميا فيها 20+ بائع بنفس النوع",
-     "evidence_source_url": "https://www.amazon.eg/s?k=cotton+tote+bag",
-     "audience_plan_row": {
-      "who": "people searching in ar-EG, in Arabic; the thing they ask for most is «إكسسوارات»",
-      "queries_seen": 5,
-      "demand_value": 10,
-      "demand_type": "google_suggest_completions",
-      "demand_endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&hl=ar&gl=EG&q=%D8%A5%D9%83%D8%B3%D8%B3%D9%88%D8%A7%D8%B1%D8%A7%D8%AA",
-      "fetched_at": "2026-12-10T10:08:36Z",
-      "read_from": "https://msalah3003-blip.github.io/data/trends/audience_map.json"
+    ]
+   },
+   "net_margin": {
+    "currency": "EGP",
+    "computed_at": "2026-12-10T12:23:02+02:00",
+    "jumia_category_pct": 15,
+    "payment_fee_pct": 2.75,
+    "payment_fee_fixed_egp": 3.0,
+    "ads_benchmark_egp": {
+     "low": 35.0,
+     "high": 65.0,
+     "sector": "fashion"
+    },
+    "returns_rate_pct": {
+     "low": 15.0,
+     "high": 22.0
+    },
+    "packaging_egp": {
+     "low": 40.0,
+     "high": 40.0,
+     "size": "medium"
+    },
+    "shipping_egp": 107.0,
+    "scenario_low": {
+     "price": 200.0,
+     "lines": {
+      "unit_cost": 98.0,
+      "packaging": 40.0,
+      "shipping": 107.0,
+      "channel_commission": 30.0,
+      "ads_per_order": 65.0,
+      "returns": 68.64
      },
-     "note_ar": "حقل «accessories» في خريطة الجمهور (سوق ar-EG) — من الحقول اللي محرك الجمهور ضافها للمنتجات"
+     "total_cost": 408.64,
+     "net_egp": -208.64,
+     "net_pct": -104.3
+    },
+    "scenario_high": {
+     "price": 240.0,
+     "lines": {
+      "unit_cost": 98.0,
+      "packaging": 40.0,
+      "shipping": 107.0,
+      "channel_commission": 36.0,
+      "ads_per_order": 35.0,
+      "returns": 46.8
+     },
+     "total_cost": 362.8,
+     "net_egp": -122.8,
+     "net_pct": -51.2
+    },
+    "scenario_low_if_customer_ships": {
+     "price": 200.0,
+     "lines": {
+      "unit_cost": 98.0,
+      "packaging": 40.0,
+      "shipping": 0.0,
+      "channel_commission": 30.0,
+      "ads_per_order": 65.0,
+      "returns": 21.56
+     },
+     "total_cost": 254.56,
+     "net_egp": -54.56,
+     "net_pct": -27.3
+    },
+    "scenario_high_if_customer_ships": {
+     "price": 240.0,
+     "lines": {
+      "unit_cost": 98.0,
+      "packaging": 40.0,
+      "shipping": 0.0,
+      "channel_commission": 36.0,
+      "ads_per_order": 35.0,
+      "returns": 14.7
+     },
+     "total_cost": 223.7,
+     "net_egp": 16.3,
+     "net_pct": 6.8
+    },
+    "net_pct_low": -104.3,
+    "net_pct_high": -51.2,
+    "net_pct_low_if_customer_ships": -27.3,
+    "net_pct_high_if_customer_ships": 6.8,
+    "sources": {
+     "commission": "https://vendorhub.jumia.com.eg/ar/%D8%A7%D9%84%D8%B9%D9%85%D9%88%D9%84%D8%A7%D8%AA-15-1-2026/",
+     "payment": "https://origin.paymob.com/ar/pricing",
+     "ads": "https://www.michaelzahy.com/blog/facebook-google-ads-cost-egypt-2026",
+     "returns": "https://www.codrocket.com/ar/blog/egypt-ecommerce-statistics-trends-2026",
+     "packaging": "https://cepackgroup.com/%d8%a7%d8%b3%d8%b9%d8%a7%d8%b1-%d8%b9%d9%84%d8%a8-%d8%a7%d9%84%d9%83%d8%b1%d8%aa%d9%88%d9%86-%d8%a8%d8%a7%d9%84%d8%ac%d9%85%d9%84%d8%a9/",
+     "shipping": "https://www.aramex.com/eg/en/ship/calculate-rates?DestinationCity=Cairo&DestinationCountry=EG&OriginCity=Cairo&OriginCountry=EG&ProductGroup=Express&Unit=Kg&Weight=1"
+    },
+    "assumptions_ar": "السيناريو الأسوأ: أرخص سعر بيع + أعلى تكلفة + أغلى تغليف + أعلى إعلان + أعلى مرتجع؛ الأفضل العكس. المرتجع محسوب كأن القطعة مش هتتباع تاني (شحن رايح وجاي + التكلفة). الإعلان benchmark من مقال وكالة تسويق مش قياس لحملتنا، والمرتجع متوسط سوق مصر. لو الشحن على العميل استخدم scenario_*_if_customer_ships.",
+    "unknown_ar": [
+     "تكلفة الإعلان الحقيقية لحملتنا (لسه مش مقاسة)",
+     "نسبة المرتجع الفعلية لكل منتج"
+    ],
+    "break_even_price_for_15pct_net_with_shipping": {
+     "worst_case_egp": 540.91,
+     "best_case_egp": 466.86
+    },
+    "break_even_price_for_15pct_net_if_customer_ships": {
+     "worst_case_egp": 388.06,
+     "best_case_egp": 314.0
     }
-   }
+   },
+   "net_status": "not_viable",
+   "net_status_ar": "صافي سالب",
+   "net_status_reason_ar": "بعد التغليف والعمولة والإعلان والمرتجعات الهامش الصافي سالب"
   },
   {
    "id": "scented-soy-candle",
@@ -187,7 +276,7 @@
     "max_egp": 300,
     "source_url": "https://www.jumia.com.eg/gaia-beauty-soy-beeswax-candle-honeycomb-200-g-133904118.html",
     "source_kind": "page_read",
-    "read_at": "2026-12-10T12:21:40+02:00",
+    "read_at": "2026-12-10T12:23:01+02:00",
     "note_ar": "شمعة صوي وشمع نحل 200 جرام بـ300 جنيه على جوميا (صفحة مقروءة). مقاس واحد بس مقروء، فالسعر المستخدم سعر واحد مش نطاق"
    },
    "price_export": null,
@@ -198,7 +287,7 @@
     "moq": 500,
     "source_url": "https://c0e137cd2c1e137c.en.made-in-china.com/product/wdKfyTqOlUpY/China-Customized-Natural-Soy-Wax-Scented-Candles-with-ISO-Certification.html",
     "source_kind": "page_read",
-    "read_at": "2026-12-10T12:21:40+02:00",
+    "read_at": "2026-12-10T12:23:01+02:00",
     "note_ar": "الصفحة بتقول US$1.60–1.75 للشمعة في برطمان بأقل 500 قطعة (صفحة مقروءة) × 53.975909 جنيه للدولار = 86.4–94.5 جنيه. الرقم القديم 189 كان من نتيجة بحث."
    },
    "margin": {
@@ -241,7 +330,7 @@
      "moq": 50,
      "source_url": "https://aromatica-eg.com/",
      "source_kind": "page_read",
-     "read_at": "2026-12-10T12:21:40+02:00",
+     "read_at": "2026-12-10T12:23:01+02:00",
      "note_ar": "مصنع شموع في القاهرة: صندوق شمعة دبدوب بـ6000 جنيه لأقل 50 قطعة = 120 جنيه للقطعة. الشكل والمقاس مختلفين عن برطمان 200 جرام، فمش داخل الهامش"
     }
    ],
@@ -267,25 +356,114 @@
     "needs_user_approval": true,
     "blockers_ar": [
      "موافقة محمد على المبلغ والجهة قبل أي دفع أو تواصل مع مورد أو حجز تصنيع"
-    ],
-    "audience": {
-     "field": "home",
-     "segment_ar": "هدايا، ديكور، عرايس، نساء 22–45",
-     "market": "EG",
-     "evidence_ar": "سوق الشموع المعطرة عالميًا 6.4 مليار دولار في 2026 بنمو 5.5% سنويًا (Grand View Research)؛ وأمازون مصر فيه إعلان عليه 100+ شراء في الشهر",
-     "evidence_source_url": "https://www.grandviewresearch.com/industry-analysis/scented-candles-market",
-     "audience_plan_row": {
-      "who": "people searching in ar-EG, in Arabic; the thing they ask for most is «المنزلة»",
-      "queries_seen": 15,
-      "demand_value": 30,
-      "demand_type": "google_suggest_completions",
-      "demand_endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&hl=ar&gl=EG&q=%D8%A7%D9%84%D9%85%D9%86%D8%B2%D9%84",
-      "fetched_at": "2026-12-09T16:12:14Z",
-      "read_from": "https://msalah3003-blip.github.io/data/trends/audience_map.json"
+    ]
+   },
+   "net_margin": {
+    "currency": "EGP",
+    "computed_at": "2026-12-10T12:23:02+02:00",
+    "jumia_category_pct": 13,
+    "payment_fee_pct": 2.75,
+    "payment_fee_fixed_egp": 3.0,
+    "ads_benchmark_egp": {
+     "low": 45.0,
+     "high": 85.0,
+     "sector": "beauty"
+    },
+    "returns_rate_pct": {
+     "low": 15.0,
+     "high": 22.0
+    },
+    "packaging_egp": {
+     "low": 26.7,
+     "high": 26.7,
+     "size": "small"
+    },
+    "shipping_egp": 107.0,
+    "scenario_low": {
+     "price": 300,
+     "lines": {
+      "unit_cost": 94.5,
+      "packaging": 26.7,
+      "shipping": 107.0,
+      "channel_commission": 39.0,
+      "ads_per_order": 85.0,
+      "returns": 67.87
      },
-     "note_ar": "حقل «home» في خريطة الجمهور (سوق ar-EG) — من الحقول اللي محرك الجمهور ضافها للمنتجات"
+     "total_cost": 420.07,
+     "net_egp": -120.07,
+     "net_pct": -40.0
+    },
+    "scenario_high": {
+     "price": 300,
+     "lines": {
+      "unit_cost": 86.4,
+      "packaging": 26.7,
+      "shipping": 107.0,
+      "channel_commission": 39.0,
+      "ads_per_order": 45.0,
+      "returns": 45.06
+     },
+     "total_cost": 349.16,
+     "net_egp": -49.16,
+     "net_pct": -16.4
+    },
+    "scenario_low_if_customer_ships": {
+     "price": 300,
+     "lines": {
+      "unit_cost": 94.5,
+      "packaging": 26.7,
+      "shipping": 0.0,
+      "channel_commission": 39.0,
+      "ads_per_order": 85.0,
+      "returns": 20.79
+     },
+     "total_cost": 265.99,
+     "net_egp": 34.01,
+     "net_pct": 11.3
+    },
+    "scenario_high_if_customer_ships": {
+     "price": 300,
+     "lines": {
+      "unit_cost": 86.4,
+      "packaging": 26.7,
+      "shipping": 0.0,
+      "channel_commission": 39.0,
+      "ads_per_order": 45.0,
+      "returns": 12.96
+     },
+     "total_cost": 210.06,
+     "net_egp": 89.94,
+     "net_pct": 30.0
+    },
+    "net_pct_low": -40.0,
+    "net_pct_high": -16.4,
+    "net_pct_low_if_customer_ships": 11.3,
+    "net_pct_high_if_customer_ships": 30.0,
+    "sources": {
+     "commission": "https://vendorhub.jumia.com.eg/ar/%D8%A7%D9%84%D8%B9%D9%85%D9%88%D9%84%D8%A7%D8%AA-15-1-2026/",
+     "payment": "https://origin.paymob.com/ar/pricing",
+     "ads": "https://www.michaelzahy.com/blog/facebook-google-ads-cost-egypt-2026",
+     "returns": "https://www.codrocket.com/ar/blog/egypt-ecommerce-statistics-trends-2026",
+     "packaging": "https://cepackgroup.com/%d8%a7%d8%b3%d8%b9%d8%a7%d8%b1-%d8%b9%d9%84%d8%a8-%d8%a7%d9%84%d9%83%d8%b1%d8%aa%d9%88%d9%86-%d8%a8%d8%a7%d9%84%d8%ac%d9%85%d9%84%d8%a9/",
+     "shipping": "https://www.aramex.com/eg/en/ship/calculate-rates?DestinationCity=Cairo&DestinationCountry=EG&OriginCity=Cairo&OriginCountry=EG&ProductGroup=Express&Unit=Kg&Weight=1"
+    },
+    "assumptions_ar": "السيناريو الأسوأ: أرخص سعر بيع + أعلى تكلفة + أغلى تغليف + أعلى إعلان + أعلى مرتجع؛ الأفضل العكس. المرتجع محسوب كأن القطعة مش هتتباع تاني (شحن رايح وجاي + التكلفة). الإعلان benchmark من مقال وكالة تسويق مش قياس لحملتنا، والمرتجع متوسط سوق مصر. لو الشحن على العميل استخدم scenario_*_if_customer_ships.",
+    "unknown_ar": [
+     "تكلفة الإعلان الحقيقية لحملتنا (لسه مش مقاسة)",
+     "نسبة المرتجع الفعلية لكل منتج"
+    ],
+    "break_even_price_for_15pct_net_with_shipping": {
+     "worst_case_egp": 529.26,
+     "best_case_egp": 430.78
+    },
+    "break_even_price_for_15pct_net_if_customer_ships": {
+     "worst_case_egp": 380.65,
+     "best_case_egp": 282.17
     }
-   }
+   },
+   "net_status": "thin",
+   "net_status_ar": "صافي ضعيف",
+   "net_status_reason_ar": "الصافي أقل من 15% في السيناريو الأسوأ"
   },
   {
    "id": "ceramic-mug",
@@ -321,7 +499,7 @@
     "moq": 1,
     "source_url": "https://printlyeg.com/products/classic-mug",
     "source_kind": "page_read",
-    "read_at": "2026-12-10T12:21:40+02:00",
+    "read_at": "2026-12-10T12:23:01+02:00",
     "note_ar": "240 جنيه مج سيراميك أبيض مطبوع من خدمة طباعة مصرية (Printly)، الطباعة داخلة والشحن مش داخل"
    },
    "margin": {
@@ -382,25 +560,114 @@
     "needs_user_approval": true,
     "blockers_ar": [
      "موافقة محمد على المبلغ والجهة قبل أي دفع أو تواصل مع مورد أو حجز تصنيع"
-    ],
-    "audience": {
-     "field": "kitchen",
-     "segment_ar": "هدايا شخصية، مكاتب، طلبة",
-     "market": "EG",
-     "evidence_ar": "أمازون مصر: إعلانات عليها 200+ و100+ شراء في الشهر الماضي في بحث مج سيراميك",
-     "evidence_source_url": "https://www.amazon.eg/s?k=ceramic+mug",
-     "audience_plan_row": {
-      "who": "people searching in ar-EG, in Arabic; the thing they ask for most is «أدوات مطبخ»",
-      "queries_seen": 5,
-      "demand_value": 10,
-      "demand_type": "google_suggest_completions",
-      "demand_endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&hl=ar&gl=EG&q=%D8%A3%D8%AF%D9%88%D8%A7%D8%AA%20%D9%85%D8%B7%D8%A8%D8%AE",
-      "fetched_at": "2026-12-10T10:08:36Z",
-      "read_from": "https://msalah3003-blip.github.io/data/trends/audience_map.json"
+    ]
+   },
+   "net_margin": {
+    "currency": "EGP",
+    "computed_at": "2026-12-10T12:23:02+02:00",
+    "jumia_category_pct": 13,
+    "payment_fee_pct": 2.75,
+    "payment_fee_fixed_egp": 3.0,
+    "ads_benchmark_egp": {
+     "low": 80.0,
+     "high": 160.0,
+     "sector": "home"
+    },
+    "returns_rate_pct": {
+     "low": 15.0,
+     "high": 22.0
+    },
+    "packaging_egp": {
+     "low": 26.7,
+     "high": 26.7,
+     "size": "small"
+    },
+    "shipping_egp": 107.0,
+    "scenario_low": {
+     "price": 250,
+     "lines": {
+      "unit_cost": 240.0,
+      "packaging": 26.7,
+      "shipping": 107.0,
+      "channel_commission": 32.5,
+      "ads_per_order": 160.0,
+      "returns": 99.88
      },
-     "note_ar": "حقل «kitchen» في خريطة الجمهور (سوق ar-EG) — من الحقول اللي محرك الجمهور ضافها للمنتجات"
+     "total_cost": 666.08,
+     "net_egp": -416.08,
+     "net_pct": -166.4
+    },
+    "scenario_high": {
+     "price": 400,
+     "lines": {
+      "unit_cost": 240.0,
+      "packaging": 26.7,
+      "shipping": 107.0,
+      "channel_commission": 52.0,
+      "ads_per_order": 80.0,
+      "returns": 68.1
+     },
+     "total_cost": 573.8,
+     "net_egp": -173.8,
+     "net_pct": -43.4
+    },
+    "scenario_low_if_customer_ships": {
+     "price": 250,
+     "lines": {
+      "unit_cost": 240.0,
+      "packaging": 26.7,
+      "shipping": 0.0,
+      "channel_commission": 32.5,
+      "ads_per_order": 160.0,
+      "returns": 52.8
+     },
+     "total_cost": 512.0,
+     "net_egp": -262.0,
+     "net_pct": -104.8
+    },
+    "scenario_high_if_customer_ships": {
+     "price": 400,
+     "lines": {
+      "unit_cost": 240.0,
+      "packaging": 26.7,
+      "shipping": 0.0,
+      "channel_commission": 52.0,
+      "ads_per_order": 80.0,
+      "returns": 36.0
+     },
+     "total_cost": 434.7,
+     "net_egp": -34.7,
+     "net_pct": -8.7
+    },
+    "net_pct_low": -166.4,
+    "net_pct_high": -43.4,
+    "net_pct_low_if_customer_ships": -104.8,
+    "net_pct_high_if_customer_ships": -8.7,
+    "sources": {
+     "commission": "https://vendorhub.jumia.com.eg/ar/%D8%A7%D9%84%D8%B9%D9%85%D9%88%D9%84%D8%A7%D8%AA-15-1-2026/",
+     "payment": "https://origin.paymob.com/ar/pricing",
+     "ads": "https://www.michaelzahy.com/blog/facebook-google-ads-cost-egypt-2026",
+     "returns": "https://www.codrocket.com/ar/blog/egypt-ecommerce-statistics-trends-2026",
+     "packaging": "https://cepackgroup.com/%d8%a7%d8%b3%d8%b9%d8%a7%d8%b1-%d8%b9%d9%84%d8%a8-%d8%a7%d9%84%d9%83%d8%b1%d8%aa%d9%88%d9%86-%d8%a8%d8%a7%d9%84%d8%ac%d9%85%d9%84%d8%a9/",
+     "shipping": "https://www.aramex.com/eg/en/ship/calculate-rates?DestinationCity=Cairo&DestinationCountry=EG&OriginCity=Cairo&OriginCountry=EG&ProductGroup=Express&Unit=Kg&Weight=1"
+    },
+    "assumptions_ar": "السيناريو الأسوأ: أرخص سعر بيع + أعلى تكلفة + أغلى تغليف + أعلى إعلان + أعلى مرتجع؛ الأفضل العكس. المرتجع محسوب كأن القطعة مش هتتباع تاني (شحن رايح وجاي + التكلفة). الإعلان benchmark من مقال وكالة تسويق مش قياس لحملتنا، والمرتجع متوسط سوق مصر. لو الشحن على العميل استخدم scenario_*_if_customer_ships.",
+    "unknown_ar": [
+     "تكلفة الإعلان الحقيقية لحملتنا (لسه مش مقاسة)",
+     "نسبة المرتجع الفعلية لكل منتج"
+    ],
+    "break_even_price_for_15pct_net_with_shipping": {
+     "worst_case_egp": 879.97,
+     "best_case_egp": 724.72
+    },
+    "break_even_price_for_15pct_net_if_customer_ships": {
+     "worst_case_egp": 731.36,
+     "best_case_egp": 576.11
     }
-   }
+   },
+   "net_status": "not_viable",
+   "net_status_ar": "صافي سالب",
+   "net_status_reason_ar": "بعد التغليف والعمولة والإعلان والمرتجعات الهامش الصافي سالب"
   },
   {
    "id": "linen-sheet-set",
@@ -437,7 +704,7 @@
     "moq": 1,
     "source_url": "https://texly.org/fabric-tx-031-french-linen.html?lang=en",
     "source_kind": "page_read",
-    "read_at": "2026-12-10T12:21:40+02:00",
+    "read_at": "2026-12-10T12:23:01+02:00",
     "note_ar": "كتان فرنسي TX-031 بعرض 160 سم بـ71 جنيه للمتر من Texly (سعر أساسي على الصفحة، بيتباع بالمتر). الحساب: طقم سرير 160×200 محتاج 6–7 متر (ملاءة بمطاط + ملاءة عادية + كيسين مخدة) = 426–497 جنيه قماش. افتراض الاستخدام مش منشور عند البائع. الخياطة والتغليف مش مسعّرين."
    },
    "margin": {
@@ -499,25 +766,114 @@
     "needs_user_approval": true,
     "blockers_ar": [
      "موافقة محمد على المبلغ والجهة قبل أي دفع أو تواصل مع مورد أو حجز تصنيع"
-    ],
-    "audience": {
-     "field": "home",
-     "segment_ar": "عرايس، Airbnb، شقق جديدة، تصدير للخليج وأوروبا",
-     "market": "EG",
-     "evidence_ar": "أمازون مصر: إعلان عليه 50+ شراء في الشهر الماضي في بحث طقم ملاءات كتان",
-     "evidence_source_url": "https://www.amazon.eg/s?k=linen+bedding+set",
-     "audience_plan_row": {
-      "who": "people searching in ar-EG, in Arabic; the thing they ask for most is «المنزلة»",
-      "queries_seen": 15,
-      "demand_value": 30,
-      "demand_type": "google_suggest_completions",
-      "demand_endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&hl=ar&gl=EG&q=%D8%A7%D9%84%D9%85%D9%86%D8%B2%D9%84",
-      "fetched_at": "2026-12-09T16:12:14Z",
-      "read_from": "https://msalah3003-blip.github.io/data/trends/audience_map.json"
+    ]
+   },
+   "net_margin": {
+    "currency": "EGP",
+    "computed_at": "2026-12-10T12:23:02+02:00",
+    "jumia_category_pct": 13,
+    "payment_fee_pct": 2.75,
+    "payment_fee_fixed_egp": 3.0,
+    "ads_benchmark_egp": {
+     "low": 80.0,
+     "high": 160.0,
+     "sector": "home"
+    },
+    "returns_rate_pct": {
+     "low": 15.0,
+     "high": 22.0
+    },
+    "packaging_egp": {
+     "low": 50.0,
+     "high": 50.0,
+     "size": "large"
+    },
+    "shipping_egp": 107.0,
+    "scenario_low": {
+     "price": 725,
+     "lines": {
+      "unit_cost": 497.0,
+      "packaging": 50.0,
+      "shipping": 107.0,
+      "channel_commission": 94.25,
+      "ads_per_order": 160.0,
+      "returns": 156.42
      },
-     "note_ar": "حقل «home» في خريطة الجمهور (سوق ar-EG) — من الحقول اللي محرك الجمهور ضافها للمنتجات"
+     "total_cost": 1064.67,
+     "net_egp": -339.67,
+     "net_pct": -46.9
+    },
+    "scenario_high": {
+     "price": 3625,
+     "lines": {
+      "unit_cost": 426.0,
+      "packaging": 50.0,
+      "shipping": 107.0,
+      "channel_commission": 471.25,
+      "ads_per_order": 80.0,
+      "returns": 96.0
+     },
+     "total_cost": 1230.25,
+     "net_egp": 2394.75,
+     "net_pct": 66.1
+    },
+    "scenario_low_if_customer_ships": {
+     "price": 725,
+     "lines": {
+      "unit_cost": 497.0,
+      "packaging": 50.0,
+      "shipping": 0.0,
+      "channel_commission": 94.25,
+      "ads_per_order": 160.0,
+      "returns": 109.34
+     },
+     "total_cost": 910.59,
+     "net_egp": -185.59,
+     "net_pct": -25.6
+    },
+    "scenario_high_if_customer_ships": {
+     "price": 3625,
+     "lines": {
+      "unit_cost": 426.0,
+      "packaging": 50.0,
+      "shipping": 0.0,
+      "channel_commission": 471.25,
+      "ads_per_order": 80.0,
+      "returns": 63.9
+     },
+     "total_cost": 1091.15,
+     "net_egp": 2533.85,
+     "net_pct": 69.9
+    },
+    "net_pct_low": -46.9,
+    "net_pct_high": 66.1,
+    "net_pct_low_if_customer_ships": -25.6,
+    "net_pct_high_if_customer_ships": 69.9,
+    "sources": {
+     "commission": "https://vendorhub.jumia.com.eg/ar/%D8%A7%D9%84%D8%B9%D9%85%D9%88%D9%84%D8%A7%D8%AA-15-1-2026/",
+     "payment": "https://origin.paymob.com/ar/pricing",
+     "ads": "https://www.michaelzahy.com/blog/facebook-google-ads-cost-egypt-2026",
+     "returns": "https://www.codrocket.com/ar/blog/egypt-ecommerce-statistics-trends-2026",
+     "packaging": "https://cepackgroup.com/%d8%a7%d8%b3%d8%b9%d8%a7%d8%b1-%d8%b9%d9%84%d8%a8-%d8%a7%d9%84%d9%83%d8%b1%d8%aa%d9%88%d9%86-%d8%a8%d8%a7%d9%84%d8%ac%d9%85%d9%84%d8%a9/",
+     "shipping": "https://www.aramex.com/eg/en/ship/calculate-rates?DestinationCity=Cairo&DestinationCountry=EG&OriginCity=Cairo&OriginCountry=EG&ProductGroup=Express&Unit=Kg&Weight=1"
+    },
+    "assumptions_ar": "السيناريو الأسوأ: أرخص سعر بيع + أعلى تكلفة + أغلى تغليف + أعلى إعلان + أعلى مرتجع؛ الأفضل العكس. المرتجع محسوب كأن القطعة مش هتتباع تاني (شحن رايح وجاي + التكلفة). الإعلان benchmark من مقال وكالة تسويق مش قياس لحملتنا، والمرتجع متوسط سوق مصر. لو الشحن على العميل استخدم scenario_*_if_customer_ships.",
+    "unknown_ar": [
+     "تكلفة الإعلان الحقيقية لحملتنا (لسه مش مقاسة)",
+     "نسبة المرتجع الفعلية لكل منتج"
+    ],
+    "break_even_price_for_15pct_net_with_shipping": {
+     "worst_case_egp": 1347.81,
+     "best_case_egp": 1054.17
+    },
+    "break_even_price_for_15pct_net_if_customer_ships": {
+     "worst_case_egp": 1199.19,
+     "best_case_egp": 905.56
     }
-   }
+   },
+   "net_status": "not_viable",
+   "net_status_ar": "صافي سالب",
+   "net_status_reason_ar": "بعد التغليف والعمولة والإعلان والمرتجعات الهامش الصافي سالب"
   },
   {
    "id": "egyptian-cotton-towel-set",
@@ -554,7 +910,7 @@
     "moq": 25,
     "source_url": "https://gomlaexpress.com/shop/furnishings/towels-and-towels/25-kg-x-100-pure-cotton-towel",
     "source_kind": "search_excerpt",
-    "read_at": "2026-12-10T12:21:41+02:00",
+    "read_at": "2026-12-10T12:23:01+02:00",
     "note_ar": "25 كيلو فوط قطن 100% بـ6250 جنيه = 250 جنيه للكيلو؛ فوطة 70×140 وزنها 600 جرام (مقاس معلن عند Banotex) = 150 جنيه للفوطة. محسوب من سعر الكيلو."
    },
    "margin": {
@@ -602,7 +958,7 @@
      "moq": 1,
      "source_url": "https://gomlaexpress.com/shop/furnishings/towels-and-towels/25-kg-x-100-pure-cotton-towel",
      "source_kind": "page_read",
-     "read_at": "2026-12-10T12:21:40+02:00",
+     "read_at": "2026-12-10T12:23:01+02:00",
      "note_ar": "نفس الصفحة بتقول الكيلو بيعمل 3 قطع مقاس 60×120 → 96.7 جنيه للفوطة، وطقم 3 = 290 جنيه. المقاس ده أخف من 70×140."
     }
    ],
@@ -679,25 +1035,114 @@
     "needs_user_approval": true,
     "blockers_ar": [
      "موافقة محمد على المبلغ والجهة قبل أي دفع أو تواصل مع مورد أو حجز تصنيع"
-    ],
-    "audience": {
-     "field": "home",
-     "segment_ar": "عرايس، فنادق صغيرة، تصدير",
-     "market": "EG",
-     "evidence_ar": "أمازون مصر: 3 إعلانات عليهم 100+ شراء في الشهر الماضي في بحث طقم فوط قطن",
-     "evidence_source_url": "https://www.amazon.eg/s?k=bath+towel+set+cotton",
-     "audience_plan_row": {
-      "who": "people searching in ar-EG, in Arabic; the thing they ask for most is «المنزلة»",
-      "queries_seen": 15,
-      "demand_value": 30,
-      "demand_type": "google_suggest_completions",
-      "demand_endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&hl=ar&gl=EG&q=%D8%A7%D9%84%D9%85%D9%86%D8%B2%D9%84",
-      "fetched_at": "2026-12-09T16:12:14Z",
-      "read_from": "https://msalah3003-blip.github.io/data/trends/audience_map.json"
+    ]
+   },
+   "net_margin": {
+    "currency": "EGP",
+    "computed_at": "2026-12-10T12:23:02+02:00",
+    "jumia_category_pct": 13,
+    "payment_fee_pct": 2.75,
+    "payment_fee_fixed_egp": 3.0,
+    "ads_benchmark_egp": {
+     "low": 80.0,
+     "high": 160.0,
+     "sector": "home"
+    },
+    "returns_rate_pct": {
+     "low": 15.0,
+     "high": 22.0
+    },
+    "packaging_egp": {
+     "low": 50.0,
+     "high": 50.0,
+     "size": "large"
+    },
+    "shipping_egp": 107.0,
+    "scenario_low": {
+     "price": 251,
+     "lines": {
+      "unit_cost": 150.0,
+      "packaging": 50.0,
+      "shipping": 107.0,
+      "channel_commission": 32.63,
+      "ads_per_order": 160.0,
+      "returns": 80.08
      },
-     "note_ar": "حقل «home» في خريطة الجمهور (سوق ar-EG) — من الحقول اللي محرك الجمهور ضافها للمنتجات"
+     "total_cost": 579.71,
+     "net_egp": -328.71,
+     "net_pct": -131.0
+    },
+    "scenario_high": {
+     "price": 2028,
+     "lines": {
+      "unit_cost": 150.0,
+      "packaging": 50.0,
+      "shipping": 107.0,
+      "channel_commission": 263.64,
+      "ads_per_order": 80.0,
+      "returns": 54.6
+     },
+     "total_cost": 705.24,
+     "net_egp": 1322.76,
+     "net_pct": 65.2
+    },
+    "scenario_low_if_customer_ships": {
+     "price": 251,
+     "lines": {
+      "unit_cost": 150.0,
+      "packaging": 50.0,
+      "shipping": 0.0,
+      "channel_commission": 32.63,
+      "ads_per_order": 160.0,
+      "returns": 33.0
+     },
+     "total_cost": 425.63,
+     "net_egp": -174.63,
+     "net_pct": -69.6
+    },
+    "scenario_high_if_customer_ships": {
+     "price": 2028,
+     "lines": {
+      "unit_cost": 150.0,
+      "packaging": 50.0,
+      "shipping": 0.0,
+      "channel_commission": 263.64,
+      "ads_per_order": 80.0,
+      "returns": 22.5
+     },
+     "total_cost": 566.14,
+     "net_egp": 1461.86,
+     "net_pct": 72.1
+    },
+    "net_pct_low": -131.0,
+    "net_pct_high": 65.2,
+    "net_pct_low_if_customer_ships": -69.6,
+    "net_pct_high_if_customer_ships": 72.1,
+    "sources": {
+     "commission": "https://vendorhub.jumia.com.eg/ar/%D8%A7%D9%84%D8%B9%D9%85%D9%88%D9%84%D8%A7%D8%AA-15-1-2026/",
+     "payment": "https://origin.paymob.com/ar/pricing",
+     "ads": "https://www.michaelzahy.com/blog/facebook-google-ads-cost-egypt-2026",
+     "returns": "https://www.codrocket.com/ar/blog/egypt-ecommerce-statistics-trends-2026",
+     "packaging": "https://cepackgroup.com/%d8%a7%d8%b3%d8%b9%d8%a7%d8%b1-%d8%b9%d9%84%d8%a8-%d8%a7%d9%84%d9%83%d8%b1%d8%aa%d9%88%d9%86-%d8%a8%d8%a7%d9%84%d8%ac%d9%85%d9%84%d8%a9/",
+     "shipping": "https://www.aramex.com/eg/en/ship/calculate-rates?DestinationCity=Cairo&DestinationCountry=EG&OriginCity=Cairo&OriginCountry=EG&ProductGroup=Express&Unit=Kg&Weight=1"
+    },
+    "assumptions_ar": "السيناريو الأسوأ: أرخص سعر بيع + أعلى تكلفة + أغلى تغليف + أعلى إعلان + أعلى مرتجع؛ الأفضل العكس. المرتجع محسوب كأن القطعة مش هتتباع تاني (شحن رايح وجاي + التكلفة). الإعلان benchmark من مقال وكالة تسويق مش قياس لحملتنا، والمرتجع متوسط سوق مصر. لو الشحن على العميل استخدم scenario_*_if_customer_ships.",
+    "unknown_ar": [
+     "تكلفة الإعلان الحقيقية لحملتنا (لسه مش مقاسة)",
+     "نسبة المرتجع الفعلية لكل منتج"
+    ],
+    "break_even_price_for_15pct_net_with_shipping": {
+     "worst_case_egp": 759.83,
+     "best_case_egp": 613.33
+    },
+    "break_even_price_for_15pct_net_if_customer_ships": {
+     "worst_case_egp": 611.22,
+     "best_case_egp": 464.72
     }
-   }
+   },
+   "net_status": "not_viable",
+   "net_status_ar": "صافي سالب",
+   "net_status_reason_ar": "بعد التغليف والعمولة والإعلان والمرتجعات الهامش الصافي سالب"
   },
   {
    "id": "leather-cardholder",
@@ -716,7 +1161,7 @@
     "unit": "orders/month",
     "source_url": "https://www.amazon.eg/s?k=leather+card+holder",
     "source_kind": "page_read",
-    "read_at": "2026-12-10T12:21:41+02:00",
+    "read_at": "2026-12-10T12:23:01+02:00",
     "note_ar": "الصفحة مقروءة؛ الرقم لأعلى إعلان مش للسوق كله"
    },
    "price_local": {
@@ -724,7 +1169,7 @@
     "max_egp": 450,
     "source_url": "https://drkeyworld.com/product/300xl",
     "source_kind": "page_read",
-    "read_at": "2026-12-10T12:21:40+02:00",
+    "read_at": "2026-12-10T12:23:01+02:00",
     "note_ar": "450 جنيه على Dr.Key لمحفظة كروت جلد طبيعي (صفحة مقروءة)؛ 193 جنيه أرخص محفظة على جوميا (https://www.jumia.com.eg/catalog/?q=leather%20wallet) ومش محددة الجلد"
    },
    "price_export": null,
@@ -735,7 +1180,7 @@
     "moq": 6,
     "source_url": "https://gomlaexpress.com/shop/shoes-and-bags/accessories/tima-brown-card-holder",
     "source_kind": "page_read",
-    "read_at": "2026-12-10T12:21:40+02:00",
+    "read_at": "2026-12-10T12:23:01+02:00",
     "note_ar": "صفحة جملة إكسبريس: 720 جنيه لأقل طلب 6 قطع = 120 جنيه للقطعة، جلد طبيعي هاند ميد (Tima). ده سعر شراء المنتج جاهز من تاجر جملة مصري، مش تكلفة تصنيعه عندنا."
    },
    "margin": {
@@ -790,25 +1235,114 @@
     "needs_user_approval": true,
     "blockers_ar": [
      "موافقة محمد على المبلغ والجهة قبل أي دفع أو تواصل مع مورد أو حجز تصنيع"
-    ],
-    "audience": {
-     "field": "accessories",
-     "segment_ar": "رجال ونساء 20–40، هدايا، تصدير",
-     "market": "EG",
-     "evidence_ar": "أمازون مصر: إعلانات محفظة كروت جلد عليهم «100+ bought in past month» و«50+»",
-     "evidence_source_url": "https://www.amazon.eg/s?k=leather+card+holder",
-     "audience_plan_row": {
-      "who": "people searching in ar-EG, in Arabic; the thing they ask for most is «إكسسوارات»",
-      "queries_seen": 5,
-      "demand_value": 10,
-      "demand_type": "google_suggest_completions",
-      "demand_endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&hl=ar&gl=EG&q=%D8%A5%D9%83%D8%B3%D8%B3%D9%88%D8%A7%D8%B1%D8%A7%D8%AA",
-      "fetched_at": "2026-12-10T10:08:36Z",
-      "read_from": "https://msalah3003-blip.github.io/data/trends/audience_map.json"
+    ]
+   },
+   "net_margin": {
+    "currency": "EGP",
+    "computed_at": "2026-12-10T12:23:02+02:00",
+    "jumia_category_pct": 15,
+    "payment_fee_pct": 2.75,
+    "payment_fee_fixed_egp": 3.0,
+    "ads_benchmark_egp": {
+     "low": 35.0,
+     "high": 65.0,
+     "sector": "fashion"
+    },
+    "returns_rate_pct": {
+     "low": 15.0,
+     "high": 22.0
+    },
+    "packaging_egp": {
+     "low": 40.0,
+     "high": 40.0,
+     "size": "medium"
+    },
+    "shipping_egp": 107.0,
+    "scenario_low": {
+     "price": 193,
+     "lines": {
+      "unit_cost": 120.0,
+      "packaging": 40.0,
+      "shipping": 107.0,
+      "channel_commission": 28.95,
+      "ads_per_order": 65.0,
+      "returns": 73.48
      },
-     "note_ar": "حقل «accessories» في خريطة الجمهور (سوق ar-EG) — من الحقول اللي محرك الجمهور ضافها للمنتجات"
+     "total_cost": 434.43,
+     "net_egp": -241.43,
+     "net_pct": -125.1
+    },
+    "scenario_high": {
+     "price": 450,
+     "lines": {
+      "unit_cost": 120.0,
+      "packaging": 40.0,
+      "shipping": 107.0,
+      "channel_commission": 67.5,
+      "ads_per_order": 35.0,
+      "returns": 50.1
+     },
+     "total_cost": 419.6,
+     "net_egp": 30.4,
+     "net_pct": 6.8
+    },
+    "scenario_low_if_customer_ships": {
+     "price": 193,
+     "lines": {
+      "unit_cost": 120.0,
+      "packaging": 40.0,
+      "shipping": 0.0,
+      "channel_commission": 28.95,
+      "ads_per_order": 65.0,
+      "returns": 26.4
+     },
+     "total_cost": 280.35,
+     "net_egp": -87.35,
+     "net_pct": -45.3
+    },
+    "scenario_high_if_customer_ships": {
+     "price": 450,
+     "lines": {
+      "unit_cost": 120.0,
+      "packaging": 40.0,
+      "shipping": 0.0,
+      "channel_commission": 67.5,
+      "ads_per_order": 35.0,
+      "returns": 18.0
+     },
+     "total_cost": 280.5,
+     "net_egp": 169.5,
+     "net_pct": 37.7
+    },
+    "net_pct_low": -125.1,
+    "net_pct_high": 6.8,
+    "net_pct_low_if_customer_ships": -45.3,
+    "net_pct_high_if_customer_ships": 37.7,
+    "sources": {
+     "commission": "https://vendorhub.jumia.com.eg/ar/%D8%A7%D9%84%D8%B9%D9%85%D9%88%D9%84%D8%A7%D8%AA-15-1-2026/",
+     "payment": "https://origin.paymob.com/ar/pricing",
+     "ads": "https://www.michaelzahy.com/blog/facebook-google-ads-cost-egypt-2026",
+     "returns": "https://www.codrocket.com/ar/blog/egypt-ecommerce-statistics-trends-2026",
+     "packaging": "https://cepackgroup.com/%d8%a7%d8%b3%d8%b9%d8%a7%d8%b1-%d8%b9%d9%84%d8%a8-%d8%a7%d9%84%d9%83%d8%b1%d8%aa%d9%88%d9%86-%d8%a8%d8%a7%d9%84%d8%ac%d9%85%d9%84%d8%a9/",
+     "shipping": "https://www.aramex.com/eg/en/ship/calculate-rates?DestinationCity=Cairo&DestinationCountry=EG&OriginCity=Cairo&OriginCountry=EG&ProductGroup=Express&Unit=Kg&Weight=1"
+    },
+    "assumptions_ar": "السيناريو الأسوأ: أرخص سعر بيع + أعلى تكلفة + أغلى تغليف + أعلى إعلان + أعلى مرتجع؛ الأفضل العكس. المرتجع محسوب كأن القطعة مش هتتباع تاني (شحن رايح وجاي + التكلفة). الإعلان benchmark من مقال وكالة تسويق مش قياس لحملتنا، والمرتجع متوسط سوق مصر. لو الشحن على العميل استخدم scenario_*_if_customer_ships.",
+    "unknown_ar": [
+     "تكلفة الإعلان الحقيقية لحملتنا (لسه مش مقاسة)",
+     "نسبة المرتجع الفعلية لكل منتج"
+    ],
+    "break_even_price_for_15pct_net_with_shipping": {
+     "worst_case_egp": 579.26,
+     "best_case_egp": 503.0
+    },
+    "break_even_price_for_15pct_net_if_customer_ships": {
+     "worst_case_egp": 426.4,
+     "best_case_egp": 350.14
     }
-   }
+   },
+   "net_status": "not_viable",
+   "net_status_ar": "صافي سالب",
+   "net_status_reason_ar": "بعد التغليف والعمولة والإعلان والمرتجعات الهامش الصافي سالب"
   },
   {
    "id": "prayer-mat",
@@ -852,7 +1386,7 @@
     "moq": 1,
     "source_url": "https://shop.rishagroup.net/products/details/%D8%B3%D8%AC%D8%A7%D8%AF%D8%A9-%D8%B5%D9%84%D8%A7%D8%A9-23",
     "source_kind": "page_read",
-    "read_at": "2026-12-10T12:21:40+02:00",
+    "read_at": "2026-12-10T12:23:01+02:00",
     "note_ar": "70 جنيه للسجادة من صفحة مجموعة الريشة للتصدير والتسويق (السعر المعروض 70 والسعر الأصلي 140) — صفحة مقروءة. الشحن والتغليف مش داخلين."
    },
    "margin": {
@@ -916,25 +1450,114 @@
     "needs_user_approval": true,
     "blockers_ar": [
      "موافقة محمد على المبلغ والجهة قبل أي دفع أو تواصل مع مورد أو حجز تصنيع"
-    ],
-    "audience": {
-     "field": "prayer",
-     "segment_ar": "مصر والخليج، هدايا رمضان والحج، مساجد",
-     "market": "EG",
-     "evidence_ar": "أمازون مصر: إعلانات عليهم 50+ شراء في الشهر الماضي في بحث سجادة صلاة",
-     "evidence_source_url": "https://www.amazon.eg/s?k=prayer+mat",
-     "audience_plan_row": {
-      "who": "people searching in ar-EG, in Arabic; the thing they ask for most is «سجادة صلاة»",
-      "queries_seen": 5,
-      "demand_value": 10,
-      "demand_type": "google_suggest_completions",
-      "demand_endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&hl=ar&gl=EG&q=%D8%B3%D8%AC%D8%A7%D8%AF%D8%A9%20%D8%B5%D9%84%D8%A7%D8%A9",
-      "fetched_at": "2026-12-10T10:08:36Z",
-      "read_from": "https://msalah3003-blip.github.io/data/trends/audience_map.json"
+    ]
+   },
+   "net_margin": {
+    "currency": "EGP",
+    "computed_at": "2026-12-10T12:23:02+02:00",
+    "jumia_category_pct": 13,
+    "payment_fee_pct": 2.75,
+    "payment_fee_fixed_egp": 3.0,
+    "ads_benchmark_egp": {
+     "low": 80.0,
+     "high": 160.0,
+     "sector": "home"
+    },
+    "returns_rate_pct": {
+     "low": 15.0,
+     "high": 22.0
+    },
+    "packaging_egp": {
+     "low": 50.0,
+     "high": 50.0,
+     "size": "large"
+    },
+    "shipping_egp": 107.0,
+    "scenario_low": {
+     "price": 349,
+     "lines": {
+      "unit_cost": 70.0,
+      "packaging": 50.0,
+      "shipping": 107.0,
+      "channel_commission": 45.37,
+      "ads_per_order": 160.0,
+      "returns": 62.48
      },
-     "note_ar": "حقل «prayer» في خريطة الجمهور (سوق ar-EG) — من الحقول اللي محرك الجمهور ضافها للمنتجات"
+     "total_cost": 494.85,
+     "net_egp": -145.85,
+     "net_pct": -41.8
+    },
+    "scenario_high": {
+     "price": 1200,
+     "lines": {
+      "unit_cost": 70.0,
+      "packaging": 50.0,
+      "shipping": 107.0,
+      "channel_commission": 156.0,
+      "ads_per_order": 80.0,
+      "returns": 42.6
+     },
+     "total_cost": 505.6,
+     "net_egp": 694.4,
+     "net_pct": 57.9
+    },
+    "scenario_low_if_customer_ships": {
+     "price": 349,
+     "lines": {
+      "unit_cost": 70.0,
+      "packaging": 50.0,
+      "shipping": 0.0,
+      "channel_commission": 45.37,
+      "ads_per_order": 160.0,
+      "returns": 15.4
+     },
+     "total_cost": 340.77,
+     "net_egp": 8.23,
+     "net_pct": 2.4
+    },
+    "scenario_high_if_customer_ships": {
+     "price": 1200,
+     "lines": {
+      "unit_cost": 70.0,
+      "packaging": 50.0,
+      "shipping": 0.0,
+      "channel_commission": 156.0,
+      "ads_per_order": 80.0,
+      "returns": 10.5
+     },
+     "total_cost": 366.5,
+     "net_egp": 833.5,
+     "net_pct": 69.5
+    },
+    "net_pct_low": -41.8,
+    "net_pct_high": 57.9,
+    "net_pct_low_if_customer_ships": 2.4,
+    "net_pct_high_if_customer_ships": 69.5,
+    "sources": {
+     "commission": "https://vendorhub.jumia.com.eg/ar/%D8%A7%D9%84%D8%B9%D9%85%D9%88%D9%84%D8%A7%D8%AA-15-1-2026/",
+     "payment": "https://origin.paymob.com/ar/pricing",
+     "ads": "https://www.michaelzahy.com/blog/facebook-google-ads-cost-egypt-2026",
+     "returns": "https://www.codrocket.com/ar/blog/egypt-ecommerce-statistics-trends-2026",
+     "packaging": "https://cepackgroup.com/%d8%a7%d8%b3%d8%b9%d8%a7%d8%b1-%d8%b9%d9%84%d8%a8-%d8%a7%d9%84%d9%83%d8%b1%d8%aa%d9%88%d9%86-%d8%a8%d8%a7%d9%84%d8%ac%d9%85%d9%84%d8%a9/",
+     "shipping": "https://www.aramex.com/eg/en/ship/calculate-rates?DestinationCity=Cairo&DestinationCountry=EG&OriginCity=Cairo&OriginCountry=EG&ProductGroup=Express&Unit=Kg&Weight=1"
+    },
+    "assumptions_ar": "السيناريو الأسوأ: أرخص سعر بيع + أعلى تكلفة + أغلى تغليف + أعلى إعلان + أعلى مرتجع؛ الأفضل العكس. المرتجع محسوب كأن القطعة مش هتتباع تاني (شحن رايح وجاي + التكلفة). الإعلان benchmark من مقال وكالة تسويق مش قياس لحملتنا، والمرتجع متوسط سوق مصر. لو الشحن على العميل استخدم scenario_*_if_customer_ships.",
+    "unknown_ar": [
+     "تكلفة الإعلان الحقيقية لحملتنا (لسه مش مقاسة)",
+     "نسبة المرتجع الفعلية لكل منتج"
+    ],
+    "break_even_price_for_15pct_net_with_shipping": {
+     "worst_case_egp": 624.28,
+     "best_case_egp": 485.56
+    },
+    "break_even_price_for_15pct_net_if_customer_ships": {
+     "worst_case_egp": 475.67,
+     "best_case_egp": 336.94
     }
-   }
+   },
+   "net_status": "thin",
+   "net_status_ar": "صافي ضعيف",
+   "net_status_reason_ar": "الصافي أقل من 15% في السيناريو الأسوأ"
   },
   {
    "id": "modal-hijab-scarf",
@@ -960,7 +1583,7 @@
     "max_egp": 325,
     "source_url": "https://arazone-shop.com/women/shop-shop-item-2026-6",
     "source_kind": "page_read",
-    "read_at": "2026-12-10T12:21:40+02:00",
+    "read_at": "2026-12-10T12:23:01+02:00",
     "note_ar": "سكارف حجاب مودال 190×75 سم بـ100 جنيه على Arazone (صفحة مقروءة)؛ 325 جنيه لأغلى مودال تايلاندي من نتيجة بحث"
    },
    "price_export": null,
@@ -971,7 +1594,7 @@
     "moq": 1,
     "source_url": "https://joumla-eg.com/shop/%d8%b7%d8%b1%d8%ad%d9%87-%d9%82%d8%b7%d9%86-%d9%83%d9%88%d8%a8%d9%8a-%d8%a7%d9%8a%d9%85%d8%a7",
     "source_kind": "page_read",
-    "read_at": "2026-12-10T12:21:40+02:00",
+    "read_at": "2026-12-10T12:23:01+02:00",
     "note_ar": "joumla (جملة): طرحة قطن كوبي ايما 130 جنيه، وطرحة كريب شيفون 175 جنيه (https://joumla-eg.com/shop/طرحة-كريب-شيفون) — الصفحتين مقروءتين. مفيش طرحة مودال معروضة بالجملة، فالنطاق ده على أقرب نوعين للطرحة اللي في الجرد."
    },
    "margin": {
@@ -1029,25 +1652,114 @@
     "needs_user_approval": true,
     "blockers_ar": [
      "موافقة محمد على المبلغ والجهة قبل أي دفع أو تواصل مع مورد أو حجز تصنيع"
-    ],
-    "audience": {
-     "field": "clothing",
-     "segment_ar": "نساء محجبات 18–45، مصر والخليج",
-     "market": "EG",
-     "evidence_ar": "أمازون مصر: إعلانات عليهم 400+ و300+ شراء في الشهر الماضي في بحث طرحة حجاب",
-     "evidence_source_url": "https://www.amazon.eg/s?k=hijab+scarf",
-     "audience_plan_row": {
-      "who": "people searching in ar-EG, in Arabic; the thing they ask for most is «ملابس»",
-      "queries_seen": 5,
-      "demand_value": 10,
-      "demand_type": "google_suggest_completions",
-      "demand_endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&hl=ar&gl=EG&q=%D9%85%D9%84%D8%A7%D8%A8%D8%B3",
-      "fetched_at": "2026-12-10T10:08:36Z",
-      "read_from": "https://msalah3003-blip.github.io/data/trends/audience_map.json"
+    ]
+   },
+   "net_margin": {
+    "currency": "EGP",
+    "computed_at": "2026-12-10T12:23:02+02:00",
+    "jumia_category_pct": 15,
+    "payment_fee_pct": 2.75,
+    "payment_fee_fixed_egp": 3.0,
+    "ads_benchmark_egp": {
+     "low": 35.0,
+     "high": 65.0,
+     "sector": "fashion"
+    },
+    "returns_rate_pct": {
+     "low": 15.0,
+     "high": 22.0
+    },
+    "packaging_egp": {
+     "low": 40.0,
+     "high": 40.0,
+     "size": "medium"
+    },
+    "shipping_egp": 107.0,
+    "scenario_low": {
+     "price": 100,
+     "lines": {
+      "unit_cost": 175.0,
+      "packaging": 40.0,
+      "shipping": 107.0,
+      "channel_commission": 15.0,
+      "ads_per_order": 65.0,
+      "returns": 85.58
      },
-     "note_ar": "حقل «clothing» في خريطة الجمهور (سوق ar-EG) — من الحقول اللي محرك الجمهور ضافها للمنتجات"
+     "total_cost": 487.58,
+     "net_egp": -387.58,
+     "net_pct": -387.6
+    },
+    "scenario_high": {
+     "price": 325,
+     "lines": {
+      "unit_cost": 130.0,
+      "packaging": 40.0,
+      "shipping": 107.0,
+      "channel_commission": 48.75,
+      "ads_per_order": 35.0,
+      "returns": 51.6
+     },
+     "total_cost": 412.35,
+     "net_egp": -87.35,
+     "net_pct": -26.9
+    },
+    "scenario_low_if_customer_ships": {
+     "price": 100,
+     "lines": {
+      "unit_cost": 175.0,
+      "packaging": 40.0,
+      "shipping": 0.0,
+      "channel_commission": 15.0,
+      "ads_per_order": 65.0,
+      "returns": 38.5
+     },
+     "total_cost": 333.5,
+     "net_egp": -233.5,
+     "net_pct": -233.5
+    },
+    "scenario_high_if_customer_ships": {
+     "price": 325,
+     "lines": {
+      "unit_cost": 130.0,
+      "packaging": 40.0,
+      "shipping": 0.0,
+      "channel_commission": 48.75,
+      "ads_per_order": 35.0,
+      "returns": 19.5
+     },
+     "total_cost": 273.25,
+     "net_egp": 51.75,
+     "net_pct": 15.9
+    },
+    "net_pct_low": -387.6,
+    "net_pct_high": -26.9,
+    "net_pct_low_if_customer_ships": -233.5,
+    "net_pct_high_if_customer_ships": 15.9,
+    "sources": {
+     "commission": "https://vendorhub.jumia.com.eg/ar/%D8%A7%D9%84%D8%B9%D9%85%D9%88%D9%84%D8%A7%D8%AA-15-1-2026/",
+     "payment": "https://origin.paymob.com/ar/pricing",
+     "ads": "https://www.michaelzahy.com/blog/facebook-google-ads-cost-egypt-2026",
+     "returns": "https://www.codrocket.com/ar/blog/egypt-ecommerce-statistics-trends-2026",
+     "packaging": "https://cepackgroup.com/%d8%a7%d8%b3%d8%b9%d8%a7%d8%b1-%d8%b9%d9%84%d8%a8-%d8%a7%d9%84%d9%83%d8%b1%d8%aa%d9%88%d9%86-%d8%a8%d8%a7%d9%84%d8%ac%d9%85%d9%84%d8%a9/",
+     "shipping": "https://www.aramex.com/eg/en/ship/calculate-rates?DestinationCity=Cairo&DestinationCountry=EG&OriginCity=Cairo&OriginCountry=EG&ProductGroup=Express&Unit=Kg&Weight=1"
+    },
+    "assumptions_ar": "السيناريو الأسوأ: أرخص سعر بيع + أعلى تكلفة + أغلى تغليف + أعلى إعلان + أعلى مرتجع؛ الأفضل العكس. المرتجع محسوب كأن القطعة مش هتتباع تاني (شحن رايح وجاي + التكلفة). الإعلان benchmark من مقال وكالة تسويق مش قياس لحملتنا، والمرتجع متوسط سوق مصر. لو الشحن على العميل استخدم scenario_*_if_customer_ships.",
+    "unknown_ar": [
+     "تكلفة الإعلان الحقيقية لحملتنا (لسه مش مقاسة)",
+     "نسبة المرتجع الفعلية لكل منتج"
+    ],
+    "break_even_price_for_15pct_net_with_shipping": {
+     "worst_case_egp": 675.11,
+     "best_case_egp": 519.43
+    },
+    "break_even_price_for_15pct_net_if_customer_ships": {
+     "worst_case_egp": 522.26,
+     "best_case_egp": 366.57
     }
-   }
+   },
+   "net_status": "not_viable",
+   "net_status_ar": "صافي سالب",
+   "net_status_reason_ar": "بعد التغليف والعمولة والإعلان والمرتجعات الهامش الصافي سالب"
   },
   {
    "id": "macrame-wall-hanging",
@@ -1073,7 +1785,7 @@
     "max_egp": 850,
     "source_url": "https://crafida.com/ar/products/macrame-wall-hanging",
     "source_kind": "page_read",
-    "read_at": "2026-12-10T12:21:40+02:00",
+    "read_at": "2026-12-10T12:23:01+02:00",
     "note_ar": "850 جنيه على كرافيدا (صفحة مقروءة، 900 جنيه سعر مشطوب)، و350 جنيه أرخص سعر على Getkhoos من نتيجة بحث"
    },
    "price_export": null,
@@ -1084,7 +1796,7 @@
     "moq": 1,
     "source_url": "https://joumla-eg.com/shop/%d9%85%d9%83%d8%b1%d9%85%d9%8a%d8%a9-%d8%ad%d8%a7%d8%a6%d8%b7",
     "source_kind": "page_read",
-    "read_at": "2026-12-10T12:21:41+02:00",
+    "read_at": "2026-12-10T12:23:01+02:00",
     "note_ar": "مكرمية حائط بـ250 جنيه على joumla (صفحة مقروءة) — سعر شراء القطعة جاهزة من تاجر جملة مصري. المقاس مش مذكور في الصفحة، فمش أكيد إنها 40×60 زي اللي في الجرد."
    },
    "margin": {
@@ -1142,25 +1854,114 @@
     "needs_user_approval": true,
     "blockers_ar": [
      "موافقة محمد على المبلغ والجهة قبل أي دفع أو تواصل مع مورد أو حجز تصنيع"
-    ],
-    "audience": {
-     "field": "home",
-     "segment_ar": "عرايس، ديكور بوهيمي، تصدير Etsy",
-     "market": "EG",
-     "evidence_ar": "أمازون مصر: إعلان عليه 100+ شراء في الشهر الماضي في بحث لوحة ماكراميه",
-     "evidence_source_url": "https://www.amazon.eg/s?k=macrame+wall+hanging",
-     "audience_plan_row": {
-      "who": "people searching in ar-EG, in Arabic; the thing they ask for most is «المنزلة»",
-      "queries_seen": 15,
-      "demand_value": 30,
-      "demand_type": "google_suggest_completions",
-      "demand_endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&hl=ar&gl=EG&q=%D8%A7%D9%84%D9%85%D9%86%D8%B2%D9%84",
-      "fetched_at": "2026-12-09T16:12:14Z",
-      "read_from": "https://msalah3003-blip.github.io/data/trends/audience_map.json"
+    ]
+   },
+   "net_margin": {
+    "currency": "EGP",
+    "computed_at": "2026-12-10T12:23:02+02:00",
+    "jumia_category_pct": 13,
+    "payment_fee_pct": 2.75,
+    "payment_fee_fixed_egp": 3.0,
+    "ads_benchmark_egp": {
+     "low": 80.0,
+     "high": 160.0,
+     "sector": "home"
+    },
+    "returns_rate_pct": {
+     "low": 15.0,
+     "high": 22.0
+    },
+    "packaging_egp": {
+     "low": 50.0,
+     "high": 50.0,
+     "size": "large"
+    },
+    "shipping_egp": 107.0,
+    "scenario_low": {
+     "price": 350,
+     "lines": {
+      "unit_cost": 250.0,
+      "packaging": 50.0,
+      "shipping": 107.0,
+      "channel_commission": 45.5,
+      "ads_per_order": 160.0,
+      "returns": 102.08
      },
-     "note_ar": "حقل «home» في خريطة الجمهور (سوق ar-EG) — من الحقول اللي محرك الجمهور ضافها للمنتجات"
+     "total_cost": 714.58,
+     "net_egp": -364.58,
+     "net_pct": -104.2
+    },
+    "scenario_high": {
+     "price": 850,
+     "lines": {
+      "unit_cost": 250.0,
+      "packaging": 50.0,
+      "shipping": 107.0,
+      "channel_commission": 110.5,
+      "ads_per_order": 80.0,
+      "returns": 69.6
+     },
+     "total_cost": 667.1,
+     "net_egp": 182.9,
+     "net_pct": 21.5
+    },
+    "scenario_low_if_customer_ships": {
+     "price": 350,
+     "lines": {
+      "unit_cost": 250.0,
+      "packaging": 50.0,
+      "shipping": 0.0,
+      "channel_commission": 45.5,
+      "ads_per_order": 160.0,
+      "returns": 55.0
+     },
+     "total_cost": 560.5,
+     "net_egp": -210.5,
+     "net_pct": -60.1
+    },
+    "scenario_high_if_customer_ships": {
+     "price": 850,
+     "lines": {
+      "unit_cost": 250.0,
+      "packaging": 50.0,
+      "shipping": 0.0,
+      "channel_commission": 110.5,
+      "ads_per_order": 80.0,
+      "returns": 37.5
+     },
+     "total_cost": 528.0,
+     "net_egp": 322.0,
+     "net_pct": 37.9
+    },
+    "net_pct_low": -104.2,
+    "net_pct_high": 21.5,
+    "net_pct_low_if_customer_ships": -60.1,
+    "net_pct_high_if_customer_ships": 37.9,
+    "sources": {
+     "commission": "https://vendorhub.jumia.com.eg/ar/%D8%A7%D9%84%D8%B9%D9%85%D9%88%D9%84%D8%A7%D8%AA-15-1-2026/",
+     "payment": "https://origin.paymob.com/ar/pricing",
+     "ads": "https://www.michaelzahy.com/blog/facebook-google-ads-cost-egypt-2026",
+     "returns": "https://www.codrocket.com/ar/blog/egypt-ecommerce-statistics-trends-2026",
+     "packaging": "https://cepackgroup.com/%d8%a7%d8%b3%d8%b9%d8%a7%d8%b1-%d8%b9%d9%84%d8%a8-%d8%a7%d9%84%d9%83%d8%b1%d8%aa%d9%88%d9%86-%d8%a8%d8%a7%d9%84%d8%ac%d9%85%d9%84%d8%a9/",
+     "shipping": "https://www.aramex.com/eg/en/ship/calculate-rates?DestinationCity=Cairo&DestinationCountry=EG&OriginCity=Cairo&OriginCountry=EG&ProductGroup=Express&Unit=Kg&Weight=1"
+    },
+    "assumptions_ar": "السيناريو الأسوأ: أرخص سعر بيع + أعلى تكلفة + أغلى تغليف + أعلى إعلان + أعلى مرتجع؛ الأفضل العكس. المرتجع محسوب كأن القطعة مش هتتباع تاني (شحن رايح وجاي + التكلفة). الإعلان benchmark من مقال وكالة تسويق مش قياس لحملتنا، والمرتجع متوسط سوق مصر. لو الشحن على العميل استخدم scenario_*_if_customer_ships.",
+    "unknown_ar": [
+     "تكلفة الإعلان الحقيقية لحملتنا (لسه مش مقاسة)",
+     "نسبة المرتجع الفعلية لكل منتج"
+    ],
+    "break_even_price_for_15pct_net_with_shipping": {
+     "worst_case_egp": 929.28,
+     "best_case_egp": 773.06
+    },
+    "break_even_price_for_15pct_net_if_customer_ships": {
+     "worst_case_egp": 780.67,
+     "best_case_egp": 624.44
     }
-   }
+   },
+   "net_status": "not_viable",
+   "net_status_ar": "صافي سالب",
+   "net_status_reason_ar": "بعد التغليف والعمولة والإعلان والمرتجعات الهامش الصافي سالب"
   },
   {
    "id": "olive-oil-soap-bar",
@@ -1179,7 +1980,7 @@
     "unit": "orders/month",
     "source_url": "https://www.amazon.eg/s?k=olive+oil+soap",
     "source_kind": "page_read",
-    "read_at": "2026-12-10T12:21:41+02:00",
+    "read_at": "2026-12-10T12:23:01+02:00",
     "note_ar": "الصفحة مقروءة؛ الرقم لأعلى إعلان مش للسوق كله"
    },
    "price_local": {
@@ -1198,7 +1999,7 @@
     "moq": 50,
     "source_url": "https://www.salons10.com/EG/Cairo/361286583958255/Olive-Oil-Soap-Bars",
     "source_kind": "page_read",
-    "read_at": "2026-12-10T12:21:40+02:00",
+    "read_at": "2026-12-10T12:23:01+02:00",
     "note_ar": "صفحة البائع على salons10: أقل طلب 50 بار، 4.30 جنيه للبار، من غير شحن (الصفحة مقروءة)."
    },
    "margin": {
@@ -1259,25 +2060,114 @@
     "needs_user_approval": true,
     "blockers_ar": [
      "موافقة محمد على المبلغ والجهة قبل أي دفع أو تواصل مع مورد أو حجز تصنيع"
-    ],
-    "audience": {
-     "field": "care",
-     "segment_ar": "بشرة حساسة، طبيعي/أورجانيك، هدايا، مصر والخليج وأوروبا",
-     "market": "EG",
-     "evidence_ar": "أمازون مصر: إعلان صابون زيت زيتون عليه «400+ bought in past month»، وإعلانات تانية 200+ و100+ و50+",
-     "evidence_source_url": "https://www.amazon.eg/s?k=olive+oil+soap",
-     "audience_plan_row": {
-      "who": "people searching in ar-EG, in Arabic; the thing they ask for most is «عناية بالبشرة»",
-      "queries_seen": 5,
-      "demand_value": 10,
-      "demand_type": "google_suggest_completions",
-      "demand_endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&hl=ar&gl=EG&q=%D8%B9%D9%86%D8%A7%D9%8A%D8%A9%20%D8%A8%D8%A7%D9%84%D8%A8%D8%B4%D8%B1%D8%A9",
-      "fetched_at": "2026-12-10T10:08:36Z",
-      "read_from": "https://msalah3003-blip.github.io/data/trends/audience_map.json"
+    ]
+   },
+   "net_margin": {
+    "currency": "EGP",
+    "computed_at": "2026-12-10T12:23:02+02:00",
+    "jumia_category_pct": 13,
+    "payment_fee_pct": 2.75,
+    "payment_fee_fixed_egp": 3.0,
+    "ads_benchmark_egp": {
+     "low": 45.0,
+     "high": 85.0,
+     "sector": "beauty"
+    },
+    "returns_rate_pct": {
+     "low": 15.0,
+     "high": 22.0
+    },
+    "packaging_egp": {
+     "low": 26.7,
+     "high": 26.7,
+     "size": "small"
+    },
+    "shipping_egp": 107.0,
+    "scenario_low": {
+     "price": 55,
+     "lines": {
+      "unit_cost": 4.3,
+      "packaging": 26.7,
+      "shipping": 107.0,
+      "channel_commission": 7.15,
+      "ads_per_order": 85.0,
+      "returns": 48.03
      },
-     "note_ar": "حقل «care» في خريطة الجمهور (سوق ar-EG) — من الحقول اللي محرك الجمهور ضافها للمنتجات"
+     "total_cost": 278.18,
+     "net_egp": -223.18,
+     "net_pct": -405.8
+    },
+    "scenario_high": {
+     "price": 57,
+     "lines": {
+      "unit_cost": 4.3,
+      "packaging": 26.7,
+      "shipping": 107.0,
+      "channel_commission": 7.41,
+      "ads_per_order": 45.0,
+      "returns": 32.74
+     },
+     "total_cost": 223.15,
+     "net_egp": -166.15,
+     "net_pct": -291.5
+    },
+    "scenario_low_if_customer_ships": {
+     "price": 55,
+     "lines": {
+      "unit_cost": 4.3,
+      "packaging": 26.7,
+      "shipping": 0.0,
+      "channel_commission": 7.15,
+      "ads_per_order": 85.0,
+      "returns": 0.95
+     },
+     "total_cost": 124.1,
+     "net_egp": -69.1,
+     "net_pct": -125.6
+    },
+    "scenario_high_if_customer_ships": {
+     "price": 57,
+     "lines": {
+      "unit_cost": 4.3,
+      "packaging": 26.7,
+      "shipping": 0.0,
+      "channel_commission": 7.41,
+      "ads_per_order": 45.0,
+      "returns": 0.64
+     },
+     "total_cost": 84.05,
+     "net_egp": -27.05,
+     "net_pct": -47.5
+    },
+    "net_pct_low": -405.8,
+    "net_pct_high": -291.5,
+    "net_pct_low_if_customer_ships": -125.6,
+    "net_pct_high_if_customer_ships": -47.5,
+    "sources": {
+     "commission": "https://vendorhub.jumia.com.eg/ar/%D8%A7%D9%84%D8%B9%D9%85%D9%88%D9%84%D8%A7%D8%AA-15-1-2026/",
+     "payment": "https://origin.paymob.com/ar/pricing",
+     "ads": "https://www.michaelzahy.com/blog/facebook-google-ads-cost-egypt-2026",
+     "returns": "https://www.codrocket.com/ar/blog/egypt-ecommerce-statistics-trends-2026",
+     "packaging": "https://cepackgroup.com/%d8%a7%d8%b3%d8%b9%d8%a7%d8%b1-%d8%b9%d9%84%d8%a8-%d8%a7%d9%84%d9%83%d8%b1%d8%aa%d9%88%d9%86-%d8%a8%d8%a7%d9%84%d8%ac%d9%85%d9%84%d8%a9/",
+     "shipping": "https://www.aramex.com/eg/en/ship/calculate-rates?DestinationCity=Cairo&DestinationCountry=EG&OriginCity=Cairo&OriginCountry=EG&ProductGroup=Express&Unit=Kg&Weight=1"
+    },
+    "assumptions_ar": "السيناريو الأسوأ: أرخص سعر بيع + أعلى تكلفة + أغلى تغليف + أعلى إعلان + أعلى مرتجع؛ الأفضل العكس. المرتجع محسوب كأن القطعة مش هتتباع تاني (شحن رايح وجاي + التكلفة). الإعلان benchmark من مقال وكالة تسويق مش قياس لحملتنا، والمرتجع متوسط سوق مصر. لو الشحن على العميل استخدم scenario_*_if_customer_ships.",
+    "unknown_ar": [
+     "تكلفة الإعلان الحقيقية لحملتنا (لسه مش مقاسة)",
+     "نسبة المرتجع الفعلية لكل منتج"
+    ],
+    "break_even_price_for_15pct_net_with_shipping": {
+     "worst_case_egp": 376.43,
+     "best_case_egp": 299.64
+    },
+    "break_even_price_for_15pct_net_if_customer_ships": {
+     "worst_case_egp": 227.82,
+     "best_case_egp": 151.03
     }
-   }
+   },
+   "net_status": "not_viable",
+   "net_status_ar": "صافي سالب",
+   "net_status_reason_ar": "بعد التغليف والعمولة والإعلان والمرتجعات الهامش الصافي سالب"
   },
   {
    "id": "evil-eye-bracelet",
@@ -1296,7 +2186,7 @@
     "unit": "orders/month",
     "source_url": "https://www.amazon.eg/s?k=evil+eye+bracelet",
     "source_kind": "page_read",
-    "read_at": "2026-12-10T12:21:41+02:00",
+    "read_at": "2026-12-10T12:23:01+02:00",
     "note_ar": "الصفحة مقروءة؛ إعلان واحد ظهر بالشارة"
    },
    "price_local": {
@@ -1315,7 +2205,7 @@
     "moq": 1,
     "source_url": "https://joumla-eg.com/shop/%d8%a5%d8%b3%d9%88%d8%b1%d8%a9-%d9%84%d9%88%d9%84%d9%8a-%d8%b0%d9%87%d8%a8%d9%8a",
     "source_kind": "page_read",
-    "read_at": "2026-12-10T12:21:40+02:00",
+    "read_at": "2026-12-10T12:23:01+02:00",
     "note_ar": "إسورة لولي ذهبي بـ55 جنيه على joumla (الصفحة مقروءة). الرابط القديم كان غلط (صفحة سلسلة ستانلس) واتصحح."
    },
    "margin": {
@@ -1373,25 +2263,114 @@
     "needs_user_approval": true,
     "blockers_ar": [
      "موافقة محمد على المبلغ والجهة قبل أي دفع أو تواصل مع مورد أو حجز تصنيع"
-    ],
-    "audience": {
-     "field": "accessories",
-     "segment_ar": "بنات ونساء 15–35، هدايا، تصدير",
-     "market": "EG",
-     "evidence_ar": "أمازون مصر: إعلان إسوارة عين زرقا عليه «100+ bought in past month»",
-     "evidence_source_url": "https://www.amazon.eg/s?k=evil+eye+bracelet",
-     "audience_plan_row": {
-      "who": "people searching in ar-EG, in Arabic; the thing they ask for most is «إكسسوارات»",
-      "queries_seen": 5,
-      "demand_value": 10,
-      "demand_type": "google_suggest_completions",
-      "demand_endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&hl=ar&gl=EG&q=%D8%A5%D9%83%D8%B3%D8%B3%D9%88%D8%A7%D8%B1%D8%A7%D8%AA",
-      "fetched_at": "2026-12-10T10:08:36Z",
-      "read_from": "https://msalah3003-blip.github.io/data/trends/audience_map.json"
+    ]
+   },
+   "net_margin": {
+    "currency": "EGP",
+    "computed_at": "2026-12-10T12:23:02+02:00",
+    "jumia_category_pct": 15,
+    "payment_fee_pct": 2.75,
+    "payment_fee_fixed_egp": 3.0,
+    "ads_benchmark_egp": {
+     "low": 35.0,
+     "high": 65.0,
+     "sector": "fashion"
+    },
+    "returns_rate_pct": {
+     "low": 15.0,
+     "high": 22.0
+    },
+    "packaging_egp": {
+     "low": 26.7,
+     "high": 26.7,
+     "size": "small"
+    },
+    "shipping_egp": 107.0,
+    "scenario_low": {
+     "price": 200,
+     "lines": {
+      "unit_cost": 55.0,
+      "packaging": 26.7,
+      "shipping": 107.0,
+      "channel_commission": 30.0,
+      "ads_per_order": 65.0,
+      "returns": 59.18
      },
-     "note_ar": "حقل «accessories» في خريطة الجمهور (سوق ar-EG) — من الحقول اللي محرك الجمهور ضافها للمنتجات"
+     "total_cost": 342.88,
+     "net_egp": -142.88,
+     "net_pct": -71.4
+    },
+    "scenario_high": {
+     "price": 390,
+     "lines": {
+      "unit_cost": 55.0,
+      "packaging": 26.7,
+      "shipping": 107.0,
+      "channel_commission": 58.5,
+      "ads_per_order": 35.0,
+      "returns": 40.35
+     },
+     "total_cost": 322.55,
+     "net_egp": 67.45,
+     "net_pct": 17.3
+    },
+    "scenario_low_if_customer_ships": {
+     "price": 200,
+     "lines": {
+      "unit_cost": 55.0,
+      "packaging": 26.7,
+      "shipping": 0.0,
+      "channel_commission": 30.0,
+      "ads_per_order": 65.0,
+      "returns": 12.1
+     },
+     "total_cost": 188.8,
+     "net_egp": 11.2,
+     "net_pct": 5.6
+    },
+    "scenario_high_if_customer_ships": {
+     "price": 390,
+     "lines": {
+      "unit_cost": 55.0,
+      "packaging": 26.7,
+      "shipping": 0.0,
+      "channel_commission": 58.5,
+      "ads_per_order": 35.0,
+      "returns": 8.25
+     },
+     "total_cost": 183.45,
+     "net_egp": 206.55,
+     "net_pct": 53.0
+    },
+    "net_pct_low": -71.4,
+    "net_pct_high": 17.3,
+    "net_pct_low_if_customer_ships": 5.6,
+    "net_pct_high_if_customer_ships": 53.0,
+    "sources": {
+     "commission": "https://vendorhub.jumia.com.eg/ar/%D8%A7%D9%84%D8%B9%D9%85%D9%88%D9%84%D8%A7%D8%AA-15-1-2026/",
+     "payment": "https://origin.paymob.com/ar/pricing",
+     "ads": "https://www.michaelzahy.com/blog/facebook-google-ads-cost-egypt-2026",
+     "returns": "https://www.codrocket.com/ar/blog/egypt-ecommerce-statistics-trends-2026",
+     "packaging": "https://cepackgroup.com/%d8%a7%d8%b3%d8%b9%d8%a7%d8%b1-%d8%b9%d9%84%d8%a8-%d8%a7%d9%84%d9%83%d8%b1%d8%aa%d9%88%d9%86-%d8%a8%d8%a7%d9%84%d8%ac%d9%85%d9%84%d8%a9/",
+     "shipping": "https://www.aramex.com/eg/en/ship/calculate-rates?DestinationCity=Cairo&DestinationCountry=EG&OriginCity=Cairo&OriginCountry=EG&ProductGroup=Express&Unit=Kg&Weight=1"
+    },
+    "assumptions_ar": "السيناريو الأسوأ: أرخص سعر بيع + أعلى تكلفة + أغلى تغليف + أعلى إعلان + أعلى مرتجع؛ الأفضل العكس. المرتجع محسوب كأن القطعة مش هتتباع تاني (شحن رايح وجاي + التكلفة). الإعلان benchmark من مقال وكالة تسويق مش قياس لحملتنا، والمرتجع متوسط سوق مصر. لو الشحن على العميل استخدم scenario_*_if_customer_ships.",
+    "unknown_ar": [
+     "تكلفة الإعلان الحقيقية لحملتنا (لسه مش مقاسة)",
+     "نسبة المرتجع الفعلية لكل منتج"
+    ],
+    "break_even_price_for_15pct_net_with_shipping": {
+     "worst_case_egp": 446.97,
+     "best_case_egp": 377.21
+    },
+    "break_even_price_for_15pct_net_if_customer_ships": {
+     "worst_case_egp": 294.11,
+     "best_case_egp": 224.36
     }
-   }
+   },
+   "net_status": "thin",
+   "net_status_ar": "صافي ضعيف",
+   "net_status_reason_ar": "الصافي أقل من 15% في السيناريو الأسوأ"
   },
   {
    "id": "printed-phone-case",
@@ -1490,25 +2469,114 @@
     "needs_user_approval": true,
     "blockers_ar": [
      "موافقة محمد على المبلغ والجهة قبل أي دفع أو تواصل مع مورد أو حجز تصنيع"
-    ],
-    "audience": {
-     "field": "accessories",
-     "segment_ar": "شباب 15–30، هدايا، مطبوع بالاسم/الصورة",
-     "market": "EG",
-     "evidence_ar": "جوميا فيها عشرات البائعين للكفر المطبوع بأسعار 74–400 جنيه؛ أمازون مصر مبيظهرش عليه شارة شراء في الشهر، فالإشارة من العرض مش من البيع",
-     "evidence_source_url": "https://www.jumia.com.eg/catalog/?q=phone%20case",
-     "audience_plan_row": {
-      "who": "people searching in ar-EG, in Arabic; the thing they ask for most is «إكسسوارات»",
-      "queries_seen": 5,
-      "demand_value": 10,
-      "demand_type": "google_suggest_completions",
-      "demand_endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&hl=ar&gl=EG&q=%D8%A5%D9%83%D8%B3%D8%B3%D9%88%D8%A7%D8%B1%D8%A7%D8%AA",
-      "fetched_at": "2026-12-10T10:08:36Z",
-      "read_from": "https://msalah3003-blip.github.io/data/trends/audience_map.json"
+    ]
+   },
+   "net_margin": {
+    "currency": "EGP",
+    "computed_at": "2026-12-10T12:23:02+02:00",
+    "jumia_category_pct": 15,
+    "payment_fee_pct": 2.75,
+    "payment_fee_fixed_egp": 3.0,
+    "ads_benchmark_egp": {
+     "low": 35.0,
+     "high": 65.0,
+     "sector": "fashion"
+    },
+    "returns_rate_pct": {
+     "low": 15.0,
+     "high": 22.0
+    },
+    "packaging_egp": {
+     "low": 26.7,
+     "high": 26.7,
+     "size": "small"
+    },
+    "shipping_egp": 107.0,
+    "scenario_low": {
+     "price": 74,
+     "lines": {
+      "unit_cost": 130.0,
+      "packaging": 26.7,
+      "shipping": 107.0,
+      "channel_commission": 11.1,
+      "ads_per_order": 65.0,
+      "returns": 75.68
      },
-     "note_ar": "حقل «accessories» في خريطة الجمهور (سوق ar-EG) — من الحقول اللي محرك الجمهور ضافها للمنتجات"
+     "total_cost": 415.48,
+     "net_egp": -341.48,
+     "net_pct": -461.5
+    },
+    "scenario_high": {
+     "price": 400,
+     "lines": {
+      "unit_cost": 130.0,
+      "packaging": 26.7,
+      "shipping": 107.0,
+      "channel_commission": 60.0,
+      "ads_per_order": 35.0,
+      "returns": 51.6
+     },
+     "total_cost": 410.3,
+     "net_egp": -10.3,
+     "net_pct": -2.6
+    },
+    "scenario_low_if_customer_ships": {
+     "price": 74,
+     "lines": {
+      "unit_cost": 130.0,
+      "packaging": 26.7,
+      "shipping": 0.0,
+      "channel_commission": 11.1,
+      "ads_per_order": 65.0,
+      "returns": 28.6
+     },
+     "total_cost": 261.4,
+     "net_egp": -187.4,
+     "net_pct": -253.2
+    },
+    "scenario_high_if_customer_ships": {
+     "price": 400,
+     "lines": {
+      "unit_cost": 130.0,
+      "packaging": 26.7,
+      "shipping": 0.0,
+      "channel_commission": 60.0,
+      "ads_per_order": 35.0,
+      "returns": 19.5
+     },
+     "total_cost": 271.2,
+     "net_egp": 128.8,
+     "net_pct": 32.2
+    },
+    "net_pct_low": -461.5,
+    "net_pct_high": -2.6,
+    "net_pct_low_if_customer_ships": -253.2,
+    "net_pct_high_if_customer_ships": 32.2,
+    "sources": {
+     "commission": "https://vendorhub.jumia.com.eg/ar/%D8%A7%D9%84%D8%B9%D9%85%D9%88%D9%84%D8%A7%D8%AA-15-1-2026/",
+     "payment": "https://origin.paymob.com/ar/pricing",
+     "ads": "https://www.michaelzahy.com/blog/facebook-google-ads-cost-egypt-2026",
+     "returns": "https://www.codrocket.com/ar/blog/egypt-ecommerce-statistics-trends-2026",
+     "packaging": "https://cepackgroup.com/%d8%a7%d8%b3%d8%b9%d8%a7%d8%b1-%d8%b9%d9%84%d8%a8-%d8%a7%d9%84%d9%83%d8%b1%d8%aa%d9%88%d9%86-%d8%a8%d8%a7%d9%84%d8%ac%d9%85%d9%84%d8%a9/",
+     "shipping": "https://www.aramex.com/eg/en/ship/calculate-rates?DestinationCity=Cairo&DestinationCountry=EG&OriginCity=Cairo&OriginCountry=EG&ProductGroup=Express&Unit=Kg&Weight=1"
+    },
+    "assumptions_ar": "السيناريو الأسوأ: أرخص سعر بيع + أعلى تكلفة + أغلى تغليف + أعلى إعلان + أعلى مرتجع؛ الأفضل العكس. المرتجع محسوب كأن القطعة مش هتتباع تاني (شحن رايح وجاي + التكلفة). الإعلان benchmark من مقال وكالة تسويق مش قياس لحملتنا، والمرتجع متوسط سوق مصر. لو الشحن على العميل استخدم scenario_*_if_customer_ships.",
+    "unknown_ar": [
+     "تكلفة الإعلان الحقيقية لحملتنا (لسه مش مقاسة)",
+     "نسبة المرتجع الفعلية لكل منتج"
+    ],
+    "break_even_price_for_15pct_net_with_shipping": {
+     "worst_case_egp": 577.69,
+     "best_case_egp": 500.43
+    },
+    "break_even_price_for_15pct_net_if_customer_ships": {
+     "worst_case_egp": 424.83,
+     "best_case_egp": 347.57
     }
-   }
+   },
+   "net_status": "not_viable",
+   "net_status_ar": "صافي سالب",
+   "net_status_reason_ar": "بعد التغليف والعمولة والإعلان والمرتجعات الهامش الصافي سالب"
   },
   {
    "id": "resin-keychain",
@@ -1533,7 +2601,7 @@
     "max_egp": 180,
     "source_url": "https://dokkanfan.com/shop/%d9%85%d9%8a%d8%af%d8%a7%d9%84%d9%8a%d8%a9-%d8%b1%d9%8a%d8%b2%d9%86-2",
     "source_kind": "page_read",
-    "read_at": "2026-12-10T12:21:40+02:00",
+    "read_at": "2026-12-10T12:23:01+02:00",
     "note_ar": "ميدالية ريزن هاندمايد بـ65 جنيه على dokkanfan (صفحة مقروءة)؛ 180 جنيه أغلى سعر من نتيجة بحث. أرخص سعر في السوق أقل من اللي كان مسجّل (104)"
    },
    "price_export": null,
@@ -1544,7 +2612,7 @@
     "moq": 1,
     "source_url": "https://gomlaexpress.com/shop/production-raw-materials/fast-resin-imported",
     "source_kind": "page_read",
-    "read_at": "2026-12-10T12:21:40+02:00",
+    "read_at": "2026-12-10T12:23:01+02:00",
     "note_ar": "ريزن شفاف: 550 جنيه للكيلو على جملة إكسبريس (أقل كمية 1 كيلو) و490 جنيه للكيلو على أمازون مصر (Magic Box kit) — صفحتين مقروءتين. الحساب: ميدالية 20 جرام ريزن = 9.8–11 جنيه. افتراض الوزن مش منشور عند البائع. الحلقة المعدنية والقاعدة والقفازة والشغل مش مسعّرين."
    },
    "margin": {
@@ -1610,25 +2678,114 @@
     "needs_user_approval": true,
     "blockers_ar": [
      "موافقة محمد على المبلغ والجهة قبل أي دفع أو تواصل مع مورد أو حجز تصنيع"
-    ],
-    "audience": {
-     "field": "gifts",
-     "segment_ar": "هدايا تخرج وأعياد ميلاد، بنات 15–30",
-     "market": "EG",
-     "evidence_ar": "أمازون مصر: إعلان عليه 200+ شراء في الشهر الماضي في بحث ميدالية ريزن",
-     "evidence_source_url": "https://www.amazon.eg/s?k=resin+keychain",
-     "audience_plan_row": {
-      "who": "people searching in ar-EG, in Arabic; the thing they ask for most is «هدايا رجالي»",
-      "queries_seen": 5,
-      "demand_value": 10,
-      "demand_type": "google_suggest_completions",
-      "demand_endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&hl=ar&gl=EG&q=%D9%87%D8%AF%D8%A7%D9%8A%D8%A7",
-      "fetched_at": "2026-12-10T10:08:36Z",
-      "read_from": "https://msalah3003-blip.github.io/data/trends/audience_map.json"
+    ]
+   },
+   "net_margin": {
+    "currency": "EGP",
+    "computed_at": "2026-12-10T12:23:02+02:00",
+    "jumia_category_pct": 15,
+    "payment_fee_pct": 2.75,
+    "payment_fee_fixed_egp": 3.0,
+    "ads_benchmark_egp": {
+     "low": 35.0,
+     "high": 65.0,
+     "sector": "fashion"
+    },
+    "returns_rate_pct": {
+     "low": 15.0,
+     "high": 22.0
+    },
+    "packaging_egp": {
+     "low": 26.7,
+     "high": 26.7,
+     "size": "small"
+    },
+    "shipping_egp": 107.0,
+    "scenario_low": {
+     "price": 65,
+     "lines": {
+      "unit_cost": 11.0,
+      "packaging": 26.7,
+      "shipping": 107.0,
+      "channel_commission": 9.75,
+      "ads_per_order": 65.0,
+      "returns": 49.5
      },
-     "note_ar": "حقل «gifts» في خريطة الجمهور (سوق ar-EG) — من الحقول اللي محرك الجمهور ضافها للمنتجات"
+     "total_cost": 268.95,
+     "net_egp": -203.95,
+     "net_pct": -313.8
+    },
+    "scenario_high": {
+     "price": 180,
+     "lines": {
+      "unit_cost": 9.8,
+      "packaging": 26.7,
+      "shipping": 107.0,
+      "channel_commission": 27.0,
+      "ads_per_order": 35.0,
+      "returns": 33.57
+     },
+     "total_cost": 239.07,
+     "net_egp": -59.07,
+     "net_pct": -32.8
+    },
+    "scenario_low_if_customer_ships": {
+     "price": 65,
+     "lines": {
+      "unit_cost": 11.0,
+      "packaging": 26.7,
+      "shipping": 0.0,
+      "channel_commission": 9.75,
+      "ads_per_order": 65.0,
+      "returns": 2.42
+     },
+     "total_cost": 114.87,
+     "net_egp": -49.87,
+     "net_pct": -76.7
+    },
+    "scenario_high_if_customer_ships": {
+     "price": 180,
+     "lines": {
+      "unit_cost": 9.8,
+      "packaging": 26.7,
+      "shipping": 0.0,
+      "channel_commission": 27.0,
+      "ads_per_order": 35.0,
+      "returns": 1.47
+     },
+     "total_cost": 99.97,
+     "net_egp": 80.03,
+     "net_pct": 44.5
+    },
+    "net_pct_low": -313.8,
+    "net_pct_high": -32.8,
+    "net_pct_low_if_customer_ships": -76.7,
+    "net_pct_high_if_customer_ships": 44.5,
+    "sources": {
+     "commission": "https://vendorhub.jumia.com.eg/ar/%D8%A7%D9%84%D8%B9%D9%85%D9%88%D9%84%D8%A7%D8%AA-15-1-2026/",
+     "payment": "https://origin.paymob.com/ar/pricing",
+     "ads": "https://www.michaelzahy.com/blog/facebook-google-ads-cost-egypt-2026",
+     "returns": "https://www.codrocket.com/ar/blog/egypt-ecommerce-statistics-trends-2026",
+     "packaging": "https://cepackgroup.com/%d8%a7%d8%b3%d8%b9%d8%a7%d8%b1-%d8%b9%d9%84%d8%a8-%d8%a7%d9%84%d9%83%d8%b1%d8%aa%d9%88%d9%86-%d8%a8%d8%a7%d9%84%d8%ac%d9%85%d9%84%d8%a9/",
+     "shipping": "https://www.aramex.com/eg/en/ship/calculate-rates?DestinationCity=Cairo&DestinationCountry=EG&OriginCity=Cairo&OriginCountry=EG&ProductGroup=Express&Unit=Kg&Weight=1"
+    },
+    "assumptions_ar": "السيناريو الأسوأ: أرخص سعر بيع + أعلى تكلفة + أغلى تغليف + أعلى إعلان + أعلى مرتجع؛ الأفضل العكس. المرتجع محسوب كأن القطعة مش هتتباع تاني (شحن رايح وجاي + التكلفة). الإعلان benchmark من مقال وكالة تسويق مش قياس لحملتنا، والمرتجع متوسط سوق مصر. لو الشحن على العميل استخدم scenario_*_if_customer_ships.",
+    "unknown_ar": [
+     "تكلفة الإعلان الحقيقية لحملتنا (لسه مش مقاسة)",
+     "نسبة المرتجع الفعلية لكل منتج"
+    ],
+    "break_even_price_for_15pct_net_with_shipping": {
+     "worst_case_egp": 370.29,
+     "best_case_egp": 302.96
+    },
+    "break_even_price_for_15pct_net_if_customer_ships": {
+     "worst_case_egp": 217.43,
+     "best_case_egp": 150.1
     }
-   }
+   },
+   "net_status": "not_viable",
+   "net_status_ar": "صافي سالب",
+   "net_status_reason_ar": "بعد التغليف والعمولة والإعلان والمرتجعات الهامش الصافي سالب"
   },
   {
    "id": "printed-cushion-cover",
@@ -1665,7 +2822,7 @@
     "moq": 1,
     "source_url": "https://printlyeg.com/products/cushion-40x40",
     "source_kind": "page_read",
-    "read_at": "2026-12-10T12:21:40+02:00",
+    "read_at": "2026-12-10T12:23:01+02:00",
     "note_ar": "380 جنيه كيس مخدة 40×40 مطبوع من خدمة طباعة مصرية (Printly). رقم البحث القديم كان 150 جنيه والصفحة الحية بتقول 380، فالمعتمد هو 380."
    },
    "margin": {
@@ -1722,25 +2879,114 @@
     "needs_user_approval": true,
     "blockers_ar": [
      "موافقة محمد على المبلغ والجهة قبل أي دفع أو تواصل مع مورد أو حجز تصنيع"
-    ],
-    "audience": {
-     "field": "home",
-     "segment_ar": "عرايس، ديكور، Airbnb",
-     "market": "EG",
-     "evidence_ar": "أمازون مصر: إعلانات عليهم 50+ شراء في الشهر الماضي في بحث كيس مخدة",
-     "evidence_source_url": "https://www.amazon.eg/s?k=cushion+cover",
-     "audience_plan_row": {
-      "who": "people searching in ar-EG, in Arabic; the thing they ask for most is «المنزلة»",
-      "queries_seen": 15,
-      "demand_value": 30,
-      "demand_type": "google_suggest_completions",
-      "demand_endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&hl=ar&gl=EG&q=%D8%A7%D9%84%D9%85%D9%86%D8%B2%D9%84",
-      "fetched_at": "2026-12-09T16:12:14Z",
-      "read_from": "https://msalah3003-blip.github.io/data/trends/audience_map.json"
+    ]
+   },
+   "net_margin": {
+    "currency": "EGP",
+    "computed_at": "2026-12-10T12:23:02+02:00",
+    "jumia_category_pct": 13,
+    "payment_fee_pct": 2.75,
+    "payment_fee_fixed_egp": 3.0,
+    "ads_benchmark_egp": {
+     "low": 80.0,
+     "high": 160.0,
+     "sector": "home"
+    },
+    "returns_rate_pct": {
+     "low": 15.0,
+     "high": 22.0
+    },
+    "packaging_egp": {
+     "low": 40.0,
+     "high": 40.0,
+     "size": "medium"
+    },
+    "shipping_egp": 107.0,
+    "scenario_low": {
+     "price": 39,
+     "lines": {
+      "unit_cost": 380.0,
+      "packaging": 40.0,
+      "shipping": 107.0,
+      "channel_commission": 5.07,
+      "ads_per_order": 160.0,
+      "returns": 130.68
      },
-     "note_ar": "حقل «home» في خريطة الجمهور (سوق ar-EG) — من الحقول اللي محرك الجمهور ضافها للمنتجات"
+     "total_cost": 822.75,
+     "net_egp": -783.75,
+     "net_pct": -2009.6
+    },
+    "scenario_high": {
+     "price": 649,
+     "lines": {
+      "unit_cost": 380.0,
+      "packaging": 40.0,
+      "shipping": 107.0,
+      "channel_commission": 84.37,
+      "ads_per_order": 80.0,
+      "returns": 89.1
+     },
+     "total_cost": 780.47,
+     "net_egp": -131.47,
+     "net_pct": -20.3
+    },
+    "scenario_low_if_customer_ships": {
+     "price": 39,
+     "lines": {
+      "unit_cost": 380.0,
+      "packaging": 40.0,
+      "shipping": 0.0,
+      "channel_commission": 5.07,
+      "ads_per_order": 160.0,
+      "returns": 83.6
+     },
+     "total_cost": 668.67,
+     "net_egp": -629.67,
+     "net_pct": -1614.5
+    },
+    "scenario_high_if_customer_ships": {
+     "price": 649,
+     "lines": {
+      "unit_cost": 380.0,
+      "packaging": 40.0,
+      "shipping": 0.0,
+      "channel_commission": 84.37,
+      "ads_per_order": 80.0,
+      "returns": 57.0
+     },
+     "total_cost": 641.37,
+     "net_egp": 7.63,
+     "net_pct": 1.2
+    },
+    "net_pct_low": -2009.6,
+    "net_pct_high": -20.3,
+    "net_pct_low_if_customer_ships": -1614.5,
+    "net_pct_high_if_customer_ships": 1.2,
+    "sources": {
+     "commission": "https://vendorhub.jumia.com.eg/ar/%D8%A7%D9%84%D8%B9%D9%85%D9%88%D9%84%D8%A7%D8%AA-15-1-2026/",
+     "payment": "https://origin.paymob.com/ar/pricing",
+     "ads": "https://www.michaelzahy.com/blog/facebook-google-ads-cost-egypt-2026",
+     "returns": "https://www.codrocket.com/ar/blog/egypt-ecommerce-statistics-trends-2026",
+     "packaging": "https://cepackgroup.com/%d8%a7%d8%b3%d8%b9%d8%a7%d8%b1-%d8%b9%d9%84%d8%a8-%d8%a7%d9%84%d9%83%d8%b1%d8%aa%d9%88%d9%86-%d8%a8%d8%a7%d9%84%d8%ac%d9%85%d9%84%d8%a9/",
+     "shipping": "https://www.aramex.com/eg/en/ship/calculate-rates?DestinationCity=Cairo&DestinationCountry=EG&OriginCity=Cairo&OriginCountry=EG&ProductGroup=Express&Unit=Kg&Weight=1"
+    },
+    "assumptions_ar": "السيناريو الأسوأ: أرخص سعر بيع + أعلى تكلفة + أغلى تغليف + أعلى إعلان + أعلى مرتجع؛ الأفضل العكس. المرتجع محسوب كأن القطعة مش هتتباع تاني (شحن رايح وجاي + التكلفة). الإعلان benchmark من مقال وكالة تسويق مش قياس لحملتنا، والمرتجع متوسط سوق مصر. لو الشحن على العميل استخدم scenario_*_if_customer_ships.",
+    "unknown_ar": [
+     "تكلفة الإعلان الحقيقية لحملتنا (لسه مش مقاسة)",
+     "نسبة المرتجع الفعلية لكل منتج"
+    ],
+    "break_even_price_for_15pct_net_with_shipping": {
+     "worst_case_egp": 1135.67,
+     "best_case_egp": 966.81
+    },
+    "break_even_price_for_15pct_net_if_customer_ships": {
+     "worst_case_egp": 987.06,
+     "best_case_egp": 818.19
     }
-   }
+   },
+   "net_status": "not_viable",
+   "net_status_ar": "صافي سالب",
+   "net_status_reason_ar": "بعد التغليف والعمولة والإعلان والمرتجعات الهامش الصافي سالب"
   },
   {
    "id": "linen-apron",
@@ -1759,7 +3005,7 @@
     "unit": "orders/month",
     "source_url": "https://www.amazon.eg/s?k=kitchen+apron",
     "source_kind": "page_read",
-    "read_at": "2026-12-10T12:21:41+02:00",
+    "read_at": "2026-12-10T12:23:01+02:00",
     "note_ar": "الصفحة مقروءة: خمس نتائج مريلة مطبخ عليهم 100+ شراء في الشهر الماضي (وأغلبها 17–246 تقييم). الرقم ده لكل إعلان مش للسوق كله."
    },
    "price_local": {
@@ -1778,7 +3024,7 @@
     "moq": 1,
     "source_url": "https://joumla-eg.com/shop/%d9%85%d8%b1%d9%8a%d9%84%d8%a9-%d9%85%d8%b7%d8%a8%d8%ae-%d9%82%d9%85%d8%a7%d8%b4%d9%8a%d8%a9",
     "source_kind": "page_read",
-    "read_at": "2026-12-10T12:21:40+02:00",
+    "read_at": "2026-12-10T12:23:01+02:00",
     "note_ar": "مريلة مطبخ قماشية بـ30 جنيه على joumla (الصفحة مقروءة). الرابط القديم في الملف كان غلط (صفحة سلسلة ستانلس) واتصحح."
    },
    "margin": {
@@ -1838,25 +3084,114 @@
     "needs_user_approval": true,
     "blockers_ar": [
      "موافقة محمد على المبلغ والجهة قبل أي دفع أو تواصل مع مورد أو حجز تصنيع"
-    ],
-    "audience": {
-     "field": "kitchen",
-     "segment_ar": "عرايس، هدايا، محتوى طبخ، تصدير",
-     "market": "EG",
-     "evidence_ar": "أمازون مصر: 5 إعلانات مريلة مطبخ عليهم شارة «100+ bought in past month»",
-     "evidence_source_url": "https://www.amazon.eg/s?k=kitchen+apron",
-     "audience_plan_row": {
-      "who": "people searching in ar-EG, in Arabic; the thing they ask for most is «أدوات مطبخ»",
-      "queries_seen": 5,
-      "demand_value": 10,
-      "demand_type": "google_suggest_completions",
-      "demand_endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&hl=ar&gl=EG&q=%D8%A3%D8%AF%D9%88%D8%A7%D8%AA%20%D9%85%D8%B7%D8%A8%D8%AE",
-      "fetched_at": "2026-12-10T10:08:36Z",
-      "read_from": "https://msalah3003-blip.github.io/data/trends/audience_map.json"
+    ]
+   },
+   "net_margin": {
+    "currency": "EGP",
+    "computed_at": "2026-12-10T12:23:02+02:00",
+    "jumia_category_pct": 13,
+    "payment_fee_pct": 2.75,
+    "payment_fee_fixed_egp": 3.0,
+    "ads_benchmark_egp": {
+     "low": 80.0,
+     "high": 160.0,
+     "sector": "home"
+    },
+    "returns_rate_pct": {
+     "low": 15.0,
+     "high": 22.0
+    },
+    "packaging_egp": {
+     "low": 40.0,
+     "high": 40.0,
+     "size": "medium"
+    },
+    "shipping_egp": 107.0,
+    "scenario_low": {
+     "price": 150.0,
+     "lines": {
+      "unit_cost": 30.0,
+      "packaging": 40.0,
+      "shipping": 107.0,
+      "channel_commission": 19.5,
+      "ads_per_order": 160.0,
+      "returns": 53.68
      },
-     "note_ar": "حقل «kitchen» في خريطة الجمهور (سوق ar-EG) — من الحقول اللي محرك الجمهور ضافها للمنتجات"
+     "total_cost": 410.18,
+     "net_egp": -260.18,
+     "net_pct": -173.5
+    },
+    "scenario_high": {
+     "price": 250.0,
+     "lines": {
+      "unit_cost": 30.0,
+      "packaging": 40.0,
+      "shipping": 107.0,
+      "channel_commission": 32.5,
+      "ads_per_order": 80.0,
+      "returns": 36.6
+     },
+     "total_cost": 326.1,
+     "net_egp": -76.1,
+     "net_pct": -30.4
+    },
+    "scenario_low_if_customer_ships": {
+     "price": 150.0,
+     "lines": {
+      "unit_cost": 30.0,
+      "packaging": 40.0,
+      "shipping": 0.0,
+      "channel_commission": 19.5,
+      "ads_per_order": 160.0,
+      "returns": 6.6
+     },
+     "total_cost": 256.1,
+     "net_egp": -106.1,
+     "net_pct": -70.7
+    },
+    "scenario_high_if_customer_ships": {
+     "price": 250.0,
+     "lines": {
+      "unit_cost": 30.0,
+      "packaging": 40.0,
+      "shipping": 0.0,
+      "channel_commission": 32.5,
+      "ads_per_order": 80.0,
+      "returns": 4.5
+     },
+     "total_cost": 187.0,
+     "net_egp": 63.0,
+     "net_pct": 25.2
+    },
+    "net_pct_low": -173.5,
+    "net_pct_high": -30.4,
+    "net_pct_low_if_customer_ships": -70.7,
+    "net_pct_high_if_customer_ships": 25.2,
+    "sources": {
+     "commission": "https://vendorhub.jumia.com.eg/ar/%D8%A7%D9%84%D8%B9%D9%85%D9%88%D9%84%D8%A7%D8%AA-15-1-2026/",
+     "payment": "https://origin.paymob.com/ar/pricing",
+     "ads": "https://www.michaelzahy.com/blog/facebook-google-ads-cost-egypt-2026",
+     "returns": "https://www.codrocket.com/ar/blog/egypt-ecommerce-statistics-trends-2026",
+     "packaging": "https://cepackgroup.com/%d8%a7%d8%b3%d8%b9%d8%a7%d8%b1-%d8%b9%d9%84%d8%a8-%d8%a7%d9%84%d9%83%d8%b1%d8%aa%d9%88%d9%86-%d8%a8%d8%a7%d9%84%d8%ac%d9%85%d9%84%d8%a9/",
+     "shipping": "https://www.aramex.com/eg/en/ship/calculate-rates?DestinationCity=Cairo&DestinationCountry=EG&OriginCity=Cairo&OriginCountry=EG&ProductGroup=Express&Unit=Kg&Weight=1"
+    },
+    "assumptions_ar": "السيناريو الأسوأ: أرخص سعر بيع + أعلى تكلفة + أغلى تغليف + أعلى إعلان + أعلى مرتجع؛ الأفضل العكس. المرتجع محسوب كأن القطعة مش هتتباع تاني (شحن رايح وجاي + التكلفة). الإعلان benchmark من مقال وكالة تسويق مش قياس لحملتنا، والمرتجع متوسط سوق مصر. لو الشحن على العميل استخدم scenario_*_if_customer_ships.",
+    "unknown_ar": [
+     "تكلفة الإعلان الحقيقية لحملتنا (لسه مش مقاسة)",
+     "نسبة المرتجع الفعلية لكل منتج"
+    ],
+    "break_even_price_for_15pct_net_with_shipping": {
+     "worst_case_egp": 542.61,
+     "best_case_egp": 407.78
+    },
+    "break_even_price_for_15pct_net_if_customer_ships": {
+     "worst_case_egp": 394.0,
+     "best_case_egp": 259.17
     }
-   }
+   },
+   "net_status": "not_viable",
+   "net_status_ar": "صافي سالب",
+   "net_status_reason_ar": "بعد التغليف والعمولة والإعلان والمرتجعات الهامش الصافي سالب"
   },
   {
    "id": "montessori-busy-board",
@@ -1893,7 +3228,7 @@
     "moq": 1,
     "source_url": "https://foxgroup-egy.com/product/%d9%84%d9%88%d8%ad-%d8%b4%d9%8a%d8%a8%d9%88%d8%b1%d8%af-1-22-%d8%b9%d8%b1%d8%b62-80-%d9%85%d8%aa%d8%b1-%d8%b7%d9%88%d9%84",
     "source_kind": "page_read",
-    "read_at": "2026-12-10T12:21:41+02:00",
+    "read_at": "2026-12-10T12:23:01+02:00",
     "note_ar": "لوح شيبورد 5 مللي 1.22×2.80 م بـ1250 جنيه = 104–208 جنيه للوح (صفحة مقروءة) + قفل باب 3 بوصة 38.5 جنيه ×2 (metallistt، صفحة مقروءة) + مفصلة 8 سم 44 جنيه ×2 (metallistt، صفحة مقروءة) = 269–373 جنيه. أقفال الكباين الصغيرة اللي تناسب لوح أطفال مش مسعّرة، والعجل والسحاب والتجميع والدهان مش مسعّرين."
    },
    "margin": {
@@ -1957,25 +3292,114 @@
     "needs_user_approval": true,
     "blockers_ar": [
      "موافقة محمد على المبلغ والجهة قبل أي دفع أو تواصل مع مورد أو حجز تصنيع"
-    ],
-    "audience": {
-     "field": "kids",
-     "segment_ar": "أمهات أطفال 1–4 سنين، هدايا",
-     "market": "EG",
-     "evidence_ar": "أمازون مصر: 6 إعلانات عليهم 100+ و50+ شراء في الشهر الماضي في بحث لوح مونتيسوري",
-     "evidence_source_url": "https://www.amazon.eg/s?k=montessori+busy+board",
-     "audience_plan_row": {
-      "who": "people searching in ar-EG, in Arabic; the thing they ask for most is «لعبة أطفال»",
-      "queries_seen": 15,
-      "demand_value": 30,
-      "demand_type": "google_suggest_completions",
-      "demand_endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&hl=ar&gl=EG&q=%D9%84%D8%B9%D8%A8%D8%A9%20%D8%A3%D8%B7%D9%81%D8%A7%D9%84",
-      "fetched_at": "2026-12-09T16:12:10Z",
-      "read_from": "https://msalah3003-blip.github.io/data/trends/audience_map.json"
+    ]
+   },
+   "net_margin": {
+    "currency": "EGP",
+    "computed_at": "2026-12-10T12:23:02+02:00",
+    "jumia_category_pct": 10,
+    "payment_fee_pct": 2.75,
+    "payment_fee_fixed_egp": 3.0,
+    "ads_benchmark_egp": {
+     "low": 80.0,
+     "high": 160.0,
+     "sector": "home"
+    },
+    "returns_rate_pct": {
+     "low": 15.0,
+     "high": 22.0
+    },
+    "packaging_egp": {
+     "low": 50.0,
+     "high": 50.0,
+     "size": "large"
+    },
+    "shipping_egp": 107.0,
+    "scenario_low": {
+     "price": 400,
+     "lines": {
+      "unit_cost": 373.0,
+      "packaging": 50.0,
+      "shipping": 107.0,
+      "channel_commission": 40.0,
+      "ads_per_order": 160.0,
+      "returns": 129.14
      },
-     "note_ar": "حقل «kids» في خريطة الجمهور (سوق ar-EG) — من الحقول اللي محرك الجمهور ضافها للمنتجات"
+     "total_cost": 859.14,
+     "net_egp": -459.14,
+     "net_pct": -114.8
+    },
+    "scenario_high": {
+     "price": 2100,
+     "lines": {
+      "unit_cost": 269.0,
+      "packaging": 50.0,
+      "shipping": 107.0,
+      "channel_commission": 210.0,
+      "ads_per_order": 80.0,
+      "returns": 72.45
+     },
+     "total_cost": 788.45,
+     "net_egp": 1311.55,
+     "net_pct": 62.5
+    },
+    "scenario_low_if_customer_ships": {
+     "price": 400,
+     "lines": {
+      "unit_cost": 373.0,
+      "packaging": 50.0,
+      "shipping": 0.0,
+      "channel_commission": 40.0,
+      "ads_per_order": 160.0,
+      "returns": 82.06
+     },
+     "total_cost": 705.06,
+     "net_egp": -305.06,
+     "net_pct": -76.3
+    },
+    "scenario_high_if_customer_ships": {
+     "price": 2100,
+     "lines": {
+      "unit_cost": 269.0,
+      "packaging": 50.0,
+      "shipping": 0.0,
+      "channel_commission": 210.0,
+      "ads_per_order": 80.0,
+      "returns": 40.35
+     },
+     "total_cost": 649.35,
+     "net_egp": 1450.65,
+     "net_pct": 69.1
+    },
+    "net_pct_low": -114.8,
+    "net_pct_high": 62.5,
+    "net_pct_low_if_customer_ships": -76.3,
+    "net_pct_high_if_customer_ships": 69.1,
+    "sources": {
+     "commission": "https://vendorhub.jumia.com.eg/ar/%D8%A7%D9%84%D8%B9%D9%85%D9%88%D9%84%D8%A7%D8%AA-15-1-2026/",
+     "payment": "https://origin.paymob.com/ar/pricing",
+     "ads": "https://www.michaelzahy.com/blog/facebook-google-ads-cost-egypt-2026",
+     "returns": "https://www.codrocket.com/ar/blog/egypt-ecommerce-statistics-trends-2026",
+     "packaging": "https://cepackgroup.com/%d8%a7%d8%b3%d8%b9%d8%a7%d8%b1-%d8%b9%d9%84%d8%a8-%d8%a7%d9%84%d9%83%d8%b1%d8%aa%d9%88%d9%86-%d8%a8%d8%a7%d9%84%d8%ac%d9%85%d9%84%d8%a9/",
+     "shipping": "https://www.aramex.com/eg/en/ship/calculate-rates?DestinationCity=Cairo&DestinationCountry=EG&OriginCity=Cairo&OriginCountry=EG&ProductGroup=Express&Unit=Kg&Weight=1"
+    },
+    "assumptions_ar": "السيناريو الأسوأ: أرخص سعر بيع + أعلى تكلفة + أغلى تغليف + أعلى إعلان + أعلى مرتجع؛ الأفضل العكس. المرتجع محسوب كأن القطعة مش هتتباع تاني (شحن رايح وجاي + التكلفة). الإعلان benchmark من مقال وكالة تسويق مش قياس لحملتنا، والمرتجع متوسط سوق مصر. لو الشحن على العميل استخدم scenario_*_if_customer_ships.",
+    "unknown_ar": [
+     "تكلفة الإعلان الحقيقية لحملتنا (لسه مش مقاسة)",
+     "نسبة المرتجع الفعلية لكل منتج"
+    ],
+    "break_even_price_for_15pct_net_with_shipping": {
+     "worst_case_egp": 1092.19,
+     "best_case_egp": 771.27
+    },
+    "break_even_price_for_15pct_net_if_customer_ships": {
+     "worst_case_egp": 949.52,
+     "best_case_egp": 628.6
     }
-   }
+   },
+   "net_status": "not_viable",
+   "net_status_ar": "صافي سالب",
+   "net_status_reason_ar": "بعد التغليف والعمولة والإعلان والمرتجعات الهامش الصافي سالب"
   },
   {
    "id": "satin-scrunchie-set",
@@ -2011,7 +3435,7 @@
     "moq": 1,
     "source_url": "https://texly.org/fabric-tx-032-armani-satin.html?lang=en",
     "source_kind": "page_read",
-    "read_at": "2026-12-10T12:21:40+02:00",
+    "read_at": "2026-12-10T12:23:01+02:00",
     "note_ar": "ساتان أرماتي جملة 74 جنيه للمتر (Texly، سعر أساسي على الصفحة). الحساب: شريط السكرانشي عرضه 10 سم، والمتر الواحد بعرض 1.5 م بيطلع 15 شريط × 1 م = 15 متر شريط؛ الطقم 3 قطع محتاج 1.6 متر شريط = 9 أطقم من المتر → 74÷9 = 8.2 جنيه قماش للطقم. افتراض الاستخدام مش منشور عند البائع. الاستيك والخيط والعلبة والشغل مش مسعّرين."
    },
    "margin": {
@@ -2069,25 +3493,114 @@
     "needs_user_approval": true,
     "blockers_ar": [
      "موافقة محمد على المبلغ والجهة قبل أي دفع أو تواصل مع مورد أو حجز تصنيع"
-    ],
-    "audience": {
-     "field": "accessories",
-     "segment_ar": "بنات ونساء 15–35، هدايا صغيرة",
-     "market": "EG",
-     "evidence_ar": "أمازون مصر: إعلانات عليهم 900+ و300+ و200+ شراء في الشهر الماضي في بحث سكرانشي ساتان",
-     "evidence_source_url": "https://www.amazon.eg/s?k=satin+scrunchie+hair",
-     "audience_plan_row": {
-      "who": "people searching in ar-EG, in Arabic; the thing they ask for most is «إكسسوارات»",
-      "queries_seen": 5,
-      "demand_value": 10,
-      "demand_type": "google_suggest_completions",
-      "demand_endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&hl=ar&gl=EG&q=%D8%A5%D9%83%D8%B3%D8%B3%D9%88%D8%A7%D8%B1%D8%A7%D8%AA",
-      "fetched_at": "2026-12-10T10:08:36Z",
-      "read_from": "https://msalah3003-blip.github.io/data/trends/audience_map.json"
+    ]
+   },
+   "net_margin": {
+    "currency": "EGP",
+    "computed_at": "2026-12-10T12:23:02+02:00",
+    "jumia_category_pct": 15,
+    "payment_fee_pct": 2.75,
+    "payment_fee_fixed_egp": 3.0,
+    "ads_benchmark_egp": {
+     "low": 35.0,
+     "high": 65.0,
+     "sector": "fashion"
+    },
+    "returns_rate_pct": {
+     "low": 15.0,
+     "high": 22.0
+    },
+    "packaging_egp": {
+     "low": 26.7,
+     "high": 26.7,
+     "size": "small"
+    },
+    "shipping_egp": 107.0,
+    "scenario_low": {
+     "price": 60,
+     "lines": {
+      "unit_cost": 8.2,
+      "packaging": 26.7,
+      "shipping": 107.0,
+      "channel_commission": 9.0,
+      "ads_per_order": 65.0,
+      "returns": 48.88
      },
-     "note_ar": "حقل «accessories» في خريطة الجمهور (سوق ar-EG) — من الحقول اللي محرك الجمهور ضافها للمنتجات"
+     "total_cost": 264.78,
+     "net_egp": -204.78,
+     "net_pct": -341.3
+    },
+    "scenario_high": {
+     "price": 169,
+     "lines": {
+      "unit_cost": 8.2,
+      "packaging": 26.7,
+      "shipping": 107.0,
+      "channel_commission": 25.35,
+      "ads_per_order": 35.0,
+      "returns": 33.33
+     },
+     "total_cost": 235.58,
+     "net_egp": -66.58,
+     "net_pct": -39.4
+    },
+    "scenario_low_if_customer_ships": {
+     "price": 60,
+     "lines": {
+      "unit_cost": 8.2,
+      "packaging": 26.7,
+      "shipping": 0.0,
+      "channel_commission": 9.0,
+      "ads_per_order": 65.0,
+      "returns": 1.8
+     },
+     "total_cost": 110.7,
+     "net_egp": -50.7,
+     "net_pct": -84.5
+    },
+    "scenario_high_if_customer_ships": {
+     "price": 169,
+     "lines": {
+      "unit_cost": 8.2,
+      "packaging": 26.7,
+      "shipping": 0.0,
+      "channel_commission": 25.35,
+      "ads_per_order": 35.0,
+      "returns": 1.23
+     },
+     "total_cost": 96.48,
+     "net_egp": 72.52,
+     "net_pct": 42.9
+    },
+    "net_pct_low": -341.3,
+    "net_pct_high": -39.4,
+    "net_pct_low_if_customer_ships": -84.5,
+    "net_pct_high_if_customer_ships": 42.9,
+    "sources": {
+     "commission": "https://vendorhub.jumia.com.eg/ar/%D8%A7%D9%84%D8%B9%D9%85%D9%88%D9%84%D8%A7%D8%AA-15-1-2026/",
+     "payment": "https://origin.paymob.com/ar/pricing",
+     "ads": "https://www.michaelzahy.com/blog/facebook-google-ads-cost-egypt-2026",
+     "returns": "https://www.codrocket.com/ar/blog/egypt-ecommerce-statistics-trends-2026",
+     "packaging": "https://cepackgroup.com/%d8%a7%d8%b3%d8%b9%d8%a7%d8%b1-%d8%b9%d9%84%d8%a8-%d8%a7%d9%84%d9%83%d8%b1%d8%aa%d9%88%d9%86-%d8%a8%d8%a7%d9%84%d8%ac%d9%85%d9%84%d8%a9/",
+     "shipping": "https://www.aramex.com/eg/en/ship/calculate-rates?DestinationCity=Cairo&DestinationCountry=EG&OriginCity=Cairo&OriginCountry=EG&ProductGroup=Express&Unit=Kg&Weight=1"
+    },
+    "assumptions_ar": "السيناريو الأسوأ: أرخص سعر بيع + أعلى تكلفة + أغلى تغليف + أعلى إعلان + أعلى مرتجع؛ الأفضل العكس. المرتجع محسوب كأن القطعة مش هتتباع تاني (شحن رايح وجاي + التكلفة). الإعلان benchmark من مقال وكالة تسويق مش قياس لحملتنا، والمرتجع متوسط سوق مصر. لو الشحن على العميل استخدم scenario_*_if_customer_ships.",
+    "unknown_ar": [
+     "تكلفة الإعلان الحقيقية لحملتنا (لسه مش مقاسة)",
+     "نسبة المرتجع الفعلية لكل منتج"
+    ],
+    "break_even_price_for_15pct_net_with_shipping": {
+     "worst_case_egp": 365.4,
+     "best_case_egp": 300.33
+    },
+    "break_even_price_for_15pct_net_if_customer_ships": {
+     "worst_case_egp": 212.54,
+     "best_case_egp": 147.47
     }
-   }
+   },
+   "net_status": "not_viable",
+   "net_status_ar": "صافي سالب",
+   "net_status_reason_ar": "بعد التغليف والعمولة والإعلان والمرتجعات الهامش الصافي سالب"
   },
   {
    "id": "crochet-baby-set",
@@ -2113,7 +3626,7 @@
     "max_egp": 3499,
     "source_url": "https://babybliss-eg.com/products/classic-crochet-baby-outfit",
     "source_kind": "page_read",
-    "read_at": "2026-12-10T12:21:40+02:00",
+    "read_at": "2026-12-10T12:23:01+02:00",
     "note_ar": "طقم كروشيه كلاسيك (سديري وقميص وبنطلون وبونيه وطاقية) بـ450 جنيه على Baby Bliss (صفحة مقروءة)؛ 3499 جنيه أغلى سعر من نتيجة بحث"
    },
    "price_export": null,
@@ -2124,7 +3637,7 @@
     "moq": 16,
     "source_url": "https://gomlaexpress.com/shop/ready-made-clothes/childrens-clothing/1-dozen-x-baby-crochet-set",
     "source_kind": "page_read",
-    "read_at": "2026-12-10T12:21:41+02:00",
+    "read_at": "2026-12-10T12:23:01+02:00",
     "note_ar": "جملة إكسبريس: الدستة بـ1920 جنيه، والصفحة بتقول إنها 16 قطعة (4 أطقم كاملة بالمقاسات) = 120 جنيه للقطعة. المقاسات في الصفحة 2–5 سنين، مش طقم مولود زي اللي في الجرد — مرجع قريب مش نفس المنتج."
    },
    "margin": {
@@ -2182,25 +3695,114 @@
     "needs_user_approval": true,
     "blockers_ar": [
      "موافقة محمد على المبلغ والجهة قبل أي دفع أو تواصل مع مورد أو حجز تصنيع"
-    ],
-    "audience": {
-     "field": "kids",
-     "segment_ar": "أمهات، هدايا مولود، تصدير",
-     "market": "EG",
-     "evidence_ar": "أمازون مصر: إعلانات عليهم 200+ و50+ شراء في الشهر الماضي في بحث طقم بيبي كروشيه",
-     "evidence_source_url": "https://www.amazon.eg/s?k=crochet+baby+set",
-     "audience_plan_row": {
-      "who": "people searching in ar-EG, in Arabic; the thing they ask for most is «لعبة أطفال»",
-      "queries_seen": 15,
-      "demand_value": 30,
-      "demand_type": "google_suggest_completions",
-      "demand_endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&hl=ar&gl=EG&q=%D9%84%D8%B9%D8%A8%D8%A9%20%D8%A3%D8%B7%D9%81%D8%A7%D9%84",
-      "fetched_at": "2026-12-09T16:12:10Z",
-      "read_from": "https://msalah3003-blip.github.io/data/trends/audience_map.json"
+    ]
+   },
+   "net_margin": {
+    "currency": "EGP",
+    "computed_at": "2026-12-10T12:23:02+02:00",
+    "jumia_category_pct": 15,
+    "payment_fee_pct": 2.75,
+    "payment_fee_fixed_egp": 3.0,
+    "ads_benchmark_egp": {
+     "low": 35.0,
+     "high": 65.0,
+     "sector": "fashion"
+    },
+    "returns_rate_pct": {
+     "low": 15.0,
+     "high": 22.0
+    },
+    "packaging_egp": {
+     "low": 40.0,
+     "high": 40.0,
+     "size": "medium"
+    },
+    "shipping_egp": 107.0,
+    "scenario_low": {
+     "price": 450,
+     "lines": {
+      "unit_cost": 120.0,
+      "packaging": 40.0,
+      "shipping": 107.0,
+      "channel_commission": 67.5,
+      "ads_per_order": 65.0,
+      "returns": 73.48
      },
-     "note_ar": "حقل «kids» في خريطة الجمهور (سوق ar-EG) — من الحقول اللي محرك الجمهور ضافها للمنتجات"
+     "total_cost": 472.98,
+     "net_egp": -22.98,
+     "net_pct": -5.1
+    },
+    "scenario_high": {
+     "price": 3499,
+     "lines": {
+      "unit_cost": 120.0,
+      "packaging": 40.0,
+      "shipping": 107.0,
+      "channel_commission": 524.85,
+      "ads_per_order": 35.0,
+      "returns": 50.1
+     },
+     "total_cost": 876.95,
+     "net_egp": 2622.05,
+     "net_pct": 74.9
+    },
+    "scenario_low_if_customer_ships": {
+     "price": 450,
+     "lines": {
+      "unit_cost": 120.0,
+      "packaging": 40.0,
+      "shipping": 0.0,
+      "channel_commission": 67.5,
+      "ads_per_order": 65.0,
+      "returns": 26.4
+     },
+     "total_cost": 318.9,
+     "net_egp": 131.1,
+     "net_pct": 29.1
+    },
+    "scenario_high_if_customer_ships": {
+     "price": 3499,
+     "lines": {
+      "unit_cost": 120.0,
+      "packaging": 40.0,
+      "shipping": 0.0,
+      "channel_commission": 524.85,
+      "ads_per_order": 35.0,
+      "returns": 18.0
+     },
+     "total_cost": 737.85,
+     "net_egp": 2761.15,
+     "net_pct": 78.9
+    },
+    "net_pct_low": -5.1,
+    "net_pct_high": 74.9,
+    "net_pct_low_if_customer_ships": 29.1,
+    "net_pct_high_if_customer_ships": 78.9,
+    "sources": {
+     "commission": "https://vendorhub.jumia.com.eg/ar/%D8%A7%D9%84%D8%B9%D9%85%D9%88%D9%84%D8%A7%D8%AA-15-1-2026/",
+     "payment": "https://origin.paymob.com/ar/pricing",
+     "ads": "https://www.michaelzahy.com/blog/facebook-google-ads-cost-egypt-2026",
+     "returns": "https://www.codrocket.com/ar/blog/egypt-ecommerce-statistics-trends-2026",
+     "packaging": "https://cepackgroup.com/%d8%a7%d8%b3%d8%b9%d8%a7%d8%b1-%d8%b9%d9%84%d8%a8-%d8%a7%d9%84%d9%83%d8%b1%d8%aa%d9%88%d9%86-%d8%a8%d8%a7%d9%84%d8%ac%d9%85%d9%84%d8%a9/",
+     "shipping": "https://www.aramex.com/eg/en/ship/calculate-rates?DestinationCity=Cairo&DestinationCountry=EG&OriginCity=Cairo&OriginCountry=EG&ProductGroup=Express&Unit=Kg&Weight=1"
+    },
+    "assumptions_ar": "السيناريو الأسوأ: أرخص سعر بيع + أعلى تكلفة + أغلى تغليف + أعلى إعلان + أعلى مرتجع؛ الأفضل العكس. المرتجع محسوب كأن القطعة مش هتتباع تاني (شحن رايح وجاي + التكلفة). الإعلان benchmark من مقال وكالة تسويق مش قياس لحملتنا، والمرتجع متوسط سوق مصر. لو الشحن على العميل استخدم scenario_*_if_customer_ships.",
+    "unknown_ar": [
+     "تكلفة الإعلان الحقيقية لحملتنا (لسه مش مقاسة)",
+     "نسبة المرتجع الفعلية لكل منتج"
+    ],
+    "break_even_price_for_15pct_net_with_shipping": {
+     "worst_case_egp": 579.26,
+     "best_case_egp": 503.0
+    },
+    "break_even_price_for_15pct_net_if_customer_ships": {
+     "worst_case_egp": 426.4,
+     "best_case_egp": 350.14
     }
-   }
+   },
+   "net_status": "viable",
+   "net_status_ar": "صافي مجدي",
+   "net_status_reason_ar": "الصافي موجب 15% أو أكتر في السيناريو الأسوأ (والشحن على العميل)"
   },
   {
    "id": "printed-cotton-tshirt",
@@ -2237,7 +3839,7 @@
     "moq": 3,
     "source_url": "https://neatelitefashion.com/products/white-cotton-basic-c-01-ws",
     "source_kind": "page_read",
-    "read_at": "2026-12-10T12:21:40+02:00",
+    "read_at": "2026-12-10T12:23:01+02:00",
     "note_ar": "بيزك قطن أبيض جملة 200 جنيه (بالثري) و220 (مقاسات مشكلة) — صفحة مقروءة — + طباعة وجه واحد 120 جنيه من Printly (صفحة مقروءة) = 320–340 جنيه. «بالثري» مش شارحة إذا كانت سعر القطعة ولا الـ3 قطع: لو الـ3 فالتكلفة للقطعة تبقى حوالي 187 جنيه."
    },
    "margin": {
@@ -2289,7 +3891,7 @@
      "moq": 1,
      "source_url": "https://printlyeg.com/products/regular-t-shirt",
      "source_kind": "page_read",
-     "read_at": "2026-12-10T12:21:40+02:00",
+     "read_at": "2026-12-10T12:23:01+02:00",
      "note_ar": "Printly: تيشيرت عادي بـ510 جنيه للقطعة شامل 120 جنيه طباعة وجه واحد (صفحة مقروءة). ده سعر خدمة طباعة بالطلب، مش تصنيع بالجملة — على السعر ده الهامش على أرخص سعر في السوق (505) صفر تقريبًا."
     }
    ],
@@ -2315,25 +3917,114 @@
     "needs_user_approval": true,
     "blockers_ar": [
      "موافقة محمد على المبلغ والجهة قبل أي دفع أو تواصل مع مورد أو حجز تصنيع"
-    ],
-    "audience": {
-     "field": "clothing",
-     "segment_ar": "شباب 15–35، براندات صغيرة، هدايا وفعاليات",
-     "market": "EG",
-     "evidence_ar": "أمازون مصر: إعلان عليه 50+ شراء في الشهر الماضي في بحث تيشيرت قطن مطبوع",
-     "evidence_source_url": "https://www.amazon.eg/s?k=cotton+t+shirt+printed",
-     "audience_plan_row": {
-      "who": "people searching in ar-EG, in Arabic; the thing they ask for most is «ملابس»",
-      "queries_seen": 5,
-      "demand_value": 10,
-      "demand_type": "google_suggest_completions",
-      "demand_endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&hl=ar&gl=EG&q=%D9%85%D9%84%D8%A7%D8%A8%D8%B3",
-      "fetched_at": "2026-12-10T10:08:36Z",
-      "read_from": "https://msalah3003-blip.github.io/data/trends/audience_map.json"
+    ]
+   },
+   "net_margin": {
+    "currency": "EGP",
+    "computed_at": "2026-12-10T12:23:02+02:00",
+    "jumia_category_pct": 15,
+    "payment_fee_pct": 2.75,
+    "payment_fee_fixed_egp": 3.0,
+    "ads_benchmark_egp": {
+     "low": 35.0,
+     "high": 65.0,
+     "sector": "fashion"
+    },
+    "returns_rate_pct": {
+     "low": 15.0,
+     "high": 22.0
+    },
+    "packaging_egp": {
+     "low": 40.0,
+     "high": 40.0,
+     "size": "medium"
+    },
+    "shipping_egp": 107.0,
+    "scenario_low": {
+     "price": 505,
+     "lines": {
+      "unit_cost": 340.0,
+      "packaging": 40.0,
+      "shipping": 107.0,
+      "channel_commission": 75.75,
+      "ads_per_order": 65.0,
+      "returns": 121.88
      },
-     "note_ar": "حقل «clothing» في خريطة الجمهور (سوق ar-EG) — من الحقول اللي محرك الجمهور ضافها للمنتجات"
+     "total_cost": 749.63,
+     "net_egp": -244.63,
+     "net_pct": -48.4
+    },
+    "scenario_high": {
+     "price": 655,
+     "lines": {
+      "unit_cost": 320.0,
+      "packaging": 40.0,
+      "shipping": 107.0,
+      "channel_commission": 98.25,
+      "ads_per_order": 35.0,
+      "returns": 80.1
+     },
+     "total_cost": 680.35,
+     "net_egp": -25.35,
+     "net_pct": -3.9
+    },
+    "scenario_low_if_customer_ships": {
+     "price": 505,
+     "lines": {
+      "unit_cost": 340.0,
+      "packaging": 40.0,
+      "shipping": 0.0,
+      "channel_commission": 75.75,
+      "ads_per_order": 65.0,
+      "returns": 74.8
+     },
+     "total_cost": 595.55,
+     "net_egp": -90.55,
+     "net_pct": -17.9
+    },
+    "scenario_high_if_customer_ships": {
+     "price": 655,
+     "lines": {
+      "unit_cost": 320.0,
+      "packaging": 40.0,
+      "shipping": 0.0,
+      "channel_commission": 98.25,
+      "ads_per_order": 35.0,
+      "returns": 48.0
+     },
+     "total_cost": 541.25,
+     "net_egp": 113.75,
+     "net_pct": 17.4
+    },
+    "net_pct_low": -48.4,
+    "net_pct_high": -3.9,
+    "net_pct_low_if_customer_ships": -17.9,
+    "net_pct_high_if_customer_ships": 17.4,
+    "sources": {
+     "commission": "https://vendorhub.jumia.com.eg/ar/%D8%A7%D9%84%D8%B9%D9%85%D9%88%D9%84%D8%A7%D8%AA-15-1-2026/",
+     "payment": "https://origin.paymob.com/ar/pricing",
+     "ads": "https://www.michaelzahy.com/blog/facebook-google-ads-cost-egypt-2026",
+     "returns": "https://www.codrocket.com/ar/blog/egypt-ecommerce-statistics-trends-2026",
+     "packaging": "https://cepackgroup.com/%d8%a7%d8%b3%d8%b9%d8%a7%d8%b1-%d8%b9%d9%84%d8%a8-%d8%a7%d9%84%d9%83%d8%b1%d8%aa%d9%88%d9%86-%d8%a8%d8%a7%d9%84%d8%ac%d9%85%d9%84%d8%a9/",
+     "shipping": "https://www.aramex.com/eg/en/ship/calculate-rates?DestinationCity=Cairo&DestinationCountry=EG&OriginCity=Cairo&OriginCountry=EG&ProductGroup=Express&Unit=Kg&Weight=1"
+    },
+    "assumptions_ar": "السيناريو الأسوأ: أرخص سعر بيع + أعلى تكلفة + أغلى تغليف + أعلى إعلان + أعلى مرتجع؛ الأفضل العكس. المرتجع محسوب كأن القطعة مش هتتباع تاني (شحن رايح وجاي + التكلفة). الإعلان benchmark من مقال وكالة تسويق مش قياس لحملتنا، والمرتجع متوسط سوق مصر. لو الشحن على العميل استخدم scenario_*_if_customer_ships.",
+    "unknown_ar": [
+     "تكلفة الإعلان الحقيقية لحملتنا (لسه مش مقاسة)",
+     "نسبة المرتجع الفعلية لكل منتج"
+    ],
+    "break_even_price_for_15pct_net_with_shipping": {
+     "worst_case_egp": 962.69,
+     "best_case_egp": 831.57
+    },
+    "break_even_price_for_15pct_net_if_customer_ships": {
+     "worst_case_egp": 809.83,
+     "best_case_egp": 678.71
     }
-   }
+   },
+   "net_status": "not_viable",
+   "net_status_ar": "صافي سالب",
+   "net_status_reason_ar": "بعد التغليف والعمولة والإعلان والمرتجعات الهامش الصافي سالب"
   },
   {
    "id": "stainless-name-necklace",
@@ -2370,7 +4061,7 @@
     "moq": 1,
     "source_url": "https://joumla-eg.com/shop/%d8%b3%d9%84%d8%b3%d9%84%d9%87-%d8%b3%d8%aa%d8%a7%d9%86%d9%84%d8%b3-%d8%a7%d8%b5%d9%84%d9%8a-%d8%b9%d9%8a%d8%a7%d8%b1-316",
     "source_kind": "search_excerpt",
-    "read_at": "2026-12-10T12:21:41+02:00",
+    "read_at": "2026-12-10T12:23:01+02:00",
     "note_ar": "سلسلة ستانلس 316 فارغة 75–150 جنيه من متاجر جملة مصرية؛ قص/كتابة الاسم مش داخل."
    },
    "margin": {
@@ -2436,53 +4127,158 @@
     "needs_user_approval": true,
     "blockers_ar": [
      "موافقة محمد على المبلغ والجهة قبل أي دفع أو تواصل مع مورد أو حجز تصنيع"
-    ],
-    "audience": {
-     "field": "gifts",
-     "segment_ar": "بنات ونساء 15–35، هدايا باسم شخص",
-     "market": "EG",
-     "evidence_ar": "أسعار معروضة على أمازون مصر 199–555 جنيه؛ مفيش شارة شراء في الشهر على نتائج البحث، فالإشارة من العرض مش من البيع",
-     "evidence_source_url": "https://www.amazon.eg/s?k=name+necklace",
-     "audience_plan_row": {
-      "who": "people searching in ar-EG, in Arabic; the thing they ask for most is «هدايا رجالي»",
-      "queries_seen": 5,
-      "demand_value": 10,
-      "demand_type": "google_suggest_completions",
-      "demand_endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&hl=ar&gl=EG&q=%D9%87%D8%AF%D8%A7%D9%8A%D8%A7",
-      "fetched_at": "2026-12-10T10:08:36Z",
-      "read_from": "https://msalah3003-blip.github.io/data/trends/audience_map.json"
+    ]
+   },
+   "net_margin": {
+    "currency": "EGP",
+    "computed_at": "2026-12-10T12:23:02+02:00",
+    "jumia_category_pct": 15,
+    "payment_fee_pct": 2.75,
+    "payment_fee_fixed_egp": 3.0,
+    "ads_benchmark_egp": {
+     "low": 35.0,
+     "high": 65.0,
+     "sector": "fashion"
+    },
+    "returns_rate_pct": {
+     "low": 15.0,
+     "high": 22.0
+    },
+    "packaging_egp": {
+     "low": 26.7,
+     "high": 26.7,
+     "size": "small"
+    },
+    "shipping_egp": 107.0,
+    "scenario_low": {
+     "price": 199,
+     "lines": {
+      "unit_cost": 150.0,
+      "packaging": 26.7,
+      "shipping": 107.0,
+      "channel_commission": 29.85,
+      "ads_per_order": 65.0,
+      "returns": 80.08
      },
-     "note_ar": "حقل «gifts» في خريطة الجمهور (سوق ar-EG) — من الحقول اللي محرك الجمهور ضافها للمنتجات"
+     "total_cost": 458.63,
+     "net_egp": -259.63,
+     "net_pct": -130.5
+    },
+    "scenario_high": {
+     "price": 920,
+     "lines": {
+      "unit_cost": 75.0,
+      "packaging": 26.7,
+      "shipping": 107.0,
+      "channel_commission": 138.0,
+      "ads_per_order": 35.0,
+      "returns": 43.35
+     },
+     "total_cost": 425.05,
+     "net_egp": 494.95,
+     "net_pct": 53.8
+    },
+    "scenario_low_if_customer_ships": {
+     "price": 199,
+     "lines": {
+      "unit_cost": 150.0,
+      "packaging": 26.7,
+      "shipping": 0.0,
+      "channel_commission": 29.85,
+      "ads_per_order": 65.0,
+      "returns": 33.0
+     },
+     "total_cost": 304.55,
+     "net_egp": -105.55,
+     "net_pct": -53.0
+    },
+    "scenario_high_if_customer_ships": {
+     "price": 920,
+     "lines": {
+      "unit_cost": 75.0,
+      "packaging": 26.7,
+      "shipping": 0.0,
+      "channel_commission": 138.0,
+      "ads_per_order": 35.0,
+      "returns": 11.25
+     },
+     "total_cost": 285.95,
+     "net_egp": 634.05,
+     "net_pct": 68.9
+    },
+    "net_pct_low": -130.5,
+    "net_pct_high": 53.8,
+    "net_pct_low_if_customer_ships": -53.0,
+    "net_pct_high_if_customer_ships": 68.9,
+    "sources": {
+     "commission": "https://vendorhub.jumia.com.eg/ar/%D8%A7%D9%84%D8%B9%D9%85%D9%88%D9%84%D8%A7%D8%AA-15-1-2026/",
+     "payment": "https://origin.paymob.com/ar/pricing",
+     "ads": "https://www.michaelzahy.com/blog/facebook-google-ads-cost-egypt-2026",
+     "returns": "https://www.codrocket.com/ar/blog/egypt-ecommerce-statistics-trends-2026",
+     "packaging": "https://cepackgroup.com/%d8%a7%d8%b3%d8%b9%d8%a7%d8%b1-%d8%b9%d9%84%d8%a8-%d8%a7%d9%84%d9%83%d8%b1%d8%aa%d9%88%d9%86-%d8%a8%d8%a7%d9%84%d8%ac%d9%85%d9%84%d8%a9/",
+     "shipping": "https://www.aramex.com/eg/en/ship/calculate-rates?DestinationCity=Cairo&DestinationCountry=EG&OriginCity=Cairo&OriginCountry=EG&ProductGroup=Express&Unit=Kg&Weight=1"
+    },
+    "assumptions_ar": "السيناريو الأسوأ: أرخص سعر بيع + أعلى تكلفة + أغلى تغليف + أعلى إعلان + أعلى مرتجع؛ الأفضل العكس. المرتجع محسوب كأن القطعة مش هتتباع تاني (شحن رايح وجاي + التكلفة). الإعلان benchmark من مقال وكالة تسويق مش قياس لحملتنا، والمرتجع متوسط سوق مصر. لو الشحن على العميل استخدم scenario_*_if_customer_ships.",
+    "unknown_ar": [
+     "تكلفة الإعلان الحقيقية لحملتنا (لسه مش مقاسة)",
+     "نسبة المرتجع الفعلية لكل منتج"
+    ],
+    "break_even_price_for_15pct_net_with_shipping": {
+     "worst_case_egp": 612.54,
+     "best_case_egp": 410.07
+    },
+    "break_even_price_for_15pct_net_if_customer_ships": {
+     "worst_case_egp": 459.69,
+     "best_case_egp": 257.21
     }
-   }
+   },
+   "net_status": "not_viable",
+   "net_status_ar": "صافي سالب",
+   "net_status_reason_ar": "بعد التغليف والعمولة والإعلان والمرتجعات الهامش الصافي سالب"
   }
  ],
  "hour_suggestion": {
-  "decided_at": "2026-12-10T12:21:41+02:00",
-  "product_id": "olive-oil-soap-bar",
-  "name_ar": "بار صابون زيت زيتون",
-  "what_ar": "بار صابون زيت زيتون 100–125 جرام بريحة واحدة أو اتنين بتغليف ورقي مطبوع.",
-  "make_cost_egp": 4.3,
-  "make_cost_egp_max": 4.3,
-  "make_cost_basis_ar": "صفحة البائع على salons10: أقل طلب 50 بار، 4.30 جنيه للبار، من غير شحن (الصفحة مقروءة).",
-  "make_cost_source_url": "https://www.salons10.com/EG/Cairo/361286583958255/Olive-Oil-Soap-Bars",
+  "decided_at": "2026-12-10T12:23:02+02:00",
+  "product_id": "printed-cotton-tshirt",
+  "name_ar": "تيشيرت قطن مطبوع",
+  "what_ar": "تيشيرت قطن 180 جرام مطبوع وجه واحد بتصميم أصلي.",
+  "make_cost_egp": 320.0,
+  "make_cost_egp_max": 340.0,
+  "make_cost_basis_ar": "بيزك قطن أبيض جملة 200 جنيه (بالثري) و220 (مقاسات مشكلة) — صفحة مقروءة — + طباعة وجه واحد 120 جنيه من Printly (صفحة مقروءة) = 320–340 جنيه. «بالثري» مش شارحة إذا كانت سعر القطعة ولا الـ3 قطع: لو الـ3 فالتكلفة للقطعة تبقى حوالي 187 جنيه.",
+  "make_cost_source_url": "https://neatelitefashion.com/products/white-cotton-basic-c-01-ws",
   "make_cost_source_kind": "page_read",
-  "sell_price_egp": 55,
-  "sell_price_egp_max": 57,
-  "sell_price_basis_ar": "55 جنيه على جوميا و57 جنيه على موقع العلامة لبار 125 جم",
-  "sell_price_source_url": "https://www.jumia.com.eg/nabulsi-shaheen-100-olive-oil-soap-134601205.html",
-  "gross_margin_pct": 92.2,
-  "gross_margin_pct_high": 92.2,
-  "gross_margin_note_ar": "قبل التغليف والطباعة والشحن وعمولة المنصة والتسويق؛ التكلفة غير مغلفة — سعر البيع المستخدم في الحساب: 55 جنيه",
-  "audience_ar": "بشرة حساسة، طبيعي/أورجانيك، هدايا، مصر والخليج وأوروبا",
-  "why_now_ar": "ترتيب #1 بالهامش المحسوب في الجرد (92.2%–92.2%). إشارة الطلب: أمازون مصر: إعلان صابون زيت زيتون عليه «400+ bought in past month»، وإعلانات تانية 200+ و100+ و50+. الحالة: مجدي.",
-  "next_hour_ar": "قراءة صفحة المصدر للتأكد من الرقم، وسعر شحن القطعة داخل مصر، وتكلفة التغليف — قبل أي كلام عن مبلغ أو مورد.",
-  "deadline": "2026-12-10T13:21:41+02:00",
+  "sell_price_egp": 505,
+  "sell_price_egp_max": 655,
+  "sell_price_basis_ar": "510 جنيه على Printly شاملة طباعة وجه واحد (120 جنيه)، و505–655 على Zayzin",
+  "sell_price_source_url": "https://printlyeg.com/products/regular-t-shirt",
+  "gross_margin_pct": 32.7,
+  "gross_margin_pct_high": 51.1,
+  "gross_margin_note_ar": "قبل الشحن وعمولة المنصة والتسويق",
+  "net_margin_pct": -17.9,
+  "net_margin_pct_high": 17.4,
+  "net_margin_pct_if_we_ship": -48.4,
+  "net_break_even_price_egp": 809.83,
+  "net_lines_egp": {
+   "unit_cost": 340.0,
+   "packaging": 40.0,
+   "shipping": 0.0,
+   "channel_commission": 75.75,
+   "ads_per_order": 65.0,
+   "returns": 74.8
+  },
+  "net_status": "not_viable",
+  "net_status_ar": "صافي سالب",
+  "audience_ar": "شباب 15–35، براندات صغيرة، هدايا وفعاليات",
+  "why_now_ar": "صافي -17.9%–17.4% في السيناريو الأسوأ/الأفضل (إجمالي 32.7%). نقطة التعادل لربح 15% صافي: 809.83 جنيه. إشارة الطلب: أمازون مصر: إعلان عليه 50+ شراء في الشهر الماضي في بحث تيشيرت قطن مطبوع.",
+  "next_hour_ar": "قراءة صفحة المصدر، وقياس تكلفة إعلان حقيقية، ونسبة مرتجع فعلية — قبل أي كلام عن مبلغ أو مورد.",
+  "deadline": "2026-12-10T13:23:02+02:00",
   "status": "research_only",
   "sources": [
-   "https://www.salons10.com/EG/Cairo/361286583958255/Olive-Oil-Soap-Bars",
-   "https://www.jumia.com.eg/nabulsi-shaheen-100-olive-oil-soap-134601205.html",
-   "https://www.amazon.eg/s?k=olive+oil+soap"
+   "https://neatelitefashion.com/products/white-cotton-basic-c-01-ws",
+   "https://printlyeg.com/products/regular-t-shirt",
+   "https://www.amazon.eg/s?k=cotton+t+shirt+printed",
+   "https://vendorhub.jumia.com.eg/ar/%D8%A7%D9%84%D8%B9%D9%85%D9%88%D9%84%D8%A7%D8%AA-15-1-2026/",
+   "https://www.michaelzahy.com/blog/facebook-google-ads-cost-egypt-2026"
   ]
  },
  "ranking": [
@@ -2667,7 +4463,7 @@
    "status_ar": "مش مجدي"
   }
  ],
- "selection_rule_ar": "الاقتراح = أعلى هامش محسوب على تكلفة كاملة (viable) من المنتجات اللي مالهاش اقتراح في آخر 6 ساعات؛ الهامش على تكلفة جزئية (partial، خامة بس) مابيتقترحش إلا لو مفيش غيره، وبيتكتب صريح.",
+ "selection_rule_ar": "الاقتراح = أعلى **هامش صافي** (بعد التكلفة والتغليف والشحن والعمولة والإعلان والمرتجعات، والشحن على العميل) من المنتجات اللي مالهاش اقتراح في آخر 6 ساعات، وبيفضّل التكلفة الكاملة. الهامش الإجمالي موجود جنبه للمقارنة.",
  "shipping_reference": {
   "courier": "Aramex Egypt",
   "service": "Overnight (Parcel)",
@@ -2677,35 +4473,13 @@
   "price_egp": 107.0,
   "source_url": "https://www.aramex.com/eg/en/ship/calculate-rates?DestinationCity=Cairo&DestinationCountry=EG&OriginCity=Cairo&OriginCountry=EG&ProductGroup=Express&Unit=Kg&Weight=1",
   "source_kind": "page_read",
-  "read_at": "2026-12-10T12:21:41+02:00",
+  "read_at": "2026-12-10T12:23:01+02:00",
   "note_ar": "107 جنيه لشحنة 1 كيلو من القاهرة للقاهرة (حاسبة أسعار أرامكس، صفحة مقروءة). مرجع للشحن جوّا مصر؛ الهوامش لسه قبل الشحن وعمولة المنصة والتسويق. جدول بوسطة ديناميكي ومقدرناش نقراه."
  },
  "production_plan": {
-  "generated_at": "2026-12-10T12:21:41+02:00",
-  "note_ar": "خطة إنتاج جاهزة للاستهلاك: كل بند فيه يتصنع إيه، بكام، أول كمية، سعر البيع المستهدف، الجمهور، والمصادر. مفيش بند بيتنفذ قبل موافقة محمد على المبلغ والجهة.",
-  "inputs": {
-   "audience_plan": {
-    "file": "https://msalah3003-blip.github.io/data/trends/audience_map.json",
-    "generated_at": "2026-12-10T10:08:36Z",
-    "fields_used": [
-     "accessories",
-     "care",
-     "clothing",
-     "gifts",
-     "home",
-     "kids",
-     "kitchen",
-     "prayer"
-    ],
-    "product_fields_added_at": "2026-12-09T21:25:09Z",
-    "note_ar": "خريطة الجمهور بقت فيها 7 حقول منتجات (مطبخ، هدايا، صلاة، إكسسوار، ملابس، ورقيات، عناية) وكل الـ20 منتج بقى مربوط بحقل — مفيش field = null بعد كده."
-   },
-   "trend_plan": {
-    "file": "https://msalah3003-blip.github.io/data/trends/latest.json",
-    "generated_at": "2026-12-10T08:27:15Z",
-    "note_ar": "خطة التريند للمحتوى؛ المنتجات بتاخد اتجاهها من إشارة الطلب بتاعتها (أمازون/جوميا) لحد ما يبقى فيه حقل منتجات في المحرك"
-   }
-  },
+  "generated_at": "2026-12-10T12:23:02+02:00",
+  "note_ar": "خطة إنتاج بالهامش الصافي: بعد التكلفة والتغليف والشحن والعمولة والإعلان والمرتجعات. مفيش بند بيتنفذ قبل موافقة محمد على المبلغ والجهة.",
+  "rule_ar": "الترتيب بالهامش الصافي في السيناريو الأسوأ (والشحن على العميل). اللي صافيه سالب بيتحط في blocked_items، واللي مالوش أرقام بيتحط في needs_data_items. الهامش الإجمالي موجود جنب الصافي للمقارنة.",
   "shipping_reference": {
    "courier": "Aramex Egypt",
    "service": "Overnight (Parcel)",
@@ -2715,253 +4489,43 @@
    "price_egp": 107.0,
    "source_url": "https://www.aramex.com/eg/en/ship/calculate-rates?DestinationCity=Cairo&DestinationCountry=EG&OriginCity=Cairo&OriginCountry=EG&ProductGroup=Express&Unit=Kg&Weight=1",
    "source_kind": "page_read",
-   "read_at": "2026-12-10T12:21:41+02:00",
+   "read_at": "2026-12-10T12:23:01+02:00",
    "note_ar": "107 جنيه لشحنة 1 كيلو من القاهرة للقاهرة (حاسبة أسعار أرامكس، صفحة مقروءة). مرجع للشحن جوّا مصر؛ الهوامش لسه قبل الشحن وعمولة المنصة والتسويق. جدول بوسطة ديناميكي ومقدرناش نقراه."
   },
-  "rule_ar": "الترتيب = أعلى هامش محسوب على أرخص سعر سوق. المنتج اللي هامشه سالب بيتحط في blocked_items مش في items. اللي مالوش تكلفة بيتحط في needs_data_items.",
+  "inputs": {
+   "audience_plan": {
+    "file": "https://msalah3003-blip.github.io/data/trends/audience_map.json",
+    "generated_at": "2026-12-10T10:08:36Z",
+    "fields_used": [
+     "health",
+     "home",
+     "kids"
+    ],
+    "note_ar": "حقول خريطة الجمهور اللي بنستخدمها لتصنيف جمهور المنتجات (home, kids, health)"
+   },
+   "trend_plan": {
+    "file": "https://msalah3003-blip.github.io/data/trends/latest.json",
+    "generated_at": "2026-12-10T10:08:36Z",
+    "note_ar": "خطة التريند للمحتوى؛ المنتجات بتاخد اتجاهها من إشارة الطلب بتاعتها (أمازون/جوميا) لحد ما يبقى فيه حقل منتجات في المحرك"
+   }
+  },
+  "net_margin_model": {
+   "sources": {
+    "commission": "https://vendorhub.jumia.com.eg/ar/%D8%A7%D9%84%D8%B9%D9%85%D9%88%D9%84%D8%A7%D8%AA-15-1-2026/",
+    "payment": "https://origin.paymob.com/ar/pricing",
+    "ads": "https://www.michaelzahy.com/blog/facebook-google-ads-cost-egypt-2026",
+    "returns": "https://www.codrocket.com/ar/blog/egypt-ecommerce-statistics-trends-2026",
+    "packaging": "https://cepackgroup.com/%d8%a7%d8%b3%d8%b9%d8%a7%d8%b1-%d8%b9%d9%84%d8%a8-%d8%a7%d9%84%d9%83%d8%b1%d8%aa%d9%88%d9%86-%d8%a8%d8%a7%d9%84%d8%ac%d9%85%d9%84%d8%a9/",
+    "shipping": "https://www.aramex.com/eg/en/ship/calculate-rates?DestinationCity=Cairo&DestinationCountry=EG&OriginCity=Cairo&OriginCountry=EG&ProductGroup=Express&Unit=Kg&Weight=1"
+   },
+   "assumptions_ar": "السيناريو الأسوأ: أرخص سعر بيع + أعلى تكلفة + أغلى تغليف + أعلى إعلان + أعلى مرتجع؛ الأفضل العكس. المرتجع محسوب كأن القطعة مش هتتباع تاني (شحن رايح وجاي + التكلفة). الإعلان benchmark من مقال وكالة تسويق مش قياس لحملتنا، والمرتجع متوسط سوق مصر. لو الشحن على العميل استخدم scenario_*_if_customer_ships.",
+   "unknown_ar": [
+    "تكلفة الإعلان الحقيقية لحملتنا",
+    "نسبة المرتجع الفعلية لكل منتج"
+   ]
+  },
   "items": [
    {
-    "rank": 1,
-    "product_id": "olive-oil-soap-bar",
-    "name_ar": "بار صابون زيت زيتون",
-    "action": "make_first_batch",
-    "spec_ar": "بار صابون زيت زيتون 100–125 جرام بريحة واحدة أو اتنين بتغليف ورقي مطبوع.",
-    "unit_cost_egp": 4.3,
-    "unit_cost_egp_max": 4.3,
-    "unit_cost_source_url": "https://www.salons10.com/EG/Cairo/361286583958255/Olive-Oil-Soap-Bars",
-    "unit_cost_source_kind": "page_read",
-    "target_price_egp": 55,
-    "target_price_source_url": "https://www.jumia.com.eg/nabulsi-shaheen-100-olive-oil-soap-134601205.html",
-    "first_batch_qty": 50,
-    "first_batch_basis_ar": "أقل كمية معلنة عند المورد",
-    "batch_cost_egp": 215.0,
-    "gross_margin_pct": 92.2,
-    "gross_margin_pct_high": 92.2,
-    "status": "viable",
-    "status_ar": "مجدي",
-    "variants": null,
-    "variants_note_ar": null,
-    "audience": {
-     "field": "care",
-     "segment_ar": "بشرة حساسة، طبيعي/أورجانيك، هدايا، مصر والخليج وأوروبا",
-     "market": "EG",
-     "evidence_ar": "أمازون مصر: إعلان صابون زيت زيتون عليه «400+ bought in past month»، وإعلانات تانية 200+ و100+ و50+",
-     "evidence_source_url": "https://www.amazon.eg/s?k=olive+oil+soap",
-     "audience_plan_row": {
-      "who": "people searching in ar-EG, in Arabic; the thing they ask for most is «عناية بالبشرة»",
-      "queries_seen": 5,
-      "demand_value": 10,
-      "demand_type": "google_suggest_completions",
-      "demand_endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&hl=ar&gl=EG&q=%D8%B9%D9%86%D8%A7%D9%8A%D8%A9%20%D8%A8%D8%A7%D9%84%D8%A8%D8%B4%D8%B1%D8%A9",
-      "fetched_at": "2026-12-10T10:08:36Z",
-      "read_from": "https://msalah3003-blip.github.io/data/trends/audience_map.json"
-     },
-     "note_ar": "حقل «care» في خريطة الجمهور (سوق ar-EG) — من الحقول اللي محرك الجمهور ضافها للمنتجات"
-    },
-    "supplier": {
-     "name": "صانع صابون في 6 أكتوبر",
-     "platform": "salons10.com",
-     "url": "https://www.salons10.com/EG/Cairo/361286583958255/Olive-Oil-Soap-Bars"
-    },
-    "blockers_ar": [
-     "موافقة محمد على المبلغ والجهة قبل أي دفع أو تواصل مع مورد أو حجز تصنيع"
-    ],
-    "needs_user_approval": true
-   },
-   {
-    "rank": 2,
-    "product_id": "satin-scrunchie-set",
-    "name_ar": "طقم سكرانشي ساتان",
-    "action": "make_first_batch",
-    "spec_ar": "طقم 3 سكرانشي ساتان بمقاسات مختلفة في علبة صغيرة.",
-    "unit_cost_egp": 8.2,
-    "unit_cost_egp_max": 8.2,
-    "unit_cost_source_url": "https://texly.org/fabric-tx-032-armani-satin.html?lang=en",
-    "unit_cost_source_kind": "page_read",
-    "target_price_egp": 60,
-    "target_price_source_url": "https://hairlabcairo.com/products/satin-scrunchies-set-of-3",
-    "first_batch_qty": 1,
-    "first_batch_basis_ar": "أقل كمية معلنة عند المورد",
-    "batch_cost_egp": 8.2,
-    "gross_margin_pct": 86.3,
-    "gross_margin_pct_high": 95.1,
-    "status": "partial",
-    "status_ar": "هامش على تكلفة جزئية",
-    "variants": null,
-    "variants_note_ar": null,
-    "audience": {
-     "field": "accessories",
-     "segment_ar": "بنات ونساء 15–35، هدايا صغيرة",
-     "market": "EG",
-     "evidence_ar": "أمازون مصر: إعلانات عليهم 900+ و300+ و200+ شراء في الشهر الماضي في بحث سكرانشي ساتان",
-     "evidence_source_url": "https://www.amazon.eg/s?k=satin+scrunchie+hair",
-     "audience_plan_row": {
-      "who": "people searching in ar-EG, in Arabic; the thing they ask for most is «إكسسوارات»",
-      "queries_seen": 5,
-      "demand_value": 10,
-      "demand_type": "google_suggest_completions",
-      "demand_endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&hl=ar&gl=EG&q=%D8%A5%D9%83%D8%B3%D8%B3%D9%88%D8%A7%D8%B1%D8%A7%D8%AA",
-      "fetched_at": "2026-12-10T10:08:36Z",
-      "read_from": "https://msalah3003-blip.github.io/data/trends/audience_map.json"
-     },
-     "note_ar": "حقل «accessories» في خريطة الجمهور (سوق ar-EG) — من الحقول اللي محرك الجمهور ضافها للمنتجات"
-    },
-    "supplier": {
-     "name": "Ward Ballady",
-     "platform": "wardballady.com",
-     "url": "https://wardballady.com/products/satin-scrunchie-set"
-    },
-    "blockers_ar": [
-     "موافقة محمد على المبلغ والجهة قبل أي دفع أو تواصل مع مورد أو حجز تصنيع"
-    ],
-    "needs_user_approval": true
-   },
-   {
-    "rank": 3,
-    "product_id": "resin-keychain",
-    "name_ar": "ميدالية مفاتيح ريزن",
-    "action": "make_first_batch",
-    "spec_ar": "ميدالية ريزن بحرف أو وردة مجففة بحلقة معدنية.",
-    "unit_cost_egp": 9.8,
-    "unit_cost_egp_max": 11.0,
-    "unit_cost_source_url": "https://gomlaexpress.com/shop/production-raw-materials/fast-resin-imported",
-    "unit_cost_source_kind": "page_read",
-    "target_price_egp": 65,
-    "target_price_source_url": "https://dokkanfan.com/shop/%d9%85%d9%8a%d8%af%d8%a7%d9%84%d9%8a%d8%a9-%d8%b1%d9%8a%d8%b2%d9%86-2",
-    "first_batch_qty": 1,
-    "first_batch_basis_ar": "أقل كمية معلنة عند المورد",
-    "batch_cost_egp": 11.0,
-    "gross_margin_pct": 83.1,
-    "gross_margin_pct_high": 94.6,
-    "status": "partial",
-    "status_ar": "هامش على تكلفة جزئية",
-    "variants": null,
-    "variants_note_ar": null,
-    "audience": {
-     "field": "gifts",
-     "segment_ar": "هدايا تخرج وأعياد ميلاد، بنات 15–30",
-     "market": "EG",
-     "evidence_ar": "أمازون مصر: إعلان عليه 200+ شراء في الشهر الماضي في بحث ميدالية ريزن",
-     "evidence_source_url": "https://www.amazon.eg/s?k=resin+keychain",
-     "audience_plan_row": {
-      "who": "people searching in ar-EG, in Arabic; the thing they ask for most is «هدايا رجالي»",
-      "queries_seen": 5,
-      "demand_value": 10,
-      "demand_type": "google_suggest_completions",
-      "demand_endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&hl=ar&gl=EG&q=%D9%87%D8%AF%D8%A7%D9%8A%D8%A7",
-      "fetched_at": "2026-12-10T10:08:36Z",
-      "read_from": "https://msalah3003-blip.github.io/data/trends/audience_map.json"
-     },
-     "note_ar": "حقل «gifts» في خريطة الجمهور (سوق ar-EG) — من الحقول اللي محرك الجمهور ضافها للمنتجات"
-    },
-    "supplier": {
-     "name": "Marketchino",
-     "platform": "marketchino.com",
-     "url": "https://www.marketchino.com/en/resin-flowers-keychain.html"
-    },
-    "blockers_ar": [
-     "موافقة محمد على المبلغ والجهة قبل أي دفع أو تواصل مع مورد أو حجز تصنيع"
-    ],
-    "needs_user_approval": true
-   },
-   {
-    "rank": 4,
-    "product_id": "linen-apron",
-    "name_ar": "مريلة مطبخ كتان",
-    "action": "make_first_batch",
-    "spec_ar": "مريلة مطبخ كتان بجيوب وحزام قابل للتعديل بلون واحد.",
-    "unit_cost_egp": 30.0,
-    "unit_cost_egp_max": 30.0,
-    "unit_cost_source_url": "https://joumla-eg.com/shop/%d9%85%d8%b1%d9%8a%d9%84%d8%a9-%d9%85%d8%b7%d8%a8%d8%ae-%d9%82%d9%85%d8%a7%d8%b4%d9%8a%d8%a9",
-    "unit_cost_source_kind": "page_read",
-    "target_price_egp": 150,
-    "target_price_source_url": "https://www.prettythings-eg.com/products/pretty-chef-apron",
-    "first_batch_qty": 1,
-    "first_batch_basis_ar": "أقل كمية معلنة عند المورد",
-    "batch_cost_egp": 30.0,
-    "gross_margin_pct": 80.0,
-    "gross_margin_pct_high": 88.0,
-    "status": "viable",
-    "status_ar": "مجدي",
-    "variants": null,
-    "variants_note_ar": null,
-    "audience": {
-     "field": "kitchen",
-     "segment_ar": "عرايس، هدايا، محتوى طبخ، تصدير",
-     "market": "EG",
-     "evidence_ar": "أمازون مصر: 5 إعلانات مريلة مطبخ عليهم شارة «100+ bought in past month»",
-     "evidence_source_url": "https://www.amazon.eg/s?k=kitchen+apron",
-     "audience_plan_row": {
-      "who": "people searching in ar-EG, in Arabic; the thing they ask for most is «أدوات مطبخ»",
-      "queries_seen": 5,
-      "demand_value": 10,
-      "demand_type": "google_suggest_completions",
-      "demand_endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&hl=ar&gl=EG&q=%D8%A3%D8%AF%D9%88%D8%A7%D8%AA%20%D9%85%D8%B7%D8%A8%D8%AE",
-      "fetched_at": "2026-12-10T10:08:36Z",
-      "read_from": "https://msalah3003-blip.github.io/data/trends/audience_map.json"
-     },
-     "note_ar": "حقل «kitchen» في خريطة الجمهور (سوق ar-EG) — من الحقول اللي محرك الجمهور ضافها للمنتجات"
-    },
-    "supplier": {
-     "name": "Pretty Things",
-     "platform": "prettythings-eg.com",
-     "url": "https://www.prettythings-eg.com/products/pretty-chef-apron"
-    },
-    "blockers_ar": [
-     "موافقة محمد على المبلغ والجهة قبل أي دفع أو تواصل مع مورد أو حجز تصنيع"
-    ],
-    "needs_user_approval": true
-   },
-   {
-    "rank": 5,
-    "product_id": "prayer-mat",
-    "name_ar": "سجادة صلاة",
-    "action": "make_first_batch",
-    "spec_ar": "سجادة صلاة قطن أو مخمل 70×110 سم ببطانة مانعة للانزلاق وحافظة.",
-    "unit_cost_egp": 70.0,
-    "unit_cost_egp_max": 70.0,
-    "unit_cost_source_url": "https://shop.rishagroup.net/products/details/%D8%B3%D8%AC%D8%A7%D8%AF%D8%A9-%D8%B5%D9%84%D8%A7%D8%A9-23",
-    "unit_cost_source_kind": "page_read",
-    "target_price_egp": 349,
-    "target_price_source_url": "https://www.jumia.com.eg/catalog/?q=prayer%20mat",
-    "first_batch_qty": 1,
-    "first_batch_basis_ar": "أقل كمية معلنة عند المورد",
-    "batch_cost_egp": 70.0,
-    "gross_margin_pct": 79.9,
-    "gross_margin_pct_high": 94.2,
-    "status": "viable",
-    "status_ar": "مجدي",
-    "variants": null,
-    "variants_note_ar": null,
-    "audience": {
-     "field": "prayer",
-     "segment_ar": "مصر والخليج، هدايا رمضان والحج، مساجد",
-     "market": "EG",
-     "evidence_ar": "أمازون مصر: إعلانات عليهم 50+ شراء في الشهر الماضي في بحث سجادة صلاة",
-     "evidence_source_url": "https://www.amazon.eg/s?k=prayer+mat",
-     "audience_plan_row": {
-      "who": "people searching in ar-EG, in Arabic; the thing they ask for most is «سجادة صلاة»",
-      "queries_seen": 5,
-      "demand_value": 10,
-      "demand_type": "google_suggest_completions",
-      "demand_endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&hl=ar&gl=EG&q=%D8%B3%D8%AC%D8%A7%D8%AF%D8%A9%20%D8%B5%D9%84%D8%A7%D8%A9",
-      "fetched_at": "2026-12-10T10:08:36Z",
-      "read_from": "https://msalah3003-blip.github.io/data/trends/audience_map.json"
-     },
-     "note_ar": "حقل «prayer» في خريطة الجمهور (سوق ar-EG) — من الحقول اللي محرك الجمهور ضافها للمنتجات"
-    },
-    "supplier": {
-     "name": "Rowad El Shareq (مصدّر مصري)",
-     "platform": "rowadelshareq.com",
-     "url": "https://rowadelshareq.com/clothing/carpet-005"
-    },
-    "blockers_ar": [
-     "موافقة محمد على المبلغ والجهة قبل أي دفع أو تواصل مع مورد أو حجز تصنيع"
-    ],
-    "needs_user_approval": true
-   },
-   {
-    "rank": 6,
     "product_id": "crochet-baby-set",
     "name_ar": "طقم بيبي كروشيه",
     "action": "make_first_batch",
@@ -2971,93 +4535,47 @@
     "unit_cost_source_url": "https://gomlaexpress.com/shop/ready-made-clothes/childrens-clothing/1-dozen-x-baby-crochet-set",
     "unit_cost_source_kind": "page_read",
     "target_price_egp": 450,
+    "target_price_egp_max": 3499,
     "target_price_source_url": "https://babybliss-eg.com/products/classic-crochet-baby-outfit",
     "first_batch_qty": 16,
     "first_batch_basis_ar": "أقل كمية معلنة عند المورد",
     "batch_cost_egp": 1920.0,
     "gross_margin_pct": 73.3,
     "gross_margin_pct_high": 96.6,
+    "net": {
+     "net_pct_low": 29.1,
+     "net_pct_high": 78.9,
+     "net_pct_low_if_we_ship": -5.1,
+     "break_even_egp": 426.4,
+     "lines": {
+      "unit_cost": 120.0,
+      "packaging": 40.0,
+      "shipping": 0.0,
+      "channel_commission": 67.5,
+      "ads_per_order": 65.0,
+      "returns": 26.4
+     },
+     "assumptions_ar": "السيناريو الأسوأ: أرخص سعر بيع + أعلى تكلفة + أغلى تغليف + أعلى إعلان + أعلى مرتجع؛ الأفضل العكس. المرتجع محسوب كأن القطعة مش هتتباع تاني (شحن رايح وجاي + التكلفة). الإعلان benchmark من مقال وكالة تسويق مش قياس لحملتنا، والمرتجع متوسط سوق مصر. لو الشحن على العميل استخدم scenario_*_if_customer_ships."
+    },
+    "net_status": "viable",
+    "net_status_ar": "صافي مجدي",
     "status": "partial",
     "status_ar": "هامش على تكلفة جزئية",
     "variants": null,
     "variants_note_ar": null,
-    "audience": {
-     "field": "kids",
-     "segment_ar": "أمهات، هدايا مولود، تصدير",
-     "market": "EG",
-     "evidence_ar": "أمازون مصر: إعلانات عليهم 200+ و50+ شراء في الشهر الماضي في بحث طقم بيبي كروشيه",
-     "evidence_source_url": "https://www.amazon.eg/s?k=crochet+baby+set",
-     "audience_plan_row": {
-      "who": "people searching in ar-EG, in Arabic; the thing they ask for most is «لعبة أطفال»",
-      "queries_seen": 15,
-      "demand_value": 30,
-      "demand_type": "google_suggest_completions",
-      "demand_endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&hl=ar&gl=EG&q=%D9%84%D8%B9%D8%A8%D8%A9%20%D8%A3%D8%B7%D9%81%D8%A7%D9%84",
-      "fetched_at": "2026-12-09T16:12:10Z",
-      "read_from": "https://msalah3003-blip.github.io/data/trends/audience_map.json"
-     },
-     "note_ar": "حقل «kids» في خريطة الجمهور (سوق ar-EG) — من الحقول اللي محرك الجمهور ضافها للمنتجات"
-    },
+    "audience": null,
     "supplier": {
      "name": "Gomla Express",
      "platform": "gomlaexpress.com",
      "url": "https://gomlaexpress.com/shop/ready-made-clothes/childrens-clothing/elegant-handmade-crochet-baby-set-7-pieces"
     },
+    "needs_user_approval": true,
     "blockers_ar": [
      "موافقة محمد على المبلغ والجهة قبل أي دفع أو تواصل مع مورد أو حجز تصنيع"
     ],
-    "needs_user_approval": true
+    "rank": 1
    },
    {
-    "rank": 7,
-    "product_id": "evil-eye-bracelet",
-    "name_ar": "إسوارة خرز عين زرقاء",
-    "action": "make_first_batch",
-    "spec_ar": "إسوارة خرز صغيرة بعين زرقاء بخيط مطاط أو قابل للتعديل.",
-    "unit_cost_egp": 55.0,
-    "unit_cost_egp_max": 55.0,
-    "unit_cost_source_url": "https://joumla-eg.com/shop/%d8%a5%d8%b3%d9%88%d8%b1%d8%a9-%d9%84%d9%88%d9%84%d9%8a-%d8%b0%d9%87%d8%a8%d9%8a",
-    "unit_cost_source_kind": "page_read",
-    "target_price_egp": 200,
-    "target_price_source_url": "https://haidymade.com/products/haidy-handmade-black-beaded-necklace-with-blue-evil-eye",
-    "first_batch_qty": 1,
-    "first_batch_basis_ar": "أقل كمية معلنة عند المورد",
-    "batch_cost_egp": 55.0,
-    "gross_margin_pct": 72.5,
-    "gross_margin_pct_high": 85.9,
-    "status": "viable",
-    "status_ar": "مجدي",
-    "variants": null,
-    "variants_note_ar": null,
-    "audience": {
-     "field": "accessories",
-     "segment_ar": "بنات ونساء 15–35، هدايا، تصدير",
-     "market": "EG",
-     "evidence_ar": "أمازون مصر: إعلان إسوارة عين زرقا عليه «100+ bought in past month»",
-     "evidence_source_url": "https://www.amazon.eg/s?k=evil+eye+bracelet",
-     "audience_plan_row": {
-      "who": "people searching in ar-EG, in Arabic; the thing they ask for most is «إكسسوارات»",
-      "queries_seen": 5,
-      "demand_value": 10,
-      "demand_type": "google_suggest_completions",
-      "demand_endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&hl=ar&gl=EG&q=%D8%A5%D9%83%D8%B3%D8%B3%D9%88%D8%A7%D8%B1%D8%A7%D8%AA",
-      "fetched_at": "2026-12-10T10:08:36Z",
-      "read_from": "https://msalah3003-blip.github.io/data/trends/audience_map.json"
-     },
-     "note_ar": "حقل «accessories» في خريطة الجمهور (سوق ar-EG) — من الحقول اللي محرك الجمهور ضافها للمنتجات"
-    },
-    "supplier": {
-     "name": "Gurrandi",
-     "platform": "gurrandi.com",
-     "url": "https://www.gurrandi.com/products/evil-eye-tiny-seed-beads-blue"
-    },
-    "blockers_ar": [
-     "موافقة محمد على المبلغ والجهة قبل أي دفع أو تواصل مع مورد أو حجز تصنيع"
-    ],
-    "needs_user_approval": true
-   },
-   {
-    "rank": 8,
     "product_id": "scented-soy-candle",
     "name_ar": "شمعة صويا معطرة",
     "action": "make_first_batch",
@@ -3067,93 +4585,149 @@
     "unit_cost_source_url": "https://c0e137cd2c1e137c.en.made-in-china.com/product/wdKfyTqOlUpY/China-Customized-Natural-Soy-Wax-Scented-Candles-with-ISO-Certification.html",
     "unit_cost_source_kind": "page_read",
     "target_price_egp": 300,
+    "target_price_egp_max": 300,
     "target_price_source_url": "https://www.jumia.com.eg/gaia-beauty-soy-beeswax-candle-honeycomb-200-g-133904118.html",
     "first_batch_qty": 500,
     "first_batch_basis_ar": "أقل كمية معلنة عند المورد",
     "batch_cost_egp": 47250.0,
     "gross_margin_pct": 68.5,
     "gross_margin_pct_high": 71.2,
+    "net": {
+     "net_pct_low": 11.3,
+     "net_pct_high": 30.0,
+     "net_pct_low_if_we_ship": -40.0,
+     "break_even_egp": 380.65,
+     "lines": {
+      "unit_cost": 94.5,
+      "packaging": 26.7,
+      "shipping": 0.0,
+      "channel_commission": 39.0,
+      "ads_per_order": 85.0,
+      "returns": 20.79
+     },
+     "assumptions_ar": "السيناريو الأسوأ: أرخص سعر بيع + أعلى تكلفة + أغلى تغليف + أعلى إعلان + أعلى مرتجع؛ الأفضل العكس. المرتجع محسوب كأن القطعة مش هتتباع تاني (شحن رايح وجاي + التكلفة). الإعلان benchmark من مقال وكالة تسويق مش قياس لحملتنا، والمرتجع متوسط سوق مصر. لو الشحن على العميل استخدم scenario_*_if_customer_ships."
+    },
+    "net_status": "thin",
+    "net_status_ar": "صافي ضعيف",
     "status": "viable",
     "status_ar": "مجدي",
     "variants": null,
     "variants_note_ar": null,
-    "audience": {
-     "field": "home",
-     "segment_ar": "هدايا، ديكور، عرايس، نساء 22–45",
-     "market": "EG",
-     "evidence_ar": "سوق الشموع المعطرة عالميًا 6.4 مليار دولار في 2026 بنمو 5.5% سنويًا (Grand View Research)؛ وأمازون مصر فيه إعلان عليه 100+ شراء في الشهر",
-     "evidence_source_url": "https://www.grandviewresearch.com/industry-analysis/scented-candles-market",
-     "audience_plan_row": {
-      "who": "people searching in ar-EG, in Arabic; the thing they ask for most is «المنزلة»",
-      "queries_seen": 15,
-      "demand_value": 30,
-      "demand_type": "google_suggest_completions",
-      "demand_endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&hl=ar&gl=EG&q=%D8%A7%D9%84%D9%85%D9%86%D8%B2%D9%84",
-      "fetched_at": "2026-12-09T16:12:14Z",
-      "read_from": "https://msalah3003-blip.github.io/data/trends/audience_map.json"
-     },
-     "note_ar": "حقل «home» في خريطة الجمهور (سوق ar-EG) — من الحقول اللي محرك الجمهور ضافها للمنتجات"
-    },
+    "audience": null,
     "supplier": {
      "name": "Guangzhou Zhishanmei",
      "platform": "made-in-china.com",
      "url": "https://guangzhouzhishanmei.en.made-in-china.com/product/MTbRNeConupU/China-Industry-Preferred-Choice-Hand-Poured-Craft-Natural-Soy-Wax-Soy-Wax-Candles-for-Home-Fragrance.html"
     },
+    "needs_user_approval": true,
     "blockers_ar": [
      "موافقة محمد على المبلغ والجهة قبل أي دفع أو تواصل مع مورد أو حجز تصنيع"
     ],
-    "needs_user_approval": true
+    "rank": 2
    },
    {
-    "rank": 9,
-    "product_id": "stainless-name-necklace",
-    "name_ar": "سلسلة بالاسم ستانلس",
+    "product_id": "evil-eye-bracelet",
+    "name_ar": "إسوارة خرز عين زرقاء",
     "action": "make_first_batch",
-    "spec_ar": "سلسلة ستانلس 316 باسم مقصوص ليزر بطول 40–45 سم.",
-    "unit_cost_egp": 75.0,
-    "unit_cost_egp_max": 150.0,
-    "unit_cost_source_url": "https://joumla-eg.com/shop/%d8%b3%d9%84%d8%b3%d9%84%d9%87-%d8%b3%d8%aa%d8%a7%d9%86%d9%84%d8%b3-%d8%a7%d8%b5%d9%84%d9%8a-%d8%b9%d9%8a%d8%a7%d8%b1-316",
-    "unit_cost_source_kind": "search_excerpt",
-    "target_price_egp": 199,
-    "target_price_source_url": "https://naggatsilver.com/products/personalized-necklace-name",
+    "spec_ar": "إسوارة خرز صغيرة بعين زرقاء بخيط مطاط أو قابل للتعديل.",
+    "unit_cost_egp": 55.0,
+    "unit_cost_egp_max": 55.0,
+    "unit_cost_source_url": "https://joumla-eg.com/shop/%d8%a5%d8%b3%d9%88%d8%b1%d8%a9-%d9%84%d9%88%d9%84%d9%8a-%d8%b0%d9%87%d8%a8%d9%8a",
+    "unit_cost_source_kind": "page_read",
+    "target_price_egp": 200,
+    "target_price_egp_max": 390,
+    "target_price_source_url": "https://haidymade.com/products/haidy-handmade-black-beaded-necklace-with-blue-evil-eye",
     "first_batch_qty": 1,
     "first_batch_basis_ar": "أقل كمية معلنة عند المورد",
-    "batch_cost_egp": 150.0,
-    "gross_margin_pct": 57.1,
-    "gross_margin_pct_high": 91.8,
-    "status": "partial",
-    "status_ar": "هامش على تكلفة جزئية",
+    "batch_cost_egp": 55.0,
+    "gross_margin_pct": 72.5,
+    "gross_margin_pct_high": 85.9,
+    "net": {
+     "net_pct_low": 5.6,
+     "net_pct_high": 53.0,
+     "net_pct_low_if_we_ship": -71.4,
+     "break_even_egp": 294.11,
+     "lines": {
+      "unit_cost": 55.0,
+      "packaging": 26.7,
+      "shipping": 0.0,
+      "channel_commission": 30.0,
+      "ads_per_order": 65.0,
+      "returns": 12.1
+     },
+     "assumptions_ar": "السيناريو الأسوأ: أرخص سعر بيع + أعلى تكلفة + أغلى تغليف + أعلى إعلان + أعلى مرتجع؛ الأفضل العكس. المرتجع محسوب كأن القطعة مش هتتباع تاني (شحن رايح وجاي + التكلفة). الإعلان benchmark من مقال وكالة تسويق مش قياس لحملتنا، والمرتجع متوسط سوق مصر. لو الشحن على العميل استخدم scenario_*_if_customer_ships."
+    },
+    "net_status": "thin",
+    "net_status_ar": "صافي ضعيف",
+    "status": "viable",
+    "status_ar": "مجدي",
     "variants": null,
     "variants_note_ar": null,
-    "audience": {
-     "field": "gifts",
-     "segment_ar": "بنات ونساء 15–35، هدايا باسم شخص",
-     "market": "EG",
-     "evidence_ar": "أسعار معروضة على أمازون مصر 199–555 جنيه؛ مفيش شارة شراء في الشهر على نتائج البحث، فالإشارة من العرض مش من البيع",
-     "evidence_source_url": "https://www.amazon.eg/s?k=name+necklace",
-     "audience_plan_row": {
-      "who": "people searching in ar-EG, in Arabic; the thing they ask for most is «هدايا رجالي»",
-      "queries_seen": 5,
-      "demand_value": 10,
-      "demand_type": "google_suggest_completions",
-      "demand_endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&hl=ar&gl=EG&q=%D9%87%D8%AF%D8%A7%D9%8A%D8%A7",
-      "fetched_at": "2026-12-10T10:08:36Z",
-      "read_from": "https://msalah3003-blip.github.io/data/trends/audience_map.json"
-     },
-     "note_ar": "حقل «gifts» في خريطة الجمهور (سوق ar-EG) — من الحقول اللي محرك الجمهور ضافها للمنتجات"
-    },
+    "audience": null,
     "supplier": {
-     "name": "Naggat Silver",
-     "platform": "naggatsilver.com",
-     "url": "https://naggatsilver.com/products/personalized-necklace-name"
+     "name": "Gurrandi",
+     "platform": "gurrandi.com",
+     "url": "https://www.gurrandi.com/products/evil-eye-tiny-seed-beads-blue"
     },
+    "needs_user_approval": true,
     "blockers_ar": [
      "موافقة محمد على المبلغ والجهة قبل أي دفع أو تواصل مع مورد أو حجز تصنيع"
     ],
-    "needs_user_approval": true
+    "rank": 3
    },
    {
-    "rank": 10,
+    "product_id": "prayer-mat",
+    "name_ar": "سجادة صلاة",
+    "action": "make_first_batch",
+    "spec_ar": "سجادة صلاة قطن أو مخمل 70×110 سم ببطانة مانعة للانزلاق وحافظة.",
+    "unit_cost_egp": 70.0,
+    "unit_cost_egp_max": 70.0,
+    "unit_cost_source_url": "https://shop.rishagroup.net/products/details/%D8%B3%D8%AC%D8%A7%D8%AF%D8%A9-%D8%B5%D9%84%D8%A7%D8%A9-23",
+    "unit_cost_source_kind": "page_read",
+    "target_price_egp": 349,
+    "target_price_egp_max": 1200,
+    "target_price_source_url": "https://www.jumia.com.eg/catalog/?q=prayer%20mat",
+    "first_batch_qty": 1,
+    "first_batch_basis_ar": "أقل كمية معلنة عند المورد",
+    "batch_cost_egp": 70.0,
+    "gross_margin_pct": 79.9,
+    "gross_margin_pct_high": 94.2,
+    "net": {
+     "net_pct_low": 2.4,
+     "net_pct_high": 69.5,
+     "net_pct_low_if_we_ship": -41.8,
+     "break_even_egp": 475.67,
+     "lines": {
+      "unit_cost": 70.0,
+      "packaging": 50.0,
+      "shipping": 0.0,
+      "channel_commission": 45.37,
+      "ads_per_order": 160.0,
+      "returns": 15.4
+     },
+     "assumptions_ar": "السيناريو الأسوأ: أرخص سعر بيع + أعلى تكلفة + أغلى تغليف + أعلى إعلان + أعلى مرتجع؛ الأفضل العكس. المرتجع محسوب كأن القطعة مش هتتباع تاني (شحن رايح وجاي + التكلفة). الإعلان benchmark من مقال وكالة تسويق مش قياس لحملتنا، والمرتجع متوسط سوق مصر. لو الشحن على العميل استخدم scenario_*_if_customer_ships."
+    },
+    "net_status": "thin",
+    "net_status_ar": "صافي ضعيف",
+    "status": "viable",
+    "status_ar": "مجدي",
+    "variants": null,
+    "variants_note_ar": null,
+    "audience": null,
+    "supplier": {
+     "name": "Rowad El Shareq (مصدّر مصري)",
+     "platform": "rowadelshareq.com",
+     "url": "https://rowadelshareq.com/clothing/carpet-005"
+    },
+    "needs_user_approval": true,
+    "blockers_ar": [
+     "موافقة محمد على المبلغ والجهة قبل أي دفع أو تواصل مع مورد أو حجز تصنيع"
+    ],
+    "rank": 4
+   }
+  ],
+  "blocked_items": [
+   {
     "product_id": "cotton-tote-bag",
     "name_ar": "شنطة قماش تويت مطبوعة",
     "action": "make_first_batch",
@@ -3162,334 +4736,47 @@
     "unit_cost_egp_max": 98.0,
     "unit_cost_source_url": "https://www.zinkprint.co/en/products/6404a00984423400115e0342",
     "unit_cost_source_kind": "page_read",
-    "target_price_egp": 79,
+    "target_price_egp": 200.0,
+    "target_price_egp_max": 240.0,
     "target_price_source_url": "https://www.jumia.com.eg/catalog/?q=tote%20bag",
     "first_batch_qty": 1,
     "first_batch_basis_ar": "أقل كمية معلنة عند المورد",
     "batch_cost_egp": 98.0,
     "gross_margin_pct": 51.0,
     "gross_margin_pct_high": 59.2,
+    "net": {
+     "net_pct_low": -27.3,
+     "net_pct_high": 6.8,
+     "net_pct_low_if_we_ship": -104.3,
+     "break_even_egp": 388.06,
+     "lines": {
+      "unit_cost": 98.0,
+      "packaging": 40.0,
+      "shipping": 0.0,
+      "channel_commission": 30.0,
+      "ads_per_order": 65.0,
+      "returns": 21.56
+     },
+     "assumptions_ar": "السيناريو الأسوأ: أرخص سعر بيع + أعلى تكلفة + أغلى تغليف + أعلى إعلان + أعلى مرتجع؛ الأفضل العكس. المرتجع محسوب كأن القطعة مش هتتباع تاني (شحن رايح وجاي + التكلفة). الإعلان benchmark من مقال وكالة تسويق مش قياس لحملتنا، والمرتجع متوسط سوق مصر. لو الشحن على العميل استخدم scenario_*_if_customer_ships."
+    },
+    "net_status": "not_viable",
+    "net_status_ar": "صافي سالب",
     "status": "viable",
     "status_ar": "مجدي",
     "variants": null,
     "variants_note_ar": null,
-    "audience": {
-     "field": "accessories",
-     "segment_ar": "طلبة وجامعات، هدايا، ماركات صغيرة، سياحة",
-     "market": "EG",
-     "evidence_ar": "أمازون مصر: إعلان عليه 50+ عملية شراء في الشهر الماضي في بحث شنطة تويت قطن؛ وجوميا فيها 20+ بائع بنفس النوع",
-     "evidence_source_url": "https://www.amazon.eg/s?k=cotton+tote+bag",
-     "audience_plan_row": {
-      "who": "people searching in ar-EG, in Arabic; the thing they ask for most is «إكسسوارات»",
-      "queries_seen": 5,
-      "demand_value": 10,
-      "demand_type": "google_suggest_completions",
-      "demand_endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&hl=ar&gl=EG&q=%D8%A5%D9%83%D8%B3%D8%B3%D9%88%D8%A7%D8%B1%D8%A7%D8%AA",
-      "fetched_at": "2026-12-10T10:08:36Z",
-      "read_from": "https://msalah3003-blip.github.io/data/trends/audience_map.json"
-     },
-     "note_ar": "حقل «accessories» في خريطة الجمهور (سوق ar-EG) — من الحقول اللي محرك الجمهور ضافها للمنتجات"
-    },
+    "audience": null,
     "supplier": {
      "name": "AI-MICH",
      "platform": "made-in-china.com",
      "url": "https://ai-mich.en.made-in-china.com/product/DfrYavsuglkq/China-AI-MICH-Promotional-Bag-Eco-friendly-Custom-logo-Natural-plain-Cotton-Canvas-Shopping-Tote-Bag.html"
     },
+    "needs_user_approval": true,
     "blockers_ar": [
      "موافقة محمد على المبلغ والجهة قبل أي دفع أو تواصل مع مورد أو حجز تصنيع"
-    ],
-    "needs_user_approval": true
+    ]
    },
    {
-    "rank": 11,
-    "product_id": "printed-phone-case",
-    "name_ar": "كفر موبايل مطبوع",
-    "action": "make_first_batch",
-    "spec_ar": "كفر TPU مطبوع بتصميم أو صورة لكل موديلات الموبايل الشائعة.",
-    "unit_cost_egp": 130.0,
-    "unit_cost_egp_max": 130.0,
-    "unit_cost_source_url": "https://printlyeg.com/products/phone-case-clear",
-    "unit_cost_source_kind": "page_read",
-    "target_price_egp": 74,
-    "target_price_source_url": "https://www.jumia.com.eg/catalog/?q=phone%20case",
-    "first_batch_qty": 1,
-    "first_batch_basis_ar": "أقل كمية معلنة عند المورد",
-    "batch_cost_egp": 130.0,
-    "gross_margin_pct": 42.2,
-    "gross_margin_pct_high": 42.2,
-    "status": "viable",
-    "status_ar": "مجدي",
-    "variants": null,
-    "variants_note_ar": null,
-    "audience": {
-     "field": "accessories",
-     "segment_ar": "شباب 15–30، هدايا، مطبوع بالاسم/الصورة",
-     "market": "EG",
-     "evidence_ar": "جوميا فيها عشرات البائعين للكفر المطبوع بأسعار 74–400 جنيه؛ أمازون مصر مبيظهرش عليه شارة شراء في الشهر، فالإشارة من العرض مش من البيع",
-     "evidence_source_url": "https://www.jumia.com.eg/catalog/?q=phone%20case",
-     "audience_plan_row": {
-      "who": "people searching in ar-EG, in Arabic; the thing they ask for most is «إكسسوارات»",
-      "queries_seen": 5,
-      "demand_value": 10,
-      "demand_type": "google_suggest_completions",
-      "demand_endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&hl=ar&gl=EG&q=%D8%A5%D9%83%D8%B3%D8%B3%D9%88%D8%A7%D8%B1%D8%A7%D8%AA",
-      "fetched_at": "2026-12-10T10:08:36Z",
-      "read_from": "https://msalah3003-blip.github.io/data/trends/audience_map.json"
-     },
-     "note_ar": "حقل «accessories» في خريطة الجمهور (سوق ar-EG) — من الحقول اللي محرك الجمهور ضافها للمنتجات"
-    },
-    "supplier": {
-     "name": "Printly Egypt",
-     "platform": "printlyeg.com",
-     "url": "https://printlyeg.com/products/phone-case-clear"
-    },
-    "blockers_ar": [
-     "موافقة محمد على المبلغ والجهة قبل أي دفع أو تواصل مع مورد أو حجز تصنيع"
-    ],
-    "needs_user_approval": true
-   },
-   {
-    "rank": 12,
-    "product_id": "leather-cardholder",
-    "name_ar": "محفظة كروت جلد",
-    "action": "make_first_batch",
-    "spec_ar": "محفظة كروت جلد طبيعي 6 جيوب بخياطة يدوية وحرف أول الاسم.",
-    "unit_cost_egp": 120.0,
-    "unit_cost_egp_max": 120.0,
-    "unit_cost_source_url": "https://gomlaexpress.com/shop/shoes-and-bags/accessories/tima-brown-card-holder",
-    "unit_cost_source_kind": "page_read",
-    "target_price_egp": 193,
-    "target_price_source_url": "https://drkeyworld.com/product/300xl",
-    "first_batch_qty": 6,
-    "first_batch_basis_ar": "أقل كمية معلنة عند المورد",
-    "batch_cost_egp": 720.0,
-    "gross_margin_pct": 37.8,
-    "gross_margin_pct_high": 73.3,
-    "status": "viable",
-    "status_ar": "مجدي",
-    "variants": null,
-    "variants_note_ar": null,
-    "audience": {
-     "field": "accessories",
-     "segment_ar": "رجال ونساء 20–40، هدايا، تصدير",
-     "market": "EG",
-     "evidence_ar": "أمازون مصر: إعلانات محفظة كروت جلد عليهم «100+ bought in past month» و«50+»",
-     "evidence_source_url": "https://www.amazon.eg/s?k=leather+card+holder",
-     "audience_plan_row": {
-      "who": "people searching in ar-EG, in Arabic; the thing they ask for most is «إكسسوارات»",
-      "queries_seen": 5,
-      "demand_value": 10,
-      "demand_type": "google_suggest_completions",
-      "demand_endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&hl=ar&gl=EG&q=%D8%A5%D9%83%D8%B3%D8%B3%D9%88%D8%A7%D8%B1%D8%A7%D8%AA",
-      "fetched_at": "2026-12-10T10:08:36Z",
-      "read_from": "https://msalah3003-blip.github.io/data/trends/audience_map.json"
-     },
-     "note_ar": "حقل «accessories» في خريطة الجمهور (سوق ar-EG) — من الحقول اللي محرك الجمهور ضافها للمنتجات"
-    },
-    "supplier": {
-     "name": "Guangzhou Zhengcheng",
-     "platform": "alibaba.com",
-     "url": "https://www.alibaba.com/product-detail/Custom-Logo-OEM-ODM-Slim-Card_60831941711.html"
-    },
-    "blockers_ar": [
-     "موافقة محمد على المبلغ والجهة قبل أي دفع أو تواصل مع مورد أو حجز تصنيع"
-    ],
-    "needs_user_approval": true
-   },
-   {
-    "rank": 13,
-    "product_id": "printed-cotton-tshirt",
-    "name_ar": "تيشيرت قطن مطبوع",
-    "action": "make_first_batch",
-    "spec_ar": "تيشيرت قطن 180 جرام مطبوع وجه واحد بتصميم أصلي.",
-    "unit_cost_egp": 320.0,
-    "unit_cost_egp_max": 340.0,
-    "unit_cost_source_url": "https://neatelitefashion.com/products/white-cotton-basic-c-01-ws",
-    "unit_cost_source_kind": "page_read",
-    "target_price_egp": 505,
-    "target_price_source_url": "https://printlyeg.com/products/regular-t-shirt",
-    "first_batch_qty": 3,
-    "first_batch_basis_ar": "أقل كمية معلنة عند المورد",
-    "batch_cost_egp": 1020.0,
-    "gross_margin_pct": 32.7,
-    "gross_margin_pct_high": 51.1,
-    "status": "viable",
-    "status_ar": "مجدي",
-    "variants": null,
-    "variants_note_ar": null,
-    "audience": {
-     "field": "clothing",
-     "segment_ar": "شباب 15–35، براندات صغيرة، هدايا وفعاليات",
-     "market": "EG",
-     "evidence_ar": "أمازون مصر: إعلان عليه 50+ شراء في الشهر الماضي في بحث تيشيرت قطن مطبوع",
-     "evidence_source_url": "https://www.amazon.eg/s?k=cotton+t+shirt+printed",
-     "audience_plan_row": {
-      "who": "people searching in ar-EG, in Arabic; the thing they ask for most is «ملابس»",
-      "queries_seen": 5,
-      "demand_value": 10,
-      "demand_type": "google_suggest_completions",
-      "demand_endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&hl=ar&gl=EG&q=%D9%85%D9%84%D8%A7%D8%A8%D8%B3",
-      "fetched_at": "2026-12-10T10:08:36Z",
-      "read_from": "https://msalah3003-blip.github.io/data/trends/audience_map.json"
-     },
-     "note_ar": "حقل «clothing» في خريطة الجمهور (سوق ar-EG) — من الحقول اللي محرك الجمهور ضافها للمنتجات"
-    },
-    "supplier": {
-     "name": "Printly Egypt",
-     "platform": "printlyeg.com",
-     "url": "https://printlyeg.com/products/regular-t-shirt"
-    },
-    "blockers_ar": [
-     "موافقة محمد على المبلغ والجهة قبل أي دفع أو تواصل مع مورد أو حجز تصنيع"
-    ],
-    "needs_user_approval": true
-   },
-   {
-    "rank": 14,
-    "product_id": "linen-sheet-set",
-    "name_ar": "طقم ملاءات كتان",
-    "action": "make_first_batch",
-    "spec_ar": "طقم ملاءات كتان مغسول: ملاءة بمطاط وملاءة عادية وكيسين مخدة.",
-    "unit_cost_egp": 426.0,
-    "unit_cost_egp_max": 497.0,
-    "unit_cost_source_url": "https://texly.org/fabric-tx-031-french-linen.html?lang=en",
-    "unit_cost_source_kind": "page_read",
-    "target_price_egp": 725,
-    "target_price_source_url": "https://www.jumia.com.eg/catalog/?q=linen%20sheet%20set",
-    "first_batch_qty": 1,
-    "first_batch_basis_ar": "أقل كمية معلنة عند المورد",
-    "batch_cost_egp": 497.0,
-    "gross_margin_pct": 31.4,
-    "gross_margin_pct_high": 88.2,
-    "status": "partial",
-    "status_ar": "هامش على تكلفة جزئية",
-    "variants": null,
-    "variants_note_ar": null,
-    "audience": {
-     "field": "home",
-     "segment_ar": "عرايس، Airbnb، شقق جديدة، تصدير للخليج وأوروبا",
-     "market": "EG",
-     "evidence_ar": "أمازون مصر: إعلان عليه 50+ شراء في الشهر الماضي في بحث طقم ملاءات كتان",
-     "evidence_source_url": "https://www.amazon.eg/s?k=linen+bedding+set",
-     "audience_plan_row": {
-      "who": "people searching in ar-EG, in Arabic; the thing they ask for most is «المنزلة»",
-      "queries_seen": 15,
-      "demand_value": 30,
-      "demand_type": "google_suggest_completions",
-      "demand_endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&hl=ar&gl=EG&q=%D8%A7%D9%84%D9%85%D9%86%D8%B2%D9%84",
-      "fetched_at": "2026-12-09T16:12:14Z",
-      "read_from": "https://msalah3003-blip.github.io/data/trends/audience_map.json"
-     },
-     "note_ar": "حقل «home» في خريطة الجمهور (سوق ar-EG) — من الحقول اللي محرك الجمهور ضافها للمنتجات"
-    },
-    "supplier": {
-     "name": "Tefnu (علامة مصرية تبيع كتان)",
-     "platform": "tefnu-eg.com",
-     "url": "https://tefnu-eg.com/products/washed-linen-sheet-set-queen"
-    },
-    "blockers_ar": [
-     "موافقة محمد على المبلغ والجهة قبل أي دفع أو تواصل مع مورد أو حجز تصنيع"
-    ],
-    "needs_user_approval": true
-   },
-   {
-    "rank": 15,
-    "product_id": "macrame-wall-hanging",
-    "name_ar": "لوحة ماكراميه",
-    "action": "make_first_batch",
-    "spec_ar": "لوحة ماكراميه قطن 40×60 سم بتصميم هندسي أو شمس.",
-    "unit_cost_egp": 250.0,
-    "unit_cost_egp_max": 250.0,
-    "unit_cost_source_url": "https://joumla-eg.com/shop/%d9%85%d9%83%d8%b1%d9%85%d9%8a%d8%a9-%d8%ad%d8%a7%d8%a6%d8%b7",
-    "unit_cost_source_kind": "page_read",
-    "target_price_egp": 350,
-    "target_price_source_url": "https://crafida.com/ar/products/macrame-wall-hanging",
-    "first_batch_qty": 1,
-    "first_batch_basis_ar": "أقل كمية معلنة عند المورد",
-    "batch_cost_egp": 250.0,
-    "gross_margin_pct": 28.6,
-    "gross_margin_pct_high": 70.6,
-    "status": "viable",
-    "status_ar": "مجدي",
-    "variants": null,
-    "variants_note_ar": null,
-    "audience": {
-     "field": "home",
-     "segment_ar": "عرايس، ديكور بوهيمي، تصدير Etsy",
-     "market": "EG",
-     "evidence_ar": "أمازون مصر: إعلان عليه 100+ شراء في الشهر الماضي في بحث لوحة ماكراميه",
-     "evidence_source_url": "https://www.amazon.eg/s?k=macrame+wall+hanging",
-     "audience_plan_row": {
-      "who": "people searching in ar-EG, in Arabic; the thing they ask for most is «المنزلة»",
-      "queries_seen": 15,
-      "demand_value": 30,
-      "demand_type": "google_suggest_completions",
-      "demand_endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&hl=ar&gl=EG&q=%D8%A7%D9%84%D9%85%D9%86%D8%B2%D9%84",
-      "fetched_at": "2026-12-09T16:12:14Z",
-      "read_from": "https://msalah3003-blip.github.io/data/trends/audience_map.json"
-     },
-     "note_ar": "حقل «home» في خريطة الجمهور (سوق ar-EG) — من الحقول اللي محرك الجمهور ضافها للمنتجات"
-    },
-    "supplier": {
-     "name": "Getkhoos",
-     "platform": "getkhoos.com",
-     "url": "https://getkhoos.com/products/m3-star"
-    },
-    "blockers_ar": [
-     "موافقة محمد على المبلغ والجهة قبل أي دفع أو تواصل مع مورد أو حجز تصنيع"
-    ],
-    "needs_user_approval": true
-   },
-   {
-    "rank": 16,
-    "product_id": "montessori-busy-board",
-    "name_ar": "لوح مونتيسوري خشب",
-    "action": "make_first_batch",
-    "spec_ar": "لوح أنشطة خشب 40×60 سم بأقفال ومفاتيح وعجلات وأرقام.",
-    "unit_cost_egp": 269.0,
-    "unit_cost_egp_max": 373.0,
-    "unit_cost_source_url": "https://foxgroup-egy.com/product/%d9%84%d9%88%d8%ad-%d8%b4%d9%8a%d8%a8%d9%88%d8%b1%d8%af-1-22-%d8%b9%d8%b1%d8%b62-80-%d9%85%d8%aa%d8%b1-%d8%b7%d9%88%d9%84",
-    "unit_cost_source_kind": "page_read",
-    "target_price_egp": 400,
-    "target_price_source_url": "https://www.jumia.com.eg/catalog/?q=montessori%20busy%20board",
-    "first_batch_qty": 1,
-    "first_batch_basis_ar": "أقل كمية معلنة عند المورد",
-    "batch_cost_egp": 373.0,
-    "gross_margin_pct": 6.8,
-    "gross_margin_pct_high": 87.2,
-    "status": "partial",
-    "status_ar": "هامش على تكلفة جزئية",
-    "variants": null,
-    "variants_note_ar": null,
-    "audience": {
-     "field": "kids",
-     "segment_ar": "أمهات أطفال 1–4 سنين، هدايا",
-     "market": "EG",
-     "evidence_ar": "أمازون مصر: 6 إعلانات عليهم 100+ و50+ شراء في الشهر الماضي في بحث لوح مونتيسوري",
-     "evidence_source_url": "https://www.amazon.eg/s?k=montessori+busy+board",
-     "audience_plan_row": {
-      "who": "people searching in ar-EG, in Arabic; the thing they ask for most is «لعبة أطفال»",
-      "queries_seen": 15,
-      "demand_value": 30,
-      "demand_type": "google_suggest_completions",
-      "demand_endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&hl=ar&gl=EG&q=%D9%84%D8%B9%D8%A8%D8%A9%20%D8%A3%D8%B7%D9%81%D8%A7%D9%84",
-      "fetched_at": "2026-12-09T16:12:10Z",
-      "read_from": "https://msalah3003-blip.github.io/data/trends/audience_map.json"
-     },
-     "note_ar": "حقل «kids» في خريطة الجمهور (سوق ar-EG) — من الحقول اللي محرك الجمهور ضافها للمنتجات"
-    },
-    "supplier": {
-     "name": "Tutoy (نجار واستورجي)",
-     "platform": "tutoy.naggar-and-estorgy.com",
-     "url": "https://tutoy.naggar-and-estorgy.com/product/product"
-    },
-    "blockers_ar": [
-     "موافقة محمد على المبلغ والجهة قبل أي دفع أو تواصل مع مورد أو حجز تصنيع"
-    ],
-    "needs_user_approval": true
-   },
-   {
-    "rank": 17,
     "product_id": "ceramic-mug",
     "name_ar": "مج سيراميك مطبوع",
     "action": "make_first_batch",
@@ -3499,51 +4786,130 @@
     "unit_cost_source_url": "https://printlyeg.com/products/classic-mug",
     "unit_cost_source_kind": "page_read",
     "target_price_egp": 250,
+    "target_price_egp_max": 400,
     "target_price_source_url": "https://www.jumia.com.eg/catalog/?q=ceramic%20mug",
     "first_batch_qty": 1,
     "first_batch_basis_ar": "أقل كمية معلنة عند المورد",
     "batch_cost_egp": 240.0,
     "gross_margin_pct": 4.0,
     "gross_margin_pct_high": 40.0,
+    "net": {
+     "net_pct_low": -104.8,
+     "net_pct_high": -8.7,
+     "net_pct_low_if_we_ship": -166.4,
+     "break_even_egp": 731.36,
+     "lines": {
+      "unit_cost": 240.0,
+      "packaging": 26.7,
+      "shipping": 0.0,
+      "channel_commission": 32.5,
+      "ads_per_order": 160.0,
+      "returns": 52.8
+     },
+     "assumptions_ar": "السيناريو الأسوأ: أرخص سعر بيع + أعلى تكلفة + أغلى تغليف + أعلى إعلان + أعلى مرتجع؛ الأفضل العكس. المرتجع محسوب كأن القطعة مش هتتباع تاني (شحن رايح وجاي + التكلفة). الإعلان benchmark من مقال وكالة تسويق مش قياس لحملتنا، والمرتجع متوسط سوق مصر. لو الشحن على العميل استخدم scenario_*_if_customer_ships."
+    },
+    "net_status": "not_viable",
+    "net_status_ar": "صافي سالب",
     "status": "thin",
     "status_ar": "هامش ضعيف",
     "variants": null,
     "variants_note_ar": null,
-    "audience": {
-     "field": "kitchen",
-     "segment_ar": "هدايا شخصية، مكاتب، طلبة",
-     "market": "EG",
-     "evidence_ar": "أمازون مصر: إعلانات عليها 200+ و100+ شراء في الشهر الماضي في بحث مج سيراميك",
-     "evidence_source_url": "https://www.amazon.eg/s?k=ceramic+mug",
-     "audience_plan_row": {
-      "who": "people searching in ar-EG, in Arabic; the thing they ask for most is «أدوات مطبخ»",
-      "queries_seen": 5,
-      "demand_value": 10,
-      "demand_type": "google_suggest_completions",
-      "demand_endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&hl=ar&gl=EG&q=%D8%A3%D8%AF%D9%88%D8%A7%D8%AA%20%D9%85%D8%B7%D8%A8%D8%AE",
-      "fetched_at": "2026-12-10T10:08:36Z",
-      "read_from": "https://msalah3003-blip.github.io/data/trends/audience_map.json"
-     },
-     "note_ar": "حقل «kitchen» في خريطة الجمهور (سوق ar-EG) — من الحقول اللي محرك الجمهور ضافها للمنتجات"
-    },
+    "audience": null,
     "supplier": {
      "name": "Crazy Art (مورد مصري)",
      "platform": "ccrazyart.com",
      "url": "https://ccrazyart.com/product/ceramic-regular-mug-6/"
     },
+    "needs_user_approval": true,
     "blockers_ar": [
      "موافقة محمد على المبلغ والجهة قبل أي دفع أو تواصل مع مورد أو حجز تصنيع"
-    ],
-    "needs_user_approval": true
-   }
-  ],
-  "blocked_items": [
+    ]
+   },
+   {
+    "product_id": "linen-sheet-set",
+    "name_ar": "طقم ملاءات كتان",
+    "action": "make_first_batch",
+    "spec_ar": "طقم ملاءات كتان مغسول: ملاءة بمطاط وملاءة عادية وكيسين مخدة.",
+    "unit_cost_egp": 426.0,
+    "unit_cost_egp_max": 497.0,
+    "unit_cost_source_url": "https://texly.org/fabric-tx-031-french-linen.html?lang=en",
+    "unit_cost_source_kind": "page_read",
+    "target_price_egp": 725,
+    "target_price_egp_max": 3625,
+    "target_price_source_url": "https://www.jumia.com.eg/catalog/?q=linen%20sheet%20set",
+    "first_batch_qty": 1,
+    "first_batch_basis_ar": "أقل كمية معلنة عند المورد",
+    "batch_cost_egp": 497.0,
+    "gross_margin_pct": 31.4,
+    "gross_margin_pct_high": 88.2,
+    "net": {
+     "net_pct_low": -25.6,
+     "net_pct_high": 69.9,
+     "net_pct_low_if_we_ship": -46.9,
+     "break_even_egp": 1199.19,
+     "lines": {
+      "unit_cost": 497.0,
+      "packaging": 50.0,
+      "shipping": 0.0,
+      "channel_commission": 94.25,
+      "ads_per_order": 160.0,
+      "returns": 109.34
+     },
+     "assumptions_ar": "السيناريو الأسوأ: أرخص سعر بيع + أعلى تكلفة + أغلى تغليف + أعلى إعلان + أعلى مرتجع؛ الأفضل العكس. المرتجع محسوب كأن القطعة مش هتتباع تاني (شحن رايح وجاي + التكلفة). الإعلان benchmark من مقال وكالة تسويق مش قياس لحملتنا، والمرتجع متوسط سوق مصر. لو الشحن على العميل استخدم scenario_*_if_customer_ships."
+    },
+    "net_status": "not_viable",
+    "net_status_ar": "صافي سالب",
+    "status": "partial",
+    "status_ar": "هامش على تكلفة جزئية",
+    "variants": null,
+    "variants_note_ar": null,
+    "audience": null,
+    "supplier": {
+     "name": "Tefnu (علامة مصرية تبيع كتان)",
+     "platform": "tefnu-eg.com",
+     "url": "https://tefnu-eg.com/products/washed-linen-sheet-set-queen"
+    },
+    "needs_user_approval": true,
+    "blockers_ar": [
+     "موافقة محمد على المبلغ والجهة قبل أي دفع أو تواصل مع مورد أو حجز تصنيع"
+    ]
+   },
    {
     "product_id": "egyptian-cotton-towel-set",
     "name_ar": "طقم فوط قطن مصري",
+    "action": "make_first_batch",
+    "spec_ar": "طقم 3 فوط قطن مصري 600 جرام للمقاس 70×140 بتغليف هدية.",
+    "unit_cost_egp": 150.0,
+    "unit_cost_egp_max": 150.0,
+    "unit_cost_source_url": "https://gomlaexpress.com/shop/furnishings/towels-and-towels/25-kg-x-100-pure-cotton-towel",
+    "unit_cost_source_kind": "search_excerpt",
+    "target_price_egp": 251,
+    "target_price_egp_max": 2028,
+    "target_price_source_url": "https://www.jumia.com.eg/catalog/?q=bath%20towel%20set",
+    "first_batch_qty": 25,
+    "first_batch_basis_ar": "أقل كمية معلنة عند المورد",
+    "batch_cost_egp": 3750.0,
+    "gross_margin_pct": -108.0,
+    "gross_margin_pct_high": 74.3,
+    "net": {
+     "net_pct_low": -69.6,
+     "net_pct_high": 72.1,
+     "net_pct_low_if_we_ship": -131.0,
+     "break_even_egp": 611.22,
+     "lines": {
+      "unit_cost": 150.0,
+      "packaging": 50.0,
+      "shipping": 0.0,
+      "channel_commission": 32.63,
+      "ads_per_order": 160.0,
+      "returns": 33.0
+     },
+     "assumptions_ar": "السيناريو الأسوأ: أرخص سعر بيع + أعلى تكلفة + أغلى تغليف + أعلى إعلان + أعلى مرتجع؛ الأفضل العكس. المرتجع محسوب كأن القطعة مش هتتباع تاني (شحن رايح وجاي + التكلفة). الإعلان benchmark من مقال وكالة تسويق مش قياس لحملتنا، والمرتجع متوسط سوق مصر. لو الشحن على العميل استخدم scenario_*_if_customer_ships."
+    },
+    "net_status": "not_viable",
+    "net_status_ar": "صافي سالب",
     "status": "not_viable",
     "status_ar": "مش مجدي",
-    "reason_ar": "الهامش سالب على أرخص سعر في السوق",
     "variants": [
      {
       "variant": "70x140",
@@ -3595,77 +4961,808 @@
      }
     ],
     "variants_note_ar": "الأرقام كلها على أرخص طقم فوط في السوق (251 جنيه) وأغلاه (2028 جنيه). المقاسات التلاتة معروضة بأرقامها زي ما هي؛ الأرخص في السوق غالبًا مقاس صغير، فالمقارنة على 251 هي أرضية متحفظة لكل مقاس.",
-    "audience": {
-     "field": "home",
-     "segment_ar": "عرايس، فنادق صغيرة، تصدير",
-     "market": "EG",
-     "evidence_ar": "أمازون مصر: 3 إعلانات عليهم 100+ شراء في الشهر الماضي في بحث طقم فوط قطن",
-     "evidence_source_url": "https://www.amazon.eg/s?k=bath+towel+set+cotton",
-     "audience_plan_row": {
-      "who": "people searching in ar-EG, in Arabic; the thing they ask for most is «المنزلة»",
-      "queries_seen": 15,
-      "demand_value": 30,
-      "demand_type": "google_suggest_completions",
-      "demand_endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&hl=ar&gl=EG&q=%D8%A7%D9%84%D9%85%D9%86%D8%B2%D9%84",
-      "fetched_at": "2026-12-09T16:12:14Z",
-      "read_from": "https://msalah3003-blip.github.io/data/trends/audience_map.json"
+    "audience": null,
+    "supplier": {
+     "name": "Banotex",
+     "platform": "eg.banotex.com",
+     "url": "https://eg.banotex.com/en/product/lux-towel-set/"
+    },
+    "needs_user_approval": true,
+    "blockers_ar": [
+     "موافقة محمد على المبلغ والجهة قبل أي دفع أو تواصل مع مورد أو حجز تصنيع"
+    ]
+   },
+   {
+    "product_id": "leather-cardholder",
+    "name_ar": "محفظة كروت جلد",
+    "action": "make_first_batch",
+    "spec_ar": "محفظة كروت جلد طبيعي 6 جيوب بخياطة يدوية وحرف أول الاسم.",
+    "unit_cost_egp": 120.0,
+    "unit_cost_egp_max": 120.0,
+    "unit_cost_source_url": "https://gomlaexpress.com/shop/shoes-and-bags/accessories/tima-brown-card-holder",
+    "unit_cost_source_kind": "page_read",
+    "target_price_egp": 193,
+    "target_price_egp_max": 450,
+    "target_price_source_url": "https://drkeyworld.com/product/300xl",
+    "first_batch_qty": 6,
+    "first_batch_basis_ar": "أقل كمية معلنة عند المورد",
+    "batch_cost_egp": 720.0,
+    "gross_margin_pct": 37.8,
+    "gross_margin_pct_high": 73.3,
+    "net": {
+     "net_pct_low": -45.3,
+     "net_pct_high": 37.7,
+     "net_pct_low_if_we_ship": -125.1,
+     "break_even_egp": 426.4,
+     "lines": {
+      "unit_cost": 120.0,
+      "packaging": 40.0,
+      "shipping": 0.0,
+      "channel_commission": 28.95,
+      "ads_per_order": 65.0,
+      "returns": 26.4
      },
-     "note_ar": "حقل «home» في خريطة الجمهور (سوق ar-EG) — من الحقول اللي محرك الجمهور ضافها للمنتجات"
-    }
+     "assumptions_ar": "السيناريو الأسوأ: أرخص سعر بيع + أعلى تكلفة + أغلى تغليف + أعلى إعلان + أعلى مرتجع؛ الأفضل العكس. المرتجع محسوب كأن القطعة مش هتتباع تاني (شحن رايح وجاي + التكلفة). الإعلان benchmark من مقال وكالة تسويق مش قياس لحملتنا، والمرتجع متوسط سوق مصر. لو الشحن على العميل استخدم scenario_*_if_customer_ships."
+    },
+    "net_status": "not_viable",
+    "net_status_ar": "صافي سالب",
+    "status": "viable",
+    "status_ar": "مجدي",
+    "variants": null,
+    "variants_note_ar": null,
+    "audience": null,
+    "supplier": {
+     "name": "Guangzhou Zhengcheng",
+     "platform": "alibaba.com",
+     "url": "https://www.alibaba.com/product-detail/Custom-Logo-OEM-ODM-Slim-Card_60831941711.html"
+    },
+    "needs_user_approval": true,
+    "blockers_ar": [
+     "موافقة محمد على المبلغ والجهة قبل أي دفع أو تواصل مع مورد أو حجز تصنيع"
+    ]
    },
    {
     "product_id": "modal-hijab-scarf",
     "name_ar": "طرحة مودال",
+    "action": "make_first_batch",
+    "spec_ar": "طرحة مودال 2×0.6 متر بحواف مخيطة، ألوان سادة ومطبوعة.",
+    "unit_cost_egp": 130.0,
+    "unit_cost_egp_max": 175.0,
+    "unit_cost_source_url": "https://joumla-eg.com/shop/%d8%b7%d8%b1%d8%ad%d9%87-%d9%82%d8%b7%d9%86-%d9%83%d9%88%d8%a8%d9%8a-%d8%a7%d9%8a%d9%85%d8%a7",
+    "unit_cost_source_kind": "page_read",
+    "target_price_egp": 100,
+    "target_price_egp_max": 325,
+    "target_price_source_url": "https://arazone-shop.com/women/shop-shop-item-2026-6",
+    "first_batch_qty": 1,
+    "first_batch_basis_ar": "أقل كمية معلنة عند المورد",
+    "batch_cost_egp": 175.0,
+    "gross_margin_pct": -75.0,
+    "gross_margin_pct_high": 60.0,
+    "net": {
+     "net_pct_low": -233.5,
+     "net_pct_high": 15.9,
+     "net_pct_low_if_we_ship": -387.6,
+     "break_even_egp": 522.26,
+     "lines": {
+      "unit_cost": 175.0,
+      "packaging": 40.0,
+      "shipping": 0.0,
+      "channel_commission": 15.0,
+      "ads_per_order": 65.0,
+      "returns": 38.5
+     },
+     "assumptions_ar": "السيناريو الأسوأ: أرخص سعر بيع + أعلى تكلفة + أغلى تغليف + أعلى إعلان + أعلى مرتجع؛ الأفضل العكس. المرتجع محسوب كأن القطعة مش هتتباع تاني (شحن رايح وجاي + التكلفة). الإعلان benchmark من مقال وكالة تسويق مش قياس لحملتنا، والمرتجع متوسط سوق مصر. لو الشحن على العميل استخدم scenario_*_if_customer_ships."
+    },
+    "net_status": "not_viable",
+    "net_status_ar": "صافي سالب",
     "status": "not_viable",
     "status_ar": "مش مجدي",
-    "reason_ar": "الهامش سالب على أرخص سعر في السوق",
     "variants": null,
     "variants_note_ar": null,
-    "audience": {
-     "field": "clothing",
-     "segment_ar": "نساء محجبات 18–45، مصر والخليج",
-     "market": "EG",
-     "evidence_ar": "أمازون مصر: إعلانات عليهم 400+ و300+ شراء في الشهر الماضي في بحث طرحة حجاب",
-     "evidence_source_url": "https://www.amazon.eg/s?k=hijab+scarf",
-     "audience_plan_row": {
-      "who": "people searching in ar-EG, in Arabic; the thing they ask for most is «ملابس»",
-      "queries_seen": 5,
-      "demand_value": 10,
-      "demand_type": "google_suggest_completions",
-      "demand_endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&hl=ar&gl=EG&q=%D9%85%D9%84%D8%A7%D8%A8%D8%B3",
-      "fetched_at": "2026-12-10T10:08:36Z",
-      "read_from": "https://msalah3003-blip.github.io/data/trends/audience_map.json"
+    "audience": null,
+    "supplier": {
+     "name": "Farah (علامة مصرية)",
+     "platform": "farah.eg",
+     "url": "https://farah.eg/en/product/modal-scarf/"
+    },
+    "needs_user_approval": true,
+    "blockers_ar": [
+     "موافقة محمد على المبلغ والجهة قبل أي دفع أو تواصل مع مورد أو حجز تصنيع"
+    ]
+   },
+   {
+    "product_id": "macrame-wall-hanging",
+    "name_ar": "لوحة ماكراميه",
+    "action": "make_first_batch",
+    "spec_ar": "لوحة ماكراميه قطن 40×60 سم بتصميم هندسي أو شمس.",
+    "unit_cost_egp": 250.0,
+    "unit_cost_egp_max": 250.0,
+    "unit_cost_source_url": "https://joumla-eg.com/shop/%d9%85%d9%83%d8%b1%d9%85%d9%8a%d8%a9-%d8%ad%d8%a7%d8%a6%d8%b7",
+    "unit_cost_source_kind": "page_read",
+    "target_price_egp": 350,
+    "target_price_egp_max": 850,
+    "target_price_source_url": "https://crafida.com/ar/products/macrame-wall-hanging",
+    "first_batch_qty": 1,
+    "first_batch_basis_ar": "أقل كمية معلنة عند المورد",
+    "batch_cost_egp": 250.0,
+    "gross_margin_pct": 28.6,
+    "gross_margin_pct_high": 70.6,
+    "net": {
+     "net_pct_low": -60.1,
+     "net_pct_high": 37.9,
+     "net_pct_low_if_we_ship": -104.2,
+     "break_even_egp": 780.67,
+     "lines": {
+      "unit_cost": 250.0,
+      "packaging": 50.0,
+      "shipping": 0.0,
+      "channel_commission": 45.5,
+      "ads_per_order": 160.0,
+      "returns": 55.0
      },
-     "note_ar": "حقل «clothing» في خريطة الجمهور (سوق ar-EG) — من الحقول اللي محرك الجمهور ضافها للمنتجات"
-    }
+     "assumptions_ar": "السيناريو الأسوأ: أرخص سعر بيع + أعلى تكلفة + أغلى تغليف + أعلى إعلان + أعلى مرتجع؛ الأفضل العكس. المرتجع محسوب كأن القطعة مش هتتباع تاني (شحن رايح وجاي + التكلفة). الإعلان benchmark من مقال وكالة تسويق مش قياس لحملتنا، والمرتجع متوسط سوق مصر. لو الشحن على العميل استخدم scenario_*_if_customer_ships."
+    },
+    "net_status": "not_viable",
+    "net_status_ar": "صافي سالب",
+    "status": "viable",
+    "status_ar": "مجدي",
+    "variants": null,
+    "variants_note_ar": null,
+    "audience": null,
+    "supplier": {
+     "name": "Getkhoos",
+     "platform": "getkhoos.com",
+     "url": "https://getkhoos.com/products/m3-star"
+    },
+    "needs_user_approval": true,
+    "blockers_ar": [
+     "موافقة محمد على المبلغ والجهة قبل أي دفع أو تواصل مع مورد أو حجز تصنيع"
+    ]
+   },
+   {
+    "product_id": "olive-oil-soap-bar",
+    "name_ar": "بار صابون زيت زيتون",
+    "action": "make_first_batch",
+    "spec_ar": "بار صابون زيت زيتون 100–125 جرام بريحة واحدة أو اتنين بتغليف ورقي مطبوع.",
+    "unit_cost_egp": 4.3,
+    "unit_cost_egp_max": 4.3,
+    "unit_cost_source_url": "https://www.salons10.com/EG/Cairo/361286583958255/Olive-Oil-Soap-Bars",
+    "unit_cost_source_kind": "page_read",
+    "target_price_egp": 55,
+    "target_price_egp_max": 57,
+    "target_price_source_url": "https://www.jumia.com.eg/nabulsi-shaheen-100-olive-oil-soap-134601205.html",
+    "first_batch_qty": 50,
+    "first_batch_basis_ar": "أقل كمية معلنة عند المورد",
+    "batch_cost_egp": 215.0,
+    "gross_margin_pct": 92.2,
+    "gross_margin_pct_high": 92.2,
+    "net": {
+     "net_pct_low": -125.6,
+     "net_pct_high": -47.5,
+     "net_pct_low_if_we_ship": -405.8,
+     "break_even_egp": 227.82,
+     "lines": {
+      "unit_cost": 4.3,
+      "packaging": 26.7,
+      "shipping": 0.0,
+      "channel_commission": 7.15,
+      "ads_per_order": 85.0,
+      "returns": 0.95
+     },
+     "assumptions_ar": "السيناريو الأسوأ: أرخص سعر بيع + أعلى تكلفة + أغلى تغليف + أعلى إعلان + أعلى مرتجع؛ الأفضل العكس. المرتجع محسوب كأن القطعة مش هتتباع تاني (شحن رايح وجاي + التكلفة). الإعلان benchmark من مقال وكالة تسويق مش قياس لحملتنا، والمرتجع متوسط سوق مصر. لو الشحن على العميل استخدم scenario_*_if_customer_ships."
+    },
+    "net_status": "not_viable",
+    "net_status_ar": "صافي سالب",
+    "status": "viable",
+    "status_ar": "مجدي",
+    "variants": null,
+    "variants_note_ar": null,
+    "audience": null,
+    "supplier": {
+     "name": "صانع صابون في 6 أكتوبر",
+     "platform": "salons10.com",
+     "url": "https://www.salons10.com/EG/Cairo/361286583958255/Olive-Oil-Soap-Bars"
+    },
+    "needs_user_approval": true,
+    "blockers_ar": [
+     "موافقة محمد على المبلغ والجهة قبل أي دفع أو تواصل مع مورد أو حجز تصنيع"
+    ]
+   },
+   {
+    "product_id": "printed-phone-case",
+    "name_ar": "كفر موبايل مطبوع",
+    "action": "make_first_batch",
+    "spec_ar": "كفر TPU مطبوع بتصميم أو صورة لكل موديلات الموبايل الشائعة.",
+    "unit_cost_egp": 130.0,
+    "unit_cost_egp_max": 130.0,
+    "unit_cost_source_url": "https://printlyeg.com/products/phone-case-clear",
+    "unit_cost_source_kind": "page_read",
+    "target_price_egp": 74,
+    "target_price_egp_max": 400,
+    "target_price_source_url": "https://www.jumia.com.eg/catalog/?q=phone%20case",
+    "first_batch_qty": 1,
+    "first_batch_basis_ar": "أقل كمية معلنة عند المورد",
+    "batch_cost_egp": 130.0,
+    "gross_margin_pct": 42.2,
+    "gross_margin_pct_high": 42.2,
+    "net": {
+     "net_pct_low": -253.2,
+     "net_pct_high": 32.2,
+     "net_pct_low_if_we_ship": -461.5,
+     "break_even_egp": 424.83,
+     "lines": {
+      "unit_cost": 130.0,
+      "packaging": 26.7,
+      "shipping": 0.0,
+      "channel_commission": 11.1,
+      "ads_per_order": 65.0,
+      "returns": 28.6
+     },
+     "assumptions_ar": "السيناريو الأسوأ: أرخص سعر بيع + أعلى تكلفة + أغلى تغليف + أعلى إعلان + أعلى مرتجع؛ الأفضل العكس. المرتجع محسوب كأن القطعة مش هتتباع تاني (شحن رايح وجاي + التكلفة). الإعلان benchmark من مقال وكالة تسويق مش قياس لحملتنا، والمرتجع متوسط سوق مصر. لو الشحن على العميل استخدم scenario_*_if_customer_ships."
+    },
+    "net_status": "not_viable",
+    "net_status_ar": "صافي سالب",
+    "status": "viable",
+    "status_ar": "مجدي",
+    "variants": null,
+    "variants_note_ar": null,
+    "audience": null,
+    "supplier": {
+     "name": "Printly Egypt",
+     "platform": "printlyeg.com",
+     "url": "https://printlyeg.com/products/phone-case-clear"
+    },
+    "needs_user_approval": true,
+    "blockers_ar": [
+     "موافقة محمد على المبلغ والجهة قبل أي دفع أو تواصل مع مورد أو حجز تصنيع"
+    ]
+   },
+   {
+    "product_id": "resin-keychain",
+    "name_ar": "ميدالية مفاتيح ريزن",
+    "action": "make_first_batch",
+    "spec_ar": "ميدالية ريزن بحرف أو وردة مجففة بحلقة معدنية.",
+    "unit_cost_egp": 9.8,
+    "unit_cost_egp_max": 11.0,
+    "unit_cost_source_url": "https://gomlaexpress.com/shop/production-raw-materials/fast-resin-imported",
+    "unit_cost_source_kind": "page_read",
+    "target_price_egp": 65,
+    "target_price_egp_max": 180,
+    "target_price_source_url": "https://dokkanfan.com/shop/%d9%85%d9%8a%d8%af%d8%a7%d9%84%d9%8a%d8%a9-%d8%b1%d9%8a%d8%b2%d9%86-2",
+    "first_batch_qty": 1,
+    "first_batch_basis_ar": "أقل كمية معلنة عند المورد",
+    "batch_cost_egp": 11.0,
+    "gross_margin_pct": 83.1,
+    "gross_margin_pct_high": 94.6,
+    "net": {
+     "net_pct_low": -76.7,
+     "net_pct_high": 44.5,
+     "net_pct_low_if_we_ship": -313.8,
+     "break_even_egp": 217.43,
+     "lines": {
+      "unit_cost": 11.0,
+      "packaging": 26.7,
+      "shipping": 0.0,
+      "channel_commission": 9.75,
+      "ads_per_order": 65.0,
+      "returns": 2.42
+     },
+     "assumptions_ar": "السيناريو الأسوأ: أرخص سعر بيع + أعلى تكلفة + أغلى تغليف + أعلى إعلان + أعلى مرتجع؛ الأفضل العكس. المرتجع محسوب كأن القطعة مش هتتباع تاني (شحن رايح وجاي + التكلفة). الإعلان benchmark من مقال وكالة تسويق مش قياس لحملتنا، والمرتجع متوسط سوق مصر. لو الشحن على العميل استخدم scenario_*_if_customer_ships."
+    },
+    "net_status": "not_viable",
+    "net_status_ar": "صافي سالب",
+    "status": "partial",
+    "status_ar": "هامش على تكلفة جزئية",
+    "variants": null,
+    "variants_note_ar": null,
+    "audience": null,
+    "supplier": {
+     "name": "Marketchino",
+     "platform": "marketchino.com",
+     "url": "https://www.marketchino.com/en/resin-flowers-keychain.html"
+    },
+    "needs_user_approval": true,
+    "blockers_ar": [
+     "موافقة محمد على المبلغ والجهة قبل أي دفع أو تواصل مع مورد أو حجز تصنيع"
+    ]
    },
    {
     "product_id": "printed-cushion-cover",
     "name_ar": "كيس مخدة مطبوع",
+    "action": "make_first_batch",
+    "spec_ar": "كيس مخدة 40×40 أو 45×45 قماش مطبوع بسحاب مخفي.",
+    "unit_cost_egp": 380.0,
+    "unit_cost_egp_max": 380.0,
+    "unit_cost_source_url": "https://printlyeg.com/products/cushion-40x40",
+    "unit_cost_source_kind": "page_read",
+    "target_price_egp": 39,
+    "target_price_egp_max": 649,
+    "target_price_source_url": "https://egypt.malaikalinens.com/products/printed-cushion-cover-zig-zag",
+    "first_batch_qty": 1,
+    "first_batch_basis_ar": "أقل كمية معلنة عند المورد",
+    "batch_cost_egp": 380.0,
+    "gross_margin_pct": -18.8,
+    "gross_margin_pct_high": 41.4,
+    "net": {
+     "net_pct_low": -1614.5,
+     "net_pct_high": 1.2,
+     "net_pct_low_if_we_ship": -2009.6,
+     "break_even_egp": 987.06,
+     "lines": {
+      "unit_cost": 380.0,
+      "packaging": 40.0,
+      "shipping": 0.0,
+      "channel_commission": 5.07,
+      "ads_per_order": 160.0,
+      "returns": 83.6
+     },
+     "assumptions_ar": "السيناريو الأسوأ: أرخص سعر بيع + أعلى تكلفة + أغلى تغليف + أعلى إعلان + أعلى مرتجع؛ الأفضل العكس. المرتجع محسوب كأن القطعة مش هتتباع تاني (شحن رايح وجاي + التكلفة). الإعلان benchmark من مقال وكالة تسويق مش قياس لحملتنا، والمرتجع متوسط سوق مصر. لو الشحن على العميل استخدم scenario_*_if_customer_ships."
+    },
+    "net_status": "not_viable",
+    "net_status_ar": "صافي سالب",
     "status": "not_viable",
     "status_ar": "مش مجدي",
-    "reason_ar": "تكلفة الطباعة بالطلب 380 جنيه وأرخص سعر في السوق 320 جنيه — الهامش سالب، فمش مجدي بالمسار ده",
     "variants": null,
     "variants_note_ar": null,
-    "audience": {
-     "field": "home",
-     "segment_ar": "عرايس، ديكور، Airbnb",
-     "market": "EG",
-     "evidence_ar": "أمازون مصر: إعلانات عليهم 50+ شراء في الشهر الماضي في بحث كيس مخدة",
-     "evidence_source_url": "https://www.amazon.eg/s?k=cushion+cover",
-     "audience_plan_row": {
-      "who": "people searching in ar-EG, in Arabic; the thing they ask for most is «المنزلة»",
-      "queries_seen": 15,
-      "demand_value": 30,
-      "demand_type": "google_suggest_completions",
-      "demand_endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&hl=ar&gl=EG&q=%D8%A7%D9%84%D9%85%D9%86%D8%B2%D9%84",
-      "fetched_at": "2026-12-09T16:12:14Z",
-      "read_from": "https://msalah3003-blip.github.io/data/trends/audience_map.json"
+    "audience": null,
+    "supplier": {
+     "name": "Malaika Linens",
+     "platform": "egypt.malaikalinens.com",
+     "url": "https://egypt.malaikalinens.com/products/printed-cushion-cover-zig-zag"
+    },
+    "needs_user_approval": true,
+    "blockers_ar": [
+     "موافقة محمد على المبلغ والجهة قبل أي دفع أو تواصل مع مورد أو حجز تصنيع"
+    ]
+   },
+   {
+    "product_id": "linen-apron",
+    "name_ar": "مريلة مطبخ كتان",
+    "action": "make_first_batch",
+    "spec_ar": "مريلة مطبخ كتان بجيوب وحزام قابل للتعديل بلون واحد.",
+    "unit_cost_egp": 30.0,
+    "unit_cost_egp_max": 30.0,
+    "unit_cost_source_url": "https://joumla-eg.com/shop/%d9%85%d8%b1%d9%8a%d9%84%d8%a9-%d9%85%d8%b7%d8%a8%d8%ae-%d9%82%d9%85%d8%a7%d8%b4%d9%8a%d8%a9",
+    "unit_cost_source_kind": "page_read",
+    "target_price_egp": 150.0,
+    "target_price_egp_max": 250.0,
+    "target_price_source_url": "https://www.prettythings-eg.com/products/pretty-chef-apron",
+    "first_batch_qty": 1,
+    "first_batch_basis_ar": "أقل كمية معلنة عند المورد",
+    "batch_cost_egp": 30.0,
+    "gross_margin_pct": 80.0,
+    "gross_margin_pct_high": 88.0,
+    "net": {
+     "net_pct_low": -70.7,
+     "net_pct_high": 25.2,
+     "net_pct_low_if_we_ship": -173.5,
+     "break_even_egp": 394.0,
+     "lines": {
+      "unit_cost": 30.0,
+      "packaging": 40.0,
+      "shipping": 0.0,
+      "channel_commission": 19.5,
+      "ads_per_order": 160.0,
+      "returns": 6.6
      },
-     "note_ar": "حقل «home» في خريطة الجمهور (سوق ar-EG) — من الحقول اللي محرك الجمهور ضافها للمنتجات"
-    }
+     "assumptions_ar": "السيناريو الأسوأ: أرخص سعر بيع + أعلى تكلفة + أغلى تغليف + أعلى إعلان + أعلى مرتجع؛ الأفضل العكس. المرتجع محسوب كأن القطعة مش هتتباع تاني (شحن رايح وجاي + التكلفة). الإعلان benchmark من مقال وكالة تسويق مش قياس لحملتنا، والمرتجع متوسط سوق مصر. لو الشحن على العميل استخدم scenario_*_if_customer_ships."
+    },
+    "net_status": "not_viable",
+    "net_status_ar": "صافي سالب",
+    "status": "viable",
+    "status_ar": "مجدي",
+    "variants": null,
+    "variants_note_ar": null,
+    "audience": null,
+    "supplier": {
+     "name": "Pretty Things",
+     "platform": "prettythings-eg.com",
+     "url": "https://www.prettythings-eg.com/products/pretty-chef-apron"
+    },
+    "needs_user_approval": true,
+    "blockers_ar": [
+     "موافقة محمد على المبلغ والجهة قبل أي دفع أو تواصل مع مورد أو حجز تصنيع"
+    ]
+   },
+   {
+    "product_id": "montessori-busy-board",
+    "name_ar": "لوح مونتيسوري خشب",
+    "action": "make_first_batch",
+    "spec_ar": "لوح أنشطة خشب 40×60 سم بأقفال ومفاتيح وعجلات وأرقام.",
+    "unit_cost_egp": 269.0,
+    "unit_cost_egp_max": 373.0,
+    "unit_cost_source_url": "https://foxgroup-egy.com/product/%d9%84%d9%88%d8%ad-%d8%b4%d9%8a%d8%a8%d9%88%d8%b1%d8%af-1-22-%d8%b9%d8%b1%d8%b62-80-%d9%85%d8%aa%d8%b1-%d8%b7%d9%88%d9%84",
+    "unit_cost_source_kind": "page_read",
+    "target_price_egp": 400,
+    "target_price_egp_max": 2100,
+    "target_price_source_url": "https://www.jumia.com.eg/catalog/?q=montessori%20busy%20board",
+    "first_batch_qty": 1,
+    "first_batch_basis_ar": "أقل كمية معلنة عند المورد",
+    "batch_cost_egp": 373.0,
+    "gross_margin_pct": 6.8,
+    "gross_margin_pct_high": 87.2,
+    "net": {
+     "net_pct_low": -76.3,
+     "net_pct_high": 69.1,
+     "net_pct_low_if_we_ship": -114.8,
+     "break_even_egp": 949.52,
+     "lines": {
+      "unit_cost": 373.0,
+      "packaging": 50.0,
+      "shipping": 0.0,
+      "channel_commission": 40.0,
+      "ads_per_order": 160.0,
+      "returns": 82.06
+     },
+     "assumptions_ar": "السيناريو الأسوأ: أرخص سعر بيع + أعلى تكلفة + أغلى تغليف + أعلى إعلان + أعلى مرتجع؛ الأفضل العكس. المرتجع محسوب كأن القطعة مش هتتباع تاني (شحن رايح وجاي + التكلفة). الإعلان benchmark من مقال وكالة تسويق مش قياس لحملتنا، والمرتجع متوسط سوق مصر. لو الشحن على العميل استخدم scenario_*_if_customer_ships."
+    },
+    "net_status": "not_viable",
+    "net_status_ar": "صافي سالب",
+    "status": "partial",
+    "status_ar": "هامش على تكلفة جزئية",
+    "variants": null,
+    "variants_note_ar": null,
+    "audience": null,
+    "supplier": {
+     "name": "Tutoy (نجار واستورجي)",
+     "platform": "tutoy.naggar-and-estorgy.com",
+     "url": "https://tutoy.naggar-and-estorgy.com/product/product"
+    },
+    "needs_user_approval": true,
+    "blockers_ar": [
+     "موافقة محمد على المبلغ والجهة قبل أي دفع أو تواصل مع مورد أو حجز تصنيع"
+    ]
+   },
+   {
+    "product_id": "satin-scrunchie-set",
+    "name_ar": "طقم سكرانشي ساتان",
+    "action": "make_first_batch",
+    "spec_ar": "طقم 3 سكرانشي ساتان بمقاسات مختلفة في علبة صغيرة.",
+    "unit_cost_egp": 8.2,
+    "unit_cost_egp_max": 8.2,
+    "unit_cost_source_url": "https://texly.org/fabric-tx-032-armani-satin.html?lang=en",
+    "unit_cost_source_kind": "page_read",
+    "target_price_egp": 60,
+    "target_price_egp_max": 169,
+    "target_price_source_url": "https://hairlabcairo.com/products/satin-scrunchies-set-of-3",
+    "first_batch_qty": 1,
+    "first_batch_basis_ar": "أقل كمية معلنة عند المورد",
+    "batch_cost_egp": 8.2,
+    "gross_margin_pct": 86.3,
+    "gross_margin_pct_high": 95.1,
+    "net": {
+     "net_pct_low": -84.5,
+     "net_pct_high": 42.9,
+     "net_pct_low_if_we_ship": -341.3,
+     "break_even_egp": 212.54,
+     "lines": {
+      "unit_cost": 8.2,
+      "packaging": 26.7,
+      "shipping": 0.0,
+      "channel_commission": 9.0,
+      "ads_per_order": 65.0,
+      "returns": 1.8
+     },
+     "assumptions_ar": "السيناريو الأسوأ: أرخص سعر بيع + أعلى تكلفة + أغلى تغليف + أعلى إعلان + أعلى مرتجع؛ الأفضل العكس. المرتجع محسوب كأن القطعة مش هتتباع تاني (شحن رايح وجاي + التكلفة). الإعلان benchmark من مقال وكالة تسويق مش قياس لحملتنا، والمرتجع متوسط سوق مصر. لو الشحن على العميل استخدم scenario_*_if_customer_ships."
+    },
+    "net_status": "not_viable",
+    "net_status_ar": "صافي سالب",
+    "status": "partial",
+    "status_ar": "هامش على تكلفة جزئية",
+    "variants": null,
+    "variants_note_ar": null,
+    "audience": null,
+    "supplier": {
+     "name": "Ward Ballady",
+     "platform": "wardballady.com",
+     "url": "https://wardballady.com/products/satin-scrunchie-set"
+    },
+    "needs_user_approval": true,
+    "blockers_ar": [
+     "موافقة محمد على المبلغ والجهة قبل أي دفع أو تواصل مع مورد أو حجز تصنيع"
+    ]
+   },
+   {
+    "product_id": "printed-cotton-tshirt",
+    "name_ar": "تيشيرت قطن مطبوع",
+    "action": "make_first_batch",
+    "spec_ar": "تيشيرت قطن 180 جرام مطبوع وجه واحد بتصميم أصلي.",
+    "unit_cost_egp": 320.0,
+    "unit_cost_egp_max": 340.0,
+    "unit_cost_source_url": "https://neatelitefashion.com/products/white-cotton-basic-c-01-ws",
+    "unit_cost_source_kind": "page_read",
+    "target_price_egp": 505,
+    "target_price_egp_max": 655,
+    "target_price_source_url": "https://printlyeg.com/products/regular-t-shirt",
+    "first_batch_qty": 3,
+    "first_batch_basis_ar": "أقل كمية معلنة عند المورد",
+    "batch_cost_egp": 1020.0,
+    "gross_margin_pct": 32.7,
+    "gross_margin_pct_high": 51.1,
+    "net": {
+     "net_pct_low": -17.9,
+     "net_pct_high": 17.4,
+     "net_pct_low_if_we_ship": -48.4,
+     "break_even_egp": 809.83,
+     "lines": {
+      "unit_cost": 340.0,
+      "packaging": 40.0,
+      "shipping": 0.0,
+      "channel_commission": 75.75,
+      "ads_per_order": 65.0,
+      "returns": 74.8
+     },
+     "assumptions_ar": "السيناريو الأسوأ: أرخص سعر بيع + أعلى تكلفة + أغلى تغليف + أعلى إعلان + أعلى مرتجع؛ الأفضل العكس. المرتجع محسوب كأن القطعة مش هتتباع تاني (شحن رايح وجاي + التكلفة). الإعلان benchmark من مقال وكالة تسويق مش قياس لحملتنا، والمرتجع متوسط سوق مصر. لو الشحن على العميل استخدم scenario_*_if_customer_ships."
+    },
+    "net_status": "not_viable",
+    "net_status_ar": "صافي سالب",
+    "status": "viable",
+    "status_ar": "مجدي",
+    "variants": null,
+    "variants_note_ar": null,
+    "audience": null,
+    "supplier": {
+     "name": "Printly Egypt",
+     "platform": "printlyeg.com",
+     "url": "https://printlyeg.com/products/regular-t-shirt"
+    },
+    "needs_user_approval": true,
+    "blockers_ar": [
+     "موافقة محمد على المبلغ والجهة قبل أي دفع أو تواصل مع مورد أو حجز تصنيع"
+    ]
+   },
+   {
+    "product_id": "stainless-name-necklace",
+    "name_ar": "سلسلة بالاسم ستانلس",
+    "action": "make_first_batch",
+    "spec_ar": "سلسلة ستانلس 316 باسم مقصوص ليزر بطول 40–45 سم.",
+    "unit_cost_egp": 75.0,
+    "unit_cost_egp_max": 150.0,
+    "unit_cost_source_url": "https://joumla-eg.com/shop/%d8%b3%d9%84%d8%b3%d9%84%d9%87-%d8%b3%d8%aa%d8%a7%d9%86%d9%84%d8%b3-%d8%a7%d8%b5%d9%84%d9%8a-%d8%b9%d9%8a%d8%a7%d8%b1-316",
+    "unit_cost_source_kind": "search_excerpt",
+    "target_price_egp": 199,
+    "target_price_egp_max": 920,
+    "target_price_source_url": "https://naggatsilver.com/products/personalized-necklace-name",
+    "first_batch_qty": 1,
+    "first_batch_basis_ar": "أقل كمية معلنة عند المورد",
+    "batch_cost_egp": 150.0,
+    "gross_margin_pct": 57.1,
+    "gross_margin_pct_high": 91.8,
+    "net": {
+     "net_pct_low": -53.0,
+     "net_pct_high": 68.9,
+     "net_pct_low_if_we_ship": -130.5,
+     "break_even_egp": 459.69,
+     "lines": {
+      "unit_cost": 150.0,
+      "packaging": 26.7,
+      "shipping": 0.0,
+      "channel_commission": 29.85,
+      "ads_per_order": 65.0,
+      "returns": 33.0
+     },
+     "assumptions_ar": "السيناريو الأسوأ: أرخص سعر بيع + أعلى تكلفة + أغلى تغليف + أعلى إعلان + أعلى مرتجع؛ الأفضل العكس. المرتجع محسوب كأن القطعة مش هتتباع تاني (شحن رايح وجاي + التكلفة). الإعلان benchmark من مقال وكالة تسويق مش قياس لحملتنا، والمرتجع متوسط سوق مصر. لو الشحن على العميل استخدم scenario_*_if_customer_ships."
+    },
+    "net_status": "not_viable",
+    "net_status_ar": "صافي سالب",
+    "status": "partial",
+    "status_ar": "هامش على تكلفة جزئية",
+    "variants": null,
+    "variants_note_ar": null,
+    "audience": null,
+    "supplier": {
+     "name": "Naggat Silver",
+     "platform": "naggatsilver.com",
+     "url": "https://naggatsilver.com/products/personalized-necklace-name"
+    },
+    "needs_user_approval": true,
+    "blockers_ar": [
+     "موافقة محمد على المبلغ والجهة قبل أي دفع أو تواصل مع مورد أو حجز تصنيع"
+    ]
    }
   ],
   "needs_data_items": []
- }
+ },
+ "ranking_net": [
+  {
+   "rank": 1,
+   "product_id": "crochet-baby-set",
+   "name_ar": "طقم بيبي كروشيه",
+   "net_low": 29.1,
+   "net_high": 78.9,
+   "gross_low": 73.3,
+   "net_status": "viable",
+   "net_status_ar": "صافي مجدي"
+  },
+  {
+   "rank": 2,
+   "product_id": "scented-soy-candle",
+   "name_ar": "شمعة صويا معطرة",
+   "net_low": 11.3,
+   "net_high": 30.0,
+   "gross_low": 68.5,
+   "net_status": "thin",
+   "net_status_ar": "صافي ضعيف"
+  },
+  {
+   "rank": 3,
+   "product_id": "evil-eye-bracelet",
+   "name_ar": "إسوارة خرز عين زرقاء",
+   "net_low": 5.6,
+   "net_high": 53.0,
+   "gross_low": 72.5,
+   "net_status": "thin",
+   "net_status_ar": "صافي ضعيف"
+  },
+  {
+   "rank": 4,
+   "product_id": "prayer-mat",
+   "name_ar": "سجادة صلاة",
+   "net_low": 2.4,
+   "net_high": 69.5,
+   "gross_low": 79.9,
+   "net_status": "thin",
+   "net_status_ar": "صافي ضعيف"
+  },
+  {
+   "rank": 5,
+   "product_id": "printed-cotton-tshirt",
+   "name_ar": "تيشيرت قطن مطبوع",
+   "net_low": -17.9,
+   "net_high": 17.4,
+   "gross_low": 32.7,
+   "net_status": "not_viable",
+   "net_status_ar": "صافي سالب"
+  },
+  {
+   "rank": 6,
+   "product_id": "linen-sheet-set",
+   "name_ar": "طقم ملاءات كتان",
+   "net_low": -25.6,
+   "net_high": 69.9,
+   "gross_low": 31.4,
+   "net_status": "not_viable",
+   "net_status_ar": "صافي سالب"
+  },
+  {
+   "rank": 7,
+   "product_id": "cotton-tote-bag",
+   "name_ar": "شنطة قماش تويت مطبوعة",
+   "net_low": -27.3,
+   "net_high": 6.8,
+   "gross_low": 51.0,
+   "net_status": "not_viable",
+   "net_status_ar": "صافي سالب"
+  },
+  {
+   "rank": 8,
+   "product_id": "leather-cardholder",
+   "name_ar": "محفظة كروت جلد",
+   "net_low": -45.3,
+   "net_high": 37.7,
+   "gross_low": 37.8,
+   "net_status": "not_viable",
+   "net_status_ar": "صافي سالب"
+  },
+  {
+   "rank": 9,
+   "product_id": "stainless-name-necklace",
+   "name_ar": "سلسلة بالاسم ستانلس",
+   "net_low": -53.0,
+   "net_high": 68.9,
+   "gross_low": 57.1,
+   "net_status": "not_viable",
+   "net_status_ar": "صافي سالب"
+  },
+  {
+   "rank": 10,
+   "product_id": "macrame-wall-hanging",
+   "name_ar": "لوحة ماكراميه",
+   "net_low": -60.1,
+   "net_high": 37.9,
+   "gross_low": 28.6,
+   "net_status": "not_viable",
+   "net_status_ar": "صافي سالب"
+  },
+  {
+   "rank": 11,
+   "product_id": "egyptian-cotton-towel-set",
+   "name_ar": "طقم فوط قطن مصري",
+   "net_low": -69.6,
+   "net_high": 72.1,
+   "gross_low": -108.0,
+   "net_status": "not_viable",
+   "net_status_ar": "صافي سالب"
+  },
+  {
+   "rank": 12,
+   "product_id": "linen-apron",
+   "name_ar": "مريلة مطبخ كتان",
+   "net_low": -70.7,
+   "net_high": 25.2,
+   "gross_low": 80.0,
+   "net_status": "not_viable",
+   "net_status_ar": "صافي سالب"
+  },
+  {
+   "rank": 13,
+   "product_id": "montessori-busy-board",
+   "name_ar": "لوح مونتيسوري خشب",
+   "net_low": -76.3,
+   "net_high": 69.1,
+   "gross_low": 6.8,
+   "net_status": "not_viable",
+   "net_status_ar": "صافي سالب"
+  },
+  {
+   "rank": 14,
+   "product_id": "resin-keychain",
+   "name_ar": "ميدالية مفاتيح ريزن",
+   "net_low": -76.7,
+   "net_high": 44.5,
+   "gross_low": 83.1,
+   "net_status": "not_viable",
+   "net_status_ar": "صافي سالب"
+  },
+  {
+   "rank": 15,
+   "product_id": "satin-scrunchie-set",
+   "name_ar": "طقم سكرانشي ساتان",
+   "net_low": -84.5,
+   "net_high": 42.9,
+   "gross_low": 86.3,
+   "net_status": "not_viable",
+   "net_status_ar": "صافي سالب"
+  },
+  {
+   "rank": 16,
+   "product_id": "ceramic-mug",
+   "name_ar": "مج سيراميك مطبوع",
+   "net_low": -104.8,
+   "net_high": -8.7,
+   "gross_low": 4.0,
+   "net_status": "not_viable",
+   "net_status_ar": "صافي سالب"
+  },
+  {
+   "rank": 17,
+   "product_id": "olive-oil-soap-bar",
+   "name_ar": "بار صابون زيت زيتون",
+   "net_low": -125.6,
+   "net_high": -47.5,
+   "gross_low": 92.2,
+   "net_status": "not_viable",
+   "net_status_ar": "صافي سالب"
+  },
+  {
+   "rank": 18,
+   "product_id": "modal-hijab-scarf",
+   "name_ar": "طرحة مودال",
+   "net_low": -233.5,
+   "net_high": 15.9,
+   "gross_low": -75.0,
+   "net_status": "not_viable",
+   "net_status_ar": "صافي سالب"
+  },
+  {
+   "rank": 19,
+   "product_id": "printed-phone-case",
+   "name_ar": "كفر موبايل مطبوع",
+   "net_low": -253.2,
+   "net_high": 32.2,
+   "gross_low": 42.2,
+   "net_status": "not_viable",
+   "net_status_ar": "صافي سالب"
+  },
+  {
+   "rank": 20,
+   "product_id": "printed-cushion-cover",
+   "name_ar": "كيس مخدة مطبوع",
+   "net_low": -1614.5,
+   "net_high": 1.2,
+   "gross_low": -18.8,
+   "net_status": "not_viable",
+   "net_status_ar": "صافي سالب"
+  }
+ ]
 }
