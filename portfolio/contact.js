@@ -120,7 +120,16 @@ window.OW_CONTACT = [
     '<p class="cfast">' + L.fast + '</p>' +
     '<p class="cmsg" role="status" aria-live="polite"></p></fieldset>';
   var note = host.querySelector("[data-contact-note]");
-  if (note) { host.insertBefore(form, note); } else { host.appendChild(form); }
+  if (note) {
+    /* The note under the buttons is the no-JavaScript fallback ("use GitHub, or the
+     * services page"). With the form on the page it reads like the form is not the
+     * way to get in touch, so it is hidden here; a visitor without JavaScript never
+     * runs this file and still sees it. */
+    host.insertBefore(form, note);
+    note.hidden = true;
+  } else {
+    host.appendChild(form);
+  }
 
   var out = form.querySelector(".cmsg");
   var btn = form.querySelector("button");
