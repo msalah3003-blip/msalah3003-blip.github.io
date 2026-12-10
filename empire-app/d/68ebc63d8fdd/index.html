@@ -19,7 +19,7 @@
   .row{display:flex;justify-content:space-between;gap:12px;padding:7px 0;border-top:1px solid var(--line);align-items:baseline}
   .row:first-child{border-top:0}
   .row b{font-size:15px}
-  code{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:12.5px;word-break:break-all;color:#cfe3ff}
+  code{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:12.5px;word-break:break-all;color:#cfe3ff;direction:ltr;display:block;text-align:left;unicode-bidi:isolate}
   .dl{display:block;text-align:center;background:linear-gradient(180deg,#1b8f6a,#127a58);color:#fff;text-decoration:none;font-weight:700;font-size:18px;padding:17px;border-radius:16px;margin:6px 0 4px}
   .dl[aria-disabled="true"]{background:#2a3446;color:#8fa1bb;pointer-events:none}
   ol{margin:6px 0 0;padding-inline-start:20px}
@@ -42,6 +42,7 @@
 
   <a class="dl" id="dl" href="#" aria-disabled="true">تحميل التطبيق</a>
   <div class="mut" id="note">بقرأ بيانات آخر نسخة…</div>
+  <div id="alt" style="display:none;margin-top:6px"><div class="k" style="text-align:center">لو الزرار مش بيفتح، انسخ اللينك ده</div><code id="altu" dir="ltr"></code></div>
 
   <div class="card" style="margin-top:14px">
     <b>خطوات التثبيت</b>
@@ -76,7 +77,7 @@
     var a=document.getElementById('dl');
     a.href=j.url;a.setAttribute('aria-disabled','false');
     a.setAttribute('download','');
-    document.getElementById('note').textContent='لو الزرار مش بيفتح، انسخ اللينك ده: '+j.url;
+    document.getElementById('note').textContent='';document.getElementById('alt').style.display='block';document.getElementById('altu').textContent=j.url;
   }).catch(function(e){
     document.getElementById('ver').textContent='مش متاح';
     document.getElementById('note').textContent='تعذرت قراءة ملف آخر نسخة ('+e.message+'). مش بعرض رقم قديم مكانه — جرّب تحديث الصفحة.';
