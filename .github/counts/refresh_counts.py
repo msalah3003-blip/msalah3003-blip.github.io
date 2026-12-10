@@ -206,7 +206,7 @@ def main():
         wp = None
         errors.append("wordpress: %s" % e)
     if not errors:
-        values["articles"] = str(total + wp)
+        values["articles"] = str(total)  # Blogger only: the label names the 19 blogs, WordPress is counted separately
         values["blogs"] = str(len(BLOGGER))  # the label says Blogger, so the WordPress site is not counted here
 
     # channels and videos: one read per channel, written by the app
