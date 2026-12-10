@@ -62,7 +62,11 @@
   .contact p{color:#c9dcda; font-size:14.5px; margin:0 0 16px}
   .cbtns{display:flex; flex-wrap:wrap; gap:10px}
   .cnote{color:#9fb8b4; font-size:13.5px; margin:14px 0 0; max-width:34em}
-  .cbtn{background:rgba(255,255,255,.09); border:1px solid rgba(143,211,203,.28); color:#eaf5f3; border-radius:10px; padding:10px 16px; font-size:14.5px; font-weight:600; text-decoration:none}
+  .cbtn{display:inline-flex; align-items:center; gap:7px; background:rgba(255,255,255,.09); border:1px solid rgba(143,211,203,.28); color:#eaf5f3; border-radius:10px; padding:10px 16px; font-size:14.5px; font-weight:600; text-decoration:none}
+  .cchannels{display:contents}
+  .cbtn svg{width:17px; height:17px; flex:0 0 auto}
+  .cchannels .cbtn{background:#12857d; border-color:#12857d; color:#fff}
+  .cchannels .cbtn:hover{background:#0f736c; border-color:#0f736c}
   .cbtn:hover{background:rgba(255,255,255,.16); text-decoration:none}
   /* portrait */
   .hero-top{display:flex; align-items:center; gap:14px; margin:0 0 14px}
@@ -182,7 +186,7 @@
     <h2>Contact</h2>
     <p>Available for design and engineering work, Arabic content production, and publishing systems.</p>
     <div class="cbtns">
-      <a class="cbtn primary" data-contact hidden></a>
+      <span class="cchannels" data-contact hidden></span>
       <a class="cbtn" href="/portfolio/services/en/">Design services</a>
       <a class="cbtn" href="cv.pdf">CV (PDF)</a>
       <a class="cbtn" href="https://github.com/msalah3003-blip">GitHub</a>
