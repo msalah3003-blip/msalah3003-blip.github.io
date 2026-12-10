@@ -353,7 +353,8 @@ def reprint_pdfs_and_stage():
                     os.remove(src)
     else:
         print("no Chrome here: the PDFs are left alone and stay at their previous figures", file=sys.stderr)
-    files = ["portfolio/index.html", "portfolio/en/index.html"]
+    files = ["portfolio/index.html", "portfolio/en/index.html",
+             "portfolio/cv-print.html", "portfolio/cv-print-ar.html"]
     if chrome and not errors:
         files += [pdf for _, pdf, _ in PDFS]
     try:
