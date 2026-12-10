@@ -238,3 +238,10 @@
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
   root.OW_I18N = api;
 })(typeof globalThis !== 'undefined' ? globalThis : this);
+
+
+/* page counter: first-party call to the ONE WORLD worker, one per page load */
+(function(){try{var api=window.OW_I18N||{},p=location.pathname.split("/").filter(Boolean),s=(p[0]||"").toLowerCase();
+if((s==="akhbar"||s==="awraq"||s==="shop"||s==="namazij")&&!(api.isBot&&api.isBot(navigator))){
+var l=(api.pageLang?api.pageLang(document):(document.documentElement.lang||"ar")).slice(0,2);
+fetch("https://one-world.m-salah3003.workers.dev/pv?s="+s+"&p="+encodeURIComponent(location.pathname)+"&l="+l+"&r="+encodeURIComponent(document.referrer),{mode:"no-cors",keepalive:true}).catch(function(){})}}catch(e){}})();
