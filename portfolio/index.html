@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="ar" dir="rtl">
+<html lang="ar" dir="rtl" class="pg-portfolio">
 <head>
 <link rel="canonical" href="https://msalah3003-blip.github.io/portfolio/">
 
@@ -12,99 +12,7 @@
 <meta property="og:title" content="محمد صلاح — ملف الأعمال · عالم واحد">
 <meta property="og:description" content="ملف أعمال محمد صلاح: قنوات يوتيوب ومدونات ومواقع في العلوم والتاريخ واللغة والتقنية وقصص الأطفال، وخط نشر آلي يديرها.">
 <meta property="og:image" content="https://msalah3003-blip.github.io/assets/brand/social-card-1200x630.png">
-<style>
-  :root{
-    --ink:#0e1a1c; --deep:#0b2b2c; --deep2:#0f3b3c; --teal:#12857d; --teal-l:#8fd3cb;
-    --paper:#fbfaf7; --card:#ffffff; --line:#e3e7e3; --muted:#5d6b6b; --sand:#f3f1ea;
-  }
-  *{box-sizing:border-box}
-  html{-webkit-text-size-adjust:100%}
-  body{
-    margin:0; background:var(--paper); color:var(--ink);
-    font-family:system-ui,-apple-system,"Segoe UI","Noto Sans Arabic",Tahoma,Arial,sans-serif;
-    font-size:16px; line-height:1.65;
-  }
-  a{color:var(--teal); text-decoration:none}
-  a:hover{text-decoration:underline}
-  .wrap{max-width:760px; margin:0 auto; padding:0 20px}
-
-  /* hero */
-  header{background:linear-gradient(160deg,#0b2b2c 0%,#103c3d 60%,#0d3334 100%); color:#fff; padding:44px 0 34px}
-  .hero-top{display:flex; align-items:center; gap:14px; margin:0 0 14px}
-  .avatar{width:74px; height:74px; border-radius:50%; object-fit:cover; object-position:50% 18%; border:2px solid rgba(143,211,203,.5); flex:0 0 auto}
-  .eyebrow{font-size:13px; letter-spacing:.08em; color:var(--teal-l); margin:0 0 6px}
-  h1{font-size:clamp(22px,5.9vw,38px); line-height:1.18; text-wrap:balance; margin:0 0 10px; font-weight:800; letter-spacing:-.5px}
-  .sub{font-size:clamp(15px,4vw,17.5px); color:#d7e6e3; margin:0 0 18px; max-width:36em}
-  .meta{font-size:13.5px; color:#9fb8b4; margin:0 0 22px; display:flex; flex-wrap:wrap; gap:4px 0}
-  .meta span{white-space:nowrap}
-  .meta .sep{padding:0 8px; color:#5e7a76}
-  .meta a{color:#cfe6e2}
-  .stats{display:grid; grid-template-columns:repeat(2,1fr); gap:10px; margin:0}
-  .stat{background:rgba(255,255,255,.06); border:1px solid rgba(143,211,203,.22); border-radius:12px; padding:12px 14px}
-  .stat b{display:block; font-size:22px; line-height:1.2; color:#fff; font-weight:800}
-  .stat i{font-style:normal; font-size:12.5px; color:#a9c6c1}
-
-  /* sections */
-  section{padding:34px 0 6px}
-  h2{font-size:clamp(19px,4.6vw,23px); margin:0 0 6px; font-weight:800; letter-spacing:-.2px}
-  .lede{color:var(--muted); font-size:14.5px; margin:0 0 18px}
-
-  /* field cards */
-  .fields{display:grid; gap:10px}
-  .field{background:var(--card); border:1px solid var(--line); border-radius:14px; padding:14px 16px}
-  .field .fnum{font-size:11.5px; color:var(--teal); font-weight:700; letter-spacing:.06em}
-  .field h3{font-size:16.5px; margin:2px 0 4px; font-weight:700; line-height:1.35}
-  .field .where{font-size:13.5px; color:var(--muted); margin:0 0 10px}
-  .field .where b{color:#33403f; font-weight:600}
-  .field .where .nw{white-space:nowrap}
-  .field .where b{white-space:nowrap}
-  .tags{display:flex; flex-wrap:wrap; gap:7px}
-  .tag{font-size:12.5px; border:1px solid #d5e2df; background:#f6faf9; color:#1d5751; border-radius:999px; padding:3px 10px}
-  .tag.link{border-color:var(--teal); background:#eef7f5}
-  .tag.link:hover{background:#e2f1ee; text-decoration:none}
-
-  /* sites */
-  .sites{display:grid; grid-template-columns:1fr; gap:8px; font-size:14.5px}
-  .site{display:flex; justify-content:space-between; gap:10px; padding:9px 0; border-bottom:1px solid var(--line)}
-  .site span{color:var(--muted); font-size:12.8px; white-space:nowrap}
-
-  /* system */
-  .sys{display:grid; gap:10px}
-  .syscard{background:var(--sand); border-radius:14px; padding:16px}
-  .syscard h3{margin:0 0 4px; font-size:16px; font-weight:700}
-  .syscard p{margin:0; font-size:14.3px; color:#46524f}
-
-  /* contact */
-  .contact{background:var(--deep); color:#fff; margin-top:34px; padding:34px 0 30px}
-  .contact h2{color:#fff}
-  .contact p{color:#c9dcda; font-size:14.5px; margin:0 0 16px}
-  .cbtns{display:flex; flex-wrap:wrap; gap:10px}
-  .cnote{color:#9fb8b4; font-size:13.5px; margin:14px 0 0; max-width:34em}
-  .cbtn{display:inline-flex; align-items:center; gap:7px; background:rgba(255,255,255,.09); border:1px solid rgba(143,211,203,.28); color:#eaf5f3; border-radius:10px; padding:10px 16px; font-size:14.5px; font-weight:600}
-  .cchannels{display:contents}
-  .cbtn svg{width:17px; height:17px; flex:0 0 auto}
-  .cchannels .cbtn{background:#12857d; border-color:#12857d; color:#fff}
-  .cchannels .cbtn:hover{background:#0f736c; border-color:#0f736c}
-  .cbtn:hover{background:rgba(255,255,255,.16); text-decoration:none}
-  footer{background:#081f20; color:#7d9691; font-size:12.5px; padding:16px 0 22px}
-  footer .wrap{display:flex; justify-content:space-between; gap:12px; flex-wrap:wrap}
-
-  @media (min-width:700px){
-    .avatar{width:104px; height:104px}
-    .stats{grid-template-columns:repeat(4,1fr)}
-    .fields{grid-template-columns:1fr 1fr}
-    .sites{grid-template-columns:1fr 1fr; column-gap:26px}
-    .sys{grid-template-columns:1fr 1fr 1fr}
-  }
-
-  /* selected work */
-  .work{display:grid; gap:10px}
-  .item{background:var(--card); border:1px solid var(--line); border-radius:14px; padding:14px 16px}
-  .kind{font-size:11.5px; color:var(--teal); font-weight:700; letter-spacing:.06em}
-  .item h3{font-size:16.5px; margin:2px 0 6px; line-height:1.4}
-  .item p{font-size:13.5px; color:var(--muted); margin:0 0 8px}
-  .item a{font-size:13.5px; color:var(--teal); font-weight:700; text-decoration:none}
-</style>
+<link rel="stylesheet" href="/assets/css/estate.css?v=8ef8b261">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "@id": "https://msalah3003-blip.github.io/portfolio/#webpage", "url": "https://msalah3003-blip.github.io/portfolio/", "name": "محمد صلاح — ملف الأعمال · عالم واحد", "inLanguage": "ar", "isPartOf": {"@id": "https://msalah3003-blip.github.io/#website"}, "publisher": {"@id": "https://msalah3003-blip.github.io/#org"}, "description": "ملف أعمال محمد صلاح: قنوات يوتيوب ومدونات ومواقع في العلوم والتاريخ واللغة والتقنية وقصص الأطفال، وخط نشر آلي يديرها."}</script>
 </head>
 <body>

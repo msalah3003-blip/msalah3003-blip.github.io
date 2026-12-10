@@ -1,0 +1,124 @@
+/* عالم واحد · أنماط مشتركة لصفحتي نبض الترند وملف الأعمال.
+   كل ورقة محصورة تحت كلاس على عنصر html، فالصفحتين بيتشاركوا نفس الملف من غير تعارض. */
+
+/* نبض الترند · .pg-trends */
+
+.pg-trends{--ink:#1b1b1b;--mute:#6b6b6b;--line:#e3ded4;--bg:#fbf9f4;--accent:#7a1f2b}
+.pg-trends *{box-sizing:border-box}
+.pg-trends body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 -apple-system,"Segoe UI",Tahoma,Arial,sans-serif}
+.pg-trends .wrap{max-width:880px;margin:0 auto;padding:28px 20px 64px}
+.pg-trends header.top{border-bottom:1px solid var(--line);margin-bottom:24px;padding-bottom:14px}
+.pg-trends h1{font-size:26px;margin:0 0 6px}
+.pg-trends .lead{color:var(--mute);margin:0}
+.pg-trends .stamp{font-size:13px;color:var(--mute);margin-top:10px}
+.pg-trends .stamp b{color:var(--ink);font-weight:600}
+.pg-trends h2{font-size:18px;margin:30px 0 10px}
+.pg-trends ol.items{list-style:none;padding:0;margin:0;border-top:1px solid var(--line)}
+.pg-trends ol.items li{display:grid;grid-template-columns:38px 1fr auto;gap:10px;padding:12px 0;border-bottom:1px solid var(--line)}
+.pg-trends .rk{color:var(--accent);font-weight:700;font-variant-numeric:tabular-nums}
+.pg-trends .ti{font-weight:600}
+.pg-trends .meta{font-size:13px;color:var(--mute);margin-top:3px}
+.pg-trends .score{font-variant-numeric:tabular-nums;font-weight:700;text-align:left;white-space:nowrap}
+.pg-trends .tag{display:inline-block;font-size:12px;border:1px solid var(--line);border-radius:999px;padding:0 8px;margin-inline-end:6px;color:var(--mute)}
+.pg-trends .flag{color:var(--accent);border-color:var(--accent)}
+.pg-trends .note{font-size:13px;color:var(--mute);background:#fff;border:1px solid var(--line);border-radius:8px;padding:10px 12px}
+.pg-trends .err{color:var(--accent)}
+.pg-trends .stale{background:#fff4f2;border:1px solid var(--accent);color:var(--accent);border-radius:8px;padding:12px 14px;margin:0 0 18px;font-size:14px}
+.pg-trends .stale b{color:var(--accent)}
+.pg-trends a{color:var(--accent)}
+
+
+/* ملف الأعمال · .pg-portfolio */
+
+  .pg-portfolio{
+    --ink:#0e1a1c; --deep:#0b2b2c; --deep2:#0f3b3c; --teal:#12857d; --teal-l:#8fd3cb;
+    --paper:#fbfaf7; --card:#ffffff; --line:#e3e7e3; --muted:#5d6b6b; --sand:#f3f1ea;
+  }
+  .pg-portfolio *{box-sizing:border-box}
+  .pg-portfolio{-webkit-text-size-adjust:100%}
+  .pg-portfolio body{
+    margin:0; background:var(--paper); color:var(--ink);
+    font-family:system-ui,-apple-system,"Segoe UI","Noto Sans Arabic",Tahoma,Arial,sans-serif;
+    font-size:16px; line-height:1.65;
+  }
+  .pg-portfolio a{color:var(--teal); text-decoration:none}
+  .pg-portfolio a:hover{text-decoration:underline}
+  .pg-portfolio .wrap{max-width:760px; margin:0 auto; padding:0 20px}
+
+  
+  .pg-portfolio header{background:linear-gradient(160deg,#0b2b2c 0%,#103c3d 60%,#0d3334 100%); color:#fff; padding:44px 0 34px}
+  .pg-portfolio .hero-top{display:flex; align-items:center; gap:14px; margin:0 0 14px}
+  .pg-portfolio .avatar{width:74px; height:74px; border-radius:50%; object-fit:cover; object-position:50% 18%; border:2px solid rgba(143,211,203,.5); flex:0 0 auto}
+  .pg-portfolio .eyebrow{font-size:13px; letter-spacing:.08em; color:var(--teal-l); margin:0 0 6px}
+  .pg-portfolio h1{font-size:clamp(22px,5.9vw,38px); line-height:1.18; text-wrap:balance; margin:0 0 10px; font-weight:800; letter-spacing:-.5px}
+  .pg-portfolio .sub{font-size:clamp(15px,4vw,17.5px); color:#d7e6e3; margin:0 0 18px; max-width:36em}
+  .pg-portfolio .meta{font-size:13.5px; color:#9fb8b4; margin:0 0 22px; display:flex; flex-wrap:wrap; gap:4px 0}
+  .pg-portfolio .meta span{white-space:nowrap}
+  .pg-portfolio .meta .sep{padding:0 8px; color:#5e7a76}
+  .pg-portfolio .meta a{color:#cfe6e2}
+  .pg-portfolio .stats{display:grid; grid-template-columns:repeat(2,1fr); gap:10px; margin:0}
+  .pg-portfolio .stat{background:rgba(255,255,255,.06); border:1px solid rgba(143,211,203,.22); border-radius:12px; padding:12px 14px}
+  .pg-portfolio .stat b{display:block; font-size:22px; line-height:1.2; color:#fff; font-weight:800}
+  .pg-portfolio .stat i{font-style:normal; font-size:12.5px; color:#a9c6c1}
+
+  
+  .pg-portfolio section{padding:34px 0 6px}
+  .pg-portfolio h2{font-size:clamp(19px,4.6vw,23px); margin:0 0 6px; font-weight:800; letter-spacing:-.2px}
+  .pg-portfolio .lede{color:var(--muted); font-size:14.5px; margin:0 0 18px}
+
+  
+  .pg-portfolio .fields{display:grid; gap:10px}
+  .pg-portfolio .field{background:var(--card); border:1px solid var(--line); border-radius:14px; padding:14px 16px}
+  .pg-portfolio .field .fnum{font-size:11.5px; color:var(--teal); font-weight:700; letter-spacing:.06em}
+  .pg-portfolio .field h3{font-size:16.5px; margin:2px 0 4px; font-weight:700; line-height:1.35}
+  .pg-portfolio .field .where{font-size:13.5px; color:var(--muted); margin:0 0 10px}
+  .pg-portfolio .field .where b{color:#33403f; font-weight:600}
+  .pg-portfolio .field .where .nw{white-space:nowrap}
+  .pg-portfolio .field .where b{white-space:nowrap}
+  .pg-portfolio .tags{display:flex; flex-wrap:wrap; gap:7px}
+  .pg-portfolio .tag{font-size:12.5px; border:1px solid #d5e2df; background:#f6faf9; color:#1d5751; border-radius:999px; padding:3px 10px}
+  .pg-portfolio .tag.link{border-color:var(--teal); background:#eef7f5}
+  .pg-portfolio .tag.link:hover{background:#e2f1ee; text-decoration:none}
+
+  
+  .pg-portfolio .sites{display:grid; grid-template-columns:1fr; gap:8px; font-size:14.5px}
+  .pg-portfolio .site{display:flex; justify-content:space-between; gap:10px; padding:9px 0; border-bottom:1px solid var(--line)}
+  .pg-portfolio .site span{color:var(--muted); font-size:12.8px; white-space:nowrap}
+
+  
+  .pg-portfolio .sys{display:grid; gap:10px}
+  .pg-portfolio .syscard{background:var(--sand); border-radius:14px; padding:16px}
+  .pg-portfolio .syscard h3{margin:0 0 4px; font-size:16px; font-weight:700}
+  .pg-portfolio .syscard p{margin:0; font-size:14.3px; color:#46524f}
+
+  
+  .pg-portfolio .contact{background:var(--deep); color:#fff; margin-top:34px; padding:34px 0 30px}
+  .pg-portfolio .contact h2{color:#fff}
+  .pg-portfolio .contact p{color:#c9dcda; font-size:14.5px; margin:0 0 16px}
+  .pg-portfolio .cbtns{display:flex; flex-wrap:wrap; gap:10px}
+  .pg-portfolio .cnote{color:#9fb8b4; font-size:13.5px; margin:14px 0 0; max-width:34em}
+  .pg-portfolio .cbtn{display:inline-flex; align-items:center; gap:7px; background:rgba(255,255,255,.09); border:1px solid rgba(143,211,203,.28); color:#eaf5f3; border-radius:10px; padding:10px 16px; font-size:14.5px; font-weight:600}
+  .pg-portfolio .cchannels{display:contents}
+  .pg-portfolio .cbtn svg{width:17px; height:17px; flex:0 0 auto}
+  .pg-portfolio .cchannels .cbtn{background:#12857d; border-color:#12857d; color:#fff}
+  .pg-portfolio .cchannels .cbtn:hover{background:#0f736c; border-color:#0f736c}
+  .pg-portfolio .cbtn:hover{background:rgba(255,255,255,.16); text-decoration:none}
+  .pg-portfolio footer{background:#081f20; color:#7d9691; font-size:12.5px; padding:16px 0 22px}
+  .pg-portfolio footer .wrap{display:flex; justify-content:space-between; gap:12px; flex-wrap:wrap}
+
+  @media (min-width:700px){
+    .pg-portfolio .avatar{width:104px; height:104px}
+    .pg-portfolio .stats{grid-template-columns:repeat(4,1fr)}
+    .pg-portfolio .fields{grid-template-columns:1fr 1fr}
+    .pg-portfolio .sites{grid-template-columns:1fr 1fr; column-gap:26px}
+    .pg-portfolio .sys{grid-template-columns:1fr 1fr 1fr}
+  }
+
+  
+  .pg-portfolio .work{display:grid; gap:10px}
+  .pg-portfolio .item{background:var(--card); border:1px solid var(--line); border-radius:14px; padding:14px 16px}
+  .pg-portfolio .kind{font-size:11.5px; color:var(--teal); font-weight:700; letter-spacing:.06em}
+  .pg-portfolio .item h3{font-size:16.5px; margin:2px 0 6px; line-height:1.4}
+  .pg-portfolio .item p{font-size:13.5px; color:var(--muted); margin:0 0 8px}
+  .pg-portfolio .item a{font-size:13.5px; color:var(--teal); font-weight:700; text-decoration:none}
+
