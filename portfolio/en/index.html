@@ -20,6 +20,22 @@
 <meta property="og:image" content="https://msalah3003-blip.github.io/oneworld-explained/brand/8-og-1200x630-032cd484.png">
 <link rel="stylesheet" href="/assets/css/estate.css?v=7c4d19ab">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "@id": "https://msalah3003-blip.github.io/portfolio/en/#webpage", "url": "https://msalah3003-blip.github.io/portfolio/en/", "name": "Mohamed Salah — Arabic content production, end to end · ONE WORLD", "inLanguage": "ar", "isPartOf": {"@id": "https://msalah3003-blip.github.io/#website"}, "publisher": {"@id": "https://msalah3003-blip.github.io/#org"}, "description": "Arabic writing, video and publishing systems. Selected published work across blogs, sites and YouTube channels, with every figure read from the platform that owns it."}</script>
+<style>
+  /* The two sections below reuse the classes the Arabic page already styles;
+     those rules are scoped to .pg-portfolio, so they are repeated here for the
+     English page instead of widening a shared stylesheet. */
+  .pg-portfolio-en .sites{display:grid; grid-template-columns:1fr; gap:8px; font-size:14.5px}
+  .pg-portfolio-en .site{display:flex; justify-content:space-between; gap:10px; padding:9px 0; border-bottom:1px solid var(--line)}
+  .pg-portfolio-en .site span{color:var(--muted); font-size:12.8px; white-space:nowrap}
+  .pg-portfolio-en .sys{display:grid; gap:10px}
+  .pg-portfolio-en .syscard{background:var(--sand); border-radius:14px; padding:16px}
+  .pg-portfolio-en .syscard h3{margin:0 0 4px; font-size:16px; font-weight:700}
+  .pg-portfolio-en .syscard p{margin:0; font-size:14.3px; color:#46524f}
+  @media (min-width:700px){
+    .pg-portfolio-en .sites{grid-template-columns:1fr 1fr; column-gap:26px}
+    .pg-portfolio-en .sys{grid-template-columns:1fr 1fr 1fr}
+  }
+</style>
 </head>
 <body>
 <header>
@@ -73,13 +89,14 @@
         <div class="fnum">04</div>
         <h3>Engineering and technical subjects</h3>
         <p>Civil engineer, Helwan University, 2023, with site experience in contracting, petroleum and construction operations. Technical subjects are not a translation job for me.</p>
+        <p>Drafting work sits in the same field: engineering drawings made for freelance clients through the freelance platforms and for engineering offices in Alexandria. That work belongs to the clients, so no drawing of it is published here, and this portfolio does not show a piece of it yet. What is public is the technical work above.</p>
       </div>
     </div>
   </section>
 
   <section>
     <h2>Work delivered</h2>
-    <p class="lede">Four things built and live now. Each one gives you four things only: the problem, what was built, what works because of it, and a link that opens.</p>
+    <p class="lede">Five things built and live now. Each one gives you four things only: the problem, what was built, what works because of it, and a link that opens.</p>
     <div class="cases">
       <div class="case">
         <div class="kind">Publishing network</div>
@@ -177,9 +194,51 @@
   </section>
 
   <section>
+    <h2>Sites</h2>
+    <p class="lede">Each brand has its own site on GitHub Pages, plus a WordPress site and a Substack newsletter. All of them are open.</p>
+    <div class="sites">
+      <a class="site" href="https://msalah3003-blip.github.io/">ONE WORLD — home <span>GitHub Pages</span></a>
+      <a class="site" href="https://msalah3003-blip.github.io/little-hearts-world/">Little Hearts World <span>GitHub Pages</span></a>
+      <a class="site" href="https://msalah3003-blip.github.io/simple-science/">Simple Science <span>GitHub Pages</span></a>
+      <a class="site" href="https://msalah3003-blip.github.io/star-stories/">Star Stories <span>GitHub Pages</span></a>
+      <a class="site" href="https://msalah3003-blip.github.io/arabic-animal-world/">Arabic Animal World <span>GitHub Pages</span></a>
+      <a class="site" href="https://msalah3003-blip.github.io/architecture-engineer/">Architecture Engineer <span>GitHub Pages</span></a>
+      <a class="site" href="https://msalah3003-blip.github.io/simple-explainers/">Plain Explainers <span>GitHub Pages</span></a>
+      <a class="site" href="https://msalah3003-blip.github.io/history-civilizations/">History and Civilisations <span>GitHub Pages</span></a>
+      <a class="site" href="https://msalah3003-blip.github.io/english-bel-arabiyy/">English in Arabic <span>GitHub Pages</span></a>
+      <a class="site" href="https://msalah3003-blip.github.io/mystery-puzzles/">Mystery and Puzzles <span>GitHub Pages</span></a>
+      <a class="site" href="https://msalah3003-blip.github.io/future-world/">The Future World <span>GitHub Pages</span></a>
+      <a class="site" href="https://msalah3003-blip.github.io/adawatik/">Adawatik — calculators and converters <span>GitHub Pages</span></a>
+      <a class="site" href="https://msalah3003-blip.github.io/mozakra/">Mozakra — short lessons and a quiz <span>GitHub Pages</span></a>
+      <a class="site" href="https://msalah3003-blip.github.io/thikaa/">Thikaa — AI tools <span>GitHub Pages</span></a>
+      <a class="site" href="https://oneworldbyai.wordpress.com/">ONE WORLD <span>WordPress</span></a>
+      <a class="site" href="https://oneworldbyai.substack.com/">ONE WORLD <span>Substack</span></a>
+    </div>
+  </section>
+
+  <section>
+    <h2>The system</h2>
+    <p class="lede">The work is not scattered posts: it runs on a production and publishing line that I start and follow from a phone.</p>
+    <div class="sys">
+      <div class="syscard">
+        <h3>PWA control app</h3>
+        <p>Version 2.5.5 — a phone app that runs the line's jobs, shows the state of every video and keeps the error log, without opening the computer.</p>
+      </div>
+      <div class="syscard">
+        <h3>n8n automation line</h3>
+        <p>A workflow that coordinates production, scheduling and publishing to the channels, blogs and pages, with daily publishing queues and the platform APIs wired in.</p>
+      </div>
+      <div class="syscard">
+        <h3>Daily multi-platform publishing</h3>
+        <p>One piece of content goes out as a YouTube video, a blog article and a Facebook page post — in Arabic, across five different fields.</p>
+      </div>
+    </div>
+  </section>
+
+  <section>
     <h2>How the numbers were counted</h2>
     <div class="counted">
-      <p>Every figure here was read from the platform that owns it on <!--count:date-->10 December 2026<!--/count:date-->: the article count is the sum of each blog's own post total, the video count is the sum of what each channel reports on its About panel, and the channel count is the number of channels the run reads. Twenty-one channels exist; twenty of them have published, and Map Evidence Files has no video yet. The same run writes these numbers to the Arabic page, so the two pages always agree. The static-page count is the sum of each blog's pages feed, and the site-article count is the number of article URLs in the five sites' sitemaps with their about, privacy and terms pages excluded. Nothing here is an estimate.</p>
+      <p>Every figure here was read from the platform that owns it on <!--count:date-->10 December 2026<!--/count:date-->: the article count is the sum of each blog's own post total, the video count is the sum of what each channel reports on its About panel, and the channel count is the number of channels the run reads. Twenty-one channels exist; twenty of them have published, and Map Evidence Files has no video yet. The same run writes these numbers to the Arabic page, so the two pages always agree. The static-page count is the sum of each blog's pages feed. The site-article count is the number of distinct published articles across the sites, taken from the article record the publishing line keeps, one row per article, with about, privacy and terms pages excluded. Nothing here is an estimate. The date above is when the count was taken, not when you opened the page: the run re-reads each source and rewrites the figures and the date together, and a source that fails leaves its figure and the date where they were rather than writing a guess.</p>
     </div>
   </section>
 
