@@ -1,6 +1,6 @@
 {
  "schema": "empire.products/1",
- "generated_at": "2026-12-10T14:22:32+02:00",
+ "generated_at": "2026-12-10T14:23:28+02:00",
  "feed": "https://msalah3003-blip.github.io/empire-app/data/products.json",
  "note_ar": "جرد منتجات مصنعة/قابلة للتصنيع تنفع تتباع من مصر. كل رقم معاه رابطه ووقت قراءته. أي رقم مفيش له مصدر مقروء = null وسببه في gaps، والتطبيق يعرضه «غير متاح». البحث بس: مفيش شراء ولا تواصل مع أي مورد ولا حجز تصنيع.",
  "fx": {
@@ -63,7 +63,7 @@
     "moq": 1,
     "source_url": "https://www.zinkprint.co/en/products/6404a00984423400115e0342",
     "source_kind": "page_read",
-    "read_at": "2026-12-10T14:22:32+02:00",
+    "read_at": "2026-12-10T14:23:28+02:00",
     "note_ar": "شنطة قماش دك مطبوعة سابليميشن بـ98 جنيه من خدمة طباعة مصرية بالطلب (Zink) — الصفحة مقروءة."
    },
    "margin": {
@@ -147,7 +147,7 @@
    },
    "net_margin": {
     "currency": "EGP",
-    "computed_at": "2026-12-10T14:22:33+02:00",
+    "computed_at": "2026-12-10T14:23:29+02:00",
     "jumia_category_pct": 15,
     "payment_fee_pct": 2.75,
     "payment_fee_fixed_egp": 3.0,
@@ -262,26 +262,64 @@
      "note_ar": "أقل قيمة طلب تغطي التكلفة والتغليف والشحن والعمولة والإعلان والمرتجع. لو الطلب أقل من كده المنتج بيخسر."
     },
     "min_order_value_to_profit_egp": 319.58,
-    "min_units_to_profit": 2
+    "min_units_to_profit": 2,
+    "scenario_low_organic": {
+     "price": 200.0,
+     "lines": {
+      "unit_cost": 98.0,
+      "packaging": 40.0,
+      "shipping": 0.0,
+      "channel_commission": 30.0,
+      "returns": 21.56,
+      "ads_per_order": 0.0
+     },
+     "total_cost": 189.56,
+     "net_egp": 10.44,
+     "net_pct": 5.2
+    },
+    "scenario_high_organic": {
+     "price": 240.0,
+     "lines": {
+      "unit_cost": 98.0,
+      "packaging": 40.0,
+      "shipping": 0.0,
+      "channel_commission": 36.0,
+      "returns": 14.7,
+      "ads_per_order": 0.0
+     },
+     "total_cost": 188.7,
+     "net_egp": 51.3,
+     "net_pct": 21.4
+    },
+    "net_pct_low_organic": 5.2,
+    "net_pct_high_organic": 21.4,
+    "organic_scenario_ar": "زائر من مواقعنا (19 مدونة و144 فيديو) — صفر إعلان مدفوعة. ده السيناريو اللي بيقيس المنتج نفسه: لو مابيكسبش هنا، الإعلان مش هيصلحه.",
+    "returns_rate_note_ar": "افتراض، مش مقيس: نسبة المرتجع 15–22% متوسط سوق مصر (codrocket)، مش قياس على طلباتنا.",
+    "returns_rate_is_assumption": true,
+    "returns_rate_source_url": "https://www.codrocket.com/ar/blog/egypt-ecommerce-statistics-trends-2026",
+    "known_line_not_in_model_ar": "رسوم الدفع (Paymob 2.75% + 3 جنيه) مش بند في الموديل دلوقتي؛ لو دخلت هتنزل الصافي شوية في كل السيناريوهات."
    },
    "net_status": "not_viable",
    "net_status_ar": "صافي سالب",
    "net_status_reason_ar": "بعد التغليف والعمولة والإعلان والمرتجعات الهامش الصافي سالب",
    "ready_gate": {
     "gross_pct": 51.0,
-    "net_pct_worst": -27.3,
-    "net_pct_best": 6.8,
+    "net_pct_worst_organic": 5.2,
+    "net_pct_best_organic": 21.4,
+    "net_pct_worst_with_ads": -27.3,
     "price_vs_cheapest_ratio": 2.53,
+    "cost_complete": true,
     "min_gross_pct": 60.0,
     "min_net_pct": 20.0,
     "max_price_ratio": 2.0,
+    "basis_ar": "الصافي على السيناريو بدون إعلان مدفوع",
     "passes": false,
     "fails_ar": [
      "هامش إجمالي 51.0% أقل من 60%",
-     "صافي -27.3% أقل من 20%",
+     "صافي بدون إعلان 5.2% أقل من 20%",
      "سعر البيع 2.53× أرخص منافس (الحد 2×)"
     ],
-    "note_ar": "موقوف: هامش إجمالي 51.0% أقل من 60% — صافي -27.3% أقل من 20% — سعر البيع 2.53× أرخص منافس (الحد 2×)"
+    "note_ar": "موقوف: هامش إجمالي 51.0% أقل من 60% — صافي بدون إعلان 5.2% أقل من 20% — سعر البيع 2.53× أرخص منافس (الحد 2×)"
    }
   },
   {
@@ -308,7 +346,7 @@
     "max_egp": 300,
     "source_url": "https://www.jumia.com.eg/gaia-beauty-soy-beeswax-candle-honeycomb-200-g-133904118.html",
     "source_kind": "page_read",
-    "read_at": "2026-12-10T14:22:32+02:00",
+    "read_at": "2026-12-10T14:23:28+02:00",
     "note_ar": "شمعة صوي وشمع نحل 200 جرام بـ300 جنيه على جوميا (صفحة مقروءة). مقاس واحد بس مقروء، فالسعر المستخدم سعر واحد مش نطاق"
    },
    "price_export": null,
@@ -319,7 +357,7 @@
     "moq": 500,
     "source_url": "https://c0e137cd2c1e137c.en.made-in-china.com/product/wdKfyTqOlUpY/China-Customized-Natural-Soy-Wax-Scented-Candles-with-ISO-Certification.html",
     "source_kind": "page_read",
-    "read_at": "2026-12-10T14:22:32+02:00",
+    "read_at": "2026-12-10T14:23:28+02:00",
     "note_ar": "الصفحة بتقول US$1.60–1.75 للشمعة في برطمان بأقل 500 قطعة (صفحة مقروءة) × 53.975909 جنيه للدولار = 86.4–94.5 جنيه. الرقم القديم 189 كان من نتيجة بحث."
    },
    "margin": {
@@ -362,7 +400,7 @@
      "moq": 50,
      "source_url": "https://aromatica-eg.com/",
      "source_kind": "page_read",
-     "read_at": "2026-12-10T14:22:32+02:00",
+     "read_at": "2026-12-10T14:23:28+02:00",
      "note_ar": "مصنع شموع في القاهرة: صندوق شمعة دبدوب بـ6000 جنيه لأقل 50 قطعة = 120 جنيه للقطعة. الشكل والمقاس مختلفين عن برطمان 200 جرام، فمش داخل الهامش"
     }
    ],
@@ -392,7 +430,7 @@
    },
    "net_margin": {
     "currency": "EGP",
-    "computed_at": "2026-12-10T14:22:33+02:00",
+    "computed_at": "2026-12-10T14:23:29+02:00",
     "jumia_category_pct": 13,
     "payment_fee_pct": 2.75,
     "payment_fee_fixed_egp": 3.0,
@@ -507,24 +545,60 @@
      "note_ar": "أقل قيمة طلب تغطي التكلفة والتغليف والشحن والعمولة والإعلان والمرتجع. لو الطلب أقل من كده المنتج بيخسر."
     },
     "min_order_value_to_profit_egp": 315.02,
-    "min_units_to_profit": 2
+    "min_units_to_profit": 2,
+    "scenario_low_organic": {
+     "price": 300,
+     "lines": {
+      "unit_cost": 94.5,
+      "packaging": 26.7,
+      "shipping": 0.0,
+      "channel_commission": 39.0,
+      "returns": 20.79,
+      "ads_per_order": 0.0
+     },
+     "total_cost": 180.99,
+     "net_egp": 119.01,
+     "net_pct": 39.7
+    },
+    "scenario_high_organic": {
+     "price": 300,
+     "lines": {
+      "unit_cost": 86.4,
+      "packaging": 26.7,
+      "shipping": 0.0,
+      "channel_commission": 39.0,
+      "returns": 12.96,
+      "ads_per_order": 0.0
+     },
+     "total_cost": 165.06,
+     "net_egp": 134.94,
+     "net_pct": 45.0
+    },
+    "net_pct_low_organic": 39.7,
+    "net_pct_high_organic": 45.0,
+    "organic_scenario_ar": "زائر من مواقعنا (19 مدونة و144 فيديو) — صفر إعلان مدفوعة. ده السيناريو اللي بيقيس المنتج نفسه: لو مابيكسبش هنا، الإعلان مش هيصلحه.",
+    "returns_rate_note_ar": "افتراض، مش مقيس: نسبة المرتجع 15–22% متوسط سوق مصر (codrocket)، مش قياس على طلباتنا.",
+    "returns_rate_is_assumption": true,
+    "returns_rate_source_url": "https://www.codrocket.com/ar/blog/egypt-ecommerce-statistics-trends-2026",
+    "known_line_not_in_model_ar": "رسوم الدفع (Paymob 2.75% + 3 جنيه) مش بند في الموديل دلوقتي؛ لو دخلت هتنزل الصافي شوية في كل السيناريوهات."
    },
    "net_status": "thin",
    "net_status_ar": "صافي ضعيف",
    "net_status_reason_ar": "الصافي أقل من 15% في السيناريو الأسوأ",
    "ready_gate": {
     "gross_pct": 68.5,
-    "net_pct_worst": 11.3,
-    "net_pct_best": 30.0,
+    "net_pct_worst_organic": 39.7,
+    "net_pct_best_organic": 45.0,
+    "net_pct_worst_with_ads": 11.3,
     "price_vs_cheapest_ratio": 1.0,
+    "cost_complete": true,
     "min_gross_pct": 60.0,
     "min_net_pct": 20.0,
     "max_price_ratio": 2.0,
-    "passes": false,
-    "fails_ar": [
-     "صافي 11.3% أقل من 20%"
-    ],
-    "note_ar": "موقوف: صافي 11.3% أقل من 20%"
+    "basis_ar": "الصافي على السيناريو بدون إعلان مدفوع",
+    "passes": true,
+    "fails_ar": [],
+    "note_ar": "عدّى التلاتة بدون إعلان"
    }
   },
   {
@@ -561,7 +635,7 @@
     "moq": 1,
     "source_url": "https://printlyeg.com/products/classic-mug",
     "source_kind": "page_read",
-    "read_at": "2026-12-10T14:22:32+02:00",
+    "read_at": "2026-12-10T14:23:28+02:00",
     "note_ar": "240 جنيه مج سيراميك أبيض مطبوع من خدمة طباعة مصرية (Printly)، الطباعة داخلة والشحن مش داخل"
    },
    "margin": {
@@ -626,7 +700,7 @@
    },
    "net_margin": {
     "currency": "EGP",
-    "computed_at": "2026-12-10T14:22:33+02:00",
+    "computed_at": "2026-12-10T14:23:29+02:00",
     "jumia_category_pct": 13,
     "payment_fee_pct": 2.75,
     "payment_fee_fixed_egp": 3.0,
@@ -741,25 +815,63 @@
      "note_ar": "أقل قيمة طلب تغطي التكلفة والتغليف والشحن والعمولة والإعلان والمرتجع. لو الطلب أقل من كده المنتج بيخسر."
     },
     "min_order_value_to_profit_egp": 605.26,
-    "min_units_to_profit": 3
+    "min_units_to_profit": 3,
+    "scenario_low_organic": {
+     "price": 250,
+     "lines": {
+      "unit_cost": 240.0,
+      "packaging": 26.7,
+      "shipping": 0.0,
+      "channel_commission": 32.5,
+      "returns": 52.8,
+      "ads_per_order": 0.0
+     },
+     "total_cost": 352.0,
+     "net_egp": -102.0,
+     "net_pct": -40.8
+    },
+    "scenario_high_organic": {
+     "price": 400,
+     "lines": {
+      "unit_cost": 240.0,
+      "packaging": 26.7,
+      "shipping": 0.0,
+      "channel_commission": 52.0,
+      "returns": 36.0,
+      "ads_per_order": 0.0
+     },
+     "total_cost": 354.7,
+     "net_egp": 45.3,
+     "net_pct": 11.3
+    },
+    "net_pct_low_organic": -40.8,
+    "net_pct_high_organic": 11.3,
+    "organic_scenario_ar": "زائر من مواقعنا (19 مدونة و144 فيديو) — صفر إعلان مدفوعة. ده السيناريو اللي بيقيس المنتج نفسه: لو مابيكسبش هنا، الإعلان مش هيصلحه.",
+    "returns_rate_note_ar": "افتراض، مش مقيس: نسبة المرتجع 15–22% متوسط سوق مصر (codrocket)، مش قياس على طلباتنا.",
+    "returns_rate_is_assumption": true,
+    "returns_rate_source_url": "https://www.codrocket.com/ar/blog/egypt-ecommerce-statistics-trends-2026",
+    "known_line_not_in_model_ar": "رسوم الدفع (Paymob 2.75% + 3 جنيه) مش بند في الموديل دلوقتي؛ لو دخلت هتنزل الصافي شوية في كل السيناريوهات."
    },
    "net_status": "not_viable",
    "net_status_ar": "صافي سالب",
    "net_status_reason_ar": "بعد التغليف والعمولة والإعلان والمرتجعات الهامش الصافي سالب",
    "ready_gate": {
     "gross_pct": 4.0,
-    "net_pct_worst": -104.8,
-    "net_pct_best": -8.7,
+    "net_pct_worst_organic": -40.8,
+    "net_pct_best_organic": 11.3,
+    "net_pct_worst_with_ads": -104.8,
     "price_vs_cheapest_ratio": 1.0,
+    "cost_complete": true,
     "min_gross_pct": 60.0,
     "min_net_pct": 20.0,
     "max_price_ratio": 2.0,
+    "basis_ar": "الصافي على السيناريو بدون إعلان مدفوع",
     "passes": false,
     "fails_ar": [
      "هامش إجمالي 4.0% أقل من 60%",
-     "صافي -104.8% أقل من 20%"
+     "صافي بدون إعلان -40.8% أقل من 20%"
     ],
-    "note_ar": "موقوف: هامش إجمالي 4.0% أقل من 60% — صافي -104.8% أقل من 20%"
+    "note_ar": "موقوف: هامش إجمالي 4.0% أقل من 60% — صافي بدون إعلان -40.8% أقل من 20%"
    }
   },
   {
@@ -797,7 +909,7 @@
     "moq": 1,
     "source_url": "https://texly.org/fabric-tx-031-french-linen.html?lang=en",
     "source_kind": "page_read",
-    "read_at": "2026-12-10T14:22:32+02:00",
+    "read_at": "2026-12-10T14:23:28+02:00",
     "note_ar": "كتان فرنسي TX-031 بعرض 160 سم بـ71 جنيه للمتر من Texly (سعر أساسي على الصفحة، بيتباع بالمتر). الحساب: طقم سرير 160×200 محتاج 6–7 متر (ملاءة بمطاط + ملاءة عادية + كيسين مخدة) = 426–497 جنيه قماش. افتراض الاستخدام مش منشور عند البائع. الخياطة والتغليف مش مسعّرين."
    },
    "margin": {
@@ -863,7 +975,7 @@
    },
    "net_margin": {
     "currency": "EGP",
-    "computed_at": "2026-12-10T14:22:33+02:00",
+    "computed_at": "2026-12-10T14:23:29+02:00",
     "jumia_category_pct": 13,
     "payment_fee_pct": 2.75,
     "payment_fee_fixed_egp": 3.0,
@@ -978,25 +1090,64 @@
      "note_ar": "أقل قيمة طلب تغطي التكلفة والتغليف والشحن والعمولة والإعلان والمرتجع. لو الطلب أقل من كده المنتج بيخسر."
     },
     "min_order_value_to_profit_egp": 992.44,
-    "min_units_to_profit": 2
+    "min_units_to_profit": 2,
+    "scenario_low_organic": {
+     "price": 725,
+     "lines": {
+      "unit_cost": 497.0,
+      "packaging": 50.0,
+      "shipping": 0.0,
+      "channel_commission": 94.25,
+      "returns": 109.34,
+      "ads_per_order": 0.0
+     },
+     "total_cost": 750.59,
+     "net_egp": -25.59,
+     "net_pct": -3.5
+    },
+    "scenario_high_organic": {
+     "price": 3625,
+     "lines": {
+      "unit_cost": 426.0,
+      "packaging": 50.0,
+      "shipping": 0.0,
+      "channel_commission": 471.25,
+      "returns": 63.9,
+      "ads_per_order": 0.0
+     },
+     "total_cost": 1011.15,
+     "net_egp": 2613.85,
+     "net_pct": 72.1
+    },
+    "net_pct_low_organic": -3.5,
+    "net_pct_high_organic": 72.1,
+    "organic_scenario_ar": "زائر من مواقعنا (19 مدونة و144 فيديو) — صفر إعلان مدفوعة. ده السيناريو اللي بيقيس المنتج نفسه: لو مابيكسبش هنا، الإعلان مش هيصلحه.",
+    "returns_rate_note_ar": "افتراض، مش مقيس: نسبة المرتجع 15–22% متوسط سوق مصر (codrocket)، مش قياس على طلباتنا.",
+    "returns_rate_is_assumption": true,
+    "returns_rate_source_url": "https://www.codrocket.com/ar/blog/egypt-ecommerce-statistics-trends-2026",
+    "known_line_not_in_model_ar": "رسوم الدفع (Paymob 2.75% + 3 جنيه) مش بند في الموديل دلوقتي؛ لو دخلت هتنزل الصافي شوية في كل السيناريوهات."
    },
    "net_status": "not_viable",
    "net_status_ar": "صافي سالب",
    "net_status_reason_ar": "بعد التغليف والعمولة والإعلان والمرتجعات الهامش الصافي سالب",
    "ready_gate": {
     "gross_pct": 31.4,
-    "net_pct_worst": -25.6,
-    "net_pct_best": 69.9,
+    "net_pct_worst_organic": -3.5,
+    "net_pct_best_organic": 72.1,
+    "net_pct_worst_with_ads": -25.6,
     "price_vs_cheapest_ratio": 1.0,
+    "cost_complete": false,
     "min_gross_pct": 60.0,
     "min_net_pct": 20.0,
     "max_price_ratio": 2.0,
+    "basis_ar": "الصافي على السيناريو بدون إعلان مدفوع",
     "passes": false,
     "fails_ar": [
      "هامش إجمالي 31.4% أقل من 60%",
-     "صافي -25.6% أقل من 20%"
+     "صافي بدون إعلان -3.5% أقل من 20%",
+     "تكلفة جزئية: بنود مش مسعّرة، فالصافي مش خالص"
     ],
-    "note_ar": "موقوف: هامش إجمالي 31.4% أقل من 60% — صافي -25.6% أقل من 20%"
+    "note_ar": "موقوف: هامش إجمالي 31.4% أقل من 60% — صافي بدون إعلان -3.5% أقل من 20% — تكلفة جزئية: بنود مش مسعّرة، فالصافي مش خالص"
    }
   },
   {
@@ -1034,7 +1185,7 @@
     "moq": 25,
     "source_url": "https://gomlaexpress.com/shop/furnishings/towels-and-towels/25-kg-x-100-pure-cotton-towel",
     "source_kind": "page_read",
-    "read_at": "2026-12-10T14:22:32+02:00",
+    "read_at": "2026-12-10T14:23:28+02:00",
     "note_ar": "25 كيلو بـ7250 جنيه على جملة إكسبريس (الصفحة مقروءة) = 290 جنيه للكيلو. الصفحة نفسها بتقول الكيلو بيعمل 4 قطع مقاس 50×100 (72.5 جنيه للفوطة = 217.5 للطقم 3) و3 قطع مقاس 60×120 (96.7 جنيه للفوطة = 290 للطقم 3). التكلفة هنا للطقم 3 فوط، مش للفوطة الواحدة — الرقم القديم 150 جنيه كان لفوطة واحدة على سعر 6250 للكيلو، والاتنين اتغيروا."
    },
    "margin": {
@@ -1082,7 +1233,7 @@
      "moq": 1,
      "source_url": "https://gomlaexpress.com/shop/furnishings/towels-and-towels/25-kg-x-100-pure-cotton-towel",
      "source_kind": "page_read",
-     "read_at": "2026-12-10T14:22:32+02:00",
+     "read_at": "2026-12-10T14:23:28+02:00",
      "note_ar": "نفس الصفحة بتقول الكيلو بيعمل 3 قطع مقاس 60×120 → 96.7 جنيه للفوطة، وطقم 3 = 290 جنيه. المقاس ده أخف من 70×140."
     }
    ],
@@ -1163,7 +1314,7 @@
    },
    "net_margin": {
     "currency": "EGP",
-    "computed_at": "2026-12-10T14:22:33+02:00",
+    "computed_at": "2026-12-10T14:23:29+02:00",
     "jumia_category_pct": 13,
     "payment_fee_pct": 2.75,
     "payment_fee_fixed_egp": 3.0,
@@ -1278,25 +1429,63 @@
      "note_ar": "أقل قيمة طلب تغطي التكلفة والتغليف والشحن والعمولة والإعلان والمرتجع. لو الطلب أقل من كده المنتج بيخسر."
     },
     "min_order_value_to_profit_egp": 702.16,
-    "min_units_to_profit": 3
+    "min_units_to_profit": 3,
+    "scenario_low_organic": {
+     "price": 251,
+     "lines": {
+      "unit_cost": 290.0,
+      "packaging": 50.0,
+      "shipping": 0.0,
+      "channel_commission": 32.63,
+      "returns": 63.8,
+      "ads_per_order": 0.0
+     },
+     "total_cost": 436.43,
+     "net_egp": -185.43,
+     "net_pct": -73.9
+    },
+    "scenario_high_organic": {
+     "price": 2028,
+     "lines": {
+      "unit_cost": 217.5,
+      "packaging": 50.0,
+      "shipping": 0.0,
+      "channel_commission": 263.64,
+      "returns": 32.62,
+      "ads_per_order": 0.0
+     },
+     "total_cost": 563.76,
+     "net_egp": 1464.24,
+     "net_pct": 72.2
+    },
+    "net_pct_low_organic": -73.9,
+    "net_pct_high_organic": 72.2,
+    "organic_scenario_ar": "زائر من مواقعنا (19 مدونة و144 فيديو) — صفر إعلان مدفوعة. ده السيناريو اللي بيقيس المنتج نفسه: لو مابيكسبش هنا، الإعلان مش هيصلحه.",
+    "returns_rate_note_ar": "افتراض، مش مقيس: نسبة المرتجع 15–22% متوسط سوق مصر (codrocket)، مش قياس على طلباتنا.",
+    "returns_rate_is_assumption": true,
+    "returns_rate_source_url": "https://www.codrocket.com/ar/blog/egypt-ecommerce-statistics-trends-2026",
+    "known_line_not_in_model_ar": "رسوم الدفع (Paymob 2.75% + 3 جنيه) مش بند في الموديل دلوقتي؛ لو دخلت هتنزل الصافي شوية في كل السيناريوهات."
    },
    "net_status": "not_viable",
    "net_status_ar": "صافي سالب",
    "net_status_reason_ar": "بعد التغليف والعمولة والإعلان والمرتجعات الهامش الصافي سالب",
    "ready_gate": {
     "gross_pct": -15.5,
-    "net_pct_worst": -137.6,
-    "net_pct_best": 68.3,
+    "net_pct_worst_organic": -73.9,
+    "net_pct_best_organic": 72.2,
+    "net_pct_worst_with_ads": -137.6,
     "price_vs_cheapest_ratio": 1.0,
+    "cost_complete": true,
     "min_gross_pct": 60.0,
     "min_net_pct": 20.0,
     "max_price_ratio": 2.0,
+    "basis_ar": "الصافي على السيناريو بدون إعلان مدفوع",
     "passes": false,
     "fails_ar": [
      "هامش إجمالي -15.5% أقل من 60%",
-     "صافي -137.6% أقل من 20%"
+     "صافي بدون إعلان -73.9% أقل من 20%"
     ],
-    "note_ar": "موقوف: هامش إجمالي -15.5% أقل من 60% — صافي -137.6% أقل من 20%"
+    "note_ar": "موقوف: هامش إجمالي -15.5% أقل من 60% — صافي بدون إعلان -73.9% أقل من 20%"
    }
   },
   {
@@ -1316,7 +1505,7 @@
     "unit": "orders/month",
     "source_url": "https://www.amazon.eg/s?k=leather+card+holder",
     "source_kind": "page_read",
-    "read_at": "2026-12-10T14:22:32+02:00",
+    "read_at": "2026-12-10T14:23:28+02:00",
     "note_ar": "الصفحة مقروءة؛ الرقم لأعلى إعلان مش للسوق كله"
    },
    "price_local": {
@@ -1324,7 +1513,7 @@
     "max_egp": 450,
     "source_url": "https://drkeyworld.com/product/300xl",
     "source_kind": "page_read",
-    "read_at": "2026-12-10T14:22:32+02:00",
+    "read_at": "2026-12-10T14:23:28+02:00",
     "note_ar": "450 جنيه على Dr.Key لمحفظة كروت جلد طبيعي (صفحة مقروءة)؛ 193 جنيه أرخص محفظة على جوميا (https://www.jumia.com.eg/catalog/?q=leather%20wallet) ومش محددة الجلد"
    },
    "price_export": null,
@@ -1335,7 +1524,7 @@
     "moq": 6,
     "source_url": "https://gomlaexpress.com/shop/shoes-and-bags/accessories/tima-brown-card-holder",
     "source_kind": "page_read",
-    "read_at": "2026-12-10T14:22:32+02:00",
+    "read_at": "2026-12-10T14:23:28+02:00",
     "note_ar": "صفحة جملة إكسبريس: 720 جنيه لأقل طلب 6 قطع = 120 جنيه للقطعة، جلد طبيعي هاند ميد (Tima). ده سعر شراء المنتج جاهز من تاجر جملة مصري، مش تكلفة تصنيعه عندنا."
    },
    "margin": {
@@ -1394,7 +1583,7 @@
    },
    "net_margin": {
     "currency": "EGP",
-    "computed_at": "2026-12-10T14:22:33+02:00",
+    "computed_at": "2026-12-10T14:23:29+02:00",
     "jumia_category_pct": 15,
     "payment_fee_pct": 2.75,
     "payment_fee_fixed_egp": 3.0,
@@ -1509,25 +1698,63 @@
      "note_ar": "أقل قيمة طلب تغطي التكلفة والتغليف والشحن والعمولة والإعلان والمرتجع. لو الطلب أقل من كده المنتج بيخسر."
     },
     "min_order_value_to_profit_egp": 351.15,
-    "min_units_to_profit": 2
+    "min_units_to_profit": 2,
+    "scenario_low_organic": {
+     "price": 193,
+     "lines": {
+      "unit_cost": 120.0,
+      "packaging": 40.0,
+      "shipping": 0.0,
+      "channel_commission": 28.95,
+      "returns": 26.4,
+      "ads_per_order": 0.0
+     },
+     "total_cost": 215.35,
+     "net_egp": -22.35,
+     "net_pct": -11.6
+    },
+    "scenario_high_organic": {
+     "price": 450,
+     "lines": {
+      "unit_cost": 120.0,
+      "packaging": 40.0,
+      "shipping": 0.0,
+      "channel_commission": 67.5,
+      "returns": 18.0,
+      "ads_per_order": 0.0
+     },
+     "total_cost": 245.5,
+     "net_egp": 204.5,
+     "net_pct": 45.4
+    },
+    "net_pct_low_organic": -11.6,
+    "net_pct_high_organic": 45.4,
+    "organic_scenario_ar": "زائر من مواقعنا (19 مدونة و144 فيديو) — صفر إعلان مدفوعة. ده السيناريو اللي بيقيس المنتج نفسه: لو مابيكسبش هنا، الإعلان مش هيصلحه.",
+    "returns_rate_note_ar": "افتراض، مش مقيس: نسبة المرتجع 15–22% متوسط سوق مصر (codrocket)، مش قياس على طلباتنا.",
+    "returns_rate_is_assumption": true,
+    "returns_rate_source_url": "https://www.codrocket.com/ar/blog/egypt-ecommerce-statistics-trends-2026",
+    "known_line_not_in_model_ar": "رسوم الدفع (Paymob 2.75% + 3 جنيه) مش بند في الموديل دلوقتي؛ لو دخلت هتنزل الصافي شوية في كل السيناريوهات."
    },
    "net_status": "not_viable",
    "net_status_ar": "صافي سالب",
    "net_status_reason_ar": "بعد التغليف والعمولة والإعلان والمرتجعات الهامش الصافي سالب",
    "ready_gate": {
     "gross_pct": 37.8,
-    "net_pct_worst": -45.3,
-    "net_pct_best": 37.7,
+    "net_pct_worst_organic": -11.6,
+    "net_pct_best_organic": 45.4,
+    "net_pct_worst_with_ads": -45.3,
     "price_vs_cheapest_ratio": 1.0,
+    "cost_complete": true,
     "min_gross_pct": 60.0,
     "min_net_pct": 20.0,
     "max_price_ratio": 2.0,
+    "basis_ar": "الصافي على السيناريو بدون إعلان مدفوع",
     "passes": false,
     "fails_ar": [
      "هامش إجمالي 37.8% أقل من 60%",
-     "صافي -45.3% أقل من 20%"
+     "صافي بدون إعلان -11.6% أقل من 20%"
     ],
-    "note_ar": "موقوف: هامش إجمالي 37.8% أقل من 60% — صافي -45.3% أقل من 20%"
+    "note_ar": "موقوف: هامش إجمالي 37.8% أقل من 60% — صافي بدون إعلان -11.6% أقل من 20%"
    }
   },
   {
@@ -1572,7 +1799,7 @@
     "moq": 1,
     "source_url": "https://shop.rishagroup.net/products/details/%D8%B3%D8%AC%D8%A7%D8%AF%D8%A9-%D8%B5%D9%84%D8%A7%D8%A9-23",
     "source_kind": "page_read",
-    "read_at": "2026-12-10T14:22:32+02:00",
+    "read_at": "2026-12-10T14:23:28+02:00",
     "note_ar": "70 جنيه للسجادة من صفحة مجموعة الريشة للتصدير والتسويق (السعر المعروض 70 والسعر الأصلي 140) — صفحة مقروءة. الشحن والتغليف مش داخلين."
    },
    "margin": {
@@ -1640,7 +1867,7 @@
    },
    "net_margin": {
     "currency": "EGP",
-    "computed_at": "2026-12-10T14:22:33+02:00",
+    "computed_at": "2026-12-10T14:23:29+02:00",
     "jumia_category_pct": 13,
     "payment_fee_pct": 2.75,
     "payment_fee_fixed_egp": 3.0,
@@ -1755,24 +1982,60 @@
      "note_ar": "أقل قيمة طلب تغطي التكلفة والتغليف والشحن والعمولة والإعلان والمرتجع. لو الطلب أقل من كده المنتج بيخسر."
     },
     "min_order_value_to_profit_egp": 393.66,
-    "min_units_to_profit": 2
+    "min_units_to_profit": 2,
+    "scenario_low_organic": {
+     "price": 349,
+     "lines": {
+      "unit_cost": 70.0,
+      "packaging": 50.0,
+      "shipping": 0.0,
+      "channel_commission": 45.37,
+      "returns": 15.4,
+      "ads_per_order": 0.0
+     },
+     "total_cost": 180.77,
+     "net_egp": 168.23,
+     "net_pct": 48.2
+    },
+    "scenario_high_organic": {
+     "price": 1200,
+     "lines": {
+      "unit_cost": 70.0,
+      "packaging": 50.0,
+      "shipping": 0.0,
+      "channel_commission": 156.0,
+      "returns": 10.5,
+      "ads_per_order": 0.0
+     },
+     "total_cost": 286.5,
+     "net_egp": 913.5,
+     "net_pct": 76.1
+    },
+    "net_pct_low_organic": 48.2,
+    "net_pct_high_organic": 76.1,
+    "organic_scenario_ar": "زائر من مواقعنا (19 مدونة و144 فيديو) — صفر إعلان مدفوعة. ده السيناريو اللي بيقيس المنتج نفسه: لو مابيكسبش هنا، الإعلان مش هيصلحه.",
+    "returns_rate_note_ar": "افتراض، مش مقيس: نسبة المرتجع 15–22% متوسط سوق مصر (codrocket)، مش قياس على طلباتنا.",
+    "returns_rate_is_assumption": true,
+    "returns_rate_source_url": "https://www.codrocket.com/ar/blog/egypt-ecommerce-statistics-trends-2026",
+    "known_line_not_in_model_ar": "رسوم الدفع (Paymob 2.75% + 3 جنيه) مش بند في الموديل دلوقتي؛ لو دخلت هتنزل الصافي شوية في كل السيناريوهات."
    },
    "net_status": "thin",
    "net_status_ar": "صافي ضعيف",
    "net_status_reason_ar": "الصافي أقل من 15% في السيناريو الأسوأ",
    "ready_gate": {
     "gross_pct": 79.9,
-    "net_pct_worst": 2.4,
-    "net_pct_best": 69.5,
+    "net_pct_worst_organic": 48.2,
+    "net_pct_best_organic": 76.1,
+    "net_pct_worst_with_ads": 2.4,
     "price_vs_cheapest_ratio": 1.0,
+    "cost_complete": true,
     "min_gross_pct": 60.0,
     "min_net_pct": 20.0,
     "max_price_ratio": 2.0,
-    "passes": false,
-    "fails_ar": [
-     "صافي 2.4% أقل من 20%"
-    ],
-    "note_ar": "موقوف: صافي 2.4% أقل من 20%"
+    "basis_ar": "الصافي على السيناريو بدون إعلان مدفوع",
+    "passes": true,
+    "fails_ar": [],
+    "note_ar": "عدّى التلاتة بدون إعلان"
    }
   },
   {
@@ -1799,7 +2062,7 @@
     "max_egp": 325,
     "source_url": "https://arazone-shop.com/women/shop-shop-item-2026-6",
     "source_kind": "page_read",
-    "read_at": "2026-12-10T14:22:32+02:00",
+    "read_at": "2026-12-10T14:23:28+02:00",
     "note_ar": "سكارف حجاب مودال 190×75 سم بـ100 جنيه على Arazone (صفحة مقروءة)؛ 325 جنيه لأغلى مودال تايلاندي من نتيجة بحث"
    },
    "price_export": null,
@@ -1810,7 +2073,7 @@
     "moq": 1,
     "source_url": "https://joumla-eg.com/shop/%d8%b7%d8%b1%d8%ad%d9%87-%d9%82%d8%b7%d9%86-%d9%83%d9%88%d8%a8%d9%8a-%d8%a7%d9%8a%d9%85%d8%a7",
     "source_kind": "page_read",
-    "read_at": "2026-12-10T14:22:32+02:00",
+    "read_at": "2026-12-10T14:23:28+02:00",
     "note_ar": "joumla (جملة): طرحة قطن كوبي ايما 130 جنيه، وطرحة كريب شيفون 175 جنيه (https://joumla-eg.com/shop/طرحة-كريب-شيفون) — الصفحتين مقروءتين. مفيش طرحة مودال معروضة بالجملة، فالنطاق ده على أقرب نوعين للطرحة اللي في الجرد."
    },
    "margin": {
@@ -1872,7 +2135,7 @@
    },
    "net_margin": {
     "currency": "EGP",
-    "computed_at": "2026-12-10T14:22:33+02:00",
+    "computed_at": "2026-12-10T14:23:29+02:00",
     "jumia_category_pct": 15,
     "payment_fee_pct": 2.75,
     "payment_fee_fixed_egp": 3.0,
@@ -1987,25 +2250,63 @@
      "note_ar": "أقل قيمة طلب تغطي التكلفة والتغليف والشحن والعمولة والإعلان والمرتجع. لو الطلب أقل من كده المنتج بيخسر."
     },
     "min_order_value_to_profit_egp": 430.09,
-    "min_units_to_profit": 5
+    "min_units_to_profit": 5,
+    "scenario_low_organic": {
+     "price": 100,
+     "lines": {
+      "unit_cost": 175.0,
+      "packaging": 40.0,
+      "shipping": 0.0,
+      "channel_commission": 15.0,
+      "returns": 38.5,
+      "ads_per_order": 0.0
+     },
+     "total_cost": 268.5,
+     "net_egp": -168.5,
+     "net_pct": -168.5
+    },
+    "scenario_high_organic": {
+     "price": 325,
+     "lines": {
+      "unit_cost": 130.0,
+      "packaging": 40.0,
+      "shipping": 0.0,
+      "channel_commission": 48.75,
+      "returns": 19.5,
+      "ads_per_order": 0.0
+     },
+     "total_cost": 238.25,
+     "net_egp": 86.75,
+     "net_pct": 26.7
+    },
+    "net_pct_low_organic": -168.5,
+    "net_pct_high_organic": 26.7,
+    "organic_scenario_ar": "زائر من مواقعنا (19 مدونة و144 فيديو) — صفر إعلان مدفوعة. ده السيناريو اللي بيقيس المنتج نفسه: لو مابيكسبش هنا، الإعلان مش هيصلحه.",
+    "returns_rate_note_ar": "افتراض، مش مقيس: نسبة المرتجع 15–22% متوسط سوق مصر (codrocket)، مش قياس على طلباتنا.",
+    "returns_rate_is_assumption": true,
+    "returns_rate_source_url": "https://www.codrocket.com/ar/blog/egypt-ecommerce-statistics-trends-2026",
+    "known_line_not_in_model_ar": "رسوم الدفع (Paymob 2.75% + 3 جنيه) مش بند في الموديل دلوقتي؛ لو دخلت هتنزل الصافي شوية في كل السيناريوهات."
    },
    "net_status": "not_viable",
    "net_status_ar": "صافي سالب",
    "net_status_reason_ar": "بعد التغليف والعمولة والإعلان والمرتجعات الهامش الصافي سالب",
    "ready_gate": {
     "gross_pct": -75.0,
-    "net_pct_worst": -233.5,
-    "net_pct_best": 15.9,
+    "net_pct_worst_organic": -168.5,
+    "net_pct_best_organic": 26.7,
+    "net_pct_worst_with_ads": -233.5,
     "price_vs_cheapest_ratio": 1.0,
+    "cost_complete": true,
     "min_gross_pct": 60.0,
     "min_net_pct": 20.0,
     "max_price_ratio": 2.0,
+    "basis_ar": "الصافي على السيناريو بدون إعلان مدفوع",
     "passes": false,
     "fails_ar": [
      "هامش إجمالي -75.0% أقل من 60%",
-     "صافي -233.5% أقل من 20%"
+     "صافي بدون إعلان -168.5% أقل من 20%"
     ],
-    "note_ar": "موقوف: هامش إجمالي -75.0% أقل من 60% — صافي -233.5% أقل من 20%"
+    "note_ar": "موقوف: هامش إجمالي -75.0% أقل من 60% — صافي بدون إعلان -168.5% أقل من 20%"
    }
   },
   {
@@ -2032,7 +2333,7 @@
     "max_egp": 850,
     "source_url": "https://crafida.com/ar/products/macrame-wall-hanging",
     "source_kind": "page_read",
-    "read_at": "2026-12-10T14:22:32+02:00",
+    "read_at": "2026-12-10T14:23:28+02:00",
     "note_ar": "850 جنيه على كرافيدا (صفحة مقروءة، 900 جنيه سعر مشطوب)، و350 جنيه أرخص سعر على Getkhoos من نتيجة بحث"
    },
    "price_export": null,
@@ -2043,7 +2344,7 @@
     "moq": 1,
     "source_url": "https://joumla-eg.com/shop/%d9%85%d9%83%d8%b1%d9%85%d9%8a%d8%a9-%d8%ad%d8%a7%d8%a6%d8%b7",
     "source_kind": "page_read",
-    "read_at": "2026-12-10T14:22:32+02:00",
+    "read_at": "2026-12-10T14:23:28+02:00",
     "note_ar": "مكرمية حائط بـ250 جنيه على joumla (صفحة مقروءة) — سعر شراء القطعة جاهزة من تاجر جملة مصري. المقاس مش مذكور في الصفحة، فمش أكيد إنها 40×60 زي اللي في الجرد."
    },
    "margin": {
@@ -2105,7 +2406,7 @@
    },
    "net_margin": {
     "currency": "EGP",
-    "computed_at": "2026-12-10T14:22:33+02:00",
+    "computed_at": "2026-12-10T14:23:29+02:00",
     "jumia_category_pct": 13,
     "payment_fee_pct": 2.75,
     "payment_fee_fixed_egp": 3.0,
@@ -2220,25 +2521,63 @@
      "note_ar": "أقل قيمة طلب تغطي التكلفة والتغليف والشحن والعمولة والإعلان والمرتجع. لو الطلب أقل من كده المنتج بيخسر."
     },
     "min_order_value_to_profit_egp": 646.07,
-    "min_units_to_profit": 2
+    "min_units_to_profit": 2,
+    "scenario_low_organic": {
+     "price": 350,
+     "lines": {
+      "unit_cost": 250.0,
+      "packaging": 50.0,
+      "shipping": 0.0,
+      "channel_commission": 45.5,
+      "returns": 55.0,
+      "ads_per_order": 0.0
+     },
+     "total_cost": 400.5,
+     "net_egp": -50.5,
+     "net_pct": -14.4
+    },
+    "scenario_high_organic": {
+     "price": 850,
+     "lines": {
+      "unit_cost": 250.0,
+      "packaging": 50.0,
+      "shipping": 0.0,
+      "channel_commission": 110.5,
+      "returns": 37.5,
+      "ads_per_order": 0.0
+     },
+     "total_cost": 448.0,
+     "net_egp": 402.0,
+     "net_pct": 47.3
+    },
+    "net_pct_low_organic": -14.4,
+    "net_pct_high_organic": 47.3,
+    "organic_scenario_ar": "زائر من مواقعنا (19 مدونة و144 فيديو) — صفر إعلان مدفوعة. ده السيناريو اللي بيقيس المنتج نفسه: لو مابيكسبش هنا، الإعلان مش هيصلحه.",
+    "returns_rate_note_ar": "افتراض، مش مقيس: نسبة المرتجع 15–22% متوسط سوق مصر (codrocket)، مش قياس على طلباتنا.",
+    "returns_rate_is_assumption": true,
+    "returns_rate_source_url": "https://www.codrocket.com/ar/blog/egypt-ecommerce-statistics-trends-2026",
+    "known_line_not_in_model_ar": "رسوم الدفع (Paymob 2.75% + 3 جنيه) مش بند في الموديل دلوقتي؛ لو دخلت هتنزل الصافي شوية في كل السيناريوهات."
    },
    "net_status": "not_viable",
    "net_status_ar": "صافي سالب",
    "net_status_reason_ar": "بعد التغليف والعمولة والإعلان والمرتجعات الهامش الصافي سالب",
    "ready_gate": {
     "gross_pct": 28.6,
-    "net_pct_worst": -60.1,
-    "net_pct_best": 37.9,
+    "net_pct_worst_organic": -14.4,
+    "net_pct_best_organic": 47.3,
+    "net_pct_worst_with_ads": -60.1,
     "price_vs_cheapest_ratio": 1.0,
+    "cost_complete": true,
     "min_gross_pct": 60.0,
     "min_net_pct": 20.0,
     "max_price_ratio": 2.0,
+    "basis_ar": "الصافي على السيناريو بدون إعلان مدفوع",
     "passes": false,
     "fails_ar": [
      "هامش إجمالي 28.6% أقل من 60%",
-     "صافي -60.1% أقل من 20%"
+     "صافي بدون إعلان -14.4% أقل من 20%"
     ],
-    "note_ar": "موقوف: هامش إجمالي 28.6% أقل من 60% — صافي -60.1% أقل من 20%"
+    "note_ar": "موقوف: هامش إجمالي 28.6% أقل من 60% — صافي بدون إعلان -14.4% أقل من 20%"
    }
   },
   {
@@ -2258,7 +2597,7 @@
     "unit": "orders/month",
     "source_url": "https://www.amazon.eg/s?k=olive+oil+soap",
     "source_kind": "page_read",
-    "read_at": "2026-12-10T14:22:32+02:00",
+    "read_at": "2026-12-10T14:23:28+02:00",
     "note_ar": "الصفحة مقروءة؛ الرقم لأعلى إعلان مش للسوق كله"
    },
    "price_local": {
@@ -2277,7 +2616,7 @@
     "moq": 50,
     "source_url": "https://www.salons10.com/EG/Cairo/361286583958255/Olive-Oil-Soap-Bars",
     "source_kind": "page_read",
-    "read_at": "2026-12-10T14:22:32+02:00",
+    "read_at": "2026-12-10T14:23:28+02:00",
     "note_ar": "صفحة البائع على salons10: أقل طلب 50 بار، 4.30 جنيه للبار، من غير شحن (الصفحة مقروءة)."
    },
    "margin": {
@@ -2342,7 +2681,7 @@
    },
    "net_margin": {
     "currency": "EGP",
-    "computed_at": "2026-12-10T14:22:33+02:00",
+    "computed_at": "2026-12-10T14:23:29+02:00",
     "jumia_category_pct": 13,
     "payment_fee_pct": 2.75,
     "payment_fee_fixed_egp": 3.0,
@@ -2457,24 +2796,60 @@
      "note_ar": "أقل قيمة طلب تغطي التكلفة والتغليف والشحن والعمولة والإعلان والمرتجع. لو الطلب أقل من كده المنتج بيخسر."
     },
     "min_order_value_to_profit_egp": 188.54,
-    "min_units_to_profit": 4
+    "min_units_to_profit": 4,
+    "scenario_low_organic": {
+     "price": 55,
+     "lines": {
+      "unit_cost": 4.3,
+      "packaging": 26.7,
+      "shipping": 0.0,
+      "channel_commission": 7.15,
+      "returns": 0.95,
+      "ads_per_order": 0.0
+     },
+     "total_cost": 39.1,
+     "net_egp": 15.9,
+     "net_pct": 28.9
+    },
+    "scenario_high_organic": {
+     "price": 57,
+     "lines": {
+      "unit_cost": 4.3,
+      "packaging": 26.7,
+      "shipping": 0.0,
+      "channel_commission": 7.41,
+      "returns": 0.64,
+      "ads_per_order": 0.0
+     },
+     "total_cost": 39.05,
+     "net_egp": 17.95,
+     "net_pct": 31.5
+    },
+    "net_pct_low_organic": 28.9,
+    "net_pct_high_organic": 31.5,
+    "organic_scenario_ar": "زائر من مواقعنا (19 مدونة و144 فيديو) — صفر إعلان مدفوعة. ده السيناريو اللي بيقيس المنتج نفسه: لو مابيكسبش هنا، الإعلان مش هيصلحه.",
+    "returns_rate_note_ar": "افتراض، مش مقيس: نسبة المرتجع 15–22% متوسط سوق مصر (codrocket)، مش قياس على طلباتنا.",
+    "returns_rate_is_assumption": true,
+    "returns_rate_source_url": "https://www.codrocket.com/ar/blog/egypt-ecommerce-statistics-trends-2026",
+    "known_line_not_in_model_ar": "رسوم الدفع (Paymob 2.75% + 3 جنيه) مش بند في الموديل دلوقتي؛ لو دخلت هتنزل الصافي شوية في كل السيناريوهات."
    },
    "net_status": "not_viable",
    "net_status_ar": "صافي سالب",
    "net_status_reason_ar": "بعد التغليف والعمولة والإعلان والمرتجعات الهامش الصافي سالب",
    "ready_gate": {
     "gross_pct": 92.2,
-    "net_pct_worst": -125.6,
-    "net_pct_best": -47.5,
+    "net_pct_worst_organic": 28.9,
+    "net_pct_best_organic": 31.5,
+    "net_pct_worst_with_ads": -125.6,
     "price_vs_cheapest_ratio": 1.0,
+    "cost_complete": true,
     "min_gross_pct": 60.0,
     "min_net_pct": 20.0,
     "max_price_ratio": 2.0,
-    "passes": false,
-    "fails_ar": [
-     "صافي -125.6% أقل من 20%"
-    ],
-    "note_ar": "موقوف: صافي -125.6% أقل من 20%"
+    "basis_ar": "الصافي على السيناريو بدون إعلان مدفوع",
+    "passes": true,
+    "fails_ar": [],
+    "note_ar": "عدّى التلاتة بدون إعلان"
    }
   },
   {
@@ -2494,7 +2869,7 @@
     "unit": "orders/month",
     "source_url": "https://www.amazon.eg/s?k=evil+eye+bracelet",
     "source_kind": "page_read",
-    "read_at": "2026-12-10T14:22:32+02:00",
+    "read_at": "2026-12-10T14:23:28+02:00",
     "note_ar": "الصفحة مقروءة؛ إعلان واحد ظهر بالشارة"
    },
    "price_local": {
@@ -2502,7 +2877,7 @@
     "max_egp": 200,
     "source_url": "https://haidymade.com/products/haidy-handmade-black-beaded-necklace-with-blue-evil-eye",
     "source_kind": "page_read",
-    "read_at": "2026-12-10T14:22:32+02:00",
+    "read_at": "2026-12-10T14:23:28+02:00",
     "note_ar": "200 جنيه للإسوارة على HaidyMade (الصفحة مقروءة النهاردة، السعر بعد خصم من 300). النطاق القديم 200–390 كان نتيجة بحث."
    },
    "price_export": null,
@@ -2513,7 +2888,7 @@
     "moq": 1,
     "source_url": "https://joumla-eg.com/shop/%d8%a5%d8%b3%d9%88%d8%b1%d8%a9-%d9%84%d9%88%d9%84%d9%8a-%d8%b0%d9%87%d8%a8%d9%8a",
     "source_kind": "page_read",
-    "read_at": "2026-12-10T14:22:32+02:00",
+    "read_at": "2026-12-10T14:23:28+02:00",
     "note_ar": "إسورة لولي ذهبي بـ55 جنيه على joumla (الصفحة مقروءة). الرابط القديم كان غلط (صفحة سلسلة ستانلس) واتصحح."
    },
    "margin": {
@@ -2577,7 +2952,7 @@
    },
    "net_margin": {
     "currency": "EGP",
-    "computed_at": "2026-12-10T14:22:33+02:00",
+    "computed_at": "2026-12-10T14:23:29+02:00",
     "jumia_category_pct": 15,
     "payment_fee_pct": 2.75,
     "payment_fee_fixed_egp": 3.0,
@@ -2692,24 +3067,60 @@
      "note_ar": "أقل قيمة طلب تغطي التكلفة والتغليف والشحن والعمولة والإعلان والمرتجع. لو الطلب أقل من كده المنتج بيخسر."
     },
     "min_order_value_to_profit_egp": 242.21,
-    "min_units_to_profit": 2
+    "min_units_to_profit": 2,
+    "scenario_low_organic": {
+     "price": 200,
+     "lines": {
+      "unit_cost": 55.0,
+      "packaging": 26.7,
+      "shipping": 0.0,
+      "channel_commission": 30.0,
+      "returns": 12.1,
+      "ads_per_order": 0.0
+     },
+     "total_cost": 123.8,
+     "net_egp": 76.2,
+     "net_pct": 38.1
+    },
+    "scenario_high_organic": {
+     "price": 200,
+     "lines": {
+      "unit_cost": 55.0,
+      "packaging": 26.7,
+      "shipping": 0.0,
+      "channel_commission": 30.0,
+      "returns": 8.25,
+      "ads_per_order": 0.0
+     },
+     "total_cost": 119.95,
+     "net_egp": 80.05,
+     "net_pct": 40.0
+    },
+    "net_pct_low_organic": 38.1,
+    "net_pct_high_organic": 40.0,
+    "organic_scenario_ar": "زائر من مواقعنا (19 مدونة و144 فيديو) — صفر إعلان مدفوعة. ده السيناريو اللي بيقيس المنتج نفسه: لو مابيكسبش هنا، الإعلان مش هيصلحه.",
+    "returns_rate_note_ar": "افتراض، مش مقيس: نسبة المرتجع 15–22% متوسط سوق مصر (codrocket)، مش قياس على طلباتنا.",
+    "returns_rate_is_assumption": true,
+    "returns_rate_source_url": "https://www.codrocket.com/ar/blog/egypt-ecommerce-statistics-trends-2026",
+    "known_line_not_in_model_ar": "رسوم الدفع (Paymob 2.75% + 3 جنيه) مش بند في الموديل دلوقتي؛ لو دخلت هتنزل الصافي شوية في كل السيناريوهات."
    },
    "net_status": "thin",
    "net_status_ar": "صافي ضعيف",
    "net_status_reason_ar": "الصافي أقل من 15% في السيناريو الأسوأ",
    "ready_gate": {
     "gross_pct": 72.5,
-    "net_pct_worst": 5.6,
-    "net_pct_best": 22.5,
+    "net_pct_worst_organic": 38.1,
+    "net_pct_best_organic": 40.0,
+    "net_pct_worst_with_ads": 5.6,
     "price_vs_cheapest_ratio": 1.0,
+    "cost_complete": true,
     "min_gross_pct": 60.0,
     "min_net_pct": 20.0,
     "max_price_ratio": 2.0,
-    "passes": false,
-    "fails_ar": [
-     "صافي 5.6% أقل من 20%"
-    ],
-    "note_ar": "موقوف: صافي 5.6% أقل من 20%"
+    "basis_ar": "الصافي على السيناريو بدون إعلان مدفوع",
+    "passes": true,
+    "fails_ar": [],
+    "note_ar": "عدّى التلاتة بدون إعلان"
    }
   },
   {
@@ -2813,7 +3224,7 @@
    },
    "net_margin": {
     "currency": "EGP",
-    "computed_at": "2026-12-10T14:22:33+02:00",
+    "computed_at": "2026-12-10T14:23:29+02:00",
     "jumia_category_pct": 15,
     "payment_fee_pct": 2.75,
     "payment_fee_fixed_egp": 3.0,
@@ -2928,25 +3339,63 @@
      "note_ar": "أقل قيمة طلب تغطي التكلفة والتغليف والشحن والعمولة والإعلان والمرتجع. لو الطلب أقل من كده المنتج بيخسر."
     },
     "min_order_value_to_profit_egp": 349.86,
-    "min_units_to_profit": 5
+    "min_units_to_profit": 5,
+    "scenario_low_organic": {
+     "price": 74,
+     "lines": {
+      "unit_cost": 130.0,
+      "packaging": 26.7,
+      "shipping": 0.0,
+      "channel_commission": 11.1,
+      "returns": 28.6,
+      "ads_per_order": 0.0
+     },
+     "total_cost": 196.4,
+     "net_egp": -122.4,
+     "net_pct": -165.4
+    },
+    "scenario_high_organic": {
+     "price": 400,
+     "lines": {
+      "unit_cost": 130.0,
+      "packaging": 26.7,
+      "shipping": 0.0,
+      "channel_commission": 60.0,
+      "returns": 19.5,
+      "ads_per_order": 0.0
+     },
+     "total_cost": 236.2,
+     "net_egp": 163.8,
+     "net_pct": 41.0
+    },
+    "net_pct_low_organic": -165.4,
+    "net_pct_high_organic": 41.0,
+    "organic_scenario_ar": "زائر من مواقعنا (19 مدونة و144 فيديو) — صفر إعلان مدفوعة. ده السيناريو اللي بيقيس المنتج نفسه: لو مابيكسبش هنا، الإعلان مش هيصلحه.",
+    "returns_rate_note_ar": "افتراض، مش مقيس: نسبة المرتجع 15–22% متوسط سوق مصر (codrocket)، مش قياس على طلباتنا.",
+    "returns_rate_is_assumption": true,
+    "returns_rate_source_url": "https://www.codrocket.com/ar/blog/egypt-ecommerce-statistics-trends-2026",
+    "known_line_not_in_model_ar": "رسوم الدفع (Paymob 2.75% + 3 جنيه) مش بند في الموديل دلوقتي؛ لو دخلت هتنزل الصافي شوية في كل السيناريوهات."
    },
    "net_status": "not_viable",
    "net_status_ar": "صافي سالب",
    "net_status_reason_ar": "بعد التغليف والعمولة والإعلان والمرتجعات الهامش الصافي سالب",
    "ready_gate": {
     "gross_pct": 42.2,
-    "net_pct_worst": -253.2,
-    "net_pct_best": 32.2,
+    "net_pct_worst_organic": -165.4,
+    "net_pct_best_organic": 41.0,
+    "net_pct_worst_with_ads": -253.2,
     "price_vs_cheapest_ratio": 1.0,
+    "cost_complete": true,
     "min_gross_pct": 60.0,
     "min_net_pct": 20.0,
     "max_price_ratio": 2.0,
+    "basis_ar": "الصافي على السيناريو بدون إعلان مدفوع",
     "passes": false,
     "fails_ar": [
      "هامش إجمالي 42.2% أقل من 60%",
-     "صافي -253.2% أقل من 20%"
+     "صافي بدون إعلان -165.4% أقل من 20%"
     ],
-    "note_ar": "موقوف: هامش إجمالي 42.2% أقل من 60% — صافي -253.2% أقل من 20%"
+    "note_ar": "موقوف: هامش إجمالي 42.2% أقل من 60% — صافي بدون إعلان -165.4% أقل من 20%"
    }
   },
   {
@@ -2972,7 +3421,7 @@
     "max_egp": 180,
     "source_url": "https://dokkanfan.com/shop/%d9%85%d9%8a%d8%af%d8%a7%d9%84%d9%8a%d8%a9-%d8%b1%d9%8a%d8%b2%d9%86-2",
     "source_kind": "page_read",
-    "read_at": "2026-12-10T14:22:32+02:00",
+    "read_at": "2026-12-10T14:23:28+02:00",
     "note_ar": "ميدالية ريزن هاندمايد بـ65 جنيه على dokkanfan (صفحة مقروءة)؛ 180 جنيه أغلى سعر من نتيجة بحث. أرخص سعر في السوق أقل من اللي كان مسجّل (104)"
    },
    "price_export": null,
@@ -2983,7 +3432,7 @@
     "moq": 1,
     "source_url": "https://gomlaexpress.com/shop/production-raw-materials/fast-resin-imported",
     "source_kind": "page_read",
-    "read_at": "2026-12-10T14:22:32+02:00",
+    "read_at": "2026-12-10T14:23:28+02:00",
     "note_ar": "ريزن شفاف: 550 جنيه للكيلو على جملة إكسبريس (أقل كمية 1 كيلو) و490 جنيه للكيلو على أمازون مصر (Magic Box kit) — صفحتين مقروءتين. الحساب: ميدالية 20 جرام ريزن = 9.8–11 جنيه. افتراض الوزن مش منشور عند البائع. الحلقة المعدنية والقاعدة والقفازة والشغل مش مسعّرين."
    },
    "margin": {
@@ -3053,7 +3502,7 @@
    },
    "net_margin": {
     "currency": "EGP",
-    "computed_at": "2026-12-10T14:22:33+02:00",
+    "computed_at": "2026-12-10T14:23:29+02:00",
     "jumia_category_pct": 15,
     "payment_fee_pct": 2.75,
     "payment_fee_fixed_egp": 3.0,
@@ -3168,24 +3617,62 @@
      "note_ar": "أقل قيمة طلب تغطي التكلفة والتغليف والشحن والعمولة والإعلان والمرتجع. لو الطلب أقل من كده المنتج بيخسر."
     },
     "min_order_value_to_profit_egp": 179.06,
-    "min_units_to_profit": 3
+    "min_units_to_profit": 3,
+    "scenario_low_organic": {
+     "price": 65,
+     "lines": {
+      "unit_cost": 11.0,
+      "packaging": 26.7,
+      "shipping": 0.0,
+      "channel_commission": 9.75,
+      "returns": 2.42,
+      "ads_per_order": 0.0
+     },
+     "total_cost": 49.87,
+     "net_egp": 15.13,
+     "net_pct": 23.3
+    },
+    "scenario_high_organic": {
+     "price": 180,
+     "lines": {
+      "unit_cost": 9.8,
+      "packaging": 26.7,
+      "shipping": 0.0,
+      "channel_commission": 27.0,
+      "returns": 1.47,
+      "ads_per_order": 0.0
+     },
+     "total_cost": 64.97,
+     "net_egp": 115.03,
+     "net_pct": 63.9
+    },
+    "net_pct_low_organic": 23.3,
+    "net_pct_high_organic": 63.9,
+    "organic_scenario_ar": "زائر من مواقعنا (19 مدونة و144 فيديو) — صفر إعلان مدفوعة. ده السيناريو اللي بيقيس المنتج نفسه: لو مابيكسبش هنا، الإعلان مش هيصلحه.",
+    "returns_rate_note_ar": "افتراض، مش مقيس: نسبة المرتجع 15–22% متوسط سوق مصر (codrocket)، مش قياس على طلباتنا.",
+    "returns_rate_is_assumption": true,
+    "returns_rate_source_url": "https://www.codrocket.com/ar/blog/egypt-ecommerce-statistics-trends-2026",
+    "known_line_not_in_model_ar": "رسوم الدفع (Paymob 2.75% + 3 جنيه) مش بند في الموديل دلوقتي؛ لو دخلت هتنزل الصافي شوية في كل السيناريوهات."
    },
    "net_status": "not_viable",
    "net_status_ar": "صافي سالب",
    "net_status_reason_ar": "بعد التغليف والعمولة والإعلان والمرتجعات الهامش الصافي سالب",
    "ready_gate": {
     "gross_pct": 83.1,
-    "net_pct_worst": -76.7,
-    "net_pct_best": 44.5,
+    "net_pct_worst_organic": 23.3,
+    "net_pct_best_organic": 63.9,
+    "net_pct_worst_with_ads": -76.7,
     "price_vs_cheapest_ratio": 1.0,
+    "cost_complete": false,
     "min_gross_pct": 60.0,
     "min_net_pct": 20.0,
     "max_price_ratio": 2.0,
+    "basis_ar": "الصافي على السيناريو بدون إعلان مدفوع",
     "passes": false,
     "fails_ar": [
-     "صافي -76.7% أقل من 20%"
+     "تكلفة جزئية: بنود مش مسعّرة، فالصافي مش خالص"
     ],
-    "note_ar": "موقوف: صافي -76.7% أقل من 20%"
+    "note_ar": "موقوف: تكلفة جزئية: بنود مش مسعّرة، فالصافي مش خالص"
    }
   },
   {
@@ -3212,7 +3699,7 @@
     "max_egp": 39,
     "source_url": "https://egypt.malaikalinens.com/products/printed-cushion-cover-zig-zag",
     "source_kind": "page_read",
-    "read_at": "2026-12-10T14:22:32+02:00",
+    "read_at": "2026-12-10T14:23:28+02:00",
     "note_ar": "39 جنيه لكيس مخدة قطن مصري مطبوع باليد 45×55 أو 50×50 على Malaika Linens (الصفحة مقروءة النهاردة). الأسعار الأعلى اللي كانت في الملف (320 على Serat، 499–649 على أمازون) ظهرت في نتيجة بحث بس ومش مستخدمة."
    },
    "price_export": null,
@@ -3223,7 +3710,7 @@
     "moq": 1,
     "source_url": "https://printlyeg.com/products/cushion-40x40",
     "source_kind": "page_read",
-    "read_at": "2026-12-10T14:22:32+02:00",
+    "read_at": "2026-12-10T14:23:28+02:00",
     "note_ar": "380 جنيه كيس مخدة 40×40 مطبوع من خدمة طباعة مصرية (Printly). رقم البحث القديم كان 150 جنيه والصفحة الحية بتقول 380، فالمعتمد هو 380."
    },
    "margin": {
@@ -3291,7 +3778,7 @@
    },
    "net_margin": {
     "currency": "EGP",
-    "computed_at": "2026-12-10T14:22:33+02:00",
+    "computed_at": "2026-12-10T14:23:29+02:00",
     "jumia_category_pct": 13,
     "payment_fee_pct": 2.75,
     "payment_fee_fixed_egp": 3.0,
@@ -3406,25 +3893,63 @@
      "note_ar": "أقل قيمة طلب تغطي التكلفة والتغليف والشحن والعمولة والإعلان والمرتجع. لو الطلب أقل من كده المنتج بيخسر."
     },
     "min_order_value_to_profit_egp": 816.87,
-    "min_units_to_profit": 21
+    "min_units_to_profit": 21,
+    "scenario_low_organic": {
+     "price": 39,
+     "lines": {
+      "unit_cost": 380.0,
+      "packaging": 40.0,
+      "shipping": 0.0,
+      "channel_commission": 5.07,
+      "returns": 83.6,
+      "ads_per_order": 0.0
+     },
+     "total_cost": 508.67,
+     "net_egp": -469.67,
+     "net_pct": -1204.3
+    },
+    "scenario_high_organic": {
+     "price": 39,
+     "lines": {
+      "unit_cost": 380.0,
+      "packaging": 40.0,
+      "shipping": 0.0,
+      "channel_commission": 5.07,
+      "returns": 57.0,
+      "ads_per_order": 0.0
+     },
+     "total_cost": 482.07,
+     "net_egp": -443.07,
+     "net_pct": -1136.1
+    },
+    "net_pct_low_organic": -1204.3,
+    "net_pct_high_organic": -1136.1,
+    "organic_scenario_ar": "زائر من مواقعنا (19 مدونة و144 فيديو) — صفر إعلان مدفوعة. ده السيناريو اللي بيقيس المنتج نفسه: لو مابيكسبش هنا، الإعلان مش هيصلحه.",
+    "returns_rate_note_ar": "افتراض، مش مقيس: نسبة المرتجع 15–22% متوسط سوق مصر (codrocket)، مش قياس على طلباتنا.",
+    "returns_rate_is_assumption": true,
+    "returns_rate_source_url": "https://www.codrocket.com/ar/blog/egypt-ecommerce-statistics-trends-2026",
+    "known_line_not_in_model_ar": "رسوم الدفع (Paymob 2.75% + 3 جنيه) مش بند في الموديل دلوقتي؛ لو دخلت هتنزل الصافي شوية في كل السيناريوهات."
    },
    "net_status": "not_viable",
    "net_status_ar": "صافي سالب",
    "net_status_reason_ar": "بعد التغليف والعمولة والإعلان والمرتجعات الهامش الصافي سالب",
    "ready_gate": {
     "gross_pct": -874.4,
-    "net_pct_worst": -1614.5,
-    "net_pct_best": -1341.2,
+    "net_pct_worst_organic": -1204.3,
+    "net_pct_best_organic": -1136.1,
+    "net_pct_worst_with_ads": -1614.5,
     "price_vs_cheapest_ratio": 1.0,
+    "cost_complete": true,
     "min_gross_pct": 60.0,
     "min_net_pct": 20.0,
     "max_price_ratio": 2.0,
+    "basis_ar": "الصافي على السيناريو بدون إعلان مدفوع",
     "passes": false,
     "fails_ar": [
      "هامش إجمالي -874.4% أقل من 60%",
-     "صافي -1614.5% أقل من 20%"
+     "صافي بدون إعلان -1204.3% أقل من 20%"
     ],
-    "note_ar": "موقوف: هامش إجمالي -874.4% أقل من 60% — صافي -1614.5% أقل من 20%"
+    "note_ar": "موقوف: هامش إجمالي -874.4% أقل من 60% — صافي بدون إعلان -1204.3% أقل من 20%"
    }
   },
   {
@@ -3444,7 +3969,7 @@
     "unit": "orders/month",
     "source_url": "https://www.amazon.eg/s?k=kitchen+apron",
     "source_kind": "page_read",
-    "read_at": "2026-12-10T14:22:32+02:00",
+    "read_at": "2026-12-10T14:23:28+02:00",
     "note_ar": "الصفحة مقروءة: خمس نتائج مريلة مطبخ عليهم 100+ شراء في الشهر الماضي (وأغلبها 17–246 تقييم). الرقم ده لكل إعلان مش للسوق كله."
    },
    "price_local": {
@@ -3452,7 +3977,7 @@
     "max_egp": 350,
     "source_url": "https://www.jumia.com.eg/catalog/?q=apron",
     "source_kind": "page_read",
-    "read_at": "2026-12-10T14:22:32+02:00",
+    "read_at": "2026-12-10T14:23:28+02:00",
     "note_ar": "أسعار المرايل على صفحة بحث جوميا (مقروءة النهاردة): 74، 88.24، 99، 100، 117.19، 229، 350 جنيه. المريلة الكتان الفاخرة 1300 جنيه على prettythings (صفحة مقروءة) بس مش نفس المنتج."
    },
    "price_export": null,
@@ -3463,7 +3988,7 @@
     "moq": 1,
     "source_url": "https://joumla-eg.com/shop/%d9%85%d8%b1%d9%8a%d9%84%d8%a9-%d9%85%d8%b7%d8%a8%d8%ae-%d9%82%d9%85%d8%a7%d8%b4%d9%8a%d8%a9",
     "source_kind": "page_read",
-    "read_at": "2026-12-10T14:22:32+02:00",
+    "read_at": "2026-12-10T14:23:28+02:00",
     "note_ar": "مريلة مطبخ قماشية بـ30 جنيه على joumla (الصفحة مقروءة). الرابط القديم في الملف كان غلط (صفحة سلسلة ستانلس) واتصحح."
    },
    "margin": {
@@ -3527,7 +4052,7 @@
    },
    "net_margin": {
     "currency": "EGP",
-    "computed_at": "2026-12-10T14:22:33+02:00",
+    "computed_at": "2026-12-10T14:23:29+02:00",
     "jumia_category_pct": 13,
     "payment_fee_pct": 2.75,
     "payment_fee_fixed_egp": 3.0,
@@ -3642,25 +4167,63 @@
      "note_ar": "أقل قيمة طلب تغطي التكلفة والتغليف والشحن والعمولة والإعلان والمرتجع. لو الطلب أقل من كده المنتج بيخسر."
     },
     "min_order_value_to_profit_egp": 326.07,
-    "min_units_to_profit": 5
+    "min_units_to_profit": 5,
+    "scenario_low_organic": {
+     "price": 74,
+     "lines": {
+      "unit_cost": 30.0,
+      "packaging": 40.0,
+      "shipping": 0.0,
+      "channel_commission": 9.62,
+      "returns": 6.6,
+      "ads_per_order": 0.0
+     },
+     "total_cost": 86.22,
+     "net_egp": -12.22,
+     "net_pct": -16.5
+    },
+    "scenario_high_organic": {
+     "price": 350,
+     "lines": {
+      "unit_cost": 30.0,
+      "packaging": 40.0,
+      "shipping": 0.0,
+      "channel_commission": 45.5,
+      "returns": 4.5,
+      "ads_per_order": 0.0
+     },
+     "total_cost": 120.0,
+     "net_egp": 230.0,
+     "net_pct": 65.7
+    },
+    "net_pct_low_organic": -16.5,
+    "net_pct_high_organic": 65.7,
+    "organic_scenario_ar": "زائر من مواقعنا (19 مدونة و144 فيديو) — صفر إعلان مدفوعة. ده السيناريو اللي بيقيس المنتج نفسه: لو مابيكسبش هنا، الإعلان مش هيصلحه.",
+    "returns_rate_note_ar": "افتراض، مش مقيس: نسبة المرتجع 15–22% متوسط سوق مصر (codrocket)، مش قياس على طلباتنا.",
+    "returns_rate_is_assumption": true,
+    "returns_rate_source_url": "https://www.codrocket.com/ar/blog/egypt-ecommerce-statistics-trends-2026",
+    "known_line_not_in_model_ar": "رسوم الدفع (Paymob 2.75% + 3 جنيه) مش بند في الموديل دلوقتي؛ لو دخلت هتنزل الصافي شوية في كل السيناريوهات."
    },
    "net_status": "not_viable",
    "net_status_ar": "صافي سالب",
    "net_status_reason_ar": "بعد التغليف والعمولة والإعلان والمرتجعات الهامش الصافي سالب",
    "ready_gate": {
     "gross_pct": 59.5,
-    "net_pct_worst": -232.7,
-    "net_pct_best": 42.9,
+    "net_pct_worst_organic": -16.5,
+    "net_pct_best_organic": 65.7,
+    "net_pct_worst_with_ads": -232.7,
     "price_vs_cheapest_ratio": 1.0,
+    "cost_complete": true,
     "min_gross_pct": 60.0,
     "min_net_pct": 20.0,
     "max_price_ratio": 2.0,
+    "basis_ar": "الصافي على السيناريو بدون إعلان مدفوع",
     "passes": false,
     "fails_ar": [
      "هامش إجمالي 59.5% أقل من 60%",
-     "صافي -232.7% أقل من 20%"
+     "صافي بدون إعلان -16.5% أقل من 20%"
     ],
-    "note_ar": "موقوف: هامش إجمالي 59.5% أقل من 60% — صافي -232.7% أقل من 20%"
+    "note_ar": "موقوف: هامش إجمالي 59.5% أقل من 60% — صافي بدون إعلان -16.5% أقل من 20%"
    }
   },
   {
@@ -3698,7 +4261,7 @@
     "moq": 1,
     "source_url": "https://foxgroup-egy.com/product/%d9%84%d9%88%d8%ad-%d8%b4%d9%8a%d8%a8%d9%88%d8%b1%d8%af-1-22-%d8%b9%d8%b1%d8%b62-80-%d9%85%d8%aa%d8%b1-%d8%b7%d9%88%d9%84",
     "source_kind": "page_read",
-    "read_at": "2026-12-10T14:22:32+02:00",
+    "read_at": "2026-12-10T14:23:28+02:00",
     "note_ar": "لوح شيبورد 5 مللي 1.22×2.80 م بـ1250 جنيه = 104–208 جنيه للوح (صفحة مقروءة) + قفل باب 3 بوصة 38.5 جنيه ×2 (metallistt، صفحة مقروءة) + مفصلة 8 سم 44 جنيه ×2 (metallistt، صفحة مقروءة) = 269–373 جنيه. أقفال الكباين الصغيرة اللي تناسب لوح أطفال مش مسعّرة، والعجل والسحاب والتجميع والدهان مش مسعّرين."
    },
    "margin": {
@@ -3766,7 +4329,7 @@
    },
    "net_margin": {
     "currency": "EGP",
-    "computed_at": "2026-12-10T14:22:33+02:00",
+    "computed_at": "2026-12-10T14:23:29+02:00",
     "jumia_category_pct": 10,
     "payment_fee_pct": 2.75,
     "payment_fee_fixed_egp": 3.0,
@@ -3881,25 +4444,64 @@
      "note_ar": "أقل قيمة طلب تغطي التكلفة والتغليف والشحن والعمولة والإعلان والمرتجع. لو الطلب أقل من كده المنتج بيخسر."
     },
     "min_order_value_to_profit_egp": 791.27,
-    "min_units_to_profit": 2
+    "min_units_to_profit": 2,
+    "scenario_low_organic": {
+     "price": 400,
+     "lines": {
+      "unit_cost": 373.0,
+      "packaging": 50.0,
+      "shipping": 0.0,
+      "channel_commission": 40.0,
+      "returns": 82.06,
+      "ads_per_order": 0.0
+     },
+     "total_cost": 545.06,
+     "net_egp": -145.06,
+     "net_pct": -36.3
+    },
+    "scenario_high_organic": {
+     "price": 2100,
+     "lines": {
+      "unit_cost": 269.0,
+      "packaging": 50.0,
+      "shipping": 0.0,
+      "channel_commission": 210.0,
+      "returns": 40.35,
+      "ads_per_order": 0.0
+     },
+     "total_cost": 569.35,
+     "net_egp": 1530.65,
+     "net_pct": 72.9
+    },
+    "net_pct_low_organic": -36.3,
+    "net_pct_high_organic": 72.9,
+    "organic_scenario_ar": "زائر من مواقعنا (19 مدونة و144 فيديو) — صفر إعلان مدفوعة. ده السيناريو اللي بيقيس المنتج نفسه: لو مابيكسبش هنا، الإعلان مش هيصلحه.",
+    "returns_rate_note_ar": "افتراض، مش مقيس: نسبة المرتجع 15–22% متوسط سوق مصر (codrocket)، مش قياس على طلباتنا.",
+    "returns_rate_is_assumption": true,
+    "returns_rate_source_url": "https://www.codrocket.com/ar/blog/egypt-ecommerce-statistics-trends-2026",
+    "known_line_not_in_model_ar": "رسوم الدفع (Paymob 2.75% + 3 جنيه) مش بند في الموديل دلوقتي؛ لو دخلت هتنزل الصافي شوية في كل السيناريوهات."
    },
    "net_status": "not_viable",
    "net_status_ar": "صافي سالب",
    "net_status_reason_ar": "بعد التغليف والعمولة والإعلان والمرتجعات الهامش الصافي سالب",
    "ready_gate": {
     "gross_pct": 6.8,
-    "net_pct_worst": -76.3,
-    "net_pct_best": 69.1,
+    "net_pct_worst_organic": -36.3,
+    "net_pct_best_organic": 72.9,
+    "net_pct_worst_with_ads": -76.3,
     "price_vs_cheapest_ratio": 1.0,
+    "cost_complete": false,
     "min_gross_pct": 60.0,
     "min_net_pct": 20.0,
     "max_price_ratio": 2.0,
+    "basis_ar": "الصافي على السيناريو بدون إعلان مدفوع",
     "passes": false,
     "fails_ar": [
      "هامش إجمالي 6.8% أقل من 60%",
-     "صافي -76.3% أقل من 20%"
+     "صافي بدون إعلان -36.3% أقل من 20%",
+     "تكلفة جزئية: بنود مش مسعّرة، فالصافي مش خالص"
     ],
-    "note_ar": "موقوف: هامش إجمالي 6.8% أقل من 60% — صافي -76.3% أقل من 20%"
+    "note_ar": "موقوف: هامش إجمالي 6.8% أقل من 60% — صافي بدون إعلان -36.3% أقل من 20% — تكلفة جزئية: بنود مش مسعّرة، فالصافي مش خالص"
    }
   },
   {
@@ -3925,7 +4527,7 @@
     "max_egp": 169,
     "source_url": "https://www.jumia.com.eg/catalog/?q=satin+scrunchies",
     "source_kind": "page_read",
-    "read_at": "2026-12-10T14:22:32+02:00",
+    "read_at": "2026-12-10T14:23:28+02:00",
     "note_ar": "طقم 3 سكرانشي ساتان بـ58 و59 جنيه على جوميا (صفحة مقروءة)، و169 جنيه على Hairlab Cairo (صفحة مقروءة). فردي 39.9 جنيه."
    },
    "price_export": null,
@@ -3936,7 +4538,7 @@
     "moq": 1,
     "source_url": "https://texly.org/fabric-tx-032-armani-satin.html?lang=en",
     "source_kind": "page_read",
-    "read_at": "2026-12-10T14:22:32+02:00",
+    "read_at": "2026-12-10T14:23:28+02:00",
     "note_ar": "ساتان أرماتي جملة 74 جنيه للمتر (Texly، سعر أساسي على الصفحة). الحساب: شريط السكرانشي عرضه 10 سم، والمتر الواحد بعرض 1.5 م بيطلع 15 شريط × 1 م = 15 متر شريط؛ الطقم 3 قطع محتاج 1.6 متر شريط = 9 أطقم من المتر → 74÷9 = 8.2 جنيه قماش للطقم. افتراض الاستخدام مش منشور عند البائع. الاستيك والخيط والعلبة والشغل مش مسعّرين."
    },
    "margin": {
@@ -4000,7 +4602,7 @@
    },
    "net_margin": {
     "currency": "EGP",
-    "computed_at": "2026-12-10T14:22:33+02:00",
+    "computed_at": "2026-12-10T14:23:29+02:00",
     "jumia_category_pct": 15,
     "payment_fee_pct": 2.75,
     "payment_fee_fixed_egp": 3.0,
@@ -4115,24 +4717,60 @@
      "note_ar": "أقل قيمة طلب تغطي التكلفة والتغليف والشحن والعمولة والإعلان والمرتجع. لو الطلب أقل من كده المنتج بيخسر."
     },
     "min_order_value_to_profit_egp": 175.04,
-    "min_units_to_profit": 4
+    "min_units_to_profit": 4,
+    "scenario_low_organic": {
+     "price": 58,
+     "lines": {
+      "unit_cost": 8.2,
+      "packaging": 26.7,
+      "shipping": 0.0,
+      "channel_commission": 8.7,
+      "returns": 1.8,
+      "ads_per_order": 0.0
+     },
+     "total_cost": 45.4,
+     "net_egp": 12.6,
+     "net_pct": 21.7
+    },
+    "scenario_high_organic": {
+     "price": 169,
+     "lines": {
+      "unit_cost": 8.2,
+      "packaging": 26.7,
+      "shipping": 0.0,
+      "channel_commission": 25.35,
+      "returns": 1.23,
+      "ads_per_order": 0.0
+     },
+     "total_cost": 61.48,
+     "net_egp": 107.52,
+     "net_pct": 63.6
+    },
+    "net_pct_low_organic": 21.7,
+    "net_pct_high_organic": 63.6,
+    "organic_scenario_ar": "زائر من مواقعنا (19 مدونة و144 فيديو) — صفر إعلان مدفوعة. ده السيناريو اللي بيقيس المنتج نفسه: لو مابيكسبش هنا، الإعلان مش هيصلحه.",
+    "returns_rate_note_ar": "افتراض، مش مقيس: نسبة المرتجع 15–22% متوسط سوق مصر (codrocket)، مش قياس على طلباتنا.",
+    "returns_rate_is_assumption": true,
+    "returns_rate_source_url": "https://www.codrocket.com/ar/blog/egypt-ecommerce-statistics-trends-2026",
+    "known_line_not_in_model_ar": "رسوم الدفع (Paymob 2.75% + 3 جنيه) مش بند في الموديل دلوقتي؛ لو دخلت هتنزل الصافي شوية في كل السيناريوهات."
    },
    "net_status": "not_viable",
    "net_status_ar": "صافي سالب",
    "net_status_reason_ar": "بعد التغليف والعمولة والإعلان والمرتجعات الهامش الصافي سالب",
    "ready_gate": {
     "gross_pct": 85.9,
-    "net_pct_worst": -90.3,
-    "net_pct_best": 42.9,
+    "net_pct_worst_organic": 21.7,
+    "net_pct_best_organic": 63.6,
+    "net_pct_worst_with_ads": -90.3,
     "price_vs_cheapest_ratio": 1.0,
+    "cost_complete": true,
     "min_gross_pct": 60.0,
     "min_net_pct": 20.0,
     "max_price_ratio": 2.0,
-    "passes": false,
-    "fails_ar": [
-     "صافي -90.3% أقل من 20%"
-    ],
-    "note_ar": "موقوف: صافي -90.3% أقل من 20%"
+    "basis_ar": "الصافي على السيناريو بدون إعلان مدفوع",
+    "passes": true,
+    "fails_ar": [],
+    "note_ar": "عدّى التلاتة بدون إعلان"
    }
   },
   {
@@ -4159,7 +4797,7 @@
     "max_egp": 3499,
     "source_url": "https://babybliss-eg.com/products/classic-crochet-baby-outfit",
     "source_kind": "page_read",
-    "read_at": "2026-12-10T14:22:32+02:00",
+    "read_at": "2026-12-10T14:23:28+02:00",
     "note_ar": "طقم كروشيه كلاسيك (سديري وقميص وبنطلون وبونيه وطاقية) بـ450 جنيه على Baby Bliss (صفحة مقروءة)؛ 3499 جنيه أغلى سعر من نتيجة بحث"
    },
    "price_export": null,
@@ -4170,7 +4808,7 @@
     "moq": 16,
     "source_url": "https://gomlaexpress.com/shop/ready-made-clothes/childrens-clothing/1-dozen-x-baby-crochet-set",
     "source_kind": "page_read",
-    "read_at": "2026-12-10T14:22:32+02:00",
+    "read_at": "2026-12-10T14:23:28+02:00",
     "note_ar": "جملة إكسبريس: الدستة بـ1920 جنيه، والصفحة بتقول إنها 16 قطعة (4 أطقم كاملة بالمقاسات) = 120 جنيه للقطعة. المقاسات في الصفحة 2–5 سنين، مش طقم مولود زي اللي في الجرد — مرجع قريب مش نفس المنتج."
    },
    "margin": {
@@ -4232,7 +4870,7 @@
    },
    "net_margin": {
     "currency": "EGP",
-    "computed_at": "2026-12-10T14:22:33+02:00",
+    "computed_at": "2026-12-10T14:23:29+02:00",
     "jumia_category_pct": 15,
     "payment_fee_pct": 2.75,
     "payment_fee_fixed_egp": 3.0,
@@ -4347,22 +4985,62 @@
      "note_ar": "أقل قيمة طلب تغطي التكلفة والتغليف والشحن والعمولة والإعلان والمرتجع. لو الطلب أقل من كده المنتج بيخسر."
     },
     "min_order_value_to_profit_egp": 351.15,
-    "min_units_to_profit": 1
+    "min_units_to_profit": 1,
+    "scenario_low_organic": {
+     "price": 450,
+     "lines": {
+      "unit_cost": 120.0,
+      "packaging": 40.0,
+      "shipping": 0.0,
+      "channel_commission": 67.5,
+      "returns": 26.4,
+      "ads_per_order": 0.0
+     },
+     "total_cost": 253.9,
+     "net_egp": 196.1,
+     "net_pct": 43.6
+    },
+    "scenario_high_organic": {
+     "price": 3499,
+     "lines": {
+      "unit_cost": 120.0,
+      "packaging": 40.0,
+      "shipping": 0.0,
+      "channel_commission": 524.85,
+      "returns": 18.0,
+      "ads_per_order": 0.0
+     },
+     "total_cost": 702.85,
+     "net_egp": 2796.15,
+     "net_pct": 79.9
+    },
+    "net_pct_low_organic": 43.6,
+    "net_pct_high_organic": 79.9,
+    "organic_scenario_ar": "زائر من مواقعنا (19 مدونة و144 فيديو) — صفر إعلان مدفوعة. ده السيناريو اللي بيقيس المنتج نفسه: لو مابيكسبش هنا، الإعلان مش هيصلحه.",
+    "returns_rate_note_ar": "افتراض، مش مقيس: نسبة المرتجع 15–22% متوسط سوق مصر (codrocket)، مش قياس على طلباتنا.",
+    "returns_rate_is_assumption": true,
+    "returns_rate_source_url": "https://www.codrocket.com/ar/blog/egypt-ecommerce-statistics-trends-2026",
+    "known_line_not_in_model_ar": "رسوم الدفع (Paymob 2.75% + 3 جنيه) مش بند في الموديل دلوقتي؛ لو دخلت هتنزل الصافي شوية في كل السيناريوهات."
    },
    "net_status": "viable",
    "net_status_ar": "صافي مجدي",
    "net_status_reason_ar": "الصافي موجب 15% أو أكتر في السيناريو الأسوأ (والشحن على العميل)",
    "ready_gate": {
     "gross_pct": 73.3,
-    "net_pct_worst": 29.1,
-    "net_pct_best": 78.9,
+    "net_pct_worst_organic": 43.6,
+    "net_pct_best_organic": 79.9,
+    "net_pct_worst_with_ads": 29.1,
     "price_vs_cheapest_ratio": 1.0,
+    "cost_complete": false,
     "min_gross_pct": 60.0,
     "min_net_pct": 20.0,
     "max_price_ratio": 2.0,
-    "passes": true,
-    "fails_ar": [],
-    "note_ar": "عدّى التلاتة"
+    "basis_ar": "الصافي على السيناريو بدون إعلان مدفوع",
+    "passes": false,
+    "fails_ar": [
+     "تكلفة جزئية: بنود مش مسعّرة، فالصافي مش خالص"
+    ],
+    "note_ar": "موقوف: تكلفة جزئية: بنود مش مسعّرة، فالصافي مش خالص"
    }
   },
   {
@@ -4400,7 +5078,7 @@
     "moq": 3,
     "source_url": "https://neatelitefashion.com/products/white-cotton-basic-c-01-ws",
     "source_kind": "page_read",
-    "read_at": "2026-12-10T14:22:32+02:00",
+    "read_at": "2026-12-10T14:23:28+02:00",
     "note_ar": "بيزك قطن أبيض جملة 200 جنيه (بالثري) و220 (مقاسات مشكلة) — صفحة مقروءة — + طباعة وجه واحد 120 جنيه من Printly (صفحة مقروءة) = 320–340 جنيه. «بالثري» مش شارحة إذا كانت سعر القطعة ولا الـ3 قطع: لو الـ3 فالتكلفة للقطعة تبقى حوالي 187 جنيه."
    },
    "margin": {
@@ -4452,7 +5130,7 @@
      "moq": 1,
      "source_url": "https://printlyeg.com/products/regular-t-shirt",
      "source_kind": "page_read",
-     "read_at": "2026-12-10T14:22:32+02:00",
+     "read_at": "2026-12-10T14:23:28+02:00",
      "note_ar": "Printly: تيشيرت عادي بـ510 جنيه للقطعة شامل 120 جنيه طباعة وجه واحد (صفحة مقروءة). ده سعر خدمة طباعة بالطلب، مش تصنيع بالجملة — على السعر ده الهامش على أرخص سعر في السوق (505) صفر تقريبًا."
     }
    ],
@@ -4482,7 +5160,7 @@
    },
    "net_margin": {
     "currency": "EGP",
-    "computed_at": "2026-12-10T14:22:33+02:00",
+    "computed_at": "2026-12-10T14:23:29+02:00",
     "jumia_category_pct": 15,
     "payment_fee_pct": 2.75,
     "payment_fee_fixed_egp": 3.0,
@@ -4597,25 +5275,63 @@
      "note_ar": "أقل قيمة طلب تغطي التكلفة والتغليف والشحن والعمولة والإعلان والمرتجع. لو الطلب أقل من كده المنتج بيخسر."
     },
     "min_order_value_to_profit_egp": 666.92,
-    "min_units_to_profit": 2
+    "min_units_to_profit": 2,
+    "scenario_low_organic": {
+     "price": 505,
+     "lines": {
+      "unit_cost": 340.0,
+      "packaging": 40.0,
+      "shipping": 0.0,
+      "channel_commission": 75.75,
+      "returns": 74.8,
+      "ads_per_order": 0.0
+     },
+     "total_cost": 530.55,
+     "net_egp": -25.55,
+     "net_pct": -5.1
+    },
+    "scenario_high_organic": {
+     "price": 655,
+     "lines": {
+      "unit_cost": 320.0,
+      "packaging": 40.0,
+      "shipping": 0.0,
+      "channel_commission": 98.25,
+      "returns": 48.0,
+      "ads_per_order": 0.0
+     },
+     "total_cost": 506.25,
+     "net_egp": 148.75,
+     "net_pct": 22.7
+    },
+    "net_pct_low_organic": -5.1,
+    "net_pct_high_organic": 22.7,
+    "organic_scenario_ar": "زائر من مواقعنا (19 مدونة و144 فيديو) — صفر إعلان مدفوعة. ده السيناريو اللي بيقيس المنتج نفسه: لو مابيكسبش هنا، الإعلان مش هيصلحه.",
+    "returns_rate_note_ar": "افتراض، مش مقيس: نسبة المرتجع 15–22% متوسط سوق مصر (codrocket)، مش قياس على طلباتنا.",
+    "returns_rate_is_assumption": true,
+    "returns_rate_source_url": "https://www.codrocket.com/ar/blog/egypt-ecommerce-statistics-trends-2026",
+    "known_line_not_in_model_ar": "رسوم الدفع (Paymob 2.75% + 3 جنيه) مش بند في الموديل دلوقتي؛ لو دخلت هتنزل الصافي شوية في كل السيناريوهات."
    },
    "net_status": "not_viable",
    "net_status_ar": "صافي سالب",
    "net_status_reason_ar": "بعد التغليف والعمولة والإعلان والمرتجعات الهامش الصافي سالب",
    "ready_gate": {
     "gross_pct": 32.7,
-    "net_pct_worst": -17.9,
-    "net_pct_best": 17.4,
+    "net_pct_worst_organic": -5.1,
+    "net_pct_best_organic": 22.7,
+    "net_pct_worst_with_ads": -17.9,
     "price_vs_cheapest_ratio": 1.0,
+    "cost_complete": true,
     "min_gross_pct": 60.0,
     "min_net_pct": 20.0,
     "max_price_ratio": 2.0,
+    "basis_ar": "الصافي على السيناريو بدون إعلان مدفوع",
     "passes": false,
     "fails_ar": [
      "هامش إجمالي 32.7% أقل من 60%",
-     "صافي -17.9% أقل من 20%"
+     "صافي بدون إعلان -5.1% أقل من 20%"
     ],
-    "note_ar": "موقوف: هامش إجمالي 32.7% أقل من 60% — صافي -17.9% أقل من 20%"
+    "note_ar": "موقوف: هامش إجمالي 32.7% أقل من 60% — صافي بدون إعلان -5.1% أقل من 20%"
    }
   },
   {
@@ -4642,7 +5358,7 @@
     "max_egp": 350,
     "source_url": "https://naggatsilver.com/products/personalized-necklace-name",
     "source_kind": "page_read",
-    "read_at": "2026-12-10T14:22:32+02:00",
+    "read_at": "2026-12-10T14:23:28+02:00",
     "note_ar": "350 جنيه لسلسلة ستانلس/فضة بالاسم على Naggat Silver (الصفحة مقروءة النهاردة، بتتباع بالاسم — يعني السعر شامل القص). أسعار 199–555 على أمازون و920 على متجر تاني ظهرت في نتيجة بحث بس، مش مستخدمة."
    },
    "price_export": null,
@@ -4653,7 +5369,7 @@
     "moq": 1,
     "source_url": "https://joumla-eg.com/shop/%d8%b3%d9%84%d8%b3%d9%84%d9%87-%d8%b3%d8%aa%d8%a7%d9%86%d9%84%d8%b3-%d8%a7%d8%b5%d9%84%d9%8a-%d8%b9%d9%8a%d8%a7%d8%b1-316",
     "source_kind": "page_read",
-    "read_at": "2026-12-10T14:22:32+02:00",
+    "read_at": "2026-12-10T14:23:28+02:00",
     "note_ar": "سلسلة ستانلس 316 فارغة بـ150 جنيه على joumla (الصفحة مقروءة النهاردة، متوفرة). الرقم 75 جنيه اللي كان في النطاق مفيش له صفحة مقروءة. قص الاسم ليزر مش مسعّر على أي صفحة."
    },
    "margin": {
@@ -4719,7 +5435,7 @@
    },
    "net_margin": {
     "currency": "EGP",
-    "computed_at": "2026-12-10T14:22:33+02:00",
+    "computed_at": "2026-12-10T14:23:29+02:00",
     "jumia_category_pct": 15,
     "payment_fee_pct": 2.75,
     "payment_fee_fixed_egp": 3.0,
@@ -4834,85 +5550,128 @@
      "note_ar": "أقل قيمة طلب تغطي التكلفة والتغليف والشحن والعمولة والإعلان والمرتجع. لو الطلب أقل من كده المنتج بيخسر."
     },
     "min_order_value_to_profit_egp": 378.56,
-    "min_units_to_profit": 2
+    "min_units_to_profit": 2,
+    "scenario_low_organic": {
+     "price": 350,
+     "lines": {
+      "unit_cost": 150.0,
+      "packaging": 26.7,
+      "shipping": 0.0,
+      "channel_commission": 52.5,
+      "returns": 33.0,
+      "ads_per_order": 0.0
+     },
+     "total_cost": 262.2,
+     "net_egp": 87.8,
+     "net_pct": 25.1
+    },
+    "scenario_high_organic": {
+     "price": 350,
+     "lines": {
+      "unit_cost": 150.0,
+      "packaging": 26.7,
+      "shipping": 0.0,
+      "channel_commission": 52.5,
+      "returns": 22.5,
+      "ads_per_order": 0.0
+     },
+     "total_cost": 251.7,
+     "net_egp": 98.3,
+     "net_pct": 28.1
+    },
+    "net_pct_low_organic": 25.1,
+    "net_pct_high_organic": 28.1,
+    "organic_scenario_ar": "زائر من مواقعنا (19 مدونة و144 فيديو) — صفر إعلان مدفوعة. ده السيناريو اللي بيقيس المنتج نفسه: لو مابيكسبش هنا، الإعلان مش هيصلحه.",
+    "returns_rate_note_ar": "افتراض، مش مقيس: نسبة المرتجع 15–22% متوسط سوق مصر (codrocket)، مش قياس على طلباتنا.",
+    "returns_rate_is_assumption": true,
+    "returns_rate_source_url": "https://www.codrocket.com/ar/blog/egypt-ecommerce-statistics-trends-2026",
+    "known_line_not_in_model_ar": "رسوم الدفع (Paymob 2.75% + 3 جنيه) مش بند في الموديل دلوقتي؛ لو دخلت هتنزل الصافي شوية في كل السيناريوهات."
    },
    "net_status": "thin",
    "net_status_ar": "صافي ضعيف",
    "net_status_reason_ar": "الصافي أقل من 15% في السيناريو الأسوأ",
    "ready_gate": {
     "gross_pct": 57.1,
-    "net_pct_worst": 6.5,
-    "net_pct_best": 18.1,
+    "net_pct_worst_organic": 25.1,
+    "net_pct_best_organic": 28.1,
+    "net_pct_worst_with_ads": 6.5,
     "price_vs_cheapest_ratio": 1.0,
+    "cost_complete": false,
     "min_gross_pct": 60.0,
     "min_net_pct": 20.0,
     "max_price_ratio": 2.0,
+    "basis_ar": "الصافي على السيناريو بدون إعلان مدفوع",
     "passes": false,
     "fails_ar": [
      "هامش إجمالي 57.1% أقل من 60%",
-     "صافي 6.5% أقل من 20%"
+     "تكلفة جزئية: بنود مش مسعّرة، فالصافي مش خالص"
     ],
-    "note_ar": "موقوف: هامش إجمالي 57.1% أقل من 60% — صافي 6.5% أقل من 20%"
+    "note_ar": "موقوف: هامش إجمالي 57.1% أقل من 60% — تكلفة جزئية: بنود مش مسعّرة، فالصافي مش خالص"
    }
   }
  ],
  "hour_suggestion": {
-  "decided_at": "2026-12-10T14:22:33+02:00",
-  "product_id": "crochet-baby-set",
-  "name_ar": "طقم بيبي كروشيه",
-  "what_ar": "طقم كروشيه مولود 3–4 قطع (جاكيت، بونيه، حذاء، بطانية صغيرة) بخيط قطن.",
-  "make_cost_egp": 120.0,
-  "make_cost_egp_max": 120.0,
-  "make_cost_basis_ar": "جملة إكسبريس: الدستة بـ1920 جنيه، والصفحة بتقول إنها 16 قطعة (4 أطقم كاملة بالمقاسات) = 120 جنيه للقطعة. المقاسات في الصفحة 2–5 سنين، مش طقم مولود زي اللي في الجرد — مرجع قريب مش نفس المنتج.",
-  "make_cost_source_url": "https://gomlaexpress.com/shop/ready-made-clothes/childrens-clothing/1-dozen-x-baby-crochet-set",
+  "decided_at": "2026-12-10T14:23:29+02:00",
+  "product_id": "prayer-mat",
+  "name_ar": "سجادة صلاة",
+  "what_ar": "سجادة صلاة قطن أو مخمل 70×110 سم ببطانة مانعة للانزلاق وحافظة.",
+  "make_cost_egp": 70.0,
+  "make_cost_egp_max": 70.0,
+  "make_cost_basis_ar": "70 جنيه للسجادة من صفحة مجموعة الريشة للتصدير والتسويق (السعر المعروض 70 والسعر الأصلي 140) — صفحة مقروءة. الشحن والتغليف مش داخلين.",
+  "make_cost_source_url": "https://shop.rishagroup.net/products/details/%D8%B3%D8%AC%D8%A7%D8%AF%D8%A9-%D8%B5%D9%84%D8%A7%D8%A9-23",
   "make_cost_source_kind": "page_read",
-  "sell_price_egp": 450,
-  "sell_price_egp_max": 3499,
-  "sell_price_basis_ar": "450 جنيه على Baby Bliss، 2400 على Gomla Express لطقم 7 قطع، 3499 على Tuvamira",
-  "sell_price_source_url": "https://babybliss-eg.com/products/classic-crochet-baby-outfit",
-  "gross_margin_pct": 73.3,
-  "gross_margin_pct_high": 96.6,
-  "gross_margin_note_ar": "قبل الشحن وعمولة المنصة والتسويق؛ والتكلفة من طقم أطفال جاهز مقاس 2–5 سنين مش طقم مولود — 450 جنيه على Baby Bliss، 2400 على Gomla Express لطقم 7 قطع، 3499 على Tuvamira",
-  "audience_ar": "أمهات، هدايا مولود، تصدير",
-  "why_now_ar": "المنتج الوحيد اللي عدّى قاعدة الجاهزين الساعة دي (إجمالي 73.3%، صافي 29.1%). إشارة الطلب: أمازون مصر: إعلانات عليهم 200+ و50+ شراء في الشهر الماضي في بحث طقم بيبي كروشيه.",
-  "next_hour_ar": "تسعير تكلفة الخياطة والتغليف (ناقصة) قبل أي كلام عن مبلغ أو مورد.",
-  "deadline": "2026-12-10T15:22:33+02:00",
+  "sell_price_egp": 349,
+  "sell_price_egp_max": 1200,
+  "sell_price_basis_ar": "349 جنيه على Almos7f و510–1200 جنيه على جوميا",
+  "sell_price_source_url": "https://www.jumia.com.eg/catalog/?q=prayer%20mat",
+  "gross_margin_pct": 79.9,
+  "gross_margin_pct_high": 94.2,
+  "gross_margin_note_ar": "قبل الشحن وعمولة المنصة والتسويق",
+  "net_margin_pct": 48.2,
+  "net_margin_pct_high": 76.1,
+  "net_basis_ar": "زائر من مواقعنا، صفر إعلان مدفوعة",
+  "net_lines_egp": {
+   "unit_cost": 70.0,
+   "packaging": 50.0,
+   "shipping": 0.0,
+   "channel_commission": 45.37,
+   "returns": 15.4,
+   "ads_per_order": 0.0
+  },
+  "net_margin_pct_with_ads": 2.4,
+  "net_break_even_price_egp": 475.67,
+  "net_status": "thin",
+  "net_status_ar": "صافي ضعيف",
+  "min_order_value_to_profit_egp": 393.66,
+  "min_units_to_profit": 2,
+  "audience_ar": "مصر والخليج، هدايا رمضان والحج، مساجد",
+  "why_now_ar": "عدّى قاعدة الجاهزين على الزائر المجاني: إجمالي 79.9% وصافي 48.2% بدون إعلان. إشارة الطلب: أمازون مصر: إعلانات عليهم 50+ شراء في الشهر الماضي في بحث سجادة صلاة.",
+  "next_hour_ar": "قياس طلب حقيقي واحد (تكلفة فعلية) قبل أي كلام عن مبلغ أو مورد.",
+  "deadline": "2026-12-10T15:23:29+02:00",
   "status": "research_only",
   "sources": [
-   "https://gomlaexpress.com/shop/ready-made-clothes/childrens-clothing/1-dozen-x-baby-crochet-set",
-   "https://babybliss-eg.com/products/classic-crochet-baby-outfit",
-   "https://www.amazon.eg/s?k=crochet+baby+set"
+   "https://shop.rishagroup.net/products/details/%D8%B3%D8%AC%D8%A7%D8%AF%D8%A9-%D8%B5%D9%84%D8%A7%D8%A9-23",
+   "https://www.jumia.com.eg/catalog/?q=prayer%20mat",
+   "https://www.amazon.eg/s?k=prayer+mat"
   ],
   "passes_ready_gate": true,
   "ready_gate": {
-   "gross_pct": 73.3,
-   "net_pct_worst": 29.1,
-   "net_pct_best": 78.9,
+   "gross_pct": 79.9,
+   "net_pct_worst_organic": 48.2,
+   "net_pct_best_organic": 76.1,
+   "net_pct_worst_with_ads": 2.4,
    "price_vs_cheapest_ratio": 1.0,
+   "cost_complete": true,
    "min_gross_pct": 60.0,
    "min_net_pct": 20.0,
    "max_price_ratio": 2.0,
+   "basis_ar": "الصافي على السيناريو بدون إعلان مدفوع",
    "passes": true,
    "fails_ar": [],
-   "note_ar": "عدّى التلاتة"
+   "note_ar": "عدّى التلاتة بدون إعلان"
   },
-  "caveat_ar": "الصافي ده على تكاليف مسعّرة بس؛ قبل الشحن وعمولة المنصة والتسويق؛ والتكلفة من طقم أطفال جاهز مقاس 2–5 سنين مش طقم مولود",
-  "net_margin_pct": 29.1,
-  "net_margin_pct_high": 78.9,
-  "net_margin_pct_if_we_ship": -5.1,
-  "net_break_even_price_egp": 426.4,
-  "net_lines_egp": {
-   "unit_cost": 120.0,
-   "packaging": 40.0,
-   "shipping": 0.0,
-   "channel_commission": 67.5,
-   "ads_per_order": 65.0,
-   "returns": 26.4
-  },
-  "net_status": "viable",
-  "net_status_ar": "صافي مجدي",
-  "min_order_value_to_profit_egp": 351.15,
-  "min_units_to_profit": 1
+  "returns_rate_note_ar": "افتراض، مش مقيس: نسبة المرتجع 15–22% متوسط سوق مصر (codrocket)، مش قياس على طلباتنا.",
+  "caveat_ar": null
  },
  "ranking": [
   {
@@ -5106,13 +5865,13 @@
   "price_egp": 107.0,
   "source_url": "https://www.aramex.com/eg/en/ship/calculate-rates?DestinationCity=Cairo&DestinationCountry=EG&OriginCity=Cairo&OriginCountry=EG&ProductGroup=Express&Unit=Kg&Weight=1",
   "source_kind": "page_read",
-  "read_at": "2026-12-10T14:22:32+02:00",
+  "read_at": "2026-12-10T14:23:28+02:00",
   "note_ar": "107 جنيه لشحنة 1 كيلو من القاهرة للقاهرة (حاسبة أسعار أرامكس، صفحة مقروءة). مرجع للشحن جوّا مصر؛ الهوامش لسه قبل الشحن وعمولة المنصة والتسويق. جدول بوسطة ديناميكي ومقدرناش نقراه."
  },
  "production_plan": {
-  "generated_at": "2026-12-10T14:22:33+02:00",
+  "generated_at": "2026-12-10T14:23:29+02:00",
   "note_ar": "خطة إنتاج بالهامش الصافي: بعد التكلفة والتغليف والشحن والعمولة والإعلان والمرتجعات. مفيش بند بيتنفذ قبل موافقة محمد على المبلغ والجهة.",
-  "rule_ar": "الترتيب بالهامش الصافي في السيناريو الأسوأ (والشحن على العميل). اللي صافيه سالب بيتحط في blocked_items، واللي مالوش أرقام بيتحط في needs_data_items. الهامش الإجمالي موجود جنب الصافي للمقارنة. | قاعدة الجاهزين: هامش إجمالي ≥ 60%، وصافي ≥ 20% بعد الشحن والإعلان (السيناريو الأسوأ)، وسعر البيع ≤ 2× أرخص منافس. اللي مابيعديش التلاتة بيتحط موقوف بسبب مكتوب ومابيدخلش الاقتراح.",
+  "rule_ar": "الجاهز على السيناريو بدون إعلان مدفوع. الترتيب بالهامش الصافي في السيناريو الأسوأ (والشحن على العميل). اللي صافيه سالب بيتحط في blocked_items، واللي مالوش أرقام بيتحط في needs_data_items. الهامش الإجمالي موجود جنب الصافي للمقارنة. | قاعدة الجاهزين: هامش إجمالي ≥ 60%، وصافي ≥ 20% بعد الشحن والإعلان (السيناريو الأسوأ)، وسعر البيع ≤ 2× أرخص منافس. اللي مابيعديش التلاتة بيتحط موقوف بسبب مكتوب ومابيدخلش الاقتراح.",
   "shipping_reference": {
    "courier": "Aramex Egypt",
    "service": "Overnight (Parcel)",
@@ -5122,7 +5881,7 @@
    "price_egp": 107.0,
    "source_url": "https://www.aramex.com/eg/en/ship/calculate-rates?DestinationCity=Cairo&DestinationCountry=EG&OriginCity=Cairo&OriginCountry=EG&ProductGroup=Express&Unit=Kg&Weight=1",
    "source_kind": "page_read",
-   "read_at": "2026-12-10T14:22:32+02:00",
+   "read_at": "2026-12-10T14:23:28+02:00",
    "note_ar": "107 جنيه لشحنة 1 كيلو من القاهرة للقاهرة (حاسبة أسعار أرامكس، صفحة مقروءة). مرجع للشحن جوّا مصر؛ الهوامش لسه قبل الشحن وعمولة المنصة والتسويق. جدول بوسطة ديناميكي ومقدرناش نقراه."
   },
   "inputs": {
@@ -5159,71 +5918,76 @@
   },
   "items": [
    {
-    "product_id": "crochet-baby-set",
-    "name_ar": "طقم بيبي كروشيه",
+    "product_id": "prayer-mat",
+    "name_ar": "سجادة صلاة",
     "action": "make_first_batch",
-    "spec_ar": "طقم كروشيه مولود 3–4 قطع (جاكيت، بونيه، حذاء، بطانية صغيرة) بخيط قطن.",
-    "unit_cost_egp": 120.0,
-    "unit_cost_egp_max": 120.0,
-    "unit_cost_source_url": "https://gomlaexpress.com/shop/ready-made-clothes/childrens-clothing/1-dozen-x-baby-crochet-set",
+    "spec_ar": "سجادة صلاة قطن أو مخمل 70×110 سم ببطانة مانعة للانزلاق وحافظة.",
+    "unit_cost_egp": 70.0,
+    "unit_cost_egp_max": 70.0,
+    "unit_cost_source_url": "https://shop.rishagroup.net/products/details/%D8%B3%D8%AC%D8%A7%D8%AF%D8%A9-%D8%B5%D9%84%D8%A7%D8%A9-23",
     "unit_cost_source_kind": "page_read",
-    "target_price_egp": 450,
-    "target_price_egp_max": 3499,
-    "target_price_source_url": "https://babybliss-eg.com/products/classic-crochet-baby-outfit",
-    "first_batch_qty": 16,
+    "target_price_egp": 349,
+    "target_price_egp_max": 1200,
+    "target_price_source_url": "https://www.jumia.com.eg/catalog/?q=prayer%20mat",
+    "first_batch_qty": 1,
     "first_batch_basis_ar": "أقل كمية معلنة عند المورد",
-    "batch_cost_egp": 1920.0,
-    "gross_margin_pct": 73.3,
-    "gross_margin_pct_high": 96.6,
+    "batch_cost_egp": 70.0,
+    "gross_margin_pct": 79.9,
+    "gross_margin_pct_high": 94.2,
     "net": {
-     "net_pct_low": 29.1,
-     "net_pct_high": 78.9,
-     "net_pct_low_if_we_ship": -5.1,
-     "break_even_egp": 426.4,
+     "net_pct_low": 2.4,
+     "net_pct_high": 69.5,
+     "net_pct_low_if_we_ship": -41.8,
+     "break_even_egp": 475.67,
      "lines": {
-      "unit_cost": 120.0,
-      "packaging": 40.0,
+      "unit_cost": 70.0,
+      "packaging": 50.0,
       "shipping": 0.0,
-      "channel_commission": 67.5,
-      "ads_per_order": 65.0,
-      "returns": 26.4
+      "channel_commission": 45.37,
+      "ads_per_order": 160.0,
+      "returns": 15.4
      },
-     "assumptions_ar": "السيناريو الأسوأ: أرخص سعر بيع + أعلى تكلفة + أغلى تغليف + أعلى إعلان + أعلى مرتجع؛ الأفضل العكس. المرتجع محسوب كأن القطعة مش هتتباع تاني (شحن رايح وجاي + التكلفة). الإعلان benchmark من مقال وكالة تسويق مش قياس لحملتنا، والمرتجع متوسط سوق مصر. لو الشحن على العميل استخدم scenario_*_if_customer_ships."
+     "assumptions_ar": "السيناريو الأسوأ: أرخص سعر بيع + أعلى تكلفة + أغلى تغليف + أعلى إعلان + أعلى مرتجع؛ الأفضل العكس. المرتجع محسوب كأن القطعة مش هتتباع تاني (شحن رايح وجاي + التكلفة). الإعلان benchmark من مقال وكالة تسويق مش قياس لحملتنا، والمرتجع متوسط سوق مصر. لو الشحن على العميل استخدم scenario_*_if_customer_ships.",
+     "net_pct_low_organic": 48.2,
+     "net_pct_high_organic": 76.1,
+     "lines_organic": {
+      "unit_cost": 70.0,
+      "packaging": 50.0,
+      "shipping": 0.0,
+      "channel_commission": 45.37,
+      "returns": 15.4,
+      "ads_per_order": 0.0
+     }
     },
-    "net_status": "viable",
-    "net_status_ar": "صافي مجدي",
-    "status": "partial",
-    "status_ar": "هامش على تكلفة جزئية",
+    "net_status": "thin",
+    "net_status_ar": "صافي ضعيف",
+    "status": "viable",
+    "status_ar": "مجدي",
     "variants": null,
     "variants_note_ar": null,
     "audience": null,
     "supplier": {
-     "name": "Gomla Express",
-     "platform": "gomlaexpress.com",
-     "url": "https://gomlaexpress.com/shop/ready-made-clothes/childrens-clothing/elegant-handmade-crochet-baby-set-7-pieces"
+     "name": "Rowad El Shareq (مصدّر مصري)",
+     "platform": "rowadelshareq.com",
+     "url": "https://rowadelshareq.com/clothing/carpet-005"
     },
     "needs_user_approval": true,
     "blockers_ar": [
      "موافقة محمد على المبلغ والجهة قبل أي دفع أو تواصل مع مورد أو حجز تصنيع"
     ],
     "rank": 1,
-    "min_order_value_to_profit_egp": 351.15,
-    "min_units_to_profit": 1,
-    "net_is_optimistic": true,
-    "unpriced_cost_lines_ar": [
-     "مطابقة المقاس/المواصفة"
-    ],
-    "unpriced_note_ar": "الصافي محسوب على التكاليف المسعّرة بس؛ البنود دي مش داخلة فيه فالصافي الحقيقي أقل.",
+    "min_order_value_to_profit_egp": 393.66,
+    "min_units_to_profit": 2,
     "ready_gate": {
      "passes": true,
-     "gross_pct": 73.3,
-     "net_pct_worst": 29.1,
+     "gross_pct": 79.9,
+     "net_pct_worst_organic": 48.2,
+     "net_pct_worst_with_ads": 2.4,
      "price_vs_cheapest_ratio": 1.0,
-     "note_ar": "عدّى التلاتة"
-    }
-   }
-  ],
-  "blocked_items": [
+     "note_ar": "عدّى التلاتة بدون إعلان"
+    },
+    "blocked_reason_ar": "موقوف: صافي 2.4% أقل من 20%"
+   },
    {
     "product_id": "scented-soy-candle",
     "name_ar": "شمعة صويا معطرة",
@@ -5254,7 +6018,17 @@
       "ads_per_order": 85.0,
       "returns": 20.79
      },
-     "assumptions_ar": "السيناريو الأسوأ: أرخص سعر بيع + أعلى تكلفة + أغلى تغليف + أعلى إعلان + أعلى مرتجع؛ الأفضل العكس. المرتجع محسوب كأن القطعة مش هتتباع تاني (شحن رايح وجاي + التكلفة). الإعلان benchmark من مقال وكالة تسويق مش قياس لحملتنا، والمرتجع متوسط سوق مصر. لو الشحن على العميل استخدم scenario_*_if_customer_ships."
+     "assumptions_ar": "السيناريو الأسوأ: أرخص سعر بيع + أعلى تكلفة + أغلى تغليف + أعلى إعلان + أعلى مرتجع؛ الأفضل العكس. المرتجع محسوب كأن القطعة مش هتتباع تاني (شحن رايح وجاي + التكلفة). الإعلان benchmark من مقال وكالة تسويق مش قياس لحملتنا، والمرتجع متوسط سوق مصر. لو الشحن على العميل استخدم scenario_*_if_customer_ships.",
+     "net_pct_low_organic": 39.7,
+     "net_pct_high_organic": 45.0,
+     "lines_organic": {
+      "unit_cost": 94.5,
+      "packaging": 26.7,
+      "shipping": 0.0,
+      "channel_commission": 39.0,
+      "returns": 20.79,
+      "ads_per_order": 0.0
+     }
     },
     "net_status": "thin",
     "net_status_ar": "صافي ضعيف",
@@ -5276,78 +6050,14 @@
     "min_order_value_to_profit_egp": 315.02,
     "min_units_to_profit": 2,
     "ready_gate": {
-     "passes": false,
+     "passes": true,
      "gross_pct": 68.5,
-     "net_pct_worst": 11.3,
+     "net_pct_worst_organic": 39.7,
+     "net_pct_worst_with_ads": 11.3,
      "price_vs_cheapest_ratio": 1.0,
-     "note_ar": "موقوف: صافي 11.3% أقل من 20%"
+     "note_ar": "عدّى التلاتة بدون إعلان"
     },
     "blocked_reason_ar": "موقوف: صافي 11.3% أقل من 20%"
-   },
-   {
-    "product_id": "stainless-name-necklace",
-    "name_ar": "سلسلة بالاسم ستانلس",
-    "action": "make_first_batch",
-    "spec_ar": "سلسلة ستانلس 316 باسم مقصوص ليزر بطول 40–45 سم.",
-    "unit_cost_egp": 150.0,
-    "unit_cost_egp_max": 150.0,
-    "unit_cost_source_url": "https://joumla-eg.com/shop/%d8%b3%d9%84%d8%b3%d9%84%d9%87-%d8%b3%d8%aa%d8%a7%d9%86%d9%84%d8%b3-%d8%a7%d8%b5%d9%84%d9%8a-%d8%b9%d9%8a%d8%a7%d8%b1-316",
-    "unit_cost_source_kind": "page_read",
-    "target_price_egp": 350,
-    "target_price_egp_max": 350,
-    "target_price_source_url": "https://naggatsilver.com/products/personalized-necklace-name",
-    "first_batch_qty": 1,
-    "first_batch_basis_ar": "أقل كمية معلنة عند المورد",
-    "batch_cost_egp": 150.0,
-    "gross_margin_pct": 57.1,
-    "gross_margin_pct_high": 57.1,
-    "net": {
-     "net_pct_low": 6.5,
-     "net_pct_high": 18.1,
-     "net_pct_low_if_we_ship": -37.5,
-     "break_even_egp": 459.69,
-     "lines": {
-      "unit_cost": 150.0,
-      "packaging": 26.7,
-      "shipping": 0.0,
-      "channel_commission": 52.5,
-      "ads_per_order": 65.0,
-      "returns": 33.0
-     },
-     "assumptions_ar": "السيناريو الأسوأ: أرخص سعر بيع + أعلى تكلفة + أغلى تغليف + أعلى إعلان + أعلى مرتجع؛ الأفضل العكس. المرتجع محسوب كأن القطعة مش هتتباع تاني (شحن رايح وجاي + التكلفة). الإعلان benchmark من مقال وكالة تسويق مش قياس لحملتنا، والمرتجع متوسط سوق مصر. لو الشحن على العميل استخدم scenario_*_if_customer_ships."
-    },
-    "net_status": "thin",
-    "net_status_ar": "صافي ضعيف",
-    "status": "partial",
-    "status_ar": "هامش على تكلفة جزئية",
-    "variants": null,
-    "variants_note_ar": null,
-    "audience": null,
-    "supplier": {
-     "name": "Naggat Silver",
-     "platform": "naggatsilver.com",
-     "url": "https://naggatsilver.com/products/personalized-necklace-name"
-    },
-    "needs_user_approval": true,
-    "blockers_ar": [
-     "موافقة محمد على المبلغ والجهة قبل أي دفع أو تواصل مع مورد أو حجز تصنيع"
-    ],
-    "rank": 3,
-    "min_order_value_to_profit_egp": 378.56,
-    "min_units_to_profit": 2,
-    "net_is_optimistic": true,
-    "unpriced_cost_lines_ar": [
-     "تكلفة قص/كتابة الاسم"
-    ],
-    "unpriced_note_ar": "الصافي محسوب على التكاليف المسعّرة بس؛ البنود دي مش داخلة فيه فالصافي الحقيقي أقل.",
-    "ready_gate": {
-     "passes": false,
-     "gross_pct": 57.1,
-     "net_pct_worst": 6.5,
-     "price_vs_cheapest_ratio": 1.0,
-     "note_ar": "موقوف: هامش إجمالي 57.1% أقل من 60% — صافي 6.5% أقل من 20%"
-    },
-    "blocked_reason_ar": "موقوف: هامش إجمالي 57.1% أقل من 60% — صافي 6.5% أقل من 20%"
    },
    {
     "product_id": "evil-eye-bracelet",
@@ -5379,7 +6089,17 @@
       "ads_per_order": 65.0,
       "returns": 12.1
      },
-     "assumptions_ar": "السيناريو الأسوأ: أرخص سعر بيع + أعلى تكلفة + أغلى تغليف + أعلى إعلان + أعلى مرتجع؛ الأفضل العكس. المرتجع محسوب كأن القطعة مش هتتباع تاني (شحن رايح وجاي + التكلفة). الإعلان benchmark من مقال وكالة تسويق مش قياس لحملتنا، والمرتجع متوسط سوق مصر. لو الشحن على العميل استخدم scenario_*_if_customer_ships."
+     "assumptions_ar": "السيناريو الأسوأ: أرخص سعر بيع + أعلى تكلفة + أغلى تغليف + أعلى إعلان + أعلى مرتجع؛ الأفضل العكس. المرتجع محسوب كأن القطعة مش هتتباع تاني (شحن رايح وجاي + التكلفة). الإعلان benchmark من مقال وكالة تسويق مش قياس لحملتنا، والمرتجع متوسط سوق مصر. لو الشحن على العميل استخدم scenario_*_if_customer_ships.",
+     "net_pct_low_organic": 38.1,
+     "net_pct_high_organic": 40.0,
+     "lines_organic": {
+      "unit_cost": 55.0,
+      "packaging": 26.7,
+      "shipping": 0.0,
+      "channel_commission": 30.0,
+      "returns": 12.1,
+      "ads_per_order": 0.0
+     }
     },
     "net_status": "thin",
     "net_status_ar": "صافي ضعيف",
@@ -5397,77 +6117,319 @@
     "blockers_ar": [
      "موافقة محمد على المبلغ والجهة قبل أي دفع أو تواصل مع مورد أو حجز تصنيع"
     ],
-    "rank": 4,
+    "rank": 3,
     "min_order_value_to_profit_egp": 242.21,
     "min_units_to_profit": 2,
     "ready_gate": {
-     "passes": false,
+     "passes": true,
      "gross_pct": 72.5,
-     "net_pct_worst": 5.6,
+     "net_pct_worst_organic": 38.1,
+     "net_pct_worst_with_ads": 5.6,
      "price_vs_cheapest_ratio": 1.0,
-     "note_ar": "موقوف: صافي 5.6% أقل من 20%"
+     "note_ar": "عدّى التلاتة بدون إعلان"
     },
     "blocked_reason_ar": "موقوف: صافي 5.6% أقل من 20%"
    },
    {
-    "product_id": "prayer-mat",
-    "name_ar": "سجادة صلاة",
+    "product_id": "olive-oil-soap-bar",
+    "name_ar": "بار صابون زيت زيتون",
     "action": "make_first_batch",
-    "spec_ar": "سجادة صلاة قطن أو مخمل 70×110 سم ببطانة مانعة للانزلاق وحافظة.",
-    "unit_cost_egp": 70.0,
-    "unit_cost_egp_max": 70.0,
-    "unit_cost_source_url": "https://shop.rishagroup.net/products/details/%D8%B3%D8%AC%D8%A7%D8%AF%D8%A9-%D8%B5%D9%84%D8%A7%D8%A9-23",
+    "spec_ar": "بار صابون زيت زيتون 100–125 جرام بريحة واحدة أو اتنين بتغليف ورقي مطبوع.",
+    "unit_cost_egp": 4.3,
+    "unit_cost_egp_max": 4.3,
+    "unit_cost_source_url": "https://www.salons10.com/EG/Cairo/361286583958255/Olive-Oil-Soap-Bars",
     "unit_cost_source_kind": "page_read",
-    "target_price_egp": 349,
-    "target_price_egp_max": 1200,
-    "target_price_source_url": "https://www.jumia.com.eg/catalog/?q=prayer%20mat",
-    "first_batch_qty": 1,
+    "target_price_egp": 55,
+    "target_price_egp_max": 57,
+    "target_price_source_url": "https://www.jumia.com.eg/nabulsi-shaheen-100-olive-oil-soap-134601205.html",
+    "first_batch_qty": 50,
     "first_batch_basis_ar": "أقل كمية معلنة عند المورد",
-    "batch_cost_egp": 70.0,
-    "gross_margin_pct": 79.9,
-    "gross_margin_pct_high": 94.2,
+    "batch_cost_egp": 215.0,
+    "gross_margin_pct": 92.2,
+    "gross_margin_pct_high": 92.2,
     "net": {
-     "net_pct_low": 2.4,
-     "net_pct_high": 69.5,
-     "net_pct_low_if_we_ship": -41.8,
-     "break_even_egp": 475.67,
+     "net_pct_low": -125.6,
+     "net_pct_high": -47.5,
+     "net_pct_low_if_we_ship": -405.8,
+     "break_even_egp": 227.82,
      "lines": {
-      "unit_cost": 70.0,
-      "packaging": 50.0,
+      "unit_cost": 4.3,
+      "packaging": 26.7,
       "shipping": 0.0,
-      "channel_commission": 45.37,
-      "ads_per_order": 160.0,
-      "returns": 15.4
+      "channel_commission": 7.15,
+      "ads_per_order": 85.0,
+      "returns": 0.95
      },
-     "assumptions_ar": "السيناريو الأسوأ: أرخص سعر بيع + أعلى تكلفة + أغلى تغليف + أعلى إعلان + أعلى مرتجع؛ الأفضل العكس. المرتجع محسوب كأن القطعة مش هتتباع تاني (شحن رايح وجاي + التكلفة). الإعلان benchmark من مقال وكالة تسويق مش قياس لحملتنا، والمرتجع متوسط سوق مصر. لو الشحن على العميل استخدم scenario_*_if_customer_ships."
+     "assumptions_ar": "السيناريو الأسوأ: أرخص سعر بيع + أعلى تكلفة + أغلى تغليف + أعلى إعلان + أعلى مرتجع؛ الأفضل العكس. المرتجع محسوب كأن القطعة مش هتتباع تاني (شحن رايح وجاي + التكلفة). الإعلان benchmark من مقال وكالة تسويق مش قياس لحملتنا، والمرتجع متوسط سوق مصر. لو الشحن على العميل استخدم scenario_*_if_customer_ships.",
+     "net_pct_low_organic": 28.9,
+     "net_pct_high_organic": 31.5,
+     "lines_organic": {
+      "unit_cost": 4.3,
+      "packaging": 26.7,
+      "shipping": 0.0,
+      "channel_commission": 7.15,
+      "returns": 0.95,
+      "ads_per_order": 0.0
+     }
     },
-    "net_status": "thin",
-    "net_status_ar": "صافي ضعيف",
+    "net_status": "not_viable",
+    "net_status_ar": "صافي سالب",
     "status": "viable",
     "status_ar": "مجدي",
     "variants": null,
     "variants_note_ar": null,
     "audience": null,
     "supplier": {
-     "name": "Rowad El Shareq (مصدّر مصري)",
-     "platform": "rowadelshareq.com",
-     "url": "https://rowadelshareq.com/clothing/carpet-005"
+     "name": "صانع صابون في 6 أكتوبر",
+     "platform": "salons10.com",
+     "url": "https://www.salons10.com/EG/Cairo/361286583958255/Olive-Oil-Soap-Bars"
     },
     "needs_user_approval": true,
     "blockers_ar": [
      "موافقة محمد على المبلغ والجهة قبل أي دفع أو تواصل مع مورد أو حجز تصنيع"
     ],
-    "rank": 5,
-    "min_order_value_to_profit_egp": 393.66,
-    "min_units_to_profit": 2,
+    "min_order_value_to_profit_egp": 188.54,
+    "min_units_to_profit": 4,
+    "ready_gate": {
+     "passes": true,
+     "gross_pct": 92.2,
+     "net_pct_worst_organic": 28.9,
+     "net_pct_worst_with_ads": -125.6,
+     "price_vs_cheapest_ratio": 1.0,
+     "note_ar": "عدّى التلاتة بدون إعلان"
+    },
+    "blocked_reason_ar": "موقوف: صافي -125.6% أقل من 20%",
+    "rank": 4
+   },
+   {
+    "product_id": "satin-scrunchie-set",
+    "name_ar": "طقم سكرانشي ساتان",
+    "action": "make_first_batch",
+    "spec_ar": "طقم 3 سكرانشي ساتان بمقاسات مختلفة في علبة صغيرة.",
+    "unit_cost_egp": 8.2,
+    "unit_cost_egp_max": 8.2,
+    "unit_cost_source_url": "https://texly.org/fabric-tx-032-armani-satin.html?lang=en",
+    "unit_cost_source_kind": "page_read",
+    "target_price_egp": 58,
+    "target_price_egp_max": 169,
+    "target_price_source_url": "https://www.jumia.com.eg/catalog/?q=satin+scrunchies",
+    "first_batch_qty": 1,
+    "first_batch_basis_ar": "أقل كمية معلنة عند المورد",
+    "batch_cost_egp": 8.2,
+    "gross_margin_pct": 85.9,
+    "gross_margin_pct_high": 95.1,
+    "net": {
+     "net_pct_low": -90.3,
+     "net_pct_high": 42.9,
+     "net_pct_low_if_we_ship": -356.0,
+     "break_even_egp": 212.54,
+     "lines": {
+      "unit_cost": 8.2,
+      "packaging": 26.7,
+      "shipping": 0.0,
+      "channel_commission": 8.7,
+      "ads_per_order": 65.0,
+      "returns": 1.8
+     },
+     "assumptions_ar": "السيناريو الأسوأ: أرخص سعر بيع + أعلى تكلفة + أغلى تغليف + أعلى إعلان + أعلى مرتجع؛ الأفضل العكس. المرتجع محسوب كأن القطعة مش هتتباع تاني (شحن رايح وجاي + التكلفة). الإعلان benchmark من مقال وكالة تسويق مش قياس لحملتنا، والمرتجع متوسط سوق مصر. لو الشحن على العميل استخدم scenario_*_if_customer_ships.",
+     "net_pct_low_organic": 21.7,
+     "net_pct_high_organic": 63.6,
+     "lines_organic": {
+      "unit_cost": 8.2,
+      "packaging": 26.7,
+      "shipping": 0.0,
+      "channel_commission": 8.7,
+      "returns": 1.8,
+      "ads_per_order": 0.0
+     }
+    },
+    "net_status": "not_viable",
+    "net_status_ar": "صافي سالب",
+    "status": "viable",
+    "status_ar": "مجدي",
+    "variants": null,
+    "variants_note_ar": null,
+    "audience": null,
+    "supplier": {
+     "name": "Ward Ballady",
+     "platform": "wardballady.com",
+     "url": "https://wardballady.com/products/satin-scrunchie-set"
+    },
+    "needs_user_approval": true,
+    "blockers_ar": [
+     "موافقة محمد على المبلغ والجهة قبل أي دفع أو تواصل مع مورد أو حجز تصنيع"
+    ],
+    "min_order_value_to_profit_egp": 175.04,
+    "min_units_to_profit": 4,
+    "net_is_optimistic": true,
+    "unpriced_cost_lines_ar": [
+     "تكلفة الخياطة/التشغيل"
+    ],
+    "unpriced_note_ar": "الصافي محسوب على التكاليف المسعّرة بس؛ البنود دي مش داخلة فيه فالصافي الحقيقي أقل.",
+    "ready_gate": {
+     "passes": true,
+     "gross_pct": 85.9,
+     "net_pct_worst_organic": 21.7,
+     "net_pct_worst_with_ads": -90.3,
+     "price_vs_cheapest_ratio": 1.0,
+     "note_ar": "عدّى التلاتة بدون إعلان"
+    },
+    "blocked_reason_ar": "موقوف: صافي -90.3% أقل من 20%",
+    "rank": 5
+   }
+  ],
+  "blocked_items": [
+   {
+    "product_id": "crochet-baby-set",
+    "name_ar": "طقم بيبي كروشيه",
+    "action": "make_first_batch",
+    "spec_ar": "طقم كروشيه مولود 3–4 قطع (جاكيت، بونيه، حذاء، بطانية صغيرة) بخيط قطن.",
+    "unit_cost_egp": 120.0,
+    "unit_cost_egp_max": 120.0,
+    "unit_cost_source_url": "https://gomlaexpress.com/shop/ready-made-clothes/childrens-clothing/1-dozen-x-baby-crochet-set",
+    "unit_cost_source_kind": "page_read",
+    "target_price_egp": 450,
+    "target_price_egp_max": 3499,
+    "target_price_source_url": "https://babybliss-eg.com/products/classic-crochet-baby-outfit",
+    "first_batch_qty": 16,
+    "first_batch_basis_ar": "أقل كمية معلنة عند المورد",
+    "batch_cost_egp": 1920.0,
+    "gross_margin_pct": 73.3,
+    "gross_margin_pct_high": 96.6,
+    "net": {
+     "net_pct_low": 29.1,
+     "net_pct_high": 78.9,
+     "net_pct_low_if_we_ship": -5.1,
+     "break_even_egp": 426.4,
+     "lines": {
+      "unit_cost": 120.0,
+      "packaging": 40.0,
+      "shipping": 0.0,
+      "channel_commission": 67.5,
+      "ads_per_order": 65.0,
+      "returns": 26.4
+     },
+     "assumptions_ar": "السيناريو الأسوأ: أرخص سعر بيع + أعلى تكلفة + أغلى تغليف + أعلى إعلان + أعلى مرتجع؛ الأفضل العكس. المرتجع محسوب كأن القطعة مش هتتباع تاني (شحن رايح وجاي + التكلفة). الإعلان benchmark من مقال وكالة تسويق مش قياس لحملتنا، والمرتجع متوسط سوق مصر. لو الشحن على العميل استخدم scenario_*_if_customer_ships.",
+     "net_pct_low_organic": 43.6,
+     "net_pct_high_organic": 79.9,
+     "lines_organic": {
+      "unit_cost": 120.0,
+      "packaging": 40.0,
+      "shipping": 0.0,
+      "channel_commission": 67.5,
+      "returns": 26.4,
+      "ads_per_order": 0.0
+     }
+    },
+    "net_status": "viable",
+    "net_status_ar": "صافي مجدي",
+    "status": "partial",
+    "status_ar": "هامش على تكلفة جزئية",
+    "variants": null,
+    "variants_note_ar": null,
+    "audience": null,
+    "supplier": {
+     "name": "Gomla Express",
+     "platform": "gomlaexpress.com",
+     "url": "https://gomlaexpress.com/shop/ready-made-clothes/childrens-clothing/elegant-handmade-crochet-baby-set-7-pieces"
+    },
+    "needs_user_approval": true,
+    "blockers_ar": [
+     "موافقة محمد على المبلغ والجهة قبل أي دفع أو تواصل مع مورد أو حجز تصنيع"
+    ],
+    "rank": 1,
+    "min_order_value_to_profit_egp": 351.15,
+    "min_units_to_profit": 1,
+    "net_is_optimistic": true,
+    "unpriced_cost_lines_ar": [
+     "مطابقة المقاس/المواصفة"
+    ],
+    "unpriced_note_ar": "الصافي محسوب على التكاليف المسعّرة بس؛ البنود دي مش داخلة فيه فالصافي الحقيقي أقل.",
     "ready_gate": {
      "passes": false,
-     "gross_pct": 79.9,
-     "net_pct_worst": 2.4,
+     "gross_pct": 73.3,
+     "net_pct_worst_organic": 43.6,
+     "net_pct_worst_with_ads": 29.1,
      "price_vs_cheapest_ratio": 1.0,
-     "note_ar": "موقوف: صافي 2.4% أقل من 20%"
+     "note_ar": "موقوف: تكلفة جزئية: بنود مش مسعّرة، فالصافي مش خالص"
     },
-    "blocked_reason_ar": "موقوف: صافي 2.4% أقل من 20%"
+    "blocked_reason_ar": "موقوف: تكلفة جزئية: بنود مش مسعّرة، فالصافي مش خالص"
+   },
+   {
+    "product_id": "stainless-name-necklace",
+    "name_ar": "سلسلة بالاسم ستانلس",
+    "action": "make_first_batch",
+    "spec_ar": "سلسلة ستانلس 316 باسم مقصوص ليزر بطول 40–45 سم.",
+    "unit_cost_egp": 150.0,
+    "unit_cost_egp_max": 150.0,
+    "unit_cost_source_url": "https://joumla-eg.com/shop/%d8%b3%d9%84%d8%b3%d9%84%d9%87-%d8%b3%d8%aa%d8%a7%d9%86%d9%84%d8%b3-%d8%a7%d8%b5%d9%84%d9%8a-%d8%b9%d9%8a%d8%a7%d8%b1-316",
+    "unit_cost_source_kind": "page_read",
+    "target_price_egp": 350,
+    "target_price_egp_max": 350,
+    "target_price_source_url": "https://naggatsilver.com/products/personalized-necklace-name",
+    "first_batch_qty": 1,
+    "first_batch_basis_ar": "أقل كمية معلنة عند المورد",
+    "batch_cost_egp": 150.0,
+    "gross_margin_pct": 57.1,
+    "gross_margin_pct_high": 57.1,
+    "net": {
+     "net_pct_low": 6.5,
+     "net_pct_high": 18.1,
+     "net_pct_low_if_we_ship": -37.5,
+     "break_even_egp": 459.69,
+     "lines": {
+      "unit_cost": 150.0,
+      "packaging": 26.7,
+      "shipping": 0.0,
+      "channel_commission": 52.5,
+      "ads_per_order": 65.0,
+      "returns": 33.0
+     },
+     "assumptions_ar": "السيناريو الأسوأ: أرخص سعر بيع + أعلى تكلفة + أغلى تغليف + أعلى إعلان + أعلى مرتجع؛ الأفضل العكس. المرتجع محسوب كأن القطعة مش هتتباع تاني (شحن رايح وجاي + التكلفة). الإعلان benchmark من مقال وكالة تسويق مش قياس لحملتنا، والمرتجع متوسط سوق مصر. لو الشحن على العميل استخدم scenario_*_if_customer_ships.",
+     "net_pct_low_organic": 25.1,
+     "net_pct_high_organic": 28.1,
+     "lines_organic": {
+      "unit_cost": 150.0,
+      "packaging": 26.7,
+      "shipping": 0.0,
+      "channel_commission": 52.5,
+      "returns": 33.0,
+      "ads_per_order": 0.0
+     }
+    },
+    "net_status": "thin",
+    "net_status_ar": "صافي ضعيف",
+    "status": "partial",
+    "status_ar": "هامش على تكلفة جزئية",
+    "variants": null,
+    "variants_note_ar": null,
+    "audience": null,
+    "supplier": {
+     "name": "Naggat Silver",
+     "platform": "naggatsilver.com",
+     "url": "https://naggatsilver.com/products/personalized-necklace-name"
+    },
+    "needs_user_approval": true,
+    "blockers_ar": [
+     "موافقة محمد على المبلغ والجهة قبل أي دفع أو تواصل مع مورد أو حجز تصنيع"
+    ],
+    "rank": 3,
+    "min_order_value_to_profit_egp": 378.56,
+    "min_units_to_profit": 2,
+    "net_is_optimistic": true,
+    "unpriced_cost_lines_ar": [
+     "تكلفة قص/كتابة الاسم"
+    ],
+    "unpriced_note_ar": "الصافي محسوب على التكاليف المسعّرة بس؛ البنود دي مش داخلة فيه فالصافي الحقيقي أقل.",
+    "ready_gate": {
+     "passes": false,
+     "gross_pct": 57.1,
+     "net_pct_worst_organic": 25.1,
+     "net_pct_worst_with_ads": 6.5,
+     "price_vs_cheapest_ratio": 1.0,
+     "note_ar": "موقوف: هامش إجمالي 57.1% أقل من 60% — تكلفة جزئية: بنود مش مسعّرة، فالصافي مش خالص"
+    },
+    "blocked_reason_ar": "موقوف: هامش إجمالي 57.1% أقل من 60% — تكلفة جزئية: بنود مش مسعّرة، فالصافي مش خالص"
    },
    {
     "product_id": "cotton-tote-bag",
@@ -5499,7 +6461,17 @@
       "ads_per_order": 65.0,
       "returns": 21.56
      },
-     "assumptions_ar": "السيناريو الأسوأ: أرخص سعر بيع + أعلى تكلفة + أغلى تغليف + أعلى إعلان + أعلى مرتجع؛ الأفضل العكس. المرتجع محسوب كأن القطعة مش هتتباع تاني (شحن رايح وجاي + التكلفة). الإعلان benchmark من مقال وكالة تسويق مش قياس لحملتنا، والمرتجع متوسط سوق مصر. لو الشحن على العميل استخدم scenario_*_if_customer_ships."
+     "assumptions_ar": "السيناريو الأسوأ: أرخص سعر بيع + أعلى تكلفة + أغلى تغليف + أعلى إعلان + أعلى مرتجع؛ الأفضل العكس. المرتجع محسوب كأن القطعة مش هتتباع تاني (شحن رايح وجاي + التكلفة). الإعلان benchmark من مقال وكالة تسويق مش قياس لحملتنا، والمرتجع متوسط سوق مصر. لو الشحن على العميل استخدم scenario_*_if_customer_ships.",
+     "net_pct_low_organic": 5.2,
+     "net_pct_high_organic": 21.4,
+     "lines_organic": {
+      "unit_cost": 98.0,
+      "packaging": 40.0,
+      "shipping": 0.0,
+      "channel_commission": 30.0,
+      "returns": 21.56,
+      "ads_per_order": 0.0
+     }
     },
     "net_status": "not_viable",
     "net_status_ar": "صافي سالب",
@@ -5522,11 +6494,12 @@
     "ready_gate": {
      "passes": false,
      "gross_pct": 51.0,
-     "net_pct_worst": -27.3,
+     "net_pct_worst_organic": 5.2,
+     "net_pct_worst_with_ads": -27.3,
      "price_vs_cheapest_ratio": 2.53,
-     "note_ar": "موقوف: هامش إجمالي 51.0% أقل من 60% — صافي -27.3% أقل من 20% — سعر البيع 2.53× أرخص منافس (الحد 2×)"
+     "note_ar": "موقوف: هامش إجمالي 51.0% أقل من 60% — صافي بدون إعلان 5.2% أقل من 20% — سعر البيع 2.53× أرخص منافس (الحد 2×)"
     },
-    "blocked_reason_ar": "موقوف: هامش إجمالي 51.0% أقل من 60% — صافي -27.3% أقل من 20% — سعر البيع 2.53× أرخص منافس (الحد 2×)"
+    "blocked_reason_ar": "موقوف: هامش إجمالي 51.0% أقل من 60% — صافي بدون إعلان 5.2% أقل من 20% — سعر البيع 2.53× أرخص منافس (الحد 2×)"
    },
    {
     "product_id": "ceramic-mug",
@@ -5558,7 +6531,17 @@
       "ads_per_order": 160.0,
       "returns": 52.8
      },
-     "assumptions_ar": "السيناريو الأسوأ: أرخص سعر بيع + أعلى تكلفة + أغلى تغليف + أعلى إعلان + أعلى مرتجع؛ الأفضل العكس. المرتجع محسوب كأن القطعة مش هتتباع تاني (شحن رايح وجاي + التكلفة). الإعلان benchmark من مقال وكالة تسويق مش قياس لحملتنا، والمرتجع متوسط سوق مصر. لو الشحن على العميل استخدم scenario_*_if_customer_ships."
+     "assumptions_ar": "السيناريو الأسوأ: أرخص سعر بيع + أعلى تكلفة + أغلى تغليف + أعلى إعلان + أعلى مرتجع؛ الأفضل العكس. المرتجع محسوب كأن القطعة مش هتتباع تاني (شحن رايح وجاي + التكلفة). الإعلان benchmark من مقال وكالة تسويق مش قياس لحملتنا، والمرتجع متوسط سوق مصر. لو الشحن على العميل استخدم scenario_*_if_customer_ships.",
+     "net_pct_low_organic": -40.8,
+     "net_pct_high_organic": 11.3,
+     "lines_organic": {
+      "unit_cost": 240.0,
+      "packaging": 26.7,
+      "shipping": 0.0,
+      "channel_commission": 32.5,
+      "returns": 52.8,
+      "ads_per_order": 0.0
+     }
     },
     "net_status": "not_viable",
     "net_status_ar": "صافي سالب",
@@ -5581,11 +6564,12 @@
     "ready_gate": {
      "passes": false,
      "gross_pct": 4.0,
-     "net_pct_worst": -104.8,
+     "net_pct_worst_organic": -40.8,
+     "net_pct_worst_with_ads": -104.8,
      "price_vs_cheapest_ratio": 1.0,
-     "note_ar": "موقوف: هامش إجمالي 4.0% أقل من 60% — صافي -104.8% أقل من 20%"
+     "note_ar": "موقوف: هامش إجمالي 4.0% أقل من 60% — صافي بدون إعلان -40.8% أقل من 20%"
     },
-    "blocked_reason_ar": "موقوف: هامش إجمالي 4.0% أقل من 60% — صافي -104.8% أقل من 20%"
+    "blocked_reason_ar": "موقوف: هامش إجمالي 4.0% أقل من 60% — صافي بدون إعلان -40.8% أقل من 20%"
    },
    {
     "product_id": "linen-sheet-set",
@@ -5617,7 +6601,17 @@
       "ads_per_order": 160.0,
       "returns": 109.34
      },
-     "assumptions_ar": "السيناريو الأسوأ: أرخص سعر بيع + أعلى تكلفة + أغلى تغليف + أعلى إعلان + أعلى مرتجع؛ الأفضل العكس. المرتجع محسوب كأن القطعة مش هتتباع تاني (شحن رايح وجاي + التكلفة). الإعلان benchmark من مقال وكالة تسويق مش قياس لحملتنا، والمرتجع متوسط سوق مصر. لو الشحن على العميل استخدم scenario_*_if_customer_ships."
+     "assumptions_ar": "السيناريو الأسوأ: أرخص سعر بيع + أعلى تكلفة + أغلى تغليف + أعلى إعلان + أعلى مرتجع؛ الأفضل العكس. المرتجع محسوب كأن القطعة مش هتتباع تاني (شحن رايح وجاي + التكلفة). الإعلان benchmark من مقال وكالة تسويق مش قياس لحملتنا، والمرتجع متوسط سوق مصر. لو الشحن على العميل استخدم scenario_*_if_customer_ships.",
+     "net_pct_low_organic": -3.5,
+     "net_pct_high_organic": 72.1,
+     "lines_organic": {
+      "unit_cost": 497.0,
+      "packaging": 50.0,
+      "shipping": 0.0,
+      "channel_commission": 94.25,
+      "returns": 109.34,
+      "ads_per_order": 0.0
+     }
     },
     "net_status": "not_viable",
     "net_status_ar": "صافي سالب",
@@ -5645,11 +6639,12 @@
     "ready_gate": {
      "passes": false,
      "gross_pct": 31.4,
-     "net_pct_worst": -25.6,
+     "net_pct_worst_organic": -3.5,
+     "net_pct_worst_with_ads": -25.6,
      "price_vs_cheapest_ratio": 1.0,
-     "note_ar": "موقوف: هامش إجمالي 31.4% أقل من 60% — صافي -25.6% أقل من 20%"
+     "note_ar": "موقوف: هامش إجمالي 31.4% أقل من 60% — صافي بدون إعلان -3.5% أقل من 20% — تكلفة جزئية: بنود مش مسعّرة، فالصافي مش خالص"
     },
-    "blocked_reason_ar": "موقوف: هامش إجمالي 31.4% أقل من 60% — صافي -25.6% أقل من 20%"
+    "blocked_reason_ar": "موقوف: هامش إجمالي 31.4% أقل من 60% — صافي بدون إعلان -3.5% أقل من 20% — تكلفة جزئية: بنود مش مسعّرة، فالصافي مش خالص"
    },
    {
     "product_id": "egyptian-cotton-towel-set",
@@ -5681,7 +6676,17 @@
       "ads_per_order": 160.0,
       "returns": 63.8
      },
-     "assumptions_ar": "السيناريو الأسوأ: أرخص سعر بيع + أعلى تكلفة + أغلى تغليف + أعلى إعلان + أعلى مرتجع؛ الأفضل العكس. المرتجع محسوب كأن القطعة مش هتتباع تاني (شحن رايح وجاي + التكلفة). الإعلان benchmark من مقال وكالة تسويق مش قياس لحملتنا، والمرتجع متوسط سوق مصر. لو الشحن على العميل استخدم scenario_*_if_customer_ships."
+     "assumptions_ar": "السيناريو الأسوأ: أرخص سعر بيع + أعلى تكلفة + أغلى تغليف + أعلى إعلان + أعلى مرتجع؛ الأفضل العكس. المرتجع محسوب كأن القطعة مش هتتباع تاني (شحن رايح وجاي + التكلفة). الإعلان benchmark من مقال وكالة تسويق مش قياس لحملتنا، والمرتجع متوسط سوق مصر. لو الشحن على العميل استخدم scenario_*_if_customer_ships.",
+     "net_pct_low_organic": -73.9,
+     "net_pct_high_organic": 72.2,
+     "lines_organic": {
+      "unit_cost": 290.0,
+      "packaging": 50.0,
+      "shipping": 0.0,
+      "channel_commission": 32.63,
+      "returns": 63.8,
+      "ads_per_order": 0.0
+     }
     },
     "net_status": "not_viable",
     "net_status_ar": "صافي سالب",
@@ -5753,11 +6758,12 @@
     "ready_gate": {
      "passes": false,
      "gross_pct": -15.5,
-     "net_pct_worst": -137.6,
+     "net_pct_worst_organic": -73.9,
+     "net_pct_worst_with_ads": -137.6,
      "price_vs_cheapest_ratio": 1.0,
-     "note_ar": "موقوف: هامش إجمالي -15.5% أقل من 60% — صافي -137.6% أقل من 20%"
+     "note_ar": "موقوف: هامش إجمالي -15.5% أقل من 60% — صافي بدون إعلان -73.9% أقل من 20%"
     },
-    "blocked_reason_ar": "موقوف: هامش إجمالي -15.5% أقل من 60% — صافي -137.6% أقل من 20%"
+    "blocked_reason_ar": "موقوف: هامش إجمالي -15.5% أقل من 60% — صافي بدون إعلان -73.9% أقل من 20%"
    },
    {
     "product_id": "leather-cardholder",
@@ -5789,7 +6795,17 @@
       "ads_per_order": 65.0,
       "returns": 26.4
      },
-     "assumptions_ar": "السيناريو الأسوأ: أرخص سعر بيع + أعلى تكلفة + أغلى تغليف + أعلى إعلان + أعلى مرتجع؛ الأفضل العكس. المرتجع محسوب كأن القطعة مش هتتباع تاني (شحن رايح وجاي + التكلفة). الإعلان benchmark من مقال وكالة تسويق مش قياس لحملتنا، والمرتجع متوسط سوق مصر. لو الشحن على العميل استخدم scenario_*_if_customer_ships."
+     "assumptions_ar": "السيناريو الأسوأ: أرخص سعر بيع + أعلى تكلفة + أغلى تغليف + أعلى إعلان + أعلى مرتجع؛ الأفضل العكس. المرتجع محسوب كأن القطعة مش هتتباع تاني (شحن رايح وجاي + التكلفة). الإعلان benchmark من مقال وكالة تسويق مش قياس لحملتنا، والمرتجع متوسط سوق مصر. لو الشحن على العميل استخدم scenario_*_if_customer_ships.",
+     "net_pct_low_organic": -11.6,
+     "net_pct_high_organic": 45.4,
+     "lines_organic": {
+      "unit_cost": 120.0,
+      "packaging": 40.0,
+      "shipping": 0.0,
+      "channel_commission": 28.95,
+      "returns": 26.4,
+      "ads_per_order": 0.0
+     }
     },
     "net_status": "not_viable",
     "net_status_ar": "صافي سالب",
@@ -5812,11 +6828,12 @@
     "ready_gate": {
      "passes": false,
      "gross_pct": 37.8,
-     "net_pct_worst": -45.3,
+     "net_pct_worst_organic": -11.6,
+     "net_pct_worst_with_ads": -45.3,
      "price_vs_cheapest_ratio": 1.0,
-     "note_ar": "موقوف: هامش إجمالي 37.8% أقل من 60% — صافي -45.3% أقل من 20%"
+     "note_ar": "موقوف: هامش إجمالي 37.8% أقل من 60% — صافي بدون إعلان -11.6% أقل من 20%"
     },
-    "blocked_reason_ar": "موقوف: هامش إجمالي 37.8% أقل من 60% — صافي -45.3% أقل من 20%"
+    "blocked_reason_ar": "موقوف: هامش إجمالي 37.8% أقل من 60% — صافي بدون إعلان -11.6% أقل من 20%"
    },
    {
     "product_id": "modal-hijab-scarf",
@@ -5848,7 +6865,17 @@
       "ads_per_order": 65.0,
       "returns": 38.5
      },
-     "assumptions_ar": "السيناريو الأسوأ: أرخص سعر بيع + أعلى تكلفة + أغلى تغليف + أعلى إعلان + أعلى مرتجع؛ الأفضل العكس. المرتجع محسوب كأن القطعة مش هتتباع تاني (شحن رايح وجاي + التكلفة). الإعلان benchmark من مقال وكالة تسويق مش قياس لحملتنا، والمرتجع متوسط سوق مصر. لو الشحن على العميل استخدم scenario_*_if_customer_ships."
+     "assumptions_ar": "السيناريو الأسوأ: أرخص سعر بيع + أعلى تكلفة + أغلى تغليف + أعلى إعلان + أعلى مرتجع؛ الأفضل العكس. المرتجع محسوب كأن القطعة مش هتتباع تاني (شحن رايح وجاي + التكلفة). الإعلان benchmark من مقال وكالة تسويق مش قياس لحملتنا، والمرتجع متوسط سوق مصر. لو الشحن على العميل استخدم scenario_*_if_customer_ships.",
+     "net_pct_low_organic": -168.5,
+     "net_pct_high_organic": 26.7,
+     "lines_organic": {
+      "unit_cost": 175.0,
+      "packaging": 40.0,
+      "shipping": 0.0,
+      "channel_commission": 15.0,
+      "returns": 38.5,
+      "ads_per_order": 0.0
+     }
     },
     "net_status": "not_viable",
     "net_status_ar": "صافي سالب",
@@ -5876,11 +6903,12 @@
     "ready_gate": {
      "passes": false,
      "gross_pct": -75.0,
-     "net_pct_worst": -233.5,
+     "net_pct_worst_organic": -168.5,
+     "net_pct_worst_with_ads": -233.5,
      "price_vs_cheapest_ratio": 1.0,
-     "note_ar": "موقوف: هامش إجمالي -75.0% أقل من 60% — صافي -233.5% أقل من 20%"
+     "note_ar": "موقوف: هامش إجمالي -75.0% أقل من 60% — صافي بدون إعلان -168.5% أقل من 20%"
     },
-    "blocked_reason_ar": "موقوف: هامش إجمالي -75.0% أقل من 60% — صافي -233.5% أقل من 20%"
+    "blocked_reason_ar": "موقوف: هامش إجمالي -75.0% أقل من 60% — صافي بدون إعلان -168.5% أقل من 20%"
    },
    {
     "product_id": "macrame-wall-hanging",
@@ -5912,7 +6940,17 @@
       "ads_per_order": 160.0,
       "returns": 55.0
      },
-     "assumptions_ar": "السيناريو الأسوأ: أرخص سعر بيع + أعلى تكلفة + أغلى تغليف + أعلى إعلان + أعلى مرتجع؛ الأفضل العكس. المرتجع محسوب كأن القطعة مش هتتباع تاني (شحن رايح وجاي + التكلفة). الإعلان benchmark من مقال وكالة تسويق مش قياس لحملتنا، والمرتجع متوسط سوق مصر. لو الشحن على العميل استخدم scenario_*_if_customer_ships."
+     "assumptions_ar": "السيناريو الأسوأ: أرخص سعر بيع + أعلى تكلفة + أغلى تغليف + أعلى إعلان + أعلى مرتجع؛ الأفضل العكس. المرتجع محسوب كأن القطعة مش هتتباع تاني (شحن رايح وجاي + التكلفة). الإعلان benchmark من مقال وكالة تسويق مش قياس لحملتنا، والمرتجع متوسط سوق مصر. لو الشحن على العميل استخدم scenario_*_if_customer_ships.",
+     "net_pct_low_organic": -14.4,
+     "net_pct_high_organic": 47.3,
+     "lines_organic": {
+      "unit_cost": 250.0,
+      "packaging": 50.0,
+      "shipping": 0.0,
+      "channel_commission": 45.5,
+      "returns": 55.0,
+      "ads_per_order": 0.0
+     }
     },
     "net_status": "not_viable",
     "net_status_ar": "صافي سالب",
@@ -5940,70 +6978,12 @@
     "ready_gate": {
      "passes": false,
      "gross_pct": 28.6,
-     "net_pct_worst": -60.1,
+     "net_pct_worst_organic": -14.4,
+     "net_pct_worst_with_ads": -60.1,
      "price_vs_cheapest_ratio": 1.0,
-     "note_ar": "موقوف: هامش إجمالي 28.6% أقل من 60% — صافي -60.1% أقل من 20%"
+     "note_ar": "موقوف: هامش إجمالي 28.6% أقل من 60% — صافي بدون إعلان -14.4% أقل من 20%"
     },
-    "blocked_reason_ar": "موقوف: هامش إجمالي 28.6% أقل من 60% — صافي -60.1% أقل من 20%"
-   },
-   {
-    "product_id": "olive-oil-soap-bar",
-    "name_ar": "بار صابون زيت زيتون",
-    "action": "make_first_batch",
-    "spec_ar": "بار صابون زيت زيتون 100–125 جرام بريحة واحدة أو اتنين بتغليف ورقي مطبوع.",
-    "unit_cost_egp": 4.3,
-    "unit_cost_egp_max": 4.3,
-    "unit_cost_source_url": "https://www.salons10.com/EG/Cairo/361286583958255/Olive-Oil-Soap-Bars",
-    "unit_cost_source_kind": "page_read",
-    "target_price_egp": 55,
-    "target_price_egp_max": 57,
-    "target_price_source_url": "https://www.jumia.com.eg/nabulsi-shaheen-100-olive-oil-soap-134601205.html",
-    "first_batch_qty": 50,
-    "first_batch_basis_ar": "أقل كمية معلنة عند المورد",
-    "batch_cost_egp": 215.0,
-    "gross_margin_pct": 92.2,
-    "gross_margin_pct_high": 92.2,
-    "net": {
-     "net_pct_low": -125.6,
-     "net_pct_high": -47.5,
-     "net_pct_low_if_we_ship": -405.8,
-     "break_even_egp": 227.82,
-     "lines": {
-      "unit_cost": 4.3,
-      "packaging": 26.7,
-      "shipping": 0.0,
-      "channel_commission": 7.15,
-      "ads_per_order": 85.0,
-      "returns": 0.95
-     },
-     "assumptions_ar": "السيناريو الأسوأ: أرخص سعر بيع + أعلى تكلفة + أغلى تغليف + أعلى إعلان + أعلى مرتجع؛ الأفضل العكس. المرتجع محسوب كأن القطعة مش هتتباع تاني (شحن رايح وجاي + التكلفة). الإعلان benchmark من مقال وكالة تسويق مش قياس لحملتنا، والمرتجع متوسط سوق مصر. لو الشحن على العميل استخدم scenario_*_if_customer_ships."
-    },
-    "net_status": "not_viable",
-    "net_status_ar": "صافي سالب",
-    "status": "viable",
-    "status_ar": "مجدي",
-    "variants": null,
-    "variants_note_ar": null,
-    "audience": null,
-    "supplier": {
-     "name": "صانع صابون في 6 أكتوبر",
-     "platform": "salons10.com",
-     "url": "https://www.salons10.com/EG/Cairo/361286583958255/Olive-Oil-Soap-Bars"
-    },
-    "needs_user_approval": true,
-    "blockers_ar": [
-     "موافقة محمد على المبلغ والجهة قبل أي دفع أو تواصل مع مورد أو حجز تصنيع"
-    ],
-    "min_order_value_to_profit_egp": 188.54,
-    "min_units_to_profit": 4,
-    "ready_gate": {
-     "passes": false,
-     "gross_pct": 92.2,
-     "net_pct_worst": -125.6,
-     "price_vs_cheapest_ratio": 1.0,
-     "note_ar": "موقوف: صافي -125.6% أقل من 20%"
-    },
-    "blocked_reason_ar": "موقوف: صافي -125.6% أقل من 20%"
+    "blocked_reason_ar": "موقوف: هامش إجمالي 28.6% أقل من 60% — صافي بدون إعلان -14.4% أقل من 20%"
    },
    {
     "product_id": "printed-phone-case",
@@ -6035,7 +7015,17 @@
       "ads_per_order": 65.0,
       "returns": 28.6
      },
-     "assumptions_ar": "السيناريو الأسوأ: أرخص سعر بيع + أعلى تكلفة + أغلى تغليف + أعلى إعلان + أعلى مرتجع؛ الأفضل العكس. المرتجع محسوب كأن القطعة مش هتتباع تاني (شحن رايح وجاي + التكلفة). الإعلان benchmark من مقال وكالة تسويق مش قياس لحملتنا، والمرتجع متوسط سوق مصر. لو الشحن على العميل استخدم scenario_*_if_customer_ships."
+     "assumptions_ar": "السيناريو الأسوأ: أرخص سعر بيع + أعلى تكلفة + أغلى تغليف + أعلى إعلان + أعلى مرتجع؛ الأفضل العكس. المرتجع محسوب كأن القطعة مش هتتباع تاني (شحن رايح وجاي + التكلفة). الإعلان benchmark من مقال وكالة تسويق مش قياس لحملتنا، والمرتجع متوسط سوق مصر. لو الشحن على العميل استخدم scenario_*_if_customer_ships.",
+     "net_pct_low_organic": -165.4,
+     "net_pct_high_organic": 41.0,
+     "lines_organic": {
+      "unit_cost": 130.0,
+      "packaging": 26.7,
+      "shipping": 0.0,
+      "channel_commission": 11.1,
+      "returns": 28.6,
+      "ads_per_order": 0.0
+     }
     },
     "net_status": "not_viable",
     "net_status_ar": "صافي سالب",
@@ -6058,11 +7048,12 @@
     "ready_gate": {
      "passes": false,
      "gross_pct": 42.2,
-     "net_pct_worst": -253.2,
+     "net_pct_worst_organic": -165.4,
+     "net_pct_worst_with_ads": -253.2,
      "price_vs_cheapest_ratio": 1.0,
-     "note_ar": "موقوف: هامش إجمالي 42.2% أقل من 60% — صافي -253.2% أقل من 20%"
+     "note_ar": "موقوف: هامش إجمالي 42.2% أقل من 60% — صافي بدون إعلان -165.4% أقل من 20%"
     },
-    "blocked_reason_ar": "موقوف: هامش إجمالي 42.2% أقل من 60% — صافي -253.2% أقل من 20%"
+    "blocked_reason_ar": "موقوف: هامش إجمالي 42.2% أقل من 60% — صافي بدون إعلان -165.4% أقل من 20%"
    },
    {
     "product_id": "resin-keychain",
@@ -6094,7 +7085,17 @@
       "ads_per_order": 65.0,
       "returns": 2.42
      },
-     "assumptions_ar": "السيناريو الأسوأ: أرخص سعر بيع + أعلى تكلفة + أغلى تغليف + أعلى إعلان + أعلى مرتجع؛ الأفضل العكس. المرتجع محسوب كأن القطعة مش هتتباع تاني (شحن رايح وجاي + التكلفة). الإعلان benchmark من مقال وكالة تسويق مش قياس لحملتنا، والمرتجع متوسط سوق مصر. لو الشحن على العميل استخدم scenario_*_if_customer_ships."
+     "assumptions_ar": "السيناريو الأسوأ: أرخص سعر بيع + أعلى تكلفة + أغلى تغليف + أعلى إعلان + أعلى مرتجع؛ الأفضل العكس. المرتجع محسوب كأن القطعة مش هتتباع تاني (شحن رايح وجاي + التكلفة). الإعلان benchmark من مقال وكالة تسويق مش قياس لحملتنا، والمرتجع متوسط سوق مصر. لو الشحن على العميل استخدم scenario_*_if_customer_ships.",
+     "net_pct_low_organic": 23.3,
+     "net_pct_high_organic": 63.9,
+     "lines_organic": {
+      "unit_cost": 11.0,
+      "packaging": 26.7,
+      "shipping": 0.0,
+      "channel_commission": 9.75,
+      "returns": 2.42,
+      "ads_per_order": 0.0
+     }
     },
     "net_status": "not_viable",
     "net_status_ar": "صافي سالب",
@@ -6122,11 +7123,12 @@
     "ready_gate": {
      "passes": false,
      "gross_pct": 83.1,
-     "net_pct_worst": -76.7,
+     "net_pct_worst_organic": 23.3,
+     "net_pct_worst_with_ads": -76.7,
      "price_vs_cheapest_ratio": 1.0,
-     "note_ar": "موقوف: صافي -76.7% أقل من 20%"
+     "note_ar": "موقوف: تكلفة جزئية: بنود مش مسعّرة، فالصافي مش خالص"
     },
-    "blocked_reason_ar": "موقوف: صافي -76.7% أقل من 20%"
+    "blocked_reason_ar": "موقوف: تكلفة جزئية: بنود مش مسعّرة، فالصافي مش خالص"
    },
    {
     "product_id": "printed-cushion-cover",
@@ -6158,7 +7160,17 @@
       "ads_per_order": 160.0,
       "returns": 83.6
      },
-     "assumptions_ar": "السيناريو الأسوأ: أرخص سعر بيع + أعلى تكلفة + أغلى تغليف + أعلى إعلان + أعلى مرتجع؛ الأفضل العكس. المرتجع محسوب كأن القطعة مش هتتباع تاني (شحن رايح وجاي + التكلفة). الإعلان benchmark من مقال وكالة تسويق مش قياس لحملتنا، والمرتجع متوسط سوق مصر. لو الشحن على العميل استخدم scenario_*_if_customer_ships."
+     "assumptions_ar": "السيناريو الأسوأ: أرخص سعر بيع + أعلى تكلفة + أغلى تغليف + أعلى إعلان + أعلى مرتجع؛ الأفضل العكس. المرتجع محسوب كأن القطعة مش هتتباع تاني (شحن رايح وجاي + التكلفة). الإعلان benchmark من مقال وكالة تسويق مش قياس لحملتنا، والمرتجع متوسط سوق مصر. لو الشحن على العميل استخدم scenario_*_if_customer_ships.",
+     "net_pct_low_organic": -1204.3,
+     "net_pct_high_organic": -1136.1,
+     "lines_organic": {
+      "unit_cost": 380.0,
+      "packaging": 40.0,
+      "shipping": 0.0,
+      "channel_commission": 5.07,
+      "returns": 83.6,
+      "ads_per_order": 0.0
+     }
     },
     "net_status": "not_viable",
     "net_status_ar": "صافي سالب",
@@ -6181,11 +7193,12 @@
     "ready_gate": {
      "passes": false,
      "gross_pct": -874.4,
-     "net_pct_worst": -1614.5,
+     "net_pct_worst_organic": -1204.3,
+     "net_pct_worst_with_ads": -1614.5,
      "price_vs_cheapest_ratio": 1.0,
-     "note_ar": "موقوف: هامش إجمالي -874.4% أقل من 60% — صافي -1614.5% أقل من 20%"
+     "note_ar": "موقوف: هامش إجمالي -874.4% أقل من 60% — صافي بدون إعلان -1204.3% أقل من 20%"
     },
-    "blocked_reason_ar": "موقوف: هامش إجمالي -874.4% أقل من 60% — صافي -1614.5% أقل من 20%"
+    "blocked_reason_ar": "موقوف: هامش إجمالي -874.4% أقل من 60% — صافي بدون إعلان -1204.3% أقل من 20%"
    },
    {
     "product_id": "linen-apron",
@@ -6217,7 +7230,17 @@
       "ads_per_order": 160.0,
       "returns": 6.6
      },
-     "assumptions_ar": "السيناريو الأسوأ: أرخص سعر بيع + أعلى تكلفة + أغلى تغليف + أعلى إعلان + أعلى مرتجع؛ الأفضل العكس. المرتجع محسوب كأن القطعة مش هتتباع تاني (شحن رايح وجاي + التكلفة). الإعلان benchmark من مقال وكالة تسويق مش قياس لحملتنا، والمرتجع متوسط سوق مصر. لو الشحن على العميل استخدم scenario_*_if_customer_ships."
+     "assumptions_ar": "السيناريو الأسوأ: أرخص سعر بيع + أعلى تكلفة + أغلى تغليف + أعلى إعلان + أعلى مرتجع؛ الأفضل العكس. المرتجع محسوب كأن القطعة مش هتتباع تاني (شحن رايح وجاي + التكلفة). الإعلان benchmark من مقال وكالة تسويق مش قياس لحملتنا، والمرتجع متوسط سوق مصر. لو الشحن على العميل استخدم scenario_*_if_customer_ships.",
+     "net_pct_low_organic": -16.5,
+     "net_pct_high_organic": 65.7,
+     "lines_organic": {
+      "unit_cost": 30.0,
+      "packaging": 40.0,
+      "shipping": 0.0,
+      "channel_commission": 9.62,
+      "returns": 6.6,
+      "ads_per_order": 0.0
+     }
     },
     "net_status": "not_viable",
     "net_status_ar": "صافي سالب",
@@ -6240,11 +7263,12 @@
     "ready_gate": {
      "passes": false,
      "gross_pct": 59.5,
-     "net_pct_worst": -232.7,
+     "net_pct_worst_organic": -16.5,
+     "net_pct_worst_with_ads": -232.7,
      "price_vs_cheapest_ratio": 1.0,
-     "note_ar": "موقوف: هامش إجمالي 59.5% أقل من 60% — صافي -232.7% أقل من 20%"
+     "note_ar": "موقوف: هامش إجمالي 59.5% أقل من 60% — صافي بدون إعلان -16.5% أقل من 20%"
     },
-    "blocked_reason_ar": "موقوف: هامش إجمالي 59.5% أقل من 60% — صافي -232.7% أقل من 20%"
+    "blocked_reason_ar": "موقوف: هامش إجمالي 59.5% أقل من 60% — صافي بدون إعلان -16.5% أقل من 20%"
    },
    {
     "product_id": "montessori-busy-board",
@@ -6276,7 +7300,17 @@
       "ads_per_order": 160.0,
       "returns": 82.06
      },
-     "assumptions_ar": "السيناريو الأسوأ: أرخص سعر بيع + أعلى تكلفة + أغلى تغليف + أعلى إعلان + أعلى مرتجع؛ الأفضل العكس. المرتجع محسوب كأن القطعة مش هتتباع تاني (شحن رايح وجاي + التكلفة). الإعلان benchmark من مقال وكالة تسويق مش قياس لحملتنا، والمرتجع متوسط سوق مصر. لو الشحن على العميل استخدم scenario_*_if_customer_ships."
+     "assumptions_ar": "السيناريو الأسوأ: أرخص سعر بيع + أعلى تكلفة + أغلى تغليف + أعلى إعلان + أعلى مرتجع؛ الأفضل العكس. المرتجع محسوب كأن القطعة مش هتتباع تاني (شحن رايح وجاي + التكلفة). الإعلان benchmark من مقال وكالة تسويق مش قياس لحملتنا، والمرتجع متوسط سوق مصر. لو الشحن على العميل استخدم scenario_*_if_customer_ships.",
+     "net_pct_low_organic": -36.3,
+     "net_pct_high_organic": 72.9,
+     "lines_organic": {
+      "unit_cost": 373.0,
+      "packaging": 50.0,
+      "shipping": 0.0,
+      "channel_commission": 40.0,
+      "returns": 82.06,
+      "ads_per_order": 0.0
+     }
     },
     "net_status": "not_viable",
     "net_status_ar": "صافي سالب",
@@ -6304,75 +7338,12 @@
     "ready_gate": {
      "passes": false,
      "gross_pct": 6.8,
-     "net_pct_worst": -76.3,
+     "net_pct_worst_organic": -36.3,
+     "net_pct_worst_with_ads": -76.3,
      "price_vs_cheapest_ratio": 1.0,
-     "note_ar": "موقوف: هامش إجمالي 6.8% أقل من 60% — صافي -76.3% أقل من 20%"
+     "note_ar": "موقوف: هامش إجمالي 6.8% أقل من 60% — صافي بدون إعلان -36.3% أقل من 20% — تكلفة جزئية: بنود مش مسعّرة، فالصافي مش خالص"
     },
-    "blocked_reason_ar": "موقوف: هامش إجمالي 6.8% أقل من 60% — صافي -76.3% أقل من 20%"
-   },
-   {
-    "product_id": "satin-scrunchie-set",
-    "name_ar": "طقم سكرانشي ساتان",
-    "action": "make_first_batch",
-    "spec_ar": "طقم 3 سكرانشي ساتان بمقاسات مختلفة في علبة صغيرة.",
-    "unit_cost_egp": 8.2,
-    "unit_cost_egp_max": 8.2,
-    "unit_cost_source_url": "https://texly.org/fabric-tx-032-armani-satin.html?lang=en",
-    "unit_cost_source_kind": "page_read",
-    "target_price_egp": 58,
-    "target_price_egp_max": 169,
-    "target_price_source_url": "https://www.jumia.com.eg/catalog/?q=satin+scrunchies",
-    "first_batch_qty": 1,
-    "first_batch_basis_ar": "أقل كمية معلنة عند المورد",
-    "batch_cost_egp": 8.2,
-    "gross_margin_pct": 85.9,
-    "gross_margin_pct_high": 95.1,
-    "net": {
-     "net_pct_low": -90.3,
-     "net_pct_high": 42.9,
-     "net_pct_low_if_we_ship": -356.0,
-     "break_even_egp": 212.54,
-     "lines": {
-      "unit_cost": 8.2,
-      "packaging": 26.7,
-      "shipping": 0.0,
-      "channel_commission": 8.7,
-      "ads_per_order": 65.0,
-      "returns": 1.8
-     },
-     "assumptions_ar": "السيناريو الأسوأ: أرخص سعر بيع + أعلى تكلفة + أغلى تغليف + أعلى إعلان + أعلى مرتجع؛ الأفضل العكس. المرتجع محسوب كأن القطعة مش هتتباع تاني (شحن رايح وجاي + التكلفة). الإعلان benchmark من مقال وكالة تسويق مش قياس لحملتنا، والمرتجع متوسط سوق مصر. لو الشحن على العميل استخدم scenario_*_if_customer_ships."
-    },
-    "net_status": "not_viable",
-    "net_status_ar": "صافي سالب",
-    "status": "viable",
-    "status_ar": "مجدي",
-    "variants": null,
-    "variants_note_ar": null,
-    "audience": null,
-    "supplier": {
-     "name": "Ward Ballady",
-     "platform": "wardballady.com",
-     "url": "https://wardballady.com/products/satin-scrunchie-set"
-    },
-    "needs_user_approval": true,
-    "blockers_ar": [
-     "موافقة محمد على المبلغ والجهة قبل أي دفع أو تواصل مع مورد أو حجز تصنيع"
-    ],
-    "min_order_value_to_profit_egp": 175.04,
-    "min_units_to_profit": 4,
-    "net_is_optimistic": true,
-    "unpriced_cost_lines_ar": [
-     "تكلفة الخياطة/التشغيل"
-    ],
-    "unpriced_note_ar": "الصافي محسوب على التكاليف المسعّرة بس؛ البنود دي مش داخلة فيه فالصافي الحقيقي أقل.",
-    "ready_gate": {
-     "passes": false,
-     "gross_pct": 85.9,
-     "net_pct_worst": -90.3,
-     "price_vs_cheapest_ratio": 1.0,
-     "note_ar": "موقوف: صافي -90.3% أقل من 20%"
-    },
-    "blocked_reason_ar": "موقوف: صافي -90.3% أقل من 20%"
+    "blocked_reason_ar": "موقوف: هامش إجمالي 6.8% أقل من 60% — صافي بدون إعلان -36.3% أقل من 20% — تكلفة جزئية: بنود مش مسعّرة، فالصافي مش خالص"
    },
    {
     "product_id": "printed-cotton-tshirt",
@@ -6404,7 +7375,17 @@
       "ads_per_order": 65.0,
       "returns": 74.8
      },
-     "assumptions_ar": "السيناريو الأسوأ: أرخص سعر بيع + أعلى تكلفة + أغلى تغليف + أعلى إعلان + أعلى مرتجع؛ الأفضل العكس. المرتجع محسوب كأن القطعة مش هتتباع تاني (شحن رايح وجاي + التكلفة). الإعلان benchmark من مقال وكالة تسويق مش قياس لحملتنا، والمرتجع متوسط سوق مصر. لو الشحن على العميل استخدم scenario_*_if_customer_ships."
+     "assumptions_ar": "السيناريو الأسوأ: أرخص سعر بيع + أعلى تكلفة + أغلى تغليف + أعلى إعلان + أعلى مرتجع؛ الأفضل العكس. المرتجع محسوب كأن القطعة مش هتتباع تاني (شحن رايح وجاي + التكلفة). الإعلان benchmark من مقال وكالة تسويق مش قياس لحملتنا، والمرتجع متوسط سوق مصر. لو الشحن على العميل استخدم scenario_*_if_customer_ships.",
+     "net_pct_low_organic": -5.1,
+     "net_pct_high_organic": 22.7,
+     "lines_organic": {
+      "unit_cost": 340.0,
+      "packaging": 40.0,
+      "shipping": 0.0,
+      "channel_commission": 75.75,
+      "returns": 74.8,
+      "ads_per_order": 0.0
+     }
     },
     "net_status": "not_viable",
     "net_status_ar": "صافي سالب",
@@ -6427,19 +7408,20 @@
     "ready_gate": {
      "passes": false,
      "gross_pct": 32.7,
-     "net_pct_worst": -17.9,
+     "net_pct_worst_organic": -5.1,
+     "net_pct_worst_with_ads": -17.9,
      "price_vs_cheapest_ratio": 1.0,
-     "note_ar": "موقوف: هامش إجمالي 32.7% أقل من 60% — صافي -17.9% أقل من 20%"
+     "note_ar": "موقوف: هامش إجمالي 32.7% أقل من 60% — صافي بدون إعلان -5.1% أقل من 20%"
     },
-    "blocked_reason_ar": "موقوف: هامش إجمالي 32.7% أقل من 60% — صافي -17.9% أقل من 20%"
+    "blocked_reason_ar": "موقوف: هامش إجمالي 32.7% أقل من 60% — صافي بدون إعلان -5.1% أقل من 20%"
    }
   ],
   "needs_data_items": [],
   "estimates_disclaimer_ar": "الأرقام دي تقديرات سوق مش تكاليفنا: عمولة جوميا من جدول البائعين، رسوم الدفع من Paymob، الشحن من حاسبة أرامكس، التغليف من أسعار سي باك للكميات الصغيرة، تكلفة الإعلان من benchmark وكالة تسويق لمصر 2026، ونسبة المرتجع من متوسط سوق مصر. لحد ما نقيس طلب حقيقي واحد بتكلفته الفعلية، اعتبر دي تقديرات مش حقائق عن شغلنا.",
-  "ready_gate_rule_ar": "قاعدة الجاهزين: هامش إجمالي ≥ 60%، وصافي ≥ 20% بعد الشحن والإعلان (السيناريو الأسوأ)، وسعر البيع ≤ 2× أرخص منافس. اللي مابيعديش التلاتة بيتحط موقوف بسبب مكتوب ومابيدخلش الاقتراح.",
+  "ready_gate_rule_ar": "الجاهز = هامش إجمالي ≥60% + صافي ≥20% في سيناريو «زائر من مواقعنا بصفر إعلان» + سعر البيع ≤2× أرخص منافس + تكلفة كاملة. الإعلان المدفوع مش شرط دخول؛ يتحسب كسيناريو تاني (net_pct_worst_with_ads) وبيبقى خيار بعد ما المنتج يثبت نفسه. افتراض، مش مقيس: نسبة المرتجع 15–22% متوسط سوق مصر (codrocket)، مش قياس على طلباتنا.",
   "gate_counts": {
-   "passed": 1,
-   "blocked": 19
+   "passed": 5,
+   "blocked": 15
   }
  },
  "ranking_net": [
@@ -6645,6 +7627,6 @@
   }
  ],
  "estimates_disclaimer_ar": "الأرقام دي تقديرات سوق مش تكاليفنا: عمولة جوميا من جدول البائعين، رسوم الدفع من Paymob، الشحن من حاسبة أرامكس، التغليف من أسعار سي باك للكميات الصغيرة، تكلفة الإعلان من benchmark وكالة تسويق لمصر 2026، ونسبة المرتجع من متوسط سوق مصر. لحد ما نقيس طلب حقيقي واحد بتكلفته الفعلية، اعتبر دي تقديرات مش حقائق عن شغلنا.",
- "estimates_disclaimer_since": "2026-12-10T14:22:33+02:00",
- "ready_gate_rule_ar": "قاعدة الجاهزين: هامش إجمالي ≥ 60%، وصافي ≥ 20% بعد الشحن والإعلان (السيناريو الأسوأ)، وسعر البيع ≤ 2× أرخص منافس. اللي مابيعديش التلاتة بيتحط موقوف بسبب مكتوب ومابيدخلش الاقتراح."
+ "estimates_disclaimer_since": "2026-12-10T14:23:29+02:00",
+ "ready_gate_rule_ar": "الجاهز = هامش إجمالي ≥60% + صافي ≥20% في سيناريو «زائر من مواقعنا بصفر إعلان» + سعر البيع ≤2× أرخص منافس + تكلفة كاملة. الإعلان المدفوع مش شرط دخول؛ يتحسب كسيناريو تاني (net_pct_worst_with_ads) وبيبقى خيار بعد ما المنتج يثبت نفسه. افتراض، مش مقيس: نسبة المرتجع 15–22% متوسط سوق مصر (codrocket)، مش قياس على طلباتنا."
 }
