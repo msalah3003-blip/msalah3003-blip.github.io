@@ -21,7 +21,7 @@ BASE = "https://msalah3003-blip.github.io/empire-app"
 QUEUE = BASE + "/data/q-96d876d33df4a5694f901ea85c172fdf/queue-blogs.json"
 UA = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 Chrome/120 Safari/537.36"
 HERE = os.path.dirname(os.path.abspath(__file__))
-GUARD_VERSION = "2"
+GUARD_VERSION = "3"
 
 def get(url, timeout=25):
     req = urllib.request.Request(url, headers={"User-Agent": UA})
@@ -89,6 +89,9 @@ def main():
     res["rules_verified"] = sum(1 for r in rules.get("rules", []) if r.get("verified"))
     res["similarity_threshold"] = next(((r.get("check") or {}).get("params", {}).get("similarity", 0.55)
                                         for r in rules.get("rules", []) if (r.get("check") or {}).get("kind") == "dup_text"), 0.55)
+    res["laws"] = [{"id": l.get("id"), "title_ar": l.get("title_ar"), "status": l.get("status"),
+                    "points": (l.get("interpretation_ar") or {}).get("points") or []}
+                   for l in (rules.get("laws") or [])]
     if a.json:
         print(json.dumps(res, ensure_ascii=False, indent=1))
     else:
@@ -104,6 +107,8 @@ def main():
             print("  NOT ENFORCED - no verified rule behind these: %s" % ", ".join(res["not_enforced"]))
         if res["manual_rules"]:
             print("  manual, needs a human read: %s" % ", ".join(res["manual_rules"]))
+        for l in res["laws"]:
+            print("  قانون ساري %s - %s | الحدود: %s" % (l["id"], l["title_ar"], " · ".join(l["points"]) or "—"))
     return {"pass": 0, "warn": 1, "block": 2}[res["verdict"]]
 
 if __name__ == "__main__":
