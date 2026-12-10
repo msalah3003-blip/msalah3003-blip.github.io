@@ -102,7 +102,7 @@ window.OW_CONTACT = [
     ".cform .cmsg{margin:10px 0 0;font-size:.9rem;min-height:1.2em}" +
     ".cform .cmsg.ok{color:#7fd6a0}.cform .cmsg.err{color:#ffb4a2}" +
     ".cform .cfast{margin:10px 0 0;font-size:.85rem;opacity:.7}" +
-    ".cform .hp{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}";
+    ".cform .hp{position:absolute;width:1px;height:1px;margin:-1px;padding:0;border:0;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap;opacity:0}";
   document.head.appendChild(css);
 
   var form = document.createElement("form");
