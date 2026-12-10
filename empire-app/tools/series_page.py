@@ -42,6 +42,9 @@ def check_parts(series):
     ns = sorted(p["n"] for p in series["parts"])
     if ns != list(range(1, len(ns) + 1)):
         sys.exit(f"ترقيم الأجزاء مش متصل: {ns}")
+    fmts = {p.get("format") for p in series["parts"] if p.get("format")}
+    if len(fmts) > 1:
+        sys.exit(f"الأجزاء مش بنفس الشكل ({sorted(fmts)}) — السلسلة لازم تكون يا كلها شورتس يا كلها طويلة")
     bad = []
     for p in series["parts"]:
         for key in ("article_url", "video_url"):
