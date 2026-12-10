@@ -49,6 +49,7 @@ window.OW_CONTACT = [
 
 
 
+
 /* Contact form.
  * Posts to FormSubmit, which forwards the message to the owner's inbox.
  * The address never appears in this file: the endpoint below is FormSubmit's
@@ -69,6 +70,7 @@ window.OW_CONTACT = [
     fast: "محتاج رد سريع؟ ابعت واتساب أو تيليجرام من الأزرار اللي فوق.",
     sending: "بيتبعت…",
     ok: "وصلت الرسالة. هرد عليك في أقرب وقت.",
+    slow: "مش متأكد إن رسالتك وصلت. لو محتاج رد سريع، ابعت واتساب أو تيليجرام من الأزرار اللي فوق.",
     err: "الفورم مش شغال دلوقتي. استخدم واتساب أو تيليجرام من الأزرار اللي فوق."
   } : {
     legend: "Or send a message here",
@@ -79,6 +81,7 @@ window.OW_CONTACT = [
     fast: "Need a quick reply? Use WhatsApp or Telegram from the buttons above.",
     sending: "Sending…",
     ok: "Got it. I will reply as soon as I can.",
+    slow: "Not sure your message arrived. If you need a quick reply, use WhatsApp or Telegram from the buttons above.",
     err: "The form is not working right now. Use WhatsApp or Telegram from the buttons above."
   };
 
@@ -133,11 +136,20 @@ window.OW_CONTACT = [
       message: form.message.value.trim(),
       _subject: "Portfolio contact form"
     };
+    var ctl = window.AbortController ? new AbortController() : null;
+    var slowTimer = setTimeout(function () {
+      out.className = "cmsg err";
+      out.textContent = L.slow;
+      btn.disabled = false;
+      if (ctl) ctl.abort();
+    }, 10000);
     fetch("https://formsubmit.co/ajax/d0d279a58adb52c1e56b42588cf633df", {
       method: "POST",
       headers: { "Content-Type": "application/json", "Accept": "application/json" },
-      body: JSON.stringify(body)
-    }).then(function (r) { return r.json(); }).then(function (d) {
+      body: JSON.stringify(body),
+      signal: ctl ? ctl.signal : undefined
+    }).then(function (r) { clearTimeout(slowTimer); return r.json(); }).then(function (d) {
+      clearTimeout(slowTimer);
       if (d && String(d.success) === "true") {
         form.reset();
         out.className = "cmsg ok";
@@ -148,8 +160,7 @@ window.OW_CONTACT = [
       }
       btn.disabled = false;
     }).catch(function () {
-      out.className = "cmsg err";
-      out.textContent = L.err;
+      clearTimeout(slowTimer);
       btn.disabled = false;
     });
   });
