@@ -1,11 +1,11 @@
 {
  "schema": "empire.plan3/1",
- "generated_at": "2026-12-10T15:18:10Z",
+ "generated_at": "2026-12-10T15:21:20Z",
  "refresh_seconds": 3600,
  "sources": {
   "earnings": {
    "url": "https://msalah3003-blip.github.io/empire-app/data/earnings-415645e604afb7e40e1dbc609bf154bf.json",
-   "generated_at": "2026-12-10T17:19:00+02:00"
+   "generated_at": "2026-12-10T17:21:10+02:00"
   },
   "queue": {
    "url": "https://msalah3003-blip.github.io/empire-app/data/queue-96d876d33df4a5694f901ea85c172fdf.json",
@@ -39,9 +39,9 @@
  "summary": {
   "programs": 20,
   "by_state": {
-   "connected": 11,
+   "connected": 12,
    "error": 1,
-   "needs_login": 4,
+   "needs_login": 3,
    "no_data": 4
   },
   "earned_by_currency": [
@@ -54,7 +54,7 @@
     "amount": 0.0
    }
   ],
-  "earned_reads": 6,
+  "earned_reads": 7,
   "rates_read": 0,
   "pending": null,
   "pending_reason_ar": "ولا مصدر بيرسل رصيد معلّق لكل برنامج، فمافيش رقم معلّق هنا."
@@ -279,6 +279,25 @@
    "pending": null
   },
   {
+   "id": "noon-affiliate",
+   "name": "نون أفلييت",
+   "platform": "affiliate",
+   "platform_ar": "تسويق بالعمولة",
+   "state": "connected",
+   "state_ar": "مقروء",
+   "note_ar": "اتقرأ من تقارير بوابة الأفلييت (AFF236da8aa9c3d): أرباح 0.00 دولار، صفر أوردرات، آخر بيانات 24 نوفمبر 2026 (الأوردرات بتظهر بعد حوالي 15 يوم). القبض مش متظبط: بوابة noon Finance بتطلب كيان قانوني وحساب بنك الأول.",
+   "url": "https://affiliates.noon.partners/en/AFF236da8aa9c3d/home",
+   "rate": null,
+   "rate_checked": null,
+   "min_payout": null,
+   "earned": {
+    "amount": 0,
+    "currency": "USD",
+    "read_at": "2026-12-10T17:21:00+02:00"
+   },
+   "pending": null
+  },
+  {
    "id": "publisher-admaven",
    "name": "AdMaven Publisher",
    "platform": "affiliate",
@@ -346,21 +365,6 @@
     "found": null,
     "note_ar": "الصفحة العامة للبرنامج قُرئت كاملة، ومفيش عليها أي رقم دفع مطبوع؛ كل اللي عليها كلام تسويقي (زي وصف أرباح عالية أو نسبة تحسين). النسبة الحقيقية بتظهر بعد الدخول للوحة، فمفيش رقم يتكتب هنا."
    },
-   "min_payout": null,
-   "earned": null,
-   "pending": null
-  },
-  {
-   "id": "noon-affiliate",
-   "name": "نون أفلييت",
-   "platform": "affiliate",
-   "platform_ar": "تسويق بالعمولة",
-   "state": "needs_login",
-   "state_ar": "يحتاج دخول",
-   "note_ar": "يلزم تسجيل الدخول إلى حساب البائع لقراءة الأرباح والرصيد.",
-   "url": "https://affiliates.noon.partners/en/AFF236da8aa9c3d/home",
-   "rate": null,
-   "rate_checked": null,
    "min_payout": null,
    "earned": null,
    "pending": null
