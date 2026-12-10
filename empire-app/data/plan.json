@@ -1,6 +1,6 @@
 {
  "schema": "empire.plan/5",
- "generated_at": "2026-12-08T23:42:58+00:00",
+ "generated_at": "2026-12-10T11:20:32Z",
  "source": {
   "file_url": "https://files.instinct.com/izwap8et57yy",
   "file_revision": "filerevision-01M9C0JYYNP45752616MXS1YPX",
@@ -1655,9 +1655,9 @@
    "owner": "",
    "cadence": "",
    "fields": {
-    "value": "263 مقالًا على 19 مدونة، منها 41 في آخر 24 ساعة. النهاردة 31 مقالًا على 8 مدونات.",
+    "value": "402 مقالًا على 19 مدونة، منها 112 في آخر 24 ساعة، وأحدث مقال 2026-12-10T09:18:34Z.",
     "how": "تغذية كل مدونة على حدة: openSearch$totalResults للعدد، وحقل published لعدّ الـ24 ساعة. عدد النهاردة من data/production-line.json.",
-    "read_at": "00:08، 9 ديسمبر"
+    "read_at": "2026-12-10T11:20:32Z"
    }
   },
   {
@@ -1679,9 +1679,9 @@
    "owner": "",
    "cadence": "",
    "fields": {
-    "value": "17 قناة، 13 منهم نشرت فعلًا و4 صفر. مفيش رقم كلي موثوق.",
-    "how": "تغذية كل قناة بتسقف عند 15 فيديو، فمجموعها حد أدنى مش عدد. قراءات مختلفة أعطت 79 و41 و58 لنفس الملكية.",
-    "read_at": "8 ديسمبر"
+    "value": "146 فيديو على 20 قناة من 21 قناة في السجل، والأرقام من YouTube Data API وقت القراءة.",
+    "how": "empire-app/data/channel-stats.json — حقلا videos وread_at لكل قناة، مقروءين من YouTube API.",
+    "read_at": "2026-12-10T11:20:32Z"
    }
   },
   {
@@ -1691,9 +1691,9 @@
    "owner": "",
    "cadence": "",
    "fields": {
-    "value": "24,351 مشاهدة و47 مشتركًا على 18 ملكية.",
-    "how": "قراءة صفحات القنوات العامة، مجموع الحقول في empire-app/data/earnings.json.",
-    "read_at": "23:25، 8 ديسمبر"
+    "value": "35,247 مشاهدة و66 مشتركًا على 21 قناة، من نفس ملف أرقام القنوات.",
+    "how": "empire-app/data/channel-stats.json — مجموع views وsubscribers، والملف مصدره YouTube API.",
+    "read_at": "2026-12-10T11:20:32Z"
    }
   },
   {
@@ -1715,9 +1715,9 @@
    "owner": "",
    "cadence": "",
    "fields": {
-    "value": "75 منشورًا و142 مشاهدة في ملف الأرباح. المتابعين غير مقروءين.",
-    "how": "من ملف الأرباح (قراءة الوكيل بحسابه). من برّه فيسبوك بيرد 400 على أي عميل مش متصفح، فالمتابعين مش قياس متاح.",
-    "read_at": "23:25، 8 ديسمبر"
+    "value": "10 صفحة فيسبوك في سجل الخط، 31 منشورًا في الطابور، وآخر منشور مسجّل 2026-12-09T20:15:01+02:00. المتابعين مش مقروءين.",
+    "how": "empire-app/data/q-…/queue-facebook.json — حساب كل صفحة وآخر منشور فيها؛ الملف بيتقرا بتاريخه.",
+    "read_at": "2026-12-09T22:14:03+02:00"
    }
   },
   {
@@ -1775,9 +1775,9 @@
    "owner": "",
    "cadence": "",
    "fields": {
-    "value": "كتاب واحد لايف على Lulu بسعر 2.99 دولار. عدد النسخ المبيعة مش رقم موجود في أي منصة كتب، يعني غير معروف مش صفر.",
+    "value": "1 كتاب لايف على Lulu بسعر 2.99 USD. عدد النسخ المبيعة مش رقم موجود في أي منصة كتب، يعني غير معروف مش صفر.",
     "how": "قراءة صفحة الكتاب على Lulu. Lulu ماعندهاش مسار بنك مصري، الدفع بيونيون باي أو شيك دولار بالبريد.",
-    "read_at": "8 ديسمبر"
+    "read_at": "2026-12-10T11:20:32Z"
    }
   },
   {
@@ -1811,9 +1811,9 @@
    "owner": "",
    "cadence": "",
    "fields": {
-    "value": "النسخة 2.6.94.",
-    "how": "empire-app/latest.json بتاريخ 2026-12-08T21:47:58Z. النسخة بتتحرك أسرع من أي مستند، فأي رقم منها لازم معاه وقت قراءته.",
-    "read_at": "00:10، 9 ديسمبر"
+    "value": "النسخة 2.6.188 (versionCode 262).",
+    "how": "empire-app/latest.json وقت البناء.",
+    "read_at": "2026-12-10T11:20:32Z"
    }
   },
   {
@@ -2043,6 +2043,63 @@
   "series": 1,
   "events": 1,
   "state": 15,
-  "how": 16
+  "how": 16,
+  "approved_set": {
+   "note_ar": "المجموعة المعتمدة اللي محمد طلب إن الأرقام تتفق معاها، وجنب كل رقم اللي قاسه دلوقتي من مصدره.",
+   "read_at": "2026-12-10T11:20:32Z",
+   "blogs": {
+    "approved": 19,
+    "measured": 19
+   },
+   "articles": {
+    "approved": 439,
+    "measured": 402,
+    "measured_src": "مجموع openSearch$totalResults على 19 مدونة بلوجر"
+   },
+   "pages": {
+    "approved": 60,
+    "measured": null,
+    "measured_src": "لسه مفيش مصدر بيقيس 60 صفحة؛ عدد ملفات HTML في المستودع 194"
+   },
+   "channels_with_video": {
+    "approved": 20,
+    "measured": 20,
+    "measured_src": "empire-app/data/channel-stats.json"
+   },
+   "videos": {
+    "approved": 146,
+    "measured": 146,
+    "measured_src": "empire-app/data/channel-stats.json"
+   },
+   "site_articles": {
+    "approved": 50,
+    "measured": null,
+    "measured_src": "empire-app/data/articles.json"
+   }
+  }
+ },
+ "refreshed": {
+  "at": "2026-12-10T11:20:32Z",
+  "items": {
+   "المقالات المنشورة": "empire-app/status/stages.json (المرحلة 2: تغذية كل مدونة)",
+   "الفيديوهات على يوتيوب": "empire-app/data/channel-stats.json (videos لكل قناة)",
+   "المشاهدات والمشتركين": "empire-app/data/channel-stats.json (views/subscribers)",
+   "فيسبوك": "empire-app/data/q-…/queue-facebook.json",
+   "الكتب": "empire-app/status/stages.json (المرحلة 7: صفحة الكتاب على Lulu)",
+   "الأبليكيشن": "empire-app/latest.json"
+  },
+  "kept_from_previous_build": [
+   "ووردبريس",
+   "Rumble",
+   "الحسابات",
+   "شبكات الإعلانات",
+   "الدخل",
+   "برامج العمولة",
+   "تليجرام",
+   "بلوسكاي",
+   "المتجر"
+  ],
+  "note_ar": "الأرقام اللي في items اتعاد قياسها من مصادرها وقت البناء. البنود اللي في kept_from_previous_build محتاجة مصدر آلي لسه مش موصول، ففضلت زي ما هي بوقت قراءتها المكتوب جانبها.",
+  "previous_generated_at": "2026-12-08T23:42:58+00:00"
  }
 }
