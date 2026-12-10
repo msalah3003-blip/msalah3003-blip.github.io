@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-10T13:17:12Z",
+ "generated_at": "2026-12-10T13:17:21Z",
  "note": "one suggestion for the next hour and the rows behind it. Every number carries its endpoint and the time it was fetched. A row with no Arabic headline, or whose seed is a country or a person, is not here: the list is what the engine took, not what it saw.",
  "feed": "https://msalah3003-blip.github.io/empire-app/data/trends.json",
  "log": "https://msalah3003-blip.github.io/empire-app/data/trends-log.json",
@@ -34,20 +34,80 @@
   }
  },
  "suggestion": {
-  "decided_at": "2026-12-10T13:17:12Z",
-  "what": null,
-  "why": "the engine's list predates the property-fit check (10 row(s) carry no fit verdict), so nothing is suggested this hour; the next pass writes the verdict on every row",
-  "ineligible_rows": [],
-  "misfit_rows": [
-   {
-    "topic": "تحذير أممي من تراكم نفايات البطاريات عالميًا مع توسّع استخدام السيارات الكهربائية",
-    "channel": "mostaqbal-alalam",
-    "fit_route": "mostaqbal-alalam",
-    "fit_verdict": "field_not_covered",
-    "fit_basis": "mostaqbal-alalam declares ai/money/space/entertainment and this row's field is cars"
-   }
-  ],
-  "next_hour": "nothing to hand to production this hour"
+  "decided_at": "2026-12-10T13:17:21Z",
+  "topic_id": "t-ae133953b104",
+  "what": "\"فستان الانتقام\" للأميرة ديانا يدخل التاريخ.. أغلى قطعة أزياء تُباع في مزاد علني",
+  "keyword": "للأميرة",
+  "angle": "ما هو البرج الفلكي للأميرة ديانا",
+  "angle_kind": "question",
+  "language": "ar",
+  "country": "EG",
+  "target": {
+   "kind": "site",
+   "slug": "tarikh-hadarat",
+   "language": "ar"
+  },
+  "article": {
+   "url": "https://arabic.cnn.com/style/article/2026/12/10/princess-diana-revenge-dress-sale",
+   "kind": "article",
+   "read": true
+  },
+  "competition": {
+   "outlets_covering": 7,
+   "saturation": "some coverage",
+   "outlets": [
+    "CNN Arabic"
+   ]
+  },
+  "demand": {
+   "metric": "median views per video, uploads in the last 7 days (10 videos)",
+   "value": 5620,
+   "endpoint": "https://www.youtube.com/results?search_query=%D9%84%D9%84%D8%A3%D9%85%D9%8A%D8%B1%D8%A9%20%D8%AF%D9%8A%D8%A7%D9%86%D8%A7&hl=ar&gl=EG&sp=EgIIAw%3D%3D",
+   "fetched_at": "2026-12-10T13:13:29Z",
+   "phrase": "للأميرة ديانا",
+   "scope": "story",
+   "eligible": true,
+   "match": "the videos for this phrase carry a word that names this story: فستان (4 of 10 videos), للاميره (2 of 10 videos), ديانا (6 of 10 videos)"
+  },
+  "question_demand": {
+   "value": 0,
+   "raw": 0,
+   "floor": 0,
+   "saturated": false,
+   "has_demand": false,
+   "formula": "raw 0 - 10 x 0 capped forms = 0",
+   "forms": [
+    {
+     "form": "ليه",
+     "phrase": "ليه للأميرة ديانا",
+     "count": 0,
+     "endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&hl=ar&gl=EG&q=%D9%84%D9%8A%D9%87%20%D9%84%D9%84%D8%A3%D9%85%D9%8A%D8%B1%D8%A9%20%D8%AF%D9%8A%D8%A7%D9%86%D8%A7",
+     "fetched_at": "2026-12-10T13:13:29Z"
+    },
+    {
+     "form": "إزاي",
+     "phrase": "إزاي للأميرة ديانا",
+     "count": 0,
+     "endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&hl=ar&gl=EG&q=%D8%A5%D8%B2%D8%A7%D9%8A%20%D9%84%D9%84%D8%A3%D9%85%D9%8A%D8%B1%D8%A9%20%D8%AF%D9%8A%D8%A7%D9%86%D8%A7",
+     "fetched_at": "2026-12-10T13:13:29Z"
+    },
+    {
+     "form": "هل",
+     "phrase": "هل للأميرة ديانا",
+     "count": 0,
+     "endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&hl=ar&gl=EG&q=%D9%87%D9%84%20%D9%84%D9%84%D8%A3%D9%85%D9%8A%D8%B1%D8%A9%20%D8%AF%D9%8A%D8%A7%D9%86%D8%A7",
+     "fetched_at": "2026-12-10T13:13:29Z"
+    }
+   ]
+  },
+  "direction": "unknown",
+  "why": "the freshest row free to run: 5620 median views per video in the last seven days, 7 outlet(s) on it (some coverage coverage), and the story itself is 0.2 days old, measured on the search phrase «للأميرة ديانا»",
+  "repeat": null,
+  "next_hour": "write and publish this story on tarikh-hadarat in ar, one piece, before the next hour's pick",
+  "event_date": "2026-12-10T07:31:30Z",
+  "age_days": 0.24,
+  "date_basis": "newest publication date among the signals that carried the story; the event's own date is not in the feed",
+  "deadline": "2026-12-10T14:17:21Z"
  },
  "batch": [
   {
@@ -772,8 +832,8 @@
    "event_date": "2026-12-10T07:31:30Z",
    "age_days": 0.24,
    "date_basis": "newest publication date among the signals that carried the story; the event's own date is not in the feed",
-   "decision": "queued",
-   "decision_reason": "rank 6 of 30 taken rows"
+   "decision": "publish now",
+   "decision_reason": "the freshest row free to run: 5620 median views per video in the last seven days, 7 outlet(s) on it (some coverage coverage), and the story itself is 0.2 days old, measured on the search phrase «للأميرة ديانا»"
   },
   {
    "rank": 7,
@@ -3210,13 +3270,7 @@
    "since": "2026-12-10T09:26:28Z"
   }
  ],
- "strong_swapped": {
-  "topic": "\"فستان الانتقام\" للأميرة ديانا يدخل التاريخ.. أغلى قطعة أزياء تُباع في مزاد علني",
-  "channel": "tarikh-hadarat",
-  "demand_volume": 5620,
-  "suggested_at": "2026-12-10T13:16:54Z",
-  "note": "above a thousand median views, suggested twice and not taken: this row was swapped for the next one free to run, and the owner wants to hear it"
- },
+ "strong_swapped": null,
  "health": {
   "ready_rows": 1,
   "no_ready_since": null,
