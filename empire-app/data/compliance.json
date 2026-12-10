@@ -1,6 +1,6 @@
 {
  "schema": "empire.compliance/1",
- "generated_at": "2026-12-10T15:02:14+0200",
+ "generated_at": "2026-12-10T15:05:29+0200",
  "feed": "https://msalah3003-blip.github.io/empire-app/data/compliance.json",
  "note_ar": "سجل القوانين والالتزام. الحسابات بالاسم مش في الملف العام ده (زي ملف السجل): الملف بيحمل عدد الحسابات لكل منصة وتغطية القواعد، والقائمة الكاملة في شاشة الملف الخاصة. كل قاعدة هنا مقروءة من صفحة المنصة نفسها النهاردة، ومعاها رابطها ووقت قراءتها ونص مقتطف منها. أي قاعدة مش مقروءة من المصدر بتتكتب «غير متحقق» ومابتوقفش نشر. الفحص بيرجع block/warn/pass، ولما ميقدرش يفحص قاعدة بيقول manual مش pass.",
  "method_ar": "القراءة بطلبات HTTP عادية بوكيل متصفح، الصفحة بتتحفظ ونصها بيتقرأ، والمقتطف بيتقص من الصفحة نفسها بالسكربت. الصفحات المحجوبة (400/403) مسجلة بحالتها وسببها ومش مستنتج منها أي قاعدة.",
@@ -17,16 +17,16 @@
   "read_at": "2026-12-09T01:56:12+00:00"
  },
  "counts": {
-  "sources_read": 14,
+  "sources_read": 15,
   "sources_stale": 1,
   "sources_dropped": 0,
-  "sources_unverified": 15,
-  "rules": 25,
-  "rules_verified": 25,
+  "sources_unverified": 14,
+  "rules": 28,
+  "rules_verified": 28,
   "rules_stale_in_force": 3,
   "rules_not_enforced": 0,
-  "rules_auto": 19,
-  "rules_manual": 6,
+  "rules_auto": 21,
+  "rules_manual": 7,
   "platforms": 21,
   "platforms_verified": 12,
   "assets": 81,
@@ -209,6 +209,24 @@
    "reason": null
   },
   {
+   "id": "wordpress_com_guidelines",
+   "platform": "wordpress",
+   "url": "https://wordpress.com/support/user-guidelines/",
+   "final_url": "https://wordpress.com/support/user-guidelines/",
+   "http": 200,
+   "read_at": "2026-12-10T15:05:21+0200",
+   "chars": 9400,
+   "sha256": "1e874f9b3634e2c866d5d47f6dcea3a952cd52984001a5860a54a439f12b7223",
+   "text_sha256": "b4f5f743fba44f4d",
+   "state": "read",
+   "stale_since": "2026-12-10T15:05:21+0200",
+   "last_ok_at": "2026-12-10T15:05:21+0200",
+   "days_stale": 0,
+   "fail_streak": 0,
+   "enforcing": true,
+   "reason": null
+  },
+  {
    "id": "linkedin_policies",
    "platform": "linkedin",
    "url": "https://www.linkedin.com/legal/professional-community-policies",
@@ -369,18 +387,6 @@
    "sha256": null,
    "state": "unverified",
    "reason": "HTTP 403 to a plain fetch, twice"
-  },
-  {
-   "id": "wordpress_com_guidelines",
-   "platform": "wordpress",
-   "url": "https://wordpress.com/support/user-guidelines/",
-   "final_url": "https://wordpress.com/support/user-guidelines/",
-   "http": 200,
-   "read_at": "2026-12-10T15:02:00+0200",
-   "chars": 0,
-   "sha256": null,
-   "state": "unverified",
-   "reason": "HTTP 403 to a plain fetch (support/tos pages)"
   },
   {
    "id": "pinterest_community",
@@ -645,6 +651,9 @@
     "wordpress_com_guidelines"
    ],
    "rules": [
+    "wordpress.affiliate_seo_spam",
+    "wordpress.ads_need_wordads",
+    "wordpress.discretion",
     "google.scaled_content",
     "google.scraped_republish",
     "google.doorway",
@@ -654,12 +663,12 @@
     "adsense.ad_heavy",
     "adsense.misrepresentation"
    ],
-   "rules_verified": 8,
+   "rules_verified": 11,
    "rules_inherited_from": [
     "google",
     "adsense"
    ],
-   "own_policy_read": false,
+   "own_policy_read": true,
    "state": "verified"
   },
   {
@@ -1393,6 +1402,74 @@
    "gate": "auto"
   },
   {
+   "id": "wordpress.affiliate_seo_spam",
+   "platform": "wordpress",
+   "category": "remove",
+   "severity": "block",
+   "source_id": "wordpress_com_guidelines",
+   "source_url": "https://wordpress.com/support/user-guidelines/",
+   "read_at": "2026-12-10T15:05:21+0200",
+   "title_ar": "موقع بيضخّم روابط أفلييت = سبام",
+   "what_ar": "ووردبريس بتعتبر المواقع اللي هدفها الأساسي دفع ترافيك لمواقع تانية أو تحسين سيو أو ترويج أفلييت سبام، وده ممنوع صراحةً على WordPress.com.",
+   "quote": "Spam or machine-generated content You know what this is, but in general, sites such as those primarily dedicated to drive traffic to third-party sites, boost SEO, phish, spoof, or promote affiliate marketing aren’t cool.",
+   "verified": true,
+   "stale": false,
+   "days_stale": 0,
+   "check": {
+    "kind": "affiliate_density",
+    "params": {
+     "max_affiliate_links_per_1000_words": 6,
+     "min_words": 250
+    }
+   },
+   "unverified_reason": null,
+   "gate": "auto"
+  },
+  {
+   "id": "wordpress.ads_need_wordads",
+   "platform": "wordpress",
+   "category": "remove",
+   "severity": "block",
+   "source_id": "wordpress_com_guidelines",
+   "source_url": "https://wordpress.com/support/user-guidelines/",
+   "read_at": "2026-12-10T15:05:21+0200",
+   "title_ar": "إعلانات من غير WordAds أو خطة بتسمح بشبكات إعلانية",
+   "what_ar": "الإعلانات على WordPress.com ممنوعة إلا لو الموقع في برنامج WordAds أو على خطة بتسمح بشبكات إعلانية. حالة الخطة مش موجودة في الدرافت، فالقاعدة دي بتتحول لقراءة بشرية.",
+   "quote": "Advertising Advertising isn’t permitted unless you participate in the WordAds program or have a WordPress.com Plan that allows ad networks.",
+   "verified": true,
+   "stale": false,
+   "days_stale": 0,
+   "check": {
+    "kind": "ad_density",
+    "params": {
+     "ads_must_be_less_than_content_share": 0.5
+    }
+   },
+   "unverified_reason": null,
+   "gate": "auto"
+  },
+  {
+   "id": "wordpress.discretion",
+   "platform": "wordpress",
+   "category": "terminate",
+   "severity": "block",
+   "source_id": "wordpress_com_guidelines",
+   "source_url": "https://wordpress.com/support/user-guidelines/",
+   "read_at": "2026-12-10T15:05:21+0200",
+   "title_ar": "التفسير والتقدير بإيد ووردبريس",
+   "what_ar": "ووردبريس بتقول إن دي إرشادات والتفسير بيرجع لها هي لوحدها، وإنها مش شاملة وقابلة للتغيير، يعني القرار النهائي مش مضمون بأي قاعدة مكتوبة.",
+   "quote": "Bear in mind that these are guidelines, and interpretations are solely up to us .",
+   "verified": true,
+   "stale": false,
+   "days_stale": 0,
+   "check": {
+    "kind": "manual_review",
+    "params": {}
+   },
+   "unverified_reason": null,
+   "gate": "manual"
+  },
+  {
    "id": "monetag.third_party_rights",
    "platform": "monetag",
    "category": "terminate",
@@ -1555,7 +1632,7 @@
    "platform": "wordpress",
    "name_ar": "ووردبريس",
    "accounts": 1,
-   "rules_verified": 8,
+   "rules_verified": 11,
    "coverage": "verified"
   },
   {
@@ -1656,7 +1733,7 @@
    "pass": 111,
    "block": 3
   },
-  "when": "2026-12-10T15:02:14+0200",
+  "when": "2026-12-10T15:05:29+0200",
   "what_ar": "شغّلت البوابة على آخر 114 منشور من 19 مدونة (6 لكل مدونة) بنصوصها من فيدات المدونات نفسها."
  }
 }
