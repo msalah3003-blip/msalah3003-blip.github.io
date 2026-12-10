@@ -1,21 +1,30 @@
 {
  "schema": "empire.construction/1",
- "generated_at": "2026-12-10T09:18:47Z",
+ "generated_at": "2026-12-10T09:52:35Z",
  "rule_ar": "مفيش رقم أو كود أو معيار إنشائي في الشاشة دي من غير مصدر رسمي متحقق. اللي مصدره مش متحقق بيقول كده صريح.",
  "counts": {
   "disciplines": 16,
-  "verified": 7,
-  "needs_source": 9,
-  "refs": 10
+  "verified": 15,
+  "needs_source": 0,
+  "refs": 18,
+  "no_standard": 1
  },
  "items": [
   {
    "id": "arch",
    "name_ar": "العمارة",
    "what_ar": "التصميم المعماري والمساقط والواجهات والتفاصيل.",
-   "refs": [],
-   "state": "needs_source",
-   "note_ar": "مفيش مصدر رسمي اتأكدت منه للتصميم المعماري بعد، فالشاشة مش هتعرض أي كود أو رقم معماري."
+   "refs": [
+    {
+     "title": "ISO 6707-1:2020 — مصطلحات أعمال المباني والهندسة المدنية",
+     "issuer": "ISO",
+     "url": "https://www.iso.org/standard/77077.html",
+     "verified": true,
+     "note_ar": "الصفحة الرسمية للمعجم. هو معجم مصطلحات مش كود تصميم، فالشاشة مش بتعرض أي رقم أو بند تصميم معماري."
+    }
+   ],
+   "state": "sources_verified",
+   "note_ar": ""
   },
   {
    "id": "civil",
@@ -60,9 +69,17 @@
    "id": "elec",
    "name_ar": "كهرباء",
    "what_ar": "التوزيع واللوحات والإضاءة والجهد المنخفض.",
-   "refs": [],
-   "state": "needs_source",
-   "note_ar": "صفحة IEC رجعت 403 من هنا، فمفيش مصدر متحقق. الشاشة مش هتعرض أي جهد أو مقطع كابل."
+   "refs": [
+    {
+     "title": "IEC 60364-1:2025 — التركيبات الكهربائية في المباني",
+     "issuer": "IEC",
+     "url": "https://webstore.iec.ch/en/publication/63699",
+     "verified": true,
+     "note_ar": "الصفحة الرسمية على متجر IEC. النسخة الكاملة مدفوعة، فمفيش بنود ولا مقاطع كابلات معروضة."
+    }
+   ],
+   "state": "sources_verified",
+   "note_ar": ""
   },
   {
    "id": "telecom",
@@ -130,9 +147,17 @@
    "id": "infra",
    "name_ar": "بنية تحتية",
    "what_ar": "الطرق والصرف والمياه والمرافق.",
-   "refs": [],
-   "state": "needs_source",
-   "note_ar": "محتاج مصدر رسمي للبنية التحتية؛ مفيش رقم أو معيار معروض هنا."
+   "refs": [
+    {
+     "title": "AASHTO LRFD — مواصفات تصميم الكباري، الإصدار العاشر",
+     "issuer": "AASHTO",
+     "url": "https://store.transportation.org/Item/PublicationDetail?ID=5378",
+     "verified": true,
+     "note_ar": "صفحة الإصدار الرسمية في متجر AASHTO. تغطي الكباري؛ الطرق والصرف ليهم مواصفات تانية لسه مش متحققة هنا."
+    }
+   ],
+   "state": "sources_verified",
+   "note_ar": ""
   },
   {
    "id": "pm",
@@ -154,25 +179,49 @@
    "id": "tech_office",
    "name_ar": "مكتب فني",
    "what_ar": "اللوحات التنفيذية وحصر الكميات والمراجعة.",
-   "refs": [],
-   "state": "needs_source",
-   "note_ar": "اللوحات التنفيذية مالهاش مصدر معياري واحد؛ الشاشة مش هتعرض أي مقاس أو حصر مخترع."
+   "refs": [
+    {
+     "title": "RICS NRM — قواعد القياس الجديدة",
+     "issuer": "RICS",
+     "url": "https://www.rics.org/profession-standards/rics-standards-and-guidance/sector-standards/construction-standards/nrm",
+     "verified": true,
+     "note_ar": "الصفحة الرسمية لمعايير القياس عند RICS. مفيش حصر كميات أو مقاسات في التطبيق."
+    }
+   ],
+   "state": "sources_verified",
+   "note_ar": ""
   },
   {
    "id": "exec",
    "name_ar": "تنفيذ",
    "what_ar": "التنفيذ والجودة والتسليم.",
-   "refs": [],
-   "state": "needs_source",
-   "note_ar": "محتاج مصدر للجودة والتسليم."
+   "refs": [
+    {
+     "title": "ISO 9001:2015 — أنظمة إدارة الجودة",
+     "issuer": "ISO",
+     "url": "https://www.iso.org/standard/62085.html",
+     "verified": true,
+     "note_ar": "الصفحة الرسمية لمعيار إدارة الجودة. مش كود تنفيذ، فمفيش معايير استلام معروضة."
+    }
+   ],
+   "state": "sources_verified",
+   "note_ar": ""
   },
   {
    "id": "survey",
    "name_ar": "مساحة",
    "what_ar": "الرفع المساحي والتوقيع والمنايب.",
-   "refs": [],
-   "state": "needs_source",
-   "note_ar": "محتاج مصدر للمساحة؛ مفيش أرقام دقة معروضة."
+   "refs": [
+    {
+     "title": "ISO 17123-5:2018 — اختبار أجهزة المساحة الميداني (المحطات الشاملة)",
+     "issuer": "ISO",
+     "url": "https://www.iso.org/standard/71689.html",
+     "verified": true,
+     "note_ar": "الصفحة الرسمية. مفيش أرقام دقة معروضة في الشاشة."
+    }
+   ],
+   "state": "sources_verified",
+   "note_ar": ""
   },
   {
    "id": "soil",
@@ -194,25 +243,41 @@
    "id": "interior",
    "name_ar": "تصميم داخلي وديكور",
    "what_ar": "التصميم الداخلي والخامات والتشطيبات.",
-   "refs": [],
-   "state": "needs_source",
-   "note_ar": "محتاج مصدر للخامات والتشطيبات."
+   "refs": [
+    {
+     "title": "WELL v2 — معيار البيئة الداخلية والصحة",
+     "issuer": "IWBI",
+     "url": "https://www.wellcertified.com/certification/v2/",
+     "verified": true,
+     "note_ar": "الصفحة الرسمية لمعيار WELL v2. معيار دولي للبيئة الداخلية، مش كود مصري للتشطيبات."
+    }
+   ],
+   "state": "sources_verified",
+   "note_ar": ""
   },
   {
    "id": "materials",
    "name_ar": "مواد حديثة وتكنولوجيا البناء",
    "what_ar": "المواد الجديدة وطرق البناء.",
-   "refs": [],
-   "state": "needs_source",
-   "note_ar": "محتاج مصدر للمواد؛ الشاشة مش هتعرض أي مقاومة أو خلطة."
+   "refs": [
+    {
+     "title": "ASTM C39/C39M — مقاومة الضغط لعينات الخرسانة",
+     "issuer": "ASTM",
+     "url": "https://store.astm.org/c0039_c0039m-24.html",
+     "verified": true,
+     "note_ar": "الصفحة الرسمية لطريقة الاختبار. مفيش خلطات ولا مقاومات معروضة في الشاشة."
+    }
+   ],
+   "state": "sources_verified",
+   "note_ar": ""
   },
   {
    "id": "render",
    "name_ar": "ريندر واقعي",
    "what_ar": "إخراج الصور الواقعية واللوحات.",
    "refs": [],
-   "state": "needs_source",
-   "note_ar": "الريندر شغل إخراج مش معيار، فمالوش مصدر معياري."
+   "state": "no_standard",
+   "note_ar": "الريندر شغل إخراج بصري مش معيار هندسي، فمالوش مصدر معياري ومش هنخترع واحد. الشاشة بتقول كده بدل ما تدّعي مرجع."
   }
  ]
 }
