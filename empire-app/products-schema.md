@@ -90,3 +90,20 @@ The shape the production line consumes directly.
 | `supplier` | object or null | `{name, platform, url}` - research only |
 | `blockers_ar` | array | includes the approval line |
 | `needs_user_approval` | bool | always true |
+
+## `variants` (optional, on a product and on its `production_plan` entry)
+
+When one product has more than one sellable size and the size changes the verdict, the product carries `variants[]` and `variants_note_ar`. Each variant shows its own numbers instead of one averaged figure.
+
+| field | type | notes |
+|---|---|---|
+| `variant` | string | short label, e.g. `60x120` |
+| `spec_ar` | string | the size in words |
+| `weight_g` | number or null | weight per unit used in the cost arithmetic |
+| `unit_cost_egp`, `set3_cost_egp` | number | cost per unit and for the 3-piece set |
+| `price_low_egp`, `price_high_egp` | number | the same market price band for every variant, so the numbers are comparable |
+| `margin_low`, `margin_high` | number | margin at the cheapest and the dearest market price |
+| `status`, `status_ar` | string | the variant's own verdict |
+| `source_url`, `source_kind`, `note_ar` | | where the cost came from and the arithmetic |
+
+`variants_note_ar` states that every variant is measured against the same cheapest market price, so the cheap end is a conservative floor for the heavier sizes. The product-level `status` stays the verdict for the size in the product's own `what_ar`.
