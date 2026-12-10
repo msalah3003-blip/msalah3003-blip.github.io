@@ -8,6 +8,9 @@
   var blog = box.getAttribute('data-blog') || '';
   if (blog === 'none') blog = '';
   var mode = box.getAttribute('data-mode') || 'arts';
+  /* موقع من غير مدونة: نطابق صفوف السجل باسم الموقع من المسار أو من data-site */
+  var site = box.getAttribute('data-site') || blog ||
+             (location.pathname.split('/').filter(Boolean)[0] || '');
   var REGISTRY = 'https://msalah3003-blip.github.io/empire-app/data/articles.json';
   var months = ['يناير','فبراير','مارس','أبريل','مايو','يونيو','يوليو','أغسطس','سبتمبر','أكتوبر','نوفمبر','ديسمبر'];
 
@@ -97,7 +100,7 @@
         for (var i = 0; i < list.length; i++) {
           var a = list[i];
           if (!a || !a.title || !a.link) continue;
-          if (a.site !== blog && a.blog !== blog) continue;
+          if (site && a.site !== site && a.blog !== site) continue;
           items.push({ title: a.title, link: a.link, date: fmt(a.published_at), ts: ts(a.published_at), ext: false });
         }
         registryDone();
