@@ -56,7 +56,7 @@
 
   function done() {
     waiting--;
-    if (waiting === 0) render();
+    if (waiting <= 0) render();
   }
 
   /* ---- 1) فيد بلوجر ---- */
