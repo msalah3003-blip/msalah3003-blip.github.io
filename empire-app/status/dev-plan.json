@@ -1,0 +1,208 @@
+{
+ "schema": "empire.devplan/1",
+ "generated_at": "2026-12-10T08:57:19Z",
+ "sources": [
+  "status/plan2.json",
+  "status/plan3.json",
+  "data/published.json",
+  "data/production-line.json",
+  "empire-app/latest.json"
+ ],
+ "rule_ar": "كل بند هنا جاي من ملف حقيقي، ومكتوب جنبه الملف والخانة اللي طلع منها. مفيش بند متقدّر ولا رقم مخترع.",
+ "counts": {
+  "total": 21,
+  "auto": 1,
+  "user": 20
+ },
+ "items": [
+  {
+   "id": "stage-1",
+   "area_ar": "المراحل",
+   "gap_ar": "لا مصدر يقرأ حالة الحساب: هل الدخول شغال، وهل الحساب معتمد أم موقوف. الخزنة تعرف أن الحساب موجود، لكنها لا تعرف حالته على المنصة.",
+   "evidence": "status/plan2.json stages[1].state=unavailable",
+   "step_ar": "حساب موجود على المنصة، والدخول شغال، والحساب معتمد مش موقوف ولا محدود.",
+   "owner": "user",
+   "need": "login"
+  },
+  {
+   "id": "stage-2",
+   "area_ar": "المراحل",
+   "gap_ar": "المرحلة مش مكتملة",
+   "evidence": "status/plan2.json stages[2].state=partial",
+   "step_ar": "صورة، ونبذة مكتوبة، ومهارات، ولغة، وروابط الأعمال — كلها ظاهرة على الصفحة العامة.",
+   "owner": "user",
+   "need": "data"
+  },
+  {
+   "id": "stage-3",
+   "area_ar": "المراحل",
+   "gap_ar": "لا خدمة منشورة قُرئت ولا سعر مطبوع. الصفحة لم تُقرأ بعد أو لا تعرض خدمة.",
+   "evidence": "status/plan2.json stages[3].state=unavailable",
+   "step_ar": "خدمة منشورة وظاهرة للعامة، بسعر تقديمي لأول عميل، وبوصف يقول ما سيحصل عليه المشتري.",
+   "owner": "user",
+   "need": "data"
+  },
+  {
+   "id": "stage-4",
+   "area_ar": "المراحل",
+   "gap_ar": "رسائل المنصات لا تُقرأ إلا من حساب مفتوح، ولا مسار قراءة عندنا. القاعدة محفوظة هنا حتى لا تُخالف: لا يُقال للعميل إن الخصم مقابل تقييم، ولا يُخرج أي اتفاق خارج المنصة.",
+   "evidence": "status/plan2.json stages[4].state=unavailable",
+   "step_ar": "رسالة أولى تشرح ما بنيناه فعلا، وسؤال واحد واضح عن المطلوب. الخصم يقال عنه إنه سعر تقديمي لأول عميل، ولا يُربط بالتقييم أبدا.",
+   "owner": "user",
+   "need": "data"
+  },
+  {
+   "id": "stage-5",
+   "area_ar": "المراحل",
+   "gap_ar": "لا أوردر مفتوح مسجل بعد، فلا شيء يُقاس. هذا ليس صفرا، هذا لا شيء بعد.",
+   "evidence": "status/plan2.json stages[5].state=unavailable",
+   "step_ar": "أوردر مفتوح على المنصة، والشغل تحت التنفيذ، والموعد المتفق عليه محترم.",
+   "owner": "user",
+   "need": "data"
+  },
+  {
+   "id": "stage-6",
+   "area_ar": "المراحل",
+   "gap_ar": "لا تسليم مسجل بعد، فلا تقييم يُقرأ.",
+   "evidence": "status/plan2.json stages[6].state=unavailable",
+   "step_ar": "تسليم مقبول من العميل، وبعده طلب تقييم مؤدب كخدمة، من غير أي ربط بالسعر.",
+   "owner": "user",
+   "need": "data"
+  },
+  {
+   "id": "stage-7",
+   "area_ar": "المراحل",
+   "gap_ar": "حساب Payoneer تحت مراجعة، وبعثوا طلبين معلومات زيادة، والرد عند صاحبه على تليفونه. المبلغ غير متاح، ومش صفر.",
+   "evidence": "status/plan2.json stages[7].state=unavailable",
+   "step_ar": "مبلغ متاح للسحب على المنصة، ومسار الدفع جاهز، ووصل المبلغ للحساب البنكي.",
+   "owner": "user",
+   "need": "login"
+  },
+  {
+   "id": "prog-publisher-admaven",
+   "area_ar": "البرامج",
+   "gap_ar": "AdMaven Publisher بيرجع خطأ وقت القراءة",
+   "evidence": "status/plan3.json programs[publisher-admaven].state=error",
+   "step_ar": "أعيد محاولة القراءة من المصدر",
+   "owner": "auto",
+   "need": "auto"
+  },
+  {
+   "id": "prog-affiliate-admitad",
+   "area_ar": "البرامج",
+   "gap_ar": "Admitad محتاج تسجيل دخول فالأرقام مش مقروءة",
+   "evidence": "status/plan3.json programs[affiliate-admitad].state=needs_login",
+   "step_ar": "افتح البرنامج وسجّل الدخول",
+   "owner": "user",
+   "need": "login"
+  },
+  {
+   "id": "prog-publisher-adsterra",
+   "area_ar": "البرامج",
+   "gap_ar": "Adsterra Publisher محتاج تسجيل دخول فالأرقام مش مقروءة",
+   "evidence": "status/plan3.json programs[publisher-adsterra].state=needs_login",
+   "step_ar": "افتح البرنامج وسجّل الدخول",
+   "owner": "user",
+   "need": "login"
+  },
+  {
+   "id": "prog-affiliate-awin",
+   "area_ar": "البرامج",
+   "gap_ar": "Awin محتاج تسجيل دخول فالأرقام مش مقروءة",
+   "evidence": "status/plan3.json programs[affiliate-awin].state=needs_login",
+   "step_ar": "افتح البرنامج وسجّل الدخول",
+   "owner": "user",
+   "need": "login"
+  },
+  {
+   "id": "prog-affiliate-cj",
+   "area_ar": "البرامج",
+   "gap_ar": "CJ Affiliate محتاج تسجيل دخول فالأرقام مش مقروءة",
+   "evidence": "status/plan3.json programs[affiliate-cj].state=needs_login",
+   "step_ar": "افتح البرنامج وسجّل الدخول",
+   "owner": "user",
+   "need": "login"
+  },
+  {
+   "id": "prog-affiliate-clickbank",
+   "area_ar": "البرامج",
+   "gap_ar": "ClickBank محتاج تسجيل دخول فالأرقام مش مقروءة",
+   "evidence": "status/plan3.json programs[affiliate-clickbank].state=needs_login",
+   "step_ar": "افتح البرنامج وسجّل الدخول",
+   "owner": "user",
+   "need": "login"
+  },
+  {
+   "id": "prog-publisher-exoclick",
+   "area_ar": "البرامج",
+   "gap_ar": "ExoClick Publisher محتاج تسجيل دخول فالأرقام مش مقروءة",
+   "evidence": "status/plan3.json programs[publisher-exoclick].state=needs_login",
+   "step_ar": "افتح البرنامج وسجّل الدخول",
+   "owner": "user",
+   "need": "login"
+  },
+  {
+   "id": "prog-publisher-infolinks",
+   "area_ar": "البرامج",
+   "gap_ar": "Infolinks Publisher محتاج تسجيل دخول فالأرقام مش مقروءة",
+   "evidence": "status/plan3.json programs[publisher-infolinks].state=needs_login",
+   "step_ar": "افتح البرنامج وسجّل الدخول",
+   "owner": "user",
+   "need": "login"
+  },
+  {
+   "id": "prog-publisher-monetag",
+   "area_ar": "البرامج",
+   "gap_ar": "Monetag Publisher محتاج تسجيل دخول فالأرقام مش مقروءة",
+   "evidence": "status/plan3.json programs[publisher-monetag].state=needs_login",
+   "step_ar": "افتح البرنامج وسجّل الدخول",
+   "owner": "user",
+   "need": "login"
+  },
+  {
+   "id": "prog-affiliate-rakuten",
+   "area_ar": "البرامج",
+   "gap_ar": "Rakuten Advertising محتاج تسجيل دخول فالأرقام مش مقروءة",
+   "evidence": "status/plan3.json programs[affiliate-rakuten].state=needs_login",
+   "step_ar": "افتح البرنامج وسجّل الدخول",
+   "owner": "user",
+   "need": "login"
+  },
+  {
+   "id": "prog-redbubble-account",
+   "area_ar": "البرامج",
+   "gap_ar": "Redbubble محتاج تسجيل دخول فالأرقام مش مقروءة",
+   "evidence": "status/plan3.json programs[redbubble-account].state=needs_login",
+   "step_ar": "افتح البرنامج وسجّل الدخول",
+   "owner": "user",
+   "need": "login"
+  },
+  {
+   "id": "prog-teepublic-account",
+   "area_ar": "البرامج",
+   "gap_ar": "TeePublic محتاج تسجيل دخول فالأرقام مش مقروءة",
+   "evidence": "status/plan3.json programs[teepublic-account].state=needs_login",
+   "step_ar": "افتح البرنامج وسجّل الدخول",
+   "owner": "user",
+   "need": "login"
+  },
+  {
+   "id": "prog-affiliate-impact",
+   "area_ar": "البرامج",
+   "gap_ar": "impact.com محتاج تسجيل دخول فالأرقام مش مقروءة",
+   "evidence": "status/plan3.json programs[affiliate-impact].state=needs_login",
+   "step_ar": "افتح البرنامج وسجّل الدخول",
+   "owner": "user",
+   "need": "login"
+  },
+  {
+   "id": "prog-noon-affiliate",
+   "area_ar": "البرامج",
+   "gap_ar": "نون أفلييت محتاج تسجيل دخول فالأرقام مش مقروءة",
+   "evidence": "status/plan3.json programs[noon-affiliate].state=needs_login",
+   "step_ar": "افتح البرنامج وسجّل الدخول",
+   "owner": "user",
+   "need": "login"
+  }
+ ]
+}
