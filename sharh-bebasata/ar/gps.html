@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>كيف يعرف الهاتف مكانك؟ قصة نظام GPS</title>
+<meta name="description" content="الهاتف لا يرسل شيئًا إلى الأقمار الصناعية، بل يستمع إلى إشاراتها ويحسب مكانه بنفسه.">
+<link rel="canonical" href="https://sharh-bebasata.blogspot.com/2026/12/gps.html">
+<link rel="alternate" hreflang="ar" href="https://sharh-bebasata.blogspot.com/2026/12/gps.html">
+<link rel="alternate" hreflang="en" href="https://msalah3003-blip.github.io/sharh-bebasata/en/gps.html">
+<link rel="alternate" hreflang="x-default" href="https://sharh-bebasata.blogspot.com/2026/12/gps.html">
+
+<style>
+:root{--paper:#fbfaf7;--ink:#16181c;--ink2:#3c424b;--rule:#dcd8cf;--brand:#8a1c1c}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:18px/1.95 Georgia,"Times New Roman",serif}
+.wrap{max-width:44rem;margin:0 auto;padding:0 20px}
+header.mast{border-bottom:3px double var(--ink);padding:20px 0 14px}
+.brand{font:700 1.35rem/1.2 Georgia,serif;color:var(--ink);text-decoration:none}
+.bar{display:flex;gap:12px;align-items:center;justify-content:center;font:500 13px/1.6 system-ui,sans-serif;background:#eef3f5;border-bottom:1px solid #dbe4e8;padding:9px 16px}
+.bar a{color:#0f4c5c;font-weight:700;text-decoration:none;border-bottom:1px solid #0f4c5c}
+.bar .on{font-weight:700;color:var(--ink)}
+.bar .sep{opacity:.45}
+main{padding:30px 0 20px}
+h1{font-size:2.05rem;line-height:1.24;margin:0 0 12px;letter-spacing:-.01em}
+.meta{font:500 .82rem/1.6 system-ui,sans-serif;color:var(--brand);letter-spacing:.05em;border-bottom:1px solid var(--rule);padding-bottom:16px;margin:0 0 22px}
+.meta span{margin-inline-end:10px}
+.standfirst{font-size:1.1rem;color:var(--ink2);margin:0 0 18px}
+figure{margin:22px 0;border:1px solid var(--rule);background:#fff;padding:10px}
+figure img{display:block;width:100%;height:auto}
+figcaption{font:500 .8rem/1.6 system-ui,sans-serif;color:var(--ink2);margin-top:8px}
+h2{font-size:1.25rem;line-height:1.4;margin:34px 0 10px;padding-top:14px;border-top:1px solid var(--rule)}
+p{margin:0 0 18px}
+a{color:var(--ink);text-decoration:underline;text-decoration-color:var(--rule);text-underline-offset:3px}
+a:hover{text-decoration-color:var(--brand)}
+.src{font:500 .85rem/1.8 system-ui,sans-serif;color:var(--ink2);background:#f1efe9;border:1px solid var(--rule);padding:14px 16px;margin-top:28px}
+.back{font:600 .9rem/1.6 system-ui,sans-serif;margin-top:26px}
+footer{border-top:1px solid var(--rule);margin-top:36px;padding:20px 0 40px;color:var(--ink2);font-size:.88rem}
+ul.posts{list-style:none;margin:0;padding:0}
+ul.posts li{border-bottom:1px solid var(--rule);padding:16px 0}
+ul.posts h3{margin:0 0 6px;font-size:1.15rem;line-height:1.4}
+ul.posts h3 a{color:var(--ink);text-decoration:none;border-bottom:1px solid var(--rule)}
+ul.posts p{margin:0;color:var(--ink2);font-size:.95rem}
+.date{font:500 .78rem/1.6 system-ui,sans-serif;color:var(--brand);letter-spacing:.06em}
+.note{background:#fffbeb;border:1px solid #b45309;border-radius:8px;padding:14px 16px;font-size:.95rem;margin:26px 0}
+h2.sec{font:600 .8rem/1.6 system-ui,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:var(--brand);border-top:1px solid var(--rule);padding-top:18px;margin:34px 0 16px}
+.choose{display:flex;gap:14px;flex-wrap:wrap;margin:26px 0}
+.choose a{display:block;flex:1 1 200px;border:1px solid var(--rule);background:#fff;padding:18px 20px;text-decoration:none;font:700 1.1rem/1.4 Georgia,serif;color:var(--ink)}
+.choose a small{display:block;font:500 .8rem/1.5 system-ui,sans-serif;color:var(--ink2);margin-top:6px}
+</style>
+<script>
+(function(){
+var KEY="ow_lang",q=(location.search.match(/[?&]lang=(ar|en)/)||[])[1];
+if(q){try{localStorage.setItem(KEY,q)}catch(e){}}
+document.addEventListener("DOMContentLoaded",function(){
+ var a=document.querySelectorAll(".bar a[data-lang]");
+ for(var i=0;i<a.length;i++){(function(el){el.addEventListener("click",function(){try{localStorage.setItem(KEY,el.getAttribute("data-lang"))}catch(e){}})}) (a[i])}
+});
+})();
+</script>
+</head>
+<body>
+<nav class="bar" aria-label="Language"><span class="on" lang="ar">العربية</span><span class="sep">·</span><a href="https://msalah3003-blip.github.io/sharh-bebasata/en/gps.html?lang=en" data-lang="en" hreflang="en" lang="en">English</a></nav><header class="mast"><div class="wrap"><a class="brand" href="https://msalah3003-blip.github.io/sharh-bebasata/ar/">شروحات ببساطة</a></div></header>
+<main class="wrap">
+<article>
+<h1>كيف يعرف الهاتف مكانك؟ قصة نظام GPS</h1>
+<p class="meta"><span>تقنية</span><span>شرح</span><span>3 ديسمبر 2026</span></p>
+<p class="standfirst">الهاتف لا يرسل شيئًا إلى الأقمار الصناعية، بل يستمع إلى إشاراتها ويحسب مكانه بنفسه.</p>
+<figure><img src="https://msalah3003-blip.github.io/oneworld-explained/sharh-bebasata-202612-gps.jpg" alt="رسم توضيحي لقمر GPS من الجيل Block IIIA. الصورة: القوات الجوية الأمريكية، ملكية عامة." loading="lazy"><figcaption>رسم توضيحي لقمر GPS من الجيل Block IIIA. الصورة: القوات الجوية الأمريكية، ملكية عامة.</figcaption></figure>
+<p>تفتح خريطة الهاتف فتظهر نقطة زرقاء بدقة عند موقعك. ما يحدث وراء هذه النقطة مدهش: الهاتف لا يرسل شيئًا إلى الأقمار الصناعية، بل يستمع إلى إشاراتها ويحسب مكانه بنفسه.</p>
+<h2>الأقمار الصناعية تبث الوقت</h2>
+<p>نظام GPS مجموعة أقمار صناعية تدور حول الأرض على ارتفاع نحو عشرين ألف كيلومتر تقريبًا. كل قمر يحمل ساعة ذرية دقيقة جدًا، ويبث باستمرار رسالة تحتوي على أمرين: موضعه ووقت إرسال الرسالة بدقة.</p>
+<p>لاحظ أن القمر لا يعرف أين أنت. هو يعلن عن نفسه كما يفعل منارة، وأنت تلتقط الإعلان.</p>
+<p>الإشارة تسير بسرعة الضوء، أي نحو ثلاثمئة ألف كيلومتر في الثانية تقريبًا. يقارن الهاتف بين الوقت الذي أُرسلت فيه الرسالة والوقت الذي وصلت فيه. الفرق يكون أجزاء صغيرة من الثانية، لكنه إذا ضُرب في سرعة الضوء أعطى المسافة بين الهاتف والقمر.</p>
+<h2>لماذا نحتاج إلى أكثر من قمر؟</h2>
+<p>قمر واحد يخبرك فقط أنك على سطح كرة وهمية نصف قطرها المسافة إليه. قمر ثانٍ يقطع كرتين فيبقى دائرة من الاحتمالات. وثالث يحدد نقطتين فقط في الفراغ، إحداهما غالبًا بعيدة وغير منطقية. لذلك يقتضي الأمر عمليًا أربعة أقمار على الأقل.</p>
+<p>والقمر الرابع ليس لزيادة الدقة وحسب. هو يحل مشكلة ساعة الهاتف، فهي ليست ذرية، وخطؤها الصغير يفسد الحساب. بوجود قمر رابع يحل الهاتف معادلة تعطي المكان والوقت الصحيح معًا.</p>
+<p>عدد الأقمار في مجموعة GPS الأمريكية يتجاوز ثلاثين قمرًا تقريبًا، وقد يرى هاتفك في سماء مفتوحة ما بين ثمانية وعشرة منها. وهواتف اليوم تستعمل أيضًا أنظمة أخرى مثل غلوناس الروسي وغاليليو الأوروبي وبيدو الصيني، مما يعطي مزيدًا من الأقمار ودقة أفضل.</p>
+<h2>لماذا تضعف الإشارة داخل المباني؟</h2>
+<p>إشارات الأقمار ضعيفة جدًا حين تصل إلى الأرض. الجدران والأسقف تحجبها أو تعكسها. لهذا قد يتأخر الهاتف في تحديد موقعك داخل مبنى، أو يعرضك في الشارع المجاور. وعندئذ يستعين بأشياء أخرى مثل شبكات الواي فاي القريبة وأبراج الاتصال لتقدير موقعك تقريبًا.</p>
+<p>هذه معلومة طريفة صحيحة. ساعات الأقمار تسير بسرعة مختلفة قليلًا عن ساعات الأرض، لسببين من نظرية آينشتاين: حركة القمر السريعة تبطئ ساعته، وضعف الجاذبية في ارتفاعه يسرعها. وصافي الأثر أن ساعاته تتقدم بجزء صغير من الثانية في اليوم، وتصحح المنظومة ذلك. لو أُهمل التصحيح لتراكم خطأ في الموقع يبلغ كيلومترات.</p>
+<h2>هل يتجسس عليك GPS؟</h2>
+<p>هذا سؤال يخلط بين أمرين. استقبال إشارات GPS لا يكشف موقعك لأحد، لأن الهاتف يستمع فقط. لكن التطبيقات التي تقرأ موقعك من الهاتف يمكنها أن ترسله إلى خوادمها إن أذنت لها. ولهذا راجع أذونات الموقع في هاتفك، واترك الإذن &quot;أثناء الاستخدام&quot; للتطبيقات التي لا تحتاج إلى تتبعك طوال الوقت.</p>
+<h2>حدود الدقة وتطبيقات أخرى</h2>
+<p>ما مدى دقة GPS؟ في الهواتف المعتادة يصل الخطأ عادة إلى بضعة أمتار في الأجواء المفتوحة، وقد يزيد كثيرًا بين المباني العالية. وتوجد أنظمة متخصصة تستعمل محطات أرضية للتصحيح وتصل إلى دقة سنتيمترات، وتستعملها المساحة والزراعة الدقيقة، لكنها ليست في هاتفك العادي.</p>
+<p>وما الفرق بين GPS ونظام الخرائط؟ GPS يعطيك الإحداثيات فقط، أي خطي العرض والطول. أما الخرائط فهي بيانات منفصلة عن الطرق والمباني، يضعها التطبيق فوق الإحداثيات ليخبرك أين أنت على الطريق وكيف تصل. فإذا انقطع الإنترنت قد يستمر GPS بالعمل بينما تختفي الخريطة إن لم تكن محملة مسبقًا.</p>
+<p>وهل يعمل GPS في الطائرة أو تحت الماء؟ في الطائرة يعمل عادة لأن الإشارة تصل من السماء، رغم أن بعض الشركات تطلب وضع الطيران. أما تحت الماء فتضعف إشارات الراديو بشدة فلا يعمل.</p>
+<p>ومن تطبيقاته غير الخرائط توقيت الشبكات: كثير من شبكات الاتصال والبنوك ومحطات الكهرباء تستعمل ساعات الأقمار لمزامنة أنظمتها بدقة. فالنظام لا يخدم الملاحة فقط، بل يضبط الوقت في بنية العالم التقنية.</p>
+<p>والنظام تشغله وزارة الدفاع الأمريكية وتتيحه للعالم مجانًا، ولهذا ظهرت أنظمة بديلة تملكها دول أخرى، حتى لا تعتمد على جهة واحدة. وهذا سبب وجود غاليليو وغلوناس وبيدو.</p>
+<p>وإن أردت أن توفر بطارية هاتفك في الرحلات فاضبط وضع الموقع على الدقة المناسبة وحمّل الخرائط مسبقًا. وإن ضاع الهاتف فربما يساعدك تفعيل خدمة العثور على الجهاز، وهي تعتمد على مزيج من GPS وشبكات الواي فاي والإشارات الأخرى.</p>
+<p>ومن الجيد أن تعرف أن التطبيقات التي تستعمل خرائط بلا اتصال تحفظ بيانات الطرق في هاتفك، ولا تحتاج إلى إرسال موقعك إلى الخادم لكي تعرضه لك. هذا يقلل من استهلاك الإنترنت والبطارية. وإن كنت مسافرًا إلى منطقة ضعيفة التغطية فحمّل خريطتها قبل الرحلة. فهذه نصيحة بسيطة تنقذك من الضياع.</p>
+<h2>الخلاصة</h2>
+<p>الأقمار تبث موضعها ووقتها، والهاتف يحسب الفرق الزمني فيعرف المسافة إلى كل قمر، ومن أربعة أقمار يحدد مكانك ووقته. وهو يستمع فقط ولا يرسل. وإذا قلقت على خصوصيتك فالأمر يتعلق بأذونات التطبيقات، لا بالأقمار نفسها.</p>
+<p class="back"><a href="https://msalah3003-blip.github.io/sharh-bebasata/ar/">→ كل المقالات</a></p>
+</article>
+</main>
+<footer><div class="wrap">شروحات ببساطة · <a href="https://msalah3003-blip.github.io/">One World</a>.</div></footer>
+</body>
+</html>
