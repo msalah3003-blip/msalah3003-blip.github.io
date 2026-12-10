@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex,nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>عالم واحد</title>
+</head>
+<body>
+<script>
+(function(){
+  var q = new URLSearchParams(location.search);
+  var c = (q.get('c') || 'yt').toLowerCase().replace(/[^a-z0-9_-]/g, '').slice(0, 20);
+  var t = q.get('t') || '/';
+  if (!/^\/[a-z0-9._\/-]*$/i.test(t)) { t = '/'; }
+  var target = 'https://msalah3003-blip.github.io' + t;
+  try {
+    fetch('https://abacus.jasoncameron.dev/hit/oneworld-evo/yt-' + c, {mode: 'no-cors', keepalive: true}).catch(function(){});
+  } catch (e) {}
+  location.replace(target);
+})();
+</script>
+<p><a href="https://msalah3003-blip.github.io/">عالم واحد</a></p>
+</body>
+</html>
