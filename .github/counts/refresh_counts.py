@@ -35,8 +35,9 @@ BLOGGER = ["tarikh-hadarat", "architecture-engineer", "english-bel-arabiyy", "sh
            "lemondeexplique", "unmundoexplicado", "ummundoexplicado", "9amazon",
            "ilmondospiegato", "diewelterklaert", "dunyaaciklandi"]
 
-CHANNEL_FEED = os.path.join(os.path.dirname(os.path.abspath(__file__)), "channels.json")
-# one read per channel in the account: name, id, video count, read_at, source
+CHANNEL_FEED = os.path.join(os.path.dirname(os.path.abspath(__file__)),
+                               "..", "..", "empire-app", "data", "channel-stats.json")
+# one read per channel in the account, written by the app: name, id, video count, read_at, source
 
 WP_SITE = "oneworldbyai.wordpress.com"
 
