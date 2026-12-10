@@ -1,146 +1,112 @@
 {
- "generated_at": "2026-12-10T07:06:51Z",
+ "generated_at": "2026-12-10T08:19:36Z",
  "note": "one suggestion for the next hour and the rows behind it. Every number carries its endpoint and the time it was fetched. A row with no Arabic headline, or whose seed is a country or a person, is not here: the list is what the engine took, not what it saw.",
  "feed": "https://msalah3003-blip.github.io/empire-app/data/trends.json",
  "log": "https://msalah3003-blip.github.io/empire-app/data/trends-log.json",
  "engine": {
   "payload": "https://msalah3003-blip.github.io/data/trends/latest.json",
-  "payload_generated_at": "2026-12-10T06:05:01Z",
+  "payload_generated_at": "2026-12-10T08:15:30Z",
   "demand_list": "https://msalah3003-blip.github.io/data/trends/demand_list.json",
-  "demand_generated_at": "2026-12-10T06:05:01Z",
-  "topics_probed": 33,
-  "rows": 11,
+  "demand_generated_at": "2026-12-10T08:15:30Z",
+  "topics_probed": 22,
+  "rows": 10,
   "calls": {
-   "google_suggest": 559,
-   "youtube_suggest": 295,
-   "youtube_searches": 17,
-   "google_news_searches": 32,
-   "wikipedia_pageviews": 5,
-   "wikidata_lookups": 74,
+   "google_suggest": 405,
+   "youtube_suggest": 200,
+   "youtube_searches": 14,
+   "google_news_searches": 26,
+   "wikipedia_pageviews": 2,
+   "wikidata_lookups": 57,
    "google_trends_requests": 1,
-   "failed": 51
+   "failed": 39
   },
   "cache": {
-   "hits": 1457,
-   "oldest_age_seconds": 7198,
-   "probe_cache_hits": 170,
-   "probe_cache_misses": 926,
-   "run_elapsed_seconds": 146,
+   "hits": 929,
+   "oldest_age_seconds": 469,
+   "probe_cache_hits": 145,
+   "probe_cache_misses": 676,
+   "run_elapsed_seconds": 219,
    "path": "/home/sandbox/trend-run/code/data/cache/demand.json",
    "hours": 20,
    "note": "probes are reused for 20 hours, so a two-hourly pass does not ask Google the same question twelve times a day. probe_cache_hits and probe_cache_misses count probe reads served from that cache against probe reads that had to be fetched; hits counts HTTP responses served from the half-hour response cache"
   }
  },
  "suggestion": {
-  "decided_at": "2026-12-10T07:06:51Z",
-  "what": null,
-  "why": "the engine's list predates the property-fit check (8 row(s) carry no fit verdict), so nothing is suggested this hour; the next pass writes the verdict on every row",
-  "ineligible_rows": [],
-  "misfit_rows": [],
-  "next_hour": "nothing to hand to production this hour"
+  "decided_at": "2026-12-10T08:19:36Z",
+  "topic_id": "t-725ba38ca5b3",
+  "what": "دوري أبطال أوروبا: مورينيو يُثني على مبابي \"هو من كتب التاريخ هذه المرة\"",
+  "keyword": "أبطال",
+  "angle": "كيف تصنع كأس دوري أبطال أوروبا",
+  "angle_kind": "question",
+  "language": "ar",
+  "country": "EG",
+  "target": {
+   "kind": "site",
+   "slug": "tarikh-hadarat",
+   "language": "ar"
+  },
+  "demand": {
+   "metric": "median views per video, uploads in the last 7 days (17 videos)",
+   "value": 55139,
+   "endpoint": "https://www.youtube.com/results?search_query=%D8%AF%D9%88%D8%B1%D9%8A%20%D8%A3%D8%A8%D8%B7%D8%A7%D9%84&hl=ar&gl=EG&sp=EgIIAw%3D%3D",
+   "fetched_at": "2026-12-10T08:15:56Z",
+   "phrase": "دوري أبطال",
+   "scope": "story",
+   "eligible": true,
+   "match": "the videos for this phrase carry a word that names this story: ابطال (17 of 17 videos), اوروبا (13 of 17 videos)"
+  },
+  "question_demand": {
+   "value": 2,
+   "raw": 2,
+   "floor": 0,
+   "saturated": false,
+   "has_demand": true,
+   "formula": "raw 2 - 10 x 0 capped forms = 2",
+   "forms": [
+    {
+     "form": "ليه",
+     "phrase": "ليه دوري أبطال",
+     "count": 0,
+     "endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&hl=ar&gl=EG&q=%D9%84%D9%8A%D9%87%20%D8%AF%D9%88%D8%B1%D9%8A%20%D8%A3%D8%A8%D8%B7%D8%A7%D9%84",
+     "fetched_at": "2026-12-10T08:15:57Z"
+    },
+    {
+     "form": "إزاي",
+     "phrase": "إزاي دوري أبطال",
+     "count": 0,
+     "endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&hl=ar&gl=EG&q=%D8%A5%D8%B2%D8%A7%D9%8A%20%D8%AF%D9%88%D8%B1%D9%8A%20%D8%A3%D8%A8%D8%B7%D8%A7%D9%84",
+     "fetched_at": "2026-12-10T08:15:58Z"
+    },
+    {
+     "form": "هل",
+     "phrase": "هل دوري أبطال",
+     "count": 2,
+     "endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&hl=ar&gl=EG&q=%D9%87%D9%84%20%D8%AF%D9%88%D8%B1%D9%8A%20%D8%A3%D8%A8%D8%B7%D8%A7%D9%84",
+     "fetched_at": "2026-12-10T08:15:54Z"
+    }
+   ]
+  },
+  "direction": "unknown",
+  "why": "the freshest row free to run: 55139 median views per video in the last seven days, 2 outlet(s) on it (thin coverage), and the story itself is 0.1 days old, measured on the search phrase «دوري أبطال»",
+  "repeat": null,
+  "next_hour": "write and publish this story on tarikh-hadarat in ar, one piece, before the next hour's pick",
+  "event_date": "2026-12-10T06:09:58Z",
+  "age_days": 0.09,
+  "date_basis": "newest publication date among the signals that carried the story; the event's own date is not in the feed",
+  "deadline": "2026-12-10T09:19:36Z"
  },
  "suggestions": [
   {
    "rank": 1,
-   "topic_id": "t-5099bdca74a7",
-   "payload_rank": 29,
-   "topic": "بعد الإسماعيلي.. تركي آل شيخ يقترب من شراء نادي إنجليزي (تفاصيل)",
-   "keyword": "تركي",
-   "angle": "اكتب الشرح العربي: غطّته 7 من الجهات في 24 ساعة، والطلب 6,314 وسيط مشاهدات للفيديو في آخر 7 أيام — الفراغ في الشرح العربي مش في الخبر",
-   "angle_kind": "composed",
-   "question": "إيه اللي بيحصل في «بعد الإسماعيلي.. تركي آل شيخ يقترب من شراء نادي إنجليزي (تفاصيل)» وإيه اللي لسه مش معروف؟",
+   "topic_id": "t-725ba38ca5b3",
+   "payload_rank": 11,
+   "topic": "دوري أبطال أوروبا: مورينيو يُثني على مبابي \"هو من كتب التاريخ هذه المرة\"",
+   "keyword": "أبطال",
+   "angle": "كيف تصنع كأس دوري أبطال أوروبا",
+   "angle_kind": "question",
+   "question": "كيف تصنع كأس دوري أبطال أوروبا",
    "competition": {
-    "outlets_covering": 7,
-    "saturation": "some coverage"
-   },
-   "opportunity": 16.9,
-   "attention": {
-    "what": null,
-    "views": null,
-    "days": 7,
-    "endpoint": null
-   },
-   "unavailable": [
-    "google_trends_traffic: no traffic figure for this query in the geographies read",
-    "question: no suggestion came back, so the row carries a template question",
-    "youtube_suggest: no completion carrying the topic on the video surface",
-    "attention: no name in the headline resolved to an Arabic encyclopedia article through Wikidata"
-   ],
-   "country": "EG",
-   "language": "ar",
-   "demand_volume": 6314,
-   "demand_metric": "median views per video, uploads in the last 7 days (11 videos)",
-   "demand_endpoint": "https://www.youtube.com/results?search_query=%D8%AA%D8%B1%D9%83%D9%8A%20%D8%B4%D9%8A%D8%AE&hl=ar&gl=EG&sp=EgIIAw%3D%3D",
-   "demand_fetched_at": "2026-12-10T06:05:42Z",
-   "demand_phrase": "تركي شيخ",
-   "demand_scope": "story",
-   "rank_eligible": true,
-   "story_match": "the videos for this phrase carry a word that names this story: اسماعيلي (6 of 11 videos)",
-   "standing_ok": true,
-   "property_fit": null,
-   "property_fit_verdict": null,
-   "property_fit_route": null,
-   "property_fit_basis": null,
-   "property_fit_declared": null,
-   "question_demand": 1,
-   "question_raw": 11,
-   "question_floor": 10,
-   "question_saturated": false,
-   "question_has_demand": true,
-   "question_formula": "raw 11 - 10 x 1 capped forms = 1",
-   "question_forms": [
-    {
-     "form": "ليه",
-     "phrase": "ليه تركي شيخ",
-     "count": 1,
-     "endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&hl=ar&gl=EG&q=%D9%84%D9%8A%D9%87%20%D8%AA%D8%B1%D9%83%D9%8A%20%D8%B4%D9%8A%D8%AE",
-     "fetched_at": "2026-12-10T06:05:40Z"
-    },
-    {
-     "form": "إزاي",
-     "phrase": "إزاي تركي شيخ",
-     "count": 0,
-     "endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&hl=ar&gl=EG&q=%D8%A5%D8%B2%D8%A7%D9%8A%20%D8%AA%D8%B1%D9%83%D9%8A%20%D8%B4%D9%8A%D8%AE",
-     "fetched_at": "2026-12-10T06:05:41Z"
-    },
-    {
-     "form": "هل",
-     "phrase": "هل تركي شيخ",
-     "count": 10,
-     "endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&hl=ar&gl=EG&q=%D9%87%D9%84%20%D8%AA%D8%B1%D9%83%D9%8A%20%D8%B4%D9%8A%D8%AE",
-     "fetched_at": "2026-12-10T06:05:39Z"
-    }
-   ],
-   "suggest_volume": 20,
-   "direction": "unknown",
-   "direction_score": 41.9,
-   "direction_endpoint": "https://msalah3003-blip.github.io/data/trends/latest.json",
-   "target_kind": "site",
-   "target_channel": "english-bel-arabiyy",
-   "target_language": "ar",
-   "score": 41.9,
-   "coverage_outlets": [
-    "المصري اليوم"
-   ],
-   "source_url": "https://news.google.com/rss/search?q=%22%D8%A5%D9%86%D8%AC%D9%84%D9%8A%D8%B2%D9%8A%22%20OR%20%22%D9%82%D9%88%D8%A7%D8%B9%D8%AF%20%D8%A7%D9%84%D8%A5%D9%86%D8%AC%D9%84%D9%8A%D8%B2%D9%8A%D8%A9%22%20OR%20%22english%22&hl=ar&gl=EG&ceid=EG:ar",
-   "event_age_hours": 40.5,
-   "event_date": "2026-12-08T13:35:43Z",
-   "age_days": 1.69,
-   "date_basis": "newest publication date among the signals that carried the story; the event's own date is not in the feed",
-   "decision": "queued",
-   "decision_reason": "rank 1 of 11 taken rows"
-  },
-  {
-   "rank": 2,
-   "topic_id": "t-756a69df755c",
-   "payload_rank": 33,
-   "topic": "ضعف السيولة يدفع مؤشرات البورصة المصرية للتحرك عرضياً",
-   "keyword": "السيولة",
-   "angle": "اكتب الشرح العربي: غطّته 4 من الجهات في 24 ساعة، والطلب 5,103 وسيط مشاهدات للفيديو في آخر 7 أيام — الفراغ في الشرح العربي مش في الخبر",
-   "angle_kind": "composed",
-   "question": "إيه اللي بيحصل في «ضعف السيولة يدفع مؤشرات البورصة المصرية للتحرك عرضياً» وإيه اللي لسه مش معروف؟",
-   "competition": {
-    "outlets_covering": 4,
+    "outlets_covering": 2,
     "saturation": "thin"
    },
    "opportunity": null,
@@ -153,301 +119,27 @@
    "unavailable": [
     "google_trends_traffic: no traffic figure for this query in the geographies read",
     "suggestions: no locale completed the seed to this topic in its own script",
-    "question: no suggestion came back, so the row carries a template question",
     "youtube_suggest: no completion carrying the topic on the video surface",
     "attention: no name in the headline resolved to an Arabic encyclopedia article through Wikidata"
    ],
    "country": "EG",
    "language": "ar",
-   "demand_volume": 5103,
-   "demand_metric": "median views per video, uploads in the last 7 days (24 videos)",
-   "demand_endpoint": "https://www.youtube.com/results?search_query=%D8%B6%D8%B9%D9%81%20%D8%A7%D9%84%D8%B3%D9%8A%D9%88%D9%84%D8%A9&hl=ar&gl=EG&sp=EgIIAw%3D%3D",
-   "demand_fetched_at": "2026-12-10T06:06:00Z",
-   "demand_phrase": "ضعف السيولة",
+   "demand_volume": 55139,
+   "demand_metric": "median views per video, uploads in the last 7 days (17 videos)",
+   "demand_endpoint": "https://www.youtube.com/results?search_query=%D8%AF%D9%88%D8%B1%D9%8A%20%D8%A3%D8%A8%D8%B7%D8%A7%D9%84&hl=ar&gl=EG&sp=EgIIAw%3D%3D",
+   "demand_fetched_at": "2026-12-10T08:15:56Z",
+   "demand_phrase": "دوري أبطال",
    "demand_scope": "story",
    "rank_eligible": true,
-   "story_match": "the videos for this phrase carry a word that names this story: سيوله (2 of 24 videos)",
+   "story_match": "the videos for this phrase carry a word that names this story: ابطال (17 of 17 videos), اوروبا (13 of 17 videos)",
    "standing_ok": false,
-   "property_fit": null,
-   "property_fit_verdict": null,
-   "property_fit_route": null,
-   "property_fit_basis": null,
-   "property_fit_declared": null,
-   "question_demand": 0,
-   "question_raw": 0,
-   "question_floor": 0,
-   "question_saturated": false,
-   "question_has_demand": false,
-   "question_formula": "raw 0 - 10 x 0 capped forms = 0",
-   "question_forms": [
-    {
-     "form": "ليه",
-     "phrase": "ليه ضعف السيولة",
-     "count": 0,
-     "endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&hl=ar&gl=EG&q=%D9%84%D9%8A%D9%87%20%D8%B6%D8%B9%D9%81%20%D8%A7%D9%84%D8%B3%D9%8A%D9%88%D9%84%D8%A9",
-     "fetched_at": "2026-12-10T06:05:58Z"
-    },
-    {
-     "form": "إزاي",
-     "phrase": "إزاي ضعف السيولة",
-     "count": 0,
-     "endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&hl=ar&gl=EG&q=%D8%A5%D8%B2%D8%A7%D9%8A%20%D8%B6%D8%B9%D9%81%20%D8%A7%D9%84%D8%B3%D9%8A%D9%88%D9%84%D8%A9",
-     "fetched_at": "2026-12-10T06:05:59Z"
-    },
-    {
-     "form": "هل",
-     "phrase": "هل ضعف السيولة",
-     "count": 0,
-     "endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&hl=ar&gl=EG&q=%D9%87%D9%84%20%D8%B6%D8%B9%D9%81%20%D8%A7%D9%84%D8%B3%D9%8A%D9%88%D9%84%D8%A9",
-     "fetched_at": "2026-12-10T06:05:56Z"
-    }
+   "property_fit": true,
+   "property_fit_verdict": "covered",
+   "property_fit_route": "tarikh-hadarat",
+   "property_fit_basis": "tarikh-hadarat carries this field",
+   "property_fit_declared": [
+    "history"
    ],
-   "suggest_volume": 20,
-   "direction": "unknown",
-   "direction_score": 40.3,
-   "direction_endpoint": "https://msalah3003-blip.github.io/data/trends/latest.json",
-   "target_kind": "site",
-   "target_channel": "ashum",
-   "target_language": "ar",
-   "score": 40.3,
-   "coverage_outlets": [
-    "العربية"
-   ],
-   "source_url": "https://news.google.com/rss/search?q=%22%D8%B4%D8%B1%D8%A7%D8%A1%20%D8%A3%D8%B3%D9%87%D9%85%22%20OR%20%22%D8%A7%D9%84%D8%A8%D9%88%D8%B1%D8%B5%D8%A9%22&hl=ar&gl=EG&ceid=EG:ar",
-   "event_age_hours": 17.2,
-   "event_date": "2026-12-09T12:54:01Z",
-   "age_days": 0.72,
-   "date_basis": "newest publication date among the signals that carried the story; the event's own date is not in the feed",
-   "decision": "published",
-   "decision_reason": "already published on ashum: https://mostaqbal-alalam.blogspot.com/2026/12/blog-post_902.html",
-   "published_url": "https://mostaqbal-alalam.blogspot.com/2026/12/blog-post_902.html",
-   "published_at": "2026-12-10T00:21:27Z"
-  },
-  {
-   "rank": 3,
-   "topic_id": "t-b587fe11234f",
-   "payload_rank": 10,
-   "topic": "أستاذ علوم سياسية: المواجهة الأمريكية الإيرانية دخلت مرحلة استنزاف متبادل",
-   "keyword": "أستاذ",
-   "angle": "اكتب الشرح العربي: غطّته 13 من الجهات في 24 ساعة، والطلب 180,169 وسيط مشاهدات للفيديو في آخر 7 أيام — الفراغ في الشرح العربي مش في الخبر",
-   "angle_kind": "composed",
-   "question": "إيه اللي بيحصل في «أستاذ علوم سياسية: المواجهة الأمريكية الإيرانية دخلت مرحلة استنزاف متبادل» وإيه اللي لسه مش معروف؟",
-   "competition": {
-    "outlets_covering": 13,
-    "saturation": "saturated"
-   },
-   "opportunity": null,
-   "attention": {
-    "what": null,
-    "views": null,
-    "days": 7,
-    "endpoint": null
-   },
-   "unavailable": [
-    "google_trends_traffic: no traffic figure for this query in the geographies read",
-    "suggestions: no locale completed the seed to this topic in its own script",
-    "question: no suggestion came back, so the row carries a template question",
-    "youtube_suggest: no completion carrying the topic on the video surface",
-    "attention: no name in the headline resolved to an Arabic encyclopedia article through Wikidata"
-   ],
-   "country": "EG",
-   "language": "ar",
-   "demand_volume": 180169,
-   "demand_metric": "median views per video, uploads in the last 7 days (33 videos)",
-   "demand_endpoint": "https://www.youtube.com/results?search_query=%D8%A3%D8%B3%D8%AA%D8%A7%D8%B0%20%D8%B9%D9%84%D9%88%D9%85&hl=ar&gl=EG&sp=EgIIAw%3D%3D",
-   "demand_fetched_at": "2026-12-10T06:05:01Z",
-   "demand_phrase": "أستاذ علوم",
-   "demand_scope": "query",
-   "rank_eligible": false,
-   "story_match": "none of the 33 video titles carries a word that names this story: the number is the search phrase's, not the story's",
-   "standing_ok": true,
-   "property_fit": null,
-   "property_fit_verdict": null,
-   "property_fit_route": null,
-   "property_fit_basis": null,
-   "property_fit_declared": null,
-   "question_demand": 0,
-   "question_raw": 0,
-   "question_floor": 0,
-   "question_saturated": false,
-   "question_has_demand": false,
-   "question_formula": "raw 0 - 10 x 0 capped forms = 0",
-   "question_forms": [
-    {
-     "form": "ليه",
-     "phrase": "ليه أستاذ علوم",
-     "count": 0,
-     "endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&hl=ar&gl=EG&q=%D9%84%D9%8A%D9%87%20%D8%A3%D8%B3%D8%AA%D8%A7%D8%B0%20%D8%B9%D9%84%D9%88%D9%85",
-     "fetched_at": "2026-12-10T06:05:01Z"
-    },
-    {
-     "form": "إزاي",
-     "phrase": "إزاي أستاذ علوم",
-     "count": 0,
-     "endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&hl=ar&gl=EG&q=%D8%A5%D8%B2%D8%A7%D9%8A%20%D8%A3%D8%B3%D8%AA%D8%A7%D8%B0%20%D8%B9%D9%84%D9%88%D9%85",
-     "fetched_at": "2026-12-10T06:05:01Z"
-    },
-    {
-     "form": "هل",
-     "phrase": "هل أستاذ علوم",
-     "count": 0,
-     "endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&hl=ar&gl=EG&q=%D9%87%D9%84%20%D8%A3%D8%B3%D8%AA%D8%A7%D8%B0%20%D8%B9%D9%84%D9%88%D9%85",
-     "fetched_at": "2026-12-10T06:05:01Z"
-    }
-   ],
-   "suggest_volume": 20,
-   "direction": "unknown",
-   "direction_score": 45.4,
-   "direction_endpoint": "https://msalah3003-blip.github.io/data/trends/latest.json",
-   "target_kind": "site",
-   "target_channel": "ulum-basita-science",
-   "target_language": "ar",
-   "score": 45.4,
-   "coverage_outlets": [
-    "اليوم السابع"
-   ],
-   "source_url": "https://news.google.com/rss/search?q=%22%D8%B9%D9%84%D9%88%D9%85%22%20OR%20%22%D9%81%D9%8A%D8%B2%D9%8A%D8%A7%D8%A1%22%20OR%20%22science%22&hl=ar&gl=EG&ceid=EG:ar",
-   "event_age_hours": 40.1,
-   "event_date": "2026-12-08T13:59:02Z",
-   "age_days": 1.67,
-   "date_basis": "newest publication date among the signals that carried the story; the event's own date is not in the feed",
-   "decision": "queued",
-   "decision_reason": "rank 3 of 11 taken rows"
-  },
-  {
-   "rank": 4,
-   "topic_id": "t-0f368c02e32f",
-   "payload_rank": 28,
-   "topic": "ممنوعون من المدرسة لـ 3 أيام…لماذا طالب مسؤول مصري ببقاء الأطفال في المنزل؟",
-   "keyword": "لماذا",
-   "angle": "اكتب الشرح العربي: غطّته 1 من الجهات في 24 ساعة، والطلب 51,225 وسيط مشاهدات للفيديو في آخر 7 أيام — الفراغ في الشرح العربي مش في الخبر",
-   "angle_kind": "composed",
-   "question": "إيه اللي بيحصل في «ممنوعون من المدرسة لـ 3 أيام…لماذا طالب مسؤول مصري ببقاء الأطفال في المنزل؟» وإيه اللي لسه مش معروف؟",
-   "competition": {
-    "outlets_covering": 1,
-    "saturation": "thin"
-   },
-   "opportunity": null,
-   "attention": {
-    "what": null,
-    "views": null,
-    "days": 7,
-    "endpoint": null
-   },
-   "unavailable": [
-    "google_trends_traffic: no traffic figure for this query in the geographies read",
-    "suggestions: no locale completed the seed to this topic in its own script",
-    "question: no suggestion came back, so the row carries a template question",
-    "youtube_suggest: no completion carrying the topic on the video surface",
-    "attention: no name in the headline resolved to an Arabic encyclopedia article through Wikidata"
-   ],
-   "country": "EG",
-   "language": "ar",
-   "demand_volume": 51225,
-   "demand_metric": "median views per video, uploads in the last 7 days (11 videos)",
-   "demand_endpoint": "https://www.youtube.com/results?search_query=%D8%A3%D9%8A%D8%A7%D9%85%20%D9%84%D9%85%D8%A7%D8%B0%D8%A7&hl=ar&gl=EG&sp=EgIIAw%3D%3D",
-   "demand_fetched_at": "2026-12-10T06:05:37Z",
-   "demand_phrase": "أيام لماذا",
-   "demand_scope": "query",
-   "rank_eligible": false,
-   "story_match": "none of the 11 video titles carries a word that names this story: the number is the search phrase's, not the story's",
-   "standing_ok": true,
-   "property_fit": null,
-   "property_fit_verdict": null,
-   "property_fit_route": null,
-   "property_fit_basis": null,
-   "property_fit_declared": null,
-   "question_demand": 0,
-   "question_raw": 0,
-   "question_floor": 0,
-   "question_saturated": false,
-   "question_has_demand": false,
-   "question_formula": "raw 0 - 10 x 0 capped forms = 0",
-   "question_forms": [
-    {
-     "form": "ليه",
-     "phrase": "ليه أيام لماذا",
-     "count": 0,
-     "endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&hl=ar&gl=EG&q=%D9%84%D9%8A%D9%87%20%D8%A3%D9%8A%D8%A7%D9%85%20%D9%84%D9%85%D8%A7%D8%B0%D8%A7",
-     "fetched_at": "2026-12-10T06:05:37Z"
-    },
-    {
-     "form": "إزاي",
-     "phrase": "إزاي أيام لماذا",
-     "count": 0,
-     "endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&hl=ar&gl=EG&q=%D8%A5%D8%B2%D8%A7%D9%8A%20%D8%A3%D9%8A%D8%A7%D9%85%20%D9%84%D9%85%D8%A7%D8%B0%D8%A7",
-     "fetched_at": "2026-12-10T06:05:37Z"
-    },
-    {
-     "form": "هل",
-     "phrase": "هل أيام لماذا",
-     "count": 0,
-     "endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&hl=ar&gl=EG&q=%D9%87%D9%84%20%D8%A3%D9%8A%D8%A7%D9%85%20%D9%84%D9%85%D8%A7%D8%B0%D8%A7",
-     "fetched_at": "2026-12-10T06:05:37Z"
-    }
-   ],
-   "suggest_volume": 20,
-   "direction": "unknown",
-   "direction_score": 42.0,
-   "direction_endpoint": "https://msalah3003-blip.github.io/data/trends/latest.json",
-   "target_kind": "site",
-   "target_channel": "little-hearts-world-tv",
-   "target_language": "ar",
-   "score": 42.0,
-   "coverage_outlets": [
-    "صحيفة الخليج"
-   ],
-   "source_url": "https://news.google.com/rss/search?q=%22%D8%A7%D9%84%D8%A3%D8%B7%D9%81%D8%A7%D9%84%22%20OR%20%22%D8%AA%D8%B1%D8%A8%D9%8A%D8%A9%22%20OR%20%22child%22&hl=ar&gl=EG&ceid=EG:ar",
-   "event_age_hours": 13.2,
-   "event_date": "2026-12-09T16:53:38Z",
-   "age_days": 0.55,
-   "date_basis": "newest publication date among the signals that carried the story; the event's own date is not in the feed",
-   "decision": "queued",
-   "decision_reason": "rank 4 of 11 taken rows"
-  },
-  {
-   "rank": 5,
-   "topic_id": "t-8af08556aacd",
-   "payload_rank": 17,
-   "topic": "100 مليون مسافر من وإلى كوريا الجنوبية لأول مرة في تاريخها",
-   "keyword": "مليون",
-   "angle": "اكتب الشرح العربي: غطّته 8 من الجهات في 24 ساعة، والطلب 26,386 وسيط مشاهدات للفيديو في آخر 7 أيام — الفراغ في الشرح العربي مش في الخبر",
-   "angle_kind": "composed",
-   "question": "إيه اللي بيحصل في «100 مليون مسافر من وإلى كوريا الجنوبية لأول مرة في تاريخها» وإيه اللي لسه مش معروف؟",
-   "competition": {
-    "outlets_covering": 8,
-    "saturation": "some coverage"
-   },
-   "opportunity": null,
-   "attention": {
-    "what": null,
-    "views": null,
-    "days": 7,
-    "endpoint": null
-   },
-   "unavailable": [
-    "google_trends_traffic: no traffic figure for this query in the geographies read",
-    "suggestions: no locale completed the seed to this topic in its own script",
-    "question: no suggestion came back, so the row carries a template question",
-    "youtube_suggest: no completion carrying the topic on the video surface",
-    "attention: no name in the headline resolved to an Arabic encyclopedia article through Wikidata"
-   ],
-   "country": "EG",
-   "language": "ar",
-   "demand_volume": 26386,
-   "demand_metric": "median views per video, uploads in the last 7 days (12 videos)",
-   "demand_endpoint": "https://www.youtube.com/results?search_query=100%20%D9%85%D9%84%D9%8A%D9%88%D9%86&hl=ar&gl=EG&sp=EgIIAw%3D%3D",
-   "demand_fetched_at": "2026-12-10T06:05:14Z",
-   "demand_phrase": "100 مليون",
-   "demand_scope": "query",
-   "rank_eligible": false,
-   "story_match": "none of the 12 video titles carries a word that names this story: the number is the search phrase's, not the story's",
-   "standing_ok": true,
-   "property_fit": null,
-   "property_fit_verdict": null,
-   "property_fit_route": null,
-   "property_fit_basis": null,
-   "property_fit_declared": null,
    "question_demand": 2,
    "question_raw": 2,
    "question_floor": 0,
@@ -457,86 +149,182 @@
    "question_forms": [
     {
      "form": "ليه",
-     "phrase": "ليه 100 مليون",
+     "phrase": "ليه دوري أبطال",
      "count": 0,
-     "endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&hl=ar&gl=EG&q=%D9%84%D9%8A%D9%87%20100%20%D9%85%D9%84%D9%8A%D9%88%D9%86",
-     "fetched_at": "2026-12-10T06:05:11Z"
+     "endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&hl=ar&gl=EG&q=%D9%84%D9%8A%D9%87%20%D8%AF%D9%88%D8%B1%D9%8A%20%D8%A3%D8%A8%D8%B7%D8%A7%D9%84",
+     "fetched_at": "2026-12-10T08:15:57Z"
     },
     {
      "form": "إزاي",
-     "phrase": "إزاي 100 مليون",
-     "count": 1,
-     "endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&hl=ar&gl=EG&q=%D8%A5%D8%B2%D8%A7%D9%8A%20100%20%D9%85%D9%84%D9%8A%D9%88%D9%86",
-     "fetched_at": "2026-12-10T06:05:12Z"
+     "phrase": "إزاي دوري أبطال",
+     "count": 0,
+     "endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&hl=ar&gl=EG&q=%D8%A5%D8%B2%D8%A7%D9%8A%20%D8%AF%D9%88%D8%B1%D9%8A%20%D8%A3%D8%A8%D8%B7%D8%A7%D9%84",
+     "fetched_at": "2026-12-10T08:15:58Z"
     },
     {
      "form": "هل",
-     "phrase": "هل 100 مليون",
-     "count": 1,
-     "endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&hl=ar&gl=EG&q=%D9%87%D9%84%20100%20%D9%85%D9%84%D9%8A%D9%88%D9%86",
-     "fetched_at": "2026-12-10T06:05:09Z"
+     "phrase": "هل دوري أبطال",
+     "count": 2,
+     "endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&hl=ar&gl=EG&q=%D9%87%D9%84%20%D8%AF%D9%88%D8%B1%D9%8A%20%D8%A3%D8%A8%D8%B7%D8%A7%D9%84",
+     "fetched_at": "2026-12-10T08:15:54Z"
     }
    ],
    "suggest_volume": 20,
    "direction": "unknown",
-   "direction_score": 44.4,
+   "direction_score": 46.3,
    "direction_endpoint": "https://msalah3003-blip.github.io/data/trends/latest.json",
    "target_kind": "site",
    "target_channel": "tarikh-hadarat",
    "target_language": "ar",
-   "score": 44.4,
+   "score": 46.3,
    "coverage_outlets": [
-    "العربية"
+    "مونت كارلو الدولية"
    ],
    "source_url": "https://news.google.com/rss/search?q=%22%D8%AA%D8%A7%D8%B1%D9%8A%D8%AE%22%20OR%20%22%D8%AD%D8%B6%D8%A7%D8%B1%D8%A9%22%20OR%20%22history%22&hl=ar&gl=EG&ceid=EG:ar",
-   "event_age_hours": 15.5,
-   "event_date": "2026-12-09T14:35:15Z",
-   "age_days": 0.65,
+   "event_age_hours": 2.1,
+   "event_date": "2026-12-10T06:09:58Z",
+   "age_days": 0.09,
    "date_basis": "newest publication date among the signals that carried the story; the event's own date is not in the feed",
-   "decision": "queued",
-   "decision_reason": "rank 5 of 11 taken rows"
+   "decision": "publish now",
+   "decision_reason": "the freshest row free to run: 55139 median views per video in the last seven days, 2 outlet(s) on it (thin coverage), and the story itself is 0.1 days old, measured on the search phrase «دوري أبطال»"
   },
   {
-   "rank": 6,
-   "topic_id": "t-040f208614f7",
-   "payload_rank": 30,
-   "topic": "حل للآباء.. ميزة جديدة فى ساعة أبل لتتبع الأطفال والتواصل معهم دون هاتف",
-   "keyword": "جديدة",
-   "angle": "كيف انزع ميزة جديدة في انستا",
-   "angle_kind": "question",
-   "question": "كيف انزع ميزة جديدة في انستا",
+   "rank": 2,
+   "topic_id": "t-b5bf9156de05",
+   "payload_rank": 4,
+   "topic": "توقعات البورصة المصرية اليوم: إيجي إكس 30 يختبر الصبر بعد التضخم ورفع البنزين",
+   "keyword": "البورصة",
+   "angle": "the Arabic explainer is the gap",
+   "angle_kind": "gap",
+   "question": "كيف ادخل البورصة المصرية",
    "competition": {
-    "outlets_covering": 16,
+    "outlets_covering": 1,
+    "saturation": "thin"
+   },
+   "opportunity": 56.6,
+   "attention": {
+    "what": null,
+    "views": null,
+    "days": 7,
+    "endpoint": null
+   },
+   "unavailable": [
+    "suggestions: no locale completed the seed to this topic in its own script",
+    "youtube_suggest: no completion carrying the topic on the video surface",
+    "attention: no name in the headline resolved to an Arabic encyclopedia article through Wikidata"
+   ],
+   "country": "EG",
+   "language": "ar",
+   "demand_volume": 5193,
+   "demand_metric": "median views per video, uploads in the last 7 days (29 videos)",
+   "demand_endpoint": "https://www.youtube.com/results?search_query=%D8%AA%D9%88%D9%82%D8%B9%D8%A7%D8%AA%20%D8%A7%D9%84%D8%A8%D9%88%D8%B1%D8%B5%D8%A9&hl=ar&gl=EG&sp=EgIIAw%3D%3D",
+   "demand_fetched_at": "2026-12-10T08:15:37Z",
+   "demand_phrase": "توقعات البورصة",
+   "demand_scope": "story",
+   "rank_eligible": true,
+   "story_match": "the videos for this phrase carry a word that names this story: توقعات (4 of 29 videos)",
+   "standing_ok": false,
+   "property_fit": true,
+   "property_fit_verdict": "covered",
+   "property_fit_route": "ashum",
+   "property_fit_basis": "ashum carries this field",
+   "property_fit_declared": [
+    "money"
+   ],
+   "question_demand": 0,
+   "question_raw": 0,
+   "question_floor": 0,
+   "question_saturated": false,
+   "question_has_demand": false,
+   "question_formula": "raw 0 - 10 x 0 capped forms = 0",
+   "question_forms": [
+    {
+     "form": "ليه",
+     "phrase": "ليه توقعات البورصة",
+     "count": 0,
+     "endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&hl=ar&gl=EG&q=%D9%84%D9%8A%D9%87%20%D8%AA%D9%88%D9%82%D8%B9%D8%A7%D8%AA%20%D8%A7%D9%84%D8%A8%D9%88%D8%B1%D8%B5%D8%A9",
+     "fetched_at": "2026-12-10T08:15:38Z"
+    },
+    {
+     "form": "إزاي",
+     "phrase": "إزاي توقعات البورصة",
+     "count": 0,
+     "endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&hl=ar&gl=EG&q=%D8%A5%D8%B2%D8%A7%D9%8A%20%D8%AA%D9%88%D9%82%D8%B9%D8%A7%D8%AA%20%D8%A7%D9%84%D8%A8%D9%88%D8%B1%D8%B5%D8%A9",
+     "fetched_at": "2026-12-10T08:15:38Z"
+    },
+    {
+     "form": "هل",
+     "phrase": "هل توقعات البورصة",
+     "count": 0,
+     "endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&hl=ar&gl=EG&q=%D9%87%D9%84%20%D8%AA%D9%88%D9%82%D8%B9%D8%A7%D8%AA%20%D8%A7%D9%84%D8%A8%D9%88%D8%B1%D8%B5%D8%A9",
+     "fetched_at": "2026-12-10T08:15:35Z"
+    }
+   ],
+   "suggest_volume": "1000+",
+   "direction": "unknown",
+   "direction_score": 50.3,
+   "direction_endpoint": "https://msalah3003-blip.github.io/data/trends/latest.json",
+   "target_kind": "site",
+   "target_channel": "ashum",
+   "target_language": "ar",
+   "score": 50.3,
+   "coverage_outlets": [
+    "Investing.com"
+   ],
+   "source_url": "https://news.google.com/rss/search?q=%22%D8%B4%D8%B1%D8%A7%D8%A1%20%D8%A3%D8%B3%D9%87%D9%85%22%20OR%20%22%D8%A7%D9%84%D8%A8%D9%88%D8%B1%D8%B5%D8%A9%22&hl=ar&gl=EG&ceid=EG:ar",
+   "event_age_hours": 0.4,
+   "event_date": "2026-12-10T07:51:39Z",
+   "age_days": 0.02,
+   "date_basis": "newest publication date among the signals that carried the story; the event's own date is not in the feed",
+   "decision": "queued",
+   "decision_reason": "rank 2 of 10 taken rows"
+  },
+  {
+   "rank": 3,
+   "topic_id": "t-212dbcfc9022",
+   "payload_rank": 10,
+   "topic": "رحلة ابنة سورية للبحث عن والدها وسط غموض مصير آلاف المفقودين",
+   "keyword": "سورية",
+   "angle": "اكتب الشرح العربي: غطّته 12 من الجهات في 24 ساعة، والطلب 31,887 وسيط مشاهدات للفيديو في آخر 7 أيام — الفراغ في الشرح العربي مش في الخبر",
+   "angle_kind": "composed",
+   "question": "إيه اللي بيحصل في «رحلة ابنة سورية للبحث عن والدها وسط غموض مصير آلاف المفقودين» وإيه اللي لسه مش معروف؟",
+   "competition": {
+    "outlets_covering": 12,
     "saturation": "saturated"
    },
-   "opportunity": 5.1,
+   "opportunity": null,
    "attention": {
-    "what": "ساعة أبل",
-    "views": 42,
-    "days": 14,
-    "endpoint": "https://wikimedia.org/api/rest_v1/metrics/pageviews/per-article/ar.wikipedia/all-access/user/%D8%B3%D8%A7%D8%B9%D8%A9_%D8%A3%D8%A8%D9%84/daily/20261126/20261210"
+    "what": null,
+    "views": null,
+    "days": 7,
+    "endpoint": null
    },
    "unavailable": [
     "google_trends_traffic: no traffic figure for this query in the geographies read",
     "suggestions: no locale completed the seed to this topic in its own script",
-    "youtube_suggest: no completion carrying the topic on the video surface"
+    "question: no suggestion came back, so the row carries a template question",
+    "youtube_suggest: no completion carrying the topic on the video surface",
+    "attention: no name in the headline resolved to an Arabic encyclopedia article through Wikidata"
    ],
    "country": "EG",
    "language": "ar",
-   "demand_volume": 17274,
-   "demand_metric": "median views per video, uploads in the last 7 days (8 videos)",
-   "demand_endpoint": "https://www.youtube.com/results?search_query=%D9%85%D9%8A%D8%B2%D8%A9%20%D8%AC%D8%AF%D9%8A%D8%AF%D8%A9&hl=ar&gl=EG&sp=EgIIAw%3D%3D",
-   "demand_fetched_at": "2026-12-10T06:05:43Z",
-   "demand_phrase": "ميزة جديدة",
+   "demand_volume": 31887,
+   "demand_metric": "median views per video, uploads in the last 7 days (9 videos)",
+   "demand_endpoint": "https://www.youtube.com/results?search_query=%D8%A7%D8%A8%D9%86%D8%A9%20%D8%B3%D9%88%D8%B1%D9%8A%D8%A9&hl=ar&gl=EG&sp=EgIIAw%3D%3D",
+   "demand_fetched_at": "2026-12-10T08:15:49Z",
+   "demand_phrase": "ابنة سورية",
    "demand_scope": "query",
    "rank_eligible": false,
-   "story_match": "none of the 8 video titles carries a word that names this story: the number is the search phrase's, not the story's",
+   "story_match": "none of the 9 video titles carries a word that names this story: the number is the search phrase's, not the story's",
    "standing_ok": true,
-   "property_fit": null,
-   "property_fit_verdict": null,
-   "property_fit_route": null,
-   "property_fit_basis": null,
-   "property_fit_declared": null,
+   "property_fit": true,
+   "property_fit_verdict": "covered",
+   "property_fit_route": "ghumood-wa-alghaz",
+   "property_fit_basis": "ghumood-wa-alghaz carries this field",
+   "property_fit_declared": [
+    "mystery",
+    "space"
+   ],
    "question_demand": 0,
    "question_raw": 0,
    "question_floor": 0,
@@ -546,141 +334,49 @@
    "question_forms": [
     {
      "form": "ليه",
-     "phrase": "ليه ميزة جديدة",
+     "phrase": "ليه ابنة سورية",
      "count": 0,
-     "endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&hl=ar&gl=EG&q=%D9%84%D9%8A%D9%87%20%D9%85%D9%8A%D8%B2%D8%A9%20%D8%AC%D8%AF%D9%8A%D8%AF%D8%A9",
-     "fetched_at": "2026-12-10T06:05:43Z"
+     "endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&hl=ar&gl=EG&q=%D9%84%D9%8A%D9%87%20%D8%A7%D8%A8%D9%86%D8%A9%20%D8%B3%D9%88%D8%B1%D9%8A%D8%A9",
+     "fetched_at": "2026-12-10T08:15:47Z"
     },
     {
      "form": "إزاي",
-     "phrase": "إزاي ميزة جديدة",
+     "phrase": "إزاي ابنة سورية",
      "count": 0,
-     "endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&hl=ar&gl=EG&q=%D8%A5%D8%B2%D8%A7%D9%8A%20%D9%85%D9%8A%D8%B2%D8%A9%20%D8%AC%D8%AF%D9%8A%D8%AF%D8%A9",
-     "fetched_at": "2026-12-10T06:05:43Z"
+     "endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&hl=ar&gl=EG&q=%D8%A5%D8%B2%D8%A7%D9%8A%20%D8%A7%D8%A8%D9%86%D8%A9%20%D8%B3%D9%88%D8%B1%D9%8A%D8%A9",
+     "fetched_at": "2026-12-10T08:15:48Z"
     },
     {
      "form": "هل",
-     "phrase": "هل ميزة جديدة",
+     "phrase": "هل ابنة سورية",
      "count": 0,
-     "endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&hl=ar&gl=EG&q=%D9%87%D9%84%20%D9%85%D9%8A%D8%B2%D8%A9%20%D8%AC%D8%AF%D9%8A%D8%AF%D8%A9",
-     "fetched_at": "2026-12-10T06:05:43Z"
+     "endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&hl=ar&gl=EG&q=%D9%87%D9%84%20%D8%A7%D8%A8%D9%86%D8%A9%20%D8%B3%D9%88%D8%B1%D9%8A%D8%A9",
+     "fetched_at": "2026-12-10T08:15:44Z"
     }
    ],
    "suggest_volume": 20,
    "direction": "unknown",
-   "direction_score": 41.9,
+   "direction_score": 46.4,
    "direction_endpoint": "https://msalah3003-blip.github.io/data/trends/latest.json",
    "target_kind": "site",
-   "target_channel": "little-hearts-world-tv",
+   "target_channel": "ghumood-wa-alghaz",
    "target_language": "ar",
-   "score": 41.9,
+   "score": 46.4,
    "coverage_outlets": [
-    "اليوم السابع"
+    "الشرق الأوسط"
    ],
-   "source_url": "https://news.google.com/rss/search?q=%22%D8%A7%D9%84%D8%A3%D8%B7%D9%81%D8%A7%D9%84%22%20OR%20%22%D8%AA%D8%B1%D8%A8%D9%8A%D8%A9%22%20OR%20%22child%22&hl=ar&gl=EG&ceid=EG:ar",
-   "event_age_hours": 11.1,
-   "event_date": "2026-12-09T18:59:44Z",
-   "age_days": 0.46,
-   "date_basis": "newest publication date among the signals that carried the story; the event's own date is not in the feed",
-   "decision": "published",
-   "decision_reason": "already published on little-hearts-world-tv: https://little-hearts-world-tv.blogspot.com/2026/12/blog-post_130.html",
-   "published_url": "https://little-hearts-world-tv.blogspot.com/2026/12/blog-post_130.html",
-   "published_at": "2026-12-09T23:13:52Z"
-  },
-  {
-   "rank": 7,
-   "topic_id": "t-0406dd4643ed",
-   "payload_rank": 12,
-   "topic": "«BBC»: تركي آل الشيخ مستعد للاستحواذ على نادٍ إنجليزي...",
-   "keyword": "تركي",
-   "angle": "لماذا تركي ال الشيخ يلبس نظارة سوداء",
-   "angle_kind": "question",
-   "question": "لماذا تركي ال الشيخ يلبس نظارة سوداء",
-   "competition": {
-    "outlets_covering": 6,
-    "saturation": "some coverage"
-   },
-   "opportunity": 33.1,
-   "attention": {
-    "what": "تركي آل الشيخ",
-    "views": 3188,
-    "days": 14,
-    "endpoint": "https://wikimedia.org/api/rest_v1/metrics/pageviews/per-article/ar.wikipedia/all-access/user/%D8%AA%D8%B1%D9%83%D9%8A_%D8%A2%D9%84_%D8%A7%D9%84%D8%B4%D9%8A%D8%AE/daily/20261126/20261210"
-   },
-   "unavailable": [
-    "google_trends_traffic: no traffic figure for this query in the geographies read",
-    "suggestions: no locale completed the seed to this topic in its own script",
-    "youtube_suggest: no completion carrying the topic on the video surface"
-   ],
-   "country": "EG",
-   "language": "ar",
-   "demand_volume": 1583,
-   "demand_metric": "median views per video, uploads in the last 7 days (39 videos)",
-   "demand_endpoint": "https://www.youtube.com/results?search_query=bbc%20%D8%AA%D8%B1%D9%83%D9%8A&hl=ar&gl=EG&sp=EgIIAw%3D%3D",
-   "demand_fetched_at": "2026-12-10T06:05:02Z",
-   "demand_phrase": "bbc تركي",
-   "demand_scope": "query",
-   "rank_eligible": false,
-   "story_match": "none of the 39 video titles carries a word that names this story: the number is the search phrase's, not the story's",
-   "standing_ok": true,
-   "property_fit": null,
-   "property_fit_verdict": null,
-   "property_fit_route": null,
-   "property_fit_basis": null,
-   "property_fit_declared": null,
-   "question_demand": 0,
-   "question_raw": 0,
-   "question_floor": 0,
-   "question_saturated": false,
-   "question_has_demand": false,
-   "question_formula": "raw 0 - 10 x 0 capped forms = 0",
-   "question_forms": [
-    {
-     "form": "ليه",
-     "phrase": "ليه bbc تركي",
-     "count": 0,
-     "endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&hl=ar&gl=EG&q=%D9%84%D9%8A%D9%87%20bbc%20%D8%AA%D8%B1%D9%83%D9%8A",
-     "fetched_at": "2026-12-10T06:05:02Z"
-    },
-    {
-     "form": "إزاي",
-     "phrase": "إزاي bbc تركي",
-     "count": 0,
-     "endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&hl=ar&gl=EG&q=%D8%A5%D8%B2%D8%A7%D9%8A%20bbc%20%D8%AA%D8%B1%D9%83%D9%8A",
-     "fetched_at": "2026-12-10T06:05:02Z"
-    },
-    {
-     "form": "هل",
-     "phrase": "هل bbc تركي",
-     "count": 0,
-     "endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&hl=ar&gl=EG&q=%D9%87%D9%84%20bbc%20%D8%AA%D8%B1%D9%83%D9%8A",
-     "fetched_at": "2026-12-10T06:05:02Z"
-    }
-   ],
-   "suggest_volume": 20,
-   "direction": "unknown",
-   "direction_score": 45.3,
-   "direction_endpoint": "https://msalah3003-blip.github.io/data/trends/latest.json",
-   "target_kind": "site",
-   "target_channel": "english-bel-arabiyy",
-   "target_language": "ar",
-   "score": 45.3,
-   "coverage_outlets": [
-    "ngmalgmahir.com",
-    "المصري اليوم"
-   ],
-   "source_url": "https://news.google.com/rss/search?q=%22%D8%A5%D9%86%D8%AC%D9%84%D9%8A%D8%B2%D9%8A%22%20OR%20%22%D9%82%D9%88%D8%A7%D8%B9%D8%AF%20%D8%A7%D9%84%D8%A5%D9%86%D8%AC%D9%84%D9%8A%D8%B2%D9%8A%D8%A9%22%20OR%20%22english%22&hl=ar&gl=EG&ceid=EG:ar",
-   "event_age_hours": 116.2,
-   "event_date": "2026-12-05T09:53:03Z",
-   "age_days": 4.84,
+   "source_url": "https://news.google.com/rss/search?q=%22%D8%BA%D9%85%D9%88%D8%B6%22%20OR%20%22%D8%A3%D9%84%D8%BA%D8%A7%D8%B2%22%20OR%20%22mystery%22&hl=ar&gl=EG&ceid=EG:ar",
+   "event_age_hours": 43.9,
+   "event_date": "2026-12-08T12:21:50Z",
+   "age_days": 1.83,
    "date_basis": "newest publication date among the signals that carried the story; the event's own date is not in the feed",
    "decision": "queued",
-   "decision_reason": "rank 7 of 11 taken rows"
+   "decision_reason": "rank 3 of 10 taken rows"
   },
   {
-   "rank": 8,
+   "rank": 4,
    "topic_id": "t-402c80a2eefe",
-   "payload_rank": 19,
+   "payload_rank": 22,
    "topic": "حوار: مدير Quantus يشرح مخاطر تشفير الذكاء الاصطناعي وتهديدات الكم لبيتكوين",
    "keyword": "حوار",
    "angle": "the Arabic explainer is the gap",
@@ -705,20 +401,25 @@
    ],
    "country": "EG",
    "language": "ar",
-   "demand_volume": 1390,
-   "demand_metric": "median views per video, uploads in the last 7 days (40 videos)",
+   "demand_volume": 1298,
+   "demand_metric": "median views per video, uploads in the last 7 days (39 videos)",
    "demand_endpoint": "https://www.youtube.com/results?search_query=%D8%AD%D9%88%D8%A7%D8%B1%20%D9%85%D8%AF%D9%8A%D8%B1&hl=ar&gl=EG&sp=EgIIAw%3D%3D",
-   "demand_fetched_at": "2026-12-10T06:05:16Z",
+   "demand_fetched_at": "2026-12-10T08:17:12Z",
    "demand_phrase": "حوار مدير",
    "demand_scope": "query",
    "rank_eligible": false,
-   "story_match": "none of the 40 video titles carries a word that names this story: the number is the search phrase's, not the story's",
+   "story_match": "none of the 39 video titles carries a word that names this story: the number is the search phrase's, not the story's",
    "standing_ok": true,
-   "property_fit": null,
-   "property_fit_verdict": null,
-   "property_fit_route": null,
-   "property_fit_basis": null,
-   "property_fit_declared": null,
+   "property_fit": true,
+   "property_fit_verdict": "covered",
+   "property_fit_route": "mostaqbal-alalam",
+   "property_fit_basis": "mostaqbal-alalam carries this field",
+   "property_fit_declared": [
+    "ai",
+    "money",
+    "space",
+    "entertainment"
+   ],
    "question_demand": 0,
    "question_raw": 0,
    "question_floor": 0,
@@ -731,49 +432,141 @@
      "phrase": "ليه حوار مدير",
      "count": 0,
      "endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&hl=ar&gl=EG&q=%D9%84%D9%8A%D9%87%20%D8%AD%D9%88%D8%A7%D8%B1%20%D9%85%D8%AF%D9%8A%D8%B1",
-     "fetched_at": "2026-12-10T06:05:16Z"
+     "fetched_at": "2026-12-10T08:17:10Z"
     },
     {
      "form": "إزاي",
      "phrase": "إزاي حوار مدير",
      "count": 0,
      "endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&hl=ar&gl=EG&q=%D8%A5%D8%B2%D8%A7%D9%8A%20%D8%AD%D9%88%D8%A7%D8%B1%20%D9%85%D8%AF%D9%8A%D8%B1",
-     "fetched_at": "2026-12-10T06:05:16Z"
+     "fetched_at": "2026-12-10T08:17:11Z"
     },
     {
      "form": "هل",
      "phrase": "هل حوار مدير",
      "count": 0,
      "endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&hl=ar&gl=EG&q=%D9%87%D9%84%20%D8%AD%D9%88%D8%A7%D8%B1%20%D9%85%D8%AF%D9%8A%D8%B1",
-     "fetched_at": "2026-12-10T06:05:16Z"
+     "fetched_at": "2026-12-10T08:17:07Z"
     }
    ],
    "suggest_volume": 20,
    "direction": "unknown",
-   "direction_score": 43.4,
+   "direction_score": 43.8,
    "direction_endpoint": "https://msalah3003-blip.github.io/data/trends/latest.json",
    "target_kind": "site",
    "target_channel": "mostaqbal-alalam",
    "target_language": "ar",
-   "score": 43.4,
+   "score": 43.8,
    "coverage_outlets": [
     "Invezz"
    ],
    "source_url": "https://news.google.com/rss/search?q=%22%D8%B4%D8%B1%D8%AD%22%20OR%20%22%D8%A5%D8%B2%D8%A7%D9%8A%20%D8%A8%D9%8A%D8%B4%D8%AA%D8%BA%D9%84%22%20OR%20%22science%22&hl=ar&gl=EG&ceid=EG:ar",
-   "event_age_hours": 19.6,
-   "event_date": "2026-12-09T10:29:17Z",
-   "age_days": 0.82,
+   "event_age_hours": 21.8,
+   "event_date": "2026-12-09T10:29:13Z",
+   "age_days": 0.91,
    "date_basis": "newest publication date among the signals that carried the story; the event's own date is not in the feed",
    "decision": "queued",
-   "decision_reason": "rank 8 of 11 taken rows"
+   "decision_reason": "rank 4 of 10 taken rows"
   },
   {
-   "rank": 9,
+   "rank": 5,
+   "topic_id": "t-10364f24cbee",
+   "payload_rank": 9,
+   "topic": "اكتشاف أثري غامض… يعيد فتح أحد أعظم ألغاز التاريخ",
+   "keyword": "اكتشاف",
+   "angle": "ما هو اعظم اكتشاف اثري في التاريخ",
+   "angle_kind": "question",
+   "question": "ما هو اعظم اكتشاف اثري في التاريخ",
+   "competition": {
+    "outlets_covering": 3,
+    "saturation": "thin"
+   },
+   "opportunity": null,
+   "attention": {
+    "what": null,
+    "views": null,
+    "days": 7,
+    "endpoint": null
+   },
+   "unavailable": [
+    "google_trends_traffic: no traffic figure for this query in the geographies read",
+    "suggestions: no locale completed the seed to this topic in its own script",
+    "youtube_suggest: no completion carrying the topic on the video surface",
+    "attention: no name in the headline resolved to an Arabic encyclopedia article through Wikidata"
+   ],
+   "country": "EG",
+   "language": "ar",
+   "demand_volume": 374,
+   "demand_metric": "median views per video, uploads in the last 7 days (17 videos)",
+   "demand_endpoint": "https://www.youtube.com/results?search_query=%D8%A7%D9%83%D8%AA%D8%B4%D8%A7%D9%81%20%D8%A3%D8%AB%D8%B1%D9%8A&hl=ar&gl=EG&sp=EgIIAw%3D%3D",
+   "demand_fetched_at": "2026-12-10T08:15:39Z",
+   "demand_phrase": "اكتشاف أثري",
+   "demand_scope": "query",
+   "rank_eligible": false,
+   "story_match": "none of the 17 video titles carries a word that names this story: the number is the search phrase's, not the story's",
+   "standing_ok": true,
+   "property_fit": true,
+   "property_fit_verdict": "covered",
+   "property_fit_route": "tarikh-hadarat",
+   "property_fit_basis": "tarikh-hadarat carries this field",
+   "property_fit_declared": [
+    "history"
+   ],
+   "question_demand": 0,
+   "question_raw": 0,
+   "question_floor": 0,
+   "question_saturated": false,
+   "question_has_demand": false,
+   "question_formula": "raw 0 - 10 x 0 capped forms = 0",
+   "question_forms": [
+    {
+     "form": "ليه",
+     "phrase": "ليه اكتشاف أثري",
+     "count": 0,
+     "endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&hl=ar&gl=EG&q=%D9%84%D9%8A%D9%87%20%D8%A7%D9%83%D8%AA%D8%B4%D8%A7%D9%81%20%D8%A3%D8%AB%D8%B1%D9%8A",
+     "fetched_at": "2026-12-10T08:15:39Z"
+    },
+    {
+     "form": "إزاي",
+     "phrase": "إزاي اكتشاف أثري",
+     "count": 0,
+     "endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&hl=ar&gl=EG&q=%D8%A5%D8%B2%D8%A7%D9%8A%20%D8%A7%D9%83%D8%AA%D8%B4%D8%A7%D9%81%20%D8%A3%D8%AB%D8%B1%D9%8A",
+     "fetched_at": "2026-12-10T08:15:39Z"
+    },
+    {
+     "form": "هل",
+     "phrase": "هل اكتشاف أثري",
+     "count": 0,
+     "endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&hl=ar&gl=EG&q=%D9%87%D9%84%20%D8%A7%D9%83%D8%AA%D8%B4%D8%A7%D9%81%20%D8%A3%D8%AB%D8%B1%D9%8A",
+     "fetched_at": "2026-12-10T08:15:39Z"
+    }
+   ],
+   "suggest_volume": 20,
+   "direction": "unknown",
+   "direction_score": 46.5,
+   "direction_endpoint": "https://msalah3003-blip.github.io/data/trends/latest.json",
+   "target_kind": "site",
+   "target_channel": "tarikh-hadarat",
+   "target_language": "ar",
+   "score": 46.5,
+   "coverage_outlets": [
+    "صدى البلد"
+   ],
+   "source_url": "https://news.google.com/rss/search?q=%22%D8%BA%D9%85%D9%88%D8%B6%22%20OR%20%22%D8%A3%D9%84%D8%BA%D8%A7%D8%B2%22%20OR%20%22mystery%22&hl=ar&gl=EG&ceid=EG:ar",
+   "event_age_hours": 59.3,
+   "event_date": "2026-12-07T20:57:40Z",
+   "age_days": 2.47,
+   "date_basis": "newest publication date among the signals that carried the story; the event's own date is not in the feed",
+   "decision": "queued",
+   "decision_reason": "rank 5 of 10 taken rows"
+  },
+  {
+   "rank": 6,
    "topic_id": "t-c2b1b8c5a206",
-   "payload_rank": 18,
+   "payload_rank": 21,
    "topic": "«الصحة» تكشف تفاصيل مبادرة «نور صغير» للكشف المبكر وعلاج أورام الأطفال",
    "keyword": "مبادرة",
-   "angle": "اكتب الشرح العربي: غطّته 12 من الجهات في 24 ساعة، والطلب 237 وسيط مشاهدات للفيديو في آخر 7 أيام — الفراغ في الشرح العربي مش في الخبر",
+   "angle": "اكتب الشرح العربي: غطّته 12 من الجهات في 24 ساعة، والطلب 199 وسيط مشاهدات للفيديو في آخر 7 أيام — الفراغ في الشرح العربي مش في الخبر",
    "angle_kind": "composed",
    "question": "إيه اللي بيحصل في ««الصحة» تكشف تفاصيل مبادرة «نور صغير» للكشف المبكر وعلاج أورام الأطفال» وإيه اللي لسه مش معروف؟",
    "competition": {
@@ -796,20 +589,22 @@
    ],
    "country": "EG",
    "language": "ar",
-   "demand_volume": 237,
-   "demand_metric": "median views per video, uploads in the last 7 days (21 videos)",
+   "demand_volume": 199,
+   "demand_metric": "median views per video, uploads in the last 7 days (23 videos)",
    "demand_endpoint": "https://www.youtube.com/results?search_query=%D9%85%D8%A8%D8%A7%D8%AF%D8%B1%D8%A9%20%D9%86%D9%88%D8%B1&hl=ar&gl=EG&sp=EgIIAw%3D%3D",
-   "demand_fetched_at": "2026-12-10T06:05:15Z",
+   "demand_fetched_at": "2026-12-10T08:17:02Z",
    "demand_phrase": "مبادرة نور",
    "demand_scope": "query",
    "rank_eligible": false,
-   "story_match": "none of the 21 video titles carries a word that names this story: the number is the search phrase's, not the story's",
+   "story_match": "none of the 23 video titles carries a word that names this story: the number is the search phrase's, not the story's",
    "standing_ok": true,
-   "property_fit": null,
-   "property_fit_verdict": null,
-   "property_fit_route": null,
-   "property_fit_basis": null,
-   "property_fit_declared": null,
+   "property_fit": false,
+   "property_fit_verdict": "field_not_covered",
+   "property_fit_route": "little-hearts-world-tv",
+   "property_fit_basis": "little-hearts-world-tv declares kids and this row's field is health",
+   "property_fit_declared": [
+    "kids"
+   ],
    "question_demand": 0,
    "question_raw": 0,
    "question_floor": 0,
@@ -822,21 +617,21 @@
      "phrase": "ليه مبادرة نور",
      "count": 0,
      "endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&hl=ar&gl=EG&q=%D9%84%D9%8A%D9%87%20%D9%85%D8%A8%D8%A7%D8%AF%D8%B1%D8%A9%20%D9%86%D9%88%D8%B1",
-     "fetched_at": "2026-12-10T06:05:15Z"
+     "fetched_at": "2026-12-10T08:17:00Z"
     },
     {
      "form": "إزاي",
      "phrase": "إزاي مبادرة نور",
      "count": 0,
      "endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&hl=ar&gl=EG&q=%D8%A5%D8%B2%D8%A7%D9%8A%20%D9%85%D8%A8%D8%A7%D8%AF%D8%B1%D8%A9%20%D9%86%D9%88%D8%B1",
-     "fetched_at": "2026-12-10T06:05:15Z"
+     "fetched_at": "2026-12-10T08:17:00Z"
     },
     {
      "form": "هل",
      "phrase": "هل مبادرة نور",
      "count": 0,
      "endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&hl=ar&gl=EG&q=%D9%87%D9%84%20%D9%85%D8%A8%D8%A7%D8%AF%D8%B1%D8%A9%20%D9%86%D9%88%D8%B1",
-     "fetched_at": "2026-12-10T06:05:15Z"
+     "fetched_at": "2026-12-10T08:16:57Z"
     }
    ],
    "suggest_volume": 20,
@@ -851,9 +646,9 @@
     "الهيئة الوطنية للإعلام"
    ],
    "source_url": "https://news.google.com/rss/search?q=%22%D8%A7%D9%84%D8%A3%D8%B7%D9%81%D8%A7%D9%84%22%20OR%20%22%D8%AA%D8%B1%D8%A8%D9%8A%D8%A9%22%20OR%20%22child%22&hl=ar&gl=EG&ceid=EG:ar",
-   "event_age_hours": 14.5,
-   "event_date": "2026-12-09T15:35:16Z",
-   "age_days": 0.6,
+   "event_age_hours": 16.7,
+   "event_date": "2026-12-09T15:35:03Z",
+   "age_days": 0.7,
    "date_basis": "newest publication date among the signals that carried the story; the event's own date is not in the feed",
    "decision": "published",
    "decision_reason": "already published on little-hearts-world-tv: https://ulum-basita-science.blogspot.com/2026/12/blog-post_564.html",
@@ -861,16 +656,199 @@
    "published_at": "2026-12-09T22:53:45Z"
   },
   {
-   "rank": 10,
-   "topic_id": "t-ad3255404e26",
+   "rank": 7,
+   "topic_id": "t-f3f1b2c761cc",
+   "payload_rank": 18,
+   "topic": "مشاجرة بين مدرس وزوجته ومالكة محل بسبب لهو الأطفال في العياط",
+   "keyword": "مشاجرة",
+   "angle": "the Arabic explainer is the gap",
+   "angle_kind": "gap",
+   "question": "إيه اللي بيحصل في «مشاجرة بين مدرس وزوجته ومالكة محل بسبب لهو الأطفال في العياط» وإيه اللي لسه مش معروف؟",
+   "competition": {
+    "outlets_covering": 3,
+    "saturation": "thin"
+   },
+   "opportunity": 10.2,
+   "attention": {
+    "what": null,
+    "views": null,
+    "days": 7,
+    "endpoint": null
+   },
+   "unavailable": [
+    "google_trends_traffic: no traffic figure for this query in the geographies read",
+    "question: no suggestion came back, so the row carries a template question",
+    "youtube_suggest: no completion carrying the topic on the video surface",
+    "attention: no name in the headline resolved to an Arabic encyclopedia article through Wikidata"
+   ],
+   "country": "EG",
+   "language": "ar",
+   "demand_volume": 9705,
+   "demand_metric": "median views per video, uploads in the last 7 days (40 videos)",
+   "demand_endpoint": "https://www.youtube.com/results?search_query=%D9%85%D8%B4%D8%A7%D8%AC%D8%B1%D8%A9%20%D8%A8%D9%8A%D9%86&hl=ar&gl=EG&sp=EgIIAw%3D%3D",
+   "demand_fetched_at": "2026-12-10T08:16:39Z",
+   "demand_phrase": "مشاجرة بين",
+   "demand_scope": "query",
+   "rank_eligible": false,
+   "story_match": "none of the 40 video titles carries a word that names this story: the number is the search phrase's, not the story's",
+   "standing_ok": false,
+   "property_fit": true,
+   "property_fit_verdict": "covered",
+   "property_fit_route": "little-hearts-world-tv",
+   "property_fit_basis": "little-hearts-world-tv carries this field",
+   "property_fit_declared": [
+    "kids"
+   ],
+   "question_demand": 0,
+   "question_raw": 0,
+   "question_floor": 0,
+   "question_saturated": false,
+   "question_has_demand": false,
+   "question_formula": "raw 0 - 10 x 0 capped forms = 0",
+   "question_forms": [
+    {
+     "form": "ليه",
+     "phrase": "ليه مشاجرة بين",
+     "count": 0,
+     "endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&hl=ar&gl=EG&q=%D9%84%D9%8A%D9%87%20%D9%85%D8%B4%D8%A7%D8%AC%D8%B1%D8%A9%20%D8%A8%D9%8A%D9%86",
+     "fetched_at": "2026-12-10T08:16:37Z"
+    },
+    {
+     "form": "إزاي",
+     "phrase": "إزاي مشاجرة بين",
+     "count": 0,
+     "endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&hl=ar&gl=EG&q=%D8%A5%D8%B2%D8%A7%D9%8A%20%D9%85%D8%B4%D8%A7%D8%AC%D8%B1%D8%A9%20%D8%A8%D9%8A%D9%86",
+     "fetched_at": "2026-12-10T08:16:37Z"
+    },
+    {
+     "form": "هل",
+     "phrase": "هل مشاجرة بين",
+     "count": 0,
+     "endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&hl=ar&gl=EG&q=%D9%87%D9%84%20%D9%85%D8%B4%D8%A7%D8%AC%D8%B1%D8%A9%20%D8%A8%D9%8A%D9%86",
+     "fetched_at": "2026-12-10T08:16:34Z"
+    }
+   ],
+   "suggest_volume": 20,
+   "direction": "unknown",
+   "direction_score": 44.6,
+   "direction_endpoint": "https://msalah3003-blip.github.io/data/trends/latest.json",
+   "target_kind": "site",
+   "target_channel": "little-hearts-world-tv",
+   "target_language": "ar",
+   "score": 44.6,
+   "coverage_outlets": [
+    "Masrawy"
+   ],
+   "source_url": "https://news.google.com/rss/search?q=%22%D8%A7%D9%84%D8%A3%D8%B7%D9%81%D8%A7%D9%84%22%20OR%20%22%D8%AA%D8%B1%D8%A8%D9%8A%D8%A9%22%20OR%20%22child%22&hl=ar&gl=EG&ceid=EG:ar",
+   "event_age_hours": 15.5,
+   "event_date": "2026-12-09T16:46:40Z",
+   "age_days": 0.65,
+   "date_basis": "newest publication date among the signals that carried the story; the event's own date is not in the feed",
+   "decision": "queued",
+   "decision_reason": "rank 7 of 10 taken rows"
+  },
+  {
+   "rank": 8,
+   "topic_id": "t-12376e76874a",
    "payload_rank": 13,
+   "topic": "يوتيوب يطلق أداة ذكاء اصطناعي لحماية المستخدمين من مقاطع \"التزييف العميق\"",
+   "keyword": "أداة",
+   "angle": "كيف تصنع أداة ذكاء اصطناعي",
+   "angle_kind": "question",
+   "question": "كيف تصنع أداة ذكاء اصطناعي",
+   "competition": {
+    "outlets_covering": 8,
+    "saturation": "some coverage"
+   },
+   "opportunity": 6.8,
+   "attention": {
+    "what": null,
+    "views": null,
+    "days": 7,
+    "endpoint": null
+   },
+   "unavailable": [
+    "google_trends_traffic: no traffic figure for this query in the geographies read",
+    "suggestions: no locale completed the seed to this topic in its own script",
+    "attention: no name in the headline resolved to an Arabic encyclopedia article through Wikidata"
+   ],
+   "country": "EG",
+   "language": "ar",
+   "demand_volume": 9604,
+   "demand_metric": "median views per video, uploads in the last 7 days (7 videos)",
+   "demand_endpoint": "https://www.youtube.com/results?search_query=%D8%A3%D8%AF%D8%A7%D8%A9%20%D8%B0%D9%83%D8%A7%D8%A1&hl=ar&gl=EG&sp=EgIIAw%3D%3D",
+   "demand_fetched_at": "2026-12-10T08:16:17Z",
+   "demand_phrase": "أداة ذكاء",
+   "demand_scope": "query",
+   "rank_eligible": false,
+   "story_match": "none of the 7 video titles carries a word that names this story: the number is the search phrase's, not the story's",
+   "standing_ok": false,
+   "property_fit": true,
+   "property_fit_verdict": "covered",
+   "property_fit_route": "thikaa",
+   "property_fit_basis": "thikaa carries this field",
+   "property_fit_declared": [
+    "ai"
+   ],
+   "question_demand": 1,
+   "question_raw": 1,
+   "question_floor": 0,
+   "question_saturated": false,
+   "question_has_demand": true,
+   "question_formula": "raw 1 - 10 x 0 capped forms = 1",
+   "question_forms": [
+    {
+     "form": "ليه",
+     "phrase": "ليه أداة ذكاء",
+     "count": 0,
+     "endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&hl=ar&gl=EG&q=%D9%84%D9%8A%D9%87%20%D8%A3%D8%AF%D8%A7%D8%A9%20%D8%B0%D9%83%D8%A7%D8%A1",
+     "fetched_at": "2026-12-10T08:16:14Z"
+    },
+    {
+     "form": "إزاي",
+     "phrase": "إزاي أداة ذكاء",
+     "count": 0,
+     "endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&hl=ar&gl=EG&q=%D8%A5%D8%B2%D8%A7%D9%8A%20%D8%A3%D8%AF%D8%A7%D8%A9%20%D8%B0%D9%83%D8%A7%D8%A1",
+     "fetched_at": "2026-12-10T08:16:15Z"
+    },
+    {
+     "form": "هل",
+     "phrase": "هل أداة ذكاء",
+     "count": 1,
+     "endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&hl=ar&gl=EG&q=%D9%87%D9%84%20%D8%A3%D8%AF%D8%A7%D8%A9%20%D8%B0%D9%83%D8%A7%D8%A1",
+     "fetched_at": "2026-12-10T08:16:12Z"
+    }
+   ],
+   "suggest_volume": 20,
+   "direction": "unknown",
+   "direction_score": 45.7,
+   "direction_endpoint": "https://msalah3003-blip.github.io/data/trends/latest.json",
+   "target_kind": "site",
+   "target_channel": "thikaa",
+   "target_language": "ar",
+   "score": 45.7,
+   "coverage_outlets": [
+    "وكالة خبر للأنباء"
+   ],
+   "source_url": "https://news.google.com/rss/search?q=%22%D8%A3%D8%AF%D8%A7%D8%A9%20%D8%B0%D9%83%D8%A7%D8%A1%20%D8%A7%D8%B5%D8%B7%D9%86%D8%A7%D8%B9%D9%8A%22%20OR%20%22%D8%A3%D8%AF%D9%88%D8%A7%D8%AA%20AI%20%D9%85%D8%AC%D8%A7%D9%86%D9%8A%D8%A9%22%20OR%20%22%D8%A3%D8%AF%D9%88%D8%A7%D8%AA%20%D8%B0%D9%83%D8%A7%D8%A1%20%D8%A7%D8%B5%D8%B7%D9%86%D8%A7%D8%B9%D9%8A%22&hl=ar&gl=EG&ceid=EG:ar",
+   "event_age_hours": 6.4,
+   "event_date": "2026-12-10T01:52:18Z",
+   "age_days": 0.27,
+   "date_basis": "newest publication date among the signals that carried the story; the event's own date is not in the feed",
+   "decision": "queued",
+   "decision_reason": "rank 8 of 10 taken rows"
+  },
+  {
+   "rank": 9,
+   "topic_id": "t-ad3255404e26",
+   "payload_rank": 14,
    "topic": "الفيزياء تثير شكاوى طلبة الثانوية وارتياح لسهولة التاريخ",
    "keyword": "الفيزياء",
-   "angle": "اكتب الشرح العربي: غطّته 2 من الجهات في 24 ساعة، والطلب 3,066 وسيط مشاهدات للفيديو في آخر 7 أيام — الفراغ في الشرح العربي مش في الخبر",
+   "angle": "اكتب الشرح العربي: غطّته 1 من الجهات في 24 ساعة، والطلب 2,842 وسيط مشاهدات للفيديو في آخر 7 أيام — الفراغ في الشرح العربي مش في الخبر",
    "angle_kind": "composed",
    "question": "إيه اللي بيحصل في «الفيزياء تثير شكاوى طلبة الثانوية وارتياح لسهولة التاريخ» وإيه اللي لسه مش معروف؟",
    "competition": {
-    "outlets_covering": 2,
+    "outlets_covering": 1,
     "saturation": "thin"
    },
    "opportunity": null,
@@ -889,20 +867,26 @@
    ],
    "country": "EG",
    "language": "ar",
-   "demand_volume": 3066,
-   "demand_metric": "median views per video, uploads in the last 7 days (7 videos)",
+   "demand_volume": 2842,
+   "demand_metric": "median views per video, uploads in the last 7 days (8 videos)",
    "demand_endpoint": "https://www.youtube.com/results?search_query=%D8%A7%D9%84%D9%81%D9%8A%D8%B2%D9%8A%D8%A7%D8%A1%20%D8%AA%D8%AB%D9%8A%D8%B1&hl=ar&gl=EG&sp=EgIIAw%3D%3D",
-   "demand_fetched_at": "2026-12-10T06:05:03Z",
+   "demand_fetched_at": "2026-12-10T08:16:29Z",
    "demand_phrase": "الفيزياء تثير",
    "demand_scope": "query",
    "rank_eligible": false,
-   "story_match": "none of the 7 video titles carries a word that names this story: the number is the search phrase's, not the story's",
+   "story_match": "none of the 8 video titles carries a word that names this story: the number is the search phrase's, not the story's",
    "standing_ok": false,
-   "property_fit": null,
-   "property_fit_verdict": null,
-   "property_fit_route": null,
-   "property_fit_basis": null,
-   "property_fit_declared": null,
+   "property_fit": false,
+   "property_fit_verdict": "field_not_covered",
+   "property_fit_route": "ulum-basita-science",
+   "property_fit_basis": "ulum-basita-science declares science/space/health/kids/weather and this row's field is education",
+   "property_fit_declared": [
+    "science",
+    "space",
+    "health",
+    "kids",
+    "weather"
+   ],
    "question_demand": 0,
    "question_raw": 0,
    "question_floor": 0,
@@ -915,132 +899,130 @@
      "phrase": "ليه الفيزياء تثير",
      "count": 0,
      "endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&hl=ar&gl=EG&q=%D9%84%D9%8A%D9%87%20%D8%A7%D9%84%D9%81%D9%8A%D8%B2%D9%8A%D8%A7%D8%A1%20%D8%AA%D8%AB%D9%8A%D8%B1",
-     "fetched_at": "2026-12-10T06:05:03Z"
+     "fetched_at": "2026-12-10T08:16:25Z"
     },
     {
      "form": "إزاي",
      "phrase": "إزاي الفيزياء تثير",
      "count": 0,
      "endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&hl=ar&gl=EG&q=%D8%A5%D8%B2%D8%A7%D9%8A%20%D8%A7%D9%84%D9%81%D9%8A%D8%B2%D9%8A%D8%A7%D8%A1%20%D8%AA%D8%AB%D9%8A%D8%B1",
-     "fetched_at": "2026-12-10T06:05:03Z"
+     "fetched_at": "2026-12-10T08:16:25Z"
     },
     {
      "form": "هل",
      "phrase": "هل الفيزياء تثير",
      "count": 0,
      "endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&hl=ar&gl=EG&q=%D9%87%D9%84%20%D8%A7%D9%84%D9%81%D9%8A%D8%B2%D9%8A%D8%A7%D8%A1%20%D8%AA%D8%AB%D9%8A%D8%B1",
-     "fetched_at": "2026-12-10T06:05:03Z"
+     "fetched_at": "2026-12-10T08:16:22Z"
     }
    ],
    "suggest_volume": 20,
    "direction": "unknown",
-   "direction_score": 45.2,
+   "direction_score": 45.7,
    "direction_endpoint": "https://msalah3003-blip.github.io/data/trends/latest.json",
    "target_kind": "site",
    "target_channel": "ulum-basita-science",
    "target_language": "ar",
-   "score": 45.2,
+   "score": 45.7,
    "coverage_outlets": [
     "جريدة الشرق"
    ],
    "source_url": "https://news.google.com/rss/search?q=%22%D8%AA%D8%A7%D8%B1%D9%8A%D8%AE%22%20OR%20%22%D8%AD%D8%B6%D8%A7%D8%B1%D8%A9%22%20OR%20%22history%22&hl=ar&gl=EG&ceid=EG:ar",
-   "event_age_hours": 2.5,
-   "event_date": "2026-12-10T03:35:04Z",
-   "age_days": 0.1,
+   "event_age_hours": 4.7,
+   "event_date": "2026-12-10T03:34:30Z",
+   "age_days": 0.2,
    "date_basis": "newest publication date among the signals that carried the story; the event's own date is not in the feed",
    "decision": "queued",
-   "decision_reason": "rank 10 of 11 taken rows"
+   "decision_reason": "rank 9 of 10 taken rows"
   },
   {
-   "rank": 11,
-   "topic_id": "t-8f15e487db8a",
-   "payload_rank": 15,
-   "topic": "البورصة تستحدث إدارة متخصصة لتعزيز التنافسية الدولية",
-   "keyword": "متخصصة",
-   "angle": "اكتب الشرح العربي: غطّته 10 من الجهات في 24 ساعة، والطلب 157 وسيط مشاهدات للفيديو في آخر 7 أيام — الفراغ في الشرح العربي مش في الخبر",
-   "angle_kind": "composed",
-   "question": "إيه اللي بيحصل في «البورصة تستحدث إدارة متخصصة لتعزيز التنافسية الدولية» وإيه اللي لسه مش معروف؟",
+   "rank": 10,
+   "topic_id": "t-6c2684ded130",
+   "payload_rank": 20,
+   "topic": "البورصة المصرية تستحدث إدارة متخصصة لتعزيز التنافسية الدولية",
+   "keyword": "البورصة",
+   "angle": "كيف ادخل البورصة المصرية",
+   "angle_kind": "question",
+   "question": "كيف ادخل البورصة المصرية",
    "competition": {
     "outlets_covering": 10,
     "saturation": "some coverage"
    },
-   "opportunity": null,
+   "opportunity": 21.2,
    "attention": {
-    "what": null,
-    "views": null,
-    "days": 7,
-    "endpoint": null
+    "what": "البورصة المصرية",
+    "views": 67,
+    "days": 14,
+    "endpoint": "https://wikimedia.org/api/rest_v1/metrics/pageviews/per-article/ar.wikipedia/all-access/user/%D8%A7%D9%84%D8%A8%D9%88%D8%B1%D8%B5%D8%A9_%D8%A7%D9%84%D9%85%D8%B5%D8%B1%D9%8A%D8%A9/daily/20261126/20261210"
    },
    "unavailable": [
-    "google_trends_traffic: no traffic figure for this query in the geographies read",
-    "suggestions: no locale completed the seed to this topic in its own script",
-    "question: no suggestion came back, so the row carries a template question",
-    "youtube_suggest: no completion carrying the topic on the video surface",
-    "attention: no name in the headline resolved to an Arabic encyclopedia article through Wikidata"
+    "google_trends_traffic: no traffic figure for this query in the geographies read"
    ],
    "country": "EG",
    "language": "ar",
-   "demand_volume": 157,
-   "demand_metric": "median views per video, uploads in the last 7 days (5 videos)",
-   "demand_endpoint": "https://www.youtube.com/results?search_query=%D8%A5%D8%AF%D8%A7%D8%B1%D8%A9%20%D9%85%D8%AA%D8%AE%D8%B5%D8%B5%D8%A9&hl=ar&gl=EG&sp=EgIIAw%3D%3D",
-   "demand_fetched_at": "2026-12-10T06:05:04Z",
-   "demand_phrase": "إدارة متخصصة",
+   "demand_volume": 2771,
+   "demand_metric": "median views per video, uploads in the last 7 days (39 videos)",
+   "demand_endpoint": "https://www.youtube.com/results?search_query=%D8%A7%D9%84%D8%A8%D9%88%D8%B1%D8%B5%D8%A9%20%D8%A7%D9%84%D9%85%D8%B5%D8%B1%D9%8A%D8%A9&hl=ar&gl=EG&sp=EgIIAw%3D%3D",
+   "demand_fetched_at": "2026-12-10T08:16:51Z",
+   "demand_phrase": "البورصة المصرية",
    "demand_scope": "query",
    "rank_eligible": false,
-   "story_match": "none of the 5 video titles carries a word that names this story: the number is the search phrase's, not the story's",
+   "story_match": "none of the 39 video titles carries a word that names this story: the number is the search phrase's, not the story's",
    "standing_ok": false,
-   "property_fit": null,
-   "property_fit_verdict": null,
-   "property_fit_route": null,
-   "property_fit_basis": null,
-   "property_fit_declared": null,
-   "question_demand": 0,
-   "question_raw": 0,
+   "property_fit": true,
+   "property_fit_verdict": "covered",
+   "property_fit_route": "ashum",
+   "property_fit_basis": "ashum carries this field",
+   "property_fit_declared": [
+    "money"
+   ],
+   "question_demand": 19,
+   "question_raw": 19,
    "question_floor": 0,
    "question_saturated": false,
-   "question_has_demand": false,
-   "question_formula": "raw 0 - 10 x 0 capped forms = 0",
+   "question_has_demand": true,
+   "question_formula": "raw 19 - 10 x 0 capped forms = 19",
    "question_forms": [
     {
      "form": "ليه",
-     "phrase": "ليه إدارة متخصصة",
-     "count": 0,
-     "endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&hl=ar&gl=EG&q=%D9%84%D9%8A%D9%87%20%D8%A5%D8%AF%D8%A7%D8%B1%D8%A9%20%D9%85%D8%AA%D8%AE%D8%B5%D8%B5%D8%A9",
-     "fetched_at": "2026-12-10T06:05:04Z"
+     "phrase": "ليه البورصة المصرية",
+     "count": 1,
+     "endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&hl=ar&gl=EG&q=%D9%84%D9%8A%D9%87%20%D8%A7%D9%84%D8%A8%D9%88%D8%B1%D8%B5%D8%A9%20%D8%A7%D9%84%D9%85%D8%B5%D8%B1%D9%8A%D8%A9",
+     "fetched_at": "2026-12-10T08:16:52Z"
     },
     {
      "form": "إزاي",
-     "phrase": "إزاي إدارة متخصصة",
-     "count": 0,
-     "endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&hl=ar&gl=EG&q=%D8%A5%D8%B2%D8%A7%D9%8A%20%D8%A5%D8%AF%D8%A7%D8%B1%D8%A9%20%D9%85%D8%AA%D8%AE%D8%B5%D8%B5%D8%A9",
-     "fetched_at": "2026-12-10T06:05:04Z"
+     "phrase": "إزاي البورصة المصرية",
+     "count": 9,
+     "endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&hl=ar&gl=EG&q=%D8%A5%D8%B2%D8%A7%D9%8A%20%D8%A7%D9%84%D8%A8%D9%88%D8%B1%D8%B5%D8%A9%20%D8%A7%D9%84%D9%85%D8%B5%D8%B1%D9%8A%D8%A9",
+     "fetched_at": "2026-12-10T08:16:52Z"
     },
     {
      "form": "هل",
-     "phrase": "هل إدارة متخصصة",
-     "count": 0,
-     "endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&hl=ar&gl=EG&q=%D9%87%D9%84%20%D8%A5%D8%AF%D8%A7%D8%B1%D8%A9%20%D9%85%D8%AA%D8%AE%D8%B5%D8%B5%D8%A9",
-     "fetched_at": "2026-12-10T06:05:04Z"
+     "phrase": "هل البورصة المصرية",
+     "count": 9,
+     "endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&hl=ar&gl=EG&q=%D9%87%D9%84%20%D8%A7%D9%84%D8%A8%D9%88%D8%B1%D8%B5%D8%A9%20%D8%A7%D9%84%D9%85%D8%B5%D8%B1%D9%8A%D8%A9",
+     "fetched_at": "2026-12-10T08:16:53Z"
     }
    ],
-   "suggest_volume": 18,
+   "suggest_volume": 20,
    "direction": "unknown",
-   "direction_score": 44.8,
+   "direction_score": 44.1,
    "direction_endpoint": "https://msalah3003-blip.github.io/data/trends/latest.json",
    "target_kind": "site",
    "target_channel": "ashum",
    "target_language": "ar",
-   "score": 44.8,
+   "score": 44.1,
    "coverage_outlets": [
-    "جريدة البورصة"
+    "Masrawy"
    ],
    "source_url": "https://news.google.com/rss/search?q=%22%D8%B4%D8%B1%D8%A7%D8%A1%20%D8%A3%D8%B3%D9%87%D9%85%22%20OR%20%22%D8%A7%D9%84%D8%A8%D9%88%D8%B1%D8%B5%D8%A9%22&hl=ar&gl=EG&ceid=EG:ar",
-   "event_age_hours": 17.5,
-   "event_date": "2026-12-09T12:35:04Z",
-   "age_days": 0.73,
+   "event_age_hours": 19.9,
+   "event_date": "2026-12-09T12:22:53Z",
+   "age_days": 0.83,
    "date_basis": "newest publication date among the signals that carried the story; the event's own date is not in the feed",
    "decision": "queued",
-   "decision_reason": "rank 11 of 11 taken rows"
+   "decision_reason": "rank 10 of 10 taken rows"
   }
  ],
  "blocked_topics": [
@@ -1057,8 +1039,14 @@
   {
    "topic": "تحت عنوان «العلوم الأساسية وتطبيقاتها لحماية البيئة والتنمية المستدامة» كلية علوم الزقازيق تعقد مؤتمرها الدولي الحادي والعشرين",
    "channel": "ulum-basita-science",
-   "hours": 6.1,
+   "hours": 7.3,
    "since": "2026-12-10T01:03:41Z"
+  },
+  {
+   "topic": "جامعة القاهرة تفتح حوارا مع طلاب كلية العلوم حول مخاطر استفتاء الذكاء الاصطناعي",
+   "channel": "mostaqbal-alalam",
+   "hours": 4.1,
+   "since": "2026-12-10T04:14:46Z"
   }
  ],
  "strong_swapped": null
