@@ -50,12 +50,12 @@ window.OW_CONTACT = [
 
 
 
+
 /* Contact form.
- * Posts to FormSubmit, which forwards the message to the owner's inbox.
- * The address never appears in this file: the endpoint below is FormSubmit's
- * random string for this site, not an email address.
- * If the service is unreachable the visitor is told to use the buttons above,
- * so a dead endpoint costs a reply route, never a silent lost message.
+ * Posts to Web3Forms, which forwards the message to the owner's inbox. The key
+ * below is a public form id, not an address, so no email appears in this file.
+ * A submit that gets no answer in ten seconds says so plainly instead of leaving
+ * the visitor waiting on a spinner that never ends.
  */
 (function () {
   var host = document.querySelector(".contact .wrap");
@@ -67,22 +67,22 @@ window.OW_CONTACT = [
     email: "إيميلك",
     msg: "الرسالة",
     send: "ابعت",
-    fast: "محتاج رد سريع؟ ابعت واتساب أو تيليجرام من الأزرار اللي فوق.",
     sending: "بيتبعت…",
     ok: "وصلت الرسالة. هرد عليك في أقرب وقت.",
     slow: "مش متأكد إن رسالتك وصلت. لو محتاج رد سريع، ابعت واتساب أو تيليجرام من الأزرار اللي فوق.",
-    err: "الفورم مش شغال دلوقتي. استخدم واتساب أو تيليجرام من الأزرار اللي فوق."
+    err: "الفورم مش شغال دلوقتي. استخدم واتساب أو تيليجرام من الأزرار اللي فوق.",
+    fast: "محتاج رد سريع؟ ابعت واتساب أو تيليجرام من الأزرار اللي فوق."
   } : {
     legend: "Or send a message here",
     name: "Name",
     email: "Your email",
     msg: "Message",
     send: "Send",
-    fast: "Need a quick reply? Use WhatsApp or Telegram from the buttons above.",
     sending: "Sending…",
     ok: "Got it. I will reply as soon as I can.",
     slow: "Not sure your message arrived. If you need a quick reply, use WhatsApp or Telegram from the buttons above.",
-    err: "The form is not working right now. Use WhatsApp or Telegram from the buttons above."
+    err: "The form is not working right now. Use WhatsApp or Telegram from the buttons above.",
+    fast: "Need a quick reply? Use WhatsApp or Telegram from the buttons above."
   };
 
   var css = document.createElement("style");
@@ -115,7 +115,7 @@ window.OW_CONTACT = [
     '<input id="cf-email" name="email" type="email" required autocomplete="email">' +
     '<label for="cf-msg">' + L.msg + '</label>' +
     '<textarea id="cf-msg" name="message" required></textarea>' +
-    '<input class="hp" type="text" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true">' +
+    '<input class="hp" type="text" name="botcheck" tabindex="-1" autocomplete="off" aria-hidden="true">' +
     '<button type="submit">' + L.send + '</button>' +
     '<p class="cfast">' + L.fast + '</p>' +
     '<p class="cmsg" role="status" aria-live="polite"></p></fieldset>';
@@ -126,16 +126,10 @@ window.OW_CONTACT = [
 
   form.addEventListener("submit", function (ev) {
     ev.preventDefault();
-    if (form.querySelector('[name="_honey"]').value) return;
+    if (form.querySelector('[name="botcheck"]').value) return;
     out.className = "cmsg";
     out.textContent = L.sending;
     btn.disabled = true;
-    var body = {
-      name: form.name.value.trim(),
-      email: form.email.value.trim(),
-      message: form.message.value.trim(),
-      _subject: "Portfolio contact form"
-    };
     var ctl = window.AbortController ? new AbortController() : null;
     var slowTimer = setTimeout(function () {
       out.className = "cmsg err";
@@ -143,14 +137,20 @@ window.OW_CONTACT = [
       btn.disabled = false;
       if (ctl) ctl.abort();
     }, 10000);
-    fetch("https://formsubmit.co/ajax/d0d279a58adb52c1e56b42588cf633df", {
+    fetch("https://api.web3forms.com/submit", {
       method: "POST",
       headers: { "Content-Type": "application/json", "Accept": "application/json" },
-      body: JSON.stringify(body),
+      body: JSON.stringify({
+        access_key: "2a01869f-306a-48ac-be54-0918e0648393",
+        name: form.name.value.trim(),
+        email: form.email.value.trim(),
+        message: form.message.value.trim(),
+        subject: "Portfolio contact form"
+      }),
       signal: ctl ? ctl.signal : undefined
     }).then(function (r) { clearTimeout(slowTimer); return r.json(); }).then(function (d) {
       clearTimeout(slowTimer);
-      if (d && String(d.success) === "true") {
+      if (d && d.success) {
         form.reset();
         out.className = "cmsg ok";
         out.textContent = L.ok;
