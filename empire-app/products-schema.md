@@ -124,3 +124,9 @@ The real number: gross margin minus everything it costs to get one order deliver
 Fields: `scenario_low` and `scenario_high` (worst and best case with the customer paying shipping), `scenario_low_if_customer_ships`, `scenario_high_if_customer_ships`, `net_pct_low`, `net_pct_high`, the same two when we pay shipping, `break_even_price_for_15pct_net_*` (the price a sale needs to clear 15% net), `sources`, `assumptions_ar`, and `unknown_ar` for the lines that are still not measured (our own ad cost and each product's real return rate).
 
 Product level also gets `net_status` / `net_status_ar`, and `ranking_net` orders the inventory by net margin instead of gross.
+
+### `min_order_value_to_profit_*`
+
+The order value a product needs before it earns anything: `basket_egp` (the money the order must reach), `units_at_cheapest_price` (how many units that is at the cheapest observed price), `for_15pct_net_egp` (the value needed to clear 15% net). Two variants: `if_customer_ships` and `if_we_ship`. It is also copied onto each `production_plan` item and onto `hour_suggestion`.
+
+Top-level `estimates_disclaimer_ar` states in the file that the cost lines are market estimates (Jumia commission, Paymob fees, Aramex shipping, Cepack packaging, an Egypt ads benchmark and the national average return rate), not this business's measured costs, until one real order is measured.
