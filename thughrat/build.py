@@ -146,6 +146,7 @@ def head(title, desc, canon, kind="website", ld=None):
             f'<link rel="canonical" href="{canon}">\n'
             + lang_head +
             f'<meta property="og:title" content="{E(title)}"><meta property="og:type" content="{kind}">\n'
+            f'<link rel="icon" href="https://msalah3003-blip.github.io/assets/brand/favicon-32.png" sizes="32x32" type="image/png"><link rel="icon" href="https://msalah3003-blip.github.io/assets/brand/favicon-192.png" sizes="192x192" type="image/png"><link rel="apple-touch-icon" href="https://msalah3003-blip.github.io/assets/brand/favicon-180.png"><meta property="og:image" content="https://msalah3003-blip.github.io/oneworld-explained/brand/8-og-1200x630-032cd484.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">\n'
             '<meta name="theme-color" content="#14342b">\n<link rel="stylesheet" href="style.css">\n'
             '<link rel="icon" type="image/svg+xml" href="assets/brand/favicon.svg">\n'
             '<link rel="icon" type="image/png" sizes="32x32" href="assets/brand/favicon-32.png">\n'

@@ -133,6 +133,7 @@ def main():
 <meta property="og:title" content="دليل الأوراق الرسمية">
 <meta property="og:description" content="جواز السفر، الفيش، بطاقة الرقم القومي، شهادات الميلاد والوفاة، والتوكيل: الأوراق والمكان والرسم، بمصدر رسمي وتاريخ فحص.">
 <meta property="og:type" content="website">
+<link rel="icon" href="https://msalah3003-blip.github.io/assets/brand/favicon-32.png" sizes="32x32" type="image/png"><link rel="icon" href="https://msalah3003-blip.github.io/assets/brand/favicon-192.png" sizes="192x192" type="image/png"><link rel="apple-touch-icon" href="https://msalah3003-blip.github.io/assets/brand/favicon-180.png"><meta property="og:image" content="https://msalah3003-blip.github.io/oneworld-explained/brand/8-og-1200x630-032cd484.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#14342b">
 <link rel="stylesheet" href="style.css">
 </head>
