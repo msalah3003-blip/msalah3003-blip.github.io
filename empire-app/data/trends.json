@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-10T13:16:54Z",
+ "generated_at": "2026-12-10T13:17:12Z",
  "note": "one suggestion for the next hour and the rows behind it. Every number carries its endpoint and the time it was fetched. A row with no Arabic headline, or whose seed is a country or a person, is not here: the list is what the engine took, not what it saw.",
  "feed": "https://msalah3003-blip.github.io/empire-app/data/trends.json",
  "log": "https://msalah3003-blip.github.io/empire-app/data/trends-log.json",
@@ -34,71 +34,20 @@
   }
  },
  "suggestion": {
-  "decided_at": "2026-12-10T13:16:54Z",
-  "topic_id": "t-ae133953b104",
-  "what": "\"فستان الانتقام\" للأميرة ديانا يدخل التاريخ.. أغلى قطعة أزياء تُباع في مزاد علني",
-  "keyword": "للأميرة",
-  "angle": "ما هو البرج الفلكي للأميرة ديانا",
-  "angle_kind": "question",
-  "language": "ar",
-  "country": "EG",
-  "target": {
-   "kind": "site",
-   "slug": "tarikh-hadarat",
-   "language": "ar"
-  },
-  "demand": {
-   "metric": "median views per video, uploads in the last 7 days (10 videos)",
-   "value": 5620,
-   "endpoint": "https://www.youtube.com/results?search_query=%D9%84%D9%84%D8%A3%D9%85%D9%8A%D8%B1%D8%A9%20%D8%AF%D9%8A%D8%A7%D9%86%D8%A7&hl=ar&gl=EG&sp=EgIIAw%3D%3D",
-   "fetched_at": "2026-12-10T13:13:29Z",
-   "phrase": "للأميرة ديانا",
-   "scope": "story",
-   "eligible": true,
-   "match": "the videos for this phrase carry a word that names this story: فستان (4 of 10 videos), للاميره (2 of 10 videos), ديانا (6 of 10 videos)"
-  },
-  "question_demand": {
-   "value": 0,
-   "raw": 0,
-   "floor": 0,
-   "saturated": false,
-   "has_demand": false,
-   "formula": "raw 0 - 10 x 0 capped forms = 0",
-   "forms": [
-    {
-     "form": "ليه",
-     "phrase": "ليه للأميرة ديانا",
-     "count": 0,
-     "endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&hl=ar&gl=EG&q=%D9%84%D9%8A%D9%87%20%D9%84%D9%84%D8%A3%D9%85%D9%8A%D8%B1%D8%A9%20%D8%AF%D9%8A%D8%A7%D9%86%D8%A7",
-     "fetched_at": "2026-12-10T13:13:29Z"
-    },
-    {
-     "form": "إزاي",
-     "phrase": "إزاي للأميرة ديانا",
-     "count": 0,
-     "endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&hl=ar&gl=EG&q=%D8%A5%D8%B2%D8%A7%D9%8A%20%D9%84%D9%84%D8%A3%D9%85%D9%8A%D8%B1%D8%A9%20%D8%AF%D9%8A%D8%A7%D9%86%D8%A7",
-     "fetched_at": "2026-12-10T13:13:29Z"
-    },
-    {
-     "form": "هل",
-     "phrase": "هل للأميرة ديانا",
-     "count": 0,
-     "endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&hl=ar&gl=EG&q=%D9%87%D9%84%20%D9%84%D9%84%D8%A3%D9%85%D9%8A%D8%B1%D8%A9%20%D8%AF%D9%8A%D8%A7%D9%86%D8%A7",
-     "fetched_at": "2026-12-10T13:13:29Z"
-    }
-   ]
-  },
-  "direction": "unknown",
-  "why": "the row suggested since 2026-12-10T12:24:27Z was not taken, so this is a fresh row instead of a repeat: 5620 median views per video in the last seven days, 7 outlet(s) on it (some coverage coverage), and the story itself is 0.2 days old, measured on the search phrase «للأميرة ديانا»",
-  "repeat": {
-   "since": "2026-12-10T12:24:27Z",
-   "note": "the previous suggestion was not taken; a fresh row goes out this hour instead of repeating it, and the old row stays in the list"
-  },
-  "next_hour": "write and publish this story on tarikh-hadarat in ar, one piece, before the next hour's pick",
-  "event_date": "2026-12-10T07:31:30Z",
-  "age_days": 0.24,
-  "date_basis": "newest publication date among the signals that carried the story; the event's own date is not in the feed",
-  "deadline": "2026-12-10T14:16:54Z"
+  "decided_at": "2026-12-10T13:17:12Z",
+  "what": null,
+  "why": "the engine's list predates the property-fit check (10 row(s) carry no fit verdict), so nothing is suggested this hour; the next pass writes the verdict on every row",
+  "ineligible_rows": [],
+  "misfit_rows": [
+   {
+    "topic": "تحذير أممي من تراكم نفايات البطاريات عالميًا مع توسّع استخدام السيارات الكهربائية",
+    "channel": "mostaqbal-alalam",
+    "fit_route": "mostaqbal-alalam",
+    "fit_verdict": "field_not_covered",
+    "fit_basis": "mostaqbal-alalam declares ai/money/space/entertainment and this row's field is cars"
+   }
+  ],
+  "next_hour": "nothing to hand to production this hour"
  },
  "batch": [
   {
@@ -139,19 +88,6 @@
    "demand_fetched_at": "2026-12-10T13:13:40Z",
    "age_days": 2.55,
    "primary": false
-  },
-  {
-   "channel": "tarikh-hadarat",
-   "angle": "حاجة زي دي حصلت قبل كده امتى: السياق التاريخي",
-   "topic": "\"فستان الانتقام\" للأميرة ديانا يدخل التاريخ.. أغلى قطعة أزياء تُباع في مزاد علني",
-   "topic_id": "t-ae133953b104",
-   "demand_volume": 5620,
-   "demand_phrase": "للأميرة ديانا",
-   "demand_scope": "story",
-   "demand_endpoint": "https://www.youtube.com/results?search_query=%D9%84%D9%84%D8%A3%D9%85%D9%8A%D8%B1%D8%A9%20%D8%AF%D9%8A%D8%A7%D9%86%D8%A7&hl=ar&gl=EG&sp=EgIIAw%3D%3D",
-   "demand_fetched_at": "2026-12-10T13:13:29Z",
-   "age_days": 0.24,
-   "primary": true
   },
   {
    "channel": "mostaqbal-alalam",
@@ -204,6 +140,19 @@
    "demand_fetched_at": "2026-12-10T13:13:49Z",
    "age_days": 3.07,
    "primary": false
+  },
+  {
+   "channel": "tarikh-hadarat",
+   "angle": "حاجة زي دي حصلت قبل كده امتى: السياق التاريخي",
+   "topic": "تعاونية الاتحاد تعلن أكبر مشروع تطوير في تاريخ «اتحاد مول» باستثمارات تتجاوز 100 مليون درهم",
+   "topic_id": "t-891e55a7e759",
+   "demand_volume": 206,
+   "demand_phrase": "تعاونية الاتحاد",
+   "demand_scope": "story",
+   "demand_endpoint": "https://www.youtube.com/results?search_query=%D8%AA%D8%B9%D8%A7%D9%88%D9%86%D9%8A%D8%A9%20%D8%A7%D9%84%D8%A7%D8%AA%D8%AD%D8%A7%D8%AF&hl=ar&gl=EG&sp=EgIIAw%3D%3D",
+   "demand_fetched_at": "2026-12-10T13:15:04Z",
+   "age_days": 0.23,
+   "primary": true
   }
  ],
  "batch_count": 8,
@@ -823,8 +772,8 @@
    "event_date": "2026-12-10T07:31:30Z",
    "age_days": 0.24,
    "date_basis": "newest publication date among the signals that carried the story; the event's own date is not in the feed",
-   "decision": "publish now",
-   "decision_reason": "the row suggested since 2026-12-10T12:24:27Z was not taken, so this is a fresh row instead of a repeat: 5620 median views per video in the last seven days, 7 outlet(s) on it (some coverage coverage), and the story itself is 0.2 days old, measured on the search phrase «للأميرة ديانا»"
+   "decision": "queued",
+   "decision_reason": "rank 6 of 30 taken rows"
   },
   {
    "rank": 7,
@@ -3261,7 +3210,13 @@
    "since": "2026-12-10T09:26:28Z"
   }
  ],
- "strong_swapped": null,
+ "strong_swapped": {
+  "topic": "\"فستان الانتقام\" للأميرة ديانا يدخل التاريخ.. أغلى قطعة أزياء تُباع في مزاد علني",
+  "channel": "tarikh-hadarat",
+  "demand_volume": 5620,
+  "suggested_at": "2026-12-10T13:16:54Z",
+  "note": "above a thousand median views, suggested twice and not taken: this row was swapped for the next one free to run, and the owner wants to hear it"
+ },
  "health": {
   "ready_rows": 1,
   "no_ready_since": null,
