@@ -1,283 +1,615 @@
 {
- "schema": "empire.construction/1",
- "generated_at": "2026-12-10T09:52:35Z",
- "rule_ar": "مفيش رقم أو كود أو معيار إنشائي في الشاشة دي من غير مصدر رسمي متحقق. اللي مصدره مش متحقق بيقول كده صريح.",
- "counts": {
-  "disciplines": 16,
-  "verified": 15,
-  "needs_source": 0,
-  "refs": 18,
-  "no_standard": 1
- },
- "items": [
-  {
-   "id": "arch",
-   "name_ar": "العمارة",
-   "what_ar": "التصميم المعماري والمساقط والواجهات والتفاصيل.",
-   "refs": [
+  "schema": "empire.construction/1",
+  "generated_at": "2026-12-10T17:02:45Z",
+  "rule_ar": "مواصفات مرجعية ومراجعات وقوالب. ما ينفعش استخدامها كتصميم تنفيذ أو بديل لاعتماد المهندس المختص. المرجع المحلي والإصدار والملاءمة تتحدد لكل مشروع.",
+  "items": [
     {
-     "title": "ISO 6707-1:2020 — مصطلحات أعمال المباني والهندسة المدنية",
-     "issuer": "ISO",
-     "url": "https://www.iso.org/standard/77077.html",
-     "verified": true,
-     "note_ar": "الصفحة الرسمية للمعجم. هو معجم مصطلحات مش كود تصميم، فالشاشة مش بتعرض أي رقم أو بند تصميم معماري."
-    }
-   ],
-   "state": "sources_verified",
-   "note_ar": ""
-  },
-  {
-   "id": "civil",
-   "name_ar": "مدني وإنشائي",
-   "what_ar": "الخرسانة المسلحة والمنشآت الفولاذية والحمل والأحمال.",
-   "refs": [
-    {
-     "title": "ACI 318 — كود الخرسانة المسلحة",
-     "issuer": "ACI",
-     "url": "https://www.concrete.org/topicsinconcrete/topicdetail/318",
-     "verified": true,
-     "note_ar": "صفحة ACI الرسمية عن 318. النسخة والبنود نفسها مش مقروءة من هنا، فمفيش أرقام في التطبيق."
+      "id": "arch",
+      "name_ar": "عمارة",
+      "what_ar": "التصميم المعماري والمساقط والواجهات والتفاصيل.",
+      "refs": [
+        {
+          "title": "ISO · رابط مرجعي",
+          "issuer": "ISO",
+          "url": "https://www.iso.org/standard/77077.html",
+          "verified": false,
+          "note_ar": "تعذر فتح المرجع في المراجعة الحالية؛ لا نعرض رقم المعيار أو أي اشتراط منه.",
+          "checked_at": "2026-12-10T17:02:45Z",
+          "coverage_ar": "مرجع للاستدلال وليس اعتمادًا لمشروع أو إثباتًا لانطباقه محلياً."
+        }
+      ],
+      "state": "needs_source",
+      "note_ar": "",
+      "outputs_ar": [
+        "برنامج الفراغات",
+        "جدول الأبواب والشبابيك",
+        "جدول التشطيبات"
+      ],
+      "drawing_template_ids": [
+        "arch-01",
+        "arch-02",
+        "arch-03",
+        "arch-04"
+      ],
+      "review_ar": [
+        "طابق المحاور والمناسيب مع الإنشائي",
+        "راجع حركة الوصول والإخلاء حسب اشتراطات المشروع"
+      ],
+      "tools_ar": [
+        "أداة CAD أو BIM",
+        "عارض PDF"
+      ]
     },
     {
-     "title": "AISC — معهد المنشآت الفولاذية",
-     "issuer": "AISC",
-     "url": "https://www.aisc.org/",
-     "verified": true,
-     "note_ar": "الموقع الرسمي."
-    }
-   ],
-   "state": "sources_verified",
-   "note_ar": ""
-  },
-  {
-   "id": "mech",
-   "name_ar": "ميكانيكا",
-   "what_ar": "التكييف والتهوية والسباكة ومكافحة الحريق.",
-   "refs": [
-    {
-     "title": "ASHRAE — التكييف والتبريد",
-     "issuer": "ASHRAE",
-     "url": "https://www.ashrae.org/",
-     "verified": true,
-     "note_ar": "الموقع الرسمي."
-    }
-   ],
-   "state": "sources_verified",
-   "note_ar": "ASHRAE متحقق، لكن أكواد الحريق والسباكة المصرية لسه من غير مصدر متحقق."
-  },
-  {
-   "id": "elec",
-   "name_ar": "كهرباء",
-   "what_ar": "التوزيع واللوحات والإضاءة والجهد المنخفض.",
-   "refs": [
-    {
-     "title": "IEC 60364-1:2025 — التركيبات الكهربائية في المباني",
-     "issuer": "IEC",
-     "url": "https://webstore.iec.ch/en/publication/63699",
-     "verified": true,
-     "note_ar": "الصفحة الرسمية على متجر IEC. النسخة الكاملة مدفوعة، فمفيش بنود ولا مقاطع كابلات معروضة."
-    }
-   ],
-   "state": "sources_verified",
-   "note_ar": ""
-  },
-  {
-   "id": "telecom",
-   "name_ar": "اتصالات",
-   "what_ar": "الكابلات المنظمة والشبكات وغرف الاتصالات.",
-   "refs": [
-    {
-     "title": "TIA — صناعة الاتصالات",
-     "issuer": "TIA",
-     "url": "https://tiaonline.org/",
-     "verified": true,
-     "note_ar": "الموقع الرسمي."
-    }
-   ],
-   "state": "sources_verified",
-   "note_ar": ""
-  },
-  {
-   "id": "bim",
-   "name_ar": "BIM",
-   "what_ar": "نمذجة معلومات البناء وإدارة المعلومات والتنسيق بين التخصصات.",
-   "refs": [
-    {
-     "title": "ISO 19650-1:2018 — إدارة المعلومات باستخدام BIM",
-     "issuer": "ISO",
-     "url": "https://www.iso.org/standard/68078.html",
-     "verified": true,
-     "note_ar": "اتأكدت الصفحة الرسمية: العنوان بيقول إدارة المعلومات للمباني والأعمال المدنية باستخدام نمذجة معلومات البناء."
+      "id": "civil",
+      "name_ar": "مدني",
+      "what_ar": "الخرسانة المسلحة والمنشآت الفولاذية والحمل والأحمال.",
+      "refs": [
+        {
+          "title": "ACI 318 — كود الخرسانة المسلحة",
+          "issuer": "ACI",
+          "url": "https://www.concrete.org/topicsinconcrete/topicdetail/318",
+          "verified": true,
+          "note_ar": "صفحة ACI الرسمية عن 318. النسخة والبنود نفسها مش مقروءة من هنا، فمفيش أرقام في التطبيق.",
+          "checked_at": "2026-12-10T17:02:45Z",
+          "coverage_ar": "مرجع للاستدلال وليس اعتمادًا لمشروع أو إثباتًا لانطباقه محلياً."
+        },
+        {
+          "title": "AISC · رابط مرجعي",
+          "issuer": "AISC",
+          "url": "https://www.aisc.org/",
+          "verified": false,
+          "note_ar": "تعذر فتح المرجع في المراجعة الحالية؛ لا نعرض رقم المعيار أو أي اشتراط منه.",
+          "checked_at": "2026-12-10T17:02:45Z",
+          "coverage_ar": "مرجع للاستدلال وليس اعتمادًا لمشروع أو إثباتًا لانطباقه محلياً."
+        }
+      ],
+      "state": "sources_verified",
+      "note_ar": "",
+      "outputs_ar": [
+        "مذكرة أسس التصميم",
+        "حصر عناصر إنشائية",
+        "سجل فتحات وتنسيق"
+      ],
+      "drawing_template_ids": [
+        "civil-01",
+        "civil-02",
+        "civil-03",
+        "civil-04"
+      ],
+      "review_ar": [
+        "راجع الأحمال وتقرير التربة قبل الحساب",
+        "طابق التفاصيل مع نتائج التصميم واعتماد المهندس"
+      ],
+      "tools_ar": [
+        "أداة تحليل إنشائي معتمدة للمشروع",
+        "أداة CAD أو BIM"
+      ]
     },
     {
-     "title": "What Is BIM",
-     "issuer": "Autodesk",
-     "url": "https://www.autodesk.com/solutions/bim",
-     "verified": true,
-     "note_ar": "صفحة تعريفية من الشركة المنتجة لأدوات BIM."
-    }
-   ],
-   "state": "sources_verified",
-   "note_ar": ""
-  },
-  {
-   "id": "env",
-   "name_ar": "بيئة واستدامة",
-   "what_ar": "تقييم الاستدامة والمباني الخضراء والطاقة.",
-   "refs": [
-    {
-     "title": "LEED",
-     "issuer": "U.S. Green Building Council",
-     "url": "https://www.usgbc.org/leed",
-     "verified": true,
-     "note_ar": "صفحة نظام التقييم الرسمية."
+      "id": "mech",
+      "name_ar": "ميكانيكا",
+      "what_ar": "التكييف والتهوية والسباكة ومكافحة الحريق.",
+      "refs": [
+        {
+          "title": "ASHRAE · رابط مرجعي",
+          "issuer": "ASHRAE",
+          "url": "https://www.ashrae.org/",
+          "verified": false,
+          "note_ar": "تعذر فتح المرجع في المراجعة الحالية؛ لا نعرض رقم المعيار أو أي اشتراط منه.",
+          "checked_at": "2026-12-10T17:02:45Z",
+          "coverage_ar": "مرجع للاستدلال وليس اعتمادًا لمشروع أو إثباتًا لانطباقه محلياً."
+        }
+      ],
+      "state": "needs_source",
+      "note_ar": "المرجع المحلي للحريق والسباكة واختيار إصداره يحتاج تحقق للمشروع.",
+      "outputs_ar": [
+        "أسس تصميم التكييف",
+        "حصر المعدات",
+        "مخطط التحكم"
+      ],
+      "drawing_template_ids": [
+        "mech-01",
+        "mech-02",
+        "mech-03",
+        "mech-04"
+      ],
+      "review_ar": [
+        "راجع المسارات مع السقف والإنشائي",
+        "راجع مساحة خدمة المعدات وتصريف التكثيف"
+      ],
+      "tools_ar": [
+        "أداة حساب أحمال",
+        "أداة نمذجة MEP"
+      ]
     },
     {
-     "title": "EDGE Green Building Certification",
-     "issuer": "IFC",
-     "url": "https://edgebuildings.com/",
-     "verified": true,
-     "note_ar": "نظام تقييم المباني الخضراء التابع لمؤسسة التمويل الدولية."
-    }
-   ],
-   "state": "sources_verified",
-   "note_ar": ""
-  },
-  {
-   "id": "infra",
-   "name_ar": "بنية تحتية",
-   "what_ar": "الطرق والصرف والمياه والمرافق.",
-   "refs": [
+      "id": "elec",
+      "name_ar": "كهرباء",
+      "what_ar": "التوزيع واللوحات والإضاءة والجهد المنخفض.",
+      "refs": [
+        {
+          "title": "IEC 60364-1:2025 — التركيبات الكهربائية في المباني",
+          "issuer": "IEC",
+          "url": "https://webstore.iec.ch/en/publication/63699",
+          "verified": true,
+          "note_ar": "الصفحة الرسمية على متجر IEC. النسخة الكاملة مدفوعة، فمفيش بنود ولا مقاطع كابلات معروضة.",
+          "checked_at": "2026-12-10T17:02:45Z",
+          "coverage_ar": "مرجع للاستدلال وليس اعتمادًا لمشروع أو إثباتًا لانطباقه محلياً."
+        }
+      ],
+      "state": "sources_verified",
+      "note_ar": "",
+      "outputs_ar": [
+        "جدول الأحمال",
+        "جداول اللوحات والتغذية",
+        "تقرير تنسيق الحماية"
+      ],
+      "drawing_template_ids": [
+        "elec-01",
+        "elec-02",
+        "elec-03",
+        "elec-04"
+      ],
+      "review_ar": [
+        "طابق تسميات الدوائر والمعدات",
+        "راجع الحماية والتأريض بمعرفة المهندس المختص"
+      ],
+      "tools_ar": [
+        "أداة حساب كهربائي",
+        "أداة CAD أو BIM"
+      ]
+    },
     {
-     "title": "AASHTO LRFD — مواصفات تصميم الكباري، الإصدار العاشر",
-     "issuer": "AASHTO",
-     "url": "https://store.transportation.org/Item/PublicationDetail?ID=5378",
-     "verified": true,
-     "note_ar": "صفحة الإصدار الرسمية في متجر AASHTO. تغطي الكباري؛ الطرق والصرف ليهم مواصفات تانية لسه مش متحققة هنا."
-    }
-   ],
-   "state": "sources_verified",
-   "note_ar": ""
-  },
-  {
-   "id": "pm",
-   "name_ar": "إدارة مشروعات",
-   "what_ar": "العقود والجدول الزمني وإدارة التغيير.",
-   "refs": [
+      "id": "telecom",
+      "name_ar": "اتصالات",
+      "what_ar": "الكابلات المنظمة والشبكات وغرف الاتصالات.",
+      "refs": [
+        {
+          "title": "TIA · رابط مرجعي",
+          "issuer": "TIA",
+          "url": "https://tiaonline.org/",
+          "verified": false,
+          "note_ar": "تعذر فتح المرجع في المراجعة الحالية؛ لا نعرض رقم المعيار أو أي اشتراط منه.",
+          "checked_at": "2026-12-10T17:02:45Z",
+          "coverage_ar": "مرجع للاستدلال وليس اعتمادًا لمشروع أو إثباتًا لانطباقه محلياً."
+        }
+      ],
+      "state": "needs_source",
+      "note_ar": "",
+      "outputs_ar": [
+        "جدول نقاط الشبكة",
+        "جدول الكابلات",
+        "خطة اختبارات التسليم"
+      ],
+      "drawing_template_ids": [
+        "telecom-01",
+        "telecom-02",
+        "telecom-03"
+      ],
+      "review_ar": [
+        "راجع الفصل عن القوى وحدود المسار حسب المرجع المعتمد",
+        "طابق الترقيم من المخارج للرفوف"
+      ],
+      "tools_ar": [
+        "أداة رسم الشبكة",
+        "جهاز اختبار الكابلات المعتمد للمشروع"
+      ]
+    },
     {
-     "title": "FIDIC — عقود التشييد",
-     "issuer": "FIDIC",
-     "url": "https://fidic.org/",
-     "verified": true,
-     "note_ar": "الموقع الرسمي للاتحاد الدولي للمهندسين الاستشاريين."
-    }
-   ],
-   "state": "sources_verified",
-   "note_ar": ""
-  },
-  {
-   "id": "tech_office",
-   "name_ar": "مكتب فني",
-   "what_ar": "اللوحات التنفيذية وحصر الكميات والمراجعة.",
-   "refs": [
+      "id": "bim",
+      "name_ar": "BIM",
+      "what_ar": "نمذجة معلومات البناء وإدارة المعلومات والتنسيق بين التخصصات.",
+      "refs": [
+        {
+          "title": "ISO · رابط مرجعي",
+          "issuer": "ISO",
+          "url": "https://www.iso.org/standard/68078.html",
+          "verified": false,
+          "note_ar": "تعذر فتح المرجع في المراجعة الحالية؛ لا نعرض رقم المعيار أو أي اشتراط منه.",
+          "checked_at": "2026-12-10T17:02:45Z",
+          "coverage_ar": "مرجع للاستدلال وليس اعتمادًا لمشروع أو إثباتًا لانطباقه محلياً."
+        },
+        {
+          "title": "Autodesk · رابط مرجعي",
+          "issuer": "Autodesk",
+          "url": "https://www.autodesk.com/solutions/bim",
+          "verified": false,
+          "note_ar": "تعذر فتح المرجع في المراجعة الحالية؛ لا نعرض رقم المعيار أو أي اشتراط منه.",
+          "checked_at": "2026-12-10T17:02:45Z",
+          "coverage_ar": "مرجع للاستدلال وليس اعتمادًا لمشروع أو إثباتًا لانطباقه محلياً."
+        }
+      ],
+      "state": "needs_source",
+      "note_ar": "",
+      "outputs_ar": [
+        "خطة تنفيذ BIM",
+        "سجل التعارضات",
+        "سجل تسليم النماذج"
+      ],
+      "drawing_template_ids": [
+        "bim-01",
+        "bim-02"
+      ],
+      "review_ar": [
+        "راجع الإحداثيات والوحدات",
+        "لا تقفل التعارض قبل التحقق من التعديل"
+      ],
+      "tools_ar": [
+        "عارض IFC",
+        "أداة مراجعة BCF"
+      ]
+    },
     {
-     "title": "RICS NRM — قواعد القياس الجديدة",
-     "issuer": "RICS",
-     "url": "https://www.rics.org/profession-standards/rics-standards-and-guidance/sector-standards/construction-standards/nrm",
-     "verified": true,
-     "note_ar": "الصفحة الرسمية لمعايير القياس عند RICS. مفيش حصر كميات أو مقاسات في التطبيق."
-    }
-   ],
-   "state": "sources_verified",
-   "note_ar": ""
-  },
-  {
-   "id": "exec",
-   "name_ar": "تنفيذ",
-   "what_ar": "التنفيذ والجودة والتسليم.",
-   "refs": [
+      "id": "env",
+      "name_ar": "بيئي واستدامة",
+      "what_ar": "تقييم الاستدامة والمباني الخضراء والطاقة.",
+      "refs": [
+        {
+          "title": "LEED",
+          "issuer": "U.S. Green Building Council",
+          "url": "https://www.usgbc.org/leed",
+          "verified": true,
+          "note_ar": "صفحة نظام التقييم الرسمية.",
+          "checked_at": "2026-12-10T17:02:45Z",
+          "coverage_ar": "مرجع للاستدلال وليس اعتمادًا لمشروع أو إثباتًا لانطباقه محلياً."
+        },
+        {
+          "title": "EDGE Green Building Certification",
+          "issuer": "IFC",
+          "url": "https://edgebuildings.com/",
+          "verified": true,
+          "note_ar": "نظام تقييم المباني الخضراء التابع لمؤسسة التمويل الدولية.",
+          "checked_at": "2026-12-10T17:02:45Z",
+          "coverage_ar": "مرجع للاستدلال وليس اعتمادًا لمشروع أو إثباتًا لانطباقه محلياً."
+        }
+      ],
+      "state": "sources_verified",
+      "note_ar": "",
+      "outputs_ar": [
+        "سجل أهداف الأداء",
+        "تقرير الطاقة والمياه",
+        "مصفوفة الأدلة"
+      ],
+      "drawing_template_ids": [
+        "env-01",
+        "env-02"
+      ],
+      "review_ar": [
+        "حدد المرجعية المطلوبة محلياً والتعاقدية",
+        "اطلب دليل لكل ادعاء أداء"
+      ],
+      "tools_ar": [
+        "أداة محاكاة طاقة أو مياه",
+        "جدول متابعة الأدلة"
+      ]
+    },
     {
-     "title": "ISO 9001:2015 — أنظمة إدارة الجودة",
-     "issuer": "ISO",
-     "url": "https://www.iso.org/standard/62085.html",
-     "verified": true,
-     "note_ar": "الصفحة الرسمية لمعيار إدارة الجودة. مش كود تنفيذ، فمفيش معايير استلام معروضة."
-    }
-   ],
-   "state": "sources_verified",
-   "note_ar": ""
-  },
-  {
-   "id": "survey",
-   "name_ar": "مساحة",
-   "what_ar": "الرفع المساحي والتوقيع والمنايب.",
-   "refs": [
+      "id": "infra",
+      "name_ar": "بنية تحتية",
+      "what_ar": "الطرق والصرف والمياه والمرافق.",
+      "refs": [
+        {
+          "title": "AASHTO LRFD — مواصفات تصميم الكباري، الإصدار العاشر",
+          "issuer": "AASHTO",
+          "url": "https://store.transportation.org/Item/PublicationDetail?ID=5378",
+          "verified": true,
+          "note_ar": "صفحة الإصدار الرسمية في متجر AASHTO. تغطي الكباري؛ الطرق والصرف ليهم مواصفات تانية لسه مش متحققة هنا.",
+          "checked_at": "2026-12-10T17:02:45Z",
+          "coverage_ar": "مرجع للاستدلال وليس اعتمادًا لمشروع أو إثباتًا لانطباقه محلياً."
+        }
+      ],
+      "state": "sources_verified",
+      "note_ar": "",
+      "outputs_ar": [
+        "تقرير المسارات",
+        "سجل الربط مع الخدمات",
+        "حصر الشبكات"
+      ],
+      "drawing_template_ids": [
+        "infra-01",
+        "infra-02",
+        "infra-03"
+      ],
+      "review_ar": [
+        "طابق المناسيب مع الرفع والربط الخارجي",
+        "راجع تقاطعات الشبكات وموافقات المرافق"
+      ],
+      "tools_ar": [
+        "أداة نمذجة بنية تحتية",
+        "GIS"
+      ]
+    },
     {
-     "title": "ISO 17123-5:2018 — اختبار أجهزة المساحة الميداني (المحطات الشاملة)",
-     "issuer": "ISO",
-     "url": "https://www.iso.org/standard/71689.html",
-     "verified": true,
-     "note_ar": "الصفحة الرسمية. مفيش أرقام دقة معروضة في الشاشة."
-    }
-   ],
-   "state": "sources_verified",
-   "note_ar": ""
-  },
-  {
-   "id": "soil",
-   "name_ar": "ميكانيكا التربة",
-   "what_ar": "الاختبارات والتأسيس.",
-   "refs": [
+      "id": "pm",
+      "name_ar": "إدارة مشروعات",
+      "what_ar": "العقود والجدول الزمني وإدارة التغيير.",
+      "refs": [
+        {
+          "title": "FIDIC — عقود التشييد",
+          "issuer": "FIDIC",
+          "url": "https://fidic.org/",
+          "verified": true,
+          "note_ar": "الموقع الرسمي للاتحاد الدولي للمهندسين الاستشاريين.",
+          "checked_at": "2026-12-10T17:02:45Z",
+          "coverage_ar": "مرجع للاستدلال وليس اعتمادًا لمشروع أو إثباتًا لانطباقه محلياً."
+        }
+      ],
+      "state": "sources_verified",
+      "note_ar": "",
+      "outputs_ar": [
+        "خطة المشروع",
+        "برنامج التنفيذ",
+        "سجل المخاطر والتغييرات"
+      ],
+      "drawing_template_ids": [
+        "pm-01",
+        "pm-02"
+      ],
+      "review_ar": [
+        "راجع الاعتماد قبل تغيير الأساس الزمني",
+        "اربط القرارات بالمسؤول والتاريخ"
+      ],
+      "tools_ar": [
+        "أداة جدولة",
+        "سجل مستندات"
+      ]
+    },
     {
-     "title": "ASTM International — مواصفات واختبارات",
-     "issuer": "ASTM",
-     "url": "https://www.astm.org/",
-     "verified": true,
-     "note_ar": "الموقع الرسمي."
-    }
-   ],
-   "state": "sources_verified",
-   "note_ar": ""
-  },
-  {
-   "id": "interior",
-   "name_ar": "تصميم داخلي وديكور",
-   "what_ar": "التصميم الداخلي والخامات والتشطيبات.",
-   "refs": [
+      "id": "tech_office",
+      "name_ar": "مكتب فني",
+      "what_ar": "اللوحات التنفيذية وحصر الكميات والمراجعة.",
+      "refs": [
+        {
+          "title": "RICS · رابط مرجعي",
+          "issuer": "RICS",
+          "url": "https://www.rics.org/profession-standards/rics-standards-and-guidance/sector-standards/construction-standards/nrm",
+          "verified": false,
+          "note_ar": "تعذر فتح المرجع في المراجعة الحالية؛ لا نعرض رقم المعيار أو أي اشتراط منه.",
+          "checked_at": "2026-12-10T17:02:45Z",
+          "coverage_ar": "مرجع للاستدلال وليس اعتمادًا لمشروع أو إثباتًا لانطباقه محلياً."
+        }
+      ],
+      "state": "needs_source",
+      "note_ar": "",
+      "outputs_ar": [
+        "حصر ومقايسة",
+        "سجل تقديمات واعتمادات",
+        "طلبات استيضاح"
+      ],
+      "drawing_template_ids": [
+        "tech_office-01",
+        "tech_office-02"
+      ],
+      "review_ar": [
+        "اربط كل كمية بمرجع اللوحة وإصدارها",
+        "تابع الاستيضاحات قبل الإصدار"
+      ],
+      "tools_ar": [
+        "أداة حصر",
+        "عارض PDF وCAD"
+      ]
+    },
     {
-     "title": "WELL v2 — معيار البيئة الداخلية والصحة",
-     "issuer": "IWBI",
-     "url": "https://www.wellcertified.com/certification/v2/",
-     "verified": true,
-     "note_ar": "الصفحة الرسمية لمعيار WELL v2. معيار دولي للبيئة الداخلية، مش كود مصري للتشطيبات."
-    }
-   ],
-   "state": "sources_verified",
-   "note_ar": ""
-  },
-  {
-   "id": "materials",
-   "name_ar": "مواد حديثة وتكنولوجيا البناء",
-   "what_ar": "المواد الجديدة وطرق البناء.",
-   "refs": [
+      "id": "exec",
+      "name_ar": "تنفيذ",
+      "what_ar": "التنفيذ والجودة والتسليم.",
+      "refs": [
+        {
+          "title": "ISO · رابط مرجعي",
+          "issuer": "ISO",
+          "url": "https://www.iso.org/standard/62085.html",
+          "verified": false,
+          "note_ar": "تعذر فتح المرجع في المراجعة الحالية؛ لا نعرض رقم المعيار أو أي اشتراط منه.",
+          "checked_at": "2026-12-10T17:02:45Z",
+          "coverage_ar": "مرجع للاستدلال وليس اعتمادًا لمشروع أو إثباتًا لانطباقه محلياً."
+        }
+      ],
+      "state": "needs_source",
+      "note_ar": "",
+      "outputs_ar": [
+        "منهجية عمل",
+        "خطة فحص واختبار",
+        "سجل عدم المطابقة"
+      ],
+      "drawing_template_ids": [
+        "exec-01",
+        "exec-02"
+      ],
+      "review_ar": [
+        "افحص قبل تغطية الأعمال",
+        "طابق كما نُفذ بالرفع المعتمد"
+      ],
+      "tools_ar": [
+        "قائمة فحص ميدانية",
+        "سجل صور المشروع"
+      ]
+    },
     {
-     "title": "ASTM C39/C39M — مقاومة الضغط لعينات الخرسانة",
-     "issuer": "ASTM",
-     "url": "https://store.astm.org/c0039_c0039m-24.html",
-     "verified": true,
-     "note_ar": "الصفحة الرسمية لطريقة الاختبار. مفيش خلطات ولا مقاومات معروضة في الشاشة."
+      "id": "survey",
+      "name_ar": "مساحة",
+      "what_ar": "الرفع المساحي والتوقيع والمنايب.",
+      "refs": [
+        {
+          "title": "ISO · رابط مرجعي",
+          "issuer": "ISO",
+          "url": "https://www.iso.org/standard/71689.html",
+          "verified": false,
+          "note_ar": "تعذر فتح المرجع في المراجعة الحالية؛ لا نعرض رقم المعيار أو أي اشتراط منه.",
+          "checked_at": "2026-12-10T17:02:45Z",
+          "coverage_ar": "مرجع للاستدلال وليس اعتمادًا لمشروع أو إثباتًا لانطباقه محلياً."
+        }
+      ],
+      "state": "needs_source",
+      "note_ar": "",
+      "outputs_ar": [
+        "رفع قائم",
+        "سجل نقاط التحكم",
+        "تقرير توقيع ومراجعة"
+      ],
+      "drawing_template_ids": [
+        "survey-01",
+        "survey-02",
+        "survey-03"
+      ],
+      "review_ar": [
+        "وثق المرجع الإحداثي والمنسوب",
+        "راجع نقاط التحكم بقراءة مستقلة"
+      ],
+      "tools_ar": [
+        "محطة شاملة أو GNSS حسب المشروع",
+        "أداة GIS أو CAD"
+      ]
+    },
+    {
+      "id": "soil",
+      "name_ar": "ميكانيكا التربة",
+      "what_ar": "الاختبارات والتأسيس.",
+      "refs": [
+        {
+          "title": "ASTM · رابط مرجعي",
+          "issuer": "ASTM",
+          "url": "https://www.astm.org/",
+          "verified": false,
+          "note_ar": "تعذر فتح المرجع في المراجعة الحالية؛ لا نعرض رقم المعيار أو أي اشتراط منه.",
+          "checked_at": "2026-12-10T17:02:45Z",
+          "coverage_ar": "مرجع للاستدلال وليس اعتمادًا لمشروع أو إثباتًا لانطباقه محلياً."
+        }
+      ],
+      "state": "needs_source",
+      "note_ar": "",
+      "outputs_ar": [
+        "سجل الجسات",
+        "تقرير توصيات جيوتقنية",
+        "طلب اختبارات"
+      ],
+      "drawing_template_ids": [
+        "soil-01",
+        "soil-02"
+      ],
+      "review_ar": [
+        "لا تعمم النتائج خارج نطاق الجسات",
+        "اربط التوصيات بتقرير الجيوتقني المعتمد"
+      ],
+      "tools_ar": [
+        "أداة تسجيل الجسات",
+        "مختبر معتمد للمشروع"
+      ]
+    },
+    {
+      "id": "interior",
+      "name_ar": "تصميم داخلي وديكور",
+      "what_ar": "التصميم الداخلي والخامات والتشطيبات.",
+      "refs": [
+        {
+          "title": "WELL v2 — معيار البيئة الداخلية والصحة",
+          "issuer": "IWBI",
+          "url": "https://www.wellcertified.com/certification/v2/",
+          "verified": true,
+          "note_ar": "الصفحة الرسمية لمعيار WELL v2. معيار دولي للبيئة الداخلية، مش كود مصري للتشطيبات.",
+          "checked_at": "2026-12-10T17:02:45Z",
+          "coverage_ar": "مرجع للاستدلال وليس اعتمادًا لمشروع أو إثباتًا لانطباقه محلياً."
+        }
+      ],
+      "state": "sources_verified",
+      "note_ar": "",
+      "outputs_ar": [
+        "لوحة خامات وألوان",
+        "جدول الأثاث",
+        "عينات التشطيبات"
+      ],
+      "drawing_template_ids": [
+        "interior-01",
+        "interior-02",
+        "interior-03"
+      ],
+      "review_ar": [
+        "راجع العينات والإضاءة مع العميل",
+        "طابق التفاصيل مع مواقع الخدمات"
+      ],
+      "tools_ar": [
+        "أداة CAD أو نمذجة",
+        "عارض صور"
+      ]
+    },
+    {
+      "id": "materials",
+      "name_ar": "مواد حديثة وتكنولوجيا بناء",
+      "what_ar": "المواد الجديدة وطرق البناء.",
+      "refs": [
+        {
+          "title": "ASTM C39/C39M — مقاومة الضغط لعينات الخرسانة",
+          "issuer": "ASTM",
+          "url": "https://store.astm.org/c0039_c0039m-24.html",
+          "verified": true,
+          "note_ar": "الصفحة الرسمية لطريقة الاختبار. مفيش خلطات ولا مقاومات معروضة في الشاشة.",
+          "checked_at": "2026-12-10T17:02:45Z",
+          "coverage_ar": "مرجع للاستدلال وليس اعتمادًا لمشروع أو إثباتًا لانطباقه محلياً."
+        }
+      ],
+      "state": "sources_verified",
+      "note_ar": "",
+      "outputs_ar": [
+        "سجل بدائل المواد",
+        "بطاقات بيانات المورد",
+        "خطة عينات واختبارات"
+      ],
+      "drawing_template_ids": [
+        "materials-01",
+        "materials-02"
+      ],
+      "review_ar": [
+        "اطلب شهادة أو تقرير للمنتج المحدد",
+        "راجع التوافق والتوريد والصيانة قبل اعتماده"
+      ],
+      "tools_ar": [
+        "مقارنة مواصفات الموردين",
+        "سجل العينات"
+      ]
+    },
+    {
+      "id": "render",
+      "name_ar": "الريندر الواقعي",
+      "what_ar": "إخراج الصور الواقعية واللوحات.",
+      "refs": [
+        {
+          "issuer": "Blender Foundation",
+          "title": "Blender Cycles",
+          "url": "https://www.blender.org/features/rendering/",
+          "verified": true,
+          "checked_at": "2026-12-10T17:02:45Z",
+          "coverage_ar": "مرجع للأداة وليس معيار تنفيذ."
+        }
+      ],
+      "state": "no_standard",
+      "note_ar": "الريندر شغل إخراج بصري مش معيار هندسي، فمالوش مصدر معياري ومش هنخترع واحد. الشاشة بتقول كده بدل ما تدّعي مرجع.",
+      "outputs_ar": [
+        "مشهد قابل للتعديل",
+        "صور مراجعة",
+        "حزمة تسليم الرندر"
+      ],
+      "drawing_template_ids": [
+        "render-01"
+      ],
+      "review_ar": [
+        "راجع اتجاه الإضاءة والخامات والكاميرا",
+        "افصل الصورة التسويقية عن اللوحة التنفيذية"
+      ],
+      "tools_ar": [
+        "Blender Cycles"
+      ]
     }
-   ],
-   "state": "sources_verified",
-   "note_ar": ""
+  ],
+  "counts": {
+    "disciplines": 16,
+    "verified": 7,
+    "needs_source": 8,
+    "refs": 19,
+    "no_standard": 1
   },
-  {
-   "id": "render",
-   "name_ar": "ريندر واقعي",
-   "what_ar": "إخراج الصور الواقعية واللوحات.",
-   "refs": [],
-   "state": "no_standard",
-   "note_ar": "الريندر شغل إخراج بصري مش معيار هندسي، فمالوش مصدر معياري ومش هنخترع واحد. الشاشة بتقول كده بدل ما تدّعي مرجع."
+  "companions": {
+    "materials": "empire-app/data/construction/materials.json",
+    "templates": "empire-app/data/construction/drawing-templates.json",
+    "render": "empire-app/data/construction/render-workflow.json"
   }
- ]
 }
