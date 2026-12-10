@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-10T12:24:27Z",
+ "generated_at": "2026-12-10T12:31:20Z",
  "note": "one suggestion for the next hour and the rows behind it. Every number carries its endpoint and the time it was fetched. A row with no Arabic headline, or whose seed is a country or a person, is not here: the list is what the engine took, not what it saw.",
  "feed": "https://msalah3003-blip.github.io/empire-app/data/trends.json",
  "log": "https://msalah3003-blip.github.io/empire-app/data/trends-log.json",
@@ -32,71 +32,27 @@
   }
  },
  "suggestion": {
-  "decided_at": "2026-12-10T12:24:27Z",
-  "topic_id": "t-0ba629ec3854",
-  "what": "روفس: مواجهة ميلان لحظة مميزة في تاريخ سندرلاند",
-  "keyword": "مواجهة",
-  "angle": "اكتب الشرح العربي: غطّته 2 من الجهات في 24 ساعة، والطلب 136 وسيط مشاهدات للفيديو في آخر 7 أيام — الفراغ في الشرح العربي مش في الخبر",
-  "angle_kind": "composed",
-  "language": "ar",
-  "country": "EG",
-  "target": {
-   "kind": "site",
-   "slug": "tarikh-hadarat",
-   "language": "ar"
-  },
-  "demand": {
-   "metric": "median views per video, uploads in the last 7 days (18 videos)",
-   "value": 136,
-   "endpoint": "https://www.youtube.com/results?search_query=%D9%85%D9%88%D8%A7%D8%AC%D9%87%D8%A9%20%D9%85%D9%8A%D9%84%D8%A7%D9%86&hl=ar&gl=EG&sp=EgIIAw%3D%3D",
-   "fetched_at": "2026-12-10T12:14:32Z",
-   "phrase": "مواجهة ميلان",
-   "scope": "story",
-   "eligible": true,
-   "match": "the videos for this phrase carry a word that names this story: مواجهه (3 of 18 videos)"
-  },
-  "question_demand": {
-   "value": 0,
-   "raw": 0,
-   "floor": 0,
-   "saturated": false,
-   "has_demand": false,
-   "formula": "raw 0 - 10 x 0 capped forms = 0",
-   "forms": [
-    {
-     "form": "ليه",
-     "phrase": "ليه مواجهة ميلان",
-     "count": 0,
-     "endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&hl=ar&gl=EG&q=%D9%84%D9%8A%D9%87%20%D9%85%D9%88%D8%A7%D8%AC%D9%87%D8%A9%20%D9%85%D9%8A%D9%84%D8%A7%D9%86",
-     "fetched_at": "2026-12-10T12:14:30Z"
-    },
-    {
-     "form": "إزاي",
-     "phrase": "إزاي مواجهة ميلان",
-     "count": 0,
-     "endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&hl=ar&gl=EG&q=%D8%A5%D8%B2%D8%A7%D9%8A%20%D9%85%D9%88%D8%A7%D8%AC%D9%87%D8%A9%20%D9%85%D9%8A%D9%84%D8%A7%D9%86",
-     "fetched_at": "2026-12-10T12:14:30Z"
-    },
-    {
-     "form": "هل",
-     "phrase": "هل مواجهة ميلان",
-     "count": 0,
-     "endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&hl=ar&gl=EG&q=%D9%87%D9%84%20%D9%85%D9%88%D8%A7%D8%AC%D9%87%D8%A9%20%D9%85%D9%8A%D9%84%D8%A7%D9%86",
-     "fetched_at": "2026-12-10T12:14:27Z"
-    }
-   ]
-  },
-  "direction": "unknown",
-  "why": "the row suggested since 2026-12-10T12:19:29Z was not taken, so this is a fresh row instead of a repeat: 136 median views per video in the last seven days, 2 outlet(s) on it (thin coverage), and the story itself is 0.0 days old, measured on the search phrase «مواجهة ميلان»",
-  "repeat": {
-   "since": "2026-12-10T12:19:29Z",
-   "note": "the previous suggestion was not taken; a fresh row goes out this hour instead of repeating it, and the old row stays in the list"
-  },
-  "next_hour": "write and publish this story on tarikh-hadarat in ar, one piece, before the next hour's pick",
-  "event_date": "2026-12-10T11:20:34Z",
-  "age_days": 0.04,
-  "date_basis": "newest publication date among the signals that carried the story; the event's own date is not in the feed",
-  "deadline": "2026-12-10T13:24:27Z"
+  "decided_at": "2026-12-10T12:31:20Z",
+  "what": null,
+  "why": "مفيش اقتراح: 27 row(s) are free to run and none passes all four gates (4 carry a single outlet; 3 have no article page, only the search feed that found them). They stay in the feed with their phrase and number, and nothing is suggested this hour; 2 more row(s) name a story the estate does not publish: mostaqbal-alalam: field_not_covered (mostaqbal-alalam declares ai/money/space/entertainment and this row's field is cars); arabic-animal-world-ar: field_not_covered (arabic-animal-world-ar declares science and this row's field is money)",
+  "ineligible_rows": [],
+  "misfit_rows": [
+   {
+    "topic": "تحذير أممي من تراكم نفايات البطاريات عالميًا مع توسّع استخدام السيارات الكهربائية",
+    "channel": "mostaqbal-alalam",
+    "fit_route": "mostaqbal-alalam",
+    "fit_verdict": "field_not_covered",
+    "fit_basis": "mostaqbal-alalam declares ai/money/space/entertainment and this row's field is cars"
+   },
+   {
+    "topic": "أغنى 5 حيوانات في العالم بالوراثة.. وصايا بملايين الدولارات",
+    "channel": "arabic-animal-world-ar",
+    "fit_route": "arabic-animal-world-ar",
+    "fit_verdict": "field_not_covered",
+    "fit_basis": "arabic-animal-world-ar declares science and this row's field is money"
+   }
+  ],
+  "next_hour": "nothing to hand to production this hour"
  },
  "batch": [
   {
@@ -154,14 +110,27 @@
   {
    "channel": "thikaa",
    "angle": "الأداة نفسها: بتعمل إيه وإزاي تستخدمها بالعربي",
-   "topic": "جامعة القاهرة تفتح حوارا مع طلاب كلية العلوم حول مخاطر استفتاء الذكاء الاصطناعي",
-   "topic_id": "t-5f98aae9fee2",
-   "demand_volume": 236,
-   "demand_phrase": "جامعة القاهرة",
+   "topic": "في 5 ساعات.. الذكاء الاصطناعي يكشف عالما خفيا وراء نبتون",
+   "topic_id": "t-fb7ea67d3e48",
+   "demand_volume": 2334,
+   "demand_phrase": "ساعات يكشف",
    "demand_scope": "story",
-   "demand_endpoint": "https://www.youtube.com/results?search_query=%D8%AC%D8%A7%D9%85%D8%B9%D8%A9%20%D8%A7%D9%84%D9%82%D8%A7%D9%87%D8%B1%D8%A9&hl=ar&gl=EG&sp=EgIIAw%3D%3D",
-   "demand_fetched_at": "2026-12-10T12:13:55Z",
-   "age_days": 3.03,
+   "demand_endpoint": "https://www.youtube.com/results?search_query=%D8%B3%D8%A7%D8%B9%D8%A7%D8%AA%20%D9%8A%D9%83%D8%B4%D9%81&hl=ar&gl=EG&sp=EgIIAw%3D%3D",
+   "demand_fetched_at": "2026-12-10T12:15:44Z",
+   "age_days": 0.94,
+   "primary": false
+  },
+  {
+   "channel": "thughrat",
+   "angle": "الثغرة: إيه اللي اتكشف وإيه اللي يتعمل",
+   "topic": "في 5 ساعات.. الذكاء الاصطناعي يكشف عالما خفيا وراء نبتون",
+   "topic_id": "t-fb7ea67d3e48",
+   "demand_volume": 2334,
+   "demand_phrase": "ساعات يكشف",
+   "demand_scope": "story",
+   "demand_endpoint": "https://www.youtube.com/results?search_query=%D8%B3%D8%A7%D8%B9%D8%A7%D8%AA%20%D9%8A%D9%83%D8%B4%D9%81&hl=ar&gl=EG&sp=EgIIAw%3D%3D",
+   "demand_fetched_at": "2026-12-10T12:15:44Z",
+   "age_days": 0.94,
    "primary": false
   },
   {
@@ -176,19 +145,6 @@
    "demand_fetched_at": "2026-12-10T12:13:55Z",
    "age_days": 3.03,
    "primary": true
-  },
-  {
-   "channel": "thughrat",
-   "angle": "الثغرة: إيه اللي اتكشف وإيه اللي يتعمل",
-   "topic": "جامعة القاهرة تفتح حوارا مع طلاب كلية العلوم حول مخاطر استفتاء الذكاء الاصطناعي",
-   "topic_id": "t-5f98aae9fee2",
-   "demand_volume": 236,
-   "demand_phrase": "جامعة القاهرة",
-   "demand_scope": "story",
-   "demand_endpoint": "https://www.youtube.com/results?search_query=%D8%AC%D8%A7%D9%85%D8%B9%D8%A9%20%D8%A7%D9%84%D9%82%D8%A7%D9%87%D8%B1%D8%A9&hl=ar&gl=EG&sp=EgIIAw%3D%3D",
-   "demand_fetched_at": "2026-12-10T12:13:55Z",
-   "age_days": 3.03,
-   "primary": false
   }
  ],
  "batch_count": 7,
@@ -300,6 +256,7 @@
     "اليوم السابع"
    ],
    "source_url": "https://news.google.com/rss/search?q=%22%D8%B9%D9%84%D9%88%D9%85%22%20OR%20%22%D9%81%D9%8A%D8%B2%D9%8A%D8%A7%D8%A1%22%20OR%20%22science%22&hl=ar&gl=EG&ceid=EG:ar",
+   "source_url_kind": "feed",
    "event_age_hours": 72.7,
    "event_date": "2026-12-07T11:31:57Z",
    "age_days": 3.03,
@@ -415,6 +372,7 @@
     "الجزيرة نت"
    ],
    "source_url": "https://news.google.com/rss/search?q=%22%D8%B9%D9%84%D9%88%D9%85%22%20OR%20%22%D9%81%D9%8A%D8%B2%D9%8A%D8%A7%D8%A1%22%20OR%20%22science%22&hl=ar&gl=EG&ceid=EG:ar",
+   "source_url_kind": "feed",
    "event_age_hours": 22.5,
    "event_date": "2026-12-09T13:45:46Z",
    "age_days": 0.94,
@@ -512,6 +470,7 @@
     "عرب 48"
    ],
    "source_url": "https://news.google.com/rss/search?q=%22%D8%B9%D9%84%D9%88%D9%85%22%20OR%20%22%D9%81%D9%8A%D8%B2%D9%8A%D8%A7%D8%A1%22%20OR%20%22science%22&hl=ar&gl=EG&ceid=EG:ar",
+   "source_url_kind": "feed",
    "event_age_hours": 22.3,
    "event_date": "2026-12-09T13:56:54Z",
    "age_days": 0.93,
@@ -613,12 +572,13 @@
     "Premier League"
    ],
    "source_url": "https://news.google.com/rss/search?q=%22%D8%AA%D8%A7%D8%B1%D9%8A%D8%AE%22%20OR%20%22%D8%AD%D8%B6%D8%A7%D8%B1%D8%A9%22%20OR%20%22history%22&hl=ar&gl=EG&ceid=EG:ar",
+   "source_url_kind": "feed",
    "event_age_hours": 0.9,
    "event_date": "2026-12-10T11:20:34Z",
    "age_days": 0.04,
    "date_basis": "newest publication date among the signals that carried the story; the event's own date is not in the feed",
-   "decision": "publish now",
-   "decision_reason": "the row suggested since 2026-12-10T12:19:29Z was not taken, so this is a fresh row instead of a repeat: 136 median views per video in the last seven days, 2 outlet(s) on it (thin coverage), and the story itself is 0.0 days old, measured on the search phrase «مواجهة ميلان»"
+   "decision": "queued",
+   "decision_reason": "rank 4 of 28 taken rows"
   },
   {
    "rank": 5,
@@ -730,6 +690,7 @@
     "الإمارات اليوم"
    ],
    "source_url": "https://news.google.com/rss/search?q=%22%D8%B9%D9%84%D9%88%D9%85%22%20OR%20%22%D9%81%D9%8A%D8%B2%D9%8A%D8%A7%D8%A1%22%20OR%20%22science%22&hl=ar&gl=EG&ceid=EG:ar",
+   "source_url_kind": "feed",
    "event_age_hours": 60.2,
    "event_date": "2026-12-08T00:01:19Z",
    "age_days": 2.51,
@@ -836,6 +797,7 @@
     "العربية"
    ],
    "source_url": "https://news.google.com/rss/search?q=%22%D8%AD%D9%8A%D9%88%D8%A7%D9%86%D8%A7%D8%AA%22%20OR%20%22%D8%B9%D8%A7%D9%84%D9%85%20%D8%A7%D9%84%D8%AD%D9%8A%D9%88%D8%A7%D9%86%22%20OR%20%22animal%22&hl=ar&gl=EG&ceid=EG:ar",
+   "source_url_kind": "feed",
    "event_age_hours": 103.0,
    "event_date": "2026-12-06T05:16:49Z",
    "age_days": 4.29,
@@ -935,6 +897,7 @@
     "CNN Arabic"
    ],
    "source_url": "https://news.google.com/rss/search?q=%22%D8%AA%D8%A7%D8%B1%D9%8A%D8%AE%22%20OR%20%22%D8%AD%D8%B6%D8%A7%D8%B1%D8%A9%22%20OR%20%22history%22&hl=ar&gl=EG&ceid=EG:ar",
+   "source_url_kind": "feed",
    "event_age_hours": 4.7,
    "event_date": "2026-12-10T07:31:09Z",
    "age_days": 0.2,
@@ -1036,6 +999,7 @@
     "إرم بزنس"
    ],
    "source_url": "https://news.google.com/rss/search?q=%22%D8%AA%D8%A7%D8%B1%D9%8A%D8%AE%22%20OR%20%22%D8%AD%D8%B6%D8%A7%D8%B1%D8%A9%22%20OR%20%22history%22&hl=ar&gl=EG&ceid=EG:ar",
+   "source_url_kind": "feed",
    "event_age_hours": 7.4,
    "event_date": "2026-12-10T04:48:49Z",
    "age_days": 0.31,
@@ -1135,6 +1099,7 @@
     "Zawya"
    ],
    "source_url": "https://news.google.com/rss?hl=ar&gl=AE&ceid=AE:ar",
+   "source_url_kind": "feed",
    "event_age_hours": 4.6,
    "event_date": "2026-12-10T07:39:55Z",
    "age_days": 0.19,
@@ -1251,6 +1216,7 @@
     "CNN Arabic"
    ],
    "source_url": "https://news.google.com/rss/search?q=%22%D8%AA%D9%82%D9%86%D9%8A%D8%A9%22%20OR%20%22%D8%B0%D9%83%D8%A7%D8%A1%20%D8%A7%D8%B5%D8%B7%D9%86%D8%A7%D8%B9%D9%8A%22&hl=ar&gl=EG&ceid=EG:ar",
+   "source_url_kind": "feed",
    "event_age_hours": 2.9,
    "event_date": "2026-12-10T09:18:59Z",
    "age_days": 0.12,
@@ -1362,6 +1328,7 @@
     "المصري اليوم"
    ],
    "source_url": "https://news.google.com/rss/search?q=%22%D8%B9%D9%84%D9%88%D9%85%22%20OR%20%22%D9%81%D9%8A%D8%B2%D9%8A%D8%A7%D8%A1%22%20OR%20%22science%22&hl=ar&gl=EG&ceid=EG:ar",
+   "source_url_kind": "feed",
    "event_age_hours": 50.3,
    "event_date": "2026-12-08T09:57:04Z",
    "age_days": 2.1,
@@ -1477,6 +1444,7 @@
     "Invezz"
    ],
    "source_url": "https://news.google.com/rss/search?q=%22%D8%B4%D8%B1%D8%AD%22%20OR%20%22%D8%A5%D8%B2%D8%A7%D9%8A%20%D8%A8%D9%8A%D8%B4%D8%AA%D8%BA%D9%84%22%20OR%20%22science%22&hl=ar&gl=EG&ceid=EG:ar",
+   "source_url_kind": "feed",
    "event_age_hours": 25.7,
    "event_date": "2026-12-09T10:31:49Z",
    "age_days": 1.07,
@@ -1571,6 +1539,7 @@
     "حفريات"
    ],
    "source_url": "https://news.google.com/rss/search?q=%22%D8%A7%D9%84%D8%A3%D8%B7%D9%81%D8%A7%D9%84%22%20OR%20%22%D8%AA%D8%B1%D8%A8%D9%8A%D8%A9%22%20OR%20%22child%22&hl=ar&gl=EG&ceid=EG:ar",
+   "source_url_kind": "feed",
    "event_age_hours": 1.4,
    "event_date": "2026-12-10T10:53:10Z",
    "age_days": 0.06,
@@ -1674,6 +1643,7 @@
     "سكاي نيوز عربية"
    ],
    "source_url": "https://news.google.com/rss/search?q=%22%D9%85%D8%B3%D8%AA%D9%82%D8%A8%D9%84%22%20OR%20%22%D8%AA%D9%82%D9%86%D9%8A%D8%A9%22%20OR%20%22artificial%20intelligence%22&hl=ar&gl=EG&ceid=EG:ar",
+   "source_url_kind": "feed",
    "event_age_hours": 2.3,
    "event_date": "2026-12-10T09:56:13Z",
    "age_days": 0.1,
@@ -1781,6 +1751,7 @@
     "اليوم السابع"
    ],
    "source_url": "https://news.google.com/rss/search?q=%22%D8%A7%D9%84%D8%A3%D8%B7%D9%81%D8%A7%D9%84%22%20OR%20%22%D8%AA%D8%B1%D8%A8%D9%8A%D8%A9%22%20OR%20%22child%22&hl=ar&gl=EG&ceid=EG:ar",
+   "source_url_kind": "feed",
    "event_age_hours": 1.2,
    "event_date": "2026-12-10T11:01:30Z",
    "age_days": 0.05,
@@ -1882,6 +1853,7 @@
     "جريدة الراية"
    ],
    "source_url": "https://news.google.com/rss/search?q=%22%D8%B9%D9%84%D9%88%D9%85%22%20OR%20%22%D9%81%D9%8A%D8%B2%D9%8A%D8%A7%D8%A1%22%20OR%20%22science%22&hl=ar&gl=EG&ceid=EG:ar",
+   "source_url_kind": "feed",
    "event_age_hours": 28.0,
    "event_date": "2026-12-09T08:12:39Z",
    "age_days": 1.17,
@@ -1981,6 +1953,7 @@
     "بوابة الشروق"
    ],
    "source_url": "https://news.google.com/rss/search?q=%22%D8%AD%D9%8A%D9%88%D8%A7%D9%86%D8%A7%D8%AA%22%20OR%20%22%D8%B9%D8%A7%D9%84%D9%85%20%D8%A7%D9%84%D8%AD%D9%8A%D9%88%D8%A7%D9%86%22%20OR%20%22animal%22&hl=ar&gl=EG&ceid=EG:ar",
+   "source_url_kind": "feed",
    "event_age_hours": 3.3,
    "event_date": "2026-12-10T08:54:20Z",
    "age_days": 0.14,
@@ -2082,6 +2055,7 @@
     "Vietnam.vn"
    ],
    "source_url": "https://news.google.com/rss/search?q=%22%D8%A5%D9%86%D8%AC%D9%84%D9%8A%D8%B2%D9%8A%22%20OR%20%22%D9%82%D9%88%D8%A7%D8%B9%D8%AF%20%D8%A7%D9%84%D8%A5%D9%86%D8%AC%D9%84%D9%8A%D8%B2%D9%8A%D8%A9%22%20OR%20%22english%22&hl=ar&gl=EG&ceid=EG:ar",
+   "source_url_kind": "feed",
    "event_age_hours": 24.9,
    "event_date": "2026-12-09T11:22:59Z",
    "age_days": 1.04,
@@ -2191,6 +2165,7 @@
     "بوابة الشروق"
    ],
    "source_url": "https://news.google.com/rss/search?q=%22%D9%87%D9%86%D8%AF%D8%B3%D8%A9%22%20OR%20%22%D8%B9%D9%85%D8%A7%D8%B1%D8%A9%22%20OR%20%22architecture%22&hl=ar&gl=EG&ceid=EG:ar",
+   "source_url_kind": "feed",
    "event_age_hours": 32.6,
    "event_date": "2026-12-09T03:39:25Z",
    "age_days": 1.36,
@@ -2291,6 +2266,7 @@
     "الجزيرة نت"
    ],
    "source_url": "https://news.google.com/rss/search?q=%22%D8%AA%D8%A7%D8%B1%D9%8A%D8%AE%22%20OR%20%22%D8%AD%D8%B6%D8%A7%D8%B1%D8%A9%22%20OR%20%22history%22&hl=ar&gl=EG&ceid=EG:ar",
+   "source_url_kind": "feed",
    "event_age_hours": 5.6,
    "event_date": "2026-12-10T06:36:28Z",
    "age_days": 0.23,
@@ -2392,6 +2368,7 @@
     "جريدة البورصة"
    ],
    "source_url": "https://news.google.com/rss/search?q=%22%D8%B4%D8%B1%D8%A7%D8%A1%20%D8%A3%D8%B3%D9%87%D9%85%22%20OR%20%22%D8%A7%D9%84%D8%A8%D9%88%D8%B1%D8%B5%D8%A9%22&hl=ar&gl=EG&ceid=EG:ar",
+   "source_url_kind": "feed",
    "event_age_hours": 4.6,
    "event_date": "2026-12-10T07:40:17Z",
    "age_days": 0.19,
@@ -2499,6 +2476,7 @@
     "جريدة البورصة"
    ],
    "source_url": "https://news.google.com/rss/search?q=%22%D8%B4%D8%B1%D8%A7%D8%A1%20%D8%A3%D8%B3%D9%87%D9%85%22%20OR%20%22%D8%A7%D9%84%D8%A8%D9%88%D8%B1%D8%B5%D8%A9%22&hl=ar&gl=EG&ceid=EG:ar",
+   "source_url_kind": "feed",
    "event_age_hours": 1.0,
    "event_date": "2026-12-10T11:14:23Z",
    "age_days": 0.04,
@@ -2606,6 +2584,7 @@
     "جريدة البورصة"
    ],
    "source_url": "https://news.google.com/rss/search?q=%22%D8%B4%D8%B1%D8%A7%D8%A1%20%D8%A3%D8%B3%D9%87%D9%85%22%20OR%20%22%D8%A7%D9%84%D8%A8%D9%88%D8%B1%D8%B5%D8%A9%22&hl=ar&gl=EG&ceid=EG:ar",
+   "source_url_kind": "feed",
    "event_age_hours": 16.6,
    "event_date": "2026-12-09T19:39:14Z",
    "age_days": 0.69,
@@ -2709,6 +2688,7 @@
     "جريدة المال"
    ],
    "source_url": "https://news.google.com/rss/search?q=%22%D8%B4%D8%B1%D8%A7%D8%A1%20%D8%A3%D8%B3%D9%87%D9%85%22%20OR%20%22%D8%A7%D9%84%D8%A8%D9%88%D8%B1%D8%B5%D8%A9%22&hl=ar&gl=EG&ceid=EG:ar",
+   "source_url_kind": "feed",
    "event_age_hours": 3.4,
    "event_date": "2026-12-10T08:52:23Z",
    "age_days": 0.14,
@@ -2822,6 +2802,7 @@
     "اليوم السابع"
    ],
    "source_url": "https://news.google.com/rss/search?q=%22%D9%87%D9%86%D8%AF%D8%B3%D8%A9%22%20OR%20%22%D8%B9%D9%85%D8%A7%D8%B1%D8%A9%22%20OR%20%22architecture%22&hl=ar&gl=EG&ceid=EG:ar",
+   "source_url_kind": "feed",
    "event_age_hours": 38.6,
    "event_date": "2026-12-08T21:40:33Z",
    "age_days": 1.61,
@@ -2929,6 +2910,7 @@
     "مباشر"
    ],
    "source_url": "https://news.google.com/rss/search?q=%22%D8%B4%D8%B1%D8%A7%D8%A1%20%D8%A3%D8%B3%D9%87%D9%85%22%20OR%20%22%D8%A7%D9%84%D8%A8%D9%88%D8%B1%D8%B5%D8%A9%22&hl=ar&gl=EG&ceid=EG:ar",
+   "source_url_kind": "feed",
    "event_age_hours": 4.0,
    "event_date": "2026-12-10T08:17:19Z",
    "age_days": 0.17,
@@ -3033,6 +3015,7 @@
     "سولارابيك"
    ],
    "source_url": "https://news.google.com/rss/search?q=%22%D9%85%D8%B3%D8%AA%D9%82%D8%A8%D9%84%22%20OR%20%22%D8%AA%D9%82%D9%86%D9%8A%D8%A9%22%20OR%20%22artificial%20intelligence%22&hl=ar&gl=EG&ceid=EG:ar",
+   "source_url_kind": "feed",
    "event_age_hours": 1.7,
    "event_date": "2026-12-10T10:33:35Z",
    "age_days": 0.07,
@@ -3139,6 +3122,7 @@
     "شبكة تواصل الإخبارية"
    ],
    "source_url": "https://news.google.com/rss/search?q=%22%D9%87%D9%86%D8%AF%D8%B3%D8%A9%22%20OR%20%22%D8%B9%D9%85%D8%A7%D8%B1%D8%A9%22%20OR%20%22architecture%22&hl=ar&gl=EG&ceid=EG:ar",
+   "source_url_kind": "feed",
    "event_age_hours": 23.5,
    "event_date": "2026-12-09T12:44:44Z",
    "age_days": 0.98,
@@ -3161,45 +3145,45 @@
   {
    "topic": "تحت عنوان «العلوم الأساسية وتطبيقاتها لحماية البيئة والتنمية المستدامة» كلية علوم الزقازيق تعقد مؤتمرها الدولي الحادي والعشرين",
    "channel": "ulum-basita-science",
-   "hours": 11.3,
+   "hours": 11.5,
    "since": "2026-12-10T01:03:41Z"
   },
   {
    "topic": "جامعة القاهرة تفتح حوارا مع طلاب كلية العلوم حول مخاطر استفتاء الذكاء الاصطناعي",
    "channel": "mostaqbal-alalam",
-   "hours": 8.2,
+   "hours": 8.3,
    "since": "2026-12-10T04:14:46Z"
   },
   {
    "topic": "بعد الإسماعيلي.. تركي آل شيخ يقترب من شراء نادي إنجليزي (تفاصيل)",
    "channel": "english-bel-arabiyy",
-   "hours": 6.3,
+   "hours": 6.4,
    "since": "2026-12-10T06:07:39Z"
   },
   {
    "topic": "دوري أبطال أوروبا: مورينيو يُثني على مبابي \"هو من كتب التاريخ هذه المرة\"",
    "channel": "tarikh-hadarat",
-   "hours": 4.1,
+   "hours": 4.2,
    "since": "2026-12-10T08:19:36Z"
   },
   {
    "topic": "الدكتورة كريستينا ألبرت ضيفة «استديو اليوم» للحديث عن مستقبل الذكاء الاصطناعي ودور مصر في صياغة سياساته عالميًا",
    "channel": "mostaqbal-alalam",
-   "hours": 4.0,
+   "hours": 4.1,
    "since": "2026-12-10T08:25:28Z"
   },
   {
    "topic": "انتكاسة «الشيوخ».. هل يتكرر سيناريو أطول إغلاق في تاريخ أميركا؟",
    "channel": "tarikh-hadarat",
-   "hours": 3.9,
+   "hours": 4.0,
    "since": "2026-12-10T08:29:28Z"
+  },
+  {
+   "topic": "زيارة مركز ثقافة الطفل لقسم التقويم وطب أسنان الأطفال بمعهد بحوث الفم بالمركز القومي للبحوث",
+   "channel": "little-hearts-world-tv",
+   "hours": 3.1,
+   "since": "2026-12-10T09:26:28Z"
   }
  ],
- "strong_swapped": {
-  "topic": "في 5 ساعات.. الذكاء الاصطناعي يكشف عالما خفيا وراء نبتون",
-  "channel": "mostaqbal-alalam",
-  "demand_volume": 2334,
-  "suggested_at": "2026-12-10T12:19:29Z",
-  "note": "above a thousand median views, suggested twice and not taken: this row was swapped for the next one free to run, and the owner wants to hear it"
- }
+ "strong_swapped": null
 }
