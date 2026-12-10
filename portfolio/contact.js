@@ -47,12 +47,15 @@ window.OW_CONTACT = [
   if (note) note.hidden = true;
 })();
 
+
 /* Contact form.
- * Posts to FormSubmit, which forwards the message to the owner's inbox.
- * The address never appears in this file: the endpoint below is FormSubmit's
- * random string for this site, not an email address.
- * If the service is unreachable the visitor is told to use the buttons above,
- * so a dead endpoint costs a reply route, never a silent lost message.
+ * Posts straight to FormSubmit with a normal form submit, so the visitor always
+ * lands on a real result page instead of waiting on a fetch that may not answer.
+ * The address never appears in this file: the endpoint is FormSubmit's random
+ * string for this site, not an email address.
+ * _next brings the visitor back to the same page with ?sent=1, where the thank-you
+ * line is shown. If the service is down the visitor lands on its error page, so a
+ * dead endpoint is never mistaken for a delivered message.
  */
 (function () {
   var host = document.querySelector(".contact .wrap");
@@ -64,20 +67,18 @@ window.OW_CONTACT = [
     email: "إيميلك",
     msg: "الرسالة",
     send: "ابعت",
-    fast: "محتاج رد سريع؟ ابعت واتساب أو تيليجرام من الأزرار اللي فوق.",
     sending: "بيتبعت…",
     ok: "وصلت الرسالة. هرد عليك في أقرب وقت.",
-    err: "الفورم مش شغال دلوقتي. استخدم واتساب أو تيليجرام من الأزرار اللي فوق."
+    fast: "محتاج رد سريع؟ ابعت واتساب أو تيليجرام من الأزرار اللي فوق."
   } : {
     legend: "Or send a message here",
     name: "Name",
     email: "Your email",
     msg: "Message",
     send: "Send",
-    fast: "Need a quick reply? Use WhatsApp or Telegram from the buttons above.",
     sending: "Sending…",
     ok: "Got it. I will reply as soon as I can.",
-    err: "The form is not working right now. Use WhatsApp or Telegram from the buttons above."
+    fast: "Need a quick reply? Use WhatsApp or Telegram from the buttons above."
   };
 
   var css = document.createElement("style");
@@ -95,13 +96,15 @@ window.OW_CONTACT = [
     "font:inherit;font-size:.95rem;font-weight:600;background:#fff;color:#111}" +
     ".cform button[disabled]{opacity:.6;cursor:default}" +
     ".cform .cmsg{margin:10px 0 0;font-size:.9rem;min-height:1.2em}" +
-    ".cform .cmsg.ok{color:#7fd6a0}.cform .cmsg.err{color:#ffb4a2}" +
+    ".cform .cmsg.ok{color:#7fd6a0}" +
     ".cform .cfast{margin:10px 0 0;font-size:.85rem;opacity:.7}" +
     ".cform .hp{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}";
   document.head.appendChild(css);
 
   var form = document.createElement("form");
   form.className = "cform";
+  form.method = "POST";
+  form.action = "https://formsubmit.co/d0d279a58adb52c1e56b42588cf633df";
   form.innerHTML =
     '<fieldset><legend>' + L.legend + '</legend>' +
     '<label for="cf-name">' + L.name + '</label>' +
@@ -111,44 +114,24 @@ window.OW_CONTACT = [
     '<label for="cf-msg">' + L.msg + '</label>' +
     '<textarea id="cf-msg" name="message" required></textarea>' +
     '<input class="hp" type="text" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true">' +
+    '<input type="hidden" name="_subject" value="Portfolio contact form">' +
+    '<input type="hidden" name="_captcha" value="false">' +
+    '<input type="hidden" name="_template" value="table">' +
+    '<input type="hidden" name="_next" value="' + location.origin + location.pathname + '?sent=1">' +
     '<button type="submit">' + L.send + '</button>' +
     '<p class="cfast">' + L.fast + '</p>' +
     '<p class="cmsg" role="status" aria-live="polite"></p></fieldset>';
   host.appendChild(form);
 
   var out = form.querySelector(".cmsg");
-  var btn = form.querySelector("button");
-
-  form.addEventListener("submit", function (ev) {
-    ev.preventDefault();
-    if (form.querySelector('[name="_honey"]').value) return;
+  if (/[?&]sent=1/.test(location.search)) {
+    out.className = "cmsg ok";
+    out.textContent = L.ok;
+  }
+  form.addEventListener("submit", function () {
+    var btn = form.querySelector("button");
+    if (btn) btn.disabled = true;
     out.className = "cmsg";
     out.textContent = L.sending;
-    btn.disabled = true;
-    var body = {
-      name: form.name.value.trim(),
-      email: form.email.value.trim(),
-      message: form.message.value.trim(),
-      _subject: "Portfolio contact form"
-    };
-    fetch("https://formsubmit.co/ajax/d0d279a58adb52c1e56b42588cf633df", {
-      method: "POST",
-      headers: { "Content-Type": "application/json", "Accept": "application/json" },
-      body: JSON.stringify(body)
-    }).then(function (r) { return r.json(); }).then(function (d) {
-      if (d && String(d.success) === "true") {
-        form.reset();
-        out.className = "cmsg ok";
-        out.textContent = L.ok;
-      } else {
-        out.className = "cmsg err";
-        out.textContent = L.err;
-      }
-      btn.disabled = false;
-    }).catch(function () {
-      out.className = "cmsg err";
-      out.textContent = L.err;
-      btn.disabled = false;
-    });
   });
 })();
