@@ -21,7 +21,7 @@ BASE = "https://msalah3003-blip.github.io/empire-app"
 QUEUE = BASE + "/data/q-96d876d33df4a5694f901ea85c172fdf/queue-blogs.json"
 UA = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 Chrome/120 Safari/537.36"
 HERE = os.path.dirname(os.path.abspath(__file__))
-GUARD_VERSION = "1"
+GUARD_VERSION = "2"
 
 def get(url, timeout=25):
     req = urllib.request.Request(url, headers={"User-Agent": UA})
