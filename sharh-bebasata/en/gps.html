@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How does your phone know where you are? The GPS story</title>
+<meta name="description" content="The phone sends nothing to the satellites. It listens to their signals and works out its own position.">
+<link rel="canonical" href="https://msalah3003-blip.github.io/sharh-bebasata/en/gps.html">
+<link rel="alternate" hreflang="ar" href="https://sharh-bebasata.blogspot.com/2026/12/gps.html">
+<link rel="alternate" hreflang="en" href="https://msalah3003-blip.github.io/sharh-bebasata/en/gps.html">
+<link rel="alternate" hreflang="x-default" href="https://sharh-bebasata.blogspot.com/2026/12/gps.html">
+
+<style>
+:root{--paper:#fbfaf7;--ink:#16181c;--ink2:#3c424b;--rule:#dcd8cf;--brand:#8a1c1c}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:18px/1.95 Georgia,"Times New Roman",serif}
+.wrap{max-width:44rem;margin:0 auto;padding:0 20px}
+header.mast{border-bottom:3px double var(--ink);padding:20px 0 14px}
+.brand{font:700 1.35rem/1.2 Georgia,serif;color:var(--ink);text-decoration:none}
+.bar{display:flex;gap:12px;align-items:center;justify-content:center;font:500 13px/1.6 system-ui,sans-serif;background:#eef3f5;border-bottom:1px solid #dbe4e8;padding:9px 16px}
+.bar a{color:#0f4c5c;font-weight:700;text-decoration:none;border-bottom:1px solid #0f4c5c}
+.bar .on{font-weight:700;color:var(--ink)}
+.bar .sep{opacity:.45}
+main{padding:30px 0 20px}
+h1{font-size:2.05rem;line-height:1.24;margin:0 0 12px;letter-spacing:-.01em}
+.meta{font:500 .82rem/1.6 system-ui,sans-serif;color:var(--brand);letter-spacing:.05em;border-bottom:1px solid var(--rule);padding-bottom:16px;margin:0 0 22px}
+.meta span{margin-inline-end:10px}
+.standfirst{font-size:1.1rem;color:var(--ink2);margin:0 0 18px}
+figure{margin:22px 0;border:1px solid var(--rule);background:#fff;padding:10px}
+figure img{display:block;width:100%;height:auto}
+figcaption{font:500 .8rem/1.6 system-ui,sans-serif;color:var(--ink2);margin-top:8px}
+h2{font-size:1.25rem;line-height:1.4;margin:34px 0 10px;padding-top:14px;border-top:1px solid var(--rule)}
+p{margin:0 0 18px}
+a{color:var(--ink);text-decoration:underline;text-decoration-color:var(--rule);text-underline-offset:3px}
+a:hover{text-decoration-color:var(--brand)}
+.src{font:500 .85rem/1.8 system-ui,sans-serif;color:var(--ink2);background:#f1efe9;border:1px solid var(--rule);padding:14px 16px;margin-top:28px}
+.back{font:600 .9rem/1.6 system-ui,sans-serif;margin-top:26px}
+footer{border-top:1px solid var(--rule);margin-top:36px;padding:20px 0 40px;color:var(--ink2);font-size:.88rem}
+ul.posts{list-style:none;margin:0;padding:0}
+ul.posts li{border-bottom:1px solid var(--rule);padding:16px 0}
+ul.posts h3{margin:0 0 6px;font-size:1.15rem;line-height:1.4}
+ul.posts h3 a{color:var(--ink);text-decoration:none;border-bottom:1px solid var(--rule)}
+ul.posts p{margin:0;color:var(--ink2);font-size:.95rem}
+.date{font:500 .78rem/1.6 system-ui,sans-serif;color:var(--brand);letter-spacing:.06em}
+.note{background:#fffbeb;border:1px solid #b45309;border-radius:8px;padding:14px 16px;font-size:.95rem;margin:26px 0}
+h2.sec{font:600 .8rem/1.6 system-ui,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:var(--brand);border-top:1px solid var(--rule);padding-top:18px;margin:34px 0 16px}
+.choose{display:flex;gap:14px;flex-wrap:wrap;margin:26px 0}
+.choose a{display:block;flex:1 1 200px;border:1px solid var(--rule);background:#fff;padding:18px 20px;text-decoration:none;font:700 1.1rem/1.4 Georgia,serif;color:var(--ink)}
+.choose a small{display:block;font:500 .8rem/1.5 system-ui,sans-serif;color:var(--ink2);margin-top:6px}
+</style>
+<script>
+(function(){
+var KEY="ow_lang",q=(location.search.match(/[?&]lang=(ar|en)/)||[])[1];
+if(q){try{localStorage.setItem(KEY,q)}catch(e){}}
+document.addEventListener("DOMContentLoaded",function(){
+ var a=document.querySelectorAll(".bar a[data-lang]");
+ for(var i=0;i<a.length;i++){(function(el){el.addEventListener("click",function(){try{localStorage.setItem(KEY,el.getAttribute("data-lang"))}catch(e){}})}) (a[i])}
+});
+})();
+</script>
+</head>
+<body>
+<nav class="bar" aria-label="Language"><a href="https://sharh-bebasata.blogspot.com/2026/12/gps.html?lang=ar" data-lang="ar" hreflang="ar" lang="ar">العربية</a><span class="sep">·</span><span class="on" lang="en">English</span></nav><header class="mast"><div class="wrap"><a class="brand" href="https://msalah3003-blip.github.io/sharh-bebasata/en/">Plain Explanations</a></div></header>
+<main class="wrap">
+<article>
+<h1>How does your phone know where you are? The GPS story</h1>
+<p class="meta"><span>Technology</span><span>Explainer</span><span>3 December 2026</span></p>
+<p class="standfirst">The phone sends nothing to the satellites. It listens to their signals and works out its own position.</p>
+<figure><img src="https://msalah3003-blip.github.io/oneworld-explained/sharh-bebasata-202612-gps.jpg" alt="An illustration of a Block IIIA GPS satellite. Image: US Air Force, public domain." loading="lazy"><figcaption>An illustration of a Block IIIA GPS satellite. Image: US Air Force, public domain.</figcaption></figure>
+<p>You open the map on your phone and a blue dot appears, accurately, at your position. What happens behind that dot is remarkable: the phone sends nothing to the satellites. It listens to their signals and works out its own position.</p>
+<h2>The satellites broadcast time</h2>
+<p>GPS is a group of satellites orbiting the Earth at a height of roughly twenty thousand kilometres. Each satellite carries a very accurate atomic clock and continuously broadcasts a message with two things: its position and the exact time the message was sent.</p>
+<p>Note that the satellite does not know where you are. It announces itself the way a lighthouse does, and you pick up the announcement.</p>
+<p>The signal travels at the speed of light, about three hundred thousand kilometres per second. The phone compares the time the message was sent with the time it arrived. The difference is a small fraction of a second, but multiplied by the speed of light it gives the distance between the phone and that satellite.</p>
+<h2>Why do we need more than one satellite?</h2>
+<p>One satellite tells you only that you are somewhere on the surface of an imaginary sphere whose radius is the distance to it. A second satellite cuts two spheres and leaves a circle of possibilities. A third narrows it to two points in space, one of which is usually far away and makes no sense. So in practice you need at least four satellites.</p>
+<p>And the fourth is not only for extra accuracy. It solves the problem of the phone&#x27;s clock, which is not atomic, and whose small error spoils the calculation. With a fourth satellite the phone solves an equation that gives the position and the correct time together.</p>
+<p>The American GPS constellation has roughly more than thirty satellites, and in an open sky your phone may see between eight and ten of them. Today&#x27;s phones also use other systems such as Russia&#x27;s GLONASS, Europe&#x27;s Galileo and China&#x27;s BeiDou, which means more satellites and better accuracy.</p>
+<h2>Why does the signal weaken indoors?</h2>
+<p>Satellite signals are very weak by the time they reach the ground. Walls and ceilings block or reflect them. That is why the phone may be slow to fix your position inside a building, or may show you in the next street. It then leans on other things, such as nearby Wi-Fi networks and mobile towers, to estimate roughly where you are.</p>
+<p>This is a true and curious fact. Satellite clocks run at a slightly different rate from clocks on Earth, for two reasons from Einstein&#x27;s theory: the satellite&#x27;s fast motion slows its clock, and the weaker gravity at its height speeds it up. The net effect is that its clocks gain a small fraction of a second per day, and the system corrects for it. If the correction were ignored, a position error of kilometres would build up.</p>
+<h2>Is GPS spying on you?</h2>
+<p>That question mixes up two things. Receiving GPS signals does not reveal your position to anyone, because the phone is only listening. But apps that read your position from the phone can send it to their servers if you allow them to. So review the location permissions on your phone, and leave the permission set to &quot;while using&quot; for apps that do not need to follow you all the time.</p>
+<h2>The limits of accuracy, and other uses</h2>
+<p>How accurate is GPS? On ordinary phones the error is usually a few metres in open sky, and can grow a lot between tall buildings. There are specialised systems that use ground stations for correction and reach centimetre accuracy, used in surveying and precision farming, but they are not in your normal phone.</p>
+<p>And what is the difference between GPS and a maps app? GPS gives you coordinates only, latitude and longitude. Maps are separate data about roads and buildings, which the app lays over the coordinates to tell you where you are on the road and how to get there. If the internet drops, GPS may keep working while the map disappears, unless it was downloaded in advance.</p>
+<p>Does GPS work on a plane or under water? On a plane it usually works, because the signal comes from above, although some airlines ask for airplane mode. Under water, radio signals weaken sharply and it does not work.</p>
+<p>Beyond maps, one use is network timing: many mobile networks, banks and power stations use the satellites&#x27; clocks to synchronise their systems precisely. The system does not only serve navigation; it sets the time inside the world&#x27;s technical infrastructure.</p>
+<p>The system is run by the US Department of Defense and offered to the world free of charge, which is why alternative systems owned by other countries appeared, so that no one depends on a single provider. That is the reason Galileo, GLONASS and BeiDou exist.</p>
+<p>If you want to save phone battery on trips, set location to the accuracy you actually need and download maps in advance. And if the phone is lost, turning on the find-my-device service may help, since it relies on a mix of GPS, Wi-Fi networks and other signals.</p>
+<p>It is also worth knowing that apps using offline maps keep the road data on your phone, and do not need to send your position to a server in order to show it to you. That cuts both data use and battery drain. And if you are travelling to an area with weak coverage, download its map before the trip. That simple habit saves you from getting lost.</p>
+<h2>The short version</h2>
+<p>The satellites broadcast their position and their time, and the phone works out the time difference, which gives the distance to each satellite; from four satellites it fixes your position and the time. It only listens, it never sends. And if you are worried about privacy, the issue is app permissions, not the satellites themselves.</p>
+<p class="back"><a href="https://msalah3003-blip.github.io/sharh-bebasata/en/">← All articles</a></p>
+</article>
+</main>
+<footer><div class="wrap">Plain Explanations · <a href="https://msalah3003-blip.github.io/">One World</a>.</div></footer>
+</body>
+</html>
