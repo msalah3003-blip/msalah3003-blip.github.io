@@ -300,7 +300,9 @@ def record_pageviews_and_stage():
         print("could not stage data/pageviews: %s" % e, file=sys.stderr)
 
 
-PDFS = [("portfolio/index.html", "portfolio/cv.pdf"), ("portfolio/en/index.html", "portfolio/en/cv.pdf")]
+PDFS = [("portfolio/index.html", "portfolio/cv.pdf", ()),
+        ("portfolio/en/index.html", "portfolio/en/cv.pdf", ()),
+        ("portfolio/index.html", "portfolio/cv-ar.pdf", ("--lang=ar-EG", "--accept-lang=ar-EG,ar"))]
 
 
 def reprint_pdfs_and_stage():
@@ -310,11 +312,12 @@ def reprint_pdfs_and_stage():
     chrome = next((c for c in ("google-chrome", "google-chrome-stable", "chromium", "chromium-browser")
                    if shutil.which(c)), None)
     if chrome:
-        for page, pdf in PDFS:
+        for page, pdf, extra in PDFS:
             try:
                 subprocess.run([chrome, "--headless=new", "--disable-gpu", "--no-sandbox",
-                                "--no-pdf-header-footer", "--virtual-time-budget=12000",
-                                "--print-to-pdf=" + pdf, "file://" + os.path.abspath(page)],
+                                "--no-pdf-header-footer", "--virtual-time-budget=12000"]
+                               + list(extra)
+                               + ["--print-to-pdf=" + pdf, "file://" + os.path.abspath(page)],
                                check=True, capture_output=True, timeout=180)
                 print("reprinted %s" % pdf)
             except Exception as e:
@@ -324,7 +327,7 @@ def reprint_pdfs_and_stage():
         print("no Chrome here: the PDFs are left alone and stay at their previous figures", file=sys.stderr)
     files = ["portfolio/index.html", "portfolio/en/index.html"]
     if chrome and not errors:
-        files += [pdf for _, pdf in PDFS]
+        files += [pdf for _, pdf, _ in PDFS]
     try:
         subprocess.run(["git", "add"] + files, check=True, capture_output=True)
         print("staged: %s" % ", ".join(files))
