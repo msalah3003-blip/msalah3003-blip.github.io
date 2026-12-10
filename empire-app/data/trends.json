@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-10T03:03:39Z",
+ "generated_at": "2026-12-10T03:03:47Z",
  "note": "one suggestion for the next hour and the rows behind it. Every number carries its endpoint and the time it was fetched. A row with no Arabic headline, or whose seed is a country or a person, is not here: the list is what the engine took, not what it saw.",
  "feed": "https://msalah3003-blip.github.io/empire-app/data/trends.json",
  "log": "https://msalah3003-blip.github.io/empire-app/data/trends-log.json",
@@ -32,71 +32,30 @@
   }
  },
  "suggestion": {
-  "decided_at": "2026-12-10T03:03:39Z",
-  "topic_id": "t-22f283e9f569",
-  "what": "تحت عنوان «العلوم الأساسية وتطبيقاتها لحماية البيئة والتنمية المستدامة» كلية علوم الزقازيق تعقد مؤتمرها الدولي الحادي والعشرين",
-  "keyword": "العلوم",
-  "angle": "كيف العلوم",
-  "angle_kind": "question",
-  "language": "ar",
-  "country": "EG",
-  "target": {
-   "kind": "site",
-   "slug": "ulum-basita-science",
-   "language": "ar"
-  },
-  "demand": {
-   "metric": "median views per video, uploads in the last 7 days (15 videos)",
-   "value": 93032,
-   "endpoint": "https://www.youtube.com/results?search_query=%D8%B9%D9%86%D9%88%D8%A7%D9%86%20%D8%A7%D9%84%D8%B9%D9%84%D9%88%D9%85&hl=ar&gl=EG&sp=EgIIAw%3D%3D",
-   "fetched_at": "2026-12-10T02:06:11Z",
-   "phrase": "عنوان العلوم",
-   "scope": "query",
-   "eligible": false,
-   "match": "none of the 15 video titles carries a word that names this story: the number is the search phrase's, not the story's"
-  },
-  "question_demand": {
-   "value": 1,
-   "raw": 21,
-   "floor": 20,
-   "saturated": false,
-   "has_demand": true,
-   "formula": "raw 21 - 10 x 2 capped forms = 1",
-   "forms": [
-    {
-     "form": "ليه",
-     "phrase": "ليه العلوم",
-     "count": 1,
-     "endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&hl=ar&gl=EG&q=%D9%84%D9%8A%D9%87%20%D8%A7%D9%84%D8%B9%D9%84%D9%88%D9%85",
-     "fetched_at": "2026-12-10T02:05:52Z"
-    },
-    {
-     "form": "إزاي",
-     "phrase": "إزاي العلوم",
-     "count": 10,
-     "endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&hl=ar&gl=EG&q=%D8%A5%D8%B2%D8%A7%D9%8A%20%D8%A7%D9%84%D8%B9%D9%84%D9%88%D9%85",
-     "fetched_at": "2026-12-10T02:05:53Z"
-    },
-    {
-     "form": "هل",
-     "phrase": "هل العلوم",
-     "count": 10,
-     "endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&hl=ar&gl=EG&q=%D9%87%D9%84%20%D8%A7%D9%84%D8%B9%D9%84%D9%88%D9%85",
-     "fetched_at": "2026-12-10T02:05:50Z"
-    }
-   ]
-  },
-  "direction": "unknown",
-  "why": "still the same row, not taken yet: 93032 median views per video in the last seven days, 3 outlet(s) on it (thin coverage), and the story itself is 0.4 days old, measured on the search phrase «عنوان العلوم»",
-  "repeat": {
-   "since": "2026-12-10T01:03:41Z",
-   "note": "the previous suggestion has not been taken: this is the same row, still the best one free to run"
-  },
-  "next_hour": "write and publish this story on ulum-basita-science in ar, one piece, before the next hour's pick",
-  "event_date": "2026-12-09T17:24:12Z",
-  "age_days": 0.36,
-  "date_basis": "newest publication date among the signals that carried the story; the event's own date is not in the feed",
-  "deadline": "2026-12-10T04:03:39Z"
+  "decided_at": "2026-12-10T03:03:47Z",
+  "what": null,
+  "why": "no row whose videos name the story: 3 rows are free to run and every one of them is measured on a search phrase. They stay in the feed with their phrase and number, and nothing is suggested this hour",
+  "ineligible_rows": [
+   {
+    "topic": "حوار: مدير Quantus يشرح مخاطر تشفير الذكاء الاصطناعي وتهديدات الكم لبيتكوين",
+    "phrase": "حوار مدير",
+    "median_views": 4852,
+    "channel": "mostaqbal-alalam"
+   },
+   {
+    "topic": "بين عدن وصنعاء... 11 عاما من غموض رحيل جميلة جميل",
+    "phrase": "بين عدن",
+    "median_views": 1812,
+    "channel": "ghumood-wa-alghaz"
+   },
+   {
+    "topic": "«فض المنازعات»: «صوت المحاكم» تقنية جديدة للتواصل بين أطراف الدعاوى",
+    "phrase": "المنازعات صوت",
+    "median_views": 1301,
+    "channel": "mostaqbal-alalam"
+   }
+  ],
+  "next_hour": "nothing to hand to production this hour"
  },
  "suggestions": [
   {
@@ -956,8 +915,8 @@
    "event_date": "2026-12-09T17:24:12Z",
    "age_days": 0.36,
    "date_basis": "newest publication date among the signals that carried the story; the event's own date is not in the feed",
-   "decision": "publish now",
-   "decision_reason": "still the same row, not taken yet: 93032 median views per video in the last seven days, 3 outlet(s) on it (thin coverage), and the story itself is 0.4 days old, measured on the search phrase «عنوان العلوم»"
+   "decision": "queued",
+   "decision_reason": "rank 10 of 11 taken rows"
   },
   {
    "rank": 11,
