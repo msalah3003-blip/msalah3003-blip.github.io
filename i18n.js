@@ -256,6 +256,9 @@ fetch("https://one-world.m-salah3003.workers.dev/pv?s="+s+"&p="+encodeURICompone
     var ALLOW = ['mozakra', 'simple-science', 'adawatik', 'thikaa', 'simple-explainers', 'oneworld-explained'];
     var sec = (location.pathname.split('/').filter(Boolean)[0] || '').toLowerCase();
     if (ALLOW.indexOf(sec) < 0) return;
+    // legal/utility pages never carry ads
+    var leaf = (location.pathname.split('/').filter(Boolean).pop() || '').toLowerCase().replace(/\.html?$/, '');
+    if (/^(privacy|terms|contact|404)$/.test(leaf)) return;
     var K7 = '8ea432186d9eb9fa57b73ae557cb0fe2';
     var K3 = '8447dd9fe112fc63f9d6cfebd56a6566';
     var NAT = 'e56e6994556221e1fc2ed70e67644e53';
