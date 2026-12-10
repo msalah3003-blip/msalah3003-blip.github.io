@@ -77,14 +77,9 @@ footer{border-top:1px solid var(--rule);margin-top:40px;padding:22px 0 40px;colo
 
 <script>
 (function(){
-var KEY="ow_lang",p=location.pathname,stored=null,q=(location.search.match(/[?&]lang=(ar|en)/)||[])[1];
-try{stored=localStorage.getItem(KEY)}catch(e){}
-if(q){try{localStorage.setItem(KEY,q)}catch(e){}stored=q}
+var KEY="ow_lang",q=(location.search.match(/[?&]lang=(ar|en)/)||[])[1];
+if(q){try{localStorage.setItem(KEY,q)}catch(e){}}
 document.addEventListener("DOMContentLoaded",function(){
- var want=stored;
- if(!want){var l=(navigator.languages&&navigator.languages[0])||navigator.language||"ar";want=/^en/i.test(l)?"en":"ar"}
- if(want==="en"&&p.indexOf("/ar/")>-1){location.replace(p.replace("/ar/","/en/")+location.search);return}
- if(want==="ar"&&p.indexOf("/en/")>-1){location.replace(p.replace("/en/","/ar/")+location.search);return}
  var a=document.querySelectorAll(".bar a[data-lang]");
  for(var i=0;i<a.length;i++){(function(el){el.addEventListener("click",function(){try{localStorage.setItem(KEY,el.getAttribute("data-lang"))}catch(e){}})}) (a[i])}
 });
