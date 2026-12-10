@@ -34,7 +34,7 @@ was, a wrong rule gives false confidence and gets an account closed.
 | `sources` | array | one row per policy page attempted |
 | `platforms` | array | one row per platform we hold an account on or have rules for |
 | `rules` | array | one row per rule |
-| `assets` | array | one row per account, from the queue shards |
+| `asset_coverage` | array | per platform: `{platform, name_ar, accounts, rules_verified, coverage}`. The account names are **not** in this public file, the same way the register keeps them out: one merged list of every account is a map of the estate. Names and URLs stay in the queue shards that already carry them, and the full list lives in the private File screen. |
 | `risks` | array | what the gate found when it was run over live content |
 | `gate_run` | object | `{posts_checked, verdicts, when, what_ar}` - the run behind `risks` |
 
