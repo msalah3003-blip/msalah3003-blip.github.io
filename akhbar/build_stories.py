@@ -132,26 +132,55 @@ def main():
 
     arch_dir = os.path.join(ROOT, "content", "archive")
     os.makedirs(arch_dir, exist_ok=True)
-    keep = os.path.join(arch_dir, "%s.json" % date)
-    if not os.path.exists(keep):
-        write(keep, json.dumps(news, ensure_ascii=False, indent=1))
+
+    # Each story keeps the day it was read, not the day the feed was last rebuilt: an item that
+    # carries over into a later feed must not get a second URL on the new date, or the same story
+    # ends up at two addresses and the archive lists it twice.
+    def item_date(n):
+        return str(n.get("date") or date)
+
+    groups = {}
+    for n in news["items"]:
+        groups.setdefault(item_date(n), []).append(n)
+    for d, items in groups.items():
+        keep = os.path.join(arch_dir, "%s.json" % d)
+        if os.path.exists(keep):
+            kept = json.load(open(keep, encoding="utf-8"))
+            known = {k.get("id") for k in kept.get("items", [])}
+            fresh = [k for k in kept.get("items", [])]
+            for n in items:
+                if n.get("id") not in known:
+                    fresh.insert(0, n)
+            kept["items"] = fresh
+            kept["updated"] = d
+            write(keep, json.dumps(kept, ensure_ascii=False, indent=1))
+        else:
+            write(keep, json.dumps({"updated": d, "checked": d, "items": items},
+                                   ensure_ascii=False, indent=1))
 
     # one page per story
     made = []
     for n in news["items"]:
-        slug = slug_of(date, n)
+        idate = item_date(n)
+        ichecked = ardate(idate)
+        slug = slug_of(idate, n)
         url = BASE + slug + ".html"
         page = head(n["title"], n["lines"][0] if n["lines"] else n["title"], url,
-                    published=date, source=n["url"])
+                    published=idate, source=n["url"])
         page += top
-        page += '<main class="wrap">\n<p class="stamp"><a href="./">أخبار بخمسة أسطر</a> · <a href="archive.html">الأرشيف</a> · %s</p>\n' % esc(checked)
-        page += story_body(n, checked, first=True)
+        page += '<main class="wrap">\n<p class="stamp"><a href="./">أخبار بخمسة أسطر</a> · <a href="archive.html">الأرشيف</a> · %s</p>\n' % esc(ichecked)
+        page += story_body(n, ichecked, first=True)
         page += ('<div class="box"><h2>عن هذا الخبر</h2><ul>'
                  '<li>الأسطر الخمسة مكتوبة بكلماتنا بعد قراءة المقال الأصلي كاملًا، وليست نقلًا ولا قصًا ولصقًا.</li>'
                  '<li>كل رقم أو تصريح منسوب لصاحبه كما ورد في المصدر، ورابط المقال كامل عند صاحبه.</li>'
                  '<li>الخبر بتاريخ %s، وقد يتغير بعد ذلك عند صاحبه.</li>'
-                 '</ul></div>\n' % esc(ardate(date)))
+                 '</ul></div>\n' % esc(ardate(idate)))
         page += "</main>\n" + foot + "\n</body>\n</html>\n"
+        # the footer stamp says when this page's content was last checked, so it follows the
+        # story's own date and does not get re-dated every time the feed is rebuilt
+        page = re.sub(r'(<span class="spacer">آخر تحديث: )[^<]*(</span>)',
+                      lambda m: m.group(1) + html.escape(ardate(idate), quote=False) + m.group(2),
+                      page)
         write(os.path.join(ROOT, slug + ".html"), page)
         made.append((slug, n["title"], n["cat"]))
 
@@ -174,7 +203,7 @@ def main():
     index = read(os.path.join(ROOT, "index.html"))
     linked = 0
     for n in news["items"]:
-        slug = slug_of(date, n) + ".html"
+        slug = slug_of(item_date(n), n) + ".html"
         title = esc(n["title"])
         plain = "<h2>%s<span class=\"cat\">" % title
         if plain in index:
@@ -196,9 +225,14 @@ def main():
         if u not in seen:
             seen.add(u)
             ordered.append(u)
+    # lastmod is the date that URL's own content was last checked: the standing pages and the
+    # feed follow the feed date, a story page keeps its own date
+    def lastmod(u):
+        m = re.search(r"/(\d{4}-\d{2}-\d{2})-", u)
+        return m.group(1) if m else date
     write(os.path.join(ROOT, "sitemap.xml"),
           '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
-          + "".join('  <url><loc>%s</loc><lastmod>%s</lastmod></url>\n' % (u, date) for u in ordered)
+          + "".join('  <url><loc>%s</loc><lastmod>%s</lastmod></url>\n' % (u, lastmod(u)) for u in ordered)
           + "</urlset>\n")
 
     print("stories:", len(made), "| days kept:", len(days), "| index headlines linked:", linked,
