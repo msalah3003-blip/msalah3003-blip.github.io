@@ -2,17 +2,16 @@
  * Add, remove or reorder an entry and both pages follow: the buttons are built from
  * this list. The icons are inline SVG, so the page makes no request to any icon host.
  *
- *   { kind: "whatsapp", href: "https://wa.me/201227409274" }
- *   { kind: "telegram", href: "https://t.me/+201227409274" }
- *   { kind: "email",    href: "mailto:m.salah3003@gmail.com" }
- *
- * The phone number is never printed as text, only carried inside the link.
+ * Each entry is { kind: "whatsapp" | "telegram" | "email", href: "..." }. The href is
+ * the whole address: nothing is printed as text. The list is empty on purpose, because
+ * the route is the form further down this file, which delivers to the owner's inbox
+ * without putting a phone number or an email address anywhere on the page.
  */
 window.OW_CONTACT = [
   /* The contact route is the form below: it delivers to the owner's inbox
-   * without printing a phone number or an email address anywhere on the page.
-   * An entry here would put a button back in the row, and the href would carry
-   * the number or the address again, so this list stays empty on purpose. */
+   * without printing a phone number or an email address on the page. An entry
+   * here would put a button back in the row and carry the number or the address
+   * inside its href, so this list stays empty on purpose. */
 ];
 
 (function () {
@@ -63,7 +62,7 @@ window.OW_CONTACT = [
   if (!host) return;
   var ar = (document.documentElement.lang || "").toLowerCase().indexOf("ar") === 0;
   var L = ar ? {
-    legend: "أو ابعت رسالة من هنا",
+    legend: "ابعت رسالة",
     name: "الاسم",
     email: "إيميلك",
     msg: "الرسالة",
@@ -71,10 +70,10 @@ window.OW_CONTACT = [
     sending: "بيتبعت…",
     ok: "وصلت الرسالة. هرد عليك في أقرب وقت.",
     slow: "مش متأكد إن رسالتك وصلت. لو محتاج رد سريع، ابعت واتساب أو تيليجرام من الأزرار اللي فوق.",
-    err: "الفورم مش شغال دلوقتي. استخدم واتساب أو تيليجرام من الأزرار اللي فوق.",
+    err: "الفورم مش شغال دلوقتي. جرّب من GitHub أو من صفحة الخدمات.",
     fast: "محتاج رد سريع؟ ابعت واتساب أو تيليجرام من الأزرار اللي فوق."
   } : {
-    legend: "Or send a message here",
+    legend: "Send a message",
     name: "Name",
     email: "Your email",
     msg: "Message",
@@ -82,7 +81,7 @@ window.OW_CONTACT = [
     sending: "Sending…",
     ok: "Got it. I will reply as soon as I can.",
     slow: "Not sure your message arrived. If you need a quick reply, use WhatsApp or Telegram from the buttons above.",
-    err: "The form is not working right now. Use WhatsApp or Telegram from the buttons above.",
+    err: "The form is not working right now. Try GitHub or the services page.",
     fast: "Need a quick reply? Use WhatsApp or Telegram from the buttons above."
   };
 
@@ -120,7 +119,8 @@ window.OW_CONTACT = [
     '<button type="submit">' + L.send + '</button>' +
     '<p class="cfast">' + L.fast + '</p>' +
     '<p class="cmsg" role="status" aria-live="polite"></p></fieldset>';
-  host.appendChild(form);
+  var note = host.querySelector("[data-contact-note]");
+  if (note) { host.insertBefore(form, note); } else { host.appendChild(form); }
 
   var out = form.querySelector(".cmsg");
   var btn = form.querySelector("button");
@@ -162,110 +162,6 @@ window.OW_CONTACT = [
       btn.disabled = false;
     }).catch(function () {
       clearTimeout(slowTimer);
-      btn.disabled = false;
-    });
-  });
-})();
-
-/* Contact form.
- * Posts to FormSubmit, which forwards the message to the owner's inbox.
- * The address never appears in this file: the endpoint below is FormSubmit's
- * random string for this site, not an email address.
- * If the service is unreachable the visitor is told to use the buttons above,
- * so a dead endpoint costs a reply route, never a silent lost message.
- */
-(function () {
-  var host = document.querySelector(".contact .wrap");
-  if (!host) return;
-  var ar = (document.documentElement.lang || "").toLowerCase().indexOf("ar") === 0;
-  var L = ar ? {
-    legend: "ابعت رسالة",
-    name: "الاسم",
-    email: "إيميلك",
-    msg: "الرسالة",
-    send: "ابعت",
-    sending: "بيتبعت…",
-    ok: "وصلت الرسالة. هرد عليك في أقرب وقت.",
-    err: "الفورم مش شغال دلوقتي. جرّب من GitHub أو من صفحة الخدمات."
-  } : {
-    legend: "Send a message",
-    name: "Name",
-    email: "Your email",
-    msg: "Message",
-    send: "Send",
-    sending: "Sending…",
-    ok: "Got it. I will reply as soon as I can.",
-    err: "The form is not working right now. Try GitHub or the services page."
-  };
-
-  var css = document.createElement("style");
-  css.textContent =
-    ".cform{margin:22px 0 0;max-width:560px;text-align:start}" +
-    ".cform fieldset{border:0;padding:0;margin:0}" +
-    ".cform legend{font-size:.95rem;opacity:.75;margin-bottom:10px;padding:0}" +
-    ".cform label{display:block;font-size:.9rem;margin:10px 0 4px;opacity:.85}" +
-    ".cform input,.cform textarea{width:100%;box-sizing:border-box;padding:10px 12px;border-radius:10px;" +
-    "border:1px solid rgba(255,255,255,.22);background:rgba(255,255,255,.06);color:inherit;" +
-    "font:inherit;font-size:.95rem}" +
-    ".cform textarea{min-height:110px;resize:vertical}" +
-    ".cform input:focus,.cform textarea:focus{outline:2px solid rgba(255,255,255,.45);outline-offset:1px}" +
-    ".cform button{margin-top:14px;padding:10px 20px;border-radius:999px;border:0;cursor:pointer;" +
-    "font:inherit;font-size:.95rem;font-weight:600;background:#fff;color:#111}" +
-    ".cform button[disabled]{opacity:.6;cursor:default}" +
-    ".cform .cmsg{margin:10px 0 0;font-size:.9rem;min-height:1.2em}" +
-    ".cform .cmsg.ok{color:#7fd6a0}.cform .cmsg.err{color:#ffb4a2}" +
-    ".cform .hp{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}";
-  document.head.appendChild(css);
-
-  var form = document.createElement("form");
-  form.className = "cform";
-  form.noValidate = false;
-  form.innerHTML =
-    '<fieldset><legend>' + L.legend + '</legend>' +
-    '<label for="cf-name">' + L.name + '</label>' +
-    '<input id="cf-name" name="name" type="text" required autocomplete="name">' +
-    '<label for="cf-email">' + L.email + '</label>' +
-    '<input id="cf-email" name="email" type="email" required autocomplete="email">' +
-    '<label for="cf-msg">' + L.msg + '</label>' +
-    '<textarea id="cf-msg" name="message" required></textarea>' +
-    '<input class="hp" type="text" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true">' +
-    '<button type="submit">' + L.send + '</button>' +
-    '<p class="cmsg" role="status" aria-live="polite"></p></fieldset>';
-  var note = host.querySelector("[data-contact-note]");
-  if (note) { host.insertBefore(form, note); } else { host.appendChild(form); }
-
-  var out = form.querySelector(".cmsg");
-  var btn = form.querySelector("button");
-
-  form.addEventListener("submit", function (ev) {
-    ev.preventDefault();
-    if (form.querySelector('[name="_honey"]').value) return;
-    out.className = "cmsg";
-    out.textContent = L.sending;
-    btn.disabled = true;
-    var body = {
-      name: form.name.value.trim(),
-      email: form.email.value.trim(),
-      message: form.message.value.trim(),
-      _subject: "Portfolio contact form"
-    };
-    fetch("https://formsubmit.co/ajax/d0d279a58adb52c1e56b42588cf633df", {
-      method: "POST",
-      headers: { "Content-Type": "application/json", "Accept": "application/json" },
-      body: JSON.stringify(body)
-    }).then(function (r) { return r.json(); }).then(function (d) {
-      if (d && String(d.success) === "true") {
-        form.reset();
-        out.className = "cmsg ok";
-        out.textContent = L.ok;
-      } else {
-        out.className = "cmsg err";
-        out.textContent = L.err;
-      }
-      btn.disabled = false;
-    }).catch(function () {
-      out.className = "cmsg err";
-      out.textContent = L.err;
       btn.disabled = false;
     });
   });
