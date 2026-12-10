@@ -1,13 +1,56 @@
 {
-  "note": "Request-indexing log for Search Console. One entry per URL: blog, url, date (Cairo), result. result is 'requested' only when the URL inspection page showed the checkmark row 'تم طلب الفهرسة'; 'unknown' means the button was clicked but no confirmation appeared; 'failed' means an error toast appeared.",
-  "daily_cap_per_property": 10,
-  "entries": [
-    {"blog": "mostaqbal-alalam", "url": "https://mostaqbal-alalam.blogspot.com/2026/12/blog-post_934.html", "date": "2026-12-10", "words": 861, "result": "requested", "evidence": "inspection row showed 'تم طلب الفهرسة' with checkmark"},
-    {"blog": "mostaqbal-alalam", "url": "https://mostaqbal-alalam.blogspot.com/2026/12/blog-post_42.html", "date": "2026-12-10", "words": 751, "result": "unknown", "evidence": "button clicked, no confirmation text captured"},
-    {"blog": "mostaqbal-alalam", "url": "https://mostaqbal-alalam.blogspot.com/2026/12/10-nice-nhs.html", "date": "2026-12-10", "words": 746, "result": "unknown", "evidence": "page showed 'الطلب مرة أخرى' meaning a request already exists"},
-    {"blog": "mostaqbal-alalam", "url": "https://mostaqbal-alalam.blogspot.com/2026/12/solid-state-battery-explained.html", "date": "2026-12-10", "words": 781, "result": "unknown", "evidence": "button clicked, no confirmation"},
-    {"blog": "mostaqbal-alalam", "url": "https://mostaqbal-alalam.blogspot.com/2026/12/blog-post_03.html", "date": "2026-12-10", "words": 736, "result": "failed", "evidence": "screenshot after click still showed the plain 'طلب الفهرسة' link, no checkmark"}
-  ],
-  "error_seen": "Google showed a toast: 'عذرًا، حدث خطأ! واجهنا مشكلة في إرسال طلب الفهرسة الذي أرسلته. يُرجى إعادة المحاولة لاحقًا.' once during the session",
-  "next": "mostaqbal: 5 more to reach the daily 10, then sharh-bebasata, ulum-basita-science, little-hearts-world-tv, diewelterklaert"
+ "note": "Request-indexing log for Search Console. One entry per URL: blog, url, date (Cairo), result. result is 'requested' only when the URL inspection page showed the checkmark row 'تم طلب الفهرسة'; 'unknown' means the button was clicked but no confirmation appeared; 'failed' means an error toast appeared.",
+ "daily_cap_per_property": 5,
+ "entries": [
+  {
+   "blog": "mostaqbal-alalam",
+   "url": "https://mostaqbal-alalam.blogspot.com/2026/12/blog-post_934.html",
+   "date": "2026-12-10",
+   "words": 861,
+   "result": "requested",
+   "evidence": "inspection row showed 'تم طلب الفهرسة' with checkmark"
+  },
+  {
+   "blog": "mostaqbal-alalam",
+   "url": "https://mostaqbal-alalam.blogspot.com/2026/12/blog-post_42.html",
+   "date": "2026-12-10",
+   "words": 751,
+   "result": "unknown",
+   "evidence": "button clicked, no confirmation text captured"
+  },
+  {
+   "blog": "mostaqbal-alalam",
+   "url": "https://mostaqbal-alalam.blogspot.com/2026/12/10-nice-nhs.html",
+   "date": "2026-12-10",
+   "words": 746,
+   "result": "unknown",
+   "evidence": "page showed 'الطلب مرة أخرى' meaning a request already exists"
+  },
+  {
+   "blog": "mostaqbal-alalam",
+   "url": "https://mostaqbal-alalam.blogspot.com/2026/12/solid-state-battery-explained.html",
+   "date": "2026-12-10",
+   "words": 781,
+   "result": "unknown",
+   "evidence": "button clicked, no confirmation"
+  },
+  {
+   "blog": "mostaqbal-alalam",
+   "url": "https://mostaqbal-alalam.blogspot.com/2026/12/blog-post_03.html",
+   "date": "2026-12-10",
+   "words": 736,
+   "result": "failed",
+   "evidence": "screenshot after click still showed the plain 'طلب الفهرسة' link, no checkmark"
+  },
+  {
+   "blog": "mostaqbal-alalam",
+   "url": "https://mostaqbal-alalam.blogspot.com/2026/12/blog-post_323.html",
+   "date": "2026-12-10",
+   "words": 768,
+   "result": "requested",
+   "evidence": "URL inspection dialog showed 'تم طلب الفهرسة' at 15:15 EET (after live test)"
+  }
+ ],
+ "error_seen": "Google showed a toast: 'عذرًا، حدث خطأ! واجهنا مشكلة في إرسال طلب الفهرسة الذي أرسلته. يُرجى إعادة المحاولة لاحقًا.' once during the session",
+ "next": "sharh-bebasata (0 requested today) — 4 slots left today on mostaqbal-alalam"
 }
