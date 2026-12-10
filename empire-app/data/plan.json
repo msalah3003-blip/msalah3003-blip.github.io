@@ -1,6 +1,6 @@
 {
  "schema": "empire.plan/5",
- "generated_at": "2026-12-10T11:20:32Z",
+ "generated_at": "2026-12-10T11:25:13Z",
  "source": {
   "file_url": "https://files.instinct.com/izwap8et57yy",
   "file_revision": "filerevision-01M9C0JYYNP45752616MXS1YPX",
@@ -1655,9 +1655,10 @@
    "owner": "",
    "cadence": "",
    "fields": {
-    "value": "402 مقالًا على 19 مدونة، منها 112 في آخر 24 ساعة، وأحدث مقال 2026-12-10T09:18:34Z.",
+    "value": "402 مقالًا على 19 مدونة، منها 103 في آخر 24 ساعة، وأحدث مقال 2026-12-10T09:18:34Z.",
     "how": "تغذية كل مدونة على حدة: openSearch$totalResults للعدد، وحقل published لعدّ الـ24 ساعة. عدد النهاردة من data/production-line.json.",
-    "read_at": "2026-12-10T11:20:32Z"
+    "read_at": "2026-12-10T11:25:13Z",
+    "documented_ar": "439 آخر قراءة موثقة 10 ديسمبر — من خط الأرقام، لسه مش مقروءة من ملف منشور، فمش معروضة كرقم حي."
    }
   },
   {
@@ -1681,7 +1682,7 @@
    "fields": {
     "value": "146 فيديو على 20 قناة من 21 قناة في السجل، والأرقام من YouTube Data API وقت القراءة.",
     "how": "empire-app/data/channel-stats.json — حقلا videos وread_at لكل قناة، مقروءين من YouTube API.",
-    "read_at": "2026-12-10T11:20:32Z"
+    "read_at": "2026-12-10T11:25:13Z"
    }
   },
   {
@@ -1693,7 +1694,7 @@
    "fields": {
     "value": "35,247 مشاهدة و66 مشتركًا على 21 قناة، من نفس ملف أرقام القنوات.",
     "how": "empire-app/data/channel-stats.json — مجموع views وsubscribers، والملف مصدره YouTube API.",
-    "read_at": "2026-12-10T11:20:32Z"
+    "read_at": "2026-12-10T11:25:13Z"
    }
   },
   {
@@ -1777,7 +1778,7 @@
    "fields": {
     "value": "1 كتاب لايف على Lulu بسعر 2.99 USD. عدد النسخ المبيعة مش رقم موجود في أي منصة كتب، يعني غير معروف مش صفر.",
     "how": "قراءة صفحة الكتاب على Lulu. Lulu ماعندهاش مسار بنك مصري، الدفع بيونيون باي أو شيك دولار بالبريد.",
-    "read_at": "2026-12-10T11:20:32Z"
+    "read_at": "2026-12-10T11:25:13Z"
    }
   },
   {
@@ -1811,9 +1812,9 @@
    "owner": "",
    "cadence": "",
    "fields": {
-    "value": "النسخة 2.6.188 (versionCode 262).",
+    "value": "النسخة 2.6.189 (versionCode 263).",
     "how": "empire-app/latest.json وقت البناء.",
-    "read_at": "2026-12-10T11:20:32Z"
+    "read_at": "2026-12-10T11:25:13Z"
    }
   },
   {
@@ -2045,41 +2046,59 @@
   "state": 15,
   "how": 16,
   "approved_set": {
-   "note_ar": "المجموعة المعتمدة اللي محمد طلب إن الأرقام تتفق معاها، وجنب كل رقم اللي قاسه دلوقتي من مصدره.",
-   "read_at": "2026-12-10T11:20:32Z",
+   "note_ar": "كل رقم هنا معاه مصدره ووقت قراءته. الرقم اللي مصدره مش موجود مكتوب إنه آخر قراءة موثقة بتاريخها، مش رقم حي. عدد ملفات HTML في المستودع مش عدد صفحات ومش بيستخدم هنا (قرار 10 ديسمبر 13:25).",
+   "read_at": "2026-12-10T11:25:13Z",
    "blogs": {
-    "approved": 19,
-    "measured": 19
+    "value": 19,
+    "src": "تغذية كل مدونة بلوجر (openSearch$totalResults)",
+    "read_at": "2026-12-10T11:25:13Z",
+    "live": true
    },
    "articles": {
-    "approved": 439,
-    "measured": 402,
-    "measured_src": "مجموع openSearch$totalResults على 19 مدونة بلوجر"
+    "value": 402,
+    "src": "مجموع openSearch$totalResults على 19 مدونة بلوجر",
+    "read_at": "2026-12-10T11:25:13Z",
+    "live": true,
+    "documented": {
+     "value": 439,
+     "as_of": "2026-12-10",
+     "live": false,
+     "note_ar": "الرقم الموثق من خط الأرقام؛ لسه مش منشور كملف، فاللي فوق هو المقروء دلوقتي."
+    }
    },
    "pages": {
-    "approved": 60,
-    "measured": null,
-    "measured_src": "لسه مفيش مصدر بيقيس 60 صفحة؛ عدد ملفات HTML في المستودع 194"
+    "value": null,
+    "src": null,
+    "live": false,
+    "documented": {
+     "value": 60,
+     "as_of": "2026-12-10",
+     "live": false,
+     "note_ar": "خط الأرقام هو اللي هيوثّقها من sitemap.xml لكل مدونة؛ لحد ما ينشر ملفه تفضل آخر قراءة موثقة."
+    }
    },
    "channels_with_video": {
-    "approved": 20,
-    "measured": 20,
-    "measured_src": "empire-app/data/channel-stats.json"
+    "value": 20,
+    "src": "empire-app/data/channel-stats.json",
+    "read_at": "2026-12-10T11:25:13Z",
+    "live": true
    },
    "videos": {
-    "approved": 146,
-    "measured": 146,
-    "measured_src": "empire-app/data/channel-stats.json"
+    "value": 146,
+    "src": "empire-app/data/channel-stats.json",
+    "read_at": "2026-12-10T11:25:13Z",
+    "live": true
    },
    "site_articles": {
-    "approved": 50,
-    "measured": null,
-    "measured_src": "empire-app/data/articles.json"
+    "value": 63,
+    "src": "empire-app/data/articles.json",
+    "read_at": "2026-12-10T11:25:13Z",
+    "live": true
    }
   }
  },
  "refreshed": {
-  "at": "2026-12-10T11:20:32Z",
+  "at": "2026-12-10T11:25:13Z",
   "items": {
    "المقالات المنشورة": "empire-app/status/stages.json (المرحلة 2: تغذية كل مدونة)",
    "الفيديوهات على يوتيوب": "empire-app/data/channel-stats.json (videos لكل قناة)",
@@ -2100,6 +2119,6 @@
    "المتجر"
   ],
   "note_ar": "الأرقام اللي في items اتعاد قياسها من مصادرها وقت البناء. البنود اللي في kept_from_previous_build محتاجة مصدر آلي لسه مش موصول، ففضلت زي ما هي بوقت قراءتها المكتوب جانبها.",
-  "previous_generated_at": "2026-12-08T23:42:58+00:00"
+  "previous_generated_at": "2026-12-10T11:20:32Z"
  }
 }
