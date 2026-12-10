@@ -34,7 +34,8 @@ BLOGGER = ["tarikh-hadarat", "architecture-engineer", "english-bel-arabiyy", "sh
            "ulum-basita-science", "little-hearts-world-tv", "mostaqbal-alalam", "arabic-animal-world-ar",
            "ghumood-wa-alghaz", "hekayat-alnojoom", "cairoontheline", "simple-science-explained",
            "lemondeexplique", "unmundoexplicado", "ummundoexplicado", "9amazon",
-           "ilmondospiegato", "diewelterklaert", "dunyaaciklandi"]
+           "ilmondospiegato", "diewelterklaert", "dunyaaciklandi",
+           "alamaq-albihar"]
 
 CHANNEL_FEED = os.path.join(os.path.dirname(os.path.abspath(__file__)),
                                "..", "..", "empire-app", "data", "channel-stats.json")
