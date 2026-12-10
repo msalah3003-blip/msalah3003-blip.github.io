@@ -107,3 +107,20 @@ When one product has more than one sellable size and the size changes the verdic
 | `source_url`, `source_kind`, `note_ar` | | where the cost came from and the arithmetic |
 
 `variants_note_ar` states that every variant is measured against the same cheapest market price, so the cheap end is a conservative floor for the heavier sizes. The product-level `status` stays the verdict for the size in the product's own `what_ar`.
+
+## `net_margin` (per product)
+
+The real number: gross margin minus everything it costs to get one order delivered and returned.
+
+| line | source |
+|---|---|
+| `unit_cost` | the product's `cost` |
+| `packaging` | box price by size (Cepack published small-quantity prices: small 26.7, medium 40, large 50 EGP) |
+| `shipping` | Aramex Egypt, 1 kg Cairo to Cairo, 107 EGP (`shipping_reference`) |
+| `channel_commission` | Jumia commission for the product's category, as published for 2026: fashion 15%, home 13%, health and beauty 13%, kids toys 10% |
+| `ads_per_order` | Egypt 2026 benchmark by sector: fashion 35-65, beauty 45-85, home 80-160 EGP per order |
+| `returns` | Egypt average return rate 15-22%; counted as if the returned unit cannot be resold (shipping both ways plus its cost) |
+
+Fields: `scenario_low` and `scenario_high` (worst and best case with the customer paying shipping), `scenario_low_if_customer_ships`, `scenario_high_if_customer_ships`, `net_pct_low`, `net_pct_high`, the same two when we pay shipping, `break_even_price_for_15pct_net_*` (the price a sale needs to clear 15% net), `sources`, `assumptions_ar`, and `unknown_ar` for the lines that are still not measured (our own ad cost and each product's real return rate).
+
+Product level also gets `net_status` / `net_status_ar`, and `ranking_net` orders the inventory by net margin instead of gross.
