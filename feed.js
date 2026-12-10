@@ -8,6 +8,7 @@
   var blog = box.getAttribute('data-blog') || '';
   if (blog === 'none') blog = '';
   var mode = box.getAttribute('data-mode') || 'arts';
+  var LIMIT = parseInt(box.getAttribute('data-limit') || '10', 10) || 10;
   /* موقع من غير مدونة: نطابق صفوف السجل باسم الموقع من المسار أو من data-site */
   var site = box.getAttribute('data-site') || blog ||
              (location.pathname.split('/').filter(Boolean)[0] || '');
@@ -39,7 +40,7 @@
     if (!items.length) return; // keep the fallback list already in the page
     items.sort(function (a, b) { return (b.ts || 0) - (a.ts || 0); });
     var seen = {}, out = '', n = 0;
-    for (var i = 0; i < items.length && n < 10; i++) {
+    for (var i = 0; i < items.length && n < LIMIT; i++) {
       var it = items[i];
       if (!it.link || !it.title || seen[it.link]) continue;
       seen[it.link] = 1;
