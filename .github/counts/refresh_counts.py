@@ -159,7 +159,8 @@ def check_prose(path, page, values):
     so a per-field count, a year, or a price never trips it.
     """
     text = prose_text(page)
-    for key, pat in PROSE_CLAIMS[path]:
+    # the CV print pages carry the markers but no prose claim of their own
+    for key, pat in PROSE_CLAIMS.get(path, []):
         expected = values.get(key)
         if expected is None:
             continue
