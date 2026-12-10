@@ -5,8 +5,8 @@
 (function () {
   var box = document.getElementById('feed-arts');
   if (!box) return;
-  var blog = box.getAttribute('data-blog');
-  if (!blog) return;
+  var blog = box.getAttribute('data-blog') || '';
+  if (blog === 'none') blog = '';
   var mode = box.getAttribute('data-mode') || 'arts';
   var REGISTRY = 'https://msalah3003-blip.github.io/empire-app/data/articles.json';
   var months = ['يناير','فبراير','مارس','أبريل','مايو','يونيو','يوليو','أغسطس','سبتمبر','أكتوبر','نوفمبر','ديسمبر'];
@@ -30,7 +30,7 @@
   };
 
   var items = [];
-  var waiting = 2;
+  var waiting = blog ? 2 : 1;
 
   function render() {
     if (!items.length) return; // keep the fallback list already in the page
@@ -79,8 +79,12 @@
     finish();
   };
   el.onerror = function () { clearTimeout(timer); if (el.parentNode) el.parentNode.removeChild(el); finish(); };
-  el.src = 'https://' + blog + '.blogspot.com/feeds/posts/default?alt=json-in-script&max-results=10&callback=' + cb;
-  document.body.appendChild(el);
+  if (!blog) {
+    finish();
+  } else {
+    el.src = 'https://' + blog + '.blogspot.com/feeds/posts/default?alt=json-in-script&max-results=10&callback=' + cb;
+    document.body.appendChild(el);
+  }
 
   /* ---- 2) سجل المقالات على Pages ---- */
   var gotRegistry = false;
