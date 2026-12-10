@@ -98,6 +98,10 @@ def main():
         for f in res["findings"]:
             print("  [%s] %s - %s" % (f["level"], f["rule_id"], f["why_ar"]))
             print("     rule: %s\n     read %s from %s" % (f["title_ar"], f["read_at"], f["source_url"]))
+        if res.get("stale_in_force"):
+            print("  in force from an older copy (page not re-read today, still blocking): %s" % ", ".join(res["stale_in_force"]))
+        if res.get("not_enforced"):
+            print("  NOT ENFORCED - no verified rule behind these: %s" % ", ".join(res["not_enforced"]))
         if res["manual_rules"]:
             print("  manual, needs a human read: %s" % ", ".join(res["manual_rules"]))
     return {"pass": 0, "warn": 1, "block": 2}[res["verdict"]]

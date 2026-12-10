@@ -113,9 +113,13 @@ def run(rules_doc, draft, corpus=None):
             findings.append({"rule_id": r["id"], "level": level, "category": r.get("category"),
                              "why_ar": why, "title_ar": r.get("title_ar"),
                              "source_url": r.get("source_url"), "quote": r.get("quote"),
-                             "read_at": r.get("read_at")})
+                             "read_at": r.get("read_at"), "stale": bool(r.get("stale")),
+                             "days_stale": r.get("days_stale") or 0})
     verdict = "block" if any(f["level"] == "block" for f in findings) else ("warn" if findings else "pass")
+    stale_in_force = [r["id"] for r in rules_doc.get("rules", []) if r.get("verified") and r.get("stale")]
+    not_enforced = [r["id"] for r in rules_doc.get("rules", []) if not r.get("verified")]
     return {"verdict": verdict, "findings": findings, "manual_rules": manual, "unverified_rules": unverified,
+            "stale_in_force": stale_in_force, "not_enforced": not_enforced,
             "rules_total": len(rules_doc.get("rules", [])), "checked_at": time.strftime("%Y-%m-%dT%H:%M:%S%z")}
 
 def load_rules(src):
