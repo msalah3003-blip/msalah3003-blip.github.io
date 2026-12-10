@@ -245,3 +245,75 @@
 if((s==="akhbar"||s==="awraq"||s==="shop"||s==="namazij")&&!(api.isBot&&api.isBot(navigator))){
 var l=(api.pageLang?api.pageLang(document):(document.documentElement.lang||"ar")).slice(0,2);
 fetch("https://one-world.m-salah3003.workers.dev/pv?s="+s+"&p="+encodeURIComponent(location.pathname)+"&l="+l+"&r="+encodeURIComponent(document.referrer),{mode:"no-cors",keepalive:true}).catch(function(){})}}catch(e){}})();
+
+/* ad units for the sections whose pages are published from their own repos.
+ * Runs only on the allowed section prefixes and only when the page does not
+ * already carry the Adsterra units (no bauval.org anywhere), so a page that was
+ * edited by hand can never end up with the units twice. */
+(function () {
+  try {
+    var doc = document;
+    var ALLOW = ['mozakra', 'simple-science', 'adawatik', 'thikaa', 'simple-explainers', 'oneworld-explained'];
+    var sec = (location.pathname.split('/').filter(Boolean)[0] || '').toLowerCase();
+    if (ALLOW.indexOf(sec) < 0) return;
+    var K7 = '8ea432186d9eb9fa57b73ae557cb0fe2';
+    var K3 = '8447dd9fe112fc63f9d6cfebd56a6566';
+    var NAT = 'e56e6994556221e1fc2ed70e67644e53';
+    function hasAds() {
+      if (doc.getElementById('container-' + NAT)) return true;
+      return /bauval\.org/.test(doc.documentElement.innerHTML || '');
+    }
+    function box(maxw) {
+      var d = doc.createElement('div');
+      d.setAttribute('dir', 'ltr');
+      d.setAttribute('data-ow-ad', '1');
+      d.style.textAlign = 'center';
+      d.style.margin = '14px auto 18px';
+      d.style.maxWidth = maxw;
+      d.style.overflow = 'hidden';
+      return d;
+    }
+    function iframeAd(el, key, w, h) {
+      var s1 = doc.createElement('script');
+      s1.type = 'text/javascript';
+      s1.text = "atOptions = {'key':'" + key + "','format':'iframe','height':" + h + ",'width':" + w + ",'params':{}};";
+      var s2 = doc.createElement('script');
+      s2.setAttribute('data-cfasync', 'false');
+      s2.src = 'https://bauval.org/22/' + key;
+      el.appendChild(s1);
+      el.appendChild(s2);
+    }
+    function nativeAd(el) {
+      var s = doc.createElement('script');
+      s.async = true;
+      s.setAttribute('data-cfasync', 'false');
+      s.src = 'https://bauval.org/21/' + NAT;
+      var c = doc.createElement('div');
+      c.id = 'container-' + NAT;
+      el.appendChild(s);
+      el.appendChild(c);
+    }
+    function place() {
+      if (hasAds()) return;
+      var main = doc.querySelector('main') || doc.body;
+      var top = box('728px');
+      iframeAd(top, K7, 728, 90);
+      var head = doc.querySelector('header') || doc.querySelector('nav');
+      if (head && head.parentNode) head.parentNode.insertBefore(top, head.nextSibling);
+      else main.insertBefore(top, main.firstChild);
+      var mid = box('300px');
+      iframeAd(mid, K3, 300, 250);
+      var scope = doc.querySelector('article') || main;
+      var ps = scope.getElementsByTagName('p');
+      if (ps.length >= 3 && ps[2].parentNode) ps[2].parentNode.insertBefore(mid, ps[2].nextSibling);
+      else scope.appendChild(mid);
+      var last = box('728px');
+      nativeAd(last);
+      var foot = doc.querySelector('footer');
+      if (foot && foot.parentNode) foot.parentNode.insertBefore(last, foot);
+      else main.appendChild(last);
+    }
+    if (doc.readyState === 'loading') doc.addEventListener('DOMContentLoaded', place);
+    else place();
+  } catch (e) {}
+})();
