@@ -46,3 +46,109 @@ window.OW_CONTACT = [
   var note = document.querySelector("[data-contact-note]");
   if (note) note.hidden = true;
 })();
+
+/* Contact form.
+ * Posts to FormSubmit, which forwards the message to the owner's inbox.
+ * The address never appears in this file: the endpoint below is FormSubmit's
+ * random string for this site, not an email address.
+ * If the service is unreachable the visitor is told to use the buttons above,
+ * so a dead endpoint costs a reply route, never a silent lost message.
+ */
+(function () {
+  var host = document.querySelector(".contact .wrap");
+  if (!host) return;
+  var ar = (document.documentElement.lang || "").toLowerCase().indexOf("ar") === 0;
+  var L = ar ? {
+    legend: "أو ابعت رسالة من هنا",
+    name: "الاسم",
+    email: "إيميلك",
+    msg: "الرسالة",
+    send: "ابعت",
+    fast: "محتاج رد سريع؟ ابعت واتساب أو تيليجرام من الأزرار اللي فوق.",
+    sending: "بيتبعت…",
+    ok: "وصلت الرسالة. هرد عليك في أقرب وقت.",
+    err: "الفورم مش شغال دلوقتي. استخدم واتساب أو تيليجرام من الأزرار اللي فوق."
+  } : {
+    legend: "Or send a message here",
+    name: "Name",
+    email: "Your email",
+    msg: "Message",
+    send: "Send",
+    fast: "Need a quick reply? Use WhatsApp or Telegram from the buttons above.",
+    sending: "Sending…",
+    ok: "Got it. I will reply as soon as I can.",
+    err: "The form is not working right now. Use WhatsApp or Telegram from the buttons above."
+  };
+
+  var css = document.createElement("style");
+  css.textContent =
+    ".cform{margin:22px 0 0;max-width:560px;text-align:start}" +
+    ".cform fieldset{border:0;padding:0;margin:0}" +
+    ".cform legend{font-size:.95rem;opacity:.75;margin-bottom:10px;padding:0}" +
+    ".cform label{display:block;font-size:.9rem;margin:10px 0 4px;opacity:.85}" +
+    ".cform input,.cform textarea{width:100%;box-sizing:border-box;padding:10px 12px;border-radius:10px;" +
+    "border:1px solid rgba(255,255,255,.22);background:rgba(255,255,255,.06);color:inherit;" +
+    "font:inherit;font-size:.95rem}" +
+    ".cform textarea{min-height:110px;resize:vertical}" +
+    ".cform input:focus,.cform textarea:focus{outline:2px solid rgba(255,255,255,.45);outline-offset:1px}" +
+    ".cform button{margin-top:14px;padding:10px 20px;border-radius:999px;border:0;cursor:pointer;" +
+    "font:inherit;font-size:.95rem;font-weight:600;background:#fff;color:#111}" +
+    ".cform button[disabled]{opacity:.6;cursor:default}" +
+    ".cform .cmsg{margin:10px 0 0;font-size:.9rem;min-height:1.2em}" +
+    ".cform .cmsg.ok{color:#7fd6a0}.cform .cmsg.err{color:#ffb4a2}" +
+    ".cform .cfast{margin:10px 0 0;font-size:.85rem;opacity:.7}" +
+    ".cform .hp{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}";
+  document.head.appendChild(css);
+
+  var form = document.createElement("form");
+  form.className = "cform";
+  form.innerHTML =
+    '<fieldset><legend>' + L.legend + '</legend>' +
+    '<label for="cf-name">' + L.name + '</label>' +
+    '<input id="cf-name" name="name" type="text" required autocomplete="name">' +
+    '<label for="cf-email">' + L.email + '</label>' +
+    '<input id="cf-email" name="email" type="email" required autocomplete="email">' +
+    '<label for="cf-msg">' + L.msg + '</label>' +
+    '<textarea id="cf-msg" name="message" required></textarea>' +
+    '<input class="hp" type="text" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true">' +
+    '<button type="submit">' + L.send + '</button>' +
+    '<p class="cfast">' + L.fast + '</p>' +
+    '<p class="cmsg" role="status" aria-live="polite"></p></fieldset>';
+  host.appendChild(form);
+
+  var out = form.querySelector(".cmsg");
+  var btn = form.querySelector("button");
+
+  form.addEventListener("submit", function (ev) {
+    ev.preventDefault();
+    if (form.querySelector('[name="_honey"]').value) return;
+    out.className = "cmsg";
+    out.textContent = L.sending;
+    btn.disabled = true;
+    var body = {
+      name: form.name.value.trim(),
+      email: form.email.value.trim(),
+      message: form.message.value.trim(),
+      _subject: "Portfolio contact form"
+    };
+    fetch("https://formsubmit.co/ajax/d0d279a58adb52c1e56b42588cf633df", {
+      method: "POST",
+      headers: { "Content-Type": "application/json", "Accept": "application/json" },
+      body: JSON.stringify(body)
+    }).then(function (r) { return r.json(); }).then(function (d) {
+      if (d && String(d.success) === "true") {
+        form.reset();
+        out.className = "cmsg ok";
+        out.textContent = L.ok;
+      } else {
+        out.className = "cmsg err";
+        out.textContent = L.err;
+      }
+      btn.disabled = false;
+    }).catch(function () {
+      out.className = "cmsg err";
+      out.textContent = L.err;
+      btn.disabled = false;
+    });
+  });
+})();
