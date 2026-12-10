@@ -1,86 +1,432 @@
 {
-  "schema": "empire.construction.materials/1",
-  "generated_at": "2026-12-10T17:02:45Z",
-  "items": [
-    {
-      "id": "uhpc",
-      "name_ar": "خرسانة فائقة الأداء",
-      "use_candidate_ar": "عناصر أو إصلاحات خاصة حسب تصميم المهندس",
-      "evidence_required_ar": "نتائج اختبارات الخلطة وطريقة التنفيذ والمعالجة",
-      "state": "candidate",
-      "supplier": null,
-      "verified_product_spec": null,
-      "note_ar": "مش توصية شراء أو تنفيذ. يلزم مصدر للمنتج وموافقة المشروع."
-    },
-    {
-      "id": "clt",
-      "name_ar": "خشب مصفح متعامد",
-      "use_candidate_ar": "نظام أو لوح إنشائي بعد دراسة واعتماد",
-      "evidence_required_ar": "أداء الحريق والرطوبة وتفاصيل الوصل ونطاق مورد معتمد",
-      "state": "candidate",
-      "supplier": null,
-      "verified_product_spec": null,
-      "note_ar": "مش توصية شراء أو تنفيذ. يلزم مصدر للمنتج وموافقة المشروع."
-    },
-    {
-      "id": "aac",
-      "name_ar": "بلوك خرسانة خلوية معقمة",
-      "use_candidate_ar": "قواطع أو جدران حسب المنتج والتصميم",
-      "evidence_required_ar": "وثائق الكثافة والعزل والحريق ونظام الربط",
-      "state": "candidate",
-      "supplier": null,
-      "verified_product_spec": null,
-      "note_ar": "مش توصية شراء أو تنفيذ. يلزم مصدر للمنتج وموافقة المشروع."
-    },
-    {
-      "id": "gfrp",
-      "name_ar": "تسليح من بوليمر مقوى بالألياف الزجاجية",
-      "use_candidate_ar": "بديل في حالات التآكل بعد تحقق التصميم",
-      "evidence_required_ar": "بيانات المنتج وحدود التعرض وسلوك الوصل والأحمال",
-      "state": "candidate",
-      "supplier": null,
-      "verified_product_spec": null,
-      "note_ar": "مش توصية شراء أو تنفيذ. يلزم مصدر للمنتج وموافقة المشروع."
-    },
-    {
-      "id": "insulated_panels",
-      "name_ar": "ألواح معزولة مركبة",
-      "use_candidate_ar": "واجهات أو أسقف حسب موافقة المشروع",
-      "evidence_required_ar": "اعتماد التجميعة بالحريق وملفات الوصل والفواصل",
-      "state": "candidate",
-      "supplier": null,
-      "verified_product_spec": null,
-      "note_ar": "مش توصية شراء أو تنفيذ. يلزم مصدر للمنتج وموافقة المشروع."
-    },
-    {
-      "id": "permeable_paving",
-      "name_ar": "رصف منفذ للمياه",
-      "use_candidate_ar": "حل سطحي في موقع ملائم للصرف",
-      "evidence_required_ar": "تقرير النفاذية وتصريف الموقع وخطة الصيانة",
-      "state": "candidate",
-      "supplier": null,
-      "verified_product_spec": null,
-      "note_ar": "مش توصية شراء أو تنفيذ. يلزم مصدر للمنتج وموافقة المشروع."
-    },
-    {
-      "id": "recycled_aggregate",
-      "name_ar": "ركام معاد تدويره",
-      "use_candidate_ar": "خيار مادة يخضع للمواصفة والتوريد",
-      "evidence_required_ar": "تتبع مصدر الركام والتلوث وتقرير الاختبارات الخاصة بالمشروع",
-      "state": "candidate",
-      "supplier": null,
-      "verified_product_spec": null,
-      "note_ar": "مش توصية شراء أو تنفيذ. يلزم مصدر للمنتج وموافقة المشروع."
-    },
-    {
-      "id": "low_carbon_binder",
-      "name_ar": "مواد رابطة بخيار أقل أثرًا كربونيًا",
-      "use_candidate_ar": "بديل خلطة عند ثبوت الأداء وموافقة المشروع",
-      "evidence_required_ar": "إقرار بيئي للمنتج وحدود المقارنة ونتائج الاختبارات",
-      "state": "candidate",
-      "supplier": null,
-      "verified_product_spec": null,
-      "note_ar": "مش توصية شراء أو تنفيذ. يلزم مصدر للمنتج وموافقة المشروع."
-    }
-  ]
+ "schema": "empire.construction.materials/1",
+ "generated_at": "2026-12-10T19:35:00Z",
+ "rule_ar": "مكتبة مواد للدراسة: لكل مادة استخدام مرشح وخصائص تُطلب في ورقة البيانات والدليل المطلوب قبل الاعتماد. مفيش قيمة رقمية معروضة بدون ورقة بيانات المنتج نفسه.",
+ "items": [
+  {
+   "id": "uhpc",
+   "name_ar": "خرسانة فائقة الأداء",
+   "family_ar": "خرسانة",
+   "use_candidate_ar": "عناصر رقيقة أو معمارية أو إصلاحات خاصة حسب تصميم المهندس",
+   "properties_to_demand_ar": [
+    "مقاومة الضغط التصميمية",
+    "مقاومة الشد بالألياف",
+    "قابلية التشغيل"
+   ],
+   "evidence_required_ar": "نتائج اختبارات الخلطة وطريقة التنفيذ والمعالجة",
+   "limits_ar": "خلطة حساسة للتنفيذ ومكلفة؛ محتاجة مقاول متخصص",
+   "state": "candidate",
+   "supplier": null,
+   "verified_product_spec": null,
+   "note_ar": "مرشح للدراسة، مش توصية شراء ولا اعتماد تنفيذ. يلزم ورقة بيانات المنتج وموافقة المشروع قبل أي استخدام."
+  },
+  {
+   "id": "grc",
+   "name_ar": "خرسانة ألياف زجاجية",
+   "family_ar": "خرسانة",
+   "use_candidate_ar": "واجهات وعناصر زخرفية خفيفة",
+   "properties_to_demand_ar": [
+    "مقاومة الانحناء",
+    "نسبة الألياف",
+    "امتصاص الماء"
+   ],
+   "evidence_required_ar": "شهادة الخلطة وعينات معتمدة وطريقة التثبيت",
+   "limits_ar": "ضعف المقاومة القلوية لو الألياف غير مقاومة",
+   "state": "candidate",
+   "supplier": null,
+   "verified_product_spec": null,
+   "note_ar": "مرشح للدراسة، مش توصية شراء ولا اعتماد تنفيذ. يلزم ورقة بيانات المنتج وموافقة المشروع قبل أي استخدام."
+  },
+  {
+   "id": "aac",
+   "name_ar": "بلوك خرساني خلوي معالج بالبخار",
+   "family_ar": "مباني",
+   "use_candidate_ar": "حوائط غير حاملة وعزل حراري",
+   "properties_to_demand_ar": [
+    "الكثافة",
+    "مقاومة الضغط",
+    "التوصيل الحراري"
+   ],
+   "evidence_required_ar": "ورقة بيانات المنتج وشهادة مقاومة الحريق",
+   "limits_ar": "يحتاج معالجة ومونة مخصصة؛ ضعيف أمام الرطوبة المستمرة",
+   "state": "candidate",
+   "supplier": null,
+   "verified_product_spec": null,
+   "note_ar": "مرشح للدراسة، مش توصية شراء ولا اعتماد تنفيذ. يلزم ورقة بيانات المنتج وموافقة المشروع قبل أي استخدام."
+  },
+  {
+   "id": "lime_sand",
+   "name_ar": "طوب رملي جيري",
+   "family_ar": "مباني",
+   "use_candidate_ar": "حوائط منتظمة ومقاسات دقيقة",
+   "properties_to_demand_ar": [
+    "مقاومة الضغط",
+    "امتصاص الماء",
+    "المقاسات"
+   ],
+   "evidence_required_ar": "شهادة المنتج وعينة",
+   "limits_ar": "محدود في القص والتخريم",
+   "state": "candidate",
+   "supplier": null,
+   "verified_product_spec": null,
+   "note_ar": "مرشح للدراسة، مش توصية شراء ولا اعتماد تنفيذ. يلزم ورقة بيانات المنتج وموافقة المشروع قبل أي استخدام."
+  },
+  {
+   "id": "steel_sec",
+   "name_ar": "قطاعات صلب إنشائي",
+   "family_ar": "حديد",
+   "use_candidate_ar": "هياكل معدنية وأرضيات ومدادات",
+   "properties_to_demand_ar": [
+    "درجة الصلب",
+    "حد الخضوع",
+    "الاستطالة"
+   ],
+   "evidence_required_ar": "شهادة مصنع وتحليل كيميائي وشهادة اختبار",
+   "limits_ar": "يحتاج حماية من الحريق والتآكل",
+   "state": "candidate",
+   "supplier": null,
+   "verified_product_spec": null,
+   "note_ar": "مرشح للدراسة، مش توصية شراء ولا اعتماد تنفيذ. يلزم ورقة بيانات المنتج وموافقة المشروع قبل أي استخدام."
+  },
+  {
+   "id": "ss316",
+   "name_ar": "ستانلس ستيل 316",
+   "family_ar": "حديد",
+   "use_candidate_ar": "أسطح ملامسة للرطوبة أو الكلوريد",
+   "properties_to_demand_ar": [
+    "درجة السبيكة",
+    "نسبة الموليبدينوم",
+    "خشونة السطح"
+   ],
+   "evidence_required_ar": "شهادة الخامة وتقرير تحليل",
+   "limits_ar": "أغلى من 304؛ يحتاج لحام مؤهل",
+   "state": "candidate",
+   "supplier": null,
+   "verified_product_spec": null,
+   "note_ar": "مرشح للدراسة، مش توصية شراء ولا اعتماد تنفيذ. يلزم ورقة بيانات المنتج وموافقة المشروع قبل أي استخدام."
+  },
+  {
+   "id": "alu_cw",
+   "name_ar": "واجهة ألومنيوم منظمة",
+   "family_ar": "واجهات",
+   "use_candidate_ar": "واجهات زجاجية وكلادينج معتمد",
+   "properties_to_demand_ar": [
+    "درجة الألومنيوم",
+    "سماكة القطاع",
+    "عزل حراري ومائي"
+   ],
+   "evidence_required_ar": "تقرير أداء الواجهة واختبار الهواء والماء",
+   "limits_ar": "يحتاج تفاصيل تثبيت وحركة حرارية محسوبة",
+   "state": "candidate",
+   "supplier": null,
+   "verified_product_spec": null,
+   "note_ar": "مرشح للدراسة، مش توصية شراء ولا اعتماد تنفيذ. يلزم ورقة بيانات المنتج وموافقة المشروع قبل أي استخدام."
+  },
+  {
+   "id": "low_e",
+   "name_ar": "زجاج عازل Low-E",
+   "family_ar": "زجاج",
+   "use_candidate_ar": "فتحات وواجهات تقلل الحمل الحراري",
+   "properties_to_demand_ar": [
+    "قيمة U",
+    "معامل الشمس",
+    "الأمان عند الكسر"
+   ],
+   "evidence_required_ar": "تقرير أداء زجاجي وعينة",
+   "limits_ar": "يحتاج حساب حراري؛ بعض الأنواع تحد من الضوء",
+   "state": "candidate",
+   "supplier": null,
+   "verified_product_spec": null,
+   "note_ar": "مرشح للدراسة، مش توصية شراء ولا اعتماد تنفيذ. يلزم ورقة بيانات المنتج وموافقة المشروع قبل أي استخدام."
+  },
+  {
+   "id": "laminated",
+   "name_ar": "زجاج ملصق أمني",
+   "family_ar": "زجاج",
+   "use_candidate_ar": "مواضع أمان أو سقف زجاجي",
+   "properties_to_demand_ar": [
+    "عدد الطبقات",
+    "سماكة البلاستيك",
+    "تصنيف الأمان"
+   ],
+   "evidence_required_ar": "شهادة الأداء وعينة كسر",
+   "limits_ar": "الوزن يحتاج تثبيت خاص",
+   "state": "candidate",
+   "supplier": null,
+   "verified_product_spec": null,
+   "note_ar": "مرشح للدراسة، مش توصية شراء ولا اعتماد تنفيذ. يلزم ورقة بيانات المنتج وموافقة المشروع قبل أي استخدام."
+  },
+  {
+   "id": "etfe",
+   "name_ar": "أغشية ETFE",
+   "family_ar": "أغشية",
+   "use_candidate_ar": "أسقف خفيفة ومساحات كبيرة",
+   "properties_to_demand_ar": [
+    "سماكة الغشاء",
+    "نفاذية الضوء",
+    "مقاومة الحريق"
+   ],
+   "evidence_required_ar": "شهادة المنتج وحساب الأحمال",
+   "limits_ar": "محتاج هيكل وشد وتفاصيل تصريف",
+   "state": "candidate",
+   "supplier": null,
+   "verified_product_spec": null,
+   "note_ar": "مرشح للدراسة، مش توصية شراء ولا اعتماد تنفيذ. يلزم ورقة بيانات المنتج وموافقة المشروع قبل أي استخدام."
+  },
+  {
+   "id": "xps",
+   "name_ar": "عزل حراري XPS",
+   "family_ar": "عزل",
+   "use_candidate_ar": "أسطح وحوائط وأرضيات",
+   "properties_to_demand_ar": [
+    "التوصيل الحراري",
+    "مقاومة الضغط",
+    "امتصاص الماء"
+   ],
+   "evidence_required_ar": "ورقة بيانات وشهادة حريق",
+   "limits_ar": "يحتاج حماية فوقه؛ سلوك الحريق يُقرأ",
+   "state": "candidate",
+   "supplier": null,
+   "verified_product_spec": null,
+   "note_ar": "مرشح للدراسة، مش توصية شراء ولا اعتماد تنفيذ. يلزم ورقة بيانات المنتج وموافقة المشروع قبل أي استخدام."
+  },
+  {
+   "id": "rockwool",
+   "name_ar": "صوف صخري",
+   "family_ar": "عزل",
+   "use_candidate_ar": "عزل حراري وصوتي ومقاومة حريق",
+   "properties_to_demand_ar": [
+    "الكثافة",
+    "التوصيل الحراري",
+    "تصنيف الحريق"
+   ],
+   "evidence_required_ar": "شهادة تصنيف حريق",
+   "limits_ar": "يتأثر بالرطوبة؛ يحتاج تغليف",
+   "state": "candidate",
+   "supplier": null,
+   "verified_product_spec": null,
+   "note_ar": "مرشح للدراسة، مش توصية شراء ولا اعتماد تنفيذ. يلزم ورقة بيانات المنتج وموافقة المشروع قبل أي استخدام."
+  },
+  {
+   "id": "pu_foam",
+   "name_ar": "فوم بولي يوريثان",
+   "family_ar": "عزل",
+   "use_candidate_ar": "رش أسطح وحوائط",
+   "properties_to_demand_ar": [
+    "الكثافة",
+    "التوصيل الحراري",
+    "مقاومة الحريق"
+   ],
+   "evidence_required_ar": "ورقة بيانات وتصنيف حريق",
+   "limits_ar": "يحتاج تنفيذ بطبقات محددة وظروف جوية",
+   "state": "candidate",
+   "supplier": null,
+   "verified_product_spec": null,
+   "note_ar": "مرشح للدراسة، مش توصية شراء ولا اعتماد تنفيذ. يلزم ورقة بيانات المنتج وموافقة المشروع قبل أي استخدام."
+  },
+  {
+   "id": "bitumen_mb",
+   "name_ar": "ممبرين بيتوميني",
+   "family_ar": "عزل مائي",
+   "use_candidate_ar": "أسطح وقواعد ومياه جوفية",
+   "properties_to_demand_ar": [
+    "سماكة الطبقة",
+    "عدد الطبقات",
+    "المرونة عند الحرارة"
+   ],
+   "evidence_required_ar": "شهادة المنتج وتفاصيل التراكب",
+   "limits_ar": "يحتاج سطح مستوٍ وتفاصيل زوايا",
+   "state": "candidate",
+   "supplier": null,
+   "verified_product_spec": null,
+   "note_ar": "مرشح للدراسة، مش توصية شراء ولا اعتماد تنفيذ. يلزم ورقة بيانات المنتج وموافقة المشروع قبل أي استخدام."
+  },
+  {
+   "id": "cement_wp",
+   "name_ar": "عزل أسمنتي بلوري",
+   "family_ar": "عزل مائي",
+   "use_candidate_ar": "خزانات وأساسات وحمامات",
+   "properties_to_demand_ar": [
+    "مقاومة الضغط الهيدروستاتيكي",
+    "سماكة التطبيق",
+    "زمن الشك"
+   ],
+   "evidence_required_ar": "ورقة بيانات وطريقة تطبيق",
+   "limits_ar": "محتاج معالجة رطبة ومقاول ماهر",
+   "state": "candidate",
+   "supplier": null,
+   "verified_product_spec": null,
+   "note_ar": "مرشح للدراسة، مش توصية شراء ولا اعتماد تنفيذ. يلزم ورقة بيانات المنتج وموافقة المشروع قبل أي استخدام."
+  },
+  {
+   "id": "epoxy_fl",
+   "name_ar": "أرضية إيبوكسي",
+   "family_ar": "تشطيبات",
+   "use_candidate_ar": "أرضيات صناعية ومخازن",
+   "properties_to_demand_ar": [
+    "مقاومة الاحتكاك",
+    "مقاومة الكيماويات",
+    "سماكة النظام"
+   ],
+   "evidence_required_ar": "ورقة بيانات وشهادة انبعاث",
+   "limits_ar": "يحتاج سطح جاف ونظيف؛ حساس للرطوبة",
+   "state": "candidate",
+   "supplier": null,
+   "verified_product_spec": null,
+   "note_ar": "مرشح للدراسة، مش توصية شراء ولا اعتماد تنفيذ. يلزم ورقة بيانات المنتج وموافقة المشروع قبل أي استخدام."
+  },
+  {
+   "id": "porcelain",
+   "name_ar": "ألواح بورسلان كبيرة",
+   "family_ar": "تشطيبات",
+   "use_candidate_ar": "أرضيات وحوائط وأسطح",
+   "properties_to_demand_ar": [
+    "مقاومة الانزلاق",
+    "امتصاص الماء",
+    "مقاومة الكسر"
+   ],
+   "evidence_required_ar": "شهادة المنتج وعينة",
+   "limits_ar": "الوزن يحتاج معدات تركيب مناسبة",
+   "state": "candidate",
+   "supplier": null,
+   "verified_product_spec": null,
+   "note_ar": "مرشح للدراسة، مش توصية شراء ولا اعتماد تنفيذ. يلزم ورقة بيانات المنتج وموافقة المشروع قبل أي استخدام."
+  },
+  {
+   "id": "hpl",
+   "name_ar": "ألواح HPL مضغوطة",
+   "family_ar": "تشطيبات",
+   "use_candidate_ar": "واجهات داخلية وخارجية",
+   "properties_to_demand_ar": [
+    "مقاومة الخدش",
+    "تصنيف الحريق",
+    "ثبات اللون"
+   ],
+   "evidence_required_ar": "ورقة بيانات وتصنيف حريق",
+   "limits_ar": "يحتاج تثبيت مخفي وتفاصيل فواصل",
+   "state": "candidate",
+   "supplier": null,
+   "verified_product_spec": null,
+   "note_ar": "مرشح للدراسة، مش توصية شراء ولا اعتماد تنفيذ. يلزم ورقة بيانات المنتج وموافقة المشروع قبل أي استخدام."
+  },
+  {
+   "id": "wpc",
+   "name_ar": "مركب خشب بلاستيك WPC",
+   "family_ar": "تشطيبات",
+   "use_candidate_ar": "أرضيات خارجية وأسوار",
+   "properties_to_demand_ar": [
+    "امتصاص الماء",
+    "مقاومة الانزلاق",
+    "ثبات الأبعاد"
+   ],
+   "evidence_required_ar": "ورقة بيانات وتقرير تعرض للأشعة",
+   "limits_ar": "يتغير لونه مع الشمس؛ يحتاج تثبيت بمسافات",
+   "state": "candidate",
+   "supplier": null,
+   "verified_product_spec": null,
+   "note_ar": "مرشح للدراسة، مش توصية شراء ولا اعتماد تنفيذ. يلزم ورقة بيانات المنتج وموافقة المشروع قبل أي استخدام."
+  },
+  {
+   "id": "microcement",
+   "name_ar": "ميكروسمنت",
+   "family_ar": "تشطيبات",
+   "use_candidate_ar": "أسطح متصلة بدون فواصل",
+   "properties_to_demand_ar": [
+    "سماكة النظام",
+    "مقاومة الخدش",
+    "الالتصاق"
+   ],
+   "evidence_required_ar": "ورقة بيانات وعينة تطبيق",
+   "limits_ar": "محتاج مهارة عالية؛ أقل مقاومة من السيراميك",
+   "state": "candidate",
+   "supplier": null,
+   "verified_product_spec": null,
+   "note_ar": "مرشح للدراسة، مش توصية شراء ولا اعتماد تنفيذ. يلزم ورقة بيانات المنتج وموافقة المشروع قبل أي استخدام."
+  },
+  {
+   "id": "gfrp_rebar",
+   "name_ar": "حديد تسليح GFRP",
+   "family_ar": "حديد",
+   "use_candidate_ar": "عناصر معرضة للكلوريد أو المجال المغناطيسي",
+   "properties_to_demand_ar": [
+    "مقاومة الشد",
+    "معامل المرونة",
+    "المقاومة القلوية"
+   ],
+   "evidence_required_ar": "تقرير اختبارات ومواصفة تصميم",
+   "limits_ar": "مفيش سلوك لدونة؛ يحتاج تصميم مختلف",
+   "state": "candidate",
+   "supplier": null,
+   "verified_product_spec": null,
+   "note_ar": "مرشح للدراسة، مش توصية شراء ولا اعتماد تنفيذ. يلزم ورقة بيانات المنتج وموافقة المشروع قبل أي استخدام."
+  },
+  {
+   "id": "recycled_agg",
+   "name_ar": "ركام معاد تدويره",
+   "family_ar": "خرسانة",
+   "use_candidate_ar": "خرسانة غير إنشائية أو بأداء محسوب",
+   "properties_to_demand_ar": [
+    "نسبة الركام المعاد",
+    "مقاومة الضغط",
+    "امتصاص الماء"
+   ],
+   "evidence_required_ar": "تقرير مصدر الركام واختبارات الخلطة",
+   "limits_ar": "تقل المقاومة والثبات؛ تحتاج موافقة تصميم",
+   "state": "candidate",
+   "supplier": null,
+   "verified_product_spec": null,
+   "note_ar": "مرشح للدراسة، مش توصية شراء ولا اعتماد تنفيذ. يلزم ورقة بيانات المنتج وموافقة المشروع قبل أي استخدام."
+  },
+  {
+   "id": "pcm",
+   "name_ar": "مواد تغيير الطور PCM",
+   "family_ar": "طاقة",
+   "use_candidate_ar": "تقليل تقلبات الحرارة داخل الفراغ",
+   "properties_to_demand_ar": [
+    "سعة التخزين الحراري",
+    "مدى درجة الانصهار",
+    "تصنيف الحريق"
+   ],
+   "evidence_required_ar": "ورقة بيانات وحساب أداء",
+   "limits_ar": "مكلفة؛ أدائها يعتمد على التصميم",
+   "state": "candidate",
+   "supplier": null,
+   "verified_product_spec": null,
+   "note_ar": "مرشح للدراسة، مش توصية شراء ولا اعتماد تنفيذ. يلزم ورقة بيانات المنتج وموافقة المشروع قبل أي استخدام."
+  },
+  {
+   "id": "green_roof",
+   "name_ar": "نظام سطح أخضر",
+   "family_ar": "أسطح",
+   "use_candidate_ar": "عزل حراري وتصريف مياه الأمطار",
+   "properties_to_demand_ar": [
+    "الوزن مشبع",
+    "طبقة التصريف",
+    "نوع النبات"
+   ],
+   "evidence_required_ar": "تفاصيل النظام وحساب الأحمال",
+   "limits_ar": "يزيد الأحمال؛ يحتاج صيانة ومصارف",
+   "state": "candidate",
+   "supplier": null,
+   "verified_product_spec": null,
+   "note_ar": "مرشح للدراسة، مش توصية شراء ولا اعتماد تنفيذ. يلزم ورقة بيانات المنتج وموافقة المشروع قبل أي استخدام."
+  },
+  {
+   "id": "bipv",
+   "name_ar": "خلايا شمسية مدمجة في الواجهة",
+   "family_ar": "طاقة",
+   "use_candidate_ar": "توليد كهرباء من الواجهة أو السطح",
+   "properties_to_demand_ar": [
+    "القدرة لكل متر",
+    "معامل الحرارة",
+    "زجاج الأمان"
+   ],
+   "evidence_required_ar": "ورقة بيانات عاكس وأداء وتوصيلات",
+   "limits_ar": "يحتاج تنسيق كهربائي وإنشائي",
+   "state": "candidate",
+   "supplier": null,
+   "verified_product_spec": null,
+   "note_ar": "مرشح للدراسة، مش توصية شراء ولا اعتماد تنفيذ. يلزم ورقة بيانات المنتج وموافقة المشروع قبل أي استخدام."
+  }
+ ]
 }
