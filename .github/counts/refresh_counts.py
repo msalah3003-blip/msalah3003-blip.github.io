@@ -228,16 +228,15 @@ def main():
     if not failed:
         values["pages"] = str(pgs)
 
-    # articles on the sites: article URLs in the sitemaps, chrome pages excluded
-    arts, failed = 0, False
-    for slug in SITES:
-        try:
-            arts += site_articles(slug)
-        except Exception as e:
-            failed = True
-            errors.append("site %s: %s" % (slug, e))
-    if not failed:
-        values["sitearticles"] = str(arts)
+    # articles on the sites: the published record the app keeps, one row per
+    # article. The sitemaps were the wrong source: they miss sites that carry
+    # articles and they include pages that are not articles.
+    try:
+        feed = json.loads(get(SITE + "empire-app/data/articles.json"))
+        links = set(r.get("link") for r in feed.get("articles", []) if r.get("link"))
+        values["sitearticles"] = str(len(links))
+    except Exception as e:
+        errors.append("sitearticles: %s" % e)
 
     for path in PAGES:
         check_prose(path, pages[path], values)
