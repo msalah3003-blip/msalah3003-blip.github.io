@@ -1,78 +1,103 @@
 {
-  "schema": "empire.payouts/3",
-  "generated_at": "2026-12-09T00:09:07+02:00",
-  "allowed_statuses": [
-    "confirmed_working",
-    "account_reported",
-    "pending_review",
-    "limited",
-    "refused",
-    "unknown"
-  ],
-  "methods": [
-    {
-      "method_id": "aaib_international_bank_transfer",
-      "name_ar": "تحويل بنكي دولي إلى AAIB",
-      "scope": "international",
-      "status": "account_reported",
-      "status_ar": "حساب مُسجّل",
-      "read_at": "2026-12-08T19:23:23+02:00"
-    },
-    {
-      "method_id": "skrill",
-      "name_ar": "سكريل",
-      "scope": "international",
-      "status": "account_reported",
-      "status_ar": "حساب مُسجّل",
-      "read_at": "2026-12-08T23:40:55+02:00"
-    },
-    {
-      "method_id": "western_union",
-      "name_ar": "ويسترن يونيون",
-      "scope": "international",
-      "status": "account_reported",
-      "status_ar": "حساب مُسجّل",
-      "read_at": "2026-12-08T23:42:39+02:00"
-    },
-    {
-      "method_id": "egypt_post",
-      "name_ar": "البريد المصري",
-      "scope": "international",
-      "status": "account_reported",
-      "status_ar": "حساب مُسجّل",
-      "read_at": "2026-12-08T23:42:39+02:00"
-    },
-    {
-      "method_id": "instapay",
-      "name_ar": "إنستاباي",
-      "scope": "domestic",
-      "status": "account_reported",
-      "status_ar": "حساب مُسجّل",
-      "read_at": "2026-12-08T23:43:47+02:00"
-    },
-    {
-      "method_id": "mobile_wallets",
-      "name_ar": "المحافظ الإلكترونية",
-      "scope": "domestic",
-      "status": "account_reported",
-      "status_ar": "حساب مُسجّل",
-      "read_at": "2026-12-08T23:43:47+02:00"
-    },
-    {
-      "method_id": "paypal",
-      "name_ar": "باي بال",
-      "scope": "international",
-      "status": "unknown",
-      "status_ar": "غير معروف",
-      "read_at": null
-    },
-    {
-      "method_id": "payoneer",
-      "name_ar": "بايونير",
-      "scope": "international",
-      "status": "refused",
-      "status_ar": "مرفوض",
-      "read_at": "2026-12-08T05:56:00+02:00"
-    }
-  ]
+ "schema": "empire.payouts/3",
+ "generated_at": "2026-12-10T18:45:00+02:00",
+ "allowed_statuses": [
+  "confirmed_working",
+  "account_reported",
+  "pending_review",
+  "limited",
+  "refused",
+  "unknown"
+ ],
+ "methods": [
+  {
+   "method_id": "aaib_international_bank_transfer",
+   "name_ar": "تحويل بنكي دولي إلى AAIB",
+   "scope": "international",
+   "status": "account_reported",
+   "status_ar": "حساب مُسجّل",
+   "read_at": "2026-12-08T19:23:23+02:00",
+   "evidence_ar": "بانر «Your payout setup is complete» على صفحة Digistore24 بعد إعادة تحميل الصفحة، 8 ديسمبر 19:23. مفيش تحويلة وصلت: الرصيد صفر.",
+   "source_url": "https://help.digistore24.com/hc/en-us/articles/23461749197457-Set-up-payout-account-as-a-vendor",
+   "note_ar": "أدسنس بيسمح بتحويل بنكي لمصر (support.google.com/adsense/answer/3372975، قراءة 9 ديسمبر)، والبنك لازم يكون في نفس بلد عنوان الدفع. اسم المستفيد على Digistore24 أربع أجزاء والبنك ثلاثة — مش متحقق، ومش بنغيّره."
+  },
+  {
+   "method_id": "skrill",
+   "name_ar": "سكريل",
+   "scope": "international",
+   "status": "unknown",
+   "status_ar": "غير معروف",
+   "read_at": "2026-12-08T23:40:55+02:00",
+   "evidence_ar": "مفيش دخول سكريل في الخزنة، وسجلّنا بيقول إن وجود الحساب غير مثبت. اللي اتقرا هو صفحات سكريل نفسها عن مصر، مش حسابه.",
+   "source_url": "https://www.skrill.com/en/siteinformation/fees/egy/",
+   "note_ar": "مصر مخدومة على فورم التسجيل (EUR)، والسحب البنكي 5.50 يورو + 4.49% تحويل. الحد الأدنى مش منشور. تغيير الحالة لـ«غير معروف» لأن «حساب مُسجّل» كانت كلام المالك مش قراءة."
+  },
+  {
+   "method_id": "western_union",
+   "name_ar": "ويسترن يونيون",
+   "scope": "international",
+   "status": "account_reported",
+   "status_ar": "حساب مُسجّل",
+   "read_at": "2026-12-10T18:45:00+02:00",
+   "evidence_ar": "صفحة ويسترن يونيون مصر، مقروءة 10 ديسمبر: الاستلام كاش من الوكيل ببطاقة رقم قومي حكومية، أو على حساب بنكي بشرط إن حساب المستلم يكون بعملة محلية.",
+   "source_url": "https://www.westernunion.com/eg/en/receive-money.html",
+   "note_ar": "مفيش حساب مطلوب عند المستلم؛ المرسل هو اللي بيبدأ التحويل ويدفع الرسوم."
+  },
+  {
+   "method_id": "egypt_post",
+   "name_ar": "البريد المصري",
+   "scope": "international",
+   "status": "account_reported",
+   "status_ar": "حساب مُسجّل",
+   "read_at": "2026-12-10T18:45:00+02:00",
+   "evidence_ar": "صفحة البريد المصري لخدمة الحوالات الدولية، مقروءة 10 ديسمبر: استقبال حوالات من خارج مصر وصرفها من أي مكتب بريد ببطاقة الرقم القومي، والصرف بالعملة المحلية، خلال ساعتين.",
+   "source_url": "https://egyptpost.gov.eg/ar-eg/home/information-services/%D8%AE%D8%AF%D9%85%D8%A9-%D8%A7%D9%84%D8%AD%D9%88%D8%A7%D9%84%D8%A7%D8%AA-%D8%A7%D9%84%D8%AF%D9%88%D9%84%D9%8A%D8%A9/",
+   "note_ar": "المرسل لازم يبعت حوالة بريد/ويسترن يونيون، مش تحويل بنكي."
+  },
+  {
+   "method_id": "instapay",
+   "name_ar": "إنستاباي",
+   "scope": "domestic",
+   "status": "account_reported",
+   "status_ar": "حساب مُسجّل",
+   "read_at": "2026-12-08T23:43:47+02:00",
+   "evidence_ar": "مفيش قراءة حساب. موقع إنستاباي نفسه مش فتح معانا (SSL error) النهاردة. المصدر الوحيد اللي ذكر استقبال تحويلات من الخارج مصدر تالت (docs.barcoder.ai) مش المشغّل.",
+   "source_url": "https://instapay.eg/",
+   "note_ar": "عبور الحدود غير مثبت. النطاق العملي محلي: تحويلات بين حسابات ومحافظ داخل مصر."
+  },
+  {
+   "method_id": "mobile_wallets",
+   "name_ar": "المحافظ الإلكترونية",
+   "scope": "domestic",
+   "status": "account_reported",
+   "status_ar": "حساب مُسجّل",
+   "read_at": "2026-12-10T18:45:00+02:00",
+   "evidence_ar": "البنك المركزي المصري، صفحة المحافظ الإلكترونية (آخر تحديث 23 مارس 2023): «Sending and receiving between all mobile wallets in Egypt, as well as receiving cross-border funds».",
+   "source_url": "https://www.cbe.org.eg/en/payment-systems-and-services/payment-services/mobile-wallet",
+   "note_ar": "البنية للاستقبال الدولي موجودة على مستوى المنظومة، ومفيش دليل إن شبكة إعلانات أجنبية بتحوّل على محفظة. مفيش قراءة حساب."
+  },
+  {
+   "method_id": "paypal",
+   "name_ar": "باي بال",
+   "scope": "international",
+   "status": "unknown",
+   "status_ar": "غير معروف",
+   "read_at": null,
+   "evidence_ar": "مفيش دخول باي بال في الخزنة، وحالة التقييد بتظهر في Resolution Center بس ومالمسناهاش. في بريده 5 ديسمبر إنه طلب حذف بيانات حسابه. نص باي بال مصر (مقروء 10 ديسمبر): لازم حساب + تأكيد إيميل + تأكيد فيزا كريدت أو حساب بنك أمريكي، والرصيد بيتحوّل تلقائي أول كل شهر على نفس الفيزا/البنك.",
+   "source_url": "https://www.paypal.com/eg/cshelp/article/how-do-i-receive-money-through-paypal-help667?locale.x=en_EG",
+   "note_ar": "الطريق موجود لمصر، ومحتاجه حاجة مش عنده (فيزا كريدت مؤكدة)، وحسابه محدود."
+  },
+  {
+   "method_id": "payoneer",
+   "name_ar": "بايونير",
+   "scope": "international",
+   "status": "refused",
+   "status_ar": "مرفوض",
+   "read_at": "2026-12-08T05:56:00+02:00",
+   "evidence_ar": "إيميلات بايونير 8 ديسمبر 05:56 و06:15 على تذكرة 261207-026040: الحساب اتقفل في مراجعة التزام، «you cannot use our services anymore»، وطلبوا بديل. صفحة المساعدة: الحساب المقفول مش بيترجع ولا بيتفتح حساب جديد.",
+   "source_url": "https://payoneer.custhelp.com/app/answers/detail/a_id/70",
+   "note_ar": "قرار بايونير نفسه، مش قيد مصري. كل طريق بيمر على بايونير اتقفل معاه: Awin، CJ، خيارات بايونير في Fiverr وTeePublic وMonetag وAdmitad."
+  }
+ ],
+ "note_ar": "كل صف معاه دليل: نص اللي اتقرا ولينك المصدر وتاريخ القراءة. الحالة «حساب مُسجّل» معناها كلام المالك مش قراءة منصة. مفيش أي دفع اتفتح في الجرد ده."
 }
