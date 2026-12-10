@@ -92,6 +92,11 @@ def render(series, site_index_html):
     </div>
   </li>"""
         )
+    playlist_block = ""
+    if series.get("playlist_url"):
+        playlist_block = ('<p class="plinks" style="margin-top:18px">'
+                          f'<a class="btn ghost" href="{series["playlist_url"]}" target="_blank" rel="noopener">'
+                          'البلاي ليست كاملة على يوتيوب</a></p>')
     return f"""<!doctype html>
 <html lang="ar" dir="rtl">
 <head>
@@ -126,6 +131,7 @@ def render(series, site_index_html):
   <ol class="parts">
 {chr(10).join(items)}
   </ol>
+  {playlist_block}
 </section>
 </main>
 {footer}
