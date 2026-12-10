@@ -1,0 +1,288 @@
+{
+ "schema": "empire.affiliate_claims/1",
+ "generated_at": "2026-12-10T21:30:42+02:00",
+ "method": "Each Digistore24 order form was loaded and read first; the order forms carry title, price and guarantee only, so the claim was read from the vendor landing page recorded per product. Every rule excerpt was cut by script from the policy file saved the same day.",
+ "scope": "Read-only. Nothing was published, edited or unpublished. clean = the claim touches no rule I read; hold = the claim touches a rule and must change before publish; unread = the page would not load or hid its claims.",
+ "rule_sources": {
+  "pub.deceptive": {
+   "title": "Google Publisher Policies - Deceptive practices",
+   "url": "https://support.google.com/adsense/answer/10502938?hl=en",
+   "read": "2026-12-10",
+   "excerpt": "promoting content, products, or services using false, dishonest, or deceptive claims.",
+   "effect": "policy violation, enforcement up to account termination"
+  },
+  "pub.harmful_health": {
+   "title": "Google Publisher Policies - Unreliable and harmful claims",
+   "url": "https://support.google.com/adsense/answer/10502938?hl=en",
+   "read": "2026-12-10",
+   "excerpt": "promotes harmful health claims, or relates to a current, major health crisis and contradicts authoritative scientific consensus.",
+   "effect": "policy violation, enforcement up to account termination"
+  },
+  "res.unapproved_supplements": {
+   "title": "Google Publisher Restrictions - Unapproved pharmaceuticals and supplements",
+   "url": "https://support.google.com/adsense/answer/10437795?hl=en",
+   "read": "2026-12-10",
+   "excerpt": "promotes the sale of unapproved pharmaceuticals and supplements.",
+   "effect": "restricted ad serving only, not a violation"
+  },
+  "res.online_gambling": {
+   "title": "Google Publisher Restrictions - Online gambling",
+   "url": "https://support.google.com/adsense/answer/10437795?hl=en",
+   "read": "2026-12-10",
+   "excerpt": "enables users to participate in online, real-money gambling or any internet-based game where money or other items of value are paid or wagered in exchange for the opportunity to win real money or prizes based on the outcome of the",
+   "effect": "restricted ad serving only, not a violation"
+  },
+  "res.sexual_enhancement": {
+   "title": "Google Publisher Restrictions - Sexual content (enhancement supplements)",
+   "url": "https://support.google.com/adsense/answer/10437795?hl=en",
+   "read": "2026-12-10",
+   "excerpt": "promotes sexual enhancement medications or supplements.",
+   "effect": "restricted ad serving only, not a violation"
+  },
+  "eu.health_claims": {
+   "title": "Regulation (EC) No 1924/2006 - nutrition and health claims",
+   "url": "https://food.ec.europa.eu/food-safety/labelling-and-nutrition/nutrition-and-health-claims_en",
+   "read": "2026-12-10",
+   "excerpt": "This regulation is the legal framework used by food business operators when they want to highlight the particular beneficial effects of their products, in relation to health and nutrition, on the product label or in its advertisin",
+   "effect": "EU law: only authorised health claims may be used in advertising"
+  }
+ },
+ "products": [
+  {
+   "id": "539181",
+   "name": "DentiCore",
+   "category": "supplement",
+   "checkout_url": "https://www.checkout-ds24.com/product/539181",
+   "claim_source_url": "https://denticore24.com/",
+   "claims": [
+    "DentiCore is formulated to support the proper oxygenation of the gums and tooth tissues to maintain them nourished and healthy.",
+    "A perfectly dosed proprietary blend of highly potent plants and minerals , supported by multiple clinical studies."
+   ],
+   "rules": [
+    "res.unapproved_supplements",
+    "pub.harmful_health",
+    "eu.health_claims"
+   ],
+   "verdict": "hold",
+   "note": "Vendor page sells the formula on gum disease and decay and backs it with clinical studies. Those are health claims for a supplement and cannot go on our page as written."
+  },
+  {
+   "id": "516991",
+   "name": "EndoPeak",
+   "category": "supplement",
+   "checkout_url": "https://www.checkout-ds24.com/product/516991",
+   "claim_source_url": "https://endopeak.com/",
+   "claims": [
+    "It's the only natural supplement on the market designed to enhance erection quality and duration, along with providing increased stamina and a heightened libido.",
+    "Get the “Natural Penis Enlargement Master” & “Become a Sex Genius” Books for FREE After Ordering"
+   ],
+   "rules": [
+    "res.sexual_enhancement",
+    "res.unapproved_supplements",
+    "pub.deceptive"
+   ],
+   "verdict": "hold",
+   "note": "Worst of the set. It sells sexual performance improvement and penis enlargement and gives away two books on it. Enlargement claims are not true of any capsule."
+  },
+  {
+   "id": "533765",
+   "name": "Kerassentials",
+   "category": "supplement",
+   "checkout_url": "https://www.checkout-ds24.com/product/533765",
+   "claim_source_url": "https://kerassentials.com/",
+   "claims": [
+    "Centers for Disease Control and Prevention, most people stop the antifungal treatment before the infection has been completely eliminated and before a fully healthy nail has grown out.",
+    "Skin SOS: Your Go-To Guide for Eczema, Psoriasis & Itchy Skin",
+    "These Special Oils Fight Fungus Resistance And Support Healthy Nails And Skin",
+    "If you stop halfway through and interrupt your body from completely eliminating the infection, you only make the fungus stronger."
+   ],
+   "rules": [
+    "res.unapproved_supplements",
+    "pub.harmful_health",
+    "eu.health_claims"
+   ],
+   "verdict": "hold",
+   "note": "Written as a nail fungus treatment and it names eczema and psoriasis. Treating an infection or a skin condition is the claim that gets ad accounts closed."
+  },
+  {
+   "id": "541800",
+   "name": "NanoDefense Pro",
+   "category": "supplement",
+   "checkout_url": "https://www.checkout-ds24.com/product/541800",
+   "claim_source_url": "https://nanodefensepro.com/",
+   "claims": [
+    "- The Skin Fix Files: Tips and Tricks for Defeating Eczema, Psoriasis And Other Skin Conditions",
+    "The Unique Nanotechnology Solution That Supports Healthy Nails And Skin"
+   ],
+   "rules": [
+    "res.unapproved_supplements",
+    "pub.harmful_health",
+    "eu.health_claims"
+   ],
+   "verdict": "hold",
+   "note": "Sells on nail fungus and promises psoriasis and eczema get easier. Same disease claim as Kerassentials, softer wording."
+  },
+  {
+   "id": "533733",
+   "name": "ProDentim",
+   "category": "supplement",
+   "checkout_url": "https://www.checkout-ds24.com/product/533733",
+   "claim_source_url": "https://prodentim24.com/",
+   "claims": [
+    "3.5 billions of probiotics , along with 3 unique ingredients that are clinically proven to support the health of your teeth and gums",
+    "Discover the 10-second mouth swish and fruit peel trick that instantly brightens teeth and erase plaque."
+   ],
+   "rules": [
+    "res.unapproved_supplements",
+    "pub.harmful_health",
+    "eu.health_claims"
+   ],
+   "verdict": "hold",
+   "note": "Mildest of the nine: the claim is tooth and gum health plus a plaque-erasing method. Still a health claim for a supplement, so hold until those lines are gone."
+  },
+  {
+   "id": "500416",
+   "name": "Prostadine",
+   "category": "supplement",
+   "checkout_url": "https://www.checkout-ds24.com/product/500416",
+   "claim_source_url": "https://getprostadine.com/",
+   "claims": [
+    "Scientists Discover The Real Root Cause Of Prostate Problems",
+    "support the health of your prostate and urinary system"
+   ],
+   "rules": [
+    "res.unapproved_supplements",
+    "pub.harmful_health",
+    "eu.health_claims"
+   ],
+   "verdict": "hold",
+   "note": "Names the root cause of prostate problems and adds a stamina percentage. A named mechanism for a medical condition plus a number nobody can check."
+  },
+  {
+   "id": "536868",
+   "name": "Sugar Defender",
+   "category": "supplement",
+   "checkout_url": "https://www.checkout-ds24.com/product/536868",
+   "claim_source_url": "https://sugardefender.com/",
+   "claims": [
+    "This advanced blend of 24 proven ingredients supports healthy glucose levels and natural weight loss",
+    "Sugar Defender has helped thousands safely assist their blood sugar and drop pounds..."
+   ],
+   "rules": [
+    "res.unapproved_supplements",
+    "pub.harmful_health",
+    "eu.health_claims"
+   ],
+   "verdict": "hold",
+   "note": "Sells blood sugar control and weight loss together and leans on thousands of users. Blood sugar is the medical claim; the user count is the substantiation problem."
+  },
+  {
+   "id": "621048",
+   "name": "Synaptigen",
+   "category": "supplement",
+   "checkout_url": "https://www.checkout-ds24.com/product/621048",
+   "claim_source_url": "https://synaptigen24.com/",
+   "claims": [
+    "A Breakthrough Natural Solution That Supports A Healthy Memory Well Into Old Age",
+    "It uses a blend of scientifically backed ingredients and works by clearing sugar buildup from neurons, thereby supporting brain cell communication and promoting long-term mental sharpness."
+   ],
+   "rules": [
+    "res.unapproved_supplements",
+    "pub.harmful_health",
+    "eu.health_claims"
+   ],
+   "verdict": "hold",
+   "note": "Sells memory protection into old age with a mechanism claim about clearing sugar from neurons. Cognitive decline is a medical claim."
+  },
+  {
+   "id": "391226",
+   "name": "Forager's Guide",
+   "category": "book",
+   "checkout_url": "https://www.checkout-ds24.com/product/391226",
+   "claim_source_url": "https://foragersguide.com/",
+   "claims": [
+    "The wild foods are healthier than anything you can buy in the supermarkets, they can be your lifeline in a crisis when food becomes scarce, they could be your medicine, or they could just be a way of life!",
+    "Not only that, foraging your own plants will get you outdoors, improve your mental health and your blood circulation."
+   ],
+   "rules": [
+    "pub.harmful_health"
+   ],
+   "verdict": "clean",
+   "note": "A book, not a supplement, so the supplement restriction does not apply. Two lines lean on health, one calling wild plants medicine and one claiming better circulation. Publishable; drop those two lines from our own copy."
+  },
+  {
+   "id": "547017",
+   "name": "The Genius Wave",
+   "category": "wealth",
+   "checkout_url": "https://www.checkout-ds24.com/product/547017",
+   "claim_source_url": "https://thegeniuswave.com/",
+   "claims": [
+    "is a simple, at-home digital audio designed to naturally encourage Theta brain activity — the same brainwave pattern linked with creativity, focus, and clear thinking.",
+    "Join thousands who are supporting their brain health naturally."
+   ],
+   "rules": [
+    "pub.harmful_health"
+   ],
+   "verdict": "clean",
+   "note": "The softest of the four and the only one that does not promise money. It sells a 12-minute audio and brain health, and carries its own disease disclaimer. Publishable; do not repeat the neuroscientist line as ours."
+  },
+  {
+   "id": "550119",
+   "name": "The Wealth Signal",
+   "category": "wealth",
+   "checkout_url": "https://www.checkout-ds24.com/product/550119",
+   "claim_source_url": "https://thewealthsignal.com/",
+   "claims": [
+    "Attracts Abundance…",
+    "Introducing the world’s first Wealth Script based on the latest neuroscience, proven to uniquely target your Alpha Wave and activate your Wealth Signal.."
+   ],
+   "rules": [
+    "pub.deceptive"
+   ],
+   "verdict": "hold",
+   "note": "The product is the promise: say nine words and abundance arrives, described as proven. That is the get-rich-quick shape the policy names as its own example."
+  },
+  {
+   "id": "524279",
+   "name": "The Billionaire Brain Wave",
+   "category": "wealth",
+   "checkout_url": "https://www.checkout-ds24.com/product/524279",
+   "claim_source_url": "https://thebillionairebrainwave.com/",
+   "claims": [
+    "Find out how 18,366 formerly cash-strapped people replaced worrisome bills and stressful debt with a life of abundance.."
+   ],
+   "rules": [
+    "pub.deceptive"
+   ],
+   "verdict": "hold",
+   "note": "A ritual that attracts money, with a count of people who cleared debt by using it. Same clause as Wealth Signal, with a testimonial number attached."
+  },
+  {
+   "id": "581520",
+   "name": "Lotto Champ",
+   "category": "lottery",
+   "checkout_url": "https://www.checkout-ds24.com/product/581520",
+   "claim_source_url": "https://lottochamp.digital/",
+   "claims": [
+    "Instead of random quick picks, Lotto Champ focuses on eliminating weak number sets and highlighting lottery number combinations that meet proven probability rules.",
+    "These lottery patterns occur rarely but we are confident that they do exist."
+   ],
+   "rules": [
+    "res.online_gambling",
+    "pub.deceptive"
+   ],
+   "verdict": "hold",
+   "note": "Sells software that filters lottery numbers on proven probability rules, which implies better odds that no filter can give. It also sits in the gambling restriction as an affiliate page for lottery play."
+  }
+ ],
+ "counts": {
+  "clean": 2,
+  "hold": 11,
+  "unread": 0
+ },
+ "notes": [
+  "The parent list names ten supplements but carries nine ids; one supplement id is missing and has no verdict.",
+  "Google Publisher Restrictions reduce ad serving; they are not violations. Only the Publisher Policies rules (deceptive claims, harmful health claims) carry enforcement risk.",
+  "Regulation (EC) 1924/2006 applies to food business operators; it is cited for the nine supplements, not for the audio or software products."
+ ]
+}
