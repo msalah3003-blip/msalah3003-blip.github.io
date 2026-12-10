@@ -69,9 +69,9 @@ window.OW_CONTACT = [
     send: "ابعت",
     sending: "بيتبعت…",
     ok: "وصلت الرسالة. هرد عليك في أقرب وقت.",
-    slow: "مش متأكد إن رسالتك وصلت. لو محتاج رد سريع، ابعت واتساب أو تيليجرام من الأزرار اللي فوق.",
+    slow: "مش متأكد إن رسالتك وصلت. جرّب تبعتها تاني بعد شوية.",
     err: "الفورم مش شغال دلوقتي. جرّب من GitHub أو من صفحة الخدمات.",
-    fast: "محتاج رد سريع؟ ابعت واتساب أو تيليجرام من الأزرار اللي فوق."
+    fast: "الرسالة بتروح على الإيميل على طول."
   } : {
     legend: "Send a message",
     name: "Name",
@@ -80,9 +80,9 @@ window.OW_CONTACT = [
     send: "Send",
     sending: "Sending…",
     ok: "Got it. I will reply as soon as I can.",
-    slow: "Not sure your message arrived. If you need a quick reply, use WhatsApp or Telegram from the buttons above.",
+    slow: "Not sure your message arrived. Try sending it again in a moment.",
     err: "The form is not working right now. Try GitHub or the services page.",
-    fast: "Need a quick reply? Use WhatsApp or Telegram from the buttons above."
+    fast: "The message goes straight to my inbox."
   };
 
   var css = document.createElement("style");
