@@ -1,6 +1,6 @@
 {
  "schema": "empire.products/1",
- "generated_at": "2026-12-10T14:21:43+02:00",
+ "generated_at": "2026-12-10T14:22:32+02:00",
  "feed": "https://msalah3003-blip.github.io/empire-app/data/products.json",
  "note_ar": "جرد منتجات مصنعة/قابلة للتصنيع تنفع تتباع من مصر. كل رقم معاه رابطه ووقت قراءته. أي رقم مفيش له مصدر مقروء = null وسببه في gaps، والتطبيق يعرضه «غير متاح». البحث بس: مفيش شراء ولا تواصل مع أي مورد ولا حجز تصنيع.",
  "fx": {
@@ -63,7 +63,7 @@
     "moq": 1,
     "source_url": "https://www.zinkprint.co/en/products/6404a00984423400115e0342",
     "source_kind": "page_read",
-    "read_at": "2026-12-10T14:21:43+02:00",
+    "read_at": "2026-12-10T14:22:32+02:00",
     "note_ar": "شنطة قماش دك مطبوعة سابليميشن بـ98 جنيه من خدمة طباعة مصرية بالطلب (Zink) — الصفحة مقروءة."
    },
    "margin": {
@@ -147,7 +147,7 @@
    },
    "net_margin": {
     "currency": "EGP",
-    "computed_at": "2026-12-10T14:21:44+02:00",
+    "computed_at": "2026-12-10T14:22:33+02:00",
     "jumia_category_pct": 15,
     "payment_fee_pct": 2.75,
     "payment_fee_fixed_egp": 3.0,
@@ -266,7 +266,23 @@
    },
    "net_status": "not_viable",
    "net_status_ar": "صافي سالب",
-   "net_status_reason_ar": "بعد التغليف والعمولة والإعلان والمرتجعات الهامش الصافي سالب"
+   "net_status_reason_ar": "بعد التغليف والعمولة والإعلان والمرتجعات الهامش الصافي سالب",
+   "ready_gate": {
+    "gross_pct": 51.0,
+    "net_pct_worst": -27.3,
+    "net_pct_best": 6.8,
+    "price_vs_cheapest_ratio": 2.53,
+    "min_gross_pct": 60.0,
+    "min_net_pct": 20.0,
+    "max_price_ratio": 2.0,
+    "passes": false,
+    "fails_ar": [
+     "هامش إجمالي 51.0% أقل من 60%",
+     "صافي -27.3% أقل من 20%",
+     "سعر البيع 2.53× أرخص منافس (الحد 2×)"
+    ],
+    "note_ar": "موقوف: هامش إجمالي 51.0% أقل من 60% — صافي -27.3% أقل من 20% — سعر البيع 2.53× أرخص منافس (الحد 2×)"
+   }
   },
   {
    "id": "scented-soy-candle",
@@ -292,7 +308,7 @@
     "max_egp": 300,
     "source_url": "https://www.jumia.com.eg/gaia-beauty-soy-beeswax-candle-honeycomb-200-g-133904118.html",
     "source_kind": "page_read",
-    "read_at": "2026-12-10T14:21:43+02:00",
+    "read_at": "2026-12-10T14:22:32+02:00",
     "note_ar": "شمعة صوي وشمع نحل 200 جرام بـ300 جنيه على جوميا (صفحة مقروءة). مقاس واحد بس مقروء، فالسعر المستخدم سعر واحد مش نطاق"
    },
    "price_export": null,
@@ -303,7 +319,7 @@
     "moq": 500,
     "source_url": "https://c0e137cd2c1e137c.en.made-in-china.com/product/wdKfyTqOlUpY/China-Customized-Natural-Soy-Wax-Scented-Candles-with-ISO-Certification.html",
     "source_kind": "page_read",
-    "read_at": "2026-12-10T14:21:43+02:00",
+    "read_at": "2026-12-10T14:22:32+02:00",
     "note_ar": "الصفحة بتقول US$1.60–1.75 للشمعة في برطمان بأقل 500 قطعة (صفحة مقروءة) × 53.975909 جنيه للدولار = 86.4–94.5 جنيه. الرقم القديم 189 كان من نتيجة بحث."
    },
    "margin": {
@@ -346,7 +362,7 @@
      "moq": 50,
      "source_url": "https://aromatica-eg.com/",
      "source_kind": "page_read",
-     "read_at": "2026-12-10T14:21:43+02:00",
+     "read_at": "2026-12-10T14:22:32+02:00",
      "note_ar": "مصنع شموع في القاهرة: صندوق شمعة دبدوب بـ6000 جنيه لأقل 50 قطعة = 120 جنيه للقطعة. الشكل والمقاس مختلفين عن برطمان 200 جرام، فمش داخل الهامش"
     }
    ],
@@ -376,7 +392,7 @@
    },
    "net_margin": {
     "currency": "EGP",
-    "computed_at": "2026-12-10T14:21:44+02:00",
+    "computed_at": "2026-12-10T14:22:33+02:00",
     "jumia_category_pct": 13,
     "payment_fee_pct": 2.75,
     "payment_fee_fixed_egp": 3.0,
@@ -495,7 +511,21 @@
    },
    "net_status": "thin",
    "net_status_ar": "صافي ضعيف",
-   "net_status_reason_ar": "الصافي أقل من 15% في السيناريو الأسوأ"
+   "net_status_reason_ar": "الصافي أقل من 15% في السيناريو الأسوأ",
+   "ready_gate": {
+    "gross_pct": 68.5,
+    "net_pct_worst": 11.3,
+    "net_pct_best": 30.0,
+    "price_vs_cheapest_ratio": 1.0,
+    "min_gross_pct": 60.0,
+    "min_net_pct": 20.0,
+    "max_price_ratio": 2.0,
+    "passes": false,
+    "fails_ar": [
+     "صافي 11.3% أقل من 20%"
+    ],
+    "note_ar": "موقوف: صافي 11.3% أقل من 20%"
+   }
   },
   {
    "id": "ceramic-mug",
@@ -531,7 +561,7 @@
     "moq": 1,
     "source_url": "https://printlyeg.com/products/classic-mug",
     "source_kind": "page_read",
-    "read_at": "2026-12-10T14:21:43+02:00",
+    "read_at": "2026-12-10T14:22:32+02:00",
     "note_ar": "240 جنيه مج سيراميك أبيض مطبوع من خدمة طباعة مصرية (Printly)، الطباعة داخلة والشحن مش داخل"
    },
    "margin": {
@@ -596,7 +626,7 @@
    },
    "net_margin": {
     "currency": "EGP",
-    "computed_at": "2026-12-10T14:21:44+02:00",
+    "computed_at": "2026-12-10T14:22:33+02:00",
     "jumia_category_pct": 13,
     "payment_fee_pct": 2.75,
     "payment_fee_fixed_egp": 3.0,
@@ -715,7 +745,22 @@
    },
    "net_status": "not_viable",
    "net_status_ar": "صافي سالب",
-   "net_status_reason_ar": "بعد التغليف والعمولة والإعلان والمرتجعات الهامش الصافي سالب"
+   "net_status_reason_ar": "بعد التغليف والعمولة والإعلان والمرتجعات الهامش الصافي سالب",
+   "ready_gate": {
+    "gross_pct": 4.0,
+    "net_pct_worst": -104.8,
+    "net_pct_best": -8.7,
+    "price_vs_cheapest_ratio": 1.0,
+    "min_gross_pct": 60.0,
+    "min_net_pct": 20.0,
+    "max_price_ratio": 2.0,
+    "passes": false,
+    "fails_ar": [
+     "هامش إجمالي 4.0% أقل من 60%",
+     "صافي -104.8% أقل من 20%"
+    ],
+    "note_ar": "موقوف: هامش إجمالي 4.0% أقل من 60% — صافي -104.8% أقل من 20%"
+   }
   },
   {
    "id": "linen-sheet-set",
@@ -752,7 +797,7 @@
     "moq": 1,
     "source_url": "https://texly.org/fabric-tx-031-french-linen.html?lang=en",
     "source_kind": "page_read",
-    "read_at": "2026-12-10T14:21:43+02:00",
+    "read_at": "2026-12-10T14:22:32+02:00",
     "note_ar": "كتان فرنسي TX-031 بعرض 160 سم بـ71 جنيه للمتر من Texly (سعر أساسي على الصفحة، بيتباع بالمتر). الحساب: طقم سرير 160×200 محتاج 6–7 متر (ملاءة بمطاط + ملاءة عادية + كيسين مخدة) = 426–497 جنيه قماش. افتراض الاستخدام مش منشور عند البائع. الخياطة والتغليف مش مسعّرين."
    },
    "margin": {
@@ -818,7 +863,7 @@
    },
    "net_margin": {
     "currency": "EGP",
-    "computed_at": "2026-12-10T14:21:44+02:00",
+    "computed_at": "2026-12-10T14:22:33+02:00",
     "jumia_category_pct": 13,
     "payment_fee_pct": 2.75,
     "payment_fee_fixed_egp": 3.0,
@@ -937,7 +982,22 @@
    },
    "net_status": "not_viable",
    "net_status_ar": "صافي سالب",
-   "net_status_reason_ar": "بعد التغليف والعمولة والإعلان والمرتجعات الهامش الصافي سالب"
+   "net_status_reason_ar": "بعد التغليف والعمولة والإعلان والمرتجعات الهامش الصافي سالب",
+   "ready_gate": {
+    "gross_pct": 31.4,
+    "net_pct_worst": -25.6,
+    "net_pct_best": 69.9,
+    "price_vs_cheapest_ratio": 1.0,
+    "min_gross_pct": 60.0,
+    "min_net_pct": 20.0,
+    "max_price_ratio": 2.0,
+    "passes": false,
+    "fails_ar": [
+     "هامش إجمالي 31.4% أقل من 60%",
+     "صافي -25.6% أقل من 20%"
+    ],
+    "note_ar": "موقوف: هامش إجمالي 31.4% أقل من 60% — صافي -25.6% أقل من 20%"
+   }
   },
   {
    "id": "egyptian-cotton-towel-set",
@@ -974,7 +1034,7 @@
     "moq": 25,
     "source_url": "https://gomlaexpress.com/shop/furnishings/towels-and-towels/25-kg-x-100-pure-cotton-towel",
     "source_kind": "page_read",
-    "read_at": "2026-12-10T14:21:43+02:00",
+    "read_at": "2026-12-10T14:22:32+02:00",
     "note_ar": "25 كيلو بـ7250 جنيه على جملة إكسبريس (الصفحة مقروءة) = 290 جنيه للكيلو. الصفحة نفسها بتقول الكيلو بيعمل 4 قطع مقاس 50×100 (72.5 جنيه للفوطة = 217.5 للطقم 3) و3 قطع مقاس 60×120 (96.7 جنيه للفوطة = 290 للطقم 3). التكلفة هنا للطقم 3 فوط، مش للفوطة الواحدة — الرقم القديم 150 جنيه كان لفوطة واحدة على سعر 6250 للكيلو، والاتنين اتغيروا."
    },
    "margin": {
@@ -1022,7 +1082,7 @@
      "moq": 1,
      "source_url": "https://gomlaexpress.com/shop/furnishings/towels-and-towels/25-kg-x-100-pure-cotton-towel",
      "source_kind": "page_read",
-     "read_at": "2026-12-10T14:21:43+02:00",
+     "read_at": "2026-12-10T14:22:32+02:00",
      "note_ar": "نفس الصفحة بتقول الكيلو بيعمل 3 قطع مقاس 60×120 → 96.7 جنيه للفوطة، وطقم 3 = 290 جنيه. المقاس ده أخف من 70×140."
     }
    ],
@@ -1103,7 +1163,7 @@
    },
    "net_margin": {
     "currency": "EGP",
-    "computed_at": "2026-12-10T14:21:44+02:00",
+    "computed_at": "2026-12-10T14:22:33+02:00",
     "jumia_category_pct": 13,
     "payment_fee_pct": 2.75,
     "payment_fee_fixed_egp": 3.0,
@@ -1222,7 +1282,22 @@
    },
    "net_status": "not_viable",
    "net_status_ar": "صافي سالب",
-   "net_status_reason_ar": "بعد التغليف والعمولة والإعلان والمرتجعات الهامش الصافي سالب"
+   "net_status_reason_ar": "بعد التغليف والعمولة والإعلان والمرتجعات الهامش الصافي سالب",
+   "ready_gate": {
+    "gross_pct": -15.5,
+    "net_pct_worst": -137.6,
+    "net_pct_best": 68.3,
+    "price_vs_cheapest_ratio": 1.0,
+    "min_gross_pct": 60.0,
+    "min_net_pct": 20.0,
+    "max_price_ratio": 2.0,
+    "passes": false,
+    "fails_ar": [
+     "هامش إجمالي -15.5% أقل من 60%",
+     "صافي -137.6% أقل من 20%"
+    ],
+    "note_ar": "موقوف: هامش إجمالي -15.5% أقل من 60% — صافي -137.6% أقل من 20%"
+   }
   },
   {
    "id": "leather-cardholder",
@@ -1241,7 +1316,7 @@
     "unit": "orders/month",
     "source_url": "https://www.amazon.eg/s?k=leather+card+holder",
     "source_kind": "page_read",
-    "read_at": "2026-12-10T14:21:43+02:00",
+    "read_at": "2026-12-10T14:22:32+02:00",
     "note_ar": "الصفحة مقروءة؛ الرقم لأعلى إعلان مش للسوق كله"
    },
    "price_local": {
@@ -1249,7 +1324,7 @@
     "max_egp": 450,
     "source_url": "https://drkeyworld.com/product/300xl",
     "source_kind": "page_read",
-    "read_at": "2026-12-10T14:21:43+02:00",
+    "read_at": "2026-12-10T14:22:32+02:00",
     "note_ar": "450 جنيه على Dr.Key لمحفظة كروت جلد طبيعي (صفحة مقروءة)؛ 193 جنيه أرخص محفظة على جوميا (https://www.jumia.com.eg/catalog/?q=leather%20wallet) ومش محددة الجلد"
    },
    "price_export": null,
@@ -1260,7 +1335,7 @@
     "moq": 6,
     "source_url": "https://gomlaexpress.com/shop/shoes-and-bags/accessories/tima-brown-card-holder",
     "source_kind": "page_read",
-    "read_at": "2026-12-10T14:21:43+02:00",
+    "read_at": "2026-12-10T14:22:32+02:00",
     "note_ar": "صفحة جملة إكسبريس: 720 جنيه لأقل طلب 6 قطع = 120 جنيه للقطعة، جلد طبيعي هاند ميد (Tima). ده سعر شراء المنتج جاهز من تاجر جملة مصري، مش تكلفة تصنيعه عندنا."
    },
    "margin": {
@@ -1319,7 +1394,7 @@
    },
    "net_margin": {
     "currency": "EGP",
-    "computed_at": "2026-12-10T14:21:44+02:00",
+    "computed_at": "2026-12-10T14:22:33+02:00",
     "jumia_category_pct": 15,
     "payment_fee_pct": 2.75,
     "payment_fee_fixed_egp": 3.0,
@@ -1438,7 +1513,22 @@
    },
    "net_status": "not_viable",
    "net_status_ar": "صافي سالب",
-   "net_status_reason_ar": "بعد التغليف والعمولة والإعلان والمرتجعات الهامش الصافي سالب"
+   "net_status_reason_ar": "بعد التغليف والعمولة والإعلان والمرتجعات الهامش الصافي سالب",
+   "ready_gate": {
+    "gross_pct": 37.8,
+    "net_pct_worst": -45.3,
+    "net_pct_best": 37.7,
+    "price_vs_cheapest_ratio": 1.0,
+    "min_gross_pct": 60.0,
+    "min_net_pct": 20.0,
+    "max_price_ratio": 2.0,
+    "passes": false,
+    "fails_ar": [
+     "هامش إجمالي 37.8% أقل من 60%",
+     "صافي -45.3% أقل من 20%"
+    ],
+    "note_ar": "موقوف: هامش إجمالي 37.8% أقل من 60% — صافي -45.3% أقل من 20%"
+   }
   },
   {
    "id": "prayer-mat",
@@ -1482,7 +1572,7 @@
     "moq": 1,
     "source_url": "https://shop.rishagroup.net/products/details/%D8%B3%D8%AC%D8%A7%D8%AF%D8%A9-%D8%B5%D9%84%D8%A7%D8%A9-23",
     "source_kind": "page_read",
-    "read_at": "2026-12-10T14:21:43+02:00",
+    "read_at": "2026-12-10T14:22:32+02:00",
     "note_ar": "70 جنيه للسجادة من صفحة مجموعة الريشة للتصدير والتسويق (السعر المعروض 70 والسعر الأصلي 140) — صفحة مقروءة. الشحن والتغليف مش داخلين."
    },
    "margin": {
@@ -1550,7 +1640,7 @@
    },
    "net_margin": {
     "currency": "EGP",
-    "computed_at": "2026-12-10T14:21:44+02:00",
+    "computed_at": "2026-12-10T14:22:33+02:00",
     "jumia_category_pct": 13,
     "payment_fee_pct": 2.75,
     "payment_fee_fixed_egp": 3.0,
@@ -1669,7 +1759,21 @@
    },
    "net_status": "thin",
    "net_status_ar": "صافي ضعيف",
-   "net_status_reason_ar": "الصافي أقل من 15% في السيناريو الأسوأ"
+   "net_status_reason_ar": "الصافي أقل من 15% في السيناريو الأسوأ",
+   "ready_gate": {
+    "gross_pct": 79.9,
+    "net_pct_worst": 2.4,
+    "net_pct_best": 69.5,
+    "price_vs_cheapest_ratio": 1.0,
+    "min_gross_pct": 60.0,
+    "min_net_pct": 20.0,
+    "max_price_ratio": 2.0,
+    "passes": false,
+    "fails_ar": [
+     "صافي 2.4% أقل من 20%"
+    ],
+    "note_ar": "موقوف: صافي 2.4% أقل من 20%"
+   }
   },
   {
    "id": "modal-hijab-scarf",
@@ -1695,7 +1799,7 @@
     "max_egp": 325,
     "source_url": "https://arazone-shop.com/women/shop-shop-item-2026-6",
     "source_kind": "page_read",
-    "read_at": "2026-12-10T14:21:43+02:00",
+    "read_at": "2026-12-10T14:22:32+02:00",
     "note_ar": "سكارف حجاب مودال 190×75 سم بـ100 جنيه على Arazone (صفحة مقروءة)؛ 325 جنيه لأغلى مودال تايلاندي من نتيجة بحث"
    },
    "price_export": null,
@@ -1706,7 +1810,7 @@
     "moq": 1,
     "source_url": "https://joumla-eg.com/shop/%d8%b7%d8%b1%d8%ad%d9%87-%d9%82%d8%b7%d9%86-%d9%83%d9%88%d8%a8%d9%8a-%d8%a7%d9%8a%d9%85%d8%a7",
     "source_kind": "page_read",
-    "read_at": "2026-12-10T14:21:43+02:00",
+    "read_at": "2026-12-10T14:22:32+02:00",
     "note_ar": "joumla (جملة): طرحة قطن كوبي ايما 130 جنيه، وطرحة كريب شيفون 175 جنيه (https://joumla-eg.com/shop/طرحة-كريب-شيفون) — الصفحتين مقروءتين. مفيش طرحة مودال معروضة بالجملة، فالنطاق ده على أقرب نوعين للطرحة اللي في الجرد."
    },
    "margin": {
@@ -1768,7 +1872,7 @@
    },
    "net_margin": {
     "currency": "EGP",
-    "computed_at": "2026-12-10T14:21:44+02:00",
+    "computed_at": "2026-12-10T14:22:33+02:00",
     "jumia_category_pct": 15,
     "payment_fee_pct": 2.75,
     "payment_fee_fixed_egp": 3.0,
@@ -1887,7 +1991,22 @@
    },
    "net_status": "not_viable",
    "net_status_ar": "صافي سالب",
-   "net_status_reason_ar": "بعد التغليف والعمولة والإعلان والمرتجعات الهامش الصافي سالب"
+   "net_status_reason_ar": "بعد التغليف والعمولة والإعلان والمرتجعات الهامش الصافي سالب",
+   "ready_gate": {
+    "gross_pct": -75.0,
+    "net_pct_worst": -233.5,
+    "net_pct_best": 15.9,
+    "price_vs_cheapest_ratio": 1.0,
+    "min_gross_pct": 60.0,
+    "min_net_pct": 20.0,
+    "max_price_ratio": 2.0,
+    "passes": false,
+    "fails_ar": [
+     "هامش إجمالي -75.0% أقل من 60%",
+     "صافي -233.5% أقل من 20%"
+    ],
+    "note_ar": "موقوف: هامش إجمالي -75.0% أقل من 60% — صافي -233.5% أقل من 20%"
+   }
   },
   {
    "id": "macrame-wall-hanging",
@@ -1913,7 +2032,7 @@
     "max_egp": 850,
     "source_url": "https://crafida.com/ar/products/macrame-wall-hanging",
     "source_kind": "page_read",
-    "read_at": "2026-12-10T14:21:43+02:00",
+    "read_at": "2026-12-10T14:22:32+02:00",
     "note_ar": "850 جنيه على كرافيدا (صفحة مقروءة، 900 جنيه سعر مشطوب)، و350 جنيه أرخص سعر على Getkhoos من نتيجة بحث"
    },
    "price_export": null,
@@ -1924,7 +2043,7 @@
     "moq": 1,
     "source_url": "https://joumla-eg.com/shop/%d9%85%d9%83%d8%b1%d9%85%d9%8a%d8%a9-%d8%ad%d8%a7%d8%a6%d8%b7",
     "source_kind": "page_read",
-    "read_at": "2026-12-10T14:21:43+02:00",
+    "read_at": "2026-12-10T14:22:32+02:00",
     "note_ar": "مكرمية حائط بـ250 جنيه على joumla (صفحة مقروءة) — سعر شراء القطعة جاهزة من تاجر جملة مصري. المقاس مش مذكور في الصفحة، فمش أكيد إنها 40×60 زي اللي في الجرد."
    },
    "margin": {
@@ -1986,7 +2105,7 @@
    },
    "net_margin": {
     "currency": "EGP",
-    "computed_at": "2026-12-10T14:21:44+02:00",
+    "computed_at": "2026-12-10T14:22:33+02:00",
     "jumia_category_pct": 13,
     "payment_fee_pct": 2.75,
     "payment_fee_fixed_egp": 3.0,
@@ -2105,7 +2224,22 @@
    },
    "net_status": "not_viable",
    "net_status_ar": "صافي سالب",
-   "net_status_reason_ar": "بعد التغليف والعمولة والإعلان والمرتجعات الهامش الصافي سالب"
+   "net_status_reason_ar": "بعد التغليف والعمولة والإعلان والمرتجعات الهامش الصافي سالب",
+   "ready_gate": {
+    "gross_pct": 28.6,
+    "net_pct_worst": -60.1,
+    "net_pct_best": 37.9,
+    "price_vs_cheapest_ratio": 1.0,
+    "min_gross_pct": 60.0,
+    "min_net_pct": 20.0,
+    "max_price_ratio": 2.0,
+    "passes": false,
+    "fails_ar": [
+     "هامش إجمالي 28.6% أقل من 60%",
+     "صافي -60.1% أقل من 20%"
+    ],
+    "note_ar": "موقوف: هامش إجمالي 28.6% أقل من 60% — صافي -60.1% أقل من 20%"
+   }
   },
   {
    "id": "olive-oil-soap-bar",
@@ -2124,7 +2258,7 @@
     "unit": "orders/month",
     "source_url": "https://www.amazon.eg/s?k=olive+oil+soap",
     "source_kind": "page_read",
-    "read_at": "2026-12-10T14:21:43+02:00",
+    "read_at": "2026-12-10T14:22:32+02:00",
     "note_ar": "الصفحة مقروءة؛ الرقم لأعلى إعلان مش للسوق كله"
    },
    "price_local": {
@@ -2143,7 +2277,7 @@
     "moq": 50,
     "source_url": "https://www.salons10.com/EG/Cairo/361286583958255/Olive-Oil-Soap-Bars",
     "source_kind": "page_read",
-    "read_at": "2026-12-10T14:21:43+02:00",
+    "read_at": "2026-12-10T14:22:32+02:00",
     "note_ar": "صفحة البائع على salons10: أقل طلب 50 بار، 4.30 جنيه للبار، من غير شحن (الصفحة مقروءة)."
    },
    "margin": {
@@ -2208,7 +2342,7 @@
    },
    "net_margin": {
     "currency": "EGP",
-    "computed_at": "2026-12-10T14:21:44+02:00",
+    "computed_at": "2026-12-10T14:22:33+02:00",
     "jumia_category_pct": 13,
     "payment_fee_pct": 2.75,
     "payment_fee_fixed_egp": 3.0,
@@ -2327,7 +2461,21 @@
    },
    "net_status": "not_viable",
    "net_status_ar": "صافي سالب",
-   "net_status_reason_ar": "بعد التغليف والعمولة والإعلان والمرتجعات الهامش الصافي سالب"
+   "net_status_reason_ar": "بعد التغليف والعمولة والإعلان والمرتجعات الهامش الصافي سالب",
+   "ready_gate": {
+    "gross_pct": 92.2,
+    "net_pct_worst": -125.6,
+    "net_pct_best": -47.5,
+    "price_vs_cheapest_ratio": 1.0,
+    "min_gross_pct": 60.0,
+    "min_net_pct": 20.0,
+    "max_price_ratio": 2.0,
+    "passes": false,
+    "fails_ar": [
+     "صافي -125.6% أقل من 20%"
+    ],
+    "note_ar": "موقوف: صافي -125.6% أقل من 20%"
+   }
   },
   {
    "id": "evil-eye-bracelet",
@@ -2346,7 +2494,7 @@
     "unit": "orders/month",
     "source_url": "https://www.amazon.eg/s?k=evil+eye+bracelet",
     "source_kind": "page_read",
-    "read_at": "2026-12-10T14:21:43+02:00",
+    "read_at": "2026-12-10T14:22:32+02:00",
     "note_ar": "الصفحة مقروءة؛ إعلان واحد ظهر بالشارة"
    },
    "price_local": {
@@ -2354,7 +2502,7 @@
     "max_egp": 200,
     "source_url": "https://haidymade.com/products/haidy-handmade-black-beaded-necklace-with-blue-evil-eye",
     "source_kind": "page_read",
-    "read_at": "2026-12-10T14:21:43+02:00",
+    "read_at": "2026-12-10T14:22:32+02:00",
     "note_ar": "200 جنيه للإسوارة على HaidyMade (الصفحة مقروءة النهاردة، السعر بعد خصم من 300). النطاق القديم 200–390 كان نتيجة بحث."
    },
    "price_export": null,
@@ -2365,7 +2513,7 @@
     "moq": 1,
     "source_url": "https://joumla-eg.com/shop/%d8%a5%d8%b3%d9%88%d8%b1%d8%a9-%d9%84%d9%88%d9%84%d9%8a-%d8%b0%d9%87%d8%a8%d9%8a",
     "source_kind": "page_read",
-    "read_at": "2026-12-10T14:21:43+02:00",
+    "read_at": "2026-12-10T14:22:32+02:00",
     "note_ar": "إسورة لولي ذهبي بـ55 جنيه على joumla (الصفحة مقروءة). الرابط القديم كان غلط (صفحة سلسلة ستانلس) واتصحح."
    },
    "margin": {
@@ -2429,7 +2577,7 @@
    },
    "net_margin": {
     "currency": "EGP",
-    "computed_at": "2026-12-10T14:21:44+02:00",
+    "computed_at": "2026-12-10T14:22:33+02:00",
     "jumia_category_pct": 15,
     "payment_fee_pct": 2.75,
     "payment_fee_fixed_egp": 3.0,
@@ -2548,7 +2696,21 @@
    },
    "net_status": "thin",
    "net_status_ar": "صافي ضعيف",
-   "net_status_reason_ar": "الصافي أقل من 15% في السيناريو الأسوأ"
+   "net_status_reason_ar": "الصافي أقل من 15% في السيناريو الأسوأ",
+   "ready_gate": {
+    "gross_pct": 72.5,
+    "net_pct_worst": 5.6,
+    "net_pct_best": 22.5,
+    "price_vs_cheapest_ratio": 1.0,
+    "min_gross_pct": 60.0,
+    "min_net_pct": 20.0,
+    "max_price_ratio": 2.0,
+    "passes": false,
+    "fails_ar": [
+     "صافي 5.6% أقل من 20%"
+    ],
+    "note_ar": "موقوف: صافي 5.6% أقل من 20%"
+   }
   },
   {
    "id": "printed-phone-case",
@@ -2651,7 +2813,7 @@
    },
    "net_margin": {
     "currency": "EGP",
-    "computed_at": "2026-12-10T14:21:44+02:00",
+    "computed_at": "2026-12-10T14:22:33+02:00",
     "jumia_category_pct": 15,
     "payment_fee_pct": 2.75,
     "payment_fee_fixed_egp": 3.0,
@@ -2770,7 +2932,22 @@
    },
    "net_status": "not_viable",
    "net_status_ar": "صافي سالب",
-   "net_status_reason_ar": "بعد التغليف والعمولة والإعلان والمرتجعات الهامش الصافي سالب"
+   "net_status_reason_ar": "بعد التغليف والعمولة والإعلان والمرتجعات الهامش الصافي سالب",
+   "ready_gate": {
+    "gross_pct": 42.2,
+    "net_pct_worst": -253.2,
+    "net_pct_best": 32.2,
+    "price_vs_cheapest_ratio": 1.0,
+    "min_gross_pct": 60.0,
+    "min_net_pct": 20.0,
+    "max_price_ratio": 2.0,
+    "passes": false,
+    "fails_ar": [
+     "هامش إجمالي 42.2% أقل من 60%",
+     "صافي -253.2% أقل من 20%"
+    ],
+    "note_ar": "موقوف: هامش إجمالي 42.2% أقل من 60% — صافي -253.2% أقل من 20%"
+   }
   },
   {
    "id": "resin-keychain",
@@ -2795,7 +2972,7 @@
     "max_egp": 180,
     "source_url": "https://dokkanfan.com/shop/%d9%85%d9%8a%d8%af%d8%a7%d9%84%d9%8a%d8%a9-%d8%b1%d9%8a%d8%b2%d9%86-2",
     "source_kind": "page_read",
-    "read_at": "2026-12-10T14:21:43+02:00",
+    "read_at": "2026-12-10T14:22:32+02:00",
     "note_ar": "ميدالية ريزن هاندمايد بـ65 جنيه على dokkanfan (صفحة مقروءة)؛ 180 جنيه أغلى سعر من نتيجة بحث. أرخص سعر في السوق أقل من اللي كان مسجّل (104)"
    },
    "price_export": null,
@@ -2806,7 +2983,7 @@
     "moq": 1,
     "source_url": "https://gomlaexpress.com/shop/production-raw-materials/fast-resin-imported",
     "source_kind": "page_read",
-    "read_at": "2026-12-10T14:21:43+02:00",
+    "read_at": "2026-12-10T14:22:32+02:00",
     "note_ar": "ريزن شفاف: 550 جنيه للكيلو على جملة إكسبريس (أقل كمية 1 كيلو) و490 جنيه للكيلو على أمازون مصر (Magic Box kit) — صفحتين مقروءتين. الحساب: ميدالية 20 جرام ريزن = 9.8–11 جنيه. افتراض الوزن مش منشور عند البائع. الحلقة المعدنية والقاعدة والقفازة والشغل مش مسعّرين."
    },
    "margin": {
@@ -2876,7 +3053,7 @@
    },
    "net_margin": {
     "currency": "EGP",
-    "computed_at": "2026-12-10T14:21:44+02:00",
+    "computed_at": "2026-12-10T14:22:33+02:00",
     "jumia_category_pct": 15,
     "payment_fee_pct": 2.75,
     "payment_fee_fixed_egp": 3.0,
@@ -2995,7 +3172,21 @@
    },
    "net_status": "not_viable",
    "net_status_ar": "صافي سالب",
-   "net_status_reason_ar": "بعد التغليف والعمولة والإعلان والمرتجعات الهامش الصافي سالب"
+   "net_status_reason_ar": "بعد التغليف والعمولة والإعلان والمرتجعات الهامش الصافي سالب",
+   "ready_gate": {
+    "gross_pct": 83.1,
+    "net_pct_worst": -76.7,
+    "net_pct_best": 44.5,
+    "price_vs_cheapest_ratio": 1.0,
+    "min_gross_pct": 60.0,
+    "min_net_pct": 20.0,
+    "max_price_ratio": 2.0,
+    "passes": false,
+    "fails_ar": [
+     "صافي -76.7% أقل من 20%"
+    ],
+    "note_ar": "موقوف: صافي -76.7% أقل من 20%"
+   }
   },
   {
    "id": "printed-cushion-cover",
@@ -3021,7 +3212,7 @@
     "max_egp": 39,
     "source_url": "https://egypt.malaikalinens.com/products/printed-cushion-cover-zig-zag",
     "source_kind": "page_read",
-    "read_at": "2026-12-10T14:21:43+02:00",
+    "read_at": "2026-12-10T14:22:32+02:00",
     "note_ar": "39 جنيه لكيس مخدة قطن مصري مطبوع باليد 45×55 أو 50×50 على Malaika Linens (الصفحة مقروءة النهاردة). الأسعار الأعلى اللي كانت في الملف (320 على Serat، 499–649 على أمازون) ظهرت في نتيجة بحث بس ومش مستخدمة."
    },
    "price_export": null,
@@ -3032,7 +3223,7 @@
     "moq": 1,
     "source_url": "https://printlyeg.com/products/cushion-40x40",
     "source_kind": "page_read",
-    "read_at": "2026-12-10T14:21:43+02:00",
+    "read_at": "2026-12-10T14:22:32+02:00",
     "note_ar": "380 جنيه كيس مخدة 40×40 مطبوع من خدمة طباعة مصرية (Printly). رقم البحث القديم كان 150 جنيه والصفحة الحية بتقول 380، فالمعتمد هو 380."
    },
    "margin": {
@@ -3100,7 +3291,7 @@
    },
    "net_margin": {
     "currency": "EGP",
-    "computed_at": "2026-12-10T14:21:44+02:00",
+    "computed_at": "2026-12-10T14:22:33+02:00",
     "jumia_category_pct": 13,
     "payment_fee_pct": 2.75,
     "payment_fee_fixed_egp": 3.0,
@@ -3219,7 +3410,22 @@
    },
    "net_status": "not_viable",
    "net_status_ar": "صافي سالب",
-   "net_status_reason_ar": "بعد التغليف والعمولة والإعلان والمرتجعات الهامش الصافي سالب"
+   "net_status_reason_ar": "بعد التغليف والعمولة والإعلان والمرتجعات الهامش الصافي سالب",
+   "ready_gate": {
+    "gross_pct": -874.4,
+    "net_pct_worst": -1614.5,
+    "net_pct_best": -1341.2,
+    "price_vs_cheapest_ratio": 1.0,
+    "min_gross_pct": 60.0,
+    "min_net_pct": 20.0,
+    "max_price_ratio": 2.0,
+    "passes": false,
+    "fails_ar": [
+     "هامش إجمالي -874.4% أقل من 60%",
+     "صافي -1614.5% أقل من 20%"
+    ],
+    "note_ar": "موقوف: هامش إجمالي -874.4% أقل من 60% — صافي -1614.5% أقل من 20%"
+   }
   },
   {
    "id": "linen-apron",
@@ -3238,7 +3444,7 @@
     "unit": "orders/month",
     "source_url": "https://www.amazon.eg/s?k=kitchen+apron",
     "source_kind": "page_read",
-    "read_at": "2026-12-10T14:21:43+02:00",
+    "read_at": "2026-12-10T14:22:32+02:00",
     "note_ar": "الصفحة مقروءة: خمس نتائج مريلة مطبخ عليهم 100+ شراء في الشهر الماضي (وأغلبها 17–246 تقييم). الرقم ده لكل إعلان مش للسوق كله."
    },
    "price_local": {
@@ -3246,7 +3452,7 @@
     "max_egp": 350,
     "source_url": "https://www.jumia.com.eg/catalog/?q=apron",
     "source_kind": "page_read",
-    "read_at": "2026-12-10T14:21:43+02:00",
+    "read_at": "2026-12-10T14:22:32+02:00",
     "note_ar": "أسعار المرايل على صفحة بحث جوميا (مقروءة النهاردة): 74، 88.24، 99، 100، 117.19، 229، 350 جنيه. المريلة الكتان الفاخرة 1300 جنيه على prettythings (صفحة مقروءة) بس مش نفس المنتج."
    },
    "price_export": null,
@@ -3257,7 +3463,7 @@
     "moq": 1,
     "source_url": "https://joumla-eg.com/shop/%d9%85%d8%b1%d9%8a%d9%84%d8%a9-%d9%85%d8%b7%d8%a8%d8%ae-%d9%82%d9%85%d8%a7%d8%b4%d9%8a%d8%a9",
     "source_kind": "page_read",
-    "read_at": "2026-12-10T14:21:43+02:00",
+    "read_at": "2026-12-10T14:22:32+02:00",
     "note_ar": "مريلة مطبخ قماشية بـ30 جنيه على joumla (الصفحة مقروءة). الرابط القديم في الملف كان غلط (صفحة سلسلة ستانلس) واتصحح."
    },
    "margin": {
@@ -3321,7 +3527,7 @@
    },
    "net_margin": {
     "currency": "EGP",
-    "computed_at": "2026-12-10T14:21:44+02:00",
+    "computed_at": "2026-12-10T14:22:33+02:00",
     "jumia_category_pct": 13,
     "payment_fee_pct": 2.75,
     "payment_fee_fixed_egp": 3.0,
@@ -3440,7 +3646,22 @@
    },
    "net_status": "not_viable",
    "net_status_ar": "صافي سالب",
-   "net_status_reason_ar": "بعد التغليف والعمولة والإعلان والمرتجعات الهامش الصافي سالب"
+   "net_status_reason_ar": "بعد التغليف والعمولة والإعلان والمرتجعات الهامش الصافي سالب",
+   "ready_gate": {
+    "gross_pct": 59.5,
+    "net_pct_worst": -232.7,
+    "net_pct_best": 42.9,
+    "price_vs_cheapest_ratio": 1.0,
+    "min_gross_pct": 60.0,
+    "min_net_pct": 20.0,
+    "max_price_ratio": 2.0,
+    "passes": false,
+    "fails_ar": [
+     "هامش إجمالي 59.5% أقل من 60%",
+     "صافي -232.7% أقل من 20%"
+    ],
+    "note_ar": "موقوف: هامش إجمالي 59.5% أقل من 60% — صافي -232.7% أقل من 20%"
+   }
   },
   {
    "id": "montessori-busy-board",
@@ -3477,7 +3698,7 @@
     "moq": 1,
     "source_url": "https://foxgroup-egy.com/product/%d9%84%d9%88%d8%ad-%d8%b4%d9%8a%d8%a8%d9%88%d8%b1%d8%af-1-22-%d8%b9%d8%b1%d8%b62-80-%d9%85%d8%aa%d8%b1-%d8%b7%d9%88%d9%84",
     "source_kind": "page_read",
-    "read_at": "2026-12-10T14:21:43+02:00",
+    "read_at": "2026-12-10T14:22:32+02:00",
     "note_ar": "لوح شيبورد 5 مللي 1.22×2.80 م بـ1250 جنيه = 104–208 جنيه للوح (صفحة مقروءة) + قفل باب 3 بوصة 38.5 جنيه ×2 (metallistt، صفحة مقروءة) + مفصلة 8 سم 44 جنيه ×2 (metallistt، صفحة مقروءة) = 269–373 جنيه. أقفال الكباين الصغيرة اللي تناسب لوح أطفال مش مسعّرة، والعجل والسحاب والتجميع والدهان مش مسعّرين."
    },
    "margin": {
@@ -3545,7 +3766,7 @@
    },
    "net_margin": {
     "currency": "EGP",
-    "computed_at": "2026-12-10T14:21:44+02:00",
+    "computed_at": "2026-12-10T14:22:33+02:00",
     "jumia_category_pct": 10,
     "payment_fee_pct": 2.75,
     "payment_fee_fixed_egp": 3.0,
@@ -3664,7 +3885,22 @@
    },
    "net_status": "not_viable",
    "net_status_ar": "صافي سالب",
-   "net_status_reason_ar": "بعد التغليف والعمولة والإعلان والمرتجعات الهامش الصافي سالب"
+   "net_status_reason_ar": "بعد التغليف والعمولة والإعلان والمرتجعات الهامش الصافي سالب",
+   "ready_gate": {
+    "gross_pct": 6.8,
+    "net_pct_worst": -76.3,
+    "net_pct_best": 69.1,
+    "price_vs_cheapest_ratio": 1.0,
+    "min_gross_pct": 60.0,
+    "min_net_pct": 20.0,
+    "max_price_ratio": 2.0,
+    "passes": false,
+    "fails_ar": [
+     "هامش إجمالي 6.8% أقل من 60%",
+     "صافي -76.3% أقل من 20%"
+    ],
+    "note_ar": "موقوف: هامش إجمالي 6.8% أقل من 60% — صافي -76.3% أقل من 20%"
+   }
   },
   {
    "id": "satin-scrunchie-set",
@@ -3689,7 +3925,7 @@
     "max_egp": 169,
     "source_url": "https://www.jumia.com.eg/catalog/?q=satin+scrunchies",
     "source_kind": "page_read",
-    "read_at": "2026-12-10T14:21:43+02:00",
+    "read_at": "2026-12-10T14:22:32+02:00",
     "note_ar": "طقم 3 سكرانشي ساتان بـ58 و59 جنيه على جوميا (صفحة مقروءة)، و169 جنيه على Hairlab Cairo (صفحة مقروءة). فردي 39.9 جنيه."
    },
    "price_export": null,
@@ -3700,7 +3936,7 @@
     "moq": 1,
     "source_url": "https://texly.org/fabric-tx-032-armani-satin.html?lang=en",
     "source_kind": "page_read",
-    "read_at": "2026-12-10T14:21:43+02:00",
+    "read_at": "2026-12-10T14:22:32+02:00",
     "note_ar": "ساتان أرماتي جملة 74 جنيه للمتر (Texly، سعر أساسي على الصفحة). الحساب: شريط السكرانشي عرضه 10 سم، والمتر الواحد بعرض 1.5 م بيطلع 15 شريط × 1 م = 15 متر شريط؛ الطقم 3 قطع محتاج 1.6 متر شريط = 9 أطقم من المتر → 74÷9 = 8.2 جنيه قماش للطقم. افتراض الاستخدام مش منشور عند البائع. الاستيك والخيط والعلبة والشغل مش مسعّرين."
    },
    "margin": {
@@ -3764,7 +4000,7 @@
    },
    "net_margin": {
     "currency": "EGP",
-    "computed_at": "2026-12-10T14:21:44+02:00",
+    "computed_at": "2026-12-10T14:22:33+02:00",
     "jumia_category_pct": 15,
     "payment_fee_pct": 2.75,
     "payment_fee_fixed_egp": 3.0,
@@ -3883,7 +4119,21 @@
    },
    "net_status": "not_viable",
    "net_status_ar": "صافي سالب",
-   "net_status_reason_ar": "بعد التغليف والعمولة والإعلان والمرتجعات الهامش الصافي سالب"
+   "net_status_reason_ar": "بعد التغليف والعمولة والإعلان والمرتجعات الهامش الصافي سالب",
+   "ready_gate": {
+    "gross_pct": 85.9,
+    "net_pct_worst": -90.3,
+    "net_pct_best": 42.9,
+    "price_vs_cheapest_ratio": 1.0,
+    "min_gross_pct": 60.0,
+    "min_net_pct": 20.0,
+    "max_price_ratio": 2.0,
+    "passes": false,
+    "fails_ar": [
+     "صافي -90.3% أقل من 20%"
+    ],
+    "note_ar": "موقوف: صافي -90.3% أقل من 20%"
+   }
   },
   {
    "id": "crochet-baby-set",
@@ -3909,7 +4159,7 @@
     "max_egp": 3499,
     "source_url": "https://babybliss-eg.com/products/classic-crochet-baby-outfit",
     "source_kind": "page_read",
-    "read_at": "2026-12-10T14:21:43+02:00",
+    "read_at": "2026-12-10T14:22:32+02:00",
     "note_ar": "طقم كروشيه كلاسيك (سديري وقميص وبنطلون وبونيه وطاقية) بـ450 جنيه على Baby Bliss (صفحة مقروءة)؛ 3499 جنيه أغلى سعر من نتيجة بحث"
    },
    "price_export": null,
@@ -3920,7 +4170,7 @@
     "moq": 16,
     "source_url": "https://gomlaexpress.com/shop/ready-made-clothes/childrens-clothing/1-dozen-x-baby-crochet-set",
     "source_kind": "page_read",
-    "read_at": "2026-12-10T14:21:43+02:00",
+    "read_at": "2026-12-10T14:22:32+02:00",
     "note_ar": "جملة إكسبريس: الدستة بـ1920 جنيه، والصفحة بتقول إنها 16 قطعة (4 أطقم كاملة بالمقاسات) = 120 جنيه للقطعة. المقاسات في الصفحة 2–5 سنين، مش طقم مولود زي اللي في الجرد — مرجع قريب مش نفس المنتج."
    },
    "margin": {
@@ -3982,7 +4232,7 @@
    },
    "net_margin": {
     "currency": "EGP",
-    "computed_at": "2026-12-10T14:21:44+02:00",
+    "computed_at": "2026-12-10T14:22:33+02:00",
     "jumia_category_pct": 15,
     "payment_fee_pct": 2.75,
     "payment_fee_fixed_egp": 3.0,
@@ -4101,7 +4351,19 @@
    },
    "net_status": "viable",
    "net_status_ar": "صافي مجدي",
-   "net_status_reason_ar": "الصافي موجب 15% أو أكتر في السيناريو الأسوأ (والشحن على العميل)"
+   "net_status_reason_ar": "الصافي موجب 15% أو أكتر في السيناريو الأسوأ (والشحن على العميل)",
+   "ready_gate": {
+    "gross_pct": 73.3,
+    "net_pct_worst": 29.1,
+    "net_pct_best": 78.9,
+    "price_vs_cheapest_ratio": 1.0,
+    "min_gross_pct": 60.0,
+    "min_net_pct": 20.0,
+    "max_price_ratio": 2.0,
+    "passes": true,
+    "fails_ar": [],
+    "note_ar": "عدّى التلاتة"
+   }
   },
   {
    "id": "printed-cotton-tshirt",
@@ -4138,7 +4400,7 @@
     "moq": 3,
     "source_url": "https://neatelitefashion.com/products/white-cotton-basic-c-01-ws",
     "source_kind": "page_read",
-    "read_at": "2026-12-10T14:21:43+02:00",
+    "read_at": "2026-12-10T14:22:32+02:00",
     "note_ar": "بيزك قطن أبيض جملة 200 جنيه (بالثري) و220 (مقاسات مشكلة) — صفحة مقروءة — + طباعة وجه واحد 120 جنيه من Printly (صفحة مقروءة) = 320–340 جنيه. «بالثري» مش شارحة إذا كانت سعر القطعة ولا الـ3 قطع: لو الـ3 فالتكلفة للقطعة تبقى حوالي 187 جنيه."
    },
    "margin": {
@@ -4190,7 +4452,7 @@
      "moq": 1,
      "source_url": "https://printlyeg.com/products/regular-t-shirt",
      "source_kind": "page_read",
-     "read_at": "2026-12-10T14:21:43+02:00",
+     "read_at": "2026-12-10T14:22:32+02:00",
      "note_ar": "Printly: تيشيرت عادي بـ510 جنيه للقطعة شامل 120 جنيه طباعة وجه واحد (صفحة مقروءة). ده سعر خدمة طباعة بالطلب، مش تصنيع بالجملة — على السعر ده الهامش على أرخص سعر في السوق (505) صفر تقريبًا."
     }
    ],
@@ -4220,7 +4482,7 @@
    },
    "net_margin": {
     "currency": "EGP",
-    "computed_at": "2026-12-10T14:21:44+02:00",
+    "computed_at": "2026-12-10T14:22:33+02:00",
     "jumia_category_pct": 15,
     "payment_fee_pct": 2.75,
     "payment_fee_fixed_egp": 3.0,
@@ -4339,7 +4601,22 @@
    },
    "net_status": "not_viable",
    "net_status_ar": "صافي سالب",
-   "net_status_reason_ar": "بعد التغليف والعمولة والإعلان والمرتجعات الهامش الصافي سالب"
+   "net_status_reason_ar": "بعد التغليف والعمولة والإعلان والمرتجعات الهامش الصافي سالب",
+   "ready_gate": {
+    "gross_pct": 32.7,
+    "net_pct_worst": -17.9,
+    "net_pct_best": 17.4,
+    "price_vs_cheapest_ratio": 1.0,
+    "min_gross_pct": 60.0,
+    "min_net_pct": 20.0,
+    "max_price_ratio": 2.0,
+    "passes": false,
+    "fails_ar": [
+     "هامش إجمالي 32.7% أقل من 60%",
+     "صافي -17.9% أقل من 20%"
+    ],
+    "note_ar": "موقوف: هامش إجمالي 32.7% أقل من 60% — صافي -17.9% أقل من 20%"
+   }
   },
   {
    "id": "stainless-name-necklace",
@@ -4365,7 +4642,7 @@
     "max_egp": 350,
     "source_url": "https://naggatsilver.com/products/personalized-necklace-name",
     "source_kind": "page_read",
-    "read_at": "2026-12-10T14:21:43+02:00",
+    "read_at": "2026-12-10T14:22:32+02:00",
     "note_ar": "350 جنيه لسلسلة ستانلس/فضة بالاسم على Naggat Silver (الصفحة مقروءة النهاردة، بتتباع بالاسم — يعني السعر شامل القص). أسعار 199–555 على أمازون و920 على متجر تاني ظهرت في نتيجة بحث بس، مش مستخدمة."
    },
    "price_export": null,
@@ -4376,7 +4653,7 @@
     "moq": 1,
     "source_url": "https://joumla-eg.com/shop/%d8%b3%d9%84%d8%b3%d9%84%d9%87-%d8%b3%d8%aa%d8%a7%d9%86%d9%84%d8%b3-%d8%a7%d8%b5%d9%84%d9%8a-%d8%b9%d9%8a%d8%a7%d8%b1-316",
     "source_kind": "page_read",
-    "read_at": "2026-12-10T14:21:43+02:00",
+    "read_at": "2026-12-10T14:22:32+02:00",
     "note_ar": "سلسلة ستانلس 316 فارغة بـ150 جنيه على joumla (الصفحة مقروءة النهاردة، متوفرة). الرقم 75 جنيه اللي كان في النطاق مفيش له صفحة مقروءة. قص الاسم ليزر مش مسعّر على أي صفحة."
    },
    "margin": {
@@ -4442,7 +4719,7 @@
    },
    "net_margin": {
     "currency": "EGP",
-    "computed_at": "2026-12-10T14:21:44+02:00",
+    "computed_at": "2026-12-10T14:22:33+02:00",
     "jumia_category_pct": 15,
     "payment_fee_pct": 2.75,
     "payment_fee_fixed_egp": 3.0,
@@ -4561,54 +4838,81 @@
    },
    "net_status": "thin",
    "net_status_ar": "صافي ضعيف",
-   "net_status_reason_ar": "الصافي أقل من 15% في السيناريو الأسوأ"
+   "net_status_reason_ar": "الصافي أقل من 15% في السيناريو الأسوأ",
+   "ready_gate": {
+    "gross_pct": 57.1,
+    "net_pct_worst": 6.5,
+    "net_pct_best": 18.1,
+    "price_vs_cheapest_ratio": 1.0,
+    "min_gross_pct": 60.0,
+    "min_net_pct": 20.0,
+    "max_price_ratio": 2.0,
+    "passes": false,
+    "fails_ar": [
+     "هامش إجمالي 57.1% أقل من 60%",
+     "صافي 6.5% أقل من 20%"
+    ],
+    "note_ar": "موقوف: هامش إجمالي 57.1% أقل من 60% — صافي 6.5% أقل من 20%"
+   }
   }
  ],
  "hour_suggestion": {
-  "decided_at": "2026-12-10T14:21:44+02:00",
-  "product_id": "scented-soy-candle",
-  "name_ar": "شمعة صويا معطرة",
-  "what_ar": "شمعة شمع صويا في برطمان زجاج 150–200 جرام بريحة واحدة بغطا وملصق.",
-  "make_cost_egp": 86.4,
-  "make_cost_egp_max": 94.5,
-  "make_cost_basis_ar": "الصفحة بتقول US$1.60–1.75 للشمعة في برطمان بأقل 500 قطعة (صفحة مقروءة) × 53.975909 جنيه للدولار = 86.4–94.5 جنيه. الرقم القديم 189 كان من نتيجة بحث.",
-  "make_cost_source_url": "https://c0e137cd2c1e137c.en.made-in-china.com/product/wdKfyTqOlUpY/China-Customized-Natural-Soy-Wax-Scented-Candles-with-ISO-Certification.html",
+  "decided_at": "2026-12-10T14:22:33+02:00",
+  "product_id": "crochet-baby-set",
+  "name_ar": "طقم بيبي كروشيه",
+  "what_ar": "طقم كروشيه مولود 3–4 قطع (جاكيت، بونيه، حذاء، بطانية صغيرة) بخيط قطن.",
+  "make_cost_egp": 120.0,
+  "make_cost_egp_max": 120.0,
+  "make_cost_basis_ar": "جملة إكسبريس: الدستة بـ1920 جنيه، والصفحة بتقول إنها 16 قطعة (4 أطقم كاملة بالمقاسات) = 120 جنيه للقطعة. المقاسات في الصفحة 2–5 سنين، مش طقم مولود زي اللي في الجرد — مرجع قريب مش نفس المنتج.",
+  "make_cost_source_url": "https://gomlaexpress.com/shop/ready-made-clothes/childrens-clothing/1-dozen-x-baby-crochet-set",
   "make_cost_source_kind": "page_read",
-  "sell_price_egp": 300,
-  "sell_price_egp_max": 300,
-  "sell_price_basis_ar": "شمعة صوي وشمع نحل 200 جرام بـ300 جنيه على جوميا (صفحة مقروءة). مقاس واحد بس مقروء، فالسعر المستخدم سعر واحد مش نطاق",
-  "sell_price_source_url": "https://www.jumia.com.eg/gaia-beauty-soy-beeswax-candle-honeycomb-200-g-133904118.html",
-  "gross_margin_pct": 68.5,
-  "gross_margin_pct_high": 71.2,
-  "gross_margin_note_ar": "قبل الشحن والجمارك وعمولة المنصة والتسويق؛ والتكلفة FOB صيني مش تصنيع مصري",
-  "net_margin_pct": 11.3,
-  "net_margin_pct_high": 30.0,
-  "net_margin_pct_if_we_ship": -40.0,
-  "net_break_even_price_egp": 380.65,
-  "net_lines_egp": {
-   "unit_cost": 94.5,
-   "packaging": 26.7,
-   "shipping": 0.0,
-   "channel_commission": 39.0,
-   "ads_per_order": 85.0,
-   "returns": 20.79
-  },
-  "net_status": "thin",
-  "net_status_ar": "صافي ضعيف",
-  "audience_ar": "هدايا، ديكور، عرايس، نساء 22–45",
-  "why_now_ar": "صافي 11.3%–30.0% في السيناريو الأسوأ/الأفضل (إجمالي 68.5%). نقطة التعادل لربح 15% صافي: 380.65 جنيه. إشارة الطلب: سوق الشموع المعطرة عالميًا 6.4 مليار دولار في 2026 بنمو 5.5% سنويًا (Grand View Research)؛ وأمازون مصر فيه إعلان عليه 100+ شراء في الشهر.",
-  "next_hour_ar": "قراءة صفحة المصدر، وقياس تكلفة إعلان حقيقية، ونسبة مرتجع فعلية — قبل أي كلام عن مبلغ أو مورد.",
-  "deadline": "2026-12-10T15:21:44+02:00",
+  "sell_price_egp": 450,
+  "sell_price_egp_max": 3499,
+  "sell_price_basis_ar": "450 جنيه على Baby Bliss، 2400 على Gomla Express لطقم 7 قطع، 3499 على Tuvamira",
+  "sell_price_source_url": "https://babybliss-eg.com/products/classic-crochet-baby-outfit",
+  "gross_margin_pct": 73.3,
+  "gross_margin_pct_high": 96.6,
+  "gross_margin_note_ar": "قبل الشحن وعمولة المنصة والتسويق؛ والتكلفة من طقم أطفال جاهز مقاس 2–5 سنين مش طقم مولود — 450 جنيه على Baby Bliss، 2400 على Gomla Express لطقم 7 قطع، 3499 على Tuvamira",
+  "audience_ar": "أمهات، هدايا مولود، تصدير",
+  "why_now_ar": "المنتج الوحيد اللي عدّى قاعدة الجاهزين الساعة دي (إجمالي 73.3%، صافي 29.1%). إشارة الطلب: أمازون مصر: إعلانات عليهم 200+ و50+ شراء في الشهر الماضي في بحث طقم بيبي كروشيه.",
+  "next_hour_ar": "تسعير تكلفة الخياطة والتغليف (ناقصة) قبل أي كلام عن مبلغ أو مورد.",
+  "deadline": "2026-12-10T15:22:33+02:00",
   "status": "research_only",
   "sources": [
-   "https://c0e137cd2c1e137c.en.made-in-china.com/product/wdKfyTqOlUpY/China-Customized-Natural-Soy-Wax-Scented-Candles-with-ISO-Certification.html",
-   "https://www.jumia.com.eg/gaia-beauty-soy-beeswax-candle-honeycomb-200-g-133904118.html",
-   "https://www.grandviewresearch.com/industry-analysis/scented-candles-market",
-   "https://vendorhub.jumia.com.eg/ar/%D8%A7%D9%84%D8%B9%D9%85%D9%88%D9%84%D8%A7%D8%AA-15-1-2026/",
-   "https://www.michaelzahy.com/blog/facebook-google-ads-cost-egypt-2026"
+   "https://gomlaexpress.com/shop/ready-made-clothes/childrens-clothing/1-dozen-x-baby-crochet-set",
+   "https://babybliss-eg.com/products/classic-crochet-baby-outfit",
+   "https://www.amazon.eg/s?k=crochet+baby+set"
   ],
-  "min_order_value_to_profit_egp": 315.02,
-  "min_units_to_profit": 2
+  "passes_ready_gate": true,
+  "ready_gate": {
+   "gross_pct": 73.3,
+   "net_pct_worst": 29.1,
+   "net_pct_best": 78.9,
+   "price_vs_cheapest_ratio": 1.0,
+   "min_gross_pct": 60.0,
+   "min_net_pct": 20.0,
+   "max_price_ratio": 2.0,
+   "passes": true,
+   "fails_ar": [],
+   "note_ar": "عدّى التلاتة"
+  },
+  "caveat_ar": "الصافي ده على تكاليف مسعّرة بس؛ قبل الشحن وعمولة المنصة والتسويق؛ والتكلفة من طقم أطفال جاهز مقاس 2–5 سنين مش طقم مولود",
+  "net_margin_pct": 29.1,
+  "net_margin_pct_high": 78.9,
+  "net_margin_pct_if_we_ship": -5.1,
+  "net_break_even_price_egp": 426.4,
+  "net_lines_egp": {
+   "unit_cost": 120.0,
+   "packaging": 40.0,
+   "shipping": 0.0,
+   "channel_commission": 67.5,
+   "ads_per_order": 65.0,
+   "returns": 26.4
+  },
+  "net_status": "viable",
+  "net_status_ar": "صافي مجدي",
+  "min_order_value_to_profit_egp": 351.15,
+  "min_units_to_profit": 1
  },
  "ranking": [
   {
@@ -4802,13 +5106,13 @@
   "price_egp": 107.0,
   "source_url": "https://www.aramex.com/eg/en/ship/calculate-rates?DestinationCity=Cairo&DestinationCountry=EG&OriginCity=Cairo&OriginCountry=EG&ProductGroup=Express&Unit=Kg&Weight=1",
   "source_kind": "page_read",
-  "read_at": "2026-12-10T14:21:43+02:00",
+  "read_at": "2026-12-10T14:22:32+02:00",
   "note_ar": "107 جنيه لشحنة 1 كيلو من القاهرة للقاهرة (حاسبة أسعار أرامكس، صفحة مقروءة). مرجع للشحن جوّا مصر؛ الهوامش لسه قبل الشحن وعمولة المنصة والتسويق. جدول بوسطة ديناميكي ومقدرناش نقراه."
  },
  "production_plan": {
-  "generated_at": "2026-12-10T14:21:44+02:00",
+  "generated_at": "2026-12-10T14:22:33+02:00",
   "note_ar": "خطة إنتاج بالهامش الصافي: بعد التكلفة والتغليف والشحن والعمولة والإعلان والمرتجعات. مفيش بند بيتنفذ قبل موافقة محمد على المبلغ والجهة.",
-  "rule_ar": "الترتيب بالهامش الصافي في السيناريو الأسوأ (والشحن على العميل). اللي صافيه سالب بيتحط في blocked_items، واللي مالوش أرقام بيتحط في needs_data_items. الهامش الإجمالي موجود جنب الصافي للمقارنة.",
+  "rule_ar": "الترتيب بالهامش الصافي في السيناريو الأسوأ (والشحن على العميل). اللي صافيه سالب بيتحط في blocked_items، واللي مالوش أرقام بيتحط في needs_data_items. الهامش الإجمالي موجود جنب الصافي للمقارنة. | قاعدة الجاهزين: هامش إجمالي ≥ 60%، وصافي ≥ 20% بعد الشحن والإعلان (السيناريو الأسوأ)، وسعر البيع ≤ 2× أرخص منافس. اللي مابيعديش التلاتة بيتحط موقوف بسبب مكتوب ومابيدخلش الاقتراح.",
   "shipping_reference": {
    "courier": "Aramex Egypt",
    "service": "Overnight (Parcel)",
@@ -4818,13 +5122,13 @@
    "price_egp": 107.0,
    "source_url": "https://www.aramex.com/eg/en/ship/calculate-rates?DestinationCity=Cairo&DestinationCountry=EG&OriginCity=Cairo&OriginCountry=EG&ProductGroup=Express&Unit=Kg&Weight=1",
    "source_kind": "page_read",
-   "read_at": "2026-12-10T14:21:43+02:00",
+   "read_at": "2026-12-10T14:22:32+02:00",
    "note_ar": "107 جنيه لشحنة 1 كيلو من القاهرة للقاهرة (حاسبة أسعار أرامكس، صفحة مقروءة). مرجع للشحن جوّا مصر؛ الهوامش لسه قبل الشحن وعمولة المنصة والتسويق. جدول بوسطة ديناميكي ومقدرناش نقراه."
   },
   "inputs": {
    "audience_plan": {
     "file": "https://msalah3003-blip.github.io/data/trends/audience_map.json",
-    "generated_at": "2026-12-10T10:08:36Z",
+    "generated_at": "2026-12-10T12:12:01Z",
     "fields_used": [
      "health",
      "home",
@@ -4834,7 +5138,7 @@
    },
    "trend_plan": {
     "file": "https://msalah3003-blip.github.io/data/trends/latest.json",
-    "generated_at": "2026-12-10T10:08:36Z",
+    "generated_at": "2026-12-10T12:12:01Z",
     "note_ar": "خطة التريند للمحتوى؛ المنتجات بتاخد اتجاهها من إشارة الطلب بتاعتها (أمازون/جوميا) لحد ما يبقى فيه حقل منتجات في المحرك"
    }
   },
@@ -4909,8 +5213,17 @@
     "unpriced_cost_lines_ar": [
      "مطابقة المقاس/المواصفة"
     ],
-    "unpriced_note_ar": "الصافي محسوب على التكاليف المسعّرة بس؛ البنود دي مش داخلة فيه فالصافي الحقيقي أقل."
-   },
+    "unpriced_note_ar": "الصافي محسوب على التكاليف المسعّرة بس؛ البنود دي مش داخلة فيه فالصافي الحقيقي أقل.",
+    "ready_gate": {
+     "passes": true,
+     "gross_pct": 73.3,
+     "net_pct_worst": 29.1,
+     "price_vs_cheapest_ratio": 1.0,
+     "note_ar": "عدّى التلاتة"
+    }
+   }
+  ],
+  "blocked_items": [
    {
     "product_id": "scented-soy-candle",
     "name_ar": "شمعة صويا معطرة",
@@ -4961,7 +5274,15 @@
     ],
     "rank": 2,
     "min_order_value_to_profit_egp": 315.02,
-    "min_units_to_profit": 2
+    "min_units_to_profit": 2,
+    "ready_gate": {
+     "passes": false,
+     "gross_pct": 68.5,
+     "net_pct_worst": 11.3,
+     "price_vs_cheapest_ratio": 1.0,
+     "note_ar": "موقوف: صافي 11.3% أقل من 20%"
+    },
+    "blocked_reason_ar": "موقوف: صافي 11.3% أقل من 20%"
    },
    {
     "product_id": "stainless-name-necklace",
@@ -5018,7 +5339,15 @@
     "unpriced_cost_lines_ar": [
      "تكلفة قص/كتابة الاسم"
     ],
-    "unpriced_note_ar": "الصافي محسوب على التكاليف المسعّرة بس؛ البنود دي مش داخلة فيه فالصافي الحقيقي أقل."
+    "unpriced_note_ar": "الصافي محسوب على التكاليف المسعّرة بس؛ البنود دي مش داخلة فيه فالصافي الحقيقي أقل.",
+    "ready_gate": {
+     "passes": false,
+     "gross_pct": 57.1,
+     "net_pct_worst": 6.5,
+     "price_vs_cheapest_ratio": 1.0,
+     "note_ar": "موقوف: هامش إجمالي 57.1% أقل من 60% — صافي 6.5% أقل من 20%"
+    },
+    "blocked_reason_ar": "موقوف: هامش إجمالي 57.1% أقل من 60% — صافي 6.5% أقل من 20%"
    },
    {
     "product_id": "evil-eye-bracelet",
@@ -5070,7 +5399,15 @@
     ],
     "rank": 4,
     "min_order_value_to_profit_egp": 242.21,
-    "min_units_to_profit": 2
+    "min_units_to_profit": 2,
+    "ready_gate": {
+     "passes": false,
+     "gross_pct": 72.5,
+     "net_pct_worst": 5.6,
+     "price_vs_cheapest_ratio": 1.0,
+     "note_ar": "موقوف: صافي 5.6% أقل من 20%"
+    },
+    "blocked_reason_ar": "موقوف: صافي 5.6% أقل من 20%"
    },
    {
     "product_id": "prayer-mat",
@@ -5122,10 +5459,16 @@
     ],
     "rank": 5,
     "min_order_value_to_profit_egp": 393.66,
-    "min_units_to_profit": 2
-   }
-  ],
-  "blocked_items": [
+    "min_units_to_profit": 2,
+    "ready_gate": {
+     "passes": false,
+     "gross_pct": 79.9,
+     "net_pct_worst": 2.4,
+     "price_vs_cheapest_ratio": 1.0,
+     "note_ar": "موقوف: صافي 2.4% أقل من 20%"
+    },
+    "blocked_reason_ar": "موقوف: صافي 2.4% أقل من 20%"
+   },
    {
     "product_id": "cotton-tote-bag",
     "name_ar": "شنطة قماش تويت مطبوعة",
@@ -5175,7 +5518,15 @@
      "موافقة محمد على المبلغ والجهة قبل أي دفع أو تواصل مع مورد أو حجز تصنيع"
     ],
     "min_order_value_to_profit_egp": 319.58,
-    "min_units_to_profit": 2
+    "min_units_to_profit": 2,
+    "ready_gate": {
+     "passes": false,
+     "gross_pct": 51.0,
+     "net_pct_worst": -27.3,
+     "price_vs_cheapest_ratio": 2.53,
+     "note_ar": "موقوف: هامش إجمالي 51.0% أقل من 60% — صافي -27.3% أقل من 20% — سعر البيع 2.53× أرخص منافس (الحد 2×)"
+    },
+    "blocked_reason_ar": "موقوف: هامش إجمالي 51.0% أقل من 60% — صافي -27.3% أقل من 20% — سعر البيع 2.53× أرخص منافس (الحد 2×)"
    },
    {
     "product_id": "ceramic-mug",
@@ -5226,7 +5577,15 @@
      "موافقة محمد على المبلغ والجهة قبل أي دفع أو تواصل مع مورد أو حجز تصنيع"
     ],
     "min_order_value_to_profit_egp": 605.26,
-    "min_units_to_profit": 3
+    "min_units_to_profit": 3,
+    "ready_gate": {
+     "passes": false,
+     "gross_pct": 4.0,
+     "net_pct_worst": -104.8,
+     "price_vs_cheapest_ratio": 1.0,
+     "note_ar": "موقوف: هامش إجمالي 4.0% أقل من 60% — صافي -104.8% أقل من 20%"
+    },
+    "blocked_reason_ar": "موقوف: هامش إجمالي 4.0% أقل من 60% — صافي -104.8% أقل من 20%"
    },
    {
     "product_id": "linen-sheet-set",
@@ -5282,7 +5641,15 @@
     "unpriced_cost_lines_ar": [
      "تكلفة الخياطة/التشغيل"
     ],
-    "unpriced_note_ar": "الصافي محسوب على التكاليف المسعّرة بس؛ البنود دي مش داخلة فيه فالصافي الحقيقي أقل."
+    "unpriced_note_ar": "الصافي محسوب على التكاليف المسعّرة بس؛ البنود دي مش داخلة فيه فالصافي الحقيقي أقل.",
+    "ready_gate": {
+     "passes": false,
+     "gross_pct": 31.4,
+     "net_pct_worst": -25.6,
+     "price_vs_cheapest_ratio": 1.0,
+     "note_ar": "موقوف: هامش إجمالي 31.4% أقل من 60% — صافي -25.6% أقل من 20%"
+    },
+    "blocked_reason_ar": "موقوف: هامش إجمالي 31.4% أقل من 60% — صافي -25.6% أقل من 20%"
    },
    {
     "product_id": "egyptian-cotton-towel-set",
@@ -5382,7 +5749,15 @@
      "موافقة محمد على المبلغ والجهة قبل أي دفع أو تواصل مع مورد أو حجز تصنيع"
     ],
     "min_order_value_to_profit_egp": 702.16,
-    "min_units_to_profit": 3
+    "min_units_to_profit": 3,
+    "ready_gate": {
+     "passes": false,
+     "gross_pct": -15.5,
+     "net_pct_worst": -137.6,
+     "price_vs_cheapest_ratio": 1.0,
+     "note_ar": "موقوف: هامش إجمالي -15.5% أقل من 60% — صافي -137.6% أقل من 20%"
+    },
+    "blocked_reason_ar": "موقوف: هامش إجمالي -15.5% أقل من 60% — صافي -137.6% أقل من 20%"
    },
    {
     "product_id": "leather-cardholder",
@@ -5433,7 +5808,15 @@
      "موافقة محمد على المبلغ والجهة قبل أي دفع أو تواصل مع مورد أو حجز تصنيع"
     ],
     "min_order_value_to_profit_egp": 351.15,
-    "min_units_to_profit": 2
+    "min_units_to_profit": 2,
+    "ready_gate": {
+     "passes": false,
+     "gross_pct": 37.8,
+     "net_pct_worst": -45.3,
+     "price_vs_cheapest_ratio": 1.0,
+     "note_ar": "موقوف: هامش إجمالي 37.8% أقل من 60% — صافي -45.3% أقل من 20%"
+    },
+    "blocked_reason_ar": "موقوف: هامش إجمالي 37.8% أقل من 60% — صافي -45.3% أقل من 20%"
    },
    {
     "product_id": "modal-hijab-scarf",
@@ -5489,7 +5872,15 @@
     "unpriced_cost_lines_ar": [
      "مطابقة المقاس/المواصفة"
     ],
-    "unpriced_note_ar": "الصافي محسوب على التكاليف المسعّرة بس؛ البنود دي مش داخلة فيه فالصافي الحقيقي أقل."
+    "unpriced_note_ar": "الصافي محسوب على التكاليف المسعّرة بس؛ البنود دي مش داخلة فيه فالصافي الحقيقي أقل.",
+    "ready_gate": {
+     "passes": false,
+     "gross_pct": -75.0,
+     "net_pct_worst": -233.5,
+     "price_vs_cheapest_ratio": 1.0,
+     "note_ar": "موقوف: هامش إجمالي -75.0% أقل من 60% — صافي -233.5% أقل من 20%"
+    },
+    "blocked_reason_ar": "موقوف: هامش إجمالي -75.0% أقل من 60% — صافي -233.5% أقل من 20%"
    },
    {
     "product_id": "macrame-wall-hanging",
@@ -5545,7 +5936,15 @@
     "unpriced_cost_lines_ar": [
      "مطابقة المقاس/المواصفة"
     ],
-    "unpriced_note_ar": "الصافي محسوب على التكاليف المسعّرة بس؛ البنود دي مش داخلة فيه فالصافي الحقيقي أقل."
+    "unpriced_note_ar": "الصافي محسوب على التكاليف المسعّرة بس؛ البنود دي مش داخلة فيه فالصافي الحقيقي أقل.",
+    "ready_gate": {
+     "passes": false,
+     "gross_pct": 28.6,
+     "net_pct_worst": -60.1,
+     "price_vs_cheapest_ratio": 1.0,
+     "note_ar": "موقوف: هامش إجمالي 28.6% أقل من 60% — صافي -60.1% أقل من 20%"
+    },
+    "blocked_reason_ar": "موقوف: هامش إجمالي 28.6% أقل من 60% — صافي -60.1% أقل من 20%"
    },
    {
     "product_id": "olive-oil-soap-bar",
@@ -5596,7 +5995,15 @@
      "موافقة محمد على المبلغ والجهة قبل أي دفع أو تواصل مع مورد أو حجز تصنيع"
     ],
     "min_order_value_to_profit_egp": 188.54,
-    "min_units_to_profit": 4
+    "min_units_to_profit": 4,
+    "ready_gate": {
+     "passes": false,
+     "gross_pct": 92.2,
+     "net_pct_worst": -125.6,
+     "price_vs_cheapest_ratio": 1.0,
+     "note_ar": "موقوف: صافي -125.6% أقل من 20%"
+    },
+    "blocked_reason_ar": "موقوف: صافي -125.6% أقل من 20%"
    },
    {
     "product_id": "printed-phone-case",
@@ -5647,7 +6054,15 @@
      "موافقة محمد على المبلغ والجهة قبل أي دفع أو تواصل مع مورد أو حجز تصنيع"
     ],
     "min_order_value_to_profit_egp": 349.86,
-    "min_units_to_profit": 5
+    "min_units_to_profit": 5,
+    "ready_gate": {
+     "passes": false,
+     "gross_pct": 42.2,
+     "net_pct_worst": -253.2,
+     "price_vs_cheapest_ratio": 1.0,
+     "note_ar": "موقوف: هامش إجمالي 42.2% أقل من 60% — صافي -253.2% أقل من 20%"
+    },
+    "blocked_reason_ar": "موقوف: هامش إجمالي 42.2% أقل من 60% — صافي -253.2% أقل من 20%"
    },
    {
     "product_id": "resin-keychain",
@@ -5703,7 +6118,15 @@
     "unpriced_cost_lines_ar": [
      "بنود تكلفة مش مسعّرة"
     ],
-    "unpriced_note_ar": "الصافي محسوب على التكاليف المسعّرة بس؛ البنود دي مش داخلة فيه فالصافي الحقيقي أقل."
+    "unpriced_note_ar": "الصافي محسوب على التكاليف المسعّرة بس؛ البنود دي مش داخلة فيه فالصافي الحقيقي أقل.",
+    "ready_gate": {
+     "passes": false,
+     "gross_pct": 83.1,
+     "net_pct_worst": -76.7,
+     "price_vs_cheapest_ratio": 1.0,
+     "note_ar": "موقوف: صافي -76.7% أقل من 20%"
+    },
+    "blocked_reason_ar": "موقوف: صافي -76.7% أقل من 20%"
    },
    {
     "product_id": "printed-cushion-cover",
@@ -5754,7 +6177,15 @@
      "موافقة محمد على المبلغ والجهة قبل أي دفع أو تواصل مع مورد أو حجز تصنيع"
     ],
     "min_order_value_to_profit_egp": 816.87,
-    "min_units_to_profit": 21
+    "min_units_to_profit": 21,
+    "ready_gate": {
+     "passes": false,
+     "gross_pct": -874.4,
+     "net_pct_worst": -1614.5,
+     "price_vs_cheapest_ratio": 1.0,
+     "note_ar": "موقوف: هامش إجمالي -874.4% أقل من 60% — صافي -1614.5% أقل من 20%"
+    },
+    "blocked_reason_ar": "موقوف: هامش إجمالي -874.4% أقل من 60% — صافي -1614.5% أقل من 20%"
    },
    {
     "product_id": "linen-apron",
@@ -5805,7 +6236,15 @@
      "موافقة محمد على المبلغ والجهة قبل أي دفع أو تواصل مع مورد أو حجز تصنيع"
     ],
     "min_order_value_to_profit_egp": 326.07,
-    "min_units_to_profit": 5
+    "min_units_to_profit": 5,
+    "ready_gate": {
+     "passes": false,
+     "gross_pct": 59.5,
+     "net_pct_worst": -232.7,
+     "price_vs_cheapest_ratio": 1.0,
+     "note_ar": "موقوف: هامش إجمالي 59.5% أقل من 60% — صافي -232.7% أقل من 20%"
+    },
+    "blocked_reason_ar": "موقوف: هامش إجمالي 59.5% أقل من 60% — صافي -232.7% أقل من 20%"
    },
    {
     "product_id": "montessori-busy-board",
@@ -5861,7 +6300,15 @@
     "unpriced_cost_lines_ar": [
      "تكلفة الخياطة/التشغيل"
     ],
-    "unpriced_note_ar": "الصافي محسوب على التكاليف المسعّرة بس؛ البنود دي مش داخلة فيه فالصافي الحقيقي أقل."
+    "unpriced_note_ar": "الصافي محسوب على التكاليف المسعّرة بس؛ البنود دي مش داخلة فيه فالصافي الحقيقي أقل.",
+    "ready_gate": {
+     "passes": false,
+     "gross_pct": 6.8,
+     "net_pct_worst": -76.3,
+     "price_vs_cheapest_ratio": 1.0,
+     "note_ar": "موقوف: هامش إجمالي 6.8% أقل من 60% — صافي -76.3% أقل من 20%"
+    },
+    "blocked_reason_ar": "موقوف: هامش إجمالي 6.8% أقل من 60% — صافي -76.3% أقل من 20%"
    },
    {
     "product_id": "satin-scrunchie-set",
@@ -5917,7 +6364,15 @@
     "unpriced_cost_lines_ar": [
      "تكلفة الخياطة/التشغيل"
     ],
-    "unpriced_note_ar": "الصافي محسوب على التكاليف المسعّرة بس؛ البنود دي مش داخلة فيه فالصافي الحقيقي أقل."
+    "unpriced_note_ar": "الصافي محسوب على التكاليف المسعّرة بس؛ البنود دي مش داخلة فيه فالصافي الحقيقي أقل.",
+    "ready_gate": {
+     "passes": false,
+     "gross_pct": 85.9,
+     "net_pct_worst": -90.3,
+     "price_vs_cheapest_ratio": 1.0,
+     "note_ar": "موقوف: صافي -90.3% أقل من 20%"
+    },
+    "blocked_reason_ar": "موقوف: صافي -90.3% أقل من 20%"
    },
    {
     "product_id": "printed-cotton-tshirt",
@@ -5968,11 +6423,24 @@
      "موافقة محمد على المبلغ والجهة قبل أي دفع أو تواصل مع مورد أو حجز تصنيع"
     ],
     "min_order_value_to_profit_egp": 666.92,
-    "min_units_to_profit": 2
+    "min_units_to_profit": 2,
+    "ready_gate": {
+     "passes": false,
+     "gross_pct": 32.7,
+     "net_pct_worst": -17.9,
+     "price_vs_cheapest_ratio": 1.0,
+     "note_ar": "موقوف: هامش إجمالي 32.7% أقل من 60% — صافي -17.9% أقل من 20%"
+    },
+    "blocked_reason_ar": "موقوف: هامش إجمالي 32.7% أقل من 60% — صافي -17.9% أقل من 20%"
    }
   ],
   "needs_data_items": [],
-  "estimates_disclaimer_ar": "الأرقام دي تقديرات سوق مش تكاليفنا: عمولة جوميا من جدول البائعين، رسوم الدفع من Paymob، الشحن من حاسبة أرامكس، التغليف من أسعار سي باك للكميات الصغيرة، تكلفة الإعلان من benchmark وكالة تسويق لمصر 2026، ونسبة المرتجع من متوسط سوق مصر. لحد ما نقيس طلب حقيقي واحد بتكلفته الفعلية، اعتبر دي تقديرات مش حقائق عن شغلنا."
+  "estimates_disclaimer_ar": "الأرقام دي تقديرات سوق مش تكاليفنا: عمولة جوميا من جدول البائعين، رسوم الدفع من Paymob، الشحن من حاسبة أرامكس، التغليف من أسعار سي باك للكميات الصغيرة، تكلفة الإعلان من benchmark وكالة تسويق لمصر 2026، ونسبة المرتجع من متوسط سوق مصر. لحد ما نقيس طلب حقيقي واحد بتكلفته الفعلية، اعتبر دي تقديرات مش حقائق عن شغلنا.",
+  "ready_gate_rule_ar": "قاعدة الجاهزين: هامش إجمالي ≥ 60%، وصافي ≥ 20% بعد الشحن والإعلان (السيناريو الأسوأ)، وسعر البيع ≤ 2× أرخص منافس. اللي مابيعديش التلاتة بيتحط موقوف بسبب مكتوب ومابيدخلش الاقتراح.",
+  "gate_counts": {
+   "passed": 1,
+   "blocked": 19
+  }
  },
  "ranking_net": [
   {
@@ -6177,5 +6645,6 @@
   }
  ],
  "estimates_disclaimer_ar": "الأرقام دي تقديرات سوق مش تكاليفنا: عمولة جوميا من جدول البائعين، رسوم الدفع من Paymob، الشحن من حاسبة أرامكس، التغليف من أسعار سي باك للكميات الصغيرة، تكلفة الإعلان من benchmark وكالة تسويق لمصر 2026، ونسبة المرتجع من متوسط سوق مصر. لحد ما نقيس طلب حقيقي واحد بتكلفته الفعلية، اعتبر دي تقديرات مش حقائق عن شغلنا.",
- "estimates_disclaimer_since": "2026-12-10T14:21:44+02:00"
+ "estimates_disclaimer_since": "2026-12-10T14:22:33+02:00",
+ "ready_gate_rule_ar": "قاعدة الجاهزين: هامش إجمالي ≥ 60%، وصافي ≥ 20% بعد الشحن والإعلان (السيناريو الأسوأ)، وسعر البيع ≤ 2× أرخص منافس. اللي مابيعديش التلاتة بيتحط موقوف بسبب مكتوب ومابيدخلش الاقتراح."
 }
