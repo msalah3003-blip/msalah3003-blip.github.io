@@ -21,6 +21,7 @@ BASE = "https://msalah3003-blip.github.io/empire-app"
 QUEUE = BASE + "/data/q-96d876d33df4a5694f901ea85c172fdf/queue-blogs.json"
 UA = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 Chrome/120 Safari/537.36"
 HERE = os.path.dirname(os.path.abspath(__file__))
+GUARD_VERSION = "1"
 
 def get(url, timeout=25):
     req = urllib.request.Request(url, headers={"User-Agent": UA})
@@ -83,10 +84,17 @@ def main():
         corpus = feed_corpus(estate_sites())
     res = cc.run(rules, draft, corpus)
     res["corpus_posts"] = len(corpus or [])
+    res["guard_version"] = GUARD_VERSION
+    res["rules_generated_at"] = rules.get("generated_at")
+    res["rules_verified"] = sum(1 for r in rules.get("rules", []) if r.get("verified"))
+    res["similarity_threshold"] = next(((r.get("check") or {}).get("params", {}).get("similarity", 0.55)
+                                        for r in rules.get("rules", []) if (r.get("check") or {}).get("kind") == "dup_text"), 0.55)
     if a.json:
         print(json.dumps(res, ensure_ascii=False, indent=1))
     else:
-        print("VERDICT: %s  (draft: %s, corpus: %d posts)" % (res["verdict"].upper(), draft.get("title", "")[:70], res["corpus_posts"]))
+        print("VERDICT: %s  (guard v%s, rules of %s: %d verified, duplicate threshold %s, draft: %s, corpus: %d posts)" % (
+            res["verdict"].upper(), GUARD_VERSION, res["rules_generated_at"], res["rules_verified"],
+            res["similarity_threshold"], draft.get("title", "")[:70], res["corpus_posts"]))
         for f in res["findings"]:
             print("  [%s] %s - %s" % (f["level"], f["rule_id"], f["why_ar"]))
             print("     rule: %s\n     read %s from %s" % (f["title_ar"], f["read_at"], f["source_url"]))
