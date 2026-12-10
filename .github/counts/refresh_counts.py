@@ -35,12 +35,18 @@ BLOGGER = ["tarikh-hadarat", "architecture-engineer", "english-bel-arabiyy", "sh
            "lemondeexplique", "unmundoexplicado", "ummundoexplicado", "9amazon",
            "ilmondospiegato", "diewelterklaert", "dunyaaciklandi"]
 
-CHANNEL_TOTAL = 17  # channels in the account: 12 publishing, 5 that have never published
-
-CHANNELS = ["UCLhKW7lh5FMIum6b0m42J3g", "UCMUxqlyXamx7oYv5cv4IyKQ", "UCU4RDytMW1I-sW8hX7B9zNg",
-            "UCGavIILx-JwoBVChQlQ4MtA", "UC-IX8wHjWiMW32Fi5Qklj7Q", "UCXpSGa-aMtJcBcqUthHWm2w",
-            "UCR31my52W1u6EO8yaQu4o6g", "UCcz4HpFQbDJs8GY3yHzL-xw", "UCUljN7NrnkK9OjHUHhxjj5Q",
-            "UC9tRFSF5RYQRNxKRxhn0xTQ", "UCu8KZUiwuY6AJrmKolysF7w", "UC2NlKF0lTfjAIiQt0AsDnPQ"]
+# كل قناة في الحساب: الـ17 في data/published.json + الأربع قنوات بلغات تانية في
+# empire-app/data/channels-registry.json. العدد من القائمة نفسها، مش رقم مكتوب بإيد.
+CHANNELS = [
+            "UC2NlKF0lTfjAIiQt0AsDnPQ", "UCGavIILx-JwoBVChQlQ4MtA", "UC-IX8wHjWiMW32Fi5Qklj7Q",
+            "UCUljN7NrnkK9OjHUHhxjj5Q", "UCu8KZUiwuY6AJrmKolysF7w", "UCU4RDytMW1I-sW8hX7B9zNg",
+            "UC9tRFSF5RYQRNxKRxhn0xTQ", "UCcz4HpFQbDJs8GY3yHzL-xw", "UC9N-Y8PuoMHx-WWiqXTM_OQ",
+            "UCLhKW7lh5FMIum6b0m42J3g", "UCXpSGa-aMtJcBcqUthHWm2w", "UCR31my52W1u6EO8yaQu4o6g",
+            "UCDGHOxXXxwI5JV9GCOWjd4Q", "UCkiM4bCK3LrtddIIUfGrWzA", "UCAyeLRExaX0own-DoW4llLw",
+            "UCMUxqlyXamx7oYv5cv4IyKQ", "UCKvRK5kjgwOeOmotrvCTLWg", "UC8IczfO4iR8ExdMYZdBfz2A",
+            "UCg4XKiWq6ejDjoOROp4GXEA", "UCho-X62KTMBjgv2keEHR2yg", "UCAnz74k5qQjq9Uk3O66waTA",
+]
+CHANNEL_TOTAL = len(CHANNELS)
 
 WP_SITE = "oneworldbyai.wordpress.com"
 
@@ -81,12 +87,21 @@ def site_articles(slug):
     return len([r for r in rel if r and not any(c in r.lower() for c in SITE_CHROME)])
 
 
+NO_COUNT = []  # channels whose About panel prints no video count at all
+
+
 def channel_videos(cid):
-    """Read the count YouTube itself prints on the channel's About panel."""
+    """Read the count YouTube itself prints on the channel's About panel.
+
+    A channel with nothing published prints no count at all, and that is a real
+    zero rather than a failed read. One such channel in a run is normal; several
+    means YouTube changed the markup, so the run stops instead of writing zeros.
+    """
     h = get("https://www.youtube.com/channel/%s/about" % cid)
     m = re.search(r'"videoCountText":"([^"]+)"', h)
     if not m:
-        raise ValueError("no video count on the page")
+        NO_COUNT.append(cid)
+        return 0
     raw = m.group(1)
     digits = re.search(r"(\d+)", raw)
     if digits:
@@ -219,6 +234,10 @@ def main():
         except Exception as e:
             failed = True
             errors.append("youtube %s: %s" % (cid, e))
+    if len(NO_COUNT) > 1:
+        failed = True
+        errors.append("no video count on %d channels, which looks like a markup change: %s"
+                      % (len(NO_COUNT), ", ".join(NO_COUNT)))
     if not failed:
         values["videos"] = str(vids)
 
