@@ -1,11 +1,11 @@
 {
  "schema": "empire.plan3/1",
- "generated_at": "2026-12-10T14:54:30Z",
+ "generated_at": "2026-12-10T15:03:37Z",
  "refresh_seconds": 3600,
  "sources": {
   "earnings": {
    "url": "https://msalah3003-blip.github.io/empire-app/data/earnings-415645e604afb7e40e1dbc609bf154bf.json",
-   "generated_at": "2026-12-10T16:54:27+02:00"
+   "generated_at": "2026-12-10T17:03:37+02:00"
   },
   "queue": {
    "url": "https://msalah3003-blip.github.io/empire-app/data/queue-96d876d33df4a5694f901ea85c172fdf.json",
@@ -39,10 +39,10 @@
  "summary": {
   "programs": 20,
   "by_state": {
-   "connected": 5,
+   "connected": 11,
    "error": 1,
-   "needs_login": 11,
-   "no_data": 3
+   "needs_login": 4,
+   "no_data": 4
   },
   "earned_by_currency": [
    {
@@ -54,7 +54,7 @@
     "amount": 0.0
    }
   ],
-  "earned_reads": 5,
+  "earned_reads": 6,
   "rates_read": 0,
   "pending": null,
   "pending_reason_ar": "ولا مصدر بيرسل رصيد معلّق لكل برنامج، فمافيش رقم معلّق هنا."
@@ -65,6 +65,21 @@
   "note_ar": "الحد الأدنى للتحويل بيتكتب لما يتقرأ من صفحة البرنامج نفسه، ومعه تاريخ القراءة."
  },
  "programs": [
+  {
+   "id": "affiliate-admitad",
+   "name": "Admitad",
+   "platform": "affiliate",
+   "platform_ar": "تسويق بالعمولة",
+   "state": "connected",
+   "state_ar": "مقروء",
+   "note_ar": "دخلت النهاردة 10 ديسمبر بجلسة محفوظة. الحساب شغال: مساحة إعلانية «شبكة قنوات محمد صلاح» (Content site، msalah3003-blip.github.io) وPID2619852. صفحة Balance history بتقول «Nothing is found» — مفيش أي حركة على الرصيد من 2023، ومفيش رقم رصيد بيتعرض. مفيش أرباح للقراءة، ودي مش صفر مقروء من خانة رصيد.",
+   "url": "https://admitad.com/",
+   "rate": null,
+   "rate_checked": null,
+   "min_payout": null,
+   "earned": null,
+   "pending": null
+  },
   {
    "id": "adsterra-network",
    "name": "Adsterra",
@@ -135,6 +150,37 @@
    "pending": null
   },
   {
+   "id": "publisher-monetag",
+   "name": "Monetag Publisher",
+   "platform": "affiliate",
+   "platform_ar": "تسويق بالعمولة",
+   "state": "connected",
+   "state_ar": "مقروء",
+   "note_ar": "دخلت النهاردة 10 ديسمبر بجلسة محفوظة وقرأت من صفحة Payments: Total balance $0، Approved $0، Hold $0، Total withdrawals $0. ملاحظة من الصفحة نفسها: «To enable withdrawals, set a payment option» — يعني طريقة الدفع لسه مش متظبطة.",
+   "url": "https://monetag.com/",
+   "rate": null,
+   "rate_checked": {
+    "source": "https://www.monetag.com/publishers/",
+    "how": "web_fetch",
+    "read_at": "2026-12-08T05:43:55Z",
+    "found": null,
+    "note_ar": "الصفحة العامة للبرنامج قُرئت كاملة، ومفيش عليها أي رقم دفع مطبوع؛ كل اللي عليها كلام تسويقي (زي وصف أرباح عالية أو نسبة تحسين). النسبة الحقيقية بتظهر بعد الدخول للوحة، فمفيش رقم يتكتب هنا."
+   },
+   "min_payout": {
+    "amount": 5,
+    "currency": "USD",
+    "text": "أقل مبلغ للسحب 5 دولار، والدفع أسبوعي، كما هو مطبوع على صفحة الناشرين.",
+    "source": "https://www.monetag.com/publishers/",
+    "read_at": "2026-12-08T06:23:37Z"
+   },
+   "earned": {
+    "amount": 0,
+    "currency": "USD",
+    "read_at": "2026-12-10T17:03:00+02:00"
+   },
+   "pending": null
+  },
+  {
    "id": "mylead-publisher",
    "name": "MyLead",
    "platform": "affiliate",
@@ -151,6 +197,66 @@
     "currency": "EUR",
     "read_at": "2026-12-10T15:30:00+02:00"
    },
+   "pending": null
+  },
+  {
+   "id": "affiliate-rakuten",
+   "name": "Rakuten Advertising",
+   "platform": "affiliate",
+   "platform_ar": "تسويق بالعمولة",
+   "state": "connected",
+   "state_ar": "مقروء",
+   "note_ar": "دخلت النهاردة 10 ديسمبر بالباسورد المحفوظ ولوحة الناشر فتحت (Ulum Basita، SID 4787720). صفحة التقارير اللي فيها الرصيد ماتقرأتش في المحاولة دي.",
+   "url": "https://rakutenadvertising.com/",
+   "rate": null,
+   "rate_checked": null,
+   "min_payout": null,
+   "earned": null,
+   "pending": null
+  },
+  {
+   "id": "redbubble-account",
+   "name": "Redbubble",
+   "platform": "affiliate",
+   "platform_ar": "تسويق بالعمولة",
+   "state": "connected",
+   "state_ar": "مقروء",
+   "note_ar": "الجلسة شغالة (الحساب MohamedSAttia ظاهر في الهيدر). بس صفحة الدفع بتقول «Your email address has not been confirmed» وفيها حقول عنوان فاضية — يعني الحساب مش جاهز للدفع قبل تأكيد الإيميل وملء العنوان.",
+   "url": "https://redbubble.com/",
+   "rate": null,
+   "rate_checked": null,
+   "min_payout": null,
+   "earned": null,
+   "pending": null
+  },
+  {
+   "id": "teepublic-account",
+   "name": "TeePublic",
+   "platform": "affiliate",
+   "platform_ar": "تسويق بالعمولة",
+   "state": "connected",
+   "state_ar": "مقروء",
+   "note_ar": "تسجيل الدخول نجح النهاردة 10 ديسمبر بالباسورد المحفوظ ورجع على الصفحة الرئيسية، وصفحة الحساب بتفتح. الأرباح محتاجة لوحة الفنان وماتقرأتش في المحاولة دي.",
+   "url": "https://teepublic.com/",
+   "rate": null,
+   "rate_checked": null,
+   "min_payout": null,
+   "earned": null,
+   "pending": null
+  },
+  {
+   "id": "affiliate-impact",
+   "name": "impact.com",
+   "platform": "affiliate",
+   "platform_ar": "تسويق بالعمولة",
+   "state": "connected",
+   "state_ar": "مقروء",
+   "note_ar": "دخلت النهاردة 10 ديسمبر بالباسورد المحفوظ (m.salah3003@gmail.com) والداشبورد فتح على app.impact.com/secure/member/home. الأرقام في الداشبورد بتترندر جوه iframe ومقدرتش أقرأ رصيد منها في المحاولة دي.",
+   "url": "https://impact.com/",
+   "rate": null,
+   "rate_checked": null,
+   "min_payout": null,
+   "earned": null,
    "pending": null
   },
   {
@@ -194,28 +300,13 @@
    "pending": null
   },
   {
-   "id": "affiliate-admitad",
-   "name": "Admitad",
-   "platform": "affiliate",
-   "platform_ar": "تسويق بالعمولة",
-   "state": "needs_login",
-   "state_ar": "يحتاج دخول",
-   "note_ar": "بيانات الدخول محفوظة لكن وجود حساب ناشر فعّال لم يُتحقق منه بعد.",
-   "url": "https://admitad.com/",
-   "rate": null,
-   "rate_checked": null,
-   "min_payout": null,
-   "earned": null,
-   "pending": null
-  },
-  {
    "id": "affiliate-awin",
    "name": "Awin",
    "platform": "affiliate",
    "platform_ar": "تسويق بالعمولة",
    "state": "needs_login",
    "state_ar": "يحتاج دخول",
-   "note_ar": "بيانات الدخول محفوظة لكن وجود حساب ناشر فعّال لم يُتحقق منه بعد.",
+   "note_ar": "الإيميل مقبول (حساب موجود)، والباسورد المحفوظ اترفض: «We don't recognise those details. Please try again.» محاولة واحدة بس — محتاج باسورد صح أو استعادة.",
    "url": "https://awin.com/",
    "rate": null,
    "rate_checked": null,
@@ -230,7 +321,7 @@
    "platform_ar": "تسويق بالعمولة",
    "state": "needs_login",
    "state_ar": "يحتاج دخول",
-   "note_ar": "بيانات الدخول محفوظة لكن وجود حساب ناشر فعّال لم يُتحقق منه بعد.",
+   "note_ar": "الإيميل m.salah3003@gmail.com مقبول (يعني حساب موجود)، لكن الباسورد المحفوظ في الخزنة اترفض: صفحة الباسورد رجعت «Something went wrong». محاولة واحدة بس — محتاج باسورد صح أو استعادة.",
    "url": "https://cj.com/",
    "rate": null,
    "rate_checked": null,
@@ -245,7 +336,7 @@
    "platform_ar": "تسويق بالعمولة",
    "state": "needs_login",
    "state_ar": "يحتاج دخول",
-   "note_ar": "بيانات الدخول محفوظة لكن وجود حساب ناشر فعّال لم يُتحقق منه بعد.",
+   "note_ar": "اتجرب الدخول بالبيانات المحفوظة النهاردة، والفورم رجع تاني من غير جلسة ومن غير رسالة خطأ واضحة. محاولة واحدة بس.",
    "url": "https://exoclick.com/",
    "rate": null,
    "rate_checked": {
@@ -255,114 +346,6 @@
     "found": null,
     "note_ar": "الصفحة العامة للبرنامج قُرئت كاملة، ومفيش عليها أي رقم دفع مطبوع؛ كل اللي عليها كلام تسويقي (زي وصف أرباح عالية أو نسبة تحسين). النسبة الحقيقية بتظهر بعد الدخول للوحة، فمفيش رقم يتكتب هنا."
    },
-   "min_payout": null,
-   "earned": null,
-   "pending": null
-  },
-  {
-   "id": "publisher-infolinks",
-   "name": "Infolinks Publisher",
-   "platform": "affiliate",
-   "platform_ar": "تسويق بالعمولة",
-   "state": "needs_login",
-   "state_ar": "يحتاج دخول",
-   "note_ar": "بيانات الدخول محفوظة لكن وجود حساب ناشر فعّال لم يُتحقق منه بعد.",
-   "url": "https://infolinks.com/",
-   "rate": null,
-   "rate_checked": {
-    "source": "https://www.infolinks.com/publishers/",
-    "how": "browser",
-    "read_at": "2026-12-08T05:43:55Z",
-    "found": null,
-    "note_ar": "الصفحة العامة للبرنامج قُرئت كاملة، ومفيش عليها أي رقم دفع مطبوع؛ كل اللي عليها كلام تسويقي (زي وصف أرباح عالية أو نسبة تحسين). النسبة الحقيقية بتظهر بعد الدخول للوحة، فمفيش رقم يتكتب هنا."
-   },
-   "min_payout": null,
-   "earned": null,
-   "pending": null
-  },
-  {
-   "id": "publisher-monetag",
-   "name": "Monetag Publisher",
-   "platform": "affiliate",
-   "platform_ar": "تسويق بالعمولة",
-   "state": "needs_login",
-   "state_ar": "يحتاج دخول",
-   "note_ar": "بيانات الدخول محفوظة لكن وجود حساب ناشر فعّال لم يُتحقق منه بعد.",
-   "url": "https://monetag.com/",
-   "rate": null,
-   "rate_checked": {
-    "source": "https://www.monetag.com/publishers/",
-    "how": "web_fetch",
-    "read_at": "2026-12-08T05:43:55Z",
-    "found": null,
-    "note_ar": "الصفحة العامة للبرنامج قُرئت كاملة، ومفيش عليها أي رقم دفع مطبوع؛ كل اللي عليها كلام تسويقي (زي وصف أرباح عالية أو نسبة تحسين). النسبة الحقيقية بتظهر بعد الدخول للوحة، فمفيش رقم يتكتب هنا."
-   },
-   "min_payout": {
-    "amount": 5,
-    "currency": "USD",
-    "text": "أقل مبلغ للسحب 5 دولار، والدفع أسبوعي، كما هو مطبوع على صفحة الناشرين.",
-    "source": "https://www.monetag.com/publishers/",
-    "read_at": "2026-12-08T06:23:37Z"
-   },
-   "earned": null,
-   "pending": null
-  },
-  {
-   "id": "affiliate-rakuten",
-   "name": "Rakuten Advertising",
-   "platform": "affiliate",
-   "platform_ar": "تسويق بالعمولة",
-   "state": "needs_login",
-   "state_ar": "يحتاج دخول",
-   "note_ar": "بيانات الدخول محفوظة لكن وجود حساب ناشر فعّال لم يُتحقق منه بعد.",
-   "url": "https://rakutenadvertising.com/",
-   "rate": null,
-   "rate_checked": null,
-   "min_payout": null,
-   "earned": null,
-   "pending": null
-  },
-  {
-   "id": "redbubble-account",
-   "name": "Redbubble",
-   "platform": "affiliate",
-   "platform_ar": "تسويق بالعمولة",
-   "state": "needs_login",
-   "state_ar": "يحتاج دخول",
-   "note_ar": "بيانات الدخول محفوظة لكن الحساب النشط والأرباح لم يُتحقق منهما بعد.",
-   "url": "https://redbubble.com/",
-   "rate": null,
-   "rate_checked": null,
-   "min_payout": null,
-   "earned": null,
-   "pending": null
-  },
-  {
-   "id": "teepublic-account",
-   "name": "TeePublic",
-   "platform": "affiliate",
-   "platform_ar": "تسويق بالعمولة",
-   "state": "needs_login",
-   "state_ar": "يحتاج دخول",
-   "note_ar": "بيانات الدخول محفوظة لكن الحساب النشط والأرباح لم يُتحقق منهما بعد.",
-   "url": "https://teepublic.com/",
-   "rate": null,
-   "rate_checked": null,
-   "min_payout": null,
-   "earned": null,
-   "pending": null
-  },
-  {
-   "id": "affiliate-impact",
-   "name": "impact.com",
-   "platform": "affiliate",
-   "platform_ar": "تسويق بالعمولة",
-   "state": "needs_login",
-   "state_ar": "يحتاج دخول",
-   "note_ar": "بيانات الدخول محفوظة لكن وجود حساب ناشر فعّال لم يُتحقق منه بعد.",
-   "url": "https://impact.com/",
-   "rate": null,
-   "rate_checked": null,
    "min_payout": null,
    "earned": null,
    "pending": null
@@ -423,6 +406,27 @@
    "url": "https://www.digistore24-app.com/",
    "rate": null,
    "rate_checked": null,
+   "min_payout": null,
+   "earned": null,
+   "pending": null
+  },
+  {
+   "id": "publisher-infolinks",
+   "name": "Infolinks Publisher",
+   "platform": "affiliate",
+   "platform_ar": "تسويق بالعمولة",
+   "state": "no_data",
+   "state_ar": "بلا بيانات",
+   "note_ar": "دخلت النهاردة 10 ديسمبر بالباسورد المحفوظ. الحساب موجود، لكن طلب الانضمام مرفوض: «our quality assurance team has found your website to be incompatible with Infolinks» (الموقع sharh-bebasata.blogspot.com). مفيش إعلانات ولا أرباح ممكنة غير بعد إعادة تقديم الموقع.",
+   "url": "https://infolinks.com/",
+   "rate": null,
+   "rate_checked": {
+    "source": "https://www.infolinks.com/publishers/",
+    "how": "browser",
+    "read_at": "2026-12-08T05:43:55Z",
+    "found": null,
+    "note_ar": "الصفحة العامة للبرنامج قُرئت كاملة، ومفيش عليها أي رقم دفع مطبوع؛ كل اللي عليها كلام تسويقي (زي وصف أرباح عالية أو نسبة تحسين). النسبة الحقيقية بتظهر بعد الدخول للوحة، فمفيش رقم يتكتب هنا."
+   },
    "min_payout": null,
    "earned": null,
    "pending": null
