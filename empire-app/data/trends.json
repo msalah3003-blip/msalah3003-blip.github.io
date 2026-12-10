@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-10T04:14:33Z",
+ "generated_at": "2026-12-10T04:14:46Z",
  "note": "one suggestion for the next hour and the rows behind it. Every number carries its endpoint and the time it was fetched. A row with no Arabic headline, or whose seed is a country or a person, is not here: the list is what the engine took, not what it saw.",
  "feed": "https://msalah3003-blip.github.io/empire-app/data/trends.json",
  "log": "https://msalah3003-blip.github.io/empire-app/data/trends-log.json",
@@ -32,36 +32,68 @@
   }
  },
  "suggestion": {
-  "decided_at": "2026-12-10T04:14:33Z",
-  "what": null,
-  "why": "no row whose videos name the story: 4 rows are free to run and every one of them is measured on a search phrase. They stay in the feed with their phrase and number, and nothing is suggested this hour",
-  "ineligible_rows": [
-   {
-    "topic": "ممنوعون من المدرسة لـ 3 أيام…لماذا طالب مسؤول مصري ببقاء الأطفال في المنزل؟",
-    "phrase": "أيام لماذا",
-    "median_views": 47508,
-    "channel": "little-hearts-world-tv"
-   },
-   {
-    "topic": "حوار: مدير Quantus يشرح مخاطر تشفير الذكاء الاصطناعي وتهديدات الكم لبيتكوين",
-    "phrase": "حوار مدير",
-    "median_views": 3592,
-    "channel": "mostaqbal-alalam"
-   },
-   {
-    "topic": "بين عدن وصنعاء... 11 عاما من غموض رحيل جميلة جميل",
-    "phrase": "بين عدن",
-    "median_views": 2248,
-    "channel": "ghumood-wa-alghaz"
-   },
-   {
-    "topic": "أبطال منسيون فى تاريخ الأدب المصرى.. كتاب صنعوا أعمالا خالدة",
-    "phrase": "تاريخ الأدب",
-    "median_views": 129,
-    "channel": "tarikh-hadarat"
-   }
-  ],
-  "next_hour": "nothing to hand to production this hour"
+  "decided_at": "2026-12-10T04:14:46Z",
+  "topic_id": "t-5f98aae9fee2",
+  "what": "جامعة القاهرة تفتح حوارا مع طلاب كلية العلوم حول مخاطر استفتاء الذكاء الاصطناعي",
+  "keyword": "القاهرة",
+  "angle": "لماذا جامعة القاهرة في الجيزة",
+  "angle_kind": "question",
+  "language": "ar",
+  "country": "EG",
+  "target": {
+   "kind": "site",
+   "slug": "mostaqbal-alalam",
+   "language": "ar"
+  },
+  "demand": {
+   "metric": "median views per video, uploads in the last 7 days (16 videos)",
+   "value": 187,
+   "endpoint": "https://www.youtube.com/results?search_query=%D8%AC%D8%A7%D9%85%D8%B9%D8%A9%20%D8%A7%D9%84%D9%82%D8%A7%D9%87%D8%B1%D8%A9&hl=ar&gl=EG&sp=EgIIAw%3D%3D",
+   "fetched_at": "2026-12-10T04:10:34Z",
+   "phrase": "جامعة القاهرة",
+   "scope": "story",
+   "eligible": true,
+   "match": "the videos for this phrase carry a word that names this story: قاهره (13 of 16 videos)"
+  },
+  "question_demand": {
+   "value": 8,
+   "raw": 28,
+   "floor": 20,
+   "saturated": false,
+   "has_demand": true,
+   "formula": "raw 28 - 10 x 2 capped forms = 8",
+   "forms": [
+    {
+     "form": "ليه",
+     "phrase": "ليه القاهرة",
+     "count": 8,
+     "endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&hl=ar&gl=EG&q=%D9%84%D9%8A%D9%87%20%D8%A7%D9%84%D9%82%D8%A7%D9%87%D8%B1%D8%A9",
+     "fetched_at": "2026-12-10T04:10:35Z"
+    },
+    {
+     "form": "إزاي",
+     "phrase": "إزاي القاهرة",
+     "count": 10,
+     "endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&hl=ar&gl=EG&q=%D8%A5%D8%B2%D8%A7%D9%8A%20%D8%A7%D9%84%D9%82%D8%A7%D9%87%D8%B1%D8%A9",
+     "fetched_at": "2026-12-10T04:10:35Z"
+    },
+    {
+     "form": "هل",
+     "phrase": "هل القاهرة",
+     "count": 10,
+     "endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&hl=ar&gl=EG&q=%D9%87%D9%84%20%D8%A7%D9%84%D9%82%D8%A7%D9%87%D8%B1%D8%A9",
+     "fetched_at": "2026-12-10T04:10:31Z"
+    }
+   ]
+  },
+  "direction": "flat",
+  "why": "no free row is fresh, so the best free one: 187 median views per video in the last seven days, 6 outlet(s) on it (some coverage coverage), and the story itself is 2.7 days old, measured on the search phrase «جامعة القاهرة», جامعة القاهرة read 455 times in 14 days on Arabic Wikipedia",
+  "repeat": null,
+  "next_hour": "write and publish this story on mostaqbal-alalam in ar, one piece, before the next hour's pick; as a follow-up, not as today's news: the story is 2.7 days old",
+  "event_date": "2026-12-07T11:34:35Z",
+  "age_days": 2.69,
+  "date_basis": "newest publication date among the signals that carried the story; the event's own date is not in the feed",
+  "deadline": "2026-12-10T05:14:46Z"
  },
  "suggestions": [
   {
@@ -145,8 +177,8 @@
    "event_date": "2026-12-07T11:34:35Z",
    "age_days": 2.69,
    "date_basis": "newest publication date among the signals that carried the story; the event's own date is not in the feed",
-   "decision": "queued",
-   "decision_reason": "rank 1 of 11 taken rows"
+   "decision": "publish now",
+   "decision_reason": "no free row is fresh, so the best free one: 187 median views per video in the last seven days, 6 outlet(s) on it (some coverage coverage), and the story itself is 2.7 days old, measured on the search phrase «جامعة القاهرة», جامعة القاهرة read 455 times in 14 days on Arabic Wikipedia"
   },
   {
    "rank": 2,
