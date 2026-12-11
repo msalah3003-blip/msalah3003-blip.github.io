@@ -13,7 +13,8 @@
  */
 
 const FEED = "https://msalah3003-blip.github.io/empire-app/data/compliance.json";
-const FEED_TTL_MS = 5 * 60 * 1000;
+export const GATE_VERSION = "2026-12-11.2";
+const FEED_TTL_MS = 60 * 1000;   // a corrected rule must reach the next post, not the next five minutes
 const SIMILARITY_THRESHOLD = 0.55;
 const CORPUS_POSTS = 10;
 
@@ -57,16 +58,39 @@ function jaccard(a, b) {
   return inter / (a.size + b.size - inter);
 }
 
-let _rules = { at: 0, doc: null };
+let _rules = { at: 0, doc: null, etag: null, lastModified: null, url: null };
 
-export async function loadRules(feedUrl = FEED) {
-  const now = Date.now();
+/**
+ * Read the rules feed. Three things keep a corrected rule from being held back:
+ *  - memory cache of 60 seconds, not five minutes;
+ *  - a URL that carries the minute, so the edge cannot answer from an older object;
+ *  - If-None-Match / If-Modified-Since, so an unchanged feed costs a 304, not a download.
+ */
+export async function loadRules(feedUrl = FEED, nowMs = Date.now()) {
+  const now = nowMs;
   if (_rules.doc && now - _rules.at < FEED_TTL_MS) return _rules.doc;
-  const res = await fetch(feedUrl, { cf: { cacheTtl: 300 } });
+  const minute = Math.floor(now / 60000);
+  const sep = feedUrl.includes("?") ? "&" : "?";
+  const url = `${feedUrl}${sep}v=${minute}`;
+  const headers = {};
+  if (_rules.etag) headers["if-none-match"] = _rules.etag;
+  if (_rules.lastModified) headers["if-modified-since"] = _rules.lastModified;
+  const res = await fetch(url, {
+    headers,
+    cf: { cacheTtl: 0, cacheEverything: false },
+  });
+  if (res.status === 304 && _rules.doc) {
+    _rules = { ..._rules, at: now, url };
+    return _rules.doc;
+  }
   if (!res.ok) throw new Error("rules feed answered " + res.status);
   const doc = await res.json();
   if (!Array.isArray(doc.rules) || !doc.rules.length) throw new Error("rules feed has no rules");
-  _rules = { at: now, doc };
+  _rules = {
+    at: now, doc, url,
+    etag: res.headers.get("etag") || null,
+    lastModified: res.headers.get("last-modified") || null,
+  };
   return doc;
 }
 
@@ -204,6 +228,8 @@ export async function gate(draft, opts = {}) {
     similarity_threshold: SIMILARITY_THRESHOLD,
     nearest_duplicate: bestDup.score ? { score: Number(bestDup.score.toFixed(3)), post: (bestDup.post || {}).title } : null,
     rules_generated_at: doc.generated_at || null,
+    gate_version: GATE_VERSION,
+    feed_url: _rules.url,
     checked_at: new Date().toISOString(),
   };
 }
@@ -239,6 +265,7 @@ export function logLine(draft, v) {
     verdict: v.verdict,
     exit: v.exit,
     rules_of: v.rules_generated_at,
+    gate_version: v.gate_version,
     rules_total: v.rules_total,
     rules_verified: v.rules_verified,
     laws: (v.laws || []).length,
