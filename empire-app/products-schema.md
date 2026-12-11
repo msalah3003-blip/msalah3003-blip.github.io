@@ -22,7 +22,7 @@ Full URL: https://msalah3003-blip.github.io/empire-app/data/products.json
 | `note_ar` | string | what the file is and the no-invention rule |
 | `fx` | object | `{usd_egp, source_url, read_at, note_ar}` - the rate used for any dollar conversion |
 | `counts` | object | products, with_cost, with_margin, with_demand_signal, viable, thin, not_viable, partial, unknown |
-| `products` | array | product objects, below |
+| `products` | array | product objects, below. الرقمي بيدخل هنا كمان بـ`lane: "digital"` عشان يظهر في التطبيق
 | `ranking` | array | computed order by `margin.local_pct_low`: `{rank, product_id, name_ar, margin_low, margin_high, status, status_ar}` |
 | `selection_rule_ar` | string | how the hour suggestion is chosen |
 | `hour_suggestion` | object | one product, the hour's pick, below |
@@ -43,7 +43,10 @@ Full URL: https://msalah3003-blip.github.io/empire-app/data/products.json
 | `price_export` | object or null | `{min_usd, max_usd, source_url, source_kind, read_at, note_ar}` |
 | `cost` | object or null | `{unit_egp_min, unit_egp_max, basis, moq, source_url, source_kind, read_at, note_ar}` |
 | `cost_alt` | array | other cost bases found (e.g. China FOB next to an Egyptian POD price) |
-| `margin` | object or null | `{local_pct_low, local_pct_high, formula_ar, price_basis_ar, excludes_ar, cost_complete}` |
+| `margin` | number or null | نسبة الهامش الأدنى (رقم). التطبيق بيقراها كرقم: `numN(p.margin)` |
+| `margin_detail` | object or null | `{local_pct_low, local_pct_high, formula_ar, price_basis_ar, excludes_ar, cost_complete}` |
+| `margin_pct` | number or null | نفس `margin` (للتوافق) |
+| `lane` | string | `physical` (الافتراضي) أو `digital` |
 | `status`, `status_ar`, `status_reason_ar` | string | computed viability |
 | `competitors` | array | `{name, url}` |
 | `suppliers` | array | `{name, platform, url, note_ar}` - research only, nobody contacted |
@@ -57,8 +60,12 @@ Full URL: https://msalah3003-blip.github.io/empire-app/data/products.json
 
 ## `hour_suggestion`
 
-One product, chosen by `selection_rule_ar` (highest computed margin among products not suggested in the last six hours).
-`{decided_at, product_id, name_ar, what_ar, make_cost_egp, make_cost_egp_max, make_cost_basis_ar, make_cost_source_url, make_cost_source_kind, sell_price_egp, sell_price_egp_max, sell_price_basis_ar, sell_price_source_url, gross_margin_pct, gross_margin_pct_high, gross_margin_note_ar, audience_ar, why_now_ar, next_hour_ar, deadline, status, sources[]}`
+**ده الشكل اللي التطبيق بيقراه بالحرف** (`tpTop` في `assets/index.html` جوه الـAPK). أي حقل مش هنا مش بيتعرض.
+
+`{decided_at, status, product_id, name_ar, what_ar, make_cost_egp, make_cost_basis_ar, make_cost_source_url, sell_price_egp, sell_price_basis_ar, sell_price_source_url, gross_margin_pct, gross_margin_note_ar, audience_ar, why_now_ar, next_hour_ar, deadline, sources[]}`
+
+- `status`: التطبيق بيترجم `research_only` و`ready` بس؛ أي قيمة تانية بتظهر كنص تقني، فسيبها `""` لما مفيش اقتراح.
+- لما مفيش فرصة جديدة: `name_ar` = «مفيش فرصة جديدة الساعة دي»، والشرح في `what_ar` و`why_now_ar` و`next_hour_ar`، والأرقام `null`. الاقتراح مش بيتكرر على منتج جاهز.
 
 ## `production_plan`
 
@@ -130,3 +137,11 @@ Product level also gets `net_status` / `net_status_ar`, and `ranking_net` orders
 The order value a product needs before it earns anything: `basket_egp` (the money the order must reach), `units_at_cheapest_price` (how many units that is at the cheapest observed price), `for_15pct_net_egp` (the value needed to clear 15% net). Two variants: `if_customer_ships` and `if_we_ship`. It is also copied onto each `production_plan` item and onto `hour_suggestion`.
 
 Top-level `estimates_disclaimer_ar` states in the file that the cost lines are market estimates (Jumia commission, Paymob fees, Aramex shipping, Cepack packaging, an Egypt ads benchmark and the national average return rate), not this business's measured costs, until one real order is measured.
+
+## الواقع اللي التطبيق بيقراه (متحقق 2026-12-11)
+
+القارئ مش في المستودع: `assets/index.html` مدمج جوه الـAPK. الدوال: `tpTop` للاقتراح، `tpCard` للمنتج، `SYS_ROWS` لسطر الملخص.
+
+بيقرأ بالحرف: `demand.value/unit/signal_ar`, `price_local.min_egp/max_egp`, `price_export.min_usd/max_usd`, `cost.unit_egp_min/max/basis/moq`, `margin` (رقم), `competitors[].name/url`, `suppliers[].name/platform`, `gaps[].field/reason_ar`, `counts.with_demand_signal/viable/products`, `production_plan.blocked_items[].reason_ar`.
+
+الملف بيتبع التطبيق، مش العكس.
