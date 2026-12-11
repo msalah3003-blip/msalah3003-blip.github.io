@@ -13,7 +13,7 @@
  */
 
 const FEED = "https://msalah3003-blip.github.io/empire-app/data/compliance.json";
-export const GATE_VERSION = "2026-12-11.5";
+export const GATE_VERSION = "2026-12-11.6";
 const FEED_TTL_MS = 60 * 1000;   // a corrected rule must reach the next post, not the next five minutes
 const SIMILARITY_THRESHOLD = 0.55;
 const CORPUS_POSTS = 10;
@@ -66,6 +66,26 @@ function jaccard(a, b) {
   let inter = 0;
   for (const x of a) if (b.has(x)) inter++;
   return inter / (a.size + b.size - inter);
+}
+
+const REQUIRED = ["title", "body", "platform", "links"];
+
+/** Fields a caller must send before any verdict is possible. A missing field is a block, not a pass. */
+export function missingFields(draft) {
+  const miss = [];
+  for (const k of REQUIRED) {
+    const v = draft[k];
+    if (v === undefined || v === null || (k === "links" && !Array.isArray(v))) miss.push(k);
+    if (k === "body" && typeof v === "string" && !v.trim()) miss.push("body");
+    if (k === "title" && typeof v === "string" && !v.trim()) miss.push("title");
+  }
+  if (SOCIAL.has(String(draft.platform || "").toLowerCase())) {
+    if (draft.first_publish === undefined && draft.published_before === undefined) {
+      miss.push("first_publish|published_before");
+    }
+    if (!draft.target) miss.push("target");
+  }
+  return [...new Set(miss)];
 }
 
 let _rules = { at: 0, doc: null, etag: null, lastModified: null, url: null };
@@ -128,6 +148,15 @@ export async function corpusFor(blog, max = CORPUS_POSTS) {
 }
 
 export async function gate(draft, opts = {}) {
+  const missing = missingFields(draft || {});
+  if (missing.length) {
+    return {
+      verdict: "block", exit: 1, findings: [], manual_rules: [], unverified_rules: [],
+      could_not_run: [], missing_fields: missing,
+      error: "the request is missing required fields: " + missing.join(", "),
+      gate_version: GATE_VERSION, checked_at: new Date().toISOString(),
+    };
+  }
   let doc;
   try {
     doc = await loadRules(opts.feedUrl);
@@ -273,8 +302,10 @@ export async function gate(draft, opts = {}) {
 /** HTTP shape the publishing Worker returns to itself. 200 = go, 409 = blocked, 503 = cannot check. */
 export function gateResponse(v, extraHeaders = {}) {
   const status = v.verdict === "block" ? 409 : v.verdict === "cannot-check" ? 503 : 200;
+  const complete = !(v.missing_fields && v.missing_fields.length);
   const body = {
-    allow: v.verdict === "pass" || v.verdict === "warn",
+    allow: complete && (v.verdict === "pass" || v.verdict === "warn"),
+    missing_fields: v.missing_fields || [],
     verdict: v.verdict,
     rule: v.findings.length ? v.findings[0].rule_id : null,
     clause: v.findings.length ? v.findings[0].title_ar : null,

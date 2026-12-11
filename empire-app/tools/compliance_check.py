@@ -59,7 +59,31 @@ def dup_check(draft, corpus, thr):
         if s > best: best, hit = s, c
     return best, hit
 
+SOCIAL_PLATFORMS = ("facebook", "telegram", "bluesky")
+
+def missing_fields(draft):
+    """A field the caller never sent is a block, not a pass: no verdict can be trusted without it."""
+    miss = []
+    for k in ("title", "body", "platform"):
+        v = draft.get(k)
+        if not isinstance(v, str) or not v.strip():
+            miss.append(k)
+    if not isinstance(draft.get("links"), list):
+        miss.append("links")
+    if (draft.get("platform") or "").lower() in SOCIAL_PLATFORMS:
+        if "first_publish" not in draft and "published_before" not in draft:
+            miss.append("first_publish|published_before")
+        if not draft.get("target"):
+            miss.append("target")
+    return miss
+
 def run(rules_doc, draft, corpus=None):
+    miss = missing_fields(draft)
+    if miss:
+        return {"verdict": "block", "findings": [], "manual_rules": [], "unverified_rules": [],
+                "could_not_run": [], "missing_fields": miss,
+                "rules_total": len(rules_doc.get("rules", [])),
+                "error": "the request is missing required fields: " + ", ".join(miss)}
     findings, manual, unverified = [], [], []
     plat = (draft.get("platform") or "").lower()
     # Our own web pages: Google Search and AdSense rules govern the page whatever the host is.
@@ -194,8 +218,11 @@ CASES = [
                             "corpus":[{"title":"فيديو تاني","text":"محتوى مختلف تماما","site":"test"}]}, "warn"),
  ("copied post with an empty corpus is not a pass", {"platform":"facebook","title":"منشور",
    "body":"نص منشور طويل بما يكفي للحكم عليه، لكن مفيش كوربس أقرنه بيه فمش هنقدر نقول إنه مش مكرر.",
-   "links":[], "corpus":[]}, "cannot-check"),
- ("no body is not a pass", {"platform":"facebook","title":"منشور بلا نص","body":"", "links":[]}, "cannot-check"),
+   "links":[], "corpus":[], "target":"1", "first_publish":True}, "cannot-check"),
+ ("no body is not a pass", {"platform":"facebook","title":"منشور بلا نص","body":"", "links":[],
+                            "target":"1", "first_publish":True}, "block"),
+ ("social draft without target or first_publish blocks", {"platform":"facebook","title":"منشور",
+   "body":"نص كافي للحكم على البوست", "links":[]}, "block"),
 ]
 
 def self_test(rules_doc):
