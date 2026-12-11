@@ -524,6 +524,7 @@ LAWS = [
   "status": "سارية"},
 ]
 
+
 # ------------------------------------------------- ten rules the owner stated on 11 December 2026
 # Every one of them arrived as his own instruction, relayed by the main assistant on Telegram.
 # Each carries the reference it came from, how it is measured, and who answers for it. Where no
@@ -540,6 +541,27 @@ if _scan:
 else:
     _scan_line = "مفيش فحص آلي اتسجل لحد دلوقتي"
 
+# ------------------------------------------- the AdSense property list, by name
+# He named the shape of it: 21 blogspot blogs plus msalah3003-blip.github.io. The names come from
+# the publications registry and the scan result, never typed by hand here.
+_ADSENSE = []
+try:
+    _reg = json.load(open("/home/sandbox/site/publications_registry.json", encoding="utf-8"))
+    _scan_sites = {x["id"]: x for x in ((_scan or {}).get("sites") or [])}
+    for _slug, _b in (_reg.get("blogs") or {}).items():
+        _row = _scan_sites.get(_slug, {})
+        _ADSENSE.append({"id": _slug, "name": _b.get("channel") or _slug, "url": _b.get("url"),
+                         "scan_state": _row.get("state"), "pages": _row.get("pages"), "hits": _row.get("hits")})
+    _g = _scan_sites.get("github-io", {})
+    _ADSENSE.append({"id": "github-io", "name": "msalah3003-blip.github.io",
+                     "url": "https://msalah3003-blip.github.io/",
+                     "scan_state": _g.get("state"), "pages": _g.get("pages"), "hits": _g.get("hits")})
+except Exception as _e:
+    _ADSENSE = []
+_adsense_clean = sum(1 for x in _ADSENSE if x.get("scan_state") == "clean")
+_adsense_line = ("القائمة المرجعية دلوقتي %d اسم (%d نضيف في آخر فحص، والباقي مش بيرد)"
+                 % (len(_ADSENSE), _adsense_clean)) if _ADSENSE else "القائمة المرجعية لسه مش متسجلة"
+
 LAWS.extend([
  {"id": "law-004", "title_ar": "صفر popunder في كل حاجة",
   "text_ar": "صفر popunder في كل حاجة — لا على أدسنس ولا على أي موقع. أي صيغة إعلان بتفتح نافذة أو تاب أو بتحوّل الصفحة = مرفوضة.",
@@ -555,7 +577,7 @@ LAWS.extend([
   "source": "تعليمات محمد، وصلتني منسوبة من المساعد الرئيسي · تليجرام · 11 ديسمبر 2026",
   "issued_at": "2026-12-11T22:33:35+0200", "status": "سارية",
   "verify_state": "auto",
-  "verify_ar": "نفس سكانر الـpop-under بيمر على كل صفحة عليها إعلان، وبيقارنها ببعضها: أي صفحة فيها بصمة بوب أندر بتتسجل باسمها. " + _scan_line,
+  "verify_ar": "القائمة المرجعية بأسماء المواقع المقدَّمة لأدسنس محفوظة في السجل نفسه (adsense_sites)، والسكانر بيمر على كل اسم فيها — الصفحة الرئيسية + أحدث مقالين — ويطلع لكل موقع حالة: نضيف / فيه بصمة / مش بيرد. " + _adsense_line,
   "owner_ar": "خط الامتثال (السكانر) · خط التطبيق (إزالة الوحدة)"},
  {"id": "law-006", "title_ar": "فئات الإعلان المستثناة",
   "text_ar": "فئات الإعلان المستثناة: قمار، مراهنات، جنسي، ديتينج. أي شبكة مش بتستثنيهم كتابةً = مش منشغّلة.",
@@ -563,7 +585,7 @@ LAWS.extend([
   "source": "تعليمات محمد، وصلتني منسوبة من المساعد الرئيسي · تليجرام · 11 ديسمبر 2026",
   "issued_at": "2026-12-11T22:33:35+0200", "status": "سارية",
   "verify_state": "manual",
-  "verify_ar": "القياس: شروط كل شبكة تتقرأ من صفحتها وتتوثق إن الفئات الأربع (قمار، مراهنات، جنسي، ديتينج) مستثناة كتابةً، والشبكة اللي مفيش فيها السطر ده بتتحسب مش منشغّلة. الحالة دلوقتي: صفحات شروط Adsterra وMonetag وHilltopAds وAdMaven محجوبة (403) في السجل، فمفيش توثيق — والافتراضي إنها مش منشغّلة.",
+  "verify_ar": "القياس: شروط كل شبكة تتقرأ من صفحتها وتتوثق إن الفئات الأربع (قمار، مراهنات، جنسي، ديتينج) مستثناة كتابةً، والشبكة اللي مفيش فيها السطر ده بتتحسب مش منشغّلة. الحالة دلوقتي: صفحات شروط Adsterra وMonetag وHilltopAds وAdMaven محجوبة (403) في السجل، فمفيش توثيق — والافتراضي إنها مش منشغّلة. طلب استثناء مبعوت لـMonetag من إيميله 11 ديسمبر 21:44 ومعلّق لحد ردهم (tk-001) — وMonetag بتتحسب مش منشغّلة لحد الرد.",
   "owner_ar": "خط الامتثال (يقرأ الشروط ويوثّق) · المساعد الرئيسي (يقرر التشغيل)"},
  {"id": "law-007", "title_ar": "مفيش رقم مزوّر",
   "text_ar": "مفيش رقم مزوّر. كل رقم مكتوب بحالته: محسوب / قيمة تصميم مُدخلة / افتراض / لم يُتحسب وسببه. أي رقم مش مقروء من مستند = «لم يُتحقق».",
@@ -622,6 +644,15 @@ LAWS.extend([
   "verify_ar": "القياس: أي دفع أو حجز بفلوس أو كريدت بيتوقف قبل التنفيذ لحد موافقة صريحة على المبلغ النهائي، و«مش هدفع» معناها مفيش دفع خالص لحد ما يقول غير كده. الفحص إجرائي مش آلي.",
   "owner_ar": "المساعد الرئيسي"},
 ])
+LAWS.append(
+ {"id": "law-014", "title_ar": "مفيش إعلان بيغطي زرار أو نص أو لينك",
+  "text_ar": "مفيش إعلان بيغطي زرار أو نص أو لينك. الإعلان اللي بيغطي حاجة = مرفوض.",
+  "text_basis": "relayed", "channel": "relayed", "scope": "كل صفحة عليها إعلان",
+  "source": "تعليمات محمد، وصلتني منسوبة من المساعد الرئيسي · تليجرام · 11 ديسمبر 2026",
+  "issued_at": "2026-12-11T22:35:42+0200", "status": "سارية",
+  "verify_state": "none",
+  "verify_ar": "الفحص المطلوب هندسي في المتصفح: مستطيل كل وحدة إعلانية (iframe/ins) بيتقارن بمستطيلات اللينكات والأزرار والنصوص في نفس الصفحة، وأي تداخل = رفض. مفيش فحص آلي للقانون ده لحد دلوقتي — السكانر الحالي بيدور على بوب-أندر بس. اتشاف غطاء إعلاني على 3 مدونات النهاردة، والأسماء محتاجة تتأكد قبل ما تتكتب كملاحظة.",
+  "owner_ar": "خط الامتثال (بناء الفحص) · خط التطبيق (إزالة الوحدة)"})
 _LAW_VERIFY = {"auto": "فحص آلي شغال", "partial": "فحص جزئي", "none": "مفيش فحص آلي بعد", "manual": "قياس إجرائي"}
 
 # ---------------------------------------------------------------- read policy notes (not blocking rules)
@@ -658,6 +689,17 @@ for _n in POLICY_NOTES:
     _n["read_at"] = _m.get("read_at")
     _n["verified"] = bool(_n.get("quote")) and _m.get("http") == 200
 
+
+# ------------------------------------------- requests with someone else, still open
+TICKETS = [
+ {"id": "tk-001",
+  "title_ar": "طلب استثناء فئات إعلانية إلى Monetag",
+  "to": "Monetag", "channel": "email", "sent_at": "2026-12-11T21:44:00+0200",
+  "asked_ar": "استثناء فئات القمار والمراهنات والجنسي والديتينج من الحملات على مواقعنا.",
+  "status": "معلّق", "effect_ar": "لحد ما يردوا كتابةً، Monetag بتتحسب «مش منشغّلة» بقانون law-006، وأي تشغيل ليها قبل الرد مخالف.",
+  "owner_ar": "خط الامتثال (متابعة الرد) · المساعد الرئيسي (قرار التشغيل)"},
+]
+
 # ---------------------------------------------------------------- decisions in force (owner instructions)
 # Not platform policy and not a law of the project: a standing call the owner made, kept here so the
 # line sees it next to the rules. Carries who said it, when, and how it reached us.
@@ -676,7 +718,7 @@ DECISIONS = [
 ]
 
 json.dump({"sources": sources, "rules": rules, "platforms": platforms, "assets": assets,
-           "qmeta": qmeta, "register": reg, "laws": LAWS,
+           "qmeta": qmeta, "register": reg, "laws": LAWS, "adsense_sites": _ADSENSE, "tickets": TICKETS,
            "policy_notes": POLICY_NOTES, "decisions": DECISIONS, "built_at": NOW},
           open(f"{OUT}/parts.json", "w"), ensure_ascii=False, indent=1)
 print("sources read:", sum(1 for s in sources if s["state"] == "read"), "unverified:", sum(1 for s in sources if s["state"] == "unverified"))

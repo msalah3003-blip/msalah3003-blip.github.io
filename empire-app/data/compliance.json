@@ -1,6 +1,6 @@
 {
  "schema": "empire.compliance/1",
- "generated_at": "2026-12-11T22:35:10+0200",
+ "generated_at": "2026-12-11T22:36:32+0200",
  "feed": "https://msalah3003-blip.github.io/empire-app/data/compliance.json",
  "note_ar": "سجل القوانين والالتزام. الحسابات بالاسم مش في الملف العام ده (زي ملف السجل): الملف بيحمل عدد الحسابات لكل منصة وتغطية القواعد، والقائمة الكاملة في شاشة الملف الخاصة. كل قاعدة هنا مقروءة من صفحة المنصة نفسها النهاردة، ومعاها رابطها ووقت قراءتها ونص مقتطف منها. أي قاعدة مش مقروءة من المصدر بتتكتب «غير متحقق» ومابتوقفش نشر. الفحص بيرجع block/warn/pass، ولما ميقدرش يفحص قاعدة بيقول manual مش pass.",
  "method_ar": "القراءة بطلبات HTTP عادية بوكيل متصفح، الصفحة بتتحفظ ونصها بيتقرأ، والمقتطف بيتقص من الصفحة نفسها بالسكربت. الصفحات المحجوبة (400/403) مسجلة بحالتها وسببها ومش مستنتج منها أي قاعدة.",
@@ -21,9 +21,11 @@
   "sources_stale": 0,
   "sources_dropped": 0,
   "sources_unverified": 9,
-  "laws": 13,
+  "laws": 14,
   "policy_notes": 3,
   "decisions": 1,
+  "tickets": 1,
+  "adsense_sites": 21,
   "rules": 56,
   "rules_verified": 56,
   "rules_stale_in_force": 0,
@@ -149,7 +151,7 @@
    "issued_at": "2026-12-11T22:33:35+0200",
    "status": "سارية",
    "verify_state": "auto",
-   "verify_ar": "بيتقاس بسكانر بيمر على كل مدونة عندنا: الصفحة الرئيسية + أحدث مقالين، وبيدور على بصمات الـpop-under نفسها (window.open، onbeforeunload، onmouseout بيفتح نافذة، أسماء شبكات بوب معروفة، والكلمتين نفسهم). أي بصمة بتتسجل كملاحظة، ومفيش أي تعديل على الحساب. آخر فحص آلي: 20 مدونة، 60 صفحة مقروءة، 60 نظيفة، 0 فيها بصمة pop-under (فحص 2026-12-11 22:34)",
+   "verify_ar": "بيتقاس بسكانر بيمر على كل مدونة عندنا: الصفحة الرئيسية + أحدث مقالين، وبيدور على بصمات الـpop-under نفسها (window.open، onbeforeunload، onmouseout بيفتح نافذة، أسماء شبكات بوب معروفة، والكلمتين نفسهم). أي بصمة بتتسجل كملاحظة، ومفيش أي تعديل على الحساب. آخر فحص آلي: 21 مدونة، 61 صفحة مقروءة، 61 نظيفة، 0 فيها بصمة pop-under (فحص 2026-12-11 22:36)",
    "owner_ar": "خط الامتثال (السكانر والسجل) · خط التطبيق (بيشيل الوحدة لو ظهرت)"
   },
   {
@@ -163,7 +165,7 @@
    "issued_at": "2026-12-11T22:33:35+0200",
    "status": "سارية",
    "verify_state": "auto",
-   "verify_ar": "نفس سكانر الـpop-under بيمر على كل صفحة عليها إعلان، وبيقارنها ببعضها: أي صفحة فيها بصمة بوب أندر بتتسجل باسمها. آخر فحص آلي: 20 مدونة، 60 صفحة مقروءة، 60 نظيفة، 0 فيها بصمة pop-under (فحص 2026-12-11 22:34)",
+   "verify_ar": "القائمة المرجعية بأسماء المواقع المقدَّمة لأدسنس محفوظة في السجل نفسه (adsense_sites)، والسكانر بيمر على كل اسم فيها — الصفحة الرئيسية + أحدث مقالين — ويطلع لكل موقع حالة: نضيف / فيه بصمة / مش بيرد. القائمة المرجعية دلوقتي 21 اسم (21 نضيف في آخر فحص، والباقي مش بيرد)",
    "owner_ar": "خط الامتثال (السكانر) · خط التطبيق (إزالة الوحدة)"
   },
   {
@@ -177,7 +179,7 @@
    "issued_at": "2026-12-11T22:33:35+0200",
    "status": "سارية",
    "verify_state": "manual",
-   "verify_ar": "القياس: شروط كل شبكة تتقرأ من صفحتها وتتوثق إن الفئات الأربع (قمار، مراهنات، جنسي، ديتينج) مستثناة كتابةً، والشبكة اللي مفيش فيها السطر ده بتتحسب مش منشغّلة. الحالة دلوقتي: صفحات شروط Adsterra وMonetag وHilltopAds وAdMaven محجوبة (403) في السجل، فمفيش توثيق — والافتراضي إنها مش منشغّلة.",
+   "verify_ar": "القياس: شروط كل شبكة تتقرأ من صفحتها وتتوثق إن الفئات الأربع (قمار، مراهنات، جنسي، ديتينج) مستثناة كتابةً، والشبكة اللي مفيش فيها السطر ده بتتحسب مش منشغّلة. الحالة دلوقتي: صفحات شروط Adsterra وMonetag وHilltopAds وAdMaven محجوبة (403) في السجل، فمفيش توثيق — والافتراضي إنها مش منشغّلة. طلب استثناء مبعوت لـMonetag من إيميله 11 ديسمبر 21:44 ومعلّق لحد ردهم (tk-001) — وMonetag بتتحسب مش منشغّلة لحد الرد.",
    "owner_ar": "خط الامتثال (يقرأ الشروط ويوثّق) · المساعد الرئيسي (يقرر التشغيل)"
   },
   {
@@ -277,6 +279,20 @@
    "verify_state": "manual",
    "verify_ar": "القياس: أي دفع أو حجز بفلوس أو كريدت بيتوقف قبل التنفيذ لحد موافقة صريحة على المبلغ النهائي، و«مش هدفع» معناها مفيش دفع خالص لحد ما يقول غير كده. الفحص إجرائي مش آلي.",
    "owner_ar": "المساعد الرئيسي"
+  },
+  {
+   "id": "law-014",
+   "title_ar": "مفيش إعلان بيغطي زرار أو نص أو لينك",
+   "text_ar": "مفيش إعلان بيغطي زرار أو نص أو لينك. الإعلان اللي بيغطي حاجة = مرفوض.",
+   "text_basis": "relayed",
+   "channel": "relayed",
+   "scope": "كل صفحة عليها إعلان",
+   "source": "تعليمات محمد، وصلتني منسوبة من المساعد الرئيسي · تليجرام · 11 ديسمبر 2026",
+   "issued_at": "2026-12-11T22:35:42+0200",
+   "status": "سارية",
+   "verify_state": "none",
+   "verify_ar": "الفحص المطلوب هندسي في المتصفح: مستطيل كل وحدة إعلانية (iframe/ins) بيتقارن بمستطيلات اللينكات والأزرار والنصوص في نفس الصفحة، وأي تداخل = رفض. مفيش فحص آلي للقانون ده لحد دلوقتي — السكانر الحالي بيدور على بوب-أندر بس. اتشاف غطاء إعلاني على 3 مدونات النهاردة، والأسماء محتاجة تتأكد قبل ما تتكتب كملاحظة.",
+   "owner_ar": "خط الامتثال (بناء الفحص) · خط التطبيق (إزالة الوحدة)"
   }
  ],
  "policy_notes": [
@@ -336,6 +352,189 @@
    "source": "تعليمات محمد 9 ديسمبر 2026، وصلتني منسوبة من المساعد الرئيسي",
    "issued_at": "2026-12-09T00:00:00+0200",
    "open_gap_ar": "أسماء المواقع التلاتة محتاجة تتسجل بالاسم عشان القرار يتحول لصف في السجل."
+  }
+ ],
+ "tickets": [
+  {
+   "id": "tk-001",
+   "title_ar": "طلب استثناء فئات إعلانية إلى Monetag",
+   "to": "Monetag",
+   "channel": "email",
+   "sent_at": "2026-12-11T21:44:00+0200",
+   "asked_ar": "استثناء فئات القمار والمراهنات والجنسي والديتينج من الحملات على مواقعنا.",
+   "status": "معلّق",
+   "effect_ar": "لحد ما يردوا كتابةً، Monetag بتتحسب «مش منشغّلة» بقانون law-006، وأي تشغيل ليها قبل الرد مخالف.",
+   "owner_ar": "خط الامتثال (متابعة الرد) · المساعد الرئيسي (قرار التشغيل)"
+  }
+ ],
+ "adsense_sites": [
+  {
+   "id": "science",
+   "name": "علوم بسيطة",
+   "url": "https://ulum-basita-science.blogspot.com",
+   "scan_state": "clean",
+   "pages": 3,
+   "hits": 0
+  },
+  {
+   "id": "lhw",
+   "name": "Little Hearts World",
+   "url": "https://little-hearts-world-tv.blogspot.com",
+   "scan_state": "clean",
+   "pages": 3,
+   "hits": 0
+  },
+  {
+   "id": "future",
+   "name": "مستقبل العالم",
+   "url": "https://mostaqbal-alalam.blogspot.com",
+   "scan_state": "clean",
+   "pages": 3,
+   "hits": 0
+  },
+  {
+   "id": "mystery",
+   "name": "غموض وألغاز",
+   "url": "https://ghumood-wa-alghaz.blogspot.com",
+   "scan_state": "clean",
+   "pages": 3,
+   "hits": 0
+  },
+  {
+   "id": "english",
+   "name": "إنجليزي بالعربي",
+   "url": "https://english-bel-arabiyy.blogspot.com",
+   "scan_state": "clean",
+   "pages": 3,
+   "hits": 0
+  },
+  {
+   "id": "history",
+   "name": "تاريخ وحضارات",
+   "url": "https://tarikh-hadarat.blogspot.com",
+   "scan_state": "clean",
+   "pages": 3,
+   "hits": 0
+  },
+  {
+   "id": "arch",
+   "name": "Architecture Engineer",
+   "url": "https://architecture-engineer.blogspot.com",
+   "scan_state": "clean",
+   "pages": 3,
+   "hits": 0
+  },
+  {
+   "id": "animals",
+   "name": "عالم الحيوان بالعربي",
+   "url": "https://arabic-animal-world-ar.blogspot.com",
+   "scan_state": "clean",
+   "pages": 3,
+   "hits": 0
+  },
+  {
+   "id": "why",
+   "name": "لماذا؟",
+   "url": "https://simple-science-explained.blogspot.com",
+   "scan_state": "clean",
+   "pages": 3,
+   "hits": 0
+  },
+  {
+   "id": "cairo",
+   "name": "القاهرة على الخط",
+   "url": "https://cairoontheline.blogspot.com",
+   "scan_state": "clean",
+   "pages": 3,
+   "hits": 0
+  },
+  {
+   "id": "amazon",
+   "name": "أمازون بالعربي",
+   "url": "https://9amazon.blogspot.com",
+   "scan_state": "clean",
+   "pages": 3,
+   "hits": 0
+  },
+  {
+   "id": "explainers",
+   "name": "شروحات ببساطة",
+   "url": "https://sharh-bebasata.blogspot.com",
+   "scan_state": "clean",
+   "pages": 3,
+   "hits": 0
+  },
+  {
+   "id": "stars",
+   "name": "حكايات النجوم",
+   "url": "https://hekayat-alnojoom.blogspot.com",
+   "scan_state": "clean",
+   "pages": 3,
+   "hits": 0
+  },
+  {
+   "id": "pt",
+   "name": "O Mundo Explicado",
+   "url": "https://ummundoexplicado.blogspot.com",
+   "scan_state": "clean",
+   "pages": 3,
+   "hits": 0
+  },
+  {
+   "id": "es",
+   "name": "El Mundo Explicado",
+   "url": "https://unmundoexplicado.blogspot.com",
+   "scan_state": "clean",
+   "pages": 3,
+   "hits": 0
+  },
+  {
+   "id": "fr",
+   "name": "Le Monde Expliqué",
+   "url": "https://lemondeexplique.blogspot.com",
+   "scan_state": "clean",
+   "pages": 3,
+   "hits": 0
+  },
+  {
+   "id": "tr",
+   "name": "Dünya Açıklandı",
+   "url": "https://dunyaaciklandi.blogspot.com",
+   "scan_state": "clean",
+   "pages": 3,
+   "hits": 0
+  },
+  {
+   "id": "de",
+   "name": "Die Welt Erklärt",
+   "url": "https://diewelterklaert.blogspot.com",
+   "scan_state": "clean",
+   "pages": 3,
+   "hits": 0
+  },
+  {
+   "id": "it",
+   "name": "Il Mondo Spiegato",
+   "url": "https://ilmondospiegato.blogspot.com",
+   "scan_state": "clean",
+   "pages": 3,
+   "hits": 0
+  },
+  {
+   "id": "deep",
+   "name": "الأعماق",
+   "url": "https://alamaq-albihar.blogspot.com",
+   "scan_state": "clean",
+   "pages": 3,
+   "hits": 0
+  },
+  {
+   "id": "github-io",
+   "name": "msalah3003-blip.github.io",
+   "url": "https://msalah3003-blip.github.io/",
+   "scan_state": "clean",
+   "pages": 1,
+   "hits": 0
   }
  ],
  "sources": [
@@ -3089,7 +3288,7 @@
    "pass": 111,
    "block": 3
   },
-  "when": "2026-12-11T22:35:10+0200",
+  "when": "2026-12-11T22:36:32+0200",
   "what_ar": "شغّلت البوابة على آخر 114 منشور من 19 مدونة (6 لكل مدونة) بنصوصها من فيدات المدونات نفسها."
  }
 }

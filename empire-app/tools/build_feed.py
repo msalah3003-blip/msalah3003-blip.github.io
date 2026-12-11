@@ -1,0 +1,127 @@
+# -*- coding: utf-8 -*-
+import json, time, hashlib, sys, collections
+sys.path.insert(0,"/home/sandbox/out")
+import compliance_check as cc
+P=json.load(open("/home/sandbox/out/parts.json",encoding="utf-8"))
+G=json.load(open("/home/sandbox/out/gate_run.json",encoding="utf-8"))
+NOW=time.strftime("%Y-%m-%dT%H:%M:%S%z")
+BASE="https://msalah3003-blip.github.io/empire-app"
+
+rules=P["rules"]
+laws=P.get("laws", [])
+notes=P.get("policy_notes", [])
+decisions=P.get("decisions", [])
+tickets=P.get("tickets", [])
+adsense_sites=P.get("adsense_sites", [])
+for r in rules:
+    r["gate"]="auto" if (r["check"] or {}).get("kind") in cc.AUTO_KINDS else "manual"
+
+risks=[]
+seen=set()
+for f in G["findings"]:
+    k=(f["site"],f["rule_id"],f["why_ar"])
+    if k in seen: continue
+    seen.add(k)
+    risks.append({"id":"rk-%d"%len(risks),"asset_id":f["asset_id"],"site":f["site"],"post":f["post"],
+                  "rule_id":f["rule_id"],"level":f["level"],"why_ar":f["why_ar"],
+                  "source_url":f["source_url"],"quote":f["quote"],"read_at":f["read_at"]})
+
+risk_by_asset=collections.Counter(r["asset_id"] for r in risks if r["asset_id"])
+pmap={p["id"]:p for p in P["platforms"]}
+plat_rules=collections.defaultdict(list)
+for r in rules: plat_rules[r["platform"]].append(r["id"])
+try:
+    CID = json.load(open("/home/sandbox/pol/yt_channel_ids.json", encoding="utf-8"))
+except Exception:
+    CID = {}
+assets=[]
+for a in P["assets"]:
+    st="غير معروف"
+    if a.get("mode")=="manual": st="بانتظار محمد"
+    elif not a.get("read_at"): st="غير مقروء"
+    elif a.get("last_state")=="published": st="شغال"
+    elif a.get("last_state")=="empty": st="فاضية، صفر فيديو منشور"
+    elif a.get("last_state")=="unread": st="تعذرت القراءة"
+    pr=plat_rules.get(a.get("platform"),[])
+    ver=(pmap.get(a.get("platform")) or {}).get("rules_verified",0)
+    assets.append({"id":a["id"],"name":a["name"],"platform":a.get("platform"),"url":a.get("url"),
+                   "line":a.get("line"),"mode":a.get("mode"),"standing":st,"read_at":a.get("read_at"),
+                   "channel_id":(CID.get(a.get("url")) or {}).get("channel_id"),
+                   "rules_verified":ver,"rules_at_risk":pr,
+                   "coverage":"verified" if ver else "unverified",
+                   "risks":risk_by_asset.get(a["id"],0)})
+json.dump({"generated_at":NOW,"note":"private: the asset register with channel ids. Never publish this file.","assets":assets},
+          open("/home/sandbox/out/assets_private.json","w"), ensure_ascii=False, indent=1)
+st=cc.self_test({"rules":rules})
+def ar_plural(n, one, two, few, many):
+    if n == 1: return one
+    if n == 2: return two
+    if 3 <= n <= 10: return few
+    return many
+
+def last_ok_label(ts, n):
+    if not ts: return "مش مسجلة"
+    parts = ts.split("T")
+    d = parts[0]; t = (parts[1][:5] if len(parts) > 1 else "")
+    return ("النهاردة الساعة %s" % t) if not n else ("%s الساعة %s" % (d, t))
+
+def ar_days(n):
+    if not n: return "آخر قراءة سليمة كانت النهاردة"
+    if n == 1: return "يوم واحد من آخر قراءة سليمة"
+    if n == 2: return "يومين من آخر قراءة سليمة"
+    if 3 <= n <= 10: return "%d أيام من آخر قراءة سليمة" % n
+    return "%d يوم من آخر قراءة سليمة" % n
+
+stale_sources=[{"id":s["id"],"platform":s["platform"],"url":s["url"],"days_stale":s.get("days_stale"),
+                "last_ok_at":s.get("last_ok_at"),"http":s.get("http"),"reason":s.get("reason"),
+                "rules": [r["id"] for r in P["rules"] if r["source_id"]==s["id"] and r["verified"]]}
+               for s in P["sources"] if s.get("state")=="stale"]
+dropped_sources=[{"id":s["id"],"platform":s["platform"],"url":s["url"],"days_stale":s.get("days_stale"),
+                  "last_ok_at":s.get("last_ok_at"),"http":s.get("http"),"reason":s.get("reason"),
+                  "rules": [r["id"] for r in P["rules"] if r["source_id"]==s["id"] and not r["verified"]]}
+                 for s in P["sources"] if s.get("state")=="dropped"]
+for s in stale_sources:
+    risks.append({"id":"rk-stale-"+s["id"],"asset_id":None,"site":s["id"],"post":None,"rule_id":None,
+                  "kind":"stale_source","level":"warn",
+                  "why_ar":"الصفحة مردّتش آخر محاولة (%s) — آخر قراءة سليمة %s، و%d %s لسه شغالة من النسخة القديمة" % (
+                      ("http %s" % s["http"]) if s.get("http") else "من غير رد",
+                      last_ok_label(s.get("last_ok_at"), s["days_stale"]),
+                      len(s["rules"]), ar_plural(len(s["rules"]), "قاعدة", "قاعدتين", "قواعد", "قاعدة")),
+                  "source_url":s["url"],"quote":None,"read_at":s["last_ok_at"]})
+for s in dropped_sources:
+    risks.append({"id":"rk-drop-"+s["id"],"asset_id":None,"site":s["id"],"post":None,"rule_id":None,
+                  "kind":"dropped_source","level":"block",
+                  "why_ar":"الصفحة ما ردّتش %s — القواعد دي بقت مش شغالة: %s" % (ar_days(s["days_stale"]).replace("من آخر قراءة سليمة", "متتالي"), ", ".join(s["rules"])),
+                  "source_url":s["url"],"quote":None,"read_at":s["last_ok_at"]})
+counts={"sources_read":sum(1 for s in P["sources"] if s["state"]=="read"),
+        "sources_stale":len(stale_sources),"sources_dropped":len(dropped_sources),
+        "sources_unverified":sum(1 for s in P["sources"] if s["state"] in ("unverified","failed")),
+        "laws":len(laws),"policy_notes":len(notes),"decisions":len(decisions),"tickets":len(tickets),"adsense_sites":len(adsense_sites),"rules":len(rules),"rules_verified":sum(1 for r in rules if r["verified"]),
+        "rules_stale_in_force":sum(1 for r in rules if r["verified"] and r.get("stale")),
+        "rules_not_enforced":sum(1 for r in rules if not r["verified"]),
+        "rules_auto":sum(1 for r in rules if r["gate"]=="auto"),
+        "rules_manual":sum(1 for r in rules if r["gate"]=="manual"),
+        "platforms":len(P["platforms"]),"platforms_verified":sum(1 for p in P["platforms"] if p["state"]=="verified"),
+        "assets":len(assets),"assets_unverified_coverage":sum(1 for a in assets if a["coverage"]!="verified"),
+        "risks_block":sum(1 for r in risks if r["level"]=="block"),"risks_warn":sum(1 for r in risks if r["level"]=="warn"),
+        "posts_checked":G["posts_checked"]}
+doc={"schema":"empire.compliance/1","generated_at":NOW,"feed":BASE+"/data/compliance.json",
+ "note_ar":"سجل القوانين والالتزام. الحسابات بالاسم مش في الملف العام ده (زي ملف السجل): الملف بيحمل عدد الحسابات لكل منصة وتغطية القواعد، والقائمة الكاملة في شاشة الملف الخاصة. كل قاعدة هنا مقروءة من صفحة المنصة نفسها النهاردة، ومعاها رابطها ووقت قراءتها ونص مقتطف منها. أي قاعدة مش مقروءة من المصدر بتتكتب «غير متحقق» ومابتوقفش نشر. الفحص بيرجع block/warn/pass، ولما ميقدرش يفحص قاعدة بيقول manual مش pass.",
+ "method_ar":"القراءة بطلبات HTTP عادية بوكيل متصفح، الصفحة بتتحفظ ونصها بيتقرأ، والمقتطف بيتقص من الصفحة نفسها بالسكربت. الصفحات المحجوبة (400/403) مسجلة بحالتها وسببها ومش مستنتج منها أي قاعدة.",
+ "register":{"generation":P["register"].get("register_generation"),"counts":P["register"].get("counts"),"read_at":P["register"].get("generated_at")},
+ "counts":counts,
+ "gate":{"script":BASE+"/tools/compliance_check.py",
+   "run_ar":"python3 compliance_check.py --rules compliance.json --draft draft.json --corpus corpus.json --json",
+   "exit_codes":{"0":"pass","1":"warn","2":"BLOCKED","3":"rules could not be read"},
+   "self_test":"8/8 cases behave as expected" if st==0 else "SELF-TEST FAILED",
+   "draft_fields":["platform","asset_id","kind","title","body","links","ad_slots","published_today","ai_generated","ai_disclosed","public_domain","differentiated","images_from_web","images_licensed","self_click"]},
+ "laws":laws,"policy_notes":notes,"decisions":decisions,"tickets":tickets,"adsense_sites":adsense_sites,"sources":P["sources"],"stale_sources":stale_sources,"dropped_sources":dropped_sources,
+ "platforms":P["platforms"],"rules":rules,"risks":risks,
+ "asset_coverage":[{"platform":p["id"],"name_ar":p["name_ar"],"accounts":p["accounts"],
+                    "rules_verified":p["rules_verified"],"coverage":"verified" if p["rules_verified"] else "unverified"} for p in P["platforms"]],
+ "gate_run":{"posts_checked":G["posts_checked"],"verdicts":G["verdicts"],"when":NOW,
+             "what_ar":"شغّلت البوابة على آخر 114 منشور من 19 مدونة (6 لكل مدونة) بنصوصها من فيدات المدونات نفسها."}}
+open("/home/sandbox/out/compliance.json","w",encoding="utf-8").write(json.dumps(doc,ensure_ascii=False,indent=1))
+print("feed bytes",len(json.dumps(doc,ensure_ascii=False).encode()))
+print(json.dumps(counts,ensure_ascii=False))
+print("selftest:",doc["gate"]["self_test"])

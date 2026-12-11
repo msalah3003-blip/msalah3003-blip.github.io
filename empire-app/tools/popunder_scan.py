@@ -28,6 +28,15 @@ SIGS = [
 
 
 def check(url):
+    for attempt in range(3):
+        rec = _check_once(url)
+        if rec["http"] != "429":
+            return rec
+        time.sleep(4 + attempt * 4)   # Blogger throttles a burst: back off and try the page again
+    return rec
+
+
+def _check_once(url):
     tmp = "/tmp/pu_%d.html" % (abs(hash(url)) % 10**9)
     rec = {"url": url, "http": None, "bytes": 0, "hits": [], "error": None}
     try:
@@ -79,8 +88,9 @@ def main():
             urls.append((slug, u))
             for pu in recent_posts(b.get("feed") or ""):
                 urls.append((slug, pu))
+    urls.append(("github-io", "https://msalah3003-blip.github.io/"))
     pages = []
-    with cf.ThreadPoolExecutor(max_workers=8) as ex:
+    with cf.ThreadPoolExecutor(max_workers=3) as ex:
         futs = {ex.submit(check, u): (s, u) for s, u in urls}
         for f in cf.as_completed(futs):
             s, u = futs[f]
@@ -88,11 +98,22 @@ def main():
             r["blog"] = s
             pages.append(r)
     pages.sort(key=lambda r: r["blog"])
+    names = {k: (v.get("channel") or k) for k, v in (reg.get("blogs") or {}).items()}
+    names["github-io"] = "msalah3003-blip.github.io"
+    sites = []
+    for slug in sorted(set(p["blog"] for p in pages)):
+        mine = [p for p in pages if p["blog"] == slug]
+        answered = [p for p in mine if p["http"] == "200"]
+        hits = [p for p in answered if p["hits"]]
+        sites.append({"id": slug, "name": names.get(slug, slug), "url": mine[0]["url"].split("/2026/")[0],
+                      "pages": len(mine), "answered": len(answered),
+                      "state": "hits" if hits else ("clean" if answered else "no-answer"),
+                      "hits": sum(len(p["hits"]) for p in hits)})
     scanned = [p for p in pages if p["http"] == "200"]
     dirty = [p for p in scanned if p["hits"]]
     doc = {"scanned_at": time.strftime("%Y-%m-%dT%H:%M:%S%z"),
            "blogs": len(set(p["blog"] for p in pages)), "pages_scanned": len(pages), "answered": len(scanned), "clean": len(scanned) - len(dirty),
-           "with_hits": len(dirty), "pages": pages}
+           "with_hits": len(dirty), "sites": sites, "pages": pages}
     os.makedirs(os.path.dirname(OUT), exist_ok=True)
     json.dump(doc, open(OUT, "w"), indent=1, ensure_ascii=False)
     print("pop-under scan: %d blogs, %d pages, %d answered, %d clean, %d with hits"
