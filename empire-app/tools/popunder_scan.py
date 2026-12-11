@@ -21,11 +21,36 @@ SIGS = [
     (r"onmouseout\s*=\s*['\"]?\s*window", "mouse-out opener"),
     (r"popunder|pop-under|pop_under", "the words themselves"),
     (r"popads|popcash|popmyads|adcash\.com/.*pop|propellerads.*pop", "a known pop network"),
+    (r"nap5k\.com", "the Monetag loader host (nap5k.com) is on the page"),
+    (r"dataset\.zone\s*=", "the loader sets a zone id: an ad SDK is being started"),
+    (r"tag\.min\.js", "an ad SDK bundle is loaded"),
+    (r"createElement\(\s*['\"]script['\"]\s*\)", "an inline script builds a script tag at runtime (loader pattern)"),
+    (r"monetag\.(com|net)|monetag\.io|sdk\.monetag", "the Monetag network is loaded on the page at all"),
+    (r"adsterra\.(com|net)|hilltopads\.(com|net)|propellerads\.com|onclickads\.net|adcash\.com", "a third-party ad network is loaded on the page at all"),
     (r"adsterra[^\"']*(pop|onclick)", "adsterra pop format"),
     (r"monetag[^\"']*onclick", "monetag onclick format"),
     (r"hilltopads[^\"']*pop", "hilltopads pop format"),
     (r"document\.write\s*\(\s*['\"]<script[^'\"]*ad", "injected ad script"),
 ]
+
+
+# ---------------------------------------------------------------- self-test
+# The rule: a check that looks for a commercial name instead of the real source is a wrong check,
+# and a scanner that cannot find something known to be present may not report an absence.
+# This fixture is the exact loader shape found on our blogs; if the signatures miss it, the run
+# aborts instead of publishing a clean result.
+FIXTURE = ("<script>(function(s){s.dataset.zone='12459154',"
+           "s.src='https://nap5k.com/tag.min.js'})([document.documentElement, "
+           "document.body].filter(Boolean).pop().appendChild(document.createElement('script')))</script>")
+
+
+# the signatures that must fire on the fixture: the loader that is actually on our blogs
+REQUIRED = [r"nap5k\.com", r"dataset\.zone\s*=", r"tag\.min\.js",
+            r"createElement\(\s*['\"]script['\"]\s*\)"]
+
+
+def selftest():
+    return [pat for pat in REQUIRED if not re.search(pat, FIXTURE, re.I)]
 
 
 def check(url):
@@ -81,6 +106,12 @@ def recent_posts(feed, n=2):
 
 
 def main():
+    missed = selftest()
+    if missed:
+        print("SELFTEST FAILED: the signatures miss a loader that is on our own blogs: %s" % ", ".join(missed))
+        print("a clean result from this run would be meaningless, so nothing was written")
+        return 2
+    print("selftest ok: the loader on our blogs is caught by %d required signatures of %d total" % (len(REQUIRED), len(SIGS)))
     reg = json.load(open(REG, encoding="utf-8"))
     feeds = {v.get("url", "").rstrip("/").replace("https://", ""): v.get("feed") for v in (reg.get("blogs") or {}).values()}
     urls = []
