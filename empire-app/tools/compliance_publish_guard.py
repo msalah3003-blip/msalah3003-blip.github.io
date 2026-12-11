@@ -38,13 +38,8 @@ def feed_corpus(sites, per_site=10):
         for e in d.get("feed", {}).get("entry", []):
             txt = e.get("content", {}).get("$t") or e.get("summary", {}).get("$t") or ""
             txt = re.sub(r"\s+", " ", re.sub(r"(?s)<[^>]+>", " ", txt)).strip()
-            alt = ""
-            for l in (e.get("link") or []):
-                if l.get("rel") == "alternate":
-                    alt = l.get("href") or ""
-                    break
             corpus.append({"id": site + "|" + e.get("published", {}).get("$t", ""), "site": site,
-                           "title": e.get("title", {}).get("$t", ""), "text": txt, "url": alt})
+                           "title": e.get("title", {}).get("$t", ""), "text": txt})
     return corpus
 
 def estate_sites():
