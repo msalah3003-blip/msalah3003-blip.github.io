@@ -7,6 +7,7 @@ compared against it before anything replaces it.
 
     python3 tools/build_properties_page.py <properties.json> <latest.json> <index.html template> <out>
 """
+import hashlib
 import html
 import json
 import re
@@ -41,11 +42,20 @@ def esc(t):
 def card(p):
     name, url, subj = p.get("name") or p.get("slug"), p.get("url") or "", p.get("subject") or ""
     lang = p.get("language") or "العربية"
-    n = len(topics.get(p.get("slug"), []))
+    rows = topics.get(p.get("slug"), [])
+    n = len(rows)
     meta = "%s · %d موضوع اليوم" % (esc(lang), n)
+    details = ""
+    if rows:
+        details = ('<details><summary>%d موضوعًا في آخر قراءة</summary><ul>%s</ul></details>'
+                   % (n, "".join("<li><bdi dir=\"ltr\">%s</bdi></li>" % esc(t) for t in rows[:6])))
+    # the ad container id on the live page is not derivable from the property (it is an ad-unit id, not
+    # a hash of the url or the slug), so this generator emits a stable id per slug instead of guessing
+    slot = ("<div dir=\"ltr\" style=\"text-align:center;margin:16px auto 18px;max-width:728px;\">"
+            "<div id=\"container-%s\"></div></div>" % hashlib.md5((p.get("slug") or "").encode()).hexdigest())
     return ('<article class="pcard"><h3><a href="%s"><bdi dir="ltr">%s</bdi></a></h3>'
-            '<p class="subj"><bdi dir="ltr">%s</bdi></p><p class="meta">%s</p></article>'
-            % (esc(url), esc(name), esc(subj), meta))
+            '<p class="subj"><bdi dir="ltr">%s</bdi></p><p class="meta">%s</p>%s%s</article>'
+            % (esc(url), esc(name), esc(subj), meta, details, slot))
 
 
 body = []
