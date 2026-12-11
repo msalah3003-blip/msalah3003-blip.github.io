@@ -10,6 +10,7 @@
     { id: 'select', name: 'تحديد', icon: '⌖', hint: 'اضغط عنصر لتحديده — Delete يمسحه' },
     { id: 'plot', name: 'حدود الأرض', icon: '▱', hint: 'اضغط رؤوس حدود الأرض بالترتيب، واقفل بالضغط على أول رأس' },
     { id: 'road', name: 'طريق', icon: '⛗', hint: 'ارسم محور الطريق — العرض من اللوحة الجانبية' },
+    { id: 'bldg', name: 'مبنى', icon: '⬒', hint: 'ارسم حدود المبنى (مسقط أفقي) واقفل على أول رأس' },
     { id: 'line', name: 'خط', icon: '╱', hint: 'اضغط نقطة البداية والنهاية' },
     { id: 'polyline', name: 'متعدد', icon: '⌇', hint: 'اضغط النقاط، واقفل بالضغط على أول نقطة أو «إنهاء»' },
     { id: 'rect', name: 'مستطيل', icon: '▭', hint: 'اضغط زاويتين متقابلتين' },
@@ -77,11 +78,11 @@
         break;
       }
       case 'pan': break;
-      case 'plot': case 'polyline': case 'road': {
+      case 'plot': case 'polyline': case 'road': case 'bldg': {
         if (!st) { this.state = { pts: [w] }; app.setRubber({ from: w, to: w }); }
         else {
           var first = st.pts[0];
-          if (this.id !== 'road' && st.pts.length >= (this.id === 'plot' ? 3 : 2) && G.dist(w, first) * app.view.s < 14) {
+          if (this.id !== 'road' && st.pts.length >= (this.id === 'plot' || this.id === 'bldg' ? 3 : 2) && G.dist(w, first) * app.view.s < 14) {
             this.finish(true); break;
           }
           st.pts.push(w);
@@ -242,7 +243,7 @@
     else if (this.id === 'arc' && st.p && st.p.length === 2) {
       var a = G.arcFrom3(st.p[0], w, st.p[1]);
       if (a) prev = [M.E.arc(app.doc, a.c, a.r, a.a0, a.a1)];
-    } else if ((this.id === 'plot' || this.id === 'polyline' || this.id === 'road') && st.pts) {
+    } else if ((this.id === 'plot' || this.id === 'polyline' || this.id === 'road' || this.id === 'bldg') && st.pts) {
       app.setRubber({ from: st.pts[st.pts.length - 1], to: w });
       prev = [M.E.polyline(app.doc, st.pts.concat([w]), false, null)];
     } else if (this.id === 'dimlin' && st.p && st.p.length === 2) {
@@ -269,6 +270,9 @@
       var existing = M.plotEntity(app.doc);
       app.commit([M.E.polyline(app.doc, st.pts, true, 'plot')], existing ? { remove: [existing.id] } : null);
       if (existing) app.toast('حدود الأرض اتستبدلت — القديمة اتشالت');
+    } else if (this.id === 'bldg') {
+      if (st.pts.length < 3) { app.toast('المبنى محتاج 3 رؤوس على الأقل'); return; }
+      app.commit([M.E.polyline(app.doc, st.pts, true, 'building', { name: app.opts.bldgName || 'مبنى' })]);
     } else if (this.id === 'road') {
       if (st.pts.length < 2) { app.toast('الطريق محتاج نقطتين على الأقل'); return; }
       var rw = parseFloat(app.opts.roadWidth);

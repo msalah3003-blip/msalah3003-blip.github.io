@@ -25,6 +25,10 @@
     },
     pointers: {},
     pinch: null,
+    drag: null,
+    selectedSide: null,
+    selectedVertex: null,
+    hiddenLayers: [],
     view: R.view
   };
   global.CanvasApp = app;
@@ -42,6 +46,7 @@
       try { app.doc = JSON.parse(saved); } catch (e) { app.doc = null; }
     }
     if (!app.doc) app.doc = seedDoc();
+    if (app.doc.ui && app.doc.ui.hidden) app.hiddenLayers = app.doc.ui.hidden.slice();
     app.history = new M.History(100);
     app.history.push(app.doc);
 
@@ -60,6 +65,7 @@
     markTool('plot');
     refreshExportPreview();
     if (global.Intake) global.Intake.render();
+    renderLayers();
   }
 
   function seedDoc() {
@@ -82,7 +88,9 @@
   function draw() {
     R.render({
       doc: app.doc, preview: app.preview, rubber: app.rubber, snap: app.snap,
-      selectedId: app.selectedId, showGrid: app.showGrid
+      selectedId: app.selectedId, showGrid: app.showGrid,
+      handles: (app.tools && app.tools.id === 'select') ? app.currentHandles() : [],
+      selectedSide: app.selectedSide, hiddenLayers: app.hiddenLayers
     });
   }
 
@@ -190,6 +198,7 @@
         app.panning = { last: localPt(ev) };
         return;
       }
+      if (app.tools.id === 'select') { pressSelect(localPt(ev)); return; }
       var w = app.snapPoint(R.s2w(localPt(ev)));
       app.tools.down(w);
       draw();
@@ -218,6 +227,11 @@
         draw(); updateHud();
         return;
       }
+      if (app.pending && movePending(localPt(ev), app.snapPoint(R.s2w(localPt(ev))))) return;
+      if (app.drag) {
+        moveHandle(app.snapPoint(R.s2w(localPt(ev))));
+        return;
+      }
       if (app.panning) {
         var p = localPt(ev);
         R.panBy(p.x - app.panning.last.x, p.y - app.panning.last.y);
@@ -234,7 +248,10 @@
     function end(ev) {
       delete app.pointers[ev.pointerId];
       if (Object.keys(app.pointers).length < 2) app.pinch = null;
-      if (Object.keys(app.pointers).length === 0) app.panning = null;
+      if (Object.keys(app.pointers).length === 0) {
+        app.panning = null;
+        if (!releasePending()) endDrag();
+      }
       app.tools.up();
     }
     canvas.addEventListener('pointerup', end);
@@ -272,6 +289,215 @@
     });
     document.addEventListener('keyup', function (ev) { if (ev.key === ' ') app.spaceDown = false; });
   }
+
+  /* ---------------- editing the selected entity ---------------- */
+  function entityById(id) {
+    return app.doc.entities.filter(function (e) { return e.id === id; })[0] || null;
+  }
+  app.entityById = entityById;
+
+  app.currentHandles = function () {
+    var e = entityById(app.selectedId);
+    return e ? M.handles(app.doc, e) : [];
+  };
+
+  function handleAt(screenPt) {
+    var hs = app.currentHandles(), best = null, bestD = 17;
+    hs.forEach(function (h) {
+      var p = R.w2s(h.pt);
+      var d = Math.hypot(p.x - screenPt.x, p.y - screenPt.y);
+      if (d < bestD) { bestD = d; best = h; }
+    });
+    return best;
+  }
+
+  /** pick the entity under a point and, if the point is on one of its sides, that side */
+  function selectAt(w) {
+    var e = app.hit(w);
+    app.selectedId = e ? e.id : null;
+    app.selectedVertex = null;
+    app.selectedSide = null;
+    if (e) {
+      var side = M.sideAt(app.doc, e, w, 10 / R.view.s);
+      if (side) { app.selectedSide = { entityId: e.id, index: side.index }; openSideEditor(); }
+      else closeSideEditor();
+      app.prompt(app.describe(e));
+    } else closeSideEditor();
+    refreshSelectionPanel();
+    draw();
+  }
+
+  function pressSelect(screenPt) {
+    var h = handleAt(screenPt);
+    if (h && h.kind === 'mid') {
+      // a midpoint only becomes a new vertex when it is actually dragged,
+      // so a plain tap on a side still selects that side
+      app.pending = { h: h, screen: screenPt };
+      return true;
+    }
+    if (h) {
+      app.drag = { id: app.selectedId, h: h, moved: false };
+      if (h.kind === 'vertex') app.selectedVertex = h.i;
+      app.prompt('اسحب الرأس لتعديل الشكل');
+      draw();
+      return true;
+    }
+    selectAt(R.s2w(screenPt));
+    return true;
+  }
+
+  function movePending(screenPt, w) {
+    if (!app.pending) return false;
+    var d = Math.hypot(screenPt.x - app.pending.screen.x, screenPt.y - app.pending.screen.y);
+    if (d < 7) return true;
+    var e = entityById(app.selectedId);
+    var h = app.pending.h;
+    if (e && M.setHandle(app.doc, e, h, w)) {
+      app.drag = { id: app.selectedId, h: { kind: 'vertex', i: h.i + 1 }, moved: true };
+      app.selectedVertex = h.i + 1;
+      app.pending = null;
+      app.prompt('رأس جديد — اسحبه لمكانه');
+      draw(); updateHud();
+    }
+    return true;
+  }
+
+  function moveHandle(w) {
+    var e = entityById(app.drag.id);
+    if (!e) return;
+    if (M.setHandle(app.doc, e, app.drag.h, w)) {
+      app.drag.moved = true;
+      draw(); updateHud();
+    }
+  }
+
+  function releasePending() {
+    if (!app.pending) return false;
+    var screen = app.pending.screen;
+    app.pending = null;
+    selectAt(R.s2w(screen));
+    return true;
+  }
+
+  function endDrag() {
+    if (app.drag && app.drag.moved) {
+      app.doc.updated_at = new Date().toISOString();
+      app.history.push(app.doc);
+      persist(); refreshExportPreview(); updateHud();
+      if (app.selectedSide) openSideEditor();
+    }
+    app.drag = null;
+  }
+  app.endDrag = endDrag;
+
+  function openSideEditor() {
+    var ss = app.selectedSide;
+    if (!ss) return;
+    var e = entityById(ss.entityId);
+    if (!e) return;
+    var a, b;
+    if (e.type === 'line') { a = e.p1; b = e.p2; }
+    else {
+      var seg = M.polySegments(e).filter(function (x) { return x.i === ss.index; })[0];
+      if (!seg) return;
+      a = seg.a; b = seg.b;
+    }
+    var el = $('sideSheet');
+    if (!el) return;
+    $('sideTitle').textContent = 'الضلع ' + (ss.index + 1) + ' — ' + (e.role === 'plot' ? 'حدود الأرض' : (e.type === 'line' ? 'خط' : 'متعدد'));
+    $('sideLen').value = G.dist(a, b).toFixed(2);
+    $('sideAngle').value = G.bearing(G.sub(b, a), M.effectiveNorth(app.doc)).toFixed(1);
+    el.classList.add('show');
+  }
+  function closeSideEditor() {
+    var el = $('sideSheet');
+    if (el) el.classList.remove('show');
+  }
+  app.openSideEditor = openSideEditor;
+  app.closeSideEditor = closeSideEditor;
+
+  app.applySide = function () {
+    var ss = app.selectedSide;
+    if (!ss) return;
+    var e = entityById(ss.entityId);
+    var len = parseFloat($('sideLen').value);
+    var brg = parseFloat($('sideAngle').value);
+    if (!(len > 0) || isNaN(brg)) { app.toast('اكتب طول واتجاه صحيحين'); return; }
+    if (M.setSide(app.doc, e, ss.index, { length: len, bearing: brg })) {
+      app.doc.updated_at = new Date().toISOString();
+      app.history.push(app.doc); persist(); refreshExportPreview(); updateHud(); draw();
+      openSideEditor();
+      app.toast('الضلع اتظبط: ' + len.toFixed(2) + ' م · ' + brg.toFixed(1) + '°');
+    }
+  };
+
+  app.deleteSelectedVertex = function () {
+    var e = entityById(app.selectedId);
+    if (!e || app.selectedVertex == null) { app.toast('اختار رأس الأول'); return; }
+    if (!M.deleteVertex(app.doc, e, app.selectedVertex)) { app.toast('مينفعش نحذف الرأس ده'); return; }
+    app.selectedVertex = null;
+    app.doc.updated_at = new Date().toISOString();
+    app.history.push(app.doc); persist(); refreshExportPreview(); updateHud(); draw();
+    app.toast('الرأس اتمسح');
+  };
+
+  /* ---------------- layers ---------------- */
+  app.toggleLayer = function (layer, on) {
+    var i = app.hiddenLayers.indexOf(layer);
+    if (on && i >= 0) app.hiddenLayers.splice(i, 1);
+    if (!on && i < 0) app.hiddenLayers.push(layer);
+    app.doc.ui = app.doc.ui || {};
+    app.doc.ui.hidden = app.hiddenLayers.slice();
+    persist(); draw(); renderLayers();
+  };
+
+  function renderLayers() {
+    var pane = $('layersPane');
+    if (!pane) return;
+    var counts = {};
+    app.doc.entities.forEach(function (e) { counts[e.layer || 'lines'] = (counts[e.layer || 'lines'] || 0) + 1; });
+    var rows = Object.keys(M.LAYERS).map(function (k) {
+      var L = M.LAYERS[k];
+      var visible = app.hiddenLayers.indexOf(k) < 0;
+      return '<label class="layerRow"><input type="checkbox" data-layer="' + k + '"' + (visible ? ' checked' : '') + '>' +
+        '<span class="dot" style="background:' + L.color + '"></span>' +
+        '<span class="lname">' + L.name_ar + '</span>' +
+        '<span class="lcount">' + (counts[k] || 0) + '</span></label>';
+    }).join('');
+    pane.innerHTML = '<p class="hint">الطبقات بتتحكم في الإظهار. العناصر المخفية بتفضل محفوظة وبتتصدّر.</p>' +
+      '<div class="layers">' + rows + '</div>' +
+      '<h4>العنصر المحدد</h4>' +
+      '<div class="card small"><div id="selInfo" class="hint">مفيش عنصر محدد</div>' +
+      '<label class="field"><span>الطبقة</span><select id="selLayer">' +
+      Object.keys(M.LAYERS).map(function (k) { return '<option value="' + k + '">' + M.LAYERS[k].name_ar + '</option>'; }).join('') +
+      '</select></label>' +
+      '<div class="row"><button id="btnDelVertex" class="btn ghost small">احذف الرأس المحدد</button>' +
+      '<button id="btnDelEntity" class="btn ghost small">احذف العنصر</button></div></div>';
+    Array.prototype.forEach.call(pane.querySelectorAll('input[data-layer]'), function (cb) {
+      cb.addEventListener('change', function () { app.toggleLayer(cb.dataset.layer, cb.checked); });
+    });
+    $('selLayer').addEventListener('change', function () {
+      var e = entityById(app.selectedId);
+      if (!e) { app.toast('اختار عنصر الأول'); return; }
+      e.layer = $('selLayer').value;
+      app.doc.updated_at = new Date().toISOString();
+      app.history.push(app.doc); persist(); draw(); renderLayers();
+    });
+    $('btnDelVertex').addEventListener('click', app.deleteSelectedVertex);
+    $('btnDelEntity').addEventListener('click', function () { if (app.selectedId) app.removeEntity(app.selectedId); });
+    refreshSelectionPanel();
+  }
+  app.renderLayers = renderLayers;
+
+  function refreshSelectionPanel() {
+    var info = $('selInfo'), sel = $('selLayer');
+    if (!info) return;
+    var e = entityById(app.selectedId);
+    if (!e) { info.textContent = 'مفيش عنصر محدد — اضغط على أي عنصر على اللوحة.'; return; }
+    info.textContent = app.describe(e) + ' · ' + e.id;
+    if (sel) sel.value = e.layer || 'lines';
+  }
+  app.refreshSelectionPanel = refreshSelectionPanel;
 
   /* ---------------- commits / history ---------------- */
   app.commit = function (add, opts) {
@@ -314,7 +540,10 @@
   /* ---------------- small UI helpers ---------------- */
   app.setPreview = function (list) { app.preview = list || []; draw(); };
   app.setRubber = function (r) { app.rubber = r; };
-  app.select = function (id) { app.selectedId = id; draw(); };
+  app.select = function (id) {
+    app.selectedId = id; app.selectedVertex = null; app.selectedSide = null;
+    refreshSelectionPanel(); draw();
+  };
   app.hit = function (w) { return R.hitTest(app.doc, w, 10); };
 
   app.prompt = function (txt) { var el = $('prompt'); if (el) el.textContent = txt || ''; };
@@ -460,6 +689,10 @@
     });
 
     $('numApply').addEventListener('click', function () { app.numeric.apply(); });
+    if ($('sideApply')) $('sideApply').addEventListener('click', function () { app.applySide(); });
+    if ($('sideClose')) $('sideClose').addEventListener('click', function () { app.selectedSide = null; closeSideEditor(); draw(); });
+    if ($('sideLen')) $('sideLen').addEventListener('keydown', function (ev) { if (ev.key === 'Enter') app.applySide(); });
+    if ($('sideAngle')) $('sideAngle').addEventListener('keydown', function (ev) { if (ev.key === 'Enter') app.applySide(); });
     $('numLen').addEventListener('keydown', function (ev) { if (ev.key === 'Enter') app.numeric.apply(); });
     $('numAngle').addEventListener('keydown', function (ev) { if (ev.key === 'Enter') app.numeric.apply(); });
     $('textOk').addEventListener('click', function () { closeTextSheet(true); });

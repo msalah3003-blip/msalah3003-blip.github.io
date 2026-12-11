@@ -178,7 +178,8 @@
       R.drawDimAng(e, col, lw);
     } else if (e.type === 'hatch') {
       ctx.lineWidth = 0.9; ctx.strokeStyle = T.hatch;
-      var segs = G.hatchSegments(e.pts, e.pattern.angle, e.pattern.spacing);
+      var hp = (opts.doc && M.hatchPts) ? M.hatchPts(opts.doc, e) : e.pts;
+      var segs = G.hatchSegments(hp, e.pattern.angle, e.pattern.spacing);
       ctx.beginPath();
       segs.forEach(function (s) {
         var p1 = R.w2s(s[0]), p2 = R.w2s(s[1]);
@@ -340,9 +341,42 @@
     ctx.fillStyle = T.paper; ctx.fillRect(0, 0, sz.w, sz.h);
     if (state.showGrid !== false) R.drawGrid();
 
+    var hidden = state.hiddenLayers || [];
     state.doc.entities.forEach(function (e) {
       if (state.hidden && state.hidden.indexOf(e.id) >= 0) return;
-      R.drawEntity(e, { selected: state.selectedId === e.id });
+      if (e.layer && hidden.indexOf(e.layer) >= 0) return;
+      R.drawEntity(e, { selected: state.selectedId === e.id, doc: state.doc });
+    });
+
+    if (state.selectedSide) {
+      var se = state.doc.entities.filter(function (x) { return x.id === state.selectedSide.entityId; })[0];
+      if (se) {
+        var sgs = (se.type === 'line') ? [{ a: se.p1, b: se.p2 }] : M.polySegments(se).filter(function (x) { return x.i === state.selectedSide.index; });
+        ctx.save();
+        ctx.strokeStyle = T.select; ctx.lineWidth = 3; ctx.globalAlpha = 0.55;
+        sgs.forEach(function (g) {
+          var a = R.w2s(g.a), b = R.w2s(g.b);
+          ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(b.x, b.y); ctx.stroke();
+        });
+        ctx.restore();
+      }
+    }
+
+    (state.handles || []).forEach(function (h) {
+      var p = R.w2s(h.pt);
+      ctx.save();
+      if (h.kind === 'mid') {
+        ctx.fillStyle = 'rgba(255,255,255,0.95)'; ctx.strokeStyle = 'rgba(11,107,203,0.75)'; ctx.lineWidth = 1.2;
+        ctx.beginPath(); ctx.arc(p.x, p.y, 4.5, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+        ctx.fillStyle = 'rgba(11,107,203,0.9)';
+        ctx.fillRect(p.x - 3, p.y - 0.6, 6, 1.2); ctx.fillRect(p.x - 0.6, p.y - 3, 1.2, 6);
+      } else {
+        ctx.fillStyle = '#fff'; ctx.strokeStyle = T.select; ctx.lineWidth = 1.6;
+        ctx.beginPath(); ctx.rect(p.x - 5, p.y - 5, 10, 10); ctx.fill(); ctx.stroke();
+        ctx.fillStyle = T.select;
+        ctx.beginPath(); ctx.rect(p.x - 2, p.y - 2, 4, 4); ctx.fill();
+      }
+      ctx.restore();
     });
 
     (state.preview || []).forEach(function (e) { R.drawEntity(e, { color: T.preview, bold: true }); });

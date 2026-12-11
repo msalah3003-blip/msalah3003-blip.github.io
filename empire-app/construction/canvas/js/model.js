@@ -12,6 +12,7 @@
   var LAYERS = {
     plot: { name_ar: 'حدود الأرض', color: '#0f6b3a', width: 2.4 },
     roads: { name_ar: 'الطرق', color: '#6b7280', width: 1.6 },
+    bldg: { name_ar: 'مبانى', color: '#1d4ed8', width: 1.8 },
     lines: { name_ar: 'خطوط', color: '#1f2937', width: 1.4 },
     dims: { name_ar: 'الأبعاد', color: '#a01a1a', width: 1.1 },
     text: { name_ar: 'نصوص ومناسيب', color: '#1f4d3a', width: 1.1 },
@@ -107,6 +108,9 @@
   }
   function roadEntities(doc) {
     return doc.entities.filter(function (e) { return e.type === 'polyline' && e.role === 'road'; });
+  }
+  function buildingEntities(doc) {
+    return doc.entities.filter(function (e) { return e.type === 'polyline' && e.role === 'building'; });
   }
   function levelEntities(doc) {
     return doc.entities.filter(function (e) { return e.type === 'text' && e.kind === 'level'; });
@@ -221,6 +225,21 @@
     });
   }
 
+  function deriveBuildings(doc) {
+    return buildingEntities(doc).map(function (e) {
+      var area = Math.abs(G.polygonArea(e.pts));
+      return {
+        entity_id: e.id,
+        name: f(e.name || 'مبنى', null, 'drawn:' + e.id, 'drawn'),
+        footprint: f(e.pts.map(function (p) { return { x: +p.x.toFixed(3), y: +p.y.toFixed(3) }; }), 'm', 'drawn:' + e.id, 'drawn'),
+        area_m2: f(+area.toFixed(2), 'm2', 'computed:shoelace(' + e.id + ')'),
+        perimeter_m: f(+G.polygonPerimeter(e.pts, true).toFixed(2), 'm', 'computed:perimeter(' + e.id + ')'),
+        floors: f(null, null, 'missing:' + e.id + '.floors', 'unread', 'عدد الأدوار مش متسجل'),
+        height_m: f(null, 'm', 'missing:' + e.id + '.height', 'unread', 'ارتفاع المبنى مش متسجل')
+      };
+    });
+  }
+
   function deriveLevels(doc) {
     return levelEntities(doc).map(function (e) {
       return {
@@ -256,6 +275,7 @@
     var plot = derivePlot(doc);
     var roads = deriveRoads(doc);
     var levels = deriveLevels(doc);
+    var buildings = deriveBuildings(doc);
     var north = northEntity(doc);
 
     var unresolved = [];
@@ -274,6 +294,7 @@
       if (r.width_m.status === 'unread') unresolved.push({ field: 'roads[' + r.entity_id + '].width_m', reason: 'عرض الطريق مش متحدد', status: 'unread' });
     });
     ['setbacks', 'building_ratio', 'far', 'entrance', 'neighbor', 'main_street', 'traffic_calming', 'project_type', 'building_program']
+      .concat(buildings.length ? ['buildings.floors', 'buildings.height_m'] : [])
       .forEach(function (k) {
         unresolved.push({
           field: 'project.' + k, reason: 'مش على اللوحة: محتاج يتقرأ من ملف أو يدخله المستخدم ويأكده', status: 'unread'
@@ -297,6 +318,7 @@
       },
       plot: plot,
       roads: roads,
+      buildings: buildings,
       levels: levels,
       other_entities: deriveEntities(doc).filter(function (e) { return e.type !== 'polyline' || e.role !== 'plot'; }),
       counts: {
@@ -312,6 +334,134 @@
       notes: opts.notes || []
     };
     return out;
+  }
+
+
+  /* ---------- editing: handles, vertex moves, side values ---------- */
+  /** boundary points of a hatch follow its source polyline when it still exists */
+  function hatchPts(doc, e) {
+    if (e.src_id) {
+      var src = doc.entities.filter(function (x) { return x.id === e.src_id; })[0];
+      if (src && src.pts) return src.pts;
+    }
+    return e.pts;
+  }
+
+  /** draggable handles for an entity: {pt, kind:'vertex'|'mid'|'radius'|'offset', i} */
+  function handles(doc, e) {
+    var out = [];
+    if (!e) return out;
+    if (e.type === 'line') {
+      out.push({ pt: e.p1, kind: 'vertex', i: 0 }, { pt: e.p2, kind: 'vertex', i: 1 });
+    } else if (e.type === 'polyline') {
+      e.pts.forEach(function (p, i) { out.push({ pt: p, kind: 'vertex', i: i }); });
+      polySegments(e).forEach(function (s, i) {
+        out.push({ pt: G.lerp(s.a, s.b, 0.5), kind: 'mid', i: i });
+      });
+    } else if (e.type === 'circle' || e.type === 'arc') {
+      out.push({ pt: e.c, kind: 'vertex', i: 0 });
+      out.push({ pt: { x: e.c.x + e.r, y: e.c.y }, kind: 'radius', i: 1 });
+    } else if (e.type === 'text' || e.type === 'north') {
+      out.push({ pt: e.p, kind: 'vertex', i: 0 });
+    } else if (e.type === 'dimlin') {
+      var dir = G.norm(G.sub(e.p2, e.p1)), n = G.perp(dir);
+      out.push({ pt: e.p1, kind: 'vertex', i: 0 }, { pt: e.p2, kind: 'vertex', i: 1 });
+      out.push({ pt: G.add(G.lerp(e.p1, e.p2, 0.5), G.mul(n, e.off)), kind: 'offset', i: 2 });
+    } else if (e.type === 'dimang') {
+      out.push({ pt: e.v, kind: 'vertex', i: 0 }, { pt: e.p1, kind: 'vertex', i: 1 }, { pt: e.p2, kind: 'vertex', i: 2 });
+    }
+    return out;
+  }
+
+  /** move one handle; returns true when the entity changed */
+  function setHandle(doc, e, h, pt) {
+    if (!e) return false;
+    if (e.type === 'line') {
+      if (h.kind !== 'vertex') return false;
+      if (h.i === 0) e.p1 = G.clone(pt); else e.p2 = G.clone(pt);
+      return true;
+    }
+    if (e.type === 'polyline') {
+      if (h.kind === 'vertex') { e.pts[h.i] = G.clone(pt); return true; }
+      if (h.kind === 'mid') { e.pts.splice(h.i + 1, 0, G.clone(pt)); return true; }
+      return false;
+    }
+    if (e.type === 'circle') {
+      if (h.kind === 'vertex') { e.c = G.clone(pt); return true; }
+      if (h.kind === 'radius') { e.r = Math.max(0.02, G.dist(e.c, pt)); return true; }
+      return false;
+    }
+    if (e.type === 'arc') {
+      if (h.kind === 'vertex') { e.c = G.clone(pt); return true; }
+      if (h.kind === 'radius') { e.r = Math.max(0.02, G.dist(e.c, pt)); return true; }
+      return false;
+    }
+    if (e.type === 'text' || e.type === 'north') {
+      e.p = G.clone(pt); return true;
+    }
+    if (e.type === 'dimlin') {
+      if (h.kind === 'vertex') { if (h.i === 0) e.p1 = G.clone(pt); else e.p2 = G.clone(pt); return true; }
+      if (h.kind === 'offset') {
+        var dir2 = G.norm(G.sub(e.p2, e.p1)), n2 = G.perp(dir2);
+        e.off = G.dot(G.sub(pt, e.p1), n2);
+        return true;
+      }
+      return false;
+    }
+    if (e.type === 'dimang') {
+      if (h.i === 0) e.v = G.clone(pt); else if (h.i === 1) e.p1 = G.clone(pt); else e.p2 = G.clone(pt);
+      return true;
+    }
+    return false;
+  }
+
+  function deleteVertex(doc, e, i) {
+    if (!e || e.type !== 'polyline') return false;
+    if (e.pts.length <= (e.role === 'plot' ? 3 : 2)) return false;
+    e.pts.splice(i, 1);
+    return true;
+  }
+
+  /** set a side's length and bearing (degrees from north); keeps the first vertex fixed */
+  function setSide(doc, e, index, cfg) {
+    if (!e) return false;
+    var a, b;
+    if (e.type === 'line') { a = e.p1; b = e.p2; }
+    else if (e.type === 'polyline') {
+      var segs = polySegments(e);
+      var s = segs[index];
+      if (!s) return false;
+      a = s.a; b = s.b;
+    } else return false;
+    var v = G.sub(b, a);
+    var length = typeof cfg.length === 'number' && cfg.length > 0 ? cfg.length : G.len(v);
+    var brg = typeof cfg.bearing === 'number' ? cfg.bearing : G.bearing(v, effectiveNorth(doc));
+    var delta = G.fromBearing(length, brg, effectiveNorth(doc));
+    var np = G.add(a, delta);
+    if (e.type === 'line') e.p2 = np;
+    else {
+      var segs2 = polySegments(e);
+      var i2 = segs2[index];
+      // which endpoint of the segment is the "second" vertex in the ring?
+      var n = e.pts.length;
+      var target = (i2.i + 1) % n;
+      e.pts[target] = np;
+    }
+    return true;
+  }
+
+  /** the side (segment) nearest a point, for selecting a side of a plot */
+  function sideAt(doc, e, pt, tolM) {
+    if (!e) return null;
+    if (e.type === 'line') return { index: 0, dist: G.distPointSeg(pt, e.p1, e.p2) };
+    if (e.type !== 'polyline') return null;
+    var segs = polySegments(e), best = null;
+    segs.forEach(function (s) {
+      var d = G.distPointSeg(pt, s.a, s.b);
+      if (!best || d < best.dist) best = { index: s.i, dist: d, a: s.a, b: s.b };
+    });
+    if (best && tolM && best.dist > tolM) return null;
+    return best;
   }
 
   /* ---------- undo history ---------- */
@@ -347,7 +497,9 @@
     effectiveNorth: effectiveNorth, roadEntities: roadEntities, levelEntities: levelEntities,
     polySegments: polySegments, entitySegments: entitySegments,
     derivePlot: derivePlot, deriveRoads: deriveRoads, deriveLevels: deriveLevels,
-    deriveEntities: deriveEntities, projectInputs: projectInputs, History: History, f: f
+    deriveEntities: deriveEntities, projectInputs: projectInputs, History: History, f: f,
+    hatchPts: hatchPts, handles: handles, buildingEntities: buildingEntities, deriveBuildings: deriveBuildings, setHandle: setHandle, deleteVertex: deleteVertex,
+    setSide: setSide, sideAt: sideAt
   };
   global.Model = api;
   if (typeof module !== 'undefined' && module.exports) module.exports = api;

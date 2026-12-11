@@ -6,7 +6,6 @@
 <meta name="theme-color" content="#0f2a22">
 <title>مدخلات المشروع — لوحة الرسم · المنشآت</title>
 <link rel="stylesheet" href="app.css">
-<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3196295792867801" crossorigin="anonymous"></script>
 </head>
 <body>
 
@@ -61,6 +60,19 @@
   </div>
 </div>
 
+<!-- side editor: exact length + bearing for the selected side -->
+<div id="sideSheet" class="sheet small side">
+  <h3 id="sideTitle">الضلع</h3>
+  <div class="row2">
+    <label class="field"><span>الطول (م)</span><input id="sideLen" dir="ltr" inputmode="decimal"></label>
+    <label class="field"><span>الاتجاه (درجة من الشمال)</span><input id="sideAngle" dir="ltr" inputmode="decimal"></label>
+  </div>
+  <div class="row">
+    <button id="sideApply" class="btn">طبّق على الضلع</button>
+    <button id="sideClose" class="btn ghost">إغلاق</button>
+  </div>
+</div>
+
 <!-- main sheet -->
 <div id="sheetMain" class="sheet">
   <div class="sheethead">
@@ -70,6 +82,7 @@
   <div class="tabs">
     <button class="tab on" data-tab="proj">المشروع</button>
     <button class="tab" data-tab="export">التصدير</button>
+    <button class="tab" data-tab="layers">الطبقات</button>
     <button class="tab" data-tab="intake">المدخلات</button>
     <button class="tab" data-tab="help">مساعدة</button>
   </div>
@@ -102,6 +115,10 @@
       <pre id="exportPreview" dir="ltr"></pre>
     </section>
 
+    <section class="tabpane" data-pane="layers">
+      <div id="layersPane"></div>
+    </section>
+
     <section class="tabpane" data-pane="intake">
       <div id="intakePane"></div>
       <label class="btn ghost file wide">ارفع ملف (DXF / DWG / PDF / DOCX / XLSX / CSV / صورة)<input id="intakeFile" type="file" hidden></label>
@@ -114,12 +131,15 @@
         <li>إزاحة، تشذيب (خطوط ومتعددات)، بُعد خطي وزاوي، نص، منسوب، تظليل، سهم شمال.</li>
         <li>سناب: نهايات، منتصفات، تقاطعات، شبكة. أورثو، شبكة، تراجع/إعادة، زوم وسحب بإصبعين.</li>
         <li>إدخال رقمي: طول + اتجاه بالدرجات من الشمال، بدل الرسم بالإصبع.</li>
+        <li><b>تعديل بعد الرسم</b>: أداة «تحديد» بتطلع مربعات على الرؤوس — اسحب أي رأس، اسحب النقطة الوسطى عشان تضيف رأس،
+          واضغط على أي ضلع عشان تكتب طوله واتجاهه بالأرقام.</li>
+        <li>طبقات: أرض، طريق، مبانى، مناسيب، خطوط، أبعاد، تظليل — بإظهار/إخفاء.</li>
         <li>تصدير معطيات المشروع (JSON) + الرسمة (JSON) + DXF.</li>
       </ul>
       <h4>إيه اللي لسه</h4>
       <ul>
         <li>قراءة الملفات والصور والخرايط (شوف تبويب المدخلات).</li>
-        <li>تعديل عنصر بعد رسمه (سحب الرؤوس)، وطبقات، وطباعة.</li>
+        <li>طباعة ومقياس طباعة حقيقي، وقراءة الملفات (DXF بعد كده الصور).</li>
         <li>تشذيب الدواير والأقواس.</li>
       </ul>
       <p class="hint">القياسات كلها بالمتر. المساحة محسوبة من الشكل (shoelace) — مش من مستند.</p>
