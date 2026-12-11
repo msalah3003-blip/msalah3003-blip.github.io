@@ -6,7 +6,6 @@
 <meta name="theme-color" content="#0f2a22">
 <title>مدخلات المشروع — لوحة الرسم · المنشآت</title>
 <link rel="stylesheet" href="app.css">
-<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3196295792867801" crossorigin="anonymous"></script>
 </head>
 <body>
 
@@ -39,6 +38,13 @@
     <span id="numAngleWrap" class="numfield"><input id="numAngle" dir="ltr" inputmode="decimal" placeholder="°"><i>°</i></span>
     <button id="numApply" class="btn small">تثبيت</button>
   </div>
+  <div id="sideSheet" class="sidebar">
+    <span id="sideTitle" class="sbtitle">الضلع</span>
+    <label class="sbfield">طول<input id="sideLen" dir="ltr" inputmode="decimal"></label>
+    <label class="sbfield">اتجاه<input id="sideAngle" dir="ltr" inputmode="decimal"></label>
+    <button id="sideApply" class="sbbtn">طبّق</button>
+    <button id="sideClose" class="sbclose" aria-label="إغلاق">✕</button>
+  </div>
   <div id="toast"></div>
 </div>
 
@@ -58,19 +64,6 @@
   <div class="row">
     <button id="textOk" class="btn">تم</button>
     <button id="textCancel" class="btn ghost">إلغاء</button>
-  </div>
-</div>
-
-<!-- side editor: exact length + bearing for the selected side -->
-<div id="sideSheet" class="sheet small side">
-  <h3 id="sideTitle">الضلع</h3>
-  <div class="row2">
-    <label class="field"><span>الطول (م)</span><input id="sideLen" dir="ltr" inputmode="decimal"></label>
-    <label class="field"><span>الاتجاه (درجة من الشمال)</span><input id="sideAngle" dir="ltr" inputmode="decimal"></label>
-  </div>
-  <div class="row">
-    <button id="sideApply" class="btn">طبّق على الضلع</button>
-    <button id="sideClose" class="btn ghost">إغلاق</button>
   </div>
 </div>
 
@@ -153,6 +146,7 @@
 <script src="js/model.js"></script>
 <script src="js/render.js"></script>
 <script src="js/exporters.js"></script>
+<script src="js/dxf.js"></script>
 <script src="js/tools.js"></script>
 <script src="js/app.js"></script>
 <script src="js/intake.js"></script>

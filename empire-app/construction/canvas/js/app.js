@@ -383,7 +383,8 @@
     if (app.drag && app.drag.moved) {
       app.doc.updated_at = new Date().toISOString();
       app.history.push(app.doc);
-      persist(); refreshExportPreview(); updateHud();
+      persist(); refreshExportPreview(); updateHud(); refreshSelectionPanel();
+      var se = entityById(app.selectedId); if (se) app.prompt(app.describe(se));
       if (app.selectedSide) openSideEditor();
     }
     app.drag = null;
@@ -404,7 +405,7 @@
     }
     var el = $('sideSheet');
     if (!el) return;
-    $('sideTitle').textContent = 'الضلع ' + (ss.index + 1) + ' — ' + (e.role === 'plot' ? 'حدود الأرض' : (e.type === 'line' ? 'خط' : 'متعدد'));
+    $('sideTitle').textContent = 'ضلع ' + (ss.index + 1) + ' · ' + (e.role === 'plot' ? 'حدود الأرض' : (e.type === 'line' ? 'خط' : 'متعدد'));
     $('sideLen').value = G.dist(a, b).toFixed(2);
     $('sideAngle').value = G.bearing(G.sub(b, a), M.effectiveNorth(app.doc)).toFixed(1);
     el.classList.add('show');
@@ -426,6 +427,8 @@
     if (M.setSide(app.doc, e, ss.index, { length: len, bearing: brg })) {
       app.doc.updated_at = new Date().toISOString();
       app.history.push(app.doc); persist(); refreshExportPreview(); updateHud(); draw();
+      refreshSelectionPanel();
+      var se2 = entityById(app.selectedId); if (se2) app.prompt(app.describe(se2));
       openSideEditor();
       app.toast('الضلع اتظبط: ' + len.toFixed(2) + ' م · ' + brg.toFixed(1) + '°');
     }
@@ -438,6 +441,8 @@
     app.selectedVertex = null;
     app.doc.updated_at = new Date().toISOString();
     app.history.push(app.doc); persist(); refreshExportPreview(); updateHud(); draw();
+    refreshSelectionPanel();
+    var se3 = entityById(app.selectedId); if (se3) app.prompt(app.describe(se3));
     app.toast('الرأس اتمسح');
   };
 
@@ -510,7 +515,8 @@
     app.doc.updated_at = new Date().toISOString();
     app.history.push(app.doc);
     persist();
-    draw(); updateHud(); refreshExportPreview();
+    draw(); updateHud(); refreshExportPreview(); refreshSelectionPanel();
+    if (app.renderLayers) app.renderLayers();
   };
 
   app.removeEntity = function (id) {
@@ -525,11 +531,13 @@
     var d = app.history.undo();
     if (!d) { app.toast('مفيش خطوة للتراجع'); return; }
     app.doc = d; app.tools.cancel(); persist(); draw(); updateHud(); refreshExportPreview();
+    if (app.renderLayers) app.renderLayers();
   }
   function redo() {
     var d = app.history.redo();
     if (!d) { app.toast('مفيش خطوة للإعادة'); return; }
     app.doc = d; app.tools.cancel(); persist(); draw(); updateHud(); refreshExportPreview();
+    if (app.renderLayers) app.renderLayers();
   }
   app.undo = undo; app.redo = redo;
 
