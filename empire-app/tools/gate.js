@@ -13,7 +13,7 @@
  */
 
 const FEED = "https://msalah3003-blip.github.io/empire-app/data/compliance.json";
-export const GATE_VERSION = "2026-12-11.6";
+export const GATE_VERSION = "2026-12-11.7";
 const FEED_TTL_MS = 60 * 1000;   // a corrected rule must reach the next post, not the next five minutes
 const SIMILARITY_THRESHOLD = 0.55;
 const CORPUS_POSTS = 10;
@@ -313,6 +313,8 @@ export function gateResponse(v, extraHeaders = {}) {
     findings: v.findings,
     manual_rules: v.manual_rules,
     rules_total: v.rules_total,
+    rules_of: v.rules_generated_at || null,
+    gate_version: v.gate_version || GATE_VERSION,
     checked_at: v.checked_at,
     error: v.error || null,
   };
