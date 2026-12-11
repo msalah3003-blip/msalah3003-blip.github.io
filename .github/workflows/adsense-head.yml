@@ -6,6 +6,10 @@ name: adsense head
 # (so new pages are born with it) and it inserts it into any page that is missing
 # it. Pages that already have it are left untouched, so the job settles after one
 # pass. Ownership-verification pages and redirect stubs are skipped on purpose.
+#
+# A commit made with GITHUB_TOKEN does not trigger the Pages deployment on its
+# own, so the last step asks for the build explicitly and waits for it to report
+# "built". Without it the files change and the served page stays stale.
 
 on:
   push:
@@ -14,6 +18,8 @@ on:
 
 permissions:
   contents: write
+  actions: write
+  pages: write
 
 concurrency:
   group: adsense-head
@@ -55,8 +61,6 @@ jobs:
                   open(p, 'w', encoding='utf-8').write(s)
                   changed.append(p)
           print('pages changed:', len(changed))
-          for p in changed[:5]:
-              print('  ', p)
           PY
 
       - name: Commit
@@ -70,3 +74,24 @@ jobs:
           git add -A
           git commit -m "adsense: add the AdSense loader to every page head"
           git push
+
+      - name: Ask Pages to build and wait for it
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -uo pipefail
+          if [ -f .github/workflows/pages.yml ]; then
+            gh workflow run pages.yml --repo "$GITHUB_REPOSITORY" && echo "dispatched pages.yml"
+            exit 0
+          fi
+          curl -sS -X POST -H "Authorization: Bearer $GH_TOKEN" -H "Accept: application/vnd.github+json" \
+            "https://api.github.com/repos/$GITHUB_REPOSITORY/pages/builds" > /dev/null || true
+          for i in $(seq 1 30); do
+            st=$(curl -sS -H "Authorization: Bearer $GH_TOKEN" -H "Accept: application/vnd.github+json" \
+              "https://api.github.com/repos/$GITHUB_REPOSITORY/pages/builds/latest" \
+              | python3 -c 'import sys,json; print(json.load(sys.stdin).get("status",""))' 2>/dev/null || true)
+            echo "build status: $st"
+            [ "$st" = "built" ] && exit 0
+            sleep 10
+          done
+          echo "::warning::the Pages build did not report built within 5 minutes"
