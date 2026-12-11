@@ -49,8 +49,10 @@ def card(p):
     if rows:
         details = ('<details><summary>%d موضوعًا في آخر قراءة</summary><ul>%s</ul></details>'
                    % (n, "".join("<li><bdi dir=\"ltr\">%s</bdi></li>" % esc(t) for t in rows[:6])))
-    # the ad container id on the live page is not derivable from the property (it is an ad-unit id, not
-    # a hash of the url or the slug), so this generator emits a stable id per slug instead of guessing
+    # TODO: ad container ids are placeholder — replace with the real unit ids before AdSense serves.
+    # The live page's ids are not derivable from the property (not md5/sha1/sha256 of the url or the
+    # slug): they are ad-unit ids from an outside source. A slot with an id no unit owns stays empty,
+    # which is what it does today, so this is a placeholder and not a guess dressed as an answer.
     slot = ("<div dir=\"ltr\" style=\"text-align:center;margin:16px auto 18px;max-width:728px;\">"
             "<div id=\"container-%s\"></div></div>" % hashlib.md5((p.get("slug") or "").encode()).hexdigest())
     return ('<article class="pcard"><h3><a href="%s"><bdi dir="ltr">%s</bdi></a></h3>'
