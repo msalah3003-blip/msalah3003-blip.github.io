@@ -15,11 +15,14 @@ import json, re, sys, unicodedata, argparse, os, time, urllib.request
 
 AUTO_KINDS = {"dup_text","ad_density","affiliate_density","link_spam","clickbait","engagement_bait",
               "ai_disclosure","public_domain","prohibited_content","quality_low",
-              "copyright_claim","self_click"}
+              "copyright_claim","self_click","link_flood","reward_bait","foreign_link_promise"}
+OWNED_HOSTS = ("blogspot.com","msalah3003-blip.github.io","facebook.com","fb.com","t.me",
+               "telegram.me","bsky.app","youtube.com","instagram.com","threads.net")
+CLICK_CMD = ["اضغط هنا","اضغط","click here","click now","سجل هنا","sign up here","claim now"]
 PROHIBITED = ["porn","xxx","torrent","pirat","casino","betting","escort","nude","sex video",
               "اباحي","إباحي","عاري","مراهنات","كازينو","تورنت","مقامرة"]
 BAIT = ["اشترك","لايك","subscribe","like and share","share and win","comment below"]
-PROMISE = ["هتقبض","مليون","مضمون","free money","guaranteed","secret"]
+PROMISE = ["هتقبض","مليون","مضمون","free money","guaranteed","secret","اربح","مجانا","1000 دولار"]
 
 def norm(t):
     t = re.sub(r"(?s)<[^>]+>", " ", t or "")
@@ -49,7 +52,8 @@ def run(rules_doc, draft, corpus=None):
     findings, manual, unverified = [], [], []
     plat = (draft.get("platform") or "").lower()
     # Our own web pages: Google Search and AdSense rules govern the page whatever the host is.
-    WEB_OWN = ("blogger", "wordpress", "github", "site")
+    WEB_OWN = ("blogger", "wordpress", "github", "site", "facebook", "telegram", "bluesky")
+    SOCIAL = ("facebook", "telegram", "bluesky")
     words = len(norm(draft.get("body","")).split())
     title = draft.get("title") or ""
     body = draft.get("body") or ""
@@ -100,6 +104,8 @@ def run(rules_doc, draft, corpus=None):
             if hit:
                 level = r["severity"]; why = "كلمات محتوى ممنوع: " + ", ".join(hit[:3])
         elif kind == "quality_low":
+            if plat in SOCIAL:
+                manual.append(r["id"]); continue
             if words and words < p.get("min_words", 800):
                 level = r["severity"]; why = "%d كلمة" % words
         elif kind == "bulk_generated":
@@ -111,6 +117,19 @@ def run(rules_doc, draft, corpus=None):
         elif kind == "self_click":
             if draft.get("self_click"):
                 level = r["severity"]; why = "نقر ذاتي معلن"
+        elif kind == "link_flood":
+            cap = p.get("max_links_per_post", 3)
+            if len(links) > cap:
+                level = r["severity"]; why = "%d رابط في البوست (الحد %d)" % (len(links), cap)
+        elif kind == "reward_bait":
+            hit = [b for b in PROMISE if b in text] + [b for b in BAIT if b in text]
+            if hit:
+                level = r["severity"]; why = "وعد بكسب أو طلب تفاعل: " + ", ".join(sorted(set(hit))[:4])
+        elif kind == "foreign_link_promise":
+            foreign = [l for l in links if not any(h in l for h in OWNED_HOSTS)]
+            cmd = [c for c in CLICK_CMD if c in text]
+            if foreign and cmd:
+                level = r["severity"]; why = "%d رابط خارج نطاقاتنا مع صيغة «%s»" % (len(foreign), cmd[0])
         if level:
             findings.append({"rule_id": r["id"], "level": level, "category": r.get("category"),
                              "why_ar": why, "title_ar": r.get("title_ar"),
