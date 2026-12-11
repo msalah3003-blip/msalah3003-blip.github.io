@@ -1,0 +1,144 @@
+name: adsense head
+
+# Every page must carry the AdSense loader in its head, or Google reads a page
+# with no ad client on it. The pages are hand-copied from .github/page-skeleton.html,
+# so this job does two things on each push: it keeps the loader in the skeleton
+# (so new pages are born with it) and it inserts it into any page that is missing
+# it. Pages that already have it are left untouched, so the job settles after one
+# pass.
+#
+# Pages that are not made for people are not made for ads. Files that are not pages at
+# all (fragments under _src/, scratch bodies under data/tmp/) are skipped by path.: anything carrying a
+# noindex robots meta is skipped, and so is every path in SKIP_PATHS. The two
+# portfolio case studies are noindex drafts that are not linked or published, so
+# they stay out of the sweep for good (a list in this file, not a manual edit).
+# Ownership-verification pages and redirect stubs are skipped on purpose.
+#
+# A commit made with GITHUB_TOKEN does not trigger the Pages deployment on its
+# own, so the last step asks for the build explicitly and waits for it to report
+# "built". Without it the files change and the served page stays stale.
+#
+# The commit step rebases and retries: this job pushes into a repo that other
+# publishers push to, and a bare `git push` lost the race four times on 11 Dec
+# ("! [rejected] main -> main (fetch first)").
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  actions: write
+  pages: write
+
+concurrency:
+  group: adsense-head
+  cancel-in-progress: false
+
+jobs:
+  inject:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Put the loader in every page head
+        run: |
+          python3 - <<'PY'
+          import os
+          SNIP = ('<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js'
+                  '?client=ca-pub-3196295792867801" crossorigin="anonymous"></script>')
+          # Paths that never take an ad, checked from the repo root, with a trailing slash.
+          SKIP_PATHS = (
+              'portfolio/case-garage/',
+              'portfolio/case-villa/',
+              # files that are not pages: fragments and scratch bodies
+              'ai-sehha/_src/',
+              'data/tmp/',
+          )
+          changed, skipped_path, skipped_noindex = [], 0, 0
+          for root, dirs, files in os.walk('.'):
+              if '.git' in root.split(os.sep):
+                  continue
+              for f in files:
+                  if not f.endswith('.html'):
+                      continue
+                  if f.startswith('google'):
+                      continue
+                  p = os.path.join(root, f)
+                  rel = os.path.relpath(p, '.').replace(os.sep, '/')
+                  if any(rel.startswith(x) for x in SKIP_PATHS):
+                      skipped_path += 1
+                      continue
+                  try:
+                      s = open(p, encoding='utf-8').read()
+                  except Exception:
+                      continue
+                  if 'adsbygoogle.js' in s:
+                      continue
+                  low = s.lower()
+                  if 'noindex' in low:
+                      skipped_noindex += 1
+                      continue
+                  if 'http-equiv="refresh"' in s or "http-equiv='refresh'" in s:
+                      continue
+                  if '</head>' not in s:
+                      continue
+                  s = s.replace('</head>', SNIP + '\n</head>', 1)
+                  open(p, 'w', encoding='utf-8').write(s)
+                  changed.append(rel)
+          print('pages changed:', len(changed))
+          for c in changed[:40]:
+              print('  +', c)
+          print('skipped: %d on SKIP_PATHS, %d noindex' % (skipped_path, skipped_noindex))
+          PY
+
+      - name: Commit
+        run: |
+          set -uo pipefail
+          if git diff --quiet; then
+            echo "nothing to change"
+            exit 0
+          fi
+          git config user.name "one-world publisher"
+          git config user.email "publisher@users.noreply.github.com"
+          git add -A
+          git commit -m "adsense: add the AdSense loader to every page head"
+          for i in 1 2 3 4 5; do
+            if git push origin HEAD:main; then
+              echo "pushed on attempt $i"
+              exit 0
+            fi
+            echo "push rejected, rebasing on the remote (attempt $i)"
+            git pull --rebase --autostash origin main || { echo "::error::rebase conflict, a human has to look"; exit 1; }
+            if [ -z "$(git rev-list origin/main..HEAD)" ]; then
+              echo "nothing left to push after the rebase"
+              exit 0
+            fi
+            sleep 5
+          done
+          echo "::error::could not push after 5 attempts"
+          exit 1
+
+      - name: Ask Pages to build and wait for it
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -uo pipefail
+          if [ -f .github/workflows/pages.yml ]; then
+            gh workflow run pages.yml --repo "$GITHUB_REPOSITORY" && echo "dispatched pages.yml"
+            exit 0
+          fi
+          curl -sS -X POST -H "Authorization: Bearer $GH_TOKEN" -H "Accept: application/vnd.github+json" \
+            "https://api.github.com/repos/$GITHUB_REPOSITORY/pages/builds" > /dev/null || true
+          for i in $(seq 1 30); do
+            st=$(curl -sS -H "Authorization: Bearer $GH_TOKEN" -H "Accept: application/vnd.github+json" \
+              "https://api.github.com/repos/$GITHUB_REPOSITORY/pages/builds/latest" \
+              | python3 -c 'import sys,json; print(json.load(sys.stdin).get("status",""))' 2>/dev/null || true)
+            echo "build status: $st"
+            [ "$st" = "built" ] && exit 0
+            sleep 10
+          done
+          echo "::warning::the Pages build did not report built within 5 minutes"

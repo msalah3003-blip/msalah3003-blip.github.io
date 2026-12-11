@@ -1,6 +1,20 @@
 {
  "schema": "empire.ops.pending/1",
  "note_ar": "أعمال مؤجلة بحالة واضحة: إيه اللي مستني إيه. مفيش أرقام حساب هنا.",
- "items": [],
- "updated_at": "2026-12-11T21:13:34Z"
+ "items": [
+  {
+   "id": "adsense-head-workflow-token",
+   "state": "waiting",
+   "title_ar": "الموافقة على تعديل ووركفلو adsense head أو إيقافه",
+   "why_ar": "الووركفلو .github/workflows/adsense-head.yml بيحط سكربت أدسنس على كل صفحة html في الريبو، وفشل 4 مرات الليلة لأن git push اترفض (fetch first). تعديله أو إيقافه محتاج توكن فيه صلاحية workflow، والتوكن اللي بنشر بيه بيرجع 403 Resource not accessible by personal access token. النسخة المصححة جاهزة في empire-app/ops/workflows/adsense-head.fixed.yml.",
+   "needs_ar": "موافقة محمد على واحد من اتنين: (أ) توكن بصلاحية workflow يتنفذ بيه التعديل، (ب) تعديل الملف من واجهة GitHub.",
+   "evidence": [
+    "commit fca3849f (marker stop-gap on the two portfolio drafts)",
+    "workflow run 48878822652 log: ! [rejected] main -> main (fetch first)",
+    "GET /actions/workflows/adsense-head.yml/disable -> 403"
+   ],
+   "added_at": "2026-12-11T21:28:49Z"
+  }
+ ],
+ "updated_at": "2026-12-11T21:28:49Z"
 }
