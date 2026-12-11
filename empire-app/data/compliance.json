@@ -1,6 +1,6 @@
 {
  "schema": "empire.compliance/1",
- "generated_at": "2026-12-11T08:42:25+0200",
+ "generated_at": "2026-12-11T08:43:01+0200",
  "feed": "https://msalah3003-blip.github.io/empire-app/data/compliance.json",
  "note_ar": "سجل القوانين والالتزام. الحسابات بالاسم مش في الملف العام ده (زي ملف السجل): الملف بيحمل عدد الحسابات لكل منصة وتغطية القواعد، والقائمة الكاملة في شاشة الملف الخاصة. كل قاعدة هنا مقروءة من صفحة المنصة نفسها النهاردة، ومعاها رابطها ووقت قراءتها ونص مقتطف منها. أي قاعدة مش مقروءة من المصدر بتتكتب «غير متحقق» ومابتوقفش نشر. الفحص بيرجع block/warn/pass، ولما ميقدرش يفحص قاعدة بيقول manual مش pass.",
  "method_ar": "القراءة بطلبات HTTP عادية بوكيل متصفح، الصفحة بتتحفظ ونصها بيتقرأ، والمقتطف بيتقص من الصفحة نفسها بالسكربت. الصفحات المحجوبة (400/403) مسجلة بحالتها وسببها ومش مستنتج منها أي قاعدة.",
@@ -17,23 +17,23 @@
   "read_at": "2026-12-09T01:56:12+00:00"
  },
  "counts": {
-  "sources_read": 22,
+  "sources_read": 23,
   "sources_stale": 0,
   "sources_dropped": 0,
-  "sources_unverified": 13,
+  "sources_unverified": 12,
   "laws": 2,
   "policy_notes": 3,
   "decisions": 1,
-  "rules": 32,
-  "rules_verified": 32,
+  "rules": 34,
+  "rules_verified": 34,
   "rules_stale_in_force": 0,
   "rules_not_enforced": 0,
   "rules_auto": 21,
-  "rules_manual": 11,
+  "rules_manual": 13,
   "platforms": 19,
-  "platforms_verified": 14,
+  "platforms_verified": 15,
   "assets": 60,
-  "assets_unverified_coverage": 15,
+  "assets_unverified_coverage": 14,
   "risks_block": 6,
   "risks_warn": 0,
   "posts_checked": 114
@@ -542,18 +542,6 @@
    "reason": "في المتصفح الحقيقي الرابط بيحوّل على transparency.meta.com/policies/community-standards — صفحة فهرس بتقول إن القواعد بتنطبق على إنستجرام، بس مفيش بند تشغيلي اتقرا منها لسه"
   },
   {
-   "id": "x_rules",
-   "platform": "x",
-   "url": "https://help.x.com/en/rules-and-policies/x-rules",
-   "final_url": "https://help.x.com/en/rules-and-policies",
-   "http": 403,
-   "read_at": "2026-12-11T07:11:35+0200",
-   "chars": 0,
-   "sha256": null,
-   "state": "unverified",
-   "reason": "HTTP 403 to a plain fetch, twice"
-  },
-  {
    "id": "pinterest_community",
    "platform": "pinterest",
    "url": "https://policy.pinterest.com/en/community-guidelines",
@@ -729,6 +717,25 @@
    "enforcing": true,
    "read_how": "browser",
    "reason": null
+  },
+  {
+   "id": "x_rules",
+   "platform": "x",
+   "url": "https://help.x.com/en/rules-and-policies/x-rules",
+   "final_url": "https://help.x.com/en/rules-and-policies/x-rules",
+   "http": 200,
+   "read_at": "2026-12-11T08:42:59+0200",
+   "chars": 5918,
+   "sha256": null,
+   "text_sha256": null,
+   "state": "read",
+   "stale_since": "2026-12-11T08:42:59+0200",
+   "last_ok_at": "2026-12-11T08:42:59+0200",
+   "days_stale": 0,
+   "fail_streak": 0,
+   "enforcing": true,
+   "read_how": "browser",
+   "reason": null
   }
  ],
  "stale_sources": [],
@@ -886,12 +893,14 @@
    "sources": [
     "x_rules"
    ],
-   "rules": [],
-   "rules_verified": 0,
+   "rules": [
+    "x.platform_manipulation",
+    "x.misleading_identities"
+   ],
+   "rules_verified": 2,
    "rules_inherited_from": [],
-   "own_policy_read": false,
-   "state": "unverified",
-   "coverage_note_ar": "مفيش قاعدة متحققة — HTTP 403 to a plain fetch, twice"
+   "own_policy_read": true,
+   "state": "verified"
   },
   {
    "id": "linkedin",
@@ -1764,6 +1773,48 @@
    },
    "unverified_reason": null,
    "gate": "manual"
+  },
+  {
+   "id": "x.platform_manipulation",
+   "platform": "x",
+   "category": "remove",
+   "severity": "block",
+   "source_id": "x_rules",
+   "source_url": null,
+   "read_at": "2026-12-11T07:11:35+0200",
+   "title_ar": "تضخيم أو كتم المعلومات بطرق صناعية",
+   "what_ar": "قواعد إكس بتمنع استخدام الخدمة بشكل يهدف لتضخيم أو كتم المعلومات صناعيًا أو يعطّل تجربة الناس، والجزاء إزالة المحتوى أو قفل الحساب.",
+   "quote": "Platform Manipulation and Spam: You may not use ‎>x<‎’s services in a manner intended to artificially amplify or suppress information or engage in behavior that manipulates or disrupts people’s experience on ‎>x<‎.",
+   "verified": true,
+   "stale": false,
+   "days_stale": 0,
+   "check": {
+    "kind": "manual_review",
+    "params": {}
+   },
+   "unverified_reason": null,
+   "gate": "manual"
+  },
+  {
+   "id": "x.misleading_identities",
+   "platform": "x",
+   "category": "remove",
+   "severity": "block",
+   "source_id": "x_rules",
+   "source_url": null,
+   "read_at": "2026-12-11T07:11:35+0200",
+   "title_ar": "انتحال شخصية أو هوية مضللة",
+   "what_ar": "إكس بتمنع انتحال شخصية أفراد أو جهات للتضليل أو الخداع، وبتمنع الهوية الوهمية اللي بتعطّل تجربة غيرك.",
+   "quote": "Misleading and Deceptive Identities: You may not impersonate individuals, groups, or organizations to mislead, confuse, or deceive others, nor use a fake identity in a manner that disrupts the experience of others on ‎>x<‎.",
+   "verified": true,
+   "stale": false,
+   "days_stale": 0,
+   "check": {
+    "kind": "manual_review",
+    "params": {}
+   },
+   "unverified_reason": null,
+   "gate": "manual"
   }
  ],
  "risks": [
@@ -1901,8 +1952,8 @@
    "platform": "x",
    "name_ar": "إكس",
    "accounts": 1,
-   "rules_verified": 0,
-   "coverage": "unverified"
+   "rules_verified": 2,
+   "coverage": "verified"
   },
   {
    "platform": "linkedin",
@@ -1981,7 +2032,7 @@
    "pass": 111,
    "block": 3
   },
-  "when": "2026-12-11T08:42:25+0200",
+  "when": "2026-12-11T08:43:01+0200",
   "what_ar": "شغّلت البوابة على آخر 114 منشور من 19 مدونة (6 لكل مدونة) بنصوصها من فيدات المدونات نفسها."
  }
 }
