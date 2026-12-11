@@ -1,0 +1,896 @@
+{
+ "schema": "empire.construction.designbasis-keys/1",
+ "generated_at": "2026-12-11T07:05:42Z",
+ "purpose_ar": "مفاتيح قسم «أسس التصميم» في التطبيق: كل بند له id ثابت واسم وقسم ونوع. المطابقة تتم على الاسم والقسم، والـid هو المفتاح اللي التطبيق يعرضه.",
+ "sections_ar": [
+  {
+   "key": "loads",
+   "name_ar": "الأحمال"
+  },
+  {
+   "key": "combinations",
+   "name_ar": "تركيبات الأحمال"
+  },
+  {
+   "key": "materials",
+   "name_ar": "المواد"
+  },
+  {
+   "key": "deflection",
+   "name_ar": "الترخيم والحدود"
+  },
+  {
+   "key": "fire",
+   "name_ar": "الحريق"
+  },
+  {
+   "key": "soil",
+   "name_ar": "التربة"
+  },
+  {
+   "key": "tolerances",
+   "name_ar": "تفاوتات التنفيذ"
+  }
+ ],
+ "types_ar": [
+  {
+   "key": "residential",
+   "name_ar": "سكني"
+  },
+  {
+   "key": "administrative",
+   "name_ar": "إداري"
+  },
+  {
+   "key": "garage",
+   "name_ar": "جراج"
+  }
+ ],
+ "counts": {
+  "items": 105,
+  "sections": 7,
+  "types": 3
+ },
+ "keys": [
+  {
+   "id": "residential-loads-1",
+   "name": "الحمل الدائم (وزن المنشأ والتشطيبات)",
+   "section": "loads",
+   "section_ar": "الأحمال",
+   "type": "residential",
+   "type_ar": "سكني"
+  },
+  {
+   "id": "residential-loads-2",
+   "name": "الحمل الدائم الإضافي (تشطيبات وأرضيات)",
+   "section": "loads",
+   "section_ar": "الأحمال",
+   "type": "residential",
+   "type_ar": "سكني"
+  },
+  {
+   "id": "residential-loads-3",
+   "name": "الحمل الحي حسب استخدام الدور",
+   "section": "loads",
+   "section_ar": "الأحمال",
+   "type": "residential",
+   "type_ar": "سكني"
+  },
+  {
+   "id": "residential-loads-4",
+   "name": "حمل الرياح (سرعة/ضغط أساسي)",
+   "section": "loads",
+   "section_ar": "الأحمال",
+   "type": "residential",
+   "type_ar": "سكني"
+  },
+  {
+   "id": "residential-loads-5",
+   "name": "الزلزال (معامل المنطقة والتسارع)",
+   "section": "loads",
+   "section_ar": "الأحمال",
+   "type": "residential",
+   "type_ar": "سكني"
+  },
+  {
+   "id": "residential-loads-6",
+   "name": "الدفع الأرضي والحمولات الجانبية",
+   "section": "loads",
+   "section_ar": "الأحمال",
+   "type": "residential",
+   "type_ar": "سكني"
+  },
+  {
+   "id": "residential-combinations-1",
+   "name": "تركيب الحمل الدائم فقط ومعامله",
+   "section": "combinations",
+   "section_ar": "تركيبات الأحمال ومعاملاتها",
+   "type": "residential",
+   "type_ar": "سكني"
+  },
+  {
+   "id": "residential-combinations-2",
+   "name": "تركيب دائم + حي ومعامليهما",
+   "section": "combinations",
+   "section_ar": "تركيبات الأحمال ومعاملاتها",
+   "type": "residential",
+   "type_ar": "سكني"
+  },
+  {
+   "id": "residential-combinations-3",
+   "name": "تركيب الرياح ومعاملاته",
+   "section": "combinations",
+   "section_ar": "تركيبات الأحمال ومعاملاتها",
+   "type": "residential",
+   "type_ar": "سكني"
+  },
+  {
+   "id": "residential-combinations-4",
+   "name": "تركيب الزلزال ومعاملاته",
+   "section": "combinations",
+   "section_ar": "تركيبات الأحمال ومعاملاتها",
+   "type": "residential",
+   "type_ar": "سكني"
+  },
+  {
+   "id": "residential-combinations-5",
+   "name": "تركيب حالة الخدمة (بدون معاملات)",
+   "section": "combinations",
+   "section_ar": "تركيبات الأحمال ومعاملاتها",
+   "type": "residential",
+   "type_ar": "سكني"
+  },
+  {
+   "id": "residential-materials-1",
+   "name": "رتبة الخرسانة المستخدمة",
+   "section": "materials",
+   "section_ar": "المواد ومعاملات الأمان",
+   "type": "residential",
+   "type_ar": "سكني"
+  },
+  {
+   "id": "residential-materials-2",
+   "name": "مقاومة خضوع حديد التسليح",
+   "section": "materials",
+   "section_ar": "المواد ومعاملات الأمان",
+   "type": "residential",
+   "type_ar": "سكني"
+  },
+  {
+   "id": "residential-materials-3",
+   "name": "معامل أمان الخرسانة",
+   "section": "materials",
+   "section_ar": "المواد ومعاملات الأمان",
+   "type": "residential",
+   "type_ar": "سكني"
+  },
+  {
+   "id": "residential-materials-4",
+   "name": "معامل أمان الحديد",
+   "section": "materials",
+   "section_ar": "المواد ومعاملات الأمان",
+   "type": "residential",
+   "type_ar": "سكني"
+  },
+  {
+   "id": "residential-materials-5",
+   "name": "الغطاء الخرساني حسب التعرض",
+   "section": "materials",
+   "section_ar": "المواد ومعاملات الأمان",
+   "type": "residential",
+   "type_ar": "سكني"
+  },
+  {
+   "id": "residential-materials-6",
+   "name": "كثافة الخرسانة المسلحة المستخدمة",
+   "section": "materials",
+   "section_ar": "المواد ومعاملات الأمان",
+   "type": "residential",
+   "type_ar": "سكني"
+  },
+  {
+   "id": "residential-deflection-1",
+   "name": "حد الترخيم المسموح للكمرات والبلاطات",
+   "section": "deflection",
+   "section_ar": "حدود الترخيم والارتفاع",
+   "type": "residential",
+   "type_ar": "سكني"
+  },
+  {
+   "id": "residential-deflection-2",
+   "name": "حد ترخيم الكابولي",
+   "section": "deflection",
+   "section_ar": "حدود الترخيم والارتفاع",
+   "type": "residential",
+   "type_ar": "سكني"
+  },
+  {
+   "id": "residential-deflection-3",
+   "name": "حد الإزاحة الجانبية بين الأدوار",
+   "section": "deflection",
+   "section_ar": "حدود الترخيم والارتفاع",
+   "type": "residential",
+   "type_ar": "سكني"
+  },
+  {
+   "id": "residential-deflection-4",
+   "name": "أقصى ارتفاع للمبنى بدون تحليل خاص",
+   "section": "deflection",
+   "section_ar": "حدود الترخيم والارتفاع",
+   "type": "residential",
+   "type_ar": "سكني"
+  },
+  {
+   "id": "residential-deflection-5",
+   "name": "حد النحافة للعناصر الرأسية",
+   "section": "deflection",
+   "section_ar": "حدود الترخيم والارتفاع",
+   "type": "residential",
+   "type_ar": "سكني"
+  },
+  {
+   "id": "residential-fire-1",
+   "name": "ساعة مقاومة الحريق المطلوبة للعناصر",
+   "section": "fire",
+   "section_ar": "الحريق",
+   "type": "residential",
+   "type_ar": "سكني"
+  },
+  {
+   "id": "residential-fire-2",
+   "name": "اشتراطات مسارات الهروب",
+   "section": "fire",
+   "section_ar": "الحريق",
+   "type": "residential",
+   "type_ar": "سكني"
+  },
+  {
+   "id": "residential-fire-3",
+   "name": "حدود القطاعات المقاومة للحريق",
+   "section": "fire",
+   "section_ar": "الحريق",
+   "type": "residential",
+   "type_ar": "سكني"
+  },
+  {
+   "id": "residential-fire-4",
+   "name": "الغطاء المطلوب للحريق",
+   "section": "fire",
+   "section_ar": "الحريق",
+   "type": "residential",
+   "type_ar": "سكني"
+  },
+  {
+   "id": "residential-soil-1",
+   "name": "جهد التربة المسموح الافتراضي",
+   "section": "soil",
+   "section_ar": "التربة",
+   "type": "residential",
+   "type_ar": "سكني"
+  },
+  {
+   "id": "residential-soil-2",
+   "name": "الحد المسموح للهبوط",
+   "section": "soil",
+   "section_ar": "التربة",
+   "type": "residential",
+   "type_ar": "سكني"
+  },
+  {
+   "id": "residential-soil-3",
+   "name": "عدد الضربات الافتراضي SPT",
+   "section": "soil",
+   "section_ar": "التربة",
+   "type": "residential",
+   "type_ar": "سكني"
+  },
+  {
+   "id": "residential-soil-4",
+   "name": "الفحوص الواجبة قبل الاعتماد",
+   "section": "soil",
+   "section_ar": "التربة",
+   "type": "residential",
+   "type_ar": "سكني"
+  },
+  {
+   "id": "residential-soil-5",
+   "name": "منسوب المياه الجوفية وافتراضه",
+   "section": "soil",
+   "section_ar": "التربة",
+   "type": "residential",
+   "type_ar": "سكني"
+  },
+  {
+   "id": "residential-tolerances-1",
+   "name": "رأسية العناصر الرأسية",
+   "section": "tolerances",
+   "section_ar": "تفاوتات التنفيذ",
+   "type": "residential",
+   "type_ar": "سكني"
+  },
+  {
+   "id": "residential-tolerances-2",
+   "name": "تفاوت المناسيب الأفقية",
+   "section": "tolerances",
+   "section_ar": "تفاوتات التنفيذ",
+   "type": "residential",
+   "type_ar": "سكني"
+  },
+  {
+   "id": "residential-tolerances-3",
+   "name": "تفاوت الغطاء الخرساني",
+   "section": "tolerances",
+   "section_ar": "تفاوتات التنفيذ",
+   "type": "residential",
+   "type_ar": "سكني"
+  },
+  {
+   "id": "residential-tolerances-4",
+   "name": "تفاوت الأبعاد الهندسية",
+   "section": "tolerances",
+   "section_ar": "تفاوتات التنفيذ",
+   "type": "residential",
+   "type_ar": "سكني"
+  },
+  {
+   "id": "administrative-loads-1",
+   "name": "الحمل الدائم (وزن المنشأ والتشطيبات)",
+   "section": "loads",
+   "section_ar": "الأحمال",
+   "type": "administrative",
+   "type_ar": "إداري"
+  },
+  {
+   "id": "administrative-loads-2",
+   "name": "الحمل الدائم الإضافي (تشطيبات وأرضيات)",
+   "section": "loads",
+   "section_ar": "الأحمال",
+   "type": "administrative",
+   "type_ar": "إداري"
+  },
+  {
+   "id": "administrative-loads-3",
+   "name": "الحمل الحي حسب استخدام الدور",
+   "section": "loads",
+   "section_ar": "الأحمال",
+   "type": "administrative",
+   "type_ar": "إداري"
+  },
+  {
+   "id": "administrative-loads-4",
+   "name": "حمل الرياح (سرعة/ضغط أساسي)",
+   "section": "loads",
+   "section_ar": "الأحمال",
+   "type": "administrative",
+   "type_ar": "إداري"
+  },
+  {
+   "id": "administrative-loads-5",
+   "name": "الزلزال (معامل المنطقة والتسارع)",
+   "section": "loads",
+   "section_ar": "الأحمال",
+   "type": "administrative",
+   "type_ar": "إداري"
+  },
+  {
+   "id": "administrative-loads-6",
+   "name": "الدفع الأرضي والحمولات الجانبية",
+   "section": "loads",
+   "section_ar": "الأحمال",
+   "type": "administrative",
+   "type_ar": "إداري"
+  },
+  {
+   "id": "administrative-combinations-1",
+   "name": "تركيب الحمل الدائم فقط ومعامله",
+   "section": "combinations",
+   "section_ar": "تركيبات الأحمال ومعاملاتها",
+   "type": "administrative",
+   "type_ar": "إداري"
+  },
+  {
+   "id": "administrative-combinations-2",
+   "name": "تركيب دائم + حي ومعامليهما",
+   "section": "combinations",
+   "section_ar": "تركيبات الأحمال ومعاملاتها",
+   "type": "administrative",
+   "type_ar": "إداري"
+  },
+  {
+   "id": "administrative-combinations-3",
+   "name": "تركيب الرياح ومعاملاته",
+   "section": "combinations",
+   "section_ar": "تركيبات الأحمال ومعاملاتها",
+   "type": "administrative",
+   "type_ar": "إداري"
+  },
+  {
+   "id": "administrative-combinations-4",
+   "name": "تركيب الزلزال ومعاملاته",
+   "section": "combinations",
+   "section_ar": "تركيبات الأحمال ومعاملاتها",
+   "type": "administrative",
+   "type_ar": "إداري"
+  },
+  {
+   "id": "administrative-combinations-5",
+   "name": "تركيب حالة الخدمة (بدون معاملات)",
+   "section": "combinations",
+   "section_ar": "تركيبات الأحمال ومعاملاتها",
+   "type": "administrative",
+   "type_ar": "إداري"
+  },
+  {
+   "id": "administrative-materials-1",
+   "name": "رتبة الخرسانة المستخدمة",
+   "section": "materials",
+   "section_ar": "المواد ومعاملات الأمان",
+   "type": "administrative",
+   "type_ar": "إداري"
+  },
+  {
+   "id": "administrative-materials-2",
+   "name": "مقاومة خضوع حديد التسليح",
+   "section": "materials",
+   "section_ar": "المواد ومعاملات الأمان",
+   "type": "administrative",
+   "type_ar": "إداري"
+  },
+  {
+   "id": "administrative-materials-3",
+   "name": "معامل أمان الخرسانة",
+   "section": "materials",
+   "section_ar": "المواد ومعاملات الأمان",
+   "type": "administrative",
+   "type_ar": "إداري"
+  },
+  {
+   "id": "administrative-materials-4",
+   "name": "معامل أمان الحديد",
+   "section": "materials",
+   "section_ar": "المواد ومعاملات الأمان",
+   "type": "administrative",
+   "type_ar": "إداري"
+  },
+  {
+   "id": "administrative-materials-5",
+   "name": "الغطاء الخرساني حسب التعرض",
+   "section": "materials",
+   "section_ar": "المواد ومعاملات الأمان",
+   "type": "administrative",
+   "type_ar": "إداري"
+  },
+  {
+   "id": "administrative-materials-6",
+   "name": "كثافة الخرسانة المسلحة المستخدمة",
+   "section": "materials",
+   "section_ar": "المواد ومعاملات الأمان",
+   "type": "administrative",
+   "type_ar": "إداري"
+  },
+  {
+   "id": "administrative-deflection-1",
+   "name": "حد الترخيم المسموح للكمرات والبلاطات",
+   "section": "deflection",
+   "section_ar": "حدود الترخيم والارتفاع",
+   "type": "administrative",
+   "type_ar": "إداري"
+  },
+  {
+   "id": "administrative-deflection-2",
+   "name": "حد ترخيم الكابولي",
+   "section": "deflection",
+   "section_ar": "حدود الترخيم والارتفاع",
+   "type": "administrative",
+   "type_ar": "إداري"
+  },
+  {
+   "id": "administrative-deflection-3",
+   "name": "حد الإزاحة الجانبية بين الأدوار",
+   "section": "deflection",
+   "section_ar": "حدود الترخيم والارتفاع",
+   "type": "administrative",
+   "type_ar": "إداري"
+  },
+  {
+   "id": "administrative-deflection-4",
+   "name": "أقصى ارتفاع للمبنى بدون تحليل خاص",
+   "section": "deflection",
+   "section_ar": "حدود الترخيم والارتفاع",
+   "type": "administrative",
+   "type_ar": "إداري"
+  },
+  {
+   "id": "administrative-deflection-5",
+   "name": "حد النحافة للعناصر الرأسية",
+   "section": "deflection",
+   "section_ar": "حدود الترخيم والارتفاع",
+   "type": "administrative",
+   "type_ar": "إداري"
+  },
+  {
+   "id": "administrative-fire-1",
+   "name": "ساعة مقاومة الحريق المطلوبة للعناصر",
+   "section": "fire",
+   "section_ar": "الحريق",
+   "type": "administrative",
+   "type_ar": "إداري"
+  },
+  {
+   "id": "administrative-fire-2",
+   "name": "اشتراطات مسارات الهروب",
+   "section": "fire",
+   "section_ar": "الحريق",
+   "type": "administrative",
+   "type_ar": "إداري"
+  },
+  {
+   "id": "administrative-fire-3",
+   "name": "حدود القطاعات المقاومة للحريق",
+   "section": "fire",
+   "section_ar": "الحريق",
+   "type": "administrative",
+   "type_ar": "إداري"
+  },
+  {
+   "id": "administrative-fire-4",
+   "name": "الغطاء المطلوب للحريق",
+   "section": "fire",
+   "section_ar": "الحريق",
+   "type": "administrative",
+   "type_ar": "إداري"
+  },
+  {
+   "id": "administrative-soil-1",
+   "name": "جهد التربة المسموح الافتراضي",
+   "section": "soil",
+   "section_ar": "التربة",
+   "type": "administrative",
+   "type_ar": "إداري"
+  },
+  {
+   "id": "administrative-soil-2",
+   "name": "الحد المسموح للهبوط",
+   "section": "soil",
+   "section_ar": "التربة",
+   "type": "administrative",
+   "type_ar": "إداري"
+  },
+  {
+   "id": "administrative-soil-3",
+   "name": "عدد الضربات الافتراضي SPT",
+   "section": "soil",
+   "section_ar": "التربة",
+   "type": "administrative",
+   "type_ar": "إداري"
+  },
+  {
+   "id": "administrative-soil-4",
+   "name": "الفحوص الواجبة قبل الاعتماد",
+   "section": "soil",
+   "section_ar": "التربة",
+   "type": "administrative",
+   "type_ar": "إداري"
+  },
+  {
+   "id": "administrative-soil-5",
+   "name": "منسوب المياه الجوفية وافتراضه",
+   "section": "soil",
+   "section_ar": "التربة",
+   "type": "administrative",
+   "type_ar": "إداري"
+  },
+  {
+   "id": "administrative-tolerances-1",
+   "name": "رأسية العناصر الرأسية",
+   "section": "tolerances",
+   "section_ar": "تفاوتات التنفيذ",
+   "type": "administrative",
+   "type_ar": "إداري"
+  },
+  {
+   "id": "administrative-tolerances-2",
+   "name": "تفاوت المناسيب الأفقية",
+   "section": "tolerances",
+   "section_ar": "تفاوتات التنفيذ",
+   "type": "administrative",
+   "type_ar": "إداري"
+  },
+  {
+   "id": "administrative-tolerances-3",
+   "name": "تفاوت الغطاء الخرساني",
+   "section": "tolerances",
+   "section_ar": "تفاوتات التنفيذ",
+   "type": "administrative",
+   "type_ar": "إداري"
+  },
+  {
+   "id": "administrative-tolerances-4",
+   "name": "تفاوت الأبعاد الهندسية",
+   "section": "tolerances",
+   "section_ar": "تفاوتات التنفيذ",
+   "type": "administrative",
+   "type_ar": "إداري"
+  },
+  {
+   "id": "garage-loads-1",
+   "name": "الحمل الدائم (وزن المنشأ والتشطيبات)",
+   "section": "loads",
+   "section_ar": "الأحمال",
+   "type": "garage",
+   "type_ar": "جراج"
+  },
+  {
+   "id": "garage-loads-2",
+   "name": "الحمل الدائم الإضافي (تشطيبات وأرضيات)",
+   "section": "loads",
+   "section_ar": "الأحمال",
+   "type": "garage",
+   "type_ar": "جراج"
+  },
+  {
+   "id": "garage-loads-3",
+   "name": "الحمل الحي حسب استخدام الدور",
+   "section": "loads",
+   "section_ar": "الأحمال",
+   "type": "garage",
+   "type_ar": "جراج"
+  },
+  {
+   "id": "garage-loads-4",
+   "name": "حمل الرياح (سرعة/ضغط أساسي)",
+   "section": "loads",
+   "section_ar": "الأحمال",
+   "type": "garage",
+   "type_ar": "جراج"
+  },
+  {
+   "id": "garage-loads-5",
+   "name": "الزلزال (معامل المنطقة والتسارع)",
+   "section": "loads",
+   "section_ar": "الأحمال",
+   "type": "garage",
+   "type_ar": "جراج"
+  },
+  {
+   "id": "garage-loads-6",
+   "name": "الدفع الأرضي والحمولات الجانبية",
+   "section": "loads",
+   "section_ar": "الأحمال",
+   "type": "garage",
+   "type_ar": "جراج"
+  },
+  {
+   "id": "garage-combinations-1",
+   "name": "تركيب الحمل الدائم فقط ومعامله",
+   "section": "combinations",
+   "section_ar": "تركيبات الأحمال ومعاملاتها",
+   "type": "garage",
+   "type_ar": "جراج"
+  },
+  {
+   "id": "garage-combinations-2",
+   "name": "تركيب دائم + حي ومعامليهما",
+   "section": "combinations",
+   "section_ar": "تركيبات الأحمال ومعاملاتها",
+   "type": "garage",
+   "type_ar": "جراج"
+  },
+  {
+   "id": "garage-combinations-3",
+   "name": "تركيب الرياح ومعاملاته",
+   "section": "combinations",
+   "section_ar": "تركيبات الأحمال ومعاملاتها",
+   "type": "garage",
+   "type_ar": "جراج"
+  },
+  {
+   "id": "garage-combinations-4",
+   "name": "تركيب الزلزال ومعاملاته",
+   "section": "combinations",
+   "section_ar": "تركيبات الأحمال ومعاملاتها",
+   "type": "garage",
+   "type_ar": "جراج"
+  },
+  {
+   "id": "garage-combinations-5",
+   "name": "تركيب حالة الخدمة (بدون معاملات)",
+   "section": "combinations",
+   "section_ar": "تركيبات الأحمال ومعاملاتها",
+   "type": "garage",
+   "type_ar": "جراج"
+  },
+  {
+   "id": "garage-materials-1",
+   "name": "رتبة الخرسانة المستخدمة",
+   "section": "materials",
+   "section_ar": "المواد ومعاملات الأمان",
+   "type": "garage",
+   "type_ar": "جراج"
+  },
+  {
+   "id": "garage-materials-2",
+   "name": "مقاومة خضوع حديد التسليح",
+   "section": "materials",
+   "section_ar": "المواد ومعاملات الأمان",
+   "type": "garage",
+   "type_ar": "جراج"
+  },
+  {
+   "id": "garage-materials-3",
+   "name": "معامل أمان الخرسانة",
+   "section": "materials",
+   "section_ar": "المواد ومعاملات الأمان",
+   "type": "garage",
+   "type_ar": "جراج"
+  },
+  {
+   "id": "garage-materials-4",
+   "name": "معامل أمان الحديد",
+   "section": "materials",
+   "section_ar": "المواد ومعاملات الأمان",
+   "type": "garage",
+   "type_ar": "جراج"
+  },
+  {
+   "id": "garage-materials-5",
+   "name": "الغطاء الخرساني حسب التعرض",
+   "section": "materials",
+   "section_ar": "المواد ومعاملات الأمان",
+   "type": "garage",
+   "type_ar": "جراج"
+  },
+  {
+   "id": "garage-materials-6",
+   "name": "كثافة الخرسانة المسلحة المستخدمة",
+   "section": "materials",
+   "section_ar": "المواد ومعاملات الأمان",
+   "type": "garage",
+   "type_ar": "جراج"
+  },
+  {
+   "id": "garage-deflection-1",
+   "name": "حد الترخيم المسموح للكمرات والبلاطات",
+   "section": "deflection",
+   "section_ar": "حدود الترخيم والارتفاع",
+   "type": "garage",
+   "type_ar": "جراج"
+  },
+  {
+   "id": "garage-deflection-2",
+   "name": "حد ترخيم الكابولي",
+   "section": "deflection",
+   "section_ar": "حدود الترخيم والارتفاع",
+   "type": "garage",
+   "type_ar": "جراج"
+  },
+  {
+   "id": "garage-deflection-3",
+   "name": "حد الإزاحة الجانبية بين الأدوار",
+   "section": "deflection",
+   "section_ar": "حدود الترخيم والارتفاع",
+   "type": "garage",
+   "type_ar": "جراج"
+  },
+  {
+   "id": "garage-deflection-4",
+   "name": "أقصى ارتفاع للمبنى بدون تحليل خاص",
+   "section": "deflection",
+   "section_ar": "حدود الترخيم والارتفاع",
+   "type": "garage",
+   "type_ar": "جراج"
+  },
+  {
+   "id": "garage-deflection-5",
+   "name": "حد النحافة للعناصر الرأسية",
+   "section": "deflection",
+   "section_ar": "حدود الترخيم والارتفاع",
+   "type": "garage",
+   "type_ar": "جراج"
+  },
+  {
+   "id": "garage-fire-1",
+   "name": "ساعة مقاومة الحريق المطلوبة للعناصر",
+   "section": "fire",
+   "section_ar": "الحريق",
+   "type": "garage",
+   "type_ar": "جراج"
+  },
+  {
+   "id": "garage-fire-2",
+   "name": "اشتراطات مسارات الهروب",
+   "section": "fire",
+   "section_ar": "الحريق",
+   "type": "garage",
+   "type_ar": "جراج"
+  },
+  {
+   "id": "garage-fire-3",
+   "name": "حدود القطاعات المقاومة للحريق",
+   "section": "fire",
+   "section_ar": "الحريق",
+   "type": "garage",
+   "type_ar": "جراج"
+  },
+  {
+   "id": "garage-fire-4",
+   "name": "الغطاء المطلوب للحريق",
+   "section": "fire",
+   "section_ar": "الحريق",
+   "type": "garage",
+   "type_ar": "جراج"
+  },
+  {
+   "id": "garage-soil-1",
+   "name": "جهد التربة المسموح الافتراضي",
+   "section": "soil",
+   "section_ar": "التربة",
+   "type": "garage",
+   "type_ar": "جراج"
+  },
+  {
+   "id": "garage-soil-2",
+   "name": "الحد المسموح للهبوط",
+   "section": "soil",
+   "section_ar": "التربة",
+   "type": "garage",
+   "type_ar": "جراج"
+  },
+  {
+   "id": "garage-soil-3",
+   "name": "عدد الضربات الافتراضي SPT",
+   "section": "soil",
+   "section_ar": "التربة",
+   "type": "garage",
+   "type_ar": "جراج"
+  },
+  {
+   "id": "garage-soil-4",
+   "name": "الفحوص الواجبة قبل الاعتماد",
+   "section": "soil",
+   "section_ar": "التربة",
+   "type": "garage",
+   "type_ar": "جراج"
+  },
+  {
+   "id": "garage-soil-5",
+   "name": "منسوب المياه الجوفية وافتراضه",
+   "section": "soil",
+   "section_ar": "التربة",
+   "type": "garage",
+   "type_ar": "جراج"
+  },
+  {
+   "id": "garage-tolerances-1",
+   "name": "رأسية العناصر الرأسية",
+   "section": "tolerances",
+   "section_ar": "تفاوتات التنفيذ",
+   "type": "garage",
+   "type_ar": "جراج"
+  },
+  {
+   "id": "garage-tolerances-2",
+   "name": "تفاوت المناسيب الأفقية",
+   "section": "tolerances",
+   "section_ar": "تفاوتات التنفيذ",
+   "type": "garage",
+   "type_ar": "جراج"
+  },
+  {
+   "id": "garage-tolerances-3",
+   "name": "تفاوت الغطاء الخرساني",
+   "section": "tolerances",
+   "section_ar": "تفاوتات التنفيذ",
+   "type": "garage",
+   "type_ar": "جراج"
+  },
+  {
+   "id": "garage-tolerances-4",
+   "name": "تفاوت الأبعاد الهندسية",
+   "section": "tolerances",
+   "section_ar": "تفاوتات التنفيذ",
+   "type": "garage",
+   "type_ar": "جراج"
+  }
+ ]
+}
