@@ -1,6 +1,6 @@
 {
  "schema": "empire.compliance/1",
- "generated_at": "2026-12-11T03:02:38+0200",
+ "generated_at": "2026-12-11T03:04:59+0200",
  "feed": "https://msalah3003-blip.github.io/empire-app/data/compliance.json",
  "note_ar": "سجل القوانين والالتزام. الحسابات بالاسم مش في الملف العام ده (زي ملف السجل): الملف بيحمل عدد الحسابات لكل منصة وتغطية القواعد، والقائمة الكاملة في شاشة الملف الخاصة. كل قاعدة هنا مقروءة من صفحة المنصة نفسها النهاردة، ومعاها رابطها ووقت قراءتها ونص مقتطف منها. أي قاعدة مش مقروءة من المصدر بتتكتب «غير متحقق» ومابتوقفش نشر. الفحص بيرجع block/warn/pass، ولما ميقدرش يفحص قاعدة بيقول manual مش pass.",
  "method_ar": "القراءة بطلبات HTTP عادية بوكيل متصفح، الصفحة بتتحفظ ونصها بيتقرأ، والمقتطف بيتقص من الصفحة نفسها بالسكربت. الصفحات المحجوبة (400/403) مسجلة بحالتها وسببها ومش مستنتج منها أي قاعدة.",
@@ -17,21 +17,21 @@
   "read_at": "2026-12-09T01:56:12+00:00"
  },
  "counts": {
-  "sources_read": 19,
+  "sources_read": 20,
   "sources_stale": 1,
   "sources_dropped": 0,
-  "sources_unverified": 14,
+  "sources_unverified": 13,
   "laws": 1,
   "policy_notes": 3,
   "decisions": 1,
-  "rules": 28,
-  "rules_verified": 28,
+  "rules": 30,
+  "rules_verified": 30,
   "rules_stale_in_force": 3,
   "rules_not_enforced": 0,
   "rules_auto": 21,
-  "rules_manual": 7,
-  "platforms": 18,
-  "platforms_verified": 12,
+  "rules_manual": 9,
+  "platforms": 19,
+  "platforms_verified": 13,
   "assets": 60,
   "assets_unverified_coverage": 25,
   "risks_block": 6,
@@ -233,6 +233,24 @@
    "state": "read",
    "stale_since": "2026-12-11T03:02:38+0200",
    "last_ok_at": "2026-12-11T03:02:38+0200",
+   "days_stale": 0,
+   "fail_streak": 0,
+   "enforcing": true,
+   "reason": null
+  },
+  {
+   "id": "adsterra_terms",
+   "platform": "adsterra",
+   "url": "https://adsterra.com/publishers-terms-managed/",
+   "final_url": "https://adsterra.com/publishers-terms-managed/",
+   "http": 200,
+   "read_at": "2026-12-11T03:04:50+0200",
+   "chars": 43888,
+   "sha256": "adbc54f738ab35a1",
+   "text_sha256": "4bfb880381e60c6a",
+   "state": "read",
+   "stale_since": "2026-12-11T03:02:26+0200",
+   "last_ok_at": "2026-12-11T03:02:26+0200",
    "days_stale": 0,
    "fail_streak": 0,
    "enforcing": true,
@@ -591,18 +609,6 @@
    "sha256": null,
    "state": "unverified",
    "reason": "HTTP 403"
-  },
-  {
-   "id": "adsterra_terms",
-   "platform": "adsterra",
-   "url": "https://adsterra.com/terms/",
-   "final_url": "https://adsterra.com/",
-   "http": 200,
-   "read_at": "2026-12-11T03:02:26+0200",
-   "chars": 11647,
-   "sha256": "adbc54f738ab35a1",
-   "state": "unverified",
-   "reason": "HTTP 200 but that URL serves the marketing homepage, not the publisher terms"
   },
   {
    "id": "awin_terms",
@@ -990,6 +996,22 @@
    "rules": [
     "monetag.prohibited_vertical",
     "monetag.third_party_rights"
+   ],
+   "rules_verified": 2,
+   "rules_inherited_from": [],
+   "own_policy_read": true,
+   "state": "verified"
+  },
+  {
+   "id": "adsterra",
+   "name_ar": "أدستيرا",
+   "accounts": 0,
+   "sources": [
+    "adsterra_terms"
+   ],
+   "rules": [
+    "adsterra.tag_tampering",
+    "adsterra.inflated_traffic"
    ],
    "rules_verified": 2,
    "rules_inherited_from": [],
@@ -1616,6 +1638,48 @@
    },
    "unverified_reason": null,
    "gate": "auto"
+  },
+  {
+   "id": "adsterra.tag_tampering",
+   "platform": "adsterra",
+   "category": "terminate",
+   "severity": "block",
+   "source_id": "adsterra_terms",
+   "source_url": "https://adsterra.com/publishers-terms-managed/",
+   "read_at": "2026-12-11T03:04:50+0200",
+   "title_ar": "تعديل كود إعلان أدستيرا أو إخفاؤه",
+   "what_ar": "أدستيرا ممنوعة تعديل كود الإعلان من غير موافقة مكتوبة، وممنوع تخلي الإعلان شفاف أو مخفي جزئيًا أو كليًا. أي لمس للكود أو إخفاء للوحدة بيحول القاعدة لمراجعة بشرية على طول.",
+   "quote": "A Publisher shall not alter the Adsterra Ad Tag in any way without Adsterra’s prior written consent.",
+   "verified": true,
+   "stale": false,
+   "days_stale": 0,
+   "check": {
+    "kind": "manual_review",
+    "params": {}
+   },
+   "unverified_reason": null,
+   "gate": "manual"
+  },
+  {
+   "id": "adsterra.inflated_traffic",
+   "platform": "adsterra",
+   "category": "terminate",
+   "severity": "block",
+   "source_id": "adsterra_terms",
+   "source_url": "https://adsterra.com/publishers-terms-managed/",
+   "read_at": "2026-12-11T03:04:50+0200",
+   "title_ar": "تضخيم الظهور أو النقرات بطرق صناعية",
+   "what_ar": "أدستيرا بتمنع أي محاولة لزيادة الظهور أو النقرات بشكل مصطنع أو احتيالي: متصفحات بتتفتح لوحدها، بوتات، بروكسي، أجهزة محاكاة، أو تحفيز الزوار على الضغط. النتيجة فصل الحساب.",
+   "quote": "these Terms and to enter into a legally binding agreement with Adsterra on the terms set out herein; you shall not attempt to obtain fees by using methods to artificially and/or fraudulently inflate the volumes of impression/clicks/actions.",
+   "verified": true,
+   "stale": false,
+   "days_stale": 0,
+   "check": {
+    "kind": "manual_review",
+    "params": {}
+   },
+   "unverified_reason": null,
+   "gate": "manual"
   }
  ],
  "risks": [
@@ -1831,6 +1895,13 @@
    "accounts": 0,
    "rules_verified": 2,
    "coverage": "verified"
+  },
+  {
+   "platform": "adsterra",
+   "name_ar": "أدستيرا",
+   "accounts": 0,
+   "rules_verified": 2,
+   "coverage": "verified"
   }
  ],
  "gate_run": {
@@ -1839,7 +1910,7 @@
    "pass": 111,
    "block": 3
   },
-  "when": "2026-12-11T03:02:38+0200",
+  "when": "2026-12-11T03:04:59+0200",
   "what_ar": "شغّلت البوابة على آخر 114 منشور من 19 مدونة (6 لكل مدونة) بنصوصها من فيدات المدونات نفسها."
  }
 }
