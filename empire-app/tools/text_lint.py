@@ -10,7 +10,7 @@ import json, re
 PARTS = "/home/sandbox/out/parts.json"
 BANNED = {"<": "أصغر من", ">": "أكبر من", "≥": "لا يقل عن", "≤": "لا يزيد عن"}
 NEG = re.compile(r"(^|[\s(])-(\d)")
-SELF_PATH = ".laws[0]"   # set in main() to law-024, the one law that has to name the symbols
+SELF_PATH = ".laws[-1]NEVER"   # no exemption: a law that needs one is a law that failed this check
 
 def walk(node, path, out):
     if isinstance(node, dict):
