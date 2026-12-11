@@ -330,6 +330,22 @@ R = [
   "إلغاء الإعلانات أو تعليق الخدمة",
   "مخالفة الدليل ده ممكن توصل لإلغاء الإعلانات وتعليق أو إنهاء استخدامك لخدمات كليك بانك.",
   {"kind":"manual_review","params":{}}),
+ ("instagram.deceptive_commercial","instagram","remove","block","meta_commercial",("uses deceptive tactics to mislead people or businesses for commercial or financial gain",),
+  "أساليب خادعة لأجل كسب مادي",
+  "معايير ميتا بتمنع المحتوى اللي بيستخدم أساليب خادعة لتضليل الناس أو الشركات لأجل كسب تجاري أو مالي، والمعايير دي هي اللي بتحكم إنستجرام.",
+  {"kind":"manual_review","params":{}}),
+ ("instagram.deceptive_subscription","instagram","remove","block","meta_commercial",("enrolling customers in recurring payment plans or subscription services without clear disclosure",),
+  "اشتراك متجدد من غير بيان واضح",
+  "معايير ميتا بتمنع تسجيل الناس في خطط دفع متكررة أو خدمات اشتراك من غير بيان واضح للشروط.",
+  {"kind":"manual_review","params":{}}),
+ ("bluesky.deceptive_content","bluesky","remove","block","bluesky_community",("We do not allow content intended to misrepresent, defraud, trick, deceive, or mislead",),
+  "محتوى مضلل أو مخادع",
+  "بلوسكاي بتقول صريح: مش بتسمح بمحتوى هدفه التحريف أو النصب أو الخداع أو التضليل.",
+  {"kind":"manual_review","params":{}}),
+ ("bluesky.spam","bluesky","remove","block","bluesky_community",("Do not send spam or repeatedly post content in ways that disrupt normal conversations",),
+  "سبام أو نشر متكرر بيعطّل الاستخدام",
+  "بلوسكاي بتمنع السبام والنشر المتكرر اللي بيعطّل المحادثات الطبيعية أو استخدام الخدمة.",
+  {"kind":"manual_review","params":{}}),
 ]
 SRC_STATE = {s["id"]: s["state"] for s in sources}
 SRC_DAYS = {s["id"]: s.get("days_stale") for s in sources}

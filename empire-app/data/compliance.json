@@ -1,6 +1,6 @@
 {
  "schema": "empire.compliance/1",
- "generated_at": "2026-12-11T09:18:43+0200",
+ "generated_at": "2026-12-11T09:23:05+0200",
  "feed": "https://msalah3003-blip.github.io/empire-app/data/compliance.json",
  "note_ar": "سجل القوانين والالتزام. الحسابات بالاسم مش في الملف العام ده (زي ملف السجل): الملف بيحمل عدد الحسابات لكل منصة وتغطية القواعد، والقائمة الكاملة في شاشة الملف الخاصة. كل قاعدة هنا مقروءة من صفحة المنصة نفسها النهاردة، ومعاها رابطها ووقت قراءتها ونص مقتطف منها. أي قاعدة مش مقروءة من المصدر بتتكتب «غير متحقق» ومابتوقفش نشر. الفحص بيرجع block/warn/pass، ولما ميقدرش يفحص قاعدة بيقول manual مش pass.",
  "method_ar": "القراءة بطلبات HTTP عادية بوكيل متصفح، الصفحة بتتحفظ ونصها بيتقرأ، والمقتطف بيتقص من الصفحة نفسها بالسكربت. الصفحات المحجوبة (400/403) مسجلة بحالتها وسببها ومش مستنتج منها أي قاعدة.",
@@ -17,23 +17,23 @@
   "read_at": "2026-12-09T01:56:12+00:00"
  },
  "counts": {
-  "sources_read": 28,
+  "sources_read": 30,
   "sources_stale": 0,
   "sources_dropped": 0,
   "sources_unverified": 7,
   "laws": 3,
   "policy_notes": 3,
   "decisions": 1,
-  "rules": 44,
-  "rules_verified": 44,
+  "rules": 48,
+  "rules_verified": 48,
   "rules_stale_in_force": 0,
   "rules_not_enforced": 0,
   "rules_auto": 21,
-  "rules_manual": 23,
+  "rules_manual": 27,
   "platforms": 23,
-  "platforms_verified": 20,
+  "platforms_verified": 22,
   "assets": 60,
-  "assets_unverified_coverage": 13,
+  "assets_unverified_coverage": 10,
   "risks_block": 6,
   "risks_warn": 0,
   "posts_checked": 114
@@ -795,6 +795,44 @@
    "enforcing": true,
    "read_how": "browser",
    "reason": null
+  },
+  {
+   "id": "meta_commercial",
+   "platform": "instagram",
+   "url": "https://transparency.meta.com/policies/community-standards/prohibited-commercial-practices/",
+   "final_url": "https://transparency.meta.com/policies/community-standards/prohibited-commercial-practices/",
+   "http": 200,
+   "read_at": "2026-12-11T09:22:42+0200",
+   "chars": 10651,
+   "sha256": null,
+   "text_sha256": null,
+   "state": "read",
+   "stale_since": "2026-12-11T09:22:42+0200",
+   "last_ok_at": "2026-12-11T09:22:42+0200",
+   "days_stale": 0,
+   "fail_streak": 0,
+   "enforcing": true,
+   "read_how": "browser",
+   "reason": null
+  },
+  {
+   "id": "bluesky_community",
+   "platform": "bluesky",
+   "url": "https://bsky.social/about/support/community-guidelines",
+   "final_url": "https://bsky.social/about/support/community-guidelines",
+   "http": 200,
+   "read_at": "2026-12-11T09:23:05+0200",
+   "chars": 15659,
+   "sha256": null,
+   "text_sha256": null,
+   "state": "read",
+   "stale_since": "2026-12-11T09:23:05+0200",
+   "last_ok_at": "2026-12-11T09:23:05+0200",
+   "days_stale": 0,
+   "fail_streak": 0,
+   "enforcing": true,
+   "read_how": "browser",
+   "reason": null
   }
  ],
  "stale_sources": [],
@@ -880,14 +918,17 @@
    "name_ar": "إنستجرام",
    "accounts": 2,
    "sources": [
-    "instagram_community"
+    "instagram_community",
+    "meta_commercial"
    ],
-   "rules": [],
-   "rules_verified": 0,
+   "rules": [
+    "instagram.deceptive_commercial",
+    "instagram.deceptive_subscription"
+   ],
+   "rules_verified": 2,
    "rules_inherited_from": [],
-   "own_policy_read": false,
-   "state": "unverified",
-   "coverage_note_ar": "مفيش قاعدة متحققة — في المتصفح الحقيقي الرابط بيحوّل على transparency.meta.com/policies/community-standards — صفحة فهرس بتقول إن القواعد بتنطبق على إنستجرام، بس مفيش بند تشغيلي اتقرا منها لسه"
+   "own_policy_read": true,
+   "state": "verified"
   },
   {
    "id": "wordpress",
@@ -921,13 +962,17 @@
    "id": "bluesky",
    "name_ar": "بلوسكاي",
    "accounts": 1,
-   "sources": [],
-   "rules": [],
-   "rules_verified": 0,
+   "sources": [
+    "bluesky_community"
+   ],
+   "rules": [
+    "bluesky.deceptive_content",
+    "bluesky.spam"
+   ],
+   "rules_verified": 2,
    "rules_inherited_from": [],
-   "own_policy_read": false,
-   "state": "unverified",
-   "coverage_note_ar": "مفيش قاعدة متحققة — سياسة المنصة لسه مقروءتش"
+   "own_policy_read": true,
+   "state": "verified"
   },
   {
    "id": "telegram",
@@ -2150,6 +2195,90 @@
    },
    "unverified_reason": null,
    "gate": "manual"
+  },
+  {
+   "id": "instagram.deceptive_commercial",
+   "platform": "instagram",
+   "category": "remove",
+   "severity": "block",
+   "source_id": "meta_commercial",
+   "source_url": null,
+   "read_at": null,
+   "title_ar": "أساليب خادعة لأجل كسب مادي",
+   "what_ar": "معايير ميتا بتمنع المحتوى اللي بيستخدم أساليب خادعة لتضليل الناس أو الشركات لأجل كسب تجاري أو مالي، والمعايير دي هي اللي بتحكم إنستجرام.",
+   "quote": "We do not allow: Content that uses deceptive tactics to mislead people or businesses for commercial or financial gain, including but not limited to: Prohibited Loan Content This includes: Loan offers requiring the user to pay an upfront fee to obtain a loan.",
+   "verified": true,
+   "stale": false,
+   "days_stale": 0,
+   "check": {
+    "kind": "manual_review",
+    "params": {}
+   },
+   "unverified_reason": null,
+   "gate": "manual"
+  },
+  {
+   "id": "instagram.deceptive_subscription",
+   "platform": "instagram",
+   "category": "remove",
+   "severity": "block",
+   "source_id": "meta_commercial",
+   "source_url": null,
+   "read_at": null,
+   "title_ar": "اشتراك متجدد من غير بيان واضح",
+   "what_ar": "معايير ميتا بتمنع تسجيل الناس في خطط دفع متكررة أو خدمات اشتراك من غير بيان واضح للشروط.",
+   "quote": "Deceptive subscription practices: enrolling customers in recurring payment plans or subscription services without clear disclosure of terms.",
+   "verified": true,
+   "stale": false,
+   "days_stale": 0,
+   "check": {
+    "kind": "manual_review",
+    "params": {}
+   },
+   "unverified_reason": null,
+   "gate": "manual"
+  },
+  {
+   "id": "bluesky.deceptive_content",
+   "platform": "bluesky",
+   "category": "remove",
+   "severity": "block",
+   "source_id": "bluesky_community",
+   "source_url": null,
+   "read_at": null,
+   "title_ar": "محتوى مضلل أو مخادع",
+   "what_ar": "بلوسكاي بتقول صريح: مش بتسمح بمحتوى هدفه التحريف أو النصب أو الخداع أو التضليل.",
+   "quote": "Be Authentic: We do not allow content intended to misrepresent, defraud, trick, deceive, or mislead.",
+   "verified": true,
+   "stale": false,
+   "days_stale": 0,
+   "check": {
+    "kind": "manual_review",
+    "params": {}
+   },
+   "unverified_reason": null,
+   "gate": "manual"
+  },
+  {
+   "id": "bluesky.spam",
+   "platform": "bluesky",
+   "category": "remove",
+   "severity": "block",
+   "source_id": "bluesky_community",
+   "source_url": null,
+   "read_at": null,
+   "title_ar": "سبام أو نشر متكرر بيعطّل الاستخدام",
+   "what_ar": "بلوسكاي بتمنع السبام والنشر المتكرر اللي بيعطّل المحادثات الطبيعية أو استخدام الخدمة.",
+   "quote": "Do not send spam or repeatedly post content in ways that disrupt normal conversations or service use.",
+   "verified": true,
+   "stale": false,
+   "days_stale": 0,
+   "check": {
+    "kind": "manual_review",
+    "params": {}
+   },
+   "unverified_reason": null,
+   "gate": "manual"
   }
  ],
  "risks": [
@@ -2259,8 +2388,8 @@
    "platform": "instagram",
    "name_ar": "إنستجرام",
    "accounts": 2,
-   "rules_verified": 0,
-   "coverage": "unverified"
+   "rules_verified": 2,
+   "coverage": "verified"
   },
   {
    "platform": "wordpress",
@@ -2273,8 +2402,8 @@
    "platform": "bluesky",
    "name_ar": "بلوسكاي",
    "accounts": 1,
-   "rules_verified": 0,
-   "coverage": "unverified"
+   "rules_verified": 2,
+   "coverage": "verified"
   },
   {
    "platform": "telegram",
@@ -2395,7 +2524,7 @@
    "pass": 111,
    "block": 3
   },
-  "when": "2026-12-11T09:18:43+0200",
+  "when": "2026-12-11T09:23:05+0200",
   "what_ar": "شغّلت البوابة على آخر 114 منشور من 19 مدونة (6 لكل مدونة) بنصوصها من فيدات المدونات نفسها."
  }
 }
