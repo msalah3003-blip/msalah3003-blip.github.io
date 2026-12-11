@@ -1,60 +1,59 @@
 {
- "generated_at": "2026-12-11T12:25:55Z",
+ "generated_at": "2026-12-11T12:52:29Z",
  "note": "one suggestion for the next hour and the rows behind it. Every number carries its endpoint and the time it was fetched. A row with no Arabic headline, or whose seed is a country or a person, is not here: the list is what the engine took, not what it saw.",
  "feed": "https://msalah3003-blip.github.io/empire-app/data/trends.json",
  "log": "https://msalah3003-blip.github.io/empire-app/data/trends-log.json",
  "engine": {
   "payload": "https://msalah3003-blip.github.io/data/trends/latest.json",
-  "payload_generated_at": "2026-12-11T12:20:22Z",
+  "payload_generated_at": "2026-12-11T12:46:49Z",
   "demand_list": "https://msalah3003-blip.github.io/data/trends/demand_list.json",
-  "demand_generated_at": "2026-12-11T12:20:22Z",
-  "topics_probed": 41,
-  "rows": 42,
+  "demand_generated_at": "2026-12-11T12:46:49Z",
+  "topics_probed": 48,
+  "rows": 34,
   "calls": {
-   "google_suggest": 1574,
-   "youtube_suggest": 463,
-   "youtube_searches": 132,
-   "google_news_searches": 56,
-   "wikipedia_pageviews": 38,
-   "wikidata_lookups": 124,
+   "google_suggest": 1599,
+   "youtube_suggest": 478,
+   "youtube_searches": 134,
+   "google_news_searches": 53,
+   "wikipedia_pageviews": 43,
+   "wikidata_lookups": 128,
    "wikidata_no_entity": 36,
    "google_trends_requests": 1,
-   "demand_seed_ok": 18,
+   "demand_seed_ok": 15,
    "demand_seed_failed": 0,
    "demand_seed_drop": {
     "english_no_property": 4,
-    "no_property": 251,
-    "political": 7,
-    "cap": 1
+    "no_property": 258,
+    "political": 6
    },
    "demand_seed_by_source": {
     "english_learning": 1,
-    "explainer_question": 2,
+    "explainer_question": 3,
     "wiki_top": 6,
-    "google_trends": 9
+    "google_trends": 5
    },
    "failed": 0
   },
   "cache": {
-   "hits": 2124,
-   "oldest_age_seconds": 7002,
-   "probe_cache_hits": 170,
-   "probe_cache_misses": 2087,
-   "run_elapsed_seconds": 395,
+   "hits": 2634,
+   "oldest_age_seconds": 1646,
+   "probe_cache_hits": 138,
+   "probe_cache_misses": 2165,
+   "run_elapsed_seconds": 333,
    "path": "/home/sandbox/trend-run/code/data/cache/demand.json",
    "hours": 20,
    "note": "probes are reused for 20 hours, so a two-hourly pass does not ask Google the same question twelve times a day. probe_cache_hits and probe_cache_misses count probe reads served from that cache against probe reads that had to be fetched; hits counts HTTP responses served from the half-hour response cache"
   }
  },
  "suggestion": {
-  "decided_at": "2026-12-11T12:25:55Z",
+  "decided_at": "2026-12-11T12:52:29Z",
   "what": null,
-  "why": "15 صف اترفض لقناة أطفال (مش طازج أو تغطيته رفيعة؛ أولهم: a kids channel does not take a story with no age). مفيش اقتراح: 95 row(s) are free to run and none passes all four gates (89 carry a single outlet; 1 have no article page, only the search feed that found them). They stay in the feed with their phrase and number, and nothing is suggested this hour; 1 more row(s) name a story the estate does not publish: ulum-basita-science: no_property (the niche pass names no property for this subject)",
+  "why": "15 صف اترفض لقناة أطفال (مش طازج أو تغطيته رفيعة؛ أولهم: a kids channel does not take a story with no age). مفيش اقتراح: 94 row(s) are free to run and none passes all four gates (90 carry a single outlet; 1 have no article page, only the search feed that found them). They stay in the feed with their phrase and number, and nothing is suggested this hour; 1 more row(s) name a story the estate does not publish: ulum-basita-science: no_property (the niche pass names no property for this subject)",
   "ineligible_rows": [
    {
     "topic": "تعلم الإنجليزية",
     "phrase": "تعلم الإنجليزية",
-    "median_views": 33408,
+    "median_views": 43134,
     "channel": "english-bel-arabiyy",
     "rank_eligible": false,
     "property_fit": true,
@@ -63,20 +62,9 @@
     "fit_basis": "english-bel-arabiyy carries this field"
    },
    {
-    "topic": "200 عام من سحر الفراعنة في اللوفر.. حضارة النيل تواصل إبهار العالم",
-    "phrase": "200 عام سحر",
-    "median_views": 11602,
-    "channel": "tarikh-hadarat",
-    "rank_eligible": false,
-    "property_fit": true,
-    "fit_route": "tarikh-hadarat",
-    "fit_verdict": "covered",
-    "fit_basis": "tarikh-hadarat carries this field"
-   },
-   {
-    "topic": "قبل قمة الغد.. تاريخ مواجهات مانشستر سيتي وتشيلسي",
-    "phrase": "تاريخ مواجهات مانشستر",
-    "median_views": 6944,
+    "topic": "مانشستر سيتي يفتتح متحفاً تفاعلياً يوثق تاريخ النادي عبر الأجيال",
+    "phrase": "مانشستر سيتي يفتتح",
+    "median_views": 22012,
     "channel": "tarikh-hadarat",
     "rank_eligible": false,
     "property_fit": true,
@@ -100,12 +88,12 @@
  "batch_count": 0,
  "suggestions": [
   {
-   "rank": 2,
+   "rank": 1,
    "topic_id": "t-0c8eb07de80f",
    "payload_rank": null,
    "topic": "ليه جهاز المناعة يهاجم الجسم",
    "keyword": "المناعة",
-   "angle": "978 وسيط مشاهدات في 7 أيام. الصفحة المرجعية: مقال «المناعة» على ويكيبيديا العربية.",
+   "angle": "1,589 وسيط مشاهدات في 7 أيام. الصفحة المرجعية: مقال «المناعة» على ويكيبيديا العربية.",
    "angle_kind": "gap",
    "question": null,
    "competition": {
@@ -129,14 +117,14 @@
    "unavailable": [],
    "country": "EG",
    "language": "ar",
-   "demand_volume": 978,
-   "demand_metric": "median views per video, uploads in the last 7 days (8 videos)",
+   "demand_volume": 1589,
+   "demand_metric": "median views per video, uploads in the last 7 days (9 videos)",
    "demand_endpoint": "https://www.youtube.com/results?search_query=%D9%84%D9%8A%D9%87%20%D8%AC%D9%87%D8%A7%D8%B2%20%D8%A7%D9%84%D9%85%D9%86%D8%A7%D8%B9%D8%A9%20%D9%8A%D9%87%D8%A7%D8%AC%D9%85%20%D8%A7%D9%84%D8%AC%D8%B3%D9%85&hl=ar&gl=EG&sp=EgIIAw%3D%3D",
-   "demand_fetched_at": "2026-12-11T12:21:17Z",
+   "demand_fetched_at": "2026-12-11T12:47:36Z",
    "demand_phrase": "ليه جهاز المناعة يهاجم الجسم",
    "demand_scope": "story",
    "rank_eligible": true,
-   "story_match": "the videos for this phrase carry a word that names this story: يهاجم (4 of 8 videos)",
+   "story_match": "the videos for this phrase carry a word that names this story: يهاجم (4 of 9 videos)",
    "standing_ok": null,
    "property_fit": false,
    "property_fit_verdict": "no_property",
@@ -160,52 +148,52 @@
      "phrase": "ليه ليه جهاز المناعة يهاجم الجسم",
      "count": 1,
      "endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&hl=ar&gl=EG&q=%D9%84%D9%8A%D9%87%20%D9%84%D9%8A%D9%87%20%D8%AC%D9%87%D8%A7%D8%B2%20%D8%A7%D9%84%D9%85%D9%86%D8%A7%D8%B9%D8%A9%20%D9%8A%D9%87%D8%A7%D8%AC%D9%85%20%D8%A7%D9%84%D8%AC%D8%B3%D9%85",
-     "fetched_at": "2026-12-11T12:21:18Z"
+     "fetched_at": "2026-12-11T12:47:36Z"
     },
     {
      "form": "إزاي",
      "phrase": "إزاي ليه جهاز المناعة يهاجم الجسم",
      "count": 0,
      "endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&hl=ar&gl=EG&q=%D8%A5%D8%B2%D8%A7%D9%8A%20%D9%84%D9%8A%D9%87%20%D8%AC%D9%87%D8%A7%D8%B2%20%D8%A7%D9%84%D9%85%D9%86%D8%A7%D8%B9%D8%A9%20%D9%8A%D9%87%D8%A7%D8%AC%D9%85%20%D8%A7%D9%84%D8%AC%D8%B3%D9%85",
-     "fetched_at": "2026-12-11T12:21:18Z"
+     "fetched_at": "2026-12-11T12:47:36Z"
     },
     {
      "form": "هل",
      "phrase": "هل ليه جهاز المناعة يهاجم الجسم",
      "count": 1,
      "endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&hl=ar&gl=EG&q=%D9%87%D9%84%20%D9%84%D9%8A%D9%87%20%D8%AC%D9%87%D8%A7%D8%B2%20%D8%A7%D9%84%D9%85%D9%86%D8%A7%D8%B9%D8%A9%20%D9%8A%D9%87%D8%A7%D8%AC%D9%85%20%D8%A7%D9%84%D8%AC%D8%B3%D9%85",
-     "fetched_at": "2026-12-11T12:21:18Z"
+     "fetched_at": "2026-12-11T12:47:36Z"
     },
     {
      "form": "امتى",
      "phrase": "امتى ليه جهاز المناعة يهاجم الجسم",
      "count": 0,
      "endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&hl=ar&gl=EG&q=%D8%A7%D9%85%D8%AA%D9%89%20%D9%84%D9%8A%D9%87%20%D8%AC%D9%87%D8%A7%D8%B2%20%D8%A7%D9%84%D9%85%D9%86%D8%A7%D8%B9%D8%A9%20%D9%8A%D9%87%D8%A7%D8%AC%D9%85%20%D8%A7%D9%84%D8%AC%D8%B3%D9%85",
-     "fetched_at": "2026-12-11T12:21:18Z"
+     "fetched_at": "2026-12-11T12:47:36Z"
     },
     {
      "form": "فين",
      "phrase": "فين ليه جهاز المناعة يهاجم الجسم",
      "count": 0,
      "endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&hl=ar&gl=EG&q=%D9%81%D9%8A%D9%86%20%D9%84%D9%8A%D9%87%20%D8%AC%D9%87%D8%A7%D8%B2%20%D8%A7%D9%84%D9%85%D9%86%D8%A7%D8%B9%D8%A9%20%D9%8A%D9%87%D8%A7%D8%AC%D9%85%20%D8%A7%D9%84%D8%AC%D8%B3%D9%85",
-     "fetched_at": "2026-12-11T12:21:18Z"
+     "fetched_at": "2026-12-11T12:47:36Z"
     },
     {
      "form": "كام",
      "phrase": "كام ليه جهاز المناعة يهاجم الجسم",
      "count": 0,
      "endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&hl=ar&gl=EG&q=%D9%83%D8%A7%D9%85%20%D9%84%D9%8A%D9%87%20%D8%AC%D9%87%D8%A7%D8%B2%20%D8%A7%D9%84%D9%85%D9%86%D8%A7%D8%B9%D8%A9%20%D9%8A%D9%87%D8%A7%D8%AC%D9%85%20%D8%A7%D9%84%D8%AC%D8%B3%D9%85",
-     "fetched_at": "2026-12-11T12:21:18Z"
+     "fetched_at": "2026-12-11T12:47:36Z"
     },
     {
      "form": "مين",
      "phrase": "مين ليه جهاز المناعة يهاجم الجسم",
      "count": 0,
      "endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&hl=ar&gl=EG&q=%D9%85%D9%8A%D9%86%20%D9%84%D9%8A%D9%87%20%D8%AC%D9%87%D8%A7%D8%B2%20%D8%A7%D9%84%D9%85%D9%86%D8%A7%D8%B9%D8%A9%20%D9%8A%D9%87%D8%A7%D8%AC%D9%85%20%D8%A7%D9%84%D8%AC%D8%B3%D9%85",
-     "fetched_at": "2026-12-11T12:21:18Z"
+     "fetched_at": "2026-12-11T12:47:36Z"
     }
    ],
-   "suggest_volume": 978,
+   "suggest_volume": 1589,
    "direction": "unknown",
    "direction_score": null,
    "direction_endpoint": null,
@@ -221,154 +209,10 @@
    "age_days": null,
    "date_basis": null,
    "decision": "queued",
-   "decision_reason": "rank 2 of 42 taken rows"
+   "decision_reason": "rank 1 of 34 taken rows"
   },
   {
-   "rank": 11,
-   "topic_id": "t-5fb5601e6117",
-   "payload_rank": 2,
-   "topic": "قبل قمة الغد.. تاريخ مواجهات مانشستر سيتي وتشيلسي",
-   "keyword": "مواجهات",
-   "angle": "ما هو تاريخ مواجهات ريال مدريد وبرشلونة",
-   "angle_kind": "question",
-   "question": "ما هو تاريخ مواجهات ريال مدريد وبرشلونة",
-   "competition": {
-    "outlets_covering": 28,
-    "saturation": "saturated",
-    "outlets": [
-     "المصري اليوم",
-     "شبكة تواصل الإخبارية"
-    ]
-   },
-   "thin": false,
-   "thin_note": null,
-   "seed_source": null,
-   "validity_path": "learning",
-   "validity_source": "explainer",
-   "eligible": true,
-   "opportunity": 12.5,
-   "attention": {
-    "what": "مانشستر",
-    "views": 197,
-    "days": 14,
-    "endpoint": "https://wikimedia.org/api/rest_v1/metrics/pageviews/per-article/ar.wikipedia/all-access/user/%D9%85%D8%A7%D9%86%D8%B4%D8%B3%D8%AA%D8%B1/daily/20261127/20261211"
-   },
-   "unavailable": [
-    "google_trends_traffic: no traffic figure for this query in the geographies read",
-    "youtube_suggest: no completion carrying the topic on the video surface"
-   ],
-   "country": "EG",
-   "language": "ar",
-   "demand_volume": 6944,
-   "demand_metric": "median views per video, uploads in the last 7 days (10 videos)",
-   "demand_endpoint": "https://www.youtube.com/results?search_query=%D8%AA%D8%A7%D8%B1%D9%8A%D8%AE%20%D9%85%D9%88%D8%A7%D8%AC%D9%87%D8%A7%D8%AA%20%D9%85%D8%A7%D9%86%D8%B4%D8%B3%D8%AA%D8%B1&hl=ar&gl=EG&sp=EgIIAw%3D%3D",
-   "demand_fetched_at": "2026-12-11T12:21:52Z",
-   "demand_phrase": "تاريخ مواجهات مانشستر",
-   "demand_scope": "query",
-   "rank_eligible": false,
-   "story_match": "none of the 10 video titles carries a word that names this story: the number is the search phrase's, not the story's",
-   "standing_ok": true,
-   "property_fit": true,
-   "property_fit_verdict": "covered",
-   "property_fit_route": "tarikh-hadarat",
-   "property_fit_basis": "tarikh-hadarat carries this field",
-   "property_fit_declared": [
-    "history"
-   ],
-   "sites": [
-    {
-     "slug": "tarikh-hadarat",
-     "angle": "حاجة زي دي حصلت قبل كده امتى: السياق التاريخي",
-     "name": "تاريخ وحضارات (tarikh-hadarat)",
-     "url": "https://tarikh-hadarat.blogspot.com/"
-    },
-    {
-     "slug": "instagram-mohamedsalah",
-     "angle": "the property's own angle: عالم واحد: علوم، تاريخ، قصص، لغة، وتقنية في مكان واحد.",
-     "name": "Mohamed Salah (instagram)",
-     "url": "https://www.instagram.com/mohamedsala77o/"
-    }
-   ],
-   "question_demand": 0,
-   "question_raw": 0,
-   "question_floor": 0,
-   "question_saturated": false,
-   "question_has_demand": false,
-   "question_formula": "raw 0 over 7 forms (0.00 each) - 10 x 0 capped forms = 0",
-   "question_forms": [
-    {
-     "form": "ليه",
-     "phrase": "ليه تاريخ مواجهات مانشستر",
-     "count": 0,
-     "endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&hl=ar&gl=EG&q=%D9%84%D9%8A%D9%87%20%D8%AA%D8%A7%D8%B1%D9%8A%D8%AE%20%D9%85%D9%88%D8%A7%D8%AC%D9%87%D8%A7%D8%AA%20%D9%85%D8%A7%D9%86%D8%B4%D8%B3%D8%AA%D8%B1",
-     "fetched_at": "2026-12-11T12:21:50Z"
-    },
-    {
-     "form": "إزاي",
-     "phrase": "إزاي تاريخ مواجهات مانشستر",
-     "count": 0,
-     "endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&hl=ar&gl=EG&q=%D8%A5%D8%B2%D8%A7%D9%8A%20%D8%AA%D8%A7%D8%B1%D9%8A%D8%AE%20%D9%85%D9%88%D8%A7%D8%AC%D9%87%D8%A7%D8%AA%20%D9%85%D8%A7%D9%86%D8%B4%D8%B3%D8%AA%D8%B1",
-     "fetched_at": "2026-12-11T12:21:50Z"
-    },
-    {
-     "form": "هل",
-     "phrase": "هل تاريخ مواجهات مانشستر",
-     "count": 0,
-     "endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&hl=ar&gl=EG&q=%D9%87%D9%84%20%D8%AA%D8%A7%D8%B1%D9%8A%D8%AE%20%D9%85%D9%88%D8%A7%D8%AC%D9%87%D8%A7%D8%AA%20%D9%85%D8%A7%D9%86%D8%B4%D8%B3%D8%AA%D8%B1",
-     "fetched_at": "2026-12-11T12:21:47Z"
-    },
-    {
-     "form": "امتى",
-     "phrase": "امتى تاريخ مواجهات مانشستر",
-     "count": 0,
-     "endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&hl=ar&gl=EG&q=%D8%A7%D9%85%D8%AA%D9%89%20%D8%AA%D8%A7%D8%B1%D9%8A%D8%AE%20%D9%85%D9%88%D8%A7%D8%AC%D9%87%D8%A7%D8%AA%20%D9%85%D8%A7%D9%86%D8%B4%D8%B3%D8%AA%D8%B1",
-     "fetched_at": "2026-12-11T12:21:53Z"
-    },
-    {
-     "form": "فين",
-     "phrase": "فين تاريخ مواجهات مانشستر",
-     "count": 0,
-     "endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&hl=ar&gl=EG&q=%D9%81%D9%8A%D9%86%20%D8%AA%D8%A7%D8%B1%D9%8A%D8%AE%20%D9%85%D9%88%D8%A7%D8%AC%D9%87%D8%A7%D8%AA%20%D9%85%D8%A7%D9%86%D8%B4%D8%B3%D8%AA%D8%B1",
-     "fetched_at": "2026-12-11T12:21:53Z"
-    },
-    {
-     "form": "كام",
-     "phrase": "كام تاريخ مواجهات مانشستر",
-     "count": 0,
-     "endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&hl=ar&gl=EG&q=%D9%83%D8%A7%D9%85%20%D8%AA%D8%A7%D8%B1%D9%8A%D8%AE%20%D9%85%D9%88%D8%A7%D8%AC%D9%87%D8%A7%D8%AA%20%D9%85%D8%A7%D9%86%D8%B4%D8%B3%D8%AA%D8%B1",
-     "fetched_at": "2026-12-11T12:21:54Z"
-    },
-    {
-     "form": "مين",
-     "phrase": "مين تاريخ مواجهات مانشستر",
-     "count": 0,
-     "endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&hl=ar&gl=EG&q=%D9%85%D9%8A%D9%86%20%D8%AA%D8%A7%D8%B1%D9%8A%D8%AE%20%D9%85%D9%88%D8%A7%D8%AC%D9%87%D8%A7%D8%AA%20%D9%85%D8%A7%D9%86%D8%B4%D8%B3%D8%AA%D8%B1",
-     "fetched_at": "2026-12-11T12:21:54Z"
-    }
-   ],
-   "suggest_volume": 20,
-   "direction": "unknown",
-   "direction_score": 48.5,
-   "direction_endpoint": "https://msalah3003-blip.github.io/data/trends/latest.json",
-   "target_kind": "site",
-   "target_channel": "tarikh-hadarat",
-   "target_language": "ar",
-   "score": 48.5,
-   "coverage_outlets": [
-    "المصري اليوم",
-    "شبكة تواصل الإخبارية"
-   ],
-   "source_url": "https://www.almasryalyoum.com/news/details/4435100",
-   "source_url_kind": "article",
-   "event_age_hours": 3.2,
-   "event_date": "2026-12-11T09:09:54Z",
-   "age_days": 0.13,
-   "date_basis": "newest publication date among the signals that carried the story; the event's own date is not in the feed",
-   "decision": "queued",
-   "decision_reason": "rank 11 of 42 taken rows"
-  },
-  {
-   "rank": 18,
+   "rank": 19,
    "topic_id": "t-ec6d92895edd",
    "payload_rank": null,
    "topic": "ذكاء اصطناعي",
@@ -377,17 +221,19 @@
    "angle_kind": "question",
    "question": "ذكاء اصطناعي",
    "competition": {
-    "outlets_covering": 45,
+    "outlets_covering": 44,
     "saturation": "saturated",
     "outlets": [
      "BBC",
-     "CNN Arabic",
      "CNN الاقتصادية",
      "Euronews.com",
+     "Fana News -",
      "Forbes Middle East",
      "Investing.com",
+     "Invezz",
      "Masrawy",
      "Reuters",
+     "SWI swissinfo.ch",
      "Unite.AI",
      "Vietnam.vn",
      "XTB.com",
@@ -398,25 +244,22 @@
      "أراجيك - Arageek",
      "أريبيان بزنس",
      "إرم بزنس",
-     "اقتصاد سكاي نيوز عربية",
-     "الإمارات نيوز",
+     "البيان",
      "التلفزيون العربي",
      "الجزيرة نت",
-     "الشرق",
      "الشرق الأوسط",
      "الشرق بلومبرغ",
      "العربي الجديد",
      "العربية",
-     "الفلاح اليوم",
      "المتداول العربي",
+     "المصري اليوم",
      "المعلومة",
      "الهيئة الوطنية للإعلام",
      "اليوم السابع",
-     "اندبندنت عربية",
-     "برلمانى",
      "بوابة أخبار اليوم الإلكترونية",
-     "بوابة الأهرام",
+     "بوابة التكنولوجيا المالية",
      "بوابة روز اليوسف",
+     "جريدة البورصة",
      "سكاي نيوز عربية",
      "شبكة يافا الإخبارية",
      "صحيفة الخليج",
@@ -443,14 +286,14 @@
    "unavailable": [],
    "country": "AR",
    "language": "ar",
-   "demand_volume": 57685,
-   "demand_metric": "median views per video, uploads in the last 7 days (15 videos)",
+   "demand_volume": 58305,
+   "demand_metric": "median views per video, uploads in the last 7 days (17 videos)",
    "demand_endpoint": "https://www.youtube.com/results?search_query=%D8%B0%D9%83%D8%A7%D8%A1%20%D8%A7%D8%B5%D8%B7%D9%86%D8%A7%D8%B9%D9%8A&hl=ar&gl=EG&sp=EgIIAw%3D%3D",
-   "demand_fetched_at": "2026-12-11T12:21:21Z",
+   "demand_fetched_at": "2026-12-11T12:47:39Z",
    "demand_phrase": "ذكاء اصطناعي",
    "demand_scope": "query",
    "rank_eligible": false,
-   "story_match": "none of the 15 video titles carries a word that names this story: the number is the search phrase's, not the story's",
+   "story_match": "none of the 17 video titles carries a word that names this story: the number is the search phrase's, not the story's",
    "standing_ok": null,
    "property_fit": true,
    "property_fit_verdict": "covered",
@@ -475,49 +318,49 @@
      "phrase": "ليه ذكاء اصطناعي",
      "count": 2,
      "endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&hl=ar&gl=EG&q=%D9%84%D9%8A%D9%87%20%D8%B0%D9%83%D8%A7%D8%A1%20%D8%A7%D8%B5%D8%B7%D9%86%D8%A7%D8%B9%D9%8A",
-     "fetched_at": "2026-12-11T12:21:21Z"
+     "fetched_at": "2026-12-11T12:47:39Z"
     },
     {
      "form": "إزاي",
      "phrase": "إزاي ذكاء اصطناعي",
      "count": 10,
      "endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&hl=ar&gl=EG&q=%D8%A5%D8%B2%D8%A7%D9%8A%20%D8%B0%D9%83%D8%A7%D8%A1%20%D8%A7%D8%B5%D8%B7%D9%86%D8%A7%D8%B9%D9%8A",
-     "fetched_at": "2026-12-11T12:21:21Z"
+     "fetched_at": "2026-12-11T12:47:39Z"
     },
     {
      "form": "هل",
      "phrase": "هل ذكاء اصطناعي",
      "count": 10,
      "endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&hl=ar&gl=EG&q=%D9%87%D9%84%20%D8%B0%D9%83%D8%A7%D8%A1%20%D8%A7%D8%B5%D8%B7%D9%86%D8%A7%D8%B9%D9%8A",
-     "fetched_at": "2026-12-11T12:21:21Z"
+     "fetched_at": "2026-12-11T12:47:39Z"
     },
     {
      "form": "امتى",
      "phrase": "امتى ذكاء اصطناعي",
      "count": 0,
      "endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&hl=ar&gl=EG&q=%D8%A7%D9%85%D8%AA%D9%89%20%D8%B0%D9%83%D8%A7%D8%A1%20%D8%A7%D8%B5%D8%B7%D9%86%D8%A7%D8%B9%D9%8A",
-     "fetched_at": "2026-12-11T12:21:21Z"
+     "fetched_at": "2026-12-11T12:47:39Z"
     },
     {
      "form": "فين",
      "phrase": "فين ذكاء اصطناعي",
      "count": 1,
      "endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&hl=ar&gl=EG&q=%D9%81%D9%8A%D9%86%20%D8%B0%D9%83%D8%A7%D8%A1%20%D8%A7%D8%B5%D8%B7%D9%86%D8%A7%D8%B9%D9%8A",
-     "fetched_at": "2026-12-11T12:21:21Z"
+     "fetched_at": "2026-12-11T12:47:39Z"
     },
     {
      "form": "كام",
      "phrase": "كام ذكاء اصطناعي",
      "count": 9,
      "endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&hl=ar&gl=EG&q=%D9%83%D8%A7%D9%85%20%D8%B0%D9%83%D8%A7%D8%A1%20%D8%A7%D8%B5%D8%B7%D9%86%D8%A7%D8%B9%D9%8A",
-     "fetched_at": "2026-12-11T12:21:21Z"
+     "fetched_at": "2026-12-11T12:47:39Z"
     },
     {
      "form": "مين",
      "phrase": "مين ذكاء اصطناعي",
      "count": 10,
      "endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&hl=ar&gl=EG&q=%D9%85%D9%8A%D9%86%20%D8%B0%D9%83%D8%A7%D8%A1%20%D8%A7%D8%B5%D8%B7%D9%86%D8%A7%D8%B9%D9%8A",
-     "fetched_at": "2026-12-11T12:21:21Z"
+     "fetched_at": "2026-12-11T12:47:39Z"
     }
    ],
    "suggest_volume": "825",
@@ -536,179 +379,10 @@
    "age_days": null,
    "date_basis": null,
    "decision": "queued",
-   "decision_reason": "rank 18 of 42 taken rows"
+   "decision_reason": "rank 19 of 34 taken rows"
   },
   {
-   "rank": 19,
-   "topic_id": "t-2c6de2dad367",
-   "payload_rank": null,
-   "topic": "يوتيوب",
-   "keyword": "يوتيوب",
-   "angle": "يوتيوب",
-   "angle_kind": "question",
-   "question": "يوتيوب",
-   "competition": {
-    "outlets_covering": 46,
-    "saturation": "saturated",
-    "outlets": [
-     "365Scores",
-     "Animation Magazine",
-     "CNN الاقتصادية",
-     "Euronews.com",
-     "Investing.com",
-     "MENAFN.com",
-     "Masrawy",
-     "NHKニュース",
-     "Premier League",
-     "Vietnam.vn",
-     "Wamda",
-     "annahar.com",
-     "bisara7a",
-     "www.hiamag.com",
-     "أخبار 24",
-     "أخبار حياة",
-     "البوابة التقنية",
-     "البيان",
-     "الجزيرة نت",
-     "الشرق",
-     "الشرق الأوسط",
-     "العربي الجديد",
-     "العربية",
-     "العين الإخبارية",
-     "المصري اليوم",
-     "الوطن",
-     "اليوم السابع",
-     "بوابة التكنولوجيا المالية",
-     "بوابة الشروق",
-     "جريدة البلاد",
-     "جريدة الشرق",
-     "جريدة القدس",
-     "جهات الإخبارية",
-     "سانا",
-     "سكاي نيوز عربية",
-     "شاشة نيوز",
-     "شبكة تواصل الإخبارية",
-     "شبكة سرمد الإعلامية",
-     "صدى البلد",
-     "عرب 48",
-     "عين ليبيا",
-     "فيتو",
-     "قناة الغد",
-     "مبتدا",
-     "موقع مصر الإخباري",
-     "وكالة خبر للأنباء"
-    ]
-   },
-   "thin": false,
-   "thin_note": null,
-   "seed_source": "wiki_top",
-   "validity_path": "learning",
-   "validity_source": "wiki_top",
-   "eligible": true,
-   "opportunity": 30.0,
-   "attention": {
-    "what": null,
-    "views": null,
-    "days": null,
-    "endpoint": null
-   },
-   "unavailable": [],
-   "country": "AR",
-   "language": "ar",
-   "demand_volume": 53586,
-   "demand_metric": "median views per video, uploads in the last 7 days (12 videos)",
-   "demand_endpoint": "https://www.youtube.com/results?search_query=%D9%8A%D9%88%D8%AA%D9%8A%D9%88%D8%A8&hl=ar&gl=EG&sp=EgIIAw%3D%3D",
-   "demand_fetched_at": "2026-12-11T12:21:18Z",
-   "demand_phrase": "يوتيوب",
-   "demand_scope": "query",
-   "rank_eligible": false,
-   "story_match": "none of the 12 video titles carries a word that names this story: the number is the search phrase's, not the story's",
-   "standing_ok": null,
-   "property_fit": false,
-   "property_fit_verdict": "no_property",
-   "property_fit_route": "needs a new property",
-   "property_fit_basis": "the niche pass names no property for this subject",
-   "property_fit_declared": [
-    "entertainment"
-   ],
-   "sites": [],
-   "question_demand": 6,
-   "question_raw": 56,
-   "question_floor": 50,
-   "question_saturated": false,
-   "question_has_demand": true,
-   "question_formula": "raw 56 over 7 forms (8.00 each) - 10 x 5 capped forms = 6",
-   "question_forms": [
-    {
-     "form": "ليه",
-     "phrase": "ليه يوتيوب",
-     "count": 10,
-     "endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&hl=ar&gl=EG&q=%D9%84%D9%8A%D9%87%20%D9%8A%D9%88%D8%AA%D9%8A%D9%88%D8%A8",
-     "fetched_at": "2026-12-11T12:21:19Z"
-    },
-    {
-     "form": "إزاي",
-     "phrase": "إزاي يوتيوب",
-     "count": 10,
-     "endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&hl=ar&gl=EG&q=%D8%A5%D8%B2%D8%A7%D9%8A%20%D9%8A%D9%88%D8%AA%D9%8A%D9%88%D8%A8",
-     "fetched_at": "2026-12-11T12:21:19Z"
-    },
-    {
-     "form": "هل",
-     "phrase": "هل يوتيوب",
-     "count": 10,
-     "endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&hl=ar&gl=EG&q=%D9%87%D9%84%20%D9%8A%D9%88%D8%AA%D9%8A%D9%88%D8%A8",
-     "fetched_at": "2026-12-11T12:21:19Z"
-    },
-    {
-     "form": "امتى",
-     "phrase": "امتى يوتيوب",
-     "count": 0,
-     "endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&hl=ar&gl=EG&q=%D8%A7%D9%85%D8%AA%D9%89%20%D9%8A%D9%88%D8%AA%D9%8A%D9%88%D8%A8",
-     "fetched_at": "2026-12-11T12:21:19Z"
-    },
-    {
-     "form": "فين",
-     "phrase": "فين يوتيوب",
-     "count": 10,
-     "endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&hl=ar&gl=EG&q=%D9%81%D9%8A%D9%86%20%D9%8A%D9%88%D8%AA%D9%8A%D9%88%D8%A8",
-     "fetched_at": "2026-12-11T12:21:19Z"
-    },
-    {
-     "form": "كام",
-     "phrase": "كام يوتيوب",
-     "count": 10,
-     "endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&hl=ar&gl=EG&q=%D9%83%D8%A7%D9%85%20%D9%8A%D9%88%D8%AA%D9%8A%D9%88%D8%A8",
-     "fetched_at": "2026-12-11T12:21:20Z"
-    },
-    {
-     "form": "مين",
-     "phrase": "مين يوتيوب",
-     "count": 6,
-     "endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&hl=ar&gl=EG&q=%D9%85%D9%8A%D9%86%20%D9%8A%D9%88%D8%AA%D9%8A%D9%88%D8%A8",
-     "fetched_at": "2026-12-11T12:21:20Z"
-    }
-   ],
-   "suggest_volume": "1433",
-   "direction": "top-read on Arabic Wikipedia",
-   "direction_score": null,
-   "direction_endpoint": "https://wikimedia.org/api/rest_v1/metrics/pageviews/top/ar.wikipedia/all-access/2026/12/10",
-   "target_kind": "site",
-   "target_channel": "laab",
-   "target_language": null,
-   "score": null,
-   "coverage_outlets": [],
-   "source_url": "https://ar.wikipedia.org/wiki/يوتيوب",
-   "source_url_kind": "article",
-   "event_age_hours": null,
-   "event_date": null,
-   "age_days": null,
-   "date_basis": null,
-   "decision": "queued",
-   "decision_reason": "rank 19 of 42 taken rows"
-  },
-  {
-   "rank": 21,
+   "rank": 20,
    "topic_id": "t-0aeec16fe08f",
    "payload_rank": null,
    "topic": "تعلم الإنجليزية",
@@ -788,10 +462,10 @@
    "unavailable": [],
    "country": "EG",
    "language": "ar",
-   "demand_volume": 33408,
+   "demand_volume": 43134,
    "demand_metric": "median views per video, uploads in the last 7 days (16 videos)",
    "demand_endpoint": "https://www.youtube.com/results?search_query=%D8%AA%D8%B9%D9%84%D9%85%20%D8%A7%D9%84%D8%A5%D9%86%D8%AC%D9%84%D9%8A%D8%B2%D9%8A%D8%A9&hl=ar&gl=EG&sp=EgIIAw%3D%3D",
-   "demand_fetched_at": "2026-12-11T12:21:13Z",
+   "demand_fetched_at": "2026-12-11T12:47:34Z",
    "demand_phrase": "تعلم الإنجليزية",
    "demand_scope": "query",
    "rank_eligible": false,
@@ -817,49 +491,49 @@
      "phrase": "ليه تعلم الإنجليزية",
      "count": 0,
      "endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&hl=ar&gl=EG&q=%D9%84%D9%8A%D9%87%20%D8%AA%D8%B9%D9%84%D9%85%20%D8%A7%D9%84%D8%A5%D9%86%D8%AC%D9%84%D9%8A%D8%B2%D9%8A%D8%A9",
-     "fetched_at": "2026-12-11T12:21:15Z"
+     "fetched_at": "2026-12-11T12:47:35Z"
     },
     {
      "form": "إزاي",
      "phrase": "إزاي تعلم الإنجليزية",
      "count": 0,
      "endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&hl=ar&gl=EG&q=%D8%A5%D8%B2%D8%A7%D9%8A%20%D8%AA%D8%B9%D9%84%D9%85%20%D8%A7%D9%84%D8%A5%D9%86%D8%AC%D9%84%D9%8A%D8%B2%D9%8A%D8%A9",
-     "fetched_at": "2026-12-11T12:21:15Z"
+     "fetched_at": "2026-12-11T12:47:35Z"
     },
     {
      "form": "هل",
      "phrase": "هل تعلم الإنجليزية",
      "count": 10,
      "endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&hl=ar&gl=EG&q=%D9%87%D9%84%20%D8%AA%D8%B9%D9%84%D9%85%20%D8%A7%D9%84%D8%A5%D9%86%D8%AC%D9%84%D9%8A%D8%B2%D9%8A%D8%A9",
-     "fetched_at": "2026-12-11T12:21:15Z"
+     "fetched_at": "2026-12-11T12:47:35Z"
     },
     {
      "form": "امتى",
      "phrase": "امتى تعلم الإنجليزية",
      "count": 0,
      "endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&hl=ar&gl=EG&q=%D8%A7%D9%85%D8%AA%D9%89%20%D8%AA%D8%B9%D9%84%D9%85%20%D8%A7%D9%84%D8%A5%D9%86%D8%AC%D9%84%D9%8A%D8%B2%D9%8A%D8%A9",
-     "fetched_at": "2026-12-11T12:21:15Z"
+     "fetched_at": "2026-12-11T12:47:35Z"
     },
     {
      "form": "فين",
      "phrase": "فين تعلم الإنجليزية",
      "count": 0,
      "endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&hl=ar&gl=EG&q=%D9%81%D9%8A%D9%86%20%D8%AA%D8%B9%D9%84%D9%85%20%D8%A7%D9%84%D8%A5%D9%86%D8%AC%D9%84%D9%8A%D8%B2%D9%8A%D8%A9",
-     "fetched_at": "2026-12-11T12:21:15Z"
+     "fetched_at": "2026-12-11T12:47:35Z"
     },
     {
      "form": "كام",
      "phrase": "كام تعلم الإنجليزية",
      "count": 0,
      "endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&hl=ar&gl=EG&q=%D9%83%D8%A7%D9%85%20%D8%AA%D8%B9%D9%84%D9%85%20%D8%A7%D9%84%D8%A5%D9%86%D8%AC%D9%84%D9%8A%D8%B2%D9%8A%D8%A9",
-     "fetched_at": "2026-12-11T12:21:16Z"
+     "fetched_at": "2026-12-11T12:47:35Z"
     },
     {
      "form": "مين",
      "phrase": "مين تعلم الإنجليزية",
      "count": 0,
      "endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&hl=ar&gl=EG&q=%D9%85%D9%8A%D9%86%20%D8%AA%D8%B9%D9%84%D9%85%20%D8%A7%D9%84%D8%A5%D9%86%D8%AC%D9%84%D9%8A%D8%B2%D9%8A%D8%A9",
-     "fetched_at": "2026-12-11T12:21:16Z"
+     "fetched_at": "2026-12-11T12:47:35Z"
     }
    ],
    "suggest_volume": null,
@@ -878,53 +552,219 @@
    "age_days": null,
    "date_basis": null,
    "decision": "queued",
-   "decision_reason": "rank 21 of 42 taken rows"
+   "decision_reason": "rank 20 of 34 taken rows"
+  },
+  {
+   "rank": 21,
+   "topic_id": "t-2c6de2dad367",
+   "payload_rank": null,
+   "topic": "يوتيوب",
+   "keyword": "يوتيوب",
+   "angle": "يوتيوب",
+   "angle_kind": "question",
+   "question": "يوتيوب",
+   "competition": {
+    "outlets_covering": 46,
+    "saturation": "saturated",
+    "outlets": [
+     "365Scores",
+     "Animation Magazine",
+     "CNN الاقتصادية",
+     "Euronews.com",
+     "Investing.com",
+     "MENAFN.com",
+     "Masrawy",
+     "NHKニュース",
+     "Premier League",
+     "Vietnam.vn",
+     "Wamda",
+     "annahar.com",
+     "bisara7a",
+     "www.hiamag.com",
+     "أخبار 24",
+     "أخبار حياة",
+     "البوابة التقنية",
+     "البيان",
+     "الجزيرة نت",
+     "الشرق",
+     "الشرق الأوسط",
+     "العربي الجديد",
+     "العربية",
+     "العين الإخبارية",
+     "المصري اليوم",
+     "الوطن",
+     "اليوم السابع",
+     "بوابة التكنولوجيا المالية",
+     "بوابة الشروق",
+     "جريدة البلاد",
+     "جريدة الشرق",
+     "جريدة القدس",
+     "جهات الإخبارية",
+     "سانا",
+     "سكاي نيوز عربية",
+     "شاشة نيوز",
+     "شبكة تواصل الإخبارية",
+     "شبكة سرمد الإعلامية",
+     "صدى البلد",
+     "عرب 48",
+     "عين ليبيا",
+     "فيتو",
+     "قناة الغد",
+     "مبتدا",
+     "موقع مصر الإخباري",
+     "وكالة خبر للأنباء"
+    ]
+   },
+   "thin": false,
+   "thin_note": null,
+   "seed_source": "wiki_top",
+   "validity_path": "learning",
+   "validity_source": "wiki_top",
+   "eligible": true,
+   "opportunity": 30.0,
+   "attention": {
+    "what": null,
+    "views": null,
+    "days": null,
+    "endpoint": null
+   },
+   "unavailable": [],
+   "country": "AR",
+   "language": "ar",
+   "demand_volume": 41372,
+   "demand_metric": "median views per video, uploads in the last 7 days (12 videos)",
+   "demand_endpoint": "https://www.youtube.com/results?search_query=%D9%8A%D9%88%D8%AA%D9%8A%D9%88%D8%A8&hl=ar&gl=EG&sp=EgIIAw%3D%3D",
+   "demand_fetched_at": "2026-12-11T12:47:38Z",
+   "demand_phrase": "يوتيوب",
+   "demand_scope": "query",
+   "rank_eligible": false,
+   "story_match": "none of the 12 video titles carries a word that names this story: the number is the search phrase's, not the story's",
+   "standing_ok": null,
+   "property_fit": false,
+   "property_fit_verdict": "no_property",
+   "property_fit_route": "needs a new property",
+   "property_fit_basis": "the niche pass names no property for this subject",
+   "property_fit_declared": [
+    "entertainment"
+   ],
+   "sites": [],
+   "question_demand": 6,
+   "question_raw": 56,
+   "question_floor": 50,
+   "question_saturated": false,
+   "question_has_demand": true,
+   "question_formula": "raw 56 over 7 forms (8.00 each) - 10 x 5 capped forms = 6",
+   "question_forms": [
+    {
+     "form": "ليه",
+     "phrase": "ليه يوتيوب",
+     "count": 10,
+     "endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&hl=ar&gl=EG&q=%D9%84%D9%8A%D9%87%20%D9%8A%D9%88%D8%AA%D9%8A%D9%88%D8%A8",
+     "fetched_at": "2026-12-11T12:47:39Z"
+    },
+    {
+     "form": "إزاي",
+     "phrase": "إزاي يوتيوب",
+     "count": 10,
+     "endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&hl=ar&gl=EG&q=%D8%A5%D8%B2%D8%A7%D9%8A%20%D9%8A%D9%88%D8%AA%D9%8A%D9%88%D8%A8",
+     "fetched_at": "2026-12-11T12:47:39Z"
+    },
+    {
+     "form": "هل",
+     "phrase": "هل يوتيوب",
+     "count": 10,
+     "endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&hl=ar&gl=EG&q=%D9%87%D9%84%20%D9%8A%D9%88%D8%AA%D9%8A%D9%88%D8%A8",
+     "fetched_at": "2026-12-11T12:47:39Z"
+    },
+    {
+     "form": "امتى",
+     "phrase": "امتى يوتيوب",
+     "count": 0,
+     "endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&hl=ar&gl=EG&q=%D8%A7%D9%85%D8%AA%D9%89%20%D9%8A%D9%88%D8%AA%D9%8A%D9%88%D8%A8",
+     "fetched_at": "2026-12-11T12:47:39Z"
+    },
+    {
+     "form": "فين",
+     "phrase": "فين يوتيوب",
+     "count": 10,
+     "endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&hl=ar&gl=EG&q=%D9%81%D9%8A%D9%86%20%D9%8A%D9%88%D8%AA%D9%8A%D9%88%D8%A8",
+     "fetched_at": "2026-12-11T12:47:39Z"
+    },
+    {
+     "form": "كام",
+     "phrase": "كام يوتيوب",
+     "count": 10,
+     "endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&hl=ar&gl=EG&q=%D9%83%D8%A7%D9%85%20%D9%8A%D9%88%D8%AA%D9%8A%D9%88%D8%A8",
+     "fetched_at": "2026-12-11T12:47:39Z"
+    },
+    {
+     "form": "مين",
+     "phrase": "مين يوتيوب",
+     "count": 6,
+     "endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&hl=ar&gl=EG&q=%D9%85%D9%8A%D9%86%20%D9%8A%D9%88%D8%AA%D9%8A%D9%88%D8%A8",
+     "fetched_at": "2026-12-11T12:47:39Z"
+    }
+   ],
+   "suggest_volume": "1433",
+   "direction": "top-read on Arabic Wikipedia",
+   "direction_score": null,
+   "direction_endpoint": "https://wikimedia.org/api/rest_v1/metrics/pageviews/top/ar.wikipedia/all-access/2026/12/10",
+   "target_kind": "site",
+   "target_channel": "laab",
+   "target_language": null,
+   "score": null,
+   "coverage_outlets": [],
+   "source_url": "https://ar.wikipedia.org/wiki/يوتيوب",
+   "source_url_kind": "article",
+   "event_age_hours": null,
+   "event_date": null,
+   "age_days": null,
+   "date_basis": null,
+   "decision": "queued",
+   "decision_reason": "rank 21 of 34 taken rows"
   },
   {
    "rank": 23,
-   "topic_id": "t-dc0b08c7aff5",
-   "payload_rank": 8,
-   "topic": "200 عام من سحر الفراعنة في اللوفر.. حضارة النيل تواصل إبهار العالم",
-   "keyword": "200",
+   "topic_id": "t-d89eea4373a0",
+   "payload_rank": 59,
+   "topic": "مانشستر سيتي يفتتح متحفاً تفاعلياً يوثق تاريخ النادي عبر الأجيال",
+   "keyword": "مانشستر",
    "angle": "the Arabic explainer is the gap",
    "angle_kind": "gap",
-   "question": "إيه اللي بيحصل في «200 عام من سحر الفراعنة في اللوفر.. حضارة النيل تواصل إبهار العالم» وإيه اللي لسه مش معروف؟",
+   "question": "كيف تكتب مانشستر سيتي بالانجليزي",
    "competition": {
-    "outlets_covering": 3,
+    "outlets_covering": 1,
     "saturation": "thin",
     "outlets": [
-     "صدى البلد"
+     "البيان"
     ]
    },
    "thin": true,
-   "thin_note": "رفيع: 3 وسيلة بس؛ الأسماء المسجّلة (صدى البلد). المصدر: عدّ المحرك للوسائل اللي غطّت نفس الحدث، والأسماء من الإشارات اللي حملت الخبر.",
+   "thin_note": "رفيع: 1 وسيلة بس؛ الأسماء المسجّلة (البيان). المصدر: عدّ المحرك للوسائل اللي غطّت نفس الحدث، والأسماء من الإشارات اللي حملت الخبر.",
    "seed_source": null,
    "validity_path": "learning",
    "validity_source": "explainer",
    "eligible": true,
-   "opportunity": 21.2,
+   "opportunity": 66.0,
    "attention": {
-    "what": "العالم",
-    "views": 222,
+    "what": "مانشستر",
+    "views": 197,
     "days": 14,
-    "endpoint": "https://wikimedia.org/api/rest_v1/metrics/pageviews/per-article/ar.wikipedia/all-access/user/%D8%A7%D9%84%D8%B9%D8%A7%D9%84%D9%85/daily/20261127/20261211"
+    "endpoint": "https://wikimedia.org/api/rest_v1/metrics/pageviews/per-article/ar.wikipedia/all-access/user/%D9%85%D8%A7%D9%86%D8%B4%D8%B3%D8%AA%D8%B1/daily/20261127/20261211"
    },
    "unavailable": [
-    "google_trends_traffic: no traffic figure for this query in the geographies read",
-    "suggestions: no locale completed the seed to this topic in its own script",
-    "question: no suggestion came back, so the row carries a template question",
-    "youtube_suggest: no completion carrying the topic on the video surface"
+    "google_trends_traffic: no traffic figure for this query in the geographies read"
    ],
    "country": "EG",
    "language": "ar",
-   "demand_volume": 11602,
-   "demand_metric": "median views per video, uploads in the last 7 days (14 videos)",
-   "demand_endpoint": "https://www.youtube.com/results?search_query=200%20%D8%B9%D8%A7%D9%85%20%D8%B3%D8%AD%D8%B1&hl=ar&gl=EG&sp=EgIIAw%3D%3D",
-   "demand_fetched_at": "2026-12-11T12:21:55Z",
-   "demand_phrase": "200 عام سحر",
+   "demand_volume": 22012,
+   "demand_metric": "median views per video, uploads in the last 7 days (10 videos)",
+   "demand_endpoint": "https://www.youtube.com/results?search_query=%D9%85%D8%A7%D9%86%D8%B4%D8%B3%D8%AA%D8%B1%20%D8%B3%D9%8A%D8%AA%D9%8A%20%D9%8A%D9%81%D8%AA%D8%AA%D8%AD&hl=ar&gl=EG&sp=EgIIAw%3D%3D",
+   "demand_fetched_at": "2026-12-11T12:48:58Z",
+   "demand_phrase": "مانشستر سيتي يفتتح",
    "demand_scope": "query",
    "rank_eligible": false,
-   "story_match": "none of the 14 video titles carries a word that names this story: the number is the search phrase's, not the story's",
+   "story_match": "none of the 10 video titles carries a word that names this story: the number is the search phrase's, not the story's",
    "standing_ok": false,
    "property_fit": true,
    "property_fit_verdict": "covered",
@@ -956,73 +796,73 @@
    "question_forms": [
     {
      "form": "ليه",
-     "phrase": "ليه 200 عام سحر",
+     "phrase": "ليه مانشستر سيتي يفتتح",
      "count": 0,
-     "endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&hl=ar&gl=EG&q=%D9%84%D9%8A%D9%87%20200%20%D8%B9%D8%A7%D9%85%20%D8%B3%D8%AD%D8%B1",
-     "fetched_at": "2026-12-11T12:21:55Z"
+     "endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&hl=ar&gl=EG&q=%D9%84%D9%8A%D9%87%20%D9%85%D8%A7%D9%86%D8%B4%D8%B3%D8%AA%D8%B1%20%D8%B3%D9%8A%D8%AA%D9%8A%20%D9%8A%D9%81%D8%AA%D8%AA%D8%AD",
+     "fetched_at": "2026-12-11T12:48:58Z"
     },
     {
      "form": "إزاي",
-     "phrase": "إزاي 200 عام سحر",
+     "phrase": "إزاي مانشستر سيتي يفتتح",
      "count": 0,
-     "endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&hl=ar&gl=EG&q=%D8%A5%D8%B2%D8%A7%D9%8A%20200%20%D8%B9%D8%A7%D9%85%20%D8%B3%D8%AD%D8%B1",
-     "fetched_at": "2026-12-11T12:21:55Z"
+     "endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&hl=ar&gl=EG&q=%D8%A5%D8%B2%D8%A7%D9%8A%20%D9%85%D8%A7%D9%86%D8%B4%D8%B3%D8%AA%D8%B1%20%D8%B3%D9%8A%D8%AA%D9%8A%20%D9%8A%D9%81%D8%AA%D8%AA%D8%AD",
+     "fetched_at": "2026-12-11T12:48:58Z"
     },
     {
      "form": "هل",
-     "phrase": "هل 200 عام سحر",
+     "phrase": "هل مانشستر سيتي يفتتح",
      "count": 0,
-     "endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&hl=ar&gl=EG&q=%D9%87%D9%84%20200%20%D8%B9%D8%A7%D9%85%20%D8%B3%D8%AD%D8%B1",
-     "fetched_at": "2026-12-11T12:21:55Z"
+     "endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&hl=ar&gl=EG&q=%D9%87%D9%84%20%D9%85%D8%A7%D9%86%D8%B4%D8%B3%D8%AA%D8%B1%20%D8%B3%D9%8A%D8%AA%D9%8A%20%D9%8A%D9%81%D8%AA%D8%AA%D8%AD",
+     "fetched_at": "2026-12-11T12:48:58Z"
     },
     {
      "form": "امتى",
-     "phrase": "امتى 200 عام سحر",
+     "phrase": "امتى مانشستر سيتي يفتتح",
      "count": 0,
-     "endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&hl=ar&gl=EG&q=%D8%A7%D9%85%D8%AA%D9%89%20200%20%D8%B9%D8%A7%D9%85%20%D8%B3%D8%AD%D8%B1",
-     "fetched_at": "2026-12-11T12:21:56Z"
+     "endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&hl=ar&gl=EG&q=%D8%A7%D9%85%D8%AA%D9%89%20%D9%85%D8%A7%D9%86%D8%B4%D8%B3%D8%AA%D8%B1%20%D8%B3%D9%8A%D8%AA%D9%8A%20%D9%8A%D9%81%D8%AA%D8%AA%D8%AD",
+     "fetched_at": "2026-12-11T12:48:58Z"
     },
     {
      "form": "فين",
-     "phrase": "فين 200 عام سحر",
+     "phrase": "فين مانشستر سيتي يفتتح",
      "count": 0,
-     "endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&hl=ar&gl=EG&q=%D9%81%D9%8A%D9%86%20200%20%D8%B9%D8%A7%D9%85%20%D8%B3%D8%AD%D8%B1",
-     "fetched_at": "2026-12-11T12:21:56Z"
+     "endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&hl=ar&gl=EG&q=%D9%81%D9%8A%D9%86%20%D9%85%D8%A7%D9%86%D8%B4%D8%B3%D8%AA%D8%B1%20%D8%B3%D9%8A%D8%AA%D9%8A%20%D9%8A%D9%81%D8%AA%D8%AA%D8%AD",
+     "fetched_at": "2026-12-11T12:48:58Z"
     },
     {
      "form": "كام",
-     "phrase": "كام 200 عام سحر",
+     "phrase": "كام مانشستر سيتي يفتتح",
      "count": 0,
-     "endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&hl=ar&gl=EG&q=%D9%83%D8%A7%D9%85%20200%20%D8%B9%D8%A7%D9%85%20%D8%B3%D8%AD%D8%B1",
-     "fetched_at": "2026-12-11T12:21:56Z"
+     "endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&hl=ar&gl=EG&q=%D9%83%D8%A7%D9%85%20%D9%85%D8%A7%D9%86%D8%B4%D8%B3%D8%AA%D8%B1%20%D8%B3%D9%8A%D8%AA%D9%8A%20%D9%8A%D9%81%D8%AA%D8%AA%D8%AD",
+     "fetched_at": "2026-12-11T12:48:58Z"
     },
     {
      "form": "مين",
-     "phrase": "مين 200 عام سحر",
+     "phrase": "مين مانشستر سيتي يفتتح",
      "count": 0,
-     "endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&hl=ar&gl=EG&q=%D9%85%D9%8A%D9%86%20200%20%D8%B9%D8%A7%D9%85%20%D8%B3%D8%AD%D8%B1",
-     "fetched_at": "2026-12-11T12:21:56Z"
+     "endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&hl=ar&gl=EG&q=%D9%85%D9%8A%D9%86%20%D9%85%D8%A7%D9%86%D8%B4%D8%B3%D8%AA%D8%B1%20%D8%B3%D9%8A%D8%AA%D9%8A%20%D9%8A%D9%81%D8%AA%D8%AA%D8%AD",
+     "fetched_at": "2026-12-11T12:48:58Z"
     }
    ],
    "suggest_volume": 20,
    "direction": "unknown",
-   "direction_score": 46.2,
+   "direction_score": 36.7,
    "direction_endpoint": "https://msalah3003-blip.github.io/data/trends/latest.json",
    "target_kind": "site",
    "target_channel": "tarikh-hadarat",
    "target_language": "ar",
-   "score": 46.2,
+   "score": 36.7,
    "coverage_outlets": [
-    "صدى البلد"
+    "البيان"
    ],
-   "source_url": "https://www.elbalad.news/7213421",
+   "source_url": "https://www.albayan.ae/sports/international-stadiums/1571152",
    "source_url_kind": "article",
-   "event_age_hours": 3.2,
-   "event_date": "2026-12-11T09:09:56Z",
-   "age_days": 0.13,
+   "event_age_hours": 0.8,
+   "event_date": "2026-12-11T12:00:58Z",
+   "age_days": 0.03,
    "date_basis": "newest publication date among the signals that carried the story; the event's own date is not in the feed",
    "decision": "queued",
-   "decision_reason": "rank 23 of 42 taken rows"
+   "decision_reason": "rank 23 of 34 taken rows"
   },
   {
    "topic": "ليه السما زرقا؟",
@@ -4043,12 +3883,22 @@
  ],
  "ineligible_dropped": [
   {
-   "topic": "جامعة صنعاء",
-   "channel": "english-bel-arabiyy",
+   "topic": "مركز الملك سلمان للإغاثة يضخ مياه الشرب للنازحين في مديرية البريقة بمحافظة عدن",
+   "channel": "architecture-engineer",
    "reason": "not eligible under either path: no video names the story, and it is not a measured learning phrase"
   },
   {
-   "topic": "جهاز مستقبل مصر يقود مسيرة التنمية المستدامة.. مشروعات متكاملة لتعظيم العائد من أصول الدولة وزيادة الإنتاج المحلي وجذب استثمارات القطاع الخاص وتوفير فرص عمل جديدة",
+   "topic": "مشروع قانون أمريكي يستهدف الوصول المجهول إلى أدوات الذكاء الاصطناعي الأجنبية للاختراق",
+   "channel": "mostaqbal-alalam",
+   "reason": "not eligible under either path: no video names the story, and it is not a measured learning phrase"
+  },
+  {
+   "topic": "لماذا يتجنب الأطفال حمّامات المدارس؟",
+   "channel": "little-hearts-world-tv",
+   "reason": "not eligible under either path: no video names the story, and it is not a measured learning phrase"
+  },
+  {
+   "topic": "داريو أمودي.. مهندس الذكاء الاصطناعي الذي اختارته تايم شخصية العام 2026",
    "channel": "mostaqbal-alalam",
    "reason": "not eligible under either path: no video names the story, and it is not a measured learning phrase"
   },
@@ -4058,28 +3908,33 @@
    "reason": "not eligible under either path: no video names the story, and it is not a measured learning phrase"
   },
   {
+   "topic": "أسهم الرقائق تقود تراجعات البورصة اليابانية",
+   "channel": "ashum",
+   "reason": "not eligible under either path: no video names the story, and it is not a measured learning phrase"
+  },
+  {
    "topic": "الذكاء الاصطناعي قد يتفوق على البشر \"بشكل هائل\" بأواخر 2028",
    "channel": "mostaqbal-alalam",
    "reason": "not eligible under either path: no video names the story, and it is not a measured learning phrase"
   },
   {
-   "topic": "حصاد الإمارات 2026.. الذكاء الاصطناعي من ريادة التبني إلى إعادة صياغة العمل الحكومي والاقتصاد",
-   "channel": "mostaqbal-alalam",
-   "reason": "not eligible under either path: no video names the story, and it is not a measured learning phrase"
-  },
-  {
-   "topic": "أستاذ هندسة الطاقة: زيادة سعر النفط بدولار واحد عن القيمة المحددة في الموازنة يحمل الدولة بين 3.2 و3.5 مليار جنيه",
-   "channel": "mostaqbal-alalam",
-   "reason": "not eligible under either path: no video names the story, and it is not a measured learning phrase"
-  },
-  {
-   "topic": "البورصة و\"الاستثمار\" و\"الرقابة المالية\" يتوسطون لتسوية مديونية \"الأهرام للطباعة\"",
+   "topic": "fed-zinsentscheid",
    "channel": "ashum",
    "reason": "not eligible under either path: no video names the story, and it is not a measured learning phrase"
   },
   {
-   "topic": "هل ضعف النظر يعود بعد الليزك؟- طبيب يحسم الجدل \"فيديو\"",
-   "channel": "lemaza-nansa",
+   "topic": "مراسي - مهدي منصور... شاعرٌ يمتهن الفيزياء وباحثٌ دائم عن دهشة الحياة",
+   "channel": "ulum-basita-science",
+   "reason": "not eligible under either path: no video names the story, and it is not a measured learning phrase"
+  },
+  {
+   "topic": "«مبادرات محمد بن راشد العالمية» توقع اتفاقيات أممية بـ 250 مليون درهم لمواجهة تحديات المياه في 14 دولة",
+   "channel": "architecture-engineer",
+   "reason": "not eligible under either path: no video names the story, and it is not a measured learning phrase"
+  },
+  {
+   "topic": "fever aces trade sophie cunningham",
+   "channel": "9amazon",
    "reason": "not eligible under either path: no video names the story, and it is not a measured learning phrase"
   },
   {
@@ -4088,13 +3943,13 @@
    "reason": "not eligible under either path: no video names the story, and it is not a measured learning phrase"
   },
   {
-   "topic": "هل قطرة العين لها أضرار؟- طبيب يحسم الجدل \"فيديو\"",
-   "channel": "lemaza-nansa",
+   "topic": "طيران الرياض",
+   "channel": "riyadh-moves",
    "reason": "not eligible under either path: no video names the story, and it is not a measured learning phrase"
   },
   {
-   "topic": "بورصة مصر تخسر 60 مليار جنيه خلال أسبوع",
-   "channel": "ashum",
+   "topic": "صفر للاقتصاد و1.1% لخدمات الذكاء الاصطناعي.. مفارقة النمو في بريطانيا",
+   "channel": "mostaqbal-alalam",
    "reason": "not eligible under either path: no video names the story, and it is not a measured learning phrase"
   },
   {
@@ -4103,48 +3958,23 @@
    "reason": "not eligible under either path: no video names the story, and it is not a measured learning phrase"
   },
   {
+   "topic": "لماذا يثق الأطفال بالمؤثرين على السوشيال أكثر من آبائهم؟.. دراسة تكشف المخاطر",
+   "channel": "ulum-basita-science",
+   "reason": "not eligible under either path: no video names the story, and it is not a measured learning phrase"
+  },
+  {
    "topic": "أ.د/ مصطفى أبو عمارة: مقدمات كُتب العلماء مفاتيح العلوم.. والإسناد شرف هذه الأمة وسلاحها في الدفاع عن سُنَّة رسول الله",
    "channel": "architecture-engineer",
    "reason": "not eligible under either path: no video names the story, and it is not a measured learning phrase"
   },
   {
-   "topic": "hacker",
-   "channel": "adawatik",
+   "topic": "المؤشر نيكي يخسر 4% مع تفاقم خسائر أسهم الذكاء الاصطناعي",
+   "channel": "mostaqbal-alalam",
    "reason": "not eligible under either path: no video names the story, and it is not a measured learning phrase"
   },
   {
-   "topic": "cyberpunk",
-   "channel": "adawatik",
-   "reason": "not eligible under either path: no video names the story, and it is not a measured learning phrase"
-  },
-  {
-   "topic": "iphone duo",
-   "channel": "adawatik",
-   "reason": "not eligible under either path: no video names the story, and it is not a measured learning phrase"
-  },
-  {
-   "topic": "kingdom hearts iv",
-   "channel": "lemaza-nansa",
-   "reason": "not eligible under either path: no video names the story, and it is not a measured learning phrase"
-  },
-  {
-   "topic": "برج فلكي",
-   "channel": "architecture-engineer",
-   "reason": "not eligible under either path: no video names the story, and it is not a measured learning phrase"
-  },
-  {
-   "topic": "dell stock",
+   "topic": "سعر الدولار اليوم",
    "channel": "ashum",
-   "reason": "not eligible under either path: no video names the story, and it is not a measured learning phrase"
-  },
-  {
-   "topic": "شكاوى الناس - غموض يلف مصير مساعدات 735 أسرة نازحة في لحج بعد اختفاء الكشوفات وتغيير اللجان",
-   "channel": "ghumood-wa-alghaz",
-   "reason": "not eligible under either path: no video names the story, and it is not a measured learning phrase"
-  },
-  {
-   "topic": "turkish airlines",
-   "channel": "thikaa",
    "reason": "not eligible under either path: no video names the story, and it is not a measured learning phrase"
   },
   {
@@ -4153,38 +3983,13 @@
    "reason": "not eligible under either path: no video names the story, and it is not a measured learning phrase"
   },
   {
-   "topic": "5 أسهم تقفز أكثر من 5%.. أبرز الرابحين في البورصة اليوم",
-   "channel": "ashum",
+   "topic": "بريطانيا تحقق في تسريب بيانات جوازات سفر ملايين المسافرين",
+   "channel": "awraq",
    "reason": "not eligible under either path: no video names the story, and it is not a measured learning phrase"
   },
   {
-   "topic": "البورصة المصرية تستحدث إدارة متخصصة لتعزيز التنافسية الدولية",
-   "channel": "ashum",
-   "reason": "not eligible under either path: no video names the story, and it is not a measured learning phrase"
-  },
-  {
-   "topic": "أوزبكستان.. منح جوائز مالية تقديرية مقابل تربية العجول التي تُنتج بمساعدة التقنيات الحيوية",
-   "channel": "little-hearts-world-tv",
-   "reason": "not eligible under either path: no video names the story, and it is not a measured learning phrase"
-  },
-  {
-   "topic": "مؤشرات البورصة تتراجع في المستهل بتداولات 305 مليون جنيه",
-   "channel": "ashum",
-   "reason": "not eligible under either path: no video names the story, and it is not a measured learning phrase"
-  },
-  {
-   "topic": "stade français paris",
-   "channel": "thikaa",
-   "reason": "not eligible under either path: no video names the story, and it is not a measured learning phrase"
-  },
-  {
-   "topic": "شريف العلماءلـ« الاتحاد»: توظيف الذكاء الاصطناعي لرفع كفاءة المياه وتوصيلها بأمان إلى المستهلكين",
-   "channel": "mostaqbal-alalam",
-   "reason": "not eligible under either path: no video names the story, and it is not a measured learning phrase"
-  },
-  {
-   "topic": "البورصة المصرية تنهي أسبوعها بتراجع جماعي.. و\"EGX70\" يفقد 2.46%",
-   "channel": "ashum",
+   "topic": "army navy game 2026",
+   "channel": "laab",
    "reason": "not eligible under either path: no video names the story, and it is not a measured learning phrase"
   },
   {
@@ -4203,13 +4008,13 @@
    "reason": "not eligible under either path: no video names the story, and it is not a measured learning phrase"
   },
   {
-   "topic": "لماذا يتجنب الأطفال حمّامات المدارس؟",
-   "channel": "little-hearts-world-tv",
+   "topic": "لحج.. ورشة تدريبية بثانوية الزهراء حول هندسة أوامر الذكاء الاصطناعي وتطبيقاته التعليمية والإدارية",
+   "channel": "mostaqbal-alalam",
    "reason": "not eligible under either path: no video names the story, and it is not a measured learning phrase"
   },
   {
-   "topic": "لحج.. ورشة تدريبية بثانوية الزهراء حول هندسة أوامر الذكاء الاصطناعي وتطبيقاته التعليمية والإدارية",
-   "channel": "mostaqbal-alalam",
+   "topic": "أغنى 5 حيوانات في العالم بالوراثة.. وصايا بملايين الدولارات",
+   "channel": "ashum",
    "reason": "not eligible under either path: no video names the story, and it is not a measured learning phrase"
   }
  ],
@@ -4247,131 +4052,131 @@
   {
    "topic": "تحت عنوان «العلوم الأساسية وتطبيقاتها لحماية البيئة والتنمية المستدامة» كلية علوم الزقازيق تعقد مؤتمرها الدولي الحادي والعشرين",
    "channel": "ulum-basita-science",
-   "hours": 35.4,
+   "hours": 35.8,
    "since": "2026-12-10T01:03:41Z"
   },
   {
    "topic": "بعد الإسماعيلي.. تركي آل شيخ يقترب من شراء نادي إنجليزي (تفاصيل)",
    "channel": "english-bel-arabiyy",
-   "hours": 30.3,
+   "hours": 30.7,
    "since": "2026-12-10T06:07:39Z"
   },
   {
    "topic": "دوري أبطال أوروبا: مورينيو يُثني على مبابي \"هو من كتب التاريخ هذه المرة\"",
    "channel": "tarikh-hadarat",
-   "hours": 28.1,
+   "hours": 28.5,
    "since": "2026-12-10T08:19:36Z"
   },
   {
    "topic": "الدكتورة كريستينا ألبرت ضيفة «استديو اليوم» للحديث عن مستقبل الذكاء الاصطناعي ودور مصر في صياغة سياساته عالميًا",
    "channel": "mostaqbal-alalam",
-   "hours": 28.0,
+   "hours": 28.5,
    "since": "2026-12-10T08:25:28Z"
   },
   {
    "topic": "انتكاسة «الشيوخ».. هل يتكرر سيناريو أطول إغلاق في تاريخ أميركا؟",
    "channel": "tarikh-hadarat",
-   "hours": 27.9,
+   "hours": 28.4,
    "since": "2026-12-10T08:29:28Z"
   },
   {
    "topic": "زيارة مركز ثقافة الطفل لقسم التقويم وطب أسنان الأطفال بمعهد بحوث الفم بالمركز القومي للبحوث",
    "channel": "little-hearts-world-tv",
-   "hours": 27.0,
+   "hours": 27.4,
    "since": "2026-12-10T09:26:28Z"
   },
   {
    "topic": "«الأبحاث»: حريصون على اكتشاف المواهب العلمية لدى الأطفال",
    "channel": "little-hearts-world-tv",
-   "hours": 25.2,
+   "hours": 25.6,
    "since": "2026-12-10T11:14:40Z"
   },
   {
    "topic": "في 5 ساعات.. الذكاء الاصطناعي يكشف عالما خفيا وراء نبتون",
    "channel": "mostaqbal-alalam",
-   "hours": 24.1,
+   "hours": 24.6,
    "since": "2026-12-10T12:19:29Z"
   },
   {
    "topic": "روفس: مواجهة ميلان لحظة مميزة في تاريخ سندرلاند",
    "channel": "tarikh-hadarat",
-   "hours": 24.0,
+   "hours": 24.5,
    "since": "2026-12-10T12:24:27Z"
   },
   {
    "topic": "حصار الرقائق ورهان الروبوتات.. هل تتغير قواعد السباق الأمريكي الصيني؟",
    "channel": "mostaqbal-alalam",
-   "hours": 13.9,
+   "hours": 14.4,
    "since": "2026-12-10T22:30:23Z"
   },
   {
    "topic": "ضبط 12 متهمًا باستغلال الأطفال في التسول بالقاهرة (صور)",
    "channel": "little-hearts-world-tv",
-   "hours": 11.8,
+   "hours": 12.2,
    "since": "2026-12-11T00:39:25Z"
   },
   {
    "topic": "لماذا يتجنب الأطفال حمّامات المدارس؟",
    "channel": "little-hearts-world-tv",
-   "hours": 11.7,
+   "hours": 12.2,
    "since": "2026-12-11T00:41:04Z"
   },
   {
    "topic": "أوباما: ماسك حذّرني عام 2015 من خطر فناء البشرية بسبب الذكاء الاصطناعي",
    "channel": "mostaqbal-alalam",
-   "hours": 9.6,
+   "hours": 10.0,
    "since": "2026-12-11T02:52:47Z"
   },
   {
    "topic": "أطفال الحديدة.. حين يصبح البقاء معركة يومية",
    "channel": "little-hearts-world-tv",
-   "hours": 9.2,
+   "hours": 9.6,
    "since": "2026-12-11T03:13:39Z"
   },
   {
    "topic": "أزمة إمدادات الألومنيوم تتفاقم رغم تدخل بورصة لندن للمعادن",
    "channel": "ashum",
-   "hours": 9.0,
+   "hours": 9.4,
    "since": "2026-12-11T03:27:02Z"
   },
   {
    "topic": "مشروع قانون أمريكي يستهدف الوصول المجهول إلى أدوات الذكاء الاصطناعي الأجنبية للاختراق",
    "channel": "mostaqbal-alalam",
-   "hours": 7.7,
+   "hours": 8.1,
    "since": "2026-12-11T04:46:45Z"
   },
   {
    "topic": "أستاذ هندسة بترول: مصر امتصت ارتفاع أسعار الطاقة لمدة 9 أشهر",
    "channel": "architecture-engineer",
-   "hours": 7.5,
+   "hours": 8.0,
    "since": "2026-12-11T04:55:25Z"
   },
   {
    "topic": "الذكاء الاصطناعي قد يتفوق على البشر \"بشكل هائل\" بأواخر 2028",
    "channel": "mostaqbal-alalam",
-   "hours": 7.4,
+   "hours": 7.8,
    "since": "2026-12-11T05:04:04Z"
   },
   {
    "topic": "فيزياء",
    "channel": "ulum-basita-science",
-   "hours": 7.4,
+   "hours": 7.8,
    "since": "2026-12-11T05:04:16Z"
   },
   {
    "topic": "جهاز مستقبل مصر يقود مسيرة التنمية المستدامة.. مشروعات متكاملة لتعظيم العائد من أصول الدولة وزيادة الإنتاج المحلي وجذب استثمارات القطاع الخاص وتوفير فرص عمل جديدة",
    "channel": "mostaqbal-alalam",
-   "hours": 7.1,
+   "hours": 7.6,
    "since": "2026-12-11T05:17:09Z"
   }
  ],
  "strong_swapped": null,
  "health": {
-  "ready_rows": 107,
+  "ready_rows": 105,
   "no_ready_since": null,
   "hours_without_a_ready_row": 0.0,
   "engine_broken": false,
-  "statement": "107 صف جاهز للنشر من 108."
+  "statement": "105 صف جاهز للنشر من 107."
  },
  "silence": {
   "note": "hours since each channel's last suggestion, from the log. A channel past 24 hours is flagged by name: a quiet hour is fine, a quiet day is the owner's decision to make, not something to find out late.",
@@ -4379,43 +4184,43 @@
    {
     "channel": "little-hearts-world-tv",
     "last_suggested_at": "2026-12-11T03:13:39Z",
-    "hours_silent": 9.2,
+    "hours_silent": 9.6,
     "over_24h": false
    },
    {
     "channel": "ashum",
     "last_suggested_at": "2026-12-11T03:27:02Z",
-    "hours_silent": 9.0,
+    "hours_silent": 9.4,
     "over_24h": false
    },
    {
     "channel": "english-bel-arabiyy",
     "last_suggested_at": "2026-12-11T04:24:24Z",
-    "hours_silent": 8.0,
+    "hours_silent": 8.5,
     "over_24h": false
    },
    {
     "channel": "architecture-engineer",
     "last_suggested_at": "2026-12-11T04:55:25Z",
-    "hours_silent": 7.5,
+    "hours_silent": 8.0,
     "over_24h": false
    },
    {
     "channel": "ulum-basita-science",
     "last_suggested_at": "2026-12-11T05:04:16Z",
-    "hours_silent": 7.4,
+    "hours_silent": 7.8,
     "over_24h": false
    },
    {
     "channel": "mostaqbal-alalam",
     "last_suggested_at": "2026-12-11T05:17:09Z",
-    "hours_silent": 7.1,
+    "hours_silent": 7.6,
     "over_24h": false
    },
    {
     "channel": "tarikh-hadarat",
     "last_suggested_at": "2026-12-11T12:17:01Z",
-    "hours_silent": 0.1,
+    "hours_silent": 0.6,
     "over_24h": false
    }
   ],
