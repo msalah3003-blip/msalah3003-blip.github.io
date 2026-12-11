@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="theme-color" content="#0f2a22">
+<title>مدخلات المشروع — لوحة الرسم · المنشآت</title>
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+
+<header id="top">
+  <button id="btnMenu" class="iconbtn" aria-label="القائمة">☰</button>
+  <div id="brand">
+    <b>مدخلات المشروع</b>
+    <span>لوحة الرسم</span>
+  </div>
+  <div id="areaChip"></div>
+  <button id="btnUndo" class="iconbtn" aria-label="تراجع">↶</button>
+  <button id="btnRedo" class="iconbtn" aria-label="إعادة">↷</button>
+</header>
+
+<div id="stage">
+  <canvas id="cv"></canvas>
+  <div id="prompt"></div>
+  <div id="hud">
+    <span id="coord" dir="ltr">0.00 , 0.00</span>
+    <span id="zoom" dir="ltr">1:100</span>
+  </div>
+  <div id="zoombar">
+    <button id="btnZoomIn" class="zbtn" aria-label="تكبير">+</button>
+    <button id="btnZoomOut" class="zbtn" aria-label="تصغير">−</button>
+    <button id="btnZoomFit" class="zbtn" aria-label="ملاءمة">⤢</button>
+  </div>
+  <div id="numeric">
+    <span id="numLabel" class="numlabel"></span>
+    <span id="numLenWrap" class="numfield"><input id="numLen" dir="ltr" inputmode="decimal" placeholder="م"><i>م</i></span>
+    <span id="numAngleWrap" class="numfield"><input id="numAngle" dir="ltr" inputmode="decimal" placeholder="°"><i>°</i></span>
+    <button id="numApply" class="btn small">تثبيت</button>
+  </div>
+  <div id="toast"></div>
+</div>
+
+<nav id="tools" aria-label="أدوات الرسم"></nav>
+
+<footer id="bar">
+  <button id="snapToggle" class="tog on">سناب</button>
+  <button id="orthoToggle" class="tog">أورثو</button>
+  <button id="gridToggle" class="tog on">شبكة</button>
+  <button id="btnFinish" class="tog finish" style="display:none">إنهاء الشكل</button>
+</footer>
+
+<!-- text / level entry -->
+<div id="textSheet" class="sheet small">
+  <h3 id="textTitle">نص</h3>
+  <input id="textInput" dir="auto">
+  <div class="row">
+    <button id="textOk" class="btn">تم</button>
+    <button id="textCancel" class="btn ghost">إلغاء</button>
+  </div>
+</div>
+
+<!-- main sheet -->
+<div id="sheetMain" class="sheet">
+  <div class="sheethead">
+    <b>المشروع</b>
+    <button id="btnSheetClose" class="iconbtn" aria-label="إغلاق">✕</button>
+  </div>
+  <div class="tabs">
+    <button class="tab on" data-tab="proj">المشروع</button>
+    <button class="tab" data-tab="export">التصدير</button>
+    <button class="tab" data-tab="intake">المدخلات</button>
+    <button class="tab" data-tab="help">مساعدة</button>
+  </div>
+  <div class="sheetbody">
+
+    <section class="tabpane on" data-pane="proj">
+      <label class="field"><span>اسم المشروع</span><input id="fName" dir="auto"></label>
+      <label class="field"><span>مقياس الرسم (1:)</span><input id="fScale" dir="ltr" inputmode="numeric" value="100"></label>
+      <label class="field"><span>زاوية الشمال (من أعلى الشاشة، مع عقارب الساعة)</span><input id="fNorth" dir="ltr" inputmode="decimal" value="0"></label>
+      <label class="field"><span>عرض الطريق (م)</span><input id="fRoadWidth" dir="ltr" inputmode="decimal" value="6"></label>
+      <label class="field"><span>مسافة الإزاحة (م)</span><input id="fOffset" dir="ltr" inputmode="decimal" value="1.00"></label>
+      <label class="field"><span>ارتفاع النص (م)</span><input id="fTextH" dir="ltr" inputmode="decimal" value="0.35"></label>
+      <label class="field"><span>تباعد التظليل (م)</span><input id="fHatch" dir="ltr" inputmode="decimal" value="0.6"></label>
+      <div class="row">
+        <button id="btnNewDoc" class="btn ghost">رسمة جديدة</button>
+        <label class="btn ghost file">افتح رسمة JSON<input id="fileImport" type="file" accept=".json" hidden></label>
+      </div>
+      <p class="hint">الرسمة بتتحفظ على الجهاز تلقائيًا. التصدير بيطلع ملفات: معطيات المشروع، الرسمة، وDXF.</p>
+    </section>
+
+    <section class="tabpane" data-pane="export">
+      <p class="hint">المعطيات بتتولد من الرسمة نفسها، وكل حقل معاه مصدره وحالته (مرسوم / محسوب / مفقود).</p>
+      <div class="row">
+        <button id="btnExportInputs" class="btn">معطيات المشروع JSON</button>
+        <button id="btnExportDrawing" class="btn ghost">الرسمة JSON</button>
+        <button id="btnExportDxf" class="btn ghost">DXF</button>
+      </div>
+      <button id="btnCopyInputs" class="btn ghost">انسخ معطيات المشروع</button>
+      <h4>ملخص اللي هيتصدّر</h4>
+      <pre id="exportPreview" dir="ltr"></pre>
+    </section>
+
+    <section class="tabpane" data-pane="intake">
+      <div id="intakePane"></div>
+      <label class="btn ghost file wide">ارفع ملف (DXF / DWG / PDF / DOCX / XLSX / CSV / صورة)<input id="intakeFile" type="file" hidden></label>
+    </section>
+
+    <section class="tabpane" data-pane="help">
+      <h4>إيه اللي بيشتغل دلوقتي</h4>
+      <ul>
+        <li>حدود الأرض، خطوط، متعدد، مستطيل، دائرة، قوس (3 نقاط).</li>
+        <li>إزاحة، تشذيب (خطوط ومتعددات)، بُعد خطي وزاوي، نص، منسوب، تظليل، سهم شمال.</li>
+        <li>سناب: نهايات، منتصفات، تقاطعات، شبكة. أورثو، شبكة، تراجع/إعادة، زوم وسحب بإصبعين.</li>
+        <li>إدخال رقمي: طول + اتجاه بالدرجات من الشمال، بدل الرسم بالإصبع.</li>
+        <li>تصدير معطيات المشروع (JSON) + الرسمة (JSON) + DXF.</li>
+      </ul>
+      <h4>إيه اللي لسه</h4>
+      <ul>
+        <li>قراءة الملفات والصور والخرايط (شوف تبويب المدخلات).</li>
+        <li>تعديل عنصر بعد رسمه (سحب الرؤوس)، وطبقات، وطباعة.</li>
+        <li>تشذيب الدواير والأقواس.</li>
+      </ul>
+      <p class="hint">القياسات كلها بالمتر. المساحة محسوبة من الشكل (shoelace) — مش من مستند.</p>
+    </section>
+
+  </div>
+</div>
+
+<script src="js/geom.js"></script>
+<script src="js/model.js"></script>
+<script src="js/render.js"></script>
+<script src="js/exporters.js"></script>
+<script src="js/tools.js"></script>
+<script src="js/app.js"></script>
+<script src="js/intake.js"></script>
+</body>
+</html>
