@@ -12,6 +12,8 @@ laws=P.get("laws", [])
 notes=P.get("policy_notes", [])
 decisions=P.get("decisions", [])
 tickets=P.get("tickets", [])
+findings=P.get("findings", [])
+adloader=P.get("adloader_auth", {})
 adsense_sites=P.get("adsense_sites", [])
 for r in rules:
     r["gate"]="auto" if (r["check"] or {}).get("kind") in cc.AUTO_KINDS else "manual"
@@ -96,7 +98,7 @@ for s in dropped_sources:
 counts={"sources_read":sum(1 for s in P["sources"] if s["state"]=="read"),
         "sources_stale":len(stale_sources),"sources_dropped":len(dropped_sources),
         "sources_unverified":sum(1 for s in P["sources"] if s["state"] in ("unverified","failed")),
-        "laws":len(laws),"policy_notes":len(notes),"decisions":len(decisions),"tickets":len(tickets),"adsense_sites":len(adsense_sites),"rules":len(rules),"rules_verified":sum(1 for r in rules if r["verified"]),
+        "laws":len(laws),"policy_notes":len(notes),"decisions":len(decisions),"tickets":len(tickets),"findings":len(findings),"adsense_sites":len(adsense_sites),"rules":len(rules),"rules_verified":sum(1 for r in rules if r["verified"]),
         "rules_stale_in_force":sum(1 for r in rules if r["verified"] and r.get("stale")),
         "rules_not_enforced":sum(1 for r in rules if not r["verified"]),
         "rules_auto":sum(1 for r in rules if r["gate"]=="auto"),
@@ -115,7 +117,7 @@ doc={"schema":"empire.compliance/1","generated_at":NOW,"feed":BASE+"/data/compli
    "exit_codes":{"0":"pass","1":"warn","2":"BLOCKED","3":"rules could not be read"},
    "self_test":"8/8 cases behave as expected" if st==0 else "SELF-TEST FAILED",
    "draft_fields":["platform","asset_id","kind","title","body","links","ad_slots","published_today","ai_generated","ai_disclosed","public_domain","differentiated","images_from_web","images_licensed","self_click"]},
- "laws":laws,"policy_notes":notes,"decisions":decisions,"tickets":tickets,"adsense_sites":adsense_sites,"sources":P["sources"],"stale_sources":stale_sources,"dropped_sources":dropped_sources,
+ "laws":laws,"policy_notes":notes,"decisions":decisions,"tickets":tickets,"findings":findings,"adloader_auth":adloader,"adsense_sites":adsense_sites,"sources":P["sources"],"stale_sources":stale_sources,"dropped_sources":dropped_sources,
  "platforms":P["platforms"],"rules":rules,"risks":risks,
  "asset_coverage":[{"platform":p["id"],"name_ar":p["name_ar"],"accounts":p["accounts"],
                     "rules_verified":p["rules_verified"],"coverage":"verified" if p["rules_verified"] else "unverified"} for p in P["platforms"]],

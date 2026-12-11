@@ -793,6 +793,20 @@ LAWS.append(
   "verify_ar": "فاحص آلي (law028_check.py) بيمر على تقارير المشاريع ويطبق أربع قواعد: (1) مؤشر مستخدم كقيمة تصميم — والاستثناء الوحيد المسموح steel.ratio وsteel.per_area لأنهما مؤشرين بطبيعتهم، (2) قرار تصميم بحالة «محسوب» من غير سبب مكتوب، (3) حالة «لم يُقرأ» ومعاها رقم بدل null، (4) بند كود من غير صفحة وبند مرجعي. والفاحص بيثبت نفسه كل دورة بحقن مخالفة من كل نوع: لو مالتقطهاش، الدورة بتفشل ومبتكتبش نتيجة نضيفة. " + _law028_line,
   "owner_ar": "خط المنتجات المعمارية (الكميات) · خط الامتثال (بناء الفاحص على تقاريرها)"})
 
+
+# ------------------------------------------- the ad-loader authorisation register (served copy is the reference)
+try:
+    _auth_url = "https://msalah3003-blip.github.io/empire-app/pol/adloader_auth.json"
+    import urllib.request as _ur
+    with _ur.urlopen(_auth_url, timeout=20) as _r:
+        _auth_rows = json.loads(_r.read().decode("utf-8"))
+    ADLOADER = {"url": _auth_url, "state": "مقروء", "rows": _auth_rows,
+                "formats_allowed": ["banner", "native", "in-page-push"]}
+except Exception as _e:
+    ADLOADER = {"url": "https://msalah3003-blip.github.io/empire-app/pol/adloader_auth.json",
+                "state": "مش قابل للقراءة (%s) — وده مخالفة مش صفر تصاريح" % type(_e).__name__,
+                "rows": [], "formats_allowed": ["banner", "native", "in-page-push"]}
+
 LAWS.append(
  {"id": "law-029", "title_ar": "مفيش أي حاجة تفتح لوحدها على أي موقع أو تطبيق بتاعنا",
   "text_ar": "مفيش أي حاجة تفتح لوحدها على أي موقع أو تطبيق بتاعنا. ممنوع: popunder، interstitial، vignette، onclick، auto-redirect، وأي تاب أو نافذة جديدة من غير ضغطة من الزائر. مسموح: banner، native، in-page push، والنص اللي الزائر بيطلبه بنفسه.",
@@ -801,7 +815,7 @@ LAWS.append(
   "source": "تعليمات محمد، وصلتني منسوبة من المساعد الرئيسي · تليجرام · 12 ديسمبر 2026 00:31",
   "issued_at": "2026-12-12T00:31:57+0200", "status": "سارية",
   "verify_state": "auto",
-  "verify_ar": "قياسين على الصفحة المخدومة، على الـ22 موقع: (أ) أنماط الفتح التلقائي جوا سكربتات الصفحة نفسها — window.open، onbeforeunload، target=_blank من سكربت، location.href و location.replace، ونداءات interstitial وvignette الحقيقية، وشبكات البوب المعروفة بدوميناتها — وكل مخالفة بتترجع بالصفحة والسطر. (ب) أي لودر إعلاني على مدونة من غير سطر بوابة بيصرّح بيه = مخالفة بالاسم. والفاحص بيزرع مخالفة متعمدة قبل كل دورة ولازم يلتقطها، وإلا الدورة بتفشل ومبتكتبش نتيجة نضيفة. " + _l29_line,
+  "verify_ar": "قياسين على الصفحة المخدومة، على الـ22 موقع: (أ) أنماط الفتح التلقائي جوا سكربتات الصفحة نفسها — window.open، onbeforeunload، target=_blank من سكربت، location.href و location.replace، ونداءات interstitial وvignette الحقيقية، وشبكات البوب المعروفة بدوميناتها — وكل مخالفة بتترجع بالصفحة والسطر. (ب) سجل التصاريح المخدوم (empire-app/pol/adloader_auth.json) هو المرجع: أي لودر على مدونة مش موجود في السجل = مخالفة بالاسم، وأي صف في السجل بصيغة مش من (banner · native · in-page-push) = مخالفة لوحده حتى لو اللودر مطابق، والسجل اللي مش قابل للقراءة (404 أو JSON باظ) بيتحسب مخالفة مش «صفر تصاريح». والفاحص بيزرع مخالفة متعمدة قبل كل دورة ولازم يلتقطها، وإلا الدورة بتفشل ومبتكتبش نتيجة نضيفة. " + _l29_line,
   "owner_ar": "خط الامتثال (الفحص) · خط الإعلانات (منع الأنماط) · خط الأموال (سطر البوابة قبل أي لودر)"})
 _LAW_VERIFY = {"auto": "فحص آلي شغال", "partial": "فحص جزئي", "none": "مفيش فحص آلي بعد", "manual": "قياس إجرائي"}
 
@@ -846,15 +860,15 @@ FINDINGS = [
  {"id": "fnd-001", "law_ids": ["law-006", "law-014"], "site": "hekayat-alnojoom.blogspot.com",
   "zone": "12459154", "what_ar": "سكربت Monetag (nap5k.com/tag.min.js) شغال، وفيه in-page push مثبت فوق المحتوى",
   "measured_ar": "المصدر فيه اللودر (تحقق 22:40) · المتصفح 22:41: iframe مثبت z-index 2147483647 مقاس 420×190 وكارتين إعلان ظاهرين · على عرض 1920 صفر تداخل مع لينك، وملاصق لزرار «متابعة»",
-  "status": "مفتوح", "decision_ar": "محتاج قرار محمد: إزالة الوحدة، أو استثناء موثق من الشبكة، أو قبول الغطاء (وده مخالف لقانون 014)"},
+  "status": "مفتوح", "decision_ar": "مصرّح بيه مؤقتًا كـin-page-push في سجل التصاريح (exc-001، ينتهي 13 ديسمبر 22:00) — والمفتوح هو شرط عدم التغطية: قياس 390 و1366 مستحق"},
  {"id": "fnd-002", "law_ids": ["law-006", "law-014"], "site": "mostaqbal-alalam.blogspot.com",
   "zone": "12459157", "what_ar": "نفس اللودر من Monetag على المدونة",
   "measured_ar": "المصدر فيه اللودر (تحقق 22:40)، والزون مختلف · الغطاء مش مقيس على المتصفح للمدونة دي",
-  "status": "مفتوح", "decision_ar": "نفس القرار بتاع fnd-001"},
+  "status": "مفتوح", "decision_ar": "نفس وضع fnd-001: مصرّح مؤقتًا، والمفتوح هو قياس التغطية"},
  {"id": "fnd-003", "law_ids": ["law-006", "law-014"], "site": "ulum-basita-science.blogspot.com",
   "zone": "12459159", "what_ar": "نفس اللودر من Monetag على المدونة",
   "measured_ar": "المصدر فيه اللودر (تحقق 22:40)، والزون مختلف · الغطاء مش مقيس على المتصفح للمدونة دي",
-  "status": "مفتوح", "decision_ar": "نفس القرار بتاع fnd-001"},
+  "status": "مفتوح", "decision_ar": "نفس وضع fnd-001: مصرّح مؤقتًا، والمفتوح هو قياس التغطية"},
 ]
 
 # the law-028 checker's own violations become open findings, so they are visible without reading a log
@@ -912,7 +926,7 @@ DECISIONS = [
 ]
 
 json.dump({"sources": sources, "rules": rules, "platforms": platforms, "assets": assets,
-           "qmeta": qmeta, "register": reg, "laws": LAWS, "adsense_sites": _ADSENSE, "tickets": TICKETS, "findings": FINDINGS,
+           "qmeta": qmeta, "register": reg, "laws": LAWS, "adsense_sites": _ADSENSE, "tickets": TICKETS, "findings": FINDINGS, "adloader_auth": ADLOADER,
            "policy_notes": POLICY_NOTES, "decisions": DECISIONS, "built_at": NOW},
           open(f"{OUT}/parts.json", "w"), ensure_ascii=False, indent=1)
 print("sources read:", sum(1 for s in sources if s["state"] == "read"), "unverified:", sum(1 for s in sources if s["state"] == "unverified"))
