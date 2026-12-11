@@ -18,7 +18,9 @@ import argparse, json, os, subprocess, sys, time, glob
 GUARD = "/home/sandbox/site/empire-app/tools/compliance_publish_guard.py"
 RULES = "/home/sandbox/out/compliance.json"
 LOG = "/home/sandbox/out/preflight_log.jsonl"
-REGRESSION = "/home/sandbox/rule_regression.py"
+_HERE = os.path.dirname(os.path.abspath(__file__))
+REGRESSION = (os.path.join(_HERE, "rule_regression.py") if os.path.exists(os.path.join(_HERE, "rule_regression.py"))
+              else "/home/sandbox/rule_regression.py")
 
 def run_guard(path, rules):
     p = subprocess.run([sys.executable, GUARD, "--rules", rules, "--draft", path, "--json"],
