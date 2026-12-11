@@ -20,12 +20,17 @@ const CORPUS_POSTS = 10;
 const AUTO_KINDS = new Set([
   "dup_text", "ad_density", "affiliate_density", "link_spam", "clickbait", "engagement_bait",
   "ai_disclosure", "public_domain", "prohibited_content", "quality_low",
-  "copyright_claim", "self_click",
+  "copyright_claim", "self_click", "link_flood", "reward_bait", "foreign_link_promise",
 ]);
 const PROHIBITED = ["porn", "xxx", "torrent", "pirat", "casino", "betting", "escort", "nude", "sex video",
   "اباحي", "إباحي", "عاري", "مراهنات", "كازينو", "تورنت", "مقامرة"];
 const BAIT = ["اشترك", "لايك", "subscribe", "like and share", "share and win", "comment below"];
-const WEB_OWN = new Set(["blogger", "wordpress", "github", "site"]);
+const PROMISE = ["هتقبض", "مليون", "مضمون", "free money", "guaranteed", "secret", "اربح", "مجانا", "1000 دولار"];
+const WEB_OWN = new Set(["blogger", "wordpress", "github", "site", "facebook", "telegram", "bluesky"]);
+const SOCIAL = new Set(["facebook", "telegram", "bluesky"]);
+const OWNED_HOSTS = ["blogspot.com", "msalah3003-blip.github.io", "facebook.com", "fb.com", "t.me",
+  "telegram.me", "bsky.app", "youtube.com", "instagram.com", "threads.net"];
+const CLICK_CMD = ["اضغط هنا", "اضغط", "click here", "click now", "سجل هنا", "sign up here", "claim now"];
 
 export function norm(t) {
   return String(t || "")
@@ -152,6 +157,7 @@ export async function gate(draft, opts = {}) {
       const hit = PROHIBITED.filter((k) => text.includes(norm(k)));
       if (hit.length) { level = r.severity; why = "كلمات محتوى ممنوع: " + hit.slice(0, 3).join(", "); }
     } else if (kind === "quality_low") {
+      if (SOCIAL.has(plat)) { manual.push(r.id); continue; }
       if (words && words < (p.min_words || 800)) { level = r.severity; why = `${words} كلمة`; }
     } else if (kind === "bulk_generated") {
       if (Number(draft.published_today || 0) > (p.max_pages_per_topic_per_day || 3)) {
@@ -161,6 +167,18 @@ export async function gate(draft, opts = {}) {
       if (draft.images_from_web && !draft.images_licensed) { level = r.severity; why = "صور من الويب من غير ترخيص"; }
     } else if (kind === "self_click") {
       if (draft.self_click) { level = r.severity; why = "نقر ذاتي معلن"; }
+    } else if (kind === "link_flood") {
+      const cap = p.max_links_per_post || 3;
+      if (links.length > cap) { level = r.severity; why = `${links.length} رابط في البوست (الحد ${cap})`; }
+    } else if (kind === "reward_bait") {
+      const hit = [...PROMISE, ...BAIT].filter((b) => text.includes(norm(b)));
+      if (hit.length) { level = r.severity; why = "وعد بكسب أو طلب تفاعل: " + [...new Set(hit)].slice(0, 4).join(", "); }
+    } else if (kind === "foreign_link_promise") {
+      const foreign = links.filter((l) => !OWNED_HOSTS.some((h) => l.includes(h)));
+      const cmd = CLICK_CMD.filter((c) => text.includes(c));
+      if (foreign.length && cmd.length) {
+        level = r.severity; why = `${foreign.length} رابط خارج نطاقاتنا مع صيغة «${cmd[0]}»`;
+      }
     }
 
     if (level) {
