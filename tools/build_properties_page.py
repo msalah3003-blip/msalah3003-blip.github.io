@@ -1,0 +1,65 @@
+#!/usr/bin/env python3
+"""Generate the properties directory page from properties.json and the published trend feed.
+
+Writes properties/index.generated.html, never properties/index.html: the live page is richer than this
+generator reproduces (per-card topic lists, ad slots, the blocked-topic note), so a generated page is
+compared against it before anything replaces it.
+
+    python3 tools/build_properties_page.py <properties.json> <latest.json> <index.html template> <out>
+"""
+import html
+import json
+import re
+import sys
+from datetime import datetime, timezone
+
+props_path, feed_path, tpl_path, out_path = sys.argv[1:5]
+props = json.load(open(props_path, encoding="utf-8"))["properties"]
+try:
+    feed = json.load(open(feed_path, encoding="utf-8"))
+except Exception:
+    feed = {}
+
+# topics the engine attributed to each property in the last published read
+topics = {}
+for it in (feed.get("items") or []):
+    slug = it.get("route_to") or (it.get("fit") or {}).get("route_to")
+    if slug and slug != "needs a new property":
+        topics.setdefault(slug, []).append(it.get("title") or "")
+
+tpl = open(tpl_path, encoding="utf-8").read()
+head = tpl[:tpl.index("<main>") + len("<main>")]
+tail = tpl[tpl.index("</main>"):]
+
+SECTIONS = [("site", "مواقع"), ("blog", "مدونات"), ("video", "قنوات فيديو")]
+
+
+def esc(t):
+    return html.escape(t or "", quote=True)
+
+
+def card(p):
+    name, url, subj = p.get("name") or p.get("slug"), p.get("url") or "", p.get("subject") or ""
+    lang = p.get("language") or "العربية"
+    n = len(topics.get(p.get("slug"), []))
+    meta = "%s · %d موضوع اليوم" % (esc(lang), n)
+    return ('<article class="pcard"><h3><a href="%s"><bdi dir="ltr">%s</bdi></a></h3>'
+            '<p class="subj"><bdi dir="ltr">%s</bdi></p><p class="meta">%s</p></article>'
+            % (esc(url), esc(name), esc(subj), meta))
+
+
+body = []
+for kind, label in SECTIONS:
+    rows = [p for p in props if (p.get("kind") or "site") == kind]
+    if not rows:
+        continue
+    body.append('<h2>%s <span class="count">%d</span></h2>' % (label, len(rows)))
+    body.append("".join(card(p) for p in rows))
+
+stamp = datetime.now(timezone.utc).replace(microsecond=0).isoformat().replace("+00:00", "Z")
+note = ('<p class="meta">آخر توليد: <bdi dir="ltr">%s</bdi> · عدد المواقع في الفهرس: %d</p>'
+        % (stamp, len(props)))
+page = head + note + "\n".join(body) + tail
+open(out_path, "w", encoding="utf-8").write(page)
+print("wrote %s: %d cards from %d properties (topics known for %d)"
+      % (out_path, sum(1 for p in props if p.get("kind") in dict(SECTIONS)), len(props), len(topics)))
