@@ -393,12 +393,13 @@ R = [
 SRC_STATE = {s["id"]: s["state"] for s in sources}
 SRC_DAYS = {s["id"]: s.get("days_stale") for s in sources}
 SRC_LASTOK = {s["id"]: s.get("last_ok_at") for s in sources}
+SRC_URL = {s["id"]: (s.get("url") or s.get("final_url")) for s in sources}
 rules = []
 for rid, plat, cat, sev, src, kws, title_ar, what_ar, check in R:
     q = quote(src, *kws) if SRC_STATE.get(src) in ("read", "stale") else None
     m = meta.get(src, {})
     rules.append({"id": rid, "platform": plat, "category": cat, "severity": sev,
-                  "source_id": src, "source_url": SOURCE_PLAN.get(src, (None, None))[1],
+                  "source_id": src, "source_url": SOURCE_PLAN.get(src, (None, None))[1] or m.get("url") or m.get("final_url") or SRC_URL.get(src),
                   "read_at": (m.get("read_at") if SRC_STATE.get(src) == "read" else SRC_LASTOK.get(src)) or m.get("read_at"),
                   "title_ar": title_ar, "what_ar": what_ar,
                   "quote": q, "verified": bool(q), "stale": SRC_STATE.get(src) == "stale",
@@ -553,7 +554,7 @@ POLICY_NOTES = [
 ]
 for _n in POLICY_NOTES:
     _m = meta.get(_n["source_id"], {})
-    _n["source_url"] = SOURCE_PLAN.get(_n["source_id"], (None, None))[1]
+    _n["source_url"] = SOURCE_PLAN.get(_n["source_id"], (None, None))[1] or _m.get("url") or _m.get("final_url") or SRC_URL.get(_n["source_id"])
     _n["read_at"] = _m.get("read_at")
     _n["verified"] = bool(_n.get("quote")) and _m.get("http") == 200
 
