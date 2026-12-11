@@ -1,6 +1,6 @@
 {
  "schema": "empire.compliance/1",
- "generated_at": "2026-12-11T08:45:11+0200",
+ "generated_at": "2026-12-11T08:46:22+0200",
  "feed": "https://msalah3003-blip.github.io/empire-app/data/compliance.json",
  "note_ar": "سجل القوانين والالتزام. الحسابات بالاسم مش في الملف العام ده (زي ملف السجل): الملف بيحمل عدد الحسابات لكل منصة وتغطية القواعد، والقائمة الكاملة في شاشة الملف الخاصة. كل قاعدة هنا مقروءة من صفحة المنصة نفسها النهاردة، ومعاها رابطها ووقت قراءتها ونص مقتطف منها. أي قاعدة مش مقروءة من المصدر بتتكتب «غير متحقق» ومابتوقفش نشر. الفحص بيرجع block/warn/pass، ولما ميقدرش يفحص قاعدة بيقول manual مش pass.",
  "method_ar": "القراءة بطلبات HTTP عادية بوكيل متصفح، الصفحة بتتحفظ ونصها بيتقرأ، والمقتطف بيتقص من الصفحة نفسها بالسكربت. الصفحات المحجوبة (400/403) مسجلة بحالتها وسببها ومش مستنتج منها أي قاعدة.",
@@ -17,21 +17,21 @@
   "read_at": "2026-12-09T01:56:12+00:00"
  },
  "counts": {
-  "sources_read": 27,
+  "sources_read": 28,
   "sources_stale": 0,
   "sources_dropped": 0,
-  "sources_unverified": 8,
+  "sources_unverified": 7,
   "laws": 2,
   "policy_notes": 3,
   "decisions": 1,
-  "rules": 42,
-  "rules_verified": 42,
+  "rules": 44,
+  "rules_verified": 44,
   "rules_stale_in_force": 0,
   "rules_not_enforced": 0,
   "rules_auto": 21,
-  "rules_manual": 21,
-  "platforms": 22,
-  "platforms_verified": 19,
+  "rules_manual": 23,
+  "platforms": 23,
+  "platforms_verified": 20,
   "assets": 60,
   "assets_unverified_coverage": 13,
   "risks_block": 6,
@@ -590,18 +590,6 @@
    "reason": "HTTP 404"
   },
   {
-   "id": "clickbank_terms",
-   "platform": "clickbank",
-   "url": "https://www.clickbank.com/terms-conditions/",
-   "final_url": "https://www.clickbank.com/terms-conditions/",
-   "http": 403,
-   "read_at": "2026-12-11T07:11:40+0200",
-   "chars": 0,
-   "sha256": null,
-   "state": "unverified",
-   "reason": "HTTP 403"
-  },
-  {
    "id": "youtube_community",
    "platform": "youtube",
    "url": "https://www.youtube.com/howyoutubeworks/policies/community-guidelines/",
@@ -759,6 +747,25 @@
    "state": "read",
    "stale_since": "2026-12-11T08:45:11+0200",
    "last_ok_at": "2026-12-11T08:45:11+0200",
+   "days_stale": 0,
+   "fail_streak": 0,
+   "enforcing": true,
+   "read_how": "browser",
+   "reason": null
+  },
+  {
+   "id": "clickbank_terms",
+   "platform": "clickbank",
+   "url": "https://support.clickbank.com/en/articles/10535347-clickbank-prohibited-seller-and-affiliate-activities-guidelines",
+   "final_url": "https://support.clickbank.com/en/articles/10535347-clickbank-prohibited-seller-and-affiliate-activities-guidelines",
+   "http": 200,
+   "read_at": "2026-12-11T08:46:22+0200",
+   "chars": 4563,
+   "sha256": null,
+   "text_sha256": null,
+   "state": "read",
+   "stale_since": "2026-12-11T08:46:22+0200",
+   "last_ok_at": "2026-12-11T08:46:22+0200",
    "days_stale": 0,
    "fail_streak": 0,
    "enforcing": true,
@@ -1141,6 +1148,22 @@
    "rules": [
     "etsy.misleading_listing",
     "etsy.suspension"
+   ],
+   "rules_verified": 2,
+   "rules_inherited_from": [],
+   "own_policy_read": true,
+   "state": "verified"
+  },
+  {
+   "id": "clickbank",
+   "name_ar": "كليك بانك",
+   "accounts": 0,
+   "sources": [
+    "clickbank_terms"
+   ],
+   "rules": [
+    "clickbank.false_claims",
+    "clickbank.termination"
    ],
    "rules_verified": 2,
    "rules_inherited_from": [],
@@ -2061,6 +2084,48 @@
    },
    "unverified_reason": null,
    "gate": "manual"
+  },
+  {
+   "id": "clickbank.false_claims",
+   "platform": "clickbank",
+   "category": "remove",
+   "severity": "block",
+   "source_id": "clickbank_terms",
+   "source_url": null,
+   "read_at": "2026-12-11T07:11:40+0200",
+   "title_ar": "ادعاءات كاذبة أو مضللة في البيع أو الترويج",
+   "what_ar": "كليك بانك بتمنع أي تمثيل كاذب أو مضلل في بيع أو ترويج المنتجات، وده بيغطي نسخ التسويق بتاعتنا.",
+   "quote": "You are prohibited from making any false or misleading representations in connection with selling or promoting goods or services.",
+   "verified": true,
+   "stale": false,
+   "days_stale": 0,
+   "check": {
+    "kind": "manual_review",
+    "params": {}
+   },
+   "unverified_reason": null,
+   "gate": "manual"
+  },
+  {
+   "id": "clickbank.termination",
+   "platform": "clickbank",
+   "category": "terminate",
+   "severity": "block",
+   "source_id": "clickbank_terms",
+   "source_url": null,
+   "read_at": "2026-12-11T07:11:40+0200",
+   "title_ar": "إلغاء الإعلانات أو تعليق الخدمة",
+   "what_ar": "مخالفة الدليل ده ممكن توصل لإلغاء الإعلانات وتعليق أو إنهاء استخدامك لخدمات كليك بانك.",
+   "quote": "Failure to comply with the terms of these guidelines may result in the cancellation of your listings, suspension or termination of your use of the ClickBank Services, in addition to ClickBank seeking any other appropriate remedies from you.",
+   "verified": true,
+   "stale": false,
+   "days_stale": 0,
+   "check": {
+    "kind": "manual_review",
+    "params": {}
+   },
+   "unverified_reason": null,
+   "gate": "manual"
   }
  ],
  "risks": [
@@ -2291,6 +2356,13 @@
    "accounts": 0,
    "rules_verified": 2,
    "coverage": "verified"
+  },
+  {
+   "platform": "clickbank",
+   "name_ar": "كليك بانك",
+   "accounts": 0,
+   "rules_verified": 2,
+   "coverage": "verified"
   }
  ],
  "gate_run": {
@@ -2299,7 +2371,7 @@
    "pass": 111,
    "block": 3
   },
-  "when": "2026-12-11T08:45:11+0200",
+  "when": "2026-12-11T08:46:22+0200",
   "what_ar": "شغّلت البوابة على آخر 114 منشور من 19 مدونة (6 لكل مدونة) بنصوصها من فيدات المدونات نفسها."
  }
 }
