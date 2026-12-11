@@ -16,6 +16,13 @@ Every number is read from the platform that owns it:
 A number is only written when every source behind it answered. If any source
 fails, that number keeps its previous value and the "measured on" date does
 not move, and the run exits non-zero so the failure is not silent.
+
+The "measured on" date is the data's own read time, not the moment this script
+ran: stages.json's stage 2 read for blogs and articles, channel-stats.json's
+generated_at for videos and channels, and the older of the two when they
+differ, so the date can never claim more freshness than the oldest figure on
+the page. A source with no read time is an error, and nothing is written, so a
+figure is never dated by the run's clock.
 """
 
 import html as html_mod
@@ -98,7 +105,26 @@ def channel_reads():
     if bad:
         raise ValueError("channel read did not land: %s" % ", ".join(bad))
     with_video = [r for r in rows if int(r.get("videos") or 0) > 0]
-    return len(with_video), sum(int(r.get("videos") or 0) for r in rows)
+    return (len(with_video), sum(int(r.get("videos") or 0) for r in rows),
+            parse_read_time(feed.get("generated_at"), "channel-stats.json"))
+
+
+def parse_read_time(value, what):
+    """A source's own read time as an aware datetime.
+
+    No read time, or one without a timezone, is an error: the page must never
+    carry a date the data did not earn.
+    """
+    if not value:
+        raise ValueError("%s has no read time" % what)
+    raw = str(value).strip().replace("Z", "+00:00")
+    try:
+        d = datetime.fromisoformat(raw)
+    except ValueError:
+        raise ValueError("%s read time is not ISO: %r" % (what, value))
+    if d.tzinfo is None:
+        raise ValueError("%s read time has no timezone: %r" % (what, value))
+    return d
 
 
 def ar_date(d):
@@ -193,7 +219,7 @@ def ensure_channels_marker(text, total):
 
 
 def stages_counts():
-    """blogs and articles from the app's published read of every blog feed.
+    """blogs, articles and their read time from the app's published read of every blog feed.
 
     One source for both surfaces: the app prints these two figures from the same
     stage, so a blog added or removed there reaches the portfolio without a
@@ -210,7 +236,7 @@ def stages_counts():
                 raise ValueError("stage 2 has no blogs_read/posts_total")
             if f.get("blogs_failed"):
                 raise ValueError("blog read failed: %s" % ", ".join(f["blogs_failed"]))
-            return int(blogs), int(posts)
+            return int(blogs), int(posts), parse_read_time(stage.get("read_at"), "stages.json stage 2")
     raise ValueError("no stage 2 in stages.json")
 
 
@@ -221,11 +247,14 @@ def main():
         pages[path] = open(path, encoding="utf-8").read()
     values = {}
 
+    read_times = []  # the data's own read times; the page's date comes from these
+
     # articles and blogs: the app's read, not a second list here
     try:
-        n_blogs, n_posts = stages_counts()
+        n_blogs, n_posts, stages_read = stages_counts()
         values["blogs"] = str(n_blogs)
         values["articles"] = str(n_posts)  # Blogger only: WordPress is counted separately
+        read_times.append(stages_read)
     except Exception as e:
         errors.append("stages.json: %s" % e)
     try:
@@ -236,9 +265,10 @@ def main():
 
     # channels and videos: one read per channel, written by the app
     try:
-        n_channels, vids = channel_reads()
+        n_channels, vids, channels_read = channel_reads()
         values["channels"] = str(n_channels)
         values["videos"] = str(vids)
+        read_times.append(channels_read)
     except Exception as e:
         errors.append("channels: %s" % e)
 
@@ -275,12 +305,18 @@ def main():
         print("not updating: something failed, so the pages stay exactly as they were", file=sys.stderr)
         return 1
 
+    # the page is dated by the data, not by this run: the older of the read
+    # times behind the figures, so a stale figure is never dated today.
+    if not read_times:
+        print("not updating: no source read time, so the page cannot be dated", file=sys.stderr)
+        return 1
+    measured = min(read_times).astimezone(timezone(timedelta(hours=2)))
+
     for path in PAGES:
         text = ensure_channels_marker(pages[path], int(values.get("channels", 0)))
         for k, v in values.items():
             text = set_key(text, k, v)
-        now = datetime.now(timezone(timedelta(hours=2)))
-        stamp = ar_date(now) if path in ("portfolio/index.html", "index.html") or path.endswith("-ar.html") else en_date(now)
+        stamp = ar_date(measured) if path in ("portfolio/index.html", "index.html") or path.endswith("-ar.html") else en_date(measured)
         text = set_key(text, "date", stamp)
         open(path, "w", encoding="utf-8").write(text)
     print("updated: %s" % values)
