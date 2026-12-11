@@ -543,7 +543,19 @@
 
   function persist() {
     try { localStorage.setItem(STORE_KEY, JSON.stringify(app.doc)); } catch (e) { }
+    notifyParent();
   }
+
+  /* 2.6.259: ربط مباشر بالـparent (تطبيق المنشآت) عبر postMessage — بيشتغل cross-origin من غير سيرفر.
+     الرسالة بتحمل معطيات المشروع كاملة؛ الـparent مسؤول إنه يتحقق من origin قبل ما يثق فيها. */
+  function notifyParent() {
+    try {
+      if (!window.parent || window.parent === window) return;
+      var payload = JSON.parse(global.Exporters.projectInputsJSON(app.doc));
+      window.parent.postMessage({ type: 'project-inputs', payload: payload }, '*');
+    } catch (e) { }
+  }
+  app.notifyParent = notifyParent;
 
   /* ---------------- small UI helpers ---------------- */
   app.setPreview = function (list) { app.preview = list || []; draw(); };
@@ -734,6 +746,7 @@
     $('btnExportInputs').addEventListener('click', function () {
       var name = (app.doc.name || 'project').replace(/[^\w\u0600-\u06FF-]+/g, '-');
       saveFile(name + '.project-inputs.json', global.Exporters.projectInputsJSON(app.doc), 'application/json');
+      notifyParent();
     });
     $('btnExportDrawing').addEventListener('click', function () {
       var name = (app.doc.name || 'drawing').replace(/[^\w\u0600-\u06FF-]+/g, '-');
