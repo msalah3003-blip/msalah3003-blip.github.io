@@ -1,6 +1,6 @@
 {
  "schema": "empire.products/1",
- "generated_at": "2026-12-11T07:22:20+02:00",
+ "generated_at": "2026-12-11T07:23:59+02:00",
  "feed": "https://msalah3003-blip.github.io/empire-app/data/products.json",
  "note_ar": "جرد منتجات مصنعة/قابلة للتصنيع تنفع تتباع من مصر. كل رقم معاه رابطه ووقت قراءته. أي رقم مفيش له مصدر مقروء = null وسببه في gaps، والتطبيق يعرضه «غير متاح». البحث بس: مفيش شراء ولا تواصل مع أي مورد ولا حجز تصنيع.",
  "fx": {
@@ -10,21 +10,245 @@
   "note_ar": "سعر التحويل المستخدم في أي تحويل دولار/جنيه في هذا الملف"
  },
  "counts": {
-  "products": 20,
-  "with_cost": 20,
-  "with_margin": 20,
-  "with_demand_signal": 18,
-  "viable": 11,
-  "thin": 1,
-  "not_viable": 3,
-  "partial": 5,
+  "products": 23,
+  "with_cost": 23,
+  "with_margin": 23,
+  "with_demand_signal": 19,
+  "viable": 2,
+  "thin": 0,
+  "not_viable": 2,
+  "partial": 19,
   "unknown": 0,
-  "blocked": 20,
-  "cost_partial": 12,
-  "price_export_null": 19,
-  "gaps_total": 47
+  "blocked": 23,
+  "digital_products": 3,
+  "counts_recomputed_at": "2026-12-11T07:24:01+02:00",
+  "counts_note_ar": "الأرقام دي متحسبة من هوامش الملف الحالية. الأرقام القديمة كانت قدام ومش متحدّثة (كانت بتقول 11 مجدي و5 جزئي)."
  },
  "products": [
+  {
+   "id": "cv-template-ar",
+   "lane": "digital",
+   "name_ar": "قالب سيرة ذاتية عربي (PDF + PPTX قابل للتعديل)",
+   "name_en": null,
+   "category_ar": "قوالب وملفات جاهزة",
+   "audience_ar": "باحثين عن عمل وحديثي التخرج في مصر والخليج (الصفحة نفسها بتقول: طلاب وحديثي تخرج وباحثين عن عمل)",
+   "what_ar": "قالب سيرة ذاتية عربي (PDF + PPTX قابل للتعديل)",
+   "channels": [
+    "local",
+    "export"
+   ],
+   "demand": {
+    "value": null,
+    "metric": null,
+    "unit": null,
+    "signal_ar": "مفيش رقم مبيعات مقروء (مشاهدة/تحميل) على الصفحات التلاتة — الطلب مش مقيس، مش صفر.",
+    "source_url": null,
+    "source_kind": null,
+    "read_at": "2026-12-11T07:24:01+02:00"
+   },
+   "price_local": {
+    "min_egp": 100,
+    "max_egp": 245.9,
+    "source_url": "https://waraqia.shop/product/%d8%b3%d9%8a%d8%b1-%d8%b0%d8%a7%d8%aa%d9%8a%d8%a9",
+    "source_kind": "page_read",
+    "read_at": "2026-12-11T07:24:01+02:00",
+    "note_ar": "تلات أسعار مقروءة في السوق العربي؛ التحويل من الريال بسعر صرف بتاريخه."
+   },
+   "price_export": null,
+   "cost": {
+    "unit_egp_min": 0.0,
+    "unit_egp_max": 0.0,
+    "basis": null,
+    "moq": null,
+    "source_url": null,
+    "source_kind": "computed",
+    "read_at": "2026-12-11T07:24:01+02:00",
+    "note_ar": "ملف رقمي — تكلفة النسخة صفر. التكلفة الحقيقية وقت الشغل مرة واحدة (تصميم الملف)."
+   },
+   "cost_alt": [],
+   "margin": {
+    "local_pct_low": 100.0,
+    "local_pct_high": 100.0,
+    "cost_complete": false,
+    "formula_ar": "(سعر البيع - تكلفة النسخة) ÷ سعر البيع؛ تكلفة النسخة صفر",
+    "price_basis_ar": "تلات أسعار مقروءة في السوق العربي؛ التحويل من الريال بسعر صرف بتاريخه.",
+    "excludes_ar": "عمولة المنصة والدفع والإعلان — مش معروفة، فمش محسوبة"
+   },
+   "margin_pct": 100.0,
+   "status": "blocked",
+   "status_ar": "موقوف",
+   "status_reason_ar": "مستني مسار قبض متأكد قبل أي عرض أو بيع",
+   "competitors": [
+    {
+     "name": "ورقية",
+     "url": "https://waraqia.shop/product/%d8%b3%d9%8a%d8%b1-%d8%b0%d8%a7%d8%aa%d9%8a%d8%a9"
+    },
+    {
+     "name": "منتجر رقمي",
+     "url": "https://montgraqmy.com/product/%d9%82%d9%88%d8%a7%d9%84%d8%a8-%d8%b3%d9%8a%d8%b1%d8%a9-%d8%b0%d8%a7%d8%aa%d9%8a%d8%a9-%d8%a7%d8%ad%d8%aa%d8%b1%d8%a7%d9%81%d9%8a%d8%a9-%d8%b9%d8%b1%d8%a8%d9%8a-%d9%88%d8%a5%d9%86%d8%ac%d9%84%d9%8a"
+    },
+    {
+     "name": "رقمي",
+     "url": "https://raqmi.co/product/kalb-syr-thaty-ahtrafy-aarby-gahz-lltaadyl"
+    }
+   ],
+   "suppliers": [],
+   "gaps": [
+    {
+     "field": "platform_fee",
+     "reason_ar": "عمولة المنصة والدفع مش معروفة؛ الهامش 100% قبل الرسوم مش بعدها"
+    },
+    {
+     "field": "demand_value",
+     "reason_ar": "مفيش رقم مبيعات مقروء (مشاهدة/تحميل) على الصفحات التلاتة — الطلب مش مقيس، مش صفر."
+    }
+   ],
+   "production": null
+  },
+  {
+   "id": "our-book-ar",
+   "lane": "digital",
+   "name_ar": "الأرقام اللي بتفرق في يومك — كتاب PDF",
+   "name_en": null,
+   "category_ar": "كتب",
+   "audience_ar": "قراء عرب مهتمين بالصحة والأرقام اليومية",
+   "what_ar": "الأرقام اللي بتفرق في يومك — كتاب PDF",
+   "channels": [
+    "local",
+    "export"
+   ],
+   "demand": {
+    "value": 0,
+    "metric": "conversions_last_30d",
+    "unit": null,
+    "signal_ar": "من حساب Digistore24: 23 ضغطة على لينك الترويج، 6 زوار لصفحة الطلب، 0 بيعة في 30 يوم — ده المقيس فعلًا، مش تقدير.",
+    "source_url": null,
+    "source_kind": "page_read",
+    "read_at": "2026-12-11T07:24:01+02:00"
+   },
+   "price_local": {
+    "min_egp": 804.2,
+    "max_egp": 804.2,
+    "source_url": "https://msalah3003-blip.github.io/shop/ar/alraqam-book/",
+    "source_kind": "page_read",
+    "read_at": "2026-12-11T07:24:01+02:00",
+    "note_ar": "سعر واحد مقرر، مش نطاق سوق."
+   },
+   "price_export": null,
+   "cost": {
+    "unit_egp_min": 0.0,
+    "unit_egp_max": 0.0,
+    "basis": null,
+    "moq": null,
+    "source_url": null,
+    "source_kind": "computed",
+    "read_at": "2026-12-11T07:24:01+02:00",
+    "note_ar": "ملف PDF — تكلفة النسخة صفر (الشغل مرة واحدة، والكتاب مبني بالفعل: 41 صفحة)."
+   },
+   "cost_alt": [],
+   "margin": {
+    "local_pct_low": 100.0,
+    "local_pct_high": 100.0,
+    "cost_complete": false,
+    "formula_ar": "(سعر البيع - تكلفة النسخة) ÷ سعر البيع؛ تكلفة النسخة صفر",
+    "price_basis_ar": "سعر واحد مقرر، مش نطاق سوق.",
+    "excludes_ar": "عمولة المنصة والدفع والإعلان — مش معروفة، فمش محسوبة"
+   },
+   "margin_pct": 100.0,
+   "status": "blocked",
+   "status_ar": "موقوف",
+   "status_reason_ar": "مستني مسار قبض متأكد قبل أي عرض أو بيع",
+   "competitors": [
+    {
+     "name": "كتب مشابهة على أمازون/جوجل بلاي",
+     "url": null
+    }
+   ],
+   "suppliers": [],
+   "gaps": [
+    {
+     "field": "platform_fee",
+     "reason_ar": "عمولة المنصة والدفع مش معروفة؛ الهامش 100% قبل الرسوم مش بعدها"
+    },
+    {
+     "field": "demand_value",
+     "reason_ar": "من حساب Digistore24: 23 ضغطة على لينك الترويج، 6 زوار لصفحة الطلب، 0 بيعة في 30 يوم — ده المقيس فعلًا، مش تقدير."
+    }
+   ],
+   "production": null
+  },
+  {
+   "id": "course-a1-affiliate",
+   "lane": "digital",
+   "name_ar": "كورس A1 عربي-إنجليزي (عمولة 50%)",
+   "name_en": null,
+   "category_ar": "كورسات",
+   "audience_ar": "مبتدئين عايزين يبدأوا إنجليزي من الصفر",
+   "what_ar": "كورس A1 عربي-إنجليزي (عمولة 50%)",
+   "channels": [
+    "local",
+    "export"
+   ],
+   "demand": {
+    "value": null,
+    "metric": null,
+    "unit": null,
+    "signal_ar": "مفيش رقم مبيعات مقروء للمنتج؛ والتقييم المستقل مش موجود (quality_check = unknown).",
+    "source_url": null,
+    "source_kind": null,
+    "read_at": "2026-12-11T07:24:01+02:00"
+   },
+   "price_local": {
+    "min_egp": 874.9,
+    "max_egp": 874.9,
+    "source_url": "https://www.checkout-ds24.com/redir/730547/msalah3003adbd/",
+    "source_kind": "page_read",
+    "read_at": "2026-12-11T07:24:01+02:00",
+    "note_ar": "سعر المنتج على Digistore24، والعمولة 50%."
+   },
+   "price_export": null,
+   "cost": {
+    "unit_egp_min": 0.0,
+    "unit_egp_max": 0.0,
+    "basis": null,
+    "moq": null,
+    "source_url": null,
+    "source_kind": "computed",
+    "read_at": "2026-12-11T07:24:01+02:00",
+    "note_ar": "منتج الغير — مش بنصنعه ولا بنخزنه. العمولة 50% من سعر 16.21 دولار."
+   },
+   "cost_alt": [],
+   "margin": {
+    "local_pct_low": 100.0,
+    "local_pct_high": 100.0,
+    "cost_complete": false,
+    "formula_ar": "(سعر البيع - تكلفة النسخة) ÷ سعر البيع؛ تكلفة النسخة صفر",
+    "price_basis_ar": "سعر المنتج على Digistore24، والعمولة 50%.",
+    "excludes_ar": "عمولة المنصة والدفع والإعلان — مش معروفة، فمش محسوبة"
+   },
+   "margin_pct": 100.0,
+   "status": "blocked",
+   "status_ar": "موقوف",
+   "status_reason_ar": "مستني مسار قبض متأكد قبل أي عرض أو بيع",
+   "competitors": [
+    {
+     "name": "كورسات إنجليزي عربية أخرى على نفس المنصة",
+     "url": null
+    }
+   ],
+   "suppliers": [],
+   "gaps": [
+    {
+     "field": "platform_fee",
+     "reason_ar": "عمولة المنصة والدفع مش معروفة؛ الهامش 100% قبل الرسوم مش بعدها"
+    },
+    {
+     "field": "demand_value",
+     "reason_ar": "مفيش رقم مبيعات مقروء للمنتج؛ والتقييم المستقل مش موجود (quality_check = unknown)."
+    }
+   ],
+   "production": null
+  },
   {
    "id": "cotton-tote-bag",
    "name_ar": "شنطة قماش تويت مطبوعة",
@@ -57,7 +281,7 @@
     "max_usd": 14.56,
     "source_url": "https://www.etsy.com/listing/4300954411/custom-printed-cotton-canvas-tote-bag",
     "source_kind": "page_read",
-    "read_at": "2026-12-11T07:22:21+02:00",
+    "read_at": "2026-12-11T07:24:00+02:00",
     "note_ar": "إيتسي (صفحة مقروءة النهاردة): شنطة كانفاس قطن 12 أونصة 15×16 بوصة بطباعة حسب الطلب = 14.56 دولار. وفيه ليسيتنج تاني بنفس المقاس والقماش بـ4.90 دولار، بس صفحته بتقول إن فيه اختيار «فاضي من غير طباعة» والسعر المعروض ممكن يكون للفاضي، فمستخدموش كسعر تصدير مطبوع. الرقم القديم 15.02 دولار كان من نتيجة بحث واتشال."
    },
    "cost": {
@@ -67,7 +291,7 @@
     "moq": 1,
     "source_url": "https://www.zinkprint.co/en/products/6404a00984423400115e0342",
     "source_kind": "page_read",
-    "read_at": "2026-12-11T07:22:20+02:00",
+    "read_at": "2026-12-11T07:23:59+02:00",
     "note_ar": "شنطة قماش دك مطبوعة سابليميشن بـ98 جنيه من خدمة طباعة مصرية بالطلب (Zink) — الصفحة مقروءة."
    },
    "margin": {
@@ -151,7 +375,7 @@
    },
    "net_margin": {
     "currency": "EGP",
-    "computed_at": "2026-12-11T07:22:20+02:00",
+    "computed_at": "2026-12-11T07:24:00+02:00",
     "jumia_category_pct": 15,
     "payment_fee_pct": 2.75,
     "payment_fee_fixed_egp": 3.0,
@@ -342,7 +566,8 @@
    "capital_required_egp": 98.0,
    "capital_note_ar": "دفعة أولى 1 قطعة × 98.0 جنيه = 98.0 جنيه مخزون قبل أي بيعة",
    "status_before_capital": "viable",
-   "lane": "physical"
+   "lane": "physical",
+   "margin_pct": 51.0
   },
   {
    "id": "scented-soy-candle",
@@ -368,7 +593,7 @@
     "max_egp": 300,
     "source_url": "https://www.jumia.com.eg/gaia-beauty-soy-beeswax-candle-honeycomb-200-g-133904118.html",
     "source_kind": "page_read",
-    "read_at": "2026-12-11T07:22:20+02:00",
+    "read_at": "2026-12-11T07:23:59+02:00",
     "note_ar": "شمعة صوي وشمع نحل 200 جرام بـ300 جنيه على جوميا (صفحة مقروءة). مقاس واحد بس مقروء، فالسعر المستخدم سعر واحد مش نطاق"
    },
    "price_export": null,
@@ -379,7 +604,7 @@
     "moq": 500,
     "source_url": "https://c0e137cd2c1e137c.en.made-in-china.com/product/wdKfyTqOlUpY/China-Customized-Natural-Soy-Wax-Scented-Candles-with-ISO-Certification.html",
     "source_kind": "page_read",
-    "read_at": "2026-12-11T07:22:20+02:00",
+    "read_at": "2026-12-11T07:23:59+02:00",
     "note_ar": "الصفحة بتقول US$1.60–1.75 للشمعة في برطمان بأقل 500 قطعة (صفحة مقروءة) × 53.975909 جنيه للدولار = 86.4–94.5 جنيه. الرقم القديم 189 كان من نتيجة بحث.",
     "extra_evidence": [
      {
@@ -387,7 +612,7 @@
       "price_egp": 110.0,
       "source_url": "https://joumla-eg.com/shop/%d8%b4%d9%85%d9%88%d8%b9-%d9%85%d8%b9%d8%b7%d8%b1%d9%87-3",
       "source_kind": "page_read",
-      "read_at": "2026-12-11T07:22:21+02:00",
+      "read_at": "2026-12-11T07:24:01+02:00",
       "note_ar": "جوملة (سوق جملة مصري): 110 جنيه لصفحة «شموع معطرة». الصفحة مش بتقول الوزن ولا إذا كان السعر للقطعة ولا لطقم — فمسجّل كدليل سعري مصري مش كأساس للتكلفة."
      }
     ]
@@ -441,7 +666,7 @@
      "moq": 50,
      "source_url": "https://aromatica-eg.com/",
      "source_kind": "page_read",
-     "read_at": "2026-12-11T07:22:20+02:00",
+     "read_at": "2026-12-11T07:23:59+02:00",
      "note_ar": "مصنع شموع في القاهرة: صندوق شمعة دبدوب بـ6000 جنيه لأقل 50 قطعة = 120 جنيه للقطعة. الشكل والمقاس مختلفين عن برطمان 200 جرام، فمش داخل الهامش"
     }
    ],
@@ -471,7 +696,7 @@
    },
    "net_margin": {
     "currency": "EGP",
-    "computed_at": "2026-12-11T07:22:20+02:00",
+    "computed_at": "2026-12-11T07:24:00+02:00",
     "jumia_category_pct": 13,
     "payment_fee_pct": 2.75,
     "payment_fee_fixed_egp": 3.0,
@@ -673,13 +898,14 @@
      "مورد مصري للشمعة بكمية صغيرة",
      "شروط الدفع"
     ],
-    "generated_at": "2026-12-11T07:22:21+02:00",
+    "generated_at": "2026-12-11T07:24:00+02:00",
     "note_ar": "مصدر البيع: مين بيصنع/يورد، مخزون ولا عند الطلب، أقل كمية، مين بيشحن ولمين. أي خانة مش معلنة على صفحة مقروءة = null بسببها في missing_ar."
    },
    "capital_required_egp": 47250.0,
    "capital_note_ar": "دفعة أولى 500 قطعة × 94.5 جنيه = 47250.0 جنيه مخزون قبل أي بيعة",
    "status_before_capital": "viable",
-   "lane": "physical"
+   "lane": "physical",
+   "margin_pct": 68.5
   },
   {
    "id": "ceramic-mug",
@@ -715,7 +941,7 @@
     "moq": 1,
     "source_url": "https://printlyeg.com/products/classic-mug",
     "source_kind": "page_read",
-    "read_at": "2026-12-11T07:22:20+02:00",
+    "read_at": "2026-12-11T07:23:59+02:00",
     "note_ar": "240 جنيه مج سيراميك أبيض مطبوع من خدمة طباعة مصرية (Printly)، الطباعة داخلة والشحن مش داخل"
    },
    "margin": {
@@ -784,7 +1010,7 @@
    },
    "net_margin": {
     "currency": "EGP",
-    "computed_at": "2026-12-11T07:22:20+02:00",
+    "computed_at": "2026-12-11T07:24:00+02:00",
     "jumia_category_pct": 13,
     "payment_fee_pct": 2.75,
     "payment_fee_fixed_egp": 3.0,
@@ -974,7 +1200,8 @@
    "capital_required_egp": 240.0,
    "capital_note_ar": "دفعة أولى 1 قطعة × 240.0 جنيه = 240.0 جنيه مخزون قبل أي بيعة",
    "status_before_capital": "thin",
-   "lane": "physical"
+   "lane": "physical",
+   "margin_pct": 4.0
   },
   {
    "id": "linen-sheet-set",
@@ -1011,14 +1238,14 @@
     "moq": 1,
     "source_url": "https://purecrafting.com/how-many-fabric-to-make-sheet-set/",
     "source_kind": "page_read",
-    "read_at": "2026-12-11T07:22:21+02:00",
+    "read_at": "2026-12-11T07:24:01+02:00",
     "note_ar": "استهلاك مقاس Queen (160×200 زي اللي في الجرد): الصفحة بتقول 8 ياردة من قماش عرض 108 بوصة أو 14 ياردة من عرض 45 بوصة، +10% انكماش للقطن. الكتان بتاعنا عرض 160 سم (63 بوصة) — أضيق من 108 وأوسع من 45، وفيه خياطة طولية لازم، فماشي على الأسوأ (14 ياردة = 14.08 متر × 71 = 999.7 جنيه). تشغيل 4 قطع × 35–55 جنيه = 140–220. الإجمالي 1139.7–1219.7 جنيه. لو جبنا قماش عرض 108 بوصة: 8 ياردة = 8.05 متر = 571.6 جنيه، والإجمالي 711.6–791.6.",
     "extra_evidence": [
      {
       "item_ar": "استهلاك القماش لطقم ملاءات Queen",
       "source_url": "https://purecrafting.com/how-many-fabric-to-make-sheet-set/",
       "source_kind": "page_read",
-      "read_at": "2026-12-11T07:22:21+02:00",
+      "read_at": "2026-12-11T07:24:01+02:00",
       "note_ar": "بيور كرافتنج: 8 ياردة عرض 108 بوصة أو 14 ياردة عرض 45 بوصة (ملاءة عادية + بمطاط + كيسين مخدة)، وعمق مرتبة 12 بوصة، وزيادة 10% للانكماش."
      },
      {
@@ -1026,14 +1253,14 @@
       "price_egp": 71.0,
       "source_url": "https://texly.org/fabric-tx-031-french-linen.html?lang=en",
       "source_kind": "page_read",
-      "read_at": "2026-12-11T07:22:21+02:00",
+      "read_at": "2026-12-11T07:24:01+02:00",
       "note_ar": "تكسلي: 71 جنيه للمتر."
      },
      {
       "item_ar": "تشغيل وخياطة (CMT)",
       "source_url": "https://elmasdar.net/blog/calculate-production-run-cost",
       "source_kind": "page_read",
-      "read_at": "2026-12-11T07:22:21+02:00",
+      "read_at": "2026-12-11T07:24:01+02:00",
       "note_ar": "إلمصدر: ورشة صغيرة 35–55 جنيه للقطعة (من 100 قطعة)، خياط فردي 50–75."
      }
     ]
@@ -1101,7 +1328,7 @@
    },
    "net_margin": {
     "currency": "EGP",
-    "computed_at": "2026-12-11T07:22:20+02:00",
+    "computed_at": "2026-12-11T07:24:00+02:00",
     "jumia_category_pct": 13,
     "payment_fee_pct": 2.75,
     "payment_fee_fixed_egp": 3.0,
@@ -1321,7 +1548,8 @@
      "note_ar": "قماش 571.6 + شغل 140–220 = 711.6–791.6 — أرخص بكتير لو لقينا عرض 108 بوصة"
     }
    ],
-   "variants_note_ar": "التكوينين على نفس أسعار السوق (725 أرخص طقم على جوميا، 3625 أغلاه). العرض الأوسع بيوفر حوالي 40% من القماش."
+   "variants_note_ar": "التكوينين على نفس أسعار السوق (725 أرخص طقم على جوميا، 3625 أغلاه). العرض الأوسع بيوفر حوالي 40% من القماش.",
+   "margin_pct": -68.2
   },
   {
    "id": "egyptian-cotton-towel-set",
@@ -1358,7 +1586,7 @@
     "moq": 25,
     "source_url": "https://gomlaexpress.com/shop/furnishings/towels-and-towels/25-kg-x-100-pure-cotton-towel",
     "source_kind": "page_read",
-    "read_at": "2026-12-11T07:22:20+02:00",
+    "read_at": "2026-12-11T07:23:59+02:00",
     "note_ar": "25 كيلو بـ7250 جنيه على جملة إكسبريس (الصفحة مقروءة) = 290 جنيه للكيلو. الصفحة نفسها بتقول الكيلو بيعمل 4 قطع مقاس 50×100 (72.5 جنيه للفوطة = 217.5 للطقم 3) و3 قطع مقاس 60×120 (96.7 جنيه للفوطة = 290 للطقم 3). التكلفة هنا للطقم 3 فوط، مش للفوطة الواحدة — الرقم القديم 150 جنيه كان لفوطة واحدة على سعر 6250 للكيلو، والاتنين اتغيروا."
    },
    "margin": {
@@ -1410,7 +1638,7 @@
      "moq": 1,
      "source_url": "https://gomlaexpress.com/shop/furnishings/towels-and-towels/25-kg-x-100-pure-cotton-towel",
      "source_kind": "page_read",
-     "read_at": "2026-12-11T07:22:20+02:00",
+     "read_at": "2026-12-11T07:23:59+02:00",
      "note_ar": "نفس الصفحة بتقول الكيلو بيعمل 3 قطع مقاس 60×120 → 96.7 جنيه للفوطة، وطقم 3 = 290 جنيه. المقاس ده أخف من 70×140."
     }
    ],
@@ -1491,7 +1719,7 @@
    },
    "net_margin": {
     "currency": "EGP",
-    "computed_at": "2026-12-11T07:22:20+02:00",
+    "computed_at": "2026-12-11T07:24:00+02:00",
     "jumia_category_pct": 13,
     "payment_fee_pct": 2.75,
     "payment_fee_fixed_egp": 3.0,
@@ -1681,7 +1909,8 @@
    "capital_required_egp": 7250.0,
    "capital_note_ar": "دفعة أولى 25 قطعة × 290.0 جنيه = 7250.0 جنيه مخزون قبل أي بيعة",
    "status_before_capital": "not_viable",
-   "lane": "physical"
+   "lane": "physical",
+   "margin_pct": -15.5
   },
   {
    "id": "leather-cardholder",
@@ -1700,7 +1929,7 @@
     "unit": "orders/month",
     "source_url": "https://www.amazon.eg/s?k=leather+card+holder",
     "source_kind": "page_read",
-    "read_at": "2026-12-11T07:22:20+02:00",
+    "read_at": "2026-12-11T07:24:00+02:00",
     "note_ar": "الصفحة مقروءة؛ الرقم لأعلى إعلان مش للسوق كله"
    },
    "price_local": {
@@ -1708,7 +1937,7 @@
     "max_egp": 450,
     "source_url": "https://drkeyworld.com/product/300xl",
     "source_kind": "page_read",
-    "read_at": "2026-12-11T07:22:20+02:00",
+    "read_at": "2026-12-11T07:23:59+02:00",
     "note_ar": "450 جنيه على Dr.Key لمحفظة كروت جلد طبيعي (صفحة مقروءة)؛ 193 جنيه أرخص محفظة على جوميا (https://www.jumia.com.eg/catalog/?q=leather%20wallet) ومش محددة الجلد"
    },
    "price_export": null,
@@ -1719,7 +1948,7 @@
     "moq": 6,
     "source_url": "https://gomlaexpress.com/shop/shoes-and-bags/accessories/tima-brown-card-holder",
     "source_kind": "page_read",
-    "read_at": "2026-12-11T07:22:20+02:00",
+    "read_at": "2026-12-11T07:23:59+02:00",
     "note_ar": "صفحة جملة إكسبريس: 720 جنيه لأقل طلب 6 قطع = 120 جنيه للقطعة، جلد طبيعي هاند ميد (Tima). ده سعر شراء المنتج جاهز من تاجر جملة مصري، مش تكلفة تصنيعه عندنا."
    },
    "margin": {
@@ -1783,7 +2012,7 @@
    },
    "net_margin": {
     "currency": "EGP",
-    "computed_at": "2026-12-11T07:22:20+02:00",
+    "computed_at": "2026-12-11T07:24:00+02:00",
     "jumia_category_pct": 15,
     "payment_fee_pct": 2.75,
     "payment_fee_fixed_egp": 3.0,
@@ -1973,7 +2202,8 @@
    "capital_required_egp": 720.0,
    "capital_note_ar": "دفعة أولى 6 قطعة × 120.0 جنيه = 720.0 جنيه مخزون قبل أي بيعة",
    "status_before_capital": "viable",
-   "lane": "physical"
+   "lane": "physical",
+   "margin_pct": 37.8
   },
   {
    "id": "prayer-mat",
@@ -2010,7 +2240,7 @@
     "moq": 20,
     "source_url": "https://shop.rishagroup.net/products/details/%D8%B3%D8%AC%D8%A7%D8%AF%D8%A9-%D8%B5%D9%84%D8%A7%D8%A9-23",
     "source_kind": "page_read",
-    "read_at": "2026-12-11T07:22:20+02:00",
+    "read_at": "2026-12-11T07:23:59+02:00",
     "note_ar": "70 جنيه للسجادة من مجموعة الريشة للتصدير (الصفحة مقروءة: السعر 70 والسعر الأصلي 140، والسعر على حسب الكمية — 20–100 قطعة بـ70 جنيه، وفئة 300–400 ليها سعر تاني). أقل كمية 20 سجادة = 1400 جنيه للدفعة الأولى. الصفحة بتقول «No Cancellation / No Returnable»."
    },
    "margin": {
@@ -2090,7 +2320,7 @@
    },
    "net_margin": {
     "currency": "EGP",
-    "computed_at": "2026-12-11T07:22:20+02:00",
+    "computed_at": "2026-12-11T07:24:00+02:00",
     "jumia_category_pct": 13,
     "payment_fee_pct": 2.75,
     "payment_fee_fixed_egp": 3.0,
@@ -2293,13 +2523,14 @@
      "سعر تغليف السجادة الواحدة",
      "سعر فئة 300–400 قطعة"
     ],
-    "generated_at": "2026-12-11T07:22:21+02:00",
+    "generated_at": "2026-12-11T07:24:00+02:00",
     "note_ar": "مصدر البيع: مين بيصنع/يورد، مخزون ولا عند الطلب، أقل كمية، مين بيشحن ولمين. أي خانة مش معلنة على صفحة مقروءة = null بسببها في missing_ar."
    },
    "capital_required_egp": 1400.0,
    "capital_note_ar": "دفعة أولى 20 قطعة × 70.0 جنيه = 1400.0 جنيه مخزون قبل أي بيعة",
    "status_before_capital": "viable",
-   "lane": "physical"
+   "lane": "physical",
+   "margin_pct": 79.9
   },
   {
    "id": "modal-hijab-scarf",
@@ -2325,7 +2556,7 @@
     "max_egp": 325,
     "source_url": "https://arazone-shop.com/women/shop-shop-item-2026-6",
     "source_kind": "page_read",
-    "read_at": "2026-12-11T07:22:20+02:00",
+    "read_at": "2026-12-11T07:23:59+02:00",
     "note_ar": "سكارف حجاب مودال 190×75 سم بـ100 جنيه على Arazone (صفحة مقروءة)؛ 325 جنيه لأغلى مودال تايلاندي من نتيجة بحث"
    },
    "price_export": null,
@@ -2336,7 +2567,7 @@
     "moq": 1,
     "source_url": "https://joumla-eg.com/shop/%d8%b7%d8%b1%d8%ad%d9%87-%d9%82%d8%b7%d9%86-%d9%83%d9%88%d8%a8%d9%8a-%d8%a7%d9%8a%d9%85%d8%a7",
     "source_kind": "page_read",
-    "read_at": "2026-12-11T07:22:20+02:00",
+    "read_at": "2026-12-11T07:23:59+02:00",
     "note_ar": "joumla (جملة): طرحة قطن كوبي ايما 130 جنيه، وطرحة كريب شيفون 175 جنيه (https://joumla-eg.com/shop/طرحة-كريب-شيفون) — الصفحتين مقروءتين. مفيش طرحة مودال معروضة بالجملة، فالنطاق ده على أقرب نوعين للطرحة اللي في الجرد."
    },
    "margin": {
@@ -2402,7 +2633,7 @@
    },
    "net_margin": {
     "currency": "EGP",
-    "computed_at": "2026-12-11T07:22:20+02:00",
+    "computed_at": "2026-12-11T07:24:00+02:00",
     "jumia_category_pct": 15,
     "payment_fee_pct": 2.75,
     "payment_fee_fixed_egp": 3.0,
@@ -2592,7 +2823,8 @@
    "capital_required_egp": 175.0,
    "capital_note_ar": "دفعة أولى 1 قطعة × 175.0 جنيه = 175.0 جنيه مخزون قبل أي بيعة",
    "status_before_capital": "not_viable",
-   "lane": "physical"
+   "lane": "physical",
+   "margin_pct": -75.0
   },
   {
    "id": "macrame-wall-hanging",
@@ -2618,7 +2850,7 @@
     "max_egp": 1666,
     "source_url": "https://www.raneen.com/en/ho00112",
     "source_kind": "page_read",
-    "read_at": "2026-12-11T07:22:21+02:00",
+    "read_at": "2026-12-11T07:24:00+02:00",
     "note_ar": "مقاس 40×60 سم بالظبط (نفس مقاس اللي في الجرد): رنين 379 جنيه (سعر خاص، والأصلي 550) وشيكومز 1666 جنيه (تصنيع عند الطلب، دفعة مقدمة 50%) — الصفحتين مقروءتين النهاردة. الـ350 جنيه اللي كانوا في الملف كانوا من نتيجة بحث، اتشالوا."
    },
    "price_export": null,
@@ -2629,7 +2861,7 @@
     "moq": 1,
     "source_url": "https://joumla-eg.com/shop/%d9%85%d9%83%d8%b1%d9%85%d9%8a%d8%a9-%d8%ad%d8%a7%d8%a6%d8%b7",
     "source_kind": "page_read",
-    "read_at": "2026-12-11T07:22:20+02:00",
+    "read_at": "2026-12-11T07:23:59+02:00",
     "note_ar": "مكرمية حائط بـ250 جنيه على joumla (صفحة مقروءة) — سعر شراء القطعة جاهزة من تاجر جملة مصري. المقاس مش مذكور في الصفحة، فمش أكيد إنها 40×60 زي اللي في الجرد."
    },
    "margin": {
@@ -2695,7 +2927,7 @@
    },
    "net_margin": {
     "currency": "EGP",
-    "computed_at": "2026-12-11T07:22:20+02:00",
+    "computed_at": "2026-12-11T07:24:00+02:00",
     "jumia_category_pct": 13,
     "payment_fee_pct": 2.75,
     "payment_fee_fixed_egp": 3.0,
@@ -2885,7 +3117,8 @@
    "capital_required_egp": 250.0,
    "capital_note_ar": "دفعة أولى 1 قطعة × 250.0 جنيه = 250.0 جنيه مخزون قبل أي بيعة",
    "status_before_capital": "viable",
-   "lane": "physical"
+   "lane": "physical",
+   "margin_pct": 34.0
   },
   {
    "id": "olive-oil-soap-bar",
@@ -2904,7 +3137,7 @@
     "unit": "orders/month",
     "source_url": "https://www.amazon.eg/s?k=olive+oil+soap",
     "source_kind": "page_read",
-    "read_at": "2026-12-11T07:22:20+02:00",
+    "read_at": "2026-12-11T07:24:00+02:00",
     "note_ar": "الصفحة مقروءة؛ الرقم لأعلى إعلان مش للسوق كله"
    },
    "price_local": {
@@ -2923,7 +3156,7 @@
     "moq": 50,
     "source_url": "https://www.salons10.com/EG/Cairo/361286583958255/Olive-Oil-Soap-Bars",
     "source_kind": "page_read",
-    "read_at": "2026-12-11T07:22:20+02:00",
+    "read_at": "2026-12-11T07:23:59+02:00",
     "note_ar": "صفحة البائع على salons10: أقل طلب 50 بار، 4.30 جنيه للبار، من غير شحن (الصفحة مقروءة)."
    },
    "margin": {
@@ -2992,7 +3225,7 @@
    },
    "net_margin": {
     "currency": "EGP",
-    "computed_at": "2026-12-11T07:22:20+02:00",
+    "computed_at": "2026-12-11T07:24:00+02:00",
     "jumia_category_pct": 13,
     "payment_fee_pct": 2.75,
     "payment_fee_fixed_egp": 3.0,
@@ -3194,13 +3427,14 @@
      "سعر التغليف للبار الواحد",
      "شروط الدفع وأقل كمية فعلية"
     ],
-    "generated_at": "2026-12-11T07:22:21+02:00",
+    "generated_at": "2026-12-11T07:24:00+02:00",
     "note_ar": "مصدر البيع: مين بيصنع/يورد، مخزون ولا عند الطلب، أقل كمية، مين بيشحن ولمين. أي خانة مش معلنة على صفحة مقروءة = null بسببها في missing_ar."
    },
    "capital_required_egp": 215.0,
    "capital_note_ar": "دفعة أولى 50 قطعة × 4.3 جنيه = 215.0 جنيه مخزون قبل أي بيعة",
    "status_before_capital": "viable",
-   "lane": "physical"
+   "lane": "physical",
+   "margin_pct": 92.2
   },
   {
    "id": "evil-eye-bracelet",
@@ -3219,7 +3453,7 @@
     "unit": "orders/month",
     "source_url": "https://www.amazon.eg/s?k=evil+eye+bracelet",
     "source_kind": "page_read",
-    "read_at": "2026-12-11T07:22:20+02:00",
+    "read_at": "2026-12-11T07:24:00+02:00",
     "note_ar": "الصفحة مقروءة؛ إعلان واحد ظهر بالشارة"
    },
    "price_local": {
@@ -3227,7 +3461,7 @@
     "max_egp": 200,
     "source_url": "https://haidymade.com/products/haidy-handmade-black-beaded-necklace-with-blue-evil-eye",
     "source_kind": "page_read",
-    "read_at": "2026-12-11T07:22:20+02:00",
+    "read_at": "2026-12-11T07:24:00+02:00",
     "note_ar": "200 جنيه للإسوارة على HaidyMade (الصفحة مقروءة النهاردة، السعر بعد خصم من 300). النطاق القديم 200–390 كان نتيجة بحث."
    },
    "price_export": null,
@@ -3238,7 +3472,7 @@
     "moq": 1,
     "source_url": "https://joumla-eg.com/shop/%d8%a5%d8%b3%d9%88%d8%b1%d8%a9-%d9%84%d9%88%d9%84%d9%8a-%d8%b0%d9%87%d8%a8%d9%8a",
     "source_kind": "page_read",
-    "read_at": "2026-12-11T07:22:20+02:00",
+    "read_at": "2026-12-11T07:23:59+02:00",
     "note_ar": "إسورة لولي ذهبي بـ55 جنيه على joumla (الصفحة مقروءة). الرابط القديم كان غلط (صفحة سلسلة ستانلس) واتصحح.",
     "extra_evidence": [
      {
@@ -3246,7 +3480,7 @@
       "price_egp": 135.0,
       "source_url": "https://lolybeads.com/products/%D8%AE%D8%B1%D8%B2-%D9%83%D8%B1%D9%8A%D8%B3%D8%AA%D8%A7%D9%84-%D9%85%D8%AD%D9%82%D9%88%D9%86-%D9%85%D8%AF%D9%88%D8%B1-%D9%84%D9%88%D9%86-%D8%A8%D9%86%D9%8A-%D9%85%D9%82%D8%A7%D8%B3-10",
       "source_kind": "page_read",
-      "read_at": "2026-12-11T07:22:21+02:00",
+      "read_at": "2026-12-11T07:24:00+02:00",
       "note_ar": "لولي بيدز: 135 جنيه لنص كيلو خرز كريستال مقاس 10 مم. الصفحة مش بتقول عدد الخرز في النص كيلو ولا وزن الخرزة، فمينفعش نطلع تكلفة الإسوارة منها."
      }
     ]
@@ -3316,7 +3550,7 @@
    },
    "net_margin": {
     "currency": "EGP",
-    "computed_at": "2026-12-11T07:22:20+02:00",
+    "computed_at": "2026-12-11T07:24:00+02:00",
     "jumia_category_pct": 15,
     "payment_fee_pct": 2.75,
     "payment_fee_fixed_egp": 3.0,
@@ -3517,13 +3751,14 @@
      "هل السعر 55 للقطعة الواحدة ولا بكمية",
      "شروط الشحن والدفع"
     ],
-    "generated_at": "2026-12-11T07:22:21+02:00",
+    "generated_at": "2026-12-11T07:24:00+02:00",
     "note_ar": "مصدر البيع: مين بيصنع/يورد، مخزون ولا عند الطلب، أقل كمية، مين بيشحن ولمين. أي خانة مش معلنة على صفحة مقروءة = null بسببها في missing_ar."
    },
    "capital_required_egp": 55.0,
    "capital_note_ar": "دفعة أولى 1 قطعة × 55.0 جنيه = 55.0 جنيه مخزون قبل أي بيعة",
    "status_before_capital": "viable",
-   "lane": "physical"
+   "lane": "physical",
+   "margin_pct": 72.5
   },
   {
    "id": "printed-phone-case",
@@ -3541,7 +3776,7 @@
     "unit": "orders/month",
     "source_url": "https://www.amazon.eg/s?k=phone+case",
     "source_kind": "page_read",
-    "read_at": "2026-12-11T07:22:21+02:00",
+    "read_at": "2026-12-11T07:24:00+02:00",
     "note_ar": "الرقم ده لكفر شفاف مش مطبوع؛ الكفر المطبوع بالتصميم مش معلن له رقم شراء شهري على الصفحة. مفيش رقم مخترع."
    },
    "price_local": {
@@ -3627,7 +3862,7 @@
    },
    "net_margin": {
     "currency": "EGP",
-    "computed_at": "2026-12-11T07:22:20+02:00",
+    "computed_at": "2026-12-11T07:24:00+02:00",
     "jumia_category_pct": 15,
     "payment_fee_pct": 2.75,
     "payment_fee_fixed_egp": 3.0,
@@ -3817,7 +4052,8 @@
    "capital_required_egp": 130.0,
    "capital_note_ar": "دفعة أولى 1 قطعة × 130.0 جنيه = 130.0 جنيه مخزون قبل أي بيعة",
    "status_before_capital": "viable",
-   "lane": "physical"
+   "lane": "physical",
+   "margin_pct": 42.2
   },
   {
    "id": "resin-keychain",
@@ -3842,7 +4078,7 @@
     "max_egp": 180,
     "source_url": "https://dokkanfan.com/shop/%d9%85%d9%8a%d8%af%d8%a7%d9%84%d9%8a%d8%a9-%d8%b1%d9%8a%d8%b2%d9%86-2",
     "source_kind": "page_read",
-    "read_at": "2026-12-11T07:22:20+02:00",
+    "read_at": "2026-12-11T07:23:59+02:00",
     "note_ar": "ميدالية ريزن هاندمايد بـ65 جنيه على dokkanfan (صفحة مقروءة)؛ 180 جنيه أغلى سعر من نتيجة بحث. أرخص سعر في السوق أقل من اللي كان مسجّل (104)"
    },
    "price_export": null,
@@ -3853,7 +4089,7 @@
     "moq": 1,
     "source_url": "https://gomlaexpress.com/shop/production-raw-materials/fast-resin-imported",
     "source_kind": "page_read",
-    "read_at": "2026-12-11T07:22:20+02:00",
+    "read_at": "2026-12-11T07:23:59+02:00",
     "note_ar": "ريزن شفاف: 550 جنيه للكيلو على جملة إكسبريس (أقل كمية 1 كيلو) و490 جنيه للكيلو على أمازون مصر (Magic Box kit) — صفحتين مقروءتين. الحساب: ميدالية 20 جرام ريزن = 9.8–11 جنيه. افتراض الوزن مش منشور عند البائع. الحلقة المعدنية والقاعدة والقفازة والشغل مش مسعّرين."
    },
    "margin": {
@@ -3927,7 +4163,7 @@
    },
    "net_margin": {
     "currency": "EGP",
-    "computed_at": "2026-12-11T07:22:20+02:00",
+    "computed_at": "2026-12-11T07:24:00+02:00",
     "jumia_category_pct": 15,
     "payment_fee_pct": 2.75,
     "payment_fee_fixed_egp": 3.0,
@@ -4117,7 +4353,8 @@
    "capital_required_egp": 11.0,
    "capital_note_ar": "دفعة أولى 1 قطعة × 11.0 جنيه = 11.0 جنيه مخزون قبل أي بيعة",
    "status_before_capital": "partial",
-   "lane": "physical"
+   "lane": "physical",
+   "margin_pct": 83.1
   },
   {
    "id": "printed-cushion-cover",
@@ -4143,7 +4380,7 @@
     "max_egp": 39,
     "source_url": "https://egypt.malaikalinens.com/products/printed-cushion-cover-zig-zag",
     "source_kind": "page_read",
-    "read_at": "2026-12-11T07:22:20+02:00",
+    "read_at": "2026-12-11T07:24:00+02:00",
     "note_ar": "39 جنيه لكيس مخدة قطن مصري مطبوع باليد 45×55 أو 50×50 على Malaika Linens (الصفحة مقروءة النهاردة). الأسعار الأعلى اللي كانت في الملف (320 على Serat، 499–649 على أمازون) ظهرت في نتيجة بحث بس ومش مستخدمة."
    },
    "price_export": null,
@@ -4154,7 +4391,7 @@
     "moq": 1,
     "source_url": "https://printlyeg.com/products/cushion-40x40",
     "source_kind": "page_read",
-    "read_at": "2026-12-11T07:22:20+02:00",
+    "read_at": "2026-12-11T07:23:59+02:00",
     "note_ar": "380 جنيه كيس مخدة 40×40 مطبوع من خدمة طباعة مصرية (Printly). رقم البحث القديم كان 150 جنيه والصفحة الحية بتقول 380، فالمعتمد هو 380."
    },
    "margin": {
@@ -4226,7 +4463,7 @@
    },
    "net_margin": {
     "currency": "EGP",
-    "computed_at": "2026-12-11T07:22:20+02:00",
+    "computed_at": "2026-12-11T07:24:00+02:00",
     "jumia_category_pct": 13,
     "payment_fee_pct": 2.75,
     "payment_fee_fixed_egp": 3.0,
@@ -4416,7 +4653,8 @@
    "capital_required_egp": 380.0,
    "capital_note_ar": "دفعة أولى 1 قطعة × 380.0 جنيه = 380.0 جنيه مخزون قبل أي بيعة",
    "status_before_capital": "not_viable",
-   "lane": "physical"
+   "lane": "physical",
+   "margin_pct": -874.4
   },
   {
    "id": "linen-apron",
@@ -4435,7 +4673,7 @@
     "unit": "orders/month",
     "source_url": "https://www.amazon.eg/s?k=kitchen+apron",
     "source_kind": "page_read",
-    "read_at": "2026-12-11T07:22:20+02:00",
+    "read_at": "2026-12-11T07:24:00+02:00",
     "note_ar": "الصفحة مقروءة: خمس نتائج مريلة مطبخ عليهم 100+ شراء في الشهر الماضي (وأغلبها 17–246 تقييم). الرقم ده لكل إعلان مش للسوق كله."
    },
    "price_local": {
@@ -4443,7 +4681,7 @@
     "max_egp": 350,
     "source_url": "https://www.jumia.com.eg/catalog/?q=apron",
     "source_kind": "page_read",
-    "read_at": "2026-12-11T07:22:20+02:00",
+    "read_at": "2026-12-11T07:24:00+02:00",
     "note_ar": "أسعار المرايل على صفحة بحث جوميا (مقروءة النهاردة): 74، 88.24، 99، 100، 117.19، 229، 350 جنيه. المريلة الكتان الفاخرة 1300 جنيه على prettythings (صفحة مقروءة) بس مش نفس المنتج.",
     "extra_evidence": [
      {
@@ -4451,7 +4689,7 @@
       "price_egp": 110.0,
       "source_url": "https://ebaskt.com/product/%d9%85%d8%b1%d9%8a%d9%84%d8%a9-%d9%85%d8%b7%d8%a8%d8%ae-%d9%83%d8%aa%d8%a7%d9%86",
       "source_kind": "page_read",
-      "read_at": "2026-12-11T07:22:21+02:00",
+      "read_at": "2026-12-11T07:24:00+02:00",
       "note_ar": "إبسكت: 110 جنيه لمريلة كتان تقيل ووتربروف — الصفحة مقروءة بس المنتج «Out of stock»، فالسعر مرجع مش عرض شغال."
      }
     ]
@@ -4464,14 +4702,14 @@
     "moq": 1,
     "source_url": "https://cozystitchery.com/fabric-yardage/apron/",
     "source_kind": "page_read",
-    "read_at": "2026-12-11T07:22:21+02:00",
+    "read_at": "2026-12-11T07:24:00+02:00",
     "note_ar": "قماش: المريلة الكاملة (bib) مقاس Adult محتاجة 1 ياردة من قماش عرض 60 بوصة = 0.9144 متر، والصفحة بتنصح بزيادة 10% للانكماش = 1.00584 متر × 71 جنيه (كتان تكسلي عرض 160 سم) = 71.4 جنيه. تشغيل: خياط فردي 50–75 جنيه (إلمصدر). الإجمالي 121.4–146.4 جنيه. الخيط والليبل والتغليف مش مسعّرين.",
     "extra_evidence": [
      {
       "item_ar": "استهلاك القماش لمريلة كاملة مقاس Adult",
       "source_url": "https://cozystitchery.com/fabric-yardage/apron/",
       "source_kind": "page_read",
-      "read_at": "2026-12-11T07:22:21+02:00",
+      "read_at": "2026-12-11T07:24:00+02:00",
       "note_ar": "كوزي ستيتشري: 1 ياردة من قماش 60 بوصة أو 1.5 ياردة من 45 بوصة، وبتنصح بزيادة 10% للانكماش. الرقم تقديري للتخطيط والصفحة بتقول الباترون بتاعك هو الحاكم."
      },
      {
@@ -4479,7 +4717,7 @@
       "price_egp": 71.0,
       "source_url": "https://texly.org/fabric-tx-031-french-linen.html?lang=en",
       "source_kind": "page_read",
-      "read_at": "2026-12-11T07:22:21+02:00",
+      "read_at": "2026-12-11T07:24:00+02:00",
       "note_ar": "تكسلي: 71 جنيه للمتر، البيع من رول 60 متر."
      },
      {
@@ -4487,7 +4725,7 @@
       "price_egp": 75.0,
       "source_url": "https://elmasdar.net/blog/calculate-production-run-cost",
       "source_kind": "page_read",
-      "read_at": "2026-12-11T07:22:21+02:00",
+      "read_at": "2026-12-11T07:24:00+02:00",
       "note_ar": "إلمصدر: خياط فردي 50–75 جنيه للقطعة بدون حد أدنى."
      }
     ]
@@ -4561,7 +4799,7 @@
    },
    "net_margin": {
     "currency": "EGP",
-    "computed_at": "2026-12-11T07:22:20+02:00",
+    "computed_at": "2026-12-11T07:24:00+02:00",
     "jumia_category_pct": 13,
     "payment_fee_pct": 2.75,
     "payment_fee_fixed_egp": 3.0,
@@ -4751,7 +4989,8 @@
    "capital_required_egp": 30.0,
    "capital_note_ar": "دفعة أولى 1 قطعة × 30.0 جنيه = 30.0 جنيه مخزون قبل أي بيعة",
    "status_before_capital": "viable",
-   "lane": "physical"
+   "lane": "physical",
+   "margin_pct": -97.8
   },
   {
    "id": "montessori-busy-board",
@@ -4775,7 +5014,7 @@
     "max_egp": 479.99,
     "source_kind": "page_read",
     "source_url": "https://www.amazon.eg/s?k=%D9%84%D9%88%D8%AD+%D9%85%D9%88%D9%86%D8%AA%D9%8A%D8%B3%D9%88%D8%B1%D9%8A",
-    "read_at": "2026-12-11T07:22:21+02:00",
+    "read_at": "2026-12-11T07:24:01+02:00",
     "note_ar": "لوح شغّال/بورد أنشطة مونتيسوري على أمازون مصر بـ479.99 جنيه (4.0 من 5، تقييم واحد)، وبدائل من 479.00 جنيه (5 عروض). ده سعر بيع تجزئة مقروء، مش تقدير."
    },
    "price_export": null,
@@ -4786,7 +5025,7 @@
     "moq": 1,
     "source_url": "https://foxgroup-egy.com/product/%d9%84%d9%88%d8%ad-%d8%b4%d9%8a%d8%a8%d9%88%d8%b1%d8%af-1-22-%d8%b9%d8%b1%d8%b62-80-%d9%85%d8%aa%d8%b1-%d8%b7%d9%88%d9%84",
     "source_kind": "page_read",
-    "read_at": "2026-12-11T07:22:20+02:00",
+    "read_at": "2026-12-11T07:24:00+02:00",
     "note_ar": "لوح شيبورد 5 مللي 1.22×2.80 م بـ1250 جنيه = 104–208 جنيه للوح (صفحة مقروءة) + قفل باب 3 بوصة 38.5 جنيه ×2 (metallistt، صفحة مقروءة) + مفصلة 8 سم 44 جنيه ×2 (metallistt، صفحة مقروءة) = 269–373 جنيه. أقفال الكباين الصغيرة اللي تناسب لوح أطفال مش مسعّرة، والعجل والسحاب والتجميع والدهان مش مسعّرين. + قفل كابينة كام 20 مم: 250 جنيه لطقم 3 أقفال على نون = 83.33 جنيه للقفل (صفحة مقروءة النهاردة)، يعني 6 أقفال = 500 جنيه",
     "extra_evidence": [
      {
@@ -4795,7 +5034,7 @@
       "unit_price_egp": 83.33,
       "source_url": "https://www.noon.com/egypt-en/3-piece-lock-set-of-3-locks-with-6-keys-for-locking-drawers-cupboards-cabinets-and-boxes-20mm-lock/Z9D1FCCB3CEBB0B652E0DZ/p/",
       "source_kind": "page_read",
-      "read_at": "2026-12-11T07:22:21+02:00",
+      "read_at": "2026-12-11T07:24:00+02:00",
       "note_ar": "نون: 250 جنيه للطقم (3 أقفال) = 83.33 جنيه للقفل. ده القفل الصغير اللي يناسب لوح أطفال، مش قفل الباب 3 بوصة."
      },
      {
@@ -4804,7 +5043,7 @@
       "unit_price_egp": 260.0,
       "source_url": "https://www.amazon.eg/-/en/MySouqEg-Replacement-Cylinder-Security-Computer/dp/B0GMWTDR6V",
       "source_kind": "page_read",
-      "read_at": "2026-12-11T07:22:21+02:00",
+      "read_at": "2026-12-11T07:24:00+02:00",
       "note_ar": "أمازون مصر: 260 جنيه للقفل الواحد — أغلى من نصيب القفل في الطقم، فمستخدمش كأساس."
      },
      {
@@ -4812,7 +5051,7 @@
       "price_egp": 1405.0,
       "source_url": "https://kiddywood.net/product/montessori-latch-boards",
       "source_kind": "page_read",
-      "read_at": "2026-12-11T07:22:21+02:00",
+      "read_at": "2026-12-11T07:24:00+02:00",
       "note_ar": "كيدي وود: 1405 جنيه لطقم 6 ألواح خشب بـ6 أقفال معدنية مختلفة. سعر سوق، مش تكلفة."
      }
     ]
@@ -4893,7 +5132,7 @@
    },
    "net_margin": {
     "currency": "EGP",
-    "computed_at": "2026-12-11T07:22:20+02:00",
+    "computed_at": "2026-12-11T07:24:00+02:00",
     "jumia_category_pct": 10,
     "payment_fee_pct": 2.75,
     "payment_fee_fixed_egp": 3.0,
@@ -5115,7 +5354,8 @@
    "variants_note_ar": "كل تكوين محسوب على نفس أرخص وأغلى سعر سوق (400 و2100 جنيه). التكوين بـ6 أقفال بيقلل الهامش على أرخص سعر لأن الخامات لوحدها تقرب من سعر السوق، والتجميع والدهان لسه مش مسعّرين.",
    "verdict_ar": "مقفول — 22.3% قبل المصنعية يعني مستحيل.",
    "closed_ar": true,
-   "closed_note_ar": "مش بنحسبه تاني؛ الرقم موجود للرجوع بس."
+   "closed_note_ar": "مش بنحسبه تاني؛ الرقم موجود للرجوع بس.",
+   "margin_pct": 22.3
   },
   {
    "id": "satin-scrunchie-set",
@@ -5140,7 +5380,7 @@
     "max_egp": 169,
     "source_url": "https://www.jumia.com.eg/catalog/?q=satin+scrunchies",
     "source_kind": "page_read",
-    "read_at": "2026-12-11T07:22:20+02:00",
+    "read_at": "2026-12-11T07:24:00+02:00",
     "note_ar": "طقم 3 سكرانشي ساتان بـ58 و59 جنيه على جوميا (صفحة مقروءة)، و169 جنيه على Hairlab Cairo (صفحة مقروءة). فردي 39.9 جنيه.",
     "extra_evidence": [
      {
@@ -5148,7 +5388,7 @@
       "price_egp": 25.0,
       "source_url": "https://sanimbeauty.com/products/satin-scrunchies-per-piece%D8%A8%D8%A7%D9%84%D9%82%D8%B7%D8%B9%D9%87",
       "source_kind": "page_read",
-      "read_at": "2026-12-11T07:22:21+02:00",
+      "read_at": "2026-12-11T07:24:00+02:00",
       "note_ar": "ساني بيوتي: 25 جنيه للقطعة، والصفحة بتقول صريح إن السعر بالقطعة مش بالباك."
      },
      {
@@ -5156,7 +5396,7 @@
       "price_egp": 25.0,
       "source_url": "https://aziyan.store/product/satin-scrunchies",
       "source_kind": "page_read",
-      "read_at": "2026-12-11T07:22:21+02:00",
+      "read_at": "2026-12-11T07:24:00+02:00",
       "note_ar": "أزيان: 25 جنيه للقطعة. يعني 3 قطع تجزئة = 75 جنيه، والطقم بتاعنا معروض بـ58–59 جنيه على جوميا — سعرنا أرخص من تجزئة القطعة الواحدة."
      }
     ]
@@ -5169,7 +5409,7 @@
     "moq": 1,
     "source_url": "https://texly.org/fabric-tx-032-armani-satin.html?lang=en",
     "source_kind": "page_read",
-    "read_at": "2026-12-11T07:22:20+02:00",
+    "read_at": "2026-12-11T07:23:59+02:00",
     "note_ar": "ساتان أرماتي جملة 74 جنيه للمتر (Texly، سعر أساسي على الصفحة). الحساب: شريط السكرانشي عرضه 10 سم، والمتر الواحد بعرض 1.5 م بيطلع 15 شريط × 1 م = 15 متر شريط؛ الطقم 3 قطع محتاج 1.6 متر شريط = 9 أطقم من المتر → 74÷9 = 8.2 جنيه قماش للطقم. افتراض الاستخدام مش منشور عند البائع. الاستيك والخيط والعلبة والشغل مش مسعّرين."
    },
    "margin": {
@@ -5237,7 +5477,7 @@
    },
    "net_margin": {
     "currency": "EGP",
-    "computed_at": "2026-12-11T07:22:20+02:00",
+    "computed_at": "2026-12-11T07:24:00+02:00",
     "jumia_category_pct": 15,
     "payment_fee_pct": 2.75,
     "payment_fee_fixed_egp": 3.0,
@@ -5441,7 +5681,7 @@
      "سعر الاستيك والعلبة",
      "أقل كمية قماش"
     ],
-    "generated_at": "2026-12-11T07:22:21+02:00",
+    "generated_at": "2026-12-11T07:24:00+02:00",
     "note_ar": "مصدر البيع: مين بيصنع/يورد، مخزون ولا عند الطلب، أقل كمية، مين بيشحن ولمين. أي خانة مش معلنة على صفحة مقروءة = null بسببها في missing_ar."
    },
    "capital_required_egp": 8.2,
@@ -5474,7 +5714,8 @@
      "note_ar": "قماش 8.2 جنيه للطقم + تشغيل 3 قطع × 35–55 جنيه (ورشة صغيرة، أقل كمية 100 قطعة) = 113.2–173.2 جنيه. على أرخص سعر سوق (58) الهامش سالب جدًا، وعلى أغلى سعر (169) موجب."
     }
    ],
-   "variants_note_ar": "التكوينين محسوبين على نفس أسعار السوق (58 أرخص، 169 أغلى). الخياطة الفردية/الورشة الصغيرة بتخلي الطقم خسران، فالطريق الوحيد للربح هو شراء جاهز بالجملة بسعر أقل من 58 — ومحدش معلن السعر ده."
+   "variants_note_ar": "التكوينين محسوبين على نفس أسعار السوق (58 أرخص، 169 أغلى). الخياطة الفردية/الورشة الصغيرة بتخلي الطقم خسران، فالطريق الوحيد للربح هو شراء جاهز بالجملة بسعر أقل من 58 — ومحدش معلن السعر ده.",
+   "margin_pct": 85.9
   },
   {
    "id": "crochet-baby-set",
@@ -5500,7 +5741,7 @@
     "max_egp": 3499,
     "source_url": "https://babybliss-eg.com/products/classic-crochet-baby-outfit",
     "source_kind": "page_read",
-    "read_at": "2026-12-11T07:22:20+02:00",
+    "read_at": "2026-12-11T07:23:59+02:00",
     "note_ar": "طقم كروشيه كلاسيك (سديري وقميص وبنطلون وبونيه وطاقية) بـ450 جنيه على Baby Bliss (صفحة مقروءة)؛ 3499 جنيه أغلى سعر من نتيجة بحث"
    },
    "price_export": null,
@@ -5511,7 +5752,7 @@
     "moq": 16,
     "source_url": "https://gomlaexpress.com/shop/ready-made-clothes/childrens-clothing/1-dozen-x-baby-crochet-set",
     "source_kind": "page_read",
-    "read_at": "2026-12-11T07:22:20+02:00",
+    "read_at": "2026-12-11T07:23:59+02:00",
     "note_ar": "جملة إكسبريس: الدستة بـ1920 جنيه، والصفحة بتقول إنها 16 قطعة (4 أطقم كاملة بالمقاسات) = 120 جنيه للقطعة. المقاسات في الصفحة 2–5 سنين، مش طقم مولود زي اللي في الجرد — مرجع قريب مش نفس المنتج.",
     "extra_evidence": [
      {
@@ -5520,7 +5761,7 @@
       "unit_price_egp": 1200.0,
       "source_url": "https://gomlaexpress.com/shop/ready-made-clothes/childrens-clothing/elegant-handmade-crochet-baby-set-7-pieces",
       "source_kind": "page_read",
-      "read_at": "2026-12-11T07:22:21+02:00",
+      "read_at": "2026-12-11T07:24:00+02:00",
       "note_ar": "جملة إكسبريس: 2400 جنيه للقطعتين مع بعض (الصفحة بتقول السعر الموضح سعر قطعتين، والبيع جملة فقط، أقل كمية قطعتين) = 1200 جنيه للطقم الواحد. ده أقرب سعر مقروء لطقم مولود كامل 7 قطع."
      }
     ]
@@ -5588,7 +5829,7 @@
    },
    "net_margin": {
     "currency": "EGP",
-    "computed_at": "2026-12-11T07:22:20+02:00",
+    "computed_at": "2026-12-11T07:24:00+02:00",
     "jumia_category_pct": 15,
     "payment_fee_pct": 2.75,
     "payment_fee_fixed_egp": 3.0,
@@ -5804,7 +6045,8 @@
      "note_ar": "2400 جنيه للقطعتين = 1200 جنيه للطقم. على أرخص سعر سوق (450) الهامش سالب، وعلى أغلى سعر (3499) موجب."
     }
    ],
-   "variants_note_ar": "التكوينين محسوبين على نفس سعر السوق (450 أرخص مقروء، 3499 أغلى). الطقم اللي في الجرد (3–4 قطع لمولود) بين الاتنين: التكلفة الحقيقية أعلى من 120 وأقل من 1200 على الأغلب، ومفيش صفحة بتعلن سعر جملة لطقم مولود 3–4 قطع."
+   "variants_note_ar": "التكوينين محسوبين على نفس سعر السوق (450 أرخص مقروء، 3499 أغلى). الطقم اللي في الجرد (3–4 قطع لمولود) بين الاتنين: التكلفة الحقيقية أعلى من 120 وأقل من 1200 على الأغلب، ومفيش صفحة بتعلن سعر جملة لطقم مولود 3–4 قطع.",
+   "margin_pct": 73.3
   },
   {
    "id": "printed-cotton-tshirt",
@@ -5841,14 +6083,14 @@
     "moq": 3,
     "source_url": "https://neatelitefashion.com/products/white-cotton-basic-c-01-ws",
     "source_kind": "page_read",
-    "read_at": "2026-12-11T07:22:20+02:00",
+    "read_at": "2026-12-11T07:23:59+02:00",
     "note_ar": "بيزك قطن أبيض جملة 200 جنيه (خيار «السعر بالثري») و220 (خيار «السعر مشكل») — صفحة مقروءة — + طباعة وجه واحد 120 جنيه من Printly (صفحة مقروءة) = 320–340 جنيه. الصفحة بتعرض نفس السعر لكل مقاس من S لـ4XL، وده يرجّح إنه سعر القطعة مش الثري، بس مش مكتوب بالحرف، فالحساب على الأسوأ.",
     "extra_evidence": [
      {
       "item_ar": "بيزك قطن أبيض جملة — خيارات الطلب على الصفحة",
       "source_url": "https://neatelitefashion.com/products/white-cotton-basic-c-01-ws",
       "source_kind": "page_read",
-      "read_at": "2026-12-11T07:22:21+02:00",
+      "read_at": "2026-12-11T07:24:00+02:00",
       "note_ar": "الصفحة بتعرض خيارين لكل مقاس من S لـ4XL: «السعر بالثري» 200 جنيه و«السعر مشكل» 220 جنيه. السعر واحد لكل المقاسات، وده يرجّح إنه سعر القطعة (والفرق 20 جنيه للمقاسات المشكلة)، بس الصفحة مش بتقولها بالحرف — فالحساب ماشي على الأسوأ (سعر القطعة)."
      }
     ]
@@ -5902,7 +6144,7 @@
      "moq": 1,
      "source_url": "https://printlyeg.com/products/regular-t-shirt",
      "source_kind": "page_read",
-     "read_at": "2026-12-11T07:22:20+02:00",
+     "read_at": "2026-12-11T07:23:59+02:00",
      "note_ar": "Printly: تيشيرت عادي بـ510 جنيه للقطعة شامل 120 جنيه طباعة وجه واحد (صفحة مقروءة). ده سعر خدمة طباعة بالطلب، مش تصنيع بالجملة — على السعر ده الهامش على أرخص سعر في السوق (505) صفر تقريبًا."
     }
    ],
@@ -5932,7 +6174,7 @@
    },
    "net_margin": {
     "currency": "EGP",
-    "computed_at": "2026-12-11T07:22:20+02:00",
+    "computed_at": "2026-12-11T07:24:00+02:00",
     "jumia_category_pct": 15,
     "payment_fee_pct": 2.75,
     "payment_fee_fixed_egp": 3.0,
@@ -6122,7 +6364,8 @@
    "capital_required_egp": 1020.0,
    "capital_note_ar": "دفعة أولى 3 قطعة × 340.0 جنيه = 1020.0 جنيه مخزون قبل أي بيعة",
    "status_before_capital": "viable",
-   "lane": "physical"
+   "lane": "physical",
+   "margin_pct": 32.7
   },
   {
    "id": "stainless-name-necklace",
@@ -6148,7 +6391,7 @@
     "max_egp": 350,
     "source_url": "https://naggatsilver.com/products/personalized-necklace-name",
     "source_kind": "page_read",
-    "read_at": "2026-12-11T07:22:20+02:00",
+    "read_at": "2026-12-11T07:23:59+02:00",
     "note_ar": "350 جنيه لسلسلة ستانلس/فضة بالاسم على Naggat Silver (الصفحة مقروءة النهاردة، بتتباع بالاسم — يعني السعر شامل القص). أسعار 199–555 على أمازون و920 على متجر تاني ظهرت في نتيجة بحث بس، مش مستخدمة."
    },
    "price_export": null,
@@ -6159,7 +6402,7 @@
     "moq": 1,
     "source_url": "https://joumla-eg.com/shop/%d8%b3%d9%84%d8%b3%d9%84%d9%87-%d8%b3%d8%aa%d8%a7%d9%86%d9%84%d8%b3-%d8%a7%d8%b5%d9%84%d9%8a-%d8%b9%d9%8a%d8%a7%d8%b1-316",
     "source_kind": "page_read",
-    "read_at": "2026-12-11T07:22:20+02:00",
+    "read_at": "2026-12-11T07:23:59+02:00",
     "note_ar": "سلسلة ستانلس 316 فارغة بـ150 جنيه على joumla (الصفحة مقروءة النهاردة، متوفرة). الرقم 75 جنيه اللي كان في النطاق مفيش له صفحة مقروءة. قص الاسم ليزر مش مسعّر على أي صفحة.",
     "extra_evidence": [
      {
@@ -6167,7 +6410,7 @@
       "price_egp": 200.0,
       "source_url": "https://sekeen.com/products/sekeen-laser-engraving",
       "source_kind": "page_read",
-      "read_at": "2026-12-11T07:22:21+02:00",
+      "read_at": "2026-12-11T07:24:01+02:00",
       "note_ar": "سيكين: 200 جنيه للحفر بالليزر على قطعة واحدة، والسعر للحفر بس مش للمنتج. الخدمة معروضة على نصل سكينة، ومش مؤكد إنها بنفس السعر لميدالية/سلسلة — فمسجّلة كأقرب سعر منشور مش كتكلفة مؤكدة."
      }
     ]
@@ -6239,7 +6482,7 @@
    },
    "net_margin": {
     "currency": "EGP",
-    "computed_at": "2026-12-11T07:22:20+02:00",
+    "computed_at": "2026-12-11T07:24:00+02:00",
     "jumia_category_pct": 15,
     "payment_fee_pct": 2.75,
     "payment_fee_fixed_egp": 3.0,
@@ -6446,245 +6689,237 @@
    ],
    "variants_note_ar": "التكوين ده على نفس سعر السوق المقروء (350 جنيه للسلسلة بالاسم). الحساب الأساسي في الملف لسه على السلسلة الفارغة بس (150) وهامشه 57.1% — وده مش هامش حقيقي قبل ما نعرف سعر الحفر الفعلي للميدالية.",
    "verdict_ar": "محتاجة سعر واحد ناقص — سعر حفر الاسم ليزر على ميدالية/سلسلة من ورشة مصرية.",
-   "open_gap_ar": "سعر حفر ليزر لميدالية/سلسلة — أقرب رقم منشور 200 جنيه للقطعة على نصل سكينة (سيكين، صفحة مقروءة) ومش نفس الحاجة."
+   "open_gap_ar": "سعر حفر ليزر لميدالية/سلسلة — أقرب رقم منشور 200 جنيه للقطعة على نصل سكينة (سيكين، صفحة مقروءة) ومش نفس الحاجة.",
+   "margin_pct": 57.1
   }
  ],
  "hour_suggestion": {
-  "product": "الأرقام اللي بتفرق في يومك — كتاب PDF من مقالاتنا",
-  "lane": "own_product",
-  "product_ar": "كتاب PDF، 12 فصل، كل فصل رقم واحد ومصدره الرسمي، 41 صفحة",
-  "price_usd": 14.9,
-  "commission_pct": 100,
-  "commission_note_ar": "منتجنا إحنا — مفيش عمولة لطرف تالت، المكسب كامل لينا بعد رسوم Digistore24.",
-  "affiliate_commission_proposed_pct": 50,
-  "affiliate_commission_status_ar": "مقترح للمسوّقين التانيين — القرار لمحمد، والنسبة مش منشورة على الصفحة لحد ما يتقرر.",
-  "cost_usd": 0,
-  "source_of_content": "12 مقال من https://msalah3003-blip.github.io/sharh-bebasata/ — نفس المدونة اللي عليها أعلى ترافيك في الشبكة (448 مشاهدة في شهر مقابل 3,361 للشبكة كلها، من data/pageviews/blogger-stats-2026-12-08.json)",
-  "demand_signal_ar": "مفيش رقم طلب حقيقي للسوق كله. اللي عندنا: 448 مشاهدة شهرية لصفحات شرح ببساطة، ورقم 3,361 مشاهدة لكل المدونات — الاتنين مقروءين من إحصائيات الشبكة نفسها، مش تقدير سوق.",
-  "demand_is_measured": false,
-  "quality_check": {
-   "independent_rating": null,
-   "rating_note_ar": "منتجنا إحنا — مفيش تقييم مستقل لسه، والفحص بيتحول لمراجعات المشترين بعد أول 20 بيعة.",
-   "refund_complaints": null,
-   "refund_note_ar": "مفيش بيانات بعد؛ سياسة الاسترجاع بتتحدد مع فتح المنتج على Digistore24.",
-   "price_vs_category": "14.90 دولار مقابل متوسط ~17 دولار لفئة الكتب/الـPDF على Digistore24 (متوسط 6 أسعار مقروءة من صفحات دفع)",
-   "red_flags_ar": [
-    "مفيش طلب مقيس — التوزيع لسه محتاج قناة"
-   ],
-   "verdict": "self_owned"
-  },
-  "passes_ready_gate": false,
-  "passes_note_ar": "المنتج جاهز (الملف اتبني واتفحص بصريًا)، بس البيع مش مفتوح: محتاج منتج على Digistore24 + موافقة محمد على نسبة المسوقين.",
-  "sales_page": "https://msalah3003-blip.github.io/shop/ar/alraqam-book/",
-  "sample_pdf": "https://msalah3003-blip.github.io/shop/ar/alraqam-book/sample-chapter.pdf",
-  "book_pdf_status_ar": "الكتاب الكامل 41 صفحة جاهز عندي (مش منشور للعامة قبل البيع).",
-  "next_hour_ar": "مسار القبض على الكتاب — 6 زوار لصفحة الطلب و0 بيعة في 30 يوم.",
-  "built_at": "2026-12-11T07:22:21+02:00",
-  "decided_at": "2026-12-11T07:22:21+02:00",
-  "status": "no_new_opportunity",
-  "status_ar": "مفيش فرصة جديدة الساعة دي",
-  "product_id": null,
+  "decided_at": "2026-12-11T07:24:01+02:00",
+  "status": "",
+  "product_id": "الأرقام اللي بتفرق في يومك — كتاب PDF من مقالاتنا",
   "name_ar": "مفيش فرصة جديدة الساعة دي",
-  "what_ar": null,
+  "what_ar": "كتاب PDF، 12 فصل، كل فصل رقم واحد ومصدره الرسمي، 41 صفحة",
   "make_cost_egp": null,
-  "make_cost_egp_max": null,
   "make_cost_basis_ar": null,
   "make_cost_source_url": null,
-  "make_cost_source_kind": null,
   "sell_price_egp": null,
-  "sell_price_egp_max": null,
   "sell_price_basis_ar": null,
   "sell_price_source_url": null,
   "gross_margin_pct": null,
-  "gross_margin_pct_high": null,
   "gross_margin_note_ar": null,
   "audience_ar": null,
-  "deadline": null,
-  "sources": [],
   "why_now_ar": "مفيش رقم جديد اتقاس الساعة دي يغيّر ترتيب أي منتج، ومفيش فرصة جديدة اتفتحت. الاقتراح مش بيتكرر على منتج جاهز.",
-  "pointer_ar": "الحاجة الوحيدة الواقفة فعلًا الساعة دي: مسار القبض على الكتاب (6 زوار، 0 بيعة، 30 يوم).",
-  "blocker_ref": "standing_blocker"
+  "next_hour_ar": "مسار القبض على الكتاب — 6 زوار لصفحة الطلب و0 بيعة في 30 يوم.",
+  "deadline": null,
+  "sources": []
  },
  "ranking": [
   {
    "rank": 1,
+   "product_id": "cv-template-ar",
+   "name_ar": "قالب سيرة ذاتية عربي (PDF + PPTX قابل للتعديل)",
+   "margin_low": 100.0,
+   "margin_high": 100.0,
+   "status": "blocked",
+   "status_ar": "موقوف"
+  },
+  {
+   "rank": 2,
+   "product_id": "our-book-ar",
+   "name_ar": "الأرقام اللي بتفرق في يومك — كتاب PDF",
+   "margin_low": 100.0,
+   "margin_high": 100.0,
+   "status": "blocked",
+   "status_ar": "موقوف"
+  },
+  {
+   "rank": 3,
+   "product_id": "course-a1-affiliate",
+   "name_ar": "كورس A1 عربي-إنجليزي (عمولة 50%)",
+   "margin_low": 100.0,
+   "margin_high": 100.0,
+   "status": "blocked",
+   "status_ar": "موقوف"
+  },
+  {
+   "rank": 4,
    "product_id": "olive-oil-soap-bar",
    "name_ar": "بار صابون زيت زيتون",
    "margin_low": 92.2,
    "margin_high": 92.2,
-   "status": "viable",
-   "status_ar": "مجدي"
+   "status": "blocked",
+   "status_ar": "موقوف"
   },
   {
-   "rank": 2,
+   "rank": 5,
    "product_id": "satin-scrunchie-set",
    "name_ar": "طقم سكرانشي ساتان",
    "margin_low": 85.9,
    "margin_high": 95.1,
-   "status": "viable",
-   "status_ar": "مجدي"
+   "status": "blocked",
+   "status_ar": "موقوف"
   },
   {
-   "rank": 3,
+   "rank": 6,
    "product_id": "resin-keychain",
    "name_ar": "ميدالية مفاتيح ريزن",
    "margin_low": 83.1,
    "margin_high": 94.6,
-   "status": "partial",
-   "status_ar": "هامش على تكلفة جزئية"
+   "status": "blocked",
+   "status_ar": "موقوف"
   },
   {
-   "rank": 4,
+   "rank": 7,
    "product_id": "prayer-mat",
    "name_ar": "سجادة صلاة",
    "margin_low": 79.9,
    "margin_high": 94.2,
-   "status": "viable",
-   "status_ar": "مجدي"
+   "status": "blocked",
+   "status_ar": "موقوف"
   },
   {
-   "rank": 5,
+   "rank": 8,
    "product_id": "crochet-baby-set",
    "name_ar": "طقم بيبي كروشيه",
    "margin_low": 73.3,
    "margin_high": 96.6,
-   "status": "partial",
-   "status_ar": "هامش على تكلفة جزئية"
+   "status": "blocked",
+   "status_ar": "موقوف"
   },
   {
-   "rank": 6,
+   "rank": 9,
    "product_id": "evil-eye-bracelet",
    "name_ar": "إسوارة خرز عين زرقاء",
    "margin_low": 72.5,
    "margin_high": 72.5,
-   "status": "viable",
-   "status_ar": "مجدي"
+   "status": "blocked",
+   "status_ar": "موقوف"
   },
   {
-   "rank": 7,
+   "rank": 10,
    "product_id": "scented-soy-candle",
    "name_ar": "شمعة صويا معطرة",
    "margin_low": 68.5,
    "margin_high": 71.2,
-   "status": "viable",
-   "status_ar": "مجدي"
+   "status": "blocked",
+   "status_ar": "موقوف"
   },
   {
-   "rank": 8,
-   "product_id": "linen-apron",
-   "name_ar": "مريلة مطبخ كتان",
-   "margin_low": 59.5,
-   "margin_high": 91.4,
-   "status": "viable",
-   "status_ar": "مجدي"
-  },
-  {
-   "rank": 9,
+   "rank": 11,
    "product_id": "stainless-name-necklace",
    "name_ar": "سلسلة بالاسم ستانلس",
    "margin_low": 57.1,
    "margin_high": 57.1,
-   "status": "partial",
-   "status_ar": "هامش على تكلفة جزئية"
+   "status": "blocked",
+   "status_ar": "موقوف"
   },
   {
-   "rank": 10,
+   "rank": 12,
    "product_id": "cotton-tote-bag",
    "name_ar": "شنطة قماش تويت مطبوعة",
    "margin_low": 51.0,
    "margin_high": 59.2,
-   "status": "viable",
-   "status_ar": "مجدي"
+   "status": "blocked",
+   "status_ar": "موقوف"
   },
   {
-   "rank": 11,
+   "rank": 13,
    "product_id": "printed-phone-case",
    "name_ar": "كفر موبايل مطبوع",
    "margin_low": 42.2,
    "margin_high": 42.2,
-   "status": "viable",
-   "status_ar": "مجدي"
+   "status": "blocked",
+   "status_ar": "موقوف"
   },
   {
-   "rank": 12,
+   "rank": 14,
    "product_id": "leather-cardholder",
    "name_ar": "محفظة كروت جلد",
    "margin_low": 37.8,
    "margin_high": 73.3,
-   "status": "viable",
-   "status_ar": "مجدي"
-  },
-  {
-   "rank": 13,
-   "product_id": "printed-cotton-tshirt",
-   "name_ar": "تيشيرت قطن مطبوع",
-   "margin_low": 32.7,
-   "margin_high": 51.1,
-   "status": "viable",
-   "status_ar": "مجدي"
-  },
-  {
-   "rank": 14,
-   "product_id": "linen-sheet-set",
-   "name_ar": "طقم ملاءات كتان",
-   "margin_low": 31.4,
-   "margin_high": 88.2,
-   "status": "partial",
-   "status_ar": "هامش على تكلفة جزئية"
+   "status": "blocked",
+   "status_ar": "موقوف"
   },
   {
    "rank": 15,
    "product_id": "macrame-wall-hanging",
    "name_ar": "لوحة ماكراميه",
-   "margin_low": 28.6,
-   "margin_high": 70.6,
-   "status": "viable",
-   "status_ar": "مجدي"
+   "margin_low": 34.0,
+   "margin_high": 85.0,
+   "status": "blocked",
+   "status_ar": "موقوف"
   },
   {
    "rank": 16,
-   "product_id": "montessori-busy-board",
-   "name_ar": "لوح مونتيسوري خشب",
-   "margin_low": 6.8,
-   "margin_high": 87.2,
-   "status": "partial",
-   "status_ar": "هامش على تكلفة جزئية"
+   "product_id": "printed-cotton-tshirt",
+   "name_ar": "تيشيرت قطن مطبوع",
+   "margin_low": 32.7,
+   "margin_high": 51.1,
+   "status": "blocked",
+   "status_ar": "موقوف"
   },
   {
    "rank": 17,
+   "product_id": "montessori-busy-board",
+   "name_ar": "لوح مونتيسوري خشب",
+   "margin_low": 22.3,
+   "margin_high": 44.0,
+   "status": "blocked",
+   "status_ar": "موقوف"
+  },
+  {
+   "rank": 18,
    "product_id": "ceramic-mug",
    "name_ar": "مج سيراميك مطبوع",
    "margin_low": 4.0,
    "margin_high": 40.0,
-   "status": "thin",
-   "status_ar": "هامش ضعيف"
+   "status": "blocked",
+   "status_ar": "موقوف"
   },
   {
-   "rank": 18,
+   "rank": 19,
    "product_id": "egyptian-cotton-towel-set",
    "name_ar": "طقم فوط قطن مصري",
    "margin_low": -15.5,
    "margin_high": 89.3,
-   "status": "not_viable",
-   "status_ar": "مش مجدي"
+   "status": "blocked",
+   "status_ar": "موقوف"
   },
   {
-   "rank": 19,
+   "rank": 20,
+   "product_id": "linen-sheet-set",
+   "name_ar": "طقم ملاءات كتان",
+   "margin_low": -68.2,
+   "margin_high": 68.6,
+   "status": "blocked",
+   "status_ar": "موقوف"
+  },
+  {
+   "rank": 21,
    "product_id": "modal-hijab-scarf",
    "name_ar": "طرحة مودال",
    "margin_low": -75.0,
    "margin_high": 60.0,
-   "status": "not_viable",
-   "status_ar": "مش مجدي"
+   "status": "blocked",
+   "status_ar": "موقوف"
   },
   {
-   "rank": 20,
+   "rank": 22,
+   "product_id": "linen-apron",
+   "name_ar": "مريلة مطبخ كتان",
+   "margin_low": -97.8,
+   "margin_high": 65.3,
+   "status": "blocked",
+   "status_ar": "موقوف"
+  },
+  {
+   "rank": 23,
    "product_id": "printed-cushion-cover",
    "name_ar": "كيس مخدة مطبوع",
    "margin_low": -874.4,
    "margin_high": -874.4,
-   "status": "not_viable",
-   "status_ar": "مش مجدي"
+   "status": "blocked",
+   "status_ar": "موقوف"
   }
  ],
  "selection_rule_ar": "الاقتراح بيظهر بس لما رقم جديد مقروء يغيّر الترتيب. لما مفيش، الملف بيقول «مفيش فرصة جديدة الساعة دي» وبيشاور على الحاجة الواقفة فعلًا (مسار القبض على الكتاب). الكتاب منتج جاهز — مش اقتراح ساعة، واقتراحه كل ساعة بيلف في حلقة.",
@@ -6697,11 +6932,11 @@
   "price_egp": 107.0,
   "source_url": "https://www.aramex.com/eg/en/ship/calculate-rates?DestinationCity=Cairo&DestinationCountry=EG&OriginCity=Cairo&OriginCountry=EG&ProductGroup=Express&Unit=Kg&Weight=1",
   "source_kind": "page_read",
-  "read_at": "2026-12-11T07:22:20+02:00",
+  "read_at": "2026-12-11T07:24:00+02:00",
   "note_ar": "107 جنيه لشحنة 1 كيلو من القاهرة للقاهرة (حاسبة أسعار أرامكس، صفحة مقروءة). مرجع للشحن جوّا مصر؛ الهوامش لسه قبل الشحن وعمولة المنصة والتسويق. جدول بوسطة ديناميكي ومقدرناش نقراه."
  },
  "production_plan": {
-  "generated_at": "2026-12-11T07:22:21+02:00",
+  "generated_at": "2026-12-11T07:24:00+02:00",
   "note_ar": "خطة إنتاج بالهامش الصافي: بعد التكلفة والتغليف والشحن والعمولة والإعلان والمرتجعات. مفيش بند بيتنفذ قبل موافقة محمد على المبلغ والجهة.",
   "rule_ar": "كل المنتجات الفيزيائية موقوفة — محتاج رأس مال. القايمة مرجع بأرقامها ومصادرها.",
   "shipping_reference": {
@@ -6713,7 +6948,7 @@
    "price_egp": 107.0,
    "source_url": "https://www.aramex.com/eg/en/ship/calculate-rates?DestinationCity=Cairo&DestinationCountry=EG&OriginCity=Cairo&OriginCountry=EG&ProductGroup=Express&Unit=Kg&Weight=1",
    "source_kind": "page_read",
-   "read_at": "2026-12-11T07:22:20+02:00",
+   "read_at": "2026-12-11T07:24:00+02:00",
    "note_ar": "107 جنيه لشحنة 1 كيلو من القاهرة للقاهرة (حاسبة أسعار أرامكس، صفحة مقروءة). مرجع للشحن جوّا مصر؛ الهوامش لسه قبل الشحن وعمولة المنصة والتسويق. جدول بوسطة ديناميكي ومقدرناش نقراه."
   },
   "inputs": {
@@ -6812,7 +7047,7 @@
       "سعر الاستيك والعلبة",
       "أقل كمية قماش"
      ],
-     "generated_at": "2026-12-11T07:22:21+02:00",
+     "generated_at": "2026-12-11T07:24:00+02:00",
      "note_ar": "مصدر البيع: مين بيصنع/يورد، مخزون ولا عند الطلب، أقل كمية، مين بيشحن ولمين. أي خانة مش معلنة على صفحة مقروءة = null بسببها في missing_ar."
     },
     "audience": {
@@ -7023,7 +7258,7 @@
       "هل السعر 55 للقطعة الواحدة ولا بكمية",
       "شروط الشحن والدفع"
      ],
-     "generated_at": "2026-12-11T07:22:21+02:00",
+     "generated_at": "2026-12-11T07:24:00+02:00",
      "note_ar": "مصدر البيع: مين بيصنع/يورد، مخزون ولا عند الطلب، أقل كمية، مين بيشحن ولمين. أي خانة مش معلنة على صفحة مقروءة = null بسببها في missing_ar."
     },
     "audience": {
@@ -7366,7 +7601,7 @@
       "سعر التغليف للبار الواحد",
       "شروط الدفع وأقل كمية فعلية"
      ],
-     "generated_at": "2026-12-11T07:22:21+02:00",
+     "generated_at": "2026-12-11T07:24:00+02:00",
      "note_ar": "مصدر البيع: مين بيصنع/يورد، مخزون ولا عند الطلب، أقل كمية، مين بيشحن ولمين. أي خانة مش معلنة على صفحة مقروءة = null بسببها في missing_ar."
     },
     "audience": {
@@ -7906,7 +8141,7 @@
       "سعر تغليف السجادة الواحدة",
       "سعر فئة 300–400 قطعة"
      ],
-     "generated_at": "2026-12-11T07:22:21+02:00",
+     "generated_at": "2026-12-11T07:24:00+02:00",
      "note_ar": "مصدر البيع: مين بيصنع/يورد، مخزون ولا عند الطلب، أقل كمية، مين بيشحن ولمين. أي خانة مش معلنة على صفحة مقروءة = null بسببها في missing_ar."
     },
     "audience": {
@@ -8117,7 +8352,7 @@
       "مورد مصري للشمعة بكمية صغيرة",
       "شروط الدفع"
      ],
-     "generated_at": "2026-12-11T07:22:21+02:00",
+     "generated_at": "2026-12-11T07:24:00+02:00",
      "note_ar": "مصدر البيع: مين بيصنع/يورد، مخزون ولا عند الطلب، أقل كمية، مين بيشحن ولمين. أي خانة مش معلنة على صفحة مقروءة = null بسببها في missing_ar."
     },
     "audience": {
@@ -8442,19 +8677,19 @@
   }
  ],
  "estimates_disclaimer_ar": "الأرقام دي تقديرات سوق مش تكاليفنا: عمولة جوميا من جدول البائعين، رسوم الدفع من Paymob، الشحن من حاسبة أرامكس، التغليف من أسعار سي باك للكميات الصغيرة، تكلفة الإعلان من benchmark وكالة تسويق لمصر 2026، ونسبة المرتجع من متوسط سوق مصر. لحد ما نقيس طلب حقيقي واحد بتكلفته الفعلية، اعتبر دي تقديرات مش حقائق عن شغلنا.",
- "estimates_disclaimer_since": "2026-12-11T07:22:21+02:00",
+ "estimates_disclaimer_since": "2026-12-11T07:24:00+02:00",
  "ready_gate_rule_ar": "الجاهز = هامش إجمالي ≥60% + صافي ≥20% في سيناريو «زائر من مواقعنا بصفر إعلان» بعد رسوم الدفع + سعر البيع ≤2× أرخص منافس + تكلفة كاملة. الإعلان المدفوع مش شرط دخول؛ بيتحسب كسيناريو تاني (net_pct_worst_with_ads). افتراض، مش مقيس: نسبة المرتجع 15–22% متوسط سوق مصر (codrocket)، مش قياس على طلباتنا.",
  "pinned_suggestion_product_id": "prayer-mat",
  "pinned_note_ar": "الاقتراح مثبّت على سجادة الصلاة لحد ما محمد يغيّره — بتتحسب من جديد كل ساعة.",
  "capital_constraint": {
-  "set_at": "2026-12-11T07:22:21+02:00",
+  "set_at": "2026-12-11T07:24:00+02:00",
   "lane": "physical",
   "rule_ar": "خط المنتجات الفيزيائية واقف على رأس مال: كل منتج محتاج مخزون مدفوع قبل أول بيعة، ومحمد قال إنه مش معاه فلوس دلوقتي. مفيش شراء ولا اقتراض.",
   "keep_ar": "القايمة الفيزيائية بتفضل في الملف كمرجع بأرقامها ومصادرها — مش بتتحذف.",
   "gate_ar": "أي منتج فيزيائي يرجع للجاهزين لما يبقى فيه رأس مال مخصص، أو لما يتلاقى مورد بيشتغل بالعمولة/بعد الطلب."
  },
  "digital_lane": {
-  "set_at": "2026-12-11T07:22:21+02:00",
+  "set_at": "2026-12-11T07:24:00+02:00",
   "why_ar": "خط المنتجات الرقمية: صفر مخزون، صفر شحن، صفر رأس مال — العمولة أو بيع ملف.",
   "fastest_three": [
    {
@@ -8491,7 +8726,7 @@
       "https://worthorpass.com/reviews/arabic-english-language-course-pdf/",
       "https://www.checkout-ds24.com/product/730547?aff=msalah3003adbd"
      ],
-     "read_at": "2026-12-11T07:22:21+02:00"
+     "read_at": "2026-12-11T07:24:00+02:00"
     }
    },
    {
@@ -8522,7 +8757,7 @@
       "منتج ألماني وجمهوره مش جمهورنا"
      ],
      "sources": [],
-     "read_at": "2026-12-11T07:22:21+02:00"
+     "read_at": "2026-12-11T07:24:00+02:00"
     }
    },
    {
@@ -8536,7 +8771,7 @@
     "capital": 0,
     "link": null,
     "status_ar": "محتاج 2–3 أيام شغل: تجميع مقالات موجودة في دليل مدفوع ورفعه على حساب الـvendor",
-    "read_at": "2026-12-11T07:22:21+02:00",
+    "read_at": "2026-12-11T07:24:00+02:00",
     "source_kind": "plan",
     "missing_ar": [
      "تحديد الموضوع من المقالات اللي عليها طلب",
@@ -8562,13 +8797,13 @@
    "sources": [
     "https://www.digitalphoto.de/test/bilder-vergroessern-ohne-qualitaetsverlust.html"
    ],
-   "decided_at": "2026-12-11T07:22:21+02:00"
+   "decided_at": "2026-12-11T07:24:00+02:00"
   },
   "quality_gate_rule_ar": "قاعدة فحص المنتج قبل أي صفحة: (1) تقييم مستقل، (2) شكاوى استرجاع، (3) السعر مقابل الفئة. أي واحدة مش موجودة = «غير معروف» ومش بنبني عليها."
  },
  "product_quality_gate_ar": "قاعدة فحص المنتج قبل أي صفحة: (1) تقييم مستقل، (2) شكاوى استرجاع، (3) السعر مقابل الفئة. أي واحدة مش موجودة = «غير معروف» ومش بنبني عليها.",
  "digistore_account_evidence": {
-  "read_at": "2026-12-11T07:22:21+02:00",
+  "read_at": "2026-12-11T07:24:00+02:00",
   "source": "حسابه على Digistore24 (Affiliate view) — قراءة فقط",
   "account_has_vendor_view": true,
   "account_has_vendor_view_note_ar": "قايمة «View as» فيها Vendor وAffiliate — نفس الحساب ينفع بائع، مش محتاج حساب جديد.",
@@ -8584,7 +8819,7 @@
   "payout_minimum_usd": 250,
   "payout_account_saved": true,
   "payout_account_note_ar": "فيه حساب قبض بنكي محفوظ ومفعّل على Digistore24: بنك مصري (فرع إسكندرية)، IBAN مصري، الطريقة International bank transfer، الحد الأدنى 250 دولار، صرف مرتين في الشهر (7 و21)، \"بدون تحويل عملة\". التفاصيل البنكية نفسها مش مكتوبة هنا لأن الملف علني.",
-  "payout_verified_at": "2026-12-11T07:22:21+02:00"
+  "payout_verified_at": "2026-12-11T07:24:00+02:00"
  },
  "norwegian_course": {
   "product_en": {
@@ -8610,11 +8845,11 @@
    "status_ar": "طلب الشراكة اتبعت النهاردة — البائع بيرد في خلال يومين عمل."
   },
   "rule_ar": "النسخة الألمانية تتوجّه للمقالات الألمانية بس. العربي ملوش دعوة بالنرويجي.",
-  "read_at": "2026-12-11T07:22:21+02:00"
+  "read_at": "2026-12-11T07:24:00+02:00"
  },
  "vendor_checklist": {
   "status": "مسودة — صفحة البيع وصفحة الشكر والملف جاهزين، مفيش تقديم ولا منتج مفتوح",
-  "prepared_at": "2026-12-11T07:22:21+02:00",
+  "prepared_at": "2026-12-11T07:24:00+02:00",
   "fee_rule": "Digistore24 GmbH: هامش 7.9% + 1 يورو لكل عملية، على السعر الإجمالي. الحجب الأمني 10% بيتدفع بعد 60 يوم. رسوم الاسترجاع 1 يورو (0.60 يورو لو المبلغ 10 يورو أو أقل).",
   "price_options": [
    {
@@ -8736,21 +8971,21 @@
       "price_egp": 100.0,
       "source_url": "https://waraqia.shop/product/%d8%b3%d9%8a%d8%b1-%d8%b0%d8%a7%d8%aa%d9%8a%d8%a9",
       "source_kind": "page_read",
-      "read_at": "2026-12-11T07:22:21+02:00",
+      "read_at": "2026-12-11T07:24:01+02:00",
       "note_ar": "ورقية: 100 جنيه لسير ذاتية رقمية"
      },
      {
       "price_egp": 213.0,
       "source_url": "https://montgraqmy.com/product/%d9%82%d9%88%d8%a7%d9%84%d8%a8-%d8%b3%d9%8a%d8%b1%d8%a9-%d8%b0%d8%a7%d8%aa%d9%8a%d8%a9-%d8%a7%d8%ad%d8%aa%d8%b1%d8%a7%d9%81%d9%8a%d8%a9-%d8%b9%d8%b1%d8%a8%d9%8a-%d9%88%d8%a5%d9%86%d8%ac%d9%84%d9%8a",
       "source_kind": "page_read",
-      "read_at": "2026-12-11T07:22:21+02:00",
+      "read_at": "2026-12-11T07:24:01+02:00",
       "note_ar": "منتجر رقمي: 213 جنيه لقوالب سيرة ذاتية عربي وإنجليزي"
      },
      {
       "price_egp": 245.9,
       "source_url": "https://raqmi.co/product/kalb-syr-thaty-ahtrafy-aarby-gahz-lltaadyl",
       "source_kind": "page_read",
-      "read_at": "2026-12-11T07:22:21+02:00",
+      "read_at": "2026-12-11T07:24:01+02:00",
       "note_ar": "رقمي: 17 ريال سعودي × 14.467446 جنيه للريال (open.er-api.com، 2026-12-11T00:02:31Z) = 245.9 جنيه"
      }
     ],
@@ -8796,7 +9031,7 @@
       "price_egp": 804.2,
       "source_url": "https://msalah3003-blip.github.io/shop/ar/alraqam-book/",
       "source_kind": "page_read",
-      "read_at": "2026-12-11T07:22:21+02:00",
+      "read_at": "2026-12-11T07:24:01+02:00",
       "note_ar": "سعر البيع المقرر 14.90 دولار × 53.975909 = 804.2 جنيه"
      }
     ],
@@ -8873,7 +9108,7 @@
       "price_egp": 1073.6,
       "source_url": "https://www.etsy.com/market/digital_planner",
       "source_kind": "page_read",
-      "read_at": "2026-12-11T07:22:21+02:00",
+      "read_at": "2026-12-11T07:24:01+02:00",
       "note_ar": "صفحة سوق Etsy للمخططات الرقمية: سعر معروض 19.89 دولار"
      },
      {
@@ -8881,7 +9116,7 @@
       "price_egp": 896.5,
       "source_url": "https://www.etsy.com/market/digital_planner",
       "source_kind": "page_read",
-      "read_at": "2026-12-11T07:22:21+02:00",
+      "read_at": "2026-12-11T07:24:01+02:00",
       "note_ar": "صفحة سوق Etsy للمخططات الرقمية: سعر معروض 16.61 دولار"
      },
      {
@@ -8889,7 +9124,7 @@
       "price_egp": 377.3,
       "source_url": "https://www.etsy.com/market/digital_planner",
       "source_kind": "page_read",
-      "read_at": "2026-12-11T07:22:21+02:00",
+      "read_at": "2026-12-11T07:24:01+02:00",
       "note_ar": "صفحة سوق Etsy للمخططات الرقمية: سعر معروض 6.99 دولار"
      },
      {
@@ -8897,7 +9132,7 @@
       "price_egp": 211.6,
       "source_url": "https://www.etsy.com/market/digital_planner",
       "source_kind": "page_read",
-      "read_at": "2026-12-11T07:22:21+02:00",
+      "read_at": "2026-12-11T07:24:01+02:00",
       "note_ar": "صفحة سوق Etsy للمخططات الرقمية: سعر معروض 3.92 دولار"
      },
      {
@@ -8905,7 +9140,7 @@
       "price_egp": 48.6,
       "source_url": "https://www.etsy.com/market/digital_planner",
       "source_kind": "page_read",
-      "read_at": "2026-12-11T07:22:21+02:00",
+      "read_at": "2026-12-11T07:24:01+02:00",
       "note_ar": "صفحة سوق Etsy للمخططات الرقمية: سعر معروض 0.90 دولار"
      },
      {
@@ -8913,7 +9148,7 @@
       "price_egp": 41.6,
       "source_url": "https://www.etsy.com/market/digital_planner",
       "source_kind": "page_read",
-      "read_at": "2026-12-11T07:22:21+02:00",
+      "read_at": "2026-12-11T07:24:01+02:00",
       "note_ar": "صفحة سوق Etsy للمخططات الرقمية: سعر معروض 0.77 دولار"
      }
     ],
