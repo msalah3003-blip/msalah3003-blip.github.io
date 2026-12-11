@@ -141,7 +141,7 @@ def main():
         sites.append({"id": slug, "name": names.get(slug, slug), "url": mine[0]["url"].split("/2026/")[0],
                       "pages": len(mine), "answered": len(answered),
                       "state": "hits" if hits else ("clean" if answered else "no-answer"),
-                      "hits": sum(len(p["hits"]) for p in hits)})
+                      "pages_with_hits": len(hits)})
     scanned = [p for p in pages if p["http"] == "200"]
     dirty = [p for p in scanned if p["hits"]]
     doc = {"scanned_at": time.strftime("%Y-%m-%dT%H:%M:%S%z"),

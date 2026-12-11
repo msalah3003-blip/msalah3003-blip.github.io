@@ -551,7 +551,8 @@ try:
     for _site in _list["sites"]:
         _row = _scan_sites.get(_site["id"], {})
         _ADSENSE.append({"id": _site["id"], "name": _site["name"], "url": "https://" + _site["domain"] + "/",
-                         "scan_state": _row.get("state"), "pages": _row.get("pages"), "hits": _row.get("hits")})
+                         "scan_state": _row.get("state"), "pages": _row.get("pages"),
+                         "pages_with_hits": _row.get("pages_with_hits")})
 except Exception as _e:
     _ADSENSE = []
 _adsense_clean = sum(1 for x in _ADSENSE if x.get("scan_state") == "clean")

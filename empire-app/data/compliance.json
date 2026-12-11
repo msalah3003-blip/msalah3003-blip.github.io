@@ -1,6 +1,6 @@
 {
  "schema": "empire.compliance/1",
- "generated_at": "2026-12-11T22:43:02+0200",
+ "generated_at": "2026-12-11T22:43:42+0200",
  "feed": "https://msalah3003-blip.github.io/empire-app/data/compliance.json",
  "note_ar": "سجل القوانين والالتزام. الحسابات بالاسم مش في الملف العام ده (زي ملف السجل): الملف بيحمل عدد الحسابات لكل منصة وتغطية القواعد، والقائمة الكاملة في شاشة الملف الخاصة. كل قاعدة هنا مقروءة من صفحة المنصة نفسها النهاردة، ومعاها رابطها ووقت قراءتها ونص مقتطف منها. أي قاعدة مش مقروءة من المصدر بتتكتب «غير متحقق» ومابتوقفش نشر. الفحص بيرجع block/warn/pass، ولما ميقدرش يفحص قاعدة بيقول manual مش pass.",
  "method_ar": "القراءة بطلبات HTTP عادية بوكيل متصفح، الصفحة بتتحفظ ونصها بيتقرأ، والمقتطف بيتقص من الصفحة نفسها بالسكربت. الصفحات المحجوبة (400/403) مسجلة بحالتها وسببها ومش مستنتج منها أي قاعدة.",
@@ -152,7 +152,7 @@
    "issued_at": "2026-12-11T22:33:35+0200",
    "status": "سارية",
    "verify_state": "auto",
-   "verify_ar": "بيتقاس بسكانر بيمر على كل مدونة عندنا: الصفحة الرئيسية + أحدث مقالين، وبيدور على بصمات الـpop-under نفسها (window.open، onbeforeunload، onmouseout بيفتح نافذة، أسماء شبكات بوب معروفة، والكلمتين نفسهم). أي بصمة بتتسجل كملاحظة، ومفيش أي تعديل على الحساب. آخر فحص آلي: 22 مدونة، 62 صفحة مقروءة، 53 نظيفة، 9 فيها بصمة pop-under (فحص 2026-12-11 22:41)",
+   "verify_ar": "بيتقاس بسكانر بيمر على كل مدونة عندنا: الصفحة الرئيسية + أحدث مقالين، وبيدور على بصمات الـpop-under نفسها (window.open، onbeforeunload، onmouseout بيفتح نافذة، أسماء شبكات بوب معروفة، والكلمتين نفسهم). أي بصمة بتتسجل كملاحظة، ومفيش أي تعديل على الحساب. آخر فحص آلي: 22 مدونة، 62 صفحة مقروءة، 53 نظيفة، 9 فيها بصمة pop-under (فحص 2026-12-11 22:43)",
    "owner_ar": "خط الامتثال (السكانر والسجل) · خط التطبيق (بيشيل الوحدة لو ظهرت)"
   },
   {
@@ -445,7 +445,7 @@
    "url": "https://hekayat-alnojoom.blogspot.com/",
    "scan_state": "hits",
    "pages": 3,
-   "hits": 12
+   "pages_with_hits": 3
   },
   {
    "id": "ulum-basita-science",
@@ -453,7 +453,7 @@
    "url": "https://ulum-basita-science.blogspot.com/",
    "scan_state": "hits",
    "pages": 3,
-   "hits": 12
+   "pages_with_hits": 3
   },
   {
    "id": "little-hearts-world-tv",
@@ -461,7 +461,7 @@
    "url": "https://little-hearts-world-tv.blogspot.com/",
    "scan_state": "clean",
    "pages": 3,
-   "hits": 0
+   "pages_with_hits": 0
   },
   {
    "id": "ghumood-wa-alghaz",
@@ -469,7 +469,7 @@
    "url": "https://ghumood-wa-alghaz.blogspot.com/",
    "scan_state": "clean",
    "pages": 3,
-   "hits": 0
+   "pages_with_hits": 0
   },
   {
    "id": "sharh-bebasata",
@@ -477,7 +477,7 @@
    "url": "https://sharh-bebasata.blogspot.com/",
    "scan_state": "clean",
    "pages": 3,
-   "hits": 0
+   "pages_with_hits": 0
   },
   {
    "id": "arabic-animal-world-ar",
@@ -485,7 +485,7 @@
    "url": "https://arabic-animal-world-ar.blogspot.com/",
    "scan_state": "clean",
    "pages": 3,
-   "hits": 0
+   "pages_with_hits": 0
   },
   {
    "id": "english-bel-arabiyy",
@@ -493,7 +493,7 @@
    "url": "https://english-bel-arabiyy.blogspot.com/",
    "scan_state": "clean",
    "pages": 3,
-   "hits": 0
+   "pages_with_hits": 0
   },
   {
    "id": "unmundoexplicado",
@@ -501,7 +501,7 @@
    "url": "https://unmundoexplicado.blogspot.com/",
    "scan_state": "clean",
    "pages": 3,
-   "hits": 0
+   "pages_with_hits": 0
   },
   {
    "id": "mostaqbal-alalam",
@@ -509,7 +509,7 @@
    "url": "https://mostaqbal-alalam.blogspot.com/",
    "scan_state": "hits",
    "pages": 3,
-   "hits": 12
+   "pages_with_hits": 3
   },
   {
    "id": "tarikh-hadarat",
@@ -517,7 +517,7 @@
    "url": "https://tarikh-hadarat.blogspot.com/",
    "scan_state": "clean",
    "pages": 3,
-   "hits": 0
+   "pages_with_hits": 0
   },
   {
    "id": "architecture-engineer",
@@ -525,7 +525,7 @@
    "url": "https://architecture-engineer.blogspot.com/",
    "scan_state": "clean",
    "pages": 3,
-   "hits": 0
+   "pages_with_hits": 0
   },
   {
    "id": "simple-science-explained",
@@ -533,7 +533,7 @@
    "url": "https://simple-science-explained.blogspot.com/",
    "scan_state": "clean",
    "pages": 3,
-   "hits": 0
+   "pages_with_hits": 0
   },
   {
    "id": "cairoontheline",
@@ -541,7 +541,7 @@
    "url": "https://cairoontheline.blogspot.com/",
    "scan_state": "clean",
    "pages": 3,
-   "hits": 0
+   "pages_with_hits": 0
   },
   {
    "id": "ilmondospiegato",
@@ -549,7 +549,7 @@
    "url": "https://ilmondospiegato.blogspot.com/",
    "scan_state": "clean",
    "pages": 3,
-   "hits": 0
+   "pages_with_hits": 0
   },
   {
    "id": "diewelterklaert",
@@ -557,7 +557,7 @@
    "url": "https://diewelterklaert.blogspot.com/",
    "scan_state": "clean",
    "pages": 3,
-   "hits": 0
+   "pages_with_hits": 0
   },
   {
    "id": "dunyaaciklandi",
@@ -565,7 +565,7 @@
    "url": "https://dunyaaciklandi.blogspot.com/",
    "scan_state": "clean",
    "pages": 3,
-   "hits": 0
+   "pages_with_hits": 0
   },
   {
    "id": "lemondeexplique",
@@ -573,7 +573,7 @@
    "url": "https://lemondeexplique.blogspot.com/",
    "scan_state": "clean",
    "pages": 3,
-   "hits": 0
+   "pages_with_hits": 0
   },
   {
    "id": "ummundoexplicado",
@@ -581,7 +581,7 @@
    "url": "https://ummundoexplicado.blogspot.com/",
    "scan_state": "clean",
    "pages": 3,
-   "hits": 0
+   "pages_with_hits": 0
   },
   {
    "id": "9amazon",
@@ -589,7 +589,7 @@
    "url": "https://9amazon.blogspot.com/",
    "scan_state": "clean",
    "pages": 3,
-   "hits": 0
+   "pages_with_hits": 0
   },
   {
    "id": "alamaq-albihar",
@@ -597,7 +597,7 @@
    "url": "https://alamaq-albihar.blogspot.com/",
    "scan_state": "clean",
    "pages": 3,
-   "hits": 0
+   "pages_with_hits": 0
   },
   {
    "id": "sekainosetsumei",
@@ -605,7 +605,7 @@
    "url": "https://sekainosetsumei.blogspot.com/",
    "scan_state": "clean",
    "pages": 1,
-   "hits": 0
+   "pages_with_hits": 0
   },
   {
    "id": "github-io",
@@ -613,7 +613,7 @@
    "url": "https://msalah3003-blip.github.io/",
    "scan_state": "clean",
    "pages": 1,
-   "hits": 0
+   "pages_with_hits": 0
   }
  ],
  "sources": [
@@ -3367,7 +3367,7 @@
    "pass": 111,
    "block": 3
   },
-  "when": "2026-12-11T22:43:02+0200",
+  "when": "2026-12-11T22:43:42+0200",
   "what_ar": "شغّلت البوابة على آخر 114 منشور من 19 مدونة (6 لكل مدونة) بنصوصها من فيدات المدونات نفسها."
  }
 }
