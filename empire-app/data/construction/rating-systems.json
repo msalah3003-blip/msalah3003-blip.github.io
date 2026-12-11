@@ -1,0 +1,3781 @@
+{
+ "schema": "empire.construction.rating_systems/1",
+ "title_ar": "أنظمة تقييم وشهادات المباني وأنظمة تقييم التلوث البيئي",
+ "note_ar": "مكتبة مرجعية لأنظمة تقييم المباني وشهاداتها ولأنظمة تقييم التلوث البيئي، لكل نظام فئاته وأوزانه ومستوياته ومصدره. كل رقم هنا من مستند اتفتح فعلاً، واللي ماتقراش مكتوب «لم يُتحقق» مع سبب المنع. الأنظمة المدفوعة مسجّل منها الملخص الرسمي فقط وموسومة «ملخص».",
+ "source": {
+  "built_for": "https://msalah3003-blip.github.io/empire-app/construction/foundations/",
+  "data_file_suggested": "empire-app/data/construction/rating-systems.json",
+  "page_suggested": "empire-app/construction/systems/",
+  "note_ar": "الملف مبني على نفس نمط sustainability.json (schema، title_ar، note_ar، source، state_legend، counts، ثم مصفوفات كائنات فيها id وn وstatus ومصدر بـURL). الصفحة والتطبيق يقرأوا الملف نفسه."
+ },
+ "state_legend": {
+  "standard": "الفئات والأوزان مقروءة",
+  "summary": "ملخص أو جزء",
+  "unverified": "لم يُتحقق"
+ },
+ "state_note_ar": "«الفئات والأوزان مقروءة» = جدول الفئات ونقاطها أو أوزانها ومستويات التقييم اتقرأ من المستند نفسه؛ تفاصيل كل بند ممكن تكون ناقصة ومكتوبة في missing_fields_ar. «ملخص أو جزء» = اتقرأ ملخص رسمي أو جزء من المستند فقط، والأرقام الناقصة مش مخمنة. «لم يُتحقق» = المستند نفسه ماتقراش (مصوّر أو غير متاح) ومفيش أي رقم مسجّل منه. ولا نظام في الملف اتوسم «كامل» لأن تكلفة الشهادة مش منشورة في أي مستند اتقرأ.",
+ "counts": {
+  "systems": 25,
+  "complete": 8,
+  "summary": 15,
+  "unverified": 2,
+  "categories": 108,
+  "criteria": 99,
+  "limits": 18,
+  "egypt": 7
+ },
+ "groups": [
+  {
+   "id": "egypt",
+   "name": "مصر: الأنظمة والقانون البيئي",
+   "scope": "الهرم الأخضر، قانون البيئة وملاحقه، تقييم الأثر البيئي، النيل، المخلفات"
+  },
+  {
+   "id": "intl",
+   "name": "أنظمة تقييم المباني الدولية والإقليمية",
+   "scope": "LEED، BREEAM، EDGE، Green Globes، WELL، DGNB، CASBEE، Green Star، Estidama، GSAS، Mostadam"
+  },
+  {
+   "id": "standards",
+   "name": "معايير الطاقة والأنظمة وإدارة الكربون",
+   "scope": "ASHRAE 90.1 و189.1، ISO 50001/14001/14064-1/21930، بروتوكول الغازات الدفيئة"
+  }
+ ],
+ "systems": [
+  {
+   "id": "gprs",
+   "n": 1,
+   "group": "egypt",
+   "kind": "نظام تقييم مبانٍ",
+   "name_ar": "نظام الهرم الأخضر المصري لتقييم المباني",
+   "name_en": "Green Pyramid Rating System",
+   "abbr": "GPRS",
+   "country_ar": "مصر",
+   "issuer_ar": "المجلس المصري للأبنية الخضراء (EGBC) مع المركز القومي لبحوث الإسكان والبناء (HBRC)",
+   "issuer_url": "https://www.egypt-gbc.org/ratings.html",
+   "scope_ar": "تقييم استدامة المباني الجديدة والتجديدات الكبرى: سبع فئات بنقاط مرجّحة.",
+   "version_read": "GPRS Version 2.0-2017",
+   "version_note_ar": "النسخة المقروءة هي 2.0-2017 (الأولى 2010)، ولُقيت كنسخة منشورة من عرض/دليل النظام على موقع خارجي لأن دليل المجلس نفسه مش متاح للتحميل من موقعه. الأرقام من الملف المفتوح، ومحتاجة مطابقة مع نسخة الدليل الرسمية قبل أي تسليم لجهة مانحة.",
+   "source_url": "https://pdfcoffee.com/green-pyramid-rating-system-gprs-pdf-free.html",
+   "source_kind": "نسخة منشورة من دليل النظام (ليست من موقع المجلس)",
+   "status": "standard",
+   "status_note_ar": "الفئات والنقاط والوزن لكل فئة مقروءة من الدليل. حدود مستويات التقييم فيها تعارض بين مصدرين، مشروح تحت.",
+   "categories": [
+    {
+     "code": "SS",
+     "name_ar": "الموقع المستدام",
+     "name_en": "Sustainable Sites",
+     "points": 40,
+     "weight_pct": 10,
+     "criteria_count": 6
+    },
+    {
+     "code": "EE",
+     "name_ar": "كفاءة الطاقة",
+     "name_en": "Energy Efficiency",
+     "points": 64,
+     "weight_pct": 32,
+     "criteria_count": 6
+    },
+    {
+     "code": "WE",
+     "name_ar": "كفاءة المياه",
+     "name_en": "Water Efficiency",
+     "points": 40,
+     "weight_pct": 20,
+     "criteria_count": 4
+    },
+    {
+     "code": "MR",
+     "name_ar": "المواد والموارد",
+     "name_en": "Materials and Resources",
+     "points": 24,
+     "weight_pct": 12,
+     "criteria_count": 5
+    },
+    {
+     "code": "IEQ",
+     "name_ar": "جودة البيئة الداخلية",
+     "name_en": "Indoor Environmental Quality",
+     "points": 32,
+     "weight_pct": 16,
+     "criteria_count": 5
+    },
+    {
+     "code": "MP",
+     "name_ar": "بروتوكولات الإدارة",
+     "name_en": "Management Protocols",
+     "points": 20,
+     "weight_pct": 10,
+     "criteria_count": 5
+    },
+    {
+     "code": "IN",
+     "name_ar": "الابتكار والقيمة المضافة",
+     "name_en": "Innovation and Added Value",
+     "points": 10,
+     "weight_pct": 5,
+     "criteria_count": 1
+    }
+   ],
+   "categories_note_ar": "مجموع النقاط 230. مجموع الأوزان المطبوعة 105% لأن فئة الابتكار 5% تُحتسب كمكافأة فوق الـ100%.",
+   "total_points": 230,
+   "rating_levels": [
+    {
+     "name_ar": "مُعتمد",
+     "name_en": "Certified",
+     "threshold_ar": "40–49 نقطة"
+    },
+    {
+     "name_ar": "الهرم الفضي",
+     "name_en": "Silver Pyramid",
+     "threshold_ar": "50–59 نقطة"
+    },
+    {
+     "name_ar": "الهرم الذهبي",
+     "name_en": "Golden Pyramid",
+     "threshold_ar": "60–79 نقطة"
+    },
+    {
+     "name_ar": "الهرم الأخضر",
+     "name_en": "Green Pyramid",
+     "threshold_ar": "80 نقطة أو أكثر"
+    },
+    {
+     "name_ar": "غير مُعتمد",
+     "name_en": "Uncertified",
+     "threshold_ar": "أقل من 40 نقطة"
+    }
+   ],
+   "levels_note_ar": "أسماء المستويات الأربعة من صفحة المجلس الرسمية، وفيها إن الأعلى هو «الأخضر» مش «بلاتيني». الحدود الرقمية (40/50/60/80) من ورقة SBE16-Cairo 2016 اللي بتوصف نسخة 2010، يعني مش من دليل 2017 نفسه. ورقة MDPI 2023 بتذكر خمسة مستويات و«بلاتيني» بحدود مختلفة — تعارض مسجّل ومحتاج تأكيد من المجلس.",
+   "cost_ar": "لم يُتحقق",
+   "cost_note_ar": "رسوم التسجيل والشهادة مش منشورة في الملف المقروء.",
+   "criteria": [
+    {
+     "code": "SS.01",
+     "name_ar": "اختيار الموقع",
+     "points": 4
+    },
+    {
+     "code": "SS.02",
+     "name_ar": "الخدمات المجتمعية والاتصال",
+     "points": 4
+    },
+    {
+     "code": "SS.03",
+     "name_ar": "الوصول للمواصلات العامة والمشاة",
+     "points": 8
+    },
+    {
+     "code": "SS.04",
+     "name_ar": "مسارات ومواقف الدراجات",
+     "points": 4
+    },
+    {
+     "code": "SS.05",
+     "name_ar": "تصميم الأمطار والسيول: الكمية والجودة",
+     "points": 4
+    },
+    {
+     "code": "SS.06",
+     "name_ar": "ظاهرة الجزيرة الحرارية: مساحات خضراء وأسطح صلبة ومبنى",
+     "points": 16
+    },
+    {
+     "code": "EE.01",
+     "name_ar": "تحسين غلاف المبنى",
+     "points": 16
+    },
+    {
+     "code": "EE.02",
+     "name_ar": "تقليل الاكتساب الحراري السلبي",
+     "points": 12
+    },
+    {
+     "code": "EE.03",
+     "name_ar": "مصادر الطاقة المتجددة",
+     "points": 10
+    },
+    {
+     "code": "EE.04",
+     "name_ar": "أنظمة تكييف عالية الكفاءة",
+     "points": 10
+    },
+    {
+     "code": "EE.05",
+     "name_ar": "أنظمة إضاءة صناعية عالية الكفاءة",
+     "points": 10
+    },
+    {
+     "code": "EE.06",
+     "name_ar": "النقل الرأسي: مصاعد وسلالم",
+     "points": 6
+    },
+    {
+     "code": "WE.01",
+     "name_ar": "إعادة استخدام مياه الصرف",
+     "points": 10
+    },
+    {
+     "code": "WE.02",
+     "name_ar": "تنسيق موقع موفّر للمياه",
+     "points": 4
+    },
+    {
+     "code": "WE.03",
+     "name_ar": "أجهزة صحية موفرة",
+     "points": 24
+    },
+    {
+     "code": "WE.04",
+     "name_ar": "عدادات وكشف التسرب",
+     "points": 2
+    },
+    {
+     "code": "MR.01",
+     "name_ar": "مواد متجددة ومصنّعة بطاقة متجددة",
+     "points": 4
+    },
+    {
+     "code": "MR.02",
+     "name_ar": "مواد مورّدة إقليميًا",
+     "points": 6
+    },
+    {
+     "code": "MR.03",
+     "name_ar": "تقليل إجمالي استخدام المواد",
+     "points": 6
+    },
+    {
+     "code": "MR.04",
+     "name_ar": "عناصر مسبقة التصنيع بديلة",
+     "points": 4
+    },
+    {
+     "code": "MR.05",
+     "name_ar": "مواد عزل صوتي وحراري صديقة للبيئة",
+     "points": 4
+    },
+    {
+     "code": "IEQ.01",
+     "name_ar": "تحسين أداء التهوية",
+     "points": 8
+    },
+    {
+     "code": "IEQ.02",
+     "name_ar": "مكافحة التدخين",
+     "points": 4
+    },
+    {
+     "code": "IEQ.03",
+     "name_ar": "الراحة الحرارية",
+     "points": 8
+    },
+    {
+     "code": "IEQ.04",
+     "name_ar": "الراحة البصرية",
+     "points": 6
+    },
+    {
+     "code": "IEQ.05",
+     "name_ar": "الراحة السمعية",
+     "points": 6
+    },
+    {
+     "code": "MP.01",
+     "name_ar": "نمذجة معلومات البناء BIM",
+     "points": 4
+    },
+    {
+     "code": "MP.02",
+     "name_ar": "تقييم دورة الحياة LCA",
+     "points": 2
+    },
+    {
+     "code": "MP.03",
+     "name_ar": "دليل مستخدم المبنى",
+     "points": 4
+    },
+    {
+     "code": "MP.04",
+     "name_ar": "إدارة المخلفات الصلبة",
+     "points": 4
+    },
+    {
+     "code": "MP.05",
+     "name_ar": "نظام إدارة المبنى BMS",
+     "points": 6
+    },
+    {
+     "code": "IN.01",
+     "name_ar": "ابتكار وقيمة مضافة",
+     "points": 10
+    }
+   ],
+   "limits": [],
+   "pages": [
+    {
+     "label": "دليل GPRS 2.0-2017: جدول الفئات السبع والنقاط والأوزان",
+     "url": "https://pdfcoffee.com/green-pyramid-rating-system-gprs-pdf-free.html",
+     "page": "قسم Consist of Seven Categories وجداول كل فئة"
+    },
+    {
+     "label": "مستويات التقييم على موقع المجلس",
+     "url": "https://www.egypt-gbc.org/ratings.html",
+     "page": "قسم GPRS Levels"
+    },
+    {
+     "label": "الحدود الرقمية للمستويات (وصف نسخة 2010)",
+     "url": "https://www.irbnet.de/daten/iconda/CIB_DC30580.pdf",
+     "page": "ص 363 بعد Table 2"
+    },
+    {
+     "label": "مصدر متعارض: خمسة مستويات وبلاتيني",
+     "url": "https://www.mdpi.com/2075-5309/13/5/1274",
+     "page": "قسم 2، فقرة مستويات GPRS"
+    }
+   ],
+   "gaps": [
+    "رسوم التسجيل والشهادة غير منشورة في المصدر المقروء.",
+    "الحدود الرقمية لمستويات 2017 مش من الدليل نفسه.",
+    "تعارض بين مصدرين على عدد المستويات: أربعة مقابل خمسة."
+   ],
+   "missing_fields_ar": [
+    "رسوم التسجيل/الشهادة"
+   ],
+   "depth_ar": "الفئات والأوزان/النقاط ومستويات التقييم من المستند؛ تفاصيل البنود جزئية"
+  },
+  {
+   "id": "law4",
+   "n": 2,
+   "group": "egypt",
+   "kind": "تشريع بيئي",
+   "name_ar": "قانون البيئة رقم 4 لسنة 1994 ولائحته التنفيذية",
+   "name_en": "Environment Law No. 4 of 1994 and its Executive Regulations",
+   "abbr": "Law 4/1994",
+   "country_ar": "مصر",
+   "issuer_ar": "مجلس الشعب ورئيس الجمهورية — جهاز شئون البيئة هو الجهة المختصة",
+   "issuer_url": "https://www.eeaa.gov.eg/laws/55/index",
+   "scope_ar": "الإطار القانوني للانبعاثات والضوضاء وتقييم الأثر البيئي وسجل الحالة البيئية، ومنه تُشتق حدود الملوثات على المداخن والمواقع.",
+   "version_read": "النص الإنجليزي للقانون مع اللائحة التنفيذية والملاحق 1–10 (ترجمة FAOLEX)",
+   "version_note_ar": "النسخة المقروءة ترجمة إنجليزية تشمل اللائحة الأصلية (قرار رئيس الوزراء 338/1995). القانون عُدّل بالقانون 9/2009 والقانون 105/2015، واللائحة عُدّلت بالقرار 964/2015 للملحق 6. التعديلات دي مسجّلة كبنود منفصلة غير مقروءة.",
+   "source_url": "https://faolex.fao.org/docs/pdf/egy4984E.pdf",
+   "source_kind": "ترجمة رسمية منشورة على FAOLEX",
+   "status": "standard",
+   "status_note_ar": "الحدود الرقمية مسجّلة من الملاحق المقروءة بأرقام صفحاتها. حدود الملحق 6 المعدّلة مسجّلة في بند منفصل كـ«لم يُتحقق».",
+   "categories": [
+    {
+     "code": "AIR-OUT",
+     "name_ar": "الملحق 5: الحدود القصوى لملوثات الهواء الخارجي",
+     "points": null,
+     "weight_pct": null,
+     "criteria_count": 9
+    },
+    {
+     "code": "AIR-EMIT",
+     "name_ar": "الملحق 6: حدود ملوثات الهواء في الانبعاثات",
+     "points": null,
+     "weight_pct": null,
+     "criteria_count": 4
+    },
+    {
+     "code": "NOISE",
+     "name_ar": "الملحق 7: شدة الصوت وفترات التعرض الآمن",
+     "points": null,
+     "weight_pct": null,
+     "criteria_count": 2
+    },
+    {
+     "code": "EIA",
+     "name_ar": "المواد 19–22 والملحق 2: المنشآت الخاضعة لتقييم الأثر البيئي",
+     "points": null,
+     "weight_pct": null,
+     "criteria_count": 4
+    },
+    {
+     "code": "REG",
+     "name_ar": "الملحق 3: سجل الحالة البيئية للمنشأة",
+     "points": null,
+     "weight_pct": null,
+     "criteria_count": 1
+    }
+   ],
+   "categories_note_ar": "ده تشريع مش نظام نقاط: «الفئات» هنا أبواب وملاحق القانون، و«عدد البنود» عدد الجداول أو المواد المقروءة في كل باب.",
+   "total_points": null,
+   "rating_levels": [],
+   "levels_note_ar": "لا يوجد نظام مستويات — الالتزام حد أدنى إلزامي، وتجاوزه مخالفة معاقب عليها.",
+   "cost_ar": "لا ينطبق",
+   "cost_note_ar": "",
+   "criteria": [
+    {
+     "code": "المادة 42",
+     "name_ar": "شروط المداخن وارتفاعها وحدود الانبعاث من مصادر حرق الوقود",
+     "points": null
+    },
+    {
+     "code": "المادة 19",
+     "name_ar": "الجهة المرخِّصة تُقيّم الأثر البيئي للمنشأة قبل الترخيص وفق عناصر ومعايير يصدرها جهاز شئون البيئة، واللائحة تحدد المنشآت الخاضعة",
+     "points": null
+    },
+    {
+     "code": "المادة 20",
+     "name_ar": "تُرسل دراسة التقييم للجهاز لإبداء الرأي، وعليه الرد خلال 60 يومًا كحد أقصى وإلا اعتُبرت مقبولة",
+     "points": null
+    },
+    {
+     "code": "المادة 21",
+     "name_ar": "إخطار صاحب المنشأة بالنتيجة بخطاب موصى عليه، وله الاعتراض كتابةً خلال 30 يومًا أمام لجنة تُشكَّل بقرار وزاري",
+     "points": null
+    },
+    {
+     "code": "المادة 22",
+     "name_ar": "إلزام صاحب المنشأة بسجل مكتوب لأثر نشاطه على البيئة، وللجهاز متابعة القيود وأخذ عينات وإجراء اختبارات",
+     "points": null
+    },
+    {
+     "code": "الملحق 2",
+     "name_ar": "تصنيف المنشآت الخاضعة للتقييم بأربعة معايير: نوع النشاط، استنزاف الموارد، الموقع، نوع الطاقة",
+     "points": null
+    },
+    {
+     "code": "الملحق 3",
+     "name_ar": "سجل الحالة البيئية: أنواع الانبعاثات ومعدلاتها وطرق التخلص وتكرار القياس",
+     "points": null
+    },
+    {
+     "code": "المادة 24",
+     "name_ar": "إلزام المنشآت بشبكات الرصد الذاتي المستمر",
+     "points": null
+    }
+   ],
+   "limits": [
+    {
+     "code": "AIR-OUT",
+     "pollutant": "ثاني أكسيد الكبريت SO2",
+     "value": "350 / 150 / 60",
+     "unit": "ميكروجرام/م3",
+     "period": "ساعة / 24 ساعة / سنة",
+     "section": "الملحق 5، ص 53"
+    },
+    {
+     "code": "AIR-OUT",
+     "pollutant": "أول أكسيد الكربون CO",
+     "value": "30 / 10",
+     "unit": "مليجرام/م3",
+     "period": "ساعة / 8 ساعات",
+     "section": "الملحق 5، ص 53"
+    },
+    {
+     "code": "AIR-OUT",
+     "pollutant": "ثاني أكسيد النيتروجين NO2",
+     "value": "400 / 150",
+     "unit": "ميكروجرام/م3",
+     "period": "ساعة / 24 ساعة",
+     "section": "الملحق 5، ص 53"
+    },
+    {
+     "code": "AIR-OUT",
+     "pollutant": "الأوزون O3",
+     "value": "200 / 120",
+     "unit": "ميكروجرام/م3",
+     "period": "ساعة / 8 ساعات",
+     "section": "الملحق 5، ص 53"
+    },
+    {
+     "code": "AIR-OUT",
+     "pollutant": "دخان أسود ومواد عالقة كلية TSP",
+     "value": "150 و60 / 230 و90",
+     "unit": "ميكروجرام/م3",
+     "period": "24 ساعة وسنة",
+     "section": "الملحق 5، ص 53"
+    },
+    {
+     "code": "AIR-OUT",
+     "pollutant": "جسيمات مستنشقة PM10 / الرصاص",
+     "value": "70 / 1",
+     "unit": "ميكروجرام/م3",
+     "period": "24 ساعة / سنة",
+     "section": "الملحق 5، ص 53"
+    },
+    {
+     "code": "AIR-EMIT",
+     "pollutant": "جسيمات كلية — صناعة الأسمنت",
+     "value": "500 للقائم / 200 للجديد",
+     "unit": "مليجرام/م3 من العادم",
+     "period": "—",
+     "section": "الملحق 6 جدول 1، ص 54"
+    },
+    {
+     "code": "AIR-EMIT",
+     "pollutant": "جسيمات كلية — صناعات أخرى",
+     "value": "200",
+     "unit": "مليجرام/م3",
+     "period": "—",
+     "section": "الملحق 6 جدول 1، ص 54"
+    },
+    {
+     "code": "AIR-EMIT",
+     "pollutant": "أول أكسيد الكربون CO في الانبعاثات",
+     "value": "500 قائم / 250 جديد",
+     "unit": "مليجرام/م3",
+     "period": "—",
+     "section": "الملحق 6 جدول 2، ص 56"
+    },
+    {
+     "code": "AIR-EMIT",
+     "pollutant": "أكاسيد النيتروجين NOx — مصادر أخرى",
+     "value": "300",
+     "unit": "مليجرام/م3",
+     "period": "—",
+     "section": "الملحق 6 جدول 2، ص 57"
+    },
+    {
+     "code": "AIR-EMIT",
+     "pollutant": "كبريتيد الهيدروجين / الكلور / الرصاص / الزئبق / الكادميوم",
+     "value": "10 / 20 / 20 / 15 / 10",
+     "unit": "مليجرام/م3",
+     "period": "—",
+     "section": "الملحق 6 جدول 2، ص 56–57"
+    },
+    {
+     "code": "AIR-EMIT",
+     "pollutant": "ثاني أكسيد الكبريت من حرق الفحم والكوك والبترول",
+     "value": "4000 قائم / 2500 جديد",
+     "unit": "مليجرام/م3",
+     "period": "—",
+     "section": "المادة 42(ج) والملحق 6، ص 33–34"
+    },
+    {
+     "code": "AIR-EMIT",
+     "pollutant": "ارتفاع المدخنة عند إجمالي انبعاث 7000–15000 كجم/ساعة",
+     "value": "18–36",
+     "unit": "متر",
+     "period": "—",
+     "section": "المادة 42(ب)، ص 33"
+    },
+    {
+     "code": "AIR-EMIT",
+     "pollutant": "ارتفاع المدخنة فوق 15000 كجم/ساعة",
+     "value": "2.5 ضعف ارتفاع المباني المحيطة على الأقل",
+     "unit": "متر",
+     "period": "—",
+     "section": "المادة 42(ب)، ص 33"
+    },
+    {
+     "code": "AIR-EMIT",
+     "pollutant": "مداخن المباني العامة كالمكاتب والمطاعم والفنادق",
+     "value": "3 أمتار على الأقل فوق حد السطح",
+     "unit": "متر",
+     "period": "—",
+     "section": "المادة 42(ب)، ص 33"
+    },
+    {
+     "code": "NOISE",
+     "pollutant": "ضجيج مكان العمل لوردية 8 ساعات",
+     "value": "90",
+     "unit": "ديسيبل A",
+     "period": "8 ساعات",
+     "section": "الملحق 7 جدول 1، ص 57"
+    },
+    {
+     "code": "NOISE",
+     "pollutant": "غرف قياس عالية الأداء / حاسبات / تركيز ذهني روتيني",
+     "value": "65 / 70 / 60",
+     "unit": "ديسيبل A",
+     "period": "—",
+     "section": "الملحق 7 جدول 1، ص 57"
+    },
+    {
+     "code": "NOISE",
+     "pollutant": "الحد اللحظي داخل ساعات العمل",
+     "value": "135",
+     "unit": "ديسيبل A",
+     "period": "لحظي",
+     "section": "الملحق 7، ص 58"
+    }
+   ],
+   "pages": [
+    {
+     "label": "قانون البيئة 4/1994 مع اللائحة التنفيذية",
+     "url": "https://faolex.fao.org/docs/pdf/egy4984E.pdf",
+     "page": "الملحق 5 ص 53؛ الملحق 6 ص 54–57؛ الملحق 7 ص 57–59؛ الملحق 2 ص 49–51؛ المادة 42 ص 33–34"
+    },
+    {
+     "label": "صفحة القانون على موقع جهاز شئون البيئة",
+     "url": "https://www.eeaa.gov.eg/laws/55/index",
+     "page": "فهرس قوانين البيئة"
+    },
+    {
+     "label": "صفحة الانبعاثات الصناعية وتأكيد تعديل الملحق 6",
+     "url": "https://www.eeaa.gov.eg/Topics/77/26/Details",
+     "page": "فقرة القرار 964 لسنة 2015"
+    }
+   ],
+   "gaps": [
+    "نص الملحق 6 المعدّل بالقرار 964/2015 لم يُقرأ.",
+    "حدود الصرف السائل في قانون 48/1982 ولائحته، مش في هذا القانون."
+   ],
+   "missing_fields_ar": [
+    "نقاط أو أوزان الفئات"
+   ],
+   "depth_ar": "الفئات والأوزان/النقاط ومستويات التقييم من المستند؛ تفاصيل البنود جزئية"
+  },
+  {
+   "id": "law105",
+   "n": 3,
+   "group": "egypt",
+   "kind": "تشريع بيئي",
+   "name_ar": "القانون 105 لسنة 2015 بتعديل بعض أحكام قانون البيئة",
+   "name_en": "Law No. 105 of 2015 amending the Environment Law",
+   "abbr": "Law 105/2015",
+   "country_ar": "مصر",
+   "issuer_ar": "رئيس الجمهورية — الجريدة الرسمية العدد 42 مكرر (أ) في 19 أكتوبر 2015، العمل به من 20 أكتوبر 2015",
+   "issuer_url": "https://www.eeaa.gov.eg/laws/55/index",
+   "scope_ar": "تعديل أحكام قانون البيئة 4/1994، ومنها مواد تقييم الأثر البيئي والعقوبات.",
+   "version_read": "لم يُقرأ النص",
+   "version_note_ar": "الملف المتاح (PDF أربع صفحات على manshurat.org) صورة ممسوحة بلا طبقة نص، واستخراج النص رجع صفر سطر. بيانات الإصدار اتأكدت من صفحة manshurat ومن سجلي FAOLEX وLEAP.",
+   "source_url": "https://manshurat.org/node/13099",
+   "source_kind": "صفحة فهرس قانونية — المستند نفسه غير مقروء",
+   "status": "unverified",
+   "status_note_ar": "مفيش أي بند أو رقم من التعديل مسجّل هنا. المؤكد: وجود القانون وتاريخه وصلاحيته، وبناء جهاز شئون البيئة عليه.",
+   "categories": [],
+   "categories_note_ar": "",
+   "total_points": null,
+   "rating_levels": [],
+   "levels_note_ar": "",
+   "cost_ar": "لا ينطبق",
+   "cost_note_ar": "",
+   "criteria": [],
+   "limits": [],
+   "pages": [
+    {
+     "label": "فهرس القانون 105/2015",
+     "url": "https://manshurat.org/node/13099",
+     "page": "بيانات الإصدار"
+    },
+    {
+     "label": "سجل FAOLEX للقانون",
+     "url": "https://www.fao.org/faolex/en/documents/LEX-FAOC152229/presidential-decree-law-no-105-of-2015-amending-some-provisi-egy-2015",
+     "page": "بيانات الوثيقة"
+    }
+   ],
+   "gaps": [
+    "نص القانون نفسه غير مقروء (مستند مصوّر). أي بند منه لازم يُقرأ من الجريدة الرسمية أو نسخة نصية موثوقة."
+   ],
+   "missing_fields_ar": [
+    "النص نفسه لم يُقرأ",
+    "تفاصيل البنود"
+   ],
+   "depth_ar": "لا شيء — المستند غير مقروء"
+  },
+  {
+   "id": "dec964",
+   "n": 4,
+   "group": "egypt",
+   "kind": "تشريع بيئي",
+   "name_ar": "قرار رئيس مجلس الوزراء 964 لسنة 2015 بتعديل اللائحة التنفيذية لقانون البيئة",
+   "name_en": "Prime Minister Decree No. 964 of 2015 amending the Executive Regulations",
+   "abbr": "Decree 964/2015",
+   "country_ar": "مصر",
+   "issuer_ar": "رئيس مجلس الوزراء — صدر 19 أبريل 2015",
+   "issuer_url": "https://www.eeaa.gov.eg/Topics/77/26/Details",
+   "scope_ar": "تعديل الملحق 6 الخاص بالحدود المسموح بها لملوثات الهواء في الانبعاثات، وإضافة الملحق 12 لضوابط نقل وشحن وتخزين الفحم.",
+   "version_read": "لم يُقرأ النص",
+   "version_note_ar": "مستند LEAP (PDF، 691 كيلوبايت) نسخة مصوّرة بالعربية، واستخراج النص رجّع حروفًا مبعثرة. الوجود والمحتوى العام مؤكدان من صفحة جهاز شئون البيئة.",
+   "source_url": "https://leap.unep.org/en/akn/eg/act/decision/2015/964/eng%402015-04-19/overview",
+   "source_kind": "سجل تشريعي — المستند نفسه غير مقروء",
+   "status": "unverified",
+   "status_note_ar": "الحدود الرقمية الحالية للملحق 6 مش مسجّلة. المسجّل في بند قانون 4/1994 هو نسخة اللائحة قبل التعديل.",
+   "categories": [],
+   "categories_note_ar": "",
+   "total_points": null,
+   "rating_levels": [],
+   "levels_note_ar": "",
+   "cost_ar": "لا ينطبق",
+   "cost_note_ar": "",
+   "criteria": [],
+   "limits": [],
+   "pages": [
+    {
+     "label": "إعلان التعديل على موقع جهاز شئون البيئة",
+     "url": "https://www.eeaa.gov.eg/Topics/77/26/Details",
+     "page": "فقرة القرار 964 وأحدث تحديث 6/9/2017"
+    },
+    {
+     "label": "سجل LEAP للقرار",
+     "url": "https://leap.unep.org/en/akn/eg/act/decision/2015/964/eng%402015-04-19/overview",
+     "page": "بيانات الوثيقة"
+    }
+   ],
+   "gaps": [
+    "جدول الملحق 6 المعدّل غير مقروء. أي تصميم على الحدود الحالية لازم يقرأ الجدول من نسخة نصية رسمية."
+   ],
+   "missing_fields_ar": [
+    "النص نفسه لم يُقرأ",
+    "تفاصيل البنود"
+   ],
+   "depth_ar": "لا شيء — المستند غير مقروء"
+  },
+  {
+   "id": "law48",
+   "n": 5,
+   "group": "egypt",
+   "kind": "تشريع بيئي",
+   "name_ar": "قانون 48 لسنة 1982 في شأن حماية نهر النيل والمجاري المائية من التلوث",
+   "name_en": "Law No. 48 of 1982 on Protection of the Nile and Waterways from Pollution",
+   "abbr": "Law 48/1982",
+   "country_ar": "مصر",
+   "issuer_ar": "وزارة الموارد المائية والري",
+   "issuer_url": "https://www.mwri.gov.eg/?page_id=6271",
+   "scope_ar": "حظر صرف المخلفات في مجاري المياه والترخيص بالصرف وتحليل العينات وسحب الترخيص.",
+   "version_read": "نص القانون، 5 صفحات من موقع الوزارة",
+   "version_note_ar": "الحدود الرقمية للصرف مش في القانون نفسه بل في لائحته (قرار وزاري 8/1982) اللي ما اتقرأتش.",
+   "source_url": "https://www.mwri.gov.eg/wp-content/uploads/2020/01/Law-Nile-48-82.pdf",
+   "source_kind": "نسخة رسمية من موقع الوزارة",
+   "status": "summary",
+   "status_note_ar": "الأحكام والالتزامات مقروءة؛ الحدود العددية للملوثات (mg/l) مش مسجّلة لأنها في اللائحة.",
+   "categories": [
+    {
+     "code": "ART2",
+     "name_ar": "حظر الصرف والإلقاء في مجاري المياه",
+     "points": null,
+     "weight_pct": null,
+     "criteria_count": 1
+    },
+    {
+     "code": "ART3",
+     "name_ar": "تحليل دوري للعينات على نفقة المرخّص له",
+     "points": null,
+     "weight_pct": null,
+     "criteria_count": 1
+    },
+    {
+     "code": "ART4",
+     "name_ar": "شرط وحدات المعالجة قبل التصريح بإقامة المنشأة",
+     "points": null,
+     "weight_pct": null,
+     "criteria_count": 1
+    }
+   ],
+   "categories_note_ar": "",
+   "total_points": null,
+   "rating_levels": [],
+   "levels_note_ar": "",
+   "cost_ar": "لا ينطبق",
+   "cost_note_ar": "",
+   "criteria": [
+    {
+     "code": "المادة 2",
+     "name_ar": "يحظر صرف أو إلقاء مخلفات صلبة أو سائلة أو غازية من العقارات والمحال والمنشآت التجارية والصناعية والسياحية في مجاري المياه",
+     "points": null
+    },
+    {
+     "code": "المادة 3",
+     "name_ar": "تحليل دوري؛ عند المخالفة مهلة 3 أشهر للمعالجة وإلا يُسحب الترخيص ويوقف الصرف",
+     "points": null
+    },
+    {
+     "code": "المادة 4",
+     "name_ar": "لا يُصرّح بإقامة منشآت تصرف في المجاري إلا بوحدات معالجة تعمل فور بدء التشغيل",
+     "points": null
+    }
+   ],
+   "limits": [],
+   "pages": [
+    {
+     "label": "نص قانون 48/1982",
+     "url": "https://www.mwri.gov.eg/wp-content/uploads/2020/01/Law-Nile-48-82.pdf",
+     "page": "المواد 1–4، ص 1–4"
+    },
+    {
+     "label": "صفحة الوزارة عن القانون",
+     "url": "https://www.mwri.gov.eg/?page_id=6271",
+     "page": "فهرس القوانين"
+    }
+   ],
+   "gaps": [
+    "جدول الحدود القصوى للصرف في النيل (لائحة 8/1982) لم يُقرأ."
+   ],
+   "missing_fields_ar": [
+    "نقاط أو أوزان الفئات"
+   ],
+   "depth_ar": "ملخص رسمي أو جزء من المستند؛ الأرقام الناقصة غير مخمّنة"
+  },
+  {
+   "id": "law202",
+   "n": 6,
+   "group": "egypt",
+   "kind": "تشريع بيئي",
+   "name_ar": "قانون تنظيم إدارة المخلفات رقم 202 لسنة 2020",
+   "name_en": "Waste Management Regulation Law No. 202 of 2020",
+   "abbr": "Law 202/2020",
+   "country_ar": "مصر",
+   "issuer_ar": "مجلس النواب ورئيس الجمهورية — جهاز تنظيم إدارة المخلفات",
+   "issuer_url": "https://www.eeaa.gov.eg/Laws/56/index",
+   "scope_ar": "تنظيم دورة المخلفات من التولد للتخلص النهائي: التسلسل الهرمي، الترخيص، الحرق المكشوف، الخلط، الرسوم، العقوبات.",
+   "version_read": "النص الكامل، 86 مادة (نسخة مكتبة قانونية محدّثة حتى 2026)",
+   "version_note_ar": "النص منقول عن الجريدة الرسمية العدد 41 مكرر (ب) في 13 أكتوبر 2020. المادة 4 تنص على إصدار اللائحة خلال ستة أشهر مع استمرار العمل باللوائح السابقة لحين صدورها.",
+   "source_url": "https://alhasswalawfirm.com/law-library/law-202-2020",
+   "source_kind": "نص منشور في مكتبة قانونية",
+   "status": "summary",
+   "status_note_ar": "المواد المسجّلة مقروءة بنصها؛ جدول الرسوم التفصيلي وضوابط الترخيص في اللائحة التنفيذية اللي ما اتقرأتش.",
+   "categories": [
+    {
+     "code": "DEF",
+     "name_ar": "التعريفات والتسلسل الهرمي",
+     "points": null,
+     "weight_pct": null,
+     "criteria_count": 1
+    },
+    {
+     "code": "LIC",
+     "name_ar": "الترخيص لأنشطة الإدارة المتكاملة",
+     "points": null,
+     "weight_pct": null,
+     "criteria_count": 1
+    },
+    {
+     "code": "BAN",
+     "name_ar": "المحظورات: الحرق المكشوف والخلط",
+     "points": null,
+     "weight_pct": null,
+     "criteria_count": 2
+    },
+    {
+     "code": "FEE",
+     "name_ar": "رسم خدمات الإدارة المتكاملة",
+     "points": null,
+     "weight_pct": null,
+     "criteria_count": 1
+    },
+    {
+     "code": "PEN",
+     "name_ar": "العقوبات",
+     "points": null,
+     "weight_pct": null,
+     "criteria_count": 1
+    }
+   ],
+   "categories_note_ar": "",
+   "total_points": null,
+   "rating_levels": [],
+   "levels_note_ar": "",
+   "cost_ar": "لا ينطبق",
+   "cost_note_ar": "",
+   "criteria": [
+    {
+     "code": "تعريف 40",
+     "name_ar": "التسلسل الهرمي: خفض التولد ثم إعادة الاستخدام ثم إعادة التدوير ثم الاسترجاع ثم المعالجة ثم التخلص النهائي",
+     "points": null
+    },
+    {
+     "code": "المادة 20",
+     "name_ar": "يحظر الحرق المكشوف للمخلفات",
+     "points": null
+    },
+    {
+     "code": "المادة 21",
+     "name_ar": "يحظر خلط أي صنف من المخلفات مع غيره إلا بموافقة الجهاز",
+     "points": null
+    },
+    {
+     "code": "المادة 29",
+     "name_ar": "لا يجوز ممارسة أي نشاط إدارة مخلفات غير خطرة دون ترخيص من الجهاز",
+     "points": null
+    },
+    {
+     "code": "المادة 34",
+     "name_ar": "رسم شهري: 2–40 جنيهًا للوحدات السكنية، 30–100 للوحدات التجارية والمهنية، وبما لا يجاوز 5000 جنيه للمنشآت الحكومية والمستشفيات",
+     "points": null
+    },
+    {
+     "code": "المادة 66",
+     "name_ar": "غرامة من 20 ألف إلى 200 ألف جنيه لمخالفة المادتين 18 و19، مع جواز وقف الترخيص من شهر إلى ستة أشهر",
+     "points": null
+    }
+   ],
+   "limits": [],
+   "pages": [
+    {
+     "label": "نص القانون 202/2020 كاملًا",
+     "url": "https://alhasswalawfirm.com/law-library/law-202-2020",
+     "page": "الديباجة، التعريف 40، المواد 18–21 و29 و34 و66"
+    },
+    {
+     "label": "صفحة القانون على موقع جهاز شئون البيئة",
+     "url": "https://www.eeaa.gov.eg/Laws/56/index",
+     "page": "فهرس"
+    }
+   ],
+   "gaps": [
+    "اللائحة التنفيذية ومعايير الممارسة السليمة بيئيًا لم تُقرأ."
+   ],
+   "missing_fields_ar": [
+    "نقاط أو أوزان الفئات"
+   ],
+   "depth_ar": "ملخص رسمي أو جزء من المستند؛ الأرقام الناقصة غير مخمّنة"
+  },
+  {
+   "id": "eia-eeaa",
+   "n": 7,
+   "group": "egypt",
+   "kind": "إجراء تقييم",
+   "name_ar": "نظام تقييم الأثر البيئي المصري: تصنيف أ وب وج",
+   "name_en": "Egyptian EIA screening system, Categories A/B/C",
+   "abbr": "EIA",
+   "country_ar": "مصر",
+   "issuer_ar": "جهاز شئون البيئة (EEAA)",
+   "issuer_url": "https://www.eeaa.gov.eg/Service/67/171/Index",
+   "scope_ar": "فرز المشروعات قبل الترخيص إلى قوائم بيضاء ورمادية وسوداء وتحديد نوع دراسة التقييم ومراجعتها.",
+   "version_read": "دليل معايير ESIA الصادر عن جهاز شئون البيئة (مستند برنامج إدارة المخلفات الصلبة)",
+   "version_note_ar": "المقروء مستند رسمي لجهاز شئون البيئة يوصف آلية الفرز تحت قانون 4/1994 ولائحته. لم أقرأ دليل التقييم العام الكامل ولا جداول المشروعات المصنفة نفسها.",
+   "source_url": "https://www.eeaa.gov.eg/Uploads/Project/Files/20221119135000850.pdf",
+   "source_kind": "مستند رسمي لجهاز شئون البيئة",
+   "status": "summary",
+   "status_note_ar": "آلية الفرز والفئات الثلاث مسجّلة؛ جداول المشروعات ومتطلبات كل فئة التفصيلية لم تُقرأ.",
+   "categories": [
+    {
+     "code": "A",
+     "name_ar": "القائمة البيضاء: أثر بيئي محدود",
+     "points": null,
+     "weight_pct": null,
+     "criteria_count": 1
+    },
+    {
+     "code": "B",
+     "name_ar": "القائمة الرمادية: قد تُحدث أثرًا جوهريًا",
+     "points": null,
+     "weight_pct": null,
+     "criteria_count": 1
+    },
+    {
+     "code": "C",
+     "name_ar": "القائمة السوداء: تقييم أثر بيئي كامل",
+     "points": null,
+     "weight_pct": null,
+     "criteria_count": 1
+    }
+   ],
+   "categories_note_ar": "",
+   "total_points": null,
+   "rating_levels": [],
+   "levels_note_ar": "",
+   "cost_ar": "لم يُتحقق",
+   "cost_note_ar": "",
+   "criteria": [
+    {
+     "code": "فرز",
+     "name_ar": "يُفرز المشروع إلى فئة C أو B أو A قبل الترخيص، والجهة الإدارية توجه صاحب المشروع للفئة الصحيحة",
+     "points": null
+    },
+    {
+     "code": "تقديم",
+     "name_ar": "دراسة التقييم تُقدَّم للجهاز باللغة الرسمية مع نسخة رقمية لدراسات الفئة C",
+     "points": null
+    },
+    {
+     "code": "استكمال",
+     "name_ar": "لمشروعات الفئة B قد يطلب الجهاز دراسة محدودة، ولفئة C دراسات إضافية مثل تقييم المخاطر",
+     "points": null
+    }
+   ],
+   "limits": [],
+   "pages": [
+    {
+     "label": "دليل معايير ESIA لجهاز شئون البيئة",
+     "url": "https://www.eeaa.gov.eg/Uploads/Project/Files/20221119135000850.pdf",
+     "page": "قسم الفرز والتصنيف A/B/C"
+    },
+    {
+     "label": "صفحة تقييم التأثير البيئي",
+     "url": "https://www.eeaa.gov.eg/Service/67/171/Index",
+     "page": "الصفحة التعريفية"
+    }
+   ],
+   "gaps": [
+    "جداول المشروعات المصنفة ومتطلبات الدراسة لكل فئة لم تُقرأ.",
+    "لا يوجد في المصدر المقروء رقم لمدة المراجعة أو رسوم التقييم."
+   ],
+   "missing_fields_ar": [
+    "رسوم التسجيل/الشهادة",
+    "نقاط أو أوزان الفئات"
+   ],
+   "depth_ar": "ملخص رسمي أو جزء من المستند؛ الأرقام الناقصة غير مخمّنة"
+  },
+  {
+   "id": "leed",
+   "n": 8,
+   "group": "intl",
+   "kind": "نظام تقييم مبانٍ",
+   "name_ar": "الريادة في تصميم الطاقة والبيئة",
+   "name_en": "Leadership in Energy and Environmental Design",
+   "abbr": "LEED v4.1 BD+C",
+   "country_ar": "الولايات المتحدة (يُطبَّق عالميًا)",
+   "issuer_ar": "مجلس المباني الخضراء الأمريكي (USGBC) — التحقق من طرف ثالث بواسطة GBCI",
+   "issuer_url": "https://www.usgbc.org/leed/how-leed-works",
+   "scope_ar": "تقييم تصميم وإنشاء المباني الجديدة والتجديدات الكبرى (BD+C) بأنواعه: New Construction وCore and Shell وSchools وRetail وData Centers وWarehouses وHospitality وHealthcare.",
+   "version_read": "LEED v4.1 BD+C (دليل 25 يوليو 2019) + صفحة «كيف يعمل LEED» الحالية",
+   "version_note_ar": "النسخة الأحدث المعلنة على موقع USGBC وقت القراءة هي LEED v5، وv4 وv4.1 لسه مفتوحين للتسجيل حتى 30 يونيو 2027. النسخة اللي اتقرأ تفاصيلها هي v4.1.",
+   "source_url": "https://www.usgbc.org/sites/default/files/2021-03/LEED%20v4.1%20BDC%20190725_clean.pdf",
+   "source_kind": "دليل رسمي (PDF) + صفحة رسمية",
+   "status": "summary",
+   "status_note_ar": "المجموع 110 نقطة والمستويات (40/50/60/80) مؤكدان من الصفحة الرسمية. توزيع النقاط على الفئات مأخوذ من قائمة مشروع LEED v4 BD+C New Construction الرسمية (نفس هيكل الـ110 نقطة) لأن كارت v4.1 لم يُحمَّل — التوزيع نفسه متسق مع ترتيب الكريدت في دليل v4.1 لكنه لم يُتحقق من كارت v4.1.",
+   "categories": [
+    {
+     "code": "IP",
+     "name_ar": "العملية التكاملية",
+     "name_en": "Integrative Process",
+     "points": 1,
+     "weight_pct": null,
+     "criteria_count": 1
+    },
+    {
+     "code": "LT",
+     "name_ar": "الموقع والنقل",
+     "name_en": "Location and Transportation",
+     "points": 16,
+     "weight_pct": null,
+     "criteria_count": 8
+    },
+    {
+     "code": "SS",
+     "name_ar": "المواقع المستدامة",
+     "name_en": "Sustainable Sites",
+     "points": 10,
+     "weight_pct": null,
+     "criteria_count": 7
+    },
+    {
+     "code": "WE",
+     "name_ar": "كفاءة المياه",
+     "name_en": "Water Efficiency",
+     "points": 11,
+     "weight_pct": null,
+     "criteria_count": 4
+    },
+    {
+     "code": "EA",
+     "name_ar": "الطاقة والغلاف الجوي",
+     "name_en": "Energy and Atmosphere",
+     "points": 33,
+     "weight_pct": null,
+     "criteria_count": 7
+    },
+    {
+     "code": "MR",
+     "name_ar": "المواد والموارد",
+     "name_en": "Materials and Resources",
+     "points": 13,
+     "weight_pct": null,
+     "criteria_count": 5
+    },
+    {
+     "code": "EQ",
+     "name_ar": "جودة البيئة الداخلية",
+     "name_en": "Indoor Environmental Quality",
+     "points": 16,
+     "weight_pct": null,
+     "criteria_count": 9
+    },
+    {
+     "code": "IN",
+     "name_ar": "الابتكار",
+     "name_en": "Innovation",
+     "points": 6,
+     "weight_pct": null,
+     "criteria_count": 2
+    },
+    {
+     "code": "RP",
+     "name_ar": "الأولوية الإقليمية",
+     "name_en": "Regional Priority",
+     "points": 4,
+     "weight_pct": null,
+     "criteria_count": 1
+    }
+   ],
+   "categories_note_ar": "المجموع 110 نقطة. النسب المئوية مش مطبوعة في القائمة، فمسجّلة كـ«—» بدل حسابها.",
+   "total_points": 110,
+   "rating_levels": [
+    {
+     "name_ar": "معتمد",
+     "name_en": "Certified",
+     "threshold_ar": "40–49 نقطة"
+    },
+    {
+     "name_ar": "فضي",
+     "name_en": "Silver",
+     "threshold_ar": "50–59 نقطة"
+    },
+    {
+     "name_ar": "ذهبي",
+     "name_en": "Gold",
+     "threshold_ar": "60–79 نقطة"
+    },
+    {
+     "name_ar": "بلاتيني",
+     "name_en": "Platinum",
+     "threshold_ar": "80 نقطة وأكثر (حتى 110)"
+    }
+   ],
+   "levels_note_ar": "من صفحة USGBC الرسمية: أربعة مستويات من 110 نقطة. الالتزام يبدأ بالمترتبات الإلزامية (Prerequisites) قبل أي نقطة.",
+   "cost_ar": "لم يُتحقق",
+   "cost_note_ar": "رسوم التسجيل والمراجعة على صفحة أسعار منفصلة لم تُقرأ.",
+   "criteria": [
+    {
+     "code": "EA Prerequisite",
+     "name_ar": "الحد الأدنى لأداء الطاقة — أساس التحقق من تحسين الأداء (v4.1 يقارن بالمعيار ASHRAE 90.1-2016 حسب صفحة v4.1 الرسمية)",
+     "points": null
+    },
+    {
+     "code": "EA Credit",
+     "name_ar": "تحسين أداء الطاقة: أعلى كريدت في النظام (18 نقطة في v4) بمقياس تكلفة الطاقة والانبعاثات معًا في v4.1",
+     "points": 18
+    },
+    {
+     "code": "EQ Credit",
+     "name_ar": "المواد منخفضة الانبعاثات",
+     "points": 3
+    },
+    {
+     "code": "WE Credit",
+     "name_ar": "تقليل مياه الشرب الداخلية",
+     "points": 6
+    },
+    {
+     "code": "MR Credit",
+     "name_ar": "تقليل الأثر البيئي لدورة حياة المبنى",
+     "points": 5
+    }
+   ],
+   "limits": [],
+   "pages": [
+    {
+     "label": "دليل LEED v4.1 BD+C",
+     "url": "https://www.usgbc.org/sites/default/files/2021-03/LEED%20v4.1%20BDC%20190725_clean.pdf",
+     "page": "فهرس الكريدت والنقاط، صفحات 1–166"
+    },
+    {
+     "label": "كيف يعمل LEED: 110 نقطة والمستويات",
+     "url": "https://www.usgbc.org/leed/how-leed-works",
+     "page": "قسم «أربعة مستويات»"
+    },
+    {
+     "label": "صفحة LEED v4.1 الرسمية: ترقية إلى ASHRAE 90.1-2016",
+     "url": "https://www.usgbc.org/leed/v41",
+     "page": "قسم Updates"
+    },
+    {
+     "label": "قائمة مشروع LEED v4 BD+C New Construction (توزيع نقاط الفئات)",
+     "url": "https://newarkde.gov/DocumentCenter/View/11617",
+     "page": "جدول الفئات: 1/16/10/11/33/13/16/6/4 والمجموع 110"
+    }
+   ],
+   "gaps": [
+    "توزيع النقاط على الفئات لم يُتحقق من كارت v4.1 نفسه.",
+    "رسوم الشهادة لم تُقرأ.",
+    "LEED v5 لم يُقرأ إطلاقًا — مذكور كنسخة أحدث فقط."
+   ],
+   "missing_fields_ar": [
+    "رسوم التسجيل/الشهادة"
+   ],
+   "depth_ar": "ملخص رسمي أو جزء من المستند؛ الأرقام الناقصة غير مخمّنة"
+  },
+  {
+   "id": "breeam",
+   "n": 9,
+   "group": "intl",
+   "kind": "نظام تقييم مبانٍ",
+   "name_ar": "طريقة تقييم الأبحاث البيئية للمباني — الإنشاء الجديد بالمملكة المتحدة",
+   "name_en": "BREEAM UK New Construction",
+   "abbr": "BREEAM UK NC v6.1",
+   "country_ar": "المملكة المتحدة (يُطبَّق عالميًا)",
+   "issuer_ar": "BRE (مؤسسة أبحاث البناء)",
+   "issuer_url": "https://breeam.com",
+   "scope_ar": "تقييم المباني غير السكنية الجديدة، بأربعة أنواع تقييم: fully fitted وsimple building وshell and core وshell only — ولكل نوع أوزان مختلفة.",
+   "version_read": "BREEAM UK New Construction Version 6.1 — Technical Manual 6.1.2 بتاريخ 29/11/2024 (SD5079)",
+   "version_note_ar": "الدليل الفني الكامل مقروء (421 صفحة). الأوزان والمستويات من الجداول 2.3 و2.4 و2.5.",
+   "source_url": "https://files.bregroup.com/breeam/technicalmanuals/sd/uk-new-construction-version-6/content/resources/output/pdf/sd5079-breeam-uk-new-construction-version-6.pdf",
+   "source_kind": "دليل فني رسمي (PDF)",
+   "status": "standard",
+   "status_note_ar": "أوزان الفئات والمستويات والحدود الدنيا مقروءة. تفاصيل كل كريدت (assessment issue) مش مسجّلة بالكامل — الحقول دي متعمدة تكون فاضية بدل ما تُخمّن.",
+   "categories": [
+    {
+     "code": "Man",
+     "name_ar": "الإدارة",
+     "name_en": "Management",
+     "points": null,
+     "weight_pct": 11,
+     "criteria_count": null
+    },
+    {
+     "code": "H&W",
+     "name_ar": "الصحة والرفاهية",
+     "name_en": "Health and Wellbeing",
+     "points": null,
+     "weight_pct": 14,
+     "criteria_count": null
+    },
+    {
+     "code": "Ene",
+     "name_ar": "الطاقة",
+     "name_en": "Energy",
+     "points": null,
+     "weight_pct": 16,
+     "criteria_count": null
+    },
+    {
+     "code": "Tra",
+     "name_ar": "النقل",
+     "name_en": "Transport",
+     "points": null,
+     "weight_pct": 10,
+     "criteria_count": null
+    },
+    {
+     "code": "Wat",
+     "name_ar": "المياه",
+     "name_en": "Water",
+     "points": null,
+     "weight_pct": 7,
+     "criteria_count": null
+    },
+    {
+     "code": "Mat",
+     "name_ar": "المواد",
+     "name_en": "Materials",
+     "points": null,
+     "weight_pct": 15,
+     "criteria_count": null
+    },
+    {
+     "code": "Wst",
+     "name_ar": "المخلفات",
+     "name_en": "Waste",
+     "points": null,
+     "weight_pct": 6,
+     "criteria_count": null
+    },
+    {
+     "code": "LE",
+     "name_ar": "استخدام الأرض والبيئة",
+     "name_en": "Land Use and Ecology",
+     "points": null,
+     "weight_pct": 13,
+     "criteria_count": null
+    },
+    {
+     "code": "Pol",
+     "name_ar": "التلوث",
+     "name_en": "Pollution",
+     "points": null,
+     "weight_pct": 8,
+     "criteria_count": null
+    },
+    {
+     "code": "Inn",
+     "name_ar": "الابتكار (إضافي)",
+     "name_en": "Innovation (additional)",
+     "points": null,
+     "weight_pct": 10,
+     "criteria_count": null
+    }
+   ],
+   "categories_note_ar": "الأوزان المذكورة لنوع التقييم fully fitted (المجموع 100%). الأنواع التانية: simple building (7.5/16.5/11.5/11.5/7.5/17.5/7/15/6)، shell and core (11/8/14/11.5/7/17.5/7/15/9)، shell only (12/7/9.5/14.5/2/22/8/19/6). الابتكار 10% إضافية في كل الأنواع.",
+   "total_points": null,
+   "rating_levels": [
+    {
+     "name_ar": "متميّز",
+     "name_en": "Outstanding",
+     "threshold_ar": "≥ 85%"
+    },
+    {
+     "name_ar": "ممتاز",
+     "name_en": "Excellent",
+     "threshold_ar": "≥ 70%"
+    },
+    {
+     "name_ar": "جيد جدًا",
+     "name_en": "Very Good",
+     "threshold_ar": "≥ 55%"
+    },
+    {
+     "name_ar": "جيد",
+     "name_en": "Good",
+     "threshold_ar": "≥ 45%"
+    },
+    {
+     "name_ar": "مقبول",
+     "name_en": "Pass",
+     "threshold_ar": "≥ 30%"
+    },
+    {
+     "name_ar": "غير مصنّف",
+     "name_en": "Unclassified",
+     "threshold_ar": "أقل من 30%"
+    }
+   ],
+   "levels_note_ar": "الجدول 2.3 من الدليل. المستوى مش نسبة فقط: كل مستوى له حد أدنى إلزامي في كريدتات محددة (الجدول 2.5)، فممكن مشروع يوصل النسبة ويسقط في الحد الأدنى.",
+   "cost_ar": "لم يُتحقق",
+   "cost_note_ar": "رسوم التسجيل والشهادة على موقع BRE ولم تُقرأ.",
+   "criteria": [
+    {
+     "code": "الجدول 2.5",
+     "name_ar": "حدود دنيا إلزامية لكل مستوى، مثال: Man 03 يحتاج كريدت واحد لـExcellent وكريدتين لـOutstanding، وMan 04 يحتاج كريدت من Very Good",
+     "points": null
+    }
+   ],
+   "limits": [],
+   "pages": [
+    {
+     "label": "BREEAM UK NC v6.1 — الدليل الفني",
+     "url": "https://files.bregroup.com/breeam/technicalmanuals/sd/uk-new-construction-version-6/content/resources/output/pdf/sd5079-breeam-uk-new-construction-version-6.pdf",
+     "page": "جدول 2.3 ص 33؛ جدول 2.4 ص 34؛ جدول 2.5 ص 35"
+    }
+   ],
+   "gaps": [
+    "عدد الكريدتات في كل فئة لم يُقرأ بالكامل.",
+    "رسوم الشهادة غير مقروءة."
+   ],
+   "missing_fields_ar": [
+    "رسوم التسجيل/الشهادة"
+   ],
+   "depth_ar": "الفئات والأوزان/النقاط ومستويات التقييم من المستند؛ تفاصيل البنود جزئية"
+  },
+  {
+   "id": "edge",
+   "n": 10,
+   "group": "intl",
+   "kind": "نظام تقييم مبانٍ",
+   "name_ar": "التميّز في التصميم لتحقيق الكفاءة",
+   "name_en": "Excellence in Design for Greater Efficiencies",
+   "abbr": "EDGE",
+   "country_ar": "عالمي (مؤسسة التمويل الدولية IFC — مجموعة البنك الدولي)",
+   "issuer_ar": "مؤسسة التمويل الدولية (IFC)",
+   "issuer_url": "https://edgebuildings.com/about/about-edge/",
+   "scope_ar": "تقييم كفاءة الموارد في المباني: الطاقة والمياه والطاقة المدمجة في المواد، بمقارنة مع حالة أساس (base case) لكل نوع مبنى ومناخ.",
+   "version_read": "EDGE User Guide, Part 1 — Building Certification Guidance, Version 3 (إصدار 1 ديسمبر 2024، آخر تحديث 15 سبتمبر 2026)",
+   "version_note_ar": "الدليل الرسمي (52 صفحة) مقروء. النظام بيقيس نسبة التوفير لا نقاط مرجّحة.",
+   "source_url": "https://edgebuildings.com/wp-content/uploads/2024/12/Part-1-EDGE-Building-Certification-Guidance-Rev-1.pdf",
+   "source_kind": "دليل رسمي (PDF)",
+   "status": "standard",
+   "status_note_ar": "حدود الشهادة والمستويات مقروءة. النظام مش بنظام نقاط ولا أوزان، فالفئات تلاتة متساوية في الحد الأدنى المطلوب، والوزن مش منشور.",
+   "categories": [
+    {
+     "code": "ENE",
+     "name_ar": "الطاقة",
+     "name_en": "Energy",
+     "points": null,
+     "weight_pct": null,
+     "criteria_count": 1
+    },
+    {
+     "code": "WAT",
+     "name_ar": "المياه",
+     "name_en": "Water",
+     "points": null,
+     "weight_pct": null,
+     "criteria_count": 1
+    },
+    {
+     "code": "MAT",
+     "name_ar": "الطاقة المدمجة في المواد",
+     "name_en": "Embodied energy in materials",
+     "points": null,
+     "weight_pct": null,
+     "criteria_count": 1
+    }
+   ],
+   "categories_note_ar": "ثلاث فئات فقط، وكل واحدة بحد أدنى 20% توفير مقارنة بالحالة الأساس. الأوزان غير منشورة في الدليل المقروء.",
+   "total_points": null,
+   "rating_levels": [
+    {
+     "name_ar": "EDGE معتمد",
+     "name_en": "EDGE Certified",
+     "threshold_ar": "توفير 20% على الأقل في الطاقة والمياه والطاقة المدمجة في المواد"
+    },
+    {
+     "name_ar": "EDGE متقدم",
+     "name_en": "EDGE Advanced",
+     "threshold_ar": "توفير 40% أو أكثر في الطاقة، مع 20% على الأقل في المياه والمواد"
+    },
+    {
+     "name_ar": "EDGE صفر كربون",
+     "name_en": "EDGE Zero Carbon",
+     "threshold_ar": "صافي انبعاثات صفرية مع خطة إزالة كربون معتمدة"
+    }
+   ],
+   "levels_note_ar": "من قسم EDGE Certification Guidance. الشهادة تُمنح مرة واحدة ولا تحتاج تجديدًا. لمراكز البيانات في المرحلة التجريبية: 20% مياه وطاقة مدمجة، وPUE أفضل بـ20% من الأساس.",
+   "cost_ar": "لم يُتحقق",
+   "cost_note_ar": "الدليل بيذكر أن الشهادة نفسها لا تتطلب رسومًا إضافية بعد التسجيل، لكن رسوم التسجيل/البرنامج مش مسجّلة من مستند مقروء.",
+   "criteria": [
+    {
+     "code": "ENE",
+     "name_ar": "توفير الطاقة مقابل الحالة الأساس المحسوبة في تطبيق EDGE لكل نوع مبنى ومناخ",
+     "points": null
+    },
+    {
+     "code": "WAT",
+     "name_ar": "توفير المياه مقابل الحالة الأساس",
+     "points": null
+    },
+    {
+     "code": "MAT",
+     "name_ar": "توفير الطاقة المدمجة في المواد مقابل الحالة الأساس",
+     "points": null
+    }
+   ],
+   "limits": [],
+   "pages": [
+    {
+     "label": "EDGE User Guide Part 1 — Version 3",
+     "url": "https://edgebuildings.com/wp-content/uploads/2024/12/Part-1-EDGE-Building-Certification-Guidance-Rev-1.pdf",
+     "page": "ص 7 (المجالات الثلاثة)؛ ص 9 (Advanced وZero Carbon)؛ ص 29 (مراكز البيانات)"
+    }
+   ],
+   "gaps": [
+    "الأوزان النسبية للفئات الثلاث غير منشورة في الدليل المقروء.",
+    "رسوم التسجيل غير مقروءة."
+   ],
+   "missing_fields_ar": [
+    "رسوم التسجيل/الشهادة",
+    "نقاط أو أوزان الفئات"
+   ],
+   "depth_ar": "الفئات والأوزان/النقاط ومستويات التقييم من المستند؛ تفاصيل البنود جزئية"
+  },
+  {
+   "id": "greenglobes",
+   "n": 11,
+   "group": "intl",
+   "kind": "نظام تقييم مبانٍ",
+   "name_ar": "الكرة الأرضية الخضراء — التصميم والإنشاء الجديد",
+   "name_en": "Green Globes for New Construction",
+   "abbr": "ANSI/GBI 01-2021",
+   "country_ar": "الولايات المتحدة وكندا",
+   "issuer_ar": "مبادرة المباني الخضراء (GBI)",
+   "issuer_url": "https://thegbi.org",
+   "scope_ar": "تقييم التصميم والإنشاء الجديد والتجديدات الكبرى للمباني التجارية وغير السكنية، مع معالجة «غير المنطبق» بإسقاطه من المقام.",
+   "version_read": "ANSI/GBI 01-2021 — Green Globes Assessment Protocol for Design, New Construction and Major Renovations",
+   "version_note_ar": "المستند المعياري المعتمد كمعيار أمريكي قومي، 90 صفحة، مقروء.",
+   "source_url": "https://thegbi.org/wp-content/uploads/2023/01/ANSI-GBI_01-2021_Publication_Green_Globes_Assessment_for_Design_NC_and_Major_Renovations_FINAL_-_11-1021.pdf",
+   "source_kind": "معيار رسمي معتمد (PDF)",
+   "status": "standard",
+   "status_note_ar": "توزيع الـ1000 نقطة وحد الـ35% مقروءان. حدود مستويات الكرات الأربع مش مطبوعة في المعيار نفسه (المعيار بيحيل لموقع GBI)، فمسجّلة كـ«لم يُتحقق».",
+   "categories": [
+    {
+     "code": "PM",
+     "name_ar": "إدارة المشروع",
+     "name_en": "Project Management",
+     "points": 100,
+     "weight_pct": 10,
+     "criteria_count": null
+    },
+    {
+     "code": "SITE",
+     "name_ar": "الموقع",
+     "name_en": "Site",
+     "points": 150,
+     "weight_pct": 15,
+     "criteria_count": null
+    },
+    {
+     "code": "ENE",
+     "name_ar": "الطاقة",
+     "name_en": "Energy",
+     "points": 260,
+     "weight_pct": 26,
+     "criteria_count": null
+    },
+    {
+     "code": "WAT",
+     "name_ar": "كفاءة المياه",
+     "name_en": "Water Efficiency",
+     "points": 190,
+     "weight_pct": 19,
+     "criteria_count": null
+    },
+    {
+     "code": "MAT",
+     "name_ar": "المواد",
+     "name_en": "Materials",
+     "points": 150,
+     "weight_pct": 15,
+     "criteria_count": null
+    },
+    {
+     "code": "IEQ",
+     "name_ar": "البيئة الداخلية",
+     "name_en": "Indoor Environment",
+     "points": 150,
+     "weight_pct": 15,
+     "criteria_count": null
+    }
+   ],
+   "categories_note_ar": "مجموع 1000 نقطة. النسب محسوبة من النقاط المطبوعة (قسمة على 1000) وهي مسجّلة كاشتقاق لا كنص منشور.",
+   "total_points": 1000,
+   "rating_levels": [
+    {
+     "name_ar": "كرة واحدة (الحد الأدنى للشهادة)",
+     "name_en": "One Green Globes",
+     "threshold_ar": "35% من النقاط المنطبقة على الأقل"
+    },
+    {
+     "name_ar": "كرتان",
+     "name_en": "Two Green Globes",
+     "threshold_ar": "لم يُتحقق"
+    },
+    {
+     "name_ar": "ثلاث كرات",
+     "name_en": "Three Green Globes",
+     "threshold_ar": "لم يُتحقق"
+    },
+    {
+     "name_ar": "أربع كرات",
+     "name_en": "Four Green Globes",
+     "threshold_ar": "لم يُتحقق"
+    }
+   ],
+   "levels_note_ar": "المعيار ينص صراحة على 35% كحد أدنى للشهادة، ويذكر المستويات الأربعة بالاسم دون حدود رقمية. الحدود الرقمية للكرات 2 و3 و4 لازم تُقرأ من موقع GBI.",
+   "cost_ar": "لم يُتحقق",
+   "cost_note_ar": "",
+   "criteria": [
+    {
+     "code": "الحد الأدنى",
+     "name_ar": "لكل مشروع: استيفاء اشتراطات الجهة القضائية + 35% من النقاط المنطبقة + تحقق طرف ثالث من GBI",
+     "points": null
+    }
+   ],
+   "limits": [],
+   "pages": [
+    {
+     "label": "ANSI/GBI 01-2021 — المعيار",
+     "url": "https://thegbi.org/wp-content/uploads/2023/01/ANSI-GBI_01-2021_Publication_Green_Globes_Assessment_for_Design_NC_and_Major_Renovations_FINAL_-_11-1021.pdf",
+     "page": "ص 4 (توزيع الـ1000 نقطة)؛ ص 5 (الحد الأدنى 35%)"
+    }
+   ],
+   "gaps": [
+    "حدود مستويات الكرات 2 و3 و4 لم تُقرأ.",
+    "عدد الكريدتات لكل فئة لم يُقرأ.",
+    "رسوم الشهادة لم تُقرأ."
+   ],
+   "missing_fields_ar": [
+    "رسوم التسجيل/الشهادة",
+    "حدود بعض المستويات"
+   ],
+   "depth_ar": "الفئات والأوزان/النقاط ومستويات التقييم من المستند؛ تفاصيل البنود جزئية"
+  },
+  {
+   "id": "well",
+   "n": 12,
+   "group": "intl",
+   "kind": "نظام تقييم مبانٍ",
+   "name_ar": "معيار WELL للمباني — الصحة والرفاهية",
+   "name_en": "WELL Building Standard v2",
+   "abbr": "WELL v2",
+   "country_ar": "الولايات المتحدة (يُطبَّق عالميًا)",
+   "issuer_ar": "معهد WELL الدولي (IWBI)",
+   "issuer_url": "https://standard.wellcertified.com/v2/well-certification",
+   "scope_ar": "تقييم صحة ورفاهية شاغلي المبنى في عشرة مفاهيم، بأكثر من 120 خاصية بين اشتراطات إلزامية (Preconditions) وتحسينات اختيارية (Optimizations) تُمنح نقاطًا.",
+   "version_read": "WELL v2 — صفحة الشهادة الرسمية وصفحة نظرة عامة على الشهادة (تحديث حديث)",
+   "version_note_ar": "الصفحتان الرسميتان مقروءتان. مكتبة الخصائص الكاملة (Feature Library) لم تُقرأ خاصية بخاصية، فتفاصيل كل خاصية مش مسجّلة.",
+   "source_url": "https://support.wellcertified.com/hc/en-us/articles/25650185551383-WELL-Certification-overview",
+   "source_kind": "صفحة رسمية",
+   "status": "summary",
+   "status_note_ar": "المفاهيم العشرة والمستويات ونقاطها مقروءة. أوزان المفاهيم غير منشورة (النظام بيعدّ نقاط التحسينات بالتساوي)، وتفاصيل الخصائص مش مسجّلة.",
+   "categories": [
+    {
+     "code": "AIR",
+     "name_ar": "الهواء",
+     "name_en": "Air",
+     "points": null,
+     "weight_pct": null,
+     "criteria_count": null
+    },
+    {
+     "code": "WAT",
+     "name_ar": "المياه",
+     "name_en": "Water",
+     "points": null,
+     "weight_pct": null,
+     "criteria_count": null
+    },
+    {
+     "code": "NOU",
+     "name_ar": "التغذية",
+     "name_en": "Nourishment",
+     "points": null,
+     "weight_pct": null,
+     "criteria_count": null
+    },
+    {
+     "code": "LIG",
+     "name_ar": "الإضاءة",
+     "name_en": "Light",
+     "points": null,
+     "weight_pct": null,
+     "criteria_count": null
+    },
+    {
+     "code": "MOV",
+     "name_ar": "الحركة",
+     "name_en": "Movement",
+     "points": null,
+     "weight_pct": null,
+     "criteria_count": null
+    },
+    {
+     "code": "THE",
+     "name_ar": "الراحة الحرارية",
+     "name_en": "Thermal Comfort",
+     "points": null,
+     "weight_pct": null,
+     "criteria_count": null
+    },
+    {
+     "code": "SND",
+     "name_ar": "الصوت",
+     "name_en": "Sound",
+     "points": null,
+     "weight_pct": null,
+     "criteria_count": null
+    },
+    {
+     "code": "MAT",
+     "name_ar": "المواد",
+     "name_en": "Materials",
+     "points": null,
+     "weight_pct": null,
+     "criteria_count": null
+    },
+    {
+     "code": "MIN",
+     "name_ar": "العقل",
+     "name_en": "Mind",
+     "points": null,
+     "weight_pct": null,
+     "criteria_count": null
+    },
+    {
+     "code": "COM",
+     "name_ar": "المجتمع",
+     "name_en": "Community",
+     "points": null,
+     "weight_pct": null,
+     "criteria_count": null
+    }
+   ],
+   "categories_note_ar": "عشرة مفاهيم بأكثر من 120 خاصية. لا أوزان منشورة: كل التحسينات متساوية في الوزن، والاشتراطات الإلزامية بلا نقاط.",
+   "total_points": null,
+   "rating_levels": [
+    {
+     "name_ar": "برونزي",
+     "name_en": "WELL Bronze",
+     "threshold_ar": "40 نقطة، بلا حد أدنى لكل مفهوم"
+    },
+    {
+     "name_ar": "فضي",
+     "name_en": "WELL Silver",
+     "threshold_ar": "50 نقطة، ونقطة واحدة على الأقل في كل مفهوم"
+    },
+    {
+     "name_ar": "ذهبي",
+     "name_en": "WELL Gold",
+     "threshold_ar": "60 نقطة، ونقطتان على الأقل في كل مفهوم"
+    },
+    {
+     "name_ar": "بلاتيني",
+     "name_en": "WELL Platinum",
+     "threshold_ar": "80 نقطة، وثلاث نقاط على الأقل في كل مفهوم"
+    }
+   ],
+   "levels_note_ar": "من صفحة نظرة عامة على شهادة WELL. لازم استيفاء كل الاشتراطات الإلزامية قبل أي مستوى. إعادة الاعتماد كل ثلاث سنوات.",
+   "cost_ar": "لم يُتحقق",
+   "cost_note_ar": "",
+   "criteria": [
+    {
+     "code": "Preconditions",
+     "name_ar": "اشتراطات إلزامية في كل مفهوم، لا تمنح نقاطًا، وفشل أي منها في مفهوم يمنع الشهادة",
+     "points": 0
+    },
+    {
+     "code": "Optimizations",
+     "name_ar": "تحسينات اختيارية، كل واحدة تمنح نقاطًا بالتساوي، والمشروع يختار ما يناسب أهدافه",
+     "points": null
+    }
+   ],
+   "limits": [],
+   "pages": [
+    {
+     "label": "نظرة عامة على شهادة WELL",
+     "url": "https://support.wellcertified.com/hc/en-us/articles/25650185551383-WELL-Certification-overview",
+     "page": "قسم مستويات الشهادة"
+    },
+    {
+     "label": "صفحة شهادة WELL v2",
+     "url": "https://standard.wellcertified.com/v2/well-certification",
+     "page": "قسم التقييم وإعادة الاعتماد"
+    }
+   ],
+   "gaps": [
+    "تفاصيل الخصائص (Feature Library) لم تُقرأ.",
+    "رسوم الشهادة لم تُقرأ."
+   ],
+   "missing_fields_ar": [
+    "رسوم التسجيل/الشهادة",
+    "نقاط أو أوزان الفئات"
+   ],
+   "depth_ar": "ملخص رسمي أو جزء من المستند؛ الأرقام الناقصة غير مخمّنة"
+  },
+  {
+   "id": "dgnb",
+   "n": 13,
+   "group": "intl",
+   "kind": "نظام تقييم مبانٍ",
+   "name_ar": "مجلس البناء المستدام الألماني — المباني الجديدة",
+   "name_en": "DGNB System for New Construction, Buildings",
+   "abbr": "DGNB 2023",
+   "country_ar": "ألمانيا (يُطبَّق دوليًا بنسخة منفصلة)",
+   "issuer_ar": "مجلس البناء المستدام الألماني (DGNB)",
+   "issuer_url": "https://www.dgnb.de/en/certification/buildings/new-construction",
+   "scope_ar": "تقييم أداء المبنى الكلي عبر ستة مجالات موضوعية و28 معيارًا، بمنهجية تقييم أداء لا تقييم إجراءات.",
+   "version_read": "DGNB System New Construction, Buildings — Version 2023 (وصف المنهجية على الموقع الرسمي)",
+   "version_note_ar": "المقروء هو صفحة المنهجية الرسمية اللي بتوصف المجالات الستة وأوزانها وعدد المعايير. كتالوج المعايير نفسه (PDF) لم يُقرأ، ونسخة 2023.2 هي الإلزامية داخل ألمانيا.",
+   "source_url": "https://www.dgnb.de/en/certification/buildings/new-construction",
+   "source_kind": "صفحة رسمية",
+   "status": "summary",
+   "status_note_ar": "الأوزان الستة وعدد المعايير مقروءة من الموقع. أوزان المعايير الفرعية ومستويات الشهادة مش مسجّلة.",
+   "categories": [
+    {
+     "code": "ENV",
+     "name_ar": "الجودة البيئية",
+     "name_en": "Environmental quality",
+     "points": null,
+     "weight_pct": 25,
+     "criteria_count": 6
+    },
+    {
+     "code": "ECO",
+     "name_ar": "الجودة الاقتصادية",
+     "name_en": "Economic quality",
+     "points": null,
+     "weight_pct": 25,
+     "criteria_count": 4
+    },
+    {
+     "code": "SOC",
+     "name_ar": "الجودة الاجتماعية الثقافية والوظيفية",
+     "name_en": "Socio-cultural and functional quality",
+     "points": null,
+     "weight_pct": 25,
+     "criteria_count": 6
+    },
+    {
+     "code": "TEC",
+     "name_ar": "الجودة التقنية",
+     "name_en": "Technical quality",
+     "points": null,
+     "weight_pct": 10,
+     "criteria_count": 4
+    },
+    {
+     "code": "PRO",
+     "name_ar": "جودة العملية",
+     "name_en": "Process quality",
+     "points": null,
+     "weight_pct": 10,
+     "criteria_count": 5
+    },
+    {
+     "code": "SITE",
+     "name_ar": "جودة الموقع",
+     "name_en": "Site quality",
+     "points": null,
+     "weight_pct": 5,
+     "criteria_count": 3
+    }
+   ],
+   "categories_note_ar": "المجموع 100% و28 معيارًا: 25% لكل من البيئي والاقتصادي والاجتماعي، و10% للتقني و10% للعملية و5% للموقع. أوزان المعايير الفرعية بتختلف حسب السكيم.",
+   "total_points": null,
+   "rating_levels": [
+    {
+     "name_ar": "بلاتيني / ذهبي / فضي / برونزي",
+     "name_en": "Platinum / Gold / Silver / Bronze",
+     "threshold_ar": "لم يُتحقق"
+    }
+   ],
+   "levels_note_ar": "الموقع الرسمي المقروء مش بيطبع حدود النسب للمستويات. المسجّل هنا أسماء المستويات فقط، والحدود الرقمية محتاجة تُقرأ من صفحة «الجائزة» أو كتالوج المعايير.",
+   "cost_ar": "لم يُتحقق",
+   "cost_note_ar": "",
+   "criteria": [],
+   "limits": [],
+   "pages": [
+    {
+     "label": "DGNB — منهجية المباني الجديدة",
+     "url": "https://www.dgnb.de/en/certification/buildings/new-construction",
+     "page": "قسم Certification criteria: المجالات الستة وأوزانها وعدد المعايير"
+    }
+   ],
+   "gaps": [
+    "حدود مستويات الشهادة الرقمية لم تُقرأ.",
+    "أوزان المعايير الفرعية لم تُقرأ.",
+    "رسوم الشهادة لم تُقرأ."
+   ],
+   "missing_fields_ar": [
+    "رسوم التسجيل/الشهادة",
+    "حدود بعض المستويات",
+    "تفاصيل البنود"
+   ],
+   "depth_ar": "ملخص رسمي أو جزء من المستند؛ الأرقام الناقصة غير مخمّنة"
+  },
+  {
+   "id": "casbee",
+   "n": 14,
+   "group": "intl",
+   "kind": "نظام تقييم مبانٍ",
+   "name_ar": "نظام تقييم الأداء البيئي الشامل للمباني — اليابان",
+   "name_en": "Comprehensive Assessment System for Built Environment Efficiency",
+   "abbr": "CASBEE BD (NC) 2024",
+   "country_ar": "اليابان",
+   "issuer_ar": "معهد بحوث البناء الياباني (IBECs) بالتعاون مع جمعية البناء المستدام اليابانية (JSBC)",
+   "issuer_url": "https://www.ibecs.or.jp/CASBEE/english/index.htm",
+   "scope_ar": "تقييم كفاءة البيئة المبنية BEE = جودة البيئة الداخلية Q ÷ الحمل البيئي L، عبر فئات Q1–Q3 وLR1–LR3.",
+   "version_read": "CASBEE for Building Design (New Construction), 2024 Edition",
+   "version_note_ar": "الدليل الرسمي 2024 (321 صفحة) مقروء: هيكل الفئات، معادلة BEE، جدول الرتب، وأوزان فئات Q.",
+   "source_url": "https://www.ibecs.or.jp/CASBEE/english/document/CASBEE-BD%20(NC)%20Assessment%20Manual%202024%20Edition.pdf",
+   "source_kind": "دليل رسمي (PDF)",
+   "status": "standard",
+   "status_note_ar": "الرتب وحدود BEE ومعادلة الحساب مقروءة. أوزان كل فئة فرعية (معاملات الترجيح) مطبوعة في الدليل لكن مش مسجّلة كلها هنا؛ المسجّل مثل واحد منها فقط.",
+   "categories": [
+    {
+     "code": "Q1",
+     "name_ar": "البيئة الداخلية",
+     "name_en": "Indoor Environment",
+     "points": null,
+     "weight_pct": null,
+     "criteria_count": null
+    },
+    {
+     "code": "Q2",
+     "name_ar": "جودة الخدمات",
+     "name_en": "Quality of Service",
+     "points": null,
+     "weight_pct": null,
+     "criteria_count": null
+    },
+    {
+     "code": "Q3",
+     "name_ar": "البيئة الخارجية داخل الموقع",
+     "name_en": "Outdoor Environment on Site",
+     "points": null,
+     "weight_pct": null,
+     "criteria_count": null
+    },
+    {
+     "code": "LR1",
+     "name_ar": "الطاقة",
+     "name_en": "Energy",
+     "points": null,
+     "weight_pct": null,
+     "criteria_count": null
+    },
+    {
+     "code": "LR2",
+     "name_ar": "الموارد والمواد",
+     "name_en": "Resources and Materials",
+     "points": null,
+     "weight_pct": null,
+     "criteria_count": null
+    },
+    {
+     "code": "LR3",
+     "name_ar": "البيئة خارج الموقع",
+     "name_en": "Off-site Environment",
+     "points": null,
+     "weight_pct": null,
+     "criteria_count": null
+    }
+   ],
+   "categories_note_ar": "Q هي البسط وLR هي المقام في معادلة BEE. معامل ترجيح Q1 المطبوع في مثال ورقة التقييم 0.40.",
+   "total_points": null,
+   "rating_levels": [
+    {
+     "name_ar": "S — ممتاز",
+     "name_en": "S Excellent",
+     "threshold_ar": "BEE ≥ 3.0 وQ ≥ 50"
+    },
+    {
+     "name_ar": "A — جيد جدًا",
+     "name_en": "A Very Good",
+     "threshold_ar": "BEE بين 1.5 و3.0، أو BEE ≥ 3.0 وQ أقل من 50"
+    },
+    {
+     "name_ar": "B+ — جيد",
+     "name_en": "B+ Good",
+     "threshold_ar": "BEE بين 1.0 و1.5"
+    },
+    {
+     "name_ar": "B− — ضعيف نسبيًا",
+     "name_en": "B- Fairly Poor",
+     "threshold_ar": "BEE بين 0.5 و1.0"
+    },
+    {
+     "name_ar": "C — ضعيف",
+     "name_en": "C Poor",
+     "threshold_ar": "BEE أقل من 0.5"
+    }
+   ],
+   "levels_note_ar": "جدول I.2.2 من دليل 2024. التقييم بيُعرض كرسم بياني بمحورين: L أفقي وQ رأسي، والرتبة هي ميل الخط من نقطة الأصل.",
+   "cost_ar": "لم يُتحقق",
+   "cost_note_ar": "",
+   "criteria": [
+    {
+     "code": "BEE",
+     "name_ar": "BEE = Q (جودة البيئة المبنية) ÷ L (الحمل البيئي)، وكلاهما محسوب من درجات موزونة للفئات الفرعية",
+     "points": null
+    }
+   ],
+   "limits": [],
+   "pages": [
+    {
+     "label": "CASBEE BD (NC) 2024 — الدليل",
+     "url": "https://www.ibecs.or.jp/CASBEE/english/document/CASBEE-BD%20(NC)%20Assessment%20Manual%202024%20Edition.pdf",
+     "page": "ص 8–9 (الجدول I.2.2 وحدود BEE)؛ ص 31 (مثال ورقة التقييم والأوزان)"
+    },
+    {
+     "label": "شرح BEE على موقع IBECs",
+     "url": "https://www.ibecs.or.jp/CASBEE/english/beeE.htm",
+     "page": "صفحة مفهوم BEE والرتب الخمس"
+    }
+   ],
+   "gaps": [
+    "أوزان كل فئة فرعية لم تُسجَّل بالكامل.",
+    "رسوم التقييم لم تُقرأ."
+   ],
+   "missing_fields_ar": [
+    "رسوم التسجيل/الشهادة",
+    "نقاط أو أوزان الفئات"
+   ],
+   "depth_ar": "الفئات والأوزان/النقاط ومستويات التقييم من المستند؛ تفاصيل البنود جزئية"
+  },
+  {
+   "id": "greenstar",
+   "n": 15,
+   "group": "intl",
+   "kind": "نظام تقييم مبانٍ",
+   "name_ar": "نجمة خضراء — المباني (أستراليا)",
+   "name_en": "Green Star Buildings v1.0 (Rev C)",
+   "abbr": "Green Star",
+   "country_ar": "أستراليا (ونيوزيلندا بنسخة منفصلة)",
+   "issuer_ar": "مجلس المباني الخضراء الأسترالي (GBCA)",
+   "issuer_url": "https://new.gbca.org.au/green-star/rating-system/buildings/",
+   "scope_ar": "تقييم تصميم وإنشاء أي مبنى قابل للسكنى (ما عدا الصنف 1)، بثماني فئات و39 كريدت أساسي = 100 نقطة، مع نقاط قيادة إضافية.",
+   "version_read": "Green Star Buildings v1.0 Rev C — Submission Guidelines (دليل التقديم على موقع GBCA)",
+   "version_note_ar": "صفحة المقدمة الكاملة مقروءة، وتشمل جدول الكريدتات ونقاطها ومقياس النجوم.",
+   "source_url": "https://greenstarresources.gbca.au/greenstarresources.gbca.au_ratingtools/green-star-buildings/v1.0-rev-c/introduction",
+   "source_kind": "دليل تقديم رسمي (موقع GBCA)",
+   "status": "standard",
+   "status_note_ar": "نقاط الفئات محسوبة من جدول الكريدتات المنشور، ومجموعها 100 بالضبط زي ما الدليل بينص على «39 كريدت أساسي = 100 نقطة». ده اشتقاق من جدول منشور، مش رقم مطبوع كجدول فئات.",
+   "categories": [
+    {
+     "code": "RESP",
+     "name_ar": "المسؤولية",
+     "name_en": "Responsible",
+     "points": 17,
+     "weight_pct": null,
+     "criteria_count": 8
+    },
+    {
+     "code": "HEAL",
+     "name_ar": "الصحة",
+     "name_en": "Healthy",
+     "points": 14,
+     "weight_pct": null,
+     "criteria_count": 6
+    },
+    {
+     "code": "RESI",
+     "name_ar": "المرونة",
+     "name_en": "Resilient",
+     "points": 8,
+     "weight_pct": null,
+     "criteria_count": 5
+    },
+    {
+     "code": "POS",
+     "name_ar": "الأثر الإيجابي",
+     "name_en": "Positive",
+     "points": 30,
+     "weight_pct": null,
+     "criteria_count": 6
+    },
+    {
+     "code": "PLAC",
+     "name_ar": "الأماكن",
+     "name_en": "Places",
+     "points": 8,
+     "weight_pct": null,
+     "criteria_count": 4
+    },
+    {
+     "code": "PEOP",
+     "name_ar": "الناس",
+     "name_en": "People",
+     "points": 9,
+     "weight_pct": null,
+     "criteria_count": 4
+    },
+    {
+     "code": "NAT",
+     "name_ar": "الطبيعة",
+     "name_en": "Nature",
+     "points": 14,
+     "weight_pct": null,
+     "criteria_count": 5
+    },
+    {
+     "code": "LEAD",
+     "name_ar": "القيادة",
+     "name_en": "Leadership",
+     "points": null,
+     "weight_pct": null,
+     "criteria_count": 2
+    }
+   ],
+   "categories_note_ar": "مجموع الفئات السبع الأساسية 100 نقطة (17+14+8+30+8+9+14). فئة القيادة خارج الـ100: Market Transformation بحد أقصى 5 نقاط، وLeadership Challenges بلا سقف.",
+   "total_points": 100,
+   "rating_levels": [
+    {
+     "name_ar": "4 نجوم",
+     "name_en": "4 Star",
+     "threshold_ar": "15 نقطة من 100"
+    },
+    {
+     "name_ar": "5 نجوم",
+     "name_en": "5 Star",
+     "threshold_ar": "35 نقطة من 100"
+    },
+    {
+     "name_ar": "6 نجوم",
+     "name_en": "6 Star",
+     "threshold_ar": "70 نقطة من 100"
+    }
+   ],
+   "levels_note_ar": "المقياس كمان فيه درجتين تحت النجوم: امتثال قانوني، وممارسة جيدة (Minimum Expectations). نجمة 6 تشترط مسار Climate Positive Pathway: بلا وقود أحفوري وتشغيل بالمتجددة ومواد منخفضة الكربون.",
+   "cost_ar": "لم يُتحقق",
+   "cost_note_ar": "",
+   "criteria": [
+    {
+     "code": "Positive / Upfront Carbon Emissions",
+     "name_ar": "كربون الإنشاء المدمج: 3 نقاط للتحقيق و3 إضافية للأداء الاستثنائي",
+     "points": 6
+    },
+    {
+     "code": "Positive / Energy Use",
+     "name_ar": "استهلاك الطاقة: 3 + 3 نقاط",
+     "points": 6
+    },
+    {
+     "code": "Positive / Water Use",
+     "name_ar": "استهلاك المياه: 3 + 3 نقاط",
+     "points": 6
+    },
+    {
+     "code": "Responsible / Responsible Structure",
+     "name_ar": "الهيكل الإنشائي: 3 + 2 نقاط",
+     "points": 5
+    },
+    {
+     "code": "Minimum Expectations",
+     "name_ar": "اشتراطات دنيا إلزامية بلا نقاط: كفاءة طاقة ومياه، جودة بيئة داخلية، إنشاء مسؤول، وموقع غير حرج طبيعيًا",
+     "points": 0
+    }
+   ],
+   "limits": [],
+   "pages": [
+    {
+     "label": "Green Star Buildings v1.0 Rev C — المقدمة وجدول الكريدتات",
+     "url": "https://greenstarresources.gbca.au/greenstarresources.gbca.au_ratingtools/green-star-buildings/v1.0-rev-c/introduction",
+     "page": "قسم Credits in the rating tool ومقياس النجوم"
+    }
+   ],
+   "gaps": [
+    "النسب المئوية للفئات غير مطبوعة (النظام بيحسب من 100 نقطة).",
+    "رسوم التسجيل والشهادة لم تُقرأ."
+   ],
+   "missing_fields_ar": [
+    "رسوم التسجيل/الشهادة",
+    "نقاط بعض الفئات"
+   ],
+   "depth_ar": "الفئات والأوزان/النقاط ومستويات التقييم من المستند؛ تفاصيل البنود جزئية"
+  },
+  {
+   "id": "estidama",
+   "n": 16,
+   "group": "intl",
+   "kind": "نظام تقييم مبانٍ",
+   "name_ar": "نظام تقييم اللؤلؤة — استدامة (أبوظبي)",
+   "name_en": "Pearl Building Rating System (Estidama) — Design & Construction",
+   "abbr": "Pearl PBRS v1.0",
+   "country_ar": "الإمارات — إمارة أبوظبي",
+   "issuer_ar": "دائرة البلديات والنقل (DMT) — سابقًا مجلس التخطيط العمراني (UPC)",
+   "issuer_url": "https://www.dmt.gov.ae",
+   "scope_ar": "تقييم استدامة المباني في أبوظبي على مدى دورة الحياة، بسبع فئات وكريدتات إلزامية واختيارية.",
+   "version_read": "Pearl Building Rating System: Design & Construction, Version 1.0 (أبريل 2010)",
+   "version_note_ar": "النسخة الرسمية الكاملة (223 صفحة) مقروءة من مكتبة دائرة البلديات والنقل. في نسخة منفصلة للمنازل (PVRS v1.0) وللمجتمعات.",
+   "source_url": "https://pages.dmt.gov.ae/-/media/57346B04730942EEBAF60949CE1D94E7.ashx?newTab=1",
+   "source_kind": "دليل رسمي (PDF من مكتبة الجهة)",
+   "status": "standard",
+   "status_note_ar": "الفئات السبع ونقاطها القصوى ومستويات اللؤلؤة مقروءة من الجدولين 1 و2. تفاصيل كل كريدت مش مسجّلة.",
+   "categories": [
+    {
+     "code": "IDP",
+     "name_ar": "عملية التطوير المتكاملة",
+     "name_en": "Integrated Development Process",
+     "points": 13,
+     "weight_pct": null,
+     "criteria_count": null
+    },
+    {
+     "code": "NS",
+     "name_ar": "الأنظمة الطبيعية",
+     "name_en": "Natural Systems",
+     "points": 12,
+     "weight_pct": null,
+     "criteria_count": null
+    },
+    {
+     "code": "LB",
+     "name_ar": "المباني الصالحة للعيش",
+     "name_en": "Livable Buildings",
+     "points": 37,
+     "weight_pct": null,
+     "criteria_count": null
+    },
+    {
+     "code": "PW",
+     "name_ar": "المياه الثمينة",
+     "name_en": "Precious Water",
+     "points": 43,
+     "weight_pct": null,
+     "criteria_count": null
+    },
+    {
+     "code": "RE",
+     "name_ar": "الطاقة الرشيدة",
+     "name_en": "Resourceful Energy",
+     "points": 44,
+     "weight_pct": null,
+     "criteria_count": null
+    },
+    {
+     "code": "SM",
+     "name_ar": "المواد المُدارة",
+     "name_en": "Stewarding Materials",
+     "points": 28,
+     "weight_pct": null,
+     "criteria_count": null
+    },
+    {
+     "code": "IP",
+     "name_ar": "الابتكار في الممارسة (مكافأة)",
+     "name_en": "Innovating Practice",
+     "points": 3,
+     "weight_pct": null,
+     "criteria_count": null
+    }
+   ],
+   "categories_note_ar": "المجموع 177 نقطة بدون نقاط الابتكار (مكافأة). للمكاتب: LB بحد أقصى 36، وللتجزئة 30، وللمدارس PW بحد أقصى 45.",
+   "total_points": 177,
+   "rating_levels": [
+    {
+     "name_ar": "لؤلؤة واحدة",
+     "name_en": "1 Pearl",
+     "threshold_ar": "استيفاء كل الكريدتات الإلزامية"
+    },
+    {
+     "name_ar": "لؤلؤتان",
+     "name_en": "2 Pearl",
+     "threshold_ar": "الإلزامي + 60 نقطة"
+    },
+    {
+     "name_ar": "ثلاث لآلئ",
+     "name_en": "3 Pearl",
+     "threshold_ar": "الإلزامي + 85 نقطة"
+    },
+    {
+     "name_ar": "أربع لآلئ",
+     "name_en": "4 Pearl",
+     "threshold_ar": "الإلزامي + 115 نقطة"
+    },
+    {
+     "name_ar": "خمس لآلئ",
+     "name_en": "5 Pearl",
+     "threshold_ar": "الإلزامي + 140 نقطة"
+    }
+   ],
+   "levels_note_ar": "الجدول 1 من الدليل. الوزن النسبي لكل قسم = عدد نقاطه المتاحة، وبيختلف حسب استخدام المبنى.",
+   "cost_ar": "لم يُتحقق",
+   "cost_note_ar": "",
+   "criteria": [],
+   "limits": [],
+   "pages": [
+    {
+     "label": "Pearl Building Rating System v1.0 — D&C",
+     "url": "https://pages.dmt.gov.ae/-/media/57346B04730942EEBAF60949CE1D94E7.ashx?newTab=1",
+     "page": "ص 1–2: الفئات السبع، الجدول 1 للمستويات، الجدول 2 لنقاط كل قسم"
+    }
+   ],
+   "gaps": [
+    "تفاصيل الكريدتات الإلزامية والاختيارية لكل فئة لم تُقرأ.",
+    "رسوم التقييم لم تُقرأ."
+   ],
+   "missing_fields_ar": [
+    "رسوم التسجيل/الشهادة",
+    "تفاصيل البنود"
+   ],
+   "depth_ar": "الفئات والأوزان/النقاط ومستويات التقييم من المستند؛ تفاصيل البنود جزئية"
+  },
+  {
+   "id": "gsas",
+   "n": 17,
+   "group": "intl",
+   "kind": "نظام تقييم مبانٍ",
+   "name_ar": "نظام التقييم العالمي للاستدامة — التصميم والبناء (قطر)",
+   "name_en": "Global Sustainability Assessment System — Design & Build",
+   "abbr": "GSAS-D&B",
+   "country_ar": "قطر (يُطبَّق إقليميًا)",
+   "issuer_ar": "مؤسسة الخليج للبحوث والتطوير (GORD)",
+   "issuer_url": "https://gsas.gord.qa/categories-and-criteria/",
+   "scope_ar": "تقييم أداء المباني والبنية التحتية على دورة الحياة بثماني فئات، بمنهجية أوزان تحليل هرمي (AHP) ودرجة تراكمية من -1 إلى 3.",
+   "version_read": "GSAS Technical Guide (إصدار 2025)",
+   "version_note_ar": "الدليل الفني 99 صفحة مقروء. أوزان الفئات تُنشر لكل سكيم في أوراق التقييم (Scoring Sheets) وليست كلها مطبوعة كنص في الدليل.",
+   "source_url": "https://gsas.gord.qa/wp-content/uploads/2025/08/GSAS-Technical-Guide.pdf",
+   "source_kind": "دليل فني رسمي (PDF)",
+   "status": "summary",
+   "status_note_ar": "الفئات الثمانية وآلية الوزن والدرجة والنجوم مقروءة. جدول أوزان الفئات كاملًا غير مقروء (في شكل رسم بياني)، والمسجّل مثل واحد فقط من ورقة تقييم Homes: Urban Connectivity = 7.00%.",
+   "categories": [
+    {
+     "code": "UC",
+     "name_ar": "الاتصال العمراني",
+     "name_en": "Urban Connectivity",
+     "points": null,
+     "weight_pct": 7.0,
+     "criteria_count": 6
+    },
+    {
+     "code": "S",
+     "name_ar": "الموقع",
+     "name_en": "Site",
+     "points": null,
+     "weight_pct": null,
+     "criteria_count": null
+    },
+    {
+     "code": "E",
+     "name_ar": "الطاقة",
+     "name_en": "Energy",
+     "points": null,
+     "weight_pct": null,
+     "criteria_count": null
+    },
+    {
+     "code": "W",
+     "name_ar": "المياه",
+     "name_en": "Water",
+     "points": null,
+     "weight_pct": null,
+     "criteria_count": null
+    },
+    {
+     "code": "M",
+     "name_ar": "المواد",
+     "name_en": "Materials",
+     "points": null,
+     "weight_pct": null,
+     "criteria_count": null
+    },
+    {
+     "code": "IOE",
+     "name_ar": "البيئة الداخلية والخارجية",
+     "name_en": "Indoor/Outdoor Environment",
+     "points": null,
+     "weight_pct": null,
+     "criteria_count": null
+    },
+    {
+     "code": "CEV",
+     "name_ar": "القيمة الثقافية والاقتصادية",
+     "name_en": "Cultural & Economic Value",
+     "points": null,
+     "weight_pct": null,
+     "criteria_count": null
+    },
+    {
+     "code": "MO",
+     "name_ar": "الإدارة والتشغيل",
+     "name_en": "Management & Operations",
+     "points": null,
+     "weight_pct": null,
+     "criteria_count": null
+    }
+   ],
+   "categories_note_ar": "الوزن 7.00% المسجّل لبند الاتصال العمراني من ورقة تقييم سكيم Homes فقط (ستة كريدتات بمجموع 7.00%). أوزان باقي الفئات في الشكل 9 من الدليل ومش مقروءة كنص.",
+   "total_points": null,
+   "rating_levels": [
+    {
+     "name_ar": "مرفوض",
+     "name_en": "Certification denied",
+     "threshold_ar": "الدرجة أقل من 0"
+    },
+    {
+     "name_ar": "نجمة إلى ست نجوم",
+     "name_en": "1 to 6 Stars",
+     "threshold_ar": "ستة نطاقات متساوية من 0 إلى 3 بخطوة 0.5"
+    }
+   ],
+   "levels_note_ar": "من الشكل 20: 0.00–0.50 نجمة، ثم كل 0.5 نجمة إضافية حتى 3.00 = ست نجوم. المشروع لازم يحصل على أكثر من صفر للحصول على شهادة.",
+   "cost_ar": "لم يُتحقق",
+   "cost_note_ar": "",
+   "criteria": [
+    {
+     "code": "AHP",
+     "name_ar": "أوزان الفئات تُحدد بمقارنات زوجية على مقياس 9 نقاط بين أصحاب المصلحة، ولكل كريدت وزن أثر (امتداد، شدة، مدة)",
+     "points": null
+    },
+    {
+     "code": "Incentives",
+     "name_ar": "أوزان تحفيزية لكريدتات محددة، مثال: الطاقة المتجددة في GSAS-D&B، وإسكان العمال في GSAS-CM، والعدادات الفرعية في GSAS-OP",
+     "points": null
+    }
+   ],
+   "limits": [],
+   "pages": [
+    {
+     "label": "GSAS Technical Guide 2025",
+     "url": "https://gsas.gord.qa/wp-content/uploads/2025/08/GSAS-Technical-Guide.pdf",
+     "page": "ص 17 (الفئات الثمانية وAHP)؛ ص 18 (مثال ورقة تقييم Homes)؛ ص 20 (آلية التقييم)؛ ص 36 (الشكل 20 ونطاقات النجوم)"
+    }
+   ],
+   "gaps": [
+    "جدول أوزان الفئات الثمانية كاملًا لم يُقرأ (رسم بياني).",
+    "أوزان الكريدتات داخل كل فئة لم تُقرأ.",
+    "رسوم التسجيل والشهادة لم تُقرأ."
+   ],
+   "missing_fields_ar": [
+    "رسوم التسجيل/الشهادة",
+    "نقاط بعض الفئات"
+   ],
+   "depth_ar": "ملخص رسمي أو جزء من المستند؛ الأرقام الناقصة غير مخمّنة"
+  },
+  {
+   "id": "mostadam",
+   "n": 18,
+   "group": "intl",
+   "kind": "نظام تقييم مبانٍ",
+   "name_ar": "مستدام — نظام التقييم السعودي للمباني",
+   "name_en": "Mostadam for Residential Buildings (Design & Construction)",
+   "abbr": "Mostadam",
+   "country_ar": "المملكة العربية السعودية",
+   "issuer_ar": "منصة مستدام السعودية (mostadam.sa) — النظام مبني على كود البناء السعودي SBC وعلى الكود السكني SBC 1001",
+   "issuer_url": "https://mostadam.sa",
+   "scope_ar": "تقييم استدامة المباني السكنية في التصميم والإنشاء بتسع فئات وكريدتات أساسية إلزامية (Keystone) وخمسة مستويات.",
+   "version_read": "Mostadam for Residential Buildings (D+C) — دليل النظام (نسخة 2024 المنشورة)",
+   "version_note_ar": "الدليل الكامل (193 صفحة) مقروء: الفئات التسعة، مستويات التقييم، والكريدتات الأساسية. الدليل نفسه مش بيسمّي الوزارة المصدرة، فالمسجّل اسم المنصة والكود المرجعي بدل نسبة غير موثقة. نسخة المباني التجارية والمجتمعات لم تُقرأ.",
+   "source_url": "https://subdivision-prod.ruh-s3.bluvalt.com/s3fs-public/mostadam/2024-05/Mostadam%20for%20Residential%20Buildings%20%28D%2BC%29.pdf",
+   "source_kind": "دليل رسمي (PDF من مستودع المنصة)",
+   "status": "summary",
+   "status_note_ar": "المستويات والكريدتات الأساسية والفئات التسعة مقروءة. جدول نقاط كل فئة غير مطبوع كجدول؛ النقاط موزعة على الكريدتات داخل الفصول، فمجموع كل فئة مش مسجّل هنا.",
+   "categories": [
+    {
+     "code": "SS",
+     "name_ar": "استدامة الموقع",
+     "name_en": "Site Sustainability",
+     "points": null,
+     "weight_pct": null,
+     "criteria_count": null
+    },
+    {
+     "code": "TC",
+     "name_ar": "النقل والاتصال",
+     "name_en": "Transportation and Connectivity",
+     "points": null,
+     "weight_pct": null,
+     "criteria_count": null
+    },
+    {
+     "code": "RC",
+     "name_ar": "المنطقة والثقافة",
+     "name_en": "Region and Culture",
+     "points": null,
+     "weight_pct": null,
+     "criteria_count": null
+    },
+    {
+     "code": "EN",
+     "name_ar": "الطاقة",
+     "name_en": "Energy",
+     "points": null,
+     "weight_pct": null,
+     "criteria_count": null
+    },
+    {
+     "code": "WA",
+     "name_ar": "المياه",
+     "name_en": "Water",
+     "points": null,
+     "weight_pct": null,
+     "criteria_count": null
+    },
+    {
+     "code": "HC",
+     "name_ar": "الصحة والراحة",
+     "name_en": "Health and Comfort",
+     "points": null,
+     "weight_pct": null,
+     "criteria_count": null
+    },
+    {
+     "code": "MW",
+     "name_ar": "المواد والمخلفات",
+     "name_en": "Materials and Waste",
+     "points": null,
+     "weight_pct": null,
+     "criteria_count": null
+    },
+    {
+     "code": "EI",
+     "name_ar": "التعليم والابتكار",
+     "name_en": "Education and Innovation",
+     "points": null,
+     "weight_pct": null,
+     "criteria_count": null
+    },
+    {
+     "code": "PMM",
+     "name_ar": "السياسات والإدارة والصيانة",
+     "name_en": "Policies, Management and Maintenance",
+     "points": null,
+     "weight_pct": null,
+     "criteria_count": null
+    }
+   ],
+   "categories_note_ar": "تسع فئات كما في الشكل 3 من الدليل. النقاط لكل كريدت مطبوعة في فصله (مثال: PMM-01 إدارة مخلفات سكنية، PMM-02 شراء مستدام، PMM-03 متابعة أداء المبنى).",
+   "total_points": null,
+   "rating_levels": [
+    {
+     "name_ar": "أخضر",
+     "name_en": "Green",
+     "threshold_ar": "≥ 20 نقطة"
+    },
+    {
+     "name_ar": "برونزي",
+     "name_en": "Bronze",
+     "threshold_ar": "≥ 35 نقطة"
+    },
+    {
+     "name_ar": "فضي",
+     "name_en": "Silver",
+     "threshold_ar": "≥ 50 نقطة"
+    },
+    {
+     "name_ar": "ذهبي",
+     "name_en": "Gold",
+     "threshold_ar": "≥ 65 نقطة"
+    },
+    {
+     "name_ar": "ماسي",
+     "name_en": "Diamond",
+     "threshold_ar": "≥ 80 نقطة"
+    }
+   ],
+   "levels_note_ar": "الجدول 1 من الدليل. النقاط وحدها لا تكفي: لازم تتحقق كريدتات Keystone الخاصة بالمستوى. عشرة كريدتات أساسية = 20 نقطة وتعادل «مستدام أخضر»، وثلاثة إضافية مطلوبة لـ«فضي» أو أعلى.",
+   "cost_ar": "لم يُتحقق",
+   "cost_note_ar": "",
+   "criteria": [
+    {
+     "code": "Keystone",
+     "name_ar": "10 كريدتات أساسية إلزامية = 20 نقطة (مستوى أخضر)، و3 إضافية لفضي أو أعلى",
+     "points": 20
+    },
+    {
+     "code": "PMM-01",
+     "name_ar": "إدارة مخلفات سكنية",
+     "points": null
+    },
+    {
+     "code": "PMM-02",
+     "name_ar": "شراء مستدام",
+     "points": null
+    },
+    {
+     "code": "PMM-03",
+     "name_ar": "متابعة أداء المبنى",
+     "points": null
+    }
+   ],
+   "limits": [],
+   "pages": [
+    {
+     "label": "Mostadam for Residential Buildings (D+C)",
+     "url": "https://subdivision-prod.ruh-s3.bluvalt.com/s3fs-public/mostadam/2024-05/Mostadam%20for%20Residential%20Buildings%20%28D%2BC%29.pdf",
+     "page": "ص 7 (الفئات التسعة)؛ ص 8 (الجدول 1 للمستويات والكريدتات الأساسية)"
+    }
+   ],
+   "gaps": [
+    "مجموع نقاط كل فئة لم يُقرأ من فصل الكريدتات.",
+    "نسخة المباني التجارية والمجتمعات لم تُقرأ.",
+    "رسوم التسجيل لم تُقرأ."
+   ],
+   "missing_fields_ar": [
+    "رسوم التسجيل/الشهادة",
+    "نقاط أو أوزان الفئات"
+   ],
+   "depth_ar": "ملخص رسمي أو جزء من المستند؛ الأرقام الناقصة غير مخمّنة"
+  },
+  {
+   "id": "ashrae901",
+   "n": 19,
+   "group": "standards",
+   "kind": "معيار طاقة",
+   "name_ar": "معيار ASHRAE 90.1 للطاقة في المواقع والمباني عدا السكنى المنخفضة",
+   "name_en": "ANSI/ASHRAE/IES Standard 90.1-2022 — Energy Standard for Sites and Buildings Except Low-Rise Residential Buildings",
+   "abbr": "ASHRAE 90.1-2022",
+   "country_ar": "الولايات المتحدة (يُستخدم كمرجع دولي)",
+   "issuer_ar": "الجمعية الأمريكية لمهندسي التدفئة والتبريد والتكييف (ASHRAE) مع IES",
+   "issuer_url": "https://www.ashrae.org/technical-resources/90-1-portal",
+   "scope_ar": "الحد الأدنى الإلزامي لكفاءة الطاقة في المباني غير السكنية المنخفضة، ويُستخدم كخط أساس للمقارنة في LEED و189.1 وأكواد الطاقة الأمريكية.",
+   "version_read": "ASHRAE 90.1-2022 — من البيان الصحفي الرسمي للإصدار وتغييراته",
+   "version_note_ar": "المقروء هو بيان ASHRAE الرسمي بتاريخ 25 يناير 2023 اللي بيوصف الإصدار 2022 وتغييراته. نص المعيار نفسه مدفوع (اشتراك) ولم يُقرأ، فمفيش أرقام جداول أو مسارات امتثال مسجّلة.",
+   "source_url": "https://www.ashrae.org/about/news/2023/newly-released-ashrae-90-1-2022-includes-expanded-scope-for-building-sites",
+   "source_kind": "بيان رسمي للجهة المصدرة (المعيار نفسه مدفوع)",
+   "status": "summary",
+   "status_note_ar": "الملخص الرسمي فقط: النطاق والتغييرات الرئيسية. أي رقم أو جدول من المعيار مش مسجّل، وأي تصميم لازم يرجع للنص المدفوع.",
+   "categories": [],
+   "categories_note_ar": "",
+   "total_points": null,
+   "rating_levels": [],
+   "levels_note_ar": "مش نظام تقييم — معيار حد أدنى إلزامي، والالتزام به شرط في الأكواد والأمثلة المرجعية لأنظمة التقييم.",
+   "cost_ar": "المعيار مدفوع (اشتراك/شراء من متجر ASHRAE)",
+   "cost_note_ar": "لم يُقرأ سعر النسخة.",
+   "criteria": [
+    {
+     "code": "Scope",
+     "name_ar": "النطاق توسّع ليشمل المواقع لا المباني فقط: إضاءة الموقع والمواقف، والطاقة المتجددة داخل الموقع تُحتسب حتى لو خارج بصمة المبنى",
+     "points": null
+    },
+    {
+     "code": "Renewables",
+     "name_ar": "حد أدنى إلزامي للطاقة المتجددة داخل الموقع (أول مرة في معيار طاقة أمريكي)",
+     "points": null
+    },
+    {
+     "code": "TSPR",
+     "name_ar": "مسار اختياري لأداء الأنظمة الميكانيكية بناءً على نسبة أداء النظام الكلي TSPR",
+     "points": null
+    },
+    {
+     "code": "Thermal bridging",
+     "name_ar": "اشتراطات جديدة للتعامل مع الجسور الحرارية",
+     "points": null
+    },
+    {
+     "code": "Metrics",
+     "name_ar": "إرشاد معلوماتي لاستخدام انبعاثات الكربون أو طاقة الموقع أو طاقة المصدر كبدائل لمقياس تكلفة الطاقة",
+     "points": null
+    },
+    {
+     "code": "HVAC metrics",
+     "name_ar": "زيادات في IEER للوحدات السطحية التجارية ومقياس SEER2/HSPF2 للمضخات الحرارية أقل من 65 ألف وحدة",
+     "points": null
+    }
+   ],
+   "limits": [],
+   "pages": [
+    {
+     "label": "بيان إصدار 90.1-2022",
+     "url": "https://www.ashrae.org/about/news/2023/newly-released-ashrae-90-1-2022-includes-expanded-scope-for-building-sites",
+     "page": "التغييرات الرئيسية"
+    },
+    {
+     "label": "بوابة 90.1 على موقع ASHRAE",
+     "url": "https://www.ashrae.org/technical-resources/90-1-portal",
+     "page": "صفحة المعيار"
+    }
+   ],
+   "gaps": [
+    "نص المعيار مدفوع: مفيش جداول أو قيم مسجّلة.",
+    "مسار الامتثال الرسمي (prescriptive / energy cost budget) لم يُقرأ من النص."
+   ],
+   "missing_fields_ar": [],
+   "depth_ar": "ملخص رسمي أو جزء من المستند؛ الأرقام الناقصة غير مخمّنة"
+  },
+  {
+   "id": "ashrae1891",
+   "n": 20,
+   "group": "standards",
+   "kind": "معيار تصميم",
+   "name_ar": "المعيار 189.1 للمباني الخضراء عالية الأداء — أساس الكود الدولي الأخضر IgCC",
+   "name_en": "ANSI/ASHRAE/ICC/USGBC/IES Standard 189.1 — Standard for the Design of High-Performance Green Buildings",
+   "abbr": "ASHRAE 189.1",
+   "country_ar": "الولايات المتحدة",
+   "issuer_ar": "ASHRAE مع ICC وUSGBC وIES وAIA",
+   "issuer_url": "https://www.ashrae.org/technical-resources/bookstore/standard-189-1",
+   "scope_ar": "كود نموذجي للحد الأدنى لتنظيم الأثر البيئي للمباني التجارية: أنظمة المبنى والموقع، بأحكام وصفية وأداءية.",
+   "version_read": "صفحة IgCC/189.1 الرسمية على موقع ASHRAE (إشارة إلى إصدار 2020 كأساس للكود 2024)",
+   "version_note_ar": "المقروء صفحة ASHRAE الرسمية. لم أقرأ نص 189.1-2020 نفسه (مدفوع)، ولا أعرف أرقام بنوده.",
+   "source_url": "https://www.ashrae.org/technical-resources/bookstore/standard-189-1",
+   "source_kind": "صفحة رسمية (النص مدفوع)",
+   "status": "summary",
+   "status_note_ar": "الملخص الرسمي فقط: الجهات المصدرة، النطاق، وأنه أساس الكود IgCC. مفيش بنود أو حدود مسجّلة.",
+   "categories": [],
+   "categories_note_ar": "",
+   "total_points": null,
+   "rating_levels": [],
+   "levels_note_ar": "مش نظام تقييم — كود حد أدنى، ومتوافق مع أكواد الطاقة المحلية وLEED حسب وصف ASHRAE.",
+   "cost_ar": "مدفوع",
+   "cost_note_ar": "",
+   "criteria": [
+    {
+     "code": "Scope",
+     "name_ar": "كود نموذجي يحكم الأثر البيئي للمباني التجارية، ويضع حدًا أدنى لتنظيم أنظمة المبنى واعتبارات الموقع",
+     "points": null
+    },
+    {
+     "code": "Provisions",
+     "name_ar": "أحكام وصفية وأحكام متعلقة بالأداء",
+     "points": null
+    },
+    {
+     "code": "Sponsors",
+     "name_ar": "تطوير مشترك: ICC وASHRAE وUSGBC وIES وAIA",
+     "points": null
+    }
+   ],
+   "limits": [],
+   "pages": [
+    {
+     "label": "صفحة IgCC المدعوم بالمعيار 189.1",
+     "url": "https://www.ashrae.org/technical-resources/bookstore/standard-189-1",
+     "page": "وصف الكود والمعيار"
+    }
+   ],
+   "gaps": [
+    "نص 189.1-2020 مدفوع ولم يُقرأ: لا بنود ولا أرقام.",
+    "إصدار 2024 من IgCC لم يُقرأ."
+   ],
+   "missing_fields_ar": [],
+   "depth_ar": "ملخص رسمي أو جزء من المستند؛ الأرقام الناقصة غير مخمّنة"
+  },
+  {
+   "id": "iso50001",
+   "n": 21,
+   "group": "standards",
+   "kind": "نظام إدارة",
+   "name_ar": "ISO 50001:2018 — أنظمة إدارة الطاقة",
+   "name_en": "ISO 50001:2018 Energy management systems — Requirements with guidance for use",
+   "abbr": "ISO 50001:2018",
+   "country_ar": "دولي",
+   "issuer_ar": "المنظمة الدولية للمعايير (ISO) — اللجنة TC 301",
+   "issuer_url": "https://www.iso.org/standard/69426.html",
+   "scope_ar": "إطار لإنشاء وتنفيذ وصيانة وتحسين نظام إدارة الطاقة (EnMS) بهدف تحسين أداء الطاقة: الكفاءة والاستخدام والاستهلاك.",
+   "version_read": "صفحة ISO الرسمية للمعيار (الطبعة 2018، مؤكدة في 2024، مع التعديل 1:2024)",
+   "version_note_ar": "المقروء صفحة ISO الرسمية: العنوان والنطاق ودورة PDCA. النص الكامل مدفوع ولم يُقرأ.",
+   "source_url": "https://www.iso.org/standard/69426.html",
+   "source_kind": "صفحة رسمية (النص مدفوع)",
+   "status": "summary",
+   "status_note_ar": "الملخص الرسمي فقط. الحالة على ISO: 90.93 مؤكد، ومعمول تعديل ISO 50001:2018/Amd 1:2024.",
+   "categories": [],
+   "categories_note_ar": "",
+   "total_points": null,
+   "rating_levels": [],
+   "levels_note_ar": "مش نظام تقييم مبانٍ — نظام إدارة يُعتمد بشهادة طرف ثالث، ويُستخدم عادة كإثبات لتشغيل الطاقة في أنظمة التقييم.",
+   "cost_ar": "مدفوع (شراء المعيار من ISO)",
+   "cost_note_ar": "",
+   "criteria": [
+    {
+     "code": "PDCA",
+     "name_ar": "دورة Plan-Do-Check-Act للتحسين المستمر",
+     "points": null
+    },
+    {
+     "code": "EnMS",
+     "name_ar": "إطار لإنشاء وتنفيذ وصيانة وتحسين نظام إدارة الطاقة",
+     "points": null
+    },
+    {
+     "code": "Scope",
+     "name_ar": "قابل للتطبيق على أي منظمة بأي حجم أو نوع أو ظروف جغرافية وثقافية واجتماعية",
+     "points": null
+    },
+    {
+     "code": "Compatibility",
+     "name_ar": "متوافق مع معايير أنظمة الإدارة الأخرى من ISO",
+     "points": null
+    }
+   ],
+   "limits": [],
+   "pages": [
+    {
+     "label": "ISO 50001:2018",
+     "url": "https://www.iso.org/standard/69426.html",
+     "page": "قسم What is ISO 50001:2018 وحالة المعيار"
+    }
+   ],
+   "gaps": [
+    "نص المعيار مدفوع: مفيش بنود مرقّمة أو متطلبات تفصيلية مسجّلة."
+   ],
+   "missing_fields_ar": [],
+   "depth_ar": "ملخص رسمي أو جزء من المستند؛ الأرقام الناقصة غير مخمّنة"
+  },
+  {
+   "id": "iso14001",
+   "n": 22,
+   "group": "standards",
+   "kind": "نظام إدارة",
+   "name_ar": "ISO 14001 — أنظمة الإدارة البيئية",
+   "name_en": "ISO 14001 Environmental management systems — Requirements with guidance for use",
+   "abbr": "ISO 14001",
+   "country_ar": "دولي",
+   "issuer_ar": "المنظمة الدولية للمعايير (ISO) — اللجنة TC 207/SC 1",
+   "issuer_url": "https://www.iso.org/standard/60857.html",
+   "scope_ar": "متطلبات إنشاء وتنفيذ وصيانة وتحسين نظام إدارة بيئية (EMS) وإدارة المسؤوليات البيئية للمنظمة.",
+   "version_read": "صفحة ISO الرسمية: ISO 14001:2015 (مسحوبة) وISO 14001:2026 (الطبعة الحالية)",
+   "version_note_ar": "مهم: صفحة ISO وقت القراءة بتنص إن 14001:2015 اتسحبت وحلّت محلها ISO 14001:2026، وحالة 2015 مسجّلة 95.99. أي مشروع بيقول «ISO 14001» من غير سنة لازم يتحدد إصداره.",
+   "source_url": "https://www.iso.org/standard/60857.html",
+   "source_kind": "صفحة رسمية (النص مدفوع)",
+   "status": "summary",
+   "status_note_ar": "الملخص الرسمي فقط. النص الكامل لأي من الطبعتين مدفوع ولم يُقرأ.",
+   "categories": [],
+   "categories_note_ar": "",
+   "total_points": null,
+   "rating_levels": [],
+   "levels_note_ar": "مش نظام تقييم — شهادة نظام إدارة. نسخة 2026 بتشدد على تغيّر المناخ والتنوع البيولوجي وكفاءة الموارد حسب وصف ISO.",
+   "cost_ar": "مدفوع",
+   "cost_note_ar": "",
+   "criteria": [
+    {
+     "code": "EMS",
+     "name_ar": "متطلبات نظام إدارة بيئية قابل للتحسين المستمر",
+     "points": null
+    },
+    {
+     "code": "HLS",
+     "name_ar": "بنية عليا موحدة تتكامل مع أنظمة ISO الأخرى (قيادة، تفكير قائم على المخاطر)",
+     "points": null
+    },
+    {
+     "code": "2026",
+     "name_ar": "الطبعة الحالية 2026: بنية أوضح وتوافق أقوى مع أولويات البيئة الحالية (مناخ، تنوع بيولوجي، موارد)",
+     "points": null
+    }
+   ],
+   "limits": [],
+   "pages": [
+    {
+     "label": "ISO 14001:2015 — صفحة المعيار",
+     "url": "https://www.iso.org/standard/60857.html",
+     "page": "قسم What is ISO 14001:2015 وحالة 95.99 وإحالة إلى 2026"
+    }
+   ],
+   "gaps": [
+    "نص 14001:2026 مدفوع ولم يُقرأ؛ حتى تاريخ إصداره الدقيق مش مسجّل هنا.",
+    "متطلبات الانتقال من 2015 إلى 2026 مش مقروءة."
+   ],
+   "missing_fields_ar": [],
+   "depth_ar": "ملخص رسمي أو جزء من المستند؛ الأرقام الناقصة غير مخمّنة"
+  },
+  {
+   "id": "iso14064",
+   "n": 23,
+   "group": "standards",
+   "kind": "معيار حساب",
+   "name_ar": "ISO 14064-1:2018 — الغازات الدفيئة: تحديد الكم والإبلاغ على مستوى المنظمة",
+   "name_en": "ISO 14064-1:2018 Greenhouse gases — Specification with guidance at the organization level for quantification and reporting of greenhouse gas emissions and removals",
+   "abbr": "ISO 14064-1:2018",
+   "country_ar": "دولي",
+   "issuer_ar": "المنظمة الدولية للمعايير (ISO) — TC 207/SC 7",
+   "issuer_url": "https://www.iso.org/standard/66453.html",
+   "scope_ar": "قواعد تحديد كمية الانبعاثات والإزالات على مستوى المنظمة والإبلاغ عنها، مع فصل الانبعاثات المباشرة وغير المباشرة.",
+   "version_read": "صفحة ISO الرسمية للطبعة 2018",
+   "version_note_ar": "المقروء صفحة ISO الرسمية (العنوان والنطاق). النص مدفوع ولم يُقرأ، فمفيش جداول أو فئات انبعاثات مرقّمة مسجّلة.",
+   "source_url": "https://www.iso.org/standard/66453.html",
+   "source_kind": "صفحة رسمية (النص مدفوع)",
+   "status": "summary",
+   "status_note_ar": "الملخص الرسمي فقط. أي رقم أو فئة لازم تُقرأ من النص المدفوع.",
+   "categories": [],
+   "categories_note_ar": "",
+   "total_points": null,
+   "rating_levels": [],
+   "levels_note_ar": "",
+   "cost_ar": "مدفوع",
+   "cost_note_ar": "",
+   "criteria": [
+    {
+     "code": "Scope",
+     "name_ar": "تحديد الكم والإبلاغ عن انبعاثات وإزالات الغازات الدفيئة على مستوى المنظمة",
+     "points": null
+    },
+    {
+     "code": "Boundaries",
+     "name_ar": "تحديد الحدود التنظيمية والتشغيلية وفصل الانبعاثات المباشرة عن غير المباشرة",
+     "points": null
+    }
+   ],
+   "limits": [],
+   "pages": [
+    {
+     "label": "ISO 14064-1:2018",
+     "url": "https://www.iso.org/standard/66453.html",
+     "page": "صفحة المعيار"
+    }
+   ],
+   "gaps": [
+    "نص المعيار مدفوع: مفيش فئات أو معاملات مسجّلة."
+   ],
+   "missing_fields_ar": [],
+   "depth_ar": "ملخص رسمي أو جزء من المستند؛ الأرقام الناقصة غير مخمّنة"
+  },
+  {
+   "id": "iso21930",
+   "n": 24,
+   "group": "standards",
+   "kind": "معيار بيانات",
+   "name_ar": "ISO 21930:2017 — قواعد أساسية لإعلانات الأداء البيئي للمنتجات الإنشائية",
+   "name_en": "ISO 21930:2017 Sustainability in buildings and civil engineering works — Core rules for environmental product declarations of construction products and services",
+   "abbr": "ISO 21930:2017",
+   "country_ar": "دولي",
+   "issuer_ar": "المنظمة الدولية للمعايير (ISO) — TC 59/SC 17",
+   "issuer_url": "https://www.iso.org/standard/61694.html",
+   "scope_ar": "قواعد أساسية (PCR) لإعداد إعلانات الأداء البيئي EPD لمنتجات وخدمات الإنشاء، بما يتسق مع مبادئ تقييم دورة الحياة.",
+   "version_read": "صفحة ISO الرسمية للطبعة 2017",
+   "version_note_ar": "المقروء صفحة ISO الرسمية. النص مدفوع؛ مفيش مؤشرات أو مراحل دورة حياة مرقّمة مسجّلة.",
+   "source_url": "https://www.iso.org/standard/61694.html",
+   "source_kind": "صفحة رسمية (النص مدفوع)",
+   "status": "summary",
+   "status_note_ar": "الملخص الرسمي فقط. التفاصيل (المؤشرات، مراحل دورة الحياة، قواعد الإسناد) مش مسجّلة.",
+   "categories": [],
+   "categories_note_ar": "",
+   "total_points": null,
+   "rating_levels": [],
+   "levels_note_ar": "",
+   "cost_ar": "مدفوع",
+   "cost_note_ar": "",
+   "criteria": [
+    {
+     "code": "EPD",
+     "name_ar": "قواعد أساسية موحدة لإعلانات الأداء البيئي للمنتجات والخدمات الإنشائية",
+     "points": null
+    },
+    {
+     "code": "LCA",
+     "name_ar": "الربط بمبادئ تقييم دورة الحياة لضمان قابلية المقارنة بين الإعلانات",
+     "points": null
+    }
+   ],
+   "limits": [],
+   "pages": [
+    {
+     "label": "ISO 21930:2017",
+     "url": "https://www.iso.org/standard/61694.html",
+     "page": "صفحة المعيار"
+    }
+   ],
+   "gaps": [
+    "نص المعيار مدفوع: مفيش مؤشرات أو مراحل مسجّلة.",
+    "مقارنته بـEN 15804 لم تُقرأ."
+   ],
+   "missing_fields_ar": [],
+   "depth_ar": "ملخص رسمي أو جزء من المستند؛ الأرقام الناقصة غير مخمّنة"
+  },
+  {
+   "id": "ghgp",
+   "n": 25,
+   "group": "standards",
+   "kind": "معيار حساب",
+   "name_ar": "بروتوكول الغازات الدفيئة — المعيار المؤسسي للمحاسبة والإبلاغ",
+   "name_en": "GHG Protocol Corporate Accounting and Reporting Standard",
+   "abbr": "GHG Protocol",
+   "country_ar": "دولي",
+   "issuer_ar": "معهد الموارد العالمية (WRI) ومجلس الأعمال العالمي للتنمية المستدامة (WBCSD)",
+   "issuer_url": "https://ghgprotocol.org/corporate-standard",
+   "scope_ar": "متطلبات وإرشاد لإعداد جرد انبعاثات الغازات الدفيئة على مستوى المنظمة، ويشمل النطاقات 1 و2 و3 مع معايير منفصلة للنطاقين 2 و3.",
+   "version_read": "الطبعة المنقحة من المعيار المؤسسي + إرشاد النطاق 2 (2015) — من صفحة GHG Protocol الرسمية",
+   "version_note_ar": "المقروء صفحة المعيار الرسمية: الغازات السبعة، النطاقات، وإرشاد النطاق 2 لسنة 2015. نص المعيار الكامل (PDF 3.5 ميجا) متاح للتحميل ولم يُقرأ بالكامل.",
+   "source_url": "https://ghgprotocol.org/corporate-standard",
+   "source_kind": "صفحة رسمية (النص متاح للتحميل)",
+   "status": "summary",
+   "status_note_ar": "الملخص الرسمي مقروء. تفاصيل النطاق 3 في معيار منفصل لم يُقرأ، ومعاملات الانبعاثات مش مسجّلة.",
+   "categories": [
+    {
+     "code": "S1",
+     "name_ar": "النطاق 1: انبعاثات مباشرة",
+     "name_en": "Scope 1",
+     "points": null,
+     "weight_pct": null,
+     "criteria_count": null
+    },
+    {
+     "code": "S2",
+     "name_ar": "النطاق 2: طاقة مشتراة (كهرباء وبخار وتدفئة وتبريد)",
+     "name_en": "Scope 2",
+     "points": null,
+     "weight_pct": null,
+     "criteria_count": null
+    },
+    {
+     "code": "S3",
+     "name_ar": "النطاق 3: سلسلة القيمة",
+     "name_en": "Scope 3",
+     "points": null,
+     "weight_pct": null,
+     "criteria_count": null
+    }
+   ],
+   "categories_note_ar": "النطاق 3 له معيار منفصل (Corporate Value Chain Standard) لم يُقرأ في هذه الجولة.",
+   "total_points": null,
+   "rating_levels": [],
+   "levels_note_ar": "",
+   "cost_ar": "مجاني",
+   "cost_note_ar": "",
+   "criteria": [
+    {
+     "code": "Gases",
+     "name_ar": "سبعة غازات: ثاني أكسيد الكربون، الميثان، أكسيد النيتروز، HFCs، PFCs، SF6، NF3",
+     "points": null
+    },
+    {
+     "code": "Scope 2 Guidance 2015",
+     "name_ar": "قياس والإبلاغ عن انبعاثات الكهرباء والبخار والتدفئة والتبريد المشتراة",
+     "points": null
+    },
+    {
+     "code": "Neutrality",
+     "name_ar": "المعيار محايد تجاه البرامج والسياسات، ومتوافق مع معظم برامج الغازات الدفيئة القائمة",
+     "points": null
+    }
+   ],
+   "limits": [],
+   "pages": [
+    {
+     "label": "GHG Protocol Corporate Standard",
+     "url": "https://ghgprotocol.org/corporate-standard",
+     "page": "قسم About the Corporate Standard وإرشاد النطاق 2"
+    }
+   ],
+   "gaps": [
+    "نص المعيار الكامل ومعيار النطاق 3 لم يُقرأا.",
+    "معاملات الانبعاثات (مثل kgCO2e/kWh لمصر) مش مسجّلة من مصدر مقروء."
+   ],
+   "missing_fields_ar": [
+    "نقاط أو أوزان الفئات"
+   ],
+   "depth_ar": "ملخص رسمي أو جزء من المستند؛ الأرقام الناقصة غير مخمّنة"
+  }
+ ],
+ "summary_table_ar": [
+  {
+   "id": "gprs",
+   "n": 1,
+   "name_ar": "نظام الهرم الأخضر المصري لتقييم المباني",
+   "abbr": "GPRS",
+   "issuer_ar": "المجلس المصري للأبنية الخضراء (EGBC) مع المركز القومي لبحوث الإسكان والبناء (HBRC)",
+   "country_ar": "مصر",
+   "categories_count": 7,
+   "rating_levels_ar": "مُعتمد / الهرم الفضي / الهرم الذهبي / الهرم الأخضر / غير مُعتمد",
+   "completeness_ar": "الفئات والأوزان مقروءة",
+   "status": "standard"
+  },
+  {
+   "id": "law4",
+   "n": 2,
+   "name_ar": "قانون البيئة رقم 4 لسنة 1994 ولائحته التنفيذية",
+   "abbr": "Law 4/1994",
+   "issuer_ar": "مجلس الشعب ورئيس الجمهورية — جهاز شئون البيئة هو الجهة المختصة",
+   "country_ar": "مصر",
+   "categories_count": 5,
+   "rating_levels_ar": "لا يوجد نظام مستويات",
+   "completeness_ar": "الفئات والأوزان مقروءة",
+   "status": "standard"
+  },
+  {
+   "id": "law105",
+   "n": 3,
+   "name_ar": "القانون 105 لسنة 2015 بتعديل بعض أحكام قانون البيئة",
+   "abbr": "Law 105/2015",
+   "issuer_ar": "رئيس الجمهورية — الجريدة الرسمية العدد 42 مكرر (أ) في 19 أكتوبر 2015، العمل به من 20 أكتوبر 2015",
+   "country_ar": "مصر",
+   "categories_count": 0,
+   "rating_levels_ar": "لا يوجد نظام مستويات",
+   "completeness_ar": "لم يُتحقق",
+   "status": "unverified"
+  },
+  {
+   "id": "dec964",
+   "n": 4,
+   "name_ar": "قرار رئيس مجلس الوزراء 964 لسنة 2015 بتعديل اللائحة التنفيذية لقانون البيئة",
+   "abbr": "Decree 964/2015",
+   "issuer_ar": "رئيس مجلس الوزراء — صدر 19 أبريل 2015",
+   "country_ar": "مصر",
+   "categories_count": 0,
+   "rating_levels_ar": "لا يوجد نظام مستويات",
+   "completeness_ar": "لم يُتحقق",
+   "status": "unverified"
+  },
+  {
+   "id": "law48",
+   "n": 5,
+   "name_ar": "قانون 48 لسنة 1982 في شأن حماية نهر النيل والمجاري المائية من التلوث",
+   "abbr": "Law 48/1982",
+   "issuer_ar": "وزارة الموارد المائية والري",
+   "country_ar": "مصر",
+   "categories_count": 3,
+   "rating_levels_ar": "لا يوجد نظام مستويات",
+   "completeness_ar": "ملخص أو جزء",
+   "status": "summary"
+  },
+  {
+   "id": "law202",
+   "n": 6,
+   "name_ar": "قانون تنظيم إدارة المخلفات رقم 202 لسنة 2020",
+   "abbr": "Law 202/2020",
+   "issuer_ar": "مجلس النواب ورئيس الجمهورية — جهاز تنظيم إدارة المخلفات",
+   "country_ar": "مصر",
+   "categories_count": 5,
+   "rating_levels_ar": "لا يوجد نظام مستويات",
+   "completeness_ar": "ملخص أو جزء",
+   "status": "summary"
+  },
+  {
+   "id": "eia-eeaa",
+   "n": 7,
+   "name_ar": "نظام تقييم الأثر البيئي المصري: تصنيف أ وب وج",
+   "abbr": "EIA",
+   "issuer_ar": "جهاز شئون البيئة (EEAA)",
+   "country_ar": "مصر",
+   "categories_count": 3,
+   "rating_levels_ar": "لا يوجد نظام مستويات",
+   "completeness_ar": "ملخص أو جزء",
+   "status": "summary"
+  },
+  {
+   "id": "leed",
+   "n": 8,
+   "name_ar": "الريادة في تصميم الطاقة والبيئة",
+   "abbr": "LEED v4.1 BD+C",
+   "issuer_ar": "مجلس المباني الخضراء الأمريكي (USGBC) — التحقق من طرف ثالث بواسطة GBCI",
+   "country_ar": "الولايات المتحدة (يُطبَّق عالميًا)",
+   "categories_count": 9,
+   "rating_levels_ar": "معتمد / فضي / ذهبي / بلاتيني",
+   "completeness_ar": "ملخص أو جزء",
+   "status": "summary"
+  },
+  {
+   "id": "breeam",
+   "n": 9,
+   "name_ar": "طريقة تقييم الأبحاث البيئية للمباني — الإنشاء الجديد بالمملكة المتحدة",
+   "abbr": "BREEAM UK NC v6.1",
+   "issuer_ar": "BRE (مؤسسة أبحاث البناء)",
+   "country_ar": "المملكة المتحدة (يُطبَّق عالميًا)",
+   "categories_count": 10,
+   "rating_levels_ar": "متميّز / ممتاز / جيد جدًا / جيد / مقبول …",
+   "completeness_ar": "الفئات والأوزان مقروءة",
+   "status": "standard"
+  },
+  {
+   "id": "edge",
+   "n": 10,
+   "name_ar": "التميّز في التصميم لتحقيق الكفاءة",
+   "abbr": "EDGE",
+   "issuer_ar": "مؤسسة التمويل الدولية (IFC)",
+   "country_ar": "عالمي (مؤسسة التمويل الدولية IFC — مجموعة البنك الدولي)",
+   "categories_count": 3,
+   "rating_levels_ar": "EDGE معتمد / EDGE متقدم / EDGE صفر كربون",
+   "completeness_ar": "الفئات والأوزان مقروءة",
+   "status": "standard"
+  },
+  {
+   "id": "greenglobes",
+   "n": 11,
+   "name_ar": "الكرة الأرضية الخضراء — التصميم والإنشاء الجديد",
+   "abbr": "ANSI/GBI 01-2021",
+   "issuer_ar": "مبادرة المباني الخضراء (GBI)",
+   "country_ar": "الولايات المتحدة وكندا",
+   "categories_count": 6,
+   "rating_levels_ar": "كرة واحدة (الحد الأدنى للشهادة) / كرتان / ثلاث كرات / أربع كرات",
+   "completeness_ar": "الفئات والأوزان مقروءة",
+   "status": "standard"
+  },
+  {
+   "id": "well",
+   "n": 12,
+   "name_ar": "معيار WELL للمباني — الصحة والرفاهية",
+   "abbr": "WELL v2",
+   "issuer_ar": "معهد WELL الدولي (IWBI)",
+   "country_ar": "الولايات المتحدة (يُطبَّق عالميًا)",
+   "categories_count": 10,
+   "rating_levels_ar": "برونزي / فضي / ذهبي / بلاتيني",
+   "completeness_ar": "ملخص أو جزء",
+   "status": "summary"
+  },
+  {
+   "id": "dgnb",
+   "n": 13,
+   "name_ar": "مجلس البناء المستدام الألماني — المباني الجديدة",
+   "abbr": "DGNB 2023",
+   "issuer_ar": "مجلس البناء المستدام الألماني (DGNB)",
+   "country_ar": "ألمانيا (يُطبَّق دوليًا بنسخة منفصلة)",
+   "categories_count": 6,
+   "rating_levels_ar": "بلاتيني / ذهبي / فضي / برونزي",
+   "completeness_ar": "ملخص أو جزء",
+   "status": "summary"
+  },
+  {
+   "id": "casbee",
+   "n": 14,
+   "name_ar": "نظام تقييم الأداء البيئي الشامل للمباني — اليابان",
+   "abbr": "CASBEE BD (NC) 2024",
+   "issuer_ar": "معهد بحوث البناء الياباني (IBECs) بالتعاون مع جمعية البناء المستدام اليابانية (JSBC)",
+   "country_ar": "اليابان",
+   "categories_count": 6,
+   "rating_levels_ar": "S — ممتاز / A — جيد جدًا / B+ — جيد / B− — ضعيف نسبيًا / C — ضعيف",
+   "completeness_ar": "الفئات والأوزان مقروءة",
+   "status": "standard"
+  },
+  {
+   "id": "greenstar",
+   "n": 15,
+   "name_ar": "نجمة خضراء — المباني (أستراليا)",
+   "abbr": "Green Star",
+   "issuer_ar": "مجلس المباني الخضراء الأسترالي (GBCA)",
+   "country_ar": "أستراليا (ونيوزيلندا بنسخة منفصلة)",
+   "categories_count": 8,
+   "rating_levels_ar": "4 نجوم / 5 نجوم / 6 نجوم",
+   "completeness_ar": "الفئات والأوزان مقروءة",
+   "status": "standard"
+  },
+  {
+   "id": "estidama",
+   "n": 16,
+   "name_ar": "نظام تقييم اللؤلؤة — استدامة (أبوظبي)",
+   "abbr": "Pearl PBRS v1.0",
+   "issuer_ar": "دائرة البلديات والنقل (DMT) — سابقًا مجلس التخطيط العمراني (UPC)",
+   "country_ar": "الإمارات — إمارة أبوظبي",
+   "categories_count": 7,
+   "rating_levels_ar": "لؤلؤة واحدة / لؤلؤتان / ثلاث لآلئ / أربع لآلئ / خمس لآلئ",
+   "completeness_ar": "الفئات والأوزان مقروءة",
+   "status": "standard"
+  },
+  {
+   "id": "gsas",
+   "n": 17,
+   "name_ar": "نظام التقييم العالمي للاستدامة — التصميم والبناء (قطر)",
+   "abbr": "GSAS-D&B",
+   "issuer_ar": "مؤسسة الخليج للبحوث والتطوير (GORD)",
+   "country_ar": "قطر (يُطبَّق إقليميًا)",
+   "categories_count": 8,
+   "rating_levels_ar": "مرفوض / نجمة إلى ست نجوم",
+   "completeness_ar": "ملخص أو جزء",
+   "status": "summary"
+  },
+  {
+   "id": "mostadam",
+   "n": 18,
+   "name_ar": "مستدام — نظام التقييم السعودي للمباني",
+   "abbr": "Mostadam",
+   "issuer_ar": "منصة مستدام السعودية (mostadam.sa) — النظام مبني على كود البناء السعودي SBC وعلى الكود السكني SBC 1001",
+   "country_ar": "المملكة العربية السعودية",
+   "categories_count": 9,
+   "rating_levels_ar": "أخضر / برونزي / فضي / ذهبي / ماسي",
+   "completeness_ar": "ملخص أو جزء",
+   "status": "summary"
+  },
+  {
+   "id": "ashrae901",
+   "n": 19,
+   "name_ar": "معيار ASHRAE 90.1 للطاقة في المواقع والمباني عدا السكنى المنخفضة",
+   "abbr": "ASHRAE 90.1-2022",
+   "issuer_ar": "الجمعية الأمريكية لمهندسي التدفئة والتبريد والتكييف (ASHRAE) مع IES",
+   "country_ar": "الولايات المتحدة (يُستخدم كمرجع دولي)",
+   "categories_count": 0,
+   "rating_levels_ar": "لا يوجد نظام مستويات",
+   "completeness_ar": "ملخص أو جزء",
+   "status": "summary"
+  },
+  {
+   "id": "ashrae1891",
+   "n": 20,
+   "name_ar": "المعيار 189.1 للمباني الخضراء عالية الأداء — أساس الكود الدولي الأخضر IgCC",
+   "abbr": "ASHRAE 189.1",
+   "issuer_ar": "ASHRAE مع ICC وUSGBC وIES وAIA",
+   "country_ar": "الولايات المتحدة",
+   "categories_count": 0,
+   "rating_levels_ar": "لا يوجد نظام مستويات",
+   "completeness_ar": "ملخص أو جزء",
+   "status": "summary"
+  },
+  {
+   "id": "iso50001",
+   "n": 21,
+   "name_ar": "ISO 50001:2018 — أنظمة إدارة الطاقة",
+   "abbr": "ISO 50001:2018",
+   "issuer_ar": "المنظمة الدولية للمعايير (ISO) — اللجنة TC 301",
+   "country_ar": "دولي",
+   "categories_count": 0,
+   "rating_levels_ar": "لا يوجد نظام مستويات",
+   "completeness_ar": "ملخص أو جزء",
+   "status": "summary"
+  },
+  {
+   "id": "iso14001",
+   "n": 22,
+   "name_ar": "ISO 14001 — أنظمة الإدارة البيئية",
+   "abbr": "ISO 14001",
+   "issuer_ar": "المنظمة الدولية للمعايير (ISO) — اللجنة TC 207/SC 1",
+   "country_ar": "دولي",
+   "categories_count": 0,
+   "rating_levels_ar": "لا يوجد نظام مستويات",
+   "completeness_ar": "ملخص أو جزء",
+   "status": "summary"
+  },
+  {
+   "id": "iso14064",
+   "n": 23,
+   "name_ar": "ISO 14064-1:2018 — الغازات الدفيئة: تحديد الكم والإبلاغ على مستوى المنظمة",
+   "abbr": "ISO 14064-1:2018",
+   "issuer_ar": "المنظمة الدولية للمعايير (ISO) — TC 207/SC 7",
+   "country_ar": "دولي",
+   "categories_count": 0,
+   "rating_levels_ar": "لا يوجد نظام مستويات",
+   "completeness_ar": "ملخص أو جزء",
+   "status": "summary"
+  },
+  {
+   "id": "iso21930",
+   "n": 24,
+   "name_ar": "ISO 21930:2017 — قواعد أساسية لإعلانات الأداء البيئي للمنتجات الإنشائية",
+   "abbr": "ISO 21930:2017",
+   "issuer_ar": "المنظمة الدولية للمعايير (ISO) — TC 59/SC 17",
+   "country_ar": "دولي",
+   "categories_count": 0,
+   "rating_levels_ar": "لا يوجد نظام مستويات",
+   "completeness_ar": "ملخص أو جزء",
+   "status": "summary"
+  },
+  {
+   "id": "ghgp",
+   "n": 25,
+   "name_ar": "بروتوكول الغازات الدفيئة — المعيار المؤسسي للمحاسبة والإبلاغ",
+   "abbr": "GHG Protocol",
+   "issuer_ar": "معهد الموارد العالمية (WRI) ومجلس الأعمال العالمي للتنمية المستدامة (WBCSD)",
+   "country_ar": "دولي",
+   "categories_count": 3,
+   "rating_levels_ar": "لا يوجد نظام مستويات",
+   "completeness_ar": "ملخص أو جزء",
+   "status": "summary"
+  }
+ ],
+ "gaps_index": [
+  {
+   "system_id": "gprs",
+   "system_ar": "نظام الهرم الأخضر المصري لتقييم المباني",
+   "status": "standard",
+   "gap_ar": "رسوم التسجيل والشهادة غير منشورة في المصدر المقروء."
+  },
+  {
+   "system_id": "gprs",
+   "system_ar": "نظام الهرم الأخضر المصري لتقييم المباني",
+   "status": "standard",
+   "gap_ar": "الحدود الرقمية لمستويات 2017 مش من الدليل نفسه."
+  },
+  {
+   "system_id": "gprs",
+   "system_ar": "نظام الهرم الأخضر المصري لتقييم المباني",
+   "status": "standard",
+   "gap_ar": "تعارض بين مصدرين على عدد المستويات: أربعة مقابل خمسة."
+  },
+  {
+   "system_id": "law4",
+   "system_ar": "قانون البيئة رقم 4 لسنة 1994 ولائحته التنفيذية",
+   "status": "standard",
+   "gap_ar": "نص الملحق 6 المعدّل بالقرار 964/2015 لم يُقرأ."
+  },
+  {
+   "system_id": "law4",
+   "system_ar": "قانون البيئة رقم 4 لسنة 1994 ولائحته التنفيذية",
+   "status": "standard",
+   "gap_ar": "حدود الصرف السائل في قانون 48/1982 ولائحته، مش في هذا القانون."
+  },
+  {
+   "system_id": "law105",
+   "system_ar": "القانون 105 لسنة 2015 بتعديل بعض أحكام قانون البيئة",
+   "status": "unverified",
+   "gap_ar": "نص القانون نفسه غير مقروء (مستند مصوّر). أي بند منه لازم يُقرأ من الجريدة الرسمية أو نسخة نصية موثوقة."
+  },
+  {
+   "system_id": "dec964",
+   "system_ar": "قرار رئيس مجلس الوزراء 964 لسنة 2015 بتعديل اللائحة التنفيذية لقانون البيئة",
+   "status": "unverified",
+   "gap_ar": "جدول الملحق 6 المعدّل غير مقروء. أي تصميم على الحدود الحالية لازم يقرأ الجدول من نسخة نصية رسمية."
+  },
+  {
+   "system_id": "law48",
+   "system_ar": "قانون 48 لسنة 1982 في شأن حماية نهر النيل والمجاري المائية من التلوث",
+   "status": "summary",
+   "gap_ar": "جدول الحدود القصوى للصرف في النيل (لائحة 8/1982) لم يُقرأ."
+  },
+  {
+   "system_id": "law202",
+   "system_ar": "قانون تنظيم إدارة المخلفات رقم 202 لسنة 2020",
+   "status": "summary",
+   "gap_ar": "اللائحة التنفيذية ومعايير الممارسة السليمة بيئيًا لم تُقرأ."
+  },
+  {
+   "system_id": "eia-eeaa",
+   "system_ar": "نظام تقييم الأثر البيئي المصري: تصنيف أ وب وج",
+   "status": "summary",
+   "gap_ar": "جداول المشروعات المصنفة ومتطلبات الدراسة لكل فئة لم تُقرأ."
+  },
+  {
+   "system_id": "eia-eeaa",
+   "system_ar": "نظام تقييم الأثر البيئي المصري: تصنيف أ وب وج",
+   "status": "summary",
+   "gap_ar": "لا يوجد في المصدر المقروء رقم لمدة المراجعة أو رسوم التقييم."
+  },
+  {
+   "system_id": "leed",
+   "system_ar": "الريادة في تصميم الطاقة والبيئة",
+   "status": "summary",
+   "gap_ar": "توزيع النقاط على الفئات لم يُتحقق من كارت v4.1 نفسه."
+  },
+  {
+   "system_id": "leed",
+   "system_ar": "الريادة في تصميم الطاقة والبيئة",
+   "status": "summary",
+   "gap_ar": "رسوم الشهادة لم تُقرأ."
+  },
+  {
+   "system_id": "leed",
+   "system_ar": "الريادة في تصميم الطاقة والبيئة",
+   "status": "summary",
+   "gap_ar": "LEED v5 لم يُقرأ إطلاقًا — مذكور كنسخة أحدث فقط."
+  },
+  {
+   "system_id": "breeam",
+   "system_ar": "طريقة تقييم الأبحاث البيئية للمباني — الإنشاء الجديد بالمملكة المتحدة",
+   "status": "standard",
+   "gap_ar": "عدد الكريدتات في كل فئة لم يُقرأ بالكامل."
+  },
+  {
+   "system_id": "breeam",
+   "system_ar": "طريقة تقييم الأبحاث البيئية للمباني — الإنشاء الجديد بالمملكة المتحدة",
+   "status": "standard",
+   "gap_ar": "رسوم الشهادة غير مقروءة."
+  },
+  {
+   "system_id": "edge",
+   "system_ar": "التميّز في التصميم لتحقيق الكفاءة",
+   "status": "standard",
+   "gap_ar": "الأوزان النسبية للفئات الثلاث غير منشورة في الدليل المقروء."
+  },
+  {
+   "system_id": "edge",
+   "system_ar": "التميّز في التصميم لتحقيق الكفاءة",
+   "status": "standard",
+   "gap_ar": "رسوم التسجيل غير مقروءة."
+  },
+  {
+   "system_id": "greenglobes",
+   "system_ar": "الكرة الأرضية الخضراء — التصميم والإنشاء الجديد",
+   "status": "standard",
+   "gap_ar": "حدود مستويات الكرات 2 و3 و4 لم تُقرأ."
+  },
+  {
+   "system_id": "greenglobes",
+   "system_ar": "الكرة الأرضية الخضراء — التصميم والإنشاء الجديد",
+   "status": "standard",
+   "gap_ar": "عدد الكريدتات لكل فئة لم يُقرأ."
+  },
+  {
+   "system_id": "greenglobes",
+   "system_ar": "الكرة الأرضية الخضراء — التصميم والإنشاء الجديد",
+   "status": "standard",
+   "gap_ar": "رسوم الشهادة لم تُقرأ."
+  },
+  {
+   "system_id": "well",
+   "system_ar": "معيار WELL للمباني — الصحة والرفاهية",
+   "status": "summary",
+   "gap_ar": "تفاصيل الخصائص (Feature Library) لم تُقرأ."
+  },
+  {
+   "system_id": "well",
+   "system_ar": "معيار WELL للمباني — الصحة والرفاهية",
+   "status": "summary",
+   "gap_ar": "رسوم الشهادة لم تُقرأ."
+  },
+  {
+   "system_id": "dgnb",
+   "system_ar": "مجلس البناء المستدام الألماني — المباني الجديدة",
+   "status": "summary",
+   "gap_ar": "حدود مستويات الشهادة الرقمية لم تُقرأ."
+  },
+  {
+   "system_id": "dgnb",
+   "system_ar": "مجلس البناء المستدام الألماني — المباني الجديدة",
+   "status": "summary",
+   "gap_ar": "أوزان المعايير الفرعية لم تُقرأ."
+  },
+  {
+   "system_id": "dgnb",
+   "system_ar": "مجلس البناء المستدام الألماني — المباني الجديدة",
+   "status": "summary",
+   "gap_ar": "رسوم الشهادة لم تُقرأ."
+  },
+  {
+   "system_id": "casbee",
+   "system_ar": "نظام تقييم الأداء البيئي الشامل للمباني — اليابان",
+   "status": "standard",
+   "gap_ar": "أوزان كل فئة فرعية لم تُسجَّل بالكامل."
+  },
+  {
+   "system_id": "casbee",
+   "system_ar": "نظام تقييم الأداء البيئي الشامل للمباني — اليابان",
+   "status": "standard",
+   "gap_ar": "رسوم التقييم لم تُقرأ."
+  },
+  {
+   "system_id": "greenstar",
+   "system_ar": "نجمة خضراء — المباني (أستراليا)",
+   "status": "standard",
+   "gap_ar": "النسب المئوية للفئات غير مطبوعة (النظام بيحسب من 100 نقطة)."
+  },
+  {
+   "system_id": "greenstar",
+   "system_ar": "نجمة خضراء — المباني (أستراليا)",
+   "status": "standard",
+   "gap_ar": "رسوم التسجيل والشهادة لم تُقرأ."
+  },
+  {
+   "system_id": "estidama",
+   "system_ar": "نظام تقييم اللؤلؤة — استدامة (أبوظبي)",
+   "status": "standard",
+   "gap_ar": "تفاصيل الكريدتات الإلزامية والاختيارية لكل فئة لم تُقرأ."
+  },
+  {
+   "system_id": "estidama",
+   "system_ar": "نظام تقييم اللؤلؤة — استدامة (أبوظبي)",
+   "status": "standard",
+   "gap_ar": "رسوم التقييم لم تُقرأ."
+  },
+  {
+   "system_id": "gsas",
+   "system_ar": "نظام التقييم العالمي للاستدامة — التصميم والبناء (قطر)",
+   "status": "summary",
+   "gap_ar": "جدول أوزان الفئات الثمانية كاملًا لم يُقرأ (رسم بياني)."
+  },
+  {
+   "system_id": "gsas",
+   "system_ar": "نظام التقييم العالمي للاستدامة — التصميم والبناء (قطر)",
+   "status": "summary",
+   "gap_ar": "أوزان الكريدتات داخل كل فئة لم تُقرأ."
+  },
+  {
+   "system_id": "gsas",
+   "system_ar": "نظام التقييم العالمي للاستدامة — التصميم والبناء (قطر)",
+   "status": "summary",
+   "gap_ar": "رسوم التسجيل والشهادة لم تُقرأ."
+  },
+  {
+   "system_id": "mostadam",
+   "system_ar": "مستدام — نظام التقييم السعودي للمباني",
+   "status": "summary",
+   "gap_ar": "مجموع نقاط كل فئة لم يُقرأ من فصل الكريدتات."
+  },
+  {
+   "system_id": "mostadam",
+   "system_ar": "مستدام — نظام التقييم السعودي للمباني",
+   "status": "summary",
+   "gap_ar": "نسخة المباني التجارية والمجتمعات لم تُقرأ."
+  },
+  {
+   "system_id": "mostadam",
+   "system_ar": "مستدام — نظام التقييم السعودي للمباني",
+   "status": "summary",
+   "gap_ar": "رسوم التسجيل لم تُقرأ."
+  },
+  {
+   "system_id": "ashrae901",
+   "system_ar": "معيار ASHRAE 90.1 للطاقة في المواقع والمباني عدا السكنى المنخفضة",
+   "status": "summary",
+   "gap_ar": "نص المعيار مدفوع: مفيش جداول أو قيم مسجّلة."
+  },
+  {
+   "system_id": "ashrae901",
+   "system_ar": "معيار ASHRAE 90.1 للطاقة في المواقع والمباني عدا السكنى المنخفضة",
+   "status": "summary",
+   "gap_ar": "مسار الامتثال الرسمي (prescriptive / energy cost budget) لم يُقرأ من النص."
+  },
+  {
+   "system_id": "ashrae1891",
+   "system_ar": "المعيار 189.1 للمباني الخضراء عالية الأداء — أساس الكود الدولي الأخضر IgCC",
+   "status": "summary",
+   "gap_ar": "نص 189.1-2020 مدفوع ولم يُقرأ: لا بنود ولا أرقام."
+  },
+  {
+   "system_id": "ashrae1891",
+   "system_ar": "المعيار 189.1 للمباني الخضراء عالية الأداء — أساس الكود الدولي الأخضر IgCC",
+   "status": "summary",
+   "gap_ar": "إصدار 2024 من IgCC لم يُقرأ."
+  },
+  {
+   "system_id": "iso50001",
+   "system_ar": "ISO 50001:2018 — أنظمة إدارة الطاقة",
+   "status": "summary",
+   "gap_ar": "نص المعيار مدفوع: مفيش بنود مرقّمة أو متطلبات تفصيلية مسجّلة."
+  },
+  {
+   "system_id": "iso14001",
+   "system_ar": "ISO 14001 — أنظمة الإدارة البيئية",
+   "status": "summary",
+   "gap_ar": "نص 14001:2026 مدفوع ولم يُقرأ؛ حتى تاريخ إصداره الدقيق مش مسجّل هنا."
+  },
+  {
+   "system_id": "iso14001",
+   "system_ar": "ISO 14001 — أنظمة الإدارة البيئية",
+   "status": "summary",
+   "gap_ar": "متطلبات الانتقال من 2015 إلى 2026 مش مقروءة."
+  },
+  {
+   "system_id": "iso14064",
+   "system_ar": "ISO 14064-1:2018 — الغازات الدفيئة: تحديد الكم والإبلاغ على مستوى المنظمة",
+   "status": "summary",
+   "gap_ar": "نص المعيار مدفوع: مفيش فئات أو معاملات مسجّلة."
+  },
+  {
+   "system_id": "iso21930",
+   "system_ar": "ISO 21930:2017 — قواعد أساسية لإعلانات الأداء البيئي للمنتجات الإنشائية",
+   "status": "summary",
+   "gap_ar": "نص المعيار مدفوع: مفيش مؤشرات أو مراحل مسجّلة."
+  },
+  {
+   "system_id": "iso21930",
+   "system_ar": "ISO 21930:2017 — قواعد أساسية لإعلانات الأداء البيئي للمنتجات الإنشائية",
+   "status": "summary",
+   "gap_ar": "مقارنته بـEN 15804 لم تُقرأ."
+  },
+  {
+   "system_id": "ghgp",
+   "system_ar": "بروتوكول الغازات الدفيئة — المعيار المؤسسي للمحاسبة والإبلاغ",
+   "status": "summary",
+   "gap_ar": "نص المعيار الكامل ومعيار النطاق 3 لم يُقرأا."
+  },
+  {
+   "system_id": "ghgp",
+   "system_ar": "بروتوكول الغازات الدفيئة — المعيار المؤسسي للمحاسبة والإبلاغ",
+   "status": "summary",
+   "gap_ar": "معاملات الانبعاثات (مثل kgCO2e/kWh لمصر) مش مسجّلة من مصدر مقروء."
+  }
+ ],
+ "documents_read": [
+  {
+   "url": "https://pdfcoffee.com/green-pyramid-rating-system-gprs-pdf-free.html",
+   "label": "دليل GPRS 2.0-2017: جدول الفئات السبع والنقاط والأوزان",
+   "used_for": "نظام الهرم الأخضر المصري لتقييم المباني"
+  },
+  {
+   "url": "https://www.egypt-gbc.org/ratings.html",
+   "label": "مستويات التقييم على موقع المجلس",
+   "used_for": "نظام الهرم الأخضر المصري لتقييم المباني"
+  },
+  {
+   "url": "https://www.irbnet.de/daten/iconda/CIB_DC30580.pdf",
+   "label": "الحدود الرقمية للمستويات (وصف نسخة 2010)",
+   "used_for": "نظام الهرم الأخضر المصري لتقييم المباني"
+  },
+  {
+   "url": "https://www.mdpi.com/2075-5309/13/5/1274",
+   "label": "مصدر متعارض: خمسة مستويات وبلاتيني",
+   "used_for": "نظام الهرم الأخضر المصري لتقييم المباني"
+  },
+  {
+   "url": "https://faolex.fao.org/docs/pdf/egy4984E.pdf",
+   "label": "قانون البيئة 4/1994 مع اللائحة التنفيذية",
+   "used_for": "قانون البيئة رقم 4 لسنة 1994 ولائحته التنفيذية"
+  },
+  {
+   "url": "https://www.eeaa.gov.eg/laws/55/index",
+   "label": "صفحة القانون على موقع جهاز شئون البيئة",
+   "used_for": "قانون البيئة رقم 4 لسنة 1994 ولائحته التنفيذية"
+  },
+  {
+   "url": "https://www.eeaa.gov.eg/Topics/77/26/Details",
+   "label": "صفحة الانبعاثات الصناعية وتأكيد تعديل الملحق 6",
+   "used_for": "قانون البيئة رقم 4 لسنة 1994 ولائحته التنفيذية"
+  },
+  {
+   "url": "https://manshurat.org/node/13099",
+   "label": "فهرس القانون 105/2015",
+   "used_for": "القانون 105 لسنة 2015 بتعديل بعض أحكام قانون البيئة"
+  },
+  {
+   "url": "https://www.fao.org/faolex/en/documents/LEX-FAOC152229/presidential-decree-law-no-105-of-2015-amending-some-provisi-egy-2015",
+   "label": "سجل FAOLEX للقانون",
+   "used_for": "القانون 105 لسنة 2015 بتعديل بعض أحكام قانون البيئة"
+  },
+  {
+   "url": "https://leap.unep.org/en/akn/eg/act/decision/2015/964/eng%402015-04-19/overview",
+   "label": "سجل LEAP للقرار",
+   "used_for": "قرار رئيس مجلس الوزراء 964 لسنة 2015 بتعديل اللائحة التنفيذية لقانون البيئة"
+  },
+  {
+   "url": "https://www.mwri.gov.eg/wp-content/uploads/2020/01/Law-Nile-48-82.pdf",
+   "label": "نص قانون 48/1982",
+   "used_for": "قانون 48 لسنة 1982 في شأن حماية نهر النيل والمجاري المائية من التلوث"
+  },
+  {
+   "url": "https://www.mwri.gov.eg/?page_id=6271",
+   "label": "صفحة الوزارة عن القانون",
+   "used_for": "قانون 48 لسنة 1982 في شأن حماية نهر النيل والمجاري المائية من التلوث"
+  },
+  {
+   "url": "https://alhasswalawfirm.com/law-library/law-202-2020",
+   "label": "نص القانون 202/2020 كاملًا",
+   "used_for": "قانون تنظيم إدارة المخلفات رقم 202 لسنة 2020"
+  },
+  {
+   "url": "https://www.eeaa.gov.eg/Laws/56/index",
+   "label": "صفحة القانون على موقع جهاز شئون البيئة",
+   "used_for": "قانون تنظيم إدارة المخلفات رقم 202 لسنة 2020"
+  },
+  {
+   "url": "https://www.eeaa.gov.eg/Uploads/Project/Files/20221119135000850.pdf",
+   "label": "دليل معايير ESIA لجهاز شئون البيئة",
+   "used_for": "نظام تقييم الأثر البيئي المصري: تصنيف أ وب وج"
+  },
+  {
+   "url": "https://www.eeaa.gov.eg/Service/67/171/Index",
+   "label": "صفحة تقييم التأثير البيئي",
+   "used_for": "نظام تقييم الأثر البيئي المصري: تصنيف أ وب وج"
+  },
+  {
+   "url": "https://www.usgbc.org/sites/default/files/2021-03/LEED%20v4.1%20BDC%20190725_clean.pdf",
+   "label": "دليل LEED v4.1 BD+C",
+   "used_for": "الريادة في تصميم الطاقة والبيئة"
+  },
+  {
+   "url": "https://www.usgbc.org/leed/how-leed-works",
+   "label": "كيف يعمل LEED: 110 نقطة والمستويات",
+   "used_for": "الريادة في تصميم الطاقة والبيئة"
+  },
+  {
+   "url": "https://www.usgbc.org/leed/v41",
+   "label": "صفحة LEED v4.1 الرسمية: ترقية إلى ASHRAE 90.1-2016",
+   "used_for": "الريادة في تصميم الطاقة والبيئة"
+  },
+  {
+   "url": "https://newarkde.gov/DocumentCenter/View/11617",
+   "label": "قائمة مشروع LEED v4 BD+C New Construction (توزيع نقاط الفئات)",
+   "used_for": "الريادة في تصميم الطاقة والبيئة"
+  },
+  {
+   "url": "https://files.bregroup.com/breeam/technicalmanuals/sd/uk-new-construction-version-6/content/resources/output/pdf/sd5079-breeam-uk-new-construction-version-6.pdf",
+   "label": "BREEAM UK NC v6.1 — الدليل الفني",
+   "used_for": "طريقة تقييم الأبحاث البيئية للمباني — الإنشاء الجديد بالمملكة المتحدة"
+  },
+  {
+   "url": "https://edgebuildings.com/wp-content/uploads/2024/12/Part-1-EDGE-Building-Certification-Guidance-Rev-1.pdf",
+   "label": "EDGE User Guide Part 1 — Version 3",
+   "used_for": "التميّز في التصميم لتحقيق الكفاءة"
+  },
+  {
+   "url": "https://thegbi.org/wp-content/uploads/2023/01/ANSI-GBI_01-2021_Publication_Green_Globes_Assessment_for_Design_NC_and_Major_Renovations_FINAL_-_11-1021.pdf",
+   "label": "ANSI/GBI 01-2021 — المعيار",
+   "used_for": "الكرة الأرضية الخضراء — التصميم والإنشاء الجديد"
+  },
+  {
+   "url": "https://support.wellcertified.com/hc/en-us/articles/25650185551383-WELL-Certification-overview",
+   "label": "نظرة عامة على شهادة WELL",
+   "used_for": "معيار WELL للمباني — الصحة والرفاهية"
+  },
+  {
+   "url": "https://standard.wellcertified.com/v2/well-certification",
+   "label": "صفحة شهادة WELL v2",
+   "used_for": "معيار WELL للمباني — الصحة والرفاهية"
+  },
+  {
+   "url": "https://www.dgnb.de/en/certification/buildings/new-construction",
+   "label": "DGNB — منهجية المباني الجديدة",
+   "used_for": "مجلس البناء المستدام الألماني — المباني الجديدة"
+  },
+  {
+   "url": "https://www.ibecs.or.jp/CASBEE/english/document/CASBEE-BD%20(NC)%20Assessment%20Manual%202024%20Edition.pdf",
+   "label": "CASBEE BD (NC) 2024 — الدليل",
+   "used_for": "نظام تقييم الأداء البيئي الشامل للمباني — اليابان"
+  },
+  {
+   "url": "https://www.ibecs.or.jp/CASBEE/english/beeE.htm",
+   "label": "شرح BEE على موقع IBECs",
+   "used_for": "نظام تقييم الأداء البيئي الشامل للمباني — اليابان"
+  },
+  {
+   "url": "https://greenstarresources.gbca.au/greenstarresources.gbca.au_ratingtools/green-star-buildings/v1.0-rev-c/introduction",
+   "label": "Green Star Buildings v1.0 Rev C — المقدمة وجدول الكريدتات",
+   "used_for": "نجمة خضراء — المباني (أستراليا)"
+  },
+  {
+   "url": "https://pages.dmt.gov.ae/-/media/57346B04730942EEBAF60949CE1D94E7.ashx?newTab=1",
+   "label": "Pearl Building Rating System v1.0 — D&C",
+   "used_for": "نظام تقييم اللؤلؤة — استدامة (أبوظبي)"
+  },
+  {
+   "url": "https://gsas.gord.qa/wp-content/uploads/2025/08/GSAS-Technical-Guide.pdf",
+   "label": "GSAS Technical Guide 2025",
+   "used_for": "نظام التقييم العالمي للاستدامة — التصميم والبناء (قطر)"
+  },
+  {
+   "url": "https://subdivision-prod.ruh-s3.bluvalt.com/s3fs-public/mostadam/2024-05/Mostadam%20for%20Residential%20Buildings%20%28D%2BC%29.pdf",
+   "label": "Mostadam for Residential Buildings (D+C)",
+   "used_for": "مستدام — نظام التقييم السعودي للمباني"
+  },
+  {
+   "url": "https://www.ashrae.org/about/news/2023/newly-released-ashrae-90-1-2022-includes-expanded-scope-for-building-sites",
+   "label": "بيان إصدار 90.1-2022",
+   "used_for": "معيار ASHRAE 90.1 للطاقة في المواقع والمباني عدا السكنى المنخفضة"
+  },
+  {
+   "url": "https://www.ashrae.org/technical-resources/90-1-portal",
+   "label": "بوابة 90.1 على موقع ASHRAE",
+   "used_for": "معيار ASHRAE 90.1 للطاقة في المواقع والمباني عدا السكنى المنخفضة"
+  },
+  {
+   "url": "https://www.ashrae.org/technical-resources/bookstore/standard-189-1",
+   "label": "صفحة IgCC المدعوم بالمعيار 189.1",
+   "used_for": "المعيار 189.1 للمباني الخضراء عالية الأداء — أساس الكود الدولي الأخضر IgCC"
+  },
+  {
+   "url": "https://www.iso.org/standard/69426.html",
+   "label": "ISO 50001:2018",
+   "used_for": "ISO 50001:2018 — أنظمة إدارة الطاقة"
+  },
+  {
+   "url": "https://www.iso.org/standard/60857.html",
+   "label": "ISO 14001:2015 — صفحة المعيار",
+   "used_for": "ISO 14001 — أنظمة الإدارة البيئية"
+  },
+  {
+   "url": "https://www.iso.org/standard/66453.html",
+   "label": "ISO 14064-1:2018",
+   "used_for": "ISO 14064-1:2018 — الغازات الدفيئة: تحديد الكم والإبلاغ على مستوى المنظمة"
+  },
+  {
+   "url": "https://www.iso.org/standard/61694.html",
+   "label": "ISO 21930:2017",
+   "used_for": "ISO 21930:2017 — قواعد أساسية لإعلانات الأداء البيئي للمنتجات الإنشائية"
+  },
+  {
+   "url": "https://ghgprotocol.org/corporate-standard",
+   "label": "GHG Protocol Corporate Standard",
+   "used_for": "بروتوكول الغازات الدفيئة — المعيار المؤسسي للمحاسبة والإبلاغ"
+  }
+ ]
+}

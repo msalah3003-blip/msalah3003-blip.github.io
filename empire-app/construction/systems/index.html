@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>أنظمة التقييم والشهادات — المنشآت · عالم واحد</title>
+<meta name="description" content="مكتبة أنظمة تقييم المباني وشهاداتها وأنظمة تقييم التلوث البيئي: الفئات والأوزان ومستويات التقييم والمصدر لكل نظام، مع تمييز المقروء كاملًا عن الملخص وغير المتحقق.">
+<style>
+  :root{
+    --bg:#f6f7f4; --card:#fff; --ink:#151a17; --muted:#5d6660; --line:#dde2db;
+    --std:#0f6b3a; --std-bg:#e3f3e8;
+    --prop:#8a5a00; --prop-bg:#fdf0d5;
+    --dec:#a01a1a; --dec-bg:#fbe3e3;
+    --accent:#1f4d3a;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);
+    font:16px/1.75 "Segoe UI","Noto Naskh Arabic",system-ui,-apple-system,sans-serif}
+  a{color:var(--accent)}
+  header.top{background:#fff;border-bottom:1px solid var(--line);padding:22px 18px 18px}
+  .wrap{max-width:1080px;margin:0 auto}
+  h1{margin:0 0 6px;font-size:26px;line-height:1.35}
+  .sub{color:var(--muted);font-size:15px;margin:0}
+  .counts{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
+  .count{background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:8px 12px;font-size:14px}
+  .count b{font-size:18px;display:block;line-height:1.2}
+  .bar{position:sticky;top:0;z-index:5;background:rgba(246,247,244,.97);
+    border-bottom:1px solid var(--line);padding:12px 18px;backdrop-filter:blur(6px)}
+  .bar .wrap{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+  input[type=search],select{font:inherit;padding:9px 12px;border:1px solid var(--line);
+    border-radius:10px;background:#fff;min-width:200px;color:var(--ink)}
+  input[type=search]{flex:1 1 240px}
+  .chip{font:inherit;cursor:pointer;border:1px solid var(--line);background:#fff;border-radius:999px;
+    padding:7px 14px;color:var(--ink)}
+  .chip[aria-pressed=true]{background:var(--accent);color:#fff;border-color:var(--accent)}
+  main{padding:22px 18px 60px}
+  section{margin:0 0 34px}
+  h2{font-size:20px;margin:0 0 4px}
+  .hint{color:var(--muted);font-size:14px;margin:0 0 14px}
+  .grid{display:grid;gap:14px;grid-template-columns:repeat(auto-fill,minmax(460px,1fr))}
+  #sysGrid{grid-template-columns:1fr}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px}
+  .card h3{margin:0 0 6px;font-size:17px;line-height:1.45}
+  .meta{color:var(--muted);font-size:13.5px;margin:0 0 8px}
+  .kv{margin:0;font-size:14.5px;display:grid;grid-template-columns:132px 1fr;gap:4px 10px}
+  .kv dt{color:var(--muted);font-size:13px;margin:0}
+  .kv dd{margin:0}
+  .badge{display:inline-block;font-size:13px;padding:3px 10px;border-radius:999px;font-weight:600}
+  .badge.std{background:var(--std-bg);color:var(--std)}
+  .badge.prop{background:var(--prop-bg);color:var(--prop)}
+  .badge.dec{background:var(--dec-bg);color:var(--dec)}
+  .idtag{font:12px/1.4 ui-monospace,SFMono-Regular,Menlo,monospace;color:var(--muted);
+    background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:1px 6px}
+  table{width:100%;border-collapse:collapse;background:#fff;border:1px solid var(--line);
+    border-radius:12px;overflow:hidden;margin-top:12px}
+  th,td{padding:8px 10px;border-bottom:1px solid var(--line);text-align:right;vertical-align:top;font-size:14px}
+  th{background:var(--bg);font-size:13px;color:var(--muted);font-weight:600}
+  tr:last-child td{border-bottom:0}
+  .empty{background:#fff;border:1px dashed var(--line);border-radius:12px;padding:16px;color:var(--muted)}
+  .note{background:#fff;border-right:4px solid var(--accent);border-radius:10px;padding:14px 16px;font-size:14.5px;color:#2b332e}
+  .miss{margin-top:10px;background:var(--prop-bg);border-radius:10px;padding:10px 12px;font-size:13.5px;color:#6a4600}
+  .miss b{color:var(--prop)}
+  details{margin-top:10px}
+  summary{cursor:pointer;color:var(--accent);font-size:14px}
+  ul{padding-inline-start:18px;margin:8px 0 0}
+  footer{color:var(--muted);font-size:13px;padding:0 18px 40px}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <h1 id="title">أنظمة التقييم والشهادات</h1>
+  <p class="sub" id="sub">قسم المنشآت · مكتبة أنظمة تقييم المباني وأنظمة تقييم التلوث البيئي</p>
+  <div class="counts" id="counts"></div><p class="sub" style="margin-top:8px"><a href="../foundations/">→ الأسس: وثيقة التأسيس ونظام الاستدامة</a></p>
+</div></header>
+
+<div class="bar"><div class="wrap">
+  <input type="search" id="q" placeholder="ابحث: اسم النظام، الجهة، الدولة، فئة…" aria-label="بحث">
+  <select id="group" aria-label="المجموعة"><option value="all">كل المجموعات</option></select>
+  <button class="chip" data-status="all" aria-pressed="true">الكل</button>
+  <button class="chip" data-status="standard" aria-pressed="false">الفئات والأوزان مقروءة</button>
+  <button class="chip" data-status="summary" aria-pressed="false">ملخص أو جزء</button>
+  <button class="chip" data-status="unverified" aria-pressed="false">لم يُتحقق</button>
+</div></div>
+
+<main class="wrap">
+  <p class="note" id="legend"></p>
+
+  <section>
+    <h2>الأنظمة</h2>
+    <p class="hint" id="sysHint"></p>
+    <div class="grid" id="sysGrid"></div>
+  </section>
+
+  <section>
+    <h2>جدول مختصر لكل الأنظمة</h2>
+    <p class="hint">الاسم والجهة والدولة وعدد الفئات ومستويات التقييم وحالة المحتوى في الملف.</p>
+    <div id="sumTable"></div>
+  </section>
+
+  <section>
+    <h2>اللي لسه مش متحقق</h2>
+    <p class="hint">كل بند هنا مقصود: مفيش رقم اتخمّن مكانه.</p>
+    <div class="grid" id="gapList"></div>
+  </section>
+</main>
+
+<footer class="wrap">
+  المصدر: <bdi dir="ltr">empire-app/data/construction/rating-systems.json</bdi> — ملف واحد للصفحة والتطبيق.
+</footer>
+
+<script>
+(function(){
+  var DATA_URL = '../../data/construction/rating-systems.json';
+  var D = null;
+  var state = {q:'', st:'all', grp:'all'};
+  var LEG = {standard:'الفئات والأوزان مقروءة', summary:'ملخص أو جزء', unverified:'لم يُتحقق'};
+  var CLS = {standard:'std', summary:'prop', unverified:'dec'};
+
+  function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){
+    return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
+  function badge(k){return '<span class="badge '+esc(CLS[k]||'std')+'">'+esc(LEG[k]||k)+'</span>';}
+  function match(s){ if(!state.q) return true;
+    var hay = [s.name_ar,s.name_en,s.abbr,s.issuer_ar,s.country_ar,s.scope_ar,s.version_read]
+      .concat((s.categories||[]).map(function(c){return c.name_ar+' '+c.code;}))
+      .join(' ').toLowerCase();
+    return hay.indexOf(state.q) > -1;
+  }
+
+  function renderCounts(){
+    var c = D.counts || {};
+    document.getElementById('counts').innerHTML =
+      '<div class="count"><b>'+esc(c.systems||0)+'</b>نظام</div>'+
+      '<div class="count"><b>'+esc(c.egypt||0)+'</b>منها مصري</div>'+
+      '<div class="count"><b>'+esc(c.complete||0)+'</b>الفئات والأوزان مقروءة</div>'+
+      '<div class="count"><b>'+esc(c.summary||0)+'</b>ملخص أو جزء</div>'+
+      '<div class="count"><b>'+esc(c.unverified||0)+'</b>لم يُتحقق</div>'+
+      '<div class="count"><b>'+esc(c.categories||0)+'</b>فئة مسجّلة</div>'+
+      '<div class="count"><b>'+esc(c.limits||0)+'</b>حدّ رقمي مسجّل</div>';
+    document.getElementById('legend').textContent = D.state_note_ar || '';
+  }
+
+  function renderGroups(){
+    var sel = document.getElementById('group');
+    (D.groups||[]).forEach(function(g){
+      var o = document.createElement('option'); o.value=g.id; o.textContent=g.name; sel.appendChild(o);
+    });
+  }
+
+  function catTable(s){
+    if(!s.categories || !s.categories.length) return '';
+    var rows = s.categories.map(function(c){
+      return '<tr><td><span class="idtag">'+esc(c.code)+'</span> '+esc(c.name_ar)+'</td>'+
+        '<td>'+(c.points==null?'—':esc(c.points))+'</td>'+
+        '<td>'+(c.weight_pct==null?'—':esc(c.weight_pct)+'%')+'</td></tr>';
+    }).join('');
+    return '<table><thead><tr><th>الفئة</th><th>نقاط</th><th>وزن</th></tr></thead><tbody>'+rows+'</tbody></table>'+
+      (s.categories_note_ar ? '<p class="meta" style="margin:8px 0 0">'+esc(s.categories_note_ar)+'</p>' : '');
+  }
+
+  function levelList(s){
+    if(!s.rating_levels || !s.rating_levels.length) return '';
+    var rows = s.rating_levels.map(function(r){
+      return '<tr><td>'+esc(r.name_ar)+'</td><td>'+esc(r.threshold_ar||'—')+'</td></tr>';
+    }).join('');
+    return '<table><thead><tr><th>المستوى</th><th>الشرط</th></tr></thead><tbody>'+rows+'</tbody></table>'+
+      (s.levels_note_ar ? '<p class="meta" style="margin:8px 0 0">'+esc(s.levels_note_ar)+'</p>' : '');
+  }
+
+  function limitTable(s){
+    if(!s.limits || !s.limits.length) return '';
+    var rows = s.limits.map(function(l){
+      return '<tr><td>'+esc(l.pollutant)+'</td><td><bdi dir="ltr">'+esc(l.value)+'</bdi></td>'+
+        '<td>'+esc(l.unit)+'</td><td>'+esc(l.period||'—')+'</td><td>'+esc(l.section||'')+'</td></tr>';
+    }).join('');
+    return '<table><thead><tr><th>البند أو الملوث</th><th>القيمة</th><th>الوحدة</th><th>المدة</th><th>الموضع في المصدر</th></tr></thead><tbody>'+rows+'</tbody></table>';
+  }
+
+  function pagesList(s){
+    if(!s.pages || !s.pages.length) return '';
+    return '<details><summary>المصادر المقروءة ('+s.pages.length+')</summary><ul>'+
+      s.pages.map(function(p){
+        return '<li><a href="'+esc(p.url)+'" target="_blank" rel="noopener"><bdi dir="ltr">'+esc(p.label)+'</bdi></a>'+
+          ' <span class="meta">'+esc(p.page||'')+'</span></li>';
+      }).join('')+'</ul></details>';
+  }
+
+  function card(s){
+    var miss = (s.missing_fields_ar||[]).length
+      ? '<div class="miss"><b>ناقص في الملف:</b> '+esc(s.missing_fields_ar.join(' · '))+'</div>' : '';
+    return '<article class="card">'+
+      '<h3>'+esc(s.n)+'. '+esc(s.name_ar)+' '+badge(s.status)+'</h3>'+
+      '<p class="meta"><bdi dir="ltr">'+esc(s.abbr)+'</bdi> · '+esc(s.kind)+' · <span class="idtag">'+esc(s.id)+'</span></p>'+
+      '<dl class="kv">'+
+        '<dt>الجهة المصدرة</dt><dd>'+esc(s.issuer_ar)+'</dd>'+
+        '<dt>الدولة</dt><dd>'+esc(s.country_ar)+'</dd>'+
+        '<dt>بيقيّم إيه</dt><dd>'+esc(s.scope_ar)+'</dd>'+
+        '<dt>النسخة المقروءة</dt><dd>'+esc(s.version_read)+'</dd>'+
+        '<dt>التكلفة</dt><dd>'+esc(s.cost_ar)+'</dd>'+
+        '<dt>عمق القراءة</dt><dd>'+esc(s.depth_ar||'')+'</dd>'+
+      '</dl>'+
+      catTable(s)+levelList(s)+limitTable(s)+miss+
+      (s.status_note_ar ? '<p class="meta" style="margin:10px 0 0">'+esc(s.status_note_ar)+'</p>' : '')+
+      pagesList(s)+
+      '</article>';
+  }
+
+  function renderSystems(){
+    var rows = (D.systems||[]).filter(function(s){
+      if(state.st!=='all' && s.status!==state.st) return false;
+      if(state.grp!=='all' && s.group!==state.grp) return false;
+      return match(s);
+    });
+    document.getElementById('sysHint').textContent = rows.length+' من '+(D.systems||[]).length+' نظام ظاهر.';
+    document.getElementById('sysGrid').innerHTML = rows.length
+      ? rows.map(card).join('')
+      : '<div class="empty">مفيش نظام مطابق للفلتر.</div>';
+  }
+
+  function renderSummary(){
+    var rows = (D.summary_table_ar||[]).map(function(r){
+      return '<tr><td>'+esc(r.n)+'</td><td>'+esc(r.name_ar)+' <span class="idtag">'+esc(r.abbr)+'</span></td>'+
+        '<td>'+esc(r.issuer_ar)+'</td><td>'+esc(r.country_ar)+'</td>'+
+        '<td>'+esc(r.categories_count)+'</td><td>'+esc(r.rating_levels_ar)+'</td>'+
+        '<td>'+badge(r.status)+'</td></tr>';
+    }).join('');
+    document.getElementById('sumTable').innerHTML =
+      '<table><thead><tr><th>#</th><th>النظام</th><th>الجهة</th><th>الدولة</th><th>الفئات</th><th>المستويات</th><th>حالة المحتوى</th></tr></thead><tbody>'+rows+'</tbody></table>';
+  }
+
+  function renderGaps(){
+    var g = D.gaps_index || [];
+    if(!g.length){ document.getElementById('gapList').innerHTML = '<div class="empty">مفيش بنود معلّقة.</div>'; return; }
+    var by = {}, order = [];
+    g.forEach(function(x){
+      if(!by[x.system_id]){ by[x.system_id] = {name:x.system_ar, status:x.status, items:[]}; order.push(x.system_id); }
+      by[x.system_id].items.push(x.gap_ar);
+    });
+    document.getElementById('gapList').innerHTML = order.map(function(k){
+      var v = by[k];
+      return '<article class="card"><h3>'+esc(v.name)+' '+badge(v.status)+'</h3>'+
+        '<ul>'+v.items.map(function(i){return '<li>'+esc(i)+'</li>';}).join('')+'</ul></article>';
+    }).join('');
+  }
+
+  document.querySelectorAll('.chip').forEach(function(b){
+    b.addEventListener('click', function(){
+      document.querySelectorAll('.chip').forEach(function(x){x.setAttribute('aria-pressed','false');});
+      b.setAttribute('aria-pressed','true');
+      state.st = b.dataset.status; renderSystems();
+    });
+  });
+  document.getElementById('q').addEventListener('input', function(e){
+    state.q = e.target.value.trim().toLowerCase(); renderSystems();
+  });
+  document.getElementById('group').addEventListener('change', function(e){
+    state.grp = e.target.value; renderSystems();
+  });
+
+  fetch(DATA_URL, {cache:'no-store'}).then(function(r){
+    if(!r.ok) throw new Error('HTTP '+r.status);
+    return r.json();
+  }).then(function(d){
+    if(!d || d.schema!=='empire.construction.rating_systems/1') throw new Error('schema غير متوقع');
+    D = d;
+    if(d.title_ar) document.getElementById('title').textContent = d.title_ar;
+    if(d.note_ar) document.getElementById('sub').textContent = d.note_ar;
+    renderCounts(); renderGroups(); renderSummary(); renderGaps(); renderSystems();
+  }).catch(function(err){
+    document.getElementById('sysGrid').innerHTML =
+      '<div class="empty">ملف البيانات ما اتقراش ('+esc(err.message)+'). الصفحة بتقرا <bdi dir="ltr">'+esc(DATA_URL)+'</bdi> — مفيش أرقام مكتوبة في الكود عشان تتعرض بدالها.</div>';
+    document.getElementById('sysHint').textContent = '';
+  });
+})();
+</script>
+</body>
+</html>
