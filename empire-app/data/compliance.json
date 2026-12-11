@@ -1,6 +1,6 @@
 {
  "schema": "empire.compliance/1",
- "generated_at": "2026-12-11T08:43:01+0200",
+ "generated_at": "2026-12-11T08:43:23+0200",
  "feed": "https://msalah3003-blip.github.io/empire-app/data/compliance.json",
  "note_ar": "سجل القوانين والالتزام. الحسابات بالاسم مش في الملف العام ده (زي ملف السجل): الملف بيحمل عدد الحسابات لكل منصة وتغطية القواعد، والقائمة الكاملة في شاشة الملف الخاصة. كل قاعدة هنا مقروءة من صفحة المنصة نفسها النهاردة، ومعاها رابطها ووقت قراءتها ونص مقتطف منها. أي قاعدة مش مقروءة من المصدر بتتكتب «غير متحقق» ومابتوقفش نشر. الفحص بيرجع block/warn/pass، ولما ميقدرش يفحص قاعدة بيقول manual مش pass.",
  "method_ar": "القراءة بطلبات HTTP عادية بوكيل متصفح، الصفحة بتتحفظ ونصها بيتقرأ، والمقتطف بيتقص من الصفحة نفسها بالسكربت. الصفحات المحجوبة (400/403) مسجلة بحالتها وسببها ومش مستنتج منها أي قاعدة.",
@@ -17,23 +17,23 @@
   "read_at": "2026-12-09T01:56:12+00:00"
  },
  "counts": {
-  "sources_read": 23,
+  "sources_read": 24,
   "sources_stale": 0,
   "sources_dropped": 0,
-  "sources_unverified": 12,
+  "sources_unverified": 11,
   "laws": 2,
   "policy_notes": 3,
   "decisions": 1,
-  "rules": 34,
-  "rules_verified": 34,
+  "rules": 36,
+  "rules_verified": 36,
   "rules_stale_in_force": 0,
   "rules_not_enforced": 0,
   "rules_auto": 21,
-  "rules_manual": 13,
+  "rules_manual": 15,
   "platforms": 19,
-  "platforms_verified": 15,
+  "platforms_verified": 16,
   "assets": 60,
-  "assets_unverified_coverage": 14,
+  "assets_unverified_coverage": 13,
   "risks_block": 6,
   "risks_warn": 0,
   "posts_checked": 114
@@ -542,18 +542,6 @@
    "reason": "في المتصفح الحقيقي الرابط بيحوّل على transparency.meta.com/policies/community-standards — صفحة فهرس بتقول إن القواعد بتنطبق على إنستجرام، بس مفيش بند تشغيلي اتقرا منها لسه"
   },
   {
-   "id": "pinterest_community",
-   "platform": "pinterest",
-   "url": "https://policy.pinterest.com/en/community-guidelines",
-   "final_url": "https://policy.pinterest.com/en/community-guidelines",
-   "http": 200,
-   "read_at": "2026-12-11T07:11:35+0200",
-   "chars": 25734,
-   "sha256": "d57bebee47130f66",
-   "state": "unverified",
-   "reason": "HTTP 200 but the page body is built by script; no policy sentence could be read from it"
-  },
-  {
    "id": "etsy_sellers",
    "platform": "etsy",
    "url": "https://www.etsy.com/legal/sellers/",
@@ -731,6 +719,25 @@
    "state": "read",
    "stale_since": "2026-12-11T08:42:59+0200",
    "last_ok_at": "2026-12-11T08:42:59+0200",
+   "days_stale": 0,
+   "fail_streak": 0,
+   "enforcing": true,
+   "read_how": "browser",
+   "reason": null
+  },
+  {
+   "id": "pinterest_community",
+   "platform": "pinterest",
+   "url": "https://policy.pinterest.com/en/community-guidelines",
+   "final_url": "https://policy.pinterest.com/en/community-guidelines",
+   "http": 200,
+   "read_at": "2026-12-11T08:43:20+0200",
+   "chars": 25283,
+   "sha256": null,
+   "text_sha256": "1091b49a5356dbf3",
+   "state": "read",
+   "stale_since": "2026-12-11T08:43:20+0200",
+   "last_ok_at": "2026-12-11T08:43:20+0200",
    "days_stale": 0,
    "fail_streak": 0,
    "enforcing": true,
@@ -925,12 +932,14 @@
    "sources": [
     "pinterest_community"
    ],
-   "rules": [],
-   "rules_verified": 0,
+   "rules": [
+    "pinterest.misleading",
+    "pinterest.health_claims"
+   ],
+   "rules_verified": 2,
    "rules_inherited_from": [],
-   "own_policy_read": false,
-   "state": "unverified",
-   "coverage_note_ar": "مفيش قاعدة متحققة — HTTP 200 but the page body is built by script; no policy sentence could be read from it"
+   "own_policy_read": true,
+   "state": "verified"
   },
   {
    "id": "tumblr",
@@ -1815,6 +1824,48 @@
    },
    "unverified_reason": null,
    "gate": "manual"
+  },
+  {
+   "id": "pinterest.misleading",
+   "platform": "pinterest",
+   "category": "remove",
+   "severity": "block",
+   "source_id": "pinterest_community",
+   "source_url": null,
+   "read_at": "2026-12-11T07:11:35+0200",
+   "title_ar": "محتوى كاذب أو مضلل",
+   "what_ar": "بينترست بتقول صريح إنها مش مكان للمحتوى الكاذب أو المضلل، وبتشيل أو بتحد من انتشار المحتوى ده ومن الحسابات والنطاقات اللي بتنشره.",
+   "quote": "Content safety Pinterest isn’t a place for antagonistic, explicit, false or misleading, harmful, hateful, or violent content or behavior.",
+   "verified": true,
+   "stale": false,
+   "days_stale": 0,
+   "check": {
+    "kind": "manual_review",
+    "params": {}
+   },
+   "unverified_reason": null,
+   "gate": "manual"
+  },
+  {
+   "id": "pinterest.health_claims",
+   "platform": "pinterest",
+   "category": "remove",
+   "severity": "block",
+   "source_id": "pinterest_community",
+   "source_url": null,
+   "read_at": "2026-12-11T07:11:35+0200",
+   "title_ar": "ادعاءات صحية غير مدعومة طبيًا",
+   "what_ar": "بينترست بتمنع الادعاءات الصحية غير المدعومة طبيًا اللي بتعرّض الصحة العامة للخطر.",
+   "quote": "or omitting of context, date or time Fabricated or meaningfully manipulated visual or audio content that erodes trust or causes harm Health misinformation Medically unsupported health claims that risk public health and safety, including: The promotion of false cures or \"miracle cure\" products Anti-vaccination advice Misinformation about public health em",
+   "verified": true,
+   "stale": false,
+   "days_stale": 0,
+   "check": {
+    "kind": "manual_review",
+    "params": {}
+   },
+   "unverified_reason": null,
+   "gate": "manual"
   }
  ],
  "risks": [
@@ -1966,8 +2017,8 @@
    "platform": "pinterest",
    "name_ar": "بينترست",
    "accounts": 1,
-   "rules_verified": 0,
-   "coverage": "unverified"
+   "rules_verified": 2,
+   "coverage": "verified"
   },
   {
    "platform": "tumblr",
@@ -2032,7 +2083,7 @@
    "pass": 111,
    "block": 3
   },
-  "when": "2026-12-11T08:43:01+0200",
+  "when": "2026-12-11T08:43:23+0200",
   "what_ar": "شغّلت البوابة على آخر 114 منشور من 19 مدونة (6 لكل مدونة) بنصوصها من فيدات المدونات نفسها."
  }
 }
