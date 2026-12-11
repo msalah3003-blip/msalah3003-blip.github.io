@@ -87,6 +87,8 @@ SOURCE_BLOCKED = {
  "impact_terms": ("impact", "https://impact.com/legal/", "HTTP 403"),
  "cj_terms": ("cj", "https://www.cj.com/legal", "HTTP 404"),
  "clickbank_terms": ("clickbank", "https://www.clickbank.com/terms-conditions/", "HTTP 403"),
+ "medium_rules":        ("medium", "https://policy.medium.com/medium-rules-30e5502c4eb4", "الصفحة بترجع 500 النهاردة وhelp.medium.com بترجع 404 — عطل عندهم، مش حجب عني"),
+ "substack_guidelines": ("substack", "https://substack.com/guidelines", "الرابط المسجّل بيحوّل على صفحة Discover؛ دليل المحتوى مش على العنوان ده"),
  "youtube_community": ("youtube", "https://www.youtube.com/howyoutubeworks/policies/community-guidelines/", "HTTP 200 but the page is a hub listing the policies; the guidelines text itself is not on it"),
 }
 try:
@@ -377,6 +379,15 @@ for f in sorted(glob.glob(f"{SITE}/empire-app/data/q-*/queue-*.json")):
                        "url": a.get("url"), "mode": a.get("mode"), "read_at": a.get("read_at"),
                        "last_state": a.get("last_state"), "next_state": a.get("next_state"),
                        "earnings_property": a.get("earnings_property")})
+# The queue labels ten different services as "other". Naming them is what lets the register
+# say, per platform, whether a rule exists instead of hiding ten accounts behind one word.
+PLAT_REMAP = {"bitly-account": "bitly", "reddit-manual": "reddit", "medium-manual": "medium",
+              "github-manual": "github", "substack-oneworldbyai": "substack",
+              "rumble-msalah3003": "rumble", "dailymotion-msalah3003": "dailymotion",
+              "flipboard-oneworldbyai": "flipboard", "quora-oneworldbyai": "quora",
+              "spotify-oneworldbyai": "spotify"}
+for _a in assets:
+    _a["platform"] = PLAT_REMAP.get(_a.get("id"), _a.get("platform"))
 reg = json.load(open(f"{SITE}/empire-app/status/register.json", encoding="utf-8"))
 
 # platform ids we hold accounts on, from the queue itself
@@ -387,7 +398,7 @@ PLAT_NAMES = {"youtube":"يوتيوب","facebook":"فيسبوك","instagram":"إ
  "telegram":"تليجرام","x":"إكس","linkedin":"لينكدإن","pinterest":"بينترست","tumblr":"تمبلر","mastodon":"ماستودون",
  "wordpress":"ووردبريس","blogger":"بلوجر","adsense":"أدسنس","affiliate":"شبكات الأفلييت","other":"أخرى",
  "google":"بحث جوجل","kdp":"أمازون KDP","kobo":"كوبو","monetag":"مونيتاج","etsy":"إتسي","fiverr":"فايفر",
- "upwork":"أبورك","adsterra":"أدستيرا","awin":"أوين","hilltopads":"هيل توب","impact":"إمباكت","cj":"CJ","clickbank":"كليك بانك"}
+ "upwork":"أبورك","adsterra":"أدستيرا","awin":"أوين","hilltopads":"هيل توب","impact":"إمباكت","cj":"CJ","clickbank":"كليك بانك","bitly":"بتلي","reddit":"ريديت","medium":"ميديام","github":"جيت هاب","substack":"سبستاك","rumble":"رامبل","dailymotion":"ديلي موشن","flipboard":"فليببورد","quora":"كورا","spotify":"سبوتيفاي"}
 INHERIT = {"blogger": ["google", "adsense"], "wordpress": ["google", "adsense"]}
 platforms = []
 for pid, n in sorted(plat_accounts.items(), key=lambda x: -x[1]):
