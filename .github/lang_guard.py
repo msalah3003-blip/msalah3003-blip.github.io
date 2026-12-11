@@ -20,6 +20,11 @@ NOT_YET_EN = '<span style="color:#5a6b70">النسخة العربية لسه م�
 SKIP_NAMES = ('404.html',)
 SKIP_DIRS = ('.git', '.github', 'node_modules', '.jekyll-cache')
 
+# A folder listed here is a stale copy: the live path is served by a separate
+# repository with the same name, so a page inside this folder is never the page
+# a reader gets. Patching it looks like work and changes nothing.
+MIRRORED_FILE = '.github/mirrored-dirs.txt'
+
 
 def site_base():
     repo = os.environ.get('GITHUB_REPOSITORY', '')
@@ -29,9 +34,18 @@ def site_base():
     return 'https://msalah3003-blip.github.io/%s/' % name
 
 
+def mirrored_dirs(root):
+    path = os.path.join(root, MIRRORED_FILE)
+    if not os.path.exists(path):
+        return set()
+    with open(path, encoding='utf-8') as fh:
+        return {line.strip() for line in fh if line.strip() and not line.startswith('#')}
+
+
 def html_files(root):
+    skip = set(SKIP_DIRS) | mirrored_dirs(root)
     for dirpath, dirnames, filenames in os.walk(root):
-        dirnames[:] = [d for d in dirnames if d not in SKIP_DIRS]
+        dirnames[:] = [d for d in dirnames if d not in skip]
         for fn in sorted(filenames):
             if not fn.endswith('.html'):
                 continue
@@ -154,6 +168,9 @@ def patch(text, path, twin, base):
 def main():
     root = os.getcwd()
     base = site_base()
+    skipped = sorted(mirrored_dirs(root))
+    if skipped:
+        print('skipped mirrored folders (served by their own repo): %s' % ', '.join(skipped))
     present = set(html_files(root))
     touched = []
     for path in sorted(present):
