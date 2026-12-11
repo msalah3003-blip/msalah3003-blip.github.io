@@ -385,6 +385,10 @@ R = [
   "بوست مليان لينكات",
   "ميتا بتمنع المحتوى المصمم يغرق المستخدم. الحد التشغيلي بتاعنا: 3 لينكات في البوست الواحد، وفوق كده بيتوقف.",
   {"kind":"link_flood","params":{"max_links_per_post":3}}),
+ ("facebook.repeat_article","facebook","remove","block","meta_spam",("designed to deceive, mislead, or overwhelm users",),
+  "إعادة نشر نفس المقال على نفس الصفحة",
+  "ميتا بتمنع المحتوى المصمم يغرق المستخدم. نشر نفس المقال تاني على نفس الصفحة بعد ما اتنشر = تكرار، وبيتوقف. الحد التشغيلي بتاعنا: أول نشر بس هو المسموح.",
+  {"kind":"repeat_publish","params":{}}),
 ]
 SRC_STATE = {s["id"]: s["state"] for s in sources}
 SRC_DAYS = {s["id"]: s.get("days_stale") for s in sources}

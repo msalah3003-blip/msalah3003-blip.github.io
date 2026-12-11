@@ -13,7 +13,7 @@
  */
 
 const FEED = "https://msalah3003-blip.github.io/empire-app/data/compliance.json";
-export const GATE_VERSION = "2026-12-11.4";
+export const GATE_VERSION = "2026-12-11.5";
 const FEED_TTL_MS = 60 * 1000;   // a corrected rule must reach the next post, not the next five minutes
 const SIMILARITY_THRESHOLD = 0.55;
 const CORPUS_POSTS = 10;
@@ -21,7 +21,7 @@ const CORPUS_POSTS = 10;
 const AUTO_KINDS = new Set([
   "dup_text", "ad_density", "affiliate_density", "link_spam", "clickbait", "engagement_bait",
   "ai_disclosure", "public_domain", "prohibited_content", "quality_low",
-  "copyright_claim", "self_click", "link_flood", "reward_bait", "foreign_link_promise",
+  "copyright_claim", "self_click", "link_flood", "reward_bait", "foreign_link_promise", "repeat_publish",
 ]);
 const PROHIBITED = ["porn", "xxx", "torrent", "pirat", "casino", "betting", "escort", "nude", "sex video",
   "اباحي", "إباحي", "عاري", "مراهنات", "كازينو", "تورنت", "مقامرة"];
@@ -53,6 +53,8 @@ function shingles(t, n = 5) {
 
 /** A post that IS one of our own articles is not a copy of it: sharing our own page is the point. */
 function sameArticle(draft, c) {
+  // The exclusion is for the FIRST publish of our own article, never for a repeat of it.
+  if (draft.first_publish !== true) return false;
   const norm1 = (u) => String(u || "").split("#")[0].replace(/\/+$/, "");
   const own = new Set([norm1(draft.url), ...(Array.isArray(draft.links) ? draft.links.map(norm1) : [])]);
   const cu = norm1(c.url);
@@ -220,6 +222,11 @@ export async function gate(draft, opts = {}) {
     } else if (kind === "reward_bait") {
       const hit = [...PROMISE, ...BAIT].filter((b) => text.includes(norm(b)));
       if (hit.length) { level = r.severity; why = "وعد بكسب أو طلب تفاعل: " + [...new Set(hit)].slice(0, 4).join(", "); }
+    } else if (kind === "repeat_publish") {
+      if (draft.published_before === true || draft.first_publish === false) {
+        level = r.severity;
+        why = `المقال اتنشر قبل كده على نفس الهدف (${draft.target || "نفس الصفحة"})`;
+      }
     } else if (kind === "foreign_link_promise") {
       const foreign = links.filter((l) => !OWNED_HOSTS.some((h) => l.includes(h)));
       const cmd = CLICK_CMD.filter((c) => text.includes(c));

@@ -15,7 +15,7 @@ import json, re, sys, unicodedata, argparse, os, time, urllib.request
 
 AUTO_KINDS = {"dup_text","ad_density","affiliate_density","link_spam","clickbait","engagement_bait",
               "ai_disclosure","public_domain","prohibited_content","quality_low",
-              "copyright_claim","self_click","link_flood","reward_bait","foreign_link_promise"}
+              "copyright_claim","self_click","link_flood","reward_bait","foreign_link_promise","repeat_publish"}
 OWNED_HOSTS = ("blogspot.com","msalah3003-blip.github.io","facebook.com","fb.com","t.me",
                "telegram.me","bsky.app","youtube.com","instagram.com","threads.net")
 CLICK_CMD = ["اضغط هنا","اضغط","click here","click now","سجل هنا","sign up here","claim now"]
@@ -40,6 +40,9 @@ def jaccard(a, b):
     return len(a & b) / float(len(a | b))
 
 def _same_article(draft, c):
+    # The exclusion is for the FIRST publish of our own article, never for a repeat of it.
+    if draft.get("first_publish") is not True:
+        return False
     """A post that IS one of our own articles is not a copy of it: sharing our own page is the point."""
     own = {str(draft.get("url") or "").split("#")[0].rstrip("/")}
     own |= {str(l).split("#")[0].rstrip("/") for l in (draft.get("links") or [])}
@@ -141,6 +144,9 @@ def run(rules_doc, draft, corpus=None):
             hit = [b for b in PROMISE if b in text] + [b for b in BAIT if b in text]
             if hit:
                 level = r["severity"]; why = "وعد بكسب أو طلب تفاعل: " + ", ".join(sorted(set(hit))[:4])
+        elif kind == "repeat_publish":
+            if draft.get("published_before") is True or draft.get("first_publish") is False:
+                level = r["severity"]; why = "المقال اتنشر قبل كده على نفس الهدف (%s)" % (draft.get("target") or "نفس الصفحة")
         elif kind == "foreign_link_promise":
             foreign = [l for l in links if not any(h in l for h in OWNED_HOSTS)]
             cmd = [c for c in CLICK_CMD if c in text]
