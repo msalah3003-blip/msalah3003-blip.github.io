@@ -1,6 +1,6 @@
 {
  "schema": "empire.compliance/1",
- "generated_at": "2026-12-11T22:36:32+0200",
+ "generated_at": "2026-12-11T22:39:23+0200",
  "feed": "https://msalah3003-blip.github.io/empire-app/data/compliance.json",
  "note_ar": "سجل القوانين والالتزام. الحسابات بالاسم مش في الملف العام ده (زي ملف السجل): الملف بيحمل عدد الحسابات لكل منصة وتغطية القواعد، والقائمة الكاملة في شاشة الملف الخاصة. كل قاعدة هنا مقروءة من صفحة المنصة نفسها النهاردة، ومعاها رابطها ووقت قراءتها ونص مقتطف منها. أي قاعدة مش مقروءة من المصدر بتتكتب «غير متحقق» ومابتوقفش نشر. الفحص بيرجع block/warn/pass، ولما ميقدرش يفحص قاعدة بيقول manual مش pass.",
  "method_ar": "القراءة بطلبات HTTP عادية بوكيل متصفح، الصفحة بتتحفظ ونصها بيتقرأ، والمقتطف بيتقص من الصفحة نفسها بالسكربت. الصفحات المحجوبة (400/403) مسجلة بحالتها وسببها ومش مستنتج منها أي قاعدة.",
@@ -25,7 +25,7 @@
   "policy_notes": 3,
   "decisions": 1,
   "tickets": 1,
-  "adsense_sites": 21,
+  "adsense_sites": 22,
   "rules": 56,
   "rules_verified": 56,
   "rules_stale_in_force": 0,
@@ -151,7 +151,7 @@
    "issued_at": "2026-12-11T22:33:35+0200",
    "status": "سارية",
    "verify_state": "auto",
-   "verify_ar": "بيتقاس بسكانر بيمر على كل مدونة عندنا: الصفحة الرئيسية + أحدث مقالين، وبيدور على بصمات الـpop-under نفسها (window.open، onbeforeunload، onmouseout بيفتح نافذة، أسماء شبكات بوب معروفة، والكلمتين نفسهم). أي بصمة بتتسجل كملاحظة، ومفيش أي تعديل على الحساب. آخر فحص آلي: 21 مدونة، 61 صفحة مقروءة، 61 نظيفة، 0 فيها بصمة pop-under (فحص 2026-12-11 22:36)",
+   "verify_ar": "بيتقاس بسكانر بيمر على كل مدونة عندنا: الصفحة الرئيسية + أحدث مقالين، وبيدور على بصمات الـpop-under نفسها (window.open، onbeforeunload، onmouseout بيفتح نافذة، أسماء شبكات بوب معروفة، والكلمتين نفسهم). أي بصمة بتتسجل كملاحظة، ومفيش أي تعديل على الحساب. آخر فحص آلي: 22 مدونة، 62 صفحة مقروءة، 62 نظيفة، 0 فيها بصمة pop-under (فحص 2026-12-11 22:39)",
    "owner_ar": "خط الامتثال (السكانر والسجل) · خط التطبيق (بيشيل الوحدة لو ظهرت)"
   },
   {
@@ -165,7 +165,7 @@
    "issued_at": "2026-12-11T22:33:35+0200",
    "status": "سارية",
    "verify_state": "auto",
-   "verify_ar": "القائمة المرجعية بأسماء المواقع المقدَّمة لأدسنس محفوظة في السجل نفسه (adsense_sites)، والسكانر بيمر على كل اسم فيها — الصفحة الرئيسية + أحدث مقالين — ويطلع لكل موقع حالة: نضيف / فيه بصمة / مش بيرد. القائمة المرجعية دلوقتي 21 اسم (21 نضيف في آخر فحص، والباقي مش بيرد)",
+   "verify_ar": "القائمة المرجعية بأسماء المواقع المقدَّمة لأدسنس محفوظة في السجل نفسه (adsense_sites)، والسكانر بيمر على كل اسم فيها — الصفحة الرئيسية + أحدث مقالين — ويطلع لكل موقع حالة: نضيف / فيه بصمة / مش بيرد. القائمة المرجعية دلوقتي 22 اسم (22 نضيف في آخر فحص، والباقي مش بيرد)",
    "owner_ar": "خط الامتثال (السكانر) · خط التطبيق (إزالة الوحدة)"
   },
   {
@@ -290,8 +290,8 @@
    "source": "تعليمات محمد، وصلتني منسوبة من المساعد الرئيسي · تليجرام · 11 ديسمبر 2026",
    "issued_at": "2026-12-11T22:35:42+0200",
    "status": "سارية",
-   "verify_state": "none",
-   "verify_ar": "الفحص المطلوب هندسي في المتصفح: مستطيل كل وحدة إعلانية (iframe/ins) بيتقارن بمستطيلات اللينكات والأزرار والنصوص في نفس الصفحة، وأي تداخل = رفض. مفيش فحص آلي للقانون ده لحد دلوقتي — السكانر الحالي بيدور على بوب-أندر بس. اتشاف غطاء إعلاني على 3 مدونات النهاردة، والأسماء محتاجة تتأكد قبل ما تتكتب كملاحظة.",
+   "verify_state": "partial",
+   "verify_ar": "القياس هندسي في المتصفح: مستطيل كل طبقة عائمة أو وحدة إعلانية (fixed/sticky أو iframe أو z-index عالي) بيتقارن بمستطيلات اللينكات والأزرار، وأي تداخل فوق 20% من مساحة الهدف = غطاء. الفحص ده لسه مش مجدول كل دورة (محتاج متصفح)، فحالته «قياس جزئي». آخر قياس بالإيد 11 ديسمبر 22:38 على التلات مدونات اللي اتشاف عليهم الغطاء (hekayat-alnojoom · mostaqbal-alalam · ulum-basita-science): 6 صفحات (رئيسية + أحدث مقال لكل واحدة) — صفر تداخل، وصفر سكربت Monetag على الصفحات دي، ووحدات أدسنس موجودة بس مش فوق أي لينك أو زرار. يعني الغطاء اللي اتشاف مش ظاهر دلوقتي: إما اتشال، أو بيظهر في وقت تاني — وده اللي الفحص المجدول لازم يقيسه.",
    "owner_ar": "خط الامتثال (بناء الفحص) · خط التطبيق (إزالة الوحدة)"
   }
  ],
@@ -369,163 +369,171 @@
  ],
  "adsense_sites": [
   {
-   "id": "science",
-   "name": "علوم بسيطة",
-   "url": "https://ulum-basita-science.blogspot.com",
-   "scan_state": "clean",
-   "pages": 3,
-   "hits": 0
-  },
-  {
-   "id": "lhw",
-   "name": "Little Hearts World",
-   "url": "https://little-hearts-world-tv.blogspot.com",
-   "scan_state": "clean",
-   "pages": 3,
-   "hits": 0
-  },
-  {
-   "id": "future",
-   "name": "مستقبل العالم",
-   "url": "https://mostaqbal-alalam.blogspot.com",
-   "scan_state": "clean",
-   "pages": 3,
-   "hits": 0
-  },
-  {
-   "id": "mystery",
-   "name": "غموض وألغاز",
-   "url": "https://ghumood-wa-alghaz.blogspot.com",
-   "scan_state": "clean",
-   "pages": 3,
-   "hits": 0
-  },
-  {
-   "id": "english",
-   "name": "إنجليزي بالعربي",
-   "url": "https://english-bel-arabiyy.blogspot.com",
-   "scan_state": "clean",
-   "pages": 3,
-   "hits": 0
-  },
-  {
-   "id": "history",
-   "name": "تاريخ وحضارات",
-   "url": "https://tarikh-hadarat.blogspot.com",
-   "scan_state": "clean",
-   "pages": 3,
-   "hits": 0
-  },
-  {
-   "id": "arch",
-   "name": "Architecture Engineer",
-   "url": "https://architecture-engineer.blogspot.com",
-   "scan_state": "clean",
-   "pages": 3,
-   "hits": 0
-  },
-  {
-   "id": "animals",
-   "name": "عالم الحيوان بالعربي",
-   "url": "https://arabic-animal-world-ar.blogspot.com",
-   "scan_state": "clean",
-   "pages": 3,
-   "hits": 0
-  },
-  {
-   "id": "why",
-   "name": "لماذا؟",
-   "url": "https://simple-science-explained.blogspot.com",
-   "scan_state": "clean",
-   "pages": 3,
-   "hits": 0
-  },
-  {
-   "id": "cairo",
-   "name": "القاهرة على الخط",
-   "url": "https://cairoontheline.blogspot.com",
-   "scan_state": "clean",
-   "pages": 3,
-   "hits": 0
-  },
-  {
-   "id": "amazon",
-   "name": "أمازون بالعربي",
-   "url": "https://9amazon.blogspot.com",
-   "scan_state": "clean",
-   "pages": 3,
-   "hits": 0
-  },
-  {
-   "id": "explainers",
-   "name": "شروحات ببساطة",
-   "url": "https://sharh-bebasata.blogspot.com",
-   "scan_state": "clean",
-   "pages": 3,
-   "hits": 0
-  },
-  {
-   "id": "stars",
+   "id": "hekayat-alnojoom",
    "name": "حكايات النجوم",
-   "url": "https://hekayat-alnojoom.blogspot.com",
+   "url": "https://hekayat-alnojoom.blogspot.com/",
    "scan_state": "clean",
    "pages": 3,
    "hits": 0
   },
   {
-   "id": "pt",
-   "name": "O Mundo Explicado",
-   "url": "https://ummundoexplicado.blogspot.com",
+   "id": "ulum-basita-science",
+   "name": "علوم بسيطة",
+   "url": "https://ulum-basita-science.blogspot.com/",
    "scan_state": "clean",
    "pages": 3,
    "hits": 0
   },
   {
-   "id": "es",
+   "id": "little-hearts-world-tv",
+   "name": "عالم القلوب الصغيرة",
+   "url": "https://little-hearts-world-tv.blogspot.com/",
+   "scan_state": "clean",
+   "pages": 3,
+   "hits": 0
+  },
+  {
+   "id": "ghumood-wa-alghaz",
+   "name": "غموض وألغاز",
+   "url": "https://ghumood-wa-alghaz.blogspot.com/",
+   "scan_state": "clean",
+   "pages": 3,
+   "hits": 0
+  },
+  {
+   "id": "sharh-bebasata",
+   "name": "شروحات ببساطة",
+   "url": "https://sharh-bebasata.blogspot.com/",
+   "scan_state": "clean",
+   "pages": 3,
+   "hits": 0
+  },
+  {
+   "id": "arabic-animal-world-ar",
+   "name": "عالم الحيوان بالعربي",
+   "url": "https://arabic-animal-world-ar.blogspot.com/",
+   "scan_state": "clean",
+   "pages": 3,
+   "hits": 0
+  },
+  {
+   "id": "english-bel-arabiyy",
+   "name": "إنجليزي بالعربي",
+   "url": "https://english-bel-arabiyy.blogspot.com/",
+   "scan_state": "clean",
+   "pages": 3,
+   "hits": 0
+  },
+  {
+   "id": "unmundoexplicado",
    "name": "El Mundo Explicado",
-   "url": "https://unmundoexplicado.blogspot.com",
+   "url": "https://unmundoexplicado.blogspot.com/",
    "scan_state": "clean",
    "pages": 3,
    "hits": 0
   },
   {
-   "id": "fr",
-   "name": "Le Monde Expliqué",
-   "url": "https://lemondeexplique.blogspot.com",
+   "id": "mostaqbal-alalam",
+   "name": "مستقبل العالم",
+   "url": "https://mostaqbal-alalam.blogspot.com/",
    "scan_state": "clean",
    "pages": 3,
    "hits": 0
   },
   {
-   "id": "tr",
-   "name": "Dünya Açıklandı",
-   "url": "https://dunyaaciklandi.blogspot.com",
+   "id": "tarikh-hadarat",
+   "name": "تاريخ وحضارات",
+   "url": "https://tarikh-hadarat.blogspot.com/",
    "scan_state": "clean",
    "pages": 3,
    "hits": 0
   },
   {
-   "id": "de",
-   "name": "Die Welt Erklärt",
-   "url": "https://diewelterklaert.blogspot.com",
+   "id": "architecture-engineer",
+   "name": "هندسة وعمارة",
+   "url": "https://architecture-engineer.blogspot.com/",
    "scan_state": "clean",
    "pages": 3,
    "hits": 0
   },
   {
-   "id": "it",
+   "id": "simple-science-explained",
+   "name": "لماذا؟",
+   "url": "https://simple-science-explained.blogspot.com/",
+   "scan_state": "clean",
+   "pages": 3,
+   "hits": 0
+  },
+  {
+   "id": "cairoontheline",
+   "name": "القاهرة على الخط",
+   "url": "https://cairoontheline.blogspot.com/",
+   "scan_state": "clean",
+   "pages": 3,
+   "hits": 0
+  },
+  {
+   "id": "ilmondospiegato",
    "name": "Il Mondo Spiegato",
-   "url": "https://ilmondospiegato.blogspot.com",
+   "url": "https://ilmondospiegato.blogspot.com/",
    "scan_state": "clean",
    "pages": 3,
    "hits": 0
   },
   {
-   "id": "deep",
-   "name": "الأعماق",
-   "url": "https://alamaq-albihar.blogspot.com",
+   "id": "diewelterklaert",
+   "name": "Die Welt Erklärt",
+   "url": "https://diewelterklaert.blogspot.com/",
    "scan_state": "clean",
    "pages": 3,
+   "hits": 0
+  },
+  {
+   "id": "dunyaaciklandi",
+   "name": "Dünya Açıklandı",
+   "url": "https://dunyaaciklandi.blogspot.com/",
+   "scan_state": "clean",
+   "pages": 3,
+   "hits": 0
+  },
+  {
+   "id": "lemondeexplique",
+   "name": "Le Monde Expliqué",
+   "url": "https://lemondeexplique.blogspot.com/",
+   "scan_state": "clean",
+   "pages": 3,
+   "hits": 0
+  },
+  {
+   "id": "ummundoexplicado",
+   "name": "O Mundo Explicado",
+   "url": "https://ummundoexplicado.blogspot.com/",
+   "scan_state": "clean",
+   "pages": 3,
+   "hits": 0
+  },
+  {
+   "id": "9amazon",
+   "name": "9amazon · الشراء من أمازون مصر",
+   "url": "https://9amazon.blogspot.com/",
+   "scan_state": "clean",
+   "pages": 3,
+   "hits": 0
+  },
+  {
+   "id": "alamaq-albihar",
+   "name": "الأعماق",
+   "url": "https://alamaq-albihar.blogspot.com/",
+   "scan_state": "clean",
+   "pages": 3,
+   "hits": 0
+  },
+  {
+   "id": "sekainosetsumei",
+   "name": "世界の説明",
+   "url": "https://sekainosetsumei.blogspot.com/",
+   "scan_state": "clean",
+   "pages": 1,
    "hits": 0
   },
   {
@@ -3288,7 +3296,7 @@
    "pass": 111,
    "block": 3
   },
-  "when": "2026-12-11T22:36:32+0200",
+  "when": "2026-12-11T22:39:23+0200",
   "what_ar": "شغّلت البوابة على آخر 114 منشور من 19 مدونة (6 لكل مدونة) بنصوصها من فيدات المدونات نفسها."
  }
 }

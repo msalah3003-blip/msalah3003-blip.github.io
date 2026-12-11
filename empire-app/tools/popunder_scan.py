@@ -10,6 +10,7 @@ account.
 import concurrent.futures as cf, json, os, re, subprocess, time
 
 REG = "/home/sandbox/site/publications_registry.json"
+SITES = "/home/sandbox/pol/adsense_sites.json"   # the official AdSense list, by domain
 OUT = "/home/sandbox/out/popunder_scan.json"
 UA = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36"
 
@@ -81,14 +82,16 @@ def recent_posts(feed, n=2):
 
 def main():
     reg = json.load(open(REG, encoding="utf-8"))
+    feeds = {v.get("url", "").rstrip("/").replace("https://", ""): v.get("feed") for v in (reg.get("blogs") or {}).values()}
     urls = []
-    for slug, b in (reg.get("blogs") or {}).items():
-        u = b.get("url")
-        if u:
-            urls.append((slug, u))
-            for pu in recent_posts(b.get("feed") or ""):
-                urls.append((slug, pu))
-    urls.append(("github-io", "https://msalah3003-blip.github.io/"))
+    for site in json.load(open(SITES, encoding="utf-8"))["sites"]:
+        d = site["domain"]
+        base = "https://" + d + "/"
+        urls.append((site["id"], base))
+        feed = feeds.get(d)
+        if feed:
+            for pu in recent_posts(feed):
+                urls.append((site["id"], pu))
     pages = []
     with cf.ThreadPoolExecutor(max_workers=3) as ex:
         futs = {ex.submit(check, u): (s, u) for s, u in urls}
@@ -98,8 +101,7 @@ def main():
             r["blog"] = s
             pages.append(r)
     pages.sort(key=lambda r: r["blog"])
-    names = {k: (v.get("channel") or k) for k, v in (reg.get("blogs") or {}).items()}
-    names["github-io"] = "msalah3003-blip.github.io"
+    names = {x["id"]: x["name"] for x in json.load(open(SITES, encoding="utf-8"))["sites"]}
     sites = []
     for slug in sorted(set(p["blog"] for p in pages)):
         mine = [p for p in pages if p["blog"] == slug]

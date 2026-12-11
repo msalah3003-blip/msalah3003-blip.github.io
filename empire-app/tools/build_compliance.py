@@ -546,16 +546,12 @@ else:
 # the publications registry and the scan result, never typed by hand here.
 _ADSENSE = []
 try:
-    _reg = json.load(open("/home/sandbox/site/publications_registry.json", encoding="utf-8"))
+    _list = json.load(open("/home/sandbox/pol/adsense_sites.json", encoding="utf-8"))
     _scan_sites = {x["id"]: x for x in ((_scan or {}).get("sites") or [])}
-    for _slug, _b in (_reg.get("blogs") or {}).items():
-        _row = _scan_sites.get(_slug, {})
-        _ADSENSE.append({"id": _slug, "name": _b.get("channel") or _slug, "url": _b.get("url"),
+    for _site in _list["sites"]:
+        _row = _scan_sites.get(_site["id"], {})
+        _ADSENSE.append({"id": _site["id"], "name": _site["name"], "url": "https://" + _site["domain"] + "/",
                          "scan_state": _row.get("state"), "pages": _row.get("pages"), "hits": _row.get("hits")})
-    _g = _scan_sites.get("github-io", {})
-    _ADSENSE.append({"id": "github-io", "name": "msalah3003-blip.github.io",
-                     "url": "https://msalah3003-blip.github.io/",
-                     "scan_state": _g.get("state"), "pages": _g.get("pages"), "hits": _g.get("hits")})
 except Exception as _e:
     _ADSENSE = []
 _adsense_clean = sum(1 for x in _ADSENSE if x.get("scan_state") == "clean")
@@ -650,8 +646,8 @@ LAWS.append(
   "text_basis": "relayed", "channel": "relayed", "scope": "كل صفحة عليها إعلان",
   "source": "تعليمات محمد، وصلتني منسوبة من المساعد الرئيسي · تليجرام · 11 ديسمبر 2026",
   "issued_at": "2026-12-11T22:35:42+0200", "status": "سارية",
-  "verify_state": "none",
-  "verify_ar": "الفحص المطلوب هندسي في المتصفح: مستطيل كل وحدة إعلانية (iframe/ins) بيتقارن بمستطيلات اللينكات والأزرار والنصوص في نفس الصفحة، وأي تداخل = رفض. مفيش فحص آلي للقانون ده لحد دلوقتي — السكانر الحالي بيدور على بوب-أندر بس. اتشاف غطاء إعلاني على 3 مدونات النهاردة، والأسماء محتاجة تتأكد قبل ما تتكتب كملاحظة.",
+  "verify_state": "partial",
+  "verify_ar": "القياس هندسي في المتصفح: مستطيل كل طبقة عائمة أو وحدة إعلانية (fixed/sticky أو iframe أو z-index عالي) بيتقارن بمستطيلات اللينكات والأزرار، وأي تداخل فوق 20% من مساحة الهدف = غطاء. الفحص ده لسه مش مجدول كل دورة (محتاج متصفح)، فحالته «قياس جزئي». آخر قياس بالإيد 11 ديسمبر 22:38 على التلات مدونات اللي اتشاف عليهم الغطاء (hekayat-alnojoom · mostaqbal-alalam · ulum-basita-science): 6 صفحات (رئيسية + أحدث مقال لكل واحدة) — صفر تداخل، وصفر سكربت Monetag على الصفحات دي، ووحدات أدسنس موجودة بس مش فوق أي لينك أو زرار. يعني الغطاء اللي اتشاف مش ظاهر دلوقتي: إما اتشال، أو بيظهر في وقت تاني — وده اللي الفحص المجدول لازم يقيسه.",
   "owner_ar": "خط الامتثال (بناء الفحص) · خط التطبيق (إزالة الوحدة)"})
 _LAW_VERIFY = {"auto": "فحص آلي شغال", "partial": "فحص جزئي", "none": "مفيش فحص آلي بعد", "manual": "قياس إجرائي"}
 
