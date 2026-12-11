@@ -1,6 +1,6 @@
 {
  "schema": "empire.compliance/1",
- "generated_at": "2026-12-11T15:08:29+0200",
+ "generated_at": "2026-12-11T15:18:16+0200",
  "feed": "https://msalah3003-blip.github.io/empire-app/data/compliance.json",
  "note_ar": "سجل القوانين والالتزام. الحسابات بالاسم مش في الملف العام ده (زي ملف السجل): الملف بيحمل عدد الحسابات لكل منصة وتغطية القواعد، والقائمة الكاملة في شاشة الملف الخاصة. كل قاعدة هنا مقروءة من صفحة المنصة نفسها النهاردة، ومعاها رابطها ووقت قراءتها ونص مقتطف منها. أي قاعدة مش مقروءة من المصدر بتتكتب «غير متحقق» ومابتوقفش نشر. الفحص بيرجع block/warn/pass، ولما ميقدرش يفحص قاعدة بيقول manual مش pass.",
  "method_ar": "القراءة بطلبات HTTP عادية بوكيل متصفح، الصفحة بتتحفظ ونصها بيتقرأ، والمقتطف بيتقص من الصفحة نفسها بالسكربت. الصفحات المحجوبة (400/403) مسجلة بحالتها وسببها ومش مستنتج منها أي قاعدة.",
@@ -24,12 +24,12 @@
   "laws": 3,
   "policy_notes": 3,
   "decisions": 1,
-  "rules": 53,
-  "rules_verified": 53,
+  "rules": 55,
+  "rules_verified": 55,
   "rules_stale_in_force": 0,
   "rules_not_enforced": 0,
-  "rules_auto": 21,
-  "rules_manual": 32,
+  "rules_auto": 24,
+  "rules_manual": 31,
   "platforms": 32,
   "platforms_verified": 22,
   "assets": 60,
@@ -959,9 +959,11 @@
    ],
    "rules": [
     "facebook.deceptive_landing",
-    "facebook.artificial_viewership"
+    "facebook.artificial_viewership",
+    "facebook.misleading_links",
+    "facebook.link_flood"
    ],
-   "rules_verified": 2,
+   "rules_verified": 4,
    "rules_inherited_from": [],
    "own_policy_read": true,
    "state": "verified"
@@ -2122,16 +2124,16 @@
    "read_at": null,
    "title_ar": "محتوى مصمم يخدع أو يغرق المستخدم عشان يزوّد المشاهدة صناعيًا",
    "what_ar": "ميتا بتمنع المحتوى اللي هدفه يخدع أو يضلل أو يغرق المستخدم عشان يزوّد المشاهدة بشكل صناعي، وكمان النشر بتردد عالي أو المحتوى المتكرر.",
-   "quote": "26, 2024 Jun 30, 2022 Dec 17, 2020 Oct 30, 2019 Policy Rationale We do not allow content that is designed to deceive, mislead, or overwhelm users in order to artificially increase viewership.",
+   "quote": "We do not allow content that is designed to deceive, mislead, or overwhelm users in order to artificially increase viewership.",
    "verified": true,
    "stale": false,
    "days_stale": 0,
    "check": {
-    "kind": "manual_review",
+    "kind": "reward_bait",
     "params": {}
    },
    "unverified_reason": null,
-   "gate": "manual"
+   "gate": "auto"
   },
   {
    "id": "x.platform_manipulation",
@@ -2573,6 +2575,50 @@
    },
    "unverified_reason": null,
    "gate": "manual"
+  },
+  {
+   "id": "facebook.misleading_links",
+   "platform": "facebook",
+   "category": "remove",
+   "severity": "block",
+   "source_id": "meta_spam",
+   "source_url": "https://transparency.meta.com/policies/community-standards/spam/",
+   "read_at": null,
+   "title_ar": "لينك بيوعد بحاجة ويسلّم حاجة تانية",
+   "what_ar": "ميتا بتمنع اللينك اللي بيوعد بنوع محتوى ويسلّم حاجة مختلفة جوهرها. الفحص الآلي: لينك خارج نطاقاتنا مع صيغة «اضغط هنا» أو زيها في نفس البوست.",
+   "quote": "Misleading Links: Content containing a link that promises one type of content but delivers something substantially different.This can include content in a promised app or software.",
+   "verified": true,
+   "stale": false,
+   "days_stale": 0,
+   "check": {
+    "kind": "foreign_link_promise",
+    "params": {}
+   },
+   "unverified_reason": null,
+   "gate": "auto"
+  },
+  {
+   "id": "facebook.link_flood",
+   "platform": "facebook",
+   "category": "remove",
+   "severity": "block",
+   "source_id": "meta_spam",
+   "source_url": "https://transparency.meta.com/policies/community-standards/spam/",
+   "read_at": null,
+   "title_ar": "بوست مليان لينكات",
+   "what_ar": "ميتا بتمنع المحتوى المصمم يغرق المستخدم. الحد التشغيلي بتاعنا: 3 لينكات في البوست الواحد، وفوق كده بيتوقف.",
+   "quote": "We do not allow content that is designed to deceive, mislead, or overwhelm users in order to artificially increase viewership.",
+   "verified": true,
+   "stale": false,
+   "days_stale": 0,
+   "check": {
+    "kind": "link_flood",
+    "params": {
+     "max_links_per_post": 3
+    }
+   },
+   "unverified_reason": null,
+   "gate": "auto"
   }
  ],
  "risks": [
@@ -2668,7 +2714,7 @@
    "platform": "facebook",
    "name_ar": "فيسبوك",
    "accounts": 10,
-   "rules_verified": 2,
+   "rules_verified": 4,
    "coverage": "verified"
   },
   {
@@ -2881,7 +2927,7 @@
    "pass": 111,
    "block": 3
   },
-  "when": "2026-12-11T15:08:29+0200",
+  "when": "2026-12-11T15:18:16+0200",
   "what_ar": "شغّلت البوابة على آخر 114 منشور من 19 مدونة (6 لكل مدونة) بنصوصها من فيدات المدونات نفسها."
  }
 }

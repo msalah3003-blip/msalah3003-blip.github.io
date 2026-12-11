@@ -43,6 +43,12 @@ def quote(slug, *keywords, maxlen=360):
     end = t.find(". ", last)
     if 0 < end < b + 60: b = end + 1
     q = t[a:b].strip().replace("&#039;","'").replace("&#39;","'")
+    # A page whose text runs straight into a changelog or nav block leaves short lines in front of
+    # the sentence: drop them so the quote starts where the policy sentence starts.
+    for marker in ("Policy Rationale ", "Policy rationale "):
+        if marker in q:
+            q = q.split(marker, 1)[1].strip()
+            break
     if q and q[0].isalnum() and q[0].islower():
         j = q.find(" ")
         if 0 < j < 24: q = q[j+1:]
@@ -286,7 +292,7 @@ R = [
  ("facebook.artificial_viewership","facebook","terminate","block","meta_spam",("artificially increase viewership",),
   "محتوى مصمم يخدع أو يغرق المستخدم عشان يزوّد المشاهدة صناعيًا",
   "ميتا بتمنع المحتوى اللي هدفه يخدع أو يضلل أو يغرق المستخدم عشان يزوّد المشاهدة بشكل صناعي، وكمان النشر بتردد عالي أو المحتوى المتكرر.",
-  {"kind":"manual_review","params":{}}),
+  {"kind":"reward_bait","params":{}}),
  ("x.platform_manipulation","x","remove","block","x_rules",("artificially amplify or suppress information",),
   "تضخيم أو كتم المعلومات بطرق صناعية",
   "قواعد إكس بتمنع استخدام الخدمة بشكل يهدف لتضخيم أو كتم المعلومات صناعيًا أو يعطّل تجربة الناس، والجزاء إزالة المحتوى أو قفل الحساب.",
@@ -371,6 +377,14 @@ R = [
   "مسؤولية شبكة إعلانات تانية على نفس الصفحة",
   "لما تحط كود شبكة تانية جنب أدسنس، أنت المسؤول عن محتوى الموقع اللي كودك عليه: أي مخالفة من الشبكة التانية بتحسب على حسابك.",
   {"kind":"manual_review","params":{}}),
+ ("facebook.misleading_links","facebook","remove","block","meta_spam",("Misleading Links",),
+  "لينك بيوعد بحاجة ويسلّم حاجة تانية",
+  "ميتا بتمنع اللينك اللي بيوعد بنوع محتوى ويسلّم حاجة مختلفة جوهرها. الفحص الآلي: لينك خارج نطاقاتنا مع صيغة «اضغط هنا» أو زيها في نفس البوست.",
+  {"kind":"foreign_link_promise","params":{}}),
+ ("facebook.link_flood","facebook","remove","block","meta_spam",("designed to deceive, mislead, or overwhelm users",),
+  "بوست مليان لينكات",
+  "ميتا بتمنع المحتوى المصمم يغرق المستخدم. الحد التشغيلي بتاعنا: 3 لينكات في البوست الواحد، وفوق كده بيتوقف.",
+  {"kind":"link_flood","params":{"max_links_per_post":3}}),
 ]
 SRC_STATE = {s["id"]: s["state"] for s in sources}
 SRC_DAYS = {s["id"]: s.get("days_stale") for s in sources}
