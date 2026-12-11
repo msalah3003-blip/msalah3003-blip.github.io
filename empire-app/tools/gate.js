@@ -13,7 +13,7 @@
  */
 
 const FEED = "https://msalah3003-blip.github.io/empire-app/data/compliance.json";
-export const GATE_VERSION = "2026-12-11.2";
+export const GATE_VERSION = "2026-12-11.3";
 const FEED_TTL_MS = 60 * 1000;   // a corrected rule must reach the next post, not the next five minutes
 const SIMILARITY_THRESHOLD = 0.55;
 const CORPUS_POSTS = 10;
@@ -125,14 +125,21 @@ export async function gate(draft, opts = {}) {
   }
 
   const plat = String(draft.platform || "").toLowerCase();
+  if (!norm(draft.body || "")) {
+    return { verdict: "cannot-check", exit: 2, findings: [], manual_rules: [], unverified_rules: [],
+             error: "the draft has no body to check", rules_total: doc.rules.length,
+             gate_version: GATE_VERSION, checked_at: new Date().toISOString() };
+  }
   const title = draft.title || "";
   const body = draft.body || "";
-  const links = draft.links || [];
   const words = norm(body).split(" ").filter(Boolean).length;
   const text = norm(title + " " + body);
   const findings = [];
   const manual = [];
   const unverified = [];
+  const degraded = [];            // an automatic rule that could not run: never a pass
+  const links = Array.isArray(draft.links) ? draft.links : null;
+  if (links === null) degraded.push("links_missing");
   let corpus = opts.corpus || null;
   let bestDup = { score: 0, post: null };
 
@@ -146,8 +153,11 @@ export async function gate(draft, opts = {}) {
     if (!AUTO_KINDS.has(kind)) { manual.push(r.id); continue; }
 
     let level = null, why = null;
+    if (links === null && ["affiliate_density", "link_spam", "link_flood", "foreign_link_promise"].includes(kind)) {
+      degraded.push(r.id); continue;
+    }
     if (kind === "dup_text") {
-      if (!corpus) { manual.push(r.id); continue; }
+      if (!Array.isArray(corpus) || corpus.length === 0) { degraded.push(r.id); continue; }
       const d = shingles(body + " " + title);
       for (const c of corpus) {
         if (c.id && c.id === draft.id) continue;
@@ -214,7 +224,11 @@ export async function gate(draft, opts = {}) {
     }
   }
 
-  const verdict = findings.some((f) => f.level === "block") ? "block"
+  const blockedByRule = findings.some((f) => f.level === "block");
+  const blockRules = new Set(doc.rules.filter((r) => r.severity === "block" && r.verified).map((r) => r.id));
+  const unrunBlocking = degraded.filter((id) => blockRules.has(id));
+  const verdict = blockedByRule ? "block"
+    : unrunBlocking.length ? "cannot-check"
     : findings.length ? "warn" : "pass";
   return {
     verdict,
@@ -222,6 +236,8 @@ export async function gate(draft, opts = {}) {
     findings,
     manual_rules: manual,
     unverified_rules: unverified,
+    could_not_run: degraded,
+    error: unrunBlocking.length ? "a blocking rule could not run: " + unrunBlocking.join(", ") : null,
     rules_total: doc.rules.length,
     rules_verified: doc.rules.filter((r) => r.verified).length,
     laws: doc.laws || [],

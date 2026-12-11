@@ -55,9 +55,15 @@ def run(rules_doc, draft, corpus=None):
     WEB_OWN = ("blogger", "wordpress", "github", "site", "facebook", "telegram", "bluesky")
     SOCIAL = ("facebook", "telegram", "bluesky")
     words = len(norm(draft.get("body","")).split())
+    if not norm(draft.get("body","")):
+        return {"verdict": "cannot-check", "findings": [], "manual_rules": [], "unverified_rules": [],
+                "could_not_run": [], "rules_total": len(rules_doc.get("rules", [])),
+                "error": "the draft has no body to check"}
     title = draft.get("title") or ""
     body = draft.get("body") or ""
-    links = draft.get("links") or []
+    raw_links = draft.get("links")
+    links = raw_links if isinstance(raw_links, list) else None
+    degraded = []
     text = norm(title + " " + body)
     for r in rules_doc.get("rules", []):
         rp = r.get("platform")
@@ -69,10 +75,12 @@ def run(rules_doc, draft, corpus=None):
         kind, p = chk.get("kind"), (chk.get("params") or {})
         if kind not in AUTO_KINDS:
             manual.append(r["id"]); continue
+        if links is None and kind in ("affiliate_density","link_spam","link_flood","foreign_link_promise"):
+            degraded.append(r["id"]); continue
         level, why = None, None
         if kind == "dup_text":
-            if not corpus:
-                manual.append(r["id"]); continue
+            if not isinstance(corpus, list) or len(corpus) == 0:
+                degraded.append(r["id"]); continue
             best, hit = dup_check(draft, corpus, p.get("similarity", 0.55))
             if best >= p.get("similarity", 0.55):
                 level = r["severity"]; why = "تشابه %.0f%% مع «%s» على %s" % (best*100, (hit or {}).get("title","")[:60], (hit or {}).get("site",""))
@@ -136,10 +144,17 @@ def run(rules_doc, draft, corpus=None):
                              "source_url": r.get("source_url"), "quote": r.get("quote"),
                              "read_at": r.get("read_at"), "stale": bool(r.get("stale")),
                              "days_stale": r.get("days_stale") or 0})
-    verdict = "block" if any(f["level"] == "block" for f in findings) else ("warn" if findings else "pass")
+    block_rules = {r["id"] for r in rules_doc.get("rules", []) if r.get("severity") == "block" and r.get("verified")}
+    unrun = [i for i in degraded if i in block_rules]
+    if any(f["level"] == "block" for f in findings): verdict = "block"
+    elif unrun: verdict = "cannot-check"
+    elif findings: verdict = "warn"
+    else: verdict = "pass"
     stale_in_force = [r["id"] for r in rules_doc.get("rules", []) if r.get("verified") and r.get("stale")]
     not_enforced = [r["id"] for r in rules_doc.get("rules", []) if not r.get("verified")]
     return {"verdict": verdict, "findings": findings, "manual_rules": manual, "unverified_rules": unverified,
+            "could_not_run": degraded,
+            "error": ("a blocking rule could not run: " + ", ".join(unrun)) if unrun else None,
             "stale_in_force": stale_in_force, "not_enforced": not_enforced,
             "rules_total": len(rules_doc.get("rules", [])), "checked_at": time.strftime("%Y-%m-%dT%H:%M:%S%z")}
 
@@ -151,7 +166,8 @@ def load_rules(src):
 CASES = [
  ("duplicate post blocks", {"platform":"blogger","title":"19 كيلومتر و17 محطة","body":"كلمة " * 300,
    "corpus":[{"id":"a","title":"19 كيلومتر و17 محطة هيربطوا غرب الجيزة","text":"كلمة " * 300}]}, "block"),
- ("clean post passes", {"platform":"blogger","title":"عنوان جديد تماما","body":"نص أصلي مختلف تماما عن غيره " * 200, "links":[]}, "pass"),
+ ("clean post passes", {"platform":"blogger","title":"عنوان جديد تماما","body":"نص أصلي مختلف تماما عن غيره " * 200,
+                        "links":[], "corpus":[{"title":"مقال قديم","text":"كلام قديم مختلف كليا عن النص الجديد","site":"test"}]}, "pass"),
  ("affiliate flood blocks", {"platform":"blogger","title":"عرض","body":"كلمة " * 100,
    "links":["https://x.com/?tag=a"]*12}, "block"),
  ("ad heavy page blocks", {"platform":"blogger","title":"صفحة","body":"كلمة " * 50, "ad_slots":4}, "block"),
@@ -160,13 +176,19 @@ CASES = [
  ("ai book with disclosure passes", {"platform":"kdp","title":"كتاب","body":"نص " * 900,
    "ai_generated":True,"ai_disclosed":True}, "pass"),
  ("prohibited vertical blocks", {"platform":"monetag","title":"casino bonus","body":"torrent " * 60}, "block"),
- ("engagement bait warns", {"platform":"youtube","title":"فيديو","body":"اشترك ولايك " * 40}, "warn"),
+ ("engagement bait warns", {"platform":"youtube","title":"فيديو","body":"اشترك ولايك " * 40,
+                            "corpus":[{"title":"فيديو تاني","text":"محتوى مختلف تماما","site":"test"}]}, "warn"),
+ ("copied post with an empty corpus is not a pass", {"platform":"facebook","title":"منشور",
+   "body":"نص منشور طويل بما يكفي للحكم عليه، لكن مفيش كوربس أقرنه بيه فمش هنقدر نقول إنه مش مكرر.",
+   "links":[], "corpus":[]}, "cannot-check"),
+ ("no body is not a pass", {"platform":"facebook","title":"منشور بلا نص","body":"", "links":[]}, "cannot-check"),
 ]
 
 def self_test(rules_doc):
     ok = True
     for name, draft, expect in CASES:
         d = dict(draft); corpus = d.pop("corpus", None)
+        d.setdefault("links", [])          # an explicit empty list means "this post has no links"
         res = run(rules_doc, d, corpus)
         got = res["verdict"]; good = got == expect; ok = ok and good
         print(("PASS " if good else "FAIL ") + "%s: expected %s, got %s %s" % (name, expect, got,
