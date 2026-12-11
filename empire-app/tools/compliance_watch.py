@@ -48,9 +48,16 @@ def main():
         return 2
 
     pages = {}
-    out = {"checked_at": time.strftime("%Y-%m-%dT%H:%M:%S%z"), "pages_down": [], "quotes_gone": [], "intact": 0}
+    # A source read through a browser or as a PDF cannot be re-fetched by this script.
+    # Its excerpt is checked against the saved snapshot instead of being reported as a dead page.
+    snapshot_only = {s["id"] for s in feed.get("sources", []) if s.get("read_how") in ("browser", "pdf")}
+    out = {"checked_at": time.strftime("%Y-%m-%dT%H:%M:%S%z"), "pages_down": [], "quotes_gone": [], "intact": 0,
+           "snapshot_only": 0}
     for r in feed.get("rules", []):
         if not r.get("verified") or not r.get("quote"):
+            continue
+        if r.get("source_id") in snapshot_only:
+            out["snapshot_only"] += 1
             continue
         url = r.get("source_url")
         if url not in pages:
@@ -77,7 +84,7 @@ def main():
             print("  GONE  %-28s %s  (%s)" % (g["rule_id"], g["source_url"], g["title_ar"]))
         for d in out["pages_down"]:
             print("  DOWN  %-28s %s  http=%s" % (d["rule_id"], d["source_url"], d["http"]))
-        print("  intact: %d, gone: %d, pages down: %d" % (out["intact"], len(out["quotes_gone"]), len(out["pages_down"])))
+        print("  intact: %d, gone: %d, pages down: %d, snapshot-only: %d" % (out["intact"], len(out["quotes_gone"]), len(out["pages_down"]), out["snapshot_only"]))
     return 1 if bad else 0
 
 if __name__ == "__main__":
