@@ -39,11 +39,19 @@ def jaccard(a, b):
     if not a or not b: return 0.0
     return len(a & b) / float(len(a | b))
 
+def _same_article(draft, c):
+    """A post that IS one of our own articles is not a copy of it: sharing our own page is the point."""
+    own = {str(draft.get("url") or "").split("#")[0].rstrip("/")}
+    own |= {str(l).split("#")[0].rstrip("/") for l in (draft.get("links") or [])}
+    cu = str(c.get("url") or "").split("#")[0].rstrip("/")
+    return bool(cu) and cu in own
+
 def dup_check(draft, corpus, thr):
     d = shingles((draft.get("body","") or "") + " " + (draft.get("title","") or ""))
     best, hit = 0.0, None
     for c in corpus or []:
         if c.get("id") and c.get("id") == draft.get("id"): continue
+        if _same_article(draft, c): continue
         s = jaccard(d, c.get("_sh") or shingles((c.get("text","") or "") + " " + (c.get("title","") or "")))
         if s > best: best, hit = s, c
     return best, hit

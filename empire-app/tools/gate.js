@@ -13,7 +13,7 @@
  */
 
 const FEED = "https://msalah3003-blip.github.io/empire-app/data/compliance.json";
-export const GATE_VERSION = "2026-12-11.3";
+export const GATE_VERSION = "2026-12-11.4";
 const FEED_TTL_MS = 60 * 1000;   // a corrected rule must reach the next post, not the next five minutes
 const SIMILARITY_THRESHOLD = 0.55;
 const CORPUS_POSTS = 10;
@@ -49,6 +49,14 @@ function shingles(t, n = 5) {
   const out = new Set();
   for (let i = 0; i + n <= w.length; i++) out.add(w.slice(i, i + n).join(" "));
   return out;
+}
+
+/** A post that IS one of our own articles is not a copy of it: sharing our own page is the point. */
+function sameArticle(draft, c) {
+  const norm1 = (u) => String(u || "").split("#")[0].replace(/\/+$/, "");
+  const own = new Set([norm1(draft.url), ...(Array.isArray(draft.links) ? draft.links.map(norm1) : [])]);
+  const cu = norm1(c.url);
+  return !!cu && own.has(cu);
 }
 
 function jaccard(a, b) {
@@ -102,12 +110,16 @@ export async function corpusFor(blog, max = CORPUS_POSTS) {
     const r = await fetch(u, { cf: { cacheTtl: 300 } });
     if (!r.ok) return [];
     const d = await r.json();
-    return (d.feed.entry || []).map((e) => ({
-      id: e.id && e.id.$t,
-      title: (e.title && e.title.$t) || "",
-      site: blog,
-      text: ((e.content && e.content.$t) || (e.summary && e.summary.$t) || "").replace(/<[^>]*>/g, " "),
-    }));
+    return (d.feed.entry || []).map((e) => {
+      const alt = (e.link || []).find((l) => l.rel === "alternate");
+      return {
+        id: e.id && e.id.$t,
+        title: (e.title && e.title.$t) || "",
+        site: blog,
+        url: (alt && alt.href) || "",
+        text: ((e.content && e.content.$t) || (e.summary && e.summary.$t) || "").replace(/<[^>]*>/g, " "),
+      };
+    });
   } catch (_) {
     return [];
   }
@@ -161,6 +173,7 @@ export async function gate(draft, opts = {}) {
       const d = shingles(body + " " + title);
       for (const c of corpus) {
         if (c.id && c.id === draft.id) continue;
+        if (sameArticle(draft, c)) continue;
         const s = jaccard(d, c._sh || shingles((c.text || "") + " " + (c.title || "")));
         if (s > bestDup.score) bestDup = { score: s, post: c };
       }
