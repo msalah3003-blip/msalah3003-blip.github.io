@@ -48,6 +48,8 @@ def dup_check(draft, corpus, thr):
 def run(rules_doc, draft, corpus=None):
     findings, manual, unverified = [], [], []
     plat = (draft.get("platform") or "").lower()
+    # Our own web pages: Google Search and AdSense rules govern the page whatever the host is.
+    WEB_OWN = ("blogger", "wordpress", "github", "site")
     words = len(norm(draft.get("body","")).split())
     title = draft.get("title") or ""
     body = draft.get("body") or ""
@@ -55,7 +57,7 @@ def run(rules_doc, draft, corpus=None):
     text = norm(title + " " + body)
     for r in rules_doc.get("rules", []):
         rp = r.get("platform")
-        if rp != plat and not (rp == "google" and plat in ("blogger","wordpress")) and not (rp == "adsense" and plat in ("blogger","wordpress")):
+        if rp != plat and not (rp in ("google", "adsense") and plat in WEB_OWN):
             continue
         if not r.get("verified"):
             unverified.append(r["id"]); continue

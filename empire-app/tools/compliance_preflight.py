@@ -18,6 +18,7 @@ import argparse, json, os, subprocess, sys, time, glob
 GUARD = "/home/sandbox/site/empire-app/tools/compliance_publish_guard.py"
 RULES = "/home/sandbox/out/compliance.json"
 LOG = "/home/sandbox/out/preflight_log.jsonl"
+REGRESSION = "/home/sandbox/rule_regression.py"
 
 def run_guard(path, rules):
     p = subprocess.run([sys.executable, GUARD, "--rules", rules, "--draft", path, "--json"],
@@ -28,7 +29,35 @@ def run_guard(path, rules):
     except Exception:
         return None, p.returncode, (p.stderr or out).strip()[:400]
 
+def regression(rules):
+    """A rule that used to enforce and stopped is not a pass. Refuse before looking at the draft."""
+    try:
+        p = subprocess.run([sys.executable, REGRESSION, "--rules", rules, "--json", "--no-update"],
+                           capture_output=True, text=True, timeout=120)
+        if p.returncode == 3:
+            return json.loads(p.stdout or "{}")
+    except Exception:
+        return {"verdict": "unknown", "stopped_enforcing": []}
+    return None
+
+
 def check(path, rules, quiet=False):
+    stop = regression(rules)
+    if stop:
+        rec = {"at": time.strftime("%Y-%m-%dT%H:%M:%S%z"), "draft": path, "post": "(not checked)",
+               "verdict": "cannot-check", "exit": 2,
+               "stopped_enforcing": stop.get("stopped_enforcing"),
+               "error": "a rule that was enforcing has stopped: nothing may pass until it is restored"}
+        try:
+            with open(LOG, "a", encoding="utf-8") as f:
+                f.write(json.dumps(rec, ensure_ascii=False) + "\n")
+        except Exception:
+            pass
+        if not quiet:
+            print("CANNOT CHECK  %s" % os.path.basename(path))
+            print("   STOPPED ENFORCING: %s" % ", ".join(x["rule"] for x in stop.get("stopped_enforcing") or []))
+            print("   a publish cannot pass while a rule that used to fire is gone")
+        return 2
     res, code, err = run_guard(path, rules)
     name = os.path.basename(path)
     verdict = (res or {}).get("verdict") or ("error" if code == 2 else "unknown")
@@ -42,6 +71,11 @@ def check(path, rules, quiet=False):
     else: rc = 2
     rec = {"at": time.strftime("%Y-%m-%dT%H:%M:%S%z"), "draft": path, "post": post_name,
            "verdict": verdict, "exit": rc, "rules_of": (res or {}).get("rules_generated_at"),
+           "rules_total": (res or {}).get("rules_total"), "rules_verified": (res or {}).get("rules_verified"),
+           "laws": len((res or {}).get("laws") or []),
+           "similarity_threshold": (res or {}).get("similarity_threshold"),
+           "findings": [{k: f.get(k) for k in ("level", "rule_id", "title_ar", "why_ar")}
+                        for f in ((res or {}).get("findings") or [])[:20]],
            "blocked": [], "manual_rules": (res or {}).get("manual_rules") or [], "error": err or None}
     for r in ((res or {}).get("findings") or [])[:20]:
         if r.get("level") == "block":
