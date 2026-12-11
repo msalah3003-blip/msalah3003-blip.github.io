@@ -1,0 +1,111 @@
+# -*- coding: utf-8 -*-
+"""Pop-under scan: the law says zero pop-under, anywhere, on AdSense or any other site.
+
+This is the measurement behind that law. It reads our own published pages (the blogs we own,
+from the publications registry) and looks for the things a pop-under is made of: a script
+that opens a window or tab, an unload handler, a known pop network, or the words themselves.
+It writes out/popunder_scan.json. A hit is a finding, never an edit: nothing here touches an
+account.
+"""
+import concurrent.futures as cf, json, os, re, subprocess, time
+
+REG = "/home/sandbox/site/publications_registry.json"
+OUT = "/home/sandbox/out/popunder_scan.json"
+UA = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36"
+
+# signatures, each with the reason it is here
+SIGS = [
+    (r"window\s*\.\s*open\s*\(", "script opens a window or tab"),
+    (r"onbeforeunload", "unload handler: the classic pop-under trigger"),
+    (r"onmouseout\s*=\s*['\"]?\s*window", "mouse-out opener"),
+    (r"popunder|pop-under|pop_under", "the words themselves"),
+    (r"popads|popcash|popmyads|adcash\.com/.*pop|propellerads.*pop", "a known pop network"),
+    (r"adsterra[^\"']*(pop|onclick)", "adsterra pop format"),
+    (r"monetag[^\"']*onclick", "monetag onclick format"),
+    (r"hilltopads[^\"']*pop", "hilltopads pop format"),
+    (r"document\.write\s*\(\s*['\"]<script[^'\"]*ad", "injected ad script"),
+]
+
+
+def check(url):
+    tmp = "/tmp/pu_%d.html" % (abs(hash(url)) % 10**9)
+    rec = {"url": url, "http": None, "bytes": 0, "hits": [], "error": None}
+    try:
+        code = subprocess.run(["curl", "-sL", "--max-time", "25", "-A", UA, "--compressed",
+                               "-H", "Accept-Language: en-US,en;q=0.9", "-o", tmp, "-w", "%{http_code}", url],
+                              capture_output=True, text=True, timeout=35).stdout.strip()
+        rec["http"] = code
+        if os.path.exists(tmp):
+            raw = open(tmp, "rb").read()
+            rec["bytes"] = len(raw)
+            html = raw.decode("utf-8", "replace")
+            for pat, why in SIGS:
+                for m in re.finditer(pat, html, re.I):
+                    a = max(0, m.start() - 90)
+                    rec["hits"].append({"why": why, "at": html[a:m.end() + 90].replace("\n", " ")[:220]})
+                    break
+            os.remove(tmp)
+    except Exception as e:
+        rec["error"] = type(e).__name__ + ": " + str(e)[:100]
+    rec["clean"] = rec["http"] == "200" and not rec["hits"]
+    return rec
+
+
+def recent_posts(feed, n=2):
+    """The newest article links from the blog's own feed: that is where the ad units sit."""
+    tmp = "/tmp/pufeed_%d.json" % (abs(hash(feed)) % 10**9)
+    out = []
+    try:
+        subprocess.run(["curl", "-sL", "--max-time", "25", "-A", UA, "--compressed", "-o", tmp, feed],
+                       capture_output=True, text=True, timeout=35)
+        d = json.load(open(tmp, encoding="utf-8"))
+        for e in (d.get("feed", {}).get("entry") or [])[:n]:
+            for l in (e.get("link") or []):
+                if l.get("rel") == "alternate" and l.get("href"):
+                    out.append(l["href"])
+                    break
+        os.remove(tmp)
+    except Exception:
+        pass
+    return out
+
+
+def main():
+    reg = json.load(open(REG, encoding="utf-8"))
+    urls = []
+    for slug, b in (reg.get("blogs") or {}).items():
+        u = b.get("url")
+        if u:
+            urls.append((slug, u))
+            for pu in recent_posts(b.get("feed") or ""):
+                urls.append((slug, pu))
+    pages = []
+    with cf.ThreadPoolExecutor(max_workers=8) as ex:
+        futs = {ex.submit(check, u): (s, u) for s, u in urls}
+        for f in cf.as_completed(futs):
+            s, u = futs[f]
+            r = f.result()
+            r["blog"] = s
+            pages.append(r)
+    pages.sort(key=lambda r: r["blog"])
+    scanned = [p for p in pages if p["http"] == "200"]
+    dirty = [p for p in scanned if p["hits"]]
+    doc = {"scanned_at": time.strftime("%Y-%m-%dT%H:%M:%S%z"),
+           "blogs": len(set(p["blog"] for p in pages)), "pages_scanned": len(pages), "answered": len(scanned), "clean": len(scanned) - len(dirty),
+           "with_hits": len(dirty), "pages": pages}
+    os.makedirs(os.path.dirname(OUT), exist_ok=True)
+    json.dump(doc, open(OUT, "w"), indent=1, ensure_ascii=False)
+    print("pop-under scan: %d blogs, %d pages, %d answered, %d clean, %d with hits"
+          % (doc["blogs"], doc["pages_scanned"], doc["answered"], doc["clean"], doc["with_hits"]))
+    for p in dirty:
+        print("  HIT %s %s" % (p["blog"], p["url"]))
+        for h in p["hits"][:3]:
+            print("      %s | %s" % (h["why"], h["at"][:120]))
+    for p in pages:
+        if p["http"] != "200":
+            print("  no answer %s %s (%s)" % (p["blog"], p["http"], (p["error"] or "")[:60]))
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())
