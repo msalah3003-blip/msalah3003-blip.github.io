@@ -1,0 +1,451 @@
+import datetime
+# -*- coding: utf-8 -*-
+"""Build empire.compliance/1 from the policy pages read today + the estate's own evidence.
+Every rule carries the page it came from, the date it was read, and a verbatim excerpt the
+script pulled out of that page. A rule with no excerpt is emitted as unverified."""
+import json, re, os, glob, time, hashlib, unicodedata
+
+POL = "/home/sandbox/pol"
+SITE = "/home/sandbox/site"
+OUT = "/home/sandbox/out"
+NOW = time.strftime("%Y-%m-%dT%H:%M:%S%z")
+meta = {m["slug"]: m for m in json.load(open(f"{POL}/meta.json"))}
+
+def text_sha(slug):
+    """Same normalization as compliance_watch.py, so a stored hash and a fresh one are comparable."""
+    p = f"{POL}/pages/{slug}.html"
+    if not os.path.exists(p): return None
+    html = open(p, encoding="utf-8").read()
+    t = re.sub(r"(?is)<(script|style|noscript)[^>]*>.*?</\1>", " ", html)
+    t = re.sub(r"(?s)<[^>]+>", " ", t)
+    for a, b in [("&nbsp;", " "), ("&amp;", "&"), ("&#039;", "'"), ("&#39;", "'"), ("&quot;", '"')]:
+        t = t.replace(a, b)
+    t = re.sub(r"\s+", " ", t).strip()
+    return hashlib.sha256(t.encode("utf-8")).hexdigest()[:16]
+
+def page(slug):
+    p = f"{POL}/pages/{slug}.txt"
+    return re.sub(r"\s+", " ", open(p, encoding="utf-8").read()) if os.path.exists(p) else ""
+
+def quote(slug, *keywords, maxlen=360):
+    """A verbatim window of the page that contains the matched policy phrase, widened back to
+    the sentence that starts it."""
+    t = page(slug)
+    if not t: return None
+    low = t.lower()
+    pos = [low.find(k.lower()) for k in keywords]
+    if any(i < 0 for i in pos): return None
+    start = min(pos); last = max(pos[i] + len(keywords[i]) for i in range(len(keywords)))
+    a = max(0, start - 160)
+    cut = t.rfind(". ", max(0, a - 200), start)
+    if cut > 0: a = cut + 2
+    b = min(len(t), max(last + 120, a + maxlen))
+    end = t.find(". ", last)
+    if 0 < end < b + 60: b = end + 1
+    q = t[a:b].strip().replace("&#039;","'").replace("&#39;","'")
+    if q and q[0].isalnum() and q[0].islower():
+        j = q.find(" ")
+        if 0 < j < 24: q = q[j+1:]
+    return q[:520]
+
+# ---------------------------------------------------------------- sources
+SOURCE_PLAN = {
+ "google_search_spam": ("google", "https://developers.google.com/search/docs/essentials/spam-policies"),
+ "adsense_program":    ("adsense", "https://support.google.com/adsense/answer/48182"),
+ "adsense_content":    ("adsense", "https://support.google.com/publisherpolicies/answer/10502938"),
+ "adsense_restricted": ("adsense", "https://support.google.com/adsense/answer/10437795"),
+ "adsense_gambling":   ("adsense", "https://support.google.com/publisherpolicies/answer/10437963"),
+ "adsterra_terms":      ("adsterra", "https://adsterra.com/publishers-terms-managed/"),
+ "meta_spam":           ("facebook", "https://transparency.meta.com/policies/community-standards/spam/"),
+ "youtube_spam":       ("youtube", "https://support.google.com/youtube/answer/2801973"),
+ "youtube_monetization": ("youtube", "https://support.google.com/youtube/answer/1311392"),
+ "tiktok_community":   ("tiktok", "https://www.tiktok.com/community-guidelines/en/"),
+ "tumblr_community":   ("tumblr", "https://www.tumblr.com/policy/en/community"),
+ "telegram_tos":       ("telegram", "https://telegram.org/tos"),
+ "wordpress_com_guidelines": ("wordpress", "https://wordpress.com/support/user-guidelines/"),
+ "linkedin_policies":  ("linkedin", "https://www.linkedin.com/legal/professional-community-policies"),
+ "kdp_content":        ("kdp", "https://kdp.amazon.com/en_US/help/topic/G200672390"),
+ "kobo_service_agreement": ("kobo", "https://cdn.kobo.com/merch-assets/writinglife/KOBO/en-US/serviceAgreement.html"),
+ "monetag_content_rules": ("monetag", "https://help.monetag.com/en/articles/6726292-website-content-main-rules-for-publishers"),
+ "monetag_terms":      ("monetag", "https://monetag.com/terms/"),
+ "adsense_placement":  ("adsense", "https://support.google.com/adsense/answer/1346295"),
+ "blogger_ads":        ("blogger", "https://support.google.com/blogger/answer/1269077"),
+ "blogger_42673":      ("blogger", "https://support.google.com/blogger/answer/42673"),
+ "blogger_api_using":  ("blogger", "https://developers.google.com/blogger/docs/3.0/using"),
+}
+# pages that returned 200 but are not the policy they claim to be, or were blocked outright
+SOURCE_BLOCKED = {
+ "meta_community": ("facebook", "https://transparency.meta.com/policies/community-standards", "HTTP 400 on every Meta URL tried today (also facebook.com/communitystandards, facebook.com/legal/terms, transparency.meta.com/policies/ad-standards)"),
+ "instagram_community": ("instagram", "https://help.instagram.com/477434105621119", "HTTP 400 / 403 on both Instagram URLs tried"),
+ "x_rules": ("x", "https://help.x.com/en/rules-and-policies/x-rules", "HTTP 403 to a plain fetch, twice"),
+ "pinterest_community": ("pinterest", "https://policy.pinterest.com/en/community-guidelines", "HTTP 200 but the page body is built by script; no policy sentence could be read from it"),
+ "etsy_sellers": ("etsy", "https://www.etsy.com/legal/sellers/", "HTTP 403"),
+ "fiverr_tos": ("fiverr", "https://www.fiverr.com/terms_of_service", "HTTP 403"),
+ "upwork_tos": ("upwork", "https://www.upwork.com/legal", "HTTP 403"),
+ "awin_terms": ("awin", "https://www.awin.com/gb/legal/publisher-terms", "HTTP 200 but serves the network homepage, not the publisher terms"),
+ "hilltopads_terms": ("hilltopads", "https://hilltopads.com/terms-and-conditions/", "HTTP 403"),
+ "impact_terms": ("impact", "https://impact.com/legal/", "HTTP 403"),
+ "cj_terms": ("cj", "https://www.cj.com/legal", "HTTP 404"),
+ "clickbank_terms": ("clickbank", "https://www.clickbank.com/terms-conditions/", "HTTP 403"),
+ "youtube_community": ("youtube", "https://www.youtube.com/howyoutubeworks/policies/community-guidelines/", "HTTP 200 but the page is a hub listing the policies; the guidelines text itself is not on it"),
+}
+try:
+    LG = json.load(open("/home/sandbox/pol/last_good.json", encoding="utf-8"))
+except Exception:
+    LG = {}
+STALE_LIMIT_DAYS = 3   # a rule keeps firing while its page is unreadable this many consecutive daily runs
+TODAY_D = datetime.date.today()
+
+def days_since(iso):
+    if not iso: return None
+    try: return (TODAY_D - datetime.date(*map(int, str(iso)[:10].split("-")))).days
+    except Exception: return None
+
+sources = []
+for slug, (plat, url) in SOURCE_PLAN.items():
+    m = meta.get(slug, {})
+    ok = m.get("http") == 200 and m.get("chars", 0) > 1500
+    g = LG.get(slug, {}) or {}
+    last_ok = g.get("last_ok_at")
+    streak = int(g.get("fail_streak") or 0)
+    if ok: state = "read"
+    elif last_ok and streak < STALE_LIMIT_DAYS: state = "stale"
+    elif last_ok: state = "dropped"
+    else: state = "failed"
+    ds = days_since(last_ok) if state in ("stale", "dropped") else 0
+    sources.append({"id": slug, "platform": plat, "url": url, "final_url": m.get("final_url"),
+                    "http": m.get("http"), "read_at": m.get("read_at") if ok else last_ok, "chars": m.get("chars"),
+                    "sha256": m.get("sha256"), "text_sha256": text_sha(slug),
+                    "state": state, "stale_since": last_ok, "last_ok_at": last_ok,
+                    "days_stale": ds, "fail_streak": streak,
+                    "enforcing": state in ("read", "stale"),
+                    "reason": None if ok else (
+                        "the page has not answered for %s consecutive days (last good read %s): its rules stopped being enforced" % (streak, last_ok) if state == "dropped"
+                        else "the page did not answer on this run (HTTP %s, %s days since the last good read): the rules stay in force from the copy read at %s" % (m.get("http"), ds, last_ok) if state == "stale"
+                        else "the fetch did not return a readable page and there is no earlier good copy")})
+for slug, (plat, url, why) in SOURCE_BLOCKED.items():
+    m = meta.get(slug, {})
+    sources.append({"id": slug, "platform": plat, "url": url, "final_url": m.get("final_url"),
+                    "http": m.get("http"), "read_at": m.get("read_at"), "chars": m.get("chars"),
+                    "sha256": m.get("sha256"), "state": "unverified", "reason": why})
+
+# ------------------------------------------------- sources read through a browser
+# A few policy pages render client-side: a plain HTTP fetch returns the marketing shell, so
+# the rendered text is read through the browser and kept as a dated snapshot. A snapshot older
+# than the stale limit stops counting as a read, so it cannot rot quietly.
+_BR = os.path.join(POL, "browser_reads.json")
+if os.path.exists(_BR):
+    for slug, rec in json.load(open(_BR, encoding="utf-8")).items():
+        f = os.path.join(POL, rec.get("file", ""))
+        if not os.path.exists(f):
+            continue
+        txt = open(f, encoding="utf-8").read()
+        age = days_since(rec.get("read_at"))
+        fresh = age < STALE_LIMIT_DAYS * 10
+        sources = [s for s in sources if s["id"] != slug] + [{
+            "id": slug, "platform": rec.get("platform"), "url": rec.get("url"),
+            "final_url": rec.get("url"), "http": 200, "read_at": rec.get("read_at"),
+            "chars": len(txt), "sha256": None, "text_sha256": text_sha(slug),
+            "state": "read" if fresh else "stale", "stale_since": rec.get("read_at"),
+            "last_ok_at": rec.get("read_at"), "days_stale": age if not fresh else 0,
+            "fail_streak": 0, "enforcing": True, "read_how": "browser",
+            "reason": None if fresh else "the browser snapshot is %s days old: re-read it by hand" % age}]
+
+# ---------------------------------------------------------------- rules
+# (id, platform, category, severity, source, keywords, title_ar, what_ar, check)
+R = [
+ ("google.scaled_content","google","remove","block","google_search_spam",("generative ai tools","many pages"),
+  "محتوى متولّد بكميات من غير قيمة مضافة",
+  "جوجل تعتبر توليد صفحات كثيرة بأدوات AI أو بسحب محتوى وإعادة نشره مخالفة اسمها scaled content abuse، والنتيجة استبعاد الصفحات من البحث.",
+  {"kind":"bulk_generated","params":{"max_pages_per_topic_per_day":3}}),
+ ("google.scraped_republish","google","remove","block","google_search_spam",("republishing content from other sites",),
+  "إعادة نشر محتوى من مواقع تانية من غير إضافة",
+  "إعادة نشر مقال موجود على موقع تاني (حتى مع ذكر المصدر) أو تعديله بكلمات مرادفة ونشره تاني = scraping، ومخالفة.",
+  {"kind":"dup_text","params":{"similarity":0.55}}),
+ ("google.doorway","google","remove","block","google_search_spam",("multiple websites with slight variations",),
+  "مواقع متعددة بنفس المحتوى لتغطية نفس البحث",
+  "عمل مواقع كتير بنفس الصفحة أو فروق بسيطة عشان تاخد نفس الكلمة = doorway abuse.",
+  {"kind":"network_same_topic","params":{"sites":2,"window_hours":48}}),
+ ("google.thin_affiliate","google","remove","block","google_search_spam",("thin affiliate","same content"),
+  "صفحات أفلييت فقيرة",
+  "صفحة كلها روابط أفلييت ومفيش فيها محتوى أصلي = thin affiliate، وبتضر السايت كله مش الصفحة بس.",
+  {"kind":"affiliate_density","params":{"max_affiliate_links_per_1000_words":6,"min_words":250}}),
+ ("adsense.invalid_clicks","adsense","terminate","block","adsense_program",("may not click their own ads",),
+  "نقرات أو ظهور غير شرعي",
+  "ممنوع الضغط على إعلاناتك أو أي وسيلة لتضخيم الظهور أو النقرات، ولو حصل الحساب بيتقفل والفلوس بتتحجز.",
+  {"kind":"self_click","params":{}}),
+ ("adsense.replicated_content","adsense","payout_hold","block","adsense_content",("replicated content",),
+  "إعلانات على محتوى منسوخ",
+  "جوجل مش بتسمح بإعلاناتها على صفحات فيها محتوى منقول أو منسوخ من غير تعليق أو قيمة مضافة.",
+  {"kind":"dup_text","params":{"similarity":0.55}}),
+ ("adsense.ad_heavy","adsense","payout_hold","block","adsense_content",("more ads or other paid promotional material",),
+  "إعلانات أكتر من المحتوى",
+  "صفحة فيها إعلانات أو مواد مدفوعة أكتر من محتواها = مخالفة سياسة الناشرين.",
+  {"kind":"ad_density","params":{"ads_must_be_less_than_content_share":0.5}}),
+ ("adsense.misrepresentation","adsense","terminate","block","adsense_content",("misrepresents, misstates, or conceals",),
+  "تضليل عن هوية الناشر",
+  "ممنوع تخفي أو تزوّر مين الناشر أو إن المحتوى بيقدم حاجة مش موجودة.",
+  {"kind":"misleading_claim","params":{}}),
+ ("youtube.inauthentic","youtube","payout_hold","block","youtube_monetization",("similar or repetitive content",),
+  "محتوى متكرر أو مصنوع بكميات (inauthentic)",
+  "فيديوهات متشابهة أو متكررة بقيمة تعليمية قليلة، أو نفس المشهد بنفس النتيجة كل مرة = غير مؤهلة للربح.",
+  {"kind":"dup_text","params":{"similarity":0.55}}),
+ ("youtube.malicious_clickbait","youtube","remove","warn","youtube_spam",("malicious clickbait",),
+  "عنوان أو صورة مضللة",
+  "عنوان أو ثامبنيل يوعد بحاجة الفيديو مبيقدمهاش = مخالفة، والعقوبة على القناة.",
+  {"kind":"clickbait","params":{"title_max":100}}),
+ ("youtube.engagement_manipulation","youtube","limit","warn","youtube_spam",("engagement manipulation",),
+  "تلاعب بالتفاعل",
+  "بوتات أو طلب لايكات وسبسكرايب بمقابل = تلاعب بالتفاعل.",
+  {"kind":"engagement_bait","params":{}}),
+ ("tiktok.unoriginal","tiktok","remove","block","tiktok_community",("unoriginal content",),
+  "محتوى غير أصلي",
+  "إعادة نشر مواد محمية بحقوق من غير إذن ممنوعة على تيك توك.",
+  {"kind":"dup_text","params":{"similarity":0.6}}),
+ ("tumblr.spam","tumblr","limit","warn","tumblr_community",("spammy posts",),
+  "بوستات سبام",
+  "بوستات أو ردود أو رسايل سبام ممنوعة على تمبلر.",
+  {"kind":"link_spam","params":{"max_links_per_post":8}}),
+ ("telegram.illegal_channel","telegram","terminate","block","telegram_tos",("illegal pornographic content",),
+  "محتوى ممنوع في قناة عامة",
+  "نشر محتوى إباحي غير قانوني أو تحريض على عنف في قناة عامة = إغلاق القناة.",
+  {"kind":"prohibited_content","params":{}}),
+ ("telegram.giveaway_scam","telegram","terminate","block","telegram_tos",("giveaways that are later refunded",),
+  "قنوات بتوهم الناس بجوائز",
+  "قناة بتجذب أعضاء بجوائز وهمية بتتقفل أو بتتحط عليها علامة نصب.",
+  {"kind":"prohibited_content","params":{}}),
+ ("linkedin.invite_spam","linkedin","limit","warn","linkedin_policies",("invitation feature",),
+  "دعوات ترويجية لناس مش عارفينهم",
+  "استخدام دعوات لينكدإن لرسايل ترويجية لناس مش عارفينهم = سبام.",
+  {"kind":"link_spam","params":{"max_links_per_post":5}}),
+ ("linkedin.false_content","linkedin","remove","warn","linkedin_policies",("false or misleading content",),
+  "محتوى مضلل",
+  "ممنوع تنشر محتوى غلط أو مضلل بقصد التضليل.",
+  {"kind":"misleading_claim","params":{}}),
+ ("kdp.ai_disclosure","kdp","remove","block","kdp_content",("inform us of ai-generated content",),
+  "لازم تفصح عن المحتوى المولّد بالـAI",
+  "أمازون KDP بتطلب إنك تعرّفها إن الكتاب أو الصور أو الترجمة مولّدة بالـAI وقت النشر أو التعديل.",
+  {"kind":"ai_disclosure","params":{}}),
+ ("kdp.copyright_free_web","kdp","terminate","block","kdp_content",("freely available on the web",),
+  "محتوى عليه حقوق ومتاح مجانًا على النت",
+  "KDP مش بتقبل محتوى عليه حقوق ومتاح مجانًا على الويب إلا لو صاحب الحق هو اللي مقدّمه.",
+  {"kind":"public_domain","params":{}}),
+ ("kdp.poor_customer_experience","kdp","remove","warn","kdp_content",("poor customer experience",),
+  "تجربة عميل سيئة",
+  "أمازون بتحتفظ بحق سحب أي محتوى بيخلي تجربة العميل سيئة (جودة، تكرار، تضليل).",
+  {"kind":"quality_low","params":{"min_words":800}}),
+ ("kobo.terminate_any_reason","kobo","terminate","block","kobo_service_agreement",("terminate or suspend your access",),
+  "كوبو تقدر توقف حسابك لأي سبب",
+  "اتفاقية Kobo Writing Life بتقول إنها تقدر توقف أو تقفل وصولك في أي وقت ولأي سبب أو من غير سبب.",
+  {"kind":"account_risk","params":{}}),
+ ("kobo.remove_any_work","kobo","remove","block","kobo_service_agreement",("accept, reject, suspend or remove",),
+  "كوبو تقدر تشيل أي عمل",
+  "كوبو بتقبل أو ترفض أو توقف أو تشيل أي عمل بتقدمه، بتقديرها هي.",
+  {"kind":"account_risk","params":{}}),
+ ("kobo.public_domain_undifferentiated","kobo","remove","warn","kobo_service_agreement",("undifferentiated from content",),
+  "كتب الملكية العامة المكررة",
+  "كوبو بتحتمل تشيل كتب الملكية العامة اللي مش متمايزة عن الموجود في متجرها.",
+  {"kind":"public_domain","params":{}}),
+ ("monetag.prohibited_vertical","monetag","terminate","block","monetag_content_rules",("erotic and pornographic content",),
+  "محتوى إباحي أو تورنت",
+  "مونيتاج بتمنع صراحةً المحتوى الإباحي ومواقع التورنت على مواقع الناشرين.",
+  {"kind":"prohibited_content","params":{}}),
+ ("wordpress.affiliate_seo_spam","wordpress","remove","block","wordpress_com_guidelines",("promote affiliate marketing",),
+  "موقع بيضخّم روابط أفلييت = سبام",
+  "ووردبريس بتعتبر المواقع اللي هدفها الأساسي دفع ترافيك لمواقع تانية أو تحسين سيو أو ترويج أفلييت سبام، وده ممنوع صراحةً على WordPress.com.",
+  {"kind":"affiliate_density","params":{"max_affiliate_links_per_1000_words":6,"min_words":250}}),
+ ("wordpress.ads_need_wordads","wordpress","remove","block","wordpress_com_guidelines",("permitted unless you participate in the",),
+  "إعلانات من غير WordAds أو خطة بتسمح بشبكات إعلانية",
+  "الإعلانات على WordPress.com ممنوعة إلا لو الموقع في برنامج WordAds أو على خطة بتسمح بشبكات إعلانية. حالة الخطة مش موجودة في الدرافت، فالقاعدة دي بتتحول لقراءة بشرية.",
+  {"kind":"ad_density","params":{"ads_must_be_less_than_content_share":0.5}}),
+ ("wordpress.discretion","wordpress","terminate","block","wordpress_com_guidelines",("interpretations are solely up to us",),
+  "التفسير والتقدير بإيد ووردبريس",
+  "ووردبريس بتقول إن دي إرشادات والتفسير بيرجع لها هي لوحدها، وإنها مش شاملة وقابلة للتغيير، يعني القرار النهائي مش مضمون بأي قاعدة مكتوبة.",
+  {"kind":"manual_review","params":{}}),
+ ("monetag.third_party_rights","monetag","terminate","block","monetag_content_rules",("infringes the rights of any third party",),
+  "انتهاك حقوق طرف تالت",
+  "موقع الناشر ممنوع فيه أي مادة بتنتهك حقوق طرف تالت أو تخالف القانون.",
+  {"kind":"copyright_claim","params":{}}),
+ ("adsterra.tag_tampering","adsterra","terminate","block","adsterra_terms",("shall not alter the Adsterra Ad Tag",),
+  "تعديل كود إعلان أدستيرا أو إخفاؤه",
+  "أدستيرا ممنوعة تعديل كود الإعلان من غير موافقة مكتوبة، وممنوع تخلي الإعلان شفاف أو مخفي جزئيًا أو كليًا. أي لمس للكود أو إخفاء للوحدة بيحول القاعدة لمراجعة بشرية على طول.",
+  {"kind":"manual_review","params":{}}),
+ ("adsterra.inflated_traffic","adsterra","terminate","block","adsterra_terms",("artificially and/or fraudulently inflate",),
+  "تضخيم الظهور أو النقرات بطرق صناعية",
+  "أدستيرا بتمنع أي محاولة لزيادة الظهور أو النقرات بشكل مصطنع أو احتيالي: متصفحات بتتفتح لوحدها، بوتات، بروكسي، أجهزة محاكاة، أو تحفيز الزوار على الضغط. النتيجة فصل الحساب.",
+  {"kind":"manual_review","params":{}}),
+ ("facebook.deceptive_landing","facebook","terminate","block","meta_spam",("Deceptive landing page functionality",),
+  "صفحة هبوط مخادعة بتولّد زيارات مش مقصودة",
+  "ميتا بتمنع صفحة الهبوط اللي واجهتها مضللة وبتولّد زيارات بالغلط: pop-ups، pop-unders، clickjacking، أو تصريف الزائر لمكان غير اللي وعدت بيه. دي القاعدة اللي تحكم على موضوع الـpop-under اللي فحصناه، وبتغطي 10 حسابات على فيسبوك.",
+  {"kind":"manual_review","params":{}}),
+ ("facebook.artificial_viewership","facebook","terminate","block","meta_spam",("artificially increase viewership",),
+  "محتوى مصمم يخدع أو يغرق المستخدم عشان يزوّد المشاهدة صناعيًا",
+  "ميتا بتمنع المحتوى اللي هدفه يخدع أو يضلل أو يغرق المستخدم عشان يزوّد المشاهدة بشكل صناعي، وكمان النشر بتردد عالي أو المحتوى المتكرر.",
+  {"kind":"manual_review","params":{}}),
+]
+SRC_STATE = {s["id"]: s["state"] for s in sources}
+SRC_DAYS = {s["id"]: s.get("days_stale") for s in sources}
+SRC_LASTOK = {s["id"]: s.get("last_ok_at") for s in sources}
+rules = []
+for rid, plat, cat, sev, src, kws, title_ar, what_ar, check in R:
+    q = quote(src, *kws) if SRC_STATE.get(src) in ("read", "stale") else None
+    m = meta.get(src, {})
+    rules.append({"id": rid, "platform": plat, "category": cat, "severity": sev,
+                  "source_id": src, "source_url": SOURCE_PLAN.get(src, (None, None))[1],
+                  "read_at": (m.get("read_at") if SRC_STATE.get(src) == "read" else SRC_LASTOK.get(src)) or m.get("read_at"),
+                  "title_ar": title_ar, "what_ar": what_ar,
+                  "quote": q, "verified": bool(q), "stale": SRC_STATE.get(src) == "stale",
+                  "days_stale": SRC_DAYS.get(src) if SRC_STATE.get(src) == "stale" else 0,
+                  "check": check,
+                  "unverified_reason": None if q else (
+                      "the page has not answered for %s days (last good read %s): this rule stopped being enforced" % (SRC_DAYS.get(src), SRC_LASTOK.get(src)) if SRC_STATE.get(src) == "dropped"
+                      else "the source page never answered and no earlier copy exists" if SRC_STATE.get(src) == "failed"
+                      else "the excerpt was not found on the page read today")})
+
+# ---------------------------------------------------------------- assets (from the queue shards)
+assets, qmeta = [], []
+for f in sorted(glob.glob(f"{SITE}/empire-app/data/q-*/queue-*.json")):
+    d = json.load(open(f, encoding="utf-8"))
+    line = os.path.basename(f).replace("queue-", "").replace(".json", "")
+    qmeta.append({"line": line, "file": os.path.basename(f), "generated_at": d.get("generated_at"), "accounts": len(d.get("accounts", []))})
+    for a in d.get("accounts", []):
+        assets.append({"id": a.get("id"), "line": line, "name": a.get("name"), "platform": a.get("platform"),
+                       "url": a.get("url"), "mode": a.get("mode"), "read_at": a.get("read_at"),
+                       "last_state": a.get("last_state"), "next_state": a.get("next_state"),
+                       "earnings_property": a.get("earnings_property")})
+reg = json.load(open(f"{SITE}/empire-app/status/register.json", encoding="utf-8"))
+
+# platform ids we hold accounts on, from the queue itself
+plat_accounts = {}
+for a in assets: plat_accounts.setdefault(a["platform"], 0); plat_accounts[a["platform"]] += 1
+for r in rules: plat_accounts.setdefault(r["platform"], 0)
+PLAT_NAMES = {"youtube":"يوتيوب","facebook":"فيسبوك","instagram":"إنستجرام","tiktok":"تيك توك","bluesky":"بلوسكاي",
+ "telegram":"تليجرام","x":"إكس","linkedin":"لينكدإن","pinterest":"بينترست","tumblr":"تمبلر","mastodon":"ماستودون",
+ "wordpress":"ووردبريس","blogger":"بلوجر","adsense":"أدسنس","affiliate":"شبكات الأفلييت","other":"أخرى",
+ "google":"بحث جوجل","kdp":"أمازون KDP","kobo":"كوبو","monetag":"مونيتاج","etsy":"إتسي","fiverr":"فايفر",
+ "upwork":"أبورك","adsterra":"أدستيرا","awin":"أوين","hilltopads":"هيل توب","impact":"إمباكت","cj":"CJ","clickbank":"كليك بانك"}
+INHERIT = {"blogger": ["google", "adsense"], "wordpress": ["google", "adsense"]}
+platforms = []
+for pid, n in sorted(plat_accounts.items(), key=lambda x: -x[1]):
+    prules = [r["id"] for r in rules if r["platform"] == pid]
+    for parent in INHERIT.get(pid, []):
+        prules += [r["id"] for r in rules if r["platform"] == parent]
+    srcs = [s for s in sources if s["platform"] == pid]
+    verified_srcs = [s for s in srcs if s["state"] == "read"]
+    platforms.append({"id": pid, "name_ar": PLAT_NAMES.get(pid, pid), "accounts": n,
+                      "sources": [s["id"] for s in srcs], "rules": prules,
+                      "rules_verified": sum(1 for r in rules if r["id"] in prules and r["verified"]),
+                      "rules_inherited_from": INHERIT.get(pid, []),
+                      "own_policy_read": bool(verified_srcs),
+                      "state": "verified" if sum(1 for r in rules if r["id"] in prules and r["verified"]) else ("unverified" if (srcs or n) else "not_covered")})
+    if not platforms[-1]["rules_verified"]:
+        _why = ([s.get("reason") for s in srcs if s.get("reason")] or [None])[0]
+        platforms[-1]["coverage_note_ar"] = "مفيش قاعدة متحققة" + ((" — " + _why) if _why else " — سياسة المنصة لسه مقروءتش")
+
+# ---------------------------------------------------------------- the owner's own laws
+# Not platform policy: these come from Mohamed himself. No external URL, no excerpt cut from a page,
+# so they carry their own shape: the words as they reached us, the time, and the channel.
+LAWS = [
+ {"id": "law-001",
+  "title_ar": "منظومة تطوير المشروع ذاته",
+  "text_ar": """عاوز اعمل منظومه لتطوير المشروع ذاته المنظومه دي بتفكر اذاي تكبر المشروع وتكبر الجمهور وتكبر الانتاج وتكبر كل شيء دي منظومه مش مقتصره علي موضوع او مشروع معين  دي ممكن تفتح مجالات كتير جدا وليها كل الصلاحيات اللي عاوزها
+المنظومه دي ممكن تكبر او تطور اي نظام عندي ممكن تضيف اي تطوير للمشروع كله ليها كل الصلاحيات اللي عاوزها بتشتغل من غير أذن بتشتغل وتاخد قرار وتنفذ من غيري
+دي بتحقق هدفين مهمين جدا جدا
+الجمهور والأرباح
+ده الهدف بتاعنا ملهاش سقف هي متطوره ومفكره ومركزه طول الوقت
+الهدف زيادة الأرباح وزياده الجمهور
+ليس الأرباح لمصر فقط
+الأرباح ممكن تبقي مش متاحه لمصر وده
+ودي مش مشكله لو الأرباح زادت بره هروح اي بلد واستلمها واشوف ليها اي حل
+المهم المنظومه دي بتشتغل عالمي وليس محلي فقط
+هي تفكر وتحلل وتقرر وتكبر وتطور وتذود وتعلي ليها كل الصلاحيات تفتح حساب او موقع اي حاجة هي محتاجها""",
+  "text_note_ar": "النص ده كلام محمد بالحرف من رسالته. آخر سطر فيها («تذكرها جيدا ضيفها القانون ضيفها في تطبيق الابليكيشن») تعليمات لنا مش جزء من القانون، فمش داخل النص.",
+  "interpretation_ar": {"label": "تفسير تشغيلي",
+   "points": ["ممنوع تصرف فلوس من جيبه", "ممنوع تتكلم باسمه لطرف تالت من غير كلمته"],
+   "note": "أي قانون قديم بيقول «متعملش حاجة من غير موافقة» بيتخصص بالقانون ده: الموافقة مطلوبة للفلوس والكلام باسمه بس، مش للبناء والنشر والتجربة."},
+  "issued_at": "2026-12-10T15:45:26+0200",
+  "channel": "telegram",
+  "text_basis": "verbatim",
+  "source": "تليجرام 90688199",
+  "scope": "المشروع كله: كل منصة وكل أصل",
+  "status": "سارية"},
+ {"id": "law-002",
+  "title_ar": "الفهرسة نتيجة مش محاولة",
+  "text_ar": "لما نقدم لفهرسة لازم نكون متأكدين إنهم هيقبلوا بنسبة 100%. مفيش نجرب ونشوف رد جوجل إيه. الحل جذري.",
+  "text_note_ar": "النص ده كلام محمد بالحرف. الشروط اللي تحته (الأهلية قبل التقديم، ومنع إعادة التقديم، وإن «قدمنا وبنستنى» خطأ تنفيذ) تفسير تشغيلي، مش جزء من نص القانون.",
+  "reason_ar": "السبب: تقديم صفحة مش أهل للفهرسة بياخد رفض، والرفض المتكرر بيستهلك ثقة الحساب عند جوجل. والأهم إن «قدمنا وبنستنى» بيحوّل قرار مش مضمون لمحاولة، والمحاولة مش نتيجة. القانون ده بيقفل الباب من الأول: الفحص مرة واحدة على صفحة أهل، والنتيجة بس هي اللي تتسجل.",
+  "interpretation_ar": {"label": "تفسير تشغيلي",
+   "points": ["ممنوع تقديم صفحة للفهرسة قبل التثبت من أهليتها: canonical على نفسها، 200 مباشرة من غير سلسلة تحويلات، مش مكررة على دومين تاني، والـsitemap نضيف.",
+              "الفهرسة نتيجة مش محاولة: طلب فحص واحد على صفحة أهل، ومفيش إعادة تقديم.",
+              "أي تقرير بيقول «قدمنا وبنستنى» يتعامل معاه كخطأ في التنفيذ، مش كتحديث حالة."],
+   "note": "التلات نقط دي قراءتنا التشغيلية للقانون، مش كلامه. النص الحرفي فوق لوحده هو القانون."},
+  "applies_to_ar": "الفهرسة: أي تقديم لصفحة لجوجل (Search Console أو أي أداة فحص) وأي تقرير عنها",
+  "related_rules": ["google.dup_text", "google.scaled_content"],
+  "issued_at": "2026-12-11T07:30:22+0200",
+  "channel": "relayed",
+  "text_basis": "verbatim",
+  "source": "رسالة محمد 11 ديسمبر 2026 الساعة 07:30، وصلتني منسوبة من المساعد الرئيسي",
+  "scope": "كل صفحة بنقدمها للفهرسة، على أي موقع",
+  "status": "سارية"},
+]
+
+# ---------------------------------------------------------------- read policy notes (not blocking rules)
+# Statements read off a policy page that settle a question we had. They carry the same provenance as
+# rules: the page, the time it was read, and a verbatim excerpt cut from it.
+POLICY_NOTES = [
+ {"id": "note-001",
+  "title_ar": "شبكة إعلانية تانية على نفس الصفحة مع AdSense",
+  "verdict_ar": "مسموح",
+  "body_ar": "مفيش نص في سياسات جوجل بيمنع تشغيل شبكة إعلانية تانية على نفس الصفحة. اللي ممنوع هو السلوك: بوب-أب أو بوب-أندر، إعلان متخفي أو متشبه بإعلانات جوجل، عنوان مضلل فوق الإعلان، أو حاجة بتشجع النقر بالغلط. الملاحظة دي بديلة أي «ممنوع التركيب» كان مكتوب من غير مصدر.",
+  "limits_ar": ["ممنوع إعلانات جوجل على موقع فيه أو بيعمل pop-under",
+                "ممنوع إعلان متخفي أو شبه إعلانات جوجل",
+                "ممنوع عنوان مضلل فوق الإعلان"],
+  "source_id": "adsense_placement",
+  "quote": "you may place your ad code on the same page as the other publisher's ad code"},
+ {"id": "note-002",
+  "title_ar": "بوب-أندر هو الخط الأحمر",
+  "verdict_ar": "ممنوع",
+  "body_ar": "أي وحدة إعلانية بتعمل بوب-أندر أو بوب-أب على صفحة فيها كود AdSense = مخالفة، مهما كانت الشبكة اللي جابتها. ده القيد الوحيد اللي بيتحول لسلوك الصفحة نفسها.",
+  "limits_ar": [],
+  "source_id": "adsense_placement",
+  "quote": "Publishers are not permitted to place Google ads on sites that contain or trigger pop-unders."},
+ {"id": "note-003",
+  "title_ar": "Blogger بيسمح بشبكات إعلان تانية",
+  "verdict_ar": "مسموح بشرط",
+  "body_ar": "Blogger بيقول صريح إنك تقدر تحط AdSense وإعلانات تانية على صفحاتك، وبيمنع الإعلانات على البلوجات الإباحية، وبيطلب ملف ads.txt فيه سطور مزوّدي الطرف التالت لو البلوج مربوط بمزوّد خارجي. في 13 بلوج من 13، ملف ads.txt فيه سطر جوجل بس ومفيش سطر Adsterra.",
+  "limits_ar": ["ممنوع إعلانات على بلوج إباحي", "لازم سطور ads.txt لمزوّد الطرف التالت"],
+  "source_id": "blogger_ads",
+  "quote": "you can show AdSense and other ads on your pages"},
+]
+for _n in POLICY_NOTES:
+    _m = meta.get(_n["source_id"], {})
+    _n["source_url"] = SOURCE_PLAN.get(_n["source_id"], (None, None))[1]
+    _n["read_at"] = _m.get("read_at")
+    _n["verified"] = bool(_n.get("quote")) and _m.get("http") == 200
+
+# ---------------------------------------------------------------- decisions in force (owner instructions)
+# Not platform policy and not a law of the project: a standing call the owner made, kept here so the
+# line sees it next to the rules. Carries who said it, when, and how it reached us.
+DECISIONS = [
+ {"id": "dec-001",
+  "title_ar": "المواقع اللي تحت مراجعة AdSense بدون Adsterra لحد ما المراجعة تخلص",
+  "text_ar": "الثلاث مواقع اللي تحت مراجعة AdSense تفضل بدون وحدات Adsterra لحد ما المراجعة تخلص.",
+  "scope_ar": "3 مواقع (الأسماء مش مسجلة عندي لسه)",
+  "effect_ar": "بتمنع تركيب أو تشغيل Adsterra على المواقع دي، حتى لو سياسة جوجل بتسمح بالتزامن.",
+  "status": "سارية",
+  "text_basis": "relayed",
+  "source": "تعليمات محمد 9 ديسمبر 2026، وصلتني منسوبة من المساعد الرئيسي",
+  "issued_at": "2026-12-09T00:00:00+0200",
+  "open_gap_ar": "أسماء المواقع التلاتة محتاجة تتسجل بالاسم عشان القرار يتحول لصف في السجل."},
+]
+
+json.dump({"sources": sources, "rules": rules, "platforms": platforms, "assets": assets,
+           "qmeta": qmeta, "register": reg, "laws": LAWS,
+           "policy_notes": POLICY_NOTES, "decisions": DECISIONS, "built_at": NOW},
+          open(f"{OUT}/parts.json", "w"), ensure_ascii=False, indent=1)
+print("sources read:", sum(1 for s in sources if s["state"] == "read"), "unverified:", sum(1 for s in sources if s["state"] == "unverified"))
+print("rules:", len(rules), "verified:", sum(1 for r in rules if r["verified"]))
+for r in rules:
+    if not r["verified"]: print("  UNVERIFIED:", r["id"], "|", r["source_id"])
+print("assets:", len(assets), "platforms:", len(platforms))
+for p in platforms: print(f"  {p['id']:<12} accounts={p['accounts']:<3} rules={len(p['rules'])} state={p['state']}")

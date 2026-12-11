@@ -1,6 +1,6 @@
 {
  "schema": "empire.compliance/1",
- "generated_at": "2026-12-11T07:30:30+0200",
+ "generated_at": "2026-12-11T08:38:54+0200",
  "feed": "https://msalah3003-blip.github.io/empire-app/data/compliance.json",
  "note_ar": "سجل القوانين والالتزام. الحسابات بالاسم مش في الملف العام ده (زي ملف السجل): الملف بيحمل عدد الحسابات لكل منصة وتغطية القواعد، والقائمة الكاملة في شاشة الملف الخاصة. كل قاعدة هنا مقروءة من صفحة المنصة نفسها النهاردة، ومعاها رابطها ووقت قراءتها ونص مقتطف منها. أي قاعدة مش مقروءة من المصدر بتتكتب «غير متحقق» ومابتوقفش نشر. الفحص بيرجع block/warn/pass، ولما ميقدرش يفحص قاعدة بيقول manual مش pass.",
  "method_ar": "القراءة بطلبات HTTP عادية بوكيل متصفح، الصفحة بتتحفظ ونصها بيتقرأ، والمقتطف بيتقص من الصفحة نفسها بالسكربت. الصفحات المحجوبة (400/403) مسجلة بحالتها وسببها ومش مستنتج منها أي قاعدة.",
@@ -17,23 +17,23 @@
   "read_at": "2026-12-09T01:56:12+00:00"
  },
  "counts": {
-  "sources_read": 20,
+  "sources_read": 21,
   "sources_stale": 1,
   "sources_dropped": 0,
   "sources_unverified": 13,
   "laws": 2,
   "policy_notes": 3,
   "decisions": 1,
-  "rules": 30,
-  "rules_verified": 30,
+  "rules": 32,
+  "rules_verified": 32,
   "rules_stale_in_force": 3,
   "rules_not_enforced": 0,
   "rules_auto": 21,
-  "rules_manual": 9,
+  "rules_manual": 11,
   "platforms": 19,
-  "platforms_verified": 13,
+  "platforms_verified": 14,
   "assets": 60,
-  "assets_unverified_coverage": 25,
+  "assets_unverified_coverage": 15,
   "risks_block": 6,
   "risks_warn": 1,
   "posts_checked": 114
@@ -709,6 +709,25 @@
    "enforcing": true,
    "read_how": "browser",
    "reason": null
+  },
+  {
+   "id": "meta_spam",
+   "platform": "facebook",
+   "url": "https://transparency.meta.com/policies/community-standards/spam/",
+   "final_url": "https://transparency.meta.com/policies/community-standards/spam/",
+   "http": 200,
+   "read_at": "2026-12-11T08:38:47+0200",
+   "chars": 7333,
+   "sha256": null,
+   "text_sha256": null,
+   "state": "read",
+   "stale_since": "2026-12-11T08:38:47+0200",
+   "last_ok_at": "2026-12-11T08:38:47+0200",
+   "days_stale": 0,
+   "fail_streak": 0,
+   "enforcing": true,
+   "read_how": "browser",
+   "reason": null
   }
  ],
  "stale_sources": [
@@ -784,20 +803,25 @@
    "rules_verified": 0,
    "rules_inherited_from": [],
    "own_policy_read": false,
-   "state": "unverified"
+   "state": "unverified",
+   "coverage_note_ar": "مفيش قاعدة متحققة — سياسة المنصة لسه مقروءتش"
   },
   {
    "id": "facebook",
    "name_ar": "فيسبوك",
    "accounts": 10,
    "sources": [
-    "meta_community"
+    "meta_community",
+    "meta_spam"
    ],
-   "rules": [],
-   "rules_verified": 0,
+   "rules": [
+    "facebook.deceptive_landing",
+    "facebook.artificial_viewership"
+   ],
+   "rules_verified": 2,
    "rules_inherited_from": [],
-   "own_policy_read": false,
-   "state": "unverified"
+   "own_policy_read": true,
+   "state": "verified"
   },
   {
    "id": "instagram",
@@ -810,7 +834,8 @@
    "rules_verified": 0,
    "rules_inherited_from": [],
    "own_policy_read": false,
-   "state": "unverified"
+   "state": "unverified",
+   "coverage_note_ar": "مفيش قاعدة متحققة — HTTP 400 / 403 on both Instagram URLs tried"
   },
   {
    "id": "wordpress",
@@ -849,7 +874,8 @@
    "rules_verified": 0,
    "rules_inherited_from": [],
    "own_policy_read": false,
-   "state": "unverified"
+   "state": "unverified",
+   "coverage_note_ar": "مفيش قاعدة متحققة — سياسة المنصة لسه مقروءتش"
   },
   {
    "id": "telegram",
@@ -878,7 +904,8 @@
    "rules_verified": 0,
    "rules_inherited_from": [],
    "own_policy_read": false,
-   "state": "unverified"
+   "state": "unverified",
+   "coverage_note_ar": "مفيش قاعدة متحققة — HTTP 403 to a plain fetch, twice"
   },
   {
    "id": "linkedin",
@@ -907,7 +934,8 @@
    "rules_verified": 0,
    "rules_inherited_from": [],
    "own_policy_read": false,
-   "state": "unverified"
+   "state": "unverified",
+   "coverage_note_ar": "مفيش قاعدة متحققة — HTTP 200 but the page body is built by script; no policy sentence could be read from it"
   },
   {
    "id": "tumblr",
@@ -1708,6 +1736,48 @@
    },
    "unverified_reason": null,
    "gate": "manual"
+  },
+  {
+   "id": "facebook.deceptive_landing",
+   "platform": "facebook",
+   "category": "terminate",
+   "severity": "block",
+   "source_id": "meta_spam",
+   "source_url": "https://transparency.meta.com/policies/community-standards/spam/",
+   "read_at": null,
+   "title_ar": "صفحة هبوط مخادعة بتولّد زيارات مش مقصودة",
+   "what_ar": "ميتا بتمنع صفحة الهبوط اللي واجهتها مضللة وبتولّد زيارات بالغلط: pop-ups، pop-unders، clickjacking، أو تصريف الزائر لمكان غير اللي وعدت بيه. دي القاعدة اللي تحكم على موضوع الـpop-under اللي فحصناه، وبتغطي 10 حسابات على فيسبوك.",
+   "quote": "Deceptive landing page functionality: Websites that have a misleading user interface, which results in accidental traffic being generated (e.g.",
+   "verified": true,
+   "stale": false,
+   "days_stale": 0,
+   "check": {
+    "kind": "manual_review",
+    "params": {}
+   },
+   "unverified_reason": null,
+   "gate": "manual"
+  },
+  {
+   "id": "facebook.artificial_viewership",
+   "platform": "facebook",
+   "category": "terminate",
+   "severity": "block",
+   "source_id": "meta_spam",
+   "source_url": "https://transparency.meta.com/policies/community-standards/spam/",
+   "read_at": null,
+   "title_ar": "محتوى مصمم يخدع أو يغرق المستخدم عشان يزوّد المشاهدة صناعيًا",
+   "what_ar": "ميتا بتمنع المحتوى اللي هدفه يخدع أو يضلل أو يغرق المستخدم عشان يزوّد المشاهدة بشكل صناعي، وكمان النشر بتردد عالي أو المحتوى المتكرر.",
+   "quote": "26, 2024 Jun 30, 2022 Dec 17, 2020 Oct 30, 2019 Policy Rationale We do not allow content that is designed to deceive, mislead, or overwhelm users in order to artificially increase viewership.",
+   "verified": true,
+   "stale": false,
+   "days_stale": 0,
+   "check": {
+    "kind": "manual_review",
+    "params": {}
+   },
+   "unverified_reason": null,
+   "gate": "manual"
   }
  ],
  "risks": [
@@ -1823,8 +1893,8 @@
    "platform": "facebook",
    "name_ar": "فيسبوك",
    "accounts": 10,
-   "rules_verified": 0,
-   "coverage": "unverified"
+   "rules_verified": 2,
+   "coverage": "verified"
   },
   {
    "platform": "instagram",
@@ -1938,7 +2008,7 @@
    "pass": 111,
    "block": 3
   },
-  "when": "2026-12-11T07:30:30+0200",
+  "when": "2026-12-11T08:38:54+0200",
   "what_ar": "شغّلت البوابة على آخر 114 منشور من 19 مدونة (6 لكل مدونة) بنصوصها من فيدات المدونات نفسها."
  }
 }
