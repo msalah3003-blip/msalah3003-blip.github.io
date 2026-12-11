@@ -2,10 +2,12 @@
 """Recompute the published counts on portfolio/index.html from live sources.
 
 Every number is read from the platform that owns it:
-  articles  = Blogger post totals (19 blogs) + WordPress post total
-  blogs     = 19 Blogger blogs (the stat label says Blogger, so the
-              WordPress site counts in the articles total only)
-  pages     = sum of each blog's pages feed (about, contact, privacy)
+  articles  = the app's own blog read: empire-app/status/stages.json stage 2
+              (posts_total), so the portfolio and the app print one figure
+  blogs     = the blogs in that same read (blogs_read); the stat label says
+              Blogger, so the WordPress site is never counted here
+  pages     = sum of each blog's pages feed (about, contact, privacy);
+              BLOGGER below is the list this reads pages from
   sitearticles = article URLs in the five sites' sitemaps, chrome excluded
   videos    = sum of each channel's own video count, from the app's channel read
   channels  = the channels in that read that have at least one video; a channel
@@ -39,6 +41,8 @@ BLOGGER = ["tarikh-hadarat", "architecture-engineer", "english-bel-arabiyy", "sh
 
 CHANNEL_FEED = os.path.join(os.path.dirname(os.path.abspath(__file__)),
                                "..", "..", "empire-app", "data", "channel-stats.json")
+STAGES = os.path.join(os.path.dirname(os.path.abspath(__file__)),
+                      "..", "..", "empire-app", "status", "stages.json")
 # one read per channel in the account, written by the app: name, id, video count, read_at, source
 
 WP_SITE = "oneworldbyai.wordpress.com"
@@ -188,6 +192,28 @@ def ensure_channels_marker(text, total):
     return text
 
 
+def stages_counts():
+    """blogs and articles from the app's published read of every blog feed.
+
+    One source for both surfaces: the app prints these two figures from the same
+    stage, so a blog added or removed there reaches the portfolio without a
+    second list to keep in step. A read that did not land is an error, so the
+    pages keep their previous figures instead of quietly dropping a blog.
+    """
+    with open(STAGES, encoding="utf-8") as fh:
+        st = json.load(fh)
+    for stage in st.get("stages") or []:
+        if stage.get("id") == 2:
+            f = stage.get("fields") or {}
+            blogs, posts = f.get("blogs_read"), f.get("posts_total")
+            if blogs is None or posts is None:
+                raise ValueError("stage 2 has no blogs_read/posts_total")
+            if f.get("blogs_failed"):
+                raise ValueError("blog read failed: %s" % ", ".join(f["blogs_failed"]))
+            return int(blogs), int(posts)
+    raise ValueError("no stage 2 in stages.json")
+
+
 def main():
     check_only = "--check" in sys.argv
     pages = {}
@@ -195,21 +221,18 @@ def main():
         pages[path] = open(path, encoding="utf-8").read()
     values = {}
 
-    # articles and blogs
-    total = 0
-    for sub in BLOGGER:
-        try:
-            total += blogger_posts(sub)
-        except Exception as e:
-            errors.append("blogger %s: %s" % (sub, e))
+    # articles and blogs: the app's read, not a second list here
+    try:
+        n_blogs, n_posts = stages_counts()
+        values["blogs"] = str(n_blogs)
+        values["articles"] = str(n_posts)  # Blogger only: WordPress is counted separately
+    except Exception as e:
+        errors.append("stages.json: %s" % e)
     try:
         wp = wordpress_posts()
     except Exception as e:
         wp = None
         errors.append("wordpress: %s" % e)
-    if not errors:
-        values["articles"] = str(total)  # Blogger only: the label names the 19 blogs, WordPress is counted separately
-        values["blogs"] = str(len(BLOGGER))  # the label says Blogger, so the WordPress site is not counted here
 
     # channels and videos: one read per channel, written by the app
     try:
