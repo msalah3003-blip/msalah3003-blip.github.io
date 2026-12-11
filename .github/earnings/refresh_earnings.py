@@ -7,7 +7,11 @@ app already reads:
 
   empire-app/data/earnings-<hash>.json
   {"generated_at": "...", "accounts": [{id,name,platform,state,stateText,
-                                        amount,currency,read_at,url}, ...]}
+                                        read_at,site,figure_available}, ...]}
+
+  This feed is PUBLIC (GitHub Pages). By order of 11 Dec 10:51 it carries no
+  amount and no currency: a row says whether the figure was available on the
+  platform, not what it is. Amounts stay off this path entirely.
 
 Credentials (repo secrets, set once):
   GOOGLE_OAUTH_CLIENT_ID, GOOGLE_OAUTH_CLIENT_SECRET   one Google OAuth client
@@ -167,15 +171,18 @@ def main():
     changed, read_ids = [], []
 
     def apply(acc_id, amount, note, platform_note):
+        # 11 Dec 10:51: the feed is a public path, so the read confirms the figure
+        # is available on the platform and never records it.
         row = by_id.get(acc_id)
         if row is None:
             print("skip %s: not in the feed" % acc_id)
             return
-        row["amount"] = round(float(amount), 2)
-        row["currency"] = "USD"
+        row.pop("amount", None)
+        row.pop("currency", None)
+        row["figure_available"] = True
         row["read_at"] = stamp
-        row["state"] = "connected"
-        row["stateText"] = "%s · %s" % (platform_note, note)
+        row["state"] = "read"
+        row["stateText"] = "%s · الرقم متاح على المنصة" % platform_note
         changed.append(acc_id)
         read_ids.append(acc_id)
 
@@ -215,9 +222,15 @@ def main():
         print("configured sources returned nothing to write; file untouched")
         return 0
 
-    for a in accounts:                       # a number never travels without its date
-        if a.get("amount") is not None and not a.get("read_at"):
-            raise SystemExit("refusing to write: %s has an amount with no read_at" % a.get("id"))
+    # A public file carries no money figure at all. Strip anything an older feed
+    # or a caller left behind, then refuse to write if one survived.
+    for a in accounts:
+        a.pop("amount", None)
+        a.pop("currency", None)
+        if "figure_available" not in a:
+            a["figure_available"] = a.get("state") in ("zero", "read", "connected")
+    if any(("amount" in a) or ("currency" in a) for a in accounts):
+        raise SystemExit("refusing to write: an amount or currency survived into a public feed")
 
     feed["generated_at"] = stamp
     out = os.environ.get("OUT_PATH") or feed_path
