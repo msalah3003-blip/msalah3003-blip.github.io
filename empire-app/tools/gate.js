@@ -1,0 +1,235 @@
+/**
+ * gate.js - the pre-publish gate, as one file a Cloudflare Worker can import.
+ *
+ * Same decision as empire-app/tools/compliance_check.py: same rule ids, same verdicts,
+ * same manual/unverified reporting. Rules come from the public feed, so a rule change
+ * reaches every platform on the next fetch without redeploying the Worker.
+ *
+ *   import { gate, gateResponse } from './gate.js';
+ *   const verdict = await gate({ title, body, url, platform, links });
+ *   return gateResponse(verdict);
+ *
+ * FAIL CLOSED: if the rules cannot be read the verdict is "cannot-check" and nothing may publish.
+ */
+
+const FEED = "https://msalah3003-blip.github.io/empire-app/data/compliance.json";
+const FEED_TTL_MS = 5 * 60 * 1000;
+const SIMILARITY_THRESHOLD = 0.55;
+const CORPUS_POSTS = 10;
+
+const AUTO_KINDS = new Set([
+  "dup_text", "ad_density", "affiliate_density", "link_spam", "clickbait", "engagement_bait",
+  "ai_disclosure", "public_domain", "prohibited_content", "quality_low",
+  "copyright_claim", "self_click",
+]);
+const PROHIBITED = ["porn", "xxx", "torrent", "pirat", "casino", "betting", "escort", "nude", "sex video",
+  "اباحي", "إباحي", "عاري", "مراهنات", "كازينو", "تورنت", "مقامرة"];
+const BAIT = ["اشترك", "لايك", "subscribe", "like and share", "share and win", "comment below"];
+const WEB_OWN = new Set(["blogger", "wordpress", "github", "site"]);
+
+export function norm(t) {
+  return String(t || "")
+    .replace(/<[^>]*>/g, " ")
+    .normalize("NFKD")
+    .replace(/[\u0300-\u036f]/g, "")
+    .replace(/[^\p{L}\p{N}_\u0600-\u06FF ]+/gu, " ")
+    .toLowerCase()
+    .replace(/\s+/g, " ")
+    .trim();
+}
+
+function shingles(t, n = 5) {
+  const w = norm(t).split(" ").filter(Boolean);
+  const out = new Set();
+  for (let i = 0; i + n <= w.length; i++) out.add(w.slice(i, i + n).join(" "));
+  return out;
+}
+
+function jaccard(a, b) {
+  if (!a.size || !b.size) return 0;
+  let inter = 0;
+  for (const x of a) if (b.has(x)) inter++;
+  return inter / (a.size + b.size - inter);
+}
+
+let _rules = { at: 0, doc: null };
+
+export async function loadRules(feedUrl = FEED) {
+  const now = Date.now();
+  if (_rules.doc && now - _rules.at < FEED_TTL_MS) return _rules.doc;
+  const res = await fetch(feedUrl, { cf: { cacheTtl: 300 } });
+  if (!res.ok) throw new Error("rules feed answered " + res.status);
+  const doc = await res.json();
+  if (!Array.isArray(doc.rules) || !doc.rules.length) throw new Error("rules feed has no rules");
+  _rules = { at: now, doc };
+  return doc;
+}
+
+/** Recent posts from one blog, used only for the duplicate check. Empty on any failure. */
+export async function corpusFor(blog, max = CORPUS_POSTS) {
+  if (!blog) return [];
+  try {
+    const u = `https://${blog}.blogspot.com/feeds/posts/default?alt=json&max-results=${max}`;
+    const r = await fetch(u, { cf: { cacheTtl: 300 } });
+    if (!r.ok) return [];
+    const d = await r.json();
+    return (d.feed.entry || []).map((e) => ({
+      id: e.id && e.id.$t,
+      title: (e.title && e.title.$t) || "",
+      site: blog,
+      text: ((e.content && e.content.$t) || (e.summary && e.summary.$t) || "").replace(/<[^>]*>/g, " "),
+    }));
+  } catch (_) {
+    return [];
+  }
+}
+
+export async function gate(draft, opts = {}) {
+  let doc;
+  try {
+    doc = await loadRules(opts.feedUrl);
+  } catch (e) {
+    return {
+      verdict: "cannot-check", exit: 2, findings: [], manual_rules: [],
+      error: "the rules could not be read: " + (e && e.message ? e.message : e),
+    };
+  }
+
+  const plat = String(draft.platform || "").toLowerCase();
+  const title = draft.title || "";
+  const body = draft.body || "";
+  const links = draft.links || [];
+  const words = norm(body).split(" ").filter(Boolean).length;
+  const text = norm(title + " " + body);
+  const findings = [];
+  const manual = [];
+  const unverified = [];
+  let corpus = opts.corpus || null;
+  let bestDup = { score: 0, post: null };
+
+  for (const r of doc.rules) {
+    const rp = r.platform;
+    if (rp !== plat && !(["google", "adsense"].includes(rp) && WEB_OWN.has(plat))) continue;
+    if (!r.verified) { unverified.push(r.id); continue; }
+    const chk = r.check || {};
+    const kind = chk.kind;
+    const p = chk.params || {};
+    if (!AUTO_KINDS.has(kind)) { manual.push(r.id); continue; }
+
+    let level = null, why = null;
+    if (kind === "dup_text") {
+      if (!corpus) { manual.push(r.id); continue; }
+      const d = shingles(body + " " + title);
+      for (const c of corpus) {
+        if (c.id && c.id === draft.id) continue;
+        const s = jaccard(d, c._sh || shingles((c.text || "") + " " + (c.title || "")));
+        if (s > bestDup.score) bestDup = { score: s, post: c };
+      }
+      if (bestDup.score >= (p.similarity || SIMILARITY_THRESHOLD)) {
+        level = r.severity;
+        why = `تشابه ${Math.round(bestDup.score * 100)}% مع «${String((bestDup.post || {}).title || "").slice(0, 60)}» على ${(bestDup.post || {}).site || ""}`;
+      }
+    } else if (kind === "ad_density") {
+      if (words < 400 && Number(draft.ad_slots || 0) >= 3) { level = r.severity; why = `${draft.ad_slots} إعلان على ${words} كلمة`; }
+    } else if (kind === "affiliate_density") {
+      const aff = links.filter((l) => /(\?|&)(tag|ref|aff|affid|utm_source)=|awin|impact\.com|clickbank|admitad|digistore/.test(l));
+      if (words && (aff.length * 1000) / Math.max(words, 1) > (p.max_affiliate_links_per_1000_words || 6)) {
+        level = r.severity; why = `${aff.length} رابط أفلييت على ${words} كلمة`;
+      }
+    } else if (kind === "link_spam") {
+      if (links.length > (p.max_links_per_post || 8)) { level = r.severity; why = `${links.length} رابط في منشور واحد`; }
+    } else if (kind === "clickbait") {
+      const marks = (title.match(/[!؟]/g) || []).length;
+      if (title.length > (p.title_max || 100) || marks > 3) { level = r.severity; why = `عنوان ${title.length} حرف و${marks} علامة تعجب`; }
+    } else if (kind === "engagement_bait") {
+      const hit = BAIT.filter((b) => text.includes(norm(b)));
+      if (hit.length) { level = r.severity; why = "صيغة طلب تفاعل: " + hit.slice(0, 3).join(", "); }
+    } else if (kind === "ai_disclosure") {
+      if (draft.ai_generated && !draft.ai_disclosed) { level = r.severity; why = "المحتوى مولّد بالـAI ومفيش إفصاح"; }
+    } else if (kind === "public_domain") {
+      if (draft.public_domain && !draft.differentiated) { level = r.severity; why = "ملكية عامة من غير تمييز"; }
+    } else if (kind === "prohibited_content") {
+      const hit = PROHIBITED.filter((k) => text.includes(norm(k)));
+      if (hit.length) { level = r.severity; why = "كلمات محتوى ممنوع: " + hit.slice(0, 3).join(", "); }
+    } else if (kind === "quality_low") {
+      if (words && words < (p.min_words || 800)) { level = r.severity; why = `${words} كلمة`; }
+    } else if (kind === "bulk_generated") {
+      if (Number(draft.published_today || 0) > (p.max_pages_per_topic_per_day || 3)) {
+        level = r.severity; why = `${draft.published_today} منشور في اليوم على نفس الموقع`;
+      }
+    } else if (kind === "copyright_claim") {
+      if (draft.images_from_web && !draft.images_licensed) { level = r.severity; why = "صور من الويب من غير ترخيص"; }
+    } else if (kind === "self_click") {
+      if (draft.self_click) { level = r.severity; why = "نقر ذاتي معلن"; }
+    }
+
+    if (level) {
+      findings.push({
+        rule_id: r.id, level, category: r.category, why_ar: why, title_ar: r.title_ar,
+        source_url: r.source_url, quote: r.quote, read_at: r.read_at,
+        stale: !!r.stale, days_stale: r.days_stale || 0,
+      });
+    }
+  }
+
+  const verdict = findings.some((f) => f.level === "block") ? "block"
+    : findings.length ? "warn" : "pass";
+  return {
+    verdict,
+    exit: verdict === "block" ? 1 : 0,
+    findings,
+    manual_rules: manual,
+    unverified_rules: unverified,
+    rules_total: doc.rules.length,
+    rules_verified: doc.rules.filter((r) => r.verified).length,
+    laws: doc.laws || [],
+    similarity_threshold: SIMILARITY_THRESHOLD,
+    nearest_duplicate: bestDup.score ? { score: Number(bestDup.score.toFixed(3)), post: (bestDup.post || {}).title } : null,
+    rules_generated_at: doc.generated_at || null,
+    checked_at: new Date().toISOString(),
+  };
+}
+
+/** HTTP shape the publishing Worker returns to itself. 200 = go, 409 = blocked, 503 = cannot check. */
+export function gateResponse(v, extraHeaders = {}) {
+  const status = v.verdict === "block" ? 409 : v.verdict === "cannot-check" ? 503 : 200;
+  const body = {
+    allow: v.verdict === "pass" || v.verdict === "warn",
+    verdict: v.verdict,
+    rule: v.findings.length ? v.findings[0].rule_id : null,
+    clause: v.findings.length ? v.findings[0].title_ar : null,
+    why: v.findings.length ? v.findings[0].why_ar : null,
+    findings: v.findings,
+    manual_rules: v.manual_rules,
+    rules_total: v.rules_total,
+    checked_at: v.checked_at,
+    error: v.error || null,
+  };
+  return new Response(JSON.stringify(body), {
+    status,
+    headers: { "content-type": "application/json; charset=utf-8", ...extraHeaders },
+  });
+}
+
+/** One line per check, same fields as /home/sandbox/out/preflight_log.jsonl. */
+export function logLine(draft, v) {
+  return JSON.stringify({
+    at: v.checked_at,
+    draft: draft.url || draft.id || null,
+    post: draft.title || null,
+    platform: draft.platform || null,
+    verdict: v.verdict,
+    exit: v.exit,
+    rules_of: v.rules_generated_at,
+    rules_total: v.rules_total,
+    rules_verified: v.rules_verified,
+    laws: (v.laws || []).length,
+    similarity_threshold: v.similarity_threshold,
+    findings: v.findings,
+    blocked: v.findings.filter((f) => f.level === "block").map((f) => ({
+      rule: f.rule_id, title: f.title_ar, why: f.why_ar, source: f.source_url, read_at: f.read_at,
+    })),
+    manual_rules: v.manual_rules,
+    error: v.error || null,
+  });
+}
