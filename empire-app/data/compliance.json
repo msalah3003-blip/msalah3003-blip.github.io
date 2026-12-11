@@ -1,6 +1,6 @@
 {
  "schema": "empire.compliance/1",
- "generated_at": "2026-12-11T08:43:44+0200",
+ "generated_at": "2026-12-11T08:44:24+0200",
  "feed": "https://msalah3003-blip.github.io/empire-app/data/compliance.json",
  "note_ar": "سجل القوانين والالتزام. الحسابات بالاسم مش في الملف العام ده (زي ملف السجل): الملف بيحمل عدد الحسابات لكل منصة وتغطية القواعد، والقائمة الكاملة في شاشة الملف الخاصة. كل قاعدة هنا مقروءة من صفحة المنصة نفسها النهاردة، ومعاها رابطها ووقت قراءتها ونص مقتطف منها. أي قاعدة مش مقروءة من المصدر بتتكتب «غير متحقق» ومابتوقفش نشر. الفحص بيرجع block/warn/pass، ولما ميقدرش يفحص قاعدة بيقول manual مش pass.",
  "method_ar": "القراءة بطلبات HTTP عادية بوكيل متصفح، الصفحة بتتحفظ ونصها بيتقرأ، والمقتطف بيتقص من الصفحة نفسها بالسكربت. الصفحات المحجوبة (400/403) مسجلة بحالتها وسببها ومش مستنتج منها أي قاعدة.",
@@ -17,21 +17,21 @@
   "read_at": "2026-12-09T01:56:12+00:00"
  },
  "counts": {
-  "sources_read": 25,
+  "sources_read": 26,
   "sources_stale": 0,
   "sources_dropped": 0,
-  "sources_unverified": 10,
+  "sources_unverified": 9,
   "laws": 2,
   "policy_notes": 3,
   "decisions": 1,
-  "rules": 38,
-  "rules_verified": 38,
+  "rules": 40,
+  "rules_verified": 40,
   "rules_stale_in_force": 0,
   "rules_not_enforced": 0,
   "rules_auto": 21,
-  "rules_manual": 17,
-  "platforms": 20,
-  "platforms_verified": 17,
+  "rules_manual": 19,
+  "platforms": 21,
+  "platforms_verified": 18,
   "assets": 60,
   "assets_unverified_coverage": 13,
   "risks_block": 6,
@@ -554,18 +554,6 @@
    "reason": "HTTP 403"
   },
   {
-   "id": "upwork_tos",
-   "platform": "upwork",
-   "url": "https://www.upwork.com/legal",
-   "final_url": "https://www.upwork.com/legal",
-   "http": 403,
-   "read_at": "2026-12-11T07:11:36+0200",
-   "chars": 0,
-   "sha256": null,
-   "state": "unverified",
-   "reason": "HTTP 403"
-  },
-  {
    "id": "awin_terms",
    "platform": "awin",
    "url": "https://www.awin.com/gb/legal/publisher-terms",
@@ -749,6 +737,25 @@
    "fail_streak": 0,
    "enforcing": true,
    "read_how": "browser",
+   "reason": null
+  },
+  {
+   "id": "upwork_tos",
+   "platform": "upwork",
+   "url": "https://upwork.pactsafe.io/versions/68c1a7e432ad6c4ad4f6e65c.pdf",
+   "final_url": "https://upwork.pactsafe.io/versions/68c1a7e432ad6c4ad4f6e65c.pdf",
+   "http": 200,
+   "read_at": "2026-12-11T08:44:24+0200",
+   "chars": 143027,
+   "sha256": null,
+   "text_sha256": null,
+   "state": "read",
+   "stale_since": "2026-12-11T08:44:24+0200",
+   "last_ok_at": "2026-12-11T08:44:24+0200",
+   "days_stale": 0,
+   "fail_streak": 0,
+   "enforcing": true,
+   "read_how": "pdf",
    "reason": null
   }
  ],
@@ -1095,6 +1102,22 @@
    "rules": [
     "fiverr.academic_work",
     "fiverr.misleading_gig"
+   ],
+   "rules_verified": 2,
+   "rules_inherited_from": [],
+   "own_policy_read": true,
+   "state": "verified"
+  },
+  {
+   "id": "upwork",
+   "name_ar": "أبورك",
+   "accounts": 0,
+   "sources": [
+    "upwork_tos"
+   ],
+   "rules": [
+    "upwork.misrepresentation",
+    "upwork.false_info"
    ],
    "rules_verified": 2,
    "rules_inherited_from": [],
@@ -1931,6 +1954,48 @@
    },
    "unverified_reason": null,
    "gate": "manual"
+  },
+  {
+   "id": "upwork.misrepresentation",
+   "platform": "upwork",
+   "category": "remove",
+   "severity": "block",
+   "source_id": "upwork_tos",
+   "source_url": null,
+   "read_at": "2026-12-11T07:11:36+0200",
+   "title_ar": "تحريف الهوية أو الخبرة أو المؤهلات",
+   "what_ar": "أبورك بتمنع إنك تحرّف نفسك أو خبرتك أو مهاراتك أو مؤهلاتك المهنية، والجزاء تعليق الحساب.",
+   "quote": "You can’t misrepresent yourself, your experience, skills or professional qualifications, or that of others.",
+   "verified": true,
+   "stale": false,
+   "days_stale": 0,
+   "check": {
+    "kind": "manual_review",
+    "params": {}
+   },
+   "unverified_reason": null,
+   "gate": "manual"
+  },
+  {
+   "id": "upwork.false_info",
+   "platform": "upwork",
+   "category": "remove",
+   "severity": "block",
+   "source_id": "upwork_tos",
+   "source_url": null,
+   "read_at": "2026-12-11T07:11:36+0200",
+   "title_ar": "معلومات كاذبة أو مضللة عن الهوية",
+   "what_ar": "اتفاقية المستخدم بتمنع أي معلومات كاذبة أو مضللة عن الهوية أو البيانات، والنتيجة ممكن توصل لإلغاء الحساب.",
+   "quote": "You agree not to provide any false or misleading information about your identity or location, your business, the beneficial owner(s) of your business, your skills, or the services your business provides, and you agree to correct any information that is or becomes false or misleading.",
+   "verified": true,
+   "stale": false,
+   "days_stale": 0,
+   "check": {
+    "kind": "manual_review",
+    "params": {}
+   },
+   "unverified_reason": null,
+   "gate": "manual"
   }
  ],
  "risks": [
@@ -2147,6 +2212,13 @@
    "accounts": 0,
    "rules_verified": 2,
    "coverage": "verified"
+  },
+  {
+   "platform": "upwork",
+   "name_ar": "أبورك",
+   "accounts": 0,
+   "rules_verified": 2,
+   "coverage": "verified"
   }
  ],
  "gate_run": {
@@ -2155,7 +2227,7 @@
    "pass": 111,
    "block": 3
   },
-  "when": "2026-12-11T08:43:44+0200",
+  "when": "2026-12-11T08:44:24+0200",
   "what_ar": "شغّلت البوابة على آخر 114 منشور من 19 مدونة (6 لكل مدونة) بنصوصها من فيدات المدونات نفسها."
  }
 }
