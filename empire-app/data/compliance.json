@@ -1,6 +1,6 @@
 {
  "schema": "empire.compliance/1",
- "generated_at": "2026-12-11T08:43:23+0200",
+ "generated_at": "2026-12-11T08:43:44+0200",
  "feed": "https://msalah3003-blip.github.io/empire-app/data/compliance.json",
  "note_ar": "سجل القوانين والالتزام. الحسابات بالاسم مش في الملف العام ده (زي ملف السجل): الملف بيحمل عدد الحسابات لكل منصة وتغطية القواعد، والقائمة الكاملة في شاشة الملف الخاصة. كل قاعدة هنا مقروءة من صفحة المنصة نفسها النهاردة، ومعاها رابطها ووقت قراءتها ونص مقتطف منها. أي قاعدة مش مقروءة من المصدر بتتكتب «غير متحقق» ومابتوقفش نشر. الفحص بيرجع block/warn/pass، ولما ميقدرش يفحص قاعدة بيقول manual مش pass.",
  "method_ar": "القراءة بطلبات HTTP عادية بوكيل متصفح، الصفحة بتتحفظ ونصها بيتقرأ، والمقتطف بيتقص من الصفحة نفسها بالسكربت. الصفحات المحجوبة (400/403) مسجلة بحالتها وسببها ومش مستنتج منها أي قاعدة.",
@@ -17,21 +17,21 @@
   "read_at": "2026-12-09T01:56:12+00:00"
  },
  "counts": {
-  "sources_read": 24,
+  "sources_read": 25,
   "sources_stale": 0,
   "sources_dropped": 0,
-  "sources_unverified": 11,
+  "sources_unverified": 10,
   "laws": 2,
   "policy_notes": 3,
   "decisions": 1,
-  "rules": 36,
-  "rules_verified": 36,
+  "rules": 38,
+  "rules_verified": 38,
   "rules_stale_in_force": 0,
   "rules_not_enforced": 0,
   "rules_auto": 21,
-  "rules_manual": 15,
-  "platforms": 19,
-  "platforms_verified": 16,
+  "rules_manual": 17,
+  "platforms": 20,
+  "platforms_verified": 17,
   "assets": 60,
   "assets_unverified_coverage": 13,
   "risks_block": 6,
@@ -554,18 +554,6 @@
    "reason": "HTTP 403"
   },
   {
-   "id": "fiverr_tos",
-   "platform": "fiverr",
-   "url": "https://www.fiverr.com/terms_of_service",
-   "final_url": "https://www.fiverr.com/terms_of_service",
-   "http": 403,
-   "read_at": "2026-12-11T07:11:36+0200",
-   "chars": 0,
-   "sha256": null,
-   "state": "unverified",
-   "reason": "HTTP 403"
-  },
-  {
    "id": "upwork_tos",
    "platform": "upwork",
    "url": "https://www.upwork.com/legal",
@@ -738,6 +726,25 @@
    "state": "read",
    "stale_since": "2026-12-11T08:43:20+0200",
    "last_ok_at": "2026-12-11T08:43:20+0200",
+   "days_stale": 0,
+   "fail_streak": 0,
+   "enforcing": true,
+   "read_how": "browser",
+   "reason": null
+  },
+  {
+   "id": "fiverr_tos",
+   "platform": "fiverr",
+   "url": "https://www.fiverr.com/legal-portal/legal-terms/terms-of-service",
+   "final_url": "https://www.fiverr.com/legal-portal/legal-terms/terms-of-service",
+   "http": 200,
+   "read_at": "2026-12-11T08:43:44+0200",
+   "chars": 77605,
+   "sha256": null,
+   "text_sha256": null,
+   "state": "read",
+   "stale_since": "2026-12-11T08:43:44+0200",
+   "last_ok_at": "2026-12-11T08:43:44+0200",
    "days_stale": 0,
    "fail_streak": 0,
    "enforcing": true,
@@ -1072,6 +1079,22 @@
    "rules": [
     "adsterra.tag_tampering",
     "adsterra.inflated_traffic"
+   ],
+   "rules_verified": 2,
+   "rules_inherited_from": [],
+   "own_policy_read": true,
+   "state": "verified"
+  },
+  {
+   "id": "fiverr",
+   "name_ar": "فايفر",
+   "accounts": 0,
+   "sources": [
+    "fiverr_tos"
+   ],
+   "rules": [
+    "fiverr.academic_work",
+    "fiverr.misleading_gig"
    ],
    "rules_verified": 2,
    "rules_inherited_from": [],
@@ -1866,6 +1889,48 @@
    },
    "unverified_reason": null,
    "gate": "manual"
+  },
+  {
+   "id": "fiverr.academic_work",
+   "platform": "fiverr",
+   "category": "remove",
+   "severity": "block",
+   "source_id": "fiverr_tos",
+   "source_url": null,
+   "read_at": "2026-12-11T07:11:36+0200",
+   "title_ar": "تقديم أعمال دراسية بدل الطالب",
+   "what_ar": "فايفر بتمنع تقديم أعمال أكاديمية بالنيابة عن المشترين، والجيج اللي بيتشال بسبب المخالفة دي ممكن يوصل لتعليق حساب البائع.",
+   "quote": "inappropriate/obscene Intentional copies of Gigs Spam, nonsense, violent or deceptive Gigs Gigs misleading to Buyers or others Reselling of regulated goods Offering to prepare academic works on behalf of Buyers Low quality services or deliveries Promoting Fiverr and/or Fiverr Gigs through activities that are prohibited by any laws, regulations and/or thi",
+   "verified": true,
+   "stale": false,
+   "days_stale": 0,
+   "check": {
+    "kind": "manual_review",
+    "params": {}
+   },
+   "unverified_reason": null,
+   "gate": "manual"
+  },
+  {
+   "id": "fiverr.misleading_gig",
+   "platform": "fiverr",
+   "category": "remove",
+   "severity": "block",
+   "source_id": "fiverr_tos",
+   "source_url": null,
+   "read_at": "2026-12-11T07:11:36+0200",
+   "title_ar": "جيج مضلل للمشتري",
+   "what_ar": "فايفر بتشيل الجيجات اللي بتضلل المشتري أو غيره، وإزالة الجيج ممكن توصل لتعليق الحساب.",
+   "quote": "Claims Policy found here Adult oriented services, pornographic, inappropriate/obscene Intentional copies of Gigs Spam, nonsense, violent or deceptive Gigs Gigs misleading to Buyers or others Reselling of regulated goods Offering to prepare academic works on behalf of Buyers Low quality services or deliveries Promoting Fiverr and/or Fiverr Gigs through a",
+   "verified": true,
+   "stale": false,
+   "days_stale": 0,
+   "check": {
+    "kind": "manual_review",
+    "params": {}
+   },
+   "unverified_reason": null,
+   "gate": "manual"
   }
  ],
  "risks": [
@@ -2075,6 +2140,13 @@
    "accounts": 0,
    "rules_verified": 2,
    "coverage": "verified"
+  },
+  {
+   "platform": "fiverr",
+   "name_ar": "فايفر",
+   "accounts": 0,
+   "rules_verified": 2,
+   "coverage": "verified"
   }
  ],
  "gate_run": {
@@ -2083,7 +2155,7 @@
    "pass": 111,
    "block": 3
   },
-  "when": "2026-12-11T08:43:23+0200",
+  "when": "2026-12-11T08:43:44+0200",
   "what_ar": "شغّلت البوابة على آخر 114 منشور من 19 مدونة (6 لكل مدونة) بنصوصها من فيدات المدونات نفسها."
  }
 }
