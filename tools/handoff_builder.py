@@ -18,7 +18,7 @@ Builds stages.json - the seven-stage status feed for the Empire Control app.
 
 Every number is read live from a public source at run time. A stage with no
 readable source is written as unavailable with a reason, never as a zero.
-Usage: python3 build_stages.py [out.json]
+Usage: python3 tools/handoff_builder.py [out.json]
 """
 import json, os, re, sys, urllib.request, concurrent.futures, datetime
 
@@ -297,7 +297,7 @@ def main():
         "done": False})
 
     doc = {"schema": "empire.stages/1", "generated_at": iso(NOW),
-           "generated_by": "tools/build_stages.py (publishing line) - handoff facts only; the app status feed is written by the app line builder",
+           "generated_by": "tools/handoff_builder.py (publishing line) - handoff facts only; the app status feed is written by empire-app/tools/build_stages.py",
            "refresh_seconds": 3600,
            "stages": stages,
            "notes": "كل رقم مقروء من مصدر عام وقت التوليد. المرحلة بلا مصدر مكتوبة unavailable بسبابها، لا صفرًا."}
