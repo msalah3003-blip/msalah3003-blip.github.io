@@ -901,7 +901,7 @@
        "ar": "مقاومة الانزلاق",
        "values": [
         {
-         "k": "معامل الاحتكاك الديناميكي DCOF",
+         "k": "معامل الاحتكاك الديناميكي DCOF — داخلي جاف",
          "v": 0.42,
          "unit": "≥",
          "source": {
@@ -912,7 +912,35 @@
           "locator": "Table 1 — Product Use Classification"
          },
          "needs_source": false,
-         "note_ar": "ANSI A326.3-2021 Table 1: سطح مستوي داخلي مبلل. ده مش رقم الرصف الخارجي — تصنيف الخارج ليه صف تاني في نفس الجدول مش متأكدين منه، فقيمته لسه محتاجة مصدر."
+         "note_ar": "ANSI A326.3-2021 Table 1: Interior, Dry ≥ 0.42 DCOF جاف."
+        },
+        {
+         "k": "معامل الاحتكاك الديناميكي DCOF — داخلي مبلل",
+         "v": 0.42,
+         "unit": "≥",
+         "source": {
+          "type": "standard",
+          "ref": "ANSI A326.3-2021",
+          "edition": "2021 (صدر فبراير 2022)",
+          "url": "https://tcnatile.com/wp-content/uploads/2023/01/ANSI_A326.3_2021_February_2022_Locked.pdf",
+          "locator": "Table 1 — Product Use Classification"
+         },
+         "needs_source": false,
+         "note_ar": "ANSI A326.3-2021 Table 1: Interior, Wet ≥ 0.42 DCOF مبلل، أو تصنيف من المُصنّع."
+        },
+        {
+         "k": "الرصف الخارجي — تصنيف Exterior, Wet",
+         "v": "Manufacturer-Declared",
+         "unit": "—",
+         "source": {
+          "type": "standard",
+          "ref": "ANSI A326.3-2021",
+          "edition": "2021 (صدر فبراير 2022)",
+          "url": "https://tcnatile.com/wp-content/uploads/2023/01/ANSI_A326.3_2021_February_2022_Locked.pdf",
+          "locator": "Table 1 — Product Use Classification"
+         },
+         "needs_source": false,
+         "note_ar": "ANSI A326.3-2021 Table 1: الخارج المبلل مالوش حد DCOF رقمي في المعيار — التصنيف بيتحدد من المُصنّع، والمواصفات هي اللي بتحدد ملاءمة المادة لظروف المشروع. يعني مفيش رقم حاكم نستورده؛ الحاكم هو تصنيف المُصنّع + قرار المواصفات."
         }
        ]
       },
@@ -994,7 +1022,8 @@
    ],
    "review_ar": [
     "كل مادة تدخل المشروع ليها بطاقة تشطيب كاملة أو تتشال",
-    "مقاومة الانزلاق تتحقق على العينة مش على الكتالوج"
+    "مقاومة الانزلاق تتحقق على العينة مش على الكتالوج",
+    "الرصف الخارجي: يتطلب تصنيف Exterior, Wet من المُصنّع + قرار مواصفات مكتوب — المعيار مبيحددش رقم"
    ],
    "tools_ar": []
   },
@@ -5262,8 +5291,8 @@
   "parts": 26,
   "sections": 80,
   "items": 891,
-  "values": 33,
-  "values_sourced": 13,
+  "values": 35,
+  "values_sourced": 15,
   "values_needs_source": 20,
   "items_needing_source": 20,
   "parts_by_state": {
