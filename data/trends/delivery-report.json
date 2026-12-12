@@ -1,0 +1,88 @@
+{
+ "schema": "empire.trends.delivery-report/1",
+ "generated_at": "2026-12-12T16:31:03Z",
+ "for": "خط الإنتاج (hourly production line)",
+ "why": "الصفوف دي اتسلّمت للخط وما اتكتبتش. المحرك بيمنع إعادة عرضها 24 ساعة. عشان تتقفل صح، محتاجين نتيجة كل صف: published أو refused + البوابة والسبب.",
+ "count": 6,
+ "rows": [
+  {
+   "topic_id": "t-35f89d01ec4b",
+   "topic": "ليه سمكة المجداف بتخوّف الناس، وإيه اللي عرفناه عنها فعلًا؟",
+   "channel": "al-amak",
+   "site": "al-amak",
+   "offered_at": "2026-12-12T14:14:54Z",
+   "offers": 2,
+   "state": "handed_over_not_written",
+   "note": "اتسلّم للخط ومحدش كتبه. لو مش هتكتبه، قول السبب في row-outcomes.jsonl."
+  },
+  {
+   "topic_id": "t-962db829cb75",
+   "topic": "إيه حكاية السمكة اللي مالهاش ديل؟",
+   "channel": "al-amak",
+   "site": "al-amak",
+   "offered_at": "2026-12-12T15:15:35Z",
+   "offers": 1,
+   "state": "handed_over_not_written",
+   "note": "اتسلّم للخط ومحدش كتبه. لو مش هتكتبه، قول السبب في row-outcomes.jsonl."
+  },
+  {
+   "topic_id": "t-285c994a56b7",
+   "topic": "إزاي آيسلندا بتدفّي 90% من بيوتها بحرارة البراكين؟",
+   "channel": "mostaqbal-alalam",
+   "site": "mostaqbal-alalam",
+   "offered_at": "2026-12-12T16:28:34Z",
+   "offers": 3,
+   "state": "handed_over_not_written",
+   "note": "اتسلّم للخط ومحدش كتبه. لو مش هتكتبه، قول السبب في row-outcomes.jsonl."
+  },
+  {
+   "topic_id": "t-e0c53c228ffb",
+   "topic": "ليه قرن حوت النروال سنّة مش عضم؟",
+   "channel": "animal-world",
+   "site": "animal-world",
+   "offered_at": "2026-12-12T14:16:17Z",
+   "offers": 2,
+   "state": "handed_over_not_written",
+   "note": "اتسلّم للخط ومحدش كتبه. لو مش هتكتبه، قول السبب في row-outcomes.jsonl."
+  },
+  {
+   "topic_id": "t-ff4c2d5048b8",
+   "topic": "ليه ودن الأرنب مش دليل على حرارته؟",
+   "channel": "animal-world",
+   "site": "animal-world",
+   "offered_at": "2026-12-12T14:18:08Z",
+   "offers": 1,
+   "state": "handed_over_not_written",
+   "note": "اتسلّم للخط ومحدش كتبه. لو مش هتكتبه، قول السبب في row-outcomes.jsonl."
+  },
+  {
+   "topic_id": "t-3f4e1d9c2826",
+   "topic": "إزاي التيار والجهد بيتوزعوا على مقاومتين على التوالي؟",
+   "channel": "ulum-basita-science",
+   "site": "ulum-basita-science",
+   "offered_at": "2026-12-12T14:20:02Z",
+   "offers": 1,
+   "state": "handed_over_not_written",
+   "note": "اتسلّم للخط ومحدش كتبه. لو مش هتكتبه، قول السبب في row-outcomes.jsonl."
+  }
+ ],
+ "live_file": {
+  "url": "https://msalah3003-blip.github.io/empire-app/data/trends.json",
+  "generated_at": "2026-12-12T16:29:47Z",
+  "note": "ده الملف الحالي. لو نسختك أقدم من كده، فهي مش النسخة اللي المحرك بيحدّثها."
+ },
+ "what_the_engine_reads_back": {
+  "path": "data/trends/row-outcomes.jsonl (في نفس الـrepo) أو empire-app/data/row-outcomes.jsonl",
+  "line_shape": {
+   "topic_id": "t-...",
+   "topic": "...",
+   "channel": "...",
+   "outcome": "published|refused|needs_decision",
+   "gate": "...",
+   "reason": "...",
+   "at": "2026-12-12T16:00:00Z",
+   "post_url": "... (لو published)"
+  },
+  "effect": "published = الصف اتكتب ويتقفل. refused بسبب = بيتسجل بسبب وبيطلع من التهدئة (مش بيعاقب صف اترفض صح). سكوت = «ماتاخدش» والتهدئة 24 ساعة."
+ }
+}
