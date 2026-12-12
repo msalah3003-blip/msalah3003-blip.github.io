@@ -139,6 +139,18 @@ if abs(qmap.get("نجيلة طبيعية", 0) - areas["green"]) > 0.05:
 if qmap.get("أشجار") != tree["qty"]:
     issues.append("عدد الأشجار في جدول الزراعة لا يطابق جدول الكميات")
 
+# 15) كل اعتماد تصميمي لازم يظهر في ملحق دفتر الشروط، والعكس
+spec = D.get("spec_section") or {}
+spec_ids = {i.get("dep_id") for i in spec.get("items", [])}
+dep_ids = {d["id"] for d in D.get("design_dependencies", [])}
+for missing in dep_ids - spec_ids:
+    issues.append("اعتماد «%s» مش موجود في ملحق دفتر الشروط" % missing)
+for extra_id in spec_ids - dep_ids:
+    issues.append("ملحق الشروط فيه بند «%s» مش مسجل كاعتماد في البيانات" % extra_id)
+for i in spec.get("items", []):
+    for f in ("depends_on_ar","why_ar","if_missed_ar","obligation_ar"):
+        if not i.get(f): issues.append("ملحق الشروط: بند %s ناقصه %s" % (i.get("n"), f))
+
 print("== ملاحظات =="); [print(" ", n) for n in notes]
 print("== مشاكل ==")
 if issues:
