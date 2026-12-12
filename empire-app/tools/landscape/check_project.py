@@ -151,6 +151,15 @@ for i in spec.get("items", []):
     for f in ("depends_on_ar","why_ar","if_missed_ar","obligation_ar"):
         if not i.get(f): issues.append("ملحق الشروط: بند %s ناقصه %s" % (i.get("n"), f))
 
+# 16) ملحق الشروط لازم يكون قابل للتوقيع: حقول تعریف + إقرار
+for f in ("fields_ar", "acknowledgement_ar"):
+    if not spec.get(f): issues.append("ملحق الشروط ناقصه %s — ملحق من غير حقول أو إقرار مش ملحق" % f)
+ack = spec.get("acknowledgement_ar") or {}
+for f in ("title_ar","lead_ar","statements_ar","signatories_ar","requires_ar"):
+    if not ack.get(f): issues.append("الإقرار ناقصه %s" % f)
+if ack.get("signatories_ar") and len(ack["signatories_ar"]) < 2:
+    issues.append("الإقرار لازم يكون فيه طرفين على الأقل للتوقيع")
+
 print("== ملاحظات =="); [print(" ", n) for n in notes]
 print("== مشاكل ==")
 if issues:
