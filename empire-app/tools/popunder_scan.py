@@ -86,6 +86,23 @@ def _check_once(url):
     return rec
 
 
+FEED_CACHE = "/home/sandbox/pol/feed_cache.json"
+
+
+def _cache_load():
+    try:
+        return json.load(open(FEED_CACHE, encoding="utf-8"))
+    except Exception:
+        return {}
+
+
+def _cache_save(d):
+    try:
+        json.dump(d, open(FEED_CACHE, "w"), ensure_ascii=False, indent=1)
+    except Exception:
+        pass
+
+
 def recent_posts(feed, n=2):
     """The newest article links from the blog's own feed: that is where the ad units sit."""
     tmp = "/tmp/pufeed_%d.json" % (abs(hash(feed)) % 10**9)
@@ -102,7 +119,14 @@ def recent_posts(feed, n=2):
         os.remove(tmp)
     except Exception:
         pass
-    return out
+    if out:
+        c = _cache_load()
+        c[feed] = {"urls": out, "at": time.strftime("%Y-%m-%dT%H:%M:%S%z")}
+        _cache_save(c)
+        return out
+    # the feed was throttled: fall back to the last known article links so coverage does not shrink
+    c = _cache_load().get(feed) or {}
+    return (c.get("urls") or [])[:n]
 
 
 def main():
