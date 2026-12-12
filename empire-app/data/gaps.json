@@ -1,6 +1,6 @@
 {
  "schema": "empire.gaps/1",
- "generated_at": "2026-12-12T18:39:42+02:00",
+ "generated_at": "2026-12-12T18:39:59+02:00",
  "how_ar": "القراءة من الموقع المنشور نفسه (robots + الخرايط + كل صفحة) ومن ملفات البيانات المنشورة، ومقارنتها بطلبات محمد في gapengine/asks.json. مفيش تقديرات.",
  "state": {
   "site": {
@@ -14,13 +14,7 @@
    "duplicates": [],
    "urls_bad": [],
    "pages_no_title": [],
-   "pages_no_description": [
-    "https://msalah3003-blip.github.io/portfolio/cv-print-ar.html",
-    "https://msalah3003-blip.github.io/portfolio/cv-print.html",
-    "https://msalah3003-blip.github.io/privacy.html",
-    "https://msalah3003-blip.github.io/terms.html",
-    "https://msalah3003-blip.github.io/tiktok-privacy.html"
-   ],
+   "pages_no_description": [],
    "pages_checked": 843,
    "video_pages": 272,
    "sitemaps_missing_from_robots": []
@@ -49,15 +43,14 @@
   "articles_published_today": null
  },
  "asks_total": 15,
- "gap_count": 21,
+ "gap_count": 20,
  "by_class": {
   "ask.no_instrument": 11,
   "yt.channel_empty": 1,
   "sync.video_without_page": 1,
   "yt.channel_abandoned": 5,
   "data.trend_stale": 1,
-  "yt.channel_no_subscribers": 1,
-  "site.page_no_description": 1
+  "yt.channel_no_subscribers": 1
  },
  "gaps": [
   {
@@ -375,33 +368,12 @@
     "videos": 11
    },
    "rank": 20
-  },
-  {
-   "id": "site.page_no_description:batch",
-   "class": "site.page_no_description",
-   "severity": 40,
-   "title_ar": "صفحات من غير وصف",
-   "why_ar": "5 صفحات من 843 مفيهاش meta description",
-   "next_action_ar": "اكتب وصف قصير لكل صفحة",
-   "ask_ids": [],
-   "evidence": {
-    "key": "batch",
-    "count": 5,
-    "sample": [
-     "https://msalah3003-blip.github.io/portfolio/cv-print-ar.html",
-     "https://msalah3003-blip.github.io/portfolio/cv-print.html",
-     "https://msalah3003-blip.github.io/privacy.html",
-     "https://msalah3003-blip.github.io/terms.html",
-     "https://msalah3003-blip.github.io/tiktok-privacy.html"
-    ]
-   },
-   "rank": 21
   }
  ],
  "act_gate": {
   "needed": 3,
-  "consecutive_identical": 1,
-  "span_hours": null,
+  "consecutive_identical": 2,
+  "span_hours": 0.0,
   "min_span_hours": 6,
   "act_allowed": false,
   "compared": "top 10 gap ids",
