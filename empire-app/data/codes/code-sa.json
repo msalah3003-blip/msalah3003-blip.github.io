@@ -1,0 +1,158 @@
+{
+ "schema": "empire.code/1",
+ "country": "SA",
+ "country_name": "السعودية",
+ "title": "كود البناء السعودي — ملف الكود المستقل",
+ "note": "ملف مستقل، مفصول عن المحرك. كل بند هنا لازم يكون مقروء من مصدره؛ اللي مش مقروء بيتكتب «مش في المرجع — محتاج مصدر» ومش بيتخمّن. أي قاعدة مصرية مالهاش مقابل سعودي مسجل بتتحسب no_counterpart ومش بتتطبق على السعودية. · «no_counterpart» بيتكتب بس لما نكون قرينا النص السعودي وأتأكدنا إن القاعدة مش موجودة؛ اللي لسه مش مقروء بيتحسب «مش في المرجع — محتاج مصدر» ومش بيتطبق، لأن المحرك مابيطبقش إلا اللي في ملف البلد.",
+ "extracted_at": "2026-12-12T17:18:00+0200",
+ "codes": [
+  "SBC 201",
+  "SBC 301",
+  "SBC 302"
+ ],
+ "sources_checked": [
+  {
+   "url": "https://sbc.gov.sa/ar/BC/Documents/tableofcontent2024/SBC%20201/SBC201_CR_241224-FA.pdf",
+   "what": "فهرس SBC 201 طبعة 2024 (اللجنة الوطنية لكود البناء السعودي)",
+   "read_at": "2026-12-12",
+   "result": "اتشاف الفهرس فقط — نص البنود نفسه مش في الفهرس"
+  },
+  {
+   "url": "https://istitlaa.scbc.gov.sa/ar/Municipality/momra/residential/Pages/default.aspx",
+   "what": "اشتراطات إنشاء المباني السكنية (وزارة الشؤون البلدية)",
+   "read_at": "2026-12-12",
+   "result": "الصفحة بتترسم بالجافاسكريبت وبتوصل فاضية للطلب العادي — محتاجة متصفح أو نسخة PDF رسمية"
+  },
+  {
+   "url": "https://momah.gov.sa/en/news/momrah-issues-updated",
+   "what": "تحديث اشتراطات وزارة الشؤون البلدية",
+   "read_at": "2026-12-12",
+   "result": "صفحة خبر، مش نص الاشتراطات"
+  },
+  {
+   "url": "https://istitlaa.scbc.gov.sa/ar/municipality/momra/residential/Documents/%D8%A7%D8%B4%D8%AA%D8%B1%D8%A7%D8%B7%D8%A7%D8%AA%20%D8%A7%D9%95%D9%86%D8%B4%D8%A7%D8%A1%20%D8%A7%D9%84%D9%85%D8%A8%D8%A7%D9%86%D9%8A%20%D8%A7%D9%84%D8%B3%D9%83%D9%86%D9%8A%D8%A9.pdf",
+   "what": "اشتراطات إنشاء المباني السكنية — PDF رسمي 36 صفحة (وزارة الشؤون البلدية والقروية والإسكان)",
+   "read_at": "2026-12-12",
+   "result": "اتقرأ كامل بالنص: 5 بنود فيها أرقام صريحة اتسجلت بند بند فوق"
+  }
+ ],
+ "counts": {
+  "items": 5,
+  "missing": 6,
+  "read": 5
+ },
+ "items": [
+  {
+   "id": "urban.far",
+   "building_type": "residential",
+   "category": "urban",
+   "name": "نسبة البناء — الدور الأرضي (فلل)",
+   "value": "70",
+   "unit": "% من مساحة الأرض",
+   "code": "MOMRAH",
+   "edition": "2024",
+   "clause": "1-4 الفلل السكنية، بند 1",
+   "page": "13",
+   "status": "مقروء",
+   "source_text": "نسبة البناء الإجمالية في الدور الأرضي شامل الملاحق الأرضية لا تزيد عن 70% كحد أقصى من مساحة الأرض.",
+   "source_url": "https://istitlaa.scbc.gov.sa/ar/municipality/momra/residential/Documents/%D8%A7%D8%B4%D8%AA%D8%B1%D8%A7%D8%B7%D8%A7%D8%AA%20%D8%A7%D9%95%D9%86%D8%B4%D8%A7%D8%A1%20%D8%A7%D9%84%D9%85%D8%A8%D8%A7%D9%86%D9%8A%20%D8%A7%D9%84%D8%B3%D9%83%D9%86%D9%8A%D8%A9.pdf",
+   "source_doc": "اشتراطات إنشاء المباني السكنية — وزارة الشؤون البلدية والقروية والإسكان، نسخة الاستطلاع المنشورة على istitlaa.scbc.gov.sa",
+   "read_at": "2026-12-12"
+  },
+  {
+   "id": "urban.far_first",
+   "building_type": "residential",
+   "category": "urban",
+   "name": "نسبة البناء — الدور الأول (فلل)",
+   "value": "70",
+   "unit": "% من مساحة الأرض",
+   "code": "MOMRAH",
+   "edition": "2024",
+   "clause": "1-4 الفلل السكنية، بند 2",
+   "page": "13",
+   "status": "مقروء",
+   "source_text": "نسبة البناء بالدور الأول لا تزيد عن 70% من مساحة قطعة الأرض.",
+   "source_url": "https://istitlaa.scbc.gov.sa/ar/municipality/momra/residential/Documents/%D8%A7%D8%B4%D8%AA%D8%B1%D8%A7%D8%B7%D8%A7%D8%AA%20%D8%A7%D9%95%D9%86%D8%B4%D8%A7%D8%A1%20%D8%A7%D9%84%D9%85%D8%A8%D8%A7%D9%86%D9%8A%20%D8%A7%D9%84%D8%B3%D9%83%D9%86%D9%8A%D8%A9.pdf",
+   "source_doc": "اشتراطات إنشاء المباني السكنية — وزارة الشؤون البلدية والقروية والإسكان، نسخة الاستطلاع المنشورة على istitlaa.scbc.gov.sa",
+   "read_at": "2026-12-12"
+  },
+  {
+   "id": "urban.roof_annex_ratio",
+   "building_type": "residential",
+   "category": "urban",
+   "name": "نسبة الملحق العلوي",
+   "value": "50",
+   "unit": "% من مساحة الدور الذي بيسفله (والحركة الأساسية بحد أقصى 10%)",
+   "code": "MOMRAH",
+   "edition": "2024",
+   "clause": "1-4 الفلل السكنية، بند 3",
+   "page": "13",
+   "status": "مقروء",
+   "source_text": "نسبة البناء للملحق العلوي لا تزيد عن 50% من مساحة الدور الذي بيسفله غير شامل لعنصر الحركة الأساسية (السلم والمصعد)، ونسبة البناء لعنصر الحركة الأساسية بالملحق العلوي لا تزيد عن 10%.",
+   "source_url": "https://istitlaa.scbc.gov.sa/ar/municipality/momra/residential/Documents/%D8%A7%D8%B4%D8%AA%D8%B1%D8%A7%D8%B7%D8%A7%D8%AA%20%D8%A7%D9%95%D9%86%D8%B4%D8%A7%D8%A1%20%D8%A7%D9%84%D9%85%D8%A8%D8%A7%D9%86%D9%8A%20%D8%A7%D9%84%D8%B3%D9%83%D9%86%D9%8A%D8%A9.pdf",
+   "source_doc": "اشتراطات إنشاء المباني السكنية — وزارة الشؤون البلدية والقروية والإسكان، نسخة الاستطلاع المنشورة على istitlaa.scbc.gov.sa",
+   "read_at": "2026-12-12"
+  },
+  {
+   "id": "urban.setbacks",
+   "building_type": "residential",
+   "category": "urban",
+   "name": "الارتدادات (فلل)",
+   "value": "أمامي: خُمس عرض الشارع وبحد أدنى 3 م · خلفي وجانبي: خُمس عرض الشارع وبحد أدنى 2 م · للمجاورين: لا يقل عن 2 م",
+   "unit": "م",
+   "code": "MOMRAH",
+   "edition": "2024",
+   "clause": "1-4 الفلل السكنية، بند 4",
+   "page": "13",
+   "status": "مقروء",
+   "source_text": "في الشوارع التي يقل عرضها عن 30 م الارتداد الأمامي خمس عرض الشارع ولا يقل عن (3 م)، والارتداد للشوارع الخلفية والجانبية خمس عرض الشارع ولا يقل عن (2 م). والارتداد للمجاورين لا يقل عن (2 م).",
+   "source_url": "https://istitlaa.scbc.gov.sa/ar/municipality/momra/residential/Documents/%D8%A7%D8%B4%D8%AA%D8%B1%D8%A7%D8%B7%D8%A7%D8%AA%20%D8%A7%D9%95%D9%86%D8%B4%D8%A7%D8%A1%20%D8%A7%D9%84%D9%85%D8%A8%D8%A7%D9%86%D9%8A%20%D8%A7%D9%84%D8%B3%D9%83%D9%86%D9%8A%D8%A9.pdf",
+   "source_doc": "اشتراطات إنشاء المباني السكنية — وزارة الشؤون البلدية والقروية والإسكان، نسخة الاستطلاع المنشورة على istitlaa.scbc.gov.sa",
+   "read_at": "2026-12-12"
+  },
+  {
+   "id": "urban.fence_height",
+   "building_type": "residential",
+   "category": "urban",
+   "name": "ارتفاع السور على حدود الملكية",
+   "value": "3.5",
+   "unit": "م كحد أقصى",
+   "code": "MOMRAH",
+   "edition": "2024",
+   "clause": "3 التنظيم المكاني، بند 8",
+   "page": "13",
+   "status": "مقروء",
+   "source_text": "يلزم عمل اسوار بارتفاع لا يزيد عن 3.5 م على حدود الملكية جهة المجاورين بالمباني السكنية (فلل وعمائر سكنية).",
+   "source_url": "https://istitlaa.scbc.gov.sa/ar/municipality/momra/residential/Documents/%D8%A7%D8%B4%D8%AA%D8%B1%D8%A7%D8%B7%D8%A7%D8%AA%20%D8%A7%D9%95%D9%86%D8%B4%D8%A7%D8%A1%20%D8%A7%D9%84%D9%85%D8%A8%D8%A7%D9%86%D9%8A%20%D8%A7%D9%84%D8%B3%D9%83%D9%86%D9%8A%D8%A9.pdf",
+   "source_doc": "اشتراطات إنشاء المباني السكنية — وزارة الشؤون البلدية والقروية والإسكان، نسخة الاستطلاع المنشورة على istitlaa.scbc.gov.sa",
+   "read_at": "2026-12-12"
+  }
+ ],
+ "missing": [
+  {
+   "id": "urban.lighting_room",
+   "name_ar": "م.93 — الإضاءة الطبيعية للغرف",
+   "status": "مش في المرجع — محتاج مصدر",
+   "why": "مفيش بند مقروء من كود سعودي رسمي لسه؛ والمطلوب نص رسمي بمصدره، مش تقدير"
+  },
+  {
+   "id": "urban.height_street_ratio",
+   "name_ar": "حد الارتفاع 1.5× عرض الشارع",
+   "status": "مش في المرجع — محتاج مصدر",
+   "why": "مفيش بند مقروء من كود سعودي رسمي لسه؛ والمطلوب نص رسمي بمصدره، مش تقدير"
+  },
+  {
+   "id": "urban.adjacency",
+   "name_ar": "التجاور",
+   "status": "مش في المرجع — محتاج مصدر",
+   "why": "مفيش بند مقروء من كود سعودي رسمي لسه؛ والمطلوب نص رسمي بمصدره، مش تقدير"
+  },
+  {
+   "id": "urban.privacy",
+   "name_ar": "الخصوصية (عدم المطل على الجار)",
+   "status": "مش في المرجع — محتاج مصدر",
+   "why": "مفيش بند مقروء من كود سعودي رسمي لسه؛ والمطلوب نص رسمي بمصدره، مش تقدير"
+  }
+ ],
+ "no_counterpart": []
+}
