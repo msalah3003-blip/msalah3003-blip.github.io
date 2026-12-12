@@ -38,6 +38,7 @@ CAIRO = timezone(timedelta(hours=2))
 HERE = pathlib.Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
 from schedule_state import evaluate, schedule_state  # noqa: E402
+from production_velocity import production_velocity  # noqa: E402
 ROOT = HERE.parents[1]
 DATA = ROOT / "empire-app" / "data"
 
@@ -716,6 +717,7 @@ def main():
         "external": {"trend_generated_at": ext.get("trend"),
                      "articles_published_today": (ext.get("production") or {}).get("articles_published_today")},
         "schedule": sched,
+        "production": production_velocity((cs or {}).get("channels")),
         "dormancy": {"count": len(dorm), "items": dorm,
                      "what_ar": "عدد الأصول النايمة: قناة أو مدونة أو موقع ساكت أكتر من 3 أيام (القنوات 7). الرقم ده اللي المفروض ينزل.",
                      "instruments_stale": dorm_instruments},
@@ -741,6 +743,10 @@ def main():
     print("schedule: at write %s | read now %s (last %s, due %s)"
           % (sched["status_at_write"], sched["read_now"]["status"],
              sched["last_success_at"], sched["expected_next_at"]))
+    print("production 24h: %s articles / %s videos | 7d: %s / %s | quiet blogs %d, quiet channels %d"
+          % (out["production"]["articles_24h"], out["production"]["videos_24h"],
+             out["production"]["articles_7d"], out["production"]["videos_7d"],
+             len(out["production"]["blogs_quiet_24h"]), len(out["production"]["channels_quiet_24h"])))
     print("dormant: %d (top: %s)" % (len(dorm), ", ".join(i["name"] for i in dorm[:5]) or "none"))
     print("act gate: %d/%d identical" % (act["consecutive_identical"], act["needed"]))
 
