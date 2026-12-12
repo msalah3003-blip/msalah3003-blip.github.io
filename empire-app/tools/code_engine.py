@@ -40,7 +40,11 @@ def resolve(country, item_id):
 
 
 def applicable(country, item_ids):
-    """What the engine will actually apply for a project in this country."""
+    """What the engine will actually apply for a project in this country.
+
+    A gap is never skipped and never turned into a rule: it is announced, and it blocks the
+    verdict for that country. That is what stops an Egyptian rule from quietly judging Riyadh.
+    """
     out = {"apply": [], "missing": [], "not_applied": [], "not_read": []}
     for i in item_ids:
         r = resolve(country, i)
@@ -52,7 +56,20 @@ def applicable(country, item_ids):
             out["not_read"].append(r)
         else:
             out["not_applied"].append(r)
+    out["blocked"] = bool(out["missing"] or out["not_read"] or out["not_applied"])
+    out["blocked_by"] = [x["id"] for x in out["missing"] + out["not_read"] + out["not_applied"]]
     return out
+
+
+def verdict(country, item_ids):
+    """The verdict never says 'compliant' while a requested rule is a gap."""
+    r = applicable(country, item_ids)
+    if r["blocked"]:
+        return {"verdict": "blocked", "country": country,
+                "reason_ar": "بنود مش في المرجع — محتاج مصدر: %s. الحكم على البلد ده متوقف لحد ما تتقرأ"
+                             % ", ".join(r["blocked_by"]),
+                "applied": [x["id"] for x in r["apply"]]}
+    return {"verdict": "checked", "country": country, "applied": [x["id"] for x in r["apply"]]}
 
 
 def verify_split():
@@ -82,7 +99,25 @@ def verify_split():
             "numbers_moved": moved, "lost": lost, "extra": extra}
 
 
+def selftest():
+    """A gap must block the verdict; a fully sourced set must pass."""
+    bad = verdict("SA", ["urban.setbacks", "urban.lighting_room"])
+    good = verdict("SA", ["urban.setbacks", "urban.far"])
+    problems = []
+    if bad["verdict"] != "blocked":
+        problems.append("a missing clause did not block the verdict")
+    if good["verdict"] != "checked":
+        problems.append("a fully sourced set was blocked")
+    return problems
+
+
 if __name__ == "__main__":
+    probs = selftest()
+    if probs:
+        print("SELFTEST FAILED: " + " · ".join(probs))
+        raise SystemExit(2)
+    print("selftest ok: a gap blocks the verdict, a sourced set passes")
+
     eg, sa = load("EG"), load("SA")
     print("مصر: %d بند (%d مقروء) · أكواد: %s" % (len(eg["items"]), eg["counts"]["read"], ", ".join(eg["codes"])))
     print("السعودية: %d بند مقروء · %d بند مسمى «مش في المرجع»" % (len(sa["items"]), len(sa["missing"])))
