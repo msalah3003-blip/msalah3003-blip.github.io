@@ -12,7 +12,6 @@
   #hud b{color:#5ad1c8}
   .k{color:#8b949e}
 </style>
-<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3196295792867801" crossorigin="anonymous"></script>
 </head>
 <body>
 <canvas id="c"></canvas>
@@ -63,7 +62,8 @@ let meshes = 0;
 const mat = new THREE.MeshLambertMaterial({vertexColors: true, side: THREE.DoubleSide});
 
 api.StreamAllMeshes(modelID, (mesh) => {
-  const cls = NAMES[mesh.ifcType] || ('#' + mesh.ifcType);
+  const _line = api.GetLine(modelID, mesh.expressID);
+  const cls = NAMES[_line.type] || ('#' + _line.type);
   tally[cls] = (tally[cls] || 0) + 1;
   const placed = mesh.geometries;
   for (let i = 0; i < placed.size(); i++) {
@@ -91,6 +91,7 @@ api.StreamAllMeshes(modelID, (mesh) => {
     group.add(m); meshes++;
   }
 });
+group.rotation.x = -Math.PI / 2;   // IFC: Z up → three.js: Y up
 scene.add(group);
 
 // تأطير الكاميرا على المبنى
