@@ -1,0 +1,79 @@
+#!/usr/bin/env python3
+"""Generate sitemap.xml from the HTML pages actually in this repo.
+
+Rules:
+- every *.html file is a candidate
+- a page that carries <meta name="robots" content="noindex"> is skipped
+- index.html maps to its directory URL (trailing slash)
+- lastmod comes from the file's last git commit date, falling back to mtime
+- deterministic output: sorted by URL, so an unchanged site produces an identical file
+
+Run from the repository root:  python3 .github/gen_sitemap.py
+"""
+import os
+import re
+import subprocess
+import sys
+
+BASE = "https://msalah3003-blip.github.io"
+ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
+SKIP_DIRS = {".git", "node_modules", "_site", "_src", "assets", "data", "empire-app", "go"}
+REFRESH = re.compile(r"<meta[^>]+http-equiv=[\"\']refresh[\"\']", re.I)
+NOINDEX = re.compile(r'<meta[^>]+name=["\']robots["\'][^>]*content=["\'][^"\']*noindex', re.I)
+
+
+def git_date(rel):
+    try:
+        out = subprocess.run(
+            ["git", "log", "-1", "--format=%cs", "--", rel],
+            cwd=ROOT, capture_output=True, text=True, timeout=30)
+        d = out.stdout.strip()
+        if re.match(r"^\d{4}-\d{2}-\d{2}$", d):
+            return d
+    except Exception:
+        pass
+    return None
+
+
+def main():
+    entries = []
+    skipped_noindex = 0
+    for dirpath, dirnames, filenames in os.walk(ROOT):
+        dirnames[:] = [d for d in dirnames if d not in SKIP_DIRS and not d.startswith(".git")]
+        for name in filenames:
+            if not name.lower().endswith(".html"):
+                continue
+            full = os.path.join(dirpath, name)
+            rel = os.path.relpath(full, ROOT).replace(os.sep, "/")
+            try:
+                head = open(full, encoding="utf-8", errors="ignore").read(4000)
+            except OSError:
+                continue
+            if NOINDEX.search(head) or REFRESH.search(head):
+                skipped_noindex += 1
+                continue
+            if name == "index.html":
+                url_path = os.path.dirname(rel)
+                url = f"{BASE}/{url_path}/" if url_path else f"{BASE}/"
+            else:
+                url = f"{BASE}/{rel}"
+            lastmod = git_date(rel)
+            if not lastmod:
+                import datetime
+                lastmod = datetime.date.fromtimestamp(os.path.getmtime(full)).isoformat()
+            entries.append((url, lastmod))
+
+    entries.sort()
+    lines = ['<?xml version="1.0" encoding="UTF-8"?>',
+             '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">']
+    for url, lastmod in entries:
+        lines.append(f"  <url><loc>{url}</loc><lastmod>{lastmod}</lastmod></url>")
+    lines.append("</urlset>")
+    out = os.path.join(ROOT, "sitemap.xml")
+    with open(out, "w", encoding="utf-8") as fh:
+        fh.write("\n".join(lines) + "\n")
+    print(f"sitemap.xml written: {len(entries)} URLs ({skipped_noindex} noindex pages skipped)")
+
+
+if __name__ == "__main__":
+    sys.exit(main())

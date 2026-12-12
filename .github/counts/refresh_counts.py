@@ -301,6 +301,15 @@ def main():
     if check_only:
         return 1 if errors else 0
 
+    # sitemap.xml is rebuilt from the pages actually in the repo on every run.
+    # It runs before the counts are judged, so a broken count source never
+    # leaves the sitemap stale: a publish that adds a page still gets indexed.
+    try:
+        subprocess.run([sys.executable, os.path.join(".github", "gen_sitemap.py")], check=True, timeout=120)
+        subprocess.run(["git", "add", "sitemap.xml"], check=True, capture_output=True)
+    except Exception as e:
+        print("sitemap refresh failed: %s" % e, file=sys.stderr)
+
     if errors:
         print("not updating: something failed, so the pages stay exactly as they were", file=sys.stderr)
         return 1
