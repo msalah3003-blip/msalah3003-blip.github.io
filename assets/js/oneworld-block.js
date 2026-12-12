@@ -13,8 +13,14 @@
   if (!URL_) return;
 
   var COPY = {
-    ar: 'عالم واحد — كل منتج بنعرضه بنقول جاي من فين ومين بيبيعه، والسعر بنقراه من صفحة المتجر نفسها. ولما تشتري من لينك عندنا ممكن ناخد عمولة من المتجر، مش منك.',
-    en: 'ONE WORLD — every product we show says where it comes from and who sells it, and we read the price from the store\'s own page. When you buy through a link here, the store may pay us a commission, not you.'
+    ar: 'ONE WORLD — كل منتج بنعرضه بنقول جاي من فين ومين بيبيعه، والسعر بنقراه من صفحة المتجر نفسها. ولما تشتري من لينك عندنا ممكن ناخد عمولة من المتجر، مش منك.',
+    en: "ONE WORLD — every product we show says where it comes from and who sells it, and we read the price from the store's own page. When you buy through a link here, the store may pay us a commission, not you.",
+    de: "ONE WORLD — Bei jedem Produkt, das wir zeigen, steht dabei, woher es kommt und wer es verkauft; den Preis lesen wir auf der Seite des Händlers selbst ab. Wenn du über einen Link hier kaufst, kann der Händler uns eine Provision zahlen, nicht du.",
+    fr: "ONE WORLD — Pour chaque produit que nous présentons, nous disons d'où il vient et qui le vend, et nous lisons le prix sur la page du marchand lui-même. Si vous achetez par un lien ici, le marchand peut nous verser une commission, pas vous.",
+    pt: "ONE WORLD — Em cada produto que mostramos, dizemos de onde ele vem e quem o vende, e lemos o preço na própria página da loja. Quando você compra por um link aqui, a loja pode nos pagar uma comissão, não você.",
+    es: "ONE WORLD — En cada producto que mostramos decimos de dónde viene y quién lo vende, y el precio lo leemos en la propia página de la tienda. Cuando compras por un enlace de aquí, la tienda puede pagarnos una comisión, no tú.",
+    ja: "ONE WORLD — 紹介する商品はどれも、どこから来たものか、誰が売っているかを添えています。価格は販売店のページからそのまま読んでいます。このページのリンクから購入された場合、販売店から私たちに手数料が入ることがあります。あなたからいただくものではありません。",
+    tr: "ONE WORLD — Gösterdiğimiz her ürünün nereden geldiğini ve kimin sattığını yazıyoruz; fiyatı da mağazanın kendi sayfasından okuyoruz. Buradaki bir bağlantıdan satın alırsanız, mağaza bize komisyon ödeyebilir, size değil."
   };
 
   function shown(el) {
@@ -52,7 +58,7 @@
   function mount() {
     if (!document.body || document.getElementById(ID)) return;
     var lang = (document.documentElement.getAttribute('lang') || 'ar').slice(0, 2).toLowerCase();
-    var text = lang === 'ar' ? COPY.ar : COPY.en;
+    var text = COPY[lang] || COPY.en;
 
     var box = document.createElement('div');
     box.id = ID;
