@@ -2204,15 +2204,19 @@ for e in log["entries"]:
         e["state"] = "written"
 log["entries"] = log["entries"][-200:]
 if LOG:
-    with open(LOG, "w") as f:
-        # the log is a record, not a version history: keep the newest entries and write it compact.
-        # 2026-12-11: the owner's finding was that this file grew without a ceiling and every write
-        # rewrote a thousand lines of diff in the hub. A compact file changes one line per real change.
-        ents = log.get("entries") or []
-        if len(ents) > LOG_KEEP:
-            log["entries"] = ents[-LOG_KEEP:]
-            log["trimmed"] = {"at": now, "kept": LOG_KEEP, "dropped": len(ents) - LOG_KEEP}
+    # the log is a record, not a version history: keep the newest entries and write it compact.
+    # 2026-12-11: the owner's finding was that this file grew without a ceiling and every write
+    # rewrote a thousand lines of diff in the hub. A compact file changes one line per real change.
+    ents = log.get("entries") or []
+    if len(ents) > LOG_KEEP:
+        log["entries"] = ents[-LOG_KEEP:]
+        log["trimmed"] = {"at": now, "kept": LOG_KEEP, "dropped": len(ents) - LOG_KEEP}
+    # 2026-12-13: this file is tracked in the hub, so it is written the way the app payload is:
+    # to a temporary file and replaced. A reader or a git add landing inside an in-place write could
+    # capture a truncated log, and a truncated log would go into history and stay there.
+    with open(LOG + ".tmp", "w") as f:
         json.dump(log, f, ensure_ascii=False, separators=(",", ":"))
+    os.replace(LOG + ".tmp", LOG)
 
 # measured vs unmeasured: one list each, never mixed. A backlog question that a measurement batch has
 # now measured comes back into the queue with its own number; one that has not been measured yet stays
