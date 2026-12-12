@@ -858,7 +858,11 @@
      "room": "LIV",
      "host_wall_id": "W02",
      "axis": "X",
-     "normal": "S"
+     "normal": "S",
+     "from": "LIV",
+     "to": "OUT",
+     "head": 2.3,
+     "area_m2": 1.92
     },
     {
      "code": "W3",
@@ -871,7 +875,11 @@
      "room": "LOBBY",
      "host_wall_id": "W02",
      "axis": "X",
-     "normal": "S"
+     "normal": "S",
+     "from": "LOBBY",
+     "to": "OUT",
+     "head": 2.3,
+     "area_m2": 0.48
     },
     {
      "code": "W4",
@@ -884,7 +892,11 @@
      "room": "REC",
      "host_wall_id": "W02",
      "axis": "X",
-     "normal": "S"
+     "normal": "S",
+     "from": "REC",
+     "to": "OUT",
+     "head": 2.4,
+     "area_m2": 3.0
     },
     {
      "code": "W5",
@@ -897,7 +909,11 @@
      "room": "REC",
      "host_wall_id": "W02",
      "axis": "X",
-     "normal": "S"
+     "normal": "S",
+     "from": "REC",
+     "to": "OUT",
+     "head": 2.4,
+     "area_m2": 2.4
     },
     {
      "code": "W6",
@@ -910,7 +926,11 @@
      "room": "LIV",
      "host_wall_id": "W01",
      "axis": "Y",
-     "normal": "W"
+     "normal": "W",
+     "from": "LIV",
+     "to": "OUT",
+     "head": 2.3,
+     "area_m2": 1.8
     },
     {
      "code": "W7",
@@ -923,7 +943,11 @@
      "room": "DIN",
      "host_wall_id": "W01",
      "axis": "Y",
-     "normal": "W"
+     "normal": "W",
+     "from": "DIN",
+     "to": "OUT",
+     "head": 2.3,
+     "area_m2": 1.68
     },
     {
      "code": "W8",
@@ -936,7 +960,11 @@
      "room": "KIT",
      "host_wall_id": "W01",
      "axis": "Y",
-     "normal": "W"
+     "normal": "W",
+     "from": "KIT",
+     "to": "OUT",
+     "head": 2.3,
+     "area_m2": 1.68
     },
     {
      "code": "W9",
@@ -949,7 +977,11 @@
      "room": "SRV",
      "host_wall_id": "W04",
      "axis": "X",
-     "normal": "N"
+     "normal": "N",
+     "from": "SRV",
+     "to": "OUT",
+     "head": 2.8,
+     "area_m2": 0.825
     },
     {
      "code": "W18",
@@ -962,7 +994,11 @@
      "room": "STO",
      "host_wall_id": "W04",
      "axis": "X",
-     "normal": "N"
+     "normal": "N",
+     "from": "STO",
+     "to": "OUT",
+     "head": 2.3,
+     "area_m2": 0.54
     },
     {
      "code": "W10",
@@ -975,7 +1011,11 @@
      "room": "STA",
      "host_wall_id": "W34",
      "axis": "X",
-     "normal": "N"
+     "normal": "N",
+     "from": "STA",
+     "to": "LS",
+     "head": 3.15,
+     "area_m2": 1.25
     },
     {
      "code": "W12",
@@ -988,7 +1028,11 @@
      "room": "DRS",
      "host_wall_id": "W04",
      "axis": "X",
-     "normal": "N"
+     "normal": "N",
+     "from": "DRS",
+     "to": "OUT",
+     "head": 2.3,
+     "area_m2": 1.92
     },
     {
      "code": "W13",
@@ -1001,7 +1045,11 @@
      "room": "REC",
      "host_wall_id": "W03",
      "axis": "Y",
-     "normal": "E"
+     "normal": "E",
+     "from": "REC",
+     "to": "OUT",
+     "head": 2.4,
+     "area_m2": 2.4
     },
     {
      "code": "W14",
@@ -1014,7 +1062,11 @@
      "room": "GR",
      "host_wall_id": "W03",
      "axis": "Y",
-     "normal": "E"
+     "normal": "E",
+     "from": "GR",
+     "to": "OUT",
+     "head": 2.3,
+     "area_m2": 1.68
     },
     {
      "code": "W15",
@@ -1027,7 +1079,11 @@
      "room": "DRS",
      "host_wall_id": "W03",
      "axis": "Y",
-     "normal": "E"
+     "normal": "E",
+     "from": "DRS",
+     "to": "OUT",
+     "head": 2.3,
+     "area_m2": 0.48
     },
     {
      "code": "W16",
@@ -1040,7 +1096,11 @@
      "room": "GB",
      "host_wall_id": "W04",
      "axis": "X",
-     "normal": "N"
+     "normal": "N",
+     "from": "GB",
+     "to": "OUT",
+     "head": 2.3,
+     "area_m2": 0.78
     },
     {
      "code": "W17",
@@ -1053,7 +1113,11 @@
      "room": "WC",
      "host_wall_id": "W14",
      "axis": "X",
-     "normal": "N"
+     "normal": "N",
+     "from": "WC",
+     "to": "LT",
+     "head": 2.3,
+     "area_m2": 0.66
     }
    ]
   }
@@ -3979,6 +4043,7 @@
   "axis": "X when the host wall runs along X, Y when it runs along Y",
   "normal_doors": "normal is the direction from the from-space to the to-space.",
   "normal_windows": "normal is the facade side the window sits on; for an LT window it is the direction from the room into the shaft.",
-  "note": "Two spaces that touch still have a wall where an opening is drawn in it - geom.build_floor creates that wall from the openings it is given."
+  "note": "Two spaces that touch still have a wall where an opening is drawn in it - geom.build_floor creates that wall from the openings it is given.",
+  "windows_schema": "same shape as a door row: code, floor, from, to, start, width, height, sill, head, area_m2, host_wall_id, axis, normal. from/to are the two spaces the window sits between; a facade window has to = OUT."
  }
 }
