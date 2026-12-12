@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>تم — انسخ الكود</title>
+<style>
+  :root { color-scheme: dark; }
+  body { margin:0; background:#0b1220; color:#eaf0fa;
+         font-family: system-ui,-apple-system,"Segoe UI",Tahoma,sans-serif;
+         display:flex; min-height:100vh; align-items:center; justify-content:center; padding:20px; }
+  .card { width:100%; max-width:560px; background:#111a2e; border:1px solid #22304d;
+          border-radius:18px; padding:22px; }
+  h1 { font-size:20px; margin:0 0 6px; }
+  p  { color:#9fb0cc; font-size:15px; margin:0 0 16px; line-height:1.6; }
+  label { display:block; font-size:13px; color:#9fb0cc; margin:14px 0 6px; }
+  code, textarea { font-family: ui-monospace,SFMono-Regular,Menlo,monospace; }
+  textarea { width:100%; box-sizing:border-box; background:#0b1220; color:#8ef0c0;
+             border:1px solid #2b3c5e; border-radius:12px; padding:12px;
+             font-size:16px; line-height:1.5; resize:vertical; direction:ltr; text-align:left; }
+  .code { font-size:19px; font-weight:700; color:#8ef0c0; min-height:56px; }
+  button { width:100%; margin-top:10px; padding:14px; font-size:17px; font-weight:700;
+           border:0; border-radius:12px; background:#2f7cf6; color:#fff; }
+  button:active { background:#2461c4; }
+  .ok { color:#5be49b; font-weight:700; }
+  .warn { color:#ffcf66; }
+</style>
+</head>
+<body>
+<div class="card">
+  <h1>تمت الموافقة ✓</h1>
+  <p>انسخ الكود اللي تحت وابعته في المحادثة. الكود صالح مرة واحدة وبيقفل بسرعة.</p>
+
+  <label>الكود (code)</label>
+  <textarea id="code" class="code" readonly rows="2" placeholder="جاري القراءة…"></textarea>
+  <button id="copy">انسخ الكود</button>
+
+  <label>الحالة (state)</label>
+  <textarea id="state" readonly rows="1"></textarea>
+
+  <p id="msg"></p>
+</div>
+<script>
+(function () {
+  var q = new URLSearchParams(location.search);
+  var code = q.get('code') || '';
+  var state = q.get('state') || '';
+  var err = q.get('error') || '';
+  var codeEl = document.getElementById('code');
+  var stateEl = document.getElementById('state');
+  var msg = document.getElementById('msg');
+  codeEl.value = code || (err ? '' : 'مفيش كود في الرابط');
+  stateEl.value = state;
+  if (err) { msg.className = 'warn'; msg.textContent = 'جوجل رجّع خطأ: ' + err; }
+  else if (!code) { msg.className = 'warn'; msg.textContent = 'الرابط مفيهوش كود. اطلب رابط جديد.'; }
+  else { msg.className = 'ok'; msg.textContent = 'الكود اتقرا صح.'; }
+  document.getElementById('copy').addEventListener('click', function () {
+    var t = codeEl.value;
+    if (!t) { return; }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(t).then(function(){ msg.className='ok'; msg.textContent='اتنسخ ✓'; },
+                                           function(){ codeEl.select(); });
+    } else { codeEl.focus(); codeEl.select(); document.execCommand('copy'); msg.textContent='اتنسخ ✓'; }
+  });
+})();
+</script>
+</body>
+</html>
