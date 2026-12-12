@@ -63,12 +63,31 @@
     "sync.video_without_page:videos_vs_pages"
    ],
    "gap_count": 21
+  },
+  {
+   "at": "2026-12-12T18:36:42+02:00",
+   "top": [
+    "ask.no_instrument:ask:audience-daily",
+    "ask.no_instrument:ask:google-index",
+    "ask.no_instrument:ask:adsense-daily",
+    "ask.no_instrument:ask:trend-engine",
+    "ask.no_instrument:ask:multi-language",
+    "ask.no_instrument:ask:subscribers",
+    "yt.channel_empty:UCAnz74k5qQjq9Uk3O66waTA",
+    "ask.no_instrument:ask:app-dynamic",
+    "ask.no_instrument:ask:tiktok-auto",
+    "sync.video_without_page:videos_vs_pages"
+   ],
+   "gap_count": 21
   }
  ],
  "act_gate": {
   "needed": 3,
-  "consecutive_identical": 4,
-  "act_allowed": true,
-  "compared": "top 10 gap ids"
+  "consecutive_identical": 5,
+  "span_hours": 0.1,
+  "min_span_hours": 6,
+  "act_allowed": false,
+  "compared": "top 10 gap ids",
+  "why_ar": "البوابة بتتفتح لما نفس أول عشر فجوات تطلع متطابقة 3 مرات متتالية ويفصل بينهم 6 ساعات على الأقل، عشان التشابه في نفس الدقيقة مش دليل إن الليستة صح."
  }
 }

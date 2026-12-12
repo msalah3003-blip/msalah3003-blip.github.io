@@ -40,6 +40,7 @@ DATA = ROOT / "empire-app" / "data"
 
 TOP_N = 10          # the list the act gate compares
 GATE_RUNS = 3       # identical runs in a row before acting is allowed
+GATE_SPAN_H = 6     # ...and the three runs must straddle at least this much time
 
 # severity weights, one per check class
 W = {
@@ -449,17 +450,30 @@ def main():
     runs = read_json(runs_path) or {"runs": []}
     prev = runs.get("runs") or []
     streak = 1
+    oldest = None
     for old in reversed(prev):
         if old.get("top") == top:
             streak += 1
+            oldest = old.get("at")
         else:
             break
+    # Three identical runs a few minutes apart only prove the scan is
+    # deterministic. The gate also needs the three to straddle real time, so a
+    # state that changes during the day has a chance to show up first.
+    span_h = None
+    if oldest:
+        t0 = parse_ts(oldest)
+        if t0:
+            span_h = round((datetime.now(timezone.utc) - t0).total_seconds() / 3600.0, 1)
 
     act = {
         "needed": GATE_RUNS,
         "consecutive_identical": streak,
-        "act_allowed": streak >= GATE_RUNS,
+        "span_hours": span_h,
+        "min_span_hours": GATE_SPAN_H,
+        "act_allowed": bool(streak >= GATE_RUNS and span_h is not None and span_h >= GATE_SPAN_H),
         "compared": "top %d gap ids" % TOP_N,
+        "why_ar": "البوابة بتتفتح لما نفس أول عشر فجوات تطلع متطابقة 3 مرات متتالية ويفصل بينهم 6 ساعات على الأقل، عشان التشابه في نفس الدقيقة مش دليل إن الليستة صح.",
     }
 
     out = {
