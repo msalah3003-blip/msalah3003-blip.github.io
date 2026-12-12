@@ -5,11 +5,22 @@ name: adsense head
 # so this job does two things on each push: it keeps the loader in the skeleton
 # (so new pages are born with it) and it inserts it into any page that is missing
 # it. Pages that already have it are left untouched, so the job settles after one
-# pass. Ownership-verification pages and redirect stubs are skipped on purpose.
+# pass.
+#
+# Pages that are not made for people are not made for ads. Files that are not pages at
+# all (fragments under _src/, scratch bodies under data/tmp/) are skipped by path.: anything carrying a
+# noindex robots meta is skipped, and so is every path in SKIP_PATHS. The two
+# portfolio case studies are noindex drafts that are not linked or published, so
+# they stay out of the sweep for good (a list in this file, not a manual edit).
+# Ownership-verification pages and redirect stubs are skipped on purpose.
 #
 # A commit made with GITHUB_TOKEN does not trigger the Pages deployment on its
 # own, so the last step asks for the build explicitly and waits for it to report
 # "built". Without it the files change and the served page stays stale.
+#
+# The commit step rebases and retries: this job pushes into a repo that other
+# publishers push to, and a bare `git push` lost the race four times on 11 Dec
+# ("! [rejected] main -> main (fetch first)").
 
 on:
   push:
@@ -30,6 +41,8 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
 
       - name: Put the loader in every page head
         run: |
@@ -37,7 +50,15 @@ jobs:
           import os
           SNIP = ('<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js'
                   '?client=ca-pub-3196295792867801" crossorigin="anonymous"></script>')
-          changed = []
+          # Paths that never take an ad, checked from the repo root, with a trailing slash.
+          SKIP_PATHS = (
+              'portfolio/case-garage/',
+              'portfolio/case-villa/',
+              # files that are not pages: fragments and scratch bodies
+              'ai-sehha/_src/',
+              'data/tmp/',
+          )
+          changed, skipped_path, skipped_noindex = [], 0, 0
           for root, dirs, files in os.walk('.'):
               if '.git' in root.split(os.sep):
                   continue
@@ -47,11 +68,19 @@ jobs:
                   if f.startswith('google'):
                       continue
                   p = os.path.join(root, f)
+                  rel = os.path.relpath(p, '.').replace(os.sep, '/')
+                  if any(rel.startswith(x) for x in SKIP_PATHS):
+                      skipped_path += 1
+                      continue
                   try:
                       s = open(p, encoding='utf-8').read()
                   except Exception:
                       continue
                   if 'adsbygoogle.js' in s:
+                      continue
+                  low = s.lower()
+                  if 'noindex' in low:
+                      skipped_noindex += 1
                       continue
                   if 'http-equiv="refresh"' in s or "http-equiv='refresh'" in s:
                       continue
@@ -59,12 +88,16 @@ jobs:
                       continue
                   s = s.replace('</head>', SNIP + '\n</head>', 1)
                   open(p, 'w', encoding='utf-8').write(s)
-                  changed.append(p)
+                  changed.append(rel)
           print('pages changed:', len(changed))
+          for c in changed[:40]:
+              print('  +', c)
+          print('skipped: %d on SKIP_PATHS, %d noindex' % (skipped_path, skipped_noindex))
           PY
 
       - name: Commit
         run: |
+          set -uo pipefail
           if git diff --quiet; then
             echo "nothing to change"
             exit 0
@@ -73,7 +106,21 @@ jobs:
           git config user.email "publisher@users.noreply.github.com"
           git add -A
           git commit -m "adsense: add the AdSense loader to every page head"
-          git push
+          for i in 1 2 3 4 5; do
+            if git push origin HEAD:main; then
+              echo "pushed on attempt $i"
+              exit 0
+            fi
+            echo "push rejected, rebasing on the remote (attempt $i)"
+            git pull --rebase --autostash origin main || { echo "::error::rebase conflict, a human has to look"; exit 1; }
+            if [ -z "$(git rev-list origin/main..HEAD)" ]; then
+              echo "nothing left to push after the rebase"
+              exit 0
+            fi
+            sleep 5
+          done
+          echo "::error::could not push after 5 attempts"
+          exit 1
 
       - name: Ask Pages to build and wait for it
         env:
