@@ -90,11 +90,15 @@ def verify_split():
             for it in items:
                 src[it["id"]] = it
     code = {i["id"]: i for i in load("EG")["items"]}
-    moved, lost, extra = [], [], []
+    moved, lost, extra, filled = [], [], [], []
     for i, it in src.items():
         c = code.get(i)
         if not c:
             lost.append(i)
+            continue
+        empty = all(it.get(k) in (None, "", []) for k in ("value", "unit", "clause", "page"))
+        if empty and c.get("value") not in (None, ""):
+            filled.append(i)          # a row that was empty in the library and is now sourced
             continue
         if (c.get("value"), c.get("unit"), c.get("clause"), c.get("page")) != \
            (it.get("value"), it.get("unit"), it.get("clause"), it.get("page")):
@@ -106,7 +110,7 @@ def verify_split():
     added_ok = [i for i in extra if i.startswith("urban.")]
     unexpected = [i for i in extra if not i.startswith("urban.")]
     return {"library_items": len(src), "code_items": len(code),
-            "numbers_moved": moved, "lost": lost,
+            "numbers_moved": moved, "lost": lost, "filled_from_source": filled,
             "added_from_law_144": len(added_ok), "unexpected_extra": unexpected}
 
 
@@ -137,8 +141,9 @@ if __name__ == "__main__":
     print("السعودية: %d بند مقروء · %d بند مسمى «مش في المرجع»" % (len(sa["items"]), len(sa["missing"])))
     v = verify_split()
     print("فصل الكود عن المحرك: %d بند في المكتبة، %d في ملف الكود، أرقام اتحركت: %d، ضاع: %d، "
-          "زوّدنا %d بند بمصدرهم من اللائحة 144/2009، وزايد غير متوقع: %d"
+          "زوّدنا %d بند بمصدرهم من اللائحة 144/2009، و%d صف كان فاضي في المكتبة واتقري بمصدره، "
+          "وزايد غير متوقع: %d"
           % (v["library_items"], v["code_items"], len(v["numbers_moved"]), len(v["lost"]),
-             v["added_from_law_144"], len(v["unexpected_extra"])))
+             v["added_from_law_144"], len(v["filled_from_source"]), len(v["unexpected_extra"])))
     for m in v["numbers_moved"][:5]:
         print("  MOVED", m)
