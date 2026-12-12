@@ -26,6 +26,9 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v4
 
+      - name: Gate landscape data
+        run: python3 empire-app/tools/landscape/check_project.py
+
       - name: Stage site files
         run: |
           mkdir -p _site
