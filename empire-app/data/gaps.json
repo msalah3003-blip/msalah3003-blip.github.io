@@ -1,6 +1,6 @@
 {
  "schema": "empire.gaps/1",
- "generated_at": "2026-12-12T18:36:42+02:00",
+ "generated_at": "2026-12-12T18:36:58+02:00",
  "how_ar": "القراءة من الموقع المنشور نفسه (robots + الخرايط + كل صفحة) ومن ملفات البيانات المنشورة، ومقارنتها بطلبات محمد في gapengine/asks.json. مفيش تقديرات.",
  "state": {
   "site": {
@@ -12,7 +12,12 @@
    "urls_total": 838,
    "urls_unique": 838,
    "duplicates": [],
-   "urls_bad": [],
+   "urls_bad": [
+    {
+     "url": "https://msalah3003-blip.github.io/ashum/privacy.html",
+     "status": 503
+    }
+   ],
    "pages_no_title": [],
    "pages_no_description": [
     "https://msalah3003-blip.github.io/portfolio/cv-print-ar.html",
@@ -44,8 +49,9 @@
   "next_steps": 19
  },
  "asks_total": 15,
- "gap_count": 21,
+ "gap_count": 22,
  "by_class": {
+  "site.url_not_200": 1,
   "ask.no_instrument": 12,
   "yt.channel_empty": 1,
   "sync.video_without_page": 1,
@@ -54,6 +60,20 @@
   "site.page_no_description": 1
  },
  "gaps": [
+  {
+   "id": "site.url_not_200:https://msalah3003-blip.github.io/ashum/privacy.html",
+   "class": "site.url_not_200",
+   "severity": 100,
+   "title_ar": "صفحة في الخريطة مش بترجع 200",
+   "why_ar": "https://msalah3003-blip.github.io/ashum/privacy.html بترجع 503",
+   "next_action_ar": "أصلح الصفحة دي أو شيلها من الخريطة اللي بتعلنها",
+   "ask_ids": [],
+   "evidence": {
+    "key": "https://msalah3003-blip.github.io/ashum/privacy.html",
+    "status": 503
+   },
+   "rank": 1
+  },
   {
    "id": "ask.no_instrument:ask:audience-daily",
    "class": "ask.no_instrument",
@@ -68,7 +88,7 @@
     "key": "ask:audience-daily",
     "weight": 9
    },
-   "rank": 1
+   "rank": 2
   },
   {
    "id": "ask.no_instrument:ask:google-index",
@@ -84,7 +104,7 @@
     "key": "ask:google-index",
     "weight": 9
    },
-   "rank": 2
+   "rank": 3
   },
   {
    "id": "ask.no_instrument:ask:adsense-daily",
@@ -100,7 +120,7 @@
     "key": "ask:adsense-daily",
     "weight": 8
    },
-   "rank": 3
+   "rank": 4
   },
   {
    "id": "ask.no_instrument:ask:trend-engine",
@@ -116,7 +136,7 @@
     "key": "ask:trend-engine",
     "weight": 8
    },
-   "rank": 4
+   "rank": 5
   },
   {
    "id": "ask.no_instrument:ask:multi-language",
@@ -133,7 +153,7 @@
     "check": "yt.lang_channels",
     "weight": 7
    },
-   "rank": 5
+   "rank": 6
   },
   {
    "id": "ask.no_instrument:ask:subscribers",
@@ -150,7 +170,7 @@
     "check": "yt.no_subs",
     "weight": 6
    },
-   "rank": 6
+   "rank": 7
   },
   {
    "id": "yt.channel_empty:UCAnz74k5qQjq9Uk3O66waTA",
@@ -164,7 +184,7 @@
     "key": "UCAnz74k5qQjq9Uk3O66waTA",
     "name": "Map Evidence Files"
    },
-   "rank": 7
+   "rank": 8
   },
   {
    "id": "ask.no_instrument:ask:app-dynamic",
@@ -180,7 +200,7 @@
     "key": "ask:app-dynamic",
     "weight": 6
    },
-   "rank": 8
+   "rank": 9
   },
   {
    "id": "ask.no_instrument:ask:tiktok-auto",
@@ -196,7 +216,7 @@
     "key": "ask:tiktok-auto",
     "weight": 6
    },
-   "rank": 9
+   "rank": 10
   },
   {
    "id": "sync.video_without_page:videos_vs_pages",
@@ -212,7 +232,7 @@
     "pages": 266,
     "missing": 7
    },
-   "rank": 10
+   "rank": 11
   },
   {
    "id": "ask.no_instrument:ask:blogs-quality",
@@ -228,7 +248,7 @@
     "key": "ask:blogs-quality",
     "weight": 5
    },
-   "rank": 11
+   "rank": 12
   },
   {
    "id": "ask.no_instrument:ask:fiverr",
@@ -244,7 +264,7 @@
     "key": "ask:fiverr",
     "weight": 5
    },
-   "rank": 12
+   "rank": 13
   },
   {
    "id": "ask.no_instrument:ask:portfolio",
@@ -260,7 +280,7 @@
     "key": "ask:portfolio",
     "weight": 5
    },
-   "rank": 13
+   "rank": 14
   },
   {
    "id": "yt.channel_abandoned:UC8IczfO4iR8ExdMYZdBfz2A",
@@ -276,7 +296,7 @@
     "videos": 1,
     "views": 0
    },
-   "rank": 14
+   "rank": 15
   },
   {
    "id": "yt.channel_abandoned:UCKvRK5kjgwOeOmotrvCTLWg",
@@ -292,7 +312,7 @@
     "videos": 1,
     "views": 0
    },
-   "rank": 15
+   "rank": 16
   },
   {
    "id": "yt.channel_abandoned:UCg4XKiWq6ejDjoOROp4GXEA",
@@ -308,7 +328,7 @@
     "videos": 1,
     "views": 1
    },
-   "rank": 16
+   "rank": 17
   },
   {
    "id": "yt.channel_abandoned:UCho-X62KTMBjgv2keEHR2yg",
@@ -324,7 +344,7 @@
     "videos": 1,
     "views": 0
    },
-   "rank": 17
+   "rank": 18
   },
   {
    "id": "yt.channel_abandoned:UCkiM4bCK3LrtddIIUfGrWzA",
@@ -340,7 +360,7 @@
     "videos": 1,
     "views": 10
    },
-   "rank": 18
+   "rank": 19
   },
   {
    "id": "ask.no_instrument:ask:comments",
@@ -356,7 +376,7 @@
     "key": "ask:comments",
     "weight": 4
    },
-   "rank": 19
+   "rank": 20
   },
   {
    "id": "yt.channel_no_subscribers:UCDGHOxXXxwI5JV9GCOWjd4Q",
@@ -371,7 +391,7 @@
     "name": "أطلس الماء العربي",
     "videos": 11
    },
-   "rank": 20
+   "rank": 21
   },
   {
    "id": "site.page_no_description:batch",
@@ -392,13 +412,13 @@
      "https://msalah3003-blip.github.io/tiktok-privacy.html"
     ]
    },
-   "rank": 21
+   "rank": 22
   }
  ],
  "act_gate": {
   "needed": 3,
-  "consecutive_identical": 5,
-  "span_hours": 0.1,
+  "consecutive_identical": 1,
+  "span_hours": null,
   "min_span_hours": 6,
   "act_allowed": false,
   "compared": "top 10 gap ids",
