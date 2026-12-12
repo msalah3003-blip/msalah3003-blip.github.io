@@ -58,6 +58,8 @@ W = {
     "data.missing": 75,
     "ask.no_instrument": 70,
     "sync.video_without_page": 78,
+    "data.trend_stale": 72,
+    "data.production_floor": 74,
     "money.zero_revenue": 88,
 }
 
@@ -191,6 +193,13 @@ def sitemap_state():
                 state["pages_no_title"].append(url)
             if not desc:
                 state["pages_no_description"].append(url)
+    channel_sites = ("water-atlas", "deep-depths", "why-we-forget", "cairo-on-line", "simple-science",
+                     "arabic-animal-world", "architecture-engineer", "history-civilizations", "future-world",
+                     "mystery-puzzles", "little-hearts-world", "star-stories", "english-bel-arabiyy",
+                     "sharh-bebasata", "simple-explainers", "oneworld-explained", "mozakra", "adawatik", "thikaa")
+    state["video_pages"] = len([u for u in urls
+                                if re.search(r"/[A-Za-z0-9_-]{11}\.html$", u)
+                                and any(("/%s/" % cs) in u for cs in channel_sites)])
     state["urls_bad"] = state["urls_bad"][:30]
     state["pages_no_title"] = state["pages_no_title"][:30]
     state["pages_no_description"] = state["pages_no_description"][:30]
@@ -309,6 +318,61 @@ def yt_gaps(cs):
     return out
 
 
+def external_numbers():
+    """Numbers that already exist somewhere and were not being read."""
+    out = {}
+    code, text = get_text("https://raw.githubusercontent.com/msalah3003-blip/trend-engine/main/data/properties.json")
+    if code == 200:
+        try:
+            out["trend"] = json.loads(text).get("generated_at")
+        except ValueError:
+            out["trend"] = None
+    else:
+        out["trend"] = None
+    code, text = get_text(BASE + "/data/production-line.json")
+    if code == 200:
+        try:
+            out["production"] = json.loads(text)
+        except ValueError:
+            out["production"] = None
+    else:
+        out["production"] = None
+    return out
+
+
+def external_gaps(ext):
+    gaps = []
+    ts = parse_ts(ext.get("trend"))
+    if ts is None:
+        gaps.append(gap("data.trend_stale",
+                        "ملف التريند مش مقروء",
+                        "trend-engine/data/properties.json مش موجود أو مفيش فيه تاريخ كتابة، فمفيش رقم بيقول المحرك شغال",
+                        "اتأكد من صلاحية الكتابة في trend-engine واكتب الملف بتاريخ",
+                        {"key": "trend-engine"}))
+    else:
+        age_h = (datetime.now(timezone.utc) - ts).total_seconds() / 3600.0
+        if age_h > 24:
+            gaps.append(gap("data.trend_stale",
+                            "محرك التريند واقف",
+                            "آخر ملف تريند مكتوب قبل %.1f ساعة" % age_h,
+                            "شغّل مولد التريند واكتب ملف جديد",
+                            {"key": "trend-engine", "age_hours": round(age_h, 1)}))
+    prod = ext.get("production") or {}
+    try:
+        today = int(prod.get("articles_published_today"))
+        floor = int(prod.get("articles_per_fire_floor"))
+        blogs = int(prod.get("blogs_publishing"))
+    except (TypeError, ValueError):
+        today = floor = blogs = None
+    if today is not None and blogs and today < blogs * floor:
+        gaps.append(gap("data.production_floor",
+                        "خط الإنتاج تحت الأرضية",
+                        "منشور النهارده %d مقال على %d مدونة، والأرضية %d لكل مدونة" % (today, blogs, floor),
+                        "شغّل دورة إنتاج واحدة توصل للنشر للأرضية",
+                        {"key": "production", "today": today, "blogs": blogs, "floor": floor}))
+    return gaps
+
+
 def data_gaps(files):
     out = []
     for name, spec in files.items():
@@ -360,19 +424,20 @@ def ask_gaps(asks, state_flags):
     return out
 
 
-def sync_gap(ev, cs):
-    """Videos published vs short pages the last recorded cycle counted."""
+def sync_gap(ev, cs, site):
+    """Videos published vs the video pages the sitemaps actually list."""
     try:
-        after = int((ev.get("cycles") or [{}])[0].get("after"))
+        pages = int(site.get("video_pages"))
         videos = int((cs or {}).get("total_videos") or 0)
     except (TypeError, ValueError):
         return []
+    after = pages
     missing = videos - after
     if missing <= 0:
         return []
     return [gap("sync.video_without_page",
                 "فيديوهات منشورة من غير صفحة على الموقع",
-                "%d فيديو منشور و%d صفحة شورت مسجّلة في آخر دورة، يعني %d فيديو لسه مالوش صفحة"
+                "%d فيديو منشور و%d صفحة فيديو ظاهرة في الخرايط، يعني %d فيديو لسه مالوش صفحة"
                 % (videos, after, missing),
                 "شغّل مزامنة الفيديو بالصفحة على %d فيديو وحدّث فهارس المواقع" % missing,
                 {"key": "videos_vs_pages", "videos": videos, "pages": after, "missing": missing})]
@@ -435,7 +500,9 @@ def main():
     gaps = []
     gaps += site_gaps(site)
     gaps += yt_gaps(cs)
-    gaps += sync_gap(ev or {}, cs)
+    gaps += sync_gap(ev or {}, cs, site)
+    ext = external_numbers()
+    gaps += external_gaps(ext)
     gaps += data_gaps(files)
     gaps += ask_gaps(asks, flags)
     gaps += money_gaps(balances, asks)
@@ -495,6 +562,8 @@ def main():
                         "with_next_step": ((systems or {}).get("counts") or {}).get("with_next_step")},
             "next_steps": len((steps or {}).get("steps", steps) if isinstance(steps, dict) else steps or []),
         },
+        "external": {"trend_generated_at": ext.get("trend"),
+                     "articles_published_today": (ext.get("production") or {}).get("articles_published_today")},
         "asks_total": len(asks.get("asks", [])),
         "gap_count": len(gaps),
         "by_class": {},

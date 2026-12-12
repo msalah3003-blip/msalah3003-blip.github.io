@@ -1,6 +1,6 @@
 {
  "schema": "empire.gaps/1",
- "generated_at": "2026-12-12T18:36:58+02:00",
+ "generated_at": "2026-12-12T18:39:42+02:00",
  "how_ar": "القراءة من الموقع المنشور نفسه (robots + الخرايط + كل صفحة) ومن ملفات البيانات المنشورة، ومقارنتها بطلبات محمد في gapengine/asks.json. مفيش تقديرات.",
  "state": {
   "site": {
@@ -9,15 +9,10 @@
    "maps_declared": 40,
    "maps_ok": 40,
    "maps_bad": [],
-   "urls_total": 838,
-   "urls_unique": 838,
+   "urls_total": 843,
+   "urls_unique": 843,
    "duplicates": [],
-   "urls_bad": [
-    {
-     "url": "https://msalah3003-blip.github.io/ashum/privacy.html",
-     "status": 503
-    }
-   ],
+   "urls_bad": [],
    "pages_no_title": [],
    "pages_no_description": [
     "https://msalah3003-blip.github.io/portfolio/cv-print-ar.html",
@@ -26,7 +21,8 @@
     "https://msalah3003-blip.github.io/terms.html",
     "https://msalah3003-blip.github.io/tiktok-privacy.html"
    ],
-   "pages_checked": 838,
+   "pages_checked": 843,
+   "video_pages": 272,
    "sitemaps_missing_from_robots": []
   },
   "youtube": {
@@ -48,32 +44,22 @@
   },
   "next_steps": 19
  },
+ "external": {
+  "trend_generated_at": null,
+  "articles_published_today": null
+ },
  "asks_total": 15,
- "gap_count": 22,
+ "gap_count": 21,
  "by_class": {
-  "site.url_not_200": 1,
-  "ask.no_instrument": 12,
+  "ask.no_instrument": 11,
   "yt.channel_empty": 1,
   "sync.video_without_page": 1,
   "yt.channel_abandoned": 5,
+  "data.trend_stale": 1,
   "yt.channel_no_subscribers": 1,
   "site.page_no_description": 1
  },
  "gaps": [
-  {
-   "id": "site.url_not_200:https://msalah3003-blip.github.io/ashum/privacy.html",
-   "class": "site.url_not_200",
-   "severity": 100,
-   "title_ar": "صفحة في الخريطة مش بترجع 200",
-   "why_ar": "https://msalah3003-blip.github.io/ashum/privacy.html بترجع 503",
-   "next_action_ar": "أصلح الصفحة دي أو شيلها من الخريطة اللي بتعلنها",
-   "ask_ids": [],
-   "evidence": {
-    "key": "https://msalah3003-blip.github.io/ashum/privacy.html",
-    "status": 503
-   },
-   "rank": 1
-  },
   {
    "id": "ask.no_instrument:ask:audience-daily",
    "class": "ask.no_instrument",
@@ -88,7 +74,7 @@
     "key": "ask:audience-daily",
     "weight": 9
    },
-   "rank": 2
+   "rank": 1
   },
   {
    "id": "ask.no_instrument:ask:google-index",
@@ -104,7 +90,7 @@
     "key": "ask:google-index",
     "weight": 9
    },
-   "rank": 3
+   "rank": 2
   },
   {
    "id": "ask.no_instrument:ask:adsense-daily",
@@ -120,23 +106,7 @@
     "key": "ask:adsense-daily",
     "weight": 8
    },
-   "rank": 4
-  },
-  {
-   "id": "ask.no_instrument:ask:trend-engine",
-   "class": "ask.no_instrument",
-   "severity": 87,
-   "title_ar": "محرك تحليل تريند حقيقي بيغذي الإنتاج والمواقع الجديدة",
-   "why_ar": "مفيش أداة بتقيس الطلب ده: مفيش ملف تريند بيتحدث آليًا؛ آخر محاولة كتابة في trend-engine رجعت 403 من التوكن، فمفيش رقم بيقول المحرك شغال.",
-   "next_action_ar": "ابني المقياس الأول: تأكد من صلاحية الكتابة في trend-engine واكتب أول ملف تريند بجدول زمني",
-   "ask_ids": [
-    "ask:trend-engine"
-   ],
-   "evidence": {
-    "key": "ask:trend-engine",
-    "weight": 8
-   },
-   "rank": 5
+   "rank": 3
   },
   {
    "id": "ask.no_instrument:ask:multi-language",
@@ -153,7 +123,7 @@
     "check": "yt.lang_channels",
     "weight": 7
    },
-   "rank": 6
+   "rank": 4
   },
   {
    "id": "ask.no_instrument:ask:subscribers",
@@ -170,7 +140,7 @@
     "check": "yt.no_subs",
     "weight": 6
    },
-   "rank": 7
+   "rank": 5
   },
   {
    "id": "yt.channel_empty:UCAnz74k5qQjq9Uk3O66waTA",
@@ -184,7 +154,7 @@
     "key": "UCAnz74k5qQjq9Uk3O66waTA",
     "name": "Map Evidence Files"
    },
-   "rank": 8
+   "rank": 6
   },
   {
    "id": "ask.no_instrument:ask:app-dynamic",
@@ -200,7 +170,7 @@
     "key": "ask:app-dynamic",
     "weight": 6
    },
-   "rank": 9
+   "rank": 7
   },
   {
    "id": "ask.no_instrument:ask:tiktok-auto",
@@ -216,23 +186,23 @@
     "key": "ask:tiktok-auto",
     "weight": 6
    },
-   "rank": 10
+   "rank": 8
   },
   {
    "id": "sync.video_without_page:videos_vs_pages",
    "class": "sync.video_without_page",
    "severity": 78,
    "title_ar": "فيديوهات منشورة من غير صفحة على الموقع",
-   "why_ar": "273 فيديو منشور و266 صفحة شورت مسجّلة في آخر دورة، يعني 7 فيديو لسه مالوش صفحة",
-   "next_action_ar": "شغّل مزامنة الفيديو بالصفحة على 7 فيديو وحدّث فهارس المواقع",
+   "why_ar": "273 فيديو منشور و272 صفحة فيديو ظاهرة في الخرايط، يعني 1 فيديو لسه مالوش صفحة",
+   "next_action_ar": "شغّل مزامنة الفيديو بالصفحة على 1 فيديو وحدّث فهارس المواقع",
    "ask_ids": [],
    "evidence": {
     "key": "videos_vs_pages",
     "videos": 273,
-    "pages": 266,
-    "missing": 7
+    "pages": 272,
+    "missing": 1
    },
-   "rank": 11
+   "rank": 9
   },
   {
    "id": "ask.no_instrument:ask:blogs-quality",
@@ -248,7 +218,7 @@
     "key": "ask:blogs-quality",
     "weight": 5
    },
-   "rank": 12
+   "rank": 10
   },
   {
    "id": "ask.no_instrument:ask:fiverr",
@@ -264,7 +234,7 @@
     "key": "ask:fiverr",
     "weight": 5
    },
-   "rank": 13
+   "rank": 11
   },
   {
    "id": "ask.no_instrument:ask:portfolio",
@@ -280,7 +250,7 @@
     "key": "ask:portfolio",
     "weight": 5
    },
-   "rank": 14
+   "rank": 12
   },
   {
    "id": "yt.channel_abandoned:UC8IczfO4iR8ExdMYZdBfz2A",
@@ -296,7 +266,7 @@
     "videos": 1,
     "views": 0
    },
-   "rank": 15
+   "rank": 13
   },
   {
    "id": "yt.channel_abandoned:UCKvRK5kjgwOeOmotrvCTLWg",
@@ -312,7 +282,7 @@
     "videos": 1,
     "views": 0
    },
-   "rank": 16
+   "rank": 14
   },
   {
    "id": "yt.channel_abandoned:UCg4XKiWq6ejDjoOROp4GXEA",
@@ -328,7 +298,7 @@
     "videos": 1,
     "views": 1
    },
-   "rank": 17
+   "rank": 15
   },
   {
    "id": "yt.channel_abandoned:UCho-X62KTMBjgv2keEHR2yg",
@@ -344,7 +314,7 @@
     "videos": 1,
     "views": 0
    },
-   "rank": 18
+   "rank": 16
   },
   {
    "id": "yt.channel_abandoned:UCkiM4bCK3LrtddIIUfGrWzA",
@@ -360,7 +330,20 @@
     "videos": 1,
     "views": 10
    },
-   "rank": 19
+   "rank": 17
+  },
+  {
+   "id": "data.trend_stale:trend-engine",
+   "class": "data.trend_stale",
+   "severity": 72,
+   "title_ar": "ملف التريند مش مقروء",
+   "why_ar": "trend-engine/data/properties.json مش موجود أو مفيش فيه تاريخ كتابة، فمفيش رقم بيقول المحرك شغال",
+   "next_action_ar": "اتأكد من صلاحية الكتابة في trend-engine واكتب الملف بتاريخ",
+   "ask_ids": [],
+   "evidence": {
+    "key": "trend-engine"
+   },
+   "rank": 18
   },
   {
    "id": "ask.no_instrument:ask:comments",
@@ -376,7 +359,7 @@
     "key": "ask:comments",
     "weight": 4
    },
-   "rank": 20
+   "rank": 19
   },
   {
    "id": "yt.channel_no_subscribers:UCDGHOxXXxwI5JV9GCOWjd4Q",
@@ -391,14 +374,14 @@
     "name": "أطلس الماء العربي",
     "videos": 11
    },
-   "rank": 21
+   "rank": 20
   },
   {
    "id": "site.page_no_description:batch",
    "class": "site.page_no_description",
    "severity": 40,
    "title_ar": "صفحات من غير وصف",
-   "why_ar": "5 صفحات من 838 مفيهاش meta description",
+   "why_ar": "5 صفحات من 843 مفيهاش meta description",
    "next_action_ar": "اكتب وصف قصير لكل صفحة",
    "ask_ids": [],
    "evidence": {
@@ -412,7 +395,7 @@
      "https://msalah3003-blip.github.io/tiktok-privacy.html"
     ]
    },
-   "rank": 22
+   "rank": 21
   }
  ],
  "act_gate": {
