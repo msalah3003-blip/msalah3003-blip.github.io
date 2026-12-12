@@ -1,6 +1,6 @@
 {
  "schema": "empire.plan/5",
- "generated_at": "2026-12-12T05:58:39Z",
+ "generated_at": "2026-12-12T06:03:25Z",
  "source": {
   "file_url": "https://files.instinct.com/izwap8et57yy",
   "file_revision": "filerevision-01M9C0JYYNP45752616MXS1YPX",
@@ -1657,7 +1657,7 @@
    "fields": {
     "value": "456 مقالًا على 20 مدونة، منها 37 في آخر 24 ساعة، وأحدث مقال 2026-12-12T05:13:14Z.",
     "how": "تغذية كل مدونة على حدة: openSearch$totalResults للعدد، وحقل published لعدّ الـ24 ساعة. عدد النهاردة من data/production-line.json.",
-    "read_at": "2026-12-12T05:58:39Z",
+    "read_at": "2026-12-12T06:03:25Z",
     "documented_ar": "402 مؤكدة من عدّ خط الأرقام على sitemap.xml لكل مدونة (10 ديسمبر) — ده عدّ منفصل بتاريخ التوثيق، مش الرقم الحي من التغذية."
    }
   },
@@ -1680,9 +1680,9 @@
    "owner": "",
    "cadence": "",
    "fields": {
-    "value": "267 فيديو على 20 قناة من 21 قناة في السجل، والأرقام من YouTube Data API وقت القراءة.",
+    "value": "266 فيديو على 20 قناة من 21 قناة في السجل، والأرقام من YouTube Data API وقت القراءة.",
     "how": "empire-app/data/channel-stats.json — حقلا videos وread_at لكل قناة، مقروءين من YouTube API.",
-    "read_at": "2026-12-12T07:13:46+02:00"
+    "read_at": "2026-12-12T08:02:26+02:00"
    }
   },
   {
@@ -1692,9 +1692,9 @@
    "owner": "",
    "cadence": "",
    "fields": {
-    "value": "المشاهدات: 82,626 (قراءتين متتاليتين اتفقوا، آخر قراءة 2026-12-12T07:13:46+02:00). المشتركين: 107 (قراءتين متتاليتين اتفقوا، آخر قراءة 2026-12-12T07:13:46+02:00). التغطية 21 من 21 قناة (منها 4 بصفر صريح من المصدر). المصدر: YouTube Data API. قراءة الملف: 2026-12-12T07:13:46+02:00.",
+    "value": "المشاهدات: 83,265 (قراءتين متتاليتين اتفقوا، آخر قراءة 2026-12-12T08:02:26+02:00). المشتركين: 106 (قراءتين متتاليتين اتفقوا، آخر قراءة 2026-12-12T08:02:26+02:00). التغطية 21 من 21 قناة (منها 4 بصفر صريح من المصدر). المصدر: YouTube Data API. قراءة الملف: 2026-12-12T08:02:26+02:00.",
     "how": "empire-app/data/channel-stats.json — مجموع views وsubscribers، والملف مصدره YouTube API.",
-    "read_at": "2026-12-12T07:13:46+02:00"
+    "read_at": "2026-12-12T08:02:26+02:00"
    }
   },
   {
@@ -1814,7 +1814,7 @@
    "fields": {
     "value": "النسخة 2.6.287 (versionCode 361).",
     "how": "empire-app/latest.json وقت البناء.",
-    "read_at": "2026-12-12T05:58:39Z"
+    "read_at": "2026-12-12T06:03:25Z"
    }
   },
   {
@@ -2047,11 +2047,11 @@
   "how": 16,
   "approved_set": {
    "note_ar": "كل رقم هنا معاه مصدره ووقت قراءته. الرقم اللي مصدره مش موجود مكتوب إنه آخر قراءة موثقة بتاريخها، مش رقم حي. عدد ملفات HTML في المستودع مش عدد صفحات ومش بيستخدم هنا (قرار 10 ديسمبر 13:25).",
-   "read_at": "2026-12-12T05:58:39Z",
+   "read_at": "2026-12-12T06:03:25Z",
    "blogs": {
     "value": 20,
     "src": "تغذية كل مدونة بلوجر (openSearch$totalResults)",
-    "read_at": "2026-12-12T05:58:39Z",
+    "read_at": "2026-12-12T06:03:25Z",
     "live": true
    },
    "articles": {
@@ -2074,13 +2074,13 @@
    "channels_with_video": {
     "value": 20,
     "src": "empire-app/data/channel-stats.json",
-    "read_at": "2026-12-12T07:13:46+02:00",
+    "read_at": "2026-12-12T08:02:26+02:00",
     "live": true
    },
    "videos": {
-    "value": 267,
+    "value": 266,
     "src": "empire-app/data/channel-stats.json",
-    "read_at": "2026-12-12T07:13:46+02:00",
+    "read_at": "2026-12-12T08:02:26+02:00",
     "live": true,
     "definition_ar": "فيديوهات عامة على القنوات المسجّلة — الخاصة وغير المدرجة مش محسوبة",
     "correction": {
@@ -2088,44 +2088,46 @@
      "as_of": "2026-12-11",
      "note_ar": "146 كان رقم خط الأساس من يوم ما اتعمل. اتصحح 11 ديسمبر بعد تثبيت تعريف العدّ (فيديوهات عامة فقط)، والقرار من Main."
     },
+    "excluded_private": 1,
+    "excluded_private_note_ar": "عدد مدخلات قائمة الرفع اللي يوتيوب مش عادّها فيديو عام ومتشالة من العد. الرقم فوق = مجموع videoCount اللي يوتيوب بيرجعه لكل قناة، وده اللي الزائر بيشوفه.",
     "note_ar": "إجمالي الملف في وقت القراءة. كل قناة معاها وقت قراءتها، والرقم ممكن يتغير."
    },
    "site_articles": {
     "value": 73,
     "src": "empire-app/data/articles.json (كل الصفوف)",
     "sites": 13,
-    "read_at": "2026-12-12T05:58:39Z",
+    "read_at": "2026-12-12T06:03:25Z",
     "live": true
    },
    "wordpress_articles": {
     "value": 37,
     "src": "واجهة ووردبريس العامة (posts/?fields=found)",
-    "read_at": "2026-12-12T05:58:39Z",
+    "read_at": "2026-12-12T06:03:25Z",
     "live": true,
     "note_ar": "رقم منفصل عن مقالات بلوجر، ومش بيتجمع معها."
    }
   },
   "reads": {
    "views": {
-    "settled_value": 82626,
-    "settled_at": "2026-12-12T07:13:46+02:00",
-    "last_read_value": 82626,
-    "last_read_at": "2026-12-12T07:13:46+02:00",
+    "settled_value": 83265,
+    "settled_at": "2026-12-12T08:02:26+02:00",
+    "last_read_value": 83265,
+    "last_read_at": "2026-12-12T08:02:26+02:00",
     "stable": true,
     "unstable_channels": []
    },
    "subscribers": {
-    "settled_value": 107,
-    "settled_at": "2026-12-12T07:13:46+02:00",
-    "last_read_value": 107,
-    "last_read_at": "2026-12-12T07:13:46+02:00",
+    "settled_value": 106,
+    "settled_at": "2026-12-12T08:02:26+02:00",
+    "last_read_value": 106,
+    "last_read_at": "2026-12-12T08:02:26+02:00",
     "stable": true,
     "unstable_channels": []
    }
   }
  },
  "refreshed": {
-  "at": "2026-12-12T05:58:39Z",
+  "at": "2026-12-12T06:03:25Z",
   "items": {
    "المقالات المنشورة": "empire-app/status/stages.json (المرحلة 2: تغذية كل مدونة)",
    "الفيديوهات على يوتيوب": "empire-app/data/channel-stats.json (videos لكل قناة)",
@@ -2146,7 +2148,7 @@
    "المتجر"
   ],
   "note_ar": "الأرقام اللي في items اتعاد قياسها من مصادرها وقت البناء. البنود اللي في kept_from_previous_build محتاجة مصدر آلي لسه مش موصول، ففضلت زي ما هي بوقت قراءتها المكتوب جانبها.",
-  "previous_generated_at": "2026-12-11T18:28:21Z"
+  "previous_generated_at": "2026-12-12T05:58:39Z"
  },
  "scrub_note": "11 ديسمبر 2026: أُزيلت قائمة أسماء الحسابات من هذا الملف العام."
 }
