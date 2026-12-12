@@ -164,11 +164,14 @@ def sitemap_state():
     def one_map(url):
         c, text = get_text(url)
         locs = re.findall(r"<loc>\s*([^<\s]+)\s*</loc>", text)
-        return url, c, locs
+        stamps = re.findall(r"<lastmod>\s*([^<\s]+)\s*</lastmod>", text)
+        newest = max(stamps) if stamps else None
+        return url, c, locs, newest
 
     with ThreadPoolExecutor(max_workers=12) as pool:
-        for url, c, locs in pool.map(one_map, maps):
+        for url, c, locs, newest in pool.map(one_map, maps):
             per_map[url] = locs
+            state.setdefault("sitemap_last", {})[url] = newest
             if c == 200:
                 state["maps_ok"] += 1
             else:
@@ -211,6 +214,7 @@ def sitemap_state():
                      "arabic-animal-world", "architecture-engineer", "history-civilizations", "future-world",
                      "mystery-puzzles", "little-hearts-world", "star-stories", "english-bel-arabiyy",
                      "sharh-bebasata", "simple-explainers", "oneworld-explained", "mozakra", "adawatik", "thikaa")
+    state["map_pages"] = {url: len(locs) for url, locs in per_map.items()}
     state["video_pages"] = len([u for u in urls
                                 if re.search(r"/[A-Za-z0-9_-]{11}\.html$", u)
                                 and any(("/%s/" % cs) in u for cs in channel_sites)])
@@ -330,6 +334,125 @@ def yt_gaps(cs):
                            "حط دعوة اشتراك واحدة في كل فيديو وفي الوصف",
                            {"key": ch.get("id", name), "name": name, "videos": videos}))
     return out
+
+
+DORMANT_DAYS = 3
+
+
+def channel_activity(cs):
+    out = []
+    chans = (cs or {}).get("channels") or []
+
+    def one(ch):
+        cid = ch.get("id") or ""
+        if not cid.startswith("UC"):
+            return None
+        url = "https://www.youtube.com/feeds/videos.xml?channel_id=" + cid
+        code, text = get_text(url, timeout=20)
+        if code != 200:
+            return {"name": ch.get("name"), "id": cid, "last": None, "videos": int(ch.get("videos") or 0),
+                    "views": int(ch.get("views") or 0), "subs": int(ch.get("subscribers") or 0)}
+        stamps = re.findall(r"<published>([^<]+)</published>", text)
+        newest = max(stamps)[:10] if stamps else None
+        return {"name": ch.get("name"), "id": cid, "last": newest,
+                "videos": int(ch.get("videos") or 0), "views": int(ch.get("views") or 0),
+                "subs": int(ch.get("subscribers") or 0)}
+
+    with ThreadPoolExecutor(max_workers=8) as pool:
+        for row in pool.map(one, chans):
+            if row:
+                out.append(row)
+    return out
+
+
+def blog_activity():
+    """Newest post per Blogger blog, from the public feed."""
+    cfg = read_json(HERE / "blogs.json") or {}
+    slugs = cfg.get("blogs") or []
+
+    def one(slug):
+        url = "https://%s.blogspot.com/feeds/posts/default?alt=json&max-results=1" % slug
+        code, text = get_text(url, timeout=20)
+        if code != 200:
+            return {"name": slug, "last": None}
+        m = re.search(r'"published":\s*\{"\$t":\s*"([^"]+)"', text)
+        return {"name": slug, "last": m.group(1)[:10] if m else None}
+
+    out = []
+    with ThreadPoolExecutor(max_workers=8) as pool:
+        for row in pool.map(one, slugs):
+            out.append(row)
+    return out
+
+
+def dormancy(site, cs, ext):
+    today = datetime.now(timezone.utc)
+    items = []
+
+    for row in channel_activity(cs):
+        if row["videos"] == 0:
+            items.append({"kind": "channel", "name": row["name"], "id": row["id"],
+                          "quiet_days": None, "last": None, "cost": 100.0,
+                          "why_ar": "قناة مفتوحة وصفر فيديو، نايمة من يوم ما اتفتحت"})
+            continue
+        if not row["last"]:
+            continue
+        last = parse_ts(row["last"] + "T00:00:00+00:00")
+        if not last:
+            continue
+        days = (today - last).total_seconds() / 86400.0
+        if days > 7:
+            items.append({"kind": "channel", "name": row["name"], "id": row["id"],
+                          "quiet_days": round(days, 1), "last": row["last"],
+                          "cost": round(days * (1 + row["views"] / 1000.0), 1),
+                          "why_ar": "آخر رفع %s، ساكتة %.1f يوم، عليها %d فيديو و%d مشاهدة"
+                                    % (row["last"], days, row["videos"], row["views"])})
+
+    for url, last in (site.get("sitemap_last") or {}).items():
+        if not last:
+            continue
+        stamp = parse_ts(last if len(last) > 10 else last + "T00:00:00+00:00")
+        if not stamp:
+            continue
+        days = (today - stamp).total_seconds() / 86400.0
+        pages_here = (site.get("map_pages") or {}).get(url, 0)
+        if days > DORMANT_DAYS and pages_here >= 3:
+            name = url.split("msalah3003-blip.github.io/")[-1].replace("sitemap.xml", "").strip("/") or "الموقع الرئيسي"
+            pages = (site.get("map_pages") or {}).get(url, 0)
+            items.append({"kind": "site", "name": name, "id": url,
+                          "quiet_days": round(days, 1), "last": last,
+                          "cost": round(days * (1 + pages / 20.0), 1),
+                          "why_ar": "آخر صفحة %s، الموقع ساكت %.1f يوم، عليه %d صفحة" % (last, days, pages)})
+
+    for row in blog_activity():
+        if not row["last"]:
+            continue
+        last = parse_ts(row["last"] + "T00:00:00+00:00")
+        if not last:
+            continue
+        days = (today - last).total_seconds() / 86400.0
+        if days > DORMANT_DAYS:
+            items.append({"kind": "blog", "name": row["name"], "id": row["name"],
+                          "quiet_days": round(days, 1), "last": row["last"],
+                          "cost": round(days * 3, 1),
+                          "why_ar": "آخر مقال %s، المدونة ساكتة %.1f يوم" % (row["last"], days)})
+
+    prod = (ext or {}).get("production") or {}
+    ts = parse_ts(prod.get("generated_at"))
+    if ts:
+        hours = (today - ts).total_seconds() / 3600.0
+        if hours > 6:
+            items.append({"kind": "instrument", "name": "ملف خط الإنتاج", "id": "production-line",
+                          "quiet_days": round(hours / 24.0, 1), "last": prod.get("generated_at"),
+                          "cost": round(hours * 2, 1),
+                          "why_ar": "ملف خط الإنتاج مااتحركش من %.1f ساعة" % hours})
+
+    assets = [i for i in items if i["kind"] != "instrument"]
+    instruments = [i for i in items if i["kind"] == "instrument"]
+    assets.sort(key=lambda i: -i["cost"])
+    for n, i in enumerate(assets, 1):
+        i["rank"] = n
+    return assets, instruments
 
 
 def external_numbers():
@@ -521,6 +644,8 @@ def main():
     gaps += ask_gaps(asks, flags)
     gaps += money_gaps(balances, asks)
 
+    dorm, dorm_instruments = dormancy(site, cs, ext)
+
     gaps.sort(key=lambda g: (-g["severity"], g["class"], g["id"]))
     for i, g in enumerate(gaps, 1):
         g["rank"] = i
@@ -578,6 +703,9 @@ def main():
         },
         "external": {"trend_generated_at": ext.get("trend"),
                      "articles_published_today": (ext.get("production") or {}).get("articles_published_today")},
+        "dormancy": {"count": len(dorm), "items": dorm,
+                     "what_ar": "عدد الأصول النايمة: قناة أو مدونة أو موقع ساكت أكتر من 3 أيام (القنوات 7). الرقم ده اللي المفروض ينزل.",
+                     "instruments_stale": dorm_instruments},
         "constraints": CONSTRAINTS,
         "asks_total": len(asks.get("asks", [])),
         "gap_count": len(gaps),
@@ -597,6 +725,7 @@ def main():
     print("gaps: %d" % len(gaps))
     for g in gaps[:TOP_N]:
         print("%2d  %3d  %-28s %s" % (g["rank"], g["severity"], g["class"], g["title_ar"]))
+    print("dormant: %d (top: %s)" % (len(dorm), ", ".join(i["name"] for i in dorm[:5]) or "none"))
     print("act gate: %d/%d identical" % (act["consecutive_identical"], act["needed"]))
 
     if not write:
