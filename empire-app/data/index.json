@@ -1,0 +1,1153 @@
+{
+ "schema": "empire.data-index/1",
+ "generated_at": "2026-12-12T18:28:29Z",
+ "note": "كل ملف بيانات منشور، وايش جواه، وآخر كتابة له. ده فهرس مش محتوى: القارئ يفتح الملف اللي محتاجه.",
+ "roots": [
+  "empire-app/data",
+  "empire-app/status",
+  "empire-app/ops",
+  "empire-app/pol"
+ ],
+ "count": 73,
+ "files": [
+  {
+   "path": "empire-app/data/accounts-links.json",
+   "schema": "empire.accounts-links/1",
+   "generated_at": "2026-12-02T00:00:00+02:00",
+   "keys": [
+    "schema",
+    "generated_at",
+    "note_ar",
+    "accounts"
+   ],
+   "bytes": 3955,
+   "note": "قايمة الحسابات والروابط اللي في التطبيق: الاسم والمنصة والرابط. الحالة مش هنا — الحالة بتيجي من قراءة (register أو الخزنة)، واللي مش مقروء بيقول «مش مقروء»."
+  },
+  {
+   "path": "empire-app/data/activity.json",
+   "schema": "empire.activity-public/2",
+   "generated_at": "2026-12-11T12:28:48+02:00",
+   "keys": [
+    "schema",
+    "generated_at",
+    "note_ar",
+    "queue",
+    "alerts",
+    "sections",
+    "suggestions",
+    "last_activity_at",
+    "now_running",
+    "awaiting_decision"
+   ],
+   "bytes": 3381,
+   "note": "أرقام النشاط من الملفات المنشورة فقط، وكل اقتراح مكتوب جنبه الملف اللي جه منه. اللي مفيش له مصدر منشور بيتكتب غير متاح، مش صفر."
+  },
+  {
+   "path": "empire-app/data/adsense_sites.json",
+   "schema": null,
+   "generated_at": "2026-12-11T22:37:00+0200",
+   "keys": [
+    "note",
+    "source",
+    "read_at",
+    "sites"
+   ],
+   "bytes": 2911,
+   "note": "القائمة المرجعية الرسمية للمواقع المقدَّمة لأدسنس: 21 مدونة blogspot + msalah3003-blip.github.io = 22 خاصية. الدومينات والأسماء زي ما وصلت من خط المدونات 11 ديس"
+  },
+  {
+   "path": "empire-app/data/affiliate-claims.json",
+   "schema": "empire.affiliate_claims/1",
+   "generated_at": "2026-12-10T21:30:42+02:00",
+   "keys": [
+    "schema",
+    "generated_at",
+    "method",
+    "scope",
+    "rule_sources",
+    "products",
+    "counts",
+    "notes"
+   ],
+   "bytes": 15077,
+   "note": null
+  },
+  {
+   "path": "empire-app/data/affiliate-offers-6cc1e86d15b174cf73de9ed233d16044.json",
+   "schema": 1,
+   "generated_at": null,
+   "keys": [
+    "schema",
+    "note",
+    "updated_at",
+    "verified_on",
+    "source",
+    "affiliate_id",
+    "rule",
+    "fields",
+    "offers"
+   ],
+   "bytes": 3624,
+   "note": "عروض التسويق: الأسعار كما تعلنها صفحة البائع يوم التحقق، وروابط التسويق الخاصة به. لا أرباح ولا تقديرات هنا."
+  },
+  {
+   "path": "empire-app/data/agent-tasks-5b9073ee7ffdcc0294b6dd2291bc8b9c.json",
+   "schema": "empire.agent-tasks/1",
+   "generated_at": "2026-12-07T13:13:00+02:00",
+   "keys": [
+    "schema",
+    "generated_at",
+    "note",
+    "tasks"
+   ],
+   "bytes": 258,
+   "note": "لا مسار يكتب الطلبات بعد. الشاشة تعرض ما في هذا الملف فقط، ولا تخترع طلبا ولا حالة."
+  },
+  {
+   "path": "empire-app/data/articles.json",
+   "schema": null,
+   "generated_at": null,
+   "keys": [
+    "note",
+    "updated_at",
+    "articles"
+   ],
+   "bytes": 16630,
+   "note": "سجل المقالات المنشورة على GitHub Pages. صفحة كل قناة بتقرا منه مع فيد بلوجر وتعرض الاتنين في قسم المقالات. أضف صف هنا مع كل مقال جديد على Pages."
+  },
+  {
+   "path": "empire-app/data/audience.json",
+   "schema": "empire.audience/1",
+   "generated_at": "2026-12-09T22:25:00+02:00",
+   "keys": [
+    "schema",
+    "generated_at",
+    "feed",
+    "note_ar",
+    "engine",
+    "counts",
+    "hour_suggestion",
+    "accounts",
+    "leading_products",
+    "gaps"
+   ],
+   "bytes": 101605,
+   "note": "محرك جمهور لكل قناة وموقع وحساب. كل رقم معاه رابطه ووقت قراءته. أي رقم مفيش له مصدر مقروء = null وسببه في gaps والتطبيق يعرضه «غير متاح». القواعد: مفيش إعلان مد"
+  },
+  {
+   "path": "empire-app/data/bet-thanaweya-physics.json",
+   "schema": null,
+   "generated_at": null,
+   "keys": [
+    "id",
+    "chosen_at",
+    "by",
+    "bet",
+    "evidence",
+    "estate_baseline",
+    "measure",
+    "next_steps",
+    "limits"
+   ],
+   "bytes": 1826,
+   "note": null
+  },
+  {
+   "path": "empire-app/data/channel-stats-history.json",
+   "schema": "empire.channel-stats-history/1",
+   "generated_at": null,
+   "keys": [
+    "schema",
+    "note_ar",
+    "readings"
+   ],
+   "bytes": 10971,
+   "note": "قراءة دورية لمشاهدات كل قناة، عشان الدورات الجاية تقدر تسمّي أكبر المتحركين بالفرق مش بالتخمين."
+  },
+  {
+   "path": "empire-app/data/channel-stats.json",
+   "schema": "empire.channel-stats/2",
+   "generated_at": "2026-12-12T13:07:41+02:00",
+   "keys": [
+    "schema",
+    "generated_at",
+    "source",
+    "note_ar",
+    "total_views",
+    "total_videos",
+    "total_videos_in_uploads_playlists",
+    "excluded_private",
+    "excluded_private_reason_ar",
+    "channels_with_video",
+    "count",
+    "complete"
+   ],
+   "bytes": 16700,
+   "note": "المشاهدات هنا مجموع مشاهدات الفيديوهات المنشورة لكل قناة، مش رقم القناة الإجمالي اللي يوتيوب بيرجعه. المشتركين رقم القناة وقت قراءته، والمخفي عند صاحب القناة يظ"
+  },
+  {
+   "path": "empire-app/data/channels-registry.json",
+   "schema": "empire.channels-registry/1",
+   "generated_at": "2026-12-09T22:38:18+02:00",
+   "keys": [
+    "schema",
+    "generated_at",
+    "feed",
+    "note_ar",
+    "count",
+    "channels",
+    "verified_at"
+   ],
+   "bytes": 2093,
+   "note": "قنوات مسجّلة في التطبيق. الأرقام بتيجي من ملف قراءة القنوات (channel-stats.json)؛ القناة اللي السيرفر ما قرأهاش بعد بتظهر «غير متاح» بسببها مش صفر."
+  },
+  {
+   "path": "empire-app/data/compliance.json",
+   "schema": "empire.compliance/1",
+   "generated_at": "2026-12-12T12:33:05+0200",
+   "keys": [
+    "schema",
+    "generated_at",
+    "feed",
+    "note_ar",
+    "method_ar",
+    "register",
+    "counts",
+    "gate",
+    "laws",
+    "policy_notes",
+    "decisions",
+    "tickets"
+   ],
+   "bytes": 155969,
+   "note": "سجل القوانين والالتزام. الحسابات بالاسم مش في الملف العام ده (زي ملف السجل): الملف بيحمل عدد الحسابات لكل منصة وتغطية القواعد، والقائمة الكاملة في شاشة الملف ال"
+  },
+  {
+   "path": "empire-app/data/construction.json",
+   "schema": "empire.construction/1",
+   "generated_at": "2026-12-10T19:35:00Z",
+   "keys": [
+    "schema",
+    "generated_at",
+    "rule_ar",
+    "items",
+    "counts",
+    "companions"
+   ],
+   "bytes": 56669,
+   "note": null
+  },
+  {
+   "path": "empire-app/data/construction/design-basis.json",
+   "schema": "empire.construction.designbasis/1",
+   "generated_at": "2026-12-11T06:47:23Z",
+   "keys": [
+    "schema",
+    "generated_at",
+    "source_note_ar",
+    "rule_ar",
+    "types",
+    "counts"
+   ],
+   "bytes": 36629,
+   "note": null
+  },
+  {
+   "path": "empire-app/data/construction/drawing-templates.json",
+   "schema": "empire.construction.drawings/1",
+   "generated_at": "2026-12-10T19:35:00Z",
+   "keys": [
+    "schema",
+    "generated_at",
+    "rule_ar",
+    "items"
+   ],
+   "bytes": 115018,
+   "note": null
+  },
+  {
+   "path": "empire-app/data/construction/materials.json",
+   "schema": "empire.construction.materials/1",
+   "generated_at": "2026-12-10T19:35:00Z",
+   "keys": [
+    "schema",
+    "generated_at",
+    "rule_ar",
+    "items"
+   ],
+   "bytes": 19542,
+   "note": null
+  },
+  {
+   "path": "empire-app/data/construction/rating-systems.json",
+   "schema": "empire.construction.rating_systems/1",
+   "generated_at": null,
+   "keys": [
+    "schema",
+    "title_ar",
+    "note_ar",
+    "source",
+    "state_legend",
+    "state_note_ar",
+    "counts",
+    "groups",
+    "systems",
+    "summary_table_ar",
+    "gaps_index",
+    "documents_read"
+   ],
+   "bytes": 159889,
+   "note": "مكتبة مرجعية لأنظمة تقييم المباني وشهاداتها ولأنظمة تقييم التلوث البيئي، لكل نظام فئاته وأوزانه ومستوياته ومصدره. كل رقم هنا من مستند اتفتح فعلاً، واللي ماتقراش"
+  },
+  {
+   "path": "empire-app/data/construction/render-workflow.json",
+   "schema": "empire.construction.render/1",
+   "generated_at": "2026-12-10T17:02:45Z",
+   "keys": [
+    "schema",
+    "generated_at",
+    "state",
+    "items"
+   ],
+   "bytes": 1770,
+   "note": null
+  },
+  {
+   "path": "empire-app/data/construction/sustainability.json",
+   "schema": "empire.construction.sustainability/1",
+   "generated_at": null,
+   "keys": [
+    "schema",
+    "title_ar",
+    "note_ar",
+    "source",
+    "state_legend",
+    "state_derived_note_ar",
+    "counts",
+    "units",
+    "departments",
+    "suppliers",
+    "targets",
+    "pending"
+   ],
+   "bytes": 30506,
+   "note": "24 قسم استدامة في 6 وحدات، 10 موردي EPD بلينكاتهم، 17 قيمة رقمية بمصدرها، و6 بنود محتاجة قرار. الأرقام والوسوم منقولة كما وردت في وثيقة التأسيس — مفيش رقم اتصلّ"
+  },
+  {
+   "path": "empire-app/data/design-bases.json",
+   "schema": null,
+   "generated_at": "2026-12-11T07:07:05.693Z",
+   "keys": [
+    "schema_version",
+    "generated_at",
+    "note",
+    "editions",
+    "summary",
+    "building_types"
+   ],
+   "bytes": 229343,
+   "note": "كل قيمة في هذا الملف مقروءة من نسخة الكود المرفقة بالمرجعية، ومصدرها نص البند لا استنتاج. status: مقروء = قرأت نص البند، عنوان = الكود والبند مؤكدان والنص لم يُ"
+  },
+  {
+   "path": "empire-app/data/design-basis-keys.json",
+   "schema": "empire.construction.designbasis-keys/1",
+   "generated_at": "2026-12-11T07:05:42Z",
+   "keys": [
+    "schema",
+    "generated_at",
+    "purpose_ar",
+    "sections_ar",
+    "types_ar",
+    "counts",
+    "keys"
+   ],
+   "bytes": 25767,
+   "note": null
+  },
+  {
+   "path": "empire-app/data/display-shape.json",
+   "schema": "empire.shape/1",
+   "generated_at": "2026-12-10T09:32:00+02:00",
+   "keys": [
+    "schema",
+    "generated_at",
+    "note_ar",
+    "blogs"
+   ],
+   "bytes": 10483,
+   "note": "شكل العرض لكل مدونة. file_shape و file_marker مقروءين من الصفحة المخدومة لكل مدونة. request بيتكتب من طلب المستخدم، و result بيتكتب من خط النشر بعد التطبيق والت"
+  },
+  {
+   "path": "empire-app/data/earnings-415645e604afb7e40e1dbc609bf154bf.json",
+   "schema": "empire.earnings-public/1",
+   "generated_at": "2026-12-12T07:18:44+02:00",
+   "keys": [
+    "schema",
+    "generated_at",
+    "note_ar",
+    "accounts",
+    "channels_source",
+    "channels_generated_at"
+   ],
+   "bytes": 10923,
+   "note": "صفوف حسابات الأرباح وقنوات يوتيوب: الاسم والمنصة والحالة وتاريخ آخر قراءة وهل رقم الأرباح متاح. مفيش أي مبلغ ولا عملة ولا توكن ولا إيميل في الملف — المبالغ مش ب"
+  },
+  {
+   "path": "empire-app/data/engineering-encyclopedia.json",
+   "schema": "empire.standards-encyclopedia/4",
+   "generated_at": "2026-12-11T14:50:09+02:00",
+   "keys": [
+    "schema",
+    "generated_at",
+    "taxonomy",
+    "note_ar",
+    "warning_summary_ar",
+    "counts",
+    "sections"
+   ],
+   "bytes": 98276,
+   "note": "الموسوعة متقسمة على الكود وطبعته، وتحت كل كود أبوابه. كل بند عليه وسم نوعه: نص الكود، أو قيمة من جدول، أو تلخيص. التلخيص صياغة من النظام وليس نص الكود."
+  },
+  {
+   "path": "empire-app/data/evolution-systems.json",
+   "schema": "empire.evolution.systems/1",
+   "generated_at": "2026-12-11T07:18:44Z",
+   "keys": [
+    "schema",
+    "generated_at",
+    "note_ar",
+    "sources",
+    "counts",
+    "systems"
+   ],
+   "bytes": 15755,
+   "note": "لكل نظام: حالته ورقمه الحالي ووقت قراءته، وآخر تطوير مسجّل في دورات منظومة التطوير (بمطابقة اسم النظام في نص الدورة)، والخطوة الجاية. اللي مالهاش مصدر بيظهر «لم"
+  },
+  {
+   "path": "empire-app/data/evolution.json",
+   "schema": null,
+   "generated_at": "2026-12-12T11:55:26+02:00",
+   "keys": [
+    "generated_at",
+    "running",
+    "last_run_at",
+    "cycles",
+    "flag_cleared_at",
+    "flag_cleared_note_ar",
+    "guard"
+   ],
+   "bytes": 19666,
+   "note": null
+  },
+  {
+   "path": "empire-app/data/field-demand.json",
+   "schema": "empire.field-demand/1",
+   "generated_at": "2026-12-12T18:07:00Z",
+   "keys": [
+    "schema",
+    "generated_at",
+    "read_at_local",
+    "note",
+    "endpoint",
+    "windows",
+    "control",
+    "fields",
+    "ranking_content_decisions",
+    "ranking_note",
+    "new_property_queue",
+    "perishability"
+   ],
+   "bytes": 18206,
+   "note": "Demand is Arabic Wikipedia pageview interest for the named articles, divided by the control article 'مصر' and multiplied by 1000, so fields and languages compar"
+  },
+  {
+   "path": "empire-app/data/landscape.json",
+   "schema": "empire.landscape/1",
+   "generated_at": "2026-12-12T11:40:00+02:00",
+   "keys": [
+    "schema",
+    "generated_at",
+    "title_ar",
+    "title_en",
+    "rule_ar",
+    "source_spec",
+    "status_legend",
+    "items",
+    "counts",
+    "companions"
+   ],
+   "bytes": 119280,
+   "note": null
+  },
+  {
+   "path": "empire-app/data/landscape/assets.json",
+   "schema": "empire.landscape.assets/1",
+   "generated_at": null,
+   "keys": [
+    "schema",
+    "rule_ar",
+    "libraries",
+    "sources",
+    "assets"
+   ],
+   "bytes": 4426,
+   "note": null
+  },
+  {
+   "path": "empire-app/data/landscape/plants.json",
+   "schema": "empire.landscape.plants/1",
+   "generated_at": null,
+   "keys": [
+    "schema",
+    "rule_ar",
+    "card_fields",
+    "plants"
+   ],
+   "bytes": 2173,
+   "note": null
+  },
+  {
+   "path": "empire-app/data/landscape/standards.json",
+   "schema": "empire.landscape.standards/1",
+   "generated_at": null,
+   "keys": [
+    "schema",
+    "rule_ar",
+    "standards"
+   ],
+   "bytes": 3119,
+   "note": null
+  },
+  {
+   "path": "empire-app/data/landscape/villa-garden.json",
+   "schema": "empire.landscape.project/1",
+   "generated_at": null,
+   "keys": [
+    "schema",
+    "id",
+    "name_ar",
+    "name_en",
+    "status",
+    "project_type_ar",
+    "note_ar",
+    "site",
+    "zones",
+    "elements",
+    "stages",
+    "maintenance"
+   ],
+   "bytes": 18382,
+   "note": "أول مشروع تدريبي منفّذ. الغرض منه إنه يمر على الـ30 مرحلة كلها ويبان فيه اللي عندنا واللي ناقص، مش إنه يبان مكتمل."
+  },
+  {
+   "path": "empire-app/data/languages.json",
+   "schema": "empire.languages/1",
+   "generated_at": "2026-12-10T08:27:29+02:00",
+   "keys": [
+    "schema",
+    "generated_at",
+    "feed",
+    "note_ar",
+    "count",
+    "languages",
+    "translation"
+   ],
+   "bytes": 2041,
+   "note": "عدّ حقيقي من فيد كل مدونة (openSearch$totalResults) وقت القراءة، و«آخر نشر» هو تاريخ أحدث بوست منشور في اللغة. اللغة بتتحدد من لغة عناوين البوستات المنشورة نفسه"
+  },
+  {
+   "path": "empire-app/data/money-accounts.json",
+   "schema": "empire.money-accounts/1",
+   "generated_at": "2026-12-09T17:00:42+02:00",
+   "keys": [
+    "schema",
+    "generated_at",
+    "source",
+    "note_ar",
+    "accounts"
+   ],
+   "bytes": 4455,
+   "note": "صفوف حسابات الأموال: الاسم والموقع والحالة وتاريخ آخر تحديث فقط. مفيش أرصدة ولا مبالغ ولا توكنات ولا إيميلات ولا أرقام حسابات. الأرصدة الحية بتيجي من السيرفر لم"
+  },
+  {
+   "path": "empire-app/data/numbers-history.json",
+   "schema": "empire.numbers-history/1",
+   "generated_at": null,
+   "keys": [
+    "schema",
+    "note_ar",
+    "days",
+    "updated_at"
+   ],
+   "bytes": 3459,
+   "note": "لقطة واحدة في اليوم لأرقام القنوات العامة، عشان الرسم البياني يبقى من قراءات حقيقية مش من تقدير."
+  },
+  {
+   "path": "empire-app/data/plan-83498b2b.json",
+   "schema": "empire.plan/1",
+   "generated_at": "2026-12-08T20:30:00Z",
+   "keys": [
+    "schema",
+    "title_ar",
+    "generated_at",
+    "owner",
+    "read_note_ar",
+    "fields",
+    "route",
+    "stages",
+    "counts"
+   ],
+   "bytes": 15479,
+   "note": null
+  },
+  {
+   "path": "empire-app/data/plan.json",
+   "schema": "empire.plan/5",
+   "generated_at": "2026-12-12T06:03:25Z",
+   "keys": [
+    "schema",
+    "generated_at",
+    "source",
+    "states_legend",
+    "start",
+    "chain",
+    "stages",
+    "plans",
+    "plans_extra",
+    "products",
+    "promo",
+    "ai"
+   ],
+   "bytes": 102601,
+   "note": null
+  },
+  {
+   "path": "empire-app/data/product-quality-scan.json",
+   "schema": "empire.product-quality-scan/1",
+   "generated_at": "2026-12-10T14:30:29+02:00",
+   "keys": [
+    "schema",
+    "generated_at",
+    "count",
+    "counts",
+    "rule_ar",
+    "link_note_ar",
+    "passed",
+    "items"
+   ],
+   "bytes": 19497,
+   "note": null
+  },
+  {
+   "path": "empire-app/data/products.json",
+   "schema": "empire.products/1",
+   "generated_at": "2026-12-11T08:23:11+02:00",
+   "keys": [
+    "schema",
+    "generated_at",
+    "feed",
+    "note_ar",
+    "fx",
+    "counts",
+    "products",
+    "hour_suggestion",
+    "ranking",
+    "selection_rule_ar",
+    "shipping_reference",
+    "production_plan"
+   ],
+   "bytes": 406348,
+   "note": "جرد منتجات مصنعة/قابلة للتصنيع تنفع تتباع من مصر. كل رقم معاه رابطه ووقت قراءته. أي رقم مفيش له مصدر مقروء = null وسببه في gaps، والتطبيق يعرضه «غير متاح». البح"
+  },
+  {
+   "path": "empire-app/data/property-field-map.json",
+   "schema": "empire.property-field-map/1",
+   "generated_at": "2026-12-12T18:22:00Z",
+   "keys": [
+    "schema",
+    "generated_at",
+    "read_at_local",
+    "sources",
+    "field_to_property",
+    "property_to_field",
+    "fold_candidates",
+    "headline_reassignment",
+    "caveat",
+    "unmeasured"
+   ],
+   "bytes": 4052,
+   "note": null
+  },
+  {
+   "path": "empire-app/data/property-publications.json",
+   "schema": "empire.property-publications/1",
+   "generated_at": "2026-12-12T13:07:49+02:00",
+   "keys": [
+    "schema",
+    "generated_at",
+    "note_ar",
+    "rows"
+   ],
+   "bytes": 10167,
+   "note": "عدد الصفحات والمقالات لكل مدونة، مقروء من فيد Blogger العام. الصف اللي فيده ما اتقراش بيقول كده، مش صفر."
+  },
+  {
+   "path": "empire-app/data/q-96d876d33df4a5694f901ea85c172fdf/queue-blogs.json",
+   "schema": "empire.queue/1",
+   "generated_at": "2026-12-12T07:13:39+02:00",
+   "keys": [
+    "schema",
+    "generated_at",
+    "stale_after_minutes",
+    "note",
+    "accounts",
+    "platforms",
+    "read_from"
+   ],
+   "bytes": 11804,
+   "note": "last posts refreshed from the posts feed at 2026-12-12T07:13:39+02:00. next slots are carried over from the last queue read and are not re-derived here."
+  },
+  {
+   "path": "empire-app/data/q-96d876d33df4a5694f901ea85c172fdf/queue-facebook.json",
+   "schema": "empire.queue/1",
+   "generated_at": "2026-12-09T22:14:03+02:00",
+   "keys": [
+    "schema",
+    "generated_at",
+    "stale_after_minutes",
+    "note",
+    "accounts",
+    "platforms"
+   ],
+   "bytes": 10417,
+   "note": null
+  },
+  {
+   "path": "empire-app/data/q-96d876d33df4a5694f901ea85c172fdf/queue-manual.json",
+   "schema": "empire.queue/1",
+   "generated_at": "2026-12-09T11:35:38+02:00",
+   "keys": [
+    "schema",
+    "generated_at",
+    "stale_after_minutes",
+    "note",
+    "accounts",
+    "platforms",
+    "rows"
+   ],
+   "bytes": 11778,
+   "note": "طابور النشر اليدوي: ريديت وميديام وجيت هاب (ورامبل لما يوتيوب يرفض)."
+  },
+  {
+   "path": "empire-app/data/q-96d876d33df4a5694f901ea85c172fdf/queue-social.json",
+   "schema": "empire.queue/1",
+   "generated_at": "2026-12-10T16:35:00+02:00",
+   "keys": [
+    "schema",
+    "generated_at",
+    "stale_after_minutes",
+    "note",
+    "accounts",
+    "platforms"
+   ],
+   "bytes": 19413,
+   "note": "حالة 10 ديسمبر 16:30. اللي اتنشر النهاردة: تليجرام 6 بوستات (آخرهم الجيف 57 الساعة 14:37) · ثريدز 3 بوستات + 15 رد · بلوسكاي بوستين (بوست اليوم + لينك ريل فيسبو"
+  },
+  {
+   "path": "empire-app/data/q-96d876d33df4a5694f901ea85c172fdf/queue-youtube.json",
+   "schema": "empire.queue/1",
+   "generated_at": "2026-12-10T03:21:00+02:00",
+   "keys": [
+    "schema",
+    "generated_at",
+    "stale_after_minutes",
+    "note",
+    "accounts",
+    "platforms"
+   ],
+   "bytes": 23696,
+   "note": "أُعيد بناء الشارد 2026-12-10 03:21 (+02:00): 21 فيديو اترفعوا النهاردة على 6 قنوات. الجديد: ae-hanoi-pavement على هندسة وعمارة (063tlF5Xwh8)، ub-sea-salt (xbJka"
+  },
+  {
+   "path": "empire-app/data/quality-gate.json",
+   "schema": null,
+   "generated_at": "2026-12-10T15:05:50+0200",
+   "keys": [
+    "generated_at",
+    "rules_total",
+    "rules_verified",
+    "corpus_size",
+    "today",
+    "last_run_at",
+    "blocked",
+    "state",
+    "state_reason"
+   ],
+   "bytes": 1857,
+   "note": null
+  },
+  {
+   "path": "empire-app/data/rejected-products.json",
+   "schema": "empire.rejected/1",
+   "generated_at": "2026-12-10T14:29:23+02:00",
+   "keys": [
+    "schema",
+    "generated_at",
+    "note_ar",
+    "rule_ar",
+    "items"
+   ],
+   "bytes": 1244,
+   "note": "منتجات اترفضت بعد فحص الجودة — عشان محدش يرجعلها بعد شهر. كل بند معاه السبب والمصدر."
+  },
+  {
+   "path": "empire-app/data/requests-8b1f2c6d9e4a7053.json",
+   "schema": 1,
+   "generated_at": null,
+   "keys": [
+    "schema",
+    "note",
+    "updated_at",
+    "requests"
+   ],
+   "bytes": 190,
+   "note": "حالات طلبات المساعد: المعرّف والحالة فقط، بلا نص الطلب."
+  },
+  {
+   "path": "empire-app/data/series.json",
+   "schema": null,
+   "generated_at": null,
+   "keys": [
+    "note",
+    "series"
+   ],
+   "bytes": 3318,
+   "note": "سجل السلاسل: كل سلسلة ليها أجزاء مرقّمة، ولكل جزء مقال + فيديو. الصفحة بتتبني بـ empire-app/tools/series_page.py من الملف ده."
+  },
+  {
+   "path": "empire-app/data/sitemap-counts.json",
+   "schema": "empire.sitemap-counts/1",
+   "generated_at": null,
+   "keys": [
+    "schema",
+    "at",
+    "note_ar",
+    "total_entries",
+    "unique",
+    "sitemaps"
+   ],
+   "bytes": 1620,
+   "note": "عدد الروابط في كل خريطة، مفيش تكرار بين الخرايط. الجذر بيحتوي بس الصفحات اللي مش في أي خريطة قسم. gen_sitemap.py بيحسب التغطية قبل الكتابة."
+  },
+  {
+   "path": "empire-app/data/staging.json",
+   "schema": null,
+   "generated_at": "2026-12-11T11:38:00+02:00",
+   "keys": [
+    "generated_at",
+    "generated_by",
+    "note",
+    "rows"
+   ],
+   "bytes": 25675,
+   "note": "Self-contained: body_markdown holds the full text for each platform row. No file paths to resolve."
+  },
+  {
+   "path": "empire-app/data/system-next-steps.json",
+   "schema": "empire.system.next-steps/1",
+   "generated_at": "2026-12-12T02:56:00+02:00",
+   "keys": [
+    "schema",
+    "generated_at",
+    "note_ar",
+    "source",
+    "count",
+    "steps"
+   ],
+   "bytes": 7757,
+   "note": "لكل نظام: الخطوة الجاية بسطر واحد، وسببها برقم من قراءة حقيقية، وتاريخ القرار. الأنظمة اللي مالهاش خطوة معروفة مش مكتوبة هنا بدل ما تتكتب «متابعة»."
+  },
+  {
+   "path": "empire-app/data/trends-executed.json",
+   "schema": null,
+   "generated_at": null,
+   "keys": [
+    "executed",
+    "superseded_by",
+    "superseded_note"
+   ],
+   "bytes": 26147,
+   "note": null
+  },
+  {
+   "path": "empire-app/data/trends-log.json",
+   "schema": null,
+   "generated_at": "2026-12-12T11:14:13Z",
+   "keys": [
+    "generated_at",
+    "note",
+    "entries"
+   ],
+   "bytes": 50268,
+   "note": "every suggestion the engine handed over, whether production ran it, and what the numbers said 48 hours later. A suggestion is matched to a post by its own topic"
+  },
+  {
+   "path": "empire-app/data/trends.json",
+   "schema": null,
+   "generated_at": "2026-12-12T11:14:13Z",
+   "keys": [
+    "generated_at",
+    "note",
+    "feed",
+    "log",
+    "engine",
+    "suggestion",
+    "batch",
+    "batch_count",
+    "suggestions",
+    "backlog_queue",
+    "backlog_measured",
+    "backlog_note"
+   ],
+   "bytes": 265992,
+   "note": "one suggestion for the next hour and the rows behind it. Every number carries its endpoint and the time it was fetched. A row with no Arabic headline, or whose "
+  },
+  {
+   "path": "empire-app/data/verification-dates.json",
+   "schema": "empire.verification-dates/1",
+   "generated_at": null,
+   "keys": [
+    "schema",
+    "note_ar",
+    "links_verified_at",
+    "youtube_thresholds_checked_at",
+    "ads_state_estimated_at"
+   ],
+   "bytes": 590,
+   "note": "تواريخ تحقق مسجّلة: آخر مرة اتحقق فيها من الروابط وشروط ربح يوتيوب وحالة الإعلانات. دي تواريخ تحقق فعلية، مش وقت قراءة حي — والتطبيق بيعرضها على إنها تاريخ تحقق"
+  },
+  {
+   "path": "empire-app/data/vision-strategy.json",
+   "schema": "empire.vision/1",
+   "generated_at": "2026-12-11T19:51:52+02:00",
+   "keys": [
+    "schema",
+    "generated_at",
+    "source_file",
+    "note_ar",
+    "merge_note_ar",
+    "counts",
+    "parts",
+    "sections"
+   ],
+   "bytes": 518425,
+   "note": "الرؤية والاستراتيجية: بنود من محادثات محمد عن نموذج العمل والتنظيم. مش مرجع فني، ومصدرها محادثة مش كود ولا معيار — عشان كده هي هنا مش في الموسوعة. ودُمج فيها دل"
+  },
+  {
+   "path": "empire-app/ops/pending-actions.json",
+   "schema": "empire.ops.pending/1",
+   "generated_at": null,
+   "keys": [
+    "schema",
+    "note_ar",
+    "items",
+    "updated_at"
+   ],
+   "bytes": 1362,
+   "note": "أعمال مؤجلة بحالة واضحة: إيه اللي مستني إيه. مفيش أرقام حساب هنا."
+  },
+  {
+   "path": "empire-app/ops/release-gates.json",
+   "schema": "empire.ops.release-gates/1",
+   "generated_at": null,
+   "keys": [
+    "schema",
+    "note_ar",
+    "owner",
+    "gates",
+    "added_at"
+   ],
+   "bytes": 2138,
+   "note": "بوابات الإصدار: كل واحدة اتقفلت بعد عيب حصل فعلًا، وكل واحدة متجرّبة بحالة رفض حقيقية. أي رفع APK أو مانيفست لازم يعدّي التلاتة."
+  },
+  {
+   "path": "empire-app/ops/trends-executed.json",
+   "schema": null,
+   "generated_at": null,
+   "keys": [
+    "executed"
+   ],
+   "bytes": 32648,
+   "note": null
+  },
+  {
+   "path": "empire-app/pol/adloader_auth.json",
+   "schema": null,
+   "generated_at": null,
+   "keys": [
+    "_root"
+   ],
+   "bytes": 501,
+   "note": null
+  },
+  {
+   "path": "empire-app/status/7-plan4-packages.json",
+   "schema": "empire.plan4.packages/1",
+   "generated_at": null,
+   "keys": [
+    "schema",
+    "updated_at",
+    "note",
+    "order_from",
+    "packages",
+    "pricing",
+    "studio"
+   ],
+   "bytes": 12065,
+   "note": "بيانات فقط: سلم الباقات ومحتوى كل باقة وسعرها ومدتها وما يحتاجه العميل وما لا يشمله، كما أقرّها هو في 8 ديسمبر 2026. الأسعار بالدولار على أساس مبنى 200 م2 ويوم "
+  },
+  {
+   "path": "empire-app/status/balances-money.json",
+   "schema": "empire.balances/1",
+   "generated_at": null,
+   "keys": [
+    "schema",
+    "generated_at",
+    "attempted_at",
+    "note_ar",
+    "sites"
+   ],
+   "bytes": 355,
+   "note": "أرصدة خط المصاري. لكل موقع الرصيد والعملة وحد السحب وتاريخ آخر قراءة، واللي مش مقروء باسمه وسببه. مفيش أصفار مكان المجهول."
+  },
+  {
+   "path": "empire-app/status/dev-plan.json",
+   "schema": "empire.devplan/1",
+   "generated_at": "2026-12-10T08:57:19Z",
+   "keys": [
+    "schema",
+    "generated_at",
+    "sources",
+    "rule_ar",
+    "counts",
+    "items"
+   ],
+   "bytes": 8992,
+   "note": null
+  },
+  {
+   "path": "empire-app/status/plan2-profiles.json",
+   "schema": "empire.plan2.profiles/1",
+   "generated_at": null,
+   "keys": [
+    "schema",
+    "updated_at",
+    "note",
+    "observed_shape",
+    "profiles"
+   ],
+   "bytes": 3148,
+   "note": "روابط الملفات العامة لكل منصة في خطة 2. هذا ملف بيانات: يتضاف إليه سطر لكل منصة من غير أي تغيير في الكود. السكربت يقرأ كل رابط كل ساعة ويكتب ما قرأه فعلا. ولو ح"
+  },
+  {
+   "path": "empire-app/status/plan2.json",
+   "schema": "empire.plan2/1",
+   "generated_at": "2026-12-12T11:07:39Z",
+   "keys": [
+    "schema",
+    "plan",
+    "generated_at",
+    "refresh_seconds",
+    "registry_read",
+    "profiles_registered",
+    "stages"
+   ],
+   "bytes": 4253,
+   "note": null
+  },
+  {
+   "path": "empire-app/status/plan3-programs.json",
+   "schema": "empire.plan3.programs/1",
+   "generated_at": null,
+   "keys": [
+    "schema",
+    "updated_at",
+    "note",
+    "rate_shape",
+    "placements_shape",
+    "programs",
+    "placements",
+    "rate_checked",
+    "rate_checked_note",
+    "min_payout",
+    "min_payout_shape",
+    "next_development"
+   ],
+   "bytes": 6114,
+   "note": "بيانات فقط: نسبة كل برنامج كما هي مطبوعة على صفحته، وتاريخ قراءتها. السطر اللي مش متقرأ يفضل null ويظهر غير متاح. ولا رقم بيتكتب من عندنا."
+  },
+  {
+   "path": "empire-app/status/plan4-packages.json",
+   "schema": "empire.plan4.packages/1",
+   "generated_at": null,
+   "keys": [
+    "schema",
+    "updated_at",
+    "note",
+    "order_from",
+    "packages",
+    "pricing",
+    "studio"
+   ],
+   "bytes": 12066,
+   "note": "بيانات فقط: سلم الباقات ومحتوى كل باقة وسعرها ومدتها وما يحتاجه العميل وما لا يشمله، كما أقرّها هو في 8 ديسمبر 2026. الأسعار بالدولار على أساس مبنى 200 م2 ويوم "
+  },
+  {
+   "path": "empire-app/status/plan4.json",
+   "schema": "empire.plan4/1",
+   "generated_at": "2026-12-08T08:09:39Z",
+   "keys": [
+    "schema",
+    "generated_at",
+    "refresh_seconds",
+    "ladder_from",
+    "summary",
+    "packages",
+    "offered_now",
+    "note_ar"
+   ],
+   "bytes": 4811,
+   "note": "السلم جاي من كلامه. المحتوى والسعر وصفحة العرض بيانات في plan4-packages.json، فتتكتب هناك وتظهر هنا من غير أي تغيير في الكود. واللي مش مكتوب يظهر غير متاح."
+  },
+  {
+   "path": "empire-app/status/register.json",
+   "schema": "empire.register.public/1",
+   "generated_at": "2026-12-09T01:56:12+00:00",
+   "keys": [
+    "schema",
+    "register_generation",
+    "generated_at",
+    "counts",
+    "note_ar",
+    "accounts"
+   ],
+   "bytes": 530,
+   "note": "أرقام السجل بس: عدد الحسابات وتوزيعها على الحالات. مفيش أسماء ولا دومينات ولا أسباب ولا لينكات داخلية، وقائمة الحسابات مش في التطبيق ولا في الملف."
+  },
+  {
+   "path": "empire-app/status/stages.json",
+   "schema": "empire.stages/1",
+   "generated_at": "2026-12-12T11:07:29Z",
+   "keys": [
+    "schema",
+    "generated_at",
+    "refresh_seconds",
+    "production_source",
+    "stages",
+    "notes"
+   ],
+   "bytes": 13936,
+   "note": null
+  }
+ ]
+}
