@@ -140,4 +140,61 @@ PY
 python3 "$TOOLS/feed-rows.py" "$DATA" "$DATA/feed_rows.json" "$MAX_ROWS"
 python3 "$TOOLS/trend-app.py" "$DATA" "$OUT/trends.json" "$LEDGER" "$OUT/trends-log.json" "$OUT/trends/production.json"
 
-echo "built: $OUT/trends.json, $OUT/trends-log.json, $OUT/trends/production.json, $OUT/trends/queue-export.json"
+# The four artifacts, asserted rather than announced. Until 2026-12-13 this line was an echo that named
+# four paths and checked none of them, so a build that wrote nothing read as a build. Each file must
+# exist, be non-empty, parse, and carry a stamp no older than the payload it was built from.
+python3 - "$DATA/latest.json" "$OUT/trends.json" "$OUT/trends-log.json" "$OUT/trends/production.json" "$OUT/trends/queue-export.json" <<'PY'
+import datetime, json, os, sys
+payload_path, paths = sys.argv[1], sys.argv[2:]
+
+def age_s(ts):
+    t = datetime.datetime.fromisoformat(str(ts).replace("Z", "+00:00"))
+    if t.tzinfo is None:
+        t = t.replace(tzinfo=datetime.timezone.utc)
+    return (datetime.datetime.now(datetime.timezone.utc) - t).total_seconds()
+
+def stamp(d):
+    if not isinstance(d, dict):
+        return None
+    for k in ("generated_at", "source_payload_generated_at"):
+        if d.get(k):
+            return str(d[k])
+    return None
+
+payload_stamp = json.load(open(payload_path)).get("generated_at")
+bad = []
+for path in paths:
+    if not os.path.exists(path):
+        bad.append("%s: missing" % path)
+        continue
+    size = os.path.getsize(path)
+    if size == 0:
+        bad.append("%s: empty (0 bytes)" % path)
+        continue
+    try:
+        with open(path) as f:
+            d = json.load(f)
+    except Exception as exc:
+        bad.append("%s: not valid JSON (%s, %d bytes)" % (path, type(exc).__name__, size))
+        continue
+    ts = stamp(d)
+    if not ts:
+        bad.append("%s: no generated_at stamp" % path)
+        continue
+    if payload_stamp:
+        try:
+            behind = age_s(ts) - age_s(payload_stamp)
+        except Exception:
+            bad.append("%s: unreadable generated_at %r" % (path, ts))
+            continue
+        if behind > 60:
+            bad.append("%s: generated_at %s is %.0f s older than the payload it was built from (%s)"
+                       % (path, ts, behind, payload_stamp))
+            continue
+    print("artifact ok: %s (%d bytes, generated_at %s)" % (path, size, ts))
+if bad:
+    for b in bad:
+        print("::error::build output %s" % b)
+    sys.exit(1)
+print("all four artifacts exist, parse, and carry a stamp no older than the payload")
+PY
