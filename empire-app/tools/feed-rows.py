@@ -118,6 +118,9 @@ def build(data_dir, out_path, max_items=200, max_age_hours=36):
             if key is not None:
                 groups[key]["outlets"].append((s.get("id"), link))
                 continue
+            # every new story needs its own key. The first version left key None and every unmatched
+            # story overwrote the same slot, so 199 of 200 rows never got an outlet count at all.
+            key = "story-%d" % len(groups)
             seen[k] = True
             kept += 1
             _row = {

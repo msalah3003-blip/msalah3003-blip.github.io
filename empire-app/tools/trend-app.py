@@ -255,7 +255,25 @@ rows = demand.get("rows") or []
 # age, and every existing gate judges them like any other row.
 _FEED_ROWS = (load("feed_rows.json") or {}).get("rows") or []
 if _FEED_ROWS:
-    rows = list(rows) + list(_FEED_ROWS)
+    # 2026-12-13: a feed row never passes through the engine-item normalisation above, so the fields
+    # the rest of this file reads have to be set here. Without this the row reaches the gate with no
+    # "eligible" and no property_fit and is dropped before feed_validity is ever asked - a gate that
+    # refuses everything is the same defect as a gate that admits everything, only quieter.
+    _fr = []
+    for _r in _FEED_ROWS:
+        _fit = _r.get("fit") or {}
+        _r["property_fit"] = (True if _fit.get("verdict") == "property" else
+                              (False if _fit.get("verdict") else None))
+        _r["property_fit_verdict"] = _fit.get("verdict")
+        _r["property_fit_route"] = _fit.get("route_to")
+        _r["property_fit_basis"] = _fit.get("verdict_basis") or _fit.get("basis")
+        # a feed row has a page and an outlet count, not a measured video: it never ranks as news
+        _r["rank_eligible"] = False
+        _r["eligible"] = False   # feed_validity decides below; this is only the default
+        if _r.get("age_days") is None and _r.get("event_age_hours") is not None:
+            _r["age_days"] = round(_r["event_age_hours"] / 24.0, 2)
+        _fr.append(_r)
+    rows = list(rows) + _fr
 
 
 def topic_id(topic):
@@ -929,15 +947,24 @@ def suggestion_row(r):
         # measured on videos for the phrase itself and the page a reader opens exists. A row that is
         # eligible under neither is not published at all, so no published row ever carries a number
         # next to "eligible": false.
-        "validity_path": ("news" if r.get("rank_eligible") else
+        # 2026-12-13: the feed path is a third validity path and it is decided on this row's own
+        # fields - a page, a date, three independent outlets - so it is named first and never
+        # confused with a news row or a learning row. A row admitted here says "feed" and shows the
+        # outlet count and the outlet names beside it.
+        "validity_path": ("feed" if r.get("validity_path") == "feed" else
+                          "news" if r.get("rank_eligible") else
                           ("learning" if (wiki_validity(r) or english_validity(r)
                                           or explainer_validity(r)) else None)),
-        "validity_source": ("wiki_top" if wiki_validity(r) else
+        "validity_source": ("outlet_count" if r.get("validity_path") == "feed" else
+                            "wiki_top" if wiki_validity(r) else
                             ("english_learning" if english_validity(r) else
                              ("explainer" if explainer_validity(r) else
                               ("news_video" if r.get("rank_eligible") else None)))),
+        "outlet_count": r.get("outlet_count"),
+        "outlets": r.get("outlets"),
+        "outlet_basis": r.get("outlet_basis"),
         "eligible": bool(r.get("rank_eligible") or wiki_validity(r) or english_validity(r)
-                         or explainer_validity(r)),
+                         or explainer_validity(r) or feed_validity(r)),
         "opportunity": r.get("opportunity"),
         "attention": {"what": (r.get("attention") or {}).get("article"),
                       "views": (r.get("attention") or {}).get("views_7d"),
@@ -1051,12 +1078,21 @@ for i, r in enumerate(rows, 1):
         continue
     # and a row that is eligible under neither definition is not an option either: it leaves the list,
     # because a published row carrying a number next to "eligible": false says two things at once
-    if not s.get("eligible"):
+    # 2026-12-13: this was the third place a row had to be "eligible" to survive, and a feed row is
+    # never eligible under the engine's two paths by construction. feed_validity is its own path and
+    # is asked here too, or the feed rows die at a gate they were never meant to be measured against.
+    if not (s.get("eligible") or feed_validity(s)):
         ineligible_dropped.append({"topic": s.get("topic"), "channel": s.get("target_channel"),
-                                   "reason": (("unmeasured, not rejected: " + (s.get("unmeasured_reason") or ""))
-                                              if s.get("queue_state") == "unmeasured" else
-                                              "not eligible under either path: no video names the "
-                                              "story, and it is not a measured learning phrase")})
+                                   "validity_path": s.get("validity_path"),
+                                   "reason": (
+                                       ("feed path refused: %s independent outlet(s), %s needed, %s hours old"
+                                        % (s.get("outlet_count"), FEED_MIN_OUTLETS,
+                                           (r.get("event_age_hours") if r.get("event_age_hours") is not None else "no")))
+                                       if s.get("validity_path") == "feed" else
+                                       (("unmeasured, not rejected: " + (s.get("unmeasured_reason") or ""))
+                                        if s.get("queue_state") == "unmeasured" else
+                                        "not eligible under either path: no video names the "
+                                        "story, and it is not a measured learning phrase"))})
         continue
     b = hits(s["topic"])
     pub = already_published(s["topic"], s["target_channel"])
@@ -1322,6 +1358,12 @@ _unsure_out = [{"topic": x.get("topic"), "channel": x.get("target_channel"),
                                "titles share two words and nothing else. Check the link before writing.")}
                for x in suggestions if x.get("site_covered_unsure")]
 _feeds_read = {"ok": sorted(_FEED_CACHE), "failed": _FEED_ERRORS}
+# 2026-12-13: a feed row never passes through the engine's own decision function, so it arrives with
+# no decision and dies here - before any validity gate is asked. A row that clears feed_validity is a
+# queued row: it has a page, a date and three independent outlets, which is this path's standard.
+for _s in suggestions:
+    if not _s.get("decision") and feed_validity(_s):
+        _s["decision"] = "queued"
 free = [s for s in suggestions if s["decision"] == "queued" and not s.get("site_covered")]
 # DELIVERY, NOT RECENCY. The parent's finding, 2026-12-12: the old guard held a row back for two hours
 # and nothing more, so a row handed to the production line and never written came back a few hours later
@@ -1731,7 +1773,7 @@ if pick is None:
 
     # a row that is not eligible under its own path is dropped here, before anything is chosen or
     # published: the file says "no pick" rather than showing a number with "eligible": false on it
-    free = [s for s in free if s.get("eligible")]
+    free = [s for s in free if s.get("eligible") or feed_validity(s)]
 
     # the demand-phrase rule, checked on every row before anything is chosen
     _phrase_refused = []
