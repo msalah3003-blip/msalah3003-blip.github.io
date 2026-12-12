@@ -29,7 +29,11 @@ if abs(st - garden) > 0.05: issues.append("مجموع الشرائط %.2f ≠ %.
 beds = D["planting_schedule"]["beds"]["area"]
 if abs(beds - areas["border"]) > 0.05:
     issues.append("أحواض الزراعة %.2f ≠ منطقة الحدود %.2f" % (beds, areas["border"]))
-if abs(D["planting_schedule"]["beds"]["edge_length"] * D["planting_schedule"]["beds"]["depth"] - beds) > 0.05:
+bed = D["planting_schedule"]["beds"]
+# Old data used depth for a plan width. The public screen must not repeat that claim.
+width = bed.get("width_m")
+edge = bed.get("edge_length_m", bed.get("edge_length"))
+if width is None or edge is None or abs(edge * width - beds) > 0.05:
     issues.append("حساب الأحواض لا يساوي المساحة")
 
 # 4) الكميات في BOQ مقابل عناصر الزراعة
@@ -159,6 +163,20 @@ for f in ("title_ar","lead_ar","statements_ar","signatories_ar","requires_ar"):
     if not ack.get(f): issues.append("الإقرار ناقصه %s" % f)
 if ack.get("signatories_ar") and len(ack["signatories_ar"]) < 2:
     issues.append("الإقرار لازم يكون فيه طرفين على الأقل للتوقيع")
+
+# Never re-deploy private landscape provenance on Pages, including from a regenerated unit file.
+forbidden_unit_keys = {"source_spec", "chat_id", "chat_ids", "message_id", "message_ids", "sent_at", "source_timestamp"}
+def unit_contains_private(obj):
+    if isinstance(obj, dict):
+        return bool(forbidden_unit_keys.intersection(obj)) or any(unit_contains_private(v) for v in obj.values())
+    if isinstance(obj, list):
+        return any(unit_contains_private(v) for v in obj)
+    return False
+if unit_contains_private(U): issues.append("ملف الوحدة العام فيه مراجع محادثة خاصة.")
+if "execution" in D: issues.append("ملف التدريب العام لا يحمل حزمة التنفيذ الخاصة.")
+for row in U.get("project_coverage", []):
+    if any(str(p).startswith("detail.execution") for p in row.get("artifacts", [])):
+        issues.append("خريطة التغطية العامة تحيل إلى حزمة تنفيذ غير منشورة.")
 
 print("== ملاحظات =="); [print(" ", n) for n in notes]
 print("== مشاكل ==")
