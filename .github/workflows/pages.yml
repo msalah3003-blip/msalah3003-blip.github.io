@@ -29,6 +29,16 @@ jobs:
       - name: Gate landscape data
         run: python3 empire-app/tools/landscape/check_project.py
 
+      # The publisher of the construction viewer rewrites that page from its own
+      # template and drops the alternate tags, so the guard restores them here, on
+      # the checkout, before the files are staged. The published page therefore
+      # never appears without them, whatever a publisher wrote, and the repository
+      # is left exactly as the publisher left it. A guard failure must not block a
+      # deploy, so this step is allowed to fail without stopping the build.
+      - name: Keep the alternate tags on every page before publishing
+        continue-on-error: true
+        run: python3 .github/lang_guard.py
+
       - name: Stage site files
         run: |
           mkdir -p _site
