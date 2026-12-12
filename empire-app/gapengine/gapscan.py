@@ -22,6 +22,7 @@ Run:  python3 empire-app/gapengine/gapscan.py [--write]
 """
 
 import json
+import os
 import pathlib
 import re
 import sys
@@ -35,6 +36,8 @@ UA = "gapscan/1 (+https://msalah3003-blip.github.io)"
 CAIRO = timezone(timedelta(hours=2))
 
 HERE = pathlib.Path(__file__).resolve().parent
+sys.path.insert(0, str(HERE))
+from schedule_state import evaluate, schedule_state  # noqa: E402
 ROOT = HERE.parents[1]
 DATA = ROOT / "empire-app" / "data"
 
@@ -658,6 +661,8 @@ def main():
     streak = 1
     oldest = None
     for old in reversed(prev):
+        if old.get("trigger") in (None, "local"):
+            continue  # a run started by hand is not evidence the schedule works
         if old.get("top") == top:
             streak += 1
             oldest = old.get("at")
@@ -671,6 +676,13 @@ def main():
         t0 = parse_ts(oldest)
         if t0:
             span_h = round((datetime.now(timezone.utc) - t0).total_seconds() / 3600.0, 1)
+
+    all_runs = [parse_ts(r.get("at")) for r in prev if r.get("at")]
+    cron_runs = [parse_ts(r.get("at")) for r in prev if r.get("at") and r.get("trigger") == "schedule"]
+    sched = schedule_state(all_runs, cron_times=cron_runs)
+    sched["last_trigger"] = os.environ.get("GITHUB_EVENT_NAME", "local")
+    # what a reader would conclude right now from the payload as written
+    sched["read_now"] = evaluate(sched)
 
     act = {
         "needed": GATE_RUNS,
@@ -703,6 +715,7 @@ def main():
         },
         "external": {"trend_generated_at": ext.get("trend"),
                      "articles_published_today": (ext.get("production") or {}).get("articles_published_today")},
+        "schedule": sched,
         "dormancy": {"count": len(dorm), "items": dorm,
                      "what_ar": "عدد الأصول النايمة: قناة أو مدونة أو موقع ساكت أكتر من 3 أيام (القنوات 7). الرقم ده اللي المفروض ينزل.",
                      "instruments_stale": dorm_instruments},
@@ -725,6 +738,9 @@ def main():
     print("gaps: %d" % len(gaps))
     for g in gaps[:TOP_N]:
         print("%2d  %3d  %-28s %s" % (g["rank"], g["severity"], g["class"], g["title_ar"]))
+    print("schedule: at write %s | read now %s (last %s, due %s)"
+          % (sched["status_at_write"], sched["read_now"]["status"],
+             sched["last_success_at"], sched["expected_next_at"]))
     print("dormant: %d (top: %s)" % (len(dorm), ", ".join(i["name"] for i in dorm[:5]) or "none"))
     print("act gate: %d/%d identical" % (act["consecutive_identical"], act["needed"]))
 
@@ -733,8 +749,10 @@ def main():
 
     DATA.mkdir(parents=True, exist_ok=True)
     (DATA / "gaps.json").write_text(json.dumps(out, ensure_ascii=False, indent=1), encoding="utf-8")
-    prev.append({"at": out["generated_at"], "top": top, "gap_count": len(gaps)})
+    prev.append({"at": out["generated_at"], "top": top, "gap_count": len(gaps),
+                 "trigger": os.environ.get("GITHUB_EVENT_NAME", "local")})
     runs["runs"] = prev[-30:]
+    runs["schedule"] = sched
     runs["act_gate"] = act
     runs_path.write_text(json.dumps(runs, ensure_ascii=False, indent=1), encoding="utf-8")
     print("wrote gaps.json and gap-runs.json")
