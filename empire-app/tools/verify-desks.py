@@ -1,0 +1,149 @@
+"""The daily desk verification pass: it reads the whole list and writes it back.
+
+The hourly production run reads desks only. This pass is the other half of that rule: once a day it
+opens every entry in desks.json, records whether it answered, how many items it returned and how old
+its newest item is, and writes the file back so the next hourly run reads a list that was checked
+rather than remembered. It also names what changed: a blocked desk that answers again is recovered, a
+desk that stops answering or goes quiet is marked stale, and both are listed in the run's output.
+
+Paced on purpose: four at a time with a pause. Fetching the whole list at once earns 429s, and a
+throttled feed looks exactly like a dead one.
+
+Usage: python3 verify-desks.py <path to desks.json> [--dry-run]
+"""
+import json, re, sys, time, datetime, urllib.request
+from email.utils import parsedate_to_datetime
+
+UA = {"User-Agent": "Mozilla/5.0 (compatible; instinct-trend-engine/1.0; +https://msalah3003-blip.github.io/)"}
+STALE_AFTER_HOURS = 72
+
+
+def _get(url, timeout=15):
+    with urllib.request.urlopen(urllib.request.Request(url, headers=UA), timeout=timeout) as f:
+        return f.read().decode("utf-8", "replace")
+
+
+def _items(xml):
+    """(title, published) for RSS, Atom and RDF. dc:date is the RDF date: without it a feed that
+    answered with 145 dated items counts as zero, and a zero from a parser looks like a quiet world."""
+    out = []
+    for b in re.findall(r"<item[ >].*?</item>", xml, re.S) + re.findall(r"<entry[ >].*?</entry>", xml, re.S):
+        t = re.search(r"<title[^>]*>(?:<!\[CDATA\[)?(.*?)(?:\]\]>)?</title>", b, re.S)
+        d = (re.search(r"<pubDate>(.*?)</pubDate>", b, re.S)
+             or re.search(r"<published>(.*?)</published>", b, re.S)
+             or re.search(r"<updated>(.*?)</updated>", b, re.S)
+             or re.search(r"<dc:date>(.*?)</dc:date>", b, re.S)
+             or re.search(r"<date>(.*?)</date>", b, re.S))
+        if not t:
+            continue
+        pub = None
+        if d:
+            raw = d.group(1).strip()
+            try:
+                pub = parsedate_to_datetime(raw)
+            except Exception:
+                try:
+                    pub = datetime.datetime.fromisoformat(raw.replace("Z", "+00:00"))
+                except Exception:
+                    pub = None
+        if pub is not None and pub.tzinfo is None:
+            pub = pub.replace(tzinfo=datetime.timezone.utc)
+        out.append((re.sub(r"<[^>]+>", "", t.group(1)).strip(), pub))
+    return out
+
+
+def probe(entry, now):
+    r = {"id": entry.get("id"), "kind": entry.get("kind")}
+    try:
+        xml = _get(entry.get("endpoint") or "")
+    except Exception as e:  # noqa: BLE001
+        r.update({"http": None, "error": str(e)[:90], "status": "blocked"})
+        return r
+    r["http"] = 200
+    its = _items(xml)
+    r["items"] = len(its)
+    dated = [p for _, p in its if p is not None]
+    if dated:
+        newest = max(dated)
+        r["newest_item"] = newest.strftime("%Y-%m-%dT%H:%M:%SZ")
+        r["newest_age_hours"] = round((now - newest).total_seconds() / 3600.0, 1)
+    if not its:
+        r["status"] = "stale"
+        r["note"] = "answered 200 with zero items"
+    elif r.get("newest_age_hours") is None:
+        r["status"] = "ok"
+        r["note"] = "items carry no parseable date"
+    elif r["newest_age_hours"] > STALE_AFTER_HOURS:
+        r["status"] = "stale"
+        r["note"] = "newest item is %.0f hours old" % r["newest_age_hours"]
+    else:
+        r["status"] = "ok"
+    return r
+
+
+def main():
+    path = sys.argv[1]
+    dry = "--dry-run" in sys.argv
+    doc = json.load(open(path))
+    now = datetime.datetime.now(datetime.timezone.utc)
+    changed = {"recovered": [], "went_stale": [], "still_blocked": [], "new_blocks": []}
+    probes = []
+    entries = doc.get("desks") or []
+    for i in range(0, len(entries), 4):
+        for e in entries[i:i + 4]:
+            p = probe(e, now)
+            probes.append(p)
+            before = e.get("status")
+            after = p.get("status")
+            if before in ("blocked", "stale") and after == "ok":
+                changed["recovered"].append({"id": p["id"], "was": before, "now": after})
+            elif before == "ok" and after in ("blocked", "stale"):
+                changed["went_stale"].append({"id": p["id"], "was": before, "now": after,
+                                              "why": p.get("note") or p.get("error")})
+            elif before == "blocked" and after == "blocked":
+                changed["still_blocked"].append(p["id"])
+            elif before in (None, "unverified") and after == "blocked":
+                changed["new_blocks"].append({"id": p["id"], "why": p.get("error")})
+        time.sleep(0.5)
+    by_id = {p["id"]: p for p in probes}
+    for e in entries:
+        p = by_id.get(e.get("id")) or {}
+        e["status"] = p.get("status") or e.get("status")
+        if p.get("items") is not None:
+            e["items"] = p["items"]
+        e["newest_age_hours"] = p.get("newest_age_hours")
+        e["verified_at"] = now.strftime("%Y-%m-%dT%H:%M:%SZ")
+        if p.get("http") is None:
+            e["last_error"] = p.get("error")
+        else:
+            e.pop("last_error", None)
+        # a note a person wrote stays; the pass only adds the measurement that explains the status
+        if p.get("note") and p["status"] != "ok":
+            e["measured_note"] = p["note"]
+        elif p.get("note"):
+            e["measured_note"] = p["note"]
+    ok = [p for p in probes if p.get("status") == "ok"]
+    doc["verified_at"] = now.strftime("%Y-%m-%dT%H:%M:%SZ")
+    doc["counts"] = {
+        "ok": len(ok),
+        "blocked": len([p for p in probes if p.get("status") == "blocked"]),
+        "stale": len([p for p in probes if p.get("status") == "stale"]),
+        "desks_ok_ar": len([p for p in ok if p.get("kind") == "desk"]),
+        "aggregators": len([p for p in probes if p.get("kind") == "aggregator"]),
+        "niche": len([p for p in probes if p.get("kind") == "niche"]),
+    }
+    doc["last_pass"] = {"at": doc["verified_at"], "changed": changed}
+    if not dry:
+        with open(path + ".tmp", "w") as f:
+            json.dump(doc, f, ensure_ascii=False, indent=1)
+        import os
+        os.replace(path + ".tmp", path)
+    print(json.dumps({"at": doc["verified_at"], "entries": len(entries),
+                      "counts": doc["counts"], "changed": {k: len(v) for k, v in changed.items()}},
+                     ensure_ascii=False))
+    for k, v in changed.items():
+        if v:
+            print(" ", k, ":", v if isinstance(v, list) and len(v) < 8 else str(v)[:200])
+
+
+main()

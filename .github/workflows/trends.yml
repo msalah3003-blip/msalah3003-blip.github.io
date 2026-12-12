@@ -10,10 +10,20 @@ name: trends
 # and wrote the payload it already had, so the commit carried the previous generated_at and the feed
 # stayed 26 hours old. The engine's ceiling is CPU time now, not wall clock, and this job gives it a
 # bigger budget and a source cache so a slow network cannot eat the pass.
+#
+# 2026-12-13: this workflow now also runs the builder. Until tonight nothing did. The four artifacts
+# under empire-app/data/trends were committed by hand from a local build, which is why a fix could be
+# real and absent at the same time: the served queue-export.json was generated_at 17:27:37Z with 112
+# rows while a local build produced 114 rows with the age fields that had just been added.
 
 on:
-  schedule:
-    - cron: "17 * * * *"
+  # THE HOURLY TRIGGER IS DISABLED ON PURPOSE until one manual run has produced four artifacts that
+  # match a local build. Nothing in this repository has ever run the builder, so the first execution is
+  # watched by a person rather than discovered in the morning. To enable, uncomment these two lines.
+  # schedule:
+  #   - cron: "17 * * * *"
+  #   # the daily desk verification pass, which reads all 48 entries and writes desks.json back
+  #   - cron: "23 3 * * *"
   workflow_dispatch: {}
 
 permissions:
@@ -27,6 +37,13 @@ jobs:
   run:
     runs-on: ubuntu-latest
     timeout-minutes: 45
+    # both jobs push to main, and a manual dispatch fires both. One shared group serialises them, so the
+    # hourly job's reset to origin/main can never discard a desk-list commit that landed a moment earlier.
+    concurrency:
+      group: trends-writes
+      cancel-in-progress: false
+    # the desk verification job owns the daily cron; this job owns the hourly one and any manual run
+    if: github.event_name == 'workflow_dispatch' || github.event.schedule == '17 * * * *'
     steps:
       - name: Checkout the hub
         uses: actions/checkout@v4
@@ -63,19 +80,9 @@ jobs:
           cd .engine
           python3 arabic_run.py
 
-      - name: Publish, commit, push
-        # The hub is pushed to by several lines every few minutes, so a push can lose the race. Rebasing
-        # generated JSON is not a resolution: on 2026-12-12T22:17Z the rebase hit conflicts in
-        # latest.json, history.json and both state files and the job died with "rebase conflict" after a
-        # successful publish. The payload is the authority, so the retry throws our commit away, resets
-        # onto the hub, and publishes again from the same payload against the newer base - where the
-        # "hub already has it" guard then decides honestly whether there is anything to write.
+      - name: Publish the feed and its history
         run: |
-          set -x
-          git config user.name "trend-engine"
-          git config user.email "trend-engine@users.noreply.github.com"
-          for attempt in 1 2 3 4 5; do
-            python3 - <<'PY'
+          python3 - <<'PY'
           import json, os, shutil
           src = ".engine/data/latest.json"
           pub = "data/trends"
@@ -118,28 +125,100 @@ jobs:
           json.dump({"updated_at": runs[0]["generated_at"] if runs else None, "runs": runs},
                     open(ipath, "w"), ensure_ascii=False, indent=1)
           for f in ("topics.json", "translations.json"):
-              p2 = os.path.join(".engine/data", f)
-              if os.path.exists(p2):
-                  shutil.copyfile(p2, os.path.join(pub, "state", f))
+              p = os.path.join(".engine/data", f)
+              if os.path.exists(p):
+                  shutil.copyfile(p, os.path.join(pub, "state", f))
           print("published", new, "with", len(payload["items"]), "items")
           PY
-            git add data/trends || { echo "::error::git add failed: $(git status --porcelain | head -5)"; exit 1; }
-            if git diff --cached --quiet; then echo "nothing to publish"; exit 0; fi
-            git commit -m "trends: publish $(date -u +%Y-%m-%dT%H:%MZ)" || { echo "::error::git commit failed: $(git status --porcelain | head -5)"; exit 1; }
-            push_out=$(git push 2>&1) && {
-              git fetch -q origin main
-              if [ "$(git rev-parse HEAD)" = "$(git rev-parse origin/main)" ]; then
-                echo "pushed on attempt $attempt: HEAD is origin/main ($(git rev-parse --short HEAD))"
-                exit 0
-              fi
-              echo "::error::push reported success but HEAD ($(git rev-parse --short HEAD)) is not origin/main ($(git rev-parse --short origin/main))"
-              exit 1
-            }
-            echo "::warning::push attempt $attempt rejected: $push_out"
-            echo "push rejected on attempt $attempt: the hub moved under us, resetting onto it and republishing"
+
+      # 2026-12-13: the builder step. It assembles its own input directory and refuses to run on a
+      # stale payload, a stale desk list, or an unreadable ledger. Everything it reads is named in the
+      # script it calls, so no path here is a person's typed path.
+      - name: Build the trend artifacts
+        run: bash empire-app/tools/trends-build.sh
+
+      - name: Commit and push
+        run: |
+          set -x
+          git config user.name "one-world publisher"
+          git config user.email "publisher@users.noreply.github.com"
+          git add data/trends empire-app/data || { echo "::error::git add failed: $(git status --porcelain | head -5)"; exit 1; }
+          if git diff --cached --quiet; then echo "nothing to publish"; exit 0; fi
+          git commit -m "trends: publish $(date -u +%Y-%m-%dT%H:%MZ)" || { echo "::error::git commit failed: $(git status --porcelain | head -5)"; exit 1; }
+          # a push that reports success while leaving HEAD behind is undetectable without this check,
+          # which is how the estate lost an hour tonight (ea899ab, ab5c1c2 added it to the live file).
+          if push_out=$(git push 2>&1); then
+            echo "$push_out"
             git fetch -q origin main
-            git reset -q --hard origin/main
-            sleep 5
-          done
-          echo "::error::push rejected five times; last rejection: $push_out"
+            if [ "$(git rev-parse HEAD)" != "$(git rev-parse origin/main)" ]; then
+              echo "::error::push reported success but HEAD is not origin/main: HEAD $(git rev-parse --short HEAD), origin/main $(git rev-parse --short origin/main)"
+              exit 1
+            fi
+            echo "pushed and verified"; exit 0
+          fi
+          echo "::warning::push rejected: $push_out"
+          # A generated file must never be merged, only rebuilt. The failed run 49030133616 rejected
+          # the push and then hit a rebase conflict in four files that change on every run:
+          # data/trends/history.json, data/trends/latest.json, data/trends/state/topics.json and
+          # data/trends/state/translations.json. That is a guaranteed conflict, not an occasional one,
+          # so a retry or a rebase is not a mitigation. Discard our commit, return to the hub head, and
+          # rebuild from the same payload against the newer base.
+          echo "::warning::push rejected; rebuilding from the same payload against the hub head"
+          git fetch origin main
+          git reset --hard origin/main
+          bash empire-app/tools/trends-build.sh
+          git add data/trends empire-app/data || { echo "::error::git add failed after rebuild"; exit 1; }
+          if git diff --cached --quiet; then echo "nothing to publish after rebuild"; exit 0; fi
+          git commit -m "trends: publish $(date -u +%Y-%m-%dT%H:%MZ) (rebuilt against head)" || exit 1
+          # one rebuild, deliberately. Two rejections mean two writers disagreed twice in a row; a third
+          # and fourth attempt would hide that rather than fix it. Do not restore the five-attempt loop.
+          if push_out=$(git push 2>&1); then
+            echo "$push_out"
+            git fetch -q origin main
+            if [ "$(git rev-parse HEAD)" != "$(git rev-parse origin/main)" ]; then
+              echo "::error::push after rebuild reported success but HEAD is not origin/main"; exit 1
+            fi
+            echo "pushed and verified after rebuild"; exit 0
+          fi
+          echo "::error::push rejected twice; artifacts built but not committed. Run is red on purpose."
           exit 1
+
+  verify-desks:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    concurrency:
+      group: trends-writes
+      cancel-in-progress: false
+    # daily only: the hourly run reads desks, this pass keeps the list honest by reading all of it
+    if: github.event_name == 'workflow_dispatch' || github.event.schedule == '23 3 * * *'
+    steps:
+      - name: Checkout the hub
+        uses: actions/checkout@v4
+
+      - name: Verify every entry in the desk list and write it back
+        run: python3 empire-app/tools/verify-desks.py empire-app/tools/desks.json
+
+      - name: Commit the list
+        run: |
+          set -x
+          git config user.name "one-world publisher"
+          git config user.email "publisher@users.noreply.github.com"
+          git add empire-app/tools/desks.json
+          if git diff --cached --quiet; then echo "desk list unchanged"; exit 0; fi
+          git commit -m "trends: desk list verified $(date -u +%Y-%m-%dT%H:%MZ)" || exit 1
+          if push_out=$(git push 2>&1); then
+            echo "$push_out"
+            git fetch -q origin main
+            if [ "$(git rev-parse HEAD)" != "$(git rev-parse origin/main)" ]; then
+              echo "::error::desk list push reported success but HEAD is not origin/main"; exit 1
+            fi
+            echo "pushed and verified"; exit 0
+          fi
+          echo "::warning::desk list push rejected: $push_out"
+          # same rule: this file is generated by a pass, so rebuild rather than merge
+          git fetch origin main && git reset --hard origin/main
+          python3 empire-app/tools/verify-desks.py empire-app/tools/desks.json
+          git add empire-app/tools/desks.json
+          git diff --cached --quiet && { echo "desk list unchanged after rebuild"; exit 0; }
+          git commit -m "trends: desk list verified $(date -u +%Y-%m-%dT%H:%MZ) (rebuilt)" || exit 1
+          git push || { echo "::error::desk list built but not committed"; exit 1; }
