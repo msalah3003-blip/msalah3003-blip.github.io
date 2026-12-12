@@ -11,6 +11,9 @@ for law in d.get("laws", []):
     ex = law.get("exception_ar")
     if not ex:
         continue
+    if ex.get("closed_at"):
+        out.append("closed: %s on %s — %s" % (ex["id"], law["id"], ex.get("closed_reason_ar") or "اتقفلت"))
+        continue
     dl = datetime.datetime.strptime(ex["deadline"], "%Y-%m-%dT%H:%M:%S%z")
     left = dl - now
     if left.total_seconds() <= 0:
