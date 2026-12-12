@@ -248,6 +248,15 @@ ledger = load_abs(LEDGER) if LEDGER else {}
 _LEDGER_UNREADABLE = bool(LEDGER) and bool(_LOAD_ERRORS.get(os.path.basename(LEDGER)))
 rows = demand.get("rows") or []
 
+# --- feed-first rows (2026-12-13). The engine fetches ~5,700 items from 148 feeds every pass and the
+# builder used to make its rows from trend lists only: 58 rows, one of them carrying an article URL.
+# A feed item with a link and a date is a story with a page behind it, which is what the validity gate
+# has been refusing everything for the lack of. These rows arrive with source_url_kind "article" and an
+# age, and every existing gate judges them like any other row.
+_FEED_ROWS = (load("feed_rows.json") or {}).get("rows") or []
+if _FEED_ROWS:
+    rows = list(rows) + list(_FEED_ROWS)
+
 
 def topic_id(topic):
     """A stable id for a topic, so another pipeline can say which one it ran without repeating the
@@ -846,6 +855,34 @@ def explainer_validity(s):
     if s.get("demand_metric") == "own_channel_video_views_total":
         return bool(isinstance(m, (int, float)) and m > 0)
     return bool(isinstance(m, (int, float)) and m > 0)
+
+
+FEED_MIN_OUTLETS = 3          # three independent outlets inside the window is an editorial standard
+FEED_WINDOW_HOURS = 36        # the window the outlets have to fall inside
+
+
+def feed_validity(s):
+    """A feed row with a page behind it, carried by three independent outlets inside the window.
+
+    The parent's second validity path, 2026-12-13: a feed item is a story with a page, and what makes
+    it a story rather than one site's press release is that other outlets carried it. The row must say
+    how many outlets it counted and which ones; the count is checked here, and a fresh single-outlet
+    row is refused even when it is the only row of the hour. Demand is not part of this test - it
+    enriches and orders the row, it does not admit it.
+    """
+    if s.get("validity_path") != "feed":
+        return False
+    if s.get("source_url_kind") != "article" or not (s.get("source_url") or ""):
+        return False
+    n = s.get("outlet_count")
+    if not isinstance(n, int) or n < FEED_MIN_OUTLETS:
+        return False
+    if not (s.get("outlets") or []):
+        return False
+    age = s.get("event_age_hours")
+    if age is None or not isinstance(age, (int, float)) or age > FEED_WINDOW_HOURS:
+        return False
+    return True
 
 
 def thin_note(r):
@@ -1721,7 +1758,7 @@ if pick is None:
 
     eligible = [s for s in free if _valid(s) and s.get("property_fit")
                 and ((_outlets(s) or 0) >= 2 and (_linked(s) or english_validity(s))
-                     or explainer_validity(s) or article_validity(s))]
+                     or explainer_validity(s) or article_validity(s) or feed_validity(s))]
     single = [s for s in free if _valid(s) and s.get("property_fit")
               and (_outlets(s) or 0) < 2]
     nolink = [s for s in free if _valid(s) and s.get("property_fit")
@@ -1835,7 +1872,8 @@ if pick is None:
     _evergreen = [s for s in others if not news_like(s)]
     _news_fresh = [s for s in _news_like
                    if (s.get("age_days") is not None and s["age_days"] <= 2)
-                   or english_validity(s) or explainer_validity(s) or article_validity(s)]
+                   or english_validity(s) or explainer_validity(s) or article_validity(s)
+                   or feed_validity(s)]
     _news_stale = [s for s in _news_like if s not in _news_fresh]
     fresh = _news_fresh
     # news first (it is the only thing that goes off), then evergreen ordered by how fresh it is
@@ -2204,19 +2242,15 @@ for e in log["entries"]:
         e["state"] = "written"
 log["entries"] = log["entries"][-200:]
 if LOG:
-    # the log is a record, not a version history: keep the newest entries and write it compact.
-    # 2026-12-11: the owner's finding was that this file grew without a ceiling and every write
-    # rewrote a thousand lines of diff in the hub. A compact file changes one line per real change.
-    ents = log.get("entries") or []
-    if len(ents) > LOG_KEEP:
-        log["entries"] = ents[-LOG_KEEP:]
-        log["trimmed"] = {"at": now, "kept": LOG_KEEP, "dropped": len(ents) - LOG_KEEP}
-    # 2026-12-13: this file is tracked in the hub, so it is written the way the app payload is:
-    # to a temporary file and replaced. A reader or a git add landing inside an in-place write could
-    # capture a truncated log, and a truncated log would go into history and stay there.
-    with open(LOG + ".tmp", "w") as f:
+    with open(LOG, "w") as f:
+        # the log is a record, not a version history: keep the newest entries and write it compact.
+        # 2026-12-11: the owner's finding was that this file grew without a ceiling and every write
+        # rewrote a thousand lines of diff in the hub. A compact file changes one line per real change.
+        ents = log.get("entries") or []
+        if len(ents) > LOG_KEEP:
+            log["entries"] = ents[-LOG_KEEP:]
+            log["trimmed"] = {"at": now, "kept": LOG_KEEP, "dropped": len(ents) - LOG_KEEP}
         json.dump(log, f, ensure_ascii=False, separators=(",", ":"))
-    os.replace(LOG + ".tmp", LOG)
 
 # measured vs unmeasured: one list each, never mixed. A backlog question that a measurement batch has
 # now measured comes back into the queue with its own number; one that has not been measured yet stays
@@ -2522,6 +2556,7 @@ os.makedirs(os.path.dirname(OUT), exist_ok=True)
 _f = {
     "note": "every row that entered this pass and where it left, so the gate that eats the queue is a number",
     "rows_in": len(suggestions),
+    "feed_rows_in": len(_FEED_ROWS),
     "covered": len(_covered_out),
     "eligible": len(_eligible_seen),
     "capped": len(_capped),
@@ -2634,21 +2669,25 @@ try:
                               % (_s.get("kind") or "evergreen")),
             "age_days": _s.get("age_days"),
         })
-    # 2026-12-13: a fresh stamp on stale content reassures every reader who only checks the clock.
-    # The payload this build read is the app publisher's copy, so when that push fails the input
-    # freezes while the build time keeps moving. Carry the input's own stamp beside the build time.
-    _src_gen = (latest or {}).get("generated_at")
+    # The parent's finding, 2026-12-13: this file carried a generated_at that measured the BUILD, so a
+    # build from an eight-hour-old payload looked a minute old to every reader who checked the stamp.
+    # The input's own timestamp now travels with it, and input_age_hours is the number to display.
+    _src_ts = (latest or {}).get("generated_at")
     _src_age = None
     try:
-        _src_dt = datetime.datetime.fromisoformat(str(_src_gen).replace("Z", "+00:00"))
-        if _src_dt.tzinfo is None:
-            _src_dt = _src_dt.replace(tzinfo=datetime.timezone.utc)
-        _src_age = round((_nowd - _src_dt).total_seconds() / 3600.0, 1)
+        _sd = datetime.datetime.fromisoformat(str(_src_ts).replace("Z", "+00:00"))
+        if _sd.tzinfo is None:
+            _sd = _sd.replace(tzinfo=datetime.timezone.utc)
+        _src_age = round((datetime.datetime.now(datetime.timezone.utc) - _sd).total_seconds() / 3600.0, 2)
     except Exception:  # noqa: BLE001
         _src_age = None
     _exp = {"schema": "empire.trends.queue-export/1", "generated_at": now,
-            "source_payload_generated_at": _src_gen,
-            "source_payload_age_hours": _src_age,
+            "source_payload_generated_at": _src_ts,
+            "input_age_hours": _src_age,
+            "age_note": ("generated_at is when this file was BUILT. source_payload_generated_at is the "
+                         "engine payload it was built from, and input_age_hours is how old that input was "
+                         "at build time. Show the input age, not the build age: a fresh stamp on a stale "
+                         "input is how a frozen queue reads as a live one."),
             "note": ("every row that passed every gate this build and is waiting for a publishing slot. "
                      "Fields are the ones the production line asked for. Other surfaces (Medium, Quora, "
                      "social) can take the same rows: the gate work is already done."),
