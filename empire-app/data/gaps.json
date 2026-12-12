@@ -1,6 +1,6 @@
 {
  "schema": "empire.gaps/1",
- "generated_at": "2026-12-12T18:39:59+02:00",
+ "generated_at": "2026-12-12T18:42:12+02:00",
  "how_ar": "القراءة من الموقع المنشور نفسه (robots + الخرايط + كل صفحة) ومن ملفات البيانات المنشورة، ومقارنتها بطلبات محمد في gapengine/asks.json. مفيش تقديرات.",
  "state": {
   "site": {
@@ -42,6 +42,28 @@
   "trend_generated_at": null,
   "articles_published_today": null
  },
+ "constraints": [
+  {
+   "what": "رفع فيديو على يوتيوب",
+   "limit": "100 فيديو في اليوم لكل مشروع API",
+   "source": "https://developers.google.com/youtube/v3/determine_quota_cost"
+  },
+  {
+   "what": "بحث يوتيوب (search.list)",
+   "limit": "100 في اليوم",
+   "source": "https://developers.google.com/youtube/v3/determine_quota_cost"
+  },
+  {
+   "what": "قراءات يوتيوب (باقي النداءات)",
+   "limit": "10,000 وحدة في اليوم مشتركة بين كل الكتاب",
+   "source": "https://developers.google.com/youtube/v3/getting-started"
+  },
+  {
+   "what": "نشر جيت هاب بيدجز",
+   "limit": "10 builds في الساعة، ومش منطبق لأننا بننشر بـActions workflow",
+   "source": "https://docs.github.com/en/pages/getting-started-with-github-pages/github-pages-limits"
+  }
+ ],
  "asks_total": 15,
  "gap_count": 20,
  "by_class": {
@@ -372,7 +394,7 @@
  ],
  "act_gate": {
   "needed": 3,
-  "consecutive_identical": 2,
+  "consecutive_identical": 3,
   "span_hours": 0.0,
   "min_span_hours": 6,
   "act_allowed": false,

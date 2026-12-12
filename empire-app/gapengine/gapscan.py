@@ -38,6 +38,20 @@ HERE = pathlib.Path(__file__).resolve().parent
 ROOT = HERE.parents[1]
 DATA = ROOT / "empire-app" / "data"
 
+# Documented ceilings that cap what the estate can publish, read from the
+# providers' own pages on 2026-12-12. They are not gaps; they are the walls any
+# volume plan has to fit inside.
+CONSTRAINTS = [
+    {"what": "رفع فيديو على يوتيوب", "limit": "100 فيديو في اليوم لكل مشروع API",
+     "source": "https://developers.google.com/youtube/v3/determine_quota_cost"},
+    {"what": "بحث يوتيوب (search.list)", "limit": "100 في اليوم",
+     "source": "https://developers.google.com/youtube/v3/determine_quota_cost"},
+    {"what": "قراءات يوتيوب (باقي النداءات)", "limit": "10,000 وحدة في اليوم مشتركة بين كل الكتاب",
+     "source": "https://developers.google.com/youtube/v3/getting-started"},
+    {"what": "نشر جيت هاب بيدجز", "limit": "10 builds في الساعة، ومش منطبق لأننا بننشر بـActions workflow",
+     "source": "https://docs.github.com/en/pages/getting-started-with-github-pages/github-pages-limits"},
+]
+
 TOP_N = 10          # the list the act gate compares
 GATE_RUNS = 3       # identical runs in a row before acting is allowed
 GATE_SPAN_H = 6     # ...and the three runs must straddle at least this much time
@@ -564,6 +578,7 @@ def main():
         },
         "external": {"trend_generated_at": ext.get("trend"),
                      "articles_published_today": (ext.get("production") or {}).get("articles_published_today")},
+        "constraints": CONSTRAINTS,
         "asks_total": len(asks.get("asks", [])),
         "gap_count": len(gaps),
         "by_class": {},
