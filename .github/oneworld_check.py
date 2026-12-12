@@ -40,7 +40,7 @@ UA = ("Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 "
       "(KHTML, like Gecko) Chrome/120 Safari/537.36")
 
 
-def get(url, timeout=25, tries=3):
+def get(url, timeout=25, tries=5):
     """Blogger answers 429 when it is asked for too many pages too fast, and a
     429 is not a missing block. Back off and ask again before calling it a
     failure."""
@@ -56,7 +56,7 @@ def get(url, timeout=25, tries=3):
                 raise
         except Exception as e:
             last = e
-        time.sleep(2 * (attempt + 1))
+        time.sleep(3 * (attempt + 1))
     raise last
 
 
@@ -77,6 +77,7 @@ def first_post(html, sub):
 def main():
     failures = []
     fallbacks = []
+    throttled = []
     print("%-24s %-6s %-6s %-8s %s" % ("blog", "lang", "home", "post", "note"))
     for sub in BLOGS:
         home = "https://%s.blogspot.com/" % sub
@@ -84,6 +85,10 @@ def main():
         try:
             code, html = get(home)
         except urllib.error.HTTPError as e:
+            if e.code == 429:
+                throttled.append(sub)
+                print("%-24s %-6s %-6s %-8s %s" % (sub, "-", 429, "-", "throttled, not checked"))
+                continue
             failures.append((sub, "home HTTP %s" % e.code))
             print("%-24s %-6s %-6s %-8s %s" % (sub, "-", e.code, "-", "home does not answer"))
             continue
@@ -101,7 +106,7 @@ def main():
             fallbacks.append((sub, lang))
             note = (note + " " if note else "") + "falls back to English"
 
-        time.sleep(0.8)
+        time.sleep(1.5)
         post = first_post(html, sub)
         pstate = "-"
         if post:
@@ -125,6 +130,8 @@ def main():
     print("failures: %d" % len(failures))
     for sub, why in failures:
         print("  FAIL %s: %s" % (sub, why))
+    if throttled:
+        print("throttled by Blogger, not checked (re-run later): %s" % ", ".join(throttled))
     if fallbacks:
         print("falling back to English: %s" % ", ".join(s for s, _ in fallbacks))
     return 1 if failures else 0
