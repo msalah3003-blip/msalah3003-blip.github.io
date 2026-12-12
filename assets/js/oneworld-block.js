@@ -13,7 +13,7 @@
   if (!URL_) return;
 
   var COPY = {
-    ar: 'ONE WORLD — كل منتج بنعرضه بنقول جاي من فين ومين بيبيعه، والسعر بنقراه من صفحة المتجر نفسها. ولما تشتري من لينك عندنا ممكن ناخد عمولة من المتجر، مش منك.',
+    ar: 'عالم واحد ONE WORLD — كل منتج بنعرضه بنقول جاي من فين ومين بيبيعه، والسعر بنقراه من صفحة المتجر نفسها. ولما تشتري من لينك عندنا ممكن ناخد عمولة من المتجر، مش منك.',
     en: "ONE WORLD — every product we show says where it comes from and who sells it, and we read the price from the store's own page. When you buy through a link here, the store may pay us a commission, not you.",
     de: "ONE WORLD — Bei jedem Produkt, das wir zeigen, steht dabei, woher es kommt und wer es verkauft; den Preis lesen wir auf der Seite des Händlers selbst ab. Wenn du über einen Link hier kaufst, kann der Händler uns eine Provision zahlen, nicht du.",
     fr: "ONE WORLD — Pour chaque produit que nous présentons, nous disons d'où il vient et qui le vend, et nous lisons le prix sur la page du marchand lui-même. Si vous achetez par un lien ici, le marchand peut nous verser une commission, pas vous.",
