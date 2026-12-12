@@ -8,6 +8,9 @@
   'use strict';
 
   var URL_ = 'https://one-world.m-salah3003.workers.dev';
+  // The line inside an article explains the arrangement rather than selling,
+  // so it points at the how-it-works page; the footer line points at the site.
+  var URL_HOW = 'https://one-world.m-salah3003.workers.dev/how';
   var ID = 'ow-oneworld-block';
 
   if (!URL_) return;
@@ -90,7 +93,7 @@
     ].join(';'));
 
     var a = document.createElement('a');
-    a.href = URL_;
+    a.href = articleEnd() ? URL_HOW : URL_;
     a.textContent = text;
     a.setAttribute('rel', 'noopener');
     a.setAttribute('style', 'color:inherit;text-decoration:underline;text-underline-offset:2px');
