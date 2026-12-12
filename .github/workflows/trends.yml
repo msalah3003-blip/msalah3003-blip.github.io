@@ -1,0 +1,130 @@
+name: trends
+
+# Runs the trend engine here, in the hub, and publishes the feed into data/trends/.
+#
+# Why the hub and not trend-engine: GITHUB_TOKEN is scoped to the repository it runs in, so a workflow
+# in trend-engine can commit its own archive copy but can never write this feed. Measured 2026-12-12:
+# seven scheduled runs of trend-engine's trends.yml, all green, and this feed did not move once.
+#
+# Why it needs the ceiling it has: the run of 2026-12-12T11:12Z was cut at 720s inside the engine stage
+# and wrote the payload it already had, so the commit carried the previous generated_at and the feed
+# stayed 26 hours old. The engine's ceiling is CPU time now, not wall clock, and this job gives it a
+# bigger budget and a source cache so a slow network cannot eat the pass.
+
+on:
+  schedule:
+    - cron: "17 * * * *"
+  workflow_dispatch: {}
+
+permissions:
+  contents: write
+
+concurrency:
+  group: trends
+  cancel-in-progress: false
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - name: Checkout the hub
+        uses: actions/checkout@v4
+
+      - name: Checkout the engine
+        uses: actions/checkout@v4
+        with:
+          repository: msalah3003-blip/trend-engine
+          path: .engine
+
+      - name: Restore engine state (first_seen stamps and the translation cache)
+        run: |
+          mkdir -p .engine/data
+          for f in topics.json translations.json; do
+            if [ -f "data/trends/state/$f" ]; then cp "data/trends/state/$f" ".engine/data/$f"; fi
+          done
+
+      - name: Restore the fetch cache
+        uses: actions/cache@v4
+        with:
+          path: ${{ github.workspace }}/../.cache
+          key: trend-cache-${{ github.run_id }}
+          restore-keys: |
+            trend-cache-
+
+      - name: Run the engine
+        env:
+          # Reuse a fetch made by the previous hourly run (60 minutes old) instead of refetching the
+          # whole source list; anything older than 90 minutes is fetched again.
+          TREND_ENGINE_CACHE_TTL: "5400"
+          # CPU seconds. A healthy pass spends 90-150; this is a ceiling, not a target.
+          TREND_PASS_DEADLINE: "900"
+        run: |
+          cd .engine
+          python3 arabic_run.py
+
+      - name: Publish the feed and its history
+        run: |
+          python3 - <<'PY'
+          import json, os, shutil
+          src = ".engine/data/latest.json"
+          pub = "data/trends"
+          os.makedirs(os.path.join(pub, "history"), exist_ok=True)
+          os.makedirs(os.path.join(pub, "state"), exist_ok=True)
+          payload = json.load(open(src))
+          new = payload["generated_at"]
+          old = None
+          if os.path.exists(os.path.join(pub, "latest.json")):
+              try:
+                  old = json.load(open(os.path.join(pub, "latest.json"))).get("generated_at")
+              except Exception:
+                  old = None
+          if old and old >= new:
+              print("hub already has %s (>= %s), not publishing" % (old, new))
+              raise SystemExit(0)
+          if not payload.get("items"):
+              raise SystemExit("payload has no items, refusing to publish")
+          shutil.copyfile(src, os.path.join(pub, "latest.json"))
+          stamp = new.replace("-", "").replace(":", "")
+          shutil.copyfile(src, os.path.join(pub, "history", stamp + ".json"))
+          hdir = os.path.join(pub, "history")
+          for f in sorted(f for f in os.listdir(hdir) if f.endswith(".json"))[:-24]:
+              os.remove(os.path.join(hdir, f))
+          have = set(os.listdir(hdir))
+          ipath = os.path.join(pub, "history.json")
+          try:
+              runs = json.load(open(ipath)).get("runs") or []
+          except Exception:
+              runs = []
+          items = payload.get("items") or []
+          entry = {"generated_at": new, "items": len(items), "snapshot": "history/" + stamp + ".json",
+                   "top": [{"title": i.get("title"), "score": i.get("score")} for i in items[:5]]}
+          runs = [r for r in runs if r.get("generated_at") != new]
+          runs.insert(0, entry)
+          runs = runs[:168]
+          for r in runs:
+              if (r.get("snapshot") or "").split("/")[-1] not in have:
+                  r["snapshot"] = None
+          json.dump({"updated_at": runs[0]["generated_at"] if runs else None, "runs": runs},
+                    open(ipath, "w"), ensure_ascii=False, indent=1)
+          for f in ("topics.json", "translations.json"):
+              p = os.path.join(".engine/data", f)
+              if os.path.exists(p):
+                  shutil.copyfile(p, os.path.join(pub, "state", f))
+          print("published", new, "with", len(payload["items"]), "items")
+          PY
+
+      - name: Commit and push
+        run: |
+          git config user.name "trend-engine"
+          git config user.email "trend-engine@users.noreply.github.com"
+          git add data/trends
+          if git diff --cached --quiet; then echo "nothing to publish"; exit 0; fi
+          git commit -m "trends: publish $(date -u +%Y-%m-%dT%H:%MZ)"
+          for i in 1 2 3 4 5; do
+            if git push; then echo pushed; exit 0; fi
+            echo "push rejected, rebasing onto the production line and retrying"
+            git pull --rebase --autostash origin main || { echo "::error::rebase conflict"; exit 1; }
+            sleep 5
+          done
+          echo "::error::push rejected five times"; exit 1
