@@ -85,6 +85,10 @@ def _ep(u):
     return u.replace("https://", "http://").lower()
 
 
+class DeskListError(Exception):
+    """The desk list is the gate's evidence, so its absence is an error, not an empty answer."""
+
+
 def load_desks(data_dir):
     """The desk list: which feeds are newsrooms, which are aggregators, which are single-topic.
 
@@ -93,20 +97,30 @@ def load_desks(data_dir):
     a row but never outlet evidence. The collapse is driven by this file rather than by a rule in the
     code, so adding or demoting an outlet is a data change and the gate reads the same list the row
     cites.
+
+    A missing, unreadable or empty list stops the producer. Without it every source falls through to
+    "not in the desk list", every row counts zero outlets, and the build succeeds with rows that can
+    never be admitted - a pipeline that produces nothing and reports success. The failure names the
+    path it looked for and the directory it was given, because the path is decided by the caller.
     """
-    for name in ("desks.json",):
-        path = os.path.join(data_dir, name)
-        if os.path.exists(path):
-            try:
-                d = json.load(open(path))
-            except Exception:
-                continue
-            by_ep, by_id = {}, {}
-            for e in (d.get("desks") or []):
-                by_ep[_ep(e.get("endpoint"))] = e
-                by_id[e.get("id")] = e
-            return {"verified_at": d.get("verified_at"), "by_ep": by_ep, "by_id": by_id, "file": path}
-    return None
+    path = os.path.join(data_dir, "desks.json")
+    if not os.path.exists(path):
+        raise DeskListError(
+            "desk list not found: looked for %s in the data directory given (%s). "
+            "Without it every row counts zero outlets and the build would succeed with rows that can "
+            "never be admitted, so nothing was produced." % (path, os.path.abspath(data_dir)))
+    try:
+        d = json.load(open(path))
+    except Exception as exc:
+        raise DeskListError("desk list unreadable: %s (%s: %s)" % (path, type(exc).__name__, exc))
+    if not (d.get("desks") or []):
+        raise DeskListError("desk list has no desks: %s. An empty list is the same silent zero as a "
+                            "missing one, so nothing was produced." % path)
+    by_ep, by_id = {}, {}
+    for e in (d.get("desks") or []):
+        by_ep[_ep(e.get("endpoint"))] = e
+        by_id[e.get("id")] = e
+    return {"verified_at": d.get("verified_at"), "by_ep": by_ep, "by_id": by_id, "file": path}
 
 
 def build(data_dir, out_path, max_items=200, max_age_hours=36):
@@ -305,7 +319,11 @@ if __name__ == "__main__":
     data_dir = sys.argv[1]
     out_path = sys.argv[2]
     cap = int(sys.argv[3]) if len(sys.argv) > 3 else 200
-    rows, stats = build(data_dir, out_path, cap)
+    try:
+        rows, stats = build(data_dir, out_path, cap)
+    except DeskListError as exc:
+        print("REFUSED: %s" % exc, file=sys.stderr)
+        sys.exit(2)
     ok = [s for s in stats if s.get("kept")]
     print("feeds read: %d ok, %d failed | rows: %d | sources contributing: %d"
           % (len(stats) - len([s for s in stats if s.get("error")]), len([s for s in stats if s.get("error")]),
