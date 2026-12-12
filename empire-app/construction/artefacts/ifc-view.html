@@ -12,7 +12,6 @@
   #hud b{color:#5ad1c8}
   .k{color:#8b949e}
 </style>
-<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3196295792867801" crossorigin="anonymous"></script>
 </head>
 <body>
 <canvas id="c"></canvas>
@@ -48,7 +47,8 @@ const api = new IfcAPI();
 api.SetWasmPath('https://unpkg.com/web-ifc@0.0.57/');
 await api.Init();
 
-const buf = await (await fetch(FILE)).arrayBuffer();
+// كسر الكاش: الصفحات بتخزّن الملف القديم بعد إعادة النشر
+const buf = await (await fetch(FILE + (FILE.includes('?') ? '&' : '?') + 'cb=' + Date.now())).arrayBuffer();
 const modelID = api.OpenModel(new Uint8Array(buf));
 
 const group = new THREE.Group();
