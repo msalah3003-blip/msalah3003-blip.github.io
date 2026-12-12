@@ -7,14 +7,14 @@
 (function () {
   'use strict';
 
-  var URL_ = 'https://msalah3003-blip.github.io/market/';
+  var URL_ = 'https://one-world.m-salah3003.workers.dev';
   var ID = 'ow-oneworld-block';
 
   if (!URL_) return;
 
   var COPY = {
-    ar: 'ONE WORLD — منتجات رقمية مختارة: كل منتج بصفحة وسعره، والشراء بيتم عند المتجر، والموقع بياخد عمولة من المتجر مش منك.',
-    en: 'ONE WORLD — selected digital products: each one has its own page and price, you buy at the seller\'s store, and the site earns a commission from the store, not from you.'
+    ar: 'كل منتج بنعرضه بنقول جاي من فين ومين بيبيعه، والسعر بنقراه من صفحة المتجر نفسها. ولما تشتري من لينك عندنا ممكن ناخد عمولة من المتجر، مش منك.',
+    en: 'Every product we show says where it comes from and who sells it, and we read the price from the store\'s own page. When you buy through a link here, the store may pay us a commission, not you.'
   };
 
   function shown(el) {
