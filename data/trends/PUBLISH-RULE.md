@@ -12,7 +12,11 @@ publish and one commit that was destroyed after it was made.
    name — not the tree.
 3. **Clean only your own directories.** This publisher writes `empire-app/data/` and `data/trends/`, so
    that is the only place it cleans.
-4. **On a rejected push:** fetch, rebase, push again. Do not force, and do not reset.
+4. **On a rejected push:** fetch, rebase, push again. Do not force, and do not reset. The one
+   exception, and its reason: the trends workflow's commit step does `git reset --hard origin/main`
+   after a rejected push, which this rule forbids in general, but that reset discards only the commit
+   it made seconds earlier on top of a head it had just fetched and then rebuilds only its own two
+   directories, so there is no other writer's work in the tree for it to destroy.
 5. **Commit before you publish.** Anything left uncommitted in this tree is at the mercy of the next
    writer, and files that arrive from another machine (such as the production line's
    `row-outcomes.jsonl`) must be committed by whoever receives them, or they disappear.
