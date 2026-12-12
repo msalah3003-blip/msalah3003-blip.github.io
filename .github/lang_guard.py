@@ -187,7 +187,10 @@ def patch(text, path, twin, base):
     if is_generated(text):
         return text, []
     changed = []
-    if 'class="ow-lang"' not in text:
+    # A bar is only added when there is a real language to switch to. A strip
+    # that says "not available yet" is noise on the reader's page, so a page
+    # with no twin gets the hreflang tags only.
+    if 'class="ow-lang"' not in text and twin:
         m = re.search(r'<body[^>]*>', text, re.I)
         if not m:
             return text, changed

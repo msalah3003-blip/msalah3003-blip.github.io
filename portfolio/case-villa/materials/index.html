@@ -29,11 +29,21 @@
 .pg-portfolio .cs-dl .btn{display:inline-flex;align-items:center;gap:7px;background:#12857d;border:1px solid #12857d;color:#fff;border-radius:10px;padding:11px 18px;font-size:14.5px;font-weight:700;text-decoration:none}
 .pg-portfolio .cs-dl .btn:hover{background:#0f736c;border-color:#0f736c;text-decoration:none}
 @media(max-width:560px){.pg-portfolio .cs-scroll{overflow-x:auto;-webkit-overflow-scrolling:touch}.pg-portfolio .cs-scroll .cs-tbl{min-width:680px;margin:0;font-size:13px}.pg-portfolio .cs-tbl th,.pg-portfolio .cs-tbl td{padding:7px 8px}}
+@media(max-width:640px){
+.pg-portfolio .cs-scroll{overflow-x:visible}
+.pg-portfolio .cs-scroll .cs-tbl{min-width:0;width:100%;display:block;border:0;background:transparent;border-radius:0;margin:0 0 12px}
+.pg-portfolio .cs-tbl tr{display:flex;flex-direction:column;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin:0 0 10px}
+.pg-portfolio .cs-tbl tr:first-child{display:none}
+.pg-portfolio .cs-tbl td{display:flex;justify-content:space-between;align-items:baseline;gap:10px;border:0;padding:3px 0;font-size:13px;text-align:right}
+.pg-portfolio .cs-tbl td::before{content:attr(data-l);color:#5a6b70;font-size:12px;font-weight:600;flex:0 0 auto}
+.pg-portfolio .cs-tbl td.cs-name{order:-1;font-weight:700;font-size:15px;padding:0 0 7px;margin-bottom:4px;border-bottom:1px solid var(--line)}
+.pg-portfolio .cs-tbl td.cs-name::before{content:none}
+.pg-portfolio .cs-tbl td.n{white-space:normal;overflow-wrap:anywhere}
+}
 </style>
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3196295792867801" crossorigin="anonymous"></script>
 </head>
 <body>
-<nav class="ow-lang" aria-label="Language" dir="rtl" style="padding:10px 16px;font:14px/1.6 system-ui,sans-serif;text-align:center;background:#eef3f5;color:#1a1a1a;border-bottom:1px solid #dbe4e8"><span class="ow-lang-on" aria-current="true" style="font-weight:700">العربية</span> · <span style="color:#5a6b70">النسخة الإنجليزية لسه مش موجودة</span></nav>
 
 <header>
   <div class="wrap">
@@ -71,14 +81,14 @@
     <div class="cs-scroll">
     <table class="cs-tbl">
       <tr><th>المكان</th><th>الخامة</th><th>المصدر</th><th>الرخصة</th><th>المقاس</th><th>التكرار</th></tr>
-      <tr><td>الحوش والرصيف</td><td>إنترلوك حجري</td><td class="n">Poly Haven · precast_stone_paving</td><td>CC0</td><td class="n">2k / 1k</td><td class="n">3.0 م</td></tr>
-      <tr><td>خليج المدخل</td><td>كسوة حجر رملي</td><td class="n">Poly Haven · white_sandstone_bricks_03</td><td>CC0</td><td class="n">2k</td><td class="n">1.35 م</td></tr>
-      <tr><td>الواجهات</td><td>بياض أسمنتي أبيض</td><td class="n">Poly Haven · white_plaster_02</td><td>CC0</td><td class="n">2k</td><td class="n">2.4 م</td></tr>
-      <tr><td>باب المدخل</td><td>خشب</td><td class="n">Poly Haven · wood_planks</td><td>CC0</td><td class="n">1k</td><td class="n">0.9 م</td></tr>
-      <tr><td>الشبابيك</td><td>زجاج داكن عاكس</td><td class="n">خامة إجرائية · خشونة 0.04 · IOR 1.52</td><td>—</td><td class="n">—</td><td class="n">—</td></tr>
-      <tr><td>إطارات الشبابيك</td><td>ألومنيوم أسود</td><td class="n">خامة إجرائية · معدنية 0.85</td><td>—</td><td class="n">—</td><td class="n">—</td></tr>
-      <tr><td>السور والبارابت</td><td>كوبنج حجري فاتح</td><td class="n">خامة إجرائية</td><td>—</td><td class="n">—</td><td class="n">—</td></tr>
-      <tr><td>السماء</td><td>HDRI</td><td class="n">Poly Haven · kloofendal_48d</td><td>CC0</td><td class="n">1k</td><td class="n">—</td></tr>
+      <tr><td data-l="المكان">الحوش والرصيف</td><td class="cs-name" data-l="الخامة">إنترلوك حجري</td><td class="n" data-l="المصدر">Poly Haven · precast_stone_paving</td><td data-l="الرخصة">CC0</td><td class="n" data-l="المقاس">2k / 1k</td><td class="n" data-l="التكرار">3.0 م</td></tr>
+      <tr><td data-l="المكان">خليج المدخل</td><td class="cs-name" data-l="الخامة">كسوة حجر رملي</td><td class="n" data-l="المصدر">Poly Haven · white_sandstone_bricks_03</td><td data-l="الرخصة">CC0</td><td class="n" data-l="المقاس">2k</td><td class="n" data-l="التكرار">1.35 م</td></tr>
+      <tr><td data-l="المكان">الواجهات</td><td class="cs-name" data-l="الخامة">بياض أسمنتي أبيض</td><td class="n" data-l="المصدر">Poly Haven · white_plaster_02</td><td data-l="الرخصة">CC0</td><td class="n" data-l="المقاس">2k</td><td class="n" data-l="التكرار">2.4 م</td></tr>
+      <tr><td data-l="المكان">باب المدخل</td><td class="cs-name" data-l="الخامة">خشب</td><td class="n" data-l="المصدر">Poly Haven · wood_planks</td><td data-l="الرخصة">CC0</td><td class="n" data-l="المقاس">1k</td><td class="n" data-l="التكرار">0.9 م</td></tr>
+      <tr><td data-l="المكان">الشبابيك</td><td class="cs-name" data-l="الخامة">زجاج داكن عاكس</td><td class="n" data-l="المصدر">خامة إجرائية · خشونة 0.04 · IOR 1.52</td><td data-l="الرخصة">—</td><td class="n" data-l="المقاس">—</td><td class="n" data-l="التكرار">—</td></tr>
+      <tr><td data-l="المكان">إطارات الشبابيك</td><td class="cs-name" data-l="الخامة">ألومنيوم أسود</td><td class="n" data-l="المصدر">خامة إجرائية · معدنية 0.85</td><td data-l="الرخصة">—</td><td class="n" data-l="المقاس">—</td><td class="n" data-l="التكرار">—</td></tr>
+      <tr><td data-l="المكان">السور والبارابت</td><td class="cs-name" data-l="الخامة">كوبنج حجري فاتح</td><td class="n" data-l="المصدر">خامة إجرائية</td><td data-l="الرخصة">—</td><td class="n" data-l="المقاس">—</td><td class="n" data-l="التكرار">—</td></tr>
+      <tr><td data-l="المكان">السماء</td><td class="cs-name" data-l="الخامة">HDRI</td><td class="n" data-l="المصدر">Poly Haven · kloofendal_48d</td><td data-l="الرخصة">CC0</td><td class="n" data-l="المقاس">1k</td><td class="n" data-l="التكرار">—</td></tr>
     </table>
     </div>
   </div>
@@ -90,9 +100,9 @@
     <p class="lede">الأرقام اللي بتبني عليها اللوحة، بنفس حالة كل قيمة كما هي على غلاف الحزمة A-100.</p>
     <table class="cs-tbl">
       <tr><th>البيان</th><th>القيمة</th><th>الحالة</th></tr>
-      <tr><td>مساحة الأرض</td><td class="n">300.00 م² — 15.00 × 20.00</td><td>افتراض</td></tr>
-      <tr><td>مسطح الدور</td><td class="n">180.00 م²</td><td>افتراض</td></tr>
-      <tr><td>أبعاد المبنى</td><td class="n">12.00 × 15.00 م = 180 م²</td><td>محسوب</td></tr>
+      <tr><td class="cs-name" data-l="البيان">مساحة الأرض</td><td class="n" data-l="القيمة">300.00 م² — 15.00 × 20.00</td><td data-l="الحالة">افتراض</td></tr>
+      <tr><td class="cs-name" data-l="البيان">مسطح الدور</td><td class="n" data-l="القيمة">180.00 م²</td><td data-l="الحالة">افتراض</td></tr>
+      <tr><td class="cs-name" data-l="البيان">أبعاد المبنى</td><td class="n" data-l="القيمة">12.00 × 15.00 م = 180 م²</td><td data-l="الحالة">محسوب</td></tr>
     </table>
     <p class="cs-note">مقاس الأرض لسه افتراض معلن، مش مقاس مؤكد من المالك. أي استخدام تنفيذي يحتاج تأكيده الأول.</p>
   </div>
