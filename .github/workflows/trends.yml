@@ -71,6 +71,7 @@ jobs:
         # onto the hub, and publishes again from the same payload against the newer base - where the
         # "hub already has it" guard then decides honestly whether there is anything to write.
         run: |
+          set -x
           git config user.name "trend-engine"
           git config user.email "trend-engine@users.noreply.github.com"
           for attempt in 1 2 3 4 5; do
@@ -122,13 +123,15 @@ jobs:
                   shutil.copyfile(p2, os.path.join(pub, "state", f))
           print("published", new, "with", len(payload["items"]), "items")
           PY
-            git add data/trends
+            git add data/trends || { echo "::error::git add failed: $(git status --porcelain | head -5)"; exit 1; }
             if git diff --cached --quiet; then echo "nothing to publish"; exit 0; fi
-            git commit -q -m "trends: publish $(date -u +%Y-%m-%dT%H:%MZ)"
-            if git push; then echo "pushed on attempt $attempt"; exit 0; fi
+            git commit -m "trends: publish $(date -u +%Y-%m-%dT%H:%MZ)" || { echo "::error::git commit failed: $(git status --porcelain | head -5)"; exit 1; }
+            push_out=$(git push 2>&1) && { echo "pushed on attempt $attempt"; exit 0; }
+            echo "::warning::push attempt $attempt rejected: $push_out"
             echo "push rejected on attempt $attempt: the hub moved under us, resetting onto it and republishing"
             git fetch -q origin main
             git reset -q --hard origin/main
             sleep 5
           done
-          echo "::error::push rejected five times"; exit 1
+          echo "::error::push rejected five times; last rejection: $push_out"
+          exit 1
