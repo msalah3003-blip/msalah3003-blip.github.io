@@ -1,6 +1,8 @@
 """Phone control app API part 8. NEW file: backend/app/ctl_api8.py. Needs ctl_api2 and ctl_api3 (already installed).
  - GET  /api/ctl/health                 read: services up/down + quota counters + disk/RAM. Read-only, short timeouts, no secrets, no URLs in output.
  - GET  /api/ctl/comments               read: comments joined to platform; ?state=unanswered|answered|all &platform=youtube
+ - POST /api/ctl/comments/outcome       write (admin/editor + CSRF): idempotent upsert keyed by platform+thread id. Records the reply that actually went out with its time, or a deliberate skip with a one-line reason. One row per thread.
+ - GET  /api/ctl/comments/history       read: that record, replied and skipped together, newest first.
  - POST /api/ctl/comments/{id}/reply    write (admin/editor + CSRF): STORES the reply text in comments.reply_draft and sets status='reply_queued'.
                                         It posts NOTHING to any platform (no YouTube reply scope is installed). posted=false in the answer.
  - enrich_payouts(rows)                 adds account_label, status, last_payout_at, payments_url to each /payouts row (called from ctl_api7 by a 4-line patch).
@@ -173,6 +175,163 @@ def reply(cid: int, body: Reply, x_requested_with: str = Header(""), session=Dep
         raise HTTPException(404, "comment not found")
     return {"ok": True, "id": cid, "queued": True, "posted": False,
             "note": "stored only; nothing was sent to the platform"}
+
+# --------------------------------------------- comments record (12 Dec 18:30)
+# The reply endpoint above can only queue a draft: posted=false, and there was no place to record
+# what actually went out or why a thread was left alone. The unanswered filter then dropped every
+# ignored and replied row, so the app showed an empty list whether forty threads were answered or
+# none. These two routes are the record: one row per thread, keyed by the platform's own thread id,
+# written idempotently, and readable as history instead of a queue.
+OUTCOME_TABLE = "public.comment_outcomes"
+
+def _ensure_outcomes():
+    """Create the record table once. Idempotent, no deletes, no drops, no data movement."""
+    _q("""create table if not exists public.comment_outcomes (
+             id serial primary key,
+             platform text not null default 'youtube',
+             thread_id text not null,
+             state text not null,
+             reply_text text,
+             replied_at timestamptz,
+             reason text,
+             actor text,
+             created_at timestamptz not null default now(),
+             updated_at timestamptz not null default now(),
+             unique (platform, thread_id))""", ())
+
+class Outcome(BaseModel):
+    # The comments desk hands over its own field names (external_thread_id / decision / reason_code),
+    # so the write path accepts those as well as ours: a handoff schema is not an API contract, and
+    # making the caller translate it is how fields get dropped on the floor.
+    thread_id: Optional[str] = None
+    external_thread_id: Optional[str] = None
+    platform: str = "youtube"
+    state: Optional[str] = None
+    decision: Optional[str] = None
+    reply_text: Optional[str] = None
+    replied_at: Optional[str] = None
+    reason: Optional[str] = None
+    reason_code: Optional[str] = None
+    actor: Optional[str] = None
+
+def _resolve(body):
+    """One accepted shape in, one stored shape out. Raises 400 on anything ambiguous."""
+    tid = (body.thread_id or body.external_thread_id or "").strip()
+    if not tid or len(tid) > 128:
+        raise HTTPException(400, "thread id is required (thread_id or external_thread_id), 1..128 characters")
+    raw = (body.state or body.decision or "").strip().lower()
+    st = {"replied": "replied", "answered": "replied",
+          "skipped": "skipped", "left": "skipped", "left_unanswered": "skipped"}.get(raw)
+    if not st:
+        raise HTTPException(400, "state must be replied or skipped (decision: replied|left_unanswered)")
+    reason = (body.reason or body.reason_code or "").strip()
+    return tid, st, reason
+
+class OutcomeBulk(BaseModel):
+    items: list
+
+@router.post("/comments/outcome")
+def comment_outcome(body: Outcome, x_requested_with: str = Header(""), session=Depends(WRITE)):
+    """Record what happened to one thread. Same thread twice = one row, latest decision wins."""
+    _guard(x_requested_with)
+    tid, st, reason_in = _resolve(body)
+    plat = (body.platform or "youtube").strip().lower()[:32]
+    text = (body.reply_text or "").strip()
+    reason = reason_in
+    if st == "replied" and not (1 <= len(text) <= 1000):
+        raise HTTPException(400, "replied needs reply_text of 1..1000 characters")
+    if st == "skipped" and not (1 <= len(reason) <= 200):
+        raise HTTPException(400, "skipped needs a one-line reason of 1..200 characters")
+    actor = (body.actor or "").strip()[:80] or None
+    try:
+        _ensure_outcomes()
+        r = _q("""insert into public.comment_outcomes
+                    (platform, thread_id, state, reply_text, replied_at, reason, actor)
+                  values (%s, %s, %s, %s, coalesce(nullif(%s, '')::timestamptz, now()), %s, %s)
+                  on conflict (platform, thread_id) do update set
+                    state = excluded.state,
+                    reply_text = excluded.reply_text,
+                    replied_at = excluded.replied_at,
+                    reason = excluded.reason,
+                    actor = excluded.actor,
+                    updated_at = now()
+                  returning id, platform, thread_id, state, reply_text, replied_at, reason, actor, updated_at""",
+               (plat, tid, st, text or None, body.replied_at or "", reason or None, actor))
+    except HTTPException:
+        raise
+    except Exception as ex:
+        raise HTTPException(502, redact(str(ex), 200))
+    if not r:
+        raise HTTPException(502, "outcome was not stored")
+    row = r[0]
+    return {"ok": True, "record": {k: (str(v) if hasattr(v, "isoformat") else v) for k, v in dict(row).items()},
+            "note": "recorded only; this route does not post to the platform"}
+
+@router.post("/comments/outcome/bulk")
+def comment_outcome_bulk(body: OutcomeBulk, x_requested_with: str = Header(""), session=Depends(WRITE)):
+    """Load a handoff batch. Same upsert per thread, so replaying the file changes nothing."""
+    _guard(x_requested_with)
+    if not isinstance(body.items, list) or not body.items:
+        raise HTTPException(400, "items must be a non-empty list")
+    if len(body.items) > 500:
+        raise HTTPException(400, "at most 500 items per call")
+    stored, skipped = [], []
+    for raw in body.items:
+        try:
+            o = Outcome(**raw) if isinstance(raw, dict) else None
+            if o is None:
+                skipped.append({"item": raw, "why": "not an object"})
+                continue
+            stored.append(comment_outcome(o, x_requested_with, session))
+        except HTTPException as ex:
+            skipped.append({"thread": raw.get("external_thread_id") or raw.get("thread_id"),
+                            "why": str(ex.detail)})
+    return {"ok": True, "stored": len(stored), "skipped": skipped,
+            "note": "idempotent: re-running this batch updates the same rows"}
+
+@router.get("/comments/history")
+def comments_history(state: str = "all", platform: str = "", limit: int = 100,
+                     x_requested_with: str = Header(""), session=Depends(READ)):
+    """The record: replies that went out, and threads deliberately left alone with their reason."""
+    _guard(x_requested_with)
+    if state not in ("all", "replied", "skipped"):
+        raise HTTPException(400, "bad state")
+    if not cols("comment_outcomes"):
+        return {"items": [], "state": state, "count": 0,
+                "note": "comment_outcomes table not created yet; post one outcome first"}
+    limit = max(1, min(int(limit), 200))
+    plat = (platform or "").strip().lower()
+    where, args = [], []
+    if state != "all":
+        where.append("o.state = %s")
+        args.append(state)
+    if plat:
+        where.append("lower(o.platform) = %s")
+        args.append(plat)
+    has_comments = cols("comments")
+    join = "left join public.comments c on c.external_id = o.thread_id" if has_comments else ""
+    cols_sql = ("c.author, c.body" if has_comments else "null as author, null as body")
+    sql = ("select o.id, o.platform, o.thread_id, o.state, o.reply_text, o.replied_at, o.reason, o.actor, "
+           "o.created_at, o.updated_at, %s from public.comment_outcomes o %s %s "
+           "order by coalesce(o.replied_at, o.updated_at) desc limit %%s" % (cols_sql, join,
+           ("where " + " and ".join(where)) if where else ""))
+    args.append(limit)
+    try:
+        rows = _q(sql, tuple(args))
+    except Exception as ex:
+        raise HTTPException(502, redact(str(ex), 200))
+    items = []
+    for r in rows:
+        items.append({"id": r["id"], "platform": r.get("platform"), "thread_id": r.get("thread_id"),
+                      "state": r.get("state"), "author": redact(r.get("author") or "", 120) or None,
+                      "text": redact(r.get("body") or "", 600) or None,
+                      "reply_text": redact(r.get("reply_text") or "", 1000) or None,
+                      "reason": redact(r.get("reason") or "", 200) or None,
+                      "actor": r.get("actor"),
+                      "replied_at": str(r["replied_at"]) if r.get("replied_at") else None,
+                      "updated_at": str(r["updated_at"]) if r.get("updated_at") else None})
+    return {"items": items, "state": state, "count": len(items),
+            "note": "سجل مش طابور: الرد اللي خرج فعلًا، والقرار المتعمد بترك البند وسببه"}
 
 # ------------------------------------------------------- payouts fields
 # Only URLs verified by opening the page. Others stay None until verified.
