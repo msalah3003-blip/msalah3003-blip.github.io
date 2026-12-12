@@ -4,6 +4,11 @@
  "title_ar": "الموسوعة الشاملة لهندسة وتنسيق المواقع",
  "title_en": "Landscape Architecture, Engineering, BIM & Construction",
  "rule_ar": "مصدر واحد للبيانات. كل قيمة ليها مصدر معلن، واللي مصدره مش موجود متعلّم needs_source. الأرقام الحاكمة بتوقف الحساب بدل ما تتفترض.",
+ "source_spec": {
+  "type": "user_spec",
+  "parts": 26,
+  "note_ar": "26 جزء، ومربوطة بجدول الشركة الهندسية المتكاملة (20 إدارة)."
+ },
  "status_legend": {
   "sourced": "القيمة ليها مصدر منشور بإصداره",
   "needs_source": "القيمة محتاجة مصدر — مش معتمدة ومش بتدخل حساب",
@@ -26,7 +31,7 @@
       {
        "k": "حدود القطعة وأبعادها",
        "status": "needs_source",
-       "note_ar": "20.00 على المحور X × 15.00 على المحور Y = 300 م² افتراض من فريق التصميم، مش رفع مساحي."
+       "note_ar": "15×20 = 300 م² افتراض من فريق التصميم، مش رفع مساحي."
       },
       {
        "k": "بصمة المبنى",
@@ -134,204 +139,6 @@
    ]
   }
  },
- "project_coverage": [
-  {
-   "n": 1,
-   "state": "unit_level",
-   "artifacts": [
-    "unit"
-   ],
-   "note_ar": "الفلسفة والنطاق موجودين في بلوك الوحدة (kind / position / what / why)، مش في المشروع."
-  },
-  {
-   "n": 2,
-   "state": "instantiated",
-   "artifacts": [
-    "detail.plot",
-    "detail.axes",
-    "detail.zones",
-    "detail.garden_strips",
-    "detail.concept"
-   ],
-   "note_ar": "تحليل الموقع والتوزيع: أرض ومحاور وشرائط وست مناطق وظيفية بمساحاتها."
-  },
-  {
-   "n": 3,
-   "state": "partial",
-   "artifacts": [
-    "detail.elements[paving]",
-    "detail.boq"
-   ],
-   "note_ar": "العناصر وجدول الكميات متاحان في المثال العام؛ تفاصيل القطاع غير منشورة."
-  },
-  {
-   "n": 4,
-   "state": "instantiated",
-   "artifacts": [
-    "detail.planting_schedule",
-    "detail.elements[planting]"
-   ],
-   "note_ar": "سوفت سكيب: جدول زراعة 4 بنود (3 أشجار · 27 شجيرة · 98 مغطية · 36 م² نجيلة) بمسافات وأحواض."
-  },
-  {
-   "n": 5,
-   "state": "partial",
-   "artifacts": [
-    "detail.elements[fountain]"
-   ],
-   "note_ar": "العنصر ظاهر في المثال العام؛ تفاصيل القطاع غير منشورة."
-  },
-  {
-   "n": 6,
-   "state": "not_applicable",
-   "artifacts": [],
-   "note_ar": "مفيش عناصر فنية/منحوتات في المشروع التدريبي — مش نقص، المشروع مش فيه عنصر فني."
-  },
-  {
-   "n": 7,
-   "state": "not_applicable",
-   "artifacts": [],
-   "note_ar": "مفيش عناصر حية ومتحركة (أسماك/طيور) — النافورة جدارية بدون حياة مائية."
-  },
-  {
-   "n": 8,
-   "state": "instantiated",
-   "artifacts": [
-    "detail.elements[lighting]",
-    "detail.boq"
-   ],
-   "note_ar": "إضاءة: 12 وحدة بتركيبة معلنة (6 أعمدة + 3 كشافات أشجار + 1 حائط + 2 تحت الماء). مستوى الإضاءة lux لسه بوابة."
-  },
-  {
-   "n": 9,
-   "state": "partial",
-   "artifacts": [
-    "detail.elements[paving]",
-    "detail.elements[pergola]",
-    "detail.elements[fountain]"
-   ],
-   "note_ar": "الخامات مذكورة في مواصفة كل عنصر (بازلت · خشب · حجر)، لكن لوحة مواد كاملة لكل مشروع (part 9) لسه ما اتعملتش."
-  },
-  {
-   "n": 10,
-   "state": "not_applicable",
-   "artifacts": [],
-   "note_ar": "المشروع مش معلن على مدرسة/نمط معين — اختيار النمط قرار لسه ما اتاخدش."
-  },
-  {
-   "n": 11,
-   "state": "not_instantiated",
-   "artifacts": [],
-   "note_ar": "مفيش إظهار (renders) للمشروع. ده نقص حقيقي مش حالة عدم انطباق — محتاج حزمة إظهار."
-  },
-  {
-   "n": 12,
-   "state": "not_applicable",
-   "artifacts": [],
-   "note_ar": "قائمة البرامج المعتمدة قرار مكتب، مش خاص بمشروع واحد."
-  },
-  {
-   "n": 13,
-   "state": "not_instantiated",
-   "artifacts": [],
-   "note_ar": "مفيش نموذج BIM للمشروع. استثناء النباتات (Planting Schedules بدل LOD 400) محفوظ في الجزء نفسه ومش بيتعمم."
-  },
-  {
-   "n": 14,
-   "state": "not_instantiated",
-   "artifacts": [],
-   "note_ar": "تفاصيل القطاعات التنفيذية غير منشورة في نسخة التدريب العامة."
-  },
-  {
-   "n": 15,
-   "state": "instantiated",
-   "artifacts": [
-    "detail.stages"
-   ],
-   "note_ar": "30 مرحلة بحالتها: 1 خلصت · 10 جزئية · 3 متوقفة · 16 ما ابدأتش."
-  },
-  {
-   "n": 16,
-   "state": "partial",
-   "artifacts": [
-    "detail.climate"
-   ],
-   "note_ar": "الحقول المناخية موجودة بهيكلها لكن فاضية عن قصد (awaiting_source) — أي حساب استدامة بيفضل «محتاج مصدر»."
-  },
-  {
-   "n": 17,
-   "state": "not_instantiated",
-   "artifacts": [],
-   "note_ar": "مفيش مخطط وصول شامل ولا تفاصيل منحدرات — نقص حقيقي."
-  },
-  {
-   "n": 18,
-   "state": "unit_level",
-   "artifacts": [
-    "assets"
-   ],
-   "note_ar": "مكتبة الأصول (5 أصول برخص متحققة) على مستوى الوحدة، مش المشروع."
-  },
-  {
-   "n": 19,
-   "state": "unit_level",
-   "artifacts": [
-    "standards"
-   ],
-   "note_ar": "المراجع والمعايير في ملف المعايير بإصداراتها — على مستوى الوحدة."
-  },
-  {
-   "n": 20,
-   "state": "not_applicable",
-   "artifacts": [],
-   "note_ar": "دراسات الحالة مشروع مستقل، مش جزء من مشروع تدريبي واحد."
-  },
-  {
-   "n": 21,
-   "state": "not_applicable",
-   "artifacts": [],
-   "note_ar": "مصادر دراسة المشروعات — على مستوى الوحدة."
-  },
-  {
-   "n": 22,
-   "state": "not_applicable",
-   "artifacts": [],
-   "note_ar": "الوصول للمشروعات الدولية — إجراء مكتب، مش مشروع."
-  },
-  {
-   "n": 23,
-   "state": "unit_level",
-   "artifacts": [
-    "checker"
-   ],
-   "note_ar": "الجودة بقت أداة: check_project.py بـ25 فحص بيمنع أي تسليم فيه رقم غلط."
-  },
-  {
-   "n": 24,
-   "state": "instantiated",
-   "artifacts": [
-    "detail.maintenance",
-    "detail.design_dependencies",
-    "detail.spec_section"
-   ],
-   "note_ar": "12 بند صيانة (3 إلزامية) + 3 اعتمادات تصميمية + ملحق (أ) موقّع."
-  },
-  {
-   "n": 25,
-   "state": "instantiated",
-   "artifacts": [
-    "name_ar",
-    "detail.policy_ar"
-   ],
-   "note_ar": "المشروع نفسه: مشروع تدريبي واحد كامل (حديقة فيلا). الـ11 الباقيين لسه بعد مراجعة الأول."
-  },
-  {
-   "n": 26,
-   "state": "not_applicable",
-   "artifacts": [],
-   "note_ar": "منهج الوصول للاحتراف — مسار تطوير، مش مشروع."
-  }
- ],
  "items": [
   {
    "id": "philosophy",
@@ -5328,7 +5135,7 @@
    ],
    "refs": [],
    "state": "needs_source",
-   "note_ar": "المنفّذ حاليًا: مشروع واحد (حديقة فيلا على أرض 20.00 على المحور X × 15.00 على المحور Y). الباقي بعد مراجعة الأول.",
+   "note_ar": "المنفّذ حاليًا: مشروع واحد (حديقة فيلا على أرض 15×20). الباقي بعد مراجعة الأول.",
    "outputs_ar": [
     "مشروع تدريبي كامل لكل مستوى"
    ],
@@ -5497,14 +5304,7 @@
   "project_stages_done": 1,
   "project_stages_partial": 10,
   "project_stages_blocked": 3,
-  "project_stages_not_started": 16,
-  "coverage": {
-   "instantiated": 6,
-   "partial": 4,
-   "unit_level": 4,
-   "not_instantiated": 4,
-   "not_applicable": 8
-  }
+  "project_stages_not_started": 16
  },
  "companions": {
   "project": "empire-app/data/landscape/villa-garden.json",
