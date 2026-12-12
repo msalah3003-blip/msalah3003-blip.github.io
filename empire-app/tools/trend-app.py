@@ -2634,7 +2634,21 @@ try:
                               % (_s.get("kind") or "evergreen")),
             "age_days": _s.get("age_days"),
         })
+    # 2026-12-13: a fresh stamp on stale content reassures every reader who only checks the clock.
+    # The payload this build read is the app publisher's copy, so when that push fails the input
+    # freezes while the build time keeps moving. Carry the input's own stamp beside the build time.
+    _src_gen = (latest or {}).get("generated_at")
+    _src_age = None
+    try:
+        _src_dt = datetime.datetime.fromisoformat(str(_src_gen).replace("Z", "+00:00"))
+        if _src_dt.tzinfo is None:
+            _src_dt = _src_dt.replace(tzinfo=datetime.timezone.utc)
+        _src_age = round((_nowd - _src_dt).total_seconds() / 3600.0, 1)
+    except Exception:  # noqa: BLE001
+        _src_age = None
     _exp = {"schema": "empire.trends.queue-export/1", "generated_at": now,
+            "source_payload_generated_at": _src_gen,
+            "source_payload_age_hours": _src_age,
             "note": ("every row that passed every gate this build and is waiting for a publishing slot. "
                      "Fields are the ones the production line asked for. Other surfaces (Medium, Quora, "
                      "social) can take the same rows: the gate work is already done."),
