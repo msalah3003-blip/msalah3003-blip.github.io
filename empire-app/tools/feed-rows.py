@@ -13,7 +13,7 @@ YouTube search; without one the row still carries its page and its date, and the
 
 Usage: python3 feed-rows.py <engine data dir> <out file> [max_items]
 """
-import json, os, re, sys, urllib.request
+import json, os, re, sys, time, urllib.request
 from email.utils import parsedate_to_datetime
 import datetime
 
@@ -72,16 +72,51 @@ def _norm(title):
     return " ".join(w for w in t.lower().split() if len(w) > 2)[:120]
 
 
+def _ep(u):
+    """One spelling for an endpoint, so a feed is matched to its desk entry by address, not by id."""
+    u = (u or "").strip().rstrip("/")
+    return u.replace("https://", "http://").lower()
+
+
+def load_desks(data_dir):
+    """The desk list: which feeds are newsrooms, which are aggregators, which are single-topic.
+
+    The rule it carries (2026-12-13): only kind "desk" counts as an independent outlet. An aggregator's
+    regional editions are one outlet, never three, and a single-topic feed is enrichment that can supply
+    a row but never outlet evidence. The collapse is driven by this file rather than by a rule in the
+    code, so adding or demoting an outlet is a data change and the gate reads the same list the row
+    cites.
+    """
+    for name in ("desks.json",):
+        path = os.path.join(data_dir, name)
+        if os.path.exists(path):
+            try:
+                d = json.load(open(path))
+            except Exception:
+                continue
+            by_ep, by_id = {}, {}
+            for e in (d.get("desks") or []):
+                by_ep[_ep(e.get("endpoint"))] = e
+                by_id[e.get("id")] = e
+            return {"verified_at": d.get("verified_at"), "by_ep": by_ep, "by_id": by_id, "file": path}
+    return None
+
+
 def build(data_dir, out_path, max_items=200, max_age_hours=36):
     latest = json.load(open(os.path.join(data_dir, "latest.json")))
     now = datetime.datetime.now(datetime.timezone.utc)
     sources = [s for s in (latest.get("sources") or [])
                if s.get("status") == "ok" and any(k in (s.get("endpoint") or "").lower() for k in FEEDISH)]
+    desks = load_desks(data_dir)
     rows, seen, stats = [], {}, []
     groups = {}   # story key -> outlets, so a story carried by several feeds counts them
     for s in sources:
         if len(rows) >= max_items:
             break
+        # paced on purpose: fetching eighty feeds at once from one address earns 429s, and a throttled
+        # feed looks exactly like a quiet world. The producer is serial and pauses between feeds.
+        if stats:
+            time.sleep(0.25)
         url = s.get("endpoint") or ""
         try:
             items = _items(_get(url))
@@ -117,6 +152,7 @@ def build(data_dir, out_path, max_items=200, max_age_hours=36):
                     key, _hit = _k, _n
             if key is not None:
                 groups[key]["outlets"].append((s.get("id"), link))
+                groups[key]["endpoints"][s.get("id")] = url
                 continue
             # every new story needs its own key. The first version left key None and every unmatched
             # story overwrote the same slot, so 199 of 200 rows never got an outlet count at all.
@@ -147,7 +183,7 @@ def build(data_dir, out_path, max_items=200, max_age_hours=36):
                 "validity_source": "outlet_count",
             }
             groups[key] = {"outlets": [(s.get("id"), link)], "row": _row,
-                           "toks": _t, "lang": s.get("lang")}
+                           "toks": _t, "lang": s.get("lang"), "endpoints": {s.get("id"): url}}
             rows.append(_row)
         stats.append({"source": s.get("id"), "endpoint": url, "items": len(items), "kept": kept})
     # --- the pairing: a feed item that matches a trend topic inherits that topic's demand number and
@@ -184,14 +220,39 @@ def build(data_dir, out_path, max_items=200, max_age_hours=36):
     # however fresh it is.
     for _k, _g in groups.items():
         _r = _g["row"]
-        _names = []
+        _pubs, _collapsed, _seen_ids = [], [], []
         for _src, _ in _g["outlets"]:
-            if _src and _src not in _names:
-                _names.append(_src)
-        _r["outlets"] = _names
-        _r["outlet_count"] = len(_names)
-        _r["outlet_basis"] = "%d independent feed(s) carried this story inside the window: %s" % (
-            len(_names), ", ".join(_names))
+            if not _src or _src in _seen_ids:
+                continue
+            _seen_ids.append(_src)
+            _e = None
+            if desks:
+                _e = desks["by_id"].get(_src) or desks["by_ep"].get(_ep(_g.get("endpoints", {}).get(_src)))
+            if _e is None:
+                # not in the desk list: it can supply the row, it cannot be outlet evidence, and the
+                # row says so rather than quietly counting it
+                _collapsed.append({"id": _src, "reason": "not in the desk list"})
+                continue
+            _kind = _e.get("kind")
+            if _kind != "desk":
+                _collapsed.append({"id": _src, "reason": "%s: %s" % (_kind, _e.get("name") or "")})
+                continue
+            if _e.get("status") not in (None, "ok"):
+                _collapsed.append({"id": _src, "reason": "desk %s: %s" % (_e.get("status"), _e.get("name") or "")})
+                continue
+            _pub = _e.get("publisher") or _e.get("id")
+            if _pub in _pubs:
+                _collapsed.append({"id": _src, "reason": "same publisher as another outlet (%s)" % _pub})
+                continue
+            _pubs.append(_pub)
+        _r["outlets"] = _pubs
+        _r["outlet_count"] = len(_pubs)
+        _r["outlets_collapsed"] = _collapsed
+        _r["outlet_basis"] = ("%d independent desk(s) carried this story inside the window: %s"
+                              % (len(_pubs), ", ".join(_pubs) or "none")
+                              + (("; collapsed: " + ", ".join(c["id"] + " (" + c["reason"] + ")" for c in _collapsed))
+                                 if _collapsed else ""))
+        _r["desk_list_verified_at"] = (desks or {}).get("verified_at")
     # --- the routing: each property declares the words a matcher can look for (properties.json
     # match_terms). A feed row goes to the property whose own terms the title matches, and records
     # which terms matched so the choice can be checked rather than trusted.
