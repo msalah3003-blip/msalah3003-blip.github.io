@@ -22,6 +22,19 @@ REFRESH = re.compile(r"<meta[^>]+http-equiv=[\"\']refresh[\"\']", re.I)
 NOINDEX = re.compile(r'<meta[^>]+name=["\']robots["\'][^>]*content=["\'][^"\']*noindex', re.I)
 
 
+def ensure_full_history():
+    """A shallow clone answers every `git log -1 -- <file>` with the head commit,
+    which would stamp every page with today's date. Deepen it once, quietly."""
+    try:
+        shallow = subprocess.run(["git", "rev-parse", "--is-shallow-repository"],
+                                 cwd=ROOT, capture_output=True, text=True, timeout=30).stdout.strip()
+        if shallow == "true":
+            subprocess.run(["git", "fetch", "--unshallow", "--quiet"],
+                           cwd=ROOT, capture_output=True, timeout=600)
+    except Exception as e:
+        print("could not deepen history: %s" % e, file=sys.stderr)
+
+
 def git_date(rel):
     try:
         out = subprocess.run(
@@ -36,6 +49,7 @@ def git_date(rel):
 
 
 def main():
+    ensure_full_history()
     entries = []
     skipped_noindex = 0
     for dirpath, dirnames, filenames in os.walk(ROOT):
