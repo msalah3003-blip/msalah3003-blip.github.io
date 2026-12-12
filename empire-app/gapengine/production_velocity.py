@@ -58,11 +58,17 @@ def _blog(slug, day, week):
                 stamps.append(t)
     except Exception:
         stamps = []
+    updated = None
+    try:
+        updated = _stamp(((json.loads(text).get("feed") or {}).get("updated") or {}).get("$t"))
+    except Exception:
+        updated = None
     days = {t.date() for t in stamps if t >= week}
     return {"name": slug, "read": True,
             "d24": sum(1 for t in stamps if t >= day),
             "d7": sum(1 for t in stamps if t >= week),
             "days7": len(days),
+            "feed_updated": updated.strftime("%Y-%m-%dT%H:%M:%SZ") if updated else None,
             "last": max(stamps).strftime("%Y-%m-%dT%H:%M:%SZ") if stamps else None}
 
 
@@ -79,6 +85,35 @@ def _channel(row, day, week):
             stamps.append(t)
     return {"name": row["name"], "d24": sum(1 for t in stamps if t >= day),
             "d7": sum(1 for t in stamps if t >= week)}
+
+
+def _signals(blogs):
+    """What an outside reader can actually see about a quiet blog, and what it cannot.
+
+    A feed whose update stamp runs ahead of its newest post is a lead that
+    something touched the blog. It is not a cause: only the publishing line's own
+    log can say whether anything was attempted.
+    """
+    out = []
+    now = datetime.now(timezone.utc)
+    for b in blogs:
+        if not (b.get("read") and b.get("last")):
+            continue
+        last = _stamp(b["last"])
+        if not last or (now - last) < timedelta(hours=24):
+            continue
+        upd = _stamp(b.get("feed_updated")) if b.get("feed_updated") else None
+        out.append({
+            "blog": b["name"],
+            "last_post": b["last"],
+            "quiet_hours": round((now - last).total_seconds() / 3600.0, 1),
+            "feed_updated": b.get("feed_updated"),
+            "stamp_ahead_hours": round((upd - last).total_seconds() / 3600.0, 1) if upd else None,
+            "stamp_usable": bool(upd) and abs((now - upd).total_seconds()) > 300,
+            "reading": "lead",
+            "cause": "unknown — مقاسة من برّه بس؛ السبب محتاج لوج خط النشر",
+        })
+    return out
 
 
 def _floors(blogs):
@@ -132,6 +167,7 @@ def production_velocity(channels):
         "channels_quiet_24h": [c["name"] for c in chans if c["d24"] == 0],
         "by_blog": sorted(blogs, key=lambda b: -(b["d24"] or 0)),
         "floors": _floors(blogs),
+        "quiet_signals": _signals(blogs),
         "by_channel": sorted(chans, key=lambda c: -c["d24"]),
         "how_ar": "من الفيدات العامة نفسها: أحدث 50 مقال لكل مدونة وأحدث 15 رفع لكل قناة. الرقم ده ينفع ينزل زي ما يطلع.",
     }

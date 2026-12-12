@@ -441,11 +441,45 @@
    ],
    "gap_count": 21,
    "trigger": "push"
+  },
+  {
+   "at": "2026-12-12T23:56:44+02:00",
+   "top": [
+    "ask.no_instrument:ask:audience-daily",
+    "ask.no_instrument:ask:google-index",
+    "ask.no_instrument:ask:adsense-daily",
+    "ask.no_instrument:ask:multi-language",
+    "ask.no_instrument:ask:subscribers",
+    "yt.channel_empty:UCAnz74k5qQjq9Uk3O66waTA",
+    "ask.no_instrument:ask:app-dynamic",
+    "ask.no_instrument:ask:tiktok-auto",
+    "sync.video_without_page:videos_vs_pages",
+    "ask.no_instrument:ask:blogs-quality"
+   ],
+   "gap_count": 21,
+   "trigger": "local"
+  },
+  {
+   "at": "2026-12-12T23:57:06+02:00",
+   "top": [
+    "ask.no_instrument:ask:audience-daily",
+    "ask.no_instrument:ask:google-index",
+    "ask.no_instrument:ask:adsense-daily",
+    "ask.no_instrument:ask:multi-language",
+    "ask.no_instrument:ask:subscribers",
+    "yt.channel_empty:UCAnz74k5qQjq9Uk3O66waTA",
+    "ask.no_instrument:ask:app-dynamic",
+    "ask.no_instrument:ask:tiktok-auto",
+    "sync.video_without_page:videos_vs_pages",
+    "ask.no_instrument:ask:blogs-quality"
+   ],
+   "gap_count": 21,
+   "trigger": "local"
   }
  ],
  "act_gate": {
   "needed": 3,
-  "consecutive_identical": 3,
+  "consecutive_identical": 4,
   "span_hours": 1.1,
   "min_span_hours": 6,
   "act_allowed": false,
@@ -453,10 +487,10 @@
   "why_ar": "البوابة بتتفتح لما نفس أول عشر فجوات تطلع متطابقة 3 مرات متتالية ويفصل بينهم 6 ساعات على الأقل، عشان التشابه في نفس الدقيقة مش دليل إن الليستة صح."
  },
  "schedule": {
-  "evaluated_at": "2026-12-12T21:54:33Z",
+  "evaluated_at": "2026-12-12T21:57:12Z",
   "cadence_minutes": 180,
   "grace_minutes": 45,
-  "last_success_at": "2026-12-12T21:53:58Z",
+  "last_success_at": "2026-12-12T21:56:44Z",
   "covered_through": "2026-12-13T00:07:00Z",
   "expected_next_at": "2026-12-13T00:07:00Z",
   "minutes_late_at_write": 0,
@@ -468,9 +502,9 @@
    "proven": false
   },
   "reader_rule_ar": "الملف ده صورة وقت الكتابة. القارئ يقارن الوقت الحالي بـexpected_next_at + grace_minutes. لو عدّى، التشغيل متأخر دلوقتي حتى لو status_at_write مكتوب ok.",
-  "last_trigger": "push",
+  "last_trigger": "local",
   "read_now": {
-   "read_at": "2026-12-12T21:54:33Z",
+   "read_at": "2026-12-12T21:57:12Z",
    "deadline": "2026-12-13T00:52:00Z",
    "minutes_late": 0,
    "missed_slots": 0,
