@@ -1,6 +1,6 @@
 {
  "schema": "empire.trends.delivery-report/1",
- "generated_at": "2026-12-12T16:31:03Z",
+ "generated_at": "2026-12-12T16:34:19Z",
  "for": "خط الإنتاج (hourly production line)",
  "why": "الصفوف دي اتسلّمت للخط وما اتكتبتش. المحرك بيمنع إعادة عرضها 24 ساعة. عشان تتقفل صح، محتاجين نتيجة كل صف: published أو refused + البوابة والسبب.",
  "count": 6,
@@ -72,17 +72,22 @@
   "note": "ده الملف الحالي. لو نسختك أقدم من كده، فهي مش النسخة اللي المحرك بيحدّثها."
  },
  "what_the_engine_reads_back": {
-  "path": "data/trends/row-outcomes.jsonl (في نفس الـrepo) أو empire-app/data/row-outcomes.jsonl",
+  "only_needed": "refused و needs_decision بس",
+  "published_is_derived": "مش محتاجين منك سطر published: المحرك بيقرا فيد الموقع بنفسه، ولو الموضوع موجود بيقفل الصف بالرابط. اتأكد عمليًا: «إيه حكاية السمكة اللي مالهاش ديل؟» و«إزاي التيار والجهد بيتوزعوا على مقاومتين؟» الموقع شايلهم الاتنين، والبناء اللي بعدها نقلهم من pending لـcovered من غير أي كلمة منك.",
+  "paths": [
+   "data/trends/row-outcomes.jsonl",
+   "empire-app/data/row-outcomes.jsonl"
+  ],
   "line_shape": {
    "topic_id": "t-...",
    "topic": "...",
    "channel": "...",
-   "outcome": "published|refused|needs_decision",
+   "outcome": "refused|needs_decision",
    "gate": "...",
    "reason": "...",
-   "at": "2026-12-12T16:00:00Z",
-   "post_url": "... (لو published)"
+   "at": "2026-12-12T16:00:00Z"
   },
-  "effect": "published = الصف اتكتب ويتقفل. refused بسبب = بيتسجل بسبب وبيطلع من التهدئة (مش بيعاقب صف اترفض صح). سكوت = «ماتاخدش» والتهدئة 24 ساعة."
+  "effect": "refused = بيتسجل بالبوابة والسبب وبيطلع من التهدئة. needs_decision = بيتحجز ومش بيستهلك التهدئة. published = المحرك بيشتقّه من الموقع.",
+  "note_commit": "أي ملف بتكتبه لازم يتكومّت في الـhub، لأن النشر بيعمل reset --hard + clean -fd."
  }
 }
