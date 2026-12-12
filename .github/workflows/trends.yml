@@ -16,6 +16,12 @@ name: trends
 # real and absent at the same time: the served queue-export.json was generated_at 17:27:37Z with 112
 # rows while a local build produced 114 rows with the age fields that had just been added.
 
+# Reading a run that looks stuck: run.updated_at moves on transitions, not as a heartbeat, and the job
+# logs endpoint returns BlobNotFound while the job is in flight, so neither tells you whether the
+# runner is alive. Step status is the only live signal, and it means something only against a
+# baseline: "Run the engine" has taken 18-19 minutes on every pass measured so far, and the job's
+# ceiling is 45. Check the step's started_at against the clock before calling it a hang.
+
 on:
   # THE HOURLY TRIGGER IS DISABLED ON PURPOSE until one manual run has produced four artifacts that
   # match a local build. Nothing in this repository has ever run the builder, so the first execution is
