@@ -53,12 +53,36 @@ def selftest():
     return [pat for pat in REQUIRED if not re.search(pat, FIXTURE, re.I)]
 
 
+PAGE_CACHE = "/home/sandbox/pol/page_cache.json"
+
+
+def _pages_load():
+    try:
+        return json.load(open(PAGE_CACHE, encoding="utf-8"))
+    except Exception:
+        return {}
+
+
 def check(url):
     for attempt in range(3):
         rec = _check_once(url)
+        if rec["http"] == "200":
+            c = _pages_load()
+            c[url] = {"http": 200, "bytes": rec["bytes"], "hits": rec["hits"],
+                      "at": time.strftime("%Y-%m-%dT%H:%M:%S%z")}
+            try:
+                json.dump(c, open(PAGE_CACHE, "w"), ensure_ascii=False)
+            except Exception:
+                pass
+            return rec
         if rec["http"] != "429":
             return rec
         time.sleep(4 + attempt * 4)   # Blogger throttles a burst: back off and try the page again
+    # still throttled: a throttle is not evidence about the page, so reuse the last good read
+    c = _pages_load().get(url)
+    if c:
+        return {"url": url, "http": 200, "bytes": c["bytes"], "hits": c["hits"],
+                "error": None, "cached_at": c["at"], "throttled": True}
     return rec
 
 
