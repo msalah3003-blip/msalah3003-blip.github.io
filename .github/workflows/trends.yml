@@ -126,7 +126,15 @@ jobs:
             git add data/trends || { echo "::error::git add failed: $(git status --porcelain | head -5)"; exit 1; }
             if git diff --cached --quiet; then echo "nothing to publish"; exit 0; fi
             git commit -m "trends: publish $(date -u +%Y-%m-%dT%H:%MZ)" || { echo "::error::git commit failed: $(git status --porcelain | head -5)"; exit 1; }
-            push_out=$(git push 2>&1) && { echo "pushed on attempt $attempt"; exit 0; }
+            push_out=$(git push 2>&1) && {
+              git fetch -q origin main
+              if [ "$(git rev-parse HEAD)" = "$(git rev-parse origin/main)" ]; then
+                echo "pushed on attempt $attempt: HEAD is origin/main ($(git rev-parse --short HEAD))"
+                exit 0
+              fi
+              echo "::error::push reported success but HEAD ($(git rev-parse --short HEAD)) is not origin/main ($(git rev-parse --short origin/main))"
+              exit 1
+            }
             echo "::warning::push attempt $attempt rejected: $push_out"
             echo "push rejected on attempt $attempt: the hub moved under us, resetting onto it and republishing"
             git fetch -q origin main
