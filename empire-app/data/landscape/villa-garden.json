@@ -1,0 +1,778 @@
+{
+ "schema": "empire.landscape.project/1",
+ "id": "villa-garden-15x20",
+ "name_ar": "حديقة فيلا — أرض 15×20",
+ "name_en": "Villa garden — 15×20 plot",
+ "status": "in_progress",
+ "project_type_ar": "حديقة فيلا (المشروع التدريبي رقم 2 من الجزء 25)",
+ "note_ar": "أول مشروع تدريبي منفّذ. الغرض منه إنه يمر على الـ30 مرحلة كلها ويبان فيه اللي عندنا واللي ناقص، مش إنه يبان مكتمل.",
+ "site": {
+  "facts": [
+   {
+    "k": "أبعاد الأرض",
+    "v": "15 × 20",
+    "unit": "م",
+    "source": {
+     "type": "assumption",
+     "ref": "افتراض من فريق التصميم — محتاج رفع مساحي",
+     "note_ar": "اتشال من صفحات البورتفوليو عشان ميتقراش كحقيقة."
+    },
+    "needs_source": true
+   },
+   {
+    "k": "مساحة الأرض",
+    "v": 300,
+    "unit": "م²",
+    "source": {
+     "type": "assumption",
+     "ref": "افتراض من فريق التصميم — محتاج رفع مساحي",
+     "note_ar": "اتشال من صفحات البورتفوليو عشان ميتقراش كحقيقة."
+    },
+    "needs_source": true
+   },
+   {
+    "k": "بصمة المبنى",
+    "v": 180,
+    "unit": "م²",
+    "source": {
+     "type": "design",
+     "ref": "خط الفيلا — مسقط 15×12 (صافي 163.11 + حوائط 16.89 = 180.00 م²)"
+    },
+    "needs_source": false,
+    "note_ar": "ناتج تصميم (15×12). مش قياس من الأرض."
+   },
+   {
+    "k": "مساحة الحديقة الصافية",
+    "v": 120,
+    "unit": "م²",
+    "source": {
+     "type": "computed",
+     "ref": "300 − 180 = 120 م²"
+    },
+    "needs_source": false,
+    "note_ar": "300 − 180. لسه ناقصها الارتدادات والأسوار لو موجودة."
+   }
+  ],
+  "gates": [
+   {
+    "id": "setbacks",
+    "title_ar": "الارتدادات الحاكمة",
+    "state": "blocked",
+    "requires": [
+     "ارتداد أمامي",
+     "ارتداد جانبي",
+     "ارتداد خلفي"
+    ],
+    "why_ar": "قانون البناء المصري 119/2008 ولائحته 144/2009 مش حاطين أرقام، والمادة 29 بتحوّل الموضوع للخطة التفصيلية. الرقم بيتحدد لكل أرض.",
+    "effect_ar": "من غير الارتدادات مفيش مساحة صافية للحديقة، ومفيش توزيع مناطق، ومفيش كميات.",
+    "unblock_ar": "يتكتب الرقم المعتمد من المخطط التفصيلي بمصدره — مش رقم افتراضي."
+   },
+   {
+    "id": "soil",
+    "title_ar": "بيانات التربة والمياه",
+    "state": "blocked",
+    "requires": [
+     "نوع التربة",
+     "ملوحة التربة EC",
+     "ملوحة مياه الري EC",
+     "منسوب المياه الجوفية"
+    ],
+    "why_ar": "اختيار النبات ومسافات الزراعة ومعدل الري كله بيتحسب من ملوحة التربة والمياه، مش من اسم النبات.",
+    "effect_ar": "من غيرها مفيش جدول زراعة ولا حساب ري.",
+    "unblock_ar": "تحليل تربة ومياه من معمل معتمد للمشروع."
+   },
+   {
+    "id": "levels",
+    "title_ar": "المناسيب والتصريف",
+    "state": "blocked",
+    "requires": [
+     "منسوب الأرض الطبيعية",
+     "منسوب الشارع",
+     "نقطة الصرف"
+    ],
+    "why_ar": "ميول الرصف والتصريف بيتحددوا من المناسيب، والميول ليها حد أدنى محكوم بكود الصرف.",
+    "effect_ar": "مفيش تفاصيل رصف ولا صرف.",
+    "unblock_ar": "رفع مساحي بمناسيب."
+   }
+  ]
+ },
+ "zones": [
+  {
+   "id": "entry",
+   "name_ar": "منطقة استقبال",
+   "intent_ar": "استقبال من الشارع لباب الفيلا، بعرض يسمح لشخصين بالمرور",
+   "area_m2": null,
+   "blocked_by": "setbacks"
+  },
+  {
+   "id": "seating",
+   "name_ar": "منطقة جلوس",
+   "intent_ar": "جلسة عائلية ظلّها من المبنى في الصيف",
+   "area_m2": null,
+   "blocked_by": "setbacks"
+  },
+  {
+   "id": "green",
+   "name_ar": "منطقة خضراء",
+   "intent_ar": "مسطح أخضر ونباتات على المحيط",
+   "area_m2": null,
+   "blocked_by": "setbacks"
+  },
+  {
+   "id": "water",
+   "name_ar": "عنصر مائي",
+   "intent_ar": "عنصر مائي صغير قريب من الجلسة يشتغل كخلفية صوتية",
+   "area_m2": null,
+   "blocked_by": "setbacks"
+  },
+  {
+   "id": "service",
+   "name_ar": "منطقة خدمات",
+   "intent_ar": "غرفة مضخات ولوحة ري ومخزن أدوات",
+   "area_m2": null,
+   "blocked_by": "setbacks"
+  },
+  {
+   "id": "transition",
+   "name_ar": "منطقة انتقالية",
+   "intent_ar": "الممر بين الاستقبال والجلسة، بيلف حول المبنى",
+   "area_m2": null,
+   "blocked_by": "setbacks"
+  }
+ ],
+ "elements": [
+  {
+   "id": "paving",
+   "name_ar": "الرصف",
+   "part": 3,
+   "needs": [
+    {
+     "k": "سماكة طبقات الرصف",
+     "unit": "مم",
+     "needs_source": true
+    },
+    {
+     "k": "ميل سطح الرصف",
+     "unit": "%",
+     "needs_source": true
+    },
+    {
+     "k": "معامل الاحتكاك الديناميكي DCOF للرصف الخارجي",
+     "unit": "—",
+     "needs_source": true,
+     "note_ar": "الرقم المتأكد عندنا 0.42 وهو لسطح مستوي داخلي مبلل (ANSI A326.3-2021) — مش الرصف الخارجي."
+    }
+   ]
+  },
+  {
+   "id": "pergola",
+   "name_ar": "برجولة",
+   "part": 3,
+   "needs": [
+    {
+     "k": "قطاع المعدن",
+     "unit": "مم",
+     "needs_source": true
+    },
+    {
+     "k": "مسافة الأعمدة",
+     "unit": "م",
+     "needs_source": true
+    },
+    {
+     "k": "معالجة الحماية من التآكل",
+     "unit": "—",
+     "needs_source": true
+    }
+   ]
+  },
+  {
+   "id": "fountain",
+   "name_ar": "نافورة",
+   "part": 5,
+   "needs": [
+    {
+     "k": "معدل التدفق",
+     "unit": "ل/ث",
+     "needs_source": true
+    },
+    {
+     "k": "الضغط عند الفوهة",
+     "unit": "بار",
+     "needs_source": true
+    },
+    {
+     "k": "حجم الخزان وزمن الدوران",
+     "unit": "—",
+     "needs_source": true
+    }
+   ]
+  },
+  {
+   "id": "lighting",
+   "name_ar": "إضاءة خارجية",
+   "part": 8,
+   "needs": [
+    {
+     "k": "مستوى الإضاءة",
+     "unit": "lux",
+     "needs_source": true
+    },
+    {
+     "k": "درجة حرارة اللون",
+     "unit": "K",
+     "needs_source": true
+    },
+    {
+     "k": "معامل الحماية IP",
+     "unit": "—",
+     "needs_source": true
+    }
+   ]
+  },
+  {
+   "id": "irrigation",
+   "name_ar": "شبكة ري",
+   "part": 13,
+   "needs": [
+    {
+     "k": "معدل الري",
+     "unit": "مم/يوم",
+     "needs_source": true
+    },
+    {
+     "k": "ضغط التشغيل",
+     "unit": "بار",
+     "needs_source": true
+    },
+    {
+     "k": "مسافات الرشاشات",
+     "unit": "م",
+     "needs_source": true
+    }
+   ]
+  },
+  {
+   "id": "planting",
+   "name_ar": "زراعة",
+   "part": 4,
+   "needs": [
+    {
+     "k": "مسافات الزراعة لكل نوع",
+     "unit": "م",
+     "needs_source": true
+    },
+    {
+     "k": "حجم الشتلة عند الزراعة",
+     "unit": "—",
+     "needs_source": true
+    },
+    {
+     "k": "معدل نمو ونهاية الحجم",
+     "unit": "—",
+     "needs_source": true
+    }
+   ]
+  },
+  {
+   "id": "furniture",
+   "name_ar": "أثاث خارجي",
+   "part": 3,
+   "needs": [
+    {
+     "k": "أبعاد المقاعد",
+     "unit": "مم",
+     "needs_source": true
+    },
+    {
+     "k": "مادة المقعد وثباتها في الشمس",
+     "unit": "—",
+     "needs_source": true
+    }
+   ]
+  }
+ ],
+ "stages": [
+  {
+   "n": 1,
+   "name_ar": "فكرة المشروع",
+   "state": "done",
+   "have_ar": [
+    "حديقة فيلا على أرض 15×20 مرتبطة بمبنى 15×12",
+    "الهدف: جلسة عائلية ظليلة + عنصر مائي + مسطح أخضر"
+   ],
+   "missing_ar": [],
+   "outputs_ar": [
+    "وصف المشروع في سطرين"
+   ]
+  },
+  {
+   "n": 2,
+   "name_ar": "تحديد احتياجات العميل",
+   "state": "partial",
+   "have_ar": [
+    "استخدام عائلي",
+    "الحديقة ملحقة بفيلا سكنية"
+   ],
+   "missing_ar": [
+    "عدد الأفراد",
+    "احتياجات أطفال",
+    "ميزانية",
+    "هل فيه حيوانات أليفة",
+    "تفضيل نمط تصميمي"
+   ],
+   "outputs_ar": [
+    "قائمة احتياجات موقّعة من العميل"
+   ]
+  },
+  {
+   "n": 3,
+   "name_ar": "دراسة الجدوى",
+   "state": "blocked",
+   "have_ar": [],
+   "missing_ar": [
+    "ميزانية تقديرية",
+    "تكلفة تشغيل سنوية"
+   ],
+   "outputs_ar": [
+    "جدوى مبدئية"
+   ]
+  },
+  {
+   "n": 4,
+   "name_ar": "تحليل الموقع",
+   "state": "partial",
+   "have_ar": [
+    "أبعاد الأرض 15×20 (افتراض)",
+    "بصمة المبنى 180 م²",
+    "المساحة المتبقية 120 م²"
+   ],
+   "missing_ar": [
+    "رفع مساحي بمناسيب",
+    "اتجاه الشمال الحقيقي",
+    "المباني المجاورة وارتفاعاتها",
+    "اتجاه الرياح السائدة",
+    "مصادر الضوضاء"
+   ],
+   "outputs_ar": [
+    "تقرير تحليل موقع"
+   ]
+  },
+  {
+   "n": 5,
+   "name_ar": "الدراسات الجيوتقنية والبيئية",
+   "state": "blocked",
+   "have_ar": [],
+   "missing_ar": [
+    "نوع التربة",
+    "ملوحة التربة",
+    "ملوحة مياه الري",
+    "منسوب المياه الجوفية",
+    "بيانات مناخية موثقة للموقع"
+   ],
+   "outputs_ar": [
+    "تقرير تربة",
+    "بيانات مناخية"
+   ]
+  },
+  {
+   "n": 6,
+   "name_ar": "Concept Design",
+   "state": "partial",
+   "have_ar": [
+    "توزيع وظيفي مبدئي: 6 مناطق",
+    "فكرة العنصر المائي كخلفية صوتية للجلسة"
+   ],
+   "missing_ar": [
+    "اعتماد الارتدادات",
+    "اختيار النمط (مودرن / متوسطي / إسلامي)"
+   ],
+   "outputs_ar": [
+    "سكتش فكرة + مود بورد"
+   ]
+  },
+  {
+   "n": 7,
+   "name_ar": "Schematic Design",
+   "state": "blocked",
+   "have_ar": [],
+   "missing_ar": [
+    "مساحات المناطق (موقوفة على الارتدادات)",
+    "مخطط زراعة مبدئي (موقوف على التربة)"
+   ],
+   "outputs_ar": [
+    "مخطط عام بمقاس"
+   ]
+  },
+  {
+   "n": 8,
+   "name_ar": "Design Development",
+   "state": "blocked",
+   "have_ar": [],
+   "missing_ar": [
+    "تفاصيل الرصف والبرجولة",
+    "اختيار النباتات بمسافاتها"
+   ],
+   "outputs_ar": [
+    "لوحات تطوير تصميم"
+   ]
+  },
+  {
+   "n": 9,
+   "name_ar": "Detailed Design",
+   "state": "blocked",
+   "have_ar": [],
+   "missing_ar": [
+    "تفاصيل تنفيذية",
+    "جداول مواد"
+   ],
+   "outputs_ar": [
+    "تفاصيل"
+   ]
+  },
+  {
+   "n": 10,
+   "name_ar": "BIM Modeling",
+   "state": "not_started",
+   "have_ar": [],
+   "missing_ar": [
+    "مصفوفة متطلبات معلومات للعناصر",
+    "مستوى LOD متفق عليه لكل عنصر"
+   ],
+   "outputs_ar": [
+    "نموذج بمستويات LOD محددة"
+   ]
+  },
+  {
+   "n": 11,
+   "name_ar": "Coordination",
+   "state": "not_started",
+   "have_ar": [],
+   "missing_ar": [
+    "تنسيق مع الإنشائي والميكانيكا والكهرباء"
+   ],
+   "outputs_ar": [
+    "تقرير تعارضات"
+   ]
+  },
+  {
+   "n": 12,
+   "name_ar": "Construction Documentation",
+   "state": "blocked",
+   "have_ar": [],
+   "missing_ar": [
+    "لوحات تنفيذية"
+   ],
+   "outputs_ar": [
+    "حزمة مستندات"
+   ]
+  },
+  {
+   "n": 13,
+   "name_ar": "Shop Drawings",
+   "state": "not_started",
+   "have_ar": [],
+   "missing_ar": [
+    "18 لوحة من الجزء 14"
+   ],
+   "outputs_ar": [
+    "لوحات تنفيذية معتمدة"
+   ]
+  },
+  {
+   "n": 14,
+   "name_ar": "BOQ",
+   "state": "blocked",
+   "have_ar": [],
+   "missing_ar": [
+    "كميات (موقوفة على المساحات والمسافات)"
+   ],
+   "outputs_ar": [
+    "حصر كميات"
+   ]
+  },
+  {
+   "n": 15,
+   "name_ar": "Specifications",
+   "state": "partial",
+   "have_ar": [
+    "مواصفات عامة من مواصفة الموسوعة لكل بند"
+   ],
+   "missing_ar": [
+    "مواصفة زراعة بأرقام المشروع",
+    "مواصفة رصف بسماكات"
+   ],
+   "outputs_ar": [
+    "دفتر مواصفات"
+   ]
+  },
+  {
+   "n": 16,
+   "name_ar": "التسعير",
+   "state": "blocked",
+   "have_ar": [],
+   "missing_ar": [
+    "أسعار موردين",
+    "كميات"
+   ],
+   "outputs_ar": [
+    "تسعير"
+   ]
+  },
+  {
+   "n": 17,
+   "name_ar": "التعاقد",
+   "state": "not_started",
+   "have_ar": [],
+   "missing_ar": [
+    "عقد ونطاق عمل"
+   ],
+   "outputs_ar": [
+    "عقد"
+   ]
+  },
+  {
+   "n": 18,
+   "name_ar": "تجهيز الموقع",
+   "state": "not_started",
+   "have_ar": [],
+   "missing_ar": [
+    "خطة موقع"
+   ],
+   "outputs_ar": [
+    "خطة تجهيز"
+   ]
+  },
+  {
+   "n": 19,
+   "name_ar": "التنفيذ",
+   "state": "not_started",
+   "have_ar": [],
+   "missing_ar": [
+    "برنامج تنفيذ"
+   ],
+   "outputs_ar": [
+    "سجل تنفيذ"
+   ]
+  },
+  {
+   "n": 20,
+   "name_ar": "الاختبارات",
+   "state": "not_started",
+   "have_ar": [],
+   "missing_ar": [
+    "اختبار شبكة الري",
+    "اختبار النافورة",
+    "اختبار الإضاءة"
+   ],
+   "outputs_ar": [
+    "تقارير اختبار"
+   ]
+  },
+  {
+   "n": 21,
+   "name_ar": "Commissioning",
+   "state": "not_started",
+   "have_ar": [],
+   "missing_ar": [
+    "معايير تشغيل"
+   ],
+   "outputs_ar": [
+    "تقرير تشغيل"
+   ]
+  },
+  {
+   "n": 22,
+   "name_ar": "الاستلام",
+   "state": "not_started",
+   "have_ar": [],
+   "missing_ar": [
+    "قائمة ملاحظات"
+   ],
+   "outputs_ar": [
+    "محضر استلام"
+   ]
+  },
+  {
+   "n": 23,
+   "name_ar": "Handover",
+   "state": "not_started",
+   "have_ar": [],
+   "missing_ar": [
+    "ملف تسليم"
+   ],
+   "outputs_ar": [
+    "ملف تسليم"
+   ]
+  },
+  {
+   "n": 24,
+   "name_ar": "As-Built",
+   "state": "not_started",
+   "have_ar": [],
+   "missing_ar": [
+    "لوحات كما نُفذ"
+   ],
+   "outputs_ar": [
+    "As-Built"
+   ]
+  },
+  {
+   "n": 25,
+   "name_ar": "Operation",
+   "state": "partial",
+   "have_ar": [
+    "قائمة الأصول اللي هتتسجل (10 أنواع من الجزء 24)"
+   ],
+   "missing_ar": [
+    "بيانات موردين وضمانات"
+   ],
+   "outputs_ar": [
+    "دليل تشغيل"
+   ]
+  },
+  {
+   "n": 26,
+   "name_ar": "Maintenance",
+   "state": "partial",
+   "have_ar": [
+    "خطة صيانة مبدئية بـ12 بند",
+    "كل تردد متعلّم محتاج مصدر لحد ما يتحدد من كتالوج المورد"
+   ],
+   "missing_ar": [
+    "ترددات معتمدة من الموردين"
+   ],
+   "outputs_ar": [
+    "خطة صيانة سنوية"
+   ]
+  },
+  {
+   "n": 27,
+   "name_ar": "Rehabilitation",
+   "state": "not_started",
+   "have_ar": [],
+   "missing_ar": [
+    "—"
+   ],
+   "outputs_ar": [
+    "—"
+   ]
+  },
+  {
+   "n": 28,
+   "name_ar": "Renovation",
+   "state": "not_started",
+   "have_ar": [],
+   "missing_ar": [
+    "—"
+   ],
+   "outputs_ar": [
+    "—"
+   ]
+  },
+  {
+   "n": 29,
+   "name_ar": "Deconstruction",
+   "state": "not_started",
+   "have_ar": [],
+   "missing_ar": [
+    "—"
+   ],
+   "outputs_ar": [
+    "—"
+   ]
+  },
+  {
+   "n": 30,
+   "name_ar": "Recycling and Reuse",
+   "state": "not_started",
+   "have_ar": [],
+   "missing_ar": [
+    "—"
+   ],
+   "outputs_ar": [
+    "—"
+   ]
+  }
+ ],
+ "maintenance": [
+  {
+   "k": "ري",
+   "what_ar": "ضبط برنامج الري حسب الموسم",
+   "freq": null,
+   "needs_source": true
+  },
+  {
+   "k": "تقليم",
+   "what_ar": "تقليم الأشجار والشجيرات",
+   "freq": null,
+   "needs_source": true
+  },
+  {
+   "k": "قص نجيلة",
+   "what_ar": "قص المسطح الأخضر",
+   "freq": null,
+   "needs_source": true
+  },
+  {
+   "k": "تسميد",
+   "what_ar": "تسميد حسب تحليل التربة",
+   "freq": null,
+   "needs_source": true
+  },
+  {
+   "k": "مكافحة",
+   "what_ar": "مكافحة آفات وأمراض",
+   "freq": null,
+   "needs_source": true
+  },
+  {
+   "k": "نافورة",
+   "what_ar": "تنظيف الفلاتر وفحص المضخات والمستوى",
+   "freq": null,
+   "needs_source": true
+  },
+  {
+   "k": "إضاءة",
+   "what_ar": "فحص الوحدات والكابلات والتأريض",
+   "freq": null,
+   "needs_source": true
+  },
+  {
+   "k": "رصف",
+   "what_ar": "فحص الفواصل والميول والبقع",
+   "freq": null,
+   "needs_source": true
+  },
+  {
+   "k": "أثاث",
+   "what_ar": "فحص التثبيت ومعالجة الخشب",
+   "freq": null,
+   "needs_source": true
+  },
+  {
+   "k": "ري - شبكة",
+   "what_ar": "فحص الرشاشات والنقاطات والتسريبات",
+   "freq": null,
+   "needs_source": true
+  },
+  {
+   "k": "صرف",
+   "what_ar": "تنظيف مصارف ومباريات",
+   "freq": null,
+   "needs_source": true
+  },
+  {
+   "k": "سجل أصول",
+   "what_ar": "تحديث سجل الأصول بالأعطال والإصلاحات",
+   "freq": null,
+   "needs_source": true
+  }
+ ],
+ "open_questions": [
+  "الارتدادات الحاكمة من المخطط التفصيلي — الرقم ومصدره",
+  "هل أرض 15×20 مقاسة ولا افتراض؟ محتاج رفع مساحي",
+  "نمط التصميم المطلوب: مودرن / متوسطي / إسلامي",
+  "ميزانية المشروع"
+ ]
+}
