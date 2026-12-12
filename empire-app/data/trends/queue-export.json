@@ -1,6 +1,6 @@
 {
  "schema": "empire.trends.queue-export/1",
- "generated_at": "2026-12-12T17:20:43Z",
+ "generated_at": "2026-12-12T17:27:37Z",
  "note": "every row that passed every gate this build and is waiting for a publishing slot. Fields are the ones the production line asked for. Other surfaces (Medium, Quora, social) can take the same rows: the gate work is already done.",
  "count": 112,
  "rows": [
@@ -30,8 +30,8 @@
     {
      "surface": "blogger",
      "target": "laab",
-     "state": "constrained",
-     "note": "Blogger API daily write quota"
+     "state": "paced",
+     "note": "Blogger API rate limit, not a daily quota: a 429 at 18:38 was writing again at 19:05. Writes need spacing, the rows are not stranded. Exact number and scope being read from the Cloud console by the production line."
     },
     {
      "surface": "social",
@@ -102,8 +102,8 @@
     {
      "surface": "blogger",
      "target": "tarikh-hadarat",
-     "state": "constrained",
-     "note": "Blogger API daily write quota"
+     "state": "paced",
+     "note": "Blogger API rate limit, not a daily quota: a 429 at 18:38 was writing again at 19:05. Writes need spacing, the rows are not stranded. Exact number and scope being read from the Cloud console by the production line."
     },
     {
      "surface": "social",
@@ -187,8 +187,8 @@
     {
      "surface": "blogger",
      "target": "mostaqbal-alalam",
-     "state": "constrained",
-     "note": "Blogger API daily write quota"
+     "state": "paced",
+     "note": "Blogger API rate limit, not a daily quota: a 429 at 18:38 was writing again at 19:05. Writes need spacing, the rows are not stranded. Exact number and scope being read from the Cloud console by the production line."
     },
     {
      "surface": "social",
@@ -265,8 +265,8 @@
     {
      "surface": "blogger",
      "target": "why-we-forget",
-     "state": "constrained",
-     "note": "Blogger API daily write quota"
+     "state": "paced",
+     "note": "Blogger API rate limit, not a daily quota: a 429 at 18:38 was writing again at 19:05. Writes need spacing, the rows are not stranded. Exact number and scope being read from the Cloud console by the production line."
     },
     {
      "surface": "social",
@@ -344,8 +344,8 @@
     {
      "surface": "blogger",
      "target": "architecture-engineer",
-     "state": "constrained",
-     "note": "Blogger API daily write quota"
+     "state": "paced",
+     "note": "Blogger API rate limit, not a daily quota: a 429 at 18:38 was writing again at 19:05. Writes need spacing, the rows are not stranded. Exact number and scope being read from the Cloud console by the production line."
     },
     {
      "surface": "social",
@@ -422,8 +422,8 @@
     {
      "surface": "blogger",
      "target": "tarikh-hadarat",
-     "state": "constrained",
-     "note": "Blogger API daily write quota"
+     "state": "paced",
+     "note": "Blogger API rate limit, not a daily quota: a 429 at 18:38 was writing again at 19:05. Writes need spacing, the rows are not stranded. Exact number and scope being read from the Cloud console by the production line."
     },
     {
      "surface": "social",
@@ -504,8 +504,8 @@
     {
      "surface": "blogger",
      "target": "english-bel-arabiyy",
-     "state": "constrained",
-     "note": "Blogger API daily write quota"
+     "state": "paced",
+     "note": "Blogger API rate limit, not a daily quota: a 429 at 18:38 was writing again at 19:05. Writes need spacing, the rows are not stranded. Exact number and scope being read from the Cloud console by the production line."
     },
     {
      "surface": "social",
@@ -576,8 +576,8 @@
     {
      "surface": "blogger",
      "target": "tarikh-hadarat",
-     "state": "constrained",
-     "note": "Blogger API daily write quota"
+     "state": "paced",
+     "note": "Blogger API rate limit, not a daily quota: a 429 at 18:38 was writing again at 19:05. Writes need spacing, the rows are not stranded. Exact number and scope being read from the Cloud console by the production line."
     },
     {
      "surface": "social",
@@ -659,8 +659,8 @@
     {
      "surface": "blogger",
      "target": "architecture-engineer",
-     "state": "constrained",
-     "note": "Blogger API daily write quota"
+     "state": "paced",
+     "note": "Blogger API rate limit, not a daily quota: a 429 at 18:38 was writing again at 19:05. Writes need spacing, the rows are not stranded. Exact number and scope being read from the Cloud console by the production line."
     },
     {
      "surface": "social",
@@ -745,8 +745,8 @@
     {
      "surface": "blogger",
      "target": "mostaqbal-alalam",
-     "state": "constrained",
-     "note": "Blogger API daily write quota"
+     "state": "paced",
+     "note": "Blogger API rate limit, not a daily quota: a 429 at 18:38 was writing again at 19:05. Writes need spacing, the rows are not stranded. Exact number and scope being read from the Cloud console by the production line."
     },
     {
      "surface": "social",
@@ -824,8 +824,8 @@
     {
      "surface": "blogger",
      "target": "mostaqbal-alalam",
-     "state": "constrained",
-     "note": "Blogger API daily write quota"
+     "state": "paced",
+     "note": "Blogger API rate limit, not a daily quota: a 429 at 18:38 was writing again at 19:05. Writes need spacing, the rows are not stranded. Exact number and scope being read from the Cloud console by the production line."
     },
     {
      "surface": "social",
@@ -900,8 +900,8 @@
     {
      "surface": "blogger",
      "target": "cairoontheline",
-     "state": "constrained",
-     "note": "Blogger API daily write quota"
+     "state": "paced",
+     "note": "Blogger API rate limit, not a daily quota: a 429 at 18:38 was writing again at 19:05. Writes need spacing, the rows are not stranded. Exact number and scope being read from the Cloud console by the production line."
     },
     {
      "surface": "social",
@@ -976,8 +976,8 @@
     {
      "surface": "blogger",
      "target": "alamaq-albihar",
-     "state": "constrained",
-     "note": "Blogger API daily write quota"
+     "state": "paced",
+     "note": "Blogger API rate limit, not a daily quota: a 429 at 18:38 was writing again at 19:05. Writes need spacing, the rows are not stranded. Exact number and scope being read from the Cloud console by the production line."
     },
     {
      "surface": "social",
@@ -1052,8 +1052,8 @@
     {
      "surface": "blogger",
      "target": "alamaq-albihar",
-     "state": "constrained",
-     "note": "Blogger API daily write quota"
+     "state": "paced",
+     "note": "Blogger API rate limit, not a daily quota: a 429 at 18:38 was writing again at 19:05. Writes need spacing, the rows are not stranded. Exact number and scope being read from the Cloud console by the production line."
     },
     {
      "surface": "social",
@@ -1128,8 +1128,8 @@
     {
      "surface": "blogger",
      "target": "alamaq-albihar",
-     "state": "constrained",
-     "note": "Blogger API daily write quota"
+     "state": "paced",
+     "note": "Blogger API rate limit, not a daily quota: a 429 at 18:38 was writing again at 19:05. Writes need spacing, the rows are not stranded. Exact number and scope being read from the Cloud console by the production line."
     },
     {
      "surface": "social",
@@ -1204,8 +1204,8 @@
     {
      "surface": "blogger",
      "target": "mostaqbal-alalam",
-     "state": "constrained",
-     "note": "Blogger API daily write quota"
+     "state": "paced",
+     "note": "Blogger API rate limit, not a daily quota: a 429 at 18:38 was writing again at 19:05. Writes need spacing, the rows are not stranded. Exact number and scope being read from the Cloud console by the production line."
     },
     {
      "surface": "social",
@@ -1280,8 +1280,8 @@
     {
      "surface": "blogger",
      "target": "mostaqbal-alalam",
-     "state": "constrained",
-     "note": "Blogger API daily write quota"
+     "state": "paced",
+     "note": "Blogger API rate limit, not a daily quota: a 429 at 18:38 was writing again at 19:05. Writes need spacing, the rows are not stranded. Exact number and scope being read from the Cloud console by the production line."
     },
     {
      "surface": "social",
@@ -1356,8 +1356,8 @@
     {
      "surface": "blogger",
      "target": "arabic-animal-world-ar",
-     "state": "constrained",
-     "note": "Blogger API daily write quota"
+     "state": "paced",
+     "note": "Blogger API rate limit, not a daily quota: a 429 at 18:38 was writing again at 19:05. Writes need spacing, the rows are not stranded. Exact number and scope being read from the Cloud console by the production line."
     },
     {
      "surface": "social",
@@ -1432,8 +1432,8 @@
     {
      "surface": "blogger",
      "target": "hekayat-alnojoom",
-     "state": "constrained",
-     "note": "Blogger API daily write quota"
+     "state": "paced",
+     "note": "Blogger API rate limit, not a daily quota: a 429 at 18:38 was writing again at 19:05. Writes need spacing, the rows are not stranded. Exact number and scope being read from the Cloud console by the production line."
     },
     {
      "surface": "social",
@@ -1508,8 +1508,8 @@
     {
      "surface": "blogger",
      "target": "ulum-basita-science",
-     "state": "constrained",
-     "note": "Blogger API daily write quota"
+     "state": "paced",
+     "note": "Blogger API rate limit, not a daily quota: a 429 at 18:38 was writing again at 19:05. Writes need spacing, the rows are not stranded. Exact number and scope being read from the Cloud console by the production line."
     },
     {
      "surface": "social",
@@ -1584,8 +1584,8 @@
     {
      "surface": "blogger",
      "target": "ulum-basita-science",
-     "state": "constrained",
-     "note": "Blogger API daily write quota"
+     "state": "paced",
+     "note": "Blogger API rate limit, not a daily quota: a 429 at 18:38 was writing again at 19:05. Writes need spacing, the rows are not stranded. Exact number and scope being read from the Cloud console by the production line."
     },
     {
      "surface": "social",
@@ -1660,8 +1660,8 @@
     {
      "surface": "blogger",
      "target": "ulum-basita-science",
-     "state": "constrained",
-     "note": "Blogger API daily write quota"
+     "state": "paced",
+     "note": "Blogger API rate limit, not a daily quota: a 429 at 18:38 was writing again at 19:05. Writes need spacing, the rows are not stranded. Exact number and scope being read from the Cloud console by the production line."
     },
     {
      "surface": "social",
@@ -1736,8 +1736,8 @@
     {
      "surface": "blogger",
      "target": "9amazon",
-     "state": "constrained",
-     "note": "Blogger API daily write quota"
+     "state": "paced",
+     "note": "Blogger API rate limit, not a daily quota: a 429 at 18:38 was writing again at 19:05. Writes need spacing, the rows are not stranded. Exact number and scope being read from the Cloud console by the production line."
     },
     {
      "surface": "social",
@@ -1806,8 +1806,8 @@
     {
      "surface": "blogger",
      "target": "9amazon",
-     "state": "constrained",
-     "note": "Blogger API daily write quota"
+     "state": "paced",
+     "note": "Blogger API rate limit, not a daily quota: a 429 at 18:38 was writing again at 19:05. Writes need spacing, the rows are not stranded. Exact number and scope being read from the Cloud console by the production line."
     },
     {
      "surface": "social",
@@ -1876,8 +1876,8 @@
     {
      "surface": "blogger",
      "target": "9amazon",
-     "state": "constrained",
-     "note": "Blogger API daily write quota"
+     "state": "paced",
+     "note": "Blogger API rate limit, not a daily quota: a 429 at 18:38 was writing again at 19:05. Writes need spacing, the rows are not stranded. Exact number and scope being read from the Cloud console by the production line."
     },
     {
      "surface": "social",
@@ -1946,8 +1946,8 @@
     {
      "surface": "blogger",
      "target": "9amazon",
-     "state": "constrained",
-     "note": "Blogger API daily write quota"
+     "state": "paced",
+     "note": "Blogger API rate limit, not a daily quota: a 429 at 18:38 was writing again at 19:05. Writes need spacing, the rows are not stranded. Exact number and scope being read from the Cloud console by the production line."
     },
     {
      "surface": "social",
@@ -2016,8 +2016,8 @@
     {
      "surface": "blogger",
      "target": "9amazon",
-     "state": "constrained",
-     "note": "Blogger API daily write quota"
+     "state": "paced",
+     "note": "Blogger API rate limit, not a daily quota: a 429 at 18:38 was writing again at 19:05. Writes need spacing, the rows are not stranded. Exact number and scope being read from the Cloud console by the production line."
     },
     {
      "surface": "social",
@@ -2086,8 +2086,8 @@
     {
      "surface": "blogger",
      "target": "9amazon",
-     "state": "constrained",
-     "note": "Blogger API daily write quota"
+     "state": "paced",
+     "note": "Blogger API rate limit, not a daily quota: a 429 at 18:38 was writing again at 19:05. Writes need spacing, the rows are not stranded. Exact number and scope being read from the Cloud console by the production line."
     },
     {
      "surface": "social",
@@ -2156,8 +2156,8 @@
     {
      "surface": "blogger",
      "target": "9amazon",
-     "state": "constrained",
-     "note": "Blogger API daily write quota"
+     "state": "paced",
+     "note": "Blogger API rate limit, not a daily quota: a 429 at 18:38 was writing again at 19:05. Writes need spacing, the rows are not stranded. Exact number and scope being read from the Cloud console by the production line."
     },
     {
      "surface": "social",
@@ -2226,8 +2226,8 @@
     {
      "surface": "blogger",
      "target": "9amazon",
-     "state": "constrained",
-     "note": "Blogger API daily write quota"
+     "state": "paced",
+     "note": "Blogger API rate limit, not a daily quota: a 429 at 18:38 was writing again at 19:05. Writes need spacing, the rows are not stranded. Exact number and scope being read from the Cloud console by the production line."
     },
     {
      "surface": "social",
@@ -2296,8 +2296,8 @@
     {
      "surface": "blogger",
      "target": "9amazon",
-     "state": "constrained",
-     "note": "Blogger API daily write quota"
+     "state": "paced",
+     "note": "Blogger API rate limit, not a daily quota: a 429 at 18:38 was writing again at 19:05. Writes need spacing, the rows are not stranded. Exact number and scope being read from the Cloud console by the production line."
     },
     {
      "surface": "social",
@@ -2366,8 +2366,8 @@
     {
      "surface": "blogger",
      "target": "9amazon",
-     "state": "constrained",
-     "note": "Blogger API daily write quota"
+     "state": "paced",
+     "note": "Blogger API rate limit, not a daily quota: a 429 at 18:38 was writing again at 19:05. Writes need spacing, the rows are not stranded. Exact number and scope being read from the Cloud console by the production line."
     },
     {
      "surface": "social",
@@ -2436,8 +2436,8 @@
     {
      "surface": "blogger",
      "target": "9amazon",
-     "state": "constrained",
-     "note": "Blogger API daily write quota"
+     "state": "paced",
+     "note": "Blogger API rate limit, not a daily quota: a 429 at 18:38 was writing again at 19:05. Writes need spacing, the rows are not stranded. Exact number and scope being read from the Cloud console by the production line."
     },
     {
      "surface": "social",
@@ -2506,8 +2506,8 @@
     {
      "surface": "blogger",
      "target": "9amazon",
-     "state": "constrained",
-     "note": "Blogger API daily write quota"
+     "state": "paced",
+     "note": "Blogger API rate limit, not a daily quota: a 429 at 18:38 was writing again at 19:05. Writes need spacing, the rows are not stranded. Exact number and scope being read from the Cloud console by the production line."
     },
     {
      "surface": "social",
@@ -2576,8 +2576,8 @@
     {
      "surface": "blogger",
      "target": "9amazon",
-     "state": "constrained",
-     "note": "Blogger API daily write quota"
+     "state": "paced",
+     "note": "Blogger API rate limit, not a daily quota: a 429 at 18:38 was writing again at 19:05. Writes need spacing, the rows are not stranded. Exact number and scope being read from the Cloud console by the production line."
     },
     {
      "surface": "social",
@@ -2646,8 +2646,8 @@
     {
      "surface": "blogger",
      "target": "9amazon",
-     "state": "constrained",
-     "note": "Blogger API daily write quota"
+     "state": "paced",
+     "note": "Blogger API rate limit, not a daily quota: a 429 at 18:38 was writing again at 19:05. Writes need spacing, the rows are not stranded. Exact number and scope being read from the Cloud console by the production line."
     },
     {
      "surface": "social",
@@ -2716,8 +2716,8 @@
     {
      "surface": "blogger",
      "target": "9amazon",
-     "state": "constrained",
-     "note": "Blogger API daily write quota"
+     "state": "paced",
+     "note": "Blogger API rate limit, not a daily quota: a 429 at 18:38 was writing again at 19:05. Writes need spacing, the rows are not stranded. Exact number and scope being read from the Cloud console by the production line."
     },
     {
      "surface": "social",
@@ -2786,8 +2786,8 @@
     {
      "surface": "blogger",
      "target": "9amazon",
-     "state": "constrained",
-     "note": "Blogger API daily write quota"
+     "state": "paced",
+     "note": "Blogger API rate limit, not a daily quota: a 429 at 18:38 was writing again at 19:05. Writes need spacing, the rows are not stranded. Exact number and scope being read from the Cloud console by the production line."
     },
     {
      "surface": "social",
@@ -2856,8 +2856,8 @@
     {
      "surface": "blogger",
      "target": "9amazon",
-     "state": "constrained",
-     "note": "Blogger API daily write quota"
+     "state": "paced",
+     "note": "Blogger API rate limit, not a daily quota: a 429 at 18:38 was writing again at 19:05. Writes need spacing, the rows are not stranded. Exact number and scope being read from the Cloud console by the production line."
     },
     {
      "surface": "social",
@@ -2926,8 +2926,8 @@
     {
      "surface": "blogger",
      "target": "9amazon",
-     "state": "constrained",
-     "note": "Blogger API daily write quota"
+     "state": "paced",
+     "note": "Blogger API rate limit, not a daily quota: a 429 at 18:38 was writing again at 19:05. Writes need spacing, the rows are not stranded. Exact number and scope being read from the Cloud console by the production line."
     },
     {
      "surface": "social",
@@ -2996,8 +2996,8 @@
     {
      "surface": "blogger",
      "target": "9amazon",
-     "state": "constrained",
-     "note": "Blogger API daily write quota"
+     "state": "paced",
+     "note": "Blogger API rate limit, not a daily quota: a 429 at 18:38 was writing again at 19:05. Writes need spacing, the rows are not stranded. Exact number and scope being read from the Cloud console by the production line."
     },
     {
      "surface": "social",
@@ -3066,8 +3066,8 @@
     {
      "surface": "blogger",
      "target": "9amazon",
-     "state": "constrained",
-     "note": "Blogger API daily write quota"
+     "state": "paced",
+     "note": "Blogger API rate limit, not a daily quota: a 429 at 18:38 was writing again at 19:05. Writes need spacing, the rows are not stranded. Exact number and scope being read from the Cloud console by the production line."
     },
     {
      "surface": "social",
@@ -3136,8 +3136,8 @@
     {
      "surface": "blogger",
      "target": "9amazon",
-     "state": "constrained",
-     "note": "Blogger API daily write quota"
+     "state": "paced",
+     "note": "Blogger API rate limit, not a daily quota: a 429 at 18:38 was writing again at 19:05. Writes need spacing, the rows are not stranded. Exact number and scope being read from the Cloud console by the production line."
     },
     {
      "surface": "social",
@@ -3206,8 +3206,8 @@
     {
      "surface": "blogger",
      "target": "9amazon",
-     "state": "constrained",
-     "note": "Blogger API daily write quota"
+     "state": "paced",
+     "note": "Blogger API rate limit, not a daily quota: a 429 at 18:38 was writing again at 19:05. Writes need spacing, the rows are not stranded. Exact number and scope being read from the Cloud console by the production line."
     },
     {
      "surface": "social",
@@ -3276,8 +3276,8 @@
     {
      "surface": "blogger",
      "target": "9amazon",
-     "state": "constrained",
-     "note": "Blogger API daily write quota"
+     "state": "paced",
+     "note": "Blogger API rate limit, not a daily quota: a 429 at 18:38 was writing again at 19:05. Writes need spacing, the rows are not stranded. Exact number and scope being read from the Cloud console by the production line."
     },
     {
      "surface": "social",
@@ -3346,8 +3346,8 @@
     {
      "surface": "blogger",
      "target": "9amazon",
-     "state": "constrained",
-     "note": "Blogger API daily write quota"
+     "state": "paced",
+     "note": "Blogger API rate limit, not a daily quota: a 429 at 18:38 was writing again at 19:05. Writes need spacing, the rows are not stranded. Exact number and scope being read from the Cloud console by the production line."
     },
     {
      "surface": "social",
@@ -3416,8 +3416,8 @@
     {
      "surface": "blogger",
      "target": "9amazon",
-     "state": "constrained",
-     "note": "Blogger API daily write quota"
+     "state": "paced",
+     "note": "Blogger API rate limit, not a daily quota: a 429 at 18:38 was writing again at 19:05. Writes need spacing, the rows are not stranded. Exact number and scope being read from the Cloud console by the production line."
     },
     {
      "surface": "social",
@@ -3486,8 +3486,8 @@
     {
      "surface": "blogger",
      "target": "9amazon",
-     "state": "constrained",
-     "note": "Blogger API daily write quota"
+     "state": "paced",
+     "note": "Blogger API rate limit, not a daily quota: a 429 at 18:38 was writing again at 19:05. Writes need spacing, the rows are not stranded. Exact number and scope being read from the Cloud console by the production line."
     },
     {
      "surface": "social",
@@ -3556,8 +3556,8 @@
     {
      "surface": "blogger",
      "target": "9amazon",
-     "state": "constrained",
-     "note": "Blogger API daily write quota"
+     "state": "paced",
+     "note": "Blogger API rate limit, not a daily quota: a 429 at 18:38 was writing again at 19:05. Writes need spacing, the rows are not stranded. Exact number and scope being read from the Cloud console by the production line."
     },
     {
      "surface": "social",
@@ -3626,8 +3626,8 @@
     {
      "surface": "blogger",
      "target": "9amazon",
-     "state": "constrained",
-     "note": "Blogger API daily write quota"
+     "state": "paced",
+     "note": "Blogger API rate limit, not a daily quota: a 429 at 18:38 was writing again at 19:05. Writes need spacing, the rows are not stranded. Exact number and scope being read from the Cloud console by the production line."
     },
     {
      "surface": "social",
@@ -3696,8 +3696,8 @@
     {
      "surface": "blogger",
      "target": "9amazon",
-     "state": "constrained",
-     "note": "Blogger API daily write quota"
+     "state": "paced",
+     "note": "Blogger API rate limit, not a daily quota: a 429 at 18:38 was writing again at 19:05. Writes need spacing, the rows are not stranded. Exact number and scope being read from the Cloud console by the production line."
     },
     {
      "surface": "social",
@@ -3766,8 +3766,8 @@
     {
      "surface": "blogger",
      "target": "9amazon",
-     "state": "constrained",
-     "note": "Blogger API daily write quota"
+     "state": "paced",
+     "note": "Blogger API rate limit, not a daily quota: a 429 at 18:38 was writing again at 19:05. Writes need spacing, the rows are not stranded. Exact number and scope being read from the Cloud console by the production line."
     },
     {
      "surface": "social",
@@ -3836,8 +3836,8 @@
     {
      "surface": "blogger",
      "target": "9amazon",
-     "state": "constrained",
-     "note": "Blogger API daily write quota"
+     "state": "paced",
+     "note": "Blogger API rate limit, not a daily quota: a 429 at 18:38 was writing again at 19:05. Writes need spacing, the rows are not stranded. Exact number and scope being read from the Cloud console by the production line."
     },
     {
      "surface": "social",
@@ -3906,8 +3906,8 @@
     {
      "surface": "blogger",
      "target": "9amazon",
-     "state": "constrained",
-     "note": "Blogger API daily write quota"
+     "state": "paced",
+     "note": "Blogger API rate limit, not a daily quota: a 429 at 18:38 was writing again at 19:05. Writes need spacing, the rows are not stranded. Exact number and scope being read from the Cloud console by the production line."
     },
     {
      "surface": "social",
@@ -3976,8 +3976,8 @@
     {
      "surface": "blogger",
      "target": "9amazon",
-     "state": "constrained",
-     "note": "Blogger API daily write quota"
+     "state": "paced",
+     "note": "Blogger API rate limit, not a daily quota: a 429 at 18:38 was writing again at 19:05. Writes need spacing, the rows are not stranded. Exact number and scope being read from the Cloud console by the production line."
     },
     {
      "surface": "social",
@@ -4046,8 +4046,8 @@
     {
      "surface": "blogger",
      "target": "9amazon",
-     "state": "constrained",
-     "note": "Blogger API daily write quota"
+     "state": "paced",
+     "note": "Blogger API rate limit, not a daily quota: a 429 at 18:38 was writing again at 19:05. Writes need spacing, the rows are not stranded. Exact number and scope being read from the Cloud console by the production line."
     },
     {
      "surface": "social",
@@ -4116,8 +4116,8 @@
     {
      "surface": "blogger",
      "target": "9amazon",
-     "state": "constrained",
-     "note": "Blogger API daily write quota"
+     "state": "paced",
+     "note": "Blogger API rate limit, not a daily quota: a 429 at 18:38 was writing again at 19:05. Writes need spacing, the rows are not stranded. Exact number and scope being read from the Cloud console by the production line."
     },
     {
      "surface": "social",
@@ -4186,8 +4186,8 @@
     {
      "surface": "blogger",
      "target": "9amazon",
-     "state": "constrained",
-     "note": "Blogger API daily write quota"
+     "state": "paced",
+     "note": "Blogger API rate limit, not a daily quota: a 429 at 18:38 was writing again at 19:05. Writes need spacing, the rows are not stranded. Exact number and scope being read from the Cloud console by the production line."
     },
     {
      "surface": "social",
@@ -4256,8 +4256,8 @@
     {
      "surface": "blogger",
      "target": "9amazon",
-     "state": "constrained",
-     "note": "Blogger API daily write quota"
+     "state": "paced",
+     "note": "Blogger API rate limit, not a daily quota: a 429 at 18:38 was writing again at 19:05. Writes need spacing, the rows are not stranded. Exact number and scope being read from the Cloud console by the production line."
     },
     {
      "surface": "social",
@@ -4326,8 +4326,8 @@
     {
      "surface": "blogger",
      "target": "9amazon",
-     "state": "constrained",
-     "note": "Blogger API daily write quota"
+     "state": "paced",
+     "note": "Blogger API rate limit, not a daily quota: a 429 at 18:38 was writing again at 19:05. Writes need spacing, the rows are not stranded. Exact number and scope being read from the Cloud console by the production line."
     },
     {
      "surface": "social",
@@ -4396,8 +4396,8 @@
     {
      "surface": "blogger",
      "target": "9amazon",
-     "state": "constrained",
-     "note": "Blogger API daily write quota"
+     "state": "paced",
+     "note": "Blogger API rate limit, not a daily quota: a 429 at 18:38 was writing again at 19:05. Writes need spacing, the rows are not stranded. Exact number and scope being read from the Cloud console by the production line."
     },
     {
      "surface": "social",
@@ -4466,8 +4466,8 @@
     {
      "surface": "blogger",
      "target": "9amazon",
-     "state": "constrained",
-     "note": "Blogger API daily write quota"
+     "state": "paced",
+     "note": "Blogger API rate limit, not a daily quota: a 429 at 18:38 was writing again at 19:05. Writes need spacing, the rows are not stranded. Exact number and scope being read from the Cloud console by the production line."
     },
     {
      "surface": "social",
@@ -4536,8 +4536,8 @@
     {
      "surface": "blogger",
      "target": "9amazon",
-     "state": "constrained",
-     "note": "Blogger API daily write quota"
+     "state": "paced",
+     "note": "Blogger API rate limit, not a daily quota: a 429 at 18:38 was writing again at 19:05. Writes need spacing, the rows are not stranded. Exact number and scope being read from the Cloud console by the production line."
     },
     {
      "surface": "social",
@@ -4606,8 +4606,8 @@
     {
      "surface": "blogger",
      "target": "9amazon",
-     "state": "constrained",
-     "note": "Blogger API daily write quota"
+     "state": "paced",
+     "note": "Blogger API rate limit, not a daily quota: a 429 at 18:38 was writing again at 19:05. Writes need spacing, the rows are not stranded. Exact number and scope being read from the Cloud console by the production line."
     },
     {
      "surface": "social",
@@ -4676,8 +4676,8 @@
     {
      "surface": "blogger",
      "target": "9amazon",
-     "state": "constrained",
-     "note": "Blogger API daily write quota"
+     "state": "paced",
+     "note": "Blogger API rate limit, not a daily quota: a 429 at 18:38 was writing again at 19:05. Writes need spacing, the rows are not stranded. Exact number and scope being read from the Cloud console by the production line."
     },
     {
      "surface": "social",
@@ -4746,8 +4746,8 @@
     {
      "surface": "blogger",
      "target": "9amazon",
-     "state": "constrained",
-     "note": "Blogger API daily write quota"
+     "state": "paced",
+     "note": "Blogger API rate limit, not a daily quota: a 429 at 18:38 was writing again at 19:05. Writes need spacing, the rows are not stranded. Exact number and scope being read from the Cloud console by the production line."
     },
     {
      "surface": "social",
@@ -4816,8 +4816,8 @@
     {
      "surface": "blogger",
      "target": "9amazon",
-     "state": "constrained",
-     "note": "Blogger API daily write quota"
+     "state": "paced",
+     "note": "Blogger API rate limit, not a daily quota: a 429 at 18:38 was writing again at 19:05. Writes need spacing, the rows are not stranded. Exact number and scope being read from the Cloud console by the production line."
     },
     {
      "surface": "social",
@@ -4886,8 +4886,8 @@
     {
      "surface": "blogger",
      "target": "9amazon",
-     "state": "constrained",
-     "note": "Blogger API daily write quota"
+     "state": "paced",
+     "note": "Blogger API rate limit, not a daily quota: a 429 at 18:38 was writing again at 19:05. Writes need spacing, the rows are not stranded. Exact number and scope being read from the Cloud console by the production line."
     },
     {
      "surface": "social",
@@ -4956,8 +4956,8 @@
     {
      "surface": "blogger",
      "target": "9amazon",
-     "state": "constrained",
-     "note": "Blogger API daily write quota"
+     "state": "paced",
+     "note": "Blogger API rate limit, not a daily quota: a 429 at 18:38 was writing again at 19:05. Writes need spacing, the rows are not stranded. Exact number and scope being read from the Cloud console by the production line."
     },
     {
      "surface": "social",
@@ -5026,8 +5026,8 @@
     {
      "surface": "blogger",
      "target": "9amazon",
-     "state": "constrained",
-     "note": "Blogger API daily write quota"
+     "state": "paced",
+     "note": "Blogger API rate limit, not a daily quota: a 429 at 18:38 was writing again at 19:05. Writes need spacing, the rows are not stranded. Exact number and scope being read from the Cloud console by the production line."
     },
     {
      "surface": "social",
@@ -5096,8 +5096,8 @@
     {
      "surface": "blogger",
      "target": "9amazon",
-     "state": "constrained",
-     "note": "Blogger API daily write quota"
+     "state": "paced",
+     "note": "Blogger API rate limit, not a daily quota: a 429 at 18:38 was writing again at 19:05. Writes need spacing, the rows are not stranded. Exact number and scope being read from the Cloud console by the production line."
     },
     {
      "surface": "social",
@@ -5166,8 +5166,8 @@
     {
      "surface": "blogger",
      "target": "9amazon",
-     "state": "constrained",
-     "note": "Blogger API daily write quota"
+     "state": "paced",
+     "note": "Blogger API rate limit, not a daily quota: a 429 at 18:38 was writing again at 19:05. Writes need spacing, the rows are not stranded. Exact number and scope being read from the Cloud console by the production line."
     },
     {
      "surface": "social",
@@ -5236,8 +5236,8 @@
     {
      "surface": "blogger",
      "target": "9amazon",
-     "state": "constrained",
-     "note": "Blogger API daily write quota"
+     "state": "paced",
+     "note": "Blogger API rate limit, not a daily quota: a 429 at 18:38 was writing again at 19:05. Writes need spacing, the rows are not stranded. Exact number and scope being read from the Cloud console by the production line."
     },
     {
      "surface": "social",
@@ -5306,8 +5306,8 @@
     {
      "surface": "blogger",
      "target": "9amazon",
-     "state": "constrained",
-     "note": "Blogger API daily write quota"
+     "state": "paced",
+     "note": "Blogger API rate limit, not a daily quota: a 429 at 18:38 was writing again at 19:05. Writes need spacing, the rows are not stranded. Exact number and scope being read from the Cloud console by the production line."
     },
     {
      "surface": "social",
@@ -5376,8 +5376,8 @@
     {
      "surface": "blogger",
      "target": "9amazon",
-     "state": "constrained",
-     "note": "Blogger API daily write quota"
+     "state": "paced",
+     "note": "Blogger API rate limit, not a daily quota: a 429 at 18:38 was writing again at 19:05. Writes need spacing, the rows are not stranded. Exact number and scope being read from the Cloud console by the production line."
     },
     {
      "surface": "social",
@@ -5446,8 +5446,8 @@
     {
      "surface": "blogger",
      "target": "english-bel-arabiyy",
-     "state": "constrained",
-     "note": "Blogger API daily write quota"
+     "state": "paced",
+     "note": "Blogger API rate limit, not a daily quota: a 429 at 18:38 was writing again at 19:05. Writes need spacing, the rows are not stranded. Exact number and scope being read from the Cloud console by the production line."
     },
     {
      "surface": "social",
@@ -5522,8 +5522,8 @@
     {
      "surface": "blogger",
      "target": "english-bel-arabiyy",
-     "state": "constrained",
-     "note": "Blogger API daily write quota"
+     "state": "paced",
+     "note": "Blogger API rate limit, not a daily quota: a 429 at 18:38 was writing again at 19:05. Writes need spacing, the rows are not stranded. Exact number and scope being read from the Cloud console by the production line."
     },
     {
      "surface": "social",
@@ -5598,8 +5598,8 @@
     {
      "surface": "blogger",
      "target": "english-bel-arabiyy",
-     "state": "constrained",
-     "note": "Blogger API daily write quota"
+     "state": "paced",
+     "note": "Blogger API rate limit, not a daily quota: a 429 at 18:38 was writing again at 19:05. Writes need spacing, the rows are not stranded. Exact number and scope being read from the Cloud console by the production line."
     },
     {
      "surface": "social",
@@ -5674,8 +5674,8 @@
     {
      "surface": "blogger",
      "target": "english-bel-arabiyy",
-     "state": "constrained",
-     "note": "Blogger API daily write quota"
+     "state": "paced",
+     "note": "Blogger API rate limit, not a daily quota: a 429 at 18:38 was writing again at 19:05. Writes need spacing, the rows are not stranded. Exact number and scope being read from the Cloud console by the production line."
     },
     {
      "surface": "social",
@@ -5750,8 +5750,8 @@
     {
      "surface": "blogger",
      "target": "english-bel-arabiyy",
-     "state": "constrained",
-     "note": "Blogger API daily write quota"
+     "state": "paced",
+     "note": "Blogger API rate limit, not a daily quota: a 429 at 18:38 was writing again at 19:05. Writes need spacing, the rows are not stranded. Exact number and scope being read from the Cloud console by the production line."
     },
     {
      "surface": "social",
@@ -5826,8 +5826,8 @@
     {
      "surface": "blogger",
      "target": "english-bel-arabiyy",
-     "state": "constrained",
-     "note": "Blogger API daily write quota"
+     "state": "paced",
+     "note": "Blogger API rate limit, not a daily quota: a 429 at 18:38 was writing again at 19:05. Writes need spacing, the rows are not stranded. Exact number and scope being read from the Cloud console by the production line."
     },
     {
      "surface": "social",
@@ -5902,8 +5902,8 @@
     {
      "surface": "blogger",
      "target": "english-bel-arabiyy",
-     "state": "constrained",
-     "note": "Blogger API daily write quota"
+     "state": "paced",
+     "note": "Blogger API rate limit, not a daily quota: a 429 at 18:38 was writing again at 19:05. Writes need spacing, the rows are not stranded. Exact number and scope being read from the Cloud console by the production line."
     },
     {
      "surface": "social",
@@ -5978,8 +5978,8 @@
     {
      "surface": "blogger",
      "target": "english-bel-arabiyy",
-     "state": "constrained",
-     "note": "Blogger API daily write quota"
+     "state": "paced",
+     "note": "Blogger API rate limit, not a daily quota: a 429 at 18:38 was writing again at 19:05. Writes need spacing, the rows are not stranded. Exact number and scope being read from the Cloud console by the production line."
     },
     {
      "surface": "social",
@@ -6048,8 +6048,8 @@
     {
      "surface": "blogger",
      "target": "english-bel-arabiyy",
-     "state": "constrained",
-     "note": "Blogger API daily write quota"
+     "state": "paced",
+     "note": "Blogger API rate limit, not a daily quota: a 429 at 18:38 was writing again at 19:05. Writes need spacing, the rows are not stranded. Exact number and scope being read from the Cloud console by the production line."
     },
     {
      "surface": "social",
@@ -6118,8 +6118,8 @@
     {
      "surface": "blogger",
      "target": "english-bel-arabiyy",
-     "state": "constrained",
-     "note": "Blogger API daily write quota"
+     "state": "paced",
+     "note": "Blogger API rate limit, not a daily quota: a 429 at 18:38 was writing again at 19:05. Writes need spacing, the rows are not stranded. Exact number and scope being read from the Cloud console by the production line."
     },
     {
      "surface": "social",
@@ -6188,8 +6188,8 @@
     {
      "surface": "blogger",
      "target": "english-bel-arabiyy",
-     "state": "constrained",
-     "note": "Blogger API daily write quota"
+     "state": "paced",
+     "note": "Blogger API rate limit, not a daily quota: a 429 at 18:38 was writing again at 19:05. Writes need spacing, the rows are not stranded. Exact number and scope being read from the Cloud console by the production line."
     },
     {
      "surface": "social",
@@ -6258,8 +6258,8 @@
     {
      "surface": "blogger",
      "target": "english-bel-arabiyy",
-     "state": "constrained",
-     "note": "Blogger API daily write quota"
+     "state": "paced",
+     "note": "Blogger API rate limit, not a daily quota: a 429 at 18:38 was writing again at 19:05. Writes need spacing, the rows are not stranded. Exact number and scope being read from the Cloud console by the production line."
     },
     {
      "surface": "social",
@@ -6328,8 +6328,8 @@
     {
      "surface": "blogger",
      "target": "english-bel-arabiyy",
-     "state": "constrained",
-     "note": "Blogger API daily write quota"
+     "state": "paced",
+     "note": "Blogger API rate limit, not a daily quota: a 429 at 18:38 was writing again at 19:05. Writes need spacing, the rows are not stranded. Exact number and scope being read from the Cloud console by the production line."
     },
     {
      "surface": "social",
@@ -6398,8 +6398,8 @@
     {
      "surface": "blogger",
      "target": "english-bel-arabiyy",
-     "state": "constrained",
-     "note": "Blogger API daily write quota"
+     "state": "paced",
+     "note": "Blogger API rate limit, not a daily quota: a 429 at 18:38 was writing again at 19:05. Writes need spacing, the rows are not stranded. Exact number and scope being read from the Cloud console by the production line."
     },
     {
      "surface": "social",
@@ -6468,8 +6468,8 @@
     {
      "surface": "blogger",
      "target": "english-bel-arabiyy",
-     "state": "constrained",
-     "note": "Blogger API daily write quota"
+     "state": "paced",
+     "note": "Blogger API rate limit, not a daily quota: a 429 at 18:38 was writing again at 19:05. Writes need spacing, the rows are not stranded. Exact number and scope being read from the Cloud console by the production line."
     },
     {
      "surface": "social",
@@ -6538,8 +6538,8 @@
     {
      "surface": "blogger",
      "target": "english-bel-arabiyy",
-     "state": "constrained",
-     "note": "Blogger API daily write quota"
+     "state": "paced",
+     "note": "Blogger API rate limit, not a daily quota: a 429 at 18:38 was writing again at 19:05. Writes need spacing, the rows are not stranded. Exact number and scope being read from the Cloud console by the production line."
     },
     {
      "surface": "social",
@@ -6608,8 +6608,8 @@
     {
      "surface": "blogger",
      "target": "english-bel-arabiyy",
-     "state": "constrained",
-     "note": "Blogger API daily write quota"
+     "state": "paced",
+     "note": "Blogger API rate limit, not a daily quota: a 429 at 18:38 was writing again at 19:05. Writes need spacing, the rows are not stranded. Exact number and scope being read from the Cloud console by the production line."
     },
     {
      "surface": "social",
@@ -6678,8 +6678,8 @@
     {
      "surface": "blogger",
      "target": "english-bel-arabiyy",
-     "state": "constrained",
-     "note": "Blogger API daily write quota"
+     "state": "paced",
+     "note": "Blogger API rate limit, not a daily quota: a 429 at 18:38 was writing again at 19:05. Writes need spacing, the rows are not stranded. Exact number and scope being read from the Cloud console by the production line."
     },
     {
      "surface": "social",
@@ -6748,8 +6748,8 @@
     {
      "surface": "blogger",
      "target": "english-bel-arabiyy",
-     "state": "constrained",
-     "note": "Blogger API daily write quota"
+     "state": "paced",
+     "note": "Blogger API rate limit, not a daily quota: a 429 at 18:38 was writing again at 19:05. Writes need spacing, the rows are not stranded. Exact number and scope being read from the Cloud console by the production line."
     },
     {
      "surface": "social",
@@ -6818,8 +6818,8 @@
     {
      "surface": "blogger",
      "target": "english-bel-arabiyy",
-     "state": "constrained",
-     "note": "Blogger API daily write quota"
+     "state": "paced",
+     "note": "Blogger API rate limit, not a daily quota: a 429 at 18:38 was writing again at 19:05. Writes need spacing, the rows are not stranded. Exact number and scope being read from the Cloud console by the production line."
     },
     {
      "surface": "social",
@@ -6888,8 +6888,8 @@
     {
      "surface": "blogger",
      "target": "english-bel-arabiyy",
-     "state": "constrained",
-     "note": "Blogger API daily write quota"
+     "state": "paced",
+     "note": "Blogger API rate limit, not a daily quota: a 429 at 18:38 was writing again at 19:05. Writes need spacing, the rows are not stranded. Exact number and scope being read from the Cloud console by the production line."
     },
     {
      "surface": "social",
@@ -6958,8 +6958,8 @@
     {
      "surface": "blogger",
      "target": "english-bel-arabiyy",
-     "state": "constrained",
-     "note": "Blogger API daily write quota"
+     "state": "paced",
+     "note": "Blogger API rate limit, not a daily quota: a 429 at 18:38 was writing again at 19:05. Writes need spacing, the rows are not stranded. Exact number and scope being read from the Cloud console by the production line."
     },
     {
      "surface": "social",
@@ -7028,8 +7028,8 @@
     {
      "surface": "blogger",
      "target": "english-bel-arabiyy",
-     "state": "constrained",
-     "note": "Blogger API daily write quota"
+     "state": "paced",
+     "note": "Blogger API rate limit, not a daily quota: a 429 at 18:38 was writing again at 19:05. Writes need spacing, the rows are not stranded. Exact number and scope being read from the Cloud console by the production line."
     },
     {
      "surface": "social",
@@ -7098,8 +7098,8 @@
     {
      "surface": "blogger",
      "target": "english-bel-arabiyy",
-     "state": "constrained",
-     "note": "Blogger API daily write quota"
+     "state": "paced",
+     "note": "Blogger API rate limit, not a daily quota: a 429 at 18:38 was writing again at 19:05. Writes need spacing, the rows are not stranded. Exact number and scope being read from the Cloud console by the production line."
     },
     {
      "surface": "social",
@@ -7168,8 +7168,8 @@
     {
      "surface": "blogger",
      "target": "english-bel-arabiyy",
-     "state": "constrained",
-     "note": "Blogger API daily write quota"
+     "state": "paced",
+     "note": "Blogger API rate limit, not a daily quota: a 429 at 18:38 was writing again at 19:05. Writes need spacing, the rows are not stranded. Exact number and scope being read from the Cloud console by the production line."
     },
     {
      "surface": "social",
@@ -7238,8 +7238,8 @@
     {
      "surface": "blogger",
      "target": "english-bel-arabiyy",
-     "state": "constrained",
-     "note": "Blogger API daily write quota"
+     "state": "paced",
+     "note": "Blogger API rate limit, not a daily quota: a 429 at 18:38 was writing again at 19:05. Writes need spacing, the rows are not stranded. Exact number and scope being read from the Cloud console by the production line."
     },
     {
      "surface": "social",
@@ -7314,8 +7314,8 @@
     {
      "surface": "blogger",
      "target": "english-bel-arabiyy",
-     "state": "constrained",
-     "note": "Blogger API daily write quota"
+     "state": "paced",
+     "note": "Blogger API rate limit, not a daily quota: a 429 at 18:38 was writing again at 19:05. Writes need spacing, the rows are not stranded. Exact number and scope being read from the Cloud console by the production line."
     },
     {
      "surface": "social",
@@ -7390,8 +7390,8 @@
     {
      "surface": "blogger",
      "target": "english-bel-arabiyy",
-     "state": "constrained",
-     "note": "Blogger API daily write quota"
+     "state": "paced",
+     "note": "Blogger API rate limit, not a daily quota: a 429 at 18:38 was writing again at 19:05. Writes need spacing, the rows are not stranded. Exact number and scope being read from the Cloud console by the production line."
     },
     {
      "surface": "social",
@@ -7466,8 +7466,8 @@
     {
      "surface": "blogger",
      "target": "english-bel-arabiyy",
-     "state": "constrained",
-     "note": "Blogger API daily write quota"
+     "state": "paced",
+     "note": "Blogger API rate limit, not a daily quota: a 429 at 18:38 was writing again at 19:05. Writes need spacing, the rows are not stranded. Exact number and scope being read from the Cloud console by the production line."
     },
     {
      "surface": "social",
@@ -7542,8 +7542,8 @@
     {
      "surface": "blogger",
      "target": "english-bel-arabiyy",
-     "state": "constrained",
-     "note": "Blogger API daily write quota"
+     "state": "paced",
+     "note": "Blogger API rate limit, not a daily quota: a 429 at 18:38 was writing again at 19:05. Writes need spacing, the rows are not stranded. Exact number and scope being read from the Cloud console by the production line."
     },
     {
      "surface": "social",
@@ -7618,8 +7618,8 @@
     {
      "surface": "blogger",
      "target": "english-bel-arabiyy",
-     "state": "constrained",
-     "note": "Blogger API daily write quota"
+     "state": "paced",
+     "note": "Blogger API rate limit, not a daily quota: a 429 at 18:38 was writing again at 19:05. Writes need spacing, the rows are not stranded. Exact number and scope being read from the Cloud console by the production line."
     },
     {
      "surface": "social",
@@ -7694,8 +7694,8 @@
     {
      "surface": "blogger",
      "target": "english-bel-arabiyy",
-     "state": "constrained",
-     "note": "Blogger API daily write quota"
+     "state": "paced",
+     "note": "Blogger API rate limit, not a daily quota: a 429 at 18:38 was writing again at 19:05. Writes need spacing, the rows are not stranded. Exact number and scope being read from the Cloud console by the production line."
     },
     {
      "surface": "social",
@@ -7764,8 +7764,8 @@
     {
      "surface": "blogger",
      "target": "english-bel-arabiyy",
-     "state": "constrained",
-     "note": "Blogger API daily write quota"
+     "state": "paced",
+     "note": "Blogger API rate limit, not a daily quota: a 429 at 18:38 was writing again at 19:05. Writes need spacing, the rows are not stranded. Exact number and scope being read from the Cloud console by the production line."
     },
     {
      "surface": "social",
@@ -7834,8 +7834,8 @@
     {
      "surface": "blogger",
      "target": "english-bel-arabiyy",
-     "state": "constrained",
-     "note": "Blogger API daily write quota"
+     "state": "paced",
+     "note": "Blogger API rate limit, not a daily quota: a 429 at 18:38 was writing again at 19:05. Writes need spacing, the rows are not stranded. Exact number and scope being read from the Cloud console by the production line."
     },
     {
      "surface": "social",
@@ -7904,8 +7904,8 @@
     {
      "surface": "blogger",
      "target": "english-bel-arabiyy",
-     "state": "constrained",
-     "note": "Blogger API daily write quota"
+     "state": "paced",
+     "note": "Blogger API rate limit, not a daily quota: a 429 at 18:38 was writing again at 19:05. Writes need spacing, the rows are not stranded. Exact number and scope being read from the Cloud console by the production line."
     },
     {
      "surface": "social",
@@ -7974,8 +7974,8 @@
     {
      "surface": "blogger",
      "target": "english-bel-arabiyy",
-     "state": "constrained",
-     "note": "Blogger API daily write quota"
+     "state": "paced",
+     "note": "Blogger API rate limit, not a daily quota: a 429 at 18:38 was writing again at 19:05. Writes need spacing, the rows are not stranded. Exact number and scope being read from the Cloud console by the production line."
     },
     {
      "surface": "social",
@@ -8044,8 +8044,8 @@
     {
      "surface": "blogger",
      "target": "english-bel-arabiyy",
-     "state": "constrained",
-     "note": "Blogger API daily write quota"
+     "state": "paced",
+     "note": "Blogger API rate limit, not a daily quota: a 429 at 18:38 was writing again at 19:05. Writes need spacing, the rows are not stranded. Exact number and scope being read from the Cloud console by the production line."
     },
     {
      "surface": "social",
