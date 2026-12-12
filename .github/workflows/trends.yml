@@ -221,4 +221,12 @@ jobs:
           git add empire-app/tools/desks.json
           git diff --cached --quiet && { echo "desk list unchanged after rebuild"; exit 0; }
           git commit -m "trends: desk list verified $(date -u +%Y-%m-%dT%H:%MZ) (rebuilt)" || exit 1
-          git push || { echo "::error::desk list built but not committed"; exit 1; }
+          if push_out=$(git push 2>&1); then
+            echo "$push_out"
+            git fetch -q origin main
+            if [ "$(git rev-parse HEAD)" != "$(git rev-parse origin/main)" ]; then
+              echo "::error::desk list push after rebuild reported success but HEAD is not origin/main"; exit 1
+            fi
+            echo "pushed and verified after rebuild"; exit 0
+          fi
+          echo "::error::desk list built but not committed: $push_out"; exit 1
