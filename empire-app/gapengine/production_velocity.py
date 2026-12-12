@@ -58,9 +58,11 @@ def _blog(slug, day, week):
                 stamps.append(t)
     except Exception:
         stamps = []
+    days = {t.date() for t in stamps if t >= week}
     return {"name": slug, "read": True,
             "d24": sum(1 for t in stamps if t >= day),
             "d7": sum(1 for t in stamps if t >= week),
+            "days7": len(days),
             "last": max(stamps).strftime("%Y-%m-%dT%H:%M:%SZ") if stamps else None}
 
 
@@ -77,6 +79,25 @@ def _channel(row, day, week):
             stamps.append(t)
     return {"name": row["name"], "d24": sum(1 for t in stamps if t >= day),
             "d7": sum(1 for t in stamps if t >= week)}
+
+
+def _floors(blogs):
+    """Blogs that must publish at least N posts on each of the next D days."""
+    try:
+        cfg = json.loads((HERE / "floors.json").read_text(encoding="utf-8")).get("floors") or {}
+    except Exception:
+        return []
+    seen = {b["name"]: b for b in blogs}
+    out = []
+    for name, rule in cfg.items():
+        row = seen.get(name) or {}
+        days = row.get("days7") or 0
+        need = int(rule.get("days_required") or 7)
+        out.append({"blog": name, "min_per_day": int(rule.get("min_per_day") or 1),
+                    "days_with_posts_7d": days, "days_required": need,
+                    "status": "met" if days >= need else "short %d of %d" % (days, need),
+                    "last_post": row.get("last")})
+    return out
 
 
 def production_velocity(channels):
@@ -110,6 +131,7 @@ def production_velocity(channels):
         "blogs_quiet_24h": quiet_blogs,
         "channels_quiet_24h": [c["name"] for c in chans if c["d24"] == 0],
         "by_blog": sorted(blogs, key=lambda b: -(b["d24"] or 0)),
+        "floors": _floors(blogs),
         "by_channel": sorted(chans, key=lambda c: -c["d24"]),
         "how_ar": "من الفيدات العامة نفسها: أحدث 50 مقال لكل مدونة وأحدث 15 رفع لكل قناة. الرقم ده ينفع ينزل زي ما يطلع.",
     }
