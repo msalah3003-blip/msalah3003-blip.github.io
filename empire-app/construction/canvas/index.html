@@ -37,6 +37,7 @@
 
 <div id="stage">
   <canvas id="cv"></canvas>
+  <div id="calLayer" style="position:absolute;inset:0;z-index:4;display:none;cursor:crosshair"></div>
   <div id="prompt"></div>
   <div id="hud">
     <span id="coord" dir="ltr">0.00 , 0.00</span>
@@ -129,6 +130,17 @@
     </section>
 
     <section class="tabpane" data-pane="intake">
+      <div class="card small" id="underCard">
+      <b>صورة أو سكرين شوت تحت الرسم</b>
+      <p class="hint">ارفع صورة الورقة أو السكرين شوت، وبعدين عاير المقاس من نقطتين تعرف المسافة الحقيقية بينهم. الصورة بتتحط <b>تحت</b> الرسم كمرجع — مش بتتحول لأرقام، وكل قياس بييجي من الرسم اللي فوقها.</p>
+      <label class="btn ghost file wide">أضف صورة<input id="underFile" type="file" accept="image/*" hidden></label>
+      <div id="underList"></div>
+      <div id="underCalib" style="display:none;margin-top:8px">
+        <div class="kv"><span>اضغط نقطتين على الصورة</span><span id="calCount">0 / 2</span></div>
+        <label class="field"><span>المسافة الحقيقية بين النقطتين (م)</span><input id="calDist" dir="ltr" inputmode="decimal"></label>
+        <div class="row"><button class="btn" id="calApply" type="button">عاير الصورة</button><button class="btn ghost" id="calCancel" type="button">إلغاء</button></div>
+      </div>
+    </div>
       <div id="intakePane"></div>
       <label class="btn ghost file wide">ارفع ملف (DXF / DWG / PDF / DOCX / XLSX / CSV / صورة)<input id="intakeFile" type="file" hidden></label>
     </section>

@@ -334,12 +334,47 @@
   };
 
   /** main draw */
+  /* 2.7.0: طبقات الصور تحت الرسم — الصورة مرجع للمعايرة، مش مصدر أرقام. */
+  R.imgCache = {};
+  R.lastState = null;
+  R.imageFor = function (im) {
+    var c = R.imgCache[im.id];
+    if (c && c.src === im.src) return c.el;
+    var el = new global.Image();
+    el.onload = function () { if (R.lastState) R.render(R.lastState); };
+    el.src = im.src;
+    R.imgCache[im.id] = { src: im.src, el: el };
+    return el;
+  };
+  R.drawImages = function (state) {
+    var ims = (state.doc && state.doc.images) || [];
+    if (!ims.length) return;
+    var ctx = R.ctx;
+    ims.forEach(function (im) {
+      if (im.visible === false) return;
+      var el = R.imageFor(im);
+      if (!el.complete || !el.naturalWidth) return;
+      var tl = R.w2s({ x: im.x, y: im.y + im.h });
+      var w = im.w * R.view.s, h = im.h * R.view.s;
+      ctx.save();
+      ctx.globalAlpha = (im.opacity == null ? 0.55 : im.opacity);
+      if (im.rot) {
+        var cx = tl.x + w / 2, cy = tl.y + h / 2;
+        ctx.translate(cx, cy); ctx.rotate(-im.rot); ctx.translate(-cx, -cy);
+      }
+      try { ctx.drawImage(el, tl.x, tl.y, w, h); } catch (e) { }
+      ctx.restore();
+    });
+  };
+
   R.render = function (state) {
+    R.lastState = state;
     var ctx = R.ctx, sz = R.size, T = R.theme;
     ctx.setTransform(R.dpr, 0, 0, R.dpr, 0, 0);
     ctx.clearRect(0, 0, sz.w, sz.h);
     ctx.fillStyle = T.paper; ctx.fillRect(0, 0, sz.w, sz.h);
     if (state.showGrid !== false) R.drawGrid();
+    R.drawImages(state);
 
     var hidden = state.hiddenLayers || [];
     state.doc.entities.forEach(function (e) {

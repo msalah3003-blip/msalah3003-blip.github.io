@@ -37,6 +37,7 @@
       north_deg: opts.north_deg || 0,
       origin_note: opts.origin_note || null,
       entities: [],
+      images: [],
       seq: 1
     };
   }

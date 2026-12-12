@@ -60,20 +60,42 @@
     });
   }
 
+  function dmsToDec(s) {
+    s = String(s == null ? '' : s).trim().replace(/[″”]/g, '"').replace(/[′’]/g, "'");
+    if (!s) return null;
+    var m = s.match(/^([+-]?\d+(?:\.\d+)?)\s*(?:[°d:]|\s)\s*(?:(\d+(?:\.\d+)?)\s*(?:['m:]|\s)\s*)?(?:(\d+(?:\.\d+)?)\s*(?:"|''|s)?\s*)?([NSEWnsew]?)$/);
+    if (!m) { var f = parseFloat(s); return isNaN(f) ? null : f; }
+    var d = parseFloat(m[1]) || 0, mi = m[2] ? parseFloat(m[2]) : 0, se = m[3] ? parseFloat(m[3]) : 0;
+    var v = Math.abs(d) + mi / 60 + se / 3600;
+    if (d < 0) v = -v;
+    var h = (m[4] || '').toUpperCase();
+    if (h === 'S' || h === 'W') v = -Math.abs(v);
+    if (h === 'N' || h === 'E') v = Math.abs(v);
+    return v;
+  }
+
   function parseCoords() {
-    var txt = document.getElementById('coordText').value || '';
+    var ta = document.getElementById('coordText');
+    var txt = (ta && ta.value) || '';
     var out = document.getElementById('coordResult');
-    var pts = [], bad = [];
+    var pts = [], bad = [], swapped = 0;
     txt.split(/[\n;]+/).forEach(function (line, i) {
       line = line.trim();
       if (!line) return;
-      var m = line.match(/^\s*(-?\d+(?:\.\d+)?)\s*[,\s]\s*(-?\d+(?:\.\d+)?)\s*$/);
-      if (!m) { bad.push(i + 1); return; }
-      var lat = parseFloat(m[1]), lon = parseFloat(m[2]);
+      var raw = line.split(/\s*[,،]\s*/);
+      if (raw.length < 2) raw = line.split(/\s+(?=[NSEWnsew]?\s*[+-]?\d|$)/);
+      if (raw.length < 2) raw = line.split(/\s+/);
+      var lat = dmsToDec(raw[0]), lon = dmsToDec(raw[1]);
+      var acc = null;
+      if (raw[2] != null) { var a = parseFloat(String(raw[2]).replace(/[^\d.\-]/g, '')); if (!isNaN(a) && a > 0) acc = a; }
+      if (lat == null || lon == null || isNaN(lat) || isNaN(lon)) { bad.push(i + 1); return; }
+      if (Math.abs(lat) > 90 && Math.abs(lon) <= 90) { var t = lat; lat = lon; lon = t; swapped++; }
       if (Math.abs(lat) > 90 || Math.abs(lon) > 180) { bad.push(i + 1); return; }
-      pts.push({ lat: lat, lon: lon });
+      var p = { lat: lat, lon: lon };
+      if (acc != null) p.acc_m = acc;
+      pts.push(p);
     });
-    if (bad.length) { out.innerHTML = '<div class="warn">سطر مش مقروء: ' + bad.join('، ') + ' — الصيغة lat, lon</div>'; return; }
+    if (bad.length) { out.innerHTML = '<div class="warn">سطر مش مقروء: ' + bad.join('، ') + ' — الصيغ المقبولة: 31.2, 29.9 · 31 12 34.5 N, 29 55 12 E · أو مع دقة ثالثة: 31.2, 29.9, 8</div>'; return; }
     if (!pts.length) { out.innerHTML = '<div class="warn">مفيش إحداثيات</div>'; return; }
     if (pts.length === 1) {
       out.innerHTML = '<div class="card small"><b>نقطة واحدة</b><div class="kv"><span>الإحداثي</span><span dir="ltr">' + pts[0].lat.toFixed(6) + ', ' + pts[0].lon.toFixed(6) + '</span></div>' +
@@ -82,23 +104,42 @@
     }
     var ref = { lat: 0, lon: 0 };
     pts.forEach(function (p) { ref.lat += p.lat / pts.length; ref.lon += p.lon / pts.length; });
-    var local = G.geoToLocal(pts, ref);
-    var area = G.geoArea(pts);
+    var proj = G.geoProject(pts, ref);
+    var local = proj.pts;
+    var areaEll = G.geoAreaEllipsoidal(pts);
+    var areaPlan = Math.abs(G.polygonArea(local));
+    var areaSph = G.geoAreaSpherical(pts);
     var sides = pts.map(function (p, i) {
       var q = pts[(i + 1) % pts.length];
       return { n: i + 1, len: G.geoDistance(p, q), brg: G.geoBearing(p, q) };
     });
-    app._coordDraft = { pts: local, geo: pts, area: area, sides: sides, ref: ref };
+    app._coordDraft = { pts: local, geo: pts, area: areaEll, area_plan: areaPlan, sides: sides, ref: ref, params: proj.params };
     var rows = sides.map(function (s) {
       return '<tr><td>' + s.n + '</td><td dir="ltr">' + s.len.toFixed(2) + '</td><td dir="ltr">' + s.brg.toFixed(1) + '°</td></tr>';
     }).join('');
+    var worst = 0, withAcc = 0;
+    pts.forEach(function (p) { if (p.acc_m) { withAcc++; worst = Math.max(worst, p.acc_m); } });
+    var diff = areaEll > 0 ? Math.abs(areaPlan - areaEll) / areaEll : 0;
+    var warn = '';
+    if (diff > 0.001) {
+      warn = '<div class="warn" style="margin:6px 0">المساحة الجيوديسية ' + areaEll.toFixed(2) + ' م² والمسوية ' + areaPlan.toFixed(2) +
+        ' م² — الفرق ' + (diff * 100).toFixed(2) + '% (أكبر من 0.1%). متقبلهاش قبل ما تراجع النقط.</div>';
+    }
+    if (withAcc && worst > 10) {
+      warn += '<div class="warn" style="margin:6px 0">أسوأ نقطة دقتها ±' + worst.toFixed(1) + ' م — ده أكبر من 10 م، والمساحة ممكن تفرق مئات الأمتار.</div>';
+    }
     out.innerHTML =
       '<div class="card small draft">' +
       '<div class="drafttag">مسودة — محتاجة تأكيدك</div>' +
-      '<div class="kv"><span>عدد النقاط</span><span>' + pts.length + '</span></div>' +
-      '<div class="kv"><span>المساحة (جيوديسية)</span><span><b>' + area.toFixed(2) + ' م²</b> · ' + (area / 4200.833).toFixed(4) + ' فدان</span></div>' +
-      '<div class="kv"><span>المصدر</span><span>إحداثيات أدخلتها بنفسك (lat/lon) — محسوبة من الأرقام دي</span></div>' +
+      '<div class="kv"><span>عدد النقاط</span><span>' + pts.length + (swapped ? ' · ' + swapped + ' سطر اتقرأ lon,lat واتصلّح' : '') + '</span></div>' +
+      '<div class="kv"><span>المساحة الجيوديسية (الرسمية)</span><span><b>' + areaEll.toFixed(2) + ' م²</b> · ' + (areaEll / 4200.833).toFixed(4) + ' فدان</span></div>' +
+      '<div class="kv"><span>المساحة المستوية (الرسمة)</span><span>' + areaPlan.toFixed(2) + ' م² · الفرق ' + (diff * 100).toFixed(3) + '%</span></div>' +
+      '<div class="kv"><span>المساحة الكروية (للمقارنة بس)</span><span>' + areaSph.toFixed(2) + ' م²</span></div>' +
+      (withAcc ? '<div class="kv"><span>الدقة</span><span>' + withAcc + ' نقطة بدقتها · أسوأها ±' + worst.toFixed(1) + ' م</span></div>' : '<div class="kv"><span>الدقة</span><span>مش مذكورة — مفيش دقة مسجلة</span></div>') +
+      warn +
       '<table class="mini"><thead><tr><th>ضلع</th><th>الطول (م)</th><th>الاتجاه</th></tr></thead><tbody>' + rows + '</tbody></table>' +
+      '<div class="mut" style="font-size:11px;margin-top:6px">الإسقاط: ' + esc(proj.params.method) + ' · أصل <bdi dir="ltr">' + proj.params.lat0 + ', ' + proj.params.lon0 +
+      '</bdi> · تقارب ' + proj.params.convergence_deg_at_farthest_point + '° · أبعد نقطة ' + proj.params.max_distance_from_origin_m + ' م</div>' +
       '<div class="row"><button id="coordAccept" class="btn">اقبلها كحدود أرض</button><button id="coordReject" class="btn ghost">إلغاء</button></div>' +
       '<p class="hint">لو قبلتها، الحدود بتترسم على اللوحة بمقياس متر محلي، وكل حقل في التصدير بيقول إن مصدره الإحداثيات دي.</p>' +
       '</div>';
@@ -111,12 +152,15 @@
   function acceptCoords() {
     var d = app._coordDraft;
     if (!d) return;
-    // rotate so that north (bearing 0 in lat/lon terms) points up on the canvas
     var e = M.E.polyline(app.doc, d.pts, true, 'plot');
     e.intake = {
-      kind: 'coordinates', points: d.geo, area_m2: +d.area.toFixed(2),
+      kind: 'coordinates', points: d.geo,
+      area_m2_ellipsoidal: +d.area.toFixed(2),
+      area_m2_planar: +d.area_plan.toFixed(2),
+      area_difference_pct: d.area > 0 ? +(Math.abs(d.area_plan - d.area) / d.area * 100).toFixed(4) : null,
+      projection: d.params,
       ref: d.ref, accepted_at: new Date().toISOString(),
-      source_note: 'إحداثيات أدخلها المستخدم — المساحة والأطوال محسوبة جيوديسيًا'
+      source_note: 'إحداثيات أدخلها المستخدم — المساحة الجيوديسية هي الرقم الرسمي، والمستوية رقم الرسمة'
     };
     var existing = M.plotEntity(app.doc);
     app.commit([e], existing ? { remove: [existing.id] } : null);
@@ -257,7 +301,7 @@
     var msg;
     if (kind === 'dwg') msg = 'DWG مش بينفك في المتصفح — حوّله DXF من AutoCAD (Save As → DXF) وارفعه تاني. مفيش تخمين.';
     else if (kind === 'dxf') { readDxf(f); return; }
-    else if (kind === 'image') msg = 'قراءة الصور محتاجة موديل رؤية — لسه مش متوصل. مفيش حدود هتتخمن من الصورة.';
+    else if (kind === 'image') { addUnderlay(f); return; }
     else if (kind === 'pdf') msg = 'قراءة PDF لسه مش مبنية. PDF ممسوح ضوئيًا محتاج OCR كمان.';
     else msg = 'قراءة ' + ext.toUpperCase() + ' لسه مش مبنية.';
     app.toast(msg);
@@ -270,5 +314,155 @@
     }
   }
 
-  global.Intake = { FORMATS: FORMATS, render: renderFormats, handleFiles: handleFiles, parseCoords: parseCoords, readDxf: readDxf };
+  /* ---------- 2.7.0: صورة تحت الرسم + معايرة من نقطتين بمسافة معلومة ---------- */
+  var calState = null;
+
+  function downscale(file, cb) {
+    var fr = new FileReader();
+    fr.onload = function () {
+      var img = new Image();
+      img.onload = function () {
+        var max = 1600;
+        var k = Math.min(1, max / Math.max(img.naturalWidth, img.naturalHeight));
+        var w = Math.round(img.naturalWidth * k), h = Math.round(img.naturalHeight * k);
+        var cv = document.createElement('canvas');
+        cv.width = w; cv.height = h;
+        cv.getContext('2d').drawImage(img, 0, 0, w, h);
+        var src;
+        try { src = cv.toDataURL('image/jpeg', 0.82); } catch (e) { src = fr.result; }
+        cb(src, w, h);
+      };
+      img.onerror = function () { app.toast('الصورة مش مقروءة'); };
+      img.src = fr.result;
+    };
+    fr.onerror = function () { app.toast('الملف مش مقروء'); };
+    fr.readAsDataURL(file);
+  }
+
+  function addUnderlay(file) {
+    if (!file) return;
+    downscale(file, function (src, w, h) {
+      var doc = app.doc;
+      if (!doc.images) doc.images = [];
+      var c = global.Renderer.s2w({ x: global.Renderer.size.w / 2, y: global.Renderer.size.h / 2 });
+      var wm = 20, hm = wm * h / w;
+      var im = {
+        id: 'img' + Math.random().toString(36).slice(2, 7), src: src, px_w: w, px_h: h,
+        x: c.x - wm / 2, y: c.y - hm / 2, w: wm, h: hm, rot: 0, opacity: 0.55, visible: true,
+        source_note: 'صورة أدخلها المستخدم كطبقة تحت الرسم — مش مقروءة كأرقام'
+      };
+      doc.images.push(im);
+      app.commit(null, {});
+      global.Renderer.fit([{ x: im.x, y: im.y }, { x: im.x + im.w, y: im.y + im.h }], 40);
+      renderUnderList();
+      app.toast('الصورة اتحطت تحت الرسم — اضغط «عاير» وحدد نقطتين بمسافة معلومة');
+    });
+  }
+
+  function renderUnderList() {
+    var box = document.getElementById('underList');
+    if (!box) return;
+    var ims = (app.doc.images || []);
+    if (!ims.length) { box.innerHTML = '<p class="hint">مفيش صورة تحت الرسم.</p>'; return; }
+    box.innerHTML = ims.map(function (im, i) {
+      var cal = im.calibrated ? ' · معايرة: ' + im.calibrated.real_distance_m + ' م' : ' · مش معايرة';
+      return '<div class="kv" style="align-items:center;gap:6px;flex-wrap:wrap">' +
+        '<span>صورة ' + (i + 1) + ' · <bdi dir="ltr">' + (Math.round(im.w * 100) / 100) + ' × ' + (Math.round(im.h * 100) / 100) + ' م</bdi>' + esc(cal) + '</span>' +
+        '<span style="display:flex;gap:6px">' +
+        '<button class="btn small" data-undercal="' + im.id + '" type="button">عاير</button>' +
+        '<button class="btn small ghost" data-undertog="' + im.id + '" type="button">' + (im.visible === false ? 'إظهار' : 'إخفاء') + '</button>' +
+        '<button class="btn small ghost" data-underdel="' + im.id + '" type="button">حذف</button>' +
+        '</span></div>' +
+        '<input type="range" min="0.1" max="1" step="0.05" value="' + (im.opacity == null ? 0.55 : im.opacity) + '" data-underop="' + im.id + '" style="width:100%">';
+    }).join('');
+    [].forEach.call(box.querySelectorAll('[data-undercal]'), function (b) {
+      b.onclick = function () { startCal(b.getAttribute('data-undercal')); };
+    });
+    [].forEach.call(box.querySelectorAll('[data-undertog]'), function (b) {
+      b.onclick = function () {
+        var im = (app.doc.images || []).filter(function (x) { return x.id === b.getAttribute('data-undertog'); })[0];
+        if (im) { im.visible = (im.visible === false); app.commit(null, {}); renderUnderList(); }
+      };
+    });
+    [].forEach.call(box.querySelectorAll('[data-underdel]'), function (b) {
+      b.onclick = function () {
+        var id = b.getAttribute('data-underdel');
+        app.doc.images = (app.doc.images || []).filter(function (x) { return x.id !== id; });
+        app.commit(null, {}); renderUnderList();
+      };
+    });
+    [].forEach.call(box.querySelectorAll('[data-underop]'), function (b) {
+      b.oninput = function () {
+        var im = (app.doc.images || []).filter(function (x) { return x.id === b.getAttribute('data-underop'); })[0];
+        if (im) { im.opacity = parseFloat(b.value); app.commit(null, {}); }
+      };
+    });
+  }
+
+  function setCalText() {
+    var c = document.getElementById('calCount');
+    if (c) c.textContent = (calState ? calState.pts.length : 0) + ' / 2';
+  }
+  function startCal(id) {
+    calState = { imgId: id, pts: [] };
+    var layer = document.getElementById('calLayer');
+    var info = document.getElementById('underCalib');
+    if (layer) layer.style.display = 'block';
+    if (info) info.style.display = 'block';
+    setCalText();
+    app.toast('اضغط نقطتين على الصورة — النقطتين اللي تعرف المسافة الحقيقية بينهم');
+  }
+  function endCal() {
+    calState = null;
+    var layer = document.getElementById('calLayer');
+    var info = document.getElementById('underCalib');
+    if (layer) layer.style.display = 'none';
+    if (info) info.style.display = 'none';
+  }
+  function applyCal() {
+    if (!calState || calState.pts.length < 2) { app.toast('محتاج نقطتين على الصورة'); return; }
+    var inp = document.getElementById('calDist');
+    var d = inp ? parseFloat(inp.value) : NaN;
+    if (!(d > 0)) { app.toast('اكتب المسافة الحقيقية بالمتر'); return; }
+    var im = (app.doc.images || []).filter(function (x) { return x.id === calState.imgId; })[0];
+    if (!im) { endCal(); return; }
+    var p1 = calState.pts[0], p2 = calState.pts[1];
+    var cur = Math.sqrt(Math.pow(p2.x - p1.x, 2) + Math.pow(p2.y - p1.y, 2));
+    if (cur < 1e-6) { app.toast('النقطتين فوق بعض — اضغط نقطتين متباعدين'); return; }
+    var k = d / cur;
+    im.w = im.w * k; im.h = im.h * k;
+    im.x = p1.x - (p1.x - im.x) * k;
+    im.y = p1.y - (p1.y - im.y) * k;
+    im.calibrated = {
+      at: new Date().toISOString(), real_distance_m: d, scale_k: +k.toFixed(6),
+      drawn_distance_m: +cur.toFixed(3), from: 'two points clicked by the user'
+    };
+    app.commit(null, {});
+    renderUnderList();
+    endCal();
+    app.toast('الصورة اتعايرت: ' + d + ' م بين النقطتين');
+  }
+
+  function wireUnderlay() {
+    var layer = document.getElementById('calLayer');
+    if (layer) {
+      layer.addEventListener('click', function (e) {
+        if (!calState) return;
+        var cv = document.getElementById('cv');
+        var r = cv.getBoundingClientRect();
+        calState.pts.push(global.Renderer.s2w({ x: e.clientX - r.left, y: e.clientY - r.top }));
+        setCalText();
+        if (calState.pts.length >= 2) app.toast('اكتب المسافة الحقيقية واضغط «عاير الصورة»');
+      });
+    }
+    var b = document.getElementById('calApply'); if (b) b.onclick = applyCal;
+    var c2 = document.getElementById('calCancel'); if (c2) c2.onclick = endCal;
+    var f = document.getElementById('underFile');
+    if (f) f.onchange = function () { if (f.files && f.files[0]) addUnderlay(f.files[0]); f.value = ''; };
+    renderUnderList();
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', wireUnderlay);
+  else wireUnderlay();
+
+  global.Intake = { FORMATS: FORMATS, render: renderFormats, handleFiles: handleFiles, parseCoords: parseCoords, readDxf: readDxf, addUnderlay: addUnderlay, renderUnderList: renderUnderList, startCal: startCal, applyCal: applyCal };
 })(typeof window !== 'undefined' ? window : globalThis);

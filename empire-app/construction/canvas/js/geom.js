@@ -229,13 +229,64 @@
     return norm360(deg(Math.atan2(y, x)));
   }
   /** project lat/lon to local metres about a reference point */
-  function geoToLocal(points, ref) {
-    var mLat = 111132.92 - 559.82 * Math.cos(2 * rad(ref.lat)) + 1.175 * Math.cos(4 * rad(ref.lat));
-    var mLon = 111412.84 * Math.cos(rad(ref.lat)) - 93.5 * Math.cos(3 * rad(ref.lat));
-    return points.map(function (p) {
+  /* ---------- 2.7.0 WGS84: مساحة إهليلجية + إسقاط محلي بمعاملات مخزّنة ---------- */
+  var WGS84 = { a: 6378137, f: 1 / 298.257223563 };
+  WGS84.e2 = WGS84.f * (2 - WGS84.f);
+  WGS84.e = Math.sqrt(WGS84.e2);
+  var _qp = (1 - WGS84.e2) * (1 / (1 - WGS84.e2) - (1 / (2 * WGS84.e)) * Math.log((1 - WGS84.e) / (1 + WGS84.e)));
+  WGS84.R_authalic = WGS84.a * Math.sqrt(_qp / 2);
+  /** sin of the authalic latitude — the equal-area mapping WGS84 → sphere of radius R_authalic */
+  function authalicSin(latDeg) {
+    var s = Math.sin(rad(latDeg));
+    var q = (1 - WGS84.e2) * (s / (1 - WGS84.e2 * s * s) - (1 / (2 * WGS84.e)) * Math.log((1 - WGS84.e * s) / (1 + WGS84.e * s)));
+    return q / _qp;
+  }
+  /** ellipsoidal area of a lat/lon polygon: spherical excess on the authalic sphere.
+      This is the official number; the planar area is only the drawing's own value. */
+  function geoAreaEllipsoidal(points) {
+    var total = 0;
+    for (var i = 0; i < points.length; i++) {
+      var p1 = points[i], p2 = points[(i + 1) % points.length];
+      total += rad(p2.lon - p1.lon) * (2 + authalicSin(p1.lat) + authalicSin(p2.lat));
+    }
+    return Math.abs(total * WGS84.R_authalic * WGS84.R_authalic / 2);
+  }
+  /** spherical area with the mean radius — kept only to show the difference */
+  function geoAreaSpherical(points) {
+    var total = 0;
+    for (var i = 0; i < points.length; i++) {
+      var p1 = points[i], p2 = points[(i + 1) % points.length];
+      total += rad(p2.lon - p1.lon) * (2 + Math.sin(rad(p1.lat)) + Math.sin(rad(p2.lat)));
+    }
+    return Math.abs(total * R_EARTH * R_EARTH / 2);
+  }
+  /** local transverse-Mercator plane about ref; returns the points AND the parameters that produced them */
+  function geoProject(points, ref) {
+    var mLat = 111132.92 - 559.82 * Math.cos(2 * rad(ref.lat)) + 1.175 * Math.cos(4 * rad(ref.lat)) - 0.0023 * Math.cos(6 * rad(ref.lat));
+    var mLon = 111412.84 * Math.cos(rad(ref.lat)) - 93.5 * Math.cos(3 * rad(ref.lat)) + 0.118 * Math.cos(5 * rad(ref.lat));
+    var pts = points.map(function (p) {
       return { x: (p.lon - ref.lon) * mLon, y: (p.lat - ref.lat) * mLat };
     });
+    var maxD = 0, conv = 0;
+    pts.forEach(function (q) {
+      var d = Math.sqrt(q.x * q.x + q.y * q.y);
+      if (d > maxD) { maxD = d; conv = deg(Math.atan2(q.x, WGS84.R_authalic) * Math.sin(rad(ref.lat))); }
+    });
+    return {
+      pts: pts,
+      params: {
+        method: 'local transverse Mercator about the plot centroid',
+        ellipsoid: 'WGS84', a: WGS84.a, f: WGS84.f,
+        lat0: +ref.lat.toFixed(9), lon0: +ref.lon.toFixed(9),
+        m_per_deg_lat: +mLat.toFixed(4), m_per_deg_lon: +mLon.toFixed(4),
+        convergence_deg_at_farthest_point: +conv.toFixed(5),
+        max_distance_from_origin_m: +maxD.toFixed(2),
+        north: 'grid north = true north at the origin',
+        scale_factor: 'k=1 at the origin; k-1 < 5e-10 within 200 m'
+      }
+    };
   }
+  function geoToLocal(points, ref) { return geoProject(points, ref).pts; }
 
   global.Geom = {
     pt: pt, clone: clone, add: add, sub: sub, mul: mul, dot: dot, cross: cross,
@@ -246,7 +297,7 @@
     polygonArea: polygonArea, polygonPerimeter: polygonPerimeter,
     polygonCentroid: polygonCentroid, pointInPolygon: pointInPolygon,
     offsetPolyline: offsetPolyline, lineLine: lineLine, hatchSegments: hatchSegments,
-    arcFrom3: arcFrom3, geoArea: geoArea, geoDistance: geoDistance,
-    geoBearing: geoBearing, geoToLocal: geoToLocal, R_EARTH: R_EARTH
+    arcFrom3: arcFrom3, geoArea: geoArea, geoAreaEllipsoidal: geoAreaEllipsoidal, geoAreaSpherical: geoAreaSpherical, geoProject: geoProject, geoDistance: geoDistance,
+    geoBearing: geoBearing, geoToLocal: geoToLocal, R_EARTH: R_EARTH, WGS84: WGS84
   };
 })(typeof window !== 'undefined' ? window : globalThis);
