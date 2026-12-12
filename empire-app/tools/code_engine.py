@@ -27,7 +27,8 @@ def resolve(country, item_id):
         if it["id"] == item_id:
             if it.get("status") != "مقروء":
                 return {"id": item_id, "state": "not_read", "detail": "البند موجود بس حالته %r" % it.get("status")}
-            return {"id": item_id, "state": "resolved", "value": it.get("value"), "unit": it.get("unit"),
+            state = it.get("state") or "resolved"
+            return {"id": item_id, "state": state, "value": it.get("value"), "unit": it.get("unit"),
                     "code": it.get("code"), "edition": it.get("edition"),
                     "clause": it.get("clause"), "page": it.get("page")}
     for m in doc.get("missing", []):
@@ -45,10 +46,12 @@ def applicable(country, item_ids):
     A gap is never skipped and never turned into a rule: it is announced, and it blocks the
     verdict for that country. That is what stops an Egyptian rule from quietly judging Riyadh.
     """
-    out = {"apply": [], "missing": [], "not_applied": [], "not_read": []}
+    out = {"apply": [], "missing": [], "not_applied": [], "not_read": [], "plan_governed": []}
     for i in item_ids:
         r = resolve(country, i)
-        if r["state"] == "resolved":
+        if r["state"] == "plan_governed":
+            out["plan_governed"].append(r)
+        elif r["state"] == "resolved":
             out["apply"].append(r)
         elif r["state"] == "missing":
             out["missing"].append(r)
@@ -68,6 +71,11 @@ def verdict(country, item_ids):
         return {"verdict": "blocked", "country": country,
                 "reason_ar": "بنود مش في المرجع — محتاج مصدر: %s. الحكم على البلد ده متوقف لحد ما تتقرأ"
                              % ", ".join(r["blocked_by"]),
+                "applied": [x["id"] for x in r["apply"]]}
+    if r["plan_governed"]:
+        return {"verdict": "needs_plan", "country": country,
+                "reason_ar": "بنود بيحددها المخطط/الاشتراطات المعتمدة للمنطقة: %s — الحكم بيتوقف على نسخة المخطط المعتمد"
+                             % ", ".join(x["id"] for x in r["plan_governed"]),
                 "applied": [x["id"] for x in r["apply"]]}
     return {"verdict": "checked", "country": country, "applied": [x["id"] for x in r["apply"]]}
 
@@ -95,19 +103,25 @@ def verify_split():
     for i in code:
         if i not in src:
             extra.append(i)
+    added_ok = [i for i in extra if i.startswith("urban.")]
+    unexpected = [i for i in extra if not i.startswith("urban.")]
     return {"library_items": len(src), "code_items": len(code),
-            "numbers_moved": moved, "lost": lost, "extra": extra}
+            "numbers_moved": moved, "lost": lost,
+            "added_from_law_144": len(added_ok), "unexpected_extra": unexpected}
 
 
 def selftest():
     """A gap must block the verdict; a fully sourced set must pass."""
     bad = verdict("SA", ["urban.setbacks", "urban.lighting_room"])
     good = verdict("SA", ["urban.setbacks", "urban.far"])
+    plan = verdict("EG", ["urban.height_cities"])
     problems = []
     if bad["verdict"] != "blocked":
         problems.append("a missing clause did not block the verdict")
     if good["verdict"] != "checked":
         problems.append("a fully sourced set was blocked")
+    if plan["verdict"] != "needs_plan":
+        problems.append("a plan-governed rule did not ask for the approved plan")
     return problems
 
 
@@ -122,7 +136,9 @@ if __name__ == "__main__":
     print("مصر: %d بند (%d مقروء) · أكواد: %s" % (len(eg["items"]), eg["counts"]["read"], ", ".join(eg["codes"])))
     print("السعودية: %d بند مقروء · %d بند مسمى «مش في المرجع»" % (len(sa["items"]), len(sa["missing"])))
     v = verify_split()
-    print("فصل الكود عن المحرك: %d بند في المكتبة، %d في ملف الكود، أرقام اتحركت: %d، ضاع: %d، زاد: %d"
-          % (v["library_items"], v["code_items"], len(v["numbers_moved"]), len(v["lost"]), len(v["extra"])))
+    print("فصل الكود عن المحرك: %d بند في المكتبة، %d في ملف الكود، أرقام اتحركت: %d، ضاع: %d، "
+          "زوّدنا %d بند بمصدرهم من اللائحة 144/2009، وزايد غير متوقع: %d"
+          % (v["library_items"], v["code_items"], len(v["numbers_moved"]), len(v["lost"]),
+             v["added_from_law_144"], len(v["unexpected_extra"])))
     for m in v["numbers_moved"][:5]:
         print("  MOVED", m)
