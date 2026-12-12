@@ -13,8 +13,8 @@
   if (!URL_) return;
 
   var COPY = {
-    ar: 'كل منتج بنعرضه بنقول جاي من فين ومين بيبيعه، والسعر بنقراه من صفحة المتجر نفسها. ولما تشتري من لينك عندنا ممكن ناخد عمولة من المتجر، مش منك.',
-    en: 'Every product we show says where it comes from and who sells it, and we read the price from the store\'s own page. When you buy through a link here, the store may pay us a commission, not you.'
+    ar: 'عالم واحد — كل منتج بنعرضه بنقول جاي من فين ومين بيبيعه، والسعر بنقراه من صفحة المتجر نفسها. ولما تشتري من لينك عندنا ممكن ناخد عمولة من المتجر، مش منك.',
+    en: 'ONE WORLD — every product we show says where it comes from and who sells it, and we read the price from the store\'s own page. When you buy through a link here, the store may pay us a commission, not you.'
   };
 
   function shown(el) {
