@@ -93,7 +93,7 @@ SOURCE_BLOCKED = {
  "etsy_sellers": ("etsy", "https://www.etsy.com/legal/sellers/", "HTTP 403"),
  "fiverr_tos": ("fiverr", "https://www.fiverr.com/terms_of_service", "HTTP 403"),
  "upwork_tos": ("upwork", "https://www.upwork.com/legal", "HTTP 403"),
- "awin_terms": ("awin", "https://www.awin.com/gb/legal/publisher-terms", "الرابط المسجّل بقى صفحة «Page not found» في المتصفح — شروط الناشر اتنقلت، والرابط الجديد لسه ماتحددش"),
+ "awin_terms": ("awin", "https://www.awin.com/gb/legal/publisher-terms", "العنوان بيرد 200 بس اللي بيرجع هو هيكل الموقع (2,817 حرف تنقّل وماركتنج، اتفحص 12 ديسمبر 15:33) — شروط الناشر مش في الصفحة دي، والرابط الحقيقي لسه ماتحددش"),
  "hilltopads_terms": ("hilltopads", "https://hilltopads.com/terms-and-conditions/", "HTTP 403"),
  "impact_terms": ("impact", "https://impact.com/legal/", "HTTP 403"),
  "cj_terms": ("cj", "https://www.cj.com/legal", "HTTP 404"),
