@@ -17,19 +17,36 @@
     en: 'ONE WORLD — selected digital products: each one has its own page and price, you buy at the seller\'s store, and the site earns a commission from the store, not from you.'
   };
 
-  // The footer of the page, or the best stand-in for it.
+  function shown(el) {
+    if (!el || !el.getBoundingClientRect) return false;
+    var r = el.getBoundingClientRect();
+    var cs = window.getComputedStyle(el);
+    return r.width > 0 && r.height > 0 && cs.display !== 'none' && cs.visibility !== 'hidden';
+  }
+
+  // Where the block belongs: the visible footer of the page, else the last
+  // visible block at the end of the page, so it stays inside the page's own
+  // flow and picks up that section's background and width.
   function host() {
-    var sel = ['footer', '[role="contentinfo"]', '#footer', '.site-footer',
-               '.blog-footer', '.footer', '#page-footer'];
-    for (var i = 0; i < sel.length; i++) {
-      var found = document.querySelectorAll(sel[i]);
-      if (found.length) {
-        var f = found[found.length - 1];
-        var inner = f.querySelector('.wrap, .container, .inner, .footer-inner, .footer-wrap, .row');
-        return inner || f;
+    var sels = ['footer', '[role="contentinfo"]', '.site-footer', '.blog-footer',
+                '.footer', '#footer', '#page-footer'];
+    for (var i = 0; i < sels.length; i++) {
+      var found = document.querySelectorAll(sels[i]);
+      for (var j = found.length - 1; j >= 0; j--) {
+        var f = found[j];
+        if (!shown(f)) continue;
+        var inner = f.querySelector('.wrap, .container, .inner, .footer-inner, .footer-wrap');
+        return (inner && shown(inner)) ? inner : f;
       }
     }
-    return null;
+    var kids = document.body.children;
+    for (var k = kids.length - 1; k >= 0; k--) {
+      var el = kids[k];
+      var tag = el.tagName;
+      if (tag === 'SCRIPT' || tag === 'STYLE' || tag === 'LINK' || el.id === ID) continue;
+      if (shown(el) && el.getBoundingClientRect().height > 60) return el;
+    }
+    return document.body;
   }
 
   function mount() {
@@ -42,6 +59,8 @@
     box.setAttribute('dir', lang === 'ar' ? 'rtl' : 'ltr');
     box.setAttribute('lang', lang === 'ar' ? 'ar' : 'en');
     box.setAttribute('style', [
+      'display:block',
+      'width:100%',
       'max-width:900px',
       'margin:14px auto 6px',
       'padding:10px 16px 2px',
@@ -58,16 +77,7 @@
     a.setAttribute('style', 'color:inherit;text-decoration:underline;text-underline-offset:2px');
 
     box.appendChild(a);
-
-    var target = host();
-    if (target) {
-      target.appendChild(box);
-    } else {
-      // No footer at all: keep it in the flow, at the end of the page content,
-      // rather than hanging off the body after the last section.
-      var main = document.querySelector('main, [role="main"], #content, .post, article');
-      (main || document.body).appendChild(box);
-    }
+    host().appendChild(box);
   }
 
   if (document.readyState === 'loading') {
