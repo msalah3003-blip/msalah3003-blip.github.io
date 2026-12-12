@@ -48,6 +48,30 @@ def git_date(rel):
     return None
 
 
+def covered_elsewhere():
+    """URLs already listed in a section sitemap (any */sitemap.xml below the root).
+
+    The root sitemap must not repeat what a section sitemap already lists: a
+    duplicate line spends crawl budget on a URL Google already has, and a file
+    that is a quarter duplicates reads as neglect. Declared in robots.txt
+    separately, so the union still covers every page.
+    """
+    covered = set()
+    for dirpath, dirnames, filenames in os.walk(ROOT):
+        dirnames[:] = [d for d in dirnames if d not in SKIP_DIRS and not d.startswith(".git")]
+        if "sitemap.xml" not in filenames:
+            continue
+        full = os.path.join(dirpath, "sitemap.xml")
+        if os.path.abspath(full) == os.path.abspath(os.path.join(ROOT, "sitemap.xml")):
+            continue
+        try:
+            body = open(full, encoding="utf-8", errors="ignore").read()
+        except OSError:
+            continue
+        covered.update(re.findall(r"<loc>\s*([^<\s]+)\s*</loc>", body))
+    return covered
+
+
 def main():
     ensure_full_history()
     entries = []
@@ -77,6 +101,10 @@ def main():
                 lastmod = datetime.date.fromtimestamp(os.path.getmtime(full)).isoformat()
             entries.append((url, lastmod))
 
+    covered = covered_elsewhere()
+    before = len(entries)
+    entries = [e for e in entries if e[0] not in covered]
+    print(f"root sitemap: {before} pages, {before - len(entries)} already in a section sitemap, {len(entries)} kept")
     entries.sort()
     lines = ['<?xml version="1.0" encoding="UTF-8"?>',
              '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">']
