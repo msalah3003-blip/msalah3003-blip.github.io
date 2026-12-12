@@ -1,0 +1,518 @@
+#!/usr/bin/env python3
+# -*- coding: utf-8 -*-
+"""gapscan.py — the gap engine, smallest honest version.
+
+What it does, once per run:
+  1. Reads the real state of the project from public sources only: the served
+     site (robots, sitemaps, every listed page) and the data files this repo
+     publishes (channel-stats, evolution, evolution-systems, system-next-steps).
+  2. Compares that state with what Mohamed asked for, which lives in
+     empire-app/gapengine/asks.json: every ask carries either a machine check or
+     an explicit "no instrument" and why.
+  3. Writes empire-app/data/gaps.json: a ranked list of gaps, each with the
+     reason it is a gap (with the numbers) and one next action.
+  4. Appends the run to empire-app/data/gap-runs.json and computes the act gate:
+     the gate opens only when the same top-10 list has come out identical three
+     runs in a row.
+
+It never acts on a gap. It only measures, ranks and records.
+
+Run:  python3 empire-app/gapengine/gapscan.py [--write]
+      --write  write gaps.json and gap-runs.json (default: print the ranking)
+"""
+
+import json
+import pathlib
+import re
+import sys
+import urllib.error
+import urllib.request
+from concurrent.futures import ThreadPoolExecutor
+from datetime import datetime, timedelta, timezone
+
+BASE = "https://msalah3003-blip.github.io"
+UA = "gapscan/1 (+https://msalah3003-blip.github.io)"
+CAIRO = timezone(timedelta(hours=2))
+
+HERE = pathlib.Path(__file__).resolve().parent
+ROOT = HERE.parents[1]
+DATA = ROOT / "empire-app" / "data"
+
+TOP_N = 10          # the list the act gate compares
+GATE_RUNS = 3       # identical runs in a row before acting is allowed
+
+# severity weights, one per check class
+W = {
+    "site.url_not_200": 100,
+    "site.sitemap_not_200": 95,
+    "site.duplicate_url": 90,
+    "site.sitemap_not_in_robots": 85,
+    "site.page_no_title": 55,
+    "site.page_no_description": 40,
+    "yt.channel_empty": 80,
+    "yt.channel_abandoned": 75,
+    "yt.channel_no_subscribers": 60,
+    "yt.views_per_video_low": 65,
+    "data.stale": 70,
+    "data.missing": 75,
+    "ask.no_instrument": 70,
+    "sync.video_without_page": 78,
+    "money.zero_revenue": 88,
+}
+
+
+def now_cairo():
+    return datetime.now(timezone.utc).astimezone(CAIRO)
+
+
+def iso(dt):
+    return dt.astimezone(CAIRO).strftime("%Y-%m-%dT%H:%M:%S+02:00")
+
+
+def parse_ts(value):
+    if not value:
+        return None
+    s = str(value).strip().replace("Z", "+00:00")
+    try:
+        dt = datetime.fromisoformat(s)
+    except ValueError:
+        return None
+    if dt.tzinfo is None:
+        dt = dt.replace(tzinfo=CAIRO)
+    return dt.astimezone(timezone.utc)
+
+
+def get(url, timeout=30):
+    req = urllib.request.Request(url, headers={"User-Agent": UA})
+    try:
+        with urllib.request.urlopen(req, timeout=timeout) as resp:
+            return resp.getcode(), resp.read()
+    except urllib.error.HTTPError as exc:
+        return exc.code, b""
+    except Exception:
+        return 0, b""
+
+
+def get_text(url, timeout=30):
+    code, body = get(url, timeout)
+    return code, body.decode("utf-8", "replace")
+
+
+def read_json(path):
+    try:
+        return json.loads(pathlib.Path(path).read_text(encoding="utf-8"))
+    except Exception:
+        return None
+
+
+def served_json(name):
+    """Data file: the served copy is the truth, the repo copy is the fallback."""
+    code, text = get_text("%s/empire-app/data/%s" % (BASE, name))
+    if code == 200:
+        try:
+            return json.loads(text), "served"
+        except ValueError:
+            pass
+    data = read_json(DATA / name)
+    return data, ("repo" if data is not None else "missing")
+
+
+# ---------------------------------------------------------------- site state
+
+def sitemap_state():
+    """Every sitemap in robots.txt, every URL in them, every URL fetched."""
+    code, robots = get_text(BASE + "/robots.txt")
+    maps = []
+    if code == 200:
+        maps = sorted({m.strip() for m in re.findall(r"(?im)^\s*Sitemap:\s*(\S+)", robots)})
+    state = {
+        "robots_status": code,
+        "robots_lines": len(robots.splitlines()) if code == 200 else 0,
+        "maps_declared": len(maps),
+        "maps_ok": 0,
+        "maps_bad": [],
+        "urls_total": 0,
+        "urls_unique": 0,
+        "duplicates": [],
+        "urls_bad": [],
+        "pages_no_title": [],
+        "pages_no_description": [],
+        "pages_checked": 0,
+    }
+    if not maps:
+        return state
+
+    per_map = {}
+
+    def one_map(url):
+        c, text = get_text(url)
+        locs = re.findall(r"<loc>\s*([^<\s]+)\s*</loc>", text)
+        return url, c, locs
+
+    with ThreadPoolExecutor(max_workers=12) as pool:
+        for url, c, locs in pool.map(one_map, maps):
+            per_map[url] = locs
+            if c == 200:
+                state["maps_ok"] += 1
+            else:
+                state["maps_bad"].append({"url": url, "status": c})
+
+    seen = {}
+    for url, locs in per_map.items():
+        for loc in locs:
+            seen.setdefault(loc, []).append(url)
+    state["urls_total"] = sum(len(v) for v in per_map.values())
+    state["urls_unique"] = len(seen)
+    state["duplicates"] = sorted(k for k, v in seen.items() if len(v) > 1)[:20]
+
+    urls = sorted(seen)
+    title_re = re.compile(r"<title[^>]*>(.*?)</title>", re.S | re.I)
+    desc_a = re.compile(r'<meta[^>]+name=["\']description["\'][^>]*content=["\'](.*?)["\']', re.S | re.I)
+    desc_b = re.compile(r'<meta[^>]+content=["\'](.*?)["\'][^>]*name=["\']description["\']', re.S | re.I)
+
+    def one_page(url):
+        c, html = get_text(url, timeout=25)
+        if c != 200:
+            return url, c, None, None
+        t = title_re.search(html)
+        title = t.group(1).strip() if t else ""
+        d = desc_a.search(html) or desc_b.search(html)
+        desc = d.group(1).strip() if d else ""
+        return url, c, title, desc
+
+    with ThreadPoolExecutor(max_workers=24) as pool:
+        for url, c, title, desc in pool.map(one_page, urls):
+            state["pages_checked"] += 1
+            if c != 200:
+                state["urls_bad"].append({"url": url, "status": c})
+                continue
+            if not title:
+                state["pages_no_title"].append(url)
+            if not desc:
+                state["pages_no_description"].append(url)
+    state["urls_bad"] = state["urls_bad"][:30]
+    state["pages_no_title"] = state["pages_no_title"][:30]
+    state["pages_no_description"] = state["pages_no_description"][:30]
+    return state
+
+
+def repo_sitemaps_vs_robots(site):
+    """A sitemap file in the repo that robots.txt does not declare is a gap."""
+    declared = set()
+    code, robots = get_text(BASE + "/robots.txt")
+    if code == 200:
+        declared = {m.strip() for m in re.findall(r"(?im)^\s*Sitemap:\s*(\S+)", robots)}
+    missing = []
+    for path in sorted(ROOT.glob("*/sitemap.xml")):
+        rel = path.parent.name
+        url = "%s/%s/sitemap.xml" % (BASE, rel)
+        if url not in declared:
+            missing.append(url)
+    return missing
+
+
+# ------------------------------------------------------------------- gaps
+
+def ar_count(n, one, few, many):
+    if n == 1:
+        return "1 " + one
+    if 2 <= n <= 10:
+        return "%d %s" % (n, few)
+    return "%d %s" % (n, many)
+
+
+def gap(cls, title, why, action, evidence=None, ask_ids=None):
+    return {
+        "id": "%s:%s" % (cls, (evidence or {}).get("key", "")),
+        "class": cls,
+        "severity": W.get(cls, 50),
+        "title_ar": title,
+        "why_ar": why,
+        "next_action_ar": action,
+        "ask_ids": ask_ids or [],
+        "evidence": evidence or {},
+    }
+
+
+def site_gaps(site):
+    out = []
+    for bad in site["urls_bad"]:
+        out.append(gap("site.url_not_200",
+                       "صفحة في الخريطة مش بترجع 200",
+                       "%s بترجع %s" % (bad["url"], bad["status"]),
+                       "أصلح الصفحة دي أو شيلها من الخريطة اللي بتعلنها",
+                       {"key": bad["url"], "status": bad["status"]}))
+    for bad in site["maps_bad"]:
+        out.append(gap("site.sitemap_not_200",
+                       "خريطة معلنة في robots مش شغالة",
+                       "%s بترجع %s" % (bad["url"], bad["status"]),
+                       "أصلح الخريطة أو شيل سطرها من robots.txt",
+                       {"key": bad["url"], "status": bad["status"]}))
+    for dup in site["duplicates"]:
+        out.append(gap("site.duplicate_url",
+                       "رابط مكرر بين خريطتين",
+                       "%s متكرر في أكتر من خريطة" % dup,
+                       "خليه في خريطة واحدة بس",
+                       {"key": dup}))
+    if site["pages_no_title"]:
+        out.append(gap("site.page_no_title",
+                       "صفحات من غير عنوان",
+                       "%s من %d مفيهاش <title>" % (ar_count(len(site["pages_no_title"]), "صفحة", "صفحات", "صفحة"), site["pages_checked"]),
+                       "اكتب عنوان لكل صفحة من دول",
+                       {"key": "batch", "count": len(site["pages_no_title"]),
+                        "sample": site["pages_no_title"][:5]}))
+    if site["pages_no_description"]:
+        out.append(gap("site.page_no_description",
+                       "صفحات من غير وصف",
+                       "%s من %d مفيهاش meta description" % (ar_count(len(site["pages_no_description"]), "صفحة", "صفحات", "صفحة"), site["pages_checked"]),
+                       "اكتب وصف قصير لكل صفحة",
+                       {"key": "batch", "count": len(site["pages_no_description"]),
+                        "sample": site["pages_no_description"][:5]}))
+    return out
+
+
+def yt_gaps(cs):
+    out = []
+    channels = (cs or {}).get("channels") or []
+    for ch in channels:
+        name = ch.get("name") or ch.get("handle") or ch.get("id")
+        videos = int(ch.get("videos") or 0)
+        views = int(ch.get("views") or 0)
+        subs = int(ch.get("subscribers") or 0)
+        if videos == 0:
+            out.append(gap("yt.channel_empty",
+                           "قناة موجودة وصفر فيديو",
+                           "%s: 0 فيديو، 0 مشاهدة" % name,
+                           "انشر أول فيديو على القناة دي أو اقفلها بدل ما تفضل فاضية",
+                           {"key": ch.get("id", name), "name": name}))
+            continue
+        if videos == 1 and views <= 10:
+            out.append(gap("yt.channel_abandoned",
+                           "قناة اتفتحت واتوقفت عند فيديو واحد",
+                           "%s: فيديو واحد، %d مشاهدة، %d مشترك" % (name, views, subs),
+                           "كمّل على القناة دي بفيديوين تلاتة أو ادمجها في القناة الأم",
+                           {"key": ch.get("id", name), "name": name, "videos": videos, "views": views}))
+        if videos >= 5 and views / videos < 40:
+            out.append(gap("yt.views_per_video_low",
+                           "قناة بتنشر ومش بتوصل",
+                           "%s: %d فيديو و%d مشاهدة (%.0f مشاهدة للفيديو)" % (name, videos, views, views / videos),
+                           "وقف النشر عليها وافحص أول فيديو: صورة، أول ثانية، عنوان",
+                           {"key": ch.get("id", name), "name": name, "videos": videos,
+                            "views": views, "per_video": round(views / videos, 1)}))
+        if videos >= 10 and subs == 0:
+            out.append(gap("yt.channel_no_subscribers",
+                           "قناة بفيوهات كتير وصفر مشترك",
+                           "%s: %d فيديو و0 مشترك" % (name, videos),
+                           "حط دعوة اشتراك واحدة في كل فيديو وفي الوصف",
+                           {"key": ch.get("id", name), "name": name, "videos": videos}))
+    return out
+
+
+def data_gaps(files):
+    out = []
+    for name, spec in files.items():
+        payload = spec["payload"]
+        if payload is None:
+            out.append(gap("data.missing",
+                           "ملف بيانات مفقود",
+                           "%s مش موجود" % name,
+                           "رجّع الملف أو وقّف أي حاجة بتقراه",
+                           {"key": name}))
+            continue
+        ts = parse_ts(spec.get("as_of"))
+        if ts is None:
+            continue
+        age_h = (datetime.now(timezone.utc) - ts).total_seconds() / 3600.0
+        if age_h > spec["max_age_h"]:
+            out.append(gap("data.stale",
+                           "بيانات بايتة",
+                           "%s آخر قراءة %s (%.1f ساعة)" % (name, spec.get("as_of"), age_h),
+                           "شغّل القارئ اللي بيحدّث %s" % name,
+                           {"key": name, "age_hours": round(age_h, 1),
+                            "max_age_hours": spec["max_age_h"]}))
+    return out
+
+
+def ask_gaps(asks, state_flags):
+    out = []
+    for ask in asks.get("asks", []):
+        inst = ask.get("instrument") or {}
+        weight = int(ask.get("weight") or 5)
+        if inst.get("type") == "none":
+            g = gap("ask.no_instrument",
+                    ask["title_ar"],
+                    "مفيش أداة بتقيس الطلب ده: %s" % inst.get("why_ar", ""),
+                    "ابني المقياس الأول: %s" % inst.get("first_step_ar", "حدّد مصدر رقم واحد"),
+                    {"key": ask["id"], "weight": weight}, [ask["id"]])
+            g["severity"] = min(92, 55 + 4 * weight)
+            out.append(g)
+            continue
+        check = inst.get("check")
+        if check and state_flags.get(check):
+            g = gap("ask.no_instrument",
+                    ask["title_ar"],
+                    state_flags[check],
+                    ask.get("next_action_ar", "كمّل الخطوة الجاية"),
+                    {"key": ask["id"], "check": check, "weight": weight}, [ask["id"]])
+            g["severity"] = min(92, 58 + 4 * weight)
+            out.append(g)
+    return out
+
+
+def sync_gap(ev, cs):
+    """Videos published vs short pages the last recorded cycle counted."""
+    try:
+        after = int((ev.get("cycles") or [{}])[0].get("after"))
+        videos = int((cs or {}).get("total_videos") or 0)
+    except (TypeError, ValueError):
+        return []
+    missing = videos - after
+    if missing <= 0:
+        return []
+    return [gap("sync.video_without_page",
+                "فيديوهات منشورة من غير صفحة على الموقع",
+                "%d فيديو منشور و%d صفحة شورت مسجّلة في آخر دورة، يعني %d فيديو لسه مالوش صفحة"
+                % (videos, after, missing),
+                "شغّل مزامنة الفيديو بالصفحة على %d فيديو وحدّث فهارس المواقع" % missing,
+                {"key": "videos_vs_pages", "videos": videos, "pages": after, "missing": missing})]
+
+
+def money_gaps(balances, asks):
+    out = []
+    revenue = None
+    if isinstance(balances, dict):
+        for key in ("total_usd", "revenue_usd", "total", "usd"):
+            if isinstance(balances.get(key), (int, float)):
+                revenue = float(balances[key])
+                break
+    if revenue == 0:
+        out.append(gap("money.zero_revenue",
+                       "الدخل صفر على كل المنصات",
+                       "أرقام الحسابات كلها بصفر دولار",
+                       "افتح مسار استلام واحد قابل للتحقق (Payoneer/PayPal) واربطه بصفحة بيع واحدة",
+                       {"key": "revenue", "revenue_usd": revenue},
+                       [a["id"] for a in asks.get("asks", []) if "money" in a["id"]]))
+    return out
+
+
+# ------------------------------------------------------------------- run
+
+def main():
+    write = "--write" in sys.argv
+    started = now_cairo()
+
+    site = sitemap_state()
+    site["sitemaps_missing_from_robots"] = repo_sitemaps_vs_robots(site)
+
+    cs, cs_src = served_json("channel-stats.json")
+    ev, ev_src = served_json("evolution.json")
+    systems, _ = served_json("evolution-systems.json")
+    steps, _ = served_json("system-next-steps.json")
+    balances, _ = served_json("balances.json")
+    asks = read_json(HERE / "asks.json") or {"asks": []}
+
+    files = {
+        "channel-stats.json": {
+            "payload": cs,
+            "as_of": (cs or {}).get("generated_at"),
+            "max_age_h": 12,
+        },
+        "evolution.json": {
+            "payload": ev,
+            "as_of": (ev or {}).get("last_run_at"),
+            "max_age_h": 8,
+        },
+    }
+
+    no_subs = [c for c in (cs or {}).get("channels", []) if int(c.get("videos") or 0) >= 10 and int(c.get("subscribers") or 0) == 0]
+    lang = [c for c in (cs or {}).get("channels", []) if int(c.get("videos") or 0) <= 1 and int(c.get("views") or 0) <= 10]
+    flags = {
+        "yt.lang_channels": ("%s عندها فيديو واحد أو صفر ومشاهدات صفر" % ar_count(len(lang), "قناة لغات", "قنوات لغات", "قناة لغات")) if lang else None,
+        "yt.no_subs": ("%s بـ10 فيديو أو أكتر وصفر مشترك" % ar_count(len(no_subs), "قناة", "قنوات", "قناة")) if no_subs else None,
+    }
+
+    gaps = []
+    gaps += site_gaps(site)
+    gaps += yt_gaps(cs)
+    gaps += sync_gap(ev or {}, cs)
+    gaps += data_gaps(files)
+    gaps += ask_gaps(asks, flags)
+    gaps += money_gaps(balances, asks)
+
+    gaps.sort(key=lambda g: (-g["severity"], g["class"], g["id"]))
+    for i, g in enumerate(gaps, 1):
+        g["rank"] = i
+
+    top = [g["id"] for g in gaps[:TOP_N]]
+
+    runs_path = DATA / "gap-runs.json"
+    runs = read_json(runs_path) or {"runs": []}
+    prev = runs.get("runs") or []
+    streak = 1
+    for old in reversed(prev):
+        if old.get("top") == top:
+            streak += 1
+        else:
+            break
+
+    act = {
+        "needed": GATE_RUNS,
+        "consecutive_identical": streak,
+        "act_allowed": streak >= GATE_RUNS,
+        "compared": "top %d gap ids" % TOP_N,
+    }
+
+    out = {
+        "schema": "empire.gaps/1",
+        "generated_at": iso(started),
+        "how_ar": "القراءة من الموقع المنشور نفسه (robots + الخرايط + كل صفحة) ومن ملفات البيانات المنشورة، ومقارنتها بطلبات محمد في gapengine/asks.json. مفيش تقديرات.",
+        "state": {
+            "site": site,
+            "youtube": {
+                "channels": len((cs or {}).get("channels", [])),
+                "videos": sum(int(c.get("videos") or 0) for c in (cs or {}).get("channels", [])),
+                "views": sum(int(c.get("views") or 0) for c in (cs or {}).get("channels", [])),
+                "subscribers": sum(int(c.get("subscribers") or 0) for c in (cs or {}).get("channels", [])),
+                "read_at": (cs or {}).get("generated_at"),
+                "source": cs_src,
+            },
+            "evolution": {"cycles": len((ev or {}).get("cycles", [])), "last_run_at": (ev or {}).get("last_run_at"), "source": ev_src},
+            "systems": {"count": ((systems or {}).get("counts") or {}).get("systems"),
+                        "with_next_step": ((systems or {}).get("counts") or {}).get("with_next_step")},
+            "next_steps": len((steps or {}).get("steps", steps) if isinstance(steps, dict) else steps or []),
+        },
+        "asks_total": len(asks.get("asks", [])),
+        "gap_count": len(gaps),
+        "by_class": {},
+        "gaps": gaps,
+        "act_gate": act,
+    }
+    for g in gaps:
+        out["by_class"][g["class"]] = out["by_class"].get(g["class"], 0) + 1
+
+    print("state: %d sitemaps (%d ok), %d urls, %d not 200, %d dupes"
+          % (site["maps_declared"], site["maps_ok"], site["urls_unique"],
+             len(site["urls_bad"]), len(site["duplicates"])))
+    print("yt: %d channels, %d videos, %d views" % (out["state"]["youtube"]["channels"],
+                                                    out["state"]["youtube"]["videos"],
+                                                    out["state"]["youtube"]["views"]))
+    print("gaps: %d" % len(gaps))
+    for g in gaps[:TOP_N]:
+        print("%2d  %3d  %-28s %s" % (g["rank"], g["severity"], g["class"], g["title_ar"]))
+    print("act gate: %d/%d identical" % (act["consecutive_identical"], act["needed"]))
+
+    if not write:
+        return 0
+
+    DATA.mkdir(parents=True, exist_ok=True)
+    (DATA / "gaps.json").write_text(json.dumps(out, ensure_ascii=False, indent=1), encoding="utf-8")
+    prev.append({"at": out["generated_at"], "top": top, "gap_count": len(gaps)})
+    runs["runs"] = prev[-30:]
+    runs["act_gate"] = act
+    runs_path.write_text(json.dumps(runs, ensure_ascii=False, indent=1), encoding="utf-8")
+    print("wrote gaps.json and gap-runs.json")
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

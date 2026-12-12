@@ -1,0 +1,184 @@
+{
+ "schema": "empire.asks/1",
+ "note_ar": "طلبات محمد زي ما وصلت، وكل طلب معاه: إما فحص آلي بيقيسه من حالة المشروع الحقيقية، أو سبب صريح إن مفيش أداة بتقيسه دلوقتي. اللي مالوش أداة بيطلع نفسه كفجوة، مش بيتخترع له رقم. الوزن من 1 لـ10 بيمثل قد إيه الطلب ده بيوقف الباقي.",
+ "asks": [
+  {
+   "id": "ask:google-index",
+   "title_ar": "كل المواقع التسعة عشر مفهرسة في جوجل",
+   "source": "todo-01M99NY36WVVGWA0HCZ82SWPZZ",
+   "instrument": {
+    "type": "none",
+    "why_ar": "مفيش وصول لـ Search Console، وعدد صفحات جوجل مش بيتقاس من بره بثقة. اللي بنقيسه دلوقتي هو إن الصفحة بترجع 200 وموجودة في الخريطة، وده مش فهرسة.",
+    "first_step_ar": "أضف ملكية الموقع في Search Console واقرأ Pages > Indexed"
+   },
+   "next_action_ar": "اربط Search Console واقرأ عدد الصفحات المفهرسة لكل موقع",
+   "weight": 9
+  },
+  {
+   "id": "ask:audience-daily",
+   "title_ar": "أرقام الجمهور ظاهرة كل يوم على كل منصة",
+   "source": "todo-01M980JVSG6TZ9MEBGK1XA1AYM",
+   "instrument": {
+    "type": "none",
+    "why_ar": "عدادات الموقع بتقيس فتحات لينك بس، وبيانات الزوار (D1) مش متاحة. يوتيوب مقروء، باقي المنصات لأ.",
+    "first_step_ar": "شغّل قارئ يومي لكل منصة بتحسب مشاهداتها الحقيقية"
+   },
+   "next_action_ar": "اعمل قارئ يومي لمشاهدات كل منصة، وابدأ بينكد",
+   "weight": 9
+  },
+  {
+   "id": "ask:trend-engine",
+   "title_ar": "محرك تحليل تريند حقيقي بيغذي الإنتاج والمواقع الجديدة",
+   "source": "todo-01M99BF6ASW8DMMB1XAEP26C51",
+   "instrument": {
+    "type": "none",
+    "why_ar": "مفيش ملف تريند بيتحدث آليًا؛ آخر محاولة كتابة في trend-engine رجعت 403 من التوكن، فمفيش رقم بيقول المحرك شغال.",
+    "first_step_ar": "تأكد من صلاحية الكتابة في trend-engine واكتب أول ملف تريند بجدول زمني"
+   },
+   "next_action_ar": "أصلح صلاحية الكتابة في trend-engine واكتب أول مخرَج بتاريخ",
+   "weight": 8
+  },
+  {
+   "id": "ask:multi-language",
+   "title_ar": "توسع متعدد اللغات على نفس المواضيع",
+   "source": "todo-01M95418A0TTD86VPW4MPCE54M",
+   "instrument": {
+    "type": "check",
+    "check": "yt.lang_channels",
+    "why_ar": "قنوات اللغات (فرنسي/ألماني/إسباني/تركي) اتفتحت بفيديو واحد ووقفت."
+   },
+   "next_action_ar": "كمّل قناة لغات واحدة لخمس فيديوهات قبل ما تفتح لغة جديدة",
+   "weight": 7
+  },
+  {
+   "id": "ask:subscribers",
+   "title_ar": "مشتركين يوتيوب على القنوات",
+   "source": "todo-01M8GRKWS524MPYGHVE7XR04PW",
+   "instrument": {
+    "type": "check",
+    "check": "yt.no_subs",
+    "why_ar": "قنوات بتنشر وباقية على صفر مشترك."
+   },
+   "next_action_ar": "حط دعوة اشتراك واحدة واضحة في كل فيديو وفي الوصف",
+   "weight": 6
+  },
+  {
+   "id": "ask:shorts-distribution",
+   "title_ar": "الشورتات توصل لناس مش بس تتنشر",
+   "source": "rule:shorts-distribution",
+   "instrument": {
+    "type": "check",
+    "check": "yt.views_per_video_low",
+    "why_ar": "قنوات بتوصل لأقل من 40 مشاهدة للفيديو، يعني المشكلة في التوزيع مش في الكمية."
+   },
+   "next_action_ar": "قيس الفيديو الواحد مش القناة، وابدأ من أول ثانية وصورة الغلاف",
+   "weight": 7
+  },
+  {
+   "id": "ask:video-to-page",
+   "title_ar": "كل فيديو له صفحة على الموقع ومربوطة بالخريطة",
+   "source": "system:video-to-page-sync",
+   "instrument": {
+    "type": "covered",
+    "by": "site checks",
+    "why_ar": "بيتقاس من الخرايط والموقع المنشور: 838 رابط كلهم 200 وصفر مكرر آخر قراءة."
+   },
+   "next_action_ar": "خلي المزامنة تشتغل في كل دورة"
+  },
+  {
+   "id": "ask:money-route",
+   "title_ar": "طريقة عملية لاستلام فلوس من برة مصر",
+   "source": "todo-01M93P78AC2YCZN3BB2YP9P59V",
+   "instrument": {
+    "type": "covered",
+    "by": "money.zero_revenue",
+    "why_ar": "الدخل المقروء من الحسابات بصفر دولار."
+   },
+   "next_action_ar": "افتح مسار استلام واحد واربطه بصفحة بيع واحدة"
+  },
+  {
+   "id": "ask:adsense-daily",
+   "title_ar": "أرقام أدسنس تتقرأ كل يوم من الجلسة المفتوحة",
+   "source": "todo-01M98G5V243N0XYJ9VFT7T4NRF",
+   "instrument": {
+    "type": "none",
+    "why_ar": "مفيش ملف أرباح أدسنس بيتحدث يوميًا؛ adsense_sites.json فيه المواقع بس مش الأرباح.",
+    "first_step_ar": "اقرأ صفحة الأدسنس من الجلسة المفتوحة واكتب الأرباح في ملف بتاريخ"
+   },
+   "next_action_ar": "اكتب أول قراءة أرباح أدسنس في ملف بتاريخ",
+   "weight": 8
+  },
+  {
+   "id": "ask:tiktok-auto",
+   "title_ar": "نشر تيك توك أوتوماتيك بالـ API",
+   "source": "todo-01M8WSKDWD02APV92QN66PSWB2",
+   "instrument": {
+    "type": "none",
+    "why_ar": "مفيش عدّاد لعدد الفيديوهات المنشورة على تيك توك ولا مشاهداتها.",
+    "first_step_ar": "اقرأ عدد فيديوهات تيك توك المنشورة ومشاهداتها من حساب تيك توك مرة كل يوم"
+   },
+   "next_action_ar": "اعمل عدّاد نشر تيك توك الأول، وبعده الأتمتة",
+   "weight": 6
+  },
+  {
+   "id": "ask:blogs-quality",
+   "title_ar": "المدونات بمستوى يقبله المراجع",
+   "source": "todo-01M95SAK5WYWPV8DA7PBE76N8S",
+   "instrument": {
+    "type": "none",
+    "why_ar": "مفيش قياس للجودة؛ مفيش مراجع ولا معيار مكتوب بيتقاس عليه المقال.",
+    "first_step_ar": "اكتب معيار قبول من خمس بنود وطبّقه على تلات مقالات واكتب النتيجة"
+   },
+   "next_action_ar": "اكتب معيار قبول من 5 بنود وطبّقه على 3 مقالات",
+   "weight": 5
+  },
+  {
+   "id": "ask:app-dynamic",
+   "title_ar": "التطبيق ديناميكي وكامل",
+   "source": "todo-01M93NZ953YNCEF00EDF1VCCMMG",
+   "instrument": {
+    "type": "none",
+    "why_ar": "مفيش فحص بيقيس كمال التطبيق: الصفحات بتشتغل، بس مفيش قائمة بنود مقارنة.",
+    "first_step_ar": "اكتب قائمة بنود التطبيق في ملف، وافحص كل بند آليًا"
+   },
+   "next_action_ar": "اكتب قائمة بنود التطبيق كملف وافحصها آليًا",
+   "weight": 6
+  },
+  {
+   "id": "ask:comments",
+   "title_ar": "التعليقات تتفتح لما يبقى فيه جمهور حقيقي",
+   "source": "todo-01M99M2ZGQDEW7A0GTNAYQJ5XF",
+   "instrument": {
+    "type": "none",
+    "why_ar": "حالة التعليقات على يوتيوب مش مقروءة آليًا، فمفيش رقم بيقول مفتوحة ولا مقفولة.",
+    "first_step_ar": "اقرأ حالة التعليقات لكل قناة من يوتيوب API واكتبها في ملف"
+   },
+   "next_action_ar": "اقرأ حالة التعليقات لكل قناة من الـ API",
+   "weight": 4
+  },
+  {
+   "id": "ask:fiverr",
+   "title_ar": "كل طلبات المشترين على فايفر مترد عليها",
+   "source": "todo-01M98GVCPX2S4TRXQ9HNF8HXAM",
+   "instrument": {
+    "type": "none",
+    "why_ar": "مفيش قراءة لحساب فايفر، فمفيش عدد طلبات ولا عدد ردود.",
+    "first_step_ar": "اقرأ عدد الطلبات المفتوحة على فايفر مرة كل يوم"
+   },
+   "next_action_ar": "اقرأ عدد الطلبات المفتوحة على فايفر مرة كل يوم",
+   "weight": 5
+  },
+  {
+   "id": "ask:portfolio",
+   "title_ar": "بورتفوليو قوي يجيب عملاء من شغل حقيقي",
+   "source": "todo-01M96R4952QR1BWXPF2C2SZDJ5",
+   "instrument": {
+    "type": "none",
+    "why_ar": "مفيش قياس: مفيش عدد مشاريع حقيقية معروضة ولا زيارات للبورتفوليو.",
+    "first_step_ar": "حدّد تلات مشاريع حقيقية بالنتيجة واكتبهم في صفحة البورتفوليو"
+   },
+   "next_action_ar": "حدّد 3 مشاريع حقيقية واعرضهم بالنتيجة",
+   "weight": 5
+  }
+ ]
+}
