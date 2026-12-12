@@ -464,5 +464,97 @@
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', wireUnderlay);
   else wireUnderlay();
 
-  global.Intake = { FORMATS: FORMATS, render: renderFormats, handleFiles: handleFiles, parseCoords: parseCoords, readDxf: readDxf, addUnderlay: addUnderlay, renderUnderList: renderUnderList, startCal: startCal, applyCal: applyCal };
+  /* ---------- 2.7.0: صفحة PDF تحت الرسم عبر pdf.js (نفس مسار الصورة) ---------- */
+  function pdfMsg(t) { var e = document.getElementById('pdfMsg'); if (e) e.textContent = t || ''; }
+
+  function addPdfPage(file, pageNum) {
+    if (!file) { pdfMsg('اختار ملف PDF الأول'); return; }
+    if (!global.pdfjsLib) { pdfMsg('مكتبة PDF مش محمّلة — راجع pdfjs/'); return; }
+    /* الـworker لازم يتحدد صراحة قبل getDocument، وإلا pdf.js بيرمي من غير ما حد يمسك الاستثناء */
+    try {
+      if (global.pdfjsLib.GlobalWorkerOptions) {
+        global.pdfjsLib.GlobalWorkerOptions.workerSrc = 'pdfjs/pdf.worker.min.js';
+      }
+    } catch (e) { pdfMsg('مش قادر أحدد worker الـPDF: ' + ((e && e.message) || e)); return; }
+    pdfMsg('بيقرأ الملف…');
+    var fr = new FileReader();
+    fr.onerror = function () { pdfMsg('الملف مش مقروء'); };
+    fr.onload = function () {
+      var task;
+      try {
+        task = global.pdfjsLib.getDocument({ data: new Uint8Array(fr.result), workerSrc: 'pdfjs/pdf.worker.min.js' });
+      } catch (e) {
+        pdfMsg('PDF مش مقروء: ' + ((e && e.message) || e)); return;
+      }
+      task.promise.then(function (pdf) {
+        var n = Math.max(1, Math.min(pdf.numPages, parseInt(pageNum, 10) || 1));
+        return pdf.getPage(n).then(function (page) {
+          var vp = page.getViewport({ scale: 2 });
+          var cv = document.createElement('canvas');
+          cv.width = Math.round(vp.width); cv.height = Math.round(vp.height);
+          return page.render({ canvasContext: cv.getContext('2d'), viewport: vp }).promise.then(function () {
+            return new Promise(function (res) {
+              cv.toBlob(function (b) {
+                if (!b) { pdfMsg('الصفحة مش قابلة للتحويل لصورة'); res(); return; }
+                var f = new File([b], 'pdf-page-' + n + '.png', { type: 'image/png' });
+                addUnderlay(f);
+                setTimeout(function () {
+                  var ims = app.doc.images || [];
+                  var im = ims[ims.length - 1];
+                  if (im) {
+                    im.pdf = { file: file.name, page: n, pages: pdf.numPages, rendered_at: new Date().toISOString() };
+                    app.commit(null, {});
+                    renderUnderList();
+                    pdfMsg('اتضافت صفحة ' + n + ' من ' + pdf.numPages + ' — عاير المقاس من نقطتين.');
+                  } else {
+                    pdfMsg('الصفحة اترسمت بس الطبقة ما اتضافتش');
+                  }
+                  res();
+                }, 800);
+              }, 'image/png');
+            });
+          });
+        });
+      }).catch(function (e) {
+        pdfMsg('PDF مش مقروء: ' + ((e && e.message) || e));
+        try { console.error('pdf', e); } catch (x) { }
+      });
+    };
+    fr.readAsArrayBuffer(file);
+  }
+
+  (function wirePdf() {
+    var btn = document.getElementById('pdfAdd');
+    if (btn) btn.onclick = function () {
+      var f = document.getElementById('pdfFile');
+      var p = document.getElementById('pdfPage');
+      if (!f || !f.files || !f.files[0]) { pdfMsg('اختار ملف PDF الأول'); return; }
+      addPdfPage(f.files[0], p ? p.value : 1);
+    };
+    var inp = document.getElementById('pdfFile');
+    if (inp) inp.onchange = function () { pdfMsg(inp.files && inp.files[0] ? ('جاهز: ' + inp.files[0].name) : ''); };
+  })();
+
+  /* ---------- 2.7.0: حالة الطبقة الـnative — مفيش فشل صامت ---------- */
+  var NATIVE_TEXT = {
+    'chooser-opened': 'اتفتح اختيار الملف — اختار صورة أو PDF',
+    'chooser-cancelled': 'اختيار الملف اتقفل من غير ما تختار حاجة',
+    'geo:asking': 'بيطلب إذن الموقع…',
+    'geo:allowed': 'إذن الموقع: مسموح',
+    'geo:denied': 'إذن الموقع: مرفوض — من إعدادات التطبيق تقدر تسمحه',
+    'geo:unavailable': 'الموقع مش متاح على الجهاز ده'
+  };
+  function nativeState(msg) {
+    var el = document.getElementById('nativeStateText');
+    if (!el) return;
+    var key = String(msg || '');
+    var txt = NATIVE_TEXT[key] || key;
+    if (key.indexOf('file:error') === 0) txt = 'خطأ في الملف: ' + key.slice(11).trim();
+    if (key.indexOf('geo:error') === 0) txt = 'خطأ في الموقع: ' + key.slice(10).trim();
+    el.textContent = txt || '—';
+    el.style.color = (key.indexOf('error') >= 0 || key === 'geo:denied') ? '#a01a1a' : '';
+  }
+  global.cnNative = nativeState;
+
+  global.Intake = { FORMATS: FORMATS, render: renderFormats, handleFiles: handleFiles, parseCoords: parseCoords, readDxf: readDxf, addUnderlay: addUnderlay, renderUnderList: renderUnderList, startCal: startCal, applyCal: applyCal, addPdfPage: addPdfPage };
 })(typeof window !== 'undefined' ? window : globalThis);
