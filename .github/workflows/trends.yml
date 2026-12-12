@@ -26,7 +26,7 @@ concurrency:
 jobs:
   run:
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    timeout-minutes: 45
     steps:
       - name: Checkout the hub
         uses: actions/checkout@v4
@@ -63,9 +63,18 @@ jobs:
           cd .engine
           python3 arabic_run.py
 
-      - name: Publish the feed and its history
+      - name: Publish, commit, push
+        # The hub is pushed to by several lines every few minutes, so a push can lose the race. Rebasing
+        # generated JSON is not a resolution: on 2026-12-12T22:17Z the rebase hit conflicts in
+        # latest.json, history.json and both state files and the job died with "rebase conflict" after a
+        # successful publish. The payload is the authority, so the retry throws our commit away, resets
+        # onto the hub, and publishes again from the same payload against the newer base - where the
+        # "hub already has it" guard then decides honestly whether there is anything to write.
         run: |
-          python3 - <<'PY'
+          git config user.name "trend-engine"
+          git config user.email "trend-engine@users.noreply.github.com"
+          for attempt in 1 2 3 4 5; do
+            python3 - <<'PY'
           import json, os, shutil
           src = ".engine/data/latest.json"
           pub = "data/trends"
@@ -108,34 +117,18 @@ jobs:
           json.dump({"updated_at": runs[0]["generated_at"] if runs else None, "runs": runs},
                     open(ipath, "w"), ensure_ascii=False, indent=1)
           for f in ("topics.json", "translations.json"):
-              p = os.path.join(".engine/data", f)
-              if os.path.exists(p):
-                  shutil.copyfile(p, os.path.join(pub, "state", f))
+              p2 = os.path.join(".engine/data", f)
+              if os.path.exists(p2):
+                  shutil.copyfile(p2, os.path.join(pub, "state", f))
           print("published", new, "with", len(payload["items"]), "items")
           PY
-
-      - name: Commit and push
-        run: |
-          set -x
-          git config user.name "one-world publisher"
-          git config user.email "publisher@users.noreply.github.com"
-          git add data/trends || { echo "::error::git add failed: $(git status --porcelain | head -5)"; exit 1; }
-          if git diff --cached --quiet; then echo "nothing to publish"; exit 0; fi
-          git commit -m "trends: publish $(date -u +%Y-%m-%dT%H:%MZ)" || { echo "::error::git commit failed: $(git status --porcelain | head -5)"; exit 1; }
-          before=$(git rev-parse HEAD)
-          for i in 1 2 3 4 5; do
-            push_out=$(git push 2>&1) && { echo "pushed"; exit 0; }
-            echo "::warning::push attempt $i rejected: $push_out"
-            if ! git pull --rebase --autostash origin main; then
-              echo "::error::rebase conflict on attempt $i: $(git diff --name-only --diff-filter=U | head -5)"
-              git rebase --abort || true
-              exit 1
-            fi
-            if [ "$(git rev-list --count "$before"..HEAD)" -eq 0 ] && [ "$(git rev-list --count HEAD..origin/main)" -gt 0 ]; then
-              echo "::error::rebase left our commit behind: HEAD is behind origin/main after attempt $i"
-              exit 1
-            fi
+            git add data/trends
+            if git diff --cached --quiet; then echo "nothing to publish"; exit 0; fi
+            git commit -q -m "trends: publish $(date -u +%Y-%m-%dT%H:%MZ)"
+            if git push; then echo "pushed on attempt $attempt"; exit 0; fi
+            echo "push rejected on attempt $attempt: the hub moved under us, resetting onto it and republishing"
+            git fetch -q origin main
+            git reset -q --hard origin/main
             sleep 5
           done
-          echo "::error::push rejected five times; last rejection: $push_out"
-          exit 1
+          echo "::error::push rejected five times"; exit 1
