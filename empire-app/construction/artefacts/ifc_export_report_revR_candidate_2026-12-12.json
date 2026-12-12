@@ -1,0 +1,39 @@
+{
+ "ifc": "out/villa_v4.ifc",
+ "bytes": 265512,
+ "schema": "IFC4",
+ "fingerprint": "999992ad",
+ "plan": "A-101-hall-v1",
+ "elements_in_csv": 105,
+ "products": {
+  "IfcBeam": 17,
+  "IfcBuilding": 1,
+  "IfcBuildingStorey": 4,
+  "IfcColumn": 36,
+  "IfcDoor": 12,
+  "IfcFooting": 12,
+  "IfcSite": 1,
+  "IfcSlab": 3,
+  "IfcStair": 1,
+  "IfcWall": 24
+ },
+ "with_geometry": 93,
+ "without_geometry": 12,
+ "no_geometry_reasons": {
+  "عمود على منسوب الروف — مفيش دور فوقه. المحرك بيصمم أعمدة على 3 مناسيب (0.00 · 3.50 · 7.00) والمبنى أرضي + أول + روف، فالعمود ده مالوش مكان في المبنى": 12
+ },
+ "property_sets": 210,
+ "properties": 1297,
+ "property_states": {
+  "owned": 982,
+  "EMPTY": 136,
+  "ASSUMED": 12,
+  "evidence": 167
+ },
+ "decisions": [
+  "سطح الفيلا IfcSlab بـPredefinedType=ROOF (بلاطة مسطحة، مفيش IfcRoof)",
+  "الأبواب من غير هندسة: المسقط v3 بيدي البداية والعرض بس",
+  "الشبابيك اللي side=LT من غير هندسة: مش على واجهة",
+  "U-value وFireRating وBuildUp فاضيين عن قصد (EMPTY) مع السبب"
+ ]
+}
