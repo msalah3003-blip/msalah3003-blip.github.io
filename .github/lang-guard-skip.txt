@@ -3,3 +3,9 @@
 # One glob per line, relative to the repo root.
 akhbar/archive.html
 shop/all/index.html
+
+# The market site ships its own language switch in its navigation (an
+# English / العربية control next to the logo). The guard bar on top of it
+# gave every market page two language strips, so the guard stays off this
+# whole tree: the site already answers the question the bar exists for.
+market/*
