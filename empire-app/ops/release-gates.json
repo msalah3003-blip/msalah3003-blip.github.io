@@ -1,0 +1,40 @@
+{
+ "schema": "empire.ops.release-gates/1",
+ "note_ar": "بوابات الإصدار: كل واحدة اتقفلت بعد عيب حصل فعلًا، وكل واحدة متجرّبة بحالة رفض حقيقية. أي رفع APK أو مانيفست لازم يعدّي التلاتة.",
+ "owner": "empire-app release line (task agent agent-01M8PWPDKW5K1GTES1CSZPHPA3). No other line publishes an APK or touches empire-app/villa/outputs.json.",
+ "gates": [
+  {
+   "id": "load-gate",
+   "tool": "empire-app/ops/gate/load_gate.py",
+   "refuses": "script that throws ReferenceError/TypeError on load, or a tab id with no view",
+   "origin": "2.6.256 shipped blank tabs; seven releases went out that way",
+   "runs": [
+    "on the built APK before upload",
+    "on the served bytes before latest.json points at them"
+   ]
+  },
+  {
+   "id": "stray-file-gate",
+   "tool": "build_release.sh",
+   "refuses": "any .bak/.orig/.tmp/.swp/~ /.#* / .rej file under assets/",
+   "origin": "2.6.288 packed index.html.bak-288, 1,589,767 bytes instead of 1,294,908",
+   "evidence": "BUILD REFUSED: stray editor/backup file in assets"
+  },
+  {
+   "id": "stale-build-gate",
+   "tool": "release.sh",
+   "refuses": "APK whose packed assets/index.html differs from the source file",
+   "origin": "2.6.290 shipped bytes identical to 2.6.289 (sha256 947e16e8) after a version bump without a rebuild",
+   "evidence": "packed index.html bd3a6b4e15302717 (1018638 B) | source 3d63252798e110f8 (1018825 B) -> RELEASE REFUSED"
+  },
+  {
+   "id": "same-reference-different-bytes",
+   "tool": "pub_outputs.py + out_manifest.py",
+   "refuses": "manifest whose ref_id matches the live one with a different docs_fp",
+   "origin": "reference 89aa1610 uploaded twice with different bytes (BOQ 66,449 -> 66,350, zip 2,016,295 -> 2,015,665) while ref_values_md5 stayed identical",
+   "escape": "an explicit supersedes {docs_fp, reason} inside the published manifest, never a silent overwrite",
+   "evidence": "exit 4: reference 2581aac4 already published with different document bytes (live bd9847ef0d38bc4e, local 8baca2d516793208)"
+  }
+ ],
+ "added_at": "2026-12-12T05:55:00Z"
+}
