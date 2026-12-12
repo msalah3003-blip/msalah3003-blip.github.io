@@ -21,7 +21,7 @@ whose text moved under a rule has.
 Exit 0 = every excerpt still on its page, 1 = something needs re-reading, 2 = register unreadable.
 It never edits the register: re-reading a page and rebuilding the rules is a separate run.
 """
-import json, re, sys, ssl, time, urllib.request, urllib.error, argparse
+import json, re, sys, ssl, time, urllib.request, urllib.error, argparse, os
 
 UA = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0 Safari/537.36"
 
@@ -34,12 +34,42 @@ def norm(t):
     return re.sub(r"\s+", " ", t).strip()
 
 def fetch(url):
+    """Some hosts 403 the Python client and answer curl: the TLS signature, not the user agent.
+    A page reported DOWN while a browser reads it fine is a false alarm, so retry through curl
+    before calling it down."""
+    status, text = _fetch_urllib(url)
+    if status == 200 and text:
+        return status, text
+    code, body = _fetch_curl(url)
+    if code == 200 and body:
+        return 200, norm(body)
+    return status, text
+
+
+def _fetch_urllib(url):
     try:
         req = urllib.request.Request(url, headers={"User-Agent": UA, "Accept-Language": "en-US,en;q=0.9"})
         with urllib.request.urlopen(req, timeout=25, context=ssl.create_default_context()) as r:
             return r.status, norm(r.read().decode("utf-8", "replace"))
     except urllib.error.HTTPError as e:
         return e.code, ""
+    except Exception:
+        return None, ""
+
+
+def _fetch_curl(url):
+    import subprocess
+    tmp = "/tmp/pea_%d.html" % (abs(hash(url)) % 10**9)
+    try:
+        code = subprocess.run(["curl", "-sL", "--max-time", "30", "-A", UA, "--compressed",
+                               "-H", "Accept-Language: en-US,en;q=0.9",
+                               "-H", "Accept: text/html,application/xhtml+xml",
+                               "-o", tmp, "-w", "%{http_code}", url],
+                              capture_output=True, text=True, timeout=45).stdout.strip()
+        body = open(tmp, encoding="utf-8", errors="replace").read() if os.path.exists(tmp) else ""
+        if os.path.exists(tmp):
+            os.remove(tmp)
+        return int(code) if code.isdigit() else None, body
     except Exception:
         return None, ""
 
