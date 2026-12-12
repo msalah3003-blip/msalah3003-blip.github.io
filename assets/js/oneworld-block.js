@@ -56,6 +56,18 @@
     return document.body;
   }
 
+  // On a single-post page the line belongs inside the article, at its end and
+  // before the related links, where a reader who finished reading still is.
+  // Elsewhere it stays in the footer. One line per page either way.
+  function articleEnd() {
+    var b = document.body;
+    if (!b || !/\bitem-view\b/.test(b.className || '')) return null;
+    var pb = document.querySelector('.post-body');
+    if (!pb || !shown(pb)) return null;
+    var rel = document.getElementById('ow-related');
+    return { host: pb, before: (rel && rel.parentElement === pb) ? rel : null };
+  }
+
   function mount() {
     if (!document.body || document.getElementById(ID)) return;
     var lang = (document.documentElement.getAttribute('lang') || 'ar').slice(0, 2).toLowerCase();
@@ -84,7 +96,15 @@
     a.setAttribute('style', 'color:inherit;text-decoration:underline;text-underline-offset:2px');
 
     box.appendChild(a);
-    host().appendChild(box);
+
+    var slot = articleEnd();
+    if (slot) {
+      box.setAttribute('style', box.getAttribute('style').replace('margin:14px auto 6px', 'margin:22px 0 10px').replace('padding:10px 16px 2px', 'padding:0'));
+      box.style.textAlign = (lang === 'ar') ? 'right' : 'left';
+      slot.host.insertBefore(box, slot.before);
+    } else {
+      host().appendChild(box);
+    }
   }
 
   if (document.readyState === 'loading') {
