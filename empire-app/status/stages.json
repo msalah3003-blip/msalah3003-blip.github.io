@@ -4,10 +4,24 @@
  "refresh_seconds": 3600,
  "production_source": {
   "file": "https://msalah3003-blip.github.io/data/production-line.json",
-  "checked_at": "2026-12-12T20:15:44Z",
+  "checked_at": "2026-12-12T20:26:33Z",
   "state": "present",
-  "note_ar": "قيم الإنتاج من data/production-line.json نفسه، مقروءة وقت التوليد. قيم المراحل أدناه من قراءتها العامة.",
+  "freshness_state": "stale",
+  "values": {
+   "articles_published_today": null,
+   "blogs_publishing": null,
+   "candidate_topics": null,
+   "articles_per_fire_floor": 2
+  },
+  "articles_source": "https://msalah3003-blip.github.io/data/posts/today.json",
+  "article_state": "stale",
+  "queue_state": "stale",
+  "articles_reason_ar": "سجل المقالات قديم لتاريخ اليوم بتوقيت القاهرة.",
+  "queue_reason_ar": "لقطة طابور الإنتاج قديمة؛ لم تُستبدل بعدد من تغذية أخرى.",
   "generated_at": "2026-12-09T13:21:28Z",
+  "articles_generated_at": "2026-12-09T13:21:22Z",
+  "queue_generated_at": "2026-12-09T12:45:43Z",
+  "queue_source": "https://msalah3003-blip.github.io/data/trends/latest.json",
   "keys": [
    "articles",
    "floor",
@@ -17,12 +31,7 @@
    "queue",
    "schema"
   ],
-  "values": {
-   "articles_published_today": 56,
-   "blogs_publishing": 16,
-   "articles_per_fire_floor": 2,
-   "candidate_topics": 12
-  }
+  "note_ar": "القراءة لا تغيّر وقت توليد المصادر. الأرقام المفقودة أو القديمة غير متاحة."
  },
  "stages": [
   {
