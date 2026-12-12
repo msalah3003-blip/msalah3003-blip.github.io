@@ -1,6 +1,6 @@
 {
- "plan_version": "A-101-hall-v1",
- "plan_version_note": "Current GF plan (hall, 3.60x4.40). Doors H1-H12. Sheet A-101 at 1:50. FF not yet redrawn in this version.",
+ "plan_version": "A-101-v3-three-zones",
+ "plan_version_note": "Current GF plan, by content: 16 spaces, 14 doors G1-G14, 16 windows, 35 walls, all read from plan-v3 (sp_v3.py). Sheet A-101 at 1:50. The first floor is not drawn: its programme is not decided. Status is current by content, not approved: no owner approval is recorded against a specific version.",
  "assumptions": {
   "street": "south (ASSUMED, not confirmed by owner)",
   "plot": "20.00 x 15.00 (ASSUMED)",
@@ -1119,10 +1119,622 @@
      "head": 2.3,
      "area_m2": 0.66
     }
-   ]
+   ],
+   "status": "current"
   }
  ],
  "superseded_versions": [
+  {
+   "level": 0.0,
+   "plan_version": "A-101-hall-v1",
+   "status": "superseded",
+   "superseded_on": "2026-12-12",
+   "note": "Replaced on 2026-12-12 by A-101-v3-three-zones, the plan now in floors[0]. The rebuild added the distribution corridor (COR1, COR2), a separate entry lobby and a guest WC: 11 spaces became 16, doors H1-H12 became G1-G14, windows 10 became 16. Kept intact so the earlier layout can still be read as it was issued.",
+   "spaces": [
+    {
+     "id": "GF-VEST",
+     "ar": "فستيبول دخول",
+     "en": "Entry vestibule",
+     "rects": [
+      [
+       5.3,
+       0.125,
+       8.9,
+       2.48
+      ]
+     ],
+     "area": 8.48
+    },
+    {
+     "id": "GF-HALL",
+     "ar": "بهو",
+     "en": "Hall",
+     "rects": [
+      [
+       5.3,
+       2.6,
+       8.9,
+       7.0
+      ]
+     ],
+     "area": 15.84
+    },
+    {
+     "id": "GF-WC",
+     "ar": "حمام ضيوف",
+     "en": "Guest WC",
+     "rects": [
+      [
+       3.32,
+       0.125,
+       5.18,
+       2.48
+      ]
+     ],
+     "area": 4.38
+    },
+    {
+     "id": "GF-GB",
+     "ar": "غرفة ضيوف",
+     "en": "Guest bedroom",
+     "rects": [
+      [
+       9.02,
+       0.125,
+       14.875,
+       2.48
+      ]
+     ],
+     "area": 13.79
+    },
+    {
+     "id": "GF-LIV",
+     "ar": "معيشة",
+     "en": "Living",
+     "rects": [
+      [
+       0.125,
+       0.125,
+       3.2,
+       5.68
+      ],
+      [
+       3.32,
+       2.6,
+       5.18,
+       5.68
+      ]
+     ],
+     "area": 22.81
+    },
+    {
+     "id": "GF-KIT",
+     "ar": "مطبخ",
+     "en": "Kitchen",
+     "rects": [
+      [
+       0.125,
+       5.8,
+       5.18,
+       9.4
+      ]
+     ],
+     "area": 18.2
+    },
+    {
+     "id": "GF-SRV",
+     "ar": "خدمة ومخزن",
+     "en": "Service + store",
+     "rects": [
+      [
+       0.125,
+       9.52,
+       5.18,
+       11.875
+      ]
+     ],
+     "area": 11.9
+    },
+    {
+     "id": "GF-REC",
+     "ar": "استقبال",
+     "en": "Reception",
+     "rects": [
+      [
+       9.02,
+       2.6,
+       14.875,
+       7.0
+      ]
+     ],
+     "area": 25.76
+    },
+    {
+     "id": "GF-STA",
+     "ar": "سلم ومخزن تحته",
+     "en": "Stair",
+     "rects": [
+      [
+       5.3,
+       7.12,
+       7.9,
+       11.875
+      ]
+     ],
+     "area": 12.36
+    },
+    {
+     "id": "GF-DIN",
+     "ar": "طعام",
+     "en": "Dining",
+     "rects": [
+      [
+       8.02,
+       7.12,
+       11.4,
+       11.875
+      ]
+     ],
+     "area": 16.07
+    },
+    {
+     "id": "GF-ST",
+     "ar": "مخزن",
+     "en": "Store",
+     "rects": [
+      [
+       11.52,
+       7.12,
+       14.875,
+       11.875
+      ]
+     ],
+     "area": 15.95
+    }
+   ],
+   "walls": [
+    {
+     "kind": "ext",
+     "x0": 0,
+     "y0": 0,
+     "x1": 15,
+     "y1": 0,
+     "t": 0.25,
+     "a": null,
+     "b": null
+    },
+    {
+     "kind": "ext",
+     "x0": 0,
+     "y0": 12,
+     "x1": 15,
+     "y1": 12,
+     "t": 0.25,
+     "a": null,
+     "b": null
+    },
+    {
+     "kind": "ext",
+     "x0": 0,
+     "y0": 0,
+     "x1": 0,
+     "y1": 12,
+     "t": 0.25,
+     "a": null,
+     "b": null
+    },
+    {
+     "kind": "ext",
+     "x0": 15,
+     "y0": 0,
+     "x1": 15,
+     "y1": 12,
+     "t": 0.25,
+     "a": null,
+     "b": null
+    },
+    {
+     "kind": "int",
+     "x0": 5.24,
+     "y0": 0.125,
+     "x1": 5.24,
+     "y1": 2.48,
+     "t": 0.12,
+     "a": "GF-VEST",
+     "b": "GF-WC"
+    },
+    {
+     "kind": "int",
+     "x0": 5.3,
+     "y0": 2.54,
+     "x1": 8.9,
+     "y1": 2.54,
+     "t": 0.12,
+     "a": "GF-HALL",
+     "b": "GF-VEST"
+    },
+    {
+     "kind": "int",
+     "x0": 5.24,
+     "y0": 2.6,
+     "x1": 5.24,
+     "y1": 5.68,
+     "t": 0.12,
+     "a": "GF-HALL",
+     "b": "GF-LIV"
+    },
+    {
+     "kind": "int",
+     "x0": 5.24,
+     "y0": 5.8,
+     "x1": 5.24,
+     "y1": 7.0,
+     "t": 0.12,
+     "a": "GF-HALL",
+     "b": "GF-KIT"
+    },
+    {
+     "kind": "int",
+     "x0": 3.26,
+     "y0": 0.125,
+     "x1": 3.26,
+     "y1": 2.48,
+     "t": 0.12,
+     "a": "GF-WC",
+     "b": "GF-LIV"
+    },
+    {
+     "kind": "int",
+     "x0": 8.96,
+     "y0": 0.125,
+     "x1": 8.96,
+     "y1": 2.48,
+     "t": 0.12,
+     "a": "GF-GB",
+     "b": "GF-VEST"
+    },
+    {
+     "kind": "int",
+     "x0": 3.32,
+     "y0": 2.54,
+     "x1": 5.18,
+     "y1": 2.54,
+     "t": 0.12,
+     "a": "GF-LIV",
+     "b": "GF-WC"
+    },
+    {
+     "kind": "int",
+     "x0": 0.125,
+     "y0": 5.74,
+     "x1": 3.2,
+     "y1": 5.74,
+     "t": 0.12,
+     "a": "GF-KIT",
+     "b": "GF-LIV"
+    },
+    {
+     "kind": "int",
+     "x0": 3.32,
+     "y0": 5.74,
+     "x1": 5.18,
+     "y1": 5.74,
+     "t": 0.12,
+     "a": "GF-KIT",
+     "b": "GF-LIV"
+    },
+    {
+     "kind": "int",
+     "x0": 0.125,
+     "y0": 9.46,
+     "x1": 5.18,
+     "y1": 9.46,
+     "t": 0.12,
+     "a": "GF-SRV",
+     "b": "GF-KIT"
+    },
+    {
+     "kind": "int",
+     "x0": 9.02,
+     "y0": 2.54,
+     "x1": 14.875,
+     "y1": 2.54,
+     "t": 0.12,
+     "a": "GF-REC",
+     "b": "GF-GB"
+    },
+    {
+     "kind": "int",
+     "x0": 8.96,
+     "y0": 2.6,
+     "x1": 8.96,
+     "y1": 7.0,
+     "t": 0.12,
+     "a": "GF-REC",
+     "b": "GF-HALL"
+    },
+    {
+     "kind": "int",
+     "x0": 5.3,
+     "y0": 7.06,
+     "x1": 7.9,
+     "y1": 7.06,
+     "t": 0.12,
+     "a": "GF-STA",
+     "b": "GF-HALL"
+    },
+    {
+     "kind": "int",
+     "x0": 5.24,
+     "y0": 7.12,
+     "x1": 5.24,
+     "y1": 9.4,
+     "t": 0.12,
+     "a": "GF-STA",
+     "b": "GF-KIT"
+    },
+    {
+     "kind": "int",
+     "x0": 5.24,
+     "y0": 9.52,
+     "x1": 5.24,
+     "y1": 11.875,
+     "t": 0.12,
+     "a": "GF-STA",
+     "b": "GF-SRV"
+    },
+    {
+     "kind": "int",
+     "x0": 8.02,
+     "y0": 7.06,
+     "x1": 8.9,
+     "y1": 7.06,
+     "t": 0.12,
+     "a": "GF-DIN",
+     "b": "GF-HALL"
+    },
+    {
+     "kind": "int",
+     "x0": 9.02,
+     "y0": 7.06,
+     "x1": 11.4,
+     "y1": 7.06,
+     "t": 0.12,
+     "a": "GF-DIN",
+     "b": "GF-REC"
+    },
+    {
+     "kind": "int",
+     "x0": 7.96,
+     "y0": 7.12,
+     "x1": 7.96,
+     "y1": 11.875,
+     "t": 0.12,
+     "a": "GF-DIN",
+     "b": "GF-STA"
+    },
+    {
+     "kind": "int",
+     "x0": 11.52,
+     "y0": 7.06,
+     "x1": 14.875,
+     "y1": 7.06,
+     "t": 0.12,
+     "a": "GF-ST",
+     "b": "GF-REC"
+    },
+    {
+     "kind": "int",
+     "x0": 11.46,
+     "y0": 7.12,
+     "x1": 11.46,
+     "y1": 11.875,
+     "t": 0.12,
+     "a": "GF-ST",
+     "b": "GF-DIN"
+    }
+   ],
+   "doors": [
+    {
+     "code": "H1",
+     "floor": 0,
+     "from": "OUT",
+     "to": "GF-VEST",
+     "start": 6.6,
+     "width": 1.2
+    },
+    {
+     "code": "H2",
+     "floor": 0,
+     "from": "GF-VEST",
+     "to": "GF-HALL",
+     "start": 6.2,
+     "width": 1.6
+    },
+    {
+     "code": "H3",
+     "floor": 0,
+     "from": "GF-WC",
+     "to": "GF-VEST",
+     "start": 1.0,
+     "width": 0.8
+    },
+    {
+     "code": "H4",
+     "floor": 0,
+     "from": "GF-GB",
+     "to": "GF-VEST",
+     "start": 1.1,
+     "width": 0.9
+    },
+    {
+     "code": "H5",
+     "floor": 0,
+     "from": "GF-LIV",
+     "to": "GF-HALL",
+     "start": 3.2,
+     "width": 1.0
+    },
+    {
+     "code": "H6",
+     "floor": 0,
+     "from": "GF-KIT",
+     "to": "GF-HALL",
+     "start": 6.0,
+     "width": 0.8
+    },
+    {
+     "code": "H7",
+     "floor": 0,
+     "from": "GF-SRV",
+     "to": "GF-KIT",
+     "start": 1.5,
+     "width": 0.9
+    },
+    {
+     "code": "H8",
+     "floor": 0,
+     "from": "GF-SRV",
+     "to": "OUT",
+     "start": 3.0,
+     "width": 0.9
+    },
+    {
+     "code": "H9",
+     "floor": 0,
+     "from": "GF-REC",
+     "to": "GF-HALL",
+     "start": 3.2,
+     "width": 1.0
+    },
+    {
+     "code": "H10",
+     "floor": 0,
+     "from": "GF-STA",
+     "to": "GF-HALL",
+     "start": 5.5,
+     "width": 1.2
+    },
+    {
+     "code": "H11",
+     "floor": 0,
+     "from": "GF-DIN",
+     "to": "GF-HALL",
+     "start": 8.02,
+     "width": 0.88
+    },
+    {
+     "code": "H12",
+     "floor": 0,
+     "from": "GF-ST",
+     "to": "GF-DIN",
+     "start": 9.0,
+     "width": 0.9
+    }
+   ],
+   "windows": [
+    {
+     "code": "HW1",
+     "floor": 0,
+     "side": "S",
+     "start": 1.0,
+     "width": 1.6,
+     "height": 1.2,
+     "sill": 1.1,
+     "room": "GF-LIV"
+    },
+    {
+     "code": "HW2",
+     "floor": 0,
+     "side": "S",
+     "start": 3.9,
+     "width": 0.75,
+     "height": 0.7,
+     "sill": 1.7,
+     "room": "GF-WC"
+    },
+    {
+     "code": "HW3",
+     "floor": 0,
+     "side": "S",
+     "start": 8.0,
+     "width": 0.8,
+     "height": 2.1,
+     "sill": 0.3,
+     "room": "GF-VEST"
+    },
+    {
+     "code": "HW4",
+     "floor": 0,
+     "side": "S",
+     "start": 10.4,
+     "width": 1.4,
+     "height": 1.2,
+     "sill": 1.1,
+     "room": "GF-GB"
+    },
+    {
+     "code": "HW5",
+     "floor": 0,
+     "side": "N",
+     "start": 1.2,
+     "width": 1.8,
+     "height": 1.2,
+     "sill": 1.1,
+     "room": "GF-SRV"
+    },
+    {
+     "code": "HW6",
+     "floor": 0,
+     "side": "N",
+     "start": 5.6,
+     "width": 1.0,
+     "height": 1.5,
+     "sill": 1.9,
+     "room": "GF-STA"
+    },
+    {
+     "code": "HW7",
+     "floor": 0,
+     "side": "N",
+     "start": 8.6,
+     "width": 2.4,
+     "height": 1.6,
+     "sill": 0.9,
+     "room": "GF-DIN"
+    },
+    {
+     "code": "HW8",
+     "floor": 0,
+     "side": "N",
+     "start": 12.2,
+     "width": 1.2,
+     "height": 1.2,
+     "sill": 1.1,
+     "room": "GF-ST"
+    },
+    {
+     "code": "HW9",
+     "floor": 0,
+     "side": "W",
+     "start": 6.4,
+     "width": 1.8,
+     "height": 1.3,
+     "sill": 1.1,
+     "room": "GF-KIT"
+    },
+    {
+     "code": "HW10",
+     "floor": 0,
+     "side": "E",
+     "start": 3.6,
+     "width": 2.0,
+     "height": 1.5,
+     "sill": 0.9,
+     "room": "GF-REC"
+    }
+   ]
+  },
   {
    "plan_version": "v3-corridor",
    "status": "superseded",
@@ -4045,5 +4657,6 @@
   "normal_windows": "normal is the facade side the window sits on; for an LT window it is the direction from the room into the shaft.",
   "note": "Two spaces that touch still have a wall where an opening is drawn in it - geom.build_floor creates that wall from the openings it is given.",
   "windows_schema": "same shape as a door row: code, floor, from, to, start, width, height, sill, head, area_m2, host_wall_id, axis, normal. from/to are the two spaces the window sits between; a facade window has to = OUT."
- }
+ },
+ "status": "current"
 }
