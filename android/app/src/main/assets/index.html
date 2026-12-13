@@ -10433,6 +10433,41 @@ async function vpStages(){
       (blockedN.length?'<div style="margin-top:3px;font-size:12px;opacity:.9">موقوفة ('+blockedN.length+'): '+esc(blockedN.map(function(x){return x.n+' '+(x.name_ar||'');}).join(' · '))+'</div>':'');
   }
   sc.insertBefore(box, sc.firstChild);
+  /* الرسالة بتتبع اللي على الشاشة: لو الأرقام اتعرضت، تحذير «ملف المراحل لم يُقرأ»
+     اللي جاي من قارئ تاني بيتشال. تناقض في نفس الكادر بيخلّي القارئ ما يصدّقش الاتنين. */
+  var killStale=function(){
+    try{
+      var ns=sc.querySelectorAll('section.card,div.card');
+      for(var i=0;i<ns.length;i++){
+        var n=ns[i];
+        if(!n||n.id==='vp-stages')continue;
+        if((n.innerText||'').indexOf('ملف المراحل لم يُقرأ')>=0&&n.parentNode)n.parentNode.removeChild(n);
+      }
+    }catch(e){}
+  };
+  killStale(); [400,1200,2500].forEach(function(ms){ setTimeout(killStale,ms); });
 }
 (function(){ var prev=AFTER['pp']; AFTER['pp']=function(){ try{ if(prev)prev(); }catch(e){} try{ vpStages(); }catch(e){} }; })();
+
+/* ===== الفيلا — القرارات: كارت في فيد التطبيق، بيقرا ملفه المنشور =====
+   اللي اتقرر مكتوب بقراره، واللي مستني محمد مكتوب لوحده، واللي بيتعمل دلوقتي مكتوب بحاله.
+   الملف: empire-app/data/construction/villa-decisions.json — التعديل فيه، مش في الشاشة. */
+async function vpDecisions(){
+  var sc=document.getElementById('sc');
+  if(!sc||document.getElementById('vp-decisions'))return;
+  var d=null, why='';
+  try{ d=await pubGet(CONSTRUCTION_ROOT+'empire-app/data/construction/villa-decisions.json'); }
+  catch(e){ why=String((e&&e.message)||e); }
+  if(!d){ return; }   /* مفيش ملف = مفيش كارت: الشاشة ما بتخترعش قرارات */
+  var box=document.createElement('section');
+  box.id='vp-decisions'; box.className='card';
+  var li=function(x){return '<li style="margin:3px 0;font-size:12.5px;line-height:1.8">'+esc(x)+'</li>';};
+  box.innerHTML='<b style="font-size:13px">الفيلا — القرارات</b>'+
+    '<div class="mut" style="font-size:11px;margin-top:3px">'+esc(d.generated_at||'')+'</div>'+
+    ((d.decided||[]).length?'<div style="margin-top:8px;font-size:12.5px"><b style="color:#3fbf87">اتقرر</b><ul style="margin:4px 0 0;padding-inline-start:18px">'+(d.decided||[]).map(li).join('')+'</ul></div>':'')+
+    ((d.waiting_on||[]).length?'<div style="margin-top:9px;border:1px solid #e0a83c;border-radius:10px;padding:8px 10px"><b style="color:#e0a83c;font-size:12.5px">مستني منك</b>'+(d.waiting_on||[]).map(function(w){return '<div style="font-size:12.5px;margin-top:4px;line-height:1.8">'+(w.who_ar?'<b>'+esc(w.who_ar)+':</b> ':'')+esc(w.what_ar||'')+(w.why_ar?'<div class="mut" style="font-size:11px">'+esc(w.why_ar)+'</div>':'')+'</div>';}).join('')+'</div>':'')+
+    ((d.in_progress||[]).length?'<div style="margin-top:9px;font-size:12.5px"><b>بيتعمل دلوقتي</b><ul style="margin:4px 0 0;padding-inline-start:18px">'+(d.in_progress||[]).map(li).join('')+'</ul></div>':'');
+  sc.insertBefore(box, sc.firstChild);
+}
+(function(){ var prev=AFTER['nt']; AFTER['nt']=function(){ try{ if(prev)prev(); }catch(e){} try{ vpDecisions(); }catch(e){} }; })();
 </script></body></html>
