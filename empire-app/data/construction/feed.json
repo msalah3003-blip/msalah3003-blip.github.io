@@ -1,6 +1,6 @@
 {
  "schema": "empire.construction.feed/1",
- "generated_at": "2026-12-13T10:06:32Z",
+ "generated_at": "2026-12-13T10:12:21Z",
  "note_ar": "كل بند مكتوب بتاريخه وبمصدره. مفيش إشعار بيتطلع من القسم ده — بتفتحه لما تحب.",
  "entries": [
   {
@@ -1723,9 +1723,31 @@
      "bytes": 16396
     }
    ]
+  },
+  {
+   "date": "2026-12-13",
+   "at": "2026-12-13T12:12:00+02:00",
+   "source": "خط التطبيق — كاتب فيد الإنشاء",
+   "title": "أول بند دخل من issue على رَنَّر — بعد ما المسار المطلق وقّع التشغيل",
+   "produced_ar": [
+    "تشغيل feed-entry على رَنَّر وقع في ١٣ ثانية قبل ما يقرا الـissue: --feed و--inbox كانوا مسار مطلق في النسخة المحلية، فطلع FileNotFoundError",
+    "المسارين بقوا بيتحسبوا من مكان السكربت نفسه — يشتغل من أي مجلد وعلى checkout الرَنَّر",
+    "نفس المسار على issue #3 بيرجع «skip (same at already in the feed)» و«nothing appended» — التكرار ما بيدخلش"
+   ],
+   "changed_ar": [
+    "الكاتب الوحيد للفيد بقى بيتنادى من الـworkflow من غير أي مسار ممرَّر",
+    "الـworkflow عنده workflow_dispatch بمدخل رقم الـissue عشان المسار يتجرّب من غير label"
+   ],
+   "open_ar": [
+    "الـlabel feed-entry لازم يتعمل مرة واحدة في الريبو قبل ما حد يستخدم مسار الـlabel"
+   ],
+   "files": [
+    ".github/workflows/feed-entry.yml",
+    "empire-app/tools/append_construction_feed.py"
+   ]
   }
  ],
  "writer": "خط التطبيق — كاتب فيد الإنشاء",
- "entry_count": 56,
- "entries_sha256": "7b8734d9668da9fb00ef8ce101c6dec3d5c60d4ce462b5f5011ef50c26164829"
+ "entry_count": 57,
+ "entries_sha256": "3b8afbe97ffe1034d199a610f37f56f4e41592e0dcb2ab3d31ffebf483e9a81c"
 }
