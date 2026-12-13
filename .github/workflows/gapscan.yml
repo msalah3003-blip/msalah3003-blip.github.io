@@ -5,13 +5,25 @@ name: gap scan
 # gap list with one next action each. It never acts on a gap; the act gate in
 # gap-runs.json opens only after the same top-10 list comes out three runs in a
 # row.
+#
+# Why there is a push trigger: measured on 2026-12-13, this repository received
+# 6 scheduled runs in total against ~144 expected hourly slots of another
+# workflow (about 4%, one run per ~18 hours). The repository is public, so the
+# cause is not spent Actions minutes; scheduled delivery here is best-effort and
+# dropped. The clock therefore has to be the commits that already happen.
+#
+# The loop stays closed three ways:
+#   1. paths-ignore below: the engine's own two data files never re-trigger it.
+#   2. a throttle measured against the last recorded run, not assumed.
+#   3. concurrency: one scan at a time.
 on:
   schedule:
-    - cron: "7 */3 * * *"   # every three hours, off the hour
+    - cron: "7 */3 * * *"   # kept as a lottery ticket, not as a promise
   push:
-    paths:
-      - "empire-app/gapengine/**"
-      - ".github/workflows/gapscan.yml"
+    branches: [main]
+    paths-ignore:
+      - "empire-app/data/gaps.json"
+      - "empire-app/data/gap-runs.json"
   workflow_dispatch:
 
 permissions:
@@ -27,10 +39,37 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
+      - name: Throttle against the last recorded run
+        id: gate
+        run: |
+          python3 - <<'PY' >> "$GITHUB_OUTPUT"
+          import json, datetime, pathlib
+          p = pathlib.Path("empire-app/data/gap-runs.json")
+          if not p.exists():
+              print("run=yes")
+              raise SystemExit
+          runs = (json.loads(p.read_text(encoding="utf-8")).get("runs") or [])
+          if not runs:
+              print("run=yes")
+              raise SystemExit
+          last = runs[-1].get("at") or ""
+          try:
+              t = datetime.datetime.fromisoformat(last)
+          except ValueError:
+              print("run=yes")
+              raise SystemExit
+          now = datetime.datetime.now(t.tzinfo or datetime.timezone.utc)
+          age = (now - t).total_seconds() / 60.0
+          print("run=%s" % ("no" if age < 55 else "yes"))
+          print("age_minutes=%d" % age)
+          PY
+
       - name: Scan
+        if: steps.gate.outputs.run == 'yes'
         run: python3 empire-app/gapengine/gapscan.py --write
 
       - name: Commit the gap list and the run history
+        if: steps.gate.outputs.run == 'yes'
         run: |
           git add empire-app/data/gaps.json empire-app/data/gap-runs.json
           if git diff --cached --quiet; then
