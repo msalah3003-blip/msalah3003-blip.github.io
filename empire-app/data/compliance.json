@@ -1,6 +1,6 @@
 {
  "schema": "empire.compliance/1",
- "generated_at": "2026-12-13T09:57:14+0200",
+ "generated_at": "2026-12-13T10:01:00+0200",
  "feed": "https://msalah3003-blip.github.io/empire-app/data/compliance.json",
  "note_ar": "سجل القوانين والالتزام. الحسابات بالاسم مش في الملف العام ده (زي ملف السجل): الملف بيحمل عدد الحسابات لكل منصة وتغطية القواعد، والقائمة الكاملة في شاشة الملف الخاصة. كل قاعدة هنا مقروءة من صفحة المنصة نفسها النهاردة، ومعاها رابطها ووقت قراءتها ونص مقتطف منها. أي قاعدة مش مقروءة من المصدر بتتكتب «غير متحقق» ومابتوقفش نشر. الفحص بيرجع block/warn/pass، ولما ميقدرش يفحص قاعدة بيقول manual مش pass.",
  "method_ar": "القراءة بطريقتين: طلب HTTP عادي بوكيل متصفح، وللصفحات اللي بتتعرض في المتصفح (client-side) قراءة عبر متصفح حقيقي ونصها بيتحفظ بتاريخه في pages/. المقتطف بيتقص من نص الصفحة نفسها بالسكربت، ولو الكلمة مش موجودة القاعدة بتفضل غير متحققة. الصفحة اللي مش بتفتح أصلاً بتتسجل «غير متاح» بسببها، واللي مقريناهاش بتتسجل «غير متحقق» — الاتنين مش حاجة واحدة.",
@@ -34,10 +34,10 @@
   "rules_not_enforced": 0,
   "rules_auto": 25,
   "rules_manual": 31,
-  "platforms": 32,
+  "platforms": 23,
   "platforms_verified": 22,
-  "assets": 60,
-  "assets_unverified_coverage": 10,
+  "assets": 32,
+  "assets_unverified_coverage": 1,
   "risks_block": 6,
   "risks_warn": 0,
   "posts_checked": 114
@@ -1710,43 +1710,6 @@
    "state": "verified"
   },
   {
-   "id": "facebook",
-   "name_ar": "فيسبوك",
-   "accounts": 10,
-   "sources": [
-    "meta_community",
-    "meta_spam"
-   ],
-   "rules": [
-    "facebook.deceptive_landing",
-    "facebook.artificial_viewership",
-    "facebook.misleading_links",
-    "facebook.link_flood",
-    "facebook.repeat_article"
-   ],
-   "rules_verified": 5,
-   "rules_inherited_from": [],
-   "own_policy_read": true,
-   "state": "verified"
-  },
-  {
-   "id": "instagram",
-   "name_ar": "إنستجرام",
-   "accounts": 2,
-   "sources": [
-    "instagram_community",
-    "meta_commercial"
-   ],
-   "rules": [
-    "instagram.deceptive_commercial",
-    "instagram.deceptive_subscription"
-   ],
-   "rules_verified": 2,
-   "rules_inherited_from": [],
-   "own_policy_read": true,
-   "state": "verified"
-  },
-  {
    "id": "bitly",
    "name_ar": "بتلي",
    "accounts": 1,
@@ -1792,228 +1755,6 @@
    "state": "verified"
   },
   {
-   "id": "reddit",
-   "name_ar": "ريديت",
-   "accounts": 1,
-   "sources": [],
-   "rules": [],
-   "rules_verified": 0,
-   "rules_inherited_from": [],
-   "own_policy_read": false,
-   "state": "unverified",
-   "coverage_note_ar": "مفيش قاعدة متحققة — سياسة المنصة لسه مقروءتش"
-  },
-  {
-   "id": "medium",
-   "name_ar": "ميديام",
-   "accounts": 1,
-   "sources": [
-    "medium_rules"
-   ],
-   "rules": [],
-   "rules_verified": 0,
-   "rules_inherited_from": [],
-   "own_policy_read": false,
-   "state": "unverified",
-   "coverage_note_ar": "مفيش قاعدة متحققة — الصفحة بترجع 500 النهاردة وhelp.medium.com بترجع 404 — عطل عندهم، مش حجب عني"
-  },
-  {
-   "id": "github",
-   "name_ar": "جيت هاب",
-   "accounts": 1,
-   "sources": [],
-   "rules": [],
-   "rules_verified": 0,
-   "rules_inherited_from": [],
-   "own_policy_read": false,
-   "state": "unverified",
-   "coverage_note_ar": "مفيش قاعدة متحققة — سياسة المنصة لسه مقروءتش"
-  },
-  {
-   "id": "bluesky",
-   "name_ar": "بلوسكاي",
-   "accounts": 1,
-   "sources": [
-    "bluesky_community"
-   ],
-   "rules": [
-    "bluesky.deceptive_content",
-    "bluesky.spam"
-   ],
-   "rules_verified": 2,
-   "rules_inherited_from": [],
-   "own_policy_read": true,
-   "state": "verified"
-  },
-  {
-   "id": "telegram",
-   "name_ar": "تليجرام",
-   "accounts": 1,
-   "sources": [
-    "telegram_tos"
-   ],
-   "rules": [
-    "telegram.illegal_channel",
-    "telegram.giveaway_scam"
-   ],
-   "rules_verified": 2,
-   "rules_inherited_from": [],
-   "own_policy_read": true,
-   "state": "verified"
-  },
-  {
-   "id": "x",
-   "name_ar": "إكس",
-   "accounts": 1,
-   "sources": [
-    "x_rules"
-   ],
-   "rules": [
-    "x.platform_manipulation",
-    "x.misleading_identities"
-   ],
-   "rules_verified": 2,
-   "rules_inherited_from": [],
-   "own_policy_read": true,
-   "state": "verified"
-  },
-  {
-   "id": "linkedin",
-   "name_ar": "لينكدإن",
-   "accounts": 1,
-   "sources": [
-    "linkedin_policies"
-   ],
-   "rules": [
-    "linkedin.invite_spam",
-    "linkedin.false_content"
-   ],
-   "rules_verified": 2,
-   "rules_inherited_from": [],
-   "own_policy_read": true,
-   "state": "verified"
-  },
-  {
-   "id": "pinterest",
-   "name_ar": "بينترست",
-   "accounts": 1,
-   "sources": [
-    "pinterest_community"
-   ],
-   "rules": [
-    "pinterest.misleading",
-    "pinterest.health_claims"
-   ],
-   "rules_verified": 2,
-   "rules_inherited_from": [],
-   "own_policy_read": true,
-   "state": "verified"
-  },
-  {
-   "id": "tumblr",
-   "name_ar": "تمبلر",
-   "accounts": 1,
-   "sources": [
-    "tumblr_community"
-   ],
-   "rules": [
-    "tumblr.spam"
-   ],
-   "rules_verified": 1,
-   "rules_inherited_from": [],
-   "own_policy_read": true,
-   "state": "verified"
-  },
-  {
-   "id": "substack",
-   "name_ar": "سبستاك",
-   "accounts": 1,
-   "sources": [
-    "substack_guidelines"
-   ],
-   "rules": [],
-   "rules_verified": 0,
-   "rules_inherited_from": [],
-   "own_policy_read": false,
-   "state": "unverified",
-   "coverage_note_ar": "مفيش قاعدة متحققة — الرابط المسجّل بيحوّل على صفحة Discover؛ دليل المحتوى مش على العنوان ده"
-  },
-  {
-   "id": "rumble",
-   "name_ar": "رامبل",
-   "accounts": 1,
-   "sources": [],
-   "rules": [],
-   "rules_verified": 0,
-   "rules_inherited_from": [],
-   "own_policy_read": false,
-   "state": "unverified",
-   "coverage_note_ar": "مفيش قاعدة متحققة — سياسة المنصة لسه مقروءتش"
-  },
-  {
-   "id": "tiktok",
-   "name_ar": "تيك توك",
-   "accounts": 1,
-   "sources": [
-    "tiktok_community"
-   ],
-   "rules": [
-    "tiktok.unoriginal"
-   ],
-   "rules_verified": 1,
-   "rules_inherited_from": [],
-   "own_policy_read": true,
-   "state": "verified"
-  },
-  {
-   "id": "dailymotion",
-   "name_ar": "ديلي موشن",
-   "accounts": 1,
-   "sources": [],
-   "rules": [],
-   "rules_verified": 0,
-   "rules_inherited_from": [],
-   "own_policy_read": false,
-   "state": "unverified",
-   "coverage_note_ar": "مفيش قاعدة متحققة — سياسة المنصة لسه مقروءتش"
-  },
-  {
-   "id": "flipboard",
-   "name_ar": "فليببورد",
-   "accounts": 1,
-   "sources": [],
-   "rules": [],
-   "rules_verified": 0,
-   "rules_inherited_from": [],
-   "own_policy_read": false,
-   "state": "unverified",
-   "coverage_note_ar": "مفيش قاعدة متحققة — سياسة المنصة لسه مقروءتش"
-  },
-  {
-   "id": "quora",
-   "name_ar": "كورا",
-   "accounts": 1,
-   "sources": [],
-   "rules": [],
-   "rules_verified": 0,
-   "rules_inherited_from": [],
-   "own_policy_read": false,
-   "state": "unverified",
-   "coverage_note_ar": "مفيش قاعدة متحققة — سياسة المنصة لسه مقروءتش"
-  },
-  {
-   "id": "spotify",
-   "name_ar": "سبوتيفاي",
-   "accounts": 1,
-   "sources": [],
-   "rules": [],
-   "rules_verified": 0,
-   "rules_inherited_from": [],
-   "own_policy_read": false,
-   "state": "unverified",
-   "coverage_note_ar": "مفيش قاعدة متحققة — سياسة المنصة لسه مقروءتش"
-  },
-  {
    "id": "google",
    "name_ar": "بحث جوجل",
    "accounts": 0,
@@ -2056,6 +1797,68 @@
     "adsense.other_network_responsibility"
    ],
    "rules_verified": 9,
+   "rules_inherited_from": [],
+   "own_policy_read": true,
+   "state": "verified"
+  },
+  {
+   "id": "tiktok",
+   "name_ar": "تيك توك",
+   "accounts": 0,
+   "sources": [
+    "tiktok_community"
+   ],
+   "rules": [
+    "tiktok.unoriginal"
+   ],
+   "rules_verified": 1,
+   "rules_inherited_from": [],
+   "own_policy_read": true,
+   "state": "verified"
+  },
+  {
+   "id": "tumblr",
+   "name_ar": "تمبلر",
+   "accounts": 0,
+   "sources": [
+    "tumblr_community"
+   ],
+   "rules": [
+    "tumblr.spam"
+   ],
+   "rules_verified": 1,
+   "rules_inherited_from": [],
+   "own_policy_read": true,
+   "state": "verified"
+  },
+  {
+   "id": "telegram",
+   "name_ar": "تليجرام",
+   "accounts": 0,
+   "sources": [
+    "telegram_tos"
+   ],
+   "rules": [
+    "telegram.illegal_channel",
+    "telegram.giveaway_scam"
+   ],
+   "rules_verified": 2,
+   "rules_inherited_from": [],
+   "own_policy_read": true,
+   "state": "verified"
+  },
+  {
+   "id": "linkedin",
+   "name_ar": "لينكدإن",
+   "accounts": 0,
+   "sources": [
+    "linkedin_policies"
+   ],
+   "rules": [
+    "linkedin.invite_spam",
+    "linkedin.false_content"
+   ],
+   "rules_verified": 2,
    "rules_inherited_from": [],
    "own_policy_read": true,
    "state": "verified"
@@ -2128,6 +1931,58 @@
    "state": "verified"
   },
   {
+   "id": "facebook",
+   "name_ar": "فيسبوك",
+   "accounts": 0,
+   "sources": [
+    "meta_spam",
+    "meta_community"
+   ],
+   "rules": [
+    "facebook.deceptive_landing",
+    "facebook.artificial_viewership",
+    "facebook.misleading_links",
+    "facebook.link_flood",
+    "facebook.repeat_article"
+   ],
+   "rules_verified": 5,
+   "rules_inherited_from": [],
+   "own_policy_read": true,
+   "state": "verified"
+  },
+  {
+   "id": "x",
+   "name_ar": "إكس",
+   "accounts": 0,
+   "sources": [
+    "x_rules"
+   ],
+   "rules": [
+    "x.platform_manipulation",
+    "x.misleading_identities"
+   ],
+   "rules_verified": 2,
+   "rules_inherited_from": [],
+   "own_policy_read": true,
+   "state": "verified"
+  },
+  {
+   "id": "pinterest",
+   "name_ar": "بينترست",
+   "accounts": 0,
+   "sources": [
+    "pinterest_community"
+   ],
+   "rules": [
+    "pinterest.misleading",
+    "pinterest.health_claims"
+   ],
+   "rules_verified": 2,
+   "rules_inherited_from": [],
+   "own_policy_read": true,
+   "state": "verified"
+  },
+  {
    "id": "fiverr",
    "name_ar": "فايفر",
    "accounts": 0,
@@ -2185,6 +2040,39 @@
    "rules": [
     "clickbank.false_claims",
     "clickbank.termination"
+   ],
+   "rules_verified": 2,
+   "rules_inherited_from": [],
+   "own_policy_read": true,
+   "state": "verified"
+  },
+  {
+   "id": "instagram",
+   "name_ar": "إنستجرام",
+   "accounts": 0,
+   "sources": [
+    "meta_commercial",
+    "instagram_community"
+   ],
+   "rules": [
+    "instagram.deceptive_commercial",
+    "instagram.deceptive_subscription"
+   ],
+   "rules_verified": 2,
+   "rules_inherited_from": [],
+   "own_policy_read": true,
+   "state": "verified"
+  },
+  {
+   "id": "bluesky",
+   "name_ar": "بلوسكاي",
+   "accounts": 0,
+   "sources": [
+    "bluesky_community"
+   ],
+   "rules": [
+    "bluesky.deceptive_content",
+    "bluesky.spam"
    ],
    "rules_verified": 2,
    "rules_inherited_from": [],
@@ -3493,20 +3381,6 @@
    "coverage": "verified"
   },
   {
-   "platform": "facebook",
-   "name_ar": "فيسبوك",
-   "accounts": 10,
-   "rules_verified": 5,
-   "coverage": "verified"
-  },
-  {
-   "platform": "instagram",
-   "name_ar": "إنستجرام",
-   "accounts": 2,
-   "rules_verified": 2,
-   "coverage": "verified"
-  },
-  {
    "platform": "bitly",
    "name_ar": "بتلي",
    "accounts": 1,
@@ -3521,118 +3395,6 @@
    "coverage": "verified"
   },
   {
-   "platform": "reddit",
-   "name_ar": "ريديت",
-   "accounts": 1,
-   "rules_verified": 0,
-   "coverage": "unverified"
-  },
-  {
-   "platform": "medium",
-   "name_ar": "ميديام",
-   "accounts": 1,
-   "rules_verified": 0,
-   "coverage": "unverified"
-  },
-  {
-   "platform": "github",
-   "name_ar": "جيت هاب",
-   "accounts": 1,
-   "rules_verified": 0,
-   "coverage": "unverified"
-  },
-  {
-   "platform": "bluesky",
-   "name_ar": "بلوسكاي",
-   "accounts": 1,
-   "rules_verified": 2,
-   "coverage": "verified"
-  },
-  {
-   "platform": "telegram",
-   "name_ar": "تليجرام",
-   "accounts": 1,
-   "rules_verified": 2,
-   "coverage": "verified"
-  },
-  {
-   "platform": "x",
-   "name_ar": "إكس",
-   "accounts": 1,
-   "rules_verified": 2,
-   "coverage": "verified"
-  },
-  {
-   "platform": "linkedin",
-   "name_ar": "لينكدإن",
-   "accounts": 1,
-   "rules_verified": 2,
-   "coverage": "verified"
-  },
-  {
-   "platform": "pinterest",
-   "name_ar": "بينترست",
-   "accounts": 1,
-   "rules_verified": 2,
-   "coverage": "verified"
-  },
-  {
-   "platform": "tumblr",
-   "name_ar": "تمبلر",
-   "accounts": 1,
-   "rules_verified": 1,
-   "coverage": "verified"
-  },
-  {
-   "platform": "substack",
-   "name_ar": "سبستاك",
-   "accounts": 1,
-   "rules_verified": 0,
-   "coverage": "unverified"
-  },
-  {
-   "platform": "rumble",
-   "name_ar": "رامبل",
-   "accounts": 1,
-   "rules_verified": 0,
-   "coverage": "unverified"
-  },
-  {
-   "platform": "tiktok",
-   "name_ar": "تيك توك",
-   "accounts": 1,
-   "rules_verified": 1,
-   "coverage": "verified"
-  },
-  {
-   "platform": "dailymotion",
-   "name_ar": "ديلي موشن",
-   "accounts": 1,
-   "rules_verified": 0,
-   "coverage": "unverified"
-  },
-  {
-   "platform": "flipboard",
-   "name_ar": "فليببورد",
-   "accounts": 1,
-   "rules_verified": 0,
-   "coverage": "unverified"
-  },
-  {
-   "platform": "quora",
-   "name_ar": "كورا",
-   "accounts": 1,
-   "rules_verified": 0,
-   "coverage": "unverified"
-  },
-  {
-   "platform": "spotify",
-   "name_ar": "سبوتيفاي",
-   "accounts": 1,
-   "rules_verified": 0,
-   "coverage": "unverified"
-  },
-  {
    "platform": "google",
    "name_ar": "بحث جوجل",
    "accounts": 0,
@@ -3644,6 +3406,34 @@
    "name_ar": "أدسنس",
    "accounts": 0,
    "rules_verified": 9,
+   "coverage": "verified"
+  },
+  {
+   "platform": "tiktok",
+   "name_ar": "تيك توك",
+   "accounts": 0,
+   "rules_verified": 1,
+   "coverage": "verified"
+  },
+  {
+   "platform": "tumblr",
+   "name_ar": "تمبلر",
+   "accounts": 0,
+   "rules_verified": 1,
+   "coverage": "verified"
+  },
+  {
+   "platform": "telegram",
+   "name_ar": "تليجرام",
+   "accounts": 0,
+   "rules_verified": 2,
+   "coverage": "verified"
+  },
+  {
+   "platform": "linkedin",
+   "name_ar": "لينكدإن",
+   "accounts": 0,
+   "rules_verified": 2,
    "coverage": "verified"
   },
   {
@@ -3675,6 +3465,27 @@
    "coverage": "verified"
   },
   {
+   "platform": "facebook",
+   "name_ar": "فيسبوك",
+   "accounts": 0,
+   "rules_verified": 5,
+   "coverage": "verified"
+  },
+  {
+   "platform": "x",
+   "name_ar": "إكس",
+   "accounts": 0,
+   "rules_verified": 2,
+   "coverage": "verified"
+  },
+  {
+   "platform": "pinterest",
+   "name_ar": "بينترست",
+   "accounts": 0,
+   "rules_verified": 2,
+   "coverage": "verified"
+  },
+  {
    "platform": "fiverr",
    "name_ar": "فايفر",
    "accounts": 0,
@@ -3701,20 +3512,35 @@
    "accounts": 0,
    "rules_verified": 2,
    "coverage": "verified"
+  },
+  {
+   "platform": "instagram",
+   "name_ar": "إنستجرام",
+   "accounts": 0,
+   "rules_verified": 2,
+   "coverage": "verified"
+  },
+  {
+   "platform": "bluesky",
+   "name_ar": "بلوسكاي",
+   "accounts": 0,
+   "rules_verified": 2,
+   "coverage": "verified"
   }
  ],
- "carried_forward": {
-  "assets": 60,
-  "platforms": 32,
-  "why_ar": "شوارد الطابور (queue) كانت ناقصة وقت البناء، فصفوف الحسابات والمنصات اتنقلت من آخر نسخة منشورة بدل ما الاستمارة تصغر بالسكوت. لازم الطابور يرجع كامل ويتعاد البناء."
+ "excluded_from_counts": {
+  "assets": 28,
+  "platforms": 9,
+  "why_ar": "28 حساب و9 منصة مش داخلين العدّ: شاردهم (queue-facebook وqueue-social وqueue-manual) كان مكتوب بالإيد واتشال من الشجرة بقرار — الريبو نفسه بيسجّل إنه كان بيوصف أفعال محدش عملها. العدد ده يرجع لما يتولد شارد سوشيال من مصدر مقاس، مش من ملف مكتوب بالإيد."
  },
+ "carried_forward": null,
  "gate_run": {
   "posts_checked": 114,
   "verdicts": {
    "pass": 111,
    "block": 3
   },
-  "when": "2026-12-13T09:57:14+0200",
+  "when": "2026-12-13T10:01:00+0200",
   "what_ar": "شغّلت البوابة على آخر 114 منشور من 19 مدونة (6 لكل مدونة) بنصوصها من فيدات المدونات نفسها."
  }
 }

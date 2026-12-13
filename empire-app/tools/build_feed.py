@@ -37,19 +37,35 @@ try:
     CID = json.load(open("/home/sandbox/pol/yt_channel_ids.json", encoding="utf-8"))
 except Exception:
     CID = {}
-# ---- guard: the queue shards belong to another line. A shard that is momentarily missing must
-# not silently shrink the estate on the card: when the fresh build has fewer accounts or platforms
-# than the published file, the published rows are carried forward and the carry is recorded.
+# ---- guard: the queue shards belong to another line.
+# 13 Dec: the published 60 accounts / 32 platforms were 32 generated rows plus 28 rows from three
+# hand-written shards (queue-facebook, queue-social, queue-manual) that the repository's own tools
+# record as removed on purpose: build_ops_log.py names them among files that "described acts nobody
+# performed", and build_stages.py says the facebook shard "described an intention and was read as
+# state". So the smaller count is the honest one, and the difference is stated on the card rather
+# than carried forward. The carry stays available for a genuine shard regression, off by default.
 PUB = "/home/sandbox/site/empire-app/data/compliance.json"
+CARRY_ENABLED = False
 CARRY = None
+EXCLUDED = None
 if os.path.exists(PUB):
     _prev = json.load(open(PUB, encoding="utf-8"))
     _pc = _prev.get("counts") or {}
     _prev_assets = _pc.get("assets") or len(_prev.get("asset_coverage") or [])
-    if _prev_assets > len(P["assets"] or []) or len(_prev.get("platforms") or []) > len(P["platforms"] or []):
-        CARRY = _prev
-        print("QUEUE SHRANK: %d accounts / %d platforms in the queue against %d / %d published — carrying the published rows forward"
-              % (len(P["assets"] or []), len(P["platforms"] or []), _prev_assets, len(_prev.get("platforms") or [])))
+    _prev_plats = len(_prev.get("platforms") or [])
+    _da = _prev_assets - len(P["assets"] or [])
+    _dp = _prev_plats - len(P["platforms"] or [])
+    if _da > 0 or _dp > 0:
+        if CARRY_ENABLED:
+            CARRY = _prev
+            print("QUEUE SHRANK: %d accounts / %d platforms in the queue against %d / %d published — carrying the published rows forward"
+                  % (len(P["assets"] or []), len(P["platforms"] or []), _prev_assets, _prev_plats))
+        else:
+            EXCLUDED = {"assets": _da, "platforms": _dp,
+                        "why_ar": ("%d حساب و%d منصة مش داخلين العدّ: شاردهم (queue-facebook وqueue-social وqueue-manual) "
+                                   "كان مكتوب بالإيد واتشال من الشجرة بقرار — الريبو نفسه بيسجّل إنه كان بيوصف أفعال محدش عملها. "
+                                   "العدد ده يرجع لما يتولد شارد سوشيال من مصدر مقاس، مش من ملف مكتوب بالإيد.") % (_da, _dp)}
+            print("COUNTS BELOW PUBLISHED: %d accounts / %d platforms are stated as excluded, not carried" % (_da, _dp))
 
 assets=[]
 for a in P["assets"]:
@@ -141,6 +157,7 @@ doc={"schema":"empire.compliance/1","generated_at":NOW,"feed":BASE+"/data/compli
  "platforms":P["platforms"],"rules":rules,"risks":risks,
  "asset_coverage":(CARRY["asset_coverage"] if CARRY else [{"platform":p["id"],"name_ar":p["name_ar"],"accounts":p["accounts"],
                     "rules_verified":p["rules_verified"],"coverage":"verified" if p["rules_verified"] else "unverified"} for p in P["platforms"]]),
+ "excluded_from_counts":EXCLUDED,
  "carried_forward":(None if not CARRY else {"assets":((CARRY.get("counts") or {}).get("assets")),"platforms":len(CARRY["platforms"]),
                     "why_ar":"شوارد الطابور (queue) كانت ناقصة وقت البناء، فصفوف الحسابات والمنصات اتنقلت من آخر نسخة منشورة بدل ما الاستمارة تصغر بالسكوت. لازم الطابور يرجع كامل ويتعاد البناء."}),
  "gate_run":{"posts_checked":G["posts_checked"],"verdicts":G["verdicts"],"when":NOW,
