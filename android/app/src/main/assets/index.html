@@ -10393,4 +10393,46 @@ async function catalogLookup(){const el=document.getElementById('catalogResult')
   }catch(e){el.textContent='تعذّرت القراءة: '+e.message;}}
 const catalogAI=VIEWS.ai;
 VIEWS.ai=async function(){try{return catalogPanel()+await catalogAI.apply(this,arguments);}catch(e){return catalogPanel()+'<div class="card mut">تحليل القنوات مش متاح: '+esc(e.message)+'</div>';}};
+
+/* ===== المراحل: عدّاد مراحل المشروع — من ملف الفيلا المنشور، مش من الذاكرة =====
+   التاب «المراحل» كان بيوري مراحل الخطة بس، وعدّاد المشروع (٢/١٠/٣/١٥) مكانه في ملف
+   villa-garden.json ومفيش شاشة بتقراه. ده الكارت اللي بيقراه. أي رقم ما اتقراش = الشاشة
+   بتقول كده، مش بتعرض صفر. */
+async function vpStages(){
+  var sc=document.getElementById('sc');
+  if(!sc||document.getElementById('vp-stages'))return;
+  var d=null, why='';
+  try{ d=await pubGet(CONSTRUCTION_ROOT+'empire-app/data/landscape/villa-garden.json'); }
+  catch(e){ why=String((e&&e.message)||e); }
+  var box=document.createElement('section');
+  box.id='vp-stages'; box.className='card';
+  if(!d||!Array.isArray(d.stages)||!d.stages.length){
+    box.innerHTML='<b style="font-size:13px">مراحل المشروع</b><div class="mut" style="font-size:12px;margin-top:4px">ملف المشروع ما اتقراش — مفيش رقم يتعرض.'+(why?' <span style="opacity:.8">('+esc(why)+')</span>':'')+'</div>';
+  }else{
+    var st=d.stages.slice().sort(function(a,b){return (a.n||0)-(b.n||0);});
+    var c={done:0,partial:0,blocked:0,not_started:0};
+    st.forEach(function(x){ if(c[x.state]!=null)c[x.state]++; });
+    var total=st.length, pct=total?Math.round(c.done*100/total):0;
+    /* مراحل المشروع ماشية بالتوازي (٩ خلصت و٢٦ بدأت)، فمفيش «مرحلة حالية» واحدة.
+       بنقول الحقيقتين: أول مرحلة مش مكتملة، وأبعد مرحلة بدأت. */
+    var first=null,last=null,blockedN=[];
+    for(var i=0;i<st.length;i++){
+      if(st[i].state!=='done'&&!first)first=st[i];
+      if(st[i].state==='partial')last=st[i];
+      if(st[i].state==='blocked')blockedN.push(st[i]);
+    }
+    var nums=[['تم',c.done],['جزئي',c.partial],['موقوف',c.blocked],['لم يبدأ',c.not_started]];
+    box.innerHTML='<b style="font-size:13px">مراحل المشروع</b>'+
+      '<div style="margin-top:9px;height:9px;border-radius:99px;background:rgba(255,255,255,.10);overflow:hidden"><div style="height:100%;width:'+pct+'%;background:#3fbf87"></div></div>'+
+      '<div class="mut" style="font-size:11.5px;margin-top:5px">'+c.done+' من '+total+' مرحلة خلصت — '+pct+'%</div>'+
+      '<div style="display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-top:10px;text-align:center">'+
+        nums.map(function(x){return '<div style="border:1px solid var(--line,#263348);border-radius:9px;padding:6px 2px"><b style="font-size:15px">'+x[1]+'</b><div class="mut" style="font-size:11px">'+x[0]+'</div></div>';}).join('')+
+      '</div>'+
+      (first?'<div style="margin-top:10px;font-size:12.5px">أول مرحلة مش مكتملة: <b>'+esc(first.n+' — '+(first.name_ar||''))+'</b></div>':'')+
+      (last?'<div style="margin-top:3px;font-size:12.5px">أبعد مرحلة بدأت: <b>'+esc(last.n+' — '+(last.name_ar||''))+'</b></div>':'')+
+      (blockedN.length?'<div style="margin-top:3px;font-size:12px;opacity:.9">موقوفة ('+blockedN.length+'): '+esc(blockedN.map(function(x){return x.n+' '+(x.name_ar||'');}).join(' · '))+'</div>':'');
+  }
+  sc.insertBefore(box, sc.firstChild);
+}
+(function(){ var prev=AFTER['pp']; AFTER['pp']=function(){ try{ if(prev)prev(); }catch(e){} try{ vpStages(); }catch(e){} }; })();
 </script></body></html>
