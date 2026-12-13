@@ -60,7 +60,6 @@ STOPPED_BY_ORDER = {
     'empire-app/status/plan4.json': 'موقوف بأمر — ممنوع يتلمس من غير أمر صريح',
 }
 EXTERNAL = {
-    'data/published.json': 'مفيش سكربت في الريبو بيكتبه؛ بيتغذى من برّه الريبو',
     'empire-app/f/5ff76c8ac0e01bc44da6570841859bb1/p.json': 'اتدمج بإيد؛ مفيش سكربت في الريبو بيكتبه',
     'empire-app/status/register.json': 'بيتغذى من برّه الريبو؛ build_compliance.py بيقراه كمدخل بس',
 }

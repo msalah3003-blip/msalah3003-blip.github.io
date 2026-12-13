@@ -72,6 +72,7 @@ jobs:
           python3 tools/build_articles_ledger.py
           python3 empire-app/tools/build_quality_gate.py
           GITHUB_TOKEN="${{ secrets.GITHUB_TOKEN }}" python3 empire-app/tools/build_ops_log.py || true
+          python3 empire-app/tools/build_published_ledger.py || true
 
       - name: Commit and push
         if: steps.gate.outputs.run == 'yes'
@@ -99,6 +100,7 @@ jobs:
           python3 tools/build_articles_ledger.py
           python3 empire-app/tools/build_quality_gate.py
           GITHUB_TOKEN="${{ secrets.GITHUB_TOKEN }}" python3 empire-app/tools/build_ops_log.py || true
+          python3 empire-app/tools/build_published_ledger.py || true
           git add data/posts/today.json data/posts/feed.json data/production-line.json empire-app/data/articles.json empire-app/data/quality-gate.json empire-app/data/ops-log.json data/published.json
           git diff --cached --quiet && { echo "nothing changed after rebuild"; exit 0; }
           git commit -m "publishing: rebuild the line's records $(date -u +%Y-%m-%dT%H:%MZ) (rebuilt)" || exit 1

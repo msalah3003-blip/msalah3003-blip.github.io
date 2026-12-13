@@ -87,13 +87,22 @@ def main():
         print('build_published_ledger: no channel could be read, so nothing is written', file=sys.stderr)
         return 3
 
-    # rows handed over by the production line (it is the primary writer; this is backfill)
+    # the production line is the primary writer: it logs the row at upload time. Read that log
+    # first when it is in the repository, and let the feeds only fill what it does not cover.
     handed = []
-    if a.rows and os.path.exists(a.rows):
+    log_path = a.rows
+    if not log_path:
+        for cand in ('data/upload-log.json', 'empire-app/data/upload-log.json',
+                     'data/published-log.json', 'empire-app/data/published-log.json'):
+            if os.path.exists(os.path.join(REPO, cand)):
+                log_path = os.path.join(REPO, cand)
+                break
+    if log_path and os.path.exists(log_path):
         try:
-            handed = json.load(io.open(a.rows, encoding='utf-8'))
-            if not isinstance(handed, list):
-                handed = []
+            loaded = json.load(io.open(log_path, encoding='utf-8'))
+            if isinstance(loaded, dict):
+                loaded = loaded.get('rows') or loaded.get('uploads') or loaded.get('items') or []
+            handed = loaded if isinstance(loaded, list) else []
         except Exception:
             handed = []
 
@@ -101,12 +110,18 @@ def main():
     videos = dict(_pv) if isinstance(_pv, dict) else {}   # id -> {channel, published_at}
     # the old ledger kept a list under `videos`; it is kept as it was, not reinterpreted
     added = 0
+    logged_dates = {}
     for r in handed:
-        vid = r.get('video') or r.get('id')
+        vid = r.get('video_id') or r.get('video') or r.get('id')
         if not vid or vid in videos:
             continue
-        videos[vid] = {'channel': r.get('channel'), 'published_at': r.get('published_at') or r.get('at')}
+        at = r.get('published_at') or r.get('at') or ''
+        videos[vid] = {'channel': r.get('channel'), 'published_at': at,
+                       'title': r.get('title'), 'kind': r.get('kind')}
         added += 1
+        d = at[:10]
+        if re.fullmatch(r'\d{4}-\d{2}-\d{2}', d or ''):
+            logged_dates[d] = logged_dates.get(d, 0) + 1
 
     by_date = {}
     kept_old = 0
@@ -115,7 +130,9 @@ def main():
             by_date[d] = n
             kept_old += 1
     for d, n in fresh.items():
-        by_date[d] = by_date.get(d, 0) + n
+        by_date[d] = max(by_date.get(d, 0), n) if d in logged_dates else by_date.get(d, 0) + n
+    for d, n in logged_dates.items():
+        by_date[d] = max(by_date.get(d, 0), n)
 
     by_channel = {}
     for name, n in (prev.get('by_channel') or {}).items():
@@ -145,6 +162,8 @@ def main():
         'recent': sorted([r for r in recent if r.get('published_at')],
                          key=lambda r: r['published_at'], reverse=True)[:30],
         'rows_merged_from_production_line': added,
+        'production_log_read': bool(handed),
+        'production_log_path': (log_path or None),
     }
     with io.open(a.out, 'w', encoding='utf-8') as f:
         json.dump(doc, f, ensure_ascii=False, indent=1)
