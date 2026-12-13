@@ -134,7 +134,11 @@ for s in dropped_sources:
                   "kind":"dropped_source","level":"block",
                   "why_ar":"الصفحة ما ردّتش %s — القواعد دي بقت مش شغالة: %s" % (ar_days(s["days_stale"]).replace("من آخر قراءة سليمة", "متتالي"), ", ".join(s["rules"])),
                   "source_url":s["url"],"quote":None,"read_at":s["last_ok_at"]})
+_today = time.strftime("%Y-%m-%d")
+_rule_sources = {r["source_id"] for r in rules}
 counts={"sources_read":sum(1 for s in P["sources"] if s["state"]=="read"),
+        "sources_read_today":sum(1 for s in P["sources"] if s["state"]=="read" and str(s.get("read_at") or "").startswith(_today)),
+        "sources_with_rules":sum(1 for s in P["sources"] if s["id"] in _rule_sources),
         "sources_stale":len(stale_sources),"sources_dropped":len(dropped_sources),
         "sources_unavailable":sum(1 for s in P["sources"] if s["state"]=="unavailable"),
         "sources_unverified":sum(1 for s in P["sources"] if s["state"] in ("unverified","failed")),
@@ -148,8 +152,15 @@ counts={"sources_read":sum(1 for s in P["sources"] if s["state"]=="read"),
         "assets_unverified_coverage":((CARRY.get("counts") or {}).get("assets_unverified_coverage")) if CARRY else sum(1 for a in assets if a["coverage"]!="verified"),
         "risks_block":sum(1 for r in risks if r["level"]=="block"),"risks_warn":sum(1 for r in risks if r["level"]=="warn"),
         "posts_checked":G["posts_checked"]}
+# ---- sources that are not a reading from today, named with their status
+_not_today = [{"id": s["id"], "platform": s.get("platform"), "url": s.get("url"), "http": s.get("http"),
+               "state": s["state"], "read_at": s.get("read_at"), "reason": s.get("reason")}
+              for s in P["sources"] if s["state"] != "read" or not str(s.get("read_at") or "").startswith(_today)]
+
 # ---- the words the card shows next to the numbers, derived from this build
-_card_notes = ["%d حساب مقاس، كل واحد بتاريخ قراءته." % (((CARRY.get("counts") or {}).get("assets") or len(CARRY.get("asset_coverage") or [])) if CARRY else len(assets))]
+_card_notes = ["%d مصدر مقروء النهاردة من %d · %d منهم بقواعد · %d قاعدة." % (
+    counts["sources_read_today"], len(P["sources"]), counts["sources_with_rules"], counts["rules_verified"]),
+    "%d حساب مقاس، كل واحد بتاريخ قراءته." % (((CARRY.get("counts") or {}).get("assets") or len(CARRY.get("asset_coverage") or [])) if CARRY else len(assets))]
 _soc = [a for a in assets if (a.get("platform") or "") in ("facebook", "instagram", "x", "threads", "telegram", "bluesky", "tiktok", "linkedin", "pinterest", "youtube")]
 # the platform-level gap comes from the social shard's own measured block, never from here
 _soc_measured = {}
@@ -179,6 +190,7 @@ doc={"schema":"empire.compliance/1","generated_at":NOW,"feed":BASE+"/data/compli
                     "rules_verified":p["rules_verified"],"coverage":"verified" if p["rules_verified"] else "unverified"} for p in P["platforms"]]),
  "excluded_from_counts":EXCLUDED,
  "card_notes_ar":_card_notes,
+ "sources_not_read_today":_not_today,
  "removed_handwritten":REMOVED_HANDWRITTEN,
  "carried_forward":(None if not CARRY else {"assets":((CARRY.get("counts") or {}).get("assets")),"platforms":len(CARRY["platforms"]),
                     "why_ar":"شوارد الطابور (queue) كانت ناقصة وقت البناء، فصفوف الحسابات والمنصات اتنقلت من آخر نسخة منشورة بدل ما الاستمارة تصغر بالسكوت. لازم الطابور يرجع كامل ويتعاد البناء."}),

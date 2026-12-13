@@ -159,13 +159,20 @@ for slug, (plat, url, why) in SOURCE_UNAVAILABLE.items():
 # than the stale limit stops counting as a read, so it cannot rot quietly.
 _BR = os.path.join(POL, "browser_reads.json")
 if os.path.exists(_BR):
+    _today = time.strftime("%Y-%m-%d")
     for slug, rec in json.load(open(_BR, encoding="utf-8")).items():
+        # a snapshot must never displace a page that answered today: the HTTP read is fresher.
+        _cur = next((x for x in sources if x["id"] == slug), None)
+        if _cur and _cur.get("state") == "read" and str(_cur.get("read_at") or "").startswith(_today):
+            continue
         f = os.path.join(POL, rec.get("file", ""))
         if not os.path.exists(f):
             continue
         txt = open(f, encoding="utf-8").read()
         age = days_since(rec.get("read_at"))
-        fresh = age < STALE_LIMIT_DAYS * 10
+        # a browser snapshot is a reading, not a licence to stop reading: it counts for the day
+        # it was taken (and the day after, for a run that lands before dawn), then it is stale.
+        fresh = age is not None and age <= 1
         sources = [s for s in sources if s["id"] != slug] + [{
             "id": slug, "platform": rec.get("platform"), "url": rec.get("url"),
             "final_url": rec.get("url"), "http": 200, "read_at": rec.get("read_at"),
@@ -173,7 +180,7 @@ if os.path.exists(_BR):
             "state": "read" if fresh else "stale", "stale_since": rec.get("read_at"),
             "last_ok_at": rec.get("read_at"), "days_stale": age if not fresh else 0,
             "fail_streak": 0, "enforcing": True, "read_how": rec.get("how", "browser"),
-            "reason": None if fresh else "the browser snapshot is %s days old: re-read it by hand" % age}]
+            "reason": None if fresh else "النسخة المقروءة بالمتصفح من %s يوم — مش قراءة النهاردة" % age}]
 
 # ---------------------------------------------------------------- rules
 # (id, platform, category, severity, source, keywords, title_ar, what_ar, check)
