@@ -1,6 +1,6 @@
 {
  "schema": "empire.gaps/1",
- "generated_at": "2026-12-13T04:18:14+02:00",
+ "generated_at": "2026-12-13T05:18:51+02:00",
  "how_ar": "القراءة من الموقع المنشور نفسه (robots + الخرايط + كل صفحة) ومن ملفات البيانات المنشورة، ومقارنتها بطلبات محمد في gapengine/asks.json. مفيش تقديرات.",
  "state": {
   "site": {
@@ -64,7 +64,7 @@
     "https://msalah3003-blip.github.io/shop/sitemap.xml": "2026-12-12",
     "https://msalah3003-blip.github.io/simple-explainers/sitemap.xml": "2026-12-10",
     "https://msalah3003-blip.github.io/simple-science/sitemap.xml": "2026-12-12",
-    "https://msalah3003-blip.github.io/sitemap.xml": "2026-12-12",
+    "https://msalah3003-blip.github.io/sitemap.xml": "2026-12-13",
     "https://msalah3003-blip.github.io/star-stories/sitemap.xml": "2026-12-12",
     "https://msalah3003-blip.github.io/thikaa/sitemap.xml": "2026-12-11",
     "https://msalah3003-blip.github.io/thughrat/sitemap.xml": "2026-12-12",
@@ -119,10 +119,10 @@
   },
   "youtube": {
    "channels": 21,
-   "videos": 280,
-   "views": 97227,
-   "subscribers": 114,
-   "read_at": "2026-12-13T03:17:18+02:00",
+   "videos": 281,
+   "views": 97433,
+   "subscribers": 115,
+   "read_at": "2026-12-13T04:17:46+02:00",
    "source": "served"
   },
   "evolution": {
@@ -141,13 +141,13 @@
   "articles_published_today": null
  },
  "schedule": {
-  "evaluated_at": "2026-12-13T02:18:20Z",
+  "evaluated_at": "2026-12-13T03:18:57Z",
   "cadence_minutes": 180,
   "grace_minutes": 45,
-  "last_success_at": "2026-12-13T01:18:57Z",
+  "last_success_at": "2026-12-13T02:18:14Z",
   "covered_through": "2026-12-13T03:07:00Z",
   "expected_next_at": "2026-12-13T03:07:00Z",
-  "minutes_late_at_write": 0,
+  "minutes_late_at_write": 11,
   "missed_slots_at_write": 0,
   "status_at_write": "ok",
   "cron": {
@@ -158,31 +158,33 @@
   "reader_rule_ar": "الملف ده صورة وقت الكتابة. القارئ يقارن الوقت الحالي بـexpected_next_at + grace_minutes. لو عدّى، التشغيل متأخر دلوقتي حتى لو status_at_write مكتوب ok.",
   "last_trigger": "push",
   "read_now": {
-   "read_at": "2026-12-13T02:18:20Z",
+   "read_at": "2026-12-13T03:18:57Z",
    "deadline": "2026-12-13T03:52:00Z",
-   "minutes_late": 0,
+   "minutes_late": 11,
    "missed_slots": 0,
    "status": "ok"
   }
  },
  "main": {
-  "last_commit_at": "2026-12-13T02:18:02Z",
-  "age_minutes": 0,
-  "stale": false,
+  "last_commit_at": null,
+  "age_minutes": null,
+  "stale": null,
   "threshold_minutes": 90,
-  "how_ar": "وقت آخر كوميت على main. لو عدّى 90 دقيقة، كل حاجة ساعية في المشروع واقفة لنفس السبب — مش عشرين سبب."
+  "how_ar": "وقت آخر كوميت على main. لو عدّى 90 دقيقة، كل حاجة ساعية في المشروع واقفة لنفس السبب — مش عشرين سبب.",
+  "error": "github api 403"
  },
  "production": {
-  "measured_at": "2026-12-13T02:18:21Z",
-  "articles_24h": 68,
+  "measured_at": "2026-12-13T03:18:57Z",
+  "articles_24h": 67,
   "articles_7d": 376,
-  "videos_24h": 14,
-  "videos_7d": 173,
+  "videos_24h": 27,
+  "videos_7d": 176,
   "blogs_read": 21,
   "blogs_total": 21,
   "channels_read": 21,
   "blogs_quiet_24h": [
    "ghumood-wa-alghaz",
+   "hekayat-alnojoom",
    "ummundoexplicado",
    "unmundoexplicado",
    "lemondeexplique",
@@ -193,13 +195,8 @@
   ],
   "channels_quiet_24h": [
    "عالم القلوب الصغيرة",
-   "شروحات ببساطة",
-   "عالم الحيوان بالعربي – Arabic Animal World",
-   "القاهرة على الخط",
-   "حكايات النجوم",
    "أطلس الماء العربي",
    "Load Logic",
-   "لماذا ننسى",
    "الرياض تمشي",
    "Le Monde du Futur",
    "Die Welt der Zukunft",
@@ -317,15 +314,6 @@
     "last": "2026-12-12T21:58:07Z"
    },
    {
-    "name": "hekayat-alnojoom",
-    "read": true,
-    "d24": 1,
-    "d7": 9,
-    "days7": 5,
-    "feed_updated": "2026-12-12T17:22:28Z",
-    "last": "2026-12-12T03:13:33Z"
-   },
-   {
     "name": "ghumood-wa-alghaz",
     "read": true,
     "d24": 0,
@@ -333,6 +321,15 @@
     "days7": 5,
     "feed_updated": "2026-12-12T16:55:08Z",
     "last": "2026-12-10T15:51:07Z"
+   },
+   {
+    "name": "hekayat-alnojoom",
+    "read": true,
+    "d24": 0,
+    "d7": 9,
+    "days7": 5,
+    "feed_updated": "2026-12-12T17:22:28Z",
+    "last": "2026-12-12T03:13:33Z"
    },
    {
     "name": "ummundoexplicado",
@@ -412,7 +409,7 @@
    {
     "blog": "ghumood-wa-alghaz",
     "last_post": "2026-12-10T15:51:07Z",
-    "quiet_hours": 58.5,
+    "quiet_hours": 59.5,
     "feed_updated": "2026-12-12T16:55:08Z",
     "stamp_ahead_hours": 49.1,
     "stamp_usable": true,
@@ -420,9 +417,19 @@
     "cause": "unknown — مقاسة من برّه بس؛ السبب محتاج لوج خط النشر"
    },
    {
+    "blog": "hekayat-alnojoom",
+    "last_post": "2026-12-12T03:13:33Z",
+    "quiet_hours": 24.1,
+    "feed_updated": "2026-12-12T17:22:28Z",
+    "stamp_ahead_hours": 14.1,
+    "stamp_usable": true,
+    "reading": "lead",
+    "cause": "unknown — مقاسة من برّه بس؛ السبب محتاج لوج خط النشر"
+   },
+   {
     "blog": "ummundoexplicado",
     "last_post": "2026-12-12T00:26:04Z",
-    "quiet_hours": 25.9,
+    "quiet_hours": 26.9,
     "feed_updated": "2026-12-12T17:00:33Z",
     "stamp_ahead_hours": 16.6,
     "stamp_usable": true,
@@ -432,7 +439,7 @@
    {
     "blog": "unmundoexplicado",
     "last_post": "2026-12-11T09:27:15Z",
-    "quiet_hours": 40.9,
+    "quiet_hours": 41.9,
     "feed_updated": "2026-12-12T17:01:09Z",
     "stamp_ahead_hours": 31.6,
     "stamp_usable": true,
@@ -442,7 +449,7 @@
    {
     "blog": "lemondeexplique",
     "last_post": "2026-12-11T09:24:32Z",
-    "quiet_hours": 40.9,
+    "quiet_hours": 41.9,
     "feed_updated": "2026-12-12T16:56:21Z",
     "stamp_ahead_hours": 31.5,
     "stamp_usable": true,
@@ -452,7 +459,7 @@
    {
     "blog": "dunyaaciklandi",
     "last_post": "2026-12-11T10:16:45Z",
-    "quiet_hours": 40.0,
+    "quiet_hours": 41.0,
     "feed_updated": "2026-12-12T17:10:47Z",
     "stamp_ahead_hours": 30.9,
     "stamp_usable": true,
@@ -462,7 +469,7 @@
    {
     "blog": "diewelterklaert",
     "last_post": "2026-12-11T10:15:11Z",
-    "quiet_hours": 40.1,
+    "quiet_hours": 41.1,
     "feed_updated": "2026-12-12T17:10:41Z",
     "stamp_ahead_hours": 30.9,
     "stamp_usable": true,
@@ -472,7 +479,7 @@
    {
     "blog": "ilmondospiegato",
     "last_post": "2026-12-11T11:43:45Z",
-    "quiet_hours": 38.6,
+    "quiet_hours": 39.6,
     "feed_updated": "2026-12-12T21:01:04Z",
     "stamp_ahead_hours": 33.3,
     "stamp_usable": true,
@@ -482,7 +489,7 @@
    {
     "blog": "sekainosetsumei",
     "last_post": "2026-12-12T00:35:48Z",
-    "quiet_hours": 25.7,
+    "quiet_hours": 26.7,
     "feed_updated": "2026-12-12T16:57:35Z",
     "stamp_ahead_hours": 16.4,
     "stamp_usable": true,
@@ -492,17 +499,27 @@
   ],
   "by_channel": [
    {
-    "name": "مستقبل العالم",
-    "d24": 4,
+    "name": "علوم بسيطة",
+    "d24": 6,
     "d7": 15
    },
    {
-    "name": "علوم بسيطة",
-    "d24": 3,
+    "name": "مستقبل العالم",
+    "d24": 5,
     "d7": 15
    },
    {
     "name": "تاريخ وحضارات",
+    "d24": 4,
+    "d7": 15
+   },
+   {
+    "name": "هندسة وعمارة",
+    "d24": 2,
+    "d7": 15
+   },
+   {
+    "name": "عالم الحيوان بالعربي – Arabic Animal World",
     "d24": 2,
     "d7": 15
    },
@@ -512,7 +529,7 @@
     "d7": 4
    },
    {
-    "name": "هندسة وعمارة",
+    "name": "شروحات ببساطة",
     "d24": 1,
     "d7": 15
    },
@@ -527,29 +544,24 @@
     "d7": 15
    },
    {
-    "name": "عالم القلوب الصغيرة",
-    "d24": 0,
+    "name": "القاهرة على الخط",
+    "d24": 1,
     "d7": 7
    },
    {
-    "name": "شروحات ببساطة",
-    "d24": 0,
-    "d7": 15
-   },
-   {
-    "name": "عالم الحيوان بالعربي – Arabic Animal World",
-    "d24": 0,
-    "d7": 15
-   },
-   {
-    "name": "القاهرة على الخط",
-    "d24": 0,
-    "d7": 6
-   },
-   {
     "name": "حكايات النجوم",
+    "d24": 1,
+    "d7": 12
+   },
+   {
+    "name": "لماذا ننسى",
+    "d24": 1,
+    "d7": 10
+   },
+   {
+    "name": "عالم القلوب الصغيرة",
     "d24": 0,
-    "d7": 11
+    "d7": 7
    },
    {
     "name": "أطلس الماء العربي",
@@ -560,11 +572,6 @@
     "name": "Load Logic",
     "d24": 0,
     "d7": 1
-   },
-   {
-    "name": "لماذا ننسى",
-    "d24": 0,
-    "d7": 9
    },
    {
     "name": "الرياض تمشي",
@@ -618,7 +625,7 @@
     "id": "ghumood-wa-alghaz",
     "quiet_days": 3.1,
     "last": "2026-12-10",
-    "cost": 9.3,
+    "cost": 9.4,
     "why_ar": "آخر مقال 2026-12-10، المدونة ساكتة 3.1 يوم",
     "rank": 2
    },
@@ -628,7 +635,7 @@
     "id": "UCMUxqlyXamx7oYv5cv4IyKQ",
     "quiet_days": 8.1,
     "last": "2026-12-05",
-    "cost": 8.8,
+    "cost": 8.9,
     "why_ar": "آخر رفع 2026-12-05، ساكتة 8.1 يوم، عليها 1 فيديو و90 مشاهدة",
     "rank": 3
    },
@@ -638,7 +645,7 @@
     "id": "https://msalah3003-blip.github.io/laab/sitemap.xml",
     "quiet_days": 4.1,
     "last": "2026-12-09",
-    "cost": 6.1,
+    "cost": 6.2,
     "why_ar": "آخر صفحة 2026-12-09، الموقع ساكت 4.1 يوم، عليه 10 صفحة",
     "rank": 4
    },
@@ -648,13 +655,23 @@
     "id": "https://msalah3003-blip.github.io/simple-explainers/sitemap.xml",
     "quiet_days": 3.1,
     "last": "2026-12-10",
-    "cost": 4.5,
+    "cost": 4.6,
     "why_ar": "آخر صفحة 2026-12-10، الموقع ساكت 3.1 يوم، عليه 9 صفحة",
     "rank": 5
    }
   ],
   "what_ar": "عدد الأصول النايمة: قناة أو مدونة أو موقع ساكت أكتر من 3 أيام (القنوات 7). الرقم ده اللي المفروض ينزل.",
-  "instruments_stale": []
+  "instruments_stale": [
+   {
+    "kind": "instrument",
+    "name": "ملف خط الإنتاج",
+    "id": "production-line",
+    "quiet_days": 0.3,
+    "last": "2026-12-12T21:01:21Z",
+    "cost": 12.6,
+    "why_ar": "ملف خط الإنتاج مااتحركش من 6.3 ساعة"
+   }
+  ]
  },
  "constraints": [
   {
@@ -823,14 +840,14 @@
    "class": "sync.video_without_page",
    "severity": 78,
    "title_ar": "فيديوهات منشورة من غير صفحة على الموقع",
-   "why_ar": "280 فيديو منشور و273 صفحة فيديو ظاهرة في الخرايط، يعني 7 فيديو لسه مالوش صفحة",
-   "next_action_ar": "شغّل مزامنة الفيديو بالصفحة على 7 فيديو وحدّث فهارس المواقع",
+   "why_ar": "281 فيديو منشور و273 صفحة فيديو ظاهرة في الخرايط، يعني 8 فيديو لسه مالوش صفحة",
+   "next_action_ar": "شغّل مزامنة الفيديو بالصفحة على 8 فيديو وحدّث فهارس المواقع",
    "ask_ids": [],
    "evidence": {
     "key": "videos_vs_pages",
-    "videos": 280,
+    "videos": 281,
     "pages": 273,
-    "missing": 7
+    "missing": 8
    },
    "rank": 9
   },
@@ -1030,10 +1047,10 @@
  ],
  "act_gate": {
   "needed": 3,
-  "consecutive_identical": 5,
-  "span_hours": 5.5,
+  "consecutive_identical": 6,
+  "span_hours": 6.5,
   "min_span_hours": 6,
-  "act_allowed": false,
+  "act_allowed": true,
   "compared": "top 10 gap ids",
   "why_ar": "البوابة بتتفتح لما نفس أول عشر فجوات تطلع متطابقة 3 مرات متتالية ويفصل بينهم 6 ساعات على الأقل، عشان التشابه في نفس الدقيقة مش دليل إن الليستة صح."
  }
