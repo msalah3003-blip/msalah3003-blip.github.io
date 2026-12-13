@@ -336,7 +336,12 @@ def youtube_last_known(cs):
         return {"known": False, "why_ar": "مفيش قراءة سابقة في السجل."}
     last = readings[-1]
     chans = last.get("channels") or []
-    return {"known": True, "at": last.get("at"),
+    age_h = None
+    dt = parse_ts(last.get("at"))
+    if dt:
+        age_h = round((datetime.now(timezone.utc) - dt).total_seconds() / 3600.0, 1)
+    return {"known": True, "at": last.get("at"), "age_hours": age_h,
+            "stale_note_ar": ("الرقم ده قديم بـ%.1f ساعة؛ مش رقم اللحظة." % age_h) if age_h is not None else None,
             "videos": last.get("videos") if last.get("videos") is not None
             else sum(int(c.get("videos") or 0) for c in chans),
             "views": last.get("views") if last.get("views") is not None
