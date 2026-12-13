@@ -140,12 +140,37 @@ public final class ApprovalActivity extends Activity {
       txt("تاريخ الانتهاء (UTC): "+j.optString("expires_at"),13);
       if(!j.optString("tap").isEmpty())txt(j.optString("tap"),15);txt(j.optString("body"),16);
       String decision=j.optString("decision","");
-      if(state.equals("pending")){JSONArray opts=j.optJSONArray("options");if(opts!=null)for(int k=0;k<opts.length();k++){final String o=opts.optString(k);if(!o.isEmpty())btn(label(o),()->ask(j,o));}}
+      /* 13 Dec: an optional free-text field. Some decisions are not yes/no - a city, a district, a
+         name, an amount. It is genuinely optional: a tap with nothing typed is still a valid decision,
+         and the text travels with the choice. Cards without input_label look exactly as before. */
+      final EditText in;
+      String inputLabel=j.optString("input_label","");
+      if(state.equals("pending")&&!inputLabel.isEmpty()){
+        in=new EditText(this);
+        in.setHint(inputLabel);
+        in.setInputType(InputType.TYPE_CLASS_TEXT|InputType.TYPE_TEXT_FLAG_MULTI_LINE);
+        in.setFilters(new InputFilter[]{new InputFilter.LengthFilter(500)});
+        root.addView(in,new LinearLayout.LayoutParams(-1,-2));
+      }else in=null;
+      if(state.equals("pending")){JSONArray opts=j.optJSONArray("options");if(opts!=null)for(int k=0;k<opts.length();k++){final String o=opts.optString(k);if(!o.isEmpty())btn(label(o),()->ask(j,o,in));}}
       else {txt((state.equals("decided")?"القرار مسجل":state.equals("acted")?"تم التنفيذ":state.equals("superseded")?"اتبدل بطلب تاني":state.equals("expired")?"انتهت مدة الطلب":"الطلب غير متاح")+(decision.isEmpty()?"":": "+label(decision)),14);
-        if(state.equals("decided"))btn("رجّع القرار قبل التنفيذ",()->ask(j,"revoke"));}
+        String dt=j.optString("decision_text","");
+        if(!dt.isEmpty())txt("اللي اتكتب: "+dt,15);
+        if(state.equals("decided"))btn("رجّع القرار قبل التنفيذ",()->ask(j,"revoke",null));}
       View line=new View(this);line.setBackgroundColor(Color.DKGRAY);root.addView(line,new LinearLayout.LayoutParams(-1,dp(1)));
     }
   }
   private String label(String o){return o.equals("approve")?"موافق":o.equals("decline")?"مش موافق":o.equals("revoke")?"رجّع القرار":o;}
-  private void ask(JSONObject j,String o){new AlertDialog.Builder(this).setTitle(j.optString("title")).setMessage("تأكيد: "+label(o)).setNegativeButton("إلغاء",null).setPositiveButton("تأكيد",(dlg,w)->{renderFrame();txt("جاري تسجيل الطلب…",16);async(()->{Reply r=call("POST","/v2/decide",new JSONObject().put("id",j.getString("id")).put("body_sha",j.getString("body_sha")).put("decision",o),true);if(r.status!=200){ui(()->fail("التغيير ما اتأكدش. حدّث القائمة قبل أي محاولة تانية."));return;}load();});}).show();}
+  private void ask(JSONObject j,String o,EditText in){
+    final String typed=in==null?"":in.getText().toString().trim();
+    new AlertDialog.Builder(this).setTitle(j.optString("title"))
+      .setMessage("تأكيد: "+label(o)+(typed.isEmpty()?"":"\n\nاللي كتبته: "+typed))
+      .setNegativeButton("إلغاء",null)
+      .setPositiveButton("تأكيد",(dlg,w)->{renderFrame();txt("جاري تسجيل الطلب…",16);async(()->{
+        JSONObject b=new JSONObject().put("id",j.getString("id")).put("body_sha",j.getString("body_sha")).put("decision",o);
+        if(!typed.isEmpty())b.put("text",typed);
+        Reply r=call("POST","/v2/decide",b,true);
+        if(r.status!=200){ui(()->fail("التغيير ما اتأكدش. حدّث القائمة قبل أي محاولة تانية."));return;}
+        load();});}).show();
+  }
 }
