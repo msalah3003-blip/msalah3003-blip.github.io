@@ -1,0 +1,56 @@
+{
+ "runs": [
+  {
+   "at": "2026-12-13T16:29:53+02:00",
+   "top": [
+    "site.url_not_200:https://msalah3003-blip.github.io/laab/senet.html",
+    "ask.no_instrument:ask:audience-daily",
+    "ask.no_instrument:ask:google-index",
+    "ask.no_instrument:ask:adsense-daily",
+    "ask.no_instrument:ask:app-dynamic",
+    "ask.no_instrument:ask:tiktok-auto",
+    "counter.coverage:counter_coverage",
+    "ask.no_instrument:ask:blogs-quality",
+    "ask.no_instrument:ask:fiverr",
+    "ask.no_instrument:ask:portfolio"
+   ],
+   "gap_count": 14,
+   "trigger": "push"
+  }
+ ],
+ "schedule": {
+  "evaluated_at": "2026-12-13T14:30:00Z",
+  "cadence_minutes": 180,
+  "grace_minutes": 45,
+  "last_success_at": null,
+  "covered_through": null,
+  "expected_next_at": null,
+  "minutes_late_at_write": null,
+  "missed_slots_at_write": null,
+  "status_at_write": "unknown",
+  "cron": {
+   "runs_seen": 0,
+   "last_cron_run_at": null,
+   "proven": false
+  },
+  "reader_rule_ar": "الملف ده صورة وقت الكتابة. القارئ يقارن الوقت الحالي بـexpected_next_at + grace_minutes. لو عدّى، التشغيل متأخر دلوقتي حتى لو status_at_write مكتوب ok.",
+  "last_trigger": "push",
+  "read_now": {
+   "read_at": "2026-12-13T14:30:00Z",
+   "deadline": null,
+   "minutes_late": null,
+   "missed_slots": null,
+   "status": "unknown"
+  }
+ },
+ "act_gate": {
+  "needed": 3,
+  "consecutive_identical": 1,
+  "span_hours": null,
+  "min_span_hours": 24,
+  "act_allowed": null,
+  "gate_state_ar": "مقفولة لحد ما الليستة تفضل متطابقة على يوم كامل، مش على شوية ساعات",
+  "compared": "top 10 gap ids",
+  "why_ar": "البوابة بتتفتح لما نفس أول عشر فجوات تطلع متطابقة 3 مرات متتالية ويفصل بينهم 24 ساعة، عشان التشابه في نفس الدقيقة مش دليل إن الليستة صح."
+ }
+}
