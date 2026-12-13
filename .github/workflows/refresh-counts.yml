@@ -29,9 +29,14 @@ permissions:
   contents: write
 
 concurrency:
-  # every workflow that pushes shares this one queue. Two runs pushing at the same moment
-  # lose the race and the publish output is thrown away (run 49070177078, 13 December).
-  group: repo-writes
+  # One queue per workflow, never one shared queue. GitHub keeps only ONE pending
+  # run per group, so a shared group does not make runs wait: a newer run cancels
+  # the older pending one and that work silently disappears. On 13 December at
+  # 05:26 five workflows fired together and gapscan, trends and refresh-counts
+  # were all cancelled without running.
+  # The push race this was meant to prevent is handled by the rebase retry in the
+  # commit step, which is the fix that actually works.
+  group: repo-writes-${{ github.workflow }}
   cancel-in-progress: false
 
 jobs:

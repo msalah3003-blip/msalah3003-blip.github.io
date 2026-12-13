@@ -1,125 +1,80 @@
-name: earnings feed
+name: earnings feed alarm
 
-# The feed had a writer and no runner. `.github/earnings/refresh_earnings.py`
-# existed since 11 December and no workflow ever called it, so
-# empire-app/data/earnings-<hash>.json sat at its last manual write
-# (2026-12-12T19:21) while the screen read it as the current state. That is the
-# same defect as a page that describes an intention: the file looked maintained
-# and nothing maintained it.
+# This file used to be the feed's writer. It is now the feed's alarm, because the
+# writer moved to where the credentials already are: the Worker holds the AdSense
+# refresh token in KV, the GH_TOKEN to commit, and a cron that fires every ten
+# minutes. A repo workflow would need a copy of those secrets in a second store,
+# and a copy of RUN_KEY would also open /oauth/rt, which returns the Blogger
+# refresh token. One credential store, one writer.
 #
-# What this job may write: availability only. A row says whether the figure was
-# read on the platform, never what it is. The script itself refuses to write if
-# an amount or a currency survives into the feed, and this file is served by
-# GitHub Pages, so anyone with the link can read it. The amount has its own
-# private route on the Worker and never enters a repo file, a log or a report.
+# What it does now: reads the published feed and fails when the file has not been
+# refreshed for 26 hours. A green run means the feed is current, not that a job
+# did nothing. On 13 December the writer script existed with no runner at all and
+# the feed sat at 2026-12-12T19:21 while the screen read it as the current state;
+# an alarm would have said so in words.
 #
-# If no credential is configured the script prints a notice, writes nothing and
-# exits 0. The summary below says so in words, so a green run is never mistaken
-# for a refresh: the feed keeps its old date, and the old date is the truth.
+# The feed itself stays availability-only: a row says whether the figure was read
+# on the platform, never what it is. The amount has its own private route.
 
 on:
   schedule:
-    - cron: '25 4 * * *'      # 06:25 Cairo, before the morning report
+    - cron: '25 */6 * * *'      # every 6 hours, so a stale feed is caught the same day
   workflow_dispatch:
 
 permissions:
-  contents: write
-  actions: write
-  pages: write
+  contents: read
 
 concurrency:
-  # Not the shared `repo-writes` group. GitHub keeps only one pending run per
-  # group, so on a busy push minute a newer run cancels an older pending one and
-  # the job never runs: on 13 December at 05:26 five workflows fired together and
-  # gapscan, trends and refresh-counts were all cancelled that way. This job owns
-  # one file that no other workflow writes, so it queues on itself; the push race
-  # is handled by the rebase retry below, which is what it is there for.
-  group: earnings-feed
+  group: repo-writes-${{ github.workflow }}
   cancel-in-progress: false
 
 jobs:
-  refresh:
+  check:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-        with:
-          fetch-depth: 0
 
-      - name: Read the platform and write the feed
-        env:
-          ADSENSE_REFRESH_TOKEN: ${{ secrets.ADSENSE_REFRESH_TOKEN }}
-          ADSENSE_ACCOUNT_ID: ${{ secrets.ADSENSE_ACCOUNT_ID }}
-          GOOGLE_OAUTH_CLIENT_ID: ${{ secrets.GOOGLE_OAUTH_CLIENT_ID }}
-          GOOGLE_OAUTH_CLIENT_SECRET: ${{ secrets.GOOGLE_OAUTH_CLIENT_SECRET }}
-          YT_REFRESH_TOKENS: ${{ secrets.YT_REFRESH_TOKENS }}
-        run: |
-          set -o pipefail
-          python3 .github/earnings/refresh_earnings.py 2>&1 | tee /tmp/earnings.log
-
-      - name: Say what this run actually did
-        if: always()
+      - name: Fail if the published feed has gone stale
         run: |
           set -uo pipefail
-          {
-            echo '### earnings feed'
-            echo ''
-            echo '```'
-            tail -n 40 /tmp/earnings.log 2>/dev/null || echo 'the script produced no output'
-            echo '```'
-            echo ''
-            echo 'File change this run:'
-            echo '```'
-            git --no-pager diff --stat -- empire-app/data/ || true
-            echo '```'
-          } >> "$GITHUB_STEP_SUMMARY"
-          if grep -q 'no credentials configured' /tmp/earnings.log 2>/dev/null; then
-            echo "::warning::no credential is configured, so nothing was read and nothing was written. The feed keeps its old date."
-          fi
+          python3 - <<'PY'
+          import json, glob, sys
+          from datetime import datetime, timezone
 
-      - name: Commit the feed if it changed
-        run: |
-          set -uo pipefail
-          if git diff --quiet -- empire-app/data/; then
-            echo "the feed did not change; nothing to commit"
-            exit 0
-          fi
-          git config user.name "one-world publisher"
-          git config user.email "publisher@users.noreply.github.com"
-          git add empire-app/data/
-          git commit -m "earnings: refresh the published feed (availability only, no amounts)"
-          for i in 1 2 3 4 5; do
-            if git push origin HEAD:main; then
-              echo "pushed on attempt $i"
-              exit 0
-            fi
-            echo "push rejected, rebasing on the remote (attempt $i)"
-            git pull --rebase --autostash origin main || { echo "::error::rebase conflict, a human has to look"; exit 1; }
-            if [ -z "$(git rev-list origin/main..HEAD)" ]; then
-              echo "nothing left to push after the rebase"
-              exit 0
-            fi
-            sleep 5
-          done
-          echo "::error::could not push after 5 attempts"
-          exit 1
+          paths = glob.glob("empire-app/data/earnings-*.json")
+          if not paths:
+              print("::error::no earnings feed file in the repo")
+              sys.exit(1)
+          path = paths[0]
+          with open(path, encoding="utf-8") as f:
+              feed = json.load(f)
 
-      - name: Ask Pages to build and wait for it
-        env:
-          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-        run: |
-          set -uo pipefail
-          if [ -f .github/workflows/pages.yml ]; then
-            gh workflow run pages.yml --repo "$GITHUB_REPOSITORY" && echo "dispatched pages.yml"
-            exit 0
-          fi
-          curl -sS -X POST -H "Authorization: Bearer $GH_TOKEN" -H "Accept: application/vnd.github+json" \
-            "https://api.github.com/repos/$GITHUB_REPOSITORY/pages/builds" > /dev/null || true
-          for i in $(seq 1 30); do
-            st=$(curl -sS -H "Authorization: Bearer $GH_TOKEN" -H "Accept: application/vnd.github+json" \
-              "https://api.github.com/repos/$GITHUB_REPOSITORY/pages/builds/latest" \
-              | python3 -c 'import sys,json; print(json.load(sys.stdin).get("status",""))' 2>/dev/null || true)
-            echo "build status: $st"
-            [ "$st" = "built" ] && exit 0
-            sleep 10
-          done
-          echo "::warning::the Pages build did not report built within 5 minutes"
+          stamp = feed.get("generated_at")
+          if not stamp:
+              print("::error::%s has no generated_at, so its age cannot be checked" % path)
+              sys.exit(1)
+          when = datetime.fromisoformat(stamp)
+          if when.tzinfo is None:
+              print("::error::generated_at has no timezone: %s" % stamp)
+              sys.exit(1)
+          age_h = (datetime.now(timezone.utc) - when.astimezone(timezone.utc)).total_seconds() / 3600.0
+
+          accounts = feed.get("accounts") or []
+          read_now = [a for a in accounts if a.get("state") in ("read", "zero")]
+          print("feed %s" % path)
+          print("generated_at %s" % stamp)
+          print("age %.1f hours" % age_h)
+          print("accounts %d, rows read on the platform %d" % (len(accounts), len(read_now)))
+
+          if any(("amount" in a) or ("currency" in a) for a in accounts):
+              print("::error::an amount or currency is present in a public feed")
+              sys.exit(1)
+
+          if age_h > 26:
+              print("::error::the earnings feed has not been refreshed for %.1f hours (limit 26). "
+                    "The Worker cron that writes it is not running or cannot commit." % age_h)
+              sys.exit(1)
+          if age_h > 20:
+              print("::warning::the earnings feed is %.1f hours old; the daily refresh is late." % age_h)
+          print("the feed is current")
+          PY
