@@ -78,6 +78,29 @@ io.open(p, 'w', encoding='utf-8').write(s2)
 print('build_apk: build stamp %s/%s' % (ver, code))
 PY
 
+# --- account names for the money screen.
+# The published feed carries no account identity (order of 12 Dec, commit c9b2d244: the feed is on
+# GitHub Pages and anyone with the link can read it). The screen still has to name its rows, so the
+# names are baked into the build from a local file that is never committed and never served.
+# No file means no names: the screen says «بدون اسم» rather than inventing a number as an identity.
+NAMES_FILE="${MON_NAMES_FILE:-/downloads/apk/mon-names.json}"
+if [ -f "$NAMES_FILE" ]; then
+python3 - "$TREE/app/src/main/assets/index.html" "$NAMES_FILE" <<'PY'
+import io, json, re, sys
+p, nf = sys.argv[1], sys.argv[2]
+names = json.load(open(nf, encoding='utf-8'))
+s = io.open(p, encoding='utf-8').read()
+lit = json.dumps(names, ensure_ascii=False, sort_keys=True)
+s2, n = re.subn(r"var MON_NAMES=\{.*?\};", "var MON_NAMES=%s;" % lit, s, count=1, flags=re.S)
+if n != 1:
+    raise SystemExit('MON_NAMES marker missing from index.html')
+io.open(p, 'w', encoding='utf-8').write(s2)
+print('build_apk: %d account names baked in' % len(names))
+PY
+else
+  echo "build_apk: no names file at $NAMES_FILE — money rows stay unnamed"
+fi
+
 # --- gates that catch the failures that ship a blank or leaking app
 python3 - "$TREE/app/src/main/assets/index.html" <<'PY'
 import io, re, sys
