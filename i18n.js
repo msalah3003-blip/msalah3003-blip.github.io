@@ -320,3 +320,19 @@ fetch("https://one-world.m-salah3003.workers.dev/pv?s="+s+"&p="+encodeURICompone
     else place();
   } catch (e) {}
 })();
+
+/* Page counter, one key per page, added 2026-12-13.
+ * Until now only /go/yt/ called the counter, so every other number read as
+ * "nobody came" when it really meant "nothing is wired". The key comes from the
+ * path, so a page that already loads this file is counted without touching the
+ * page itself. It counts page opens, nothing else: no identifiers, no cookies. */
+(function () {
+  try {
+    var p = location.pathname.replace(/index\.html$/, '').replace(/\/+$/, '');
+    if (!p) p = '/';
+    var key = 'pv' + p.replace(/[^A-Za-z0-9]+/g, '-').replace(/^-+|-+$/g, '').slice(0, 90);
+    var url = 'https://abacus.jasoncameron.dev/hit/oneworld-evo/' + key;
+    if (navigator.sendBeacon) { navigator.sendBeacon(url); return; }
+    fetch(url, { mode: 'no-cors', keepalive: true }).catch(function () {});
+  } catch (e) {}
+})();

@@ -1,6 +1,6 @@
 {
  "schema": "empire.gaps/1",
- "generated_at": "2026-12-13T07:09:25+02:00",
+ "generated_at": "2026-12-13T07:13:32+02:00",
  "how_ar": "القراءة من الموقع المنشور نفسه (robots + الخرايط + كل صفحة) ومن ملفات البيانات المنشورة، ومقارنتها بطلبات محمد في gapengine/asks.json. مفيش تقديرات.",
  "state": {
   "site": {
@@ -141,10 +141,10 @@
   "articles_published_today": null
  },
  "schedule": {
-  "evaluated_at": "2026-12-13T05:09:29Z",
+  "evaluated_at": "2026-12-13T05:13:39Z",
   "cadence_minutes": 180,
   "grace_minutes": 45,
-  "last_success_at": "2026-12-13T04:14:15Z",
+  "last_success_at": "2026-12-13T05:13:21Z",
   "covered_through": "2026-12-13T06:07:00Z",
   "expected_next_at": "2026-12-13T06:07:00Z",
   "minutes_late_at_write": 0,
@@ -156,9 +156,9 @@
    "proven": false
   },
   "reader_rule_ar": "الملف ده صورة وقت الكتابة. القارئ يقارن الوقت الحالي بـexpected_next_at + grace_minutes. لو عدّى، التشغيل متأخر دلوقتي حتى لو status_at_write مكتوب ok.",
-  "last_trigger": "push",
+  "last_trigger": "local",
   "read_now": {
-   "read_at": "2026-12-13T05:09:29Z",
+   "read_at": "2026-12-13T05:13:39Z",
    "deadline": "2026-12-13T06:52:00Z",
    "minutes_late": 0,
    "missed_slots": 0,
@@ -166,16 +166,15 @@
   }
  },
  "main": {
-  "last_commit_at": null,
-  "age_minutes": null,
-  "stale": null,
+  "last_commit_at": "2026-12-13T05:12:08Z",
+  "age_minutes": 1,
+  "stale": false,
   "threshold_minutes": 90,
-  "how_ar": "وقت آخر كوميت على main. لو عدّى 90 دقيقة، كل حاجة ساعية في المشروع واقفة لنفس السبب — مش عشرين سبب.",
-  "error": "github api 403"
+  "how_ar": "وقت آخر كوميت على main. لو عدّى 90 دقيقة، كل حاجة ساعية في المشروع واقفة لنفس السبب — مش عشرين سبب."
  },
  "production": {
-  "measured_at": "2026-12-13T05:09:29Z",
-  "articles_24h": 60,
+  "measured_at": "2026-12-13T05:13:39Z",
+  "articles_24h": 59,
   "articles_7d": 376,
   "videos_24h": 36,
   "videos_7d": 178,
@@ -226,7 +225,7 @@
    {
     "name": "architecture-engineer",
     "read": true,
-    "d24": 8,
+    "d24": 7,
     "d7": 16,
     "days7": 5,
     "feed_updated": "2026-12-12T23:18:25Z",
@@ -409,7 +408,7 @@
    {
     "blog": "ghumood-wa-alghaz",
     "last_post": "2026-12-10T15:51:07Z",
-    "quiet_hours": 61.3,
+    "quiet_hours": 61.4,
     "feed_updated": "2026-12-12T16:55:08Z",
     "stamp_ahead_hours": 49.1,
     "stamp_usable": true,
@@ -419,7 +418,7 @@
    {
     "blog": "hekayat-alnojoom",
     "last_post": "2026-12-12T03:13:33Z",
-    "quiet_hours": 25.9,
+    "quiet_hours": 26.0,
     "feed_updated": "2026-12-12T17:22:28Z",
     "stamp_ahead_hours": 14.1,
     "stamp_usable": true,
@@ -429,7 +428,7 @@
    {
     "blog": "ummundoexplicado",
     "last_post": "2026-12-12T00:26:04Z",
-    "quiet_hours": 28.7,
+    "quiet_hours": 28.8,
     "feed_updated": "2026-12-12T17:00:33Z",
     "stamp_ahead_hours": 16.6,
     "stamp_usable": true,
@@ -439,7 +438,7 @@
    {
     "blog": "unmundoexplicado",
     "last_post": "2026-12-11T09:27:15Z",
-    "quiet_hours": 43.7,
+    "quiet_hours": 43.8,
     "feed_updated": "2026-12-12T17:01:09Z",
     "stamp_ahead_hours": 31.6,
     "stamp_usable": true,
@@ -449,7 +448,7 @@
    {
     "blog": "lemondeexplique",
     "last_post": "2026-12-11T09:24:32Z",
-    "quiet_hours": 43.7,
+    "quiet_hours": 43.8,
     "feed_updated": "2026-12-12T16:56:21Z",
     "stamp_ahead_hours": 31.5,
     "stamp_usable": true,
@@ -469,7 +468,7 @@
    {
     "blog": "diewelterklaert",
     "last_post": "2026-12-11T10:15:11Z",
-    "quiet_hours": 42.9,
+    "quiet_hours": 43.0,
     "feed_updated": "2026-12-12T17:10:41Z",
     "stamp_ahead_hours": 30.9,
     "stamp_usable": true,
@@ -479,7 +478,7 @@
    {
     "blog": "ilmondospiegato",
     "last_post": "2026-12-11T11:43:45Z",
-    "quiet_hours": 41.4,
+    "quiet_hours": 41.5,
     "feed_updated": "2026-12-12T21:01:04Z",
     "stamp_ahead_hours": 33.3,
     "stamp_usable": true,
@@ -625,7 +624,7 @@
     "id": "ghumood-wa-alghaz",
     "quiet_days": 3.2,
     "last": "2026-12-10",
-    "cost": 9.6,
+    "cost": 9.7,
     "why_ar": "آخر مقال 2026-12-10، المدونة ساكتة 3.2 يوم",
     "rank": 2
    },
@@ -1035,13 +1034,46 @@
    "rank": 21
   }
  ],
+ "counters": {
+  "wired_since": "2026-12-13T07:13:00+02:00",
+  "scheme_ar": "كل صفحة بتحمّل /i18n.js بتحسب نفسها لوحدها، والمفتاح بيتولد من مسار الصفحة: pv<path>، يعني / = pv، و/mozakra/ = pv-mozakra، والمقال بمساره.",
+  "endpoint": "https://abacus.jasoncameron.dev/get/oneworld-evo/<key>",
+  "counts": "فتحات صفحة بس (كل تحميل)، مفيش زوار ولا جلسات ولا تحويلات، ومفيش كوكيز ولا تعريف للزائر.",
+  "coverage": {
+   "pages_sampled": 24,
+   "pages_loading_i18n": 19,
+   "note_ar": "19 من 24 صفحة في العينة بتحمّل الملف؛ اللي مش بيحمّله مش بيتعدّ لحد ما يتضاف له السطر."
+  },
+  "retired": [
+   {
+    "key": "mozakra-arabic",
+    "hits_at_retirement": 6,
+    "why_ar": "المفتاح ده مكانش بيتنادى من أي صفحة؛ الستة اللي فيه من تجاربي أنا مش من زوار. اتقفل، واللي بيعدّ /mozakra/ بقى pv-mozakra."
+   }
+  ],
+  "legacy_live": [
+   {
+    "key": "yt-ulum",
+    "page": "/go/yt/"
+   },
+   {
+    "key": "yt-animal",
+    "page": "/go/yt/"
+   },
+   {
+    "key": "yt-arch",
+    "page": "/go/yt/"
+   }
+  ]
+ },
  "act_gate": {
   "needed": 3,
-  "consecutive_identical": 8,
-  "span_hours": 8.3,
-  "min_span_hours": 6,
-  "act_allowed": true,
+  "consecutive_identical": 9,
+  "span_hours": 8.4,
+  "min_span_hours": 24,
+  "act_allowed": null,
+  "gate_state_ar": "مقفولة لحد ما الليستة تفضل متطابقة على يوم كامل، مش على شوية ساعات",
   "compared": "top 10 gap ids",
-  "why_ar": "البوابة بتتفتح لما نفس أول عشر فجوات تطلع متطابقة 3 مرات متتالية ويفصل بينهم 6 ساعات على الأقل، عشان التشابه في نفس الدقيقة مش دليل إن الليستة صح."
+  "why_ar": "البوابة بتتفتح لما نفس أول عشر فجوات تطلع متطابقة 3 مرات متتالية ويفصل بينهم 24 ساعة، عشان التشابه في نفس الدقيقة مش دليل إن الليستة صح."
  }
 }

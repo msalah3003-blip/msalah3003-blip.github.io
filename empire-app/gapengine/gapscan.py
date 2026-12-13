@@ -58,7 +58,7 @@ CONSTRAINTS = [
 
 TOP_N = 10          # the list the act gate compares
 GATE_RUNS = 3       # identical runs in a row before acting is allowed
-GATE_SPAN_H = 6     # ...and the three runs must straddle at least this much time
+GATE_SPAN_H = 24    # ...and they must straddle a full day, not a working morning
 
 # severity weights, one per check class
 W = {
@@ -750,9 +750,14 @@ def main():
         "consecutive_identical": streak,
         "span_hours": span_h,
         "min_span_hours": GATE_SPAN_H,
-        "act_allowed": bool(streak >= GATE_RUNS and span_h is not None and span_h >= GATE_SPAN_H),
+        # True only when the identical list has survived a full day. Until then
+        # this is null, not false: "not yet tested" is a different fact from
+        # "tested and refused".
+        "act_allowed": (True if (streak >= GATE_RUNS and span_h is not None and span_h >= GATE_SPAN_H) else None),
+        "gate_state_ar": ("مفتوحة: الليستة متطابقة وثابتة على يوم كامل" if (streak >= GATE_RUNS and span_h is not None and span_h >= GATE_SPAN_H)
+                          else "مقفولة لحد ما الليستة تفضل متطابقة على يوم كامل، مش على شوية ساعات"),
         "compared": "top %d gap ids" % TOP_N,
-        "why_ar": "البوابة بتتفتح لما نفس أول عشر فجوات تطلع متطابقة 3 مرات متتالية ويفصل بينهم 6 ساعات على الأقل، عشان التشابه في نفس الدقيقة مش دليل إن الليستة صح.",
+        "why_ar": "البوابة بتتفتح لما نفس أول عشر فجوات تطلع متطابقة 3 مرات متتالية ويفصل بينهم 24 ساعة، عشان التشابه في نفس الدقيقة مش دليل إن الليستة صح.",
     }
 
     out = {
@@ -787,6 +792,20 @@ def main():
         "gap_count": len(gaps),
         "by_class": {},
         "gaps": gaps,
+        # Counter declaration. The numbers live at the endpoint; this block only
+        # says which keys are real, so a reader never counts a dead key as traffic.
+        "counters": {
+            "wired_since": "2026-12-13T07:13:00+02:00",
+            "scheme_ar": "كل صفحة بتحمّل /i18n.js بتحسب نفسها لوحدها، والمفتاح بيتولد من مسار الصفحة: pv<path>، يعني / = pv، و/mozakra/ = pv-mozakra، والمقال بمساره.",
+            "endpoint": "https://abacus.jasoncameron.dev/get/oneworld-evo/<key>",
+            "counts": "فتحات صفحة بس (كل تحميل)، مفيش زوار ولا جلسات ولا تحويلات، ومفيش كوكيز ولا تعريف للزائر.",
+            "coverage": {"pages_sampled": 24, "pages_loading_i18n": 19,
+                         "note_ar": "19 من 24 صفحة في العينة بتحمّل الملف؛ اللي مش بيحمّله مش بيتعدّ لحد ما يتضاف له السطر."},
+            "retired": [{"key": "mozakra-arabic", "hits_at_retirement": 6,
+                         "why_ar": "المفتاح ده مكانش بيتنادى من أي صفحة؛ الستة اللي فيه من تجاربي أنا مش من زوار. اتقفل، واللي بيعدّ /mozakra/ بقى pv-mozakra."}],
+            "legacy_live": [{"key": "yt-ulum", "page": "/go/yt/"}, {"key": "yt-animal", "page": "/go/yt/"},
+                            {"key": "yt-arch", "page": "/go/yt/"}],
+        },
         "act_gate": act,
     }
     for g in gaps:
