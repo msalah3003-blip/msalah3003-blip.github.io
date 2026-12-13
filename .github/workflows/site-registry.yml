@@ -1,0 +1,42 @@
+name: site registry
+
+# أي قسم جديد بيدخل السجل لوحده.
+# السجل بيتبني من الملفات نفسها: كل مجلد فيه index.html = قسم، وعنوانه من <title>،
+# وموقعه من اسم المجلد، والـsitemap بتاعه لو موجود. مفيش قايمة يدوية تتنسى.
+# البناء بيحصل على كل push، والملف الناتج empire-app/data/site-registry.json هو
+# اللي خط الإنتاج بيقرأ منه.
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: site-registry
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Build registry
+        run: python3 empire-app/tools/registry/build_registry.py
+
+      - name: Commit if changed
+        run: |
+          if git diff --quiet -- empire-app/data/site-registry.json; then
+            echo "registry unchanged"
+            exit 0
+          fi
+          git config user.email "agent@example.com"
+          git config user.name "site registry"
+          git add empire-app/data/site-registry.json
+          git commit -m "registry: rebuilt from the files on disk"
+          git push
