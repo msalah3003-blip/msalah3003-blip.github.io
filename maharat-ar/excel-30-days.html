@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>خطة 30 يوم لتعلّم Excel من الصفر — جدول أسبوعي بتمارين</title>
+<meta name="description" content="خطة عملية 30 يوم لتعلّم Excel: أربع أسابيع، تمارين يومية 45 دقيقة، الدوال المهمة، الجداول المحورية، ومشروع تحليل مصاريف حقيقي.">
+<link rel="canonical" href="https://msalah3003-blip.github.io/maharat-ar/excel-30-days.html">
+<style>
+body{font-family:system-ui,"Segoe UI",Tahoma,sans-serif;line-height:1.9;max-width:760px;margin:0 auto;padding:24px;color:#1a1a1a;background:#fff}
+h1{font-size:1.9rem;line-height:1.4}h2{font-size:1.25rem;margin-top:2rem}
+a{color:#0b5cad}small{color:#666}
+table{border-collapse:collapse;width:100%;margin:1rem 0}td,th{border:1px solid #ddd;padding:6px 8px;text-align:right}
+code{background:#f4f4f4;padding:1px 4px;border-radius:3px;font-size:.92em}
+</style>
+</head>
+<body>
+
+<h1>خطة 30 يوم لتعلّم Excel من الصفر</h1>
+<p><small>الخطة دي مبنية على 45 دقيقة في اليوم، 6 أيام في الأسبوع، ونتيجة في آخر الشهر: ملف واحد فيه تحليل حقيقي بتعرف تشرحه.</small></p>
+
+<p>الطريقة اللي بتفشل: تشوف كورس ساعتين، تحس إنك فهمت، وبعد أسبوع تنسى كل حاجة لأنك ما استخدمتش ولا دالة بإيدك. الطريقة اللي بتنجح: كل يوم تتعلم حاجة صغيرة وتطبّقها في نفس الجلسة على داتا حقيقية عندك.</p>
+
+<h2>الأسبوع الأول: الخلية والمرجع</h2>
+<p>ده الأسبوع اللي الناس بتعديه بسرعة وهو أساس كل اللي بعده.</p>
+<ul>
+<li><strong>اليوم 1:</strong> الفرق بين <code>A1</code> و<code>$A$1</code> و<code>A$1</code>. التمرين: عمود فيه 10 أسعار، وعمود تاني يضيف 14% ضريبة بمرجع مطلق واحد.</li>
+<li><strong>اليوم 2:</strong> التنسيق الشرطي: علّم كل خلية أكبر من المتوسط بلون. التمرين على نفس العمود.</li>
+<li><strong>اليوم 3:</strong> التحقق من البيانات (Data Validation): قائمة منسدلة من 5 خيارات في عمود «الحالة».</li>
+<li><strong>اليوم 4:</strong> تجميد الصفوف، تقسيم النص (Text to Columns)، وإزالة التكرار.</li>
+<li><strong>اليوم 5:</strong> الأخطاء: <code>#N/A</code> و<code>#REF!</code> و<code>#DIV/0!</code> — إيه سبب كل واحد وإزاي تعالجه.</li>
+<li><strong>اليوم 6:</strong> مراجعة: أعد بناء اللي عملته في الأيام 1–5 في ملف جديد من غير ما تبص.</li>
+</ul>
+
+<h2>الأسبوع الثاني: الدوال اللي بتشتغل فعلًا</h2>
+<table>
+<tr><th>الدالة</th><th>بتعمل إيه</th><th>مثال استخدام</th></tr>
+<tr><td><code>SUMIFS</code></td><td>جمع بشرطين أو أكتر</td><td>مجموع مبيعات فرع الإسكندرية في مارس</td></tr>
+<tr><td><code>COUNTIFS</code></td><td>عدّ بشرطين</td><td>عدد الفواتير المتأخرة لأكتر من 30 يوم</td></tr>
+<tr><td><code>IF</code> / <code>IFS</code></td><td>قرار شرطي</td><td>لو المبلغ أكبر من الحد يبقى «يحتاج موافقة»</td></tr>
+<tr><td><code>XLOOKUP</code></td><td>جلب قيمة من جدول تاني</td><td>اسم العميل من كود الفاتورة</td></tr>
+<tr><td><code>TEXT</code></td><td>تحويل رقم لنص منسّق</td><td>دمج تاريخ في عنوان</td></tr>
+</table>
+<p>قاعدة الأسبوع ده: متنسخش الدالة. اكتبها بإيدك مرة واحدة على الأقل، ولو نسيتها اكتبها تاني. النسخ بيخلّيك تعرف إنها موجودة، والكتابة بتخلّيك تعرف تستخدمها.</p>
+
+<h2>الأسبوع الثالث: الجداول والتحليل</h2>
+<ul>
+<li><strong>اليوم 1–2:</strong> حوّل الداتا لجدول (<code>Ctrl+T</code>) — ده اللي يخلي الدوال تكبر لوحدها مع الصفوف الجديدة.</li>
+<li><strong>اليوم 3–4:</strong> PivotTable: مجموع المبيعات حسب الشهر وحسب الفرع، بعدها حسب العميل. ده أهم أسبوع في الخطة كلها.</li>
+<li><strong>اليوم 5:</strong> Slicers وربطهم بأكتر من جدول محوري.</li>
+<li><strong>اليوم 6:</strong> Power Query: استورد ملف CSV، نضّفه (شيل عمود، غيّر نوع)، واعمل Refresh بعد ما تضيف صفوف.</li>
+</ul>
+
+<h2>الأسبوع الرابع: مشروع حقيقي</h2>
+<p>المشروع: مصاريف 3 شهور. عندك 3 ملفات، كل واحد فيه تاريخ، بند، مبلغ، طريقة دفع.</p>
+<ol>
+<li>اجمعهم في جدول واحد بـPower Query.</li>
+<li>اعمل عمود «شهر» بدالة على التاريخ.</li>
+<li>PivotTable: مجموع المبلغ حسب الشهر وحسب البند.</li>
+<li>احسب نسبة كل بند من الإجمالي، ورتّب تنازليًا.</li>
+<li>اعمل خلية واحدة فوق فيها «أكبر بند» بدالة <code>INDEX</code>+<code>MATCH</code> أو <code>XLOOKUP</code>.</li>
+<li>اكتب 5 سطور تحت الملف تشرح الأرقام: إيه اللي زاد، إيه اللي نزل، وإيه القرار.</li>
+</ol>
+<p>الخطوة الأخيرة هي الفرق بين ملف أرقام وتقرير. لو مش قادر تشرح الرقم في سطر، فمش فاهمه.</p>
+
+<h2>أخطاء بتضيّع الشهر</h2>
+<ul>
+<li><strong>دمج الخلايا (Merge):</strong> بيكسر الترتيب والفلترة والجداول المحورية. استخدم «توسيط عبر التحديد» بدل الدمج.</li>
+<li><strong>أرقام مخزّنة كنص:</strong> بتظهر معاها علامة مثلث أخضر، ومجموعها بيطلع صفر. الحل: <code>VALUE</code> أو تحويل النوع من Power Query.</li>
+<li><strong>مرجع منسي:</strong> سحبت دالة لتحت والمراجع اتحركت معاك. لو الدالة بتشاور على خلية ثابتة، اقفلها بـ<code>$</code>.</li>
+<li><strong>الاعتماد على اللون:</strong> لو بتعلّم صفوف بالألوان بدل عمود حالة، الفلترة والتحليل هيضيعوا.</li>
+</ul>
+
+<h2>إزاي تعرف إنك اتعلمت</h2>
+<p>لو حد فتح ملف عندك وسألك «ليه البند ده أكبر من اللي قبله؟» وقدرت تجاوب في 30 ثانية بالداتا اللي في الملف، فأنت اتعلمت. لو محتاج تفتح الملف وتدوّر، لسه محتاج أسبوع.</p>
+
+<p><small>المحتوى تعليمي، وأسماء الدوال مكتوبة بصيغة Excel الحديثة (Microsoft 365). في الإصدارات الأقدم <code>XLOOKUP</code> غير موجودة، والبديل <code>VLOOKUP</code> أو <code>INDEX</code>+<code>MATCH</code>.</small></p>
+
+<h2>مواقع شقيقة</h2>
+<ul>
+<li><a href="https://msalah3003-blip.github.io/ai-amali-ar/">الذكاء الاصطناعي في الشغل</a></li>
+<li><a href="https://msalah3003-blip.github.io/technical-office/">المكتب الفني — الكميات والتسليح</a></li>
+<li><a href="https://msalah3003-blip.github.io/namazij/">نماذج ووثائق</a></li>
+</ul>
+
+</body>
+</html>
