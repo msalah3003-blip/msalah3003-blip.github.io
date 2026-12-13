@@ -24,6 +24,7 @@ Run:  python3 empire-app/gapengine/gapscan.py [--write]
 import json
 import os
 import pathlib
+import random
 import re
 import sys
 import urllib.error
@@ -79,6 +80,7 @@ W = {
     "data.trend_stale": 72,
     "data.production_floor": 74,
     "money.zero_revenue": 88,
+    "counter.coverage": 76,   # a page that opens and is not counted reads as no traffic
 }
 
 
@@ -197,19 +199,24 @@ def sitemap_state():
     def one_page(url):
         c, html = get_text(url, timeout=25)
         if c != 200:
-            return url, c, None, None
+            return url, c, None, None, False
         t = title_re.search(html)
         title = t.group(1).strip() if t else ""
         d = desc_a.search(html) or desc_b.search(html)
         desc = d.group(1).strip() if d else ""
-        return url, c, title, desc
+        # Does this page load the file that carries the page counter? Costs
+        # nothing extra here: the crawl already has the HTML in hand.
+        return url, c, title, desc, ("i18n.js" in html)
 
+    wired_pages = 0
     with ThreadPoolExecutor(max_workers=24) as pool:
-        for url, c, title, desc in pool.map(one_page, urls):
+        for url, c, title, desc, wired in pool.map(one_page, urls):
             state["pages_checked"] += 1
             if c != 200:
                 state["urls_bad"].append({"url": url, "status": c})
                 continue
+            if wired:
+                wired_pages += 1
             if not title:
                 state["pages_no_title"].append(url)
             if not desc:
@@ -222,6 +229,12 @@ def sitemap_state():
     state["video_pages"] = len([u for u in urls
                                 if re.search(r"/[A-Za-z0-9_-]{11}\.html$", u)
                                 and any(("/%s/" % cs) in u for cs in channel_sites)])
+    state["counter_pages"] = {
+        "checked": state["pages_checked"] - len(state["urls_bad"]),
+        "wired": wired_pages,
+        "pct": round(100.0 * wired_pages / max(1, state["pages_checked"] - len(state["urls_bad"])), 1),
+        "what_ar": "نسبة الصفحات اللي بتحمّل i18n.js، وهو الملف الوحيد اللي فيه العدّاد. الصفحة اللي مش بتحمّله بتتفتح ومش بتتعدّ.",
+    }
     state["urls_bad"] = state["urls_bad"][:30]
     state["pages_no_title"] = state["pages_no_title"][:30]
     state["pages_no_description"] = state["pages_no_description"][:30]
@@ -264,6 +277,19 @@ def gap(cls, title, why, action, evidence=None, ask_ids=None):
         "ask_ids": ask_ids or [],
         "evidence": evidence or {},
     }
+
+
+def counter_coverage(site):
+    """The counter's real reach, taken from the crawl that already ran.
+
+    A page counts itself only if it loads /i18n.js. A 24-page hand sample said 19
+    of 24; the whole site said a third, so this reads every page instead of a
+    sample.
+    """
+    cp = (site or {}).get("counter_pages") or {}
+    return {"sampled": cp.get("checked"), "wired": cp.get("wired"), "pct": cp.get("pct"),
+            "whole_site": True,
+            "what_ar": cp.get("what_ar") or "الرقم مش مقاس."}
 
 
 def site_gaps(site):
@@ -707,6 +733,13 @@ def main():
     gaps += data_gaps(files)
     gaps += ask_gaps(asks, flags)
     gaps += money_gaps(balances, asks)
+    cov = counter_coverage(site)
+    if cov.get("pct") is not None and cov["pct"] < 100:
+        gaps.append(gap("counter.coverage",
+                         "العدّاد مش على كل الصفحات",
+                         "من %d صفحة في العينة، %d بس بتحمّل i18n.js (%.0f%%). الباقي بيتفتح ومش بيتعدّ." % (cov["sampled"], cov["wired"], cov["pct"]),
+                         "حط سطر السكربت في القالب اللي بيتولد منه الصفحات، مش في الصفحة نفسها، عشان ما يتمسحش مع أول بناء جديد",
+                         {"key": "counter_coverage", "sampled": cov["sampled"], "wired": cov["wired"], "pct": cov["pct"]}))
 
     dorm, dorm_instruments = dormancy(site, cs, ext)
 
@@ -802,8 +835,7 @@ def main():
             "transport": "GET بـ image ping مع كسر كاش؛ الخدمة بترفض POST (اتجرب في براوزر حقيقي 13 ديسمبر).",
             "probe_keys_ignored": ["pv-selftest-20261213", "pv-probe1", "pv-probe2"],
             "key_rule_ar": "المفتاح لازم 3 حروف على الأقل عند الخدمة، فالصفحة الرئيسية بتتسمى pv-home مش pv؛ وأي مسار أقصر من كده بيتسمى home.",
-            "coverage": {"pages_sampled": 24, "pages_loading_i18n": 19,
-                         "note_ar": "19 من 24 صفحة في العينة بتحمّل الملف؛ اللي مش بيحمّله مش بيتعدّ لحد ما يتضاف له السطر."},
+            "coverage": cov,
             "retired": [{"key": "mozakra-arabic", "hits_at_retirement": 6,
                          "why_ar": "المفتاح ده مكانش بيتنادى من أي صفحة؛ الستة اللي فيه من تجاربي أنا مش من زوار. اتقفل، واللي بيعدّ /mozakra/ بقى pv-mozakra."}],
             "legacy_live": [{"key": "yt-ulum", "page": "/go/yt/"}, {"key": "yt-animal", "page": "/go/yt/"},
