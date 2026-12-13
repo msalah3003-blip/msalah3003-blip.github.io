@@ -586,7 +586,7 @@ def main():
     stage5 = {
         "id": 5, "title_ar": "النشر على صفحات السوشيال: ريلز وشورتس ومنشورات وصور وشرح",
         "done_rule_ar": "منشور ظاهر للعامة على المنصة، وقرأت عنوانه ونصه من الصفحة نفسها بعد النشر.",
-        "source": "YouTube RSS (published) لكل قناة + سجل خط فيسبوك empire-app/data/q-…/queue-facebook.json (الرابط ووقت النشر) + الصفحة العامة للمنشور نفسه (og:title/og:description) + empire-app/data/articles.json لمقالات المواقع",
+        "source": "YouTube RSS (published) لكل قناة + /status بتاع الناشر oneworld-pub.m-salah3003.workers.dev (اليوم وأمس وآخر منشور: المنصة والهدف والوقت) + الصفحة العامة للمنشور نفسه (og:title/og:description) + empire-app/data/articles.json لمقالات المواقع",
         "refresh": "كل ساعة",
         "state": st5,
         "fields": {"channels_read": len(ok_yt), "channels_failed": [y["handle"] for y in yt if not y.get("ok")],
