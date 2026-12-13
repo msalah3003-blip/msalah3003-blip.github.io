@@ -6245,7 +6245,7 @@ VIEWS.prd=async()=>{
       (it.sub?'<div class="mut" style="margin-top:4px;font-size:12px">'+esc(it.sub)+'</div>':'')+
       (it.state_ar?'<div style="margin-top:8px;font-size:12.5px;line-height:1.8">'+esc(it.state_ar)+'</div>':'')+
       '<div style="margin-top:10px;display:flex;flex-direction:column;gap:8px">'+
-      (it.links||[]).map(l=>'<button class="btn" style="width:100%;justify-content:space-between;display:flex;align-items:center;gap:8px" onclick="prdOpen(this.dataset.u)" data-u="'+esc(l.u)+'"><span>'+esc(l.t)+'</span><span class="mut" style="font-size:11px">'+(l.bytes?prdSize(l.bytes):'فتح')+'</span></button>').join('')+
+      (it.links||[]).map(l=>'<button class="btn" style="width:100%;justify-content:space-between;display:flex;align-items:center;gap:8px" onclick="prdOpen(this.dataset.u)" data-u="'+esc(l.u)+'"><span>'+esc(l.t)+'</span><span style="font-size:11px;opacity:.8">'+(l.bytes?prdSize(l.bytes):'فتح')+'</span></button>').join('')+
       '</div></section>';
   });
   if(Array.isArray(d.missing)&&d.missing.length)
