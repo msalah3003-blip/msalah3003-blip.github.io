@@ -40,26 +40,50 @@ def last_commit_date(rel):
         return ""
 
 
+def section_entry(rel):
+    """One section, given its path relative to the repository root.
+
+    rel is 'name' for a top-level section and 'name/child' for a section that
+    sits one level inside a container (en/maharat-ar). Both are published
+    sections, so both belong in the registry: a language version that is not
+    counted is a section nobody remembers in a week.
+    """
+    full = os.path.join(ROOT, rel)
+    index = os.path.join(full, "index.html")
+    if not os.path.exists(index):
+        return None
+    pages = sorted(f for f in os.listdir(full) if f.endswith(".html"))
+    return {
+        "section": rel,
+        "url": f"{BASE}/{rel}/",
+        "title": title_of(index),
+        "pages": len(pages),
+        "page_urls": [f"{BASE}/{rel}/" if p == "index.html" else f"{BASE}/{rel}/{p}" for p in pages],
+        "sitemap": f"{BASE}/{rel}/sitemap.xml" if os.path.exists(os.path.join(full, "sitemap.xml")) else None,
+        "robots_declared": None,  # filled below
+        "last_commit": last_commit_date(rel),
+    }
+
+
 def main():
     sections = []
     for name in sorted(os.listdir(ROOT)):
         full = os.path.join(ROOT, name)
         if not os.path.isdir(full) or name in SKIP or name.startswith("."):
             continue
-        index = os.path.join(full, "index.html")
-        if not os.path.exists(index):
-            continue
-        pages = sorted(f for f in os.listdir(full) if f.endswith(".html"))
-        sections.append({
-            "section": name,
-            "url": f"{BASE}/{name}/",
-            "title": title_of(index),
-            "pages": len(pages),
-            "page_urls": [f"{BASE}/{name}/" if p == "index.html" else f"{BASE}/{name}/{p}" for p in pages],
-            "sitemap": f"{BASE}/{name}/sitemap.xml" if os.path.exists(os.path.join(full, "sitemap.xml")) else None,
-            "robots_declared": None,  # filled below
-            "last_commit": last_commit_date(name),
-        })
+        entry = section_entry(name)
+        if entry:
+            sections.append(entry)
+        # one level deeper: language versions and grouped sections live in a
+        # container folder (en/maharat-ar, portfolio/services) and each of them
+        # is a published section in its own right.
+        for child in sorted(os.listdir(full)):
+            child_full = os.path.join(full, child)
+            if not os.path.isdir(child_full) or child.startswith(".") or child in SKIP:
+                continue
+            sub = section_entry(f"{name}/{child}")
+            if sub:
+                sections.append(sub)
 
     robots = ""
     rp = os.path.join(ROOT, "robots.txt")
