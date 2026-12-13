@@ -799,6 +799,8 @@ def main():
             "scheme_ar": "كل صفحة بتحمّل /i18n.js بتحسب نفسها لوحدها، والمفتاح بيتولد من مسار الصفحة: pv<path>، يعني / = pv-home، و/mozakra/ = pv-mozakra، والمقال بمساره.",
             "endpoint": "https://abacus.jasoncameron.dev/get/oneworld-evo/<key>",
             "counts": "فتحات صفحة بس (كل تحميل)، مفيش زوار ولا جلسات ولا تحويلات، ومفيش كوكيز ولا تعريف للزائر.",
+            "transport": "GET بـ image ping مع كسر كاش؛ الخدمة بترفض POST (اتجرب في براوزر حقيقي 13 ديسمبر).",
+            "probe_keys_ignored": ["pv-selftest-20261213", "pv-probe1", "pv-probe2"],
             "key_rule_ar": "المفتاح لازم 3 حروف على الأقل عند الخدمة، فالصفحة الرئيسية بتتسمى pv-home مش pv؛ وأي مسار أقصر من كده بيتسمى home.",
             "coverage": {"pages_sampled": 24, "pages_loading_i18n": 19,
                          "note_ar": "19 من 24 صفحة في العينة بتحمّل الملف؛ اللي مش بيحمّله مش بيتعدّ لحد ما يتضاف له السطر."},

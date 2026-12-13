@@ -333,8 +333,10 @@ fetch("https://one-world.m-salah3003.workers.dev/pv?s="+s+"&p="+encodeURICompone
     // The counter service rejects keys shorter than 3 characters, so the home
     // page needs a word, not an empty slug: "/" counts as pv-home.
     var key = 'pv-' + (slug || 'home');
-    var url = 'https://abacus.jasoncameron.dev/hit/oneworld-evo/' + key;
-    if (navigator.sendBeacon) { navigator.sendBeacon(url); return; }
-    fetch(url, { mode: 'no-cors', keepalive: true }).catch(function () {});
+    // A GET, not a beacon: the counter service refuses POST (tested in a real
+    // browser on 13 Dec, "Failed to fetch"), and a beacon that fails is silent.
+    // The timestamp keeps the browser from serving the ping out of cache.
+    var url = 'https://abacus.jasoncameron.dev/hit/oneworld-evo/' + key + '?t=' + Date.now();
+    new Image().src = url;
   } catch (e) {}
 })();
