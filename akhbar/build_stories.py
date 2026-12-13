@@ -23,6 +23,7 @@ import os
 import re
 import sys
 
+I18N = '<script src="https://msalah3003-blip.github.io/i18n.js" defer></script>\n'
 ROOT = os.path.dirname(os.path.abspath(__file__))
 LRI, PDI = "\u2068", "\u2069"
 ISO_RE = re.compile(r"([A-Za-z][A-Za-z0-9 .,:/\-']*[A-Za-z0-9]|[0-9]+(?:[.,:/%][0-9]+)*)")
@@ -179,7 +180,7 @@ def main():
                  '<li>كل رقم أو تصريح منسوب لصاحبه كما ورد في المصدر، ورابط المقال كامل عند صاحبه.</li>'
                  '<li>الخبر بتاريخ %s، وقد يتغير بعد ذلك عند صاحبه.</li>'
                  '</ul></div>\n' % esc(ardate(idate)))
-        page += "</main>\n" + foot + "\n</body>\n</html>\n"
+        page += "</main>\n" + foot + "\n" + I18N + "</body>\n</html>\n"
         # the footer stamp says when this page's content was last checked, so it follows the
         # story's own date and does not get re-dated every time the feed is rebuilt
         page = re.sub(r'(<span class="spacer">آخر تحديث: )[^<]*(</span>)',
@@ -200,7 +201,7 @@ def main():
     page += top
     page += ('<main class="wrap">\n<h1>الأرشيف</h1>\n'
              '<p class="lead">كل خبر نُشر في هذا الموقع، لكل خبر صفحته وتاريخه. الأحدث أولًا.</p>\n'
-             + "".join(rows) + "</main>\n" + foot + "\n</body>\n</html>\n")
+             + "".join(rows) + "</main>\n" + foot + "\n" + I18N + "</body>\n</html>\n")
     write(os.path.join(ROOT, "archive.html"), page)
 
     # link each headline on the index to its story page (idempotent)

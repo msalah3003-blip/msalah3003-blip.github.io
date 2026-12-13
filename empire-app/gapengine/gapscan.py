@@ -209,6 +209,7 @@ def sitemap_state():
         return url, c, title, desc, ("i18n.js" in html)
 
     wired_pages = 0
+    wired_urls = []
     with ThreadPoolExecutor(max_workers=24) as pool:
         for url, c, title, desc, wired in pool.map(one_page, urls):
             state["pages_checked"] += 1
@@ -217,6 +218,7 @@ def sitemap_state():
                 continue
             if wired:
                 wired_pages += 1
+                wired_urls.append(url)
             if not title:
                 state["pages_no_title"].append(url)
             if not desc:
@@ -229,6 +231,7 @@ def sitemap_state():
     state["video_pages"] = len([u for u in urls
                                 if re.search(r"/[A-Za-z0-9_-]{11}\.html$", u)
                                 and any(("/%s/" % cs) in u for cs in channel_sites)])
+    state["counter_wired_urls"] = wired_urls
     state["counter_pages"] = {
         "checked": state["pages_checked"] - len(state["urls_bad"]),
         "wired": wired_pages,
@@ -277,6 +280,28 @@ def gap(cls, title, why, action, evidence=None, ask_ids=None):
         "ask_ids": ask_ids or [],
         "evidence": evidence or {},
     }
+
+
+COUNTER_STATE = None
+
+
+def counter_regressions(site):
+    """Pages that carried the counter last run and do not carry it now.
+
+    A page that never had it is missing coverage. A page that had it and lost it
+    is a rebuild that dropped the line, which is a fault. One number for both
+    hides the fault, so this keeps the two apart.
+    """
+    prev = read_json(DATA / "counter-state.json") or {}
+    before = set(prev.get("wired") or [])
+    now = set((site or {}).get("counter_wired_urls") or [])
+    if not before:
+        return {"regressed": [], "regressed_count": 0, "previous_run_at": prev.get("generated_at"),
+                "why_ar": "أول قياس، فمفيش قياس قديم يتقارن بيه."}
+    lost = sorted(before - now)
+    return {"regressed": lost[:20], "regressed_count": len(lost),
+            "previous_run_at": prev.get("generated_at"),
+            "why_ar": "صفحات كان فيها العدّاد ومساحته. دي مش نقص تغطية، دي بناء مسح السطر."}
 
 
 def counter_coverage(site):
@@ -734,6 +759,13 @@ def main():
     gaps += ask_gaps(asks, flags)
     gaps += money_gaps(balances, asks)
     cov = counter_coverage(site)
+    reg = counter_regressions(site)
+    if reg["regressed_count"]:
+        gaps.append(gap("counter.regressed",
+                        "صفحات كان فيها العدّاد واتمسح",
+                        "%d صفحة كانت بتتعدّ وبقت مش بتتعدّ (آخر قياس قبلها %s)" % (reg["regressed_count"], reg["previous_run_at"]),
+                        "شوف الباني اللي أعاد بناء القسم وضيف السطر في القالب، مش في الصفحة",
+                        {"key": "counter_regressed", "count": reg["regressed_count"], "urls": reg["regressed"]}))
     if cov.get("pct") is not None and cov["pct"] < 100:
         gaps.append(gap("counter.coverage",
                          "العدّاد مش على كل الصفحات",
@@ -836,6 +868,7 @@ def main():
             "probe_keys_ignored": ["pv-selftest-20261213", "pv-probe1", "pv-probe2"],
             "key_rule_ar": "المفتاح لازم 3 حروف على الأقل عند الخدمة، فالصفحة الرئيسية بتتسمى pv-home مش pv؛ وأي مسار أقصر من كده بيتسمى home.",
             "coverage": cov,
+            "regressions": reg,
             # محمد، 13 ديسمبر: ممنوع مقارنة رقم النهاردة برقم بكرة قبل ما التغطية توصل 100%،
             # وإلا نبقى بنقيس تحسّن مش موجود: كل صفحة بتتضاف بتزود الرقم من غير ما حد يزور.
             "comparability_ar": "أرقام العدّاد مش مقارنة ببعضها لحد ما التغطية توصل 100%. كل صفحة بتتحول من غير عدّاد لعدّاد بتزوّد الرقم من غير أي زائر جديد.",
@@ -878,6 +911,11 @@ def main():
     if appended:
         print("history: appended reading, %d total" % appended)
     (DATA / "gaps.json").write_text(json.dumps(out, ensure_ascii=False, indent=1), encoding="utf-8")
+    (DATA / "counter-state.json").write_text(
+        json.dumps({"generated_at": out["generated_at"],
+                    "wired": sorted(site.get("counter_wired_urls") or []),
+                    "checked": (site.get("counter_pages") or {}).get("checked")},
+                   ensure_ascii=False, indent=1), encoding="utf-8")
     prev.append({"at": out["generated_at"], "top": top, "gap_count": len(gaps),
                  "trigger": os.environ.get("GITHUB_EVENT_NAME", "local")})
     runs["runs"] = prev[-30:]

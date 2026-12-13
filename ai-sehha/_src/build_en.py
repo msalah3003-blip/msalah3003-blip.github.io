@@ -55,6 +55,7 @@ def shell(fn, title, desc, body, art=None, ar_fn=None):
 {NAV}
 
 {OW}
+<script src="https://msalah3003-blip.github.io/i18n.js" defer></script>
 </body>
 </html>
 '''

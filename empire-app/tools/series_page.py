@@ -138,6 +138,7 @@ def render(series, site_index_html):
 </section>
 </main>
 {footer}
+<script src="https://msalah3003-blip.github.io/i18n.js" defer></script>
 </body>
 </html>
 """
