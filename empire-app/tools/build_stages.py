@@ -315,7 +315,11 @@ def _ad_page(url):
     except Exception:
         return None
     keys = set(re.findall(r"bauval\.org/\d+/([0-9a-f]{32})", html))
+    # 13 Dec: the count used to see Adsterra only, so a page carrying the AdSense loader
+    # read as "no ads at all". A unit is <ins class="adsbygoogle">; the loader alone is not one.
+    ins = len(re.findall(r'<ins[^>]*class="[^"]*adsbygoogle', html))
     return {"units": len(keys), "keys": sorted(keys),
+            "ins_units": ins,
             "atoptions": len(re.findall(r"atOptions\s*=", html)),
             "adsense": bool(re.search(r"pagead2\.googlesyndication|ca-pub-\d+", html))}
 
@@ -325,7 +329,8 @@ def ad_units_on_pages():
     مش من ملف إحصاءات ومش من الصفحة الرئيسية. صفحة القسم نفسها مش داخلة العدّ،
     وكل رقم معروض معاه كام صفحة اتقرأت عشان يبقى معروف مدى القياس."""
     out = {"read_at": iso(NOW), "sections": [], "units": 0, "pages_read": 0,
-           "pages_with_ads": 0, "sections_with_ads": 0, "keys": [], "partial": False}
+           "pages_with_ads": 0, "sections_with_ads": 0, "keys": [], "partial": False,
+           "ins_units": 0, "adsense_pages": 0}
     for slug in AD_SECTIONS:
         base = "https://msalah3003-blip.github.io/%s/" % slug
         files = []
@@ -362,6 +367,8 @@ def ad_units_on_pages():
         out["pages_read"] += len(got)
         out["pages_with_ads"] += len(with_ads)
         out["units"] += units
+        out["ins_units"] += sum(r.get("ins_units", 0) for _, r in got)
+        out["adsense_pages"] += adsense_pages
         if units:
             out["sections_with_ads"] += 1
         for k in keys:
@@ -639,9 +646,13 @@ def main():
                         ad_line))
     else:
         st6_state = "partial"
-        st6_reason = ("%s صفحة منشورة اتقرأت ومفيش فيها وحدة إعلان واحدة. %s"
-                      % (au["pages_read"], ad_line))
-        st6_value = "0 وحدة إعلان على %s صفحة منشورة اتقرأت. %s" % (au["pages_read"], ad_line)
+        st6_reason = ("مفيش وحدة إعلان مركّبة على %s صفحة اتقرأت. "
+                      "اللي موجود على %s منها سكربت أدسنس التلقائي بس، من غير أي وحدة معلنة في الصفحة. "
+                      "هل بيعرض إعلانات فعلًا مش مقروء من هنا، وحالة الحساب مش مقروءة كمان. "
+                      "اللي ناقص مراجعة أدسنس أو قراءة من حساب الإعلان، ومش خطوة على حضرتك."
+                      % (au["pages_read"], au["adsense_pages"]))
+        st6_value = ("0 وحدة إعلان معلنة على %s صفحة. سكربت أدسنس التلقائي على %s منها. "
+                     "حالة الحساب مش مقروءة." % (au["pages_read"], au["adsense_pages"]))
     stages.append({
         "id": 6, "title_ar": "الإعلانات على المواقع والمدونات",
         "done_rule_ar": "إعلان يظهر فعلًا على صفحة عامة، بلا تحويل قسري ولا تحميل ملف، ورقم الدخل مقروء من حساب الإعلان.",
@@ -655,6 +666,8 @@ def main():
                    "pages_with_ads": au["pages_with_ads"],
                    "ad_by_section": au["sections"],
                    "ad_unit_keys": au["keys"],
+                   "adsense_pages": au["adsense_pages"],
+                   "adsense_ins_units": au["ins_units"],
                    "ad_read_at": au.get("read_at")},
         "value_ar": st6_value,
         "done": False})
@@ -689,15 +702,20 @@ def main():
         s["checked_at"] = iso(NOW)
         s["state_basis"] = "live_read" if int(s["id"]) in LIVE_READ else "no_source"
         # 2.6.191: كل بند بيعلن مين اللي واقف في طريقه: user (خطوة على محمد) / external (مراجعة أو رد برّه) / agent.
+        # 13 Dec: "on you" is a claim about a person, so it is declared, never inferred.
+        # A stage that is not live used to fall through to "user", which put an AdSense review
+        # on Mohamed's screen as his step. Declared exceptions win; the default is the agent.
+        BO_BY_STAGE = {6: "external"}
         def _bo(st_obj):
             if str(st_obj.get("state") or "") == "live":
                 return None
+            sid = int(st_obj.get("id") or 0)
+            if sid in BO_BY_STAGE:
+                return BO_BY_STAGE[sid]
             rs = str(st_obj.get("reason_ar") or "")
             if any(k in rs for k in ("مراجع", "قيد", "انتظار", "منتظر", "رد", "جوجل", "المنصة")):
                 return "external"
-            if st_obj.get("state_basis") == "no_source":
-                return "agent"
-            return "user"
+            return "agent"
         s["blocked_on"] = _bo(s)
         s["url"] = (s.get("fields") or {}).get("book_url")
         # 2.6.85: عمر الصف نفسه، لا عمر الملف. read_at = وقت قراءتنا للمصدر،
