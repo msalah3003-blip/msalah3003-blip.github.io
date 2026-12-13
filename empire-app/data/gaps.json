@@ -1,6 +1,6 @@
 {
  "schema": "empire.gaps/1",
- "generated_at": "2026-12-13T03:18:57+02:00",
+ "generated_at": "2026-12-13T04:18:14+02:00",
  "how_ar": "القراءة من الموقع المنشور نفسه (robots + الخرايط + كل صفحة) ومن ملفات البيانات المنشورة، ومقارنتها بطلبات محمد في gapengine/asks.json. مفيش تقديرات.",
  "state": {
   "site": {
@@ -141,10 +141,10 @@
   "articles_published_today": null
  },
  "schedule": {
-  "evaluated_at": "2026-12-13T01:19:04Z",
+  "evaluated_at": "2026-12-13T02:18:20Z",
   "cadence_minutes": 180,
   "grace_minutes": 45,
-  "last_success_at": "2026-12-13T00:54:37Z",
+  "last_success_at": "2026-12-13T01:18:57Z",
   "covered_through": "2026-12-13T03:07:00Z",
   "expected_next_at": "2026-12-13T03:07:00Z",
   "minutes_late_at_write": 0,
@@ -156,9 +156,9 @@
    "proven": false
   },
   "reader_rule_ar": "الملف ده صورة وقت الكتابة. القارئ يقارن الوقت الحالي بـexpected_next_at + grace_minutes. لو عدّى، التشغيل متأخر دلوقتي حتى لو status_at_write مكتوب ok.",
-  "last_trigger": "local",
+  "last_trigger": "push",
   "read_now": {
-   "read_at": "2026-12-13T01:19:04Z",
+   "read_at": "2026-12-13T02:18:20Z",
    "deadline": "2026-12-13T03:52:00Z",
    "minutes_late": 0,
    "missed_slots": 0,
@@ -166,17 +166,17 @@
   }
  },
  "main": {
-  "last_commit_at": "2026-12-13T01:18:16Z",
+  "last_commit_at": "2026-12-13T02:18:02Z",
   "age_minutes": 0,
   "stale": false,
   "threshold_minutes": 90,
   "how_ar": "وقت آخر كوميت على main. لو عدّى 90 دقيقة، كل حاجة ساعية في المشروع واقفة لنفس السبب — مش عشرين سبب."
  },
  "production": {
-  "measured_at": "2026-12-13T01:19:04Z",
-  "articles_24h": 69,
+  "measured_at": "2026-12-13T02:18:21Z",
+  "articles_24h": 68,
   "articles_7d": 376,
-  "videos_24h": 13,
+  "videos_24h": 14,
   "videos_7d": 173,
   "blogs_read": 21,
   "blogs_total": 21,
@@ -227,15 +227,6 @@
     "last": "2026-12-12T23:17:45Z"
    },
    {
-    "name": "architecture-engineer",
-    "read": true,
-    "d24": 9,
-    "d7": 16,
-    "days7": 5,
-    "feed_updated": "2026-12-12T23:18:25Z",
-    "last": "2026-12-12T23:18:25Z"
-   },
-   {
     "name": "sharh-bebasata",
     "read": true,
     "d24": 9,
@@ -243,6 +234,15 @@
     "days7": 6,
     "feed_updated": "2026-12-12T23:19:15Z",
     "last": "2026-12-12T23:19:15Z"
+   },
+   {
+    "name": "architecture-engineer",
+    "read": true,
+    "d24": 8,
+    "d7": 16,
+    "days7": 5,
+    "feed_updated": "2026-12-12T23:18:25Z",
+    "last": "2026-12-12T23:18:25Z"
    },
    {
     "name": "mostaqbal-alalam",
@@ -412,7 +412,7 @@
    {
     "blog": "ghumood-wa-alghaz",
     "last_post": "2026-12-10T15:51:07Z",
-    "quiet_hours": 57.5,
+    "quiet_hours": 58.5,
     "feed_updated": "2026-12-12T16:55:08Z",
     "stamp_ahead_hours": 49.1,
     "stamp_usable": true,
@@ -422,7 +422,7 @@
    {
     "blog": "ummundoexplicado",
     "last_post": "2026-12-12T00:26:04Z",
-    "quiet_hours": 24.9,
+    "quiet_hours": 25.9,
     "feed_updated": "2026-12-12T17:00:33Z",
     "stamp_ahead_hours": 16.6,
     "stamp_usable": true,
@@ -432,7 +432,7 @@
    {
     "blog": "unmundoexplicado",
     "last_post": "2026-12-11T09:27:15Z",
-    "quiet_hours": 39.9,
+    "quiet_hours": 40.9,
     "feed_updated": "2026-12-12T17:01:09Z",
     "stamp_ahead_hours": 31.6,
     "stamp_usable": true,
@@ -442,7 +442,7 @@
    {
     "blog": "lemondeexplique",
     "last_post": "2026-12-11T09:24:32Z",
-    "quiet_hours": 39.9,
+    "quiet_hours": 40.9,
     "feed_updated": "2026-12-12T16:56:21Z",
     "stamp_ahead_hours": 31.5,
     "stamp_usable": true,
@@ -452,7 +452,7 @@
    {
     "blog": "dunyaaciklandi",
     "last_post": "2026-12-11T10:16:45Z",
-    "quiet_hours": 39.0,
+    "quiet_hours": 40.0,
     "feed_updated": "2026-12-12T17:10:47Z",
     "stamp_ahead_hours": 30.9,
     "stamp_usable": true,
@@ -462,7 +462,7 @@
    {
     "blog": "diewelterklaert",
     "last_post": "2026-12-11T10:15:11Z",
-    "quiet_hours": 39.1,
+    "quiet_hours": 40.1,
     "feed_updated": "2026-12-12T17:10:41Z",
     "stamp_ahead_hours": 30.9,
     "stamp_usable": true,
@@ -472,7 +472,7 @@
    {
     "blog": "ilmondospiegato",
     "last_post": "2026-12-11T11:43:45Z",
-    "quiet_hours": 37.6,
+    "quiet_hours": 38.6,
     "feed_updated": "2026-12-12T21:01:04Z",
     "stamp_ahead_hours": 33.3,
     "stamp_usable": true,
@@ -482,7 +482,7 @@
    {
     "blog": "sekainosetsumei",
     "last_post": "2026-12-12T00:35:48Z",
-    "quiet_hours": 24.7,
+    "quiet_hours": 25.7,
     "feed_updated": "2026-12-12T16:57:35Z",
     "stamp_ahead_hours": 16.4,
     "stamp_usable": true,
@@ -492,12 +492,12 @@
   ],
   "by_channel": [
    {
-    "name": "علوم بسيطة",
-    "d24": 3,
+    "name": "مستقبل العالم",
+    "d24": 4,
     "d7": 15
    },
    {
-    "name": "مستقبل العالم",
+    "name": "علوم بسيطة",
     "d24": 3,
     "d7": 15
    },
@@ -618,7 +618,7 @@
     "id": "ghumood-wa-alghaz",
     "quiet_days": 3.1,
     "last": "2026-12-10",
-    "cost": 9.2,
+    "cost": 9.3,
     "why_ar": "آخر مقال 2026-12-10، المدونة ساكتة 3.1 يوم",
     "rank": 2
    },
@@ -648,7 +648,7 @@
     "id": "https://msalah3003-blip.github.io/simple-explainers/sitemap.xml",
     "quiet_days": 3.1,
     "last": "2026-12-10",
-    "cost": 4.4,
+    "cost": 4.5,
     "why_ar": "آخر صفحة 2026-12-10، الموقع ساكت 3.1 يوم، عليه 9 صفحة",
     "rank": 5
    }
@@ -1031,7 +1031,7 @@
  "act_gate": {
   "needed": 3,
   "consecutive_identical": 5,
-  "span_hours": 4.5,
+  "span_hours": 5.5,
   "min_span_hours": 6,
   "act_allowed": false,
   "compared": "top 10 gap ids",
