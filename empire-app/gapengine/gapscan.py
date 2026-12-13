@@ -304,6 +304,24 @@ def counter_regressions(site):
             "why_ar": "صفحات كان فيها العدّاد ومساحته. دي مش نقص تغطية، دي بناء مسح السطر."}
 
 
+def standing_orders():
+    """The rules that govern the work, read from the file that holds them.
+
+    Published with every scan so a reader sees them without asking, and so a rule
+    that disappears from the file disappears here too instead of living in memory.
+    """
+    path = DATA / "standing-orders.md"
+    try:
+        text = path.read_text(encoding="utf-8")
+    except OSError:
+        return {"count": None, "path": "empire-app/data/standing-orders.md",
+                "why_ar": "ملف الأوامر الدائمة مش موجود، فمفيش قاعدة مقروءة."}
+    heads = [ln.strip("# ").strip() for ln in text.splitlines() if ln.startswith("## ")]
+    return {"count": len(heads), "titles_ar": heads,
+            "path": "empire-app/data/standing-orders.md",
+            "what_ar": "القواعد اللي بتحكم الشغل، بنصها ومصدرها، في الملف ده. أي دورة بتقراها من الملف مش من الذاكرة."}
+
+
 def counter_coverage(site):
     """The counter's real reach, taken from the crawl that already ran.
 
@@ -852,6 +870,7 @@ def main():
         "dormancy": {"count": len(dorm), "items": dorm,
                      "what_ar": "عدد الأصول النايمة: قناة أو مدونة أو موقع ساكت أكتر من 3 أيام (القنوات 7). الرقم ده اللي المفروض ينزل.",
                      "instruments_stale": dorm_instruments},
+        "standing_orders": standing_orders(),
         "constraints": CONSTRAINTS,
         "asks_total": len(asks.get("asks", [])),
         "gap_count": len(gaps),

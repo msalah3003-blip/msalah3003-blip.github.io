@@ -1,23 +1,6 @@
 {
  "runs": [
   {
-   "at": "2026-12-12T22:29:53+02:00",
-   "top": [
-    "ask.no_instrument:ask:audience-daily",
-    "ask.no_instrument:ask:google-index",
-    "ask.no_instrument:ask:adsense-daily",
-    "ask.no_instrument:ask:multi-language",
-    "ask.no_instrument:ask:subscribers",
-    "yt.channel_empty:UCAnz74k5qQjq9Uk3O66waTA",
-    "ask.no_instrument:ask:app-dynamic",
-    "ask.no_instrument:ask:tiktok-auto",
-    "sync.video_without_page:videos_vs_pages",
-    "ask.no_instrument:ask:blogs-quality"
-   ],
-   "gap_count": 22,
-   "trigger": "local"
-  },
-  {
    "at": "2026-12-12T22:50:05+02:00",
    "top": [
     "ask.no_instrument:ask:audience-daily",
@@ -509,12 +492,29 @@
    ],
    "gap_count": 22,
    "trigger": "local"
+  },
+  {
+   "at": "2026-12-13T09:36:05+02:00",
+   "top": [
+    "ask.no_instrument:ask:audience-daily",
+    "ask.no_instrument:ask:google-index",
+    "ask.no_instrument:ask:adsense-daily",
+    "ask.no_instrument:ask:multi-language",
+    "ask.no_instrument:ask:subscribers",
+    "yt.channel_empty:UCAnz74k5qQjq9Uk3O66waTA",
+    "ask.no_instrument:ask:app-dynamic",
+    "ask.no_instrument:ask:tiktok-auto",
+    "sync.video_without_page:videos_vs_pages",
+    "counter.coverage:counter_coverage"
+   ],
+   "gap_count": 22,
+   "trigger": "local"
   }
  ],
  "act_gate": {
   "needed": 3,
   "consecutive_identical": 2,
-  "span_hours": 0.4,
+  "span_hours": 1.1,
   "min_span_hours": 24,
   "act_allowed": null,
   "gate_state_ar": "مقفولة لحد ما الليستة تفضل متطابقة على يوم كامل، مش على شوية ساعات",
@@ -522,10 +522,10 @@
   "why_ar": "البوابة بتتفتح لما نفس أول عشر فجوات تطلع متطابقة 3 مرات متتالية ويفصل بينهم 24 ساعة، عشان التشابه في نفس الدقيقة مش دليل إن الليستة صح."
  },
  "schedule": {
-  "evaluated_at": "2026-12-13T06:51:50Z",
+  "evaluated_at": "2026-12-13T07:36:11Z",
   "cadence_minutes": 180,
   "grace_minutes": 45,
-  "last_success_at": "2026-12-13T06:27:14Z",
+  "last_success_at": "2026-12-13T06:51:44Z",
   "covered_through": "2026-12-13T09:07:00Z",
   "expected_next_at": "2026-12-13T09:07:00Z",
   "minutes_late_at_write": 0,
@@ -539,7 +539,7 @@
   "reader_rule_ar": "الملف ده صورة وقت الكتابة. القارئ يقارن الوقت الحالي بـexpected_next_at + grace_minutes. لو عدّى، التشغيل متأخر دلوقتي حتى لو status_at_write مكتوب ok.",
   "last_trigger": "local",
   "read_now": {
-   "read_at": "2026-12-13T06:51:50Z",
+   "read_at": "2026-12-13T07:36:11Z",
    "deadline": "2026-12-13T09:52:00Z",
    "minutes_late": 0,
    "missed_slots": 0,
