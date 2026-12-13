@@ -198,3 +198,30 @@ if bad:
     sys.exit(1)
 print("all four artifacts exist, parse, and carry a stamp no older than the payload")
 PY
+
+# --- the input-side assertion -------------------------------------------------------------------------
+# The four artifacts can be internally perfect and still be built from the wrong payload. On 2026-12-13 a
+# green run did exactly that: the push was rejected, the commit step reset onto the hub head, the reset
+# reverted data/trends/latest.json to the previous payload, and this script then built every artifact from
+# it while .engine/data/latest.json still held the fresh one. The output-side check above passed correctly,
+# because the artifacts did match the payload they were built from. Only this comparison sees the mistake.
+ENGINE_PAYLOAD="${ENGINE_PAYLOAD-.engine/data/latest.json}"
+python3 - "$DATA/latest.json" "$ENGINE_PAYLOAD" <<'PY'
+import json, os, sys
+built_from, engine_path = sys.argv[1], sys.argv[2]
+if not engine_path:
+    print("input check skipped: ENGINE_PAYLOAD is empty, so there is no engine payload to compare against")
+    raise SystemExit(0)
+if not os.path.exists(engine_path):
+    print("::error::input check cannot run: no engine payload at %s. A build whose input cannot be "
+          "traced to the engine's own output is not a build." % engine_path)
+    raise SystemExit(1)
+built = json.load(open(built_from)).get("generated_at")
+engine = json.load(open(engine_path)).get("generated_at")
+if built != engine:
+    print("::error::the build used the wrong payload: it built from %s (%s) while the engine produced %s "
+          "(%s). A rejected push must republish from the engine payload before rebuilding, never rebuild "
+          "from the hub's copy." % (built_from, built, engine_path, engine))
+    raise SystemExit(1)
+print("input ok: the build used the payload the engine produced (%s)" % engine)
+PY
