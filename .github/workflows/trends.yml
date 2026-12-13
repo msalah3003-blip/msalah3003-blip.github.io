@@ -73,22 +73,39 @@ jobs:
       - name: Is the published feed older than the freshness window?
         id: age
         run: |
-          python3 - "${{ github.sha }}" <<'PY'
-          import datetime, json, os, sys, urllib.request
+          python3 - <<'PY'
+          import datetime, json, os, urllib.request
           WINDOW = float(os.environ.get("FRESH_MINUTES") or 30)
-          sha = sys.argv[1]
-          url = ("https://raw.githubusercontent.com/msalah3003-blip/msalah3003-blip.github.io/"
-                 "%s/data/trends/latest.json" % sha)
+          # Read the feed on main, not the one at the pushed commit. A run that waited for the lock starts
+          # minutes after its push, and by then main may already carry a newer payload: reading the pushed
+          # commit told run 49050556981 the feed was 35.6 minutes old when main held one 14 minutes old,
+          # so it ran a pass the gate should have skipped. The API is used rather than raw.githubusercontent
+          # because the CDN can serve a file minutes old, and a stale read here costs a whole run.
+          token = os.environ.get("GITHUB_TOKEN") or os.environ.get("GH_TOKEN") or ""
+          url = ("https://api.github.com/repos/msalah3003-blip/msalah3003-blip.github.io/"
+                 "contents/data/trends/latest.json?ref=main")
           stamp, age = None, None
           try:
-              stamp = json.load(urllib.request.urlopen(url, timeout=20)).get("generated_at")
+              req = urllib.request.Request(url, headers={"Authorization": "Bearer %s" % token,
+                                                         "Accept": "application/vnd.github.raw"})
+              stamp = json.load(urllib.request.urlopen(req, timeout=20)).get("generated_at")
               t = datetime.datetime.fromisoformat(str(stamp).replace("Z", "+00:00"))
               if t.tzinfo is None:
                   t = t.replace(tzinfo=datetime.timezone.utc)
               age = (datetime.datetime.now(datetime.timezone.utc) - t).total_seconds() / 60.0
           except Exception as exc:
-              print("cannot read the published feed (%s: %s); treating it as stale and running"
-                    % (type(exc).__name__, exc))
+              print("cannot read the published feed through the API (%s: %s); trying raw" % (type(exc).__name__, exc))
+              try:
+                  stamp = json.load(urllib.request.urlopen(
+                      "https://raw.githubusercontent.com/msalah3003-blip/msalah3003-blip.github.io/"
+                      "main/data/trends/latest.json", timeout=20)).get("generated_at")
+                  t = datetime.datetime.fromisoformat(str(stamp).replace("Z", "+00:00"))
+                  if t.tzinfo is None:
+                      t = t.replace(tzinfo=datetime.timezone.utc)
+                  age = (datetime.datetime.now(datetime.timezone.utc) - t).total_seconds() / 60.0
+              except Exception as exc2:
+                  print("cannot read the published feed at all (%s); treating it as stale and running"
+                        % type(exc2).__name__)
           go = "true" if age is None or age >= WINDOW else "false"
           print("feed generated_at=%s age=%s min, window %.0f min, go=%s"
                 % (stamp, ("%.1f" % age) if age is not None else "unknown", WINDOW, go))
@@ -99,7 +116,7 @@ jobs:
               if summary:
                   with open(summary, "a") as f:
                       f.write("### Push skipped: the published feed is fresh\n\n"
-                              "The feed is %.1f minutes old, inside the %.0f-minute window, so this push "
+                              "The feed on main is %.1f minutes old, inside the %.0f-minute window, so this push "
                               "did not start a run. That is the design and not a fault: the next push that "
                               "arrives after the feed passes %.0f minutes will run, and so will the hourly "
                               "cron and any dispatch.\n" % (age, WINDOW, WINDOW))
