@@ -1,6 +1,6 @@
 {
  "schema": "empire.ops-log/1",
- "generated_at": "2026-12-13T17:46:56+02:00",
+ "generated_at": "2026-12-13T19:11:00+02:00",
  "writer": "empire-app/tools/build_ops_log.py",
  "sources": {
   "git": {
@@ -12,40 +12,40 @@
    "detail_ar": "6 workflow، آخر تشغيل لكل واحد",
    "runs": {
     "Deploy to GitHub Pages": {
-     "at": "2026-12-13T17:46:51Z",
+     "at": "2026-12-13T19:10:46Z",
      "conclusion": null,
      "event": "workflow_run",
-     "html_url": "https://github.com/msalah3003-blip/msalah3003-blip.github.io/actions/runs/49142535888"
+     "html_url": "https://github.com/msalah3003-blip/msalah3003-blip.github.io/actions/runs/49151513073"
     },
     "trends": {
-     "at": "2026-12-13T17:46:15Z",
+     "at": "2026-12-13T19:10:44Z",
      "conclusion": "success",
      "event": "workflow_run",
-     "html_url": "https://github.com/msalah3003-blip/msalah3003-blip.github.io/actions/runs/49142515408"
-    },
-    "site registry": {
-     "at": "2026-12-13T17:46:04Z",
-     "conclusion": "success",
-     "event": "push",
-     "html_url": "https://github.com/msalah3003-blip/msalah3003-blip.github.io/actions/runs/49142489669"
-    },
-    "publishing": {
-     "at": "2026-12-13T17:45:55Z",
-     "conclusion": null,
-     "event": "push",
-     "html_url": "https://github.com/msalah3003-blip/msalah3003-blip.github.io/actions/runs/49142489574"
-    },
-    "gap scan": {
-     "at": "2026-12-13T17:46:21Z",
-     "conclusion": "success",
-     "event": "push",
-     "html_url": "https://github.com/msalah3003-blip/msalah3003-blip.github.io/actions/runs/49142489560"
+     "html_url": "https://github.com/msalah3003-blip/msalah3003-blip.github.io/actions/runs/49151498899"
     },
     "status": {
-     "at": "2026-12-13T17:24:29Z",
+     "at": "2026-12-13T19:10:35Z",
      "conclusion": "success",
      "event": "push",
-     "html_url": "https://github.com/msalah3003-blip/msalah3003-blip.github.io/actions/runs/49140193933"
+     "html_url": "https://github.com/msalah3003-blip/msalah3003-blip.github.io/actions/runs/49151468252"
+    },
+    "gap scan": {
+     "at": "2026-12-13T19:10:46Z",
+     "conclusion": "success",
+     "event": "push",
+     "html_url": "https://github.com/msalah3003-blip/msalah3003-blip.github.io/actions/runs/49151468203"
+    },
+    "publishing": {
+     "at": "2026-12-13T19:10:25Z",
+     "conclusion": null,
+     "event": "push",
+     "html_url": "https://github.com/msalah3003-blip/msalah3003-blip.github.io/actions/runs/49151468200"
+    },
+    "site registry": {
+     "at": "2026-12-13T19:10:36Z",
+     "conclusion": "success",
+     "event": "push",
+     "html_url": "https://github.com/msalah3003-blip/msalah3003-blip.github.io/actions/runs/49151468136"
     }
    }
   },
@@ -59,8 +59,8 @@
   }
  },
  "counts": {
-  "ok": 28,
-  "stale": 0,
+  "ok": 23,
+  "stale": 5,
   "no_writer": 0,
   "missing": 2,
   "not_measured": 0,
@@ -79,7 +79,7 @@
    "window_hours": null,
    "last_commit_at": "2026-12-13T16:26:50+02:00",
    "last_commit_sha": "bd2fee14",
-   "age_hours": 3.3,
+   "age_hours": 4.7,
    "state": "missing",
    "reason_ar": "الشاشة بتطلب المسار ده ومفيش ملف منشور عليه، فالرقم اللي بتعرضه مش من ملف"
   },
@@ -90,9 +90,64 @@
    "window_hours": 28,
    "last_commit_at": "2026-12-13T16:26:50+02:00",
    "last_commit_sha": "bd2fee14",
-   "age_hours": 3.3,
+   "age_hours": 4.7,
    "state": "missing",
    "reason_ar": "الشاشة بتطلب المسار ده ومفيش ملف منشور عليه، فالرقم اللي بتعرضه مش من ملف"
+  },
+  {
+   "file": "empire-app/data/channel-stats.json",
+   "writer": "خط التطبيق (قراءة يوتيوب كل ساعة)",
+   "in_writers_md": true,
+   "window_hours": 3,
+   "last_commit_at": "2026-12-13T16:47:08+02:00",
+   "last_commit_sha": "dc67997e",
+   "age_hours": 4.4,
+   "state": "stale",
+   "reason_ar": "آخر كتابة 4.4 ساعة، والنافذة 3 ساعة"
+  },
+  {
+   "file": "empire-app/data/channels-registry.json",
+   "writer": "خط التطبيق (فحص حياة القنوات كل ساعة)",
+   "in_writers_md": true,
+   "window_hours": 3,
+   "last_commit_at": "2026-12-13T16:44:49+02:00",
+   "last_commit_sha": "b68553ba",
+   "age_hours": 4.4,
+   "state": "stale",
+   "reason_ar": "آخر كتابة 4.4 ساعة، والنافذة 3 ساعة"
+  },
+  {
+   "file": "empire-app/data/property-publications.json",
+   "writer": "خط التطبيق (قراءة فيدات بلوجر العامة كل ساعة)",
+   "in_writers_md": true,
+   "window_hours": 3,
+   "last_commit_at": "2026-12-13T16:44:49+02:00",
+   "last_commit_sha": "b68553ba",
+   "age_hours": 4.4,
+   "state": "stale",
+   "reason_ar": "آخر كتابة 4.4 ساعة، والنافذة 3 ساعة"
+  },
+  {
+   "file": "empire-app/status/plan2.json",
+   "writer": "خط التطبيق (بناء كل ساعة)",
+   "in_writers_md": true,
+   "window_hours": 3,
+   "last_commit_at": "2026-12-13T16:44:49+02:00",
+   "last_commit_sha": "b68553ba",
+   "age_hours": 4.4,
+   "state": "stale",
+   "reason_ar": "آخر كتابة 4.4 ساعة، والنافذة 3 ساعة"
+  },
+  {
+   "file": "empire-app/status/stages.json",
+   "writer": "خط التطبيق — السوشيال من `/status` بتاع الناشر، والمقالات من `data/posts/feed.json`",
+   "in_writers_md": true,
+   "window_hours": 3,
+   "last_commit_at": "2026-12-13T16:44:49+02:00",
+   "last_commit_sha": "b68553ba",
+   "age_hours": 4.4,
+   "state": "stale",
+   "reason_ar": "آخر كتابة 4.4 ساعة، والنافذة 3 ساعة"
   },
   {
    "file": "empire-app/status/register.json",
@@ -101,7 +156,7 @@
    "window_hours": 28,
    "last_commit_at": "2026-12-13T16:44:49+02:00",
    "last_commit_sha": "b68553ba",
-   "age_hours": 3.0,
+   "age_hours": 4.4,
    "state": "external",
    "reason_ar": "بيتغذى من برّه الريبو؛ build_compliance.py بيقراه كمدخل بس — آخر تحديث 2026-12-13"
   },
@@ -112,7 +167,7 @@
    "window_hours": 28,
    "last_commit_at": "2026-12-13T16:44:49+02:00",
    "last_commit_sha": "b68553ba",
-   "age_hours": 3.0,
+   "age_hours": 4.4,
    "state": "stopped_by_order",
    "reason_ar": "موقوف بأمر — ممنوع يتلمس من غير أمر صريح"
   },
@@ -123,7 +178,7 @@
    "window_hours": 28,
    "last_commit_at": "2026-12-13T16:44:49+02:00",
    "last_commit_sha": "b68553ba",
-   "age_hours": 3.0,
+   "age_hours": 4.4,
    "state": "event_driven",
    "reason_ar": "بيتحدث لما منتج أو سعر يتغير — حدث، مش ساعة"
   },
@@ -132,44 +187,44 @@
    "writer": "خط النشر (وركفلو `publishing.yml` على كل push، من فيدات بلوجر العامة)",
    "in_writers_md": true,
    "window_hours": 6,
-   "last_commit_at": "2026-12-13T17:10:59Z",
-   "last_commit_sha": "c298f609",
-   "age_hours": 0.6,
+   "last_commit_at": "2026-12-13T17:46:58Z",
+   "last_commit_sha": "ff4035b9",
+   "age_hours": 1.4,
    "state": "ok",
-   "reason_ar": "آخر كتابة 0.6 ساعة، والنافذة 6 ساعة"
+   "reason_ar": "آخر كتابة 1.4 ساعة، والنافذة 6 ساعة"
   },
   {
    "file": "data/posts/today.json",
    "writer": "خط النشر (وركفلو `publishing.yml` على كل push، من فيدات بلوجر العامة)",
    "in_writers_md": true,
    "window_hours": 6,
-   "last_commit_at": "2026-12-13T17:10:59Z",
-   "last_commit_sha": "c298f609",
-   "age_hours": 0.6,
+   "last_commit_at": "2026-12-13T17:46:58Z",
+   "last_commit_sha": "ff4035b9",
+   "age_hours": 1.4,
    "state": "ok",
-   "reason_ar": "آخر كتابة 0.6 ساعة، والنافذة 6 ساعة"
+   "reason_ar": "آخر كتابة 1.4 ساعة، والنافذة 6 ساعة"
   },
   {
    "file": "data/production-line.json",
    "writer": "خط النشر (وركفلو `publishing.yml` على كل push، من فيدات بلوجر العامة)",
    "in_writers_md": true,
    "window_hours": 6,
-   "last_commit_at": "2026-12-13T17:10:59Z",
-   "last_commit_sha": "c298f609",
-   "age_hours": 0.6,
+   "last_commit_at": "2026-12-13T17:46:58Z",
+   "last_commit_sha": "ff4035b9",
+   "age_hours": 1.4,
    "state": "ok",
-   "reason_ar": "آخر كتابة 0.6 ساعة، والنافذة 6 ساعة"
+   "reason_ar": "آخر كتابة 1.4 ساعة، والنافذة 6 ساعة"
   },
   {
    "file": "data/published.json",
    "writer": "خط المحتوى (`empire-app/tools/trend-app.py` و`trends-build.sh`)",
    "in_writers_md": true,
    "window_hours": 28,
-   "last_commit_at": "2026-12-13T17:10:59Z",
-   "last_commit_sha": "c298f609",
-   "age_hours": 0.6,
+   "last_commit_at": "2026-12-13T17:46:58Z",
+   "last_commit_sha": "ff4035b9",
+   "age_hours": 1.4,
    "state": "ok",
-   "reason_ar": "آخر كتابة 0.6 ساعة، والنافذة 28 ساعة"
+   "reason_ar": "آخر كتابة 1.4 ساعة، والنافذة 28 ساعة"
   },
   {
    "file": "data/trends/audience_map.json",
@@ -178,9 +233,9 @@
    "window_hours": 28,
    "last_commit_at": "2026-12-12T18:28:13+02:00",
    "last_commit_sha": "4d3274f0",
-   "age_hours": 25.3,
+   "age_hours": 26.7,
    "state": "ok",
-   "reason_ar": "آخر كتابة 25.3 ساعة، والنافذة 28 ساعة"
+   "reason_ar": "آخر كتابة 26.7 ساعة، والنافذة 28 ساعة"
   },
   {
    "file": "data/trends/demand_list.json",
@@ -189,9 +244,9 @@
    "window_hours": 28,
    "last_commit_at": "2026-12-12T18:28:13+02:00",
    "last_commit_sha": "4d3274f0",
-   "age_hours": 25.3,
+   "age_hours": 26.7,
    "state": "ok",
-   "reason_ar": "آخر كتابة 25.3 ساعة، والنافذة 28 ساعة"
+   "reason_ar": "آخر كتابة 26.7 ساعة، والنافذة 28 ساعة"
   },
   {
    "file": "data/trends/latest.json",
@@ -200,20 +255,20 @@
    "window_hours": 28,
    "last_commit_at": "2026-12-13T17:43:57Z",
    "last_commit_sha": "cffb0b50",
-   "age_hours": 0.0,
+   "age_hours": 1.5,
    "state": "ok",
-   "reason_ar": "آخر كتابة 0.0 ساعة، والنافذة 28 ساعة"
+   "reason_ar": "آخر كتابة 1.5 ساعة، والنافذة 28 ساعة"
   },
   {
    "file": "empire-app/data/articles.json",
    "writer": "خط النشر (`tools/build_articles_ledger.py`، من خرائط الموقع)",
    "in_writers_md": true,
    "window_hours": 28,
-   "last_commit_at": "2026-12-13T17:10:59Z",
-   "last_commit_sha": "c298f609",
-   "age_hours": 0.6,
+   "last_commit_at": "2026-12-13T17:46:58Z",
+   "last_commit_sha": "ff4035b9",
+   "age_hours": 1.4,
    "state": "ok",
-   "reason_ar": "آخر كتابة 0.6 ساعة، والنافذة 28 ساعة"
+   "reason_ar": "آخر كتابة 1.4 ساعة، والنافذة 28 ساعة"
   },
   {
    "file": "empire-app/data/channel-stats-history.json",
@@ -222,31 +277,9 @@
    "window_hours": 6,
    "last_commit_at": "2026-12-13T16:46:43+02:00",
    "last_commit_sha": "a23a8ebb",
-   "age_hours": 3.0,
+   "age_hours": 4.4,
    "state": "ok",
-   "reason_ar": "آخر كتابة 3.0 ساعة، والنافذة 6 ساعة"
-  },
-  {
-   "file": "empire-app/data/channel-stats.json",
-   "writer": "خط التطبيق (قراءة يوتيوب كل ساعة)",
-   "in_writers_md": true,
-   "window_hours": 3,
-   "last_commit_at": "2026-12-13T16:47:08+02:00",
-   "last_commit_sha": "dc67997e",
-   "age_hours": 3.0,
-   "state": "ok",
-   "reason_ar": "آخر كتابة 3.0 ساعة، والنافذة 3 ساعة"
-  },
-  {
-   "file": "empire-app/data/channels-registry.json",
-   "writer": "خط التطبيق (فحص حياة القنوات كل ساعة)",
-   "in_writers_md": true,
-   "window_hours": 3,
-   "last_commit_at": "2026-12-13T16:44:49+02:00",
-   "last_commit_sha": "b68553ba",
-   "age_hours": 3.0,
-   "state": "ok",
-   "reason_ar": "آخر كتابة 3.0 ساعة، والنافذة 3 ساعة"
+   "reason_ar": "آخر كتابة 4.4 ساعة، والنافذة 6 ساعة"
   },
   {
    "file": "empire-app/data/compliance.json",
@@ -255,9 +288,9 @@
    "window_hours": 168,
    "last_commit_at": "2026-12-13T17:27:41+02:00",
    "last_commit_sha": "b2bf9185",
-   "age_hours": 2.3,
+   "age_hours": 3.7,
    "state": "ok",
-   "reason_ar": "آخر كتابة 2.3 ساعة، والنافذة 168 ساعة"
+   "reason_ar": "آخر كتابة 3.7 ساعة، والنافذة 168 ساعة"
   },
   {
    "file": "empire-app/data/display-shape.json",
@@ -266,9 +299,9 @@
    "window_hours": null,
    "last_commit_at": "2026-12-13T16:44:49+02:00",
    "last_commit_sha": "b68553ba",
-   "age_hours": 3.0,
+   "age_hours": 4.4,
    "state": "ok",
-   "reason_ar": "مكتوب بإيد، آخر تعديل 3.0 ساعة — مفيش نافذة تجديد عليه"
+   "reason_ar": "مكتوب بإيد، آخر تعديل 4.4 ساعة — مفيش نافذة تجديد عليه"
   },
   {
    "file": "empire-app/data/evolution.json",
@@ -277,17 +310,17 @@
    "window_hours": 12,
    "last_commit_at": "2026-12-13T16:44:49+02:00",
    "last_commit_sha": "b68553ba",
-   "age_hours": 3.0,
+   "age_hours": 4.4,
    "state": "ok",
-   "reason_ar": "آخر كتابة 3.0 ساعة، والنافذة 12 ساعة"
+   "reason_ar": "آخر كتابة 4.4 ساعة، والنافذة 12 ساعة"
   },
   {
    "file": "empire-app/data/gap-runs.json",
    "writer": "محرك الفجوات (gapscan)",
    "in_writers_md": true,
    "window_hours": 12,
-   "last_commit_at": "2026-12-13T17:46:17Z",
-   "last_commit_sha": "41b35479",
+   "last_commit_at": "2026-12-13T19:10:42Z",
+   "last_commit_sha": "b0b2eedb",
    "age_hours": 0.0,
    "state": "ok",
    "reason_ar": "آخر كتابة 0.0 ساعة، والنافذة 12 ساعة"
@@ -297,8 +330,8 @@
    "writer": "محرك الفجوات (gapscan)",
    "in_writers_md": true,
    "window_hours": 12,
-   "last_commit_at": "2026-12-13T17:46:17Z",
-   "last_commit_sha": "41b35479",
+   "last_commit_at": "2026-12-13T19:10:42Z",
+   "last_commit_sha": "b0b2eedb",
    "age_hours": 0.0,
    "state": "ok",
    "reason_ar": "آخر كتابة 0.0 ساعة، والنافذة 12 ساعة"
@@ -310,9 +343,9 @@
    "window_hours": 30,
    "last_commit_at": "2026-12-13T16:44:49+02:00",
    "last_commit_sha": "b68553ba",
-   "age_hours": 3.0,
+   "age_hours": 4.4,
    "state": "ok",
-   "reason_ar": "آخر كتابة 3.0 ساعة، والنافذة 30 ساعة"
+   "reason_ar": "آخر كتابة 4.4 ساعة، والنافذة 30 ساعة"
   },
   {
    "file": "empire-app/data/plan-83498b2b.json",
@@ -321,31 +354,20 @@
    "window_hours": null,
    "last_commit_at": "2026-12-13T16:44:49+02:00",
    "last_commit_sha": "b68553ba",
-   "age_hours": 3.0,
+   "age_hours": 4.4,
    "state": "ok",
-   "reason_ar": "مكتوب بإيد، آخر تعديل 3.0 ساعة — مفيش نافذة تجديد عليه"
-  },
-  {
-   "file": "empire-app/data/property-publications.json",
-   "writer": "خط التطبيق (قراءة فيدات بلوجر العامة كل ساعة)",
-   "in_writers_md": true,
-   "window_hours": 3,
-   "last_commit_at": "2026-12-13T16:44:49+02:00",
-   "last_commit_sha": "b68553ba",
-   "age_hours": 3.0,
-   "state": "ok",
-   "reason_ar": "آخر كتابة 3.0 ساعة، والنافذة 3 ساعة"
+   "reason_ar": "مكتوب بإيد، آخر تعديل 4.4 ساعة — مفيش نافذة تجديد عليه"
   },
   {
    "file": "empire-app/data/quality-gate.json",
    "writer": "خط النشر (`empire-app/tools/build_quality_gate.py`) — فحوص حقيقية بس: الفحوص الذاتية للبوابة، سينتاكس الشاشات، علامات التسريب، القيم القديمة، والريبو مقابل شجرة البناء. الفحص اللي مش بيشتغل بيتكتب `not_running` وليه، مش `pass`",
    "in_writers_md": true,
    "window_hours": 6,
-   "last_commit_at": "2026-12-13T17:10:59Z",
-   "last_commit_sha": "c298f609",
-   "age_hours": 0.6,
+   "last_commit_at": "2026-12-13T17:46:58Z",
+   "last_commit_sha": "ff4035b9",
+   "age_hours": 1.4,
    "state": "ok",
-   "reason_ar": "آخر كتابة 0.6 ساعة، والنافذة 6 ساعة"
+   "reason_ar": "آخر كتابة 1.4 ساعة، والنافذة 6 ساعة"
   },
   {
    "file": "empire-app/data/trends.json",
@@ -354,9 +376,9 @@
    "window_hours": 28,
    "last_commit_at": "2026-12-13T17:43:57Z",
    "last_commit_sha": "cffb0b50",
-   "age_hours": 0.0,
+   "age_hours": 1.5,
    "state": "ok",
-   "reason_ar": "آخر كتابة 0.0 ساعة، والنافذة 28 ساعة"
+   "reason_ar": "آخر كتابة 1.5 ساعة، والنافذة 28 ساعة"
   },
   {
    "file": "empire-app/data/trends/production.json",
@@ -365,9 +387,9 @@
    "window_hours": 28,
    "last_commit_at": "2026-12-13T17:43:57Z",
    "last_commit_sha": "cffb0b50",
-   "age_hours": 0.0,
+   "age_hours": 1.5,
    "state": "ok",
-   "reason_ar": "آخر كتابة 0.0 ساعة، والنافذة 28 ساعة"
+   "reason_ar": "آخر كتابة 1.5 ساعة، والنافذة 28 ساعة"
   },
   {
    "file": "empire-app/latest.json",
@@ -376,9 +398,9 @@
    "window_hours": null,
    "last_commit_at": "2026-12-13T16:44:49+02:00",
    "last_commit_sha": "b68553ba",
-   "age_hours": 3.0,
+   "age_hours": 4.4,
    "state": "ok",
-   "reason_ar": "مكتوب بإيد، آخر تعديل 3.0 ساعة — مفيش نافذة تجديد عليه"
+   "reason_ar": "مكتوب بإيد، آخر تعديل 4.4 ساعة — مفيش نافذة تجديد عليه"
   },
   {
    "file": "empire-app/status/dev-plan.json",
@@ -387,31 +409,9 @@
    "window_hours": null,
    "last_commit_at": "2026-12-13T16:44:49+02:00",
    "last_commit_sha": "b68553ba",
-   "age_hours": 3.0,
+   "age_hours": 4.4,
    "state": "ok",
-   "reason_ar": "مكتوب بإيد، آخر تعديل 3.0 ساعة — مفيش نافذة تجديد عليه"
-  },
-  {
-   "file": "empire-app/status/plan2.json",
-   "writer": "خط التطبيق (بناء كل ساعة)",
-   "in_writers_md": true,
-   "window_hours": 3,
-   "last_commit_at": "2026-12-13T16:44:49+02:00",
-   "last_commit_sha": "b68553ba",
-   "age_hours": 3.0,
-   "state": "ok",
-   "reason_ar": "آخر كتابة 3.0 ساعة، والنافذة 3 ساعة"
-  },
-  {
-   "file": "empire-app/status/stages.json",
-   "writer": "خط التطبيق — السوشيال من `/status` بتاع الناشر، والمقالات من `data/posts/feed.json`",
-   "in_writers_md": true,
-   "window_hours": 3,
-   "last_commit_at": "2026-12-13T16:44:49+02:00",
-   "last_commit_sha": "b68553ba",
-   "age_hours": 3.0,
-   "state": "ok",
-   "reason_ar": "آخر كتابة 3.0 ساعة، والنافذة 3 ساعة"
+   "reason_ar": "مكتوب بإيد، آخر تعديل 4.4 ساعة — مفيش نافذة تجديد عليه"
   },
   {
    "file": "empire-app/villa/outputs.json",
@@ -420,9 +420,9 @@
    "window_hours": null,
    "last_commit_at": "2026-12-12T08:41:30+02:00",
    "last_commit_sha": "7bdbd65e",
-   "age_hours": 35.1,
+   "age_hours": 36.5,
    "state": "ok",
-   "reason_ar": "مكتوب بإيد، آخر تعديل 35.1 ساعة — مفيش نافذة تجديد عليه"
+   "reason_ar": "مكتوب بإيد، آخر تعديل 36.5 ساعة — مفيش نافذة تجديد عليه"
   },
   {
    "file": "empire-app/villa/refs.json",
@@ -431,9 +431,9 @@
    "window_hours": null,
    "last_commit_at": "2026-12-12T14:32:26+02:00",
    "last_commit_sha": "15d2d68a",
-   "age_hours": 29.2,
+   "age_hours": 30.6,
    "state": "ok",
-   "reason_ar": "مكتوب بإيد، آخر تعديل 29.2 ساعة — مفيش نافذة تجديد عليه"
+   "reason_ar": "مكتوب بإيد، آخر تعديل 30.6 ساعة — مفيش نافذة تجديد عليه"
   }
  ]
 }
