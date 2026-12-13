@@ -48,6 +48,11 @@ PUB = "/home/sandbox/site/empire-app/data/compliance.json"
 CARRY_ENABLED = False
 CARRY = None
 EXCLUDED = None
+# What the old 60-account figure contained beyond the generated shards: three hand-written shards
+# removed from the served tree on 13 Dec (see the comment above). Kept here as a stated fact with
+# its evidence, so the card can say why the number fell rather than leaving people to guess.
+REMOVED_HANDWRITTEN = {"assets": 28, "platforms": 9,
+                       "why_ar": "الـ٢٨ حساب اللي كانوا في العدّ القديم اتشالوا لأن شاردهم كان مكتوب بالإيد، مش لأنهم ضاعوا"}
 if os.path.exists(PUB):
     _prev = json.load(open(PUB, encoding="utf-8"))
     _pc = _prev.get("counts") or {}
@@ -143,6 +148,21 @@ counts={"sources_read":sum(1 for s in P["sources"] if s["state"]=="read"),
         "assets_unverified_coverage":((CARRY.get("counts") or {}).get("assets_unverified_coverage")) if CARRY else sum(1 for a in assets if a["coverage"]!="verified"),
         "risks_block":sum(1 for r in risks if r["level"]=="block"),"risks_warn":sum(1 for r in risks if r["level"]=="warn"),
         "posts_checked":G["posts_checked"]}
+# ---- the words the card shows next to the numbers, derived from this build
+_card_notes = ["%d حساب مقاس، كل واحد بتاريخ قراءته." % (((CARRY.get("counts") or {}).get("assets") or len(CARRY.get("asset_coverage") or [])) if CARRY else len(assets))]
+_soc = [a for a in assets if (a.get("platform") or "") in ("facebook", "instagram", "x", "threads", "telegram", "bluesky", "tiktok", "linkedin", "pinterest", "youtube")]
+# the platform-level gap comes from the social shard's own measured block, never from here
+_soc_measured = {}
+try:
+    import glob as _glob
+    for _f in sorted(_glob.glob("/home/sandbox/site/empire-app/data/q-*/queue-social.json")):
+        _soc_measured = (json.load(open(_f, encoding="utf-8")).get("measured") or {}) or _soc_measured
+except Exception:
+    _soc_measured = {}
+if _soc_measured.get("card_line_facebook"):
+    _card_notes.append("فيسبوك: %s." % _soc_measured["card_line_facebook"])
+if REMOVED_HANDWRITTEN["assets"]:
+    _card_notes.append(REMOVED_HANDWRITTEN["why_ar"] + ".")
 doc={"schema":"empire.compliance/1","generated_at":NOW,"feed":BASE+"/data/compliance.json",
  "note_ar":"سجل القوانين والالتزام. الحسابات بالاسم مش في الملف العام ده (زي ملف السجل): الملف بيحمل عدد الحسابات لكل منصة وتغطية القواعد، والقائمة الكاملة في شاشة الملف الخاصة. كل قاعدة هنا مقروءة من صفحة المنصة نفسها النهاردة، ومعاها رابطها ووقت قراءتها ونص مقتطف منها. أي قاعدة مش مقروءة من المصدر بتتكتب «غير متحقق» ومابتوقفش نشر. الفحص بيرجع block/warn/pass، ولما ميقدرش يفحص قاعدة بيقول manual مش pass.",
  "method_ar":"القراءة بطريقتين: طلب HTTP عادي بوكيل متصفح، وللصفحات اللي بتتعرض في المتصفح (client-side) قراءة عبر متصفح حقيقي ونصها بيتحفظ بتاريخه في pages/. المقتطف بيتقص من نص الصفحة نفسها بالسكربت، ولو الكلمة مش موجودة القاعدة بتفضل غير متحققة. الصفحة اللي مش بتفتح أصلاً بتتسجل «غير متاح» بسببها، واللي مقريناهاش بتتسجل «غير متحقق» — الاتنين مش حاجة واحدة.",
@@ -158,6 +178,8 @@ doc={"schema":"empire.compliance/1","generated_at":NOW,"feed":BASE+"/data/compli
  "asset_coverage":(CARRY["asset_coverage"] if CARRY else [{"platform":p["id"],"name_ar":p["name_ar"],"accounts":p["accounts"],
                     "rules_verified":p["rules_verified"],"coverage":"verified" if p["rules_verified"] else "unverified"} for p in P["platforms"]]),
  "excluded_from_counts":EXCLUDED,
+ "card_notes_ar":_card_notes,
+ "removed_handwritten":REMOVED_HANDWRITTEN,
  "carried_forward":(None if not CARRY else {"assets":((CARRY.get("counts") or {}).get("assets")),"platforms":len(CARRY["platforms"]),
                     "why_ar":"شوارد الطابور (queue) كانت ناقصة وقت البناء، فصفوف الحسابات والمنصات اتنقلت من آخر نسخة منشورة بدل ما الاستمارة تصغر بالسكوت. لازم الطابور يرجع كامل ويتعاد البناء."}),
  "gate_run":{"posts_checked":G["posts_checked"],"verdicts":G["verdicts"],"when":NOW,

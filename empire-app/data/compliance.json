@@ -1,6 +1,6 @@
 {
  "schema": "empire.compliance/1",
- "generated_at": "2026-12-13T10:01:00+0200",
+ "generated_at": "2026-12-13T10:07:07+0200",
  "feed": "https://msalah3003-blip.github.io/empire-app/data/compliance.json",
  "note_ar": "سجل القوانين والالتزام. الحسابات بالاسم مش في الملف العام ده (زي ملف السجل): الملف بيحمل عدد الحسابات لكل منصة وتغطية القواعد، والقائمة الكاملة في شاشة الملف الخاصة. كل قاعدة هنا مقروءة من صفحة المنصة نفسها النهاردة، ومعاها رابطها ووقت قراءتها ونص مقتطف منها. أي قاعدة مش مقروءة من المصدر بتتكتب «غير متحقق» ومابتوقفش نشر. الفحص بيرجع block/warn/pass، ولما ميقدرش يفحص قاعدة بيقول manual مش pass.",
  "method_ar": "القراءة بطريقتين: طلب HTTP عادي بوكيل متصفح، وللصفحات اللي بتتعرض في المتصفح (client-side) قراءة عبر متصفح حقيقي ونصها بيتحفظ بتاريخه في pages/. المقتطف بيتقص من نص الصفحة نفسها بالسكربت، ولو الكلمة مش موجودة القاعدة بتفضل غير متحققة. الصفحة اللي مش بتفتح أصلاً بتتسجل «غير متاح» بسببها، واللي مقريناهاش بتتسجل «غير متحقق» — الاتنين مش حاجة واحدة.",
@@ -36,7 +36,7 @@
   "rules_manual": 31,
   "platforms": 23,
   "platforms_verified": 22,
-  "assets": 32,
+  "assets": 39,
   "assets_unverified_coverage": 1,
   "risks_block": 6,
   "risks_warn": 0,
@@ -1710,6 +1710,26 @@
    "state": "verified"
   },
   {
+   "id": "facebook",
+   "name_ar": "فيسبوك",
+   "accounts": 5,
+   "sources": [
+    "meta_spam",
+    "meta_community"
+   ],
+   "rules": [
+    "facebook.deceptive_landing",
+    "facebook.artificial_viewership",
+    "facebook.misleading_links",
+    "facebook.link_flood",
+    "facebook.repeat_article"
+   ],
+   "rules_verified": 5,
+   "rules_inherited_from": [],
+   "own_policy_read": true,
+   "state": "verified"
+  },
+  {
    "id": "bitly",
    "name_ar": "بتلي",
    "accounts": 1,
@@ -1751,6 +1771,38 @@
     "google",
     "adsense"
    ],
+   "own_policy_read": true,
+   "state": "verified"
+  },
+  {
+   "id": "bluesky",
+   "name_ar": "بلوسكاي",
+   "accounts": 1,
+   "sources": [
+    "bluesky_community"
+   ],
+   "rules": [
+    "bluesky.deceptive_content",
+    "bluesky.spam"
+   ],
+   "rules_verified": 2,
+   "rules_inherited_from": [],
+   "own_policy_read": true,
+   "state": "verified"
+  },
+  {
+   "id": "telegram",
+   "name_ar": "تليجرام",
+   "accounts": 1,
+   "sources": [
+    "telegram_tos"
+   ],
+   "rules": [
+    "telegram.illegal_channel",
+    "telegram.giveaway_scam"
+   ],
+   "rules_verified": 2,
+   "rules_inherited_from": [],
    "own_policy_read": true,
    "state": "verified"
   },
@@ -1827,22 +1879,6 @@
     "tumblr.spam"
    ],
    "rules_verified": 1,
-   "rules_inherited_from": [],
-   "own_policy_read": true,
-   "state": "verified"
-  },
-  {
-   "id": "telegram",
-   "name_ar": "تليجرام",
-   "accounts": 0,
-   "sources": [
-    "telegram_tos"
-   ],
-   "rules": [
-    "telegram.illegal_channel",
-    "telegram.giveaway_scam"
-   ],
-   "rules_verified": 2,
    "rules_inherited_from": [],
    "own_policy_read": true,
    "state": "verified"
@@ -1926,26 +1962,6 @@
     "adsterra.inflated_traffic"
    ],
    "rules_verified": 2,
-   "rules_inherited_from": [],
-   "own_policy_read": true,
-   "state": "verified"
-  },
-  {
-   "id": "facebook",
-   "name_ar": "فيسبوك",
-   "accounts": 0,
-   "sources": [
-    "meta_spam",
-    "meta_community"
-   ],
-   "rules": [
-    "facebook.deceptive_landing",
-    "facebook.artificial_viewership",
-    "facebook.misleading_links",
-    "facebook.link_flood",
-    "facebook.repeat_article"
-   ],
-   "rules_verified": 5,
    "rules_inherited_from": [],
    "own_policy_read": true,
    "state": "verified"
@@ -2057,22 +2073,6 @@
    "rules": [
     "instagram.deceptive_commercial",
     "instagram.deceptive_subscription"
-   ],
-   "rules_verified": 2,
-   "rules_inherited_from": [],
-   "own_policy_read": true,
-   "state": "verified"
-  },
-  {
-   "id": "bluesky",
-   "name_ar": "بلوسكاي",
-   "accounts": 0,
-   "sources": [
-    "bluesky_community"
-   ],
-   "rules": [
-    "bluesky.deceptive_content",
-    "bluesky.spam"
    ],
    "rules_verified": 2,
    "rules_inherited_from": [],
@@ -3381,6 +3381,13 @@
    "coverage": "verified"
   },
   {
+   "platform": "facebook",
+   "name_ar": "فيسبوك",
+   "accounts": 5,
+   "rules_verified": 5,
+   "coverage": "verified"
+  },
+  {
    "platform": "bitly",
    "name_ar": "بتلي",
    "accounts": 1,
@@ -3392,6 +3399,20 @@
    "name_ar": "ووردبريس",
    "accounts": 1,
    "rules_verified": 16,
+   "coverage": "verified"
+  },
+  {
+   "platform": "bluesky",
+   "name_ar": "بلوسكاي",
+   "accounts": 1,
+   "rules_verified": 2,
+   "coverage": "verified"
+  },
+  {
+   "platform": "telegram",
+   "name_ar": "تليجرام",
+   "accounts": 1,
+   "rules_verified": 2,
    "coverage": "verified"
   },
   {
@@ -3420,13 +3441,6 @@
    "name_ar": "تمبلر",
    "accounts": 0,
    "rules_verified": 1,
-   "coverage": "verified"
-  },
-  {
-   "platform": "telegram",
-   "name_ar": "تليجرام",
-   "accounts": 0,
-   "rules_verified": 2,
    "coverage": "verified"
   },
   {
@@ -3462,13 +3476,6 @@
    "name_ar": "أدستيرا",
    "accounts": 0,
    "rules_verified": 2,
-   "coverage": "verified"
-  },
-  {
-   "platform": "facebook",
-   "name_ar": "فيسبوك",
-   "accounts": 0,
-   "rules_verified": 5,
    "coverage": "verified"
   },
   {
@@ -3519,19 +3526,18 @@
    "accounts": 0,
    "rules_verified": 2,
    "coverage": "verified"
-  },
-  {
-   "platform": "bluesky",
-   "name_ar": "بلوسكاي",
-   "accounts": 0,
-   "rules_verified": 2,
-   "coverage": "verified"
   }
  ],
- "excluded_from_counts": {
+ "excluded_from_counts": null,
+ "card_notes_ar": [
+  "39 حساب مقاس، كل واحد بتاريخ قراءته.",
+  "فيسبوك: ١٠ صفحات، ٥ منهم مسمّاة في القراءة.",
+  "الـ٢٨ حساب اللي كانوا في العدّ القديم اتشالوا لأن شاردهم كان مكتوب بالإيد، مش لأنهم ضاعوا."
+ ],
+ "removed_handwritten": {
   "assets": 28,
   "platforms": 9,
-  "why_ar": "28 حساب و9 منصة مش داخلين العدّ: شاردهم (queue-facebook وqueue-social وqueue-manual) كان مكتوب بالإيد واتشال من الشجرة بقرار — الريبو نفسه بيسجّل إنه كان بيوصف أفعال محدش عملها. العدد ده يرجع لما يتولد شارد سوشيال من مصدر مقاس، مش من ملف مكتوب بالإيد."
+  "why_ar": "الـ٢٨ حساب اللي كانوا في العدّ القديم اتشالوا لأن شاردهم كان مكتوب بالإيد، مش لأنهم ضاعوا"
  },
  "carried_forward": null,
  "gate_run": {
@@ -3540,7 +3546,7 @@
    "pass": 111,
    "block": 3
   },
-  "when": "2026-12-13T10:01:00+0200",
+  "when": "2026-12-13T10:07:07+0200",
   "what_ar": "شغّلت البوابة على آخر 114 منشور من 19 مدونة (6 لكل مدونة) بنصوصها من فيدات المدونات نفسها."
  }
 }
