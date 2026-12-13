@@ -9,3 +9,8 @@ shop/all/index.html
 # gave every market page two language strips, so the guard stays off this
 # whole tree: the site already answers the question the bar exists for.
 market/*
+
+# The Android app's screens are HTML loaded inside the app's own WebView, not
+# pages served on the site. A search-engine alternate tag on them means nothing
+# to a crawler and edits an app build, so the guard stays out of the whole tree.
+android/*
