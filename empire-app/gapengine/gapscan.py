@@ -189,7 +189,12 @@ def sitemap_state():
             seen.setdefault(loc, []).append(url)
     state["urls_total"] = sum(len(v) for v in per_map.values())
     state["urls_unique"] = len(seen)
-    state["duplicates"] = sorted(k for k, v in seen.items() if len(v) > 1)[:20]
+    dup_urls = {k: sorted(v) for k, v in seen.items() if len(v) > 1}
+    state["duplicates"] = sorted(dup_urls)[:20]
+    state["duplicates_detail"] = [{"url": u, "maps": dup_urls[u]} for u in sorted(dup_urls)[:20]]
+    state["duplicates_count"] = len(dup_urls)
+    state["root_map_urls"] = len(per_map.get(BASE.rstrip("/") + "/sitemap.xml", [])) or None
+    state["one_declaration_per_page"] = (len(dup_urls) == 0)
 
     urls = sorted(seen)
     title_re = re.compile(r"<title[^>]*>(.*?)</title>", re.S | re.I)

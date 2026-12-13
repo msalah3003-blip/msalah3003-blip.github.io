@@ -70,6 +70,19 @@
    ],
    "proof": "https://msalah3003-blip.github.io/empire-app/data/gaps.json → counters.retired",
    "verified_how_ar": "مفيش أي إشارة للمفتاح في الموقع المنشور، والمفتاح الجديد /mozakra/ بقى pv-mozakra."
+  },
+  {
+   "fixed_at": "2026-12-13T14:58:00+02:00",
+   "gap": "site.duplicate_url",
+   "gap_ids": [],
+   "what_ar": "صفحات الأقسام كانت معلنة مرتين: في خريطة الجذر وفي خرائط الأقسام. أول إصلاح شال 6 سطور من دفعة أولى وساب 4 من دفعة تانية (surveying-gis مرتين، water-drainage مرتين)، فخريطة الجذر وقفت على 115 مش نضيفة. الإصلاح الكامل خلّاها 111 و0 تكرار بين كل الخرائط.",
+   "commits": [
+    "426b2c6",
+    "814a309"
+   ],
+   "proof": "https://msalah3003-blip.github.io/empire-app/data/gaps.json → state.site.duplicates_count = 0 و one_declaration_per_page = true و root_map_urls = 111",
+   "verified_how_ar": "الفحص بقى يقيس الخاصية نفسها مش قايمتي: كل لينك بيتجمع مع أسماء الخرائط اللي أعلنته، وأي لينك في أكتر من خريطة بيطلع بالاسم. اتأكدت محليًا كمان: 468 لينك في كل الخرائط، 468 فريد، 0 مكرر.",
+   "lesson_ar": "إصلاح بيشيل الحالات اللي لقيتها مش نفس الفحص إن مفيش حالة فضلت. الفحص لازم يقيس الخاصية، مش الليستة اللي بدأت منها."
   }
  ]
 }
