@@ -109,15 +109,32 @@ jobs:
       - name: Measure the age of the newest commit on main
         env:
           LIMIT_MINUTES: "90"
+          # The unauthenticated API allows 60 requests an hour per shared address, and the runner's
+          # address is shared by every job on it. Without this token the watchdog hit that ceiling and
+          # turned red for a reason that had nothing to do with the clock: on 2026-12-13 it reported
+          # "no commit for over 90 minutes" while main carried commits at 11:15:44 and 11:16:23.
+          # A watchdog that cries wolf for a network reason is ignored within a week, and then it is
+          # ignored on the day it is right.
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           python3 - <<'PY'
           import json, os, sys, datetime, urllib.request
           limit = float(os.environ.get("LIMIT_MINUTES", "90"))
           url = "https://api.github.com/repos/%s/commits?sha=main&per_page=1" % os.environ["GITHUB_REPOSITORY"]
-          req = urllib.request.Request(url, headers={"User-Agent": "push-watchdog",
-                                                     "Accept": "application/vnd.github+json"})
-          with urllib.request.urlopen(req, timeout=20) as f:
-              c = json.load(f)[0]
+          headers = {"User-Agent": "push-watchdog", "Accept": "application/vnd.github+json"}
+          tok = os.environ.get("GITHUB_TOKEN") or ""
+          if tok:
+              headers["Authorization"] = "Bearer " + tok
+          req = urllib.request.Request(url, headers=headers)
+          try:
+              with urllib.request.urlopen(req, timeout=20) as f:
+                  c = json.load(f)[0]
+          except Exception as exc:
+              # "I could not measure" is not "the clock stopped". Different words, and not a red run:
+              # an unmeasured clock is a warning, a stopped clock is the alarm.
+              print("::warning::push clock NOT MEASURED: %s: %s. This is not evidence that the clock "
+                    "stopped; nothing was measured." % (type(exc).__name__, exc))
+              sys.exit(0)
           ts = c["commit"]["committer"]["date"]
           t = datetime.datetime.fromisoformat(ts.replace("Z", "+00:00"))
           age = (datetime.datetime.now(datetime.timezone.utc) - t).total_seconds() / 60.0
