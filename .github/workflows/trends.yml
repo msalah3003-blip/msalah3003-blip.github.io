@@ -47,11 +47,19 @@ on:
   # whether a push is worth a run at all.
   push:
     branches: [main]
-    paths-ignore:
-      - "empire-app/data/trends/**"
-      - "empire-app/data/trends.json"
-      - "empire-app/data/trends-log.json"
-      - "data/trends/**"
+    # 2026-12-13: a list of inputs instead of a list of exclusions. With paths-ignore, every push
+    # anywhere in the repository started this workflow, and the build takes nineteen minutes in a
+    # concurrency group that keeps only one pending run: four trends runs were cancelled in an hour by
+    # ordinary pushes to unrelated files, and the delivery report stayed a day old while the workflow
+    # read "completed". Now only a change to something this build actually reads starts it.
+    paths:
+      - ".github/workflows/trends.yml"
+      - "empire-app/tools/trend-app.py"
+      - "empire-app/tools/trends-build.sh"
+      - "empire-app/tools/trends-publish.py"
+      - "empire-app/tools/desks.json"
+      - "empire-app/tools/properties.json"
+      - "empire-app/tools/blocked_topics.json"
   # The daily desk pass is still CLOSED ON PURPOSE. The desk list was verified at 2026-12-12T23:46:30Z and
   # trends-build.sh refuses a desk list older than 48 hours, so that refusal arms 2026-12-15T23:46Z: this
   # must be opened, or deliberately decided against, before then.
