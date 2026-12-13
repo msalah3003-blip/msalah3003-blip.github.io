@@ -66,9 +66,18 @@ concurrency:
 
 jobs:
   gate:
-    # The cheap half of the push cadence: read one file at the pushed commit and answer in seconds, so a
-    # push that lands minutes after a publish costs a runner's start-up and nothing else. A push only
-    # earns a full run when the published feed is older than the window.
+    # The cheap half of the push cadence: read the feed on main and answer in seconds, so a push that
+    # lands minutes after a publish costs a runner's start-up and nothing else. A push only earns a full
+    # run when the published feed is older than the window. It reads main and not the pushed commit
+    # because a run can wait minutes for the lock, and by then main may already carry a newer payload.
+    #
+    # The window is 30 minutes, and the cadence that follows from it is NOT hourly. With pushes about an
+    # hour apart, a push arriving 12-20 minutes after a publish is held back, so the refresh lands on the
+    # next push and the cycle settles nearer ninety minutes than sixty. That is deliberate for a trend
+    # feed and it is the number to leave alone: tightening the window to make the cadence look hourly
+    # doubles the runs and the deploys for a feed nobody reads more often than this. Measured 2026-12-13:
+    # three consecutive pushes at 12.2, 19.2 and 19.8 minutes were all held back, and the feed advanced
+    # once, on the run that had waited for the lock.
     runs-on: ubuntu-latest
     timeout-minutes: 5
     outputs:
