@@ -6214,7 +6214,7 @@ VIEWS.pbot=async()=>{
        ماابدأش ولا فيه قرار واحد. خلطهم بيخلي محمد يقرا إن الشاليه اتقرر فيه حاجات. */
     h+='<section class="card"><b style="font-size:15px">فيلا محمد — مشروعه</b>'+
       '<div class="mut" style="margin-top:4px;font-size:12px">بصمة الموديل 6007319f · حزمة r8</div>'+
-      '<div class="mut" style="margin-top:6px;font-size:11px">مقروء من ملف القرارات '+esc(String(d.generated_at||'').slice(0,16).replace('T',' '))+'</div></section>';
+      '<div class="mut" style="margin-top:6px;font-size:11px">اتقرأ من ملف القرارات '+esc(String(d.generated_at||'').slice(0,16).replace('T',' '))+'</div></section>';
     h+='<section class="card"><b>اللي اتقرر في الفيلا ('+d.decided.length+')</b>'+d.decided.map(x=>'<div style="margin-top:8px;font-size:13px;line-height:1.8">• '+esc(String(x))+'</div>').join('')+'</section>';
     const w=d.waiting_on||[];
     h+='<section class="card"><b>ناقص من محمد ('+w.length+')</b>'+(w.length?w.map(x=>'<div style="margin-top:8px;font-size:13px;line-height:1.8">• <b>'+esc(String(x.who_ar||''))+'</b>: '+esc(String(x.what_ar||''))+(x.why_ar?' <span class="mut">— '+esc(String(x.why_ar))+'</span>':'')+'</div>').join(''):'<div class="mut" style="margin-top:6px;font-size:12px">مفيش حاجة ناقصة.</div>')+'</section>';
