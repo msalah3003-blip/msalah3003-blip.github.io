@@ -925,6 +925,21 @@ def suggestion_row(r):
     title = r.get("title_ar") or r.get("topic") or ""
     d = r.get("direction") or {}
     age = age_of(r)
+    # A phrase that does not start the headline, and names no entity, is a fragment of that headline -
+    # not the thing people search for. Measured 2026-12-13 on the live queue: eight rows carried 94,101
+    # views of "demand" measured this way - «تستند إلى» ("is based on") at 11,451, «أكثر الشخصيات»
+    # ("most characters") at 18,762, «استراتيجية جديدة» ("a new strategy") at 17,338, «أكبر موازنة» at
+    # 12,675, «وول ستريت» at 23,979 - and one dress-auction story reached grade A on the strength of a
+    # person's name, «للأميرة ديانا», at 9,790. The number is real; it is not this story's number. A
+    # fragment cannot rank a row, and the row says which fragment it was measured on.
+    _phrase = ((r.get("search") or {}).get("phrase") or "").strip()
+    _rank_ok = (r.get("story_match") or {}).get("eligible")
+    _story_basis = (r.get("story_match") or {}).get("basis")
+    if _rank_ok and _phrase and title and not title.strip().startswith(_phrase) \
+            and not (r.get("entity") or r.get("subject")):
+        _rank_ok = False
+        _story_basis = ("the number was measured on «%s», a fragment of the headline with no entity "
+                        "behind it: not this story's demand" % _phrase)
     return {
         "rank": None,  # the list order is the engine's order: filled below
         "topic_id": topic_id(title),
@@ -984,8 +999,8 @@ def suggestion_row(r):
         "demand_scope": ((r.get("axes") or {}).get("rank") or {}).get("scope"),
         # a number whose videos never name the story is not this story's demand: the row stays in the
         # feed with the reason, and it does not rank
-        "rank_eligible": (r.get("story_match") or {}).get("eligible"),
-        "story_match": (r.get("story_match") or {}).get("basis"),
+        "rank_eligible": _rank_ok,
+        "story_match": _story_basis,
         "standing_ok": r.get("standing_ok"),
         # does the estate actually publish this subject? A row is only a suggestion for a property
         # whose own subject covers it: the niche verdict has to name the same property the row names.
