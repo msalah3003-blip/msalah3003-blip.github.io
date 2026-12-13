@@ -10220,7 +10220,7 @@ function apDiagCard(){
 /* 2.10.7 — شاشة الفلوس. صف لكل حساب، مفيش مجموع عبر الحسابات ولا عملات مختلفة، والرصيد اللي
    بيظهر بيبان قبل أي حاجة تانية. القراءة الفاشلة مش صفر: بتفضل «تعذّرت القراءة» بسببها، وآخر
    قراءة ناجحة بتفضل بتاريخها. العقد من خط الأرباح (money-balance-watcher-draft). */
-var MON_URL='empire-app/data/earnings-415645e604afb7e40e1dbc609bf154bf.json';
+var MON_URL='https://msalah3003-blip.github.io/empire-app/data/earnings-415645e604afb7e40e1dbc609bf154bf.json';
 function monState(a){
   var s=String(a.state||'').toLowerCase();
   if(s==='blocked') return {t:'BLOCKED',ar:'موقوف',c:'var(--bad)'};
@@ -10241,7 +10241,10 @@ function monValue(a){
 }
 async function monCard(){
   var j;
-  try{ var r=await fetch(bustUrl(MON_URL),{cache:'no-store'}); if(!r.ok) throw new Error('HTTP '+r.status); j=await r.json(); }
+  /* 13 ديسمبر: كان هنا نداء بمسار نسبي، فالمتصفح جوّه التطبيق بيحلّه على أصل الصفحة المحلي،
+     وMainActivity.assetResp بيرجع 404 لأي ملف مش جوّه الـAPK — فالملف كان بيتقرا 404 وهو منشور
+     وموجود. النداء بقى زي الـ27 الباقيين عن طريق الجسر اللي بيقرا من الصفحات. */
+  try{ var r=await pubOnce(sysBust(MON_URL),9000); if(!r||!r.ok) throw new Error('HTTP '+((r&&r.status)||'?')); j=r.data; if(!j) throw new Error('bad-json'); }
   catch(e){ return '<div class="card" style="border-color:var(--warn)"><b>الفلوس — مش مقروءة</b><div class="mut" style="margin-top:6px">الملف مش مقروء: '+esc(String(e&&e.message||e))+'</div><div class="mut" style="margin-top:4px">ده مش صفر. الرصيد مجهول لحد ما القراءة تنجح.</div></div>'; }
   var rows=(j.accounts||[]).slice();
   var shown=rows.filter(function(a){var v=monValue(a);return v.has&&v.v>0;});
