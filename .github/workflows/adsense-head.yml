@@ -25,6 +25,10 @@ name: adsense head
 on:
   push:
     branches: [main]
+    paths:
+      - "empire-app/data/adsense_sites.json"
+      - "empire-app/tools/**adsense**"
+      - ".github/workflows/adsense-head.yml"
   workflow_dispatch:
 
 permissions:

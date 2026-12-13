@@ -23,6 +23,14 @@ on:
     - cron: "25 * * * *"   # hourly, off the hour: GitHub delays or skips crons at the top of the hour
   push:
     branches: [main]
+    # only when something this line reads changes. A push that touches nothing it uses is a run that
+    # buys nothing, and every extra run is contention that pushes the scheduled work out.
+    paths:
+      - "empire-app/data/channel-stats.json"
+      - "empire-app/data/channels-registry.json"
+      - "empire-app/data/channel-stats-history.json"
+      - "empire-app/tools/refresh_counts.py"
+      - ".github/workflows/refresh-counts.yml"
   workflow_dispatch:
 
 permissions:
