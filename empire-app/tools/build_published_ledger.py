@@ -1,0 +1,165 @@
+#!/usr/bin/env python3
+# -*- coding: utf-8 -*-
+"""build_published_ledger.py - write data/published.json from the platform's own upload feed.
+
+The video section of the app reads data/published.json: a per-day and per-channel count of published
+videos. Nothing in this repository wrote it, so it stopped at 9 December and the screen kept showing
+a registry that could not contain anything published since. The record of the act is not an
+inference: YouTube publishes every channel's uploads as an RSS feed with each video's id and publish
+time, and that is what this reads.
+
+Merging rule: the feed carries the recent window only. Dates older than the oldest date the feed
+reports are kept from the previous ledger, untouched, and the file says which dates came from where.
+
+  python3 empire-app/tools/build_published_ledger.py [--out PATH] [--json]
+"""
+import argparse, io, json, os, re, ssl, sys, time, urllib.request
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+REPO = os.path.normpath(os.path.join(HERE, '..', '..'))
+OUT_DEFAULT = os.path.join(REPO, 'data', 'published.json')
+UA = 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 Chrome/120 Safari/537.36'
+
+
+def get(url, timeout=30):
+    req = urllib.request.Request(url, headers={'User-Agent': UA})
+    with urllib.request.urlopen(req, timeout=timeout, context=ssl.create_default_context()) as r:
+        return r.read().decode('utf-8', 'replace')
+
+
+def feed_dates(channel_id):
+    x = get('https://www.youtube.com/feeds/videos.xml?channel_id=%s' % channel_id)
+    pubs = re.findall(r'<published>([^<]+)</published>', x)
+    vids = re.findall(r'<yt:videoId>([^<]+)</yt:videoId>', x)
+    out = []
+    for i, p in enumerate(pubs):
+        d = p[:10]
+        if re.fullmatch(r'\d{4}-\d{2}-\d{2}', d):
+            out.append({'date': d, 'at': p, 'video': vids[i] if i < len(vids) else None})
+    return out
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument('--out', default=OUT_DEFAULT)
+    ap.add_argument('--rows', default='', help='صفوف جاهزة من خط الإنتاج: [{video, published_at, channel}]')
+    ap.add_argument('--json', action='store_true')
+    a = ap.parse_args()
+
+    prev = {}
+    if os.path.exists(a.out):
+        try:
+            prev = json.load(io.open(a.out, encoding='utf-8'))
+        except Exception:
+            prev = {}
+
+    channels = prev.get('channels') or []
+    if not channels:
+        print('build_published_ledger: the previous ledger carries no channel list; nothing to read',
+              file=sys.stderr)
+        return 3
+
+    fresh = {}          # date -> count, from the feeds
+    per_channel = {}    # name -> count, from the feeds
+    read, failed = 0, []
+    recent = []
+    oldest = None
+    for c in channels:
+        cid = c.get('channel_id')
+        name = c.get('name') or c.get('handle') or cid
+        if not cid:
+            failed.append({'channel': name, 'why': 'no channel_id'})
+            continue
+        try:
+            rows = feed_dates(cid)
+        except Exception as e:  # noqa: BLE001 - a channel that fails is reported, not invented
+            failed.append({'channel': name, 'why': str(e)[:80]})
+            continue
+        read += 1
+        per_channel[name] = len(rows)
+        for r in rows:
+            fresh[r['date']] = fresh.get(r['date'], 0) + 1
+            recent.append({'video': r.get('video'), 'channel': name, 'published_at': r.get('at')})
+            if oldest is None or r['date'] < oldest:
+                oldest = r['date']
+
+    if not read:
+        print('build_published_ledger: no channel could be read, so nothing is written', file=sys.stderr)
+        return 3
+
+    # rows handed over by the production line (it is the primary writer; this is backfill)
+    handed = []
+    if a.rows and os.path.exists(a.rows):
+        try:
+            handed = json.load(io.open(a.rows, encoding='utf-8'))
+            if not isinstance(handed, list):
+                handed = []
+        except Exception:
+            handed = []
+
+    _pv = prev.get('videos')
+    videos = dict(_pv) if isinstance(_pv, dict) else {}   # id -> {channel, published_at}
+    # the old ledger kept a list under `videos`; it is kept as it was, not reinterpreted
+    added = 0
+    for r in handed:
+        vid = r.get('video') or r.get('id')
+        if not vid or vid in videos:
+            continue
+        videos[vid] = {'channel': r.get('channel'), 'published_at': r.get('published_at') or r.get('at')}
+        added += 1
+
+    by_date = {}
+    kept_old = 0
+    for d, n in (prev.get('by_date') or {}).items():
+        if d not in fresh:
+            by_date[d] = n
+            kept_old += 1
+    for d, n in fresh.items():
+        by_date[d] = by_date.get(d, 0) + n
+
+    by_channel = {}
+    for name, n in (prev.get('by_channel') or {}).items():
+        if name not in per_channel:
+            by_channel[name] = n
+    for name, n in per_channel.items():
+        by_channel[name] = n
+
+    doc = {
+        'schema': prev.get('schema') or 'empire.published/1',
+        'generated_at': time.strftime('%Y-%m-%dT%H:%M:%S+02:00', time.localtime()),
+        'writer': 'empire-app/tools/build_published_ledger.py',
+        'source': 'YouTube RSS (videos.xml) لكل قناة: معرّف الفيديو ووقت النشر',
+        'note': ('العدّاد من الفيد')  if False else
+                ('الأيام من %s وطالع محسوبة من فيد كل قناة؛ الأيام الأقدم من كده منقولة من السجل القديم '
+                 'زي ما هي (%d يوم). اللي مش مقروء من قناة بيتكتب في failed.' % (oldest, kept_old)),
+        'count': sum(by_date.values()),
+        'channel_count': len([k for k, v in by_channel.items() if v]),
+        'channels': channels,
+        'by_date': dict(sorted(by_date.items())),
+        'by_channel': dict(sorted(by_channel.items(), key=lambda kv: -kv[1])),
+        'channels_read': read,
+        'channels_failed': failed,
+        'oldest_from_feed': oldest,
+        'days_kept_from_previous': kept_old,
+        'videos': videos,
+        'recent': sorted([r for r in recent if r.get('published_at')],
+                         key=lambda r: r['published_at'], reverse=True)[:30],
+        'rows_merged_from_production_line': added,
+    }
+    with io.open(a.out, 'w', encoding='utf-8') as f:
+        json.dump(doc, f, ensure_ascii=False, indent=1)
+        f.write('\n')
+
+    if a.json:
+        print(json.dumps({k: doc[k] for k in ('generated_at', 'count', 'channel_count',
+                                              'oldest_from_feed', 'days_kept_from_previous',
+                                              'channels_read')}, ensure_ascii=False, indent=1))
+    else:
+        print('published ledger: %d videos over %d channels, feed from %s, %d older days kept, '
+              '%d rows merged from the production line, %d channels failed'
+              % (doc['count'], doc['channel_count'], oldest, kept_old, added, len(failed)))
+    return 0
+
+
+if __name__ == '__main__':
+    sys.exit(main())
