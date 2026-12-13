@@ -2556,13 +2556,23 @@ for s in suggestions:
     # title the channel already published: it is ready when it has its property and that title, and it
     # is not asked for a coverage count it was never measured for.
     _is_backlog = (_vp == "backlog")
-    _ready = bool(_is_backlog and s.get("property_fit") and (s.get("source_title") or s.get("topic"))) \
+    # A learning row is sourced from a readable reference - the Arabic Wikipedia article its own path
+    # already checked - not from news coverage, so asking it for two independent outlets asks a
+    # question its path never answers. Measured 2026-12-13: two rows the engine had already handed to
+    # the production line were published here as "outlet count unknown for this row, so it is not
+    # ready". The same row, two answers, because the delivery path never asks this question and this
+    # file asked it of a path it does not apply to. One question, one rule, both paths.
+    _is_learning = (_vp == "learning" and bool(s.get("source_url")))
+    _ready = bool((_is_backlog or _is_learning) and s.get("property_fit")
+                  and (s.get("source_title") or s.get("topic"))) \
         or bool(_oc is not None and _oc >= 2 and _linked_row)
     production.append({
         "ready": _ready,
         "ready_basis": (("backlog row: built on the channel's own published title «%s»; no coverage "
                          "count is taken for this path" % (s.get("source_title") or s.get("topic")))
                         if _is_backlog and _ready else
+                        ("learning row: built on the readable reference %s; no coverage count is "
+                         "taken for this path" % s.get("source_url")) if _is_learning and _ready else
                         ("%d independent outlets carry the story, and the article page is %s"
                          % (_oc, s.get("source_url"))) if (_oc is not None and _oc >= 2 and _linked_row)
                         else ("no page to read: the only address is the search feed that found it"
