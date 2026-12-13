@@ -259,7 +259,9 @@ def main():
         for f in res["findings"]:
             print("  [%s] %s - %s\n     %s" % (f["level"], f["rule_id"], f["why_ar"], f["source_url"]))
         print("  manual: %d rules need a human read; unverified: %d" % (len(res["manual_rules"]), len(res["unverified_rules"])))
-    return {"pass":0,"warn":1,"block":2}[res["verdict"]]
+    # cannot-check is a stop, not a warning: the documented exit code for "the check could not
+    # run" is 3, and a missing key here raised KeyError and exited 1 - which reads as warn.
+    return {"pass":0,"warn":1,"block":2,"cannot-check":3}[res["verdict"]]
 
 if __name__ == "__main__":
     sys.exit(main())
