@@ -23,6 +23,18 @@ name: trends
 # ceiling is 45. Check the step's started_at against the clock before calling it a hang.
 
 on:
+  # RESTORED 2026-12-13T08:55Z, on a newer measurement than the one that removed it. With no cron in this
+  # file the line took 0 scheduled triggers against 8 expected, while gapscan (07:30) and refresh-counts
+  # (04:43) both recorded scheduled runs in the same period. So scheduling works in this repository and
+  # this line was the one not waking up on its own. The minute is the one the old hourly line used
+  # (its 01:17Z and 02:17Z fires are named below), so a fire can be compared with the old ones directly.
+  # What to check when a fire is missing: the workflow's own state first (disabled_manually or
+  # disabled_inactivity), then whether the file with the cron is on the default branch. The cron is the
+  # last thing to suspect, not the first.
+  schedule:
+    - cron: "17 * * * *"
+
+  # --- the reasoning that removed the cron, kept because it was a real measurement and may hold again ---
   # There is no cron here, and that is a measurement rather than a preference. Between 2026-12-13T01:18Z
   # and 02:37Z this repository created 300 runs and not one had event=schedule, across every workflow that
   # declares a cron: the 01:17Z and 02:17Z fires of the hourly line that used to sit here produced nothing
