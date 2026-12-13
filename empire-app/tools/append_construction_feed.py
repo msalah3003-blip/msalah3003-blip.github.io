@@ -32,7 +32,7 @@ recomputes entry_count and entries_sha256 from the entries and writes them. Anyt
 field by hand puts a number in the file that the code checks and nobody generated.
 
 Usage:
-  append_construction_feed.py [--feed PATH] [--inbox DIR] [--from-issue N] [--repo owner/name] [--dry-run]
+  append_construction_feed.py [--feed PATH] [--inbox DIR] [--from-issue N ...] [--repo owner/name] [--dry-run]
   append_construction_feed.py --repair-integrity [--feed PATH] [--dry-run]
 
 --feed and --inbox default to this repository's own paths, resolved from where this file sits, so the
@@ -135,7 +135,9 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument('--feed', default=os.path.join(repo_root, 'empire-app/data/construction/feed.json'))
     ap.add_argument('--inbox', default=os.path.join(repo_root, 'empire-app/data/construction/inbox'))
-    ap.add_argument('--from-issue', type=int, default=0)
+    # repeatable: one run can take every open entry issue, so a scheduled run does not need one
+    # dispatch per issue (and a forgotten dispatch cannot strand an entry)
+    ap.add_argument('--from-issue', type=int, action='append', default=[])
     ap.add_argument('--repo', default='msalah3003-blip/msalah3003-blip.github.io')
     ap.add_argument('--dry-run', action='store_true')
     ap.add_argument('--repair-integrity', action='store_true',
@@ -199,8 +201,9 @@ def main():
             else:
                 raise SystemExit('--from-issue needs a token: set GITHUB_TOKEN (CI does this) or keep one '
                                  'in the vault at %s' % vault)
-        e, where = from_issue(args.repo, args.from_issue, token)
-        incoming.append((e, where))
+        for num in args.from_issue:
+            e, where = from_issue(args.repo, num, token)
+            incoming.append((e, where))
     for path in sorted(glob.glob(os.path.join(args.inbox, '*.json'))):
         incoming.append((json.load(open(path, encoding='utf-8')), path))
 
