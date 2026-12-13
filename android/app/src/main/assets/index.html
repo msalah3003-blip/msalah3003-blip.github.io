@@ -2039,7 +2039,12 @@ setTimeout(()=>{if(!localStorage.asSeen&&route!=='st'){const _t=$('#fabtip'),_f=
 const EASRC={facebook:'فيسبوك',youtube:'يوتيوب','adsense-tags':'سكربتات أدسنس على المدونات'};
 const EA_SS={ok:['c-ok','سحب ناجح'],partial:['c-warn','سحب جزئي'],failed:['c-bad','فشل السحب'],error:['c-bad','فشل السحب'],manual:['c-warn','يدوي']};
 const eaSt=s=>EA_SS[s]||['c-warn','غير متاح'];
-const EA_MST={blocked:['c-bad','المنصة رافضة الدخول الآلي'],unverified:['c-warn','الحساب مش متحقق'],zero:['c-ok','صفر مقروء من المنصة'],read:['c-ok','مقروء'],unread:['c-warn','لم تُقرأ'],connected:['c-ok','مربوط'],ok:['c-ok','مربوط'],live:['c-ok','مربوط'],needs_login:['c-warn','يحتاج تسجيل دخول'],not_connected:['c-warn','غير مربوط'],unlinked:['c-warn','غير مربوط'],no_data:['c-warn','لا قراءة'],pending:['c-warn','بانتظار القراءة'],error:['c-bad','تعذرت القراءة'],failed:['c-bad','تعذرت القراءة']};
+const EA_MST={blocked:['c-bad','المنصة رافضة الدخول الآلي'],unverified:['c-warn','الحساب مش متحقق'],zero:['c-ok','صفر مقروء من المنصة'],read:['c-ok','مقروء'],unread:['c-warn','لم تُقرأ'],connected:['c-ok','مربوط'],ok:['c-ok','مربوط'],live:['c-ok','مربوط'],needs_login:['c-warn','يحتاج تسجيل دخول'],not_connected:['c-warn','غير مربوط'],unlinked:['c-warn','غير مربوط'],no_data:['c-warn','لا قراءة'],pending:['c-warn','بانتظار القراءة'],error:['c-bad','تعذرت القراءة'],failed:['c-bad','تعذرت القراءة'],
+  /* 13 Dec: أربع حالات لازم تتفرق، لأن الصفر لوحده بيكدب. «صفر» غير «مش شغال» غير «قيد المراجعة»
+     غير «مش مقيس». اللي مش مقيس مايتكتبش صفر — والحالة اللي مش معروفة بتفضل «غير متاح». */
+  zero:['c-ok','صفر حقيقي'],in_review:['c-warn','قيد المراجعة'],review:['c-warn','قيد المراجعة'],
+  no_units:['c-bad','مفيش وحدة إعلان'],no_index:['c-warn','مفيش صفحة مفهرسة'],
+  not_measured:['c-warn','مش مقيس'],unmeasured:['c-warn','مش مقيس'],not_open:['c-warn','مش مفتوح']};
 const eaMSt=s=>EA_MST[String(s||'').toLowerCase()]||['c-warn','غير متاح'];
 const eaT=t=>{if(!t)return 'غير متاح';const d=new Date(t);return isNaN(d)?esc(String(t)):d.toLocaleTimeString('ar-EG',{hour:'2-digit',minute:'2-digit',hour12:false});};
 const eaDT=t=>{if(!t)return 'غير متاح';const d=new Date(t);return isNaN(d)?esc(String(t)):d.toLocaleString('ar-EG',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit',hour12:false});};
