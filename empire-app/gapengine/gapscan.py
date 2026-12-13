@@ -75,6 +75,7 @@ W = {
     "yt.views_per_video_low": 65,
     "data.stale": 70,
     "data.missing": 75,
+    "data.input_missing": 78,   # an input the engine cannot read reads as an empty project
     "ask.no_instrument": 70,
     "sync.video_without_page": 78,
     "data.trend_stale": 72,
@@ -818,6 +819,14 @@ def main():
     gaps += data_gaps(files)
     gaps += ask_gaps(asks, flags)
     gaps += money_gaps(balances, asks)
+    # An input the engine cannot read is a gap, not a quiet zero: on 13 Dec the tree lost
+    # channel-stats.json and every YouTube number would have read as missing while the scan stayed green.
+    if cs_src == "missing":
+        gaps.append(gap("data.input_missing",
+                        "مدخل المحرك مش موجود في الشجرة",
+                        "channel-stats.json مش مقروء لا من الشجرة ولا من المنشور، فأرقام يوتيوب مش مقاسة",
+                        "خط التطبيق يقول مساره الجديد، وبعدها المحرك يقرا منه",
+                        {"key": "channel-stats.json", "source": cs_src}))
     cov = counter_coverage(site)
     reg = counter_regressions(site)
     if reg["regressed_count"]:

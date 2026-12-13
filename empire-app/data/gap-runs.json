@@ -33,13 +33,30 @@
    ],
    "gap_count": 14,
    "trigger": "local"
+  },
+  {
+   "at": "2026-12-13T16:43:41+02:00",
+   "top": [
+    "ask.no_instrument:ask:audience-daily",
+    "ask.no_instrument:ask:google-index",
+    "ask.no_instrument:ask:adsense-daily",
+    "ask.no_instrument:ask:app-dynamic",
+    "ask.no_instrument:ask:tiktok-auto",
+    "data.input_missing:channel-stats.json",
+    "counter.coverage:counter_coverage",
+    "ask.no_instrument:ask:blogs-quality",
+    "ask.no_instrument:ask:fiverr",
+    "ask.no_instrument:ask:portfolio"
+   ],
+   "gap_count": 15,
+   "trigger": "local"
   }
  ],
  "schedule": {
-  "evaluated_at": "2026-12-13T14:42:14Z",
+  "evaluated_at": "2026-12-13T14:43:47Z",
   "cadence_minutes": 180,
   "grace_minutes": 45,
-  "last_success_at": "2026-12-13T14:34:42Z",
+  "last_success_at": "2026-12-13T14:42:08Z",
   "covered_through": "2026-12-13T15:07:00Z",
   "expected_next_at": "2026-12-13T18:07:00Z",
   "minutes_late_at_write": 0,
@@ -53,7 +70,7 @@
   "reader_rule_ar": "الملف ده صورة وقت الكتابة. القارئ يقارن الوقت الحالي بـexpected_next_at + grace_minutes. لو عدّى، التشغيل متأخر دلوقتي حتى لو status_at_write مكتوب ok.",
   "last_trigger": "local",
   "read_now": {
-   "read_at": "2026-12-13T14:42:14Z",
+   "read_at": "2026-12-13T14:43:47Z",
    "deadline": "2026-12-13T18:52:00Z",
    "minutes_late": 0,
    "missed_slots": 0,
@@ -62,8 +79,8 @@
  },
  "act_gate": {
   "needed": 3,
-  "consecutive_identical": 2,
-  "span_hours": 0.1,
+  "consecutive_identical": 1,
+  "span_hours": null,
   "min_span_hours": 24,
   "act_allowed": null,
   "gate_state_ar": "مقفولة لحد ما الليستة تفضل متطابقة على يوم كامل، مش على شوية ساعات",

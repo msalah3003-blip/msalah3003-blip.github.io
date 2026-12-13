@@ -1,11 +1,11 @@
 {
  "schema": "empire.gaps/1",
- "generated_at": "2026-12-13T16:42:08+02:00",
+ "generated_at": "2026-12-13T16:43:41+02:00",
  "headline": {
   "counter_wired": 731,
   "counter_checked": 893,
   "counter_coverage_pct": 81.9,
-  "gaps_open": 13,
+  "gaps_open": 14,
   "fixes_recorded_24h": 7,
   "what_ar": "الرقمين اللي لازم يتقروا مع بعض وفي أول سطر: اللي ناقص، واللي اتصلح في 24 ساعة. واحد لوحده بيبان كأن المنظومة واقفة."
  },
@@ -921,10 +921,10 @@
   "articles_published_today": null
  },
  "schedule": {
-  "evaluated_at": "2026-12-13T14:42:14Z",
+  "evaluated_at": "2026-12-13T14:43:47Z",
   "cadence_minutes": 180,
   "grace_minutes": 45,
-  "last_success_at": "2026-12-13T14:34:42Z",
+  "last_success_at": "2026-12-13T14:42:08Z",
   "covered_through": "2026-12-13T15:07:00Z",
   "expected_next_at": "2026-12-13T18:07:00Z",
   "minutes_late_at_write": 0,
@@ -938,7 +938,7 @@
   "reader_rule_ar": "الملف ده صورة وقت الكتابة. القارئ يقارن الوقت الحالي بـexpected_next_at + grace_minutes. لو عدّى، التشغيل متأخر دلوقتي حتى لو status_at_write مكتوب ok.",
   "last_trigger": "local",
   "read_now": {
-   "read_at": "2026-12-13T14:42:14Z",
+   "read_at": "2026-12-13T14:43:47Z",
    "deadline": "2026-12-13T18:52:00Z",
    "minutes_late": 0,
    "missed_slots": 0,
@@ -946,14 +946,14 @@
   }
  },
  "main": {
-  "last_commit_at": "2026-12-13T14:36:10Z",
-  "age_minutes": 6,
+  "last_commit_at": "2026-12-13T14:42:25Z",
+  "age_minutes": 1,
   "stale": false,
   "threshold_minutes": 90,
   "how_ar": "وقت آخر كوميت على main. لو عدّى 90 دقيقة، كل حاجة ساعية في المشروع واقفة لنفس السبب — مش عشرين سبب."
  },
  "production": {
-  "measured_at": "2026-12-13T14:42:14Z",
+  "measured_at": "2026-12-13T14:43:48Z",
   "articles_24h": 34,
   "articles_7d": 364,
   "videos_24h": 0,
@@ -1239,7 +1239,7 @@
    {
     "blog": "dunyaaciklandi",
     "last_post": "2026-12-11T10:16:45Z",
-    "quiet_hours": 52.4,
+    "quiet_hours": 52.5,
     "feed_updated": "2026-12-13T12:32:25Z",
     "stamp_ahead_hours": 50.3,
     "stamp_usable": true,
@@ -1318,11 +1318,12 @@
   "instruments_stale": []
  },
  "standing_orders": {
-  "count": 3,
+  "count": 4,
   "titles_ar": [
    "1. المشروع ما بيقفش (13 ديسمبر 2026، 09:35)",
    "2. الوقفة على المنصات الخارجية بقت جزئية (13 ديسمبر 2026، 11:14)",
-   "3. نطاق النشر للقراءة الآلية"
+   "3. نطاق النشر للقراءة الآلية",
+   "4. الخط الفاصل: إيه اللي يدخل الشجرة وإيه اللي ميدخلهاش (13 ديسمبر 2026، 16:43)"
   ],
   "publishing_scope": {
    "as_of": "2026-12-13T11:14:00+02:00",
@@ -1445,9 +1446,10 @@
   ],
   "rule_ar": "ما فيش صف من غير كوميت ومن غير إثبات من المنشور. والصف ما بيقفلش فجوة غير اللي بيسميها بـgap_ids بالاسم — مفتاح واحد مش بيقفل 11 سؤال مختلف."
  },
- "gap_count": 14,
+ "gap_count": 15,
  "by_class": {
   "ask.no_instrument": 9,
+  "data.input_missing": 1,
   "counter.coverage": 1,
   "data.missing": 2,
   "data.trend_stale": 1,
@@ -1535,6 +1537,20 @@
    "rank": 5
   },
   {
+   "id": "data.input_missing:channel-stats.json",
+   "class": "data.input_missing",
+   "severity": 78,
+   "title_ar": "مدخل المحرك مش موجود في الشجرة",
+   "why_ar": "channel-stats.json مش مقروء لا من الشجرة ولا من المنشور، فأرقام يوتيوب مش مقاسة",
+   "next_action_ar": "خط التطبيق يقول مساره الجديد، وبعدها المحرك يقرا منه",
+   "ask_ids": [],
+   "evidence": {
+    "key": "channel-stats.json",
+    "source": "missing"
+   },
+   "rank": 6
+  },
+  {
    "id": "counter.coverage:counter_coverage",
    "class": "counter.coverage",
    "severity": 76,
@@ -1550,7 +1566,7 @@
    },
    "fixed_at": "2026-12-13T07:26:00+02:00",
    "fixed_commit": "9cb6bfb",
-   "rank": 6
+   "rank": 7
   },
   {
    "id": "ask.no_instrument:ask:blogs-quality",
@@ -1566,7 +1582,7 @@
     "key": "ask:blogs-quality",
     "weight": 5
    },
-   "rank": 7
+   "rank": 8
   },
   {
    "id": "ask.no_instrument:ask:fiverr",
@@ -1582,7 +1598,7 @@
     "key": "ask:fiverr",
     "weight": 5
    },
-   "rank": 8
+   "rank": 9
   },
   {
    "id": "ask.no_instrument:ask:portfolio",
@@ -1598,7 +1614,7 @@
     "key": "ask:portfolio",
     "weight": 5
    },
-   "rank": 9
+   "rank": 10
   },
   {
    "id": "data.missing:channel-stats.json",
@@ -1611,7 +1627,7 @@
    "evidence": {
     "key": "channel-stats.json"
    },
-   "rank": 10
+   "rank": 11
   },
   {
    "id": "data.missing:evolution.json",
@@ -1624,7 +1640,7 @@
    "evidence": {
     "key": "evolution.json"
    },
-   "rank": 11
+   "rank": 12
   },
   {
    "id": "data.trend_stale:trend-engine",
@@ -1637,7 +1653,7 @@
    "evidence": {
     "key": "trend-engine"
    },
-   "rank": 12
+   "rank": 13
   },
   {
    "id": "ask.no_instrument:ask:comments",
@@ -1653,7 +1669,7 @@
     "key": "ask:comments",
     "weight": 4
    },
-   "rank": 13
+   "rank": 14
   },
   {
    "id": "site.page_no_description:batch",
@@ -1674,7 +1690,7 @@
      "https://msalah3003-blip.github.io/ar/preipo/"
     ]
    },
-   "rank": 14
+   "rank": 15
   }
  ],
  "counters": {
@@ -1699,7 +1715,7 @@
   "regressions": {
    "regressed": [],
    "regressed_count": 0,
-   "previous_run_at": "2026-12-13T09:36:05+02:00",
+   "previous_run_at": "2026-12-13T16:42:08+02:00",
    "why_ar": "صفحات كان فيها العدّاد ومساحته. دي مش نقص تغطية، دي بناء مسح السطر."
   },
   "comparability_ar": "أرقام العدّاد مش مقارنة ببعضها لحد ما التغطية توصل 100%. كل صفحة بتتحول من غير عدّاد لعدّاد بتزوّد الرقم من غير أي زائر جديد.",
@@ -1727,8 +1743,8 @@
  },
  "act_gate": {
   "needed": 3,
-  "consecutive_identical": 2,
-  "span_hours": 0.1,
+  "consecutive_identical": 1,
+  "span_hours": null,
   "min_span_hours": 24,
   "act_allowed": null,
   "gate_state_ar": "مقفولة لحد ما الليستة تفضل متطابقة على يوم كامل، مش على شوية ساعات",
