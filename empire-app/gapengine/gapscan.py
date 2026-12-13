@@ -459,6 +459,37 @@ def dormancy(site, cs, ext):
     return assets, instruments
 
 
+def main_branch_state():
+    """When main last moved.
+
+    Every hourly job in the estate now rides on a push instead of a cron, so a
+    quiet main is the single upstream cause of every downstream silence. One
+    timestamp makes that visible before it bites.
+    """
+    out = {"last_commit_at": None, "age_minutes": None, "stale": None,
+           "threshold_minutes": 90,
+           "how_ar": "وقت آخر كوميت على main. لو عدّى 90 دقيقة، كل حاجة ساعية في المشروع واقفة لنفس السبب — مش عشرين سبب."}
+    code, text = get_text("https://api.github.com/repos/msalah3003-blip/msalah3003-blip.github.io/commits?per_page=1", timeout=25)
+    if code != 200:
+        out["error"] = "github api %s" % code
+        return out
+    try:
+        row = json.loads(text)[0]
+        stamp = row["commit"]["author"]["date"]
+    except (ValueError, KeyError, IndexError):
+        out["error"] = "unreadable response"
+        return out
+    ts = parse_ts(stamp)
+    if not ts:
+        out["error"] = "unreadable timestamp"
+        return out
+    age = (datetime.now(timezone.utc) - ts).total_seconds() / 60.0
+    out["last_commit_at"] = ts.strftime("%Y-%m-%dT%H:%M:%SZ")
+    out["age_minutes"] = int(age)
+    out["stale"] = age > out["threshold_minutes"]
+    return out
+
+
 def external_numbers():
     """Numbers that already exist somewhere and were not being read."""
     out = {}
@@ -717,6 +748,7 @@ def main():
         "external": {"trend_generated_at": ext.get("trend"),
                      "articles_published_today": (ext.get("production") or {}).get("articles_published_today")},
         "schedule": sched,
+        "main": main_branch_state(),
         "production": production_velocity((cs or {}).get("channels")),
         "dormancy": {"count": len(dorm), "items": dorm,
                      "what_ar": "عدد الأصول النايمة: قناة أو مدونة أو موقع ساكت أكتر من 3 أيام (القنوات 7). الرقم ده اللي المفروض ينزل.",
@@ -743,6 +775,8 @@ def main():
     print("schedule: at write %s | read now %s (last %s, due %s)"
           % (sched["status_at_write"], sched["read_now"]["status"],
              sched["last_success_at"], sched["expected_next_at"]))
+    print("main: last commit %s (%s min old, stale=%s)"
+          % (out["main"]["last_commit_at"], out["main"]["age_minutes"], out["main"]["stale"]))
     print("production 24h: %s articles / %s videos | 7d: %s / %s | quiet blogs %d, quiet channels %d"
           % (out["production"]["articles_24h"], out["production"]["videos_24h"],
              out["production"]["articles_7d"], out["production"]["videos_7d"],

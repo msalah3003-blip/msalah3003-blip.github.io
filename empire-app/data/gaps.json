@@ -1,6 +1,6 @@
 {
  "schema": "empire.gaps/1",
- "generated_at": "2026-12-13T02:51:08+02:00",
+ "generated_at": "2026-12-13T02:54:37+02:00",
  "how_ar": "القراءة من الموقع المنشور نفسه (robots + الخرايط + كل صفحة) ومن ملفات البيانات المنشورة، ومقارنتها بطلبات محمد في gapengine/asks.json. مفيش تقديرات.",
  "state": {
   "site": {
@@ -119,15 +119,15 @@
   },
   "youtube": {
    "channels": 21,
-   "videos": 276,
-   "views": 96898,
+   "videos": 277,
+   "views": 96976,
    "subscribers": 115,
-   "read_at": "2026-12-13T02:17:00+02:00",
+   "read_at": "2026-12-13T02:51:00+02:00",
    "source": "served"
   },
   "evolution": {
    "cycles": 20,
-   "last_run_at": "2026-12-12T23:53:23+02:00",
+   "last_run_at": "2026-12-13T02:51:24+02:00",
    "source": "served"
   },
   "systems": {
@@ -141,13 +141,13 @@
   "articles_published_today": null
  },
  "schedule": {
-  "evaluated_at": "2026-12-13T00:51:15Z",
+  "evaluated_at": "2026-12-13T00:54:44Z",
   "cadence_minutes": 180,
   "grace_minutes": 45,
-  "last_success_at": "2026-12-12T21:57:27Z",
-  "covered_through": "2026-12-13T00:07:00Z",
-  "expected_next_at": "2026-12-13T00:07:00Z",
-  "minutes_late_at_write": 44,
+  "last_success_at": "2026-12-13T00:51:08Z",
+  "covered_through": "2026-12-13T03:07:00Z",
+  "expected_next_at": "2026-12-13T03:07:00Z",
+  "minutes_late_at_write": 0,
   "missed_slots_at_write": 0,
   "status_at_write": "ok",
   "cron": {
@@ -158,15 +158,22 @@
   "reader_rule_ar": "الملف ده صورة وقت الكتابة. القارئ يقارن الوقت الحالي بـexpected_next_at + grace_minutes. لو عدّى، التشغيل متأخر دلوقتي حتى لو status_at_write مكتوب ok.",
   "last_trigger": "local",
   "read_now": {
-   "read_at": "2026-12-13T00:51:15Z",
-   "deadline": "2026-12-13T00:52:00Z",
-   "minutes_late": 44,
+   "read_at": "2026-12-13T00:54:44Z",
+   "deadline": "2026-12-13T03:52:00Z",
+   "minutes_late": 0,
    "missed_slots": 0,
    "status": "ok"
   }
  },
+ "main": {
+  "last_commit_at": "2026-12-13T00:53:37Z",
+  "age_minutes": 1,
+  "stale": false,
+  "threshold_minutes": 90,
+  "how_ar": "وقت آخر كوميت على main. لو عدّى 90 دقيقة، كل حاجة ساعية في المشروع واقفة لنفس السبب — مش عشرين سبب."
+ },
  "production": {
-  "measured_at": "2026-12-13T00:51:15Z",
+  "measured_at": "2026-12-13T00:54:44Z",
   "articles_24h": 69,
   "articles_7d": 376,
   "videos_24h": 10,
@@ -407,7 +414,7 @@
    {
     "blog": "ghumood-wa-alghaz",
     "last_post": "2026-12-10T15:51:07Z",
-    "quiet_hours": 57.0,
+    "quiet_hours": 57.1,
     "feed_updated": "2026-12-12T16:55:08Z",
     "stamp_ahead_hours": 49.1,
     "stamp_usable": true,
@@ -417,7 +424,7 @@
    {
     "blog": "ummundoexplicado",
     "last_post": "2026-12-12T00:26:04Z",
-    "quiet_hours": 24.4,
+    "quiet_hours": 24.5,
     "feed_updated": "2026-12-12T17:00:33Z",
     "stamp_ahead_hours": 16.6,
     "stamp_usable": true,
@@ -427,7 +434,7 @@
    {
     "blog": "unmundoexplicado",
     "last_post": "2026-12-11T09:27:15Z",
-    "quiet_hours": 39.4,
+    "quiet_hours": 39.5,
     "feed_updated": "2026-12-12T17:01:09Z",
     "stamp_ahead_hours": 31.6,
     "stamp_usable": true,
@@ -437,7 +444,7 @@
    {
     "blog": "lemondeexplique",
     "last_post": "2026-12-11T09:24:32Z",
-    "quiet_hours": 39.4,
+    "quiet_hours": 39.5,
     "feed_updated": "2026-12-12T16:56:21Z",
     "stamp_ahead_hours": 31.5,
     "stamp_usable": true,
@@ -457,7 +464,7 @@
    {
     "blog": "diewelterklaert",
     "last_post": "2026-12-11T10:15:11Z",
-    "quiet_hours": 38.6,
+    "quiet_hours": 38.7,
     "feed_updated": "2026-12-12T17:10:41Z",
     "stamp_ahead_hours": 30.9,
     "stamp_usable": true,
@@ -467,7 +474,7 @@
    {
     "blog": "ilmondospiegato",
     "last_post": "2026-12-11T11:43:45Z",
-    "quiet_hours": 37.1,
+    "quiet_hours": 37.2,
     "feed_updated": "2026-12-12T21:01:04Z",
     "stamp_ahead_hours": 33.3,
     "stamp_usable": true,
@@ -818,14 +825,14 @@
    "class": "sync.video_without_page",
    "severity": 78,
    "title_ar": "فيديوهات منشورة من غير صفحة على الموقع",
-   "why_ar": "276 فيديو منشور و273 صفحة فيديو ظاهرة في الخرايط، يعني 3 فيديو لسه مالوش صفحة",
-   "next_action_ar": "شغّل مزامنة الفيديو بالصفحة على 3 فيديو وحدّث فهارس المواقع",
+   "why_ar": "277 فيديو منشور و273 صفحة فيديو ظاهرة في الخرايط، يعني 4 فيديو لسه مالوش صفحة",
+   "next_action_ar": "شغّل مزامنة الفيديو بالصفحة على 4 فيديو وحدّث فهارس المواقع",
    "ask_ids": [],
    "evidence": {
     "key": "videos_vs_pages",
-    "videos": 276,
+    "videos": 277,
     "pages": 273,
-    "missing": 3
+    "missing": 4
    },
    "rank": 9
   },
@@ -1026,7 +1033,7 @@
  "act_gate": {
   "needed": 3,
   "consecutive_identical": 5,
-  "span_hours": 4.0,
+  "span_hours": 4.1,
   "min_span_hours": 6,
   "act_allowed": false,
   "compared": "top 10 gap ids",
