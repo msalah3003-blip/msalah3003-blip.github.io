@@ -63,7 +63,7 @@ function render(d){
     '<p class="sub">أربعة عروض، روابطها تحمل معرّف التسويق '+esc(d.affiliate_id)+'. عند الشراء قد نحصل على عمولة، ولا يتغير السعر على المشتري.</p>'+
     '<p class="banner">الأرقام هنا هي الأسعار كما تعلنها صفحة البائع يوم التحقق '+esc(d.verified_on)+'. ليست أرباحًا ولا تقديرًا ولا توقعًا، ولا يوجد في هذه الشاشة رقم دخل واحد.</p>'+
     d.offers.map(card).join("")+
-    '<footer>مصدر البيانات: ملف '+SOURCE_JSON+' المنشور مع هذا العرض، مولَّد في '+esc(d.verified_on)+' من سوق Digistore24. كل رابط اختُبر يوم التحقق وعاد بصفحة تعمل. ما لا تذكره صفحة البائع لا نكتبه.</footer>';
+    '<footer>مصدر البيانات: ملف '+SOURCE_JSON+' المنشور مع هذا العرض، مولَّد في '+esc(d.verified_on)+' من سوق Digistore24. كل رابط اختُبر يوم التحقق وعاد بصفحة تعمل. ما لا تذكره صفحة البائع لا نكتبه.<a href="/disclosure/">إفصاح العمولة</a> </footer>';
 }
 render(DATA);
 fetch(SOURCE_JSON,{cache:"no-store"}).then(function(r){return r.ok?r.json():null}).then(function(d){ if(d&&d.offers){ render(d); } }).catch(function(){});
