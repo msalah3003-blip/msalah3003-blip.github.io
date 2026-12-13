@@ -1,0 +1,9 @@
+plugins { id 'com.android.application' }
+android {
+  namespace 'com.empire.control'
+  compileSdk 34
+  defaultConfig { applicationId 'com.empire.control'; minSdk 24; targetSdk 34; versionCode 407; versionName "2.10.10" }
+  signingConfigs { rel { storeFile file(System.getenv('KS_FILE') ?: 'none.jks'); storePassword System.getenv('KS_PASS'); keyAlias 'empire'; keyPassword System.getenv('KS_PASS') } }
+  buildTypes { release { minifyEnabled false; signingConfig signingConfigs.rel } }
+  compileOptions { sourceCompatibility JavaVersion.VERSION_17; targetCompatibility JavaVersion.VERSION_17 }
+}

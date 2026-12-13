@@ -1,0 +1,86 @@
+<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#0b0f1a"><title>One World Explained</title>
+<style>
+@font-face{font-family:Plex;src:url(fonts/IBMPlexSansArabic-Regular.ttf);font-weight:400}
+@font-face{font-family:Plex;src:url(fonts/IBMPlexSansArabic-SemiBold.ttf);font-weight:600}
+:root{--bg:#0b0f1a;--card:#121828;--s2:#1b2338;--line:#26304a;--tx:#e8ecf6;--mut:#8f9ab5;--pri:#5b6cf0;--pri2:#8b5cf6;--bad:#ff6b7a;--ok:#34d399;--warn:#f5b942}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{height:100%;margin:0}
+body{background:var(--bg);color:var(--tx);font-family:Plex,system-ui,sans-serif;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:20px;overflow-y:auto}
+.wrap{width:100%;max-width:380px;display:flex;flex-direction:column;gap:14px}
+.brand{display:flex;flex-direction:column;align-items:center;gap:6px}
+.brand img{width:54px;height:54px;border-radius:16px;object-fit:cover;background:var(--card)}
+h1{font-size:19px;font-weight:600;margin:0;text-align:center}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px}
+.mut{color:var(--mut);font-size:13px;line-height:1.9}
+.code{direction:ltr;text-align:center;letter-spacing:10px;font-size:26px;font-weight:600;padding:14px 10px;border-radius:14px;border:1px solid var(--line);background:var(--s2);color:var(--tx);width:100%;font-family:Plex}
+.code:focus{outline:none;border-color:var(--pri)}
+.btn{width:100%;height:50px;border-radius:15px;border:0;background:linear-gradient(90deg,var(--pri),var(--pri2));color:#fff;font-family:Plex;font-size:15px;font-weight:600;margin-top:12px}
+.btn:disabled{opacity:.45}
+.btn.ghost{background:var(--s2);border:1px solid var(--line);color:var(--tx)}
+.err{color:var(--bad);font-size:12.5px;min-height:18px;line-height:1.7;text-align:center}
+.ok{color:var(--ok);font-size:12.5px;min-height:18px;line-height:1.7;text-align:center}
+.foot{text-align:center;font-size:12.5px;color:var(--mut)}
+.foot a{color:var(--mut);text-decoration:underline;text-underline-offset:3px}
+.hide{display:none!important}
+.steps{display:flex;gap:8px;justify-content:center;margin:2px 0 4px}
+.stp{width:8px;height:8px;border-radius:50%;background:#2b3550}
+.stp.on{background:var(--pri)}
+</style></head><body>
+<div class="wrap">
+  <div class="brand"><img src="brand.png" alt=""><h1 id="h1">تحقق من هذا الجهاز</h1></div>
+  <div class="steps"><span class="stp on" id="s1"></span><span class="stp" id="s2"></span></div>
+  <div class="card">
+    <div class="mut" id="lead">التطبيق يطلب رمزا من بوت تيليجرام في أول دخول وبعد إعادة تشغيل الهاتف. بعد ذلك يفتح بالبصمة أو الرقم السري، ولا يسأل عن رمز في الفتح العادي.</div>
+    <input class="code" id="code" inputmode="numeric" autocomplete="one-time-code" maxlength="8" placeholder="••••••" aria-label="رمز التحقق">
+    <div class="err" id="err"></div>
+    <div class="ok" id="msg"></div>
+    <button class="btn" id="send">أرسل الرمز إلى تيليجرام</button>
+    <button class="btn hide" id="verify">تحقق وافتح</button>
+    <div class="mut" id="hint" style="margin-top:10px;text-align:center"></div>
+  </div>
+  <div class="foot"><a id="fallback" class="hide">الدخول بكلمة مرور السيرفر</a></div>
+</div>
+<script>
+var A=null;try{if(typeof Android!=='undefined'&&Android)A=Android;}catch(e){}
+var $=function(i){return document.getElementById(i);};
+var sent=false,cool=0,fails=0,timer=null;
+var st={};try{st=JSON.parse(A&&A.devState?A.devState():'{}')||{};}catch(e){}
+if(st.rebooted&&st.enrolled){$('h1').textContent='تأكيد بعد إعادة التشغيل';$('lead').textContent='الهاتف أعيد تشغيله. أدخل رمزا جديدا من بوت تيليجرام لفتح التطبيق. الجلسة والبيانات المحفوظة على الجهاز لا تُمس.';}
+function setErr(m){$('err').textContent=m||'';}
+function setMsg(m){$('msg').textContent=m||'';}
+function coolDown(n){
+  cool=n;$('send').disabled=true;
+  var t=function(){ $('send').textContent='إعادة الإرسال بعد '+cool+' ث'; cool--; if(cool<0){clearInterval(timer);$('send').disabled=false;$('send').textContent='أرسل رمزا جديدا';} };
+  t();timer=setInterval(t,1000);
+}
+function request(){
+  if(!A||!A.devRequestCode){setErr('هذا الإصدار لا يدعم تسجيل الجهاز.');return;}
+  setErr('');setMsg('جارٍ الإرسال...');
+  var r={};try{r=JSON.parse(A.devRequestCode('هاتف محمد'));}catch(e){r={ok:false,detail:'تعذر تنفيذ الطلب'};}
+  if(r.ok){
+    sent=true;setMsg('أُرسل الرمز إلى تيليجرام. صالح لوقت قصير ويُستخدم مرة واحدة.');
+    $('verify').classList.remove('hide');$('code').disabled=false;$('send').textContent='إعادة الإرسال بعد 60 ث';coolDown(59);
+    $('code').focus();
+  }else{
+    setMsg('');
+    setErr((r.status===404?'السيرفر لا يدعم تسجيل الجهاز بعد. ':'')+(r.detail||'تعذر إرسال الرمز')+' ('+(r.status||'—')+')');
+    if(r.status===404||r.status===-1){$('fallback').classList.remove('hide');}
+  }
+}
+function verify(){
+  var c=($('code').value||'').replace(/\D/g,'');
+  if(c.length<4){setErr('اكتب الرمز كاملا');return;}
+  setErr('');setMsg('جارٍ التحقق...');
+  var r={};try{r=JSON.parse(A.devEnroll(c,'هاتف محمد'));}catch(e){r={ok:false,detail:'تعذر تنفيذ الطلب'};}
+  if(r.ok){setMsg('تم. يُفتح التطبيق الآن.');$('verify').disabled=true;return;}
+  fails++;setMsg('');
+  setErr(r.detail||'الرمز غير صحيح أو انتهت صلاحيته');
+  if(fails>=2)$('fallback').classList.remove('hide');
+  if(fails>=2&&r.status===401)setErr('الرمز غير صحيح أو انتهت صلاحيته. اطلب رمزا جديدا.');
+}
+$('send').onclick=request;
+$('verify').onclick=verify;
+$('code').oninput=function(){var v=this.value.replace(/\D/g,'').slice(0,8);this.value=v;if(v.length>=6)setErr('');};
+$('fallback').onclick=function(){try{A.devPasswordFallback();}catch(e){}};
+if(st.rebooted&&st.enrolled){setTimeout(request,300);}else{$('code').disabled=true;}
+</script></body></html>

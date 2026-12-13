@@ -1,0 +1,147 @@
+<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#0b0f1a"><title>One World Explained</title>
+<style>
+@font-face{font-family:Plex;src:url(fonts/IBMPlexSansArabic-Regular.ttf);font-weight:400}
+@font-face{font-family:Plex;src:url(fonts/IBMPlexSansArabic-SemiBold.ttf);font-weight:600}
+:root{--bg:#0b0f1a;--card:#121828;--s2:#1b2338;--line:#26304a;--tx:#e8ecf6;--mut:#8f9ab5;--pri:#5b6cf0;--pri2:#8b5cf6;--bad:#ff6b7a;--ok:#34d399;--warn:#f5b942}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{height:100%;margin:0}
+body{background:var(--bg);color:var(--tx);font-family:Plex,system-ui,sans-serif;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:18px;overflow:hidden}
+.wrap{width:100%;max-width:360px;display:flex;flex-direction:column;align-items:center;gap:14px}
+.brand{display:flex;flex-direction:column;align-items:center;gap:6px;margin-bottom:2px}
+.brand img{width:56px;height:56px;border-radius:16px;object-fit:cover;background:var(--card)}
+h1{font-size:19px;font-weight:600;margin:0}
+.sub{font-size:13px;color:var(--mut);text-align:center;line-height:1.7;min-height:22px}
+.dots{display:flex;gap:12px;justify-content:center;height:18px;align-items:center;margin:2px 0}
+.dot{width:13px;height:13px;border-radius:50%;border:1.5px solid #3a4358;background:transparent;transition:background .12s,border-color .12s,transform .12s}
+.dot.on{background:var(--pri);border-color:var(--pri);transform:scale(1.06)}
+.shake{animation:sh .34s}
+@keyframes sh{0%,100%{transform:translateX(0)}25%{transform:translateX(-9px)}75%{transform:translateX(9px)}}
+.err{color:var(--bad);font-size:12.5px;min-height:18px;text-align:center;line-height:1.6}
+.cls{direction:ltr;unicode-bidi:isolate;text-align:center;font-size:12px;margin-top:3px;word-break:break-all;opacity:.9}
+.pad{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;width:100%;direction:ltr}
+.key{height:62px;border-radius:18px;background:var(--card);border:1px solid var(--line);color:var(--tx);font-family:Plex;font-size:24px;font-weight:600;display:flex;align-items:center;justify-content:center;user-select:none}
+.key:active{background:var(--s2)}
+.key.act{font-size:15px;color:var(--mut)}
+.key.bio{color:var(--pri2);font-size:16px;text-align:center}
+.key:disabled{opacity:.35}
+.go{width:100%;height:52px;border-radius:16px;border:0;background:linear-gradient(90deg,var(--pri),var(--pri2));color:#fff;font-family:Plex;font-size:16px;font-weight:600;opacity:.4;transition:opacity .15s}
+.go.on{opacity:1}
+.foot{display:flex;gap:18px;justify-content:center;margin-top:4px;font-size:12.5px}
+.foot a{color:var(--mut);text-decoration:none;border-bottom:1px solid transparent}
+.foot a:active{color:var(--tx)}
+#sheet{position:fixed;inset:0;background:rgba(5,8,16,.72);display:none;align-items:flex-end;z-index:9}
+#sheet>div{background:var(--card);border:1px solid var(--line);border-radius:20px 20px 0 0;padding:20px 18px 26px;width:100%}
+#sheet b{font-size:16px;font-weight:600}
+#sheet .mut{color:var(--mut);font-size:13px;line-height:1.9;margin-top:8px}
+.row{display:flex;gap:10px;margin-top:16px}
+.btn{flex:1;height:46px;border-radius:14px;border:1px solid var(--line);background:var(--s2);color:var(--tx);font-family:Plex;font-size:14px;font-weight:600}
+.btn.bad{background:#3a1d26;border-color:#5c2a35;color:#ffb3bc}
+.hide{display:none!important}
+</style></head><body>
+<div class="wrap">
+  <div class="brand"><img src="brand.png" alt=""><h1>One World Explained</h1></div>
+  <div class="sub" id="sub">أدخل الرقم السري</div>
+  <div class="dots" id="dots"></div>
+  <div class="err" id="err"></div>
+  <div class="pad" id="pad" dir="ltr"></div>
+  <button class="go" id="go">فتح</button>
+  <div class="foot"><a id="forgot">نسيت الرقم؟</a><a id="skip" class="hide">تخطي الآن</a></div>
+</div>
+<div id="sheet"><div>
+  <b id="shT">نسيت الرقم؟</b>
+  <div class="mut" id="shB">سيُمسح القفل من هذا الهاتف وتُسجَّل الخروج. بعدها تحتاج كلمة مرور السيرفر أو رمز استرجاع للدخول من جديد. لا يمكن استرجاع الرقم نفسه.</div>
+  <div class="row"><button class="btn" id="shNo">إلغاء</button><button class="btn bad" id="shYes">مسح القفل</button></div>
+</div></div>
+<script>
+var A=null;try{if(typeof Android!=='undefined'&&Android)A=Android;}catch(e){}
+var S={on:false,hasPin:false,len:0,bio:false,bioOn:true};
+try{if(A&&A.lockState)S=JSON.parse(A.lockState())||S;}catch(e){}
+var mode=S.hasPin?'unlock':'setup';
+var stage=1,first='',buf='',busy=false,lastGo=0;
+/* 2.6.104: same normalisation as the app's own PIN fields, so Arabic-Indic digits can never hash
+   differently from the Latin digits the keypad sends. */
+function normPin(s){return String(s==null?'':s)
+  .replace(/[\u0660-\u0669]/g,function(c){return String.fromCharCode(c.charCodeAt(0)-0x0660+48);})
+  .replace(/[\u06F0-\u06F9]/g,function(c){return String.fromCharCode(c.charCodeAt(0)-0x06F0+48);})
+  .replace(/[\u200B-\u200F\u061C\u00A0\u202A-\u202E]/g,'')
+  .replace(/[^0-9]/g,'');}
+var $=function(id){return document.getElementById(id);};
+function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
+function render(){
+  var sub=$('sub'),go=$('go'),skip=$('skip');
+  if(mode==='setup'){sub.textContent=(stage===1?'اختر رقما من 4 إلى 8 أرقام':'أعد كتابة الرقم نفسه');skip.classList.remove('hide');$('forgot').classList.add('hide');}
+  else{sub.textContent='أدخل الرقم السري';skip.classList.add('hide');}
+  var n=Math.max(buf.length, mode==='setup'?4:(S.len||6), 4);
+  var d='';for(var i=0;i<n;i++)d+='<span class="dot'+(i<buf.length?' on':'')+'"></span>';
+  $('dots').innerHTML=d;
+  var ready=buf.length>=4;
+  go.classList.toggle('on',ready);go.disabled=!ready;
+  go.textContent=mode==='setup'?(stage===1?'متابعة':'حفظ وفتح'):'فتح';
+}
+function pad(){
+  var k=[['1'],['2'],['3'],['4'],['5'],['6'],['7'],['8'],['9']];
+  var h='';
+  k.forEach(function(x){h+='<div class="key" data-d="'+x[0]+'">'+x[0]+'</div>';});
+  h+=((S.bio&&S.bioOn!==false)?'<div class="key bio" id="kbio">بصمة</div>':'<div class="key act" style="opacity:.25">—</div>');
+  h+='<div class="key" data-d="0">0</div><div class="key act" id="kdel">حذف</div>';
+  $('pad').innerHTML=h;
+  $('pad').querySelectorAll('[data-d]').forEach(function(el){el.onclick=function(){press(el.getAttribute('data-d'));};});
+  var b=$('kbio');if(b)b.onclick=bio;
+  var dl=$('kdel');if(dl)dl.onclick=function(){if(busy)return;buf=buf.slice(0,-1);$('err').textContent='';render();};
+}
+function fail(m){var d=$('dots');d.classList.remove('shake');void d.offsetWidth;d.classList.add('shake');$('err').textContent=m;buf='';render();}
+function press(d){
+  if(busy)return;
+  if(buf.length>=8)return;
+  buf+=d;$('err').textContent='';render();
+  if(mode==='unlock'&&S.len&&buf.length===S.len)submit();
+}
+function submit(){
+  if(busy)return;
+  buf=normPin(buf);
+  var t=Date.now();if(t-lastGo<500)return;lastGo=t;
+  if(buf.length<4){$('err').textContent='4 أرقام على الأقل';return;}
+  if(mode==='unlock'){
+    var ok=false;try{ok=A?A.checkPin(buf):false;}catch(e){ok=false;}
+    if(ok){busy=true;$('sub').textContent='تم الفتح';return;}
+    fail('الرقم غير صحيح');
+    return;
+  }
+  if(stage===1){first=buf;buf='';stage=2;render();return;}
+  if(buf!==first){stage=1;first='';fail('الرقمان غير متطابقين. ابدأ من جديد');return;}
+  var pin=buf,r='err';try{r=A?A.setPin(pin):'err';}catch(e){r='err';}
+  if(r!=='ok'){stage=1;first='';fail('تعذر حفظ الرقم على هذا الجهاز');return;}
+  var v=false;try{v=A?!!A.checkPin(pin):false;}catch(e){v=false;}
+  if(!v){stage=1;first='';try{if(A&&A.skipLock)A.skipLock();}catch(e){}
+    fail('حُفظ الرقم لكن التحقق منه فشل، وأُبقي القفل متوقفا حتى لا يُغلق عليك');return;}
+  busy=true;$('sub').textContent='تم';
+}
+function bio(){
+  if(busy)return;
+  if(!S.bio){$('err').textContent='لا بصمة على هذا الجهاز، استخدم الرقم';return;}
+  $('err').textContent='';$('sub').textContent='في انتظار البصمة...';
+  try{if(A&&A.bioPrompt)A.bioPrompt();}catch(e){$('sub').textContent='أدخل الرقم السري';}
+}
+window.__bioRes=function(s){
+  if(s&&s.indexOf('fail:')===0){var q=s.slice(5).split(':');var c=q[1]||'';var k=q[0]==='err'?'تعذر استخدام البصمة':'البصمة لم تعد تعمل';
+    $('sub').textContent=k+' — استخدم الرقم السري';
+    $('err').innerHTML=esc(k)+(c?'<div class="cls" dir="ltr">'+esc(c)+'</div>':'');return;}
+  if(s==='failed'){$('sub').textContent='لم تتطابق البصمة. جرّب مرة أخرى أو استخدم الرقم';return;}
+  if(s==='nobio'){$('sub').textContent='البصمة غير متاحة هنا، استخدم الرقم';return;}
+  if(s==='off'){$('sub').textContent='البصمة متوقفة من الإعدادات، استخدم الرقم';return;}
+  if(s==='cancel'||s==='error'){$('sub').textContent='أدخل الرقم السري';return;}
+};
+$('go').onclick=submit;
+var confirmFn=null;
+function sheet(title,body,label,fn){
+  $('shT').textContent=title;$('shB').textContent=body;$('shYes').textContent=label;confirmFn=fn;$('sheet').style.display='flex';
+}
+$('shYes').onclick=function(){$('sheet').style.display='none';try{if(confirmFn)confirmFn();}catch(e){}};
+$('forgot').onclick=function(){sheet('نسيت الرقم؟','سيُمسح القفل من هذا الهاتف وتُسجَّل الخروج. بعدها تحتاج كلمة مرور السيرفر أو رمز استرجاع للدخول من جديد. لا يمكن استرجاع الرقم نفسه.','مسح القفل',function(){try{if(A&&A.forgotPin)A.forgotPin();}catch(e){}});};
+$('shNo').onclick=function(){$('sheet').style.display='none';};
+$('skip').onclick=function(){var ok2=false;try{if(A&&A.skipLock){A.skipLock();ok2=true;}}catch(e){}
+  if(!ok2){$('err').textContent='تعذر تخطي القفل. أعد فتح التطبيق.';}};
+pad();render();
+if(mode==='unlock'&&S.bio&&S.bioOn!==false)setTimeout(function(){try{if(!busy)bio();}catch(e){}},400);
+if(!A){$('err').textContent='لا اتصال بطبقة القفل في التطبيق. أعد تشغيل التطبيق.';}
+</script></body></html>

@@ -1,0 +1,56 @@
+<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1">
+<title>استرجاع الحساب</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#0b0f1a;color:#e8ecf6;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;padding:20px 16px 40px}
+h1{font-size:20px;margin:6px 0 14px}.card{background:#121828;border:1px solid #232c44;border-radius:18px;padding:16px;margin-bottom:14px}
+.mut{color:#8d97b1;font-size:13px;line-height:1.9}label{display:block;margin:12px 0 6px;font-size:14px}
+input{width:100%;padding:14px;border-radius:12px;border:1px solid #2a3550;background:#0e1424;color:#fff;font-size:16px;outline:none}
+input:focus{border-color:#6d8cff}.btn{width:100%;margin-top:16px;padding:14px;border:0;border-radius:12px;background:#6d8cff;color:#fff;font-size:16px;font-weight:600}
+.btn.ghost{background:#1b2338;color:#cfd6ea}.btn:disabled{opacity:.5}
+.err{border-color:#ff6b7a;color:#ff6b7a}.ok{border-color:#2fd39a}
+.row{display:flex;gap:10px}
+</style></head><body>
+<h1>نسيت كلمة المرور</h1>
+<div id="form">
+<div class="card mut">اكتب واحدا من رموز الاسترجاع التي حفظتها، ثم كلمة المرور الجديدة مرتين. كل رمز يعمل مرة واحدة فقط.</div>
+<div class="card">
+<label for="code">رمز الاسترجاع</label><input id="code" dir="ltr" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false">
+<label for="p1">كلمة المرور الجديدة (8 أحرف على الأقل)</label><input id="p1" type="password" dir="ltr" autocomplete="new-password">
+<label for="p2">أعد كتابة كلمة المرور</label><input id="p2" type="password" dir="ltr" autocomplete="new-password">
+<div id="msg" style="margin-top:14px"></div>
+<button class="btn" id="go">تغيير كلمة المرور</button>
+<button class="btn ghost" id="bk">رجوع لتسجيل الدخول</button>
+</div></div>
+<div id="done" style="display:none"><div class="card ok"><b style="font-size:17px">تم تغيير كلمة المرور</b><div id="rem" class="mut" style="margin-top:8px"></div>
+<button class="btn" id="si">تسجيل الدخول بكلمة المرور الجديدة</button></div></div>
+<script>
+var _id=0,_w={};
+function __r(id,st,tx){var f=_w[id];delete _w[id];if(f)f(st,tx);}
+function appBack(){try{Android.backToLogin();}catch(e){}return true;}
+function $(s){return document.querySelector(s);}
+function show(t,cls){var m=$('#msg');m.innerHTML='';if(!t)return;var d=document.createElement('div');d.className='card '+(cls||'err');d.style.marginBottom='0';d.textContent=t;m.appendChild(d);}
+function call(path,body){return new Promise(function(res){var id=++_id;_w[id]=function(st,tx){var j={};try{j=JSON.parse(tx);}catch(e){}res({st:st,j:j});};try{Android.req(id,'POST',path,JSON.stringify(body));}catch(e){res({st:-1,j:{}});}});}
+$('#bk').onclick=appBack;$('#si').onclick=appBack;
+$('#go').onclick=async function(){
+  var code=$('#code').value.trim(),p1=$('#p1').value,p2=$('#p2').value;
+  if(!code){show('اكتب رمز الاسترجاع');return;}
+  if(p1.length<8){show('كلمة المرور أقل من 8 أحرف');return;}
+  if(p1!==p2){show('كلمتا المرور غير متطابقتين');return;}
+  var b=$('#go');b.disabled=true;show('جاري التحقق...','mut');
+  var r=await call('/api/auth/recovery/verify',{code:code,new_password:p1});
+  $('#p1').value='';$('#p2').value='';
+  b.disabled=false;
+  if(r.st===200&&r.j&&r.j.ok===true){
+    $('#code').value='';
+    var n=r.j.remaining;
+    $('#rem').textContent=(typeof n==='number')?('عدد رموز الاسترجاع المتبقية: '+n+(n===0?'. لا يوجد رمز متبقٍ، أنشئ دفعة جديدة بعد الدخول.':'')):'عدد الرموز المتبقية غير متاح من السيرفر.';
+    $('#form').style.display='none';$('#done').style.display='block';return;}
+  if(r.st===401){show('الكود غلط');return;}
+  if(r.st===422){show('كلمة المرور أقل من 8 أحرف أو غير مقبولة من السيرفر');return;}
+  if(r.st===429){show('محاولات كثيرة. انتظر قليلا ثم جرّب.');return;}
+  if(r.st===404){show('السيرفر لا يملك مسار الاسترجاع حاليا (404).');return;}
+  if(r.st===403){show('السيرفر رفض الطلب (403). لم تتغير كلمة المرور.');return;}
+  if(r.st<=0){var bs='';try{bs=Android.base();}catch(e){}show('تعذر الوصول للسيرفر. العنوان: '+bs+'. لم تتغير كلمة المرور.');return;}
+  show('رد غير متوقع من السيرفر ('+r.st+'). لم تتغير كلمة المرور.');
+};
+</script></body></html>

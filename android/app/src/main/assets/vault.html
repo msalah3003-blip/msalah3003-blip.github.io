@@ -1,0 +1,407 @@
+<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#0b0f1a"><title>خزنة الحسابات</title>
+<style>
+@font-face{font-family:Plex;src:url(fonts/IBMPlexSansArabic-Regular.ttf);font-weight:400}
+@font-face{font-family:Plex;src:url(fonts/IBMPlexSansArabic-SemiBold.ttf);font-weight:600}
+:root{--bg:#0b0f1a;--card:#121828;--s2:#1b2338;--line:#26304a;--tx:#e8ecf6;--mut:#8f9ab5;--pri:#5b6cf0;--pri2:#8b5cf6;--bad:#ff6b7a;--ok:#34d399;--warn:#f5b942}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{height:100%;margin:0}
+body{background:var(--bg);color:var(--tx);font-family:Plex,system-ui,sans-serif;font-size:15px;display:flex;flex-direction:column;overflow:hidden}
+header{display:flex;align-items:center;gap:10px;padding:14px 16px;border-bottom:1px solid var(--line);flex:none}
+header h1{font-size:18px;margin:0;font-weight:600;flex:1}
+main{flex:1;overflow-y:auto;padding:14px 16px 28px}
+.ib{width:40px;height:40px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--tx);font-family:Plex;font-size:15px;display:flex;align-items:center;justify-content:center}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px;margin-bottom:10px}
+.mut{color:var(--mut);font-size:13px;line-height:1.8}
+.row{display:flex;align-items:center;gap:10px}
+.item{display:flex;align-items:center;gap:12px;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:12px 14px;margin-bottom:8px}
+.item .av{width:40px;height:40px;border-radius:12px;background:var(--s2);display:flex;align-items:center;justify-content:center;font-weight:600;color:var(--pri2);flex:none}
+.item .t{flex:1;min-width:0}.item b{display:block;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.item small{display:block;color:var(--mut);font-size:12.5px;direction:ltr;text-align:right;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.chip{font-size:11px;padding:3px 8px;border-radius:9px;background:var(--s2);color:var(--mut)}
+label{display:block;font-size:13px;color:var(--mut);margin:12px 0 6px}
+input,textarea{width:100%;height:48px;border-radius:14px;border:1px solid var(--line);background:var(--s2);color:var(--tx);font-family:Plex;font-size:15px;padding:0 14px}
+input.ltr,textarea.ltr{direction:ltr;text-align:left}
+.btn{height:48px;border-radius:14px;border:1px solid var(--line);background:var(--s2);color:var(--tx);font-family:Plex;font-size:15px;font-weight:600;padding:0 16px}
+.btn.pri{border:0;background:linear-gradient(90deg,var(--pri),var(--pri2));color:#fff}
+.btn.bad{background:#3a1d26;border-color:#5c2a35;color:#ffb3bc}
+.btn:disabled{opacity:.45}
+.err{color:var(--bad);font-size:13px;min-height:20px;line-height:1.7;margin-top:8px}
+.cls{direction:ltr;unicode-bidi:isolate;text-align:center;font-size:12px;margin-top:2px;word-break:break-all;opacity:.85}
+.ok{color:var(--ok)}
+.field{display:flex;align-items:center;gap:10px;padding:12px 0;border-bottom:1px solid var(--line)}
+.field:last-child{border-bottom:0}
+.field .k{font-size:12px;color:var(--mut)}
+.field .v{flex:1;min-width:0;direction:ltr;text-align:left;word-break:break-all;font-size:16px}
+.field .l{flex:1;min-width:0}
+.sm{height:38px;border-radius:11px;font-size:13px;padding:0 12px}
+.code{font-size:28px;letter-spacing:3px;font-weight:600;direction:ltr;text-align:left}
+.ring{width:44px;height:44px;flex:none;position:relative}
+.ring svg{transform:rotate(-90deg)}.ring b{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:600}
+#sheet{position:fixed;inset:0;background:rgba(5,8,16,.72);display:none;align-items:flex-end;z-index:9}
+#sheet>div{background:var(--card);border:1px solid var(--line);border-radius:20px 20px 0 0;padding:20px 18px 26px;width:100%;max-height:90vh;overflow-y:auto}
+.hide{display:none!important}
+.empty{text-align:center;padding:40px 10px}.empty b{display:block;font-size:16px;margin-bottom:6px}
+</style></head><body>
+<header><button class="ib" id="hb" aria-label="رجوع">›</button><img src="brand.png" alt="" width="34" height="34" style="border-radius:9px;flex:none"><h1 id="ht">خزنة الحسابات</h1><button class="ib hide" id="ha">+</button></header>
+<main id="m"></main>
+<div id="sheet"><div id="sb"></div></div>
+<script>
+var V=null;try{if(typeof Vault!=='undefined'&&Vault)V=Vault;}catch(e){}
+var $=function(i){return document.getElementById(i);};
+function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
+/* 2.6.104: the Gemini key was replaced on 9 Dec. This is a record of the check that was actually run,
+   with its own time, not a live claim: the app cannot test a key itself. */
+var CHECKS={tested_on_ar:'9 ديسمبر 2026، 3:33 ص',by_ar:'فحص من الوكيل',checks:[
+ {name:'Google AI Studio API key (Gemini)',state:'working',tested_on_ar:'9 ديسمبر 2026، 3:33 ص',code:'200',detail_short:'gemini-flash-latest → gemini-3.8-flash'},
+ {name:'Facebook Pages API token',state:'working',tested_on_ar:'8 ديسمبر 2026',code:'200',detail_short:'200'}
+],missing:[{name:'AdSense',why_ar:'لا يوجد مدخل محفوظ له في الخزنة، فمفيش كلمة مرور تُملأ. لو عايز الخزنة تحمله، أضفه من «إضافة حساب».'}]};
+var pend={},seq=0,screen='',cur=null,curId=null,showPw=false,tick=null,list=[],showDel=false,q='';
+window.__vres=function(id,r){var f=pend[id];if(f){delete pend[id];f(r);}};
+function call(fn){var a=[].slice.call(arguments,1);return new Promise(function(res){var id='c'+(++seq);pend[id]=res;try{V[fn].apply(V,a.concat([id]));}catch(e){delete pend[id];res('err:bridge');}});}
+function sync(fn){try{return V[fn].apply(V,[].slice.call(arguments,1));}catch(e){return 'err:bridge';}}
+function st(){try{return JSON.parse(V.state());}catch(e){return null;}}
+function setH(t,back,add){$('ht').textContent=t;$('hb').classList.toggle('hide',!back);$('ha').classList.toggle('hide',!add);}
+function stopTick(){if(tick){clearInterval(tick);tick=null;}}
+function clearSecrets(){cur=null;showPw=false;stopTick();}
+var ERR={'err:locked':'الخزنة مقفلة','err:write':'تعذر الحفظ على هذا الجهاز. لم يتغير شيء','err:fail':'فشلت العملية','err:bridge':'لا اتصال بطبقة الخزنة في التطبيق','err:short':'8 خانات على الأقل، أرقام أو حروف، لأن الرقم القصير يُخمَّن بسرعة','err:name':'اكتب اسم الموقع','err:busy':'عملية أخرى قيد التنفيذ','err:picker':'تعذر فتح مختار الملفات','err:passshort':'عبارة النسخة 10 أحرف على الأقل','err:totp_char':'رمز TOTP غير صالح: يجب أن يكون base32 أو رابط otpauth','err:totp_short':'رمز TOTP قصير جدا','err:totp_params':'هذا الرمز يستخدم إعدادات غير مدعومة. المدعوم: SHA-1 و6 أرقام و30 ثانية فقط','err:totp_empty':'رمز TOTP فارغ','err:missing':'ملف الخزنة غير موجود','err:exists':'الخزنة موجودة أصلا', 'err:format':'هذا الملف ليس قائمة حسابات صالحة','bio:cancel':'لم تُشغَّل البصمة، ألغيت السؤال','bio:failed':'لم تتطابق البصمة، جرّب تاني أو استخدم الرقم السري','bio:lockout':'محاولات بصمة كثيرة. استخدم الرقم السري','bio:stale':'بصمة هذا الجهاز لم تعد تفتح الخزنة. استخدم الرقم السري ثم شغّلها من جديد','bio:invalid':'تغيّرت بصمات هذا الجهاز، فأُوقفت بصمة الخزنة. استخدم الرقم السري ثم شغّلها من جديد','bio:off':'البصمة غير مفعّلة لهذه الخزنة. استخدم الرقم السري','bio:nobio':'لا بصمة على هذا الجهاز. استخدم الرقم السري','bio:err':'تعذر استخدام البصمة. استخدم الرقم السري','bio:none':'البصمة لا تستطيع فتح الخزنة على هذا الهاتف. الرقم السري هو الطريقة، والبصمة تبقى تعمل لقفل التطبيق.'};
+function em(r){return ERR[r]||'فشلت العملية ('+esc(String(r).slice(0,24))+')';}
+/* 2.6.4: the class, the stage, the message and the top frame, each on its own LTR line */
+function bioDetail(code){
+  var p=String(code||'').split('|');
+  var c=String(p[0]||'').split(':').pop();
+  var o='';
+  if(c)o+='<div class="cls" dir="ltr">'+esc(c)+'</div>';
+  for(var i=1;i<p.length;i++){if(p[i])o+='<div class="cls" dir="ltr">'+esc(p[i])+'</div>';}
+  return o;
+}
+
+/* ---- gate: fail closed ---- */
+function gate(){
+  clearSecrets();$('sheet').style.display='none';
+  if(!V){screen='dead';setH('خزنة الحسابات',false,false);$('m').innerHTML='<div class="empty"><b>لا اتصال بطبقة الخزنة</b><div class="mut">الخزنة لا تُفتح بدون هذه الطبقة. أعد تشغيل التطبيق. لا يوجد شيء معروض هنا عن قصد.</div></div>';return;}
+  var s=st();if(!s){screen='dead';setH('خزنة الحسابات',false,false);$('m').innerHTML='<div class="empty"><b>تعذر قراءة حالة الخزنة</b><div class="mut">لن تُفتح الخزنة بدون التحقق. أعد فتح التطبيق.</div></div>';return;}
+  if(s.unlocked){screen='list';return showList();}
+  if(!s.exists)return showCreate();
+  showUnlock(s);
+}
+function showCreate(){
+  screen='create';setH('إنشاء الخزنة',false,false);
+  $('m').innerHTML='<div class="card"><b>خزنة مشفرة على هذا الهاتف فقط</b><div class="mut">كل شيء يُشفَّر بـ AES-256 بمفتاح مشتق من الرقم السري. لا شيء يُرسل لأي سيرفر ولا يُكتب في GitHub. إن نسيت الرقم لا يمكن لأحد فتح الخزنة، ولا يوجد استرجاع. احتفظ بنسخة احتياطية مشفرة.</div></div>'+
+  '<label>سر الخزنة: 8 خانات على الأقل، أرقام أو عبارة</label><input id="s1" type="password" class="ltr" autocomplete="off" autocapitalize="none" spellcheck="false">'+
+  '<label>أعد كتابته</label><input id="s2" type="password" class="ltr" autocomplete="off" autocapitalize="none" spellcheck="false">'+
+  '<div class="err" id="e" role="alert"></div><div class="mut" id="w"></div>'+
+  '<div class="row" style="margin-top:14px"><button class="btn pri" style="flex:1" id="go">إنشاء الخزنة</button></div>'+
+  '<div class="row" style="margin-top:10px"><button class="btn" style="flex:1" id="rs">استرجاع من نسخة احتياطية</button></div>';
+  $('s1').oninput=function(){var v=$('s1').value;$('w').textContent=/^\d{8,11}$/.test(v)?'أرقام فقط تُخمَّن أسرع من الحروف. عبارة من كلمات أقوى وأسهل في الكتابة.':'';};
+  $('go').onclick=async function(){var a=$('s1').value,b=$('s2').value;
+    if(a.length<8){$('e').textContent=em('err:short');return;}
+    if(a!==b){$('e').textContent='الرقمان غير متطابقين';return;}
+    $('go').disabled=true;$('e').textContent='';$('e').className='err ok';$('e').textContent='جارٍ إنشاء المفتاح...';
+    var r=await call('create',a);$('s1').value='';$('s2').value='';
+    if(r==='ok'){gate();}else{$('go').disabled=false;$('e').className='err';$('e').textContent=em(r);}};
+  $('rs').onclick=function(){importSheet(true);};
+}
+function showUnlock(s){
+  screen='unlock';setH('خزنة الحسابات',false,false);
+  var b=String((s&&s.bio)?s.bio:(sync('bioOn')||'no'));
+  var bf=(s&&s.biofail)?Number(s.biofail):0;
+  var can=(b==='on');
+  var head=(can&&bf>0)
+    ?'<div class="card"><b>الخزنة مقفلة</b><div class="mut">البصمة لم تنجح على هذا الهاتف، فالرقم السري هو الطريقة. يمكنك تجربة البصمة مرة أخرى من الزر تحت.</div></div>'
+    :(can?'<div class="card"><b>الخزنة مقفلة</b><div class="mut">افتحها ببصمتك، أو اكتب الرقم السري تحت.</div></div>'
+         :'<div class="card"><b>الخزنة مقفلة</b><div class="mut">اكتب الرقم السري للخزنة. لا تُفتح بدونه.</div></div>');
+  var fpBtn=can?('<div class="row" style="margin:6px 0"><button class="btn '+(bf>0?'':'pri')+'" style="flex:1" id="bg">افتح بالبصمة</button></div>'):'';
+  var pwBtn='<div class="row" style="margin-top:14px"><button class="btn '+((can&&bf===0)?'':'pri')+'" style="flex:1" id="go">'+(can?'فتح بالرقم السري':'فتح')+'</button></div>';
+  var hint=(b==='off')?'<div class="mut" style="margin-top:10px">يمكنك تشغيل فتح الخزنة بالبصمة بعد فتحها.</div>':'';
+  var mo='';try{mo=sync('bioMode');}catch(e){}
+  if(can&&mo==='b')hint+='<div class="mut" style="margin-top:10px">البصمة تفضل شغالة لمدة ثلاثين ثانية بعد المسح.</div>';
+  $('m').innerHTML=head+(bf>0?'':fpBtn)+
+  '<label>'+(can?'أو اكتب الرقم السري':'الرقم السري')+'</label><input id="s1" type="password" class="ltr" autocomplete="off" autocapitalize="none" spellcheck="false">'+
+  '<div class="err" id="e" role="alert"></div>'+pwBtn+(bf>0?fpBtn:'')+hint+
+  '<div class="row" style="margin-top:12px"><button class="btn" style="flex:1" id="rp3">إرسال تقرير عن المشكلة</button></div>';
+  if(s&&s.wait>0)$('e').textContent='محاولات كثيرة خاطئة. انتظر '+s.wait+' ثانية';
+  var f=async function(){var v=$('s1').value;if(!v)return;$('go').disabled=true;$('e').className='err ok';$('e').textContent='جارٍ فتح الخزنة...';
+    var r=await call('unlock',v);$('s1').value='';
+    if(r==='ok'){gate();return;}
+    $('go').disabled=false;$('e').className='err';
+    if(r==='bad')$('e').textContent='الرقم غير صحيح';
+    else if(r.indexOf('wait:')===0)$('e').textContent='محاولات كثيرة خاطئة. انتظر '+r.slice(5)+' ثانية';
+    else $('e').textContent=em(r);};
+  $('go').onclick=f;$('s1').onkeydown=function(e){if(e.key==='Enter')f();};
+  if($('rp3')){$('rp3').onclick=reportSheet;}
+  if($('bg')){$('bg').onclick=function(){bioOpen();};if(bf===0)setTimeout(function(){try{if(document.getElementById('bg'))bioOpen();}catch(e){}},350);}
+}
+async function bioOpen(){
+  var bt=$('bg');if(!bt||bt.disabled)return;
+  bt.disabled=true;$('e').className='err ok';$('e').textContent='في انتظار البصمة...';
+  var r=await call('unlockBio');
+  if(r==='ok'){gate();return;}
+  if(r.indexOf('bio:err')===0){
+    gate();
+    var e2=$('e');if(e2){e2.className='err';e2.innerHTML='تعذر استخدام البصمة. استخدم الرقم السري.'+bioDetail(r);}
+    return;
+  }
+  if(r.indexOf('bio:stale')===0||r.indexOf('bio:invalid')===0){
+    gate();
+    var e3=$('e');if(e3){e3.className='err';e3.innerHTML='بصمة هذا الهاتف لم تعد تفتح الخزنة، وأُوقفت. استخدم الرقم السري، وبعد الفتح شغّلها من جديد مرة واحدة.'+bioDetail(r);}
+    return;
+  }
+  bt.disabled=false;$('e').className='err';$('e').textContent=em(r);
+}
+
+/* ---- list ---- */
+// Local history can show what happened on a recent attempt, not whether a session is still valid.
+function vaultGroup(x){
+  if(!x.noUser&&!x.noPass)return 'saved';
+  if(x.loginSignal&&x.loginSignal.state==='seen_ok')return 'session';
+  if(x.loginSignal&&['seen_fail','code_needed'].indexOf(x.loginSignal.state)>=0)return 'action';
+  return 'unknown';
+}
+function vaultSignalTime(x){
+  if(!x.loginSignal||!x.loginSignal.at)return '';
+  var d=new Date(x.loginSignal.at);
+  try{return '<bdi dir="ltr">'+esc(new Intl.DateTimeFormat('en-GB',{timeZone:'Africa/Cairo',day:'2-digit',month:'2-digit',year:'numeric',hour:'2-digit',minute:'2-digit'}).format(d))+'</bdi>';}catch(e){return '';}
+}
+function showList(){
+  stopTick();cur=null;curId=null;screen='list';setH('خزنة الحسابات',true,true);
+  var r=sync('list');
+  if(r.indexOf('err:')===0){if(r==='err:locked')return gate();$('m').innerHTML='<div class="empty"><b>تعذر قراءة الخزنة</b><div class="mut">'+em(r)+'</div></div>';return;}
+  try{list=JSON.parse(r);}catch(e){$('m').innerHTML='<div class="empty"><b>تعذر قراءة الخزنة</b></div>';return;}
+  var live=list.filter(function(x){return !x.deleted;}),del=list.filter(function(x){return x.deleted;});
+  var ql=q.trim().toLowerCase();
+  var shown=live.filter(function(x){return !ql||(x.name+' '+x.user+' '+x.url).toLowerCase().indexOf(ql)>=0;});
+  var vg={saved:0,session:0,action:0,unknown:0};live.forEach(function(x){vg[vaultGroup(x)]++;});
+  var chkOf=function(n){var t=String(n||'').trim();for(var i=0;i<CHECKS.checks.length;i++){if(CHECKS.checks[i].name===t)return CHECKS.checks[i];}return null;};
+  var ckFail=0,ckOk=0;live.forEach(function(x){var c=chkOf(x.name);if(c){if(c.state==='failing')ckFail++;else if(c.state==='working')ckOk++;}});
+  var failList=CHECKS.checks.filter(function(c){return c.state==='failing';}).map(function(c){return '<div style="margin-top:8px;color:#ffb3bc;line-height:1.8">لا يعمل: <b>'+esc(c.name)+'</b> — '+esc(c.detail_short)+' · فُحص '+esc(c.tested_on_ar)+'</div>';}).join('');
+  /* 2.6.104: each entry shows the code it actually answered, what answered it, and the moment it was
+     checked. One line says who ran the check and that the date is the check's, not the screen's. */
+  var perEntry=CHECKS.checks.map(function(c){
+    var line='HTTP '+esc(c.code||'');
+    if(c.detail_short&&String(c.detail_short)!==String(c.code||''))line+=' · '+esc(c.detail_short);
+    /* the name and the result stay inside one LTR box each, and the Arabic date keeps its own line, so no
+       separator ever straddles the two directions */
+    return '<div style="margin-top:10px;line-height:1.7"><bdi dir="ltr" style="display:block">'+esc(c.name)+'</bdi>'+
+      '<bdi dir="ltr" style="display:block;font-size:12px">'+line+'</bdi>'+
+      '<div style="font-size:12px">فُحص '+esc(c.tested_on_ar)+'</div></div>';}).join('');
+  var hc='<div class="card"><b>فحص كلمات المرور</b><div class="mut" style="margin-top:6px;line-height:1.9">فُحصت فعليا '+CHECKS.checks.length+' مداخل. يعمل: '+ckOk+' · لا يعمل: '+ckFail+' · والباقي لم يُفحص وما زال مجهولا.'+perEntry+failList+'<div style="margin-top:10px">التطبيق مش بيفحص المفاتيح بنفسه: كل سطر فوق نتيجة فحص اتعمل '+(CHECKS.by_ar?esc(CHECKS.by_ar):'من برّه')+'، والتاريخ المكتوب هو وقت الفحص مش وقت فتحك للشاشة.</div></div></div>';
+  var summary='<div class="card"><b>حالة البيانات على الموبايل</b><div class="mut" style="margin-top:6px;line-height:1.9">'+
+    '<div>'+vg.saved+' بيانات دخول محفوظة</div><div>'+vg.session+' فاضي أو ناقص، وآخر دخول اتسجل ناجح</div><div>'+vg.action+' آخر محاولة محتاجة تدخل</div>'+
+    (vg.unknown?'<div>'+vg.unknown+' فاضي أو ناقص والجلسة غير مؤكدة</div>':'')+
+    '<div style="margin-top:6px;font-size:12px">مش مطلوب تملا كل الصفوف. افتح الموقع الأول. نتيجة آخر دخول من الموبايل، ومش ضمان للجلسة دلوقتي.</div></div></div>';
+  var h=summary+'<input id="q" class="ltr" placeholder="بحث" value="'+esc(q)+'" style="margin-bottom:12px" autocomplete="off">';
+  if(!live.length)h+='<div class="empty"><b>الخزنة جاهزة وفارغة</b><div class="mut">لم يُحفظ فيها أي حساب بعد. أنت من يكتب البيانات بنفسك، ولا شيء يُرسل لأي مكان.</div><div style="margin-top:16px"><button class="btn pri" id="ad0" style="width:100%">إضافة حساب</button></div></div>';
+  else if(!shown.length)h+='<div class="empty"><div class="mut">لا نتائج</div></div>';
+  shown.forEach(function(x){var g=vaultGroup(x), time=vaultSignalTime(x);
+    var sub=x.user?'<bdi dir="auto">'+esc(x.user)+'</bdi>':'';
+    if(g==='session')sub='آخر دخول اتسجل ناجح'+(time?'<br>'+time:'');
+    if(g==='action')sub=(x.loginSignal.state==='code_needed'?'آخر محاولة طلبت كود':'آخر دخول ما نجحش')+(time?'<br>'+time:'');
+    if(g==='unknown')sub='الجلسة ما اتأكدتش';
+    var label=g==='saved'?'بيانات محفوظة':g==='session'?'فاضي':g==='action'?'راجع الدخول':(x.noPass&&x.noUser?'فاضي':'بيانات ناقصة');
+    h+='<div class="item" data-id="'+esc(x.id)+'"><div class="av">'+esc((x.name||'?').trim().charAt(0).toUpperCase())+'</div><div class="t"><bdi dir="auto"><b>'+esc(x.name||'بلا اسم')+'</b></bdi>'+(sub?'<small>'+sub+'</small>':'')+'</div><span class="chip" style="background:'+(g==='saved'?'#16301f;color:#8fe0a8':g==='session'?'#14283d;color:#8ec5ff':'#3a2f12;color:#f5b942')+'">'+label+'</span>' +(x.totp?'<span class="chip">رمز</span>':'')+(function(){var c=chkOf(x.name);if(!c)return '';return c.state==='failing'?'<span class="chip" style="background:#3a1d26;color:#ffb3bc" title="فُحص '+esc(c.tested_on_ar)+'">لا يعمل · '+esc(c.code)+'</span>':'<span class="chip" style="background:#16301f;color:#8fe0a8" title="فُحص '+esc(c.tested_on_ar)+'">يعمل</span>';})()+
+    '<div class="row" style="gap:6px;flex:none">'+
+      (x.noPass?'':'<button class="btn sm" data-cp="'+esc(x.id)+'">نسخ</button>')+
+      '<button class="btn sm" data-op="'+esc(x.id)+'">فتح</button>'+
+    '</div></div>';});
+  if(live.length)h+='<div class="row" style="margin-top:12px"><button class="btn pri" id="ad1" style="flex:1">إضافة حساب</button></div>';
+  h+=hc;
+  if(CHECKS.missing&&CHECKS.missing.length){h+='<div class="card" style="margin-top:12px;border-color:#5c4a1a"><b style="color:#f5b942">حسابات بلا مدخل في الخزنة</b><div class="mut" style="margin-top:6px;line-height:1.9">'+CHECKS.missing.map(function(m){return '<b>'+esc(m.name)+'</b> — '+esc(m.why_ar);}).join('<br>')+'</div></div>';}
+  h+='<div class="row" style="margin-top:12px"><button class="btn" style="flex:1" id="st">الإعدادات والنسخ الاحتياطي</button></div>';
+  h+='<div class="row" style="margin-top:8px;gap:8px"><button class="btn" style="flex:1" id="lk">اقفل الخزنة</button></div>';
+  var bio=String(sync('bioOn')||'no');
+  if(bio==='on')h+='<div class="row" style="margin-top:8px"><button class="btn" style="flex:1" id="boff">إيقاف فتح الخزنة بالبصمة</button></div>';
+  else if(bio==='off')h+='<div class="row" style="margin-top:8px"><button class="btn" style="flex:1" id="bon">تشغيل فتح الخزنة بالبصمة</button></div>';
+  if(del.length)h+='<div class="mut" style="margin-top:16px;text-align:center" id="tg">'+(showDel?'إخفاء':'عرض')+' المحذوفات ('+del.length+')</div>';
+  if(showDel)del.forEach(function(x){h+='<div class="item" style="opacity:.7"><div class="t"><b>'+esc(x.name)+'</b><small>محذوف</small></div><button class="btn sm" data-r="'+esc(x.id)+'">استعادة</button></div>';});
+  $('m').innerHTML=h;
+  var qi=$('q');if(qi)qi.oninput=function(){q=qi.value;var p=qi.selectionStart;showList();var n=$('q');if(n){n.focus();try{n.setSelectionRange(p,p);}catch(e){}}};
+  $('m').querySelectorAll('.item[data-id]').forEach(function(el){el.onclick=function(){showDetail(el.getAttribute('data-id'));};});
+  /* 2.6.54: one tap from the row itself - copy the password, or open the site in the app's browser. */
+  $('m').querySelectorAll('[data-cp]').forEach(function(el){el.onclick=function(ev){ev.stopPropagation();
+    var r=sync('copy',el.getAttribute('data-cp'),'pass');
+    if(r==='ok')alertS('اتنسخت كلمة المرور. تُمسح من الحافظة بعد 30 ثانية.');
+    else if(r==='err:locked')gate();else alertS(em(r));};});
+  $('m').querySelectorAll('[data-op]').forEach(function(el){el.onclick=function(ev){ev.stopPropagation();
+    var r=sync('openBrowser',el.getAttribute('data-op'));
+    if(r==='ok')alertS('فتحت الموقع في متصفح التطبيق. لما تلاقي حقول الدخول اضغط «تعبئة» في الشريط فوق. مفيش حاجة بتتعبأ لوحدها.');
+    else if(r==='blocked')alertS('جوجل وفيسبوك لا يسمحان بالدخول من داخل التطبيقات، فتحته في المتصفح. انسخ كلمة المرور من الزر المجاور.');
+    else if(r==='nourl')alertS('لا يوجد رابط محفوظ لهذا الحساب. أضف رابطه من تعديل.');
+    else if(r==='err:locked')gate();else alertS(em(r));};});
+  $('m').querySelectorAll('[data-r]').forEach(function(el){el.onclick=function(){var r=sync('trash',el.getAttribute('data-r'),false);if(r==='ok')showList();else alertS(em(r));};});
+  var tg=$('tg');if(tg)tg.onclick=function(){showDel=!showDel;showList();};
+  var a0=$('ad0');if(a0)a0.onclick=function(){showEdit(null);};var a1=$('ad1');if(a1)a1.onclick=function(){showEdit(null);};
+  $('st').onclick=function(){showSettings();};
+  $('lk').onclick=function(){sync('lock');gate();};
+  var bon=$('bon');if(bon)bon.onclick=async function(){bon.disabled=true;
+    var r=await call('bioEnable');
+    if(r==='ok'){
+      var m='';try{m=sync('bioMode');}catch(e){}
+      showList();
+      if(m==='b')alertS('البصمة تفضل شغالة لمدة ثلاثين ثانية بعد المسح.');
+      return;
+    }
+    bon.disabled=false;alertS(em(r));};
+  var boff=$('boff');if(boff)boff.onclick=function(){sync('bioOff');showList();};
+}
+
+/* ---- detail ---- */
+function showDetail(id){
+  stopTick();screen='detail';curId=id;showPw=false;
+  var r=sync('get',id);
+  if(r.indexOf('err:')===0){if(r==='err:locked')return gate();return alertS(em(r));}
+  try{cur=JSON.parse(r);}catch(e){return alertS('تعذر قراءة الحساب');}
+  setH(cur.name,true,false);
+  var h='<div class="card">';
+  h+='<div class="field"><div class="l"><div class="k">الموقع</div><div class="v" style="font-size:15px">'+esc(cur.url||'غير متاح')+'</div></div></div>';
+  h+='<div class="field"><div class="l"><div class="k">اسم المستخدم</div><div class="v">'+esc(cur.user||'غير متاح')+'</div></div>'+(cur.user?'<button class="btn sm" data-c="user">نسخ</button>':'')+'</div>';
+  h+='<div class="field"><div class="l"><div class="k">كلمة المرور</div><div class="v" id="pw">'+(cur.pass?'••••••••••':'غير متاح')+'</div></div>'+(cur.pass?'<button class="btn sm" data-c="pass">نسخ</button>':'')+'</div>';
+  if(cur.totp)h+='<div class="field"><div class="l"><div class="k">رمز التحقق (TOTP)</div><div class="v code" id="cd">------</div></div><div class="ring"><svg width="44" height="44"><circle cx="22" cy="22" r="18" fill="none" stroke="#26304a" stroke-width="4"/><circle id="rg" cx="22" cy="22" r="18" fill="none" stroke="#5b6cf0" stroke-width="4" stroke-linecap="round" stroke-dasharray="113.1" stroke-dashoffset="0"/></svg><b id="rm">30</b></div><button class="btn sm" data-c="code">نسخ</button></div>';
+  h+='</div><div class="mut" id="cn" style="min-height:20px"></div>';
+  h+='<div class="row" style="margin-top:10px;gap:8px"><button class="btn" style="flex:1" id="cpw">نسخ كلمة المرور</button><button class="btn pri" style="flex:1" id="op">افتح الموقع</button></div>';
+  h+='<div class="mut" style="font-size:12px;margin-top:6px;line-height:1.8">«افتح الموقع» يفتحه في متصفح التطبيق على رابطه المحفوظ. لما تلاقي حقول الدخول، اضغط «تعبئة» في الشريط فوق وهى بس اللي بتعبّي. مفيش حاجة بتتعبأ لوحدها، ومفيش حاجة بتتبعت لأي مكان.</div>';
+  h+='<div class="row" style="gap:8px;margin-top:10px"><button class="btn" style="flex:1" id="ed">تعديل</button><button class="btn bad" style="flex:1" id="dl">حذف</button></div>';
+  $('m').innerHTML=h;
+  $('m').querySelectorAll('[data-c]').forEach(function(el){el.onclick=function(){var w=el.getAttribute('data-c');var r=sync('copy',curId,w);
+    $('cn').className='mut'+(r==='ok'?' ok':'');$('cn').textContent=r==='ok'?'تم النسخ. يُمسح من الحافظة بعد 30 ثانية':em(r);};});
+  var cpw=$('cpw');if(cpw)cpw.onclick=function(){var r=sync('copy',curId,'pass');
+    $('cn').className='mut'+(r==='ok'?' ok':'');$('cn').textContent=r==='ok'?'اتنسخت كلمة المرور. تُمسح من الحافظة بعد 30 ثانية':em(r);};
+  var op=$('op');if(op)op.onclick=function(){
+    var r=sync('openBrowser',curId);
+    if(r==='ok'){$('cn').className='mut ok';$('cn').textContent='فتح داخل التطبيق. اضغط «تعبئة» في الشريط فوق لما تلاقي حقول الدخول.';}
+    else if(r==='blocked'){$('cn').className='mut';$('cn').textContent='جوجل وفيسبوك لا يسمحان بالدخول من داخل التطبيقات، فتحته في المتصفح.';}
+    else if(r==='nourl'){$('cn').className='mut';$('cn').textContent='لا يوجد رابط محفوظ لهذا الحساب. أضف رابطه من تعديل.';}
+    else{$('cn').className='mut';$('cn').textContent=em(r);}};
+  $('ed').onclick=function(){showEdit(cur);};
+  $('dl').onclick=function(){confirmS('حذف الحساب؟','سيُنقل "'+cur.name+'" إلى المحذوفات ويمكن استعادته من قائمة الخزنة.','حذف',function(){var r=sync('trash',curId,true);if(r==='ok'){showList();}else alertS(em(r));});};
+  if(cur.totp)startTick();
+}
+function startTick(){
+  var f=function(){if(screen!=='detail'||!curId)return;var r=sync('totp',curId);
+    if(r.indexOf('err:')===0||r==='none'){var c=$('cd');if(c)c.textContent='تعذر توليد الرمز';return;}
+    try{var o=JSON.parse(r);$('cd').textContent=o.code.slice(0,3)+' '+o.code.slice(3);$('rm').textContent=o.remain;$('rg').setAttribute('stroke-dashoffset',String(113.1*(1-o.remain/30)));$('rg').setAttribute('stroke',o.remain<=5?'#ff6b7a':'#5b6cf0');}catch(e){}};
+  f();tick=setInterval(f,500);
+}
+
+/* ---- edit ---- */
+function showEdit(e){
+  stopTick();screen='edit';var isNew=!e;e=e||{name:'',url:'',user:'',pass:'',totp:''};
+  setH(isNew?'حساب جديد':'تعديل',true,false);
+  $('m').innerHTML='<label>اسم الموقع</label><input id="f1" value="'+esc(e.name)+'" autocomplete="off">'+
+  '<label>الرابط</label><input id="f2" class="ltr" value="'+esc(e.url)+'" autocomplete="off" autocapitalize="none" spellcheck="false">'+
+  '<label>اسم المستخدم</label><input id="f3" class="ltr" value="'+esc(e.user)+'" autocomplete="off" autocapitalize="none" spellcheck="false">'+
+  '<label>كلمة المرور</label><input id="f4" class="ltr" type="password" value="'+esc(e.pass)+'" autocomplete="off" autocapitalize="none" spellcheck="false">'+
+  '<label>سر TOTP (اختياري، base32 أو رابط otpauth)</label><input id="f5" class="ltr" type="password" value="'+esc(e.totp)+'" autocomplete="off" autocapitalize="none" spellcheck="false">'+
+  '<div class="err" id="e" role="alert"></div><div class="row" style="margin-top:14px"><button class="btn pri" style="flex:1" id="sv">حفظ</button></div>';
+  $('sv').onclick=function(){
+    var o={id:e.id||'',name:$('f1').value,url:$('f2').value,user:$('f3').value,pass:$('f4').value,totp:$('f5').value};
+    var r=sync('save',JSON.stringify(o));
+    if(r.indexOf('ok:')===0){var id=r.slice(3);if(isNew)showList();else showDetail(id);}
+    else if(r==='err:locked')gate();else $('e').textContent=em(r);};
+}
+
+/* ---- sheets ---- */
+function sheet(h){$('sb').innerHTML=h;$('sheet').style.display='flex';}
+function closeSheet(){$('sheet').style.display='none';$('sb').innerHTML='';}
+function alertS(t){sheet('<b>'+esc(t)+'</b><div class="row" style="margin-top:16px"><button class="btn" style="flex:1" id="x">حسنا</button></div>');$('x').onclick=closeSheet;}
+function confirmS(t,b,label,fn){sheet('<b>'+esc(t)+'</b><div class="mut" style="margin-top:8px">'+esc(b)+'</div><div class="row" style="margin-top:16px"><button class="btn" style="flex:1" id="n">إلغاء</button><button class="btn bad" style="flex:1" id="y">'+esc(label)+'</button></div>');$('n').onclick=closeSheet;$('y').onclick=function(){closeSheet();fn();};}
+
+/* 2.6.5: the report he sends himself. Text only: version, device, key state, last steps. No secrets. */
+function reportSheet(){
+  var t='';try{t=sync('report');}catch(e){t='';}
+  sheet('<b>تقرير عن المشكلة</b><div class="mut" style="margin-top:8px">هذا ما سيُرسل: إصدار التطبيق، إصدار أندرويد والجهاز، حالة مفتاح البصمة، وآخر خطوات المحاولة. لا يوجد فيه رقم سري ولا مفتاح خزنة ولا أي حساب.</div>'+
+    '<textarea id="rp" readonly dir="ltr" style="width:100%;height:180px;margin-top:10px;background:var(--s2);color:var(--tx);border:1px solid var(--line);border-radius:12px;padding:10px;font-size:11.5px;line-height:1.5">'+esc(t)+'</textarea>'+
+    '<div class="err" id="se" role="alert"></div>'+
+    '<div class="row" style="margin-top:12px"><button class="btn" style="flex:1" id="n">إغلاق</button><button class="btn" style="flex:1" id="cp">نسخ</button><button class="btn pri" style="flex:1" id="sh">إرسال</button></div>');
+  $('n').onclick=closeSheet;
+  $('cp').onclick=function(){var r='err';try{r=sync('copyReport');}catch(e){}
+    $('se').className=r==='ok'?'err ok':'err';
+    $('se').textContent=r==='ok'?'تم النسخ. الصقه في المحادثة.':'تعذر النسخ، حدد النص فوق وانسخه بنفسك.';};
+  $('sh').onclick=async function(){$('sh').disabled=true;var r='err';try{r=await call('shareReport');}catch(e){}
+    $('sh').disabled=false;
+    if(r==='ok'){closeSheet();}else{$('se').className='err';$('se').textContent='تعذر فتح قائمة الإرسال. استخدم زر النسخ.';}};
+}function exportSheet(){
+  sheet('<b>نسخة احتياطية مشفرة</b><div class="mut" style="margin-top:8px">تُشفَّر بعبارة منفصلة تختارها الآن (10 أحرف على الأقل) وتُحفظ في الملف الذي تختاره. بدون هذه العبارة لا يفتح الملف أحد، ولا يمكن استرجاعها.</div>'+
+  '<label>الرقم السري للخزنة (للتأكيد)</label><input id="a1" type="password" class="ltr" autocomplete="off"><label>عبارة النسخة الاحتياطية</label><input id="a2" type="password" class="ltr" autocomplete="off"><label>أعد كتابتها</label><input id="a3" type="password" class="ltr" autocomplete="off">'+
+  '<div class="err" id="se" role="alert"></div><div class="row" style="margin-top:14px"><button class="btn" style="flex:1" id="n">إلغاء</button><button class="btn pri" style="flex:1" id="y">تصدير</button></div>');
+  $('n').onclick=closeSheet;
+  $('y').onclick=async function(){var a=$('a1').value,b=$('a2').value,c=$('a3').value;
+    if(!a){$('se').textContent='اكتب الرقم السري';return;}if(b.length<10){$('se').textContent=em('err:passshort');return;}if(b!==c){$('se').textContent='العبارتان غير متطابقتين';return;}
+    $('y').disabled=true;$('se').className='err ok';$('se').textContent='جارٍ التشفير...';
+    var r=await call('exportBackup',a,b);$('a1').value='';if(r==='ok'||r==='cancel'){$('a2').value='';$('a3').value='';}
+    if(r==='ok'){closeSheet();alertS('تم حفظ النسخة المشفرة في الملف الذي اخترته');}
+    else if(r==='cancel'){closeSheet();}
+    else{$('y').disabled=false;$('se').className='err';$('se').textContent=r==='bad'?'الرقم السري غير صحيح':em(r);}};
+}
+function listSheet(){
+  sheet('<b>استيراد قائمة حسابات</b><div class="mut" style="margin-top:8px">اختر ملف القائمة من هاتفك. يُنشأ حساب لكل اسم جديد بدون اسم مستخدم وبدون كلمة مرور، ويُعلَّم أنه ينقصه ذلك. الأسماء الموجودة في الخزنة تُتخطى ولا يُكتب فوق شيء، فلا تتكرر الحسابات لو كررت الاستيراد.</div><div class="err" id="se" role="alert"></div><div class="row" style="margin-top:14px"><button class="btn" style="flex:1" id="n">إلغاء</button><button class="btn pri" style="flex:1" id="y">اختيار الملف</button></div>');
+  $('n').onclick=closeSheet;
+  $('y').onclick=async function(){$('y').disabled=true;var r=await call('importList');
+    if(r.indexOf('ok:')===0){var p=r.split(':');closeSheet();showList();alertS('أُضيف '+p[1]+' حساب، وتُخطي '+p[2]+' موجود أصلا. كلها بدون كلمة مرور بعد.');}
+    else if(r==='cancel'){closeSheet();}
+    else{$('y').disabled=false;$('se').className='err';$('se').textContent=em(r);}};
+}
+function importSheet(fresh){
+  sheet('<b>استيراد نسخة احتياطية</b><div class="mut" style="margin-top:8px">'+(fresh?'ستُنشأ خزنة جديدة بالرقم الذي تكتبه هنا.':'تُدمج حسابات النسخة مع الموجودة. لا يُحذف شيء، وإن تكرر حساب يبقى الأحدث.')+'</div>'+
+  '<label>عبارة النسخة الاحتياطية</label><input id="a1" type="password" class="ltr" autocomplete="off">'+(fresh?'<label>الرقم السري الجديد للخزنة</label><input id="a2" type="password" class="ltr" autocomplete="off">':'')+
+  '<div class="err" id="se" role="alert"></div><div class="row" style="margin-top:14px"><button class="btn" style="flex:1" id="n">إلغاء</button><button class="btn pri" style="flex:1" id="y">اختيار الملف</button></div>');
+  $('n').onclick=closeSheet;
+  $('y').onclick=async function(){var a=$('a1').value,b=fresh?$('a2').value:'';
+    if(!a){$('se').textContent='اكتب عبارة النسخة';return;}if(fresh&&b.length<8){$('se').textContent=em('err:short');return;}
+    $('y').disabled=true;var r=await call('importBackup',a,b);$('a1').value='';if($('a2'))$('a2').value='';
+    if(r.indexOf('ok')===0){var p=r.split(':');closeSheet();alertS('تم الاستيراد: '+(p[1]||0)+' جديد و'+(p[2]||0)+' محدّث');if(fresh)gate();else showList();}
+    else if(r==='cancel'){closeSheet();}
+    else{$('y').disabled=false;$('se').className='err';$('se').textContent=r==='bad'?'العبارة غير صحيحة أو الملف ليس نسخة مشفرة صالحة':em(r);}};
+}
+
+/* ---- settings: backups and restore live here, never on the locked screen ---- */
+function showSettings(){
+  screen='set';setH('الإعدادات والنسخ الاحتياطي',true,false);
+  var h='<div class="card"><b>النسخة الاحتياطية</b><div class="mut">ملف مشفّر بعبارة تكتبها أنت. من غير العبارة لا يُفتح، ولا يوجد استرجاع لها.</div></div>';
+  h+='<div class="row"><button class="btn" style="flex:1" id="ex">إنشاء نسخة احتياطية</button></div>';
+  h+='<div class="row" style="margin-top:8px"><button class="btn" style="flex:1" id="im">استعادة من نسخة احتياطية</button></div>';
+  h+='<div class="mut" style="margin-top:8px">الاستعادة تُدمج مع الموجود ولا تحذف شيئا. لو تكرر حساب يبقى الأحدث منهما.</div>';
+  h+='<div class="row" style="margin-top:16px"><button class="btn" style="flex:1" id="il">استيراد قائمة أسماء من ملف</button></div>';
+  h+='<div class="mut" style="margin-top:8px">القائمة تضيف الأسماء الناقصة فقط، وما فيهاش كلمات مرور.</div>';
+  var vr='';
+  try{vr=sync('version');}catch(e){vr='';}
+  h+='<div class="card" style="margin-top:16px"><b>إصدار التطبيق</b><div class="mut" dir="ltr" style="text-align:left">'+esc(vr)+'</div>'+
+     '<div class="mut" style="margin-top:8px">لو صار خطأ في البصمة أو الخزنة، أرسل تقريرا: يحمل الإصدار والجهاز وحالة مفتاح البصمة وآخر الخطوات. لا يحمل رقما سريا ولا مفتاحا ولا حسابا.</div></div>';
+  var mo2='';try{mo2=sync('bioMode');}catch(e){}
+  if(mo2==='b')h+='<div class="mut" style="margin-top:8px">البصمة تفضل شغالة لمدة ثلاثين ثانية بعد المسح.</div>';
+  h+='<div class="row" style="margin-top:10px"><button class="btn" style="flex:1" id="rp2">إرسال تقرير</button></div>';
+  $('m').innerHTML=h;
+  if($('rp2'))$('rp2').onclick=reportSheet;
+  $('ex').onclick=function(){exportSheet();};
+  $('il').onclick=function(){listSheet();};
+  $('im').onclick=function(){restoreSheet();};
+}
+function restoreSheet(){
+  sheet('<b>استعادة من نسخة احتياطية</b><div class="mut" style="margin-top:8px">للتأكيد اكتب كلمة <b>استعادة</b> في الخانة الأولى. بعدها عبارة النسخة، ثم تختار الملف بنفسك. الحسابات الموجودة لا تُحذف.</div>'+
+  '<label>اكتب كلمة: استعادة</label><input id="c1" class="ltr" autocomplete="off" autocapitalize="none" spellcheck="false" placeholder="استعادة">'+
+  '<label>عبارة النسخة الاحتياطية</label><input id="a1" type="password" class="ltr" autocomplete="off">'+
+  '<div class="err" id="se" role="alert"></div>'+
+  '<div class="row" style="margin-top:14px"><button class="btn" style="flex:1" id="n">إلغاء</button><button class="btn pri" style="flex:1" id="y" disabled>اختيار الملف</button></div>');
+  $('n').onclick=closeSheet;
+  $('c1').oninput=function(){$('y').disabled=($('c1').value.trim()!=='استعادة');};
+  $('y').onclick=async function(){
+    if($('c1').value.trim()!=='استعادة'){$('se').textContent='اكتب كلمة استعادة في الخانة الأولى للتأكيد';return;}
+    var a=$('a1').value; if(!a){$('se').textContent='اكتب عبارة النسخة الاحتياطية';return;}
+    $('y').disabled=true;var r=await call('importBackup',a,'');$('a1').value='';$('c1').value='';
+    if(r.indexOf('ok')===0){var p=r.split(':');closeSheet();showList();alertS('تم الاستيراد: '+(p[1]||0)+' جديد و'+(p[2]||0)+' محدّث');}
+    else if(r==='cancel'){closeSheet();}
+    else{$('y').disabled=false;$('se').className='err';$('se').textContent=(r==='bad')?'العبارة غير صحيحة أو الملف ليس نسخة مشفرة صالحة':em(r);}};
+}
+
+/* ---- navigation + lifecycle ---- */
+window.vBack=function(){
+  if($('sheet').style.display==='flex'){closeSheet();return true;}
+  if(screen==='detail'||screen==='edit'){if(screen==='edit'&&curId)showDetail(curId);else showList();return true;}
+  if(screen==='set'){showList();return true;}
+  return false;
+};
+$('hb').onclick=function(){if(!window.vBack()){try{V.close();}catch(e){}}};
+$('ha').onclick=function(){showEdit(null);};
+window.__vwipe=function(){clearSecrets();$('m').innerHTML='';$('sb').innerHTML='';$('sheet').style.display='none';};
+window.__vcheck=function(){gate();};
+gate();
+</script></body></html>
