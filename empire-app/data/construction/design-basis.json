@@ -1,0 +1,1209 @@
+{
+ "schema": "empire.construction.designbasis/1",
+ "generated_at": "2026-12-11T06:47:23Z",
+ "source_note_ar": "كل بند هنا لازم يتحمل رقمه واسم الكوده وطبعته ورقم البند. اللي مش مقروء مكتوب «لم يُقرأ» ومش بيتساب فاضي ومش بيتخمّن. المصدر: خط المرجعية، وملفه لسه ما وصلش، فالبنود كلها «لم يُقرأ» لحد ما يوصل.",
+ "rule_ar": "أي رقم يطلع في لوحة أو تقرير من البرنامج لازم يكون له سطر هنا بنفس الرقم. رقم في لوحة مش موجود هنا = عيب.",
+ "types": [
+  {
+   "id": "residential",
+   "name_ar": "سكني",
+   "groups": [
+    {
+     "id": "loads",
+     "name_ar": "الأحمال",
+     "items": [
+      {
+       "id": "dead",
+       "name_ar": "الحمل الدائم (وزن المنشأ والتشطيبات)",
+       "unit": "kN/m²",
+       "value_ar": "لم يُقرأ",
+       "code_ar": "لم يُقرأ",
+       "edition_ar": "لم يُقرأ",
+       "clause_ar": "لم يُقرأ",
+       "status": "unread"
+      },
+      {
+       "id": "superimposed",
+       "name_ar": "الحمل الدائم الإضافي (تشطيبات وأرضيات)",
+       "unit": "kN/m²",
+       "value_ar": "لم يُقرأ",
+       "code_ar": "لم يُقرأ",
+       "edition_ar": "لم يُقرأ",
+       "clause_ar": "لم يُقرأ",
+       "status": "unread"
+      },
+      {
+       "id": "live",
+       "name_ar": "الحمل الحي حسب استخدام الدور",
+       "unit": "kN/m²",
+       "value_ar": "لم يُقرأ",
+       "code_ar": "لم يُقرأ",
+       "edition_ar": "لم يُقرأ",
+       "clause_ar": "لم يُقرأ",
+       "status": "unread"
+      },
+      {
+       "id": "wind",
+       "name_ar": "حمل الرياح (سرعة/ضغط أساسي)",
+       "unit": "m/s أو kN/m²",
+       "value_ar": "لم يُقرأ",
+       "code_ar": "لم يُقرأ",
+       "edition_ar": "لم يُقرأ",
+       "clause_ar": "لم يُقرأ",
+       "status": "unread"
+      },
+      {
+       "id": "seismic",
+       "name_ar": "الزلزال (معامل المنطقة والتسارع)",
+       "unit": "g",
+       "value_ar": "لم يُقرأ",
+       "code_ar": "لم يُقرأ",
+       "edition_ar": "لم يُقرأ",
+       "clause_ar": "لم يُقرأ",
+       "status": "unread"
+      },
+      {
+       "id": "earth",
+       "name_ar": "الدفع الأرضي والحمولات الجانبية",
+       "unit": "kN/m²",
+       "value_ar": "لم يُقرأ",
+       "code_ar": "لم يُقرأ",
+       "edition_ar": "لم يُقرأ",
+       "clause_ar": "لم يُقرأ",
+       "status": "unread"
+      }
+     ]
+    },
+    {
+     "id": "combinations",
+     "name_ar": "تركيبات الأحمال ومعاملاتها",
+     "items": [
+      {
+       "id": "dead_only",
+       "name_ar": "تركيب الحمل الدائم فقط ومعامله",
+       "unit": "معامل",
+       "value_ar": "لم يُقرأ",
+       "code_ar": "لم يُقرأ",
+       "edition_ar": "لم يُقرأ",
+       "clause_ar": "لم يُقرأ",
+       "status": "unread"
+      },
+      {
+       "id": "dead_live",
+       "name_ar": "تركيب دائم + حي ومعامليهما",
+       "unit": "معامل",
+       "value_ar": "لم يُقرأ",
+       "code_ar": "لم يُقرأ",
+       "edition_ar": "لم يُقرأ",
+       "clause_ar": "لم يُقرأ",
+       "status": "unread"
+      },
+      {
+       "id": "wind_combo",
+       "name_ar": "تركيب الرياح ومعاملاته",
+       "unit": "معامل",
+       "value_ar": "لم يُقرأ",
+       "code_ar": "لم يُقرأ",
+       "edition_ar": "لم يُقرأ",
+       "clause_ar": "لم يُقرأ",
+       "status": "unread"
+      },
+      {
+       "id": "seismic_combo",
+       "name_ar": "تركيب الزلزال ومعاملاته",
+       "unit": "معامل",
+       "value_ar": "لم يُقرأ",
+       "code_ar": "لم يُقرأ",
+       "edition_ar": "لم يُقرأ",
+       "clause_ar": "لم يُقرأ",
+       "status": "unread"
+      },
+      {
+       "id": "service",
+       "name_ar": "تركيب حالة الخدمة (بدون معاملات)",
+       "unit": "معامل",
+       "value_ar": "لم يُقرأ",
+       "code_ar": "لم يُقرأ",
+       "edition_ar": "لم يُقرأ",
+       "clause_ar": "لم يُقرأ",
+       "status": "unread"
+      }
+     ]
+    },
+    {
+     "id": "materials",
+     "name_ar": "المواد ومعاملات الأمان",
+     "items": [
+      {
+       "id": "concrete",
+       "name_ar": "رتبة الخرسانة المستخدمة",
+       "unit": "MPa",
+       "value_ar": "لم يُقرأ",
+       "code_ar": "لم يُقرأ",
+       "edition_ar": "لم يُقرأ",
+       "clause_ar": "لم يُقرأ",
+       "status": "unread"
+      },
+      {
+       "id": "steel",
+       "name_ar": "مقاومة خضوع حديد التسليح",
+       "unit": "MPa",
+       "value_ar": "لم يُقرأ",
+       "code_ar": "لم يُقرأ",
+       "edition_ar": "لم يُقرأ",
+       "clause_ar": "لم يُقرأ",
+       "status": "unread"
+      },
+      {
+       "id": "concrete_fs",
+       "name_ar": "معامل أمان الخرسانة",
+       "unit": "معامل",
+       "value_ar": "لم يُقرأ",
+       "code_ar": "لم يُقرأ",
+       "edition_ar": "لم يُقرأ",
+       "clause_ar": "لم يُقرأ",
+       "status": "unread"
+      },
+      {
+       "id": "steel_fs",
+       "name_ar": "معامل أمان الحديد",
+       "unit": "معامل",
+       "value_ar": "لم يُقرأ",
+       "code_ar": "لم يُقرأ",
+       "edition_ar": "لم يُقرأ",
+       "clause_ar": "لم يُقرأ",
+       "status": "unread"
+      },
+      {
+       "id": "cover",
+       "name_ar": "الغطاء الخرساني حسب التعرض",
+       "unit": "mm",
+       "value_ar": "لم يُقرأ",
+       "code_ar": "لم يُقرأ",
+       "edition_ar": "لم يُقرأ",
+       "clause_ar": "لم يُقرأ",
+       "status": "unread"
+      },
+      {
+       "id": "density",
+       "name_ar": "كثافة الخرسانة المسلحة المستخدمة",
+       "unit": "kN/m³",
+       "value_ar": "لم يُقرأ",
+       "code_ar": "لم يُقرأ",
+       "edition_ar": "لم يُقرأ",
+       "clause_ar": "لم يُقرأ",
+       "status": "unread"
+      }
+     ]
+    },
+    {
+     "id": "limits",
+     "name_ar": "حدود الترخيم والارتفاع",
+     "items": [
+      {
+       "id": "deflection",
+       "name_ar": "حد الترخيم المسموح للكمرات والبلاطات",
+       "unit": "L/x",
+       "value_ar": "لم يُقرأ",
+       "code_ar": "لم يُقرأ",
+       "edition_ar": "لم يُقرأ",
+       "clause_ar": "لم يُقرأ",
+       "status": "unread"
+      },
+      {
+       "id": "cantilever",
+       "name_ar": "حد ترخيم الكابولي",
+       "unit": "L/x",
+       "value_ar": "لم يُقرأ",
+       "code_ar": "لم يُقرأ",
+       "edition_ar": "لم يُقرأ",
+       "clause_ar": "لم يُقرأ",
+       "status": "unread"
+      },
+      {
+       "id": "drift",
+       "name_ar": "حد الإزاحة الجانبية بين الأدوار",
+       "unit": "نسبة",
+       "value_ar": "لم يُقرأ",
+       "code_ar": "لم يُقرأ",
+       "edition_ar": "لم يُقرأ",
+       "clause_ar": "لم يُقرأ",
+       "status": "unread"
+      },
+      {
+       "id": "height",
+       "name_ar": "أقصى ارتفاع للمبنى بدون تحليل خاص",
+       "unit": "m",
+       "value_ar": "لم يُقرأ",
+       "code_ar": "لم يُقرأ",
+       "edition_ar": "لم يُقرأ",
+       "clause_ar": "لم يُقرأ",
+       "status": "unread"
+      },
+      {
+       "id": "slenderness",
+       "name_ar": "حد النحافة للعناصر الرأسية",
+       "unit": "نسبة",
+       "value_ar": "لم يُقرأ",
+       "code_ar": "لم يُقرأ",
+       "edition_ar": "لم يُقرأ",
+       "clause_ar": "لم يُقرأ",
+       "status": "unread"
+      }
+     ]
+    },
+    {
+     "id": "fire",
+     "name_ar": "الحريق",
+     "items": [
+      {
+       "id": "resistance",
+       "name_ar": "ساعة مقاومة الحريق المطلوبة للعناصر",
+       "unit": "ساعة",
+       "value_ar": "لم يُقرأ",
+       "code_ar": "لم يُقرأ",
+       "edition_ar": "لم يُقرأ",
+       "clause_ar": "لم يُقرأ",
+       "status": "unread"
+      },
+      {
+       "id": "escape",
+       "name_ar": "اشتراطات مسارات الهروب",
+       "unit": "بند",
+       "value_ar": "لم يُقرأ",
+       "code_ar": "لم يُقرأ",
+       "edition_ar": "لم يُقرأ",
+       "clause_ar": "لم يُقرأ",
+       "status": "unread"
+      },
+      {
+       "id": "compartment",
+       "name_ar": "حدود القطاعات المقاومة للحريق",
+       "unit": "m²",
+       "value_ar": "لم يُقرأ",
+       "code_ar": "لم يُقرأ",
+       "edition_ar": "لم يُقرأ",
+       "clause_ar": "لم يُقرأ",
+       "status": "unread"
+      },
+      {
+       "id": "cover_fire",
+       "name_ar": "الغطاء المطلوب للحريق",
+       "unit": "mm",
+       "value_ar": "لم يُقرأ",
+       "code_ar": "لم يُقرأ",
+       "edition_ar": "لم يُقرأ",
+       "clause_ar": "لم يُقرأ",
+       "status": "unread"
+      }
+     ]
+    },
+    {
+     "id": "soil",
+     "name_ar": "التربة",
+     "items": [
+      {
+       "id": "bearing",
+       "name_ar": "جهد التربة المسموح الافتراضي",
+       "unit": "kN/m²",
+       "value_ar": "لم يُقرأ",
+       "code_ar": "لم يُقرأ",
+       "edition_ar": "لم يُقرأ",
+       "clause_ar": "لم يُقرأ",
+       "status": "unread"
+      },
+      {
+       "id": "settlement",
+       "name_ar": "الحد المسموح للهبوط",
+       "unit": "mm",
+       "value_ar": "لم يُقرأ",
+       "code_ar": "لم يُقرأ",
+       "edition_ar": "لم يُقرأ",
+       "clause_ar": "لم يُقرأ",
+       "status": "unread"
+      },
+      {
+       "id": "spt",
+       "name_ar": "عدد الضربات الافتراضي SPT",
+       "unit": "N",
+       "value_ar": "لم يُقرأ",
+       "code_ar": "لم يُقرأ",
+       "edition_ar": "لم يُقرأ",
+       "clause_ar": "لم يُقرأ",
+       "status": "unread"
+      },
+      {
+       "id": "must_test",
+       "name_ar": "الفحوص الواجبة قبل الاعتماد",
+       "unit": "بند",
+       "value_ar": "لم يُقرأ",
+       "code_ar": "لم يُقرأ",
+       "edition_ar": "لم يُقرأ",
+       "clause_ar": "لم يُقرأ",
+       "status": "unread"
+      },
+      {
+       "id": "water",
+       "name_ar": "منسوب المياه الجوفية وافتراضه",
+       "unit": "m",
+       "value_ar": "لم يُقرأ",
+       "code_ar": "لم يُقرأ",
+       "edition_ar": "لم يُقرأ",
+       "clause_ar": "لم يُقرأ",
+       "status": "unread"
+      }
+     ]
+    },
+    {
+     "id": "tolerances",
+     "name_ar": "تفاوتات التنفيذ",
+     "items": [
+      {
+       "id": "verticality",
+       "name_ar": "رأسية العناصر الرأسية",
+       "unit": "mm/m",
+       "value_ar": "لم يُقرأ",
+       "code_ar": "لم يُقرأ",
+       "edition_ar": "لم يُقرأ",
+       "clause_ar": "لم يُقرأ",
+       "status": "unread"
+      },
+      {
+       "id": "level",
+       "name_ar": "تفاوت المناسيب الأفقية",
+       "unit": "mm",
+       "value_ar": "لم يُقرأ",
+       "code_ar": "لم يُقرأ",
+       "edition_ar": "لم يُقرأ",
+       "clause_ar": "لم يُقرأ",
+       "status": "unread"
+      },
+      {
+       "id": "cover_tol",
+       "name_ar": "تفاوت الغطاء الخرساني",
+       "unit": "mm",
+       "value_ar": "لم يُقرأ",
+       "code_ar": "لم يُقرأ",
+       "edition_ar": "لم يُقرأ",
+       "clause_ar": "لم يُقرأ",
+       "status": "unread"
+      },
+      {
+       "id": "dimension",
+       "name_ar": "تفاوت الأبعاد الهندسية",
+       "unit": "mm",
+       "value_ar": "لم يُقرأ",
+       "code_ar": "لم يُقرأ",
+       "edition_ar": "لم يُقرأ",
+       "clause_ar": "لم يُقرأ",
+       "status": "unread"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "administrative",
+   "name_ar": "إداري",
+   "groups": [
+    {
+     "id": "loads",
+     "name_ar": "الأحمال",
+     "items": [
+      {
+       "id": "dead",
+       "name_ar": "الحمل الدائم (وزن المنشأ والتشطيبات)",
+       "unit": "kN/m²",
+       "value_ar": "لم يُقرأ",
+       "code_ar": "لم يُقرأ",
+       "edition_ar": "لم يُقرأ",
+       "clause_ar": "لم يُقرأ",
+       "status": "unread"
+      },
+      {
+       "id": "superimposed",
+       "name_ar": "الحمل الدائم الإضافي (تشطيبات وأرضيات)",
+       "unit": "kN/m²",
+       "value_ar": "لم يُقرأ",
+       "code_ar": "لم يُقرأ",
+       "edition_ar": "لم يُقرأ",
+       "clause_ar": "لم يُقرأ",
+       "status": "unread"
+      },
+      {
+       "id": "live",
+       "name_ar": "الحمل الحي حسب استخدام الدور",
+       "unit": "kN/m²",
+       "value_ar": "لم يُقرأ",
+       "code_ar": "لم يُقرأ",
+       "edition_ar": "لم يُقرأ",
+       "clause_ar": "لم يُقرأ",
+       "status": "unread"
+      },
+      {
+       "id": "wind",
+       "name_ar": "حمل الرياح (سرعة/ضغط أساسي)",
+       "unit": "m/s أو kN/m²",
+       "value_ar": "لم يُقرأ",
+       "code_ar": "لم يُقرأ",
+       "edition_ar": "لم يُقرأ",
+       "clause_ar": "لم يُقرأ",
+       "status": "unread"
+      },
+      {
+       "id": "seismic",
+       "name_ar": "الزلزال (معامل المنطقة والتسارع)",
+       "unit": "g",
+       "value_ar": "لم يُقرأ",
+       "code_ar": "لم يُقرأ",
+       "edition_ar": "لم يُقرأ",
+       "clause_ar": "لم يُقرأ",
+       "status": "unread"
+      },
+      {
+       "id": "earth",
+       "name_ar": "الدفع الأرضي والحمولات الجانبية",
+       "unit": "kN/m²",
+       "value_ar": "لم يُقرأ",
+       "code_ar": "لم يُقرأ",
+       "edition_ar": "لم يُقرأ",
+       "clause_ar": "لم يُقرأ",
+       "status": "unread"
+      }
+     ]
+    },
+    {
+     "id": "combinations",
+     "name_ar": "تركيبات الأحمال ومعاملاتها",
+     "items": [
+      {
+       "id": "dead_only",
+       "name_ar": "تركيب الحمل الدائم فقط ومعامله",
+       "unit": "معامل",
+       "value_ar": "لم يُقرأ",
+       "code_ar": "لم يُقرأ",
+       "edition_ar": "لم يُقرأ",
+       "clause_ar": "لم يُقرأ",
+       "status": "unread"
+      },
+      {
+       "id": "dead_live",
+       "name_ar": "تركيب دائم + حي ومعامليهما",
+       "unit": "معامل",
+       "value_ar": "لم يُقرأ",
+       "code_ar": "لم يُقرأ",
+       "edition_ar": "لم يُقرأ",
+       "clause_ar": "لم يُقرأ",
+       "status": "unread"
+      },
+      {
+       "id": "wind_combo",
+       "name_ar": "تركيب الرياح ومعاملاته",
+       "unit": "معامل",
+       "value_ar": "لم يُقرأ",
+       "code_ar": "لم يُقرأ",
+       "edition_ar": "لم يُقرأ",
+       "clause_ar": "لم يُقرأ",
+       "status": "unread"
+      },
+      {
+       "id": "seismic_combo",
+       "name_ar": "تركيب الزلزال ومعاملاته",
+       "unit": "معامل",
+       "value_ar": "لم يُقرأ",
+       "code_ar": "لم يُقرأ",
+       "edition_ar": "لم يُقرأ",
+       "clause_ar": "لم يُقرأ",
+       "status": "unread"
+      },
+      {
+       "id": "service",
+       "name_ar": "تركيب حالة الخدمة (بدون معاملات)",
+       "unit": "معامل",
+       "value_ar": "لم يُقرأ",
+       "code_ar": "لم يُقرأ",
+       "edition_ar": "لم يُقرأ",
+       "clause_ar": "لم يُقرأ",
+       "status": "unread"
+      }
+     ]
+    },
+    {
+     "id": "materials",
+     "name_ar": "المواد ومعاملات الأمان",
+     "items": [
+      {
+       "id": "concrete",
+       "name_ar": "رتبة الخرسانة المستخدمة",
+       "unit": "MPa",
+       "value_ar": "لم يُقرأ",
+       "code_ar": "لم يُقرأ",
+       "edition_ar": "لم يُقرأ",
+       "clause_ar": "لم يُقرأ",
+       "status": "unread"
+      },
+      {
+       "id": "steel",
+       "name_ar": "مقاومة خضوع حديد التسليح",
+       "unit": "MPa",
+       "value_ar": "لم يُقرأ",
+       "code_ar": "لم يُقرأ",
+       "edition_ar": "لم يُقرأ",
+       "clause_ar": "لم يُقرأ",
+       "status": "unread"
+      },
+      {
+       "id": "concrete_fs",
+       "name_ar": "معامل أمان الخرسانة",
+       "unit": "معامل",
+       "value_ar": "لم يُقرأ",
+       "code_ar": "لم يُقرأ",
+       "edition_ar": "لم يُقرأ",
+       "clause_ar": "لم يُقرأ",
+       "status": "unread"
+      },
+      {
+       "id": "steel_fs",
+       "name_ar": "معامل أمان الحديد",
+       "unit": "معامل",
+       "value_ar": "لم يُقرأ",
+       "code_ar": "لم يُقرأ",
+       "edition_ar": "لم يُقرأ",
+       "clause_ar": "لم يُقرأ",
+       "status": "unread"
+      },
+      {
+       "id": "cover",
+       "name_ar": "الغطاء الخرساني حسب التعرض",
+       "unit": "mm",
+       "value_ar": "لم يُقرأ",
+       "code_ar": "لم يُقرأ",
+       "edition_ar": "لم يُقرأ",
+       "clause_ar": "لم يُقرأ",
+       "status": "unread"
+      },
+      {
+       "id": "density",
+       "name_ar": "كثافة الخرسانة المسلحة المستخدمة",
+       "unit": "kN/m³",
+       "value_ar": "لم يُقرأ",
+       "code_ar": "لم يُقرأ",
+       "edition_ar": "لم يُقرأ",
+       "clause_ar": "لم يُقرأ",
+       "status": "unread"
+      }
+     ]
+    },
+    {
+     "id": "limits",
+     "name_ar": "حدود الترخيم والارتفاع",
+     "items": [
+      {
+       "id": "deflection",
+       "name_ar": "حد الترخيم المسموح للكمرات والبلاطات",
+       "unit": "L/x",
+       "value_ar": "لم يُقرأ",
+       "code_ar": "لم يُقرأ",
+       "edition_ar": "لم يُقرأ",
+       "clause_ar": "لم يُقرأ",
+       "status": "unread"
+      },
+      {
+       "id": "cantilever",
+       "name_ar": "حد ترخيم الكابولي",
+       "unit": "L/x",
+       "value_ar": "لم يُقرأ",
+       "code_ar": "لم يُقرأ",
+       "edition_ar": "لم يُقرأ",
+       "clause_ar": "لم يُقرأ",
+       "status": "unread"
+      },
+      {
+       "id": "drift",
+       "name_ar": "حد الإزاحة الجانبية بين الأدوار",
+       "unit": "نسبة",
+       "value_ar": "لم يُقرأ",
+       "code_ar": "لم يُقرأ",
+       "edition_ar": "لم يُقرأ",
+       "clause_ar": "لم يُقرأ",
+       "status": "unread"
+      },
+      {
+       "id": "height",
+       "name_ar": "أقصى ارتفاع للمبنى بدون تحليل خاص",
+       "unit": "m",
+       "value_ar": "لم يُقرأ",
+       "code_ar": "لم يُقرأ",
+       "edition_ar": "لم يُقرأ",
+       "clause_ar": "لم يُقرأ",
+       "status": "unread"
+      },
+      {
+       "id": "slenderness",
+       "name_ar": "حد النحافة للعناصر الرأسية",
+       "unit": "نسبة",
+       "value_ar": "لم يُقرأ",
+       "code_ar": "لم يُقرأ",
+       "edition_ar": "لم يُقرأ",
+       "clause_ar": "لم يُقرأ",
+       "status": "unread"
+      }
+     ]
+    },
+    {
+     "id": "fire",
+     "name_ar": "الحريق",
+     "items": [
+      {
+       "id": "resistance",
+       "name_ar": "ساعة مقاومة الحريق المطلوبة للعناصر",
+       "unit": "ساعة",
+       "value_ar": "لم يُقرأ",
+       "code_ar": "لم يُقرأ",
+       "edition_ar": "لم يُقرأ",
+       "clause_ar": "لم يُقرأ",
+       "status": "unread"
+      },
+      {
+       "id": "escape",
+       "name_ar": "اشتراطات مسارات الهروب",
+       "unit": "بند",
+       "value_ar": "لم يُقرأ",
+       "code_ar": "لم يُقرأ",
+       "edition_ar": "لم يُقرأ",
+       "clause_ar": "لم يُقرأ",
+       "status": "unread"
+      },
+      {
+       "id": "compartment",
+       "name_ar": "حدود القطاعات المقاومة للحريق",
+       "unit": "m²",
+       "value_ar": "لم يُقرأ",
+       "code_ar": "لم يُقرأ",
+       "edition_ar": "لم يُقرأ",
+       "clause_ar": "لم يُقرأ",
+       "status": "unread"
+      },
+      {
+       "id": "cover_fire",
+       "name_ar": "الغطاء المطلوب للحريق",
+       "unit": "mm",
+       "value_ar": "لم يُقرأ",
+       "code_ar": "لم يُقرأ",
+       "edition_ar": "لم يُقرأ",
+       "clause_ar": "لم يُقرأ",
+       "status": "unread"
+      }
+     ]
+    },
+    {
+     "id": "soil",
+     "name_ar": "التربة",
+     "items": [
+      {
+       "id": "bearing",
+       "name_ar": "جهد التربة المسموح الافتراضي",
+       "unit": "kN/m²",
+       "value_ar": "لم يُقرأ",
+       "code_ar": "لم يُقرأ",
+       "edition_ar": "لم يُقرأ",
+       "clause_ar": "لم يُقرأ",
+       "status": "unread"
+      },
+      {
+       "id": "settlement",
+       "name_ar": "الحد المسموح للهبوط",
+       "unit": "mm",
+       "value_ar": "لم يُقرأ",
+       "code_ar": "لم يُقرأ",
+       "edition_ar": "لم يُقرأ",
+       "clause_ar": "لم يُقرأ",
+       "status": "unread"
+      },
+      {
+       "id": "spt",
+       "name_ar": "عدد الضربات الافتراضي SPT",
+       "unit": "N",
+       "value_ar": "لم يُقرأ",
+       "code_ar": "لم يُقرأ",
+       "edition_ar": "لم يُقرأ",
+       "clause_ar": "لم يُقرأ",
+       "status": "unread"
+      },
+      {
+       "id": "must_test",
+       "name_ar": "الفحوص الواجبة قبل الاعتماد",
+       "unit": "بند",
+       "value_ar": "لم يُقرأ",
+       "code_ar": "لم يُقرأ",
+       "edition_ar": "لم يُقرأ",
+       "clause_ar": "لم يُقرأ",
+       "status": "unread"
+      },
+      {
+       "id": "water",
+       "name_ar": "منسوب المياه الجوفية وافتراضه",
+       "unit": "m",
+       "value_ar": "لم يُقرأ",
+       "code_ar": "لم يُقرأ",
+       "edition_ar": "لم يُقرأ",
+       "clause_ar": "لم يُقرأ",
+       "status": "unread"
+      }
+     ]
+    },
+    {
+     "id": "tolerances",
+     "name_ar": "تفاوتات التنفيذ",
+     "items": [
+      {
+       "id": "verticality",
+       "name_ar": "رأسية العناصر الرأسية",
+       "unit": "mm/m",
+       "value_ar": "لم يُقرأ",
+       "code_ar": "لم يُقرأ",
+       "edition_ar": "لم يُقرأ",
+       "clause_ar": "لم يُقرأ",
+       "status": "unread"
+      },
+      {
+       "id": "level",
+       "name_ar": "تفاوت المناسيب الأفقية",
+       "unit": "mm",
+       "value_ar": "لم يُقرأ",
+       "code_ar": "لم يُقرأ",
+       "edition_ar": "لم يُقرأ",
+       "clause_ar": "لم يُقرأ",
+       "status": "unread"
+      },
+      {
+       "id": "cover_tol",
+       "name_ar": "تفاوت الغطاء الخرساني",
+       "unit": "mm",
+       "value_ar": "لم يُقرأ",
+       "code_ar": "لم يُقرأ",
+       "edition_ar": "لم يُقرأ",
+       "clause_ar": "لم يُقرأ",
+       "status": "unread"
+      },
+      {
+       "id": "dimension",
+       "name_ar": "تفاوت الأبعاد الهندسية",
+       "unit": "mm",
+       "value_ar": "لم يُقرأ",
+       "code_ar": "لم يُقرأ",
+       "edition_ar": "لم يُقرأ",
+       "clause_ar": "لم يُقرأ",
+       "status": "unread"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "garage",
+   "name_ar": "جراج",
+   "groups": [
+    {
+     "id": "loads",
+     "name_ar": "الأحمال",
+     "items": [
+      {
+       "id": "dead",
+       "name_ar": "الحمل الدائم (وزن المنشأ والتشطيبات)",
+       "unit": "kN/m²",
+       "value_ar": "لم يُقرأ",
+       "code_ar": "لم يُقرأ",
+       "edition_ar": "لم يُقرأ",
+       "clause_ar": "لم يُقرأ",
+       "status": "unread"
+      },
+      {
+       "id": "superimposed",
+       "name_ar": "الحمل الدائم الإضافي (تشطيبات وأرضيات)",
+       "unit": "kN/m²",
+       "value_ar": "لم يُقرأ",
+       "code_ar": "لم يُقرأ",
+       "edition_ar": "لم يُقرأ",
+       "clause_ar": "لم يُقرأ",
+       "status": "unread"
+      },
+      {
+       "id": "live",
+       "name_ar": "الحمل الحي حسب استخدام الدور",
+       "unit": "kN/m²",
+       "value_ar": "لم يُقرأ",
+       "code_ar": "لم يُقرأ",
+       "edition_ar": "لم يُقرأ",
+       "clause_ar": "لم يُقرأ",
+       "status": "unread"
+      },
+      {
+       "id": "wind",
+       "name_ar": "حمل الرياح (سرعة/ضغط أساسي)",
+       "unit": "m/s أو kN/m²",
+       "value_ar": "لم يُقرأ",
+       "code_ar": "لم يُقرأ",
+       "edition_ar": "لم يُقرأ",
+       "clause_ar": "لم يُقرأ",
+       "status": "unread"
+      },
+      {
+       "id": "seismic",
+       "name_ar": "الزلزال (معامل المنطقة والتسارع)",
+       "unit": "g",
+       "value_ar": "لم يُقرأ",
+       "code_ar": "لم يُقرأ",
+       "edition_ar": "لم يُقرأ",
+       "clause_ar": "لم يُقرأ",
+       "status": "unread"
+      },
+      {
+       "id": "earth",
+       "name_ar": "الدفع الأرضي والحمولات الجانبية",
+       "unit": "kN/m²",
+       "value_ar": "لم يُقرأ",
+       "code_ar": "لم يُقرأ",
+       "edition_ar": "لم يُقرأ",
+       "clause_ar": "لم يُقرأ",
+       "status": "unread"
+      }
+     ]
+    },
+    {
+     "id": "combinations",
+     "name_ar": "تركيبات الأحمال ومعاملاتها",
+     "items": [
+      {
+       "id": "dead_only",
+       "name_ar": "تركيب الحمل الدائم فقط ومعامله",
+       "unit": "معامل",
+       "value_ar": "لم يُقرأ",
+       "code_ar": "لم يُقرأ",
+       "edition_ar": "لم يُقرأ",
+       "clause_ar": "لم يُقرأ",
+       "status": "unread"
+      },
+      {
+       "id": "dead_live",
+       "name_ar": "تركيب دائم + حي ومعامليهما",
+       "unit": "معامل",
+       "value_ar": "لم يُقرأ",
+       "code_ar": "لم يُقرأ",
+       "edition_ar": "لم يُقرأ",
+       "clause_ar": "لم يُقرأ",
+       "status": "unread"
+      },
+      {
+       "id": "wind_combo",
+       "name_ar": "تركيب الرياح ومعاملاته",
+       "unit": "معامل",
+       "value_ar": "لم يُقرأ",
+       "code_ar": "لم يُقرأ",
+       "edition_ar": "لم يُقرأ",
+       "clause_ar": "لم يُقرأ",
+       "status": "unread"
+      },
+      {
+       "id": "seismic_combo",
+       "name_ar": "تركيب الزلزال ومعاملاته",
+       "unit": "معامل",
+       "value_ar": "لم يُقرأ",
+       "code_ar": "لم يُقرأ",
+       "edition_ar": "لم يُقرأ",
+       "clause_ar": "لم يُقرأ",
+       "status": "unread"
+      },
+      {
+       "id": "service",
+       "name_ar": "تركيب حالة الخدمة (بدون معاملات)",
+       "unit": "معامل",
+       "value_ar": "لم يُقرأ",
+       "code_ar": "لم يُقرأ",
+       "edition_ar": "لم يُقرأ",
+       "clause_ar": "لم يُقرأ",
+       "status": "unread"
+      }
+     ]
+    },
+    {
+     "id": "materials",
+     "name_ar": "المواد ومعاملات الأمان",
+     "items": [
+      {
+       "id": "concrete",
+       "name_ar": "رتبة الخرسانة المستخدمة",
+       "unit": "MPa",
+       "value_ar": "لم يُقرأ",
+       "code_ar": "لم يُقرأ",
+       "edition_ar": "لم يُقرأ",
+       "clause_ar": "لم يُقرأ",
+       "status": "unread"
+      },
+      {
+       "id": "steel",
+       "name_ar": "مقاومة خضوع حديد التسليح",
+       "unit": "MPa",
+       "value_ar": "لم يُقرأ",
+       "code_ar": "لم يُقرأ",
+       "edition_ar": "لم يُقرأ",
+       "clause_ar": "لم يُقرأ",
+       "status": "unread"
+      },
+      {
+       "id": "concrete_fs",
+       "name_ar": "معامل أمان الخرسانة",
+       "unit": "معامل",
+       "value_ar": "لم يُقرأ",
+       "code_ar": "لم يُقرأ",
+       "edition_ar": "لم يُقرأ",
+       "clause_ar": "لم يُقرأ",
+       "status": "unread"
+      },
+      {
+       "id": "steel_fs",
+       "name_ar": "معامل أمان الحديد",
+       "unit": "معامل",
+       "value_ar": "لم يُقرأ",
+       "code_ar": "لم يُقرأ",
+       "edition_ar": "لم يُقرأ",
+       "clause_ar": "لم يُقرأ",
+       "status": "unread"
+      },
+      {
+       "id": "cover",
+       "name_ar": "الغطاء الخرساني حسب التعرض",
+       "unit": "mm",
+       "value_ar": "لم يُقرأ",
+       "code_ar": "لم يُقرأ",
+       "edition_ar": "لم يُقرأ",
+       "clause_ar": "لم يُقرأ",
+       "status": "unread"
+      },
+      {
+       "id": "density",
+       "name_ar": "كثافة الخرسانة المسلحة المستخدمة",
+       "unit": "kN/m³",
+       "value_ar": "لم يُقرأ",
+       "code_ar": "لم يُقرأ",
+       "edition_ar": "لم يُقرأ",
+       "clause_ar": "لم يُقرأ",
+       "status": "unread"
+      }
+     ]
+    },
+    {
+     "id": "limits",
+     "name_ar": "حدود الترخيم والارتفاع",
+     "items": [
+      {
+       "id": "deflection",
+       "name_ar": "حد الترخيم المسموح للكمرات والبلاطات",
+       "unit": "L/x",
+       "value_ar": "لم يُقرأ",
+       "code_ar": "لم يُقرأ",
+       "edition_ar": "لم يُقرأ",
+       "clause_ar": "لم يُقرأ",
+       "status": "unread"
+      },
+      {
+       "id": "cantilever",
+       "name_ar": "حد ترخيم الكابولي",
+       "unit": "L/x",
+       "value_ar": "لم يُقرأ",
+       "code_ar": "لم يُقرأ",
+       "edition_ar": "لم يُقرأ",
+       "clause_ar": "لم يُقرأ",
+       "status": "unread"
+      },
+      {
+       "id": "drift",
+       "name_ar": "حد الإزاحة الجانبية بين الأدوار",
+       "unit": "نسبة",
+       "value_ar": "لم يُقرأ",
+       "code_ar": "لم يُقرأ",
+       "edition_ar": "لم يُقرأ",
+       "clause_ar": "لم يُقرأ",
+       "status": "unread"
+      },
+      {
+       "id": "height",
+       "name_ar": "أقصى ارتفاع للمبنى بدون تحليل خاص",
+       "unit": "m",
+       "value_ar": "لم يُقرأ",
+       "code_ar": "لم يُقرأ",
+       "edition_ar": "لم يُقرأ",
+       "clause_ar": "لم يُقرأ",
+       "status": "unread"
+      },
+      {
+       "id": "slenderness",
+       "name_ar": "حد النحافة للعناصر الرأسية",
+       "unit": "نسبة",
+       "value_ar": "لم يُقرأ",
+       "code_ar": "لم يُقرأ",
+       "edition_ar": "لم يُقرأ",
+       "clause_ar": "لم يُقرأ",
+       "status": "unread"
+      }
+     ]
+    },
+    {
+     "id": "fire",
+     "name_ar": "الحريق",
+     "items": [
+      {
+       "id": "resistance",
+       "name_ar": "ساعة مقاومة الحريق المطلوبة للعناصر",
+       "unit": "ساعة",
+       "value_ar": "لم يُقرأ",
+       "code_ar": "لم يُقرأ",
+       "edition_ar": "لم يُقرأ",
+       "clause_ar": "لم يُقرأ",
+       "status": "unread"
+      },
+      {
+       "id": "escape",
+       "name_ar": "اشتراطات مسارات الهروب",
+       "unit": "بند",
+       "value_ar": "لم يُقرأ",
+       "code_ar": "لم يُقرأ",
+       "edition_ar": "لم يُقرأ",
+       "clause_ar": "لم يُقرأ",
+       "status": "unread"
+      },
+      {
+       "id": "compartment",
+       "name_ar": "حدود القطاعات المقاومة للحريق",
+       "unit": "m²",
+       "value_ar": "لم يُقرأ",
+       "code_ar": "لم يُقرأ",
+       "edition_ar": "لم يُقرأ",
+       "clause_ar": "لم يُقرأ",
+       "status": "unread"
+      },
+      {
+       "id": "cover_fire",
+       "name_ar": "الغطاء المطلوب للحريق",
+       "unit": "mm",
+       "value_ar": "لم يُقرأ",
+       "code_ar": "لم يُقرأ",
+       "edition_ar": "لم يُقرأ",
+       "clause_ar": "لم يُقرأ",
+       "status": "unread"
+      }
+     ]
+    },
+    {
+     "id": "soil",
+     "name_ar": "التربة",
+     "items": [
+      {
+       "id": "bearing",
+       "name_ar": "جهد التربة المسموح الافتراضي",
+       "unit": "kN/m²",
+       "value_ar": "لم يُقرأ",
+       "code_ar": "لم يُقرأ",
+       "edition_ar": "لم يُقرأ",
+       "clause_ar": "لم يُقرأ",
+       "status": "unread"
+      },
+      {
+       "id": "settlement",
+       "name_ar": "الحد المسموح للهبوط",
+       "unit": "mm",
+       "value_ar": "لم يُقرأ",
+       "code_ar": "لم يُقرأ",
+       "edition_ar": "لم يُقرأ",
+       "clause_ar": "لم يُقرأ",
+       "status": "unread"
+      },
+      {
+       "id": "spt",
+       "name_ar": "عدد الضربات الافتراضي SPT",
+       "unit": "N",
+       "value_ar": "لم يُقرأ",
+       "code_ar": "لم يُقرأ",
+       "edition_ar": "لم يُقرأ",
+       "clause_ar": "لم يُقرأ",
+       "status": "unread"
+      },
+      {
+       "id": "must_test",
+       "name_ar": "الفحوص الواجبة قبل الاعتماد",
+       "unit": "بند",
+       "value_ar": "لم يُقرأ",
+       "code_ar": "لم يُقرأ",
+       "edition_ar": "لم يُقرأ",
+       "clause_ar": "لم يُقرأ",
+       "status": "unread"
+      },
+      {
+       "id": "water",
+       "name_ar": "منسوب المياه الجوفية وافتراضه",
+       "unit": "m",
+       "value_ar": "لم يُقرأ",
+       "code_ar": "لم يُقرأ",
+       "edition_ar": "لم يُقرأ",
+       "clause_ar": "لم يُقرأ",
+       "status": "unread"
+      }
+     ]
+    },
+    {
+     "id": "tolerances",
+     "name_ar": "تفاوتات التنفيذ",
+     "items": [
+      {
+       "id": "verticality",
+       "name_ar": "رأسية العناصر الرأسية",
+       "unit": "mm/m",
+       "value_ar": "لم يُقرأ",
+       "code_ar": "لم يُقرأ",
+       "edition_ar": "لم يُقرأ",
+       "clause_ar": "لم يُقرأ",
+       "status": "unread"
+      },
+      {
+       "id": "level",
+       "name_ar": "تفاوت المناسيب الأفقية",
+       "unit": "mm",
+       "value_ar": "لم يُقرأ",
+       "code_ar": "لم يُقرأ",
+       "edition_ar": "لم يُقرأ",
+       "clause_ar": "لم يُقرأ",
+       "status": "unread"
+      },
+      {
+       "id": "cover_tol",
+       "name_ar": "تفاوت الغطاء الخرساني",
+       "unit": "mm",
+       "value_ar": "لم يُقرأ",
+       "code_ar": "لم يُقرأ",
+       "edition_ar": "لم يُقرأ",
+       "clause_ar": "لم يُقرأ",
+       "status": "unread"
+      },
+      {
+       "id": "dimension",
+       "name_ar": "تفاوت الأبعاد الهندسية",
+       "unit": "mm",
+       "value_ar": "لم يُقرأ",
+       "code_ar": "لم يُقرأ",
+       "edition_ar": "لم يُقرأ",
+       "clause_ar": "لم يُقرأ",
+       "status": "unread"
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "counts": {
+  "types": 3,
+  "groups": 21,
+  "items": 105,
+  "read": 0,
+  "unread": 105
+ }
+}
