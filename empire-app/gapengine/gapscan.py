@@ -322,6 +322,27 @@ def standing_orders():
             "what_ar": "القواعد اللي بتحكم الشغل، بنصها ومصدرها، في الملف ده. أي دورة بتقراها من الملف مش من الذاكرة."}
 
 
+def fix_ledger():
+    """What got fixed, with the commit and the served proof, next to what is missing.
+
+    A list that only counts what is missing reads as a system standing still while
+    it works. This is the other half of the number.
+    """
+    data = read_json(DATA / "fix-ledger.json") or {}
+    entries = data.get("entries") or []
+    now = datetime.now(timezone.utc)
+    def within(days, e):
+        dt = parse_ts(e.get("fixed_at"))
+        return bool(dt) and (now - dt).total_seconds() <= days * 86400
+    return {"total": len(entries),
+            "count_24h": sum(1 for e in entries if within(1, e)),
+            "count_7d": sum(1 for e in entries if within(7, e)),
+            "items": [{"gap": e.get("gap"), "gap_ids": e.get("gap_ids") or [],
+                       "fixed_at": e.get("fixed_at"),
+                       "commits": e.get("commits"), "proof": e.get("proof")} for e in entries[-10:]],
+            "rule_ar": data.get("rule_ar")}
+
+
 def counter_coverage(site):
     """The counter's real reach, taken from the crawl that already ran.
 
@@ -793,6 +814,20 @@ def main():
 
     dorm, dorm_instruments = dormancy(site, cs, ext)
 
+    ledger = fix_ledger()
+    # A fix closes the gap ids it names, never a whole class: one instrument does
+    # not answer eleven different asks, and marking them all closed hides the ten
+    # that are still open.
+    closed = {}
+    for e in ledger.get("items") or []:
+        for gid in e.get("gap_ids") or []:
+            closed[gid] = e
+    for g in gaps:
+        hit = closed.get(g["id"])
+        if hit:
+            g["fixed_at"] = hit["fixed_at"]
+            g["fixed_commit"] = (hit.get("commits") or [None])[0]
+    open_gaps = [g for g in gaps if not g.get("fixed_at")]
     gaps.sort(key=lambda g: (-g["severity"], g["class"], g["id"]))
     for i, g in enumerate(gaps, 1):
         g["rank"] = i
@@ -873,6 +908,15 @@ def main():
         "standing_orders": standing_orders(),
         "constraints": CONSTRAINTS,
         "asks_total": len(asks.get("asks", [])),
+        "headline": {
+            "counter_wired": (site.get("counter_pages") or {}).get("wired"),
+            "counter_checked": (site.get("counter_pages") or {}).get("checked"),
+            "counter_coverage_pct": (site.get("counter_pages") or {}).get("pct"),
+            "gaps_open": len(open_gaps),
+            "fixes_recorded_24h": ledger.get("count_24h"),
+            "what_ar": "الرقمين اللي لازم يتقروا مع بعض: اللي ناقص، واللي اتصلح في 24 ساعة. واحد لوحده بيبان كأن المنظومة واقفة.",
+        },
+        "fixes": ledger,
         "gap_count": len(gaps),
         "by_class": {},
         "gaps": gaps,
