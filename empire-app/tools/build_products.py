@@ -116,7 +116,7 @@ def main():
     out = {
         "schema": "empire.products-live/1",
         "generated_at": now.isoformat(timespec="seconds"),
-        "note_ar": "كل لينك هنا اتفتح وقت البناء ورجع ٢٠٠، والحجم المكتوب جنبه هو اللي رجع فعلًا. اللي ماردّش اتشال واتسمى في missing.",
+        "note_ar": "كل لينك اتفتح وقت البناء ورجع ٢٠٠.",
         "items": items,
     }
     if missing:

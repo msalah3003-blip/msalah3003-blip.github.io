@@ -6206,7 +6206,7 @@ VIEWS.prd=async()=>{
   const d=await pubGet(bustUrl(PRD_URL));
   if(!d||!Array.isArray(d.items)||!d.items.length)
     return '<section class="card"><b>المنتجات</b><div class="mut" style="margin-top:8px">ملف المنتجات ما اتقراش. مفيش منتج بيتعرض من غير لينك بيتفتح.</div></section>';
-  let h='<section class="card"><b style="font-size:15px">المنتجات</b><div class="mut" style="margin-top:6px;font-size:12px">'+esc(d.note_ar||'')+' · مبني '+esc(pbWhen(d.generated_at))+'</div></section>';
+  let h='<section class="card"><b style="font-size:15px">المنتجات</b><div class="mut" style="margin-top:6px;font-size:11.5px">مبني '+esc(pbWhen(d.generated_at))+' — كل لينك اتفتح ورجع ٢٠٠</div></section>';
   (d.items||[]).forEach(it=>{
     h+='<section class="card"><b style="font-size:15px">'+esc(it.title||'')+'</b>'+
       (it.sub?'<div class="mut" style="margin-top:4px;font-size:12px">'+esc(it.sub)+'</div>':'')+
