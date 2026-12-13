@@ -117,6 +117,13 @@ def main():
                     pstate = "%s NO TAG" % pcode
                 else:
                     pstate = str(pcode)
+            except urllib.error.HTTPError as e:
+                if e.code == 429:
+                    throttled.append(sub + " (post)")
+                    pstate = "429"
+                else:
+                    failures.append((sub, "post HTTP %s" % e.code))
+                    pstate = str(e.code)
             except Exception as e:
                 failures.append((sub, "post %s" % type(e).__name__))
                 pstate = type(e).__name__
