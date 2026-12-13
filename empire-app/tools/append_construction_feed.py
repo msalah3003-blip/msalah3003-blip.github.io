@@ -75,7 +75,17 @@ def validate(e, where):
         v = e.get(k)
         if v is None:
             continue
-        if not isinstance(v, list) or any(not isinstance(x, str) for x in v):
+        if not isinstance(v, list):
+            problems.append('%s: %s must be a list' % (where, k))
+            continue
+        if k == 'files':
+            # the feed carries files as objects: {"name", "file", "kind", "bytes", "url"}. A bare path
+            # string is accepted too, but nothing else is.
+            bad = [x for x in v if not (isinstance(x, str) or
+                                        (isinstance(x, dict) and isinstance(x.get('file'), str)))]
+            if bad:
+                problems.append('%s: files items must be a path string or an object with a "file" string' % where)
+        elif any(not isinstance(x, str) for x in v):
             problems.append('%s: %s must be a list of strings' % (where, k))
     return problems
 
