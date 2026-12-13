@@ -1,11 +1,11 @@
 {
  "schema": "empire.trends.queue-export/1",
- "generated_at": "2026-12-13T07:31:47Z",
- "source_payload_generated_at": "2026-12-13T07:17:18Z",
- "input_age_hours": 0.24,
+ "generated_at": "2026-12-13T08:18:04Z",
+ "source_payload_generated_at": "2026-12-13T08:04:11Z",
+ "input_age_hours": 0.23,
  "age_note": "generated_at is when this file was BUILT. source_payload_generated_at is the engine payload it was built from, and input_age_hours is how old that input was at build time. Show the input age, not the build age: a fresh stamp on a stale input is how a frozen queue reads as a live one.",
  "note": "every row that passed every gate this build and is waiting for a publishing slot. Fields are the ones the production line asked for. Other surfaces (Medium, Quora, social) can take the same rows: the gate work is already done.",
- "count": 122,
+ "count": 120,
  "rows": [
   {
    "topic_id": "t-96d49d590723",
@@ -898,6 +898,7 @@
    ],
    "source_outlets": [
     "aljazeera_net",
+    "rt_arabic",
     "aawsat",
     "france24_ar"
    ],
@@ -949,7 +950,7 @@
    ],
    "gate_status": "passed every gate; waiting for a publishing slot",
    "why_it_passed": "kind=evergreen, not covered on the site, phrase names the story, site fits",
-   "age_days": 0.18
+   "age_days": 0.21
   },
   {
    "topic_id": "t-29c7c42cab0e",
@@ -1024,7 +1025,7 @@
    ],
    "gate_status": "passed every gate; waiting for a publishing slot",
    "why_it_passed": "kind=evergreen, not covered on the site, phrase names the story, site fits",
-   "age_days": 0.33
+   "age_days": 0.36
   },
   {
    "topic_id": "t-fa786eb14d80",
@@ -1098,7 +1099,7 @@
    ],
    "gate_status": "passed every gate; waiting for a publishing slot",
    "why_it_passed": "kind=evergreen, not covered on the site, phrase names the story, site fits",
-   "age_days": 0.35
+   "age_days": 0.39
   },
   {
    "topic_id": "t-f5944afa00b8",
@@ -1173,7 +1174,7 @@
    ],
    "gate_status": "passed every gate; waiting for a publishing slot",
    "why_it_passed": "kind=evergreen, not covered on the site, phrase names the story, site fits",
-   "age_days": 0.11
+   "age_days": 0.14
   },
   {
    "topic_id": "t-ba220b3632a5",
@@ -1248,81 +1249,7 @@
    ],
    "gate_status": "passed every gate; waiting for a publishing slot",
    "why_it_passed": "kind=evergreen, not covered on the site, phrase names the story, site fits",
-   "age_days": 0.19
-  },
-  {
-   "topic_id": "t-4160f9ef7560",
-   "topic": "آيزنكوت يعين رون بروشاور سفيرا لإسرائيل لدى الولايات المتحدة",
-   "question": "آيزنكوت يعين رون بروشاور سفيرا لإسرائيل لدى الولايات المتحدة",
-   "entity": null,
-   "site_slug": null,
-   "channel": null,
-   "language": "ar",
-   "kind": null,
-   "kind_basis": null,
-   "why_now": "0 views on «»",
-   "demand_volume": null,
-   "demand_phrase": null,
-   "demand_metric": "median views per video, uploads in the last 7 days (None videos)",
-   "demand_endpoint": null,
-   "demand_fetched_at": null,
-   "source_urls": [
-    "https://rtarabic.com/world/1863135-%D8%A2%D9%8A%D8%B2%D9%86%D9%83%D9%88%D8%AA-%D9%8A%D8%B9%D9%8A%D9%86-%D8%B1%D9%88%D9%86-%D8%A8%D8%B1%D9%88%D8%B4%D8%A7%D9%88%D8%B1-%D8%B3%D9%81%D9%8A%D8%B1%D8%A7-%D9%84%D8%A5%D8%B3%D8%B1%D8%A7%D8%A6%D9%8A%D9%84-%D9%84%D8%AF%D9%89-%D8%A7%D9%84%D9%88%D9%84%D8%A7%D9%8A%D8%A7%D8%AA-%D8%A7%D9%84%D9%85%D8%AA%D8%AD%D8%AF%D8%A9/"
-   ],
-   "source_outlets": [
-    "rt_arabic",
-    "aawsat",
-    "anadolu_ar"
-   ],
-   "predecessor_url": null,
-   "angle_hint": null,
-   "surfaces": [
-    {
-     "surface": "blogger",
-     "target": null,
-     "state": "paced",
-     "note": "Blogger API rate limit, not a daily quota: a 429 at 18:38 was writing again at 19:05. Writes need spacing, the rows are not stranded. Exact number and scope being read from the Cloud console by the production line."
-    },
-    {
-     "surface": "social",
-     "target": "x-mohamedsala7o",
-     "state": "open",
-     "note": "a short post on the row's own fact and link"
-    },
-    {
-     "surface": "social",
-     "target": "bluesky-estate",
-     "state": "open",
-     "note": "a short post on the row's own fact and link"
-    },
-    {
-     "surface": "social",
-     "target": "telegram-oneworldbyai",
-     "state": "open",
-     "note": "a short post on the row's own fact and link"
-    },
-    {
-     "surface": "social",
-     "target": "linkedin-personal",
-     "state": "open",
-     "note": "a short post on the row's own fact and link"
-    },
-    {
-     "surface": "social",
-     "target": "pinterest-msalah3003",
-     "state": "open",
-     "note": "a short post on the row's own fact and link"
-    },
-    {
-     "surface": "social",
-     "target": "tumblr-msalah3003",
-     "state": "open",
-     "note": "a short post on the row's own fact and link"
-    }
-   ],
-   "gate_status": "passed every gate; waiting for a publishing slot",
-   "why_it_passed": "kind=evergreen, not covered on the site, phrase names the story, site fits",
-   "age_days": 0.38
+   "age_days": 0.23
   },
   {
    "topic_id": "t-0068c076b115",
@@ -1402,81 +1329,7 @@
    ],
    "gate_status": "passed every gate; waiting for a publishing slot",
    "why_it_passed": "kind=evergreen, not covered on the site, phrase names the story, site fits",
-   "age_days": 0.45
-  },
-  {
-   "topic_id": "t-e33514b4aa68",
-   "topic": "سوريا.. الاستخبارات العامة تقبض على قيادي بارز في &quot;داعش&quot;",
-   "question": "سوريا.. الاستخبارات العامة تقبض على قيادي بارز في &quot;داعش&quot;",
-   "entity": null,
-   "site_slug": null,
-   "channel": null,
-   "language": "ar",
-   "kind": null,
-   "kind_basis": null,
-   "why_now": "0 views on «»",
-   "demand_volume": null,
-   "demand_phrase": null,
-   "demand_metric": "median views per video, uploads in the last 7 days (None videos)",
-   "demand_endpoint": null,
-   "demand_fetched_at": null,
-   "source_urls": [
-    "https://rtarabic.com/news/1863080/"
-   ],
-   "source_outlets": [
-    "rt_arabic",
-    "skynewsarabia",
-    "anadolu_ar"
-   ],
-   "predecessor_url": null,
-   "angle_hint": null,
-   "surfaces": [
-    {
-     "surface": "blogger",
-     "target": null,
-     "state": "paced",
-     "note": "Blogger API rate limit, not a daily quota: a 429 at 18:38 was writing again at 19:05. Writes need spacing, the rows are not stranded. Exact number and scope being read from the Cloud console by the production line."
-    },
-    {
-     "surface": "social",
-     "target": "x-mohamedsala7o",
-     "state": "open",
-     "note": "a short post on the row's own fact and link"
-    },
-    {
-     "surface": "social",
-     "target": "bluesky-estate",
-     "state": "open",
-     "note": "a short post on the row's own fact and link"
-    },
-    {
-     "surface": "social",
-     "target": "telegram-oneworldbyai",
-     "state": "open",
-     "note": "a short post on the row's own fact and link"
-    },
-    {
-     "surface": "social",
-     "target": "linkedin-personal",
-     "state": "open",
-     "note": "a short post on the row's own fact and link"
-    },
-    {
-     "surface": "social",
-     "target": "pinterest-msalah3003",
-     "state": "open",
-     "note": "a short post on the row's own fact and link"
-    },
-    {
-     "surface": "social",
-     "target": "tumblr-msalah3003",
-     "state": "open",
-     "note": "a short post on the row's own fact and link"
-    }
-   ],
-   "gate_status": "passed every gate; waiting for a publishing slot",
-   "why_it_passed": "kind=evergreen, not covered on the site, phrase names the story, site fits",
-   "age_days": 0.54
+   "age_days": 0.48
   },
   {
    "topic_id": "t-59aa522bb1c4",
@@ -1550,7 +1403,7 @@
    ],
    "gate_status": "passed every gate; waiting for a publishing slot",
    "why_it_passed": "kind=evergreen, not covered on the site, phrase names the story, site fits",
-   "age_days": 0.68
+   "age_days": 0.72
   },
   {
    "topic_id": "t-119e83d7906f",
@@ -1624,7 +1477,7 @@
    ],
    "gate_status": "passed every gate; waiting for a publishing slot",
    "why_it_passed": "kind=evergreen, not covered on the site, phrase names the story, site fits",
-   "age_days": 0.21
+   "age_days": 0.25
   },
   {
    "topic_id": "t-dbf1cce39e24",
@@ -1698,7 +1551,7 @@
    ],
    "gate_status": "passed every gate; waiting for a publishing slot",
    "why_it_passed": "kind=evergreen, not covered on the site, phrase names the story, site fits",
-   "age_days": 0.52
+   "age_days": 0.55
   },
   {
    "topic_id": "t-9836518dd88b",
@@ -1772,7 +1625,7 @@
    ],
    "gate_status": "passed every gate; waiting for a publishing slot",
    "why_it_passed": "kind=evergreen, not covered on the site, phrase names the story, site fits",
-   "age_days": 0.26
+   "age_days": 0.29
   },
   {
    "topic_id": "t-3c314d685b6b",
