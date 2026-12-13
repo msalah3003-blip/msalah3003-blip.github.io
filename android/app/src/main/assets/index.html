@@ -8957,21 +8957,41 @@ VIEWS.enc=async()=>{
   if(!d)return '<div class="card"><b style="font-size:15px">الموسوعة الهندسية</b><div class="mut" style="margin-top:8px;line-height:1.8">'+esc(why||'الملف ما اتقراش')+'. مفيش بند مكتوب جوه التطبيق — المحتوى كله من <bdi dir="ltr">'+esc(ENC_PATH)+'</bdi>.</div></div>';
   const secs=d.sections||[];
   const total=secs.reduce(function(a,x){return a+((x.items||[]).length);},0);
+  /* فهرس الـ٣٥ مجلد: ملف لوحده. بنجرب مساره المنشور ومسار بديل، وأول واحد يفتح هو اللي بيتعرض. */
+  let spine=null,spinePath='';
+  for(const sp of ['shared/master-spine-35.json','empire-app/data/master-spine-35.json']){
+    try{
+      const r=await pubOnce(bustUrl(CONSTRUCTION_ROOT+sp),9000);
+      if(r&&r.ok&&r.data&&typeof r.data==='object'){spine=r.data;spinePath=sp;break;}
+    }catch(e){}
+  }
+  const gapBlock=(function(){
+    if(!spine)return '<div class="mut" style="margin-top:2px;font-size:11.5px">فهرس المجلدات لسه مش منشور (<bdi dir="ltr">shared/master-spine-35.json</bdi>) — <b>الفجوة مش مقاسة</b>، ومش بنحسبها من عندنا.</div>';
+    const vols=Array.isArray(spine.volumes)?spine.volumes:(Array.isArray(spine.items)?spine.items:[]);
+    if(!vols.length)return '<div class="mut" style="margin-top:2px;font-size:11.5px">فهرس المجلدات منشور بس مفيهوش مجلدات — <b>الفجوة مش مقاسة</b>.</div>';
+    const st=x=>String((x&&(x.state||x.status))||'').toLowerCase();
+    const own=vols.filter(x=>/own|written|full|standalone/.test(st(x))).length;
+    const ref=vols.filter(x=>/refer|mention/.test(st(x))).length;
+    const none=vols.length-own-ref;
+    const c=spine.counts||{};
+    const ownN=(c.standalone!=null?c.standalone:(c.written!=null?c.written:own));
+    const refN=(c.referenced!=null?c.referenced:ref);
+    const noneN=(c.nothing!=null?c.nothing:(c.missing!=null?c.missing:none));
+    const acc=spine.acceptance||spine.accepted||null;
+    let accLine='';
+    if(acc&&typeof acc==='object'){
+      const appr=(acc.approved!=null?acc.approved:(acc.passed!=null?acc.passed:null));
+      const tot=(acc.total!=null?acc.total:null);
+      if(appr!=null&&tot!=null)accLine='<div class="mut" style="font-size:11.5px;margin-top:2px">الاختبار: <b>'+appr+' من '+tot+'</b> معتمد</div>';
+    }
+    return '<div style="margin-top:6px;font-size:12.5px">المجلدات: <b>'+ownN+'</b> ليهم مجلد مستقل · <b>'+refN+'</b> إشارة بدون مجلد · <b>'+noneN+'</b> مفيهوش حاجة'
+      +accLine
+      +'<div class="mut" style="font-size:11px;margin-top:2px">الفهرس من <bdi dir="ltr">'+esc(spinePath)+'</bdi> · مكتوب <bdi dir="ltr">'+esc(String(spine.generated_at||spine.updated_at||'غير متاح'))+'</bdi></div></div>';
+  })();
   const head='<div class="card" style="line-height:1.9"><b style="font-size:15px">الموسوعة الهندسية</b>'
     +'<div class="mut" style="margin-top:4px;font-size:12px">'+ppN(secs.length)+' كود · '+ppN(total)+' بند'+(d.counts&&d.counts.without_chapter?(' · '+ppN(d.counts.without_chapter)+' بلا باب (غير مصنف)'):'')+' · آخر تحديث <bdi dir="ltr">'+esc(String(d.generated_at||'غير متاح'))+'</bdi></div>'
     +'<div class="mut" style="margin-top:2px;font-size:11.5px">المصدر <bdi dir="ltr">'+esc(ENC_PATH)+'</bdi></div>'
-    /* قراءة الفجوة: المجلدات اللي في الفهرس مقابل اللي ليها محتوى. الرقم بيتقرا من الملف
-       (d.volumes) لما الفهرس ينشر. لو مش منشور، الشاشة بتقول كده — ومش بتحسب فجوة من عندها. */
-    +(function(){
-        var v=d.volumes||(d.index&&d.index.volumes)||null;
-        if(!v||!Array.isArray(v))return '<div class="mut" style="margin-top:2px;font-size:11.5px">فهرس المجلدات لسه مش منشور في الملف — <b>الفجوة مش مقاسة</b>، ومش بنحسبها من عندنا.</div>';
-        var full=v.filter(function(x){return x&&(x.state==='written'||x.written===true||x.state==='full');}).length;
-        var ref=v.filter(function(x){return x&&x.state==='referenced';}).length;
-        var none=v.length-full-ref;
-        return '<div style="margin-top:6px;font-size:12.5px">المجلدات: <b>'+full+' من '+v.length+'</b> مكتوبة · '
-          +ref+' ليها إشارة بس · '+none+' مفيهاش حاجة'
-          +'<div class="mut" style="font-size:11px;margin-top:2px">القراءة من <bdi dir="ltr">'+esc(ENC_PATH)+'</bdi> · آخر تحديث <bdi dir="ltr">'+esc(String(d.generated_at||'غير متاح'))+'</bdi></div></div>';
-    })()
+    +gapBlock
     +'<input id="encq" type="search" placeholder="دوّر في الموسوعة: كلمة، بند، أو مصدر" style="width:100%;margin-top:10px;padding:10px 12px;border-radius:10px;border:1px solid var(--line,#263348);background:transparent;color:inherit;font-size:14px">'
     +'<div id="encc" class="mut" style="margin-top:6px;font-size:12px">'+ppN(total)+' بند ظاهر</div></div>'
     +(total?'' : '<div class="mut" style="margin-top:6px;font-size:11.5px;line-height:1.8">مفيش بند معياري منشور لسه. البنود اللي كانت هنا مصدرها محادثة واتنقلت لشاشة «الرؤية والاستراتيجية».</div>');
