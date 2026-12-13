@@ -377,78 +377,64 @@ LULU_BOOK = {
 }
 
 
-def facebook_activity():
-    """Facebook publishing record: the facebook line's own queue file, plus the newest post read
-    from its public page.
+WORKER_STATUS = "https://oneworld-pub.m-salah3003.workers.dev/status"
 
-    2026-12-13: that file has no writer. Its only commits are three hand-written ones on 9 December,
-    the poster scripts in transfers/ are manual tools on the owner's laptop, and no workflow runs
-    them. So its generated_at is the age of the record, not the age of the pages, and a number that
-    cannot tell a quiet channel from an unmaintained record must not be read as channel activity.
+
+def social_activity():
+    """The social publishing line, from the publisher's own status endpoint.
+
+    2026-12-13: this used to read empire-app/data/q-.../queue-facebook.json, a hand-written file whose
+    last row was 9 December while the publisher was posting hourly from its Worker. The file described
+    an intention and was read as state; the Worker's /status is the act, with today's and yesterday's
+    counts and the last posts it made. The shard is removed from the served tree rather than given a
+    writer, because the thing it described already has one.
     """
-    out = {"pages": 0, "newest_at": None, "newest_url": None, "read_at": None,
-           "age_hours": None, "verified": False, "title": None,
-           "ledger_writer": None,
-           "ledger_note_ar": "سجل خط فيسبوك مفيش حد بيكتبه: آخر صف مكتوب بإيد يوم 9 ديسمبر، وسكربتات النشر في transfers/ أدوات بتشتغل بإيد على لابتوب المالك، ومفيش workflow بيشغّلها. فالعمر ده عمر السجل مش عمر الصفحات."}
+    out = {"source": WORKER_STATUS, "today": None, "yesterday": None, "last_at": None,
+           "last_platform": None, "last_target": None, "last_url": None, "mode": None}
     try:
-        d = jget("https://msalah3003-blip.github.io/empire-app/data/q-96d876d33df4a5694f901ea85c172fdf/queue-facebook.json")
+        d = jget(WORKER_STATUS)
     except Exception as e:
         out["error"] = str(e)
         return out
-    rows = []
-    for a in (d.get("accounts") or []):
-        last = a.get("last") or {}
-        if last.get("published_at") and last.get("url"):
-            rows.append((parse_iso(last["published_at"]), last["url"], a.get("name")))
-    plat = ((d.get("platforms") or {}).get("facebook") or {}).get("last") or {}
-    if plat.get("published_at") and plat.get("url"):
-        rows.append((parse_iso(plat["published_at"]), plat["url"], "facebook"))
-    out["pages"] = len(d.get("accounts") or [])
-    out["read_at"] = d.get("generated_at")
-    if out["read_at"]:
-        out["age_hours"] = round((NOW - parse_iso(out["read_at"])).total_seconds() / 3600.0, 1)
-    rows = [r for r in rows if r[0]]
-    if not rows:
-        return out
-    rows.sort(key=lambda r: r[0])
-    newest = rows[-1]
-    out["newest_at"] = iso(newest[0])
-    out["newest_url"] = newest[1]
-    # The done rule says the post was read from the public page itself, so read it.
-    try:
-        html = get(newest[1], 25).decode("utf-8", "replace")
-        t = re.search(r'<meta[^>]+property="og:title"[^>]+content="([^"]*)"', html) or \
-            re.search(r'<meta[^>]+content="([^"]*)"[^>]+property="og:title"', html)
-        dd = re.search(r'<meta[^>]+property="og:description"[^>]+content="([^"]*)"', html) or \
-            re.search(r'<meta[^>]+content="([^"]*)"[^>]+property="og:description"', html)
-        if dd:
-            out["verified"] = True
-            out["title"] = (t.group(1) if t else "")[:120]
-            out["post_text_len"] = len(dd.group(1))
-    except Exception as e:
-        out["read_error"] = str(e)
+    out["mode"] = d.get("mode")
+    t = d.get("today") or {}
+    y = d.get("yesterday") or {}
+    out["today"] = {k: t.get(k) for k in ("telegram", "facebook", "bluesky", "wordpress", "total")}
+    out["yesterday"] = dict({k: y.get(k) for k in ("telegram", "facebook", "bluesky", "wordpress", "total")},
+                            date=y.get("date"))
+    last = (d.get("last") or [None])[0] or {}
+    out["last_at"] = last.get("at")
+    out["last_platform"] = last.get("platform")
+    out["last_target"] = last.get("target")
+    out["last_url"] = last.get("post_url")
+    out["generated_at"] = d.get("generated_at")
     return out
 
 
 def site_articles():
-    """Articles published on the sites (GitHub Pages), from the app's own articles ledger."""
-    out = {"total": None, "today": 0, "newest_at": None, "newest_url": None}
+    """Articles published on the blogs, measured from the posts feed rather than a hand-written ledger.
+
+    2026-12-13: this used to read empire-app/data/articles.json, a file whose own note told a person to
+    add a row by hand. Its last row was 10 December, so "published today" measured who last edited the
+    ledger. The posts feed is built from the blogs' own public feeds by the publishing workflow, so it
+    is a record of the act rather than of the bookkeeping.
+    """
+    out = {"total": None, "today": 0, "newest_at": None, "newest_url": None, "source": "data/posts/feed.json"}
     try:
-        d = jget("https://msalah3003-blip.github.io/empire-app/data/articles.json")
+        d = jget("https://msalah3003-blip.github.io/data/posts/feed.json")
     except Exception as e:
         out["error"] = str(e)
         return out
-    # كل صف في الملف مقال منشور؛ العدّ على الملف كله مش على اللي عنده تاريخ بس.
-    rows = list(d.get("articles") or [])
+    rows = list(d.get("posts") or [])
     out["total"] = len(rows)
-    out["sites"] = len({r.get("site") for r in rows if r.get("site")})
+    out["sites"] = len({r.get("blog") for r in rows if r.get("blog")})
     today = (NOW + datetime.timedelta(hours=2)).strftime("%Y-%m-%d")
-    out["today"] = sum(1 for r in rows if str(r.get("published_at") or "")[:10] == today)
-    dated = [r for r in rows if r.get("published_at")]
+    out["today"] = sum(1 for r in rows if str(r.get("published_cairo") or r.get("published_at") or "")[:10] == today)
+    dated = [r for r in rows if (r.get("published_cairo") or r.get("published_at"))]
     if dated:
-        dated.sort(key=lambda a: str(a["published_at"]))
-        out["newest_at"] = str(dated[-1]["published_at"])
-        out["newest_url"] = dated[-1].get("link")
+        dated.sort(key=lambda a: str(a.get("published_cairo") or a.get("published_at")))
+        out["newest_at"] = str(dated[-1].get("published_cairo") or dated[-1].get("published_at"))
+        out["newest_url"] = dated[-1].get("url")
     return out
 
 
@@ -565,7 +551,7 @@ def main():
             ctotal, wpc_total if wpc_total is not None else "غير متاح", wpc.get("newest") or "-"),
         "done": (ctotal + (wpc_total or 0)) > 0})
 
-    fb = facebook_activity()
+    soc = social_activity()
     ar = site_articles()
 
     ok_yt = [y for y in yt if y.get("ok")]
@@ -574,24 +560,26 @@ def main():
     # 2.6.189: الحالة بقت مشتقة من قراءة حقيقية، مش نص ثابت. المصادر التلاتة:
     # يوتيوب (RSS مقروء دلوقتي)، سجل خط فيسبوك (queue-facebook.json)، وسجل مقالات المواقع
     # (articles.json). آخر منشور فيسبوك بيتقرا من صفحته العامة نفسها (og:title / og:description).
-    fb_pages = fb.get("pages") or 0
-    fb_last = fb.get("newest_at")
-    # 2026-12-13: fb_recent is computed and reported but does NOT make the stage live. The ledger
-    # behind it has no writer, so its newest row says when somebody last wrote the record, not when a
-    # page last published.
-    fb_recent = bool(fb_last and parse_iso(fb_last) and (NOW - parse_iso(fb_last)) <= DAY)
+    # 2026-12-13: the social line is measured from the publisher's own status, not from a hand-written
+    # shard. social_today is what the publisher says it posted today, which is the act itself.
+    soc_today = ((soc.get("today") or {}).get("total") or 0)
+    soc_yest = (soc.get("yesterday") or {}).get("total")
+    soc_last_at = soc.get("last_at")
     ar_today = ar.get("today") or 0
-    any_recent = (yt24 > 0) or (ar_today > 0)
+    any_recent = (yt24 > 0) or (ar_today > 0) or (soc_today > 0)
     st5 = "live" if any_recent else "partial"
     bits = []
     if yt24 > 0:
         bits.append("%s رفعًا على يوتيوب في آخر 24 ساعة عبر %s قناة (أحدث رفع %s)" % (yt24, len(ok_yt), yt_last))
     else:
         bits.append("مفيش رفع يوتيوب في آخر 24 ساعة على %s قناة مقروءة" % len(ok_yt))
-    if fb_pages:
-        bits.append("%s صفحة فيسبوك — السجل مفيش حد بيكتبه: آخر صف مكتوب بإيد %s، فالعمر ده عمر السجل مش عمر الصفحات%s" % (
-            fb_pages, fb.get("read_at") or "-",
-            " (المنشور الأخير المسجّل مقروء من الصفحة نفسها)" if fb.get("verified") else ""))
+    if soc.get("error"):
+        bits.append("خط السوشيال مش مقروء من %s (%s)" % (soc.get("source"), str(soc.get("error"))[:60]))
+    else:
+        bits.append("السوشيال: %s منشورًا النهاردة و%s أمس، آخر منشور %s على %s%s" % (
+            soc_today, soc_yest if soc_yest is not None else "غير متاح",
+            soc_last_at or "-", soc.get("last_platform") or "-",
+            (" (%s)" % soc.get("last_target")) if soc.get("last_target") else ""))
     if ar.get("total"):
         bits.append("%s مقالًا على المواقع في %s موقع (منها %s النهاردة، أحدثها %s)" % (
             ar.get("total"), ar.get("sites") or "-", ar_today, ar.get("newest_at") or "-"))
@@ -603,17 +591,15 @@ def main():
         "state": st5,
         "fields": {"channels_read": len(ok_yt), "channels_failed": [y["handle"] for y in yt if not y.get("ok")],
                    "uploads_last_24h": yt24, "newest_upload_at": yt_last,
-                   "facebook_pages": fb_pages or None,
-                   "facebook_newest_at": fb_last,
-                   "facebook_newest_url": fb.get("newest_url"),
-                   "facebook_post_read": fb.get("verified"),
-                   "facebook_post_title": fb.get("title"),
-                   "facebook_ledger_read_at": fb.get("read_at"),
-                   "facebook_ledger_age_hours": fb.get("age_hours"),
-                   "facebook_ledger_writer": fb.get("ledger_writer"),
-                   "facebook_ledger_age_is_record_not_channel": True,
-                   "facebook_ledger_note_ar": fb.get("ledger_note_ar"),
-                   "facebook_newest_within_24h": fb_recent,
+                   "social_source": soc.get("source"),
+                   "social_mode": soc.get("mode"),
+                   "social_today": soc.get("today"),
+                   "social_yesterday": soc.get("yesterday"),
+                   "social_last_at": soc_last_at,
+                   "social_last_platform": soc.get("last_platform"),
+                   "social_last_target": soc.get("last_target"),
+                   "social_last_url": soc.get("last_url"),
+                   "social_error": soc.get("error"),
                    "site_articles_total": ar.get("total"),
                    "site_articles_sites": ar.get("sites"),
                    "site_articles_today": ar_today,
@@ -621,8 +607,12 @@ def main():
                    "site_articles_newest_url": ar.get("newest_url")},
         "value_ar": "؛ ".join(bits) + ".",
         "done": any_recent}
-    if fb.get("age_hours") and fb.get("age_hours") > 12:
-        stage5["reason_ar"] = "سجل خط فيسبوك اتقرأ قبل %s ساعة، فمنشورات النهاردة عليه مش ظاهرة؛ الأرقام اللي فوق من السجل بتاريخه." % int(fb["age_hours"])
+    if soc.get("error"):
+        stage5["reason_ar"] = "خط السوشيال مش مقروء من %s، فالمنشورات اللي فوق مش متأكد منها." % soc.get("source")
+    elif soc_last_at:
+        _soc_age = (NOW - parse_iso(soc_last_at)).total_seconds() / 3600.0 if parse_iso(soc_last_at) else None
+        if _soc_age is not None and _soc_age > 3:
+            stage5["reason_ar"] = "آخر منشور سوشيال مسجّل عند الناشر قبل %s ساعة." % int(_soc_age)
     stages.append(stage5)
 
     # 2.6.204: المرحلة 6 بقت بتقيس الحقيقة على الصفحات المنشورة: كل وحدة إعلان في HTML صفحة عامة
