@@ -27,7 +27,10 @@ append. If it does not, the script refuses and writes nothing — a feed whose c
 is not a feed to append to.
 
 Usage:
-  append_construction_feed.py --feed PATH [--inbox DIR] [--from-issue N] [--repo owner/name] [--dry-run]
+  append_construction_feed.py [--feed PATH] [--inbox DIR] [--from-issue N] [--repo owner/name] [--dry-run]
+
+--feed and --inbox default to this repository's own paths, resolved from where this file sits, so the
+script works from any working directory and on a CI checkout.
 """
 import argparse
 import datetime
@@ -104,9 +107,14 @@ def from_issue(repo, number, token):
 
 
 def main():
+    # Defaults are relative to THIS file, not to the shell's working directory and not to one
+    # machine's absolute paths: the script runs on a CI runner whose checkout is somewhere else,
+    # and it runs from a laptop whose clone is somewhere else again. An absolute default works in
+    # exactly one place and dies with FileNotFoundError everywhere else.
+    repo_root = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
     ap = argparse.ArgumentParser()
-    ap.add_argument('--feed', default='/home/sandbox/hub/empire-app/data/construction/feed.json')
-    ap.add_argument('--inbox', default='/home/sandbox/hub/empire-app/data/construction/inbox')
+    ap.add_argument('--feed', default=os.path.join(repo_root, 'empire-app/data/construction/feed.json'))
+    ap.add_argument('--inbox', default=os.path.join(repo_root, 'empire-app/data/construction/inbox'))
     ap.add_argument('--from-issue', type=int, default=0)
     ap.add_argument('--repo', default='msalah3003-blip/msalah3003-blip.github.io')
     ap.add_argument('--dry-run', action='store_true')
@@ -129,7 +137,13 @@ def main():
         # in CI the run carries its own token; locally it comes from the vault
         token = os.environ.get('GITHUB_TOKEN') or os.environ.get('GH_TOKEN') or ''
         if not token:
-            token = open('/home/sandbox/.vault/github-publishing-token-m-salah3003-2477cd/password').read().strip()
+            # local runs: the vault copy, looked up from HOME rather than from one machine's layout
+            vault = os.path.expanduser('~/.vault/github-publishing-token-m-salah3003-2477cd/password')
+            if os.path.exists(vault):
+                token = open(vault).read().strip()
+            else:
+                raise SystemExit('--from-issue needs a token: set GITHUB_TOKEN (CI does this) or keep one '
+                                 'in the vault at %s' % vault)
         e, where = from_issue(args.repo, args.from_issue, token)
         incoming.append((e, where))
     for path in sorted(glob.glob(os.path.join(args.inbox, '*.json'))):
