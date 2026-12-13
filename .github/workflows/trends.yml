@@ -23,12 +23,15 @@ name: trends
 # ceiling is 45. Check the step's started_at against the clock before calling it a hang.
 
 on:
-  # THE HOURLY TRIGGER IS DISABLED ON PURPOSE until one manual run has produced four artifacts that
-  # match a local build. Nothing in this repository has ever run the builder, so the first execution is
-  # watched by a person rather than discovered in the morning. To enable, uncomment these two lines.
-  # schedule:
-  #   - cron: "17 * * * *"
-  #   # the daily desk verification pass, which reads all 48 entries and writes desks.json back
+  # The hourly pass went live at 2026-12-13T00:47Z, after run 49044749851 proved the rebuild path on the
+  # real hub: rejected push, republished from the engine payload (not the hub's copy), four artifacts
+  # asserted, the input check confirming the build used what the engine produced, and the Pages deploy
+  # firing on completion. A red run is visible now and cannot freeze the feed silently.
+  schedule:
+    - cron: "17 * * * *"
+  # The daily desk pass is still CLOSED ON PURPOSE. The desk list was verified at 2026-12-12T23:46:30Z and
+  # trends-build.sh refuses a desk list older than 48 hours, so that refusal arms 2026-12-15T23:46Z: this
+  # must be opened, or deliberately decided against, before then.
   #   - cron: "23 3 * * *"
   workflow_dispatch: {}
 
