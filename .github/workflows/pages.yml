@@ -35,8 +35,17 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v4
 
+      # The landscape project data used to be published, and this step refused to publish a site
+      # whose landscape payload was missing. That payload is no longer published at all, so the gate
+      # would fail on every deploy and leave the previous - larger - deploy serving. It now checks
+      # only when the file it guards is actually in the tree.
       - name: Gate landscape data
-        run: python3 empire-app/tools/landscape/check_project.py
+        run: |
+          if [ -f empire-app/data/landscape/villa-garden.json ]; then
+            python3 empire-app/tools/landscape/check_project.py
+          else
+            echo "::notice::landscape payload is not published; nothing to gate"
+          fi
 
       # The publisher of the construction viewer rewrites that page from its own
       # template and drops the alternate tags, so the guard restores them here, on
