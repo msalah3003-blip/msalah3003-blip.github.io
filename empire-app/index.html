@@ -6210,14 +6210,23 @@ VIEWS.pbot=async()=>{
   let h='';
   if(!d||!Array.isArray(d.decided)) h+='<section class="card"><b>بوت المشروعات</b><div class="mut" style="margin-top:8px">ملف قرارات المشروع ما اتقراش — مفيش حالة بتتعرض من غير مصدر.</div></section>';
   else{
-    h+='<section class="card"><b style="font-size:15px">العميل</b><div class="mut" style="margin-top:4px;font-size:12px">شاليه الساحل الشمالي · LOD 400 · بصمة 6007319f</div>'+
-      '<div class="mut" style="margin-top:6px;font-size:11px">مقروء '+esc(String(d.generated_at||'').slice(0,16).replace('T',' '))+'</div></section>';
-    h+='<section class="card"><b>اللي اتقرر ('+d.decided.length+')</b>'+d.decided.map(x=>'<div style="margin-top:8px;font-size:13px;line-height:1.8">• '+esc(String(x))+'</div>').join('')+'</section>';
+    /* مشروعان مختلفان، وممنوع يختلطوا: الفيلا مشروع محمد وله قرارات وملف؛ الشاليه طلب عميل
+       ماابدأش ولا فيه قرار واحد. خلطهم بيخلي محمد يقرا إن الشاليه اتقرر فيه حاجات. */
+    h+='<section class="card"><b style="font-size:15px">فيلا محمد — مشروعه</b>'+
+      '<div class="mut" style="margin-top:4px;font-size:12px">بصمة الموديل 6007319f · حزمة r8</div>'+
+      '<div class="mut" style="margin-top:6px;font-size:11px">مقروء من ملف القرارات '+esc(String(d.generated_at||'').slice(0,16).replace('T',' '))+'</div></section>';
+    h+='<section class="card"><b>اللي اتقرر في الفيلا ('+d.decided.length+')</b>'+d.decided.map(x=>'<div style="margin-top:8px;font-size:13px;line-height:1.8">• '+esc(String(x))+'</div>').join('')+'</section>';
     const w=d.waiting_on||[];
-    h+='<section class="card"><b>اللي ناقص ('+w.length+')</b>'+(w.length?w.map(x=>'<div style="margin-top:8px;font-size:13px;line-height:1.8">• <b>'+esc(String(x.who_ar||''))+'</b>: '+esc(String(x.what_ar||''))+(x.why_ar?' <span class="mut">— '+esc(String(x.why_ar))+'</span>':'')+'</div>').join(''):'<div class="mut" style="margin-top:6px;font-size:12px">مفيش حاجة ناقصة من العميل.</div>')+'</section>';
+    h+='<section class="card"><b>ناقص من محمد ('+w.length+')</b>'+(w.length?w.map(x=>'<div style="margin-top:8px;font-size:13px;line-height:1.8">• <b>'+esc(String(x.who_ar||''))+'</b>: '+esc(String(x.what_ar||''))+(x.why_ar?' <span class="mut">— '+esc(String(x.why_ar))+'</span>':'')+'</div>').join(''):'<div class="mut" style="margin-top:6px;font-size:12px">مفيش حاجة ناقصة.</div>')+'</section>';
     const ip=d.in_progress||[];
-    h+='<section class="card"><b>شغال دلوقتي</b>'+(ip.length?ip.map(x=>'<div style="margin-top:8px;font-size:13px">• '+esc(String(x))+'</div>').join(''):'<div class="mut" style="margin-top:6px;font-size:12px">مفيش بند شغال.</div>')+'</section>';
+    h+='<section class="card"><b>شغال في الفيلا دلوقتي</b>'+(ip.length?ip.map(x=>'<div style="margin-top:8px;font-size:13px">• '+esc(String(x))+'</div>').join(''):'<div class="mut" style="margin-top:6px;font-size:12px">مفيش بند شغال.</div>')+'</section>';
   }
+  h+='<section class="card" style="border-color:var(--warn)"><b style="font-size:15px">العميل: شاليه الساحل الشمالي</b>'+
+    '<div class="mut" style="margin-top:4px;font-size:12px">طلب عميل — <b>لسه ماابدأش</b>، ولا قرار واحد فيه.</div>'+
+    '<div style="margin-top:8px;font-size:12.5px;line-height:1.8">مفيش ملف قرارات للشاليه ومفيش بيانات مسجلة عنه. أي قرار ظاهر فوق ده <b>للفيلا</b> مش للشاليه.</div>'+
+    '<div style="margin-top:10px;font-size:13px"><b>ناقص ٧ حقول:</b></div>'+
+    ['المساحة','عدد الأدوار','الاستخدام','اللي عنده','الميزانية','الموعد','مين بيستلم'].map(x=>'<div style="margin-top:6px;font-size:12.5px" class="mut">• '+esc(x)+'</div>').join('')+
+    '</section>';
   h+='<section class="card"><b style="font-size:15px">اسأل أو اطلب</b>'+
     '<div class="mut" style="margin-top:6px;font-size:11.5px;line-height:1.8">الرسالة بتتحفظ هنا ومابتضيعش. <b>الوصلة المباشرة للمساعد لسه مش متوصلة</b> — فمفيش رد بيتكتب من عندي، والرسالة بتفضل «مستنية الوصلة» لحد ما تتوصل.</div>'+
     '<div id="pbC" style="margin-top:10px"></div>'+
