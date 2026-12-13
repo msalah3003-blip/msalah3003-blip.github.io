@@ -566,7 +566,7 @@ function updLine(){
   const at=(typeof _updAt!=='undefined'&&_updAt)?(function(){try{const d=new Date(_updAt);return String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0');}catch(e){return '';}})():'';
   if(st==='new')return 'نسخة جديدة '+esc(String(_upd.ver||''))+' متاحة — اضغط تحديث';
   if(st==='cur')return 'إنت على آخر نسخة ('+esc(String(_upd.ver||VERSION))+')'+(at?' · فحص '+esc(at):'');
-  if(st==='off')return 'مش قادر أفحص التحديث (مفيش اتصال)'+(at?' · فحص '+esc(at):'');
+  if(st==='off')return 'مش قادر أفحص التحديث'+(at?' · فحص '+esc(at):'');
   if(st==='missing')return 'ملف التحديث مش موجود على السيرفر'+(at?' · فحص '+esc(at):'');
   if(st==='none')return 'ملف التحديث بيقول مفيش نسخة معلنة'+(at?' · فحص '+esc(at):'');
   if(st==='fail'||st==='bad'||st==='auth')return 'فحص التحديث فشل'+(at?' · فحص '+esc(at):'');
@@ -8603,7 +8603,7 @@ async function checkUpd(force){
       else{const same=!!stamp&&stamp===BUILD_STAMP;
         const newer=same?false:((code&&VCODE)?code>VCODE:vcmp(ver,VERSION)>0);
         _upd=newer?{state:'new',ver:ver||('#'+code),stamp,url,sha,size,src:p,at:Date.now(),notes:String(j.notes||'')}:{state:'cur',ver:ver||('#'+code),stamp,src:p,at:Date.now()};}
-      updShow();updNote();try{hdrPaint();}catch(e){}
+      window.__updFails=0;updShow();updNote();try{hdrPaint();}catch(e){}
   /* التحديث الجاهز خطوة على محمد، فلازم يدخل في عدّاد «محتاج منك» بعد ما الفحص يخلص، مش قبله. */
   try{if(_upd.state==='new'&&!(HDR.items||[]).some(function(x){return String(x.t||'').indexOf('نسخة جديدة')===0;})){HDR.at=0;hdrLoad(false).then(function(){try{hdrPaint();}catch(e){}try{if(route==='nt'||route==='home')render();}catch(e){}});}}catch(e){}
   return _upd;
@@ -8612,7 +8612,7 @@ async function checkUpd(force){
   if(!force)_upd={state:'silent'};
   else if(last.code===404)_upd={state:'missing'};
   else if(last.code===401||last.code===403)_upd={state:'auth'};
-  else if(last.code===0)_upd={state:'off'};
+  else if(last.code===0){window.__updFails=(window.__updFails||0)+1;_upd=window.__updFails>=2?{state:'off'}:{state:'silent'};}
   else _upd={state:'fail',code:last.code};
   updShow();updNote();try{hdrPaint();}catch(e){}return _upd;
 }
