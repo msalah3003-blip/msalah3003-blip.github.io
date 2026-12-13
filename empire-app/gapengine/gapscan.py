@@ -228,12 +228,14 @@ def sitemap_state():
 
     wired_pages = 0
     wired_urls = []
+    checked_urls = []
     with ThreadPoolExecutor(max_workers=24) as pool:
         for url, c, title, desc, wired in pool.map(one_page, urls):
             state["pages_checked"] += 1
             if c != 200:
                 state["urls_bad"].append({"url": url, "status": c})
                 continue
+            checked_urls.append(url)
             if wired:
                 wired_pages += 1
                 wired_urls.append(url)
@@ -250,6 +252,7 @@ def sitemap_state():
                                 if re.search(r"/[A-Za-z0-9_-]{11}\.html$", u)
                                 and any(("/%s/" % cs) in u for cs in channel_sites)])
     state["counter_wired_urls"] = wired_urls
+    state["counter_checked_urls"] = checked_urls
     state["counter_pages"] = {
         "checked": state["pages_checked"] - len(state["urls_bad"]),
         "wired": wired_pages,
@@ -313,10 +316,13 @@ def counter_regressions(site):
     prev = read_json(DATA / "counter-state.json") or {}
     before = set(prev.get("wired") or [])
     now = set((site or {}).get("counter_wired_urls") or [])
+    # A page that did not answer 200 this run was not measured, so it cannot be called regressed: on
+    # 13 Dec a 503 during the crawl flagged a healthy page as having lost its counter.
+    answered = set((site or {}).get("counter_checked_urls") or [])
     if not before:
         return {"regressed": [], "regressed_count": 0, "previous_run_at": prev.get("generated_at"),
                 "why_ar": "أول قياس، فمفيش قياس قديم يتقارن بيه."}
-    lost = sorted(before - now)
+    lost = sorted((before - now) & answered)
     return {"regressed": lost[:20], "regressed_count": len(lost),
             "previous_run_at": prev.get("generated_at"),
             "why_ar": "صفحات كان فيها العدّاد ومساحته. دي مش نقص تغطية، دي بناء مسح السطر."}
