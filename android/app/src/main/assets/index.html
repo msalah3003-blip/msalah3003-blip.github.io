@@ -8473,7 +8473,7 @@ VIEWS.prop=async()=>{await loadVerif();const R=await getReg();window._propR=R||{
   h+=`<div class="tile" onclick="propSheet('series')"><span class="ic c-pri">${ic('film')}</span><b>${esc(SERIES.name)}</b><div class="mut" style="font-size:10px">5 أجزاء</div></div>`;
   h+=`</div></div>`;
   h+=`<h2>من هنا إلى بقية التطبيق</h2><div class="card" style="padding:12px 10px"><div class="gridm" style="grid-template-columns:1fr 1fr 1fr">${[['nw','link','c-ok','الشبكة'],['ar','user','c-ok','سجل الحسابات'],['ch','yt','c-bad','القنوات'],['sd','film','c-warn','المواقع'],['pb','film','c-pri','المنشورات'],['dp','list','c-pri','الأقسام']].map(x=>`<div class="tile" onclick="go('${x[0]}')"><span class="ic ${x[2]}">${ic(x[1])}</span><b>${x[3]}</b></div>`).join('')}</div></div>`;
-  h+=`<div class="mut" style="margin:6px 4px 20px;line-height:1.8">كل رابط هنا تم فتحه والتحقق منه في ${SUP_T()}، ما عدا ما هو مكتوب أنه لم يُقرأ. وما لا رابط له يظهر "غير مسجل" ولا يُخترع.</div>`;
+  h+=`<div class="mut" style="margin:6px 4px 20px;line-height:1.8">${SUP_T()==='مش متقاس'?'الروابط هنا مش متقاسة دلوقتي: مفيش فحص دوري بيسجّل تاريخ تحقق، فالشاشة مش بتدّعي إنها اتفحصت.':'كل رابط هنا تم فتحه والتحقق منه في '+esc(SUP_T())+'، ما عدا ما هو مكتوب أنه لم يُقرأ.'} وما لا رابط له يظهر "غير مسجل" ولا يُخترع.</div>`;
   return h;};
 
 /* ===== 2.2.23: movable assistant bubble + alerts as messages ===== */
@@ -9025,7 +9025,16 @@ async function loadVerif(){
     if(r&&r.ok&&r.data&&typeof r.data==='object')VERIF=r.data;}catch(e){}
   VERIF_LOADED=true;return VERIF;
 }
-function verifDate(k){const v=VERIF[k];return v?String(v):'تاريخ التحقق غير مسجل';}
+/* 2.6.256: تاريخ تحقق قديم مش حال. مفيش فحص دوري بيسجّل التواريخ دي، فبعد 7 أيام الرقم بيتشال
+   ويتكتب «مش متقاس» بدل ما يتقري كأنه حال المشروع. */
+const VERIF_MAX_DAYS=7;
+function verifDate(k){
+  const v=VERIF[k];
+  if(!v)return 'مش متقاس';
+  const t=Date.parse(String(v));
+  if(!isFinite(t))return 'مش متقاس';
+  return ((Date.now()-t)/86400000)<=VERIF_MAX_DAYS?String(v):'مش متقاس';
+}
 
 VIEWS.vs=async()=>{
   let d=null,why='';
@@ -9979,29 +9988,20 @@ VIEWS.jd=async()=>{
       '<div class="mut" style="margin-top:6px;line-height:1.9">الشاشة بتقرا '+tcTok(AUD_URL)+' والسيرفر ردّ <bdi dir="ltr">'+esc(String(r.status||0))+'</bdi>'+(r.status===404?' (مش موجود)':'')+'.<br>كل حقول المنظومة «غير متاح» بسبب ده، مش صفر.</div></div>';
     return h+'<div style="height:90px"></div>';
   }
-  var hs=audPick(D,['hour_suggestion','suggestion','hour']);
-  if(hs&&typeof hs==='object'){
-    var st=TP_STATUS[String(hs.status||'').toLowerCase()]||(hs.status?tcTok(hs.status):null);
-    var who=audPick(hs,['who_ar','name_ar','account','platform','title_ar']);
-    var act=audPick(hs,['action_ar','what_ar','step_ar']);
-    var why=audPick(hs,['why_now_ar','why_ar']);
-    var nx=audPick(hs,['next_step_ar','next_hour_ar','next_ar']);
-    var au=audPick(hs,['audience_ar','who_ar_audience']);
-    var kw=audPick(hs,['keyword','keyword_ar','phrase']);
-    var dl=audPick(hs,['deadline']);
-    h+='<div class="card" style="border-color:var(--ok,#2f7)"><div class="row" style="gap:6px;flex-wrap:wrap"><span class="chip c-ok">اقتراح الساعة</span>'+(st?'<span class="chip">'+esc(st)+'</span>':'')+'</div>'+
-      '<div style="margin-top:8px;font-size:16px;font-weight:700;line-height:1.7">'+(who?esc(String(who)):tcNA('مفيش اسم في الاقتراح'))+'</div>'+
-      '<div style="margin-top:8px;font-size:13px;line-height:1.95">'+
-      (act?'<div>'+esc(String(act))+'</div>':'')+
-      (au?'<div style="margin-top:4px">الجمهور: '+esc(String(au))+'</div>':'')+
-      (kw?'<div style="margin-top:4px">الكلمة: '+tcTok(String(kw))+'</div>':'')+
-      (why?'<div style="margin-top:6px">ليه دلوقتي: '+esc(String(why))+'</div>':'')+
-      (nx?'<div style="margin-top:6px">الخطوة الجاية: '+esc(String(nx))+'</div>':'')+
-      (dl?'<div style="margin-top:6px">آخر ميعاد: <bdi dir="ltr">'+esc(eaDT(String(dl)))+'</bdi></div>':'')+
-      '</div></div>';
-  }else{
-    h+='<div class="card">'+tcNA('الملف مافيهوش اقتراح ساعة دلوقتي')+'</div>';
+  /* 2.6.256: الملف ده مش بيتبني دوريًا. لو أقدم من 48 ساعة الشاشة بتقول «مش متقاس»
+     بدل ما تعرض أرقام قديمة كأنها حال المشروع. */
+  var _audAgeH=numAgeH(D.generated_at);
+  if(_audAgeH===null||_audAgeH>48){
+    return '<div class="card" style="border-color:var(--warn)"><b style="color:var(--warn)">مش متقاس</b>'+
+      '<div class="mut" style="margin-top:6px;line-height:1.9">ملف جذب الجمهور آخر بناء ليه '
+      +'<bdi dir="ltr">'+esc(String(D.generated_at||'غير متاح'))+'</bdi>'
+      +(_audAgeH!==null?' (من '+Math.round(_audAgeH)+' ساعة)':'')+'.<br>'
+      +'ومفيش كاتب دوري بيبنيه، فالأرقام اللي جواه مش حال المشروع ومش معروضة هنا.</div></div>'
+      +'<div style="height:90px"></div>';
   }
+  var hs=audPick(D,['hour_suggestion','suggestion','hour']);
+  /* 2.6.256: القسم ده اتشال بقرار: الملف مالوش كاتب دوري، فاقتراح ساعة قديم
+     بيتقري كأنه تكليف النهاردة. الاقتراح يرجع لما يبقى له كاتب. */
   var ct=D.counts||{};
   if(ct&&typeof ct==='object'&&Object.keys(ct).length){
     var map={accounts:'حسابات',youtube:'يوتيوب',blogs:'بلوج',facebook:'فيسبوك',other_social:'سوشيال تاني',with_demand_read:'فيها طلب مقروء',with_keyword:'فيها كلمة وطلب',with_metrics:'فيها قياسات',steps:'خطوات',gaps:'حقول ناقصة',with_gaps:'فيها حقول ناقصة'};
