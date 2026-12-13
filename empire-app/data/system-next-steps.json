@@ -1,9 +1,9 @@
 {
  "schema": "empire.system.next-steps/1",
- "generated_at": "2026-12-13T15:18:31+02:00",
+ "generated_at": "2026-12-13T16:11:02+02:00",
  "note_ar": "لكل نظام: الخطوة الجاية بسطر واحد، وسببها برقم من قراءة حقيقية، وتاريخ القرار. الأنظمة اللي مالهاش خطوة معروفة مش مكتوبة هنا بدل ما تتكتب «متابعة».",
  "source": "empire-app/data/evolution-systems.json + empire-app/data/channel-stats.json (11:31)",
- "count": 27,
+ "count": 29,
  "steps": [
   {
    "id": "site:little-hearts-world-tv",
@@ -195,6 +195,20 @@
    "step": "بوابة trends.yml بتقارن عمر الفيد المنشور بس. تتعدل تقارن كمان عمر آخر كوميت على main، وتبني لو أي واحد فيهم أحدث من نافذة الـ30 دقيقة. (main، 13 ديسمبر 15:16: «التصليح اللي اتدفع لازم يشتغل».)",
    "why_number": "13 ديسمبر: كوميت 2c53b1f دفع 8 دقايق بعد بناء، فالبوابة حجزت التشغيل، وخطوة run طلعت skipped في 6 ثواني. أي تصليح كود بيستنى لحد 30 دقيقة، والـskipped مش أحمر فمحدش بيبص عليه.",
    "decided_at": "2026-12-13T15:18:31+02:00"
+  },
+  {
+   "id": "ci:delivery-report-independent",
+   "name": "delivery report",
+   "step": "افصل بناء delivery-report.json عن بوابة الفيد: انقل _delivery_report_now ومعاها _blog_feed/_match_state/_content_words/_pairs من trend-app.py (سكربت بيتنفّذ من فوق لتحت) لملف empire-app/tools/delivery_report.py، وخلي trend-app.py يستوردها. بعدها job جديد delivery في trends.yml بـif: always() يشغّل الملف الصغير ويكوميت التقرير في كل push، حتى لو الـrun اتسبند.",
+   "why_number": "13 ديسمبر: أربع تشغيلات trends ورا بعض طلعت completed success والـrun job skipped، والتقرير المنشور فضل بتاريخ 2026-12-12T16:34Z و6 من 6 handed_over_not_written — رقم غلط بثقة.",
+   "decided_at": "2026-12-13T16:11:02+02:00"
+  },
+  {
+   "id": "ci:gate-announces",
+   "name": "gate annotation",
+   "step": "البوابة بتعلن قرارها بـ::notice على قائمة التشغيلات (اتعمل 13 ديسمبر).",
+   "why_number": "skipped كان شبه نجاح في القائمة، وأربع تشغيلات محجوزة عدّت كأنها شغالة.",
+   "decided_at": "2026-12-13T16:11:02+02:00"
   }
  ]
 }

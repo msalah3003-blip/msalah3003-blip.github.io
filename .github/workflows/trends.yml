@@ -140,6 +140,18 @@ jobs:
           go = "true" if age is None or age >= WINDOW else "false"
           print("feed generated_at=%s age=%s min, window %.0f min, go=%s"
                 % (stamp, ("%.1f" % age) if age is not None else "unknown", WINDOW, go))
+          # 2026-12-13: four runs in a row read "completed success" in the run list while the run job
+          # never executed, and nobody noticed until the published queue had been frozen for an hour.
+          # A held push now carries an annotation, which is the only signal that shows on the run list
+          # itself rather than one page deeper.
+          if go == "false":
+              print("::notice title=Build held by the freshness gate::feed %s is %.1f min old, inside the "
+                    "%.0f-min window, so the run job did not execute and nothing was rebuilt. This is the "
+                    "designed behaviour; it is announced because a held run otherwise looks like a run."
+                    % (stamp, age, WINDOW))
+          else:
+              print("::notice title=Gate passed::feed %s is %.1f min old, at or past the %.0f-min window, so "
+                    "the build runs." % (stamp, age if age is not None else -1.0, WINDOW))
           # A skip that is only a log line gets read as a fault sooner or later, and then somebody widens
           # the window to make it stop. Say what it means, not just that it happened.
           if go == "false":
