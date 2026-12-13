@@ -181,7 +181,7 @@ const connectCard=(what)=>`<div class="card" style="border-style:dashed;text-ali
 const bars=a=>{const m=Math.max(1,...a.map(x=>x.n));return `<div class="bars">${a.map(x=>`<i style="height:${Math.max(4,Math.round(x.n/m*100))}%"></i>`).join('')}</div><div class="row mut" style="margin-top:6px"><span>${esc(a[0]?.d||'')}</span><span>${esc(a[a.length-1]?.d||'')}</span></div>`;};
 const kpi=(i,c,l,n)=>`<div class="card k"><div class="l"><span class="ic ${c}">${ic(i)}</span>${l}</div><div class="n">${esc(n)}</div></div>`;
 // ---- state / routing
-const TABS=[['home','home','الرئيسية'],['nm','chart','الأرقام'],['pln','list','الخطة'],['ea','dollar','الأرباح'],['gy','users','الحسابات'],['cn','layers','المنشآت'],['con','box','المشروع الإنشائي'],['vp','flow','المشروع'],['ct','msg','تواصل'],['egr','bolt','التطوير'],['mo','more','المزيد']];
+const TABS=[['home','home','الرئيسية'],['nm','chart','الأرقام'],['pln','list','الخطة'],['ea','dollar','الأرباح'],['gy','users','الحسابات'],['cn','layers','المنشآت'],['con','box','المشروع الإنشائي'],['vp','flow','المشروع'],['ct','msg','تواصل'],['prd','box','المنتجات'],['egr','bolt','التطوير'],['mo','more','المزيد']];
 const MORE=[['evo','bolt','منظومة التطوير','c-ok'],['lgn','login','سجل الدخول','c-ok'],['trd','chart','البحث والترند','c-ok'],['st','check','الإعدادات','c-pri'],['lines','flow','خطوط الإنتاج','c-warn'],['prop','link','الملكيات وكل الروابط','c-pri'],['cmf','link','تقسيم القنوات','c-pri'],['nw','link','شبكة الحسابات','c-ok'],['ar','user','سجل الحسابات (كل المنصات)','c-ok'],['pl','route','مسار الفيديوهات (المراحل)','c-ok'],['mt','chart','المتابعة والاقتراحات','c-ok'],['pa','dollar','حسابات الأموال','c-ok'],['sd','link','موقع','c-pri'],['ap','hourglass','مستني قرارك','c-bad'],['vd','film','الفيديوهات','c-pri'],['wf','play','التشغيل','c-ok'],['an','chart','التحليلات','c-pri'],['cal','clock','تقويم المحتوى','c-pri'],['hl','pulse','نبض المنظومة','c-ok'],['lib','library','مكتبة المحتوى','c-pri'],['cm','msg','التعليقات (ردود مقترحة)','c-warn'],['ss','user','جلسات الحسابات','c-pri'],['ag','bot','الوكلاء','c-pri'],['wfm','spark','إدارة الأتمتة','c-bad'],['tr','chart','التريندات (أفكار)','c-warn'],['tt','music','تيك توك','c-bad'],['ai','bulb','مساعد النمو الذكي','c-warn'],['ac','user','الروابط وحالة المواقع','c-pri'],['pp','bolt','خطة 1','c-ok'],['pln','list','الخطة','c-pri'],['pl2','bolt','خطة 2','c-ok'],['gy','users','الحسابات حسب النوع','c-pri'],['td','clock','خطة اليوم','c-ok'],['kp','chart','المؤشرات','c-pri'],['gl','target','الأهداف','c-warn'],['nt','bell','الإشعارات','c-bad'],['ch','yt','القنوات','c-bad'],['id','bulb','الأفكار','c-warn'],['inb','msg','الرسائل والتعليقات','c-pri'],['aud','users','الجمهور','c-ok'],['bot','bot','البوت','c-pri'],['ex','list','التنفيذات','c-pri'],['er','alert','سجل الأخطاء','c-bad'],['ig','user','التكاملات وربط الحسابات','c-pri'],['us','users','المستخدمون','c-warn'],['au','list','سجل التدقيق','c-bad'],['at','inbox','طلباتي','c-pri'],['st','gear','الإعدادات','c-pri']];
 const ACC_SNAP=null;
 const MONEY_SNAP=null;
@@ -6143,6 +6143,30 @@ function vprojRun(){
   villaRefsKick();
   villaOutLoad();
 }
+/* ===== 13 Dec · المنتجات: كل منتج بكارت، وكل لينك بيفتح من جوه التطبيق.
+   محمد طلب إن المنتجات تبقى في التطبيق مش في تليجرام، وإن أي حاجة بلينك تتفتح — مش تتنسخ وتتلصق. */
+const PRD_URL='https://msalah3003-blip.github.io/empire-app/data/products-live.json';
+function prdOpen(u){u=String(u||'');if(!u)return;
+  try{if(window.Android&&Android.open){Android.open(u);return;}}catch(e){}
+  try{window.open(u,'_blank','noopener');}catch(e){try{location.href=u;}catch(x){}}}
+function prdSize(n){if(!n)return '';return n>=1048576?(n/1048576).toFixed(1)+' ميجا':Math.round(n/1024)+' كيلو';}
+VIEWS.prd=async()=>{
+  const d=await pubGet(bustUrl(PRD_URL));
+  if(!d||!Array.isArray(d.items)||!d.items.length)
+    return '<section class="card"><b>المنتجات</b><div class="mut" style="margin-top:8px">ملف المنتجات ما اتقراش. مفيش منتج بيتعرض من غير لينك بيتفتح.</div></section>';
+  let h='<section class="card"><b style="font-size:15px">المنتجات</b><div class="mut" style="margin-top:6px;font-size:12px">'+esc(d.note_ar||'')+' · مبني '+esc(String(d.generated_at||'').slice(0,16).replace('T',' '))+'</div></section>';
+  (d.items||[]).forEach(it=>{
+    h+='<section class="card"><b style="font-size:15px">'+esc(it.title||'')+'</b>'+
+      (it.sub?'<div class="mut" style="margin-top:4px;font-size:12px">'+esc(it.sub)+'</div>':'')+
+      (it.state_ar?'<div style="margin-top:8px;font-size:12.5px;line-height:1.8">'+esc(it.state_ar)+'</div>':'')+
+      '<div style="margin-top:10px;display:flex;flex-direction:column;gap:8px">'+
+      (it.links||[]).map(l=>'<button class="btn" style="width:100%;justify-content:space-between;display:flex;align-items:center;gap:8px" onclick="prdOpen(this.dataset.u)" data-u="'+esc(l.u)+'"><span>'+esc(l.t)+'</span><span class="mut" style="font-size:11px">'+(l.bytes?prdSize(l.bytes):'فتح')+'</span></button>').join('')+
+      '</div></section>';
+  });
+  if(Array.isArray(d.missing)&&d.missing.length)
+    h+='<section class="card"><b>مش منشور دلوقتي</b>'+d.missing.map(m=>'<div class="mut" style="margin-top:6px;font-size:12px">'+esc(m.t)+' — '+esc(m.why||'')+'</div>').join('')+'</section>';
+  return h;
+};
 VIEWS.vp=async()=>{
   const I=vprojInputs();
   const row=function(k,label,unit){
