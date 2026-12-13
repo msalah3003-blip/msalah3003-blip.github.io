@@ -32,7 +32,9 @@ permissions:
   contents: write
 
 concurrency:
-  group: gapscan
+  # every workflow that pushes shares this one queue. Two runs pushing at the same moment
+  # lose the race and the publish output is thrown away (run 49070177078, 13 December).
+  group: repo-writes
   cancel-in-progress: false
 
 jobs:
