@@ -1,6 +1,6 @@
 {
  "schema": "empire.compliance/1",
- "generated_at": "2026-12-13T14:30:36+0200",
+ "generated_at": "2026-12-13T17:25:32+0200",
  "feed": "https://msalah3003-blip.github.io/empire-app/data/compliance.json",
  "note_ar": "سجل القوانين والالتزام. الحسابات بالاسم مش في الملف العام ده (زي ملف السجل): الملف بيحمل عدد الحسابات لكل منصة وتغطية القواعد، والقائمة الكاملة في شاشة الملف الخاصة. كل قاعدة هنا مقروءة من صفحة المنصة نفسها النهاردة، ومعاها رابطها ووقت قراءتها ونص مقتطف منها. أي قاعدة مش مقروءة من المصدر بتتكتب «غير متحقق» ومابتوقفش نشر. الفحص بيرجع block/warn/pass، ولما ميقدرش يفحص قاعدة بيقول manual مش pass.",
  "method_ar": "القراءة بطريقتين: طلب HTTP عادي بوكيل متصفح، وللصفحات اللي بتتعرض في المتصفح (client-side) قراءة عبر متصفح حقيقي ونصها بيتحفظ بتاريخه في pages/. المقتطف بيتقص من نص الصفحة نفسها بالسكربت، ولو الكلمة مش موجودة القاعدة بتفضل غير متحققة. الصفحة اللي مش بتفتح أصلاً بتتسجل «غير متاح» بسببها، واللي مقريناهاش بتتسجل «غير متحقق» — الاتنين مش حاجة واحدة.",
@@ -19,7 +19,9 @@
  "counts": {
   "sources_read": 41,
   "sources_read_today": 41,
-  "sources_with_rules": 25,
+  "sources_with_rules": 35,
+  "sources_no_rule": 6,
+  "sources_no_rule_reasoned": 6,
   "sources_stale": 0,
   "sources_dropped": 0,
   "sources_unavailable": 0,
@@ -30,16 +32,16 @@
   "tickets": 1,
   "findings": 6,
   "adsense_sites": 22,
-  "rules": 56,
-  "rules_verified": 56,
+  "rules": 78,
+  "rules_verified": 78,
   "rules_stale_in_force": 0,
   "rules_not_enforced": 0,
-  "rules_auto": 25,
-  "rules_manual": 31,
-  "platforms": 26,
-  "platforms_verified": 22,
+  "rules_auto": 28,
+  "rules_manual": 50,
+  "platforms": 29,
+  "platforms_verified": 26,
   "assets": 42,
-  "assets_unverified_coverage": 4,
+  "assets_unverified_coverage": 3,
   "risks_block": 6,
   "risks_warn": 0,
   "posts_checked": 114
@@ -686,33 +688,8 @@
  ],
  "adloader_auth": {
   "url": "https://msalah3003-blip.github.io/empire-app/pol/adloader_auth.json",
-  "state": "مقروء",
-  "rows": [
-   {
-    "blog": "hekayat-alnojoom",
-    "network": "monetag",
-    "zone_id": "12459154",
-    "format": "in-page-push",
-    "added": "2026-12-11",
-    "authorized_by": "user"
-   },
-   {
-    "blog": "mostaqbal-alalam",
-    "network": "monetag",
-    "zone_id": "12459157",
-    "format": "in-page-push",
-    "added": "2026-12-11",
-    "authorized_by": "user"
-   },
-   {
-    "blog": "ulum-basita-science",
-    "network": "monetag",
-    "zone_id": "12459159",
-    "format": "in-page-push",
-    "added": "2026-12-11",
-    "authorized_by": "user"
-   }
-  ],
+  "state": "مش قابل للقراءة (HTTPError) — وده مخالفة مش صفر تصاريح",
+  "rows": [],
   "formats_allowed": [
    "banner",
    "native",
@@ -1274,7 +1251,8 @@
    "days_stale": 0,
    "fail_streak": 0,
    "enforcing": true,
-   "reason": null
+   "reason": null,
+   "no_rule_reason_ar": "الصفحة دي شرح إعدادات «التحكم في الوصول للمدونة» (مين يقرا ومين يعدّل) — صفحة إجراءات مش سياسة. مفيش فيها بند جزاء."
   },
   {
    "id": "blogger_api_using",
@@ -1292,7 +1270,8 @@
    "days_stale": 0,
    "fail_streak": 0,
    "enforcing": true,
-   "reason": null
+   "reason": null,
+   "no_rule_reason_ar": "دي توثيق واجهة برمجة Blogger (إزاي تستخدم الـAPI)، مش سياسة محتوى. الحصص والحدود بتتغير من لوحة المطور ومش بند جزاء على المحتوى."
   },
   {
    "id": "adsterra_terms",
@@ -1501,7 +1480,8 @@
    "fail_streak": 0,
    "enforcing": true,
    "read_how": "browser",
-   "reason": null
+   "reason": null,
+   "no_rule_reason_ar": "اللي اتقرا هو فهرس معايير المجتمع بتاعة ميتا: بيوصف إن كل قسم بيبدأ بـPolicy Rationale وبعده بنود «مسموح/غير مسموح». البنود نفسها على صفحات الأقسام اللي ما اتقرتش النهاردة، فأي قاعدة من هنا كانت هتبقى استنتاج مش نص."
   },
   {
    "id": "instagram_community",
@@ -1520,7 +1500,8 @@
    "fail_streak": 0,
    "enforcing": true,
    "read_how": "browser",
-   "reason": null
+   "reason": null,
+   "no_rule_reason_ar": "نفس ملف ميتا بالحرف (بصمة النص واحدة) وبيغطي فيسبوك وإنستجرام مع بعض. ده فهرس مش بنود، وإرشادات إنستجرام الخاصة صفحة تانية ما اتقرتش."
   },
   {
    "id": "awin_terms",
@@ -1539,7 +1520,8 @@
    "fail_streak": 0,
    "enforcing": true,
    "read_how": "browser",
-   "reason": null
+   "reason": null,
+   "no_rule_reason_ar": "الصفحة اللي اتقرت هي صفحة توجيه: بتقول أي نسخة من شروط الناشرين تنطبق عليك (AWIN LTD / AWIN AG / البرازيل / المكسيك) وبتوصّل لمستنداتها. الشروط نفسها مستندات تانية ما اتقرتش، فمفيش جملة مسؤولية أقدر أستشهد بيها."
   },
   {
    "id": "hilltopads_terms",
@@ -1577,7 +1559,8 @@
    "fail_streak": 0,
    "enforcing": true,
    "read_how": "browser",
-   "reason": null
+   "reason": null,
+   "no_rule_reason_ar": "اللي اتقرا هو شروط استخدام موقع impact.com، مش شروط برنامج الأفلييت. البنود اللي بتقرر مصير حسابنا (الترافيك الممنوع، الدفع، الإغلاق) في اتفاقية البرنامج اللي ما اتقرتش."
   },
   {
    "id": "cj_terms",
@@ -1671,9 +1654,11 @@
    "rules": [
     "youtube.inauthentic",
     "youtube.malicious_clickbait",
-    "youtube.engagement_manipulation"
+    "youtube.engagement_manipulation",
+    "youtube.spam_deceptive",
+    "youtube.offplatform_behavior"
    ],
-   "rules_verified": 3,
+   "rules_verified": 5,
    "rules_inherited_from": [],
    "own_policy_read": true,
    "state": "verified"
@@ -1688,6 +1673,7 @@
     "blogger_api_using"
    ],
    "rules": [
+    "blogger.adult_blog_ads",
     "google.scaled_content",
     "google.scraped_republish",
     "google.doorway",
@@ -1700,9 +1686,14 @@
     "adsense.mimic_ads",
     "adsense.misleading_heading",
     "adsense.ad_density",
-    "adsense.other_network_responsibility"
+    "adsense.other_network_responsibility",
+    "adsense.online_gambling",
+    "adsense.gambling_affiliate",
+    "adsense.mixed_networks",
+    "adsense.ads_obscure_content",
+    "adsense.content_obscures_ads"
    ],
-   "rules_verified": 13,
+   "rules_verified": 19,
    "rules_inherited_from": [
     "google",
     "adsense"
@@ -1766,9 +1757,14 @@
     "adsense.mimic_ads",
     "adsense.misleading_heading",
     "adsense.ad_density",
-    "adsense.other_network_responsibility"
+    "adsense.other_network_responsibility",
+    "adsense.online_gambling",
+    "adsense.gambling_affiliate",
+    "adsense.mixed_networks",
+    "adsense.ads_obscure_content",
+    "adsense.content_obscures_ads"
    ],
-   "rules_verified": 16,
+   "rules_verified": 21,
    "rules_inherited_from": [
     "google",
     "adsense"
@@ -1795,12 +1791,15 @@
    "sources": [
     "medium_rules"
    ],
-   "rules": [],
-   "rules_verified": 0,
+   "rules": [
+    "medium.hateful",
+    "medium.threats",
+    "medium.enforcement"
+   ],
+   "rules_verified": 3,
    "rules_inherited_from": [],
    "own_policy_read": true,
-   "state": "unverified",
-   "coverage_note_ar": "مفيش قاعدة متحققة — سياسة المنصة لسه مقروءتش"
+   "state": "verified"
   },
   {
    "id": "rumble",
@@ -1886,9 +1885,14 @@
     "adsense.mimic_ads",
     "adsense.misleading_heading",
     "adsense.ad_density",
-    "adsense.other_network_responsibility"
+    "adsense.other_network_responsibility",
+    "adsense.online_gambling",
+    "adsense.gambling_affiliate",
+    "adsense.mixed_networks",
+    "adsense.ads_obscure_content",
+    "adsense.content_obscures_ads"
    ],
-   "rules_verified": 9,
+   "rules_verified": 14,
    "rules_inherited_from": [],
    "own_policy_read": true,
    "state": "verified"
@@ -1983,9 +1987,13 @@
    ],
    "rules": [
     "monetag.prohibited_vertical",
-    "monetag.third_party_rights"
+    "monetag.third_party_rights",
+    "monetag.multiple_accounts",
+    "monetag.fraud_withhold",
+    "monetag.payment_hold",
+    "monetag.account_transfer"
    ],
-   "rules_verified": 2,
+   "rules_verified": 6,
    "rules_inherited_from": [],
    "own_policy_read": true,
    "state": "verified"
@@ -2114,6 +2122,55 @@
     "instagram.deceptive_subscription"
    ],
    "rules_verified": 2,
+   "rules_inherited_from": [],
+   "own_policy_read": true,
+   "state": "verified"
+  },
+  {
+   "id": "hilltopads",
+   "name_ar": "هيل توب",
+   "accounts": 0,
+   "sources": [
+    "hilltopads_terms"
+   ],
+   "rules": [
+    "hilltopads.incentivized_traffic",
+    "hilltopads.bot_fraud"
+   ],
+   "rules_verified": 2,
+   "rules_inherited_from": [],
+   "own_policy_read": true,
+   "state": "verified"
+  },
+  {
+   "id": "cj",
+   "name_ar": "CJ",
+   "accounts": 0,
+   "sources": [
+    "cj_terms"
+   ],
+   "rules": [
+    "cj.scraping",
+    "cj.content_reuse"
+   ],
+   "rules_verified": 2,
+   "rules_inherited_from": [],
+   "own_policy_read": true,
+   "state": "verified"
+  },
+  {
+   "id": "substack",
+   "name_ar": "سبستاك",
+   "accounts": 0,
+   "sources": [
+    "substack_guidelines"
+   ],
+   "rules": [
+    "substack.infringement",
+    "substack.repeat_infringer",
+    "substack.impersonation"
+   ],
+   "rules_verified": 3,
    "rules_inherited_from": [],
    "own_policy_read": true,
    "state": "verified"
@@ -3328,6 +3385,470 @@
    },
    "unverified_reason": null,
    "gate": "auto"
+  },
+  {
+   "id": "adsense.online_gambling",
+   "platform": "adsense",
+   "category": "limit",
+   "severity": "block",
+   "source_id": "adsense_gambling",
+   "source_url": "https://support.google.com/publisherpolicies/answer/10437963",
+   "read_at": "2026-12-13T07:12:09+0200",
+   "title_ar": "محتوى قمار بفلوس حقيقية",
+   "what_ar": "صفحة القيود بتاعة جوجل بتحط القمار الأونلاين ضمن قيود المحتوى: المحتوى اللي بيخلي المستخدم يقامر بفلوس حقيقية أو يراهن على نتيجة لعبة. القيد معناه إعلانات محدودة مش رفض للمحتوى، والاستثناءات معلّقة على بلد المستخدم. عندنا: أي صفحة فيها قمار أو رهان بتتحجب قبل النشر لحد ما القرار يتاخد.",
+   "quote": "AdMob policies Ad Manager policies Change log Glossary Index of policies and restrictions Content restrictions Online gambling Online gambling Is content that: enables users to participate in online, real-money gambling or any internet-based game where money or other items of value are paid or wagered in exchange for the opportunity to win real money or prizes based on the outcome of the game.",
+   "verified": true,
+   "stale": false,
+   "days_stale": 0,
+   "check": {
+    "kind": "manual_review",
+    "params": {}
+   },
+   "unverified_reason": null,
+   "gate": "manual"
+  },
+  {
+   "id": "adsense.gambling_affiliate",
+   "platform": "adsense",
+   "category": "limit",
+   "severity": "block",
+   "source_id": "adsense_gambling",
+   "source_url": "https://support.google.com/publisherpolicies/answer/10437963",
+   "read_at": "2026-12-13T07:12:09+0200",
+   "title_ar": "صفحات أفلييت بتروّج لمواقع القمار",
+   "what_ar": "نفس الصفحة بتسمّي «aggregator or affiliate sites that promote online gambling pages» كمثال على المحتوى المقيّد. يعني موقع أفلييت بيعرض كازينو أو كتاب مراهنات واقع تحت القيد نفسه، مش بره عنه.",
+   "quote": "Examples : Online casinos or bookmakers, online lottery ticket or scratch card purchase, online sports betting, aggregator or affiliate sites that promote online gambling pages Tips for understanding this restriction Online gambling | Google Publisher Restrictions To view subtitles in your language, turn on YouTube captions .",
+   "verified": true,
+   "stale": false,
+   "days_stale": 0,
+   "check": {
+    "kind": "manual_review",
+    "params": {}
+   },
+   "unverified_reason": null,
+   "gate": "manual"
+  },
+  {
+   "id": "adsense.mixed_networks",
+   "platform": "adsense",
+   "category": "limit",
+   "severity": "block",
+   "source_id": "adsense_other_networks",
+   "source_url": "https://support.google.com/adsense/answer/9728?hl=en",
+   "read_at": "2026-12-13T07:12:09+0200",
+   "title_ar": "شبكة إعلانات تانية على نفس الصفحة",
+   "what_ar": "جوجل بتسمح بإعلانات مش جوجل على نفس الصفحة، بس بتقول إنك ملزم بسياسات الناشرين برضه، وإن حل أي مشكلة تعاقدية مع الشبكة التانية مسؤوليتك. عندنا: وجود كود شبكة تانية على صفحة ميعفيهاش من فحص سياسات جوجل.",
+   "quote": "When you monetize your content with AdSense you are required to adhere to the Google Publisher Policies .",
+   "verified": true,
+   "stale": false,
+   "days_stale": 0,
+   "check": {
+    "kind": "manual_review",
+    "params": {}
+   },
+   "unverified_reason": null,
+   "gate": "manual"
+  },
+  {
+   "id": "adsense.ads_obscure_content",
+   "platform": "adsense",
+   "category": "remove",
+   "severity": "block",
+   "source_id": "adsense_restricted",
+   "source_url": "https://support.google.com/adsense/answer/10437795",
+   "read_at": "2026-12-13T07:12:09+0200",
+   "title_ar": "إعلان بيغطي المحتوى",
+   "what_ar": "من قيود الناشرين: ممنوع إعلان جوجل يغطي المحتوى كله أو جزء منه لأي مدة. ده بيتحسب على ترتيب الصفحة نفسه، مش على المحتوى.",
+   "quote": "Learn more about app removed from Google Play Store Behavioral restrictions Ads interfering Google-served ads obscuring content We do not allow Google-served ads that: fully or partially obscure content for any period of time Learn more about Google-served ads obscuring content Content obscuring Google-served ads We do not allow content that: fully or partially obscures Google-served ads.",
+   "verified": true,
+   "stale": false,
+   "days_stale": 0,
+   "check": {
+    "kind": "manual_review",
+    "params": {}
+   },
+   "unverified_reason": null,
+   "gate": "manual"
+  },
+  {
+   "id": "adsense.content_obscures_ads",
+   "platform": "adsense",
+   "category": "remove",
+   "severity": "block",
+   "source_id": "adsense_restricted",
+   "source_url": "https://support.google.com/adsense/answer/10437795",
+   "read_at": "2026-12-13T07:12:09+0200",
+   "title_ar": "محتوى بيغطي الإعلانات",
+   "what_ar": "والعكس كمان ممنوع: محتوى أو عنصر في الصفحة بيغطي إعلانات جوجل جزئيًا أو كليًا. ده أشهر سبب لتحذير على الشكل مش على الكلام.",
+   "quote": "Learn more about app removed from Google Play Store Behavioral restrictions Ads interfering Google-served ads obscuring content We do not allow Google-served ads that: fully or partially obscure content for any period of time Learn more about Google-served ads obscuring content Content obscuring Google-served ads We do not allow content that: fully or partially obscures Google-served ads.",
+   "verified": true,
+   "stale": false,
+   "days_stale": 0,
+   "check": {
+    "kind": "manual_review",
+    "params": {}
+   },
+   "unverified_reason": null,
+   "gate": "manual"
+  },
+  {
+   "id": "youtube.spam_deceptive",
+   "platform": "youtube",
+   "category": "remove",
+   "severity": "block",
+   "source_id": "youtube_community",
+   "source_url": "https://www.youtube.com/howyoutubeworks/policies/community-guidelines/",
+   "read_at": "2026-12-13T07:12:08+0200",
+   "title_ar": "سبام أو تضليل على يوتيوب",
+   "what_ar": "إرشادات مجتمع يوتيوب بتمنع المحتوى اللي نيته ينصب أو يضلل أو يعمل سبام أو يحتال على المستخدمين، وده سطر صريح مش استنتاج.",
+   "quote": "Content that intends to scam, mislead, spam, or defraud other users isn't allowed on YouTube.",
+   "verified": true,
+   "stale": false,
+   "days_stale": 0,
+   "check": {
+    "kind": "manual_review",
+    "params": {}
+   },
+   "unverified_reason": null,
+   "gate": "manual"
+  },
+  {
+   "id": "youtube.offplatform_behavior",
+   "platform": "youtube",
+   "category": "terminate",
+   "severity": "block",
+   "source_id": "youtube_community",
+   "source_url": "https://www.youtube.com/howyoutubeworks/policies/community-guidelines/",
+   "read_at": "2026-12-13T07:12:08+0200",
+   "title_ar": "سلوك بره المنصة بيتحسب على القناة",
+   "what_ar": "يوتيوب بتقول إن سلوك صاحب القناة جوّه المنصة أو برّاها لو أذى المستخدمين أو المجتمع ممكن يتعامل معاه، والرد بيتراوح من تعليق الصلاحيات لحد إغلاق الحساب. يعني صفحة أو حساب تاني بيستخدم نفس الهوية بيحمّل القناة المخاطرة.",
+   "quote": "If a YouTube creator’s on- and/or off-platform behavior harms our users, community, employees or ecosystem, we may respond based on a number of factors including, but not limited to, the egregiousness of their actions and whether a pattern of harmful behavior exists.",
+   "verified": true,
+   "stale": false,
+   "days_stale": 0,
+   "check": {
+    "kind": "manual_review",
+    "params": {}
+   },
+   "unverified_reason": null,
+   "gate": "manual"
+  },
+  {
+   "id": "hilltopads.incentivized_traffic",
+   "platform": "hilltopads",
+   "category": "terminate",
+   "severity": "block",
+   "source_id": "hilltopads_terms",
+   "source_url": "https://hilltopads.com/terms-and-conditions/",
+   "read_at": "2026-12-13T07:12:09+0200",
+   "title_ar": "زيارات محفّزة أو مكافآت",
+   "what_ar": "هيلتوب إعلنها صريح: ممنوع تموّل ترافيك محفّز أو Faucet/Bux، ولو فريق الجودة عندهم لقطها الحساب ممكن يتقفل والأرباح بتتخصم من الرصيد.",
+   "quote": "So, it is strictly prohibited to monetize the following list of traffic types: Faucet, or Bux, or Motivated, or Incentivized traffic; Traffic with bots, or other types of fraud; Low-quality traffic from other ad networks; Traffic bought from HilltopAds.",
+   "verified": true,
+   "stale": false,
+   "days_stale": 0,
+   "check": {
+    "kind": "manual_review",
+    "params": {}
+   },
+   "unverified_reason": null,
+   "gate": "manual"
+  },
+  {
+   "id": "hilltopads.bot_fraud",
+   "platform": "hilltopads",
+   "category": "terminate",
+   "severity": "block",
+   "source_id": "hilltopads_terms",
+   "source_url": "https://hilltopads.com/terms-and-conditions/",
+   "read_at": "2026-12-13T07:12:09+0200",
+   "title_ar": "ترافيك بوتات أو احتيال",
+   "what_ar": "نفس الصفحة بتمنع ترافيك البوتات وأي نوع احتيال، والعقوبة نفسها: إغلاق الحساب وخصم الأرباح.",
+   "quote": "So, it is strictly prohibited to monetize the following list of traffic types: Faucet, or Bux, or Motivated, or Incentivized traffic; Traffic with bots, or other types of fraud; Low-quality traffic from other ad networks; Traffic bought from HilltopAds.",
+   "verified": true,
+   "stale": false,
+   "days_stale": 0,
+   "check": {
+    "kind": "manual_review",
+    "params": {}
+   },
+   "unverified_reason": null,
+   "gate": "manual"
+  },
+  {
+   "id": "monetag.multiple_accounts",
+   "platform": "monetag",
+   "category": "terminate",
+   "severity": "block",
+   "source_id": "monetag_terms",
+   "source_url": "https://monetag.com/terms/",
+   "read_at": "2026-12-13T07:12:09+0200",
+   "title_ar": "فتح أكتر من حساب عند نفس الشبكة",
+   "what_ar": "شروط مونيتاج بتمنع صراحة فتح أكتر من حساب للناشر الواحد. ده بيخصّنا مباشرة لأن عندنا أكتر من موقع، والصح حساب واحد لكل ناشر مش حساب لكل موقع.",
+   "quote": "Publisher understands and accepts that Monetag does not allow and prohibits the multiple account opening for each Publisher.",
+   "verified": true,
+   "stale": false,
+   "days_stale": 0,
+   "check": {
+    "kind": "manual_review",
+    "params": {}
+   },
+   "unverified_reason": null,
+   "gate": "manual"
+  },
+  {
+   "id": "monetag.fraud_withhold",
+   "platform": "monetag",
+   "category": "payout_hold",
+   "severity": "block",
+   "source_id": "monetag_terms",
+   "source_url": "https://monetag.com/terms/",
+   "read_at": "2026-12-13T07:12:09+0200",
+   "title_ar": "نشاط احتيالي = حجز الأرباح",
+   "what_ar": "الشروط بتدي مونيتاج حق حذف الحساب وحجز وتجميد كل المستحقات لو الناشر عمل نشاط احتيالي أو غير قانوني. الفلوس مش بس بتتأخر، بتتحجز.",
+   "quote": "Monetag do not check or control the activities or contents at your website, but all the services may be rejected and we reserve the right to delete your account, withhold and freeze all fees and remunerations if you engage in fraudulent or illegal activity.",
+   "verified": true,
+   "stale": false,
+   "days_stale": 0,
+   "check": {
+    "kind": "manual_review",
+    "params": {}
+   },
+   "unverified_reason": null,
+   "gate": "manual"
+  },
+  {
+   "id": "monetag.payment_hold",
+   "platform": "monetag",
+   "category": "payout_hold",
+   "severity": "block",
+   "source_id": "monetag_terms",
+   "source_url": "https://monetag.com/terms/",
+   "read_at": "2026-12-13T07:12:09+0200",
+   "title_ar": "وقف الدفع لأي سبب بتقديرهم",
+   "what_ar": "الشروط بتقول إنهم ممكن يرفضوا يعالجوا دفعة ويحطوا payment hold على أي جزء من الحساب لأي سبب، ويقفلوا الحساب وينهوا العقد لو عندهم شك معقول في خرق بند. يعني الدفع مش مضمون بمجرد ما الرصيد يبان.",
+   "quote": "We may, in our sole discretion, refuse to process a payment (and may place a payment hold) on any part of your account for any reason, block your account and terminate this Agreement, including if we have a reasonable suspicion that you have breached any clause of this Agreement.",
+   "verified": true,
+   "stale": false,
+   "days_stale": 0,
+   "check": {
+    "kind": "manual_review",
+    "params": {}
+   },
+   "unverified_reason": null,
+   "gate": "manual"
+  },
+  {
+   "id": "monetag.account_transfer",
+   "platform": "monetag",
+   "category": "limit",
+   "severity": "block",
+   "source_id": "monetag_terms",
+   "source_url": "https://monetag.com/terms/",
+   "read_at": "2026-12-13T07:12:09+0200",
+   "title_ar": "نقل الحساب أو استخدام حساب حد تاني",
+   "what_ar": "ممنوع تنقل حسابك لحد أو تستخدم حساب أو باسورد حد تاني من غير إذن مكتوب صريح. ده بيمنع كمان تشغيل الحساب من أكتر من شخص بهوية واحدة.",
+   "quote": "You may not transfer your account to anyone without explicit written permission of Monetag and you may not use anyone else’s account or password at any time without the express permission and consent of the holder of that account.",
+   "verified": true,
+   "stale": false,
+   "days_stale": 0,
+   "check": {
+    "kind": "manual_review",
+    "params": {}
+   },
+   "unverified_reason": null,
+   "gate": "manual"
+  },
+  {
+   "id": "cj.scraping",
+   "platform": "cj",
+   "category": "terminate",
+   "severity": "block",
+   "source_id": "cj_terms",
+   "source_url": "https://www.cj.com/legal",
+   "read_at": "2026-12-13T07:12:09+0200",
+   "title_ar": "سحب بيانات شبكة الأفلييت آليًا",
+   "what_ar": "شروط CJ بتمنع أي روبوت أو سكربت أو عملية آلية بتراقب أو تنسخ صفحات أو بيانات الموقع من غير إذن مكتوب. أي أداة عندنا بتقرا من عندهم لازم تتأكد إنها على واجهة مسموح بها.",
+   "quote": "You may not use any “robot,” “spider” or other automatic device, or a program, algorithm or methodology having similar processes or functionality, or any manual process, to monitor or copy any of the web pages, data or content found on this Site, in each case without the prior written permission of CJ Affiliate.",
+   "verified": true,
+   "stale": false,
+   "days_stale": 0,
+   "check": {
+    "kind": "manual_review",
+    "params": {}
+   },
+   "unverified_reason": null,
+   "gate": "manual"
+  },
+  {
+   "id": "cj.content_reuse",
+   "platform": "cj",
+   "category": "remove",
+   "severity": "block",
+   "source_id": "cj_terms",
+   "source_url": "https://www.cj.com/legal",
+   "read_at": "2026-12-13T07:12:09+0200",
+   "title_ar": "إعادة استخدام مواد CJ على موقع تاني",
+   "what_ar": "نفس الشروط: استخدام موادهم على أي موقع تاني أو في شبكة كمبيوترات ممنوع. الصور والأوصاف اللي بتيجي من شبكة الأفلييت مالهاش تنشر عندنا على إنها محتوى.",
+   "quote": "The use of such materials on any other website or in any environment of networked computers is prohibited.",
+   "verified": true,
+   "stale": false,
+   "days_stale": 0,
+   "check": {
+    "kind": "dup_text",
+    "params": {
+     "similarity": 0.55
+    }
+   },
+   "unverified_reason": null,
+   "gate": "auto"
+  },
+  {
+   "id": "medium.hateful",
+   "platform": "medium",
+   "category": "remove",
+   "severity": "block",
+   "source_id": "medium_rules",
+   "source_url": "https://policy.medium.com/medium-rules-30e5502c4eb4",
+   "read_at": null,
+   "title_ar": "خطاب كراهية أو تحريض",
+   "what_ar": "قواعد ميديوم بتمنع المحتوى اللي بيشكّل أو يروّج لعنف أو مضايقة أو كراهية ضد ناس بسبب صفات زي العرق أو الدين أو الجنس أو الميل. ده بند صريح في صفحة القواعد.",
+   "quote": "Hateful content We do not allow content that constitutes or promotes violence, harassment, or hatred against people based on characteristics like race, ethnicity, national origin, religion, caste, disability, disease, age, sexual orientation, gender, or gender identity.",
+   "verified": true,
+   "stale": false,
+   "days_stale": 0,
+   "check": {
+    "kind": "manual_review",
+    "params": {}
+   },
+   "unverified_reason": null,
+   "gate": "manual"
+  },
+  {
+   "id": "medium.threats",
+   "platform": "medium",
+   "category": "remove",
+   "severity": "block",
+   "source_id": "medium_rules",
+   "source_url": "https://policy.medium.com/medium-rules-30e5502c4eb4",
+   "read_at": null,
+   "title_ar": "تهديد أو تحريض على العنف",
+   "what_ar": "ميديوم بتمنع المحتوى والأفعال اللي بتهدد أو تشجّع أو تحرّض على العنف، بشكل مباشر أو غير مباشر.",
+   "quote": "Threats of violence and incitement We do not allow content or actions that threaten, encourage, or incite violence against anyone, directly or indirectly.",
+   "verified": true,
+   "stale": false,
+   "days_stale": 0,
+   "check": {
+    "kind": "manual_review",
+    "params": {}
+   },
+   "unverified_reason": null,
+   "gate": "manual"
+  },
+  {
+   "id": "medium.enforcement",
+   "platform": "medium",
+   "category": "limit",
+   "severity": "warn",
+   "source_id": "medium_rules",
+   "source_url": "https://policy.medium.com/medium-rules-30e5502c4eb4",
+   "read_at": null,
+   "title_ar": "نتيجة الخرق على ميديوم: تقييد",
+   "what_ar": "الصفحة بتقول إن خرق القواعد ممكن ينتج عنه تقييد الحساب أو تعليق المحتوى، وإن ميديوم هي صاحبة القرار النهائي. يعني الحكم مش آلي ومش قابل للتفاوض من عندنا.",
+   "quote": "Violations of our rules may result in consequences such as account restrictions or suspension of your content.",
+   "verified": true,
+   "stale": false,
+   "days_stale": 0,
+   "check": {
+    "kind": "manual_review",
+    "params": {}
+   },
+   "unverified_reason": null,
+   "gate": "manual"
+  },
+  {
+   "id": "substack.infringement",
+   "platform": "substack",
+   "category": "remove",
+   "severity": "block",
+   "source_id": "substack_guidelines",
+   "source_url": "https://substack.com/tos",
+   "read_at": null,
+   "title_ar": "محتوى بيخالف حقوق حد تاني",
+   "what_ar": "شروط سابستاك بتقول إن البوستات مينفعش تخالف حقوق حد تاني (ولا حقوق سابستاك نفسها). ده بند حقوق ملكية، مش رأي.",
+   "quote": "There are a few rules that apply to all Posts: Don’t Infringe Your Posts should not violate someone else’s (including Substack’s) rights.",
+   "verified": true,
+   "stale": false,
+   "days_stale": 0,
+   "check": {
+    "kind": "copyright_claim",
+    "params": {}
+   },
+   "unverified_reason": null,
+   "gate": "auto"
+  },
+  {
+   "id": "substack.repeat_infringer",
+   "platform": "substack",
+   "category": "terminate",
+   "severity": "block",
+   "source_id": "substack_guidelines",
+   "source_url": "https://substack.com/tos",
+   "read_at": null,
+   "title_ar": "تكرار المخالفة الحقوقية = إغلاق",
+   "what_ar": "سابستاك بتحتفظ بحق حذف أو تعطيل المحتوى اللي بيتقال إنه مخالف، وبإغلاق حسابات اللي بيتكرر منهم المخالفة. يعني مرة حقوق مش زي عشرة.",
+   "quote": "Intellectual Property and Reporting Infringement We respect others’ intellectual property rights, and we reserve the right to delete or disable content alleged to be infringing, and to terminate the accounts of repeat alleged infringers.",
+   "verified": true,
+   "stale": false,
+   "days_stale": 0,
+   "check": {
+    "kind": "copyright_claim",
+    "params": {}
+   },
+   "unverified_reason": null,
+   "gate": "auto"
+  },
+  {
+   "id": "substack.impersonation",
+   "platform": "substack",
+   "category": "remove",
+   "severity": "block",
+   "source_id": "substack_guidelines",
+   "source_url": "https://substack.com/tos",
+   "read_at": null,
+   "title_ar": "اسم حد تاني بنية الانتحال",
+   "what_ar": "ممنوع تختار اسم حساب مش من حقك، أو اسم شخص تاني بنية انتحاله، وسابستاك بتحتفظ بحق ترفض أو تلغي اسم الحساب.",
+   "quote": "You may not select as your Substack account name a name that you don’t have the right to use, or another person’s name with the intent to impersonate that person.",
+   "verified": true,
+   "stale": false,
+   "days_stale": 0,
+   "check": {
+    "kind": "manual_review",
+    "params": {}
+   },
+   "unverified_reason": null,
+   "gate": "manual"
+  },
+  {
+   "id": "blogger.adult_blog_ads",
+   "platform": "blogger",
+   "category": "remove",
+   "severity": "block",
+   "source_id": "blogger_ads",
+   "source_url": "https://support.google.com/blogger/answer/1269077",
+   "read_at": "2026-12-13T07:12:09+0200",
+   "title_ar": "إعلانات على مدونة محتواها للبالغين",
+   "what_ar": "صفحة مساعدة بلوجر بتقول صريح: الإعلانات ممنوعة على المدونات اللي محتواها للبالغين. ده بند خاص ببلوجر نفسه، مش سياسة أدسنس بس.",
+   "quote": "This help content & information General Help Center experience Close Next Help Center Community Announcements Blogger Advertise on your blog Important: Advertisements are not allowed on adult blogs.",
+   "verified": true,
+   "stale": false,
+   "days_stale": 0,
+   "check": {
+    "kind": "manual_review",
+    "params": {}
+   },
+   "unverified_reason": null,
+   "gate": "manual"
   }
  ],
  "risks": [
@@ -3409,14 +3930,14 @@
    "platform": "youtube",
    "name_ar": "يوتيوب",
    "accounts": 17,
-   "rules_verified": 3,
+   "rules_verified": 5,
    "coverage": "verified"
   },
   {
    "platform": "blogger",
    "name_ar": "بلوجر",
    "accounts": 13,
-   "rules_verified": 13,
+   "rules_verified": 19,
    "coverage": "verified"
   },
   {
@@ -3437,7 +3958,7 @@
    "platform": "wordpress",
    "name_ar": "ووردبريس",
    "accounts": 1,
-   "rules_verified": 16,
+   "rules_verified": 21,
    "coverage": "verified"
   },
   {
@@ -3451,8 +3972,8 @@
    "platform": "medium",
    "name_ar": "ميديام",
    "accounts": 1,
-   "rules_verified": 0,
-   "coverage": "unverified"
+   "rules_verified": 3,
+   "coverage": "verified"
   },
   {
    "platform": "rumble",
@@ -3486,7 +4007,7 @@
    "platform": "adsense",
    "name_ar": "أدسنس",
    "accounts": 0,
-   "rules_verified": 9,
+   "rules_verified": 14,
    "coverage": "verified"
   },
   {
@@ -3528,7 +4049,7 @@
    "platform": "monetag",
    "name_ar": "مونيتاج",
    "accounts": 0,
-   "rules_verified": 2,
+   "rules_verified": 6,
    "coverage": "verified"
   },
   {
@@ -3586,16 +4107,87 @@
    "accounts": 0,
    "rules_verified": 2,
    "coverage": "verified"
+  },
+  {
+   "platform": "hilltopads",
+   "name_ar": "هيل توب",
+   "accounts": 0,
+   "rules_verified": 2,
+   "coverage": "verified"
+  },
+  {
+   "platform": "cj",
+   "name_ar": "CJ",
+   "accounts": 0,
+   "rules_verified": 2,
+   "coverage": "verified"
+  },
+  {
+   "platform": "substack",
+   "name_ar": "سبستاك",
+   "accounts": 0,
+   "rules_verified": 3,
+   "coverage": "verified"
   }
  ],
  "excluded_from_counts": null,
  "card_notes_ar": [
-  "41 مصدر مقروء النهاردة من 41 · 25 منهم بقواعد · 56 قاعدة.",
+  "41 مصدر مقروء النهاردة من 41 · 35 منهم بقواعد · 78 قاعدة · 6 مقروء ومفيش منه قاعدة (لكل واحد سبب مكتوب).",
   "42 حساب مقاس، كل واحد بتاريخ قراءته.",
   "فيسبوك: ١٠ صفحات، ٥ منهم مسمّاة في القراءة.",
   "الـ٢٨ حساب اللي كانوا في العدّ القديم اتشالوا لأن شاردهم كان مكتوب بالإيد، مش لأنهم ضاعوا."
  ],
  "sources_not_read_today": [],
+ "sources_no_rule": [
+  {
+   "id": "blogger_42673",
+   "platform": "blogger",
+   "url": "https://support.google.com/blogger/answer/42673",
+   "read_at": "2026-12-13T07:12:09+0200",
+   "rules": 0,
+   "reason_ar": "الصفحة دي شرح إعدادات «التحكم في الوصول للمدونة» (مين يقرا ومين يعدّل) — صفحة إجراءات مش سياسة. مفيش فيها بند جزاء."
+  },
+  {
+   "id": "blogger_api_using",
+   "platform": "blogger",
+   "url": "https://developers.google.com/blogger/docs/3.0/using",
+   "read_at": "2026-12-13T07:12:09+0200",
+   "rules": 0,
+   "reason_ar": "دي توثيق واجهة برمجة Blogger (إزاي تستخدم الـAPI)، مش سياسة محتوى. الحصص والحدود بتتغير من لوحة المطور ومش بند جزاء على المحتوى."
+  },
+  {
+   "id": "meta_community",
+   "platform": "facebook",
+   "url": "https://transparency.meta.com/policies/community-standards/",
+   "read_at": "2026-12-13T09:56:23+0200",
+   "rules": 0,
+   "reason_ar": "اللي اتقرا هو فهرس معايير المجتمع بتاعة ميتا: بيوصف إن كل قسم بيبدأ بـPolicy Rationale وبعده بنود «مسموح/غير مسموح». البنود نفسها على صفحات الأقسام اللي ما اتقرتش النهاردة، فأي قاعدة من هنا كانت هتبقى استنتاج مش نص."
+  },
+  {
+   "id": "instagram_community",
+   "platform": "instagram",
+   "url": "https://transparency.meta.com/policies/community-standards/",
+   "read_at": "2026-12-13T09:56:23+0200",
+   "rules": 0,
+   "reason_ar": "نفس ملف ميتا بالحرف (بصمة النص واحدة) وبيغطي فيسبوك وإنستجرام مع بعض. ده فهرس مش بنود، وإرشادات إنستجرام الخاصة صفحة تانية ما اتقرتش."
+  },
+  {
+   "id": "awin_terms",
+   "platform": "awin",
+   "url": "https://www.awin.com/gb/publisher-terms",
+   "read_at": "2026-12-13T09:56:23+0200",
+   "rules": 0,
+   "reason_ar": "الصفحة اللي اتقرت هي صفحة توجيه: بتقول أي نسخة من شروط الناشرين تنطبق عليك (AWIN LTD / AWIN AG / البرازيل / المكسيك) وبتوصّل لمستنداتها. الشروط نفسها مستندات تانية ما اتقرتش، فمفيش جملة مسؤولية أقدر أستشهد بيها."
+  },
+  {
+   "id": "impact_terms",
+   "platform": "impact",
+   "url": "https://impact.com/legal/terms",
+   "read_at": "2026-12-13T09:56:23+0200",
+   "rules": 0,
+   "reason_ar": "اللي اتقرا هو شروط استخدام موقع impact.com، مش شروط برنامج الأفلييت. البنود اللي بتقرر مصير حسابنا (الترافيك الممنوع، الدفع، الإغلاق) في اتفاقية البرنامج اللي ما اتقرتش."
+  }
+ ],
  "removed_handwritten": {
   "assets": 28,
   "platforms": 9,
@@ -3608,7 +4200,7 @@
    "pass": 111,
    "block": 3
   },
-  "when": "2026-12-13T14:30:36+0200",
+  "when": "2026-12-13T17:25:32+0200",
   "what_ar": "شغّلت البوابة على آخر 114 منشور من 19 مدونة (6 لكل مدونة) بنصوصها من فيدات المدونات نفسها."
  }
 }

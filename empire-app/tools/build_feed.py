@@ -139,6 +139,8 @@ _rule_sources = {r["source_id"] for r in rules}
 counts={"sources_read":sum(1 for s in P["sources"] if s["state"]=="read"),
         "sources_read_today":sum(1 for s in P["sources"] if s["state"]=="read" and str(s.get("read_at") or "").startswith(_today)),
         "sources_with_rules":sum(1 for s in P["sources"] if s["id"] in _rule_sources),
+        "sources_no_rule":sum(1 for s in P["sources"] if s["state"]=="read" and s["id"] not in _rule_sources),
+        "sources_no_rule_reasoned":sum(1 for s in P["sources"] if s["state"]=="read" and s["id"] not in _rule_sources and s.get("no_rule_reason_ar")),
         "sources_stale":len(stale_sources),"sources_dropped":len(dropped_sources),
         "sources_unavailable":sum(1 for s in P["sources"] if s["state"]=="unavailable"),
         "sources_unverified":sum(1 for s in P["sources"] if s["state"] in ("unverified","failed")),
@@ -158,8 +160,8 @@ _not_today = [{"id": s["id"], "platform": s.get("platform"), "url": s.get("url")
               for s in P["sources"] if s["state"] != "read" or not str(s.get("read_at") or "").startswith(_today)]
 
 # ---- the words the card shows next to the numbers, derived from this build
-_card_notes = ["%d مصدر مقروء النهاردة من %d · %d منهم بقواعد · %d قاعدة." % (
-    counts["sources_read_today"], len(P["sources"]), counts["sources_with_rules"], counts["rules_verified"]),
+_card_notes = ["%d مصدر مقروء النهاردة من %d · %d منهم بقواعد · %d قاعدة · %d مقروء ومفيش منه قاعدة (لكل واحد سبب مكتوب)." % (
+    counts["sources_read_today"], len(P["sources"]), counts["sources_with_rules"], counts["rules_verified"], counts["sources_no_rule"]),
     "%d حساب مقاس، كل واحد بتاريخ قراءته." % (((CARRY.get("counts") or {}).get("assets") or len(CARRY.get("asset_coverage") or [])) if CARRY else len(assets))]
 _soc = [a for a in assets if (a.get("platform") or "") in ("facebook", "instagram", "x", "threads", "telegram", "bluesky", "tiktok", "linkedin", "pinterest", "youtube")]
 # the platform-level gap comes from the social shard's own measured block, never from here
@@ -191,6 +193,9 @@ doc={"schema":"empire.compliance/1","generated_at":NOW,"feed":BASE+"/data/compli
  "excluded_from_counts":EXCLUDED,
  "card_notes_ar":_card_notes,
  "sources_not_read_today":_not_today,
+ "sources_no_rule":[{"id":s["id"],"platform":s.get("platform"),"url":s.get("url"),"read_at":s.get("read_at"),
+                     "rules":0,"reason_ar":s.get("no_rule_reason_ar")}
+                    for s in P["sources"] if s["state"]=="read" and s["id"] not in _rule_sources],
  "removed_handwritten":REMOVED_HANDWRITTEN,
  "carried_forward":(None if not CARRY else {"assets":((CARRY.get("counts") or {}).get("assets")),"platforms":len(CARRY["platforms"]),
                     "why_ar":"شوارد الطابور (queue) كانت ناقصة وقت البناء، فصفوف الحسابات والمنصات اتنقلت من آخر نسخة منشورة بدل ما الاستمارة تصغر بالسكوت. لازم الطابور يرجع كامل ويتعاد البناء."}),
