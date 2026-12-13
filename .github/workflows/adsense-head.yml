@@ -33,9 +33,6 @@ permissions:
   pages: write
 
 concurrency:
-  # every workflow that pushes shares this queue: two runs pushing at the same
-  # moment lose the race and the publish output is thrown away (run 49070177078)
-  group: repo-writes
   # One queue per workflow, never one shared queue. GitHub keeps only ONE pending
   # run per group, so a shared group does not make runs wait: a newer run cancels
   # the older pending one and that work silently disappears. On 13 December at
@@ -43,7 +40,7 @@ concurrency:
   # were all cancelled without running.
   # The push race this was meant to prevent is handled by the rebase retry in the
   # commit step, which is the fix that actually works.
-  cancel-in-progress: false
+  group: repo-writes-${{ github.workflow }}
   cancel-in-progress: false
 
 jobs:
@@ -117,15 +114,7 @@ jobs:
           git add -A
           git commit -m "adsense: add the AdSense loader to every page head"
           for i in 1 2 3 4 5; do
-                      # repo-writes retry: a rejected push is congestion, not an error. Rebase and try
-          # again; only a push still rejected after three attempts is a failure.
-          push_ok=0
-          for attempt in 1 2 3; do
-            if git pull --rebase --autostash origin main && git push origin HEAD:main; then push_ok=1; break; fi
-            echo "push attempt $attempt rejected; waiting $((attempt*15))s"
-            sleep $((attempt*15))
-          done
-          if [ "$push_ok" = "1" ]; then
+            if git push origin HEAD:main; then
               echo "pushed on attempt $i"
               exit 0
             fi
