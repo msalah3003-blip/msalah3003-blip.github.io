@@ -65,8 +65,18 @@ jobs:
             --exclude='_site' \
             --exclude='.github' \
             --exclude='node_modules' \
+            --exclude='empire-app' \
             ./ _site/
           echo "staged files: $(find _site -type f | wc -l)"
+          # empire-app is Mohamed's own app tree (project state, engineering packages, internal
+          # tools). It stays in the repository and is never published: 13 December, after the
+          # removal of the status and data files left construction/, d/ and tools/ still serving.
+          # The check below fails the build if it ever reaches the artifact again.
+          if [ -e _site/empire-app ]; then
+            echo "::error::empire-app reached the published artifact"
+            exit 1
+          fi
+          echo "empire-app excluded from the artifact"
 
       - name: Configure Pages
         uses: actions/configure-pages@v5
