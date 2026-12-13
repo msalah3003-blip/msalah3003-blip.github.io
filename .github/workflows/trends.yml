@@ -23,12 +23,12 @@ name: trends
 # ceiling is 45. Check the step's started_at against the clock before calling it a hang.
 
 on:
-  # The hourly pass went live at 2026-12-13T00:47Z, after run 49044749851 proved the rebuild path on the
-  # real hub: rejected push, republished from the engine payload (not the hub's copy), four artifacts
-  # asserted, the input check confirming the build used what the engine produced, and the Pages deploy
-  # firing on completion. A red run is visible now and cannot freeze the feed silently.
-  schedule:
-    - cron: "17 * * * *"
+  # There is no cron here, and that is a measurement rather than a preference. Between 2026-12-13T01:18Z
+  # and 02:37Z this repository created 300 runs and not one had event=schedule, across every workflow that
+  # declares a cron: the 01:17Z and 02:17Z fires of the hourly line that used to sit here produced nothing
+  # at all. A schedule that never fires reads as a fallback and is not one, so the line is gone rather than
+  # left as reassurance. What replaces it is the push trigger below, which is driven by the app line's
+  # hourly refresh commit: that push is the clock now, and if it ever stops, the feed stops with it.
   # A push is the second clock, and the one that needs no credential: the app line's hourly refresh
   # commits already start workflow runs, so a push can start this one too. The generated files are
   # ignored so this workflow's own publish cannot retrigger itself, and the gate job below decides
@@ -151,7 +151,7 @@ jobs:
     # published feed is old enough to be worth another pass
     if: >-
       github.event_name == 'workflow_dispatch'
-      || github.event.schedule == '17 * * * *'
+      || github.event_name == 'schedule'
       || (github.event_name == 'push' && needs.gate.outputs.go == 'true')
     steps:
       - name: Checkout the hub
