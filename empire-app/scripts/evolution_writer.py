@@ -74,7 +74,16 @@ def record(path, metric, before, after, did, status="ok", at=None):
     doc = load(path)
     entry = {"at": iso(at), "status": status, "did": did, "metric": metric, "before": before, "after": after}
     doc["cycles"] = [entry] + list(doc.get("cycles", []))
+    # The file keeps the newest MAX_CYCLES only. Say so in the file: a reader who
+    # sees "20" must not read it as the whole history.
+    total = int(doc.get("cycle_count_total") or len(doc["cycles"])) + 1
+    dropped = max(0, total - MAX_CYCLES)
     doc["cycles"] = doc["cycles"][:MAX_CYCLES]
+    doc["cycle_count_total"] = total
+    doc["history"] = {"kept": len(doc["cycles"]), "total_recorded": total,
+                      "dropped": dropped, "truncated": dropped > 0,
+                      "oldest_kept_at": doc["cycles"][-1]["at"] if doc["cycles"] else None,
+                      "note_ar": "الملف بيحتفظ بأحدث 20 دورة بس. الرقم 20 مش تاريخ المشروع، والعدد الكلي في total_recorded."}
     doc["generated_at"] = iso(at)
     doc["last_run_at"] = iso(at)
     doc["running"] = False
