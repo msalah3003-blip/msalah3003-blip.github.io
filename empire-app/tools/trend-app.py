@@ -1657,6 +1657,7 @@ _site_blind = []
 _capped = []
 _eligible_seen = []
 _final_free = []
+_unexecutable = []
 # A row repeated for a second hour is worth nothing: the estate has enough rows to hand out a fresh
 # one every hour, so a row that was not taken is not sent again. It stays in the feed and in the
 # production file, and the hour says plainly that the last one was not taken.
@@ -1971,7 +1972,16 @@ if pick is None:
     _eligible = [s for s in _above if s.get("rank_eligible")]
     _below_grade = [s for s in _above if not s.get("rank_eligible")]
     standing = _eligible
-    _final_free = list(free)
+    # The queue is what the production line can execute, so a row enters it only when it carries what a
+    # writer needs: a site to publish on, a measured phrase, and the endpoint that number came from.
+    # 2026-12-13: ten rows sat in the export with no site, no phrase and no endpoint while their
+    # why_it_passed line still claimed "phrase names the story". The cause was here - the list was taken
+    # from the pre-gate pool instead of the rows that survived the gates - so the fix is here and not in
+    # the export loop. A row with nothing measured is not a quiet row, it is an unexecutable one.
+    _unexecutable = [s for s in free if not (
+        site_of(ch_of(s)) and isinstance(s.get("demand_volume"), (int, float))
+        and (s.get("demand_phrase") or "").strip() and s.get("demand_endpoint"))]
+    _final_free = [s for s in free if s not in _unexecutable]
     pick = standing[0] if standing else None
     # a row whose videos never name the story stays in the feed with its reason but is not this hour's
     # pick: if none of them names the story, the hour has no pick and says so
@@ -2625,6 +2635,7 @@ _f = {
     "no_site_refused": len(_no_site),
     "covered_unsure": len(_unsure_out),
     "unmeasured": sum(1 for s in _final_free if s.get("demand_volume") is None),
+    "unexecutable_refused": len(_unexecutable),
     "unmeasured_not_candidates": len(_unmeasured_candidates),
     "after_gates": len(_final_free), "pick": bool(pick)}
 _GATES = ("covered", "eligible", "capped", "held_repeat", "news_rows", "evergreen",
@@ -2711,8 +2722,17 @@ try:
             "angle_hint": _s.get("angle") or _s.get("angle_ar"),
             "surfaces": _surfaces(_s),
             "gate_status": "passed every gate; waiting for a publishing slot",
-            "why_it_passed": ("kind=%s, not covered on the site, phrase names the story, site fits"
-                              % (_s.get("kind") or "evergreen")),
+            # The old line was a fixed sentence that named three facts it never read, and printed
+            # "evergreen" for a row whose kind was never computed. It says the row's own numbers now:
+            # a claim about a measurement has to be able to be wrong, or it is not a claim.
+            "why_it_passed": ("kind=%s (%s); site fits: %s; phrase «%s» measured at %s views from %s at %s"
+                              % (_s.get("kind") or "unknown",
+                                 _s.get("kind_basis") or "no basis recorded",
+                                 site_of(ch_of(_s)),
+                                 _s.get("demand_phrase"),
+                                 int(_s.get("demand_volume") or 0),
+                                 _s.get("demand_endpoint"),
+                                 _s.get("demand_fetched_at"))),
             "age_days": _s.get("age_days"),
         })
     # The parent's finding, 2026-12-13: this file carried a generated_at that measured the BUILD, so a
