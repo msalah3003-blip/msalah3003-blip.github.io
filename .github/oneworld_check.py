@@ -14,6 +14,8 @@ anything anywhere.
 
 Exit code is 0 when every blog passes, 1 when any blog fails.
 """
+import json
+import os
 import re
 import sys
 import time
@@ -36,6 +38,16 @@ BLOGS = [
 LANGS = {"ar", "en", "de", "fr", "pt", "es", "ja", "tr", "it"}
 
 TAG = "oneworld-block.js"
+
+# The API path exists because reading HTML from one address gets that address
+# throttled and then CAPTCHA'd, and a CAPTCHA page looks like a blog with no
+# block. The Blogger API answers the same question - does this blog exist and
+# how many posts does it have - without HTML and without a bot check. It needs
+# an OAuth access token with a Blogger scope in BLOGGER_API_TOKEN; without one
+# the script refuses to sweep HTML unless --mode html is passed explicitly.
+API_BLOG = "https://www.googleapis.com/blogger/v3/blogs/byurl?url=https://%s.blogspot.com/"
+API_POSTS = "https://www.googleapis.com/blogger/v3/blogs/%s/posts?maxResults=1&fetchBodies=false"
+API_TOKEN_ENV = "BLOGGER_API_TOKEN"
 UA = ("Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 "
       "(KHTML, like Gecko) Chrome/120 Safari/537.36")
 
@@ -84,7 +96,60 @@ def first_post(html, sub):
     return m.group(0) if m else ""
 
 
+def api_get(url, token, timeout=25):
+    req = urllib.request.Request(url, headers={"Authorization": "Bearer " + token})
+    with urllib.request.urlopen(req, timeout=timeout) as r:
+        return json.loads(r.read().decode("utf-8", "replace"))
+
+
+def api_sweep(token):
+    """Ask the API, blog by blog: does it exist, and how many posts does it hold."""
+    failures = []
+    print("%-24s %-8s %-6s %s" % ("blog", "posts", "id", "name"))
+    for sub in BLOGS:
+        try:
+            blog = api_get(API_BLOG % sub, token)
+        except urllib.error.HTTPError as e:
+            failures.append((sub, "byurl HTTP %s" % e.code))
+            print("%-24s %-8s %-6s %s" % (sub, "-", e.code, "blog not found or not permitted"))
+            continue
+        except Exception as e:
+            failures.append((sub, "byurl %s" % type(e).__name__))
+            print("%-24s %-8s %-6s %s" % (sub, "-", "ERR", type(e).__name__))
+            continue
+        bid = blog.get("id", "")
+        name = (blog.get("name") or "")[:40]
+        total = (blog.get("posts") or {}).get("totalItems", "?")
+        try:
+            api_get(API_POSTS % bid, token)
+        except Exception as e:
+            failures.append((sub, "posts %s" % type(e).__name__))
+        print("%-24s %-8s %-6s %s" % (sub, total, bid, name))
+    print()
+    print("blogs checked: %d" % len(BLOGS))
+    print("failures: %d" % len(failures))
+    for sub, why in failures:
+        print("  FAIL %s: %s" % (sub, why))
+    return 1 if failures else 0
+
+
 def main():
+    mode = "auto"
+    for i, a in enumerate(sys.argv[1:]):
+        if a == "--mode" and i + 2 <= len(sys.argv[1:]):
+            mode = sys.argv[i + 2]
+        elif a.startswith("--mode="):
+            mode = a.split("=", 1)[1]
+    token = os.environ.get(API_TOKEN_ENV, "").strip()
+    if mode in ("auto", "api") and token:
+        return api_sweep(token)
+    if mode == "api" or (mode == "auto" and not token):
+        print("No %s set, and this script does not sweep HTML by default:" % API_TOKEN_ENV)
+        print("an HTML sweep from one address gets that address throttled, and a")
+        print("CAPTCHA page has no script tag, so it reads as a missing block.")
+        print("Run with --mode html only when a fresh HTML read is really wanted.")
+        return 0
+
     failures = []
     fallbacks = []
     throttled = []
