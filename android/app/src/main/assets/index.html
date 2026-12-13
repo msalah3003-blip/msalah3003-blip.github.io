@@ -2556,7 +2556,7 @@ async function adsPaint(){
     '<button class="btn ghost" style="width:100%;margin-top:10px" onclick="adsPaint()">تحديث القراءة</button></div>';
 }
 const EA_SUB_NOTE='<div class="card mut" style="line-height:1.9">المشتركون والمشاهدات مش في الشاشة دي: مصدرهم ملف أرقام القنوات، وبيتعرضوا في شاشتَي القنوات والمشتركين بنفس الرقم.</div>';
-const EA_BASE=VIEWS.ea;VIEWS.ea=async()=>{window.__eaSummary='';window.__eaNote='';await loadVerif();const b=await EA_BASE();return (window.__eaSummary||'')+ADS_CARD()+EA_SUB_NOTE+b;};
+const EA_BASE=VIEWS.ea;VIEWS.ea=async()=>{window.__eaSummary='';window.__eaNote='';await loadVerif();const b=await EA_BASE();let mnSec='';try{mnSec=await VIEWS.mn();}catch(e){}return (window.__eaSummary||'')+ADS_CARD()+EA_SUB_NOTE+b+mnSec;};
 AFTER.ea=()=>{try{adsPaint();}catch(e){}};
 /* ===== 2.6.10: الطابور — كل حساب في صف واحد: اسمه، منصته، كيف يعمل، ما هو التالي ومتى، وآخر ما نُشر.
    القراءة من السيرفر أولا ثم الملف المنشور. الموعد لا يظهر إلا ومعه وقت قراءته، والصف الصامت يقول إنه صامت. */
@@ -6285,7 +6285,7 @@ const Q_WALL={};["https://www.facebook.com/1569111219614768", "https://www.faceb
 const qWalled=a=>!!Q_WALL[String((a&&a.url)||'').replace(/\/$/,'')];
 const Q_MODE={api:['c-ok','تلقائي عبر API'],browser:['c-pri','خط متصفح يومي'],manual:['c-warn','بانتظارك'],unknown:['c-warn','غير متاح']};
 const Q_STATE={queued:['c-ok','في الانتظار'],waiting_approval:['c-warn','بانتظار موافقتك'],blocked:['c-bad','متعطل']};
-const Q_PLAT={youtube:'يوتيوب',facebook:'فيسبوك',instagram:'إنستغرام',tiktok:'تيك توك',bluesky:'بلوسكاي',telegram:'تيليجرام',x:'إكس',linkedin:'لينكدإن',pinterest:'بينترست',tumblr:'تمبلر',mastodon:'ماستودون',wordpress:'ووردبريس',blogger:'بلوجر',adsense:'أدسنس',affiliate:'تسويق بالعمولة',other:'أخرى'};
+const Q_PLAT={youtube:'يوتيوب',facebook:'فيسبوك',instagram:'إنستغرام',tiktok:'تيك توك',bluesky:'بلوسكاي',telegram:'تيليجرام',x:'إكس',linkedin:'لينكدإن',pinterest:'بينترست',tumblr:'تمبلر',mastodon:'ماستودون',wordpress:'ووردبريس',blogger:'بلوجر',adsense:'أدسنس',affiliate:'تسويق بالعمولة',reddit:'ريديت',medium:'ميديوم',rumble:'رامبل',other:'أخرى'};
 const qAge=t=>{const h=eaH(t);if(h==null)return 'غير متاح';
   if(h<1/60)return 'الآن';
   if(h<1)return 'قبل '+Math.max(1,Math.round(h*60)).toLocaleString('en-US')+' دقيقة';
@@ -6306,6 +6306,8 @@ function qAccount(a,def){
   /* الصمت أولا: صف لم يُقرأ، أو قُرئ قبل أكثر من الحد، يقول ذلك ولا يقدّم موعده كأنه حالي. */
   if(!a.read_at)h+='<div class="mut" style="margin-top:8px;color:var(--warn)">لم تُقرأ منشوراته بعد</div>';
   else if(silent)h+='<div class="mut" style="margin-top:8px;color:var(--warn)">الصف صامت منذ '+qAge(a.read_at)+'</div>';
+  /* 2.7.1: صف النشر اليدوي — النص جاهز للّصق: العنوان لوحده، النص لوحده، الرابط لوحده. */
+  if(a.title||a.body||a.link){ const CU=t=>'data-uc="'+encodeURIComponent(String(t||''))+'"'; h+='<div style="margin-top:10px;padding:10px;border:1px solid var(--line,#263348);border-radius:12px">'; if(a.title){ h+='<div style="font-size:14px;font-weight:600;line-height:1.75">'+esc(a.title)+'</div><div class="row" style="margin-top:6px"><button class="btn ghost" style="flex:1;padding:6px" '+CU(a.title)+'>نسخ العنوان</button></div>'; } if(a.body){ h+='<div class="mut" style="margin-top:8px;line-height:1.9;white-space:pre-wrap">'+esc(a.body)+'</div><div class="row" style="margin-top:6px"><button class="btn ghost" style="flex:1;padding:6px" '+CU(a.body)+'>نسخ النص</button></div>'; } if(a.link){ h+='<div class="row" style="margin-top:6px;gap:6px"><button class="btn ghost" style="flex:1;padding:6px" '+CU(a.link)+'>نسخ الرابط</button><button class="btn ghost" style="flex:1;padding:6px" data-uo="'+encodeURIComponent(String(a.link))+'">فتح الرابط</button></div>'; } if(String(a.link_kind||'')==='source')h+='<div class="mut" style="margin-top:6px;font-size:11.5px">الرابط ده مصدر الفيديو مش صفحة على المنصة.</div>'; h+='</div>'; }
   /* 2.6.12: التالي لا يُعرض جاهزا إن كان بلا رابط، والقراءة التي لم تفحص تقول ذلك بدل "لا شيء". */
   if(n){
     const nu=isU(n.url)?String(n.url):'';
@@ -6438,6 +6440,7 @@ VIEWS.af=async()=>{
 };
 MORE.push(['af','target','العروض','c-ok']);TITLE.af='العروض';
 MORE.push(['q','list','الطابور','c-ok']);TITLE.q='الطابور';
+MORE.push(['ops','list','سجل العمليات','c-ok']);TITLE.ops='سجل العمليات';
 /* 2.6.63 مواقعي: كل موقعه يفتح داخل متصفح التطبيق، والجلسة تبقى بعد إغلاق التطبيق.
    مواقع جوجل وفيسبوك لا تقبل تسجيل الدخول داخل WebView، فتُفتح في المتصفح ويُقال ذلك في الشاشة نفسها. */
 TITLE.my='الحسابات';
@@ -6448,21 +6451,7 @@ function openSite(u){try{
     else if(!r||String(r).indexOf('err')===0)toast('تعذر فتح الرابط');}
   else toast('الفتح داخل التطبيق يعمل على الهاتف فقط');
 }catch(e){toast('تعذر فتح الرابط');}}
-VIEWS.my=async()=>{
-  let by={};try{by=await sitesIndex();window._by=by;}catch(e){return empty('wifi','تعذر قراءة فهرس المواقع',String(e&&e.message||e));}
-  const seen={},rows=[];
-  (window._assets||[]).forEach(a=>{const u=a.u;if(!isU(u))return;const h=hostOf(u);if(!h||seen[h])return;seen[h]=1;
-    rows.push({h:h,u:u,nm:a.nm||h,off:HANDOFF.test(h)});});
-  const own=x=>/github\.io$/.test(x.h)?0:1;
-  rows.sort((a,b)=>(a.off-b.off)||(own(a)-own(b))||a.h.localeCompare(b.h));
-  const ins=rows.filter(r=>!r.off),out=rows.filter(r=>r.off);
-  const card=r=>`<div class="card" style="padding:12px"><div class="row"><b style="flex:1">${esc(r.nm)}</b>${r.off?'<span class="chip c-warn">في المتصفح</span>':'<span class="chip c-ok">داخل التطبيق</span>'}</div>
-    <div class="mut" style="margin:4px 0 10px"><bdi dir="ltr">${esc(r.h)}</bdi></div>
-    <button class="btn${r.off?' ghost':''}" style="width:100%;padding:8px" onclick="openSite('${esc(r.u)}')">افتح</button></div>`;
-  return `<div class="card mut">مواقعك كما هي في فهرس الملكيات. الزر يفتح الموقع داخل التطبيق لا في متصفح خارجي، ويبقى الدخول محفوظا بعد إغلاق التطبيق. ${ins.length} موقع يفتح داخليا، و${out.length} من مواقع جوجل تُفتح في المتصفح لأن جوجل ترفض تسجيل الدخول داخل تطبيق.</div>
-  <h2>داخل التطبيق (${ins.length})</h2>${ins.map(card).join('')||'<div class="card mut">لا مواقع</div>'}
-  <h2>تُفتح في المتصفح (${out.length})</h2>${out.map(card).join('')||'<div class="card mut">لا شيء</div>'}`;
-};
+
 
 // ---- المتابعة والاقتراحات: registry + live numbers + rule-based suggestions
 window._live=window._live||{};window._mtf=window._mtf||{n:false};
@@ -7172,18 +7161,7 @@ function accAllHtml(rows,q){
         ${r.url?`<div class="mut" dir="ltr" style="font-size:11px;margin-top:3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-align:right">${esc(midEll(String(r.url).replace(/^https?:\/\//,''),32))}</div>`:'<div class="mut" style="font-size:11px;margin-top:3px">رابط غير مسجل</div>'}
         </div><span class="chip ${st[0]}" style="flex:none">${st[1]}</span></div></div>`;}).join('');}).join('');
 }
-VIEWS.aa=async()=>{
-  const A=await getAccs();const rows=(A.raw||[]).slice();
-  const kinds=new Set(rows.map(r=>r.kind||''));
-  window._aaRows=rows;
-  return `<div class="card"><div class="row"><b style="flex:1;font-size:17px">${rows.length} حساب وموقع</b><span class="mut">${kinds.size} نوع</span></div>
-    <div class="mut" style="margin-top:6px">كل حساب وصفحة ومدونة ومنصة في مكان واحد. اضغط أي صف يفتح رابطه. لا كلمات مرور في هذه الشاشة.</div>
-    ${accSrcNote(A.src)}</div>
-    ${accFailNote(A)}${accMergeNote(A)}
-    ${accMetaHtml(A)}
-    <input class="f" id="asr" placeholder="ابحث بالاسم أو المنصة أو الرابط">
-    <div id="aal" style="padding-bottom:78px">${accAllHtml(rows,'')}</div>`;
-};
+
 AFTER.aa=()=>{const i=$('#asr');if(!i)return;const rows=window._aaRows||[];
   i.oninput=()=>{const q=i.value.trim().toLowerCase();const v=$('#aal');if(v)v.innerHTML=accAllHtml(rows,q);accCount(rows.filter(r=>accMatches(r,q)).length,q);};};
 const PA_ACC={facebook:'facebook_page01'};
@@ -9571,7 +9549,7 @@ VIEWS.gm=async()=>{
   h+='<div class="card mut" style="font-size:11px;line-height:1.8">تشخيص: المخزن '+(diag.has?'فيه توكن':'فاضي')+(diag.unreadable?' (الـkeystore رفض يفتحه)':'')+' · المسار '+(diag.scheme?'مسجّل':'مش مسجّل')+'</div>';
   return h+'<div style="height:90px"></div>';};
 
-VIEWS.aa=VIEWS.gy;VIEWS.my=VIEWS.gy;delete AFTER.aa;TITLE.gy='الحسابات';TITLE.aa='الحسابات';TITLE.my='الحسابات';
+TITLE.gy='الحسابات';
 render();
 setInterval(async()=>{if(route==='home'&&!document.hidden&&!_authLatch&&!$('#sheet').style.display.includes('flex')){const e=$('#hlive');if(!e)return;try{const h=await HOME_LIVE();if(route==='home'&&$('#hlive'))$('#hlive').innerHTML=h;const ps=$('#pstrip');if(ps&&route==='home'){ps.outerHTML=await prodStrip();}}catch(x){}}},15000);
 
