@@ -45,6 +45,15 @@ on:
   # workflow runs, so a push can start this one too. The generated files are
   # ignored so this workflow's own publish cannot retrigger itself, and the gate job below decides
   # whether a push is worth a run at all.
+  # 2026-12-13: the clock was a push, and a push made with GITHUB_TOKEN does not start another
+  # workflow. Every commit the registry and the publisher lines make is such a push, so those commits
+  # woke nothing: measured between 15:23Z and 16:23Z, four commits landed (16:02, 16:03, 16:05, 16:10)
+  # and the trends feed did not move once - it was 75 minutes old and nothing was scheduled to look.
+  # workflow_run is not suppressed by that rule (pages.yml relies on the same fact since 2026-12-13).
+  # The gate below still decides: this only wakes the line, it does not make it run every time.
+  workflow_run:
+    workflows: ["publishing", "site registry"]
+    types: [completed]
   push:
     branches: [main]
     # 2026-12-13: a list of inputs instead of a list of exclusions. With paths-ignore, every push
