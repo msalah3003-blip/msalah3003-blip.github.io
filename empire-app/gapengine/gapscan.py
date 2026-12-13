@@ -796,9 +796,10 @@ def main():
         # says which keys are real, so a reader never counts a dead key as traffic.
         "counters": {
             "wired_since": "2026-12-13T07:13:00+02:00",
-            "scheme_ar": "كل صفحة بتحمّل /i18n.js بتحسب نفسها لوحدها، والمفتاح بيتولد من مسار الصفحة: pv<path>، يعني / = pv، و/mozakra/ = pv-mozakra، والمقال بمساره.",
+            "scheme_ar": "كل صفحة بتحمّل /i18n.js بتحسب نفسها لوحدها، والمفتاح بيتولد من مسار الصفحة: pv<path>، يعني / = pv-home، و/mozakra/ = pv-mozakra، والمقال بمساره.",
             "endpoint": "https://abacus.jasoncameron.dev/get/oneworld-evo/<key>",
             "counts": "فتحات صفحة بس (كل تحميل)، مفيش زوار ولا جلسات ولا تحويلات، ومفيش كوكيز ولا تعريف للزائر.",
+            "key_rule_ar": "المفتاح لازم 3 حروف على الأقل عند الخدمة، فالصفحة الرئيسية بتتسمى pv-home مش pv؛ وأي مسار أقصر من كده بيتسمى home.",
             "coverage": {"pages_sampled": 24, "pages_loading_i18n": 19,
                          "note_ar": "19 من 24 صفحة في العينة بتحمّل الملف؛ اللي مش بيحمّله مش بيتعدّ لحد ما يتضاف له السطر."},
             "retired": [{"key": "mozakra-arabic", "hits_at_retirement": 6,

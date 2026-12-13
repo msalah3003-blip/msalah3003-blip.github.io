@@ -329,8 +329,10 @@ fetch("https://one-world.m-salah3003.workers.dev/pv?s="+s+"&p="+encodeURICompone
 (function () {
   try {
     var p = location.pathname.replace(/index\.html$/, '').replace(/\/+$/, '');
-    if (!p) p = '/';
-    var key = 'pv' + p.replace(/[^A-Za-z0-9]+/g, '-').replace(/^-+|-+$/g, '').slice(0, 90);
+    var slug = p.replace(/[^A-Za-z0-9]+/g, '-').replace(/^-+|-+$/g, '').slice(0, 58);
+    // The counter service rejects keys shorter than 3 characters, so the home
+    // page needs a word, not an empty slug: "/" counts as pv-home.
+    var key = 'pv-' + (slug || 'home');
     var url = 'https://abacus.jasoncameron.dev/hit/oneworld-evo/' + key;
     if (navigator.sendBeacon) { navigator.sendBeacon(url); return; }
     fetch(url, { mode: 'no-cors', keepalive: true }).catch(function () {});

@@ -1,6 +1,6 @@
 {
  "schema": "empire.gaps/1",
- "generated_at": "2026-12-13T07:13:32+02:00",
+ "generated_at": "2026-12-13T07:16:08+02:00",
  "how_ar": "القراءة من الموقع المنشور نفسه (robots + الخرايط + كل صفحة) ومن ملفات البيانات المنشورة، ومقارنتها بطلبات محمد في gapengine/asks.json. مفيش تقديرات.",
  "state": {
   "site": {
@@ -141,10 +141,10 @@
   "articles_published_today": null
  },
  "schedule": {
-  "evaluated_at": "2026-12-13T05:13:39Z",
+  "evaluated_at": "2026-12-13T05:16:13Z",
   "cadence_minutes": 180,
   "grace_minutes": 45,
-  "last_success_at": "2026-12-13T05:13:21Z",
+  "last_success_at": "2026-12-13T05:13:32Z",
   "covered_through": "2026-12-13T06:07:00Z",
   "expected_next_at": "2026-12-13T06:07:00Z",
   "minutes_late_at_write": 0,
@@ -158,7 +158,7 @@
   "reader_rule_ar": "الملف ده صورة وقت الكتابة. القارئ يقارن الوقت الحالي بـexpected_next_at + grace_minutes. لو عدّى، التشغيل متأخر دلوقتي حتى لو status_at_write مكتوب ok.",
   "last_trigger": "local",
   "read_now": {
-   "read_at": "2026-12-13T05:13:39Z",
+   "read_at": "2026-12-13T05:16:13Z",
    "deadline": "2026-12-13T06:52:00Z",
    "minutes_late": 0,
    "missed_slots": 0,
@@ -166,14 +166,14 @@
   }
  },
  "main": {
-  "last_commit_at": "2026-12-13T05:12:08Z",
-  "age_minutes": 1,
+  "last_commit_at": "2026-12-13T05:13:56Z",
+  "age_minutes": 2,
   "stale": false,
   "threshold_minutes": 90,
   "how_ar": "وقت آخر كوميت على main. لو عدّى 90 دقيقة، كل حاجة ساعية في المشروع واقفة لنفس السبب — مش عشرين سبب."
  },
  "production": {
-  "measured_at": "2026-12-13T05:13:39Z",
+  "measured_at": "2026-12-13T05:16:14Z",
   "articles_24h": 59,
   "articles_7d": 376,
   "videos_24h": 36,
@@ -448,7 +448,7 @@
    {
     "blog": "lemondeexplique",
     "last_post": "2026-12-11T09:24:32Z",
-    "quiet_hours": 43.8,
+    "quiet_hours": 43.9,
     "feed_updated": "2026-12-12T16:56:21Z",
     "stamp_ahead_hours": 31.5,
     "stamp_usable": true,
@@ -458,7 +458,7 @@
    {
     "blog": "dunyaaciklandi",
     "last_post": "2026-12-11T10:16:45Z",
-    "quiet_hours": 42.9,
+    "quiet_hours": 43.0,
     "feed_updated": "2026-12-12T17:10:47Z",
     "stamp_ahead_hours": 30.9,
     "stamp_usable": true,
@@ -488,7 +488,7 @@
    {
     "blog": "sekainosetsumei",
     "last_post": "2026-12-12T00:35:48Z",
-    "quiet_hours": 28.6,
+    "quiet_hours": 28.7,
     "feed_updated": "2026-12-12T16:57:35Z",
     "stamp_ahead_hours": 16.4,
     "stamp_usable": true,
@@ -1036,9 +1036,10 @@
  ],
  "counters": {
   "wired_since": "2026-12-13T07:13:00+02:00",
-  "scheme_ar": "كل صفحة بتحمّل /i18n.js بتحسب نفسها لوحدها، والمفتاح بيتولد من مسار الصفحة: pv<path>، يعني / = pv، و/mozakra/ = pv-mozakra، والمقال بمساره.",
+  "scheme_ar": "كل صفحة بتحمّل /i18n.js بتحسب نفسها لوحدها، والمفتاح بيتولد من مسار الصفحة: pv<path>، يعني / = pv-home، و/mozakra/ = pv-mozakra، والمقال بمساره.",
   "endpoint": "https://abacus.jasoncameron.dev/get/oneworld-evo/<key>",
   "counts": "فتحات صفحة بس (كل تحميل)، مفيش زوار ولا جلسات ولا تحويلات، ومفيش كوكيز ولا تعريف للزائر.",
+  "key_rule_ar": "المفتاح لازم 3 حروف على الأقل عند الخدمة، فالصفحة الرئيسية بتتسمى pv-home مش pv؛ وأي مسار أقصر من كده بيتسمى home.",
   "coverage": {
    "pages_sampled": 24,
    "pages_loading_i18n": 19,
