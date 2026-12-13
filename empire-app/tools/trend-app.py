@@ -2107,9 +2107,15 @@ if pick:
                ("the subject's page read %s times in 60 days on Arabic Wikipedia" % format(int(_pv), ","))
                if isinstance(_pv, (int, float)) and _pv else "the subject's page views were not measured"))
     else:
-        pick["decision_reason"] = ("%s: %s median views per video in the last seven days, %s outlet(s) on it "
-                                   "(%s coverage)%s%s%s" % (
-            _lead, pick["demand_volume"], comp.get("outlets_covering"), comp.get("saturation"),
+        # A None printed into a sentence reads as a fault: the first real suggestion of 2026-12-13 said
+        # "None outlet(s) on it (None coverage)" because this row's path never takes a coverage count.
+        # It says that instead of printing the absence as a value.
+        _oc = comp.get("outlets_covering")
+        _sat = comp.get("saturation")
+        _cov = ("%s outlet(s) on it (%s coverage)" % (_oc, _sat) if _oc is not None
+                else "no outlet count is taken on this path, so its coverage is not claimed")
+        pick["decision_reason"] = ("%s: %s median views per video in the last seven days, %s%s%s%s" % (
+            _lead, pick["demand_volume"], _cov,
             (", and the story itself is %.1f days old" % age) if age is not None else "",
             (", measured on the search phrase «%s»" % pick.get("demand_phrase"))
             if pick.get("demand_phrase") else "",
@@ -2826,6 +2832,14 @@ try:
             "demand_volume": _s.get("demand_volume"), "demand_phrase": _s.get("demand_phrase"),
             "demand_metric": _s.get("demand_metric"), "demand_endpoint": _s.get("demand_endpoint"),
             "demand_fetched_at": _s.get("demand_fetched_at"),
+            # The production line writes from this file. A row whose number was measured on a fragment of
+            # the headline carries a real number that is not this story's demand, and the line cannot see
+            # that from the number alone: it is stated here, in the row, with the reason. The row is not
+            # removed - a person can still take it - but nobody writes it believing the number.
+            "demand_status": ("the phrase names the story, so the number ranks this row"
+                              if _s.get("rank_eligible") else
+                              (_s.get("story_match") or
+                               "no story match was recorded for this row, so its number does not rank it")),
             "source_urls": _source_urls(_s, fetch=False),
             "source_outlets": (_s.get("outlets") or [])[:12],
             "predecessor_url": ((_s.get("site_covered_by") or {}).get("url")
