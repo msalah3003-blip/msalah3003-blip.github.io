@@ -181,7 +181,7 @@ const connectCard=(what)=>`<div class="card" style="border-style:dashed;text-ali
 const bars=a=>{const m=Math.max(1,...a.map(x=>x.n));return `<div class="bars">${a.map(x=>`<i style="height:${Math.max(4,Math.round(x.n/m*100))}%"></i>`).join('')}</div><div class="row mut" style="margin-top:6px"><span>${esc(a[0]?.d||'')}</span><span>${esc(a[a.length-1]?.d||'')}</span></div>`;};
 const kpi=(i,c,l,n)=>`<div class="card k"><div class="l"><span class="ic ${c}">${ic(i)}</span>${l}</div><div class="n">${esc(n)}</div></div>`;
 // ---- state / routing
-const TABS=[['home','home','الرئيسية'],['nm','chart','الأرقام'],['pln','list','الخطة'],['ea','dollar','الأرباح'],['gy','users','الحسابات'],['cn','layers','المنشآت'],['con','box','المشروع الإنشائي'],['vp','flow','المشروع'],['ct','msg','تواصل'],['prd','box','المنتجات'],['egr','bolt','التطوير'],['mo','more','المزيد']];
+const TABS=[['home','home','الرئيسية'],['nm','chart','الأرقام'],['pln','list','الخطة'],['ea','dollar','الأرباح'],['gy','users','الحسابات'],['cn','layers','المنشآت'],['con','box','المشروع الإنشائي'],['vp','flow','المشروع'],['ct','msg','تواصل'],['pbot','users','بوت المشروعات'],['prd','box','المنتجات'],['egr','bolt','التطوير'],['mo','more','المزيد']];
 const MORE=[['evo','bolt','منظومة التطوير','c-ok'],['lgn','login','سجل الدخول','c-ok'],['trd','chart','البحث والترند','c-ok'],['st','check','الإعدادات','c-pri'],['lines','flow','خطوط الإنتاج','c-warn'],['prop','link','الملكيات وكل الروابط','c-pri'],['cmf','link','تقسيم القنوات','c-pri'],['nw','link','شبكة الحسابات','c-ok'],['ar','user','سجل الحسابات (كل المنصات)','c-ok'],['pl','route','مسار الفيديوهات (المراحل)','c-ok'],['mt','chart','المتابعة والاقتراحات','c-ok'],['pa','dollar','حسابات الأموال','c-ok'],['sd','link','موقع','c-pri'],['ap','hourglass','مستني قرارك','c-bad'],['vd','film','الفيديوهات','c-pri'],['wf','play','التشغيل','c-ok'],['an','chart','التحليلات','c-pri'],['cal','clock','تقويم المحتوى','c-pri'],['hl','pulse','نبض المنظومة','c-ok'],['lib','library','مكتبة المحتوى','c-pri'],['cm','msg','التعليقات (ردود مقترحة)','c-warn'],['ss','user','جلسات الحسابات','c-pri'],['ag','bot','الوكلاء','c-pri'],['wfm','spark','إدارة الأتمتة','c-bad'],['tr','chart','التريندات (أفكار)','c-warn'],['tt','music','تيك توك','c-bad'],['ai','bulb','مساعد النمو الذكي','c-warn'],['ac','user','الروابط وحالة المواقع','c-pri'],['pp','bolt','خطة 1','c-ok'],['pln','list','الخطة','c-pri'],['pl2','bolt','خطة 2','c-ok'],['gy','users','الحسابات حسب النوع','c-pri'],['td','clock','خطة اليوم','c-ok'],['kp','chart','المؤشرات','c-pri'],['gl','target','الأهداف','c-warn'],['nt','bell','الإشعارات','c-bad'],['ch','yt','القنوات','c-bad'],['id','bulb','الأفكار','c-warn'],['inb','msg','الرسائل والتعليقات','c-pri'],['aud','users','الجمهور','c-ok'],['bot','bot','البوت','c-pri'],['ex','list','التنفيذات','c-pri'],['er','alert','سجل الأخطاء','c-bad'],['ig','user','التكاملات وربط الحسابات','c-pri'],['us','users','المستخدمون','c-warn'],['au','list','سجل التدقيق','c-bad'],['at','inbox','طلباتي','c-pri'],['st','gear','الإعدادات','c-pri']];
 const ACC_SNAP=null;
 const MONEY_SNAP=null;
@@ -6150,6 +6150,48 @@ function prdOpen(u){u=String(u||'');if(!u)return;
   try{if(window.Android&&Android.open){Android.open(u);return;}}catch(e){}
   try{window.open(u,'_blank','noopener');}catch(e){try{location.href=u;}catch(x){}}}
 function prdSize(n){if(!n)return '';return n>=1048576?(n/1048576).toFixed(1)+' ميجا':Math.round(n/1024)+' كيلو';}
+/* ===== 13 Dec · بوت المشروعات: العميل، اللي اتسجل، اللي ناقص، وشات بيحفظ كلامه.
+   الشات مابيخترعش رد. لغاية ما الوصلة للمساعد تتعمل، الرسالة بتتحفظ على الجهاز وبتتقول حالتها
+   بصراحة: «متسجلة — مستنية الوصلة». مفيش رد من عندي. ===== */
+const PB_DEC='https://msalah3003-blip.github.io/empire-app/data/construction/villa-decisions.json';
+const PB_CHAT='ow_pbchat_v1';
+function pbChat(){try{const a=JSON.parse(localStorage.getItem(PB_CHAT)||'[]');return Array.isArray(a)?a:[];}catch(e){return [];}}
+function pbChatSave(a){try{localStorage.setItem(PB_CHAT,JSON.stringify(a.slice(-200)));}catch(e){}}
+function pbSend(){
+  const t=document.getElementById('pbT');if(!t)return;
+  const v=String(t.value||'').trim();if(!v)return;
+  const a=pbChat();a.push({r:'u',t:v,at:Date.now(),st:'queued'});pbChatSave(a);t.value='';pbChatPaint();
+}
+function pbChatPaint(){
+  const b=document.getElementById('pbC');if(!b)return;
+  const a=pbChat();
+  b.innerHTML=a.length?a.map(m=>'<div style="margin:8px 0;padding:9px 11px;border-radius:12px;font-size:13px;line-height:1.7;'+
+    (m.r==='u'?'background:var(--pri);color:#fff;margin-inline-start:34px':'background:var(--card2,#1b2431);margin-inline-end:34px')+'">'+
+    esc(m.t)+'<div style="font-size:10.5px;opacity:.75;margin-top:5px">'+esc(new Date(m.at).toLocaleString('ar-EG',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit',hour12:false}))+
+    (m.r==='u'?(m.st==='sent'?' · اتسلّمت':' · متسجلة — مستنية الوصلة'):'')+'</div></div>').join(''):
+    '<div class="mut" style="font-size:12px">مفيش رسائل لسه.</div>';
+}
+VIEWS.pbot=async()=>{
+  const d=await pubGet(bustUrl(PB_DEC));
+  let h='';
+  if(!d||!Array.isArray(d.decided)) h+='<section class="card"><b>بوت المشروعات</b><div class="mut" style="margin-top:8px">ملف قرارات المشروع ما اتقراش — مفيش حالة بتتعرض من غير مصدر.</div></section>';
+  else{
+    h+='<section class="card"><b style="font-size:15px">العميل</b><div class="mut" style="margin-top:4px;font-size:12px">شاليه الساحل الشمالي · LOD 400 · بصمة 6007319f</div>'+
+      '<div class="mut" style="margin-top:6px;font-size:11px">مقروء '+esc(String(d.generated_at||'').slice(0,16).replace('T',' '))+'</div></section>';
+    h+='<section class="card"><b>اللي اتقرر ('+d.decided.length+')</b>'+d.decided.map(x=>'<div style="margin-top:8px;font-size:13px;line-height:1.8">• '+esc(String(x))+'</div>').join('')+'</section>';
+    const w=d.waiting_on||[];
+    h+='<section class="card"><b>اللي ناقص ('+w.length+')</b>'+(w.length?w.map(x=>'<div style="margin-top:8px;font-size:13px;line-height:1.8">• <b>'+esc(String(x.who_ar||''))+'</b>: '+esc(String(x.what_ar||''))+(x.why_ar?' <span class="mut">— '+esc(String(x.why_ar))+'</span>':'')+'</div>').join(''):'<div class="mut" style="margin-top:6px;font-size:12px">مفيش حاجة ناقصة من العميل.</div>')+'</section>';
+    const ip=d.in_progress||[];
+    h+='<section class="card"><b>شغال دلوقتي</b>'+(ip.length?ip.map(x=>'<div style="margin-top:8px;font-size:13px">• '+esc(String(x))+'</div>').join(''):'<div class="mut" style="margin-top:6px;font-size:12px">مفيش بند شغال.</div>')+'</section>';
+  }
+  h+='<section class="card"><b style="font-size:15px">اسأل أو اطلب</b>'+
+    '<div class="mut" style="margin-top:6px;font-size:11.5px;line-height:1.8">الرسالة بتتحفظ هنا ومابتضيعش. <b>الوصلة المباشرة للمساعد لسه مش متوصلة</b> — فمفيش رد بيتكتب من عندي، والرسالة بتفضل «مستنية الوصلة» لحد ما تتوصل.</div>'+
+    '<div id="pbC" style="margin-top:10px"></div>'+
+    '<div class="row" style="margin-top:10px;gap:8px"><input class="f" id="pbT" style="flex:1" placeholder="اكتب سؤالك أو طلبك" onkeydown="if(event.key===\'Enter\')pbSend()"><button class="btn" onclick="pbSend()">ابعت</button></div>'+
+    '</section>';
+  return h;
+};
+AFTER.pbot=()=>{pbChatPaint();};
 VIEWS.prd=async()=>{
   const d=await pubGet(bustUrl(PRD_URL));
   if(!d||!Array.isArray(d.items)||!d.items.length)
