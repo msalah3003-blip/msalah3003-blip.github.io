@@ -29,6 +29,17 @@ on:
   # firing on completion. A red run is visible now and cannot freeze the feed silently.
   schedule:
     - cron: "17 * * * *"
+  # A push is the second clock, and the one that needs no credential: the app line's hourly refresh
+  # commits already start workflow runs, so a push can start this one too. The generated files are
+  # ignored so this workflow's own publish cannot retrigger itself, and the gate job below decides
+  # whether a push is worth a run at all.
+  push:
+    branches: [main]
+    paths-ignore:
+      - "empire-app/data/trends/**"
+      - "empire-app/data/trends.json"
+      - "empire-app/data/trends-log.json"
+      - "data/trends/**"
   # The daily desk pass is still CLOSED ON PURPOSE. The desk list was verified at 2026-12-12T23:46:30Z and
   # trends-build.sh refuses a desk list older than 48 hours, so that refusal arms 2026-12-15T23:46Z: this
   # must be opened, or deliberately decided against, before then.
@@ -43,7 +54,43 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
+  gate:
+    # The cheap half of the push cadence: read one file at the pushed commit and answer in seconds, so a
+    # push that lands minutes after a publish costs a runner's start-up and nothing else. A push only
+    # earns a full run when the published feed is older than the window.
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    outputs:
+      go: ${{ steps.age.outputs.go }}
+    steps:
+      - name: Is the published feed older than the freshness window?
+        id: age
+        run: |
+          python3 - "${{ github.sha }}" <<'PY'
+          import datetime, json, os, sys, urllib.request
+          WINDOW = float(os.environ.get("FRESH_MINUTES") or 30)
+          sha = sys.argv[1]
+          url = ("https://raw.githubusercontent.com/msalah3003-blip/msalah3003-blip.github.io/"
+                 "%s/data/trends/latest.json" % sha)
+          stamp, age = None, None
+          try:
+              stamp = json.load(urllib.request.urlopen(url, timeout=20)).get("generated_at")
+              t = datetime.datetime.fromisoformat(str(stamp).replace("Z", "+00:00"))
+              if t.tzinfo is None:
+                  t = t.replace(tzinfo=datetime.timezone.utc)
+              age = (datetime.datetime.now(datetime.timezone.utc) - t).total_seconds() / 60.0
+          except Exception as exc:
+              print("cannot read the published feed (%s: %s); treating it as stale and running"
+                    % (type(exc).__name__, exc))
+          go = "true" if age is None or age >= WINDOW else "false"
+          print("feed generated_at=%s age=%s min, window %.0f min, go=%s"
+                % (stamp, ("%.1f" % age) if age is not None else "unknown", WINDOW, go))
+          with open(os.environ["GITHUB_OUTPUT"], "a") as f:
+              f.write("go=%s\n" % go)
+          PY
+
   run:
+    needs: [gate]
     runs-on: ubuntu-latest
     timeout-minutes: 45
     # both jobs push to main, and a manual dispatch fires both. One shared group serialises them, so the
@@ -52,7 +99,12 @@ jobs:
       group: trends-writes
       cancel-in-progress: false
     # the desk verification job owns the daily cron; this job owns the hourly one and any manual run
-    if: github.event_name == 'workflow_dispatch' || github.event.schedule == '17 * * * *'
+    # a dispatch is a person asking, so it always runs; a push runs only when the gate says the
+    # published feed is old enough to be worth another pass
+    if: >-
+      github.event_name == 'workflow_dispatch'
+      || github.event.schedule == '17 * * * *'
+      || (github.event_name == 'push' && needs.gate.outputs.go == 'true')
     steps:
       - name: Checkout the hub
         uses: actions/checkout@v4
