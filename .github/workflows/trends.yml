@@ -57,6 +57,10 @@ permissions:
   contents: write
 
 concurrency:
+  # A run cancelled with no jobs started is the queue replacing a pending run, not a failure. GitHub holds
+  # one running and one pending run per group and a newer run takes the pending slot, so in a burst of
+  # pushes the older pending ones go before they cost anything (five did on 2026-12-13 between 01:17Z and
+  # 01:45Z). Runs that actually started are visible by their jobs: those are the ones worth reading.
   group: trends
   cancel-in-progress: false
 
