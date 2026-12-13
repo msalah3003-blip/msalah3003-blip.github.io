@@ -544,7 +544,8 @@ function hdrPaint(){
   $('#ttl').innerHTML='<div style="display:flex;align-items:center;gap:10px"><img src="brand.png" alt="" width="34" height="34" style="border-radius:9px;flex:none"><div>'+
     '<h1>'+esc(TITLE[route]||'')+'</h1>'+
     '<small>'+(sub?'':esc(hDate())+' · <bdi dir="ltr" id="hclk">'+esc(hTime())+'</bdi><span class="hst '+lv+'">'+esc(HDR.label||'—')+'</span>')+'</small>'+
-    '<small id="upline" style="display:block;font-size:11px;opacity:.9">'+updLine()+'</small></div></div>';
+    '<small id="upline" style="display:block;font-size:11px;opacity:.9">'+updLine()+'</small>'+
+    '<small id="cusyn" style="display:block;font-size:11px;opacity:.9">'+cuLine()+'</small></div></div>';
   /* 2.6.257: شارة الجرس بتعد اللي على محمد، مش كل حاجة على الشاشة. بند مستني جهة خارجية
      مبقى بيسيب نقطة على الجرس، وإلا الجرس يفضل مشدود للأبد على حاجة مش من شغله. */
   const n=Number(HDR.mine||0);const worst=HDR.items.some(x=>x.sev==='bad')?'bad':(HDR.items.some(x=>x.sev==='warn')?'warn':'info');
@@ -572,6 +573,83 @@ function updLine(){
   if(st==='fail'||st==='bad'||st==='auth')return 'فحص التحديث فشل'+(at?' · فحص '+esc(at):'');
   return 'النسخة '+esc(VERSION)+(at?(' · آخر فحص '+esc(at)+' — تعذر'):' — بفحص التحديث…');
 }
+/* ===== 13 Dec · «فيه تحديث» — إشعار مبني على بصمة، مش على إحساس =====
+   ملف واحد على النطاق (empire-app/data/status.json) فيه بصمة آخر نسخة منشورة لكل خط.
+   التطبيق بيقارن البصمة اللي عنده باللي على الملف: اختلاف = فيه تحديث.
+   أول مرة الخط يتشاف فيها = خط أساس من غير إشعار (مفيش مقارنة = مفيش إشعار).
+   والإشعار مابيتحولش لـ«اتحدّث» غير لما كل خط مقروش يترجع يتقرا فعلاً ويرجع سليم. */
+const CU_URL='https://msalah3003-blip.github.io/empire-app/data/status.json';
+const CU_KEY='ow_cu_v1';
+const CU_LINES=['stages','plan2','achievements','queue-blogs','channel-stats','property-publications','channels-registry','construction','numbers-history','earnings'];
+const CU={pending:[],syncAt:0,busy:false,last:0,err:'',hideUntil:0};
+function cuStore(){try{const o=JSON.parse(localStorage.getItem(CU_KEY)||'null');if(o&&typeof o==='object')return {fps:o.fps||{},syncAt:Number(o.syncAt)||0};}catch(e){}return {fps:{},syncAt:0};}
+function cuSave(o){try{localStorage.setItem(CU_KEY,JSON.stringify(o));}catch(e){}}
+function cuHH(ms){try{const d=new Date(ms);return String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0');}catch(e){return '';}}
+function cuLine(){
+  const st=cuStore();
+  if(CU.pending.length)return '<b style="color:var(--warn)">فيه تحديث في '+CU.pending.length+' خط — اضغط «حدّث»</b>';
+  if(st.syncAt)return 'آخر تحديث للبيانات '+esc(cuHH(st.syncAt));
+  if(CU.err)return 'فحص التحديث تعذر · '+esc(CU.err);
+  return 'لسه مفيش فحص تحديث';
+}
+function cuHead(){const e=document.getElementById('cusyn');if(e)e.innerHTML=cuLine();}
+async function cuCheck(force){
+  if(CU.busy)return;
+  if(!force&&CU.last&&Date.now()-CU.last<480000)return;   /* كل ٨ دقايق */
+  CU.busy=true;
+  try{
+    const r=await pubOnce(bustUrl(CU_URL),9000);
+    CU.last=Date.now();
+    if(!(r&&r.ok&&r.data&&r.data.lines)){CU.err=r?(r.why||('HTTP '+r.status)):'تعذر';CU.pending=[];}
+    else{
+      CU.err='';
+      const lines=r.data.lines||{},st=cuStore(),fps=st.fps||{},pend=[];let base=false;
+      CU_LINES.forEach(k=>{const L=lines[k];if(!L||!L.fp)return;
+        if(!fps[k]){fps[k]=L.fp;base=true;}                       /* خط أساس، مش إشعار */
+        else if(fps[k]!==L.fp)pend.push({k:k,fp:L.fp,at:L.at||'',url:L.url||''});});
+      if(base)cuSave({fps:fps,syncAt:st.syncAt||0});
+      CU.pending=pend;
+    }
+  }catch(e){CU.err='خطأ في القراءة';}
+  finally{CU.busy=false;cuShow();cuHead();}
+}
+async function cuApply(){
+  if(CU.busy||!CU.pending.length)return;
+  CU.busy=true;
+  const pend=CU.pending.slice(),ok=[],bad=[];
+  try{
+    for(const p of pend){
+      const u=p.url?('https://msalah3003-blip.github.io/'+p.url):CU_URL;
+      const r=await pubOnce(bustUrl(u),12000);
+      if(r&&r.ok)ok.push(p);else bad.push(p);
+    }
+    const st=cuStore(),fps=st.fps||{},now=Date.now(),all=!bad.length;
+    ok.forEach(p=>{fps[p.k]=p.fp;});
+    cuSave({fps:fps,syncAt:all?now:(st.syncAt||0)});
+    CU.pending=bad;CU.syncAt=all?now:(st.syncAt||0);CU.hideUntil=0;
+    /* ما بنقولش «اتحدّث» غير لو كل اللي كان ناقص اتقرا فعلاً في اللحظة دي */
+    try{toast(all?('اتحدّث · '+cuHH(now)):(bad.length+' خط ما اتقراش — لسه فيه تحديث'));}catch(e){}
+  }catch(e){CU.pending=pend;}
+  finally{CU.busy=false;cuShow();try{render();}catch(e){}cuHead();}
+}
+function cuShow(){
+  const sc=document.getElementById('sc');if(!sc)return;
+  const on=CU.pending.length>0&&(!CU.hideUntil||Date.now()>CU.hideUntil);
+  let e=document.getElementById('cub');
+  if(!on){if(e)e.style.display='none';return;}
+  if(!e){
+    const b=document.createElement('div');b.className='updb on';b.id='cub';
+    b.innerHTML='<b id="cubt"></b><button class="btn" id="cubbtn">حدّث</button><button class="btn ghost" id="cublater">لاحقًا</button>';
+    sc.insertBefore(b,sc.firstChild);
+    e=b;
+    document.getElementById('cubbtn').onclick=()=>{cuApply();};
+    document.getElementById('cublater').onclick=()=>{CU.hideUntil=Date.now()+1800000;cuShow();cuHead();};
+  }
+  e.style.display='flex';
+  const at=CU.pending.map(p=>Date.parse(p.at||'')||0).reduce((a,b)=>b>a?b:a,0);
+  document.getElementById('cubt').textContent='فيه تحديث في '+CU.pending.length+' خط'+(at?(' · أحدث تغيير '+cuHH(at)):'');
+}
+
 function hdrClock(){clearInterval(window._hclk);window._hclk=setInterval(function(){var e=$('#hclk');if(e)e.textContent=hTime();},20000);}
 async function render(){document.body.classList.toggle('nwr',route==='nw');
   const r=route,v=$('#sc');bar();
@@ -582,7 +660,7 @@ async function render(){document.body.classList.toggle('nwr',route==='nw');
   try{
     const h=await VIEWS[r]();if(route!==r)return;/* 2.6.104: the 78px tail spacer existed to clear the floating bubble. The dock band and #sc's own
      foot padding do that now, so every list lost 78px of empty scroll. */
-    v.innerHTML=h;AFTER[r]&&AFTER[r]();updShow();try{fitSc();}catch(e){}try{ytFill();}catch(e){}if(_rs){const y=_rs;_rs=0;v.scrollTop=y;requestAnimationFrame(()=>{v.scrollTop=y;});}
+    v.innerHTML=h;AFTER[r]&&AFTER[r]();updShow();cuShow();try{fitSc();}catch(e){}try{ytFill();}catch(e){}if(_rs){const y=_rs;_rs=0;v.scrollTop=y;requestAnimationFrame(()=>{v.scrollTop=y;});}
   }catch(e){if(e.auth){Android.needLogin();return;}if(route===r)v.innerHTML=errView(e);}
 }
 const VIEWS={},AFTER={};
@@ -7238,6 +7316,11 @@ AFTER.nf=()=>{document.querySelectorAll('[data-nf]').forEach(c=>c.onchange=()=>{
 if(!localStorage.nfAsked){localStorage.nfAsked='1';setTimeout(()=>{try{if(!Android.notifOk())Android.askNotif();}catch(e){}},4000);}
 try{Android.pollNow();}catch(e){}
 setInterval(()=>{if(!document.hidden&&!_authLatch){try{Android.pollNow();}catch(e){}}},120000);
+/* فحص التحديث: مرة عند الفتح، وكل ٨ دقايق، وكل مرة يرجع للتطبيق. الخطوط بتشتغل بالساعة،
+   فمفيش داعي لفحص أسرع من كده — والفحص الأسرع بيحرق بطارية ومفيش منه فايدة. */
+setTimeout(()=>{cuCheck(true);},5000);
+setInterval(()=>{if(!document.hidden)cuCheck();},480000);
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)cuCheck();});
 
 /* comment replies */
 const cmSkip=()=>JSON.parse(localStorage.cmSkip||'[]');
