@@ -14,6 +14,12 @@
 | `property-publications.json` | **خط التطبيق** (قراءة فيدات بلوجر العامة كل ساعة) | التطبيق |
 | `channels-registry.json` | **خط التطبيق** (فحص حياة القنوات كل ساعة) | التطبيق |
 | `numbers-history.json` | **خط التطبيق** (لقطة واحدة كل يوم بتوقيت القاهرة، من `channel-stats.json`) | التطبيق |
+| `data/published.json` · `data/trends/latest.json` · `data/trends/demand_list.json` · `data/trends/audience_map.json` · `empire-app/data/trends.json` · `empire-app/f/5ff76c8a…/p.json` | **خط المحتوى** (`empire-app/tools/trend-app.py` و`trends-build.sh`) | التطبيق |
+| `empire-app/data/compliance.json` · `empire-app/status/register.json` | **خط الالتزام** (`empire-app/tools/build_compliance.py`) | التطبيق، بوابة الالتزام |
+| `empire-app/status/plan4.json` | **خط التطبيق** (`empire-app/tools/build_plan4.py`) — ممنوع يتلمس من غير أمر | التطبيق |
+| `empire-app/data/products.json` | **خط المتجر** (`shop/_src/build.py`) | التطبيق، المتجر |
+| `empire-app/data/plan.json` | **خط التطبيق** (مراجعة أرقام الخطة كل 12 ساعة) | التطبيق |
+| `empire-app/data/affiliate-offers-6cc1e86d….json` · `empire-app/data/audience.json` · `empire-app/data/display-shape.json` · `empire-app/data/plan-83498b2b.json` · `empire-app/data/requests-8b1f2c6d….json` · `empire-app/latest.json` · `empire-app/status/dev-plan.json` · `empire-app/villa/outputs.json` · `empire-app/villa/refs.json` | **مكتوب بإيد** — مرجع أو بيان مُدخل بإيد، ومفيش نافذة تجديد عليه | التطبيق |
 | `quality-gate.json` | **خط النشر** (`empire-app/tools/build_quality_gate.py`) — فحوص حقيقية بس: الفحوص الذاتية للبوابة، سينتاكس الشاشات، علامات التسريب، القيم القديمة، والريبو مقابل شجرة البناء. الفحص اللي مش بيشتغل بيتكتب `not_running` وليه، مش `pass` | شاشة النظام في التطبيق |
 | `articles.json` | **خط النشر** (`tools/build_articles_ledger.py`، من خرائط الموقع) | `feed.js`، خط التطبيق |
 | `data/posts/feed.json` · `data/posts/today.json` · `data/production-line.json` | **خط النشر** (وركفلو `publishing.yml` على كل push، من فيدات بلوجر العامة) | التطبيق، خط التطبيق |
