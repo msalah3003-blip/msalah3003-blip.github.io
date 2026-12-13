@@ -7898,7 +7898,7 @@ const SYS_FILES={aud:'empire-app/data/audience.json',comp:'empire-app/data/compl
  prod:'empire-app/data/products.json',st:'empire-app/status/stages.json',vid:'data/published.json',ch:'empire-app/data/channel-stats.json',
  p2:'empire-app/status/plan2.json',earn:'جسر الحساب الخاص',nf:'جسر الحساب الخاص',p3:'جسر الحساب الخاص',
  reg:'publications_registry.json',probe:'Worker /status و /sitemap',acc:'empire-app/status/register.json',pay:'جسر الحساب الخاص',pl:'data/production-line.json',
- tp:'data/trends/published.json',qg:'empire-app/data/quality-gate.json',lang:'empire-app/data/languages.json'};
+ tp:'data/trends/published.json',qg:'empire-app/data/quality-gate.json',lang:'empire-app/data/languages.json',up:'data/uploads-summary.json'};
 let SYS={d:{},s:{}};
 const sysN=n=>Number(n||0).toLocaleString('en-US');
 const sysAge=t=>{if(!t)return null;const d=new Date(t);if(isNaN(d.getTime()))return null;return (Date.now()-d.getTime())/3600000;};
@@ -7941,12 +7941,31 @@ const SYS_ROWS=[
    return {state:q.error?'stop':'ok',num:sysN(ar.published_today)+' منشور النهاردة · '+sysN(Object.keys(ar.by_blog||{}).length)+' مدونة',
      evt:'آخر قراءة لمنشورات اليوم',evtAt:ar.source_generated_at||a.generated_at,
      blocked:q.error?('خط الطابور: '+q.error):'مفيش خطأ في الطابور',src:a.generated_at,srcName:'production-line.json'};}},
- {n:8,t:'الفيديو',need:['vid','ch'],b:D=>{const a=D.vid||{},ch=D.ch||{},cs=ch.channels||[];
+ {n:8,t:'الفيديو',need:['vid','ch','up'],b:D=>{const a=D.vid||{},ch=D.ch||{},up=D.up||{},cs=ch.channels||[];
    let sub=0,vi=0;cs.forEach(c=>{sub+=Number(c.subscribers||0);vi+=Number(c.views||0);});
-   const bd=Object.keys(a.by_date||{}).sort().slice(-1)[0]||'';
-   return {state:'ok',num:sysN(a.count)+' فيديو · '+sysN(a.channel_count)+' قناة · '+sysN(sub)+' مشترك · '+sysN(vi)+' مشاهدة',
-     evt:bd?('آخر يوم فيه نشر: '+bd+' ('+sysN((a.by_date||{})[bd])+' فيديو)'):'آخر نشر',evtAt:a.generated_at,
-     blocked:(function(){const bc=(a.blocked_channels||[])[0]||{};return bc.channel?sysWhy(bc.why,'published.json',bc.channel):'مفيش واقف مسجل';})(),src:a.generated_at,srcName:'published.json + channel-stats.json'};}},
+   /* رقمين مختلفين ومش متعارضين (Main، 13 ديسمبر): جرد المنصة من YouTube API، ونشاط الرفع من سجل
+      خط الإنتاج. مفيش رقم واحد مجرّد، ومفيش عدّاد من ملف قديم. */
+   const inv=Number(ch.total_videos||0);
+   const logN=Number(up.total||0);
+   const k=up.kinds||{},known=(Number(k.short||0)+Number(k.long||0));
+   const parts=[];
+   if(inv)parts.push(sysN(inv)+' فيديو على القنوات');
+   else parts.push('جرد القنوات مش مقروء');
+   if(logN)parts.push(sysN(logN)+' مرفوع من '+(up.oldest?sysDateOnly(up.oldest)||up.oldest:'—'));
+   parts.push(sysN(cs.length||a.channel_count||0)+' قناة');
+   parts.push(sysN(sub)+' مشترك');
+   parts.push(sysN(vi)+' مشاهدة');
+   const today=Number(up.today||0);
+   let evt='السجل مش مقروء';
+   if(logN){
+     evt=(today?sysN(today)+' فيديو النهاردة':'مفيش رفع النهاردة')+' · السجل بيبدأ من '+(up.oldest||'—')+
+         ' · منهم '+sysN(known)+' نوعهم معروف ('+sysN(k.short||0)+' شورت · '+sysN(k.long||0)+' طويل) و'+sysN(k.unknown||0)+' مش معروف';
+   }
+   return {state:'ok',num:parts.join(' · '),
+     evt:evt,evtAt:up.newest||up.generated_at||a.generated_at,
+     blocked:(logN?'الرقمين مش متعارضين: الجرد لكل الموجود على القنوات، والرفع من يوم ما السجل بيبدأ':
+                    'سجل الرفع مش مقروء، فالرقم الوحيد اللي بيتعرض هو الجرد'),
+     src:up.generated_at||a.generated_at,srcName:'channel-stats.json (جرد YouTube) + uploads-summary.json (سجل الرفع)'};}},
  {n:9,t:'اللغات والترجمة',need:['lang'],b:D=>{const a=D.lang||{},L=a.languages||[],tr=a.translation||{};
    let posts=0;L.forEach(x=>{posts+=Number(x.posts||0);});
    const top=L.slice().sort((x,y)=>String(y.last_published_at||'').localeCompare(String(x.last_published_at||'')))[0]||{};

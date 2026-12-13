@@ -92,16 +92,28 @@ def main():
     handed = []
     log_path = a.rows
     if not log_path:
-        for cand in ('data/upload-log.json', 'empire-app/data/upload-log.json',
+        for cand in ('empire-app/data/uploads-log.jsonl', 'data/uploads-log.jsonl',
+                     'data/upload-log.json', 'empire-app/data/upload-log.json',
                      'data/published-log.json', 'empire-app/data/published-log.json'):
             if os.path.exists(os.path.join(REPO, cand)):
                 log_path = os.path.join(REPO, cand)
                 break
     if log_path and os.path.exists(log_path):
         try:
-            loaded = json.load(io.open(log_path, encoding='utf-8'))
-            if isinstance(loaded, dict):
-                loaded = loaded.get('rows') or loaded.get('uploads') or loaded.get('items') or []
+            if log_path.endswith('.jsonl'):
+                loaded = []
+                for line in io.open(log_path, encoding='utf-8'):
+                    line = line.strip()
+                    if not line:
+                        continue
+                    try:
+                        loaded.append(json.loads(line))
+                    except Exception:
+                        continue
+            else:
+                loaded = json.load(io.open(log_path, encoding='utf-8'))
+                if isinstance(loaded, dict):
+                    loaded = loaded.get('rows') or loaded.get('uploads') or loaded.get('items') or []
             handed = loaded if isinstance(loaded, list) else []
         except Exception:
             handed = []
@@ -140,6 +152,38 @@ def main():
             by_channel[name] = n
     for name, n in per_channel.items():
         by_channel[name] = n
+
+    # a small summary the app can read without parsing the .jsonl: the log's own count and span
+    summary = {
+        'schema': 'empire.uploads-summary/1',
+        'generated_at': time.strftime('%Y-%m-%dT%H:%M:%S+02:00', time.localtime()),
+        'writer': 'empire-app/tools/build_published_ledger.py',
+        'source': 'empire-app/data/uploads-log.jsonl',
+        'total': len(handed) if handed else len(videos),
+        'kinds': {},
+        'oldest': None,
+        'newest': None,
+        'today': 0,
+        'note_ar': ('عدد الرفعات المسجّلة في سجل خط الإنتاج. ده نشاط مش جرد: الجرد الكلي بيتقرا من '
+                    'YouTube API في channel-stats.json.'),
+    }
+    _dates = []
+    for vid, v in videos.items():
+        at = (v or {}).get('published_at') or ''
+        if at[:4].isdigit():
+            _dates.append(at)
+        k = (v or {}).get('kind') or 'unknown'
+        summary['kinds'][k] = summary['kinds'].get(k, 0) + 1
+    if _dates:
+        _dates.sort()
+        summary['oldest'] = _dates[0][:10]
+        summary['newest'] = _dates[-1]
+        _today = time.strftime('%Y-%m-%d', time.localtime())
+        summary['today'] = sum(1 for d in _dates if d[:10] == _today)
+    _sum_path = os.path.join(REPO, 'data', 'uploads-summary.json')
+    with io.open(_sum_path, 'w', encoding='utf-8') as f:
+        json.dump(summary, f, ensure_ascii=False, indent=1)
+        f.write('\n')
 
     doc = {
         'schema': prev.get('schema') or 'empire.published/1',
