@@ -338,5 +338,17 @@ fetch("https://one-world.m-salah3003.workers.dev/pv?s="+s+"&p="+encodeURICompone
     // The timestamp keeps the browser from serving the ping out of cache.
     var url = 'https://abacus.jasoncameron.dev/hit/oneworld-evo/' + key + '?t=' + Date.now();
     new Image().src = url;
+    // Where it came from, when the browser says. A bare count cannot tell a reader from a crawler from
+    // an agent's own check, and on 13 Dec twenty-five opens appeared with no way to name the source.
+    // The second key is the same page with its referrer host: pv-mozakra--ref-direct, --ref-google, ...
+    try {
+      var ref = 'direct';
+      if (document.referrer) {
+        var h = new URL(document.referrer).hostname.replace(/^www\./, '');
+        if (h && h !== location.hostname) ref = h.replace(/[^A-Za-z0-9]+/g, '-').slice(0, 40);
+      }
+      var rurl = 'https://abacus.jasoncameron.dev/hit/oneworld-evo/' + key + '--ref-' + ref + '?t=' + Date.now();
+      new Image().src = rurl;
+    } catch (e) {}
   } catch (e) {}
 })();
