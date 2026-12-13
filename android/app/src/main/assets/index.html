@@ -540,6 +540,7 @@ function updLine(){
   if(st==='cur')return 'إنت على آخر نسخة ('+esc(String(_upd.ver||VERSION))+')'+(at?' · فحص '+esc(at):'');
   if(st==='off')return 'مش قادر أفحص التحديث (مفيش اتصال)'+(at?' · فحص '+esc(at):'');
   if(st==='missing')return 'ملف التحديث مش موجود على السيرفر'+(at?' · فحص '+esc(at):'');
+  if(st==='none')return 'ملف التحديث بيقول مفيش نسخة معلنة'+(at?' · فحص '+esc(at):'');
   if(st==='fail'||st==='bad'||st==='auth')return 'فحص التحديث فشل'+(at?' · فحص '+esc(at):'');
   return 'النسخة '+esc(VERSION)+(at?(' · آخر فحص '+esc(at)+' — تعذر'):' — بفحص التحديث…');
 }
@@ -8587,7 +8588,7 @@ async function checkUpd(force){
       const sha=String(j.sha256||j.sha||j.hash||'').trim().toLowerCase();
       const size=Number(j.size||j.bytes||j.length||0)||0;
       const stamp=String(j.stamp||'').trim();
-      if(!ver&&!code){_upd=force?{state:'bad'}:{state:'silent'};}
+      if(!ver&&!code){const st=String(j.status||'').toLowerCase();_upd=force?{state:st==='unavailable'?'none':'bad',at:Date.now()}:{state:'silent'};}
       else{const same=!!stamp&&stamp===BUILD_STAMP;
         const newer=same?false:((code&&VCODE)?code>VCODE:vcmp(ver,VERSION)>0);
         _upd=newer?{state:'new',ver:ver||('#'+code),stamp,url,sha,size,src:p,at:Date.now(),notes:String(j.notes||'')}:{state:'cur',ver:ver||('#'+code),stamp,src:p,at:Date.now()};}
@@ -8624,6 +8625,7 @@ function updNote(){const e=$('#upds');if(!e)return;const s=_upd.state;
     s==='missing'?'ملف التحديث غير موجود على السيرفر: '+updPath()+' (404) - لا يعني أنك على آخر نسخة':
     s==='auth'?'السيرفر رفض قراءة ملف التحديث (401) - سجّل الدخول أولا':
     s==='off'?'تعذر الوصول للسيرفر لفحص التحديث':
+    s==='none'?'ملف التحديث على السيرفر بيقول مفيش نسخة معلنة (ده مش فشل في الفحص)':
     s==='bad'?'الملف موجود لكنه بلا رقم إصدار - لا يمكن المقارنة':
     s==='fail'?('تعذر فحص التحديث (كود '+_upd.code+')'):
     s==='silent'?'لا يوجد رد من ملف التحديث الآن - التطبيق شغال كما هو':'لم يُفحص بعد';}
@@ -10227,6 +10229,19 @@ function monState(a){
   if(s==='read'||s==='zero') return {t:'WATCHED',ar:'متابع',c:'var(--ok)'};
   return {t:'NOT_WATCHED',ar:'مش متابع',c:'var(--mut)'};
 }
+/* 13 Dec: أسماء الحسابات مش في الفيد العام — الملف بيتقدم على Pages وأي حد عنده اللينك يقراه.
+   الخريطة دي جوّه الـAPK: id → اسم المنصة أو القناة، مفيش مبالغ ولا توكنات. واللي مش في الخريطة
+   بيتقال عنه «حساب بدون اسم»، لأن رقم زي «حساب 025» بيدّعي إنه معرّف وهو مش معرّف. */
+var MON_NAMES={};
+var MON_PLAT={adsense:'أدسنس',youtube:'يوتيوب',affiliate:'أفلييت',blogger:'بلوجر',facebook:'فيسبوك',telegram:'تيليجرام',wordpress:'ووردبريس',bluesky:'بلوسكاي'};
+function monName(a){
+  var id=String((a&&a.id)||'');
+  if(MON_NAMES[id])return MON_NAMES[id];
+  var nm=String((a&&a.name)||'').trim();
+  if(nm&&!/^حساب\s*[0-9٠-٩]+$/.test(nm))return nm;
+  var p=MON_PLAT[String((a&&a.platform)||'').toLowerCase()];
+  return p?('حساب '+p+' بدون اسم'):'حساب بدون اسم';
+}
 function monValue(a){
   var b=a&&a.balance;
   if(b&&b.value!==null&&b.value!==undefined&&b.value!==''){
@@ -10250,21 +10265,30 @@ async function monCard(){
   var head='';
   if(shown.length){
     head='<div class="card" style="border:2px solid var(--ok)"><b style="color:var(--ok);font-size:15px">رصيد ظهر — يحتاج منك قرار</b>'+
-      shown.map(function(a){var v=monValue(a);return '<div style="margin-top:8px;font-size:15px;font-weight:800">'+esc(a.name||a.platform||'')+' — <bdi dir="ltr">'+esc(String(v.v))+' '+esc(v.cur)+'</bdi></div>'+
+      shown.map(function(a){var v=monValue(a);return '<div style="margin-top:8px;font-size:15px;font-weight:800">'+esc(monName(a))+' — <bdi dir="ltr">'+esc(String(v.v))+' '+esc(v.cur)+'</bdi></div>'+
         '<div class="mut" style="font-size:11.5px">'+esc(v.kind||'')+' · اقرأ '+esc(v.at?eaDT(v.at):'—')+' · المصدر '+esc(v.src||'—')+'</div>'+
         '<div class="mut" style="font-size:11.5px">سحب لمصر: مش متأكد · الشرط: بيتقري من المصدر مش من هنا</div>';}).join('')+'</div>';
   }
   var body=rows.map(function(a){
     var st=monState(a), v=monValue(a);
-    var val = v.has ? ('<bdi dir="ltr" style="font-weight:700">'+esc(String(v.v))+' '+esc(v.cur)+'</bdi>') : '<span class="mut">تعذّرت القراءة</span>';
+    /* 13 Dec: «تعذّرت القراءة» كانت بتتطبع لمجرد إن مفيش رقم، فالصف كان يقول «مقروء من المنصة»
+       و«تعذّرت القراءة» في نفس السطر. الحالة الحالية هي اللي تحكم: قراءة نجحت ومفيش فيها رقم
+       مش فشل. الفشل حالة تانية خالص. */
+    /* صفر مقروء من المصدر رقم، مش «مفيش رقم». الفيد العام مش بيحمل مبالغ ولا عملات، فاللي
+       بيوصل هنا من صف حالته zero هو صفر حقيقي اتقرأ، وبيتعرض صفر من غير عملة مخترعة. */
+    var isZero=String((a&&a.state)||'').toLowerCase()==='zero';
+    var val = v.has ? ('<bdi dir="ltr" style="font-weight:700">'+esc(String(v.v))+' '+esc(v.cur)+'</bdi>')
+      : (isZero ? '<bdi dir="ltr" style="font-weight:700">0</bdi> <span class="mut">— صفر مقروء من المنصة</span>'
+      : (st.t==='WATCHED' ? '<span class="mut">مقروء — مفيش رقم متاح دلوقتي</span>'
+      : (st.t==='BLOCKED' ? '<span class="mut">الحساب موقوف</span>' : '<span class="mut">مفيش قراءة لسه</span>')));
     return '<div style="padding:8px 0;border-bottom:1px solid var(--line)">'+
-      '<div class="row"><b style="flex:1;font-size:13px">'+esc(a.name||a.platform||'')+'</b><span class="chip" style="color:'+st.c+';border-color:'+st.c+'">'+esc(st.ar)+'</span></div>'+
+      '<div class="row"><b style="flex:1;font-size:13px">'+esc(monName(a))+'</b><span class="chip" style="color:'+st.c+';border-color:'+st.c+'">'+esc(st.ar)+'</span></div>'+
       '<div style="margin-top:3px;font-size:13px">'+val+'</div>'+
       '<div class="mut" style="font-size:11px;margin-top:2px">'+esc(a.stateText||'')+(a.read_at?' · اقرأ '+esc(hAge(a.read_at)):'')+(a.site?' · <bdi dir="ltr">'+esc(a.site)+'</bdi>':'')+'</div>'+
       '</div>';
   }).join('');
   return head+'<div class="card"><b>الفلوس — صف لكل حساب</b>'+
-    '<div class="mut" style="margin-top:4px;font-size:11.5px;line-height:1.8">مفيش مجموع هنا: الحسابات بعملات ومقاييس مختلفة، وجمعها بيدّي رقم غلط. القراءة الفاشلة بتفضل «تعذّرت القراءة» مش صفر. الملف ده اتقرأ '+esc(j.generated_at?hAge(j.generated_at):'—')+'.</div>'+
+    '<div class="mut" style="margin-top:4px;font-size:11.5px;line-height:1.8">مفيش مجموع هنا: الحسابات بعملات ومقاييس مختلفة، وجمعها بيدّي رقم غلط. تلات حالات مختلفة ومش بتتقال بنفس الكلام: <b>مقروء وفيه رقم</b> · <b>مقروء ومفيش رقم</b> · <b>مفيش قراءة لسه</b>. مفيش واحدة منهم صفر. الملف ده اتقرأ '+esc(j.generated_at?hAge(j.generated_at):'—')+'.</div>'+
     '<div style="margin-top:8px">'+body+'</div></div>';
 }
 (function(){
