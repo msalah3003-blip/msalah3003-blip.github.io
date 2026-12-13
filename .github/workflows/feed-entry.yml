@@ -70,8 +70,11 @@ jobs:
           python3 empire-app/tools/append_construction_feed.py --from-issue ${{ inputs.issue || github.event.issue.number }}
           git add empire-app/data/construction/feed.json
           if git diff --cached --quiet; then
-            echo "::error::after rebuilding, the entry is already on main. Nothing to publish."
-            exit 1
+            # Two runs for the same issue in the same second: one publishes, the other finds it done.
+            # That is the work being complete, not a failure. A red run for it teaches everyone to
+            # ignore red, and then a real failure walks past unread. Red stays for what needs a human.
+            echo "::notice::the entry is already on main - another run published it. Nothing to do."
+            exit 0
           fi
           git commit -m "construction feed: entry from issue #${{ inputs.issue || github.event.issue.number }} (rebuilt)"
           if git push; then echo "pushed after rebuild"; exit 0; fi
