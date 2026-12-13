@@ -30,8 +30,9 @@ Every workflow gates on its own freshness check for every event type, not only f
 - `gapscan.yml`: "Throttle against the last recorded run", reading the last `at` in
   `empire-app/data/gap-runs.json` and skipping under 55 minutes. No event-type exception.
 - `refresh-counts.yml`: "Decide whether this run is needed", reading `.github/counts/last-run.txt` and
-  skipping under 50 minutes. No event-type exception; the marker is written only by a run that actually
-  recomputed the figures, so a skipped run cannot make the next one look recent.
+  skipping under 50 minutes. The only exception is `workflow_dispatch`, because a dispatch is a person
+  asking. The marker is written only by a run that actually recomputed the figures, so a skipped run
+  cannot make the next one look recent.
 - `trends.yml`: the `gate` job reads `data/trends/latest.json` on `main` and holds a push back inside a
   30-minute window. A dispatch always runs, and a schedule would always run, because both are a person or
   a clock asking rather than a commit arriving.

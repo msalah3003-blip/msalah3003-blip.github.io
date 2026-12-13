@@ -41,9 +41,14 @@ jobs:
       - name: Decide whether this run is needed
         id: gate
         run: |
-          # No event-type exception. A scheduled fire here lands hours late or not at all, and one that
-          # lands twenty minutes after a push run would recompute the same figures twice and publish the
-          # second as if it were news. The same throttle decides for every event; see .github/CLOCKS.md.
+          # A dispatch is a person asking, so it runs. Everything else, a push or a scheduled fire that
+          # lands hours late, passes the same throttle: one landing twenty minutes after a push run would
+          # recompute the same figures twice and publish the second as if it were news. See .github/CLOCKS.md.
+          if [ "${{ github.event_name }}" = "workflow_dispatch" ]; then
+            echo "a dispatch is a person asking, so this run happens"
+            echo "run=yes" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
           missing=no
           for f in index.html en/index.html; do
             if [ -f "$f" ] && ! grep -q 'count:videos' "$f"; then missing=yes; fi
