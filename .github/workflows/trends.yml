@@ -43,6 +43,13 @@ on:
   # The daily desk pass is still CLOSED ON PURPOSE. The desk list was verified at 2026-12-12T23:46:30Z and
   # trends-build.sh refuses a desk list older than 48 hours, so that refusal arms 2026-12-15T23:46Z: this
   # must be opened, or deliberately decided against, before then.
+  #   # THE DESK CLOCK, AND WHY THIS CRON IS NOT THE ANSWER. Scheduled delivery in this repo runs at about
+  #   # four percent, so a daily cron would refresh the list a few times a month at best. The desk pass now
+  #   # runs inside the hourly job as a conditional step: if desks.json is older than 24 hours the job
+  #   # refreshes it before it builds. That rides the push trigger and the hourly run, so the trap cannot
+  #   # spring, because the thing that would spring it is checked every hour by the run that would be
+  #   # stopped by it. The build refuses on a list older than 48 hours; the refreshes on 2026-12-12T23:46Z
+  #   # and 2026-12-13T00:36:37Z both came from manual dispatches, which is the pattern this replaces.
   #   - cron: "23 3 * * *"
   workflow_dispatch: {}
 
@@ -108,6 +115,56 @@ jobs:
     steps:
       - name: Checkout the hub
         uses: actions/checkout@v4
+
+      # The desk list is the gate's evidence, so it is refreshed by the run that depends on it rather
+      # than by a separate schedule that four-percent delivery would rarely fire. Older than 24 hours:
+      # run the pass, commit it, and carry on with the fresh local copy whether or not the push lands.
+      - name: Refresh the desk list if it is older than 24 hours
+        run: |
+          # A durable artifact that fails to land must not be a warning only: the annotation scrolls away
+          # and the step summary is what a person reads the morning after.
+          fail_note() {  # $1 level, $2 title, $3 detail, $4 raw output
+            echo "::$1::$3"
+            if [ -n "${GITHUB_STEP_SUMMARY:-}" ]; then
+              {
+                echo "### $2"
+                echo ""
+                echo "$3"
+                if [ -n "${4:-}" ]; then echo ""; echo '```'; printf '%s\n' "$4" | head -5; echo '```'; fi
+              } >> "$GITHUB_STEP_SUMMARY"
+            fi
+          }
+          STALE=$(python3 - <<'PY'
+          import json, datetime
+          d = json.load(open("empire-app/tools/desks.json"))
+          ts = d.get("verified_at")
+          t = datetime.datetime.fromisoformat(str(ts).replace("Z", "+00:00"))
+          age = (datetime.datetime.now(datetime.timezone.utc) - t).total_seconds() / 3600.0
+          print("desk list verified_at=%s age=%.1f h (refresh threshold 24)" % (ts, age))
+          print("stale" if age > 24 else "fresh")
+          PY
+          )
+          echo "$STALE"
+          if [ "$(echo "$STALE" | tail -1)" != "stale" ]; then echo "desk list is fresh, no pass"; exit 0; fi
+          python3 empire-app/tools/verify-desks.py empire-app/tools/desks.json
+          git config user.name "one-world publisher"
+          git config user.email "publisher@users.noreply.github.com"
+          git add empire-app/tools/desks.json
+          if git diff --cached --quiet; then echo "desk list unchanged by the pass"; exit 0; fi
+          if ! git commit -m "trends: desk list verified $(date -u +%Y-%m-%dT%H:%MZ)"; then
+            fail_note error "Desk list commit failed" "desk list commit failed: $(git status --porcelain | head -3)" ""
+            exit 1
+          fi
+          if push_out=$(git push 2>&1); then
+            echo "$push_out"
+            git fetch -q origin main
+            if [ "$(git rev-parse HEAD)" != "$(git rev-parse origin/main)" ]; then
+              echo "::error::desk push reported success but HEAD is not origin/main"; exit 1
+            fi
+            echo "desk list refreshed and pushed"
+          else
+            fail_note warning "Desk list refreshed locally but NOT pushed" "desk list refreshed locally but not pushed: $push_out (this run uses the fresh copy)" "$push_out"
+          fi
 
       - name: Checkout the engine
         uses: actions/checkout@v4
@@ -207,51 +264,3 @@ jobs:
           fi
           echo "::error::push rejected twice; artifacts built but not committed. Run is red on purpose."
           exit 1
-
-  verify-desks:
-    runs-on: ubuntu-latest
-    timeout-minutes: 15
-    concurrency:
-      group: trends-writes
-      cancel-in-progress: false
-    # daily only: the hourly run reads desks, this pass keeps the list honest by reading all of it
-    if: github.event_name == 'workflow_dispatch' || github.event.schedule == '23 3 * * *'
-    steps:
-      - name: Checkout the hub
-        uses: actions/checkout@v4
-
-      - name: Verify every entry in the desk list and write it back
-        run: python3 empire-app/tools/verify-desks.py empire-app/tools/desks.json
-
-      - name: Commit the list
-        run: |
-          set -x
-          git config user.name "one-world publisher"
-          git config user.email "publisher@users.noreply.github.com"
-          git add empire-app/tools/desks.json
-          if git diff --cached --quiet; then echo "desk list unchanged"; exit 0; fi
-          git commit -m "trends: desk list verified $(date -u +%Y-%m-%dT%H:%MZ)" || exit 1
-          if push_out=$(git push 2>&1); then
-            echo "$push_out"
-            git fetch -q origin main
-            if [ "$(git rev-parse HEAD)" != "$(git rev-parse origin/main)" ]; then
-              echo "::error::desk list push reported success but HEAD is not origin/main"; exit 1
-            fi
-            echo "pushed and verified"; exit 0
-          fi
-          echo "::warning::desk list push rejected: $push_out"
-          # same rule: this file is generated by a pass, so rebuild rather than merge
-          git fetch origin main && git reset --hard origin/main
-          python3 empire-app/tools/verify-desks.py empire-app/tools/desks.json
-          git add empire-app/tools/desks.json
-          git diff --cached --quiet && { echo "desk list unchanged after rebuild"; exit 0; }
-          git commit -m "trends: desk list verified $(date -u +%Y-%m-%dT%H:%MZ) (rebuilt)" || exit 1
-          if push_out=$(git push 2>&1); then
-            echo "$push_out"
-            git fetch -q origin main
-            if [ "$(git rev-parse HEAD)" != "$(git rev-parse origin/main)" ]; then
-              echo "::error::desk list push after rebuild reported success but HEAD is not origin/main"; exit 1
-            fi
-            echo "pushed and verified after rebuild"; exit 0
-          fi
-          echo "::error::desk list built but not committed: $push_out"; exit 1
