@@ -37,6 +37,10 @@ jobs:
     timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
+        with:
+          # the ops log reads `git log -1 -- <path>` for every served file; depth 1 would answer
+          # every path with the tip commit and paint the whole log green
+          fetch-depth: 0
 
       # The feed is the throttle: if it was rebuilt less than 25 minutes ago, this push is not the
       # clock. Measured, not assumed - the same shape as gapscan's gate.

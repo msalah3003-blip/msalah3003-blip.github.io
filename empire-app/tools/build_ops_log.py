@@ -97,6 +97,12 @@ def read_git():
     rc, out = run(['git', 'rev-parse', '--is-inside-work-tree'])
     if rc != 0 or 'true' not in out:
         return None, 'مفيش مستودع git مقروء من %s' % REPO
+    rc2, sh = run(['git', 'rev-parse', '--is-shallow-repository'])
+    if rc2 == 0 and sh.strip() == 'true':
+        # depth-1 history answers every path with the tip commit, so every file would look new.
+        # Refusing the source is the only honest answer; fetch-depth: 0 in the workflow fixes it.
+        return None, ('المستودع shallow (depth 1)، فـgit log بيرجّع نفس الكوميت لكل مسار وكل الملفات '
+                      'تبان جديدة. المصدر ده مش مقيس لحد ما الـcheckout يجيب التاريخ كامل')
     return True, None
 
 
@@ -200,8 +206,10 @@ def main():
                 row['last_commit_at'] = c['at']
                 row['last_commit_sha'] = c['sha']
                 try:
-                    t = time.mktime(time.strptime(c['at'][:19], '%Y-%m-%dT%H:%M:%S'))
-                    row['age_hours'] = round((time.time() - t) / 3600.0, 1)
+                    import datetime as _dt
+                    t = _dt.datetime.fromisoformat(c['at'])
+                    now = _dt.datetime.now(t.tzinfo or _dt.timezone.utc)
+                    row['age_hours'] = round((now - t).total_seconds() / 3600.0, 1)
                 except Exception:  # noqa: BLE001
                     row['age_hours'] = None
         if rel in OPTIONAL:
