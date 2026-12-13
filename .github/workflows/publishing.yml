@@ -67,6 +67,7 @@ jobs:
           python3 tools/build_production_line.py
           python3 tools/build_articles_ledger.py
           python3 empire-app/tools/build_quality_gate.py
+          GITHUB_TOKEN="${{ secrets.GITHUB_TOKEN }}" python3 empire-app/tools/build_ops_log.py || true
 
       - name: Commit and push
         if: steps.gate.outputs.run == 'yes'
@@ -74,7 +75,7 @@ jobs:
           set -x
           git config user.name "one-world publisher"
           git config user.email "publisher@users.noreply.github.com"
-          git add data/posts/today.json data/posts/feed.json data/production-line.json empire-app/data/articles.json empire-app/data/quality-gate.json || { echo "::error::git add failed: $(git status --porcelain | head -5)"; exit 1; }
+          git add data/posts/today.json data/posts/feed.json data/production-line.json empire-app/data/articles.json empire-app/data/quality-gate.json empire-app/data/ops-log.json || { echo "::error::git add failed: $(git status --porcelain | head -5)"; exit 1; }
           if git diff --cached --quiet; then echo "nothing changed"; exit 0; fi
           git commit -m "publishing: rebuild the line's records $(date -u +%Y-%m-%dT%H:%MZ)" || { echo "::error::git commit failed"; exit 1; }
           if push_out=$(git push 2>&1); then
@@ -93,7 +94,8 @@ jobs:
           python3 tools/build_production_line.py
           python3 tools/build_articles_ledger.py
           python3 empire-app/tools/build_quality_gate.py
-          git add data/posts/today.json data/posts/feed.json data/production-line.json empire-app/data/articles.json empire-app/data/quality-gate.json
+          GITHUB_TOKEN="${{ secrets.GITHUB_TOKEN }}" python3 empire-app/tools/build_ops_log.py || true
+          git add data/posts/today.json data/posts/feed.json data/production-line.json empire-app/data/articles.json empire-app/data/quality-gate.json empire-app/data/ops-log.json
           git diff --cached --quiet && { echo "nothing changed after rebuild"; exit 0; }
           git commit -m "publishing: rebuild the line's records $(date -u +%Y-%m-%dT%H:%MZ) (rebuilt)" || exit 1
           if push_out=$(git push 2>&1); then
@@ -105,3 +107,21 @@ jobs:
             echo "pushed and verified after rebuild"; exit 0
           fi
           echo "::error::push rejected twice; records built but not committed: $push_out"; exit 1
+
+      # The ops log is the check behind the ops-log screen: a served file nobody owns, or a file the
+      # app asks for that serves nothing, turns this run red. It runs last on purpose, so the hour's
+      # records are published before the run reports the defect.
+      - name: Ops log must be green
+        run: |
+          python3 - <<'PY'
+          import json, sys
+          d = json.load(open('empire-app/data/ops-log.json', encoding='utf-8'))
+          c = d.get('counts') or {}
+          print('ops-log counts: %s' % c)
+          bad = (c.get('no_writer') or 0) + (c.get('missing') or 0)
+          if bad:
+              for r in d.get('rows') or []:
+                  if r.get('state') in ('no_writer', 'missing'):
+                      print('::error::%s -> %s' % (r.get('file'), r.get('reason_ar')))
+              sys.exit(1)
+          PY

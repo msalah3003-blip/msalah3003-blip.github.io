@@ -8119,12 +8119,37 @@ VIEWS.sys=async()=>{
   SYS={d:{},s:{}};
   let h='<div class="card mut" style="line-height:1.9">18 نظام، كل صف بيقرا ملفه هو لوحده. الصف بيظهر أول ما مصدره يوصل، وصف واحد فاشل مبيوقفش الباقي. مفيش رقم متخمّن: لو الدليل ما يكفيش، الحالة «غير مؤكد».</div>';
   h+='<div class="card"><div class="row" style="gap:8px"><b style="flex:1">قراءة المصادر</b><button class="btn ghost" style="padding:6px 10px;font-size:12px;flex:none" onclick="sysReload()">تحديث</button></div><div class="mut" style="margin-top:6px;font-size:12px;line-height:1.8">كل قراءة بتكسر كاش الصفحات برقم وقت جديد، وكل ملف بيتقرا لوحده.</div></div>';
+  h+='<div class="card"><div class="row" style="gap:8px"><b style="flex:1;font-size:13px">سجل العمليات</b><button class="btn ghost" style="padding:6px 10px;font-size:12px;flex:none" onclick="go(&quot;ops&quot;)">افتح</button></div><div class="mut" style="margin-top:6px;font-size:12px;line-height:1.8">مين بيكتب كل ملف بتقراه الشاشات، وآخر مرة كتبه — من git والـworkflow runs وجدول WRITERS.md.</div></div>';
   h+='<div class="card" id="sysHdr"><div class="mut">بيبدأ القراءة…</div></div>';
   SYS_ROWS.forEach(r=>{h+='<div class="card" id="sysr-'+r.n+'"><div class="row" style="gap:8px"><b style="flex:1;font-size:14px">'+r.n+'. '+esc(r.t)+'</b><span class="chip">بيقرا…</span></div></div>';});
   setTimeout(()=>sysLoad(),60);
   return h+'<div style="height:90px"></div>';
 };
 
+/* 13 ديسمبر: سجل العمليات — كل ملف بتقراه الشاشات، مين بيكتبه، وآخر مرة كتبه امتى.
+   المصدر ملف واحد بيبنيه empire-app/tools/build_ops_log.py من git + الـworkflow runs + WRITERS.md.
+   الشاشة مش بتحسب حاجة بنفسها: بتعرض حالات الملف زي ما الكاتب كتبها، واللي مصدره مش مقروء بيبان «مش مقيس». */
+const OPS_ST={ok:['سليم','c-ok'],stale:['متأخر','c-warn'],no_writer:['بلا كاتب','c-bad'],missing:['مش منشور','c-bad'],not_measured:['مش مقيس','c-warn']};
+VIEWS.ops=async()=>{
+  let res;try{res=await pubOnce(sysBust(SYS_BASE+'empire-app/data/ops-log.json'),9000);}catch(e){return '<div class="card" style="border-color:var(--warn)"><b style="color:var(--warn)">سجل العمليات مش مقروء</b><div class="mut" style="margin-top:6px;line-height:1.9">الطلب فشل: '+esc(String(e&&e.message||e))+'</div></div>';}
+  const d=res&&res.data;
+  if(!d||!Array.isArray(d.rows))return '<div class="card" style="border-color:var(--warn)"><b style="color:var(--warn)">مفيش ملف</b><div class="mut" style="margin-top:6px;line-height:1.9">الشاشة بتقرا empire-app/data/ops-log.json ومفيش رد صالح منه. مفيش أرقام بديلة، ومش هنخترع واحدة.</div></div>';
+  const rows=d.rows,c=d.counts||{},src=d.sources||{};
+  const chip=(k,txt)=>{const v=OPS_ST[k]||[k,''];return '<span class="chip '+v[1]+'">'+esc(txt||v[0])+'</span>';};
+  let h='<div class="card mut" style="line-height:1.9">كل ملف بتقراه الشاشات، ومين بيكتبه، وآخر مرة كتبه. الحمرة على حاجتين مختلفتين: ملف مالوش كاتب مسؤول، أو ملف الشاشة بتطلبه ومفيش ملف منشور عليه. المصدر git والـworkflow runs وجدول WRITERS.md، واللي منهم مش مقروء بيبان «مش مقيس».</div>';
+  h+='<div class="card"><div class="row" style="gap:8px;flex-wrap:wrap"><b style="flex:1">الحصيلة</b>'+chip('ok',(c.ok||0)+' سليم')+chip('stale',(c.stale||0)+' متأخر')+chip('no_writer',(c.no_writer||0)+' بلا كاتب')+chip('missing',(c.missing||0)+' مش منشور')+(c.not_measured?chip('not_measured',c.not_measured+' مش مقيس'):'')+'</div>';
+  h+='<div class="mut" style="margin-top:8px;font-size:12px;line-height:1.8">آخر بناء للسجل: '+esc(String(d.generated_at||''))+'</div></div>';
+  h+='<div class="card"><b style="font-size:13px">حالة المصادر</b>'+Object.keys(src).map(function(k){return '<div class="row" style="margin-top:6px;gap:8px"><span class="mut" style="flex:1;font-size:12px">'+esc(k)+'</span><span class="chip '+(src[k].state==='ok'?'c-ok':'c-warn')+'">'+esc(src[k].state==='ok'?'مقروء':'مش مقيس')+'</span></div><div class="mut" style="font-size:11px;line-height:1.7">'+esc(String(src[k].detail_ar||''))+'</div>';}).join('')+'</div>';
+  h+=rows.map(function(r){
+    const st=OPS_ST[r.state]||[r.state,''];
+    const col=(r.state==='ok')?'':('--'+(r.state==='stale'||r.state==='not_measured'?'warn':'bad'));
+    const w=r.writer?'<div class="mut" style="font-size:12px;line-height:1.8">الكاتب: '+esc(String(r.writer))+'</div>':'<div class="mut" style="font-size:12px;line-height:1.8;color:var(--warn)">مفيش كاتب مسؤول في الجدول</div>';
+    const t=r.last_commit_at?'<div class="mut" style="font-size:11px;line-height:1.8">آخر كتابة: '+esc(String(r.last_commit_at).replace('T',' ').slice(0,16))+(r.last_commit_sha?' · '+esc(r.last_commit_sha):'')+(r.window_hours?' · النافذة '+r.window_hours+' ساعة':'')+'</div>':'';
+    return '<div class="card" style="'+(col?('border-color:var('+col+')'):'')+'"><div class="row" style="gap:8px;align-items:center"><b style="flex:1;font-size:13px;overflow-wrap:anywhere" dir="ltr">'+esc(String(r.file))+'</b><span class="chip '+st[1]+'">'+esc(st[0])+'</span></div>'+w+t+'<div class="mut" style="margin-top:6px;font-size:12px;line-height:1.8">'+esc(String(r.reason_ar||''))+'</div></div>';
+  }).join('');
+  h+='<div class="card mut" style="line-height:1.9;font-size:12px">'+esc(String(d.rule_ar||''))+'</div>';
+  return h+'<div style="height:90px"></div>';
+};
 VIEWS.pw=async()=>{
   let _ds={};try{_ds=JSON.parse(Android.devState());}catch(e){}
   if(_ds.enrolled)return await pwCached(_ds);
