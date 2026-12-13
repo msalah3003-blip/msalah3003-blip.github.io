@@ -20,7 +20,13 @@ STYLE = ('padding:10px 16px;font:14px/1.6 system-ui,sans-serif;text-align:center
 NOT_YET_AR = '<span style="color:#5a6b70">النسخة الإنجليزية لسه مش موجودة</span>'
 NOT_YET_EN = '<span style="color:#5a6b70">النسخة العربية لسه مش موجودة</span>'
 SKIP_NAMES = ('404.html',)
-SKIP_DIRS = ('.git', '.github', 'node_modules', '.jekyll-cache')
+# The guard walks the pages the site serves, not every .html file that happens to
+# sit in the repository. A tree listed here holds files that are not routes a
+# browser is sent to: android/ is the app's own screens, loaded inside the app's
+# WebView from the APK, so a search-engine tag on them means nothing to a crawler
+# and editing them touches an app build. Anything else that is genuinely a page
+# belongs in the walk, and a generated page that is served belongs in SKIP_FILE.
+SKIP_DIRS = ('.git', '.github', 'node_modules', '.jekyll-cache', 'android')
 
 SKIP_FILE = '.github/lang-guard-skip.txt'
 GENERATED_MARK = '<meta name="ow-generated"'
