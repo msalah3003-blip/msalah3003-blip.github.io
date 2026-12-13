@@ -2437,19 +2437,18 @@ AFTER.mn=AFTER.ea;
 /* ===== 2.3.0: حالة الإعلانات — موقوفة، بلا دخل مقدَّر ===== */
 /* ===== 2.6.256: الإعلانات من حساب AdSense نفسه — قراءة على الجهاز، مفيش مفتاح في الباندل ===== */
 const ADS_SCOPE='https://www.googleapis.com/auth/adsense.readonly';
+const ADS_START_URL='https://oneworld-pub.m-salah3003.workers.dev/oauth/adsense/start';
 function adsScopes(){return GMAIL_SCOPE+' '+ADS_SCOPE;}
 function adsHasScope(){const o=gmStore();return !!(o&&String(o.scope||'').indexOf('adsense.readonly')>=0);}
 window.adsStart=function(){
+  /* 13 ديسمبر: الزرار كان بيفتح جوجل من التطبيق مباشرة بـclient_id بتاع الأندرويد وredirect من نوع
+     custom scheme، وجوجل بترفض: invalid_request — «Custom URI scheme is not enabled for your
+     Android client» — وكمان كان بيطلب gmail.readonly مع أدسنس، وهو scope مقيّد.
+     المسار الشغّال موجود في الـWorker: ويب-كلينت + redirect https + adsense.readonly لوحده.
+     الزرار بقى يفتحه هو، والتطبيق مش بيفتح جوجل بنفسه تاني. */
   try{
-    const v=Android.oauthRand(48), ch=Android.oauthChallenge(v), st=Android.oauthRand(16);
-    if(!v||!ch){window.__adsNote='التطبيق مش راضي يولّد قيم PKCE. حدّث التطبيق لأحدث بناء.';go('ea');return;}
-    localStorage.setItem('gm_verifier',v);localStorage.setItem('gm_state',st);
-    const q=[['client_id',GMAIL_CID],['redirect_uri',gmRedir()],['response_type','code'],
-      ['scope',adsScopes()],['code_challenge',ch],['code_challenge_method','S256'],
-      ['state',st],['access_type','offline'],['prompt','consent'],['include_granted_scopes','true']]
-      .map(x=>x[0]+'='+encodeURIComponent(x[1])).join('&');
-    Android.open('https://accounts.google.com/o/oauth2/v2/auth?'+q);
-    window.__adsNote='فتحت موافقة جوجل. اختار حساب أدسنس ووافق على القراءة، وبعدها ارجع للتطبيق.';
+    Android.open(ADS_START_URL);
+    window.__adsNote='فتحت صفحة الموافقة على قراءة أدسنس. وافق من الحساب اللي عليه AdSense، وبعدها ارجع للتطبيق.';
     go('ea');
   }catch(e){window.__adsNote='مش قادر أفتح المتصفح: '+e;go('ea');}
 };
