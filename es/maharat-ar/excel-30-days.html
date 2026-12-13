@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="es" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Un plan de 30 días para aprender Excel desde cero</title>
+<meta name="description" content="Un plan práctico de 30 días para Excel: cuatro semanas, ejercicios diarios de 45 minutos, las fórmulas que importan, tablas dinámicas y un proyecto real de análisis de gastos.">
+<link rel="canonical" href="https://msalah3003-blip.github.io/es/maharat-ar/excel-30-days.html">
+<link rel="alternate" hreflang="ar" href="https://msalah3003-blip.github.io/maharat-ar/excel-30-days.html">
+<link rel="alternate" hreflang="en" href="https://msalah3003-blip.github.io/en/maharat-ar/excel-30-days.html">
+<link rel="alternate" hreflang="es" href="https://msalah3003-blip.github.io/es/maharat-ar/excel-30-days.html">
+<link rel="alternate" hreflang="x-default" href="https://msalah3003-blip.github.io/maharat-ar/excel-30-days.html">
+<style>
+body{font-family:system-ui,"Segoe UI",Tahoma,sans-serif;line-height:1.8;max-width:760px;margin:0 auto;padding:24px;color:#1a1a1a;background:#fff}
+h1{font-size:1.9rem;line-height:1.35}h2{font-size:1.25rem;margin-top:2rem}
+a{color:#0b5cad}small{color:#666}
+table{border-collapse:collapse;width:100%;margin:1rem 0}td,th{border:1px solid #ddd;padding:6px 8px;text-align:left}
+code{background:#f4f4f4;padding:1px 4px;border-radius:3px;font-size:.92em}
+
+</style>
+</head>
+<body>
+
+<h1>Un plan de 30 días para aprender Excel desde cero</h1>
+<p><small>45 minutos al día, seis días por semana, y un resultado al final del mes: un solo libro con un análisis real que puedes explicar en voz alta.</small></p>
+
+<p>El método que falla: ver un curso de dos horas, sentir que lo entendiste, olvidarlo todo en una semana porque nunca escribiste una fórmula. El método que funciona: cada día aprendes una cosa pequeña y la usas en la misma sesión con datos que ya tienes.</p>
+
+<h2>Semana 1: la celda y la referencia</h2>
+<ul>
+<li><strong>Día 1:</strong> la diferencia entre <code>A1</code>, <code>$A$1</code> y <code>A$1</code>. Ejercicio: una columna con 10 precios y una segunda que añade 14% de impuesto con una referencia absoluta.</li>
+<li><strong>Día 2:</strong> formato condicional: colorea toda celda mayor que el promedio.</li>
+<li><strong>Día 3:</strong> validación de datos: una lista desplegable de cinco opciones en una columna de estado.</li>
+<li><strong>Día 4:</strong> inmovilizar paneles, texto en columnas, quitar duplicados.</li>
+<li><strong>Día 5:</strong> errores: <code>#N/A</code>, <code>#REF!</code>, <code>#DIV/0!</code> — qué los causa y cómo se corrigen.</li>
+<li><strong>Día 6:</strong> reconstruye los días 1 a 5 en un archivo nuevo sin mirar.</li>
+</ul>
+
+<h2>Semana 2: las fórmulas que hacen el trabajo</h2>
+<table>
+<tr><th>Fórmula</th><th>Qué hace</th><th>Ejemplo</th></tr>
+<tr><td><code>SUMIFS</code></td><td>Suma con dos o más condiciones</td><td>Ventas de la sucursal de Alejandría en marzo</td></tr>
+<tr><td><code>COUNTIFS</code></td><td>Cuenta con dos condiciones</td><td>Facturas vencidas hace más de 30 días</td></tr>
+<tr><td><code>IF</code> / <code>IFS</code></td><td>Una decisión condicional</td><td>Importe por encima del límite pasa a "requiere aprobación"</td></tr>
+<tr><td><code>XLOOKUP</code></td><td>Trae un valor de otra tabla</td><td>Nombre del cliente a partir del número de factura</td></tr>
+<tr><td><code>TEXT</code></td><td>Convierte un número en texto formateado</td><td>Combinar una fecha en un título</td></tr>
+</table>
+<p>Regla de la semana: no copies fórmulas. Escribe cada una al menos una vez. Copiar te dice que existe; escribir te dice cómo se usa.</p>
+
+<h2>Semana 3: tablas y análisis</h2>
+<ul>
+<li><strong>Días 1 y 2:</strong> convierte los datos en tabla (<code>Ctrl+T</code>) para que las fórmulas crezcan con las filas nuevas.</li>
+<li><strong>Días 3 y 4:</strong> tablas dinámicas: ventas por mes y por sucursal, luego por cliente. Es la semana más importante del plan.</li>
+<li><strong>Día 5:</strong> segmentaciones conectadas a más de una tabla dinámica.</li>
+<li><strong>Día 6:</strong> Power Query: importa un CSV, límpialo (quita una columna, corrige un tipo) y actualiza después de añadir filas.</li>
+</ul>
+
+<h2>Semana 4: un proyecto real</h2>
+<p>Tres meses de gastos, tres archivos, cada uno con fecha, categoría, importe y forma de pago.</p>
+<ol>
+<li>Combínalos con Power Query.</li>
+<li>Añade una columna de mes a partir de la fecha.</li>
+<li>Tabla dinámica: importe total por mes y por categoría.</li>
+<li>Calcula la proporción de cada categoría sobre el total, ordenada de mayor a menor.</li>
+<li>Una celda arriba con la categoría mayor, usando <code>INDEX</code>+<code>MATCH</code> o <code>XLOOKUP</code>.</li>
+<li>Escribe cinco líneas debajo explicando los números: qué subió, qué bajó y qué decisión se deduce.</li>
+</ol>
+<p>Ese último paso separa un archivo de números de un informe. Si no puedes explicar una cifra en una frase, todavía no es tuya.</p>
+
+<h2>Errores que te cuestan el mes</h2>
+<ul>
+<li><strong>Celdas combinadas:</strong> rompen el orden, el filtro y las tablas dinámicas.</li>
+<li><strong>Números guardados como texto:</strong> un triángulo verde y sumas que dan cero.</li>
+<li><strong>Referencias olvidadas:</strong> arrastraste una fórmula y las referencias se movieron. Fija la celda con <code>$</code>.</li>
+<li><strong>Depender del color:</strong> marcar filas por color en lugar de una columna de estado rompe el análisis.</li>
+</ul>
+
+<h2>Cómo sabes que lo aprendiste</h2>
+<p>Si alguien abre tu archivo y pregunta por qué una categoría es mayor que la anterior, y respondes en 30 segundos con los datos del archivo, lo aprendiste. Si tienes que abrir el archivo y buscar, necesitas otra semana.</p>
+<h2>Sitios hermanos</h2>
+<ul>
+<li><a href="https://msalah3003-blip.github.io/es/maharat-ar/">Habilidades</a></li>
+<li><a href="https://msalah3003-blip.github.io/es/ai-amali-ar/">IA en el trabajo</a></li>
+<li><a href="https://msalah3003-blip.github.io/en/">All sites and channels</a></li>
+</ul>
+
+</body>
+</html>

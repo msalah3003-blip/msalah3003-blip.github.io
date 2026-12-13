@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="es" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Escribir una instrucción que devuelva un resultado comprobable</title>
+<meta name="description" content="Cinco partes en cada instrucción: rol, entrada, límites, forma de salida y comprobación, más las señales de que un resultado merece duda.">
+<link rel="canonical" href="https://msalah3003-blip.github.io/es/ai-amali-ar/writing-a-prompt.html">
+<link rel="alternate" hreflang="ar" href="https://msalah3003-blip.github.io/ai-amali-ar/writing-a-prompt.html">
+<link rel="alternate" hreflang="en" href="https://msalah3003-blip.github.io/en/ai-amali-ar/writing-a-prompt.html">
+<link rel="alternate" hreflang="es" href="https://msalah3003-blip.github.io/es/ai-amali-ar/writing-a-prompt.html">
+<link rel="alternate" hreflang="x-default" href="https://msalah3003-blip.github.io/ai-amali-ar/writing-a-prompt.html">
+<style>
+body{font-family:system-ui,"Segoe UI",Tahoma,sans-serif;line-height:1.8;max-width:760px;margin:0 auto;padding:24px;color:#1a1a1a;background:#fff}
+h1{font-size:1.9rem;line-height:1.35}h2{font-size:1.25rem;margin-top:2rem}
+a{color:#0b5cad}small{color:#666}
+table{border-collapse:collapse;width:100%;margin:1rem 0}td,th{border:1px solid #ddd;padding:6px 8px;text-align:left}
+code{background:#f4f4f4;padding:1px 4px;border-radius:3px;font-size:.92em}
+
+</style>
+</head>
+<body>
+
+<h1>Escribir una instrucción que devuelva un resultado comprobable</h1>
+<p><small>La diferencia entre una instrucción que devuelve texto pulido y una que devuelve trabajo utilizable es que defines la forma, los límites y la comprobación antes de escribirla.</small></p>
+
+<h2>Cinco partes en cada instrucción</h2>
+<table>
+<tr><th>Parte</th><th>Ejemplo</th></tr>
+<tr><td>Rol</td><td>"Eres revisor de mediciones en una obra"</td></tr>
+<tr><td>Entrada</td><td>"Voy a pegar 20 filas: partida, unidad, cantidad, precio"</td></tr>
+<tr><td>Límites</td><td>"No calcules nada que no esté en la tabla; una celda vacía queda vacía, no cero"</td></tr>
+<tr><td>Forma de salida</td><td>"Una tabla con las mismas columnas más dos: total y nota"</td></tr>
+<tr><td>Comprobación</td><td>"Termina con el total de cada columna para compararlo con mi calculadora"</td></tr>
+</table>
+<p>La última parte lo cambia todo. Cuando pides un total, ya tienes una forma de verificar: calcularlo tú. Sin ese paso no hay manera de saber si el resultado es correcto salvo releerlo todo.</p>
+
+<h2>Pídele que diga "no estoy seguro"</h2>
+<p>Añade: "Si algo de la entrada no está claro, pregunta antes de empezar; no adivines". Los modelos tienden a rellenar huecos y seguir. Una instrucción con esa línea devuelve preguntas primero, y eso es una ganancia, no una interrupción.</p>
+
+<h2>Pide la fuente de cada afirmación</h2>
+<p>Cuando la salida se basa en un texto que tú aportaste, exige: "Junto a cada inferencia, indica el párrafo o la página de donde sale". Así revisas tres inferencias en lugar de todo el texto. Una inferencia sin número vino de fuera de tu entrada, y esa es la advertencia más importante de todo el flujo.</p>
+
+<h2>Divide la tarea grande</h2>
+<p>"Resume este contrato" es débil. "Extrae cada cláusula que contenga un importe, con su número y la cifra" es fuerte. Una tarea estrecha se verifica fácil y sus errores se ven.</p>
+
+<h2>Tres señales de que el resultado merece duda</h2>
+<ul>
+<li><strong>Una cifra que no está en la entrada:</strong> revísala de inmediato. Los modelos rellenan huecos con números plausibles.</li>
+<li><strong>Seguridad sobre algo vago:</strong> si la entrada es incompleta y la salida es tajante, hay una suposición escondida.</li>
+<li><strong>Respuesta distinta a la misma pregunta:</strong> si al repetirla cambia, la salida no estaba anclada en la entrada.</li>
+</ul>
+
+<h2>Una regla basta</h2>
+<p>Antes de enviar, pregúntate: "¿Cómo sabré que esto está mal?". Si no encuentras respuesta, la instrucción no está lista, no el modelo.</p>
+<h2>Sitios hermanos</h2>
+<ul>
+<li><a href="https://msalah3003-blip.github.io/es/maharat-ar/">Habilidades</a></li>
+<li><a href="https://msalah3003-blip.github.io/es/ai-amali-ar/">IA en el trabajo</a></li>
+<li><a href="https://msalah3003-blip.github.io/en/">All sites and channels</a></li>
+</ul>
+
+</body>
+</html>
