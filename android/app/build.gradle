@@ -2,8 +2,31 @@ plugins { id 'com.android.application' }
 android {
   namespace 'com.empire.control'
   compileSdk 34
-  defaultConfig { applicationId 'com.empire.control'; minSdk 24; targetSdk 34; versionCode 407; versionName "2.10.10" }
+  defaultConfig { applicationId 'com.empire.control'; minSdk 24; targetSdk 34; versionCode 456; versionName "2.10.59" }
   signingConfigs { rel { storeFile file(System.getenv('KS_FILE') ?: 'none.jks'); storePassword System.getenv('KS_PASS'); keyAlias 'empire'; keyPassword System.getenv('KS_PASS') } }
   buildTypes { release { minifyEnabled false; signingConfig signingConfigs.rel } }
   compileOptions { sourceCompatibility JavaVersion.VERSION_17; targetCompatibility JavaVersion.VERSION_17 }
 }
+
+
+/* 13 Dec: the app carries its data. A build that still names the removed public tree is refused
+   here rather than shipped - a dead link on a screen is worse than a failed build. */
+tasks.register('assertNoPublicData') {
+    doLast {
+        def f = file('src/main/assets/index.html')
+        def bad = f.readLines().findAll { it.contains('msalah3003-blip.github.io/empire-app') }
+        if (!bad.isEmpty()) {
+            throw new GradleException("index.html still names the removed public tree on " + bad.size() + " line(s)")
+        }
+        if (!file('src/main/assets/appdata').isDirectory()) {
+            throw new GradleException("assets/appdata is missing: the app would read nothing")
+        }
+    }
+}
+/* 13 Dec: الإنجازات بتتولد من سجل البناء ومن الأرقام المقروءة، مش مكتوبة بإيد حد. */
+tasks.register('buildAchievements', Exec) {
+    workingDir rootDir
+    commandLine 'python3', 'app/tools/build_achievements.py'
+}
+preBuild.dependsOn 'buildAchievements'
+preBuild.dependsOn 'assertNoPublicData'

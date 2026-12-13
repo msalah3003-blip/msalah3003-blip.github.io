@@ -29,10 +29,6 @@ import org.json.JSONObject;
 
 /** v2.0: native UI assets (design system, fonts bundled) + live /api/ctl through a cookie-aware bridge. */
 public class MainActivity extends Activity {
-  /* The default address of the "remote" profile: used when no stored URL exists for it
-     (profile load, profile switch, and the notifier). A private tunnel address, not routable
-     from the internet; it stays because the app falls back to it at runtime, and removing it
-     would break the remote profile rather than tidy the source. */
   static final String REMOTE_DEFAULT = "http://100.80.199.84:8081";
   private WebView ui, login, lockView, gateView, vaultView;
   private VaultBridge vault;
@@ -47,6 +43,8 @@ public class MainActivity extends Activity {
   private TextView banner;
   private TextView forgot;
   private long pausedAt = 0;
+  /* 2.10.59: when this process started, so the app can measure its own cold start. */
+  static volatile long BOOT0 = 0;
   /* 2.6.29: one unlock covers the app lock and the vault for an hour. */
   static final long UNLOCK_MS = 3600000L;
   long unlockUntil() { try { return prefs == null ? 0 : prefs.getLong("unlock_until", 0); } catch (Throwable t) { return 0; } }
@@ -210,12 +208,25 @@ public class MainActivity extends Activity {
 
   String base() {
     String u = prefs.getString("url_" + profile, profile.equals("remote") ? REMOTE_DEFAULT : "");
-    if (!u.isEmpty() && !u.startsWith("http")) u = "http://" + u;
-    return u.replaceAll("/+$", "");
+    if (!u.isEmpty() && !u.startsWith("http")) u = "https://" + u;
+    u = u.replaceAll("/+$", "");
+    /* 13 Dec (أمان): https بس، أو http على شبكة داخلية (tailnet/لوكال). أي مضيف تاني على http بيترفض
+       بدل ما التوكن يمشي في نص مكشوف. الرفض بيدي عنوان فاضي، فالكول بيفشل بدل ما يسرّب. */
+    try {
+      java.net.URI x = java.net.URI.create(u);
+      String sch = x.getScheme() == null ? "" : x.getScheme().toLowerCase();
+      String h = x.getHost() == null ? "" : x.getHost();
+      if ("https".equals(sch)) return u;
+      boolean inner = h.startsWith("100.") || h.startsWith("10.") || h.startsWith("192.168.")
+          || "localhost".equals(h) || "127.0.0.1".equals(h);
+      if ("http".equals(sch) && inner) return u;
+      return "";
+    } catch (Throwable t) { return ""; }
   }
 
   @Override protected void onCreate(Bundle b) {
     super.onCreate(b);
+    BOOT0 = android.os.SystemClock.elapsedRealtime();
     prefs = getSharedPreferences("empire", MODE_PRIVATE);
     oauthStore = new OAuthStore(this);
     try { if (getIntent() != null && getIntent().getData() != null
@@ -842,6 +853,19 @@ public class MainActivity extends Activity {
     @JavascriptInterface public String appVer() {
       try { return getPackageManager().getPackageInfo(getPackageName(), 0).versionName; } catch (Exception e) { return ""; }
     }
+    /* 2.10.59: the page reports the moment its first screen was on the glass; this returns the whole
+       cold start (process start -> first screen) and keeps it for the diagnostics panel. */
+    @JavascriptInterface public long boot(long pageMs) {
+      try {
+        long ms = android.os.SystemClock.elapsedRealtime() - BOOT0;
+        prefs.edit().putLong("boot_ms", ms).putLong("boot_page", pageMs)
+             .putLong("boot_at", System.currentTimeMillis()).apply();
+        return ms;
+      } catch (Throwable t) { return -1; }
+    }
+    @JavascriptInterface public String bootMs() {
+      try { return prefs.getLong("boot_ms", -1) + "|" + prefs.getLong("boot_at", 0); } catch (Throwable t) { return "-1|0"; }
+    }
     @JavascriptInterface public int appCode() {
       try { android.content.pm.PackageInfo pi = getPackageManager().getPackageInfo(getPackageName(), 0);
         return android.os.Build.VERSION.SDK_INT >= 28 ? (int) pi.getLongVersionCode() : pi.versionCode; } catch (Throwable e) { return 0; }
@@ -1096,7 +1120,7 @@ public class MainActivity extends Activity {
 
     @JavascriptInterface public String setPin(String pin) {
       try {
-        if (pin == null || !pin.matches("\\d{4,8}")) return "bad";
+        if (pin == null || !pin.matches("\\d{6,8}")) return "bad";
         String salt = newSalt(); if (salt.isEmpty()) return "err";
         String h = pinHash(salt, pin); if (h.isEmpty()) return "err";
         prefs.edit().putString("lock_salt", salt).putString("lock_hash", h).putInt("lock_len", pin.length()).putBoolean("lock_on", true).apply();
@@ -1104,11 +1128,36 @@ public class MainActivity extends Activity {
       } catch (Throwable t) { return "err"; }
     }
 
+    /* 13 Dec: توكن الشات لكل جهاز. الـWorker بيرفض /chat و/sig من غيره. */
+    @JavascriptInterface public String chatToken() {
+      try { return prefs.getString("chat_tok", ""); } catch (Throwable t) { return ""; }
+    }
+    @JavascriptInterface public boolean chatRegister(String t) {
+      try {
+        if (t == null || !t.matches("[0-9a-f]{32}")) return false;
+        prefs.edit().putString("chat_tok", t).apply();
+        return true;
+      } catch (Throwable t2) { return false; }
+    }
+
     @JavascriptInterface public boolean checkPin(String pin) {
       try {
         String s = prefs.getString("lock_salt", ""), h = prefs.getString("lock_hash", "");
         if (s.isEmpty() || h.isEmpty() || pin == null) return false;
-        if (!h.equals(pinHash(s, pin))) return false;
+        /* 13 Dec (أمان): ٥ محاولات غلط = قفل ٥ دقايق. قبل كده كان مفيش عدّاد خالص. */
+        long until = prefs.getLong("lock_tries_until", 0);
+        if (until > System.currentTimeMillis()) return false;
+        if (!h.equals(pinHash(s, pin))) {
+          int tries = prefs.getInt("lock_tries", 0) + 1;
+          if (tries >= 5) {
+            prefs.edit().putInt("lock_tries", 0)
+                 .putLong("lock_tries_until", System.currentTimeMillis() + 5 * 60 * 1000L).apply();
+          } else {
+            prefs.edit().putInt("lock_tries", tries).apply();
+          }
+          return false;
+        }
+        prefs.edit().putInt("lock_tries", 0).remove("lock_tries_until").apply();
         unlockUi(); return true;
       } catch (Throwable t) { return false; }
     }
