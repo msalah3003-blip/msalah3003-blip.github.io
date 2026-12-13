@@ -68,11 +68,31 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--out", default="empire-app/data/status.json")
     ap.add_argument("--base", default=BASE)
+    # 13 ديسمبر: empire-app خرج من النشر، فالمسارات المنشورة بقت 404. القراءة بقت من الشجرة على القرص،
+    # ودي بقى المصدر الحقيقي لأن الحزمة بتتبني من الشجرة. بصمة فاضية أسوأ من مفيش بصمة.
+    ap.add_argument("--from-tree", action="store_true")
     args = ap.parse_args()
 
     now = datetime.now(CAIRO)
     lines, errors = {}, {}
     for name, path in LINES:
+        if args.from_tree:
+            try:
+                raw = pathlib.Path(path).read_bytes()
+            except Exception as e:
+                errors[name] = "tree: " + type(e).__name__ + ": " + str(e)[:60]
+                continue
+            if not raw:
+                errors[name] = "tree: ملف فاضي"
+                continue
+            try:
+                data = json.loads(raw.decode("utf-8"))
+            except Exception:
+                errors[name] = "الملف مش JSON (%d bytes)" % len(raw)
+                continue
+            lines[name] = {"url": path, "source": "tree", "bytes": len(raw),
+                           "fp": hashlib.sha256(raw).hexdigest()[:12], "at": stamp_of(data)}
+            continue
         url = args.base.rstrip("/") + "/" + path
         try:
             status, raw = fetch(url + "?_s=" + str(int(now.timestamp())))
@@ -100,8 +120,11 @@ def main():
     out = {
         "schema": "oneworld.status/1",
         "generated_at": now.isoformat(timespec="seconds"),
-        "note_ar": "بصمة آخر نسخة منشورة لكل خط. التطبيق بيقارنها باللي عنده، والاختلاف معناه فيه تحديث.",
-        "base": args.base.rstrip("/") + "/",
+        "note_ar": ("بصمة آخر نسخة من كل خط، مقروءة من الشجرة على القرص (13 ديسمبر: empire-app مش منشور). "
+                    "التطبيق بيقارنها باللي عنده، والاختلاف معناه فيه تحديث." if args.from_tree else
+                    "بصمة آخر نسخة منشورة لكل خط. التطبيق بيقارنها باللي عنده، والاختلاف معناه فيه تحديث."),
+        "base": "tree" if args.from_tree else args.base.rstrip("/") + "/",
+        "source": "tree" if args.from_tree else "pages",
         "lines": lines,
     }
     if errors:

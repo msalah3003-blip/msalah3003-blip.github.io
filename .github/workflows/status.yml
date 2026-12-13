@@ -36,19 +36,16 @@ jobs:
         with:
           fetch-depth: 0
 
-      # Pages serves a build a minute or two behind the commit that triggered this run. A fingerprint
-      # taken too early records the previous bytes as if they were the new ones, and then the app
-      # never fires for that publish. So: give the deploy time, then retry the whole read until every
-      # line is reachable, and fail loudly rather than write a half-read status.
-      - name: Wait for the deploy to catch up
-        run: sleep 90
-
-      - name: Build status.json from what Pages serves
+      # 13 December: empire-app is no longer published (pages.yml excludes it), so every path this
+      # job used to fetch now 404s. The package is built from the tree, so the tree is the source the
+      # fingerprint must describe. Reading Pages here would write an empty fingerprint, and an empty
+      # fingerprint looks like a measurement.
+      - name: Build status.json from the tree
         run: |
           set -o pipefail
           for i in 1 2 3 4 5; do
             echo "--- attempt $i"
-            if python3 empire-app/tools/build_status.py --out empire-app/data/status.json; then
+            if python3 empire-app/tools/build_status.py --from-tree --out empire-app/data/status.json; then
               break
             fi
             sleep 60
@@ -57,9 +54,9 @@ jobs:
           import json, sys
           d = json.load(open("empire-app/data/status.json", encoding="utf-8"))
           print("lines:", len(d.get("lines", {})), "errors:", d.get("errors", {}))
-          # A line that 404s because it was never published is a fact about that line, not a failure
-          # of this job. A status file with no lines at all is a failure: it would tell the app
-          # nothing and hide every change.
+          # A line missing from the tree is a fact about that line, not a failure of this job. A
+          # status file with no lines at all is a failure: it would tell the app nothing and hide
+          # every change.
           if not d.get("lines"):
               sys.exit("status.json carries no lines")
           PY
