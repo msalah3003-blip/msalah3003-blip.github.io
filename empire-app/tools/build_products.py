@@ -29,11 +29,26 @@ VILLA = [
     ("العرض التقديمي — pptx", "VILLA-DECK_r7_6007319f_2026-12-13.pptx"),
 ]
 
+GUMROAD = [
+    ("خطاب استقالة", "https://salahstar865.gumroad.com/l/khetab-estikala"),
+    ("شكوى رسمية", "https://salahstar865.gumroad.com/l/shakwa-rasmiya"),
+    ("حزمة ١٤ نموذج", "https://salahstar865.gumroad.com/l/namazij-14"),
+]
+
 FILES = [
     ("الموسوعة — ٣٥ مجلد", "https://files.instinct.com/csqhusnp31wc"),
     ("سجل الأطلس — ٢٠٥ منصة", "https://files.instinct.com/gijer1e96s9b"),
     ("ملف المشروع", "https://files.instinct.com/6o5zehw7hwmw"),
 ]
+
+
+import re
+
+
+def price_of(raw):
+    """The price as the page shows it. A price nobody read is not a price."""
+    m = re.search(r"\$([0-9]+\.[0-9]{2})", raw.decode("utf-8", "replace"))
+    return ("$" + m.group(1)) if m else ""
 
 
 def head(url):
@@ -75,7 +90,26 @@ def main():
         "state_ar": "عدّت الأوديت المستقل، والحزمة متسقة على بصمة 6007319f. r7 اتأرشف ومابيتعرضش.",
         "links": links,
     }
+    gum = []
+    for title, url in GUMROAD:
+        try:
+            req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0"})
+            with urllib.request.urlopen(req, timeout=25) as r:
+                raw, st = r.read(), r.status
+        except Exception as e:
+            missing.append({"t": title, "u": url, "why": "HTTP 0 " + str(e)[:40]})
+            continue
+        if st != 200:
+            missing.append({"t": title, "u": url, "why": "HTTP %s" % st})
+            continue
+        price = price_of(raw)
+        gum.append({"t": title + (" · " + price if price else ""), "u": url})
     items = [villa]
+    if gum:
+        items.append({"id": "gumroad", "title": "منتجات Gumroad",
+                      "sub": "بتتفتح على صفحة المنتج وتتدفع من هناك",
+                      "state_ar": "السعر مكتوب زي ما صفحة المنتج عرضته وقت البناء.",
+                      "links": gum})
     if files:
         items.append({"id": "files", "title": "ملفات المشروع", "sub": "بتفتح من جوه التطبيق", "links": files})
 
