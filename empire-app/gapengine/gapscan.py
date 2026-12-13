@@ -317,7 +317,14 @@ def standing_orders():
         return {"count": None, "path": "empire-app/data/standing-orders.md",
                 "why_ar": "ملف الأوامر الدائمة مش موجود، فمفيش قاعدة مقروءة."}
     heads = [ln.strip("# ").strip() for ln in text.splitlines() if ln.startswith("## ")]
-    return {"count": len(heads), "titles_ar": heads,
+    scope = None
+    if "```json" in text:
+        try:
+            raw = text.split("```json", 1)[1].split("```", 1)[0]
+            scope = json.loads(raw)
+        except ValueError:
+            scope = None
+    return {"count": len(heads), "titles_ar": heads, "publishing_scope": scope,
             "path": "empire-app/data/standing-orders.md",
             "what_ar": "القواعد اللي بتحكم الشغل، بنصها ومصدرها، في الملف ده. أي دورة بتقراها من الملف مش من الذاكرة."}
 
@@ -881,6 +888,14 @@ def main():
     out = {
         "schema": "empire.gaps/1",
         "generated_at": iso(started),
+        "headline": {
+            "counter_wired": (site.get("counter_pages") or {}).get("wired"),
+            "counter_checked": (site.get("counter_pages") or {}).get("checked"),
+            "counter_coverage_pct": (site.get("counter_pages") or {}).get("pct"),
+            "gaps_open": len(open_gaps),
+            "fixes_recorded_24h": ledger.get("count_24h"),
+            "what_ar": "الرقمين اللي لازم يتقروا مع بعض وفي أول سطر: اللي ناقص، واللي اتصلح في 24 ساعة. واحد لوحده بيبان كأن المنظومة واقفة.",
+        },
         "how_ar": "القراءة من الموقع المنشور نفسه (robots + الخرايط + كل صفحة) ومن ملفات البيانات المنشورة، ومقارنتها بطلبات محمد في gapengine/asks.json. مفيش تقديرات.",
         "state": {
             "site": site,
@@ -908,14 +923,6 @@ def main():
         "standing_orders": standing_orders(),
         "constraints": CONSTRAINTS,
         "asks_total": len(asks.get("asks", [])),
-        "headline": {
-            "counter_wired": (site.get("counter_pages") or {}).get("wired"),
-            "counter_checked": (site.get("counter_pages") or {}).get("checked"),
-            "counter_coverage_pct": (site.get("counter_pages") or {}).get("pct"),
-            "gaps_open": len(open_gaps),
-            "fixes_recorded_24h": ledger.get("count_24h"),
-            "what_ar": "الرقمين اللي لازم يتقروا مع بعض: اللي ناقص، واللي اتصلح في 24 ساعة. واحد لوحده بيبان كأن المنظومة واقفة.",
-        },
         "fixes": ledger,
         "gap_count": len(gaps),
         "by_class": {},
