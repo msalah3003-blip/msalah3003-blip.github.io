@@ -41,10 +41,9 @@ jobs:
       - name: Decide whether this run is needed
         id: gate
         run: |
-          if [ "${{ github.event_name }}" != "push" ]; then
-            echo "run=yes" >> "$GITHUB_OUTPUT"
-            exit 0
-          fi
+          # No event-type exception. A scheduled fire here lands hours late or not at all, and one that
+          # lands twenty minutes after a push run would recompute the same figures twice and publish the
+          # second as if it were news. The same throttle decides for every event; see .github/CLOCKS.md.
           missing=no
           for f in index.html en/index.html; do
             if [ -f "$f" ] && ! grep -q 'count:videos' "$f"; then missing=yes; fi

@@ -17,6 +17,8 @@ name: gap scan
 #   2. a throttle measured against the last recorded run, not assumed.
 #   3. concurrency: one scan at a time.
 on:
+  # The repository's clock policy, and the measured delivery rate behind this line, is in
+  # .github/CLOCKS.md. The push trigger below is the clock; this cron is a lottery ticket.
   schedule:
     - cron: "7 */3 * * *"   # kept as a lottery ticket, not as a promise
   push:

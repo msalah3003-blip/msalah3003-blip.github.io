@@ -50,6 +50,11 @@ on:
   #   # spring, because the thing that would spring it is checked every hour by the run that would be
   #   # stopped by it. The build refuses on a list older than 48 hours; the refreshes on 2026-12-12T23:46Z
   #   # and 2026-12-13T00:36:37Z both came from manual dispatches, which is the pattern this replaces.
+  #   #
+  #   # The deadline arithmetic, so nobody has to redo it: the desk step refreshes at 24 hours, the build
+  #   # refuses at 48, and the external alarm fires when the feed passes next_expected_by, which is the feed
+  #   # stamp plus 120 minutes. A push stall therefore announces itself within two hours and leaves about
+  #   # 46 hours before the 48-hour refusal can arm. Clock policy for the whole repository: .github/CLOCKS.md.
   #   - cron: "23 3 * * *"
   workflow_dispatch: {}
 
