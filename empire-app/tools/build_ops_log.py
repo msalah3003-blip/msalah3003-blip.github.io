@@ -43,6 +43,12 @@ WINDOWS = {
 }
 DEFAULT_WINDOW = 24
 
+# Paths the screens ask for but do not need: a second URL tried only when the first fails, or a
+# state file whose absence the screen already handles in words. They are not records and are not
+# red. Every entry here is a decision written down, not a silence.
+OPTIONAL = {}  # empty on purpose: the four entries that lived here were wrong paths in the
+               # screens, fixed on 13 December, not records that needed writing
+
 
 def now_iso():
     return time.strftime('%Y-%m-%dT%H:%M:%S+02:00', time.localtime())
@@ -170,7 +176,7 @@ def main():
                 for key, val in writers.items():
                     if '…' in key:
                         pre, suf = key.split('…', 1)
-                        if rel.startswith(pre) and rel.endswith(suf):
+                        if pre in rel and rel.endswith(suf):
                             writer = val
                             break
         kind = 'authored' if (writer and 'بإيد' in writer) else 'generated'
@@ -196,7 +202,10 @@ def main():
                     row['age_hours'] = round((time.time() - t) / 3600.0, 1)
                 except Exception:  # noqa: BLE001
                     row['age_hours'] = None
-        if not os.path.exists(os.path.join(REPO, rel)):
+        if rel in OPTIONAL:
+            row['state'] = 'optional'
+            row['reason_ar'] = OPTIONAL[rel]
+        elif not os.path.exists(os.path.join(REPO, rel)):
             row['state'] = 'missing'
             row['reason_ar'] = 'الشاشة بتطلب المسار ده ومفيش ملف منشور عليه، فالرقم اللي بتعرضه مش من ملف'
         elif not writer:
@@ -234,10 +243,10 @@ def main():
                 # named in the table but the path does not resolve from the repo root
                 add_row(name)
 
-    counts = {'ok': 0, 'stale': 0, 'no_writer': 0, 'missing': 0, 'not_measured': 0}
+    counts = {'ok': 0, 'stale': 0, 'no_writer': 0, 'missing': 0, 'not_measured': 0, 'optional': 0}
     for r in rows:
         counts[r['state']] = counts.get(r['state'], 0) + 1
-    rows.sort(key=lambda r: ({'no_writer': 0, 'missing': 1, 'stale': 2, 'not_measured': 3, 'ok': 4}.get(r['state'], 5),
+    rows.sort(key=lambda r: ({'no_writer': 0, 'missing': 1, 'stale': 2, 'not_measured': 3, 'optional': 4, 'ok': 5}.get(r['state'], 6),
                              r['file']))
 
     doc = {
@@ -268,9 +277,9 @@ def main():
     if a.json:
         print(json.dumps(doc, ensure_ascii=False, indent=1))
     else:
-        print('ops-log: %s | ok %d, stale %d, no_writer %d, missing %d, not_measured %d -> %s'
+        print('ops-log: %s | ok %d, stale %d, no_writer %d, missing %d, not_measured %d, optional %d -> %s'
               % (doc['state'], counts['ok'], counts['stale'], counts['no_writer'],
-                 counts['missing'], counts['not_measured'], a.out))
+                 counts['missing'], counts['not_measured'], counts['optional'], a.out))
         for r in rows:
             if r['state'] != 'ok':
                 print('  %-11s %-52s %s' % (r['state'], r['file'][:52], r['reason_ar'][:90]))

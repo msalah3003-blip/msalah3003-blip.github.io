@@ -2527,7 +2527,7 @@ const EA_BASE=VIEWS.ea;VIEWS.ea=async()=>{window.__eaSummary='';window.__eaNote=
 AFTER.ea=()=>{try{adsPaint();}catch(e){}};
 /* ===== 2.6.10: الطابور — كل حساب في صف واحد: اسمه، منصته، كيف يعمل، ما هو التالي ومتى، وآخر ما نُشر.
    القراءة من السيرفر أولا ثم الملف المنشور. الموعد لا يظهر إلا ومعه وقت قراءته، والصف الصامت يقول إنه صامت. */
-const Q_FILE='https://msalah3003-blip.github.io/empire-app/data/queue-96d876d33df4a5694f901ea85c172fdf.json';
+const Q_FILE='https://msalah3003-blip.github.io/empire-app/data/q-96d876d33df4a5694f901ea85c172fdf/queue-blogs.json';
 /* 2.6.10: كل خط يكتب ملفه وحده، فلا يطمس خط آخر. الشاشة تجلب الملفات التي توجد وتدمجها في الذاكرة،
    ثم ترجع إلى اللقطة الموحدة إن لم يصل أي منها. */
 const Q_DIR='https://msalah3003-blip.github.io/empire-app/data/q-96d876d33df4a5694f901ea85c172fdf/';
@@ -3247,7 +3247,7 @@ function pFeedMiss(err,key){
 /* 2.6.51: محرك الترند — قراءة حية من تغذية المحرك. لا نسخة محفوظة ولا أرقام بديلة. */
 /* 10 Dec: المحرك نقل تغذيته. الملف القديم بقى إشعار تقاعد، والتغذية الحقيقية تحت /data/trends/. */
 const TREND_URL='https://msalah3003-blip.github.io/data/trends/latest.json';
-const TREND_PROD='https://msalah3003-blip.github.io/data/trends/production.json';
+const TREND_PROD='https://msalah3003-blip.github.io/empire-app/data/trends/production.json';
 const TR_NA='غير متاح';
 /* كود المدونة بيتحول لاسم من مصدره: جدول القنوات في التطبيق، وإلا وسم title بتاع الموقع نفسه.
    لو الموقع مش موجود أو بلا عنوان، بيفضل «مدونة: <الكود>» — مفيش اسم مخترع. */
@@ -8129,7 +8129,7 @@ VIEWS.sys=async()=>{
 /* 13 ديسمبر: سجل العمليات — كل ملف بتقراه الشاشات، مين بيكتبه، وآخر مرة كتبه امتى.
    المصدر ملف واحد بيبنيه empire-app/tools/build_ops_log.py من git + الـworkflow runs + WRITERS.md.
    الشاشة مش بتحسب حاجة بنفسها: بتعرض حالات الملف زي ما الكاتب كتبها، واللي مصدره مش مقروء بيبان «مش مقيس». */
-const OPS_ST={ok:['سليم','c-ok'],stale:['متأخر','c-warn'],no_writer:['بلا كاتب','c-bad'],missing:['مش منشور','c-bad'],not_measured:['مش مقيس','c-warn']};
+const OPS_ST={ok:['سليم','c-ok'],stale:['متأخر','c-warn'],no_writer:['بلا كاتب','c-bad'],missing:['مش منشور','c-bad'],not_measured:['مش مقيس','c-warn'],optional:['احتياطي','']};
 VIEWS.ops=async()=>{
   let res;try{res=await pubOnce(sysBust(SYS_BASE+'empire-app/data/ops-log.json'),9000);}catch(e){return '<div class="card" style="border-color:var(--warn)"><b style="color:var(--warn)">سجل العمليات مش مقروء</b><div class="mut" style="margin-top:6px;line-height:1.9">الطلب فشل: '+esc(String(e&&e.message||e))+'</div></div>';}
   const d=res&&res.data;
@@ -8137,14 +8137,21 @@ VIEWS.ops=async()=>{
   const rows=d.rows,c=d.counts||{},src=d.sources||{};
   const chip=(k,txt)=>{const v=OPS_ST[k]||[k,''];return '<span class="chip '+v[1]+'">'+esc(txt||v[0])+'</span>';};
   let h='<div class="card mut" style="line-height:1.9">كل ملف بتقراه الشاشات، ومين بيكتبه، وآخر مرة كتبه. الحمرة على حاجتين مختلفتين: ملف مالوش كاتب مسؤول، أو ملف الشاشة بتطلبه ومفيش ملف منشور عليه. المصدر git والـworkflow runs وجدول WRITERS.md، واللي منهم مش مقروء بيبان «مش مقيس».</div>';
-  h+='<div class="card"><div class="row" style="gap:8px;flex-wrap:wrap"><b style="flex:1">الحصيلة</b>'+chip('ok',(c.ok||0)+' سليم')+chip('stale',(c.stale||0)+' متأخر')+chip('no_writer',(c.no_writer||0)+' بلا كاتب')+chip('missing',(c.missing||0)+' مش منشور')+(c.not_measured?chip('not_measured',c.not_measured+' مش مقيس'):'')+'</div>';
+  h+='<div class="card"><div class="row" style="gap:8px;flex-wrap:wrap"><b style="flex:1">الحصيلة</b>'+chip('ok',(c.ok||0)+' سليم')+chip('stale',(c.stale||0)+' متأخر')+chip('no_writer',(c.no_writer||0)+' بلا كاتب')+chip('missing',(c.missing||0)+' مش منشور')+(c.not_measured?chip('not_measured',c.not_measured+' مش مقيس'):'')+(c.optional?chip('optional',c.optional+' احتياطي'):'')+'</div>';
   h+='<div class="mut" style="margin-top:8px;font-size:12px;line-height:1.8">آخر بناء للسجل: '+esc(String(d.generated_at||''))+'</div></div>';
   h+='<div class="card"><b style="font-size:13px">حالة المصادر</b>'+Object.keys(src).map(function(k){return '<div class="row" style="margin-top:6px;gap:8px"><span class="mut" style="flex:1;font-size:12px">'+esc(k)+'</span><span class="chip '+(src[k].state==='ok'?'c-ok':'c-warn')+'">'+esc(src[k].state==='ok'?'مقروء':'مش مقيس')+'</span></div><div class="mut" style="font-size:11px;line-height:1.7">'+esc(String(src[k].detail_ar||''))+'</div>';}).join('')+'</div>';
   h+=rows.map(function(r){
+    /* كل نص في الكارت بيتولّد من نفس الحقل اللي ولّد الشارة واللون: r.state.
+       النص الثابت اللي بيتحط في كل الحالات بيكدب الشارة، فمفيش نص ثابت هنا. */
     const st=OPS_ST[r.state]||[r.state,''];
     const col=(r.state==='ok')?'':('--'+(r.state==='stale'||r.state==='not_measured'?'warn':'bad'));
-    const w=r.writer?'<div class="mut" style="font-size:12px;line-height:1.8">الكاتب: '+esc(String(r.writer))+'</div>':'<div class="mut" style="font-size:12px;line-height:1.8;color:var(--warn)">مفيش كاتب مسؤول في الجدول</div>';
-    const t=r.last_commit_at?'<div class="mut" style="font-size:11px;line-height:1.8">آخر كتابة: '+esc(String(r.last_commit_at).replace('T',' ').slice(0,16))+(r.last_commit_sha?' · '+esc(r.last_commit_sha):'')+(r.window_hours?' · النافذة '+r.window_hours+' ساعة':'')+'</div>':'';
+    let w='';
+    if(r.state==='no_writer')w='<div class="mut" style="font-size:12px;line-height:1.8;color:var(--bad)">مفيش صف للملف ده في WRITERS.md، فمحدش مسؤول عنه</div>';
+    else if(r.state==='missing')w='<div class="mut" style="font-size:12px;line-height:1.8;color:var(--bad)">الشاشة بتطلب المسار ده ومفيش ملف منشور عليه</div>';
+    else if(r.state==='optional')w='<div class="mut" style="font-size:12px;line-height:1.8">مش سجل: مسار احتياطي أو ملف حالة، والشاشة بتشتغل من غيره</div>';
+    else if(r.writer)w='<div class="mut" style="font-size:12px;line-height:1.8">الكاتب: '+esc(String(r.writer))+'</div>';
+    else w='<div class="mut" style="font-size:12px;line-height:1.8">الكاتب مش مذكور في السجل</div>';
+    const t=r.last_commit_at?'<div class="mut" style="font-size:11px;line-height:1.8">آخر كتابة: '+esc(String(r.last_commit_at).replace('T',' ').slice(0,16))+(r.last_commit_sha?' · '+esc(r.last_commit_sha):'')+(r.window_hours?' · النافذة '+r.window_hours+' ساعة':'')+'</div>':(r.state==='missing'?'<div class="mut" style="font-size:11px;line-height:1.8">مفيش كوميت على مسار مش موجود</div>':'');
     return '<div class="card" style="'+(col?('border-color:var('+col+')'):'')+'"><div class="row" style="gap:8px;align-items:center"><b style="flex:1;font-size:13px;overflow-wrap:anywhere" dir="ltr">'+esc(String(r.file))+'</b><span class="chip '+st[1]+'">'+esc(st[0])+'</span></div>'+w+t+'<div class="mut" style="margin-top:6px;font-size:12px;line-height:1.8">'+esc(String(r.reason_ar||''))+'</div></div>';
   }).join('');
   h+='<div class="card mut" style="line-height:1.9;font-size:12px">'+esc(String(d.rule_ar||''))+'</div>';
@@ -9314,8 +9321,8 @@ VIEWS.num=async()=>{
 /* 2.6.125 «منظومة البحث»: كل موضوع من فيد محرك الترند، وكل رقم معاه أساسه ووقت قراءته.
    اللي المحرك ما قاسهوش بيظهر «غير متاح» بسبب المحرك نفسه، مش صفر. */
 const TREND_FEED='https://msalah3003-blip.github.io/data/trends/latest.json';
-const EXTRA_FEEDS={demand:['https://msalah3003-blip.github.io/data/trends/demand_list.json','https://msalah3003-blip.github.io/trend-engine/demand_list.json'],
-                   audience:['https://msalah3003-blip.github.io/data/trends/audience_map.json','https://msalah3003-blip.github.io/trend-engine/audience_map.json']};
+const EXTRA_FEEDS={demand:['https://msalah3003-blip.github.io/data/trends/demand_list.json'],
+                   audience:['https://msalah3003-blip.github.io/data/trends/audience_map.json']};
 TITLE.dmd='منظومة البحث';/* 2.6.134: مكان واحد بس — الشاشة بتتفتح من كارت جوه «الأقسام»، وشيلنا مدخلها من «المزيد» عشان مفيش نسختين. */
 function trC(it,k){return (it&&it.components&&it.components[k])?it.components[k]:null;}
 function trV(it,k){const c=trC(it,k);return c?numN(c.score):null;}
@@ -9511,7 +9518,7 @@ const TC_URLS={
   audience:'https://msalah3003-blip.github.io/data/trends/audience_map.json',
   line:'https://msalah3003-blip.github.io/data/production-line.json',
   products:'https://msalah3003-blip.github.io/empire-app/data/products.json',
-  products_fallback:'https://msalah3003-blip.github.io/empire-app/data/product-trends.json'};
+  products_fallback:''};
 const TC_FLD={business:'أعمال',health:'صحة',politics:'سياسة',space:'فضاء',science:'علوم',ai:'ذكاء اصطناعي',cars:'سيارات',education:'تعليم',sports:'رياضة',sport:'رياضة',tech:'تقنية',entertainment:'ترفيه',economy:'اقتصاد',money:'أموال',food:'أكل',history:'تاريخ',religion:'دين',kids:'أطفال',travel:'سفر',home:'منزل',environment:'بيئة',culture:'ثقافة',mystery:'غموض',animals:'حيوانات',animal:'حيوانات',psychology:'نفس'};
 /* الاتجاه: المحرك بيقول unknown في كل الصفوف، فممنوع سهم صاعد أو نازل. المؤشر من direction_score. */
 const TC_PAT={unknown:'مش معروف',flat:'ثابت',steady:'ثابت',rising:'صاعد',up:'صاعد',falling:'نازل',down:'نازل',spike:'قفزة',spiky:'قفزة'};
@@ -10081,7 +10088,7 @@ window.vzOpenLink=function(i){var m=lgMap();if(!m||!m.entries||!m.entries[i])ret
   try{openSite(L.url);}catch(x){toast('تعذر فتح اللينك');}};
 /* 2.6.193: ملف حالات الحسابات من خط الحسابات (empire-app/data/accounts-state.json).
    الملف فيه حالة الجلسة ووجود الباسورد — مش فيه أي باسورد ولا توكن. لو الملف مش منشور، الشاشة بتقول غير متاح بسببها. */
-const VZ_STATE_URL='https://msalah3003-blip.github.io/empire-app/f/5ff76c8ac0e01bc44da6570841859bb1/s.json';
+const VZ_STATE_URL='https://msalah3003-blip.github.io/empire-app/f/5ff76c8ac0e01bc44da6570841859bb1/p.json';
 function vzStat(x){
   var s=String((x&&x.session)||'unknown').toLowerCase();
   if(s==='active')return {k:'on',cls:'c-ok',txt:(x&&x.has_vault_password===true?'شغال · باسورد في الخزنة':'شغال · بدون باسورد محفوظ')};

@@ -14,6 +14,7 @@
 | `property-publications.json` | **خط التطبيق** (قراءة فيدات بلوجر العامة كل ساعة) | التطبيق |
 | `channels-registry.json` | **خط التطبيق** (فحص حياة القنوات كل ساعة) | التطبيق |
 | `numbers-history.json` | **خط التطبيق** (لقطة واحدة كل يوم بتوقيت القاهرة، من `channel-stats.json`) | التطبيق |
+| `empire-app/data/trends/production.json` | **خط المحتوى** (`empire-app/tools/trend-app.py`) — ملف الإنتاج الكامل للتريندات | التطبيق |
 | `data/published.json` · `data/trends/latest.json` · `data/trends/demand_list.json` · `data/trends/audience_map.json` · `empire-app/data/trends.json` · `empire-app/f/5ff76c8a…/p.json` | **خط المحتوى** (`empire-app/tools/trend-app.py` و`trends-build.sh`) | التطبيق |
 | `empire-app/data/compliance.json` · `empire-app/status/register.json` | **خط الالتزام** (`empire-app/tools/build_compliance.py`) | التطبيق، بوابة الالتزام |
 | `empire-app/status/plan4.json` | **خط التطبيق** (`empire-app/tools/build_plan4.py`) — ممنوع يتلمس من غير أمر | التطبيق |
