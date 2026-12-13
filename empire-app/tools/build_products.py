@@ -35,11 +35,10 @@ GUMROAD = [
     ("حزمة ١٤ نموذج", "https://salahstar865.gumroad.com/l/namazij-14"),
 ]
 
-FILES = [
-    ("الموسوعة — ٣٥ مجلد", "https://files.instinct.com/csqhusnp31wc"),
-    ("سجل الأطلس — ٢٠٥ منصة", "https://files.instinct.com/gijer1e96s9b"),
-    ("ملف المشروع", "https://files.instinct.com/6o5zehw7hwmw"),
-]
+# The project files live at capability URLs: anyone holding one sees the content. A published
+# repository publishes every file in it, so those URLs are read from a file named on the command line
+# and never written here. Missing means the section is skipped, not invented.
+FILES = []
 
 
 import re
@@ -63,9 +62,13 @@ def head(url):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--out", default="empire-app/data/products-live.json")
+    ap.add_argument("--files-file", default="", help="JSON [[title, url], ...] - never stored in the repo")
     a = ap.parse_args()
     now = datetime.now(CAIRO)
 
+    global FILES
+    if a.files_file:
+        FILES = [tuple(x) for x in json.loads(pathlib.Path(a.files_file).read_text(encoding="utf-8"))]
     links, missing = [], []
     for title, f in VILLA:
         url = ROOT + f
