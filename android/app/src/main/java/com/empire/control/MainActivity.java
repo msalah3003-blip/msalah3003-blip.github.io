@@ -29,6 +29,10 @@ import org.json.JSONObject;
 
 /** v2.0: native UI assets (design system, fonts bundled) + live /api/ctl through a cookie-aware bridge. */
 public class MainActivity extends Activity {
+  /* The default address of the "remote" profile: used when no stored URL exists for it
+     (profile load, profile switch, and the notifier). A private tunnel address, not routable
+     from the internet; it stays because the app falls back to it at runtime, and removing it
+     would break the remote profile rather than tidy the source. */
   static final String REMOTE_DEFAULT = "http://100.80.199.84:8081";
   private WebView ui, login, lockView, gateView, vaultView;
   private VaultBridge vault;
