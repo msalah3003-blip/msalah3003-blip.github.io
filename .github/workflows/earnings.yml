@@ -28,9 +28,13 @@ permissions:
   pages: write
 
 concurrency:
-  # every workflow that pushes shares this one queue: two runs pushing at the
-  # same moment lose the race and the publish output is thrown away.
-  group: repo-writes
+  # Not the shared `repo-writes` group. GitHub keeps only one pending run per
+  # group, so on a busy push minute a newer run cancels an older pending one and
+  # the job never runs: on 13 December at 05:26 five workflows fired together and
+  # gapscan, trends and refresh-counts were all cancelled that way. This job owns
+  # one file that no other workflow writes, so it queues on itself; the push race
+  # is handled by the rebase retry below, which is what it is there for.
+  group: earnings-feed
   cancel-in-progress: false
 
 jobs:
