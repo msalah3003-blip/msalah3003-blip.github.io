@@ -18,6 +18,7 @@
 | `empire-app/data/trends/production.json` | **خط المحتوى** (`empire-app/tools/trend-app.py`) — ملف الإنتاج الكامل للتريندات | التطبيق |
 | `data/published.json` · `data/trends/latest.json` · `data/trends/demand_list.json` · `data/trends/audience_map.json` · `empire-app/data/trends.json` · `empire-app/f/5ff76c8a…/p.json` | **خط المحتوى** (`empire-app/tools/trend-app.py` و`trends-build.sh`) | التطبيق |
 | `empire-app/data/compliance.json` · `empire-app/status/register.json` | **خط الالتزام** (`empire-app/tools/build_compliance.py`) | التطبيق، بوابة الالتزام |
+| `empire-app/data/earnings-415645e6…json` | **خط الأرباح** (`.github/workflows/earnings.yml` بيشغّل `.github/earnings/refresh_earnings.py` يوميًا) — متاح/غير متاح بس، **مفيش مبلغ ولا عملة في الملف ده**، والسكربت بيرفض يكتب لو مبلغ عدّى | التطبيق (شاشة الأرباح) |
 | `empire-app/status/plan4.json` | **خط التطبيق** (`empire-app/tools/build_plan4.py`) — ممنوع يتلمس من غير أمر | التطبيق |
 | `empire-app/data/products.json` | **خط المتجر** (`shop/_src/build.py`) | التطبيق، المتجر |
 | `empire-app/data/plan.json` | **خط التطبيق** (مراجعة أرقام الخطة كل 12 ساعة) | التطبيق |

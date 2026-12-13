@@ -1,0 +1,121 @@
+name: earnings feed
+
+# The feed had a writer and no runner. `.github/earnings/refresh_earnings.py`
+# existed since 11 December and no workflow ever called it, so
+# empire-app/data/earnings-<hash>.json sat at its last manual write
+# (2026-12-12T19:21) while the screen read it as the current state. That is the
+# same defect as a page that describes an intention: the file looked maintained
+# and nothing maintained it.
+#
+# What this job may write: availability only. A row says whether the figure was
+# read on the platform, never what it is. The script itself refuses to write if
+# an amount or a currency survives into the feed, and this file is served by
+# GitHub Pages, so anyone with the link can read it. The amount has its own
+# private route on the Worker and never enters a repo file, a log or a report.
+#
+# If no credential is configured the script prints a notice, writes nothing and
+# exits 0. The summary below says so in words, so a green run is never mistaken
+# for a refresh: the feed keeps its old date, and the old date is the truth.
+
+on:
+  schedule:
+    - cron: '25 4 * * *'      # 06:25 Cairo, before the morning report
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  actions: write
+  pages: write
+
+concurrency:
+  # every workflow that pushes shares this one queue: two runs pushing at the
+  # same moment lose the race and the publish output is thrown away.
+  group: repo-writes
+  cancel-in-progress: false
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Read the platform and write the feed
+        env:
+          ADSENSE_REFRESH_TOKEN: ${{ secrets.ADSENSE_REFRESH_TOKEN }}
+          ADSENSE_ACCOUNT_ID: ${{ secrets.ADSENSE_ACCOUNT_ID }}
+          GOOGLE_OAUTH_CLIENT_ID: ${{ secrets.GOOGLE_OAUTH_CLIENT_ID }}
+          GOOGLE_OAUTH_CLIENT_SECRET: ${{ secrets.GOOGLE_OAUTH_CLIENT_SECRET }}
+          YT_REFRESH_TOKENS: ${{ secrets.YT_REFRESH_TOKENS }}
+        run: |
+          set -o pipefail
+          python3 .github/earnings/refresh_earnings.py 2>&1 | tee /tmp/earnings.log
+
+      - name: Say what this run actually did
+        if: always()
+        run: |
+          set -uo pipefail
+          {
+            echo '### earnings feed'
+            echo ''
+            echo '```'
+            tail -n 40 /tmp/earnings.log 2>/dev/null || echo 'the script produced no output'
+            echo '```'
+            echo ''
+            echo 'File change this run:'
+            echo '```'
+            git --no-pager diff --stat -- empire-app/data/ || true
+            echo '```'
+          } >> "$GITHUB_STEP_SUMMARY"
+          if grep -q 'no credentials configured' /tmp/earnings.log 2>/dev/null; then
+            echo "::warning::no credential is configured, so nothing was read and nothing was written. The feed keeps its old date."
+          fi
+
+      - name: Commit the feed if it changed
+        run: |
+          set -uo pipefail
+          if git diff --quiet -- empire-app/data/; then
+            echo "the feed did not change; nothing to commit"
+            exit 0
+          fi
+          git config user.name "one-world publisher"
+          git config user.email "publisher@users.noreply.github.com"
+          git add empire-app/data/
+          git commit -m "earnings: refresh the published feed (availability only, no amounts)"
+          for i in 1 2 3 4 5; do
+            if git push origin HEAD:main; then
+              echo "pushed on attempt $i"
+              exit 0
+            fi
+            echo "push rejected, rebasing on the remote (attempt $i)"
+            git pull --rebase --autostash origin main || { echo "::error::rebase conflict, a human has to look"; exit 1; }
+            if [ -z "$(git rev-list origin/main..HEAD)" ]; then
+              echo "nothing left to push after the rebase"
+              exit 0
+            fi
+            sleep 5
+          done
+          echo "::error::could not push after 5 attempts"
+          exit 1
+
+      - name: Ask Pages to build and wait for it
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -uo pipefail
+          if [ -f .github/workflows/pages.yml ]; then
+            gh workflow run pages.yml --repo "$GITHUB_REPOSITORY" && echo "dispatched pages.yml"
+            exit 0
+          fi
+          curl -sS -X POST -H "Authorization: Bearer $GH_TOKEN" -H "Accept: application/vnd.github+json" \
+            "https://api.github.com/repos/$GITHUB_REPOSITORY/pages/builds" > /dev/null || true
+          for i in $(seq 1 30); do
+            st=$(curl -sS -H "Authorization: Bearer $GH_TOKEN" -H "Accept: application/vnd.github+json" \
+              "https://api.github.com/repos/$GITHUB_REPOSITORY/pages/builds/latest" \
+              | python3 -c 'import sys,json; print(json.load(sys.stdin).get("status",""))' 2>/dev/null || true)
+            echo "build status: $st"
+            [ "$st" = "built" ] && exit 0
+            sleep 10
+          done
+          echo "::warning::the Pages build did not report built within 5 minutes"
