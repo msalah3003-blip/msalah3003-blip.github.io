@@ -10239,7 +10239,11 @@ function monName(a){
   if(MON_NAMES[id])return MON_NAMES[id];
   var nm=String((a&&a.name)||'').trim();
   if(nm&&!/^حساب\s*[0-9٠-٩]+$/.test(nm))return nm;
-  var p=MON_PLAT[String((a&&a.platform)||'').toLowerCase()];
+  var pl=String((a&&a.platform)||'').toLowerCase();
+  /* أدسنس حساب واحد، فاسمه «أدسنس» وده معرّف كامل. الباقي محتاج اسم قناة أو شبكة، واللي
+     ملوش اسم بيتقال عنه «بدون اسم» بدل رقم بيدّعي إنه معرّف. */
+  if(pl==='adsense')return 'أدسنس';
+  var p=MON_PLAT[pl];
   return p?('حساب '+p+' بدون اسم'):'حساب بدون اسم';
 }
 function monValue(a){
