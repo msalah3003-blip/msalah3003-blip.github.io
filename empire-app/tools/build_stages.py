@@ -379,9 +379,17 @@ LULU_BOOK = {
 
 def facebook_activity():
     """Facebook publishing record: the facebook line's own queue file, plus the newest post read
-    from its public page. The file is written by another line, so this only reads it."""
+    from its public page.
+
+    2026-12-13: that file has no writer. Its only commits are three hand-written ones on 9 December,
+    the poster scripts in transfers/ are manual tools on the owner's laptop, and no workflow runs
+    them. So its generated_at is the age of the record, not the age of the pages, and a number that
+    cannot tell a quiet channel from an unmaintained record must not be read as channel activity.
+    """
     out = {"pages": 0, "newest_at": None, "newest_url": None, "read_at": None,
-           "age_hours": None, "verified": False, "title": None}
+           "age_hours": None, "verified": False, "title": None,
+           "ledger_writer": None,
+           "ledger_note_ar": "سجل خط فيسبوك مفيش حد بيكتبه: آخر صف مكتوب بإيد يوم 9 ديسمبر، وسكربتات النشر في transfers/ أدوات بتشتغل بإيد على لابتوب المالك، ومفيش workflow بيشغّلها. فالعمر ده عمر السجل مش عمر الصفحات."}
     try:
         d = jget("https://msalah3003-blip.github.io/empire-app/data/q-96d876d33df4a5694f901ea85c172fdf/queue-facebook.json")
     except Exception as e:
@@ -568,9 +576,12 @@ def main():
     # (articles.json). آخر منشور فيسبوك بيتقرا من صفحته العامة نفسها (og:title / og:description).
     fb_pages = fb.get("pages") or 0
     fb_last = fb.get("newest_at")
+    # 2026-12-13: fb_recent is computed and reported but does NOT make the stage live. The ledger
+    # behind it has no writer, so its newest row says when somebody last wrote the record, not when a
+    # page last published.
     fb_recent = bool(fb_last and parse_iso(fb_last) and (NOW - parse_iso(fb_last)) <= DAY)
     ar_today = ar.get("today") or 0
-    any_recent = (yt24 > 0) or fb_recent or (ar_today > 0)
+    any_recent = (yt24 > 0) or (ar_today > 0)
     st5 = "live" if any_recent else "partial"
     bits = []
     if yt24 > 0:
@@ -578,9 +589,9 @@ def main():
     else:
         bits.append("مفيش رفع يوتيوب في آخر 24 ساعة على %s قناة مقروءة" % len(ok_yt))
     if fb_pages:
-        bits.append("%s صفحة فيسبوك، آخر منشور مسجّل %s%s" % (
-            fb_pages, fb_last or "-",
-            " ومقروء من الصفحة نفسها" if fb.get("verified") else ""))
+        bits.append("%s صفحة فيسبوك — السجل مفيش حد بيكتبه: آخر صف مكتوب بإيد %s، فالعمر ده عمر السجل مش عمر الصفحات%s" % (
+            fb_pages, fb.get("read_at") or "-",
+            " (المنشور الأخير المسجّل مقروء من الصفحة نفسها)" if fb.get("verified") else ""))
     if ar.get("total"):
         bits.append("%s مقالًا على المواقع في %s موقع (منها %s النهاردة، أحدثها %s)" % (
             ar.get("total"), ar.get("sites") or "-", ar_today, ar.get("newest_at") or "-"))
@@ -599,6 +610,10 @@ def main():
                    "facebook_post_title": fb.get("title"),
                    "facebook_ledger_read_at": fb.get("read_at"),
                    "facebook_ledger_age_hours": fb.get("age_hours"),
+                   "facebook_ledger_writer": fb.get("ledger_writer"),
+                   "facebook_ledger_age_is_record_not_channel": True,
+                   "facebook_ledger_note_ar": fb.get("ledger_note_ar"),
+                   "facebook_newest_within_24h": fb_recent,
                    "site_articles_total": ar.get("total"),
                    "site_articles_sites": ar.get("sites"),
                    "site_articles_today": ar_today,
