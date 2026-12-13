@@ -37,11 +37,13 @@ OUT_DEFAULT = os.path.join(DATA, 'ops-log.json')
 WINDOWS = {
     'channel-stats.json': 3, 'stages.json': 3, 'plan2.json': 3, 'queue-blogs.json': 3,
     'property-publications.json': 3, 'channels-registry.json': 3, 'quality-gate.json': 6,
-    'production-line.json': 6, 'feed.json': 6, 'today.json': 6, 'articles.json': 24,
+    'production-line.json': 6, 'feed.json': 6, 'today.json': 6, 'articles.json': 28,
     'numbers-history.json': 30, 'channel-stats-history.json': 6, 'gaps.json': 12,
     'gap-runs.json': 12, 'evolution.json': 12, 'compliance.json': 168, 'ops-log.json': 3,
 }
-DEFAULT_WINDOW = 24
+# 28 hours, not 24 (Main, 13 December): a writer that lands an hour late is not a stopped writer,
+# and a red that stays red for being slightly late teaches everyone to ignore red.
+DEFAULT_WINDOW = 28
 
 # Paths the screens ask for but do not need: a second URL tried only when the first fails, or a
 # state file whose absence the screen already handles in words. They are not records and are not
