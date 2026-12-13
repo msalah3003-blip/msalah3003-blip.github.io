@@ -50,11 +50,19 @@ def main():
     if not nums:
         print('nothing to mark')
         return 0
-    ensure_label()
+    # A token without label rights still closes and comments; the label is the nicest of the three,
+    # not the thing that makes the record true.
+    try:
+        ensure_label()
+    except urllib.error.HTTPError as exc:
+        print('note: could not create the label (%s); continuing with comment + close' % exc.code)
     failed = []
     for n in nums:
         try:
-            call('POST', '/repos/%s/issues/%s/labels' % (repo, n), {'labels': [LABEL]})
+            try:
+                call('POST', '/repos/%s/issues/%s/labels' % (repo, n), {'labels': [LABEL]})
+            except urllib.error.HTTPError as exc:
+                print('note: label on #%d refused (%s); continuing' % (n, exc.code))
             call('POST', '/repos/%s/issues/%s/comments' % (repo, n),
                  {'body': 'تم الاستهلاك: الإدخال بقى في `empire-app/data/construction/feed.json` '
                           '(entry_count = %s، entries_sha256 = %s). الـissue بيتقفل عشان «مفتوح» '

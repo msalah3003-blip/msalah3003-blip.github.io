@@ -53,7 +53,8 @@ jobs:
           set -o pipefail
           # One issue when an issue or a dispatch named one; on the timer, every open entry issue.
           NUMS="${{ inputs.issue || github.event.issue.number }}"
-          if [ -z "$NUMS" ]; then NUMS=$(python3 empire-app/tools/feed_open_issues.py | tr '\n' ' '); fi
+          # a dispatch of "all" (or the timer) reads every open entry issue, not one
+          if [ -z "$NUMS" ] || [ "$NUMS" = "all" ]; then NUMS=$(python3 empire-app/tools/feed_open_issues.py | tr '\n' ' '); fi
           echo "issues=$NUMS" >> "$GITHUB_OUTPUT"
           if [ -z "$(echo $NUMS)" ]; then
             echo "changed=false" >> "$GITHUB_OUTPUT"
