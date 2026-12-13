@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>عارض IFC — فيلا</title>
+<link rel="canonical" href="https://msalah3003-blip.github.io/empire-app/construction/artefacts/ifc-view.html">
+<link rel="alternate" hreflang="ar" href="https://msalah3003-blip.github.io/empire-app/construction/artefacts/ifc-view.html">
+<link rel="alternate" hreflang="x-default" href="https://msalah3003-blip.github.io/empire-app/construction/artefacts/ifc-view.html">
+<style>
+  html,body{margin:0;height:100%;background:#0d1117;color:#e6edf3;font-family:system-ui,sans-serif}
+  #c{position:fixed;inset:0}
+  #hud{position:fixed;top:10px;right:10px;background:#161b22cc;padding:10px 14px;border-radius:8px;
+       font-size:13px;line-height:1.7;direction:rtl;max-width:320px}
+  #hud b{color:#5ad1c8}
+  .k{color:#8b949e}
+</style>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3196295792867801" crossorigin="anonymous"></script>
+</head>
+<body>
+<canvas id="c"></canvas>
+<div id="hud"><b>عارض IFC</b><br><span id="stat" class="k">بيحمّل…</span><br><span id="counts" class="k"></span></div>
+<script type="importmap">
+{"imports":{"three":"https://unpkg.com/three@0.160.0/build/three.module.js"}}
+</script>
+<script type="module">
+import * as THREE from 'three';
+import * as WIFC from 'https://unpkg.com/web-ifc@0.0.57/web-ifc-api.js';
+const { IfcAPI } = WIFC;
+
+const stat = document.getElementById('stat');
+const counts = document.getElementById('counts');
+const FILE = new URLSearchParams(location.search).get('file') || 'villa_v4_revQ_2026-12-12.ifc';
+
+const renderer = new THREE.WebGLRenderer({canvas: document.getElementById('c'), antialias: true});
+renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+renderer.setSize(innerWidth, innerHeight);
+const scene = new THREE.Scene();
+scene.background = new THREE.Color(0x0d1117);
+const camera = new THREE.PerspectiveCamera(45, innerWidth/innerHeight, 0.1, 5000);
+scene.add(new THREE.AmbientLight(0xffffff, 0.75));
+const d1 = new THREE.DirectionalLight(0xffffff, 1.6); d1.position.set(30, 50, 25); scene.add(d1);
+const d2 = new THREE.DirectionalLight(0x88aaff, 0.7); d2.position.set(-25, 20, -30); scene.add(d2);
+const grid = new THREE.GridHelper(60, 30, 0x30363d, 0x21262d); scene.add(grid);
+// أرض عند منسوب الصفر: أي حاجة تحتها (القواعد والردم) تبان مدفونة
+const ground = new THREE.Mesh(
+  new THREE.PlaneGeometry(60, 60),
+  new THREE.MeshLambertMaterial({color: 0x1b2430, transparent: true, opacity: 0.55, side: THREE.DoubleSide})
+);
+ground.rotation.x = -Math.PI / 2; ground.position.y = 0.002; scene.add(ground);
+
+const NAMES = {};
+for (const k of ['IFCWALL','IFCSLAB','IFCCOLUMN','IFCBEAM','IFCFOOTING','IFCWINDOW','IFCDOOR','IFCSTAIR'])
+  if (WIFC[k] !== undefined) NAMES[WIFC[k]] = k;
+
+const COLORS = {
+  IFCWALL: 0xcfd8e3, IFCSLAB: 0x9aa7b4, IFCCOLUMN: 0xe07a5f, IFCBEAM: 0xf2cc8f,
+  IFCFOOTING: 0x8d99ae, IFCWINDOW: 0x6ec6ff, IFCDOOR: 0x9b5de5, IFCSTAIR: 0x57cc99,
+};
+
+const api = new IfcAPI();
+api.SetWasmPath('https://unpkg.com/web-ifc@0.0.57/');
+await api.Init();
+
+// كسر الكاش: الصفحات بتخزّن الملف القديم بعد إعادة النشر
+const buf = await (await fetch(FILE + (FILE.includes('?') ? '&' : '?') + 'cb=' + Date.now())).arrayBuffer();
+const modelID = api.OpenModel(new Uint8Array(buf));
+
+const group = new THREE.Group();
+const tally = {};
+let meshes = 0;
+const mat = new THREE.MeshLambertMaterial({vertexColors: true, side: THREE.DoubleSide});
+
+api.StreamAllMeshes(modelID, (mesh) => {
+  const _line = api.GetLine(modelID, mesh.expressID);
+  const cls = NAMES[_line.type] || ('#' + _line.type);
+  tally[cls] = (tally[cls] || 0) + 1;
+  const placed = mesh.geometries;
+  for (let i = 0; i < placed.size(); i++) {
+    const pg = placed.get(i);
+    const geom = api.GetGeometry(modelID, pg.geometryExpressID);
+    const v = api.GetVertexArray(geom.GetVertexData(), geom.GetVertexDataSize());
+    const idx = api.GetIndexArray(geom.GetIndexData(), geom.GetIndexDataSize());
+    const g = new THREE.BufferGeometry();
+    const pos = new Float32Array(v.length / 6 * 3);
+    const nor = new Float32Array(v.length / 6 * 3);
+    const col = new Float32Array(v.length / 6 * 3);
+    const c = new THREE.Color(COLORS[cls] || 0xb0b0b0);
+    // تحت منسوب 0.00: نفس اللون بدرجة أغمق، عشان اللي مدفون ما يتخلطش باللي فوق
+    let _zmax = -1e9;
+    for (let k = 2; k < v.length; k += 6) if (v[k] > _zmax) _zmax = v[k];
+    if ((_zmax + pg.flatTransformation[14]) <= 0.001) c.multiplyScalar(0.45);
+    for (let k = 0, p = 0; k < v.length; k += 6, p += 3) {
+      pos[p] = v[k]; pos[p+1] = v[k+1]; pos[p+2] = v[k+2];
+      nor[p] = v[k+3]; nor[p+1] = v[k+4]; nor[p+2] = v[k+5];
+      col[p] = c.r; col[p+1] = c.g; col[p+2] = c.b;
+    }
+    g.setAttribute('position', new THREE.BufferAttribute(pos, 3));
+    g.setAttribute('normal', new THREE.BufferAttribute(nor, 3));
+    g.setAttribute('color', new THREE.BufferAttribute(col, 3));
+    g.setIndex(new THREE.BufferAttribute(new Uint32Array(idx), 1));
+    const m = new THREE.Mesh(g, mat);
+    m.matrixAutoUpdate = false;
+    m.matrix.fromArray(pg.flatTransformation);
+    group.add(m); meshes++;
+  }
+});
+group.rotation.x = -Math.PI / 2;   // IFC: Z up → three.js: Y up
+scene.add(group);
+
+// تأطير الكاميرا على المبنى
+const box = new THREE.Box3().setFromObject(group);
+const size = box.getSize(new THREE.Vector3());
+const center = box.getCenter(new THREE.Vector3());
+const radius = Math.max(size.x, size.y, size.z);
+camera.position.set(center.x + radius * 1.1, center.y + radius * 0.85, center.z + radius * 1.4);
+camera.lookAt(center);
+grid.position.set(center.x, box.min.y - 0.05, center.z);
+grid.scale.setScalar(radius / 20);
+
+stat.textContent = `الملف: ${FILE}`;
+// الحالة بتتقرأ من جوه العارض نفسه — عشان الصورة ما تبقاش هي الدليل الوحيد
+window.__stats = {
+  file: FILE, meshes,
+  byClass: tally,
+  bbox: { min: box.min.toArray().map(n => +n.toFixed(2)),
+          max: box.max.toArray().map(n => +n.toFixed(2)) },
+};
+const el = Object.keys(tally).filter(k => k.startsWith('IFC') && !k.includes('PROPERTY') && !k.includes('REL'))
+  .sort().map(k => `${k.replace('IFC','')} ${tally[k]}`).join(' · ');
+counts.innerHTML = `مجسمات ${meshes}<br>${el}`;
+document.title = `IFC — ${meshes} mesh`;
+
+function loop() { renderer.render(scene, camera); requestAnimationFrame(loop); }
+addEventListener('resize', () => {
+  camera.aspect = innerWidth / innerHeight; camera.updateProjectionMatrix();
+  renderer.setSize(innerWidth, innerHeight);
+});
+loop();
+window.__ready = true;
+</script>
+<div style="max-width:1120px;margin:40px auto 24px;padding:18px 20px;border-top:1px solid rgba(255,255,255,.14);text-align:center;font-family:Cairo,system-ui,sans-serif;font-size:14px"><a href="/disclosure/">إفصاح العمولة</a></div>
+</body>
+</html>
