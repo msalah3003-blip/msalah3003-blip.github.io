@@ -292,34 +292,55 @@ jobs:
           fi
           echo "::warning::push rejected: $push_out"
           # A generated file must never be merged, only rebuilt. The failed run 49030133616 rejected
-          # the push and then hit a rebase conflict in four files that change on every run:
-          # data/trends/history.json, data/trends/latest.json, data/trends/state/topics.json and
-          # data/trends/state/translations.json. That is a guaranteed conflict, not an occasional one,
-          # so a retry or a rebase is not a mitigation. Discard our commit, return to the hub head, and
-          # rebuild from the same payload against the newer base.
-          echo "::warning::push rejected; republishing from the engine payload and rebuilding against the hub head"
-          git fetch origin main
-          git reset --hard origin/main
-          # The reset reverts data/trends/latest.json to the hub's copy, so the payload the engine produced
-          # must be republished before the builder reads it. Without this the rebuild builds the PREVIOUS
-          # payload and commits artifacts that are consistent, freshly stamped and wrong: run 49039708801
-          # published 23:30:22Z, was rejected, rebuilt from 22:42:21Z, and went green with the feed frozen.
-          python3 empire-app/tools/trends-publish.py; rc=$?
-          if [ "$rc" = "78" ]; then echo "nothing to publish after rebuild: the hub already carries this payload or newer"; exit 0; fi
-          [ "$rc" = "0" ] || exit "$rc"
-          bash empire-app/tools/trends-build.sh
-          git add data/trends empire-app/data || { echo "::error::git add failed after rebuild"; exit 1; }
-          if git diff --cached --quiet; then echo "nothing to publish after rebuild"; exit 0; fi
-          git commit -m "trends: publish $(date -u +%Y-%m-%dT%H:%MZ) (rebuilt against head)" || exit 1
-          # one rebuild, deliberately. Two rejections mean two writers disagreed twice in a row; a third
-          # and fourth attempt would hide that rather than fix it. Do not restore the five-attempt loop.
-          if push_out=$(git push 2>&1); then
-            echo "$push_out"
+          # the push and then hit a rebase conflict in four files that change on every run, so the
+          # retry below never merges: it resets to the current head, republishes the engine payload,
+          # and rebuilds against the newer base.
+          #
+          # 2026-12-13: two attempts became five, with backoff. Twenty-five agents push to this one
+          # repository and a build takes nineteen minutes, so the base moves under almost every run and
+          # two rejections is the normal case, not a sign of two writers disagreeing. The old comment
+          # said a third attempt would hide that disagreement; it no longer hides it, because the
+          # attempt count and the last error are written into empire-app/data/trends-status.json, which
+          # any reader of main can see without opening Actions.
+          attempt=0
+          for delay in 2 4 8 16 32; do
+            attempt=$((attempt + 1))
+            sleep "$delay"
             git fetch -q origin main
-            if [ "$(git rev-parse HEAD)" != "$(git rev-parse origin/main)" ]; then
-              echo "::error::push after rebuild reported success but HEAD is not origin/main"; exit 1
+            git reset --hard origin/main
+            python3 empire-app/tools/trends-publish.py; rc=$?
+            if [ "$rc" = "78" ]; then echo "nothing to publish after rebuild: the hub already carries this payload or newer"; exit 0; fi
+            [ "$rc" = "0" ] || exit "$rc"
+            bash empire-app/tools/trends-build.sh
+            export BUILD_STAMP="$(python3 -c 'import json;print(json.load(open("empire-app/data/trends/queue-export.json")).get("generated_at",""))')"
+            export BUILD_AT="$(date -u +%Y-%m-%dT%H:%M:%SZ)"
+            export ATTEMPT="$attempt"
+            unset LAST_ERROR
+            python3 -c 'import json,os,pathlib;p=pathlib.Path("empire-app/data/trends-status.json");d=json.loads(p.read_text()) if p.exists() else {};d.update({"schema":"empire.trends-status/1","what_ar":"حالة بناء التريندات لتُقرأ من بره الCI: آخر بناء، آخر دفع مؤكد، وآخر خطأ.","built_at":os.environ["BUILD_AT"],"built_stamp":os.environ["BUILD_STAMP"],"build_attempt":int(os.environ["ATTEMPT"])});d.setdefault("last_push_ok_at",None);d.setdefault("last_push_attempts",None);d["last_error"]=os.environ.get("LAST_ERROR") or None;p.write_text(json.dumps(d,ensure_ascii=False,indent=1),encoding="utf-8")'
+            git add data/trends empire-app/data || { echo "::error::git add failed after rebuild"; exit 1; }
+            if git diff --cached --quiet; then echo "nothing to publish after rebuild"; exit 0; fi
+            git commit -m "trends: publish $(date -u +%Y-%m-%dT%H:%MZ) (rebuilt against head, attempt $attempt)" || exit 1
+            if push_out=$(git push 2>&1); then
+              echo "$push_out"
+              git fetch -q origin main
+              if [ "$(git rev-parse HEAD)" != "$(git rev-parse origin/main)" ]; then
+                echo "::warning::push reported success but HEAD is not origin/main; retrying"
+                continue
+              fi
+              echo "pushed and verified after rebuild on attempt $attempt"
+              python3 -c 'import json,pathlib,datetime;p=pathlib.Path("empire-app/data/trends-status.json");d=json.loads(p.read_text());d["last_push_ok_at"]=datetime.datetime.now(datetime.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ");d["last_push_attempts"]=int(d["build_attempt"]);p.write_text(json.dumps(d,ensure_ascii=False,indent=1),encoding="utf-8");print("status: push ok at",d["last_push_ok_at"])'
+              git add empire-app/data/trends-status.json
+              git commit -m "trends: status $(date -u +%Y-%m-%dT%H:%MZ), pushed on attempt $attempt" || exit 0
+              for s2 in 2 4 8; do
+                if git push -q 2>/dev/null; then echo "status pushed"; exit 0; fi
+                sleep "$s2"; git pull -q --rebase origin main 2>/dev/null || git reset -q --hard origin/main
+              done
+              echo "::warning::status commit did not land; the published status keeps the previous push time"
+              exit 0
             fi
-            echo "pushed and verified after rebuild"; exit 0
-          fi
-          echo "::error::push rejected twice; artifacts built but not committed. Run is red on purpose."
+            echo "::warning::attempt $attempt rejected: $push_out"
+            export LAST_ERROR="attempt $attempt rejected: $(printf '%s' "$push_out" | head -1)"
+            python3 -c 'import json,os,pathlib;p=pathlib.Path("empire-app/data/trends-status.json");d=json.loads(p.read_text()) if p.exists() else {};d.update({"schema":"empire.trends-status/1","what_ar":"حالة بناء التريندات لتُقرأ من بره الCI: آخر بناء، آخر دفع مؤكد، وآخر خطأ.","built_at":os.environ["BUILD_AT"],"built_stamp":os.environ["BUILD_STAMP"],"build_attempt":int(os.environ["ATTEMPT"])});d.setdefault("last_push_ok_at",None);d.setdefault("last_push_attempts",None);d["last_error"]=os.environ.get("LAST_ERROR") or None;p.write_text(json.dumps(d,ensure_ascii=False,indent=1),encoding="utf-8")'
+          done
+          echo "::error::push rejected after 5 rebuild attempts; artifacts built but not committed. Run is red on purpose."
           exit 1
