@@ -34,6 +34,39 @@ SNIPPET = ('<!-- Cloudflare Web Analytics: cookieless, no consent banner needed 
            "data-cf-beacon='{{\"token\": \"%s\"}}'></script>\n")
 
 
+I18N = ('<!-- page counter: /i18n.js counts one page open per load, key from the path -->\n'
+        '<script src="https://msalah3003-blip.github.io/i18n.js" defer></script>\n')
+
+
+def counter_pages():
+    """Pages in this repo that do not load /i18n.js, which is where the counter lives.
+
+    A page that opens and is not counted reads as no traffic at all, so this is
+    the difference between "nobody came" and "nothing is wired". 277 of 849 on
+    13 Dec, and the rest looked like silence.
+    """
+    return sorted(p for p in glob.glob("**/*.html", recursive=True)
+                  if not p.startswith((".git/", "node_modules/", "empire-app/")) and "/_src/" not in p
+                  and "i18n.js" not in pathlib_read(p))
+
+
+def pathlib_read(page):
+    with open(page, encoding="utf-8", errors="replace") as f:
+        return f.read()
+
+
+def insert_counter(page):
+    body = pathlib_read(page)
+    if "i18n.js" in body:
+        return False
+    if "</body>" not in body:
+        print("no </body> in %s: skipped" % page, file=sys.stderr)
+        return False
+    with open(page, "w", encoding="utf-8") as f:
+        f.write(body.replace("</body>", I18N + "</body>", 1))
+    return True
+
+
 def pages():
     return sorted(p for p in glob.glob("**/*.html", recursive=True)
                   if not p.startswith((".git/", "node_modules/")))
@@ -64,6 +97,19 @@ def main():
         if a == "--token-file" and i + 1 < len(sys.argv):
             with open(sys.argv[i + 1], encoding="utf-8") as f:
                 token = f.read().strip()
+    if "--counter" in sys.argv:
+        todo = counter_pages()
+        print("%d pages here do not load /i18n.js, so they are not counted" % len(todo))
+        if "--apply" not in sys.argv:
+            for p in todo[:5]:
+                print("  would patch %s" % p)
+            if len(todo) > 5:
+                print("  ... and %d more" % (len(todo) - 5))
+            return 0
+        patched = [p for p in todo if insert_counter(p)]
+        print("patched %d pages" % len(patched))
+        return 0
+
     apply_ = "--apply" in sys.argv
     todo = [p for p in pages() if not has(p)]
     done = [p for p in pages() if has(p)]
