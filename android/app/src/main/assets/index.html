@@ -10475,4 +10475,52 @@ async function vpDecisions(){
   sc.insertBefore(box, sc.firstChild);
 }
 (function(){ var prev=AFTER['nt']; AFTER['nt']=function(){ try{ if(prev)prev(); }catch(e){} try{ vpDecisions(); }catch(e){} }; })();
+
+/* ===== الإنجازات: «اللي اتعمل النهاردة» + القايمة التراكمية =====
+   الملف empire-app/data/achievements.json بيتولّد من فيد الإنشاء المنشور ومن أرقام مقروءة بوقت
+   قراءتها. الشاشة بتقراه ومش بتكتب حاجة بإيدها: البند اللي مش متحقق مش موجود في الملف أصلًا،
+   واللي مش مقيس مكتوب «مش مقيس» مش صفر. */
+var ACH_URL=CONSTRUCTION_ROOT+'empire-app/data/achievements.json';
+function achNum(x){return (x==null)?'مش مقيس':Number(x).toLocaleString('en-US');}
+function achCard(d){
+  var t=d&&d.today||{}, items=t.items||[];
+  var m=(d&&d.measured)||[], nm=(d&&d.not_measured)||[];
+  var li=items.map(function(x){return '<li style="margin:4px 0;font-size:12.5px;line-height:1.8"><b>'+x.n+'.</b> '+esc(x.text)
+      +' <span class="mut" style="font-size:11px">· '+esc(x.section||'')+'</span></li>';}).join('');
+  var mv=m.map(function(x){return '<div style="font-size:12px;margin-top:3px">'+esc(x.label)+': <b>'+esc(achNum(x.value))+'</b>'
+      +'<span class="mut" style="font-size:10.5px"> · اتقرأ '+esc(String(x.read_at||'—'))+'</span></div>';}).join('');
+  return '<section class="card"><b style="font-size:13px">اللي اتعمل النهاردة — '+esc(String(t.date||''))+'</b>'
+    +(items.length?'<ol style="margin:8px 0 0;padding-inline-start:18px;list-style:none">'+li+'</ol>'
+                 :'<div class="mut" style="font-size:12px;margin-top:6px">مفيش بند متحقق النهاردة لسه.</div>')
+    +(mv?'<div style="margin-top:9px">'+mv+'</div>':'')
+    +(nm.length?'<div class="mut" style="font-size:11px;margin-top:7px">مش مقيس: '+esc(nm.join(' · '))+'</div>':'')
+    +'<button class="btn" style="width:100%;margin-top:9px" onclick="go(\'ach\',1)">قايمة الإنجازات كلها ('+((d&&d.cumulative&&d.cumulative.count)||0)+')</button>'
+    +'<div class="mut" style="font-size:10.5px;margin-top:5px">المصدر <bdi dir="ltr">empire-app/data/achievements.json</bdi> · توليد '+esc(String((d&&d.generated_at)||'—'))+'</div></section>';
+}
+async function achFillHome(){
+  var sc=document.getElementById('sc');
+  if(!sc||document.getElementById('ach-home'))return;
+  var d=null;
+  try{ d=await pubGet(bustUrl(ACH_URL)); }catch(e){}
+  if(!d)return;                      /* مفيش ملف = مفيش كارت، والشاشة ما بتخترعش إنجازات */
+  var box=document.createElement('div');
+  box.id='ach-home'; box.innerHTML=achCard(d);
+  sc.insertBefore(box, sc.firstChild);
+}
+(function(){var p=AFTER['home'];AFTER['home']=function(){try{if(p)p();}catch(e){}try{achFillHome();}catch(e){}};})();
+VIEWS.ach=async()=>{
+  var d=null,why='';
+  try{ d=await pubGet(bustUrl(ACH_URL)); }catch(e){ why=String((e&&e.message)||e); }
+  if(!d)return '<div class="card"><b>قايمة الإنجازات</b><div class="mut" style="margin-top:8px">ملف الإنجازات ما اتقراش'+(why?' — '+esc(why):'')+'.</div></div>';
+  var c=d.cumulative||{}, secs=c.sections||[];
+  var html='<div class="card"><b style="font-size:15px">إنجازات المشروع</b><div class="mut" style="font-size:11.5px;margin-top:3px">'
+    +esc(achNum(c.count))+' بند متحقق · مقسّمة على '+secs.length+' مجال · توليد '+esc(String(d.generated_at||'—'))+'</div></div>';
+  html+=secs.map(function(s){
+    return '<section class="card"><b style="font-size:13px">'+esc(s.name)+' ('+esc(achNum(s.count))+')</b>'
+      +'<ol style="margin:8px 0 0;padding-inline-start:18px;list-style:none">'
+      +(s.items||[]).map(function(x){return '<li style="margin:4px 0;font-size:12px;line-height:1.75"><b>'+x.n+'.</b> '+esc(x.text)
+        +' <span class="mut" style="font-size:10.5px">· '+esc(String(x.date||''))+'</span></li>';}).join('')
+      +'</ol></section>';}).join('');
+  return html;
+};
 </script></body></html>
