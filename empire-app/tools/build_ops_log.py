@@ -51,6 +51,20 @@ DEFAULT_WINDOW = 28
 OPTIONAL = {}  # empty on purpose: the four entries that lived here were wrong paths in the
                # screens, fixed on 13 December, not records that needed writing
 
+# Not every record is on a clock. These are the states that are neither green-by-freshness nor red:
+# red means a line is cut, and nothing else (Main, 13 December). Each entry says which it is.
+EVENT_DRIVEN = {
+    'empire-app/data/products.json': 'بيتحدث لما منتج أو سعر يتغير — حدث، مش ساعة',
+}
+STOPPED_BY_ORDER = {
+    'empire-app/status/plan4.json': 'موقوف بأمر — ممنوع يتلمس من غير أمر صريح',
+}
+EXTERNAL = {
+    'data/published.json': 'مفيش سكربت في الريبو بيكتبه؛ بيتغذى من برّه الريبو',
+    'empire-app/f/5ff76c8ac0e01bc44da6570841859bb1/p.json': 'اتدمج بإيد؛ مفيش سكربت في الريبو بيكتبه',
+    'empire-app/status/register.json': 'بيتغذى من برّه الريبو؛ build_compliance.py بيقراه كمدخل بس',
+}
+
 
 def now_iso():
     return time.strftime('%Y-%m-%dT%H:%M:%S+02:00', time.localtime())
@@ -212,7 +226,16 @@ def main():
                     row['age_hours'] = round((now - t).total_seconds() / 3600.0, 1)
                 except Exception:  # noqa: BLE001
                     row['age_hours'] = None
-        if rel in OPTIONAL:
+        if rel in STOPPED_BY_ORDER:
+            row['state'] = 'stopped_by_order'
+            row['reason_ar'] = STOPPED_BY_ORDER[rel]
+        elif rel in EVENT_DRIVEN:
+            row['state'] = 'event_driven'
+            row['reason_ar'] = EVENT_DRIVEN[rel]
+        elif rel in EXTERNAL:
+            row['state'] = 'external'
+            row['reason_ar'] = EXTERNAL[rel] + (' — آخر تحديث %s' % row['last_commit_at'][:10] if row['last_commit_at'] else '')
+        elif rel in OPTIONAL:
             row['state'] = 'optional'
             row['reason_ar'] = OPTIONAL[rel]
         elif not os.path.exists(os.path.join(REPO, rel)):
@@ -253,10 +276,13 @@ def main():
                 # named in the table but the path does not resolve from the repo root
                 add_row(name)
 
-    counts = {'ok': 0, 'stale': 0, 'no_writer': 0, 'missing': 0, 'not_measured': 0, 'optional': 0}
+    counts = {'ok': 0, 'stale': 0, 'no_writer': 0, 'missing': 0, 'not_measured': 0, 'optional': 0,
+              'event_driven': 0, 'stopped_by_order': 0, 'external': 0}
     for r in rows:
         counts[r['state']] = counts.get(r['state'], 0) + 1
-    rows.sort(key=lambda r: ({'no_writer': 0, 'missing': 1, 'stale': 2, 'not_measured': 3, 'optional': 4, 'ok': 5}.get(r['state'], 6),
+    rows.sort(key=lambda r: ({'no_writer': 0, 'missing': 1, 'stale': 2, 'not_measured': 3,
+                              'external': 4, 'optional': 5, 'stopped_by_order': 6,
+                              'event_driven': 7, 'ok': 8}.get(r['state'], 9),
                              r['file']))
 
     doc = {

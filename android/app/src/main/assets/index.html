@@ -8129,7 +8129,7 @@ VIEWS.sys=async()=>{
 /* 13 ديسمبر: سجل العمليات — كل ملف بتقراه الشاشات، مين بيكتبه، وآخر مرة كتبه امتى.
    المصدر ملف واحد بيبنيه empire-app/tools/build_ops_log.py من git + الـworkflow runs + WRITERS.md.
    الشاشة مش بتحسب حاجة بنفسها: بتعرض حالات الملف زي ما الكاتب كتبها، واللي مصدره مش مقروء بيبان «مش مقيس». */
-const OPS_ST={ok:['سليم','c-ok'],stale:['متأخر','c-warn'],no_writer:['بلا كاتب','c-bad'],missing:['مش منشور','c-bad'],not_measured:['مش مقيس','c-warn'],optional:['احتياطي','']};
+const OPS_ST={ok:['سليم','c-ok'],stale:['متأخر','c-warn'],no_writer:['بلا كاتب','c-bad'],missing:['مش منشور','c-bad'],not_measured:['مش مقيس','c-warn'],optional:['احتياطي',''],event_driven:['عند التغيير',''],stopped_by_order:['موقوف بأمر',''],external:['من برّه الريبو','c-warn']};
 VIEWS.ops=async()=>{
   let res;try{res=await pubOnce(sysBust(SYS_BASE+'empire-app/data/ops-log.json'),9000);}catch(e){return '<div class="card" style="border-color:var(--warn)"><b style="color:var(--warn)">سجل العمليات مش مقروء</b><div class="mut" style="margin-top:6px;line-height:1.9">الطلب فشل: '+esc(String(e&&e.message||e))+'</div></div>';}
   const d=res&&res.data;
@@ -8149,6 +8149,9 @@ VIEWS.ops=async()=>{
     if(r.state==='no_writer')w='<div class="mut" style="font-size:12px;line-height:1.8;color:var(--bad)">مفيش صف للملف ده في WRITERS.md، فمحدش مسؤول عنه</div>';
     else if(r.state==='missing')w='<div class="mut" style="font-size:12px;line-height:1.8;color:var(--bad)">الشاشة بتطلب المسار ده ومفيش ملف منشور عليه</div>';
     else if(r.state==='optional')w='<div class="mut" style="font-size:12px;line-height:1.8">مش سجل: مسار احتياطي أو ملف حالة، والشاشة بتشتغل من غيره</div>';
+    else if(r.state==='event_driven')w='<div class="mut" style="font-size:12px;line-height:1.8">مش على الساعة: بيتحدث لما المنتج أو السعر يتغير</div>';
+    else if(r.state==='stopped_by_order')w='<div class="mut" style="font-size:12px;line-height:1.8">موقوف بأمر صريح، مش عطل</div>';
+    else if(r.state==='external')w='<div class="mut" style="font-size:12px;line-height:1.8;color:var(--warn)">بيتغذى من برّه الريبو — التطبيق مش قادر يعرف لو دي قديمة</div>';
     else if(r.writer)w='<div class="mut" style="font-size:12px;line-height:1.8">الكاتب: '+esc(String(r.writer))+'</div>';
     else w='<div class="mut" style="font-size:12px;line-height:1.8">الكاتب مش مذكور في السجل</div>';
     const t=r.last_commit_at?'<div class="mut" style="font-size:11px;line-height:1.8">آخر كتابة: '+esc(String(r.last_commit_at).replace('T',' ').slice(0,16))+(r.last_commit_sha?' · '+esc(r.last_commit_sha):'')+(r.window_hours?' · النافذة '+r.window_hours+' ساعة':'')+'</div>':(r.state==='missing'?'<div class="mut" style="font-size:11px;line-height:1.8">مفيش كوميت على مسار مش موجود</div>':'');

@@ -1,6 +1,6 @@
 {
  "schema": "empire.ops-log/1",
- "generated_at": "2026-12-13T06:37:10+02:00",
+ "generated_at": "2026-12-13T06:38:10+02:00",
  "writer": "empire-app/tools/build_ops_log.py",
  "sources": {
   "git": {
@@ -23,13 +23,16 @@
  },
  "counts": {
   "ok": 32,
-  "stale": 5,
+  "stale": 0,
   "no_writer": 0,
   "missing": 0,
   "not_measured": 0,
-  "optional": 0
+  "optional": 0,
+  "event_driven": 1,
+  "stopped_by_order": 1,
+  "external": 3
  },
- "state": "stop",
+ "state": "ok",
  "rule_ar": "أحمر لحاجتين مختلفتين: ملف بتقراه الشاشات ومالوش صف في WRITERS.md (محدش مسؤول عنه)، أو ملف له كاتب وآخر كتابة ليه عدّت نافذته. اللي مصدره مش مقروء بيتكتب «مش مقيس»، ومش بيتحسب أخضر.",
  "rows": [
   {
@@ -40,19 +43,8 @@
    "last_commit_at": "2026-12-09T19:44:11+02:00",
    "last_commit_sha": "89d316f5",
    "age_hours": 82.9,
-   "state": "stale",
-   "reason_ar": "آخر كتابة 82.9 ساعة، والنافذة 28 ساعة"
-  },
-  {
-   "file": "empire-app/data/products.json",
-   "writer": "خط المتجر (`shop/_src/build.py`)",
-   "in_writers_md": true,
-   "window_hours": 28,
-   "last_commit_at": "2026-12-11T08:23:18+02:00",
-   "last_commit_sha": "de7aeafb",
-   "age_hours": 46.2,
-   "state": "stale",
-   "reason_ar": "آخر كتابة 46.2 ساعة، والنافذة 28 ساعة"
+   "state": "external",
+   "reason_ar": "مفيش سكربت في الريبو بيكتبه؛ بيتغذى من برّه الريبو — آخر تحديث 2026-12-09"
   },
   {
    "file": "empire-app/f/5ff76c8ac0e01bc44da6570841859bb1/p.json",
@@ -62,19 +54,8 @@
    "last_commit_at": "2026-12-10T14:13:32+02:00",
    "last_commit_sha": "f055d527",
    "age_hours": 64.4,
-   "state": "stale",
-   "reason_ar": "آخر كتابة 64.4 ساعة، والنافذة 28 ساعة"
-  },
-  {
-   "file": "empire-app/status/plan4.json",
-   "writer": "خط التطبيق (`empire-app/tools/build_plan4.py`) — ممنوع يتلمس من غير أمر",
-   "in_writers_md": true,
-   "window_hours": 28,
-   "last_commit_at": "2026-12-08T10:10:39+02:00",
-   "last_commit_sha": "cb91fb3a",
-   "age_hours": 116.4,
-   "state": "stale",
-   "reason_ar": "آخر كتابة 116.4 ساعة، والنافذة 28 ساعة"
+   "state": "external",
+   "reason_ar": "اتدمج بإيد؛ مفيش سكربت في الريبو بيكتبه — آخر تحديث 2026-12-10"
   },
   {
    "file": "empire-app/status/register.json",
@@ -84,8 +65,30 @@
    "last_commit_at": "2026-12-09T10:41:18+02:00",
    "last_commit_sha": "1272c8e2",
    "age_hours": 91.9,
-   "state": "stale",
-   "reason_ar": "آخر كتابة 91.9 ساعة، والنافذة 28 ساعة"
+   "state": "external",
+   "reason_ar": "بيتغذى من برّه الريبو؛ build_compliance.py بيقراه كمدخل بس — آخر تحديث 2026-12-09"
+  },
+  {
+   "file": "empire-app/status/plan4.json",
+   "writer": "خط التطبيق (`empire-app/tools/build_plan4.py`) — ممنوع يتلمس من غير أمر",
+   "in_writers_md": true,
+   "window_hours": 28,
+   "last_commit_at": "2026-12-08T10:10:39+02:00",
+   "last_commit_sha": "cb91fb3a",
+   "age_hours": 116.5,
+   "state": "stopped_by_order",
+   "reason_ar": "موقوف بأمر — ممنوع يتلمس من غير أمر صريح"
+  },
+  {
+   "file": "empire-app/data/products.json",
+   "writer": "خط المتجر (`shop/_src/build.py`)",
+   "in_writers_md": true,
+   "window_hours": 28,
+   "last_commit_at": "2026-12-11T08:23:18+02:00",
+   "last_commit_sha": "de7aeafb",
+   "age_hours": 46.2,
+   "state": "event_driven",
+   "reason_ar": "بيتحدث لما منتج أو سعر يتغير — حدث، مش ساعة"
   },
   {
    "file": "data/posts/feed.json",
@@ -127,9 +130,9 @@
    "window_hours": 28,
    "last_commit_at": "2026-12-12T18:28:13+02:00",
    "last_commit_sha": "4d3274f0",
-   "age_hours": 12.1,
+   "age_hours": 12.2,
    "state": "ok",
-   "reason_ar": "آخر كتابة 12.1 ساعة، والنافذة 28 ساعة"
+   "reason_ar": "آخر كتابة 12.2 ساعة، والنافذة 28 ساعة"
   },
   {
    "file": "data/trends/demand_list.json",
@@ -138,9 +141,9 @@
    "window_hours": 28,
    "last_commit_at": "2026-12-12T18:28:13+02:00",
    "last_commit_sha": "4d3274f0",
-   "age_hours": 12.1,
+   "age_hours": 12.2,
    "state": "ok",
-   "reason_ar": "آخر كتابة 12.1 ساعة، والنافذة 28 ساعة"
+   "reason_ar": "آخر كتابة 12.2 ساعة، والنافذة 28 ساعة"
   },
   {
    "file": "data/trends/latest.json",
@@ -292,9 +295,9 @@
    "window_hours": null,
    "last_commit_at": "2026-12-08T22:34:36+02:00",
    "last_commit_sha": "227e36fc",
-   "age_hours": 104.0,
+   "age_hours": 104.1,
    "state": "ok",
-   "reason_ar": "مكتوب بإيد، آخر تعديل 104.0 ساعة — مفيش نافذة تجديد عليه"
+   "reason_ar": "مكتوب بإيد، آخر تعديل 104.1 ساعة — مفيش نافذة تجديد عليه"
   },
   {
    "file": "empire-app/data/plan.json",
