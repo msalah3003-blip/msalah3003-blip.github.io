@@ -9,6 +9,13 @@ on:
   push:
     branches: [main]
   workflow_dispatch:
+  # A push made with GITHUB_TOKEN does not start other workflows, so the trends workflow's own commits
+  # never reached this one: measured 2026-12-13, commits at 23:45:56Z and 23:46:46Z produced no Pages run
+  # at all while a token-pushed commit at 23:30:17Z did, and the site kept serving 17:27:37Z files that
+  # the repo had already replaced. workflow_run is not suppressed by that rule.
+  workflow_run:
+    workflows: ["trends"]
+    types: [completed]
 
 permissions:
   contents: read
@@ -22,6 +29,8 @@ concurrency:
 jobs:
   build:
     runs-on: ubuntu-latest
+    # a trends run that failed committed nothing, so there is nothing new to publish
+    if: github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success'
     steps:
       - name: Checkout
         uses: actions/checkout@v4
