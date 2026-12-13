@@ -83,7 +83,30 @@ PY
 # GitHub Pages and anyone with the link can read it). The screen still has to name its rows, so the
 # names are baked into the build from a local file that is never committed and never served.
 # No file means no names: the screen says «بدون اسم» rather than inventing a number as an identity.
-NAMES_FILE="${MON_NAMES_FILE:-/downloads/apk/mon-names.json}"
+# Order of preference:
+#   1. $MON_NAMES_FILE, if the caller points at a file
+#   2. the Worker's KV key `mon:names`, read with the Cloudflare token from the vault
+#   3. no names at all: rows say «بدون اسم» instead of a number pretending to be an identity
+NAMES_FILE="${MON_NAMES_FILE:-/tmp/mon-names.json}"
+CF_TOKEN_FILE="${CF_TOKEN_FILE:-/home/sandbox/.vault/cloudflare-api-token-oneworld-wrangler-e36c46/password}"
+if [ ! -f "$NAMES_FILE" ] && [ -f "$CF_TOKEN_FILE" ]; then
+python3 - "$NAMES_FILE" "$CF_TOKEN_FILE" <<'PY'
+import json, sys, urllib.request
+out, tokfile = sys.argv[1], sys.argv[2]
+tok = open(tokfile).read().strip()
+url = ('https://api.cloudflare.com/client/v4/accounts/946d55ea3a94dc25b0a56326679e850b'
+       '/storage/kv/namespaces/7fa6f8cab7be4252a0845a41f974c956/values/mon:names')
+r = urllib.request.Request(url, headers={'Authorization': 'Bearer ' + tok,
+                                         'User-Agent': 'one-world-build'})
+try:
+    with urllib.request.urlopen(r, timeout=60) as resp:
+        names = json.loads(resp.read().decode('utf-8'))
+    open(out, 'w', encoding='utf-8').write(json.dumps(names, ensure_ascii=False, sort_keys=True))
+    print('build_apk: %d account names read from KV mon:names' % len(names))
+except Exception as e:
+    print('build_apk: could not read mon:names from KV (%s) — rows stay unnamed' % e)
+PY
+fi
 if [ -f "$NAMES_FILE" ]; then
 python3 - "$TREE/app/src/main/assets/index.html" "$NAMES_FILE" <<'PY'
 import io, json, re, sys
