@@ -129,18 +129,27 @@ def read_json(path):
 
 
 def served_json(name):
-    """Data file: the served copy is the truth, the repo copy is the fallback."""
+    """Data file: read the tree on disk first, the published URL only as a fallback.
+
+    Until 2026-12-13 every reading here came from https://msalah3003-blip.github.io/... That stopped
+    being true the moment the published tree stopped carrying empire-app: the first scan after that
+    read 404 for its own inputs and would have reported an empty project. The file in the checkout is
+    the same file that gets committed, so reading it is not a downgrade, it is the earlier truth: what
+    will be built, rather than what happened to be served.
+    """
+    local = DATA / name
+    try:
+        return json.loads(local.read_text(encoding="utf-8")), "tree"
+    except Exception:
+        pass
     code, text = get_text("%s/empire-app/data/%s" % (BASE, name))
     if code == 200:
         try:
             return json.loads(text), "served"
         except ValueError:
             pass
-    data = read_json(DATA / name)
-    return data, ("repo" if data is not None else "missing")
+    return None, "missing"
 
-
-# ---------------------------------------------------------------- site state
 
 def sitemap_state():
     """Every sitemap in robots.txt, every URL in them, every URL fetched."""

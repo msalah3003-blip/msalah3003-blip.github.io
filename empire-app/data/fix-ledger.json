@@ -1,0 +1,88 @@
+{
+ "schema": "empire.fix-ledger/1",
+ "what_ar": "سجل الإصلاحات: كل فجوة اتقفلت بتسجل هنا بالكوميت وتاريخه وإثبات من الموقع المنشور. المحرك بيقراه وينشر عدده، عشان الفرق بين «شغال» و«بيقترح» يبقى رقم مش كلام.",
+ "rule_ar": "ما فيش صف من غير كوميت ومن غير إثبات من المنشور. والصف ما بيقفلش فجوة غير اللي بيسميها بـgap_ids بالاسم — مفتاح واحد مش بيقفل 11 سؤال مختلف.",
+ "entries": [
+  {
+   "fixed_at": "2026-12-13T07:13:00+02:00",
+   "gap": "ask.no_instrument",
+   "what_ar": "مفيش أداة بتعدّ فتحات الصفحات غير على /go/yt/ واحدة. بقى فيه عدّاد في /i18n.js بيعدّ كل صفحة بتحمّله، بمفتاح من مسار الصفحة.",
+   "commits": [
+    "f193820",
+    "c708e17",
+    "469cc69"
+   ],
+   "proof": "https://msalah3003-blip.github.io/empire-app/data/gaps.json → counters.wired_since",
+   "verified_how_ar": "بفتح الصفحة في براوزر حقيقي: pv-home كان Key not found وبقى 1 بعد التحميل."
+  },
+  {
+   "fixed_at": "2026-12-13T07:16:00+02:00",
+   "gap": "counter.key_length",
+   "what_ar": "مفتاح الصفحة الرئيسية كان 'pv' (حرفين) والخدمة بترفض أقل من 3، فالرئيسية كانت هتعدّ صفر وهي شغالة.",
+   "commits": [
+    "469cc69"
+   ],
+   "proof": "https://msalah3003-blip.github.io/empire-app/data/gaps.json → counters.key_rule_ar",
+   "verified_how_ar": "طلب العدّاد لـ pv-home بعد التحميل رجّع قيمة، وpv رجّع Invalid key."
+  },
+  {
+   "fixed_at": "2026-12-13T07:18:00+02:00",
+   "gap": "counter.transport",
+   "what_ar": "sendBeacon وPOST مرفوضين عند الخدمة وبيفشلوا بصمت، فالعدّاد كان هيفضل صفر من غير أي خطأ.",
+   "commits": [
+    "c708e17"
+   ],
+   "proof": "https://msalah3003-blip.github.io/i18n.js → image ping بـGET مع كسر كاش",
+   "verified_how_ar": "GET /hit رجّع value، وPOST رجّع Failed to fetch في نفس الصفحة."
+  },
+  {
+   "fixed_at": "2026-12-13T07:26:00+02:00",
+   "gap": "counter.coverage",
+   "what_ar": "التغطية كانت صفحة واحدة. اتوصل العدّاد في 3 ريبوهات كاملة (english-bel-arabiyy 9، simple-science 43، future-world 40) وفي 331 صفحة في ريبو الدومين.",
+   "commits": [
+    "9cb6bfb",
+    "7c77380",
+    "2bc9ab4",
+    "36cc9e7"
+   ],
+   "proof": "https://msalah3003-blip.github.io/empire-app/data/gaps.json → state.site.counter_pages",
+   "verified_how_ar": "المحرك بيكرول الموقع المنشور نفسه: 653 من 849 = 76.9%، و0 صفحة رجعت (فحص الانحدار).",
+   "gap_ids": [
+    "counter.coverage:counter_coverage"
+   ]
+  },
+  {
+   "fixed_at": "2026-12-13T07:13:00+02:00",
+   "gap": "act_gate.false_green",
+   "what_ar": "البوابة كانت بتتفتح على 8.4 ساعة تشابه — صباح شغل واحد — وبتقول allowed=true.",
+   "commits": [
+    "f193820"
+   ],
+   "proof": "https://msalah3003-blip.github.io/empire-app/data/gaps.json → act_gate.act_allowed = null",
+   "verified_how_ar": "المنشور بيرجّع null مع سبب مكتوب، والشرط 24 ساعة."
+  },
+  {
+   "fixed_at": "2026-12-13T07:13:00+02:00",
+   "gap": "counter.fossil_key",
+   "what_ar": "المفتاح mozakra-arabic مكانش بيتنادى من أي صفحة، والستة اللي فيه من تجاربي مش من زوار.",
+   "commits": [
+    "f193820"
+   ],
+   "proof": "https://msalah3003-blip.github.io/empire-app/data/gaps.json → counters.retired",
+   "verified_how_ar": "مفيش أي إشارة للمفتاح في الموقع المنشور، والمفتاح الجديد /mozakra/ بقى pv-mozakra."
+  },
+  {
+   "fixed_at": "2026-12-13T14:58:00+02:00",
+   "gap": "site.duplicate_url",
+   "gap_ids": [],
+   "what_ar": "صفحات الأقسام كانت معلنة مرتين: في خريطة الجذر وفي خرائط الأقسام. أول إصلاح شال 6 سطور من دفعة أولى وساب 4 من دفعة تانية (surveying-gis مرتين، water-drainage مرتين)، فخريطة الجذر وقفت على 115 مش نضيفة. الإصلاح الكامل خلّاها 111 و0 تكرار بين كل الخرائط.",
+   "commits": [
+    "426b2c6",
+    "814a309"
+   ],
+   "proof": "https://msalah3003-blip.github.io/empire-app/data/gaps.json → state.site.duplicates_count = 0 و one_declaration_per_page = true و root_map_urls = 111",
+   "verified_how_ar": "الفحص بقى يقيس الخاصية نفسها مش قايمتي: كل لينك بيتجمع مع أسماء الخرائط اللي أعلنته، وأي لينك في أكتر من خريطة بيطلع بالاسم. اتأكدت محليًا كمان: 468 لينك في كل الخرائط، 468 فريد، 0 مكرر.",
+   "lesson_ar": "إصلاح بيشيل الحالات اللي لقيتها مش نفس الفحص إن مفيش حالة فضلت. الفحص لازم يقيس الخاصية، مش الليستة اللي بدأت منها."
+  }
+ ]
+}
