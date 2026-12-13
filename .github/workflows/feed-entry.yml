@@ -62,22 +62,23 @@ jobs:
           git config user.email "publisher@users.noreply.github.com"
           git add empire-app/data/construction/feed.json
           git commit -m "construction feed: entry from issue #${{ inputs.issue || github.event.issue.number }}"
-          if git push; then echo "pushed"; exit 0; fi
-          # the feed is generated from its own entries: a rejected push is rebuilt, never merged.
-          # Re-running the appender on the new head is the rebuild.
-          echo "::warning::push rejected; rebuilding the entry against the new head"
-          git reset --hard origin/main
-          python3 empire-app/tools/append_construction_feed.py --from-issue ${{ inputs.issue || github.event.issue.number }}
-          git add empire-app/data/construction/feed.json
-          if git diff --cached --quiet; then
-            # Two runs for the same issue in the same second: one publishes, the other finds it done.
-            # That is the work being complete, not a failure. A red run for it teaches everyone to
-            # ignore red, and then a real failure walks past unread. Red stays for what needs a human.
-            echo "::notice::the entry is already on main - another run published it. Nothing to do."
-            exit 0
-          fi
-          git commit -m "construction feed: entry from issue #${{ inputs.issue || github.event.issue.number }} (rebuilt)"
-          if git push; then echo "pushed after rebuild"; exit 0; fi
-          echo "::error::push rejected twice; the entry was not published. Run is red on purpose."
+          # The feed is generated from its own entries: a rejected push is rebuilt, never merged.
+          # Several issues opened in the same second each append to their own copy and race for the
+          # push; measured 2026-12-13, three runs at 10:21 each appended and all three pushes lost, and
+          # one retry was not enough. Five attempts, each re-appending against the new head.
+          for i in 1 2 3 4 5; do
+            if git push; then echo "pushed on attempt $i"; exit 0; fi
+            echo "::warning::push rejected on attempt $i; rebuilding the entry against the new head"
+            git reset --hard origin/main
+            python3 empire-app/tools/append_construction_feed.py --from-issue ${{ inputs.issue || github.event.issue.number }} | tee -a /tmp/append.log
+            if git diff --quiet -- empire-app/data/construction/feed.json; then
+              # the entry is on main already: another run published it. That is the work being done.
+              echo "::notice::the entry is already on main - another run published it. Nothing to do."
+              exit 0
+            fi
+            git add empire-app/data/construction/feed.json
+            git commit -m "construction feed: entry from issue #${{ inputs.issue || github.event.issue.number }} (rebuilt)"
+            sleep 8
+          done
+          echo "::error::push rejected five times; the entry was not published. Run is red on purpose."
           exit 1
-
