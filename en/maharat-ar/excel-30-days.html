@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A 30-day plan to learn Excel from zero</title>
+<meta name="description" content="A practical 30-day Excel plan: four weeks, daily 45-minute exercises, the formulas that matter, pivot tables, and a real expense-analysis project.">
+<link rel="canonical" href="https://msalah3003-blip.github.io/en/maharat-ar/excel-30-days.html">
+<style>
+body{font-family:system-ui,"Segoe UI",Tahoma,sans-serif;line-height:1.8;max-width:760px;margin:0 auto;padding:24px;color:#1a1a1a;background:#fff}
+h1{font-size:1.9rem;line-height:1.35}h2{font-size:1.25rem;margin-top:2rem}
+a{color:#0b5cad}small{color:#666}
+table{border-collapse:collapse;width:100%;margin:1rem 0}td,th{border:1px solid #ddd;padding:6px 8px;text-align:left}
+code{background:#f4f4f4;padding:1px 4px;border-radius:3px;font-size:.92em}
+
+</style>
+</head>
+<body>
+
+<h1>A 30-day plan to learn Excel from zero</h1>
+<p><small>45 minutes a day, six days a week, and one result at the end of the month: a single workbook with a real analysis you can explain out loud.</small></p>
+
+<p>The method that fails: watch a two-hour course, feel like you understood it, forget all of it in a week because you never typed a single formula. The method that works: every day you learn one small thing and use it in the same sitting on data you already have.</p>
+
+<h2>Week 1: the cell and the reference</h2>
+<p>Most people rush this week. It is the foundation for everything after it.</p>
+<ul>
+<li><strong>Day 1:</strong> the difference between <code>A1</code>, <code>$A$1</code> and <code>A$1</code>. Exercise: a column of 10 prices, and a second column adding 14% tax through one absolute reference.</li>
+<li><strong>Day 2:</strong> conditional formatting. Colour every cell above the average. Same column.</li>
+<li><strong>Day 3:</strong> data validation: a dropdown of five options in a "status" column.</li>
+<li><strong>Day 4:</strong> freeze panes, text to columns, remove duplicates.</li>
+<li><strong>Day 5:</strong> errors: <code>#N/A</code>, <code>#REF!</code>, <code>#DIV/0!</code> — what causes each and how to fix it.</li>
+<li><strong>Day 6:</strong> rebuild days 1–5 in a new file without looking.</li>
+</ul>
+
+<h2>Week 2: the formulas that do the work</h2>
+<table>
+<tr><th>Formula</th><th>What it does</th><th>Example use</th></tr>
+<tr><td><code>SUMIFS</code></td><td>Sum on two or more conditions</td><td>Sales for the Alexandria branch in March</td></tr>
+<tr><td><code>COUNTIFS</code></td><td>Count on two conditions</td><td>Invoices overdue by more than 30 days</td></tr>
+<tr><td><code>IF</code> / <code>IFS</code></td><td>A conditional decision</td><td>Amount above the limit becomes "needs approval"</td></tr>
+<tr><td><code>XLOOKUP</code></td><td>Pull a value from another table</td><td>Customer name from an invoice number</td></tr>
+<tr><td><code>TEXT</code></td><td>Turn a number into formatted text</td><td>Combine a date into a title</td></tr>
+</table>
+<p>Rule for the week: do not copy formulas. Type each one at least once. Copying tells you a formula exists; typing tells you how to use it.</p>
+
+<h2>Week 3: tables and analysis</h2>
+<ul>
+<li><strong>Days 1–2:</strong> convert the data to a table (<code>Ctrl+T</code>) so formulas grow with new rows.</li>
+<li><strong>Days 3–4:</strong> pivot tables: sales by month and branch, then by customer. This is the most important week of the plan.</li>
+<li><strong>Day 5:</strong> slicers, connected across more than one pivot.</li>
+<li><strong>Day 6:</strong> Power Query: import a CSV, clean it (drop a column, fix a type), then refresh after adding rows.</li>
+</ul>
+
+<h2>Week 4: a real project</h2>
+<p>Three months of expenses, three files, each with date, category, amount, payment method.</p>
+<ol>
+<li>Combine them with Power Query.</li>
+<li>Add a month column from the date.</li>
+<li>Pivot: total amount by month and by category.</li>
+<li>Add each category's share of the total, sorted descending.</li>
+<li>One cell at the top holding the largest category, using <code>INDEX</code>+<code>MATCH</code> or <code>XLOOKUP</code>.</li>
+<li>Write five lines below the table explaining the numbers: what rose, what fell, and what decision follows.</li>
+</ol>
+<p>That last step separates a file of numbers from a report. If you cannot explain a figure in one sentence, you do not own it yet.</p>
+
+<h2>Mistakes that cost you the month</h2>
+<ul>
+<li><strong>Merged cells:</strong> they break sorting, filtering and pivot tables. Use "centre across selection" instead.</li>
+<li><strong>Numbers stored as text:</strong> a small green triangle, and sums that come out zero. Fix with <code>VALUE</code> or a type change in Power Query.</li>
+<li><strong>Forgotten references:</strong> you dragged a formula down and the references moved with it. Lock the cell with <code>$</code>.</li>
+<li><strong>Relying on colour:</strong> marking rows by colour instead of a status column breaks filtering and analysis.</li>
+</ul>
+
+<h2>How you know you learned it</h2>
+<p>If someone opens your file and asks why a category is larger than the one before, and you answer in 30 seconds from the data in the file, you learned it. If you have to open the file and search, you need another week.</p>
+
+<p><small>Educational content. Formula names follow modern Excel (Microsoft 365). <code>XLOOKUP</code> does not exist in older versions; use <code>VLOOKUP</code> or <code>INDEX</code>+<code>MATCH</code>.</small></p>
+<h2>Sister sites</h2>
+<ul>
+<li><a href="https://msalah3003-blip.github.io/en/maharat-ar/">Skills — learn on a schedule</a></li>
+<li><a href="https://msalah3003-blip.github.io/en/ai-amali-ar/">AI at work</a></li>
+<li><a href="https://msalah3003-blip.github.io/en/">All sites and channels</a></li>
+</ul>
+
+</body>
+</html>

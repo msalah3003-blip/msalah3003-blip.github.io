@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Writing a prompt that returns a result you can check</title>
+<meta name="description" content="Five parts in every prompt: role, input, limits, output shape, and the check — plus the signs a result needs doubt.">
+<link rel="canonical" href="https://msalah3003-blip.github.io/en/ai-amali-ar/writing-a-prompt.html">
+<style>
+body{font-family:system-ui,"Segoe UI",Tahoma,sans-serif;line-height:1.8;max-width:760px;margin:0 auto;padding:24px;color:#1a1a1a;background:#fff}
+h1{font-size:1.9rem;line-height:1.35}h2{font-size:1.25rem;margin-top:2rem}
+a{color:#0b5cad}small{color:#666}
+table{border-collapse:collapse;width:100%;margin:1rem 0}td,th{border:1px solid #ddd;padding:6px 8px;text-align:left}
+code{background:#f4f4f4;padding:1px 4px;border-radius:3px;font-size:.92em}
+
+</style>
+</head>
+<body>
+
+<h1>Writing a prompt that returns a result you can check</h1>
+<p><small>The difference between a prompt that returns polished text and one that returns usable work is that you define the shape, the limits and the check before you write it.</small></p>
+
+<h2>Five parts in every prompt</h2>
+<table>
+<tr><th>Part</th><th>Example</th></tr>
+<tr><td>Role</td><td>"You are a quantity reviewer on a construction project"</td></tr>
+<tr><td>Input</td><td>"I will paste 20 rows: item, unit, quantity, rate"</td></tr>
+<tr><td>Limits</td><td>"Do not compute anything not in the table; an empty cell stays empty, not zero"</td></tr>
+<tr><td>Output shape</td><td>"A table with the same columns plus two: total, note"</td></tr>
+<tr><td>Check</td><td>"End with the total of each column so I can compare it with my calculator"</td></tr>
+</table>
+<p>The last part is the one that changes everything. When you ask for a total, you now have a way to verify: compute it yourself. Without that step there is no way to know the result is right except re-reading everything.</p>
+
+<h2>Ask it to say "not sure"</h2>
+<p>Add: "If anything in the input is unclear, ask before you start; do not guess." Models tend to fill gaps and keep going. A prompt with that line returns questions first, which is a gain, not an interruption.</p>
+
+<h2>Ask for a source on every claim</h2>
+<p>When the output is built on text you supplied, require: "Next to each inference, give the paragraph or page number it came from." You then review three inferences instead of the whole text. An inference with no number came from outside your input, and that is the most important warning in the whole workflow.</p>
+
+<h2>Split the big task</h2>
+<p>"Summarise this contract" is weak. "Extract every clause containing an amount, with the clause number and the amount" is strong. A narrow task is easy to verify and its errors are visible. A broad task gives an impression, not a picture.</p>
+
+<h2>Three signs the result needs doubt</h2>
+<ul>
+<li><strong>A number that is not in the input:</strong> check immediately. Models fill gaps with plausible numbers.</li>
+<li><strong>Certainty about something vague:</strong> if the input is incomplete and the output is decisive, there is hidden guessing.</li>
+<li><strong>A different answer to the same question:</strong> ask again, and if the answer changes, the output was not grounded in the input.</li>
+</ul>
+
+<h2>One rule is enough</h2>
+<p>Before you press send, ask: "How will I know this is wrong?" If you cannot answer, the prompt is not ready — not the model.</p>
+<h2>Sister sites</h2>
+<ul>
+<li><a href="https://msalah3003-blip.github.io/en/maharat-ar/">Skills — learn on a schedule</a></li>
+<li><a href="https://msalah3003-blip.github.io/en/ai-amali-ar/">AI at work</a></li>
+<li><a href="https://msalah3003-blip.github.io/en/">All sites and channels</a></li>
+</ul>
+
+</body>
+</html>
