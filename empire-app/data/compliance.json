@@ -1,6 +1,6 @@
 {
  "schema": "empire.compliance/1",
- "generated_at": "2026-12-13T17:26:58+0200",
+ "generated_at": "2026-12-13T17:27:39+0200",
  "feed": "https://msalah3003-blip.github.io/empire-app/data/compliance.json",
  "note_ar": "سجل القوانين والالتزام. الحسابات بالاسم مش في الملف العام ده (زي ملف السجل): الملف بيحمل عدد الحسابات لكل منصة وتغطية القواعد، والقائمة الكاملة في شاشة الملف الخاصة. كل قاعدة هنا مقروءة من صفحة المنصة نفسها النهاردة، ومعاها رابطها ووقت قراءتها ونص مقتطف منها. أي قاعدة مش مقروءة من المصدر بتتكتب «غير متحقق» ومابتوقفش نشر. الفحص بيرجع block/warn/pass، ولما ميقدرش يفحص قاعدة بيقول manual مش pass.",
  "method_ar": "القراءة بطريقتين: طلب HTTP عادي بوكيل متصفح، وللصفحات اللي بتتعرض في المتصفح (client-side) قراءة عبر متصفح حقيقي ونصها بيتحفظ بتاريخه في pages/. المقتطف بيتقص من نص الصفحة نفسها بالسكربت، ولو الكلمة مش موجودة القاعدة بتفضل غير متحققة. الصفحة اللي مش بتفتح أصلاً بتتسجل «غير متاح» بسببها، واللي مقريناهاش بتتسجل «غير متحقق» — الاتنين مش حاجة واحدة.",
@@ -17,12 +17,12 @@
   "read_at": "2026-12-09T01:56:12+00:00"
  },
  "counts": {
-  "sources_read": 43,
-  "sources_read_today": 43,
+  "sources_read": 44,
+  "sources_read_today": 44,
   "sources_with_rules": 38,
   "sources_no_rule": 6,
   "sources_no_rule_reasoned": 6,
-  "sources_stale": 1,
+  "sources_stale": 0,
   "sources_dropped": 0,
   "sources_unavailable": 0,
   "sources_unverified": 0,
@@ -34,7 +34,7 @@
   "adsense_sites": 22,
   "rules": 89,
   "rules_verified": 89,
-  "rules_stale_in_force": 3,
+  "rules_stale_in_force": 0,
   "rules_not_enforced": 0,
   "rules_auto": 29,
   "rules_manual": 60,
@@ -43,7 +43,7 @@
   "assets": 42,
   "assets_unverified_coverage": 0,
   "risks_block": 6,
-  "risks_warn": 1,
+  "risks_warn": 0,
   "posts_checked": 114
  },
  "gate": {
@@ -1353,18 +1353,18 @@
    "url": "https://cdn.kobo.com/merch-assets/writinglife/KOBO/en-US/serviceAgreement.html",
    "final_url": "https://cdn.kobo.com/merch-assets/writinglife/KOBO/en-US/serviceAgreement.html",
    "http": 200,
-   "read_at": "2026-12-11T08:41:32+0200",
-   "chars": 32405,
+   "read_at": "2026-12-13T17:27:38+0200",
+   "chars": 32282,
    "sha256": null,
    "text_sha256": "1ec1c1e18dcae369",
-   "state": "stale",
-   "stale_since": "2026-12-11T08:41:32+0200",
-   "last_ok_at": "2026-12-11T08:41:32+0200",
-   "days_stale": 2,
+   "state": "read",
+   "stale_since": "2026-12-13T17:27:38+0200",
+   "last_ok_at": "2026-12-13T17:27:38+0200",
+   "days_stale": 0,
    "fail_streak": 0,
    "enforcing": true,
-   "read_how": "browser",
-   "reason": "النسخة المقروءة بالمتصفح من 2 يوم — مش قراءة النهاردة"
+   "read_how": "browser (config-c), full page innerText",
+   "reason": null
   },
   {
    "id": "x_rules",
@@ -1694,22 +1694,7 @@
    "reason": null
   }
  ],
- "stale_sources": [
-  {
-   "id": "kobo_service_agreement",
-   "platform": "kobo",
-   "url": "https://cdn.kobo.com/merch-assets/writinglife/KOBO/en-US/serviceAgreement.html",
-   "days_stale": 2,
-   "last_ok_at": "2026-12-11T08:41:32+0200",
-   "http": 200,
-   "reason": "النسخة المقروءة بالمتصفح من 2 يوم — مش قراءة النهاردة",
-   "rules": [
-    "kobo.terminate_any_reason",
-    "kobo.remove_any_work",
-    "kobo.public_domain_undifferentiated"
-   ]
-  }
- ],
+ "stale_sources": [],
  "dropped_sources": [],
  "platforms": [
   {
@@ -2061,7 +2046,7 @@
    ],
    "rules_verified": 3,
    "rules_inherited_from": [],
-   "own_policy_read": false,
+   "own_policy_read": true,
    "state": "verified"
   },
   {
@@ -2717,13 +2702,13 @@
    "severity": "block",
    "source_id": "kobo_service_agreement",
    "source_url": "https://cdn.kobo.com/merch-assets/writinglife/KOBO/en-US/serviceAgreement.html",
-   "read_at": "2026-12-11T08:41:32+0200",
+   "read_at": null,
    "title_ar": "كوبو تقدر توقف حسابك لأي سبب",
    "what_ar": "اتفاقية Kobo Writing Life بتقول إنها تقدر توقف أو تقفل وصولك في أي وقت ولأي سبب أو من غير سبب.",
    "quote": "We may (i) terminate or suspend your access to Kobo Writing Life at any time and for any reason or no reason, including acting unreasonably.",
    "verified": true,
-   "stale": true,
-   "days_stale": 2,
+   "stale": false,
+   "days_stale": 0,
    "check": {
     "kind": "account_risk",
     "params": {}
@@ -2738,13 +2723,13 @@
    "severity": "block",
    "source_id": "kobo_service_agreement",
    "source_url": "https://cdn.kobo.com/merch-assets/writinglife/KOBO/en-US/serviceAgreement.html",
-   "read_at": "2026-12-11T08:41:32+0200",
+   "read_at": null,
    "title_ar": "كوبو تقدر تشيل أي عمل",
    "what_ar": "كوبو بتقبل أو ترفض أو توقف أو تشيل أي عمل بتقدمه، بتقديرها هي.",
    "quote": "Kobo may at any time accept, reject, suspend or remove any Works that you have provided at its sole discretion, for any reason or no reason, including acting unreasonably.",
    "verified": true,
-   "stale": true,
-   "days_stale": 2,
+   "stale": false,
+   "days_stale": 0,
    "check": {
     "kind": "account_risk",
     "params": {}
@@ -2759,13 +2744,13 @@
    "severity": "warn",
    "source_id": "kobo_service_agreement",
    "source_url": "https://cdn.kobo.com/merch-assets/writinglife/KOBO/en-US/serviceAgreement.html",
-   "read_at": "2026-12-11T08:41:32+0200",
+   "read_at": null,
    "title_ar": "كتب الملكية العامة المكررة",
    "what_ar": "كوبو بتحتمل تشيل كتب الملكية العامة اللي مش متمايزة عن الموجود في متجرها.",
    "quote": "Kobo is likely to remove Public Domain eBooks that are undifferentiated from content available on the Kobo store.",
    "verified": true,
-   "stale": true,
-   "days_stale": 2,
+   "stale": false,
+   "days_stale": 0,
    "check": {
     "kind": "public_domain",
     "params": {}
@@ -4241,19 +4226,6 @@
    "source_url": "https://support.google.com/publisherpolicies/answer/10502938",
    "quote": "Learn more about out of context ads Google-served ads on screens with replicated content We do not allow Google-served ads on screens: with embedded or copied content from others without additional commentary, curation, or otherwise adding value to that content.",
    "read_at": "2026-12-10T05:50:20+0200"
-  },
-  {
-   "id": "rk-stale-kobo_service_agreement",
-   "asset_id": null,
-   "site": "kobo_service_agreement",
-   "post": null,
-   "rule_id": null,
-   "kind": "stale_source",
-   "level": "warn",
-   "why_ar": "الصفحة مردّتش آخر محاولة (http 200) — آخر قراءة سليمة 2026-12-11 الساعة 08:41، و3 قواعد لسه شغالة من النسخة القديمة",
-   "source_url": "https://cdn.kobo.com/merch-assets/writinglife/KOBO/en-US/serviceAgreement.html",
-   "quote": null,
-   "read_at": "2026-12-11T08:41:32+0200"
   }
  ],
  "asset_coverage": [
@@ -4463,22 +4435,12 @@
  ],
  "excluded_from_counts": null,
  "card_notes_ar": [
-  "43 مصدر مقروء النهاردة من 44 · 38 منهم بقواعد · 89 قاعدة · 6 مقروء ومفيش منه قاعدة (لكل واحد سبب مكتوب).",
+  "44 مصدر مقروء النهاردة من 44 · 38 منهم بقواعد · 89 قاعدة · 6 مقروء ومفيش منه قاعدة (لكل واحد سبب مكتوب).",
   "42 حساب مقاس، كل واحد بتاريخ قراءته.",
   "فيسبوك: ١٠ صفحات، ٥ منهم مسمّاة في القراءة.",
   "الـ٢٨ حساب اللي كانوا في العدّ القديم اتشالوا لأن شاردهم كان مكتوب بالإيد، مش لأنهم ضاعوا."
  ],
- "sources_not_read_today": [
-  {
-   "id": "kobo_service_agreement",
-   "platform": "kobo",
-   "url": "https://cdn.kobo.com/merch-assets/writinglife/KOBO/en-US/serviceAgreement.html",
-   "http": 200,
-   "state": "stale",
-   "read_at": "2026-12-11T08:41:32+0200",
-   "reason": "النسخة المقروءة بالمتصفح من 2 يوم — مش قراءة النهاردة"
-  }
- ],
+ "sources_not_read_today": [],
  "sources_no_rule": [
   {
    "id": "blogger_42673",
@@ -4541,7 +4503,7 @@
    "pass": 111,
    "block": 3
   },
-  "when": "2026-12-13T17:26:58+0200",
+  "when": "2026-12-13T17:27:39+0200",
   "what_ar": "شغّلت البوابة على آخر 114 منشور من 19 مدونة (6 لكل مدونة) بنصوصها من فيدات المدونات نفسها."
  }
 }
