@@ -142,6 +142,17 @@ for slug, (plat, url, why) in SOURCE_BLOCKED.items():
                     "http": m.get("http"), "read_at": m.get("read_at"), "chars": m.get("chars"),
                     "sha256": m.get("sha256"), "state": "unverified", "reason": why})
 
+# A source whose page cannot be reached and has no earlier good copy is UNAVAILABLE, not
+# unverified. "Unverified" means we have not done the reading and it is our gap; "unavailable"
+# means the source itself is shut (page removed, site closed, a public policy behind a sign-in
+# wall). The card must not blur the two, so they are separate states and separate counts.
+SOURCE_UNAVAILABLE = {}   # slug: (platform, url, reason in words)
+for slug, (plat, url, why) in SOURCE_UNAVAILABLE.items():
+    m = meta.get(slug, {})
+    sources.append({"id": slug, "platform": plat, "url": url, "final_url": m.get("final_url"),
+                    "http": m.get("http"), "read_at": None, "chars": 0, "sha256": None,
+                    "state": "unavailable", "reason": why})
+
 # ------------------------------------------------- sources read through a browser
 # A few policy pages render client-side: a plain HTTP fetch returns the marketing shell, so
 # the rendered text is read through the browser and kept as a dated snapshot. A snapshot older

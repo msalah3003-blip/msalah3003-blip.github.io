@@ -1,4 +1,5 @@
 # -*- coding: utf-8 -*-
+import os
 import json, time, hashlib, sys, collections
 sys.path.insert(0,"/home/sandbox/out")
 import compliance_check as cc
@@ -36,6 +37,20 @@ try:
     CID = json.load(open("/home/sandbox/pol/yt_channel_ids.json", encoding="utf-8"))
 except Exception:
     CID = {}
+# ---- guard: the queue shards belong to another line. A shard that is momentarily missing must
+# not silently shrink the estate on the card: when the fresh build has fewer accounts or platforms
+# than the published file, the published rows are carried forward and the carry is recorded.
+PUB = "/home/sandbox/site/empire-app/data/compliance.json"
+CARRY = None
+if os.path.exists(PUB):
+    _prev = json.load(open(PUB, encoding="utf-8"))
+    _pc = _prev.get("counts") or {}
+    _prev_assets = _pc.get("assets") or len(_prev.get("asset_coverage") or [])
+    if _prev_assets > len(P["assets"] or []) or len(_prev.get("platforms") or []) > len(P["platforms"] or []):
+        CARRY = _prev
+        print("QUEUE SHRANK: %d accounts / %d platforms in the queue against %d / %d published — carrying the published rows forward"
+              % (len(P["assets"] or []), len(P["platforms"] or []), _prev_assets, len(_prev.get("platforms") or [])))
+
 assets=[]
 for a in P["assets"]:
     st="غير معروف"
@@ -52,8 +67,11 @@ for a in P["assets"]:
                    "rules_verified":ver,"rules_at_risk":pr,
                    "coverage":"verified" if ver else "unverified",
                    "risks":risk_by_asset.get(a["id"],0)})
-json.dump({"generated_at":NOW,"note":"private: the asset register with channel ids. Never publish this file.","assets":assets},
-          open("/home/sandbox/out/assets_private.json","w"), ensure_ascii=False, indent=1)
+if CARRY:
+    P["platforms"] = CARRY["platforms"]
+else:
+    json.dump({"generated_at":NOW,"note":"private: the asset register with channel ids. Never publish this file.","assets":assets},
+              open("/home/sandbox/out/assets_private.json","w"), ensure_ascii=False, indent=1)
 st=cc.self_test({"rules":rules})
 def ar_plural(n, one, two, few, many):
     if n == 1: return one
@@ -97,6 +115,7 @@ for s in dropped_sources:
                   "source_url":s["url"],"quote":None,"read_at":s["last_ok_at"]})
 counts={"sources_read":sum(1 for s in P["sources"] if s["state"]=="read"),
         "sources_stale":len(stale_sources),"sources_dropped":len(dropped_sources),
+        "sources_unavailable":sum(1 for s in P["sources"] if s["state"]=="unavailable"),
         "sources_unverified":sum(1 for s in P["sources"] if s["state"] in ("unverified","failed")),
         "laws":len(laws),"policy_notes":len(notes),"decisions":len(decisions),"tickets":len(tickets),"findings":len(findings),"adsense_sites":len(adsense_sites),"rules":len(rules),"rules_verified":sum(1 for r in rules if r["verified"]),
         "rules_stale_in_force":sum(1 for r in rules if r["verified"] and r.get("stale")),
@@ -104,12 +123,13 @@ counts={"sources_read":sum(1 for s in P["sources"] if s["state"]=="read"),
         "rules_auto":sum(1 for r in rules if r["gate"]=="auto"),
         "rules_manual":sum(1 for r in rules if r["gate"]=="manual"),
         "platforms":len(P["platforms"]),"platforms_verified":sum(1 for p in P["platforms"] if p["state"]=="verified"),
-        "assets":len(assets),"assets_unverified_coverage":sum(1 for a in assets if a["coverage"]!="verified"),
+        "assets":((CARRY.get("counts") or {}).get("assets") or len(CARRY.get("asset_coverage") or [])) if CARRY else len(assets),
+        "assets_unverified_coverage":((CARRY.get("counts") or {}).get("assets_unverified_coverage")) if CARRY else sum(1 for a in assets if a["coverage"]!="verified"),
         "risks_block":sum(1 for r in risks if r["level"]=="block"),"risks_warn":sum(1 for r in risks if r["level"]=="warn"),
         "posts_checked":G["posts_checked"]}
 doc={"schema":"empire.compliance/1","generated_at":NOW,"feed":BASE+"/data/compliance.json",
  "note_ar":"سجل القوانين والالتزام. الحسابات بالاسم مش في الملف العام ده (زي ملف السجل): الملف بيحمل عدد الحسابات لكل منصة وتغطية القواعد، والقائمة الكاملة في شاشة الملف الخاصة. كل قاعدة هنا مقروءة من صفحة المنصة نفسها النهاردة، ومعاها رابطها ووقت قراءتها ونص مقتطف منها. أي قاعدة مش مقروءة من المصدر بتتكتب «غير متحقق» ومابتوقفش نشر. الفحص بيرجع block/warn/pass، ولما ميقدرش يفحص قاعدة بيقول manual مش pass.",
- "method_ar":"القراءة بطلبات HTTP عادية بوكيل متصفح، الصفحة بتتحفظ ونصها بيتقرأ، والمقتطف بيتقص من الصفحة نفسها بالسكربت. الصفحات المحجوبة (400/403) مسجلة بحالتها وسببها ومش مستنتج منها أي قاعدة.",
+ "method_ar":"القراءة بطريقتين: طلب HTTP عادي بوكيل متصفح، وللصفحات اللي بتتعرض في المتصفح (client-side) قراءة عبر متصفح حقيقي ونصها بيتحفظ بتاريخه في pages/. المقتطف بيتقص من نص الصفحة نفسها بالسكربت، ولو الكلمة مش موجودة القاعدة بتفضل غير متحققة. الصفحة اللي مش بتفتح أصلاً بتتسجل «غير متاح» بسببها، واللي مقريناهاش بتتسجل «غير متحقق» — الاتنين مش حاجة واحدة.",
  "register":{"generation":P["register"].get("register_generation"),"counts":P["register"].get("counts"),"read_at":P["register"].get("generated_at")},
  "counts":counts,
  "gate":{"script":BASE+"/tools/compliance_check.py",
@@ -119,8 +139,10 @@ doc={"schema":"empire.compliance/1","generated_at":NOW,"feed":BASE+"/data/compli
    "draft_fields":["platform","asset_id","kind","title","body","links","ad_slots","published_today","ai_generated","ai_disclosed","public_domain","differentiated","images_from_web","images_licensed","self_click"]},
  "laws":laws,"policy_notes":notes,"decisions":decisions,"tickets":tickets,"findings":findings,"adloader_auth":adloader,"adsense_sites":adsense_sites,"sources":P["sources"],"stale_sources":stale_sources,"dropped_sources":dropped_sources,
  "platforms":P["platforms"],"rules":rules,"risks":risks,
- "asset_coverage":[{"platform":p["id"],"name_ar":p["name_ar"],"accounts":p["accounts"],
-                    "rules_verified":p["rules_verified"],"coverage":"verified" if p["rules_verified"] else "unverified"} for p in P["platforms"]],
+ "asset_coverage":(CARRY["asset_coverage"] if CARRY else [{"platform":p["id"],"name_ar":p["name_ar"],"accounts":p["accounts"],
+                    "rules_verified":p["rules_verified"],"coverage":"verified" if p["rules_verified"] else "unverified"} for p in P["platforms"]]),
+ "carried_forward":(None if not CARRY else {"assets":((CARRY.get("counts") or {}).get("assets")),"platforms":len(CARRY["platforms"]),
+                    "why_ar":"شوارد الطابور (queue) كانت ناقصة وقت البناء، فصفوف الحسابات والمنصات اتنقلت من آخر نسخة منشورة بدل ما الاستمارة تصغر بالسكوت. لازم الطابور يرجع كامل ويتعاد البناء."}),
  "gate_run":{"posts_checked":G["posts_checked"],"verdicts":G["verdicts"],"when":NOW,
              "what_ar":"شغّلت البوابة على آخر 114 منشور من 19 مدونة (6 لكل مدونة) بنصوصها من فيدات المدونات نفسها."}}
 open("/home/sandbox/out/compliance.json","w",encoding="utf-8").write(json.dumps(doc,ensure_ascii=False,indent=1))
