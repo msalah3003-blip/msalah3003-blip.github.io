@@ -1,0 +1,102 @@
+name: publishing
+
+# The publishing line's own records, rebuilt from public feeds rather than written by hand.
+#
+# Why push and not a cron: this repository's scheduled delivery is measured at about 4% (see
+# .github/CLOCKS.md and the note at the top of gapscan.yml), so a cron here is a lottery ticket.
+# The commits that already happen are the clock.
+#
+# Three files, one owner, one run:
+#   data/posts/today.json      every post published today in Cairo, from the blogs' own feeds
+#   data/posts/feed.json       every post this line publishes, newest first, same feeds
+#   data/production-line.json  the line's own numbers, from today.json and the trend queue
+#
+# All three are derived from public Blogger feeds and the public trend payload. Nothing here needs
+# a credential beyond the repository's own GITHUB_TOKEN, and nothing here reads an account.
+
+on:
+  push:
+    branches: [main]
+    paths-ignore:
+      - "data/posts/today.json"
+      - "data/posts/feed.json"
+      - "data/production-line.json"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: publishing
+  cancel-in-progress: false
+
+jobs:
+  rebuild:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+
+      # The feed is the throttle: if it was rebuilt less than 25 minutes ago, this push is not the
+      # clock. Measured, not assumed - the same shape as gapscan's gate.
+      - name: Throttle against the last rebuild
+        id: gate
+        run: |
+          python3 - <<'PY' >> "$GITHUB_OUTPUT"
+          import json, datetime, pathlib
+          p = pathlib.Path("data/posts/feed.json")
+          if not p.exists():
+              print("run=yes"); print("age_minutes=missing"); raise SystemExit
+          try:
+              last = json.loads(p.read_text(encoding="utf-8")).get("generated_at") or ""
+              t = datetime.datetime.fromisoformat(last.replace("Z", "+00:00"))
+          except Exception:
+              print("run=yes"); print("age_minutes=unreadable"); raise SystemExit
+          now = datetime.datetime.now(t.tzinfo or datetime.timezone.utc)
+          age = (now - t).total_seconds() / 60.0
+          print("run=%s" % ("no" if age < 25 else "yes"))
+          print("age_minutes=%d" % age)
+          PY
+
+      - name: Rebuild the three files from public feeds
+        if: steps.gate.outputs.run == 'yes'
+        run: |
+          python3 tools/build_today_posts.py
+          python3 tools/build_posts_feed.py
+          python3 tools/build_production_line.py
+
+      - name: Commit and push
+        if: steps.gate.outputs.run == 'yes'
+        run: |
+          set -x
+          git config user.name "one-world publisher"
+          git config user.email "publisher@users.noreply.github.com"
+          git add data/posts/today.json data/posts/feed.json data/production-line.json || { echo "::error::git add failed: $(git status --porcelain | head -5)"; exit 1; }
+          if git diff --cached --quiet; then echo "nothing changed"; exit 0; fi
+          git commit -m "publishing: rebuild the line's records $(date -u +%Y-%m-%dT%H:%MZ)" || { echo "::error::git commit failed"; exit 1; }
+          if push_out=$(git push 2>&1); then
+            echo "$push_out"
+            git fetch -q origin main
+            if [ "$(git rev-parse HEAD)" != "$(git rev-parse origin/main)" ]; then
+              echo "::error::push reported success but HEAD is not origin/main: HEAD $(git rev-parse --short HEAD), origin/main $(git rev-parse --short origin/main)"; exit 1
+            fi
+            echo "pushed and verified"; exit 0
+          fi
+          echo "::warning::push rejected: $push_out"
+          # generated files are rebuilt, never merged
+          git fetch origin main && git reset --hard origin/main
+          python3 tools/build_today_posts.py
+          python3 tools/build_posts_feed.py
+          python3 tools/build_production_line.py
+          git add data/posts/today.json data/posts/feed.json data/production-line.json
+          git diff --cached --quiet && { echo "nothing changed after rebuild"; exit 0; }
+          git commit -m "publishing: rebuild the line's records $(date -u +%Y-%m-%dT%H:%MZ) (rebuilt)" || exit 1
+          if push_out=$(git push 2>&1); then
+            echo "$push_out"
+            git fetch -q origin main
+            if [ "$(git rev-parse HEAD)" != "$(git rev-parse origin/main)" ]; then
+              echo "::error::push after rebuild reported success but HEAD is not origin/main"; exit 1
+            fi
+            echo "pushed and verified after rebuild"; exit 0
+          fi
+          echo "::error::push rejected twice; records built but not committed: $push_out"; exit 1
