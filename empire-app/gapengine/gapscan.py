@@ -138,11 +138,14 @@ def served_json(name):
     the same file that gets committed, so reading it is not a downgrade, it is the earlier truth: what
     will be built, rather than what happened to be served.
     """
-    local = DATA / name
-    try:
-        return json.loads(local.read_text(encoding="utf-8")), "tree"
-    except Exception:
-        pass
+    # The app's feed lives with the app, not with the engine: from 2026-12-13 the hourly public feed
+    # under empire-app/data came off the public tree, and the app line writes this one daily instead.
+    candidates = [DATA / name, ROOT / "android" / "app" / "src" / "main" / "assets" / "feeds" / name]
+    for local in candidates:
+        try:
+            return json.loads(local.read_text(encoding="utf-8")), "tree:" + str(local.relative_to(ROOT))
+        except Exception:
+            continue
     code, text = get_text("%s/empire-app/data/%s" % (BASE, name))
     if code == 200:
         try:
@@ -317,6 +320,29 @@ def counter_regressions(site):
     return {"regressed": lost[:20], "regressed_count": len(lost),
             "previous_run_at": prev.get("generated_at"),
             "why_ar": "صفحات كان فيها العدّاد ومساحته. دي مش نقص تغطية، دي بناء مسح السطر."}
+
+
+def youtube_last_known(cs):
+    """The newest reading on record, when the feed itself cannot be read.
+
+    A missing feed must not read as zero videos and zero views, and it must not read as today's number
+    either. This says what the last measured value was and when it was measured.
+    """
+    if cs:
+        return {"known": False, "why_ar": "الفيد مقروء، فمفيش داعي لقيمة قديمة."}
+    hist = read_json(DATA / "channel-stats-history.json") or {}
+    readings = hist.get("readings") or []
+    if not readings:
+        return {"known": False, "why_ar": "مفيش قراءة سابقة في السجل."}
+    last = readings[-1]
+    chans = last.get("channels") or []
+    return {"known": True, "at": last.get("at"),
+            "videos": last.get("videos") if last.get("videos") is not None
+            else sum(int(c.get("videos") or 0) for c in chans),
+            "views": last.get("views") if last.get("views") is not None
+            else sum(int(c.get("views") or 0) for c in chans),
+            "channels_count": len(chans),
+            "why_ar": "الفيد مش مقروء؛ ده آخر رقم مقاس بتاريخه، مش رقم النهاردة."}
 
 
 def standing_orders():
@@ -930,6 +956,7 @@ def main():
                 "read_at": (cs or {}).get("generated_at"),
                 "source": cs_src,
             },
+            "youtube_last_known": youtube_last_known(cs),
             "evolution": {"cycles": len((ev or {}).get("cycles", [])), "last_run_at": (ev or {}).get("last_run_at"), "source": ev_src},
             "systems": {"count": ((systems or {}).get("counts") or {}).get("systems"),
                         "with_next_step": ((systems or {}).get("counts") or {}).get("with_next_step")},
