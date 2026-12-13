@@ -31,6 +31,45 @@ def age_hours(ts):
         t = t.replace(tzinfo=datetime.timezone.utc)
     return (datetime.datetime.now(datetime.timezone.utc) - t).total_seconds() / 3600.0
 
+STATUS = os.path.join(pub, "status.json")
+# The cadence has been measured at about ninety minutes (a push inside the thirty-minute window is held
+# back, so the refresh lands on the next one). 120 minutes lets a single missed cycle pass and alarms on
+# the second, which is the difference between "a quiet hour" and "the clock stopped".
+MAX_EXPECTED_MINUTES = float(os.environ.get("MAX_EXPECTED_AGE_MINUTES") or 120)
+
+def write_status(feed_stamp, published_now):
+    """Write the one served file an outside check reads, and put the deadline in it.
+
+    An age written at publish time is always zero, so what a reader needs is not the age but the moment
+    after which the feed is late. The reader compares its own clock against next_expected_by and never
+    subtracts two timestamps of unknown meaning.
+    """
+    t = datetime.datetime.fromisoformat(str(feed_stamp).replace("Z", "+00:00"))
+    if t.tzinfo is None:
+        t = t.replace(tzinfo=datetime.timezone.utc)
+    prev = {}
+    try:
+        prev = json.load(open(STATUS))
+    except Exception:
+        prev = {}
+    doc = {
+        "schema": "trends.status/1",
+        "feed_generated_at": feed_stamp,
+        "published_at": (datetime.datetime.now(datetime.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+                         if published_now else prev.get("published_at")),
+        "published_by_run": os.environ.get("GITHUB_RUN_ID") or prev.get("published_by_run"),
+        "max_expected_age_minutes": MAX_EXPECTED_MINUTES,
+        "next_expected_by": (t + datetime.timedelta(minutes=MAX_EXPECTED_MINUTES)).strftime("%Y-%m-%dT%H:%M:%SZ"),
+        "note": ("feed_generated_at is when the engine produced the payload now being served. "
+                 "next_expected_by is the deadline to check against: past it the feed has missed more "
+                 "than one publishing cycle. The age is deliberately not stored, because an age written "
+                 "at publish time is always zero and reads as healthy forever."),
+    }
+    with open(STATUS + ".tmp", "w") as f:
+        json.dump(doc, f, ensure_ascii=False, indent=1)
+    os.replace(STATUS + ".tmp", STATUS)
+    print("status: feed_generated_at=%s next_expected_by=%s" % (feed_stamp, doc["next_expected_by"]))
+
 old = None
 if os.path.exists(os.path.join(pub, "latest.json")):
     try:
@@ -50,6 +89,7 @@ if old and old >= new:
               % (line, MAX_HOURS))
         sys.exit(1)
     print("::warning::%s. Nothing published; still inside the %.0f-hour limit." % (line, MAX_HOURS))
+    write_status(old, False)
     summary = os.environ.get("GITHUB_STEP_SUMMARY")
     if summary:
         with open(summary, "a") as f:
@@ -94,4 +134,5 @@ json.dump({"updated_at": runs[0]["generated_at"] if runs else None, "runs": runs
           open(ipath, "w"), ensure_ascii=False, indent=1)
 for f, p in state.items():
     shutil.copyfile(p, os.path.join(pub, "state", f))
+write_status(new, True)
 print("published", new, "with", len(items), "items")
