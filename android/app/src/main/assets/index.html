@@ -8960,6 +8960,18 @@ VIEWS.enc=async()=>{
   const head='<div class="card" style="line-height:1.9"><b style="font-size:15px">الموسوعة الهندسية</b>'
     +'<div class="mut" style="margin-top:4px;font-size:12px">'+ppN(secs.length)+' كود · '+ppN(total)+' بند'+(d.counts&&d.counts.without_chapter?(' · '+ppN(d.counts.without_chapter)+' بلا باب (غير مصنف)'):'')+' · آخر تحديث <bdi dir="ltr">'+esc(String(d.generated_at||'غير متاح'))+'</bdi></div>'
     +'<div class="mut" style="margin-top:2px;font-size:11.5px">المصدر <bdi dir="ltr">'+esc(ENC_PATH)+'</bdi></div>'
+    /* قراءة الفجوة: المجلدات اللي في الفهرس مقابل اللي ليها محتوى. الرقم بيتقرا من الملف
+       (d.volumes) لما الفهرس ينشر. لو مش منشور، الشاشة بتقول كده — ومش بتحسب فجوة من عندها. */
+    +(function(){
+        var v=d.volumes||(d.index&&d.index.volumes)||null;
+        if(!v||!Array.isArray(v))return '<div class="mut" style="margin-top:2px;font-size:11.5px">فهرس المجلدات لسه مش منشور في الملف — <b>الفجوة مش مقاسة</b>، ومش بنحسبها من عندنا.</div>';
+        var full=v.filter(function(x){return x&&(x.state==='written'||x.written===true||x.state==='full');}).length;
+        var ref=v.filter(function(x){return x&&x.state==='referenced';}).length;
+        var none=v.length-full-ref;
+        return '<div style="margin-top:6px;font-size:12.5px">المجلدات: <b>'+full+' من '+v.length+'</b> مكتوبة · '
+          +ref+' ليها إشارة بس · '+none+' مفيهاش حاجة'
+          +'<div class="mut" style="font-size:11px;margin-top:2px">القراءة من <bdi dir="ltr">'+esc(ENC_PATH)+'</bdi> · آخر تحديث <bdi dir="ltr">'+esc(String(d.generated_at||'غير متاح'))+'</bdi></div></div>';
+    })()
     +'<input id="encq" type="search" placeholder="دوّر في الموسوعة: كلمة، بند، أو مصدر" style="width:100%;margin-top:10px;padding:10px 12px;border-radius:10px;border:1px solid var(--line,#263348);background:transparent;color:inherit;font-size:14px">'
     +'<div id="encc" class="mut" style="margin-top:6px;font-size:12px">'+ppN(total)+' بند ظاهر</div></div>'
     +(total?'' : '<div class="mut" style="margin-top:6px;font-size:11.5px;line-height:1.8">مفيش بند معياري منشور لسه. البنود اللي كانت هنا مصدرها محادثة واتنقلت لشاشة «الرؤية والاستراتيجية».</div>');
