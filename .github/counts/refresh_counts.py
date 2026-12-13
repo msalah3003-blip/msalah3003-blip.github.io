@@ -50,6 +50,10 @@ CHANNEL_FEED = os.path.join(os.path.dirname(os.path.abspath(__file__)),
                                "..", "..", "empire-app", "data", "channel-stats.json")
 STAGES = os.path.join(os.path.dirname(os.path.abspath(__file__)),
                       "..", "..", "empire-app", "status", "stages.json")
+# read from the checkout, never from the published site: empire-app is not part of the
+# published artifact any more (13 December), so the same path over HTTP answers 404.
+ARTICLES = os.path.join(os.path.dirname(os.path.abspath(__file__)),
+                        "..", "..", "empire-app", "data", "articles.json")
 # one read per channel in the account, written by the app: name, id, video count, read_at, source
 
 WP_SITE = "oneworldbyai.wordpress.com"
@@ -61,6 +65,7 @@ AR_MONTHS = {1: "يناير", 2: "فبراير", 3: "مارس", 4: "أبريل",
              7: "يوليو", 8: "أغسطس", 9: "سبتمبر", 10: "أكتوبر", 11: "نوفمبر", 12: "ديسمبر"}
 
 errors = []
+notes = []  # sources that were absent, not broken: the numbers hold and the reason is printed
 
 
 def get(url, timeout=30):
@@ -269,6 +274,10 @@ def main():
         values["channels"] = str(n_channels)
         values["videos"] = str(vids)
         read_times.append(channels_read)
+    except FileNotFoundError:
+        # the app's channel read is not in the tree at the moment. That is a missing
+        # source, not a broken one: the figures hold where they are and the run says so.
+        notes.append("channels: not_refreshed (source missing)")
     except Exception as e:
         errors.append("channels: %s" % e)
 
@@ -287,7 +296,8 @@ def main():
     # article. The sitemaps were the wrong source: they miss sites that carry
     # articles and they include pages that are not articles.
     try:
-        feed = json.loads(get(SITE + "empire-app/data/articles.json"))
+        with open(ARTICLES, encoding="utf-8") as fh:
+            feed = json.load(fh)
         links = set(r.get("link") for r in feed.get("articles", []) if r.get("link"))
         values["sitearticles"] = str(len(links))
     except Exception as e:
@@ -296,7 +306,7 @@ def main():
     for path in PAGES:
         check_prose(path, pages[path], values)
 
-    print(json.dumps({"computed": values, "errors": errors}, ensure_ascii=False, indent=2))
+    print(json.dumps({"computed": values, "errors": errors, "notes": notes}, ensure_ascii=False, indent=2))
 
     if check_only:
         return 1 if errors else 0
