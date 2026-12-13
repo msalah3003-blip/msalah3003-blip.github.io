@@ -462,8 +462,31 @@ const BO_INFER=function(x){
   if(x.source_missing||(x.fields&&x.fields.source_missing))return 'agent';
   if(/مراجع|انتظار|منتظر|قيد|رد|جوجل|المنصة|منصة/.test(rs))return 'external';
   if(sv==='live')return 'external';
-  return 'user';
+  /* 2.6.257: «على محمد» بتتقال صراحةً، مش استنتاج. الافتراضي شغل الوكيل. */
+  return 'agent';
 };
+/* 2.6.257: بند على الشاشة لازم يكون له مخرج. الإخفاء بيمسك لحد ما محتوى البند يتغير
+   أو أسبوع يعدّي، والبند اللي مصدره ما اتغيّرش من أسبوع بيسقط لوحده. */
+const NT_HIDDEN_KEY='nt_hidden_v1';
+function ntHidden(){try{return JSON.parse(localStorage.getItem(NT_HIDDEN_KEY)||'{}');}catch(e){return {};}}
+function ntHideKey(x){return String(x.src||'')+'|'+String(x.t||'')+'|'+String(x.d||'').slice(0,80);}
+function ntVisible(items){
+  const hid=ntHidden(),now=Date.now(),out=[];
+  items.forEach(function(x){
+    const rec=hid[ntHideKey(x)];
+    if(rec&&now-Number(rec.at||0)<7*24*3600*1000)return;
+    const t=x.at?Date.parse(x.at):NaN;
+    if(isFinite(t)&&now-t>7*24*3600*1000)return;
+    out.push(x);
+  });
+  return out;
+}
+function ntHide(el,key){
+  const h=ntHidden();h[key]={at:Date.now()};
+  try{localStorage.setItem(NT_HIDDEN_KEY,JSON.stringify(h));}catch(e){}
+  HDR.at=0;hdrLoad(true).then(function(){hdrPaint();render();});
+  toast('اتشال من الشاشة، وهيرجع لو محتواه اتغير');
+}
 async function hdrLoad(force){
   if(!force&&HDR.at&&Date.now()-HDR.at<600000)return HDR;
   const items=[];let hard=false;
@@ -481,17 +504,20 @@ async function hdrLoad(force){
     const g=Date.parse(d.generated_at||'');
     if(g&&Date.now()-g>3*3600*1000){items.push({sev:'warn',bo:'agent',t:'أرقام المراحل قديمة',d:'آخر تحديث للملف '+hAge(d.generated_at),src:'empire-app/status/stages.json',at:d.generated_at||'',g:'pp'});}}
   /* تحديث التطبيق */
-  try{if(typeof _upd!=='undefined'&&_upd&&_upd.state==='new')items.push({sev:'info',bo:'user',t:'نسخة جديدة '+_upd.ver+' جاهزة',d:'النسخة الحالية '+VERSION,src:'empire-app/latest.json',at:'',g:'st'});}catch(e){}
+  try{if(typeof _upd!=='undefined'&&_upd&&_upd.state==='new')items.push({sev:'info',bo:'user',act:'ثبّت النسخة الجديدة من شاشة الإعدادات',t:'نسخة جديدة '+_upd.ver+' جاهزة',d:'النسخة الحالية '+VERSION,src:'empire-app/latest.json',at:'',g:'st'});}catch(e){}
   /* إشعارات السيرفر لو الجهاز متوصل */
   try{const n=await soft('notifications');const arr2=(n&&n.items)||[];
     arr2.slice(0,20).forEach(x=>{items.push({sev:'info',bo:'external',t:String(x.title||'إشعار'),d:String(x.detail||''),src:'السيرفر',at:String(x.at||'')});});}catch(e){}
   /* الحالة العامة: خطأ قراءة = فيه خطأ. أي بند على محمد = محتاج مراجعة. كله برّه = بانتظار جهة خارجية. */
   /* «محتاج منك» = أي بند خطوته على محمد، ولو كان إشعار عادي زي تحديث جاهز. */
-  const mine=items.filter(x=>x.bo==='user').length;
-  const ext=items.filter(x=>x.bo==='external'&&x.sev!=='info').length;
+  /* بند على محمد من غير فعل مكتوب مبقى «على محمد»: يا فعل، يا شغل الوكيل. */
+  items.forEach(function(x){if(x.bo==='user'&&!x.act)x.bo='agent';});
+  const vis=ntVisible(items);
+  const mine=vis.filter(x=>x.bo==='user').length;
+  const ext=vis.filter(x=>x.bo==='external'&&x.sev!=='info').length;
   HDR.mine=mine;HDR.ext=ext;
   const lvl=hard?'bad':(mine?'warn':(ext?'wait':'ok'));
-  HDR.at=Date.now();HDR.items=items;HDR.level=HDR_LEVEL(lvl);HDR.label=HDR_LABEL[HDR.level];
+  HDR.at=Date.now();HDR.items=vis;HDR.level=HDR_LEVEL(lvl);HDR.label=HDR_LABEL[HDR.level];
   return HDR;
 }
 const HTABS=[['home','الرئيسية'],['pp','المراحل'],['sys','الأنظمة'],['nt','الإشعارات']];
@@ -519,7 +545,9 @@ function hdrPaint(){
     '<h1>'+esc(TITLE[route]||'')+'</h1>'+
     '<small>'+(sub?'':esc(hDate())+' · <bdi dir="ltr" id="hclk">'+esc(hTime())+'</bdi><span class="hst '+lv+'">'+esc(HDR.label||'—')+'</span>')+'</small>'+
     '<small id="upline" style="display:block;font-size:11px;opacity:.9">'+updLine()+'</small></div></div>';
-  const n=HDR.items.length;const worst=HDR.items.some(x=>x.sev==='bad')?'bad':(HDR.items.some(x=>x.sev==='warn')?'warn':'info');
+  /* 2.6.257: شارة الجرس بتعد اللي على محمد، مش كل حاجة على الشاشة. بند مستني جهة خارجية
+     مبقى بيسيب نقطة على الجرس، وإلا الجرس يفضل مشدود للأبد على حاجة مش من شغله. */
+  const n=Number(HDR.mine||0);const worst=HDR.items.some(x=>x.sev==='bad')?'bad':(HDR.items.some(x=>x.sev==='warn')?'warn':'info');
   $('#tb').innerHTML=sub?'<div class="ibtn" onclick="appBack()" style="transform:scaleX(-1)">'+ic('back')+'</div>':
     '<div class="ibtn" onclick="go(\'nt\')" style="position:relative">'+ic('bell')+
     (n?'<span class="bdot'+(worst==='bad'?'':(worst==='warn'?' warn':' inf'))+'" style="display:grid">'+(n>99?'99+':n)+'</span>':'')+'</div>';
@@ -1041,16 +1069,17 @@ VIEWS.nt=async()=>{
   /* 2.6.186: كل إشعار بيفتح الشاشة اللي هو عنها. اللي مالهاش شاشة محددة بيقول كده بدل ما يبقى زرار ميت. */
   /* 2.6.191: كل بند بيقول مين اللي واقف في طريقه، عشان «محتاج مراجعة» و«مستني جوجل» ما يتناقضوش. */
   const boChip=x=>{const b=x.bo||'agent';return b==='user'?'<span class="chip c-warn">محتاج منك</span>':(b==='external'?'<span class="chip c-pri">جهة خارجية</span>':'<span class="chip c-ok">شغل الوكيل</span>');};
-  const list=H.items.map(x=>'<div class="card"'+(x.g?' onclick="go(\''+x.g+'\')" style="cursor:pointer"':'')+'><div class="row"><b style="flex:1">'+esc(x.t)+'</b>'+boChip(x)+(x.g?'<span class="mut" style="font-size:11px;margin-inline-start:8px">افتح ›</span>':'')+'</div>'+
+  const list=H.items.map(x=>{const hk=ntHideKey(x).replace(/"/g,'&quot;');
+    return '<div class="card"'+(x.g?' onclick="go(\''+x.g+'\')" style="cursor:pointer"':'')+'><div class="row"><b style="flex:1">'+esc(x.t)+'</b>'+boChip(x)+(x.g?'<span class="mut" style="font-size:11px;margin-inline-start:8px">افتح ›</span>':'')+'<button class="btn ghost" style="font-size:11px;padding:4px 10px;margin-inline-start:6px" onclick="event.stopPropagation();ntHide(this,\''+hk+'\')">إخفاء</button></div>'+
     (x.d?'<div class="mut" style="margin-top:6px;line-height:1.8;overflow-wrap:anywhere">'+ltrIso(esc(x.d))+'</div>':'')+
-    '<div class="mut" style="margin-top:6px;font-size:11px">المصدر: <bdi dir="ltr">'+esc(x.src)+'</bdi>'+(x.at?' · '+pipeTime(x.at)+' القاهرة':'')+(x.g?' · الشاشة: '+esc(TITLE[x.g]||x.g):' · مفيش شاشة محددة له')+'</div></div>').join('');
+    '<div class="mut" style="margin-top:6px;font-size:11px">المصدر: <bdi dir="ltr">'+esc(x.src)+'</bdi>'+(x.at?' · '+pipeTime(x.at)+' القاهرة':'')+(x.g?' · الشاشة: '+esc(TITLE[x.g]||x.g):' · مفيش شاشة محددة له')+'</div></div>';}).join('');
   const mine=Number(H.mine||0),ext=Number(H.ext||0);
   const lc=H.level==='bad'?'var(--bad)':(H.level==='warn'?'var(--warn)':(H.level==='wait'?'var(--pri)':'var(--ok)'));
   const head='<div class="card" style="border-color:'+lc+'">'+
     '<div class="row"><b style="flex:1">حالة المشروع: '+esc(H.label)+'</b><span class="chip '+(H.level==='bad'?'c-bad':(H.level==='warn'?'c-warn':(H.level==='wait'?'c-pri':'c-ok')))+'">'+ppN(H.items.length)+' إشعار</span></div>'+
     '<div style="margin-top:10px;font-size:22px;font-weight:800;color:'+lc+'">'+ppN(mine)+' بند محتاج منك</div>'+
-    '<div class="mut" style="margin-top:4px">'+ppN(ext)+' بند مستني جهة خارجية · '+(mine?'اللي عليك محدد تحت بشارة «محتاج منك»':'مفيش حاجة عليك دلوقتي')+'</div>'+
-    '<div class="mut" style="margin-top:6px;line-height:1.9">الحالة محسوبة من أرقام المراحل المنشورة ومن نسخة التطبيق. القراءة '+(H.at?esc(hAge(new Date(H.at).toISOString())):'—')+'. البنود اللي مصدرها ما اتقراش بتظهر بخطأ، ومش بنكتب صفر مكانها.</div>'+
+    '<div class="mut" style="margin-top:4px">'+(mine?('في '+ppN(mine)+' بند محتاج خطوة منك، ومحدد تحت بشارة «محتاج منك».'):'مفيش حاجة عليك دلوقتي.')+(ext?(' وفي '+ppN(ext)+' بند مستني رد أو مراجعة من جهة خارجية.'):'')+'</div>'+
+    '<div class="mut" style="margin-top:6px;line-height:1.9">الحالة محسوبة من أرقام المراحل المنشورة ومن نسخة التطبيق.'+(H.at?(' آخر قراءة: '+esc(hAge(new Date(H.at).toISOString()))+'.'):'')+'</div>'+
     '<button class="btn ghost" style="width:100%;margin-top:10px" onclick="ntRefresh()">تحديث الإشعارات</button></div>';
   return apH+head+(list||empty('bell','لا إشعارات','كل المراحل شغالة ومفيش حاجة محتاجة مراجعة'));
 };
