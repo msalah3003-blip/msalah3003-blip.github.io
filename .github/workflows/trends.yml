@@ -92,6 +92,17 @@ jobs:
           go = "true" if age is None or age >= WINDOW else "false"
           print("feed generated_at=%s age=%s min, window %.0f min, go=%s"
                 % (stamp, ("%.1f" % age) if age is not None else "unknown", WINDOW, go))
+          # A skip that is only a log line gets read as a fault sooner or later, and then somebody widens
+          # the window to make it stop. Say what it means, not just that it happened.
+          if go == "false":
+              summary = os.environ.get("GITHUB_STEP_SUMMARY")
+              if summary:
+                  with open(summary, "a") as f:
+                      f.write("### Push skipped: the published feed is fresh\n\n"
+                              "The feed is %.1f minutes old, inside the %.0f-minute window, so this push "
+                              "did not start a run. That is the design and not a fault: the next push that "
+                              "arrives after the feed passes %.0f minutes will run, and so will the hourly "
+                              "cron and any dispatch.\n" % (age, WINDOW, WINDOW))
           with open(os.environ["GITHUB_OUTPUT"], "a") as f:
               f.write("go=%s\n" % go)
           PY
