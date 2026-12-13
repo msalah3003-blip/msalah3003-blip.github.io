@@ -26,8 +26,14 @@ The integrity gate: entries_sha256 must equal sha256 of the compact JSON of the 
 append. If it does not, the script refuses and writes nothing — a feed whose checksum does not match
 is not a feed to append to.
 
+The checksum is this script's own output, never a number typed into the file by hand. A stored value
+that disagrees with the entries is drift, and the only sanctioned repair is --repair-integrity, which
+recomputes entry_count and entries_sha256 from the entries and writes them. Anything else editing that
+field by hand puts a number in the file that the code checks and nobody generated.
+
 Usage:
   append_construction_feed.py [--feed PATH] [--inbox DIR] [--from-issue N] [--repo owner/name] [--dry-run]
+  append_construction_feed.py --repair-integrity [--feed PATH] [--dry-run]
 
 --feed and --inbox default to this repository's own paths, resolved from where this file sits, so the
 script works from any working directory and on a CI checkout.
@@ -102,8 +108,22 @@ def from_issue(repo, number, token):
     body = d.get('body') or ''
     m = re.search(r'```json\s*(.*?)```', body, re.S | re.I)
     if not m:
-        raise SystemExit('issue #%s has no fenced ```json block' % number)
-    return json.loads(m.group(1)), 'issue #%s (%s)' % (number, d.get('title', '')[:40])
+        # This is the designed behaviour, not a broken workflow: an issue with no entry in it has
+        # nothing to append. Say exactly that, so a red run reads as a refusal and not as a fault.
+        sys.stderr.write(
+            'REFUSED (by design): issue #%s (%s) is open but carries no fenced ```json block, '
+            'so there is no entry to append. Nothing was written and the feed is unchanged. '
+            'Add one fenced json block holding the entry object, then run this again.\n'
+            % (number, (d.get('title') or '')[:40]))
+        sys.exit(1)
+    try:
+        entry = json.loads(m.group(1))
+    except json.JSONDecodeError as exc:
+        sys.stderr.write(
+            'REFUSED (by design): the ```json block in issue #%s is not valid JSON (%s at line %d). '
+            'Nothing was written and the feed is unchanged.\n' % (number, exc.msg, exc.lineno))
+        sys.exit(1)
+    return entry, 'issue #%s (%s)' % (number, d.get('title', '')[:40])
 
 
 def main():
@@ -118,6 +138,9 @@ def main():
     ap.add_argument('--from-issue', type=int, default=0)
     ap.add_argument('--repo', default='msalah3003-blip/msalah3003-blip.github.io')
     ap.add_argument('--dry-run', action='store_true')
+    ap.add_argument('--repair-integrity', action='store_true',
+                    help='recompute entry_count and entries_sha256 from the entries and write them back; '
+                         'the only sanctioned repair for a drifted checksum')
     args = ap.parse_args()
 
     feed = json.load(open(args.feed, encoding='utf-8'))
@@ -127,9 +150,41 @@ def main():
 
     real_sha = entries_sha(entries)
     print('before: entry_count=%s entries=%d entries_sha256=%s' % (before_count, len(entries), before_sha))
+
+    if args.repair_integrity:
+        # The repair runs the same computation the append runs, so the number that lands in the file
+        # is the number this script produces, not one copied from a report.
+        if before_sha == real_sha and before_count == len(entries):
+            print('integrity already correct: entries=%d entries_sha256=%s (nothing to repair)'
+                  % (len(entries), real_sha))
+            return 0
+        print('repair: entry_count %s -> %d, entries_sha256 %s -> %s'
+              % (before_count, len(entries), before_sha, real_sha))
+        feed['entry_count'] = len(entries)
+        feed['entries_sha256'] = real_sha
+        feed['generated_at'] = now_iso()
+        feed['writer'] = WRITER
+        if args.dry_run:
+            print('dry run: nothing written')
+            return 0
+        with open(args.feed, 'w', encoding='utf-8') as f:
+            json.dump(feed, f, ensure_ascii=False, indent=1)
+        # read it back: the file on disk must verify against itself, or the repair did not land
+        again = json.load(open(args.feed, encoding='utf-8'))
+        check = entries_sha(again.get('entries') or [])
+        if again.get('entries_sha256') != check or again.get('entry_count') != len(again.get('entries') or []):
+            print('REPAIR FAILED: after writing, the file reads back as count %s sha %s'
+                  % (again.get('entry_count'), again.get('entries_sha256')))
+            return 3
+        print('repaired and verified on disk: entry_count=%d entries_sha256=%s'
+              % (again['entry_count'], again['entries_sha256']))
+        return 0
+
     if before_sha != real_sha or before_count != len(entries):
         print('REFUSED: the feed is already inconsistent (stored sha %s, recomputed %s; stored count %s, actual %d). '
-              'Fix the feed before appending to it.' % (before_sha, real_sha, before_count, len(entries)))
+              'Nothing was appended. The checksum belongs to this script, so repair it with '
+              '--repair-integrity, which recomputes it from the entries; never type it in by hand.'
+              % (before_sha, real_sha, before_count, len(entries)))
         return 3
 
     incoming = []
@@ -196,7 +251,11 @@ def main():
     os.makedirs(done, exist_ok=True)
     for path in glob.glob(os.path.join(args.inbox, '*.json')):
         os.replace(path, os.path.join(done, os.path.basename(path)))
-    print('feed written; drop files moved to %s' % done)
+    again = json.load(open(args.feed, encoding='utf-8'))
+    if entries_sha(again.get('entries') or []) != again.get('entries_sha256'):
+        print('WROTE A FEED THAT DOES NOT VERIFY: %s' % args.feed)
+        return 3
+    print('feed written and verified on disk; drop files moved to %s' % done)
     return 0
 
 
