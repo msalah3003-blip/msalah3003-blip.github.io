@@ -10284,7 +10284,10 @@ async function monCard(){
     return '<div style="padding:8px 0;border-bottom:1px solid var(--line)">'+
       '<div class="row"><b style="flex:1;font-size:13px">'+esc(monName(a))+'</b><span class="chip" style="color:'+st.c+';border-color:'+st.c+'">'+esc(st.ar)+'</span></div>'+
       '<div style="margin-top:3px;font-size:13px">'+val+'</div>'+
-      '<div class="mut" style="font-size:11px;margin-top:2px">'+esc(a.stateText||'')+(a.read_at?' · اقرأ '+esc(hAge(a.read_at)):'')+(a.site?' · <bdi dir="ltr">'+esc(a.site)+'</bdi>':'')+'</div>'+
+      /* 13 Dec: سطر واحد لكل صف — الحالة وآخر قراءة. جملة الحالة الطويلة كانت بتكرر اللي فوقها،
+         فبقت تفاصيل تحت ضغطة. الصف اللي بيقول نفس الحاجة مرتين بيخلي القارئ يشك في الاتنين. */
+      '<div class="mut" style="font-size:11px;margin-top:2px">'+(a.read_at?('اقرأ '+esc(hAge(a.read_at))):'مفيش قراءة مسجلة')+(a.site?' · <bdi dir="ltr">'+esc(a.site)+'</bdi>':'')+'</div>'+
+      (a.stateText?'<details style="margin-top:2px"><summary class="mut" style="font-size:11px;cursor:pointer">تفاصيل</summary><div class="mut" style="font-size:11px">'+esc(a.stateText)+'</div></details>':'')+
       '</div>';
   }).join('');
   return head+'<div class="card"><b>الفلوس — صف لكل حساب</b>'+
