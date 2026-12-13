@@ -26,7 +26,17 @@ mkdir -p "$DATA"
 
 # --- assemble DATA, naming every file that goes in ---------------------------------------------------
 cp data/trends/latest.json "$DATA/latest.json" || fail "missing data/trends/latest.json"
-cp data/trends/demand_list.json "$DATA/demand_list.json" || fail "missing data/trends/demand_list.json"
+# the engine writes a fresh demand list into .engine/data on every pass (trends.py:8636); the copy in
+# data/trends is only ever as fresh as the last time somebody committed it, and it was 16 hours old on
+# the morning of 13 Dec with the 24-hour refusal approaching. Prefer the engine's, fall back to the
+# committed one, and say which was used.
+if [ -f .engine/data/demand_list.json ]; then
+  cp .engine/data/demand_list.json "$DATA/demand_list.json"
+  echo "demand list: from .engine/data (this run)"
+else
+  cp data/trends/demand_list.json "$DATA/demand_list.json" || fail "missing data/trends/demand_list.json"
+  echo "demand list: from data/trends (committed copy; the engine produced none this run)"
+fi
 cp "$TOOLS/desks.json" "$DATA/desks.json" || fail "missing $TOOLS/desks.json"
 cp "$TOOLS/properties.json" "$DATA/properties.json" || fail "missing $TOOLS/properties.json (committed reference data)"
 cp "$TOOLS/blocked_topics.json" "$DATA/blocked_topics.json" || fail "missing $TOOLS/blocked_topics.json (committed reference data)"
