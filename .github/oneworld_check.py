@@ -40,6 +40,12 @@ UA = ("Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 "
       "(KHTML, like Gecko) Chrome/120 Safari/537.36")
 
 
+class BotCheck(Exception):
+    """Google answers a datacenter IP with a CAPTCHA page instead of the blog.
+    That page has no script tag, so without this the check would report a
+    missing block on a healthy blog. It is a throttle, not a defect."""
+
+
 def get(url, timeout=25, tries=5):
     """Blogger answers 429 when it is asked for too many pages too fast, and a
     429 is not a missing block. Back off and ask again before calling it a
@@ -49,7 +55,11 @@ def get(url, timeout=25, tries=5):
         req = urllib.request.Request(url, headers={"User-Agent": UA})
         try:
             with urllib.request.urlopen(req, timeout=timeout) as r:
-                return r.status, r.read().decode("utf-8", "replace")
+                text = r.read().decode("utf-8", "replace")
+                low = text.lower()
+                if "captcha-form" in low or "unusual traffic" in low:
+                    raise BotCheck(url)
+                return r.status, text
         except urllib.error.HTTPError as e:
             last = e
             if e.code not in (429, 500, 502, 503):
@@ -84,6 +94,10 @@ def main():
         note = ""
         try:
             code, html = get(home)
+        except BotCheck:
+            throttled.append(sub + " (google bot check)")
+            print("%-24s %-6s %-6s %-8s %s" % (sub, "-", "CAPTCHA", "-", "google bot check, not checked"))
+            continue
         except urllib.error.HTTPError as e:
             if e.code == 429:
                 throttled.append(sub)
@@ -117,6 +131,9 @@ def main():
                     pstate = "%s NO TAG" % pcode
                 else:
                     pstate = str(pcode)
+            except BotCheck:
+                throttled.append(sub + " (google bot check)")
+                pstate = "CAPTCHA"
             except urllib.error.HTTPError as e:
                 if e.code == 429:
                     throttled.append(sub + " (post)")
