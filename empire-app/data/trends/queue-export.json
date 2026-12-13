@@ -1,88 +1,12 @@
 {
  "schema": "empire.trends.queue-export/1",
- "generated_at": "2026-12-13T13:06:43Z",
- "source_payload_generated_at": "2026-12-13T12:52:57Z",
- "input_age_hours": 0.23,
+ "generated_at": "2026-12-13T13:55:47Z",
+ "source_payload_generated_at": "2026-12-13T13:42:41Z",
+ "input_age_hours": 0.22,
  "age_note": "generated_at is when this file was BUILT. source_payload_generated_at is the engine payload it was built from, and input_age_hours is how old that input was at build time. Show the input age, not the build age: a fresh stamp on a stale input is how a frozen queue reads as a live one.",
  "note": "every row that passed every gate this build and is waiting for a publishing slot. Fields are the ones the production line asked for. Other surfaces (Medium, Quora, social) can take the same rows: the gate work is already done.",
- "count": 124,
+ "count": 111,
  "rows": [
-  {
-   "topic_id": "t-020d990c2ab5",
-   "topic": "ليه النحل بيعمل عسل",
-   "question": "ليه النحل بيعمل عسل",
-   "entity": null,
-   "site_slug": "ulum-basita-science",
-   "channel": "ulum-basita-science",
-   "language": "ar",
-   "kind": null,
-   "kind_basis": null,
-   "why_now": "1110 views on «ليه النحل بيعمل عسل»",
-   "demand_volume": 1110,
-   "demand_phrase": "ليه النحل بيعمل عسل",
-   "demand_metric": "median views per video, uploads in the last 7 days (22 videos)",
-   "demand_endpoint": "https://www.youtube.com/results?search_query=%D9%84%D9%8A%D9%87%20%D8%A7%D9%84%D9%86%D8%AD%D9%84%20%D8%A8%D9%8A%D8%B9%D9%85%D9%84%20%D8%B9%D8%B3%D9%84&hl=ar&gl=EG&sp=EgIIAw%3D%3D",
-   "demand_fetched_at": "2026-12-13T12:55:06Z",
-   "source_urls": [
-    "https://ar.wikipedia.org/wiki/%D8%A7%D9%84%D9%86%D8%AD%D9%84"
-   ],
-   "source_outlets": [],
-   "predecessor_url": null,
-   "angle_hint": "1,110 وسيط مشاهدات في 7 أيام. الصفحة المرجعية: مقال «النحل» على ويكيبيديا العربية.",
-   "surfaces": [
-    {
-     "surface": "blogger",
-     "target": "ulum-basita-science",
-     "state": "paced",
-     "note": "Blogger API rate limit, not a daily quota: a 429 at 18:38 was writing again at 19:05. Writes need spacing, the rows are not stranded. Exact number and scope being read from the Cloud console by the production line."
-    },
-    {
-     "surface": "social",
-     "target": "x-mohamedsala7o",
-     "state": "open",
-     "note": "a short post on the row's own fact and link"
-    },
-    {
-     "surface": "social",
-     "target": "bluesky-estate",
-     "state": "open",
-     "note": "a short post on the row's own fact and link"
-    },
-    {
-     "surface": "social",
-     "target": "telegram-oneworldbyai",
-     "state": "open",
-     "note": "a short post on the row's own fact and link"
-    },
-    {
-     "surface": "social",
-     "target": "linkedin-personal",
-     "state": "open",
-     "note": "a short post on the row's own fact and link"
-    },
-    {
-     "surface": "social",
-     "target": "pinterest-msalah3003",
-     "state": "open",
-     "note": "a short post on the row's own fact and link"
-    },
-    {
-     "surface": "social",
-     "target": "tumblr-msalah3003",
-     "state": "open",
-     "note": "a short post on the row's own fact and link"
-    },
-    {
-     "surface": "quora",
-     "target": "question-shaped row",
-     "state": "open",
-     "note": "the row is a question, so it is an answer body, not a headline"
-    }
-   ],
-   "gate_status": "passed every gate; waiting for a publishing slot",
-   "why_it_passed": "kind=evergreen, not covered on the site, phrase names the story, site fits",
-   "age_days": null
-  },
   {
    "topic_id": "t-1e549db767cd",
    "topic": "جمعت DealerCopilot تمويلًا تأسيسيًا بقيمة 5 ملايين دولار لتوسيع أدوات الذكاء الاصطناعي الخاصة بمسارات الخدمة في الوكالات",
@@ -92,16 +16,16 @@
    "channel": "mostaqbal-alalam",
    "language": "ar",
    "kind": "news",
-   "kind_basis": "event_date=2026-12-09T21:50:55Z",
-   "why_now": "44481 views on «بقيمة ملايين دولار»",
-   "demand_volume": 44481,
+   "kind_basis": "event_date=2026-12-09T21:53:01Z",
+   "why_now": "27600 views on «بقيمة ملايين دولار»",
+   "demand_volume": 27600,
    "demand_phrase": "بقيمة ملايين دولار",
-   "demand_metric": "median views per video, uploads in the last 7 days (7 videos)",
+   "demand_metric": "median views per video, uploads in the last 7 days (6 videos)",
    "demand_endpoint": "https://www.youtube.com/results?search_query=%D8%A8%D9%82%D9%8A%D9%85%D8%A9%20%D9%85%D9%84%D8%A7%D9%8A%D9%8A%D9%86%20%D8%AF%D9%88%D9%84%D8%A7%D8%B1&hl=ar&gl=EG&sp=EgIIAw%3D%3D",
-   "demand_fetched_at": "2026-12-13T12:56:53Z",
+   "demand_fetched_at": "2026-12-13T13:46:59Z",
    "source_urls": [
     "https://www.unite.ai/ar/dealercopilot-raises-5m-seed-to-expand-ai-service-lane-tools/",
-    "https://news.google.com/rss/articles/CBMi1wJBVV95cUxQalB5bUlCcDdTX2I5ajIzWkJIZnNXZ0dUU2ZZYUQ4SlNmaHZZM0RZZUt4NHJ6cGR2Y19uaVEyZDF5aWd3T21JOVhzaEItRlhZNzFQckxFdmtRcEpwRVFJT2Ffd1hJQ2ZpdjZLTXRiNDhRWmxfT2hpVUtCWjlKZ2dLZ0g3NkxpVXNNTHN3dE4wU0lVTFU1aExUWHE3dnJXT1owWEVQcTVyeW9TdHUyYUFRQllMcHFfNkp3eXVJVm81M2NCZk9kZnpWTHFpWndKT082eFUtaDgyT3dyV0l2QW5XNXdXbThZT0ppTFh6MVU1ZzdsdFNDTVJydnYycHNKY3NXRElCaUo2UUczQndxTjBCSGVZM01aRGhxdHJMZEpMM091c3JqT1VvRm52Sm1EQjJlTktyRWp0blJwMWVxV0wwQl91WkVYendxaVRRUFRUeXl3NHhhTjBR?oc=5",
+    "https://news.google.com/rss/articles/CBMi4wFBVV95cUxNcjlhNDZWdklHYVlWRTJtWlh1ZVBuNDI2VHFmbHBaS2FBbmpheXRTVkJDRkZHZ3piWmpLYnFGeUhaYUt1RGFQaERRQVhZOUFfd2lDQkVwZkh0cHpCbG5FU0o4dEU3V0RjdkNJQlZzLVJkazFIdnI1QlZ0VEJ4eE9LamkxLU9OVXdGTkIzSWlrdlNyeTliR0h4MDczdUpSUlpVYW5CTnIxamRLamIyMWtva0tVdlV2ZGUzVTBxSXY4eUxxVXZ4VnRMRHpWVnd3MUdRR0gxWHJPTEZhX0cwUkNtakFxWQ?oc=5",
     "https://msalah3003-blip.github.io/thikaa/",
     "https://mostaqbal-alalam.blogspot.com/",
     "https://msalah3003-blip.github.io/thughrat/"
@@ -160,8 +84,8 @@
     }
    ],
    "gate_status": "passed every gate; waiting for a publishing slot",
-   "why_it_passed": "kind=news, not covered on the site, phrase names the story, site fits",
-   "age_days": 3.63
+   "why_it_passed": "kind=news (event_date=2026-12-09T21:53:01Z); site fits: mostaqbal-alalam; phrase «بقيمة ملايين دولار» measured at 27600 views from https://www.youtube.com/results?search_query=%D8%A8%D9%82%D9%8A%D9%85%D8%A9%20%D9%85%D9%84%D8%A7%D9%8A%D9%8A%D9%86%20%D8%AF%D9%88%D9%84%D8%A7%D8%B1&hl=ar&gl=EG&sp=EgIIAw%3D%3D at 2026-12-13T13:46:59Z",
+   "age_days": 3.66
   },
   {
    "topic_id": "t-96d49d590723",
@@ -173,12 +97,12 @@
    "language": "ar",
    "kind": null,
    "kind_basis": null,
-   "why_now": "2149 views on «أم كلثوم (مطربة)»",
-   "demand_volume": 2149,
+   "why_now": "14412 views on «أم كلثوم (مطربة)»",
+   "demand_volume": 14412,
    "demand_phrase": "أم كلثوم (مطربة)",
    "demand_metric": "median views per video, uploads in the last 7 days (6 videos)",
    "demand_endpoint": "https://www.youtube.com/results?search_query=%D8%A3%D9%85%20%D9%83%D9%84%D8%AB%D9%88%D9%85%20%28%D9%85%D8%B7%D8%B1%D8%A8%D8%A9%29&hl=ar&gl=EG&sp=EgIIAw%3D%3D",
-   "demand_fetched_at": "2026-12-13T12:55:23Z",
+   "demand_fetched_at": "2026-12-13T13:45:06Z",
    "source_urls": [
     "https://ar.wikipedia.org/wiki/أم_كلثوم_(مطربة)"
    ],
@@ -230,110 +154,34 @@
     }
    ],
    "gate_status": "passed every gate; waiting for a publishing slot",
-   "why_it_passed": "kind=evergreen, not covered on the site, phrase names the story, site fits",
+   "why_it_passed": "kind=unknown (no basis recorded); site fits: laab; phrase «أم كلثوم (مطربة)» measured at 14412 views from https://www.youtube.com/results?search_query=%D8%A3%D9%85%20%D9%83%D9%84%D8%AB%D9%88%D9%85%20%28%D9%85%D8%B7%D8%B1%D8%A8%D8%A9%29&hl=ar&gl=EG&sp=EgIIAw%3D%3D at 2026-12-13T13:45:06Z",
    "age_days": null
   },
   {
-   "topic_id": "t-6f7f335b02ed",
-   "topic": "نفرتيتي.. من أكثر الشخصيات التاريخية إثارة للغموض حتى الآن",
-   "question": "نفرتيتي.. من أكثر الشخصيات التاريخية إثارة للغموض حتى الآن",
-   "entity": null,
-   "site_slug": "tarikh-hadarat",
-   "channel": "tarikh-hadarat",
-   "language": "ar",
-   "kind": "news",
-   "kind_basis": "event_date=2026-12-13T10:17:22Z",
-   "why_now": "16870 views on «أكثر الشخصيات»",
-   "demand_volume": 16870,
-   "demand_phrase": "أكثر الشخصيات",
-   "demand_metric": "median views per video, uploads in the last 7 days (9 videos)",
-   "demand_endpoint": "https://www.youtube.com/results?search_query=%D8%A3%D9%83%D8%AB%D8%B1%20%D8%A7%D9%84%D8%B4%D8%AE%D8%B5%D9%8A%D8%A7%D8%AA&hl=ar&gl=EG&sp=EgIIAw%3D%3D",
-   "demand_fetched_at": "2026-12-13T12:59:20Z",
-   "source_urls": [
-    "https://akhbarelyom.com/news/newdetails/4922535/1/%D9%86%D9%81%D8%B1%D8%AA%D9%8A%D8%AA%D9%8A-%D9%85%D9%86-%D8%A3%D9%83%D8%AB%D8%B1-%D8%A7%D9%84%D8%B4%D8%AE%D8%B5%D9%8A%D8%A7%D8%AA-%D8%A7%D9%84%D8%AA%D8%A7%D8%B1%D9%8A%D8%AE%D9%8A%D8%A9-%D8%A5%D8%AB%D8%A7%D8%B1%D8%A9",
-    "https://tarikh-hadarat.blogspot.com/",
-    "https://www.instagram.com/mohamedsala77o/"
-   ],
-   "source_outlets": [],
-   "predecessor_url": null,
-   "angle_hint": "the Arabic explainer is the gap",
-   "surfaces": [
-    {
-     "surface": "blogger",
-     "target": "tarikh-hadarat",
-     "state": "paced",
-     "note": "Blogger API rate limit, not a daily quota: a 429 at 18:38 was writing again at 19:05. Writes need spacing, the rows are not stranded. Exact number and scope being read from the Cloud console by the production line."
-    },
-    {
-     "surface": "social",
-     "target": "x-mohamedsala7o",
-     "state": "open",
-     "note": "a short post on the row's own fact and link"
-    },
-    {
-     "surface": "social",
-     "target": "bluesky-estate",
-     "state": "open",
-     "note": "a short post on the row's own fact and link"
-    },
-    {
-     "surface": "social",
-     "target": "telegram-oneworldbyai",
-     "state": "open",
-     "note": "a short post on the row's own fact and link"
-    },
-    {
-     "surface": "social",
-     "target": "linkedin-personal",
-     "state": "open",
-     "note": "a short post on the row's own fact and link"
-    },
-    {
-     "surface": "social",
-     "target": "pinterest-msalah3003",
-     "state": "open",
-     "note": "a short post on the row's own fact and link"
-    },
-    {
-     "surface": "social",
-     "target": "tumblr-msalah3003",
-     "state": "open",
-     "note": "a short post on the row's own fact and link"
-    },
-    {
-     "surface": "medium",
-     "target": "article with sources",
-     "state": "open",
-     "note": "two or more independent sources are already attached"
-    }
-   ],
-   "gate_status": "passed every gate; waiting for a publishing slot",
-   "why_it_passed": "kind=news, not covered on the site, phrase names the story, site fits",
-   "age_days": 0.11
-  },
-  {
-   "topic_id": "t-615026a2893c",
-   "topic": "علوم وتقنيات / ابتكار سعودي لإنتاج الهيدروجين النظيف يتوّج \"كاكست\" بجائزة كفاءة الطاقة",
-   "question": "علوم وتقنيات / ابتكار سعودي لإنتاج الهيدروجين النظيف يتوّج \"كاكست\" بجائزة كفاءة الطاقة",
+   "topic_id": "t-dad6a8545709",
+   "topic": "بعد 14 عامًا في \"غوغل\": مهندس يستقيل محذّرًا من خروج الذكاء الاصطناعي عن السيطرة",
+   "question": "بعد 14 عامًا في \"غوغل\": مهندس يستقيل محذّرًا من خروج الذكاء الاصطناعي عن السيطرة",
    "entity": null,
    "site_slug": "mostaqbal-alalam",
    "channel": "mostaqbal-alalam",
    "language": "ar",
    "kind": "news",
-   "kind_basis": "event_date=2026-12-10T15:58:44Z",
-   "why_now": "7151 views on «ابتكار سعودي لإنتاج»",
-   "demand_volume": 7151,
-   "demand_phrase": "ابتكار سعودي لإنتاج",
-   "demand_metric": "median views per video, uploads in the last 7 days (3 videos)",
-   "demand_endpoint": "https://www.youtube.com/results?search_query=%D8%A7%D8%A8%D8%AA%D9%83%D8%A7%D8%B1%20%D8%B3%D8%B9%D9%88%D8%AF%D9%8A%20%D9%84%D8%A5%D9%86%D8%AA%D8%A7%D8%AC&hl=ar&gl=EG&sp=EgIIAw%3D%3D",
-   "demand_fetched_at": "2026-12-13T12:58:43Z",
+   "kind_basis": "event_date=2026-12-11T15:24:27Z",
+   "why_now": "33892 views on «مهندس يستقيل محذرا»",
+   "demand_volume": 33892,
+   "demand_phrase": "مهندس يستقيل محذرا",
+   "demand_metric": "median views per video, uploads in the last 7 days (6 videos)",
+   "demand_endpoint": "https://www.youtube.com/results?search_query=%D9%85%D9%87%D9%86%D8%AF%D8%B3%20%D9%8A%D8%B3%D8%AA%D9%82%D9%8A%D9%84%20%D9%85%D8%AD%D8%B0%D8%B1%D8%A7&hl=ar&gl=EG&sp=EgIIAw%3D%3D",
+   "demand_fetched_at": "2026-12-13T13:48:26Z",
    "source_urls": [
-    "https://www.spa.gov.sa/N2748427",
-    "https://mostaqbal-alalam.blogspot.com/"
+    "https://www.arab48.com/%D8%B9%D9%84%D9%88%D9%85-%D9%88%D8%AA%D9%83%D9%86%D9%88%D9%84%D9%88%D8%AC%D9%8A%D8%A7/2026/12/11/%D8%A8%D8%B9%D8%AF-14-%D8%B9%D8%A7%D9%85%D8%A7-%D9%81%D9%8A-%D8%BA%D9%88%D8%BA%D9%84-%D9%85%D9%87%D9%86%D8%AF%D8%B3-%D9%8A%D8%B3%D8%AA%D9%82%D9%8A%D9%84-%D9%85%D8%AD%D8%B0%D8%B1%D8%A7-%D9%85%D9%86-%D8%AE%D8%B1%D9%88%D8%AC-%D8%A7%D9%84%D8%B0%D9%83%D8%A7%D8%A1-%D8%A7%D9%84%D8%A7%D8%B5%D8%B7%D9%86%D8%A7%D8%B9%D9%8A-%D8%B9%D9%86-%D8%A7%D9%84%D8%B3%D9%8A%D8%B7%D8%B1%D8%A9",
+    "https://msalah3003-blip.github.io/thikaa/",
+    "https://mostaqbal-alalam.blogspot.com/",
+    "https://msalah3003-blip.github.io/thughrat/"
    ],
    "source_outlets": [],
    "predecessor_url": null,
-   "angle_hint": "اكتب الشرح العربي: غطّته 4 من الجهات في 24 ساعة، والطلب 7,151 وسيط مشاهدات للفيديو في آخر 7 أيام — الفراغ في الشرح العربي مش في الخبر",
+   "angle_hint": "اكتب الشرح العربي: غطّته 1 من الجهات في 24 ساعة، والطلب 33,892 وسيط مشاهدات للفيديو في آخر 7 أيام — الفراغ في الشرح العربي مش في الخبر",
    "surfaces": [
     {
      "surface": "blogger",
@@ -385,116 +233,34 @@
     }
    ],
    "gate_status": "passed every gate; waiting for a publishing slot",
-   "why_it_passed": "kind=news, not covered on the site, phrase names the story, site fits",
-   "age_days": 2.88
+   "why_it_passed": "kind=news (event_date=2026-12-11T15:24:27Z); site fits: mostaqbal-alalam; phrase «مهندس يستقيل محذرا» measured at 33892 views from https://www.youtube.com/results?search_query=%D9%85%D9%87%D9%86%D8%AF%D8%B3%20%D9%8A%D8%B3%D8%AA%D9%82%D9%8A%D9%84%20%D9%85%D8%AD%D8%B0%D8%B1%D8%A7&hl=ar&gl=EG&sp=EgIIAw%3D%3D at 2026-12-13T13:48:26Z",
+   "age_days": 1.93
   },
   {
-   "topic_id": "t-cffafe4c2b5a",
-   "topic": "من حقي أن أعرف تاريخ وطني... لماذا لا نملك رواية مشتركة عن لبنان؟",
-   "question": "من حقي أن أعرف تاريخ وطني... لماذا لا نملك رواية مشتركة عن لبنان؟",
-   "entity": null,
-   "site_slug": "tarikh-hadarat",
-   "channel": "tarikh-hadarat",
-   "language": "ar",
-   "kind": "news",
-   "kind_basis": "event_date=2026-12-12T09:02:57Z",
-   "why_now": "174 views on «لماذا نملك»",
-   "demand_volume": 174,
-   "demand_phrase": "لماذا نملك",
-   "demand_metric": "median views per video, uploads in the last 7 days (12 videos)",
-   "demand_endpoint": "https://www.youtube.com/results?search_query=%D9%84%D9%85%D8%A7%D8%B0%D8%A7%20%D9%86%D9%85%D9%84%D9%83&hl=ar&gl=EG&sp=EgIIAw%3D%3D",
-   "demand_fetched_at": "2026-12-13T13:02:55Z",
-   "source_urls": [
-    "https://raseef22.net/article/1102805-%D9%85%D9%86-%D8%AD%D9%82%D9%8A-%D8%A3%D9%86-%D8%A3%D8%B9%D8%B1%D9%81-%D8%AA%D8%A7%D8%B1%D9%8A%D8%AE-%D9%88%D8%B7%D9%86%D9%8A-%D9%84%D9%85%D8%A7%D8%B0%D8%A7-%D9%84%D8%A7-%D9%86%D9%85%D9%84%D9%83-%D8%B1%D9%88%D8%A7%D9%8A%D8%A9-%D9%85%D8%B4%D8%AA%D8%B1%D9%83%D8%A9-%D8%B9%D9%86-%D9%84%D8%A8%D9%86%D8%A7%D9%86",
-    "https://tarikh-hadarat.blogspot.com/",
-    "https://www.instagram.com/mohamedsala77o/"
-   ],
-   "source_outlets": [],
-   "predecessor_url": null,
-   "angle_hint": "the Arabic explainer is the gap",
-   "surfaces": [
-    {
-     "surface": "blogger",
-     "target": "tarikh-hadarat",
-     "state": "paced",
-     "note": "Blogger API rate limit, not a daily quota: a 429 at 18:38 was writing again at 19:05. Writes need spacing, the rows are not stranded. Exact number and scope being read from the Cloud console by the production line."
-    },
-    {
-     "surface": "social",
-     "target": "x-mohamedsala7o",
-     "state": "open",
-     "note": "a short post on the row's own fact and link"
-    },
-    {
-     "surface": "social",
-     "target": "bluesky-estate",
-     "state": "open",
-     "note": "a short post on the row's own fact and link"
-    },
-    {
-     "surface": "social",
-     "target": "telegram-oneworldbyai",
-     "state": "open",
-     "note": "a short post on the row's own fact and link"
-    },
-    {
-     "surface": "social",
-     "target": "linkedin-personal",
-     "state": "open",
-     "note": "a short post on the row's own fact and link"
-    },
-    {
-     "surface": "social",
-     "target": "pinterest-msalah3003",
-     "state": "open",
-     "note": "a short post on the row's own fact and link"
-    },
-    {
-     "surface": "social",
-     "target": "tumblr-msalah3003",
-     "state": "open",
-     "note": "a short post on the row's own fact and link"
-    },
-    {
-     "surface": "quora",
-     "target": "question-shaped row",
-     "state": "open",
-     "note": "the row is a question, so it is an answer body, not a headline"
-    },
-    {
-     "surface": "medium",
-     "target": "article with sources",
-     "state": "open",
-     "note": "two or more independent sources are already attached"
-    }
-   ],
-   "gate_status": "passed every gate; waiting for a publishing slot",
-   "why_it_passed": "kind=news, not covered on the site, phrase names the story, site fits",
-   "age_days": 1.17
-  },
-  {
-   "topic_id": "t-08234ae258b7",
-   "topic": "ما لا تراه العين يكشفه الضوء.. تقنية مبتكرة ترصد بقايا المبيدات الحشرية في الغذاء ومياه الشرب",
-   "question": "ما لا تراه العين يكشفه الضوء.. تقنية مبتكرة ترصد بقايا المبيدات الحشرية في الغذاء ومياه الشرب",
+   "topic_id": "t-83755f235e1e",
+   "topic": "أبو عمارة: مقدمات كُتب العلماء مفاتيح العلوم.. والإسناد شرف هذه الأمة",
+   "question": "أبو عمارة: مقدمات كُتب العلماء مفاتيح العلوم.. والإسناد شرف هذه الأمة",
    "entity": null,
    "site_slug": "architecture-engineer",
    "channel": "architecture-engineer",
    "language": "ar",
-   "kind": null,
-   "kind_basis": null,
-   "why_now": "132 views on «تراه العين يكشفه»",
-   "demand_volume": 132,
-   "demand_phrase": "تراه العين يكشفه",
-   "demand_metric": "median views per video, uploads in the last 7 days (14 videos)",
-   "demand_endpoint": "https://www.youtube.com/results?search_query=%D8%AA%D8%B1%D8%A7%D9%87%20%D8%A7%D9%84%D8%B9%D9%8A%D9%86%20%D9%8A%D9%83%D8%B4%D9%81%D9%87&hl=ar&gl=EG&sp=EgIIAw%3D%3D",
-   "demand_fetched_at": "2026-12-13T13:01:47Z",
+   "kind": "news",
+   "kind_basis": "event_date=2026-12-09T15:39:49Z",
+   "why_now": "23664 views on «مقدمات كتب العلماء»",
+   "demand_volume": 23664,
+   "demand_phrase": "مقدمات كتب العلماء",
+   "demand_metric": "median views per video, uploads in the last 7 days (10 videos)",
+   "demand_endpoint": "https://www.youtube.com/results?search_query=%D9%85%D9%82%D8%AF%D9%85%D8%A7%D8%AA%20%D9%83%D8%AA%D8%A8%20%D8%A7%D9%84%D8%B9%D9%84%D9%85%D8%A7%D8%A1&hl=ar&gl=EG&sp=EgIIAw%3D%3D",
+   "demand_fetched_at": "2026-12-13T13:45:47Z",
    "source_urls": [
-    "https://arabic.euronews.com/2026/12/13/light-detects-pesticides-food-water",
+    "https://m.akhbarelyom.com/news/newdetails/4920703/1/%D9%83%D9%8F%D8%AA%D8%A8-%D8%A7%D9%84%D8%B9%D9%84%D9%85%D8%A7%D8%A1",
+    "https://msalah3003-blip.github.io/simple-explainers/",
+    "https://ulum-basita-science.blogspot.com/",
     "https://architecture-engineer.blogspot.com/"
    ],
    "source_outlets": [],
    "predecessor_url": null,
-   "angle_hint": "اكتب الشرح العربي: غطّته 1 من الجهات في 24 ساعة، والطلب 132 وسيط مشاهدات للفيديو في آخر 7 أيام — الفراغ في الشرح العربي مش في الخبر",
+   "angle_hint": "اكتب الشرح العربي: غطّته 3 من الجهات في 24 ساعة، والطلب 23,664 وسيط مشاهدات للفيديو في آخر 7 أيام — الفراغ في الشرح العربي مش في الخبر",
    "surfaces": [
     {
      "surface": "blogger",
@@ -546,8 +312,163 @@
     }
    ],
    "gate_status": "passed every gate; waiting for a publishing slot",
-   "why_it_passed": "kind=evergreen, not covered on the site, phrase names the story, site fits",
-   "age_days": 0.58
+   "why_it_passed": "kind=news (event_date=2026-12-09T15:39:49Z); site fits: architecture-engineer; phrase «مقدمات كتب العلماء» measured at 23664 views from https://www.youtube.com/results?search_query=%D9%85%D9%82%D8%AF%D9%85%D8%A7%D8%AA%20%D9%83%D8%AA%D8%A8%20%D8%A7%D9%84%D8%B9%D9%84%D9%85%D8%A7%D8%A1&hl=ar&gl=EG&sp=EgIIAw%3D%3D at 2026-12-13T13:45:47Z",
+   "age_days": 3.92
+  },
+  {
+   "topic_id": "t-6f7f335b02ed",
+   "topic": "نفرتيتي.. من أكثر الشخصيات التاريخية إثارة للغموض حتى الآن",
+   "question": "نفرتيتي.. من أكثر الشخصيات التاريخية إثارة للغموض حتى الآن",
+   "entity": null,
+   "site_slug": "tarikh-hadarat",
+   "channel": "tarikh-hadarat",
+   "language": "ar",
+   "kind": "news",
+   "kind_basis": "event_date=2026-12-13T10:12:40Z",
+   "why_now": "15944 views on «أكثر الشخصيات»",
+   "demand_volume": 15944,
+   "demand_phrase": "أكثر الشخصيات",
+   "demand_metric": "median views per video, uploads in the last 7 days (6 videos)",
+   "demand_endpoint": "https://www.youtube.com/results?search_query=%D8%A3%D9%83%D8%AB%D8%B1%20%D8%A7%D9%84%D8%B4%D8%AE%D8%B5%D9%8A%D8%A7%D8%AA&hl=ar&gl=EG&sp=EgIIAw%3D%3D",
+   "demand_fetched_at": "2026-12-13T13:48:38Z",
+   "source_urls": [
+    "https://akhbarelyom.com/news/newdetails/4922535/1/%D9%86%D9%81%D8%B1%D8%AA%D9%8A%D8%AA%D9%8A-%D9%85%D9%86-%D8%A3%D9%83%D8%AB%D8%B1-%D8%A7%D9%84%D8%B4%D8%AE%D8%B5%D9%8A%D8%A7%D8%AA-%D8%A7%D9%84%D8%AA%D8%A7%D8%B1%D9%8A%D8%AE%D9%8A%D8%A9-%D8%A5%D8%AB%D8%A7%D8%B1%D8%A9",
+    "https://tarikh-hadarat.blogspot.com/",
+    "https://www.instagram.com/mohamedsala77o/"
+   ],
+   "source_outlets": [],
+   "predecessor_url": null,
+   "angle_hint": "اكتب الشرح العربي: غطّته 5 من الجهات في 24 ساعة، والطلب 15,944 وسيط مشاهدات للفيديو في آخر 7 أيام — الفراغ في الشرح العربي مش في الخبر",
+   "surfaces": [
+    {
+     "surface": "blogger",
+     "target": "tarikh-hadarat",
+     "state": "paced",
+     "note": "Blogger API rate limit, not a daily quota: a 429 at 18:38 was writing again at 19:05. Writes need spacing, the rows are not stranded. Exact number and scope being read from the Cloud console by the production line."
+    },
+    {
+     "surface": "social",
+     "target": "x-mohamedsala7o",
+     "state": "open",
+     "note": "a short post on the row's own fact and link"
+    },
+    {
+     "surface": "social",
+     "target": "bluesky-estate",
+     "state": "open",
+     "note": "a short post on the row's own fact and link"
+    },
+    {
+     "surface": "social",
+     "target": "telegram-oneworldbyai",
+     "state": "open",
+     "note": "a short post on the row's own fact and link"
+    },
+    {
+     "surface": "social",
+     "target": "linkedin-personal",
+     "state": "open",
+     "note": "a short post on the row's own fact and link"
+    },
+    {
+     "surface": "social",
+     "target": "pinterest-msalah3003",
+     "state": "open",
+     "note": "a short post on the row's own fact and link"
+    },
+    {
+     "surface": "social",
+     "target": "tumblr-msalah3003",
+     "state": "open",
+     "note": "a short post on the row's own fact and link"
+    },
+    {
+     "surface": "medium",
+     "target": "article with sources",
+     "state": "open",
+     "note": "two or more independent sources are already attached"
+    }
+   ],
+   "gate_status": "passed every gate; waiting for a publishing slot",
+   "why_it_passed": "kind=news (event_date=2026-12-13T10:12:40Z); site fits: tarikh-hadarat; phrase «أكثر الشخصيات» measured at 15944 views from https://www.youtube.com/results?search_query=%D8%A3%D9%83%D8%AB%D8%B1%20%D8%A7%D9%84%D8%B4%D8%AE%D8%B5%D9%8A%D8%A7%D8%AA&hl=ar&gl=EG&sp=EgIIAw%3D%3D at 2026-12-13T13:48:38Z",
+   "age_days": 0.15
+  },
+  {
+   "topic_id": "t-08234ae258b7",
+   "topic": "ما لا تراه العين يكشفه الضوء.. تقنية مبتكرة ترصد بقايا المبيدات الحشرية في الغذاء ومياه الشرب",
+   "question": "ما لا تراه العين يكشفه الضوء.. تقنية مبتكرة ترصد بقايا المبيدات الحشرية في الغذاء ومياه الشرب",
+   "entity": null,
+   "site_slug": "architecture-engineer",
+   "channel": "architecture-engineer",
+   "language": "ar",
+   "kind": null,
+   "kind_basis": null,
+   "why_now": "136 views on «تراه العين يكشفه»",
+   "demand_volume": 136,
+   "demand_phrase": "تراه العين يكشفه",
+   "demand_metric": "median views per video, uploads in the last 7 days (14 videos)",
+   "demand_endpoint": "https://www.youtube.com/results?search_query=%D8%AA%D8%B1%D8%A7%D9%87%20%D8%A7%D9%84%D8%B9%D9%8A%D9%86%20%D9%8A%D9%83%D8%B4%D9%81%D9%87&hl=ar&gl=EG&sp=EgIIAw%3D%3D",
+   "demand_fetched_at": "2026-12-13T13:51:53Z",
+   "source_urls": [
+    "https://arabic.euronews.com/2026/12/13/light-detects-pesticides-food-water",
+    "https://architecture-engineer.blogspot.com/"
+   ],
+   "source_outlets": [],
+   "predecessor_url": null,
+   "angle_hint": "اكتب الشرح العربي: غطّته 1 من الجهات في 24 ساعة، والطلب 136 وسيط مشاهدات للفيديو في آخر 7 أيام — الفراغ في الشرح العربي مش في الخبر",
+   "surfaces": [
+    {
+     "surface": "blogger",
+     "target": "architecture-engineer",
+     "state": "paced",
+     "note": "Blogger API rate limit, not a daily quota: a 429 at 18:38 was writing again at 19:05. Writes need spacing, the rows are not stranded. Exact number and scope being read from the Cloud console by the production line."
+    },
+    {
+     "surface": "social",
+     "target": "x-mohamedsala7o",
+     "state": "open",
+     "note": "a short post on the row's own fact and link"
+    },
+    {
+     "surface": "social",
+     "target": "bluesky-estate",
+     "state": "open",
+     "note": "a short post on the row's own fact and link"
+    },
+    {
+     "surface": "social",
+     "target": "telegram-oneworldbyai",
+     "state": "open",
+     "note": "a short post on the row's own fact and link"
+    },
+    {
+     "surface": "social",
+     "target": "linkedin-personal",
+     "state": "open",
+     "note": "a short post on the row's own fact and link"
+    },
+    {
+     "surface": "social",
+     "target": "pinterest-msalah3003",
+     "state": "open",
+     "note": "a short post on the row's own fact and link"
+    },
+    {
+     "surface": "social",
+     "target": "tumblr-msalah3003",
+     "state": "open",
+     "note": "a short post on the row's own fact and link"
+    },
+    {
+     "surface": "medium",
+     "target": "article with sources",
+     "state": "open",
+     "note": "two or more independent sources are already attached"
+    }
+   ],
+   "gate_status": "passed every gate; waiting for a publishing slot",
+   "why_it_passed": "kind=unknown (no basis recorded); site fits: architecture-engineer; phrase «تراه العين يكشفه» measured at 136 views from https://www.youtube.com/results?search_query=%D8%AA%D8%B1%D8%A7%D9%87%20%D8%A7%D9%84%D8%B9%D9%8A%D9%86%20%D9%8A%D9%83%D8%B4%D9%81%D9%87&hl=ar&gl=EG&sp=EgIIAw%3D%3D at 2026-12-13T13:51:53Z",
+   "age_days": 0.62
   },
   {
    "topic_id": "t-4b1bbaf88e08",
@@ -558,13 +479,13 @@
    "channel": "hekayat-alnojoom",
    "language": "ar",
    "kind": "news",
-   "kind_basis": "event_date=2026-12-12T23:08:14Z",
-   "why_now": "44 views on «الأرض كيف صنعت»",
-   "demand_volume": 44,
+   "kind_basis": "event_date=2026-12-12T23:09:22Z",
+   "why_now": "6 views on «الأرض كيف صنعت»",
+   "demand_volume": 6,
    "demand_phrase": "الأرض كيف صنعت",
    "demand_metric": "median views per video, uploads in the last 7 days (5 videos)",
    "demand_endpoint": "https://www.youtube.com/results?search_query=%D8%A7%D9%84%D8%A3%D8%B1%D8%B6%20%D9%83%D9%8A%D9%81%20%D8%B5%D9%86%D8%B9%D8%AA&hl=ar&gl=EG&sp=EgIIAw%3D%3D",
-   "demand_fetched_at": "2026-12-13T13:02:12Z",
+   "demand_fetched_at": "2026-12-13T13:51:20Z",
    "source_urls": [
     "https://www.aljazeera.net/science/2026/12/13/%D9%84%D9%88%D9%84%D8%A7-%D8%A7%D9%84%D8%B3%D9%85%D8%A7%D8%A1-%D9%83%D9%8A%D9%81-%D8%A3%D8%B3%D9%87%D9%85-%D8%B9%D9%84%D9%85-%D8%A7%D9%84%D9%81%D9%84%D9%83-%D9%81%D9%8A-%D8%A8%D9%86%D8%A7%D8%A1",
     "https://msalah3003-blip.github.io/simple-explainers/",
@@ -573,7 +494,7 @@
    ],
    "source_outlets": [],
    "predecessor_url": null,
-   "angle_hint": "اكتب الشرح العربي: غطّته 2 من الجهات في 24 ساعة، والطلب 44 وسيط مشاهدات للفيديو في آخر 7 أيام — الفراغ في الشرح العربي مش في الخبر",
+   "angle_hint": "اكتب الشرح العربي: غطّته 2 من الجهات في 24 ساعة، والطلب 6 وسيط مشاهدات للفيديو في آخر 7 أيام — الفراغ في الشرح العربي مش في الخبر",
    "surfaces": [
     {
      "surface": "blogger",
@@ -631,8 +552,8 @@
     }
    ],
    "gate_status": "passed every gate; waiting for a publishing slot",
-   "why_it_passed": "kind=news, not covered on the site, phrase names the story, site fits",
-   "age_days": 0.58
+   "why_it_passed": "kind=news (event_date=2026-12-12T23:09:22Z); site fits: hekayat-alnojoom; phrase «الأرض كيف صنعت» measured at 6 views from https://www.youtube.com/results?search_query=%D8%A7%D9%84%D8%A3%D8%B1%D8%B6%20%D9%83%D9%8A%D9%81%20%D8%B5%D9%86%D8%B9%D8%AA&hl=ar&gl=EG&sp=EgIIAw%3D%3D at 2026-12-13T13:51:20Z",
+   "age_days": 0.61
   },
   {
    "topic_id": "t-0aeec16fe08f",
@@ -644,12 +565,12 @@
    "language": "ar",
    "kind": "evergreen",
    "kind_basis": "no dated event, no news verb, no casualty count",
-   "why_now": "40070 views on «تعلم الإنجليزية»",
-   "demand_volume": 40070,
+   "why_now": "46763 views on «تعلم الإنجليزية»",
+   "demand_volume": 46763,
    "demand_phrase": "تعلم الإنجليزية",
    "demand_metric": "median views per video, uploads in the last 7 days (18 videos)",
    "demand_endpoint": "https://www.youtube.com/results?search_query=%D8%AA%D8%B9%D9%84%D9%85%20%D8%A7%D9%84%D8%A5%D9%86%D8%AC%D9%84%D9%8A%D8%B2%D9%8A%D8%A9&hl=ar&gl=EG&sp=EgIIAw%3D%3D",
-   "demand_fetched_at": "2026-12-13T12:54:56Z",
+   "demand_fetched_at": "2026-12-13T13:44:45Z",
    "source_urls": [
     "https://www.youtube.com/results?search_query=تعلم%20الإنجليزية&hl=ar&gl=EG&sp=EgIIAw%3D%3D"
    ],
@@ -701,7 +622,7 @@
     }
    ],
    "gate_status": "passed every gate; waiting for a publishing slot",
-   "why_it_passed": "kind=evergreen, not covered on the site, phrase names the story, site fits",
+   "why_it_passed": "kind=evergreen (no dated event, no news verb, no casualty count); site fits: english-bel-arabiyy; phrase «تعلم الإنجليزية» measured at 46763 views from https://www.youtube.com/results?search_query=%D8%AA%D8%B9%D9%84%D9%85%20%D8%A7%D9%84%D8%A5%D9%86%D8%AC%D9%84%D9%8A%D8%B2%D9%8A%D8%A9&hl=ar&gl=EG&sp=EgIIAw%3D%3D at 2026-12-13T13:44:45Z",
    "age_days": null
   },
   {
@@ -713,13 +634,13 @@
    "channel": "mostaqbal-alalam",
    "language": "ar",
    "kind": "news",
-   "kind_basis": "event_date=2026-12-13T10:46:06Z",
-   "why_now": "16604 views on «فرصتنا الأخيرة»",
-   "demand_volume": 16604,
+   "kind_basis": "event_date=2026-12-13T10:42:03Z",
+   "why_now": "13202 views on «فرصتنا الأخيرة»",
+   "demand_volume": 13202,
    "demand_phrase": "فرصتنا الأخيرة",
-   "demand_metric": "median views per video, uploads in the last 7 days (12 videos)",
+   "demand_metric": "median views per video, uploads in the last 7 days (13 videos)",
    "demand_endpoint": "https://www.youtube.com/results?search_query=%D9%81%D8%B1%D8%B5%D8%AA%D9%86%D8%A7%20%D8%A7%D9%84%D8%A3%D8%AE%D9%8A%D8%B1%D8%A9&hl=ar&gl=EG&sp=EgIIAw%3D%3D",
-   "demand_fetched_at": "2026-12-13T12:58:04Z",
+   "demand_fetched_at": "2026-12-13T13:48:01Z",
    "source_urls": [
     "https://www.bbc.com/arabic/articles/cmr4g94n2r3eo",
     "https://msalah3003-blip.github.io/thikaa/",
@@ -728,7 +649,7 @@
    ],
    "source_outlets": [],
    "predecessor_url": null,
-   "angle_hint": "اكتب الشرح العربي: غطّته 5 من الجهات في 24 ساعة، والطلب 16,604 وسيط مشاهدات للفيديو في آخر 7 أيام — الفراغ في الشرح العربي مش في الخبر",
+   "angle_hint": "اكتب الشرح العربي: غطّته 6 من الجهات في 24 ساعة، والطلب 13,202 وسيط مشاهدات للفيديو في آخر 7 أيام — الفراغ في الشرح العربي مش في الخبر",
    "surfaces": [
     {
      "surface": "blogger",
@@ -786,240 +707,8 @@
     }
    ],
    "gate_status": "passed every gate; waiting for a publishing slot",
-   "why_it_passed": "kind=news, not covered on the site, phrase names the story, site fits",
-   "age_days": 0.09
-  },
-  {
-   "topic_id": "t-b1fdc582c04b",
-   "topic": "جهود مكثفة لكشف لغز غموض سقوط طبيب من الطابق الخامس بمستشفي طنطا الجامعي",
-   "question": "جهود مكثفة لكشف لغز غموض سقوط طبيب من الطابق الخامس بمستشفي طنطا الجامعي",
-   "entity": null,
-   "site_slug": "why-we-forget",
-   "channel": "lemaza-nansa",
-   "language": "ar",
-   "kind": null,
-   "kind_basis": null,
-   "why_now": "5362 views on «جهود مكثفة لكشف»",
-   "demand_volume": 5362,
-   "demand_phrase": "جهود مكثفة لكشف",
-   "demand_metric": "median views per video, uploads in the last 7 days (5 videos)",
-   "demand_endpoint": "https://www.youtube.com/results?search_query=%D8%AC%D9%87%D9%88%D8%AF%20%D9%85%D9%83%D8%AB%D9%81%D8%A9%20%D9%84%D9%83%D8%B4%D9%81&hl=ar&gl=EG&sp=EgIIAw%3D%3D",
-   "demand_fetched_at": "2026-12-13T13:02:37Z",
-   "source_urls": [
-    "https://akhbarelyom.com/news/newdetails/4922334/1/%D8%AC%D9%87%D9%88%D8%AF-%D9%85%D9%83%D8%AB%D9%81%D8%A9-%D9%84%D9%83%D8%B4%D9%81-%D9%84%D8%BA%D8%B2-%D8%BA%D9%85%D9%88%D8%B6-%D8%B3%D9%82%D9%88%D8%B7-%D8%B7%D8%A8%D9%8A%D8%A8-%D9%85%D9%86-%D8%A7%D9%84",
-    "https://msalah3003-blip.github.io/ai-sehha/",
-    "https://msalah3003-blip.github.io/why-we-forget/"
-   ],
-   "source_outlets": [],
-   "predecessor_url": null,
-   "angle_hint": "اكتب الشرح العربي: غطّته 1 من الجهات في 24 ساعة، والطلب 5,362 وسيط مشاهدات للفيديو في آخر 7 أيام — الفراغ في الشرح العربي مش في الخبر",
-   "surfaces": [
-    {
-     "surface": "blogger",
-     "target": "why-we-forget",
-     "state": "paced",
-     "note": "Blogger API rate limit, not a daily quota: a 429 at 18:38 was writing again at 19:05. Writes need spacing, the rows are not stranded. Exact number and scope being read from the Cloud console by the production line."
-    },
-    {
-     "surface": "social",
-     "target": "x-mohamedsala7o",
-     "state": "open",
-     "note": "a short post on the row's own fact and link"
-    },
-    {
-     "surface": "social",
-     "target": "bluesky-estate",
-     "state": "open",
-     "note": "a short post on the row's own fact and link"
-    },
-    {
-     "surface": "social",
-     "target": "telegram-oneworldbyai",
-     "state": "open",
-     "note": "a short post on the row's own fact and link"
-    },
-    {
-     "surface": "social",
-     "target": "linkedin-personal",
-     "state": "open",
-     "note": "a short post on the row's own fact and link"
-    },
-    {
-     "surface": "social",
-     "target": "pinterest-msalah3003",
-     "state": "open",
-     "note": "a short post on the row's own fact and link"
-    },
-    {
-     "surface": "social",
-     "target": "tumblr-msalah3003",
-     "state": "open",
-     "note": "a short post on the row's own fact and link"
-    },
-    {
-     "surface": "medium",
-     "target": "article with sources",
-     "state": "open",
-     "note": "two or more independent sources are already attached"
-    }
-   ],
-   "gate_status": "passed every gate; waiting for a publishing slot",
-   "why_it_passed": "kind=evergreen, not covered on the site, phrase names the story, site fits",
-   "age_days": 0.76
-  },
-  {
-   "topic_id": "t-0ee32e73ffe3",
-   "topic": "قبل اختراع أنظمة التدفئة الحديثة.. كيف واجهت الحضارات القديمة برد الشتاء؟",
-   "question": "قبل اختراع أنظمة التدفئة الحديثة.. كيف واجهت الحضارات القديمة برد الشتاء؟",
-   "entity": null,
-   "site_slug": "tarikh-hadarat",
-   "channel": "tarikh-hadarat",
-   "language": "ar",
-   "kind": "news",
-   "kind_basis": "event_date=2026-12-13T09:14:26Z",
-   "why_now": "2801 views on «قبل اختراع أنظمة»",
-   "demand_volume": 2801,
-   "demand_phrase": "قبل اختراع أنظمة",
-   "demand_metric": "median views per video, uploads in the last 7 days (11 videos)",
-   "demand_endpoint": "https://www.youtube.com/results?search_query=%D9%82%D8%A8%D9%84%20%D8%A7%D8%AE%D8%AA%D8%B1%D8%A7%D8%B9%20%D8%A3%D9%86%D8%B8%D9%85%D8%A9&hl=ar&gl=EG&sp=EgIIAw%3D%3D",
-   "demand_fetched_at": "2026-12-13T13:02:24Z",
-   "source_urls": [
-    "https://www.aljazeera.net/misc/2026/12/13/%d9%82%d8%a8%d9%84-%d8%a7%d8%ae%d8%aa%d8%b1%d8%a7%d8%b9-%d8%a3%d9%86%d8%b8%d9%85%d8%a9-%d8%a7%d9%84%d8%aa%d8%af%d9%81%d8%a6%d8%a9-%d8%a7%d9%84%d8%ad%d8%af%d9%8a%d8%ab%d8%a9-%d9%83%d9%8a%d9%81?traffic_source=rss",
-    "https://tarikh-hadarat.blogspot.com/",
-    "https://www.instagram.com/mohamedsala77o/"
-   ],
-   "source_outlets": [],
-   "predecessor_url": null,
-   "angle_hint": "the Arabic explainer is the gap",
-   "surfaces": [
-    {
-     "surface": "blogger",
-     "target": "tarikh-hadarat",
-     "state": "paced",
-     "note": "Blogger API rate limit, not a daily quota: a 429 at 18:38 was writing again at 19:05. Writes need spacing, the rows are not stranded. Exact number and scope being read from the Cloud console by the production line."
-    },
-    {
-     "surface": "social",
-     "target": "x-mohamedsala7o",
-     "state": "open",
-     "note": "a short post on the row's own fact and link"
-    },
-    {
-     "surface": "social",
-     "target": "bluesky-estate",
-     "state": "open",
-     "note": "a short post on the row's own fact and link"
-    },
-    {
-     "surface": "social",
-     "target": "telegram-oneworldbyai",
-     "state": "open",
-     "note": "a short post on the row's own fact and link"
-    },
-    {
-     "surface": "social",
-     "target": "linkedin-personal",
-     "state": "open",
-     "note": "a short post on the row's own fact and link"
-    },
-    {
-     "surface": "social",
-     "target": "pinterest-msalah3003",
-     "state": "open",
-     "note": "a short post on the row's own fact and link"
-    },
-    {
-     "surface": "social",
-     "target": "tumblr-msalah3003",
-     "state": "open",
-     "note": "a short post on the row's own fact and link"
-    },
-    {
-     "surface": "quora",
-     "target": "question-shaped row",
-     "state": "open",
-     "note": "the row is a question, so it is an answer body, not a headline"
-    },
-    {
-     "surface": "medium",
-     "target": "article with sources",
-     "state": "open",
-     "note": "two or more independent sources are already attached"
-    }
-   ],
-   "gate_status": "passed every gate; waiting for a publishing slot",
-   "why_it_passed": "kind=news, not covered on the site, phrase names the story, site fits",
-   "age_days": 0.16
-  },
-  {
-   "topic_id": "t-6f71a2f58265",
-   "topic": "الدولة العثمانية",
-   "question": "الدولة العثمانية",
-   "entity": null,
-   "site_slug": "tarikh-hadarat",
-   "channel": "tarikh-hadarat",
-   "language": "ar",
-   "kind": "evergreen",
-   "kind_basis": "no dated event, no news verb, no casualty count",
-   "why_now": "1646 views on «الدولة العثمانية»",
-   "demand_volume": 1646,
-   "demand_phrase": "الدولة العثمانية",
-   "demand_metric": "median views per video, uploads in the last 7 days (12 videos)",
-   "demand_endpoint": "https://www.youtube.com/results?search_query=%D8%A7%D9%84%D8%AF%D9%88%D9%84%D8%A9%20%D8%A7%D9%84%D8%B9%D8%AB%D9%85%D8%A7%D9%86%D9%8A%D8%A9&hl=ar&gl=EG&sp=EgIIAw%3D%3D",
-   "demand_fetched_at": "2026-12-13T12:55:25Z",
-   "source_urls": [
-    "https://ar.wikipedia.org/wiki/الدولة_العثمانية"
-   ],
-   "source_outlets": [],
-   "predecessor_url": null,
-   "angle_hint": "الدولة العثمانية",
-   "surfaces": [
-    {
-     "surface": "blogger",
-     "target": "tarikh-hadarat",
-     "state": "paced",
-     "note": "Blogger API rate limit, not a daily quota: a 429 at 18:38 was writing again at 19:05. Writes need spacing, the rows are not stranded. Exact number and scope being read from the Cloud console by the production line."
-    },
-    {
-     "surface": "social",
-     "target": "x-mohamedsala7o",
-     "state": "open",
-     "note": "a short post on the row's own fact and link"
-    },
-    {
-     "surface": "social",
-     "target": "bluesky-estate",
-     "state": "open",
-     "note": "a short post on the row's own fact and link"
-    },
-    {
-     "surface": "social",
-     "target": "telegram-oneworldbyai",
-     "state": "open",
-     "note": "a short post on the row's own fact and link"
-    },
-    {
-     "surface": "social",
-     "target": "linkedin-personal",
-     "state": "open",
-     "note": "a short post on the row's own fact and link"
-    },
-    {
-     "surface": "social",
-     "target": "pinterest-msalah3003",
-     "state": "open",
-     "note": "a short post on the row's own fact and link"
-    },
-    {
-     "surface": "social",
-     "target": "tumblr-msalah3003",
-     "state": "open",
-     "note": "a short post on the row's own fact and link"
-    }
-   ],
-   "gate_status": "passed every gate; waiting for a publishing slot",
-   "why_it_passed": "kind=evergreen, not covered on the site, phrase names the story, site fits",
-   "age_days": null
+   "why_it_passed": "kind=news (event_date=2026-12-13T10:42:03Z); site fits: mostaqbal-alalam; phrase «فرصتنا الأخيرة» measured at 13202 views from https://www.youtube.com/results?search_query=%D9%81%D8%B1%D8%B5%D8%AA%D9%86%D8%A7%20%D8%A7%D9%84%D8%A3%D8%AE%D9%8A%D8%B1%D8%A9&hl=ar&gl=EG&sp=EgIIAw%3D%3D at 2026-12-13T13:48:01Z",
+   "age_days": 0.13
   },
   {
    "topic_id": "t-cb6c94000fcd",
@@ -1030,13 +719,13 @@
    "channel": "mostaqbal-alalam",
    "language": "ar",
    "kind": "news",
-   "kind_basis": "event_date=2026-12-13T11:56:43Z",
-   "why_now": "521 views on «زراعة التوت الأزرق»",
-   "demand_volume": 521,
+   "kind_basis": "event_date=2026-12-13T11:58:49Z",
+   "why_now": "254 views on «زراعة التوت الأزرق»",
+   "demand_volume": 254,
    "demand_phrase": "زراعة التوت الأزرق",
-   "demand_metric": "median views per video, uploads in the last 7 days (9 videos)",
+   "demand_metric": "median views per video, uploads in the last 7 days (8 videos)",
    "demand_endpoint": "https://www.youtube.com/results?search_query=%D8%B2%D8%B1%D8%A7%D8%B9%D8%A9%20%D8%A7%D9%84%D8%AA%D9%88%D8%AA%20%D8%A7%D9%84%D8%A3%D8%B2%D8%B1%D9%82&hl=ar&gl=EG&sp=EgIIAw%3D%3D",
-   "demand_fetched_at": "2026-12-13T12:56:40Z",
+   "demand_fetched_at": "2026-12-13T13:46:48Z",
    "source_urls": [
     "https://fintechgate.net/260023",
     "https://msalah3003-blip.github.io/thikaa/",
@@ -1097,8 +786,78 @@
     }
    ],
    "gate_status": "passed every gate; waiting for a publishing slot",
-   "why_it_passed": "kind=news, not covered on the site, phrase names the story, site fits",
-   "age_days": 0.04
+   "why_it_passed": "kind=news (event_date=2026-12-13T11:58:49Z); site fits: mostaqbal-alalam; phrase «زراعة التوت الأزرق» measured at 254 views from https://www.youtube.com/results?search_query=%D8%B2%D8%B1%D8%A7%D8%B9%D8%A9%20%D8%A7%D9%84%D8%AA%D9%88%D8%AA%20%D8%A7%D9%84%D8%A3%D8%B2%D8%B1%D9%82&hl=ar&gl=EG&sp=EgIIAw%3D%3D at 2026-12-13T13:46:48Z",
+   "age_days": 0.07
+  },
+  {
+   "topic_id": "t-6f71a2f58265",
+   "topic": "الدولة العثمانية",
+   "question": "الدولة العثمانية",
+   "entity": null,
+   "site_slug": "tarikh-hadarat",
+   "channel": "tarikh-hadarat",
+   "language": "ar",
+   "kind": "evergreen",
+   "kind_basis": "no dated event, no news verb, no casualty count",
+   "why_now": "117 views on «الدولة العثمانية»",
+   "demand_volume": 117,
+   "demand_phrase": "الدولة العثمانية",
+   "demand_metric": "median views per video, uploads in the last 7 days (27 videos)",
+   "demand_endpoint": "https://www.youtube.com/results?search_query=%D8%A7%D9%84%D8%AF%D9%88%D9%84%D8%A9%20%D8%A7%D9%84%D8%B9%D8%AB%D9%85%D8%A7%D9%86%D9%8A%D8%A9&hl=ar&gl=EG&sp=EgIIAw%3D%3D",
+   "demand_fetched_at": "2026-12-13T13:45:09Z",
+   "source_urls": [
+    "https://ar.wikipedia.org/wiki/الدولة_العثمانية"
+   ],
+   "source_outlets": [],
+   "predecessor_url": null,
+   "angle_hint": "الدولة العثمانية",
+   "surfaces": [
+    {
+     "surface": "blogger",
+     "target": "tarikh-hadarat",
+     "state": "paced",
+     "note": "Blogger API rate limit, not a daily quota: a 429 at 18:38 was writing again at 19:05. Writes need spacing, the rows are not stranded. Exact number and scope being read from the Cloud console by the production line."
+    },
+    {
+     "surface": "social",
+     "target": "x-mohamedsala7o",
+     "state": "open",
+     "note": "a short post on the row's own fact and link"
+    },
+    {
+     "surface": "social",
+     "target": "bluesky-estate",
+     "state": "open",
+     "note": "a short post on the row's own fact and link"
+    },
+    {
+     "surface": "social",
+     "target": "telegram-oneworldbyai",
+     "state": "open",
+     "note": "a short post on the row's own fact and link"
+    },
+    {
+     "surface": "social",
+     "target": "linkedin-personal",
+     "state": "open",
+     "note": "a short post on the row's own fact and link"
+    },
+    {
+     "surface": "social",
+     "target": "pinterest-msalah3003",
+     "state": "open",
+     "note": "a short post on the row's own fact and link"
+    },
+    {
+     "surface": "social",
+     "target": "tumblr-msalah3003",
+     "state": "open",
+     "note": "a short post on the row's own fact and link"
+    }
+   ],
+   "gate_status": "passed every gate; waiting for a publishing slot",
+   "why_it_passed": "kind=evergreen (no dated event, no news verb, no casualty count); site fits: tarikh-hadarat; phrase «الدولة العثمانية» measured at 117 views from https://www.youtube.com/results?search_query=%D8%A7%D9%84%D8%AF%D9%88%D9%84%D8%A9%20%D8%A7%D9%84%D8%B9%D8%AB%D9%85%D8%A7%D9%86%D9%8A%D8%A9&hl=ar&gl=EG&sp=EgIIAw%3D%3D at 2026-12-13T13:45:09Z",
+   "age_days": null
   },
   {
    "topic_id": "t-e73a870fbf26",
@@ -1118,7 +877,7 @@
    "demand_fetched_at": "2026-12-11T03:42:44Z",
    "source_urls": [
     "https://www.alarabiya.net/fashion-beauty/2026/12/10/%D8%AB%D9%88%D8%A8-%D8%A7%D9%84%D8%A7%D9%86%D8%AA%D9%82%D8%A7%D9%85-%D8%A7%D8%BA%D9%84%D9%89-%D9%81%D8%B3%D8%AA%D8%A7%D9%86-%D9%81%D9%8A-%D8%AA%D8%A7%D8%B1%D9%8A%D8%AE-%D8%A7%D9%84%D9%85%D8%B2%D8%A7%D8%AF%D8%A7%D8%AA",
-    "https://news.google.com/rss/articles/CBMitgVBVV95cUxNZFVxVHhnYU90MHdSZDdOSTRHMjhFaXhRLUJWdENyc3lhX3ZDaW03LTZQaTZOZlFQQ1dydUFybEx0UlppS2cyVVVFSUQ0Um9lSXZZN2JyZVhmQVg5NjZxZHVvVHpjRElQYUNkRlFOaEQ2MzFNY0pOVjhjNHFsQkhUaENXYjIwWXd2cHhrMmYwaTN2VGlkR3NveUcyWTRUNHA1QmFNc3V5a0pUaFNlTEQyYjN0YmRrQ1FtVlBfaW9wS2xHd3luWGdaaHExd0NSMzZZNmhJZG9qLVlLbXBDZlJpTk9hN19XSVpmZnFaOURHdGZWLUZqcWthRDEwV3FSQy1HdU9tOHBVRmRDUVNuZmVzRlFWczU4blNJS3NoMUVjQ0ZGYi15bFdXNnVFb0gyMVBkb09mSElpY3MzNXNGN3J0OEVfa24wdmhnTjY2TFN5UXcwMGQ3QlBxbUhRdll1VVB6ZjdmNmNOTlpJeUhRUDl0UjFTN0hkS0R0WThjRzAzZEN4aXBIelFPWGR6UXpyU0RhbVpOWjFBd1UwMUVkbTZRSUxVcFBKWEx5ZC10RVc4VkVITUhFM1UyVHh2c3BDa1JsOEJrdFZNVUp3X3VMaUp6VFVLRjRWOURDS25aSXRIOUlWeGxmUDJxSG40Nk92SWdIWm9SQzdUQzI4YjlVZm96ekY3bWd4TFlaYlhRWVhkdU4wU1dHRjdPMVFSZHd4VEZVd1VtUlNENXp6R014Q0ZJZkZwdWE4TVZ6c0NYcDlwRl9RN2pWazE3aFo2Z0NQWUlQeWhZd01ubTk1QTFhYmpSVzFmVFBOMVFfcUc1dUNFZjFZNDU5OXY1TXdEOFZlZUFSN1RTbnNjQjBMcUxxdk9Rc1JrVjBUVTdmQnRQNTU0NzJuOTJ2VmxSelZTUkpuMmFvWlFZWmN30gG7BUFVX3lxTE42a3lCQmlETlhPTUdTbkxldl9vREJ0SnZ2cHBTV2ZvYkJrVlNLQjdqZWs2SzFrY3BVQnUwLU9BMWhEbEFMQkY2dnd2YVd3aHlRbWRHeEdCQ1V0RHFjdFNCUlM4TGJKS2hSZkZhcTIzR3VWOHl2dVFqWVFsRVk3eThSdFpQT3hXZDVkdmYxeXkycE1xQ0xDYTlNSU50VHRuWjVhTmJuUGxTM0hiNERZVU5nY3Vxallkd2luQmkwT0h3V1ktZGNPckRZNG9FaGZ3Y3lBU3ZFb0liWGREMF9zcjJrR0U3OHNLSlRaZ2Fpa0djT1BlNzZKOTNfbXFubVF6MmtCMFFIYUNwQWhPQkpOdlVkcWRRMGcwNVFFWGtEemRJbkxmNktVci12UjVDbXAyOGxieFN5bVE2NGVWVlFTT1A2a1I3MWRuVFhWaTEtNzhxaWxUNTliTFFrdUVkT04yQTBiUFhVcEZMbjlMSzlpV2hyZmI3M0w3Mjk4NlZSY1RmdGpfdTZxYUxqYk9MTTY0ZWh4dldSdmtpRk5LN3EzQ19YSmo0X3NGT1ZyYlhUQ0VNRzlJLUhkczdWeTZuNTI3WXoxb0dzQVZ1SUdWeEpmSFh5SlY4NXFUclYyenVwbTJUazljdUdmanJxUjlFVnlId25jWTBraWNIMVhMTkZ6aDl6SmRkYkcyMFBWemNROHp4S0hqQ2hVck5GUWFxZnlnMWswRlYweTJGUmtpNEdMd1ZDYXZDeENxekN4cW9CakdQZUtEYlA3R3ktQkhJVENkX0RKY0Q5M29keDJMdjVRN2lDQnUyVkUxMUlCRUNzZmhvVGVvSmN6dV8zSUlMVFBacmZ3X0VRVkNjQ0pYeHhXYTFsSi1NRFVnNmVJQldfd24telhJSXduZjhiU1pvRmJyX25EWjRUMkV5THJmYw?oc=5",
+    "https://news.google.com/rss/articles/CBMi5wNBVV95cUxQUzE5b0MzakJ2QzZXRjMwUTNtVDdFS25LR2o5NXZ2R3Rncnd4WEhNWHBxTnlQUG5DWGdrbU9fNFpYYlc2UUtDNHd3T1U0S0g3RTg1ZjRLT3Q3QmY4eVNSMVEwT3UtbWlIY25hNkRpS2FfdmVyY3hCQTlQdEpmQUh3ZC1XWFMxWjcxZ2x4ZDZFa3BRRlNtOXBCRXBKTEJPeWNpQVoxUkhkVVlyZXR0dGRVeGVRWGRQdXBRV1gxY0J1VDgwT0xMUlFMdXd6THJTT2hkSkFsV0JSTEdrRHVxU3RBUHBSRDBxTzFYV3JkUlplZDZLLXh6OXRkWXdfRmwzRUVkY0s3MEJ6X3lsQkFpWGxoYW83YmhUMmR5cDZRRFBHQTR4U0tob0tsV0stUFl0YTNOMV93T3B6N3l0dVRuaW4zeTNJRUdobmY2Wl9CclZENXFEdDJwSGlMU2ZyemdING9NQTRrc1U4VFpiTEVvWk9KeHZtcXR5bC04MkE2cEU0U2ZlWC1JUXZGekNoeUpEN29MYTlCOVdSQ0dIc0l5VXpoR3U0ejNXa2pnYWlSX3RBVmg4bW9EZ3hKeFhQTTR2Ujl3cy1tT0FsQVJScEdUNEJWOGZkNlBqcWpzR1NkN1ZUZmJwempyN25F0gHiA0FVX3lxTFBpSTBORktpbFpoSm55NXFHanRVZ3FVQU05LXJ1bDFpUzVpc0hsT1RHTFBaOFctY1R5RV8tVjZjeGRDUkwwVzJ3cWZLQThRY2x0RWFxV2FJU1M0OVpUU3ZaOXJSdHVlVDc5bDZSYkZSZG5HdmlzQW56TlUtOXNtU1dHelFZdkx4SlBNQ01lUF81Y3J4SERrSXdRcHlNdGlXcktFS0M1Q3RHZndFTC1UVTRKZFFZYkRNaDFjVlA2ekxHa2tla2RfUmdRWXZyZzdiWUVGeW01NnpTajZGWHpUeG5Ob2s1TmdhLW9kcUNfeVR2M3NjSGlGY0ZiOU4tUUZJUzNWaVcySF8wRm5vQXhDM19lOTB4NDREb3hyX0I5cndkQzczcVFTUk1LaUVRaFdtQW9FQzQwNXNRcExLWDFzZ2xwbmtMSGV5SENRd3RQaGdETkdYbm5EYk5sQml4RlNZQm1yZzJpc2FMNV8wblNiNXJ1UXNOXzRWUS1BSVBFa19FNnhCeVNUbGxqRFExZjY1dDJlTWFNeTh5OThJYVBEbGlNTGI3dXZFTWNsX1c1dmNLWjFsOHFWaWoxc0pXeXNTQk5wZ0hobWVVTTZFTWxNbFg2d1dpdU5TUXpKM3VPT0R5YW9B?oc=5",
     "https://tarikh-hadarat.blogspot.com/"
    ],
    "source_outlets": [],
@@ -1175,752 +934,8 @@
     }
    ],
    "gate_status": "passed every gate; waiting for a publishing slot",
-   "why_it_passed": "kind=news, not covered on the site, phrase names the story, site fits",
+   "why_it_passed": "kind=news (event_date=2026-12-10T09:12:46Z); site fits: tarikh-hadarat; phrase «للأميرة ديانا» measured at 9790 views from https://www.youtube.com/results?search_query=%D9%84%D9%84%D8%A3%D9%85%D9%8A%D8%B1%D8%A9%20%D8%AF%D9%8A%D8%A7%D9%86%D8%A7&hl=ar&gl=EG&sp=EgIIAw%3D%3D at 2026-12-11T03:42:44Z",
    "age_days": 0.77
-  },
-  {
-   "topic_id": "t-42c65de512ac",
-   "topic": "دبلوماسي مخضرم.. آيزنكوت يختار سفيره إلى واشنطن  تعيين بروسور يأتي في وقت جعل آيزنكوت من إعادة صياغة العلاقات الأميركية الإسرائيلية مهمة ذات أولوية قصوى.",
-   "question": "دبلوماسي مخضرم.. آيزنكوت يختار سفيره إلى واشنطن  تعيين بروسور يأتي في وقت جعل آيزنكوت من إعادة صياغة العلاقات الأميركية الإسرائيلية مهمة ذات أولوية قصوى.",
-   "entity": null,
-   "site_slug": null,
-   "channel": null,
-   "language": "ar",
-   "kind": null,
-   "kind_basis": null,
-   "why_now": "0 views on «»",
-   "demand_volume": null,
-   "demand_phrase": null,
-   "demand_metric": "median views per video, uploads in the last 7 days (None videos)",
-   "demand_endpoint": null,
-   "demand_fetched_at": null,
-   "source_urls": [
-    "https://alhurra.com/61471"
-   ],
-   "source_outlets": [
-    "alhurra",
-    "skynewsarabia",
-    "almodon"
-   ],
-   "predecessor_url": null,
-   "angle_hint": null,
-   "surfaces": [
-    {
-     "surface": "blogger",
-     "target": null,
-     "state": "paced",
-     "note": "Blogger API rate limit, not a daily quota: a 429 at 18:38 was writing again at 19:05. Writes need spacing, the rows are not stranded. Exact number and scope being read from the Cloud console by the production line."
-    },
-    {
-     "surface": "social",
-     "target": "x-mohamedsala7o",
-     "state": "open",
-     "note": "a short post on the row's own fact and link"
-    },
-    {
-     "surface": "social",
-     "target": "bluesky-estate",
-     "state": "open",
-     "note": "a short post on the row's own fact and link"
-    },
-    {
-     "surface": "social",
-     "target": "telegram-oneworldbyai",
-     "state": "open",
-     "note": "a short post on the row's own fact and link"
-    },
-    {
-     "surface": "social",
-     "target": "linkedin-personal",
-     "state": "open",
-     "note": "a short post on the row's own fact and link"
-    },
-    {
-     "surface": "social",
-     "target": "pinterest-msalah3003",
-     "state": "open",
-     "note": "a short post on the row's own fact and link"
-    },
-    {
-     "surface": "social",
-     "target": "tumblr-msalah3003",
-     "state": "open",
-     "note": "a short post on the row's own fact and link"
-    }
-   ],
-   "gate_status": "passed every gate; waiting for a publishing slot",
-   "why_it_passed": "kind=evergreen, not covered on the site, phrase names the story, site fits",
-   "age_days": 0.73
-  },
-  {
-   "topic_id": "t-0cb009cbad41",
-   "topic": "إيران تقطع الغاز عن أكبر مركز تجاري في البلاد وسط تفاقم أزمة الطاقة",
-   "question": "إيران تقطع الغاز عن أكبر مركز تجاري في البلاد وسط تفاقم أزمة الطاقة",
-   "entity": null,
-   "site_slug": null,
-   "channel": null,
-   "language": "ar",
-   "kind": null,
-   "kind_basis": null,
-   "why_now": "0 views on «»",
-   "demand_volume": null,
-   "demand_phrase": null,
-   "demand_metric": "median views per video, uploads in the last 7 days (None videos)",
-   "demand_endpoint": null,
-   "demand_fetched_at": null,
-   "source_urls": [
-    "https://www.bbc.com/arabic/articles/cmgqx5qdywg3o?at_medium=RSS&amp;at_campaign=rss"
-   ],
-   "source_outlets": [
-    "bbc_arabic",
-    "skynewsarabia",
-    "almodon"
-   ],
-   "predecessor_url": null,
-   "angle_hint": null,
-   "surfaces": [
-    {
-     "surface": "blogger",
-     "target": null,
-     "state": "paced",
-     "note": "Blogger API rate limit, not a daily quota: a 429 at 18:38 was writing again at 19:05. Writes need spacing, the rows are not stranded. Exact number and scope being read from the Cloud console by the production line."
-    },
-    {
-     "surface": "social",
-     "target": "x-mohamedsala7o",
-     "state": "open",
-     "note": "a short post on the row's own fact and link"
-    },
-    {
-     "surface": "social",
-     "target": "bluesky-estate",
-     "state": "open",
-     "note": "a short post on the row's own fact and link"
-    },
-    {
-     "surface": "social",
-     "target": "telegram-oneworldbyai",
-     "state": "open",
-     "note": "a short post on the row's own fact and link"
-    },
-    {
-     "surface": "social",
-     "target": "linkedin-personal",
-     "state": "open",
-     "note": "a short post on the row's own fact and link"
-    },
-    {
-     "surface": "social",
-     "target": "pinterest-msalah3003",
-     "state": "open",
-     "note": "a short post on the row's own fact and link"
-    },
-    {
-     "surface": "social",
-     "target": "tumblr-msalah3003",
-     "state": "open",
-     "note": "a short post on the row's own fact and link"
-    }
-   ],
-   "gate_status": "passed every gate; waiting for a publishing slot",
-   "why_it_passed": "kind=evergreen, not covered on the site, phrase names the story, site fits",
-   "age_days": 0.08
-  },
-  {
-   "topic_id": "t-7042a78bf3c9",
-   "topic": "بعد إعلان مشاركة بوتين بقمة العشرين.. رئيس أوكرانيا ينتقد نهج إدارة ترامب تجاه الحرب مع روسيا",
-   "question": "بعد إعلان مشاركة بوتين بقمة العشرين.. رئيس أوكرانيا ينتقد نهج إدارة ترامب تجاه الحرب مع روسيا",
-   "entity": null,
-   "site_slug": null,
-   "channel": null,
-   "language": "ar",
-   "kind": null,
-   "kind_basis": null,
-   "why_now": "0 views on «»",
-   "demand_volume": null,
-   "demand_phrase": null,
-   "demand_metric": "median views per video, uploads in the last 7 days (None videos)",
-   "demand_endpoint": null,
-   "demand_fetched_at": null,
-   "source_urls": [
-    "https://arabic.cnn.com/world/article/2026/12/13/zelensky-critical-of-partners-welcome-russia-international-stage"
-   ],
-   "source_outlets": [
-    "cnn_arabic",
-    "rt_arabic",
-    "skynewsarabia"
-   ],
-   "predecessor_url": null,
-   "angle_hint": null,
-   "surfaces": [
-    {
-     "surface": "blogger",
-     "target": null,
-     "state": "paced",
-     "note": "Blogger API rate limit, not a daily quota: a 429 at 18:38 was writing again at 19:05. Writes need spacing, the rows are not stranded. Exact number and scope being read from the Cloud console by the production line."
-    },
-    {
-     "surface": "social",
-     "target": "x-mohamedsala7o",
-     "state": "open",
-     "note": "a short post on the row's own fact and link"
-    },
-    {
-     "surface": "social",
-     "target": "bluesky-estate",
-     "state": "open",
-     "note": "a short post on the row's own fact and link"
-    },
-    {
-     "surface": "social",
-     "target": "telegram-oneworldbyai",
-     "state": "open",
-     "note": "a short post on the row's own fact and link"
-    },
-    {
-     "surface": "social",
-     "target": "linkedin-personal",
-     "state": "open",
-     "note": "a short post on the row's own fact and link"
-    },
-    {
-     "surface": "social",
-     "target": "pinterest-msalah3003",
-     "state": "open",
-     "note": "a short post on the row's own fact and link"
-    },
-    {
-     "surface": "social",
-     "target": "tumblr-msalah3003",
-     "state": "open",
-     "note": "a short post on the row's own fact and link"
-    }
-   ],
-   "gate_status": "passed every gate; waiting for a publishing slot",
-   "why_it_passed": "kind=evergreen, not covered on the site, phrase names the story, site fits",
-   "age_days": 0.07
-  },
-  {
-   "topic_id": "t-9cda2ae2d311",
-   "topic": "&quot;الشاباك&quot; يعلن تفكيك شبكة لتهريب الأسلحة من سوريا إلى إسرائيل",
-   "question": "&quot;الشاباك&quot; يعلن تفكيك شبكة لتهريب الأسلحة من سوريا إلى إسرائيل",
-   "entity": null,
-   "site_slug": null,
-   "channel": null,
-   "language": "ar",
-   "kind": null,
-   "kind_basis": null,
-   "why_now": "0 views on «»",
-   "demand_volume": null,
-   "demand_phrase": null,
-   "demand_metric": "median views per video, uploads in the last 7 days (None videos)",
-   "demand_endpoint": null,
-   "demand_fetched_at": null,
-   "source_urls": [
-    "https://rtarabic.com/videoclub/1863241-%D8%A7%D9%84%D8%B4%D8%A7%D8%A8%D8%A7%D9%83-%D9%8A%D8%B9%D9%84%D9%86-%D8%AA%D9%81%D9%83%D9%8A%D9%83-%D8%B4%D8%A8%D9%83%D8%A9-%D9%84%D8%AA%D9%87%D8%B1%D9%8A%D8%A8-%D8%A7%D9%84%D8%A3%D8%B3%D9%84%D8%AD%D8%A9-%D9%85%D9%86-%D8%B3%D9%88%D8%B1%D9%8A%D8%A7-%D8%A5%D9%84%D9%89-%D8%A5%D8%B3%D8%B1%D8%A7%D8%A6%D9%8A%D9%84/"
-   ],
-   "source_outlets": [
-    "rt_arabic",
-    "skynewsarabia",
-    "aawsat",
-    "almodon"
-   ],
-   "predecessor_url": null,
-   "angle_hint": null,
-   "surfaces": [
-    {
-     "surface": "blogger",
-     "target": null,
-     "state": "paced",
-     "note": "Blogger API rate limit, not a daily quota: a 429 at 18:38 was writing again at 19:05. Writes need spacing, the rows are not stranded. Exact number and scope being read from the Cloud console by the production line."
-    },
-    {
-     "surface": "social",
-     "target": "x-mohamedsala7o",
-     "state": "open",
-     "note": "a short post on the row's own fact and link"
-    },
-    {
-     "surface": "social",
-     "target": "bluesky-estate",
-     "state": "open",
-     "note": "a short post on the row's own fact and link"
-    },
-    {
-     "surface": "social",
-     "target": "telegram-oneworldbyai",
-     "state": "open",
-     "note": "a short post on the row's own fact and link"
-    },
-    {
-     "surface": "social",
-     "target": "linkedin-personal",
-     "state": "open",
-     "note": "a short post on the row's own fact and link"
-    },
-    {
-     "surface": "social",
-     "target": "pinterest-msalah3003",
-     "state": "open",
-     "note": "a short post on the row's own fact and link"
-    },
-    {
-     "surface": "social",
-     "target": "tumblr-msalah3003",
-     "state": "open",
-     "note": "a short post on the row's own fact and link"
-    }
-   ],
-   "gate_status": "passed every gate; waiting for a publishing slot",
-   "why_it_passed": "kind=evergreen, not covered on the site, phrase names the story, site fits",
-   "age_days": 0.0
-  },
-  {
-   "topic_id": "t-2d2a25547f35",
-   "topic": "آيزنكوت: حكومة إسرائيل ستصادق على تشكيل لجنة تحقيق رسمية في أحداث السابع من أكتوبر",
-   "question": "آيزنكوت: حكومة إسرائيل ستصادق على تشكيل لجنة تحقيق رسمية في أحداث السابع من أكتوبر",
-   "entity": null,
-   "site_slug": null,
-   "channel": null,
-   "language": "ar",
-   "kind": null,
-   "kind_basis": null,
-   "why_now": "0 views on «»",
-   "demand_volume": null,
-   "demand_phrase": null,
-   "demand_metric": "median views per video, uploads in the last 7 days (None videos)",
-   "demand_endpoint": null,
-   "demand_fetched_at": null,
-   "source_urls": [
-    "https://rtarabic.com/world/1863211-%D8%A2%D9%8A%D8%B2%D9%86%D9%83%D9%88%D8%AA-%D8%AD%D9%83%D9%88%D9%85%D8%A9-%D8%A5%D8%B3%D8%B1%D8%A7%D8%A6%D9%8A%D9%84-%D8%B3%D8%AA%D8%B5%D8%A7%D8%AF%D9%82-%D8%B9%D9%84%D9%89-%D8%AA%D8%B4%D9%83%D9%8A%D9%84-%D9%84%D8%AC%D9%86%D8%A9-%D8%AA%D8%AD%D9%82%D9%8A%D9%82-%D8%B1%D8%B3%D9%85%D9%8A%D8%A9-%D9%81%D9%8A-%D8%A3%D8%AD%D8%AF%D8%A7%D8%AB-%D8%A7%D9%84%D8%B3%D8%A7%D8%A8%D8%B9-%D9%85%D9%86-%D8%A3%D9%83%D8%AA%D9%88%D8%A8%D8%B1/"
-   ],
-   "source_outlets": [
-    "rt_arabic",
-    "skynewsarabia",
-    "aawsat",
-    "arabi21",
-    "anadolu_ar"
-   ],
-   "predecessor_url": null,
-   "angle_hint": null,
-   "surfaces": [
-    {
-     "surface": "blogger",
-     "target": null,
-     "state": "paced",
-     "note": "Blogger API rate limit, not a daily quota: a 429 at 18:38 was writing again at 19:05. Writes need spacing, the rows are not stranded. Exact number and scope being read from the Cloud console by the production line."
-    },
-    {
-     "surface": "social",
-     "target": "x-mohamedsala7o",
-     "state": "open",
-     "note": "a short post on the row's own fact and link"
-    },
-    {
-     "surface": "social",
-     "target": "bluesky-estate",
-     "state": "open",
-     "note": "a short post on the row's own fact and link"
-    },
-    {
-     "surface": "social",
-     "target": "telegram-oneworldbyai",
-     "state": "open",
-     "note": "a short post on the row's own fact and link"
-    },
-    {
-     "surface": "social",
-     "target": "linkedin-personal",
-     "state": "open",
-     "note": "a short post on the row's own fact and link"
-    },
-    {
-     "surface": "social",
-     "target": "pinterest-msalah3003",
-     "state": "open",
-     "note": "a short post on the row's own fact and link"
-    },
-    {
-     "surface": "social",
-     "target": "tumblr-msalah3003",
-     "state": "open",
-     "note": "a short post on the row's own fact and link"
-    }
-   ],
-   "gate_status": "passed every gate; waiting for a publishing slot",
-   "why_it_passed": "kind=evergreen, not covered on the site, phrase names the story, site fits",
-   "age_days": 0.11
-  },
-  {
-   "topic_id": "t-f6c9c11e0164",
-   "topic": "الحرس الثوري يعلن اصطدام 3 ناقلات نفط بألغام في مضيق هرمز وإسقاط مسيرة أمريكية",
-   "question": "الحرس الثوري يعلن اصطدام 3 ناقلات نفط بألغام في مضيق هرمز وإسقاط مسيرة أمريكية",
-   "entity": null,
-   "site_slug": null,
-   "channel": null,
-   "language": "ar",
-   "kind": null,
-   "kind_basis": null,
-   "why_now": "0 views on «»",
-   "demand_volume": null,
-   "demand_phrase": null,
-   "demand_metric": "median views per video, uploads in the last 7 days (None videos)",
-   "demand_endpoint": null,
-   "demand_fetched_at": null,
-   "source_urls": [
-    "https://rtarabic.com/world/1863202-%D8%A7%D9%84%D8%AD%D8%B1%D8%B3-%D8%A7%D9%84%D8%AB%D9%88%D8%B1%D9%8A-%D9%8A%D8%B9%D9%84%D9%86-%D8%A7%D8%B5%D8%B7%D8%AF%D8%A7%D9%85-3-%D9%86%D8%A7%D9%82%D9%84%D8%A7%D8%AA-%D9%86%D9%81%D8%B7-%D8%A8%D8%A3%D9%84%D8%BA%D8%A7%D9%85-%D9%81%D9%8A-%D9%85%D8%B6%D9%8A%D9%82-%D9%87%D8%B1%D9%85%D8%B2-%D9%88%D8%A5%D8%B3%D9%82%D8%A7%D8%B7-%D9%85%D8%B3%D9%8A%D8%B1%D8%A9-%D8%A3%D9%85%D8%B1%D9%8A%D9%83%D9%8A%D8%A9/"
-   ],
-   "source_outlets": [
-    "rt_arabic",
-    "skynewsarabia",
-    "aawsat"
-   ],
-   "predecessor_url": null,
-   "angle_hint": null,
-   "surfaces": [
-    {
-     "surface": "blogger",
-     "target": null,
-     "state": "paced",
-     "note": "Blogger API rate limit, not a daily quota: a 429 at 18:38 was writing again at 19:05. Writes need spacing, the rows are not stranded. Exact number and scope being read from the Cloud console by the production line."
-    },
-    {
-     "surface": "social",
-     "target": "x-mohamedsala7o",
-     "state": "open",
-     "note": "a short post on the row's own fact and link"
-    },
-    {
-     "surface": "social",
-     "target": "bluesky-estate",
-     "state": "open",
-     "note": "a short post on the row's own fact and link"
-    },
-    {
-     "surface": "social",
-     "target": "telegram-oneworldbyai",
-     "state": "open",
-     "note": "a short post on the row's own fact and link"
-    },
-    {
-     "surface": "social",
-     "target": "linkedin-personal",
-     "state": "open",
-     "note": "a short post on the row's own fact and link"
-    },
-    {
-     "surface": "social",
-     "target": "pinterest-msalah3003",
-     "state": "open",
-     "note": "a short post on the row's own fact and link"
-    },
-    {
-     "surface": "social",
-     "target": "tumblr-msalah3003",
-     "state": "open",
-     "note": "a short post on the row's own fact and link"
-    }
-   ],
-   "gate_status": "passed every gate; waiting for a publishing slot",
-   "why_it_passed": "kind=evergreen, not covered on the site, phrase names the story, site fits",
-   "age_days": 0.18
-  },
-  {
-   "topic_id": "t-e39c62da2523",
-   "topic": "الكرملين يؤكد مشاركة بوتين في قمة مجموعة العشرين عبر تقنية الفيديو",
-   "question": "الكرملين يؤكد مشاركة بوتين في قمة مجموعة العشرين عبر تقنية الفيديو",
-   "entity": null,
-   "site_slug": "mostaqbal-alalam",
-   "channel": "mostaqbal-alalam",
-   "language": "ar",
-   "kind": null,
-   "kind_basis": null,
-   "why_now": "0 views on «»",
-   "demand_volume": null,
-   "demand_phrase": null,
-   "demand_metric": "median views per video, uploads in the last 7 days (None videos)",
-   "demand_endpoint": null,
-   "demand_fetched_at": null,
-   "source_urls": [
-    "https://rtarabic.com/sport/1863190-%D8%A7%D9%84%D9%83%D8%B1%D9%85%D9%84%D9%8A%D9%86-%D9%8A%D8%A4%D9%83%D8%AF-%D9%85%D8%B4%D8%A7%D8%B1%D9%83%D8%A9-%D8%A8%D9%88%D8%AA%D9%8A%D9%86-%D9%81%D9%8A-%D9%82%D9%85%D8%A9-%D9%85%D8%AC%D9%85%D9%88%D8%B9%D8%A9-%D8%A7%D9%84%D8%B9%D8%B4%D8%B1%D9%8A%D9%86-%D8%B9%D8%A8%D8%B1-%D8%AA%D9%82%D9%86%D9%8A%D8%A9-%D8%A7%D9%84%D9%81%D9%8A%D8%AF%D9%8A%D9%88/"
-   ],
-   "source_outlets": [
-    "rt_arabic",
-    "anadolu_ar",
-    "france24_ar"
-   ],
-   "predecessor_url": null,
-   "angle_hint": null,
-   "surfaces": [
-    {
-     "surface": "blogger",
-     "target": "mostaqbal-alalam",
-     "state": "paced",
-     "note": "Blogger API rate limit, not a daily quota: a 429 at 18:38 was writing again at 19:05. Writes need spacing, the rows are not stranded. Exact number and scope being read from the Cloud console by the production line."
-    },
-    {
-     "surface": "social",
-     "target": "x-mohamedsala7o",
-     "state": "open",
-     "note": "a short post on the row's own fact and link"
-    },
-    {
-     "surface": "social",
-     "target": "bluesky-estate",
-     "state": "open",
-     "note": "a short post on the row's own fact and link"
-    },
-    {
-     "surface": "social",
-     "target": "telegram-oneworldbyai",
-     "state": "open",
-     "note": "a short post on the row's own fact and link"
-    },
-    {
-     "surface": "social",
-     "target": "linkedin-personal",
-     "state": "open",
-     "note": "a short post on the row's own fact and link"
-    },
-    {
-     "surface": "social",
-     "target": "pinterest-msalah3003",
-     "state": "open",
-     "note": "a short post on the row's own fact and link"
-    },
-    {
-     "surface": "social",
-     "target": "tumblr-msalah3003",
-     "state": "open",
-     "note": "a short post on the row's own fact and link"
-    }
-   ],
-   "gate_status": "passed every gate; waiting for a publishing slot",
-   "why_it_passed": "kind=evergreen, not covered on the site, phrase names the story, site fits",
-   "age_days": 0.22
-  },
-  {
-   "topic_id": "t-f5944afa00b8",
-   "topic": "السعودية.. اعتراض وتدمير طائرة مسيرة أطلقها الحوثيون باتجاه الرياض",
-   "question": "السعودية.. اعتراض وتدمير طائرة مسيرة أطلقها الحوثيون باتجاه الرياض",
-   "entity": null,
-   "site_slug": "riyadh-moves",
-   "channel": "riyadh-moves",
-   "language": "ar",
-   "kind": null,
-   "kind_basis": null,
-   "why_now": "0 views on «»",
-   "demand_volume": null,
-   "demand_phrase": null,
-   "demand_metric": "median views per video, uploads in the last 7 days (None videos)",
-   "demand_endpoint": null,
-   "demand_fetched_at": null,
-   "source_urls": [
-    "https://rtarabic.com/middle_east/1863167-%D8%A7%D9%84%D8%B3%D8%B9%D9%88%D8%AF%D9%8A%D8%A9-%D8%A7%D8%B9%D8%AA%D8%B1%D8%A7%D8%B6-%D9%88%D8%AA%D8%AF%D9%85%D9%8A%D8%B1-%D8%B7%D8%A7%D8%A6%D8%B1%D8%A9-%D9%85%D8%B3%D9%8A%D8%B1%D8%A9-%D8%A3%D8%B7%D9%84%D9%82%D9%87%D8%A7-%D8%A7%D9%84%D8%AD%D9%88%D8%AB%D9%8A%D9%88%D9%86-%D8%A8%D8%A7%D8%AA%D8%AC%D8%A7%D9%87-%D8%A7%D9%84%D8%B1%D9%8A%D8%A7%D8%B6/"
-   ],
-   "source_outlets": [
-    "rt_arabic",
-    "skynewsarabia",
-    "aawsat"
-   ],
-   "predecessor_url": null,
-   "angle_hint": null,
-   "surfaces": [
-    {
-     "surface": "blogger",
-     "target": "riyadh-moves",
-     "state": "paced",
-     "note": "Blogger API rate limit, not a daily quota: a 429 at 18:38 was writing again at 19:05. Writes need spacing, the rows are not stranded. Exact number and scope being read from the Cloud console by the production line."
-    },
-    {
-     "surface": "social",
-     "target": "x-mohamedsala7o",
-     "state": "open",
-     "note": "a short post on the row's own fact and link"
-    },
-    {
-     "surface": "social",
-     "target": "bluesky-estate",
-     "state": "open",
-     "note": "a short post on the row's own fact and link"
-    },
-    {
-     "surface": "social",
-     "target": "telegram-oneworldbyai",
-     "state": "open",
-     "note": "a short post on the row's own fact and link"
-    },
-    {
-     "surface": "social",
-     "target": "linkedin-personal",
-     "state": "open",
-     "note": "a short post on the row's own fact and link"
-    },
-    {
-     "surface": "social",
-     "target": "pinterest-msalah3003",
-     "state": "open",
-     "note": "a short post on the row's own fact and link"
-    },
-    {
-     "surface": "social",
-     "target": "tumblr-msalah3003",
-     "state": "open",
-     "note": "a short post on the row's own fact and link"
-    }
-   ],
-   "gate_status": "passed every gate; waiting for a publishing slot",
-   "why_it_passed": "kind=evergreen, not covered on the site, phrase names the story, site fits",
-   "age_days": 0.34
-  },
-  {
-   "topic_id": "t-ba220b3632a5",
-   "topic": "ترامب: لا أفكر راهنا بعمل عسكري ضد كوبا",
-   "question": "ترامب: لا أفكر راهنا بعمل عسكري ضد كوبا",
-   "entity": null,
-   "site_slug": null,
-   "channel": null,
-   "language": "ar",
-   "kind": null,
-   "kind_basis": null,
-   "why_now": "0 views on «»",
-   "demand_volume": null,
-   "demand_phrase": null,
-   "demand_metric": "median views per video, uploads in the last 7 days (None videos)",
-   "demand_endpoint": null,
-   "demand_fetched_at": null,
-   "source_urls": [
-    "https://rtarabic.com/world/1863155-%D8%AA%D8%B1%D8%A7%D9%85%D8%A8-%D9%84%D8%A7-%D8%A3%D9%81%D9%83%D8%B1-%D8%B1%D8%A7%D9%87%D9%86%D8%A7-%D8%A8%D8%B9%D9%85%D9%84-%D8%B9%D8%B3%D9%83%D8%B1%D9%8A-%D8%B6%D8%AF-%D9%83%D9%88%D8%A8%D8%A7/"
-   ],
-   "source_outlets": [
-    "rt_arabic",
-    "skynewsarabia",
-    "aawsat",
-    "france24_ar"
-   ],
-   "predecessor_url": null,
-   "angle_hint": null,
-   "surfaces": [
-    {
-     "surface": "blogger",
-     "target": null,
-     "state": "paced",
-     "note": "Blogger API rate limit, not a daily quota: a 429 at 18:38 was writing again at 19:05. Writes need spacing, the rows are not stranded. Exact number and scope being read from the Cloud console by the production line."
-    },
-    {
-     "surface": "social",
-     "target": "x-mohamedsala7o",
-     "state": "open",
-     "note": "a short post on the row's own fact and link"
-    },
-    {
-     "surface": "social",
-     "target": "bluesky-estate",
-     "state": "open",
-     "note": "a short post on the row's own fact and link"
-    },
-    {
-     "surface": "social",
-     "target": "telegram-oneworldbyai",
-     "state": "open",
-     "note": "a short post on the row's own fact and link"
-    },
-    {
-     "surface": "social",
-     "target": "linkedin-personal",
-     "state": "open",
-     "note": "a short post on the row's own fact and link"
-    },
-    {
-     "surface": "social",
-     "target": "pinterest-msalah3003",
-     "state": "open",
-     "note": "a short post on the row's own fact and link"
-    },
-    {
-     "surface": "social",
-     "target": "tumblr-msalah3003",
-     "state": "open",
-     "note": "a short post on the row's own fact and link"
-    }
-   ],
-   "gate_status": "passed every gate; waiting for a publishing slot",
-   "why_it_passed": "kind=evergreen, not covered on the site, phrase names the story, site fits",
-   "age_days": 0.42
-  },
-  {
-   "topic_id": "t-119e83d7906f",
-   "topic": "Escaped tiger recaptured alive in India after a week on loose",
-   "question": "Escaped tiger recaptured alive in India after a week on loose",
-   "entity": null,
-   "site_slug": null,
-   "channel": null,
-   "language": "ar",
-   "kind": null,
-   "kind_basis": null,
-   "why_now": "0 views on «»",
-   "demand_volume": null,
-   "demand_phrase": null,
-   "demand_metric": "median views per video, uploads in the last 7 days (None videos)",
-   "demand_endpoint": null,
-   "demand_fetched_at": null,
-   "source_urls": [
-    "https://www.bbc.co.uk/news/articles/c6eq4ee2e997o?at_medium=RSS&amp;at_campaign=rss"
-   ],
-   "source_outlets": [
-    "bbc_en",
-    "aljazeera_en",
-    "dw_en"
-   ],
-   "predecessor_url": null,
-   "angle_hint": null,
-   "surfaces": [
-    {
-     "surface": "blogger",
-     "target": null,
-     "state": "paced",
-     "note": "Blogger API rate limit, not a daily quota: a 429 at 18:38 was writing again at 19:05. Writes need spacing, the rows are not stranded. Exact number and scope being read from the Cloud console by the production line."
-    },
-    {
-     "surface": "social",
-     "target": "x-mohamedsala7o",
-     "state": "open",
-     "note": "a short post on the row's own fact and link"
-    },
-    {
-     "surface": "social",
-     "target": "bluesky-estate",
-     "state": "open",
-     "note": "a short post on the row's own fact and link"
-    },
-    {
-     "surface": "social",
-     "target": "telegram-oneworldbyai",
-     "state": "open",
-     "note": "a short post on the row's own fact and link"
-    },
-    {
-     "surface": "social",
-     "target": "linkedin-personal",
-     "state": "open",
-     "note": "a short post on the row's own fact and link"
-    },
-    {
-     "surface": "social",
-     "target": "pinterest-msalah3003",
-     "state": "open",
-     "note": "a short post on the row's own fact and link"
-    },
-    {
-     "surface": "social",
-     "target": "tumblr-msalah3003",
-     "state": "open",
-     "note": "a short post on the row's own fact and link"
-    }
-   ],
-   "gate_status": "passed every gate; waiting for a publishing slot",
-   "why_it_passed": "kind=evergreen, not covered on the site, phrase names the story, site fits",
-   "age_days": 0.45
   },
   {
    "topic_id": "t-3c314d685b6b",
@@ -1995,7 +1010,7 @@
     }
    ],
    "gate_status": "passed every gate; waiting for a publishing slot",
-   "why_it_passed": "kind=evergreen, not covered on the site, phrase names the story, site fits",
+   "why_it_passed": "kind=evergreen (no dated event, no news verb, no casualty count); site fits: cairoontheline; phrase «السد العالي» measured at 57 views from YouTube Data API v3 (playlistItems.list + videos.list) at 2026-12-12T03:17:34Z",
    "age_days": null
   },
   {
@@ -2071,7 +1086,7 @@
     }
    ],
    "gate_status": "passed every gate; waiting for a publishing slot",
-   "why_it_passed": "kind=evergreen, not covered on the site, phrase names the story, site fits",
+   "why_it_passed": "kind=unknown (no basis recorded); site fits: alamaq-albihar; phrase «الحوت الأزرق» measured at 68 views from YouTube Data API v3 (playlistItems.list + videos.list) at 2026-12-12T03:17:34Z",
    "age_days": null
   },
   {
@@ -2147,7 +1162,7 @@
     }
    ],
    "gate_status": "passed every gate; waiting for a publishing slot",
-   "why_it_passed": "kind=evergreen, not covered on the site, phrase names the story, site fits",
+   "why_it_passed": "kind=unknown (no basis recorded); site fits: alamaq-albihar; phrase «أعمق نقطة في المحيط» measured at 2 views from YouTube Data API v3 (playlistItems.list + videos.list) at 2026-12-12T03:17:34Z",
    "age_days": null
   },
   {
@@ -2223,7 +1238,7 @@
     }
    ],
    "gate_status": "passed every gate; waiting for a publishing slot",
-   "why_it_passed": "kind=evergreen, not covered on the site, phrase names the story, site fits",
+   "why_it_passed": "kind=evergreen (no dated event, no news verb, no casualty count); site fits: mostaqbal-alalam; phrase «تخزين الكهرباء» measured at 43 views from YouTube Data API v3 (playlistItems.list + videos.list) at 2026-12-12T03:17:34Z",
    "age_days": null
   },
   {
@@ -2299,7 +1314,7 @@
     }
    ],
    "gate_status": "passed every gate; waiting for a publishing slot",
-   "why_it_passed": "kind=evergreen, not covered on the site, phrase names the story, site fits",
+   "why_it_passed": "kind=evergreen (no dated event, no news verb, no casualty count); site fits: arabic-animal-world-ar; phrase «خرخرة القطط» measured at 236 views from YouTube Data API v3 (playlistItems.list + videos.list) at 2026-12-12T03:17:34Z",
    "age_days": null
   },
   {
@@ -2375,7 +1390,7 @@
     }
    ],
    "gate_status": "passed every gate; waiting for a publishing slot",
-   "why_it_passed": "kind=evergreen, not covered on the site, phrase names the story, site fits",
+   "why_it_passed": "kind=evergreen (no dated event, no news verb, no casualty count); site fits: hekayat-alnojoom; phrase «حلقات زحل» measured at 146 views from YouTube Data API v3 (playlistItems.list + videos.list) at 2026-12-12T03:17:34Z",
    "age_days": null
   },
   {
@@ -2451,7 +1466,7 @@
     }
    ],
    "gate_status": "passed every gate; waiting for a publishing slot",
-   "why_it_passed": "kind=evergreen, not covered on the site, phrase names the story, site fits",
+   "why_it_passed": "kind=unknown (no basis recorded); site fits: ulum-basita-science; phrase «مقاومة السلك» measured at 93 views from YouTube Data API v3 (playlistItems.list + videos.list) at 2026-12-12T03:17:34Z",
    "age_days": null
   },
   {
@@ -2527,7 +1542,7 @@
     }
    ],
    "gate_status": "passed every gate; waiting for a publishing slot",
-   "why_it_passed": "kind=evergreen, not covered on the site, phrase names the story, site fits",
+   "why_it_passed": "kind=unknown (no basis recorded); site fits: ulum-basita-science; phrase «قانون لنز» measured at 86 views from YouTube Data API v3 (playlistItems.list + videos.list) at 2026-12-12T03:17:34Z",
    "age_days": null
   },
   {
@@ -2603,7 +1618,7 @@
     }
    ],
    "gate_status": "passed every gate; waiting for a publishing slot",
-   "why_it_passed": "kind=evergreen, not covered on the site, phrase names the story, site fits",
+   "why_it_passed": "kind=unknown (no basis recorded); site fits: ulum-basita-science; phrase «مقاومتان على التوازي» measured at 72 views from YouTube Data API v3 (playlistItems.list + videos.list) at 2026-12-12T03:17:34Z",
    "age_days": null
   },
   {
@@ -2673,7 +1688,7 @@
     }
    ],
    "gate_status": "passed every gate; waiting for a publishing slot",
-   "why_it_passed": "kind=evergreen, not covered on the site, phrase names the story, site fits",
+   "why_it_passed": "kind=unknown (no basis recorded); site fits: 9amazon; phrase «سعر موبايل سامسونج a17» measured at 48713 views from https://www.googleapis.com/youtube/v3/search + /videos (regionCode=EG, relevanceLanguage=ar) at 2026-12-12T16:38:38Z",
    "age_days": null
   },
   {
@@ -2743,7 +1758,7 @@
     }
    ],
    "gate_status": "passed every gate; waiting for a publishing slot",
-   "why_it_passed": "kind=evergreen, not covered on the site, phrase names the story, site fits",
+   "why_it_passed": "kind=unknown (no basis recorded); site fits: 9amazon; phrase «سعر موبايل اوبو a6» measured at 54267 views from https://www.googleapis.com/youtube/v3/search + /videos (regionCode=EG, relevanceLanguage=ar) at 2026-12-12T16:38:38Z",
    "age_days": null
   },
   {
@@ -2813,7 +1828,7 @@
     }
    ],
    "gate_status": "passed every gate; waiting for a publishing slot",
-   "why_it_passed": "kind=evergreen, not covered on the site, phrase names the story, site fits",
+   "why_it_passed": "kind=unknown (no basis recorded); site fits: 9amazon; phrase «سعر موبايل هونر 600» measured at 24149 views from https://www.googleapis.com/youtube/v3/search + /videos (regionCode=EG, relevanceLanguage=ar) at 2026-12-12T16:38:38Z",
    "age_days": null
   },
   {
@@ -2883,7 +1898,7 @@
     }
    ],
    "gate_status": "passed every gate; waiting for a publishing slot",
-   "why_it_passed": "kind=evergreen, not covered on the site, phrase names the story, site fits",
+   "why_it_passed": "kind=unknown (no basis recorded); site fits: 9amazon; phrase «سعر موبايل ريدمي نوت 15» measured at 53762 views from https://www.googleapis.com/youtube/v3/search + /videos (regionCode=EG, relevanceLanguage=ar) at 2026-12-12T16:38:38Z",
    "age_days": null
   },
   {
@@ -2953,7 +1968,7 @@
     }
    ],
    "gate_status": "passed every gate; waiting for a publishing slot",
-   "why_it_passed": "kind=evergreen, not covered on the site, phrase names the story, site fits",
+   "why_it_passed": "kind=unknown (no basis recorded); site fits: 9amazon; phrase «سعر موبايل شاومي 128 جيجا» measured at 118736 views from https://www.googleapis.com/youtube/v3/search + /videos (regionCode=EG, relevanceLanguage=ar) at 2026-12-12T16:38:38Z",
    "age_days": null
   },
   {
@@ -3023,7 +2038,7 @@
     }
    ],
    "gate_status": "passed every gate; waiting for a publishing slot",
-   "why_it_passed": "kind=evergreen, not covered on the site, phrase names the story, site fits",
+   "why_it_passed": "kind=unknown (no basis recorded); site fits: 9amazon; phrase «سعر موبايل اوبو رينو 15» measured at 85752 views from https://www.googleapis.com/youtube/v3/search + /videos (regionCode=EG, relevanceLanguage=ar) at 2026-12-12T16:38:38Z",
    "age_days": null
   },
   {
@@ -3093,7 +2108,7 @@
     }
    ],
    "gate_status": "passed every gate; waiting for a publishing slot",
-   "why_it_passed": "kind=evergreen, not covered on the site, phrase names the story, site fits",
+   "why_it_passed": "kind=unknown (no basis recorded); site fits: 9amazon; phrase «سعر موبايل سامسونج a16» measured at 39498 views from https://www.googleapis.com/youtube/v3/search + /videos (regionCode=EG, relevanceLanguage=ar) at 2026-12-12T16:38:38Z",
    "age_days": null
   },
   {
@@ -3163,7 +2178,7 @@
     }
    ],
    "gate_status": "passed every gate; waiting for a publishing slot",
-   "why_it_passed": "kind=evergreen, not covered on the site, phrase names the story, site fits",
+   "why_it_passed": "kind=unknown (no basis recorded); site fits: 9amazon; phrase «سعر موبايل هونر x9d» measured at 9883 views from https://www.googleapis.com/youtube/v3/search + /videos (regionCode=EG, relevanceLanguage=ar) at 2026-12-12T16:38:38Z",
    "age_days": null
   },
   {
@@ -3233,7 +2248,7 @@
     }
    ],
    "gate_status": "passed every gate; waiting for a publishing slot",
-   "why_it_passed": "kind=evergreen, not covered on the site, phrase names the story, site fits",
+   "why_it_passed": "kind=unknown (no basis recorded); site fits: 9amazon; phrase «سعر موبايل سامسونج a07» measured at 43546 views from https://www.googleapis.com/youtube/v3/search + /videos (regionCode=EG, relevanceLanguage=ar) at 2026-12-12T16:38:38Z",
    "age_days": null
   },
   {
@@ -3303,7 +2318,7 @@
     }
    ],
    "gate_status": "passed every gate; waiting for a publishing slot",
-   "why_it_passed": "kind=evergreen, not covered on the site, phrase names the story, site fits",
+   "why_it_passed": "kind=unknown (no basis recorded); site fits: 9amazon; phrase «سعر موبايل ريدمي نوت 14» measured at 41330 views from https://www.googleapis.com/youtube/v3/search + /videos (regionCode=EG, relevanceLanguage=ar) at 2026-12-12T16:38:38Z",
    "age_days": null
   },
   {
@@ -3373,7 +2388,7 @@
     }
    ],
    "gate_status": "passed every gate; waiting for a publishing slot",
-   "why_it_passed": "kind=evergreen, not covered on the site, phrase names the story, site fits",
+   "why_it_passed": "kind=unknown (no basis recorded); site fits: 9amazon; phrase «افضل لابتوب للبرمجة» measured at 19633 views from https://www.googleapis.com/youtube/v3/search + /videos (regionCode=EG, relevanceLanguage=ar) at 2026-12-12T16:38:38Z",
    "age_days": null
   },
   {
@@ -3443,7 +2458,7 @@
     }
    ],
    "gate_status": "passed every gate; waiting for a publishing slot",
-   "why_it_passed": "kind=evergreen, not covered on the site, phrase names the story, site fits",
+   "why_it_passed": "kind=unknown (no basis recorded); site fits: 9amazon; phrase «افضل لابتوب للدراسة» measured at 157206 views from https://www.googleapis.com/youtube/v3/search + /videos (regionCode=EG, relevanceLanguage=ar) at 2026-12-12T16:38:38Z",
    "age_days": null
   },
   {
@@ -3513,7 +2528,7 @@
     }
    ],
    "gate_status": "passed every gate; waiting for a publishing slot",
-   "why_it_passed": "kind=evergreen, not covered on the site, phrase names the story, site fits",
+   "why_it_passed": "kind=unknown (no basis recorded); site fits: 9amazon; phrase «افضل لابتوب في حدود 15000» measured at 38568 views from https://www.googleapis.com/youtube/v3/search + /videos (regionCode=EG, relevanceLanguage=ar) at 2026-12-12T16:38:38Z",
    "age_days": null
   },
   {
@@ -3583,7 +2598,7 @@
     }
    ],
    "gate_status": "passed every gate; waiting for a publishing slot",
-   "why_it_passed": "kind=evergreen, not covered on the site, phrase names the story, site fits",
+   "why_it_passed": "kind=unknown (no basis recorded); site fits: 9amazon; phrase «افضل لابتوب جيمنج» measured at 28115 views from https://www.googleapis.com/youtube/v3/search + /videos (regionCode=EG, relevanceLanguage=ar) at 2026-12-12T16:38:38Z",
    "age_days": null
   },
   {
@@ -3653,7 +2668,7 @@
     }
    ],
    "gate_status": "passed every gate; waiting for a publishing slot",
-   "why_it_passed": "kind=evergreen, not covered on the site, phrase names the story, site fits",
+   "why_it_passed": "kind=unknown (no basis recorded); site fits: 9amazon; phrase «افضل لابتوب 2026» measured at 70623 views from https://www.googleapis.com/youtube/v3/search + /videos (regionCode=EG, relevanceLanguage=ar) at 2026-12-12T16:38:38Z",
    "age_days": null
   },
   {
@@ -3723,7 +2738,7 @@
     }
    ],
    "gate_status": "passed every gate; waiting for a publishing slot",
-   "why_it_passed": "kind=evergreen, not covered on the site, phrase names the story, site fits",
+   "why_it_passed": "kind=unknown (no basis recorded); site fits: 9amazon; phrase «افضل لابتوب بسعر 10000» measured at 50190 views from https://www.googleapis.com/youtube/v3/search + /videos (regionCode=EG, relevanceLanguage=ar) at 2026-12-12T16:38:38Z",
    "age_days": null
   },
   {
@@ -3793,7 +2808,7 @@
     }
    ],
    "gate_status": "passed every gate; waiting for a publishing slot",
-   "why_it_passed": "kind=evergreen, not covered on the site, phrase names the story, site fits",
+   "why_it_passed": "kind=unknown (no basis recorded); site fits: 9amazon; phrase «افضل لابتوب استيراد» measured at 127273 views from https://www.googleapis.com/youtube/v3/search + /videos (regionCode=EG, relevanceLanguage=ar) at 2026-12-12T16:38:38Z",
    "age_days": null
   },
   {
@@ -3863,7 +2878,7 @@
     }
    ],
    "gate_status": "passed every gate; waiting for a publishing slot",
-   "why_it_passed": "kind=evergreen, not covered on the site, phrase names the story, site fits",
+   "why_it_passed": "kind=unknown (no basis recorded); site fits: 9amazon; phrase «افضل لابتوب في حدود 30000» measured at 70896 views from https://www.googleapis.com/youtube/v3/search + /videos (regionCode=EG, relevanceLanguage=ar) at 2026-12-12T16:38:38Z",
    "age_days": null
   },
   {
@@ -3933,7 +2948,7 @@
     }
    ],
    "gate_status": "passed every gate; waiting for a publishing slot",
-   "why_it_passed": "kind=evergreen, not covered on the site, phrase names the story, site fits",
+   "why_it_passed": "kind=unknown (no basis recorded); site fits: 9amazon; phrase «افضل لابتوب لكلية حاسبات ومعلومات» measured at 37286 views from https://www.googleapis.com/youtube/v3/search + /videos (regionCode=EG, relevanceLanguage=ar) at 2026-12-12T16:38:38Z",
    "age_days": null
   },
   {
@@ -4003,7 +3018,7 @@
     }
    ],
    "gate_status": "passed every gate; waiting for a publishing slot",
-   "why_it_passed": "kind=evergreen, not covered on the site, phrase names the story, site fits",
+   "why_it_passed": "kind=unknown (no basis recorded); site fits: 9amazon; phrase «سعر ايفون 18 برو ماكس في مصر» measured at 111846 views from https://www.googleapis.com/youtube/v3/search + /videos (regionCode=EG, relevanceLanguage=ar) at 2026-12-12T16:38:38Z",
    "age_days": null
   },
   {
@@ -4073,7 +3088,7 @@
     }
    ],
    "gate_status": "passed every gate; waiting for a publishing slot",
-   "why_it_passed": "kind=evergreen, not covered on the site, phrase names the story, site fits",
+   "why_it_passed": "kind=unknown (no basis recorded); site fits: 9amazon; phrase «سعر ايفون ١٣ برو ماكس» measured at 88746 views from https://www.googleapis.com/youtube/v3/search + /videos (regionCode=EG, relevanceLanguage=ar) at 2026-12-12T16:38:38Z",
    "age_days": null
   },
   {
@@ -4143,7 +3158,7 @@
     }
    ],
    "gate_status": "passed every gate; waiting for a publishing slot",
-   "why_it_passed": "kind=evergreen, not covered on the site, phrase names the story, site fits",
+   "why_it_passed": "kind=unknown (no basis recorded); site fits: 9amazon; phrase «سعر ايفون 17 برو ماكس» measured at 178266 views from https://www.googleapis.com/youtube/v3/search + /videos (regionCode=EG, relevanceLanguage=ar) at 2026-12-12T16:38:38Z",
    "age_days": null
   },
   {
@@ -4213,7 +3228,7 @@
     }
    ],
    "gate_status": "passed every gate; waiting for a publishing slot",
-   "why_it_passed": "kind=evergreen, not covered on the site, phrase names the story, site fits",
+   "why_it_passed": "kind=unknown (no basis recorded); site fits: 9amazon; phrase «سعر ايفون ١٨» measured at 144760 views from https://www.googleapis.com/youtube/v3/search + /videos (regionCode=EG, relevanceLanguage=ar) at 2026-12-12T16:38:38Z",
    "age_days": null
   },
   {
@@ -4283,7 +3298,7 @@
     }
    ],
    "gate_status": "passed every gate; waiting for a publishing slot",
-   "why_it_passed": "kind=evergreen, not covered on the site, phrase names the story, site fits",
+   "why_it_passed": "kind=unknown (no basis recorded); site fits: 9amazon; phrase «سعر ايفون 11» measured at 5804 views from https://www.googleapis.com/youtube/v3/search + /videos (regionCode=EG, relevanceLanguage=ar) at 2026-12-12T16:38:38Z",
    "age_days": null
   },
   {
@@ -4353,7 +3368,7 @@
     }
    ],
    "gate_status": "passed every gate; waiting for a publishing slot",
-   "why_it_passed": "kind=evergreen, not covered on the site, phrase names the story, site fits",
+   "why_it_passed": "kind=unknown (no basis recorded); site fits: 9amazon; phrase «سعر ايفون ١٨ برو ماكس» measured at 438646 views from https://www.googleapis.com/youtube/v3/search + /videos (regionCode=EG, relevanceLanguage=ar) at 2026-12-12T16:38:38Z",
    "age_days": null
   },
   {
@@ -4423,7 +3438,7 @@
     }
    ],
    "gate_status": "passed every gate; waiting for a publishing slot",
-   "why_it_passed": "kind=evergreen, not covered on the site, phrase names the story, site fits",
+   "why_it_passed": "kind=unknown (no basis recorded); site fits: 9amazon; phrase «سعر ايفون ١٣» measured at 8623 views from https://www.googleapis.com/youtube/v3/search + /videos (regionCode=EG, relevanceLanguage=ar) at 2026-12-12T16:39:44Z",
    "age_days": null
   },
   {
@@ -4493,7 +3508,7 @@
     }
    ],
    "gate_status": "passed every gate; waiting for a publishing slot",
-   "why_it_passed": "kind=evergreen, not covered on the site, phrase names the story, site fits",
+   "why_it_passed": "kind=unknown (no basis recorded); site fits: 9amazon; phrase «سعر ايفون 15 برو max» measured at 31925 views from https://www.googleapis.com/youtube/v3/search + /videos (regionCode=EG, relevanceLanguage=ar) at 2026-12-12T16:38:38Z",
    "age_days": null
   },
   {
@@ -4563,7 +3578,7 @@
     }
    ],
    "gate_status": "passed every gate; waiting for a publishing slot",
-   "why_it_passed": "kind=evergreen, not covered on the site, phrase names the story, site fits",
+   "why_it_passed": "kind=unknown (no basis recorded); site fits: 9amazon; phrase «سعر ايفون ١٦ برو ماكس» measured at 66308 views from https://www.googleapis.com/youtube/v3/search + /videos (regionCode=EG, relevanceLanguage=ar) at 2026-12-12T16:38:38Z",
    "age_days": null
   },
   {
@@ -4633,7 +3648,7 @@
     }
    ],
    "gate_status": "passed every gate; waiting for a publishing slot",
-   "why_it_passed": "kind=evergreen, not covered on the site, phrase names the story, site fits",
+   "why_it_passed": "kind=unknown (no basis recorded); site fits: 9amazon; phrase «افضل سماعة ايربودز» measured at 36609 views from https://www.googleapis.com/youtube/v3/search + /videos (regionCode=EG, relevanceLanguage=ar) at 2026-12-12T16:38:38Z",
    "age_days": null
   },
   {
@@ -4703,7 +3718,7 @@
     }
    ],
    "gate_status": "passed every gate; waiting for a publishing slot",
-   "why_it_passed": "kind=evergreen, not covered on the site, phrase names the story, site fits",
+   "why_it_passed": "kind=unknown (no basis recorded); site fits: 9amazon; phrase «افضل سماعة بلوتوث» measured at 231370 views from https://www.googleapis.com/youtube/v3/search + /videos (regionCode=EG, relevanceLanguage=ar) at 2026-12-12T16:38:54Z",
    "age_days": null
   },
   {
@@ -4773,7 +3788,7 @@
     }
    ],
    "gate_status": "passed every gate; waiting for a publishing slot",
-   "why_it_passed": "kind=evergreen, not covered on the site, phrase names the story, site fits",
+   "why_it_passed": "kind=unknown (no basis recorded); site fits: 9amazon; phrase «افضل سماعة بلوتوث في المكالمات» measured at 5358 views from https://www.googleapis.com/youtube/v3/search + /videos (regionCode=EG, relevanceLanguage=ar) at 2026-12-12T16:38:54Z",
    "age_days": null
   },
   {
@@ -4843,7 +3858,7 @@
     }
    ],
    "gate_status": "passed every gate; waiting for a publishing slot",
-   "why_it_passed": "kind=evergreen, not covered on the site, phrase names the story, site fits",
+   "why_it_passed": "kind=unknown (no basis recorded); site fits: 9amazon; phrase «افضل سماعة طوق بلوتوث» measured at 103894 views from https://www.googleapis.com/youtube/v3/search + /videos (regionCode=EG, relevanceLanguage=ar) at 2026-12-12T16:38:54Z",
    "age_days": null
   },
   {
@@ -4913,7 +3928,7 @@
     }
    ],
    "gate_status": "passed every gate; waiting for a publishing slot",
-   "why_it_passed": "kind=evergreen, not covered on the site, phrase names the story, site fits",
+   "why_it_passed": "kind=unknown (no basis recorded); site fits: 9amazon; phrase «افضل سماعة ايربودز في حدود ١٠٠٠» measured at 36590 views from https://www.googleapis.com/youtube/v3/search + /videos (regionCode=EG, relevanceLanguage=ar) at 2026-12-12T16:38:54Z",
    "age_days": null
   },
   {
@@ -4983,7 +3998,7 @@
     }
    ],
    "gate_status": "passed every gate; waiting for a publishing slot",
-   "why_it_passed": "kind=evergreen, not covered on the site, phrase names the story, site fits",
+   "why_it_passed": "kind=unknown (no basis recorded); site fits: 9amazon; phrase «افضل سماعة طبية» measured at 16142 views from https://www.googleapis.com/youtube/v3/search + /videos (regionCode=EG, relevanceLanguage=ar) at 2026-12-12T16:38:54Z",
    "age_days": null
   },
   {
@@ -5053,7 +4068,7 @@
     }
    ],
    "gate_status": "passed every gate; waiting for a publishing slot",
-   "why_it_passed": "kind=evergreen, not covered on the site, phrase names the story, site fits",
+   "why_it_passed": "kind=unknown (no basis recorded); site fits: 9amazon; phrase «افضل سماعة ايربودز للمكالمات» measured at 46098 views from https://www.googleapis.com/youtube/v3/search + /videos (regionCode=EG, relevanceLanguage=ar) at 2026-12-12T16:38:54Z",
    "age_days": null
   },
   {
@@ -5123,7 +4138,7 @@
     }
    ],
    "gate_status": "passed every gate; waiting for a publishing slot",
-   "why_it_passed": "kind=evergreen, not covered on the site, phrase names the story, site fits",
+   "why_it_passed": "kind=unknown (no basis recorded); site fits: 9amazon; phrase «افضل سماعة طوق» measured at 140377 views from https://www.googleapis.com/youtube/v3/search + /videos (regionCode=EG, relevanceLanguage=ar) at 2026-12-12T16:38:54Z",
    "age_days": null
   },
   {
@@ -5193,7 +4208,7 @@
     }
    ],
    "gate_status": "passed every gate; waiting for a publishing slot",
-   "why_it_passed": "kind=evergreen, not covered on the site, phrase names the story, site fits",
+   "why_it_passed": "kind=unknown (no basis recorded); site fits: 9amazon; phrase «افضل سماعة للمكالمات» measured at 36609 views from https://www.googleapis.com/youtube/v3/search + /videos (regionCode=EG, relevanceLanguage=ar) at 2026-12-12T16:38:54Z",
    "age_days": null
   },
   {
@@ -5263,7 +4278,7 @@
     }
    ],
    "gate_status": "passed every gate; waiting for a publishing slot",
-   "why_it_passed": "kind=evergreen, not covered on the site, phrase names the story, site fits",
+   "why_it_passed": "kind=unknown (no basis recorded); site fits: 9amazon; phrase «افضل سماعة بلوتوث عازلة للضوضاء» measured at 93619 views from https://www.googleapis.com/youtube/v3/search + /videos (regionCode=EG, relevanceLanguage=ar) at 2026-12-12T16:39:23Z",
    "age_days": null
   },
   {
@@ -5333,7 +4348,7 @@
     }
    ],
    "gate_status": "passed every gate; waiting for a publishing slot",
-   "why_it_passed": "kind=evergreen, not covered on the site, phrase names the story, site fits",
+   "why_it_passed": "kind=unknown (no basis recorded); site fits: 9amazon; phrase «سعر تلفزيون سامسونج 50 بوصة» measured at 52003 views from https://www.googleapis.com/youtube/v3/search + /videos (regionCode=EG, relevanceLanguage=ar) at 2026-12-12T16:38:54Z",
    "age_days": null
   },
   {
@@ -5403,7 +4418,7 @@
     }
    ],
    "gate_status": "passed every gate; waiting for a publishing slot",
-   "why_it_passed": "kind=evergreen, not covered on the site, phrase names the story, site fits",
+   "why_it_passed": "kind=unknown (no basis recorded); site fits: 9amazon; phrase «سعر تلفزيون سامسونج ٦٥ بوصة» measured at 20330 views from https://www.googleapis.com/youtube/v3/search + /videos (regionCode=EG, relevanceLanguage=ar) at 2026-12-12T16:38:54Z",
    "age_days": null
   },
   {
@@ -5473,7 +4488,7 @@
     }
    ],
    "gate_status": "passed every gate; waiting for a publishing slot",
-   "why_it_passed": "kind=evergreen, not covered on the site, phrase names the story, site fits",
+   "why_it_passed": "kind=unknown (no basis recorded); site fits: 9amazon; phrase «سعر تلفزيون سامسونج 55 بوصة» measured at 52003 views from https://www.googleapis.com/youtube/v3/search + /videos (regionCode=EG, relevanceLanguage=ar) at 2026-12-12T16:38:54Z",
    "age_days": null
   },
   {
@@ -5543,7 +4558,7 @@
     }
    ],
    "gate_status": "passed every gate; waiting for a publishing slot",
-   "why_it_passed": "kind=evergreen, not covered on the site, phrase names the story, site fits",
+   "why_it_passed": "kind=unknown (no basis recorded); site fits: 9amazon; phrase «سعر تلفزيون سامسونج 43» measured at 20940 views from https://www.googleapis.com/youtube/v3/search + /videos (regionCode=EG, relevanceLanguage=ar) at 2026-12-12T16:38:54Z",
    "age_days": null
   },
   {
@@ -5613,7 +4628,7 @@
     }
    ],
    "gate_status": "passed every gate; waiting for a publishing slot",
-   "why_it_passed": "kind=evergreen, not covered on the site, phrase names the story, site fits",
+   "why_it_passed": "kind=unknown (no basis recorded); site fits: 9amazon; phrase «سعر تلفزيون سامسونج» measured at 52003 views from https://www.googleapis.com/youtube/v3/search + /videos (regionCode=EG, relevanceLanguage=ar) at 2026-12-12T16:38:54Z",
    "age_days": null
   },
   {
@@ -5683,7 +4698,7 @@
     }
    ],
    "gate_status": "passed every gate; waiting for a publishing slot",
-   "why_it_passed": "kind=evergreen, not covered on the site, phrase names the story, site fits",
+   "why_it_passed": "kind=unknown (no basis recorded); site fits: 9amazon; phrase «سعر تلفزيون سامسونج ٣٢ بوصه» measured at 122142 views from https://www.googleapis.com/youtube/v3/search + /videos (regionCode=EG, relevanceLanguage=ar) at 2026-12-12T16:38:54Z",
    "age_days": null
   },
   {
@@ -5753,7 +4768,7 @@
     }
    ],
    "gate_status": "passed every gate; waiting for a publishing slot",
-   "why_it_passed": "kind=evergreen, not covered on the site, phrase names the story, site fits",
+   "why_it_passed": "kind=unknown (no basis recorded); site fits: 9amazon; phrase «سعر تلفزيون توشيبا 32» measured at 10487 views from https://www.googleapis.com/youtube/v3/search + /videos (regionCode=EG, relevanceLanguage=ar) at 2026-12-12T16:38:54Z",
    "age_days": null
   },
   {
@@ -5823,7 +4838,7 @@
     }
    ],
    "gate_status": "passed every gate; waiting for a publishing slot",
-   "why_it_passed": "kind=evergreen, not covered on the site, phrase names the story, site fits",
+   "why_it_passed": "kind=unknown (no basis recorded); site fits: 9amazon; phrase «مراجعة التأسيس السليم pdf» measured at 5389 views from https://www.googleapis.com/youtube/v3/search + /videos (regionCode=EG, relevanceLanguage=ar) at 2026-12-12T16:38:54Z",
    "age_days": null
   },
   {
@@ -5893,7 +4908,7 @@
     }
    ],
    "gate_status": "passed every gate; waiting for a publishing slot",
-   "why_it_passed": "kind=evergreen, not covered on the site, phrase names the story, site fits",
+   "why_it_passed": "kind=unknown (no basis recorded); site fits: 9amazon; phrase «مراجعة محمد صلاح» measured at 2413055 views from https://www.googleapis.com/youtube/v3/search + /videos (regionCode=EG, relevanceLanguage=ar) at 2026-12-12T16:38:54Z",
    "age_days": null
   },
   {
@@ -5963,7 +4978,7 @@
     }
    ],
    "gate_status": "passed every gate; waiting for a publishing slot",
-   "why_it_passed": "kind=evergreen, not covered on the site, phrase names the story, site fits",
+   "why_it_passed": "kind=unknown (no basis recorded); site fits: 9amazon; phrase «مراجعة شهر اكتوبر» measured at 396538 views from https://www.googleapis.com/youtube/v3/search + /videos (regionCode=EG, relevanceLanguage=ar) at 2026-12-12T16:38:54Z",
    "age_days": null
   },
   {
@@ -6033,7 +5048,7 @@
     }
    ],
    "gate_status": "passed every gate; waiting for a publishing slot",
-   "why_it_passed": "kind=evergreen, not covered on the site, phrase names the story, site fits",
+   "why_it_passed": "kind=unknown (no basis recorded); site fits: 9amazon; phrase «مراجعة شهر نوفمبر» measured at 257878 views from https://www.googleapis.com/youtube/v3/search + /videos (regionCode=EG, relevanceLanguage=ar) at 2026-12-12T16:38:54Z",
    "age_days": null
   },
   {
@@ -6103,7 +5118,7 @@
     }
    ],
    "gate_status": "passed every gate; waiting for a publishing slot",
-   "why_it_passed": "kind=evergreen, not covered on the site, phrase names the story, site fits",
+   "why_it_passed": "kind=unknown (no basis recorded); site fits: 9amazon; phrase «مراجعة محمد صلاح تالته ثانوي» measured at 2292503 views from https://www.googleapis.com/youtube/v3/search + /videos (regionCode=EG, relevanceLanguage=ar) at 2026-12-12T16:38:54Z",
    "age_days": null
   },
   {
@@ -6173,7 +5188,7 @@
     }
    ],
    "gate_status": "passed every gate; waiting for a publishing slot",
-   "why_it_passed": "kind=evergreen, not covered on the site, phrase names the story, site fits",
+   "why_it_passed": "kind=unknown (no basis recorded); site fits: 9amazon; phrase «مراجعة عربي اولى اعدادي pdf ترم اول» measured at 124964 views from https://www.googleapis.com/youtube/v3/search + /videos (regionCode=EG, relevanceLanguage=ar) at 2026-12-12T16:38:54Z",
    "age_days": null
   },
   {
@@ -6243,7 +5258,7 @@
     }
    ],
    "gate_status": "passed every gate; waiting for a publishing slot",
-   "why_it_passed": "kind=evergreen, not covered on the site, phrase names the story, site fits",
+   "why_it_passed": "kind=unknown (no basis recorded); site fits: 9amazon; phrase «مراجعة دراسات الصف الثاني الاعدادي الترم الاول pdf» measured at 308209 views from https://www.googleapis.com/youtube/v3/search + /videos (regionCode=EG, relevanceLanguage=ar) at 2026-12-12T16:38:54Z",
    "age_days": null
   },
   {
@@ -6313,7 +5328,7 @@
     }
    ],
    "gate_status": "passed every gate; waiting for a publishing slot",
-   "why_it_passed": "kind=evergreen, not covered on the site, phrase names the story, site fits",
+   "why_it_passed": "kind=unknown (no basis recorded); site fits: 9amazon; phrase «مراجعة شهر اكتوبر محمد صلاح» measured at 2198727 views from https://www.googleapis.com/youtube/v3/search + /videos (regionCode=EG, relevanceLanguage=ar) at 2026-12-12T16:38:54Z",
    "age_days": null
   },
   {
@@ -6389,7 +5404,7 @@
     }
    ],
    "gate_status": "passed every gate; waiting for a publishing slot",
-   "why_it_passed": "kind=evergreen, not covered on the site, phrase names the story, site fits",
+   "why_it_passed": "kind=unknown (no basis recorded); site fits: english-bel-arabiyy; phrase «ازاي اقول بالانجليزي انا» measured at 15282 views from https://www.googleapis.com/youtube/v3/search + /videos (regionCode=EG, relevanceLanguage=ar) at 2026-12-12T16:38:54Z",
    "age_days": null
   },
   {
@@ -6465,7 +5480,7 @@
     }
    ],
    "gate_status": "passed every gate; waiting for a publishing slot",
-   "why_it_passed": "kind=evergreen, not covered on the site, phrase names the story, site fits",
+   "why_it_passed": "kind=unknown (no basis recorded); site fits: english-bel-arabiyy; phrase «ازاي اقول بالانجليزي انت منين» measured at 9731 views from https://www.googleapis.com/youtube/v3/search + /videos (regionCode=EG, relevanceLanguage=ar) at 2026-12-12T16:38:54Z",
    "age_days": null
   },
   {
@@ -6541,7 +5556,7 @@
     }
    ],
    "gate_status": "passed every gate; waiting for a publishing slot",
-   "why_it_passed": "kind=evergreen, not covered on the site, phrase names the story, site fits",
+   "why_it_passed": "kind=unknown (no basis recorded); site fits: english-bel-arabiyy; phrase «ازاي اقول بالانجليزي انا من مصر» measured at 4300 views from https://www.googleapis.com/youtube/v3/search + /videos (regionCode=EG, relevanceLanguage=ar) at 2026-12-12T16:38:54Z",
    "age_days": null
   },
   {
@@ -6617,7 +5632,7 @@
     }
    ],
    "gate_status": "passed every gate; waiting for a publishing slot",
-   "why_it_passed": "kind=evergreen, not covered on the site, phrase names the story, site fits",
+   "why_it_passed": "kind=unknown (no basis recorded); site fits: english-bel-arabiyy; phrase «ازاي اقول بالانجليزي كم عمرك» measured at 596228 views from https://www.googleapis.com/youtube/v3/search + /videos (regionCode=EG, relevanceLanguage=ar) at 2026-12-12T16:38:54Z",
    "age_days": null
   },
   {
@@ -6693,7 +5708,7 @@
     }
    ],
    "gate_status": "passed every gate; waiting for a publishing slot",
-   "why_it_passed": "kind=evergreen, not covered on the site, phrase names the story, site fits",
+   "why_it_passed": "kind=unknown (no basis recorded); site fits: english-bel-arabiyy; phrase «ازاي اقول بالانجليزي كيف حالك» measured at 8138 views from https://www.googleapis.com/youtube/v3/search + /videos (regionCode=EG, relevanceLanguage=ar) at 2026-12-12T16:38:54Z",
    "age_days": null
   },
   {
@@ -6769,7 +5784,7 @@
     }
    ],
    "gate_status": "passed every gate; waiting for a publishing slot",
-   "why_it_passed": "kind=evergreen, not covered on the site, phrase names the story, site fits",
+   "why_it_passed": "kind=unknown (no basis recorded); site fits: english-bel-arabiyy; phrase «ازاي اقول بالانجليزي من اين انت» measured at 30750 views from https://www.googleapis.com/youtube/v3/search + /videos (regionCode=EG, relevanceLanguage=ar) at 2026-12-12T16:38:54Z",
    "age_days": null
   },
   {
@@ -6845,7 +5860,7 @@
     }
    ],
    "gate_status": "passed every gate; waiting for a publishing slot",
-   "why_it_passed": "kind=evergreen, not covered on the site, phrase names the story, site fits",
+   "why_it_passed": "kind=unknown (no basis recorded); site fits: english-bel-arabiyy; phrase «ازاي اقول بالانجليزي شكرا» measured at 16932 views from https://www.googleapis.com/youtube/v3/search + /videos (regionCode=EG, relevanceLanguage=ar) at 2026-12-12T16:38:54Z",
    "age_days": null
   },
   {
@@ -6915,7 +5930,7 @@
     }
    ],
    "gate_status": "passed every gate; waiting for a publishing slot",
-   "why_it_passed": "kind=evergreen, not covered on the site, phrase names the story, site fits",
+   "why_it_passed": "kind=unknown (no basis recorded); site fits: english-bel-arabiyy; phrase «الفرق بين النبي والرسول» measured at 23932 views from https://www.googleapis.com/youtube/v3/search + /videos (regionCode=EG, relevanceLanguage=ar) at 2026-12-12T16:38:54Z",
    "age_days": null
   },
   {
@@ -6985,7 +6000,7 @@
     }
    ],
    "gate_status": "passed every gate; waiting for a publishing slot",
-   "why_it_passed": "kind=evergreen, not covered on the site, phrase names the story, site fits",
+   "why_it_passed": "kind=unknown (no basis recorded); site fits: english-bel-arabiyy; phrase «الفرق بين لبوس كافسيد للرضع والاطفال» measured at 31232 views from https://www.googleapis.com/youtube/v3/search + /videos (regionCode=EG, relevanceLanguage=ar) at 2026-12-12T16:38:54Z",
    "age_days": null
   },
   {
@@ -7055,7 +6070,7 @@
     }
    ],
    "gate_status": "passed every gate; waiting for a publishing slot",
-   "why_it_passed": "kind=evergreen, not covered on the site, phrase names the story, site fits",
+   "why_it_passed": "kind=unknown (no basis recorded); site fits: english-bel-arabiyy; phrase «الفرق بين البقدونس والكزبرة» measured at 85089 views from https://www.googleapis.com/youtube/v3/search + /videos (regionCode=EG, relevanceLanguage=ar) at 2026-12-12T16:38:54Z",
    "age_days": null
   },
   {
@@ -7125,7 +6140,7 @@
     }
    ],
    "gate_status": "passed every gate; waiting for a publishing slot",
-   "why_it_passed": "kind=evergreen, not covered on the site, phrase names the story, site fits",
+   "why_it_passed": "kind=unknown (no basis recorded); site fits: english-bel-arabiyy; phrase «الفرق بين البقع البيضاء والبهاق بالصور» measured at 264283 views from https://www.googleapis.com/youtube/v3/search + /videos (regionCode=EG, relevanceLanguage=ar) at 2026-12-12T16:38:54Z",
    "age_days": null
   },
   {
@@ -7195,7 +6210,7 @@
     }
    ],
    "gate_status": "passed every gate; waiting for a publishing slot",
-   "why_it_passed": "kind=evergreen, not covered on the site, phrase names the story, site fits",
+   "why_it_passed": "kind=unknown (no basis recorded); site fits: english-bel-arabiyy; phrase «الفرق بين تاريخين» measured at 11690 views from https://www.googleapis.com/youtube/v3/search + /videos (regionCode=EG, relevanceLanguage=ar) at 2026-12-12T16:38:54Z",
    "age_days": null
   },
   {
@@ -7265,7 +6280,7 @@
     }
    ],
    "gate_status": "passed every gate; waiting for a publishing slot",
-   "why_it_passed": "kind=evergreen, not covered on the site, phrase names the story, site fits",
+   "why_it_passed": "kind=unknown (no basis recorded); site fits: english-bel-arabiyy; phrase «الفرق بين الحساب الجاري وحساب التوفير» measured at 68441 views from https://www.googleapis.com/youtube/v3/search + /videos (regionCode=EG, relevanceLanguage=ar) at 2026-12-12T16:38:54Z",
    "age_days": null
   },
   {
@@ -7335,7 +6350,7 @@
     }
    ],
    "gate_status": "passed every gate; waiting for a publishing slot",
-   "why_it_passed": "kind=evergreen, not covered on the site, phrase names the story, site fits",
+   "why_it_passed": "kind=unknown (no basis recorded); site fits: english-bel-arabiyy; phrase «الفرق بين اللام الشمسية والقمرية» measured at 206741 views from https://www.googleapis.com/youtube/v3/search + /videos (regionCode=EG, relevanceLanguage=ar) at 2026-12-12T16:38:54Z",
    "age_days": null
   },
   {
@@ -7405,7 +6420,7 @@
     }
    ],
    "gate_status": "passed every gate; waiting for a publishing slot",
-   "why_it_passed": "kind=evergreen, not covered on the site, phrase names the story, site fits",
+   "why_it_passed": "kind=unknown (no basis recorded); site fits: english-bel-arabiyy; phrase «الفرق بين مصاريف الجنازة ومنحة الوفاة» measured at 6325 views from https://www.googleapis.com/youtube/v3/search + /videos (regionCode=EG, relevanceLanguage=ar) at 2026-12-12T16:38:54Z",
    "age_days": null
   },
   {
@@ -7475,7 +6490,7 @@
     }
    ],
    "gate_status": "passed every gate; waiting for a publishing slot",
-   "why_it_passed": "kind=evergreen, not covered on the site, phrase names the story, site fits",
+   "why_it_passed": "kind=unknown (no basis recorded); site fits: english-bel-arabiyy; phrase «الفرق بين صلاة الفجر وصلاة الصبح» measured at 30928 views from https://www.googleapis.com/youtube/v3/search + /videos (regionCode=EG, relevanceLanguage=ar) at 2026-12-12T16:38:54Z",
    "age_days": null
   },
   {
@@ -7545,7 +6560,7 @@
     }
    ],
    "gate_status": "passed every gate; waiting for a publishing slot",
-   "why_it_passed": "kind=evergreen, not covered on the site, phrase names the story, site fits",
+   "why_it_passed": "kind=unknown (no basis recorded); site fits: english-bel-arabiyy; phrase «معنى كلمة توكسيك» measured at 22137 views from https://www.googleapis.com/youtube/v3/search + /videos (regionCode=EG, relevanceLanguage=ar) at 2026-12-12T16:38:54Z",
    "age_days": null
   },
   {
@@ -7615,7 +6630,7 @@
     }
    ],
    "gate_status": "passed every gate; waiting for a publishing slot",
-   "why_it_passed": "kind=evergreen, not covered on the site, phrase names the story, site fits",
+   "why_it_passed": "kind=unknown (no basis recorded); site fits: english-bel-arabiyy; phrase «معنى كلمة ريد فلاج» measured at 6299 views from https://www.googleapis.com/youtube/v3/search + /videos (regionCode=EG, relevanceLanguage=ar) at 2026-12-12T16:38:54Z",
    "age_days": null
   },
   {
@@ -7685,7 +6700,7 @@
     }
    ],
    "gate_status": "passed every gate; waiting for a publishing slot",
-   "why_it_passed": "kind=evergreen, not covered on the site, phrase names the story, site fits",
+   "why_it_passed": "kind=unknown (no basis recorded); site fits: english-bel-arabiyy; phrase «معنى كلمة باي» measured at 38224 views from https://www.googleapis.com/youtube/v3/search + /videos (regionCode=EG, relevanceLanguage=ar) at 2026-12-12T16:38:54Z",
    "age_days": null
   },
   {
@@ -7755,7 +6770,7 @@
     }
    ],
    "gate_status": "passed every gate; waiting for a publishing slot",
-   "why_it_passed": "kind=evergreen, not covered on the site, phrase names the story, site fits",
+   "why_it_passed": "kind=unknown (no basis recorded); site fits: english-bel-arabiyy; phrase «معنى كلمة اممم» measured at 34808 views from https://www.googleapis.com/youtube/v3/search + /videos (regionCode=EG, relevanceLanguage=ar) at 2026-12-12T16:38:54Z",
    "age_days": null
   },
   {
@@ -7825,7 +6840,7 @@
     }
    ],
    "gate_status": "passed every gate; waiting for a publishing slot",
-   "why_it_passed": "kind=evergreen, not covered on the site, phrase names the story, site fits",
+   "why_it_passed": "kind=unknown (no basis recorded); site fits: english-bel-arabiyy; phrase «معنى كلمة بالعربي» measured at 19637 views from https://www.googleapis.com/youtube/v3/search + /videos (regionCode=EG, relevanceLanguage=ar) at 2026-12-12T16:38:54Z",
    "age_days": null
   },
   {
@@ -7895,7 +6910,7 @@
     }
    ],
    "gate_status": "passed every gate; waiting for a publishing slot",
-   "why_it_passed": "kind=evergreen, not covered on the site, phrase names the story, site fits",
+   "why_it_passed": "kind=unknown (no basis recorded); site fits: english-bel-arabiyy; phrase «معنى كلمة تكساس» measured at 1709 views from https://www.googleapis.com/youtube/v3/search + /videos (regionCode=EG, relevanceLanguage=ar) at 2026-12-12T16:38:54Z",
    "age_days": null
   },
   {
@@ -7965,7 +6980,7 @@
     }
    ],
    "gate_status": "passed every gate; waiting for a publishing slot",
-   "why_it_passed": "kind=evergreen, not covered on the site, phrase names the story, site fits",
+   "why_it_passed": "kind=unknown (no basis recorded); site fits: english-bel-arabiyy; phrase «معنى كلمة فلوريدا» measured at 1364 views from https://www.googleapis.com/youtube/v3/search + /videos (regionCode=EG, relevanceLanguage=ar) at 2026-12-12T16:38:54Z",
    "age_days": null
   },
   {
@@ -8035,7 +7050,7 @@
     }
    ],
    "gate_status": "passed every gate; waiting for a publishing slot",
-   "why_it_passed": "kind=evergreen, not covered on the site, phrase names the story, site fits",
+   "why_it_passed": "kind=unknown (no basis recorded); site fits: english-bel-arabiyy; phrase «معنى كلمة crayon» measured at 5526 views from https://www.googleapis.com/youtube/v3/search + /videos (regionCode=EG, relevanceLanguage=ar) at 2026-12-12T16:38:54Z",
    "age_days": null
   },
   {
@@ -8105,7 +7120,7 @@
     }
    ],
    "gate_status": "passed every gate; waiting for a publishing slot",
-   "why_it_passed": "kind=evergreen, not covered on the site, phrase names the story, site fits",
+   "why_it_passed": "kind=unknown (no basis recorded); site fits: english-bel-arabiyy; phrase «معنى كلمة ديفا» measured at 5076 views from https://www.googleapis.com/youtube/v3/search + /videos (regionCode=EG, relevanceLanguage=ar) at 2026-12-12T16:38:54Z",
    "age_days": null
   },
   {
@@ -8181,7 +7196,7 @@
     }
    ],
    "gate_status": "passed every gate; waiting for a publishing slot",
-   "why_it_passed": "kind=evergreen, not covered on the site, phrase names the story, site fits",
+   "why_it_passed": "kind=unknown (no basis recorded); site fits: english-bel-arabiyy; phrase «ازاي انطق كلمه» measured at 947 views from https://www.googleapis.com/youtube/v3/search + /videos (regionCode=EG, relevanceLanguage=ar) at 2026-12-12T16:38:54Z",
    "age_days": null
   },
   {
@@ -8257,7 +7272,7 @@
     }
    ],
    "gate_status": "passed every gate; waiting for a publishing slot",
-   "why_it_passed": "kind=evergreen, not covered on the site, phrase names the story, site fits",
+   "why_it_passed": "kind=unknown (no basis recorded); site fits: english-bel-arabiyy; phrase «ازاي انطق حرف الراء» measured at 294505 views from https://www.googleapis.com/youtube/v3/search + /videos (regionCode=EG, relevanceLanguage=ar) at 2026-12-12T16:38:54Z",
    "age_days": null
   },
   {
@@ -8333,7 +7348,7 @@
     }
    ],
    "gate_status": "passed every gate; waiting for a publishing slot",
-   "why_it_passed": "kind=evergreen, not covered on the site, phrase names the story, site fits",
+   "why_it_passed": "kind=unknown (no basis recorded); site fits: english-bel-arabiyy; phrase «ازاي انطق حرف السين» measured at 87848 views from https://www.googleapis.com/youtube/v3/search + /videos (regionCode=EG, relevanceLanguage=ar) at 2026-12-12T16:39:23Z",
    "age_days": null
   },
   {
@@ -8409,7 +7424,7 @@
     }
    ],
    "gate_status": "passed every gate; waiting for a publishing slot",
-   "why_it_passed": "kind=evergreen, not covered on the site, phrase names the story, site fits",
+   "why_it_passed": "kind=unknown (no basis recorded); site fits: english-bel-arabiyy; phrase «ازاي انطق كلمه العاصمه الاداريه الجديده بالانجليزي» measured at 6075 views from https://www.googleapis.com/youtube/v3/search + /videos (regionCode=EG, relevanceLanguage=ar) at 2026-12-12T16:39:23Z",
    "age_days": null
   },
   {
@@ -8485,7 +7500,7 @@
     }
    ],
    "gate_status": "passed every gate; waiting for a publishing slot",
-   "why_it_passed": "kind=evergreen, not covered on the site, phrase names the story, site fits",
+   "why_it_passed": "kind=unknown (no basis recorded); site fits: english-bel-arabiyy; phrase «ازاي انطق كلمه بالانجليزي» measured at 2200668 views from https://www.googleapis.com/youtube/v3/search + /videos (regionCode=EG, relevanceLanguage=ar) at 2026-12-12T16:39:23Z",
    "age_days": null
   },
   {
@@ -8561,7 +7576,7 @@
     }
    ],
    "gate_status": "passed every gate; waiting for a publishing slot",
-   "why_it_passed": "kind=evergreen, not covered on the site, phrase names the story, site fits",
+   "why_it_passed": "kind=unknown (no basis recorded); site fits: english-bel-arabiyy; phrase «ازاي انطق كلمه لسان بالانجليزي» measured at 52492 views from https://www.googleapis.com/youtube/v3/search + /videos (regionCode=EG, relevanceLanguage=ar) at 2026-12-12T16:39:23Z",
    "age_days": null
   },
   {
@@ -8631,7 +7646,7 @@
     }
    ],
    "gate_status": "passed every gate; waiting for a publishing slot",
-   "why_it_passed": "kind=evergreen, not covered on the site, phrase names the story, site fits",
+   "why_it_passed": "kind=unknown (no basis recorded); site fits: english-bel-arabiyy; phrase «كلمات انجليزي للاطفال» measured at 4804588 views from https://www.googleapis.com/youtube/v3/search + /videos (regionCode=EG, relevanceLanguage=ar) at 2026-12-12T16:39:23Z",
    "age_days": null
   },
   {
@@ -8701,7 +7716,7 @@
     }
    ],
    "gate_status": "passed every gate; waiting for a publishing slot",
-   "why_it_passed": "kind=evergreen, not covered on the site, phrase names the story, site fits",
+   "why_it_passed": "kind=unknown (no basis recorded); site fits: english-bel-arabiyy; phrase «كلمات انجليزي للاطفال من ٣ حروف» measured at 1977282 views from https://www.googleapis.com/youtube/v3/search + /videos (regionCode=EG, relevanceLanguage=ar) at 2026-12-12T16:39:23Z",
    "age_days": null
   },
   {
@@ -8771,7 +7786,7 @@
     }
    ],
    "gate_status": "passed every gate; waiting for a publishing slot",
-   "why_it_passed": "kind=evergreen, not covered on the site, phrase names the story, site fits",
+   "why_it_passed": "kind=unknown (no basis recorded); site fits: english-bel-arabiyy; phrase «كلمات انجليزية مهمة pdf» measured at 2433625 views from https://www.googleapis.com/youtube/v3/search + /videos (regionCode=EG, relevanceLanguage=ar) at 2026-12-12T16:39:23Z",
    "age_days": null
   },
   {
@@ -8841,7 +7856,7 @@
     }
    ],
    "gate_status": "passed every gate; waiting for a publishing slot",
-   "why_it_passed": "kind=evergreen, not covered on the site, phrase names the story, site fits",
+   "why_it_passed": "kind=unknown (no basis recorded); site fits: english-bel-arabiyy; phrase «كلمات انجليزي للصف الثاني الابتدائي» measured at 51026 views from https://www.googleapis.com/youtube/v3/search + /videos (regionCode=EG, relevanceLanguage=ar) at 2026-12-12T16:39:23Z",
    "age_days": null
   },
   {
@@ -8911,7 +7926,7 @@
     }
    ],
    "gate_status": "passed every gate; waiting for a publishing slot",
-   "why_it_passed": "kind=evergreen, not covered on the site, phrase names the story, site fits",
+   "why_it_passed": "kind=unknown (no basis recorded); site fits: english-bel-arabiyy; phrase «كلمات انجليزي للمبتدئين» measured at 1594286 views from https://www.googleapis.com/youtube/v3/search + /videos (regionCode=EG, relevanceLanguage=ar) at 2026-12-12T16:39:23Z",
    "age_days": null
   },
   {
@@ -8981,7 +7996,7 @@
     }
    ],
    "gate_status": "passed every gate; waiting for a publishing slot",
-   "why_it_passed": "kind=evergreen, not covered on the site, phrase names the story, site fits",
+   "why_it_passed": "kind=unknown (no basis recorded); site fits: english-bel-arabiyy; phrase «كلمات انجليزي للحفظ» measured at 210967 views from https://www.googleapis.com/youtube/v3/search + /videos (regionCode=EG, relevanceLanguage=ar) at 2026-12-12T16:39:23Z",
    "age_days": null
   }
  ]
