@@ -97,3 +97,36 @@ jobs:
           done
           echo "could not push after five tries" >&2
           exit 1
+
+  push-watchdog:
+    # The push is this repository's clock: trends, its desk pass and its build all ride a commit on main.
+    # When the commits stop, those stop silently - no run fails, nothing turns red, the feed just goes
+    # quiet. This job measures the age of the newest commit and turns red past 90 minutes, so a stopped
+    # clock says so instead of being discovered hours later.
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Measure the age of the newest commit on main
+        env:
+          LIMIT_MINUTES: "90"
+        run: |
+          python3 - <<'PY'
+          import json, os, sys, datetime, urllib.request
+          limit = float(os.environ.get("LIMIT_MINUTES", "90"))
+          url = "https://api.github.com/repos/%s/commits?sha=main&per_page=1" % os.environ["GITHUB_REPOSITORY"]
+          req = urllib.request.Request(url, headers={"User-Agent": "push-watchdog",
+                                                     "Accept": "application/vnd.github+json"})
+          with urllib.request.urlopen(req, timeout=20) as f:
+              c = json.load(f)[0]
+          ts = c["commit"]["committer"]["date"]
+          t = datetime.datetime.fromisoformat(ts.replace("Z", "+00:00"))
+          age = (datetime.datetime.now(datetime.timezone.utc) - t).total_seconds() / 60.0
+          print("newest commit on main: %s (%s), age %.1f minutes, limit %.0f" %
+                (c["sha"][:9], ts, age, limit))
+          if age > limit:
+              print("::error::THE PUSH CLOCK HAS STOPPED: no commit on main for %.0f minutes. The trends "
+                    "feed, its desk pass and its build all ride that push, so they have stopped with it and "
+                    "there is no red run to say so. Check whether the app line is still committing." % age)
+              sys.exit(1)
+          print("::notice::push clock healthy: %.1f minutes since the newest commit" % age)
+          PY
