@@ -459,6 +459,35 @@ def dormancy(site, cs, ext):
     return assets, instruments
 
 
+def append_history(cs):
+    """Append the published channel reading to the history series, once per reading.
+
+    channel-stats.json is written by the app line (it serves the number the app
+    shows); this line reads it and keeps the series. Both use the same basis —
+    the sum of the published videos' views — so the series stays comparable.
+    """
+    if not cs or not cs.get("generated_at"):
+        return None
+    path = DATA / "channel-stats-history.json"
+    hist = read_json(path) or {"readings": []}
+    readings = hist.get("readings") or []
+    stamp = cs["generated_at"]
+    if readings and readings[-1].get("at") == stamp:
+        return None
+    readings.append({
+        "at": stamp,
+        "source": "channel-stats.json (app line)",
+        "basis": "sum of published videos' views",
+        "channels": [{"id": c.get("id"), "name": c.get("name"), "views": c.get("views"),
+                      "videos": c.get("videos")} for c in (cs.get("channels") or [])],
+        "total_views": cs.get("total_views"),
+        "total_videos": cs.get("total_videos"),
+    })
+    hist["readings"] = readings[-500:]
+    path.write_text(json.dumps(hist, ensure_ascii=False, indent=1), encoding="utf-8")
+    return len(hist["readings"])
+
+
 def main_branch_state():
     """When main last moved.
 
@@ -788,6 +817,9 @@ def main():
         return 0
 
     DATA.mkdir(parents=True, exist_ok=True)
+    appended = append_history(cs)
+    if appended:
+        print("history: appended reading, %d total" % appended)
     (DATA / "gaps.json").write_text(json.dumps(out, ensure_ascii=False, indent=1), encoding="utf-8")
     prev.append({"at": out["generated_at"], "top": top, "gap_count": len(gaps),
                  "trigger": os.environ.get("GITHUB_EVENT_NAME", "local")})
