@@ -1452,6 +1452,87 @@ for _s in suggestions:
             _rec["written"] = True
             _rec["post_url"] = ((_s.get("site_covered_by") or {}).get("url")
                                 or _rec["post_url"])
+# --- THE DELIVERY REPORT, REBUILT FROM THE LIVE RECORD EVERY RUN (2026-12-13).
+# The defect the parent measured: data/trends/delivery-report.json was written once at
+# 2026-12-12T16:34Z and never rebuilt. It still called five topics "handed over and not written" hours
+# after the blogs carried them: 1 of 6 was right. A report nothing regenerates records the moment
+# someone last looked, not the state of the queue. It is built here, every run, from the delivery log
+# and from the blog's own feed - and it says which feed it read, because a row called unwritten on a
+# feed that failed to load is not a fact about the row.
+def _pairs(text):
+    """The two-word runs in a string, normalized: «سمكة المجداف» is one, and it names a subject."""
+    _w = [w for w in norm(text).split() if len(w) >= 3 and w not in STOPWORDS]
+    return {_w[i] + " " + _w[i + 1] for i in range(len(_w) - 1)}
+
+
+def _delivery_report_now():
+    rows, seen = [], set()
+    for e in (old_log.get("entries") or []):
+        if e.get("status") == "withdrawn":
+            continue
+        key = (e.get("channel"), e.get("topic"))
+        if key in seen:
+            continue
+        seen.add(key)
+        rec = _delivered.get(key) or {}
+        if rec.get("written"):
+            continue
+        ch = e.get("channel")
+        if ch not in _FEED_CACHE and ch not in _FEED_ERRORS:
+            _posts, _err = _blog_feed(ch)
+            if _posts is None:
+                _FEED_ERRORS[ch] = _err
+            else:
+                _FEED_CACHE[ch] = _posts
+        want = _content_words(e.get("topic") or "")
+        # A shared two-word run is the check the word-set matcher cannot make. Measured on the six rows of
+        # 2026-12-12: «ليه سمكة المجداف بتخوّف الناس» and the blog's «سمكة المجداف والزلازل» share
+        # «سمكة المجداف» and two words out of six, so a set-overlap rule calls them unrelated and the row
+        # is reported unwritten while the post is on the site. The pair is the subject, not the frame.
+        _tpairs = _pairs(e.get("topic") or "")
+        best = None
+        for _row in (_FEED_CACHE.get(ch) or []):
+            _state, _score = _match_state(want, _content_words(_row[0]))
+            if _state == "strong":
+                best = (_row[0], _row[1], (_row[2] if len(_row) > 2 else None), _state, _score)
+                break
+            if best is None:
+                _pair = _tpairs & _pairs(_row[0])
+                if _pair:
+                    best = (_row[0], _row[1], (_row[2] if len(_row) > 2 else None),
+                            "shared_pair", _score)
+                elif _state == "weak":
+                    best = (_row[0], _row[1], (_row[2] if len(_row) > 2 else None), _state, _score)
+        if ch in _FEED_ERRORS:
+            state = "unchecked_feed_error"
+        elif best and best[3] == "strong":
+            state = "written"
+        elif best:
+            state = "written_unsure"
+        else:
+            state = "handed_over_not_written"
+        rows.append({
+            "topic_id": e.get("topic_id"), "topic": e.get("topic"), "channel": ch,
+            "site": site_of(ch), "offered_at": entry_ts(e), "offers": rec.get("offers") or 1,
+            "state": state,
+            "matched_title": (best[0] if best else None),
+            "matched_url": (best[1] if best else None),
+            "matched_published_at": (best[2] if best else None),
+            "match": (best[3] if best else None),
+            "match_score": (round(best[4], 2) if best else None),
+            "feed_posts_read": len(_FEED_CACHE.get(ch) or []),
+            "feed_error": _FEED_ERRORS.get(ch),
+            "note": ("the blog's own feed carries this row: close it, do not hand it over again"
+                     if state == "written" else
+                     "the blog carries a post on the same frame, not clearly the same story: a person "
+                     "refuses it, and it is held rather than re-offered" if state == "written_unsure" else
+                     "the feed was read and does not carry this row: the line did not write it"
+                     if state == "handed_over_not_written" else
+                     "the feed did not load, so this row is not called unwritten: it is unchecked"),
+        })
+    return rows
+
+
 _delivery_cooling, _delivery_repeat, _delivery_refused, _delivery_pending = [], [], [], []
 _unmeasured_candidates = []
 _timing_rows = []
@@ -2700,6 +2781,11 @@ if PROD:
 # cap, and a topic that passed the gates and is parked is wasted work. Export them where the production
 # line and any other surface can take them, with the fields it asked for.
 _export_dir = os.path.join(os.path.dirname(OUT or ""), "trends")
+_delivery_rows = []
+try:
+    _delivery_rows = _delivery_report_now()
+except Exception as _exc:  # noqa: BLE001
+    print("delivery report failed:", _exc)
 try:
     os.makedirs(_export_dir, exist_ok=True)
     _q = []
@@ -2761,6 +2847,27 @@ try:
     with open(os.path.join(_export_dir, "queue-export.json"), "w") as f:
         json.dump(_exp, f, ensure_ascii=False, indent=1)
     print("wrote %s/queue-export.json: %d rows past the gates" % (_export_dir, len(_q)))
+    # rebuilt every run, not written once: see _delivery_report_now
+    _drep = {"schema": "empire.trends.delivery-report/2", "generated_at": now,
+             "for": "خط الإنتاج (hourly production line)",
+             "why": ("كل صف اتسلّم ومش مقفول، وحالته مقروءة من فيد المدونة نفسها في نفس البناء. "
+                     "صف مقفول بـwritten أو written_unsure مالوش داعي يتكتب تاني؛ اللي محتاج قرار هو "
+                     "handed_over_not_written وunchecked_feed_error."),
+             "states": {"written": "الفيد شايل الموضوع (مطابقة قوية) — يتقفل",
+                        "written_unsure": "الفيد شايل عنوان على نفس الإطار (مطابقة ضعيفة) — يتعرض على حد يرفضه",
+                        "handed_over_not_written": "الفيد اتقرا ومفيهوش الصف — الخط ماكتبهوش",
+                        "unchecked_feed_error": "الفيد مافتحش — الصف مش متأكد إنه مش مكتوب"},
+             "feed_read": {"ok": sorted(_FEED_CACHE), "failed": _FEED_ERRORS},
+             "count": len(_delivery_rows), "rows": _delivery_rows}
+    with open(os.path.join(_export_dir, "delivery-report.json"), "w") as f:
+        json.dump(_drep, f, ensure_ascii=False, indent=1)
+    print("wrote %s/delivery-report.json: %d rows delivered and not closed (%d written, %d unsure, "
+          "%d not written, %d unchecked)" % (
+              _export_dir, len(_delivery_rows),
+              sum(1 for r in _delivery_rows if r["state"] == "written"),
+              sum(1 for r in _delivery_rows if r["state"] == "written_unsure"),
+              sum(1 for r in _delivery_rows if r["state"] == "handed_over_not_written"),
+              sum(1 for r in _delivery_rows if r["state"] == "unchecked_feed_error")))
 except Exception as exc:  # noqa: BLE001
     print("queue export failed:", exc)
 
