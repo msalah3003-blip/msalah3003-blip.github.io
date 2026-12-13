@@ -66,6 +66,7 @@ jobs:
           python3 tools/build_posts_feed.py
           python3 tools/build_production_line.py
           python3 tools/build_articles_ledger.py
+          python3 empire-app/tools/build_quality_gate.py
 
       - name: Commit and push
         if: steps.gate.outputs.run == 'yes'
@@ -73,7 +74,7 @@ jobs:
           set -x
           git config user.name "one-world publisher"
           git config user.email "publisher@users.noreply.github.com"
-          git add data/posts/today.json data/posts/feed.json data/production-line.json empire-app/data/articles.json || { echo "::error::git add failed: $(git status --porcelain | head -5)"; exit 1; }
+          git add data/posts/today.json data/posts/feed.json data/production-line.json empire-app/data/articles.json empire-app/data/quality-gate.json || { echo "::error::git add failed: $(git status --porcelain | head -5)"; exit 1; }
           if git diff --cached --quiet; then echo "nothing changed"; exit 0; fi
           git commit -m "publishing: rebuild the line's records $(date -u +%Y-%m-%dT%H:%MZ)" || { echo "::error::git commit failed"; exit 1; }
           if push_out=$(git push 2>&1); then
@@ -91,7 +92,8 @@ jobs:
           python3 tools/build_posts_feed.py
           python3 tools/build_production_line.py
           python3 tools/build_articles_ledger.py
-          git add data/posts/today.json data/posts/feed.json data/production-line.json empire-app/data/articles.json
+          python3 empire-app/tools/build_quality_gate.py
+          git add data/posts/today.json data/posts/feed.json data/production-line.json empire-app/data/articles.json empire-app/data/quality-gate.json
           git diff --cached --quiet && { echo "nothing changed after rebuild"; exit 0; }
           git commit -m "publishing: rebuild the line's records $(date -u +%Y-%m-%dT%H:%MZ) (rebuilt)" || exit 1
           if push_out=$(git push 2>&1); then

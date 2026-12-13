@@ -1,47 +1,66 @@
 {
- "generated_at": "2026-12-10T15:05:50+0200",
- "rules_total": 28,
- "rules_verified": 28,
- "corpus_size": 128,
+ "schema": "empire.quality-gate/1",
+ "generated_at": "2026-12-13T06:13:54+02:00",
+ "writer": "empire-app/tools/build_quality_gate.py",
+ "state": "ok",
+ "state_reason_ar": "5 فحوص اشتغلت وعدّت، 1 مش بتشتغل أصلًا (مكتوب ليه تحت).",
+ "rules_total": 56,
+ "rules_verified": 56,
+ "rules_source": "empire-app/data/compliance.json (counts)",
+ "corpus_size": null,
+ "corpus_note_ar": "مفيش كوربس مقروء في التشغيل ده، فالرقم مش موجود بدل ما يتقدّر.",
  "today": {
-  "checked": 60,
-  "pass": 12,
-  "warn": null,
-  "block": 27
+  "checked": 0,
+  "pass": 0,
+  "warn": 0,
+  "block": 0
  },
+ "today_note_ar": "البوابة على المحتوى متشغلتش في التشغيل ده، فالأصفار دي «مفيش فحص» مش «مفيش مشاكل».",
  "last_run_at": "2026-12-10T12:11:01Z",
- "blocked": [
+ "last_run_note_ar": "آخر تشغيل حقيقي لبوابة المحتوى، منقول من الملف السابق؛ التشغيل ده مش بيشغّلها.",
+ "blocked": [],
+ "blocked_note_ar": "مفيش مسودة اتفحصت في التشغيل ده، فمفيش قائمة محجوبات. القائمة القديمة ما بتتنقلش.",
+ "checks": [
   {
-   "title": "روزنبلات تبدأ تداول أسهم أنثروبيك بتوصية \"شراء\"، وتحدد هدفًا عند 145 دولارًا",
-   "blog": "preipo",
-   "rule": null,
-   "reason": "already in the ledger inside the 30-day window"
+   "id": "self_test",
+   "title_ar": "الفحوص الذاتية للبوابة",
+   "state": "pass",
+   "detail_ar": "الفحوص الذاتية للبوابة عدّت: SELF-TEST OK"
   },
   {
-   "title": "مركبات ناسا الجوالة على المريخ تسجل أرقامًا قياسية في الاستكشاف وتكشف عن أدلة جديدة على ماضي الكوكب المائي | ذا ديلي جارديان - صحيفة",
-   "blog": "oneworld-explained",
-   "rule": null,
-   "reason": "already in the ledger inside the 30-day window"
+   "id": "syntax",
+   "title_ar": "سينتاكس شاشات التطبيق",
+   "state": "pass",
+   "detail_ar": "2 بلوك سكربت اتفحصوا بـnode --check"
   },
   {
-   "title": "مركبات ناسا الجوالة على المريخ تحطّم الأرقام القياسية في الاستكشاف وتكشف عن أدلة جديدة على ماضي الكوكب المائي | ذا ديلي غارديان - صحيفة",
-   "blog": "oneworld-explained",
-   "rule": null,
-   "reason": "already in the ledger inside the 30-day window"
+   "id": "leak_markers",
+   "title_ar": "نصوص ممنوع تطلع في التطبيق",
+   "state": "pass",
+   "detail_ar": "مفيش أي من 6 علامة تسريب في شاشات التطبيق"
   },
   {
-   "title": "هل ترتفع أجرة المواصلات؟.. مصادر تكشف تحركات محافظة القاهرة بعد زيادة البنزين والسولار",
-   "blog": "cairoontheline",
-   "rule": null,
-   "reason": "same story already published in ar on cairoontheline"
+   "id": "superseded_values",
+   "title_ar": "قيم قديمة اتستبدلت",
+   "state": "pass",
+   "detail_ar": "مفيش قيمة من 4 قيمة قديمة في الشل"
   },
   {
-   "title": "12 عاما من الغموض.. استئناف البحث عن الطائرة الماليزية المفقودة",
-   "blog": "ghumood-wa-alghaz",
-   "rule": null,
-   "reason": "already in the ledger inside the 30-day window"
+   "id": "repo_vs_tree",
+   "title_ar": "الريبو مقابل شجرة البناء",
+   "state": "pass",
+   "detail_ar": "الشجرة مطابقة للريبو (verdict: identical (build stamp compared separately))"
+  },
+  {
+   "id": "content_gate",
+   "title_ar": "بوابة المحتوى على مسودة حقيقية",
+   "state": "not_running",
+   "detail_ar": "البوابة على المحتوى محتاجة مسودة وكوربس، ومحدش شغّلها الساعة دي. العدادات صفر لأن مفيش فحص اتحصل، مش لأن مفيش مشاكل. آخر تشغيل حقيقي للبوابة: 2026-12-10T12:11:01Z."
   }
  ],
- "state": "شغال",
- "state_reason": null
+ "counts": {
+  "pass": 5,
+  "fail": 0,
+  "not_running": 1
+ }
 }
