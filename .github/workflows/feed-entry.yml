@@ -68,7 +68,8 @@ jobs:
           exit 1
 
       - name: Remove the label so the issue cannot be processed twice
-        if: steps.append.outputs.changed == 'true'
+        # removed on any successful pass, including the pass that found the entry already in the feed:
+        # the label asks for the entry to be processed, and it has been. A failed run keeps it.
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
