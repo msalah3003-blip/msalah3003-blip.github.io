@@ -1,16 +1,19 @@
 name: construction feed entry
 
-# A line without file-write access submits one feed entry as a fenced json block in an issue, then
-# adds the `feed-entry` label. The label is the explicit yes: an issue without it never becomes an
-# entry. This job appends the entry, recomputes the feed's count and checksum, publishes, and removes
-# the label so the same issue cannot be processed twice if someone edits it.
+# A line without file-write access submits one feed entry as a fenced json block in an issue.
+# Opening the issue is the submission: the job appends the entry, recomputes the feed's count and
+# checksum, and publishes. Nothing else has to be applied, so a line needs only the ability to open
+# an issue.
+#
+# Only issues opened by the repository owner become entries. This repository is public, so without
+# that guard anyone's issue would reach the feed. An issue with no fenced json block is refused by
+# the writer, which fails the run and writes nothing.
+#
+# The same job can be run by hand on one issue number, for testing.
 
 on:
   issues:
-    types: [labeled]
-  # a way to run the same job by hand on one issue: the label path cannot be tested by the publishing
-  # token (it has no issues:write), and an untested job is a guess. The label gate still governs
-  # normal use; this only lets the repository owner exercise the job.
+    types: [opened]
   workflow_dispatch:
     inputs:
       issue:
@@ -28,7 +31,7 @@ concurrency:
 
 jobs:
   append:
-    if: github.event_name == 'workflow_dispatch' || github.event.label.name == 'feed-entry'
+    if: github.event_name == 'workflow_dispatch' || github.event.issue.user.login == github.repository_owner
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
@@ -67,7 +70,7 @@ jobs:
           python3 empire-app/tools/append_construction_feed.py --from-issue ${{ inputs.issue || github.event.issue.number }}
           git add empire-app/data/construction/feed.json
           if git diff --cached --quiet; then
-            echo "::error::after rebuilding, the entry is already on main. Nothing to publish, and the label stays."
+            echo "::error::after rebuilding, the entry is already on main. Nothing to publish."
             exit 1
           fi
           git commit -m "construction feed: entry from issue #${{ inputs.issue || github.event.issue.number }} (rebuilt)"
@@ -75,14 +78,3 @@ jobs:
           echo "::error::push rejected twice; the entry was not published. Run is red on purpose."
           exit 1
 
-      - name: Remove the label so the issue cannot be processed twice
-        # removed on any successful pass, including the pass that found the entry already in the feed:
-        # the label asks for the entry to be processed, and it has been. A failed run keeps it.
-        env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-        run: |
-          curl -sS -X DELETE \
-            -H "Authorization: Bearer $GITHUB_TOKEN" \
-            -H "Accept: application/vnd.github+json" \
-            "https://api.github.com/repos/${{ github.repository }}/issues/${{ inputs.issue || github.event.issue.number }}/labels/feed-entry" \
-            -o /dev/null -w "label removal HTTP %{http_code}\n"

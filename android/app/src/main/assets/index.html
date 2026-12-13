@@ -110,7 +110,7 @@ a{color:var(--pri)}.btn:active{opacity:.7}.card:active{background:#151c2f}
 .htab .cn.bd{background:var(--bad);color:#fff}
 .htab.warn{border-color:var(--warn);color:var(--warn)}
 .htab.bad{border-color:var(--bad);color:var(--bad)}
-.hst{display:inline-flex;gap:5px;align-items:center;font-size:11.5px;font-weight:700;padding:1px 8px;border-radius:99px;border:1px solid var(--mut);color:var(--mut);margin-inline-start:6px}
+.hst{display:inline-flex;gap:5px;align-items:center;flex:0 0 auto;white-space:nowrap;overflow:visible;font-size:11.5px;font-weight:700;padding:2px 10px;border-radius:99px;border:1px solid var(--mut);color:var(--mut);margin-inline-start:6px}
 .hst.ok{border-color:var(--ok);color:var(--ok)}.hst.warn{border-color:var(--warn);color:var(--warn)}.hst.bad{border-color:var(--bad);color:var(--bad)}
 .hst.wait{border-color:var(--pri);color:var(--pri)}
 .bdot{position:absolute;top:-2px;right:-2px;min-width:17px;height:17px;padding:0 4px;border-radius:9px;font-size:10px;font-weight:700;display:none;place-items:center;border:2px solid var(--bg);color:#fff;background:var(--bad)}
@@ -453,7 +453,7 @@ const hDate=()=>{try{return new Date().toLocaleDateString('ar-EG',{weekday:'long
 const hAge=iso=>{const t=Date.parse(iso||'');if(!t)return '';const m=Math.round((Date.now()-t)/60000);
   if(m<1)return 'الآن';if(m<60)return 'قبل '+m+' دقيقة';const h=Math.round(m/60);if(h<24)return 'قبل '+h+' ساعة';return 'قبل '+Math.round(h/24)+' يوم';};
 const HDR_LEVEL=lvl=>(lvl==='bad'?'bad':(lvl==='warn'?'warn':(lvl==='wait'?'wait':'ok')));
-const HDR_LABEL={ok:'المشروع شغال',wait:'بانتظار جهة خارجية',warn:'محتاج مراجعة',bad:'فيه خطأ'};
+const HDR_LABEL={ok:'شغال',wait:'بانتظار',warn:'مراجعة',bad:'خطأ'};
 /* 2.6.191: كل بند بيقول مين اللي واقف في طريقه: user (على محمد خطوة) / external (مراجعة أو رد برّه) / agent (شغل الوكيل).
    الحالة العامة بتتحدد من ده، مش من عدد البنود: لو كله برّه تبقى «بانتظار جهة خارجية» مش «محتاج مراجعة». */
 const BO=function(v,d){v=String(v||'').toLowerCase();return (v==='user'||v==='external'||v==='agent')?v:d;};
@@ -3563,13 +3563,13 @@ async function constructionView(read){
     const u=d.unit||{}, c=d.counts||{};
     const parts=d.items||[];
     const warn=parts.filter(p=>ldTone(p)==='warn').length, ok=parts.filter(p=>ldTone(p)==='ok').length, none=parts.filter(p=>ldTone(p)==='none').length;
-    const roll=(warn||none)?('غير مكتملة — '+warn+' جزء فيهم قيم محتاجة مصدر · '+none+' جزء تعريفي مفيهوش قيم'):'كل الأجزاء اللي فيها قيم ليها مصدر';
+    const roll=(warn||none)?'غير مكتملة':'مكتملة';
     return card(u.name_ar||'وحدة اللاندسكيب',
       '<div class="mut" style="font-size:11px;direction:ltr;text-align:start">'+text(u.name_en||'')+'</div>'+
       '<div style="margin-top:5px;font-size:12.5px;line-height:1.9">'+text(u.position_ar||'')+'</div>'+
       '<div class="mut" style="font-size:12px;line-height:1.9;margin-top:4px">'+text(u.what_ar||'')+'</div>'+
       '<div style="margin-top:7px;font-size:12.5px">حالة الوحدة: '+(roll.indexOf('غير مكتملة')===0?ldChip(roll,'bad'):ldChip(roll,'ok'))+'</div>'+
-      '<div class="mut" style="font-size:11.5px;margin-top:3px">'+ok+' جزء قيمه كلها بمصدر · '+warn+' محتاج مصدر · '+none+' تعريفي · '+c.items+' بند · '+c.values_sourced+' قيمة بمصدر · '+c.values_needs_source+' محتاجة مصدر</div>'+
+      '<div class="mut" style="font-size:11.5px;margin-top:3px">'+c.items+' بند · '+c.values_sourced+' قيمة بمصدر · '+c.values_needs_source+' محتاجة مصدر</div>'+
       fold('الروابط مع الوحدات التانية',ldLinks(d))+
       '');
   };
@@ -3668,7 +3668,7 @@ async function constructionView(read){
         '</div>').join('')));
   };
   const ldPaint=(host,d)=>{host.innerHTML=ldUnitCard(d)+ldTabStrip(d)+ldPartBody(d)+(window.__ldSel===25?ldProj(window.__ldPrj):'');host.dataset.state='ok';host.dataset.counts='parts='+((d.items||[]).length)+' items='+((d.counts||{}).items||0);};
-  const ldRoll=(d)=>{const parts=d.items||[];const warn=parts.filter(p=>ldTone(p)==='warn').length,ok=parts.filter(p=>ldTone(p)==='ok').length,none=parts.filter(p=>ldTone(p)==='none').length;return {warn:warn,ok:ok,none:none,text:(warn||none)?('غير مكتملة — '+warn+' جزء محتاج مصدر · '+none+' تعريفي'):'كل الأجزاء اللي فيها قيم ليها مصدر'};};
+  const ldRoll=(d)=>{const parts=d.items||[];const warn=parts.filter(p=>ldTone(p)==='warn').length,ok=parts.filter(p=>ldTone(p)==='ok').length,none=parts.filter(p=>ldTone(p)==='none').length;return {warn:warn,ok:ok,none:none,text:(warn||none)?'غير مكتملة':'مكتملة'};};
   async function ldData(){
     if(window.__ldData)return window.__ldData;
     const base=CONSTRUCTION_ROOT+'empire-app/data/';
@@ -3681,7 +3681,7 @@ async function constructionView(read){
       '<div class="mut" style="font-size:11px;direction:ltr;text-align:start">'+text(u.name_en||'')+'</div>'+
       '<div style="margin-top:5px;font-size:12.5px;line-height:1.9">'+text(u.position_ar||'')+'</div>'+
       '<div style="margin-top:6px;font-size:12.5px">حالة الوحدة: '+(r.text.indexOf('غير مكتملة')===0?ldChip(r.text,'bad'):ldChip(r.text,'ok'))+'</div>'+
-      '<div class="mut" style="font-size:11.5px;margin-top:3px">'+r.ok+' جزء قيمه كلها بمصدر · '+r.warn+' محتاج مصدر · '+r.none+' تعريفي · 26 جزء</div>'+
+      '<div class="mut" style="font-size:11.5px;margin-top:3px">'+((d.counts||{}).items||0)+' بند · '+((d.counts||{}).values_sourced||0)+' قيمة بمصدر · '+((d.counts||{}).values_needs_source||0)+' محتاجة مصدر</div>'+
       '<button class="btn" style="width:100%;margin-top:9px" onclick="(function(){var b=document.getElementById(\'cn-ld-tab\');if(b)b.click();})()">افتح الوحدة (26 تاب)</button>');
   };
   async function ldFillSlot(){
