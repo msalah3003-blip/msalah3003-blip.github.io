@@ -126,7 +126,10 @@ def main():
 
     incoming = []
     if args.from_issue:
-        token = open('/home/sandbox/.vault/github-publishing-token-m-salah3003-2477cd/password').read().strip()
+        # in CI the run carries its own token; locally it comes from the vault
+        token = os.environ.get('GITHUB_TOKEN') or os.environ.get('GH_TOKEN') or ''
+        if not token:
+            token = open('/home/sandbox/.vault/github-publishing-token-m-salah3003-2477cd/password').read().strip()
         e, where = from_issue(args.repo, args.from_issue, token)
         incoming.append((e, where))
     for path in sorted(glob.glob(os.path.join(args.inbox, '*.json'))):

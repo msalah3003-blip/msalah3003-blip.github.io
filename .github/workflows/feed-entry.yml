@@ -1,0 +1,79 @@
+name: construction feed entry
+
+# A line without file-write access submits one feed entry as a fenced json block in an issue, then
+# adds the `feed-entry` label. The label is the explicit yes: an issue without it never becomes an
+# entry. This job appends the entry, recomputes the feed's count and checksum, publishes, and removes
+# the label so the same issue cannot be processed twice if someone edits it.
+
+on:
+  issues:
+    types: [labeled]
+
+permissions:
+  contents: write
+  issues: write
+
+concurrency:
+  # its own queue, like every other line: a shared queue would let one long run silently cancel another
+  group: repo-writes-${{ github.workflow }}
+  cancel-in-progress: false
+
+jobs:
+  append:
+    if: github.event.label.name == 'feed-entry'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Append the entry from the issue
+        id: append
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -o pipefail
+          python3 empire-app/tools/append_construction_feed.py \
+            --from-issue ${{ github.event.issue.number }} | tee /tmp/append.log
+          if git diff --quiet -- empire-app/data/construction/feed.json; then
+            echo "changed=false" >> "$GITHUB_OUTPUT"
+            echo "nothing appended: the feed is unchanged"
+          else
+            echo "changed=true" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Publish the feed
+        if: steps.append.outputs.changed == 'true'
+        run: |
+          git config user.name "one-world publisher"
+          git config user.email "publisher@users.noreply.github.com"
+          git add empire-app/data/construction/feed.json
+          git commit -m "construction feed: entry from issue #${{ github.event.issue.number }}"
+          if git push; then echo "pushed"; exit 0; fi
+          # the feed is generated from its own entries: a rejected push is rebuilt, never merged.
+          # Re-running the appender on the new head is the rebuild.
+          echo "::warning::push rejected; rebuilding the entry against the new head"
+          git reset --hard origin/main
+          python3 empire-app/tools/append_construction_feed.py --from-issue ${{ github.event.issue.number }}
+          git add empire-app/data/construction/feed.json
+          if git diff --cached --quiet; then
+            echo "::error::after rebuilding, the entry is already on main. Nothing to publish, and the label stays."
+            exit 1
+          fi
+          git commit -m "construction feed: entry from issue #${{ github.event.issue.number }} (rebuilt)"
+          if git push; then echo "pushed after rebuild"; exit 0; fi
+          echo "::error::push rejected twice; the entry was not published. Run is red on purpose."
+          exit 1
+
+      - name: Remove the label so the issue cannot be processed twice
+        if: steps.append.outputs.changed == 'true'
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          curl -sS -X DELETE \
+            -H "Authorization: Bearer $GITHUB_TOKEN" \
+            -H "Accept: application/vnd.github+json" \
+            "https://api.github.com/repos/${{ github.repository }}/issues/${{ github.event.issue.number }}/labels/feed-entry" \
+            -o /dev/null -w "label removal HTTP %{http_code}\n"
