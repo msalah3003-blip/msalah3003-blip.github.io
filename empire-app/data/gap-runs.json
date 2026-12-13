@@ -1,22 +1,6 @@
 {
  "runs": [
   {
-   "at": "2026-12-12T18:36:58+02:00",
-   "top": [
-    "site.url_not_200:https://msalah3003-blip.github.io/ashum/privacy.html",
-    "ask.no_instrument:ask:audience-daily",
-    "ask.no_instrument:ask:google-index",
-    "ask.no_instrument:ask:adsense-daily",
-    "ask.no_instrument:ask:trend-engine",
-    "ask.no_instrument:ask:multi-language",
-    "ask.no_instrument:ask:subscribers",
-    "yt.channel_empty:UCAnz74k5qQjq9Uk3O66waTA",
-    "ask.no_instrument:ask:app-dynamic",
-    "ask.no_instrument:ask:tiktok-auto"
-   ],
-   "gap_count": 22
-  },
-  {
    "at": "2026-12-12T18:39:23+02:00",
    "top": [
     "ask.no_instrument:ask:audience-daily",
@@ -497,25 +481,42 @@
    ],
    "gap_count": 21,
    "trigger": "push"
+  },
+  {
+   "at": "2026-12-13T06:14:15+02:00",
+   "top": [
+    "ask.no_instrument:ask:audience-daily",
+    "ask.no_instrument:ask:google-index",
+    "ask.no_instrument:ask:adsense-daily",
+    "ask.no_instrument:ask:multi-language",
+    "ask.no_instrument:ask:subscribers",
+    "yt.channel_empty:UCAnz74k5qQjq9Uk3O66waTA",
+    "ask.no_instrument:ask:app-dynamic",
+    "ask.no_instrument:ask:tiktok-auto",
+    "sync.video_without_page:videos_vs_pages",
+    "ask.no_instrument:ask:blogs-quality"
+   ],
+   "gap_count": 21,
+   "trigger": "push"
   }
  ],
  "act_gate": {
   "needed": 3,
-  "consecutive_identical": 6,
-  "span_hours": 6.5,
+  "consecutive_identical": 7,
+  "span_hours": 7.4,
   "min_span_hours": 6,
   "act_allowed": true,
   "compared": "top 10 gap ids",
   "why_ar": "البوابة بتتفتح لما نفس أول عشر فجوات تطلع متطابقة 3 مرات متتالية ويفصل بينهم 6 ساعات على الأقل، عشان التشابه في نفس الدقيقة مش دليل إن الليستة صح."
  },
  "schedule": {
-  "evaluated_at": "2026-12-13T03:18:57Z",
+  "evaluated_at": "2026-12-13T04:14:22Z",
   "cadence_minutes": 180,
   "grace_minutes": 45,
-  "last_success_at": "2026-12-13T02:18:14Z",
-  "covered_through": "2026-12-13T03:07:00Z",
-  "expected_next_at": "2026-12-13T03:07:00Z",
-  "minutes_late_at_write": 11,
+  "last_success_at": "2026-12-13T03:18:51Z",
+  "covered_through": "2026-12-13T06:07:00Z",
+  "expected_next_at": "2026-12-13T06:07:00Z",
+  "minutes_late_at_write": 0,
   "missed_slots_at_write": 0,
   "status_at_write": "ok",
   "cron": {
@@ -526,9 +527,9 @@
   "reader_rule_ar": "الملف ده صورة وقت الكتابة. القارئ يقارن الوقت الحالي بـexpected_next_at + grace_minutes. لو عدّى، التشغيل متأخر دلوقتي حتى لو status_at_write مكتوب ok.",
   "last_trigger": "push",
   "read_now": {
-   "read_at": "2026-12-13T03:18:57Z",
-   "deadline": "2026-12-13T03:52:00Z",
-   "minutes_late": 11,
+   "read_at": "2026-12-13T04:14:22Z",
+   "deadline": "2026-12-13T06:52:00Z",
+   "minutes_late": 0,
    "missed_slots": 0,
    "status": "ok"
   }
