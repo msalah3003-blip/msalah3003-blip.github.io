@@ -1,6 +1,6 @@
 {
  "schema": "empire.compliance/1",
- "generated_at": "2026-12-13T12:28:30+0200",
+ "generated_at": "2026-12-13T14:30:36+0200",
  "feed": "https://msalah3003-blip.github.io/empire-app/data/compliance.json",
  "note_ar": "سجل القوانين والالتزام. الحسابات بالاسم مش في الملف العام ده (زي ملف السجل): الملف بيحمل عدد الحسابات لكل منصة وتغطية القواعد، والقائمة الكاملة في شاشة الملف الخاصة. كل قاعدة هنا مقروءة من صفحة المنصة نفسها النهاردة، ومعاها رابطها ووقت قراءتها ونص مقتطف منها. أي قاعدة مش مقروءة من المصدر بتتكتب «غير متحقق» ومابتوقفش نشر. الفحص بيرجع block/warn/pass، ولما ميقدرش يفحص قاعدة بيقول manual مش pass.",
  "method_ar": "القراءة بطريقتين: طلب HTTP عادي بوكيل متصفح، وللصفحات اللي بتتعرض في المتصفح (client-side) قراءة عبر متصفح حقيقي ونصها بيتحفظ بتاريخه في pages/. المقتطف بيتقص من نص الصفحة نفسها بالسكربت، ولو الكلمة مش موجودة القاعدة بتفضل غير متحققة. الصفحة اللي مش بتفتح أصلاً بتتسجل «غير متاح» بسببها، واللي مقريناهاش بتتسجل «غير متحقق» — الاتنين مش حاجة واحدة.",
@@ -31,15 +31,15 @@
   "findings": 6,
   "adsense_sites": 22,
   "rules": 56,
-  "rules_verified": 55,
+  "rules_verified": 56,
   "rules_stale_in_force": 0,
-  "rules_not_enforced": 1,
+  "rules_not_enforced": 0,
   "rules_auto": 25,
   "rules_manual": 31,
-  "platforms": 23,
+  "platforms": 26,
   "platforms_verified": 22,
-  "assets": 39,
-  "assets_unverified_coverage": 1,
+  "assets": 42,
+  "assets_unverified_coverage": 4,
   "risks_block": 6,
   "risks_warn": 0,
   "posts_checked": 114
@@ -1777,6 +1777,44 @@
    "state": "verified"
   },
   {
+   "id": "reddit",
+   "name_ar": "ريديت",
+   "accounts": 1,
+   "sources": [],
+   "rules": [],
+   "rules_verified": 0,
+   "rules_inherited_from": [],
+   "own_policy_read": false,
+   "state": "unverified",
+   "coverage_note_ar": "مفيش قاعدة متحققة — سياسة المنصة لسه مقروءتش"
+  },
+  {
+   "id": "medium",
+   "name_ar": "ميديام",
+   "accounts": 1,
+   "sources": [
+    "medium_rules"
+   ],
+   "rules": [],
+   "rules_verified": 0,
+   "rules_inherited_from": [],
+   "own_policy_read": true,
+   "state": "unverified",
+   "coverage_note_ar": "مفيش قاعدة متحققة — سياسة المنصة لسه مقروءتش"
+  },
+  {
+   "id": "rumble",
+   "name_ar": "رامبل",
+   "accounts": 1,
+   "sources": [],
+   "rules": [],
+   "rules_verified": 0,
+   "rules_inherited_from": [],
+   "own_policy_read": false,
+   "state": "unverified",
+   "coverage_note_ar": "مفيش قاعدة متحققة — سياسة المنصة لسه مقروءتش"
+  },
+  {
    "id": "bluesky",
    "name_ar": "بلوسكاي",
    "accounts": 1,
@@ -2027,7 +2065,7 @@
     "upwork.misrepresentation",
     "upwork.false_info"
    ],
-   "rules_verified": 1,
+   "rules_verified": 2,
    "rules_inherited_from": [],
    "own_policy_read": true,
    "state": "verified"
@@ -2940,17 +2978,17 @@
    "source_id": "upwork_tos",
    "source_url": "https://www.upwork.com/legal",
    "read_at": "2026-12-13T07:12:09+0200",
-   "title_ar": "معلومات كاذبة أو مضللة عن الهوية",
-   "what_ar": "اتفاقية المستخدم بتمنع أي معلومات كاذبة أو مضللة عن الهوية أو البيانات، والنتيجة ممكن توصل لإلغاء الحساب.",
-   "quote": null,
-   "verified": false,
+   "title_ar": "انتحال هوية أو صورة بروفايل مش بتاعتك",
+   "what_ar": "شروط استخدام أبورك بتمنع إن صورة البروفايل متكونش بتاعتك أو إنك تنسب بروفايل أو هوية حد تاني لنفسك، والنتيجة إجراء على الحساب.",
+   "quote": "client or violates any third-party's rights passing off any part of someone else’s profile or identity as your own using a profile picture that isn’t you, misrepresents your identity or is someone else impersonating or falsely attributing statements to any person or entity, including an Upwork representative or forum leader falsely claiming or implying",
+   "verified": true,
    "stale": false,
    "days_stale": 0,
    "check": {
     "kind": "manual_review",
     "params": {}
    },
-   "unverified_reason": "the excerpt was not found on the page read today",
+   "unverified_reason": null,
    "gate": "manual"
   },
   {
@@ -3403,6 +3441,27 @@
    "coverage": "verified"
   },
   {
+   "platform": "reddit",
+   "name_ar": "ريديت",
+   "accounts": 1,
+   "rules_verified": 0,
+   "coverage": "unverified"
+  },
+  {
+   "platform": "medium",
+   "name_ar": "ميديام",
+   "accounts": 1,
+   "rules_verified": 0,
+   "coverage": "unverified"
+  },
+  {
+   "platform": "rumble",
+   "name_ar": "رامبل",
+   "accounts": 1,
+   "rules_verified": 0,
+   "coverage": "unverified"
+  },
+  {
    "platform": "bluesky",
    "name_ar": "بلوسكاي",
    "accounts": 1,
@@ -3504,7 +3563,7 @@
    "platform": "upwork",
    "name_ar": "أبورك",
    "accounts": 0,
-   "rules_verified": 1,
+   "rules_verified": 2,
    "coverage": "verified"
   },
   {
@@ -3531,8 +3590,8 @@
  ],
  "excluded_from_counts": null,
  "card_notes_ar": [
-  "41 مصدر مقروء النهاردة من 41 · 25 منهم بقواعد · 55 قاعدة.",
-  "39 حساب مقاس، كل واحد بتاريخ قراءته.",
+  "41 مصدر مقروء النهاردة من 41 · 25 منهم بقواعد · 56 قاعدة.",
+  "42 حساب مقاس، كل واحد بتاريخ قراءته.",
   "فيسبوك: ١٠ صفحات، ٥ منهم مسمّاة في القراءة.",
   "الـ٢٨ حساب اللي كانوا في العدّ القديم اتشالوا لأن شاردهم كان مكتوب بالإيد، مش لأنهم ضاعوا."
  ],
@@ -3549,7 +3608,7 @@
    "pass": 111,
    "block": 3
   },
-  "when": "2026-12-13T12:28:30+0200",
+  "when": "2026-12-13T14:30:36+0200",
   "what_ar": "شغّلت البوابة على آخر 114 منشور من 19 مدونة (6 لكل مدونة) بنصوصها من فيدات المدونات نفسها."
  }
 }
