@@ -1160,7 +1160,7 @@
  ],
  "page_types": {
   "purpose": "المعيار الصح يتطبّق على نوعه: المقال بمعيار المقال، الفهرس بمعيار الفهرس، الخدمية تخرج من السايت ماب بالنوع مش بالفشل.",
-  "detect_rule": "قاعدة عامة واحدة على أي موقع (مفيش exclude_patterns): خدمية لو المسار فيه privacy|disclaimer|terms|contact|about|404|login|search|redirect أو (كلمات<150 وروابط<8) · فهرس لو المسار / أو ينتهي index.html أو (روابط داخلية≥10 وكلمات<400) أو archive|category|tag|label · غير كده مقال. · تحويل (redirect) لو الصفحة فيها meta refresh أو canonical على صفحة تانية · خطأ (service) لو المسار 404/not-found/error.",
+  "detect_rule": "قاعدة عامة واحدة على أي موقع (مفيش exclude_patterns): خدمية لو المسار فيه privacy|disclaimer|terms|contact|about|404|login|search|redirect أو (كلمات<150 وروابط<8) · فهرس لو المسار / أو ينتهي index.html أو (روابط داخلية≥10 وكلمات<400) أو archive|category|tag|label · غير كده مقال. · تحويل (redirect) لو الصفحة فيها meta refresh أو canonical على صفحة تانية · خطأ (service) لو المسار 404/not-found/error. · الإعلان: <meta name=page-type> يغلب التخمين. سياسة (policy) لو المسار فيه privacy|disclaimer|terms|disclosure|affiliate.",
   "types": {
    "article": {
     "label": "مقال",
@@ -1209,6 +1209,79 @@
     "criteria": [],
     "sitemap": "exclude_by_type",
     "note": "صفحة بتحوّل لمكان تاني (meta refresh أو canonical مختلف). مش مقال ومش فاشلة: مستبعدة بالنوع، خارج مقام المقالات وخارج قايمة الفاشلة."
+   },
+   "category": {
+    "label": "فئة",
+    "criteria": [
+     "pt.status",
+     "pt.canonical",
+     "pt.title",
+     "pt.desc",
+     "pt.hreflang",
+     "oq.6",
+     "oq.12",
+     "pt.cat_intro",
+     "pt.cat_items_described",
+     "pt.cat_quality"
+    ],
+    "sitemap": "include_if_pass",
+    "note": "مقدمة بتشرح القسم وكل عنصر له وصف واللينكات صح. مفيش حد كلمات. pass/fail على الوجود، والجودة not_measured (مراجعة بشرية)."
+   },
+   "hub": {
+    "label": "جذر قسم",
+    "criteria": [
+     "pt.status",
+     "pt.canonical",
+     "pt.title",
+     "pt.desc",
+     "pt.hreflang",
+     "oq.6",
+     "oq.12",
+     "pt.cat_intro",
+     "pt.cat_items_described",
+     "pt.cat_quality"
+    ],
+    "sitemap": "include_if_pass",
+    "note": "زي الفئة. مفيش حد كلمات. pass/fail على الوجود، والجودة not_measured (مراجعة بشرية)."
+   },
+   "policy": {
+    "label": "سياسة/إفصاح",
+    "criteria": [
+     "pt.status",
+     "pt.canonical",
+     "pt.title",
+     "pt.desc",
+     "pt.hreflang",
+     "oq.6",
+     "oq.12",
+     "pt.pol_author",
+     "pt.pol_prices",
+     "pt.pol_selection",
+     "pt.pol_commission",
+     "pt.pol_verify",
+     "pt.pol_updated",
+     "pt.pol_quality"
+    ],
+    "sitemap": "include_if_pass",
+    "note": "تغطية إلزامية للنقاط الست. مفيش حد كلمات. pass/fail على الوجود، والجودة not_measured (مراجعة بشرية)."
+   },
+   "product": {
+    "label": "منتج",
+    "criteria": [
+     "oq.2",
+     "oq.3",
+     "oq.4",
+     "oq.5b",
+     "oq.6",
+     "oq.7",
+     "oq.8",
+     "oq.9",
+     "oq.10",
+     "oq.11",
+     "oq.12"
+    ],
+    "sitemap": "include_if_pass",
+    "note": "زي المقال بلا شرط 1200 كلمة (oq.1). oq.5 (جملة الحساب) = not_measured بقرار Main 21:35: صفحة المنتج بتوصف مش بتحل مسألة. أثره: صفحة منتج مش هتطلع pass كامل، هتتحسب not_measured لحد مراجعة بشرية."
    }
   },
   "noindex_rule": {
@@ -1220,8 +1293,104 @@
   "thresholds_extra": {
    "min_index_links": 10,
    "min_index_words": 150,
-   "min_title_len": 10
-  }
+   "min_title_len": 10,
+   "min_intro_words": 60,
+   "min_item_desc_words": 8
+  },
+  "declaration": {
+   "meta": "<meta name=\"page-type\" content=\"article|category|policy|hub|product\">",
+   "absent": "من غير إعلان: التصنيف بالتخمين القديم، والصفحة اللي تطلع مقال بتتعلّم unclassified وتتقاس كمقال.",
+   "conflict": "لو معلن category/hub/policy والصفحة 1200+ كلمة وأقل من 10 روابط داخلية: تحذير page.type_conflict في النتيجة (مش فشل)."
+  },
+  "policy_coverage": [
+   {
+    "id": "author",
+    "title": "مين بيكتب",
+    "keywords": [
+     "من نحن",
+     "من يكتب",
+     "فريق التحرير",
+     "كاتب",
+     "who writes",
+     "who we are",
+     "our team",
+     "author",
+     "about the team"
+    ]
+   },
+   {
+    "id": "prices",
+    "title": "إزاي تُقرأ الأسعار ومن إمتى",
+    "keywords": [
+     "الاسعار",
+     "سعر",
+     "prices",
+     "pricing",
+     "price"
+    ]
+   },
+   {
+    "id": "selection",
+    "title": "إزاي تُختار المنتجات",
+    "keywords": [
+     "نختار",
+     "اختيار المنتجات",
+     "معايير الاختيار",
+     "how we choose",
+     "how we select",
+     "selection"
+    ]
+   },
+   {
+    "id": "commission",
+    "title": "تأثير العمولة",
+    "keywords": [
+     "عمولة",
+     "العمولات",
+     "commission",
+     "affiliate"
+    ]
+   },
+   {
+    "id": "verify",
+    "title": "إزاي يتحقق القارئ بنفسه",
+    "keywords": [
+     "تتحقق بنفسك",
+     "تحقق بنفسك",
+     "verify yourself",
+     "check yourself",
+     "verify it yourself",
+     "تاكد بنفسك"
+    ]
+   },
+   {
+    "id": "updated",
+    "title": "تاريخ آخر تحديث",
+    "keywords": [
+     "اخر تحديث",
+     "تم التحديث",
+     "last updated",
+     "updated on",
+     "updated:"
+    ]
+   }
+  ],
+  "criteria_titles": {
+   "pt.cat_intro": "مقدمة بتشرح القسم (حد أدنى كلمات المقدمة)",
+   "pt.cat_items_described": "كل عنصر له وصف (تقريبي: نص كافي لكل رابط)",
+   "pt.cat_quality": "جودة شرح المقدمة والأوصاف (مراجعة بشرية)",
+   "pt.pol_quality": "جودة تغطية السياسة (مراجعة بشرية)",
+   "pt.pol_author": "تغطية: مين بيكتب",
+   "pt.pol_prices": "تغطية: إزاي تُقرأ الأسعار ومن إمتى",
+   "pt.pol_selection": "تغطية: إزاي تُختار المنتجات",
+   "pt.pol_commission": "تغطية: تأثير العمولة",
+   "pt.pol_verify": "تغطية: إزاي يتحقق القارئ بنفسه",
+   "pt.pol_updated": "تغطية: تاريخ آخر تحديث"
+  },
+  "policy_coverage_langs": [
+   "ar",
+   "en"
+  ]
  },
  "change_control": {
   "rule": "أي تعديل على standards.json أو على بوابات القبول بياخد موافقة المنسق قبل الدفع، وبيتكتب هنا وفي standards.html وفي الـPDF بالتاريخ والسبب.",
@@ -1291,6 +1460,14 @@
     "what": "سطر changelog فقط لبدء إعادة قياس كاملة. مفيش أي تغيير في البنود أو الحدود. check.py بقى 1.9.4 (429 = غير مقيس في 1.1/1.4/1.7) والـworkflow بيمسح الكاش قبل كل موقع.",
     "why": "الكاش كان بيتعاد استخدامه بين التشغيلات (actions/cache restore-keys) فأرقام التشغيلات السابقة ممكن تكون على صفحات قديمة.",
     "impact": "كل الأرقام السابقة (112/394، 101/311، وغيرها) ملغية وبتتحسب من جديد. موافقة Main 20:12."
+   },
+   {
+    "at": "2026-12-14T21:50+02:00",
+    "commit": "pending",
+    "by": "task agent (standards system)",
+    "what": "أنواع صفحات جديدة: category/hub/policy/product بمعيار لكل نوع، وإعلان <meta name=page-type>، وتحذير تعارض النوع. النتيجة بتتقسم بالنوع (pass/fail/not_measured منفصلين). check.py 1.10.0. + oq.6 وoq.12 بقوا بيتقاسوا فعلًا على صفحات الفهرس بعد ما كانوا غير مقيسين. + thresholds_extra كانت متقروءة من مكان غلط فكانت القيم الافتراضية بتتطبق؛ اتصلّحت. + تغطية policy بتتقاس بالكلمات المفتاحية عربي/إنجليزي بس؛ صفحة بلغة تانية = not_measured مش fail (policy_coverage_langs).",
+    "why": "طلب Main (موافقة 21:33): صفحات الفئة والإفصاح كانت بتتقاس بحد 1200 كلمة.",
+    "impact": "أرقام الفهرس ممكن تتغير. صفحة سياسة معلنة بتتقاس بالتغطية بدل الاستبعاد. الأرقام قبل 1.10.0 مش قابلة للمقارنة المباشرة. أثر على الأرقام القديمة: (1) oq.6 وoq.12 على صفحات الفهرس كانوا غير مقيسين فبتتغير أرقام الفهرس. (2) thresholds_extra (min_title_len=10، min_index_words=150، min_index_links=10) كانت بتتقرأ من مكان غلط فكانت القيم الافتراضية في الكود بتتطبق؛ دلوقتي بتتقرأ من standards.json. أي رقم قيل لمحمد قبل 1.10.0 اتقاس بقواعد مختلفة. (3) product: oq.1 مستبعد وoq.5 not_measured."
    }
   ]
  },
