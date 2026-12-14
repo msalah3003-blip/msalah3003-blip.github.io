@@ -745,7 +745,7 @@ def eval_page(pg, ev, inbound, title_count):
         "oq.8": title_count.get((p["title"] or "").strip(), 0) == 1,
         "oq.9": bool(p["canonical"]) and norm(p["canonical"]) == norm(pg["url"]),
         "oq.10": bool(lang) and (d == ("rtl" if lang in RTL else "ltr")),
-        "oq.11": len(set(ext_dom)) == len([u for u in p["external"] if etld1(urlparse(u).netloc) not in EXCL]),
+        "oq.11": len(set(ext_dom)) >= TH["min_sources"],
         "oq.12": alt_ok and bool(p["imgs"]),
     }
     ev_map = {
@@ -760,7 +760,7 @@ def eval_page(pg, ev, inbound, title_count):
         "oq.8": "تكرار العنوان=%d" % title_count.get((p["title"] or "").strip(), 0),
         "oq.9": "canonical=%s" % (p["canonical"] or "ناقص"),
         "oq.10": "lang=%s dir=%s" % (lang or "ناقص", d or "ناقص"),
-        "oq.11": "روابط خارجية (بعد الاستثناء)=%d · نطاقات=%d" % (len([u for u in p["external"] if etld1(urlparse(u).netloc) not in EXCL]), len(set(ext_dom))),
+        "oq.11": "نطاقات مستقلة=%d (الحد %d) · التكرار مش فشل" % (len(set(ext_dom)), TH["min_sources"]),
         "oq.12": "شكل واحد بـalt وصفي=%s · صور=%d (المعلومة والترخيص مراجعة بشرية)" % (alt_ok and bool(p["imgs"]), len(p["imgs"])),
     }
     return checks, ev_map
