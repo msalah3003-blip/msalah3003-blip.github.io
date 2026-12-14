@@ -1639,7 +1639,7 @@ const PLAT_AN=d=>{const by={};(d.publications||[]).forEach(r=>{const k=String(r.
 const CUR=['USD','EGP','EUR','SAR','AED','GBP'];
 const money=(a,c)=>Number(a).toLocaleString('en',{minimumFractionDigits:2,maximumFractionDigits:2})+' '+c;
 const kpir=(i,c,l,n)=>`<div class="card k"><div class="l"><span class="ic ${c}">${ic(i)}</span>${l}</div><div class="n">${n}</div></div>`;
-const EA_OLD=async()=>{const d=await ctl('earnings');
+const EA_OLD=async()=>{const d=await ctl('earnings');let _feed=null;try{_feed=await eaPub();}catch(e){}
   if(d.table_missing)return `<div class="card"><b>الأرباح</b><div class="mut" style="margin-top:6px;line-height:1.9">جدول الأرباح لم يُنشأ بعد على السيرفر (يحتاج موافقتك على تغيير قاعدة البيانات). لا أرقام تقديرية تظهر هنا.</div></div>`+connectCard('YouTube AdSense');
   const T=d.totals;const sum=(f)=>{const o={};T.filter(f).forEach(t=>{o[t.currency]=(o[t.currency]||0)+t.amount;});return o;};
   const fmt=o=>Object.entries(o).map(([c,a])=>money(a,c)).join(' &middot; ')||'--';
@@ -1648,7 +1648,44 @@ const EA_OLD=async()=>{const d=await ctl('earnings');
   const chn=window._chn||{};try{const c=await ctl('channels');c.channels.forEach(x=>chn[x.channel.id]=x.channel.name||x.channel.code);window._chn=chn;window._chl=c.channels.map(x=>x.channel);}catch(e){}
   const pm={};T.forEach(t=>{(pm[t.platform]=pm[t.platform]||{})[t.currency]=((pm[t.platform]||{})[t.currency]||0)+t.amount;});
   const known=PLATS.map(p=>p[0]);
-  const bySite=[...PLATS.map(p=>[p[1],pm[p[0]]]),...Object.keys(pm).filter(k=>!known.includes(k)).map(k=>[k==='other'?'أخرى':k,pm[k]])].map(([k,o])=>`<div class="row" style="padding:6px 0"><span style="flex:1">${esc(k)}</span>${o?'<b>'+fmt(o)+'</b>':'<span class="mut">--</span>'}</div>`).join('');
+  /* 2.11.3 (order of 14 Dec 18:00): two axes, named separately, and no state written by hand.
+     Reading axis: was the dashboard read, and when. Project axis: the platform's own state
+     (under review / accepted / rejected), and it comes from the feed (`sources[].state`) only.
+     If the feed has no state for a platform, the row says the reading date and nothing else -
+     no guessed state, no hardcoded list. A figure still needs its date to be shown at all. */
+  const _srcs=(d.sources)||(_feed&&_feed.sources)||[];
+  window.__eaSrcs=_srcs;
+  const platState=(code,o)=>{const it=(d.items||[]).filter(x=>!x.voided&&x.platform_code===code);
+    const facct=(_feed&&_feed.accounts)?_feed.accounts.filter(a=>a.platform===code).sort((a,b)=>String(b.read_at||'').localeCompare(String(a.read_at||'')))[0]:null;
+    let date=it.length?it.map(x=>String(x.period_end||x.month||'').slice(0,10)).sort().pop():'';
+    if(!date&&facct&&facct.read_at)date=String(facct.read_at).slice(0,10);
+    const src=_srcs.filter(x=>x.platform===code).sort((a,b)=>String(b.last_read||'').localeCompare(String(a.last_read||'')))[0];
+    let label=(src&&src.state)?String(src.state):'';
+    if(!label&&it.length){const zero=!o||Object.values(o).every(v=>Number(v)===0);label=zero?'صفر حقيقي':'مقروء';}
+    return {o:it.length?o:null,date:date,label:label};};
+  const bySiteOld=[...PLATS.map(p=>[p[1],p[0]]),...Object.keys(pm).filter(k=>!known.includes(k)).map(k=>[k==='other'?'أخرى':k,k])]
+    .map(([k,code])=>{const st=platState(code,pm[code]);
+      const dt=st.date?'<span class="mut" style="font-size:12px;margin-inline-end:8px">آخر قراءة '+esc(st.date)+'</span>':'';
+      const val=st.o?'<b>'+fmt(st.o)+'</b>'
+        :(st.label?'<span class="mut">'+esc(st.label)+'</span>'
+        :(st.date?'':'<span class="mut">مفيش قراءة</span>'));
+      return `<div class="row" style="padding:6px 0"><span style="flex:1">${esc(k)}</span>${dt}${val}</div>`;}).join('');
+  /* 2.11.5: the published feed's sources[] is the single display source when it is there.
+     One row per platform, with its own balance, currency, state and last-read date. A null
+     balance is «مفيش قراءة», never a zero. Currencies are shown as they arrive, never summed. */
+  const DASH={adsense:'https://www.google.com/adsense/',adsterra:'https://publishers.adsterra.com/',youtube:'https://studio.youtube.com/'};
+  const bySite=(_feed&&Array.isArray(_feed.sources)&&_feed.sources.length)
+    ?_feed.sources.map(function(s){
+      const code=String(s.platform||'');
+      const dt=s.last_read?('<span class="mut" style="font-size:12px;margin-inline-end:8px">آخر قراءة '+esc(String(s.last_read).slice(0,10))+'</span>'):'';
+      const bal=(s.balance==null||s.balance===undefined)?'<span class="mut">مفيش رقم — الفيد عام</span>'
+        :('<span class="chip c-bad">رقم في فيد عام — مرفوض</span>');
+      const st=s.state?('<span class="mut" style="margin-inline-start:8px">'+esc(String(s.state))+'</span>'):'';
+      const u=String(s.dashboard_url||DASH[code]||'');
+      const lnk=u?(' <a href="'+esc(u)+'" target="_blank" rel="noopener" class="chip c-pri" style="text-decoration:none">لوحة التحكم</a>'):'';
+      return `<div class="row" style="padding:6px 0"><span style="flex:1">${esc(code)}</span>${dt}${bal}${st}${lnk}</div>`;
+    }).join('')
+    :bySiteOld;
   let poAlert='',poSec='';
   try{const po=await ctl('payouts');window._po=po.platforms;
     const crossed=po.platforms.filter(x=>x.crossed);
@@ -1659,7 +1696,7 @@ const EA_OLD=async()=>{const d=await ctl('earnings');
   return `<div class="card mut">إدخالات يدوية فقط (المصدر: يدوي). لا تقديرات ولا تحويل بين العملات. أرباح يوتيوب التلقائية تحتاج تفعيل الربح وجامع بيانات التحليلات.</div>
   <div class="kpis">${kpir('dollar','c-ok','هذا الشهر',fmtp(sum(t=>t.month===nowM)))}${kpir('dollar','c-pri','الإجمالي',fmtp(sum(t=>true)))}</div>${poAlert}
   <button class="btn" style="width:100%;margin:8px 0" onclick="earnForm()">+ إضافة دخل</button>
-  <h2>حسب الموقع</h2><div class="card">${bySite}</div>${poSec}<h2>حسب القناة</h2><div class="card">${grp('c',t=>t.channel_id?(chn[t.channel_id]||'قناة #'+t.channel_id):'بدون قناة')}</div><h2>حسب الشهر</h2><div class="card">${grp('m',t=>t.month)}</div>
+  <h2>حسب الموقع</h2><div class="card">${bySite}<div class="mut" style="margin-top:8px;font-size:12px;line-height:1.9">محورين، وكل واحد باسمه: <b>القراءة</b> (آخر قراءة وتاريخها) و<b>حالة المنصة</b> (قيد المراجعة / مقبول / مرفوض). الحالة بتيجي من الفيد، ولو الفيد مفيهوش حالة مفيش حكم بيتقال. ومفيش رقم من غير تاريخ.</div>${(_feed&&_feed.stale)?('<div class="mut" style="margin-top:6px;font-size:12px;color:var(--warn)">آخر تحديث: '+esc(String(_feed.generated_at||'').slice(0,10))+' — الشبكة مش متاحة</div>'):''}</div><h2>مسارات الدفع لمصر</h2><div class="card"><div class="mut" style="font-size:12px;margin-bottom:6px">حالة مسجّلة، مش قراءة حيّة — آخر تحقق ١٤ ديسمبر ٢٠٢٦</div>${[['Gumroad','بيدفع لمصر بالجنيه — حد أدنى 100 دولار','c-ok'],['PayPal','مقفول لمصر','c-bad'],['Payoneer','تحت المراجعة','c-warn'],['Patreon','بيدفع لمصر — محتاج حساب','c-warn'],['Lemon Squeezy','بيدفع لمصر — محتاج حساب','c-warn']].map(function(r){return '<div class=\"row\" style=\"padding:6px 0;border-bottom:1px solid var(--line)\"><span style=\"flex:1\">'+esc(r[0])+'</span><span class=\"chip '+r[2]+'\">'+esc(r[1])+'</span></div>';}).join('')}</div>${poSec}<h2>حسب القناة</h2><div class="card">${grp('c',t=>t.channel_id?(chn[t.channel_id]||'قناة #'+t.channel_id):'بدون قناة')}</div><h2>حسب الشهر</h2><div class="card">${grp('m',t=>t.month)}</div>
   <h2>الإدخالات</h2>`+(d.items.map((x,i)=>`<div class="card" style="${x.voided?'opacity:.5':''}"><div class="row"><b style="flex:1">${money(x.amount,x.currency)}</b><span class="chip c-pri">${esc(x.platform_code)}</span></div><div class="mut">${esc(x.channel_name||'بدون قناة')} &middot; ${esc(String(x.period_start).slice(0,10))} إلى ${esc(String(x.period_end).slice(0,10))} &middot; ${esc(x.source)}</div>${x.note?'<div class="mut">'+esc(x.note)+'</div>':''}${x.voided?'<div class="chip c-bad" style="margin-top:6px">ملغى</div>':`<button class="btn ghost" style="width:100%;margin-top:8px;padding:6px" onclick="earnVoid(${x.id})">إلغاء الإدخال</button>`}</div>`).join('')||empty('dollar','لا إدخالات','<div class="mut">أضف أول إدخال يدويا.</div>'));};
 const platName=c=>{const p=PLATS.find(x=>x[0]===c);return p?p[1]:c;};
 function paySteps(p){const x=(window._po||[]).find(r=>r.platform===p);if(!x)return;const s=$('#sheet');s.innerHTML=`<div style="max-height:85vh;overflow:auto"><b style="font-size:17px">سحب الأرباح: ${esc(platName(p))}</b><div class="mut" style="margin:6px 0">${esc(x.route||'')}${x.threshold!=null?' · الحد '+esc(money(x.threshold,x.currency)):' · لا حد معلن'}</div><ol style="padding-inline-start:20px;line-height:2;margin:6px 0">${(x.steps||[]).map(st=>`<li>${esc(st)}</li>`).join('')}</ol>${x.note?`<div class="mut" style="line-height:1.9">${esc(x.note)}</div>`:''}${x.source?`<div class="mut" style="margin-top:8px;word-break:break-all;font-size:12px">المصدر (${esc(x.checked)}): ${esc(x.source)}</div>`:''}<div class="mut" style="margin-top:8px">السحب يتم فقط داخل نظام الدفع الرسمي للمنصة.</div><button class="btn" style="width:100%;margin-top:12px" onclick="$('#sheet').style.display='none'">إغلاق</button></div>`;s.style.display='flex';}
@@ -2223,7 +2260,12 @@ function eaFileView(a){
   const _amt=_rd.filter(x=>x.amount!=null&&x.amount!=='');
   window.__eaSummary=eaSummaryCard(accts,_rd,_amt);
   const _ord=_amt.concat(accts.filter(x=>_amt.indexOf(x)<0));
-  h+=_ord.map(x=>{const st=eaMSt(x.state);
+  h+=_ord.map(x=>{/* 2.11.11: the state comes from the feed's sources[] only. No translation table in the app:
+     an unknown or missing state says «حالة غير معروفة», never «لم تُقرأ». */
+    const _srcs2=(window.__eaSrcs||[]);
+    const _src=_srcs2.filter(z=>z.platform===x.platform)[0];
+    const _dash=(_src&&_src.dashboard_url)?String(_src.dashboard_url):(EA_DASH[x.platform]||'');
+    const st=(_src&&_src.state)?['c-pri',String(_src.state)]:['c-warn','حالة غير معروفة'];
     const read=x.read_at||x.readAt||x.pulledAt||null;
     const has=x.amount!=null&&x.amount!==''&&read;
     const hrs=eaH(read),old=hrs!=null&&hrs>24;
@@ -2237,7 +2279,7 @@ function eaFileView(a){
     ${x.detail?`<div class="mut" style="margin-top:6px">${esc(x.detail)}</div>`:''}
     ${x.note?`<div class="mut" style="margin-top:6px">${esc(x.note)}</div>`:''}
     ${x.waiting?`<div class="mut" style="margin-top:6px">${esc(x.waiting)}</div>`:''}
-    ${isU(x.url)?`<button class="btn ghost" style="width:100%;margin-top:8px" data-uo="${U(x.url)}">${ic('link')}المصدر الرسمي</button>`:''}</div>`;}).join('');
+    ${isU(x.url)?`<button class="btn ghost" style="width:100%;margin-top:8px" data-uo="${U(x.url)}">${ic('link')}المصدر الرسمي</button>`:''}${_dash?`<a class="btn ghost" href="${esc(_dash)}" target="_blank" rel="noopener" style="display:block;text-align:center;width:100%;margin-top:8px;text-decoration:none">لوحة التحكم</a>`:''}</div>`;}).join('');
   /* 2.6.74: الشرطة تعني «لم يرجع رقم»، وليست صفرًا. وسطر واحد تحت الجدول يعدّها. */
   const _missRows=accts.filter(x=>!(x.amount!=null&&x.amount!==''&&(x.read_at||x.readAt||x.pulledAt)));
   if(_missRows.length){
@@ -2254,18 +2296,49 @@ const EA_FILE='حساب الأرباح الخاص';
 /* 2.6.114: ملف المال (empire.money/1) هو مصدر حسابات الأرباح. الرقم يظهر بس للحالتين zero وread، ولو الملف ما اتقراش الشاشة ترجع لملف الأرقام القديم وتقول عمره. */
 /* 2.6.231: مصدر الأرباح الوحيد هو الفيد المنشور اللي الـworkflow بيكتبه. مفيش اعتماد على /api/ctl/earnings/money. */
 const EA_FEED='appdata/data/earnings-415645e604afb7e40e1dbc609bf154bf.json';
+/* 2.11.4: the published copy of the earnings feed, read over the network. The bundled copy is a
+   fallback that carries its own date; it is never presented as current. */
+const EA_FEED_LIVE='https://msalah3003-blip.github.io/empire-app/d/earnings.json';
+const pubOnceLive=async(url,ms)=>{try{const c=new AbortController();const t=setTimeout(function(){c.abort();},ms);
+  const res=await fetch(url,{signal:c.signal,cache:'no-store'});clearTimeout(t);
+  if(!res.ok)throw new Error('HTTP '+res.status);
+  const data=await res.json();
+  return {ok:true,status:res.status,data:data,body:'',why:''};}
+  catch(e){const bd=bundledFor(EA_FEED);
+    if(bd)return {ok:true,status:200,data:bd,body:'',why:'',bundled:true,stale:true};
+    return {ok:false,status:0,data:null,body:'',why:String((e&&e.message)||e)};}};
+const EA_LASTGOOD='eaLastGood';
+const eaSaveLast=function(m){try{localStorage[EA_LASTGOOD]=JSON.stringify({at:new Date().toISOString(),feed:m});}catch(e){}};
+const eaLoadLast=function(){try{const raw=localStorage[EA_LASTGOOD];if(!raw)return null;const o=JSON.parse(raw);
+  if(!o||!o.feed||!Array.isArray(o.feed.accounts)||!o.feed.accounts.length)return null;return o;}catch(e){return null;}};
+const eaMapFeed=function(m){
+  const accts=Array.isArray(m.accounts)?m.accounts:[];
+  const mapped=accts.filter(function(a){return a&&a.kind!=='product'&&a.state!=='product';}).map(function(a){
+    const has=(a.state==='zero'||a.state==='read')&&a.amount!=null;
+    const site=String(a.site||'');
+    return {id:a.id,name:a.name,platform:a.platform,url:site?('https://'+site):(a.url||''),state:a.state,reason:'',
+      read_at:a.read_at||null,available:!!a.figure_available,site:site,
+      amount:has?a.amount:null,currency:has?(a.currency||''):'',period:a.period||'',figure_date:a.figure_date||''};});
+  return {generated_at:m.generated_at,accounts:mapped,
+    sources:(Array.isArray(m.sources)?m.sources:[]),
+    products:accts.filter(function(a){return a&&(a.kind==='product'||a.state==='product');}),src:'feed'};};
+/* محاولتين بمهلة 9 ثواني. لو الاتنين فشلوا: آخر قراءة ناجحة من الجهاز، ومعاها تاريخها وعمرها.
+   الشاشة اللي بتقول «مش قادر أقرا» على نت متقطع مش صادقة ولا مفيدة. */
 const eaPub=async()=>{
+  let r=null;
+  for(let i=0;i<2;i++){
+    r=await pubOnceLive(bustUrl(EA_FEED_LIVE),9000);
+    if(r&&r.ok&&r.data&&Array.isArray(r.data.accounts)&&r.data.accounts.length&&!r.stale)break;
+    if(i===0)await new Promise(function(res){setTimeout(res,1500);});
+  }
   try{
-    const r=await pubOnce(bustUrl(CONSTRUCTION_ROOT+EA_FEED),9000);
-    if(!(r&&r.ok&&r.data&&Array.isArray(r.data.accounts)&&r.data.accounts.length))return null;
-    const m=r.data;
-    const mapped=m.accounts.filter(function(a){return a&&a.kind!=='product'&&a.state!=='product';}).map(function(a){
-      const has=(a.state==='zero'||a.state==='read')&&a.amount!=null;
-      const site=String(a.site||'');
-      return {id:a.id,name:a.name,platform:a.platform,url:site?('https://'+site):(a.url||''),state:a.state,reason:'',
-        read_at:a.read_at||null,available:!!a.figure_available,site:site,
-        amount:has?a.amount:null,currency:has?(a.currency||''):'',period:a.period||'',figure_date:a.figure_date||''};});
-    return {generated_at:m.generated_at,accounts:mapped,products:m.accounts.filter(function(a){return a&&(a.kind==='product'||a.state==='product');}),src:'feed'};
+    if(r&&r.ok&&r.data&&Array.isArray(r.data.accounts)&&r.data.accounts.length&&!r.stale){
+      const out=eaMapFeed(r.data);out.stale=false;eaSaveLast(r.data);return out;}
+    const last=eaLoadLast();
+    if(last){const out=eaMapFeed(last.feed);out.stale=true;out.cached=true;out.cached_at=last.at;return out;}
+    if(r&&r.ok&&r.data&&Array.isArray(r.data.accounts)&&r.data.accounts.length){
+      const out=eaMapFeed(r.data);out.stale=true;out.bundled=!!r.bundled;return out;}
+    return null;
   }catch(e){return null;}
 };
 /* الملف يكتبه وكيل يقرأ حسابات الأرباح: {generated_at, accounts:[...]}، ويُقبل أيضا شكل {nodes:[...]}. */
@@ -2313,6 +2386,9 @@ VIEWS.ea=async()=>{
   const _cl='<div class="mut" style="margin:4px 2px 8px;font-size:11.5px;line-height:1.8">مصدر الأرقام: الفيد المنشور <bdi dir="ltr">'+esc(EA_FEED)+'</bdi>. المسار <bdi dir="ltr">/api/ctl/earnings/money</bdi> مصدر قديم مش مستخدم ومش بيتقرأ من هنا.</div>';
   const f=await eaPub();
   const F=f?(eaFromAccounts(f)||eaNodes(f)):null;
+  /* 2.11.14: المصدر بيتحط هنا في نفس النطاق - مش على window من شاشة تانية. */
+  window.__eaSrcs=(f&&Array.isArray(f.sources))?f.sources:[];
+  const _cacheNote=(f&&f.cached)?('<div class="card" style="border:2px solid var(--warn);line-height:1.9"><b style="color:var(--warn)">مفيش نت دلوقتي — دي آخر قراءة ناجحة</b><div class="mut" style="margin-top:6px">آخر قراءة ناجحة كانت '+esc(eaDT(f.cached_at))+' · '+esc(qAge(f.cached_at))+' فاتوا. الأرقام والحالات اللي تحت من الوقت ده، مش من دلوقتي.</div></div>'):'';
   if(!F)return _cl+'<div class="card" style="text-align:center;line-height:2"><b>لم تُقرأ الأرقام الآن</b><div class="mut">تعذر الوصول إلى ملف الأرقام المنشور، فلا أعرض أرقامًا مكانه ولا صفرًا.</div><div style="margin-top:12px"><button class="btn ghost" onclick="render()">إعادة المحاولة</button></div></div>';
   if(f.generated_at&&!F.some(x=>x.kind==='meta'))F.unshift({kind:'meta',lastSuccessfulRun:f.generated_at,lastRunAt:f.generated_at});
   const hrs=eaH(f.generated_at);let note,old=false;
@@ -2332,7 +2408,7 @@ VIEWS.ea=async()=>{
     '<div style="margin-top:12px"><button class="btn ghost" onclick="render()">إعادة المحاولة</button></div></div>'+EANAV;}
   const P=Array.isArray(f.products)?f.products:[];
   const prodH=P.length?('<div class="card" style="margin-top:14px;border-style:dashed"><b>منتجات أفلييت (ليست أرصدة)</b><div class="mut" style="margin-top:6px;font-size:12px;line-height:1.8">دي منتجات نروّج لها بعمولة. السعر والعمولة هنا من صفحة المنتج، مش أرباح ولا رصيد، ولا بيدخل في أي عدّاد فوق.</div>'+P.map(x=>'<div style="margin-top:12px;padding-top:10px;border-top:1px solid var(--line);line-height:1.9"><b>'+esc(String(x.name||x.product_name||x.id))+'</b><div class="mut" style="font-size:13px">'+esc(String(x.platform||''))+(x.vendor?' · '+esc(String(x.vendor)):'')+' · رقم <bdi dir="ltr">'+esc(String(x.product_id||''))+'</bdi></div><div class="mut" style="font-size:13px">السعر <bdi dir="ltr">'+esc(String(x.price||'غير متاح'))+'</bdi> · العمولة <bdi dir="ltr">'+esc(String(x.commission||'غير متاح'))+'</bdi>'+(x.commission_net?' (<bdi dir="ltr">'+esc(String(x.commission_net))+'</bdi>)':'')+'</div>'+(x.placed_on?'<div class="mut" style="font-size:13px">مكان الحط: '+esc(String(x.placed_on))+'</div>':'')+(x.url?'<div class="mut" style="font-size:12px;word-break:break-all"><bdi dir="ltr">'+esc(String(x.url))+'</bdi></div>':'')+(x.read_at?'<div class="mut" style="font-size:12px">قُرئت صفحة المنتج '+eaDT(x.read_at)+'</div>':'')+'</div>').join('')+'</div>'):'';
-  return _cl+eaFileView(F)+prodH+EANAV;};
+  return _cl+_cacheNote+eaFileView(F)+prodH+EA_PAYOUTS+EANAV;};
 
 /* 2.6.118: البحث والترند: تعرض ملفات محرك الترند المنشورة كما هي. حقل غير موجود = «غير متاح»، لا صفر ولا رقم مخترع. «ابعت للخط» يعرض نصا جاهزا فقط، لا يرسل شيئا. */
 const TR_LATEST='data/trends/latest.json';
@@ -2682,7 +2758,13 @@ async function adsPaint(){
     '<button class="btn ghost" style="width:100%;margin-top:10px" onclick="adsPaint()">تحديث القراءة</button></div>';
 }
 const EA_SUB_NOTE='<div class="card mut" style="line-height:1.9">المشتركون والمشاهدات مش في الشاشة دي: مصدرهم ملف أرقام القنوات، وبيتعرضوا في شاشتَي القنوات والمشتركين بنفس الرقم.</div>';
-const EA_BASE=VIEWS.ea;VIEWS.ea=async()=>{window.__eaSummary='';window.__eaNote='';await loadVerif();const b=await EA_BASE();let mnSec='';try{mnSec=await VIEWS.mn();}catch(e){}return (window.__eaSummary||'')+ADS_CARD()+EA_SUB_NOTE+b+mnSec;};
+/* 2.11.15: لوحة تحكم لكل منصة، وكارت مسارات الدفع لمصر على شاشة المال نفسها. */
+const EA_DASH={adsense:'https://www.google.com/adsense/',adsterra:'https://publishers.adsterra.com/',youtube:'https://studio.youtube.com/'};
+const EA_PAYOUTS=(function(){
+  const rows=[['Gumroad','بيدفع لمصر بالجنيه — حد أدنى 100 دولار','c-ok'],['PayPal','مقفول لمصر','c-bad'],['Payoneer','تحت المراجعة','c-warn'],['Patreon','بيدفع لمصر — محتاج حساب','c-warn'],['Lemon Squeezy','بيدفع لمصر — محتاج حساب','c-warn']];
+  return '<h2>مسارات الدفع لمصر</h2><div class="card"><div class="mut" style="font-size:12px;margin-bottom:6px">حالة مسجّلة، مش قراءة حيّة — آخر تحقق ١٤ ديسمبر ٢٠٢٦</div>'+rows.map(function(r){return '<div class="row" style="padding:6px 0;border-bottom:1px solid var(--line)"><span style="flex:1">'+esc(r[0])+'</span><span class="chip '+r[2]+'">'+esc(r[1])+'</span></div>';}).join('')+'</div>';
+})();
+const EA_BASE=VIEWS.ea;VIEWS.ea=async()=>{window.__eaSummary='';window.__eaNote='';await loadVerif();const b=await EA_BASE();return (window.__eaSummary||'')+ADS_CARD()+EA_SUB_NOTE+b;};
 AFTER.ea=()=>{try{adsPaint();}catch(e){}};
 /* ===== 2.6.10: الطابور — كل حساب في صف واحد: اسمه، منصته، كيف يعمل، ما هو التالي ومتى، وآخر ما نُشر.
    القراءة من السيرفر أولا ثم الملف المنشور. الموعد لا يظهر إلا ومعه وقت قراءته، والصف الصامت يقول إنه صامت. */
@@ -6252,7 +6334,9 @@ function mbCard(){
   });
   return h+'</div></section>';
 }
-if(typeof VIEWS.ea==='function'&&!VIEWS.ea._mb){const _ea=VIEWS.ea;const _wrap=async()=>{const h=await _ea();return mbCard()+h;};_wrap._mb=1;VIEWS.ea=_wrap;}
+/* 2.11.10 (order of 14 Dec 19:25): the «جسر الأموال» card is off the screen. It read its state from
+   the bundled bridge-money snapshot and said «مقروءش» for AdSense while the table below said
+   «قيد المراجعة» for the same account. One screen, one source of state. */
 
 /* ===== 13 Dec · الخزنة: اسم الحساب وحالة الباسورد. الملف فيه أسماء وأعلام بس — مفيش أي قيمة سرية،
    والباسورد نفسه مابيتعرضش على الشاشة أبدًا ولا بيتقرا هنا. ===== */
@@ -10618,51 +10702,10 @@ function monValue(a){
   }
   return {has:false};
 }
-async function monCard(){
-  var j;
-  /* 13 ديسمبر: كان هنا نداء بمسار نسبي، فالمتصفح جوّه التطبيق بيحلّه على أصل الصفحة المحلي،
-     وMainActivity.assetResp بيرجع 404 لأي ملف مش جوّه الـAPK — فالملف كان بيتقرا 404 وهو منشور
-     وموجود. النداء بقى زي الـ27 الباقيين عن طريق الجسر اللي بيقرا من الصفحات. */
-  try{ var r=await pubOnce(sysBust(MON_URL),9000); if(!r||!r.ok) throw new Error(NET_NOT_IN_BUILD); j=r.data; if(!j) throw new Error('bad-json'); }
-  catch(e){ return '<div class="card" style="border-color:var(--warn)"><b>الفلوس — مش مقروءة</b><div class="mut" style="margin-top:6px">الملف مش مقروء: '+esc(String((e&&e.message)||'').indexOf('البيانات مش')===0?e.message:NET_NOT_IN_BUILD)+'</div><div class="mut" style="margin-top:4px">ده مش صفر. الرصيد مجهول لحد ما القراءة تنجح.</div></div>'; }
-  var rows=(j.accounts||[]).slice();
-  var shown=rows.filter(function(a){var v=monValue(a);return v.has&&v.v>0;});
-  var head='';
-  if(shown.length){
-    head='<div class="card" style="border:2px solid var(--ok)"><b style="color:var(--ok);font-size:15px">رصيد ظهر — يحتاج منك قرار</b>'+
-      shown.map(function(a){var v=monValue(a);return '<div style="margin-top:8px;font-size:15px;font-weight:800">'+esc(monName(a))+' — <bdi dir="ltr">'+esc(String(v.v))+' '+esc(v.cur)+'</bdi></div>'+
-        '<div class="mut" style="font-size:11.5px">'+esc(v.kind||'')+' · اقرأ '+esc(v.at?eaDT(v.at):'—')+' · المصدر '+esc(v.src||'—')+'</div>'+
-        '<div class="mut" style="font-size:11.5px">سحب لمصر: مش متأكد · الشرط: بيتقري من المصدر مش من هنا</div>';}).join('')+'</div>';
-  }
-  var body=rows.map(function(a){
-    var st=monState(a), v=monValue(a);
-    /* 13 Dec: «تعذّرت القراءة» كانت بتتطبع لمجرد إن مفيش رقم، فالصف كان يقول «مقروء من المنصة»
-       و«تعذّرت القراءة» في نفس السطر. الحالة الحالية هي اللي تحكم: قراءة نجحت ومفيش فيها رقم
-       مش فشل. الفشل حالة تانية خالص. */
-    /* صفر مقروء من المصدر رقم، مش «مفيش رقم». الفيد العام مش بيحمل مبالغ ولا عملات، فاللي
-       بيوصل هنا من صف حالته zero هو صفر حقيقي اتقرأ، وبيتعرض صفر من غير عملة مخترعة. */
-    var isZero=String((a&&a.state)||'').toLowerCase()==='zero';
-    var val = v.has ? ('<bdi dir="ltr" style="font-weight:700">'+esc(String(v.v))+' '+esc(v.cur)+'</bdi>')
-      : (isZero ? '<bdi dir="ltr" style="font-weight:700">0</bdi> <span class="mut">— صفر مقروء من المنصة</span>'
-      : (st.t==='WATCHED' ? '<span class="mut">مقروء — مفيش رقم متاح دلوقتي</span>'
-      : (st.t==='BLOCKED' ? '<span class="mut">الحساب موقوف</span>' : '<span class="mut">مفيش قراءة لسه</span>')));
-    return '<div style="padding:8px 0;border-bottom:1px solid var(--line)">'+
-      '<div class="row"><b style="flex:1;font-size:13px">'+esc(monName(a))+'</b><span class="chip" style="color:'+st.c+';border-color:'+st.c+'">'+esc(st.ar)+'</span></div>'+
-      '<div style="margin-top:3px;font-size:13px">'+val+'</div>'+
-      /* 13 Dec: سطر واحد لكل صف — الحالة وآخر قراءة. جملة الحالة الطويلة كانت بتكرر اللي فوقها،
-         فبقت تفاصيل تحت ضغطة. الصف اللي بيقول نفس الحاجة مرتين بيخلي القارئ يشك في الاتنين. */
-      '<div class="mut" style="font-size:11px;margin-top:2px">'+(a.read_at?('اقرأ '+esc(hAge(a.read_at))):'مفيش قراءة مسجلة')+(a.site?' · <bdi dir="ltr">'+esc(a.site)+'</bdi>':'')+'</div>'+
-      (a.stateText?'<details style="margin-top:2px"><summary class="mut" style="font-size:11px;cursor:pointer">تفاصيل</summary><div class="mut" style="font-size:11px">'+esc(a.stateText)+'</div></details>':'')+
-      '</div>';
-  }).join('');
-  return head+'<div class="card"><b>الفلوس — صف لكل حساب</b>'+
-    '<div class="mut" style="margin-top:4px;font-size:11.5px;line-height:1.8">مفيش مجموع هنا: الحسابات بعملات ومقاييس مختلفة، وجمعها بيدّي رقم غلط. تلات حالات مختلفة ومش بتتقال بنفس الكلام: <b>مقروء وفيه رقم</b> · <b>مقروء ومفيش رقم</b> · <b>مفيش قراءة لسه</b>. مفيش واحدة منهم صفر. الملف ده اتقرأ '+esc(j.generated_at?hAge(j.generated_at):'—')+'.</div>'+
-    '<div style="margin-top:8px">'+body+'</div></div>';
-}
-(function(){
-  var _ea=VIEWS.ea;
-  if(_ea){ VIEWS.ea=async function(){ var h=await _ea.apply(this,arguments); try{ return (await monCard())+h; }catch(e){ return h; } }; }
-})();
+/* 2.11.2: the per-account card above the table is gone on purpose. It read its state from the
+  published earnings feed, which lagged the real state and contradicted the table for the same
+  account (AdSense read «متابع» there and «قيد المراجعة» here). The table under «حسب الموقع» is
+  now the only place a state is said: مقروء + تاريخ · صفر حقيقي · قيد المراجعة · مش مقيس. */
 
 /* 2.10.8 — خريطة الحقل: كل موقع وايش بيغطي وحكمه، ومن فوقها الحقل اللي بيطلع فعلًا.
    الأرقام من الملفين المنشورين، ومفيش حقل من غير مصدر. */
