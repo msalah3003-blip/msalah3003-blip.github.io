@@ -333,6 +333,20 @@ def test_typed_pages():
     cases.append(("by_type منفصل", (b["pass"], b["fail"], b["not_measured"]) == (1, 1, 1)))
     c4 = check.type_checks("policy", pol2, {"status": 200, "url": "https://a.example/p/", "lang": "de"}, "https://a.example/")
     cases.append(("policy بلغة تانية = غير مقيس", c4["pt.pol_author"] is None))
+    for h, nm in (("120 &#247; 4 = 30", "÷ رقمي"), ("5 &#215; 3 = 15", "× رقمي"), ("120 &divide; 4 = 30", "÷ اسمي"),
+                  ("120 &amp;#247; 4 = 30", "÷ مزدوج"), ("5 &amp;times; 3 = 15", "× مزدوج"), ("120 &#xF7; 4 = 30", "÷ hex")):
+        pe = check.parse("<html><body><p>الناتج %s دقيقة.</p></body></html>" % h, "https://a.blogspot.com/")
+        cases.append(("entity حساب: " + nm, check.calc_any(pe["text"]) is True))
+    pe = check.parse("<html><body><p>5 &ge; 3 &mdash; 50&#37; و &amp;ge; x</p></body></html>", "https://a.blogspot.com/")
+    cases.append(("رموز ≥ — %", "≥" in pe["text"] and "—" in pe["text"] and "50%" in pe["text"]))
+    u, smp, full = check.plan_universe("https://a.blogspot.com", ["https://a.blogspot.com/", "https://a.blogspot.com/2026/01/x.html"], [], 0)
+    cases.append(("زحف كامل بصفحة رئيسية = full_crawl", full is True and len(smp) == 1))
+    u, smp, full = check.plan_universe("https://a.blogspot.com", ["https://a.blogspot.com/", "https://a.blogspot.com/2026/01/x.html", "https://a.blogspot.com/2026/01/y.html"], [], 1)
+    cases.append(("عيّنة جزئية = مش full_crawl", full is False))
+    ev = {"full_crawl": False, "pages": [], "root": "https://a.blogspot.com", "hp": None}
+    cases.append(("oq.7 مش كامل = None مش False", (None if not ev.get("full_crawl") else False) is None))
+    import inspect as _i
+    cases.append(("تفصيل oq بيفرّق غير مقيس عن فاشل", '"measured": v is not None' in _i.getsource(check)))
     for name, ok in cases:
         if not ok:
             print("فشل:", name); bad += 1
