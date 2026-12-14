@@ -29,12 +29,14 @@ public class BubbleSetupActivity extends Activity {
 
   private TextView state;
   private Button grant, on, off;
-  private android.content.SharedPreferences sp;
+  /* named prefs, not sp: onCreate already has a local `sp` for a layout param, and a field with the
+     same name is shadowed inside that method (that is what broke the build on 14 Dec). */
+  private android.content.SharedPreferences prefs;
 
   @Override protected void onCreate(Bundle b) {
     super.onCreate(b);
     getWindow().setStatusBarColor(Color.parseColor("#0b0f1a"));
-    sp = getSharedPreferences("empire", MODE_PRIVATE);
+    prefs = getSharedPreferences("empire", MODE_PRIVATE);
 
     ScrollView sc = new ScrollView(this);
     sc.setBackgroundColor(Color.parseColor("#0b0f1a"));
@@ -85,7 +87,7 @@ public class BubbleSetupActivity extends Activity {
     off = mk("إيقاف الفقاعة");
     root.addView(off);
     off.setOnClickListener(v -> {
-      sp.edit().putBoolean(BubbleService.PREF_ON, false).apply();
+      prefs.edit().putBoolean(BubbleService.PREF_ON, false).apply();
       BubbleService.stop(this);
       say("الفقاعة اتقفلت. مش هترجع غير لما تشغّلها من هنا تاني.", "#c8d2ea");
       refresh();
@@ -120,7 +122,7 @@ public class BubbleSetupActivity extends Activity {
     String ask = it == null ? null : it.getStringExtra("bubble");
     if ("1".equals(ask)) enable();
     else if ("0".equals(ask)) {
-      sp.edit().putBoolean(BubbleService.PREF_ON, false).apply();
+      prefs.edit().putBoolean(BubbleService.PREF_ON, false).apply();
       BubbleService.stop(this);
     }
   }
@@ -141,7 +143,7 @@ public class BubbleSetupActivity extends Activity {
       refresh();
       return;
     }
-    sp.edit().putBoolean(BubbleService.PREF_ON, true).commit();
+    prefs.edit().putBoolean(BubbleService.PREF_ON, true).commit();
     BubbleService.start(this);
     say("طلبت تشغيل الفقاعة. الحالة تحت بتتقرأ من الخدمة نفسها، مش من الضغطة.", "#c8d2ea");
     new android.os.Handler(android.os.Looper.getMainLooper()).postDelayed(this::refresh, 900);
@@ -153,7 +155,7 @@ public class BubbleSetupActivity extends Activity {
   private void refresh() {
     boolean perm = BubbleService.canDraw(this);
     boolean up = BubbleService.live();
-    boolean pref = sp.getBoolean(BubbleService.PREF_ON, false);
+    boolean pref = prefs.getBoolean(BubbleService.PREF_ON, false);
     android.util.Log.i("BubbleSetup", "refresh: canDraw=" + perm + " live=" + up + " pref=" + pref);
     StringBuilder s = new StringBuilder();
     s.append("إذن الظهور فوق التطبيقات: ").append(perm ? "متاح ✅" : "غير متاح ❌").append('\n');
