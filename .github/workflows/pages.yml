@@ -145,9 +145,27 @@ jobs:
         uses: actions/deploy-pages@v4
         continue-on-error: true
 
+      # A retry is only safe while this commit is still the head of main. When the first attempt
+      # failed because a newer push superseded this deployment, retrying would publish an older
+      # artifact over newer content - a rollback dressed as a recovery. So the retry asks first.
+      - name: Is this commit still the head of main?
+        id: newest
+        if: steps.deployment.outcome == 'failure'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+        run: |
+          head=$(gh api "repos/$REPO/commits/main" --jq .sha 2>/dev/null || echo unknown)
+          if [ "$head" = "$GITHUB_SHA" ]; then
+            echo "newest=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "newest=false" >> "$GITHUB_OUTPUT"
+            echo "::notice::a newer commit is already on main ($head); leaving the deploy to it"
+          fi
+
       - name: Retry the deploy once
         id: deployment_retry
-        if: steps.deployment.outcome == 'failure'
+        if: steps.deployment.outcome == 'failure' && steps.newest.outputs.newest == 'true'
         uses: actions/deploy-pages@v4
 
       - name: Report a deploy that failed twice
