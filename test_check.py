@@ -199,6 +199,51 @@ def test_single_page():
     return bad
 
 
+def test_oq_basic():
+    """oq.1..4 و oq.12 — البنود اللي كانت من غير اختبار مباشر."""
+    from urllib.parse import urlparse
+    bad = 0
+
+    def mk(words=1300, external=(), internal=(), imgs=None, url="https://s.example/art/x"):
+        p = {"words": words, "words_independent": words,
+             "internal": list(internal) if internal else ["https://s.example/"],
+             "external": list(external), "text": "1 × 2 = 2", "title": "عنوان فريد",
+             "canonical": url,
+             "imgs": imgs if imgs is not None else [{"src": "a.jpg", "alt": "خريطة توضح توزيع الأمطار على الساحل"}],
+             "desc": "وصف مناسب", "h1": "", "jsonld_types": set(), "jsonld_raw": "",
+             "nav_links": 0, "scripts_head": 0, "stylesheets": 0}
+        p["domains"] = sorted({check.etld1(urlparse(u).netloc) for u in p["external"]})
+        p["nonwiki"] = [x for x in p["domains"] if not check.is_wiki(x)]
+        return {"url": url, "p": p, "status": 200, "lang": "ar", "dir": "rtl"}
+
+    def one(pg, tc=None):
+        ev = {"root": "https://s.example", "broken_norm": set(), "full_crawl": True}
+        return check.eval_page(pg, ev, {}, tc or {"عنوان فريد": 1})[0]
+
+    five = ["https://a.com/1", "https://b.org/2", "https://c.net/3", "https://d.edu/4", "https://e.gov/5"]
+    wiki = ["https://ar.wikipedia.org/1", "https://en.wikipedia.org/2", "https://commons.wikimedia.org/3"]
+    cases = [
+        ("oq.1", "1199 كلمة", one(mk(words=1199)), False),
+        ("oq.1", "1200 كلمة", one(mk(words=1200)), True),
+        ("oq.2", "خمس مؤسسات", one(mk(external=five)), True),
+        ("oq.2", "أربع مؤسسات", one(mk(external=five[:4])), False),
+        ("oq.3", "خمس مؤسسات كلها غير ويكيميديا", one(mk(external=five)), True),
+        ("oq.3", "خمس مؤسسات 3 منها ويكيميديا", one(mk(external=five[:2] + wiki)), False),
+        ("oq.4", "روابط داخلية قليلة", one(mk(internal=["https://s.example/a"])), False),
+        ("oq.4", "خمسة روابط منهم الرئيسية", one(mk(internal=["https://s.example/", "https://s.example/a",
+                                                              "https://s.example/b", "https://s.example/c",
+                                                              "https://s.example/d"])), True),
+        ("oq.12", "صورة بـalt وصفي", one(mk()), True),
+        ("oq.12", "مفيش صور", one(mk(imgs=[])), False),
+        ("oq.12", "alt عام زي صورة", one(mk(imgs=[{"src": "a.jpg", "alt": "صورة"}])), False),
+    ]
+    for item, name, got, exp in cases:
+        if got.get(item) != exp:
+            bad += 1
+            print("FAIL: %s %s -> %r (متوقع %r)" % (item, name, got.get(item), exp))
+    return bad
+
+
 def main():
     bad = 0
     for text, any_exp, leg_exp in CASES:
@@ -225,7 +270,8 @@ def main():
     bad += test_discovery()
     bad += test_oq()
     bad += test_single_page()
-    total += len(HTML_CASES) + 1 + 22 + 8
+    bad += test_oq_basic()
+    total += len(HTML_CASES) + 1 + 22 + 8 + 11
     print("%d/%d حالة صح" % (total - bad, total))
     return 1 if bad else 0
 
