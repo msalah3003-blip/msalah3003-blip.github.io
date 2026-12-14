@@ -7,6 +7,7 @@ on:
         type: boolean
         default: false
   push:
+    branches: [main]
     paths:
       - standards.json
       - check.py
@@ -34,8 +35,8 @@ jobs:
           git config user.name standards-bot
           git config user.email standards-bot@users.noreply.github.com
           mkdir -p results
-          mkdir -p results
           sync() { git rebase --abort 2>/dev/null || true; git pull --rebase -X theirs --autostash origin main || { git rebase --abort 2>/dev/null || true; return 1; }; git push; }
+          python3 split_results.py --prune sites.txt results || true
           FULLFLAG=""
           [ "${{ github.event.inputs.full }}" = "true" ] && FULLFLAG="--full"
           i=0
