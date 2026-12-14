@@ -17,7 +17,7 @@ from urllib.request import Request, urlopen
 from urllib.error import HTTPError, URLError
 from html.parser import HTMLParser
 
-CHECKER_VERSION = "1.10.2"  # اطبعها بـ--version وتظهر في كل مخرج؛ لو رقمها قديم عندك يبقى نسختك قديمة
+CHECKER_VERSION = "1.10.3"  # اطبعها بـ--version وتظهر في كل مخرج؛ لو رقمها قديم عندك يبقى نسختك قديمة
 HERE = os.path.dirname(os.path.abspath(__file__))
 SPEC_PATH = os.path.join(HERE, "standards.json")
 UA = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Safari/537.36"
@@ -283,6 +283,10 @@ def parse(html, base):
     d = Doc(); d.feed(html); d.close()
     s = Doc(); s.feed(scope_html(html)); s.close()
     text = re.sub(r"\s+", " ", " ".join(s.text)).strip()
+    # بلوجر ساعات بيخزّن الرمز مرتين (&amp;#215;): فك تاني لو لسه فيه entity في النص
+    if re.search(r"&(?:#\d+|#[xX][0-9a-fA-F]+|[a-zA-Z]{2,8});", text):
+        import html as _html
+        text = _html.unescape(text)
     _raw = scope_html(html)
     _raw = re.sub(r"<(script|style|noscript|svg)[^>]*>.*?</\1>", " ", _raw, flags=re.S | re.I)
     words_independent = len(re.sub(r"<[^>]+>", " ", _raw).split())
@@ -516,7 +520,9 @@ def plan_universe(url, crawled, sm_urls, pages_n):
         seen_u.add(k)
         universe.append(u)
     sample = spread_sample(root + "/", universe, pages_n)
-    return universe, sample, bool(pages_n == 0 and len(sample) >= len(universe))
+    _home = norm(root + "/")
+    _need = len([u for u in universe if norm(u) != _home])  # الرئيسية بتتقاس لوحدها وبتتشال من العيّنة، فمتتحسبش ناقصة
+    return universe, sample, bool(pages_n == 0 and len(sample) >= _need)
 
 def collect(url, pages_n=None):
     if pages_n is None:
@@ -559,7 +565,8 @@ def collect(url, pages_n=None):
     ev["discovered"] = universe
     ev["sample"] = sample
     # اليتامى (oq.7) تتحكم على الزحف الكامل بس: لازم كل صفحة مكتشفة تكون اتقاست
-    ev["full_crawl"] = _full
+    _cut = bool((getattr(crawl_discover, "last", {}) or {}).get("cut")) and not _single
+    ev["full_crawl"] = _full and not _cut  # زحف اتقطع بالميزانية = مش كامل: مفيش حكم على اليتامى
     ev["partial"] = not ev["full_crawl"]
     ev["checked_count"] = len(sample)
     ev["pages"] = []
@@ -1252,7 +1259,7 @@ def check_site(url, pages_n=None, psi=False):
                 reasons.append({"id": "page.noindex", "title": "صفحة محتوى عليها noindex", "status": "fail", "evidence": "meta robots"})
         if pg["status"] != 200:
             reasons.append({"id": "page.status", "title": "الصفحة مش 200", "status": "fail", "evidence": "status=%s" % pg["status"]})
-        oq_detail = {k: {"pass": bool(v), "evidence": evs.get(k, "")} for k, v in checks.items()}
+        oq_detail = {k: {"pass": (None if v is None else bool(v)), "measured": v is not None, "evidence": evs.get(k, "")} for k, v in checks.items()}
         page_rows.append({"url": pg["url"], "type": ptype, "type_label": SPEC["page_types"]["types"][ptype]["label"],
                           "sitemap": SPEC["page_types"]["types"][ptype]["sitemap"],
                           "status": pg["status"], "type_why": ptype_why, "eligible": not reasons,
