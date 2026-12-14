@@ -136,6 +136,17 @@ a{color:var(--pri)}.btn:active{opacity:.7}.card:active{background:#151c2f}
 #cnFsSpacer{width:70px;flex:none}
 #cnFsFrame{position:absolute;top:50px;left:0;right:0;bottom:0;width:100%;height:calc(100% - 50px);
   border:0;background:#0f2a22}
+/* 2.11.17: header took half the screen at 320px and the bottom tab labels ran into each other. */
+.top{padding:6px 12px 2px}
+.top h1{font-size:17px}
+.top small{font-size:10.5px}
+.top img{width:26px;height:26px;border-radius:7px}
+#cusyn,#plnln{display:none!important}
+.htabs{padding:4px 12px 0;gap:5px}
+.htab{font-size:11px;padding:4px 9px}
+.tabbar{height:62px;padding:5px 3px 7px}
+.tabbar div{font-size:8.5px;gap:1px;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tabbar i{width:30px;height:22px;border-radius:11px}
 </style><script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3196295792867801" crossorigin="anonymous"></script>
 </head><body>
 <div class="top"><div id="ttl"></div><div id="tb"></div></div><div class="htabs" id="htabs"></div><div class="ptr" id="ptr" style="position:absolute;top:108px;left:0;right:0;z-index:5"></div>
@@ -181,7 +192,7 @@ const connectCard=(what)=>`<div class="card" style="border-style:dashed;text-ali
 const bars=a=>{const m=Math.max(1,...a.map(x=>x.n));return `<div class="bars">${a.map(x=>`<i style="height:${Math.max(4,Math.round(x.n/m*100))}%"></i>`).join('')}</div><div class="row mut" style="margin-top:6px"><span>${esc(a[0]?.d||'')}</span><span>${esc(a[a.length-1]?.d||'')}</span></div>`;};
 const kpi=(i,c,l,n)=>`<div class="card k"><div class="l"><span class="ic ${c}">${ic(i)}</span>${l}</div><div class="n">${esc(n)}</div></div>`;
 // ---- state / routing
-const TABS=[['home','home','الرئيسية'],['nm','chart','الأرقام'],['pln','list','الخطة'],['ea','dollar','الأرباح'],['gy','users','الحسابات'],['cn','layers','المنشآت'],['con','box','المشروع الإنشائي'],['ct','msg','تواصل'],['egr','bolt','التطوير'],['mo','more','المزيد']];
+const TABS=[['home','home','الرئيسية'],['nm','chart','أرقام'],['pln','list','الخطة'],['ea','dollar','الأرباح'],['gy','users','حسابات'],['cn','layers','منشآت'],['con','box','إنشائي'],['ct','msg','تواصل'],['egr','bolt','تطوير'],['mo','more','المزيد']];
 const MORE=[['pbot','users','بوت المشروعات','c-pri'],['prd','box','المنتجات','c-pri'],['evo','bolt','منظومة التطوير','c-ok'],['lgn','login','سجل الدخول','c-ok'],['trd','chart','البحث والترند','c-ok'],['st','check','الإعدادات','c-pri'],['lines','flow','خطوط الإنتاج','c-warn'],['prop','link','الملكيات وكل الروابط','c-pri'],['cmf','link','تقسيم القنوات','c-pri'],['nw','link','شبكة الحسابات','c-ok'],['ar','user','سجل الحسابات (كل المنصات)','c-ok'],['pl','route','مسار الفيديوهات (المراحل)','c-ok'],['mt','chart','المتابعة والاقتراحات','c-ok'],['pa','dollar','حسابات الأموال','c-ok'],['sd','link','موقع','c-pri'],['ap','hourglass','مستني قرارك','c-bad'],['vd','film','الفيديوهات','c-pri'],['wf','play','التشغيل','c-ok'],['an','chart','التحليلات','c-pri'],['cal','clock','تقويم المحتوى','c-pri'],['hl','pulse','نبض المنظومة','c-ok'],['lib','library','مكتبة المحتوى','c-pri'],['cm','msg','التعليقات (ردود مقترحة)','c-warn'],['ss','user','جلسات الحسابات','c-pri'],['ag','bot','الوكلاء','c-pri'],['wfm','spark','إدارة الأتمتة','c-bad'],['tr','chart','التريندات (أفكار)','c-warn'],['tt','music','تيك توك','c-bad'],['ai','bulb','مساعد النمو الذكي','c-warn'],['ac','user','الروابط وحالة المواقع','c-pri'],['pp','bolt','خطة 1','c-ok'],['pln','list','الخطة','c-pri'],['pl2','bolt','خطة 2','c-ok'],['gy','users','الحسابات حسب النوع','c-pri'],['td','clock','خطة اليوم','c-ok'],['kp','chart','المؤشرات','c-pri'],['gl','target','الأهداف','c-warn'],['nt','bell','الإشعارات','c-bad'],['ch','yt','القنوات','c-bad'],['id','bulb','الأفكار','c-warn'],['inb','msg','الرسائل والتعليقات','c-pri'],['aud','users','الجمهور','c-ok'],['bot','bot','البوت','c-pri'],['ex','list','التنفيذات','c-pri'],['er','alert','سجل الأخطاء','c-bad'],['ig','user','التكاملات وربط الحسابات','c-pri'],['us','users','المستخدمون','c-warn'],['au','list','سجل التدقيق','c-bad'],['at','inbox','طلباتي','c-pri'],['st','gear','الإعدادات','c-pri'],['chat','msg','الشات مع محمد','c-ok']];
 const ACC_SNAP=null;
 const MONEY_SNAP=null;
@@ -6308,32 +6319,7 @@ const MB_STATE={read:['c-ok','مقروء'],zero:['c-ok','صفر حقيقي'],unr
   awaiting_gateway:['c-warn','مستني بوابة دفع'],product:['c-warn','بيتقرأ ومش بيتسلّم'],
   not_for_egypt:['c-warn','مقفول لمصر'],error:['c-bad','تعذرت القراءة']};
 function mbWhen(t){if(!t)return '';try{const d=new Date(t);if(isNaN(d))return '';return d.toLocaleString('ar-EG',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit',hour12:false});}catch(e){return ''}}
-function mbCard(){
-  const d=BUNDLED['bridge-money'];
-  if(!d||!Array.isArray(d.accounts)||!d.accounts.length)return '';
-  const rows=d.accounts.slice().sort((a,b)=>(a.order||99)-(b.order||99));
-  const read=rows.filter(r=>r.read_at).length;
-  let h='<section class="card"><b style="font-size:15px">جسر الأموال</b>'+
-    '<div class="mut" style="margin-top:4px;font-size:11.5px">'+rows.length+' منصة · '+
-    (read?('مقروء '+read+' منهم · آخر قراءة '+esc(mbWhen(d.generated_at))):'مفيش قراءة لسه')+'</div>'+
-    '<div style="margin-top:10px;display:flex;flex-direction:column;gap:8px">';
-  rows.forEach(r=>{
-    const st=MB_STATE[String(r.state||'')]||['c-warn','حالة غير معروفة'];
-    const amt=(r.earned!=null&&r.currency)?(Number(r.earned).toLocaleString('en-US')+' '+r.currency):'';
-    h+='<div style="padding:9px 11px;border-radius:12px;background:rgba(255,255,255,.03)">'+
-      '<div style="display:flex;justify-content:space-between;gap:8px;align-items:center">'+
-      '<b style="font-size:13px">'+esc(String(r.name||''))+'</b>'+
-      '<span class="chip '+st[0]+'">'+esc(st[1])+'</span></div>'+
-      (amt?('<div style="font-size:12px;margin-top:4px">'+esc(amt)+(r.figure_date?' <span class="mut">· '+esc(String(r.figure_date))+'</span>':'')+'</div>'):'')+
-      (function(){const rs=String(r.reason||'');if(!rs)return '';
-        const hasAr=/[\u0600-\u06FF]/.test(rs);
-        if(!hasAr)return '';
-        return '<div class="mut" style="font-size:11px;margin-top:3px">'+esc(rs)+'</div>';})()+
-      (r.read_at?('<div class="mut" style="font-size:10.5px;margin-top:3px">قُرئ '+esc(mbWhen(r.read_at))+'</div>'):'')+
-      '</div>';
-  });
-  return h+'</div></section>';
-}
+
 /* 2.11.10 (order of 14 Dec 19:25): the «جسر الأموال» card is off the screen. It read its state from
    the bundled bridge-money snapshot and said «مقروءش» for AdSense while the table below said
    «قيد المراجعة» for the same account. One screen, one source of state. */
