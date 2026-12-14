@@ -163,7 +163,7 @@
   },
   "sitemap_policy": {
    "builder": "build_sitemap.py",
-   "include": "الصفحات المؤهلة فقط من مخرج الفاحص",
+   "include": "sitemap-gated.xml: الصفحات المؤهلة فقط — للقياس وأولوية التقديم، مش للاستبدال",
    "exclude_patterns": [
     "/$",
     "/index\\.html$",
@@ -178,7 +178,8 @@
     "\\?"
    ],
    "indexnow_list": "indexnow.txt من نفس المخرج المؤهل",
-   "min_urls": 1
+   "min_urls": 1,
+   "role": "البوابة بتقرر أولوية التقديم لجوجل (طلب فهرسة · IndexNow · أولوية)، مش إخفاء صفحات. sitemap.xml الحقيقي بيفضل فيه كل الصفحات. sitemap-gated.xml أداة قياس بس — ميتحطش في robots.txt ولا يتقدم لجوجل كسايت ماب بديل."
   },
   "noindex": "ممنوع يتضاف noindex لأي صفحة من غير قرار محمد — البوابة بتستبعد من الـsitemap بس.",
   "site_blockers_note": "دي بس الموانع اللي بتوقف الموقع كله. noindex وcanonical بيتحسبوا لكل صفحة لوحدها، مش على الموقع كله.",
