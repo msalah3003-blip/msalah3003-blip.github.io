@@ -35,6 +35,15 @@ jobs:
             echo "registry unchanged"
             exit 0
           fi
+          # 2026-12-14: generated_at moves on every build, so rebuilding identical content still
+          # produced a commit - one per push, against the article lines' pushes, for nothing.
+          # A rebuild whose only change is that line is not a change, and commits nothing.
+          if diff -q \
+               <(git show HEAD:empire-app/data/site-registry.json | grep -v '"generated_at"') \
+               <(grep -v '"generated_at"' empire-app/data/site-registry.json) >/dev/null; then
+            echo "registry unchanged apart from generated_at"
+            exit 0
+          fi
           git config user.email "agent@example.com"
           git config user.name "site registry"
           git add empire-app/data/site-registry.json
