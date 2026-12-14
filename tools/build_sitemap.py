@@ -89,7 +89,13 @@ def main():
     for _pass in range(2):
         with concurrent.futures.ThreadPoolExecutor(max_workers=12) as ex:
             for u, s, h in ex.map(fetch, todo):
-                known[canon(u)] = {"status": s, "links": re.findall(r'href="([^"]+)"', h) if s == 200 else []}
+                # A page that tells robots not to index it must never be in the
+                # sitemap: the two signals contradict each other and the crawl
+                # budget is spent on a page that cannot be indexed.
+                noindex = bool(s == 200 and re.search(
+                    r'<meta[^>]+name=["\']robots["\'][^>]*content=["\'][^"\']*noindex', h, re.I))
+                known[canon(u)] = {"status": s, "noindex": noindex,
+                                   "links": re.findall(r'href="([^"]+)"', h) if s == 200 else []}
         discovered = set()
         for u, v in known.items():
             for l in v["links"]:
@@ -101,7 +107,8 @@ def main():
             break
 
     live = [u for u, v in known.items()
-            if v["status"] == 200 and not ASSET_RE.search(u) and not EXCLUDE_RE.search(u)]
+            if v["status"] == 200 and not v.get("noindex")
+            and not ASSET_RE.search(u) and not EXCLUDE_RE.search(u)]
     with concurrent.futures.ThreadPoolExecutor(max_workers=12) as ex:
         lastmod = dict(ex.map(head_lastmod, live))
     today = "2026-12-14"
@@ -117,6 +124,7 @@ def main():
     print(f"pages checked: {len(known)}")
     print(f"in sitemap:    {len(rows)}")
     print(f"excluded:      {sum(1 for u in known if EXCLUDE_RE.search(u))}")
+    print(f"noindex:       {sum(1 for v in known.values() if v.get('noindex'))}")
     print(f"dead (non-200):{len(dead)}")
     for u in dead[:20]:
         print("  dead:", u)
