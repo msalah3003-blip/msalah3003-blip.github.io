@@ -17,7 +17,7 @@ from urllib.request import Request, urlopen
 from urllib.error import HTTPError, URLError
 from html.parser import HTMLParser
 
-CHECKER_VERSION = "1.5.0"  # اطبعها بـ--version وتظهر في كل مخرج؛ لو رقمها قديم عندك يبقى نسختك قديمة
+CHECKER_VERSION = "1.5.1"  # اطبعها بـ--version وتظهر في كل مخرج؛ لو رقمها قديم عندك يبقى نسختك قديمة
 HERE = os.path.dirname(os.path.abspath(__file__))
 SPEC_PATH = os.path.join(HERE, "standards.json")
 UA = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Safari/537.36"
@@ -375,13 +375,18 @@ def img_bytes(u):
     except Exception:
         return None
 
+PAGE_EXT = (".html", ".htm", ".shtml", ".php", ".asp", ".aspx", ".jsp")
+
 def single_target(url):
-    """رابط صفحة واحدة (فيه مسار حقيقي) → نرجعه؛ الهدف: قياس الصفحة دي بس مش عيّنة من مجلدها."""
+    """صفحة واحدة = مسار بينتهي بامتداد صفحة (.html/.php…). أي مسار تاني (زي /future-world/) = جذر موقع، الزحف بيحصل جواه."""
     p = urlparse(url)
-    path = (p.path or "/").strip("/")
-    if not path or re.search(r"\.(xml|txt|json|rss)$", path, re.I):
+    path = p.path or "/"
+    if path.endswith("/") or not path.strip("/"):
         return None
-    return (url.split("#")[0])
+    last = path.rsplit("/", 1)[-1]
+    if "." in last and last.lower().endswith(PAGE_EXT):
+        return url.split("#")[0]
+    return None
 
 def plan_universe(url, crawled, sm_urls, pages_n):
     """يحدد الصفحات اللي هتتقاس: صفحة واحدة → هي بس. جذر موقع → زحف+سايت ماب، و--pages بيحكم هنا بس."""
@@ -1134,6 +1139,7 @@ def main():
     ap.add_argument("--out", help="ملف JSON للناتج")
     ap.add_argument("--json", action="store_true", help="اطبع JSON على الشاشة")
     ap.add_argument("--version", action="store_true", help="اطبع إصدار الفاحص واخرج")
+    ap.add_argument("--single-page", action="store_true", help="اعتبر كل --url صفحة واحدة بالظبط (مش جذر موقع)")
     ap.add_argument("--cross-titles", metavar="DIR", help="مرحلة تانية: أعد حساب oq.8 (العنوان الفريد) على كل ملفات النتائج في DIR")
     ap.add_argument("--psi", action="store_true", help="جرّب PageSpeed Insights لبنود LCP/INP/CLS")
     a = ap.parse_args()
@@ -1143,6 +1149,8 @@ def main():
     if a.cross_titles:
         return cross_titles(a.cross_titles)
     urls = list(a.url)
+    if a.single_page:
+        urls = [u.split("#")[0] for u in urls]
     if a.sites:
         urls += [l.strip() for l in open(a.sites, encoding="utf-8") if l.strip() and not l.startswith("#")]
     if not urls:
