@@ -10676,10 +10676,10 @@ async function monCard(){
     '<div class="mut" style="margin-top:4px;font-size:11.5px;line-height:1.8">مفيش مجموع هنا: الحسابات بعملات ومقاييس مختلفة، وجمعها بيدّي رقم غلط. تلات حالات مختلفة ومش بتتقال بنفس الكلام: <b>مقروء وفيه رقم</b> · <b>مقروء ومفيش رقم</b> · <b>مفيش قراءة لسه</b>. مفيش واحدة منهم صفر. الملف ده اتقرأ '+esc(j.generated_at?hAge(j.generated_at):'—')+'.</div>'+
     '<div style="margin-top:8px">'+body+'</div></div>';
 }
-(function(){
-  var _ea=VIEWS.ea;
-  if(_ea){ VIEWS.ea=async function(){ var h=await _ea.apply(this,arguments); try{ return (await monCard())+h; }catch(e){ return h; } }; }
-})();
+/* 2.11.2: the per-account card above the table is gone on purpose. It read its state from the
+  published earnings feed, which lagged the real state and contradicted the table for the same
+  account (AdSense read «متابع» there and «قيد المراجعة» here). The table under «حسب الموقع» is
+  now the only place a state is said: مقروء + تاريخ · صفر حقيقي · قيد المراجعة · مش مقيس. */
 
 /* 2.10.8 — خريطة الحقل: كل موقع وايش بيغطي وحكمه، ومن فوقها الحقل اللي بيطلع فعلًا.
    الأرقام من الملفين المنشورين، ومفيش حقل من غير مصدر. */
