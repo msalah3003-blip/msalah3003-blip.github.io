@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="ar" dir="rtl"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>منظومة المعايير — عالم واحد</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#07090F;--card:rgba(255,255,255,.055);--line:rgba(255,255,255,.12);--ink:#F6F4F1;--muted:#B9B4AE;--ok:#4ADE80;--bad:#F87171;--nm:#FBBF24;--na:#94A3B8;--accent:#5AD1C8}
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(900px 600px at 80% -10%,rgba(90,209,200,.18),transparent 60%),linear-gradient(160deg,#07090F,#101A2E 65%,#07090F);color:var(--ink);font-family:'Cairo',system-ui,sans-serif;line-height:1.7;min-height:100vh}
+.wrap{max-width:1180px;margin:0 auto;padding:0 18px}
+header{position:sticky;top:0;z-index:5;backdrop-filter:blur(14px);background:rgba(7,9,15,.82);border-bottom:1px solid var(--line)}
+header .wrap{display:flex;align-items:center;gap:14px;height:62px}
+h1{font-size:18px;margin:0;font-weight:800}
+.meta{color:var(--muted);font-size:12px}
+nav{margin-inline-start:auto;display:flex;gap:8px}
+.tab{padding:7px 14px;border-radius:999px;border:1px solid var(--line);background:rgba(255,255,255,.06);font-size:13px;cursor:pointer;color:var(--ink);font-family:inherit}
+.tab.on{background:var(--accent);color:#08131a;border-color:transparent;font-weight:700}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px;margin:20px 0}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px}
+.card .k{font-size:12px;color:var(--muted)}
+.card .v{font-size:24px;font-weight:800}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th,td{padding:10px 8px;border-bottom:1px solid var(--line);text-align:right;vertical-align:top}
+th{color:var(--muted);font-weight:600;font-size:12px}
+tr.site{cursor:pointer}
+tr.site:hover{background:rgba(255,255,255,.04)}
+.pill{display:inline-block;padding:2px 9px;border-radius:999px;font-size:12px;font-weight:700;white-space:nowrap}
+.p-ok{background:rgba(74,222,128,.16);color:var(--ok)}
+.p-bad{background:rgba(248,113,113,.16);color:var(--bad)}
+.p-nm{background:rgba(251,191,36,.16);color:var(--nm)}
+.p-na{background:rgba(148,163,184,.16);color:var(--na)}
+.bar{height:7px;border-radius:99px;background:rgba(255,255,255,.1);overflow:hidden;min-width:90px}
+.bar i{display:block;height:100%;background:linear-gradient(90deg,#5AD1C8,#8FA9FF)}
+.detail{background:rgba(255,255,255,.03);border:1px solid var(--line);border-radius:16px;padding:14px;margin:10px 0 24px}
+.stage{margin:10px 0;border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.stage>summary{padding:10px 12px;cursor:pointer;font-weight:700;background:rgba(255,255,255,.04)}
+.item{padding:9px 12px;border-top:1px solid var(--line)}
+.item .t{font-weight:600}
+.item .ev{color:var(--muted);font-size:12px;margin-top:2px}
+.item .fx{font-size:12.5px;margin-top:4px;color:#D8E3FF}
+.item .fx b{color:var(--accent);font-weight:600}
+details.pg{border-top:1px solid var(--line);padding:8px 0}
+details.pg summary{cursor:pointer;font-size:13px}
+code{background:rgba(255,255,255,.08);padding:1px 6px;border-radius:6px;font-size:12px;direction:ltr;display:inline-block}
+.hint{color:var(--muted);font-size:13px}
+input[type=search]{width:100%;padding:10px 14px;border-radius:12px;border:1px solid var(--line);background:rgba(255,255,255,.05);color:var(--ink);font-family:inherit;margin:8px 0 14px}
+.err{background:rgba(248,113,113,.12);border:1px solid rgba(248,113,113,.35);border-radius:12px;padding:12px;font-size:13px}
+.hide{display:none}
+footer{color:var(--muted);font-size:12px;padding:24px 0 40px}
+</style></head><body>
+<header><div class="wrap">
+  <div><h1>منظومة المعايير</h1><div class="meta" id="meta">…</div></div>
+  <nav><button class="tab on" data-v="sites">المواقع</button><button class="tab" data-v="spec">المعايير</button></nav>
+</div></header>
+<div class="wrap">
+  <div id="notice"></div>
+  <div id="view-sites">
+    <div class="cards" id="cards"></div>
+    <input type="search" id="q" placeholder="ابحث في المواقع أو الصفحات…">
+    <table><thead><tr><th>الموقع</th><th>المنصة</th><th>جاهزية جوجل</th><th>المستوى</th><th>overqualified</th><th>صفحات مؤهلة</th><th>موانع</th></tr></thead><tbody id="rows"></tbody></table>
+    <div id="detail"></div>
+  </div>
+  <div id="view-spec" class="hide"><div id="spec"></div></div>
+  <footer>كل رقم هنا جاي من <code>check.py</code> على <code>standards.json</code>. مفيش رقم محسوب بالإيد. البوابة بتستبعد من الـsitemap بس، ومفيش noindex من غير قرار.</footer>
+</div>
+<script>
+const S=async u=>{const r=await fetch(u,{cache:'no-store'});if(!r.ok)throw new Error(u+' '+r.status);return r.json()};
+let SPEC=null,RES=null,CUR=null;
+const el=(s)=>document.querySelector(s);
+const st=s=>s==='pass'?'<span class="pill p-ok">ناجح</span>':s==='fail'?'<span class="pill p-bad">فاشل</span>':s==='na'?'<span class="pill p-na">لا ينطبق</span>':'<span class="pill p-nm">غير مقيس</span>';
+const thr=(it)=>it.threshold_ref&&SPEC.thresholds[it.threshold_ref]!==undefined?SPEC.thresholds[it.threshold_ref]:null;
+function fmtPct(v){return v===null||v===undefined?'—':(Math.round(v*10)/10)+'%'}
+function renderCards(){
+  const sites=RES.sites.filter(s=>!s.blocked&&!s.error);
+  const avg=a=>a.length?Math.round(a.reduce((x,y)=>x+y,0)/a.length*10)/10:null;
+  const gp=avg(sites.map(s=>s.google.pct).filter(v=>v!==null));
+  const op=avg(sites.map(s=>s.overqualified.pct).filter(v=>v!==null));
+  const el2=sites.reduce((a,s)=>a+s.gate.eligible_pages,0), pg=sites.reduce((a,s)=>a+s.pages_checked,0);
+  el('#cards').innerHTML=[
+    ['مواقع مفحوصة',sites.length],['متوسط جاهزية جوجل',fmtPct(gp)],['متوسط overqualified',fmtPct(op)],
+    ['صفحات مؤهلة للفهرسة',el2+' / '+pg],['مواقع محجوبة عن الفاحص',RES.sites.filter(s=>s.blocked).length]
+  ].map(([k,v])=>`<div class="card"><div class="k">${k}</div><div class="v">${v}</div></div>`).join('');
+}
+function band(s){return s.blocked?'<span class="pill p-nm">غير مقيس</span>':`<span class="pill ${s.google.pct>=80?'p-ok':s.google.pct>=60?'p-nm':'p-bad'}">${s.google.band.label}</span>`}
+function renderRows(){
+  const q=el('#q').value.trim();
+  el('#rows').innerHTML=RES.sites.filter(s=>!q||s.url.includes(q)).map((s,i)=>`<tr class="site" data-i="${RES.sites.indexOf(s)}">
+    <td><b>${s.url.replace(/^https?:\/\//,'')}</b></td><td>${s.platform||'—'}</td>
+    <td>${s.blocked?'—':`<div style="display:flex;align-items:center;gap:8px"><div class="bar"><i style="width:${s.google.pct||0}%"></i></div><span>${fmtPct(s.google.pct)}</span></div>`}</td>
+    <td>${band(s)}</td>
+    <td>${fmtPct(s.overqualified&&s.overqualified.pct)}</td>
+    <td>${s.blocked?'—':(s.gate.eligible_pages+' / '+s.pages_checked)}</td>
+    <td>${s.blocked?'<span class="hint">'+(s.blocked_reason||'')+'</span>':(s.google.blockers.length?('<span class="pill p-bad">'+s.google.blockers.length+'</span>'):'<span class="pill p-ok">0</span>')}</td></tr>`).join('');
+  document.querySelectorAll('tr.site').forEach(tr=>tr.onclick=()=>show(parseInt(tr.dataset.i)));
+}
+function show(i){
+  const s=RES.sites[i];CUR=i;
+  if(s.blocked||s.error){el('#detail').innerHTML=`<div class="detail"><b>${s.url}</b><p class="hint">${s.blocked_reason||s.error}</p></div>`;return}
+  const stages={};
+  s.items.forEach(it=>{(stages[it.stage]=stages[it.stage]||[]).push(it)});
+  const stageHtml=Object.keys(stages).sort().map(k=>{
+    const its=stages[k],bad=its.filter(x=>x.status==='fail').length;
+    return `<details class="stage"><summary>المرحلة ${k} — ${SPEC.stage_names[k]} · <span class="hint">${its.length-bad}/${its.length} ناجح</span></summary>`+
+      its.map(it=>`<div class="item"><div class="t">${it.id} · ${it.title} ${st(it.status)}${it.blocker?' <span class="pill p-na">مانع</span>':''}</div>
+      <div class="ev">${it.evidence||''}</div>${it.status==='fail'&&it.fix?`<div class="fx"><b>الإصلاح:</b> ${it.fix}</div>`:''}</div>`).join('')+`</details>`;
+  }).join('');
+  const pages=(s.pages||[]).map(p=>{
+    const miss=(p.reasons||[]).map(r=>`<div class="fx"><b>${r.id}</b> ${r.title} — ${r.evidence||''}</div>`).join('');
+    const short=(p.reasons||[]).map(r=>r.title).join(' · ');
+    return `<details class="pg"><summary>${p.eligible?'<span class="pill p-ok">مؤهلة</span>':'<span class="pill p-bad">مستبعدة</span>'} <code>${p.url.replace(/^https?:\/\//,'')}</code> · ${p.passed_oq!==undefined?p.passed_oq+'/12':''} ${p.words?('· '+p.words+' كلمة'):''}${!p.eligible&&short?(' · <span class="hint">ناقص: '+short+'</span>'):''}</summary>${miss||'<div class="hint">مفيش بنود ناقصة.</div>'}</details>`;
+  }).join('');
+  const bl=(s.google.blockers||[]).map(b=>`<div class="fx"><b>${b.id} ${b.title}</b> — ${b.evidence} · <b>الإصلاح:</b> ${b.fix}</div>`).join('');
+  el('#detail').innerHTML=`<div class="detail">
+    <h3 style="margin:4px 0">${s.url}</h3>
+    <div class="hint">اتفحص ${s.checked_at||''} · ${s.pages_checked} صفحة · جاهزية جوجل ${fmtPct(s.google.pct)} (${s.google.pass} ناجح / ${s.google.fail} فاشل / ${s.google.not_measured} غير مقيس) · overqualified ${fmtPct(s.overqualified&&s.overqualified.pct)}</div>
+    ${bl?`<h4>موانع الفهرسة</h4>${bl}`:''}
+    <h4>الصفحات والقرار</h4>${pages||'<div class="hint">مفيش صفحات في العينة.</div>'}
+    <h4>الـ56 بند</h4>${stageHtml}
+  </div>`;
+  el('#detail').scrollIntoView({behavior:'smooth',block:'start'});
+}
+function renderSpec(){
+  const g=SPEC.groups;
+  const block=(title,items)=>`<details class="stage" open><summary>${title}</summary>${items.map(it=>{
+    const t=thr(it);
+    return `<div class="item"><div class="t">${it.id} · ${it.title}${t!==null?` <span class="pill p-na">الحد: ${t}</span>`:''}</div>
+    <div class="ev">${it.definition||''}${it.measure?('<br>القياس: '+it.measure):''}${it.definition_ref?('<br>التعريف: '+it.definition_ref):''}</div>
+    ${it.fix?`<div class="fx"><b>الإصلاح:</b> ${it.fix.default||it.fix.blogger||''}</div>`:''}</div>`}).join('')}</details>`;
+  el('#spec').innerHTML=`<div class="detail"><div class="hint">الإصدار ${SPEC.schema_version} · آخر تحديث ${SPEC.updated_at} · المصدر الوحيد <code>${SPEC.source_of_truth}</code></div>
+  <h4>طريقة الحساب</h4><div class="hint">جاهزية جوجل = ناجح ÷ (ناجح + فاشل) × 100، وغير المقيس خارج المقام. ${SPEC.scoring.google.blocker_rule}<br>
+  overqualified = الصفحات اللي مفيش فيها بند فاشل ÷ الصفحات. ${SPEC.scoring.overqualified.variants.any_operator} هو المعيار الجديد.<br>
+  البوابة: ${SPEC.gate.criteria.join(' · ')} — ${SPEC.gate.criteria_note}</div>
+  <h4>الأمان (fail-open)</h4><div class="hint">${SPEC.gate.fail_open.rule} الحد الأقصى لعمر المخرج ${SPEC.gate.fail_open.max_output_age_hours} ساعة. ${SPEC.gate.noindex}</div>
+  ${block(g.google.title,g.google.items)}${block(g.overqualified.title,g.overqualified.items)}${block(g.page.title,g.page.items)}${block(g.credit.title,g.credit.items)}</div>`;
+}
+document.querySelectorAll('.tab').forEach(b=>b.onclick=()=>{
+  document.querySelectorAll('.tab').forEach(x=>x.classList.toggle('on',x===b));
+  el('#view-sites').classList.toggle('hide',b.dataset.v!=='sites');
+  el('#view-spec').classList.toggle('hide',b.dataset.v!=='spec');
+});
+el('#q').oninput=renderRows;
+(async()=>{
+  try{SPEC=await S('standards.json')}catch(e){el('#notice').innerHTML='<div class="err">مش لاقي <code>standards.json</code> جنب الصفحة.</div>';return}
+  try{RES=await S('results.json')}catch(e){
+    el('#notice').innerHTML='<div class="err">مفيش <code>results.json</code> لسه. شغّل: <code>python3 check.py --sites sites.txt --out standards/results.json</code> وبعدها اعمل refresh.</div>';
+    RES={sites:[]};
+  }
+  el('#meta').textContent='الإصدار '+SPEC.schema_version+' · مخرج الفاحص: '+(RES.generated_at||'—')+' · 56 بند + 12 overqualified';
+  renderCards();renderRows();renderSpec();
+  if(RES.sites.length){show(0);}
+})();
+</script></body></html>
