@@ -27,6 +27,8 @@
   .f{display:inline-block;margin:6px 6px 0 0;font-size:12.5px;color:var(--acc);text-decoration:none;
      border:1px solid var(--line);border-radius:8px;padding:3px 9px}
   .f:hover{border-color:var(--acc)}
+  .f.off{color:var(--mut);cursor:default}
+  .f.off:hover{border-color:var(--line)}
   .note{color:var(--mut);font-size:12.5px;margin-top:18px}
   .err{color:#ff9b9b}
 </style>
@@ -71,7 +73,7 @@ const esc = (s) => String(s ?? '').replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&l
         <h3>${esc(e.title)}</h3>
         <div class="m">${esc(e.at)} · ${esc(e.source)}</div>
         ${e.produced_ar?.length ? `<ul>${e.produced_ar.map(x => `<li>${esc(x)}</li>`).join('')}</ul>` : ''}
-        ${(e.files || []).map(f => f.url ? `<a class="f" href="${esc(f.url)}" target="_blank" rel="noopener">${esc(f.name || f.file)}</a>` : '').join('')}
+        ${(e.files || []).map(f => f.url ? `<a class="f" href="${esc(f.url)}" target="_blank" rel="noopener">${esc(f.name || f.file)}</a>` : (f.file || f.name ? `<span class="f off" title="الملف مش منشور على النت">${esc(f.name || f.file)}</span>` : '')).join('')}
       </div>`).join('');
     document.getElementById('note').textContent = feed.note_ar || '';
   } catch (err) {
