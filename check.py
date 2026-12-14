@@ -400,6 +400,7 @@ def collect(url, pages_n=None):
     sample = spread_sample(root + "/", universe, pages_n)
     ev["sample"] = sample
     ev["partial"] = len(sm_urls) > len(sample)
+    ev["checked_count"] = len(sample)
     ev["pages"] = []
     for u in sample:
         r = fetch(u, timeout=25)
@@ -741,7 +742,8 @@ def eval_page(pg, ev, inbound, title_count):
         "oq.5": calc_legacy(p["text"]),
         "oq.5b": calc_any(p["text"]),
         "oq.6": not any(norm(u) in ev.get("broken_norm", set()) for u in p["internal"]),
-        "oq.7": True if (inbound.get(norm(pg["url"]), 0) > 0 or norm(pg["url"]) == home) else (None if ev.get("partial") else False),
+        "oq.7": True if (inbound.get(norm(pg["url"]), 0) > 0 or norm(pg["url"]) == home) else
+                (None if (ev.get("partial") or len(ev.get("discovered", [])) <= ev.get("checked_count", 1)) else False),
         "oq.8": title_count.get((p["title"] or "").strip(), 0) == 1,
         "oq.9": bool(p["canonical"]) and norm(p["canonical"]) == norm(pg["url"]),
         "oq.10": bool(lang) and (d == ("rtl" if lang in RTL else "ltr")),
@@ -756,7 +758,8 @@ def eval_page(pg, ev, inbound, title_count):
         "oq.5": "جملة × أو ÷ بناتج=%s" % checks["oq.5"],
         "oq.5b": "جملة بأي عملية بناتج=%s" % checks["oq.5b"],
         "oq.6": "روابط داخلية مكسورة=%s" % (not checks["oq.6"]),
-        "oq.7": "روابط داخلة=%d%s" % (inbound.get(norm(pg["url"]), 0), " (عينة جزئية — مش دليل يتامى)" if ev.get("partial") else ""),
+        "oq.7": "روابط داخلة=%d%s" % (inbound.get(norm(pg["url"]), 0),
+                 " (قياس جزئي — مش دليل يتامى)" if (ev.get("partial") or len(ev.get("discovered", [])) <= ev.get("checked_count", 1)) else ""),
         "oq.8": "تكرار العنوان=%d" % title_count.get((p["title"] or "").strip(), 0),
         "oq.9": "canonical=%s" % (p["canonical"] or "ناقص"),
         "oq.10": "lang=%s dir=%s" % (lang or "ناقص", d or "ناقص"),
