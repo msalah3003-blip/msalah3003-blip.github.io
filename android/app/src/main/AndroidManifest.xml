@@ -9,7 +9,14 @@
   <uses-permission android:name="android.permission.POST_NOTIFICATIONS"/>
   <uses-permission android:name="android.permission.USE_BIOMETRIC"/>
   <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED"/>
-  <application android:label="One World" android:icon="@mipmap/ic_launcher"
+  <!-- 2.11.0 (point 2): the assistant bubble drawn over other apps. SYSTEM_ALERT_WINDOW is granted from
+       Settings, never by a runtime dialog; BubbleSetupActivity is the screen that opens that page. The
+       service that holds the bubble is a foreground service, and on Android 14 a foreground service
+       must declare its type, so specialUse is declared with a subtype that says what it is. -->
+  <uses-permission android:name="android.permission.SYSTEM_ALERT_WINDOW"/>
+  <uses-permission android:name="android.permission.FOREGROUND_SERVICE"/>
+  <uses-permission android:name="android.permission.FOREGROUND_SERVICE_SPECIAL_USE"/>
+  <application android:label="${appLabel}" android:icon="@mipmap/ic_launcher"
       android:usesCleartextTraffic="true" android:allowBackup="false"
       android:theme="@style/AppTheme">
     <activity android:name=".MainActivity" android:exported="true" android:launchMode="singleTask"
@@ -27,10 +34,29 @@
     <activity android:name=".ApprovalActivity" android:exported="false" android:windowSoftInputMode="adjustResize"/>
     <activity android:name=".BrowserActivity" android:exported="false"
         android:configChanges="orientation|screenSize|keyboardHidden" android:windowSoftInputMode="adjustResize"/>
-    <provider android:name=".CapProvider" android:authorities="com.empire.control.cap"
+    <!-- 2.11.0 (point 22): the app's own site browser. Every site link the screens open lands here,
+         in one WebView with the app's cookie jar, instead of in another app's browser. singleTask so a
+         second link reuses the same browser and its history. -->
+    <activity android:name=".SiteBrowserActivity" android:exported="false" android:launchMode="singleTask"
+        android:configChanges="orientation|screenSize|keyboardHidden" android:windowSoftInputMode="adjustResize"/>
+    <!-- 2.11.0 (point 2): the screen that asks for the overlay grant. It has its own launcher entry so
+         the way in does not depend on changing the app's own screens. -->
+    <activity android:name=".BubbleSetupActivity" android:exported="true"
+        android:label="فقاعة المساعد" android:icon="@mipmap/ic_launcher">
+      <intent-filter><action android:name="android.intent.action.MAIN"/>
+        <category android:name="android.intent.category.LAUNCHER"/></intent-filter>
+    </activity>
+    <provider android:name=".CapProvider" android:authorities="${applicationId}.cap"
         android:exported="false" android:grantUriPermissions="true"/>
-    <provider android:name=".ApkProvider" android:authorities="com.empire.control.apk"
+    <provider android:name=".ApkProvider" android:authorities="${applicationId}.apk"
         android:exported="false" android:grantUriPermissions="true"/>
+    <!-- 2.11.0 (point 2): the bubble lives in a foreground service, so it keeps working with the app
+         closed or in the background and Android does not kill it for being idle. -->
+    <service android:name=".BubbleService" android:exported="false"
+        android:foregroundServiceType="specialUse">
+      <property android:name="android.app.PROPERTY_SPECIAL_USE_FGS_SUBTYPE"
+          android:value="assistant_bubble_overlay"/>
+    </service>
     <service android:name="com.empire.control.Notifier$Job" android:permission="android.permission.BIND_JOB_SERVICE" android:exported="false"/>
   </application>
 </manifest>
