@@ -22,7 +22,7 @@ def write_summary(outdir, slug, s):
         "pages_checked": s.get("pages_checked"), "pages_discovered": s.get("pages_discovered"),
         "crawl": s.get("crawl", {}),
         "gate": {"articles": g.get("articles"), "index_pages": g.get("index_pages"),
-                 "by_type": g.get("by_type"), "service_pages": g.get("service_pages"), "eligible_pages": g.get("eligible_pages"),
+                 "by_type": g.get("by_type"), "service_pages": g.get("service_pages"),
                  "blocked_pages": g.get("blocked_pages")},
         "overqualified": s.get("overqualified", {}),
         "site_items": [{"id": it["id"], "title": it["title"], "status": it["status"], "evidence": it["evidence"]}
@@ -47,7 +47,7 @@ def entry_of(slug, s):
         "band": ((s.get("google") or {}).get("band") or {}).get("label"),
         "overqualified_pct": (s.get("overqualified") or {}).get("pct"),
         "articles": g.get("articles"), "index_pages": g.get("index_pages"),
-        "by_type": g.get("by_type"), "service_pages": g.get("service_pages"), "eligible_pages": g.get("eligible_pages"),
+        "by_type": g.get("by_type"), "service_pages": g.get("service_pages"),
         "not_yet_article": (g.get("not_yet_article") or {}).get("count"),
         "file": "results/%s.json" % slug,
     }
@@ -98,7 +98,7 @@ def main():
             "band": ((s.get("google") or {}).get("band") or {}).get("label"),
             "overqualified_pct": (s.get("overqualified") or {}).get("pct"),
             "articles": g.get("articles"), "index_pages": g.get("index_pages"),
-            "by_type": g.get("by_type"), "service_pages": g.get("service_pages"), "eligible_pages": g.get("eligible_pages"),
+            "by_type": g.get("by_type"), "service_pages": g.get("service_pages"),
             "not_yet_article": (g.get("not_yet_article") or {}).get("count"),
             "file": "results/%s.json" % slug,
         })
