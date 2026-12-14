@@ -28,6 +28,13 @@ jobs:
           git config user.name standards-bot
           git config user.email standards-bot@users.noreply.github.com
           mkdir -p results
+          if [ -n "$(git ls-files results | head -1)" ]; then
+            git rm -rq results
+            git commit -m "standards: clear stale results before a full run" || true
+            sync_clear() { git rebase --abort 2>/dev/null || true; git pull --rebase -X theirs --autostash origin main && git push; }
+            sync_clear || sync_clear || echo "clear push failed"
+          fi
+          mkdir -p results
           sync() { git rebase --abort 2>/dev/null || true; git pull --rebase -X theirs --autostash origin main || { git rebase --abort 2>/dev/null || true; return 1; }; git push; }
           i=0
           while IFS= read -r u; do
