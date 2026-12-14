@@ -1648,7 +1648,24 @@ const EA_OLD=async()=>{const d=await ctl('earnings');
   const chn=window._chn||{};try{const c=await ctl('channels');c.channels.forEach(x=>chn[x.channel.id]=x.channel.name||x.channel.code);window._chn=chn;window._chl=c.channels.map(x=>x.channel);}catch(e){}
   const pm={};T.forEach(t=>{(pm[t.platform]=pm[t.platform]||{})[t.currency]=((pm[t.platform]||{})[t.currency]||0)+t.amount;});
   const known=PLATS.map(p=>p[0]);
-  const bySite=[...PLATS.map(p=>[p[1],pm[p[0]]]),...Object.keys(pm).filter(k=>!known.includes(k)).map(k=>[k==='other'?'أخرى':k,pm[k]])].map(([k,o])=>`<div class="row" style="padding:6px 0"><span style="flex:1">${esc(k)}</span>${o?'<b>'+fmt(o)+'</b>':'<span class="mut">--</span>'}</div>`).join('');
+  /* 2.11.1 (order of 14 Dec): a figure without a reading date is not a figure. Four states are kept
+     apart and each one is named: a reading (with its date), a real zero, under review, and not measured.
+     `d.sources` is used when the server sends it; until then the review state comes from REVIEWING,
+     which records the project's own state and must move into the data once the server carries it. */
+  const REVIEWING=['adsense'];
+  const platState=(code,o)=>{const it=(d.items||[]).filter(x=>!x.voided&&x.platform_code===code);
+    if(it.length){const last=it.map(x=>String(x.period_end||x.month||'').slice(0,10)).sort().pop();
+      const zero=!o||Object.values(o).every(v=>Number(v)===0);
+      return {o:o,date:last,state:zero?'صفر حقيقي':'مقروء'};}
+    const src=((d.sources)||[]).find(x=>x.platform===code);
+    if(src&&src.state)return {o:null,date:src.last_read?String(src.last_read).slice(0,10):'',state:src.state};
+    if(REVIEWING.indexOf(code)>=0)return {o:null,date:'',state:'قيد المراجعة'};
+    return {o:null,date:'',state:'مش مقيس'};};
+  const bySite=[...PLATS.map(p=>[p[1],p[0]]),...Object.keys(pm).filter(k=>!known.includes(k)).map(k=>[k==='other'?'أخرى':k,k])]
+    .map(([k,code])=>{const st=platState(code,pm[code]);
+      const val=st.o?'<b>'+fmt(st.o)+'</b>':'<span class="mut">'+esc(st.state)+'</span>';
+      const dt=st.date?'<span class="mut" style="font-size:12px;margin-inline-end:8px">آخر قراءة '+esc(st.date)+'</span>':'';
+      return `<div class="row" style="padding:6px 0"><span style="flex:1">${esc(k)}</span>${dt}${val}</div>`;}).join('');
   let poAlert='',poSec='';
   try{const po=await ctl('payouts');window._po=po.platforms;
     const crossed=po.platforms.filter(x=>x.crossed);
@@ -1659,7 +1676,7 @@ const EA_OLD=async()=>{const d=await ctl('earnings');
   return `<div class="card mut">إدخالات يدوية فقط (المصدر: يدوي). لا تقديرات ولا تحويل بين العملات. أرباح يوتيوب التلقائية تحتاج تفعيل الربح وجامع بيانات التحليلات.</div>
   <div class="kpis">${kpir('dollar','c-ok','هذا الشهر',fmtp(sum(t=>t.month===nowM)))}${kpir('dollar','c-pri','الإجمالي',fmtp(sum(t=>true)))}</div>${poAlert}
   <button class="btn" style="width:100%;margin:8px 0" onclick="earnForm()">+ إضافة دخل</button>
-  <h2>حسب الموقع</h2><div class="card">${bySite}</div>${poSec}<h2>حسب القناة</h2><div class="card">${grp('c',t=>t.channel_id?(chn[t.channel_id]||'قناة #'+t.channel_id):'بدون قناة')}</div><h2>حسب الشهر</h2><div class="card">${grp('m',t=>t.month)}</div>
+  <h2>حسب الموقع</h2><div class="card">${bySite}<div class="mut" style="margin-top:8px;font-size:12px;line-height:1.9">الحالات: مقروء (ومعه تاريخ آخر قراءة) &middot; صفر حقيقي (المصدر قرأ وطلع صفر) &middot; قيد المراجعة &middot; مش مقيس (مفيش قراءة). مفيش رقم من غير تاريخ.</div></div>${poSec}<h2>حسب القناة</h2><div class="card">${grp('c',t=>t.channel_id?(chn[t.channel_id]||'قناة #'+t.channel_id):'بدون قناة')}</div><h2>حسب الشهر</h2><div class="card">${grp('m',t=>t.month)}</div>
   <h2>الإدخالات</h2>`+(d.items.map((x,i)=>`<div class="card" style="${x.voided?'opacity:.5':''}"><div class="row"><b style="flex:1">${money(x.amount,x.currency)}</b><span class="chip c-pri">${esc(x.platform_code)}</span></div><div class="mut">${esc(x.channel_name||'بدون قناة')} &middot; ${esc(String(x.period_start).slice(0,10))} إلى ${esc(String(x.period_end).slice(0,10))} &middot; ${esc(x.source)}</div>${x.note?'<div class="mut">'+esc(x.note)+'</div>':''}${x.voided?'<div class="chip c-bad" style="margin-top:6px">ملغى</div>':`<button class="btn ghost" style="width:100%;margin-top:8px;padding:6px" onclick="earnVoid(${x.id})">إلغاء الإدخال</button>`}</div>`).join('')||empty('dollar','لا إدخالات','<div class="mut">أضف أول إدخال يدويا.</div>'));};
 const platName=c=>{const p=PLATS.find(x=>x[0]===c);return p?p[1]:c;};
 function paySteps(p){const x=(window._po||[]).find(r=>r.platform===p);if(!x)return;const s=$('#sheet');s.innerHTML=`<div style="max-height:85vh;overflow:auto"><b style="font-size:17px">سحب الأرباح: ${esc(platName(p))}</b><div class="mut" style="margin:6px 0">${esc(x.route||'')}${x.threshold!=null?' · الحد '+esc(money(x.threshold,x.currency)):' · لا حد معلن'}</div><ol style="padding-inline-start:20px;line-height:2;margin:6px 0">${(x.steps||[]).map(st=>`<li>${esc(st)}</li>`).join('')}</ol>${x.note?`<div class="mut" style="line-height:1.9">${esc(x.note)}</div>`:''}${x.source?`<div class="mut" style="margin-top:8px;word-break:break-all;font-size:12px">المصدر (${esc(x.checked)}): ${esc(x.source)}</div>`:''}<div class="mut" style="margin-top:8px">السحب يتم فقط داخل نظام الدفع الرسمي للمنصة.</div><button class="btn" style="width:100%;margin-top:12px" onclick="$('#sheet').style.display='none'">إغلاق</button></div>`;s.style.display='flex';}
