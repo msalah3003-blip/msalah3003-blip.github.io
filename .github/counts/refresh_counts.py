@@ -311,14 +311,12 @@ def main():
     if check_only:
         return 1 if errors else 0
 
-    # sitemap.xml is rebuilt from the pages actually in the repo on every run.
-    # It runs before the counts are judged, so a broken count source never
-    # leaves the sitemap stale: a publish that adds a page still gets indexed.
-    try:
-        subprocess.run([sys.executable, os.path.join(".github", "gen_sitemap.py")], check=True, timeout=120)
-        subprocess.run(["git", "add", "sitemap.xml"], check=True, capture_output=True)
-    except Exception as e:
-        print("sitemap refresh failed: %s" % e, file=sys.stderr)
+    # sitemap.xml is NOT rebuilt here any more. gen_sitemap.py crawls the live
+    # site, and a crawl that is rate-limited part way through writes a short
+    # sitemap over the good one: on 2026-12-14 a run of this workflow cut
+    # sitemap.xml from 1,059 URLs to 186 (commit dc00185). The sitemap is owned
+    # by the SEO line now and built deliberately, never as a side effect of a
+    # counts refresh. See tools/build_sitemap.py for the guarded builder.
 
     if errors:
         print("not updating: something failed, so the pages stay exactly as they were", file=sys.stderr)
