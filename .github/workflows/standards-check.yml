@@ -8,6 +8,9 @@ on:
     - cron: '0 3 * * *'
 permissions:
   contents: write
+concurrency:
+  group: standards-check
+  cancel-in-progress: false
 jobs:
   check:
     runs-on: ubuntu-latest
@@ -16,7 +19,7 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
-      - name: cache fetched pages and link checks (makes reruns resume instead of restarting)
+      - name: cache fetched pages and link checks (reruns resume instead of restarting)
         uses: actions/cache@v4
         with:
           path: /tmp/check-cache
@@ -25,21 +28,36 @@ jobs:
             check-cache-
       - name: tests
         run: python3 test_check.py
-      - name: check all sites full (no sample, no discovery cap)
-        run: python3 check.py --sites sites.txt --pages 0 --out /tmp/results-full.json
-      - name: split per site
-        run: python3 split_results.py /tmp/results-full.json results
+      - name: measure each site and commit results as we go
+        run: |
+          set -u
+          git config user.name standards-bot
+          git config user.email standards-bot@users.noreply.github.com
+          mkdir -p results
+          i=0
+          while IFS= read -r u; do
+            [ -z "$u" ] && continue
+            case "$u" in \#*) continue;; esac
+            i=$((i+1))
+            echo "== $i $u"
+            python3 check.py --url "$u" --pages 0 --out /tmp/one.json || echo "check failed for $u"
+            if [ -s /tmp/one.json ]; then
+              python3 split_results.py /tmp/one.json results || true
+              git add results
+              if ! git diff --staged --quiet; then
+                git commit -m "standards: $u" || true
+                git pull --rebase --autostash origin main || true
+                git push || echo "push failed for $u (will retry next site)"
+              fi
+            fi
+          done < sites.txt
       - name: cross-site unique titles (oq.8 across all sites)
         run: python3 check.py --cross-titles results
       - name: rebuild index.json after cross-titles
         run: python3 split_results.py --reindex results
-      - name: commit results
+      - name: commit final index
         run: |
-          git config user.name standards-bot
-          git config user.email standards-bot@users.noreply.github.com
           git add results
-          git diff --staged --quiet || git commit -m "standards: full run $(date -u +%FT%TZ)"
+          git diff --staged --quiet || git commit -m "standards: index after cross-titles $(date -u +%FT%TZ)"
           git pull --rebase --autostash origin main || true
           git push || (git pull --rebase --autostash origin main && git push)
-
-# triggered manually via workflow_dispatch; re-registered 2026-12-14
