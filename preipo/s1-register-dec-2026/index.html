@@ -158,6 +158,33 @@
 <h2>How to read a row</h2>
 <p>The date is the filing date recorded by EDGAR. The form type tells you whether it is the first registration (S-1) or an amendment (S-1/A). The CIK is the company's permanent identifier at the SEC, and it is the field to search when a company renames itself. The link opens the document on sec.gov.</p>
 
+
+<h2>Where the count comes from, and what else measures it</h2>
+<p>The number on this page is not an estimate. It is a count returned by SEC EDGAR's full-text search for form types S-1 and S-1/A inside a fixed date window, and the register keeps the query and the window visible so anyone can reproduce it. That is the only defensible way to publish a figure like this: name the query, name the window, and let the reader re-run it.</p>
+<p>Other publishers count the same thing differently, and the gap matters. <a href="https://www.renaissancecapital.com/IPO-Center/Stats/Filings" rel="noopener" target="_blank">Renaissance Capital's IPO filings tracker</a> counts US IPO filings by year and reports the running total for the market it covers; its figure and this one will never match exactly, because the scopes differ: it counts US IPO registrations, while EDGAR counts every S-1 regardless of whether the company ever prices. <a href="https://www.ey.com/en_gl/insights/ipo/trends" rel="noopener" target="_blank">EY's global IPO trends</a> counts the other end of the pipeline — deals that actually listed and the capital they raised — which is why a healthy filing count and a quiet listing month can both be true at once.</p>
+<p>The listing venues publish their own view of the pipeline: <a href="https://www.nyse.com/ipo-center" rel="noopener" target="_blank">the NYSE IPO center</a> tracks companies moving toward listing on that exchange, which is a subset of everyone who filed. And <a href="https://www.finra.org/investors" rel="noopener" target="_blank">FINRA's investor education</a> covers the part the register cannot: what the underwriting process looks like from the investor's side, and what a broker is and is not allowed to tell you during an offering.</p>
+
+<h2>The arithmetic the register supports</h2>
+<p>A register is useful when the numbers in it can be turned into rates. The window here is 26 days, and the count is 118 filings, which is the number that actually describes the pace of the market rather than its size.</p>
+<div class="ex"><b>Our calculation:</b>
+<div class="step">118 filings ÷ 26 days = 4.5 filings per calendar day in the window.</div>
+<div class="step">The table lists the 25 most recent: 25 ÷ 118 = 21% of the window, which is why the register says it is a slice and not the whole set.</div>
+<div class="step">If the same pace held for a full quarter of 91 days: 4.5 × 91 = 410 filings.</div>
+<div class="res">The rule: a count describes a window, a rate describes a market. Publish the count, compute the rate, and never let one stand in for the other.</div>
+</div>
+
+<h2>What a filing count cannot tell you</h2>
+<p>A filing is an intention, not an event. Companies file S-1s and then withdraw them, postpone them for a year, or price far below the range in the document. So the count measures how many companies decided it was worth starting the paperwork — a real signal about sentiment, and a weak signal about what will actually trade.</p>
+<p>The second thing it cannot tell you is quality. One filing from a company with audited multi-year revenue and one from a shell with a story count the same in this table. That is exactly why this page refuses to rank them: the moment it adds a judgement column, it stops being a register and becomes an opinion with numbers attached.</p>
+
+<h2>Read next</h2>
+<ul>
+<li><a href="/preipo/">Pre-IPO</a> — the section index and every filing note.</li>
+<li><a href="/preipo/tender-price-vs-round-price/">Why a tender price and a round price differ</a> — the pricing question behind every filing.</li>
+<li><a href="/preipo/dxyz-explained/">Destiny Tech100 explained</a> — a listed way to hold private companies.</li>
+<li><a href="/ashum/order-types/">Market order vs limit order</a> — what happens after a company lists.</li>
+<li><a href="/">One World</a> — every site and channel.</li>
+</ul>
 <p class="src">Source: SEC EDGAR full-text search, forms S-1 and S-1/A, window 15 November 2026 to 11 December 2026, read on 11 December 2026. Query: <a href="https://efts.sec.gov/LATEST/search-index?q=&amp;forms=S-1&amp;dateRange=custom&amp;startdt=2026-11-15&amp;enddt=2026-12-11" rel="noopener">EDGAR search</a>.</p>
   </div>
 </article>
