@@ -147,7 +147,14 @@ function renderSpec(){
   overqualified = الصفحات اللي مفيش فيها بند فاشل ÷ الصفحات. ${SPEC.scoring.overqualified.variants.any_operator} هو المعيار الجديد.<br>
   البوابة: ${SPEC.gate.criteria.join(' · ')} — ${SPEC.gate.criteria_note}</div>
   <h4>الأمان (fail-open)</h4><div class="hint">${SPEC.gate.fail_open.rule} الحد الأقصى لعمر المخرج ${SPEC.gate.fail_open.max_output_age_hours} ساعة. ${SPEC.gate.noindex}</div>
-  ${block(g.google.title,g.google.items)}${block(g.overqualified.title,g.overqualified.items)}${block(g.page.title,g.page.items)}${block(g.credit.title,g.credit.items)}</div>`;
+  ${block(g.google.title,g.google.items)}${block(g.overqualified.title,g.overqualified.items)}${block(g.page.title,g.page.items)}${block(g.credit.title,g.credit.items)}${changeLog()}</div>`;
+}
+function changeLog(){
+  const cc=SPEC.change_control||{};const cl=(cc.changelog||[]).slice().reverse();
+  if(!cl.length) return '';
+  return `<h4>سجل تغييرات المعايير (${cl.length})</h4><div class="hint">${cc.rule||''}</div>`+cl.map(c=>
+    `<div class="item"><div class="t">${c.at||''} · ${c.by||''}${c.commit&&c.commit!=='pending'?` · <code>${c.commit}</code>`:''}</div>
+     <div class="ev"><b>اللي اتغير:</b> ${c.what||''}<br><b>السبب:</b> ${c.why||''}<br><b>التأثير:</b> ${c.impact||''}</div></div>`).join('');
 }
 document.querySelectorAll('.tab').forEach(b=>b.onclick=()=>{
   document.querySelectorAll('.tab').forEach(x=>x.classList.toggle('on',x===b));
