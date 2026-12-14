@@ -17,7 +17,7 @@ from urllib.request import Request, urlopen
 from urllib.error import HTTPError, URLError
 from html.parser import HTMLParser
 
-CHECKER_VERSION = "1.9.2"  # اطبعها بـ--version وتظهر في كل مخرج؛ لو رقمها قديم عندك يبقى نسختك قديمة
+CHECKER_VERSION = "1.9.3"  # اطبعها بـ--version وتظهر في كل مخرج؛ لو رقمها قديم عندك يبقى نسختك قديمة
 HERE = os.path.dirname(os.path.abspath(__file__))
 SPEC_PATH = os.path.join(HERE, "standards.json")
 UA = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Safari/537.36"
@@ -935,7 +935,10 @@ def eval_site(ev):
                 continue
             if re.search(pat_url, u, re.I):
                 return u, p, "الرابط"
-            head = ar_norm((p.get("title") or "") + " " + (p.get("h1") or ""))
+            _h1 = p.get("h1") or ""
+            if isinstance(_h1, (list, tuple)):
+                _h1 = " ".join(str(x) for x in _h1)
+            head = ar_norm((p.get("title") or "") + " " + _h1)
             for w in words:
                 if ar_norm(w) in head:
                     return u, p, "العنوان"
@@ -947,6 +950,9 @@ def eval_site(ev):
         ("6.3", r"privacy|/p/privacy|سياسة", ("خصوصية", "privacy"), "صفحة خصوصية"),
         ("6.4", r"terms|disclaimer|/p/terms|شروط", ("شروط", "إخلاء المسؤولية", "terms", "disclaimer"), "صفحة شروط"),
     ):
+        if ev.get("single_page"):
+            put(_iid, "not measured", "%s: بند على مستوى الموقع — قياس صفحة واحدة مش دليل" % _label)
+            continue
         hit = section(_pat, _words)
         if not hit:
             put(_iid, "fail", "%s: مش موجودة (لا بالرابط ولا بالعنوان)" % _label)
