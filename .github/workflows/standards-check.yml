@@ -19,6 +19,10 @@ jobs:
         run: python3 check.py --sites sites.txt --pages 0 --out /tmp/results-full.json
       - name: split per site
         run: python3 split_results.py /tmp/results-full.json results
+      - name: cross-site unique titles (oq.8 across all sites)
+        run: python3 check.py --cross-titles results
+      - name: rebuild index.json after cross-titles
+        run: python3 split_results.py --reindex results
       - name: commit results
         run: |
           git config user.name standards-bot
