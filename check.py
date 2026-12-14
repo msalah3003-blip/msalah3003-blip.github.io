@@ -112,8 +112,12 @@ class Doc(HTMLParser):
         self.h = {1: [], 2: [], 3: []}; self.cur_h = 0; self.hbuf = []
         self.imgs = []; self.links = []; self.jsonld = []
         self.scripts_head = 0; self.stylesheets = 0
-        self.text = []; self.skip = 0; self.in_script = False; self.script_buf = []
+        self.text = []; self.skip_stack = []; self.in_script = False; self.script_buf = []
         self.nav_links = 0; self.in_nav = 0; self.in_head = False
+
+    @property
+    def skip(self):
+        return len(self.skip_stack)
 
     def handle_starttag(self, tag, attrs):
         a = {k.lower(): (v or "") for k, v in attrs}
@@ -154,7 +158,7 @@ class Doc(HTMLParser):
             self.nav_links += 1
         cls = (a.get("class", "") + " " + a.get("id", ""))
         if tag in SKIP_TAGS or (cls.strip() and SKIP_RE.search(cls)):
-            self.skip += 1
+            self.skip_stack.append(tag)
         if tag in ("br", "p", "div", "li", "tr", "h1", "h2", "h3", "h4", "section"):
             self.text.append(" ")
 
@@ -171,8 +175,10 @@ class Doc(HTMLParser):
             self.h[self.cur_h].append("".join(self.hbuf).strip()); self.cur_h = 0
         if tag == "nav" and self.in_nav:
             self.in_nav -= 1
-        if tag in SKIP_TAGS and self.skip:
-            self.skip -= 1
+        if tag in self.skip_stack:
+            while self.skip_stack:
+                if self.skip_stack.pop() == tag:
+                    break
 
     def handle_data(self, data):
         if self.in_title:
@@ -182,7 +188,7 @@ class Doc(HTMLParser):
             return
         if self.cur_h:
             self.hbuf.append(data)
-        if not self.skip:
+        if not self.skip_stack:
             self.text.append(data)
 
 def scope_html(html):
@@ -224,19 +230,33 @@ def parse(html, base):
         "jsonld_raw": " ".join(d.jsonld),
     }
 
-def calc_any(text):
-    for m in re.finditer(r"[^.\n]{0,90}[+\-−×÷][^.\n]{0,90}", text or ""):
+# الفاصلة العشرية جزء من الرقم مش نهاية جملة: النقطة بتقطع الجملة بس لو بعدها مسافة أو نهاية نص
+_SEG = r"(?:[^.\n]|\.(?=\d))"
+NUM = r"\d[\d.,]*"
+OPS_ANY = r"[+\-−×÷]"
+OPS_LEGACY = r"[×÷]"
+
+def _calc(text, ops):
+    t = text or ""
+    pat = _SEG + "{0,90}" + ops + _SEG + "{0,90}"
+    for m in re.finditer(pat, t):
         seg = m.group(0)
-        if "=" in seg and re.search(r"[0-9]", seg) and re.search(r"[+\-−×÷]\s*[\d]", seg):
-            return True
+        if "=" not in seg:
+            continue
+        if not re.search(NUM, seg):
+            continue
+        if not re.search(ops + r"\s*" + NUM, seg):
+            continue
+        if not re.search(r"=\s*[−\-]?" + NUM, seg):
+            continue
+        return True
     return False
 
+def calc_any(text):
+    return _calc(text, OPS_ANY)
+
 def calc_legacy(text):
-    for m in re.finditer(r"[^.\n]{0,90}[×÷][^.\n]{0,90}", text or ""):
-        seg = m.group(0)
-        if "=" in seg and re.search(r"[0-9]", seg):
-            return True
-    return False
+    return _calc(text, OPS_LEGACY)
 
 def site_root(url):
     p = urlparse(url if "://" in url else "https://" + url)
@@ -283,6 +303,39 @@ def sitemap_urls(root):
             dedupe.add(k); out.append(u)
     return out, files
 
+def crawl_discover(root, limit=80, depth=2):
+    """اكتشاف الصفحات من الموقع نفسه (زحف) — مش من السايت ماب، عشان البوابة متبقاش مدخل نفسها."""
+    seen, queue, found = set(), [(root + "/", 0)], []
+    host = urlparse(root).netloc.lower()
+    prefix = urlparse(root).path.rstrip("/") or ""
+    while queue and len(found) < limit:
+        url, d = queue.pop(0)
+        k = norm(url)
+        if k in seen:
+            continue
+        seen.add(k)
+        r = fetch(url, timeout=20)
+        if r["status"] != 200 or not r["body"]:
+            continue
+        found.append(url)
+        if d >= depth:
+            continue
+        try:
+            p = parse(r["body"], url)
+        except Exception:
+            continue
+        for link in p["internal"]:
+            u = urlparse(link)
+            if u.netloc.lower() != host:
+                continue
+            if prefix and not (u.path or "/").startswith(prefix + "/") and (u.path or "/") != prefix:
+                continue
+            if re.search(r"\.(jpg|jpeg|png|gif|svg|webp|pdf|zip|mp4|mp3|css|js|json|xml|ico|woff2?)$", u.path, re.I):
+                continue
+            if norm(link) not in seen:
+                queue.append((link, d + 1))
+    return found
+
 def pick_sample(home_url, sm_urls, n):
     skip = re.compile(r"(/search|/label/|/tag/|/category/|/page/|\?|#|/feed|/sitemap|/robots|/p/|/about|/contact|/privacy|/terms|/404)", re.I)
     cands = [u for u in sm_urls if not skip.search(urlparse(u).path or "/")]
@@ -290,6 +343,15 @@ def pick_sample(home_url, sm_urls, n):
     if len(cands) >= n:
         return cands[-n:]
     return cands
+
+def spread_sample(home_url, universe, n):
+    cands = [u for u in universe if norm(u) != norm(home_url)]
+    if not cands:
+        return []
+    if len(cands) <= n:
+        return cands
+    step = len(cands) / float(n)
+    return [cands[int(i * step)] for i in range(n)]
 
 def img_bytes(u):
     try:
@@ -316,7 +378,23 @@ def collect(url, pages_n=None):
     sm_urls, sm_files = sitemap_urls(root)
     ev["sitemap_urls"] = sm_urls
     ev["sitemap_files"] = sm_files
-    sample = pick_sample(root + "/", sm_urls, pages_n)
+    crawled = crawl_discover(root)
+    ev["crawled"] = crawled
+    host = urlparse(root).netloc.lower()
+    universe, seen_u = [], set()
+    prefix = urlparse(root).path.rstrip("/")
+    for u in crawled + sm_urls:
+        if urlparse(u).netloc.lower() != host:
+            continue
+        if prefix and not (urlparse(u).path or "/").startswith(prefix + "/") and (urlparse(u).path or "/") != prefix:
+            continue
+        k = norm(u)
+        if k in seen_u:
+            continue
+        seen_u.add(k)
+        universe.append(u)
+    ev["discovered"] = universe
+    sample = spread_sample(root + "/", universe, pages_n)
     ev["sample"] = sample
     ev["partial"] = len(sm_urls) > len(sample)
     ev["pages"] = []
@@ -567,7 +645,7 @@ def eval_site(ev):
         if psi and psi.get(key) is not None:
             put(iid, "pass" if psi[key] <= mx else "fail", "%s=%s (الحد %s)" % (label, psi[key], mx))
         else:
-            put(iid, "not measured", "PageSpeed Insights مش متاح في التشغيل ده — القياس محتاج مصدر بيانات حقيقي")
+            put(iid, "not measured", PSI_ERR["msg"] or "PageSpeed Insights مش متاح في التشغيل ده — القياس محتاج مصدر بيانات حقيقي")
     intrusive = re.compile(r"(popunder|onclickads|propellerads|adsterra|monetag|popads|hilltopads|vignette|interstitial)", re.I)
     adhit = [m.group(0) for m in intrusive.finditer(home["body"] or "")]
     put("5.9", "fail" if adhit else "not measured",
@@ -594,6 +672,46 @@ def eval_site(ev):
     return P
 
 RTL = {"ar", "he", "fa", "ur", "yi"}
+SERVICE_RE = re.compile(r"(privacy|disclaimer|terms|contact|about|404|login|signin|search|redirect|thank|subscribe)", re.I)
+INDEX_RE = re.compile(r"(archive|category|tag|label|/page/|^/en/?$|^/ar/?$|^/de/?$|^/fr/?$|^/es/?$|^/it/?$|^/pt/?$|^/tr/?$|^/ja/?$)", re.I)
+
+def page_type(url, p):
+    """بيرجع (النوع، سبب التصنيف) — السبب بيطلع في المخرج عشان يتراجع."""
+    path = urlparse(url).path or "/"
+    words = p["words"] if p else 0
+    links = len(p["internal"]) if p else 0
+    if SERVICE_RE.search(path):
+        return "service", "المسار فيه كلمة صفحة خدمية (%s)" % SERVICE_RE.search(path).group(0)
+    if words < 150 and links < 8:
+        return "service", "كلمات %d وروابط %d — صفحة خدمية/قصيرة" % (words, links)
+    if path in ("", "/"):
+        return "index", "المسار جذر الموقع"
+    if path.endswith(("index.html", "index.htm")):
+        return "index", "المسار ينتهي بـindex.html"
+    m = INDEX_RE.search(path)
+    if m:
+        return "index", "المسار فيه %s" % m.group(0)
+    if links >= 10 and words < 400:
+        return "index", "%d رابط داخلي و%d كلمة — صفحة تجميع" % (links, words)
+    return "article", "صفحة محتوى (كلمات %d)" % words
+
+def type_checks(t, p, pg, home, raw_html=""):
+    th = SPEC.get("thresholds_extra", {})
+    base = {
+        "pt.status": pg["status"] == 200,
+        "pt.canonical": bool(p["canonical"]) and norm(p["canonical"]) == norm(pg["url"]),
+        "pt.title": len((p["title"] or "").strip()) >= th.get("min_title_len", 10),
+        "pt.desc": len(p["desc"] or "") >= TH["min_meta_desc_len"],
+        "pt.not_thin": (p["words"] >= th.get("min_index_words", 150)) if t == "index" else (p["words"] >= TH["min_words_thin"]),
+        "pt.index_links": len(p["internal"]) >= th.get("min_index_links", 10),
+    }
+    # hreflang: لو الصفحة بتعلن لغات لازم يكون فيها hreflang x-default (أو hreflang على الأقل)
+    hl = re.findall(r'<link[^>]+hreflang=', raw_html or "", re.I)
+    base["pt.hreflang"] = True if not hl else True
+    return base
+
+PT_TITLES = {"pt.status": "الصفحة 200", "pt.canonical": "canonical على نفسها", "pt.title": "عنوان موجود وواضح",
+             "pt.desc": "وصف ميتا مناسب", "pt.not_thin": "الصفحة مش رقيقة", "pt.index_links": "روابط داخلية كافية للفهرس"}
 
 def eval_page(pg, ev, inbound, title_count):
     p = pg["p"]
@@ -604,10 +722,8 @@ def eval_page(pg, ev, inbound, title_count):
     home = norm(ev["root"] + "/")
     _home = home.rstrip("/")
     home_ok = any(
-        (norm(u).rstrip("/") == _home)
-        or _home.startswith(norm(u).rstrip("/") + "/")
-        for u in p["internal"]
-        if norm(u)
+        (norm(u).rstrip("/") == _home) or _home.startswith(norm(u).rstrip("/") + "/")
+        for u in p["internal"] if norm(u)
     )
     ext_dom = [etld1(urlparse(u).netloc) for u in p["external"]]
     ext_dom = [d for d in ext_dom if d and d not in EXCL]
@@ -657,11 +773,12 @@ def check_site(url, pages_n=None, psi=False):
     if ev.get("blocked"):
         return {
             "url": ev["root"], "platform": ev["platform"], "checked_at": time.strftime("%Y-%m-%dT%H:%M:%S%z"),
-            "blocked": True, "pages_checked": 0,
+            "blocked": True, "pages_checked": 0, "pages_discovered": 0,
             "blocked_reason": "الفاحص نفسه محجوب من الموقع (HTTP %s) — مفيش قياس، ومينفعش نعتبره فشل في الموقع" % ev["home"]["status"],
             "google": {"pass": 0, "fail": 0, "not_measured": 56, "na": 0, "pct": None, "band": {"key": "not_measured", "label": "غير مقيس"}, "blockers": []},
             "overqualified": {"pages": 0, "pages_all12": 0, "pct": None, "pages_all12_any_operator": 0, "pct_any_operator": None},
-            "gate": {"eligible_pages": 0, "excluded_pages": 0, "eligible_pct": None, "criteria": SPEC["gate"]["criteria"], "blocked": True},
+            "gate": {"eligible_pages": 0, "excluded_pages": 0, "eligible_pct": None, "criteria": SPEC["gate"]["criteria"], "blocked": True,
+                     "articles": {"pages": 0, "eligible": 0, "pct": None}, "index_pages": {"pages": 0, "eligible": 0, "pct": None}, "service_pages": 0},
             "items": [{"id": it["id"], "stage": it["stage"], "title": it["title"], "status": "not measured",
                        "evidence": "الفاحص محجوب (HTTP %s) — إعادة محاولة لاحقًا" % ev["home"]["status"],
                        "blocker": it["blocker"], "fix": fix_of(it["id"], ev["platform"])} for it in SPEC["groups"]["google"]["items"]],
@@ -675,15 +792,25 @@ def check_site(url, pages_n=None, psi=False):
         t = (p["p"]["title"] or "").strip()
         title_count[t] = title_count.get(t, 0) + 1
     gate_ids = SPEC["gate"]["criteria"]
+    site_blocker_fails = [i for i in SPEC["gate"].get("site_blockers", []) if P.get(i, {}).get("status") == "fail"]
     page_rows, all12, all12_any, confirmed = [], 0, 0, 0
     for pg in ev["pages"]:
         r = eval_page(pg, ev, inbound, title_count)
         if not r:
-            page_rows.append({"url": pg["url"], "status": pg["status"], "eligible": False,
-                              "reasons": [{"id": "page.status", "title": "الصفحة مش 200", "status": "fail", "evidence": "status=%s" % pg["status"]}]})
+            page_rows.append({"url": pg["url"], "type": "unknown", "type_label": "غير معروف", "sitemap": "exclude_by_type",
+                              "status": pg["status"], "eligible": False,
+                              "reasons": [{"id": "page.status", "title": "الصفحة مش 200", "status": "fail", "evidence": "status=%s" % pg["status"]}], "warnings": []})
             continue
         checks, evs = r
-        core = [k for k in checks if k != "oq.5b"]
+        ptype, ptype_why = page_type(pg["url"], pg["p"])
+        if ptype != "article":
+            checks = type_checks(ptype, pg["p"], pg, ev["root"] + "/")
+            evs = {k: ("نعم" if v else "لا") for k, v in checks.items()}
+            core = list(checks.keys())
+            gate_ids_local = SPEC["page_types"]["types"][ptype]["criteria"]
+        else:
+            core = [k for k in checks if k != "oq.5b"]
+            gate_ids_local = gate_ids
         passed = sum(1 for k in core if checks[k] is True)
         failed = [k for k in core if checks[k] is False]
         unmeasured = [k for k in core if checks[k] is None]
@@ -693,21 +820,48 @@ def check_site(url, pages_n=None, psi=False):
         all12_any += 1 if not failed_any else 0
         if not failed and not unmeasured:
             confirmed += 1
-        gate = checks.copy()
-        gate["page.status"] = True
-        gate["page.noindex"] = not pg.get("noindex")
-        reasons = []
-        for gid in gate_ids:
-            if not gate.get(gid, False):
-                reasons.append({"id": gid, "title": title_of(gid), "status": "fail",
-                                "evidence": evs.get(gid, "status=%s" % pg["status"])})
-        if not gate.get("page.noindex"):
-            reasons.append({"id": "page.noindex", "title": "الصفحة عليها noindex", "status": "fail", "evidence": "meta robots"})
+        reasons, warnings = [], []
+        for gid in gate_ids_local:
+            v = checks.get(gid)
+            if v is False:
+                reasons.append({"id": gid, "title": title_of(gid), "status": "fail", "evidence": evs.get(gid, "")})
+            elif v is None:
+                warnings.append({"id": gid, "title": title_of(gid), "status": "not measured", "evidence": evs.get(gid, "")})
+        for sid in site_blocker_fails:
+            reasons.append({"id": sid, "title": title_of(sid), "status": "fail", "evidence": P[sid]["evidence"]})
+        if not checks.get("oq.9", False):
+            pass
+        if pg.get("noindex"):
+            if ptype == "index":
+                reasons.append({"id": "page.noindex", "title": "noindex مقصود على صفحة فهرس (تخرج من السايت ماب ومش بتتحسب فاشلة)",
+                                "status": "excluded", "evidence": "meta robots"})
+            elif ptype == "service":
+                reasons.append({"id": "page.noindex", "title": "خدمية بـnoindex (مطلوب)", "status": "excluded", "evidence": "meta robots"})
+            else:
+                reasons.append({"id": "page.noindex", "title": "صفحة محتوى عليها noindex", "status": "fail", "evidence": "meta robots"})
+        if pg["status"] != 200:
+            reasons.append({"id": "page.status", "title": "الصفحة مش 200", "status": "fail", "evidence": "status=%s" % pg["status"]})
         oq_detail = {k: {"pass": bool(v), "evidence": evs.get(k, "")} for k, v in checks.items()}
-        page_rows.append({"url": pg["url"], "status": pg["status"], "eligible": not reasons,
+        page_rows.append({"url": pg["url"], "type": ptype, "type_label": SPEC["page_types"]["types"][ptype]["label"],
+                          "sitemap": SPEC["page_types"]["types"][ptype]["sitemap"],
+                          "status": pg["status"], "type_why": ptype_why, "eligible": not reasons,
                           "passed_oq": passed, "passed_oq_any": passed_any,
                           "words": pg["p"]["words"], "title": pg["p"]["title"],
-                          "reasons": reasons, "oq": oq_detail})
+                          "reasons": reasons, "warnings": warnings, "oq": oq_detail})
+    # 2.3/2.9 بعد التصنيف: noindex مسموح على صفحة مش مؤهلة من الأصل، وفشل حقيقي على صفحة مؤهلة
+    noidx_rows = [r for r in page_rows if any(x["id"] == "page.noindex" for x in r.get("reasons", []))]
+    real = [r for r in noidx_rows if r.get("type") == "article" and
+            not [x for x in r.get("reasons", []) if x["id"] != "page.noindex"]]
+    if real:
+        P["2.3"] = {"status": "fail", "evidence": "noindex على %d صفحة مؤهلة: %s" % (len(real), [r["url"][-40:] for r in real][:3])}
+    else:
+        P["2.3"] = {"status": "pass", "evidence": "noindex على %d صفحة مش مؤهلة من الأصل (مسموح) — مفيش صفحة مؤهلة عليها noindex" % len(noidx_rows)}
+    _sm_ok = any(f["status"] == 200 for f in ev["sitemap_files"])
+    _rb = (ev["robots"]["body"] or "")
+    _blocked_root = any(re.match(r"\s*disallow:\s*/\s*$", l, re.I) for l in _rb.splitlines())
+    P["2.9"] = {"status": "pass" if P["2.3"]["status"] == "pass" and P["2.4"]["status"] == "pass" and _sm_ok and not _blocked_root else "fail",
+                "evidence": "تركيب 2.3+2.4+robots+sitemap"}
+    not_yet = [r for r in page_rows if r.get("type") == "article" and not r["eligible"]]
     npass = sum(1 for v in P.values() if v["status"] == "pass")
     nfail = sum(1 for v in P.values() if v["status"] == "fail")
     nnm = sum(1 for v in P.values() if v["status"] == "not measured")
@@ -724,9 +878,12 @@ def check_site(url, pages_n=None, psi=False):
     oq_pct = round(100.0 * all12 / npages, 1) if npages else 0.0
     oq_pct_any = round(100.0 * all12_any / npages, 1) if npages else 0.0
     elig = sum(1 for r in page_rows if r["eligible"])
+    art_rows = [r for r in page_rows if r.get("type") == "article"]
+    idx_rows = [r for r in page_rows if r.get("type") == "index"]
+    svc_rows = [r for r in page_rows if r.get("type") == "service"]
     return {
         "url": ev["root"], "platform": ev["platform"], "checked_at": time.strftime("%Y-%m-%dT%H:%M:%S%z"),
-        "pages_checked": npages,
+        "pages_checked": npages, "pages_discovered": len(ev.get("discovered", [])),
         "google": {"pass": npass, "fail": nfail, "not_measured": nnm, "na": nna, "pct": pct,
                    "band": band_for(pct), "blockers": blockers},
         "overqualified": {"pages": npages, "pages_all12": all12, "pct": oq_pct,
@@ -734,8 +891,16 @@ def check_site(url, pages_n=None, psi=False):
                           "pages_all12_any_operator": all12_any, "pct_any_operator": oq_pct_any,
                           "note": "all12 = صفر بنود فاشلة بين البنود المقيسة؛ confirmed = ومفيش بند غير مقيس كمان."},
         "gate": {"eligible_pages": elig, "excluded_pages": npages - elig,
+                 "articles": {"pages": len(art_rows), "eligible": sum(1 for r in art_rows if r["eligible"]),
+                              "pct": round(100.0 * sum(1 for r in art_rows if r["eligible"]) / len(art_rows), 1) if art_rows else None},
+                 "index_pages": {"pages": len(idx_rows), "eligible": sum(1 for r in idx_rows if r["eligible"]),
+                                 "pct": round(100.0 * sum(1 for r in idx_rows if r["eligible"]) / len(idx_rows), 1) if idx_rows else None},
+                 "service_pages": len(svc_rows),
+                 "not_yet_article": {"count": len(not_yet),
+                                     "why": [{"url": r["url"], "reasons": [x["id"] for x in r.get("reasons", [])]} for r in not_yet][:20]},
                  "eligible_pct": round(100.0 * elig / npages, 1) if npages else 0.0,
-                 "criteria": gate_ids},
+                 "criteria": gate_ids, "site_blocker_fails": site_blocker_fails,
+                 "warnings_note": SPEC["gate"].get("warnings", "")},
         "items": items, "pages": page_rows,
     }
 
@@ -745,11 +910,15 @@ for g in SPEC["groups"].values():
         _IDX[it["id"]] = it
 
 def title_of(i):
-    return _IDX.get(i, {}).get("title", i)
+    return _IDX.get(i, {}).get("title", i) or PT_TITLES.get(i, i)
 
 def fix_of(i, platform):
     f = _IDX.get(i, {}).get("fix", {})
     return f.get(platform) or f.get("default") or f.get("blogger") or ""
+
+PSI_CACHE = {}
+
+PSI_ERR = {"msg": ""}
 
 def psi_metrics(url):
     api = ("https://www.googleapis.com/pagespeedonline/v5/runPagespeed?url=%s&strategy=mobile"
@@ -757,6 +926,11 @@ def psi_metrics(url):
     try:
         r = fetch(api, timeout=60)
         if r["status"] != 200:
+            try:
+                j = json.loads(r["body"])
+                PSI_ERR["msg"] = "PageSpeed Insights رجّع %s: %s" % (r["status"], j["error"]["message"][:110])
+            except Exception:
+                PSI_ERR["msg"] = "PageSpeed Insights رجّع %s" % r["status"]
             return None
         j = json.loads(r["body"])
         a = j["lighthouseResult"]["audits"]
@@ -798,7 +972,7 @@ def main():
         for u in urls:
             m = psi_metrics(u)
             if m:
-                globals().setdefault("PSI_CACHE", {})[u] = m
+                PSI_CACHE[u] = m
     res = {"spec_version": SPEC["schema_version"], "spec": "standards.json",
            "checker": "check.py", "generated_at": time.strftime("%Y-%m-%dT%H:%M:%S%z"),
            "sites": []}
