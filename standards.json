@@ -1160,7 +1160,7 @@
  ],
  "page_types": {
   "purpose": "المعيار الصح يتطبّق على نوعه: المقال بمعيار المقال، الفهرس بمعيار الفهرس، الخدمية تخرج من السايت ماب بالنوع مش بالفشل.",
-  "detect_rule": "قاعدة عامة واحدة على أي موقع (مفيش exclude_patterns): خدمية لو المسار فيه privacy|disclaimer|terms|contact|about|404|login|search|redirect أو (كلمات<150 وروابط<8) · فهرس لو المسار / أو ينتهي index.html أو (روابط داخلية≥10 وكلمات<400) أو archive|category|tag|label · غير كده مقال. · تحويل (redirect) لو الصفحة فيها meta refresh أو canonical على صفحة تانية · خطأ (service) لو المسار 404/not-found/error. · الإعلان: <meta name=page-type> يغلب التخمين. سياسة (policy) لو المسار فيه privacy|disclaimer|terms|disclosure|affiliate.",
+  "detect_rule": "قاعدة عامة واحدة على أي موقع (مفيش exclude_patterns): خدمية لو المسار فيه privacy|disclaimer|terms|contact|about|404|login|search|redirect أو (كلمات<150 وروابط<8) · فهرس لو المسار / أو ينتهي index.html أو (روابط داخلية≥10 وكلمات<400) أو archive|category|tag|label · غير كده مقال. · تحويل (redirect) لو الصفحة فيها meta refresh أو canonical على صفحة تانية · خطأ (service) لو المسار 404/not-found/error. · الإعلان: <meta name=page-type> يغلب التخمين. سياسة (policy) لو المسار فيه privacy|disclaimer|terms|disclosure|affiliate. · الإفصاح (disclosure|affiliate) = policy بتغطية كاملة؛ privacy|terms|disclaimer|about = info (تقني بس). بلوجر: قواعد url_rules.",
   "types": {
    "article": {
     "label": "مقال",
@@ -1263,7 +1263,7 @@
      "pt.pol_quality"
     ],
     "sitemap": "include_if_pass",
-    "note": "تغطية إلزامية للنقاط الست. مفيش حد كلمات. pass/fail على الوجود، والجودة not_measured (مراجعة بشرية)."
+    "note": "تغطية إلزامية للنقاط الست، على صفحات الإفصاح (disclosure/affiliate) أو المعلنة policy بالـmeta. مفيش حد كلمات. pass/fail على الوجود، والجودة not_measured (مراجعة بشرية)."
    },
    "product": {
     "label": "منتج",
@@ -1271,7 +1271,6 @@
      "oq.2",
      "oq.3",
      "oq.4",
-     "oq.5b",
      "oq.6",
      "oq.7",
      "oq.8",
@@ -1281,7 +1280,20 @@
      "oq.12"
     ],
     "sitemap": "include_if_pass",
-    "note": "زي المقال بلا شرط 1200 كلمة (oq.1). oq.5 (جملة الحساب) = not_measured بقرار Main 21:35: صفحة المنتج بتوصف مش بتحل مسألة. أثره: صفحة منتج مش هتطلع pass كامل، هتتحسب not_measured لحد مراجعة بشرية."
+    "note": "زي المقال من غير oq.1 (1200 كلمة) وoq.5 (جملة الحساب): الاتنين مشالين من المقام خالص (مش not_measured). باقي البنود pass/fail عادي، وصفحة منتج كويسة تقدر تبقى pass. (قرار Main 21:47)"
+   },
+   "info": {
+    "label": "صفحة معلومات",
+    "criteria": [
+     "pt.status",
+     "pt.canonical",
+     "pt.title",
+     "pt.desc",
+     "pt.hreflang",
+     "oq.6"
+    ],
+    "sitemap": "include_if_pass",
+    "note": "privacy/terms/disclaimer/about: بتتقاس تقنيًا بس (200، canonical، عنوان، وصف، روابط)، من غير تغطية ولا حد كلمات. (قرار Main 21:47)"
    }
   },
   "noindex_rule": {
@@ -1390,7 +1402,42 @@
   "policy_coverage_langs": [
    "ar",
    "en"
-  ]
+  ],
+  "url_rules": {
+   "note": "قواعد تصنيف من الـURL لبلوجر بس (النطاقات blogspot). الـmeta المعلن بيغلبها. معمولة عشان منلمسش قوالب بلوجر.",
+   "blogger": [
+    {
+     "pattern": "^/\\d{4}/\\d{2}/[^/]+\\.html$",
+     "type": "article"
+    },
+    {
+     "pattern": "^/p/[^/]+\\.html$",
+     "type": "hub",
+     "by_name": [
+      {
+       "name": "disclosure|affiliate",
+       "type": "policy"
+      },
+      {
+       "name": "privacy|terms|disclaimer|about",
+       "type": "info"
+      }
+     ]
+    },
+    {
+     "pattern": "^/search(/label/.*)?/?$",
+     "type": "category"
+    },
+    {
+     "pattern": "^/\\d{4}(/\\d{2})?/?$",
+     "type": "category"
+    },
+    {
+     "pattern": "^/?$",
+     "type": "hub"
+    }
+   ]
+  }
  },
  "change_control": {
   "rule": "أي تعديل على standards.json أو على بوابات القبول بياخد موافقة المنسق قبل الدفع، وبيتكتب هنا وفي standards.html وفي الـPDF بالتاريخ والسبب.",
@@ -1468,6 +1515,14 @@
     "what": "أنواع صفحات جديدة: category/hub/policy/product بمعيار لكل نوع، وإعلان <meta name=page-type>، وتحذير تعارض النوع. النتيجة بتتقسم بالنوع (pass/fail/not_measured منفصلين). check.py 1.10.0. + oq.6 وoq.12 بقوا بيتقاسوا فعلًا على صفحات الفهرس بعد ما كانوا غير مقيسين. + thresholds_extra كانت متقروءة من مكان غلط فكانت القيم الافتراضية بتتطبق؛ اتصلّحت. + تغطية policy بتتقاس بالكلمات المفتاحية عربي/إنجليزي بس؛ صفحة بلغة تانية = not_measured مش fail (policy_coverage_langs).",
     "why": "طلب Main (موافقة 21:33): صفحات الفئة والإفصاح كانت بتتقاس بحد 1200 كلمة.",
     "impact": "أرقام الفهرس ممكن تتغير. صفحة سياسة معلنة بتتقاس بالتغطية بدل الاستبعاد. الأرقام قبل 1.10.0 مش قابلة للمقارنة المباشرة. أثر على الأرقام القديمة: (1) oq.6 وoq.12 على صفحات الفهرس كانوا غير مقيسين فبتتغير أرقام الفهرس. (2) thresholds_extra (min_title_len=10، min_index_words=150، min_index_links=10) كانت بتتقرأ من مكان غلط فكانت القيم الافتراضية في الكود بتتطبق؛ دلوقتي بتتقرأ من standards.json. أي رقم قيل لمحمد قبل 1.10.0 اتقاس بقواعد مختلفة. (3) product: oq.1 مستبعد وoq.5 not_measured."
+   },
+   {
+    "at": "2026-12-14T22:05+02:00",
+    "commit": "pending",
+    "by": "task agent (standards system)",
+    "what": "تصحيحات Main 21:47: (1) التغطية الست لصفحات disclosure/affiliate بس، وprivacy/terms/disclaimer/about نوع جديد info بيتقاس تقنيًا بس. (2) product: oq.1 وoq.5 مشالين من المقام خالص بدل not_measured. (3) قواعد URL لبلوجر (url_rules.blogger) بدل meta في القوالب؛ الـmeta بيغلب. check.py 1.10.1.",
+    "why": "قرار Main: صفحة منتج لازم تقدر تعدّي، وprivacy مش المفروض تغطي العمولة، وتعديل 19 قالب بلوجر مخاطرة.",
+    "impact": "صفحات privacy/terms اللي كانت policy fail بتتحول لـinfo. صفحات بلوجر بتتصنّف من الـURL فبتتحرك من article/index heuristic لأنواعها: الرئيسية hub، الأرشيف/label category، /p/ صفحات hub أو info أو policy. أرقام 1.10.0 وقبلها مش قابلة للمقارنة."
    }
   ]
  },
