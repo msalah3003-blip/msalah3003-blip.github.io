@@ -1314,7 +1314,7 @@ VIEWS.pb=async()=>{const all=await loadAllPubs();window._U=[];window._chById=win
 /* 2.6.23: طلبات المساعد. الدرجة الأولى فقط: القراءة والصياغة.
    الإرسال والمال والحذف والنشر وتغيير أي حساب تُرفض هنا، على الجهاز، قبل أن يخرج الطلب، بسبب مكتوب.
    الطلب نفسه يخرج عبر تيليجرام، والرد يجيء هناك. سجل محلي كامل، وحالة تُقرأ من ملف منشور بالمعرّف فقط. */
-const REQ_FILE='appdata/data/requests-8b1f2c6d9e4a7053.json';
+const REQ_FILE='https://msalah3003-blip.github.io/empire-app/data/requests-8b1f2c6d9e4a7053.json';
 const REQ_CAP=40;
 const REQ_ST={sent:['c-warn','أُرسل، بلا رد بعد'],done:['c-ok','تم'],failed:['c-bad','تعذر'],refused:['c-bad','مرفوض'],noanswer:['c-warn','بلا رد']};
 const REQ_CAT={send:'إرسال',money:'مال',delete:'حذف',publish:'نشر',account:'حساب'};
@@ -1329,7 +1329,7 @@ const reqSave=a=>{try{localStorage.reqs=JSON.stringify(a.slice(0,REQ_CAP));}catc
 const reqNew=()=>'rq'+Date.now().toString(36)+Math.random().toString(36).slice(2,6);
 const reqDeny=t=>{for(const d of REQ_DENY){if(d.re.test(t))return d;}return null;};
 const reqSync=async()=>{let f=null;
-  try{if(window.Android&&Android.pub)f=await pubGet(REQ_FILE+'?t='+Date.now());}catch(e){f=null;}
+  try{if(window.Android&&Android.pub){const rr=await pubOnce(REQ_FILE+'?t='+Date.now(),4000);f=(rr&&rr.ok)?rr.data:null;}}catch(e){f=null;}
   if(!f||!Array.isArray(f.requests))return false;
   const a=reqAll();let ch=false;
   f.requests.forEach(o=>{const r=a.find(x=>x.id===String(o.id||''));if(!r||!o.st||!REQ_ST[o.st]||r.st===o.st)return;
@@ -2856,7 +2856,7 @@ function bundledFor(url){const m=String(url||'').match(/\/([a-z0-9-]+)\.json(?:\
 function pubOnce(url,ms){
   const bd=bundledFor(url);
   if(bd)return Promise.resolve({ok:true,status:200,data:bd,body:'',why:'',bundled:true});
-  if(/msalah3003-blip\.github\.io|oneworld|workers\.dev|files\.instinct\.com/.test(String(url||'')))
+  if(/msalah3003-blip\.github\.io|oneworld|workers\.dev|files\.instinct\.com/.test(String(url||'')) && String(url||'').split('?')[0]!==REQ_FILE)
     return Promise.resolve({ok:false,status:0,data:null,body:'',why:'not-bundled'});
   return new Promise(res=>{const id=++_id;let done=false;const fin=o=>{if(done)return;done=true;delete _w[id];clearTimeout(to);res(o);};const to=setTimeout(()=>fin({ok:false,status:0,why:'timeout'}),ms||9000);_w[id]=(st,tx)=>{let d=null,ok=false;if(st>=200&&st<300){try{d=JSON.parse(tx);ok=true;}catch(e){}}fin({ok:ok,status:st,data:d,body:String(tx||'').slice(0,140),why:ok?'':(st>=200&&st<300?'bad-json':'http')});};try{Android.pub(id,url);}catch(e){fin({ok:false,status:0,why:'call-failed'});}});}
 const pubBust=u=>u+(u.indexOf('?')>=0?'&':'?')+'_r='+Date.now();
