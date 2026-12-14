@@ -306,12 +306,18 @@ def sitemap_urls(root):
             dedupe.add(k); out.append(u)
     return out, files
 
-def crawl_discover(root, limit=80, depth=2):
+def crawl_discover(root, limit=None, depth=3, budget_s=180):
     """اكتشاف الصفحات من الموقع نفسه (زحف) — مش من السايت ماب، عشان البوابة متبقاش مدخل نفسها."""
+    import time as _t
+    t0 = _t.time()
     seen, queue, found = set(), [(root + "/", 0)], []
+    cut = False
     host = urlparse(root).netloc.lower()
     prefix = urlparse(root).path.rstrip("/") or ""
-    while queue and len(found) < limit:
+    while queue and (limit is None or len(found) < limit):
+        if _t.time() - t0 > budget_s:
+            cut = True
+            break
         url, d = queue.pop(0)
         k = norm(url)
         if k in seen:
@@ -337,6 +343,7 @@ def crawl_discover(root, limit=80, depth=2):
                 continue
             if norm(link) not in seen:
                 queue.append((link, d + 1))
+    crawl_discover.last = {"found": len(found), "cut": cut, "seconds": round(_t.time() - t0, 1), "budget_s": budget_s, "depth": depth}
     return found
 
 def pick_sample(home_url, sm_urls, n):
@@ -386,6 +393,7 @@ def collect(url, pages_n=None):
     ev["sitemap_files"] = sm_files
     crawled = crawl_discover(root)
     ev["crawled"] = crawled
+    ev["crawl_meta"] = getattr(crawl_discover, "last", {})
     host = urlparse(root).netloc.lower()
     universe, seen_u = [], set()
     prefix = urlparse(root).path.rstrip("/")
@@ -896,6 +904,7 @@ def check_site(url, pages_n=None, psi=False):
     return {
         "url": ev["root"], "platform": ev["platform"], "checked_at": time.strftime("%Y-%m-%dT%H:%M:%S%z"),
         "pages_checked": npages, "pages_discovered": len(ev.get("discovered", [])),
+        "crawl": ev.get("crawl_meta", {}),
         "google": {"pass": npass, "fail": nfail, "not_measured": nnm, "na": nna, "pct": pct,
                    "band": band_for(pct), "blockers": blockers},
         "overqualified": {"pages": npages, "pages_all12": all12, "pct": oq_pct,
