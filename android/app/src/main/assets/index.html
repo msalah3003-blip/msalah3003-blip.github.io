@@ -1662,13 +1662,25 @@ const EA_OLD=async()=>{const d=await ctl('earnings');let _feed=null;try{_feed=aw
     let label=(src&&src.state)?String(src.state):'';
     if(!label&&it.length){const zero=!o||Object.values(o).every(v=>Number(v)===0);label=zero?'صفر حقيقي':'مقروء';}
     return {o:it.length?o:null,date:date,label:label};};
-  const bySite=[...PLATS.map(p=>[p[1],p[0]]),...Object.keys(pm).filter(k=>!known.includes(k)).map(k=>[k==='other'?'أخرى':k,k])]
+  const bySiteOld=[...PLATS.map(p=>[p[1],p[0]]),...Object.keys(pm).filter(k=>!known.includes(k)).map(k=>[k==='other'?'أخرى':k,k])]
     .map(([k,code])=>{const st=platState(code,pm[code]);
       const dt=st.date?'<span class="mut" style="font-size:12px;margin-inline-end:8px">آخر قراءة '+esc(st.date)+'</span>':'';
       const val=st.o?'<b>'+fmt(st.o)+'</b>'
         :(st.label?'<span class="mut">'+esc(st.label)+'</span>'
         :(st.date?'':'<span class="mut">مفيش قراءة</span>'));
       return `<div class="row" style="padding:6px 0"><span style="flex:1">${esc(k)}</span>${dt}${val}</div>`;}).join('');
+  /* 2.11.5: the published feed's sources[] is the single display source when it is there.
+     One row per platform, with its own balance, currency, state and last-read date. A null
+     balance is «مفيش قراءة», never a zero. Currencies are shown as they arrive, never summed. */
+  const bySite=(_feed&&Array.isArray(_feed.sources)&&_feed.sources.length)
+    ?_feed.sources.map(function(s){
+      const dt=s.last_read?('<span class="mut" style="font-size:12px;margin-inline-end:8px">آخر قراءة '+esc(String(s.last_read).slice(0,10))+'</span>'):'';
+      const bal=(s.balance==null)?'<span class="mut">مفيش قراءة</span>'
+        :('<bdi dir="ltr" style="font-weight:700">'+esc(String(s.balance))+' '+esc(String(s.currency||''))+'</bdi>');
+      const st=s.state?('<span class="mut" style="margin-inline-start:8px">'+esc(String(s.state))+'</span>'):'';
+      return `<div class="row" style="padding:6px 0"><span style="flex:1">${esc(String(s.platform))}</span>${dt}${bal}${st}</div>`;
+    }).join('')
+    :bySiteOld;
   let poAlert='',poSec='';
   try{const po=await ctl('payouts');window._po=po.platforms;
     const crossed=po.platforms.filter(x=>x.crossed);
@@ -2276,13 +2288,13 @@ const EA_FILE='حساب الأرباح الخاص';
 const EA_FEED='appdata/data/earnings-415645e604afb7e40e1dbc609bf154bf.json';
 /* 2.11.4: the published copy of the earnings feed, read over the network. The bundled copy is a
    fallback that carries its own date; it is never presented as current. */
-const EA_FEED_LIVE='https://msalah3003-blip.github.io/empire-app/data/earnings-415645e604afb7e40e1dbc609bf154bf.json';
+const EA_FEED_LIVE='https://msalah3003-blip.github.io/empire-app/data/earnings.json';
 const pubOnceLive=async(url,ms)=>{try{const c=new AbortController();const t=setTimeout(function(){c.abort();},ms);
   const res=await fetch(url,{signal:c.signal,cache:'no-store'});clearTimeout(t);
   if(!res.ok)throw new Error('HTTP '+res.status);
   const data=await res.json();
   return {ok:true,status:res.status,data:data,body:'',why:''};}
-  catch(e){const bd=bundledFor(url);
+  catch(e){const bd=bundledFor(EA_FEED);
     if(bd)return {ok:true,status:200,data:bd,body:'',why:'',bundled:true,stale:true};
     return {ok:false,status:0,data:null,body:'',why:String((e&&e.message)||e)};}};
 const eaPub=async()=>{
