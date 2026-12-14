@@ -2261,7 +2261,8 @@ function eaFileView(a){
   const _ord=_amt.concat(accts.filter(x=>_amt.indexOf(x)<0));
   h+=_ord.map(x=>{/* 2.11.11: the state comes from the feed's sources[] only. No translation table in the app:
      an unknown or missing state says «حالة غير معروفة», never «لم تُقرأ». */
-    const _src=(_srcs||[]).filter(z=>z.platform===x.platform)[0];
+    const _srcs2=((typeof _srcs!=='undefined'&&_srcs)||(_feed&&_feed.sources)||[]);
+    const _src=_srcs2.filter(z=>z.platform===x.platform)[0];
     const st=(_src&&_src.state)?['c-pri',String(_src.state)]:['c-warn','حالة غير معروفة'];
     const read=x.read_at||x.readAt||x.pulledAt||null;
     const has=x.amount!=null&&x.amount!==''&&read;
