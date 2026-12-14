@@ -94,7 +94,14 @@ def main():
                 # budget is spent on a page that cannot be indexed.
                 noindex = bool(s == 200 and re.search(
                     r'<meta[^>]+name=["\']robots["\'][^>]*content=["\'][^"\']*noindex', h, re.I))
-                known[canon(u)] = {"status": s, "noindex": noindex,
+                # A page whose canonical points at a different URL is a
+                # duplicate of that page: list the canonical target, not this one.
+                cm = re.search(r'<link[^>]+rel=["\']canonical["\'][^>]*href=["\']([^"\']+)', h, re.I)
+                selfcanon = True
+                if cm:
+                    target = urllib.parse.urljoin(u, cm.group(1))
+                    selfcanon = target.rstrip('/') == canon(u).rstrip('/')
+                known[canon(u)] = {"status": s, "noindex": noindex, "selfcanon": selfcanon,
                                    "links": re.findall(r'href="([^"]+)"', h) if s == 200 else []}
         discovered = set()
         for u, v in known.items():
@@ -107,7 +114,7 @@ def main():
             break
 
     live = [u for u, v in known.items()
-            if v["status"] == 200 and not v.get("noindex")
+            if v["status"] == 200 and not v.get("noindex") and v.get("selfcanon", True)
             and not ASSET_RE.search(u) and not EXCLUDE_RE.search(u)]
     with concurrent.futures.ThreadPoolExecutor(max_workers=12) as ex:
         lastmod = dict(ex.map(head_lastmod, live))
@@ -125,6 +132,7 @@ def main():
     print(f"in sitemap:    {len(rows)}")
     print(f"excluded:      {sum(1 for u in known if EXCLUDE_RE.search(u))}")
     print(f"noindex:       {sum(1 for v in known.values() if v.get('noindex'))}")
+    print(f"dup-canonical: {sum(1 for v in known.values() if v.get('selfcanon') is False)}")
     print(f"dead (non-200):{len(dead)}")
     for u in dead[:20]:
         print("  dead:", u)
