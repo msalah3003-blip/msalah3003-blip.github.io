@@ -17,7 +17,7 @@ from urllib.request import Request, urlopen
 from urllib.error import HTTPError, URLError
 from html.parser import HTMLParser
 
-CHECKER_VERSION = "1.9.0"  # اطبعها بـ--version وتظهر في كل مخرج؛ لو رقمها قديم عندك يبقى نسختك قديمة
+CHECKER_VERSION = "1.9.1"  # اطبعها بـ--version وتظهر في كل مخرج؛ لو رقمها قديم عندك يبقى نسختك قديمة
 HERE = os.path.dirname(os.path.abspath(__file__))
 SPEC_PATH = os.path.join(HERE, "standards.json")
 UA = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Safari/537.36"
@@ -184,7 +184,7 @@ class Doc(HTMLParser):
     def __init__(self):
         super().__init__(convert_charrefs=True)
         self.title = ""; self.in_title = False
-        self.desc = ""; self.robots = ""; self.canonical = ""; self.viewport = ""
+        self.desc = ""; self.robots = ""; self.canonical = ""; self.viewport = ""; self.refresh = ""
         self.h = {1: [], 2: [], 3: []}; self.cur_h = 0; self.hbuf = []
         self.imgs = []; self.links = []; self.jsonld = []
         self.scripts_head = 0; self.stylesheets = 0
@@ -202,6 +202,8 @@ class Doc(HTMLParser):
         if tag == "title":
             self.in_title = True
         if tag == "meta":
+            if (a.get("http-equiv") or "").lower() == "refresh":
+                self.refresh = a.get("content", "")
             n = (a.get("name") or a.get("property") or "").lower()
             if n == "description":
                 self.desc = a.get("content", "")
@@ -299,7 +301,7 @@ def parse(html, base):
         jsonld_types += re.findall(r'"@type"\s*:\s*"([^"]+)"', blob)
     return {
         "title": re.sub(r"\s+", " ", d.title).strip(), "desc": d.desc.strip(),
-        "robots": d.robots, "canonical": d.canonical, "viewport": d.viewport,
+        "robots": d.robots, "canonical": d.canonical, "viewport": d.viewport, "refresh": d.refresh,
         "h1": d.h[1], "h2": d.h[2], "h3": d.h[3],
         "imgs": d.imgs, "internal": internal, "external": external,
         "domains": sorted(set(doms)), "n_external_links": len(doms),
@@ -949,11 +951,18 @@ RTL = {"ar", "he", "fa", "ur", "yi"}
 SERVICE_RE = re.compile(r"(privacy|disclaimer|terms|contact|about|404|login|signin|search|redirect|thank|subscribe)", re.I)
 INDEX_RE = re.compile(r"(archive|category|tag|label|/page/|^/en/?$|^/ar/?$|^/de/?$|^/fr/?$|^/es/?$|^/it/?$|^/pt/?$|^/tr/?$|^/ja/?$)", re.I)
 
-def page_type(url, p):
+def page_type(url, p, pg=None):
     """بيرجع (النوع، سبب التصنيف) — السبب بيطلع في المخرج عشان يتراجع."""
     path = urlparse(url).path or "/"
     words = p["words"] if p else 0
     links = len(p["internal"]) if p else 0
+    if re.search(r"/(404|not-found|notfound|error)(\.html?)?/?$", path, re.I):
+        return "service", "المسار صفحة خطأ (%s)" % path[-30:]
+    if p and (p.get("refresh") or "").strip():
+        return "redirect", "الصفحة فيها meta refresh (%s)" % p["refresh"][:40]
+    can = (pg or {}).get("canonical") or (p or {}).get("canonical") or ""
+    if can and norm(can) != norm(url):
+        return "redirect", "canonical بيشاور على صفحة تانية (%s)" % can[-45:]
     if SERVICE_RE.search(path):
         return "service", "المسار فيه كلمة صفحة خدمية (%s)" % SERVICE_RE.search(path).group(0)
     if words < 150 and links < 8:
@@ -1088,7 +1097,17 @@ def check_site(url, pages_n=None, psi=False):
                               "reasons": [{"id": "page.status", "title": "الصفحة مش 200", "status": "fail", "evidence": "status=%s" % pg["status"]}], "warnings": []})
             continue
         checks, evs = r
-        ptype, ptype_why = page_type(pg["url"], pg["p"])
+        ptype, ptype_why = page_type(pg["url"], pg["p"], pg)
+        if ptype in ("redirect", "service"):
+            page_rows.append({"url": pg["url"], "type": ptype,
+                              "type_label": SPEC["page_types"]["types"].get(ptype, {}).get("label", ptype),
+                              "sitemap": "exclude_by_type", "status": pg["status"], "type_why": ptype_why,
+                              "eligible": False, "reasons": [], "passed_oq": 0, "passed_oq_any": 0,
+                              "title": pg["p"]["title"],
+                              "warnings": [{"id": "page.type_excluded", "status": "excluded",
+                                            "title": "مستبعدة بسبب النوع (%s) — مش فاشلة ومش في مقام المقالات" % ptype,
+                                            "evidence": ptype_why}]})
+            continue
         if ptype != "article":
             checks = type_checks(ptype, pg["p"], pg, ev["root"] + "/")
             evs = {k: ("نعم" if v else "لا") for k, v in checks.items()}
