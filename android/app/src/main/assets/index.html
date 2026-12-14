@@ -1654,6 +1654,7 @@ const EA_OLD=async()=>{const d=await ctl('earnings');let _feed=null;try{_feed=aw
      If the feed has no state for a platform, the row says the reading date and nothing else -
      no guessed state, no hardcoded list. A figure still needs its date to be shown at all. */
   const _srcs=(d.sources)||(_feed&&_feed.sources)||[];
+  window.__eaSrcs=_srcs;
   const platState=(code,o)=>{const it=(d.items||[]).filter(x=>!x.voided&&x.platform_code===code);
     const facct=(_feed&&_feed.accounts)?_feed.accounts.filter(a=>a.platform===code).sort((a,b)=>String(b.read_at||'').localeCompare(String(a.read_at||'')))[0]:null;
     let date=it.length?it.map(x=>String(x.period_end||x.month||'').slice(0,10)).sort().pop():'';
@@ -2261,7 +2262,7 @@ function eaFileView(a){
   const _ord=_amt.concat(accts.filter(x=>_amt.indexOf(x)<0));
   h+=_ord.map(x=>{/* 2.11.11: the state comes from the feed's sources[] only. No translation table in the app:
      an unknown or missing state says «حالة غير معروفة», never «لم تُقرأ». */
-    const _srcs2=((typeof _srcs!=='undefined'&&_srcs)||(_feed&&_feed.sources)||[]);
+    const _srcs2=(window.__eaSrcs||[]);
     const _src=_srcs2.filter(z=>z.platform===x.platform)[0];
     const st=(_src&&_src.state)?['c-pri',String(_src.state)]:['c-warn','حالة غير معروفة'];
     const read=x.read_at||x.readAt||x.pulledAt||null;
