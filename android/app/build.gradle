@@ -2,9 +2,22 @@ plugins { id 'com.android.application' }
 android {
   namespace 'com.empire.control'
   compileSdk 34
-  defaultConfig { applicationId 'com.empire.control'; minSdk 24; targetSdk 34; versionCode 456; versionName "2.10.59" }
+  defaultConfig { applicationId 'com.empire.control'; minSdk 24; targetSdk 34; versionCode 456; versionName "2.10.59"
+    /* 2.11.0: the app's label. The release build keeps "One World"; a test build says what it is. */
+    manifestPlaceholders = [appLabel: "One World"] }
   signingConfigs { rel { storeFile file(System.getenv('KS_FILE') ?: 'none.jks'); storePassword System.getenv('KS_PASS'); keyAlias 'empire'; keyPassword System.getenv('KS_PASS') } }
-  buildTypes { release { minifyEnabled false; signingConfig signingConfigs.rel } }
+  buildTypes {
+    release { minifyEnabled false; signingConfig signingConfigs.rel }
+    /* 2.11.0: a test build that can sit BESIDE the installed app instead of replacing it. The installed
+       app is signed with the release keystore, which stays on the build machine, so a debug build with
+       the same applicationId could never install over it - and replacing it would take his vault and
+       his sessions with it. The .dev suffix gives the test build its own package and its own data. */
+    debug {
+      applicationIdSuffix '.dev'
+      versionNameSuffix '-dev'
+      manifestPlaceholders = [appLabel: "One World تجربة"]
+    }
+  }
   compileOptions { sourceCompatibility JavaVersion.VERSION_17; targetCompatibility JavaVersion.VERSION_17 }
 }
 
