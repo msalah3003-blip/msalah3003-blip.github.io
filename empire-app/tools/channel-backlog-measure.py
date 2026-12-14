@@ -44,7 +44,15 @@ CHANNELS = {
 }
 
 
+try:  # بره GitHub Actions (تشغيل محلي) كل شبكة عبر netgate. جو الـrunner netgate مش موجود.
+    import netgate  # type: ignore
+except Exception:
+    netgate = None
+
+
 def fetch(url, tries=3, timeout=30):
+    if netgate is not None:
+        return netgate.get(url, timeout=timeout, headers={"User-Agent": "Mozilla/5.0 (compatible; backlog-measure)"})
     last = None
     for i in range(tries):
         try:
