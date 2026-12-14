@@ -27,7 +27,7 @@ SPEC = json.load(open(SPEC_PATH, encoding="utf-8"))
 TH = SPEC["thresholds"]
 WIKI = tuple(SPEC["sources"]["wiki_family"])
 EXCL = set(SPEC["sources"]["excluded_from_source_count"])
-TWO_PART = ("co.uk","com.eg","co.jp","com.br","com.au","co.in","com.tr","co.za","com.sa","com.ua","co.nz","com.mx","com.ar","co.kr","com.cn","or.jp","ne.jp","go.jp","ac.jp","gov.uk","org.uk","net.au","com.sg","com.my","com.ph","co.id","com.de","com.fr")
+TWO_PART = ("gov.eg","com.eg","org.eg","edu.eg","gov.sa","gov.ae","gov.qa","gov.kw","gov.bh","gov.om","gov.jo","gov.ma","gov.dz","gov.tn","gov.ly","gov.iq","gov.lb","gov.ng","gov.pk","gov.my","gov.sg","gov.hk","gov.tw","gov.au","gov.in","gov.br","gov.za","gov.tr","gov.mx","gov.ar","co.uk","com.eg","co.jp","com.br","com.au","co.in","com.tr","co.za","com.sa","com.ua","co.nz","com.mx","com.ar","co.kr","com.cn","or.jp","ne.jp","go.jp","ac.jp","gov.uk","org.uk","net.au","com.sg","com.my","com.ph","co.id","com.de","com.fr")
 CTX = ssl.create_default_context()
 
 def etld1(host):
@@ -56,7 +56,12 @@ def norm(u):
     h = p.netloc.lower()
     if h.startswith("www."):
         h = h[4:]
-    return (h + p.path.rstrip("/")) or h
+    path = p.path
+    for suf in ("/index.html", "/index.htm", "/INDEX.HTML"):
+        if path.endswith(suf):
+            path = path[: -len("index.html")] if suf != "/index.htm" else path[: -len("index.htm")]
+            break
+    return (h + path.rstrip("/")) or h
 
 def fetch(url, ua=UA, timeout=25, follow=True):
     out = {"url": url, "status": 0, "final_url": url, "headers": {}, "body": "", "chain": [], "error": ""}
@@ -597,7 +602,13 @@ def eval_page(pg, ev, inbound, title_count):
     doms = p["domains"]
     nonwiki = [d for d in doms if not is_wiki(d)]
     home = norm(ev["root"] + "/")
-    home_ok = any(norm(u).rstrip("/") == home.rstrip("/") for u in p["internal"])
+    _home = home.rstrip("/")
+    home_ok = any(
+        (norm(u).rstrip("/") == _home)
+        or _home.startswith(norm(u).rstrip("/") + "/")
+        for u in p["internal"]
+        if norm(u)
+    )
     ext_dom = [etld1(urlparse(u).netloc) for u in p["external"]]
     ext_dom = [d for d in ext_dom if d and d not in EXCL]
     alt_ok = any(len((i["alt"] or "").strip()) >= TH["min_alt_len"] and (i["alt"] or "").strip().lower() not in GENERIC_ALT for i in p["imgs"])
