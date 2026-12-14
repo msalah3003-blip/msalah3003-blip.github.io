@@ -1,1 +1,2793 @@
-{"url":"https://msalah3003-blip.github.io/brands","platform":"github","checked_at":"2026-12-14T22:44:29+0000","checker_version":"1.10.3","pages_checked":23,"pages_discovered":24,"crawl":{"found":24,"cut":false,"seconds":7.3,"budget_s":90,"depth":3},"google":{"pass":31,"fail":18,"not_measured":6,"na":1,"pct":63.3,"band":{"min":60,"key":"needs_fixes","label":"محتاج إصلاحات"},"blockers":[{"id":"2.8","title":"كل صفحة أساسية تستخدم Canonical صحيح","evidence":"canonical مختلف: ['https://msalah3003-blip.github.io/brands/ -> https://msalah3003-blip.github.io/brands/ar/']","fix":"GitHub: تأكد إن canonical فيه المسار الكامل والامتداد الصح (.html)."}]},"overqualified":{"pages":3,"scope":"مقالات بس (type=article)","pages_all12":0,"pct":0.0,"pages_all12_confirmed":0,"pages_all12_any_operator":0,"pct_any_operator":0.0,"note":"all12 = صفر بنود فاشلة بين البنود المقيسة؛ confirmed = ومفيش بند غير مقيس كمان."},"gate":{"merged_number":"مفيش رقم مدمج بالقصد: النتيجة مفصولة بالنوع في by_type","articles":{"pages":3,"eligible":0,"pct":0.0},"index_pages":{"pages":10,"eligible":0,"pct":0.0},"service_pages":4,"by_type":{"index":{"pages":10,"pass":0,"fail":10,"not_measured":0,"unclassified":0,"type_conflicts":0,"note":"pass + fail + not_measured = الصفحات المقيسة؛ not_measured مش pass: الرقم ناقص لحد المراجعة."},"info":{"pages":6,"pass":0,"fail":6,"not_measured":0,"unclassified":0,"type_conflicts":0,"note":"pass + fail + not_measured = الصفحات المقيسة؛ not_measured مش pass: الرقم ناقص لحد المراجعة."},"service":{"pages":4,"pass":0,"fail":0,"not_measured":0,"unclassified":0,"type_conflicts":0,"note":"مستبعد بالنوع"},"article":{"pages":3,"pass":0,"fail":3,"not_measured":0,"unclassified":3,"type_conflicts":0,"note":"pass + fail + not_measured = الصفحات المقيسة؛ not_measured مش pass: الرقم ناقص لحد المراجعة."}},"blocked_pages":0,"not_yet_article":{"count":3,"why":[{"url":"https://msalah3003-blip.github.io/brands/ar/b/science/","reasons":["oq.1","oq.2","oq.4","oq.5b","oq.12"]},{"url":"https://msalah3003-blip.github.io/brands/ar/v/19/","reasons":["oq.1","oq.2","oq.3","oq.4","oq.5b","oq.12"]},{"url":"https://msalah3003-blip.github.io/brands/ar/v/14/","reasons":["oq.2","oq.3","oq.4","oq.5b","oq.12"]}]},"criteria":["oq.1","oq.2","oq.3","oq.4","oq.5b","oq.6","oq.7","oq.8","oq.9","oq.10","oq.11","oq.12"],"site_blocker_fails":[],"warnings_note":"أي بند غير مقيس بيظهر كتحذير ومش بيأهل الصفحة تلقائيًا — الأهلية بتتحسب على المقيس بس، والباقي بيظهر في الشاشة."},"items":[{"id":"1.1","stage":1,"title":"الموقع يعمل دون أخطاء","status":"pass","evidence":"الرئيسية 200 · الصفحات [200, 200, 200, 200, 200, 200, 200, 200, 200, 200, 200, 200, 200, 200, 200, 200, 200, 200, 200, 200, 200, 200, 200]","blocker":true,"fix":"GitHub: Actions ← آخر نشر Pages، وشوف لو الـdeploy فشل. المشروع لازم يطلع index.html من الفرع المنشور."},{"id":"1.2","stage":1,"title":"HTTPS وشهادة SSL سليمة","status":"pass","evidence":"https status=200 error=none","blocker":true,"fix":"GitHub: Settings ← Pages ← Enforce HTTPS، واستنى إصدار الشهادة."},{"id":"1.3","stage":1,"title":"إصدار أساسي موحد للدومين","status":"pass","evidence":"www.msalah3003-blip.github.io status=0 final=https://www.msalah3003-blip.github.io/","blocker":false,"fix":"GitHub: الدومين على github.io بس، مفيش نسخة www، فالبند مقبول تلقائيًا."},{"id":"1.4","stage":1,"title":"روابط HTTP تحول إلى HTTPS","status":"pass","evidence":"http -> 200 https://msalah3003-blip.github.io/brands/","blocker":true,"fix":"GitHub: Enforce HTTPS مفعّل في Settings ← Pages."},{"id":"1.5","stage":1,"title":"لا توجد حلقات تحويل","status":"pass","evidence":"سلسلة التحويل: [0]","blocker":false,"fix":"GitHub: شيل أي redirect rule في _redirects أو في Cloudflare بترجع لنفس المسار."},{"id":"1.6","stage":1,"title":"السيرفر مستقر بلا أخطاء 5xx","status":"pass","evidence":"5xx=0 من 24 طلب","blocker":false,"fix":"GitHub: أخطاء 5xx من Pages؛ أعد النشر وشوف حالة Pages."},{"id":"1.7","stage":1,"title":"الصفحات المهمة تعيد 200","status":"pass","evidence":"الرئيسية 200 · الصفحات [200, 200, 200, 200, 200, 200, 200, 200, 200, 200, 200, 200, 200, 200, 200, 200, 200, 200, 200, 200, 200, 200, 200] · sitemap ok","blocker":true,"fix":"GitHub: تأكد إن index.html موجود في جذر المشروع وإن sitemap.xml متولّد ومرفوع."},{"id":"1.8","stage":1,"title":"لا صفحات أساسية تتطلب تسجيل دخول","status":"pass","evidence":"401/403=[]","blocker":true,"fix":"GitHub: المشروع عام (Public) وPages منشور للعامة، مش Private."},{"id":"2.1","stage":2,"title":"robots.txt موجود أو إعداداته صحيحة","status":"pass","evidence":"robots.txt 200 · 85 بايت","blocker":false,"fix":"GitHub: ضيف robots.txt في الجذر فيه Sitemap: وأي Allow مطلوب."},{"id":"2.2","stage":2,"title":"Robots.txt لا يمنع الصفحات المهمة","status":"pass","evidence":"Disallow=لا شيء","blocker":true,"fix":"GitHub: راجع robots.txt وشيل أي Disallow على / أو على مجلد المقالات."},{"id":"2.3","stage":2,"title":"لا يوجد Meta Noindex غير مقصود","status":"pass","evidence":"noindex على 0 صفحة مش مؤهلة من الأصل (مسموح) — مفيش صفحة مؤهلة عليها noindex","blocker":true,"fix":"GitHub: شيل <meta name=robots content=noindex> من القالب أو من الصفحة."},{"id":"2.4","stage":2,"title":"لا يوجد X-Robots-Tag مانع","status":"pass","evidence":"X-Robots-Tag noindex=0","blocker":true,"fix":"GitHub: شيل أي ترويسة X-Robots-Tag من Cloudflare أو من إعدادات المستودع."},{"id":"2.5","stage":2,"title":"Googlebot يصل إلى المحتوى الأساسي","status":"pass","evidence":"Googlebot status=200 bytes=3226 من 3226","blocker":true,"fix":"GitHub: مفيش حجب؛ لو فيه Cloudflare challenge على المسار شيله للزوار العاديين."},{"id":"2.6","stage":2,"title":"المحتوى الأساسي يظهر لمحرك البحث","status":"not measured","evidence":"كلمات HTML الخام=85 (لو الصفحة SPA يبقى محتاج تنفيذ JS)","blocker":true,"fix":"GitHub: لو الصفحة SPA، أضف prerender أو HTML ثابت للمحتوى الأساسي."},{"id":"2.7","stage":2,"title":"لا توجد أخطاء Canonical","status":"pass","evidence":"ناقص=لا · هوست مختلف=لا","blocker":true,"fix":"GitHub: ضيف <link rel=canonical> في head لكل صفحة يشاور على نفسها."},{"id":"2.8","stage":2,"title":"كل صفحة أساسية تستخدم Canonical صحيح","status":"fail","evidence":"canonical مختلف: ['https://msalah3003-blip.github.io/brands/ -> https://msalah3003-blip.github.io/brands/ar/']","blocker":true,"fix":"GitHub: تأكد إن canonical فيه المسار الكامل والامتداد الصح (.html)."},{"id":"2.9","stage":2,"title":"لا صفحات مهمة محجوبة بإعدادات المنصة","status":"pass","evidence":"تركيب 2.3+2.4+robots+sitemap","blocker":true,"fix":"GitHub: راجع إعدادات Pages وrobots والترويسات مرة واحدة."},{"id":"3.1","stage":3,"title":"يوجد Sitemap صحيح","status":"pass","evidence":"ملفات [200] · روابط 24","blocker":false,"fix":"GitHub: ولّد sitemap.xml فيه كل صفحات المحتوى وحطه في الجذر."},{"id":"3.2","stage":3,"title":"Sitemap يحتوي على الصفحات الأساسية فقط","status":"pass","evidence":"روابط غير محتوى=لا · مكرر=0","blocker":false,"fix":"GitHub: استثني صفحات البحث والوسوم من توليد الخريطة."},{"id":"3.3","stage":3,"title":"الصفحات المهمة مرتبطة بروابط داخلية","status":"fail","evidence":"روابط داخلية لكل صفحة=[14, 13, 14, 14, 0, 14, 13, 13, 13, 0, 13, 13, 3, 13, 13, 13, 0, 3, 0, 14, 14, 14, 14]","blocker":false,"fix":"GitHub: ضيف بلوك «اقرأ كمان» في كل صفحة فيه روابط لصفحات تانية."},{"id":"3.4","stage":3,"title":"لا توجد صفحات يتيمة مهمة","status":"pass","evidence":"10/10 من أحدث روابط الخريطة ليها رابط داخلي","blocker":false,"fix":"GitHub: ضيف صفحة فهرس بتوصل لكل صفحة، أو لينك من الرئيسية."},{"id":"3.5","stage":3,"title":"لا توجد روابط داخلية مكسورة","status":"pass","evidence":"فحص 20 داخلي + 3 خارجي · ميت=صفر · غير متحقق(حجب/رفض بوت)=1 · نطاقات بترفض البوتات=لا","blocker":false,"fix":"GitHub: صحّح المسارات النسبية، خصوصًا لو الصفحة اتنقلت."},{"id":"3.6","stage":3,"title":"لا توجد سلاسل تحويلات طويلة","status":"pass","evidence":"عدد القفزات=0","blocker":false,"fix":"GitHub: شيل أي تحويل وسيط في _redirects."},{"id":"3.7","stage":3,"title":"روابط URL واضحة وثابتة","status":"pass","evidence":"روابط مولّدة/باراميتر=لا","blocker":false,"fix":"GitHub: أسماء ملفات بمعنى بدل أرقام أو مسارات عشوائية."},{"id":"3.8","stage":3,"title":"صفحات الفلاتر والبحث لا تنشئ تكرارًا","status":"pass","evidence":"صفحات فلترة في الخريطة=لا","blocker":false,"fix":"GitHub: مفيش صفحات بحث مولّدة؛ لو فيه، احجبها في robots."},{"id":"3.9","stage":3,"title":"التصنيفات والأقسام منظمة","status":"fail","evidence":"مفيش تصنيفات مربوطة من المقالات","blocker":false,"fix":"GitHub: اعمل صفحات أقسام أو وسوم بتربط المقالات."},{"id":"3.10","stage":3,"title":"توجد صفحة 404 مناسبة","status":"pass","evidence":"404 status=404 · صفحة بهوية الموقع=True","blocker":false,"fix":"GitHub: ضيف 404.html في الجذر."},{"id":"4.1","stage":4,"title":"كل صفحة لها Title فريد","status":"pass","evidence":"24 عنوان مميز من 24","blocker":false,"fix":"GitHub: عنوان مختلف لكل صفحة."},{"id":"4.2","stage":4,"title":"كل صفحة مهمة لها Meta Description مناسب","status":"fail","evidence":"وصف ناقص/قصير على: ['https://msalah3003-blip.github.io/brands/ar/', 'https://msalah3003-blip.github.io/brands/en/about/', 'https://msalah3003-blip.github.io/brands/en/contact/']","blocker":false,"fix":"GitHub: ضيف meta description لكل صفحة."},{"id":"4.3","stage":4,"title":"يوجد H1 واضح","status":"pass","evidence":"صفحات مش فيها H1 واحد: لا شيء","blocker":false,"fix":"GitHub: H1 واحد في الصفحة، والباقي H2."},{"id":"4.4","stage":4,"title":"العناوين H2 وH3 منظمة","status":"fail","evidence":"H2/H3 لكل صفحة=[(2, 0), (2, 3), (0, 0), (0, 0), (2, 0), (0, 0), (0, 0), (0, 0), (0, 0), (11, 0), (0, 0), (0, 0), (0, 3), (0, 0), (0, 0), (0, 0), (2, 2), (2, 2), (2, 2), (0, 0), (0, 0), (0, 0), (2, 0)]","blocker":false,"fix":"GitHub: نفس القاعدة، ومتحولش نص عادي لعنوان بالشكل بس."},{"id":"4.5","stage":4,"title":"المحتوى أصلي ويقدم قيمة","status":"fail","evidence":"كلمات=[38, 61, 69, 33, 67, 80, 30, 30, 30, 984, 31, 30, 31, 31, 30, 30, 1002, 44, 1612, 57, 34, 72, 82] · نصوص مكررة=0","blocker":false,"fix":"GitHub: وسّع الصفحة بمحتوى أصلي."},{"id":"4.6","stage":4,"title":"المحتوى يجيب عن نية البحث","status":"not measured","evidence":"نية البحث تحتاج مراجعة تحريرية؛ القياس الآلي مش دليل","blocker":false,"fix":"GitHub: نفس القاعدة."},{"id":"4.7","stage":4,"title":"لا توجد صفحات فارغة","status":"fail","evidence":"صفحات تحت 300 كلمة=['https://msalah3003-blip.github.io/brands/en/index.html?lang=en', 'https://msalah3003-blip.github.io/brands/ar/', 'https://msalah3003-blip.github.io/brands/en/about/']","blocker":false,"fix":"GitHub: احذف الصفحات الفارغة أو ادمجها."},{"id":"4.8","stage":4,"title":"لا توجد مقالات منسوخة","status":"pass","evidence":"نصوص متطابقة بين الصفحات=0","blocker":false,"fix":"GitHub: نفس القاعدة."},{"id":"4.9","stage":4,"title":"الصور محسنة ولها Alt وصفي","status":"fail","evidence":"صور بـalt وصفي=0/12","blocker":false,"fix":"GitHub: ضيف alt وصفي لكل <img>."},{"id":"4.10","stage":4,"title":"توجد روابط داخلية ذات صلة","status":"fail","evidence":"روابط داخلية لكل مقال=[14, 13, 14, 14, 0, 14, 13, 13, 13, 0, 13, 13, 3, 13, 13, 13, 0, 3, 0, 14, 14, 14, 14]","blocker":false,"fix":"GitHub: ضيف روابط لمقالات مرتبطة."},{"id":"4.11","stage":4,"title":"معلومات الكاتب أو الجهة الناشرة","status":"pass","evidence":"اسم كاتب/جهة ناشرة في schema أو رابط عن الموقع","blocker":false,"fix":"GitHub: أضف صفحة عن الموقع واسم الناشر."},{"id":"4.12","stage":4,"title":"مصادر موثوقة للموضوعات","status":"fail","evidence":"روابط خارجية لكل مقال=[0, 0, 0, 0, 0, 0, 0, 0, 0, 3, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]","blocker":false,"fix":"GitHub: ضيف قسم مصادر في كل صفحة محتوى."},{"id":"5.1","stage":5,"title":"الموقع متوافق مع الهواتف","status":"fail","evidence":"viewport=''","blocker":false,"fix":"GitHub: ضيف <meta name=viewport content=width=device-width,initial-scale=1>."},{"id":"5.2","stage":5,"title":"المحتوى الأساسي متاح على نسخة الهاتف","status":"pass","evidence":"موبايل status=200 كلمات=483 مقابل 27","blocker":false,"fix":"GitHub: تأكد إن المحتوى مش مخفي بـCSS على الموبايل."},{"id":"5.3","stage":5,"title":"الصفحات سهلة الاستخدام والتنقل","status":"fail","evidence":"روابط تنقل=1 · روابط داخلية=7","blocker":false,"fix":"GitHub: ضيف هيدر فيه روابط الأقسام."},{"id":"5.4","stage":5,"title":"الصور مضغوطة","status":"pass","evidence":"أحجام=[14, 11, 9] كيلوبايت · أكبر من 250=0","blocker":false,"fix":"GitHub: اضغط الصور وحولها WebP."},{"id":"5.5","stage":5,"title":"لا توجد ملفات تعطل تحميل المحتوى","status":"fail","evidence":"سكربتات رأس=2 · ستايلات=0","blocker":false,"fix":"GitHub: دمج الستايلات واستخدام defer."},{"id":"5.6","stage":5,"title":"LCP لا يتجاوز 2.5 ثانية","status":"not measured","evidence":"PageSpeed Insights مش متاح في التشغيل ده — القياس محتاج مصدر بيانات حقيقي","blocker":false,"fix":"GitHub: حسّن أكبر صورة/عنوان في أول الشاشة."},{"id":"5.7","stage":5,"title":"INP لا يتجاوز 200 مللي ثانية","status":"not measured","evidence":"PageSpeed Insights مش متاح في التشغيل ده — القياس محتاج مصدر بيانات حقيقي","blocker":false,"fix":"GitHub: قلل الجافاسكربت في التحميل الأول."},{"id":"5.8","stage":5,"title":"CLS لا يتجاوز 0.1","status":"not measured","evidence":"PageSpeed Insights مش متاح في التشغيل ده — القياس محتاج مصدر بيانات حقيقي","blocker":false,"fix":"GitHub: حدد أبعاد الصور والخطوط مسبقًا."},{"id":"5.9","stage":5,"title":"لا توجد إعلانات أو نوافذ تحجب المحتوى","status":"not measured","evidence":"سكربتات إعلانات متداخلة=مفيش دليل — مش معناه إن مفيش إعلان","blocker":false,"fix":"GitHub: مفيش إعلانات على صفحات المشاريع."},{"id":"6.1","stage":6,"title":"صفحة من نحن موجودة عند الحاجة","status":"fail","evidence":"صفحة عن الموقع: موجودة (الرابط) بس مش مربوطة من الرئيسية — جوجل بيعتمد على الربط","blocker":false,"fix":"GitHub: أنشئ about/index.html واربطها."},{"id":"6.2","stage":6,"title":"صفحة اتصل بنا أو وسيلة تواصل","status":"fail","evidence":"صفحة تواصل: موجودة (الرابط) بس مش مربوطة من الرئيسية — جوجل بيعتمد على الربط","blocker":false,"fix":"GitHub: أنشئ contact/index.html أو لينك تواصل واضح."},{"id":"6.3","stage":6,"title":"سياسة الخصوصية موجودة عند الحاجة","status":"fail","evidence":"صفحة خصوصية: موجودة (الرابط) بس مش مربوطة من الرئيسية — جوجل بيعتمد على الربط","blocker":false,"fix":"GitHub: اربط كل صفحة بصفحة الخصوصية في الجذر."},{"id":"6.4","stage":6,"title":"الشروط وإخلاء المسؤولية","status":"fail","evidence":"صفحة شروط: موجودة (الرابط) بس مش مربوطة من الرئيسية — جوجل بيعتمد على الربط","blocker":false,"fix":"GitHub: اربط صفحة الشروط من الفوتر."},{"id":"6.5","stage":6,"title":"بيانات المؤسسة أو الكاتب واضحة","status":"pass","evidence":"بيانات كاتب/ناشر","blocker":false,"fix":"GitHub: اسم الناشر في الفوتر وصفحة عن الموقع."},{"id":"6.6","stage":6,"title":"Schema مناسبة لنوع الصفحة","status":"fail","evidence":"أنواع schema=['VideoObject']","blocker":false,"fix":"GitHub: ضيف JSON-LD نوعه Article أو WebPage."},{"id":"6.7","stage":6,"title":"لا توجد بيانات منظمة مضللة","status":"pass","evidence":"تقييمات في schema=لا","blocker":false,"fix":"GitHub: شيل أي تقييم أو سعر مش حقيقي."},{"id":"6.8","stage":6,"title":"المعلومات التجارية متسقة","status":"na","evidence":"محتوى تجاري=مفيش","blocker":false,"fix":"GitHub: نفس القاعدة."}],"pages":[{"url":"https://msalah3003-blip.github.io/brands/en/index.html?lang=en","type":"index","type_label":"فهرس","sitemap":"include_if_pass","status":200,"type_why":"المسار ينتهي بـindex.html","eligible":false,"declared_type":null,"unclassified":false,"type_source":"heuristic","type_conflict":null,"passed_oq":7,"passed_oq_any":7,"words":38,"words_independent":78,"count_mismatch":true,"title":"Home | ONE WORLD","reasons":[{"id":"oq.12","title":"صورة واحدة على الأقل بـalt وصفي","status":"fail","evidence":"لا"}],"warnings":[],"oq":{"pt.status":{"pass":true,"measured":true,"evidence":"نعم"},"pt.canonical":{"pass":true,"measured":true,"evidence":"نعم"},"pt.title":{"pass":true,"measured":true,"evidence":"نعم"},"pt.desc":{"pass":true,"measured":true,"evidence":"نعم"},"pt.not_thin":{"pass":false,"measured":true,"evidence":"لا"},"pt.index_links":{"pass":true,"measured":true,"evidence":"نعم"},"pt.hreflang":{"pass":true,"measured":true,"evidence":"نعم"},"oq.6":{"pass":true,"measured":true,"evidence":"نعم"},"oq.12":{"pass":false,"measured":true,"evidence":"لا"}},"checks":{"pt.status":true,"pt.canonical":true,"pt.title":true,"pt.desc":true,"pt.not_thin":false,"pt.index_links":true,"pt.hreflang":true,"oq.6":true,"oq.12":false},"core":["pt.status","pt.canonical","pt.title","pt.desc","pt.not_thin","pt.index_links","pt.hreflang","oq.6","oq.12"]},{"url":"https://msalah3003-blip.github.io/brands/ar/","type":"index","type_label":"فهرس","sitemap":"include_if_pass","status":200,"type_why":"13 رابط داخلي و61 كلمة — صفحة تجميع","eligible":false,"declared_type":null,"unclassified":false,"type_source":"heuristic","type_conflict":null,"passed_oq":6,"passed_oq_any":6,"words":61,"words_independent":67,"count_mismatch":true,"title":"الرئيسية | عالم واحد","reasons":[{"id":"pt.desc","title":"pt.desc","status":"fail","evidence":"لا"},{"id":"oq.12","title":"صورة واحدة على الأقل بـalt وصفي","status":"fail","evidence":"لا"}],"warnings":[],"oq":{"pt.status":{"pass":true,"measured":true,"evidence":"نعم"},"pt.canonical":{"pass":true,"measured":true,"evidence":"نعم"},"pt.title":{"pass":true,"measured":true,"evidence":"نعم"},"pt.desc":{"pass":false,"measured":true,"evidence":"لا"},"pt.not_thin":{"pass":false,"measured":true,"evidence":"لا"},"pt.index_links":{"pass":true,"measured":true,"evidence":"نعم"},"pt.hreflang":{"pass":true,"measured":true,"evidence":"نعم"},"oq.6":{"pass":true,"measured":true,"evidence":"نعم"},"oq.12":{"pass":false,"measured":true,"evidence":"لا"}},"checks":{"pt.status":true,"pt.canonical":true,"pt.title":true,"pt.desc":false,"pt.not_thin":false,"pt.index_links":true,"pt.hreflang":true,"oq.6":true,"oq.12":false},"core":["pt.status","pt.canonical","pt.title","pt.desc","pt.not_thin","pt.index_links","pt.hreflang","oq.6","oq.12"]},{"url":"https://msalah3003-blip.github.io/brands/en/about/","type":"info","type_label":"صفحة معلومات","sitemap":"include_if_pass","status":200,"type_why":"صفحة معلومات (about): بتتقاس تقنيًا بس","eligible":false,"declared_type":null,"unclassified":false,"type_source":"heuristic","type_conflict":null,"passed_oq":5,"passed_oq_any":5,"words":69,"words_independent":109,"count_mismatch":true,"title":"About | عالم واحد","reasons":[{"id":"pt.desc","title":"pt.desc","status":"fail","evidence":"لا"}],"warnings":[],"oq":{"pt.status":{"pass":true,"measured":true,"evidence":"نعم"},"pt.canonical":{"pass":true,"measured":true,"evidence":"نعم"},"pt.title":{"pass":true,"measured":true,"evidence":"نعم"},"pt.desc":{"pass":false,"measured":true,"evidence":"لا"},"pt.hreflang":{"pass":true,"measured":true,"evidence":"نعم"},"oq.6":{"pass":true,"measured":true,"evidence":"نعم"},"oq.12":{"pass":false,"measured":true,"evidence":"لا"}},"checks":{"pt.status":true,"pt.canonical":true,"pt.title":true,"pt.desc":false,"pt.hreflang":true,"oq.6":true,"oq.12":false},"core":["pt.status","pt.canonical","pt.title","pt.desc","pt.hreflang","oq.6","oq.12"]},{"url":"https://msalah3003-blip.github.io/brands/en/contact/","type":"service","type_label":"خدمية","sitemap":"exclude_by_type","status":200,"type_why":"المسار فيه كلمة صفحة خدمية (contact)","eligible":false,"reasons":[],"passed_oq":0,"passed_oq_any":0,"title":"Contact | عالم واحد","warnings":[{"id":"page.type_excluded","status":"excluded","title":"مستبعدة بسبب النوع (service) — مش فاشلة ومش في مقام المقالات","evidence":"المسار فيه كلمة صفحة خدمية (contact)"}]},{"url":"https://msalah3003-blip.github.io/brands/en/privacy/","type":"info","type_label":"صفحة معلومات","sitemap":"include_if_pass","status":200,"type_why":"صفحة معلومات (privacy): بتتقاس تقنيًا بس","eligible":false,"declared_type":null,"unclassified":false,"type_source":"heuristic","type_conflict":null,"passed_oq":5,"passed_oq_any":5,"words":67,"words_independent":62,"count_mismatch":true,"title":"Privacy Policy | عالم واحد","reasons":[{"id":"pt.desc","title":"pt.desc","status":"fail","evidence":"لا"}],"warnings":[],"oq":{"pt.status":{"pass":true,"measured":true,"evidence":"نعم"},"pt.canonical":{"pass":true,"measured":true,"evidence":"نعم"},"pt.title":{"pass":true,"measured":true,"evidence":"نعم"},"pt.desc":{"pass":false,"measured":true,"evidence":"لا"},"pt.hreflang":{"pass":true,"measured":true,"evidence":"نعم"},"oq.6":{"pass":true,"measured":true,"evidence":"نعم"},"oq.12":{"pass":false,"measured":true,"evidence":"لا"}},"checks":{"pt.status":true,"pt.canonical":true,"pt.title":true,"pt.desc":false,"pt.hreflang":true,"oq.6":true,"oq.12":false},"core":["pt.status","pt.canonical","pt.title","pt.desc","pt.hreflang","oq.6","oq.12"]},{"url":"https://msalah3003-blip.github.io/brands/en/terms/","type":"info","type_label":"صفحة معلومات","sitemap":"include_if_pass","status":200,"type_why":"صفحة معلومات (terms): بتتقاس تقنيًا بس","eligible":false,"declared_type":null,"unclassified":false,"type_source":"heuristic","type_conflict":null,"passed_oq":5,"passed_oq_any":5,"words":80,"words_independent":119,"count_mismatch":true,"title":"Terms of Use | عالم واحد","reasons":[{"id":"pt.desc","title":"pt.desc","status":"fail","evidence":"لا"}],"warnings":[],"oq":{"pt.status":{"pass":true,"measured":true,"evidence":"نعم"},"pt.canonical":{"pass":true,"measured":true,"evidence":"نعم"},"pt.title":{"pass":true,"measured":true,"evidence":"نعم"},"pt.desc":{"pass":false,"measured":true,"evidence":"لا"},"pt.hreflang":{"pass":true,"measured":true,"evidence":"نعم"},"oq.6":{"pass":true,"measured":true,"evidence":"نعم"},"oq.12":{"pass":false,"measured":true,"evidence":"لا"}},"checks":{"pt.status":true,"pt.canonical":true,"pt.title":true,"pt.desc":false,"pt.hreflang":true,"oq.6":true,"oq.12":false},"core":["pt.status","pt.canonical","pt.title","pt.desc","pt.hreflang","oq.6","oq.12"]},{"url":"https://msalah3003-blip.github.io/brands/ar/b/arch/","type":"index","type_label":"فهرس","sitemap":"include_if_pass","status":200,"type_why":"13 رابط داخلي و30 كلمة — صفحة تجميع","eligible":false,"declared_type":null,"unclassified":false,"type_source":"heuristic","type_conflict":null,"passed_oq":6,"passed_oq_any":6,"words":30,"words_independent":71,"count_mismatch":true,"title":"عالم العمارة | عالم واحد","reasons":[{"id":"pt.desc","title":"pt.desc","status":"fail","evidence":"لا"},{"id":"oq.12","title":"صورة واحدة على الأقل بـalt وصفي","status":"fail","evidence":"لا"}],"warnings":[],"oq":{"pt.status":{"pass":true,"measured":true,"evidence":"نعم"},"pt.canonical":{"pass":true,"measured":true,"evidence":"نعم"},"pt.title":{"pass":true,"measured":true,"evidence":"نعم"},"pt.desc":{"pass":false,"measured":true,"evidence":"لا"},"pt.not_thin":{"pass":false,"measured":true,"evidence":"لا"},"pt.index_links":{"pass":true,"measured":true,"evidence":"نعم"},"pt.hreflang":{"pass":true,"measured":true,"evidence":"نعم"},"oq.6":{"pass":true,"measured":true,"evidence":"نعم"},"oq.12":{"pass":false,"measured":true,"evidence":"لا"}},"checks":{"pt.status":true,"pt.canonical":true,"pt.title":true,"pt.desc":false,"pt.not_thin":false,"pt.index_links":true,"pt.hreflang":true,"oq.6":true,"oq.12":false},"core":["pt.status","pt.canonical","pt.title","pt.desc","pt.not_thin","pt.index_links","pt.hreflang","oq.6","oq.12"]},{"url":"https://msalah3003-blip.github.io/brands/ar/b/smartfuture/","type":"index","type_label":"فهرس","sitemap":"include_if_pass","status":200,"type_why":"13 رابط داخلي و30 كلمة — صفحة تجميع","eligible":false,"declared_type":null,"unclassified":false,"type_source":"heuristic","type_conflict":null,"passed_oq":6,"passed_oq_any":6,"words":30,"words_independent":71,"count_mismatch":true,"title":"المستقبل الذكي | عالم واحد","reasons":[{"id":"pt.desc","title":"pt.desc","status":"fail","evidence":"لا"},{"id":"oq.12","title":"صورة واحدة على الأقل بـalt وصفي","status":"fail","evidence":"لا"}],"warnings":[],"oq":{"pt.status":{"pass":true,"measured":true,"evidence":"نعم"},"pt.canonical":{"pass":true,"measured":true,"evidence":"نعم"},"pt.title":{"pass":true,"measured":true,"evidence":"نعم"},"pt.desc":{"pass":false,"measured":true,"evidence":"لا"},"pt.not_thin":{"pass":false,"measured":true,"evidence":"لا"},"pt.index_links":{"pass":true,"measured":true,"evidence":"نعم"},"pt.hreflang":{"pass":true,"measured":true,"evidence":"نعم"},"oq.6":{"pass":true,"measured":true,"evidence":"نعم"},"oq.12":{"pass":false,"measured":true,"evidence":"لا"}},"checks":{"pt.status":true,"pt.canonical":true,"pt.title":true,"pt.desc":false,"pt.not_thin":false,"pt.index_links":true,"pt.hreflang":true,"oq.6":true,"oq.12":false},"core":["pt.status","pt.canonical","pt.title","pt.desc","pt.not_thin","pt.index_links","pt.hreflang","oq.6","oq.12"]},{"url":"https://msalah3003-blip.github.io/brands/ar/b/space/","type":"index","type_label":"فهرس","sitemap":"include_if_pass","status":200,"type_why":"13 رابط داخلي و30 كلمة — صفحة تجميع","eligible":false,"declared_type":null,"unclassified":false,"type_source":"heuristic","type_conflict":null,"passed_oq":6,"passed_oq_any":6,"words":30,"words_independent":71,"count_mismatch":true,"title":"عالم الفضاء | عالم واحد","reasons":[{"id":"pt.desc","title":"pt.desc","status":"fail","evidence":"لا"},{"id":"oq.12","title":"صورة واحدة على الأقل بـalt وصفي","status":"fail","evidence":"لا"}],"warnings":[],"oq":{"pt.status":{"pass":true,"measured":true,"evidence":"نعم"},"pt.canonical":{"pass":true,"measured":true,"evidence":"نعم"},"pt.title":{"pass":true,"measured":true,"evidence":"نعم"},"pt.desc":{"pass":false,"measured":true,"evidence":"لا"},"pt.not_thin":{"pass":false,"measured":true,"evidence":"لا"},"pt.index_links":{"pass":true,"measured":true,"evidence":"نعم"},"pt.hreflang":{"pass":true,"measured":true,"evidence":"نعم"},"oq.6":{"pass":true,"measured":true,"evidence":"نعم"},"oq.12":{"pass":false,"measured":true,"evidence":"لا"}},"checks":{"pt.status":true,"pt.canonical":true,"pt.title":true,"pt.desc":false,"pt.not_thin":false,"pt.index_links":true,"pt.hreflang":true,"oq.6":true,"oq.12":false},"core":["pt.status","pt.canonical","pt.title","pt.desc","pt.not_thin","pt.index_links","pt.hreflang","oq.6","oq.12"]},{"url":"https://msalah3003-blip.github.io/brands/ar/b/science/","type":"article","type_label":"مقال","sitemap":"include_if_pass","status":200,"type_why":"صفحة محتوى (كلمات 984)","eligible":false,"declared_type":null,"unclassified":true,"type_source":"heuristic","type_conflict":null,"passed_oq":7,"passed_oq_any":7,"words":984,"words_independent":1001,"count_mismatch":false,"title":"أسرار العلوم | عالم واحد","reasons":[{"id":"oq.1","title":"1200 كلمة على الأقل","status":"fail","evidence":"كلمات=984 (الحد 1200)"},{"id":"oq.2","title":"5 مؤسسات مصادر","status":"fail","evidence":"مؤسسات=3 ['britannica.com', 'nasa.gov', 'openstax.org']"},{"id":"oq.4","title":"5 روابط داخلية مع الرئيسية","status":"fail","evidence":"روابط داخلية=0 · رابط الرئيسية=False"},{"id":"oq.5b","title":"جملة حساب بأي عملية (+ − × ÷)","status":"fail","evidence":"مفيش جملة حساب بناتج"},{"id":"oq.12","title":"صورة واحدة على الأقل بـalt وصفي","status":"fail","evidence":"شكل واحد بـalt وصفي=False · صور=0 (المعلومة والترخيص مراجعة بشرية)"}],"warnings":[],"oq":{"oq.1":{"pass":false,"measured":true,"evidence":"كلمات=984 (الحد 1200)"},"oq.2":{"pass":false,"measured":true,"evidence":"مؤسسات=3 ['britannica.com', 'nasa.gov', 'openstax.org']"},"oq.3":{"pass":true,"measured":true,"evidence":"غير ويكيميديا=3 ['britannica.com', 'nasa.gov', 'openstax.org']"},"oq.4":{"pass":false,"measured":true,"evidence":"روابط داخلية=0 · رابط الرئيسية=False"},"oq.5":{"pass":false,"measured":true,"evidence":"جملة × أو ÷ بناتج=False"},"oq.5b":{"pass":false,"measured":true,"evidence":"مفيش جملة حساب بناتج"},"oq.6":{"pass":true,"measured":true,"evidence":"روابط ميتة (داخلي+خارجي)=لا"},"oq.7":{"pass":true,"measured":true,"evidence":"روابط داخلة=1"},"oq.8":{"pass":true,"measured":true,"evidence":"تكرار العنوان=1"},"oq.9":{"pass":true,"measured":true,"evidence":"canonical=https://msalah3003-blip.github.io/brands/ar/b/science/"},"oq.10":{"pass":true,"measured":true,"evidence":"lang=ar dir=rtl"},"oq.11":{"pass":true,"measured":true,"evidence":"مصادر مميزة=3 · نطاقات مكررة=صفر"},"oq.12":{"pass":false,"measured":true,"evidence":"شكل واحد بـalt وصفي=False · صور=0 (المعلومة والترخيص مراجعة بشرية)"}},"checks":{"oq.1":false,"oq.2":false,"oq.3":true,"oq.4":false,"oq.5":false,"oq.5b":false,"oq.6":true,"oq.7":true,"oq.8":true,"oq.9":true,"oq.10":true,"oq.11":true,"oq.12":false},"core":["oq.1","oq.2","oq.3","oq.4","oq.5","oq.6","oq.7","oq.8","oq.9","oq.10","oq.11","oq.12"]},{"url":"https://msalah3003-blip.github.io/brands/ar/b/tech/","type":"index","type_label":"فهرس","sitemap":"include_if_pass","status":200,"type_why":"13 رابط داخلي و31 كلمة — صفحة تجميع","eligible":false,"declared_type":null,"unclassified":false,"type_source":"heuristic","type_conflict":null,"passed_oq":6,"passed_oq_any":6,"words":31,"words_independent":72,"count_mismatch":true,"title":"التكنولوجيا والذكاء الاصطناعي | عالم واحد","reasons":[{"id":"pt.desc","title":"pt.desc","status":"fail","evidence":"لا"},{"id":"oq.12","title":"صورة واحدة على الأقل بـalt وصفي","status":"fail","evidence":"لا"}],"warnings":[],"oq":{"pt.status":{"pass":true,"measured":true,"evidence":"نعم"},"pt.canonical":{"pass":true,"measured":true,"evidence":"نعم"},"pt.title":{"pass":true,"measured":true,"evidence":"نعم"},"pt.desc":{"pass":false,"measured":true,"evidence":"لا"},"pt.not_thin":{"pass":false,"measured":true,"evidence":"لا"},"pt.index_links":{"pass":true,"measured":true,"evidence":"نعم"},"pt.hreflang":{"pass":true,"measured":true,"evidence":"نعم"},"oq.6":{"pass":true,"measured":true,"evidence":"نعم"},"oq.12":{"pass":false,"measured":true,"evidence":"لا"}},"checks":{"pt.status":true,"pt.canonical":true,"pt.title":true,"pt.desc":false,"pt.not_thin":false,"pt.index_links":true,"pt.hreflang":true,"oq.6":true,"oq.12":false},"core":["pt.status","pt.canonical","pt.title","pt.desc","pt.not_thin","pt.index_links","pt.hreflang","oq.6","oq.12"]},{"url":"https://msalah3003-blip.github.io/brands/ar/b/history/","type":"index","type_label":"فهرس","sitemap":"include_if_pass","status":200,"type_why":"13 رابط داخلي و30 كلمة — صفحة تجميع","eligible":false,"declared_type":null,"unclassified":false,"type_source":"heuristic","type_conflict":null,"passed_oq":6,"passed_oq_any":6,"words":30,"words_independent":71,"count_mismatch":true,"title":"أسرار التاريخ | عالم واحد","reasons":[{"id":"pt.desc","title":"pt.desc","status":"fail","evidence":"لا"},{"id":"oq.12","title":"صورة واحدة على الأقل بـalt وصفي","status":"fail","evidence":"لا"}],"warnings":[],"oq":{"pt.status":{"pass":true,"measured":true,"evidence":"نعم"},"pt.canonical":{"pass":true,"measured":true,"evidence":"نعم"},"pt.title":{"pass":true,"measured":true,"evidence":"نعم"},"pt.desc":{"pass":false,"measured":true,"evidence":"لا"},"pt.not_thin":{"pass":false,"measured":true,"evidence":"لا"},"pt.index_links":{"pass":true,"measured":true,"evidence":"نعم"},"pt.hreflang":{"pass":true,"measured":true,"evidence":"نعم"},"oq.6":{"pass":true,"measured":true,"evidence":"نعم"},"oq.12":{"pass":false,"measured":true,"evidence":"لا"}},"checks":{"pt.status":true,"pt.canonical":true,"pt.title":true,"pt.desc":false,"pt.not_thin":false,"pt.index_links":true,"pt.hreflang":true,"oq.6":true,"oq.12":false},"core":["pt.status","pt.canonical","pt.title","pt.desc","pt.not_thin","pt.index_links","pt.hreflang","oq.6","oq.12"]},{"url":"https://msalah3003-blip.github.io/brands/ar/b/kids/","type":"service","type_label":"خدمية","sitemap":"exclude_by_type","status":200,"type_why":"كلمات 31 وروابط 3 — صفحة خدمية/قصيرة","eligible":false,"reasons":[],"passed_oq":0,"passed_oq_any":0,"title":"عالم الأطفال | عالم واحد","warnings":[{"id":"page.type_excluded","status":"excluded","title":"مستبعدة بسبب النوع (service) — مش فاشلة ومش في مقام المقالات","evidence":"كلمات 31 وروابط 3 — صفحة خدمية/قصيرة"}]},{"url":"https://msalah3003-blip.github.io/brands/ar/b/animals/","type":"index","type_label":"فهرس","sitemap":"include_if_pass","status":200,"type_why":"13 رابط داخلي و31 كلمة — صفحة تجميع","eligible":false,"declared_type":null,"unclassified":false,"type_source":"heuristic","type_conflict":null,"passed_oq":6,"passed_oq_any":6,"words":31,"words_independent":72,"count_mismatch":true,"title":"عالم الحيوان بالعربي | عالم واحد","reasons":[{"id":"pt.desc","title":"pt.desc","status":"fail","evidence":"لا"},{"id":"oq.12","title":"صورة واحدة على الأقل بـalt وصفي","status":"fail","evidence":"لا"}],"warnings":[],"oq":{"pt.status":{"pass":true,"measured":true,"evidence":"نعم"},"pt.canonical":{"pass":true,"measured":true,"evidence":"نعم"},"pt.title":{"pass":true,"measured":true,"evidence":"نعم"},"pt.desc":{"pass":false,"measured":true,"evidence":"لا"},"pt.not_thin":{"pass":false,"measured":true,"evidence":"لا"},"pt.index_links":{"pass":true,"measured":true,"evidence":"نعم"},"pt.hreflang":{"pass":true,"measured":true,"evidence":"نعم"},"oq.6":{"pass":true,"measured":true,"evidence":"نعم"},"oq.12":{"pass":false,"measured":true,"evidence":"لا"}},"checks":{"pt.status":true,"pt.canonical":true,"pt.title":true,"pt.desc":false,"pt.not_thin":false,"pt.index_links":true,"pt.hreflang":true,"oq.6":true,"oq.12":false},"core":["pt.status","pt.canonical","pt.title","pt.desc","pt.not_thin","pt.index_links","pt.hreflang","oq.6","oq.12"]},{"url":"https://msalah3003-blip.github.io/brands/ar/b/english/","type":"index","type_label":"فهرس","sitemap":"include_if_pass","status":200,"type_why":"13 رابط داخلي و30 كلمة — صفحة تجميع","eligible":false,"declared_type":null,"unclassified":false,"type_source":"heuristic","type_conflict":null,"passed_oq":6,"passed_oq_any":6,"words":30,"words_independent":71,"count_mismatch":true,"title":"إنجليزي بالعربي | عالم واحد","reasons":[{"id":"pt.desc","title":"pt.desc","status":"fail","evidence":"لا"},{"id":"oq.12","title":"صورة واحدة على الأقل بـalt وصفي","status":"fail","evidence":"لا"}],"warnings":[],"oq":{"pt.status":{"pass":true,"measured":true,"evidence":"نعم"},"pt.canonical":{"pass":true,"measured":true,"evidence":"نعم"},"pt.title":{"pass":true,"measured":true,"evidence":"نعم"},"pt.desc":{"pass":false,"measured":true,"evidence":"لا"},"pt.not_thin":{"pass":false,"measured":true,"evidence":"لا"},"pt.index_links":{"pass":true,"measured":true,"evidence":"نعم"},"pt.hreflang":{"pass":true,"measured":true,"evidence":"نعم"},"oq.6":{"pass":true,"measured":true,"evidence":"نعم"},"oq.12":{"pass":false,"measured":true,"evidence":"لا"}},"checks":{"pt.status":true,"pt.canonical":true,"pt.title":true,"pt.desc":false,"pt.not_thin":false,"pt.index_links":true,"pt.hreflang":true,"oq.6":true,"oq.12":false},"core":["pt.status","pt.canonical","pt.title","pt.desc","pt.not_thin","pt.index_links","pt.hreflang","oq.6","oq.12"]},{"url":"https://msalah3003-blip.github.io/brands/ar/b/mystery/","type":"index","type_label":"فهرس","sitemap":"include_if_pass","status":200,"type_why":"13 رابط داخلي و30 كلمة — صفحة تجميع","eligible":false,"declared_type":null,"unclassified":false,"type_source":"heuristic","type_conflict":null,"passed_oq":6,"passed_oq_any":6,"words":30,"words_independent":71,"count_mismatch":true,"title":"غموض وألغاز | عالم واحد","reasons":[{"id":"pt.desc","title":"pt.desc","status":"fail","evidence":"لا"},{"id":"oq.12","title":"صورة واحدة على الأقل بـalt وصفي","status":"fail","evidence":"لا"}],"warnings":[],"oq":{"pt.status":{"pass":true,"measured":true,"evidence":"نعم"},"pt.canonical":{"pass":true,"measured":true,"evidence":"نعم"},"pt.title":{"pass":true,"measured":true,"evidence":"نعم"},"pt.desc":{"pass":false,"measured":true,"evidence":"لا"},"pt.not_thin":{"pass":false,"measured":true,"evidence":"لا"},"pt.index_links":{"pass":true,"measured":true,"evidence":"نعم"},"pt.hreflang":{"pass":true,"measured":true,"evidence":"نعم"},"oq.6":{"pass":true,"measured":true,"evidence":"نعم"},"oq.12":{"pass":false,"measured":true,"evidence":"لا"}},"checks":{"pt.status":true,"pt.canonical":true,"pt.title":true,"pt.desc":false,"pt.not_thin":false,"pt.index_links":true,"pt.hreflang":true,"oq.6":true,"oq.12":false},"core":["pt.status","pt.canonical","pt.title","pt.desc","pt.not_thin","pt.index_links","pt.hreflang","oq.6","oq.12"]},{"url":"https://msalah3003-blip.github.io/brands/ar/v/19/","type":"article","type_label":"مقال","sitemap":"include_if_pass","status":200,"type_why":"صفحة محتوى (كلمات 1002)","eligible":false,"declared_type":null,"unclassified":true,"type_source":"heuristic","type_conflict":null,"passed_oq":6,"passed_oq_any":6,"words":1002,"words_independent":1002,"count_mismatch":false,"title":"لولو وماكس والطائرة الورقية العنيدة: قصة التعاون والصبر | عالم واحد","reasons":[{"id":"oq.1","title":"1200 كلمة على الأقل","status":"fail","evidence":"كلمات=1002 (الحد 1200)"},{"id":"oq.2","title":"5 مؤسسات مصادر","status":"fail","evidence":"مؤسسات=0 []"},{"id":"oq.3","title":"3 مصادر غير ويكيميديا","status":"fail","evidence":"غير ويكيميديا=0 []"},{"id":"oq.4","title":"5 روابط داخلية مع الرئيسية","status":"fail","evidence":"روابط داخلية=0 · رابط الرئيسية=False"},{"id":"oq.5b","title":"جملة حساب بأي عملية (+ − × ÷)","status":"fail","evidence":"مفيش جملة حساب بناتج"},{"id":"oq.12","title":"صورة واحدة على الأقل بـalt وصفي","status":"fail","evidence":"شكل واحد بـalt وصفي=False · صور=2 (المعلومة والترخيص مراجعة بشرية)"}],"warnings":[],"oq":{"oq.1":{"pass":false,"measured":true,"evidence":"كلمات=1002 (الحد 1200)"},"oq.2":{"pass":false,"measured":true,"evidence":"مؤسسات=0 []"},"oq.3":{"pass":false,"measured":true,"evidence":"غير ويكيميديا=0 []"},"oq.4":{"pass":false,"measured":true,"evidence":"روابط داخلية=0 · رابط الرئيسية=False"},"oq.5":{"pass":false,"measured":true,"evidence":"جملة × أو ÷ بناتج=False"},"oq.5b":{"pass":false,"measured":true,"evidence":"مفيش جملة حساب بناتج"},"oq.6":{"pass":true,"measured":true,"evidence":"روابط ميتة (داخلي+خارجي)=لا"},"oq.7":{"pass":true,"measured":true,"evidence":"روابط داخلة=3"},"oq.8":{"pass":true,"measured":true,"evidence":"تكرار العنوان=1"},"oq.9":{"pass":true,"measured":true,"evidence":"canonical=https://msalah3003-blip.github.io/brands/ar/v/19/"},"oq.10":{"pass":true,"measured":true,"evidence":"lang=ar dir=rtl"},"oq.11":{"pass":true,"measured":true,"evidence":"مصادر مميزة=0 · نطاقات مكررة=صفر"},"oq.12":{"pass":false,"measured":true,"evidence":"شكل واحد بـalt وصفي=False · صور=2 (المعلومة والترخيص مراجعة بشرية)"}},"checks":{"oq.1":false,"oq.2":false,"oq.3":false,"oq.4":false,"oq.5":false,"oq.5b":false,"oq.6":true,"oq.7":true,"oq.8":true,"oq.9":true,"oq.10":true,"oq.11":true,"oq.12":false},"core":["oq.1","oq.2","oq.3","oq.4","oq.5","oq.6","oq.7","oq.8","oq.9","oq.10","oq.11","oq.12"]},{"url":"https://msalah3003-blip.github.io/brands/ar/v/16/","type":"service","type_label":"خدمية","sitemap":"exclude_by_type","status":200,"type_why":"كلمات 44 وروابط 3 — صفحة خدمية/قصيرة","eligible":false,"reasons":[],"passed_oq":0,"passed_oq_any":0,"title":"القطط والكلاب تحت سقف واحد: كيف يتكيفان؟ | عالم واحد","warnings":[{"id":"page.type_excluded","status":"excluded","title":"مستبعدة بسبب النوع (service) — مش فاشلة ومش في مقام المقالات","evidence":"كلمات 44 وروابط 3 — صفحة خدمية/قصيرة"}]},{"url":"https://msalah3003-blip.github.io/brands/ar/v/14/","type":"article","type_label":"مقال","sitemap":"include_if_pass","status":200,"type_why":"صفحة محتوى (كلمات 1612)","eligible":false,"declared_type":null,"unclassified":true,"type_source":"heuristic","type_conflict":null,"passed_oq":7,"passed_oq_any":7,"words":1612,"words_independent":1612,"count_mismatch":false,"title":"لولو وماكس وسرّ شجرة التين | عالم واحد","reasons":[{"id":"oq.2","title":"5 مؤسسات مصادر","status":"fail","evidence":"مؤسسات=0 []"},{"id":"oq.3","title":"3 مصادر غير ويكيميديا","status":"fail","evidence":"غير ويكيميديا=0 []"},{"id":"oq.4","title":"5 روابط داخلية مع الرئيسية","status":"fail","evidence":"روابط داخلية=0 · رابط الرئيسية=False"},{"id":"oq.5b","title":"جملة حساب بأي عملية (+ − × ÷)","status":"fail","evidence":"مفيش جملة حساب بناتج"},{"id":"oq.12","title":"صورة واحدة على الأقل بـalt وصفي","status":"fail","evidence":"شكل واحد بـalt وصفي=False · صور=2 (المعلومة والترخيص مراجعة بشرية)"}],"warnings":[],"oq":{"oq.1":{"pass":true,"measured":true,"evidence":"كلمات=1612 (الحد 1200)"},"oq.2":{"pass":false,"measured":true,"evidence":"مؤسسات=0 []"},"oq.3":{"pass":false,"measured":true,"evidence":"غير ويكيميديا=0 []"},"oq.4":{"pass":false,"measured":true,"evidence":"روابط داخلية=0 · رابط الرئيسية=False"},"oq.5":{"pass":false,"measured":true,"evidence":"جملة × أو ÷ بناتج=False"},"oq.5b":{"pass":false,"measured":true,"evidence":"مفيش جملة حساب بناتج"},"oq.6":{"pass":true,"measured":true,"evidence":"روابط ميتة (داخلي+خارجي)=لا"},"oq.7":{"pass":true,"measured":true,"evidence":"روابط داخلة=3"},"oq.8":{"pass":true,"measured":true,"evidence":"تكرار العنوان=1"},"oq.9":{"pass":true,"measured":true,"evidence":"canonical=https://msalah3003-blip.github.io/brands/ar/v/14/"},"oq.10":{"pass":true,"measured":true,"evidence":"lang=ar dir=rtl"},"oq.11":{"pass":true,"measured":true,"evidence":"مصادر مميزة=0 · نطاقات مكررة=صفر"},"oq.12":{"pass":false,"measured":true,"evidence":"شكل واحد بـalt وصفي=False · صور=2 (المعلومة والترخيص مراجعة بشرية)"}},"checks":{"oq.1":true,"oq.2":false,"oq.3":false,"oq.4":false,"oq.5":false,"oq.5b":false,"oq.6":true,"oq.7":true,"oq.8":true,"oq.9":true,"oq.10":true,"oq.11":true,"oq.12":false},"core":["oq.1","oq.2","oq.3","oq.4","oq.5","oq.6","oq.7","oq.8","oq.9","oq.10","oq.11","oq.12"]},{"url":"https://msalah3003-blip.github.io/brands/ar/about/index.html?lang=ar","type":"info","type_label":"صفحة معلومات","sitemap":"include_if_pass","status":200,"type_why":"صفحة معلومات (about): بتتقاس تقنيًا بس","eligible":false,"declared_type":null,"unclassified":false,"type_source":"heuristic","type_conflict":null,"passed_oq":5,"passed_oq_any":5,"words":57,"words_independent":94,"count_mismatch":true,"title":"من نحن | عالم واحد","reasons":[{"id":"pt.desc","title":"pt.desc","status":"fail","evidence":"لا"}],"warnings":[],"oq":{"pt.status":{"pass":true,"measured":true,"evidence":"نعم"},"pt.canonical":{"pass":true,"measured":true,"evidence":"نعم"},"pt.title":{"pass":true,"measured":true,"evidence":"نعم"},"pt.desc":{"pass":false,"measured":true,"evidence":"لا"},"pt.hreflang":{"pass":true,"measured":true,"evidence":"نعم"},"oq.6":{"pass":true,"measured":true,"evidence":"نعم"},"oq.12":{"pass":false,"measured":true,"evidence":"لا"}},"checks":{"pt.status":true,"pt.canonical":true,"pt.title":true,"pt.desc":false,"pt.hreflang":true,"oq.6":true,"oq.12":false},"core":["pt.status","pt.canonical","pt.title","pt.desc","pt.hreflang","oq.6","oq.12"]},{"url":"https://msalah3003-blip.github.io/brands/ar/contact/index.html?lang=ar","type":"service","type_label":"خدمية","sitemap":"exclude_by_type","status":200,"type_why":"المسار فيه كلمة صفحة خدمية (contact)","eligible":false,"reasons":[],"passed_oq":0,"passed_oq_any":0,"title":"اتصل بنا | عالم واحد","warnings":[{"id":"page.type_excluded","status":"excluded","title":"مستبعدة بسبب النوع (service) — مش فاشلة ومش في مقام المقالات","evidence":"المسار فيه كلمة صفحة خدمية (contact)"}]},{"url":"https://msalah3003-blip.github.io/brands/ar/terms/index.html?lang=ar","type":"info","type_label":"صفحة معلومات","sitemap":"include_if_pass","status":200,"type_why":"صفحة معلومات (terms): بتتقاس تقنيًا بس","eligible":false,"declared_type":null,"unclassified":false,"type_source":"heuristic","type_conflict":null,"passed_oq":5,"passed_oq_any":5,"words":72,"words_independent":109,"count_mismatch":true,"title":"شروط الاستخدام | عالم واحد","reasons":[{"id":"pt.desc","title":"pt.desc","status":"fail","evidence":"لا"}],"warnings":[],"oq":{"pt.status":{"pass":true,"measured":true,"evidence":"نعم"},"pt.canonical":{"pass":true,"measured":true,"evidence":"نعم"},"pt.title":{"pass":true,"measured":true,"evidence":"نعم"},"pt.desc":{"pass":false,"measured":true,"evidence":"لا"},"pt.hreflang":{"pass":true,"measured":true,"evidence":"نعم"},"oq.6":{"pass":true,"measured":true,"evidence":"نعم"},"oq.12":{"pass":false,"measured":true,"evidence":"لا"}},"checks":{"pt.status":true,"pt.canonical":true,"pt.title":true,"pt.desc":false,"pt.hreflang":true,"oq.6":true,"oq.12":false},"core":["pt.status","pt.canonical","pt.title","pt.desc","pt.hreflang","oq.6","oq.12"]},{"url":"https://msalah3003-blip.github.io/brands/ar/privacy/","type":"info","type_label":"صفحة معلومات","sitemap":"include_if_pass","status":200,"type_why":"صفحة معلومات (privacy): بتتقاس تقنيًا بس","eligible":false,"declared_type":null,"unclassified":false,"type_source":"heuristic","type_conflict":null,"passed_oq":5,"passed_oq_any":5,"words":82,"words_independent":115,"count_mismatch":true,"title":"سياسة الخصوصية | عالم واحد","reasons":[{"id":"pt.desc","title":"pt.desc","status":"fail","evidence":"لا"}],"warnings":[],"oq":{"pt.status":{"pass":true,"measured":true,"evidence":"نعم"},"pt.canonical":{"pass":true,"measured":true,"evidence":"نعم"},"pt.title":{"pass":true,"measured":true,"evidence":"نعم"},"pt.desc":{"pass":false,"measured":true,"evidence":"لا"},"pt.hreflang":{"pass":true,"measured":true,"evidence":"نعم"},"oq.6":{"pass":true,"measured":true,"evidence":"نعم"},"oq.12":{"pass":false,"measured":true,"evidence":"لا"}},"checks":{"pt.status":true,"pt.canonical":true,"pt.title":true,"pt.desc":false,"pt.hreflang":true,"oq.6":true,"oq.12":false},"core":["pt.status","pt.canonical","pt.title","pt.desc","pt.hreflang","oq.6","oq.12"]}],"fingerprint":"a93e31359cf6f114:24","spec_hash":"957a9d20bc232a7c"}
+{
+ "url": "https://msalah3003-blip.github.io/brands",
+ "platform": "github",
+ "checked_at": "2026-12-14T22:44:29+0000",
+ "checker_version": "1.10.3",
+ "pages_checked": 23,
+ "pages_discovered": 24,
+ "crawl": {
+  "found": 24,
+  "cut": false,
+  "seconds": 7.3,
+  "budget_s": 90,
+  "depth": 3
+ },
+ "google": {
+  "pass": 31,
+  "fail": 18,
+  "not_measured": 6,
+  "na": 1,
+  "pct": 63.3,
+  "band": {
+   "min": 60,
+   "key": "needs_fixes",
+   "label": "محتاج إصلاحات"
+  },
+  "blockers": [
+   {
+    "id": "2.8",
+    "title": "كل صفحة أساسية تستخدم Canonical صحيح",
+    "evidence": "canonical مختلف: ['https://msalah3003-blip.github.io/brands/ -> https://msalah3003-blip.github.io/brands/ar/']",
+    "fix": "GitHub: تأكد إن canonical فيه المسار الكامل والامتداد الصح (.html)."
+   }
+  ]
+ },
+ "overqualified": {
+  "pages": 3,
+  "scope": "مقالات بس (type=article)",
+  "pages_all12": 0,
+  "pct": 0.0,
+  "pages_all12_confirmed": 0,
+  "pages_all12_any_operator": 0,
+  "pct_any_operator": 0.0,
+  "note": "all12 = صفر بنود فاشلة بين البنود المقيسة؛ confirmed = ومفيش بند غير مقيس كمان."
+ },
+ "gate": {
+  "merged_number": "مفيش رقم مدمج بالقصد: النتيجة مفصولة بالنوع في by_type",
+  "articles": {
+   "pages": 3,
+   "eligible": 0,
+   "pct": 0.0
+  },
+  "index_pages": {
+   "pages": 10,
+   "eligible": 0,
+   "pct": 0.0
+  },
+  "service_pages": 4,
+  "by_type": {
+   "index": {
+    "pages": 10,
+    "pass": 0,
+    "fail": 10,
+    "not_measured": 0,
+    "unclassified": 0,
+    "type_conflicts": 0,
+    "note": "pass + fail + not_measured = الصفحات المقيسة؛ not_measured مش pass: الرقم ناقص لحد المراجعة."
+   },
+   "info": {
+    "pages": 6,
+    "pass": 0,
+    "fail": 6,
+    "not_measured": 0,
+    "unclassified": 0,
+    "type_conflicts": 0,
+    "note": "pass + fail + not_measured = الصفحات المقيسة؛ not_measured مش pass: الرقم ناقص لحد المراجعة."
+   },
+   "service": {
+    "pages": 4,
+    "pass": 0,
+    "fail": 0,
+    "not_measured": 0,
+    "unclassified": 0,
+    "type_conflicts": 0,
+    "note": "مستبعد بالنوع"
+   },
+   "article": {
+    "pages": 3,
+    "pass": 0,
+    "fail": 3,
+    "not_measured": 0,
+    "unclassified": 3,
+    "type_conflicts": 0,
+    "note": "pass + fail + not_measured = الصفحات المقيسة؛ not_measured مش pass: الرقم ناقص لحد المراجعة."
+   }
+  },
+  "blocked_pages": 0,
+  "not_yet_article": {
+   "count": 3,
+   "why": [
+    {
+     "url": "https://msalah3003-blip.github.io/brands/ar/b/science/",
+     "reasons": [
+      "oq.1",
+      "oq.2",
+      "oq.4",
+      "oq.5b",
+      "oq.12"
+     ]
+    },
+    {
+     "url": "https://msalah3003-blip.github.io/brands/ar/v/19/",
+     "reasons": [
+      "oq.1",
+      "oq.2",
+      "oq.3",
+      "oq.4",
+      "oq.5b",
+      "oq.12"
+     ]
+    },
+    {
+     "url": "https://msalah3003-blip.github.io/brands/ar/v/14/",
+     "reasons": [
+      "oq.2",
+      "oq.3",
+      "oq.4",
+      "oq.5b",
+      "oq.12"
+     ]
+    }
+   ]
+  },
+  "criteria": [
+   "oq.1",
+   "oq.2",
+   "oq.3",
+   "oq.4",
+   "oq.5b",
+   "oq.6",
+   "oq.7",
+   "oq.8",
+   "oq.9",
+   "oq.10",
+   "oq.11",
+   "oq.12"
+  ],
+  "site_blocker_fails": [],
+  "warnings_note": "أي بند غير مقيس بيظهر كتحذير ومش بيأهل الصفحة تلقائيًا — الأهلية بتتحسب على المقيس بس، والباقي بيظهر في الشاشة."
+ },
+ "items": [
+  {
+   "id": "1.1",
+   "stage": 1,
+   "title": "الموقع يعمل دون أخطاء",
+   "status": "pass",
+   "evidence": "الرئيسية 200 · الصفحات [200, 200, 200, 200, 200, 200, 200, 200, 200, 200, 200, 200, 200, 200, 200, 200, 200, 200, 200, 200, 200, 200, 200]",
+   "blocker": true,
+   "fix": "GitHub: Actions ← آخر نشر Pages، وشوف لو الـdeploy فشل. المشروع لازم يطلع index.html من الفرع المنشور."
+  },
+  {
+   "id": "1.2",
+   "stage": 1,
+   "title": "HTTPS وشهادة SSL سليمة",
+   "status": "pass",
+   "evidence": "https status=200 error=none",
+   "blocker": true,
+   "fix": "GitHub: Settings ← Pages ← Enforce HTTPS، واستنى إصدار الشهادة."
+  },
+  {
+   "id": "1.3",
+   "stage": 1,
+   "title": "إصدار أساسي موحد للدومين",
+   "status": "pass",
+   "evidence": "www.msalah3003-blip.github.io status=0 final=https://www.msalah3003-blip.github.io/",
+   "blocker": false,
+   "fix": "GitHub: الدومين على github.io بس، مفيش نسخة www، فالبند مقبول تلقائيًا."
+  },
+  {
+   "id": "1.4",
+   "stage": 1,
+   "title": "روابط HTTP تحول إلى HTTPS",
+   "status": "pass",
+   "evidence": "http -> 200 https://msalah3003-blip.github.io/brands/",
+   "blocker": true,
+   "fix": "GitHub: Enforce HTTPS مفعّل في Settings ← Pages."
+  },
+  {
+   "id": "1.5",
+   "stage": 1,
+   "title": "لا توجد حلقات تحويل",
+   "status": "pass",
+   "evidence": "سلسلة التحويل: [0]",
+   "blocker": false,
+   "fix": "GitHub: شيل أي redirect rule في _redirects أو في Cloudflare بترجع لنفس المسار."
+  },
+  {
+   "id": "1.6",
+   "stage": 1,
+   "title": "السيرفر مستقر بلا أخطاء 5xx",
+   "status": "pass",
+   "evidence": "5xx=0 من 24 طلب",
+   "blocker": false,
+   "fix": "GitHub: أخطاء 5xx من Pages؛ أعد النشر وشوف حالة Pages."
+  },
+  {
+   "id": "1.7",
+   "stage": 1,
+   "title": "الصفحات المهمة تعيد 200",
+   "status": "pass",
+   "evidence": "الرئيسية 200 · الصفحات [200, 200, 200, 200, 200, 200, 200, 200, 200, 200, 200, 200, 200, 200, 200, 200, 200, 200, 200, 200, 200, 200, 200] · sitemap ok",
+   "blocker": true,
+   "fix": "GitHub: تأكد إن index.html موجود في جذر المشروع وإن sitemap.xml متولّد ومرفوع."
+  },
+  {
+   "id": "1.8",
+   "stage": 1,
+   "title": "لا صفحات أساسية تتطلب تسجيل دخول",
+   "status": "pass",
+   "evidence": "401/403=[]",
+   "blocker": true,
+   "fix": "GitHub: المشروع عام (Public) وPages منشور للعامة، مش Private."
+  },
+  {
+   "id": "2.1",
+   "stage": 2,
+   "title": "robots.txt موجود أو إعداداته صحيحة",
+   "status": "pass",
+   "evidence": "robots.txt 200 · 85 بايت",
+   "blocker": false,
+   "fix": "GitHub: ضيف robots.txt في الجذر فيه Sitemap: وأي Allow مطلوب."
+  },
+  {
+   "id": "2.2",
+   "stage": 2,
+   "title": "Robots.txt لا يمنع الصفحات المهمة",
+   "status": "pass",
+   "evidence": "Disallow=لا شيء",
+   "blocker": true,
+   "fix": "GitHub: راجع robots.txt وشيل أي Disallow على / أو على مجلد المقالات."
+  },
+  {
+   "id": "2.3",
+   "stage": 2,
+   "title": "لا يوجد Meta Noindex غير مقصود",
+   "status": "pass",
+   "evidence": "noindex على 0 صفحة مش مؤهلة من الأصل (مسموح) — مفيش صفحة مؤهلة عليها noindex",
+   "blocker": true,
+   "fix": "GitHub: شيل <meta name=robots content=noindex> من القالب أو من الصفحة."
+  },
+  {
+   "id": "2.4",
+   "stage": 2,
+   "title": "لا يوجد X-Robots-Tag مانع",
+   "status": "pass",
+   "evidence": "X-Robots-Tag noindex=0",
+   "blocker": true,
+   "fix": "GitHub: شيل أي ترويسة X-Robots-Tag من Cloudflare أو من إعدادات المستودع."
+  },
+  {
+   "id": "2.5",
+   "stage": 2,
+   "title": "Googlebot يصل إلى المحتوى الأساسي",
+   "status": "pass",
+   "evidence": "Googlebot status=200 bytes=3226 من 3226",
+   "blocker": true,
+   "fix": "GitHub: مفيش حجب؛ لو فيه Cloudflare challenge على المسار شيله للزوار العاديين."
+  },
+  {
+   "id": "2.6",
+   "stage": 2,
+   "title": "المحتوى الأساسي يظهر لمحرك البحث",
+   "status": "not measured",
+   "evidence": "كلمات HTML الخام=85 (لو الصفحة SPA يبقى محتاج تنفيذ JS)",
+   "blocker": true,
+   "fix": "GitHub: لو الصفحة SPA، أضف prerender أو HTML ثابت للمحتوى الأساسي."
+  },
+  {
+   "id": "2.7",
+   "stage": 2,
+   "title": "لا توجد أخطاء Canonical",
+   "status": "pass",
+   "evidence": "ناقص=لا · هوست مختلف=لا",
+   "blocker": true,
+   "fix": "GitHub: ضيف <link rel=canonical> في head لكل صفحة يشاور على نفسها."
+  },
+  {
+   "id": "2.8",
+   "stage": 2,
+   "title": "كل صفحة أساسية تستخدم Canonical صحيح",
+   "status": "fail",
+   "evidence": "canonical مختلف: ['https://msalah3003-blip.github.io/brands/ -> https://msalah3003-blip.github.io/brands/ar/']",
+   "blocker": true,
+   "fix": "GitHub: تأكد إن canonical فيه المسار الكامل والامتداد الصح (.html)."
+  },
+  {
+   "id": "2.9",
+   "stage": 2,
+   "title": "لا صفحات مهمة محجوبة بإعدادات المنصة",
+   "status": "pass",
+   "evidence": "تركيب 2.3+2.4+robots+sitemap",
+   "blocker": true,
+   "fix": "GitHub: راجع إعدادات Pages وrobots والترويسات مرة واحدة."
+  },
+  {
+   "id": "3.1",
+   "stage": 3,
+   "title": "يوجد Sitemap صحيح",
+   "status": "pass",
+   "evidence": "ملفات [200] · روابط 24",
+   "blocker": false,
+   "fix": "GitHub: ولّد sitemap.xml فيه كل صفحات المحتوى وحطه في الجذر."
+  },
+  {
+   "id": "3.2",
+   "stage": 3,
+   "title": "Sitemap يحتوي على الصفحات الأساسية فقط",
+   "status": "pass",
+   "evidence": "روابط غير محتوى=لا · مكرر=0",
+   "blocker": false,
+   "fix": "GitHub: استثني صفحات البحث والوسوم من توليد الخريطة."
+  },
+  {
+   "id": "3.3",
+   "stage": 3,
+   "title": "الصفحات المهمة مرتبطة بروابط داخلية",
+   "status": "fail",
+   "evidence": "روابط داخلية لكل صفحة=[14, 13, 14, 14, 0, 14, 13, 13, 13, 0, 13, 13, 3, 13, 13, 13, 0, 3, 0, 14, 14, 14, 14]",
+   "blocker": false,
+   "fix": "GitHub: ضيف بلوك «اقرأ كمان» في كل صفحة فيه روابط لصفحات تانية."
+  },
+  {
+   "id": "3.4",
+   "stage": 3,
+   "title": "لا توجد صفحات يتيمة مهمة",
+   "status": "pass",
+   "evidence": "10/10 من أحدث روابط الخريطة ليها رابط داخلي",
+   "blocker": false,
+   "fix": "GitHub: ضيف صفحة فهرس بتوصل لكل صفحة، أو لينك من الرئيسية."
+  },
+  {
+   "id": "3.5",
+   "stage": 3,
+   "title": "لا توجد روابط داخلية مكسورة",
+   "status": "pass",
+   "evidence": "فحص 20 داخلي + 3 خارجي · ميت=صفر · غير متحقق(حجب/رفض بوت)=1 · نطاقات بترفض البوتات=لا",
+   "blocker": false,
+   "fix": "GitHub: صحّح المسارات النسبية، خصوصًا لو الصفحة اتنقلت."
+  },
+  {
+   "id": "3.6",
+   "stage": 3,
+   "title": "لا توجد سلاسل تحويلات طويلة",
+   "status": "pass",
+   "evidence": "عدد القفزات=0",
+   "blocker": false,
+   "fix": "GitHub: شيل أي تحويل وسيط في _redirects."
+  },
+  {
+   "id": "3.7",
+   "stage": 3,
+   "title": "روابط URL واضحة وثابتة",
+   "status": "pass",
+   "evidence": "روابط مولّدة/باراميتر=لا",
+   "blocker": false,
+   "fix": "GitHub: أسماء ملفات بمعنى بدل أرقام أو مسارات عشوائية."
+  },
+  {
+   "id": "3.8",
+   "stage": 3,
+   "title": "صفحات الفلاتر والبحث لا تنشئ تكرارًا",
+   "status": "pass",
+   "evidence": "صفحات فلترة في الخريطة=لا",
+   "blocker": false,
+   "fix": "GitHub: مفيش صفحات بحث مولّدة؛ لو فيه، احجبها في robots."
+  },
+  {
+   "id": "3.9",
+   "stage": 3,
+   "title": "التصنيفات والأقسام منظمة",
+   "status": "fail",
+   "evidence": "مفيش تصنيفات مربوطة من المقالات",
+   "blocker": false,
+   "fix": "GitHub: اعمل صفحات أقسام أو وسوم بتربط المقالات."
+  },
+  {
+   "id": "3.10",
+   "stage": 3,
+   "title": "توجد صفحة 404 مناسبة",
+   "status": "pass",
+   "evidence": "404 status=404 · صفحة بهوية الموقع=True",
+   "blocker": false,
+   "fix": "GitHub: ضيف 404.html في الجذر."
+  },
+  {
+   "id": "4.1",
+   "stage": 4,
+   "title": "كل صفحة لها Title فريد",
+   "status": "pass",
+   "evidence": "24 عنوان مميز من 24",
+   "blocker": false,
+   "fix": "GitHub: عنوان مختلف لكل صفحة."
+  },
+  {
+   "id": "4.2",
+   "stage": 4,
+   "title": "كل صفحة مهمة لها Meta Description مناسب",
+   "status": "fail",
+   "evidence": "وصف ناقص/قصير على: ['https://msalah3003-blip.github.io/brands/ar/', 'https://msalah3003-blip.github.io/brands/en/about/', 'https://msalah3003-blip.github.io/brands/en/contact/']",
+   "blocker": false,
+   "fix": "GitHub: ضيف meta description لكل صفحة."
+  },
+  {
+   "id": "4.3",
+   "stage": 4,
+   "title": "يوجد H1 واضح",
+   "status": "pass",
+   "evidence": "صفحات مش فيها H1 واحد: لا شيء",
+   "blocker": false,
+   "fix": "GitHub: H1 واحد في الصفحة، والباقي H2."
+  },
+  {
+   "id": "4.4",
+   "stage": 4,
+   "title": "العناوين H2 وH3 منظمة",
+   "status": "fail",
+   "evidence": "H2/H3 لكل صفحة=[(2, 0), (2, 3), (0, 0), (0, 0), (2, 0), (0, 0), (0, 0), (0, 0), (0, 0), (11, 0), (0, 0), (0, 0), (0, 3), (0, 0), (0, 0), (0, 0), (2, 2), (2, 2), (2, 2), (0, 0), (0, 0), (0, 0), (2, 0)]",
+   "blocker": false,
+   "fix": "GitHub: نفس القاعدة، ومتحولش نص عادي لعنوان بالشكل بس."
+  },
+  {
+   "id": "4.5",
+   "stage": 4,
+   "title": "المحتوى أصلي ويقدم قيمة",
+   "status": "fail",
+   "evidence": "كلمات=[38, 61, 69, 33, 67, 80, 30, 30, 30, 984, 31, 30, 31, 31, 30, 30, 1002, 44, 1612, 57, 34, 72, 82] · نصوص مكررة=0",
+   "blocker": false,
+   "fix": "GitHub: وسّع الصفحة بمحتوى أصلي."
+  },
+  {
+   "id": "4.6",
+   "stage": 4,
+   "title": "المحتوى يجيب عن نية البحث",
+   "status": "not measured",
+   "evidence": "نية البحث تحتاج مراجعة تحريرية؛ القياس الآلي مش دليل",
+   "blocker": false,
+   "fix": "GitHub: نفس القاعدة."
+  },
+  {
+   "id": "4.7",
+   "stage": 4,
+   "title": "لا توجد صفحات فارغة",
+   "status": "fail",
+   "evidence": "صفحات تحت 300 كلمة=['https://msalah3003-blip.github.io/brands/en/index.html?lang=en', 'https://msalah3003-blip.github.io/brands/ar/', 'https://msalah3003-blip.github.io/brands/en/about/']",
+   "blocker": false,
+   "fix": "GitHub: احذف الصفحات الفارغة أو ادمجها."
+  },
+  {
+   "id": "4.8",
+   "stage": 4,
+   "title": "لا توجد مقالات منسوخة",
+   "status": "pass",
+   "evidence": "نصوص متطابقة بين الصفحات=0",
+   "blocker": false,
+   "fix": "GitHub: نفس القاعدة."
+  },
+  {
+   "id": "4.9",
+   "stage": 4,
+   "title": "الصور محسنة ولها Alt وصفي",
+   "status": "fail",
+   "evidence": "صور بـalt وصفي=0/12",
+   "blocker": false,
+   "fix": "GitHub: ضيف alt وصفي لكل <img>."
+  },
+  {
+   "id": "4.10",
+   "stage": 4,
+   "title": "توجد روابط داخلية ذات صلة",
+   "status": "fail",
+   "evidence": "روابط داخلية لكل مقال=[14, 13, 14, 14, 0, 14, 13, 13, 13, 0, 13, 13, 3, 13, 13, 13, 0, 3, 0, 14, 14, 14, 14]",
+   "blocker": false,
+   "fix": "GitHub: ضيف روابط لمقالات مرتبطة."
+  },
+  {
+   "id": "4.11",
+   "stage": 4,
+   "title": "معلومات الكاتب أو الجهة الناشرة",
+   "status": "pass",
+   "evidence": "اسم كاتب/جهة ناشرة في schema أو رابط عن الموقع",
+   "blocker": false,
+   "fix": "GitHub: أضف صفحة عن الموقع واسم الناشر."
+  },
+  {
+   "id": "4.12",
+   "stage": 4,
+   "title": "مصادر موثوقة للموضوعات",
+   "status": "fail",
+   "evidence": "روابط خارجية لكل مقال=[0, 0, 0, 0, 0, 0, 0, 0, 0, 3, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]",
+   "blocker": false,
+   "fix": "GitHub: ضيف قسم مصادر في كل صفحة محتوى."
+  },
+  {
+   "id": "5.1",
+   "stage": 5,
+   "title": "الموقع متوافق مع الهواتف",
+   "status": "fail",
+   "evidence": "viewport=''",
+   "blocker": false,
+   "fix": "GitHub: ضيف <meta name=viewport content=width=device-width,initial-scale=1>."
+  },
+  {
+   "id": "5.2",
+   "stage": 5,
+   "title": "المحتوى الأساسي متاح على نسخة الهاتف",
+   "status": "pass",
+   "evidence": "موبايل status=200 كلمات=483 مقابل 27",
+   "blocker": false,
+   "fix": "GitHub: تأكد إن المحتوى مش مخفي بـCSS على الموبايل."
+  },
+  {
+   "id": "5.3",
+   "stage": 5,
+   "title": "الصفحات سهلة الاستخدام والتنقل",
+   "status": "fail",
+   "evidence": "روابط تنقل=1 · روابط داخلية=7",
+   "blocker": false,
+   "fix": "GitHub: ضيف هيدر فيه روابط الأقسام."
+  },
+  {
+   "id": "5.4",
+   "stage": 5,
+   "title": "الصور مضغوطة",
+   "status": "pass",
+   "evidence": "أحجام=[14, 11, 9] كيلوبايت · أكبر من 250=0",
+   "blocker": false,
+   "fix": "GitHub: اضغط الصور وحولها WebP."
+  },
+  {
+   "id": "5.5",
+   "stage": 5,
+   "title": "لا توجد ملفات تعطل تحميل المحتوى",
+   "status": "fail",
+   "evidence": "سكربتات رأس=2 · ستايلات=0",
+   "blocker": false,
+   "fix": "GitHub: دمج الستايلات واستخدام defer."
+  },
+  {
+   "id": "5.6",
+   "stage": 5,
+   "title": "LCP لا يتجاوز 2.5 ثانية",
+   "status": "not measured",
+   "evidence": "PageSpeed Insights مش متاح في التشغيل ده — القياس محتاج مصدر بيانات حقيقي",
+   "blocker": false,
+   "fix": "GitHub: حسّن أكبر صورة/عنوان في أول الشاشة."
+  },
+  {
+   "id": "5.7",
+   "stage": 5,
+   "title": "INP لا يتجاوز 200 مللي ثانية",
+   "status": "not measured",
+   "evidence": "PageSpeed Insights مش متاح في التشغيل ده — القياس محتاج مصدر بيانات حقيقي",
+   "blocker": false,
+   "fix": "GitHub: قلل الجافاسكربت في التحميل الأول."
+  },
+  {
+   "id": "5.8",
+   "stage": 5,
+   "title": "CLS لا يتجاوز 0.1",
+   "status": "not measured",
+   "evidence": "PageSpeed Insights مش متاح في التشغيل ده — القياس محتاج مصدر بيانات حقيقي",
+   "blocker": false,
+   "fix": "GitHub: حدد أبعاد الصور والخطوط مسبقًا."
+  },
+  {
+   "id": "5.9",
+   "stage": 5,
+   "title": "لا توجد إعلانات أو نوافذ تحجب المحتوى",
+   "status": "not measured",
+   "evidence": "سكربتات إعلانات متداخلة=مفيش دليل — مش معناه إن مفيش إعلان",
+   "blocker": false,
+   "fix": "GitHub: مفيش إعلانات على صفحات المشاريع."
+  },
+  {
+   "id": "6.1",
+   "stage": 6,
+   "title": "صفحة من نحن موجودة عند الحاجة",
+   "status": "fail",
+   "evidence": "صفحة عن الموقع: موجودة (الرابط) بس مش مربوطة من الرئيسية — جوجل بيعتمد على الربط",
+   "blocker": false,
+   "fix": "GitHub: أنشئ about/index.html واربطها."
+  },
+  {
+   "id": "6.2",
+   "stage": 6,
+   "title": "صفحة اتصل بنا أو وسيلة تواصل",
+   "status": "fail",
+   "evidence": "صفحة تواصل: موجودة (الرابط) بس مش مربوطة من الرئيسية — جوجل بيعتمد على الربط",
+   "blocker": false,
+   "fix": "GitHub: أنشئ contact/index.html أو لينك تواصل واضح."
+  },
+  {
+   "id": "6.3",
+   "stage": 6,
+   "title": "سياسة الخصوصية موجودة عند الحاجة",
+   "status": "fail",
+   "evidence": "صفحة خصوصية: موجودة (الرابط) بس مش مربوطة من الرئيسية — جوجل بيعتمد على الربط",
+   "blocker": false,
+   "fix": "GitHub: اربط كل صفحة بصفحة الخصوصية في الجذر."
+  },
+  {
+   "id": "6.4",
+   "stage": 6,
+   "title": "الشروط وإخلاء المسؤولية",
+   "status": "fail",
+   "evidence": "صفحة شروط: موجودة (الرابط) بس مش مربوطة من الرئيسية — جوجل بيعتمد على الربط",
+   "blocker": false,
+   "fix": "GitHub: اربط صفحة الشروط من الفوتر."
+  },
+  {
+   "id": "6.5",
+   "stage": 6,
+   "title": "بيانات المؤسسة أو الكاتب واضحة",
+   "status": "pass",
+   "evidence": "بيانات كاتب/ناشر",
+   "blocker": false,
+   "fix": "GitHub: اسم الناشر في الفوتر وصفحة عن الموقع."
+  },
+  {
+   "id": "6.6",
+   "stage": 6,
+   "title": "Schema مناسبة لنوع الصفحة",
+   "status": "fail",
+   "evidence": "أنواع schema=['VideoObject']",
+   "blocker": false,
+   "fix": "GitHub: ضيف JSON-LD نوعه Article أو WebPage."
+  },
+  {
+   "id": "6.7",
+   "stage": 6,
+   "title": "لا توجد بيانات منظمة مضللة",
+   "status": "pass",
+   "evidence": "تقييمات في schema=لا",
+   "blocker": false,
+   "fix": "GitHub: شيل أي تقييم أو سعر مش حقيقي."
+  },
+  {
+   "id": "6.8",
+   "stage": 6,
+   "title": "المعلومات التجارية متسقة",
+   "status": "na",
+   "evidence": "محتوى تجاري=مفيش",
+   "blocker": false,
+   "fix": "GitHub: نفس القاعدة."
+  }
+ ],
+ "pages": [
+  {
+   "url": "https://msalah3003-blip.github.io/brands/en/index.html?lang=en",
+   "type": "index",
+   "type_label": "فهرس",
+   "sitemap": "include_if_pass",
+   "status": 200,
+   "type_why": "المسار ينتهي بـindex.html",
+   "eligible": false,
+   "declared_type": null,
+   "unclassified": false,
+   "type_source": "heuristic",
+   "type_conflict": null,
+   "passed_oq": 8,
+   "passed_oq_any": 8,
+   "words": 38,
+   "words_independent": 78,
+   "count_mismatch": true,
+   "title": "Home | ONE WORLD",
+   "reasons": [
+    {
+     "id": "oq.12",
+     "title": "صورة واحدة على الأقل بـalt وصفي",
+     "status": "fail",
+     "evidence": "لا"
+    }
+   ],
+   "warnings": [],
+   "oq": {
+    "pt.status": {
+     "pass": true,
+     "measured": true,
+     "evidence": "نعم"
+    },
+    "pt.canonical": {
+     "pass": true,
+     "measured": true,
+     "evidence": "نعم"
+    },
+    "pt.title": {
+     "pass": true,
+     "measured": true,
+     "evidence": "نعم"
+    },
+    "pt.desc": {
+     "pass": true,
+     "measured": true,
+     "evidence": "نعم"
+    },
+    "pt.not_thin": {
+     "pass": false,
+     "measured": true,
+     "evidence": "لا"
+    },
+    "pt.index_links": {
+     "pass": true,
+     "measured": true,
+     "evidence": "نعم"
+    },
+    "pt.hreflang": {
+     "pass": true,
+     "measured": true,
+     "evidence": "نعم"
+    },
+    "oq.6": {
+     "pass": true,
+     "measured": true,
+     "evidence": "نعم"
+    },
+    "oq.12": {
+     "pass": false,
+     "measured": true,
+     "evidence": "لا"
+    },
+    "oq.8": {
+     "pass": true,
+     "evidence": "نفس العنوان على 1 موقع من 48 موقع متقاس"
+    }
+   },
+   "checks": {
+    "pt.status": true,
+    "pt.canonical": true,
+    "pt.title": true,
+    "pt.desc": true,
+    "pt.not_thin": false,
+    "pt.index_links": true,
+    "pt.hreflang": true,
+    "oq.6": true,
+    "oq.12": false,
+    "oq.8": true
+   },
+   "core": [
+    "pt.status",
+    "pt.canonical",
+    "pt.title",
+    "pt.desc",
+    "pt.not_thin",
+    "pt.index_links",
+    "pt.hreflang",
+    "oq.6",
+    "oq.12"
+   ]
+  },
+  {
+   "url": "https://msalah3003-blip.github.io/brands/ar/",
+   "type": "index",
+   "type_label": "فهرس",
+   "sitemap": "include_if_pass",
+   "status": 200,
+   "type_why": "13 رابط داخلي و61 كلمة — صفحة تجميع",
+   "eligible": false,
+   "declared_type": null,
+   "unclassified": false,
+   "type_source": "heuristic",
+   "type_conflict": null,
+   "passed_oq": 7,
+   "passed_oq_any": 7,
+   "words": 61,
+   "words_independent": 67,
+   "count_mismatch": true,
+   "title": "الرئيسية | عالم واحد",
+   "reasons": [
+    {
+     "id": "pt.desc",
+     "title": "pt.desc",
+     "status": "fail",
+     "evidence": "لا"
+    },
+    {
+     "id": "oq.12",
+     "title": "صورة واحدة على الأقل بـalt وصفي",
+     "status": "fail",
+     "evidence": "لا"
+    }
+   ],
+   "warnings": [],
+   "oq": {
+    "pt.status": {
+     "pass": true,
+     "measured": true,
+     "evidence": "نعم"
+    },
+    "pt.canonical": {
+     "pass": true,
+     "measured": true,
+     "evidence": "نعم"
+    },
+    "pt.title": {
+     "pass": true,
+     "measured": true,
+     "evidence": "نعم"
+    },
+    "pt.desc": {
+     "pass": false,
+     "measured": true,
+     "evidence": "لا"
+    },
+    "pt.not_thin": {
+     "pass": false,
+     "measured": true,
+     "evidence": "لا"
+    },
+    "pt.index_links": {
+     "pass": true,
+     "measured": true,
+     "evidence": "نعم"
+    },
+    "pt.hreflang": {
+     "pass": true,
+     "measured": true,
+     "evidence": "نعم"
+    },
+    "oq.6": {
+     "pass": true,
+     "measured": true,
+     "evidence": "نعم"
+    },
+    "oq.12": {
+     "pass": false,
+     "measured": true,
+     "evidence": "لا"
+    },
+    "oq.8": {
+     "pass": true,
+     "evidence": "نفس العنوان على 1 موقع من 48 موقع متقاس"
+    }
+   },
+   "checks": {
+    "pt.status": true,
+    "pt.canonical": true,
+    "pt.title": true,
+    "pt.desc": false,
+    "pt.not_thin": false,
+    "pt.index_links": true,
+    "pt.hreflang": true,
+    "oq.6": true,
+    "oq.12": false,
+    "oq.8": true
+   },
+   "core": [
+    "pt.status",
+    "pt.canonical",
+    "pt.title",
+    "pt.desc",
+    "pt.not_thin",
+    "pt.index_links",
+    "pt.hreflang",
+    "oq.6",
+    "oq.12"
+   ]
+  },
+  {
+   "url": "https://msalah3003-blip.github.io/brands/en/about/",
+   "type": "info",
+   "type_label": "صفحة معلومات",
+   "sitemap": "include_if_pass",
+   "status": 200,
+   "type_why": "صفحة معلومات (about): بتتقاس تقنيًا بس",
+   "eligible": false,
+   "declared_type": null,
+   "unclassified": false,
+   "type_source": "heuristic",
+   "type_conflict": null,
+   "passed_oq": 6,
+   "passed_oq_any": 6,
+   "words": 69,
+   "words_independent": 109,
+   "count_mismatch": true,
+   "title": "About | عالم واحد",
+   "reasons": [
+    {
+     "id": "pt.desc",
+     "title": "pt.desc",
+     "status": "fail",
+     "evidence": "لا"
+    }
+   ],
+   "warnings": [],
+   "oq": {
+    "pt.status": {
+     "pass": true,
+     "measured": true,
+     "evidence": "نعم"
+    },
+    "pt.canonical": {
+     "pass": true,
+     "measured": true,
+     "evidence": "نعم"
+    },
+    "pt.title": {
+     "pass": true,
+     "measured": true,
+     "evidence": "نعم"
+    },
+    "pt.desc": {
+     "pass": false,
+     "measured": true,
+     "evidence": "لا"
+    },
+    "pt.hreflang": {
+     "pass": true,
+     "measured": true,
+     "evidence": "نعم"
+    },
+    "oq.6": {
+     "pass": true,
+     "measured": true,
+     "evidence": "نعم"
+    },
+    "oq.12": {
+     "pass": false,
+     "measured": true,
+     "evidence": "لا"
+    },
+    "oq.8": {
+     "pass": true,
+     "evidence": "نفس العنوان على 1 موقع من 48 موقع متقاس"
+    }
+   },
+   "checks": {
+    "pt.status": true,
+    "pt.canonical": true,
+    "pt.title": true,
+    "pt.desc": false,
+    "pt.hreflang": true,
+    "oq.6": true,
+    "oq.12": false,
+    "oq.8": true
+   },
+   "core": [
+    "pt.status",
+    "pt.canonical",
+    "pt.title",
+    "pt.desc",
+    "pt.hreflang",
+    "oq.6",
+    "oq.12"
+   ]
+  },
+  {
+   "url": "https://msalah3003-blip.github.io/brands/en/contact/",
+   "type": "service",
+   "type_label": "خدمية",
+   "sitemap": "exclude_by_type",
+   "status": 200,
+   "type_why": "المسار فيه كلمة صفحة خدمية (contact)",
+   "eligible": false,
+   "reasons": [],
+   "passed_oq": 0,
+   "passed_oq_any": 0,
+   "title": "Contact | عالم واحد",
+   "warnings": [
+    {
+     "id": "page.type_excluded",
+     "status": "excluded",
+     "title": "مستبعدة بسبب النوع (service) — مش فاشلة ومش في مقام المقالات",
+     "evidence": "المسار فيه كلمة صفحة خدمية (contact)"
+    }
+   ]
+  },
+  {
+   "url": "https://msalah3003-blip.github.io/brands/en/privacy/",
+   "type": "info",
+   "type_label": "صفحة معلومات",
+   "sitemap": "include_if_pass",
+   "status": 200,
+   "type_why": "صفحة معلومات (privacy): بتتقاس تقنيًا بس",
+   "eligible": false,
+   "declared_type": null,
+   "unclassified": false,
+   "type_source": "heuristic",
+   "type_conflict": null,
+   "passed_oq": 6,
+   "passed_oq_any": 6,
+   "words": 67,
+   "words_independent": 62,
+   "count_mismatch": true,
+   "title": "Privacy Policy | عالم واحد",
+   "reasons": [
+    {
+     "id": "pt.desc",
+     "title": "pt.desc",
+     "status": "fail",
+     "evidence": "لا"
+    }
+   ],
+   "warnings": [],
+   "oq": {
+    "pt.status": {
+     "pass": true,
+     "measured": true,
+     "evidence": "نعم"
+    },
+    "pt.canonical": {
+     "pass": true,
+     "measured": true,
+     "evidence": "نعم"
+    },
+    "pt.title": {
+     "pass": true,
+     "measured": true,
+     "evidence": "نعم"
+    },
+    "pt.desc": {
+     "pass": false,
+     "measured": true,
+     "evidence": "لا"
+    },
+    "pt.hreflang": {
+     "pass": true,
+     "measured": true,
+     "evidence": "نعم"
+    },
+    "oq.6": {
+     "pass": true,
+     "measured": true,
+     "evidence": "نعم"
+    },
+    "oq.12": {
+     "pass": false,
+     "measured": true,
+     "evidence": "لا"
+    },
+    "oq.8": {
+     "pass": true,
+     "evidence": "نفس العنوان على 1 موقع من 48 موقع متقاس"
+    }
+   },
+   "checks": {
+    "pt.status": true,
+    "pt.canonical": true,
+    "pt.title": true,
+    "pt.desc": false,
+    "pt.hreflang": true,
+    "oq.6": true,
+    "oq.12": false,
+    "oq.8": true
+   },
+   "core": [
+    "pt.status",
+    "pt.canonical",
+    "pt.title",
+    "pt.desc",
+    "pt.hreflang",
+    "oq.6",
+    "oq.12"
+   ]
+  },
+  {
+   "url": "https://msalah3003-blip.github.io/brands/en/terms/",
+   "type": "info",
+   "type_label": "صفحة معلومات",
+   "sitemap": "include_if_pass",
+   "status": 200,
+   "type_why": "صفحة معلومات (terms): بتتقاس تقنيًا بس",
+   "eligible": false,
+   "declared_type": null,
+   "unclassified": false,
+   "type_source": "heuristic",
+   "type_conflict": null,
+   "passed_oq": 6,
+   "passed_oq_any": 6,
+   "words": 80,
+   "words_independent": 119,
+   "count_mismatch": true,
+   "title": "Terms of Use | عالم واحد",
+   "reasons": [
+    {
+     "id": "pt.desc",
+     "title": "pt.desc",
+     "status": "fail",
+     "evidence": "لا"
+    }
+   ],
+   "warnings": [],
+   "oq": {
+    "pt.status": {
+     "pass": true,
+     "measured": true,
+     "evidence": "نعم"
+    },
+    "pt.canonical": {
+     "pass": true,
+     "measured": true,
+     "evidence": "نعم"
+    },
+    "pt.title": {
+     "pass": true,
+     "measured": true,
+     "evidence": "نعم"
+    },
+    "pt.desc": {
+     "pass": false,
+     "measured": true,
+     "evidence": "لا"
+    },
+    "pt.hreflang": {
+     "pass": true,
+     "measured": true,
+     "evidence": "نعم"
+    },
+    "oq.6": {
+     "pass": true,
+     "measured": true,
+     "evidence": "نعم"
+    },
+    "oq.12": {
+     "pass": false,
+     "measured": true,
+     "evidence": "لا"
+    },
+    "oq.8": {
+     "pass": true,
+     "evidence": "نفس العنوان على 1 موقع من 48 موقع متقاس"
+    }
+   },
+   "checks": {
+    "pt.status": true,
+    "pt.canonical": true,
+    "pt.title": true,
+    "pt.desc": false,
+    "pt.hreflang": true,
+    "oq.6": true,
+    "oq.12": false,
+    "oq.8": true
+   },
+   "core": [
+    "pt.status",
+    "pt.canonical",
+    "pt.title",
+    "pt.desc",
+    "pt.hreflang",
+    "oq.6",
+    "oq.12"
+   ]
+  },
+  {
+   "url": "https://msalah3003-blip.github.io/brands/ar/b/arch/",
+   "type": "index",
+   "type_label": "فهرس",
+   "sitemap": "include_if_pass",
+   "status": 200,
+   "type_why": "13 رابط داخلي و30 كلمة — صفحة تجميع",
+   "eligible": false,
+   "declared_type": null,
+   "unclassified": false,
+   "type_source": "heuristic",
+   "type_conflict": null,
+   "passed_oq": 7,
+   "passed_oq_any": 7,
+   "words": 30,
+   "words_independent": 71,
+   "count_mismatch": true,
+   "title": "عالم العمارة | عالم واحد",
+   "reasons": [
+    {
+     "id": "pt.desc",
+     "title": "pt.desc",
+     "status": "fail",
+     "evidence": "لا"
+    },
+    {
+     "id": "oq.12",
+     "title": "صورة واحدة على الأقل بـalt وصفي",
+     "status": "fail",
+     "evidence": "لا"
+    }
+   ],
+   "warnings": [],
+   "oq": {
+    "pt.status": {
+     "pass": true,
+     "measured": true,
+     "evidence": "نعم"
+    },
+    "pt.canonical": {
+     "pass": true,
+     "measured": true,
+     "evidence": "نعم"
+    },
+    "pt.title": {
+     "pass": true,
+     "measured": true,
+     "evidence": "نعم"
+    },
+    "pt.desc": {
+     "pass": false,
+     "measured": true,
+     "evidence": "لا"
+    },
+    "pt.not_thin": {
+     "pass": false,
+     "measured": true,
+     "evidence": "لا"
+    },
+    "pt.index_links": {
+     "pass": true,
+     "measured": true,
+     "evidence": "نعم"
+    },
+    "pt.hreflang": {
+     "pass": true,
+     "measured": true,
+     "evidence": "نعم"
+    },
+    "oq.6": {
+     "pass": true,
+     "measured": true,
+     "evidence": "نعم"
+    },
+    "oq.12": {
+     "pass": false,
+     "measured": true,
+     "evidence": "لا"
+    },
+    "oq.8": {
+     "pass": true,
+     "evidence": "نفس العنوان على 1 موقع من 48 موقع متقاس"
+    }
+   },
+   "checks": {
+    "pt.status": true,
+    "pt.canonical": true,
+    "pt.title": true,
+    "pt.desc": false,
+    "pt.not_thin": false,
+    "pt.index_links": true,
+    "pt.hreflang": true,
+    "oq.6": true,
+    "oq.12": false,
+    "oq.8": true
+   },
+   "core": [
+    "pt.status",
+    "pt.canonical",
+    "pt.title",
+    "pt.desc",
+    "pt.not_thin",
+    "pt.index_links",
+    "pt.hreflang",
+    "oq.6",
+    "oq.12"
+   ]
+  },
+  {
+   "url": "https://msalah3003-blip.github.io/brands/ar/b/smartfuture/",
+   "type": "index",
+   "type_label": "فهرس",
+   "sitemap": "include_if_pass",
+   "status": 200,
+   "type_why": "13 رابط داخلي و30 كلمة — صفحة تجميع",
+   "eligible": false,
+   "declared_type": null,
+   "unclassified": false,
+   "type_source": "heuristic",
+   "type_conflict": null,
+   "passed_oq": 7,
+   "passed_oq_any": 7,
+   "words": 30,
+   "words_independent": 71,
+   "count_mismatch": true,
+   "title": "المستقبل الذكي | عالم واحد",
+   "reasons": [
+    {
+     "id": "pt.desc",
+     "title": "pt.desc",
+     "status": "fail",
+     "evidence": "لا"
+    },
+    {
+     "id": "oq.12",
+     "title": "صورة واحدة على الأقل بـalt وصفي",
+     "status": "fail",
+     "evidence": "لا"
+    }
+   ],
+   "warnings": [],
+   "oq": {
+    "pt.status": {
+     "pass": true,
+     "measured": true,
+     "evidence": "نعم"
+    },
+    "pt.canonical": {
+     "pass": true,
+     "measured": true,
+     "evidence": "نعم"
+    },
+    "pt.title": {
+     "pass": true,
+     "measured": true,
+     "evidence": "نعم"
+    },
+    "pt.desc": {
+     "pass": false,
+     "measured": true,
+     "evidence": "لا"
+    },
+    "pt.not_thin": {
+     "pass": false,
+     "measured": true,
+     "evidence": "لا"
+    },
+    "pt.index_links": {
+     "pass": true,
+     "measured": true,
+     "evidence": "نعم"
+    },
+    "pt.hreflang": {
+     "pass": true,
+     "measured": true,
+     "evidence": "نعم"
+    },
+    "oq.6": {
+     "pass": true,
+     "measured": true,
+     "evidence": "نعم"
+    },
+    "oq.12": {
+     "pass": false,
+     "measured": true,
+     "evidence": "لا"
+    },
+    "oq.8": {
+     "pass": true,
+     "evidence": "نفس العنوان على 1 موقع من 48 موقع متقاس"
+    }
+   },
+   "checks": {
+    "pt.status": true,
+    "pt.canonical": true,
+    "pt.title": true,
+    "pt.desc": false,
+    "pt.not_thin": false,
+    "pt.index_links": true,
+    "pt.hreflang": true,
+    "oq.6": true,
+    "oq.12": false,
+    "oq.8": true
+   },
+   "core": [
+    "pt.status",
+    "pt.canonical",
+    "pt.title",
+    "pt.desc",
+    "pt.not_thin",
+    "pt.index_links",
+    "pt.hreflang",
+    "oq.6",
+    "oq.12"
+   ]
+  },
+  {
+   "url": "https://msalah3003-blip.github.io/brands/ar/b/space/",
+   "type": "index",
+   "type_label": "فهرس",
+   "sitemap": "include_if_pass",
+   "status": 200,
+   "type_why": "13 رابط داخلي و30 كلمة — صفحة تجميع",
+   "eligible": false,
+   "declared_type": null,
+   "unclassified": false,
+   "type_source": "heuristic",
+   "type_conflict": null,
+   "passed_oq": 7,
+   "passed_oq_any": 7,
+   "words": 30,
+   "words_independent": 71,
+   "count_mismatch": true,
+   "title": "عالم الفضاء | عالم واحد",
+   "reasons": [
+    {
+     "id": "pt.desc",
+     "title": "pt.desc",
+     "status": "fail",
+     "evidence": "لا"
+    },
+    {
+     "id": "oq.12",
+     "title": "صورة واحدة على الأقل بـalt وصفي",
+     "status": "fail",
+     "evidence": "لا"
+    }
+   ],
+   "warnings": [],
+   "oq": {
+    "pt.status": {
+     "pass": true,
+     "measured": true,
+     "evidence": "نعم"
+    },
+    "pt.canonical": {
+     "pass": true,
+     "measured": true,
+     "evidence": "نعم"
+    },
+    "pt.title": {
+     "pass": true,
+     "measured": true,
+     "evidence": "نعم"
+    },
+    "pt.desc": {
+     "pass": false,
+     "measured": true,
+     "evidence": "لا"
+    },
+    "pt.not_thin": {
+     "pass": false,
+     "measured": true,
+     "evidence": "لا"
+    },
+    "pt.index_links": {
+     "pass": true,
+     "measured": true,
+     "evidence": "نعم"
+    },
+    "pt.hreflang": {
+     "pass": true,
+     "measured": true,
+     "evidence": "نعم"
+    },
+    "oq.6": {
+     "pass": true,
+     "measured": true,
+     "evidence": "نعم"
+    },
+    "oq.12": {
+     "pass": false,
+     "measured": true,
+     "evidence": "لا"
+    },
+    "oq.8": {
+     "pass": true,
+     "evidence": "نفس العنوان على 1 موقع من 48 موقع متقاس"
+    }
+   },
+   "checks": {
+    "pt.status": true,
+    "pt.canonical": true,
+    "pt.title": true,
+    "pt.desc": false,
+    "pt.not_thin": false,
+    "pt.index_links": true,
+    "pt.hreflang": true,
+    "oq.6": true,
+    "oq.12": false,
+    "oq.8": true
+   },
+   "core": [
+    "pt.status",
+    "pt.canonical",
+    "pt.title",
+    "pt.desc",
+    "pt.not_thin",
+    "pt.index_links",
+    "pt.hreflang",
+    "oq.6",
+    "oq.12"
+   ]
+  },
+  {
+   "url": "https://msalah3003-blip.github.io/brands/ar/b/science/",
+   "type": "article",
+   "type_label": "مقال",
+   "sitemap": "include_if_pass",
+   "status": 200,
+   "type_why": "صفحة محتوى (كلمات 984)",
+   "eligible": false,
+   "declared_type": null,
+   "unclassified": true,
+   "type_source": "heuristic",
+   "type_conflict": null,
+   "passed_oq": 7,
+   "passed_oq_any": 7,
+   "words": 984,
+   "words_independent": 1001,
+   "count_mismatch": false,
+   "title": "أسرار العلوم | عالم واحد",
+   "reasons": [
+    {
+     "id": "oq.1",
+     "title": "1200 كلمة على الأقل",
+     "status": "fail",
+     "evidence": "كلمات=984 (الحد 1200)"
+    },
+    {
+     "id": "oq.2",
+     "title": "5 مؤسسات مصادر",
+     "status": "fail",
+     "evidence": "مؤسسات=3 ['britannica.com', 'nasa.gov', 'openstax.org']"
+    },
+    {
+     "id": "oq.4",
+     "title": "5 روابط داخلية مع الرئيسية",
+     "status": "fail",
+     "evidence": "روابط داخلية=0 · رابط الرئيسية=False"
+    },
+    {
+     "id": "oq.5b",
+     "title": "جملة حساب بأي عملية (+ − × ÷)",
+     "status": "fail",
+     "evidence": "مفيش جملة حساب بناتج"
+    },
+    {
+     "id": "oq.12",
+     "title": "صورة واحدة على الأقل بـalt وصفي",
+     "status": "fail",
+     "evidence": "شكل واحد بـalt وصفي=False · صور=0 (المعلومة والترخيص مراجعة بشرية)"
+    }
+   ],
+   "warnings": [],
+   "oq": {
+    "oq.1": {
+     "pass": false,
+     "measured": true,
+     "evidence": "كلمات=984 (الحد 1200)"
+    },
+    "oq.2": {
+     "pass": false,
+     "measured": true,
+     "evidence": "مؤسسات=3 ['britannica.com', 'nasa.gov', 'openstax.org']"
+    },
+    "oq.3": {
+     "pass": true,
+     "measured": true,
+     "evidence": "غير ويكيميديا=3 ['britannica.com', 'nasa.gov', 'openstax.org']"
+    },
+    "oq.4": {
+     "pass": false,
+     "measured": true,
+     "evidence": "روابط داخلية=0 · رابط الرئيسية=False"
+    },
+    "oq.5": {
+     "pass": false,
+     "measured": true,
+     "evidence": "جملة × أو ÷ بناتج=False"
+    },
+    "oq.5b": {
+     "pass": false,
+     "measured": true,
+     "evidence": "مفيش جملة حساب بناتج"
+    },
+    "oq.6": {
+     "pass": true,
+     "measured": true,
+     "evidence": "روابط ميتة (داخلي+خارجي)=لا"
+    },
+    "oq.7": {
+     "pass": true,
+     "measured": true,
+     "evidence": "روابط داخلة=1"
+    },
+    "oq.8": {
+     "pass": true,
+     "evidence": "نفس العنوان على 1 موقع من 48 موقع متقاس"
+    },
+    "oq.9": {
+     "pass": true,
+     "measured": true,
+     "evidence": "canonical=https://msalah3003-blip.github.io/brands/ar/b/science/"
+    },
+    "oq.10": {
+     "pass": true,
+     "measured": true,
+     "evidence": "lang=ar dir=rtl"
+    },
+    "oq.11": {
+     "pass": true,
+     "measured": true,
+     "evidence": "مصادر مميزة=3 · نطاقات مكررة=صفر"
+    },
+    "oq.12": {
+     "pass": false,
+     "measured": true,
+     "evidence": "شكل واحد بـalt وصفي=False · صور=0 (المعلومة والترخيص مراجعة بشرية)"
+    }
+   },
+   "checks": {
+    "oq.1": false,
+    "oq.2": false,
+    "oq.3": true,
+    "oq.4": false,
+    "oq.5": false,
+    "oq.5b": false,
+    "oq.6": true,
+    "oq.7": true,
+    "oq.8": true,
+    "oq.9": true,
+    "oq.10": true,
+    "oq.11": true,
+    "oq.12": false
+   },
+   "core": [
+    "oq.1",
+    "oq.2",
+    "oq.3",
+    "oq.4",
+    "oq.5",
+    "oq.6",
+    "oq.7",
+    "oq.8",
+    "oq.9",
+    "oq.10",
+    "oq.11",
+    "oq.12"
+   ]
+  },
+  {
+   "url": "https://msalah3003-blip.github.io/brands/ar/b/tech/",
+   "type": "index",
+   "type_label": "فهرس",
+   "sitemap": "include_if_pass",
+   "status": 200,
+   "type_why": "13 رابط داخلي و31 كلمة — صفحة تجميع",
+   "eligible": false,
+   "declared_type": null,
+   "unclassified": false,
+   "type_source": "heuristic",
+   "type_conflict": null,
+   "passed_oq": 7,
+   "passed_oq_any": 7,
+   "words": 31,
+   "words_independent": 72,
+   "count_mismatch": true,
+   "title": "التكنولوجيا والذكاء الاصطناعي | عالم واحد",
+   "reasons": [
+    {
+     "id": "pt.desc",
+     "title": "pt.desc",
+     "status": "fail",
+     "evidence": "لا"
+    },
+    {
+     "id": "oq.12",
+     "title": "صورة واحدة على الأقل بـalt وصفي",
+     "status": "fail",
+     "evidence": "لا"
+    }
+   ],
+   "warnings": [],
+   "oq": {
+    "pt.status": {
+     "pass": true,
+     "measured": true,
+     "evidence": "نعم"
+    },
+    "pt.canonical": {
+     "pass": true,
+     "measured": true,
+     "evidence": "نعم"
+    },
+    "pt.title": {
+     "pass": true,
+     "measured": true,
+     "evidence": "نعم"
+    },
+    "pt.desc": {
+     "pass": false,
+     "measured": true,
+     "evidence": "لا"
+    },
+    "pt.not_thin": {
+     "pass": false,
+     "measured": true,
+     "evidence": "لا"
+    },
+    "pt.index_links": {
+     "pass": true,
+     "measured": true,
+     "evidence": "نعم"
+    },
+    "pt.hreflang": {
+     "pass": true,
+     "measured": true,
+     "evidence": "نعم"
+    },
+    "oq.6": {
+     "pass": true,
+     "measured": true,
+     "evidence": "نعم"
+    },
+    "oq.12": {
+     "pass": false,
+     "measured": true,
+     "evidence": "لا"
+    },
+    "oq.8": {
+     "pass": true,
+     "evidence": "نفس العنوان على 1 موقع من 48 موقع متقاس"
+    }
+   },
+   "checks": {
+    "pt.status": true,
+    "pt.canonical": true,
+    "pt.title": true,
+    "pt.desc": false,
+    "pt.not_thin": false,
+    "pt.index_links": true,
+    "pt.hreflang": true,
+    "oq.6": true,
+    "oq.12": false,
+    "oq.8": true
+   },
+   "core": [
+    "pt.status",
+    "pt.canonical",
+    "pt.title",
+    "pt.desc",
+    "pt.not_thin",
+    "pt.index_links",
+    "pt.hreflang",
+    "oq.6",
+    "oq.12"
+   ]
+  },
+  {
+   "url": "https://msalah3003-blip.github.io/brands/ar/b/history/",
+   "type": "index",
+   "type_label": "فهرس",
+   "sitemap": "include_if_pass",
+   "status": 200,
+   "type_why": "13 رابط داخلي و30 كلمة — صفحة تجميع",
+   "eligible": false,
+   "declared_type": null,
+   "unclassified": false,
+   "type_source": "heuristic",
+   "type_conflict": null,
+   "passed_oq": 7,
+   "passed_oq_any": 7,
+   "words": 30,
+   "words_independent": 71,
+   "count_mismatch": true,
+   "title": "أسرار التاريخ | عالم واحد",
+   "reasons": [
+    {
+     "id": "pt.desc",
+     "title": "pt.desc",
+     "status": "fail",
+     "evidence": "لا"
+    },
+    {
+     "id": "oq.12",
+     "title": "صورة واحدة على الأقل بـalt وصفي",
+     "status": "fail",
+     "evidence": "لا"
+    }
+   ],
+   "warnings": [],
+   "oq": {
+    "pt.status": {
+     "pass": true,
+     "measured": true,
+     "evidence": "نعم"
+    },
+    "pt.canonical": {
+     "pass": true,
+     "measured": true,
+     "evidence": "نعم"
+    },
+    "pt.title": {
+     "pass": true,
+     "measured": true,
+     "evidence": "نعم"
+    },
+    "pt.desc": {
+     "pass": false,
+     "measured": true,
+     "evidence": "لا"
+    },
+    "pt.not_thin": {
+     "pass": false,
+     "measured": true,
+     "evidence": "لا"
+    },
+    "pt.index_links": {
+     "pass": true,
+     "measured": true,
+     "evidence": "نعم"
+    },
+    "pt.hreflang": {
+     "pass": true,
+     "measured": true,
+     "evidence": "نعم"
+    },
+    "oq.6": {
+     "pass": true,
+     "measured": true,
+     "evidence": "نعم"
+    },
+    "oq.12": {
+     "pass": false,
+     "measured": true,
+     "evidence": "لا"
+    },
+    "oq.8": {
+     "pass": true,
+     "evidence": "نفس العنوان على 1 موقع من 48 موقع متقاس"
+    }
+   },
+   "checks": {
+    "pt.status": true,
+    "pt.canonical": true,
+    "pt.title": true,
+    "pt.desc": false,
+    "pt.not_thin": false,
+    "pt.index_links": true,
+    "pt.hreflang": true,
+    "oq.6": true,
+    "oq.12": false,
+    "oq.8": true
+   },
+   "core": [
+    "pt.status",
+    "pt.canonical",
+    "pt.title",
+    "pt.desc",
+    "pt.not_thin",
+    "pt.index_links",
+    "pt.hreflang",
+    "oq.6",
+    "oq.12"
+   ]
+  },
+  {
+   "url": "https://msalah3003-blip.github.io/brands/ar/b/kids/",
+   "type": "service",
+   "type_label": "خدمية",
+   "sitemap": "exclude_by_type",
+   "status": 200,
+   "type_why": "كلمات 31 وروابط 3 — صفحة خدمية/قصيرة",
+   "eligible": false,
+   "reasons": [],
+   "passed_oq": 0,
+   "passed_oq_any": 0,
+   "title": "عالم الأطفال | عالم واحد",
+   "warnings": [
+    {
+     "id": "page.type_excluded",
+     "status": "excluded",
+     "title": "مستبعدة بسبب النوع (service) — مش فاشلة ومش في مقام المقالات",
+     "evidence": "كلمات 31 وروابط 3 — صفحة خدمية/قصيرة"
+    }
+   ]
+  },
+  {
+   "url": "https://msalah3003-blip.github.io/brands/ar/b/animals/",
+   "type": "index",
+   "type_label": "فهرس",
+   "sitemap": "include_if_pass",
+   "status": 200,
+   "type_why": "13 رابط داخلي و31 كلمة — صفحة تجميع",
+   "eligible": false,
+   "declared_type": null,
+   "unclassified": false,
+   "type_source": "heuristic",
+   "type_conflict": null,
+   "passed_oq": 6,
+   "passed_oq_any": 6,
+   "words": 31,
+   "words_independent": 72,
+   "count_mismatch": true,
+   "title": "عالم الحيوان بالعربي | عالم واحد",
+   "reasons": [
+    {
+     "id": "pt.desc",
+     "title": "pt.desc",
+     "status": "fail",
+     "evidence": "لا"
+    },
+    {
+     "id": "oq.12",
+     "title": "صورة واحدة على الأقل بـalt وصفي",
+     "status": "fail",
+     "evidence": "لا"
+    }
+   ],
+   "warnings": [],
+   "oq": {
+    "pt.status": {
+     "pass": true,
+     "measured": true,
+     "evidence": "نعم"
+    },
+    "pt.canonical": {
+     "pass": true,
+     "measured": true,
+     "evidence": "نعم"
+    },
+    "pt.title": {
+     "pass": true,
+     "measured": true,
+     "evidence": "نعم"
+    },
+    "pt.desc": {
+     "pass": false,
+     "measured": true,
+     "evidence": "لا"
+    },
+    "pt.not_thin": {
+     "pass": false,
+     "measured": true,
+     "evidence": "لا"
+    },
+    "pt.index_links": {
+     "pass": true,
+     "measured": true,
+     "evidence": "نعم"
+    },
+    "pt.hreflang": {
+     "pass": true,
+     "measured": true,
+     "evidence": "نعم"
+    },
+    "oq.6": {
+     "pass": true,
+     "measured": true,
+     "evidence": "نعم"
+    },
+    "oq.12": {
+     "pass": false,
+     "measured": true,
+     "evidence": "لا"
+    },
+    "oq.8": {
+     "pass": false,
+     "evidence": "نفس العنوان على 2 موقع من 48 موقع متقاس"
+    }
+   },
+   "checks": {
+    "pt.status": true,
+    "pt.canonical": true,
+    "pt.title": true,
+    "pt.desc": false,
+    "pt.not_thin": false,
+    "pt.index_links": true,
+    "pt.hreflang": true,
+    "oq.6": true,
+    "oq.12": false,
+    "oq.8": false
+   },
+   "core": [
+    "pt.status",
+    "pt.canonical",
+    "pt.title",
+    "pt.desc",
+    "pt.not_thin",
+    "pt.index_links",
+    "pt.hreflang",
+    "oq.6",
+    "oq.12"
+   ]
+  },
+  {
+   "url": "https://msalah3003-blip.github.io/brands/ar/b/english/",
+   "type": "index",
+   "type_label": "فهرس",
+   "sitemap": "include_if_pass",
+   "status": 200,
+   "type_why": "13 رابط داخلي و30 كلمة — صفحة تجميع",
+   "eligible": false,
+   "declared_type": null,
+   "unclassified": false,
+   "type_source": "heuristic",
+   "type_conflict": null,
+   "passed_oq": 6,
+   "passed_oq_any": 6,
+   "words": 30,
+   "words_independent": 71,
+   "count_mismatch": true,
+   "title": "إنجليزي بالعربي | عالم واحد",
+   "reasons": [
+    {
+     "id": "pt.desc",
+     "title": "pt.desc",
+     "status": "fail",
+     "evidence": "لا"
+    },
+    {
+     "id": "oq.12",
+     "title": "صورة واحدة على الأقل بـalt وصفي",
+     "status": "fail",
+     "evidence": "لا"
+    }
+   ],
+   "warnings": [],
+   "oq": {
+    "pt.status": {
+     "pass": true,
+     "measured": true,
+     "evidence": "نعم"
+    },
+    "pt.canonical": {
+     "pass": true,
+     "measured": true,
+     "evidence": "نعم"
+    },
+    "pt.title": {
+     "pass": true,
+     "measured": true,
+     "evidence": "نعم"
+    },
+    "pt.desc": {
+     "pass": false,
+     "measured": true,
+     "evidence": "لا"
+    },
+    "pt.not_thin": {
+     "pass": false,
+     "measured": true,
+     "evidence": "لا"
+    },
+    "pt.index_links": {
+     "pass": true,
+     "measured": true,
+     "evidence": "نعم"
+    },
+    "pt.hreflang": {
+     "pass": true,
+     "measured": true,
+     "evidence": "نعم"
+    },
+    "oq.6": {
+     "pass": true,
+     "measured": true,
+     "evidence": "نعم"
+    },
+    "oq.12": {
+     "pass": false,
+     "measured": true,
+     "evidence": "لا"
+    },
+    "oq.8": {
+     "pass": false,
+     "evidence": "نفس العنوان على 2 موقع من 48 موقع متقاس"
+    }
+   },
+   "checks": {
+    "pt.status": true,
+    "pt.canonical": true,
+    "pt.title": true,
+    "pt.desc": false,
+    "pt.not_thin": false,
+    "pt.index_links": true,
+    "pt.hreflang": true,
+    "oq.6": true,
+    "oq.12": false,
+    "oq.8": false
+   },
+   "core": [
+    "pt.status",
+    "pt.canonical",
+    "pt.title",
+    "pt.desc",
+    "pt.not_thin",
+    "pt.index_links",
+    "pt.hreflang",
+    "oq.6",
+    "oq.12"
+   ]
+  },
+  {
+   "url": "https://msalah3003-blip.github.io/brands/ar/b/mystery/",
+   "type": "index",
+   "type_label": "فهرس",
+   "sitemap": "include_if_pass",
+   "status": 200,
+   "type_why": "13 رابط داخلي و30 كلمة — صفحة تجميع",
+   "eligible": false,
+   "declared_type": null,
+   "unclassified": false,
+   "type_source": "heuristic",
+   "type_conflict": null,
+   "passed_oq": 6,
+   "passed_oq_any": 6,
+   "words": 30,
+   "words_independent": 71,
+   "count_mismatch": true,
+   "title": "غموض وألغاز | عالم واحد",
+   "reasons": [
+    {
+     "id": "pt.desc",
+     "title": "pt.desc",
+     "status": "fail",
+     "evidence": "لا"
+    },
+    {
+     "id": "oq.12",
+     "title": "صورة واحدة على الأقل بـalt وصفي",
+     "status": "fail",
+     "evidence": "لا"
+    }
+   ],
+   "warnings": [],
+   "oq": {
+    "pt.status": {
+     "pass": true,
+     "measured": true,
+     "evidence": "نعم"
+    },
+    "pt.canonical": {
+     "pass": true,
+     "measured": true,
+     "evidence": "نعم"
+    },
+    "pt.title": {
+     "pass": true,
+     "measured": true,
+     "evidence": "نعم"
+    },
+    "pt.desc": {
+     "pass": false,
+     "measured": true,
+     "evidence": "لا"
+    },
+    "pt.not_thin": {
+     "pass": false,
+     "measured": true,
+     "evidence": "لا"
+    },
+    "pt.index_links": {
+     "pass": true,
+     "measured": true,
+     "evidence": "نعم"
+    },
+    "pt.hreflang": {
+     "pass": true,
+     "measured": true,
+     "evidence": "نعم"
+    },
+    "oq.6": {
+     "pass": true,
+     "measured": true,
+     "evidence": "نعم"
+    },
+    "oq.12": {
+     "pass": false,
+     "measured": true,
+     "evidence": "لا"
+    },
+    "oq.8": {
+     "pass": false,
+     "evidence": "نفس العنوان على 2 موقع من 48 موقع متقاس"
+    }
+   },
+   "checks": {
+    "pt.status": true,
+    "pt.canonical": true,
+    "pt.title": true,
+    "pt.desc": false,
+    "pt.not_thin": false,
+    "pt.index_links": true,
+    "pt.hreflang": true,
+    "oq.6": true,
+    "oq.12": false,
+    "oq.8": false
+   },
+   "core": [
+    "pt.status",
+    "pt.canonical",
+    "pt.title",
+    "pt.desc",
+    "pt.not_thin",
+    "pt.index_links",
+    "pt.hreflang",
+    "oq.6",
+    "oq.12"
+   ]
+  },
+  {
+   "url": "https://msalah3003-blip.github.io/brands/ar/v/19/",
+   "type": "article",
+   "type_label": "مقال",
+   "sitemap": "include_if_pass",
+   "status": 200,
+   "type_why": "صفحة محتوى (كلمات 1002)",
+   "eligible": false,
+   "declared_type": null,
+   "unclassified": true,
+   "type_source": "heuristic",
+   "type_conflict": null,
+   "passed_oq": 6,
+   "passed_oq_any": 6,
+   "words": 1002,
+   "words_independent": 1002,
+   "count_mismatch": false,
+   "title": "لولو وماكس والطائرة الورقية العنيدة: قصة التعاون والصبر | عالم واحد",
+   "reasons": [
+    {
+     "id": "oq.1",
+     "title": "1200 كلمة على الأقل",
+     "status": "fail",
+     "evidence": "كلمات=1002 (الحد 1200)"
+    },
+    {
+     "id": "oq.2",
+     "title": "5 مؤسسات مصادر",
+     "status": "fail",
+     "evidence": "مؤسسات=0 []"
+    },
+    {
+     "id": "oq.3",
+     "title": "3 مصادر غير ويكيميديا",
+     "status": "fail",
+     "evidence": "غير ويكيميديا=0 []"
+    },
+    {
+     "id": "oq.4",
+     "title": "5 روابط داخلية مع الرئيسية",
+     "status": "fail",
+     "evidence": "روابط داخلية=0 · رابط الرئيسية=False"
+    },
+    {
+     "id": "oq.5b",
+     "title": "جملة حساب بأي عملية (+ − × ÷)",
+     "status": "fail",
+     "evidence": "مفيش جملة حساب بناتج"
+    },
+    {
+     "id": "oq.12",
+     "title": "صورة واحدة على الأقل بـalt وصفي",
+     "status": "fail",
+     "evidence": "شكل واحد بـalt وصفي=False · صور=2 (المعلومة والترخيص مراجعة بشرية)"
+    }
+   ],
+   "warnings": [],
+   "oq": {
+    "oq.1": {
+     "pass": false,
+     "measured": true,
+     "evidence": "كلمات=1002 (الحد 1200)"
+    },
+    "oq.2": {
+     "pass": false,
+     "measured": true,
+     "evidence": "مؤسسات=0 []"
+    },
+    "oq.3": {
+     "pass": false,
+     "measured": true,
+     "evidence": "غير ويكيميديا=0 []"
+    },
+    "oq.4": {
+     "pass": false,
+     "measured": true,
+     "evidence": "روابط داخلية=0 · رابط الرئيسية=False"
+    },
+    "oq.5": {
+     "pass": false,
+     "measured": true,
+     "evidence": "جملة × أو ÷ بناتج=False"
+    },
+    "oq.5b": {
+     "pass": false,
+     "measured": true,
+     "evidence": "مفيش جملة حساب بناتج"
+    },
+    "oq.6": {
+     "pass": true,
+     "measured": true,
+     "evidence": "روابط ميتة (داخلي+خارجي)=لا"
+    },
+    "oq.7": {
+     "pass": true,
+     "measured": true,
+     "evidence": "روابط داخلة=3"
+    },
+    "oq.8": {
+     "pass": true,
+     "evidence": "نفس العنوان على 1 موقع من 48 موقع متقاس"
+    },
+    "oq.9": {
+     "pass": true,
+     "measured": true,
+     "evidence": "canonical=https://msalah3003-blip.github.io/brands/ar/v/19/"
+    },
+    "oq.10": {
+     "pass": true,
+     "measured": true,
+     "evidence": "lang=ar dir=rtl"
+    },
+    "oq.11": {
+     "pass": true,
+     "measured": true,
+     "evidence": "مصادر مميزة=0 · نطاقات مكررة=صفر"
+    },
+    "oq.12": {
+     "pass": false,
+     "measured": true,
+     "evidence": "شكل واحد بـalt وصفي=False · صور=2 (المعلومة والترخيص مراجعة بشرية)"
+    }
+   },
+   "checks": {
+    "oq.1": false,
+    "oq.2": false,
+    "oq.3": false,
+    "oq.4": false,
+    "oq.5": false,
+    "oq.5b": false,
+    "oq.6": true,
+    "oq.7": true,
+    "oq.8": true,
+    "oq.9": true,
+    "oq.10": true,
+    "oq.11": true,
+    "oq.12": false
+   },
+   "core": [
+    "oq.1",
+    "oq.2",
+    "oq.3",
+    "oq.4",
+    "oq.5",
+    "oq.6",
+    "oq.7",
+    "oq.8",
+    "oq.9",
+    "oq.10",
+    "oq.11",
+    "oq.12"
+   ]
+  },
+  {
+   "url": "https://msalah3003-blip.github.io/brands/ar/v/16/",
+   "type": "service",
+   "type_label": "خدمية",
+   "sitemap": "exclude_by_type",
+   "status": 200,
+   "type_why": "كلمات 44 وروابط 3 — صفحة خدمية/قصيرة",
+   "eligible": false,
+   "reasons": [],
+   "passed_oq": 0,
+   "passed_oq_any": 0,
+   "title": "القطط والكلاب تحت سقف واحد: كيف يتكيفان؟ | عالم واحد",
+   "warnings": [
+    {
+     "id": "page.type_excluded",
+     "status": "excluded",
+     "title": "مستبعدة بسبب النوع (service) — مش فاشلة ومش في مقام المقالات",
+     "evidence": "كلمات 44 وروابط 3 — صفحة خدمية/قصيرة"
+    }
+   ]
+  },
+  {
+   "url": "https://msalah3003-blip.github.io/brands/ar/v/14/",
+   "type": "article",
+   "type_label": "مقال",
+   "sitemap": "include_if_pass",
+   "status": 200,
+   "type_why": "صفحة محتوى (كلمات 1612)",
+   "eligible": false,
+   "declared_type": null,
+   "unclassified": true,
+   "type_source": "heuristic",
+   "type_conflict": null,
+   "passed_oq": 7,
+   "passed_oq_any": 7,
+   "words": 1612,
+   "words_independent": 1612,
+   "count_mismatch": false,
+   "title": "لولو وماكس وسرّ شجرة التين | عالم واحد",
+   "reasons": [
+    {
+     "id": "oq.2",
+     "title": "5 مؤسسات مصادر",
+     "status": "fail",
+     "evidence": "مؤسسات=0 []"
+    },
+    {
+     "id": "oq.3",
+     "title": "3 مصادر غير ويكيميديا",
+     "status": "fail",
+     "evidence": "غير ويكيميديا=0 []"
+    },
+    {
+     "id": "oq.4",
+     "title": "5 روابط داخلية مع الرئيسية",
+     "status": "fail",
+     "evidence": "روابط داخلية=0 · رابط الرئيسية=False"
+    },
+    {
+     "id": "oq.5b",
+     "title": "جملة حساب بأي عملية (+ − × ÷)",
+     "status": "fail",
+     "evidence": "مفيش جملة حساب بناتج"
+    },
+    {
+     "id": "oq.12",
+     "title": "صورة واحدة على الأقل بـalt وصفي",
+     "status": "fail",
+     "evidence": "شكل واحد بـalt وصفي=False · صور=2 (المعلومة والترخيص مراجعة بشرية)"
+    }
+   ],
+   "warnings": [],
+   "oq": {
+    "oq.1": {
+     "pass": true,
+     "measured": true,
+     "evidence": "كلمات=1612 (الحد 1200)"
+    },
+    "oq.2": {
+     "pass": false,
+     "measured": true,
+     "evidence": "مؤسسات=0 []"
+    },
+    "oq.3": {
+     "pass": false,
+     "measured": true,
+     "evidence": "غير ويكيميديا=0 []"
+    },
+    "oq.4": {
+     "pass": false,
+     "measured": true,
+     "evidence": "روابط داخلية=0 · رابط الرئيسية=False"
+    },
+    "oq.5": {
+     "pass": false,
+     "measured": true,
+     "evidence": "جملة × أو ÷ بناتج=False"
+    },
+    "oq.5b": {
+     "pass": false,
+     "measured": true,
+     "evidence": "مفيش جملة حساب بناتج"
+    },
+    "oq.6": {
+     "pass": true,
+     "measured": true,
+     "evidence": "روابط ميتة (داخلي+خارجي)=لا"
+    },
+    "oq.7": {
+     "pass": true,
+     "measured": true,
+     "evidence": "روابط داخلة=3"
+    },
+    "oq.8": {
+     "pass": true,
+     "evidence": "نفس العنوان على 1 موقع من 48 موقع متقاس"
+    },
+    "oq.9": {
+     "pass": true,
+     "measured": true,
+     "evidence": "canonical=https://msalah3003-blip.github.io/brands/ar/v/14/"
+    },
+    "oq.10": {
+     "pass": true,
+     "measured": true,
+     "evidence": "lang=ar dir=rtl"
+    },
+    "oq.11": {
+     "pass": true,
+     "measured": true,
+     "evidence": "مصادر مميزة=0 · نطاقات مكررة=صفر"
+    },
+    "oq.12": {
+     "pass": false,
+     "measured": true,
+     "evidence": "شكل واحد بـalt وصفي=False · صور=2 (المعلومة والترخيص مراجعة بشرية)"
+    }
+   },
+   "checks": {
+    "oq.1": true,
+    "oq.2": false,
+    "oq.3": false,
+    "oq.4": false,
+    "oq.5": false,
+    "oq.5b": false,
+    "oq.6": true,
+    "oq.7": true,
+    "oq.8": true,
+    "oq.9": true,
+    "oq.10": true,
+    "oq.11": true,
+    "oq.12": false
+   },
+   "core": [
+    "oq.1",
+    "oq.2",
+    "oq.3",
+    "oq.4",
+    "oq.5",
+    "oq.6",
+    "oq.7",
+    "oq.8",
+    "oq.9",
+    "oq.10",
+    "oq.11",
+    "oq.12"
+   ]
+  },
+  {
+   "url": "https://msalah3003-blip.github.io/brands/ar/about/index.html?lang=ar",
+   "type": "info",
+   "type_label": "صفحة معلومات",
+   "sitemap": "include_if_pass",
+   "status": 200,
+   "type_why": "صفحة معلومات (about): بتتقاس تقنيًا بس",
+   "eligible": false,
+   "declared_type": null,
+   "unclassified": false,
+   "type_source": "heuristic",
+   "type_conflict": null,
+   "passed_oq": 5,
+   "passed_oq_any": 5,
+   "words": 57,
+   "words_independent": 94,
+   "count_mismatch": true,
+   "title": "من نحن | عالم واحد",
+   "reasons": [
+    {
+     "id": "pt.desc",
+     "title": "pt.desc",
+     "status": "fail",
+     "evidence": "لا"
+    }
+   ],
+   "warnings": [],
+   "oq": {
+    "pt.status": {
+     "pass": true,
+     "measured": true,
+     "evidence": "نعم"
+    },
+    "pt.canonical": {
+     "pass": true,
+     "measured": true,
+     "evidence": "نعم"
+    },
+    "pt.title": {
+     "pass": true,
+     "measured": true,
+     "evidence": "نعم"
+    },
+    "pt.desc": {
+     "pass": false,
+     "measured": true,
+     "evidence": "لا"
+    },
+    "pt.hreflang": {
+     "pass": true,
+     "measured": true,
+     "evidence": "نعم"
+    },
+    "oq.6": {
+     "pass": true,
+     "measured": true,
+     "evidence": "نعم"
+    },
+    "oq.12": {
+     "pass": false,
+     "measured": true,
+     "evidence": "لا"
+    },
+    "oq.8": {
+     "pass": false,
+     "evidence": "نفس العنوان على 6 موقع من 48 موقع متقاس"
+    }
+   },
+   "checks": {
+    "pt.status": true,
+    "pt.canonical": true,
+    "pt.title": true,
+    "pt.desc": false,
+    "pt.hreflang": true,
+    "oq.6": true,
+    "oq.12": false,
+    "oq.8": false
+   },
+   "core": [
+    "pt.status",
+    "pt.canonical",
+    "pt.title",
+    "pt.desc",
+    "pt.hreflang",
+    "oq.6",
+    "oq.12"
+   ]
+  },
+  {
+   "url": "https://msalah3003-blip.github.io/brands/ar/contact/index.html?lang=ar",
+   "type": "service",
+   "type_label": "خدمية",
+   "sitemap": "exclude_by_type",
+   "status": 200,
+   "type_why": "المسار فيه كلمة صفحة خدمية (contact)",
+   "eligible": false,
+   "reasons": [],
+   "passed_oq": 0,
+   "passed_oq_any": 0,
+   "title": "اتصل بنا | عالم واحد",
+   "warnings": [
+    {
+     "id": "page.type_excluded",
+     "status": "excluded",
+     "title": "مستبعدة بسبب النوع (service) — مش فاشلة ومش في مقام المقالات",
+     "evidence": "المسار فيه كلمة صفحة خدمية (contact)"
+    }
+   ]
+  },
+  {
+   "url": "https://msalah3003-blip.github.io/brands/ar/terms/index.html?lang=ar",
+   "type": "info",
+   "type_label": "صفحة معلومات",
+   "sitemap": "include_if_pass",
+   "status": 200,
+   "type_why": "صفحة معلومات (terms): بتتقاس تقنيًا بس",
+   "eligible": false,
+   "declared_type": null,
+   "unclassified": false,
+   "type_source": "heuristic",
+   "type_conflict": null,
+   "passed_oq": 5,
+   "passed_oq_any": 5,
+   "words": 72,
+   "words_independent": 109,
+   "count_mismatch": true,
+   "title": "شروط الاستخدام | عالم واحد",
+   "reasons": [
+    {
+     "id": "pt.desc",
+     "title": "pt.desc",
+     "status": "fail",
+     "evidence": "لا"
+    }
+   ],
+   "warnings": [],
+   "oq": {
+    "pt.status": {
+     "pass": true,
+     "measured": true,
+     "evidence": "نعم"
+    },
+    "pt.canonical": {
+     "pass": true,
+     "measured": true,
+     "evidence": "نعم"
+    },
+    "pt.title": {
+     "pass": true,
+     "measured": true,
+     "evidence": "نعم"
+    },
+    "pt.desc": {
+     "pass": false,
+     "measured": true,
+     "evidence": "لا"
+    },
+    "pt.hreflang": {
+     "pass": true,
+     "measured": true,
+     "evidence": "نعم"
+    },
+    "oq.6": {
+     "pass": true,
+     "measured": true,
+     "evidence": "نعم"
+    },
+    "oq.12": {
+     "pass": false,
+     "measured": true,
+     "evidence": "لا"
+    },
+    "oq.8": {
+     "pass": false,
+     "evidence": "نفس العنوان على 3 موقع من 48 موقع متقاس"
+    }
+   },
+   "checks": {
+    "pt.status": true,
+    "pt.canonical": true,
+    "pt.title": true,
+    "pt.desc": false,
+    "pt.hreflang": true,
+    "oq.6": true,
+    "oq.12": false,
+    "oq.8": false
+   },
+   "core": [
+    "pt.status",
+    "pt.canonical",
+    "pt.title",
+    "pt.desc",
+    "pt.hreflang",
+    "oq.6",
+    "oq.12"
+   ]
+  },
+  {
+   "url": "https://msalah3003-blip.github.io/brands/ar/privacy/",
+   "type": "info",
+   "type_label": "صفحة معلومات",
+   "sitemap": "include_if_pass",
+   "status": 200,
+   "type_why": "صفحة معلومات (privacy): بتتقاس تقنيًا بس",
+   "eligible": false,
+   "declared_type": null,
+   "unclassified": false,
+   "type_source": "heuristic",
+   "type_conflict": null,
+   "passed_oq": 5,
+   "passed_oq_any": 5,
+   "words": 82,
+   "words_independent": 115,
+   "count_mismatch": true,
+   "title": "سياسة الخصوصية | عالم واحد",
+   "reasons": [
+    {
+     "id": "pt.desc",
+     "title": "pt.desc",
+     "status": "fail",
+     "evidence": "لا"
+    }
+   ],
+   "warnings": [],
+   "oq": {
+    "pt.status": {
+     "pass": true,
+     "measured": true,
+     "evidence": "نعم"
+    },
+    "pt.canonical": {
+     "pass": true,
+     "measured": true,
+     "evidence": "نعم"
+    },
+    "pt.title": {
+     "pass": true,
+     "measured": true,
+     "evidence": "نعم"
+    },
+    "pt.desc": {
+     "pass": false,
+     "measured": true,
+     "evidence": "لا"
+    },
+    "pt.hreflang": {
+     "pass": true,
+     "measured": true,
+     "evidence": "نعم"
+    },
+    "oq.6": {
+     "pass": true,
+     "measured": true,
+     "evidence": "نعم"
+    },
+    "oq.12": {
+     "pass": false,
+     "measured": true,
+     "evidence": "لا"
+    },
+    "oq.8": {
+     "pass": false,
+     "evidence": "نفس العنوان على 6 موقع من 48 موقع متقاس"
+    }
+   },
+   "checks": {
+    "pt.status": true,
+    "pt.canonical": true,
+    "pt.title": true,
+    "pt.desc": false,
+    "pt.hreflang": true,
+    "oq.6": true,
+    "oq.12": false,
+    "oq.8": false
+   },
+   "core": [
+    "pt.status",
+    "pt.canonical",
+    "pt.title",
+    "pt.desc",
+    "pt.hreflang",
+    "oq.6",
+    "oq.12"
+   ]
+  }
+ ],
+ "fingerprint": "a93e31359cf6f114:24",
+ "spec_hash": "957a9d20bc232a7c"
+}

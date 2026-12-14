@@ -1,1 +1,583 @@
-{"url":"https://msalah3003-blip.github.io/trend-engine","platform":"github","checked_at":"2026-12-14T23:00:35+0000","checker_version":"1.10.3","pages_checked":0,"pages_discovered":1,"crawl":{"found":1,"cut":false,"seconds":0.3,"budget_s":90,"depth":3},"google":{"pass":32,"fail":10,"not_measured":13,"na":1,"pct":76.2,"band":{"min":60,"key":"needs_fixes","label":"محتاج إصلاحات"},"blockers":[]},"overqualified":{"pages":0,"scope":"مقالات بس (type=article)","pages_all12":0,"pct":null,"pages_all12_confirmed":0,"pages_all12_any_operator":0,"pct_any_operator":null,"note":"all12 = صفر بنود فاشلة بين البنود المقيسة؛ confirmed = ومفيش بند غير مقيس كمان."},"gate":{"merged_number":"مفيش رقم مدمج بالقصد: النتيجة مفصولة بالنوع في by_type","articles":{"pages":0,"eligible":0,"pct":null},"index_pages":{"pages":0,"eligible":0,"pct":null},"service_pages":0,"by_type":{},"blocked_pages":0,"not_yet_article":{"count":0,"why":[]},"criteria":["oq.1","oq.2","oq.3","oq.4","oq.5b","oq.6","oq.7","oq.8","oq.9","oq.10","oq.11","oq.12"],"site_blocker_fails":[],"warnings_note":"أي بند غير مقيس بيظهر كتحذير ومش بيأهل الصفحة تلقائيًا — الأهلية بتتحسب على المقيس بس، والباقي بيظهر في الشاشة."},"items":[{"id":"1.1","stage":1,"title":"الموقع يعمل دون أخطاء","status":"pass","evidence":"الرئيسية 200 · الصفحات []","blocker":true,"fix":"GitHub: Actions ← آخر نشر Pages، وشوف لو الـdeploy فشل. المشروع لازم يطلع index.html من الفرع المنشور."},{"id":"1.2","stage":1,"title":"HTTPS وشهادة SSL سليمة","status":"pass","evidence":"https status=200 error=none","blocker":true,"fix":"GitHub: Settings ← Pages ← Enforce HTTPS، واستنى إصدار الشهادة."},{"id":"1.3","stage":1,"title":"إصدار أساسي موحد للدومين","status":"pass","evidence":"www.msalah3003-blip.github.io status=0 final=https://www.msalah3003-blip.github.io/","blocker":false,"fix":"GitHub: الدومين على github.io بس، مفيش نسخة www، فالبند مقبول تلقائيًا."},{"id":"1.4","stage":1,"title":"روابط HTTP تحول إلى HTTPS","status":"pass","evidence":"http -> 200 https://msalah3003-blip.github.io/trend-engine/","blocker":true,"fix":"GitHub: Enforce HTTPS مفعّل في Settings ← Pages."},{"id":"1.5","stage":1,"title":"لا توجد حلقات تحويل","status":"pass","evidence":"سلسلة التحويل: [0]","blocker":false,"fix":"GitHub: شيل أي redirect rule في _redirects أو في Cloudflare بترجع لنفس المسار."},{"id":"1.6","stage":1,"title":"السيرفر مستقر بلا أخطاء 5xx","status":"pass","evidence":"5xx=0 من 1 طلب","blocker":false,"fix":"GitHub: أخطاء 5xx من Pages؛ أعد النشر وشوف حالة Pages."},{"id":"1.7","stage":1,"title":"الصفحات المهمة تعيد 200","status":"pass","evidence":"الرئيسية 200 · الصفحات [] · sitemap ok","blocker":true,"fix":"GitHub: تأكد إن index.html موجود في جذر المشروع وإن sitemap.xml متولّد ومرفوع."},{"id":"1.8","stage":1,"title":"لا صفحات أساسية تتطلب تسجيل دخول","status":"pass","evidence":"401/403=[]","blocker":true,"fix":"GitHub: المشروع عام (Public) وPages منشور للعامة، مش Private."},{"id":"2.1","stage":2,"title":"robots.txt موجود أو إعداداته صحيحة","status":"pass","evidence":"robots.txt 200 · 91 بايت","blocker":false,"fix":"GitHub: ضيف robots.txt في الجذر فيه Sitemap: وأي Allow مطلوب."},{"id":"2.2","stage":2,"title":"Robots.txt لا يمنع الصفحات المهمة","status":"pass","evidence":"Disallow=لا شيء","blocker":true,"fix":"GitHub: راجع robots.txt وشيل أي Disallow على / أو على مجلد المقالات."},{"id":"2.3","stage":2,"title":"لا يوجد Meta Noindex غير مقصود","status":"pass","evidence":"noindex على 0 صفحة مش مؤهلة من الأصل (مسموح) — مفيش صفحة مؤهلة عليها noindex","blocker":true,"fix":"GitHub: شيل <meta name=robots content=noindex> من القالب أو من الصفحة."},{"id":"2.4","stage":2,"title":"لا يوجد X-Robots-Tag مانع","status":"pass","evidence":"X-Robots-Tag noindex=0","blocker":true,"fix":"GitHub: شيل أي ترويسة X-Robots-Tag من Cloudflare أو من إعدادات المستودع."},{"id":"2.5","stage":2,"title":"Googlebot يصل إلى المحتوى الأساسي","status":"pass","evidence":"Googlebot status=200 bytes=16466 من 16466","blocker":true,"fix":"GitHub: مفيش حجب؛ لو فيه Cloudflare challenge على المسار شيله للزوار العاديين."},{"id":"2.6","stage":2,"title":"المحتوى الأساسي يظهر لمحرك البحث","status":"pass","evidence":"كلمات HTML الخام=2466 (لو الصفحة SPA يبقى محتاج تنفيذ JS)","blocker":true,"fix":"GitHub: لو الصفحة SPA، أضف prerender أو HTML ثابت للمحتوى الأساسي."},{"id":"2.7","stage":2,"title":"لا توجد أخطاء Canonical","status":"pass","evidence":"ناقص=لا · هوست مختلف=لا","blocker":true,"fix":"GitHub: ضيف <link rel=canonical> في head لكل صفحة يشاور على نفسها."},{"id":"2.8","stage":2,"title":"كل صفحة أساسية تستخدم Canonical صحيح","status":"pass","evidence":"canonical مختلف: لا شيء","blocker":true,"fix":"GitHub: تأكد إن canonical فيه المسار الكامل والامتداد الصح (.html)."},{"id":"2.9","stage":2,"title":"لا صفحات مهمة محجوبة بإعدادات المنصة","status":"pass","evidence":"تركيب 2.3+2.4+robots+sitemap","blocker":true,"fix":"GitHub: راجع إعدادات Pages وrobots والترويسات مرة واحدة."},{"id":"3.1","stage":3,"title":"يوجد Sitemap صحيح","status":"pass","evidence":"ملفات [200] · روابط 1","blocker":false,"fix":"GitHub: ولّد sitemap.xml فيه كل صفحات المحتوى وحطه في الجذر."},{"id":"3.2","stage":3,"title":"Sitemap يحتوي على الصفحات الأساسية فقط","status":"pass","evidence":"روابط غير محتوى=لا · مكرر=0","blocker":false,"fix":"GitHub: استثني صفحات البحث والوسوم من توليد الخريطة."},{"id":"3.3","stage":3,"title":"الصفحات المهمة مرتبطة بروابط داخلية","status":"not measured","evidence":"روابط داخلية لكل صفحة=[]","blocker":false,"fix":"GitHub: ضيف بلوك «اقرأ كمان» في كل صفحة فيه روابط لصفحات تانية."},{"id":"3.4","stage":3,"title":"لا توجد صفحات يتيمة مهمة","status":"not measured","evidence":"مفيش رابط داخلي لأحدث 1 صفحة في الزحف المحدود — إثبات اليتامى محتاج زحف كامل","blocker":false,"fix":"GitHub: ضيف صفحة فهرس بتوصل لكل صفحة، أو لينك من الرئيسية."},{"id":"3.5","stage":3,"title":"لا توجد روابط داخلية مكسورة","status":"pass","evidence":"فحص 0 داخلي + 0 خارجي · ميت=صفر · غير متحقق(حجب/رفض بوت)=0 · نطاقات بترفض البوتات=لا","blocker":false,"fix":"GitHub: صحّح المسارات النسبية، خصوصًا لو الصفحة اتنقلت."},{"id":"3.6","stage":3,"title":"لا توجد سلاسل تحويلات طويلة","status":"pass","evidence":"عدد القفزات=0","blocker":false,"fix":"GitHub: شيل أي تحويل وسيط في _redirects."},{"id":"3.7","stage":3,"title":"روابط URL واضحة وثابتة","status":"pass","evidence":"روابط مولّدة/باراميتر=لا","blocker":false,"fix":"GitHub: أسماء ملفات بمعنى بدل أرقام أو مسارات عشوائية."},{"id":"3.8","stage":3,"title":"صفحات الفلاتر والبحث لا تنشئ تكرارًا","status":"pass","evidence":"صفحات فلترة في الخريطة=لا","blocker":false,"fix":"GitHub: مفيش صفحات بحث مولّدة؛ لو فيه، احجبها في robots."},{"id":"3.9","stage":3,"title":"التصنيفات والأقسام منظمة","status":"fail","evidence":"مفيش تصنيفات مربوطة من المقالات","blocker":false,"fix":"GitHub: اعمل صفحات أقسام أو وسوم بتربط المقالات."},{"id":"3.10","stage":3,"title":"توجد صفحة 404 مناسبة","status":"fail","evidence":"404 status=404 · صفحة بهوية الموقع=False","blocker":false,"fix":"GitHub: ضيف 404.html في الجذر."},{"id":"4.1","stage":4,"title":"كل صفحة لها Title فريد","status":"pass","evidence":"1 عنوان مميز من 1","blocker":false,"fix":"GitHub: عنوان مختلف لكل صفحة."},{"id":"4.2","stage":4,"title":"كل صفحة مهمة لها Meta Description مناسب","status":"pass","evidence":"وصف ناقص/قصير على: لا شيء","blocker":false,"fix":"GitHub: ضيف meta description لكل صفحة."},{"id":"4.3","stage":4,"title":"يوجد H1 واضح","status":"pass","evidence":"صفحات مش فيها H1 واحد: لا شيء","blocker":false,"fix":"GitHub: H1 واحد في الصفحة، والباقي H2."},{"id":"4.4","stage":4,"title":"العناوين H2 وH3 منظمة","status":"not measured","evidence":"H2/H3 لكل صفحة=[]","blocker":false,"fix":"GitHub: نفس القاعدة، ومتحولش نص عادي لعنوان بالشكل بس."},{"id":"4.5","stage":4,"title":"المحتوى أصلي ويقدم قيمة","status":"not measured","evidence":"كلمات=[] · نصوص مكررة=0","blocker":false,"fix":"GitHub: وسّع الصفحة بمحتوى أصلي."},{"id":"4.6","stage":4,"title":"المحتوى يجيب عن نية البحث","status":"not measured","evidence":"نية البحث تحتاج مراجعة تحريرية؛ القياس الآلي مش دليل","blocker":false,"fix":"GitHub: نفس القاعدة."},{"id":"4.7","stage":4,"title":"لا توجد صفحات فارغة","status":"pass","evidence":"صفحات تحت 300 كلمة=لا شيء","blocker":false,"fix":"GitHub: احذف الصفحات الفارغة أو ادمجها."},{"id":"4.8","stage":4,"title":"لا توجد مقالات منسوخة","status":"pass","evidence":"نصوص متطابقة بين الصفحات=0","blocker":false,"fix":"GitHub: نفس القاعدة."},{"id":"4.9","stage":4,"title":"الصور محسنة ولها Alt وصفي","status":"not measured","evidence":"صور بـalt وصفي=0/0","blocker":false,"fix":"GitHub: ضيف alt وصفي لكل <img>."},{"id":"4.10","stage":4,"title":"توجد روابط داخلية ذات صلة","status":"not measured","evidence":"روابط داخلية لكل مقال=[]","blocker":false,"fix":"GitHub: ضيف روابط لمقالات مرتبطة."},{"id":"4.11","stage":4,"title":"معلومات الكاتب أو الجهة الناشرة","status":"fail","evidence":"اسم كاتب/جهة ناشرة في schema أو رابط عن الموقع","blocker":false,"fix":"GitHub: أضف صفحة عن الموقع واسم الناشر."},{"id":"4.12","stage":4,"title":"مصادر موثوقة للموضوعات","status":"not measured","evidence":"روابط خارجية لكل مقال=[]","blocker":false,"fix":"GitHub: ضيف قسم مصادر في كل صفحة محتوى."},{"id":"5.1","stage":5,"title":"الموقع متوافق مع الهواتف","status":"pass","evidence":"viewport='width=device-width,initial-scale=1'","blocker":false,"fix":"GitHub: ضيف <meta name=viewport content=width=device-width,initial-scale=1>."},{"id":"5.2","stage":5,"title":"المحتوى الأساسي متاح على نسخة الهاتف","status":"pass","evidence":"موبايل status=200 كلمات=2886 مقابل 68","blocker":false,"fix":"GitHub: تأكد إن المحتوى مش مخفي بـCSS على الموبايل."},{"id":"5.3","stage":5,"title":"الصفحات سهلة الاستخدام والتنقل","status":"fail","evidence":"روابط تنقل=0 · روابط داخلية=0","blocker":false,"fix":"GitHub: ضيف هيدر فيه روابط الأقسام."},{"id":"5.4","stage":5,"title":"الصور مضغوطة","status":"not measured","evidence":"مقدرتش أقرأ حجم أي صورة","blocker":false,"fix":"GitHub: اضغط الصور وحولها WebP."},{"id":"5.5","stage":5,"title":"لا توجد ملفات تعطل تحميل المحتوى","status":"pass","evidence":"سكربتات رأس=0 · ستايلات=0","blocker":false,"fix":"GitHub: دمج الستايلات واستخدام defer."},{"id":"5.6","stage":5,"title":"LCP لا يتجاوز 2.5 ثانية","status":"not measured","evidence":"PageSpeed Insights مش متاح في التشغيل ده — القياس محتاج مصدر بيانات حقيقي","blocker":false,"fix":"GitHub: حسّن أكبر صورة/عنوان في أول الشاشة."},{"id":"5.7","stage":5,"title":"INP لا يتجاوز 200 مللي ثانية","status":"not measured","evidence":"PageSpeed Insights مش متاح في التشغيل ده — القياس محتاج مصدر بيانات حقيقي","blocker":false,"fix":"GitHub: قلل الجافاسكربت في التحميل الأول."},{"id":"5.8","stage":5,"title":"CLS لا يتجاوز 0.1","status":"not measured","evidence":"PageSpeed Insights مش متاح في التشغيل ده — القياس محتاج مصدر بيانات حقيقي","blocker":false,"fix":"GitHub: حدد أبعاد الصور والخطوط مسبقًا."},{"id":"5.9","stage":5,"title":"لا توجد إعلانات أو نوافذ تحجب المحتوى","status":"not measured","evidence":"سكربتات إعلانات متداخلة=مفيش دليل — مش معناه إن مفيش إعلان","blocker":false,"fix":"GitHub: مفيش إعلانات على صفحات المشاريع."},{"id":"6.1","stage":6,"title":"صفحة من نحن موجودة عند الحاجة","status":"fail","evidence":"صفحة عن الموقع: مش موجودة (لا بالرابط ولا بالعنوان)","blocker":false,"fix":"GitHub: أنشئ about/index.html واربطها."},{"id":"6.2","stage":6,"title":"صفحة اتصل بنا أو وسيلة تواصل","status":"fail","evidence":"صفحة تواصل: مش موجودة (لا بالرابط ولا بالعنوان)","blocker":false,"fix":"GitHub: أنشئ contact/index.html أو لينك تواصل واضح."},{"id":"6.3","stage":6,"title":"سياسة الخصوصية موجودة عند الحاجة","status":"fail","evidence":"صفحة خصوصية: مش موجودة (لا بالرابط ولا بالعنوان)","blocker":false,"fix":"GitHub: اربط كل صفحة بصفحة الخصوصية في الجذر."},{"id":"6.4","stage":6,"title":"الشروط وإخلاء المسؤولية","status":"fail","evidence":"صفحة شروط: مش موجودة (لا بالرابط ولا بالعنوان)","blocker":false,"fix":"GitHub: اربط صفحة الشروط من الفوتر."},{"id":"6.5","stage":6,"title":"بيانات المؤسسة أو الكاتب واضحة","status":"fail","evidence":"بيانات كاتب/ناشر","blocker":false,"fix":"GitHub: اسم الناشر في الفوتر وصفحة عن الموقع."},{"id":"6.6","stage":6,"title":"Schema مناسبة لنوع الصفحة","status":"fail","evidence":"أنواع schema=مفيش","blocker":false,"fix":"GitHub: ضيف JSON-LD نوعه Article أو WebPage."},{"id":"6.7","stage":6,"title":"لا توجد بيانات منظمة مضللة","status":"pass","evidence":"تقييمات في schema=لا","blocker":false,"fix":"GitHub: شيل أي تقييم أو سعر مش حقيقي."},{"id":"6.8","stage":6,"title":"المعلومات التجارية متسقة","status":"na","evidence":"محتوى تجاري=مفيش","blocker":false,"fix":"GitHub: نفس القاعدة."}],"pages":[],"fingerprint":"ec56552b9533f370:1","spec_hash":"957a9d20bc232a7c"}
+{
+ "url": "https://msalah3003-blip.github.io/trend-engine",
+ "platform": "github",
+ "checked_at": "2026-12-14T23:00:35+0000",
+ "checker_version": "1.10.3",
+ "pages_checked": 0,
+ "pages_discovered": 1,
+ "crawl": {
+  "found": 1,
+  "cut": false,
+  "seconds": 0.3,
+  "budget_s": 90,
+  "depth": 3
+ },
+ "google": {
+  "pass": 32,
+  "fail": 10,
+  "not_measured": 13,
+  "na": 1,
+  "pct": 76.2,
+  "band": {
+   "min": 60,
+   "key": "needs_fixes",
+   "label": "محتاج إصلاحات"
+  },
+  "blockers": []
+ },
+ "overqualified": {
+  "pages": 0,
+  "scope": "مقالات بس (type=article)",
+  "pages_all12": 0,
+  "pct": null,
+  "pages_all12_confirmed": 0,
+  "pages_all12_any_operator": 0,
+  "pct_any_operator": null,
+  "note": "all12 = صفر بنود فاشلة بين البنود المقيسة؛ confirmed = ومفيش بند غير مقيس كمان."
+ },
+ "gate": {
+  "merged_number": "مفيش رقم مدمج بالقصد: النتيجة مفصولة بالنوع في by_type",
+  "articles": {
+   "pages": 0,
+   "eligible": 0,
+   "pct": null
+  },
+  "index_pages": {
+   "pages": 0,
+   "eligible": 0,
+   "pct": null
+  },
+  "service_pages": 0,
+  "by_type": {},
+  "blocked_pages": 0,
+  "not_yet_article": {
+   "count": 0,
+   "why": []
+  },
+  "criteria": [
+   "oq.1",
+   "oq.2",
+   "oq.3",
+   "oq.4",
+   "oq.5b",
+   "oq.6",
+   "oq.7",
+   "oq.8",
+   "oq.9",
+   "oq.10",
+   "oq.11",
+   "oq.12"
+  ],
+  "site_blocker_fails": [],
+  "warnings_note": "أي بند غير مقيس بيظهر كتحذير ومش بيأهل الصفحة تلقائيًا — الأهلية بتتحسب على المقيس بس، والباقي بيظهر في الشاشة."
+ },
+ "items": [
+  {
+   "id": "1.1",
+   "stage": 1,
+   "title": "الموقع يعمل دون أخطاء",
+   "status": "pass",
+   "evidence": "الرئيسية 200 · الصفحات []",
+   "blocker": true,
+   "fix": "GitHub: Actions ← آخر نشر Pages، وشوف لو الـdeploy فشل. المشروع لازم يطلع index.html من الفرع المنشور."
+  },
+  {
+   "id": "1.2",
+   "stage": 1,
+   "title": "HTTPS وشهادة SSL سليمة",
+   "status": "pass",
+   "evidence": "https status=200 error=none",
+   "blocker": true,
+   "fix": "GitHub: Settings ← Pages ← Enforce HTTPS، واستنى إصدار الشهادة."
+  },
+  {
+   "id": "1.3",
+   "stage": 1,
+   "title": "إصدار أساسي موحد للدومين",
+   "status": "pass",
+   "evidence": "www.msalah3003-blip.github.io status=0 final=https://www.msalah3003-blip.github.io/",
+   "blocker": false,
+   "fix": "GitHub: الدومين على github.io بس، مفيش نسخة www، فالبند مقبول تلقائيًا."
+  },
+  {
+   "id": "1.4",
+   "stage": 1,
+   "title": "روابط HTTP تحول إلى HTTPS",
+   "status": "pass",
+   "evidence": "http -> 200 https://msalah3003-blip.github.io/trend-engine/",
+   "blocker": true,
+   "fix": "GitHub: Enforce HTTPS مفعّل في Settings ← Pages."
+  },
+  {
+   "id": "1.5",
+   "stage": 1,
+   "title": "لا توجد حلقات تحويل",
+   "status": "pass",
+   "evidence": "سلسلة التحويل: [0]",
+   "blocker": false,
+   "fix": "GitHub: شيل أي redirect rule في _redirects أو في Cloudflare بترجع لنفس المسار."
+  },
+  {
+   "id": "1.6",
+   "stage": 1,
+   "title": "السيرفر مستقر بلا أخطاء 5xx",
+   "status": "pass",
+   "evidence": "5xx=0 من 1 طلب",
+   "blocker": false,
+   "fix": "GitHub: أخطاء 5xx من Pages؛ أعد النشر وشوف حالة Pages."
+  },
+  {
+   "id": "1.7",
+   "stage": 1,
+   "title": "الصفحات المهمة تعيد 200",
+   "status": "pass",
+   "evidence": "الرئيسية 200 · الصفحات [] · sitemap ok",
+   "blocker": true,
+   "fix": "GitHub: تأكد إن index.html موجود في جذر المشروع وإن sitemap.xml متولّد ومرفوع."
+  },
+  {
+   "id": "1.8",
+   "stage": 1,
+   "title": "لا صفحات أساسية تتطلب تسجيل دخول",
+   "status": "pass",
+   "evidence": "401/403=[]",
+   "blocker": true,
+   "fix": "GitHub: المشروع عام (Public) وPages منشور للعامة، مش Private."
+  },
+  {
+   "id": "2.1",
+   "stage": 2,
+   "title": "robots.txt موجود أو إعداداته صحيحة",
+   "status": "pass",
+   "evidence": "robots.txt 200 · 91 بايت",
+   "blocker": false,
+   "fix": "GitHub: ضيف robots.txt في الجذر فيه Sitemap: وأي Allow مطلوب."
+  },
+  {
+   "id": "2.2",
+   "stage": 2,
+   "title": "Robots.txt لا يمنع الصفحات المهمة",
+   "status": "pass",
+   "evidence": "Disallow=لا شيء",
+   "blocker": true,
+   "fix": "GitHub: راجع robots.txt وشيل أي Disallow على / أو على مجلد المقالات."
+  },
+  {
+   "id": "2.3",
+   "stage": 2,
+   "title": "لا يوجد Meta Noindex غير مقصود",
+   "status": "pass",
+   "evidence": "noindex على 0 صفحة مش مؤهلة من الأصل (مسموح) — مفيش صفحة مؤهلة عليها noindex",
+   "blocker": true,
+   "fix": "GitHub: شيل <meta name=robots content=noindex> من القالب أو من الصفحة."
+  },
+  {
+   "id": "2.4",
+   "stage": 2,
+   "title": "لا يوجد X-Robots-Tag مانع",
+   "status": "pass",
+   "evidence": "X-Robots-Tag noindex=0",
+   "blocker": true,
+   "fix": "GitHub: شيل أي ترويسة X-Robots-Tag من Cloudflare أو من إعدادات المستودع."
+  },
+  {
+   "id": "2.5",
+   "stage": 2,
+   "title": "Googlebot يصل إلى المحتوى الأساسي",
+   "status": "pass",
+   "evidence": "Googlebot status=200 bytes=16466 من 16466",
+   "blocker": true,
+   "fix": "GitHub: مفيش حجب؛ لو فيه Cloudflare challenge على المسار شيله للزوار العاديين."
+  },
+  {
+   "id": "2.6",
+   "stage": 2,
+   "title": "المحتوى الأساسي يظهر لمحرك البحث",
+   "status": "pass",
+   "evidence": "كلمات HTML الخام=2466 (لو الصفحة SPA يبقى محتاج تنفيذ JS)",
+   "blocker": true,
+   "fix": "GitHub: لو الصفحة SPA، أضف prerender أو HTML ثابت للمحتوى الأساسي."
+  },
+  {
+   "id": "2.7",
+   "stage": 2,
+   "title": "لا توجد أخطاء Canonical",
+   "status": "pass",
+   "evidence": "ناقص=لا · هوست مختلف=لا",
+   "blocker": true,
+   "fix": "GitHub: ضيف <link rel=canonical> في head لكل صفحة يشاور على نفسها."
+  },
+  {
+   "id": "2.8",
+   "stage": 2,
+   "title": "كل صفحة أساسية تستخدم Canonical صحيح",
+   "status": "pass",
+   "evidence": "canonical مختلف: لا شيء",
+   "blocker": true,
+   "fix": "GitHub: تأكد إن canonical فيه المسار الكامل والامتداد الصح (.html)."
+  },
+  {
+   "id": "2.9",
+   "stage": 2,
+   "title": "لا صفحات مهمة محجوبة بإعدادات المنصة",
+   "status": "pass",
+   "evidence": "تركيب 2.3+2.4+robots+sitemap",
+   "blocker": true,
+   "fix": "GitHub: راجع إعدادات Pages وrobots والترويسات مرة واحدة."
+  },
+  {
+   "id": "3.1",
+   "stage": 3,
+   "title": "يوجد Sitemap صحيح",
+   "status": "pass",
+   "evidence": "ملفات [200] · روابط 1",
+   "blocker": false,
+   "fix": "GitHub: ولّد sitemap.xml فيه كل صفحات المحتوى وحطه في الجذر."
+  },
+  {
+   "id": "3.2",
+   "stage": 3,
+   "title": "Sitemap يحتوي على الصفحات الأساسية فقط",
+   "status": "pass",
+   "evidence": "روابط غير محتوى=لا · مكرر=0",
+   "blocker": false,
+   "fix": "GitHub: استثني صفحات البحث والوسوم من توليد الخريطة."
+  },
+  {
+   "id": "3.3",
+   "stage": 3,
+   "title": "الصفحات المهمة مرتبطة بروابط داخلية",
+   "status": "not measured",
+   "evidence": "روابط داخلية لكل صفحة=[]",
+   "blocker": false,
+   "fix": "GitHub: ضيف بلوك «اقرأ كمان» في كل صفحة فيه روابط لصفحات تانية."
+  },
+  {
+   "id": "3.4",
+   "stage": 3,
+   "title": "لا توجد صفحات يتيمة مهمة",
+   "status": "not measured",
+   "evidence": "مفيش رابط داخلي لأحدث 1 صفحة في الزحف المحدود — إثبات اليتامى محتاج زحف كامل",
+   "blocker": false,
+   "fix": "GitHub: ضيف صفحة فهرس بتوصل لكل صفحة، أو لينك من الرئيسية."
+  },
+  {
+   "id": "3.5",
+   "stage": 3,
+   "title": "لا توجد روابط داخلية مكسورة",
+   "status": "pass",
+   "evidence": "فحص 0 داخلي + 0 خارجي · ميت=صفر · غير متحقق(حجب/رفض بوت)=0 · نطاقات بترفض البوتات=لا",
+   "blocker": false,
+   "fix": "GitHub: صحّح المسارات النسبية، خصوصًا لو الصفحة اتنقلت."
+  },
+  {
+   "id": "3.6",
+   "stage": 3,
+   "title": "لا توجد سلاسل تحويلات طويلة",
+   "status": "pass",
+   "evidence": "عدد القفزات=0",
+   "blocker": false,
+   "fix": "GitHub: شيل أي تحويل وسيط في _redirects."
+  },
+  {
+   "id": "3.7",
+   "stage": 3,
+   "title": "روابط URL واضحة وثابتة",
+   "status": "pass",
+   "evidence": "روابط مولّدة/باراميتر=لا",
+   "blocker": false,
+   "fix": "GitHub: أسماء ملفات بمعنى بدل أرقام أو مسارات عشوائية."
+  },
+  {
+   "id": "3.8",
+   "stage": 3,
+   "title": "صفحات الفلاتر والبحث لا تنشئ تكرارًا",
+   "status": "pass",
+   "evidence": "صفحات فلترة في الخريطة=لا",
+   "blocker": false,
+   "fix": "GitHub: مفيش صفحات بحث مولّدة؛ لو فيه، احجبها في robots."
+  },
+  {
+   "id": "3.9",
+   "stage": 3,
+   "title": "التصنيفات والأقسام منظمة",
+   "status": "fail",
+   "evidence": "مفيش تصنيفات مربوطة من المقالات",
+   "blocker": false,
+   "fix": "GitHub: اعمل صفحات أقسام أو وسوم بتربط المقالات."
+  },
+  {
+   "id": "3.10",
+   "stage": 3,
+   "title": "توجد صفحة 404 مناسبة",
+   "status": "fail",
+   "evidence": "404 status=404 · صفحة بهوية الموقع=False",
+   "blocker": false,
+   "fix": "GitHub: ضيف 404.html في الجذر."
+  },
+  {
+   "id": "4.1",
+   "stage": 4,
+   "title": "كل صفحة لها Title فريد",
+   "status": "pass",
+   "evidence": "1 عنوان مميز من 1",
+   "blocker": false,
+   "fix": "GitHub: عنوان مختلف لكل صفحة."
+  },
+  {
+   "id": "4.2",
+   "stage": 4,
+   "title": "كل صفحة مهمة لها Meta Description مناسب",
+   "status": "pass",
+   "evidence": "وصف ناقص/قصير على: لا شيء",
+   "blocker": false,
+   "fix": "GitHub: ضيف meta description لكل صفحة."
+  },
+  {
+   "id": "4.3",
+   "stage": 4,
+   "title": "يوجد H1 واضح",
+   "status": "pass",
+   "evidence": "صفحات مش فيها H1 واحد: لا شيء",
+   "blocker": false,
+   "fix": "GitHub: H1 واحد في الصفحة، والباقي H2."
+  },
+  {
+   "id": "4.4",
+   "stage": 4,
+   "title": "العناوين H2 وH3 منظمة",
+   "status": "not measured",
+   "evidence": "H2/H3 لكل صفحة=[]",
+   "blocker": false,
+   "fix": "GitHub: نفس القاعدة، ومتحولش نص عادي لعنوان بالشكل بس."
+  },
+  {
+   "id": "4.5",
+   "stage": 4,
+   "title": "المحتوى أصلي ويقدم قيمة",
+   "status": "not measured",
+   "evidence": "كلمات=[] · نصوص مكررة=0",
+   "blocker": false,
+   "fix": "GitHub: وسّع الصفحة بمحتوى أصلي."
+  },
+  {
+   "id": "4.6",
+   "stage": 4,
+   "title": "المحتوى يجيب عن نية البحث",
+   "status": "not measured",
+   "evidence": "نية البحث تحتاج مراجعة تحريرية؛ القياس الآلي مش دليل",
+   "blocker": false,
+   "fix": "GitHub: نفس القاعدة."
+  },
+  {
+   "id": "4.7",
+   "stage": 4,
+   "title": "لا توجد صفحات فارغة",
+   "status": "pass",
+   "evidence": "صفحات تحت 300 كلمة=لا شيء",
+   "blocker": false,
+   "fix": "GitHub: احذف الصفحات الفارغة أو ادمجها."
+  },
+  {
+   "id": "4.8",
+   "stage": 4,
+   "title": "لا توجد مقالات منسوخة",
+   "status": "pass",
+   "evidence": "نصوص متطابقة بين الصفحات=0",
+   "blocker": false,
+   "fix": "GitHub: نفس القاعدة."
+  },
+  {
+   "id": "4.9",
+   "stage": 4,
+   "title": "الصور محسنة ولها Alt وصفي",
+   "status": "not measured",
+   "evidence": "صور بـalt وصفي=0/0",
+   "blocker": false,
+   "fix": "GitHub: ضيف alt وصفي لكل <img>."
+  },
+  {
+   "id": "4.10",
+   "stage": 4,
+   "title": "توجد روابط داخلية ذات صلة",
+   "status": "not measured",
+   "evidence": "روابط داخلية لكل مقال=[]",
+   "blocker": false,
+   "fix": "GitHub: ضيف روابط لمقالات مرتبطة."
+  },
+  {
+   "id": "4.11",
+   "stage": 4,
+   "title": "معلومات الكاتب أو الجهة الناشرة",
+   "status": "fail",
+   "evidence": "اسم كاتب/جهة ناشرة في schema أو رابط عن الموقع",
+   "blocker": false,
+   "fix": "GitHub: أضف صفحة عن الموقع واسم الناشر."
+  },
+  {
+   "id": "4.12",
+   "stage": 4,
+   "title": "مصادر موثوقة للموضوعات",
+   "status": "not measured",
+   "evidence": "روابط خارجية لكل مقال=[]",
+   "blocker": false,
+   "fix": "GitHub: ضيف قسم مصادر في كل صفحة محتوى."
+  },
+  {
+   "id": "5.1",
+   "stage": 5,
+   "title": "الموقع متوافق مع الهواتف",
+   "status": "pass",
+   "evidence": "viewport='width=device-width,initial-scale=1'",
+   "blocker": false,
+   "fix": "GitHub: ضيف <meta name=viewport content=width=device-width,initial-scale=1>."
+  },
+  {
+   "id": "5.2",
+   "stage": 5,
+   "title": "المحتوى الأساسي متاح على نسخة الهاتف",
+   "status": "pass",
+   "evidence": "موبايل status=200 كلمات=2886 مقابل 68",
+   "blocker": false,
+   "fix": "GitHub: تأكد إن المحتوى مش مخفي بـCSS على الموبايل."
+  },
+  {
+   "id": "5.3",
+   "stage": 5,
+   "title": "الصفحات سهلة الاستخدام والتنقل",
+   "status": "fail",
+   "evidence": "روابط تنقل=0 · روابط داخلية=0",
+   "blocker": false,
+   "fix": "GitHub: ضيف هيدر فيه روابط الأقسام."
+  },
+  {
+   "id": "5.4",
+   "stage": 5,
+   "title": "الصور مضغوطة",
+   "status": "not measured",
+   "evidence": "مقدرتش أقرأ حجم أي صورة",
+   "blocker": false,
+   "fix": "GitHub: اضغط الصور وحولها WebP."
+  },
+  {
+   "id": "5.5",
+   "stage": 5,
+   "title": "لا توجد ملفات تعطل تحميل المحتوى",
+   "status": "pass",
+   "evidence": "سكربتات رأس=0 · ستايلات=0",
+   "blocker": false,
+   "fix": "GitHub: دمج الستايلات واستخدام defer."
+  },
+  {
+   "id": "5.6",
+   "stage": 5,
+   "title": "LCP لا يتجاوز 2.5 ثانية",
+   "status": "not measured",
+   "evidence": "PageSpeed Insights مش متاح في التشغيل ده — القياس محتاج مصدر بيانات حقيقي",
+   "blocker": false,
+   "fix": "GitHub: حسّن أكبر صورة/عنوان في أول الشاشة."
+  },
+  {
+   "id": "5.7",
+   "stage": 5,
+   "title": "INP لا يتجاوز 200 مللي ثانية",
+   "status": "not measured",
+   "evidence": "PageSpeed Insights مش متاح في التشغيل ده — القياس محتاج مصدر بيانات حقيقي",
+   "blocker": false,
+   "fix": "GitHub: قلل الجافاسكربت في التحميل الأول."
+  },
+  {
+   "id": "5.8",
+   "stage": 5,
+   "title": "CLS لا يتجاوز 0.1",
+   "status": "not measured",
+   "evidence": "PageSpeed Insights مش متاح في التشغيل ده — القياس محتاج مصدر بيانات حقيقي",
+   "blocker": false,
+   "fix": "GitHub: حدد أبعاد الصور والخطوط مسبقًا."
+  },
+  {
+   "id": "5.9",
+   "stage": 5,
+   "title": "لا توجد إعلانات أو نوافذ تحجب المحتوى",
+   "status": "not measured",
+   "evidence": "سكربتات إعلانات متداخلة=مفيش دليل — مش معناه إن مفيش إعلان",
+   "blocker": false,
+   "fix": "GitHub: مفيش إعلانات على صفحات المشاريع."
+  },
+  {
+   "id": "6.1",
+   "stage": 6,
+   "title": "صفحة من نحن موجودة عند الحاجة",
+   "status": "fail",
+   "evidence": "صفحة عن الموقع: مش موجودة (لا بالرابط ولا بالعنوان)",
+   "blocker": false,
+   "fix": "GitHub: أنشئ about/index.html واربطها."
+  },
+  {
+   "id": "6.2",
+   "stage": 6,
+   "title": "صفحة اتصل بنا أو وسيلة تواصل",
+   "status": "fail",
+   "evidence": "صفحة تواصل: مش موجودة (لا بالرابط ولا بالعنوان)",
+   "blocker": false,
+   "fix": "GitHub: أنشئ contact/index.html أو لينك تواصل واضح."
+  },
+  {
+   "id": "6.3",
+   "stage": 6,
+   "title": "سياسة الخصوصية موجودة عند الحاجة",
+   "status": "fail",
+   "evidence": "صفحة خصوصية: مش موجودة (لا بالرابط ولا بالعنوان)",
+   "blocker": false,
+   "fix": "GitHub: اربط كل صفحة بصفحة الخصوصية في الجذر."
+  },
+  {
+   "id": "6.4",
+   "stage": 6,
+   "title": "الشروط وإخلاء المسؤولية",
+   "status": "fail",
+   "evidence": "صفحة شروط: مش موجودة (لا بالرابط ولا بالعنوان)",
+   "blocker": false,
+   "fix": "GitHub: اربط صفحة الشروط من الفوتر."
+  },
+  {
+   "id": "6.5",
+   "stage": 6,
+   "title": "بيانات المؤسسة أو الكاتب واضحة",
+   "status": "fail",
+   "evidence": "بيانات كاتب/ناشر",
+   "blocker": false,
+   "fix": "GitHub: اسم الناشر في الفوتر وصفحة عن الموقع."
+  },
+  {
+   "id": "6.6",
+   "stage": 6,
+   "title": "Schema مناسبة لنوع الصفحة",
+   "status": "fail",
+   "evidence": "أنواع schema=مفيش",
+   "blocker": false,
+   "fix": "GitHub: ضيف JSON-LD نوعه Article أو WebPage."
+  },
+  {
+   "id": "6.7",
+   "stage": 6,
+   "title": "لا توجد بيانات منظمة مضللة",
+   "status": "pass",
+   "evidence": "تقييمات في schema=لا",
+   "blocker": false,
+   "fix": "GitHub: شيل أي تقييم أو سعر مش حقيقي."
+  },
+  {
+   "id": "6.8",
+   "stage": 6,
+   "title": "المعلومات التجارية متسقة",
+   "status": "na",
+   "evidence": "محتوى تجاري=مفيش",
+   "blocker": false,
+   "fix": "GitHub: نفس القاعدة."
+  }
+ ],
+ "pages": [],
+ "fingerprint": "ec56552b9533f370:1",
+ "spec_hash": "957a9d20bc232a7c"
+}
