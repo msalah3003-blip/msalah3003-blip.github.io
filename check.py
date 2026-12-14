@@ -17,7 +17,7 @@ from urllib.request import Request, urlopen
 from urllib.error import HTTPError, URLError
 from html.parser import HTMLParser
 
-CHECKER_VERSION = "1.9.1"  # اطبعها بـ--version وتظهر في كل مخرج؛ لو رقمها قديم عندك يبقى نسختك قديمة
+CHECKER_VERSION = "1.9.2"  # اطبعها بـ--version وتظهر في كل مخرج؛ لو رقمها قديم عندك يبقى نسختك قديمة
 HERE = os.path.dirname(os.path.abspath(__file__))
 SPEC_PATH = os.path.join(HERE, "standards.json")
 UA = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Safari/537.36"
@@ -534,8 +534,9 @@ def collect(url, pages_n=None):
     ev["sitemap_urls"] = sm_urls
     ev["sitemap_files"] = sm_files
     _single = single_target(url)
+    _disc = os.environ.get("CHECK_DISCOVERY", "crawl")
     _crawl_key = os.path.join(CACHE_DIR, "crawl_" + hashlib.md5(root.encode("utf-8")).hexdigest() + ".json")
-    if _single:
+    if _single or _disc == "sitemap":
         crawled = []
     elif os.path.exists(_crawl_key):
         try:
@@ -561,6 +562,25 @@ def collect(url, pages_n=None):
     ev["checked_count"] = len(sample)
     ev["pages"] = []
     _blocked_run = 0
+    def _fetch_page(u):
+        _hit = cache_get(u)
+        if _hit:
+            return _hit
+        r = fetch(u, timeout=25)
+        p = parse(r["body"], u) if r["status"] == 200 else None
+        lg = re.search(r"<html[^>]*\blang=[\"']([^\"']+)", r["body"] or "", re.I)
+        dr = re.search(r"<html[^>]*\bdir=[\"']([^\"']+)", r["body"] or "", re.I)
+        rec = {"url": u, "status": r["status"], "blocked": bool(r.get("blocked")),
+               "xrobots": r["headers"].get("x-robots-tag", ""), "p": p,
+               "lang": (lg.group(1) if lg else ""), "dir": (dr.group(1) if dr else ""),
+               "noindex": "noindex" in ((p or {}).get("robots", "") or "").lower()}
+        cache_put(u, rec)
+        return rec
+    _w = int(TH.get("threads", 1))
+    if _w > 1 and len(sample) > 2:
+        with cf.ThreadPoolExecutor(max_workers=min(_w, 2)) as _ex:
+            ev["pages"] = list(_ex.map(_fetch_page, sample))
+        sample = []
     for u in sample:
         if _blocked_run >= 3:
             ev["pages"].append({"url": u, "status": 429, "blocked": True, "xrobots": "", "p": None,
