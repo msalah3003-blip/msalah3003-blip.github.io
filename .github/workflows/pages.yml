@@ -22,18 +22,39 @@ permissions:
   pages: write
   id-token: write
 
-concurrency:
-  group: pages
-  cancel-in-progress: false
+# 2026-12-14: the concurrency group lives on the deploy job now, not on the workflow. At workflow
+# level every run entered the `pages` group, and the group keeps one pending run only, so a run that
+# had nothing to publish still cancelled the pending deploy that carried an article. Measured
+# 05:56-06:06Z: 100 deploy runs in 9 minutes, 83 cancelled, most of them push deploys.
 
 jobs:
   build:
     runs-on: ubuntu-latest
     # a trends run that failed committed nothing, so there is nothing new to publish
     if: github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success'
+    outputs:
+      carries: ${{ steps.carries.outputs.carries }}
     steps:
       - name: Checkout
         uses: actions/checkout@v4
+
+      # Every trends run that ends - including the ones a push's own workflows started - used to
+      # deploy the head a push deploy had already published. Only a run that left a feed commit
+      # behind it has something of its own to publish; the rest stop here and never reach the queue.
+      - name: Does this run carry a feed commit?
+        id: carries
+        if: github.event_name == 'workflow_run'
+        env:
+          BASE: ${{ github.event.workflow_run.head_sha }}
+        run: |
+          git fetch -q --depth=100 origin main || git fetch -q origin main
+          if git cat-file -e "$BASE^{commit}" 2>/dev/null &&
+             ! git log --format=%h "$BASE..HEAD" -- data/trends | grep -q .; then
+            echo "carries=false" >> "$GITHUB_OUTPUT"
+            echo "::notice::no feed commit after this run started; nothing new to publish"
+          else
+            echo "carries=true" >> "$GITHUB_OUTPUT"
+          fi
 
       # The landscape project data used to be published, and this step refused to publish a site
       # whose landscape payload was missing. That payload is no longer published at all, so the gate
@@ -88,6 +109,10 @@ jobs:
 
   deploy:
     needs: build
+    if: needs.build.outputs.carries != 'false'
+    concurrency:
+      group: pages
+      cancel-in-progress: false
     runs-on: ubuntu-latest
     environment:
       name: github-pages
