@@ -17,12 +17,38 @@ assert s.count("const EA_OLD=async()=>{const d=await ctl('earnings');") == 1
 s = s.replace("const EA_OLD=async()=>{const d=await ctl('earnings');",
               "const EA_OLD=async()=>{const d=await ctl('earnings');let _feed=null;try{_feed=await eaPub();}catch(e){}", 1)
 
-
 OLD_LEG = '<div class="mut" style="margin-top:8px;font-size:12px;line-height:1.9">الحالات: مقروء (ومعه تاريخ آخر قراءة) &middot; صفر حقيقي (المصدر قرأ وطلع صفر) &middot; قيد المراجعة &middot; مش مقيس (مفيش قراءة). مفيش رقم من غير تاريخ.</div>'
-NEW_LEG = '<div class="mut" style="margin-top:8px;font-size:12px;line-height:1.9">محورين، وكل واحد باسمه: <b>القراءة</b> (آخر قراءة وتاريخها) و<b>حالة المنصة</b> (قيد المراجعة / مقبول / مرفوض). الحالة بتيجي من الفيد، ولو الفيد مفيهوش حالة مفيش حكم بيتقال. ومفيش رقم من غير تاريخ.</div>'
+NEW_LEG = '<div class="mut" style="margin-top:8px;font-size:12px;line-height:1.9">محورين، وكل واحد باسمه: <b>القراءة</b> (آخر قراءة وتاريخها) و<b>حالة المنصة</b> (قيد المراجعة / مقبول / مرفوض). الحالة بتيجي من الفيد، ولو الفيد مفيهوش حالة مفيش حكم بيتقال. ومفيش رقم من غير تاريخ.</div>${(_feed&&_feed.stale)?(\'<div class="mut" style="margin-top:6px;font-size:12px;color:var(--warn)">آخر تحديث: \'+esc(String(_feed.generated_at||\'\').slice(0,10))+\' — الشبكة مش متاحة</div>\'):\'\'}'
 assert s.count(OLD_LEG) == 1, 'legend not found once: %d' % s.count(OLD_LEG)
 s = s.replace(OLD_LEG, NEW_LEG, 1)
 
+# ---- 2.11.4: the earnings feed is read from the network first; the bundled copy is a dated fallback.
+OLD_LIVE = "  const r=await pubOnce(bustUrl(CONSTRUCTION_ROOT+EA_FEED),9000);"
+NEW_LIVE = "  const r=await pubOnceLive(bustUrl(EA_FEED_LIVE),4000);"
+assert s.count(OLD_LIVE) == 1, 'eaPub fetch line: %d' % s.count(OLD_LIVE)
+s = s.replace(OLD_LIVE, NEW_LIVE, 1)
+
+HELPER_ANCHOR = "const eaPub=async()=>{"
+HELPER = """/* 2.11.4: the published copy of the earnings feed, read over the network. The bundled copy is a
+   fallback that carries its own date; it is never presented as current. */
+const EA_FEED_LIVE='https://msalah3003-blip.github.io/empire-app/data/earnings-415645e604afb7e40e1dbc609bf154bf.json';
+const pubOnceLive=async(url,ms)=>{try{const c=new AbortController();const t=setTimeout(function(){c.abort();},ms);
+  const res=await fetch(url,{signal:c.signal,cache:'no-store'});clearTimeout(t);
+  if(!res.ok)throw new Error('HTTP '+res.status);
+  const data=await res.json();
+  return {ok:true,status:res.status,data:data,body:'',why:''};}
+  catch(e){const bd=bundledFor(url);
+    if(bd)return {ok:true,status:200,data:bd,body:'',why:'',bundled:true,stale:true};
+    return {ok:false,status:0,data:null,body:'',why:String((e&&e.message)||e)};}};
+"""
+assert s.count(HELPER_ANCHOR) == 1
+s = s.replace(HELPER_ANCHOR, HELPER + HELPER_ANCHOR, 1)
+
+OLD_SRC = "src:'feed'}"
+NEW_SRC = "src:'feed',stale:!!r.stale}"
+assert s.count(OLD_SRC) == 1, 'src feed marker: %d' % s.count(OLD_SRC)
+s = s.replace(OLD_SRC, NEW_SRC, 1)
+
 io.open(P, 'w', encoding='utf-8').write(s)
 print('patched ok, new size %d bytes' % len(s))
-print('REVIEWING: %d, _feed loads: %d' % (s.count('REVIEWING'), s.count('_feed=await eaPub()')))
+print('REVIEWING %d | pubOnceLive %d | stale line %d' % (s.count('REVIEWING'), s.count('pubOnceLive'), s.count('الشبكة مش متاحة')))
