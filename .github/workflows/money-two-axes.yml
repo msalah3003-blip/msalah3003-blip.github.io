@@ -1,0 +1,56 @@
+name: money-two-axes
+
+# One-off, 14 Dec: the money screen (VIEWS.ea in app/src/main/assets/index.html) must show four states
+# per money source and the date of the last reading next to every figure. index.html is 1.9 MB, which the
+# web editor cannot take as a whole-file paste and exposes no surgical editing API, so the change is
+# applied by a reviewed script instead of by hand.
+#
+# This workflow NEVER touches main. It applies .github/patches/money_two_axes.py, checks that the page's
+# script still parses, and pushes the result to the `money-page` branch only. Merging is a separate,
+# reviewed step.
+
+on:
+  workflow_dispatch:
+
+jobs:
+  patch:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Apply the patch
+        run: python3 .github/patches/money_two_axes.py
+
+      - name: The page script must still parse
+        run: |
+          cat > /tmp/check.js <<'JS'
+          const fs=require('fs');
+          const s=fs.readFileSync('android/app/src/main/assets/index.html','utf8');
+          const re=/<script(?![^>]*src=)[^>]*>([\s\S]*?)<\/script>/g;
+          let m,n=0,bad=0;
+          while((m=re.exec(s))){n++; try{new Function(m[1]);}catch(e){bad++; console.log('ERROR',e.message);}}
+          console.log('script blocks',n,'errors',bad);
+          if(bad) process.exit(1);
+          JS
+          node /tmp/check.js
+
+      - name: Show the diff
+        run: |
+          git --no-pager diff --stat
+          git --no-pager diff -U0 | head -120
+
+      - name: Push the branch (never main)
+        run: |
+          set -e
+          git config user.name "money-page ci"
+          git config user.email "ci@users.noreply.github.com"
+          git checkout -B money-page
+          git add -A
+          git commit -m "money screen: two axes, state from the feed only (branch only)"
+          git push -f origin money-page
