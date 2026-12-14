@@ -1,0 +1,53 @@
+name: oq fix
+
+# Applies the article specs in data/oq/inbox/*.json. One batch is one commit,
+# so a batch of 25 articles is one deploy instead of 25. The applier is
+# idempotent (each inserted block carries data-oq="<batch>"), so a rerun after a
+# failed push changes nothing that already landed.
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "data/oq/inbox/**.json"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  actions: write
+
+concurrency:
+  group: oq-fix
+  cancel-in-progress: false
+
+jobs:
+  apply:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Apply the specs
+        run: python3 .github/patches/oq_apply.py
+      - name: Commit and push
+        run: |
+          set -e
+          git config user.name "oq fix"
+          git config user.email "oq@users.noreply.github.com"
+          git add -A
+          if git diff --cached --quiet; then echo "nothing changed"; exit 0; fi
+          git commit -m "articles: apply the standards batch ($(ls data/oq/inbox/*.json | wc -l) spec files on file)"
+          for i in 1 2 3 4; do
+            git pull --rebase --autostash origin main >/dev/null 2>&1 || true
+            if git push origin main; then echo pushed; exit 0; fi
+            sleep 6
+          done
+          echo "::error::push failed after 4 tries"; exit 1
+      - name: Deploy the site
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh workflow run pages.yml --ref main || echo "::warning::could not request a deploy; the next push will publish this commit"
