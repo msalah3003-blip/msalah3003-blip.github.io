@@ -294,6 +294,12 @@ jobs:
           if [ "$rc" = "78" ]; then echo "nothing published this run"; exit 0; fi
           exit "$rc"
 
+      # 2026-12-14: القياس بيتجدد من نفسه. بوابة البناء بترفض backlog أقدم من 48 ساعة، وكان
+      # مفيش حاجة بتحدّث تاريخه، فالساعة كانت بتقدم لوحدها والببناء يقف. الخطوة دي بتقيس
+      # نشاط القنوات من RSS وتكتب generated_at = وقت القياس الفعلي.
+      - name: Refresh the channel backlog measurement
+        run: python3 empire-app/tools/channel-backlog-measure.py .engine/data/channel_backlog.json
+
       # 2026-12-13: the builder step. It assembles its own input directory and refuses to run on a
       # stale payload, a stale desk list, or an unreadable ledger. Everything it reads is named in the
       # script it calls, so no path here is a person's typed path.
