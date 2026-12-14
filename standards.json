@@ -1523,6 +1523,14 @@
     "what": "تصحيحات Main 21:47: (1) التغطية الست لصفحات disclosure/affiliate بس، وprivacy/terms/disclaimer/about نوع جديد info بيتقاس تقنيًا بس. (2) product: oq.1 وoq.5 مشالين من المقام خالص بدل not_measured. (3) قواعد URL لبلوجر (url_rules.blogger) بدل meta في القوالب؛ الـmeta بيغلب. check.py 1.10.1.",
     "why": "قرار Main: صفحة منتج لازم تقدر تعدّي، وprivacy مش المفروض تغطي العمولة، وتعديل 19 قالب بلوجر مخاطرة.",
     "impact": "صفحات privacy/terms اللي كانت policy fail بتتحول لـinfo. صفحات بلوجر بتتصنّف من الـURL فبتتحرك من article/index heuristic لأنواعها: الرئيسية hub، الأرشيف/label category، /p/ صفحات hub أو info أو policy. أرقام 1.10.0 وقبلها مش قابلة للمقارنة."
+   },
+   {
+    "at": "2026-12-14T22:15+02:00",
+    "commit": "pending",
+    "by": "task agent (standards system)",
+    "what": "قرار Main 21:49: مفيش رقم مدمج في أي مكان. اتشال eligible_pages وeligible_pct من النتيجة والـsummary، وoverqualified بقى على المقالات بس، والنتيجة مفصولة بالنوع (gate.by_type: مقالات · فئات · هاب · سياسات · منتجات · معلومات). policy وhub بيتقاسوا لكن مش في نسبة المقالات. check.py 1.10.2.",
+    "why": "أي رقم مدمج بيتحرك بمجرد ما التصنيف يتغير من غير تحسين حقيقي.",
+    "impact": "overqualified_pct كان على كل الصفحات وبقى على المقالات بس: القيم القديمة مش قابلة للمقارنة. الحقول eligible_pages/eligible_pct اتشالت: أي مستهلك قديم ليهم لازم يقرا by_type."
    }
   ]
  },
