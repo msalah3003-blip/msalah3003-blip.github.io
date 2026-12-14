@@ -28,7 +28,7 @@ jobs:
           python-version: '3.11'
 
       - name: Apply the patch
-        run: python3 .github/patches/money_view_links_payouts.py
+        run: python3 .github/patches/money_drop_mbcard.py
 
       - name: The page script must still parse
         run: |
