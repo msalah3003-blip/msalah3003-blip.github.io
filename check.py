@@ -17,7 +17,7 @@ from urllib.request import Request, urlopen
 from urllib.error import HTTPError, URLError
 from html.parser import HTMLParser
 
-CHECKER_VERSION = "1.7.4"  # اطبعها بـ--version وتظهر في كل مخرج؛ لو رقمها قديم عندك يبقى نسختك قديمة
+CHECKER_VERSION = "1.8.0"  # اطبعها بـ--version وتظهر في كل مخرج؛ لو رقمها قديم عندك يبقى نسختك قديمة
 HERE = os.path.dirname(os.path.abspath(__file__))
 SPEC_PATH = os.path.join(HERE, "standards.json")
 UA = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Safari/537.36"
@@ -523,7 +523,21 @@ def collect(url, pages_n=None):
     ev["sitemap_urls"] = sm_urls
     ev["sitemap_files"] = sm_files
     _single = single_target(url)
-    crawled = [] if _single else crawl_discover(root)
+    _crawl_key = os.path.join(CACHE_DIR, "crawl_" + hashlib.md5(root.encode("utf-8")).hexdigest() + ".json")
+    if _single:
+        crawled = []
+    elif os.path.exists(_crawl_key):
+        try:
+            crawled = json.load(open(_crawl_key, encoding="utf-8"))
+        except Exception:
+            crawled = crawl_discover(root, budget_s=int(TH.get("crawl_budget_s", 90)))
+    else:
+        crawled = crawl_discover(root, budget_s=int(TH.get("crawl_budget_s", 90)))
+        try:
+            os.makedirs(CACHE_DIR, exist_ok=True)
+            json.dump(crawled, open(_crawl_key, "w", encoding="utf-8"), ensure_ascii=False)
+        except Exception:
+            pass
     ev["crawled"] = crawled
     ev["crawl_meta"] = {} if _single else getattr(crawl_discover, "last", {})
     ev["single_page"] = bool(_single)
@@ -875,10 +889,35 @@ def eval_site(ev):
     def has_link(p, pat):
         return bool(p) and any(re.search(pat, u, re.I) for u in p["internal"] + p["external"])
     allp = [hp] + [p["p"] for p in pages]
-    put("6.1", "pass" if any(has_link(p, r"/about|/p/about|/من-نحن") for p in allp) else "fail", "رابط عن الموقع")
-    put("6.2", "pass" if any(has_link(p, r"/contact|/p/contact|t\.me|mailto:") for p in allp) else "fail", "رابط تواصل")
-    put("6.3", "pass" if any(has_link(p, r"privacy|/p/privacy|سياسة") for p in allp) else "fail", "رابط خصوصية")
-    put("6.4", "pass" if any(has_link(p, r"terms|disclaimer|/p/terms|شروط") for p in allp) else "fail", "رابط شروط")
+    allu = [(ev["root"] + "/", hp)] + [(p["url"], p["p"]) for p in pages]
+    _home_links = {norm(u).rstrip("/") for u in (hp["internal"] if hp else [])}
+
+    def section(pat_url, words):
+        """الصفحة موجودة لو الـURL بيطابق النمط أو عنوانها/H1 فيه كلمة بلغتها (بلوجر بيولّد slug عربي)."""
+        for u, p in allu:
+            if not p:
+                continue
+            if re.search(pat_url, u, re.I):
+                return u, p, "الرابط"
+            head = ((p.get("title") or "") + " " + (p.get("h1") or "")).lower()
+            for w in words:
+                if w in head:
+                    return u, p, "العنوان"
+        return None
+
+    for _iid, _pat, _words, _label in (
+        ("6.1", r"/about|/p/about|/من-نحن", ("عن الموقع", "من نحن", "about"), "صفحة عن الموقع"),
+        ("6.2", r"/contact|/p/contact|t\.me|mailto:", ("تواصل", "اتصل بنا", "contact"), "صفحة تواصل"),
+        ("6.3", r"privacy|/p/privacy|سياسة", ("خصوصية", "privacy"), "صفحة خصوصية"),
+        ("6.4", r"terms|disclaimer|/p/terms|شروط", ("شروط", "إخلاء المسؤولية", "terms", "disclaimer"), "صفحة شروط"),
+    ):
+        hit = section(_pat, _words)
+        if not hit:
+            put(_iid, "fail", "%s: مش موجودة (لا بالرابط ولا بالعنوان)" % _label)
+        elif norm(hit[0]).rstrip("/") in _home_links:
+            put(_iid, "pass", "%s: موجودة (%s) ومربوطة من الرئيسية" % (_label, hit[2]))
+        else:
+            put(_iid, "fail", "%s: موجودة (%s) بس مش مربوطة من الرئيسية — جوجل بيعتمد على الربط" % (_label, hit[2]))
     put("6.5", "pass" if any(has_author(p) for p in allp) else "fail", "بيانات كاتب/ناشر")
     types = set()
     for p in allp:
