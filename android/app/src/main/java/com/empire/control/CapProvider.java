@@ -13,9 +13,11 @@ import java.io.FileNotFoundException;
 /** 2.7.1: the camera app needs a content:// target to write into, so an <input type=file capture> can return a real
  *  image instead of a thumbnail. Files live in cacheDir/cap and are never exported beyond a per-URI grant. */
 public class CapProvider extends ContentProvider {
-  static final String AUTHORITY = "com.empire.control.cap";
+  /* 2.11.0: the authority is the package name, not a literal, so a second installed build cannot
+     collide with this one on the same device. */
+  private static String AUTH = "com.empire.control.cap";
 
-  static Uri uriFor(File f) { return Uri.parse("content://" + AUTHORITY + "/" + f.getName()); }
+  static Uri uriFor(File f) { return Uri.parse("content://" + AUTH + "/" + f.getName()); }
 
   static File dir(android.content.Context c) {
     File d = new File(c.getCacheDir(), "cap");
@@ -29,7 +31,10 @@ public class CapProvider extends ContentProvider {
     return new File(dir(getContext()), n);
   }
 
-  @Override public boolean onCreate() { return true; }
+  @Override public boolean onCreate() {
+    try { AUTH = getContext().getPackageName() + ".cap"; } catch (Throwable t) {}
+    return true;
+  }
 
   @Override public ParcelFileDescriptor openFile(Uri uri, String mode) throws FileNotFoundException {
     File f = fileFor(uri);
