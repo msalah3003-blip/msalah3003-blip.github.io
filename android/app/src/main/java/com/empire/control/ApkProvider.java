@@ -12,9 +12,11 @@ import java.io.FileNotFoundException;
 
 /** v2.2.29: hands the downloaded update APK to the system installer over content:// (file:// is blocked since API 24). */
 public class ApkProvider extends ContentProvider {
-  static final String AUTHORITY = "com.empire.control.apk";
+  /* 2.11.0: the authority is the package name, not a literal. A second build of the app (the .dev test
+     build) declares ${applicationId}.apk, and two installed apps may not share a provider authority. */
+  private static String AUTH = "com.empire.control.apk";
 
-  static Uri uriFor(File f) { return Uri.parse("content://" + AUTHORITY + "/" + f.getName()); }
+  static Uri uriFor(File f) { return Uri.parse("content://" + AUTH + "/" + f.getName()); }
 
   private File fileFor(Uri u) {
     String n = u == null ? null : u.getLastPathSegment();
@@ -22,7 +24,10 @@ public class ApkProvider extends ContentProvider {
     return new File(getContext().getCacheDir(), "apk/" + n);
   }
 
-  @Override public boolean onCreate() { return true; }
+  @Override public boolean onCreate() {
+    try { AUTH = getContext().getPackageName() + ".apk"; } catch (Throwable t) {}
+    return true;
+  }
 
   @Override public ParcelFileDescriptor openFile(Uri uri, String mode) throws FileNotFoundException {
     File f = fileFor(uri);
