@@ -349,6 +349,8 @@ def pick_sample(home_url, sm_urls, n):
 
 def spread_sample(home_url, universe, n):
     cands = [u for u in universe if norm(u) != norm(home_url)]
+    if n in (0, None):
+        return cands
     if not cands:
         return []
     if len(cands) <= n:
@@ -366,7 +368,8 @@ def img_bytes(u):
         return None
 
 def collect(url, pages_n=None):
-    pages_n = pages_n or TH["sample_pages"]
+    if pages_n is None:
+        pages_n = TH["sample_pages"]
     root = site_root(url)
     host = urlparse(root).netloc
     ev = {"root": root, "host": host, "platform": platform_of(host)}
@@ -967,7 +970,8 @@ def main():
     ap = argparse.ArgumentParser(description="فاحص معايير عالم واحد")
     ap.add_argument("--url", action="append", default=[], help="رابط موقع أو صفحة (يتكرر)")
     ap.add_argument("--sites", help="ملف فيه رابط في كل سطر")
-    ap.add_argument("--pages", type=int, default=TH["sample_pages"], help="عدد صفحات العينة لكل موقع")
+    ap.add_argument("--pages", type=int, default=TH["sample_pages"],
+                    help="عدد صفحات العينة لكل موقع · 0 = كل الصفحات المكتشفة")
     ap.add_argument("--out", help="ملف JSON للناتج")
     ap.add_argument("--json", action="store_true", help="اطبع JSON على الشاشة")
     ap.add_argument("--psi", action="store_true", help="جرّب PageSpeed Insights لبنود LCP/INP/CLS")
