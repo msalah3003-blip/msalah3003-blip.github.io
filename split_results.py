@@ -18,7 +18,7 @@ def write_summary(outdir, slug, s):
     oq = [r["url"] for r in s.get("pages", [])
           if not [x for x in r.get("reasons", []) if x.get("status") == "fail"]]
     out = {
-        "url": s.get("url"), "checked_at": s.get("checked_at"), "checker_version": s.get("checker_version"),
+        "url": s.get("url"), "checked_at": s.get("checked_at"), "checker_version": s.get("checker_version"), "checker_version": s.get("checker_version"),
         "pages_checked": s.get("pages_checked"), "pages_discovered": s.get("pages_discovered"),
         "crawl": s.get("crawl", {}),
         "gate": {"articles": g.get("articles"), "index_pages": g.get("index_pages"),
@@ -40,7 +40,7 @@ def entry_of(slug, s):
     return {
         "slug": slug, "url": s.get("url"), "platform": s.get("platform"),
         "blocked": bool(s.get("blocked")), "blocked_reason": s.get("blocked_reason", ""),
-        "checked_at": s.get("checked_at"),
+        "checked_at": s.get("checked_at"), "checker_version": s.get("checker_version"),
         "pages_discovered": s.get("pages_discovered"), "pages_checked": s.get("pages_checked"),
         "crawl": s.get("crawl", {}),
         "google_pct": (s.get("google") or {}).get("pct"),
@@ -56,7 +56,7 @@ def reindex(outdir):
     """يعيد بناء index.json من ملفات المواقع بعد مرحلة --cross-titles (من غير ما يمس ملفات المواقع)."""
     sites, spec_v, gen = [], None, None
     for f in sorted(os.listdir(outdir)):
-        if not f.endswith(".json") or f == "index.json":
+        if not f.endswith(".json") or f == "index.json" or f.endswith("-summary.json"):
             continue
         try:
             s = json.load(open(os.path.join(outdir, f), encoding="utf-8"))
@@ -91,7 +91,7 @@ def main():
         index["sites"].append({
             "slug": slug, "url": s.get("url"), "platform": s.get("platform"),
             "blocked": bool(s.get("blocked")), "blocked_reason": s.get("blocked_reason", ""),
-            "checked_at": s.get("checked_at"),
+            "checked_at": s.get("checked_at"), "checker_version": s.get("checker_version"),
             "pages_discovered": s.get("pages_discovered"), "pages_checked": s.get("pages_checked"),
             "crawl": s.get("crawl", {}),
             "google_pct": (s.get("google") or {}).get("pct"),
