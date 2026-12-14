@@ -75,14 +75,22 @@ public class BubbleService extends Service {
     super.onCreate();
     prefs = getSharedPreferences("empire", MODE_PRIVATE);
     startForegroundNow();
-    if (!canDraw(this)) {
-      prefs.edit().putBoolean(PREF_ON, false).apply();
-      stopSelf();
-      return;
-    }
+    /* The preference is the owner's wish, not a report of the grant: a missing grant must not erase it,
+       or the bubble never comes back after the grant is given. The state the screens show is read from
+       canDraw() and live(), never from this flag alone. */
+    boolean granted = canDraw(this);
+    android.util.Log.i("BubbleService", "start: canDraw=" + granted + " prefOn=" + prefs.getBoolean(PREF_ON, false));
+    if (!granted) { stopSelf(); return; }
     wm = (WindowManager) getSystemService(WINDOW_SERVICE);
     if (wm == null) { stopSelf(); return; }
-    try { show(); live = true; } catch (Throwable t) { stopSelf(); }
+    try {
+      show();
+      live = true;
+      android.util.Log.i("BubbleService", "window added at " + lp.x + "," + lp.y + " size " + lp.width);
+    } catch (Throwable t) {
+      android.util.Log.e("BubbleService", "addView failed: " + t);
+      stopSelf();
+    }
   }
 
   @Override public int onStartCommand(Intent i, int flags, int startId) { return START_STICKY; }
@@ -177,7 +185,7 @@ public class BubbleService extends Service {
     lp.x = prefs.getInt(PREF_X, -1);
     lp.y = prefs.getInt(PREF_Y, -1);
     if (lp.x < 0) lp.x = sw - d - dp(12);
-    if (lp.y < 0) lp.y = sh - d - dp(120);
+    if (lp.y < 0) lp.y = sh - d - dp(220);
     clamp(sw, sh, d);
 
     box.setOnTouchListener(new View.OnTouchListener() {
