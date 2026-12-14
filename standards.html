@@ -59,7 +59,7 @@ footer{color:var(--muted);font-size:12px;padding:24px 0 40px}
     <div class="cards" id="cards"></div>
     <div id="bytype"></div>
     <input type="search" id="q" placeholder="ابحث في المواقع أو الصفحات…">
-    <table><thead><tr><th>الموقع</th><th>مقالات مؤهلة / إجمالي</th><th>فهرس مؤهل / إجمالي</th><th>خدمية</th><th>overqualified</th><th>جاهزية جوجل</th></tr></thead><tbody id="rows"></tbody></table>
+    <table><thead><tr><th>الموقع</th><th>مقالات مؤهلة / إجمالي</th><th>فهرس مؤهل / إجمالي</th><th>خدمية</th><th>overqualified (مقالات بس)</th><th>جاهزية جوجل</th></tr></thead><tbody id="rows"></tbody></table>
     <div id="detail"></div>
   </div>
   <div id="view-spec" class="hide"><div id="spec"></div></div>
@@ -139,7 +139,7 @@ async function show(i){
       <div class="card"><div class="k">مقالات مؤهلة</div><div class="v">${a.eligible||0} / ${a.pages||0}</div></div>
       <div class="card"><div class="k">صفحات الفهرس</div><div class="v">${x.eligible||0} / ${x.pages||0}</div></div>
       <div class="card"><div class="k">خدمية (خارج السايت ماب بالنوع)</div><div class="v">${s.service_pages||0}</div></div>
-      <div class="card"><div class="k">overqualified</div><div class="v">${pc(s.overqualified_pct)}</div></div>
+      <div class="card"><div class="k">overqualified (مقالات بس)</div><div class="v">${pc(s.overqualified_pct)}</div></div>
     </div>
     <h4>بالنوع</h4>${byTypeTable([s.by_type])}
     <h4>أول 3 بنود فاشلة وإصلاحها</h4>${failsHtml}
