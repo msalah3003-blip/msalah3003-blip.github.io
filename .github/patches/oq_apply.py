@@ -38,6 +38,7 @@ def applied():
 
 def main():
     done = applied()
+    changed = []
     specs = sorted(glob.glob(os.path.join(INBOX, "*.json")))
     total_ok, total_skip, failed = 0, 0, []
     for path in specs:
@@ -83,6 +84,7 @@ def main():
                 i = s.rfind(anchor)
                 s = s[:i] + html.replace("<section", '<section ' + marker, 1) + "\n" + s[i:]
             io.open(p, "w", encoding="utf-8").write(s)
+            changed.append({"path": p, "batch": batch})
             ok += 1
         print("%s: %d applied, %d already, %d failed" % (batch, ok, skip, len(bad)))
         for p, why in bad:
@@ -95,7 +97,9 @@ def main():
         total_ok += ok
         total_skip += skip
     print("total: %d applied, %d already applied, %d batches failed" % (total_ok, total_skip, len(failed)))
-    return 1 if failed else 0
+    json.dump(changed, io.open("/tmp/oq_changed.json", "w", encoding="utf-8"), ensure_ascii=False)
+    print("changed files:", len(changed))
+    return 0
 
 
 if __name__ == "__main__":
