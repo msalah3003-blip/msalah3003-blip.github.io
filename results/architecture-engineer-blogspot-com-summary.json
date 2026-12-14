@@ -1,46 +1,60 @@
 {
  "url": "https://architecture-engineer.blogspot.com",
- "checked_at": "2026-12-14T18:13:05+0000",
- "checker_version": "1.9.3",
+ "checked_at": "2026-12-14T22:01:43+0000",
+ "measured_at": "2026-12-14T22:01:43+0000",
+ "checker_version": "1.10.3",
+ "confirmed_unchanged_at": null,
+ "unchanged_runs": null,
  "pages_checked": 29,
  "pages_discovered": 30,
  "crawl": {
-  "found": 13,
-  "cut": true,
-  "seconds": 95.2,
+  "found": 17,
+  "cut": false,
+  "seconds": 36.2,
   "budget_s": 90,
   "depth": 3
  },
  "gate": {
   "articles": {
-   "pages": 26,
-   "eligible": 0,
-   "pct": 0.0
+   "pages": 29,
+   "eligible": 28,
+   "pct": 96.6
   },
   "index_pages": {
    "pages": 0,
    "eligible": 0,
    "pct": null
   },
+  "by_type": {
+   "article": {
+    "pages": 29,
+    "pass": 28,
+    "fail": 1,
+    "not_measured": 0,
+    "unclassified": 0,
+    "type_conflicts": 0,
+    "note": "pass + fail + not_measured = الصفحات المقيسة؛ not_measured مش pass: الرقم ناقص لحد المراجعة."
+   }
+  },
   "service_pages": 0,
-  "eligible_pages": 0,
-  "blocked_pages": 3
+  "blocked_pages": 0
  },
  "overqualified": {
   "pages": 29,
-  "pages_all12": 23,
-  "pct": 79.3,
-  "pages_all12_confirmed": 22,
-  "pages_all12_any_operator": 23,
-  "pct_any_operator": 79.3,
+  "scope": "مقالات بس (type=article)",
+  "pages_all12": 25,
+  "pct": 86.2,
+  "pages_all12_confirmed": 25,
+  "pages_all12_any_operator": 25,
+  "pct_any_operator": 86.2,
   "note": "all12 = صفر بنود فاشلة بين البنود المقيسة؛ confirmed = ومفيش بند غير مقيس كمان."
  },
  "site_items": [
   {
    "id": "1.1",
    "title": "الموقع يعمل دون أخطاء",
-   "status": "fail",
-   "evidence": "الرئيسية 200 · الصفحات [200, 200, 429, 200, 200, 200, 200, 429, 200, 200, 200, 200, 200, 200, 200, 200, 200, 200, 200, 429, 200, 200, 200, 200, 200, 200, 200, 200, 200]"
+   "status": "pass",
+   "evidence": "الرئيسية 200 · الصفحات [200, 200, 200, 200, 200, 200, 200, 200, 200, 200, 200, 200, 200, 200, 200, 200, 200, 200, 200, 200, 200, 200, 200, 200, 200, 200, 200, 200, 200]"
   },
   {
    "id": "1.2",
@@ -51,14 +65,14 @@
   {
    "id": "1.4",
    "title": "روابط HTTP تحول إلى HTTPS",
-   "status": "fail",
-   "evidence": "http -> 429 https://www.google.com/sorry/index?continue=https://architecture-engineer.blogspot.com/&q=EgQE8i0RGJDggNkGIi3tC2Zx5C7FdpKnLaWDNi9s65fY0YLbz_j-LAkxuzFfPY3k95hChbjEHka0RGkyAnJSWgFDYMD5pP7SwK2peQ"
+   "status": "not measured",
+   "evidence": "http -> 429 https://www.google.com/sorry/index?continue=https://architecture-engineer.blogspot.com/&q=EgSsy7UeGNfMgdkGIi1yIvPOWMYrvwUZLEVZGncNKNB7_QwtiW5InoxILsf4wwdSb-MWyu3GePh4jOIyAnJSWgFDYNedn_z2tsiJuQE"
   },
   {
    "id": "1.7",
    "title": "الصفحات المهمة تعيد 200",
-   "status": "fail",
-   "evidence": "الرئيسية 200 · الصفحات [200, 200, 429, 200, 200, 200, 200, 429, 200, 200, 200, 200, 200, 200, 200, 200, 200, 200, 200, 429, 200, 200, 200, 200, 200, 200, 200, 200, 200] · sitemap ok"
+   "status": "pass",
+   "evidence": "الرئيسية 200 · الصفحات [200, 200, 200, 200, 200, 200, 200, 200, 200, 200, 200, 200, 200, 200, 200, 200, 200, 200, 200, 200, 200, 200, 200, 200, 200, 200, 200, 200, 200] · sitemap ok"
   },
   {
    "id": "1.8",
@@ -88,27 +102,45 @@
    "id": "2.6",
    "title": "المحتوى الأساسي يظهر لمحرك البحث",
    "status": "pass",
-   "evidence": "كلمات HTML الخام=11887 (لو الصفحة SPA يبقى محتاج تنفيذ JS)"
+   "evidence": "كلمات HTML الخام=11880 (لو الصفحة SPA يبقى محتاج تنفيذ JS)"
   }
  ],
  "top_failing": [
   {
-   "id": "1.1",
-   "articles": 26
-  },
-  {
-   "id": "1.4",
-   "articles": 26
-  },
-  {
-   "id": "1.7",
-   "articles": 26
+   "id": "oq.7",
+   "articles": 1
   }
  ],
  "no_failing_item_pages": [
+  "https://architecture-engineer.blogspot.com/2026/12/blog-post_14.html",
+  "https://architecture-engineer.blogspot.com/2026/12/blog-post_407.html",
+  "https://architecture-engineer.blogspot.com/2026/12/blog-post_922.html",
   "https://architecture-engineer.blogspot.com/2026/12/blog-post_547.html",
+  "https://architecture-engineer.blogspot.com/2026/12/blog-post_173.html",
+  "https://architecture-engineer.blogspot.com/2026/12/blog-post_615.html",
+  "https://architecture-engineer.blogspot.com/2026/12/14.html",
   "https://architecture-engineer.blogspot.com/2026/12/bbs.html",
-  "https://architecture-engineer.blogspot.com/2026/12/blog-post_09.html"
+  "https://architecture-engineer.blogspot.com/2026/12/blog-post_11.html",
+  "https://architecture-engineer.blogspot.com/2026/12/28.html",
+  "https://architecture-engineer.blogspot.com/2026/12/taipei-101-piles.html",
+  "https://architecture-engineer.blogspot.com/2026/12/blog-post_704.html",
+  "https://architecture-engineer.blogspot.com/2026/12/blog-post_555.html",
+  "https://architecture-engineer.blogspot.com/2026/12/blog-post_02.html",
+  "https://architecture-engineer.blogspot.com/2026/12/burj-khalifa-tallest-building.html",
+  "https://architecture-engineer.blogspot.com/2026/12/roman-concrete-self-healing.html",
+  "https://architecture-engineer.blogspot.com/2026/12/blog-post_676.html",
+  "https://architecture-engineer.blogspot.com/2026/12/blog-post_813.html",
+  "https://architecture-engineer.blogspot.com/2026/12/blog-post_12.html",
+  "https://architecture-engineer.blogspot.com/2026/12/blog-post_383.html",
+  "https://architecture-engineer.blogspot.com/2026/12/blog-post_09.html",
+  "https://architecture-engineer.blogspot.com/2026/12/blog-post_07.html",
+  "https://architecture-engineer.blogspot.com/2026/12/blog-post.html",
+  "https://architecture-engineer.blogspot.com/2026/12/blog-post_196.html",
+  "https://architecture-engineer.blogspot.com/2026/12/blog-post_697.html",
+  "https://architecture-engineer.blogspot.com/2026/12/blog-post_48.html",
+  "https://architecture-engineer.blogspot.com/2026/12/blog-post_958.html",
+  "https://architecture-engineer.blogspot.com/2026/12/blog-post_03.html"
  ],
- "no_failing_item_total": 3
+ "no_failing_item_total": 28,
+ "no_failing_item_scope": "مقالات بس"
 }
