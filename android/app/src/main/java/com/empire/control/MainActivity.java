@@ -58,6 +58,10 @@ public class MainActivity extends Activity {
   private boolean fellBack = false;
   private long lastLoginLoad = 0;
   private volatile boolean authChecking = false;
+  /* 2.11.0: a bubble tap (or the notification) asks for the assistant sheet, not just the app. The ask
+     is retried for a few seconds because the page may still be drawing when the intent lands. */
+  private boolean wantAsst = false;
+  private int asstTries = 0;
 
   /** v2.2.28: on every return to the foreground the page re-checks for a new build. */
   @Override protected void onResume() {
@@ -69,6 +73,7 @@ public class MainActivity extends Activity {
     try { if (vaultView != null && vaultView.getVisibility() == View.VISIBLE) vaultView.evaluateJavascript("window.__vcheck&&__vcheck()", null); } catch (Throwable t) {}
     if (ui != null) ui.evaluateJavascript("(typeof __resume==='function')?__resume():0", null);
     maybeBioVault();
+    try { maybeOpenAsst(); } catch (Throwable t) {}
   }
 
   @Override protected void onPause() { super.onPause(); pausedAt = System.currentTimeMillis(); try { if (vault != null && !vault.safPending) { vault.onBackground(); if (vaultView != null && vaultView.getVisibility() == View.VISIBLE) vaultView.evaluateJavascript("window.__vwipe&&__vwipe()", null); } } catch (Throwable t) {} }
@@ -227,7 +232,20 @@ public class MainActivity extends Activity {
   @Override protected void onCreate(Bundle b) {
     super.onCreate(b);
     BOOT0 = android.os.SystemClock.elapsedRealtime();
+    /* 2.11.0 (point 22): a link handed to the app opens in the app's own browser (SiteBrowserActivity),
+       never in another app's browser. Same entry the bubble and the device check use. */
+    try {
+      String ou = getIntent() == null ? null : getIntent().getStringExtra("openUrl");
+      if (ou != null && !ou.isEmpty()) {
+        Intent sb = new Intent(this, SiteBrowserActivity.class);
+        sb.putExtra(SiteBrowserActivity.EX_URL, ou);
+        startActivity(sb);
+        finish();
+        return;
+      }
+    } catch (Throwable t) {}
     prefs = getSharedPreferences("empire", MODE_PRIVATE);
+    try { wantAsst = getIntent() != null && getIntent().getIntExtra("openAs", 0) == 1; } catch (Throwable t) {}
     oauthStore = new OAuthStore(this);
     try { if (getIntent() != null && getIntent().getData() != null
               && String.valueOf(getIntent().getData()).startsWith(OAUTH_SCHEME)) {
@@ -382,6 +400,24 @@ public class MainActivity extends Activity {
     try { Notifier.schedule(this); } catch (Throwable t) {}
     startUp();
     try { if (!prefs.getBoolean("lock_on", false)) checkGate(); } catch (Throwable t) {}
+    /* 2.11.0 (point 2): the bubble he turned on comes back with the app. It is only started when the
+       overlay grant is actually held; without it the service would remove itself anyway. */
+    try {
+      if (prefs.getBoolean(BubbleService.PREF_ON, false) && BubbleService.canDraw(this)) BubbleService.start(this);
+    } catch (Throwable t) {}
+  }
+
+  /** One ask, a few tries: the assistant sheet is drawn by the page, and the page may still be loading. */
+  void maybeOpenAsst() {
+    if (!wantAsst || ui == null) return;
+    if (asstTries++ > 8) { wantAsst = false; asstTries = 0; return; }
+    try {
+      ui.evaluateJavascript("(function(){try{if(typeof openAs==='function'){openAs();return '1';}}catch(e){}return '0';})()",
+        v -> {
+          if (v != null && v.indexOf('1') >= 0) { wantAsst = false; asstTries = 0; }
+          else { try { ui.postDelayed(MainActivity.this::maybeOpenAsst, 700); } catch (Throwable t) {} }
+        });
+    } catch (Throwable t) { wantAsst = false; asstTries = 0; }
   }
 
   /** Bundled assets for both WebViews (ui and the lock screen). */
@@ -782,6 +818,8 @@ public class MainActivity extends Activity {
       if (intent != null && intent.getData() != null && String.valueOf(intent.getData()).startsWith(OAUTH_SCHEME)) {
         deliverOauth(intent.getData().toString(), 0);
       }
+      /* 2.11.0: a second bubble tap while the app is already open still opens the assistant sheet. */
+      if (intent != null && intent.getIntExtra("openAs", 0) == 1) { wantAsst = true; asstTries = 0; maybeOpenAsst(); }
     } catch (Throwable t) {}
   }
 
@@ -793,6 +831,35 @@ public class MainActivity extends Activity {
     }); }
 
     @JavascriptInterface public void openVault() { MainActivity.this.showVault(); }
+
+    /* 2.11.0 (point 2): the bubble, from the app's own side. bubbleState answers what is true now -
+       "on" only when the service is up and drawing, "perm" when the overlay grant is missing, "off"
+       otherwise - so a screen can never show "شغالة" because a button was pressed. */
+    @JavascriptInterface public String bubbleState() {
+      try {
+        if (!BubbleService.canDraw(MainActivity.this)) return "perm";
+        return BubbleService.live() ? "on" : "off";
+      } catch (Throwable t) { return "off"; }
+    }
+    @JavascriptInterface public String bubbleOn() {
+      try {
+        if (!BubbleService.canDraw(MainActivity.this)) {
+          startActivity(new android.content.Intent(android.provider.Settings.ACTION_MANAGE_OVERLAY_PERMISSION,
+              android.net.Uri.parse("package:" + getPackageName())));
+          return "perm";
+        }
+        prefs.edit().putBoolean(BubbleService.PREF_ON, true).apply();
+        BubbleService.start(MainActivity.this);
+        return BubbleService.live() ? "on" : "starting";
+      } catch (Throwable t) { return "err"; }
+    }
+    @JavascriptInterface public String bubbleOff() {
+      try {
+        prefs.edit().putBoolean(BubbleService.PREF_ON, false).apply();
+        BubbleService.stop(MainActivity.this);
+        return "off";
+      } catch (Throwable t) { return "err"; }
+    }
     /* 2.6.37: the account row's one tap. MainActivity holds the single VaultBridge instance; it
        answers ok / locked / nomatch / err and never a secret. */
     /* 2.6.39: is the vault locked right now - so the register can say so before he taps. */
@@ -926,21 +993,17 @@ public class MainActivity extends Activity {
       } catch (Throwable t) { return "err:fail"; }
     }
     @JavascriptInterface public void open(final String url) { openTab(url); }
+    /* 2.11.0 (point 22): this used to hand every site link to a Chrome Custom Tab, so the app had no
+       session with his sites and each tap started signed out. A web link now opens in the app's own
+       site browser, which keeps the cookie jar and the history. Only a non-web scheme (tel:, mailto:,
+       intent:) still leaves the app, because nothing in here can handle it. */
     @JavascriptInterface public void openTab(final String url) {
       runOnUiThread(() -> { try {
-        android.net.Uri u = android.net.Uri.parse(url);
-        android.content.Intent i = new android.content.Intent(android.content.Intent.ACTION_VIEW, u);
-        android.os.Bundle cb = new android.os.Bundle();
-        cb.putBinder("android.support.customtabs.extra.SESSION", null);
-        i.putExtras(cb);
-        i.putExtra("android.support.customtabs.extra.TOOLBAR_COLOR", Color.parseColor("#0b0f1a"));
-        i.putExtra("android.support.customtabs.extra.ENABLE_INSTANT_APPS", true);
-        i.addCategory(android.content.Intent.CATEGORY_BROWSABLE);
-        i.addFlags(android.content.Intent.FLAG_ACTIVITY_NEW_TASK);
-        if (getPackageManager().resolveActivity(i, 0) == null) {
-          i = new android.content.Intent(android.content.Intent.ACTION_VIEW, u);
-          i.addFlags(android.content.Intent.FLAG_ACTIVITY_NEW_TASK);
-        }
+        String u = url == null ? "" : url.trim();
+        if (u.isEmpty()) return;
+        if (!u.matches("(?i)^https?://.*")) { openExt(u); return; }
+        android.content.Intent i = new android.content.Intent(MainActivity.this, SiteBrowserActivity.class);
+        i.putExtra(SiteBrowserActivity.EX_URL, u);
         startActivity(i);
       } catch (Exception e) { Toast.makeText(MainActivity.this, "cannot open", Toast.LENGTH_SHORT).show(); } });
     }
@@ -1632,4 +1695,4 @@ public class MainActivity extends Activity {
     else if (ui.getVisibility() == View.VISIBLE) { ui.evaluateJavascript("(typeof appBack==='function')?appBack():false", v -> { if (!"true".equals(v)) { MainActivity.super.onBackPressed(); } }); }
     else super.onBackPressed();
   }
-}
+            }
