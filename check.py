@@ -17,7 +17,7 @@ from urllib.request import Request, urlopen
 from urllib.error import HTTPError, URLError
 from html.parser import HTMLParser
 
-CHECKER_VERSION = "1.6.0"  # اطبعها بـ--version وتظهر في كل مخرج؛ لو رقمها قديم عندك يبقى نسختك قديمة
+CHECKER_VERSION = "1.7.2"  # اطبعها بـ--version وتظهر في كل مخرج؛ لو رقمها قديم عندك يبقى نسختك قديمة
 HERE = os.path.dirname(os.path.abspath(__file__))
 SPEC_PATH = os.path.join(HERE, "standards.json")
 UA = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Safari/537.36"
@@ -66,8 +66,29 @@ def norm(u):
             break
     return (h + path.rstrip("/")) or h
 
+_THROTTLE = {"last": 0.0, "lock": __import__("threading").Lock()}
+
+def _throttle():
+    d = float(TH.get("request_delay_s", 1.5))
+    if d <= 0:
+        return
+    with _THROTTLE["lock"]:
+        wait = d - (time.time() - _THROTTLE["last"])
+        if wait > 0:
+            time.sleep(wait)
+        _THROTTLE["last"] = time.time()
+
+BLOCK_MARK = ("google.com/sorry", "unusual traffic", "captcha", "/sorry/index")
+
+def _is_block_page(status, body):
+    if status == 429:
+        return True
+    b = (body or "")[:4000].lower()
+    return any(m in b for m in BLOCK_MARK)
+
 def fetch(url, ua=UA, timeout=25, follow=True):
-    out = {"url": url, "status": 0, "final_url": url, "headers": {}, "body": "", "chain": [], "error": ""}
+    out = {"url": url, "status": 0, "final_url": url, "headers": {}, "body": "", "chain": [], "error": "", "blocked": False}
+    _throttle()
     req = Request(url, headers={"User-Agent": ua, "Accept-Language": "ar,en;q=0.8", "Accept": "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8"})
     try:
         r = urlopen(req, timeout=timeout, context=CTX)
@@ -87,6 +108,39 @@ def fetch(url, ua=UA, timeout=25, follow=True):
         out["final_url"] = getattr(e, "url", url)
     except ssl.SSLError as e:
         out["error"] = "ssl: %s" % e
+    except (URLError, Exception) as e:
+        out["error"] = str(e)[:200]
+    if _is_block_page(out["status"], out["body"]):
+        for wait in (5, 15):
+            time.sleep(wait)
+            _throttle()
+            r2 = _fetch_once(url, ua, timeout)
+            out.update(r2)
+            if not _is_block_page(out["status"], out["body"]):
+                out["blocked"] = False
+                return out
+        out["blocked"] = True
+    return out
+
+def _fetch_once(url, ua=UA, timeout=25):
+    out = {"url": url, "status": 0, "final_url": url, "headers": {}, "body": "", "chain": [], "error": "", "blocked": False}
+    req = Request(url, headers={"User-Agent": ua, "Accept-Language": "ar,en;q=0.8", "Accept": "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8"})
+    try:
+        r = urlopen(req, timeout=timeout, context=CTX)
+        raw = r.read()
+        out["status"] = r.status
+        out["final_url"] = r.geturl()
+        out["headers"] = {k.lower(): v for k, v in r.headers.items()}
+        out["chain"] = [u for u in (r.geturl(),)]
+        out["body"] = raw.decode("utf-8", "replace")
+    except HTTPError as e:
+        out["status"] = e.code
+        out["headers"] = {k.lower(): v for k, v in (e.headers or {}).items()}
+        try:
+            out["body"] = e.read().decode("utf-8", "replace")
+        except Exception:
+            pass
+        out["final_url"] = getattr(e, "url", url)
     except (URLError, Exception) as e:
         out["error"] = str(e)[:200]
     return out
@@ -259,7 +313,14 @@ def _calc(text, ops):
     return False
 
 def calc_any(text):
-    return _calc(text, OPS_ANY)
+    """جملة حساب بأي عملية: نقطة عشرية متطرفة مش بتقطع الجملة، والعملية لازم يبقى جنبها رقم (مش تاريخ زي 2026-12-14)."""
+    for seg in re.split(r"(?<!\d)\.(?!\d)|\n", text or ""):
+        if "=" not in seg or not re.search(r"\d", seg):
+            continue
+        for m in re.finditer(r"(?<!\d)[×÷+\-−](?!\d)", seg):
+            if re.search(r"\d", seg[max(0, m.start() - 25): m.end() + 25]):
+                return True
+    return False
 
 def calc_legacy(text):
     return _calc(text, OPS_LEGACY)
@@ -442,12 +503,19 @@ def collect(url, pages_n=None):
     ev["partial"] = not ev["full_crawl"]
     ev["checked_count"] = len(sample)
     ev["pages"] = []
+    _blocked_run = 0
     for u in sample:
+        if _blocked_run >= 3:
+            ev["pages"].append({"url": u, "status": 429, "blocked": True, "xrobots": "", "p": None,
+                                "lang": "", "dir": "", "noindex": False})
+            continue
         r = fetch(u, timeout=25)
+        _blocked_run = _blocked_run + 1 if r.get("blocked") else 0
         p = parse(r["body"], u) if r["status"] == 200 else None
         lg = re.search(r"<html[^>]*\blang=[\"']([^\"']+)", r["body"] or "", re.I)
         dr = re.search(r"<html[^>]*\bdir=[\"']([^\"']+)", r["body"] or "", re.I)
-        ev["pages"].append({"url": u, "status": r["status"], "xrobots": r["headers"].get("x-robots-tag", ""),
+        ev["pages"].append({"url": u, "status": r["status"], "blocked": bool(r.get("blocked")),
+                            "xrobots": r["headers"].get("x-robots-tag", ""),
                             "p": p, "lang": (lg.group(1) if lg else ""), "dir": (dr.group(1) if dr else ""),
                             "noindex": "noindex" in ((p or {}).get("robots", "") or "").lower()})
     home = ev["home"]
@@ -497,7 +565,7 @@ def links_check_soft(urls, cap):
         return {"url": u, "status": st, "broken": broken, "soft": soft,
                 "unverified": blocked or bot_blocked, "bot_blocked": bot_blocked,
                 "note": note or ("الحجب %s — مش دليل إن الرابط ميت" % st if blocked else "")}
-    with cf.ThreadPoolExecutor(max_workers=8) as ex:
+    with cf.ThreadPoolExecutor(max_workers=int(TH.get("threads", 1))) as ex:
         for r in ex.map(one, urls):
             out.append(r)
     return out
@@ -521,7 +589,7 @@ def source_dup_domains(external_urls, excl=None):
 def links_check(urls, cap):
     urls = urls[:cap]
     out = []
-    with cf.ThreadPoolExecutor(max_workers=8) as ex:
+    with cf.ThreadPoolExecutor(max_workers=int(TH.get("threads", 1))) as ex:
         for r in ex.map(head, urls):
             out.append(r)
     return out
@@ -914,6 +982,14 @@ def check_site(url, pages_n=None, psi=False):
     site_blocker_fails = [i for i in SPEC["gate"].get("site_blockers", []) if P.get(i, {}).get("status") == "fail"]
     page_rows, all12, all12_any, confirmed = [], 0, 0, 0
     for pg in ev["pages"]:
+        if pg.get("blocked"):
+            page_rows.append({"url": pg["url"], "type": "blocked", "type_label": "محجوبة — مش متقاسة",
+                              "sitemap": "unmeasured", "status": pg["status"], "eligible": False,
+                              "blocked": True, "reasons": [],
+                              "warnings": [{"id": "page.blocked", "status": "not measured",
+                                            "title": "جوجل ردّ بحجب (429 / google.com/sorry) — الصفحة مش متقاسة، مش فاشلة",
+                                            "evidence": "status=%s بعد 3 محاولات backoff" % pg["status"]}]})
+            continue
         r = eval_page(pg, ev, inbound, title_count)
         if not r:
             page_rows.append({"url": pg["url"], "type": "unknown", "type_label": "غير معروف", "sitemap": "exclude_by_type",
@@ -1021,6 +1097,7 @@ def check_site(url, pages_n=None, psi=False):
                  "index_pages": {"pages": len(idx_rows), "eligible": sum(1 for r in idx_rows if r["eligible"]),
                                  "pct": round(100.0 * sum(1 for r in idx_rows if r["eligible"]) / len(idx_rows), 1) if idx_rows else None},
                  "service_pages": len(svc_rows),
+                 "blocked_pages": len([r for r in page_rows if r.get("blocked")]),
                  "not_yet_article": {"count": len(not_yet),
                                      "why": [{"url": r["url"], "reasons": [x["id"] for x in r.get("reasons", [])]} for r in not_yet][:20]},
                  "eligible_pct": round(100.0 * elig / npages, 1) if npages else 0.0,
