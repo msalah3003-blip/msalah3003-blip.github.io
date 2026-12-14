@@ -98,23 +98,109 @@ jobs:
       - name: Stage site files
         run: |
           mkdir -p _site
+          # empire-app: the interface is published, the inside of the project is not.
+          # Mohamed, 2026-12-14: the app UI goes back online (it went dark at 13 December 16:36,
+          # when the whole folder was excluded) and the internal material stays out of the
+          # artifact. Everything left out here is either a report, a drawing set, a plan, a
+          # snapshot, a queue or project state. Nothing is deleted from the repository: only
+          # what reaches _site changes. Every path included below is either a page listed in
+          # sitemap.xml or a file a published page fetches at run time.
           rsync -a \
             --exclude='.git' \
             --exclude='_site' \
             --exclude='.github' \
             --exclude='node_modules' \
-            --exclude='empire-app' \
+            --include='empire-app/' \
+            --include='empire-app/latest.json' \
+            --include='empire-app/icons/' \
+            --include='empire-app/icons/**' \
+            --include='empire-app/villa/' \
+            --include='empire-app/villa/outputs.json' \
+            --include='empire-app/d/' \
+            --include='empire-app/d/**' \
+            --include='empire-app/affiliate-offers-preview.html' \
+            --include='empire-app/data/' \
+            --include='empire-app/data/articles.json' \
+            --include='empire-app/data/affiliate-offers-6cc1e86d15b174cf73de9ed233d16044.json' \
+            --include='empire-app/data/construction/' \
+            --include='empire-app/data/construction/feed.json' \
+            --include='empire-app/data/construction/rating-systems.json' \
+            --exclude='empire-app/data/**' \
+            --include='empire-app/construction/' \
+            --include='empire-app/construction/index.html' \
+            --include='empire-app/construction/project.html' \
+            --include='empire-app/construction/style.css' \
+            --include='empire-app/construction/photos/' \
+            --include='empire-app/construction/photos/**' \
+            --include='empire-app/construction/canvas/' \
+            --exclude='empire-app/construction/canvas/README.md' \
+            --include='empire-app/construction/canvas/**' \
+            --include='empire-app/construction/systems/' \
+            --include='empire-app/construction/systems/**' \
+            --include='empire-app/construction/foundations/' \
+            --include='empire-app/construction/foundations/**' \
+            --include='empire-app/construction/artefacts/' \
+            --include='empire-app/construction/artefacts/ifc-view.html' \
+            --include='empire-app/construction/artefacts/*.ifc' \
+            --exclude='empire-app/construction/**' \
+            --exclude='empire-app/**' \
             ./ _site/
           echo "staged files: $(find _site -type f | wc -l)"
-          # empire-app is Mohamed's own app tree (project state, engineering packages, internal
-          # tools). It stays in the repository and is never published: 13 December, after the
-          # removal of the status and data files left construction/, d/ and tools/ still serving.
-          # The check below fails the build if it ever reaches the artifact again.
-          if [ -e _site/empire-app ]; then
-            echo "::error::empire-app reached the published artifact"
-            exit 1
+
+          # Two guards, both about empire-app, both fail the build:
+          # 1) nothing internal may reach the artifact;
+          # 2) every published page and every file a page fetches must be in it, so the app
+          #    cannot quietly go dark again.
+          bad=0
+          for p in tools ops pol status scripts gapengine f villa/refs.json brand.png; do
+            if [ -e "_site/empire-app/$p" ]; then
+              echo "::error::internal path reached the artifact: empire-app/$p"
+              bad=1
+            fi
+          done
+          leaked=$(find _site/empire-app -type f \( -name '*.md' -o -name '*.py' -o -name '*.csv' -o -name '*.txt' \) -print -quit 2>/dev/null)
+          if [ -n "$leaked" ]; then
+            echo "::error::document or script reached the artifact: $leaked"
+            bad=1
           fi
-          echo "empire-app excluded from the artifact"
+          leaked=$(find _site/empire-app/construction/artefacts -type f ! -name '*.ifc' ! -name 'ifc-view.html' -print -quit 2>/dev/null)
+          if [ -n "$leaked" ]; then
+            echo "::error::report or drawing reached the artifact: $leaked"
+            bad=1
+          fi
+          leaked=$(find _site/empire-app/data -type f \
+            ! -name 'articles.json' \
+            ! -name 'affiliate-offers-6cc1e86d15b174cf73de9ed233d16044.json' \
+            ! -path '*/construction/feed.json' \
+            ! -path '*/construction/rating-systems.json' \
+            -print -quit 2>/dev/null)
+          if [ -n "$leaked" ]; then
+            echo "::error::internal data reached the artifact: $leaked"
+            bad=1
+          fi
+          for p in \
+            affiliate-offers-preview.html \
+            latest.json \
+            data/articles.json \
+            data/affiliate-offers-6cc1e86d15b174cf73de9ed233d16044.json \
+            data/construction/feed.json \
+            data/construction/rating-systems.json \
+            villa/outputs.json \
+            construction/index.html \
+            construction/project.html \
+            construction/style.css \
+            construction/canvas/index.html \
+            construction/systems/index.html \
+            construction/foundations/index.html \
+            construction/artefacts/ifc-view.html \
+            d/68ebc63d8fdd/index.html; do
+            if [ ! -f "_site/empire-app/$p" ]; then
+              echo "::error::missing from the artifact: empire-app/$p"
+              bad=1
+            fi
+          done
+          [ "$bad" = 0 ] || exit 1
+          echo "empire-app: the app interface is in the artifact; internal material is out"
 
       - name: Configure Pages
         uses: actions/configure-pages@v5
