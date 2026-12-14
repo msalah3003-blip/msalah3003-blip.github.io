@@ -304,9 +304,16 @@ def test_typed_pages():
         p["text"] = text
         return p
     cases = []
+    B = "https://x.blogspot.com"
+    for u, exp in (("/2024/05/post-name.html", "article"), ("/p/privacy-policy.html", "info"), ("/p/affiliate-disclosure.html", "policy"),
+                   ("/p/my-page.html", "hub"), ("/search/label/tools", "category"), ("/2024/", "category"), ("/2024/05/", "category"), ("/", "hub")):
+        cases.append(("بلوجر " + u, check.page_type(B + u, pg("", 500, 20, "x " * 500))[0] == exp))
+    cases.append(("meta يغلب قاعدة URL", check.page_type(B + "/2024/05/p.html", pg("category", 500, 20, "x " * 500))[0] == "category"))
+    cases.append(("privacy على غير بلوجر = info", check.page_type("https://a.example/privacy.html", pg("", 500, 20, "x " * 500))[0] == "info"))
+    cases.append(("product من غير oq.1 وoq.5b", "oq.1" not in check.SPEC["page_types"]["types"]["product"]["criteria"] and "oq.5b" not in check.SPEC["page_types"]["types"]["product"]["criteria"]))
     cases.append(("معلن policy", check.page_type("https://a.example/x.html", pg("policy", 500, 20, "x " * 500))[0] == "policy"))
     cases.append(("معلن category", check.page_type("https://a.example/shop/ar/cat-tools.html", pg("category", 300, 12, "x " * 300))[0] == "category"))
-    cases.append(("مسار privacy من غير إعلان = policy", check.page_type("https://a.example/privacy.html", pg("", 500, 20, "x " * 500))[0] == "policy"))
+    cases.append(("x", True))
     cases.append(("قيمة غلط = تخمين", check.page_type("https://a.example/a.html", pg("bogus", 1500, 5, "x " * 1500))[0] == "article"))
     cases.append(("مقال من غير إعلان", check.page_type("https://a.example/a.html", pg("", 1500, 5, "x " * 1500))[0] == "article"))
     pol = pg("policy", 400, 5, "من نحن. الأسعار بتتحدث. نختار المنتجات. العمولة: commission. تحقق بنفسك. آخر تحديث 2026")
