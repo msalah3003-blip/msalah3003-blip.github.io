@@ -1160,7 +1160,7 @@
  ],
  "page_types": {
   "purpose": "المعيار الصح يتطبّق على نوعه: المقال بمعيار المقال، الفهرس بمعيار الفهرس، الخدمية تخرج من السايت ماب بالنوع مش بالفشل.",
-  "detect_rule": "قاعدة عامة واحدة على أي موقع (مفيش exclude_patterns): خدمية لو المسار فيه privacy|disclaimer|terms|contact|about|404|login|search|redirect أو (كلمات<150 وروابط<8) · فهرس لو المسار / أو ينتهي index.html أو (روابط داخلية≥10 وكلمات<400) أو archive|category|tag|label · غير كده مقال.",
+  "detect_rule": "قاعدة عامة واحدة على أي موقع (مفيش exclude_patterns): خدمية لو المسار فيه privacy|disclaimer|terms|contact|about|404|login|search|redirect أو (كلمات<150 وروابط<8) · فهرس لو المسار / أو ينتهي index.html أو (روابط داخلية≥10 وكلمات<400) أو archive|category|tag|label · غير كده مقال. · تحويل (redirect) لو الصفحة فيها meta refresh أو canonical على صفحة تانية · خطأ (service) لو المسار 404/not-found/error.",
   "types": {
    "article": {
     "label": "مقال",
@@ -1201,7 +1201,14 @@
      "pt.canonical",
      "pt.desc"
     ],
-    "sitemap": "exclude_by_type"
+    "sitemap": "exclude_by_type",
+    "note": "· مسارات 404/not-found/error بتتصنّف خدمية حتى لو فيها محتوى."
+   },
+   "redirect": {
+    "label": "تحويل",
+    "criteria": [],
+    "sitemap": "exclude_by_type",
+    "note": "صفحة بتحوّل لمكان تاني (meta refresh أو canonical مختلف). مش مقال ومش فاشلة: مستبعدة بالنوع، خارج مقام المقالات وخارج قايمة الفاشلة."
    }
   },
   "noindex_rule": {
@@ -1268,6 +1275,14 @@
     "what": "oq.11 رجع لقرار محمد بنصه: ممنوع تكرار النطاق — بعد تخفيف مؤقت من الـmain agent. + oq.6 بقى يقيس اللينكات الخارجية كمان مش الداخلية بس. + oq.8 بقى يتقاس على كل المواقع (--cross-titles) مش على الموقع لوحده. + thresholds.external_check_cap=120",
     "why": "محمد كتب تعريف طبقة overqualified بنفسه (12 بند) وقال البند 11 «صفر مصادر مكررة من نفس النطاق». التخفيف كان قرار من الـmain agent ومحمد ردّه.",
     "impact": "صفحات كتير كانت بتعدّي بـ5 نطاقات هتقع تاني لو عندها مصدرين من نفس النطاق؛ الأرقام القديمة (162/745) مش صالحة بعد التغيير وهتتحسب من جديد في التشغيل الكامل."
+   },
+   {
+    "at": "2026-12-14T13:07+02:00",
+    "commit": "pending",
+    "by": "task agent (standards system)",
+    "what": "نوع صفحة جديد redirect (meta refresh أو canonical على صفحة تانية) + مسارات 404 تتسجل service · بنود 6.1-6.4 بقت تقيس الوجود والربط من الرئيسية مش slug إنجليزي · calc_any/calc_legacy بأرقام لاتينية بس + سبب فشل calc_nonlatin · ar_norm للتطبيع العربي · request_delay 1.5 على blogspot و0.3 لغيره، threads=2، external_check_cap=40، crawl_budget_s=90",
+    "why": "صفحات تحويل كانت بتتحسب مقالات فاشلة فالخطوط كانت هتكتب محتوى في صفحات تحويل · بنود 6.x كانت بتطلب slug إنجليزي على مدونات عربية · البحث العربي حساس للشدّة · 429 على بلوجر كان بيخلي أرقام كاذبة",
+    "impact": "صفحات التحويل خرجت من مقام المقالات ومن قايمة الفاشلة · بنود 6.x بقت تعكس الواقع · الأرقام القديمة اتغيرت"
    }
   ]
  },
