@@ -47,23 +47,23 @@ function esc(s){return String(s==null?"":s).replace(/[&<>"]/g,function(c){return
 function card(o){
   var stated = o.price_status === "stated";
   var price = stated
-    ? '<div class="price">'+esc(o.price_stated)+'</div><div class="pn">السعر كما تعلنه صفحة البائع</div>'
-    : '<div class="price nostate">السعر غير مذكور في صفحة البائع</div><div class="pn">يظهر السعر عند الدفع فقط</div>';
-  return '<article class="card"><div class="row"><h2 dir="ltr">'+esc(o.name)+'</h2>'+
-    '<span class="tag">'+esc(o.vendor)+'</span></div>'+price+
-    '<p class="covers">'+esc(o.covers)+'</p>'+
-    '<a class="go" href="'+esc(o.tracked_url)+'" rel="sponsored nofollow noopener" target="_blank">افتح صفحة العرض</a>'+
-    '<dl class="meta"><div><dt>رابط التسويق</dt><dd>'+esc(o.tracked_url)+'</dd></div>'+
-    '<div><dt>آخر تحقق</dt><dd>'+esc(o.verified_on)+'</dd></div>'+
-    '<div><dt>كيف تحققنا</dt><dd>'+esc(o.verified_how)+'</dd></div></dl></article>';
+    ? `<div class="price">${esc(o.price_stated)}</div><div class="pn">السعر كما تعلنه صفحة البائع</div>`
+    : `<div class="price nostate">السعر غير مذكور في صفحة البائع</div><div class="pn">يظهر السعر عند الدفع فقط</div>`;
+  return `<article class="card"><div class="row"><h2 dir="ltr">${esc(o.name)}</h2>`
+    + `<span class="tag">${esc(o.vendor)}</span></div>${price}`
+    + `<p class="covers">${esc(o.covers)}</p>`
+    + `<a class="go" href="${esc(o.tracked_url)}" rel="sponsored nofollow noopener" target="_blank">افتح صفحة العرض</a>`
+    + `<dl class="meta"><div><dt>رابط التسويق</dt><dd>${esc(o.tracked_url)}</dd></div>`
+    + `<div><dt>آخر تحقق</dt><dd>${esc(o.verified_on)}</dd></div>`
+    + `<div><dt>كيف تحققنا</dt><dd>${esc(o.verified_how)}</dd></div></dl></article>`;
 }
 function render(d){
   document.getElementById("app").innerHTML =
-    '<h1>عروض التسويق</h1>'+
-    '<p class="sub">أربعة عروض، روابطها تحمل معرّف التسويق '+esc(d.affiliate_id)+'. عند الشراء قد نحصل على عمولة، ولا يتغير السعر على المشتري.</p>'+
-    '<p class="banner">الأرقام هنا هي الأسعار كما تعلنها صفحة البائع يوم التحقق '+esc(d.verified_on)+'. ليست أرباحًا ولا تقديرًا ولا توقعًا، ولا يوجد في هذه الشاشة رقم دخل واحد.</p>'+
-    d.offers.map(card).join("")+
-    '<footer>مصدر البيانات: ملف '+SOURCE_JSON+' المنشور مع هذا العرض، مولَّد في '+esc(d.verified_on)+' من سوق Digistore24. كل رابط اختُبر يوم التحقق وعاد بصفحة تعمل. ما لا تذكره صفحة البائع لا نكتبه.<a href="/disclosure/">إفصاح العمولة</a> </footer>';
+    `<h1>عروض التسويق</h1>`
+    + `<p class="sub">أربعة عروض، روابطها تحمل معرّف التسويق ${esc(d.affiliate_id)}. عند الشراء قد نحصل على عمولة، ولا يتغير السعر على المشتري.</p>`
+    + `<p class="banner">الأرقام هنا هي الأسعار كما تعلنها صفحة البائع يوم التحقق ${esc(d.verified_on)}. ليست أرباحًا ولا تقديرًا ولا توقعًا، ولا يوجد في هذه الشاشة رقم دخل واحد.</p>`
+    + d.offers.map(card).join("")
+    + `<footer>مصدر البيانات: ملف ${SOURCE_JSON} المنشور مع هذا العرض، مولَّد في ${esc(d.verified_on)} من سوق Digistore24. كل رابط اختُبر يوم التحقق وعاد بصفحة تعمل. ما لا تذكره صفحة البائع لا نكتبه.<a href="/disclosure/">إفصاح العمولة</a> </footer>`;
 }
 render(DATA);
 fetch(SOURCE_JSON,{cache:"no-store"}).then(function(r){return r.ok?r.json():null}).then(function(d){ if(d&&d.offers){ render(d); } }).catch(function(){});
