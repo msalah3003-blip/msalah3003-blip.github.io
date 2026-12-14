@@ -1,6 +1,9 @@
 name: standards-check
 on:
   workflow_dispatch:
+  push:
+    paths:
+      - standards.json
   schedule:
     - cron: '0 3 * * *'
 permissions:
