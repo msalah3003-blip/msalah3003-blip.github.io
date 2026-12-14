@@ -24,6 +24,13 @@ CASES = [
     ("9.46 × 10 = 94.6", True, True),
     ("الكثافة 1 ÷ 0.9167 = 1.09 جرام/سم٣ والنتيجة النهائية 0.30.", True, True),
     ("١ ÷ ٠٫٩١٦٧ = ١٫٠٩", True, True),
+    ("10 ÷ 2.5 = 4", True, True),
+    ("1500 كلمة ÷ 0.75 = 2000", True, True),
+    ("2026-12-14 = تاريخ النشر", False, False),
+    ("الفرق 12.5 × 4 = 50 درجة", True, True),
+    ("450 تيراواط ساعة ÷ 1.5% = 30,000", True, True),
+    ("2026-12-14 كان الرقم = 5", False, False),
+    ("بلوجر-سبوت = منصة", False, False),
     # ---- حالات غلط ----
     ("المسافة 1.5 متر من الحائط.", False, False),
     ("النسبة 0.92 من الكثافة الطبيعية.", False, False),
@@ -290,7 +297,7 @@ def main():
     bad += test_oq()
     bad += test_single_page()
     bad += test_oq_basic()
-    total += len(HTML_CASES) + 1 + 22 + 13 + 11 + 1
+    total += len(HTML_CASES) + 1 + 22 + 13 + 11 + 1 + 7
     print("%d/%d حالة صح" % (total - bad, total))
     return 1 if bad else 0
 
