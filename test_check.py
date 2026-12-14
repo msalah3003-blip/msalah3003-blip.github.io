@@ -271,6 +271,29 @@ def test_oq_basic():
     return bad
 
 
+def test_page_type_redirect():
+    """صفحات التحويل/الخطأ لازم تتصنّف بالنوع مش تتحسب مقالات فاشلة (الستة اللي الـparent بعتهم)."""
+    bad = 0
+    def p(words=60, refresh="", canonical="", internal=None):
+        return {"words": words, "internal": internal or [], "refresh": refresh, "canonical": canonical}
+    cases = [
+        ("https://s.example/future-world/cf3Xeb1siYg.html", p(refresh="0;url=/x"), "redirect"),
+        ("https://s.example/future-world/f6aXlktawxo.html", p(refresh="0;url=/y"), "redirect"),
+        ("https://s.example/future-world/M3dzyLd70_s.html", p(refresh="0;url=/z"), "redirect"),
+        ("https://s.example/oneworld-explained/nasa-climate-numbers.html",
+         p(canonical="https://s.example/oneworld-explained/nasa-climate-numbers-2.html"), "redirect"),
+        ("https://s.example/star-stories/1BVTMDSBTYg.html", p(refresh="0;url=/s"), "redirect"),
+        ("https://s.example/little-hearts-world/404", p(), "service"),
+        ("https://s.example/art/real-article.html", p(words=1300, internal=["a"] * 10), "article"),
+    ]
+    for url, pp, exp in cases:
+        got = check.page_type(url, pp, {})[0]
+        if got != exp:
+            bad += 1
+            print("FAIL: %s -> %s (متوقع %s)" % (url[-40:], got, exp))
+    return bad
+
+
 def main():
     bad = 0
     for text, any_exp, leg_exp in CASES:
@@ -298,7 +321,8 @@ def main():
     bad += test_oq()
     bad += test_single_page()
     bad += test_oq_basic()
-    total += len(HTML_CASES) + 1 + 22 + 13 + 11 + 1 + 8
+    bad += test_page_type_redirect()
+    total += len(HTML_CASES) + 1 + 22 + 13 + 11 + 1 + 8 + 7
     print("%d/%d حالة صح" % (total - bad, total))
     return 1 if bad else 0
 
