@@ -28,7 +28,7 @@ jobs:
           python-version: '3.11'
 
       - name: Apply the patch
-        run: python3 .github/patches/money_drop_mbcard.py
+        run: python3 .github/patches/money_compact_header.py
 
       - name: The page script must still parse
         run: |
@@ -53,7 +53,11 @@ jobs:
           set -e
           git config user.name "money-page ci"
           git config user.email "ci@users.noreply.github.com"
-          git checkout -B money-page
+          # 2.11.17: this runs on main now, and it pushes main. The commit carries index.html only, so the
+          # push never touches a workflow file (GITHUB_TOKEN may not do that). Rebase first: the publishing
+          # line commits to main while this runs, and a force push would drop its records.
+          git checkout -B main
           git add -A
-          git commit -m "money screen: sources on window, scope-safe (branch only)"
-          git push -f origin money-page
+          git commit -m "money screen: compact header, shorter tab labels, drop dead mbCard"
+          git pull --rebase origin main || true
+          git push origin main
