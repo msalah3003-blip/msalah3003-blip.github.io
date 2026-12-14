@@ -294,6 +294,45 @@ def test_page_type_redirect():
     return bad
 
 
+def test_typed_pages():
+    bad = 0
+    def pg(decl, words=100, links=3, text=""):
+        h = '<html><head><title>x</title>%s</head><body>%s</body></html>' % (
+            ('<meta name="page-type" content="%s">' % decl) if decl else "", text)
+        p = check.parse(h, "https://a.example/")
+        p["words"] = words; p["internal"] = ["https://a.example/%d" % i for i in range(links)]
+        p["text"] = text
+        return p
+    cases = []
+    cases.append(("معلن policy", check.page_type("https://a.example/x.html", pg("policy", 500, 20, "x " * 500))[0] == "policy"))
+    cases.append(("معلن category", check.page_type("https://a.example/shop/ar/cat-tools.html", pg("category", 300, 12, "x " * 300))[0] == "category"))
+    cases.append(("مسار privacy من غير إعلان = policy", check.page_type("https://a.example/privacy.html", pg("", 500, 20, "x " * 500))[0] == "policy"))
+    cases.append(("قيمة غلط = تخمين", check.page_type("https://a.example/a.html", pg("bogus", 1500, 5, "x " * 1500))[0] == "article"))
+    cases.append(("مقال من غير إعلان", check.page_type("https://a.example/a.html", pg("", 1500, 5, "x " * 1500))[0] == "article"))
+    pol = pg("policy", 400, 5, "من نحن. الأسعار بتتحدث. نختار المنتجات. العمولة: commission. تحقق بنفسك. آخر تحديث 2026")
+    c = check.type_checks("policy", pol, {"status": 200, "url": "https://a.example/p/"}, "https://a.example/")
+    cases.append(("policy تغطية 6/6", all(c["pt.pol_" + i] for i in ("author", "prices", "selection", "commission", "verify", "updated"))))
+    cases.append(("جودة السياسة غير مقيسة", c["pt.pol_quality"] is None))
+    pol2 = pg("policy", 100, 5, "كلام عام بس")
+    c2 = check.type_checks("policy", pol2, {"status": 200, "url": "https://a.example/p/"}, "https://a.example/")
+    cases.append(("policy من غير تغطية = fail", c2["pt.pol_commission"] is False))
+    cat = pg("category", 300, 10, "x " * 300)
+    c3 = check.type_checks("category", cat, {"status": 200, "url": "https://a.example/c/"}, "https://a.example/")
+    cases.append(("category مفيهوش حد 1200", c3["pt.cat_intro"] is True and "pt.not_thin" not in c3 and c3["pt.cat_quality"] is None))
+    cases.append(("تعارض نوع", bool(check.type_conflict("category", pg("category", 1500, 3, "x")))))
+    cases.append(("مفيش تعارض", not check.type_conflict("category", pg("category", 300, 12, "x"))))
+    rows = [{"type": "policy", "eligible": True, "warnings": [{"status": "not measured"}]}, {"type": "policy", "eligible": True, "warnings": []}, {"type": "policy", "eligible": False, "warnings": []}]
+    b = check.by_type(rows)["policy"]
+    cases.append(("by_type منفصل", (b["pass"], b["fail"], b["not_measured"]) == (1, 1, 1)))
+    c4 = check.type_checks("policy", pol2, {"status": 200, "url": "https://a.example/p/", "lang": "de"}, "https://a.example/")
+    cases.append(("policy بلغة تانية = غير مقيس", c4["pt.pol_author"] is None))
+    for name, ok in cases:
+        if not ok:
+            print("فشل:", name); bad += 1
+    global TYPED_N
+    TYPED_N = len(cases)
+    return bad
+
 def main():
     bad = 0
     for text, any_exp, leg_exp in CASES:
@@ -322,7 +361,8 @@ def main():
     bad += test_single_page()
     bad += test_oq_basic()
     bad += test_page_type_redirect()
-    total += len(HTML_CASES) + 1 + 22 + 13 + 11 + 1 + 8 + 7
+    bad += test_typed_pages()
+    total += len(HTML_CASES) + 1 + 22 + 13 + 11 + 1 + 8 + 7 + TYPED_N
     print("%d/%d حالة صح" % (total - bad, total))
     return 1 if bad else 0
 
