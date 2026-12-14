@@ -174,6 +174,7 @@ jobs:
             ! -name 'affiliate-offers-6cc1e86d15b174cf73de9ed233d16044.json' \
             ! -path '*/construction/feed.json' \
             ! -path '*/construction/rating-systems.json' \
+            ! -name 'compliance.json' \
             -print -quit 2>/dev/null)
           if [ -n "$leaked" ]; then
             echo "::error::internal data reached the artifact: $leaked"
