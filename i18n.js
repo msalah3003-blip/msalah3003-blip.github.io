@@ -128,10 +128,17 @@
     var here = pageLang(doc);
     var alts = alternates(doc);
     var current = norm(doc.location ? doc.location.pathname : '');
+    var now = opts.now || Date.now();
 
     /* 1. explicit ?lang=xx wins and is remembered */
     var q = null;
     try { q = new URLSearchParams(doc.location.search).get('lang'); } catch (e) {}
+    if (q && !alts[norm(q)]) {
+      /* asked for a language this page does not have. Staying here is the honest
+       * answer: falling through to the browser-language branch would send the
+       * reader to a language they did not ask for. */
+      return { action: 'none', reason: 'lang-not-available', lang: norm(q) };
+    }
     if (q && alts[norm(q)]) {
       store(STORE, norm(q));
       var clean = '';
@@ -151,6 +158,13 @@
         sess('ow_q', clean);
         return { action: 'follow-param', lang: norm(q), cleanUrl: clean };
       }
+      /* the parameter is a request to change language, so change it now: go to the
+       * version this page declares. Storing the choice and leaving the reader on
+       * the page they were already reading looked like the switch did nothing. */
+      if (!alreadyThere(alts[norm(q)], doc)) {
+        markHop(alts[norm(q)], now);
+        return { action: 'follow-param', lang: norm(q), to: alts[norm(q)] };
+      }
       return { action: 'follow-param', lang: norm(q) };
     }
 
@@ -159,7 +173,6 @@
      *    reader who is already on that language's URL, nor bounce to a URL we just
      *    sent them to. Those two guards are what keep an explicit choice from
      *    turning into a redirect loop. */
-    var now = opts.now || Date.now();
     var stored = norm(store(STORE));
     /* The stored choice applies only where the URL names no language: the property's
      * default page. A link straight to a language page is itself an explicit choice,
@@ -225,7 +238,7 @@
     wireSwitchers(root.document);
     var r = run({ mode: mode });
     if (r && r.cleanUrl) { root.location.replace(r.cleanUrl); return; }
-    if (r && (r.action === 'redirect-stored' || r.action === 'redirect-detected') && r.to) {
+    if (r && r.to) {
       root.location.replace(r.to);
     }
   }
