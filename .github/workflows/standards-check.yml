@@ -9,7 +9,8 @@ on:
   push:
     paths:
       - standards.json
-      - .github/workflows/standards-check.yml
+      - check.py
+      - incremental.py
   schedule:
     - cron: '0 3 * * *'
 permissions:
