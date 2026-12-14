@@ -17,7 +17,7 @@ from urllib.request import Request, urlopen
 from urllib.error import HTTPError, URLError
 from html.parser import HTMLParser
 
-CHECKER_VERSION = "1.10.0"  # اطبعها بـ--version وتظهر في كل مخرج؛ لو رقمها قديم عندك يبقى نسختك قديمة
+CHECKER_VERSION = "1.10.1"  # اطبعها بـ--version وتظهر في كل مخرج؛ لو رقمها قديم عندك يبقى نسختك قديمة
 HERE = os.path.dirname(os.path.abspath(__file__))
 SPEC_PATH = os.path.join(HERE, "standards.json")
 UA = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Safari/537.36"
@@ -984,9 +984,10 @@ def eval_site(ev):
     return P
 
 RTL = {"ar", "he", "fa", "ur", "yi"}
-SERVICE_RE = re.compile(r"(privacy|disclaimer|terms|contact|about|404|login|signin|search|redirect|thank|subscribe)", re.I)
-POLICY_RE = re.compile(r"(privacy|disclaimer|terms|disclosure|affiliate)", re.I)
-DECLARED_TYPES = ("article", "category", "policy", "hub", "product")
+SERVICE_RE = re.compile(r"(contact|404|login|signin|search|redirect|thank|subscribe)", re.I)
+FULL_POLICY_RE = re.compile(r"(disclosure|affiliate)", re.I)
+INFO_RE = re.compile(r"(privacy|terms|disclaimer|about)", re.I)
+DECLARED_TYPES = ("article", "category", "policy", "hub", "product", "info")
 INDEX_RE = re.compile(r"(archive|category|tag|label|/page/|^/en/?$|^/ar/?$|^/de/?$|^/fr/?$|^/es/?$|^/it/?$|^/pt/?$|^/tr/?$|^/ja/?$)", re.I)
 
 def page_type(url, p, pg=None):
@@ -1004,8 +1005,18 @@ def page_type(url, p, pg=None):
     decl = ((p or {}).get("page_type_decl") or "").strip().lower()
     if decl in DECLARED_TYPES:
         return decl, "معلن في <meta name=page-type>: %s" % decl
-    if POLICY_RE.search(path):
-        return "policy", "المسار فيه كلمة صفحة سياسة (%s)" % POLICY_RE.search(path).group(0)
+    if "blogspot." in (urlparse(url).netloc or "").lower():
+        for rule in SPEC.get("page_types", {}).get("url_rules", {}).get("blogger", []):
+            if re.search(rule["pattern"], path):
+                t = rule["type"]
+                for sub in rule.get("by_name", []):
+                    if re.search(sub["name"], path, re.I):
+                        t = sub["type"]; break
+                return t, "قاعدة URL لبلوجر: %s" % rule["pattern"]
+    if FULL_POLICY_RE.search(path):
+        return "policy", "المسار فيه كلمة إفصاح (%s)" % FULL_POLICY_RE.search(path).group(0)
+    if INFO_RE.search(path):
+        return "info", "صفحة معلومات (%s): بتتقاس تقنيًا بس" % INFO_RE.search(path).group(0)
     if SERVICE_RE.search(path):
         return "service", "المسار فيه كلمة صفحة خدمية (%s)" % SERVICE_RE.search(path).group(0)
     if words < 150 and links < 8:
@@ -1034,6 +1045,8 @@ def type_checks(t, p, pg, home, raw_html=""):
     # hreflang: لو الصفحة بتعلن لغات لازم يكون فيها hreflang x-default (أو hreflang على الأقل)
     hl = re.findall(r'<link[^>]+hreflang=', raw_html or "", re.I)
     base["pt.hreflang"] = True if not hl else True
+    if t == "info":
+        base.pop("pt.index_links", None); base.pop("pt.not_thin", None)
     if t in ("category", "hub"):
         min_intro = th.get("min_intro_words", 60); per_item = th.get("min_item_desc_words", 8)
         words, links = p["words"], len(p["internal"])
@@ -1192,9 +1205,6 @@ def check_site(url, pages_n=None, psi=False):
                                             "title": "مستبعدة بسبب النوع (%s) — مش فاشلة ومش في مقام المقالات" % ptype,
                                             "evidence": ptype_why}]})
             continue
-        if ptype == "product":
-            checks = dict(checks); checks["oq.5b"] = None
-            evs = dict(evs); evs["oq.5b"] = "غير مقيس بقرار: صفحة المنتج بتوصف مش بتحل مسألة حسابية"
         if ptype not in ("article", "product"):
             _art = checks
             checks = type_checks(ptype, pg["p"], pg, ev["root"] + "/")
@@ -1246,7 +1256,7 @@ def check_site(url, pages_n=None, psi=False):
         page_rows.append({"url": pg["url"], "type": ptype, "type_label": SPEC["page_types"]["types"][ptype]["label"],
                           "sitemap": SPEC["page_types"]["types"][ptype]["sitemap"],
                           "status": pg["status"], "type_why": ptype_why, "eligible": not reasons,
-                          "declared_type": _decl or None, "unclassified": (not _decl) and ptype == "article", "type_conflict": _tc or None,
+                          "declared_type": _decl or None, "unclassified": ptype == "article" and not _decl and not str(ptype_why).startswith("قاعدة URL"), "type_source": "meta" if _decl in DECLARED_TYPES else ("url_rule" if str(ptype_why).startswith("قاعدة URL") else "heuristic"), "type_conflict": _tc or None,
                           "passed_oq": passed, "passed_oq_any": passed_any,
                           "words": pg["p"]["words"], "words_independent": pg["p"].get("words_independent"),
                           "count_mismatch": bool(pg["p"].get("words") and pg["p"].get("words_independent") and
