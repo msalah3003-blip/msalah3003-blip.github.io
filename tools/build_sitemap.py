@@ -80,6 +80,8 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--out", default="sitemap.xml")
     ap.add_argument("--dry-run", action="store_true")
+    ap.add_argument("--force", action="store_true",
+                    help="write even if the new sitemap is smaller than the existing one")
     a = ap.parse_args()
 
     known = {}
@@ -121,6 +123,24 @@ def main():
     if a.dry_run:
         print("dry run, nothing written")
         return
+    # A crawl cut short (rate limiting, network) yields a smaller sitemap, and
+    # writing it silently shrinks what search engines are told about the site.
+    # Measured 2026-12-14: a short crawl wrote 186 URLs over a 1,059-URL file.
+    import os as _os
+    current = 0
+    if _os.path.exists(a.out):
+        try:
+            current = open(a.out, encoding="utf-8").read().count("<loc>")
+        except Exception:
+            current = 0
+    if len(rows) < current and not a.force:
+        print(f"ABORT: built {len(rows)} URLs but {a.out} already has {current}. "
+              "A short crawl must not overwrite a larger sitemap. Use --force to override.")
+        return 2
+    if dead and len(dead) > max(10, len(known) // 20):
+        print(f"ABORT: {len(dead)} of {len(known)} pages did not return 200 - the crawl looks cut short. "
+              "Use --force to override.")
+        return 2
     open(a.out, "w").write(xml)
     print(f"wrote {a.out} ({len(xml)} bytes)")
 
