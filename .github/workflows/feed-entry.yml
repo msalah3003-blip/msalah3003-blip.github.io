@@ -17,8 +17,8 @@ on:
   # The reader runs itself. A reader that only moves when someone dispatches it stops the first time
   # somebody forgets, which is exactly what happened between 10:37 and 13:19 on 2026-12-13: two
   # finished entries sat unread while the feed waited for a hand.
-  schedule:
-    - cron: '*/20 * * * *'
+  #schedule:
+    #- cron: '*/20 * * * *'
   workflow_dispatch:
     inputs:
       issue:
@@ -43,7 +43,7 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v4
         with:
-          fetch-depth: 0
+          fetch-depth: 1
 
       - name: Append the entry from the issue
         id: append
