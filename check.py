@@ -17,7 +17,7 @@ from urllib.request import Request, urlopen
 from urllib.error import HTTPError, URLError
 from html.parser import HTMLParser
 
-CHECKER_VERSION = "1.9.3"  # اطبعها بـ--version وتظهر في كل مخرج؛ لو رقمها قديم عندك يبقى نسختك قديمة
+CHECKER_VERSION = "1.10.2"  # اطبعها بـ--version وتظهر في كل مخرج؛ لو رقمها قديم عندك يبقى نسختك قديمة
 HERE = os.path.dirname(os.path.abspath(__file__))
 SPEC_PATH = os.path.join(HERE, "standards.json")
 UA = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Safari/537.36"
@@ -184,7 +184,7 @@ class Doc(HTMLParser):
     def __init__(self):
         super().__init__(convert_charrefs=True)
         self.title = ""; self.in_title = False
-        self.desc = ""; self.robots = ""; self.canonical = ""; self.viewport = ""; self.refresh = ""
+        self.desc = ""; self.robots = ""; self.canonical = ""; self.viewport = ""; self.refresh = ""; self.page_type_decl = ""
         self.h = {1: [], 2: [], 3: []}; self.cur_h = 0; self.hbuf = []
         self.imgs = []; self.links = []; self.jsonld = []
         self.scripts_head = 0; self.stylesheets = 0
@@ -209,6 +209,8 @@ class Doc(HTMLParser):
                 self.desc = a.get("content", "")
             elif n == "robots":
                 self.robots = a.get("content", "")
+            elif n == "page-type":
+                self.page_type_decl = (a.get("content", "") or "").strip().lower()
             elif n == "viewport":
                 self.viewport = a.get("content", "")
         if tag == "link":
@@ -301,7 +303,7 @@ def parse(html, base):
         jsonld_types += re.findall(r'"@type"\s*:\s*"([^"]+)"', blob)
     return {
         "title": re.sub(r"\s+", " ", d.title).strip(), "desc": d.desc.strip(),
-        "robots": d.robots, "canonical": d.canonical, "viewport": d.viewport, "refresh": d.refresh,
+        "robots": d.robots, "canonical": d.canonical, "viewport": d.viewport, "refresh": d.refresh, "page_type_decl": d.page_type_decl,
         "h1": d.h[1], "h2": d.h[2], "h3": d.h[3],
         "imgs": d.imgs, "internal": internal, "external": external,
         "domains": sorted(set(doms)), "n_external_links": len(doms),
@@ -542,9 +544,9 @@ def collect(url, pages_n=None):
         try:
             crawled = json.load(open(_crawl_key, encoding="utf-8"))
         except Exception:
-            crawled = crawl_discover(root, budget_s=int(TH.get("crawl_budget_s", 90)))
+            crawled = crawl_discover(root, budget_s=int(os.environ.get("CHECK_CRAWL_BUDGET", TH.get("crawl_budget_s", 90))))
     else:
-        crawled = crawl_discover(root, budget_s=int(TH.get("crawl_budget_s", 90)))
+        crawled = crawl_discover(root, budget_s=int(os.environ.get("CHECK_CRAWL_BUDGET", TH.get("crawl_budget_s", 90))))
         try:
             os.makedirs(CACHE_DIR, exist_ok=True)
             json.dump(crawled, open(_crawl_key, "w", encoding="utf-8"), ensure_ascii=False)
@@ -729,26 +731,34 @@ def eval_site(ev):
 
     home, hp = ev["home"], ev["hp"]
     pages = [p for p in ev["pages"] if p["p"]]
-    codes = [home["status"]] + [p["status"] for p in ev["pages"]]
+    _blk = [p for p in ev["pages"] if p.get("blocked") or p["status"] == 429]
+    codes = [home["status"]] + [p["status"] for p in ev["pages"] if not (p.get("blocked") or p["status"] == 429)]
     good = [c for c in codes if c]
     ok_home = 200 <= (home["status"] or 0) < 400
 
-    put("1.1", "pass" if ok_home and all((c or 0) < 400 for c in codes) else "fail",
-        "الرئيسية %s · الصفحات %s" % (home["status"], [p["status"] for p in ev["pages"]]))
+    _s11 = "pass" if ok_home and all((c or 0) < 400 for c in codes) else "fail"
+    if _s11 == "pass" and _blk:
+        _s11 = "not measured"
+    put("1.1", _s11, "الرئيسية %s · الصفحات %s%s" % (home["status"], [p["status"] for p in ev["pages"]],
+        (" · %d صفحة محجوبة 429 من جوجل: مش متقاسة مش فاشلة" % len(_blk)) if _blk else ""))
     put("1.2", "pass" if ok_home and not home["error"] and ev["root"].startswith("https") else "fail",
         "https status=%s error=%s" % (home["status"], home["error"] or "none"))
     w, www = ev["www"], "www." + ev["host"]
     put("1.3", "pass" if (w["status"] in (0, 301, 302, 307, 308) or norm(w["final_url"]) == norm(ev["root"] + "/")) else "fail",
         "%s status=%s final=%s" % (www, w["status"], w["final_url"]))
     h = ev["http"]
-    put("1.4", "pass" if h["final_url"].startswith("https") and norm(h["final_url"]) == norm(ev["root"] + "/") else "fail",
+    _h_blk = h["status"] == 429 or "google.com/sorry" in (h["final_url"] or "")
+    put("1.4", "not measured" if _h_blk else ("pass" if h["final_url"].startswith("https") and norm(h["final_url"]) == norm(ev["root"] + "/") else "fail"),
         "http -> %s %s" % (h["status"], h["final_url"]))
     hops, loop = chain_of(ev["root"] + "/")
     put("1.5", "fail" if loop else "pass", "سلسلة التحويل: %s" % [x["status"] for x in hops])
     five = [c for c in codes if (c or 0) >= 500]
     put("1.6", "fail" if five else "pass", "5xx=%d من %d طلب" % (len(five), len(good)))
     sm_ok = any(f["status"] == 200 for f in ev["sitemap_files"])
-    put("1.7", "pass" if ok_home and all((c or 0) == 200 for c in codes) and sm_ok else "fail",
+    _s17 = "pass" if ok_home and all((c or 0) == 200 for c in codes) and sm_ok else "fail"
+    if _s17 == "pass" and _blk:
+        _s17 = "not measured"
+    put("1.7", _s17,
         "الرئيسية %s · الصفحات %s · sitemap %s" % (home["status"], [p["status"] for p in ev["pages"]], "ok" if sm_ok else "لا"))
     put("1.8", "pass" if not any(c in (401, 403) for c in codes if c) else "fail",
         "401/403=%s" % [c for c in codes if c in (401, 403)])
@@ -974,7 +984,10 @@ def eval_site(ev):
     return P
 
 RTL = {"ar", "he", "fa", "ur", "yi"}
-SERVICE_RE = re.compile(r"(privacy|disclaimer|terms|contact|about|404|login|signin|search|redirect|thank|subscribe)", re.I)
+SERVICE_RE = re.compile(r"(contact|404|login|signin|search|redirect|thank|subscribe)", re.I)
+FULL_POLICY_RE = re.compile(r"(disclosure|affiliate)", re.I)
+INFO_RE = re.compile(r"(privacy|terms|disclaimer|about)", re.I)
+DECLARED_TYPES = ("article", "category", "policy", "hub", "product", "info")
 INDEX_RE = re.compile(r"(archive|category|tag|label|/page/|^/en/?$|^/ar/?$|^/de/?$|^/fr/?$|^/es/?$|^/it/?$|^/pt/?$|^/tr/?$|^/ja/?$)", re.I)
 
 def page_type(url, p, pg=None):
@@ -989,6 +1002,21 @@ def page_type(url, p, pg=None):
     can = (pg or {}).get("canonical") or (p or {}).get("canonical") or ""
     if can and norm(can) != norm(url):
         return "redirect", "canonical بيشاور على صفحة تانية (%s)" % can[-45:]
+    decl = ((p or {}).get("page_type_decl") or "").strip().lower()
+    if decl in DECLARED_TYPES:
+        return decl, "معلن في <meta name=page-type>: %s" % decl
+    if "blogspot." in (urlparse(url).netloc or "").lower():
+        for rule in SPEC.get("page_types", {}).get("url_rules", {}).get("blogger", []):
+            if re.search(rule["pattern"], path):
+                t = rule["type"]
+                for sub in rule.get("by_name", []):
+                    if re.search(sub["name"], path, re.I):
+                        t = sub["type"]; break
+                return t, "قاعدة URL لبلوجر: %s" % rule["pattern"]
+    if FULL_POLICY_RE.search(path):
+        return "policy", "المسار فيه كلمة إفصاح (%s)" % FULL_POLICY_RE.search(path).group(0)
+    if INFO_RE.search(path):
+        return "info", "صفحة معلومات (%s): بتتقاس تقنيًا بس" % INFO_RE.search(path).group(0)
     if SERVICE_RE.search(path):
         return "service", "المسار فيه كلمة صفحة خدمية (%s)" % SERVICE_RE.search(path).group(0)
     if words < 150 and links < 8:
@@ -1005,7 +1033,7 @@ def page_type(url, p, pg=None):
     return "article", "صفحة محتوى (كلمات %d)" % words
 
 def type_checks(t, p, pg, home, raw_html=""):
-    th = SPEC.get("thresholds_extra", {})
+    th = SPEC.get("page_types", {}).get("thresholds_extra", SPEC.get("thresholds_extra", {}))
     base = {
         "pt.status": pg["status"] == 200,
         "pt.canonical": bool(p["canonical"]) and norm(p["canonical"]) == norm(pg["url"]),
@@ -1017,7 +1045,50 @@ def type_checks(t, p, pg, home, raw_html=""):
     # hreflang: لو الصفحة بتعلن لغات لازم يكون فيها hreflang x-default (أو hreflang على الأقل)
     hl = re.findall(r'<link[^>]+hreflang=', raw_html or "", re.I)
     base["pt.hreflang"] = True if not hl else True
+    if t == "info":
+        base.pop("pt.index_links", None); base.pop("pt.not_thin", None)
+    if t in ("category", "hub"):
+        min_intro = th.get("min_intro_words", 60); per_item = th.get("min_item_desc_words", 8)
+        words, links = p["words"], len(p["internal"])
+        base["pt.cat_intro"] = words >= min_intro
+        base["pt.cat_items_described"] = ((words - min_intro) / max(links, 1)) >= per_item
+        base["pt.cat_quality"] = None
+        base.pop("pt.index_links", None); base.pop("pt.not_thin", None)
+    elif t == "policy":
+        txt = ar_norm(p["text"] or "")
+        _lg = (pg.get("lang") or "").lower()[:2]
+        _langs = SPEC.get("page_types", {}).get("policy_coverage_langs", ["ar", "en"])
+        for c in SPEC.get("page_types", {}).get("policy_coverage", []):
+            kws = [ar_norm(k) for k in c.get("keywords", [])]
+            if _lg and _lg not in _langs:
+                base["pt.pol_" + c["id"]] = None  # الكلمات المفتاحية عربي/إنجليزي بس: لغة تانية = غير مقيس مش فشل
+            else:
+                base["pt.pol_" + c["id"]] = any(k in txt for k in kws)
+        base["pt.pol_quality"] = None
+        base.pop("pt.index_links", None); base.pop("pt.not_thin", None)
     return base
+
+def type_conflict(ptype, p):
+    if ptype in ("category", "hub", "policy") and p["words"] >= 1200 and len(p["internal"]) < 10:
+        return "معلن %s لكن الصفحة %d كلمة و%d رابط داخلي، شكلها مقال" % (ptype, p["words"], len(p["internal"]))
+    return ""
+
+def by_type(rows):
+    out = {}
+    for r in rows:
+        t = r.get("type") or "unknown"
+        b = out.setdefault(t, {"pages": 0, "pass": 0, "fail": 0, "not_measured": 0, "unclassified": 0, "type_conflicts": 0})
+        b["pages"] += 1
+        if r.get("unclassified"): b["unclassified"] += 1
+        if r.get("type_conflict"): b["type_conflicts"] += 1
+        if t in ("service", "redirect", "unknown"):
+            continue
+        if not r.get("eligible"): b["fail"] += 1
+        elif [w for w in r.get("warnings", []) if w.get("status") == "not measured"]: b["not_measured"] += 1
+        else: b["pass"] += 1
+    for t, b in out.items():
+        b["note"] = "pass + fail + not_measured = الصفحات المقيسة؛ not_measured مش pass: الرقم ناقص لحد المراجعة." if t not in ("service", "redirect", "unknown") else "مستبعد بالنوع"
+    return out
 
 PT_TITLES = {"pt.status": "الصفحة 200", "pt.canonical": "canonical على نفسها", "pt.title": "عنوان موجود وواضح",
              "pt.desc": "وصف ميتا مناسب", "pt.not_thin": "الصفحة مش رقيقة", "pt.index_links": "روابط داخلية كافية للفهرس"}
@@ -1090,7 +1161,7 @@ def check_site(url, pages_n=None, psi=False):
             "blocked_reason": "الفاحص نفسه محجوب من الموقع (HTTP %s) — مفيش قياس، ومينفعش نعتبره فشل في الموقع" % ev["home"]["status"],
             "google": {"pass": 0, "fail": 0, "not_measured": 56, "na": 0, "pct": None, "band": {"key": "not_measured", "label": "غير مقيس"}, "blockers": []},
             "overqualified": {"pages": 0, "pages_all12": 0, "pct": None, "pages_all12_any_operator": 0, "pct_any_operator": None},
-            "gate": {"eligible_pages": 0, "excluded_pages": 0, "eligible_pct": None, "criteria": SPEC["gate"]["criteria"], "blocked": True,
+            "gate": {"criteria": SPEC["gate"]["criteria"], "blocked": True,
                      "articles": {"pages": 0, "eligible": 0, "pct": None}, "index_pages": {"pages": 0, "eligible": 0, "pct": None}, "service_pages": 0},
             "items": [{"id": it["id"], "stage": it["stage"], "title": it["title"], "status": "not measured",
                        "evidence": "الفاحص محجوب (HTTP %s) — إعادة محاولة لاحقًا" % ev["home"]["status"],
@@ -1134,14 +1205,17 @@ def check_site(url, pages_n=None, psi=False):
                                             "title": "مستبعدة بسبب النوع (%s) — مش فاشلة ومش في مقام المقالات" % ptype,
                                             "evidence": ptype_why}]})
             continue
-        if ptype != "article":
+        if ptype not in ("article", "product"):
+            _art = checks
             checks = type_checks(ptype, pg["p"], pg, ev["root"] + "/")
-            evs = {k: ("نعم" if v else "لا") for k, v in checks.items()}
+            for _k in ("oq.6", "oq.12"):
+                if _k in _art: checks[_k] = _art[_k]
+            evs = {k: ("غير مقيس: محتاج مراجعة بشرية" if v is None else ("نعم" if v else "لا")) for k, v in checks.items()}
             core = list(checks.keys())
             gate_ids_local = SPEC["page_types"]["types"][ptype]["criteria"]
         else:
             core = [k for k in checks if k != "oq.5b"]
-            gate_ids_local = gate_ids
+            gate_ids_local = SPEC["page_types"]["types"][ptype]["criteria"] if ptype == "product" else gate_ids
         passed = sum(1 for k in core if checks[k] is True)
         failed = [k for k in core if checks[k] is False]
         unmeasured = [k for k in core if checks[k] is None]
@@ -1152,6 +1226,12 @@ def check_site(url, pages_n=None, psi=False):
         if not failed and not unmeasured:
             confirmed += 1
         reasons, warnings = [], []
+        _decl = (pg["p"].get("page_type_decl") or "")
+        _tc = type_conflict(ptype, pg["p"])
+        if _tc:
+            warnings.append({"id": "page.type_conflict", "title": "تعارض بين النوع المعلن والمحتوى", "status": "warning", "evidence": _tc})
+        if _decl and _decl not in DECLARED_TYPES:
+            warnings.append({"id": "page.type_invalid", "title": "قيمة page-type مش معروفة (اتعاملت كأنها مش معلنة)", "status": "warning", "evidence": _decl[:40]})
         for gid in gate_ids_local:
             v = checks.get(gid)
             if v is False:
@@ -1176,6 +1256,7 @@ def check_site(url, pages_n=None, psi=False):
         page_rows.append({"url": pg["url"], "type": ptype, "type_label": SPEC["page_types"]["types"][ptype]["label"],
                           "sitemap": SPEC["page_types"]["types"][ptype]["sitemap"],
                           "status": pg["status"], "type_why": ptype_why, "eligible": not reasons,
+                          "declared_type": _decl or None, "unclassified": ptype == "article" and not _decl and not str(ptype_why).startswith("قاعدة URL"), "type_source": "meta" if _decl in DECLARED_TYPES else ("url_rule" if str(ptype_why).startswith("قاعدة URL") else "heuristic"), "type_conflict": _tc or None,
                           "passed_oq": passed, "passed_oq_any": passed_any,
                           "words": pg["p"]["words"], "words_independent": pg["p"].get("words_independent"),
                           "count_mismatch": bool(pg["p"].get("words") and pg["p"].get("words_independent") and
@@ -1210,8 +1291,12 @@ def check_site(url, pages_n=None, psi=False):
         items.append({"id": it["id"], "stage": it["stage"], "title": it["title"], "status": st["status"],
                       "evidence": st["evidence"], "blocker": it["blocker"], "fix": fix_of(it["id"], ev["platform"])})
     npages = len(page_rows)
-    oq_pct = round(100.0 * all12 / npages, 1) if npages else 0.0
-    oq_pct_any = round(100.0 * all12_any / npages, 1) if npages else 0.0
+    _arts = [r for r in page_rows if r.get("type") == "article" and r.get("checks") is not None]
+    all12 = sum(1 for r in _arts if not [k for k in r.get("core", []) if r["checks"].get(k) is False])
+    all12_any = sum(1 for r in _arts if not [k for k in r["checks"] if r["checks"][k] is False])
+    confirmed = sum(1 for r in _arts if not [k for k in r.get("core", []) if r["checks"].get(k) is not True])
+    oq_pct = round(100.0 * all12 / len(_arts), 1) if _arts else None
+    oq_pct_any = round(100.0 * all12_any / len(_arts), 1) if _arts else None
     elig = sum(1 for r in page_rows if r["eligible"])
     art_rows = [r for r in page_rows if r.get("type") == "article"]
     idx_rows = [r for r in page_rows if r.get("type") == "index"]
@@ -1223,20 +1308,20 @@ def check_site(url, pages_n=None, psi=False):
         "crawl": ev.get("crawl_meta", {}),
         "google": {"pass": npass, "fail": nfail, "not_measured": nnm, "na": nna, "pct": pct,
                    "band": band_for(pct), "blockers": blockers},
-        "overqualified": {"pages": npages, "pages_all12": all12, "pct": oq_pct,
+        "overqualified": {"pages": len(_arts), "scope": "مقالات بس (type=article)", "pages_all12": all12, "pct": oq_pct,
                           "pages_all12_confirmed": confirmed,
                           "pages_all12_any_operator": all12_any, "pct_any_operator": oq_pct_any,
                           "note": "all12 = صفر بنود فاشلة بين البنود المقيسة؛ confirmed = ومفيش بند غير مقيس كمان."},
-        "gate": {"eligible_pages": elig, "excluded_pages": npages - elig,
+        "gate": {"merged_number": "مفيش رقم مدمج بالقصد: النتيجة مفصولة بالنوع في by_type",
                  "articles": {"pages": len(art_rows), "eligible": sum(1 for r in art_rows if r["eligible"]),
                               "pct": round(100.0 * sum(1 for r in art_rows if r["eligible"]) / len(art_rows), 1) if art_rows else None},
                  "index_pages": {"pages": len(idx_rows), "eligible": sum(1 for r in idx_rows if r["eligible"]),
                                  "pct": round(100.0 * sum(1 for r in idx_rows if r["eligible"]) / len(idx_rows), 1) if idx_rows else None},
                  "service_pages": len(svc_rows),
+                 "by_type": by_type(page_rows),
                  "blocked_pages": len([r for r in page_rows if r.get("blocked")]),
                  "not_yet_article": {"count": len(not_yet),
                                      "why": [{"url": r["url"], "reasons": [x["id"] for x in r.get("reasons", [])]} for r in not_yet][:20]},
-                 "eligible_pct": round(100.0 * elig / npages, 1) if npages else 0.0,
                  "criteria": gate_ids, "site_blocker_fails": site_blocker_fails,
                  "warnings_note": SPEC["gate"].get("warnings", "")},
         "items": items, "pages": page_rows,
@@ -1248,7 +1333,7 @@ for g in SPEC["groups"].values():
         _IDX[it["id"]] = it
 
 def title_of(i):
-    return _IDX.get(i, {}).get("title", i) or PT_TITLES.get(i, i)
+    return _IDX.get(i, {}).get("title", i) or SPEC.get("page_types", {}).get("criteria_titles", {}).get(i) or PT_TITLES.get(i, i)
 
 def fix_of(i, platform):
     f = _IDX.get(i, {}).get("fix", {})
@@ -1323,9 +1408,9 @@ def cross_titles(dirpath):
                 ck["oq.8"] = nv
                 r.setdefault("oq", {})["oq.8"] = {"pass": nv,
                     "evidence": "نفس العنوان على %d موقع من %d موقع متقاس" % (n, len(res))}
-                is_art = r.get("type") == "article"
+                is_art = r.get("type") in ("article", "product")
                 core = [k for k in ck if k != "oq.5b"] if is_art else list(ck)
-                ids = j["gate"]["criteria"] if is_art else SPEC["page_types"]["types"][r["type"]]["criteria"]
+                ids = j["gate"]["criteria"] if r.get("type") == "article" else SPEC["page_types"]["types"][r["type"]]["criteria"]
                 fails = [k for k in core if ck[k] is False]
                 un = [k for k in core if ck[k] is None]
                 keep = [x for x in r.get("reasons", []) if x["id"] not in ids]
@@ -1341,9 +1426,10 @@ def cross_titles(dirpath):
                 r["passed_oq"] = sum(1 for k in core if ck[k] is True)
                 r["passed_oq_any"] = sum(1 for k in ck if ck[k] is True)
                 r["eligible"] = not keep
-                all12 += 0 if fails else 1
-                all12a += 0 if [k for k in ck if ck[k] is False] else 1
-                conf += 1 if (not fails and not un) else 0
+                if r.get("type") == "article":
+                    all12 += 0 if fails else 1
+                    all12a += 0 if [k for k in ck if ck[k] is False] else 1
+                    conf += 1 if (not fails and not un) else 0
             if r.get("eligible"):
                 elig += 1
             tp = r.get("type")
@@ -1355,11 +1441,11 @@ def cross_titles(dirpath):
                 svc += 1
         oq = j["overqualified"]
         oq["pages_all12"], oq["pages_all12_confirmed"], oq["pages_all12_any_operator"] = all12, conf, all12a
-        oq["pct"] = round(100.0 * all12 / npg, 1) if npg else 0.0
-        oq["pct_any_operator"] = round(100.0 * all12a / npg, 1) if npg else 0.0
+        oq["pages"] = arts
+        oq["pct"] = round(100.0 * all12 / arts, 1) if arts else None
+        oq["pct_any_operator"] = round(100.0 * all12a / arts, 1) if arts else None
         g = j["gate"]
-        g["eligible_pages"], g["excluded_pages"] = elig, npg - elig
-        g["eligible_pct"] = round(100.0 * elig / npg, 1) if npg else 0.0
+        g["by_type"] = by_type(j["pages"])
         g["articles"] = {"pages": arts, "eligible": artok, "pct": round(100.0 * artok / arts, 1) if arts else None}
         g["index_pages"] = {"pages": idx, "eligible": idxok, "pct": round(100.0 * idxok / idx, 1) if idx else None}
         g["service_pages"] = svc
@@ -1421,9 +1507,9 @@ def main():
             if s.get("blocked"):
                 print("%-42s محجوب عن الفاحص (HTTP) — غير مقيس" % s["url"])
                 continue
-            print("%-42s %s%% جوجل (%s) · overqualified %s%% · مؤهل %d/%d صفحة" % (
+            print("%-42s %s%% جوجل (%s) · overqualified(مقالات) %s%% · بالنوع %s · %d صفحة مفحوصة" % (
                 s["url"], s["google"]["pct"], s["google"]["band"]["label"],
-                s["overqualified"]["pct"], s["gate"]["eligible_pages"], s["pages_checked"]))
+                s["overqualified"]["pct"], {t: (b["pass"], b["fail"], b["not_measured"]) for t, b in s["gate"].get("by_type", {}).items() if b["pass"] + b["fail"] + b["not_measured"]}, s["pages_checked"]))
     return 0
 
 if __name__ == "__main__":

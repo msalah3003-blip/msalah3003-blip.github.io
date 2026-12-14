@@ -1,0 +1,114 @@
+{
+ "url": "https://architecture-engineer.blogspot.com",
+ "checked_at": "2026-12-14T18:13:05+0000",
+ "checker_version": "1.9.3",
+ "pages_checked": 29,
+ "pages_discovered": 30,
+ "crawl": {
+  "found": 13,
+  "cut": true,
+  "seconds": 95.2,
+  "budget_s": 90,
+  "depth": 3
+ },
+ "gate": {
+  "articles": {
+   "pages": 26,
+   "eligible": 0,
+   "pct": 0.0
+  },
+  "index_pages": {
+   "pages": 0,
+   "eligible": 0,
+   "pct": null
+  },
+  "service_pages": 0,
+  "eligible_pages": 0,
+  "blocked_pages": 3
+ },
+ "overqualified": {
+  "pages": 29,
+  "pages_all12": 23,
+  "pct": 79.3,
+  "pages_all12_confirmed": 22,
+  "pages_all12_any_operator": 23,
+  "pct_any_operator": 79.3,
+  "note": "all12 = صفر بنود فاشلة بين البنود المقيسة؛ confirmed = ومفيش بند غير مقيس كمان."
+ },
+ "site_items": [
+  {
+   "id": "1.1",
+   "title": "الموقع يعمل دون أخطاء",
+   "status": "fail",
+   "evidence": "الرئيسية 200 · الصفحات [200, 200, 429, 200, 200, 200, 200, 429, 200, 200, 200, 200, 200, 200, 200, 200, 200, 200, 200, 429, 200, 200, 200, 200, 200, 200, 200, 200, 200]"
+  },
+  {
+   "id": "1.2",
+   "title": "HTTPS وشهادة SSL سليمة",
+   "status": "pass",
+   "evidence": "https status=200 error=none"
+  },
+  {
+   "id": "1.4",
+   "title": "روابط HTTP تحول إلى HTTPS",
+   "status": "fail",
+   "evidence": "http -> 429 https://www.google.com/sorry/index?continue=https://architecture-engineer.blogspot.com/&q=EgQE8i0RGJDggNkGIi3tC2Zx5C7FdpKnLaWDNi9s65fY0YLbz_j-LAkxuzFfPY3k95hChbjEHka0RGkyAnJSWgFDYMD5pP7SwK2peQ"
+  },
+  {
+   "id": "1.7",
+   "title": "الصفحات المهمة تعيد 200",
+   "status": "fail",
+   "evidence": "الرئيسية 200 · الصفحات [200, 200, 429, 200, 200, 200, 200, 429, 200, 200, 200, 200, 200, 200, 200, 200, 200, 200, 200, 429, 200, 200, 200, 200, 200, 200, 200, 200, 200] · sitemap ok"
+  },
+  {
+   "id": "1.8",
+   "title": "لا صفحات أساسية تتطلب تسجيل دخول",
+   "status": "pass",
+   "evidence": "401/403=[]"
+  },
+  {
+   "id": "2.2",
+   "title": "Robots.txt لا يمنع الصفحات المهمة",
+   "status": "pass",
+   "evidence": "Disallow=['Disallow: /search']"
+  },
+  {
+   "id": "2.4",
+   "title": "لا يوجد X-Robots-Tag مانع",
+   "status": "pass",
+   "evidence": "X-Robots-Tag noindex=0"
+  },
+  {
+   "id": "2.5",
+   "title": "Googlebot يصل إلى المحتوى الأساسي",
+   "status": "pass",
+   "evidence": "Googlebot status=200 bytes=121624 من 121624"
+  },
+  {
+   "id": "2.6",
+   "title": "المحتوى الأساسي يظهر لمحرك البحث",
+   "status": "pass",
+   "evidence": "كلمات HTML الخام=11887 (لو الصفحة SPA يبقى محتاج تنفيذ JS)"
+  }
+ ],
+ "top_failing": [
+  {
+   "id": "1.1",
+   "articles": 26
+  },
+  {
+   "id": "1.4",
+   "articles": 26
+  },
+  {
+   "id": "1.7",
+   "articles": 26
+  }
+ ],
+ "no_failing_item_pages": [
+  "https://architecture-engineer.blogspot.com/2026/12/blog-post_547.html",
+  "https://architecture-engineer.blogspot.com/2026/12/bbs.html",
+  "https://architecture-engineer.blogspot.com/2026/12/blog-post_09.html"
+ ],
+ "no_failing_item_total": 3
+}

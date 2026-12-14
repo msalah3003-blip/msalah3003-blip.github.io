@@ -54,11 +54,25 @@ FEED = "empire-app/data/earnings-415645e604afb7e40e1dbc609bf154bf.json"
 TOKEN_URL = "https://oauth2.googleapis.com/token"
 YT_URL = "https://youtubeanalytics.googleapis.com/v2/reports"
 ADS_URL = "https://adsense.googleapis.com/v2/accounts/%s/reports:generate"
+ADS_SITES_URL = "https://adsense.googleapis.com/v2/accounts/%s/sites"
+ADSTR_URL = "https://api3.adsterratools.com/publisher/stats.json"
+ADSTR_PLATFORM = "adsterra"
 YT_PLATFORM = "youtube"
 ADS_PLATFORM = "adsense"
 SELF_TEST = "--self-test" in sys.argv
 
 errors = []
+
+# Four states only, in Arabic, and each one is derived from what was actually
+# read. The app renders them as they arrive.
+STATE_READ = "مقروء"          # a real figure was read
+STATE_ZERO = "صفر حقيقي"      # the source was read and returned zero
+STATE_REVIEW = "قيد المراجعة"  # the platform is still reviewing; no figures exist yet
+STATE_UNMEASURED = "مش مقيس"   # nothing was read
+
+
+class _SkipAdSense(Exception):
+    """The AdSense account has no READY site yet: nothing to read."""
 
 
 def now_cairo():
@@ -125,10 +139,84 @@ def adsense_revenue(access, account, today):
     return 0.0, "ESTIMATED_EARNINGS this month (empty report)"
 
 
+def adsense_ready_sites(access, account):
+    """How many sites on this AdSense account are past review and serving.
+
+    This is the only honest gate for the AdSense state: an account with zero
+    READY sites cannot have a real figure, so a zero from its report would be a
+    lie. Returns None when the call fails, so the caller falls back to what the
+    revenue read says instead of guessing.
+    """
+    try:
+        j = get_json(ADS_SITES_URL % account, {"Authorization": "Bearer " + access})
+    except Exception:
+        return None
+    sites = j.get("sites") or []
+    return sum(1 for s in sites if str(s.get("state") or "").upper() == "READY")
+
+
+def adsterra_revenue(api_key, today):
+    """Revenue for this month to date from the Adsterra Publisher API.
+
+    The API is GET-only and answers with a stats report. A successful answer is
+    a real read: a zero here is a real zero. An answer we cannot parse, a bad
+    key or no answer at all raises, and the caller leaves the platform
+    unmeasured rather than inventing a figure.
+    """
+    start, end = month_window(today)
+    q = urllib.parse.urlencode({"start_date": start, "finish_date": end})
+    j = get_json(ADSTR_URL + "?" + q, {"X-API-Key": api_key, "Accept": "application/json"})
+    rows = None
+    for key in ("rows", "items", "data"):
+        if isinstance(j.get(key), list):
+            rows = j[key]
+            break
+    if rows is None:
+        raise ValueError("unexpected Adsterra response shape: %s" % sorted(j)[:6])
+    total, seen = 0.0, False
+    for r in rows:
+        if not isinstance(r, dict):
+            continue
+        for k in ("revenue", "Revenue"):
+            if k in r and r[k] not in (None, ""):
+                total += float(r[k])
+                seen = True
+                break
+    return (total if seen else 0.0), "adsterra revenue %s..%s" % (start, end)
+
+
 # ---- self-test fixtures: no network, no credentials, proves the merge rules ----
 FAKE_YT = {"youtube-ulum-basita": (12.34, "estimatedRevenue 2026-12-01..2026-12-07"),
            "youtube-tarikh-hikaya": (0.0, "estimatedRevenue 2026-12-01..2026-12-07")}
 FAKE_ADS = (4.56, "ESTIMATED_EARNINGS this month")
+FAKE_ADS_READY = 0          # mirrors today: 29 sites, 0 READY
+FAKE_ADSTR = (0.0, "adsterra revenue 2026-12-01..2026-12-14")
+
+
+def build_sources(accounts, read_now, ads_ready):
+    """One row per platform, in the order the platforms appear in the feed."""
+    platforms = []
+    for a in accounts:
+        p = a.get("platform")
+        if p and p not in platforms:
+            platforms.append(p)
+    out = []
+    for p in platforms:
+        rows = [a for a in accounts if a.get("platform") == p]
+        dates = [a.get("read_at") for a in rows if a.get("read_at")]
+        last_read = max(dates)[:10] if dates else None
+        if p == ADS_PLATFORM and ads_ready == 0:
+            # Nothing on this account has passed review, so no figure can exist.
+            state = STATE_REVIEW
+        elif p in read_now:
+            state = STATE_READ if read_now[p] else STATE_ZERO
+        elif last_read:
+            # An earlier run read this platform; the date carries the age.
+            state = STATE_READ
+        else:
+            state = STATE_UNMEASURED
+        out.append({"platform": p, "last_read": last_read, "state": state})
+    return out
 
 
 def read_feed(path):
@@ -153,11 +241,12 @@ def main():
         except Exception as e:
             raise SystemExit("YT_REFRESH_TOKENS is not JSON: %s" % e)
     ads_token = os.environ.get("ADSENSE_REFRESH_TOKEN", "").strip()
+    adstr_key = os.environ.get("ADSTERRA_API_TOKEN", "").strip()
     ads_account = os.environ.get("ADSENSE_ACCOUNT_ID", "").strip()
     client_id = os.environ.get("GOOGLE_OAUTH_CLIENT_ID", "").strip()
     client_secret = os.environ.get("GOOGLE_OAUTH_CLIENT_SECRET", "").strip()
 
-    configured = bool(yt_tokens) or bool(ads_token)
+    configured = bool(yt_tokens) or bool(ads_token) or bool(adstr_key)
     if not SELF_TEST and not configured:
         print("no credentials configured: nothing read, nothing written. "
               "The feed keeps its date until the first consent lands.")
@@ -165,10 +254,12 @@ def main():
     if not SELF_TEST and (not client_id or not client_secret):
         raise SystemExit("credentials configured but the OAuth client id/secret are missing")
 
+    ads_ready = None
     feed = read_feed(feed_path)
     accounts = feed["accounts"]
     by_id = {a.get("id"): a for a in accounts}
     changed, read_ids = [], []
+    read_now = {}          # platform -> True when a figure above zero was read
 
     def apply(acc_id, amount, note, platform_note):
         # 11 Dec 10:51: the feed is a public path, so the read confirms the figure
@@ -185,11 +276,17 @@ def main():
         row["stateText"] = "%s · الرقم متاح على المنصة" % platform_note
         changed.append(acc_id)
         read_ids.append(acc_id)
+        plat = row.get("platform") or platform_note
+        read_now[plat] = bool(read_now.get(plat)) or (amount > 0)
 
     if SELF_TEST:
+        ads_ready = FAKE_ADS_READY
         for acc_id, (amount, note) in FAKE_YT.items():
             apply(acc_id, amount, note, "YouTube Analytics")
-        if "adsense" in {a.get("platform") for a in accounts}:
+        if "adsterra" in {a.get("platform") for a in accounts}:
+            adstr_id = [a["id"] for a in accounts if a.get("platform") == ADSTR_PLATFORM][0]
+            apply(adstr_id, FAKE_ADSTR[0], FAKE_ADSTR[1], "Adsterra Publisher API")
+        if "adsense" in {a.get("platform") for a in accounts} and FAKE_ADS_READY > 0:
             ads_id = [a["id"] for a in accounts if a.get("platform") == ADS_PLATFORM][0]
             apply(ads_id, FAKE_ADS[0], FAKE_ADS[1], "AdSense Management API")
     else:
@@ -205,12 +302,29 @@ def main():
                 tok = access_token(client_id, client_secret, ads_token)
                 if not ads_account:
                     raise ValueError("ADSENSE_ACCOUNT_ID is empty")
+                ads_ready = adsense_ready_sites(tok, ads_account)
+                if ads_ready == 0:
+                    print("adsense: 0 READY sites, still in review; no figure read")
+                    raise _SkipAdSense()
                 amount, note = adsense_revenue(tok, ads_account, today)
                 ads_id = [a["id"] for a in accounts if a.get("platform") == ADS_PLATFORM]
                 if ads_id:
                     apply(ads_id[0], amount, note, "AdSense Management API")
+            except _SkipAdSense:
+                pass
             except Exception as e:
                 errors.append("adsense: %s" % e)
+
+    if adstr_key and not SELF_TEST:
+        try:
+            amount, note = adsterra_revenue(adstr_key, today)
+            adstr_id = [a["id"] for a in accounts if a.get("platform") == ADSTR_PLATFORM]
+            if adstr_id:
+                apply(adstr_id[0], amount, note, "Adsterra Publisher API")
+        except Exception as e:
+            # A source we cannot read stays "not measured"; it must not block
+            # the sources that did answer.
+            print("adsterra: not measured this run (%s)" % e)
 
     if errors:
         print("nothing written; these sources failed:")
@@ -232,6 +346,7 @@ def main():
     if any(("amount" in a) or ("currency" in a) for a in accounts):
         raise SystemExit("refusing to write: an amount or currency survived into a public feed")
 
+    feed["sources"] = build_sources(accounts, read_now, ads_ready)
     feed["generated_at"] = stamp
     out = os.environ.get("OUT_PATH") or feed_path
     with open(out, "w", encoding="utf-8") as f:

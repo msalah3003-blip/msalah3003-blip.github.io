@@ -1,0 +1,121 @@
+{
+ "url": "https://cairoontheline.blogspot.com",
+ "checked_at": "2026-12-14T17:59:06+0000",
+ "checker_version": "1.9.3",
+ "pages_checked": 15,
+ "pages_discovered": 16,
+ "crawl": {
+  "found": 16,
+  "cut": false,
+  "seconds": 67.0,
+  "budget_s": 90,
+  "depth": 3
+ },
+ "gate": {
+  "articles": {
+   "pages": 9,
+   "eligible": 0,
+   "pct": 0.0
+  },
+  "index_pages": {
+   "pages": 0,
+   "eligible": 0,
+   "pct": null
+  },
+  "service_pages": 2,
+  "eligible_pages": 0,
+  "blocked_pages": 4
+ },
+ "overqualified": {
+  "pages": 15,
+  "pages_all12": 0,
+  "pct": 0.0,
+  "pages_all12_confirmed": 0,
+  "pages_all12_any_operator": 0,
+  "pct_any_operator": 0.0,
+  "note": "all12 = صفر بنود فاشلة بين البنود المقيسة؛ confirmed = ومفيش بند غير مقيس كمان."
+ },
+ "site_items": [
+  {
+   "id": "1.1",
+   "title": "الموقع يعمل دون أخطاء",
+   "status": "fail",
+   "evidence": "الرئيسية 200 · الصفحات [200, 200, 429, 200, 429, 200, 200, 429, 200, 200, 429, 200, 200, 200, 200]"
+  },
+  {
+   "id": "1.2",
+   "title": "HTTPS وشهادة SSL سليمة",
+   "status": "pass",
+   "evidence": "https status=200 error=none"
+  },
+  {
+   "id": "1.4",
+   "title": "روابط HTTP تحول إلى HTTPS",
+   "status": "pass",
+   "evidence": "http -> 200 https://cairoontheline.blogspot.com/"
+  },
+  {
+   "id": "1.7",
+   "title": "الصفحات المهمة تعيد 200",
+   "status": "fail",
+   "evidence": "الرئيسية 200 · الصفحات [200, 200, 429, 200, 429, 200, 200, 429, 200, 200, 429, 200, 200, 200, 200] · sitemap ok"
+  },
+  {
+   "id": "1.8",
+   "title": "لا صفحات أساسية تتطلب تسجيل دخول",
+   "status": "pass",
+   "evidence": "401/403=[]"
+  },
+  {
+   "id": "2.2",
+   "title": "Robots.txt لا يمنع الصفحات المهمة",
+   "status": "pass",
+   "evidence": "Disallow=لا شيء"
+  },
+  {
+   "id": "2.4",
+   "title": "لا يوجد X-Robots-Tag مانع",
+   "status": "pass",
+   "evidence": "X-Robots-Tag noindex=0"
+  },
+  {
+   "id": "2.5",
+   "title": "Googlebot يصل إلى المحتوى الأساسي",
+   "status": "pass",
+   "evidence": "Googlebot status=200 bytes=114363 من 114363"
+  },
+  {
+   "id": "2.6",
+   "title": "المحتوى الأساسي يظهر لمحرك البحث",
+   "status": "pass",
+   "evidence": "كلمات HTML الخام=11430 (لو الصفحة SPA يبقى محتاج تنفيذ JS)"
+  }
+ ],
+ "top_failing": [
+  {
+   "id": "1.1",
+   "articles": 9
+  },
+  {
+   "id": "1.7",
+   "articles": 9
+  },
+  {
+   "id": "oq.11",
+   "articles": 6
+  },
+  {
+   "id": "oq.5b",
+   "articles": 5
+  }
+ ],
+ "no_failing_item_pages": [
+  "https://cairoontheline.blogspot.com/2026/12/cairo-metro-line-3.html",
+  "https://cairoontheline.blogspot.com/2026/12/cairo-metro-ticket-fares.html",
+  "https://cairoontheline.blogspot.com/search/label/%D8%A7%D9%84%D9%82%D8%A7%D9%87%D8%B1%D8%A9",
+  "https://cairoontheline.blogspot.com/search/label/%D8%A7%D9%84%D9%85%D8%AA%D8%B1%D9%88",
+  "https://cairoontheline.blogspot.com/2026/12/cairo-metro-smart-card.html",
+  "https://cairoontheline.blogspot.com/search/label/%D8%AA%D8%B0%D8%A7%D9%83%D8%B1"
+ ],
+ "no_failing_item_total": 6
+}

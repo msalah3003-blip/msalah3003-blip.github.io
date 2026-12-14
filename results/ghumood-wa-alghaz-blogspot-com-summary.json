@@ -1,0 +1,117 @@
+{
+ "url": "https://ghumood-wa-alghaz.blogspot.com",
+ "checked_at": "2026-12-14T17:37:37+0000",
+ "checker_version": "1.9.3",
+ "pages_checked": 28,
+ "pages_discovered": 29,
+ "crawl": {
+  "found": 19,
+  "cut": false,
+  "seconds": 39.5,
+  "budget_s": 90,
+  "depth": 3
+ },
+ "gate": {
+  "articles": {
+   "pages": 24,
+   "eligible": 6,
+   "pct": 25.0
+  },
+  "index_pages": {
+   "pages": 0,
+   "eligible": 0,
+   "pct": null
+  },
+  "service_pages": 4,
+  "eligible_pages": 6,
+  "blocked_pages": 0
+ },
+ "overqualified": {
+  "pages": 28,
+  "pages_all12": 4,
+  "pct": 14.3,
+  "pages_all12_confirmed": 4,
+  "pages_all12_any_operator": 4,
+  "pct_any_operator": 14.3,
+  "note": "all12 = صفر بنود فاشلة بين البنود المقيسة؛ confirmed = ومفيش بند غير مقيس كمان."
+ },
+ "site_items": [
+  {
+   "id": "1.1",
+   "title": "الموقع يعمل دون أخطاء",
+   "status": "pass",
+   "evidence": "الرئيسية 200 · الصفحات [200, 200, 200, 200, 200, 200, 200, 200, 200, 200, 200, 200, 200, 200, 200, 200, 200, 200, 200, 200, 200, 200, 200, 200, 200, 200, 200, 200]"
+  },
+  {
+   "id": "1.2",
+   "title": "HTTPS وشهادة SSL سليمة",
+   "status": "pass",
+   "evidence": "https status=200 error=none"
+  },
+  {
+   "id": "1.4",
+   "title": "روابط HTTP تحول إلى HTTPS",
+   "status": "pass",
+   "evidence": "http -> 200 https://ghumood-wa-alghaz.blogspot.com/"
+  },
+  {
+   "id": "1.7",
+   "title": "الصفحات المهمة تعيد 200",
+   "status": "pass",
+   "evidence": "الرئيسية 200 · الصفحات [200, 200, 200, 200, 200, 200, 200, 200, 200, 200, 200, 200, 200, 200, 200, 200, 200, 200, 200, 200, 200, 200, 200, 200, 200, 200, 200, 200] · sitemap ok"
+  },
+  {
+   "id": "1.8",
+   "title": "لا صفحات أساسية تتطلب تسجيل دخول",
+   "status": "pass",
+   "evidence": "401/403=[]"
+  },
+  {
+   "id": "2.2",
+   "title": "Robots.txt لا يمنع الصفحات المهمة",
+   "status": "pass",
+   "evidence": "Disallow=['Disallow: /search']"
+  },
+  {
+   "id": "2.4",
+   "title": "لا يوجد X-Robots-Tag مانع",
+   "status": "pass",
+   "evidence": "X-Robots-Tag noindex=0"
+  },
+  {
+   "id": "2.5",
+   "title": "Googlebot يصل إلى المحتوى الأساسي",
+   "status": "pass",
+   "evidence": "Googlebot status=200 bytes=126318 من 126318"
+  },
+  {
+   "id": "2.6",
+   "title": "المحتوى الأساسي يظهر لمحرك البحث",
+   "status": "pass",
+   "evidence": "كلمات HTML الخام=13121 (لو الصفحة SPA يبقى محتاج تنفيذ JS)"
+  }
+ ],
+ "top_failing": [
+  {
+   "id": "oq.11",
+   "articles": 17
+  },
+  {
+   "id": "oq.6",
+   "articles": 1
+  }
+ ],
+ "no_failing_item_pages": [
+  "https://ghumood-wa-alghaz.blogspot.com/2026/12/blog-post.html",
+  "https://ghumood-wa-alghaz.blogspot.com/2026/12/55.html",
+  "https://ghumood-wa-alghaz.blogspot.com/2026/12/blog-post_337.html",
+  "https://ghumood-wa-alghaz.blogspot.com/search/label/%D8%A3%D9%84%D8%BA%D8%A7%D8%B2%20%D8%A7%D9%84%D9%83%D9%88%D9%86",
+  "https://ghumood-wa-alghaz.blogspot.com/search/label/%D8%AA%D9%88%D9%86%D8%BA%D9%88%D8%B3%D9%83%D8%A7",
+  "https://ghumood-wa-alghaz.blogspot.com/2026/12/blog-post_926.html",
+  "https://ghumood-wa-alghaz.blogspot.com/search/label/%D8%B4%D9%81%D8%B1%D8%A7%D8%AA%20%D9%88%D9%85%D8%AE%D8%B7%D9%88%D8%B7%D8%A7%D8%AA",
+  "https://ghumood-wa-alghaz.blogspot.com/search/label/%D9%81%D9%88%D9%8A%D9%86%D9%8A%D8%AA%D8%B4",
+  "https://ghumood-wa-alghaz.blogspot.com/2026/12/blog-post_821.html",
+  "https://ghumood-wa-alghaz.blogspot.com/2026/12/blog-post_02.html"
+ ],
+ "no_failing_item_total": 10
+}

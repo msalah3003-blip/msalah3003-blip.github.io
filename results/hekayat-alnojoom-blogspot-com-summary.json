@@ -1,0 +1,111 @@
+{
+ "url": "https://hekayat-alnojoom.blogspot.com",
+ "checked_at": "2026-12-14T17:45:19+0000",
+ "checker_version": "1.9.3",
+ "pages_checked": 22,
+ "pages_discovered": 23,
+ "crawl": {
+  "found": 13,
+  "cut": false,
+  "seconds": 19.5,
+  "budget_s": 90,
+  "depth": 3
+ },
+ "gate": {
+  "articles": {
+   "pages": 21,
+   "eligible": 3,
+   "pct": 14.3
+  },
+  "index_pages": {
+   "pages": 0,
+   "eligible": 0,
+   "pct": null
+  },
+  "service_pages": 1,
+  "eligible_pages": 3,
+  "blocked_pages": 0
+ },
+ "overqualified": {
+  "pages": 22,
+  "pages_all12": 3,
+  "pct": 13.6,
+  "pages_all12_confirmed": 3,
+  "pages_all12_any_operator": 3,
+  "pct_any_operator": 13.6,
+  "note": "all12 = صفر بنود فاشلة بين البنود المقيسة؛ confirmed = ومفيش بند غير مقيس كمان."
+ },
+ "site_items": [
+  {
+   "id": "1.1",
+   "title": "الموقع يعمل دون أخطاء",
+   "status": "pass",
+   "evidence": "الرئيسية 200 · الصفحات [200, 200, 200, 200, 200, 200, 200, 200, 200, 200, 200, 200, 200, 200, 200, 200, 200, 200, 200, 200, 200, 200]"
+  },
+  {
+   "id": "1.2",
+   "title": "HTTPS وشهادة SSL سليمة",
+   "status": "pass",
+   "evidence": "https status=200 error=none"
+  },
+  {
+   "id": "1.4",
+   "title": "روابط HTTP تحول إلى HTTPS",
+   "status": "pass",
+   "evidence": "http -> 200 https://hekayat-alnojoom.blogspot.com/"
+  },
+  {
+   "id": "1.7",
+   "title": "الصفحات المهمة تعيد 200",
+   "status": "pass",
+   "evidence": "الرئيسية 200 · الصفحات [200, 200, 200, 200, 200, 200, 200, 200, 200, 200, 200, 200, 200, 200, 200, 200, 200, 200, 200, 200, 200, 200] · sitemap ok"
+  },
+  {
+   "id": "1.8",
+   "title": "لا صفحات أساسية تتطلب تسجيل دخول",
+   "status": "pass",
+   "evidence": "401/403=[]"
+  },
+  {
+   "id": "2.2",
+   "title": "Robots.txt لا يمنع الصفحات المهمة",
+   "status": "pass",
+   "evidence": "Disallow=['Disallow: /search']"
+  },
+  {
+   "id": "2.4",
+   "title": "لا يوجد X-Robots-Tag مانع",
+   "status": "pass",
+   "evidence": "X-Robots-Tag noindex=0"
+  },
+  {
+   "id": "2.5",
+   "title": "Googlebot يصل إلى المحتوى الأساسي",
+   "status": "pass",
+   "evidence": "Googlebot status=200 bytes=128903 من 128903"
+  },
+  {
+   "id": "2.6",
+   "title": "المحتوى الأساسي يظهر لمحرك البحث",
+   "status": "pass",
+   "evidence": "كلمات HTML الخام=13176 (لو الصفحة SPA يبقى محتاج تنفيذ JS)"
+  }
+ ],
+ "top_failing": [
+  {
+   "id": "oq.11",
+   "articles": 17
+  },
+  {
+   "id": "oq.5b",
+   "articles": 6
+  }
+ ],
+ "no_failing_item_pages": [
+  "https://hekayat-alnojoom.blogspot.com/2026/12/blog-post_10.html",
+  "https://hekayat-alnojoom.blogspot.com/2026/12/52.html",
+  "https://hekayat-alnojoom.blogspot.com/2026/12/blog-post_219.html",
+  "https://hekayat-alnojoom.blogspot.com/search/label/%D8%A7%D9%84%D9%81%D9%84%D9%83"
+ ],
+ "no_failing_item_total": 4
+}

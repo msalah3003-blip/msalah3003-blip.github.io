@@ -57,8 +57,9 @@ footer{color:var(--muted);font-size:12px;padding:24px 0 40px}
   <div id="notice"></div>
   <div id="view-sites">
     <div class="cards" id="cards"></div>
+    <div id="bytype"></div>
     <input type="search" id="q" placeholder="ابحث في المواقع أو الصفحات…">
-    <table><thead><tr><th>الموقع</th><th>مقالات مؤهلة / إجمالي</th><th>فهرس مؤهل / إجمالي</th><th>خدمية</th><th>overqualified</th><th>جاهزية جوجل</th></tr></thead><tbody id="rows"></tbody></table>
+    <table><thead><tr><th>الموقع</th><th>مقالات مؤهلة / إجمالي</th><th>فهرس مؤهل / إجمالي</th><th>خدمية</th><th>overqualified (مقالات بس)</th><th>جاهزية جوجل</th></tr></thead><tbody id="rows"></tbody></table>
     <div id="detail"></div>
   </div>
   <div id="view-spec" class="hide"><div id="spec"></div></div>
@@ -71,6 +72,15 @@ const el=(s)=>document.querySelector(s);
 const st=s=>s==='pass'?'<span class="pill p-ok">ناجح</span>':s==='fail'?'<span class="pill p-bad">فاشل</span>':s==='na'?'<span class="pill p-na">لا ينطبق</span>':'<span class="pill p-nm">غير مقيس</span>';
 const thr=(it)=>it.threshold_ref&&SPEC.thresholds[it.threshold_ref]!==undefined?SPEC.thresholds[it.threshold_ref]:null;
 function fmtPct(v){return v===null||v===undefined?'—':(Math.round(v*10)/10)+'%'}
+function byTypeTable(list){
+  const T={};
+  list.forEach(bt=>{for(const t in (bt||{})){const b=bt[t],o=T[t]||(T[t]={pages:0,pass:0,fail:0,not_measured:0,unclassified:0,type_conflicts:0});for(const k in o)o[k]+=(b[k]||0)}});
+  const lab=(SPEC.page_types&&SPEC.page_types.types)||{};
+  const rows=Object.keys(T).map(t=>{const o=T[t];const ex=['service','redirect','unknown'].includes(t);
+    return `<tr><td>${(lab[t]||{}).label||t} <span class="hint">(${t})</span></td><td>${o.pages}</td><td>${ex?'—':o.pass}</td><td>${ex?'—':o.fail}</td><td>${ex?'—':o.not_measured}</td><td>${o.unclassified||0}</td><td>${o.type_conflicts||0}</td></tr>`}).join('');
+  if(!rows)return '<div class="hint">مفيش تقسيم بالنوع في النتيجة دي (نسخة checker أقدم من 1.10.0).</div>';
+  return `<table><thead><tr><th>النوع</th><th>صفحات</th><th>pass</th><th>fail</th><th>not_measured</th><th>غير مصنّفة</th><th>تعارض نوع</th></tr></thead><tbody>${rows}</tbody></table><div class="hint">not_measured مش pass: الرقم ناقص لحد المراجعة، ومتجمّعش مع pass.</div>`;
+}
 function renderCards(){
   const sites=RES.sites.filter(s=>!s.blocked);
   const num=v=>(v===null||v===undefined)?0:v;
@@ -88,6 +98,7 @@ function renderCards(){
     ['خدمية (خارج السايت ماب)',svc],
     ['محجوبة عن الفاحص',RES.sites.length-sites.length]
   ].map(([k,v])=>`<div class="card"><div class="k">${k}</div><div class="v">${v}</div></div>`).join('');
+  el('#bytype').innerHTML='<h4>بالنوع (كل المواقع)</h4>'+byTypeTable(sites.map(s=>s.by_type));
 }
 function band(s){return s.blocked?'<span class="pill p-nm">غير مقيس</span>':`<span class="pill ${s.google.pct>=80?'p-ok':s.google.pct>=60?'p-nm':'p-bad'}">${s.google.band.label}</span>`}
 function renderRows(){
@@ -128,8 +139,9 @@ async function show(i){
       <div class="card"><div class="k">مقالات مؤهلة</div><div class="v">${a.eligible||0} / ${a.pages||0}</div></div>
       <div class="card"><div class="k">صفحات الفهرس</div><div class="v">${x.eligible||0} / ${x.pages||0}</div></div>
       <div class="card"><div class="k">خدمية (خارج السايت ماب بالنوع)</div><div class="v">${s.service_pages||0}</div></div>
-      <div class="card"><div class="k">overqualified</div><div class="v">${pc(s.overqualified_pct)}</div></div>
+      <div class="card"><div class="k">overqualified (مقالات بس)</div><div class="v">${pc(s.overqualified_pct)}</div></div>
     </div>
+    <h4>بالنوع</h4>${byTypeTable([s.by_type])}
     <h4>أول 3 بنود فاشلة وإصلاحها</h4>${failsHtml}
     <h4>الصفحات (${(full.pages||[]).length})</h4>${pages||'<div class="hint">مفيش صفحات في الملف.</div>'}
   </div>`;

@@ -1,0 +1,55 @@
+name: oq fix ashum
+
+# Applies the article specs in data/oq2/inbox, one page per commit, and keeps
+# its own ledger (data/oq2/applied-ashum.txt) so this line never writes to the
+# other line's bookkeeping. Idempotent: every inserted block carries
+# data-oq="<batch>" and a file that already has it is skipped.
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "data/oq2/inbox/**.json"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  actions: write
+
+concurrency:
+  group: oq-fix-ashum
+  cancel-in-progress: false
+
+jobs:
+  apply:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Apply one page per commit
+        run: |
+          set -e
+          git config user.name "oq fix ashum"
+          git config user.email "oq@users.noreply.github.com"
+          for f in $(ls data/oq2/inbox/*.json | sort); do
+            python3 .github/patches/oq_apply2.py "$f" || { echo "::warning::spec $f failed"; continue; }
+            if [ -z "$(git status --porcelain)" ]; then echo "nothing changed for $f"; continue; fi
+            git add -A
+            git commit -m "articles: $(basename "$f" .json) - standards fixes"
+            pushed=0
+            for i in 1 2 3 4; do
+              git pull --rebase --autostash origin main >/dev/null 2>&1 || true
+              if git push origin main; then pushed=1; break; fi
+              sleep 6
+            done
+            [ "$pushed" = "1" ] || { echo "::error::push failed for $f"; exit 1; }
+          done
+      - name: Deploy the site
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh workflow run pages.yml --ref main || echo "::warning::could not request a deploy; the next push will publish this commit"

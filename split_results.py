@@ -8,19 +8,46 @@ def slug_of(url):
     s = re.sub(r"[^a-zA-Z0-9]+", "-", s).strip("-").lower()
     return s or "root"
 
+def write_summary(outdir, slug, s):
+    """ملخص صغير مقروء لكل موقع: بنود الموقع كلها + أكتر بنود بتفشل + صفحات overqualified.
+    السبب: ملف الموقع الكامل بيعدّي 1 ميجا فالـAPI بيرفضه."""
+    from collections import Counter
+    g = s.get("gate", {}) or {}
+    rows = [r for r in s.get("pages", []) if r.get("type") == "article"]
+    fails = Counter(x["id"] for r in rows for x in r.get("reasons", []) if x.get("status") == "fail")
+    oq = [r["url"] for r in rows
+          if not [x for x in r.get("reasons", []) if x.get("status") == "fail"]]
+    out = {
+        "url": s.get("url"), "checked_at": s.get("checked_at"), "measured_at": s.get("checked_at"), "checker_version": s.get("checker_version"), "confirmed_unchanged_at": s.get("confirmed_unchanged_at"), "unchanged_runs": s.get("unchanged_runs"),
+        "pages_checked": s.get("pages_checked"), "pages_discovered": s.get("pages_discovered"),
+        "crawl": s.get("crawl", {}),
+        "gate": {"articles": g.get("articles"), "index_pages": g.get("index_pages"),
+                 "by_type": g.get("by_type"), "service_pages": g.get("service_pages"),
+                 "blocked_pages": g.get("blocked_pages")},
+        "overqualified": s.get("overqualified", {}),
+        "site_items": [{"id": it["id"], "title": it["title"], "status": it["status"], "evidence": it["evidence"]}
+                       for it in s.get("items", []) if it["id"] in
+                       ("1.1", "1.2", "1.4", "1.7", "1.8", "2.2", "2.4", "2.5", "2.6")],
+        "top_failing": [{"id": k, "articles": v} for k, v in fails.most_common(12)],
+        "no_failing_item_pages": oq[:150],
+        "no_failing_item_total": len(oq), "no_failing_item_scope": "مقالات بس",
+    }
+    with open(os.path.join(outdir, slug + "-summary.json"), "w", encoding="utf-8") as f:
+        json.dump(out, f, ensure_ascii=False, indent=1)
+
 def entry_of(slug, s):
     g = s.get("gate", {}) or {}
     return {
         "slug": slug, "url": s.get("url"), "platform": s.get("platform"),
         "blocked": bool(s.get("blocked")), "blocked_reason": s.get("blocked_reason", ""),
-        "checked_at": s.get("checked_at"),
+        "checked_at": s.get("checked_at"), "checker_version": s.get("checker_version"),
         "pages_discovered": s.get("pages_discovered"), "pages_checked": s.get("pages_checked"),
         "crawl": s.get("crawl", {}),
         "google_pct": (s.get("google") or {}).get("pct"),
         "band": ((s.get("google") or {}).get("band") or {}).get("label"),
         "overqualified_pct": (s.get("overqualified") or {}).get("pct"),
         "articles": g.get("articles"), "index_pages": g.get("index_pages"),
-        "service_pages": g.get("service_pages"), "eligible_pages": g.get("eligible_pages"),
+        "by_type": g.get("by_type"), "service_pages": g.get("service_pages"),
         "not_yet_article": (g.get("not_yet_article") or {}).get("count"),
         "file": "results/%s.json" % slug,
     }
@@ -29,7 +56,7 @@ def reindex(outdir):
     """يعيد بناء index.json من ملفات المواقع بعد مرحلة --cross-titles (من غير ما يمس ملفات المواقع)."""
     sites, spec_v, gen = [], None, None
     for f in sorted(os.listdir(outdir)):
-        if not f.endswith(".json") or f == "index.json":
+        if not f.endswith(".json") or f == "index.json" or f.endswith("-summary.json"):
             continue
         try:
             s = json.load(open(os.path.join(outdir, f), encoding="utf-8"))
@@ -59,18 +86,19 @@ def main():
         slug = slug_of(s["url"])
         with open(os.path.join(outdir, slug + ".json"), "w", encoding="utf-8") as f:
             json.dump(s, f, ensure_ascii=False, separators=(",", ":"))
+        write_summary(outdir, slug, s)
         g = s.get("gate", {}) or {}
         index["sites"].append({
             "slug": slug, "url": s.get("url"), "platform": s.get("platform"),
             "blocked": bool(s.get("blocked")), "blocked_reason": s.get("blocked_reason", ""),
-            "checked_at": s.get("checked_at"),
+            "checked_at": s.get("checked_at"), "checker_version": s.get("checker_version"),
             "pages_discovered": s.get("pages_discovered"), "pages_checked": s.get("pages_checked"),
             "crawl": s.get("crawl", {}),
             "google_pct": (s.get("google") or {}).get("pct"),
             "band": ((s.get("google") or {}).get("band") or {}).get("label"),
             "overqualified_pct": (s.get("overqualified") or {}).get("pct"),
             "articles": g.get("articles"), "index_pages": g.get("index_pages"),
-            "service_pages": g.get("service_pages"), "eligible_pages": g.get("eligible_pages"),
+            "by_type": g.get("by_type"), "service_pages": g.get("service_pages"),
             "not_yet_article": (g.get("not_yet_article") or {}).get("count"),
             "file": "results/%s.json" % slug,
         })

@@ -1160,7 +1160,7 @@
  ],
  "page_types": {
   "purpose": "المعيار الصح يتطبّق على نوعه: المقال بمعيار المقال، الفهرس بمعيار الفهرس، الخدمية تخرج من السايت ماب بالنوع مش بالفشل.",
-  "detect_rule": "قاعدة عامة واحدة على أي موقع (مفيش exclude_patterns): خدمية لو المسار فيه privacy|disclaimer|terms|contact|about|404|login|search|redirect أو (كلمات<150 وروابط<8) · فهرس لو المسار / أو ينتهي index.html أو (روابط داخلية≥10 وكلمات<400) أو archive|category|tag|label · غير كده مقال. · تحويل (redirect) لو الصفحة فيها meta refresh أو canonical على صفحة تانية · خطأ (service) لو المسار 404/not-found/error.",
+  "detect_rule": "قاعدة عامة واحدة على أي موقع (مفيش exclude_patterns): خدمية لو المسار فيه privacy|disclaimer|terms|contact|about|404|login|search|redirect أو (كلمات<150 وروابط<8) · فهرس لو المسار / أو ينتهي index.html أو (روابط داخلية≥10 وكلمات<400) أو archive|category|tag|label · غير كده مقال. · تحويل (redirect) لو الصفحة فيها meta refresh أو canonical على صفحة تانية · خطأ (service) لو المسار 404/not-found/error. · الإعلان: <meta name=page-type> يغلب التخمين. سياسة (policy) لو المسار فيه privacy|disclaimer|terms|disclosure|affiliate. · الإفصاح (disclosure|affiliate) = policy بتغطية كاملة؛ privacy|terms|disclaimer|about = info (تقني بس). بلوجر: قواعد url_rules.",
   "types": {
    "article": {
     "label": "مقال",
@@ -1209,6 +1209,91 @@
     "criteria": [],
     "sitemap": "exclude_by_type",
     "note": "صفحة بتحوّل لمكان تاني (meta refresh أو canonical مختلف). مش مقال ومش فاشلة: مستبعدة بالنوع، خارج مقام المقالات وخارج قايمة الفاشلة."
+   },
+   "category": {
+    "label": "فئة",
+    "criteria": [
+     "pt.status",
+     "pt.canonical",
+     "pt.title",
+     "pt.desc",
+     "pt.hreflang",
+     "oq.6",
+     "oq.12",
+     "pt.cat_intro",
+     "pt.cat_items_described",
+     "pt.cat_quality"
+    ],
+    "sitemap": "include_if_pass",
+    "note": "مقدمة بتشرح القسم وكل عنصر له وصف واللينكات صح. مفيش حد كلمات. pass/fail على الوجود، والجودة not_measured (مراجعة بشرية)."
+   },
+   "hub": {
+    "label": "جذر قسم",
+    "criteria": [
+     "pt.status",
+     "pt.canonical",
+     "pt.title",
+     "pt.desc",
+     "pt.hreflang",
+     "oq.6",
+     "oq.12",
+     "pt.cat_intro",
+     "pt.cat_items_described",
+     "pt.cat_quality"
+    ],
+    "sitemap": "include_if_pass",
+    "note": "زي الفئة. مفيش حد كلمات. pass/fail على الوجود، والجودة not_measured (مراجعة بشرية)."
+   },
+   "policy": {
+    "label": "سياسة/إفصاح",
+    "criteria": [
+     "pt.status",
+     "pt.canonical",
+     "pt.title",
+     "pt.desc",
+     "pt.hreflang",
+     "oq.6",
+     "oq.12",
+     "pt.pol_author",
+     "pt.pol_prices",
+     "pt.pol_selection",
+     "pt.pol_commission",
+     "pt.pol_verify",
+     "pt.pol_updated",
+     "pt.pol_quality"
+    ],
+    "sitemap": "include_if_pass",
+    "note": "تغطية إلزامية للنقاط الست، على صفحات الإفصاح (disclosure/affiliate) أو المعلنة policy بالـmeta. مفيش حد كلمات. pass/fail على الوجود، والجودة not_measured (مراجعة بشرية)."
+   },
+   "product": {
+    "label": "منتج",
+    "criteria": [
+     "oq.2",
+     "oq.3",
+     "oq.4",
+     "oq.6",
+     "oq.7",
+     "oq.8",
+     "oq.9",
+     "oq.10",
+     "oq.11",
+     "oq.12"
+    ],
+    "sitemap": "include_if_pass",
+    "note": "زي المقال من غير oq.1 (1200 كلمة) وoq.5 (جملة الحساب): الاتنين مشالين من المقام خالص (مش not_measured). باقي البنود pass/fail عادي، وصفحة منتج كويسة تقدر تبقى pass. (قرار Main 21:47)"
+   },
+   "info": {
+    "label": "صفحة معلومات",
+    "criteria": [
+     "pt.status",
+     "pt.canonical",
+     "pt.title",
+     "pt.desc",
+     "pt.hreflang",
+     "oq.6"
+    ],
+    "sitemap": "include_if_pass",
+    "note": "privacy/terms/disclaimer/about: بتتقاس تقنيًا بس (200، canonical، عنوان، وصف، روابط)، من غير تغطية ولا حد كلمات. (قرار Main 21:47)"
    }
   },
   "noindex_rule": {
@@ -1220,7 +1305,138 @@
   "thresholds_extra": {
    "min_index_links": 10,
    "min_index_words": 150,
-   "min_title_len": 10
+   "min_title_len": 10,
+   "min_intro_words": 60,
+   "min_item_desc_words": 8
+  },
+  "declaration": {
+   "meta": "<meta name=\"page-type\" content=\"article|category|policy|hub|product\">",
+   "absent": "من غير إعلان: التصنيف بالتخمين القديم، والصفحة اللي تطلع مقال بتتعلّم unclassified وتتقاس كمقال.",
+   "conflict": "لو معلن category/hub/policy والصفحة 1200+ كلمة وأقل من 10 روابط داخلية: تحذير page.type_conflict في النتيجة (مش فشل)."
+  },
+  "policy_coverage": [
+   {
+    "id": "author",
+    "title": "مين بيكتب",
+    "keywords": [
+     "من نحن",
+     "من يكتب",
+     "فريق التحرير",
+     "كاتب",
+     "who writes",
+     "who we are",
+     "our team",
+     "author",
+     "about the team"
+    ]
+   },
+   {
+    "id": "prices",
+    "title": "إزاي تُقرأ الأسعار ومن إمتى",
+    "keywords": [
+     "الاسعار",
+     "سعر",
+     "prices",
+     "pricing",
+     "price"
+    ]
+   },
+   {
+    "id": "selection",
+    "title": "إزاي تُختار المنتجات",
+    "keywords": [
+     "نختار",
+     "اختيار المنتجات",
+     "معايير الاختيار",
+     "how we choose",
+     "how we select",
+     "selection"
+    ]
+   },
+   {
+    "id": "commission",
+    "title": "تأثير العمولة",
+    "keywords": [
+     "عمولة",
+     "العمولات",
+     "commission",
+     "affiliate"
+    ]
+   },
+   {
+    "id": "verify",
+    "title": "إزاي يتحقق القارئ بنفسه",
+    "keywords": [
+     "تتحقق بنفسك",
+     "تحقق بنفسك",
+     "verify yourself",
+     "check yourself",
+     "verify it yourself",
+     "تاكد بنفسك"
+    ]
+   },
+   {
+    "id": "updated",
+    "title": "تاريخ آخر تحديث",
+    "keywords": [
+     "اخر تحديث",
+     "تم التحديث",
+     "last updated",
+     "updated on",
+     "updated:"
+    ]
+   }
+  ],
+  "criteria_titles": {
+   "pt.cat_intro": "مقدمة بتشرح القسم (حد أدنى كلمات المقدمة)",
+   "pt.cat_items_described": "كل عنصر له وصف (تقريبي: نص كافي لكل رابط)",
+   "pt.cat_quality": "جودة شرح المقدمة والأوصاف (مراجعة بشرية)",
+   "pt.pol_quality": "جودة تغطية السياسة (مراجعة بشرية)",
+   "pt.pol_author": "تغطية: مين بيكتب",
+   "pt.pol_prices": "تغطية: إزاي تُقرأ الأسعار ومن إمتى",
+   "pt.pol_selection": "تغطية: إزاي تُختار المنتجات",
+   "pt.pol_commission": "تغطية: تأثير العمولة",
+   "pt.pol_verify": "تغطية: إزاي يتحقق القارئ بنفسه",
+   "pt.pol_updated": "تغطية: تاريخ آخر تحديث"
+  },
+  "policy_coverage_langs": [
+   "ar",
+   "en"
+  ],
+  "url_rules": {
+   "note": "قواعد تصنيف من الـURL لبلوجر بس (النطاقات blogspot). الـmeta المعلن بيغلبها. معمولة عشان منلمسش قوالب بلوجر.",
+   "blogger": [
+    {
+     "pattern": "^/\\d{4}/\\d{2}/[^/]+\\.html$",
+     "type": "article"
+    },
+    {
+     "pattern": "^/p/[^/]+\\.html$",
+     "type": "hub",
+     "by_name": [
+      {
+       "name": "disclosure|affiliate",
+       "type": "policy"
+      },
+      {
+       "name": "privacy|terms|disclaimer|about",
+       "type": "info"
+      }
+     ]
+    },
+    {
+     "pattern": "^/search(/label/.*)?/?$",
+     "type": "category"
+    },
+    {
+     "pattern": "^/\\d{4}(/\\d{2})?/?$",
+     "type": "category"
+    },
+    {
+     "pattern": "^/?$",
+     "type": "hub"
+    }
+   ]
   }
  },
  "change_control": {
@@ -1278,11 +1494,43 @@
    },
    {
     "at": "2026-12-14T13:07+02:00",
-    "commit": "rerun-1.9.3",
+    "commit": "incremental-run",
     "by": "task agent (standards system)",
     "what": "نوع صفحة جديد redirect (meta refresh أو canonical على صفحة تانية) + مسارات 404 تتسجل service · بنود 6.1-6.4 بقت تقيس الوجود والربط من الرئيسية مش slug إنجليزي · calc_any/calc_legacy بأرقام لاتينية بس + سبب فشل calc_nonlatin · ar_norm للتطبيع العربي · request_delay 1.5 على blogspot و0.3 لغيره، threads=2، external_check_cap=40، crawl_budget_s=90",
     "why": "صفحات تحويل كانت بتتحسب مقالات فاشلة فالخطوط كانت هتكتب محتوى في صفحات تحويل · بنود 6.x كانت بتطلب slug إنجليزي على مدونات عربية · البحث العربي حساس للشدّة · 429 على بلوجر كان بيخلي أرقام كاذبة",
     "impact": "صفحات التحويل خرجت من مقام المقالات ومن قايمة الفاشلة · بنود 6.x بقت تعكس الواقع · الأرقام القديمة اتغيرت"
+   },
+   {
+    "at": "2026-12-14T20:13+02:00",
+    "commit": "pending",
+    "by": "task agent (standards system)",
+    "what": "سطر changelog فقط لبدء إعادة قياس كاملة. مفيش أي تغيير في البنود أو الحدود. check.py بقى 1.9.4 (429 = غير مقيس في 1.1/1.4/1.7) والـworkflow بيمسح الكاش قبل كل موقع.",
+    "why": "الكاش كان بيتعاد استخدامه بين التشغيلات (actions/cache restore-keys) فأرقام التشغيلات السابقة ممكن تكون على صفحات قديمة.",
+    "impact": "كل الأرقام السابقة (112/394، 101/311، وغيرها) ملغية وبتتحسب من جديد. موافقة Main 20:12."
+   },
+   {
+    "at": "2026-12-14T21:50+02:00",
+    "commit": "pending",
+    "by": "task agent (standards system)",
+    "what": "أنواع صفحات جديدة: category/hub/policy/product بمعيار لكل نوع، وإعلان <meta name=page-type>، وتحذير تعارض النوع. النتيجة بتتقسم بالنوع (pass/fail/not_measured منفصلين). check.py 1.10.0. + oq.6 وoq.12 بقوا بيتقاسوا فعلًا على صفحات الفهرس بعد ما كانوا غير مقيسين. + thresholds_extra كانت متقروءة من مكان غلط فكانت القيم الافتراضية بتتطبق؛ اتصلّحت. + تغطية policy بتتقاس بالكلمات المفتاحية عربي/إنجليزي بس؛ صفحة بلغة تانية = not_measured مش fail (policy_coverage_langs).",
+    "why": "طلب Main (موافقة 21:33): صفحات الفئة والإفصاح كانت بتتقاس بحد 1200 كلمة.",
+    "impact": "أرقام الفهرس ممكن تتغير. صفحة سياسة معلنة بتتقاس بالتغطية بدل الاستبعاد. الأرقام قبل 1.10.0 مش قابلة للمقارنة المباشرة. أثر على الأرقام القديمة: (1) oq.6 وoq.12 على صفحات الفهرس كانوا غير مقيسين فبتتغير أرقام الفهرس. (2) thresholds_extra (min_title_len=10، min_index_words=150، min_index_links=10) كانت بتتقرأ من مكان غلط فكانت القيم الافتراضية في الكود بتتطبق؛ دلوقتي بتتقرأ من standards.json. أي رقم قيل لمحمد قبل 1.10.0 اتقاس بقواعد مختلفة. (3) product: oq.1 مستبعد وoq.5 not_measured."
+   },
+   {
+    "at": "2026-12-14T22:05+02:00",
+    "commit": "pending",
+    "by": "task agent (standards system)",
+    "what": "تصحيحات Main 21:47: (1) التغطية الست لصفحات disclosure/affiliate بس، وprivacy/terms/disclaimer/about نوع جديد info بيتقاس تقنيًا بس. (2) product: oq.1 وoq.5 مشالين من المقام خالص بدل not_measured. (3) قواعد URL لبلوجر (url_rules.blogger) بدل meta في القوالب؛ الـmeta بيغلب. check.py 1.10.1.",
+    "why": "قرار Main: صفحة منتج لازم تقدر تعدّي، وprivacy مش المفروض تغطي العمولة، وتعديل 19 قالب بلوجر مخاطرة.",
+    "impact": "صفحات privacy/terms اللي كانت policy fail بتتحول لـinfo. صفحات بلوجر بتتصنّف من الـURL فبتتحرك من article/index heuristic لأنواعها: الرئيسية hub، الأرشيف/label category، /p/ صفحات hub أو info أو policy. أرقام 1.10.0 وقبلها مش قابلة للمقارنة."
+   },
+   {
+    "at": "2026-12-14T22:15+02:00",
+    "commit": "pending",
+    "by": "task agent (standards system)",
+    "what": "قرار Main 21:49: مفيش رقم مدمج في أي مكان. اتشال eligible_pages وeligible_pct من النتيجة والـsummary، وoverqualified بقى على المقالات بس، والنتيجة مفصولة بالنوع (gate.by_type: مقالات · فئات · هاب · سياسات · منتجات · معلومات). policy وhub بيتقاسوا لكن مش في نسبة المقالات. check.py 1.10.2.",
+    "why": "أي رقم مدمج بيتحرك بمجرد ما التصنيف يتغير من غير تحسين حقيقي.",
+    "impact": "overqualified_pct كان على كل الصفحات وبقى على المقالات بس: القيم القديمة مش قابلة للمقارنة. الحقول eligible_pages/eligible_pct اتشالت: أي مستهلك قديم ليهم لازم يقرا by_type."
    }
   ]
  },
