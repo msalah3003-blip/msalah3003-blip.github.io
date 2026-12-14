@@ -43,6 +43,7 @@ jobs:
             python3 check.py --url "$u" --pages 0 --out /tmp/one.json || echo "check failed for $u"
             if [ -s /tmp/one.json ]; then
               python3 split_results.py /tmp/one.json results || true
+              python3 split_results.py --reindex results || true
               git add results
               if ! git diff --staged --quiet; then
                 git commit -m "standards: $u" || true
