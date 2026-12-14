@@ -17,7 +17,7 @@ from urllib.request import Request, urlopen
 from urllib.error import HTTPError, URLError
 from html.parser import HTMLParser
 
-CHECKER_VERSION = "1.8.1"  # اطبعها بـ--version وتظهر في كل مخرج؛ لو رقمها قديم عندك يبقى نسختك قديمة
+CHECKER_VERSION = "1.9.0"  # اطبعها بـ--version وتظهر في كل مخرج؛ لو رقمها قديم عندك يبقى نسختك قديمة
 HERE = os.path.dirname(os.path.abspath(__file__))
 SPEC_PATH = os.path.join(HERE, "standards.json")
 UA = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Safari/537.36"
@@ -68,8 +68,9 @@ def norm(u):
 
 _THROTTLE = {"last": 0.0, "lock": __import__("threading").Lock()}
 
-def _throttle():
-    d = float(TH.get("request_delay_s", 1.5))
+def _throttle(url=""):
+    slow = "blogspot." in (url or "") or "blogger.com" in (url or "")
+    d = float(TH.get("request_delay_s", 1.5)) if slow else float(TH.get("request_delay_fast_s", 0.3))
     if d <= 0:
         return
     with _THROTTLE["lock"]:
@@ -106,7 +107,7 @@ def cache_put(u, rec):
 
 def fetch(url, ua=UA, timeout=25, follow=True):
     out = {"url": url, "status": 0, "final_url": url, "headers": {}, "body": "", "chain": [], "error": "", "blocked": False}
-    _throttle()
+    _throttle(url)
     req = Request(url, headers={"User-Agent": ua, "Accept-Language": "ar,en;q=0.8", "Accept": "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8"})
     try:
         r = urlopen(req, timeout=timeout, context=CTX)
@@ -131,7 +132,7 @@ def fetch(url, ua=UA, timeout=25, follow=True):
     if _is_block_page(out["status"], out["body"]):
         for wait in (5, 15):
             time.sleep(wait)
-            _throttle()
+            _throttle(url)
             r2 = _fetch_once(url, ua, timeout)
             out.update(r2)
             if not _is_block_page(out["status"], out["body"]):
@@ -601,6 +602,9 @@ def links_check_soft(urls, cap):
     urls = list(urls)[:cap]
     out = []
     def one(u):
+        _c = cache_get("link:" + u)
+        if _c:
+            return _c
         r = fetch(u, timeout=20)
         st = r["status"]
         soft, note, bot_blocked = False, "", False
@@ -621,9 +625,11 @@ def links_check_soft(urls, cap):
                     note = "نطاق مؤسسي رافض للبوتات: البوت %s · المتصفح 200" % st
                 else:
                     note = "نطاق مؤسسي رافض للبوتات؟ اتأكد مرتين ورجع %s/%s — بيتحسب ميت ومحتاج مراجعة" % (st, r3["status"])
-        return {"url": u, "status": st, "broken": broken, "soft": soft,
-                "unverified": blocked or bot_blocked, "bot_blocked": bot_blocked,
-                "note": note or ("الحجب %s — مش دليل إن الرابط ميت" % st if blocked else "")}
+        rec = {"url": u, "status": st, "broken": broken, "soft": soft,
+               "unverified": blocked or bot_blocked, "bot_blocked": bot_blocked,
+               "note": note or ("الحجب %s — مش دليل إن الرابط ميت" % st if blocked else "")}
+        cache_put("link:" + u, rec)
+        return rec
     with cf.ThreadPoolExecutor(max_workers=int(TH.get("threads", 1))) as ex:
         for r in ex.map(one, urls):
             out.append(r)
