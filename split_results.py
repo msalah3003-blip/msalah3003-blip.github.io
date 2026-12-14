@@ -73,7 +73,26 @@ def reindex(outdir):
     print("أعدت بناء index.json لـ %d موقع في %s/" % (len(sites), outdir))
     return 0
 
+def prune(sites_file, outdir):
+    """بيمسح نتايج المواقع اللي مش في sites.txt (عشان index.json ميعرضش مواقع متوقفة)."""
+    keep = set()
+    for l in open(sites_file, encoding="utf-8"):
+        l = l.strip()
+        if l and not l.startswith("#"):
+            keep.add(slug_of(l))
+    gone = 0
+    for f in sorted(os.listdir(outdir)):
+        if f == "index.json" or not f.endswith(".json"):
+            continue
+        slug = f[:-13] if f.endswith("-summary.json") else f[:-5]
+        if slug not in keep:
+            os.remove(os.path.join(outdir, f)); gone += 1
+    print("prune: مسحت %d ملف لمواقع مش في %s" % (gone, sites_file))
+    return 0
+
 def main():
+    if len(sys.argv) > 3 and sys.argv[1] == "--prune":
+        return prune(sys.argv[2], sys.argv[3])
     if len(sys.argv) > 2 and sys.argv[1] == "--reindex":
         return reindex(sys.argv[2])
     src = sys.argv[1] if len(sys.argv) > 1 else "results.json"
