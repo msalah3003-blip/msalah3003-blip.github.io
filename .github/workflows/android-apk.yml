@@ -1,0 +1,161 @@
+name: android-apk
+
+# 2.11.0 - points 2 and 22 need a build path that lives in the repository.
+#
+# Until now the only recipe was tools/build_apk.sh on a build machine: it needs local.properties (sdk.dir)
+# and the release keystore (KS_FILE/KS_PASS), and neither is in the repository or reachable from CI. So a
+# change to the Android shell could not be proved to compile, let alone produce an APK. This workflow is
+# that path: it builds the DEBUG variant and uploads the APK as an artifact.
+#
+# Why debug: the release APK needs the keystore, which stays on the build machine (android/README.md).
+# The debug build carries applicationIdSuffix ".dev", so it installs BESIDE the installed app instead of
+# replacing it - replacing it would take his vault and his site sessions with it.
+#
+# Two gates are excluded, on purpose and by name: buildAchievements needs app/tools/build_achievements.py,
+# and assertNoPublicData needs assets/appdata/. Neither is in this mirror (they live in the build tree), so
+# a CI build from the mirror is a shell without the app's data: enough to prove the bubble and the site
+# browser, not enough to be the app he uses.
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - 'android/**'
+      - '.github/workflows/android-apk.yml'
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.2'
+
+      - name: Android SDK packages
+        run: |
+          SDK="${ANDROID_HOME:-$ANDROID_SDK_ROOT}"
+          echo "sdk.dir=$SDK" > android/local.properties
+          SDKM="$SDK/cmdline-tools/latest/bin/sdkmanager"
+          if [ ! -x "$SDKM" ]; then SDKM="$(find "$SDK" -name sdkmanager -type f | head -1)"; fi
+          yes | "$SDKM" --licenses > /dev/null 2>&1 || true
+          "$SDKM" "platforms;android-34" "build-tools;34.0.0" > /dev/null
+          echo "sdk=$SDK"
+
+      - name: assembleDebug
+        working-directory: android
+        run: gradle --no-daemon --stacktrace :app:assembleDebug -x buildAchievements -x assertNoPublicData
+
+      - name: What came out
+        run: |
+          ls -l android/app/build/outputs/apk/debug/
+          APK=$(ls android/app/build/outputs/apk/debug/*.apk | head -1)
+          AAPT=$(find "${ANDROID_HOME:-$ANDROID_SDK_ROOT}" -name aapt2 -type f | sort | tail -1)
+          "$AAPT" dump badging "$APK" | head -3 || true
+          "$AAPT" dump permissions "$APK" || true
+          sha256sum "$APK"
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: one-world-dev-apk
+          path: android/app/build/outputs/apk/debug/*.apk
+          if-no-files-found: error
+
+  device:
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/download-artifact@v4
+        with:
+          name: one-world-dev-apk
+          path: apk
+
+      - name: Enable KVM
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules
+          sudo udevadm trigger --name-match=kvm
+
+      - name: Device check
+        uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: 34
+          target: google_apis
+          arch: x86_64
+          force-avd-creation: false
+          disable-animations: true
+          emulator-options: -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim -camera-back none -camera-front none
+          script: |
+            set -e
+            PKG=com.empire.control.dev
+            APK=$(ls apk/*.apk | head -1)
+            echo "installing $APK"
+            adb install -r "$APK"
+            adb shell appops set $PKG SYSTEM_ALERT_WINDOW allow
+            adb shell pm grant $PKG android.permission.POST_NOTIFICATIONS || true
+
+            # 1. the screen that asks for the grant, reporting what it can read
+            adb shell am start -n $PKG/com.empire.control.BubbleSetupActivity
+            sleep 6
+            adb shell screencap -p /sdcard/01-setup.png
+
+            # 2. turn the bubble on: the same call the screen's second button makes
+            adb shell am start -n $PKG/com.empire.control.BubbleSetupActivity --es bubble 1
+            sleep 6
+            adb shell screencap -p /sdcard/02-bubble-in-app.png
+
+            # 3. leave the app. The bubble has to stay on the launcher.
+            adb shell input keyevent KEYCODE_HOME
+            sleep 5
+            adb shell screencap -p /sdcard/03-bubble-home.png
+            echo "--- what is in front ---"
+            adb shell dumpsys activity activities | grep -iE "topResumedActivity|mResumedActivity" | head -3
+            echo "--- windows named empire ---"
+            adb shell dumpsys window windows | grep -i empire | head -6
+
+            # 4. a site inside the app's own browser, with a cookie set on a real server
+            adb shell am start -n $PKG/com.empire.control.MainActivity --es openUrl 'https://httpbingo.org/cookies/set?empiretest=1'
+            sleep 12
+            adb shell screencap -p /sdcard/04-site-in-app.png
+
+            # 5. kill the app, open the same site again: the session has to still be there
+            adb shell am force-stop $PKG
+            sleep 3
+            adb shell am start -n $PKG/com.empire.control.MainActivity --es openUrl 'https://httpbingo.org/cookies'
+            sleep 12
+            adb shell screencap -p /sdcard/05-site-after-restart.png
+
+            mkdir -p ci/bubble-proof
+            for f in 01-setup 02-bubble-in-app 03-bubble-home 04-site-in-app 05-site-after-restart; do
+              adb pull /sdcard/$f.png ci/bubble-proof/$f.png
+            done
+            ls -l ci/bubble-proof
+
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: device-screenshots
+          path: ci/bubble-proof/*.png
+          if-no-files-found: warn
+
+      - name: Publish the screenshots on a side branch
+        if: always()
+        run: |
+          set -e
+          git config user.name "android-apk ci"
+          git config user.email "ci@users.noreply.github.com"
+          git checkout -B ci/bubble-proof
+          git add -f ci/bubble-proof/*.png 2>/dev/null || { echo "no screenshots to publish"; exit 0; }
+          git commit -m "device check: bubble outside the app + site inside the app" || { echo "nothing to commit"; exit 0; }
+          git push -f origin ci/bubble-proof
