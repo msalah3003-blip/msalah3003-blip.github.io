@@ -32,4 +32,5 @@ assert s.count(OLD_H) == 1, 'heading line not found exactly once: %d' % s.count(
 s = s.replace(OLD_H, NEW_H, 1)
 
 io.open(P, 'w', encoding='utf-8').write(s)
-print('patched ok, bytes %d -> %d' % (len(io.open('/tmp/index.orig.html', encoding='utf-8').read()), len(s)))
+print('patched ok, new size %d bytes' % len(s))
+print('REVIEWING present: %d, platState present: %d' % (s.count("const REVIEWING"), s.count('const platState')))
