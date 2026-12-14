@@ -1,0 +1,32 @@
+name: money-merge
+
+# One-off, 14 Dec: merge the money-page branch into main, as the owner asked ("ادمج الفرع كله").
+# The branch carries the money screen change in android/app/src/main/assets/index.html (1.9 MB, so it
+# cannot go through the web editor), the patch scripts that produced it, and the trigger/workflow that
+# apply them. Merging keeps the repo able to reproduce what shipped.
+#
+# Dispatch only, and only after the published feed returns 200 + JSON. This workflow is the merge, so
+# it is the last step and nothing here touches the branch.
+
+on:
+  workflow_dispatch:
+
+jobs:
+  merge:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Merge money-page into main
+        run: |
+          set -e
+          git config user.name "money merge ci"
+          git config user.email "ci@users.noreply.github.com"
+          git checkout main
+          git merge --no-ff origin/money-page -m "money screen: two axes, one source, feed path /empire-app/earnings.json (merge money-page)"
+          git push origin main
+          echo "merged:"; git log --oneline -3
