@@ -1,24 +1,24 @@
 {
  "url": "https://ummundoexplicado.blogspot.com",
- "checked_at": "2026-12-14T21:02:21+0000",
- "measured_at": "2026-12-14T21:02:21+0000",
- "checker_version": "1.10.3",
+ "checked_at": "2026-12-14T23:32:51+0000",
+ "measured_at": "2026-12-14T23:32:51+0000",
+ "checker_version": "1.10.4",
  "confirmed_unchanged_at": null,
  "unchanged_runs": null,
  "pages_checked": 12,
  "pages_discovered": 13,
  "crawl": {
-  "found": 10,
+  "found": 12,
   "cut": false,
-  "seconds": 31.2,
+  "seconds": 18.0,
   "budget_s": 90,
   "depth": 3
  },
  "gate": {
   "articles": {
    "pages": 12,
-   "eligible": 7,
-   "pct": 58.3
+   "eligible": 6,
+   "pct": 50.0
   },
   "index_pages": {
    "pages": 0,
@@ -28,8 +28,8 @@
   "by_type": {
    "article": {
     "pages": 12,
-    "pass": 7,
-    "fail": 5,
+    "pass": 6,
+    "fail": 6,
     "not_measured": 0,
     "unclassified": 0,
     "type_conflicts": 0,
@@ -42,11 +42,11 @@
  "overqualified": {
   "pages": 12,
   "scope": "مقالات بس (type=article)",
-  "pages_all12": 7,
-  "pct": 58.3,
-  "pages_all12_confirmed": 7,
-  "pages_all12_any_operator": 7,
-  "pct_any_operator": 58.3,
+  "pages_all12": 6,
+  "pct": 50.0,
+  "pages_all12_confirmed": 6,
+  "pages_all12_any_operator": 6,
+  "pct_any_operator": 50.0,
   "note": "all12 = صفر بنود فاشلة بين البنود المقيسة؛ confirmed = ومفيش بند غير مقيس كمان."
  },
  "site_items": [
@@ -84,7 +84,7 @@
    "id": "2.2",
    "title": "Robots.txt لا يمنع الصفحات المهمة",
    "status": "pass",
-   "evidence": "Disallow=لا شيء"
+   "evidence": "Disallow=['Disallow: /search']"
   },
   {
    "id": "2.4",
@@ -102,7 +102,7 @@
    "id": "2.6",
    "title": "المحتوى الأساسي يظهر لمحرك البحث",
    "status": "pass",
-   "evidence": "كلمات HTML الخام=10036 (لو الصفحة SPA يبقى محتاج تنفيذ JS)"
+   "evidence": "كلمات HTML الخام=10038 (لو الصفحة SPA يبقى محتاج تنفيذ JS)"
   }
  ],
  "top_failing": [
@@ -113,6 +113,10 @@
   {
    "id": "oq.11",
    "articles": 3
+  },
+  {
+   "id": "oq.6",
+   "articles": 1
   }
  ],
  "no_failing_item_pages": [
@@ -120,10 +124,9 @@
   "https://ummundoexplicado.blogspot.com/2026/12/por-que-areia-da-praia-esquenta-mais.html",
   "https://ummundoexplicado.blogspot.com/2026/12/por-que-chove-em-um-lugar-e-nao-no.html",
   "https://ummundoexplicado.blogspot.com/2026/12/por-que-o-ceu-e-azul.html",
-  "https://ummundoexplicado.blogspot.com/2026/12/por-que-massa-do-pao-cresce-e-fica.html",
   "https://ummundoexplicado.blogspot.com/2026/12/por-que-o-mosquito-da-dengue-aparece.html",
   "https://ummundoexplicado.blogspot.com/2026/12/por-que-o-sertao-do-nordeste-e-semiarido.html"
  ],
- "no_failing_item_total": 7,
+ "no_failing_item_total": 6,
  "no_failing_item_scope": "مقالات بس"
 }
