@@ -194,12 +194,17 @@ jobs:
       group: trends-writes
       cancel-in-progress: false
     # the desk verification job owns the daily cron; this job owns the hourly one and any manual run
-    # a dispatch is a person asking, so it always runs; a push runs only when the gate says the
-    # published feed is old enough to be worth another pass
+    # a dispatch is a person asking, so it always runs; a push or a workflow_run runs only when the
+    # gate says the published feed is old enough to be worth another pass.
+    # 2026-12-14: workflow_run was missing here. The workflow_run trigger woke this line every few
+    # minutes (the publishing and site-registry workflows finish constantly), the gate ran and said
+    # "the build runs", and then this job was skipped because its condition never mentioned
+    # workflow_run. Green runs, nothing built, and the published feed aged past the dispatch limit
+    # while the log looked healthy. The gate already runs for workflow_run, so its answer decides.
     if: >-
       github.event_name == 'workflow_dispatch'
       || github.event_name == 'schedule'
-      || (github.event_name == 'push' && needs.gate.outputs.go == 'true')
+      || ((github.event_name == 'push' || github.event_name == 'workflow_run') && needs.gate.outputs.go == 'true')
     steps:
       - name: Checkout the hub
         uses: actions/checkout@v4
