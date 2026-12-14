@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Leer un mapa topográfico sin dispositivo</title>
-<meta name="description" content="Seis pasos para leer cualquier mapa topográfico: escala, curvas de nivel, cálculo de pendiente, dirección del agua, símbolos y cuadrícula.">
+<meta name="description" content="Cómo leer un mapa topográfico sin dispositivo: escala, intervalo de curvas, pendiente como número, regla de Naismith y dirección del agua.">
 <link rel="canonical" href="https://msalah3003-blip.github.io/es/tarikh-jughrafia/reading-a-topo-map.html">
 <link rel="alternate" hreflang="ar" href="https://msalah3003-blip.github.io/tarikh-jughrafia/reading-a-topo-map.html">
 <link rel="alternate" hreflang="en" href="https://msalah3003-blip.github.io/en/tarikh-jughrafia/reading-a-topo-map.html">
@@ -22,58 +22,65 @@ code{background:#f4f4f4;padding:1px 4px;border-radius:3px;font-size:.92em}
 <body>
 
 <h1>Leer un mapa topográfico sin dispositivo</h1>
-<p><small>Un mapa topográfico es una hoja de decisiones: por dónde caminar, dónde se acumula el agua, qué terreno sostiene una construcción. Seis cosas y podrás leer cualquier hoja.</small></p>
+<p><small>Un mapa topográfico es una hoja de decisiones: por dónde caminar, dónde se acumula el agua, qué terreno aguanta un edificio. Seis cosas y después puedes leer cualquier hoja.</small></p>
 
-<h2>1. La escala: el primer número</h2>
-<p>Una escala <code>1:50.000</code> significa que un centímetro en el papel equivale a 50.000 centímetros en el terreno, es decir, 500 metros. Distancia real = distancia en papel × 500 m.</p>
+<p>Un mapa topográfico convierte una superficie tridimensional en una hoja plana, y todo el truco está en un objeto: la curva de nivel. Una curva de nivel une todos los puntos que están a la misma altitud. <a href="https://pubs.usgs.gov/gip/70039472/lesson-4.pdf">El material didáctico del USGS lo dice sin rodeos: las curvas de nivel unen puntos de igual elevación, y cuanto más juntas aparecen, más empinada es la pendiente</a>. La hoja no es un dibujo de la forma: es un dibujo de la altura.</p>
+
+<h2>1. La escala es el primer número</h2>
+<p>Una escala <code>1:50,000</code> significa que un centímetro en el papel equivale a 50.000 centímetros en el terreno, es decir 500 metros. Distancia real = distancia en papel × 500 m. Nada más en la hoja tiene sentido hasta que conoces la escala: fija la distancia que vas a caminar y la distancia horizontal que usarás en cada cálculo de pendiente.</p>
 <table>
 <tr><th>Escala</th><th>1 cm en papel</th><th>Sirve para</th></tr>
-<tr><td>1:25.000</td><td>250 m</td><td>Detalle de un sitio, senderos, edificios</td></tr>
-<tr><td>1:50.000</td><td>500 m</td><td>Planificar una ruta de un día</td></tr>
-<tr><td>1:100.000</td><td>1 km</td><td>Visión general de una zona amplia</td></tr>
+<tr><td>1:25,000</td><td>250 m</td><td>Detalle de sitio, senderos, edificios</td></tr>
+<tr><td>1:50,000</td><td>500 m</td><td>Planificar una jornada completa</td></tr>
+<tr><td>1:100,000</td><td>1 km</td><td>Visión general de una zona amplia</td></tr>
 </table>
 
-<h2>2. Las curvas de nivel: la forma del terreno</h2>
+<h2>2. Las curvas: la forma del terreno</h2>
+<p>Cada línea une puntos a una altitud, y el intervalo entre líneas vecinas es constante y aparece en la leyenda. <a href="https://www.ordnancesurvey.co.uk/mapzone/assets/doc/map-skills/Relief-and-Contours-en.pdf">Ordnance Survey explica que las curvas de nivel unen puntos de igual altura y nunca se cruzan, y que se dibujan cada 10 metros en un mapa 1:50,000 y cada 5 metros en un 1:25,000</a>. Ese número es lo que convierte las líneas en medida: sabiendo el intervalo, puedes calcular el desnivel entre dos puntos contando las líneas intermedias.</p>
+<p>Algunas líneas se dibujan más gruesas, normalmente cada cinco. Su función es contar rápido sin seguir cada línea. Si una línea gruesa lleva un número, esa es tu referencia: subes y bajas desde ella en pasos fijos.</p>
+
+<h2>3. Leer la forma: cuatro reglas</h2>
 <ul>
-<li><strong>Curvas juntas = pendiente fuerte.</strong> Muy juntas = acantilado.</li>
-<li><strong>Curvas separadas = terreno casi llano.</strong></li>
-<li><strong>Curvas cerradas = cima o depresión.</strong> Los números deciden: si suben hacia dentro es una cima; si bajan, una cuenca.</li>
-<li><strong>Curvas que forman una V en un valle:</strong> la punta de la V apunta hacia arriba, contra la dirección del drenaje.</li>
+<li><strong>Líneas juntas, pendiente fuerte.</strong> Muy juntas, un acantilado. <a href="https://www.ordnancesurvey.co.uk/mapzone/assets/doc/map-skills/Relief-and-Contours-en.pdf">La misma guía lo describe así: cuando las curvas aparecen muy juntas el terreno baja de forma abrupta y sería duro de subir</a>.</li>
+<li><strong>Separación amplia, terreno casi llano.</strong> No significa que no haya altura: significa que cambia despacio.</li>
+<li><strong>Bucles cerrados: cima o depresión.</strong> Los números deciden: si suben hacia dentro es una cima, si bajan es una cubeta. <a href="https://geo.libretexts.org/Bookshelves/Geology/Introduction_to_Historical_Geology_(Johnson_et_al.)/07%3A_Geologic_and_Topographic_Mapping/7.03%3A_Contour_Lines">LibreTexts plantea la misma regla y señala que las curvas de depresión a veces llevan pequeños trazos para distinguirlas</a>.</li>
+<li><strong>Una línea que forma una V en un valle:</strong> la punta de la V apunta hacia arriba, contra la dirección del drenaje. Así se ve un valle antes de verlo.</li>
 </ul>
 
-<h2>3. La pendiente: un porcentaje</h2>
-<p>Pendiente = (desnivel ÷ distancia horizontal) × 100. Ejemplo: 40 metros de desnivel y 2 cm en un mapa 1:50.000, es decir 1.000 metros. Pendiente = 40 ÷ 1.000 = 4%.</p>
-<p>El número no es académico: el 4% se camina con facilidad; el 15% cansa a un coche normal; por encima del 25% el terreno es difícil tanto para construir como para moverse.</p>
+<h2>4. La pendiente: el cálculo que la convierte en número</h2>
+<p>La pendiente no es una sensación, es una razón: desnivel dividido por distancia horizontal. Si subes 100 metros en 500 metros horizontales, nuestro cálculo es <strong>100 ÷ 500 = 0.20</strong>, un 20%. Ese número decide si pasa un vehículo, si hace falta una bomba y si un drenaje correrá.</p>
+<p>El error habitual es dividir por la distancia sobre el terreno, que es mayor que la horizontal, y el resultado sale más pequeño que la realidad. La diferencia crece al aumentar la pendiente y en montaña importa.</p>
 
-<h2>4. Hacia dónde corre el agua</h2>
-<p>El agua corre perpendicular a las curvas de nivel. Dos curvas cercanas y paralelas sin nada entre ellas marcan un cauce; una zona amplia con curvas separadas marca una cuenca. Las líneas azules lo confirman, pero la forma ya lo dice.</p>
+<h2>5. El tiempo no es la distancia</h2>
+<p>La distancia en el papel no es tiempo. <a href="https://www.ordnancesurvey.co.uk/mapzone/assets/doc/map-skills/Relief-and-Contours-en.pdf">La regla de Naismith, tal como la expone la guía de Ordnance Survey, añade un minuto de marcha por cada 10 metros de ascenso</a>. Una ruta de 8 km en una hoja 1:50,000 tarda mucho más con 600 metros de subida. Nuestro cálculo: <strong>600 ÷ 10 = 60</strong>, una hora extra sobre el tiempo en llano, y es un mínimo publicado, no una estimación personal.</p>
+<p>En ingeniería la misma lógica aparece en el coste: subir encarece el transporte y el vertido; bajar fuerte encarece la excavación y la estabilización del terreno. El mapa te da esos números antes de ir a la obra.</p>
 
-<h2>5. Los símbolos: cuatro grupos bastan</h2>
-<ol>
-<li><strong>Vías:</strong> doble línea paralela es pavimentado, línea discontinua es sin pavimentar, línea fina es sendero.</li>
-<li><strong>Edificios:</strong> cuadrados negros son construcciones, y sus agrupaciones muestran asentamientos.</li>
-<li><strong>Cobertura:</strong> puntos o símbolos indican árboles o cultivos; las zonas vacías son terreno desnudo.</li>
-<li><strong>Límites:</strong> líneas discontinuas o punteadas son administrativas, no barreras físicas.</li>
-</ol>
+<h2>6. De dónde salen realmente las líneas</h2>
+<p>Las curvas no se dibujan a mano sobre el terreno. <a href="https://wiki.openstreetmap.org/wiki/Contours">La wiki de OpenStreetMap explica que las curvas se generan a partir de datos digitales de elevación como SRTM y ASTER y luego se convierten en líneas con herramientas como gdal_contour</a>. Dos consecuencias: las líneas son aproximadas según la precisión vertical de los datos, y las modernas son más precisas que levantamientos antiguos hechos con instrumentos simples, pero ninguna sustituye un levantamiento del sitio.</p>
+<p>Antes de fiarte de un mapa para una decisión de obra, pregunta dos cosas: quién lo hizo y con qué datos. <a href="https://en.wikipedia.org/wiki/Topographic_map">La definición de mapa topográfico señala que representa el relieve mediante curvas de nivel y otros medios, y que sus usos van desde planificar rutas hasta situar instalaciones</a>, lo que convierte la precisión en una cuestión práctica.</p>
 
-<h2>6. La cuadrícula: para volver a encontrar un lugar</h2>
-<p>El mapa se divide en una cuadrícula y cada cuadro tiene un nombre. Cualquier punto se escribe como cuadro más distancia dentro de él. Sin la cuadrícula, un mapa es una imagen, no una herramienta.</p>
+<h2>7. El agua: dirección sin verla</h2>
+<p>El agua baja y corre perpendicular a las curvas. Con líneas paralelas, el drenaje va en ángulo recto hacia los números menores. El valle aparece como la V, y la divisoria entre dos valles (un collado) aparece como dos bucles enfrentados con valores parecidos. Eso fija la posición de un pequeño azud o de un desagüe antes de cualquier cálculo hidráulico.</p>
 
-<h2>Ejercicio de media hora</h2>
-<ol>
-<li>Toma una hoja 1:50.000 de una zona que conozcas.</li>
-<li>Marca el punto más alto y el más bajo.</li>
-<li>Elige una ruta entre ellos y calcula la pendiente entre dos puntos.</li>
-<li>Deduce dónde se acumularía el agua tras la lluvia.</li>
-<li>Compara tu lectura con el terreno que conoces.</li>
-</ol>
-<h2>Sitios hermanos</h2>
+<h2>8. La cuadrícula no es decoración</h2>
+<p>Casi todas las hojas llevan una cuadrícula numerada, y el número que lees es una coordenada, no una dirección. Permite convertir cualquier punto de la hoja en un número que puedes decir por teléfono en lugar de describir un árbol. En topografía la cuadrícula es lo que ata la hoja al GPS: el instrumento da una coordenada, tú la conviertes a una cuadrícula, y la diferencia entre ambas es el primer error que puede entrar en el trabajo.</p>
+<p>Las coordenadas se leen este y luego norte desde la esquina suroeste. Si inviertes el orden, el punto se mueve a otro lugar de la misma hoja, un error que sobrevive a la revisión porque produce un número válido en el sitio equivocado.</p>
+
+<h2>9. La leyenda decide qué estás mirando</h2>
+<p>La leyenda dice si un símbolo es un muro, una línea eléctrica, un drenaje, un pozo o un montículo. La misma forma puede significar otra cosa en otra hoja, así que memorizar los símbolos de un mapa y aplicarlos en otro es un error. Abre la leyenda primero, sobre todo con los símbolos pequeños que se parecen.</p>
+
+<h2>10. Un ejemplo calculado</h2>
+<p>Una ruta en una hoja 1:50,000 mide 12 cm y tiene 400 metros de ascenso. Paso a paso:</p>
 <ul>
-<li><a href="https://msalah3003-blip.github.io/es/tarikh-jughrafia/">Historia y geografía</a></li>
-<li><a href="https://msalah3003-blip.github.io/es/thaqafa-ar/">Cine y cultura</a></li>
-<li><a href="https://msalah3003-blip.github.io/es/qisas-ar/">Documentales</a></li>
-<li><a href="https://msalah3003-blip.github.io/en/">All sites and channels</a></li>
+<li>Distancia real: <strong>12 × 500 = 6000 metros</strong>, es decir 6 km.</li>
+<li>Tiempo en terreno casi llano a 4 km/h: <strong>6 ÷ 4 = 1.5 horas</strong>.</li>
+<li>Ascenso según Naismith: <strong>400 ÷ 10 = 40 minutos</strong>.</li>
+<li>Total: <strong>1.5 horas + 40 minutos = 2 horas 10 minutos</strong>, antes de cualquier descanso.</li>
 </ul>
+<p>Todo eso de una sola hoja y sin dispositivo, que es justo el punto: la hoja convierte un dibujo en un horario.</p>
 
+<h2>11. Comprobar tu propia lectura</h2>
+<p>Elige dos puntos, calcula el desnivel con las curvas y luego la pendiente. Si la pendiente sale imposible, has leído mal una línea o usado la escala equivocada. Dos minutos de comprobación evitan la mayoría de los errores antes de moverte. Y cuando un proyecto arranca en el terreno, lo primero que se fija son los <a href="https://msalah3003-blip.github.io/surveying-gis/control-points.html">puntos de control y las coordenadas</a>, porque un error temprano de coordenadas crece en cada paso siguiente.</p>
+<p>Para decisiones de obra, el mapa da la pendiente, mientras que la <a href="https://msalah3003-blip.github.io/geotech-ar/bearing-capacity.html">capacidad portante y el asiento</a> deciden si el terreno aguanta la carga. En redes de drenaje la misma pendiente se convierte en una cifra ejecutable en el <a href="https://msalah3003-blip.github.io/water-drainage/pipe-slopes.html">cálculo de pendientes de tuberías</a>. Y si prefieres leer un mapa como la historia de un lugar, hay un archivo sobre <a href="https://msalah3003-blip.github.io/tarikh-jughrafia/cities-on-water.html">ciudades sobre el agua</a>. Todo esto forma parte de <a href="https://msalah3003-blip.github.io/">One World</a>.</p>
 </body>
 </html>
