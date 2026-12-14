@@ -17,7 +17,7 @@ from urllib.request import Request, urlopen
 from urllib.error import HTTPError, URLError
 from html.parser import HTMLParser
 
-CHECKER_VERSION = "1.10.1"  # اطبعها بـ--version وتظهر في كل مخرج؛ لو رقمها قديم عندك يبقى نسختك قديمة
+CHECKER_VERSION = "1.10.2"  # اطبعها بـ--version وتظهر في كل مخرج؛ لو رقمها قديم عندك يبقى نسختك قديمة
 HERE = os.path.dirname(os.path.abspath(__file__))
 SPEC_PATH = os.path.join(HERE, "standards.json")
 UA = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Safari/537.36"
@@ -1161,7 +1161,7 @@ def check_site(url, pages_n=None, psi=False):
             "blocked_reason": "الفاحص نفسه محجوب من الموقع (HTTP %s) — مفيش قياس، ومينفعش نعتبره فشل في الموقع" % ev["home"]["status"],
             "google": {"pass": 0, "fail": 0, "not_measured": 56, "na": 0, "pct": None, "band": {"key": "not_measured", "label": "غير مقيس"}, "blockers": []},
             "overqualified": {"pages": 0, "pages_all12": 0, "pct": None, "pages_all12_any_operator": 0, "pct_any_operator": None},
-            "gate": {"eligible_pages": 0, "excluded_pages": 0, "eligible_pct": None, "criteria": SPEC["gate"]["criteria"], "blocked": True,
+            "gate": {"criteria": SPEC["gate"]["criteria"], "blocked": True,
                      "articles": {"pages": 0, "eligible": 0, "pct": None}, "index_pages": {"pages": 0, "eligible": 0, "pct": None}, "service_pages": 0},
             "items": [{"id": it["id"], "stage": it["stage"], "title": it["title"], "status": "not measured",
                        "evidence": "الفاحص محجوب (HTTP %s) — إعادة محاولة لاحقًا" % ev["home"]["status"],
@@ -1291,8 +1291,12 @@ def check_site(url, pages_n=None, psi=False):
         items.append({"id": it["id"], "stage": it["stage"], "title": it["title"], "status": st["status"],
                       "evidence": st["evidence"], "blocker": it["blocker"], "fix": fix_of(it["id"], ev["platform"])})
     npages = len(page_rows)
-    oq_pct = round(100.0 * all12 / npages, 1) if npages else 0.0
-    oq_pct_any = round(100.0 * all12_any / npages, 1) if npages else 0.0
+    _arts = [r for r in page_rows if r.get("type") == "article" and r.get("checks") is not None]
+    all12 = sum(1 for r in _arts if not [k for k in r.get("core", []) if r["checks"].get(k) is False])
+    all12_any = sum(1 for r in _arts if not [k for k in r["checks"] if r["checks"][k] is False])
+    confirmed = sum(1 for r in _arts if not [k for k in r.get("core", []) if r["checks"].get(k) is not True])
+    oq_pct = round(100.0 * all12 / len(_arts), 1) if _arts else None
+    oq_pct_any = round(100.0 * all12_any / len(_arts), 1) if _arts else None
     elig = sum(1 for r in page_rows if r["eligible"])
     art_rows = [r for r in page_rows if r.get("type") == "article"]
     idx_rows = [r for r in page_rows if r.get("type") == "index"]
@@ -1304,11 +1308,11 @@ def check_site(url, pages_n=None, psi=False):
         "crawl": ev.get("crawl_meta", {}),
         "google": {"pass": npass, "fail": nfail, "not_measured": nnm, "na": nna, "pct": pct,
                    "band": band_for(pct), "blockers": blockers},
-        "overqualified": {"pages": npages, "pages_all12": all12, "pct": oq_pct,
+        "overqualified": {"pages": len(_arts), "scope": "مقالات بس (type=article)", "pages_all12": all12, "pct": oq_pct,
                           "pages_all12_confirmed": confirmed,
                           "pages_all12_any_operator": all12_any, "pct_any_operator": oq_pct_any,
                           "note": "all12 = صفر بنود فاشلة بين البنود المقيسة؛ confirmed = ومفيش بند غير مقيس كمان."},
-        "gate": {"eligible_pages": elig, "excluded_pages": npages - elig,
+        "gate": {"merged_number": "مفيش رقم مدمج بالقصد: النتيجة مفصولة بالنوع في by_type",
                  "articles": {"pages": len(art_rows), "eligible": sum(1 for r in art_rows if r["eligible"]),
                               "pct": round(100.0 * sum(1 for r in art_rows if r["eligible"]) / len(art_rows), 1) if art_rows else None},
                  "index_pages": {"pages": len(idx_rows), "eligible": sum(1 for r in idx_rows if r["eligible"]),
@@ -1318,7 +1322,6 @@ def check_site(url, pages_n=None, psi=False):
                  "blocked_pages": len([r for r in page_rows if r.get("blocked")]),
                  "not_yet_article": {"count": len(not_yet),
                                      "why": [{"url": r["url"], "reasons": [x["id"] for x in r.get("reasons", [])]} for r in not_yet][:20]},
-                 "eligible_pct": round(100.0 * elig / npages, 1) if npages else 0.0,
                  "criteria": gate_ids, "site_blocker_fails": site_blocker_fails,
                  "warnings_note": SPEC["gate"].get("warnings", "")},
         "items": items, "pages": page_rows,
@@ -1405,9 +1408,9 @@ def cross_titles(dirpath):
                 ck["oq.8"] = nv
                 r.setdefault("oq", {})["oq.8"] = {"pass": nv,
                     "evidence": "نفس العنوان على %d موقع من %d موقع متقاس" % (n, len(res))}
-                is_art = r.get("type") == "article"
+                is_art = r.get("type") in ("article", "product")
                 core = [k for k in ck if k != "oq.5b"] if is_art else list(ck)
-                ids = j["gate"]["criteria"] if is_art else SPEC["page_types"]["types"][r["type"]]["criteria"]
+                ids = j["gate"]["criteria"] if r.get("type") == "article" else SPEC["page_types"]["types"][r["type"]]["criteria"]
                 fails = [k for k in core if ck[k] is False]
                 un = [k for k in core if ck[k] is None]
                 keep = [x for x in r.get("reasons", []) if x["id"] not in ids]
@@ -1423,9 +1426,10 @@ def cross_titles(dirpath):
                 r["passed_oq"] = sum(1 for k in core if ck[k] is True)
                 r["passed_oq_any"] = sum(1 for k in ck if ck[k] is True)
                 r["eligible"] = not keep
-                all12 += 0 if fails else 1
-                all12a += 0 if [k for k in ck if ck[k] is False] else 1
-                conf += 1 if (not fails and not un) else 0
+                if r.get("type") == "article":
+                    all12 += 0 if fails else 1
+                    all12a += 0 if [k for k in ck if ck[k] is False] else 1
+                    conf += 1 if (not fails and not un) else 0
             if r.get("eligible"):
                 elig += 1
             tp = r.get("type")
@@ -1437,11 +1441,11 @@ def cross_titles(dirpath):
                 svc += 1
         oq = j["overqualified"]
         oq["pages_all12"], oq["pages_all12_confirmed"], oq["pages_all12_any_operator"] = all12, conf, all12a
-        oq["pct"] = round(100.0 * all12 / npg, 1) if npg else 0.0
-        oq["pct_any_operator"] = round(100.0 * all12a / npg, 1) if npg else 0.0
+        oq["pages"] = arts
+        oq["pct"] = round(100.0 * all12 / arts, 1) if arts else None
+        oq["pct_any_operator"] = round(100.0 * all12a / arts, 1) if arts else None
         g = j["gate"]
-        g["eligible_pages"], g["excluded_pages"] = elig, npg - elig
-        g["eligible_pct"] = round(100.0 * elig / npg, 1) if npg else 0.0
+        g["by_type"] = by_type(j["pages"])
         g["articles"] = {"pages": arts, "eligible": artok, "pct": round(100.0 * artok / arts, 1) if arts else None}
         g["index_pages"] = {"pages": idx, "eligible": idxok, "pct": round(100.0 * idxok / idx, 1) if idx else None}
         g["service_pages"] = svc
@@ -1503,9 +1507,9 @@ def main():
             if s.get("blocked"):
                 print("%-42s محجوب عن الفاحص (HTTP) — غير مقيس" % s["url"])
                 continue
-            print("%-42s %s%% جوجل (%s) · overqualified %s%% · مؤهل %d/%d صفحة" % (
+            print("%-42s %s%% جوجل (%s) · overqualified(مقالات) %s%% · بالنوع %s · %d صفحة مفحوصة" % (
                 s["url"], s["google"]["pct"], s["google"]["band"]["label"],
-                s["overqualified"]["pct"], s["gate"]["eligible_pages"], s["pages_checked"]))
+                s["overqualified"]["pct"], {t: (b["pass"], b["fail"], b["not_measured"]) for t, b in s["gate"].get("by_type", {}).items() if b["pass"] + b["fail"] + b["not_measured"]}, s["pages_checked"]))
     return 0
 
 if __name__ == "__main__":
