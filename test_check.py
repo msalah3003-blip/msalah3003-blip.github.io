@@ -149,6 +149,10 @@ def test_oq():
     # فحص الروابط: 200 ناعم على صفحة خطأ = ميت، والحجب = غير متحقق
     real_fetch = check.fetch
     def stub(url, **kw):
+        browser = kw.get("ua") == check.BROWSER_UA
+        if "botonly" in url:      # بيرفض البوت ويرد للمتصفح
+            return ({"url": url, "status": 200, "body": "<title>صفحة حقيقية</title>"} if browser
+                    else {"url": url, "status": 404, "body": ""})
         if "soft" in url:
             return {"url": url, "status": 200, "body": "<html><head><title>Page not found</title></head><body>x</body></html>"}
         if "block" in url:
@@ -157,11 +161,12 @@ def test_oq():
     check.fetch = stub
     try:
         out = {x["url"]: x for x in check.links_check_soft(
-            ["https://a.com/soft", "https://a.com/block", "https://a.com/ok"], 10)}
+            ["https://a.com/soft", "https://a.com/block", "https://a.com/ok",
+             "https://www.fda.gov/botonly"], 10)}
     finally:
         check.fetch = real_fetch
     for u, broken, unv in (("https://a.com/soft", True, False), ("https://a.com/block", False, True),
-                           ("https://a.com/ok", False, False)):
+                           ("https://a.com/ok", False, False), ("https://www.fda.gov/botonly", False, True)):
         if out[u]["broken"] != broken or out[u]["unverified"] != unv:
             bad += 1
             print("FAIL: %s -> broken=%s unverified=%s" % (u, out[u]["broken"], out[u]["unverified"]))
@@ -285,7 +290,7 @@ def main():
     bad += test_oq()
     bad += test_single_page()
     bad += test_oq_basic()
-    total += len(HTML_CASES) + 1 + 22 + 13 + 11
+    total += len(HTML_CASES) + 1 + 22 + 13 + 11 + 1
     print("%d/%d حالة صح" % (total - bad, total))
     return 1 if bad else 0
 
