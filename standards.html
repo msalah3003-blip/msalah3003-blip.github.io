@@ -108,7 +108,8 @@ function show(i){
   const pages=(s.pages||[]).map(p=>{
     const miss=(p.reasons||[]).map(r=>`<div class="fx"><b>${r.id}</b> ${r.title} — ${r.evidence||''}</div>`).join('');
     const short=(p.reasons||[]).map(r=>r.title).join(' · ');
-    return `<details class="pg"><summary>${p.eligible?'<span class="pill p-ok">مؤهلة</span>':'<span class="pill p-bad">مستبعدة</span>'} <code>${p.url.replace(/^https?:\/\//,'')}</code> · ${p.passed_oq!==undefined?p.passed_oq+'/12':''} ${p.words?('· '+p.words+' كلمة'):''}${!p.eligible&&short?(' · <span class="hint">ناقص: '+short+'</span>'):''}</summary>${miss||'<div class="hint">مفيش بنود ناقصة.</div>'}</details>`;
+    const tl=p.type_label?`<span class="pill p-na">${p.type_label}</span> `:'';
+    return `<details class="pg"><summary>${tl}${p.eligible?'<span class="pill p-ok">مؤهلة</span>':'<span class="pill p-bad">مستبعدة</span>'} <code>${p.url.replace(/^https?:\/\//,'')}</code> · ${p.passed_oq!==undefined?p.passed_oq+'/12':''} ${p.words?('· '+p.words+' كلمة'):''}${!p.eligible&&short?(' · <span class="hint">ناقص: '+short+'</span>'):''}${p.type_why?(' · <span class="hint">'+p.type_why+'</span>'):''}</summary>${miss||'<div class="hint">مفيش بنود ناقصة.</div>'}</details>`;
   }).join('');
   const bl=(s.google.blockers||[]).map(b=>`<div class="fx"><b>${b.id} ${b.title}</b> — ${b.evidence} · <b>الإصلاح:</b> ${b.fix}</div>`).join('');
   el('#detail').innerHTML=`<div class="detail">
