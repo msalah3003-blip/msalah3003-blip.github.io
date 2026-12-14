@@ -6299,7 +6299,9 @@ function mbCard(){
   });
   return h+'</div></section>';
 }
-if(typeof VIEWS.ea==='function'&&!VIEWS.ea._mb){const _ea=VIEWS.ea;const _wrap=async()=>{const h=await _ea();return mbCard()+h;};_wrap._mb=1;VIEWS.ea=_wrap;}
+/* 2.11.10 (order of 14 Dec 19:25): the «جسر الأموال» card is off the screen. It read its state from
+   the bundled bridge-money snapshot and said «مقروءش» for AdSense while the table below said
+   «قيد المراجعة» for the same account. One screen, one source of state. */
 
 /* ===== 13 Dec · الخزنة: اسم الحساب وحالة الباسورد. الملف فيه أسماء وأعلام بس — مفيش أي قيمة سرية،
    والباسورد نفسه مابيتعرضش على الشاشة أبدًا ولا بيتقرا هنا. ===== */
