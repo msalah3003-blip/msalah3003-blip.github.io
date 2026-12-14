@@ -17,7 +17,7 @@ from urllib.request import Request, urlopen
 from urllib.error import HTTPError, URLError
 from html.parser import HTMLParser
 
-CHECKER_VERSION = "1.9.3"  # اطبعها بـ--version وتظهر في كل مخرج؛ لو رقمها قديم عندك يبقى نسختك قديمة
+CHECKER_VERSION = "1.9.4"  # اطبعها بـ--version وتظهر في كل مخرج؛ لو رقمها قديم عندك يبقى نسختك قديمة
 HERE = os.path.dirname(os.path.abspath(__file__))
 SPEC_PATH = os.path.join(HERE, "standards.json")
 UA = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Safari/537.36"
@@ -542,9 +542,9 @@ def collect(url, pages_n=None):
         try:
             crawled = json.load(open(_crawl_key, encoding="utf-8"))
         except Exception:
-            crawled = crawl_discover(root, budget_s=int(TH.get("crawl_budget_s", 90)))
+            crawled = crawl_discover(root, budget_s=int(os.environ.get("CHECK_CRAWL_BUDGET", TH.get("crawl_budget_s", 90))))
     else:
-        crawled = crawl_discover(root, budget_s=int(TH.get("crawl_budget_s", 90)))
+        crawled = crawl_discover(root, budget_s=int(os.environ.get("CHECK_CRAWL_BUDGET", TH.get("crawl_budget_s", 90))))
         try:
             os.makedirs(CACHE_DIR, exist_ok=True)
             json.dump(crawled, open(_crawl_key, "w", encoding="utf-8"), ensure_ascii=False)
@@ -729,26 +729,34 @@ def eval_site(ev):
 
     home, hp = ev["home"], ev["hp"]
     pages = [p for p in ev["pages"] if p["p"]]
-    codes = [home["status"]] + [p["status"] for p in ev["pages"]]
+    _blk = [p for p in ev["pages"] if p.get("blocked") or p["status"] == 429]
+    codes = [home["status"]] + [p["status"] for p in ev["pages"] if not (p.get("blocked") or p["status"] == 429)]
     good = [c for c in codes if c]
     ok_home = 200 <= (home["status"] or 0) < 400
 
-    put("1.1", "pass" if ok_home and all((c or 0) < 400 for c in codes) else "fail",
-        "الرئيسية %s · الصفحات %s" % (home["status"], [p["status"] for p in ev["pages"]]))
+    _s11 = "pass" if ok_home and all((c or 0) < 400 for c in codes) else "fail"
+    if _s11 == "pass" and _blk:
+        _s11 = "not measured"
+    put("1.1", _s11, "الرئيسية %s · الصفحات %s%s" % (home["status"], [p["status"] for p in ev["pages"]],
+        (" · %d صفحة محجوبة 429 من جوجل: مش متقاسة مش فاشلة" % len(_blk)) if _blk else ""))
     put("1.2", "pass" if ok_home and not home["error"] and ev["root"].startswith("https") else "fail",
         "https status=%s error=%s" % (home["status"], home["error"] or "none"))
     w, www = ev["www"], "www." + ev["host"]
     put("1.3", "pass" if (w["status"] in (0, 301, 302, 307, 308) or norm(w["final_url"]) == norm(ev["root"] + "/")) else "fail",
         "%s status=%s final=%s" % (www, w["status"], w["final_url"]))
     h = ev["http"]
-    put("1.4", "pass" if h["final_url"].startswith("https") and norm(h["final_url"]) == norm(ev["root"] + "/") else "fail",
+    _h_blk = h["status"] == 429 or "google.com/sorry" in (h["final_url"] or "")
+    put("1.4", "not measured" if _h_blk else ("pass" if h["final_url"].startswith("https") and norm(h["final_url"]) == norm(ev["root"] + "/") else "fail"),
         "http -> %s %s" % (h["status"], h["final_url"]))
     hops, loop = chain_of(ev["root"] + "/")
     put("1.5", "fail" if loop else "pass", "سلسلة التحويل: %s" % [x["status"] for x in hops])
     five = [c for c in codes if (c or 0) >= 500]
     put("1.6", "fail" if five else "pass", "5xx=%d من %d طلب" % (len(five), len(good)))
     sm_ok = any(f["status"] == 200 for f in ev["sitemap_files"])
-    put("1.7", "pass" if ok_home and all((c or 0) == 200 for c in codes) and sm_ok else "fail",
+    _s17 = "pass" if ok_home and all((c or 0) == 200 for c in codes) and sm_ok else "fail"
+    if _s17 == "pass" and _blk:
+        _s17 = "not measured"
+    put("1.7", _s17,
         "الرئيسية %s · الصفحات %s · sitemap %s" % (home["status"], [p["status"] for p in ev["pages"]], "ok" if sm_ok else "لا"))
     put("1.8", "pass" if not any(c in (401, 403) for c in codes if c) else "fail",
         "401/403=%s" % [c for c in codes if c in (401, 403)])
