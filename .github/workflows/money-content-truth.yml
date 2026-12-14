@@ -1,0 +1,80 @@
+name: money-content-truth
+
+# One-off, 14 Dec: content fixes on the money screen (VIEWS.ea inside
+# android/app/src/main/assets/index.html). The owner's list:
+#   1. the payouts card carried a hardcoded «آخر تحقق ١٤ ديسمبر ٢٠٢٦» - a date that would keep
+#      claiming a verification that never happened. Replaced with a plain "static note, not
+#      verified automatically" line, no date anywhere.
+#   2. Gumroad row refined after reading the official doc (Egypt = EGP; the $100 minimum applies to
+#      weekly/monthly/quarterly payouts, instant payouts have none) and the doc link is shown.
+#   3. a third source in the feed (youtube «مش مقيس») was invisible: every sources[] platform that has
+#      no accounts[] row now gets one.
+#   4. the account row dropped stateText whenever a read date existed, so adsterra's
+#      «payout معلوماته ناقصة» never showed and the card read as self-contradictory.
+#   5. «قُرئ من الحساب» now reads «آخر قراءة للحساب», and the earnings state is its own line.
+# index.html is 1.9 MB, so the change is applied by a reviewed script, not by hand.
+#
+# This workflow pushes main. The commit carries index.html only, so the push never touches a workflow
+# file (GITHUB_TOKEN may not do that).
+
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - 'triggers/money-content-truth'
+
+jobs:
+  patch:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Apply the patch
+        run: python3 .github/patches/money_content_truth.py
+
+      - name: The page script must still parse
+        run: |
+          cat > /tmp/check.js <<'JS'
+          const fs=require('fs');
+          const s=fs.readFileSync('android/app/src/main/assets/index.html','utf8');
+          const re=/<script(?![^>]*src=)[^>]*>([\s\S]*?)<\/script>/g;
+          let m,n=0,bad=0;
+          while((m=re.exec(s))){n++; try{new Function(m[1]);}catch(e){bad++; console.log('ERROR',e.message);}}
+          console.log('script blocks',n,'errors',bad);
+          if(bad) process.exit(1);
+          JS
+          node /tmp/check.js
+
+      - name: The new wording is really in the file
+        run: |
+          set -e
+          f=android/app/src/main/assets/index.html
+          for k in "ملاحظة ثابتة — مش متحققة آليًا" "للسحب الفوري" "13-getting-paid" "آخر قراءة للحساب"; do
+            n=$(grep -o "$k" "$f" | wc -l)
+            echo "$k : $n"
+            test "$n" -ge 1
+          done
+          if grep -q "آخر تحقق ١٤ ديسمبر" "$f"; then echo "the hardcoded verification date is still there"; exit 1; fi
+          echo "no hardcoded verification date"
+
+      - name: Show the diff
+        run: |
+          git --no-pager diff --stat
+          git --no-pager diff -U0 | head -80
+
+      - name: Push main
+        run: |
+          set -e
+          git config user.name "money-page ci"
+          git config user.email "ci@users.noreply.github.com"
+          git checkout -B main
+          git add -A
+          git commit -m "money screen: no hardcoded verification date, every source visible, stateText shown"
+          git pull --rebase origin main || true
+          git push origin main
