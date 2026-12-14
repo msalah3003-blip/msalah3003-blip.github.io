@@ -41,19 +41,36 @@ jobs:
       # Every trends run that ends - including the ones a push's own workflows started - used to
       # deploy the head a push deploy had already published. Only a run that left a feed commit
       # behind it has something of its own to publish; the rest stop here and never reach the queue.
+      # 2026-12-14: the check asks the API instead of walking a git log window. A shallow fetch of
+      # 100 commits covered about ten minutes on a repo taking 10-20 commits a minute, so a real
+      # feed commit could fall outside the window and the answer came back "cannot tell" - which
+      # published anyway. Measured that day: 19 redundant workflow_run deploys in 5 minutes.
       - name: Does this run carry a feed commit?
         id: carries
         if: github.event_name == 'workflow_run'
         env:
-          BASE: ${{ github.event.workflow_run.head_sha }}
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+          SINCE: ${{ github.event.workflow_run.run_started_at }}
         run: |
-          git fetch -q --depth=100 origin main || git fetch -q origin main
-          if git cat-file -e "$BASE^{commit}" 2>/dev/null &&
-             ! git log --format=%h "$BASE..HEAD" -- data/trends | grep -q .; then
+          # An unreadable answer publishes rather than risks losing an article; only a clear
+          # "no commit on data/trends since this run started" stops the deploy here.
+          if [ -z "$SINCE" ]; then
+            echo "carries=true" >> "$GITHUB_OUTPUT"
+            echo "::notice::no run start time; publishing rather than risking a lost feed commit"
+            exit 0
+          fi
+          if ! n=$(gh api "repos/$REPO/commits?path=data/trends&since=$SINCE&per_page=1" --jq 'length' 2>/dev/null); then
+            echo "carries=true" >> "$GITHUB_OUTPUT"
+            echo "::notice::could not read the feed commit list; publishing rather than risking a lost feed commit"
+            exit 0
+          fi
+          if [ "$n" = "0" ]; then
             echo "carries=false" >> "$GITHUB_OUTPUT"
             echo "::notice::no feed commit after this run started; nothing new to publish"
           else
             echo "carries=true" >> "$GITHUB_OUTPUT"
+            echo "::notice::$n feed commit(s) since this run started; publishing"
           fi
 
       # The landscape project data used to be published, and this step refused to publish a site
@@ -103,7 +120,7 @@ jobs:
         uses: actions/configure-pages@v5
 
       - name: Upload artifact
-        uses: actions/upload-pages-artifact@v3
+        uses: actions/upload-pages-artifact@v4
         with:
           path: _site
 
