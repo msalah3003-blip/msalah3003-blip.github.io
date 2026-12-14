@@ -1,6 +1,11 @@
 name: standards-check
 on:
   workflow_dispatch:
+    inputs:
+      full:
+        description: 'قياس كامل لكل المواقع (بيتخطى التخطي التزايدي)'
+        type: boolean
+        default: false
   push:
     paths:
       - standards.json
@@ -28,22 +33,24 @@ jobs:
           git config user.name standards-bot
           git config user.email standards-bot@users.noreply.github.com
           mkdir -p results
-          if [ -n "$(git ls-files results | head -1)" ]; then
-            git rm -rq results
-            git commit -m "standards: clear stale results before a full run" || true
-            sync_clear() { git rebase --abort 2>/dev/null || true; git pull --rebase -X theirs --autostash origin main && git push; }
-            sync_clear || sync_clear || echo "clear push failed"
-          fi
           mkdir -p results
           sync() { git rebase --abort 2>/dev/null || true; git pull --rebase -X theirs --autostash origin main || { git rebase --abort 2>/dev/null || true; return 1; }; git push; }
+          FULLFLAG=""
+          [ "${{ github.event.inputs.full }}" = "true" ] && FULLFLAG="--full"
           i=0
           while IFS= read -r u; do
             [ -z "$u" ] && continue
             case "$u" in \#*) continue;; esac
             i=$((i+1))
             echo "== $i $u"
+            if python3 incremental.py skip "$u" results $FULLFLAG; then
+              continue
+            fi
             rm -rf /tmp/check-cache; mkdir -p /tmp/check-cache; date -u +"measured_at=%Y-%m-%dT%H:%M:%SZ"
+            python3 incremental.py fingerprint "$u" > /tmp/fp.txt || true
+            rm -f /tmp/one.json
             python3 check.py --url "$u" --pages 0 --out /tmp/one.json || echo "check failed for $u"
+            [ -s /tmp/one.json ] && python3 incremental.py stamp /tmp/one.json "$(cat /tmp/fp.txt)"
             if [ -s /tmp/one.json ]; then
               python3 split_results.py /tmp/one.json results || true
               python3 split_results.py --reindex results || true
