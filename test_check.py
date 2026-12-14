@@ -340,6 +340,38 @@ def test_typed_pages():
     TYPED_N = len(cases)
     return bad
 
+def test_incremental():
+    import tempfile, json as _j, time as _t
+    import incremental, split_results
+    bad = 0
+    cases = []
+    d = tempfile.mkdtemp()
+    url = "https://x.blogspot.com"
+    s = {"url": url, "checker_version": check.CHECKER_VERSION, "spec_hash": incremental.spec_hash(), "fingerprint": "abc:5",
+         "checked_at": _t.strftime("%Y-%m-%dT%H:%M:%S"), "gate": {}, "items": [], "pages": []}
+    _j.dump(s, open(d + "/" + split_results.slug_of(url) + ".json", "w"))
+    ok, why = incremental.should_skip(url, d, fp_fn=lambda u: "abc:5")
+    cases.append(("بصمة ثابتة = تخطّي", ok))
+    cases.append(("التخطي بيسجّل confirmed_unchanged_at وmeasured_at القديم", _j.load(open(d + "/" + split_results.slug_of(url) + ".json"))["unchanged_runs"] == 1))
+    cases.append(("بصمة اتغيرت = قياس", not incremental.should_skip(url, d, fp_fn=lambda u: "zzz:6")[0]))
+    cases.append(("بصمة مش متاحة = قياس", not incremental.should_skip(url, d, fp_fn=lambda u: None)[0]))
+    cases.append(("full = قياس", not incremental.should_skip(url, d, full=True, fp_fn=lambda u: "abc:5")[0]))
+    cases.append(("قياس أقدم من أسبوع = قياس", not incremental.should_skip(url, d, fp_fn=lambda u: "abc:5", now_age=200)[0]))
+    s2 = dict(s); s2["checker_version"] = "0.0"
+    _j.dump(s2, open(d + "/" + split_results.slug_of(url) + ".json", "w"))
+    cases.append(("نسخة فاحص مختلفة = قياس", not incremental.should_skip(url, d, fp_fn=lambda u: "abc:5")[0]))
+    s3 = dict(s); s3["spec_hash"] = "old"
+    _j.dump(s3, open(d + "/" + split_results.slug_of(url) + ".json", "w"))
+    cases.append(("معايير اتغيرت = قياس", not incremental.should_skip(url, d, fp_fn=lambda u: "abc:5")[0]))
+    cases.append(("مفيش نتيجة = قياس", not incremental.should_skip("https://other.blogspot.com", d, fp_fn=lambda u: "abc:5")[0]))
+    cases.append(("بصمة من sitemap", incremental._sitemap_lines("<urlset><url><loc>https://a/1</loc><lastmod>2026-01-01</lastmod></url></urlset>") == ["https://a/1|2026-01-01"]))
+    for name, ok in cases:
+        if not ok:
+            print("فشل:", name); bad += 1
+    global INC_N
+    INC_N = len(cases)
+    return bad
+
 def main():
     bad = 0
     for text, any_exp, leg_exp in CASES:
@@ -369,7 +401,8 @@ def main():
     bad += test_oq_basic()
     bad += test_page_type_redirect()
     bad += test_typed_pages()
-    total += len(HTML_CASES) + 1 + 22 + 13 + 11 + 1 + 8 + 7 + TYPED_N
+    bad += test_incremental()
+    total += len(HTML_CASES) + 1 + 22 + 13 + 11 + 1 + 8 + 7 + TYPED_N + INC_N
     print("%d/%d حالة صح" % (total - bad, total))
     return 1 if bad else 0
 
