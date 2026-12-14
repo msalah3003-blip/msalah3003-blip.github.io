@@ -38,6 +38,9 @@ jobs:
       - name: Apply the patch
         run: python3 .github/patches/money_content_truth.py
 
+      - name: Apply the request-loop patch (one URL exception, offline-first kept)
+        run: python3 .github/patches/money_req_loop_patch.py
+
       - name: The page script must still parse
         run: |
           cat > /tmp/check.js <<'JS'
