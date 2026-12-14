@@ -1,0 +1,3140 @@
+{
+ "spec_version": "1.0",
+ "spec": "standards.json",
+ "checker": "check.py",
+ "generated_at": "2026-12-14T10:30:24+0200",
+ "sites": [
+  {
+   "url": "https://msalah3003-blip.github.io",
+   "platform": "github",
+   "checked_at": "2026-12-14T10:30:25+0200",
+   "pages_checked": 4,
+   "google": {
+    "pass": 38,
+    "fail": 12,
+    "not_measured": 5,
+    "na": 1,
+    "pct": 76.0,
+    "band": {
+     "min": 60,
+     "key": "needs_fixes",
+     "label": "محتاج إصلاحات"
+    },
+    "blockers": []
+   },
+   "overqualified": {
+    "pages": 4,
+    "pages_all12": 0,
+    "pct": 0.0,
+    "pages_all12_confirmed": 0,
+    "pages_all12_any_operator": 0,
+    "pct_any_operator": 0.0,
+    "note": "all12 = صفر بنود فاشلة بين البنود المقيسة؛ confirmed = ومفيش بند غير مقيس كمان."
+   },
+   "gate": {
+    "eligible_pages": 1,
+    "excluded_pages": 3,
+    "eligible_pct": 25.0,
+    "criteria": [
+     "oq.1",
+     "oq.2",
+     "oq.3",
+     "oq.4",
+     "oq.5b",
+     "oq.9"
+    ]
+   },
+   "items": [
+    {
+     "id": "1.1",
+     "stage": 1,
+     "title": "الموقع يعمل دون أخطاء",
+     "status": "pass",
+     "evidence": "الرئيسية 200 · الصفحات [200, 200, 200, 200]",
+     "blocker": true,
+     "fix": "GitHub: Actions ← آخر نشر Pages، وشوف لو الـdeploy فشل. المشروع لازم يطلع index.html من الفرع المنشور."
+    },
+    {
+     "id": "1.2",
+     "stage": 1,
+     "title": "HTTPS وشهادة SSL سليمة",
+     "status": "pass",
+     "evidence": "https status=200 error=none",
+     "blocker": true,
+     "fix": "GitHub: Settings ← Pages ← Enforce HTTPS، واستنى إصدار الشهادة."
+    },
+    {
+     "id": "1.3",
+     "stage": 1,
+     "title": "إصدار أساسي موحد للدومين",
+     "status": "pass",
+     "evidence": "www.msalah3003-blip.github.io status=0 final=https://www.msalah3003-blip.github.io/",
+     "blocker": false,
+     "fix": "GitHub: الدومين على github.io بس، مفيش نسخة www، فالبند مقبول تلقائيًا."
+    },
+    {
+     "id": "1.4",
+     "stage": 1,
+     "title": "روابط HTTP تحول إلى HTTPS",
+     "status": "pass",
+     "evidence": "http -> 200 https://msalah3003-blip.github.io/",
+     "blocker": true,
+     "fix": "GitHub: Enforce HTTPS مفعّل في Settings ← Pages."
+    },
+    {
+     "id": "1.5",
+     "stage": 1,
+     "title": "لا توجد حلقات تحويل",
+     "status": "pass",
+     "evidence": "سلسلة التحويل: [0]",
+     "blocker": false,
+     "fix": "GitHub: شيل أي redirect rule في _redirects أو في Cloudflare بترجع لنفس المسار."
+    },
+    {
+     "id": "1.6",
+     "stage": 1,
+     "title": "السيرفر مستقر بلا أخطاء 5xx",
+     "status": "pass",
+     "evidence": "5xx=0 من 5 طلب",
+     "blocker": false,
+     "fix": "GitHub: أخطاء 5xx من Pages؛ أعد النشر وشوف حالة Pages."
+    },
+    {
+     "id": "1.7",
+     "stage": 1,
+     "title": "الصفحات المهمة تعيد 200",
+     "status": "pass",
+     "evidence": "الرئيسية 200 · الصفحات [200, 200, 200, 200] · sitemap ok",
+     "blocker": true,
+     "fix": "GitHub: تأكد إن index.html موجود في جذر المشروع وإن sitemap.xml متولّد ومرفوع."
+    },
+    {
+     "id": "1.8",
+     "stage": 1,
+     "title": "لا صفحات أساسية تتطلب تسجيل دخول",
+     "status": "pass",
+     "evidence": "401/403=[]",
+     "blocker": true,
+     "fix": "GitHub: المشروع عام (Public) وPages منشور للعامة، مش Private."
+    },
+    {
+     "id": "2.1",
+     "stage": 2,
+     "title": "robots.txt موجود أو إعداداته صحيحة",
+     "status": "pass",
+     "evidence": "robots.txt 200 · 85 بايت",
+     "blocker": false,
+     "fix": "GitHub: ضيف robots.txt في الجذر فيه Sitemap: وأي Allow مطلوب."
+    },
+    {
+     "id": "2.2",
+     "stage": 2,
+     "title": "Robots.txt لا يمنع الصفحات المهمة",
+     "status": "pass",
+     "evidence": "Disallow=لا شيء",
+     "blocker": true,
+     "fix": "GitHub: راجع robots.txt وشيل أي Disallow على / أو على مجلد المقالات."
+    },
+    {
+     "id": "2.3",
+     "stage": 2,
+     "title": "لا يوجد Meta Noindex غير مقصود",
+     "status": "pass",
+     "evidence": "noindex على: لا شيء",
+     "blocker": true,
+     "fix": "GitHub: شيل <meta name=robots content=noindex> من القالب أو من الصفحة."
+    },
+    {
+     "id": "2.4",
+     "stage": 2,
+     "title": "لا يوجد X-Robots-Tag مانع",
+     "status": "pass",
+     "evidence": "X-Robots-Tag noindex=0",
+     "blocker": true,
+     "fix": "GitHub: شيل أي ترويسة X-Robots-Tag من Cloudflare أو من إعدادات المستودع."
+    },
+    {
+     "id": "2.5",
+     "stage": 2,
+     "title": "Googlebot يصل إلى المحتوى الأساسي",
+     "status": "pass",
+     "evidence": "Googlebot status=200 bytes=67135 من 67135",
+     "blocker": true,
+     "fix": "GitHub: مفيش حجب؛ لو فيه Cloudflare challenge على المسار شيله للزوار العاديين."
+    },
+    {
+     "id": "2.6",
+     "stage": 2,
+     "title": "المحتوى الأساسي يظهر لمحرك البحث",
+     "status": "pass",
+     "evidence": "كلمات HTML الخام=2778 (لو الصفحة SPA يبقى محتاج تنفيذ JS)",
+     "blocker": true,
+     "fix": "GitHub: لو الصفحة SPA، أضف prerender أو HTML ثابت للمحتوى الأساسي."
+    },
+    {
+     "id": "2.7",
+     "stage": 2,
+     "title": "لا توجد أخطاء Canonical",
+     "status": "pass",
+     "evidence": "ناقص=لا · هوست مختلف=لا",
+     "blocker": true,
+     "fix": "GitHub: ضيف <link rel=canonical> في head لكل صفحة يشاور على نفسها."
+    },
+    {
+     "id": "2.8",
+     "stage": 2,
+     "title": "كل صفحة أساسية تستخدم Canonical صحيح",
+     "status": "pass",
+     "evidence": "canonical مختلف: لا شيء",
+     "blocker": true,
+     "fix": "GitHub: تأكد إن canonical فيه المسار الكامل والامتداد الصح (.html)."
+    },
+    {
+     "id": "2.9",
+     "stage": 2,
+     "title": "لا صفحات مهمة محجوبة بإعدادات المنصة",
+     "status": "pass",
+     "evidence": "تركيب 2.3+2.4+robots+sitemap",
+     "blocker": true,
+     "fix": "GitHub: راجع إعدادات Pages وrobots والترويسات مرة واحدة."
+    },
+    {
+     "id": "3.1",
+     "stage": 3,
+     "title": "يوجد Sitemap صحيح",
+     "status": "pass",
+     "evidence": "ملفات [200] · روابط 373",
+     "blocker": false,
+     "fix": "GitHub: ولّد sitemap.xml فيه كل صفحات المحتوى وحطه في الجذر."
+    },
+    {
+     "id": "3.2",
+     "stage": 3,
+     "title": "Sitemap يحتوي على الصفحات الأساسية فقط",
+     "status": "fail",
+     "evidence": "روابط غير محتوى=['https://msalah3003-blip.github.io/market/en/search/', 'https://msalah3003-blip.github.io/market/search/'] · مكرر=0",
+     "blocker": false,
+     "fix": "GitHub: استثني صفحات البحث والوسوم من توليد الخريطة."
+    },
+    {
+     "id": "3.3",
+     "stage": 3,
+     "title": "الصفحات المهمة مرتبطة بروابط داخلية",
+     "status": "fail",
+     "evidence": "روابط داخلية لكل صفحة=[22, 13, 2, 0]",
+     "blocker": false,
+     "fix": "GitHub: ضيف بلوك «اقرأ كمان» في كل صفحة فيه روابط لصفحات تانية."
+    },
+    {
+     "id": "3.4",
+     "stage": 3,
+     "title": "لا توجد صفحات يتيمة مهمة",
+     "status": "pass",
+     "evidence": "1/10 من أحدث روابط الخريطة ليها رابط داخلي",
+     "blocker": false,
+     "fix": "GitHub: ضيف صفحة فهرس بتوصل لكل صفحة، أو لينك من الرئيسية."
+    },
+    {
+     "id": "3.5",
+     "stage": 3,
+     "title": "لا توجد روابط داخلية مكسورة",
+     "status": "pass",
+     "evidence": "فحص 18 رابط داخلي · مكسور=صفر",
+     "blocker": false,
+     "fix": "GitHub: صحّح المسارات النسبية، خصوصًا لو الصفحة اتنقلت."
+    },
+    {
+     "id": "3.6",
+     "stage": 3,
+     "title": "لا توجد سلاسل تحويلات طويلة",
+     "status": "pass",
+     "evidence": "عدد القفزات=0",
+     "blocker": false,
+     "fix": "GitHub: شيل أي تحويل وسيط في _redirects."
+    },
+    {
+     "id": "3.7",
+     "stage": 3,
+     "title": "روابط URL واضحة وثابتة",
+     "status": "pass",
+     "evidence": "روابط مولّدة/باراميتر=لا",
+     "blocker": false,
+     "fix": "GitHub: أسماء ملفات بمعنى بدل أرقام أو مسارات عشوائية."
+    },
+    {
+     "id": "3.8",
+     "stage": 3,
+     "title": "صفحات الفلاتر والبحث لا تنشئ تكرارًا",
+     "status": "fail",
+     "evidence": "صفحات فلترة في الخريطة=['https://msalah3003-blip.github.io/market/en/search/', 'https://msalah3003-blip.github.io/market/search/']",
+     "blocker": false,
+     "fix": "GitHub: مفيش صفحات بحث مولّدة؛ لو فيه، احجبها في robots."
+    },
+    {
+     "id": "3.9",
+     "stage": 3,
+     "title": "التصنيفات والأقسام منظمة",
+     "status": "fail",
+     "evidence": "مفيش تصنيفات مربوطة من المقالات",
+     "blocker": false,
+     "fix": "GitHub: اعمل صفحات أقسام أو وسوم بتربط المقالات."
+    },
+    {
+     "id": "3.10",
+     "stage": 3,
+     "title": "توجد صفحة 404 مناسبة",
+     "status": "fail",
+     "evidence": "404 status=404 · صفحة بهوية الموقع=False",
+     "blocker": false,
+     "fix": "GitHub: ضيف 404.html في الجذر."
+    },
+    {
+     "id": "4.1",
+     "stage": 4,
+     "title": "كل صفحة لها Title فريد",
+     "status": "pass",
+     "evidence": "5 عنوان مميز من 5",
+     "blocker": false,
+     "fix": "GitHub: عنوان مختلف لكل صفحة."
+    },
+    {
+     "id": "4.2",
+     "stage": 4,
+     "title": "كل صفحة مهمة لها Meta Description مناسب",
+     "status": "pass",
+     "evidence": "وصف ناقص/قصير على: لا شيء",
+     "blocker": false,
+     "fix": "GitHub: ضيف meta description لكل صفحة."
+    },
+    {
+     "id": "4.3",
+     "stage": 4,
+     "title": "يوجد H1 واضح",
+     "status": "pass",
+     "evidence": "صفحات مش فيها H1 واحد: لا شيء",
+     "blocker": false,
+     "fix": "GitHub: H1 واحد في الصفحة، والباقي H2."
+    },
+    {
+     "id": "4.4",
+     "stage": 4,
+     "title": "العناوين H2 وH3 منظمة",
+     "status": "fail",
+     "evidence": "H2/H3 لكل صفحة=[(12, 0), (6, 0), (3, 0), (1, 41)]",
+     "blocker": false,
+     "fix": "GitHub: نفس القاعدة، ومتحولش نص عادي لعنوان بالشكل بس."
+    },
+    {
+     "id": "4.5",
+     "stage": 4,
+     "title": "المحتوى أصلي ويقدم قيمة",
+     "status": "fail",
+     "evidence": "كلمات=[1344, 305, 43, 546] · نصوص مكررة=0",
+     "blocker": false,
+     "fix": "GitHub: وسّع الصفحة بمحتوى أصلي."
+    },
+    {
+     "id": "4.6",
+     "stage": 4,
+     "title": "المحتوى يجيب عن نية البحث",
+     "status": "not measured",
+     "evidence": "نية البحث تحتاج مراجعة تحريرية؛ القياس الآلي مش دليل",
+     "blocker": false,
+     "fix": "GitHub: نفس القاعدة."
+    },
+    {
+     "id": "4.7",
+     "stage": 4,
+     "title": "لا توجد صفحات فارغة",
+     "status": "fail",
+     "evidence": "صفحات تحت 300 كلمة=['https://msalah3003-blip.github.io/trends/']",
+     "blocker": false,
+     "fix": "GitHub: احذف الصفحات الفارغة أو ادمجها."
+    },
+    {
+     "id": "4.8",
+     "stage": 4,
+     "title": "لا توجد مقالات منسوخة",
+     "status": "pass",
+     "evidence": "نصوص متطابقة بين الصفحات=0",
+     "blocker": false,
+     "fix": "GitHub: نفس القاعدة."
+    },
+    {
+     "id": "4.9",
+     "stage": 4,
+     "title": "الصور محسنة ولها Alt وصفي",
+     "status": "fail",
+     "evidence": "صور بـalt وصفي=40/52",
+     "blocker": false,
+     "fix": "GitHub: ضيف alt وصفي لكل <img>."
+    },
+    {
+     "id": "4.10",
+     "stage": 4,
+     "title": "توجد روابط داخلية ذات صلة",
+     "status": "fail",
+     "evidence": "روابط داخلية لكل مقال=[22, 13, 2, 0]",
+     "blocker": false,
+     "fix": "GitHub: ضيف روابط لمقالات مرتبطة."
+    },
+    {
+     "id": "4.11",
+     "stage": 4,
+     "title": "معلومات الكاتب أو الجهة الناشرة",
+     "status": "pass",
+     "evidence": "اسم كاتب/جهة ناشرة في schema أو رابط عن الموقع",
+     "blocker": false,
+     "fix": "GitHub: أضف صفحة عن الموقع واسم الناشر."
+    },
+    {
+     "id": "4.12",
+     "stage": 4,
+     "title": "مصادر موثوقة للموضوعات",
+     "status": "fail",
+     "evidence": "روابط خارجية لكل مقال=[6, 1, 0, 44]",
+     "blocker": false,
+     "fix": "GitHub: ضيف قسم مصادر في كل صفحة محتوى."
+    },
+    {
+     "id": "5.1",
+     "stage": 5,
+     "title": "الموقع متوافق مع الهواتف",
+     "status": "pass",
+     "evidence": "viewport='width=device-width,initial-scale=1'",
+     "blocker": false,
+     "fix": "GitHub: ضيف <meta name=viewport content=width=device-width,initial-scale=1>."
+    },
+    {
+     "id": "5.2",
+     "stage": 5,
+     "title": "المحتوى الأساسي متاح على نسخة الهاتف",
+     "status": "pass",
+     "evidence": "موبايل status=200 كلمات=10674 مقابل 15",
+     "blocker": false,
+     "fix": "GitHub: تأكد إن المحتوى مش مخفي بـCSS على الموبايل."
+    },
+    {
+     "id": "5.3",
+     "stage": 5,
+     "title": "الصفحات سهلة الاستخدام والتنقل",
+     "status": "pass",
+     "evidence": "روابط تنقل=25 · روابط داخلية=2",
+     "blocker": false,
+     "fix": "GitHub: ضيف هيدر فيه روابط الأقسام."
+    },
+    {
+     "id": "5.4",
+     "stage": 5,
+     "title": "الصور مضغوطة",
+     "status": "fail",
+     "evidence": "أحجام=[286, 82, 11, 13, 10] كيلوبايت · أكبر من 250=1",
+     "blocker": false,
+     "fix": "GitHub: اضغط الصور وحولها WebP."
+    },
+    {
+     "id": "5.5",
+     "stage": 5,
+     "title": "لا توجد ملفات تعطل تحميل المحتوى",
+     "status": "pass",
+     "evidence": "سكربتات رأس=1 · ستايلات=1",
+     "blocker": false,
+     "fix": "GitHub: دمج الستايلات واستخدام defer."
+    },
+    {
+     "id": "5.6",
+     "stage": 5,
+     "title": "LCP لا يتجاوز 2.5 ثانية",
+     "status": "not measured",
+     "evidence": "PageSpeed Insights مش متاح في التشغيل ده — القياس محتاج مصدر بيانات حقيقي",
+     "blocker": false,
+     "fix": "GitHub: حسّن أكبر صورة/عنوان في أول الشاشة."
+    },
+    {
+     "id": "5.7",
+     "stage": 5,
+     "title": "INP لا يتجاوز 200 مللي ثانية",
+     "status": "not measured",
+     "evidence": "PageSpeed Insights مش متاح في التشغيل ده — القياس محتاج مصدر بيانات حقيقي",
+     "blocker": false,
+     "fix": "GitHub: قلل الجافاسكربت في التحميل الأول."
+    },
+    {
+     "id": "5.8",
+     "stage": 5,
+     "title": "CLS لا يتجاوز 0.1",
+     "status": "not measured",
+     "evidence": "PageSpeed Insights مش متاح في التشغيل ده — القياس محتاج مصدر بيانات حقيقي",
+     "blocker": false,
+     "fix": "GitHub: حدد أبعاد الصور والخطوط مسبقًا."
+    },
+    {
+     "id": "5.9",
+     "stage": 5,
+     "title": "لا توجد إعلانات أو نوافذ تحجب المحتوى",
+     "status": "not measured",
+     "evidence": "سكربتات إعلانات متداخلة=مفيش دليل — مش معناه إن مفيش إعلان",
+     "blocker": false,
+     "fix": "GitHub: مفيش إعلانات على صفحات المشاريع."
+    },
+    {
+     "id": "6.1",
+     "stage": 6,
+     "title": "صفحة من نحن موجودة عند الحاجة",
+     "status": "pass",
+     "evidence": "رابط عن الموقع",
+     "blocker": false,
+     "fix": "GitHub: أنشئ about/index.html واربطها."
+    },
+    {
+     "id": "6.2",
+     "stage": 6,
+     "title": "صفحة اتصل بنا أو وسيلة تواصل",
+     "status": "pass",
+     "evidence": "رابط تواصل",
+     "blocker": false,
+     "fix": "GitHub: أنشئ contact/index.html أو لينك تواصل واضح."
+    },
+    {
+     "id": "6.3",
+     "stage": 6,
+     "title": "سياسة الخصوصية موجودة عند الحاجة",
+     "status": "pass",
+     "evidence": "رابط خصوصية",
+     "blocker": false,
+     "fix": "GitHub: اربط كل صفحة بصفحة الخصوصية في الجذر."
+    },
+    {
+     "id": "6.4",
+     "stage": 6,
+     "title": "الشروط وإخلاء المسؤولية",
+     "status": "pass",
+     "evidence": "رابط شروط",
+     "blocker": false,
+     "fix": "GitHub: اربط صفحة الشروط من الفوتر."
+    },
+    {
+     "id": "6.5",
+     "stage": 6,
+     "title": "بيانات المؤسسة أو الكاتب واضحة",
+     "status": "pass",
+     "evidence": "بيانات كاتب/ناشر",
+     "blocker": false,
+     "fix": "GitHub: اسم الناشر في الفوتر وصفحة عن الموقع."
+    },
+    {
+     "id": "6.6",
+     "stage": 6,
+     "title": "Schema مناسبة لنوع الصفحة",
+     "status": "pass",
+     "evidence": "أنواع schema=['NewsArticle', 'Organization', 'WebPage', 'WebSite']",
+     "blocker": false,
+     "fix": "GitHub: ضيف JSON-LD نوعه Article أو WebPage."
+    },
+    {
+     "id": "6.7",
+     "stage": 6,
+     "title": "لا توجد بيانات منظمة مضللة",
+     "status": "pass",
+     "evidence": "تقييمات في schema=لا",
+     "blocker": false,
+     "fix": "GitHub: شيل أي تقييم أو سعر مش حقيقي."
+    },
+    {
+     "id": "6.8",
+     "stage": 6,
+     "title": "المعلومات التجارية متسقة",
+     "status": "na",
+     "evidence": "محتوى تجاري=مفيش",
+     "blocker": false,
+     "fix": "GitHub: نفس القاعدة."
+    }
+   ],
+   "pages": [
+    {
+     "url": "https://msalah3003-blip.github.io/thughrat/2026-12-door-dash.html",
+     "status": 200,
+     "eligible": true,
+     "passed_oq": 10,
+     "passed_oq_any": 11,
+     "words": 1344,
+     "title": "DoorDash: اختراق ببيانات تواصل، ومفيش كروت ولا كلمات مرور · ثغرات",
+     "reasons": [],
+     "oq": {
+      "oq.1": {
+       "pass": true,
+       "evidence": "كلمات=1344 (الحد 1200)"
+      },
+      "oq.2": {
+       "pass": true,
+       "evidence": "مؤسسات=5 ['bleepingcomputer.com', 'doordash.com', 'ky3.com', 'pcworld.com', 'theregister.com']"
+      },
+      "oq.3": {
+       "pass": true,
+       "evidence": "غير ويكيميديا=5 ['bleepingcomputer.com', 'doordash.com', 'ky3.com', 'pcworld.com', 'theregister.com']"
+      },
+      "oq.4": {
+       "pass": true,
+       "evidence": "روابط داخلية=22 · رابط الرئيسية=True"
+      },
+      "oq.5": {
+       "pass": true,
+       "evidence": "جملة × أو ÷ بناتج=True"
+      },
+      "oq.5b": {
+       "pass": true,
+       "evidence": "جملة بأي عملية بناتج=True"
+      },
+      "oq.6": {
+       "pass": true,
+       "evidence": "روابط داخلية مكسورة=False"
+      },
+      "oq.7": {
+       "pass": false,
+       "evidence": "روابط داخلة=0 (عينة جزئية — مش دليل يتامى)"
+      },
+      "oq.8": {
+       "pass": true,
+       "evidence": "تكرار العنوان=1"
+      },
+      "oq.9": {
+       "pass": true,
+       "evidence": "canonical=https://msalah3003-blip.github.io/thughrat/2026-12-door-dash.html"
+      },
+      "oq.10": {
+       "pass": true,
+       "evidence": "lang=ar dir=rtl"
+      },
+      "oq.11": {
+       "pass": true,
+       "evidence": "روابط خارجية=6 · نطاقات=6"
+      },
+      "oq.12": {
+       "pass": false,
+       "evidence": "alt وصفي=False"
+      }
+     }
+    },
+    {
+     "url": "https://msalah3003-blip.github.io/tiktok-privacy.html",
+     "status": 200,
+     "eligible": false,
+     "passed_oq": 5,
+     "passed_oq_any": 5,
+     "words": 305,
+     "title": "سياسة الخصوصية | عالم واحد",
+     "reasons": [
+      {
+       "id": "oq.1",
+       "title": "1200 كلمة على الأقل",
+       "status": "fail",
+       "evidence": "كلمات=305 (الحد 1200)"
+      },
+      {
+       "id": "oq.2",
+       "title": "5 مؤسسات مصادر",
+       "status": "fail",
+       "evidence": "مؤسسات=0 []"
+      },
+      {
+       "id": "oq.3",
+       "title": "3 مصادر غير ويكيميديا",
+       "status": "fail",
+       "evidence": "غير ويكيميديا=0 []"
+      },
+      {
+       "id": "oq.5b",
+       "title": "جملة حساب بأي عملية (+ − × ÷)",
+       "status": "fail",
+       "evidence": "جملة بأي عملية بناتج=False"
+      }
+     ],
+     "oq": {
+      "oq.1": {
+       "pass": false,
+       "evidence": "كلمات=305 (الحد 1200)"
+      },
+      "oq.2": {
+       "pass": false,
+       "evidence": "مؤسسات=0 []"
+      },
+      "oq.3": {
+       "pass": false,
+       "evidence": "غير ويكيميديا=0 []"
+      },
+      "oq.4": {
+       "pass": true,
+       "evidence": "روابط داخلية=13 · رابط الرئيسية=True"
+      },
+      "oq.5": {
+       "pass": false,
+       "evidence": "جملة × أو ÷ بناتج=False"
+      },
+      "oq.5b": {
+       "pass": false,
+       "evidence": "جملة بأي عملية بناتج=False"
+      },
+      "oq.6": {
+       "pass": true,
+       "evidence": "روابط داخلية مكسورة=False"
+      },
+      "oq.7": {
+       "pass": false,
+       "evidence": "روابط داخلة=0 (عينة جزئية — مش دليل يتامى)"
+      },
+      "oq.8": {
+       "pass": true,
+       "evidence": "تكرار العنوان=1"
+      },
+      "oq.9": {
+       "pass": true,
+       "evidence": "canonical=https://msalah3003-blip.github.io/tiktok-privacy.html"
+      },
+      "oq.10": {
+       "pass": true,
+       "evidence": "lang=ar dir=rtl"
+      },
+      "oq.11": {
+       "pass": false,
+       "evidence": "روابط خارجية=1 · نطاقات=0"
+      },
+      "oq.12": {
+       "pass": false,
+       "evidence": "alt وصفي=False"
+      }
+     }
+    },
+    {
+     "url": "https://msalah3003-blip.github.io/trends/",
+     "status": 200,
+     "eligible": false,
+     "passed_oq": 5,
+     "passed_oq_any": 5,
+     "words": 43,
+     "title": "نبض الترند: ما يرتفع الآن، بمصدره ووقته",
+     "reasons": [
+      {
+       "id": "oq.1",
+       "title": "1200 كلمة على الأقل",
+       "status": "fail",
+       "evidence": "كلمات=43 (الحد 1200)"
+      },
+      {
+       "id": "oq.2",
+       "title": "5 مؤسسات مصادر",
+       "status": "fail",
+       "evidence": "مؤسسات=0 []"
+      },
+      {
+       "id": "oq.3",
+       "title": "3 مصادر غير ويكيميديا",
+       "status": "fail",
+       "evidence": "غير ويكيميديا=0 []"
+      },
+      {
+       "id": "oq.4",
+       "title": "5 روابط داخلية مع الرئيسية",
+       "status": "fail",
+       "evidence": "روابط داخلية=2 · رابط الرئيسية=False"
+      },
+      {
+       "id": "oq.5b",
+       "title": "جملة حساب بأي عملية (+ − × ÷)",
+       "status": "fail",
+       "evidence": "جملة بأي عملية بناتج=False"
+      }
+     ],
+     "oq": {
+      "oq.1": {
+       "pass": false,
+       "evidence": "كلمات=43 (الحد 1200)"
+      },
+      "oq.2": {
+       "pass": false,
+       "evidence": "مؤسسات=0 []"
+      },
+      "oq.3": {
+       "pass": false,
+       "evidence": "غير ويكيميديا=0 []"
+      },
+      "oq.4": {
+       "pass": false,
+       "evidence": "روابط داخلية=2 · رابط الرئيسية=False"
+      },
+      "oq.5": {
+       "pass": false,
+       "evidence": "جملة × أو ÷ بناتج=False"
+      },
+      "oq.5b": {
+       "pass": false,
+       "evidence": "جملة بأي عملية بناتج=False"
+      },
+      "oq.6": {
+       "pass": true,
+       "evidence": "روابط داخلية مكسورة=False"
+      },
+      "oq.7": {
+       "pass": false,
+       "evidence": "روابط داخلة=0 (عينة جزئية — مش دليل يتامى)"
+      },
+      "oq.8": {
+       "pass": true,
+       "evidence": "تكرار العنوان=1"
+      },
+      "oq.9": {
+       "pass": true,
+       "evidence": "canonical=https://msalah3003-blip.github.io/trends/"
+      },
+      "oq.10": {
+       "pass": true,
+       "evidence": "lang=ar dir=rtl"
+      },
+      "oq.11": {
+       "pass": true,
+       "evidence": "روابط خارجية=0 · نطاقات=0"
+      },
+      "oq.12": {
+       "pass": false,
+       "evidence": "alt وصفي=False"
+      }
+     }
+    },
+    {
+     "url": "https://msalah3003-blip.github.io/videos.html",
+     "status": 200,
+     "eligible": false,
+     "passed_oq": 6,
+     "passed_oq_any": 6,
+     "words": 546,
+     "title": "فيديوهات عالم واحد — كل قنوات الشبكة في صفحة",
+     "reasons": [
+      {
+       "id": "oq.1",
+       "title": "1200 كلمة على الأقل",
+       "status": "fail",
+       "evidence": "كلمات=546 (الحد 1200)"
+      },
+      {
+       "id": "oq.2",
+       "title": "5 مؤسسات مصادر",
+       "status": "fail",
+       "evidence": "مؤسسات=1 ['vimeo.com']"
+      },
+      {
+       "id": "oq.3",
+       "title": "3 مصادر غير ويكيميديا",
+       "status": "fail",
+       "evidence": "غير ويكيميديا=1 ['vimeo.com']"
+      },
+      {
+       "id": "oq.4",
+       "title": "5 روابط داخلية مع الرئيسية",
+       "status": "fail",
+       "evidence": "روابط داخلية=0 · رابط الرئيسية=False"
+      },
+      {
+       "id": "oq.5b",
+       "title": "جملة حساب بأي عملية (+ − × ÷)",
+       "status": "fail",
+       "evidence": "جملة بأي عملية بناتج=False"
+      }
+     ],
+     "oq": {
+      "oq.1": {
+       "pass": false,
+       "evidence": "كلمات=546 (الحد 1200)"
+      },
+      "oq.2": {
+       "pass": false,
+       "evidence": "مؤسسات=1 ['vimeo.com']"
+      },
+      "oq.3": {
+       "pass": false,
+       "evidence": "غير ويكيميديا=1 ['vimeo.com']"
+      },
+      "oq.4": {
+       "pass": false,
+       "evidence": "روابط داخلية=0 · رابط الرئيسية=False"
+      },
+      "oq.5": {
+       "pass": false,
+       "evidence": "جملة × أو ÷ بناتج=False"
+      },
+      "oq.5b": {
+       "pass": false,
+       "evidence": "جملة بأي عملية بناتج=False"
+      },
+      "oq.6": {
+       "pass": true,
+       "evidence": "روابط داخلية مكسورة=False"
+      },
+      "oq.7": {
+       "pass": true,
+       "evidence": "روابط داخلة=2 (عينة جزئية — مش دليل يتامى)"
+      },
+      "oq.8": {
+       "pass": true,
+       "evidence": "تكرار العنوان=1"
+      },
+      "oq.9": {
+       "pass": true,
+       "evidence": "canonical=https://msalah3003-blip.github.io/videos.html"
+      },
+      "oq.10": {
+       "pass": true,
+       "evidence": "lang=ar dir=rtl"
+      },
+      "oq.11": {
+       "pass": false,
+       "evidence": "روابط خارجية=44 · نطاقات=2"
+      },
+      "oq.12": {
+       "pass": true,
+       "evidence": "alt وصفي=True"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "url": "https://msalah3003-blip.github.io/simple-science",
+   "platform": "github",
+   "checked_at": "2026-12-14T10:30:26+0200",
+   "pages_checked": 4,
+   "google": {
+    "pass": 38,
+    "fail": 12,
+    "not_measured": 5,
+    "na": 1,
+    "pct": 76.0,
+    "band": {
+     "min": 60,
+     "key": "needs_fixes",
+     "label": "محتاج إصلاحات"
+    },
+    "blockers": []
+   },
+   "overqualified": {
+    "pages": 4,
+    "pages_all12": 2,
+    "pct": 50.0,
+    "pages_all12_confirmed": 0,
+    "pages_all12_any_operator": 2,
+    "pct_any_operator": 50.0,
+    "note": "all12 = صفر بنود فاشلة بين البنود المقيسة؛ confirmed = ومفيش بند غير مقيس كمان."
+   },
+   "gate": {
+    "eligible_pages": 3,
+    "excluded_pages": 1,
+    "eligible_pct": 75.0,
+    "criteria": [
+     "oq.1",
+     "oq.2",
+     "oq.3",
+     "oq.4",
+     "oq.5b",
+     "oq.9"
+    ]
+   },
+   "items": [
+    {
+     "id": "1.1",
+     "stage": 1,
+     "title": "الموقع يعمل دون أخطاء",
+     "status": "pass",
+     "evidence": "الرئيسية 200 · الصفحات [200, 200, 200, 200]",
+     "blocker": true,
+     "fix": "GitHub: Actions ← آخر نشر Pages، وشوف لو الـdeploy فشل. المشروع لازم يطلع index.html من الفرع المنشور."
+    },
+    {
+     "id": "1.2",
+     "stage": 1,
+     "title": "HTTPS وشهادة SSL سليمة",
+     "status": "pass",
+     "evidence": "https status=200 error=none",
+     "blocker": true,
+     "fix": "GitHub: Settings ← Pages ← Enforce HTTPS، واستنى إصدار الشهادة."
+    },
+    {
+     "id": "1.3",
+     "stage": 1,
+     "title": "إصدار أساسي موحد للدومين",
+     "status": "pass",
+     "evidence": "www.msalah3003-blip.github.io status=0 final=https://www.msalah3003-blip.github.io/",
+     "blocker": false,
+     "fix": "GitHub: الدومين على github.io بس، مفيش نسخة www، فالبند مقبول تلقائيًا."
+    },
+    {
+     "id": "1.4",
+     "stage": 1,
+     "title": "روابط HTTP تحول إلى HTTPS",
+     "status": "pass",
+     "evidence": "http -> 200 https://msalah3003-blip.github.io/simple-science/",
+     "blocker": true,
+     "fix": "GitHub: Enforce HTTPS مفعّل في Settings ← Pages."
+    },
+    {
+     "id": "1.5",
+     "stage": 1,
+     "title": "لا توجد حلقات تحويل",
+     "status": "pass",
+     "evidence": "سلسلة التحويل: [0]",
+     "blocker": false,
+     "fix": "GitHub: شيل أي redirect rule في _redirects أو في Cloudflare بترجع لنفس المسار."
+    },
+    {
+     "id": "1.6",
+     "stage": 1,
+     "title": "السيرفر مستقر بلا أخطاء 5xx",
+     "status": "pass",
+     "evidence": "5xx=0 من 5 طلب",
+     "blocker": false,
+     "fix": "GitHub: أخطاء 5xx من Pages؛ أعد النشر وشوف حالة Pages."
+    },
+    {
+     "id": "1.7",
+     "stage": 1,
+     "title": "الصفحات المهمة تعيد 200",
+     "status": "pass",
+     "evidence": "الرئيسية 200 · الصفحات [200, 200, 200, 200] · sitemap ok",
+     "blocker": true,
+     "fix": "GitHub: تأكد إن index.html موجود في جذر المشروع وإن sitemap.xml متولّد ومرفوع."
+    },
+    {
+     "id": "1.8",
+     "stage": 1,
+     "title": "لا صفحات أساسية تتطلب تسجيل دخول",
+     "status": "pass",
+     "evidence": "401/403=[]",
+     "blocker": true,
+     "fix": "GitHub: المشروع عام (Public) وPages منشور للعامة، مش Private."
+    },
+    {
+     "id": "2.1",
+     "stage": 2,
+     "title": "robots.txt موجود أو إعداداته صحيحة",
+     "status": "pass",
+     "evidence": "مفيش robots.txt (404) ومفيش أي حجب — الافتراضي سماح",
+     "blocker": false,
+     "fix": "GitHub: ضيف robots.txt في الجذر فيه Sitemap: وأي Allow مطلوب."
+    },
+    {
+     "id": "2.2",
+     "stage": 2,
+     "title": "Robots.txt لا يمنع الصفحات المهمة",
+     "status": "pass",
+     "evidence": "Disallow=لا شيء",
+     "blocker": true,
+     "fix": "GitHub: راجع robots.txt وشيل أي Disallow على / أو على مجلد المقالات."
+    },
+    {
+     "id": "2.3",
+     "stage": 2,
+     "title": "لا يوجد Meta Noindex غير مقصود",
+     "status": "pass",
+     "evidence": "noindex على: لا شيء",
+     "blocker": true,
+     "fix": "GitHub: شيل <meta name=robots content=noindex> من القالب أو من الصفحة."
+    },
+    {
+     "id": "2.4",
+     "stage": 2,
+     "title": "لا يوجد X-Robots-Tag مانع",
+     "status": "pass",
+     "evidence": "X-Robots-Tag noindex=0",
+     "blocker": true,
+     "fix": "GitHub: شيل أي ترويسة X-Robots-Tag من Cloudflare أو من إعدادات المستودع."
+    },
+    {
+     "id": "2.5",
+     "stage": 2,
+     "title": "Googlebot يصل إلى المحتوى الأساسي",
+     "status": "pass",
+     "evidence": "Googlebot status=200 bytes=73805 من 73805",
+     "blocker": true,
+     "fix": "GitHub: مفيش حجب؛ لو فيه Cloudflare challenge على المسار شيله للزوار العاديين."
+    },
+    {
+     "id": "2.6",
+     "stage": 2,
+     "title": "المحتوى الأساسي يظهر لمحرك البحث",
+     "status": "pass",
+     "evidence": "كلمات HTML الخام=755 (لو الصفحة SPA يبقى محتاج تنفيذ JS)",
+     "blocker": true,
+     "fix": "GitHub: لو الصفحة SPA، أضف prerender أو HTML ثابت للمحتوى الأساسي."
+    },
+    {
+     "id": "2.7",
+     "stage": 2,
+     "title": "لا توجد أخطاء Canonical",
+     "status": "pass",
+     "evidence": "ناقص=لا · هوست مختلف=لا",
+     "blocker": true,
+     "fix": "GitHub: ضيف <link rel=canonical> في head لكل صفحة يشاور على نفسها."
+    },
+    {
+     "id": "2.8",
+     "stage": 2,
+     "title": "كل صفحة أساسية تستخدم Canonical صحيح",
+     "status": "pass",
+     "evidence": "canonical مختلف: لا شيء",
+     "blocker": true,
+     "fix": "GitHub: تأكد إن canonical فيه المسار الكامل والامتداد الصح (.html)."
+    },
+    {
+     "id": "2.9",
+     "stage": 2,
+     "title": "لا صفحات مهمة محجوبة بإعدادات المنصة",
+     "status": "pass",
+     "evidence": "تركيب 2.3+2.4+robots+sitemap",
+     "blocker": true,
+     "fix": "GitHub: راجع إعدادات Pages وrobots والترويسات مرة واحدة."
+    },
+    {
+     "id": "3.1",
+     "stage": 3,
+     "title": "يوجد Sitemap صحيح",
+     "status": "pass",
+     "evidence": "ملفات [200] · روابط 81",
+     "blocker": false,
+     "fix": "GitHub: ولّد sitemap.xml فيه كل صفحات المحتوى وحطه في الجذر."
+    },
+    {
+     "id": "3.2",
+     "stage": 3,
+     "title": "Sitemap يحتوي على الصفحات الأساسية فقط",
+     "status": "pass",
+     "evidence": "روابط غير محتوى=لا · مكرر=0",
+     "blocker": false,
+     "fix": "GitHub: استثني صفحات البحث والوسوم من توليد الخريطة."
+    },
+    {
+     "id": "3.3",
+     "stage": 3,
+     "title": "الصفحات المهمة مرتبطة بروابط داخلية",
+     "status": "pass",
+     "evidence": "روابط داخلية لكل صفحة=[8, 5, 5, 5]",
+     "blocker": false,
+     "fix": "GitHub: ضيف بلوك «اقرأ كمان» في كل صفحة فيه روابط لصفحات تانية."
+    },
+    {
+     "id": "3.4",
+     "stage": 3,
+     "title": "لا توجد صفحات يتيمة مهمة",
+     "status": "pass",
+     "evidence": "2/10 من أحدث روابط الخريطة ليها رابط داخلي",
+     "blocker": false,
+     "fix": "GitHub: ضيف صفحة فهرس بتوصل لكل صفحة، أو لينك من الرئيسية."
+    },
+    {
+     "id": "3.5",
+     "stage": 3,
+     "title": "لا توجد روابط داخلية مكسورة",
+     "status": "pass",
+     "evidence": "فحص 20 رابط داخلي · مكسور=صفر",
+     "blocker": false,
+     "fix": "GitHub: صحّح المسارات النسبية، خصوصًا لو الصفحة اتنقلت."
+    },
+    {
+     "id": "3.6",
+     "stage": 3,
+     "title": "لا توجد سلاسل تحويلات طويلة",
+     "status": "pass",
+     "evidence": "عدد القفزات=0",
+     "blocker": false,
+     "fix": "GitHub: شيل أي تحويل وسيط في _redirects."
+    },
+    {
+     "id": "3.7",
+     "stage": 3,
+     "title": "روابط URL واضحة وثابتة",
+     "status": "pass",
+     "evidence": "روابط مولّدة/باراميتر=لا",
+     "blocker": false,
+     "fix": "GitHub: أسماء ملفات بمعنى بدل أرقام أو مسارات عشوائية."
+    },
+    {
+     "id": "3.8",
+     "stage": 3,
+     "title": "صفحات الفلاتر والبحث لا تنشئ تكرارًا",
+     "status": "pass",
+     "evidence": "صفحات فلترة في الخريطة=لا",
+     "blocker": false,
+     "fix": "GitHub: مفيش صفحات بحث مولّدة؛ لو فيه، احجبها في robots."
+    },
+    {
+     "id": "3.9",
+     "stage": 3,
+     "title": "التصنيفات والأقسام منظمة",
+     "status": "fail",
+     "evidence": "مفيش تصنيفات مربوطة من المقالات",
+     "blocker": false,
+     "fix": "GitHub: اعمل صفحات أقسام أو وسوم بتربط المقالات."
+    },
+    {
+     "id": "3.10",
+     "stage": 3,
+     "title": "توجد صفحة 404 مناسبة",
+     "status": "fail",
+     "evidence": "404 status=404 · صفحة بهوية الموقع=False",
+     "blocker": false,
+     "fix": "GitHub: ضيف 404.html في الجذر."
+    },
+    {
+     "id": "4.1",
+     "stage": 4,
+     "title": "كل صفحة لها Title فريد",
+     "status": "pass",
+     "evidence": "5 عنوان مميز من 5",
+     "blocker": false,
+     "fix": "GitHub: عنوان مختلف لكل صفحة."
+    },
+    {
+     "id": "4.2",
+     "stage": 4,
+     "title": "كل صفحة مهمة لها Meta Description مناسب",
+     "status": "fail",
+     "evidence": "وصف ناقص/قصير على: ['https://msalah3003-blip.github.io/simple-science/WFPDHX2VJeg.html']",
+     "blocker": false,
+     "fix": "GitHub: ضيف meta description لكل صفحة."
+    },
+    {
+     "id": "4.3",
+     "stage": 4,
+     "title": "يوجد H1 واضح",
+     "status": "pass",
+     "evidence": "صفحات مش فيها H1 واحد: لا شيء",
+     "blocker": false,
+     "fix": "GitHub: H1 واحد في الصفحة، والباقي H2."
+    },
+    {
+     "id": "4.4",
+     "stage": 4,
+     "title": "العناوين H2 وH3 منظمة",
+     "status": "fail",
+     "evidence": "H2/H3 لكل صفحة=[(0, 0), (8, 0), (12, 0), (6, 6)]",
+     "blocker": false,
+     "fix": "GitHub: نفس القاعدة، ومتحولش نص عادي لعنوان بالشكل بس."
+    },
+    {
+     "id": "4.5",
+     "stage": 4,
+     "title": "المحتوى أصلي ويقدم قيمة",
+     "status": "fail",
+     "evidence": "كلمات=[59, 1304, 1225, 1280] · نصوص مكررة=0",
+     "blocker": false,
+     "fix": "GitHub: وسّع الصفحة بمحتوى أصلي."
+    },
+    {
+     "id": "4.6",
+     "stage": 4,
+     "title": "المحتوى يجيب عن نية البحث",
+     "status": "not measured",
+     "evidence": "نية البحث تحتاج مراجعة تحريرية؛ القياس الآلي مش دليل",
+     "blocker": false,
+     "fix": "GitHub: نفس القاعدة."
+    },
+    {
+     "id": "4.7",
+     "stage": 4,
+     "title": "لا توجد صفحات فارغة",
+     "status": "fail",
+     "evidence": "صفحات تحت 300 كلمة=['https://msalah3003-blip.github.io/simple-science/WFPDHX2VJeg.html']",
+     "blocker": false,
+     "fix": "GitHub: احذف الصفحات الفارغة أو ادمجها."
+    },
+    {
+     "id": "4.8",
+     "stage": 4,
+     "title": "لا توجد مقالات منسوخة",
+     "status": "pass",
+     "evidence": "نصوص متطابقة بين الصفحات=0",
+     "blocker": false,
+     "fix": "GitHub: نفس القاعدة."
+    },
+    {
+     "id": "4.9",
+     "stage": 4,
+     "title": "الصور محسنة ولها Alt وصفي",
+     "status": "pass",
+     "evidence": "صور بـalt وصفي=2/2",
+     "blocker": false,
+     "fix": "GitHub: ضيف alt وصفي لكل <img>."
+    },
+    {
+     "id": "4.10",
+     "stage": 4,
+     "title": "توجد روابط داخلية ذات صلة",
+     "status": "pass",
+     "evidence": "روابط داخلية لكل مقال=[8, 5, 5, 5]",
+     "blocker": false,
+     "fix": "GitHub: ضيف روابط لمقالات مرتبطة."
+    },
+    {
+     "id": "4.11",
+     "stage": 4,
+     "title": "معلومات الكاتب أو الجهة الناشرة",
+     "status": "fail",
+     "evidence": "اسم كاتب/جهة ناشرة في schema أو رابط عن الموقع",
+     "blocker": false,
+     "fix": "GitHub: أضف صفحة عن الموقع واسم الناشر."
+    },
+    {
+     "id": "4.12",
+     "stage": 4,
+     "title": "مصادر موثوقة للموضوعات",
+     "status": "pass",
+     "evidence": "روابط خارجية لكل مقال=[2, 6, 6, 9]",
+     "blocker": false,
+     "fix": "GitHub: ضيف قسم مصادر في كل صفحة محتوى."
+    },
+    {
+     "id": "5.1",
+     "stage": 5,
+     "title": "الموقع متوافق مع الهواتف",
+     "status": "pass",
+     "evidence": "viewport='width=device-width,initial-scale=1'",
+     "blocker": false,
+     "fix": "GitHub: ضيف <meta name=viewport content=width=device-width,initial-scale=1>."
+    },
+    {
+     "id": "5.2",
+     "stage": 5,
+     "title": "المحتوى الأساسي متاح على نسخة الهاتف",
+     "status": "pass",
+     "evidence": "موبايل status=200 كلمات=11468 مقابل 685",
+     "blocker": false,
+     "fix": "GitHub: تأكد إن المحتوى مش مخفي بـCSS على الموبايل."
+    },
+    {
+     "id": "5.3",
+     "stage": 5,
+     "title": "الصفحات سهلة الاستخدام والتنقل",
+     "status": "pass",
+     "evidence": "روابط تنقل=3 · روابط داخلية=64",
+     "blocker": false,
+     "fix": "GitHub: ضيف هيدر فيه روابط الأقسام."
+    },
+    {
+     "id": "5.4",
+     "stage": 5,
+     "title": "الصور مضغوطة",
+     "status": "pass",
+     "evidence": "أحجام=[82, 14, 83, 55, 39] كيلوبايت · أكبر من 250=0",
+     "blocker": false,
+     "fix": "GitHub: اضغط الصور وحولها WebP."
+    },
+    {
+     "id": "5.5",
+     "stage": 5,
+     "title": "لا توجد ملفات تعطل تحميل المحتوى",
+     "status": "pass",
+     "evidence": "سكربتات رأس=1 · ستايلات=2",
+     "blocker": false,
+     "fix": "GitHub: دمج الستايلات واستخدام defer."
+    },
+    {
+     "id": "5.6",
+     "stage": 5,
+     "title": "LCP لا يتجاوز 2.5 ثانية",
+     "status": "not measured",
+     "evidence": "PageSpeed Insights مش متاح في التشغيل ده — القياس محتاج مصدر بيانات حقيقي",
+     "blocker": false,
+     "fix": "GitHub: حسّن أكبر صورة/عنوان في أول الشاشة."
+    },
+    {
+     "id": "5.7",
+     "stage": 5,
+     "title": "INP لا يتجاوز 200 مللي ثانية",
+     "status": "not measured",
+     "evidence": "PageSpeed Insights مش متاح في التشغيل ده — القياس محتاج مصدر بيانات حقيقي",
+     "blocker": false,
+     "fix": "GitHub: قلل الجافاسكربت في التحميل الأول."
+    },
+    {
+     "id": "5.8",
+     "stage": 5,
+     "title": "CLS لا يتجاوز 0.1",
+     "status": "not measured",
+     "evidence": "PageSpeed Insights مش متاح في التشغيل ده — القياس محتاج مصدر بيانات حقيقي",
+     "blocker": false,
+     "fix": "GitHub: حدد أبعاد الصور والخطوط مسبقًا."
+    },
+    {
+     "id": "5.9",
+     "stage": 5,
+     "title": "لا توجد إعلانات أو نوافذ تحجب المحتوى",
+     "status": "not measured",
+     "evidence": "سكربتات إعلانات متداخلة=مفيش دليل — مش معناه إن مفيش إعلان",
+     "blocker": false,
+     "fix": "GitHub: مفيش إعلانات على صفحات المشاريع."
+    },
+    {
+     "id": "6.1",
+     "stage": 6,
+     "title": "صفحة من نحن موجودة عند الحاجة",
+     "status": "fail",
+     "evidence": "رابط عن الموقع",
+     "blocker": false,
+     "fix": "GitHub: أنشئ about/index.html واربطها."
+    },
+    {
+     "id": "6.2",
+     "stage": 6,
+     "title": "صفحة اتصل بنا أو وسيلة تواصل",
+     "status": "pass",
+     "evidence": "رابط تواصل",
+     "blocker": false,
+     "fix": "GitHub: أنشئ contact/index.html أو لينك تواصل واضح."
+    },
+    {
+     "id": "6.3",
+     "stage": 6,
+     "title": "سياسة الخصوصية موجودة عند الحاجة",
+     "status": "fail",
+     "evidence": "رابط خصوصية",
+     "blocker": false,
+     "fix": "GitHub: اربط كل صفحة بصفحة الخصوصية في الجذر."
+    },
+    {
+     "id": "6.4",
+     "stage": 6,
+     "title": "الشروط وإخلاء المسؤولية",
+     "status": "fail",
+     "evidence": "رابط شروط",
+     "blocker": false,
+     "fix": "GitHub: اربط صفحة الشروط من الفوتر."
+    },
+    {
+     "id": "6.5",
+     "stage": 6,
+     "title": "بيانات المؤسسة أو الكاتب واضحة",
+     "status": "fail",
+     "evidence": "بيانات كاتب/ناشر",
+     "blocker": false,
+     "fix": "GitHub: اسم الناشر في الفوتر وصفحة عن الموقع."
+    },
+    {
+     "id": "6.6",
+     "stage": 6,
+     "title": "Schema مناسبة لنوع الصفحة",
+     "status": "fail",
+     "evidence": "أنواع schema=مفيش",
+     "blocker": false,
+     "fix": "GitHub: ضيف JSON-LD نوعه Article أو WebPage."
+    },
+    {
+     "id": "6.7",
+     "stage": 6,
+     "title": "لا توجد بيانات منظمة مضللة",
+     "status": "pass",
+     "evidence": "تقييمات في schema=لا",
+     "blocker": false,
+     "fix": "GitHub: شيل أي تقييم أو سعر مش حقيقي."
+    },
+    {
+     "id": "6.8",
+     "stage": 6,
+     "title": "المعلومات التجارية متسقة",
+     "status": "na",
+     "evidence": "محتوى تجاري=مفيش",
+     "blocker": false,
+     "fix": "GitHub: نفس القاعدة."
+    }
+   ],
+   "pages": [
+    {
+     "url": "https://msalah3003-blip.github.io/simple-science/WFPDHX2VJeg.html",
+     "status": 200,
+     "eligible": false,
+     "passed_oq": 5,
+     "passed_oq_any": 6,
+     "words": 59,
+     "title": "البرق مش شرارة، ده فصل شحن · عالم واحد",
+     "reasons": [
+      {
+       "id": "oq.1",
+       "title": "1200 كلمة على الأقل",
+       "status": "fail",
+       "evidence": "كلمات=59 (الحد 1200)"
+      },
+      {
+       "id": "oq.2",
+       "title": "5 مؤسسات مصادر",
+       "status": "fail",
+       "evidence": "مؤسسات=0 []"
+      },
+      {
+       "id": "oq.3",
+       "title": "3 مصادر غير ويكيميديا",
+       "status": "fail",
+       "evidence": "غير ويكيميديا=0 []"
+      }
+     ],
+     "oq": {
+      "oq.1": {
+       "pass": false,
+       "evidence": "كلمات=59 (الحد 1200)"
+      },
+      "oq.2": {
+       "pass": false,
+       "evidence": "مؤسسات=0 []"
+      },
+      "oq.3": {
+       "pass": false,
+       "evidence": "غير ويكيميديا=0 []"
+      },
+      "oq.4": {
+       "pass": true,
+       "evidence": "روابط داخلية=8 · رابط الرئيسية=True"
+      },
+      "oq.5": {
+       "pass": false,
+       "evidence": "جملة × أو ÷ بناتج=False"
+      },
+      "oq.5b": {
+       "pass": true,
+       "evidence": "جملة بأي عملية بناتج=True"
+      },
+      "oq.6": {
+       "pass": true,
+       "evidence": "روابط داخلية مكسورة=False"
+      },
+      "oq.7": {
+       "pass": false,
+       "evidence": "روابط داخلة=0 (عينة جزئية — مش دليل يتامى)"
+      },
+      "oq.8": {
+       "pass": true,
+       "evidence": "تكرار العنوان=1"
+      },
+      "oq.9": {
+       "pass": true,
+       "evidence": "canonical=https://msalah3003-blip.github.io/simple-science/WFPDHX2VJeg.html"
+      },
+      "oq.10": {
+       "pass": true,
+       "evidence": "lang=ar dir=rtl"
+      },
+      "oq.11": {
+       "pass": false,
+       "evidence": "روابط خارجية=2 · نطاقات=0"
+      },
+      "oq.12": {
+       "pass": false,
+       "evidence": "alt وصفي=False"
+      }
+     }
+    },
+    {
+     "url": "https://msalah3003-blip.github.io/simple-science/en/europa-clipper.html",
+     "status": 200,
+     "eligible": true,
+     "passed_oq": 11,
+     "passed_oq_any": 12,
+     "words": 1304,
+     "title": "Why a telescope on Earth saw a spacecraft on its way to Jupiter · Simple Science",
+     "reasons": [],
+     "oq": {
+      "oq.1": {
+       "pass": true,
+       "evidence": "كلمات=1304 (الحد 1200)"
+      },
+      "oq.2": {
+       "pass": true,
+       "evidence": "مؤسسات=5 ['nasa.gov', 'nature.com', 'planetary.org', 'space.com', 'springer.com']"
+      },
+      "oq.3": {
+       "pass": true,
+       "evidence": "غير ويكيميديا=5 ['nasa.gov', 'nature.com', 'planetary.org', 'space.com', 'springer.com']"
+      },
+      "oq.4": {
+       "pass": true,
+       "evidence": "روابط داخلية=5 · رابط الرئيسية=True"
+      },
+      "oq.5": {
+       "pass": true,
+       "evidence": "جملة × أو ÷ بناتج=True"
+      },
+      "oq.5b": {
+       "pass": true,
+       "evidence": "جملة بأي عملية بناتج=True"
+      },
+      "oq.6": {
+       "pass": true,
+       "evidence": "روابط داخلية مكسورة=False"
+      },
+      "oq.7": {
+       "pass": false,
+       "evidence": "روابط داخلة=0 (عينة جزئية — مش دليل يتامى)"
+      },
+      "oq.8": {
+       "pass": true,
+       "evidence": "تكرار العنوان=1"
+      },
+      "oq.9": {
+       "pass": true,
+       "evidence": "canonical=https://msalah3003-blip.github.io/simple-science/en/europa-clipper.html"
+      },
+      "oq.10": {
+       "pass": true,
+       "evidence": "lang=en dir=ltr"
+      },
+      "oq.11": {
+       "pass": true,
+       "evidence": "روابط خارجية=6 · نطاقات=6"
+      },
+      "oq.12": {
+       "pass": true,
+       "evidence": "alt وصفي=True"
+      }
+     }
+    },
+    {
+     "url": "https://msalah3003-blip.github.io/simple-science/europa-clipper.html",
+     "status": 200,
+     "eligible": true,
+     "passed_oq": 11,
+     "passed_oq_any": 12,
+     "words": 1225,
+     "title": "تلسكوب على الأرض شاف مركبة في طريقها للمشتري · عالم واحد",
+     "reasons": [],
+     "oq": {
+      "oq.1": {
+       "pass": true,
+       "evidence": "كلمات=1225 (الحد 1200)"
+      },
+      "oq.2": {
+       "pass": true,
+       "evidence": "مؤسسات=5 ['nasa.gov', 'nature.com', 'planetary.org', 'space.com', 'springer.com']"
+      },
+      "oq.3": {
+       "pass": true,
+       "evidence": "غير ويكيميديا=5 ['nasa.gov', 'nature.com', 'planetary.org', 'space.com', 'springer.com']"
+      },
+      "oq.4": {
+       "pass": true,
+       "evidence": "روابط داخلية=5 · رابط الرئيسية=True"
+      },
+      "oq.5": {
+       "pass": true,
+       "evidence": "جملة × أو ÷ بناتج=True"
+      },
+      "oq.5b": {
+       "pass": true,
+       "evidence": "جملة بأي عملية بناتج=True"
+      },
+      "oq.6": {
+       "pass": true,
+       "evidence": "روابط داخلية مكسورة=False"
+      },
+      "oq.7": {
+       "pass": false,
+       "evidence": "روابط داخلة=0 (عينة جزئية — مش دليل يتامى)"
+      },
+      "oq.8": {
+       "pass": true,
+       "evidence": "تكرار العنوان=1"
+      },
+      "oq.9": {
+       "pass": true,
+       "evidence": "canonical=https://msalah3003-blip.github.io/simple-science/europa-clipper.html"
+      },
+      "oq.10": {
+       "pass": true,
+       "evidence": "lang=ar dir=rtl"
+      },
+      "oq.11": {
+       "pass": true,
+       "evidence": "روابط خارجية=6 · نطاقات=6"
+      },
+      "oq.12": {
+       "pass": true,
+       "evidence": "alt وصفي=True"
+      }
+     }
+    },
+    {
+     "url": "https://msalah3003-blip.github.io/simple-science/school-toilet-avoidance.html",
+     "status": 200,
+     "eligible": true,
+     "passed_oq": 10,
+     "passed_oq_any": 11,
+     "words": 1280,
+     "title": "ليه الأطفال بيتجنبوا حمام المدرسة؟ اللي بيحصل في الجسم مش بسيط · عالم واحد",
+     "reasons": [],
+     "oq": {
+      "oq.1": {
+       "pass": true,
+       "evidence": "كلمات=1280 (الحد 1200)"
+      },
+      "oq.2": {
+       "pass": true,
+       "evidence": "مؤسسات=6 ['cdc.gov', 'gov.wales', 'jamanetwork.com', 'nih.gov', 'springer.com', 'who.int']"
+      },
+      "oq.3": {
+       "pass": true,
+       "evidence": "غير ويكيميديا=6 ['cdc.gov', 'gov.wales', 'jamanetwork.com', 'nih.gov', 'springer.com', 'who.int']"
+      },
+      "oq.4": {
+       "pass": true,
+       "evidence": "روابط داخلية=5 · رابط الرئيسية=True"
+      },
+      "oq.5": {
+       "pass": true,
+       "evidence": "جملة × أو ÷ بناتج=True"
+      },
+      "oq.5b": {
+       "pass": true,
+       "evidence": "جملة بأي عملية بناتج=True"
+      },
+      "oq.6": {
+       "pass": true,
+       "evidence": "روابط داخلية مكسورة=False"
+      },
+      "oq.7": {
+       "pass": false,
+       "evidence": "روابط داخلة=0 (عينة جزئية — مش دليل يتامى)"
+      },
+      "oq.8": {
+       "pass": true,
+       "evidence": "تكرار العنوان=1"
+      },
+      "oq.9": {
+       "pass": true,
+       "evidence": "canonical=https://msalah3003-blip.github.io/simple-science/school-toilet-avoidance.html"
+      },
+      "oq.10": {
+       "pass": true,
+       "evidence": "lang=ar dir=rtl"
+      },
+      "oq.11": {
+       "pass": true,
+       "evidence": "روابط خارجية=9 · نطاقات=9"
+      },
+      "oq.12": {
+       "pass": false,
+       "evidence": "alt وصفي=False"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "url": "https://msalah3003-blip.github.io/adawatik",
+   "platform": "github",
+   "checked_at": "2026-12-14T10:30:26+0200",
+   "pages_checked": 4,
+   "google": {
+    "pass": 38,
+    "fail": 11,
+    "not_measured": 7,
+    "na": 0,
+    "pct": 77.6,
+    "band": {
+     "min": 60,
+     "key": "needs_fixes",
+     "label": "محتاج إصلاحات"
+    },
+    "blockers": []
+   },
+   "overqualified": {
+    "pages": 4,
+    "pages_all12": 0,
+    "pct": 0.0,
+    "pages_all12_confirmed": 0,
+    "pages_all12_any_operator": 0,
+    "pct_any_operator": 0.0,
+    "note": "all12 = صفر بنود فاشلة بين البنود المقيسة؛ confirmed = ومفيش بند غير مقيس كمان."
+   },
+   "gate": {
+    "eligible_pages": 1,
+    "excluded_pages": 3,
+    "eligible_pct": 25.0,
+    "criteria": [
+     "oq.1",
+     "oq.2",
+     "oq.3",
+     "oq.4",
+     "oq.5b",
+     "oq.9"
+    ]
+   },
+   "items": [
+    {
+     "id": "1.1",
+     "stage": 1,
+     "title": "الموقع يعمل دون أخطاء",
+     "status": "pass",
+     "evidence": "الرئيسية 200 · الصفحات [200, 200, 200, 200]",
+     "blocker": true,
+     "fix": "GitHub: Actions ← آخر نشر Pages، وشوف لو الـdeploy فشل. المشروع لازم يطلع index.html من الفرع المنشور."
+    },
+    {
+     "id": "1.2",
+     "stage": 1,
+     "title": "HTTPS وشهادة SSL سليمة",
+     "status": "pass",
+     "evidence": "https status=200 error=none",
+     "blocker": true,
+     "fix": "GitHub: Settings ← Pages ← Enforce HTTPS، واستنى إصدار الشهادة."
+    },
+    {
+     "id": "1.3",
+     "stage": 1,
+     "title": "إصدار أساسي موحد للدومين",
+     "status": "pass",
+     "evidence": "www.msalah3003-blip.github.io status=0 final=https://www.msalah3003-blip.github.io/",
+     "blocker": false,
+     "fix": "GitHub: الدومين على github.io بس، مفيش نسخة www، فالبند مقبول تلقائيًا."
+    },
+    {
+     "id": "1.4",
+     "stage": 1,
+     "title": "روابط HTTP تحول إلى HTTPS",
+     "status": "pass",
+     "evidence": "http -> 200 https://msalah3003-blip.github.io/adawatik/",
+     "blocker": true,
+     "fix": "GitHub: Enforce HTTPS مفعّل في Settings ← Pages."
+    },
+    {
+     "id": "1.5",
+     "stage": 1,
+     "title": "لا توجد حلقات تحويل",
+     "status": "pass",
+     "evidence": "سلسلة التحويل: [0]",
+     "blocker": false,
+     "fix": "GitHub: شيل أي redirect rule في _redirects أو في Cloudflare بترجع لنفس المسار."
+    },
+    {
+     "id": "1.6",
+     "stage": 1,
+     "title": "السيرفر مستقر بلا أخطاء 5xx",
+     "status": "pass",
+     "evidence": "5xx=0 من 5 طلب",
+     "blocker": false,
+     "fix": "GitHub: أخطاء 5xx من Pages؛ أعد النشر وشوف حالة Pages."
+    },
+    {
+     "id": "1.7",
+     "stage": 1,
+     "title": "الصفحات المهمة تعيد 200",
+     "status": "pass",
+     "evidence": "الرئيسية 200 · الصفحات [200, 200, 200, 200] · sitemap ok",
+     "blocker": true,
+     "fix": "GitHub: تأكد إن index.html موجود في جذر المشروع وإن sitemap.xml متولّد ومرفوع."
+    },
+    {
+     "id": "1.8",
+     "stage": 1,
+     "title": "لا صفحات أساسية تتطلب تسجيل دخول",
+     "status": "pass",
+     "evidence": "401/403=[]",
+     "blocker": true,
+     "fix": "GitHub: المشروع عام (Public) وPages منشور للعامة، مش Private."
+    },
+    {
+     "id": "2.1",
+     "stage": 2,
+     "title": "robots.txt موجود أو إعداداته صحيحة",
+     "status": "pass",
+     "evidence": "robots.txt 200 · 87 بايت",
+     "blocker": false,
+     "fix": "GitHub: ضيف robots.txt في الجذر فيه Sitemap: وأي Allow مطلوب."
+    },
+    {
+     "id": "2.2",
+     "stage": 2,
+     "title": "Robots.txt لا يمنع الصفحات المهمة",
+     "status": "pass",
+     "evidence": "Disallow=لا شيء",
+     "blocker": true,
+     "fix": "GitHub: راجع robots.txt وشيل أي Disallow على / أو على مجلد المقالات."
+    },
+    {
+     "id": "2.3",
+     "stage": 2,
+     "title": "لا يوجد Meta Noindex غير مقصود",
+     "status": "pass",
+     "evidence": "noindex على: لا شيء",
+     "blocker": true,
+     "fix": "GitHub: شيل <meta name=robots content=noindex> من القالب أو من الصفحة."
+    },
+    {
+     "id": "2.4",
+     "stage": 2,
+     "title": "لا يوجد X-Robots-Tag مانع",
+     "status": "pass",
+     "evidence": "X-Robots-Tag noindex=0",
+     "blocker": true,
+     "fix": "GitHub: شيل أي ترويسة X-Robots-Tag من Cloudflare أو من إعدادات المستودع."
+    },
+    {
+     "id": "2.5",
+     "stage": 2,
+     "title": "Googlebot يصل إلى المحتوى الأساسي",
+     "status": "pass",
+     "evidence": "Googlebot status=200 bytes=12406 من 12406",
+     "blocker": true,
+     "fix": "GitHub: مفيش حجب؛ لو فيه Cloudflare challenge على المسار شيله للزوار العاديين."
+    },
+    {
+     "id": "2.6",
+     "stage": 2,
+     "title": "المحتوى الأساسي يظهر لمحرك البحث",
+     "status": "pass",
+     "evidence": "كلمات HTML الخام=556 (لو الصفحة SPA يبقى محتاج تنفيذ JS)",
+     "blocker": true,
+     "fix": "GitHub: لو الصفحة SPA، أضف prerender أو HTML ثابت للمحتوى الأساسي."
+    },
+    {
+     "id": "2.7",
+     "stage": 2,
+     "title": "لا توجد أخطاء Canonical",
+     "status": "pass",
+     "evidence": "ناقص=لا · هوست مختلف=لا",
+     "blocker": true,
+     "fix": "GitHub: ضيف <link rel=canonical> في head لكل صفحة يشاور على نفسها."
+    },
+    {
+     "id": "2.8",
+     "stage": 2,
+     "title": "كل صفحة أساسية تستخدم Canonical صحيح",
+     "status": "pass",
+     "evidence": "canonical مختلف: لا شيء",
+     "blocker": true,
+     "fix": "GitHub: تأكد إن canonical فيه المسار الكامل والامتداد الصح (.html)."
+    },
+    {
+     "id": "2.9",
+     "stage": 2,
+     "title": "لا صفحات مهمة محجوبة بإعدادات المنصة",
+     "status": "pass",
+     "evidence": "تركيب 2.3+2.4+robots+sitemap",
+     "blocker": true,
+     "fix": "GitHub: راجع إعدادات Pages وrobots والترويسات مرة واحدة."
+    },
+    {
+     "id": "3.1",
+     "stage": 3,
+     "title": "يوجد Sitemap صحيح",
+     "status": "pass",
+     "evidence": "ملفات [200] · روابط 34",
+     "blocker": false,
+     "fix": "GitHub: ولّد sitemap.xml فيه كل صفحات المحتوى وحطه في الجذر."
+    },
+    {
+     "id": "3.2",
+     "stage": 3,
+     "title": "Sitemap يحتوي على الصفحات الأساسية فقط",
+     "status": "pass",
+     "evidence": "روابط غير محتوى=لا · مكرر=0",
+     "blocker": false,
+     "fix": "GitHub: استثني صفحات البحث والوسوم من توليد الخريطة."
+    },
+    {
+     "id": "3.3",
+     "stage": 3,
+     "title": "الصفحات المهمة مرتبطة بروابط داخلية",
+     "status": "fail",
+     "evidence": "روابط داخلية لكل صفحة=[4, 4, 6, 5]",
+     "blocker": false,
+     "fix": "GitHub: ضيف بلوك «اقرأ كمان» في كل صفحة فيه روابط لصفحات تانية."
+    },
+    {
+     "id": "3.4",
+     "stage": 3,
+     "title": "لا توجد صفحات يتيمة مهمة",
+     "status": "pass",
+     "evidence": "1/10 من أحدث روابط الخريطة ليها رابط داخلي",
+     "blocker": false,
+     "fix": "GitHub: ضيف صفحة فهرس بتوصل لكل صفحة، أو لينك من الرئيسية."
+    },
+    {
+     "id": "3.5",
+     "stage": 3,
+     "title": "لا توجد روابط داخلية مكسورة",
+     "status": "pass",
+     "evidence": "فحص 17 رابط داخلي · مكسور=صفر",
+     "blocker": false,
+     "fix": "GitHub: صحّح المسارات النسبية، خصوصًا لو الصفحة اتنقلت."
+    },
+    {
+     "id": "3.6",
+     "stage": 3,
+     "title": "لا توجد سلاسل تحويلات طويلة",
+     "status": "pass",
+     "evidence": "عدد القفزات=0",
+     "blocker": false,
+     "fix": "GitHub: شيل أي تحويل وسيط في _redirects."
+    },
+    {
+     "id": "3.7",
+     "stage": 3,
+     "title": "روابط URL واضحة وثابتة",
+     "status": "pass",
+     "evidence": "روابط مولّدة/باراميتر=لا",
+     "blocker": false,
+     "fix": "GitHub: أسماء ملفات بمعنى بدل أرقام أو مسارات عشوائية."
+    },
+    {
+     "id": "3.8",
+     "stage": 3,
+     "title": "صفحات الفلاتر والبحث لا تنشئ تكرارًا",
+     "status": "pass",
+     "evidence": "صفحات فلترة في الخريطة=لا",
+     "blocker": false,
+     "fix": "GitHub: مفيش صفحات بحث مولّدة؛ لو فيه، احجبها في robots."
+    },
+    {
+     "id": "3.9",
+     "stage": 3,
+     "title": "التصنيفات والأقسام منظمة",
+     "status": "fail",
+     "evidence": "مفيش تصنيفات مربوطة من المقالات",
+     "blocker": false,
+     "fix": "GitHub: اعمل صفحات أقسام أو وسوم بتربط المقالات."
+    },
+    {
+     "id": "3.10",
+     "stage": 3,
+     "title": "توجد صفحة 404 مناسبة",
+     "status": "pass",
+     "evidence": "404 status=404 · صفحة بهوية الموقع=True",
+     "blocker": false,
+     "fix": "GitHub: ضيف 404.html في الجذر."
+    },
+    {
+     "id": "4.1",
+     "stage": 4,
+     "title": "كل صفحة لها Title فريد",
+     "status": "pass",
+     "evidence": "5 عنوان مميز من 5",
+     "blocker": false,
+     "fix": "GitHub: عنوان مختلف لكل صفحة."
+    },
+    {
+     "id": "4.2",
+     "stage": 4,
+     "title": "كل صفحة مهمة لها Meta Description مناسب",
+     "status": "pass",
+     "evidence": "وصف ناقص/قصير على: لا شيء",
+     "blocker": false,
+     "fix": "GitHub: ضيف meta description لكل صفحة."
+    },
+    {
+     "id": "4.3",
+     "stage": 4,
+     "title": "يوجد H1 واضح",
+     "status": "pass",
+     "evidence": "صفحات مش فيها H1 واحد: لا شيء",
+     "blocker": false,
+     "fix": "GitHub: H1 واحد في الصفحة، والباقي H2."
+    },
+    {
+     "id": "4.4",
+     "stage": 4,
+     "title": "العناوين H2 وH3 منظمة",
+     "status": "fail",
+     "evidence": "H2/H3 لكل صفحة=[(2, 1), (3, 1), (16, 0), (0, 11)]",
+     "blocker": false,
+     "fix": "GitHub: نفس القاعدة، ومتحولش نص عادي لعنوان بالشكل بس."
+    },
+    {
+     "id": "4.5",
+     "stage": 4,
+     "title": "المحتوى أصلي ويقدم قيمة",
+     "status": "fail",
+     "evidence": "كلمات=[335, 632, 1573, 1360] · نصوص مكررة=0",
+     "blocker": false,
+     "fix": "GitHub: وسّع الصفحة بمحتوى أصلي."
+    },
+    {
+     "id": "4.6",
+     "stage": 4,
+     "title": "المحتوى يجيب عن نية البحث",
+     "status": "not measured",
+     "evidence": "نية البحث تحتاج مراجعة تحريرية؛ القياس الآلي مش دليل",
+     "blocker": false,
+     "fix": "GitHub: نفس القاعدة."
+    },
+    {
+     "id": "4.7",
+     "stage": 4,
+     "title": "لا توجد صفحات فارغة",
+     "status": "pass",
+     "evidence": "صفحات تحت 300 كلمة=لا شيء",
+     "blocker": false,
+     "fix": "GitHub: احذف الصفحات الفارغة أو ادمجها."
+    },
+    {
+     "id": "4.8",
+     "stage": 4,
+     "title": "لا توجد مقالات منسوخة",
+     "status": "pass",
+     "evidence": "نصوص متطابقة بين الصفحات=0",
+     "blocker": false,
+     "fix": "GitHub: نفس القاعدة."
+    },
+    {
+     "id": "4.9",
+     "stage": 4,
+     "title": "الصور محسنة ولها Alt وصفي",
+     "status": "not measured",
+     "evidence": "صور بـalt وصفي=0/0",
+     "blocker": false,
+     "fix": "GitHub: ضيف alt وصفي لكل <img>."
+    },
+    {
+     "id": "4.10",
+     "stage": 4,
+     "title": "توجد روابط داخلية ذات صلة",
+     "status": "pass",
+     "evidence": "روابط داخلية لكل مقال=[4, 4, 6, 5]",
+     "blocker": false,
+     "fix": "GitHub: ضيف روابط لمقالات مرتبطة."
+    },
+    {
+     "id": "4.11",
+     "stage": 4,
+     "title": "معلومات الكاتب أو الجهة الناشرة",
+     "status": "fail",
+     "evidence": "اسم كاتب/جهة ناشرة في schema أو رابط عن الموقع",
+     "blocker": false,
+     "fix": "GitHub: أضف صفحة عن الموقع واسم الناشر."
+    },
+    {
+     "id": "4.12",
+     "stage": 4,
+     "title": "مصادر موثوقة للموضوعات",
+     "status": "fail",
+     "evidence": "روابط خارجية لكل مقال=[0, 1, 7, 5]",
+     "blocker": false,
+     "fix": "GitHub: ضيف قسم مصادر في كل صفحة محتوى."
+    },
+    {
+     "id": "5.1",
+     "stage": 5,
+     "title": "الموقع متوافق مع الهواتف",
+     "status": "pass",
+     "evidence": "viewport='width=device-width,initial-scale=1'",
+     "blocker": false,
+     "fix": "GitHub: ضيف <meta name=viewport content=width=device-width,initial-scale=1>."
+    },
+    {
+     "id": "5.2",
+     "stage": 5,
+     "title": "المحتوى الأساسي متاح على نسخة الهاتف",
+     "status": "pass",
+     "evidence": "موبايل status=200 كلمات=1906 مقابل 392",
+     "blocker": false,
+     "fix": "GitHub: تأكد إن المحتوى مش مخفي بـCSS على الموبايل."
+    },
+    {
+     "id": "5.3",
+     "stage": 5,
+     "title": "الصفحات سهلة الاستخدام والتنقل",
+     "status": "pass",
+     "evidence": "روابط تنقل=6 · روابط داخلية=14",
+     "blocker": false,
+     "fix": "GitHub: ضيف هيدر فيه روابط الأقسام."
+    },
+    {
+     "id": "5.4",
+     "stage": 5,
+     "title": "الصور مضغوطة",
+     "status": "pass",
+     "evidence": "أحجام=[118] كيلوبايت · أكبر من 250=0",
+     "blocker": false,
+     "fix": "GitHub: اضغط الصور وحولها WebP."
+    },
+    {
+     "id": "5.5",
+     "stage": 5,
+     "title": "لا توجد ملفات تعطل تحميل المحتوى",
+     "status": "pass",
+     "evidence": "سكربتات رأس=1 · ستايلات=2",
+     "blocker": false,
+     "fix": "GitHub: دمج الستايلات واستخدام defer."
+    },
+    {
+     "id": "5.6",
+     "stage": 5,
+     "title": "LCP لا يتجاوز 2.5 ثانية",
+     "status": "not measured",
+     "evidence": "PageSpeed Insights مش متاح في التشغيل ده — القياس محتاج مصدر بيانات حقيقي",
+     "blocker": false,
+     "fix": "GitHub: حسّن أكبر صورة/عنوان في أول الشاشة."
+    },
+    {
+     "id": "5.7",
+     "stage": 5,
+     "title": "INP لا يتجاوز 200 مللي ثانية",
+     "status": "not measured",
+     "evidence": "PageSpeed Insights مش متاح في التشغيل ده — القياس محتاج مصدر بيانات حقيقي",
+     "blocker": false,
+     "fix": "GitHub: قلل الجافاسكربت في التحميل الأول."
+    },
+    {
+     "id": "5.8",
+     "stage": 5,
+     "title": "CLS لا يتجاوز 0.1",
+     "status": "not measured",
+     "evidence": "PageSpeed Insights مش متاح في التشغيل ده — القياس محتاج مصدر بيانات حقيقي",
+     "blocker": false,
+     "fix": "GitHub: حدد أبعاد الصور والخطوط مسبقًا."
+    },
+    {
+     "id": "5.9",
+     "stage": 5,
+     "title": "لا توجد إعلانات أو نوافذ تحجب المحتوى",
+     "status": "not measured",
+     "evidence": "سكربتات إعلانات متداخلة=مفيش دليل — مش معناه إن مفيش إعلان",
+     "blocker": false,
+     "fix": "GitHub: مفيش إعلانات على صفحات المشاريع."
+    },
+    {
+     "id": "6.1",
+     "stage": 6,
+     "title": "صفحة من نحن موجودة عند الحاجة",
+     "status": "fail",
+     "evidence": "رابط عن الموقع",
+     "blocker": false,
+     "fix": "GitHub: أنشئ about/index.html واربطها."
+    },
+    {
+     "id": "6.2",
+     "stage": 6,
+     "title": "صفحة اتصل بنا أو وسيلة تواصل",
+     "status": "pass",
+     "evidence": "رابط تواصل",
+     "blocker": false,
+     "fix": "GitHub: أنشئ contact/index.html أو لينك تواصل واضح."
+    },
+    {
+     "id": "6.3",
+     "stage": 6,
+     "title": "سياسة الخصوصية موجودة عند الحاجة",
+     "status": "fail",
+     "evidence": "رابط خصوصية",
+     "blocker": false,
+     "fix": "GitHub: اربط كل صفحة بصفحة الخصوصية في الجذر."
+    },
+    {
+     "id": "6.4",
+     "stage": 6,
+     "title": "الشروط وإخلاء المسؤولية",
+     "status": "fail",
+     "evidence": "رابط شروط",
+     "blocker": false,
+     "fix": "GitHub: اربط صفحة الشروط من الفوتر."
+    },
+    {
+     "id": "6.5",
+     "stage": 6,
+     "title": "بيانات المؤسسة أو الكاتب واضحة",
+     "status": "fail",
+     "evidence": "بيانات كاتب/ناشر",
+     "blocker": false,
+     "fix": "GitHub: اسم الناشر في الفوتر وصفحة عن الموقع."
+    },
+    {
+     "id": "6.6",
+     "stage": 6,
+     "title": "Schema مناسبة لنوع الصفحة",
+     "status": "fail",
+     "evidence": "أنواع schema=['Offer', 'WebApplication']",
+     "blocker": false,
+     "fix": "GitHub: ضيف JSON-LD نوعه Article أو WebPage."
+    },
+    {
+     "id": "6.7",
+     "stage": 6,
+     "title": "لا توجد بيانات منظمة مضللة",
+     "status": "pass",
+     "evidence": "تقييمات في schema=لا",
+     "blocker": false,
+     "fix": "GitHub: شيل أي تقييم أو سعر مش حقيقي."
+    },
+    {
+     "id": "6.8",
+     "stage": 6,
+     "title": "المعلومات التجارية متسقة",
+     "status": "not measured",
+     "evidence": "محتوى تجاري=فيه أسعار — محتاج مطابقة بمصدر",
+     "blocker": false,
+     "fix": "GitHub: نفس القاعدة."
+    }
+   ],
+   "pages": [
+    {
+     "url": "https://msalah3003-blip.github.io/adawatik/en/words.html",
+     "status": 200,
+     "eligible": false,
+     "passed_oq": 5,
+     "passed_oq_any": 5,
+     "words": 335,
+     "title": "Word and character counter for Arabic text — أدواتك · One World",
+     "reasons": [
+      {
+       "id": "oq.1",
+       "title": "1200 كلمة على الأقل",
+       "status": "fail",
+       "evidence": "كلمات=335 (الحد 1200)"
+      },
+      {
+       "id": "oq.2",
+       "title": "5 مؤسسات مصادر",
+       "status": "fail",
+       "evidence": "مؤسسات=0 []"
+      },
+      {
+       "id": "oq.3",
+       "title": "3 مصادر غير ويكيميديا",
+       "status": "fail",
+       "evidence": "غير ويكيميديا=0 []"
+      },
+      {
+       "id": "oq.4",
+       "title": "5 روابط داخلية مع الرئيسية",
+       "status": "fail",
+       "evidence": "روابط داخلية=4 · رابط الرئيسية=True"
+      },
+      {
+       "id": "oq.5b",
+       "title": "جملة حساب بأي عملية (+ − × ÷)",
+       "status": "fail",
+       "evidence": "جملة بأي عملية بناتج=False"
+      }
+     ],
+     "oq": {
+      "oq.1": {
+       "pass": false,
+       "evidence": "كلمات=335 (الحد 1200)"
+      },
+      "oq.2": {
+       "pass": false,
+       "evidence": "مؤسسات=0 []"
+      },
+      "oq.3": {
+       "pass": false,
+       "evidence": "غير ويكيميديا=0 []"
+      },
+      "oq.4": {
+       "pass": false,
+       "evidence": "روابط داخلية=4 · رابط الرئيسية=True"
+      },
+      "oq.5": {
+       "pass": false,
+       "evidence": "جملة × أو ÷ بناتج=False"
+      },
+      "oq.5b": {
+       "pass": false,
+       "evidence": "جملة بأي عملية بناتج=False"
+      },
+      "oq.6": {
+       "pass": true,
+       "evidence": "روابط داخلية مكسورة=False"
+      },
+      "oq.7": {
+       "pass": false,
+       "evidence": "روابط داخلة=0 (عينة جزئية — مش دليل يتامى)"
+      },
+      "oq.8": {
+       "pass": true,
+       "evidence": "تكرار العنوان=1"
+      },
+      "oq.9": {
+       "pass": true,
+       "evidence": "canonical=https://msalah3003-blip.github.io/adawatik/en/words.html"
+      },
+      "oq.10": {
+       "pass": true,
+       "evidence": "lang=en dir=ltr"
+      },
+      "oq.11": {
+       "pass": true,
+       "evidence": "روابط خارجية=0 · نطاقات=0"
+      },
+      "oq.12": {
+       "pass": false,
+       "evidence": "alt وصفي=False"
+      }
+     }
+    },
+    {
+     "url": "https://msalah3003-blip.github.io/adawatik/en/zakat.html",
+     "status": 200,
+     "eligible": false,
+     "passed_oq": 6,
+     "passed_oq_any": 7,
+     "words": 632,
+     "title": "Zakat and nisab calculator at today's price — أدواتك · One World",
+     "reasons": [
+      {
+       "id": "oq.1",
+       "title": "1200 كلمة على الأقل",
+       "status": "fail",
+       "evidence": "كلمات=632 (الحد 1200)"
+      },
+      {
+       "id": "oq.2",
+       "title": "5 مؤسسات مصادر",
+       "status": "fail",
+       "evidence": "مؤسسات=1 ['dar-alifta.org']"
+      },
+      {
+       "id": "oq.3",
+       "title": "3 مصادر غير ويكيميديا",
+       "status": "fail",
+       "evidence": "غير ويكيميديا=1 ['dar-alifta.org']"
+      },
+      {
+       "id": "oq.4",
+       "title": "5 روابط داخلية مع الرئيسية",
+       "status": "fail",
+       "evidence": "روابط داخلية=4 · رابط الرئيسية=True"
+      }
+     ],
+     "oq": {
+      "oq.1": {
+       "pass": false,
+       "evidence": "كلمات=632 (الحد 1200)"
+      },
+      "oq.2": {
+       "pass": false,
+       "evidence": "مؤسسات=1 ['dar-alifta.org']"
+      },
+      "oq.3": {
+       "pass": false,
+       "evidence": "غير ويكيميديا=1 ['dar-alifta.org']"
+      },
+      "oq.4": {
+       "pass": false,
+       "evidence": "روابط داخلية=4 · رابط الرئيسية=True"
+      },
+      "oq.5": {
+       "pass": true,
+       "evidence": "جملة × أو ÷ بناتج=True"
+      },
+      "oq.5b": {
+       "pass": true,
+       "evidence": "جملة بأي عملية بناتج=True"
+      },
+      "oq.6": {
+       "pass": true,
+       "evidence": "روابط داخلية مكسورة=False"
+      },
+      "oq.7": {
+       "pass": false,
+       "evidence": "روابط داخلة=0 (عينة جزئية — مش دليل يتامى)"
+      },
+      "oq.8": {
+       "pass": true,
+       "evidence": "تكرار العنوان=1"
+      },
+      "oq.9": {
+       "pass": true,
+       "evidence": "canonical=https://msalah3003-blip.github.io/adawatik/en/zakat.html"
+      },
+      "oq.10": {
+       "pass": true,
+       "evidence": "lang=en dir=ltr"
+      },
+      "oq.11": {
+       "pass": true,
+       "evidence": "روابط خارجية=1 · نطاقات=1"
+      },
+      "oq.12": {
+       "pass": false,
+       "evidence": "alt وصفي=False"
+      }
+     }
+    },
+    {
+     "url": "https://msalah3003-blip.github.io/adawatik/leap-year.html",
+     "status": 200,
+     "eligible": true,
+     "passed_oq": 11,
+     "passed_oq_any": 12,
+     "words": 1573,
+     "title": "ليه عمرك مش 365 يوم × عدد السنين؟ حكاية السنة الكبيسة · أدواتك · عالم واحد",
+     "reasons": [],
+     "oq": {
+      "oq.1": {
+       "pass": true,
+       "evidence": "كلمات=1573 (الحد 1200)"
+      },
+      "oq.2": {
+       "pass": true,
+       "evidence": "مؤسسات=5 ['britannica.com', 'gov.au', 'nasa.gov', 'navy.mil', 'openstax.org']"
+      },
+      "oq.3": {
+       "pass": true,
+       "evidence": "غير ويكيميديا=5 ['britannica.com', 'gov.au', 'nasa.gov', 'navy.mil', 'openstax.org']"
+      },
+      "oq.4": {
+       "pass": true,
+       "evidence": "روابط داخلية=6 · رابط الرئيسية=True"
+      },
+      "oq.5": {
+       "pass": true,
+       "evidence": "جملة × أو ÷ بناتج=True"
+      },
+      "oq.5b": {
+       "pass": true,
+       "evidence": "جملة بأي عملية بناتج=True"
+      },
+      "oq.6": {
+       "pass": true,
+       "evidence": "روابط داخلية مكسورة=False"
+      },
+      "oq.7": {
+       "pass": true,
+       "evidence": "روابط داخلة=2 (عينة جزئية — مش دليل يتامى)"
+      },
+      "oq.8": {
+       "pass": true,
+       "evidence": "تكرار العنوان=1"
+      },
+      "oq.9": {
+       "pass": true,
+       "evidence": "canonical=https://msalah3003-blip.github.io/adawatik/leap-year.html"
+      },
+      "oq.10": {
+       "pass": true,
+       "evidence": "lang=ar dir=rtl"
+      },
+      "oq.11": {
+       "pass": true,
+       "evidence": "روابط خارجية=7 · نطاقات=7"
+      },
+      "oq.12": {
+       "pass": false,
+       "evidence": "alt وصفي=False"
+      }
+     }
+    },
+    {
+     "url": "https://msalah3003-blip.github.io/adawatik/en/bmi-guide.html",
+     "status": 200,
+     "eligible": false,
+     "passed_oq": 9,
+     "passed_oq_any": 9,
+     "words": 1360,
+     "title": "BMI calculator and healthy weight range — أدواتك · One World",
+     "reasons": [
+      {
+       "id": "oq.5b",
+       "title": "جملة حساب بأي عملية (+ − × ÷)",
+       "status": "fail",
+       "evidence": "جملة بأي عملية بناتج=False"
+      }
+     ],
+     "oq": {
+      "oq.1": {
+       "pass": true,
+       "evidence": "كلمات=1360 (الحد 1200)"
+      },
+      "oq.2": {
+       "pass": true,
+       "evidence": "مؤسسات=5 ['britannica.com', 'cdc.gov', 'nhs.uk', 'nih.gov', 'wikipedia.org']"
+      },
+      "oq.3": {
+       "pass": true,
+       "evidence": "غير ويكيميديا=4 ['britannica.com', 'cdc.gov', 'nhs.uk', 'nih.gov']"
+      },
+      "oq.4": {
+       "pass": true,
+       "evidence": "روابط داخلية=5 · رابط الرئيسية=True"
+      },
+      "oq.5": {
+       "pass": false,
+       "evidence": "جملة × أو ÷ بناتج=False"
+      },
+      "oq.5b": {
+       "pass": false,
+       "evidence": "جملة بأي عملية بناتج=False"
+      },
+      "oq.6": {
+       "pass": true,
+       "evidence": "روابط داخلية مكسورة=False"
+      },
+      "oq.7": {
+       "pass": false,
+       "evidence": "روابط داخلة=0 (عينة جزئية — مش دليل يتامى)"
+      },
+      "oq.8": {
+       "pass": true,
+       "evidence": "تكرار العنوان=1"
+      },
+      "oq.9": {
+       "pass": true,
+       "evidence": "canonical=https://msalah3003-blip.github.io/adawatik/en/bmi-guide.html"
+      },
+      "oq.10": {
+       "pass": true,
+       "evidence": "lang=en dir=ltr"
+      },
+      "oq.11": {
+       "pass": true,
+       "evidence": "روابط خارجية=5 · نطاقات=5"
+      },
+      "oq.12": {
+       "pass": false,
+       "evidence": "alt وصفي=False"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "url": "https://mostaqbal-alalam.blogspot.com",
+   "platform": "blogger",
+   "checked_at": "2026-12-14T10:30:30+0200",
+   "blocked": true,
+   "pages_checked": 0,
+   "blocked_reason": "الفاحص نفسه محجوب من الموقع (HTTP 429) — مفيش قياس، ومينفعش نعتبره فشل في الموقع",
+   "google": {
+    "pass": 0,
+    "fail": 0,
+    "not_measured": 56,
+    "na": 0,
+    "pct": null,
+    "band": {
+     "key": "not_measured",
+     "label": "غير مقيس"
+    },
+    "blockers": []
+   },
+   "overqualified": {
+    "pages": 0,
+    "pages_all12": 0,
+    "pct": null,
+    "pages_all12_any_operator": 0,
+    "pct_any_operator": null
+   },
+   "gate": {
+    "eligible_pages": 0,
+    "excluded_pages": 0,
+    "eligible_pct": null,
+    "criteria": [
+     "oq.1",
+     "oq.2",
+     "oq.3",
+     "oq.4",
+     "oq.5b",
+     "oq.9"
+    ],
+    "blocked": true
+   },
+   "items": [
+    {
+     "id": "1.1",
+     "stage": 1,
+     "title": "الموقع يعمل دون أخطاء",
+     "status": "not measured",
+     "evidence": "الفاحص محجوب (HTTP 429) — إعادة محاولة لاحقًا",
+     "blocker": true,
+     "fix": "Blogger: الإعدادات ← الأساسي، وتأكد إن المدونة مش محذوفة ولا معلّقة، وافتح كل صفحة من قائمة الصفحات."
+    },
+    {
+     "id": "1.2",
+     "stage": 1,
+     "title": "HTTPS وشهادة SSL سليمة",
+     "status": "not measured",
+     "evidence": "الفاحص محجوب (HTTP 429) — إعادة محاولة لاحقًا",
+     "blocker": true,
+     "fix": "Blogger: الإعدادات ← HTTPS ← متاح: مفعّل."
+    },
+    {
+     "id": "1.3",
+     "stage": 1,
+     "title": "إصدار أساسي موحد للدومين",
+     "status": "not measured",
+     "evidence": "الفاحص محجوب (HTTP 429) — إعادة محاولة لاحقًا",
+     "blocker": false,
+     "fix": "Blogger: عنوان المدونة في الإعدادات هو المصدر الوحيد؛ شيل أي دومين مخصص مكرر."
+    },
+    {
+     "id": "1.4",
+     "stage": 1,
+     "title": "روابط HTTP تحول إلى HTTPS",
+     "status": "not measured",
+     "evidence": "الفاحص محجوب (HTTP 429) — إعادة محاولة لاحقًا",
+     "blocker": true,
+     "fix": "Blogger: الإعدادات ← HTTPS ← إعادة التوجيه: مفعّل."
+    },
+    {
+     "id": "1.5",
+     "stage": 1,
+     "title": "لا توجد حلقات تحويل",
+     "status": "not measured",
+     "evidence": "الفاحص محجوب (HTTP 429) — إعادة محاولة لاحقًا",
+     "blocker": false,
+     "fix": "Blogger: شيل الدومين المخصص المكرر أو إعداد HTTPS المتعارض."
+    },
+    {
+     "id": "1.6",
+     "stage": 1,
+     "title": "السيرفر مستقر بلا أخطاء 5xx",
+     "status": "not measured",
+     "evidence": "الفاحص محجوب (HTTP 429) — إعادة محاولة لاحقًا",
+     "blocker": false,
+     "fix": "Blogger: أخطاء 5xx من المنصة نفسها؛ أعد الفحص بعد ساعة وسجّل النتيجة."
+    },
+    {
+     "id": "1.7",
+     "stage": 1,
+     "title": "الصفحات المهمة تعيد 200",
+     "status": "not measured",
+     "evidence": "الفاحص محجوب (HTTP 429) — إعادة محاولة لاحقًا",
+     "blocker": true,
+     "fix": "Blogger: تأكد إن كل مقال منشور (مش مسودة) وإن sitemap.xml بيرجع 200."
+    },
+    {
+     "id": "1.8",
+     "stage": 1,
+     "title": "لا صفحات أساسية تتطلب تسجيل دخول",
+     "status": "not measured",
+     "evidence": "الفاحص محجوب (HTTP 429) — إعادة محاولة لاحقًا",
+     "blocker": true,
+     "fix": "Blogger: الإعدادات ← الخصوصية ← «مرئي لمحركات البحث»: مفعّل، والمدونة مش خاصة."
+    },
+    {
+     "id": "2.1",
+     "stage": 2,
+     "title": "robots.txt موجود أو إعداداته صحيحة",
+     "status": "not measured",
+     "evidence": "الفاحص محجوب (HTTP 429) — إعادة محاولة لاحقًا",
+     "blocker": false,
+     "fix": "Blogger: robots.txt بيتولد تلقائيًا؛ إعدادات ← برامج الزحف: متحطش robots مخصص بيمنع."
+    },
+    {
+     "id": "2.2",
+     "stage": 2,
+     "title": "Robots.txt لا يمنع الصفحات المهمة",
+     "status": "not measured",
+     "evidence": "الفاحص محجوب (HTTP 429) — إعادة محاولة لاحقًا",
+     "blocker": true,
+     "fix": "Blogger: إعدادات ← برامج الزحف والفهرسة ← robots.txt مخصص: شيل أي Disallow: /."
+    },
+    {
+     "id": "2.3",
+     "stage": 2,
+     "title": "لا يوجد Meta Noindex غير مقصود",
+     "status": "not measured",
+     "evidence": "الفاحص محجوب (HTTP 429) — إعادة محاولة لاحقًا",
+     "blocker": true,
+     "fix": "Blogger: إعدادات ← برامج الزحف ← رؤوس robots مخصصة: شيل noindex، وتأكد إن المدونة مش خاصة."
+    },
+    {
+     "id": "2.4",
+     "stage": 2,
+     "title": "لا يوجد X-Robots-Tag مانع",
+     "status": "not measured",
+     "evidence": "الفاحص محجوب (HTTP 429) — إعادة محاولة لاحقًا",
+     "blocker": true,
+     "fix": "Blogger: مش بيتحكم فيه من المدونة؛ لو ظهر فاتصل بالدعم أو غيّر الدومين المخصص."
+    },
+    {
+     "id": "2.5",
+     "stage": 2,
+     "title": "Googlebot يصل إلى المحتوى الأساسي",
+     "status": "not measured",
+     "evidence": "الفاحص محجوب (HTTP 429) — إعادة محاولة لاحقًا",
+     "blocker": true,
+     "fix": "Blogger: شيل أي حجب جغرافي أو تحقق قبل المحتوى، وتأكد إن التعليقات مش بتخفي النص."
+    },
+    {
+     "id": "2.6",
+     "stage": 2,
+     "title": "المحتوى الأساسي يظهر لمحرك البحث",
+     "status": "not measured",
+     "evidence": "الفاحص محجوب (HTTP 429) — إعادة محاولة لاحقًا",
+     "blocker": true,
+     "fix": "Blogger: المحتوى في HTML أصلًا؛ لو الصفحة بتعتمد على جافاسكربت خارجي انقل النص للقالب."
+    },
+    {
+     "id": "2.7",
+     "stage": 2,
+     "title": "لا توجد أخطاء Canonical",
+     "status": "not measured",
+     "evidence": "الفاحص محجوب (HTTP 429) — إعادة محاولة لاحقًا",
+     "blocker": true,
+     "fix": "Blogger: canonical بيتولد تلقائي؛ متحطش canonical يدوي على دومين تاني في القالب."
+    },
+    {
+     "id": "2.8",
+     "stage": 2,
+     "title": "كل صفحة أساسية تستخدم Canonical صحيح",
+     "status": "not measured",
+     "evidence": "الفاحص محجوب (HTTP 429) — إعادة محاولة لاحقًا",
+     "blocker": true,
+     "fix": "Blogger: لو canonical بيشاور على نسخة www والرابط بدونها، ظبط إعداد الدومين."
+    },
+    {
+     "id": "2.9",
+     "stage": 2,
+     "title": "لا صفحات مهمة محجوبة بإعدادات المنصة",
+     "status": "not measured",
+     "evidence": "الفاحص محجوب (HTTP 429) — إعادة محاولة لاحقًا",
+     "blocker": true,
+     "fix": "Blogger: راجع الخصوصية وبرامج الزحف مع بعض؛ أي تعارض بينهم بيسد الفهرسة."
+    },
+    {
+     "id": "3.1",
+     "stage": 3,
+     "title": "يوجد Sitemap صحيح",
+     "status": "not measured",
+     "evidence": "الفاحص محجوب (HTTP 429) — إعادة محاولة لاحقًا",
+     "blocker": false,
+     "fix": "Blogger: sitemap.xml بيتولد تلقائي؛ اتأكد إنه بيرجع 200 وفيه المقالات."
+    },
+    {
+     "id": "3.2",
+     "stage": 3,
+     "title": "Sitemap يحتوي على الصفحات الأساسية فقط",
+     "status": "not measured",
+     "evidence": "الفاحص محجوب (HTTP 429) — إعادة محاولة لاحقًا",
+     "blocker": false,
+     "fix": "Blogger: استخدم /sitemap.xml الأساسي، وشيل خرائط الصفحات اليدوية الزايدة."
+    },
+    {
+     "id": "3.3",
+     "stage": 3,
+     "title": "الصفحات المهمة مرتبطة بروابط داخلية",
+     "status": "not measured",
+     "evidence": "الفاحص محجوب (HTTP 429) — إعادة محاولة لاحقًا",
+     "blocker": false,
+     "fix": "Blogger: ضيف في كل مقال 3-5 روابط لمقالات تانية في نفس المدونة + رابط الرئيسية."
+    },
+    {
+     "id": "3.4",
+     "stage": 3,
+     "title": "لا توجد صفحات يتيمة مهمة",
+     "status": "not measured",
+     "evidence": "الفاحص محجوب (HTTP 429) — إعادة محاولة لاحقًا",
+     "blocker": false,
+     "fix": "Blogger: الصفحات الثابتة بتحتاج لينك في القائمة أو الفوتر."
+    },
+    {
+     "id": "3.5",
+     "stage": 3,
+     "title": "لا توجد روابط داخلية مكسورة",
+     "status": "not measured",
+     "evidence": "الفاحص محجوب (HTTP 429) — إعادة محاولة لاحقًا",
+     "blocker": false,
+     "fix": "Blogger: شيل الروابط المكسورة أو صحّح مسارها."
+    },
+    {
+     "id": "3.6",
+     "stage": 3,
+     "title": "لا توجد سلاسل تحويلات طويلة",
+     "status": "not measured",
+     "evidence": "الفاحص محجوب (HTTP 429) — إعادة محاولة لاحقًا",
+     "blocker": false,
+     "fix": "Blogger: اختار إعداد دومين واحد وHTTPS واحد بس."
+    },
+    {
+     "id": "3.7",
+     "stage": 3,
+     "title": "روابط URL واضحة وثابتة",
+     "status": "not measured",
+     "evidence": "الفاحص محجوب (HTTP 429) — إعادة محاولة لاحقًا",
+     "blocker": false,
+     "fix": "Blogger: إعدادات المقال ← رابط مخصص: كلمة مفتاحية بدل الرقم."
+    },
+    {
+     "id": "3.8",
+     "stage": 3,
+     "title": "صفحات الفلاتر والبحث لا تنشئ تكرارًا",
+     "status": "not measured",
+     "evidence": "الفاحص محجوب (HTTP 429) — إعادة محاولة لاحقًا",
+     "blocker": false,
+     "fix": "Blogger: robots الافتراضي بيحجب /search؛ متشيلهوش."
+    },
+    {
+     "id": "3.9",
+     "stage": 3,
+     "title": "التصنيفات والأقسام منظمة",
+     "status": "not measured",
+     "evidence": "الفاحص محجوب (HTTP 429) — إعادة محاولة لاحقًا",
+     "blocker": false,
+     "fix": "Blogger: استخدم Labels وحط ليها روابط ظاهرة."
+    },
+    {
+     "id": "3.10",
+     "stage": 3,
+     "title": "توجد صفحة 404 مناسبة",
+     "status": "not measured",
+     "evidence": "الفاحص محجوب (HTTP 429) — إعادة محاولة لاحقًا",
+     "blocker": false,
+     "fix": "Blogger: الإعدادات ← الأخطاء والتحويلات ← صفحة 404 مخصصة."
+    },
+    {
+     "id": "4.1",
+     "stage": 4,
+     "title": "كل صفحة لها Title فريد",
+     "status": "not measured",
+     "evidence": "الفاحص محجوب (HTTP 429) — إعادة محاولة لاحقًا",
+     "blocker": false,
+     "fix": "Blogger: عدّل عنوان كل مقال؛ متسيبش عنوان القالب الافتراضي."
+    },
+    {
+     "id": "4.2",
+     "stage": 4,
+     "title": "كل صفحة مهمة لها Meta Description مناسب",
+     "status": "not measured",
+     "evidence": "الفاحص محجوب (HTTP 429) — إعادة محاولة لاحقًا",
+     "blocker": false,
+     "fix": "Blogger: الإعدادات ← ميتا الوسوم ← تفعيل وصف البحث، ووصف لكل مقال."
+    },
+    {
+     "id": "4.3",
+     "stage": 4,
+     "title": "يوجد H1 واضح",
+     "status": "not measured",
+     "evidence": "الفاحص محجوب (HTTP 429) — إعادة محاولة لاحقًا",
+     "blocker": false,
+     "fix": "Blogger: عنوان المقال H1، ومتشيلهوش من القالب."
+    },
+    {
+     "id": "4.4",
+     "stage": 4,
+     "title": "العناوين H2 وH3 منظمة",
+     "status": "not measured",
+     "evidence": "الفاحص محجوب (HTTP 429) — إعادة محاولة لاحقًا",
+     "blocker": false,
+     "fix": "Blogger: استخدم H2 للأقسام وH3 للتفريعات."
+    },
+    {
+     "id": "4.5",
+     "stage": 4,
+     "title": "المحتوى أصلي ويقدم قيمة",
+     "status": "not measured",
+     "evidence": "الفاحص محجوب (HTTP 429) — إعادة محاولة لاحقًا",
+     "blocker": false,
+     "fix": "Blogger: أعد كتابة أو استكمل المقال؛ مفيش لصق من مصدر."
+    },
+    {
+     "id": "4.6",
+     "stage": 4,
+     "title": "المحتوى يجيب عن نية البحث",
+     "status": "not measured",
+     "evidence": "الفاحص محجوب (HTTP 429) — إعادة محاولة لاحقًا",
+     "blocker": false,
+     "fix": "Blogger: راجع المقال بعين السائل: إجابة مباشرة في أول فقرة."
+    },
+    {
+     "id": "4.7",
+     "stage": 4,
+     "title": "لا توجد صفحات فارغة",
+     "status": "not measured",
+     "evidence": "الفاحص محجوب (HTTP 429) — إعادة محاولة لاحقًا",
+     "blocker": false,
+     "fix": "Blogger: احذف الصفحات الفارغة أو ادمجها."
+    },
+    {
+     "id": "4.8",
+     "stage": 4,
+     "title": "لا توجد مقالات منسوخة",
+     "status": "not measured",
+     "evidence": "الفاحص محجوب (HTTP 429) — إعادة محاولة لاحقًا",
+     "blocker": false,
+     "fix": "Blogger: اكتب محتوى مختلف لكل مقال، حتى لو نفس الموضوع."
+    },
+    {
+     "id": "4.9",
+     "stage": 4,
+     "title": "الصور محسنة ولها Alt وصفي",
+     "status": "not measured",
+     "evidence": "الفاحص محجوب (HTTP 429) — إعادة محاولة لاحقًا",
+     "blocker": false,
+     "fix": "Blogger: في محرر المقال، اضغط الصورة ← خصائص ← نص بديل وصفي."
+    },
+    {
+     "id": "4.10",
+     "stage": 4,
+     "title": "توجد روابط داخلية ذات صلة",
+     "status": "not measured",
+     "evidence": "الفاحص محجوب (HTTP 429) — إعادة محاولة لاحقًا",
+     "blocker": false,
+     "fix": "Blogger: ضيف 3 روابط لمقالات مرتبطة في نفس الموضوع."
+    },
+    {
+     "id": "4.11",
+     "stage": 4,
+     "title": "معلومات الكاتب أو الجهة الناشرة",
+     "status": "not measured",
+     "evidence": "الفاحص محجوب (HTTP 429) — إعادة محاولة لاحقًا",
+     "blocker": false,
+     "fix": "Blogger: أضف صفحة «من نحن» واربطها، واسم الكاتب في المقال."
+    },
+    {
+     "id": "4.12",
+     "stage": 4,
+     "title": "مصادر موثوقة للموضوعات",
+     "status": "not measured",
+     "evidence": "الفاحص محجوب (HTTP 429) — إعادة محاولة لاحقًا",
+     "blocker": false,
+     "fix": "Blogger: ضيف مصدر واحد على الأقل لكل مقال، ورابط لصفحة المصدر."
+    },
+    {
+     "id": "5.1",
+     "stage": 5,
+     "title": "الموقع متوافق مع الهواتف",
+     "status": "not measured",
+     "evidence": "الفاحص محجوب (HTTP 429) — إعادة محاولة لاحقًا",
+     "blocker": false,
+     "fix": "Blogger: القالب لازم يكون فيه وسم viewport؛ اختار قالب متجاوب."
+    },
+    {
+     "id": "5.2",
+     "stage": 5,
+     "title": "المحتوى الأساسي متاح على نسخة الهاتف",
+     "status": "not measured",
+     "evidence": "الفاحص محجوب (HTTP 429) — إعادة محاولة لاحقًا",
+     "blocker": false,
+     "fix": "Blogger: شيل أي بلوك «مش متاح على الموبايل» أو عناصر مخفية بالكامل."
+    },
+    {
+     "id": "5.3",
+     "stage": 5,
+     "title": "الصفحات سهلة الاستخدام والتنقل",
+     "status": "not measured",
+     "evidence": "الفاحص محجوب (HTTP 429) — إعادة محاولة لاحقًا",
+     "blocker": false,
+     "fix": "Blogger: فعّل قائمة تنقل أو صفحات في الهيدر."
+    },
+    {
+     "id": "5.4",
+     "stage": 5,
+     "title": "الصور مضغوطة",
+     "status": "not measured",
+     "evidence": "الفاحص محجوب (HTTP 429) — إعادة محاولة لاحقًا",
+     "blocker": false,
+     "fix": "Blogger: اضغط الصورة قبل الرفع (WebP أو JPEG بجودة 80)."
+    },
+    {
+     "id": "5.5",
+     "stage": 5,
+     "title": "لا توجد ملفات تعطل تحميل المحتوى",
+     "status": "not measured",
+     "evidence": "الفاحص محجوب (HTTP 429) — إعادة محاولة لاحقًا",
+     "blocker": false,
+     "fix": "Blogger: شيل الأدوات الزايدة من القالب، وخلي السكربتات defer."
+    },
+    {
+     "id": "5.6",
+     "stage": 5,
+     "title": "LCP لا يتجاوز 2.5 ثانية",
+     "status": "not measured",
+     "evidence": "الفاحص محجوب (HTTP 429) — إعادة محاولة لاحقًا",
+     "blocker": false,
+     "fix": "Blogger: اضغط صورة الغلاف وامنع تحميل الخطوط الزايدة."
+    },
+    {
+     "id": "5.7",
+     "stage": 5,
+     "title": "INP لا يتجاوز 200 مللي ثانية",
+     "status": "not measured",
+     "evidence": "الفاحص محجوب (HTTP 429) — إعادة محاولة لاحقًا",
+     "blocker": false,
+     "fix": "Blogger: قلل سكربتات الإعلانات في أول التحميل."
+    },
+    {
+     "id": "5.8",
+     "stage": 5,
+     "title": "CLS لا يتجاوز 0.1",
+     "status": "not measured",
+     "evidence": "الفاحص محجوب (HTTP 429) — إعادة محاولة لاحقًا",
+     "blocker": false,
+     "fix": "Blogger: حدد أبعاد الصور والمساحات الثابتة للإعلانات."
+    },
+    {
+     "id": "5.9",
+     "stage": 5,
+     "title": "لا توجد إعلانات أو نوافذ تحجب المحتوى",
+     "status": "not measured",
+     "evidence": "الفاحص محجوب (HTTP 429) — إعادة محاولة لاحقًا",
+     "blocker": false,
+     "fix": "Blogger: شيل صيغ الإعلانات التداخلية (vignette / anchor / popunder) من AdSense."
+    },
+    {
+     "id": "6.1",
+     "stage": 6,
+     "title": "صفحة من نحن موجودة عند الحاجة",
+     "status": "not measured",
+     "evidence": "الفاحص محجوب (HTTP 429) — إعادة محاولة لاحقًا",
+     "blocker": false,
+     "fix": "Blogger: أنشئ صفحة /p/about.html واربطها في القائمة."
+    },
+    {
+     "id": "6.2",
+     "stage": 6,
+     "title": "صفحة اتصل بنا أو وسيلة تواصل",
+     "status": "not measured",
+     "evidence": "الفاحص محجوب (HTTP 429) — إعادة محاولة لاحقًا",
+     "blocker": false,
+     "fix": "Blogger: أنشئ صفحة /p/contact.html."
+    },
+    {
+     "id": "6.3",
+     "stage": 6,
+     "title": "سياسة الخصوصية موجودة عند الحاجة",
+     "status": "not measured",
+     "evidence": "الفاحص محجوب (HTTP 429) — إعادة محاولة لاحقًا",
+     "blocker": false,
+     "fix": "Blogger: أنشئ صفحة /p/privacy.html واربطها في الفوتر."
+    },
+    {
+     "id": "6.4",
+     "stage": 6,
+     "title": "الشروط وإخلاء المسؤولية",
+     "status": "not measured",
+     "evidence": "الفاحص محجوب (HTTP 429) — إعادة محاولة لاحقًا",
+     "blocker": false,
+     "fix": "Blogger: أنشئ صفحة /p/terms.html."
+    },
+    {
+     "id": "6.5",
+     "stage": 6,
+     "title": "بيانات المؤسسة أو الكاتب واضحة",
+     "status": "not measured",
+     "evidence": "الفاحص محجوب (HTTP 429) — إعادة محاولة لاحقًا",
+     "blocker": false,
+     "fix": "Blogger: اسم الكاتب في المقال وصفحة من نحن."
+    },
+    {
+     "id": "6.6",
+     "stage": 6,
+     "title": "Schema مناسبة لنوع الصفحة",
+     "status": "not measured",
+     "evidence": "الفاحص محجوب (HTTP 429) — إعادة محاولة لاحقًا",
+     "blocker": false,
+     "fix": "Blogger: ضيف JSON-LD نوعه BlogPosting في القالب."
+    },
+    {
+     "id": "6.7",
+     "stage": 6,
+     "title": "لا توجد بيانات منظمة مضللة",
+     "status": "not measured",
+     "evidence": "الفاحص محجوب (HTTP 429) — إعادة محاولة لاحقًا",
+     "blocker": false,
+     "fix": "Blogger: شيل أي AggregateRating مزود من قالب أو إضافة."
+    },
+    {
+     "id": "6.8",
+     "stage": 6,
+     "title": "المعلومات التجارية متسقة",
+     "status": "not measured",
+     "evidence": "الفاحص محجوب (HTTP 429) — إعادة محاولة لاحقًا",
+     "blocker": false,
+     "fix": "Blogger: راجع أي سعر مكتوب في مقال وطابقه بمصدره."
+    }
+   ],
+   "pages": []
+  }
+ ]
+    }
