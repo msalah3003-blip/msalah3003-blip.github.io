@@ -1,0 +1,102 @@
+{
+ "url": "https://msalah3003-blip.github.io/trend-engine",
+ "checked_at": "2026-12-14T23:00:35+0000",
+ "measured_at": "2026-12-14T23:00:35+0000",
+ "checker_version": "1.10.3",
+ "confirmed_unchanged_at": null,
+ "unchanged_runs": null,
+ "pages_checked": 0,
+ "pages_discovered": 1,
+ "crawl": {
+  "found": 1,
+  "cut": false,
+  "seconds": 0.3,
+  "budget_s": 90,
+  "depth": 3
+ },
+ "gate": {
+  "articles": {
+   "pages": 0,
+   "eligible": 0,
+   "pct": null
+  },
+  "index_pages": {
+   "pages": 0,
+   "eligible": 0,
+   "pct": null
+  },
+  "by_type": {},
+  "service_pages": 0,
+  "blocked_pages": 0
+ },
+ "overqualified": {
+  "pages": 0,
+  "scope": "مقالات بس (type=article)",
+  "pages_all12": 0,
+  "pct": null,
+  "pages_all12_confirmed": 0,
+  "pages_all12_any_operator": 0,
+  "pct_any_operator": null,
+  "note": "all12 = صفر بنود فاشلة بين البنود المقيسة؛ confirmed = ومفيش بند غير مقيس كمان."
+ },
+ "site_items": [
+  {
+   "id": "1.1",
+   "title": "الموقع يعمل دون أخطاء",
+   "status": "pass",
+   "evidence": "الرئيسية 200 · الصفحات []"
+  },
+  {
+   "id": "1.2",
+   "title": "HTTPS وشهادة SSL سليمة",
+   "status": "pass",
+   "evidence": "https status=200 error=none"
+  },
+  {
+   "id": "1.4",
+   "title": "روابط HTTP تحول إلى HTTPS",
+   "status": "pass",
+   "evidence": "http -> 200 https://msalah3003-blip.github.io/trend-engine/"
+  },
+  {
+   "id": "1.7",
+   "title": "الصفحات المهمة تعيد 200",
+   "status": "pass",
+   "evidence": "الرئيسية 200 · الصفحات [] · sitemap ok"
+  },
+  {
+   "id": "1.8",
+   "title": "لا صفحات أساسية تتطلب تسجيل دخول",
+   "status": "pass",
+   "evidence": "401/403=[]"
+  },
+  {
+   "id": "2.2",
+   "title": "Robots.txt لا يمنع الصفحات المهمة",
+   "status": "pass",
+   "evidence": "Disallow=لا شيء"
+  },
+  {
+   "id": "2.4",
+   "title": "لا يوجد X-Robots-Tag مانع",
+   "status": "pass",
+   "evidence": "X-Robots-Tag noindex=0"
+  },
+  {
+   "id": "2.5",
+   "title": "Googlebot يصل إلى المحتوى الأساسي",
+   "status": "pass",
+   "evidence": "Googlebot status=200 bytes=16466 من 16466"
+  },
+  {
+   "id": "2.6",
+   "title": "المحتوى الأساسي يظهر لمحرك البحث",
+   "status": "pass",
+   "evidence": "كلمات HTML الخام=2466 (لو الصفحة SPA يبقى محتاج تنفيذ JS)"
+  }
+ ],
+ "top_failing": [],
+ "no_failing_item_pages": [],
+ "no_failing_item_total": 0,
+ "no_failing_item_scope": "مقالات بس"
+}
