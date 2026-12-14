@@ -1,23 +1,6 @@
 {
  "runs": [
   {
-   "at": "2026-12-13T16:34:42+02:00",
-   "top": [
-    "ask.no_instrument:ask:audience-daily",
-    "ask.no_instrument:ask:google-index",
-    "ask.no_instrument:ask:adsense-daily",
-    "ask.no_instrument:ask:app-dynamic",
-    "ask.no_instrument:ask:tiktok-auto",
-    "counter.coverage:counter_coverage",
-    "ask.no_instrument:ask:blogs-quality",
-    "ask.no_instrument:ask:fiverr",
-    "ask.no_instrument:ask:portfolio",
-    "data.missing:channel-stats.json"
-   ],
-   "gap_count": 13,
-   "trigger": "push"
-  },
-  {
    "at": "2026-12-13T16:42:08+02:00",
    "top": [
     "ask.no_instrument:ask:audience-daily",
@@ -509,13 +492,30 @@
    ],
    "gap_count": 24,
    "trigger": "push"
+  },
+  {
+   "at": "2026-12-14T22:44:32+02:00",
+   "top": [
+    "ask.no_instrument:ask:audience-daily",
+    "ask.no_instrument:ask:google-index",
+    "ask.no_instrument:ask:adsense-daily",
+    "ask.no_instrument:ask:multi-language",
+    "ask.no_instrument:ask:subscribers",
+    "yt.channel_empty:UCAnz74k5qQjq9Uk3O66waTA",
+    "ask.no_instrument:ask:app-dynamic",
+    "ask.no_instrument:ask:tiktok-auto",
+    "sync.video_without_page:videos_vs_pages",
+    "counter.coverage:counter_coverage"
+   ],
+   "gap_count": 25,
+   "trigger": "push"
   }
  ],
  "schedule": {
-  "evaluated_at": "2026-12-14T19:49:18Z",
+  "evaluated_at": "2026-12-14T20:44:40Z",
   "cadence_minutes": 180,
   "grace_minutes": 45,
-  "last_success_at": "2026-12-14T18:54:03Z",
+  "last_success_at": "2026-12-14T19:49:16Z",
   "covered_through": "2026-12-14T21:07:00Z",
   "expected_next_at": "2026-12-14T21:07:00Z",
   "minutes_late_at_write": 0,
@@ -529,7 +529,7 @@
   "reader_rule_ar": "الملف ده صورة وقت الكتابة. القارئ يقارن الوقت الحالي بـexpected_next_at + grace_minutes. لو عدّى، التشغيل متأخر دلوقتي حتى لو status_at_write مكتوب ok.",
   "last_trigger": "push",
   "read_now": {
-   "read_at": "2026-12-14T19:49:18Z",
+   "read_at": "2026-12-14T20:44:40Z",
    "deadline": "2026-12-14T21:52:00Z",
    "minutes_late": 0,
    "missed_slots": 0,
@@ -538,8 +538,8 @@
  },
  "act_gate": {
   "needed": 3,
-  "consecutive_identical": 14,
-  "span_hours": 12.7,
+  "consecutive_identical": 15,
+  "span_hours": 13.6,
   "min_span_hours": 24,
   "act_allowed": null,
   "gate_state_ar": "مقفولة لحد ما الليستة تفضل متطابقة على يوم كامل، مش على شوية ساعات",
