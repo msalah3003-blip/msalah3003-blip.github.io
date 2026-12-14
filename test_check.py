@@ -177,6 +177,9 @@ def test_single_page():
         ("https://s.example", None),
         ("https://s.example/art/x.html#sec2", "https://s.example/art/x.html"),
         ("https://s.example/sitemap.xml", None),
+        ("https://s.example/future-world/", None),
+        ("https://s.example/future-world", None),
+        ("https://s.example/2024/05/post.html", "https://s.example/2024/05/post.html"),
     ]
     for url, exp in cases:
         if check.single_target(url) != exp:
@@ -192,6 +195,17 @@ def test_single_page():
     if sorted(smp) != sorted(set(crawled + sm)) or not full:
         bad += 1
         print("FAIL: --pages 0 من الجذر مش كامل: %r full=%s" % (smp, full))
+    # انحدار: جذر موقع فيه 30 صفحة لازم يرجع 30 في وضع --pages 0 (سواء جذر نطاق أو مجلد فرعي)
+    big = ["https://s.example/p%d.html" % i for i in range(30)]
+    u, smp, full = check.plan_universe("https://s.example/", big, [], 0)
+    if len(smp) < 30 or not full:
+        bad += 1
+        print("FAIL: جذر نطاق بـ30 صفحة رجّع %d full=%s" % (len(smp), full))
+    sub = ["https://s.example/future-world/p%d.html" % i for i in range(30)]
+    u, smp, full = check.plan_universe("https://s.example/future-world/", sub, [], 0)
+    if len(smp) < 30 or not full:
+        bad += 1
+        print("FAIL: جذر مجلد فرعي بـ30 صفحة رجّع %d full=%s" % (len(smp), full))
     u, smp, full = check.plan_universe("https://s.example/", crawled, sm, 2)
     if len(smp) > 2 or full:
         bad += 1
@@ -271,7 +285,7 @@ def main():
     bad += test_oq()
     bad += test_single_page()
     bad += test_oq_basic()
-    total += len(HTML_CASES) + 1 + 22 + 8 + 11
+    total += len(HTML_CASES) + 1 + 22 + 13 + 11
     print("%d/%d حالة صح" % (total - bad, total))
     return 1 if bad else 0
 
