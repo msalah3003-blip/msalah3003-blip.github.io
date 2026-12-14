@@ -99,8 +99,11 @@ jobs:
           script: |
             set -e
             PKG=com.empire.control.dev
-            APK=$(ls apk/*.apk | head -1)
+            echo "--- workspace: $(pwd) ---"
+            find . -name '*.apk' -type f | head -5
+            APK=$(find . -name '*.apk' -type f | head -1)
             echo "installing $APK"
+            test -f "$APK" || { echo "no apk in the downloaded artifact"; exit 1; }
             adb install -r "$APK"
             adb shell appops set $PKG SYSTEM_ALERT_WINDOW allow
             adb shell pm grant $PKG android.permission.POST_NOTIFICATIONS || true
