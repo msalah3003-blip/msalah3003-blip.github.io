@@ -343,6 +343,13 @@ def test_typed_pages():
     cases.append(("زحف كامل بصفحة رئيسية = full_crawl", full is True and len(smp) == 1))
     u, smp, full = check.plan_universe("https://a.blogspot.com", ["https://a.blogspot.com/", "https://a.blogspot.com/2026/01/x.html", "https://a.blogspot.com/2026/01/y.html"], [], 1)
     cases.append(("عيّنة جزئية = مش full_crawl", full is False))
+    hubp = pg("hub", 300, 12, "x " * 300)
+    ch = check.type_checks("hub", hubp, {"status": 200, "url": "https://x.blogspot.com/p/page.html"}, "https://x.blogspot.com/")
+    cases.append(("pt.desc على /p/ بلوجر = غير مقيس", ch["pt.desc"] is None))
+    ch2 = check.type_checks("category", hubp, {"status": 200, "url": "https://x.blogspot.com/2026/01/"}, "https://x.blogspot.com/")
+    cases.append(("pt.desc على غير /p/ بيتقاس", ch2["pt.desc"] is not None))
+    ch3 = check.type_checks("hub", hubp, {"status": 200, "url": "https://a.example/p/page.html"}, "https://a.example/")
+    cases.append(("pt.desc على /p/ خارج بلوجر بيتقاس", ch3["pt.desc"] is not None))
     ev = {"full_crawl": False, "pages": [], "root": "https://a.blogspot.com", "hp": None}
     cases.append(("oq.7 مش كامل = None مش False", (None if not ev.get("full_crawl") else False) is None))
     import inspect as _i
