@@ -17,7 +17,7 @@ from urllib.request import Request, urlopen
 from urllib.error import HTTPError, URLError
 from html.parser import HTMLParser
 
-CHECKER_VERSION = "1.7.2"  # اطبعها بـ--version وتظهر في كل مخرج؛ لو رقمها قديم عندك يبقى نسختك قديمة
+CHECKER_VERSION = "1.7.4"  # اطبعها بـ--version وتظهر في كل مخرج؛ لو رقمها قديم عندك يبقى نسختك قديمة
 HERE = os.path.dirname(os.path.abspath(__file__))
 SPEC_PATH = os.path.join(HERE, "standards.json")
 UA = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Safari/537.36"
@@ -85,6 +85,24 @@ def _is_block_page(status, body):
         return True
     b = (body or "")[:4000].lower()
     return any(m in b for m in BLOCK_MARK)
+
+CACHE_DIR = os.environ.get("CHECK_CACHE", "/tmp/check-cache")
+
+def _ck(u):
+    return os.path.join(CACHE_DIR, hashlib.md5(u.encode("utf-8")).hexdigest() + ".json")
+
+def cache_get(u):
+    try:
+        return json.load(open(_ck(u), encoding="utf-8"))
+    except Exception:
+        return None
+
+def cache_put(u, rec):
+    try:
+        os.makedirs(CACHE_DIR, exist_ok=True)
+        json.dump(rec, open(_ck(u), "w", encoding="utf-8"), ensure_ascii=False)
+    except Exception:
+        pass
 
 def fetch(url, ua=UA, timeout=25, follow=True):
     out = {"url": url, "status": 0, "final_url": url, "headers": {}, "body": "", "chain": [], "error": "", "blocked": False}
@@ -292,6 +310,7 @@ def parse(html, base):
 
 # الفاصلة العشرية جزء من الرقم مش نهاية جملة: النقطة بتقطع الجملة بس لو بعدها مسافة أو نهاية نص
 _SEG = r"(?:[^.\n]|\.(?=\d))"
+AR_DIGITS = "٠١٢٣٤٥٦٧٨٩۰۱۲۳۴۵۶۷۸۹"
 NUM = r"\d[\d.,]*"
 OPS_ANY = r"[+\-−×÷]"
 OPS_LEGACY = r"[×÷]"
@@ -307,18 +326,31 @@ def _calc(text, ops):
             continue
         if not re.search(ops + r"\s*" + NUM, seg):
             continue
-        if not re.search(r"=\s*[−\-]?" + NUM, seg):
+        if not re.search(r"=\s*[−\-]?[0-9]", seg):   # الناتج لازم بأرقام لاتينية
             continue
         return True
     return False
 
-def calc_any(text):
-    """جملة حساب بأي عملية: نقطة عشرية متطرفة مش بتقطع الجملة، والعملية لازم يبقى جنبها رقم (مش تاريخ زي 2026-12-14)."""
+def calc_nonlatin(text):
+    """نفس شكل جملة الحساب لكن بأرقام هندية/فارسية — المعيار بيطلب أرقام لاتينية، فدي سبب فشل صريح."""
     for seg in re.split(r"(?<!\d)\.(?!\d)|\n", text or ""):
-        if "=" not in seg or not re.search(r"\d", seg):
+        if "=" not in seg:
+            continue
+        if not any(c in seg for c in AR_DIGITS):
+            continue
+        for m in re.finditer(r"[×÷+\-−]", seg):
+            w = seg[max(0, m.start() - 25): m.end() + 25]
+            if any(c in w for c in AR_DIGITS):
+                return True
+    return False
+
+def calc_any(text):
+    """جملة حساب بأي عملية بأرقام لاتينية: النقطة العشرية المتطرفة مش بتقطع الجملة، والعملية لازم يبقى جنبها رقم (مش تاريخ زي 2026-12-14)."""
+    for seg in re.split(r"(?<!\d)\.(?!\d)|\n", text or ""):
+        if "=" not in seg or not re.search(r"[0-9]", seg):
             continue
         for m in re.finditer(r"(?<!\d)[×÷+\-−](?!\d)", seg):
-            if re.search(r"\d", seg[max(0, m.start() - 25): m.end() + 25]):
+            if re.search(r"[0-9]", seg[max(0, m.start() - 25): m.end() + 25]):
                 return True
     return False
 
@@ -508,6 +540,11 @@ def collect(url, pages_n=None):
         if _blocked_run >= 3:
             ev["pages"].append({"url": u, "status": 429, "blocked": True, "xrobots": "", "p": None,
                                 "lang": "", "dir": "", "noindex": False})
+            continue
+        _hit = cache_get(u)
+        if _hit:
+            ev["pages"].append(_hit)
+            _blocked_run = _blocked_run + 1 if _hit.get("blocked") else 0
             continue
         r = fetch(u, timeout=25)
         _blocked_run = _blocked_run + 1 if r.get("blocked") else 0
@@ -936,7 +973,8 @@ def eval_page(pg, ev, inbound, title_count):
         "oq.3": "غير ويكيميديا=%d %s" % (len(nonwiki), nonwiki[:6]),
         "oq.4": "روابط داخلية=%d · رابط الرئيسية=%s" % (len(p["internal"]), home_ok),
         "oq.5": "جملة × أو ÷ بناتج=%s" % checks["oq.5"],
-        "oq.5b": "جملة بأي عملية بناتج=%s" % checks["oq.5b"],
+        "oq.5b": ("جملة بأي عملية بناتج=%s" % checks["oq.5b"]) if checks["oq.5b"] else
+                 ("جملة حساب بأرقام هندية/فارسية — المعيار بيطلب أرقام لاتينية" if calc_nonlatin(p["text"]) else "مفيش جملة حساب بناتج"),
         "oq.6": "روابط ميتة (داخلي+خارجي)=%s" % ("لا" if checks["oq.6"] else "فيه"),
         "oq.7": "روابط داخلة=%d%s" % (inbound.get(norm(pg["url"]), 0),
                  ("" if ev.get("full_crawl") else " (قياس جزئي — مش دليل يتامى)")),
