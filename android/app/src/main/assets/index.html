@@ -2288,7 +2288,7 @@ const EA_FILE='حساب الأرباح الخاص';
 const EA_FEED='appdata/data/earnings-415645e604afb7e40e1dbc609bf154bf.json';
 /* 2.11.4: the published copy of the earnings feed, read over the network. The bundled copy is a
    fallback that carries its own date; it is never presented as current. */
-const EA_FEED_LIVE='https://msalah3003-blip.github.io/empire-app/earnings.json';
+const EA_FEED_LIVE='https://msalah3003-blip.github.io/empire-app/d/earnings.json';
 const pubOnceLive=async(url,ms)=>{try{const c=new AbortController();const t=setTimeout(function(){c.abort();},ms);
   const res=await fetch(url,{signal:c.signal,cache:'no-store'});clearTimeout(t);
   if(!res.ok)throw new Error('HTTP '+res.status);
