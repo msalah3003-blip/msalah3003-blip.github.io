@@ -133,8 +133,25 @@ jobs:
     runs-on: ubuntu-latest
     environment:
       name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
+      url: ${{ steps.deployment.outputs.page_url || steps.deployment_retry.outputs.page_url }}
     steps:
+      # 2026-12-14: the Pages API answers a deployment with a transient error when a burst of
+      # pushes queues several of them (measured: "Deploy to GitHub Pages" failing while the build
+      # and the artifact upload both succeeded, minutes after a newer push published the same
+      # content). One retry on the same build turns that into a successful run instead of a red
+      # one. A run where both attempts fail still fails, and the error is reported as before.
       - name: Deploy to GitHub Pages
         id: deployment
         uses: actions/deploy-pages@v4
+        continue-on-error: true
+
+      - name: Retry the deploy once
+        id: deployment_retry
+        if: steps.deployment.outcome == 'failure'
+        uses: actions/deploy-pages@v4
+
+      - name: Report a deploy that failed twice
+        if: steps.deployment.outcome == 'failure' && steps.deployment_retry.outcome == 'failure'
+        run: |
+          echo "::error::both deploy attempts failed"
+          exit 1
