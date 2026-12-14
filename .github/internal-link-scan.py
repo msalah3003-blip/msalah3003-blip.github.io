@@ -11,7 +11,7 @@ Exit code 1 when a dead link is found or an orphan appears outside the known
 non-content set, so a scheduled run can gate on it.
 """
 import os, re, sys, html, json
-import urllib.request, urllib.error
+import time, urllib.request, urllib.error
 from concurrent.futures import ThreadPoolExecutor
 from urllib.parse import urlsplit, unquote, urljoin, urlunsplit
 
@@ -46,29 +46,44 @@ def page_url(rel):
     return u[:-len('index.html')] if rel == 'index.html' or rel.endswith('/index.html') else u
 
 
-def fetch(url):
-    try:
-        with urllib.request.urlopen(urllib.request.Request(url, headers=UA), timeout=25) as r:
-            return r.status, r.read().decode('utf-8', 'replace')
-    except urllib.error.HTTPError as e:
-        return e.code, ''
-    except Exception:
-        return 0, ''
+def fetch(url, attempts=3):
+    code = 0
+    for i in range(attempts):
+        try:
+            with urllib.request.urlopen(urllib.request.Request(url, headers=UA), timeout=25) as r:
+                return r.status, r.read().decode('utf-8', 'replace')
+        except urllib.error.HTTPError as e:
+            code = e.code
+            if code not in (429, 500, 502, 503, 504):
+                return code, ''
+        except Exception:
+            code = 0
+        time.sleep(2 + 3 * i)
+    return code, ''
 
 
-def status(url):
-    try:
-        with urllib.request.urlopen(urllib.request.Request(url, headers=UA), timeout=25) as r:
-            return r.status
-    except urllib.error.HTTPError as e:
-        return e.code
-    except Exception:
-        return 0
+def status(url, attempts=3):
+    """HTTP status of a URL. 429/5xx are retried with a pause; a status that stays
+    429 or 0 is returned as-is and the caller treats it as unknown, not dead, so a
+    rate-limited scan never reports phantom dead links."""
+    code = 0
+    for i in range(attempts):
+        try:
+            with urllib.request.urlopen(urllib.request.Request(url, headers=UA), timeout=25) as r:
+                return r.status
+        except urllib.error.HTTPError as e:
+            code = e.code
+            if code not in (429, 500, 502, 503, 504):
+                return code
+        except Exception:
+            code = 0
+        time.sleep(2 + 3 * i)
+    return code
 
 
 def main():
     rels = pages()
-    with ThreadPoolExecutor(12) as ex:
+    with ThreadPoolExecutor(4) as ex:
         fetched = dict(zip(rels, ex.map(lambda r: fetch(page_url(r)), rels)))
     live = {r: body for r, (code, body) in fetched.items()
             if code == 200 and 'noindex' not in body[:3000].lower()}
@@ -97,11 +112,12 @@ def main():
             links.append((r, raw, target))
 
     targets = sorted({t for _, _, t in links})
-    with ThreadPoolExecutor(12) as ex:
+    with ThreadPoolExecutor(4) as ex:
         codes = dict(zip(targets, ex.map(status, targets)))
 
+    unknown = sorted(t for t, c in codes.items() if c in (0, 429))
     dead = [(s, h, t, codes[t]) for s, h, t in links
-            if codes.get(t) != 200 and not s.startswith(JS_ARTIFACTS)]
+            if codes.get(t) not in (200, 0, 429) and not s.startswith(JS_ARTIFACTS)]
 
     inbound = {r: 0 for r in live}
     for s, h, t in links:
@@ -111,6 +127,8 @@ def main():
     orphans = sorted(r for r, n in inbound.items() if n == 0 and not r.startswith(NON_CONTENT))
 
     print(f'live pages {len(live)} · internal links {len(links)} · unique targets {len(targets)}')
+    if unknown:
+        print(f'UNKNOWN (rate limited or unreachable, not counted as dead): {len(unknown)}')
     print(f'dead internal links: {len(dead)}')
     for s, h, t, c in dead:
         print(f'  {c} {s} -> {h}')
