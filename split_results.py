@@ -15,10 +15,10 @@ def write_summary(outdir, slug, s):
     g = s.get("gate", {}) or {}
     rows = [r for r in s.get("pages", []) if r.get("type") == "article"]
     fails = Counter(x["id"] for r in rows for x in r.get("reasons", []) if x.get("status") == "fail")
-    oq = [r["url"] for r in s.get("pages", [])
+    oq = [r["url"] for r in rows
           if not [x for x in r.get("reasons", []) if x.get("status") == "fail"]]
     out = {
-        "url": s.get("url"), "checked_at": s.get("checked_at"), "checker_version": s.get("checker_version"), "checker_version": s.get("checker_version"),
+        "url": s.get("url"), "checked_at": s.get("checked_at"), "measured_at": s.get("checked_at"), "checker_version": s.get("checker_version"), "confirmed_unchanged_at": s.get("confirmed_unchanged_at"), "unchanged_runs": s.get("unchanged_runs"),
         "pages_checked": s.get("pages_checked"), "pages_discovered": s.get("pages_discovered"),
         "crawl": s.get("crawl", {}),
         "gate": {"articles": g.get("articles"), "index_pages": g.get("index_pages"),
@@ -30,7 +30,7 @@ def write_summary(outdir, slug, s):
                        ("1.1", "1.2", "1.4", "1.7", "1.8", "2.2", "2.4", "2.5", "2.6")],
         "top_failing": [{"id": k, "articles": v} for k, v in fails.most_common(12)],
         "no_failing_item_pages": oq[:150],
-        "no_failing_item_total": len(oq),
+        "no_failing_item_total": len(oq), "no_failing_item_scope": "مقالات بس",
     }
     with open(os.path.join(outdir, slug + "-summary.json"), "w", encoding="utf-8") as f:
         json.dump(out, f, ensure_ascii=False, indent=1)
