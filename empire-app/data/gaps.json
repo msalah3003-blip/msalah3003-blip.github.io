@@ -1,6 +1,6 @@
 {
  "schema": "empire.gaps/1",
- "generated_at": "2026-12-14T19:58:07+02:00",
+ "generated_at": "2026-12-14T20:54:03+02:00",
  "headline": {
   "counter_wired": 0,
   "counter_checked": 70,
@@ -244,12 +244,12 @@
   "articles_published_today": null
  },
  "schedule": {
-  "evaluated_at": "2026-12-14T17:58:10Z",
+  "evaluated_at": "2026-12-14T18:54:05Z",
   "cadence_minutes": 180,
   "grace_minutes": 45,
-  "last_success_at": "2026-12-14T16:59:11Z",
+  "last_success_at": "2026-12-14T17:58:07Z",
   "covered_through": "2026-12-14T18:07:00Z",
-  "expected_next_at": "2026-12-14T18:07:00Z",
+  "expected_next_at": "2026-12-14T21:07:00Z",
   "minutes_late_at_write": 0,
   "missed_slots_at_write": 0,
   "status_at_write": "ok",
@@ -261,40 +261,37 @@
   "reader_rule_ar": "الملف ده صورة وقت الكتابة. القارئ يقارن الوقت الحالي بـexpected_next_at + grace_minutes. لو عدّى، التشغيل متأخر دلوقتي حتى لو status_at_write مكتوب ok.",
   "last_trigger": "push",
   "read_now": {
-   "read_at": "2026-12-14T17:58:10Z",
-   "deadline": "2026-12-14T18:52:00Z",
+   "read_at": "2026-12-14T18:54:05Z",
+   "deadline": "2026-12-14T21:52:00Z",
    "minutes_late": 0,
    "missed_slots": 0,
    "status": "ok"
   }
  },
  "main": {
-  "last_commit_at": "2026-12-14T17:57:55Z",
+  "last_commit_at": "2026-12-14T18:53:53Z",
   "age_minutes": 0,
   "stale": false,
   "threshold_minutes": 90,
   "how_ar": "وقت آخر كوميت على main. لو عدّى 90 دقيقة، كل حاجة ساعية في المشروع واقفة لنفس السبب — مش عشرين سبب."
  },
  "production": {
-  "measured_at": "2026-12-14T17:58:10Z",
-  "articles_24h": 8,
-  "articles_7d": 326,
+  "measured_at": "2026-12-14T18:54:05Z",
+  "articles_24h": 11,
+  "articles_7d": 329,
   "videos_24h": 2,
   "videos_7d": 182,
   "blogs_read": 21,
   "blogs_total": 21,
   "channels_read": 21,
   "blogs_quiet_24h": [
-   "ulum-basita-science",
    "little-hearts-world-tv",
-   "mostaqbal-alalam",
    "ghumood-wa-alghaz",
    "english-bel-arabiyy",
    "arabic-animal-world-ar",
    "simple-science-explained",
    "cairoontheline",
    "9amazon",
-   "hekayat-alnojoom",
    "ummundoexplicado",
    "unmundoexplicado",
    "lemondeexplique",
@@ -336,6 +333,24 @@
     "last": "2026-12-14T14:33:37Z"
    },
    {
+    "name": "ulum-basita-science",
+    "read": true,
+    "d24": 1,
+    "d7": 35,
+    "days7": 6,
+    "feed_updated": "2026-12-14T18:47:22Z",
+    "last": "2026-12-14T18:45:09Z"
+   },
+   {
+    "name": "mostaqbal-alalam",
+    "read": true,
+    "d24": 1,
+    "d7": 40,
+    "days7": 5,
+    "feed_updated": "2026-12-14T18:47:02Z",
+    "last": "2026-12-14T18:45:09Z"
+   },
+   {
     "name": "architecture-engineer",
     "read": true,
     "d24": 1,
@@ -350,17 +365,17 @@
     "d24": 1,
     "d7": 18,
     "days7": 5,
-    "feed_updated": "2026-12-14T13:32:33Z",
+    "feed_updated": "2026-12-14T18:47:11Z",
     "last": "2026-12-13T21:44:36Z"
    },
    {
-    "name": "ulum-basita-science",
+    "name": "hekayat-alnojoom",
     "read": true,
-    "d24": 0,
-    "d7": 34,
-    "days7": 5,
-    "feed_updated": "2026-12-14T13:16:22Z",
-    "last": "2026-12-12T21:52:55Z"
+    "d24": 1,
+    "d7": 7,
+    "days7": 4,
+    "feed_updated": "2026-12-14T18:45:25Z",
+    "last": "2026-12-14T18:45:09Z"
    },
    {
     "name": "little-hearts-world-tv",
@@ -370,15 +385,6 @@
     "days7": 4,
     "feed_updated": "2026-12-14T13:11:11Z",
     "last": "2026-12-12T21:57:45Z"
-   },
-   {
-    "name": "mostaqbal-alalam",
-    "read": true,
-    "d24": 0,
-    "d7": 39,
-    "days7": 4,
-    "feed_updated": "2026-12-14T13:32:07Z",
-    "last": "2026-12-12T21:53:37Z"
    },
    {
     "name": "ghumood-wa-alghaz",
@@ -413,7 +419,7 @@
     "d24": 0,
     "d7": 8,
     "days7": 4,
-    "feed_updated": "2026-12-14T13:32:24Z",
+    "feed_updated": "2026-12-14T18:47:38Z",
     "last": "2026-12-12T23:19:30Z"
    },
    {
@@ -433,15 +439,6 @@
     "days7": 3,
     "feed_updated": "2026-12-14T13:14:33Z",
     "last": "2026-12-12T13:18:22Z"
-   },
-   {
-    "name": "hekayat-alnojoom",
-    "read": true,
-    "d24": 0,
-    "d7": 6,
-    "days7": 3,
-    "feed_updated": "2026-12-14T13:32:14Z",
-    "last": "2026-12-12T03:13:33Z"
    },
    {
     "name": "ummundoexplicado",
@@ -485,7 +482,7 @@
     "d24": 0,
     "d7": 24,
     "days7": 4,
-    "feed_updated": "2026-12-14T13:16:35Z",
+    "feed_updated": "2026-12-14T18:47:40Z",
     "last": "2026-12-11T10:15:11Z"
    },
    {
@@ -528,19 +525,9 @@
   ],
   "quiet_signals": [
    {
-    "blog": "ulum-basita-science",
-    "last_post": "2026-12-12T21:52:55Z",
-    "quiet_hours": 44.1,
-    "feed_updated": "2026-12-14T13:16:22Z",
-    "stamp_ahead_hours": 39.4,
-    "stamp_usable": true,
-    "reading": "lead",
-    "cause": "unknown — مقاسة من برّه بس؛ السبب محتاج لوج خط النشر"
-   },
-   {
     "blog": "little-hearts-world-tv",
     "last_post": "2026-12-12T21:57:45Z",
-    "quiet_hours": 44.0,
+    "quiet_hours": 44.9,
     "feed_updated": "2026-12-14T13:11:11Z",
     "stamp_ahead_hours": 39.2,
     "stamp_usable": true,
@@ -548,19 +535,9 @@
     "cause": "unknown — مقاسة من برّه بس؛ السبب محتاج لوج خط النشر"
    },
    {
-    "blog": "mostaqbal-alalam",
-    "last_post": "2026-12-12T21:53:37Z",
-    "quiet_hours": 44.1,
-    "feed_updated": "2026-12-14T13:32:07Z",
-    "stamp_ahead_hours": 39.6,
-    "stamp_usable": true,
-    "reading": "lead",
-    "cause": "unknown — مقاسة من برّه بس؛ السبب محتاج لوج خط النشر"
-   },
-   {
     "blog": "ghumood-wa-alghaz",
     "last_post": "2026-12-10T15:51:07Z",
-    "quiet_hours": 98.1,
+    "quiet_hours": 99.0,
     "feed_updated": "2026-12-14T13:34:42Z",
     "stamp_ahead_hours": 93.7,
     "stamp_usable": true,
@@ -570,7 +547,7 @@
    {
     "blog": "english-bel-arabiyy",
     "last_post": "2026-12-13T15:01:50Z",
-    "quiet_hours": 26.9,
+    "quiet_hours": 27.9,
     "feed_updated": "2026-12-14T13:34:40Z",
     "stamp_ahead_hours": 22.5,
     "stamp_usable": true,
@@ -580,7 +557,7 @@
    {
     "blog": "arabic-animal-world-ar",
     "last_post": "2026-12-12T21:28:58Z",
-    "quiet_hours": 44.5,
+    "quiet_hours": 45.4,
     "feed_updated": "2026-12-14T13:34:39Z",
     "stamp_ahead_hours": 40.1,
     "stamp_usable": true,
@@ -590,9 +567,9 @@
    {
     "blog": "simple-science-explained",
     "last_post": "2026-12-12T23:19:30Z",
-    "quiet_hours": 42.6,
-    "feed_updated": "2026-12-14T13:32:24Z",
-    "stamp_ahead_hours": 38.2,
+    "quiet_hours": 43.6,
+    "feed_updated": "2026-12-14T18:47:38Z",
+    "stamp_ahead_hours": 43.5,
     "stamp_usable": true,
     "reading": "lead",
     "cause": "unknown — مقاسة من برّه بس؛ السبب محتاج لوج خط النشر"
@@ -600,7 +577,7 @@
    {
     "blog": "cairoontheline",
     "last_post": "2026-12-12T21:58:07Z",
-    "quiet_hours": 44.0,
+    "quiet_hours": 44.9,
     "feed_updated": "2026-12-14T13:32:13Z",
     "stamp_ahead_hours": 39.6,
     "stamp_usable": true,
@@ -610,7 +587,7 @@
    {
     "blog": "9amazon",
     "last_post": "2026-12-12T13:18:22Z",
-    "quiet_hours": 52.7,
+    "quiet_hours": 53.6,
     "feed_updated": "2026-12-14T13:14:33Z",
     "stamp_ahead_hours": 47.9,
     "stamp_usable": true,
@@ -618,19 +595,9 @@
     "cause": "unknown — مقاسة من برّه بس؛ السبب محتاج لوج خط النشر"
    },
    {
-    "blog": "hekayat-alnojoom",
-    "last_post": "2026-12-12T03:13:33Z",
-    "quiet_hours": 62.7,
-    "feed_updated": "2026-12-14T13:32:14Z",
-    "stamp_ahead_hours": 58.3,
-    "stamp_usable": true,
-    "reading": "lead",
-    "cause": "unknown — مقاسة من برّه بس؛ السبب محتاج لوج خط النشر"
-   },
-   {
     "blog": "ummundoexplicado",
     "last_post": "2026-12-12T00:26:04Z",
-    "quiet_hours": 65.5,
+    "quiet_hours": 66.5,
     "feed_updated": "2026-12-14T13:11:15Z",
     "stamp_ahead_hours": 60.8,
     "stamp_usable": true,
@@ -640,7 +607,7 @@
    {
     "blog": "unmundoexplicado",
     "last_post": "2026-12-11T09:27:15Z",
-    "quiet_hours": 80.5,
+    "quiet_hours": 81.4,
     "feed_updated": "2026-12-14T13:15:18Z",
     "stamp_ahead_hours": 75.8,
     "stamp_usable": true,
@@ -650,7 +617,7 @@
    {
     "blog": "lemondeexplique",
     "last_post": "2026-12-11T09:24:32Z",
-    "quiet_hours": 80.6,
+    "quiet_hours": 81.5,
     "feed_updated": "2026-12-14T13:15:21Z",
     "stamp_ahead_hours": 75.8,
     "stamp_usable": true,
@@ -660,7 +627,7 @@
    {
     "blog": "dunyaaciklandi",
     "last_post": "2026-12-11T10:16:45Z",
-    "quiet_hours": 79.7,
+    "quiet_hours": 80.6,
     "feed_updated": "2026-12-14T13:32:01Z",
     "stamp_ahead_hours": 75.3,
     "stamp_usable": true,
@@ -670,9 +637,9 @@
    {
     "blog": "diewelterklaert",
     "last_post": "2026-12-11T10:15:11Z",
-    "quiet_hours": 79.7,
-    "feed_updated": "2026-12-14T13:16:35Z",
-    "stamp_ahead_hours": 75.0,
+    "quiet_hours": 80.6,
+    "feed_updated": "2026-12-14T18:47:40Z",
+    "stamp_ahead_hours": 80.5,
     "stamp_usable": true,
     "reading": "lead",
     "cause": "unknown — مقاسة من برّه بس؛ السبب محتاج لوج خط النشر"
@@ -680,7 +647,7 @@
    {
     "blog": "ilmondospiegato",
     "last_post": "2026-12-11T11:43:45Z",
-    "quiet_hours": 78.2,
+    "quiet_hours": 79.2,
     "feed_updated": "2026-12-14T13:15:10Z",
     "stamp_ahead_hours": 73.5,
     "stamp_usable": true,
@@ -690,7 +657,7 @@
    {
     "blog": "alamaq-albihar",
     "last_post": "2026-12-12T23:18:08Z",
-    "quiet_hours": 42.7,
+    "quiet_hours": 43.6,
     "feed_updated": "2026-12-14T13:30:32Z",
     "stamp_ahead_hours": 38.2,
     "stamp_usable": true,
@@ -700,7 +667,7 @@
    {
     "blog": "sekainosetsumei",
     "last_post": "2026-12-12T00:35:48Z",
-    "quiet_hours": 65.4,
+    "quiet_hours": 66.3,
     "feed_updated": "2026-12-14T14:00:32Z",
     "stamp_ahead_hours": 61.4,
     "stamp_usable": true,
@@ -818,7 +785,7 @@
   "how_ar": "من الفيدات العامة نفسها: أحدث 50 مقال لكل مدونة وأحدث 15 رفع لكل قناة. الرقم ده ينفع ينزل زي ما يطلع."
  },
  "dormancy": {
-  "count": 11,
+  "count": 10,
   "items": [
    {
     "kind": "channel",
@@ -834,101 +801,91 @@
     "kind": "blog",
     "name": "ghumood-wa-alghaz",
     "id": "ghumood-wa-alghaz",
-    "quiet_days": 4.7,
+    "quiet_days": 4.8,
     "last": "2026-12-10",
-    "cost": 14.2,
-    "why_ar": "آخر مقال 2026-12-10، المدونة ساكتة 4.7 يوم",
+    "cost": 14.4,
+    "why_ar": "آخر مقال 2026-12-10، المدونة ساكتة 4.8 يوم",
     "rank": 2
-   },
-   {
-    "kind": "blog",
-    "name": "hekayat-alnojoom",
-    "id": "hekayat-alnojoom",
-    "quiet_days": 3.7,
-    "last": "2026-12-11",
-    "cost": 11.2,
-    "why_ar": "آخر مقال 2026-12-11، المدونة ساكتة 3.7 يوم",
-    "rank": 3
    },
    {
     "kind": "blog",
     "name": "ummundoexplicado",
     "id": "ummundoexplicado",
-    "quiet_days": 3.7,
+    "quiet_days": 3.8,
     "last": "2026-12-11",
-    "cost": 11.2,
-    "why_ar": "آخر مقال 2026-12-11، المدونة ساكتة 3.7 يوم",
-    "rank": 4
+    "cost": 11.4,
+    "why_ar": "آخر مقال 2026-12-11، المدونة ساكتة 3.8 يوم",
+    "rank": 3
    },
    {
     "kind": "blog",
     "name": "unmundoexplicado",
     "id": "unmundoexplicado",
-    "quiet_days": 3.7,
+    "quiet_days": 3.8,
     "last": "2026-12-11",
-    "cost": 11.2,
-    "why_ar": "آخر مقال 2026-12-11، المدونة ساكتة 3.7 يوم",
-    "rank": 5
+    "cost": 11.4,
+    "why_ar": "آخر مقال 2026-12-11، المدونة ساكتة 3.8 يوم",
+    "rank": 4
    },
    {
     "kind": "blog",
     "name": "lemondeexplique",
     "id": "lemondeexplique",
-    "quiet_days": 3.7,
+    "quiet_days": 3.8,
     "last": "2026-12-11",
-    "cost": 11.2,
-    "why_ar": "آخر مقال 2026-12-11، المدونة ساكتة 3.7 يوم",
-    "rank": 6
+    "cost": 11.4,
+    "why_ar": "آخر مقال 2026-12-11، المدونة ساكتة 3.8 يوم",
+    "rank": 5
    },
    {
     "kind": "blog",
     "name": "dunyaaciklandi",
     "id": "dunyaaciklandi",
-    "quiet_days": 3.7,
+    "quiet_days": 3.8,
     "last": "2026-12-11",
-    "cost": 11.2,
-    "why_ar": "آخر مقال 2026-12-11، المدونة ساكتة 3.7 يوم",
-    "rank": 7
+    "cost": 11.4,
+    "why_ar": "آخر مقال 2026-12-11، المدونة ساكتة 3.8 يوم",
+    "rank": 6
    },
    {
     "kind": "blog",
     "name": "diewelterklaert",
     "id": "diewelterklaert",
-    "quiet_days": 3.7,
+    "quiet_days": 3.8,
     "last": "2026-12-11",
-    "cost": 11.2,
-    "why_ar": "آخر مقال 2026-12-11، المدونة ساكتة 3.7 يوم",
-    "rank": 8
+    "cost": 11.4,
+    "why_ar": "آخر مقال 2026-12-11، المدونة ساكتة 3.8 يوم",
+    "rank": 7
    },
    {
     "kind": "blog",
     "name": "ilmondospiegato",
     "id": "ilmondospiegato",
-    "quiet_days": 3.7,
+    "quiet_days": 3.8,
     "last": "2026-12-11",
-    "cost": 11.2,
-    "why_ar": "آخر مقال 2026-12-11، المدونة ساكتة 3.7 يوم",
-    "rank": 9
+    "cost": 11.4,
+    "why_ar": "آخر مقال 2026-12-11، المدونة ساكتة 3.8 يوم",
+    "rank": 8
    },
    {
     "kind": "blog",
     "name": "sekainosetsumei",
     "id": "sekainosetsumei",
-    "quiet_days": 3.7,
+    "quiet_days": 3.8,
     "last": "2026-12-11",
-    "cost": 11.2,
-    "why_ar": "آخر مقال 2026-12-11، المدونة ساكتة 3.7 يوم",
-    "rank": 10
+    "cost": 11.4,
+    "why_ar": "آخر مقال 2026-12-11، المدونة ساكتة 3.8 يوم",
+    "rank": 9
    },
    {
     "kind": "channel",
     "name": "الرياض تمشي",
     "id": "UCMUxqlyXamx7oYv5cv4IyKQ",
-    "quiet_days": 9.7,
+    "quiet_days": 9.8,
     "last": "2026-12-05",
-    "cost": 10.6,
-    "why_ar": "آخر رفع 2026-12-05، ساكتة 9.7 يوم، عليها 1 فيديو و90 مشاهدة",
-    "rank": 11
+    "cost": 10.7,
+    "why_ar": "آخر رفع 2026-12-05، ساكتة 9.8 يوم، عليها 1 فيديو و90 مشاهدة",
+    "rank": 10
    }
   ],
   "what_ar": "عدد الأصول النايمة: قناة أو مدونة أو موقع ساكت أكتر من 3 أيام (القنوات 7). الرقم ده اللي المفروض ينزل.",
@@ -1386,12 +1343,12 @@
    "class": "data.stale",
    "severity": 70,
    "title_ar": "بيانات بايتة",
-   "why_ar": "channel-stats.json آخر قراءة 2026-12-13T15:28:47+02:00 (28.5 ساعة)",
+   "why_ar": "channel-stats.json آخر قراءة 2026-12-13T15:28:47+02:00 (29.4 ساعة)",
    "next_action_ar": "شغّل القارئ اللي بيحدّث channel-stats.json",
    "ask_ids": [],
    "evidence": {
     "key": "channel-stats.json",
-    "age_hours": 28.5,
+    "age_hours": 29.4,
     "max_age_hours": 12
    },
    "rank": 20
@@ -1401,12 +1358,12 @@
    "class": "data.stale",
    "severity": 70,
    "title_ar": "بيانات بايتة",
-   "why_ar": "evolution.json آخر قراءة 2026-12-13T11:52:12+02:00 (32.1 ساعة)",
+   "why_ar": "evolution.json آخر قراءة 2026-12-13T11:52:12+02:00 (33.0 ساعة)",
    "next_action_ar": "شغّل القارئ اللي بيحدّث evolution.json",
    "ask_ids": [],
    "evidence": {
     "key": "evolution.json",
-    "age_hours": 32.1,
+    "age_hours": 33.0,
     "max_age_hours": 8
    },
    "rank": 21
@@ -1519,8 +1476,8 @@
  },
  "act_gate": {
   "needed": 3,
-  "consecutive_identical": 12,
-  "span_hours": 10.9,
+  "consecutive_identical": 13,
+  "span_hours": 11.8,
   "min_span_hours": 24,
   "act_allowed": null,
   "gate_state_ar": "مقفولة لحد ما الليستة تفضل متطابقة على يوم كامل، مش على شوية ساعات",
