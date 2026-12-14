@@ -26,14 +26,33 @@ import os
 import sys
 
 INBOX = "data/oq/inbox"
-LEDGER = "data/oq/applied.txt"
+# One marker file per applied batch instead of one shared ledger. Two lines write
+# into this directory, and a single ledger file is a file two runs both rewrite:
+# a run that started before the other line's commit would write the ledger back
+# without that line's entries. A marker per batch cannot lose another line's work.
+LEDGER_DIR = "data/oq/applied"
+LEGACY_LEDGER = "data/oq/applied.txt"
 
 
 def applied():
+    done = set()
     try:
-        return set(x.strip() for x in io.open(LEDGER, encoding="utf-8") if x.strip())
+        done |= set(os.path.basename(p) for p in glob.glob(os.path.join(LEDGER_DIR, "*")))
+    except Exception:
+        pass
+    try:
+        done |= set(x.strip() for x in io.open(LEGACY_LEDGER, encoding="utf-8") if x.strip())
     except IOError:
-        return set()
+        pass
+    return done
+
+
+def mark_applied(batch):
+    try:
+        os.makedirs(LEDGER_DIR, exist_ok=True)
+        io.open(os.path.join(LEDGER_DIR, batch), "w", encoding="utf-8").write("")
+    except Exception as e:
+        print("could not write the applied marker for %s: %s" % (batch, e))
 
 
 def main():
@@ -92,8 +111,7 @@ def main():
         if bad:
             failed.append(batch)
         else:
-            with io.open(LEDGER, "a", encoding="utf-8") as fh:
-                fh.write(batch + "\n")
+            mark_applied(batch)
         total_ok += ok
         total_skip += skip
     print("total: %d applied, %d already applied, %d batches failed" % (total_ok, total_skip, len(failed)))
