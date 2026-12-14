@@ -58,7 +58,7 @@ footer{color:var(--muted);font-size:12px;padding:24px 0 40px}
   <div id="view-sites">
     <div class="cards" id="cards"></div>
     <input type="search" id="q" placeholder="ابحث في المواقع أو الصفحات…">
-    <table><thead><tr><th>الموقع</th><th>المنصة</th><th>جاهزية جوجل</th><th>المستوى</th><th>overqualified</th><th>صفحات مؤهلة</th><th>موانع</th></tr></thead><tbody id="rows"></tbody></table>
+    <table><thead><tr><th>الموقع</th><th>مقالات مؤهلة / إجمالي</th><th>فهرس مؤهل / إجمالي</th><th>خدمية</th><th>overqualified</th><th>جاهزية جوجل</th></tr></thead><tbody id="rows"></tbody></table>
     <div id="detail"></div>
   </div>
   <div id="view-spec" class="hide"><div id="spec"></div></div>
@@ -72,52 +72,66 @@ const st=s=>s==='pass'?'<span class="pill p-ok">ناجح</span>':s==='fail'?'<sp
 const thr=(it)=>it.threshold_ref&&SPEC.thresholds[it.threshold_ref]!==undefined?SPEC.thresholds[it.threshold_ref]:null;
 function fmtPct(v){return v===null||v===undefined?'—':(Math.round(v*10)/10)+'%'}
 function renderCards(){
-  const sites=RES.sites.filter(s=>!s.blocked&&!s.error);
-  const avg=a=>a.length?Math.round(a.reduce((x,y)=>x+y,0)/a.length*10)/10:null;
-  const gp=avg(sites.map(s=>s.google.pct).filter(v=>v!==null));
-  const op=avg(sites.map(s=>s.overqualified.pct).filter(v=>v!==null));
-  const el2=sites.reduce((a,s)=>a+s.gate.eligible_pages,0), pg=sites.reduce((a,s)=>a+s.pages_checked,0);
+  const sites=RES.sites.filter(s=>!s.blocked);
+  const num=v=>(v===null||v===undefined)?0:v;
+  const art=sites.reduce((a,s)=>a+num((s.articles||{}).pages),0);
+  const arte=sites.reduce((a,s)=>a+num((s.articles||{}).eligible),0);
+  const idx=sites.reduce((a,s)=>a+num((s.index_pages||{}).pages),0);
+  const idxe=sites.reduce((a,s)=>a+num((s.index_pages||{}).eligible),0);
+  const svc=sites.reduce((a,s)=>a+num(s.service_pages),0);
+  const pages=sites.reduce((a,s)=>a+num(s.pages_checked),0);
+  const pct=(a,b)=>b?Math.round(1000*a/b)/10+'%':'—';
   el('#cards').innerHTML=[
-    ['مواقع مفحوصة',sites.length],['متوسط جاهزية جوجل',fmtPct(gp)],['متوسط overqualified',fmtPct(op)],
-    ['صفحات مؤهلة للفهرسة',el2+' / '+pg],['مواقع محجوبة عن الفاحص',RES.sites.filter(s=>s.blocked).length]
+    ['مواقع مقيسة',sites.length],['صفحات مفحوصة',pages],
+    ['مقالات مؤهلة',arte+' / '+art+' ('+pct(arte,art)+')'],
+    ['صفحات الفهرس',idxe+' / '+idx+' ('+pct(idxe,idx)+')'],
+    ['خدمية (خارج السايت ماب)',svc],
+    ['محجوبة عن الفاحص',RES.sites.length-sites.length]
   ].map(([k,v])=>`<div class="card"><div class="k">${k}</div><div class="v">${v}</div></div>`).join('');
 }
 function band(s){return s.blocked?'<span class="pill p-nm">غير مقيس</span>':`<span class="pill ${s.google.pct>=80?'p-ok':s.google.pct>=60?'p-nm':'p-bad'}">${s.google.band.label}</span>`}
 function renderRows(){
   const q=el('#q').value.trim();
-  el('#rows').innerHTML=RES.sites.filter(s=>!q||s.url.includes(q)).map((s,i)=>`<tr class="site" data-i="${RES.sites.indexOf(s)}">
-    <td><b>${s.url.replace(/^https?:\/\//,'')}</b></td><td>${s.platform||'—'}</td>
-    <td>${s.blocked?'—':`<div style="display:flex;align-items:center;gap:8px"><div class="bar"><i style="width:${s.google.pct||0}%"></i></div><span>${fmtPct(s.google.pct)}</span></div>`}</td>
-    <td>${band(s)}</td>
-    <td>${fmtPct(s.overqualified&&s.overqualified.pct)}</td>
-    <td>${s.blocked?'—':(s.gate.eligible_pages+' / '+s.pages_checked)}</td>
-    <td>${s.blocked?'<span class="hint">'+(s.blocked_reason||'')+'</span>':(s.google.blockers.length?('<span class="pill p-bad">'+s.google.blockers.length+'</span>'):'<span class="pill p-ok">0</span>')}</td></tr>`).join('');
+  el('#rows').innerHTML=RES.sites.filter(s=>!q||(s.url||'').includes(q)).map(s=>{
+    const a=s.articles||{}, x=s.index_pages||{};
+    const pc=v=>v===null||v===undefined?'—':(Math.round(v*10)/10)+'%';
+    return `<tr class="site" data-i="${RES.sites.indexOf(s)}">
+    <td><b>${(s.url||'').replace(/^https?:\/\//,'')}</b></td>
+    <td>${s.blocked?'—':(a.eligible||0)+' / '+(a.pages||0)}</td>
+    <td>${s.blocked?'—':(x.eligible||0)+' / '+(x.pages||0)}</td>
+    <td>${s.blocked?'—':(s.service_pages||0)}</td>
+    <td>${pc(s.overqualified_pct)}</td>
+    <td>${s.blocked?'<span class="pill p-nm">محجوب</span>':(pc(s.google_pct)+' <span class="hint">'+(s.band||'')+'</span>')}</td></tr>`;
+  }).join('');
   document.querySelectorAll('tr.site').forEach(tr=>tr.onclick=()=>show(parseInt(tr.dataset.i)));
 }
-function show(i){
+function fixOf(id){const g=SPEC.groups;for(const k in g){for(const it of g[k].items){if(it.id===id){const f=it.fix||{};return f.default||f.blogger||f.github||''}}}return ''}
+function titleOf(id){const g=SPEC.groups;for(const k in g){for(const it of g[k].items){if(it.id===id)return it.title}}return id}
+async function show(i){
   const s=RES.sites[i];CUR=i;
-  if(s.blocked||s.error){el('#detail').innerHTML=`<div class="detail"><b>${s.url}</b><p class="hint">${s.blocked_reason||s.error}</p></div>`;return}
-  const stages={};
-  s.items.forEach(it=>{(stages[it.stage]=stages[it.stage]||[]).push(it)});
-  const stageHtml=Object.keys(stages).sort().map(k=>{
-    const its=stages[k],bad=its.filter(x=>x.status==='fail').length;
-    return `<details class="stage"><summary>المرحلة ${k} — ${SPEC.stage_names[k]} · <span class="hint">${its.length-bad}/${its.length} ناجح</span></summary>`+
-      its.map(it=>`<div class="item"><div class="t">${it.id} · ${it.title} ${st(it.status)}${it.blocker?' <span class="pill p-na">مانع</span>':''}</div>
-      <div class="ev">${it.evidence||''}</div>${it.status==='fail'&&it.fix?`<div class="fx"><b>الإصلاح:</b> ${it.fix}</div>`:''}</div>`).join('')+`</details>`;
+  if(s.blocked){el('#detail').innerHTML=`<div class="detail"><h3>${s.url}</h3><p class="hint">${s.blocked_reason||'محجوب'}</p></div>`;return}
+  el('#detail').innerHTML='<div class="detail"><div class="hint">بيحمّل '+s.slug+'…</div></div>';
+  let full={};
+  try{full=await S(s.file)}catch(e){}
+  const a=s.articles||{},x=s.index_pages||{};
+  const pc=v=>v===null||v===undefined?'—':(Math.round(v*10)/10)+'%';
+  const fails=(full.items||[]).filter(it=>it.status==='fail').slice(0,3);
+  const failsHtml=fails.map(it=>`<div class="fx"><b>${it.id} ${titleOf(it.id)}</b> — ${it.evidence||''}<br><b>الإصلاح:</b> ${fixOf(it.id)}</div>`).join('')||'<div class="hint">مفيش بنود فاشلة مسجلة.</div>';
+  const pages=(full.pages||[]).slice(0,60).map(p=>{
+    const short=(p.reasons||[]).map(r=>titleOf(r.id)).join(' · ');
+    return `<details class="pg"><summary><span class="pill p-na">${p.type_label||p.type||'—'}</span> ${p.eligible?'<span class="pill p-ok">مؤهلة</span>':'<span class="pill p-bad">مستبعدة</span>'} <code>${(p.url||'').replace(/^https?:\/\//,'')}</code>${p.words?(' · '+p.words+' كلمة'):''}${!p.eligible&&short?(' · <span class="hint">ناقص: '+short+'</span>'):''}${p.type_why?(' · <span class="hint">'+p.type_why+'</span>'):''}</summary></details>`;
   }).join('');
-  const pages=(s.pages||[]).map(p=>{
-    const miss=(p.reasons||[]).map(r=>`<div class="fx"><b>${r.id}</b> ${r.title} — ${r.evidence||''}</div>`).join('');
-    const short=(p.reasons||[]).map(r=>r.title).join(' · ');
-    const tl=p.type_label?`<span class="pill p-na">${p.type_label}</span> `:'';
-    return `<details class="pg"><summary>${tl}${p.eligible?'<span class="pill p-ok">مؤهلة</span>':'<span class="pill p-bad">مستبعدة</span>'} <code>${p.url.replace(/^https?:\/\//,'')}</code> · ${p.passed_oq!==undefined?p.passed_oq+'/12':''} ${p.words?('· '+p.words+' كلمة'):''}${!p.eligible&&short?(' · <span class="hint">ناقص: '+short+'</span>'):''}${p.type_why?(' · <span class="hint">'+p.type_why+'</span>'):''}</summary>${miss||'<div class="hint">مفيش بنود ناقصة.</div>'}</details>`;
-  }).join('');
-  const bl=(s.google.blockers||[]).map(b=>`<div class="fx"><b>${b.id} ${b.title}</b> — ${b.evidence} · <b>الإصلاح:</b> ${b.fix}</div>`).join('');
   el('#detail').innerHTML=`<div class="detail">
     <h3 style="margin:4px 0">${s.url}</h3>
-    <div class="hint">اتفحص ${s.checked_at||''} · ${s.pages_checked} صفحة · جاهزية جوجل ${fmtPct(s.google.pct)} (${s.google.pass} ناجح / ${s.google.fail} فاشل / ${s.google.not_measured} غير مقيس) · overqualified ${fmtPct(s.overqualified&&s.overqualified.pct)}</div>
-    ${bl?`<h4>موانع الفهرسة</h4>${bl}`:''}
-    <h4>الصفحات والقرار</h4>${pages||'<div class="hint">مفيش صفحات في العينة.</div>'}
-    <h4>الـ56 بند</h4>${stageHtml}
+    <div class="hint">اتفحص ${s.checked_at||''} · ${s.pages_checked} صفحة مفحوصة من ${s.pages_discovered} مكتشفة${s.crawl&&s.crawl.cut?' · <b>الزحف اتقطع</b>':''} · جاهزية جوجل ${pc(s.google_pct)} (${s.band||''})</div>
+    <div class="cards" style="margin:12px 0">
+      <div class="card"><div class="k">مقالات مؤهلة</div><div class="v">${a.eligible||0} / ${a.pages||0}</div></div>
+      <div class="card"><div class="k">صفحات الفهرس</div><div class="v">${x.eligible||0} / ${x.pages||0}</div></div>
+      <div class="card"><div class="k">خدمية (خارج السايت ماب بالنوع)</div><div class="v">${s.service_pages||0}</div></div>
+      <div class="card"><div class="k">overqualified</div><div class="v">${pc(s.overqualified_pct)}</div></div>
+    </div>
+    <h4>أول 3 بنود فاشلة وإصلاحها</h4>${failsHtml}
+    <h4>الصفحات (${(full.pages||[]).length})</h4>${pages||'<div class="hint">مفيش صفحات في الملف.</div>'}
   </div>`;
   el('#detail').scrollIntoView({behavior:'smooth',block:'start'});
 }
@@ -143,11 +157,11 @@ document.querySelectorAll('.tab').forEach(b=>b.onclick=()=>{
 el('#q').oninput=renderRows;
 (async()=>{
   try{SPEC=await S('standards.json')}catch(e){el('#notice').innerHTML='<div class="err">مش لاقي <code>standards.json</code> جنب الصفحة.</div>';return}
-  try{RES=await S('results.json')}catch(e){
+  try{RES=await S('results/index.json')}catch(e){
     el('#notice').innerHTML='<div class="err">مفيش <code>results.json</code> لسه. شغّل: <code>python3 check.py --sites sites.txt --out standards/results.json</code> وبعدها اعمل refresh.</div>';
     RES={sites:[]};
   }
-  el('#meta').textContent='الإصدار '+SPEC.schema_version+' · مخرج الفاحص: '+(RES.generated_at||'—')+' · 56 بند + 12 overqualified';
+  el('#meta').textContent='الإصدار '+SPEC.schema_version+' · آخر تشغيل: '+(RES.generated_at||'—')+' · '+(RES.sites?RES.sites.length:0)+' موقع · 56 بند + 12 overqualified';
   renderCards();renderRows();renderSpec();
   if(RES.sites.length){show(0);}
 })();
