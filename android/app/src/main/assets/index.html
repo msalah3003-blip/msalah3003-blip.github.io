@@ -2286,7 +2286,7 @@ function eaFileView(a){
     <div class="row" style="margin-top:8px;gap:8px"><span class="mut" style="flex:1">${esc(x.platform||'')}</span><b dir="ltr" style="text-align:left;font-size:17px">${has?esc(money(x.amount,x.currency||'')):(x.available?'<span style="font-size:13px;color:var(--ok);font-weight:600">الرقم متاح على المنصة</span>':'<span class="mut" style="font-size:15px" title="لم يرجع السحب برقم، وليست صفرا">—</span>')}</b></div>
     <div class="mut" style="margin-top:6px">${read?('آخر قراءة للحساب: '+eaDT(read)+(hrs==null?'':(hrs<1?' · الآن':' · قبل '+Number(Math.round(hrs)).toLocaleString('en-US')+' ساعة'))):'مفيش قراءة للحساب'}${old?' · <b style="color:var(--warn)">بيانات قديمة</b>':''}</div>
     <div class="mut" style="margin-top:2px">${has?'الأرباح: مقروءة من الحساب':'الأرباح: '+esc(why)}</div><div class="mut" style="font-size:11.5px;margin-top:2px">المصدر: ${esc(x.platform||x.name||'')} · آخر محاولة ${esc(x.attempted_at||x.pulledAt||read||'مش مسجلة')}</div>
-    ${(has?why0:why)?`<div class="mut" style="margin-top:6px;line-height:1.9">${esc(has?why0:why)}</div>`:''}
+    ${(has&&why0)?`<div class="mut" style="margin-top:6px;line-height:1.9">${esc(why0)}</div>`:''}
     ${x.detail?`<div class="mut" style="margin-top:6px">${esc(x.detail)}</div>`:''}
     ${x.note?`<div class="mut" style="margin-top:6px">${esc(x.note)}</div>`:''}
     ${x.waiting?`<div class="mut" style="margin-top:6px">${esc(x.waiting)}</div>`:''}
@@ -2327,9 +2327,18 @@ const eaMapFeed=function(m){
   const mapped=accts.filter(function(a){return a&&a.kind!=='product'&&a.state!=='product';}).map(function(a){
     const has=(a.state==='zero'||a.state==='read')&&a.amount!=null;
     const site=String(a.site||'');
-    return {id:a.id,name:a.name,platform:a.platform,url:site?('https://'+site):(a.url||''),state:a.state,reason:'',
+    return {id:a.id,name:a.name,platform:a.platform,url:site?('https://'+site):(a.url||''),state:a.state,stateText:String(a.stateText||''),reason:'',
       read_at:a.read_at||null,available:!!a.figure_available,site:site,
       amount:has?a.amount:null,currency:has?(a.currency||''):'',period:a.period||'',figure_date:a.figure_date||''};});
+  const _have={};mapped.forEach(function(a){if(a&&a.platform)_have[a.platform]=1;});
+  (Array.isArray(m.sources)?m.sources:[]).forEach(function(x){
+    if(!x||!x.platform||_have[x.platform])return;
+    const nm=({youtube:'يوتيوب',adsense:'أدسنس',adsterra:'أدسترّا'})[x.platform]||x.platform;
+    const st=String(x.state||'مش مقيس');
+    mapped.push({id:'src-'+x.platform,platform:x.platform,name:nm,url:'',state:st,
+      stateText:st+' — مفيش قراءة مسجّلة',reason:'',read_at:x.last_read||null,available:false,
+      site:'',amount:null,currency:'',period:'',figure_date:''});
+  });
   return {generated_at:m.generated_at,accounts:mapped,
     sources:(Array.isArray(m.sources)?m.sources:[]),
     products:accts.filter(function(a){return a&&(a.kind==='product'||a.state==='product');}),src:'feed'};};
