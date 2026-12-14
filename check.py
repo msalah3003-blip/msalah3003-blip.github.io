@@ -203,6 +203,9 @@ def parse(html, base):
     d = Doc(); d.feed(html); d.close()
     s = Doc(); s.feed(scope_html(html)); s.close()
     text = re.sub(r"\s+", " ", " ".join(s.text)).strip()
+    _raw = scope_html(html)
+    _raw = re.sub(r"<(script|style|noscript|svg)[^>]*>.*?</\1>", " ", _raw, flags=re.S | re.I)
+    words_independent = len(re.sub(r"<[^>]+>", " ", _raw).split())
     host = urlparse(base).netloc.lower()
     internal, external = [], []
     for href in s.links:
@@ -224,7 +227,7 @@ def parse(html, base):
         "h1": d.h[1], "h2": d.h[2], "h3": d.h[3],
         "imgs": d.imgs, "internal": internal, "external": external,
         "domains": sorted(set(doms)), "n_external_links": len(doms),
-        "words": words_of(text), "text": text, "raw_words": words_of(" ".join(d.text)),
+        "words": words_of(text), "words_independent": words_independent, "text": text, "raw_words": words_of(" ".join(d.text)),
         "jsonld_types": jsonld_types, "scripts_head": d.scripts_head,
         "stylesheets": d.stylesheets, "nav_links": d.nav_links,
         "jsonld_raw": " ".join(d.jsonld),
@@ -742,8 +745,8 @@ def eval_page(pg, ev, inbound, title_count):
         "oq.8": title_count.get((p["title"] or "").strip(), 0) == 1,
         "oq.9": bool(p["canonical"]) and norm(p["canonical"]) == norm(pg["url"]),
         "oq.10": bool(lang) and (d == ("rtl" if lang in RTL else "ltr")),
-        "oq.11": len(ext_dom) == len(p["external"]),
-        "oq.12": alt_ok,
+        "oq.11": len(set(ext_dom)) == len([u for u in p["external"] if etld1(urlparse(u).netloc) not in EXCL]),
+        "oq.12": alt_ok and bool(p["imgs"]),
     }
     ev_map = {
         "oq.1": "كلمات=%d (الحد %d)" % (p["words"], TH["min_words_page"]),
@@ -757,8 +760,8 @@ def eval_page(pg, ev, inbound, title_count):
         "oq.8": "تكرار العنوان=%d" % title_count.get((p["title"] or "").strip(), 0),
         "oq.9": "canonical=%s" % (p["canonical"] or "ناقص"),
         "oq.10": "lang=%s dir=%s" % (lang or "ناقص", d or "ناقص"),
-        "oq.11": "روابط خارجية=%d · نطاقات=%d" % (len(p["external"]), len(ext_dom)),
-        "oq.12": "alt وصفي=%s" % alt_ok,
+        "oq.11": "روابط خارجية (بعد الاستثناء)=%d · نطاقات=%d" % (len([u for u in p["external"] if etld1(urlparse(u).netloc) not in EXCL]), len(set(ext_dom))),
+        "oq.12": "شكل واحد بـalt وصفي=%s · صور=%d (المعلومة والترخيص مراجعة بشرية)" % (alt_ok and bool(p["imgs"]), len(p["imgs"])),
     }
     return checks, ev_map
 
@@ -846,7 +849,10 @@ def check_site(url, pages_n=None, psi=False):
                           "sitemap": SPEC["page_types"]["types"][ptype]["sitemap"],
                           "status": pg["status"], "type_why": ptype_why, "eligible": not reasons,
                           "passed_oq": passed, "passed_oq_any": passed_any,
-                          "words": pg["p"]["words"], "title": pg["p"]["title"],
+                          "words": pg["p"]["words"], "words_independent": pg["p"].get("words_independent"),
+                          "count_mismatch": bool(pg["p"].get("words") and pg["p"].get("words_independent") and
+                                                 abs(pg["p"]["words"] - pg["p"]["words_independent"]) > 0.03 * max(pg["p"]["words"], 1)),
+                          "title": pg["p"]["title"],
                           "reasons": reasons, "warnings": warnings, "oq": oq_detail})
     # 2.3/2.9 بعد التصنيف: noindex مسموح على صفحة مش مؤهلة من الأصل، وفشل حقيقي على صفحة مؤهلة
     noidx_rows = [r for r in page_rows if any(x["id"] == "page.noindex" for x in r.get("reasons", []))]
