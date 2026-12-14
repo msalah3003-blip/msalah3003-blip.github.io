@@ -141,7 +141,7 @@ public class BubbleService extends Service {
   private int dp(int v) { return (int) (v * getResources().getDisplayMetrics().density + .5f); }
 
   private void show() {
-    final int d = dp(54);
+    final int d = dp(44);
 
     box = new FrameLayout(this);
     box.setLayoutDirection(View.LAYOUT_DIRECTION_RTL);
@@ -150,11 +150,11 @@ public class BubbleService extends Service {
     bg.setColor(Color.parseColor("#141a2e"));
     bg.setStroke(dp(1), Color.parseColor("#4a5f92"));
     box.setBackground(bg);
-    box.setElevation(dp(6));
+    box.setElevation(dp(4));
 
     ImageView icon = new ImageView(this);
     icon.setImageResource(R.mipmap.ic_launcher);
-    FrameLayout.LayoutParams ip = new FrameLayout.LayoutParams(dp(30), dp(30), Gravity.CENTER);
+    FrameLayout.LayoutParams ip = new FrameLayout.LayoutParams(dp(24), dp(24), Gravity.CENTER);
     box.addView(icon, ip);
 
     TextView x = new TextView(this);
@@ -166,7 +166,7 @@ public class BubbleService extends Service {
     xb.setShape(GradientDrawable.OVAL);
     xb.setColor(Color.parseColor("#b03030"));
     x.setBackground(xb);
-    FrameLayout.LayoutParams xp = new FrameLayout.LayoutParams(dp(19), dp(19), Gravity.TOP | Gravity.START);
+    FrameLayout.LayoutParams xp = new FrameLayout.LayoutParams(dp(16), dp(16), Gravity.TOP | Gravity.START);
     box.addView(x, xp);
     x.setOnClickListener(v -> {
       prefs.edit().putBoolean(PREF_ON, false).apply();
@@ -185,7 +185,7 @@ public class BubbleService extends Service {
     lp.x = prefs.getInt(PREF_X, -1);
     lp.y = prefs.getInt(PREF_Y, -1);
     if (lp.x < 0) lp.x = sw - d - dp(12);
-    if (lp.y < 0) lp.y = sh - d - dp(220);
+    if (lp.y < 0) lp.y = sh - d - dp(200);
     clamp(sw, sh, d);
 
     box.setOnTouchListener(new View.OnTouchListener() {
@@ -220,11 +220,17 @@ public class BubbleService extends Service {
     wm.addView(box, lp);
   }
 
+  /* 2.11.18: النطاق الآمن. الفقاعة ما تقفش فوق شريط الحالة/عنوان الشاشة (فوق) ولا فوق شريط التابات
+     (تحت). اللمس الحر جوه النطاق، والباقي مقفول — بدل ما تفضل تغطي حاجة المستخدم محتاجها. */
+  private int topSafe() { return dp(56); }
+  private int bottomSafe() { return dp(72); }
   private void clamp(int sw, int sh, int d) {
+    int ty = topSafe(), by = sh - d - bottomSafe();
+    if (by < ty) by = ty;
     if (lp.x < 0) lp.x = 0;
-    if (lp.y < 0) lp.y = 0;
+    if (lp.y < ty) lp.y = ty;
     if (lp.x > sw - d) lp.x = sw - d;
-    if (lp.y > sh - d) lp.y = sh - d;
+    if (lp.y > by) lp.y = by;
   }
 
   /** One tap opens the assistant, not just the app: the extra is read by MainActivity. */
