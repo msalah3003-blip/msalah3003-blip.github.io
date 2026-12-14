@@ -5,7 +5,7 @@ name: money-two-axes
 # web editor cannot take as a whole-file paste and exposes no surgical editing API, so the change is
 # applied by a reviewed script instead of by hand.
 #
-# This workflow NEVER touches main. It applies .github/patches/money_feed_retry.py, checks that the page's
+# This workflow NEVER touches main. It applies .github/patches/money_view_links_payouts.py, checks that the page's
 # script still parses, and pushes the result to the `money-page` branch only. Merging is a separate,
 # reviewed step.
 
@@ -28,7 +28,7 @@ jobs:
           python-version: '3.11'
 
       - name: Apply the patch
-        run: python3 .github/patches/money_feed_retry.py
+        run: python3 .github/patches/money_view_links_payouts.py
 
       - name: The page script must still parse
         run: |
