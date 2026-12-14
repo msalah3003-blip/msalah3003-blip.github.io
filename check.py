@@ -17,6 +17,7 @@ from urllib.request import Request, urlopen
 from urllib.error import HTTPError, URLError
 from html.parser import HTMLParser
 
+CHECKER_VERSION = "1.3.0"  # اطبعها بـ--version وتظهر في كل مخرج؛ لو رقمها قديم عندك يبقى نسختك قديمة
 HERE = os.path.dirname(os.path.abspath(__file__))
 SPEC_PATH = os.path.join(HERE, "standards.json")
 UA = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Safari/537.36"
@@ -903,6 +904,7 @@ def check_site(url, pages_n=None, psi=False):
     svc_rows = [r for r in page_rows if r.get("type") == "service"]
     return {
         "url": ev["root"], "platform": ev["platform"], "checked_at": time.strftime("%Y-%m-%dT%H:%M:%S%z"),
+        "checker_version": CHECKER_VERSION,
         "pages_checked": npages, "pages_discovered": len(ev.get("discovered", [])),
         "crawl": ev.get("crawl_meta", {}),
         "google": {"pass": npass, "fail": nfail, "not_measured": nnm, "na": nna, "pct": pct,
@@ -983,8 +985,12 @@ def main():
                     help="عدد صفحات العينة لكل موقع · 0 = كل الصفحات المكتشفة")
     ap.add_argument("--out", help="ملف JSON للناتج")
     ap.add_argument("--json", action="store_true", help="اطبع JSON على الشاشة")
+    ap.add_argument("--version", action="store_true", help="اطبع إصدار الفاحص واخرج")
     ap.add_argument("--psi", action="store_true", help="جرّب PageSpeed Insights لبنود LCP/INP/CLS")
     a = ap.parse_args()
+    if a.version:
+        print("check.py %s · spec %s" % (CHECKER_VERSION, SPEC["schema_version"]))
+        return 0
     urls = list(a.url)
     if a.sites:
         urls += [l.strip() for l in open(a.sites, encoding="utf-8") if l.strip() and not l.startswith("#")]
@@ -995,7 +1001,7 @@ def main():
             m = psi_metrics(u)
             if m:
                 PSI_CACHE[u] = m
-    res = {"spec_version": SPEC["schema_version"], "spec": "standards.json",
+    res = {"spec_version": SPEC["schema_version"], "checker_version": CHECKER_VERSION, "spec": "standards.json",
            "checker": "check.py", "generated_at": time.strftime("%Y-%m-%dT%H:%M:%S%z"),
            "sites": []}
     for u in urls:
