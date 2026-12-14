@@ -17,10 +17,12 @@ from urllib.request import Request, urlopen
 from urllib.error import HTTPError, URLError
 from html.parser import HTMLParser
 
-CHECKER_VERSION = "1.5.1"  # اطبعها بـ--version وتظهر في كل مخرج؛ لو رقمها قديم عندك يبقى نسختك قديمة
+CHECKER_VERSION = "1.6.0"  # اطبعها بـ--version وتظهر في كل مخرج؛ لو رقمها قديم عندك يبقى نسختك قديمة
 HERE = os.path.dirname(os.path.abspath(__file__))
 SPEC_PATH = os.path.join(HERE, "standards.json")
 UA = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Safari/537.36"
+BROWSER_UA = "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36"
+BIG_INST = ("gov", "mil", "edu", "who.int", "nasa.gov", "nih.gov", "cdc.gov", "fda.gov", "europa.eu", "un.org", "worldbank.org", "imf.org", "oecd.org")
 GBOT = "Mozilla/5.0 (compatible; Googlebot/2.1; +http://www.google.com/bot.html)"
 IPHONE = "Mozilla/5.0 (iPhone; CPU iPhone OS 17_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.0 Mobile/15E148 Safari/604.1"
 
@@ -456,25 +458,44 @@ def collect(url, pages_n=None):
     return ev
 
 SOFT_ERR_RE = re.compile(r"(page not found|404|not found|no longer available|الصفحة غير موجودة|غير موجودة|لا توجد الصفحة|حدث خطأ|couldn.t find)", re.I)
+def is_big_institution(url):
+    d = (urlparse(url).netloc or "").lower()
+    return any(d == b or d.endswith("." + b) for b in BIG_INST)
+
+def _looks_error(body):
+    t = re.search(r"<title[^>]*>(.*?)</title>", (body or "")[:40000], re.I | re.S)
+    t = (t.group(1).strip() if t else "")
+    return bool(SOFT_ERR_RE.search(t))
+
 def links_check_soft(urls, cap):
-    """فحص روابط بـGET مع كشف الـ200 الناعم: صفحة خطأ بترجع 200 بتتحسب ميتة، والحجب (401/403/429) بيتحسب غير متحقق مش ميت."""
+    """فحص روابط بـGET مع كشف الـ200 الناعم. قبل ما نحكم «ميت» بنعيد الطلب بهوية متصفح كاملة:
+    200 بمحتوى حقيقي = غير متحقق (الموقع بيرفض البوتات) مش ميت. 404 في الحالتين = ميت.
+    النطاقات الحكومية/المؤسسية الكبيرة بتتأكد مرتين وبتتسجل كنطاقات بترفض البوتات."""
     urls = list(urls)[:cap]
     out = []
     def one(u):
         r = fetch(u, timeout=20)
         st = r["status"]
-        soft, note = False, ""
+        soft, note, bot_blocked = False, "", False
         if st == 200:
-            body = r["body"] or ""
-            t = re.search(r"<title[^>]*>(.*?)</title>", body[:40000], re.I | re.S)
-            t = (t.group(1).strip() if t else "")
-            h1 = re.search(r"<h1[^>]*>(.*?)</h1>", body[:40000], re.I | re.S)
-            h1 = re.sub(r"<[^>]+>", "", h1.group(1)).strip() if h1 else ""
-            if SOFT_ERR_RE.search(t) or SOFT_ERR_RE.search(h1[:80]):
-                soft, note = True, "200 ناعم على صفحة خطأ: العنوان «%s»" % (t or h1)[:60]
+            if _looks_error(r["body"]):
+                soft, note = True, "200 ناعم على صفحة خطأ"
         blocked = st in (401, 403, 429)
         broken = (st >= 400 and not blocked) or soft
-        return {"url": u, "status": st, "broken": broken, "soft": soft, "unverified": blocked,
+        if broken:
+            r2 = fetch(u, ua=BROWSER_UA, timeout=20)
+            if r2["status"] == 200 and not _looks_error(r2["body"]):
+                broken, soft, bot_blocked = False, False, True
+                note = "البوت شاف %s · المتصفح شاف 200 — مش ميت، غير متحقق" % st
+            elif is_big_institution(u):
+                r3 = fetch(u, ua=BROWSER_UA, timeout=20)
+                if r3["status"] == 200 and not _looks_error(r3["body"]):
+                    broken, bot_blocked = False, True
+                    note = "نطاق مؤسسي رافض للبوتات: البوت %s · المتصفح 200" % st
+                else:
+                    note = "نطاق مؤسسي رافض للبوتات؟ اتأكد مرتين ورجع %s/%s — بيتحسب ميت ومحتاج مراجعة" % (st, r3["status"])
+        return {"url": u, "status": st, "broken": broken, "soft": soft,
+                "unverified": blocked or bot_blocked, "bot_blocked": bot_blocked,
                 "note": note or ("الحجب %s — مش دليل إن الرابط ميت" % st if blocked else "")}
     with cf.ThreadPoolExecutor(max_workers=8) as ex:
         for r in ex.map(one, urls):
@@ -643,9 +664,12 @@ def eval_site(ev):
     broken = [x for x in lc + lcx if x["broken"]]
     ev["broken_norm"] = {norm(b["url"]) for b in broken}
     ev["ext_checked"] = len(lcx)
-    ev["ext_unverified"] = [x["url"] for x in lcx if x.get("unverified")]
+    ev["ext_unverified"] = [x["url"] for x in lc + lcx if x.get("unverified")]
+    ev["bot_blocking_domains"] = sorted({etld1(urlparse(x["url"]).netloc) for x in lc + lcx if x.get("bot_blocked")})
     put("3.5", "pass" if not broken else "fail",
-        "فحص %d داخلي + %d خارجي · ميت=%s · غير متحقق(حجب)=%d" % (len(lc), len(lcx), [b["url"][-45:] for b in broken][:3] or "صفر", len(ev["ext_unverified"])))
+        "فحص %d داخلي + %d خارجي · ميت=%s · غير متحقق(حجب/رفض بوت)=%d · نطاقات بترفض البوتات=%s" % (
+            len(lc), len(lcx), [b["url"][-45:] for b in broken][:3] or "صفر", len(ev["ext_unverified"]),
+            ev["bot_blocking_domains"][:6] or "لا"))
     put("3.6", "pass" if len(hops) <= TH["max_redirect_hops"] else "fail", "عدد القفزات=%d" % (len(hops) - 1 if hops else 0))
     badurls = [u for u in smu if "?" in u or re.search(r"blog-post_\d+|/\d{4}/\d{2}/default", u)]
     put("3.7", "fail" if badurls else "pass", "روابط مولّدة/باراميتر=%s" % (badurls[:3] or "لا"))
