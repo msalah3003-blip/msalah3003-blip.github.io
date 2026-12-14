@@ -17,7 +17,7 @@ from urllib.request import Request, urlopen
 from urllib.error import HTTPError, URLError
 from html.parser import HTMLParser
 
-CHECKER_VERSION = "1.8.0"  # اطبعها بـ--version وتظهر في كل مخرج؛ لو رقمها قديم عندك يبقى نسختك قديمة
+CHECKER_VERSION = "1.8.1"  # اطبعها بـ--version وتظهر في كل مخرج؛ لو رقمها قديم عندك يبقى نسختك قديمة
 HERE = os.path.dirname(os.path.abspath(__file__))
 SPEC_PATH = os.path.join(HERE, "standards.json")
 UA = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Safari/537.36"
@@ -311,6 +311,14 @@ def parse(html, base):
 # الفاصلة العشرية جزء من الرقم مش نهاية جملة: النقطة بتقطع الجملة بس لو بعدها مسافة أو نهاية نص
 _SEG = r"(?:[^.\n]|\.(?=\d))"
 AR_DIGITS = "٠١٢٣٤٥٦٧٨٩۰۱۲۳۴۵۶۷۸۹"
+_AR_TASHKEEL = "\u064b\u064c\u064d\u064e\u064f\u0650\u0651\u0652\u0653\u0654\u0655\u0670"
+
+def ar_norm(s):
+    """تطبيع عربي للبحث بس: شيل التشكيل والشدّة والتطويل، وحّد الألف/ى/ة، واضغط المسافات."""
+    s = (s or "").translate({ord(c): None for c in _AR_TASHKEEL + "\u0640"})
+    for a, b in (("أ", "ا"), ("إ", "ا"), ("آ", "ا"), ("ٱ", "ا"), ("ى", "ي"), ("ئ", "ي"), ("ؤ", "و"), ("ة", "ه")):
+        s = s.replace(a, b)
+    return re.sub(r"\s+", " ", s).strip().lower()
 NUM = r"\d[\d.,]*"
 OPS_ANY = r"[+\-−×÷]"
 OPS_LEGACY = r"[×÷]"
@@ -899,9 +907,9 @@ def eval_site(ev):
                 continue
             if re.search(pat_url, u, re.I):
                 return u, p, "الرابط"
-            head = ((p.get("title") or "") + " " + (p.get("h1") or "")).lower()
+            head = ar_norm((p.get("title") or "") + " " + (p.get("h1") or ""))
             for w in words:
-                if w in head:
+                if ar_norm(w) in head:
                     return u, p, "العنوان"
         return None
 
