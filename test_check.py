@@ -81,6 +81,124 @@ def test_discovery():
         print("FAIL discovery: شاف %d من 30 (السايت ماب فيه 3)" % len(universe))
     return 0 if ok else 1
 
+def test_oq():
+    """اختبارات بنود overqualified اللي اتوسّع قياسها (6،7،8،9،10،11) + oq.11 بنص محمد."""
+    from urllib.parse import urlparse
+    bad = 0
+
+    def mk(url="https://s.example/art/x", external=(), internal=(), lang="ar", d="rtl",
+           title="عنوان فريد", canon="__same__", text="1 ÷ 0.9167 = 1.09"):
+        p = {"words": 1300, "words_independent": 1300, "internal": list(internal) or ["https://s.example/"],
+             "external": list(external), "text": text, "title": title,
+             "canonical": url if canon == "__same__" else canon,
+             "imgs": [{"src": "a.jpg", "alt": "خريطة توضح توزيع الأمطار على الساحل"}],
+             "desc": "وصف مناسب للصفحة", "h1": "", "jsonld_types": set(), "jsonld_raw": "",
+             "nav_links": 0, "scripts_head": 0, "stylesheets": 0}
+        p["domains"] = sorted({check.etld1(urlparse(u).netloc) for u in p["external"]})
+        p["nonwiki"] = [x for x in p["domains"] if not check.is_wiki(x)]
+        return {"url": url, "p": p, "status": 200, "lang": lang, "dir": d}
+
+    def ev(broken=(), full=True, disc=10):
+        return {"root": "https://s.example", "broken_norm": {check.norm(b) for b in broken},
+                "full_crawl": full, "partial": not full, "discovered": ["u"] * disc, "checked_count": disc}
+
+    def one(pg, evd, inbound=None, tc=None):
+        r = check.eval_page(pg, evd, inbound or {}, tc if tc is not None else {(pg["p"]["title"] or ""): 1})
+        return r[0] if r else {}
+
+    five = ["https://a.com/1", "https://b.org/2", "https://c.net/3", "https://d.edu/4", "https://e.gov/5"]
+    cases = [
+        # oq.11 — البند بيعدّ المصادر مش اللينكات
+        ("oq.11", "نفس URL مكرر + خمس مؤسسات", one(mk(external=five[:1] + five[:1] + five[1:]), ev()), True),
+        ("oq.11", "مصدرين مختلفين على نفس النطاق", one(mk(external=five + ["https://a.com/9"]), ev()), False),
+        ("oq.11", "لينك يوتيوب مش فشل", one(mk(external=["https://youtu.be/abc"] + five[:1]), ev()), True),
+        # oq.6 — روابط ميتة داخلي وخارجي
+        ("oq.6", "خارجي ميت", one(mk(external=["https://a.com/dead"]), ev(broken=["https://a.com/dead"])), False),
+        ("oq.6", "داخلي ميت", one(mk(internal=["https://s.example/dead"]), ev(broken=["https://s.example/dead"])), False),
+        ("oq.6", "كله 200", one(mk(external=five), ev()), True),
+        # oq.7 — يتامى من الزحف الكامل بس
+        ("oq.7", "مفيش روابط داخلة (زحف كامل)", one(mk(), ev()), False),
+        ("oq.7", "فيه رابط داخل", one(mk(), ev(), inbound={check.norm("https://s.example/art/x"): 2}), True),
+        ("oq.7", "وضع جزئي = غير مقيس", one(mk(), ev(full=False)), None),
+        # oq.8 — العنوان الفريد
+        ("oq.8", "عنوان فريد", one(mk(), ev(), tc={"عنوان فريد": 1}), True),
+        ("oq.8", "عنوان مكرر", one(mk(), ev(), tc={"عنوان فريد": 2}), False),
+        # oq.9 — canonical على نفسها
+        ("oq.9", "canonical نفسه", one(mk(), ev()), True),
+        ("oq.9", "canonical مختلف", one(mk(canon="https://s.example/other"), ev()), False),
+        ("oq.9", "canonical ناقص", one(mk(canon=""), ev()), False),
+        # oq.10 — lang و dir
+        ("oq.10", "عربي rtl", one(mk(lang="ar", d="rtl"), ev()), True),
+        ("oq.10", "عربي ltr", one(mk(lang="ar", d="ltr"), ev()), False),
+        ("oq.10", "إنجليزي ltr", one(mk(lang="en", d="ltr"), ev()), True),
+        ("oq.10", "dir ناقص", one(mk(lang="ar", d=""), ev()), False),
+    ]
+    for item, name, got, exp in cases:
+        if got.get(item) != exp:
+            bad += 1
+            print("FAIL: %s %s -> %r (متوقع %r)" % (item, name, got.get(item), exp))
+    # كل بند لازم يطلع معاه دليل مكتوب، مش True/False وبس
+    r = check.eval_page(mk(external=five + ["https://a.com/9"]), ev(), {}, {"عنوان فريد": 1})
+    for k in ("oq.6", "oq.7", "oq.8", "oq.9", "oq.10", "oq.11"):
+        if not (r[1].get(k) or "").strip():
+            bad += 1
+            print("FAIL: %s من غير دليل مكتوب" % k)
+    if "a.com" not in r[1]["oq.11"]:
+        bad += 1
+        print("FAIL: دليل oq.11 مش بيسمّي النطاق المكرر: %r" % r[1]["oq.11"])
+    # فحص الروابط: 200 ناعم على صفحة خطأ = ميت، والحجب = غير متحقق
+    real_fetch = check.fetch
+    def stub(url, **kw):
+        if "soft" in url:
+            return {"url": url, "status": 200, "body": "<html><head><title>Page not found</title></head><body>x</body></html>"}
+        if "block" in url:
+            return {"url": url, "status": 429, "body": ""}
+        return {"url": url, "status": 200, "body": "<title>مقال حقيقي</title>"}
+    check.fetch = stub
+    try:
+        out = {x["url"]: x for x in check.links_check_soft(
+            ["https://a.com/soft", "https://a.com/block", "https://a.com/ok"], 10)}
+    finally:
+        check.fetch = real_fetch
+    for u, broken, unv in (("https://a.com/soft", True, False), ("https://a.com/block", False, True),
+                           ("https://a.com/ok", False, False)):
+        if out[u]["broken"] != broken or out[u]["unverified"] != unv:
+            bad += 1
+            print("FAIL: %s -> broken=%s unverified=%s" % (u, out[u]["broken"], out[u]["unverified"]))
+    return bad
+
+
+def test_single_page():
+    """رابط صفحة واحدة = قياس الصفحة دي بس. --pages بيحكم على الزحف من الجذر بس."""
+    bad = 0
+    cases = [
+        ("https://s.example/art/x.html", "https://s.example/art/x.html"),
+        ("https://s.example/", None),
+        ("https://s.example", None),
+        ("https://s.example/art/x.html#sec2", "https://s.example/art/x.html"),
+        ("https://s.example/sitemap.xml", None),
+    ]
+    for url, exp in cases:
+        if check.single_target(url) != exp:
+            bad += 1
+            print("FAIL: single_target(%r) -> %r (متوقع %r)" % (url, check.single_target(url), exp))
+    crawled = ["https://s.example/a", "https://s.example/b", "https://s.example/art/x.html"]
+    sm = ["https://s.example/c", "https://s.example/art/y.html"]
+    u, smp, full = check.plan_universe("https://s.example/art/x.html", crawled, sm, 5)
+    if smp != ["https://s.example/art/x.html"] or full:
+        bad += 1
+        print("FAIL: صفحة واحدة اتقاست كعيّنة مجلد: %r full=%s" % (smp, full))
+    u, smp, full = check.plan_universe("https://s.example/", crawled, sm, 0)
+    if sorted(smp) != sorted(set(crawled + sm)) or not full:
+        bad += 1
+        print("FAIL: --pages 0 من الجذر مش كامل: %r full=%s" % (smp, full))
+    u, smp, full = check.plan_universe("https://s.example/", crawled, sm, 2)
+    if len(smp) > 2 or full:
+        bad += 1
+        print("FAIL: عيّنة الجذر: %r full=%s" % (smp, full))
+    return bad
+
+
 def main():
     bad = 0
     for text, any_exp, leg_exp in CASES:
@@ -105,7 +223,9 @@ def main():
     total = len(CASES) + len(checks)
     bad += test_extract()
     bad += test_discovery()
-    total += len(HTML_CASES) + 1
+    bad += test_oq()
+    bad += test_single_page()
+    total += len(HTML_CASES) + 1 + 22 + 8
     print("%d/%d حالة صح" % (total - bad, total))
     return 1 if bad else 0
 
