@@ -2264,6 +2264,7 @@ function eaFileView(a){
      an unknown or missing state says «حالة غير معروفة», never «لم تُقرأ». */
     const _srcs2=(window.__eaSrcs||[]);
     const _src=_srcs2.filter(z=>z.platform===x.platform)[0];
+    const _dash=(_src&&_src.dashboard_url)?String(_src.dashboard_url):(EA_DASH[x.platform]||'');
     const st=(_src&&_src.state)?['c-pri',String(_src.state)]:['c-warn','حالة غير معروفة'];
     const read=x.read_at||x.readAt||x.pulledAt||null;
     const has=x.amount!=null&&x.amount!==''&&read;
@@ -2278,7 +2279,7 @@ function eaFileView(a){
     ${x.detail?`<div class="mut" style="margin-top:6px">${esc(x.detail)}</div>`:''}
     ${x.note?`<div class="mut" style="margin-top:6px">${esc(x.note)}</div>`:''}
     ${x.waiting?`<div class="mut" style="margin-top:6px">${esc(x.waiting)}</div>`:''}
-    ${isU(x.url)?`<button class="btn ghost" style="width:100%;margin-top:8px" data-uo="${U(x.url)}">${ic('link')}المصدر الرسمي</button>`:''}</div>`;}).join('');
+    ${isU(x.url)?`<button class="btn ghost" style="width:100%;margin-top:8px" data-uo="${U(x.url)}">${ic('link')}المصدر الرسمي</button>`:''}${_dash?`<a class="btn ghost" href="${esc(_dash)}" target="_blank" rel="noopener" style="display:block;text-align:center;width:100%;margin-top:8px;text-decoration:none">لوحة التحكم</a>`:''}</div>`;}).join('');
   /* 2.6.74: الشرطة تعني «لم يرجع رقم»، وليست صفرًا. وسطر واحد تحت الجدول يعدّها. */
   const _missRows=accts.filter(x=>!(x.amount!=null&&x.amount!==''&&(x.read_at||x.readAt||x.pulledAt)));
   if(_missRows.length){
@@ -2407,7 +2408,7 @@ VIEWS.ea=async()=>{
     '<div style="margin-top:12px"><button class="btn ghost" onclick="render()">إعادة المحاولة</button></div></div>'+EANAV;}
   const P=Array.isArray(f.products)?f.products:[];
   const prodH=P.length?('<div class="card" style="margin-top:14px;border-style:dashed"><b>منتجات أفلييت (ليست أرصدة)</b><div class="mut" style="margin-top:6px;font-size:12px;line-height:1.8">دي منتجات نروّج لها بعمولة. السعر والعمولة هنا من صفحة المنتج، مش أرباح ولا رصيد، ولا بيدخل في أي عدّاد فوق.</div>'+P.map(x=>'<div style="margin-top:12px;padding-top:10px;border-top:1px solid var(--line);line-height:1.9"><b>'+esc(String(x.name||x.product_name||x.id))+'</b><div class="mut" style="font-size:13px">'+esc(String(x.platform||''))+(x.vendor?' · '+esc(String(x.vendor)):'')+' · رقم <bdi dir="ltr">'+esc(String(x.product_id||''))+'</bdi></div><div class="mut" style="font-size:13px">السعر <bdi dir="ltr">'+esc(String(x.price||'غير متاح'))+'</bdi> · العمولة <bdi dir="ltr">'+esc(String(x.commission||'غير متاح'))+'</bdi>'+(x.commission_net?' (<bdi dir="ltr">'+esc(String(x.commission_net))+'</bdi>)':'')+'</div>'+(x.placed_on?'<div class="mut" style="font-size:13px">مكان الحط: '+esc(String(x.placed_on))+'</div>':'')+(x.url?'<div class="mut" style="font-size:12px;word-break:break-all"><bdi dir="ltr">'+esc(String(x.url))+'</bdi></div>':'')+(x.read_at?'<div class="mut" style="font-size:12px">قُرئت صفحة المنتج '+eaDT(x.read_at)+'</div>':'')+'</div>').join('')+'</div>'):'';
-  return _cl+_cacheNote+eaFileView(F)+prodH+EANAV;};
+  return _cl+_cacheNote+eaFileView(F)+prodH+EA_PAYOUTS+EANAV;};
 
 /* 2.6.118: البحث والترند: تعرض ملفات محرك الترند المنشورة كما هي. حقل غير موجود = «غير متاح»، لا صفر ولا رقم مخترع. «ابعت للخط» يعرض نصا جاهزا فقط، لا يرسل شيئا. */
 const TR_LATEST='data/trends/latest.json';
@@ -2757,7 +2758,13 @@ async function adsPaint(){
     '<button class="btn ghost" style="width:100%;margin-top:10px" onclick="adsPaint()">تحديث القراءة</button></div>';
 }
 const EA_SUB_NOTE='<div class="card mut" style="line-height:1.9">المشتركون والمشاهدات مش في الشاشة دي: مصدرهم ملف أرقام القنوات، وبيتعرضوا في شاشتَي القنوات والمشتركين بنفس الرقم.</div>';
-const EA_BASE=VIEWS.ea;VIEWS.ea=async()=>{window.__eaSummary='';window.__eaNote='';await loadVerif();const b=await EA_BASE();let mnSec='';try{mnSec=await VIEWS.mn();}catch(e){}return (window.__eaSummary||'')+ADS_CARD()+EA_SUB_NOTE+b+mnSec;};
+/* 2.11.15: لوحة تحكم لكل منصة، وكارت مسارات الدفع لمصر على شاشة المال نفسها. */
+const EA_DASH={adsense:'https://www.google.com/adsense/',adsterra:'https://publishers.adsterra.com/',youtube:'https://studio.youtube.com/'};
+const EA_PAYOUTS=(function(){
+  const rows=[['Gumroad','بيدفع لمصر بالجنيه — حد أدنى 100 دولار','c-ok'],['PayPal','مقفول لمصر','c-bad'],['Payoneer','تحت المراجعة','c-warn'],['Patreon','بيدفع لمصر — محتاج حساب','c-warn'],['Lemon Squeezy','بيدفع لمصر — محتاج حساب','c-warn']];
+  return '<h2>مسارات الدفع لمصر</h2><div class="card"><div class="mut" style="font-size:12px;margin-bottom:6px">حالة مسجّلة، مش قراءة حيّة — آخر تحقق ١٤ ديسمبر ٢٠٢٦</div>'+rows.map(function(r){return '<div class="row" style="padding:6px 0;border-bottom:1px solid var(--line)"><span style="flex:1">'+esc(r[0])+'</span><span class="chip '+r[2]+'">'+esc(r[1])+'</span></div>';}).join('')+'</div>';
+})();
+const EA_BASE=VIEWS.ea;VIEWS.ea=async()=>{window.__eaSummary='';window.__eaNote='';await loadVerif();const b=await EA_BASE();return (window.__eaSummary||'')+ADS_CARD()+EA_SUB_NOTE+b;};
 AFTER.ea=()=>{try{adsPaint();}catch(e){}};
 /* ===== 2.6.10: الطابور — كل حساب في صف واحد: اسمه، منصته، كيف يعمل، ما هو التالي ومتى، وآخر ما نُشر.
    القراءة من السيرفر أولا ثم الملف المنشور. الموعد لا يظهر إلا ومعه وقت قراءته، والصف الصامت يقول إنه صامت. */
