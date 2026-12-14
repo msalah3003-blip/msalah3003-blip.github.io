@@ -119,7 +119,17 @@ jobs:
           set -e
           git config user.name "android-apk ci"
           git config user.email "ci@users.noreply.github.com"
-          git checkout -B ci/money-proof
-          git add -f ci/money-proof/*.png 2>/dev/null || { echo "no screenshots to publish"; exit 0; }
-          git commit -m "device check: bubble timing after relaunch + session inside the app" || { echo "nothing to commit"; exit 0; }
+          # 14 Dec 21:00: the screenshots are the only thing this branch carries. Base the commit on the
+          # branch's own tree, so the push never adds or changes a workflow file - GITHUB_TOKEN may not do
+          # that, and the push that tried it was rejected in run #25 after a green device check, losing the
+          # evidence. The shots are copied out first because they are untracked in this working tree.
+          mkdir -p /tmp/shots
+          cp ci/money-proof/*.png /tmp/shots/ 2>/dev/null || { echo "no screenshots to publish"; exit 0; }
+          git fetch origin ci/money-proof || true
+          git checkout -B ci/money-proof FETCH_HEAD 2>/dev/null || git checkout --orphan ci/money-proof
+          rm -rf ci/money-proof
+          mkdir -p ci/money-proof
+          cp /tmp/shots/*.png ci/money-proof/
+          git add -f ci/money-proof/*.png
+          git commit -m "device check: money screen + bubble timing (run ${{ github.run_number }})" || { echo "nothing to commit"; exit 0; }
           git push -f origin ci/money-proof
