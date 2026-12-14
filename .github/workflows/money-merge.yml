@@ -10,6 +10,9 @@ name: money-merge
 
 on:
   workflow_dispatch:
+  push:
+    paths:
+      - 'triggers/money-merge'
 
 jobs:
   merge:
