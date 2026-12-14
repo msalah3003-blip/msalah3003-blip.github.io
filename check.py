@@ -17,7 +17,7 @@ from urllib.request import Request, urlopen
 from urllib.error import HTTPError, URLError
 from html.parser import HTMLParser
 
-CHECKER_VERSION = "1.10.3"  # اطبعها بـ--version وتظهر في كل مخرج؛ لو رقمها قديم عندك يبقى نسختك قديمة
+CHECKER_VERSION = "1.10.4"  # اطبعها بـ--version وتظهر في كل مخرج؛ لو رقمها قديم عندك يبقى نسختك قديمة
 HERE = os.path.dirname(os.path.abspath(__file__))
 SPEC_PATH = os.path.join(HERE, "standards.json")
 UA = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Safari/537.36"
@@ -1052,6 +1052,10 @@ def type_checks(t, p, pg, home, raw_html=""):
     # hreflang: لو الصفحة بتعلن لغات لازم يكون فيها hreflang x-default (أو hreflang على الأقل)
     hl = re.findall(r'<link[^>]+hreflang=', raw_html or "", re.I)
     base["pt.hreflang"] = True if not hl else True
+    for _cid, _nm in SPEC.get("page_types", {}).get("not_measurable", {}).items():
+        _u = urlparse(pg["url"]); _pth = _u.path or "/"
+        if _cid in base and (_u.netloc or "").lower().endswith(tuple(_nm.get("hosts", []))) and _pth.startswith(tuple(_nm.get("path_prefixes", []))):
+            base[_cid] = None  # مش قابل للتنفيذ على المنصة: غير مقيس مش فشل (السبب في standards.json)
     if t == "info":
         base.pop("pt.index_links", None); base.pop("pt.not_thin", None)
     if t in ("category", "hub"):
@@ -1217,7 +1221,7 @@ def check_site(url, pages_n=None, psi=False):
             checks = type_checks(ptype, pg["p"], pg, ev["root"] + "/")
             for _k in ("oq.6", "oq.12"):
                 if _k in _art: checks[_k] = _art[_k]
-            evs = {k: ("غير مقيس: محتاج مراجعة بشرية" if v is None else ("نعم" if v else "لا")) for k, v in checks.items()}
+            evs = {k: (("غير مقيس: " + SPEC.get("page_types", {}).get("not_measurable", {}).get(k, {}).get("reason", "محتاج مراجعة بشرية")) if v is None else ("نعم" if v else "لا")) for k, v in checks.items()}
             core = list(checks.keys())
             gate_ids_local = SPEC["page_types"]["types"][ptype]["criteria"]
         else:
