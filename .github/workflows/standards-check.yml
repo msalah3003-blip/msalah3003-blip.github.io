@@ -1,1 +1,26 @@
-
+name: standards-check
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '0 3 * * *'
+permissions:
+  contents: write
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: tests
+        run: python3 test_check.py
+      - name: check all sites full
+        run: python3 check.py --sites sites.txt --pages 0 --out results.json
+      - name: commit results
+        run: |
+          git config user.name standards-bot
+          git config user.email standards-bot@users.noreply.github.com
+          git add results.json
+          git diff --staged --quiet || git commit -m "standards: full run"
+          git push
