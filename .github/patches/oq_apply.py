@@ -48,11 +48,19 @@ def applied():
 
 
 def mark_applied(batch):
+    """Two records on purpose: the per-batch marker cannot lose another line's
+    entries, and the plain ledger is the file the workflow already commits, so
+    state survives a fresh checkout either way."""
     try:
         os.makedirs(LEDGER_DIR, exist_ok=True)
         io.open(os.path.join(LEDGER_DIR, batch), "w", encoding="utf-8").write("")
     except Exception as e:
         print("could not write the applied marker for %s: %s" % (batch, e))
+    try:
+        with io.open(LEGACY_LEDGER, "a", encoding="utf-8") as fh:
+            fh.write(batch + "\n")
+    except Exception as e:
+        print("could not append to %s: %s" % (LEGACY_LEDGER, e))
 
 
 def main():
