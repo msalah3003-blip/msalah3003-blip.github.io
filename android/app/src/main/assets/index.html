@@ -2306,18 +2306,38 @@ const pubOnceLive=async(url,ms)=>{try{const c=new AbortController();const t=setT
   catch(e){const bd=bundledFor(EA_FEED);
     if(bd)return {ok:true,status:200,data:bd,body:'',why:'',bundled:true,stale:true};
     return {ok:false,status:0,data:null,body:'',why:String((e&&e.message)||e)};}};
+const EA_LASTGOOD='eaLastGood';
+const eaSaveLast=function(m){try{localStorage[EA_LASTGOOD]=JSON.stringify({at:new Date().toISOString(),feed:m});}catch(e){}};
+const eaLoadLast=function(){try{const raw=localStorage[EA_LASTGOOD];if(!raw)return null;const o=JSON.parse(raw);
+  if(!o||!o.feed||!Array.isArray(o.feed.accounts)||!o.feed.accounts.length)return null;return o;}catch(e){return null;}};
+const eaMapFeed=function(m){
+  const accts=Array.isArray(m.accounts)?m.accounts:[];
+  const mapped=accts.filter(function(a){return a&&a.kind!=='product'&&a.state!=='product';}).map(function(a){
+    const has=(a.state==='zero'||a.state==='read')&&a.amount!=null;
+    const site=String(a.site||'');
+    return {id:a.id,name:a.name,platform:a.platform,url:site?('https://'+site):(a.url||''),state:a.state,reason:'',
+      read_at:a.read_at||null,available:!!a.figure_available,site:site,
+      amount:has?a.amount:null,currency:has?(a.currency||''):'',period:a.period||'',figure_date:a.figure_date||''};});
+  return {generated_at:m.generated_at,accounts:mapped,
+    sources:(Array.isArray(m.sources)?m.sources:[]),
+    products:accts.filter(function(a){return a&&(a.kind==='product'||a.state==='product');}),src:'feed'};};
+/* محاولتين بمهلة 9 ثواني. لو الاتنين فشلوا: آخر قراءة ناجحة من الجهاز، ومعاها تاريخها وعمرها.
+   الشاشة اللي بتقول «مش قادر أقرا» على نت متقطع مش صادقة ولا مفيدة. */
 const eaPub=async()=>{
+  let r=null;
+  for(let i=0;i<2;i++){
+    r=await pubOnceLive(bustUrl(EA_FEED_LIVE),9000);
+    if(r&&r.ok&&r.data&&Array.isArray(r.data.accounts)&&r.data.accounts.length&&!r.stale)break;
+    if(i===0)await new Promise(function(res){setTimeout(res,1500);});
+  }
   try{
-    const r=await pubOnceLive(bustUrl(EA_FEED_LIVE),4000);
-    if(!(r&&r.ok&&r.data&&Array.isArray(r.data.accounts)&&r.data.accounts.length))return null;
-    const m=r.data;
-    const mapped=m.accounts.filter(function(a){return a&&a.kind!=='product'&&a.state!=='product';}).map(function(a){
-      const has=(a.state==='zero'||a.state==='read')&&a.amount!=null;
-      const site=String(a.site||'');
-      return {id:a.id,name:a.name,platform:a.platform,url:site?('https://'+site):(a.url||''),state:a.state,reason:'',
-        read_at:a.read_at||null,available:!!a.figure_available,site:site,
-        amount:has?a.amount:null,currency:has?(a.currency||''):'',period:a.period||'',figure_date:a.figure_date||''};});
-    return {generated_at:m.generated_at,accounts:mapped,products:m.accounts.filter(function(a){return a&&(a.kind==='product'||a.state==='product');}),src:'feed',stale:!!r.stale};
+    if(r&&r.ok&&r.data&&Array.isArray(r.data.accounts)&&r.data.accounts.length&&!r.stale){
+      const out=eaMapFeed(r.data);out.stale=false;eaSaveLast(r.data);return out;}
+    const last=eaLoadLast();
+    if(last){const out=eaMapFeed(last.feed);out.stale=true;out.cached=true;out.cached_at=last.at;return out;}
+    if(r&&r.ok&&r.data&&Array.isArray(r.data.accounts)&&r.data.accounts.length){
+      const out=eaMapFeed(r.data);out.stale=true;out.bundled=!!r.bundled;return out;}
+    return null;
   }catch(e){return null;}
 };
 /* الملف يكتبه وكيل يقرأ حسابات الأرباح: {generated_at, accounts:[...]}، ويُقبل أيضا شكل {nodes:[...]}. */
@@ -2365,6 +2385,9 @@ VIEWS.ea=async()=>{
   const _cl='<div class="mut" style="margin:4px 2px 8px;font-size:11.5px;line-height:1.8">مصدر الأرقام: الفيد المنشور <bdi dir="ltr">'+esc(EA_FEED)+'</bdi>. المسار <bdi dir="ltr">/api/ctl/earnings/money</bdi> مصدر قديم مش مستخدم ومش بيتقرأ من هنا.</div>';
   const f=await eaPub();
   const F=f?(eaFromAccounts(f)||eaNodes(f)):null;
+  /* 2.11.14: المصدر بيتحط هنا في نفس النطاق - مش على window من شاشة تانية. */
+  window.__eaSrcs=(f&&Array.isArray(f.sources))?f.sources:[];
+  const _cacheNote=(f&&f.cached)?('<div class="card" style="border:2px solid var(--warn);line-height:1.9"><b style="color:var(--warn)">مفيش نت دلوقتي — دي آخر قراءة ناجحة</b><div class="mut" style="margin-top:6px">آخر قراءة ناجحة كانت '+esc(eaDT(f.cached_at))+' · '+esc(qAge(f.cached_at))+' فاتوا. الأرقام والحالات اللي تحت من الوقت ده، مش من دلوقتي.</div></div>'):'';
   if(!F)return _cl+'<div class="card" style="text-align:center;line-height:2"><b>لم تُقرأ الأرقام الآن</b><div class="mut">تعذر الوصول إلى ملف الأرقام المنشور، فلا أعرض أرقامًا مكانه ولا صفرًا.</div><div style="margin-top:12px"><button class="btn ghost" onclick="render()">إعادة المحاولة</button></div></div>';
   if(f.generated_at&&!F.some(x=>x.kind==='meta'))F.unshift({kind:'meta',lastSuccessfulRun:f.generated_at,lastRunAt:f.generated_at});
   const hrs=eaH(f.generated_at);let note,old=false;
@@ -2384,7 +2407,7 @@ VIEWS.ea=async()=>{
     '<div style="margin-top:12px"><button class="btn ghost" onclick="render()">إعادة المحاولة</button></div></div>'+EANAV;}
   const P=Array.isArray(f.products)?f.products:[];
   const prodH=P.length?('<div class="card" style="margin-top:14px;border-style:dashed"><b>منتجات أفلييت (ليست أرصدة)</b><div class="mut" style="margin-top:6px;font-size:12px;line-height:1.8">دي منتجات نروّج لها بعمولة. السعر والعمولة هنا من صفحة المنتج، مش أرباح ولا رصيد، ولا بيدخل في أي عدّاد فوق.</div>'+P.map(x=>'<div style="margin-top:12px;padding-top:10px;border-top:1px solid var(--line);line-height:1.9"><b>'+esc(String(x.name||x.product_name||x.id))+'</b><div class="mut" style="font-size:13px">'+esc(String(x.platform||''))+(x.vendor?' · '+esc(String(x.vendor)):'')+' · رقم <bdi dir="ltr">'+esc(String(x.product_id||''))+'</bdi></div><div class="mut" style="font-size:13px">السعر <bdi dir="ltr">'+esc(String(x.price||'غير متاح'))+'</bdi> · العمولة <bdi dir="ltr">'+esc(String(x.commission||'غير متاح'))+'</bdi>'+(x.commission_net?' (<bdi dir="ltr">'+esc(String(x.commission_net))+'</bdi>)':'')+'</div>'+(x.placed_on?'<div class="mut" style="font-size:13px">مكان الحط: '+esc(String(x.placed_on))+'</div>':'')+(x.url?'<div class="mut" style="font-size:12px;word-break:break-all"><bdi dir="ltr">'+esc(String(x.url))+'</bdi></div>':'')+(x.read_at?'<div class="mut" style="font-size:12px">قُرئت صفحة المنتج '+eaDT(x.read_at)+'</div>':'')+'</div>').join('')+'</div>'):'';
-  return _cl+eaFileView(F)+prodH+EANAV;};
+  return _cl+_cacheNote+eaFileView(F)+prodH+EANAV;};
 
 /* 2.6.118: البحث والترند: تعرض ملفات محرك الترند المنشورة كما هي. حقل غير موجود = «غير متاح»، لا صفر ولا رقم مخترع. «ابعت للخط» يعرض نصا جاهزا فقط، لا يرسل شيئا. */
 const TR_LATEST='data/trends/latest.json';
