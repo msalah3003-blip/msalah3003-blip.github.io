@@ -17,7 +17,7 @@ from urllib.request import Request, urlopen
 from urllib.error import HTTPError, URLError
 from html.parser import HTMLParser
 
-CHECKER_VERSION = "1.3.0"  # اطبعها بـ--version وتظهر في كل مخرج؛ لو رقمها قديم عندك يبقى نسختك قديمة
+CHECKER_VERSION = "1.5.0"  # اطبعها بـ--version وتظهر في كل مخرج؛ لو رقمها قديم عندك يبقى نسختك قديمة
 HERE = os.path.dirname(os.path.abspath(__file__))
 SPEC_PATH = os.path.join(HERE, "standards.json")
 UA = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Safari/537.36"
@@ -375,6 +375,36 @@ def img_bytes(u):
     except Exception:
         return None
 
+def single_target(url):
+    """رابط صفحة واحدة (فيه مسار حقيقي) → نرجعه؛ الهدف: قياس الصفحة دي بس مش عيّنة من مجلدها."""
+    p = urlparse(url)
+    path = (p.path or "/").strip("/")
+    if not path or re.search(r"\.(xml|txt|json|rss)$", path, re.I):
+        return None
+    return (url.split("#")[0])
+
+def plan_universe(url, crawled, sm_urls, pages_n):
+    """يحدد الصفحات اللي هتتقاس: صفحة واحدة → هي بس. جذر موقع → زحف+سايت ماب، و--pages بيحكم هنا بس."""
+    single = single_target(url)
+    if single:
+        return [single], [single], False
+    root = site_root(url)
+    host = urlparse(root).netloc.lower()
+    prefix = urlparse(root).path.rstrip("/")
+    universe, seen_u = [], set()
+    for u in list(crawled) + list(sm_urls):
+        if urlparse(u).netloc.lower() != host:
+            continue
+        if prefix and not (urlparse(u).path or "/").startswith(prefix + "/") and (urlparse(u).path or "/") != prefix:
+            continue
+        k = norm(u)
+        if k in seen_u:
+            continue
+        seen_u.add(k)
+        universe.append(u)
+    sample = spread_sample(root + "/", universe, pages_n)
+    return universe, sample, bool(pages_n == 0 and len(sample) >= len(universe))
+
 def collect(url, pages_n=None):
     if pages_n is None:
         pages_n = TH["sample_pages"]
@@ -392,26 +422,17 @@ def collect(url, pages_n=None):
     sm_urls, sm_files = sitemap_urls(root)
     ev["sitemap_urls"] = sm_urls
     ev["sitemap_files"] = sm_files
-    crawled = crawl_discover(root)
+    _single = single_target(url)
+    crawled = [] if _single else crawl_discover(root)
     ev["crawled"] = crawled
-    ev["crawl_meta"] = getattr(crawl_discover, "last", {})
-    host = urlparse(root).netloc.lower()
-    universe, seen_u = [], set()
-    prefix = urlparse(root).path.rstrip("/")
-    for u in crawled + sm_urls:
-        if urlparse(u).netloc.lower() != host:
-            continue
-        if prefix and not (urlparse(u).path or "/").startswith(prefix + "/") and (urlparse(u).path or "/") != prefix:
-            continue
-        k = norm(u)
-        if k in seen_u:
-            continue
-        seen_u.add(k)
-        universe.append(u)
+    ev["crawl_meta"] = {} if _single else getattr(crawl_discover, "last", {})
+    ev["single_page"] = bool(_single)
+    universe, sample, _full = plan_universe(url, crawled, sm_urls, pages_n)
     ev["discovered"] = universe
-    sample = spread_sample(root + "/", universe, pages_n)
     ev["sample"] = sample
-    ev["partial"] = len(sm_urls) > len(sample)
+    # اليتامى (oq.7) تتحكم على الزحف الكامل بس: لازم كل صفحة مكتشفة تكون اتقاست
+    ev["full_crawl"] = _full
+    ev["partial"] = not ev["full_crawl"]
     ev["checked_count"] = len(sample)
     ev["pages"] = []
     for u in sample:
@@ -428,6 +449,48 @@ def collect(url, pages_n=None):
     ev["blocked"] = bool(home["status"] in (429, 403) and ("google.com/sorry" in (home["final_url"] or "") or "unusual traffic" in body or "captcha" in body))
     ev["blocked"] = ev["blocked"] or home["status"] == 429
     return ev
+
+SOFT_ERR_RE = re.compile(r"(page not found|404|not found|no longer available|الصفحة غير موجودة|غير موجودة|لا توجد الصفحة|حدث خطأ|couldn.t find)", re.I)
+def links_check_soft(urls, cap):
+    """فحص روابط بـGET مع كشف الـ200 الناعم: صفحة خطأ بترجع 200 بتتحسب ميتة، والحجب (401/403/429) بيتحسب غير متحقق مش ميت."""
+    urls = list(urls)[:cap]
+    out = []
+    def one(u):
+        r = fetch(u, timeout=20)
+        st = r["status"]
+        soft, note = False, ""
+        if st == 200:
+            body = r["body"] or ""
+            t = re.search(r"<title[^>]*>(.*?)</title>", body[:40000], re.I | re.S)
+            t = (t.group(1).strip() if t else "")
+            h1 = re.search(r"<h1[^>]*>(.*?)</h1>", body[:40000], re.I | re.S)
+            h1 = re.sub(r"<[^>]+>", "", h1.group(1)).strip() if h1 else ""
+            if SOFT_ERR_RE.search(t) or SOFT_ERR_RE.search(h1[:80]):
+                soft, note = True, "200 ناعم على صفحة خطأ: العنوان «%s»" % (t or h1)[:60]
+        blocked = st in (401, 403, 429)
+        broken = (st >= 400 and not blocked) or soft
+        return {"url": u, "status": st, "broken": broken, "soft": soft, "unverified": blocked,
+                "note": note or ("الحجب %s — مش دليل إن الرابط ميت" % st if blocked else "")}
+    with cf.ThreadPoolExecutor(max_workers=8) as ex:
+        for r in ex.map(one, urls):
+            out.append(r)
+    return out
+
+def source_dup_domains(external_urls, excl=None):
+    """oq.11: العدّ على المصادر المميزة (نفس الـURL مكرر = مصدر واحد).
+    بيرجع {نطاق: [مصادر مميزة]} لكل نطاق ليه أكتر من مصدر مختلف — أي مفتاح هنا = فشل."""
+    excl = EXCL if excl is None else excl
+    per, seen = {}, set()
+    for u in external_urls:
+        n = norm(u).rstrip("/")
+        if not n or n in seen:
+            continue
+        seen.add(n)
+        d = etld1(urlparse(u).netloc)
+        if not d or d in excl:
+            continue
+        per.setdefault(d, set()).add(n)
+    return {d: sorted(v) for d, v in per.items() if len(v) > 1}
 
 def links_check(urls, cap):
     urls = urls[:cap]
@@ -566,10 +629,18 @@ def eval_site(ev):
     for u in ([hp] if hp else []) + [p["p"] for p in pages]:
         ints += u["internal"]
     uniq = list({norm(u): u for u in ints}.values())[: TH["link_check_cap"]]
-    lc = links_check(uniq, TH["link_check_cap"]) if uniq else []
-    broken = [x for x in lc if (x["status"] or 0) >= 400]
+    lc = links_check_soft(uniq, TH["link_check_cap"]) if uniq else []
+    exts = []
+    for _p in ([hp] if hp else []) + [p["p"] for p in pages]:
+        exts += _p["external"]
+    ext_uniq = list({norm(u): u for u in exts}.values())[: TH["external_check_cap"]]
+    lcx = links_check_soft(ext_uniq, TH["external_check_cap"]) if ext_uniq else []
+    broken = [x for x in lc + lcx if x["broken"]]
     ev["broken_norm"] = {norm(b["url"]) for b in broken}
-    put("3.5", "pass" if not broken else "fail", "فحص %d رابط داخلي · مكسور=%s" % (len(lc), [b["url"] for b in broken][:3] or "صفر"))
+    ev["ext_checked"] = len(lcx)
+    ev["ext_unverified"] = [x["url"] for x in lcx if x.get("unverified")]
+    put("3.5", "pass" if not broken else "fail",
+        "فحص %d داخلي + %d خارجي · ميت=%s · غير متحقق(حجب)=%d" % (len(lc), len(lcx), [b["url"][-45:] for b in broken][:3] or "صفر", len(ev["ext_unverified"])))
     put("3.6", "pass" if len(hops) <= TH["max_redirect_hops"] else "fail", "عدد القفزات=%d" % (len(hops) - 1 if hops else 0))
     badurls = [u for u in smu if "?" in u or re.search(r"blog-post_\d+|/\d{4}/\d{2}/default", u)]
     put("3.7", "fail" if badurls else "pass", "روابط مولّدة/باراميتر=%s" % (badurls[:3] or "لا"))
@@ -753,13 +824,13 @@ def eval_page(pg, ev, inbound, title_count):
         "oq.4": len(p["internal"]) >= TH["min_internal_links_page"] and home_ok,
         "oq.5": calc_legacy(p["text"]),
         "oq.5b": calc_any(p["text"]),
-        "oq.6": not any(norm(u) in ev.get("broken_norm", set()) for u in p["internal"]),
+        "oq.6": not any(norm(u) in ev.get("broken_norm", set()) for u in p["internal"] + p["external"]),
         "oq.7": True if (inbound.get(norm(pg["url"]), 0) > 0 or norm(pg["url"]) == home) else
-                (None if (ev.get("partial") or len(ev.get("discovered", [])) <= ev.get("checked_count", 1)) else False),
+                (None if not ev.get("full_crawl") else False),
         "oq.8": title_count.get((p["title"] or "").strip(), 0) == 1,
         "oq.9": bool(p["canonical"]) and norm(p["canonical"]) == norm(pg["url"]),
         "oq.10": bool(lang) and (d == ("rtl" if lang in RTL else "ltr")),
-        "oq.11": len(set(ext_dom)) >= TH["min_sources"],
+        "oq.11": not source_dup_domains(p["external"]),
         "oq.12": alt_ok and bool(p["imgs"]),
     }
     ev_map = {
@@ -769,13 +840,14 @@ def eval_page(pg, ev, inbound, title_count):
         "oq.4": "روابط داخلية=%d · رابط الرئيسية=%s" % (len(p["internal"]), home_ok),
         "oq.5": "جملة × أو ÷ بناتج=%s" % checks["oq.5"],
         "oq.5b": "جملة بأي عملية بناتج=%s" % checks["oq.5b"],
-        "oq.6": "روابط داخلية مكسورة=%s" % (not checks["oq.6"]),
+        "oq.6": "روابط ميتة (داخلي+خارجي)=%s" % ("لا" if checks["oq.6"] else "فيه"),
         "oq.7": "روابط داخلة=%d%s" % (inbound.get(norm(pg["url"]), 0),
-                 " (قياس جزئي — مش دليل يتامى)" if (ev.get("partial") or len(ev.get("discovered", [])) <= ev.get("checked_count", 1)) else ""),
+                 ("" if ev.get("full_crawl") else " (قياس جزئي — مش دليل يتامى)")),
         "oq.8": "تكرار العنوان=%d" % title_count.get((p["title"] or "").strip(), 0),
         "oq.9": "canonical=%s" % (p["canonical"] or "ناقص"),
         "oq.10": "lang=%s dir=%s" % (lang or "ناقص", d or "ناقص"),
-        "oq.11": "نطاقات مستقلة=%d (الحد %d) · التكرار مش فشل" % (len(set(ext_dom)), TH["min_sources"]),
+        "oq.11": ("مصادر مميزة=%d · نطاقات مكررة=%s" % (len({norm(u).rstrip("/") for u in p["external"]}),
+                   list(source_dup_domains(p["external"]).keys()) or "صفر")),
         "oq.12": "شكل واحد بـalt وصفي=%s · صور=%d (المعلومة والترخيص مراجعة بشرية)" % (alt_ok and bool(p["imgs"]), len(p["imgs"])),
     }
     return checks, ev_map
@@ -868,7 +940,8 @@ def check_site(url, pages_n=None, psi=False):
                           "count_mismatch": bool(pg["p"].get("words") and pg["p"].get("words_independent") and
                                                  abs(pg["p"]["words"] - pg["p"]["words_independent"]) > 0.03 * max(pg["p"]["words"], 1)),
                           "title": pg["p"]["title"],
-                          "reasons": reasons, "warnings": warnings, "oq": oq_detail})
+                          "reasons": reasons, "warnings": warnings, "oq": oq_detail,
+                          "checks": checks, "core": core})
     # 2.3/2.9 بعد التصنيف: noindex مسموح على صفحة مش مؤهلة من الأصل، وفشل حقيقي على صفحة مؤهلة
     noidx_rows = [r for r in page_rows if any(x["id"] == "page.noindex" for x in r.get("reasons", []))]
     real = [r for r in noidx_rows if r.get("type") == "article" and
@@ -977,6 +1050,81 @@ def run(urls, pages_n, psi):
         out.append(r)
     return out
 
+def cross_titles(dirpath):
+    """oq.8 على مستوى كل المواقع: العنوان الفريد يتقاس على كل ملفات النتائج مع بعض، مش على الموقع لوحده."""
+    files = sorted(f for f in os.listdir(dirpath) if f.endswith(".json") and f != "index.json")
+    res, titles = {}, {}
+    for f in files:
+        try:
+            j = json.load(open(os.path.join(dirpath, f), encoding="utf-8"))
+        except Exception:
+            continue
+        if j.get("blocked") or "pages" not in j:
+            continue
+        res[f] = j
+        for r in j["pages"]:
+            t = (r.get("title") or "").strip()
+            if t:
+                titles.setdefault(t, set()).add(j["url"])
+    changed = 0
+    for f, j in res.items():
+        arts = artok = idx = idxok = svc = all12 = all12a = conf = elig = 0
+        npg = len(j["pages"])
+        for r in j["pages"]:
+            ck = r.get("checks")
+            if ck is not None:
+                t = (r.get("title") or "").strip()
+                n = len(titles.get(t, ())) if t else 0
+                nv = (n == 1)
+                if ck.get("oq.8") != nv:
+                    changed += 1
+                ck["oq.8"] = nv
+                r.setdefault("oq", {})["oq.8"] = {"pass": nv,
+                    "evidence": "نفس العنوان على %d موقع من %d موقع متقاس" % (n, len(res))}
+                is_art = r.get("type") == "article"
+                core = [k for k in ck if k != "oq.5b"] if is_art else list(ck)
+                ids = j["gate"]["criteria"] if is_art else SPEC["page_types"]["types"][r["type"]]["criteria"]
+                fails = [k for k in core if ck[k] is False]
+                un = [k for k in core if ck[k] is None]
+                keep = [x for x in r.get("reasons", []) if x["id"] not in ids]
+                warns = [x for x in r.get("warnings", []) if x["id"] not in ids]
+                for gid in ids:
+                    v = ck.get(gid)
+                    evd = (r.get("oq", {}).get(gid) or {}).get("evidence", "")
+                    if v is False:
+                        keep.append({"id": gid, "title": title_of(gid), "status": "fail", "evidence": evd})
+                    elif v is None:
+                        warns.append({"id": gid, "title": title_of(gid), "status": "not measured", "evidence": evd})
+                r["reasons"], r["warnings"] = keep, warns
+                r["passed_oq"] = sum(1 for k in core if ck[k] is True)
+                r["passed_oq_any"] = sum(1 for k in ck if ck[k] is True)
+                r["eligible"] = not keep
+                all12 += 0 if fails else 1
+                all12a += 0 if [k for k in ck if ck[k] is False] else 1
+                conf += 1 if (not fails and not un) else 0
+            if r.get("eligible"):
+                elig += 1
+            tp = r.get("type")
+            if tp == "article":
+                arts += 1; artok += 1 if r.get("eligible") else 0
+            elif tp == "index":
+                idx += 1; idxok += 1 if r.get("eligible") else 0
+            elif tp == "service":
+                svc += 1
+        oq = j["overqualified"]
+        oq["pages_all12"], oq["pages_all12_confirmed"], oq["pages_all12_any_operator"] = all12, conf, all12a
+        oq["pct"] = round(100.0 * all12 / npg, 1) if npg else 0.0
+        oq["pct_any_operator"] = round(100.0 * all12a / npg, 1) if npg else 0.0
+        g = j["gate"]
+        g["eligible_pages"], g["excluded_pages"] = elig, npg - elig
+        g["eligible_pct"] = round(100.0 * elig / npg, 1) if npg else 0.0
+        g["articles"] = {"pages": arts, "eligible": artok, "pct": round(100.0 * artok / arts, 1) if arts else None}
+        g["index_pages"] = {"pages": idx, "eligible": idxok, "pct": round(100.0 * idxok / idx, 1) if idx else None}
+        g["service_pages"] = svc
+        json.dump(j, open(os.path.join(dirpath, f), "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+    print("cross-titles: %d ملف · %d عنوان مختلف · %d صفحة اتغير بند oq.8 بتاعها" % (len(res), len(titles), changed))
+    return 0
+
 def main():
     ap = argparse.ArgumentParser(description="فاحص معايير عالم واحد")
     ap.add_argument("--url", action="append", default=[], help="رابط موقع أو صفحة (يتكرر)")
@@ -986,11 +1134,14 @@ def main():
     ap.add_argument("--out", help="ملف JSON للناتج")
     ap.add_argument("--json", action="store_true", help="اطبع JSON على الشاشة")
     ap.add_argument("--version", action="store_true", help="اطبع إصدار الفاحص واخرج")
+    ap.add_argument("--cross-titles", metavar="DIR", help="مرحلة تانية: أعد حساب oq.8 (العنوان الفريد) على كل ملفات النتائج في DIR")
     ap.add_argument("--psi", action="store_true", help="جرّب PageSpeed Insights لبنود LCP/INP/CLS")
     a = ap.parse_args()
     if a.version:
         print("check.py %s · spec %s" % (CHECKER_VERSION, SPEC["schema_version"]))
         return 0
+    if a.cross_titles:
+        return cross_titles(a.cross_titles)
     urls = list(a.url)
     if a.sites:
         urls += [l.strip() for l in open(a.sites, encoding="utf-8") if l.strip() and not l.startswith("#")]
