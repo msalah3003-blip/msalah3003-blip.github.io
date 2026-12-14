@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Reading a topographic map without a device</title>
-<meta name="description" content="Six steps to reading any topographic map: scale, contours, computing slope, which way water runs, symbols, and the grid.">
+<meta name="description" content="How to read a topographic map without a device: scale, contour interval, slope as a number, Naismith's rule for time, and which way water runs.">
 <link rel="canonical" href="https://msalah3003-blip.github.io/en/tarikh-jughrafia/reading-a-topo-map.html">
 <style>
 body{font-family:system-ui,"Segoe UI",Tahoma,sans-serif;line-height:1.8;max-width:760px;margin:0 auto;padding:24px;color:#1a1a1a;background:#fff}
@@ -20,8 +20,10 @@ code{background:#f4f4f4;padding:1px 4px;border-radius:3px;font-size:.92em}
 <h1>Reading a topographic map without a device</h1>
 <p><small>A topographic map is a sheet of decisions: where to walk, where water gathers, which ground will carry a building. Six things, and then you can read any sheet.</small></p>
 
-<h2>1. The scale: the first number you look at</h2>
-<p>A scale of <code>1:50,000</code> means one centimetre on paper equals 50,000 centimetres on the ground, which is 500 metres. Real distance = paper distance × 500 m. Before any other calculation, know the scale: it fixes everything after it.</p>
+<p>A topographic map turns a three-dimensional surface into a flat sheet, and the whole trick is one object: the contour line. A contour line joins every point at the same elevation. <a href="https://pubs.usgs.gov/gip/70039472/lesson-4.pdf">USGS states it plainly in its teaching material: contour lines join points of equal elevation, and the closer the lines appear, the steeper the slope</a>. So the sheet is not a drawing of the shape. It is a drawing of height.</p>
+
+<h2>1. The scale is the first number you read</h2>
+<p>A scale of <code>1:50,000</code> means one centimetre on paper equals 50,000 centimetres on the ground, which is 500 metres. Real distance = paper distance × 500 m. Nothing else on the sheet means anything until you know the scale: it fixes the distance you will walk and the horizontal distance you will use in every slope calculation afterwards.</p>
 <table>
 <tr><th>Scale</th><th>1 cm on paper</th><th>Good for</th></tr>
 <tr><td>1:25,000</td><td>250 m</td><td>Site detail, paths, buildings</td></tr>
@@ -30,48 +32,51 @@ code{background:#f4f4f4;padding:1px 4px;border-radius:3px;font-size:.92em}
 </table>
 
 <h2>2. Contours: the shape of the ground</h2>
-<p>Each line joins points of equal elevation. The interval between neighbouring lines is constant and printed in the legend, usually 10 or 20 metres. Four rules:</p>
+<p>Each line joins points at one elevation, and the gap between neighbouring lines is constant and printed in the legend. <a href="https://www.ordnancesurvey.co.uk/mapzone/assets/doc/map-skills/Relief-and-Contours-en.pdf">Ordnance Survey explains that contour lines join points of equal height and never cross, and that they are drawn at 10-metre intervals on a 1:50,000 map and 5-metre intervals on a 1:25,000 map</a>. That number is what turns lines into measurement: knowing the interval, you can work out the height difference between any two points by counting the lines between them.</p>
+<p>Some lines are drawn heavier, usually every fifth line. Their job is to let you count quickly without tracking every single line. If a heavy line carries a number, that is your reference: climb and descend from it in fixed steps.</p>
+
+<h2>3. Reading the shape: four rules</h2>
 <ul>
-<li><strong>Close lines mean a steep slope.</strong> Very close means a cliff.</li>
-<li><strong>Wide spacing means nearly flat ground.</strong></li>
-<li><strong>Closed loops are a summit or a hollow.</strong> The numbers decide: rising inward is a summit, falling inward is a basin.</li>
-<li><strong>Lines that bend into a V around a valley:</strong> the tip of the V points uphill, against the direction of drainage.</li>
+<li><strong>Lines close together mean a steep slope.</strong> Very close means a cliff. <a href="https://www.ordnancesurvey.co.uk/mapzone/assets/doc/map-skills/Relief-and-Contours-en.pdf">The same OS guide describes it in these terms: where contour lines appear close together the land slopes sharply and would be steep to climb</a>.</li>
+<li><strong>Wide spacing means nearly flat ground.</strong> Wide lines do not mean no elevation; they mean elevation changes slowly.</li>
+<li><strong>Closed loops are a summit or a hollow.</strong> The numbers decide: rising inward is a summit, falling inward is a basin. <a href="https://geo.libretexts.org/Bookshelves/Geology/Introduction_to_Historical_Geology_(Johnson_et_al.)/07%3A_Geologic_and_Topographic_Mapping/7.03%3A_Contour_Lines">LibreTexts sets out the same rule, noting that a closed loop reads as a hill or a depression according to the direction of the numbers, and that depression contours are sometimes marked with small hachures to tell them apart</a>.</li>
+<li><strong>A line that bends into a V around a valley:</strong> the tip of the V points uphill, against the direction water drains. That is how a valley shows itself before you see it.</li>
 </ul>
 
-<h2>3. Slope: a percentage from the contours</h2>
-<p>Slope = (rise ÷ horizontal distance) × 100. Example: 40 metres of rise, and 2 cm on a 1:50,000 map, which is 1,000 metres. Slope = 40 ÷ 1,000 = 4%.</p>
-<p>The number is not academic. Four percent is easy walking. Fifteen percent tires an ordinary car. Above twenty-five percent the ground is hard for both building and movement.</p>
+<h2>4. Slope: the calculation that turns lines into a number</h2>
+<p>Slope is not a feeling, it is a ratio: height gained divided by horizontal distance. Climb 100 metres over 500 metres horizontally and our own calculation is <strong>100 ÷ 500 = 0.20</strong>, a 20% slope. That number decides whether a vehicle can pass, whether a pump is needed, and whether a drain will run.</p>
+<p>The common error is dividing by the distance along the ground, which is longer than the horizontal distance, so the result comes out smaller than reality. The gap grows as the slope steepens, and on mountain terrain it matters.</p>
 
-<h2>4. Which way water runs</h2>
-<p>Water runs perpendicular to the contours. So two contour lines close and parallel with nothing between them mark a channel; a wide area with widely spaced lines marks a catchment. Blue lines confirm it, but the shape alone already tells you.</p>
+<h2>5. Time is not distance</h2>
+<p>Distance on paper is not time. <a href="https://www.ordnancesurvey.co.uk/mapzone/assets/doc/map-skills/Relief-and-Contours-en.pdf">Naismith's rule, as the OS guide sets it out, adds one minute of walking for every 10 metres of ascent</a>. An 8 km route on a 1:50,000 sheet takes far longer with 600 metres of climbing. Our calculation: <strong>600 ÷ 10 = 60</strong>, an extra hour on top of the flat-ground time, and that is a published planning floor, not a personal estimate.</p>
+<p>In engineering the same logic runs through cost: climbing adds to haulage and pouring, steep descent adds to excavation and ground stabilisation. The map gives you those numbers before you visit the site.</p>
 
-<h2>5. Symbols: four groups are enough</h2>
-<ol>
-<li><strong>Roads:</strong> double parallel lines are paved, broken lines are unpaved, a thin line is a track.</li>
-<li><strong>Buildings:</strong> black squares are structures, and their clusters show settlements.</li>
-<li><strong>Cover:</strong> dots or symbols mean trees or crops; blank areas mean bare ground.</li>
-<li><strong>Boundaries:</strong> dashed or dotted lines are administrative, not physical barriers.</li>
-</ol>
+<h2>6. Where the lines actually come from</h2>
+<p>Contours are not drawn by hand on the ground. <a href="https://wiki.openstreetmap.org/wiki/Contours">The OpenStreetMap wiki explains that contours are generated from digital elevation data such as SRTM and ASTER and then converted into lines with tools like gdal_contour</a>. Two consequences follow: the lines are approximate at the vertical accuracy of the data, and modern lines are more precise than older surveys made with simple instruments, but neither replaces a site survey.</p>
+<p>Before you rely on a map for a construction decision, ask two questions: who made it, and what data generated it. <a href="https://en.wikipedia.org/wiki/Topographic_map">The definition of a topographic map notes that it represents terrain through contour lines and other means, and that its uses run from route planning to siting facilities</a>, which makes accuracy a practical matter, not a detail.</p>
 
-<h2>6. The grid: so you can find a place again</h2>
-<p>The map is divided into a coordinate grid and each square has a name. Any point is written as square plus distance inside it. Without the grid a map is a picture, not a tool: you cannot tell anyone "here".</p>
+<h2>7. Water: direction without seeing it</h2>
+<p>Water runs downhill, perpendicular to the contours. With parallel lines, drainage runs at right angles towards the lower numbers. A valley shows as the V, and the ridge between two valleys (a saddle) shows as two opposing loops at roughly equal values. That is what fixes the position of a small dam or a storm drain before any hydraulic calculation.</p>
 
-<h2>A half-hour exercise</h2>
-<ol>
-<li>Take a 1:50,000 sheet for an area you know.</li>
-<li>Mark the highest and lowest points.</li>
-<li>Choose a route between them and compute the slope between two points on it.</li>
-<li>Work out where water would gather after rain.</li>
-<li>Compare your reading with the ground you know.</li>
-</ol>
-<p>If that comes out right, you have just read your first real map.</p>
-<h2>Sister sites</h2>
+<h2>8. The grid is not decoration</h2>
+<p>Most topographic sheets carry a numbered grid, and the number you read off the grid is a coordinate, not an address. It lets you turn any point on the sheet into one number you can say on the phone instead of describing a tree. In survey work the grid is what ties the sheet to GPS: the instrument gives a coordinate, you convert it to a grid square, and the difference between the two is the first error that can enter the job.</p>
+<p>Grid references are read east then north from the south-west corner. Reverse the order and the point moves elsewhere on the same sheet, an error that survives review because it produces a valid number in the wrong place.</p>
+
+<h2>9. The legend decides what you are looking at</h2>
+<p>The legend tells you whether a symbol is a wall, a power line, a drain, a well or a mound. The same shape can mean something different on another sheet, so memorising one map's symbols and applying them elsewhere is a mistake. Open the legend first, especially for the small symbols that look alike.</p>
+
+<h2>10. A worked example</h2>
+<p>Take a route on a 1:50,000 sheet measuring 12 cm, with 400 metres of ascent. Step by step:</p>
 <ul>
-<li><a href="https://msalah3003-blip.github.io/en/tarikh-jughrafia/">History and geography</a></li>
-<li><a href="https://msalah3003-blip.github.io/en/thaqafa-ar/">Entertainment and culture</a></li>
-<li><a href="https://msalah3003-blip.github.io/en/qisas-ar/">Stories and documentaries</a></li>
-<li><a href="https://msalah3003-blip.github.io/en/">All sites and channels</a></li>
+<li>Real distance: <strong>12 × 500 = 6000 metres</strong>, so 6 km.</li>
+<li>Walking time on near-flat ground at 4 km/h: <strong>6 ÷ 4 = 1.5 hours</strong>.</li>
+<li>Ascent by Naismith's rule: <strong>400 ÷ 10 = 40 minutes</strong>.</li>
+<li>Total: <strong>1.5 hours + 40 minutes = 2 hours 10 minutes</strong>, before any rest.</li>
 </ul>
+<p>All of that from one sheet, without a device, which is the point: the sheet turns a drawing into a timetable.</p>
 
+<h2>11. Checking your own reading</h2>
+<p>Pick two points, compute the height difference from the contours, then compute the slope. If the slope comes out impossible, you have misread a line or used the wrong scale. Two minutes of checking catches most errors before you move. And when a project starts on the ground, the first thing to fix is the <a href="https://msalah3003-blip.github.io/surveying-gis/control-points.html">control points and coordinates</a>, because an early coordinate error grows through every step after it.</p>
+<p>For construction decisions, the map gives you the slope, while <a href="https://msalah3003-blip.github.io/geotech-ar/bearing-capacity.html">bearing capacity and settlement</a> decide whether the ground can carry the load. In drainage networks the same slope becomes an executable figure in <a href="https://msalah3003-blip.github.io/water-drainage/pipe-slopes.html">pipe slope calculations</a>. And if you would rather read a map as the story of a place, there is a file on <a href="https://msalah3003-blip.github.io/tarikh-jughrafia/cities-on-water.html">cities on water</a>. All of these are part of <a href="https://msalah3003-blip.github.io/">One World</a>.</p>
 </body>
 </html>
