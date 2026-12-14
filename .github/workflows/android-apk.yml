@@ -96,54 +96,10 @@ jobs:
           force-avd-creation: false
           disable-animations: true
           emulator-options: -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim -camera-back none -camera-front none
-          script: |
-            set -e
-            PKG=com.empire.control.dev
-            echo "--- workspace: $(pwd) ---"
-            find . -name '*.apk' -type f | head -5
-            APK=$(find . -name '*.apk' -type f | head -1)
-            echo "installing $APK"
-            test -f "$APK" || { echo "no apk in the downloaded artifact"; exit 1; }
-            adb install -r "$APK"
-            adb shell appops set $PKG SYSTEM_ALERT_WINDOW allow
-            adb shell pm grant $PKG android.permission.POST_NOTIFICATIONS || true
-
-            # 1. the screen that asks for the grant, reporting what it can read
-            adb shell am start -n $PKG/com.empire.control.BubbleSetupActivity
-            sleep 6
-            adb shell screencap -p /sdcard/01-setup.png
-
-            # 2. turn the bubble on: the same call the screen's second button makes
-            adb shell am start -n $PKG/com.empire.control.BubbleSetupActivity --es bubble 1
-            sleep 6
-            adb shell screencap -p /sdcard/02-bubble-in-app.png
-
-            # 3. leave the app. The bubble has to stay on the launcher.
-            adb shell input keyevent KEYCODE_HOME
-            sleep 5
-            adb shell screencap -p /sdcard/03-bubble-home.png
-            echo "--- what is in front ---"
-            adb shell dumpsys activity activities | grep -iE "topResumedActivity|mResumedActivity" | head -3
-            echo "--- windows named empire ---"
-            adb shell dumpsys window windows | grep -i empire | head -6
-
-            # 4. a site inside the app's own browser, with a cookie set on a real server
-            adb shell am start -n $PKG/com.empire.control.MainActivity --es openUrl 'https://httpbingo.org/cookies/set?empiretest=1'
-            sleep 12
-            adb shell screencap -p /sdcard/04-site-in-app.png
-
-            # 5. kill the app, open the same site again: the session has to still be there
-            adb shell am force-stop $PKG
-            sleep 3
-            adb shell am start -n $PKG/com.empire.control.MainActivity --es openUrl 'https://httpbingo.org/cookies'
-            sleep 12
-            adb shell screencap -p /sdcard/05-site-after-restart.png
-
-            mkdir -p ci/bubble-proof
-            for f in 01-setup 02-bubble-in-app 03-bubble-home 04-site-in-app 05-site-after-restart; do
-              adb pull /sdcard/$f.png ci/bubble-proof/$f.png
-            done
-            ls -l ci/bubble-proof
+          # The emulator action runs each LINE of this script in its own shell, so variables (PKG, APK)
+          # do not survive a line break. The whole device check is therefore one line.
+          script: >-
+            set -e; PKG=com.empire.control.dev; APK=$(find . -name '*.apk' -type f | head -1); echo "installing $APK"; test -f "$APK"; adb install -r "$APK"; adb shell appops set $PKG SYSTEM_ALERT_WINDOW allow; adb shell pm grant $PKG android.permission.POST_NOTIFICATIONS || true; adb shell am start -n $PKG/com.empire.control.BubbleSetupActivity; sleep 6; adb shell screencap -p /sdcard/01-setup.png; adb shell am start -n $PKG/com.empire.control.BubbleSetupActivity --es bubble 1; sleep 6; adb shell screencap -p /sdcard/02-bubble-in-app.png; adb shell input keyevent KEYCODE_HOME; sleep 5; adb shell screencap -p /sdcard/03-bubble-home.png; adb shell dumpsys window windows | grep -i empire | head -5 || true; adb shell am start -n $PKG/com.empire.control.MainActivity --es openUrl 'https://httpbingo.org/cookies/set?empiretest=1'; sleep 12; adb shell screencap -p /sdcard/04-site-in-app.png; adb shell am force-stop $PKG; sleep 3; adb shell am start -n $PKG/com.empire.control.MainActivity --es openUrl 'https://httpbingo.org/cookies'; sleep 12; adb shell screencap -p /sdcard/05-site-after-restart.png; mkdir -p ci/bubble-proof; for f in 01-setup 02-bubble-in-app 03-bubble-home 04-site-in-app 05-site-after-restart; do adb pull /sdcard/$f.png ci/bubble-proof/$f.png; done; ls -l ci/bubble-proof
 
       - uses: actions/upload-artifact@v4
         if: always()
