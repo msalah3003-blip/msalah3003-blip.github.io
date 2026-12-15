@@ -1,24 +1,24 @@
 name: manual-queue-screen
 
-# 2.7.2 - the manual-queue screen (VIEWS.qm) and its entry in «المزيد».
+# 2.7.3 - one queue screen, and eight screens that had no entry at all.
 #
-# index.html is 1.9 MB, so the change is applied by a reviewed script
-# (.github/patches/manual_queue_screen.py) instead of by hand. The script is idempotent: a rerun
-# after a landed push changes nothing.
+# index.html is 1.9 MB, so changes are applied by reviewed scripts in .github/patches/, not by hand.
+# Both scripts are idempotent: a rerun after a landed push changes nothing.
+#
+# Owner's call (15 Dec): the queue screen already exists in «المزيد», so the problem is clarity, not a
+# missing screen. The separate «الطابور اليدوي» screen is gone; the manual-publishing rows inside the
+# queue screen are drawn in each platform's own shape with a copy button on every field, and the entry
+# is named «الطابور والنشر اليدوي». Eight screens with no entry are wired in the owner's order:
+# bal, num, mn, vz, stg, qw, enc, vs. The villa calculator (vp) is left alone: villa work is stopped.
 #
 # The commit carries index.html only, so the push never touches a workflow file.
-#
-# What the screen is: one row per platform shaped the way that platform takes the text
-# (reddit: question title + link; medium: title, the line under it, first paragraph;
-# rumble: title + description), a copy button on every field, built from
-# empire-app/tools/build_queue_manual.py - which reads posts that are already published.
-# Nothing here publishes anywhere.
 
 on:
   workflow_dispatch:
   push:
     paths:
       - '.github/patches/manual_queue_screen.py'
+      - '.github/patches/manual_queue_wiring.py'
       - '.github/workflows/manual-queue-screen.yml'
 
 permissions:
@@ -38,8 +38,11 @@ jobs:
         with:
           python-version: '3.11'
 
-      - name: Apply the patch
+      - name: Apply the first patch (the screen and its entry)
         run: python3 .github/patches/manual_queue_screen.py
+
+      - name: One queue screen, eight More entries
+        run: python3 .github/patches/manual_queue_wiring.py
 
       - name: The page script must still parse
         run: |
@@ -54,14 +57,17 @@ jobs:
           JS
           node /tmp/check.js
 
-      - name: The screen and its entry are really in the file
+      - name: The screen, the name and the eight entries are really in the file
         run: |
           set -e
           F=android/app/src/main/assets/index.html
-          grep -c 'VIEWS.qm=' "$F"
-          grep -c "MORE.push(\['qm','send'" "$F"
-          grep -c "TITLE.qm='الطابور اليدوي'" "$F"
-          grep -c 'QM_FIELDS' "$F"
+          grep -c 'function qmInner(' "$F"
+          grep -c 'h+=qmInner(a)' "$F"
+          test "$(grep -c 'VIEWS.qm=' "$F" || true)" = "0"
+          test "$(grep -c "MORE.push(\['qm'" "$F" || true)" = "0"
+          grep -c "TITLE.q='الطابور والنشر اليدوي'" "$F"
+          grep -c "MORE.push(\['bal','dollar'" "$F"
+          grep -c "'الرؤية والاستراتيجية'" "$F"
 
       - name: Commit
         run: |
@@ -70,5 +76,5 @@ jobs:
           git config user.email "m.salah3003@gmail.com"
           git add android/app/src/main/assets/index.html
           if git diff --cached --quiet; then echo "nothing to commit"; exit 0; fi
-          git commit -m "Manual queue screen: one row per platform with a copy button on every field, wired in المزيد"
+          git commit -m "One queue screen with per-platform copy rows, and eight screens wired in المزيد"
           git push
