@@ -1,24 +1,24 @@
 {
  "url": "https://mostaqbal-alalam.blogspot.com",
- "checked_at": "2026-12-15T00:40:35+0000",
- "measured_at": "2026-12-15T00:40:35+0000",
- "checker_version": "1.10.5",
+ "checked_at": "2026-12-15T02:14:11+0000",
+ "measured_at": "2026-12-15T02:14:11+0000",
+ "checker_version": "1.10.6",
  "confirmed_unchanged_at": null,
  "unchanged_runs": null,
  "pages_checked": 57,
  "pages_discovered": 58,
  "crawl": {
-  "found": 20,
+  "found": 16,
   "cut": true,
-  "seconds": 94.9,
+  "seconds": 90.5,
   "budget_s": 90,
   "depth": 3
  },
  "gate": {
   "articles": {
-   "pages": 56,
-   "eligible": 36,
-   "pct": 64.3
+   "pages": 55,
+   "eligible": 45,
+   "pct": 81.8
   },
   "index_pages": {
    "pages": 0,
@@ -27,18 +27,18 @@
   },
   "by_type": {
    "article": {
-    "pages": 56,
-    "pass": 36,
-    "fail": 20,
+    "pages": 55,
+    "pass": 45,
+    "fail": 10,
     "not_measured": 0,
     "unclassified": 0,
     "type_conflicts": 0,
     "note": "pass + fail + not_measured = الصفحات المقيسة؛ not_measured مش pass: الرقم ناقص لحد المراجعة."
    },
    "blocked": {
-    "pages": 1,
+    "pages": 2,
     "pass": 0,
-    "fail": 1,
+    "fail": 2,
     "not_measured": 0,
     "unclassified": 0,
     "type_conflicts": 0,
@@ -46,16 +46,16 @@
    }
   },
   "service_pages": 0,
-  "blocked_pages": 1
+  "blocked_pages": 2
  },
  "overqualified": {
-  "pages": 56,
+  "pages": 55,
   "scope": "مقالات بس (type=article)",
-  "pages_all12": 31,
-  "pct": 55.4,
-  "pages_all12_confirmed": 31,
-  "pages_all12_any_operator": 31,
-  "pct_any_operator": 55.4,
+  "pages_all12": 40,
+  "pct": 72.7,
+  "pages_all12_confirmed": 40,
+  "pages_all12_any_operator": 40,
+  "pct_any_operator": 72.7,
   "note": "all12 = صفر بنود فاشلة بين البنود المقيسة؛ confirmed = ومفيش بند غير مقيس كمان."
  },
  "site_items": [
@@ -63,7 +63,7 @@
    "id": "1.1",
    "title": "الموقع يعمل دون أخطاء",
    "status": "not measured",
-   "evidence": "الرئيسية 200 · الصفحات [200, 200, 200, 200, 200, 429, 200, 200, 200, 200, 200, 200, 200, 200, 200, 200, 200, 200, 200, 200, 200, 200, 200, 200, 200, 200, 200, 200, 200, 200, 200, 200, 200, 200, 200, 200, 200, 200, 200, 200, 200, 200, 200, 200, 200, 200, 200, 200, 200, 200, 200, 200, 200, 200, 200, 200, 200] · 1 صفحة محجوبة 429 من جوجل: مش متقاسة مش فاشلة"
+   "evidence": "الرئيسية 200 · الصفحات [200, 200, 200, 200, 200, 200, 200, 200, 200, 200, 200, 200, 200, 200, 200, 200, 200, 200, 200, 200, 200, 200, 200, 200, 200, 429, 200, 200, 200, 200, 200, 200, 429, 200, 200, 200, 200, 200, 200, 200, 200, 200, 200, 200, 200, 200, 200, 200, 200, 200, 200, 200, 200, 200, 200, 200, 200] · 2 صفحة محجوبة 429 من جوجل: مش متقاسة مش فاشلة"
   },
   {
    "id": "1.2",
@@ -81,7 +81,7 @@
    "id": "1.7",
    "title": "الصفحات المهمة تعيد 200",
    "status": "not measured",
-   "evidence": "الرئيسية 200 · الصفحات [200, 200, 200, 200, 200, 429, 200, 200, 200, 200, 200, 200, 200, 200, 200, 200, 200, 200, 200, 200, 200, 200, 200, 200, 200, 200, 200, 200, 200, 200, 200, 200, 200, 200, 200, 200, 200, 200, 200, 200, 200, 200, 200, 200, 200, 200, 200, 200, 200, 200, 200, 200, 200, 200, 200, 200, 200] · sitemap ok"
+   "evidence": "الرئيسية 200 · الصفحات [200, 200, 200, 200, 200, 200, 200, 200, 200, 200, 200, 200, 200, 200, 200, 200, 200, 200, 200, 200, 200, 200, 200, 200, 200, 429, 200, 200, 200, 200, 200, 200, 429, 200, 200, 200, 200, 200, 200, 200, 200, 200, 200, 200, 200, 200, 200, 200, 200, 200, 200, 200, 200, 200, 200, 200, 200] · sitemap ok"
   },
   {
    "id": "1.8",
@@ -93,7 +93,7 @@
    "id": "2.2",
    "title": "Robots.txt لا يمنع الصفحات المهمة",
    "status": "pass",
-   "evidence": "Disallow=لا شيء"
+   "evidence": "Disallow=['Disallow: /search']"
   },
   {
    "id": "2.4",
@@ -111,17 +111,13 @@
    "id": "2.6",
    "title": "المحتوى الأساسي يظهر لمحرك البحث",
    "status": "pass",
-   "evidence": "كلمات HTML الخام=13344 (لو الصفحة SPA يبقى محتاج تنفيذ JS)"
+   "evidence": "كلمات HTML الخام=13352 (لو الصفحة SPA يبقى محتاج تنفيذ JS)"
   }
  ],
  "top_failing": [
   {
-   "id": "oq.11",
-   "articles": 11
-  },
-  {
    "id": "oq.12",
-   "articles": 8
+   "articles": 9
   },
   {
    "id": "oq.2",
@@ -129,43 +125,52 @@
   }
  ],
  "no_failing_item_pages": [
+  "https://mostaqbal-alalam.blogspot.com/2026/12/16.html",
   "https://mostaqbal-alalam.blogspot.com/2026/12/blog-post_733.html",
   "https://mostaqbal-alalam.blogspot.com/2026/12/blog-post_74.html",
   "https://mostaqbal-alalam.blogspot.com/2026/12/blog-post.html",
   "https://mostaqbal-alalam.blogspot.com/2026/12/blog-post_685.html",
   "https://mostaqbal-alalam.blogspot.com/2026/12/blog-post_962.html",
+  "https://mostaqbal-alalam.blogspot.com/2026/12/2027_01953004113.html",
   "https://mostaqbal-alalam.blogspot.com/2026/12/blog-post_761.html",
-  "https://mostaqbal-alalam.blogspot.com/2026/12/blog-post_201.html",
   "https://mostaqbal-alalam.blogspot.com/2026/12/blog-post_409.html",
   "https://mostaqbal-alalam.blogspot.com/2026/12/gatgpt.html",
-  "https://mostaqbal-alalam.blogspot.com/2026/12/395.html",
-  "https://mostaqbal-alalam.blogspot.com/2026/12/blog-post_934.html",
   "https://mostaqbal-alalam.blogspot.com/2026/12/blog-post_12.html",
   "https://mostaqbal-alalam.blogspot.com/2026/12/blog-post_899.html",
   "https://mostaqbal-alalam.blogspot.com/2026/12/11.html",
   "https://mostaqbal-alalam.blogspot.com/2026/12/blog-post_902.html",
+  "https://mostaqbal-alalam.blogspot.com/2026/12/100.html",
   "https://mostaqbal-alalam.blogspot.com/2026/12/amd-robotecai.html",
   "https://mostaqbal-alalam.blogspot.com/2026/12/blog-post_329.html",
   "https://mostaqbal-alalam.blogspot.com/2026/12/blog-post_819.html",
+  "https://mostaqbal-alalam.blogspot.com/2026/12/blog-post_161.html",
   "https://mostaqbal-alalam.blogspot.com/2026/12/blog-post_09.html",
   "https://mostaqbal-alalam.blogspot.com/2026/12/ai-fatwa.html",
-  "https://mostaqbal-alalam.blogspot.com/2026/12/2027.html",
+  "https://mostaqbal-alalam.blogspot.com/2026/12/blog-post_385.html",
+  "https://mostaqbal-alalam.blogspot.com/2026/12/build-300.html",
   "https://mostaqbal-alalam.blogspot.com/2026/12/blog-post_42.html",
+  "https://mostaqbal-alalam.blogspot.com/2026/12/10-2027.html",
   "https://mostaqbal-alalam.blogspot.com/2026/12/doordash.html",
   "https://mostaqbal-alalam.blogspot.com/2026/12/blog-post_39.html",
+  "https://mostaqbal-alalam.blogspot.com/2026/12/395.html",
   "https://mostaqbal-alalam.blogspot.com/2026/12/200-5.html",
+  "https://mostaqbal-alalam.blogspot.com/2026/12/10.html",
   "https://mostaqbal-alalam.blogspot.com/2026/12/blog-post_368.html",
   "https://mostaqbal-alalam.blogspot.com/2026/12/blog-post_08.html",
   "https://mostaqbal-alalam.blogspot.com/2026/12/10-nice-nhs.html",
+  "https://mostaqbal-alalam.blogspot.com/2026/12/blog-post_934.html",
   "https://mostaqbal-alalam.blogspot.com/2026/12/blog-post_337.html",
   "https://mostaqbal-alalam.blogspot.com/2026/12/blog-post_07.html",
   "https://mostaqbal-alalam.blogspot.com/2026/12/commercial-electricity-shift.html",
+  "https://mostaqbal-alalam.blogspot.com/2026/12/solid-state-battery-explained.html",
+  "https://mostaqbal-alalam.blogspot.com/2026/12/blog-post_658.html",
   "https://mostaqbal-alalam.blogspot.com/2026/12/blog-post_323.html",
+  "https://mostaqbal-alalam.blogspot.com/2026/12/blog-post_201.html",
   "https://mostaqbal-alalam.blogspot.com/2026/12/blog-post_553.html",
   "https://mostaqbal-alalam.blogspot.com/2026/12/blog-post_523.html",
   "https://mostaqbal-alalam.blogspot.com/2026/12/blog-post_03.html",
   "https://mostaqbal-alalam.blogspot.com/2026/12/blog-post_02.html"
  ],
- "no_failing_item_total": 36,
+ "no_failing_item_total": 45,
  "no_failing_item_scope": "مقالات بس"
 }
