@@ -78,6 +78,15 @@ else:
         """${(has&&why0)?`<div class="mut" style="margin-top:6px;line-height:1.9">${esc(why0)}</div>`:''}""",
         1)
 
+# ---------------------------------------------------------------- المرحلة 3
+# صف مفيهوش دخل: «مفيش دخل لحد [تاريخ القراءة]» بدل الشرطة. الشرطة من غير تاريخ مش معلومة.
+if 'مفيش دخل لحد' in s:
+    print('phase 3 already applied, skipping')
+else:
+    sub("""'<span class="mut" style="font-size:15px" title="لم يرجع السحب برقم، وليست صفرا">—</span>'""",
+        """(read?'<span class="mut" style="font-size:13px">مفيش دخل لحد '+eaDT(read)+'</span>':'<span class="mut" style="font-size:15px" title="لم يرجع السحب برقم، وليست صفرا">—</span>')""",
+        1)
+
 if s != orig:
     io.open(P, 'w', encoding='utf-8').write(s)
     print('written %s (%d -> %d chars)' % (P, len(orig), len(s)))
