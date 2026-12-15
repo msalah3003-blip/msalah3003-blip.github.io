@@ -13,6 +13,8 @@ being half-rewritten.
              Notifier -> a notification link opens the site browser
   created  : ci/point22/{in.html,out.html,proof.sh}, .github/workflows/point22.yml
 """
+
+# trigger: the patch workflow runs on a push that touches this file.
 import base64, difflib, hashlib, os, sys
 
 SB = 'android/app/src/main/java/com/empire/control/SiteBrowserActivity.java'
