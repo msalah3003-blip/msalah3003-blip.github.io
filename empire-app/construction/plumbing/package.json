@@ -1,48 +1,64 @@
 {
-  "schema": "empire.construction.plumbing/1",
-  "package": "M",
-  "title_ar": "حزمة التخصص الصحي/الميكانيكا (M)",
-  "issued": "2026-12-15",
-  "status": "design-stage",
-  "status_ar": "design-stage — مش للتنفيذ",
-  "project_ar": "مشروع تدريبي: شقة 150.46 م² (نموذجي — مش مشروع عميل)",
-  "outputs_fingerprint": "2ac47ad01294",
-  "engine_ar": "محرك واحد — كل رقم على اللوحات موّلد من out/plumb_design.json",
-  "pdf": {
-    "file": "M-PACKAGE_PLUMBING_2026-12-15.pdf",
-    "pages": 4,
-    "sha256": "5dbadb6d4a6257029478c6e27a24f284fecd0f9be68a71223f403a76a21c101b",
-    "bytes": 328322
+ "schema": "empire.package/1",
+ "id": "M-PACKAGE-2026-12-15",
+ "title_ar": "حزمة التخصص الصحي/الميكانيكا (M)",
+ "generated_at": "2026-12-15T17:25:00+02:00",
+ "status": "design-stage — مش للتنفيذ",
+ "files": [
+  {
+   "path": "plumbing.json",
+   "bytes": 3811,
+   "sha256": "56f789815d179d4d42e00a2dbea23d50689389f960824c1a8f9c0a05986fd443"
   },
-  "sheets": [
-    {"code": "M-101", "topic_ar": "التغذية: وحدات التحميل والمقاسات", "note_ar": "23 LU · رئيسي 32×5.4"},
-    {"code": "M-102", "topic_ar": "الصرف: وحدات التصريف والمقاسات", "note_ar": "11.9 DU · stack DN 100 · ميل 1.0%"},
-    {"code": "M-103", "topic_ar": "الطلب والتخزين والسخان وأطوال المواسير", "note_ar": "خزان 600 لتر · سخان 200 لتر"}
-  ],
-  "key": {
-    "area_m2": 150.46,
-    "loading_units": 23,
-    "branches": 6,
-    "main_nominal": "32x5.4",
-    "main_di_mm": 21.2,
-    "discharge_units": 11.9,
-    "stack_dn": 100,
-    "ground_dn": 100,
-    "slope_pct": 1.0,
-    "k_factor": 0.5,
-    "demand_lpd": 600,
-    "tank_l": 600,
-    "heater_l": 200
+  {
+   "path": "project.json",
+   "bytes": 1176,
+   "sha256": "922f402bf295b455b9dfef75cdd4299eab280ec339d7420e59019fb8aa6a68af"
   },
-  "not_computed": [
-    "منحنى التدفق الحسابي في EN 806-3 → مفيش تحقق سرعة ولا ضغط",
-    "مقاسات فرعات الصرف (WC 100 · حوض 50) — قيمة ممارسة",
-    "مقاسات تهوية الصرف",
-    "استهلاك الفرد 150 لتر · خزان يوم · سخان 50 لتر/فرد — قيم ممارسة",
-    "منسوب المياه الجوفية وضغط الشبكة عند الموقع"
-  ],
-  "sources": [
-    {"id": "EN806-3", "what_ar": "EN 806-3 — جدول وحدات التحميل LU وحدود السرعة والضغط", "read_at": "2026-12-15 16:59", "state": "read_secondary"},
-    {"id": "EN12056-2", "what_ar": "EN 12056-2 — وحدات التصريف DU ومعامل K وقواعد المقاسات", "read_at": "2026-12-15 16:59", "state": "read_secondary"}
-  ]
+  {
+   "path": "plumb_engine.py",
+   "bytes": 3997,
+   "sha256": "70a0cb35b7f82f467bd92845f55c9eec43bb2ab03441bbd2eddc6f38caf1bbb0"
+  },
+  {
+   "path": "gen_m.py",
+   "bytes": 11073,
+   "sha256": "fcd2cd91093fbe2d90e02adbc167d335601eded8a0ed2cf887cfdc41f2b4c654"
+  },
+  {
+   "path": "gen_cover_m.py",
+   "bytes": 4649,
+   "sha256": "597b488da738813791384803e26b9f35d9b03c3e096b65fe0c246fa1b30c9dcc"
+  },
+  {
+   "path": "out/plumb_design.json",
+   "bytes": 3121,
+   "sha256": "2ac47ad01294de375daad732b634f0785a0c59bb308a2d0a2042d615d570eec2"
+  },
+  {
+   "path": "out/M-101.pdf",
+   "bytes": 163928,
+   "sha256": "99563117d922924553d128cfa06bfc3db154ea29d19afe9aaed65bda0d84f58c"
+  },
+  {
+   "path": "out/M-102.pdf",
+   "bytes": 85296,
+   "sha256": "318e3f075c721acea501d7402078e2135cd41f606f7438717f8d0bccbd1bd9b2"
+  },
+  {
+   "path": "out/M-103.pdf",
+   "bytes": 74627,
+   "sha256": "ec7cdcf8a9de4c4eb241f6f0e892bf87013c1154009af8270ca5e4ece1fe8ea5"
+  },
+  {
+   "path": "M-PACKAGE_PLUMBING_2026-12-15.pdf",
+   "bytes": 328322,
+   "sha256": "5dbadb6d4a6257029478c6e27a24f284fecd0f9be68a71223f403a76a21c101b"
+  }
+ ],
+ "claims": [
+  "كل رقم على اللوحات مولّد من out/plumb_design.json",
+  "أساس التصميم مصدرين بتواريخ قراءة (plumbing.json)",
+  "مفيش نسخة JS للتخصص ده — المحرك بايثون بس"
+ ]
 }
