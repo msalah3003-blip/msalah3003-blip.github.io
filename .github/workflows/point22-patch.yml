@@ -9,6 +9,12 @@ name: point22-patch
 
 on:
   workflow_dispatch:
+  # The dispatch button in the web UI did not produce a run twice in a row on 15 Dec, so the trigger
+  # that actually works is this path: the patch script itself. Applying it twice is harmless (it says
+  # "nothing to do" and exits 0 below).
+  push:
+    paths:
+      - '.github/patches/point22_one_webview.py'
 
 permissions:
   contents: write
@@ -24,7 +30,12 @@ jobs:
           fetch-depth: 0
 
       - name: Apply the patch
-        run: python3 .github/patches/point22_one_webview.py
+        run: |
+          set +e
+          python3 .github/patches/point22_one_webview.py
+          rc=$?
+          if [ "$rc" -eq 2 ]; then echo "nothing to do"; exit 0; fi
+          exit "$rc"
 
       - name: Push the branch and open the pull request
         env:
