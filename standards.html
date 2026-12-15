@@ -96,8 +96,8 @@ function renderCards(){
   el('#cards').innerHTML=[
     ['مواقع مقيسة',sites.length],['صفحات مفحوصة',pages],
     ['مقالات مؤهلة',arte+' / '+art+' ('+artP+' pass + '+artN+' غير مقيس)'],
-    ['صفحات الفهرس',idxe+' / '+idx+' ('+pct(idxe,idx)+')'],
-    ['خدمية (خارج السايت ماب)',svc],
+    ['صفحات الفهرس'+(idx?'':' (مش مقيس في 1.10.8)'),idx?(idxe+' / '+idx+' ('+pct(idxe,idx)+')'):'—'],
+    ['خدمية (خارج السايت ماب)'+(svc?'':' (مش مقيس في 1.10.8)'),svc?String(svc):'—'],
     ['محجوبة عن الفاحص',RES.sites.length-sites.length]
   ].map(([k,v])=>`<div class="card"><div class="k">${k}</div><div class="v">${v}</div></div>`).join('');
   el('#bytype').innerHTML='<h4>بالنوع (كل المواقع)</h4>'+byTypeTable(sites.map(s=>s.by_type));
@@ -143,8 +143,8 @@ async function show(i){
     <div class="hint">اتفحص ${s.checked_at||''} · ${s.pages_checked} صفحة مفحوصة من ${s.pages_discovered} مكتشفة${s.crawl&&s.crawl.cut?' · <b>الزحف اتقطع</b>':''} · جاهزية جوجل ${pc(s.google_pct)} (${s.band||''})</div>
     <div class="cards" style="margin:12px 0">
       <div class="card"><div class="k">مقالات مؤهلة</div><div class="v">${a.eligible||0} / ${a.pages||0} <span class="hint">(${((s.by_type||{}).article||{}).pass||0} pass + ${((s.by_type||{}).article||{}).not_measured||0} غير مقيس)</span></div></div>
-      <div class="card"><div class="k">صفحات الفهرس</div><div class="v">${x.eligible||0} / ${x.pages||0}</div></div>
-      <div class="card"><div class="k">خدمية (خارج السايت ماب بالنوع)</div><div class="v">${s.service_pages||0}</div></div>
+      <div class="card"><div class="k">صفحات الفهرس${x.pages?'':' (مش مقيس في 1.10.8)'}</div><div class="v">${x.pages?((x.eligible||0)+' / '+x.pages):'—'}</div></div>
+      <div class="card"><div class="k">خدمية (خارج السايت ماب بالنوع)${s.service_pages?'':' (مش مقيس في 1.10.8)'}</div><div class="v">${s.service_pages||'—'}</div></div>
       <div class="card"><div class="k">overqualified (مقالات بس)</div><div class="v">${pc(s.overqualified_pct)}</div></div>
     </div>
     <h4>بالنوع</h4>${byTypeTable([s.by_type])}
