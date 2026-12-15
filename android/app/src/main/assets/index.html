@@ -6102,7 +6102,7 @@ function villaOutLoad(){
       try{ vprojRun(); }catch(e2){}
     });
 }
-function villaOutHtml(activeRef){
+function villaOutHtml(activeRef){return '';
   var h='<section class="card"><b>مخرجات المشروع</b>';
   if(!VILLA_OUT.list){
     h+='<div class="mut" style="font-size:11.5px;margin-top:6px;line-height:1.9">'+
@@ -6416,12 +6416,12 @@ function vprojRun(){
     '<button class="btn ghost" id="vpBoq" style="width:100%;margin-top:8px" onclick="vprojBOQ()">'+ic('list')+'نزّل جدول الكميات (CSV)</button>'+
     '<button class="btn ghost" id="vpBoqPdf" style="width:100%;margin-top:6px" onclick="vprojBOQPrint()">'+ic('library')+'اطبع جدول الكميات (PDF)</button>'+
     '<div id="vpboq"></div></section>';
-  h+=villaOutHtml(out.ref);
+  /* 15 Dec: كارت مخرجات المشروع كان بيقرا مانيفست الفيلا. المانيفست اتمسح، فالكارت مش بيترسم. */
   h+=vprojSlots(true);
   box.setAttribute('data-done','1');
   box.innerHTML=h;
   villaRefsKick();
-  villaOutLoad();
+  /* 15 Dec: مفيش مانيفست مخرجات يتقرا - النداء اتشال. */
 }
 /* ===== 13 Dec · المنتجات: كل منتج بكارت، وكل لينك بيفتح من جوه التطبيق.
    محمد طلب إن المنتجات تبقى في التطبيق مش في تليجرام، وإن أي حاجة بلينك تتفتح — مش تتنسخ وتتلصق. */
