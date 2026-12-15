@@ -2409,7 +2409,7 @@ function eaCtlLine(r){
 
 VIEWS.ea=async()=>{
   /* 2.6.231: /api/ctl/earnings/money مصدر قديم مش مستخدم — كوده على سيرفر مش في الريبو ومحدش عنده وصوله. */
-  const _cl='<div class="mut" style="margin:4px 2px 8px;font-size:11.5px;line-height:1.8">مصدر الأرقام: الفيد المنشور <bdi dir="ltr">'+esc(EA_FEED)+'</bdi>. المبالغ بتتبعتلك على تليجرام — المسار العام مبيحملش أرقام.</div>';
+  const _cl='<div class="mut" style="margin:4px 2px 8px;font-size:11.5px;line-height:1.8">مصدر الأرقام: التحديث اليومي المنشور. المبالغ بتتبعتلك على تليجرام — المسار العام مبيحملش أرقام.</div>';
   const f=await eaPub();
   const F=f?(eaFromAccounts(f)||eaNodes(f)):null;
   /* 2.11.14: المصدر بيتحط هنا في نفس النطاق - مش على window من شاشة تانية. */
