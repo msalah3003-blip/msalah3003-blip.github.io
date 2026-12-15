@@ -1,0 +1,87 @@
+name: point22
+
+# point 22, proved on a device: his sites open inside the app (one persistent WebView with the app's
+# cookie jar), and the session is still there after the app is closed and reopened.
+#
+# Why a separate workflow and not a step inside android-apk: that workflow's device step is one folded
+# line carrying the bubble and queue checks, and editing it is the riskiest thing in the repository.
+# This one takes the APK the android-apk run just published, so it measures the build that was made
+# from the current commit, and it fails on a text assertion rather than on a screenshot being looked at.
+#
+# ci/point22/proof.sh does the work and prints POINT22=PASS or POINT22=FAIL.
+
+on:
+  workflow_dispatch:
+  workflow_run:
+    workflows: [android-apk]
+    types: [completed]
+
+permissions:
+  contents: write
+
+jobs:
+  proof:
+    if: github.event_name == 'workflow_dispatch' || github.event.workflow_run.conclusion == 'success'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: The APK this run is about
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -e
+          TAG="apk-${{ github.event.workflow_run.run_number }}"
+          if ! gh release view "$TAG" > /dev/null 2>&1; then
+            TAG=$(gh release list --limit 30 --json tagName,publishedAt \
+              -q 'sort_by(.publishedAt)|reverse|map(select(.tagName|startswith("apk-")))|.[0].tagName')
+          fi
+          echo "tag=$TAG"
+          test -n "$TAG"
+          echo "$TAG" > /tmp/apk-tag.txt
+          mkdir -p apk
+          gh release download "$TAG" --pattern '*.apk' --dir apk
+          ls -l apk
+
+      - name: A local page that sets a cookie, and one that reads it back
+        run: |
+          set -e
+          cd ci/point22
+          nohup python3 -m http.server 8099 > /tmp/proofserver.log 2>&1 &
+          sleep 2
+          curl -s -o /dev/null -w 'in.html=%{http_code}\n' http://localhost:8099/in.html
+          curl -s -o /dev/null -w 'out.html=%{http_code}\n' http://localhost:8099/out.html
+
+      - name: Enable KVM
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules
+          sudo udevadm trigger --name-match=kvm
+
+      - name: Device proof
+        uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: 34
+          target: google_apis
+          arch: x86_64
+          disable-animations: true
+          emulator-options: -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim -camera-back none -camera-front none
+          script: bash ci/point22/proof.sh
+
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: point22-screenshots
+          path: ci/point22/out/*.png
+          if-no-files-found: warn
+
+      - name: Publish the screenshots on a side branch
+        if: always()
+        run: |
+          set -e
+          git config user.name "point22 ci"
+          git config user.email "ci@users.noreply.github.com"
+          git checkout -B ci/point22
+          git add -f ci/point22/out/*.png 2>/dev/null || { echo "no screenshots to publish"; exit 0; }
+          git commit -m "point22: site inside the app, and the session after a restart" || { echo "nothing to commit"; exit 0; }
+          git push -f origin ci/point22
