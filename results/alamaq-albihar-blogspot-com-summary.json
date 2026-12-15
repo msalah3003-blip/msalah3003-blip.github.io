@@ -1,24 +1,24 @@
 {
  "url": "https://alamaq-albihar.blogspot.com",
- "checked_at": "2026-12-15T11:47:47+0000",
- "measured_at": "2026-12-15T11:47:47+0000",
+ "checked_at": "2026-12-15T23:59:32+0000",
+ "measured_at": "2026-12-15T23:59:32+0000",
  "checker_version": "1.10.10",
- "confirmed_unchanged_at": "2026-12-15T13:31:08+0000",
- "unchanged_runs": 1,
- "pages_checked": 16,
- "pages_discovered": 17,
+ "confirmed_unchanged_at": null,
+ "unchanged_runs": null,
+ "pages_checked": 20,
+ "pages_discovered": 21,
  "crawl": {
-  "found": 12,
+  "found": 20,
   "cut": false,
-  "seconds": 18.1,
+  "seconds": 88.4,
   "budget_s": 90,
   "depth": 3
  },
  "gate": {
   "articles": {
-   "pages": 16,
+   "pages": 17,
    "eligible": 10,
-   "pct": 62.5
+   "pct": 58.8
   },
   "index_pages": {
    "pages": 0,
@@ -27,9 +27,18 @@
   },
   "by_type": {
    "article": {
-    "pages": 16,
+    "pages": 17,
     "pass": 10,
-    "fail": 6,
+    "fail": 7,
+    "not_measured": 0,
+    "unclassified": 0,
+    "type_conflicts": 0,
+    "note": "pass + fail + not_measured = الصفحات المقيسة؛ not_measured مش pass: الرقم ناقص لحد المراجعة."
+   },
+   "category": {
+    "pages": 3,
+    "pass": 0,
+    "fail": 3,
     "not_measured": 0,
     "unclassified": 0,
     "type_conflicts": 0,
@@ -40,13 +49,13 @@
   "blocked_pages": 0
  },
  "overqualified": {
-  "pages": 16,
+  "pages": 17,
   "scope": "مقالات بس (type=article)",
   "pages_all12": 10,
-  "pct": 62.5,
+  "pct": 58.8,
   "pages_all12_confirmed": 10,
   "pages_all12_any_operator": 10,
-  "pct_any_operator": 62.5,
+  "pct_any_operator": 58.8,
   "note": "all12 = صفر بنود فاشلة بين البنود المقيسة؛ confirmed = ومفيش بند غير مقيس كمان."
  },
  "site_items": [
@@ -54,7 +63,7 @@
    "id": "1.1",
    "title": "الموقع يعمل دون أخطاء",
    "status": "pass",
-   "evidence": "الرئيسية 200 · الصفحات [200, 200, 200, 200, 200, 200, 200, 200, 200, 200, 200, 200, 200, 200, 200, 200]"
+   "evidence": "الرئيسية 200 · الصفحات [200, 200, 200, 200, 200, 200, 200, 200, 200, 200, 200, 200, 200, 200, 200, 200, 200, 200, 200, 200]"
   },
   {
    "id": "1.2",
@@ -72,7 +81,7 @@
    "id": "1.7",
    "title": "الصفحات المهمة تعيد 200",
    "status": "pass",
-   "evidence": "الرئيسية 200 · الصفحات [200, 200, 200, 200, 200, 200, 200, 200, 200, 200, 200, 200, 200, 200, 200, 200] · sitemap ok"
+   "evidence": "الرئيسية 200 · الصفحات [200, 200, 200, 200, 200, 200, 200, 200, 200, 200, 200, 200, 200, 200, 200, 200, 200, 200, 200, 200] · sitemap ok"
   },
   {
    "id": "1.8",
@@ -84,7 +93,7 @@
    "id": "2.2",
    "title": "Robots.txt لا يمنع الصفحات المهمة",
    "status": "pass",
-   "evidence": "Disallow=['Disallow: /search']"
+   "evidence": "Disallow=لا شيء"
   },
   {
    "id": "2.4",
@@ -96,31 +105,35 @@
    "id": "2.5",
    "title": "Googlebot يصل إلى المحتوى الأساسي",
    "status": "pass",
-   "evidence": "Googlebot status=200 bytes=132692 من 132692"
+   "evidence": "Googlebot status=200 bytes=148632 من 148632"
   },
   {
    "id": "2.6",
    "title": "المحتوى الأساسي يظهر لمحرك البحث",
    "status": "pass",
-   "evidence": "كلمات HTML الخام=14988 (لو الصفحة SPA يبقى محتاج تنفيذ JS)"
+   "evidence": "كلمات HTML الخام=18281 (لو الصفحة SPA يبقى محتاج تنفيذ JS)"
   }
  ],
  "top_failing": [
   {
    "id": "oq.1",
-   "articles": 6
+   "articles": 7
+  },
+  {
+   "id": "oq.5b",
+   "articles": 1
   }
  ],
  "no_failing_item_pages": [
+  "https://alamaq-albihar.blogspot.com/2026/12/blog-post_11.html",
   "https://alamaq-albihar.blogspot.com/2026/12/blog-post_966.html",
   "https://alamaq-albihar.blogspot.com/2026/12/blog-post_869.html",
+  "https://alamaq-albihar.blogspot.com/2026/12/blog-post_121.html",
   "https://alamaq-albihar.blogspot.com/2026/12/blog-post_282.html",
-  "https://alamaq-albihar.blogspot.com/2026/12/blog-post_11.html",
-  "https://alamaq-albihar.blogspot.com/2026/12/blog-post_09.html",
+  "https://alamaq-albihar.blogspot.com/2026/12/blog-post_396.html",
   "https://alamaq-albihar.blogspot.com/2026/12/blog-post_943.html",
   "https://alamaq-albihar.blogspot.com/2026/12/blog-post_469.html",
-  "https://alamaq-albihar.blogspot.com/2026/12/blog-post_121.html",
-  "https://alamaq-albihar.blogspot.com/2026/12/blog-post_396.html",
+  "https://alamaq-albihar.blogspot.com/2026/12/blog-post_09.html",
   "https://alamaq-albihar.blogspot.com/2026/12/blog-post_854.html"
  ],
  "no_failing_item_total": 10,
