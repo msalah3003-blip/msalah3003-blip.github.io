@@ -1,1 +1,2936 @@
-{"url":"https://englizy-kol-yom.blogspot.com","platform":"blogger","checked_at":"2026-12-15T12:23:03+0000","checker_version":"1.10.10","pages_checked":12,"pages_discovered":13,"crawl":{"found":13,"cut":false,"seconds":19.7,"budget_s":90,"depth":3},"google":{"pass":37,"fail":14,"not_measured":4,"na":1,"pct":72.5,"band":{"min":60,"key":"needs_fixes","label":"محتاج إصلاحات"},"blockers":[]},"overqualified":{"pages":10,"scope":"مقالات بس (type=article)","pages_all12":1,"pct":10.0,"pages_all12_confirmed":1,"pages_all12_any_operator":1,"pct_any_operator":10.0,"note":"all12 = صفر بنود فاشلة بين البنود المقيسة؛ confirmed = ومفيش بند غير مقيس كمان."},"gate":{"merged_number":"مفيش رقم مدمج بالقصد: النتيجة مفصولة بالنوع في by_type","articles":{"pages":10,"eligible":1,"pct":10.0},"index_pages":{"pages":0,"eligible":0,"pct":null},"service_pages":0,"by_type":{"article":{"pages":10,"pass":1,"fail":9,"not_measured":0,"unclassified":0,"type_conflicts":0,"note":"pass + fail + not_measured = الصفحات المقيسة؛ not_measured مش pass: الرقم ناقص لحد المراجعة."},"hub":{"pages":2,"pass":0,"fail":0,"not_measured":2,"unclassified":0,"type_conflicts":0,"note":"pass + fail + not_measured = الصفحات المقيسة؛ not_measured مش pass: الرقم ناقص لحد المراجعة."}},"blocked_pages":0,"not_yet_article":{"count":9,"why":[{"url":"https://englizy-kol-yom.blogspot.com/2026/12/a2-b1.html","reasons":["oq.1"]},{"url":"https://englizy-kol-yom.blogspot.com/2026/12/blog-post_74.html","reasons":["oq.1","oq.6"]},{"url":"https://englizy-kol-yom.blogspot.com/2026/12/blog-post_850.html","reasons":["oq.1"]},{"url":"https://englizy-kol-yom.blogspot.com/2026/12/will-going-to.html","reasons":["oq.1"]},{"url":"https://englizy-kol-yom.blogspot.com/2026/12/blog-post.html","reasons":["oq.1"]},{"url":"https://englizy-kol-yom.blogspot.com/2026/12/blog-post_516.html","reasons":["oq.1"]},{"url":"https://englizy-kol-yom.blogspot.com/2026/12/blog-post_13.html","reasons":["oq.1"]},{"url":"https://englizy-kol-yom.blogspot.com/2026/12/p-v-th.html","reasons":["oq.1"]},{"url":"https://englizy-kol-yom.blogspot.com/2026/12/present-perfect-past-simple.html","reasons":["oq.1"]}]},"criteria":["oq.1","oq.2","oq.3","oq.4","oq.5b","oq.6","oq.7","oq.8","oq.9","oq.10","oq.11","oq.12"],"site_blocker_fails":[],"warnings_note":"أي بند غير مقيس بيظهر كتحذير ومش بيأهل الصفحة تلقائيًا — الأهلية بتتحسب على المقيس بس، والباقي بيظهر في الشاشة."},"items":[{"id":"1.1","stage":1,"title":"الموقع يعمل دون أخطاء","status":"pass","evidence":"الرئيسية 200 · الصفحات [200, 200, 200, 200, 200, 200, 200, 200, 200, 200, 200, 200]","blocker":true,"fix":"Blogger: الإعدادات ← الأساسي، وتأكد إن المدونة مش محذوفة ولا معلّقة، وافتح كل صفحة من قائمة الصفحات."},{"id":"1.2","stage":1,"title":"HTTPS وشهادة SSL سليمة","status":"pass","evidence":"https status=200 error=none","blocker":true,"fix":"Blogger: الإعدادات ← HTTPS ← متاح: مفعّل."},{"id":"1.3","stage":1,"title":"إصدار أساسي موحد للدومين","status":"pass","evidence":"www.englizy-kol-yom.blogspot.com status=0 final=https://www.englizy-kol-yom.blogspot.com/","blocker":false,"fix":"Blogger: عنوان المدونة في الإعدادات هو المصدر الوحيد؛ شيل أي دومين مخصص مكرر."},{"id":"1.4","stage":1,"title":"روابط HTTP تحول إلى HTTPS","status":"pass","evidence":"http -> 200 https://englizy-kol-yom.blogspot.com/","blocker":true,"fix":"Blogger: الإعدادات ← HTTPS ← إعادة التوجيه: مفعّل."},{"id":"1.5","stage":1,"title":"لا توجد حلقات تحويل","status":"pass","evidence":"سلسلة التحويل: [0]","blocker":false,"fix":"Blogger: شيل الدومين المخصص المكرر أو إعداد HTTPS المتعارض."},{"id":"1.6","stage":1,"title":"السيرفر مستقر بلا أخطاء 5xx","status":"pass","evidence":"5xx=0 من 13 طلب","blocker":false,"fix":"Blogger: أخطاء 5xx من المنصة نفسها؛ أعد الفحص بعد ساعة وسجّل النتيجة."},{"id":"1.7","stage":1,"title":"الصفحات المهمة تعيد 200","status":"pass","evidence":"الرئيسية 200 · الصفحات [200, 200, 200, 200, 200, 200, 200, 200, 200, 200, 200, 200] · sitemap ok","blocker":true,"fix":"Blogger: تأكد إن كل مقال منشور (مش مسودة) وإن sitemap.xml بيرجع 200."},{"id":"1.8","stage":1,"title":"لا صفحات أساسية تتطلب تسجيل دخول","status":"pass","evidence":"401/403=[]","blocker":true,"fix":"Blogger: الإعدادات ← الخصوصية ← «مرئي لمحركات البحث»: مفعّل، والمدونة مش خاصة."},{"id":"2.1","stage":2,"title":"robots.txt موجود أو إعداداته صحيحة","status":"pass","evidence":"robots.txt 200 · 143 بايت","blocker":false,"fix":"Blogger: robots.txt بيتولد تلقائيًا؛ إعدادات ← برامج الزحف: متحطش robots مخصص بيمنع."},{"id":"2.2","stage":2,"title":"Robots.txt لا يمنع الصفحات المهمة","status":"pass","evidence":"Disallow=['Disallow: /search']","blocker":true,"fix":"Blogger: إعدادات ← برامج الزحف والفهرسة ← robots.txt مخصص: شيل أي Disallow: /."},{"id":"2.3","stage":2,"title":"لا يوجد Meta Noindex غير مقصود","status":"pass","evidence":"noindex على 0 صفحة مش مؤهلة من الأصل (مسموح) — مفيش صفحة مؤهلة عليها noindex","blocker":true,"fix":"Blogger: إعدادات ← برامج الزحف ← رؤوس robots مخصصة: شيل noindex، وتأكد إن المدونة مش خاصة."},{"id":"2.4","stage":2,"title":"لا يوجد X-Robots-Tag مانع","status":"pass","evidence":"X-Robots-Tag noindex=0","blocker":true,"fix":"Blogger: مش بيتحكم فيه من المدونة؛ لو ظهر فاتصل بالدعم أو غيّر الدومين المخصص."},{"id":"2.5","stage":2,"title":"Googlebot يصل إلى المحتوى الأساسي","status":"pass","evidence":"Googlebot status=200 bytes=122259 من 122259","blocker":true,"fix":"Blogger: شيل أي حجب جغرافي أو تحقق قبل المحتوى، وتأكد إن التعليقات مش بتخفي النص."},{"id":"2.6","stage":2,"title":"المحتوى الأساسي يظهر لمحرك البحث","status":"pass","evidence":"كلمات HTML الخام=12694 (لو الصفحة SPA يبقى محتاج تنفيذ JS)","blocker":true,"fix":"Blogger: المحتوى في HTML أصلًا؛ لو الصفحة بتعتمد على جافاسكربت خارجي انقل النص للقالب."},{"id":"2.7","stage":2,"title":"لا توجد أخطاء Canonical","status":"pass","evidence":"ناقص=لا · هوست مختلف=لا","blocker":true,"fix":"Blogger: canonical بيتولد تلقائي؛ متحطش canonical يدوي على دومين تاني في القالب."},{"id":"2.8","stage":2,"title":"كل صفحة أساسية تستخدم Canonical صحيح","status":"pass","evidence":"canonical مختلف: لا شيء","blocker":true,"fix":"Blogger: لو canonical بيشاور على نسخة www والرابط بدونها، ظبط إعداد الدومين."},{"id":"2.9","stage":2,"title":"لا صفحات مهمة محجوبة بإعدادات المنصة","status":"pass","evidence":"تركيب 2.3+2.4+robots+sitemap","blocker":true,"fix":"Blogger: راجع الخصوصية وبرامج الزحف مع بعض؛ أي تعارض بينهم بيسد الفهرسة."},{"id":"3.1","stage":3,"title":"يوجد Sitemap صحيح","status":"pass","evidence":"ملفات [200] · روابط 10","blocker":false,"fix":"Blogger: sitemap.xml بيتولد تلقائي؛ اتأكد إنه بيرجع 200 وفيه المقالات."},{"id":"3.2","stage":3,"title":"Sitemap يحتوي على الصفحات الأساسية فقط","status":"pass","evidence":"روابط غير محتوى=لا · مكرر=0","blocker":false,"fix":"Blogger: استخدم /sitemap.xml الأساسي، وشيل خرائط الصفحات اليدوية الزايدة."},{"id":"3.3","stage":3,"title":"الصفحات المهمة مرتبطة بروابط داخلية","status":"fail","evidence":"روابط داخلية لكل صفحة=[9, 9, 9, 9, 1, 11, 9, 9, 9, 9, 9, 9]","blocker":false,"fix":"Blogger: ضيف في كل مقال 3-5 روابط لمقالات تانية في نفس المدونة + رابط الرئيسية."},{"id":"3.4","stage":3,"title":"لا توجد صفحات يتيمة مهمة","status":"pass","evidence":"10/10 من أحدث روابط الخريطة ليها رابط داخلي","blocker":false,"fix":"Blogger: الصفحات الثابتة بتحتاج لينك في القائمة أو الفوتر."},{"id":"3.5","stage":3,"title":"لا توجد روابط داخلية مكسورة","status":"fail","evidence":"فحص 13 داخلي + 40 خارجي · ميت=['files/Broselow_ArabicSyllStrPaper_revised.pdf'] · غير متحقق(حجب/رفض بوت)=10 · نطاقات بترفض البوتات=لا","blocker":false,"fix":"Blogger: شيل الروابط المكسورة أو صحّح مسارها."},{"id":"3.6","stage":3,"title":"لا توجد سلاسل تحويلات طويلة","status":"pass","evidence":"عدد القفزات=0","blocker":false,"fix":"Blogger: اختار إعداد دومين واحد وHTTPS واحد بس."},{"id":"3.7","stage":3,"title":"روابط URL واضحة وثابتة","status":"fail","evidence":"روابط مولّدة/باراميتر=['https://englizy-kol-yom.blogspot.com/2026/12/blog-post_74.html', 'https://englizy-kol-yom.blogspot.com/2026/12/blog-post_850.html', 'https://englizy-kol-yom.blogspot.com/2026/12/blog-post_516.html']","blocker":false,"fix":"Blogger: إعدادات المقال ← رابط مخصص: كلمة مفتاحية بدل الرقم."},{"id":"3.8","stage":3,"title":"صفحات الفلاتر والبحث لا تنشئ تكرارًا","status":"pass","evidence":"/search محجوب=True","blocker":false,"fix":"Blogger: robots الافتراضي بيحجب /search؛ متشيلهوش."},{"id":"3.9","stage":3,"title":"التصنيفات والأقسام منظمة","status":"fail","evidence":"مفيش تصنيفات مربوطة من المقالات","blocker":false,"fix":"Blogger: استخدم Labels وحط ليها روابط ظاهرة."},{"id":"3.10","stage":3,"title":"توجد صفحة 404 مناسبة","status":"pass","evidence":"404 status=404 · صفحة بهوية الموقع=True","blocker":false,"fix":"Blogger: الإعدادات ← الأخطاء والتحويلات ← صفحة 404 مخصصة."},{"id":"4.1","stage":4,"title":"كل صفحة لها Title فريد","status":"pass","evidence":"13 عنوان مميز من 13","blocker":false,"fix":"Blogger: عدّل عنوان كل مقال؛ متسيبش عنوان القالب الافتراضي."},{"id":"4.2","stage":4,"title":"كل صفحة مهمة لها Meta Description مناسب","status":"fail","evidence":"وصف ناقص/قصير على: ['https://englizy-kol-yom.blogspot.com/2026/12/a2-b1.html', 'https://englizy-kol-yom.blogspot.com/2026/12/blog-post_74.html', 'https://englizy-kol-yom.blogspot.com/2026/12/blog-post_850.html']","blocker":false,"fix":"Blogger: الإعدادات ← ميتا الوسوم ← تفعيل وصف البحث، ووصف لكل مقال."},{"id":"4.3","stage":4,"title":"يوجد H1 واضح","status":"pass","evidence":"صفحات مش فيها H1 واحد: لا شيء","blocker":false,"fix":"Blogger: عنوان المقال H1، ومتشيلهوش من القالب."},{"id":"4.4","stage":4,"title":"العناوين H2 وH3 منظمة","status":"fail","evidence":"H2/H3 لكل صفحة=[(17, 10), (19, 10), (18, 9), (18, 10), (0, 20), (0, 12), (16, 10), (16, 10), (16, 9), (17, 10), (13, 9), (17, 10)]","blocker":false,"fix":"Blogger: استخدم H2 للأقسام وH3 للتفريعات."},{"id":"4.5","stage":4,"title":"المحتوى أصلي ويقدم قيمة","status":"pass","evidence":"كلمات=[1254, 1463, 1401, 1428, 604, 562, 1420, 1413, 1429, 1440, 1425, 1535] · نصوص مكررة=0","blocker":false,"fix":"Blogger: أعد كتابة أو استكمل المقال؛ مفيش لصق من مصدر."},{"id":"4.6","stage":4,"title":"المحتوى يجيب عن نية البحث","status":"not measured","evidence":"نية البحث تحتاج مراجعة تحريرية؛ القياس الآلي مش دليل","blocker":false,"fix":"Blogger: راجع المقال بعين السائل: إجابة مباشرة في أول فقرة."},{"id":"4.7","stage":4,"title":"لا توجد صفحات فارغة","status":"pass","evidence":"صفحات تحت 300 كلمة=لا شيء","blocker":false,"fix":"Blogger: احذف الصفحات الفارغة أو ادمجها."},{"id":"4.8","stage":4,"title":"لا توجد مقالات منسوخة","status":"pass","evidence":"نصوص متطابقة بين الصفحات=0","blocker":false,"fix":"Blogger: اكتب محتوى مختلف لكل مقال، حتى لو نفس الموضوع."},{"id":"4.9","stage":4,"title":"الصور محسنة ولها Alt وصفي","status":"fail","evidence":"صور بـalt وصفي=22/55","blocker":false,"fix":"Blogger: في محرر المقال، اضغط الصورة ← خصائص ← نص بديل وصفي."},{"id":"4.10","stage":4,"title":"توجد روابط داخلية ذات صلة","status":"fail","evidence":"روابط داخلية لكل مقال=[9, 9, 9, 9, 1, 11, 9, 9, 9, 9, 9, 9]","blocker":false,"fix":"Blogger: ضيف 3 روابط لمقالات مرتبطة في نفس الموضوع."},{"id":"4.11","stage":4,"title":"معلومات الكاتب أو الجهة الناشرة","status":"pass","evidence":"اسم كاتب/جهة ناشرة في schema أو رابط عن الموقع","blocker":false,"fix":"Blogger: أضف صفحة «من نحن» واربطها، واسم الكاتب في المقال."},{"id":"4.12","stage":4,"title":"مصادر موثوقة للموضوعات","status":"pass","evidence":"روابط خارجية لكل مقال=[11, 11, 11, 11, 3, 1, 11, 11, 11, 11, 11, 11]","blocker":false,"fix":"Blogger: ضيف مصدر واحد على الأقل لكل مقال، ورابط لصفحة المصدر."},{"id":"5.1","stage":5,"title":"الموقع متوافق مع الهواتف","status":"pass","evidence":"viewport='width=device-width, initial-scale=1'","blocker":false,"fix":"Blogger: القالب لازم يكون فيه وسم viewport؛ اختار قالب متجاوب."},{"id":"5.2","stage":5,"title":"المحتوى الأساسي متاح على نسخة الهاتف","status":"pass","evidence":"موبايل status=200 كلمات=18373 مقابل 194","blocker":false,"fix":"Blogger: شيل أي بلوك «مش متاح على الموبايل» أو عناصر مخفية بالكامل."},{"id":"5.3","stage":5,"title":"الصفحات سهلة الاستخدام والتنقل","status":"pass","evidence":"روابط تنقل=6 · روابط داخلية=5","blocker":false,"fix":"Blogger: فعّل قائمة تنقل أو صفحات في الهيدر."},{"id":"5.4","stage":5,"title":"الصور مضغوطة","status":"fail","evidence":"أحجام=[314, 76, 56, 170, 100] كيلوبايت · أكبر من 250=1","blocker":false,"fix":"Blogger: اضغط الصورة قبل الرفع (WebP أو JPEG بجودة 80)."},{"id":"5.5","stage":5,"title":"لا توجد ملفات تعطل تحميل المحتوى","status":"pass","evidence":"سكربتات رأس=1 · ستايلات=3","blocker":false,"fix":"Blogger: شيل الأدوات الزايدة من القالب، وخلي السكربتات defer."},{"id":"5.6","stage":5,"title":"LCP لا يتجاوز 2.5 ثانية","status":"not measured","evidence":"PageSpeed Insights مش متاح في التشغيل ده — القياس محتاج مصدر بيانات حقيقي","blocker":false,"fix":"Blogger: اضغط صورة الغلاف وامنع تحميل الخطوط الزايدة."},{"id":"5.7","stage":5,"title":"INP لا يتجاوز 200 مللي ثانية","status":"not measured","evidence":"PageSpeed Insights مش متاح في التشغيل ده — القياس محتاج مصدر بيانات حقيقي","blocker":false,"fix":"Blogger: قلل سكربتات الإعلانات في أول التحميل."},{"id":"5.8","stage":5,"title":"CLS لا يتجاوز 0.1","status":"not measured","evidence":"PageSpeed Insights مش متاح في التشغيل ده — القياس محتاج مصدر بيانات حقيقي","blocker":false,"fix":"Blogger: حدد أبعاد الصور والمساحات الثابتة للإعلانات."},{"id":"5.9","stage":5,"title":"لا توجد إعلانات أو نوافذ تحجب المحتوى","status":"fail","evidence":"سكربتات إعلانات متداخلة=['monetag', 'interstitial']","blocker":false,"fix":"Blogger: شيل صيغ الإعلانات التداخلية (vignette / anchor / popunder) من AdSense."},{"id":"6.1","stage":6,"title":"صفحة من نحن موجودة عند الحاجة","status":"fail","evidence":"صفحة عن الموقع: موجودة (العنوان) بس مش مربوطة من الرئيسية — جوجل بيعتمد على الربط","blocker":false,"fix":"Blogger: أنشئ صفحة /p/about.html واربطها في القائمة."},{"id":"6.2","stage":6,"title":"صفحة اتصل بنا أو وسيلة تواصل","status":"fail","evidence":"صفحة تواصل: مش موجودة (لا بالرابط ولا بالعنوان)","blocker":false,"fix":"Blogger: أنشئ صفحة /p/contact.html."},{"id":"6.3","stage":6,"title":"سياسة الخصوصية موجودة عند الحاجة","status":"fail","evidence":"صفحة خصوصية: موجودة (العنوان) بس مش مربوطة من الرئيسية — جوجل بيعتمد على الربط","blocker":false,"fix":"Blogger: أنشئ صفحة /p/privacy.html واربطها في الفوتر."},{"id":"6.4","stage":6,"title":"الشروط وإخلاء المسؤولية","status":"fail","evidence":"صفحة شروط: مش موجودة (لا بالرابط ولا بالعنوان)","blocker":false,"fix":"Blogger: أنشئ صفحة /p/terms.html."},{"id":"6.5","stage":6,"title":"بيانات المؤسسة أو الكاتب واضحة","status":"pass","evidence":"بيانات كاتب/ناشر","blocker":false,"fix":"Blogger: اسم الكاتب في المقال وصفحة من نحن."},{"id":"6.6","stage":6,"title":"Schema مناسبة لنوع الصفحة","status":"pass","evidence":"أنواع schema=['BlogPosting', 'BreadcrumbList', 'ListItem', 'Organization', 'WebSite']","blocker":false,"fix":"Blogger: ضيف JSON-LD نوعه BlogPosting في القالب."},{"id":"6.7","stage":6,"title":"لا توجد بيانات منظمة مضللة","status":"pass","evidence":"تقييمات في schema=لا","blocker":false,"fix":"Blogger: شيل أي AggregateRating مزود من قالب أو إضافة."},{"id":"6.8","stage":6,"title":"المعلومات التجارية متسقة","status":"na","evidence":"محتوى تجاري=مفيش","blocker":false,"fix":"Blogger: راجع أي سعر مكتوب في مقال وطابقه بمصدره."}],"pages":[{"url":"https://englizy-kol-yom.blogspot.com/2026/12/a2-b1.html","type":"article","type_label":"مقال","sitemap":"include_if_pass","status":200,"type_why":"قاعدة URL لبلوجر: ^/\\d{4}/\\d{2}/[^/]+\\.html$","eligible":false,"declared_type":null,"unclassified":false,"type_source":"url_rule","type_conflict":null,"passed_oq":11,"passed_oq_any":12,"body_words":1100,"excluded_words":{"lists":57,"tables":0,"captions":11,"headings":52,"cta":0,"sources":35,"other":217,"total":372},"words":1254,"words_independent":1433,"count_mismatch":true,"title":"خطة ٩٠ يوم من A2 لـB1 — بالساعات مش بالحماس | عالم واحد","reasons":[{"id":"oq.1","title":"1200 كلمة على الأقل","status":"fail","evidence":"كلمات المتن التحريري=1100 (الحد 1200) · مستثنى: قوايم 57، كابشن 11، عناوين 52، بعد عنوان المصادر 35، أخرى 217 (إجمالي 372)"}],"warnings":[],"oq":{"oq.1":{"pass":false,"measured":true,"status":"fail","evidence":"كلمات المتن التحريري=1100 (الحد 1200) · مستثنى: قوايم 57، كابشن 11، عناوين 52، بعد عنوان المصادر 35، أخرى 217 (إجمالي 372)"},"oq.2":{"pass":true,"measured":true,"status":"pass","evidence":"مؤسسات=6 ['cambridgeenglish.org', 'coe.int', 'englishclub.com', 'oxfordlearnersdictionaries.com', 'wikimedia.org', 'wikipedia.org']"},"oq.3":{"pass":true,"measured":true,"status":"pass","evidence":"غير ويكيميديا=4 ['cambridgeenglish.org', 'coe.int', 'englishclub.com', 'oxfordlearnersdictionaries.com']"},"oq.4":{"pass":true,"measured":true,"status":"pass","evidence":"روابط داخلية=9 · رابط الرئيسية=True"},"oq.5":{"pass":true,"measured":true,"status":"pass","evidence":"جملة × أو ÷ بناتج=True"},"oq.5b":{"pass":true,"measured":true,"status":"pass","evidence":"جملة بأي عملية بناتج=True"},"oq.6":{"pass":true,"measured":true,"status":"pass","evidence":"روابط ميتة (داخلي+خارجي)=لا"},"oq.7":{"pass":true,"measured":true,"status":"pass","evidence":"روابط داخلة=15"},"oq.8":{"pass":true,"measured":true,"status":"pass","evidence":"تكرار العنوان=1"},"oq.9":{"pass":true,"measured":true,"status":"pass","evidence":"canonical=https://englizy-kol-yom.blogspot.com/2026/12/a2-b1.html"},"oq.10":{"pass":true,"measured":true,"status":"pass","evidence":"lang=ar dir=rtl"},"oq.11":{"pass":true,"measured":true,"status":"pass","evidence":"مصادر مميزة=11 · نطاقات فوق السقف 3=صفر"},"oq.12":{"pass":true,"measured":true,"status":"pass","evidence":"شكل واحد بـalt وصفي=True · صور=5 (المعلومة والترخيص مراجعة بشرية)"}},"calc_review":[{"sentence":"وبالرقم، 30 دقيقة × 90 يوم = 45 ساعة","numbers":["30","90","45"],"units":["دقيقة","ساعة","يوم"],"sign":"=","ops":["×"]},{"sentence":"خطة 90 يوم بساعة في اليوم = 90 ساعة، يعني أقل من نص الطريق لمستوى واحد (90 ÷ 200 = 45%)","numbers":["90","90","90","200","45"],"units":["%","ساعة","يوم"],"sign":"=","ops":["÷"]},{"sentence":"لو الخطة 90 يوم وبتذاكر 5 أيام في الأسبوع، فـ 90 ÷ 7 = 12.8 أسبوع، و12.8 × 5 = 64 يوم دراسة فعلي، ده حسابي أنا على الأرقام دي","numbers":["90","5","90","7","12.8","12.8","5","64"],"units":["أيام","يوم"],"sign":"=","ops":["×","÷"]},{"sentence":"card-tag[data-label]');for(var i=0;i<tags","numbers":["0"],"units":[],"sign":"=","ops":[]},{"sentence":"forEach(function(lab){var u='/feeds/posts/summary/-/'+encodeURIComponent(lab)+'?alt=json&max-results=6';fetch(u)","numbers":["6"],"units":[],"sign":"=","ops":["+"]}],"checks":{"oq.1":false,"oq.2":true,"oq.3":true,"oq.4":true,"oq.5":true,"oq.5b":true,"oq.6":true,"oq.7":true,"oq.8":true,"oq.9":true,"oq.10":true,"oq.11":true,"oq.12":true},"core":["oq.1","oq.2","oq.3","oq.4","oq.5","oq.6","oq.7","oq.8","oq.9","oq.10","oq.11","oq.12"]},{"url":"https://englizy-kol-yom.blogspot.com/2026/12/blog-post_74.html","type":"article","type_label":"مقال","sitemap":"include_if_pass","status":200,"type_why":"قاعدة URL لبلوجر: ^/\\d{4}/\\d{2}/[^/]+\\.html$","eligible":false,"declared_type":null,"unclassified":false,"type_source":"url_rule","type_conflict":null,"passed_oq":10,"passed_oq_any":11,"body_words":1147,"excluded_words":{"lists":65,"tables":0,"captions":18,"headings":65,"cta":0,"sources":67,"other":217,"total":432},"words":1463,"words_independent":1508,"count_mismatch":true,"title":"أخطاء المصريين الشائعة في النطق — وإزاي تتصلح | عالم واحد","reasons":[{"id":"oq.1","title":"1200 كلمة على الأقل","status":"fail","evidence":"كلمات المتن التحريري=1147 (الحد 1200) · مستثنى: قوايم 65، كابشن 18، عناوين 65، بعد عنوان المصادر 67، أخرى 217 (إجمالي 432)"},{"id":"oq.6","title":"صفر روابط داخلية مكسورة","status":"fail","evidence":"روابط ميتة (داخلي+خارجي)=فيه"}],"warnings":[],"oq":{"oq.1":{"pass":false,"measured":true,"status":"fail","evidence":"كلمات المتن التحريري=1147 (الحد 1200) · مستثنى: قوايم 65، كابشن 18، عناوين 65، بعد عنوان المصادر 67، أخرى 217 (إجمالي 432)"},"oq.2":{"pass":true,"measured":true,"status":"pass","evidence":"مؤسسات=6 ['cambridge.org', 'englishclub.com', 'oxfordlearnersdictionaries.com', 'stonybrook.edu', 'wikimedia.org', 'wikipedia.org']"},"oq.3":{"pass":true,"measured":true,"status":"pass","evidence":"غير ويكيميديا=4 ['cambridge.org', 'englishclub.com', 'oxfordlearnersdictionaries.com', 'stonybrook.edu']"},"oq.4":{"pass":true,"measured":true,"status":"pass","evidence":"روابط داخلية=9 · رابط الرئيسية=True"},"oq.5":{"pass":true,"measured":true,"status":"pass","evidence":"جملة × أو ÷ بناتج=True"},"oq.5b":{"pass":true,"measured":true,"status":"pass","evidence":"جملة بأي عملية بناتج=True"},"oq.6":{"pass":false,"measured":true,"status":"fail","evidence":"روابط ميتة (داخلي+خارجي)=فيه"},"oq.7":{"pass":true,"measured":true,"status":"pass","evidence":"روابط داخلة=10"},"oq.8":{"pass":true,"measured":true,"status":"pass","evidence":"تكرار العنوان=1"},"oq.9":{"pass":true,"measured":true,"status":"pass","evidence":"canonical=https://englizy-kol-yom.blogspot.com/2026/12/blog-post_74.html"},"oq.10":{"pass":true,"measured":true,"status":"pass","evidence":"lang=ar dir=rtl"},"oq.11":{"pass":true,"measured":true,"status":"pass","evidence":"مصادر مميزة=11 · نطاقات فوق السقف 3=صفر"},"oq.12":{"pass":true,"measured":true,"status":"pass","evidence":"شكل واحد بـalt وصفي=True · صور=5 (المعلومة والترخيص مراجعة بشرية)"}},"calc_review":[{"sentence":"لو عندك 20 خطأ شائع في النطق وبتصلح 2 في الأسبوع: 20 ÷ 2 = 10 أسابيع، ده حسابي أنا لجدول التصحيح","numbers":["20","2","20","2","10"],"units":[],"sign":"=","ops":["÷"]},{"sentence":"لو صلحت خطأين من عشرين خطأ شائع، النسبة 2 ÷ 20 = 10٪، وده حسابي أنا لتقدير نسبة التقدم في كل جولة تدريب","numbers":["2","20","10"],"units":[],"sign":"=","ops":["÷"]},{"sentence":"ولو الكسر ظهر في كل 10 كلمات: 9,032 ÷ 10 ≈ 903 حالات في نفس النص — يعني المشكلة مش كلمة صعبة هنا وهناك، هي نمط متكرر بيتصلح بال","numbers":["10","9,032","10","903"],"units":[],"sign":"≈","ops":["÷"]},{"sentence":"card-tag[data-label]');for(var i=0;i<tags","numbers":["0"],"units":[],"sign":"=","ops":[]},{"sentence":"forEach(function(lab){var u='/feeds/posts/summary/-/'+encodeURIComponent(lab)+'?alt=json&max-results=6';fetch(u)","numbers":["6"],"units":[],"sign":"=","ops":["+"]}],"checks":{"oq.1":false,"oq.2":true,"oq.3":true,"oq.4":true,"oq.5":true,"oq.5b":true,"oq.6":false,"oq.7":true,"oq.8":true,"oq.9":true,"oq.10":true,"oq.11":true,"oq.12":true},"core":["oq.1","oq.2","oq.3","oq.4","oq.5","oq.6","oq.7","oq.8","oq.9","oq.10","oq.11","oq.12"]},{"url":"https://englizy-kol-yom.blogspot.com/2026/12/blog-post_850.html","type":"article","type_label":"مقال","sitemap":"include_if_pass","status":200,"type_why":"قاعدة URL لبلوجر: ^/\\d{4}/\\d{2}/[^/]+\\.html$","eligible":false,"declared_type":null,"unclassified":false,"type_source":"url_rule","type_conflict":null,"passed_oq":11,"passed_oq_any":12,"body_words":1144,"excluded_words":{"lists":67,"tables":0,"captions":24,"headings":59,"cta":0,"sources":43,"other":217,"total":410},"words":1401,"words_independent":1461,"count_mismatch":true,"title":"إزاي تكتب إيميل شغل بالإنجليزي في ٦ جمل | عالم واحد","reasons":[{"id":"oq.1","title":"1200 كلمة على الأقل","status":"fail","evidence":"كلمات المتن التحريري=1144 (الحد 1200) · مستثنى: قوايم 67، كابشن 24، عناوين 59، بعد عنوان المصادر 43، أخرى 217 (إجمالي 410)"}],"warnings":[],"oq":{"oq.1":{"pass":false,"measured":true,"status":"fail","evidence":"كلمات المتن التحريري=1144 (الحد 1200) · مستثنى: قوايم 67، كابشن 24، عناوين 59، بعد عنوان المصادر 43، أخرى 217 (إجمالي 410)"},"oq.2":{"pass":true,"measured":true,"status":"pass","evidence":"مؤسسات=6 ['cambridge.org', 'englishclub.com', 'oxfordlearnersdictionaries.com', 'purdue.edu', 'wikimedia.org', 'wikipedia.org']"},"oq.3":{"pass":true,"measured":true,"status":"pass","evidence":"غير ويكيميديا=4 ['cambridge.org', 'englishclub.com', 'oxfordlearnersdictionaries.com', 'purdue.edu']"},"oq.4":{"pass":true,"measured":true,"status":"pass","evidence":"روابط داخلية=9 · رابط الرئيسية=True"},"oq.5":{"pass":true,"measured":true,"status":"pass","evidence":"جملة × أو ÷ بناتج=True"},"oq.5b":{"pass":true,"measured":true,"status":"pass","evidence":"جملة بأي عملية بناتج=True"},"oq.6":{"pass":true,"measured":true,"status":"pass","evidence":"روابط ميتة (داخلي+خارجي)=لا"},"oq.7":{"pass":true,"measured":true,"status":"pass","evidence":"روابط داخلة=10"},"oq.8":{"pass":true,"measured":true,"status":"pass","evidence":"تكرار العنوان=1"},"oq.9":{"pass":true,"measured":true,"status":"pass","evidence":"canonical=https://englizy-kol-yom.blogspot.com/2026/12/blog-post_850.html"},"oq.10":{"pass":true,"measured":true,"status":"pass","evidence":"lang=ar dir=rtl"},"oq.11":{"pass":true,"measured":true,"status":"pass","evidence":"مصادر مميزة=11 · نطاقات فوق السقف 3=صفر"},"oq.12":{"pass":true,"measured":true,"status":"pass","evidence":"شكل واحد بـalt وصفي=True · صور=4 (المعلومة والترخيص مراجعة بشرية)"}},"calc_review":[{"sentence":"لو الإيميل 6 جمل ومتوسط الجملة 12 كلمة: 6 × 12 = 72 كلمة، وده حسابي أنا لطول الإيميل المناسب","numbers":["6","12","6","12","72"],"units":["جم","مل"],"sign":"=","ops":["×"]},{"sentence":"card-tag[data-label]');for(var i=0;i<tags","numbers":["0"],"units":[],"sign":"=","ops":[]},{"sentence":"forEach(function(lab){var u='/feeds/posts/summary/-/'+encodeURIComponent(lab)+'?alt=json&max-results=6';fetch(u)","numbers":["6"],"units":[],"sign":"=","ops":["+"]}],"checks":{"oq.1":false,"oq.2":true,"oq.3":true,"oq.4":true,"oq.5":true,"oq.5b":true,"oq.6":true,"oq.7":true,"oq.8":true,"oq.9":true,"oq.10":true,"oq.11":true,"oq.12":true},"core":["oq.1","oq.2","oq.3","oq.4","oq.5","oq.6","oq.7","oq.8","oq.9","oq.10","oq.11","oq.12"]},{"url":"https://englizy-kol-yom.blogspot.com/2026/12/will-going-to.html","type":"article","type_label":"مقال","sitemap":"include_if_pass","status":200,"type_why":"قاعدة URL لبلوجر: ^/\\d{4}/\\d{2}/[^/]+\\.html$","eligible":false,"declared_type":null,"unclassified":false,"type_source":"url_rule","type_conflict":null,"passed_oq":11,"passed_oq_any":12,"body_words":1166,"excluded_words":{"lists":56,"tables":0,"captions":13,"headings":56,"cta":0,"sources":76,"other":217,"total":418},"words":1428,"words_independent":1505,"count_mismatch":true,"title":"الأزمنة المستقبلية التلاتة: will و going to والمضارع المستمر | عالم واحد","reasons":[{"id":"oq.1","title":"1200 كلمة على الأقل","status":"fail","evidence":"كلمات المتن التحريري=1166 (الحد 1200) · مستثنى: قوايم 56، كابشن 13، عناوين 56، بعد عنوان المصادر 76، أخرى 217 (إجمالي 418)"}],"warnings":[],"oq":{"oq.1":{"pass":false,"measured":true,"status":"fail","evidence":"كلمات المتن التحريري=1166 (الحد 1200) · مستثنى: قوايم 56، كابشن 13، عناوين 56، بعد عنوان المصادر 76، أخرى 217 (إجمالي 418)"},"oq.2":{"pass":true,"measured":true,"status":"pass","evidence":"مؤسسات=6 ['britishcouncil.org', 'cambridge.org', 'englishclub.com', 'oxfordlearnersdictionaries.com', 'wikimedia.org', 'wikipedia.org']"},"oq.3":{"pass":true,"measured":true,"status":"pass","evidence":"غير ويكيميديا=4 ['britishcouncil.org', 'cambridge.org', 'englishclub.com', 'oxfordlearnersdictionaries.com']"},"oq.4":{"pass":true,"measured":true,"status":"pass","evidence":"روابط داخلية=9 · رابط الرئيسية=True"},"oq.5":{"pass":true,"measured":true,"status":"pass","evidence":"جملة × أو ÷ بناتج=True"},"oq.5b":{"pass":true,"measured":true,"status":"pass","evidence":"جملة بأي عملية بناتج=True"},"oq.6":{"pass":true,"measured":true,"status":"pass","evidence":"روابط ميتة (داخلي+خارجي)=لا"},"oq.7":{"pass":true,"measured":true,"status":"pass","evidence":"روابط داخلة=8"},"oq.8":{"pass":true,"measured":true,"status":"pass","evidence":"تكرار العنوان=1"},"oq.9":{"pass":true,"measured":true,"status":"pass","evidence":"canonical=https://englizy-kol-yom.blogspot.com/2026/12/will-going-to.html"},"oq.10":{"pass":true,"measured":true,"status":"pass","evidence":"lang=ar dir=rtl"},"oq.11":{"pass":true,"measured":true,"status":"pass","evidence":"مصادر مميزة=11 · نطاقات فوق السقف 3=صفر"},"oq.12":{"pass":true,"measured":true,"status":"pass","evidence":"شكل واحد بـalt وصفي=True · صور=5 (المعلومة والترخيص مراجعة بشرية)"}},"calc_review":[{"sentence":"لو فيه 3 صيغ للمستقبل وكل صيغة ليها استخدامين أساسيين: 3 × 2 = 6 حالات، ده حسابي أنا لعدد القرارات اللي بتاخدها قبل ما تختار الصيغة","numbers":["3","3","2","6"],"units":[],"sign":"=","ops":["×"]},{"sentence":"لو استخدمت will في 8 جمل من 10، النسبة 8 ÷ 10 = 80٪، وده حسابي أنا لتقدير أي صيغة بتستخدمها أكتر في كلامك","numbers":["8","10","8","10","80"],"units":["جم","مل"],"sign":"=","ops":["÷"]},{"sentence":"card-tag[data-label]');for(var i=0;i<tags","numbers":["0"],"units":[],"sign":"=","ops":[]},{"sentence":"forEach(function(lab){var u='/feeds/posts/summary/-/'+encodeURIComponent(lab)+'?alt=json&max-results=6';fetch(u)","numbers":["6"],"units":[],"sign":"=","ops":["+"]}],"checks":{"oq.1":false,"oq.2":true,"oq.3":true,"oq.4":true,"oq.5":true,"oq.5b":true,"oq.6":true,"oq.7":true,"oq.8":true,"oq.9":true,"oq.10":true,"oq.11":true,"oq.12":true},"core":["oq.1","oq.2","oq.3","oq.4","oq.5","oq.6","oq.7","oq.8","oq.9","oq.10","oq.11","oq.12"]},{"url":"https://englizy-kol-yom.blogspot.com/p/blog-page_13.html","type":"hub","type_label":"جذر قسم","sitemap":"include_if_pass","status":200,"type_why":"قاعدة URL لبلوجر: ^/p/[^/]+\\.html$","eligible":true,"declared_type":null,"unclassified":false,"type_source":"url_rule","type_conflict":null,"passed_oq":8,"passed_oq_any":8,"body_words":349,"excluded_words":{"lists":0,"tables":0,"captions":0,"headings":14,"cta":0,"sources":0,"other":217,"total":231},"words":604,"words_independent":374,"count_mismatch":true,"title":"سياسة الخصوصية | عالم واحد","reasons":[],"warnings":[{"id":"pt.desc","title":"pt.desc","status":"not measured","evidence":"غير مقيس: بلوجر مبيوفّرش وصف بحث لصفحات /p/، لا في المحرر ولا في API v3 (searchDescription بيرجع null)، وبيولّد الوصف تلقائيًا من المحتوى. بند مستحيل تقنيًا فمش بيتحسب فشل."},{"id":"pt.cat_quality","title":"pt.cat_quality","status":"not measured","evidence":"غير مقيس: محتاج مراجعة بشرية"}],"oq":{"pt.status":{"pass":true,"measured":true,"status":"pass","evidence":"نعم"},"pt.canonical":{"pass":true,"measured":true,"status":"pass","evidence":"نعم"},"pt.title":{"pass":true,"measured":true,"status":"pass","evidence":"نعم"},"pt.desc":{"pass":null,"measured":false,"status":"not_measured","evidence":"غير مقيس: بلوجر مبيوفّرش وصف بحث لصفحات /p/، لا في المحرر ولا في API v3 (searchDescription بيرجع null)، وبيولّد الوصف تلقائيًا من المحتوى. بند مستحيل تقنيًا فمش بيتحسب فشل."},"pt.hreflang":{"pass":true,"measured":true,"status":"pass","evidence":"نعم"},"pt.cat_intro":{"pass":true,"measured":true,"status":"pass","evidence":"نعم"},"pt.cat_items_described":{"pass":true,"measured":true,"status":"pass","evidence":"نعم"},"pt.cat_quality":{"pass":null,"measured":false,"status":"not_measured","evidence":"غير مقيس: محتاج مراجعة بشرية"},"oq.6":{"pass":true,"measured":true,"status":"pass","evidence":"نعم"},"oq.12":{"pass":true,"measured":true,"status":"pass","evidence":"نعم"}},"calc_review":[{"sentence":"card-tag[data-label]');for(var i=0;i<tags","numbers":["0"],"units":[],"sign":"=","ops":[]},{"sentence":"forEach(function(lab){var u='/feeds/posts/summary/-/'+encodeURIComponent(lab)+'?alt=json&max-results=6';fetch(u)","numbers":["6"],"units":[],"sign":"=","ops":["+"]}],"checks":{"pt.status":true,"pt.canonical":true,"pt.title":true,"pt.desc":null,"pt.hreflang":true,"pt.cat_intro":true,"pt.cat_items_described":true,"pt.cat_quality":null,"oq.6":true,"oq.12":true},"core":["pt.status","pt.canonical","pt.title","pt.desc","pt.hreflang","pt.cat_intro","pt.cat_items_described","pt.cat_quality","oq.6","oq.12"]},{"url":"https://englizy-kol-yom.blogspot.com/p/blog-page.html","type":"hub","type_label":"جذر قسم","sitemap":"include_if_pass","status":200,"type_why":"قاعدة URL لبلوجر: ^/p/[^/]+\\.html$","eligible":true,"declared_type":null,"unclassified":false,"type_source":"url_rule","type_conflict":null,"passed_oq":8,"passed_oq_any":8,"body_words":238,"excluded_words":{"lists":84,"tables":0,"captions":0,"headings":4,"cta":0,"sources":0,"other":217,"total":305},"words":562,"words_independent":345,"count_mismatch":true,"title":"من نحن | عالم واحد","reasons":[],"warnings":[{"id":"pt.desc","title":"pt.desc","status":"not measured","evidence":"غير مقيس: بلوجر مبيوفّرش وصف بحث لصفحات /p/، لا في المحرر ولا في API v3 (searchDescription بيرجع null)، وبيولّد الوصف تلقائيًا من المحتوى. بند مستحيل تقنيًا فمش بيتحسب فشل."},{"id":"pt.cat_quality","title":"pt.cat_quality","status":"not measured","evidence":"غير مقيس: محتاج مراجعة بشرية"}],"oq":{"pt.status":{"pass":true,"measured":true,"status":"pass","evidence":"نعم"},"pt.canonical":{"pass":true,"measured":true,"status":"pass","evidence":"نعم"},"pt.title":{"pass":true,"measured":true,"status":"pass","evidence":"نعم"},"pt.desc":{"pass":null,"measured":false,"status":"not_measured","evidence":"غير مقيس: بلوجر مبيوفّرش وصف بحث لصفحات /p/، لا في المحرر ولا في API v3 (searchDescription بيرجع null)، وبيولّد الوصف تلقائيًا من المحتوى. بند مستحيل تقنيًا فمش بيتحسب فشل."},"pt.hreflang":{"pass":true,"measured":true,"status":"pass","evidence":"نعم"},"pt.cat_intro":{"pass":true,"measured":true,"status":"pass","evidence":"نعم"},"pt.cat_items_described":{"pass":true,"measured":true,"status":"pass","evidence":"نعم"},"pt.cat_quality":{"pass":null,"measured":false,"status":"not_measured","evidence":"غير مقيس: محتاج مراجعة بشرية"},"oq.6":{"pass":true,"measured":true,"status":"pass","evidence":"نعم"},"oq.12":{"pass":true,"measured":true,"status":"pass","evidence":"نعم"}},"calc_review":[{"sentence":"card-tag[data-label]');for(var i=0;i<tags","numbers":["0"],"units":[],"sign":"=","ops":[]},{"sentence":"forEach(function(lab){var u='/feeds/posts/summary/-/'+encodeURIComponent(lab)+'?alt=json&max-results=6';fetch(u)","numbers":["6"],"units":[],"sign":"=","ops":["+"]}],"checks":{"pt.status":true,"pt.canonical":true,"pt.title":true,"pt.desc":null,"pt.hreflang":true,"pt.cat_intro":true,"pt.cat_items_described":true,"pt.cat_quality":null,"oq.6":true,"oq.12":true},"core":["pt.status","pt.canonical","pt.title","pt.desc","pt.hreflang","pt.cat_intro","pt.cat_items_described","pt.cat_quality","oq.6","oq.12"]},{"url":"https://englizy-kol-yom.blogspot.com/2026/12/blog-post.html","type":"article","type_label":"مقال","sitemap":"include_if_pass","status":200,"type_why":"قاعدة URL لبلوجر: ^/\\d{4}/\\d{2}/[^/]+\\.html$","eligible":false,"declared_type":null,"unclassified":false,"type_source":"url_rule","type_conflict":null,"passed_oq":11,"passed_oq_any":12,"body_words":1191,"excluded_words":{"lists":64,"tables":0,"captions":13,"headings":52,"cta":0,"sources":46,"other":217,"total":392},"words":1420,"words_independent":1465,"count_mismatch":true,"title":"ليه بتفهم الإنجليزي ومش بتتكلمه؟ فرق الإدراك والإنتاج | عالم واحد","reasons":[{"id":"oq.1","title":"1200 كلمة على الأقل","status":"fail","evidence":"كلمات المتن التحريري=1191 (الحد 1200) · مستثنى: قوايم 64، كابشن 13، عناوين 52، بعد عنوان المصادر 46، أخرى 217 (إجمالي 392)"}],"warnings":[],"oq":{"oq.1":{"pass":false,"measured":true,"status":"fail","evidence":"كلمات المتن التحريري=1191 (الحد 1200) · مستثنى: قوايم 64، كابشن 13، عناوين 52، بعد عنوان المصادر 46، أخرى 217 (إجمالي 392)"},"oq.2":{"pass":true,"measured":true,"status":"pass","evidence":"مؤسسات=6 ['cambridgeenglish.org', 'englishclub.com', 'gatech.edu', 'oxfordlearnersdictionaries.com', 'wikimedia.org', 'wikipedia.org']"},"oq.3":{"pass":true,"measured":true,"status":"pass","evidence":"غير ويكيميديا=4 ['cambridgeenglish.org', 'englishclub.com', 'gatech.edu', 'oxfordlearnersdictionaries.com']"},"oq.4":{"pass":true,"measured":true,"status":"pass","evidence":"روابط داخلية=9 · رابط الرئيسية=True"},"oq.5":{"pass":true,"measured":true,"status":"pass","evidence":"جملة × أو ÷ بناتج=True"},"oq.5b":{"pass":true,"measured":true,"status":"pass","evidence":"جملة بأي عملية بناتج=True"},"oq.6":{"pass":true,"measured":true,"status":"pass","evidence":"روابط ميتة (داخلي+خارجي)=لا"},"oq.7":{"pass":true,"measured":true,"status":"pass","evidence":"روابط داخلة=4"},"oq.8":{"pass":true,"measured":true,"status":"pass","evidence":"تكرار العنوان=1"},"oq.9":{"pass":true,"measured":true,"status":"pass","evidence":"canonical=https://englizy-kol-yom.blogspot.com/2026/12/blog-post.html"},"oq.10":{"pass":true,"measured":true,"status":"pass","evidence":"lang=ar dir=rtl"},"oq.11":{"pass":true,"measured":true,"status":"pass","evidence":"مصادر مميزة=11 · نطاقات فوق السقف 3=صفر"},"oq.12":{"pass":true,"measured":true,"status":"pass","evidence":"شكل واحد بـalt وصفي=True · صور=5 (المعلومة والترخيص مراجعة بشرية)"}},"calc_review":[{"sentence":"لو بتفهم 90٪ من الحوار وبتشارك في 30٪ منه، فـ 30 ÷ 90 = 0.33، يعني بتستخدم تلت اللي بتفهمه، ده حسابي أنا للفجوة بين الفهم والكلام","numbers":["90","30","30","90","0.33"],"units":[],"sign":"=","ops":["÷"]},{"sentence":"ولو رفعت نسبة المشاركة من 30٪ لـ50٪ بنفس مستوى الفهم، النسبة تبقى 50 ÷ 90 = 0.56، يعني الفجوة بتقفل بالكلام مش بالمذاكرة الإضافية","numbers":["30","50","50","90","0.56"],"units":[],"sign":"=","ops":["÷"]},{"sentence":"card-tag[data-label]');for(var i=0;i<tags","numbers":["0"],"units":[],"sign":"=","ops":[]},{"sentence":"forEach(function(lab){var u='/feeds/posts/summary/-/'+encodeURIComponent(lab)+'?alt=json&max-results=6';fetch(u)","numbers":["6"],"units":[],"sign":"=","ops":["+"]}],"checks":{"oq.1":false,"oq.2":true,"oq.3":true,"oq.4":true,"oq.5":true,"oq.5b":true,"oq.6":true,"oq.7":true,"oq.8":true,"oq.9":true,"oq.10":true,"oq.11":true,"oq.12":true},"core":["oq.1","oq.2","oq.3","oq.4","oq.5","oq.6","oq.7","oq.8","oq.9","oq.10","oq.11","oq.12"]},{"url":"https://englizy-kol-yom.blogspot.com/2026/12/blog-post_516.html","type":"article","type_label":"مقال","sitemap":"include_if_pass","status":200,"type_why":"قاعدة URL لبلوجر: ^/\\d{4}/\\d{2}/[^/]+\\.html$","eligible":false,"declared_type":null,"unclassified":false,"type_source":"url_rule","type_conflict":null,"passed_oq":11,"passed_oq_any":12,"body_words":1147,"excluded_words":{"lists":77,"tables":0,"captions":13,"headings":55,"cta":0,"sources":58,"other":217,"total":420},"words":1413,"words_independent":1473,"count_mismatch":true,"title":"إزاي تفكر بالإنجليزي بدل ما تترجم في دماغك | عالم واحد","reasons":[{"id":"oq.1","title":"1200 كلمة على الأقل","status":"fail","evidence":"كلمات المتن التحريري=1147 (الحد 1200) · مستثنى: قوايم 77، كابشن 13، عناوين 55، بعد عنوان المصادر 58، أخرى 217 (إجمالي 420)"}],"warnings":[],"oq":{"oq.1":{"pass":false,"measured":true,"status":"fail","evidence":"كلمات المتن التحريري=1147 (الحد 1200) · مستثنى: قوايم 77، كابشن 13، عناوين 55، بعد عنوان المصادر 58، أخرى 217 (إجمالي 420)"},"oq.2":{"pass":true,"measured":true,"status":"pass","evidence":"مؤسسات=6 ['cambridge.org', 'englishclub.com', 'oxfordlearnersdictionaries.com', 'usf.edu', 'wikimedia.org', 'wikipedia.org']"},"oq.3":{"pass":true,"measured":true,"status":"pass","evidence":"غير ويكيميديا=4 ['cambridge.org', 'englishclub.com', 'oxfordlearnersdictionaries.com', 'usf.edu']"},"oq.4":{"pass":true,"measured":true,"status":"pass","evidence":"روابط داخلية=9 · رابط الرئيسية=True"},"oq.5":{"pass":true,"measured":true,"status":"pass","evidence":"جملة × أو ÷ بناتج=True"},"oq.5b":{"pass":true,"measured":true,"status":"pass","evidence":"جملة بأي عملية بناتج=True"},"oq.6":{"pass":true,"measured":true,"status":"pass","evidence":"روابط ميتة (داخلي+خارجي)=لا"},"oq.7":{"pass":true,"measured":true,"status":"pass","evidence":"روابط داخلة=4"},"oq.8":{"pass":true,"measured":true,"status":"pass","evidence":"تكرار العنوان=1"},"oq.9":{"pass":true,"measured":true,"status":"pass","evidence":"canonical=https://englizy-kol-yom.blogspot.com/2026/12/blog-post_516.html"},"oq.10":{"pass":true,"measured":true,"status":"pass","evidence":"lang=ar dir=rtl"},"oq.11":{"pass":true,"measured":true,"status":"pass","evidence":"مصادر مميزة=11 · نطاقات فوق السقف 3=صفر"},"oq.12":{"pass":true,"measured":true,"status":"pass","evidence":"شكل واحد بـalt وصفي=True · صور=5 (المعلومة والترخيص مراجعة بشرية)"}},"calc_review":[{"sentence":"لو بتتكلم 10 دقايق في اليوم: 10 × 30 = 300 دقيقة في الشهر، يعني 5 ساعات كلام فعلي، ده حسابي أنا","numbers":["10","10","30","300","5"],"units":["دقيقة","ساعات"],"sign":"=","ops":["×"]},{"sentence":"card-tag[data-label]');for(var i=0;i<tags","numbers":["0"],"units":[],"sign":"=","ops":[]},{"sentence":"forEach(function(lab){var u='/feeds/posts/summary/-/'+encodeURIComponent(lab)+'?alt=json&max-results=6';fetch(u)","numbers":["6"],"units":[],"sign":"=","ops":["+"]}],"checks":{"oq.1":false,"oq.2":true,"oq.3":true,"oq.4":true,"oq.5":true,"oq.5b":true,"oq.6":true,"oq.7":true,"oq.8":true,"oq.9":true,"oq.10":true,"oq.11":true,"oq.12":true},"core":["oq.1","oq.2","oq.3","oq.4","oq.5","oq.6","oq.7","oq.8","oq.9","oq.10","oq.11","oq.12"]},{"url":"https://englizy-kol-yom.blogspot.com/2026/12/blog-post_13.html","type":"article","type_label":"مقال","sitemap":"include_if_pass","status":200,"type_why":"قاعدة URL لبلوجر: ^/\\d{4}/\\d{2}/[^/]+\\.html$","eligible":false,"declared_type":null,"unclassified":false,"type_source":"url_rule","type_conflict":null,"passed_oq":11,"passed_oq_any":12,"body_words":1154,"excluded_words":{"lists":75,"tables":0,"captions":23,"headings":48,"cta":0,"sources":50,"other":217,"total":413},"words":1429,"words_independent":1463,"count_mismatch":false,"title":"٥٠ كلمة إنجليزي بتتقال غلط — وليه بنغلط فيها | عالم واحد","reasons":[{"id":"oq.1","title":"1200 كلمة على الأقل","status":"fail","evidence":"كلمات المتن التحريري=1154 (الحد 1200) · مستثنى: قوايم 75، كابشن 23، عناوين 48، بعد عنوان المصادر 50، أخرى 217 (إجمالي 413)"}],"warnings":[],"oq":{"oq.1":{"pass":false,"measured":true,"status":"fail","evidence":"كلمات المتن التحريري=1154 (الحد 1200) · مستثنى: قوايم 75، كابشن 23، عناوين 48، بعد عنوان المصادر 50، أخرى 217 (إجمالي 413)"},"oq.2":{"pass":true,"measured":true,"status":"pass","evidence":"مؤسسات=6 ['cambridge.org', 'englishclub.com', 'oxfordlearnersdictionaries.com', 'rice.edu', 'wikimedia.org', 'wikipedia.org']"},"oq.3":{"pass":true,"measured":true,"status":"pass","evidence":"غير ويكيميديا=4 ['cambridge.org', 'englishclub.com', 'oxfordlearnersdictionaries.com', 'rice.edu']"},"oq.4":{"pass":true,"measured":true,"status":"pass","evidence":"روابط داخلية=9 · رابط الرئيسية=True"},"oq.5":{"pass":true,"measured":true,"status":"pass","evidence":"جملة × أو ÷ بناتج=True"},"oq.5b":{"pass":true,"measured":true,"status":"pass","evidence":"جملة بأي عملية بناتج=True"},"oq.6":{"pass":true,"measured":true,"status":"pass","evidence":"روابط ميتة (داخلي+خارجي)=لا"},"oq.7":{"pass":true,"measured":true,"status":"pass","evidence":"روابط داخلة=3"},"oq.8":{"pass":true,"measured":true,"status":"pass","evidence":"تكرار العنوان=1"},"oq.9":{"pass":true,"measured":true,"status":"pass","evidence":"canonical=https://englizy-kol-yom.blogspot.com/2026/12/blog-post_13.html"},"oq.10":{"pass":true,"measured":true,"status":"pass","evidence":"lang=ar dir=rtl"},"oq.11":{"pass":true,"measured":true,"status":"pass","evidence":"مصادر مميزة=11 · نطاقات فوق السقف 3=صفر"},"oq.12":{"pass":true,"measured":true,"status":"pass","evidence":"شكل واحد بـalt وصفي=True · صور=4 (المعلومة والترخيص مراجعة بشرية)"}},"calc_review":[{"sentence":"لو عندك 50 كلمة وبتتعلم 5 في اليوم: 50 ÷ 5 = 10 أيام، ده حسابي أنا للمدة المطلوبة مع مراجعة يومية","numbers":["50","5","50","5","10"],"units":["أيام","يوم"],"sign":"=","ops":["÷"]},{"sentence":"card-tag[data-label]');for(var i=0;i<tags","numbers":["0"],"units":[],"sign":"=","ops":[]},{"sentence":"forEach(function(lab){var u='/feeds/posts/summary/-/'+encodeURIComponent(lab)+'?alt=json&max-results=6';fetch(u)","numbers":["6"],"units":[],"sign":"=","ops":["+"]}],"checks":{"oq.1":false,"oq.2":true,"oq.3":true,"oq.4":true,"oq.5":true,"oq.5b":true,"oq.6":true,"oq.7":true,"oq.8":true,"oq.9":true,"oq.10":true,"oq.11":true,"oq.12":true},"core":["oq.1","oq.2","oq.3","oq.4","oq.5","oq.6","oq.7","oq.8","oq.9","oq.10","oq.11","oq.12"]},{"url":"https://englizy-kol-yom.blogspot.com/2026/12/p-v-th.html","type":"article","type_label":"مقال","sitemap":"include_if_pass","status":200,"type_why":"قاعدة URL لبلوجر: ^/\\d{4}/\\d{2}/[^/]+\\.html$","eligible":false,"declared_type":null,"unclassified":false,"type_source":"url_rule","type_conflict":null,"passed_oq":11,"passed_oq_any":12,"body_words":1114,"excluded_words":{"lists":74,"tables":0,"captions":18,"headings":56,"cta":0,"sources":64,"other":217,"total":429},"words":1440,"words_independent":1496,"count_mismatch":true,"title":"الأصوات اللي مش موجودة في العربي: p و v و th | عالم واحد","reasons":[{"id":"oq.1","title":"1200 كلمة على الأقل","status":"fail","evidence":"كلمات المتن التحريري=1114 (الحد 1200) · مستثنى: قوايم 74، كابشن 18، عناوين 56، بعد عنوان المصادر 64، أخرى 217 (إجمالي 429)"}],"warnings":[],"oq":{"oq.1":{"pass":false,"measured":true,"status":"fail","evidence":"كلمات المتن التحريري=1114 (الحد 1200) · مستثنى: قوايم 74، كابشن 18، عناوين 56، بعد عنوان المصادر 64، أخرى 217 (إجمالي 429)"},"oq.2":{"pass":true,"measured":true,"status":"pass","evidence":"مؤسسات=6 ['cambridge.org', 'englishclub.com', 'oxfordlearnersdictionaries.com', 'uky.edu', 'wikimedia.org', 'wikipedia.org']"},"oq.3":{"pass":true,"measured":true,"status":"pass","evidence":"غير ويكيميديا=4 ['cambridge.org', 'englishclub.com', 'oxfordlearnersdictionaries.com', 'uky.edu']"},"oq.4":{"pass":true,"measured":true,"status":"pass","evidence":"روابط داخلية=9 · رابط الرئيسية=True"},"oq.5":{"pass":true,"measured":true,"status":"pass","evidence":"جملة × أو ÷ بناتج=True"},"oq.5b":{"pass":true,"measured":true,"status":"pass","evidence":"جملة بأي عملية بناتج=True"},"oq.6":{"pass":true,"measured":true,"status":"pass","evidence":"روابط ميتة (داخلي+خارجي)=لا"},"oq.7":{"pass":true,"measured":true,"status":"pass","evidence":"روابط داخلة=4"},"oq.8":{"pass":true,"measured":true,"status":"pass","evidence":"تكرار العنوان=1"},"oq.9":{"pass":true,"measured":true,"status":"pass","evidence":"canonical=https://englizy-kol-yom.blogspot.com/2026/12/p-v-th.html"},"oq.10":{"pass":true,"measured":true,"status":"pass","evidence":"lang=ar dir=rtl"},"oq.11":{"pass":true,"measured":true,"status":"pass","evidence":"مصادر مميزة=11 · نطاقات فوق السقف 3=صفر"},"oq.12":{"pass":true,"measured":true,"status":"pass","evidence":"شكل واحد بـalt وصفي=True · صور=5 (المعلومة والترخيص مراجعة بشرية)"}},"calc_review":[{"sentence":"لو 3 أصوات مش موجودة في العربي وكل صوت بيتدرّب عليه 30 دقيقة في الأسبوع: 3 × 30 = 90 دقيقة، ده حسابي أنا للوقت المطلوب أسبوعيًا، والتمرين المنتظم أهم من الجلسة الطويل","numbers":["3","30","3","30","90"],"units":["دقيقة"],"sign":"=","ops":["×"]},{"sentence":"ولو حسبنا المعدل: 12٪ من الكلام يعني كلمة فيها th كل 8 كلمات تقريبًا (1 ÷ 0.12 ≈ 8.3)، فالتدريب على 80 كلمة بيغطي مشكلة بتتكرر كل ثانية كلام تقريبًا","numbers":["12","8","1","0.12","8.3","80"],"units":[],"sign":"≈","ops":["÷"]},{"sentence":"card-tag[data-label]');for(var i=0;i<tags","numbers":["0"],"units":[],"sign":"=","ops":[]},{"sentence":"forEach(function(lab){var u='/feeds/posts/summary/-/'+encodeURIComponent(lab)+'?alt=json&max-results=6';fetch(u)","numbers":["6"],"units":[],"sign":"=","ops":["+"]}],"checks":{"oq.1":false,"oq.2":true,"oq.3":true,"oq.4":true,"oq.5":true,"oq.5b":true,"oq.6":true,"oq.7":true,"oq.8":true,"oq.9":true,"oq.10":true,"oq.11":true,"oq.12":true},"core":["oq.1","oq.2","oq.3","oq.4","oq.5","oq.6","oq.7","oq.8","oq.9","oq.10","oq.11","oq.12"]},{"url":"https://englizy-kol-yom.blogspot.com/2026/12/present-perfect-past-simple.html","type":"article","type_label":"مقال","sitemap":"include_if_pass","status":200,"type_why":"قاعدة URL لبلوجر: ^/\\d{4}/\\d{2}/[^/]+\\.html$","eligible":false,"declared_type":null,"unclassified":false,"type_source":"url_rule","type_conflict":null,"passed_oq":11,"passed_oq_any":12,"body_words":1170,"excluded_words":{"lists":69,"tables":0,"captions":13,"headings":39,"cta":0,"sources":66,"other":217,"total":404},"words":1425,"words_independent":1506,"count_mismatch":true,"title":"present perfect ولا past simple؟ الفرق اللي بيلخبط كل متعلم | عالم واحد","reasons":[{"id":"oq.1","title":"1200 كلمة على الأقل","status":"fail","evidence":"كلمات المتن التحريري=1170 (الحد 1200) · مستثنى: قوايم 69، كابشن 13، عناوين 39، بعد عنوان المصادر 66، أخرى 217 (إجمالي 404)"}],"warnings":[],"oq":{"oq.1":{"pass":false,"measured":true,"status":"fail","evidence":"كلمات المتن التحريري=1170 (الحد 1200) · مستثنى: قوايم 69، كابشن 13، عناوين 39، بعد عنوان المصادر 66، أخرى 217 (إجمالي 404)"},"oq.2":{"pass":true,"measured":true,"status":"pass","evidence":"مؤسسات=6 ['cambridge.org', 'englishclub.com', 'grammarly.com', 'perfect-english-grammar.com', 'purdue.edu', 'wikimedia.org']"},"oq.3":{"pass":true,"measured":true,"status":"pass","evidence":"غير ويكيميديا=5 ['cambridge.org', 'englishclub.com', 'grammarly.com', 'perfect-english-grammar.com', 'purdue.edu']"},"oq.4":{"pass":true,"measured":true,"status":"pass","evidence":"روابط داخلية=9 · رابط الرئيسية=True"},"oq.5":{"pass":true,"measured":true,"status":"pass","evidence":"جملة × أو ÷ بناتج=True"},"oq.5b":{"pass":true,"measured":true,"status":"pass","evidence":"جملة بأي عملية بناتج=True"},"oq.6":{"pass":true,"measured":true,"status":"pass","evidence":"روابط ميتة (داخلي+خارجي)=لا"},"oq.7":{"pass":true,"measured":true,"status":"pass","evidence":"روابط داخلة=4"},"oq.8":{"pass":true,"measured":true,"status":"pass","evidence":"تكرار العنوان=1"},"oq.9":{"pass":true,"measured":true,"status":"pass","evidence":"canonical=https://englizy-kol-yom.blogspot.com/2026/12/present-perfect-past-simple.html"},"oq.10":{"pass":true,"measured":true,"status":"pass","evidence":"lang=ar dir=rtl"},"oq.11":{"pass":true,"measured":true,"status":"pass","evidence":"مصادر مميزة=11 · نطاقات فوق السقف 3=صفر"},"oq.12":{"pass":true,"measured":true,"status":"pass","evidence":"شكل واحد بـalt وصفي=True · صور=4 (المعلومة والترخيص مراجعة بشرية)"}},"calc_review":[{"sentence":"لو استخدمت المضارع التام 5 مرات في محادثة من 20 جملة: 5 ÷ 20 = 25٪، ده حسابي أنا لتقدير حجم الاستخدام في الكلام اليومي","numbers":["5","20","5","20","25"],"units":["جم","مل"],"sign":"=","ops":["÷"]},{"sentence":"card-tag[data-label]');for(var i=0;i<tags","numbers":["0"],"units":[],"sign":"=","ops":[]},{"sentence":"forEach(function(lab){var u='/feeds/posts/summary/-/'+encodeURIComponent(lab)+'?alt=json&max-results=6';fetch(u)","numbers":["6"],"units":[],"sign":"=","ops":["+"]}],"checks":{"oq.1":false,"oq.2":true,"oq.3":true,"oq.4":true,"oq.5":true,"oq.5b":true,"oq.6":true,"oq.7":true,"oq.8":true,"oq.9":true,"oq.10":true,"oq.11":true,"oq.12":true},"core":["oq.1","oq.2","oq.3","oq.4","oq.5","oq.6","oq.7","oq.8","oq.9","oq.10","oq.11","oq.12"]},{"url":"https://englizy-kol-yom.blogspot.com/2026/12/in-on-at.html","type":"article","type_label":"مقال","sitemap":"include_if_pass","status":200,"type_why":"قاعدة URL لبلوجر: ^/\\d{4}/\\d{2}/[^/]+\\.html$","eligible":true,"declared_type":null,"unclassified":false,"type_source":"url_rule","type_conflict":null,"passed_oq":12,"passed_oq_any":13,"body_words":1209,"excluded_words":{"lists":55,"tables":0,"captions":13,"headings":50,"cta":0,"sources":96,"other":217,"total":431},"words":1535,"words_independent":1630,"count_mismatch":true,"title":"in / on / at مع الوقت: الحروف اللي بتغيّر المعنى | عالم واحد","reasons":[],"warnings":[],"oq":{"oq.1":{"pass":true,"measured":true,"status":"pass","evidence":"كلمات المتن التحريري=1209 (الحد 1200) · مستثنى: قوايم 55، كابشن 13، عناوين 50، بعد عنوان المصادر 96، أخرى 217 (إجمالي 431)"},"oq.2":{"pass":true,"measured":true,"status":"pass","evidence":"مؤسسات=6 ['britishcouncil.org', 'cambridge.org', 'englishclub.com', 'oxfordlearnersdictionaries.com', 'wikimedia.org', 'wikipedia.org']"},"oq.3":{"pass":true,"measured":true,"status":"pass","evidence":"غير ويكيميديا=4 ['britishcouncil.org', 'cambridge.org', 'englishclub.com', 'oxfordlearnersdictionaries.com']"},"oq.4":{"pass":true,"measured":true,"status":"pass","evidence":"روابط داخلية=9 · رابط الرئيسية=True"},"oq.5":{"pass":true,"measured":true,"status":"pass","evidence":"جملة × أو ÷ بناتج=True"},"oq.5b":{"pass":true,"measured":true,"status":"pass","evidence":"جملة بأي عملية بناتج=True"},"oq.6":{"pass":true,"measured":true,"status":"pass","evidence":"روابط ميتة (داخلي+خارجي)=لا"},"oq.7":{"pass":true,"measured":true,"status":"pass","evidence":"روابط داخلة=3"},"oq.8":{"pass":true,"measured":true,"status":"pass","evidence":"تكرار العنوان=1"},"oq.9":{"pass":true,"measured":true,"status":"pass","evidence":"canonical=https://englizy-kol-yom.blogspot.com/2026/12/in-on-at.html"},"oq.10":{"pass":true,"measured":true,"status":"pass","evidence":"lang=ar dir=rtl"},"oq.11":{"pass":true,"measured":true,"status":"pass","evidence":"مصادر مميزة=11 · نطاقات فوق السقف 3=صفر"},"oq.12":{"pass":true,"measured":true,"status":"pass","evidence":"شكل واحد بـalt وصفي=True · صور=5 (المعلومة والترخيص مراجعة بشرية)"}},"calc_review":[{"sentence":"لو فيه 3 حروف جر للوقت وكل واحد ليه 4 حالات أساسية: 3 × 4 = 12 حالة، ده حسابي أنا لعدد التمرينات اللي محتاجها عشان تغطي الفروق كلها، والتمرين على","numbers":["3","4","3","4","12"],"units":[],"sign":"=","ops":["×"]},{"sentence":"card-tag[data-label]');for(var i=0;i<tags","numbers":["0"],"units":[],"sign":"=","ops":[]},{"sentence":"forEach(function(lab){var u='/feeds/posts/summary/-/'+encodeURIComponent(lab)+'?alt=json&max-results=6';fetch(u)","numbers":["6"],"units":[],"sign":"=","ops":["+"]}],"checks":{"oq.1":true,"oq.2":true,"oq.3":true,"oq.4":true,"oq.5":true,"oq.5b":true,"oq.6":true,"oq.7":true,"oq.8":true,"oq.9":true,"oq.10":true,"oq.11":true,"oq.12":true},"core":["oq.1","oq.2","oq.3","oq.4","oq.5","oq.6","oq.7","oq.8","oq.9","oq.10","oq.11","oq.12"]}],"fingerprint":"3ca0e6886b29591d:10","spec_hash":"438c8ce75505d073"}
+{
+ "url": "https://englizy-kol-yom.blogspot.com",
+ "platform": "blogger",
+ "checked_at": "2026-12-15T12:23:03+0000",
+ "checker_version": "1.10.10",
+ "pages_checked": 12,
+ "pages_discovered": 13,
+ "crawl": {
+  "found": 13,
+  "cut": false,
+  "seconds": 19.7,
+  "budget_s": 90,
+  "depth": 3
+ },
+ "google": {
+  "pass": 37,
+  "fail": 14,
+  "not_measured": 4,
+  "na": 1,
+  "pct": 72.5,
+  "band": {
+   "min": 60,
+   "key": "needs_fixes",
+   "label": "محتاج إصلاحات"
+  },
+  "blockers": []
+ },
+ "overqualified": {
+  "pages": 10,
+  "scope": "مقالات بس (type=article)",
+  "pages_all12": 1,
+  "pct": 10.0,
+  "pages_all12_confirmed": 1,
+  "pages_all12_any_operator": 1,
+  "pct_any_operator": 10.0,
+  "note": "all12 = صفر بنود فاشلة بين البنود المقيسة؛ confirmed = ومفيش بند غير مقيس كمان."
+ },
+ "gate": {
+  "merged_number": "مفيش رقم مدمج بالقصد: النتيجة مفصولة بالنوع في by_type",
+  "articles": {
+   "pages": 10,
+   "eligible": 1,
+   "pct": 10.0
+  },
+  "index_pages": {
+   "pages": 0,
+   "eligible": 0,
+   "pct": null
+  },
+  "service_pages": 0,
+  "by_type": {
+   "article": {
+    "pages": 10,
+    "pass": 1,
+    "fail": 9,
+    "not_measured": 0,
+    "unclassified": 0,
+    "type_conflicts": 0,
+    "note": "pass + fail + not_measured = الصفحات المقيسة؛ not_measured مش pass: الرقم ناقص لحد المراجعة."
+   },
+   "hub": {
+    "pages": 2,
+    "pass": 0,
+    "fail": 0,
+    "not_measured": 2,
+    "unclassified": 0,
+    "type_conflicts": 0,
+    "note": "pass + fail + not_measured = الصفحات المقيسة؛ not_measured مش pass: الرقم ناقص لحد المراجعة."
+   }
+  },
+  "blocked_pages": 0,
+  "not_yet_article": {
+   "count": 9,
+   "why": [
+    {
+     "url": "https://englizy-kol-yom.blogspot.com/2026/12/a2-b1.html",
+     "reasons": [
+      "oq.1"
+     ]
+    },
+    {
+     "url": "https://englizy-kol-yom.blogspot.com/2026/12/blog-post_74.html",
+     "reasons": [
+      "oq.1",
+      "oq.6"
+     ]
+    },
+    {
+     "url": "https://englizy-kol-yom.blogspot.com/2026/12/blog-post_850.html",
+     "reasons": [
+      "oq.1"
+     ]
+    },
+    {
+     "url": "https://englizy-kol-yom.blogspot.com/2026/12/will-going-to.html",
+     "reasons": [
+      "oq.1"
+     ]
+    },
+    {
+     "url": "https://englizy-kol-yom.blogspot.com/2026/12/blog-post.html",
+     "reasons": [
+      "oq.1"
+     ]
+    },
+    {
+     "url": "https://englizy-kol-yom.blogspot.com/2026/12/blog-post_516.html",
+     "reasons": [
+      "oq.1"
+     ]
+    },
+    {
+     "url": "https://englizy-kol-yom.blogspot.com/2026/12/blog-post_13.html",
+     "reasons": [
+      "oq.1"
+     ]
+    },
+    {
+     "url": "https://englizy-kol-yom.blogspot.com/2026/12/p-v-th.html",
+     "reasons": [
+      "oq.1"
+     ]
+    },
+    {
+     "url": "https://englizy-kol-yom.blogspot.com/2026/12/present-perfect-past-simple.html",
+     "reasons": [
+      "oq.1"
+     ]
+    }
+   ]
+  },
+  "criteria": [
+   "oq.1",
+   "oq.2",
+   "oq.3",
+   "oq.4",
+   "oq.5b",
+   "oq.6",
+   "oq.7",
+   "oq.8",
+   "oq.9",
+   "oq.10",
+   "oq.11",
+   "oq.12"
+  ],
+  "site_blocker_fails": [],
+  "warnings_note": "أي بند غير مقيس بيظهر كتحذير ومش بيأهل الصفحة تلقائيًا — الأهلية بتتحسب على المقيس بس، والباقي بيظهر في الشاشة."
+ },
+ "items": [
+  {
+   "id": "1.1",
+   "stage": 1,
+   "title": "الموقع يعمل دون أخطاء",
+   "status": "pass",
+   "evidence": "الرئيسية 200 · الصفحات [200, 200, 200, 200, 200, 200, 200, 200, 200, 200, 200, 200]",
+   "blocker": true,
+   "fix": "Blogger: الإعدادات ← الأساسي، وتأكد إن المدونة مش محذوفة ولا معلّقة، وافتح كل صفحة من قائمة الصفحات."
+  },
+  {
+   "id": "1.2",
+   "stage": 1,
+   "title": "HTTPS وشهادة SSL سليمة",
+   "status": "pass",
+   "evidence": "https status=200 error=none",
+   "blocker": true,
+   "fix": "Blogger: الإعدادات ← HTTPS ← متاح: مفعّل."
+  },
+  {
+   "id": "1.3",
+   "stage": 1,
+   "title": "إصدار أساسي موحد للدومين",
+   "status": "pass",
+   "evidence": "www.englizy-kol-yom.blogspot.com status=0 final=https://www.englizy-kol-yom.blogspot.com/",
+   "blocker": false,
+   "fix": "Blogger: عنوان المدونة في الإعدادات هو المصدر الوحيد؛ شيل أي دومين مخصص مكرر."
+  },
+  {
+   "id": "1.4",
+   "stage": 1,
+   "title": "روابط HTTP تحول إلى HTTPS",
+   "status": "pass",
+   "evidence": "http -> 200 https://englizy-kol-yom.blogspot.com/",
+   "blocker": true,
+   "fix": "Blogger: الإعدادات ← HTTPS ← إعادة التوجيه: مفعّل."
+  },
+  {
+   "id": "1.5",
+   "stage": 1,
+   "title": "لا توجد حلقات تحويل",
+   "status": "pass",
+   "evidence": "سلسلة التحويل: [0]",
+   "blocker": false,
+   "fix": "Blogger: شيل الدومين المخصص المكرر أو إعداد HTTPS المتعارض."
+  },
+  {
+   "id": "1.6",
+   "stage": 1,
+   "title": "السيرفر مستقر بلا أخطاء 5xx",
+   "status": "pass",
+   "evidence": "5xx=0 من 13 طلب",
+   "blocker": false,
+   "fix": "Blogger: أخطاء 5xx من المنصة نفسها؛ أعد الفحص بعد ساعة وسجّل النتيجة."
+  },
+  {
+   "id": "1.7",
+   "stage": 1,
+   "title": "الصفحات المهمة تعيد 200",
+   "status": "pass",
+   "evidence": "الرئيسية 200 · الصفحات [200, 200, 200, 200, 200, 200, 200, 200, 200, 200, 200, 200] · sitemap ok",
+   "blocker": true,
+   "fix": "Blogger: تأكد إن كل مقال منشور (مش مسودة) وإن sitemap.xml بيرجع 200."
+  },
+  {
+   "id": "1.8",
+   "stage": 1,
+   "title": "لا صفحات أساسية تتطلب تسجيل دخول",
+   "status": "pass",
+   "evidence": "401/403=[]",
+   "blocker": true,
+   "fix": "Blogger: الإعدادات ← الخصوصية ← «مرئي لمحركات البحث»: مفعّل، والمدونة مش خاصة."
+  },
+  {
+   "id": "2.1",
+   "stage": 2,
+   "title": "robots.txt موجود أو إعداداته صحيحة",
+   "status": "pass",
+   "evidence": "robots.txt 200 · 143 بايت",
+   "blocker": false,
+   "fix": "Blogger: robots.txt بيتولد تلقائيًا؛ إعدادات ← برامج الزحف: متحطش robots مخصص بيمنع."
+  },
+  {
+   "id": "2.2",
+   "stage": 2,
+   "title": "Robots.txt لا يمنع الصفحات المهمة",
+   "status": "pass",
+   "evidence": "Disallow=['Disallow: /search']",
+   "blocker": true,
+   "fix": "Blogger: إعدادات ← برامج الزحف والفهرسة ← robots.txt مخصص: شيل أي Disallow: /."
+  },
+  {
+   "id": "2.3",
+   "stage": 2,
+   "title": "لا يوجد Meta Noindex غير مقصود",
+   "status": "pass",
+   "evidence": "noindex على 0 صفحة مش مؤهلة من الأصل (مسموح) — مفيش صفحة مؤهلة عليها noindex",
+   "blocker": true,
+   "fix": "Blogger: إعدادات ← برامج الزحف ← رؤوس robots مخصصة: شيل noindex، وتأكد إن المدونة مش خاصة."
+  },
+  {
+   "id": "2.4",
+   "stage": 2,
+   "title": "لا يوجد X-Robots-Tag مانع",
+   "status": "pass",
+   "evidence": "X-Robots-Tag noindex=0",
+   "blocker": true,
+   "fix": "Blogger: مش بيتحكم فيه من المدونة؛ لو ظهر فاتصل بالدعم أو غيّر الدومين المخصص."
+  },
+  {
+   "id": "2.5",
+   "stage": 2,
+   "title": "Googlebot يصل إلى المحتوى الأساسي",
+   "status": "pass",
+   "evidence": "Googlebot status=200 bytes=122259 من 122259",
+   "blocker": true,
+   "fix": "Blogger: شيل أي حجب جغرافي أو تحقق قبل المحتوى، وتأكد إن التعليقات مش بتخفي النص."
+  },
+  {
+   "id": "2.6",
+   "stage": 2,
+   "title": "المحتوى الأساسي يظهر لمحرك البحث",
+   "status": "pass",
+   "evidence": "كلمات HTML الخام=12694 (لو الصفحة SPA يبقى محتاج تنفيذ JS)",
+   "blocker": true,
+   "fix": "Blogger: المحتوى في HTML أصلًا؛ لو الصفحة بتعتمد على جافاسكربت خارجي انقل النص للقالب."
+  },
+  {
+   "id": "2.7",
+   "stage": 2,
+   "title": "لا توجد أخطاء Canonical",
+   "status": "pass",
+   "evidence": "ناقص=لا · هوست مختلف=لا",
+   "blocker": true,
+   "fix": "Blogger: canonical بيتولد تلقائي؛ متحطش canonical يدوي على دومين تاني في القالب."
+  },
+  {
+   "id": "2.8",
+   "stage": 2,
+   "title": "كل صفحة أساسية تستخدم Canonical صحيح",
+   "status": "pass",
+   "evidence": "canonical مختلف: لا شيء",
+   "blocker": true,
+   "fix": "Blogger: لو canonical بيشاور على نسخة www والرابط بدونها، ظبط إعداد الدومين."
+  },
+  {
+   "id": "2.9",
+   "stage": 2,
+   "title": "لا صفحات مهمة محجوبة بإعدادات المنصة",
+   "status": "pass",
+   "evidence": "تركيب 2.3+2.4+robots+sitemap",
+   "blocker": true,
+   "fix": "Blogger: راجع الخصوصية وبرامج الزحف مع بعض؛ أي تعارض بينهم بيسد الفهرسة."
+  },
+  {
+   "id": "3.1",
+   "stage": 3,
+   "title": "يوجد Sitemap صحيح",
+   "status": "pass",
+   "evidence": "ملفات [200] · روابط 10",
+   "blocker": false,
+   "fix": "Blogger: sitemap.xml بيتولد تلقائي؛ اتأكد إنه بيرجع 200 وفيه المقالات."
+  },
+  {
+   "id": "3.2",
+   "stage": 3,
+   "title": "Sitemap يحتوي على الصفحات الأساسية فقط",
+   "status": "pass",
+   "evidence": "روابط غير محتوى=لا · مكرر=0",
+   "blocker": false,
+   "fix": "Blogger: استخدم /sitemap.xml الأساسي، وشيل خرائط الصفحات اليدوية الزايدة."
+  },
+  {
+   "id": "3.3",
+   "stage": 3,
+   "title": "الصفحات المهمة مرتبطة بروابط داخلية",
+   "status": "fail",
+   "evidence": "روابط داخلية لكل صفحة=[9, 9, 9, 9, 1, 11, 9, 9, 9, 9, 9, 9]",
+   "blocker": false,
+   "fix": "Blogger: ضيف في كل مقال 3-5 روابط لمقالات تانية في نفس المدونة + رابط الرئيسية."
+  },
+  {
+   "id": "3.4",
+   "stage": 3,
+   "title": "لا توجد صفحات يتيمة مهمة",
+   "status": "pass",
+   "evidence": "10/10 من أحدث روابط الخريطة ليها رابط داخلي",
+   "blocker": false,
+   "fix": "Blogger: الصفحات الثابتة بتحتاج لينك في القائمة أو الفوتر."
+  },
+  {
+   "id": "3.5",
+   "stage": 3,
+   "title": "لا توجد روابط داخلية مكسورة",
+   "status": "fail",
+   "evidence": "فحص 13 داخلي + 40 خارجي · ميت=['files/Broselow_ArabicSyllStrPaper_revised.pdf'] · غير متحقق(حجب/رفض بوت)=10 · نطاقات بترفض البوتات=لا",
+   "blocker": false,
+   "fix": "Blogger: شيل الروابط المكسورة أو صحّح مسارها."
+  },
+  {
+   "id": "3.6",
+   "stage": 3,
+   "title": "لا توجد سلاسل تحويلات طويلة",
+   "status": "pass",
+   "evidence": "عدد القفزات=0",
+   "blocker": false,
+   "fix": "Blogger: اختار إعداد دومين واحد وHTTPS واحد بس."
+  },
+  {
+   "id": "3.7",
+   "stage": 3,
+   "title": "روابط URL واضحة وثابتة",
+   "status": "fail",
+   "evidence": "روابط مولّدة/باراميتر=['https://englizy-kol-yom.blogspot.com/2026/12/blog-post_74.html', 'https://englizy-kol-yom.blogspot.com/2026/12/blog-post_850.html', 'https://englizy-kol-yom.blogspot.com/2026/12/blog-post_516.html']",
+   "blocker": false,
+   "fix": "Blogger: إعدادات المقال ← رابط مخصص: كلمة مفتاحية بدل الرقم."
+  },
+  {
+   "id": "3.8",
+   "stage": 3,
+   "title": "صفحات الفلاتر والبحث لا تنشئ تكرارًا",
+   "status": "pass",
+   "evidence": "/search محجوب=True",
+   "blocker": false,
+   "fix": "Blogger: robots الافتراضي بيحجب /search؛ متشيلهوش."
+  },
+  {
+   "id": "3.9",
+   "stage": 3,
+   "title": "التصنيفات والأقسام منظمة",
+   "status": "fail",
+   "evidence": "مفيش تصنيفات مربوطة من المقالات",
+   "blocker": false,
+   "fix": "Blogger: استخدم Labels وحط ليها روابط ظاهرة."
+  },
+  {
+   "id": "3.10",
+   "stage": 3,
+   "title": "توجد صفحة 404 مناسبة",
+   "status": "pass",
+   "evidence": "404 status=404 · صفحة بهوية الموقع=True",
+   "blocker": false,
+   "fix": "Blogger: الإعدادات ← الأخطاء والتحويلات ← صفحة 404 مخصصة."
+  },
+  {
+   "id": "4.1",
+   "stage": 4,
+   "title": "كل صفحة لها Title فريد",
+   "status": "pass",
+   "evidence": "13 عنوان مميز من 13",
+   "blocker": false,
+   "fix": "Blogger: عدّل عنوان كل مقال؛ متسيبش عنوان القالب الافتراضي."
+  },
+  {
+   "id": "4.2",
+   "stage": 4,
+   "title": "كل صفحة مهمة لها Meta Description مناسب",
+   "status": "fail",
+   "evidence": "وصف ناقص/قصير على: ['https://englizy-kol-yom.blogspot.com/2026/12/a2-b1.html', 'https://englizy-kol-yom.blogspot.com/2026/12/blog-post_74.html', 'https://englizy-kol-yom.blogspot.com/2026/12/blog-post_850.html']",
+   "blocker": false,
+   "fix": "Blogger: الإعدادات ← ميتا الوسوم ← تفعيل وصف البحث، ووصف لكل مقال."
+  },
+  {
+   "id": "4.3",
+   "stage": 4,
+   "title": "يوجد H1 واضح",
+   "status": "pass",
+   "evidence": "صفحات مش فيها H1 واحد: لا شيء",
+   "blocker": false,
+   "fix": "Blogger: عنوان المقال H1، ومتشيلهوش من القالب."
+  },
+  {
+   "id": "4.4",
+   "stage": 4,
+   "title": "العناوين H2 وH3 منظمة",
+   "status": "fail",
+   "evidence": "H2/H3 لكل صفحة=[(17, 10), (19, 10), (18, 9), (18, 10), (0, 20), (0, 12), (16, 10), (16, 10), (16, 9), (17, 10), (13, 9), (17, 10)]",
+   "blocker": false,
+   "fix": "Blogger: استخدم H2 للأقسام وH3 للتفريعات."
+  },
+  {
+   "id": "4.5",
+   "stage": 4,
+   "title": "المحتوى أصلي ويقدم قيمة",
+   "status": "pass",
+   "evidence": "كلمات=[1254, 1463, 1401, 1428, 604, 562, 1420, 1413, 1429, 1440, 1425, 1535] · نصوص مكررة=0",
+   "blocker": false,
+   "fix": "Blogger: أعد كتابة أو استكمل المقال؛ مفيش لصق من مصدر."
+  },
+  {
+   "id": "4.6",
+   "stage": 4,
+   "title": "المحتوى يجيب عن نية البحث",
+   "status": "not measured",
+   "evidence": "نية البحث تحتاج مراجعة تحريرية؛ القياس الآلي مش دليل",
+   "blocker": false,
+   "fix": "Blogger: راجع المقال بعين السائل: إجابة مباشرة في أول فقرة."
+  },
+  {
+   "id": "4.7",
+   "stage": 4,
+   "title": "لا توجد صفحات فارغة",
+   "status": "pass",
+   "evidence": "صفحات تحت 300 كلمة=لا شيء",
+   "blocker": false,
+   "fix": "Blogger: احذف الصفحات الفارغة أو ادمجها."
+  },
+  {
+   "id": "4.8",
+   "stage": 4,
+   "title": "لا توجد مقالات منسوخة",
+   "status": "pass",
+   "evidence": "نصوص متطابقة بين الصفحات=0",
+   "blocker": false,
+   "fix": "Blogger: اكتب محتوى مختلف لكل مقال، حتى لو نفس الموضوع."
+  },
+  {
+   "id": "4.9",
+   "stage": 4,
+   "title": "الصور محسنة ولها Alt وصفي",
+   "status": "fail",
+   "evidence": "صور بـalt وصفي=22/55",
+   "blocker": false,
+   "fix": "Blogger: في محرر المقال، اضغط الصورة ← خصائص ← نص بديل وصفي."
+  },
+  {
+   "id": "4.10",
+   "stage": 4,
+   "title": "توجد روابط داخلية ذات صلة",
+   "status": "fail",
+   "evidence": "روابط داخلية لكل مقال=[9, 9, 9, 9, 1, 11, 9, 9, 9, 9, 9, 9]",
+   "blocker": false,
+   "fix": "Blogger: ضيف 3 روابط لمقالات مرتبطة في نفس الموضوع."
+  },
+  {
+   "id": "4.11",
+   "stage": 4,
+   "title": "معلومات الكاتب أو الجهة الناشرة",
+   "status": "pass",
+   "evidence": "اسم كاتب/جهة ناشرة في schema أو رابط عن الموقع",
+   "blocker": false,
+   "fix": "Blogger: أضف صفحة «من نحن» واربطها، واسم الكاتب في المقال."
+  },
+  {
+   "id": "4.12",
+   "stage": 4,
+   "title": "مصادر موثوقة للموضوعات",
+   "status": "pass",
+   "evidence": "روابط خارجية لكل مقال=[11, 11, 11, 11, 3, 1, 11, 11, 11, 11, 11, 11]",
+   "blocker": false,
+   "fix": "Blogger: ضيف مصدر واحد على الأقل لكل مقال، ورابط لصفحة المصدر."
+  },
+  {
+   "id": "5.1",
+   "stage": 5,
+   "title": "الموقع متوافق مع الهواتف",
+   "status": "pass",
+   "evidence": "viewport='width=device-width, initial-scale=1'",
+   "blocker": false,
+   "fix": "Blogger: القالب لازم يكون فيه وسم viewport؛ اختار قالب متجاوب."
+  },
+  {
+   "id": "5.2",
+   "stage": 5,
+   "title": "المحتوى الأساسي متاح على نسخة الهاتف",
+   "status": "pass",
+   "evidence": "موبايل status=200 كلمات=18373 مقابل 194",
+   "blocker": false,
+   "fix": "Blogger: شيل أي بلوك «مش متاح على الموبايل» أو عناصر مخفية بالكامل."
+  },
+  {
+   "id": "5.3",
+   "stage": 5,
+   "title": "الصفحات سهلة الاستخدام والتنقل",
+   "status": "pass",
+   "evidence": "روابط تنقل=6 · روابط داخلية=5",
+   "blocker": false,
+   "fix": "Blogger: فعّل قائمة تنقل أو صفحات في الهيدر."
+  },
+  {
+   "id": "5.4",
+   "stage": 5,
+   "title": "الصور مضغوطة",
+   "status": "fail",
+   "evidence": "أحجام=[314, 76, 56, 170, 100] كيلوبايت · أكبر من 250=1",
+   "blocker": false,
+   "fix": "Blogger: اضغط الصورة قبل الرفع (WebP أو JPEG بجودة 80)."
+  },
+  {
+   "id": "5.5",
+   "stage": 5,
+   "title": "لا توجد ملفات تعطل تحميل المحتوى",
+   "status": "pass",
+   "evidence": "سكربتات رأس=1 · ستايلات=3",
+   "blocker": false,
+   "fix": "Blogger: شيل الأدوات الزايدة من القالب، وخلي السكربتات defer."
+  },
+  {
+   "id": "5.6",
+   "stage": 5,
+   "title": "LCP لا يتجاوز 2.5 ثانية",
+   "status": "not measured",
+   "evidence": "PageSpeed Insights مش متاح في التشغيل ده — القياس محتاج مصدر بيانات حقيقي",
+   "blocker": false,
+   "fix": "Blogger: اضغط صورة الغلاف وامنع تحميل الخطوط الزايدة."
+  },
+  {
+   "id": "5.7",
+   "stage": 5,
+   "title": "INP لا يتجاوز 200 مللي ثانية",
+   "status": "not measured",
+   "evidence": "PageSpeed Insights مش متاح في التشغيل ده — القياس محتاج مصدر بيانات حقيقي",
+   "blocker": false,
+   "fix": "Blogger: قلل سكربتات الإعلانات في أول التحميل."
+  },
+  {
+   "id": "5.8",
+   "stage": 5,
+   "title": "CLS لا يتجاوز 0.1",
+   "status": "not measured",
+   "evidence": "PageSpeed Insights مش متاح في التشغيل ده — القياس محتاج مصدر بيانات حقيقي",
+   "blocker": false,
+   "fix": "Blogger: حدد أبعاد الصور والمساحات الثابتة للإعلانات."
+  },
+  {
+   "id": "5.9",
+   "stage": 5,
+   "title": "لا توجد إعلانات أو نوافذ تحجب المحتوى",
+   "status": "fail",
+   "evidence": "سكربتات إعلانات متداخلة=['monetag', 'interstitial']",
+   "blocker": false,
+   "fix": "Blogger: شيل صيغ الإعلانات التداخلية (vignette / anchor / popunder) من AdSense."
+  },
+  {
+   "id": "6.1",
+   "stage": 6,
+   "title": "صفحة من نحن موجودة عند الحاجة",
+   "status": "fail",
+   "evidence": "صفحة عن الموقع: موجودة (العنوان) بس مش مربوطة من الرئيسية — جوجل بيعتمد على الربط",
+   "blocker": false,
+   "fix": "Blogger: أنشئ صفحة /p/about.html واربطها في القائمة."
+  },
+  {
+   "id": "6.2",
+   "stage": 6,
+   "title": "صفحة اتصل بنا أو وسيلة تواصل",
+   "status": "fail",
+   "evidence": "صفحة تواصل: مش موجودة (لا بالرابط ولا بالعنوان)",
+   "blocker": false,
+   "fix": "Blogger: أنشئ صفحة /p/contact.html."
+  },
+  {
+   "id": "6.3",
+   "stage": 6,
+   "title": "سياسة الخصوصية موجودة عند الحاجة",
+   "status": "fail",
+   "evidence": "صفحة خصوصية: موجودة (العنوان) بس مش مربوطة من الرئيسية — جوجل بيعتمد على الربط",
+   "blocker": false,
+   "fix": "Blogger: أنشئ صفحة /p/privacy.html واربطها في الفوتر."
+  },
+  {
+   "id": "6.4",
+   "stage": 6,
+   "title": "الشروط وإخلاء المسؤولية",
+   "status": "fail",
+   "evidence": "صفحة شروط: مش موجودة (لا بالرابط ولا بالعنوان)",
+   "blocker": false,
+   "fix": "Blogger: أنشئ صفحة /p/terms.html."
+  },
+  {
+   "id": "6.5",
+   "stage": 6,
+   "title": "بيانات المؤسسة أو الكاتب واضحة",
+   "status": "pass",
+   "evidence": "بيانات كاتب/ناشر",
+   "blocker": false,
+   "fix": "Blogger: اسم الكاتب في المقال وصفحة من نحن."
+  },
+  {
+   "id": "6.6",
+   "stage": 6,
+   "title": "Schema مناسبة لنوع الصفحة",
+   "status": "pass",
+   "evidence": "أنواع schema=['BlogPosting', 'BreadcrumbList', 'ListItem', 'Organization', 'WebSite']",
+   "blocker": false,
+   "fix": "Blogger: ضيف JSON-LD نوعه BlogPosting في القالب."
+  },
+  {
+   "id": "6.7",
+   "stage": 6,
+   "title": "لا توجد بيانات منظمة مضللة",
+   "status": "pass",
+   "evidence": "تقييمات في schema=لا",
+   "blocker": false,
+   "fix": "Blogger: شيل أي AggregateRating مزود من قالب أو إضافة."
+  },
+  {
+   "id": "6.8",
+   "stage": 6,
+   "title": "المعلومات التجارية متسقة",
+   "status": "na",
+   "evidence": "محتوى تجاري=مفيش",
+   "blocker": false,
+   "fix": "Blogger: راجع أي سعر مكتوب في مقال وطابقه بمصدره."
+  }
+ ],
+ "pages": [
+  {
+   "url": "https://englizy-kol-yom.blogspot.com/2026/12/a2-b1.html",
+   "type": "article",
+   "type_label": "مقال",
+   "sitemap": "include_if_pass",
+   "status": 200,
+   "type_why": "قاعدة URL لبلوجر: ^/\\d{4}/\\d{2}/[^/]+\\.html$",
+   "eligible": false,
+   "declared_type": null,
+   "unclassified": false,
+   "type_source": "url_rule",
+   "type_conflict": null,
+   "passed_oq": 11,
+   "passed_oq_any": 12,
+   "body_words": 1100,
+   "excluded_words": {
+    "lists": 57,
+    "tables": 0,
+    "captions": 11,
+    "headings": 52,
+    "cta": 0,
+    "sources": 35,
+    "other": 217,
+    "total": 372
+   },
+   "words": 1254,
+   "words_independent": 1433,
+   "count_mismatch": true,
+   "title": "خطة ٩٠ يوم من A2 لـB1 — بالساعات مش بالحماس | عالم واحد",
+   "reasons": [
+    {
+     "id": "oq.1",
+     "title": "1200 كلمة على الأقل",
+     "status": "fail",
+     "evidence": "كلمات المتن التحريري=1100 (الحد 1200) · مستثنى: قوايم 57، كابشن 11، عناوين 52، بعد عنوان المصادر 35، أخرى 217 (إجمالي 372)"
+    }
+   ],
+   "warnings": [],
+   "oq": {
+    "oq.1": {
+     "pass": false,
+     "measured": true,
+     "status": "fail",
+     "evidence": "كلمات المتن التحريري=1100 (الحد 1200) · مستثنى: قوايم 57، كابشن 11، عناوين 52، بعد عنوان المصادر 35، أخرى 217 (إجمالي 372)"
+    },
+    "oq.2": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "مؤسسات=6 ['cambridgeenglish.org', 'coe.int', 'englishclub.com', 'oxfordlearnersdictionaries.com', 'wikimedia.org', 'wikipedia.org']"
+    },
+    "oq.3": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "غير ويكيميديا=4 ['cambridgeenglish.org', 'coe.int', 'englishclub.com', 'oxfordlearnersdictionaries.com']"
+    },
+    "oq.4": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "روابط داخلية=9 · رابط الرئيسية=True"
+    },
+    "oq.5": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "جملة × أو ÷ بناتج=True"
+    },
+    "oq.5b": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "جملة بأي عملية بناتج=True"
+    },
+    "oq.6": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "روابط ميتة (داخلي+خارجي)=لا"
+    },
+    "oq.7": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "روابط داخلة=15"
+    },
+    "oq.8": {
+     "pass": true,
+     "evidence": "نفس العنوان على 1 موقع من 29 موقع متقاس"
+    },
+    "oq.9": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "canonical=https://englizy-kol-yom.blogspot.com/2026/12/a2-b1.html"
+    },
+    "oq.10": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "lang=ar dir=rtl"
+    },
+    "oq.11": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "مصادر مميزة=11 · نطاقات فوق السقف 3=صفر"
+    },
+    "oq.12": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "شكل واحد بـalt وصفي=True · صور=5 (المعلومة والترخيص مراجعة بشرية)"
+    }
+   },
+   "calc_review": [
+    {
+     "sentence": "وبالرقم، 30 دقيقة × 90 يوم = 45 ساعة",
+     "numbers": [
+      "30",
+      "90",
+      "45"
+     ],
+     "units": [
+      "دقيقة",
+      "ساعة",
+      "يوم"
+     ],
+     "sign": "=",
+     "ops": [
+      "×"
+     ]
+    },
+    {
+     "sentence": "خطة 90 يوم بساعة في اليوم = 90 ساعة، يعني أقل من نص الطريق لمستوى واحد (90 ÷ 200 = 45%)",
+     "numbers": [
+      "90",
+      "90",
+      "90",
+      "200",
+      "45"
+     ],
+     "units": [
+      "%",
+      "ساعة",
+      "يوم"
+     ],
+     "sign": "=",
+     "ops": [
+      "÷"
+     ]
+    },
+    {
+     "sentence": "لو الخطة 90 يوم وبتذاكر 5 أيام في الأسبوع، فـ 90 ÷ 7 = 12.8 أسبوع، و12.8 × 5 = 64 يوم دراسة فعلي، ده حسابي أنا على الأرقام دي",
+     "numbers": [
+      "90",
+      "5",
+      "90",
+      "7",
+      "12.8",
+      "12.8",
+      "5",
+      "64"
+     ],
+     "units": [
+      "أيام",
+      "يوم"
+     ],
+     "sign": "=",
+     "ops": [
+      "×",
+      "÷"
+     ]
+    },
+    {
+     "sentence": "card-tag[data-label]');for(var i=0;i<tags",
+     "numbers": [
+      "0"
+     ],
+     "units": [],
+     "sign": "=",
+     "ops": []
+    },
+    {
+     "sentence": "forEach(function(lab){var u='/feeds/posts/summary/-/'+encodeURIComponent(lab)+'?alt=json&max-results=6';fetch(u)",
+     "numbers": [
+      "6"
+     ],
+     "units": [],
+     "sign": "=",
+     "ops": [
+      "+"
+     ]
+    }
+   ],
+   "checks": {
+    "oq.1": false,
+    "oq.2": true,
+    "oq.3": true,
+    "oq.4": true,
+    "oq.5": true,
+    "oq.5b": true,
+    "oq.6": true,
+    "oq.7": true,
+    "oq.8": true,
+    "oq.9": true,
+    "oq.10": true,
+    "oq.11": true,
+    "oq.12": true
+   },
+   "core": [
+    "oq.1",
+    "oq.2",
+    "oq.3",
+    "oq.4",
+    "oq.5",
+    "oq.6",
+    "oq.7",
+    "oq.8",
+    "oq.9",
+    "oq.10",
+    "oq.11",
+    "oq.12"
+   ]
+  },
+  {
+   "url": "https://englizy-kol-yom.blogspot.com/2026/12/blog-post_74.html",
+   "type": "article",
+   "type_label": "مقال",
+   "sitemap": "include_if_pass",
+   "status": 200,
+   "type_why": "قاعدة URL لبلوجر: ^/\\d{4}/\\d{2}/[^/]+\\.html$",
+   "eligible": false,
+   "declared_type": null,
+   "unclassified": false,
+   "type_source": "url_rule",
+   "type_conflict": null,
+   "passed_oq": 10,
+   "passed_oq_any": 11,
+   "body_words": 1147,
+   "excluded_words": {
+    "lists": 65,
+    "tables": 0,
+    "captions": 18,
+    "headings": 65,
+    "cta": 0,
+    "sources": 67,
+    "other": 217,
+    "total": 432
+   },
+   "words": 1463,
+   "words_independent": 1508,
+   "count_mismatch": true,
+   "title": "أخطاء المصريين الشائعة في النطق — وإزاي تتصلح | عالم واحد",
+   "reasons": [
+    {
+     "id": "oq.1",
+     "title": "1200 كلمة على الأقل",
+     "status": "fail",
+     "evidence": "كلمات المتن التحريري=1147 (الحد 1200) · مستثنى: قوايم 65، كابشن 18، عناوين 65، بعد عنوان المصادر 67، أخرى 217 (إجمالي 432)"
+    },
+    {
+     "id": "oq.6",
+     "title": "صفر روابط داخلية مكسورة",
+     "status": "fail",
+     "evidence": "روابط ميتة (داخلي+خارجي)=فيه"
+    }
+   ],
+   "warnings": [],
+   "oq": {
+    "oq.1": {
+     "pass": false,
+     "measured": true,
+     "status": "fail",
+     "evidence": "كلمات المتن التحريري=1147 (الحد 1200) · مستثنى: قوايم 65، كابشن 18، عناوين 65، بعد عنوان المصادر 67، أخرى 217 (إجمالي 432)"
+    },
+    "oq.2": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "مؤسسات=6 ['cambridge.org', 'englishclub.com', 'oxfordlearnersdictionaries.com', 'stonybrook.edu', 'wikimedia.org', 'wikipedia.org']"
+    },
+    "oq.3": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "غير ويكيميديا=4 ['cambridge.org', 'englishclub.com', 'oxfordlearnersdictionaries.com', 'stonybrook.edu']"
+    },
+    "oq.4": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "روابط داخلية=9 · رابط الرئيسية=True"
+    },
+    "oq.5": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "جملة × أو ÷ بناتج=True"
+    },
+    "oq.5b": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "جملة بأي عملية بناتج=True"
+    },
+    "oq.6": {
+     "pass": false,
+     "measured": true,
+     "status": "fail",
+     "evidence": "روابط ميتة (داخلي+خارجي)=فيه"
+    },
+    "oq.7": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "روابط داخلة=10"
+    },
+    "oq.8": {
+     "pass": true,
+     "evidence": "نفس العنوان على 1 موقع من 29 موقع متقاس"
+    },
+    "oq.9": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "canonical=https://englizy-kol-yom.blogspot.com/2026/12/blog-post_74.html"
+    },
+    "oq.10": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "lang=ar dir=rtl"
+    },
+    "oq.11": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "مصادر مميزة=11 · نطاقات فوق السقف 3=صفر"
+    },
+    "oq.12": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "شكل واحد بـalt وصفي=True · صور=5 (المعلومة والترخيص مراجعة بشرية)"
+    }
+   },
+   "calc_review": [
+    {
+     "sentence": "لو عندك 20 خطأ شائع في النطق وبتصلح 2 في الأسبوع: 20 ÷ 2 = 10 أسابيع، ده حسابي أنا لجدول التصحيح",
+     "numbers": [
+      "20",
+      "2",
+      "20",
+      "2",
+      "10"
+     ],
+     "units": [],
+     "sign": "=",
+     "ops": [
+      "÷"
+     ]
+    },
+    {
+     "sentence": "لو صلحت خطأين من عشرين خطأ شائع، النسبة 2 ÷ 20 = 10٪، وده حسابي أنا لتقدير نسبة التقدم في كل جولة تدريب",
+     "numbers": [
+      "2",
+      "20",
+      "10"
+     ],
+     "units": [],
+     "sign": "=",
+     "ops": [
+      "÷"
+     ]
+    },
+    {
+     "sentence": "ولو الكسر ظهر في كل 10 كلمات: 9,032 ÷ 10 ≈ 903 حالات في نفس النص — يعني المشكلة مش كلمة صعبة هنا وهناك، هي نمط متكرر بيتصلح بال",
+     "numbers": [
+      "10",
+      "9,032",
+      "10",
+      "903"
+     ],
+     "units": [],
+     "sign": "≈",
+     "ops": [
+      "÷"
+     ]
+    },
+    {
+     "sentence": "card-tag[data-label]');for(var i=0;i<tags",
+     "numbers": [
+      "0"
+     ],
+     "units": [],
+     "sign": "=",
+     "ops": []
+    },
+    {
+     "sentence": "forEach(function(lab){var u='/feeds/posts/summary/-/'+encodeURIComponent(lab)+'?alt=json&max-results=6';fetch(u)",
+     "numbers": [
+      "6"
+     ],
+     "units": [],
+     "sign": "=",
+     "ops": [
+      "+"
+     ]
+    }
+   ],
+   "checks": {
+    "oq.1": false,
+    "oq.2": true,
+    "oq.3": true,
+    "oq.4": true,
+    "oq.5": true,
+    "oq.5b": true,
+    "oq.6": false,
+    "oq.7": true,
+    "oq.8": true,
+    "oq.9": true,
+    "oq.10": true,
+    "oq.11": true,
+    "oq.12": true
+   },
+   "core": [
+    "oq.1",
+    "oq.2",
+    "oq.3",
+    "oq.4",
+    "oq.5",
+    "oq.6",
+    "oq.7",
+    "oq.8",
+    "oq.9",
+    "oq.10",
+    "oq.11",
+    "oq.12"
+   ]
+  },
+  {
+   "url": "https://englizy-kol-yom.blogspot.com/2026/12/blog-post_850.html",
+   "type": "article",
+   "type_label": "مقال",
+   "sitemap": "include_if_pass",
+   "status": 200,
+   "type_why": "قاعدة URL لبلوجر: ^/\\d{4}/\\d{2}/[^/]+\\.html$",
+   "eligible": false,
+   "declared_type": null,
+   "unclassified": false,
+   "type_source": "url_rule",
+   "type_conflict": null,
+   "passed_oq": 11,
+   "passed_oq_any": 12,
+   "body_words": 1144,
+   "excluded_words": {
+    "lists": 67,
+    "tables": 0,
+    "captions": 24,
+    "headings": 59,
+    "cta": 0,
+    "sources": 43,
+    "other": 217,
+    "total": 410
+   },
+   "words": 1401,
+   "words_independent": 1461,
+   "count_mismatch": true,
+   "title": "إزاي تكتب إيميل شغل بالإنجليزي في ٦ جمل | عالم واحد",
+   "reasons": [
+    {
+     "id": "oq.1",
+     "title": "1200 كلمة على الأقل",
+     "status": "fail",
+     "evidence": "كلمات المتن التحريري=1144 (الحد 1200) · مستثنى: قوايم 67، كابشن 24، عناوين 59، بعد عنوان المصادر 43، أخرى 217 (إجمالي 410)"
+    }
+   ],
+   "warnings": [],
+   "oq": {
+    "oq.1": {
+     "pass": false,
+     "measured": true,
+     "status": "fail",
+     "evidence": "كلمات المتن التحريري=1144 (الحد 1200) · مستثنى: قوايم 67، كابشن 24، عناوين 59، بعد عنوان المصادر 43، أخرى 217 (إجمالي 410)"
+    },
+    "oq.2": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "مؤسسات=6 ['cambridge.org', 'englishclub.com', 'oxfordlearnersdictionaries.com', 'purdue.edu', 'wikimedia.org', 'wikipedia.org']"
+    },
+    "oq.3": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "غير ويكيميديا=4 ['cambridge.org', 'englishclub.com', 'oxfordlearnersdictionaries.com', 'purdue.edu']"
+    },
+    "oq.4": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "روابط داخلية=9 · رابط الرئيسية=True"
+    },
+    "oq.5": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "جملة × أو ÷ بناتج=True"
+    },
+    "oq.5b": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "جملة بأي عملية بناتج=True"
+    },
+    "oq.6": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "روابط ميتة (داخلي+خارجي)=لا"
+    },
+    "oq.7": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "روابط داخلة=10"
+    },
+    "oq.8": {
+     "pass": true,
+     "evidence": "نفس العنوان على 1 موقع من 29 موقع متقاس"
+    },
+    "oq.9": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "canonical=https://englizy-kol-yom.blogspot.com/2026/12/blog-post_850.html"
+    },
+    "oq.10": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "lang=ar dir=rtl"
+    },
+    "oq.11": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "مصادر مميزة=11 · نطاقات فوق السقف 3=صفر"
+    },
+    "oq.12": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "شكل واحد بـalt وصفي=True · صور=4 (المعلومة والترخيص مراجعة بشرية)"
+    }
+   },
+   "calc_review": [
+    {
+     "sentence": "لو الإيميل 6 جمل ومتوسط الجملة 12 كلمة: 6 × 12 = 72 كلمة، وده حسابي أنا لطول الإيميل المناسب",
+     "numbers": [
+      "6",
+      "12",
+      "6",
+      "12",
+      "72"
+     ],
+     "units": [
+      "جم",
+      "مل"
+     ],
+     "sign": "=",
+     "ops": [
+      "×"
+     ]
+    },
+    {
+     "sentence": "card-tag[data-label]');for(var i=0;i<tags",
+     "numbers": [
+      "0"
+     ],
+     "units": [],
+     "sign": "=",
+     "ops": []
+    },
+    {
+     "sentence": "forEach(function(lab){var u='/feeds/posts/summary/-/'+encodeURIComponent(lab)+'?alt=json&max-results=6';fetch(u)",
+     "numbers": [
+      "6"
+     ],
+     "units": [],
+     "sign": "=",
+     "ops": [
+      "+"
+     ]
+    }
+   ],
+   "checks": {
+    "oq.1": false,
+    "oq.2": true,
+    "oq.3": true,
+    "oq.4": true,
+    "oq.5": true,
+    "oq.5b": true,
+    "oq.6": true,
+    "oq.7": true,
+    "oq.8": true,
+    "oq.9": true,
+    "oq.10": true,
+    "oq.11": true,
+    "oq.12": true
+   },
+   "core": [
+    "oq.1",
+    "oq.2",
+    "oq.3",
+    "oq.4",
+    "oq.5",
+    "oq.6",
+    "oq.7",
+    "oq.8",
+    "oq.9",
+    "oq.10",
+    "oq.11",
+    "oq.12"
+   ]
+  },
+  {
+   "url": "https://englizy-kol-yom.blogspot.com/2026/12/will-going-to.html",
+   "type": "article",
+   "type_label": "مقال",
+   "sitemap": "include_if_pass",
+   "status": 200,
+   "type_why": "قاعدة URL لبلوجر: ^/\\d{4}/\\d{2}/[^/]+\\.html$",
+   "eligible": false,
+   "declared_type": null,
+   "unclassified": false,
+   "type_source": "url_rule",
+   "type_conflict": null,
+   "passed_oq": 11,
+   "passed_oq_any": 12,
+   "body_words": 1166,
+   "excluded_words": {
+    "lists": 56,
+    "tables": 0,
+    "captions": 13,
+    "headings": 56,
+    "cta": 0,
+    "sources": 76,
+    "other": 217,
+    "total": 418
+   },
+   "words": 1428,
+   "words_independent": 1505,
+   "count_mismatch": true,
+   "title": "الأزمنة المستقبلية التلاتة: will و going to والمضارع المستمر | عالم واحد",
+   "reasons": [
+    {
+     "id": "oq.1",
+     "title": "1200 كلمة على الأقل",
+     "status": "fail",
+     "evidence": "كلمات المتن التحريري=1166 (الحد 1200) · مستثنى: قوايم 56، كابشن 13، عناوين 56، بعد عنوان المصادر 76، أخرى 217 (إجمالي 418)"
+    }
+   ],
+   "warnings": [],
+   "oq": {
+    "oq.1": {
+     "pass": false,
+     "measured": true,
+     "status": "fail",
+     "evidence": "كلمات المتن التحريري=1166 (الحد 1200) · مستثنى: قوايم 56، كابشن 13، عناوين 56، بعد عنوان المصادر 76، أخرى 217 (إجمالي 418)"
+    },
+    "oq.2": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "مؤسسات=6 ['britishcouncil.org', 'cambridge.org', 'englishclub.com', 'oxfordlearnersdictionaries.com', 'wikimedia.org', 'wikipedia.org']"
+    },
+    "oq.3": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "غير ويكيميديا=4 ['britishcouncil.org', 'cambridge.org', 'englishclub.com', 'oxfordlearnersdictionaries.com']"
+    },
+    "oq.4": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "روابط داخلية=9 · رابط الرئيسية=True"
+    },
+    "oq.5": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "جملة × أو ÷ بناتج=True"
+    },
+    "oq.5b": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "جملة بأي عملية بناتج=True"
+    },
+    "oq.6": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "روابط ميتة (داخلي+خارجي)=لا"
+    },
+    "oq.7": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "روابط داخلة=8"
+    },
+    "oq.8": {
+     "pass": true,
+     "evidence": "نفس العنوان على 1 موقع من 29 موقع متقاس"
+    },
+    "oq.9": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "canonical=https://englizy-kol-yom.blogspot.com/2026/12/will-going-to.html"
+    },
+    "oq.10": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "lang=ar dir=rtl"
+    },
+    "oq.11": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "مصادر مميزة=11 · نطاقات فوق السقف 3=صفر"
+    },
+    "oq.12": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "شكل واحد بـalt وصفي=True · صور=5 (المعلومة والترخيص مراجعة بشرية)"
+    }
+   },
+   "calc_review": [
+    {
+     "sentence": "لو فيه 3 صيغ للمستقبل وكل صيغة ليها استخدامين أساسيين: 3 × 2 = 6 حالات، ده حسابي أنا لعدد القرارات اللي بتاخدها قبل ما تختار الصيغة",
+     "numbers": [
+      "3",
+      "3",
+      "2",
+      "6"
+     ],
+     "units": [],
+     "sign": "=",
+     "ops": [
+      "×"
+     ]
+    },
+    {
+     "sentence": "لو استخدمت will في 8 جمل من 10، النسبة 8 ÷ 10 = 80٪، وده حسابي أنا لتقدير أي صيغة بتستخدمها أكتر في كلامك",
+     "numbers": [
+      "8",
+      "10",
+      "8",
+      "10",
+      "80"
+     ],
+     "units": [
+      "جم",
+      "مل"
+     ],
+     "sign": "=",
+     "ops": [
+      "÷"
+     ]
+    },
+    {
+     "sentence": "card-tag[data-label]');for(var i=0;i<tags",
+     "numbers": [
+      "0"
+     ],
+     "units": [],
+     "sign": "=",
+     "ops": []
+    },
+    {
+     "sentence": "forEach(function(lab){var u='/feeds/posts/summary/-/'+encodeURIComponent(lab)+'?alt=json&max-results=6';fetch(u)",
+     "numbers": [
+      "6"
+     ],
+     "units": [],
+     "sign": "=",
+     "ops": [
+      "+"
+     ]
+    }
+   ],
+   "checks": {
+    "oq.1": false,
+    "oq.2": true,
+    "oq.3": true,
+    "oq.4": true,
+    "oq.5": true,
+    "oq.5b": true,
+    "oq.6": true,
+    "oq.7": true,
+    "oq.8": true,
+    "oq.9": true,
+    "oq.10": true,
+    "oq.11": true,
+    "oq.12": true
+   },
+   "core": [
+    "oq.1",
+    "oq.2",
+    "oq.3",
+    "oq.4",
+    "oq.5",
+    "oq.6",
+    "oq.7",
+    "oq.8",
+    "oq.9",
+    "oq.10",
+    "oq.11",
+    "oq.12"
+   ]
+  },
+  {
+   "url": "https://englizy-kol-yom.blogspot.com/p/blog-page_13.html",
+   "type": "hub",
+   "type_label": "جذر قسم",
+   "sitemap": "include_if_pass",
+   "status": 200,
+   "type_why": "قاعدة URL لبلوجر: ^/p/[^/]+\\.html$",
+   "eligible": true,
+   "declared_type": null,
+   "unclassified": false,
+   "type_source": "url_rule",
+   "type_conflict": null,
+   "passed_oq": 8,
+   "passed_oq_any": 8,
+   "body_words": 349,
+   "excluded_words": {
+    "lists": 0,
+    "tables": 0,
+    "captions": 0,
+    "headings": 14,
+    "cta": 0,
+    "sources": 0,
+    "other": 217,
+    "total": 231
+   },
+   "words": 604,
+   "words_independent": 374,
+   "count_mismatch": true,
+   "title": "سياسة الخصوصية | عالم واحد",
+   "reasons": [],
+   "warnings": [
+    {
+     "id": "pt.desc",
+     "title": "pt.desc",
+     "status": "not measured",
+     "evidence": "غير مقيس: بلوجر مبيوفّرش وصف بحث لصفحات /p/، لا في المحرر ولا في API v3 (searchDescription بيرجع null)، وبيولّد الوصف تلقائيًا من المحتوى. بند مستحيل تقنيًا فمش بيتحسب فشل."
+    },
+    {
+     "id": "pt.cat_quality",
+     "title": "pt.cat_quality",
+     "status": "not measured",
+     "evidence": "غير مقيس: محتاج مراجعة بشرية"
+    }
+   ],
+   "oq": {
+    "pt.status": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "نعم"
+    },
+    "pt.canonical": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "نعم"
+    },
+    "pt.title": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "نعم"
+    },
+    "pt.desc": {
+     "pass": null,
+     "measured": false,
+     "status": "not_measured",
+     "evidence": "غير مقيس: بلوجر مبيوفّرش وصف بحث لصفحات /p/، لا في المحرر ولا في API v3 (searchDescription بيرجع null)، وبيولّد الوصف تلقائيًا من المحتوى. بند مستحيل تقنيًا فمش بيتحسب فشل."
+    },
+    "pt.hreflang": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "نعم"
+    },
+    "pt.cat_intro": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "نعم"
+    },
+    "pt.cat_items_described": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "نعم"
+    },
+    "pt.cat_quality": {
+     "pass": null,
+     "measured": false,
+     "status": "not_measured",
+     "evidence": "غير مقيس: محتاج مراجعة بشرية"
+    },
+    "oq.6": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "نعم"
+    },
+    "oq.12": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "نعم"
+    },
+    "oq.8": {
+     "pass": false,
+     "evidence": "نفس العنوان على 4 موقع من 29 موقع متقاس"
+    }
+   },
+   "calc_review": [
+    {
+     "sentence": "card-tag[data-label]');for(var i=0;i<tags",
+     "numbers": [
+      "0"
+     ],
+     "units": [],
+     "sign": "=",
+     "ops": []
+    },
+    {
+     "sentence": "forEach(function(lab){var u='/feeds/posts/summary/-/'+encodeURIComponent(lab)+'?alt=json&max-results=6';fetch(u)",
+     "numbers": [
+      "6"
+     ],
+     "units": [],
+     "sign": "=",
+     "ops": [
+      "+"
+     ]
+    }
+   ],
+   "checks": {
+    "pt.status": true,
+    "pt.canonical": true,
+    "pt.title": true,
+    "pt.desc": null,
+    "pt.hreflang": true,
+    "pt.cat_intro": true,
+    "pt.cat_items_described": true,
+    "pt.cat_quality": null,
+    "oq.6": true,
+    "oq.12": true,
+    "oq.8": false
+   },
+   "core": [
+    "pt.status",
+    "pt.canonical",
+    "pt.title",
+    "pt.desc",
+    "pt.hreflang",
+    "pt.cat_intro",
+    "pt.cat_items_described",
+    "pt.cat_quality",
+    "oq.6",
+    "oq.12"
+   ]
+  },
+  {
+   "url": "https://englizy-kol-yom.blogspot.com/p/blog-page.html",
+   "type": "hub",
+   "type_label": "جذر قسم",
+   "sitemap": "include_if_pass",
+   "status": 200,
+   "type_why": "قاعدة URL لبلوجر: ^/p/[^/]+\\.html$",
+   "eligible": true,
+   "declared_type": null,
+   "unclassified": false,
+   "type_source": "url_rule",
+   "type_conflict": null,
+   "passed_oq": 8,
+   "passed_oq_any": 8,
+   "body_words": 238,
+   "excluded_words": {
+    "lists": 84,
+    "tables": 0,
+    "captions": 0,
+    "headings": 4,
+    "cta": 0,
+    "sources": 0,
+    "other": 217,
+    "total": 305
+   },
+   "words": 562,
+   "words_independent": 345,
+   "count_mismatch": true,
+   "title": "من نحن | عالم واحد",
+   "reasons": [],
+   "warnings": [
+    {
+     "id": "pt.desc",
+     "title": "pt.desc",
+     "status": "not measured",
+     "evidence": "غير مقيس: بلوجر مبيوفّرش وصف بحث لصفحات /p/، لا في المحرر ولا في API v3 (searchDescription بيرجع null)، وبيولّد الوصف تلقائيًا من المحتوى. بند مستحيل تقنيًا فمش بيتحسب فشل."
+    },
+    {
+     "id": "pt.cat_quality",
+     "title": "pt.cat_quality",
+     "status": "not measured",
+     "evidence": "غير مقيس: محتاج مراجعة بشرية"
+    }
+   ],
+   "oq": {
+    "pt.status": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "نعم"
+    },
+    "pt.canonical": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "نعم"
+    },
+    "pt.title": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "نعم"
+    },
+    "pt.desc": {
+     "pass": null,
+     "measured": false,
+     "status": "not_measured",
+     "evidence": "غير مقيس: بلوجر مبيوفّرش وصف بحث لصفحات /p/، لا في المحرر ولا في API v3 (searchDescription بيرجع null)، وبيولّد الوصف تلقائيًا من المحتوى. بند مستحيل تقنيًا فمش بيتحسب فشل."
+    },
+    "pt.hreflang": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "نعم"
+    },
+    "pt.cat_intro": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "نعم"
+    },
+    "pt.cat_items_described": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "نعم"
+    },
+    "pt.cat_quality": {
+     "pass": null,
+     "measured": false,
+     "status": "not_measured",
+     "evidence": "غير مقيس: محتاج مراجعة بشرية"
+    },
+    "oq.6": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "نعم"
+    },
+    "oq.12": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "نعم"
+    },
+    "oq.8": {
+     "pass": false,
+     "evidence": "نفس العنوان على 5 موقع من 29 موقع متقاس"
+    }
+   },
+   "calc_review": [
+    {
+     "sentence": "card-tag[data-label]');for(var i=0;i<tags",
+     "numbers": [
+      "0"
+     ],
+     "units": [],
+     "sign": "=",
+     "ops": []
+    },
+    {
+     "sentence": "forEach(function(lab){var u='/feeds/posts/summary/-/'+encodeURIComponent(lab)+'?alt=json&max-results=6';fetch(u)",
+     "numbers": [
+      "6"
+     ],
+     "units": [],
+     "sign": "=",
+     "ops": [
+      "+"
+     ]
+    }
+   ],
+   "checks": {
+    "pt.status": true,
+    "pt.canonical": true,
+    "pt.title": true,
+    "pt.desc": null,
+    "pt.hreflang": true,
+    "pt.cat_intro": true,
+    "pt.cat_items_described": true,
+    "pt.cat_quality": null,
+    "oq.6": true,
+    "oq.12": true,
+    "oq.8": false
+   },
+   "core": [
+    "pt.status",
+    "pt.canonical",
+    "pt.title",
+    "pt.desc",
+    "pt.hreflang",
+    "pt.cat_intro",
+    "pt.cat_items_described",
+    "pt.cat_quality",
+    "oq.6",
+    "oq.12"
+   ]
+  },
+  {
+   "url": "https://englizy-kol-yom.blogspot.com/2026/12/blog-post.html",
+   "type": "article",
+   "type_label": "مقال",
+   "sitemap": "include_if_pass",
+   "status": 200,
+   "type_why": "قاعدة URL لبلوجر: ^/\\d{4}/\\d{2}/[^/]+\\.html$",
+   "eligible": false,
+   "declared_type": null,
+   "unclassified": false,
+   "type_source": "url_rule",
+   "type_conflict": null,
+   "passed_oq": 11,
+   "passed_oq_any": 12,
+   "body_words": 1191,
+   "excluded_words": {
+    "lists": 64,
+    "tables": 0,
+    "captions": 13,
+    "headings": 52,
+    "cta": 0,
+    "sources": 46,
+    "other": 217,
+    "total": 392
+   },
+   "words": 1420,
+   "words_independent": 1465,
+   "count_mismatch": true,
+   "title": "ليه بتفهم الإنجليزي ومش بتتكلمه؟ فرق الإدراك والإنتاج | عالم واحد",
+   "reasons": [
+    {
+     "id": "oq.1",
+     "title": "1200 كلمة على الأقل",
+     "status": "fail",
+     "evidence": "كلمات المتن التحريري=1191 (الحد 1200) · مستثنى: قوايم 64، كابشن 13، عناوين 52، بعد عنوان المصادر 46، أخرى 217 (إجمالي 392)"
+    }
+   ],
+   "warnings": [],
+   "oq": {
+    "oq.1": {
+     "pass": false,
+     "measured": true,
+     "status": "fail",
+     "evidence": "كلمات المتن التحريري=1191 (الحد 1200) · مستثنى: قوايم 64، كابشن 13، عناوين 52، بعد عنوان المصادر 46، أخرى 217 (إجمالي 392)"
+    },
+    "oq.2": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "مؤسسات=6 ['cambridgeenglish.org', 'englishclub.com', 'gatech.edu', 'oxfordlearnersdictionaries.com', 'wikimedia.org', 'wikipedia.org']"
+    },
+    "oq.3": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "غير ويكيميديا=4 ['cambridgeenglish.org', 'englishclub.com', 'gatech.edu', 'oxfordlearnersdictionaries.com']"
+    },
+    "oq.4": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "روابط داخلية=9 · رابط الرئيسية=True"
+    },
+    "oq.5": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "جملة × أو ÷ بناتج=True"
+    },
+    "oq.5b": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "جملة بأي عملية بناتج=True"
+    },
+    "oq.6": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "روابط ميتة (داخلي+خارجي)=لا"
+    },
+    "oq.7": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "روابط داخلة=4"
+    },
+    "oq.8": {
+     "pass": true,
+     "evidence": "نفس العنوان على 1 موقع من 29 موقع متقاس"
+    },
+    "oq.9": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "canonical=https://englizy-kol-yom.blogspot.com/2026/12/blog-post.html"
+    },
+    "oq.10": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "lang=ar dir=rtl"
+    },
+    "oq.11": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "مصادر مميزة=11 · نطاقات فوق السقف 3=صفر"
+    },
+    "oq.12": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "شكل واحد بـalt وصفي=True · صور=5 (المعلومة والترخيص مراجعة بشرية)"
+    }
+   },
+   "calc_review": [
+    {
+     "sentence": "لو بتفهم 90٪ من الحوار وبتشارك في 30٪ منه، فـ 30 ÷ 90 = 0.33، يعني بتستخدم تلت اللي بتفهمه، ده حسابي أنا للفجوة بين الفهم والكلام",
+     "numbers": [
+      "90",
+      "30",
+      "30",
+      "90",
+      "0.33"
+     ],
+     "units": [],
+     "sign": "=",
+     "ops": [
+      "÷"
+     ]
+    },
+    {
+     "sentence": "ولو رفعت نسبة المشاركة من 30٪ لـ50٪ بنفس مستوى الفهم، النسبة تبقى 50 ÷ 90 = 0.56، يعني الفجوة بتقفل بالكلام مش بالمذاكرة الإضافية",
+     "numbers": [
+      "30",
+      "50",
+      "50",
+      "90",
+      "0.56"
+     ],
+     "units": [],
+     "sign": "=",
+     "ops": [
+      "÷"
+     ]
+    },
+    {
+     "sentence": "card-tag[data-label]');for(var i=0;i<tags",
+     "numbers": [
+      "0"
+     ],
+     "units": [],
+     "sign": "=",
+     "ops": []
+    },
+    {
+     "sentence": "forEach(function(lab){var u='/feeds/posts/summary/-/'+encodeURIComponent(lab)+'?alt=json&max-results=6';fetch(u)",
+     "numbers": [
+      "6"
+     ],
+     "units": [],
+     "sign": "=",
+     "ops": [
+      "+"
+     ]
+    }
+   ],
+   "checks": {
+    "oq.1": false,
+    "oq.2": true,
+    "oq.3": true,
+    "oq.4": true,
+    "oq.5": true,
+    "oq.5b": true,
+    "oq.6": true,
+    "oq.7": true,
+    "oq.8": true,
+    "oq.9": true,
+    "oq.10": true,
+    "oq.11": true,
+    "oq.12": true
+   },
+   "core": [
+    "oq.1",
+    "oq.2",
+    "oq.3",
+    "oq.4",
+    "oq.5",
+    "oq.6",
+    "oq.7",
+    "oq.8",
+    "oq.9",
+    "oq.10",
+    "oq.11",
+    "oq.12"
+   ]
+  },
+  {
+   "url": "https://englizy-kol-yom.blogspot.com/2026/12/blog-post_516.html",
+   "type": "article",
+   "type_label": "مقال",
+   "sitemap": "include_if_pass",
+   "status": 200,
+   "type_why": "قاعدة URL لبلوجر: ^/\\d{4}/\\d{2}/[^/]+\\.html$",
+   "eligible": false,
+   "declared_type": null,
+   "unclassified": false,
+   "type_source": "url_rule",
+   "type_conflict": null,
+   "passed_oq": 11,
+   "passed_oq_any": 12,
+   "body_words": 1147,
+   "excluded_words": {
+    "lists": 77,
+    "tables": 0,
+    "captions": 13,
+    "headings": 55,
+    "cta": 0,
+    "sources": 58,
+    "other": 217,
+    "total": 420
+   },
+   "words": 1413,
+   "words_independent": 1473,
+   "count_mismatch": true,
+   "title": "إزاي تفكر بالإنجليزي بدل ما تترجم في دماغك | عالم واحد",
+   "reasons": [
+    {
+     "id": "oq.1",
+     "title": "1200 كلمة على الأقل",
+     "status": "fail",
+     "evidence": "كلمات المتن التحريري=1147 (الحد 1200) · مستثنى: قوايم 77، كابشن 13، عناوين 55، بعد عنوان المصادر 58، أخرى 217 (إجمالي 420)"
+    }
+   ],
+   "warnings": [],
+   "oq": {
+    "oq.1": {
+     "pass": false,
+     "measured": true,
+     "status": "fail",
+     "evidence": "كلمات المتن التحريري=1147 (الحد 1200) · مستثنى: قوايم 77، كابشن 13، عناوين 55، بعد عنوان المصادر 58، أخرى 217 (إجمالي 420)"
+    },
+    "oq.2": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "مؤسسات=6 ['cambridge.org', 'englishclub.com', 'oxfordlearnersdictionaries.com', 'usf.edu', 'wikimedia.org', 'wikipedia.org']"
+    },
+    "oq.3": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "غير ويكيميديا=4 ['cambridge.org', 'englishclub.com', 'oxfordlearnersdictionaries.com', 'usf.edu']"
+    },
+    "oq.4": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "روابط داخلية=9 · رابط الرئيسية=True"
+    },
+    "oq.5": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "جملة × أو ÷ بناتج=True"
+    },
+    "oq.5b": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "جملة بأي عملية بناتج=True"
+    },
+    "oq.6": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "روابط ميتة (داخلي+خارجي)=لا"
+    },
+    "oq.7": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "روابط داخلة=4"
+    },
+    "oq.8": {
+     "pass": true,
+     "evidence": "نفس العنوان على 1 موقع من 29 موقع متقاس"
+    },
+    "oq.9": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "canonical=https://englizy-kol-yom.blogspot.com/2026/12/blog-post_516.html"
+    },
+    "oq.10": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "lang=ar dir=rtl"
+    },
+    "oq.11": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "مصادر مميزة=11 · نطاقات فوق السقف 3=صفر"
+    },
+    "oq.12": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "شكل واحد بـalt وصفي=True · صور=5 (المعلومة والترخيص مراجعة بشرية)"
+    }
+   },
+   "calc_review": [
+    {
+     "sentence": "لو بتتكلم 10 دقايق في اليوم: 10 × 30 = 300 دقيقة في الشهر، يعني 5 ساعات كلام فعلي، ده حسابي أنا",
+     "numbers": [
+      "10",
+      "10",
+      "30",
+      "300",
+      "5"
+     ],
+     "units": [
+      "دقيقة",
+      "ساعات"
+     ],
+     "sign": "=",
+     "ops": [
+      "×"
+     ]
+    },
+    {
+     "sentence": "card-tag[data-label]');for(var i=0;i<tags",
+     "numbers": [
+      "0"
+     ],
+     "units": [],
+     "sign": "=",
+     "ops": []
+    },
+    {
+     "sentence": "forEach(function(lab){var u='/feeds/posts/summary/-/'+encodeURIComponent(lab)+'?alt=json&max-results=6';fetch(u)",
+     "numbers": [
+      "6"
+     ],
+     "units": [],
+     "sign": "=",
+     "ops": [
+      "+"
+     ]
+    }
+   ],
+   "checks": {
+    "oq.1": false,
+    "oq.2": true,
+    "oq.3": true,
+    "oq.4": true,
+    "oq.5": true,
+    "oq.5b": true,
+    "oq.6": true,
+    "oq.7": true,
+    "oq.8": true,
+    "oq.9": true,
+    "oq.10": true,
+    "oq.11": true,
+    "oq.12": true
+   },
+   "core": [
+    "oq.1",
+    "oq.2",
+    "oq.3",
+    "oq.4",
+    "oq.5",
+    "oq.6",
+    "oq.7",
+    "oq.8",
+    "oq.9",
+    "oq.10",
+    "oq.11",
+    "oq.12"
+   ]
+  },
+  {
+   "url": "https://englizy-kol-yom.blogspot.com/2026/12/blog-post_13.html",
+   "type": "article",
+   "type_label": "مقال",
+   "sitemap": "include_if_pass",
+   "status": 200,
+   "type_why": "قاعدة URL لبلوجر: ^/\\d{4}/\\d{2}/[^/]+\\.html$",
+   "eligible": false,
+   "declared_type": null,
+   "unclassified": false,
+   "type_source": "url_rule",
+   "type_conflict": null,
+   "passed_oq": 11,
+   "passed_oq_any": 12,
+   "body_words": 1154,
+   "excluded_words": {
+    "lists": 75,
+    "tables": 0,
+    "captions": 23,
+    "headings": 48,
+    "cta": 0,
+    "sources": 50,
+    "other": 217,
+    "total": 413
+   },
+   "words": 1429,
+   "words_independent": 1463,
+   "count_mismatch": false,
+   "title": "٥٠ كلمة إنجليزي بتتقال غلط — وليه بنغلط فيها | عالم واحد",
+   "reasons": [
+    {
+     "id": "oq.1",
+     "title": "1200 كلمة على الأقل",
+     "status": "fail",
+     "evidence": "كلمات المتن التحريري=1154 (الحد 1200) · مستثنى: قوايم 75، كابشن 23، عناوين 48، بعد عنوان المصادر 50، أخرى 217 (إجمالي 413)"
+    }
+   ],
+   "warnings": [],
+   "oq": {
+    "oq.1": {
+     "pass": false,
+     "measured": true,
+     "status": "fail",
+     "evidence": "كلمات المتن التحريري=1154 (الحد 1200) · مستثنى: قوايم 75، كابشن 23، عناوين 48، بعد عنوان المصادر 50، أخرى 217 (إجمالي 413)"
+    },
+    "oq.2": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "مؤسسات=6 ['cambridge.org', 'englishclub.com', 'oxfordlearnersdictionaries.com', 'rice.edu', 'wikimedia.org', 'wikipedia.org']"
+    },
+    "oq.3": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "غير ويكيميديا=4 ['cambridge.org', 'englishclub.com', 'oxfordlearnersdictionaries.com', 'rice.edu']"
+    },
+    "oq.4": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "روابط داخلية=9 · رابط الرئيسية=True"
+    },
+    "oq.5": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "جملة × أو ÷ بناتج=True"
+    },
+    "oq.5b": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "جملة بأي عملية بناتج=True"
+    },
+    "oq.6": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "روابط ميتة (داخلي+خارجي)=لا"
+    },
+    "oq.7": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "روابط داخلة=3"
+    },
+    "oq.8": {
+     "pass": true,
+     "evidence": "نفس العنوان على 1 موقع من 29 موقع متقاس"
+    },
+    "oq.9": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "canonical=https://englizy-kol-yom.blogspot.com/2026/12/blog-post_13.html"
+    },
+    "oq.10": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "lang=ar dir=rtl"
+    },
+    "oq.11": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "مصادر مميزة=11 · نطاقات فوق السقف 3=صفر"
+    },
+    "oq.12": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "شكل واحد بـalt وصفي=True · صور=4 (المعلومة والترخيص مراجعة بشرية)"
+    }
+   },
+   "calc_review": [
+    {
+     "sentence": "لو عندك 50 كلمة وبتتعلم 5 في اليوم: 50 ÷ 5 = 10 أيام، ده حسابي أنا للمدة المطلوبة مع مراجعة يومية",
+     "numbers": [
+      "50",
+      "5",
+      "50",
+      "5",
+      "10"
+     ],
+     "units": [
+      "أيام",
+      "يوم"
+     ],
+     "sign": "=",
+     "ops": [
+      "÷"
+     ]
+    },
+    {
+     "sentence": "card-tag[data-label]');for(var i=0;i<tags",
+     "numbers": [
+      "0"
+     ],
+     "units": [],
+     "sign": "=",
+     "ops": []
+    },
+    {
+     "sentence": "forEach(function(lab){var u='/feeds/posts/summary/-/'+encodeURIComponent(lab)+'?alt=json&max-results=6';fetch(u)",
+     "numbers": [
+      "6"
+     ],
+     "units": [],
+     "sign": "=",
+     "ops": [
+      "+"
+     ]
+    }
+   ],
+   "checks": {
+    "oq.1": false,
+    "oq.2": true,
+    "oq.3": true,
+    "oq.4": true,
+    "oq.5": true,
+    "oq.5b": true,
+    "oq.6": true,
+    "oq.7": true,
+    "oq.8": true,
+    "oq.9": true,
+    "oq.10": true,
+    "oq.11": true,
+    "oq.12": true
+   },
+   "core": [
+    "oq.1",
+    "oq.2",
+    "oq.3",
+    "oq.4",
+    "oq.5",
+    "oq.6",
+    "oq.7",
+    "oq.8",
+    "oq.9",
+    "oq.10",
+    "oq.11",
+    "oq.12"
+   ]
+  },
+  {
+   "url": "https://englizy-kol-yom.blogspot.com/2026/12/p-v-th.html",
+   "type": "article",
+   "type_label": "مقال",
+   "sitemap": "include_if_pass",
+   "status": 200,
+   "type_why": "قاعدة URL لبلوجر: ^/\\d{4}/\\d{2}/[^/]+\\.html$",
+   "eligible": false,
+   "declared_type": null,
+   "unclassified": false,
+   "type_source": "url_rule",
+   "type_conflict": null,
+   "passed_oq": 11,
+   "passed_oq_any": 12,
+   "body_words": 1114,
+   "excluded_words": {
+    "lists": 74,
+    "tables": 0,
+    "captions": 18,
+    "headings": 56,
+    "cta": 0,
+    "sources": 64,
+    "other": 217,
+    "total": 429
+   },
+   "words": 1440,
+   "words_independent": 1496,
+   "count_mismatch": true,
+   "title": "الأصوات اللي مش موجودة في العربي: p و v و th | عالم واحد",
+   "reasons": [
+    {
+     "id": "oq.1",
+     "title": "1200 كلمة على الأقل",
+     "status": "fail",
+     "evidence": "كلمات المتن التحريري=1114 (الحد 1200) · مستثنى: قوايم 74، كابشن 18، عناوين 56، بعد عنوان المصادر 64، أخرى 217 (إجمالي 429)"
+    }
+   ],
+   "warnings": [],
+   "oq": {
+    "oq.1": {
+     "pass": false,
+     "measured": true,
+     "status": "fail",
+     "evidence": "كلمات المتن التحريري=1114 (الحد 1200) · مستثنى: قوايم 74، كابشن 18، عناوين 56، بعد عنوان المصادر 64، أخرى 217 (إجمالي 429)"
+    },
+    "oq.2": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "مؤسسات=6 ['cambridge.org', 'englishclub.com', 'oxfordlearnersdictionaries.com', 'uky.edu', 'wikimedia.org', 'wikipedia.org']"
+    },
+    "oq.3": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "غير ويكيميديا=4 ['cambridge.org', 'englishclub.com', 'oxfordlearnersdictionaries.com', 'uky.edu']"
+    },
+    "oq.4": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "روابط داخلية=9 · رابط الرئيسية=True"
+    },
+    "oq.5": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "جملة × أو ÷ بناتج=True"
+    },
+    "oq.5b": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "جملة بأي عملية بناتج=True"
+    },
+    "oq.6": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "روابط ميتة (داخلي+خارجي)=لا"
+    },
+    "oq.7": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "روابط داخلة=4"
+    },
+    "oq.8": {
+     "pass": true,
+     "evidence": "نفس العنوان على 1 موقع من 29 موقع متقاس"
+    },
+    "oq.9": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "canonical=https://englizy-kol-yom.blogspot.com/2026/12/p-v-th.html"
+    },
+    "oq.10": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "lang=ar dir=rtl"
+    },
+    "oq.11": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "مصادر مميزة=11 · نطاقات فوق السقف 3=صفر"
+    },
+    "oq.12": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "شكل واحد بـalt وصفي=True · صور=5 (المعلومة والترخيص مراجعة بشرية)"
+    }
+   },
+   "calc_review": [
+    {
+     "sentence": "لو 3 أصوات مش موجودة في العربي وكل صوت بيتدرّب عليه 30 دقيقة في الأسبوع: 3 × 30 = 90 دقيقة، ده حسابي أنا للوقت المطلوب أسبوعيًا، والتمرين المنتظم أهم من الجلسة الطويل",
+     "numbers": [
+      "3",
+      "30",
+      "3",
+      "30",
+      "90"
+     ],
+     "units": [
+      "دقيقة"
+     ],
+     "sign": "=",
+     "ops": [
+      "×"
+     ]
+    },
+    {
+     "sentence": "ولو حسبنا المعدل: 12٪ من الكلام يعني كلمة فيها th كل 8 كلمات تقريبًا (1 ÷ 0.12 ≈ 8.3)، فالتدريب على 80 كلمة بيغطي مشكلة بتتكرر كل ثانية كلام تقريبًا",
+     "numbers": [
+      "12",
+      "8",
+      "1",
+      "0.12",
+      "8.3",
+      "80"
+     ],
+     "units": [],
+     "sign": "≈",
+     "ops": [
+      "÷"
+     ]
+    },
+    {
+     "sentence": "card-tag[data-label]');for(var i=0;i<tags",
+     "numbers": [
+      "0"
+     ],
+     "units": [],
+     "sign": "=",
+     "ops": []
+    },
+    {
+     "sentence": "forEach(function(lab){var u='/feeds/posts/summary/-/'+encodeURIComponent(lab)+'?alt=json&max-results=6';fetch(u)",
+     "numbers": [
+      "6"
+     ],
+     "units": [],
+     "sign": "=",
+     "ops": [
+      "+"
+     ]
+    }
+   ],
+   "checks": {
+    "oq.1": false,
+    "oq.2": true,
+    "oq.3": true,
+    "oq.4": true,
+    "oq.5": true,
+    "oq.5b": true,
+    "oq.6": true,
+    "oq.7": true,
+    "oq.8": true,
+    "oq.9": true,
+    "oq.10": true,
+    "oq.11": true,
+    "oq.12": true
+   },
+   "core": [
+    "oq.1",
+    "oq.2",
+    "oq.3",
+    "oq.4",
+    "oq.5",
+    "oq.6",
+    "oq.7",
+    "oq.8",
+    "oq.9",
+    "oq.10",
+    "oq.11",
+    "oq.12"
+   ]
+  },
+  {
+   "url": "https://englizy-kol-yom.blogspot.com/2026/12/present-perfect-past-simple.html",
+   "type": "article",
+   "type_label": "مقال",
+   "sitemap": "include_if_pass",
+   "status": 200,
+   "type_why": "قاعدة URL لبلوجر: ^/\\d{4}/\\d{2}/[^/]+\\.html$",
+   "eligible": false,
+   "declared_type": null,
+   "unclassified": false,
+   "type_source": "url_rule",
+   "type_conflict": null,
+   "passed_oq": 11,
+   "passed_oq_any": 12,
+   "body_words": 1170,
+   "excluded_words": {
+    "lists": 69,
+    "tables": 0,
+    "captions": 13,
+    "headings": 39,
+    "cta": 0,
+    "sources": 66,
+    "other": 217,
+    "total": 404
+   },
+   "words": 1425,
+   "words_independent": 1506,
+   "count_mismatch": true,
+   "title": "present perfect ولا past simple؟ الفرق اللي بيلخبط كل متعلم | عالم واحد",
+   "reasons": [
+    {
+     "id": "oq.1",
+     "title": "1200 كلمة على الأقل",
+     "status": "fail",
+     "evidence": "كلمات المتن التحريري=1170 (الحد 1200) · مستثنى: قوايم 69، كابشن 13، عناوين 39، بعد عنوان المصادر 66، أخرى 217 (إجمالي 404)"
+    }
+   ],
+   "warnings": [],
+   "oq": {
+    "oq.1": {
+     "pass": false,
+     "measured": true,
+     "status": "fail",
+     "evidence": "كلمات المتن التحريري=1170 (الحد 1200) · مستثنى: قوايم 69، كابشن 13، عناوين 39، بعد عنوان المصادر 66، أخرى 217 (إجمالي 404)"
+    },
+    "oq.2": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "مؤسسات=6 ['cambridge.org', 'englishclub.com', 'grammarly.com', 'perfect-english-grammar.com', 'purdue.edu', 'wikimedia.org']"
+    },
+    "oq.3": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "غير ويكيميديا=5 ['cambridge.org', 'englishclub.com', 'grammarly.com', 'perfect-english-grammar.com', 'purdue.edu']"
+    },
+    "oq.4": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "روابط داخلية=9 · رابط الرئيسية=True"
+    },
+    "oq.5": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "جملة × أو ÷ بناتج=True"
+    },
+    "oq.5b": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "جملة بأي عملية بناتج=True"
+    },
+    "oq.6": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "روابط ميتة (داخلي+خارجي)=لا"
+    },
+    "oq.7": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "روابط داخلة=4"
+    },
+    "oq.8": {
+     "pass": true,
+     "evidence": "نفس العنوان على 1 موقع من 29 موقع متقاس"
+    },
+    "oq.9": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "canonical=https://englizy-kol-yom.blogspot.com/2026/12/present-perfect-past-simple.html"
+    },
+    "oq.10": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "lang=ar dir=rtl"
+    },
+    "oq.11": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "مصادر مميزة=11 · نطاقات فوق السقف 3=صفر"
+    },
+    "oq.12": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "شكل واحد بـalt وصفي=True · صور=4 (المعلومة والترخيص مراجعة بشرية)"
+    }
+   },
+   "calc_review": [
+    {
+     "sentence": "لو استخدمت المضارع التام 5 مرات في محادثة من 20 جملة: 5 ÷ 20 = 25٪، ده حسابي أنا لتقدير حجم الاستخدام في الكلام اليومي",
+     "numbers": [
+      "5",
+      "20",
+      "5",
+      "20",
+      "25"
+     ],
+     "units": [
+      "جم",
+      "مل"
+     ],
+     "sign": "=",
+     "ops": [
+      "÷"
+     ]
+    },
+    {
+     "sentence": "card-tag[data-label]');for(var i=0;i<tags",
+     "numbers": [
+      "0"
+     ],
+     "units": [],
+     "sign": "=",
+     "ops": []
+    },
+    {
+     "sentence": "forEach(function(lab){var u='/feeds/posts/summary/-/'+encodeURIComponent(lab)+'?alt=json&max-results=6';fetch(u)",
+     "numbers": [
+      "6"
+     ],
+     "units": [],
+     "sign": "=",
+     "ops": [
+      "+"
+     ]
+    }
+   ],
+   "checks": {
+    "oq.1": false,
+    "oq.2": true,
+    "oq.3": true,
+    "oq.4": true,
+    "oq.5": true,
+    "oq.5b": true,
+    "oq.6": true,
+    "oq.7": true,
+    "oq.8": true,
+    "oq.9": true,
+    "oq.10": true,
+    "oq.11": true,
+    "oq.12": true
+   },
+   "core": [
+    "oq.1",
+    "oq.2",
+    "oq.3",
+    "oq.4",
+    "oq.5",
+    "oq.6",
+    "oq.7",
+    "oq.8",
+    "oq.9",
+    "oq.10",
+    "oq.11",
+    "oq.12"
+   ]
+  },
+  {
+   "url": "https://englizy-kol-yom.blogspot.com/2026/12/in-on-at.html",
+   "type": "article",
+   "type_label": "مقال",
+   "sitemap": "include_if_pass",
+   "status": 200,
+   "type_why": "قاعدة URL لبلوجر: ^/\\d{4}/\\d{2}/[^/]+\\.html$",
+   "eligible": true,
+   "declared_type": null,
+   "unclassified": false,
+   "type_source": "url_rule",
+   "type_conflict": null,
+   "passed_oq": 12,
+   "passed_oq_any": 13,
+   "body_words": 1209,
+   "excluded_words": {
+    "lists": 55,
+    "tables": 0,
+    "captions": 13,
+    "headings": 50,
+    "cta": 0,
+    "sources": 96,
+    "other": 217,
+    "total": 431
+   },
+   "words": 1535,
+   "words_independent": 1630,
+   "count_mismatch": true,
+   "title": "in / on / at مع الوقت: الحروف اللي بتغيّر المعنى | عالم واحد",
+   "reasons": [],
+   "warnings": [],
+   "oq": {
+    "oq.1": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "كلمات المتن التحريري=1209 (الحد 1200) · مستثنى: قوايم 55، كابشن 13، عناوين 50، بعد عنوان المصادر 96، أخرى 217 (إجمالي 431)"
+    },
+    "oq.2": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "مؤسسات=6 ['britishcouncil.org', 'cambridge.org', 'englishclub.com', 'oxfordlearnersdictionaries.com', 'wikimedia.org', 'wikipedia.org']"
+    },
+    "oq.3": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "غير ويكيميديا=4 ['britishcouncil.org', 'cambridge.org', 'englishclub.com', 'oxfordlearnersdictionaries.com']"
+    },
+    "oq.4": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "روابط داخلية=9 · رابط الرئيسية=True"
+    },
+    "oq.5": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "جملة × أو ÷ بناتج=True"
+    },
+    "oq.5b": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "جملة بأي عملية بناتج=True"
+    },
+    "oq.6": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "روابط ميتة (داخلي+خارجي)=لا"
+    },
+    "oq.7": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "روابط داخلة=3"
+    },
+    "oq.8": {
+     "pass": true,
+     "evidence": "نفس العنوان على 1 موقع من 29 موقع متقاس"
+    },
+    "oq.9": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "canonical=https://englizy-kol-yom.blogspot.com/2026/12/in-on-at.html"
+    },
+    "oq.10": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "lang=ar dir=rtl"
+    },
+    "oq.11": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "مصادر مميزة=11 · نطاقات فوق السقف 3=صفر"
+    },
+    "oq.12": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "شكل واحد بـalt وصفي=True · صور=5 (المعلومة والترخيص مراجعة بشرية)"
+    }
+   },
+   "calc_review": [
+    {
+     "sentence": "لو فيه 3 حروف جر للوقت وكل واحد ليه 4 حالات أساسية: 3 × 4 = 12 حالة، ده حسابي أنا لعدد التمرينات اللي محتاجها عشان تغطي الفروق كلها، والتمرين على",
+     "numbers": [
+      "3",
+      "4",
+      "3",
+      "4",
+      "12"
+     ],
+     "units": [],
+     "sign": "=",
+     "ops": [
+      "×"
+     ]
+    },
+    {
+     "sentence": "card-tag[data-label]');for(var i=0;i<tags",
+     "numbers": [
+      "0"
+     ],
+     "units": [],
+     "sign": "=",
+     "ops": []
+    },
+    {
+     "sentence": "forEach(function(lab){var u='/feeds/posts/summary/-/'+encodeURIComponent(lab)+'?alt=json&max-results=6';fetch(u)",
+     "numbers": [
+      "6"
+     ],
+     "units": [],
+     "sign": "=",
+     "ops": [
+      "+"
+     ]
+    }
+   ],
+   "checks": {
+    "oq.1": true,
+    "oq.2": true,
+    "oq.3": true,
+    "oq.4": true,
+    "oq.5": true,
+    "oq.5b": true,
+    "oq.6": true,
+    "oq.7": true,
+    "oq.8": true,
+    "oq.9": true,
+    "oq.10": true,
+    "oq.11": true,
+    "oq.12": true
+   },
+   "core": [
+    "oq.1",
+    "oq.2",
+    "oq.3",
+    "oq.4",
+    "oq.5",
+    "oq.6",
+    "oq.7",
+    "oq.8",
+    "oq.9",
+    "oq.10",
+    "oq.11",
+    "oq.12"
+   ]
+  }
+ ],
+ "fingerprint": "3ca0e6886b29591d:10",
+ "spec_hash": "438c8ce75505d073"
+}
