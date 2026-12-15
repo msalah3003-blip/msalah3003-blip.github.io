@@ -51,9 +51,12 @@ on:
   # and the trends feed did not move once - it was 75 minutes old and nothing was scheduled to look.
   # workflow_run is not suppressed by that rule (pages.yml relies on the same fact since 2026-12-13).
   # The gate below still decides: this only wakes the line, it does not make it run every time.
-  workflow_run:
-    workflows: ["publishing", "site registry"]
-    types: [completed]
+  # REMOVED 2026-12-15: workflow_run on publishing and site registry. Those two
+  # fire on every push, so one push produced four trends runs inside two minutes
+  # (1581 running, 1582 and 1583 cancelled, 1584 pending). GitHub keeps one
+  # pending run per group, so each new trigger took the pending slot and dropped
+  # the one behind it: the work was not queued, it was thrown away. The hourly
+  # cron below is the trigger that stays.
   push:
     branches: [main]
     # 2026-12-13: a list of inputs instead of a list of exclusions. With paths-ignore, every push
