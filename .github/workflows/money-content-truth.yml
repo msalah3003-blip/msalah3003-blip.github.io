@@ -41,6 +41,9 @@ jobs:
       - name: Apply the request-loop patch (one URL exception, offline-first kept)
         run: python3 .github/patches/money_req_loop_patch.py
 
+      - name: Apply the channel-stats live patch (network first, bundled fallback)
+        run: python3 .github/patches/channel_stats_live.py
+
       - name: The page script must still parse
         run: |
           cat > /tmp/check.js <<'JS'
@@ -58,7 +61,7 @@ jobs:
         run: |
           set -e
           f=android/app/src/main/assets/index.html
-          for k in "ملاحظة ثابتة — مش متحققة آليًا" "للسحب الفوري" "13-getting-paid" "آخر قراءة للحساب"; do
+          for k in "ملاحظة ثابتة — مش متحققة آليًا" "للسحب الفوري" "13-getting-paid" "آخر قراءة للحساب" "const CH_LIVE=" "قراءة قديمة" "subscribers_read_at||x.read_at"; do
             n=$(grep -o "$k" "$f" | wc -l)
             echo "$k : $n"
             test "$n" -ge 1
