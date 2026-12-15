@@ -1,0 +1,58 @@
+name: publish-exclude-scripts
+
+# The publish guard refuses any *.py under empire-app in the artifact. The two package folders are
+# whitelisted wholesale, so their generators land in the artifact and the guard stops the deploy.
+# This adds the exclude in front of the whitelist (rsync takes the first matching rule) and nothing
+# else: the guard itself stays exactly as it was.
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - '.github/workflows/publish-exclude-scripts.yml'
+
+permissions:
+  contents: write
+  actions: write
+
+jobs:
+  fix:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Exclude the package scripts from the artifact
+        run: |
+          set -e
+          python3 - <<'PY'
+          import io, sys
+          P = '.github/workflows/pages.yml'
+          s = io.open(P, encoding='utf-8').read()
+          if 'electrical/*.py' in s:
+              print('already patched'); sys.exit(0)
+          pairs = [("            --include='empire-app/construction/electrical/' \\\n",
+                    "            --exclude='empire-app/construction/electrical/*.py' \\\n"),
+                   ("            --include='empire-app/construction/plumbing/' \\\n",
+                    "            --exclude='empire-app/construction/plumbing/*.py' \\\n")]
+          for anchor, exclude in pairs:
+              if s.count(anchor) != 1:
+                  print('REFUSING: anchor %r found %d times' % (anchor.strip(), s.count(anchor))); sys.exit(2)
+              s = s.replace(anchor, exclude + anchor, 1)
+              print('excluded: ' + exclude.strip())
+          io.open(P, 'w', encoding='utf-8').write(s)
+          print('pages.yml patched')
+          PY
+          grep -n "construction/electrical/\*\|construction/plumbing/\*" .github/workflows/pages.yml
+          rm -f .github/workflows/publish-exclude-scripts.yml
+      - name: Commit and push
+        run: |
+          set -e
+          git config user.name "construction ci"
+          git config user.email "ci@users.noreply.github.com"
+          git add -A
+          git commit -m "publish: keep the package generators out of the artifact"
+          for i in 1 2 3 4 5; do
+            git pull --rebase origin main || true
+            if git push origin HEAD:main; then echo "pushed on attempt $i"; break; fi
+            sleep 8
+          done
