@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>داخل التطبيق</title>
+<style>
+ html,body{margin:0;background:#0b1020;color:#e8ecf8;font:22px/1.7 system-ui,sans-serif}
+ .w{padding:28px 22px}
+ h1{font-size:30px;margin:0 0 6px}
+ .ok{color:#7ee0a0}
+ .k{font:16px/1.6 ui-monospace,monospace;color:#9fb0d0;word-break:break-all}
+</style></head>
+<body><div class="w">
+<h1>الصفحة دي فتحت جوه التطبيق</h1>
+<p class="ok">الجلسة اتكتبت على الجهاز.</p>
+<p>الكوكي اللي الصفحة حطته:</p>
+<p class="k" id="s">…</p>
+</div>
+<script>
+  document.cookie = "empire_session=ok; max-age=86400; path=/; SameSite=Lax";
+  console.log("POINT22_SET cookie=" + document.cookie);
+  document.getElementById("s").textContent = document.cookie || "مفيش";
+</script>
+</body></html>

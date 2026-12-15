@@ -76,7 +76,9 @@ public class MainActivity extends Activity {
     try { maybeOpenAsst(); } catch (Throwable t) {}
   }
 
-  @Override protected void onPause() { super.onPause(); pausedAt = System.currentTimeMillis(); try { if (vault != null && !vault.safPending) { vault.onBackground(); if (vaultView != null && vaultView.getVisibility() == View.VISIBLE) vaultView.evaluateJavascript("window.__vwipe&&__vwipe()", null); } } catch (Throwable t) {} }
+  /* 2.11.1 (point 22): the app's own login session is written to disk the moment the app leaves the
+     foreground, so closing the app does not close the session. */
+  @Override protected void onPause() { super.onPause(); pausedAt = System.currentTimeMillis(); try { if (vault != null && !vault.safPending) { vault.onBackground(); if (vaultView != null && vaultView.getVisibility() == View.VISIBLE) vaultView.evaluateJavascript("window.__vwipe&&__vwipe()", null); } } catch (Throwable t) {} try { CookieManager.getInstance().flush(); } catch (Throwable t) {} }
 
   // ===== v2.5.0: credential vault overlay. Fails closed: leaving the app or the screen wipes the key. =====
   void showVault() {
@@ -976,19 +978,18 @@ public class MainActivity extends Activity {
     /* 2.6.119: the sign-in log (time, host, entry name, result). No secret is ever in it. */
     @JavascriptInterface public String loginLog() { return LoginLog.read(MainActivity.this); }
     @JavascriptInterface public void clearLoginLog() { LoginLog.clear(MainActivity.this); }
+    /* 2.11.1 (point 22): EVERY site link lands in the app's one persistent site browser, Google and
+       Facebook included. Those two refuse to sign in inside an app's WebView, and until now that was
+       answered by handing the link to another app's browser on its own - which is the handoff point 22
+       asked to stop. The answer now is a «متصفح» button in the browser's own bar, pressed by him, so
+       the page is still reachable and nothing leaves the app by itself. */
     @JavascriptInterface public String openSite(final String url) {
       try {
         String u = url == null ? "" : url.trim();
         if (u.isEmpty()) return "nourl";
         if (!u.matches("(?i)^https?://.*")) u = "https://" + u;
         final String furl = u;
-        String h = BrowserActivity.hostOf(furl).toLowerCase();
-        if (VaultBridge.blocked(h)) { openExt(furl); return "blocked"; }
-        runOnUiThread(() -> { try {
-          android.content.Intent i = new android.content.Intent(MainActivity.this, BrowserActivity.class);
-          i.putExtra(BrowserActivity.EX_URL, furl);
-          startActivity(i);
-        } catch (Throwable t) { openExt(furl); } });
+        runOnUiThread(() -> { try { SiteBrowserActivity.open(MainActivity.this, furl); } catch (Throwable t) { openExt(furl); } });
         return "ok";
       } catch (Throwable t) { return "err:fail"; }
     }

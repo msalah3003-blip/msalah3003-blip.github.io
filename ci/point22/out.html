@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>بعد ما التطبيق اتقفل</title>
+<style>
+ html,body{margin:0;background:#0b1020;color:#e8ecf8;font:22px/1.7 system-ui,sans-serif}
+ .w{padding:28px 22px}
+ h1{font-size:30px;margin:0 0 6px}
+ .yes{color:#7ee0a0}.no{color:#ff8a8a}
+ .k{font:16px/1.6 ui-monospace,monospace;color:#9fb0d0;word-break:break-all}
+</style></head>
+<body><div class="w">
+<h1 id="h">…</h1>
+<p id="v" class="k">…</p>
+</div>
+<script>
+  var c = document.cookie || "";
+  var kept = c.indexOf("empire_session=ok") >= 0;
+  console.log("POINT22_AFTER cookie=" + c);
+  document.getElementById("h").textContent = kept ? "الجلسة لسه موجودة بعد ما التطبيق اتقفل" : "الجلسة ضاعت";
+  document.getElementById("h").className = kept ? "yes" : "no";
+  document.getElementById("v").textContent = c || "مفيش كوكيز";
+</script>
+</body></html>

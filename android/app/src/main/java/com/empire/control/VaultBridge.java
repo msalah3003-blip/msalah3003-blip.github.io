@@ -604,19 +604,18 @@ class VaultBridge {
       return "ok";
     } catch (Throwable t) { return "err:fail"; }
   }
-  /** Google and Facebook refuse sign-in from inside an app webview, so those open in the browser he uses. */
-  static boolean blocked(String h) {   // 2.6.63: also used by MainActivity.openSite
+  /** Google and Facebook refuse sign-in from inside an app webview, so the vault never fills those.
+   *  2.11.1 (point 22): this no longer decides where the page opens - only whether a password is pushed
+   *  into it. The page itself opens in the app's own site browser either way. */
+  static boolean blocked(String h) {
     if (h == null || h.isEmpty()) return false;
     String[] b = {"google.com", "youtube.com", "facebook.com", "fb.com", "instagram.com", "messenger.com"};
     for (String d : b) { if (h.equals(d) || h.endsWith("." + d)) return true; }
     return false;
   }
+  /** 2.11.1 (point 22): a site the vault will not fill still opens inside the app, not in another one. */
   private void openOutside(String url) {
-    ui.post(() -> { try {
-      Intent it = new Intent(Intent.ACTION_VIEW, Uri.parse(url));
-      it.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
-      act.startActivity(it);
-    } catch (Throwable t) {} });
+    ui.post(() -> { try { SiteBrowserActivity.open(act, url); } catch (Throwable t) {} });
   }
 
   /** secretIfNew is used only when no vault exists yet (restore onto a fresh install); otherwise ignored. */
