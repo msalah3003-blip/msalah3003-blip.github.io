@@ -152,7 +152,7 @@ a{color:var(--pri)}.btn:active{opacity:.7}.card:active{background:#151c2f}
 <div class="top"><div id="ttl"></div><div id="tb"></div></div><div class="htabs" id="htabs"></div><div class="ptr" id="ptr" style="position:absolute;top:108px;left:0;right:0;z-index:5"></div>
 <div class="sc" id="sc"></div><div class="tabbar" id="tabbar"></div><div class="toast" id="toast"></div><div class="sheet" id="sheet"></div><div id="cnFs" role="dialog" aria-modal="true" aria-label="لوحة الرسم"><div id="cnFsBar"><button id="cnFsBack" onclick="cnFsClose()" aria-label="رجوع">→ رجوع</button><b>لوحة الرسم</b><span id="cnFsSpacer"></span></div><iframe id="cnFsFrame" title="لوحة الرسم"></iframe></div>
 <div class="fabtip" id="fabtip">اسأل مساعد المشروع في أي وقت</div><div class="bubprev" id="bubprev"></div><div class="fab" id="fab"><svg viewBox="0 0 24 24"><rect x="4" y="8" width="16" height="12" rx="3"/><path d="M12 4v4M9 13h.01M15 13h.01"/></svg><span class="bdg" id="fabBdg"></span></div>
-<div class="asheet" id="asheet" onclick="if(event.target===this)closeAs()"><div><div class="row"><span style="width:34px;height:34px;border-radius:50%;background:linear-gradient(135deg,#3a4fd8,#7a55e8);display:grid;place-items:center;margin-inline-end:10px;flex:none"><svg viewBox="0 0 24 24" style="width:18px;height:18px;stroke:#fff;fill:none;stroke-width:1.8"><rect x="4" y="8" width="16" height="12" rx="3"/><path d="M12 4v4M9 13h.01M15 13h.01"/></svg></span><b style="flex:1;font-size:17px">مساعد المشروع</b><span class="chip c-ok">شايف كل المشروع</span><button class="btn ghost" style="padding:6px 12px" onclick="closeAs()">إغلاق</button></div><div class="asnd" id="asnd"><div class="row" style="margin-bottom:6px"><b style="flex:1">أرسل طلبًا</b><span class="mut" id="sendC">٠ / ٢٨٠</span></div><div class="mut" style="line-height:1.8;margin-bottom:6px">سيفتح تيليجرام والطلب مكتوب هناك، وتضغط إرسال بنفسك. التطبيق لا يرسل شيئًا.</div><textarea id="sendT" placeholder="مثال: اقرأ أرباح أدسنس اليوم" oninput="sendUpd()"></textarea><div class="mut" style="line-height:1.8;margin-top:6px">حتى ٢٨٠ حرفًا. الطلب الأطول يُرفض ولا يُقص.</div><div class="mut" id="sendMsg" style="line-height:1.8;margin-top:4px"></div><button class="btn" id="sendB" style="width:100%;margin-top:8px" onclick="sendTg()">افتح تيليجرام بالطلب</button></div><div class="asrd" id="asrd">الرد بييجي في تليجرام.</div><div class="ath" id="ath"></div><div class="chips" id="achips"></div><div class="asend"><input class="f" id="ain" placeholder="اكتب سؤالك..." onkeydown="if(event.key==='Enter')asSend()"><button class="btn" onclick="asSend()">إرسال</button></div></div></div>
+<div class="asheet" id="asheet" onclick="if(event.target===this)closeAs()"><div><div class="row"><span style="width:34px;height:34px;border-radius:50%;background:linear-gradient(135deg,#3a4fd8,#7a55e8);display:grid;place-items:center;margin-inline-end:10px;flex:none"><svg viewBox="0 0 24 24" style="width:18px;height:18px;stroke:#fff;fill:none;stroke-width:1.8"><rect x="4" y="8" width="16" height="12" rx="3"/><path d="M12 4v4M9 13h.01M15 13h.01"/></svg></span><b style="flex:1;font-size:17px">مساعد المشروع</b><span class="chip c-ok">داخل التطبيق</span><button class="btn ghost" style="padding:6px 12px" onclick="closeAs()">إغلاق</button></div><div class="asnd" id="asnd"><div class="row" style="margin-bottom:6px"><b style="flex:1">نفّذ أو اكتب طلبًا</b><span class="mut" id="sendC">٠ / ٢٨٠</span></div><div class="mut" style="line-height:1.8;margin-bottom:6px">الأوامر المعروفة بتتنفّذ هنا. الطلب الخارجي تقدر تفتحه في تليجرام وتبعته بنفسك.</div><textarea id="sendT" placeholder="مثال: افتح شاشة الأرقام" oninput="sendUpd()"></textarea><div class="mut" style="line-height:1.8;margin-top:6px">حتى ٢٨٠ حرفًا. الطلب الأطول يُرفض ولا يُقص.</div><div class="mut" id="sendMsg" style="line-height:1.8;margin-top:4px"></div><button class="btn" id="sendB" style="width:100%;margin-top:8px" onclick="asCommandBox()">نفّذ داخل التطبيق</button><button class="btn ghost" id="sendExternal" style="width:100%;margin-top:6px" onclick="sendTg()">افتح الطلب الخارجي في تليجرام</button></div><div class="asrd" id="asrd">الرد بييجي في تليجرام.</div><div class="ath" id="ath"></div><div class="chips" id="achips"></div><div class="asend"><input class="f" id="ain" placeholder="اكتب سؤالك..." onkeydown="if(event.key==='Enter')asSend()"><button class="btn" onclick="asSend()">إرسال</button></div></div></div>
 <script>
 const ICON={home:'<path d="M3 11l9-8 9 8v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/>',play:'<polygon points="6 4 20 12 6 20 6 4"/>',film:'<rect x="3" y="4" width="18" height="16" rx="3"/><path d="M3 9h18M8 4v16M16 4v16"/>',chart:'<path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/>',more:'<circle cx="5" cy="12" r="1.5"/><circle cx="12" cy="12" r="1.5"/><circle cx="19" cy="12" r="1.5"/>',bell:'<path d="M6 8a6 6 0 0 1 12 0c0 7 3 8 3 8H3s3-1 3-8M10 20a2 2 0 0 0 4 0"/>',refresh:'<path d="M20 11a8 8 0 1 0-2 6M20 4v7h-7"/>',dollar:'<path d="M12 2v20M17 6H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/>',eye:'<path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8S1 12 1 12z"/><circle cx="12" cy="12" r="3"/>',alert:'<path d="M12 3l10 18H2zM12 10v5M12 18h.01"/>',clock:'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',check:'<path d="M5 12l5 5 9-10"/>',x:'<path d="M6 6l12 12M18 6L6 18"/>',bolt:'<path d="M13 2L4 14h7l-1 8 9-12h-7z"/>',yt:'<rect x="2" y="5" width="20" height="14" rx="4"/><path d="M10 9l5 3-5 3z"/>',back:'<path d="M9 5l7 7-7 7"/>',user:'<circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/>',gear:'<circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M19 5l-2 2M7 17l-2 2"/>',target:'<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4"/>',msg:'<path d="M4 5h16v11H9l-5 4z"/>',users:'<circle cx="9" cy="8" r="3.5"/><path d="M2 20a7 7 0 0 1 14 0M17 5a3.5 3.5 0 0 1 0 7M22 20a6 6 0 0 0-4-5.6"/>',bulb:'<path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-4 10.5V16h8v-2.5A6 6 0 0 0 12 3z"/>',bot:'<rect x="4" y="8" width="16" height="12" rx="3"/><path d="M12 4v4M9 13h.01M15 13h.01"/>',list:'<path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/>',link:'<path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/>',key:'<circle cx="8.5" cy="12" r="4"/><path d="M12.5 12h8M18 12v4M15 12v3"/>',wifi:'<path d="M2 9a15 15 0 0 1 20 0M5 13a10 10 0 0 1 14 0M8.5 16.5a5 5 0 0 1 7 0M12 20h.01"/>',layers:'<path d="M12 3l9 5-9 5-9-5z"/><path d="M3 13l9 5 9-5"/>',mail:'<rect x="3" y="5" width="18" height="14" rx="3"/><path d="M4 7l8 6 8-6"/>',code:'<path d="M9 8l-5 4 5 4M15 8l5 4-5 4"/>',flow:'<circle cx="6" cy="12" r="2"/><circle cx="18" cy="6" r="2"/><circle cx="18" cy="18" r="2"/><path d="M8 12h4l4-6M12 12l4 6"/>',route:'<circle cx="6" cy="6" r="2"/><circle cx="18" cy="18" r="2"/><path d="M8 6h5a4 4 0 0 1 0 8h-2a4 4 0 0 0 0 8h5"/>',pulse:'<path d="M2 12h4l3 8 4-16 3 8h6"/>',spark:'<path d="M12 3l2.2 6.3L20.5 12l-6.3 2.2L12 20.5l-2.2-6.3L3.5 12l6.3-2.7z"/>',inbox:'<path d="M4 13l3-8h10l3 8v6H4z"/><path d="M4 13h5l1 2h4l1-2h5"/>',send:'<path d="M3 11l18-8-8 18-2-7z"/>',login:'<path d="M14 4h5v16h-5"/><path d="M10 8l4 4-4 4M14 12H3"/>',hourglass:'<path d="M7 3h10M7 21h10M8 3v3c0 3 4 4 4 6s-4 3-4 6v3M16 3v3c0 3-4 4-4 6s4 3 4 6v3"/>',shield:'<path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/>',circlecheck:'<circle cx="12" cy="12" r="9"/><path d="M8 12l3 3 5-6"/>',library:'<path d="M4 4h4v16H4zM10 4h4v16h-4zM17 5l3 15-3 1-3-15z"/>',music:'<circle cx="7" cy="17" r="3"/><circle cx="18" cy="15" r="3"/><path d="M10 17V6l11-2v11"/>'};
 /* 2.6.187: أي اسم أيقونة مش موجود بيرجع bolt، فمفيش مربع فاضي في أي شبكة. */
@@ -559,7 +559,7 @@ function hdrPaint(){
   const lv=HDR.level||'ok';
   $('#ttl').innerHTML='<div style="display:flex;align-items:center;gap:10px"><img src="brand.png" alt="" width="34" height="34" style="border-radius:9px;flex:none"><div>'+
     '<h1>'+esc(TITLE[route]||'')+'</h1>'+
-    '<small>'+(sub?'':esc(hDate())+' · <bdi dir="ltr" id="hclk">'+esc(hTime())+'</bdi><span class="hst '+lv+'">'+esc(HDR.label||'—')+'</span>')+'</small>'+
+    '<small>'+(sub?'':esc(hDate())+' · <bdi dir="ltr" id="hclk">'+esc(hTime())+'</bdi>'+(route==='pln'?'':'<span class="hst '+lv+'">'+esc(HDR.label||'—')+'</span>'))+'</small>'+
     '<small id="upline" style="display:block;font-size:11px;opacity:.9">'+updLine()+'</small>'+
     '<small id="cusyn" style="display:block;font-size:11px;opacity:.9">'+cuLine()+'</small>'+
     '<small id="plnln" style="display:block;font-size:11px;opacity:.9">'+(window._PLNLINE||'')+'</small></div></div>';
@@ -583,7 +583,7 @@ function updLine(){
   const st=(typeof _upd!=='undefined'&&_upd&&_upd.state)||'';
   const at=(typeof _updAt!=='undefined'&&_updAt)?(function(){try{const d=new Date(_updAt);return String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0');}catch(e){return '';}})():'';
   if(st==='new')return 'نسخة جديدة '+esc(String(_upd.ver||''))+' متاحة — اضغط تحديث';
-  if(st==='cur')return 'إنت على آخر نسخة ('+esc(String(_upd.ver||VERSION))+')'+(at?' · فحص '+esc(at):'');
+  if(st==='cur')return 'مفيش تحديث متاح للنسخة دي ('+esc(String(VERSION))+')'+(at?' · فحص '+esc(at):'');
   if(st==='off')return 'مش قادر أفحص التحديث'+(at?' · فحص '+esc(at):'');
   if(st==='missing')return 'ملف التحديث مش موجود على السيرفر'+(at?' · فحص '+esc(at):'');
   if(st==='none')return 'ملف التحديث بيقول مفيش نسخة معلنة'+(at?' · فحص '+esc(at):'');
@@ -1791,6 +1791,7 @@ function sendUpd(){const t=$('#sendT'),c=$('#sendC'),b=$('#sendB'),m=$('#sendMsg
   c.textContent=Number(n).toLocaleString('en-US')+' / '+Number(SEND_CAP).toLocaleString('en-US');
   c.style.color=over?'var(--bad)':'var(--mut)';
   b.disabled=over||empty;b.style.opacity=(over||empty)?'.45':'1';
+  const ext=$('#sendExternal');if(ext)ext.disabled=over||empty;
   if(over){m.dataset.k='over';m.textContent='الطلب أطول من '+Number(SEND_CAP).toLocaleString('en-US')+' حرفًا، اختصره. لن يُقص.';m.style.color='var(--bad)';}
   else if(m.dataset.k!=='ok'){m.dataset.k='';m.textContent='';}
 }
@@ -1810,6 +1811,47 @@ function sendTg(){const t=$('#sendT'),m=$('#sendMsg');if(!t||!m)return;
   m.dataset.k=ok?'ok':'no';
   m.style.color=ok?'var(--mut)':'var(--bad)';
   m.textContent=ok?'فتحنا الرابط. أكمل الإرسال من تيليجرام. الطلب مسجّل في «طلباتي».':'تعذر فتح الرابط على هذا الجهاز. لم يُرسل شيء، ولم يُسجَّل طلب.';
+}
+function localCommandText(s){return String(s||'').normalize('NFKC').replace(/[\u064B-\u065F\u0670\u0640]/g,'').replace(/[أإآ]/g,'ا').replace(/[\s]+/g,' ').trim();}
+async function localAppCommand(input){
+  const q=localCommandText(input);
+  if(/^(?:افحص|شغل فحص|فحص) تحديث التطبيق$/.test(q)){
+    const r=await checkUpd(true);
+    return {handled:true,text:r&&r.state==='new'?'في نسخة أحدث. استخدم زر «تحديث الآن» لو حابب تثبّتها.':updLine()};
+  }
+  if(/^(?:حدث|تحديث) (?:الصفحة|الشاشة)(?: الحالية)?$/.test(q)){
+    if(!['ea','ch','subs','num','nm','bal','nt','st'].includes(route))return {handled:true,text:'إعادة القراءة من المساعد متاحة للأرباح والقنوات والأرقام والأرصدة والإشعارات والإعدادات فقط.'};
+    closeAs();await render();return {handled:true,screen:true};
+  }
+  const aliases={'الارقام':'num','كل الارقام':'num','الارقام الموحدة':'num','الارباح':'ea','الارصدة':'bal','القنوات':'ch','المشتركين':'subs','الاشعارات':'nt','طلباتي':'at','الاعدادات':'st','مواقعي':'ac'};
+  const refreshable=new Set(['ea','ch','subs','num','nm','bal','nt','st']);
+  const resolve=key=>{
+    if(Object.prototype.hasOwnProperty.call(aliases,key))return aliases[key];
+    const items=allScr().filter(x=>[x[1],scrTitle(x[0])].some(t=>localCommandText(t)===key)&&typeof VIEWS[x[0]]==='function');
+    return items.length===1?items[0][0]:'';
+  };
+  const refresh=q.match(/^(?:حدث|تحديث|اعد قراءة) (?:بيانات |ارقام )?(.+)$/);
+  const read=q.match(/^(?:اقرا|قراءة|اسحب ارقام) (الارصدة|الارباح|القنوات|المشتركين|الارقام)$/);
+  const open=q.match(/^(?:افتح|فتح|اعرض)(?: شاشة)? (.+)$/);
+  if(refresh||read||open){
+    const target=resolve((refresh||read||open)[1]);
+    const limited=new Set(['pbot','cn','con','prop','sd','pp','pl2','pl3','pl4','pr','vd','vz','vt','pw','rc','lk','gm','ap','ig','lgn','ss','egr','enc']);
+    if(!target||!routeOk(target)||limited.has(target)||(refresh&&!refreshable.has(target)))return {handled:true,text:'الأمر ده مش متاح من المساعد. جرّب «افتح شاشة القنوات»، «حدّث بيانات الأرقام» أو «اقرأ الأرصدة». ما اتنفذش أي طلب خارجي.'};
+    asGo(target);return {handled:true,screen:true};
+  }
+  return {handled:false};
+}
+async function asCommandBox(){
+  const t=$('#sendT'),m=$('#sendMsg'),b=$('#sendB');if(!t||!m||!b||b.disabled)return;
+  const v=t.value.trim();if(!v||sendLen(v)>SEND_CAP)return;
+  b.disabled=true;
+  try{
+    const r=await localAppCommand(v);
+    if(r.screen){t.value='';return;}
+    m.dataset.k='ok';m.textContent=r.handled?r.text:'ما اتنفذش أي أمر. جرّب «افتح شاشة الأرباح»، «حدّث الصفحة»، أو «افحص تحديث التطبيق». الأفعال الخارجية ليها مسارها وموافقتها.';
+    m.style.color='var(--mut)';
+  }catch(e){m.dataset.k='ok';m.textContent='تعذر تنفيذ الأمر داخل التطبيق.';m.style.color='var(--bad)';}
+  finally{sendUpd();}
 }
 function openAs(){$('#asheet').style.display='flex';sendUpd();$('#fabtip').style.display='none';const bp=$('#bubprev');if(bp)bp.style.display='none';bubUnreadSet(0);asChips();renderAth();setTimeout(()=>{const i=$('#ain');i&&i.focus();},350);}
 function closeAs(){$('#asheet').style.display='none';}
@@ -2191,6 +2233,8 @@ async function asLocal(q){
 }
 async function asSend(q){q=(q||($('#ain')?$('#ain').value:'')).trim();if(!q||_asending)return;if($('#ain'))$('#ain').value='';_ath.push({r:'u',t:q});_asending=true;renderAth();
   try{
+    const command=await localAppCommand(q);
+    if(command.handled){if(command.text)_ath.push({r:'a',t:command.text});return;}
     const loc=await asLocal(q);
     if(loc){_ath.push(loc);}
     else{
@@ -9020,7 +9064,9 @@ async function checkUpd(force){
       const stamp=String(j.stamp||'').trim();
       if(!ver&&!code){const st=String(j.status||'').toLowerCase();_upd=force?{state:st==='unavailable'?'none':'bad',at:Date.now()}:{state:'silent'};}
       else{const same=!!stamp&&stamp===BUILD_STAMP;
-        const newer=same?false:((code&&VCODE)?code>VCODE:vcmp(ver,VERSION)>0);
+        const cmpKnown=(code>0&&VCODE>0)||(/^\d+(?:\.\d+)*$/.test(ver)&&/^\d+(?:\.\d+)*$/.test(VERSION));
+        if(!same&&!cmpKnown){_upd={state:'bad',at:Date.now()};updShow();updNote();try{hdrPaint();}catch(e){}return _upd;}
+        const newer=!same&&(code>0&&VCODE>0?code>VCODE:vcmp(ver,VERSION)>0);
         _upd=newer?{state:'new',ver:ver||('#'+code),stamp,url,sha,size,src:p,at:Date.now(),notes:String(j.notes||'')}:{state:'cur',ver:ver||('#'+code),stamp,src:p,at:Date.now()};}
       window.__updFails=0;updShow();updNote();try{hdrPaint();}catch(e){}
   /* التحديث الجاهز خطوة على محمد، فلازم يدخل في عدّاد «محتاج منك» بعد ما الفحص يخلص، مش قبله. */
@@ -9029,7 +9075,8 @@ async function checkUpd(force){
     }
   }
   if(!force)_upd={state:'silent'};
-  else if(last.code===404)_upd={state:'missing'};
+  else if(last.code===410)_upd={state:'none',at:Date.now()};
+  else if(last.code===404)_upd={state:'missing',at:Date.now()};
   else if(last.code===401||last.code===403)_upd={state:'auth'};
   else if(last.code===0){window.__updFails=(window.__updFails||0)+1;_upd=window.__updFails>=2?{state:'off'}:{state:'silent'};}
   else _upd={state:'fail',code:last.code};
@@ -9051,7 +9098,7 @@ function updNote(){const e=$('#upds');if(!e)return;const s=_upd.state;
       return;}
   }catch(err){}
   e.textContent=s==='new'?('نسخة جديدة '+_upd.ver+' متاحة على السيرفر (الحالي '+VERSION+')'):
-    s==='cur'?'أنت على آخر نسخة معروفة على السيرفر ('+(_upd.ver||'')+')':
+    s==='cur'?'مفيش تحديث متاح للنسخة دي ('+VERSION+')':
     s==='missing'?'ملف التحديث غير موجود على السيرفر: '+updPath()+' (404) - لا يعني أنك على آخر نسخة':
     s==='auth'?'السيرفر رفض قراءة ملف التحديث (401) - سجّل الدخول أولا':
     s==='off'?'تعذر الوصول للسيرفر لفحص التحديث':
@@ -9100,9 +9147,9 @@ const pfChip=st=>{const k=String(st||'');let cls='c-pri';
   else if(/قراره|محجوب/.test(k))cls='c-bad'; else if(/متوقف|موقوف|مش مستخدم|مش موصول/.test(k))cls='c-pri';
   return '<span class="chip '+cls+'" style="font-size:11px;max-width:52%;text-align:left;white-space:normal;line-height:1.4">'+esc(k||'غير معروف')+'</span>';};
 const pfAge=t=>{if(!t)return '';const a=qAge(t);return a?(' · '+esc(a)):'';};
-const pfCard=e=>{
+const pfCard=(e,historical)=>{
   let h='<div style="padding:9px 0;border-top:1px solid var(--line)">';
-  h+='<div class="row" style="gap:8px;align-items:flex-start"><b style="flex:1;font-size:13px;line-height:1.6">'+esc(e.title||'')+'</b>'+pfChip(e.state)+'</div>';
+  h+='<div class="row" style="gap:8px;align-items:flex-start"><b style="flex:1;font-size:13px;line-height:1.6">'+esc(e.title||'')+'</b>'+(historical?'':pfChip(e.state))+'</div>';
   const meta=[];
   if(e.owner)meta.push('المسؤول: '+esc(String(e.owner)));
   if(e.cadence)meta.push('الإيقاع: '+esc(String(e.cadence)));
@@ -9135,58 +9182,58 @@ function pfBlockedLines(arr){
   });
   return [...m.values()].map(x=>x.base+(x.kinds.has('تسجيل الدخول')?' — '+(x.kinds.has('الحساب')?'الحساب وتسجيل الدخول':'تسجيل الدخول'):''));
 }
-const pfGroup=(title,arr,open)=>{if(!arr||!arr.length)return '';
+const pfGroup=(title,arr,open,historical)=>{if(!arr||!arr.length)return '';
   const mix={};arr.forEach(e=>{const k=String(e.state||'');mix[k]=(mix[k]||0)+1;});
   const top=Object.keys(mix).sort((a,b)=>mix[b]-mix[a]).slice(0,2).map(k=>mix[k]+' '+k).join(' · ');
-  return '<details'+(open?' open':'')+' style="border-top:1px solid var(--line);padding:9px 0"><summary style="font-size:14px;cursor:pointer;font-weight:600">'+esc(title)+' <span class="mut" style="font-size:11px;font-weight:400">— '+arr.length+' · '+esc(top)+'</span></summary>'+
-    arr.map(pfCard).join('')+'</details>';};
+  return '<details'+(open?' open':'')+' style="border-top:1px solid var(--line);padding:9px 0"><summary style="font-size:14px;cursor:pointer;font-weight:600">'+esc(title)+' <span class="mut" style="font-size:11px;font-weight:400">— '+arr.length+(historical?'':' · '+esc(top))+'</span></summary>'+
+    arr.map(e=>pfCard(e,historical)).join('')+'</details>';};
 VIEWS.pln=async()=>{
-  let F=null,err='';
-  try{const R=await pubGetSt(PLAN_FILE_URL);if(R.ok&&R.data&&typeof R.data==='object')F=R.data;else err=pubErr(R);}catch(e){err='ما وصلش رد من المستضيف';}
-  if(F&&String(F.schema||'')!=='empire.plan/5'){err='صيغة غير معروفة: '+String(F.schema||'بلا صيغة');F=null;}
-  if(F&&!Array.isArray(F.stages)){err='الملف بلا مراحل';F=null;}
-  if(!F)return '<div class="card" style="border-color:var(--bad)"><b style="color:var(--bad)">ملف الخطة ما اتقراش</b>'+
-    '<div class="mut" style="margin-top:6px;line-height:1.9">'+esc(err||'سبب غير معروف')+'. ما بعرضش أرقام من الذاكرة، ولا نسخة محفوظة جوه التطبيق.</div>'+
-    '<div class="mut" style="margin-top:8px;font-size:11px">المسار: <span dir="ltr">empire-app/data/plan.json</span></div></div>';
-  window._PLAN=F;
-  const C=F.counts||{},gen=F.generated_at||'';
-  const hrs=(()=>{try{return (Date.now()-new Date(gen).getTime())/3600000;}catch(e){return null;}})();
-  const stale=(hrs!=null&&hrs>24);
-  let h='';
-  h+='<div class="card" style="border-color:var(--pri)"><div class="row"><b style="flex:1;font-size:15px">إحنا فين</b><span class="chip c-pri">الخطة</span></div>';
+  let F=null,bundledPlan=false;
+  window._PLAN=null;
+  try{
+    const R=await pubGetSt(PLAN_FILE_URL);
+    if(R&&R.ok&&R.data&&R.data.schema==='empire.plan/5'&&Array.isArray(R.data.stages)){
+      F=R.data;bundledPlan=R.bundled===true;
+    }
+  }catch(e){}
+  if(!F)return '<div class="card" style="border-color:var(--bad)"><b>تعذر قراءة الخطة</b><div class="mut" style="margin-top:6px;line-height:1.9">حالة الخطة مش متاحة دلوقتي.</div></div>';
+  const C=F.counts||{},gen=F.generated_at||'',saved=Date.parse(gen);
+  const dated=Number.isFinite(saved)&&saved<=Date.now();
+  const historicalPlan=bundledPlan||!dated||Date.now()-saved>86400000;
+  if(!historicalPlan)window._PLAN=F;
+  let h='<div class="card" style="border-color:'+(historicalPlan?'var(--warn)':'var(--pri)')+'"><div class="row"><b style="flex:1;font-size:15px">'+(historicalPlan?'نسخة سابقة من الخطة':'إحنا فين')+'</b><span class="chip '+(historicalPlan?'c-warn':'c-pri')+'">'+(historicalPlan?'مش حالة دلوقتي':'الخطة')+'</span></div>';
+  if(historicalPlan)h+='<div class="mut" style="margin-top:6px;font-size:12px;color:var(--warn);line-height:1.8">'+(bundledPlan?'الخطة اللي ظاهرة محفوظة في نسخة التطبيق. ما اتأكدش تحديثها من المصدر.':'مافيش قراءة حديثة مؤكدة للخطة.')+'</div>';
+  h+='<div class="mut" style="margin-top:8px;font-size:11px">'+(dated?'تاريخ النسخة: '+esc(eaDT(gen))+pfAge(gen):'تاريخ النسخة مش معروف')+'</div>';
   h+='<div class="mut" style="margin-top:8px;line-height:1.9;font-size:13px">'+
-     [['stages','مراحل'],['plans','خطط'],['plans_extra','خطط إضافية'],['products','منتجات'],['subscriptions','اشتراكات'],['sites','مواقع'],['ops','تشغيل'],['devices','أجهزة']].filter(x=>C[x[0]]!=null).map(x=>esc(x[1])+' '+esc(String(C[x[0]]))).join(' · ')+'</div>';
-  h+='<div class="mut" style="margin-top:8px;font-size:11px">آخر بناء للملف: '+esc(eaDT(gen))+pfAge(gen)+'</div>';
-  if(stale)h+='<div class="mut" style="margin-top:6px;font-size:12px;color:var(--warn);line-height:1.8">الملف أقدم من ٢٤ ساعة، فاللي تحت مش حالة دلوقتي — دي آخر قراءة معروفة.</div>';
-  h+='</div>';
+     [['stages','مراحل'],['plans','خطط'],['plans_extra','خطط إضافية'],['products','منتجات'],['subscriptions','اشتراكات'],['sites','مواقع'],['ops','تشغيل'],['devices','أجهزة']].filter(x=>C[x[0]]!=null).map(x=>esc(x[1])+' '+esc(String(C[x[0]]))).join(' · ')+'</div></div>';
   if(F.chain)h+='<div class="card"><b style="font-size:13px">السلسلة</b><div class="mut" style="margin-top:6px;font-size:12px;line-height:1.9">'+esc(F.chain)+'</div></div>';
   const all=[].concat(F.stages||[],F.plans||[],F.plans_extra||[],F.products||[],F.promo||[],F.subscriptions||[],F.ops||[],F.devices||[],F.sites||[],F.state||[],F.how||[],F.cadence||[]);
   const running=all.filter(e=>/^شغال/.test(String(e.state||''))).map(e=>e.title).filter(Boolean);
   const blocked=pfBlockedLines(all.filter(e=>/قراره|محجوب/.test(String(e.state||''))));
-  if(running.length)h+='<h2>شغال دلوقتي</h2><div class="card"><div class="mut" style="line-height:2;font-size:12px">'+running.slice(0,12).map(esc).join(' · ')+(running.length>12?' …':'')+'</div></div>';
-  if(blocked.length)h+='<h2>واقف على قرارك</h2><div class="card"><div class="mut" style="line-height:2;font-size:12px">'+blocked.slice(0,12).map(esc).join(' · ')+'</div></div>';
+  if(!historicalPlan&&running.length)h+='<h2>شغال دلوقتي</h2><div class="card"><div class="mut" style="line-height:2;font-size:12px">'+running.slice(0,12).map(esc).join(' · ')+(running.length>12?' …':'')+'</div></div>';
+  if(!historicalPlan&&blocked.length)h+='<h2>واقف على قرارك</h2><div class="card"><div class="mut" style="line-height:2;font-size:12px">'+blocked.slice(0,12).map(esc).join(' · ')+'</div></div>';
   h+='<h2>الخطة كلها</h2><div class="card">';
-  h+=pfGroup('المراحل',F.stages,true);
-  h+=pfGroup('خطط',F.plans,false);
-  h+=pfGroup('خطط إضافية',F.plans_extra,false);
-  h+=pfGroup('المنتجات',F.products,false);
-  h+=pfGroup('الترويج',F.promo,false);
-  h+=pfGroup('الاشتراكات',F.subscriptions,false);
-  h+=pfGroup('التشغيل',F.ops,false);
-  h+=pfGroup('الأجهزة',F.devices,false);
-  h+=pfGroup('المواقع',F.sites,false);
-  h+=pfGroup('حالة الأصول',F.state,false);
-  h+=pfGroup('إزاي بيشتغل',F.how,false);
-  h+=pfGroup('الإيقاع',F.cadence,false);
-  h+=pfGroup('الذكاء الاصطناعي',F.ai,false);
-  h+=pfGroup('التطبيقات',F.apps,false);
-  h+=pfGroup('الملكية الفكرية',F.ip,false);
-  h+=pfGroup('السلسلة',F.series,false);
-  h+=pfGroup('الأحداث',F.events,false);
-  h+=pfGroup('أول خطوات',F.start,false);
-  h+=pfGroup('سياسة العمر',F.age_policy,false);
+  h+=pfGroup('المراحل',F.stages,true,historicalPlan);
+  h+=pfGroup('خطط',F.plans,false,historicalPlan);
+  h+=pfGroup('خطط إضافية',F.plans_extra,false,historicalPlan);
+  h+=pfGroup('المنتجات',F.products,false,historicalPlan);
+  h+=pfGroup('الترويج',F.promo,false,historicalPlan);
+  h+=pfGroup('الاشتراكات',F.subscriptions,false,historicalPlan);
+  h+=pfGroup('التشغيل',F.ops,false,historicalPlan);
+  h+=pfGroup('الأجهزة',F.devices,false,historicalPlan);
+  h+=pfGroup('المواقع',F.sites,false,historicalPlan);
+  h+=pfGroup('حالة الأصول',F.state,false,historicalPlan);
+  h+=pfGroup('إزاي بيشتغل',F.how,false,historicalPlan);
+  h+=pfGroup('الإيقاع',F.cadence,false,historicalPlan);
+  h+=pfGroup('الذكاء الاصطناعي',F.ai,false,historicalPlan);
+  h+=pfGroup('التطبيقات',F.apps,false,historicalPlan);
+  h+=pfGroup('الملكية الفكرية',F.ip,false,historicalPlan);
+  h+=pfGroup('السلسلة',F.series,false,historicalPlan);
+  h+=pfGroup('الأحداث',F.events,false,historicalPlan);
+  h+=pfGroup('أول خطوات',F.start,false,historicalPlan);
+  h+=pfGroup('سياسة العمر',F.age_policy,false,historicalPlan);
   h+='</div>';
-  h+='<h2>اسأل الخطة</h2><div class="card"><div class="row" style="gap:8px"><input class="f" id="pla_in" placeholder="إحنا فين؟" style="flex:1"><button class="btn" id="pla_go" style="padding:10px 14px">اسأل</button></div>'+
+  if(!historicalPlan)h+='<h2>اسأل الخطة</h2><div class="card"><div class="row" style="gap:8px"><input class="f" id="pla_in" placeholder="إحنا فين؟" style="flex:1"><button class="btn" id="pla_go" style="padding:10px 14px">اسأل</button></div>'+
      '<div class="row" style="gap:8px;margin-top:8px"><button class="btn" data-pla="إحنا فين" style="padding:8px 12px;font-size:12px">إحنا فين</button><button class="btn" data-pla="إيه شغال" style="padding:8px 12px;font-size:12px">إيه شغال</button><button class="btn" data-pla="إيه واقف" style="padding:8px 12px;font-size:12px">إيه واقف</button></div>'+
      '<div id="pla_out" class="mut" style="margin-top:10px;line-height:1.9"></div></div>';
   return h;
