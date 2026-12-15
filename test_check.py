@@ -373,6 +373,23 @@ def test_typed_pages():
     cat = pg("category", 300, 10, "x " * 300)
     c3 = check.type_checks("category", cat, {"status": 200, "url": "https://a.example/c/"}, "https://a.example/")
     cases.append(("category مفيهوش حد 1200", c3["pt.cat_intro"] is True and "pt.not_thin" not in c3 and c3["pt.cat_quality"] is None))
+    # oq.6: مسار فيه .. بيتطبّع، و403/429 على نطاق بيحجب البوتات = حجب مش موت (قرار Main 15 ديسمبر 05:38)
+    cases.append((".. في المسار بيتطبّع", check.norm("https://a.com/x/y/../z.html") == check.norm("https://a.com/x/z.html")))
+    cases.append(("clean_url بيشيل ..", check.clean_url("https://a.com/x/y/../z.html") == "https://a.com/x/z.html"))
+    cases.append(("britannica نطاق حاجب", check.is_bot_wall("https://www.britannica.com/topic/x")))
+    _rf = check.fetch
+    def _fake(u, **kw):
+        if "britannica.com" in u: return {"url": u, "status": 403, "body": "", "blocked": False}
+        if "200soft" in u: return {"url": u, "status": 200, "body": "<html><title>Access Denied</title><body>no</body></html>", "blocked": False}
+        return {"url": u, "status": 200, "body": "<html><body>ok</body></html>", "blocked": False}
+    check.fetch = _fake
+    try:
+        r1 = check.links_check_soft(["https://www.britannica.com/topic/x"], 5)[0]
+        cases.append(("403 من نطاق حاجب = حجب مش ميت", r1["broken"] is False and r1["unverified"] is True))
+        r2 = check.links_check_soft(["https://www.britannica.com/200soft"], 5)[0]
+        cases.append(("صفحة حجب 200 على نطاق حاجب = حجب", r2["broken"] is False))
+    finally:
+        check.fetch = _rf
     cases.append(("تعارض نوع", bool(check.type_conflict("category", pg("category", 1500, 3, "x")))))
     cases.append(("مفيش تعارض", not check.type_conflict("category", pg("category", 300, 12, "x"))))
     rows = [{"type": "policy", "eligible": True, "warnings": [{"status": "not measured"}]}, {"type": "policy", "eligible": True, "warnings": []}, {"type": "policy", "eligible": False, "warnings": []}]
