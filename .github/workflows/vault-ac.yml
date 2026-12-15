@@ -1,0 +1,101 @@
+name: vault-ac
+
+# His point, 15 Dec: on the accounts screen (ac) a row the bundled vault file answers for shows what the
+# file knows, and a row it does not answer for says «مش معروف» - not «غير مؤكد», and not a number the
+# app invented. Names and flags only: the file carries has_password, never a password.
+#
+# index.html is 1.9 MB, so the change is applied by this script and checked before it commits: an anchor
+# that moved stops the run instead of writing something else.
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - '.github/workflows/vault-ac.yml'
+
+permissions:
+  contents: write
+  actions: write
+
+jobs:
+  patch:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Apply the accounts-screen change
+        run: |
+          set -e
+          python3 - <<'PY'
+          import io, sys
+          P = 'android/app/src/main/assets/index.html'
+          s = io.open(P, encoding='utf-8').read()
+          before = s
+
+          HELPER = """/* 15 Dec (his point): the accounts screen must say what the bundled vault file knows, and «مش معروف»
+             for what it does not - never «غير مؤكد» for a row the file already answers for. Names and hosts only:
+             the file carries a flag, not a password. */
+          function vltAcIndex(){
+            if(window.__vltAc)return window.__vltAc;
+            var d=(typeof BUNDLED!=='undefined')?BUNDLED['vault-status']:null,by={},hosts={};
+            if(d&&Array.isArray(d.entries))d.entries.forEach(function(e){
+              var nm=gyNorm(String(e.name||''));if(!nm)return;
+              by[nm]=!!e.has_password;
+              var h=gyHostOf('https://'+String(e.name||'').replace(/[^\\x20-\\x7e]+/g,'').trim());
+              if(h)hosts[h]=by[nm];
+            });
+            window.__vltAc={by:by,hosts:hosts,total:(d&&d.count)||0,entries:(d&&d.entries)||[]};
+            return window.__vltAc;
+          }
+          function vltAcRow(r){
+            var I=vltAcIndex(),nm=gyNorm(String((r&&r.name)||''));
+            if(nm&&Object.prototype.hasOwnProperty.call(I.by,nm))return I.by[nm]?'v':'n';
+            var h=gyHostOf(String((r&&r.url)||''));if(h&&Object.prototype.hasOwnProperty.call(I.hosts,h))return I.hosts[h]?'v':'n';
+            return '';
+          }
+          function vltAcLine(){
+            var I=vltAcIndex(),e=I.entries||[],pw=0;
+            e.forEach(function(x){if(x&&x.has_password)pw++;});
+            if(!e.length)return '';
+            return '<div class="mut" style="margin-top:6px;font-size:11.5px;line-height:1.8">ملف الخزنة: '+ppN(e.length)+' حساب · '+ppN(pw)+' عليهم باسورد محفوظ · '+ppN(e.length-pw)+' بلا باسورد. الباسوردات نفسها مش في الشاشة دي.</div>';
+          }
+          function accAllHtml(rows,q){"""
+          edits = [
+              # 1) the helper, hung off accAllHtml so it exists before the rows are drawn
+              ("function accAllHtml(rows,q){", HELPER),
+              # 2) the row chip: a known answer is a label, an unknown one says «مش معروف»
+              ("const st=r.status?(ST[r.status]||['c-warn',String(r.status)]):['c-warn','غير مؤكد'];",
+               "const _vk=vltAcRow(r);const st=r.status?(ST[r.status]||['c-warn',String(r.status)]):(_vk==='v'?['c-ok','باسورد في الخزنة']:(_vk==='n'?['c-warn','بلا باسورد في الملف']:['c-warn','مش معروف']));"),
+              # 3) the summary line on the header card
+              ("<div class=\"mut\" style=\"margin-top:6px\">كل حساب وصفحة ومدونة وموقع يرسله السيرفر، في قائمة واحدة بلا تكرار. اضغط أي صف يفتح رابطه. لا كلمات مرور في هذه الشاشة.</div>${accSrcNote(AC.src)}</div>",
+               "<div class=\"mut\" style=\"margin-top:6px\">كل حساب وصفحة ومدونة وموقع يرسله السيرفر، في قائمة واحدة بلا تكرار. اضغط أي صف يفتح رابطه. لا كلمات مرور في هذه الشاشة.</div>${vltAcLine()}${accSrcNote(AC.src)}</div>"),
+              # 4) the note that described the old wording
+              ("الصف بلا حالة يظهر \"غير متاح\"، وبلا رابط يظهر \"رابط غير مسجل\"",
+               "الصف اللي ملف الخزنة مايعرفهوش يظهر «مش معروف»، وبلا رابط يظهر «رابط غير مسجل»"),
+          ]
+          for old, new in edits:
+              if s.count(old) != 1:
+                  print('REFUSING: anchor found %d times: %r' % (s.count(old), old[:70])); sys.exit(2)
+              s = s.replace(old, new, 1)
+              print('applied: %r' % old[:50])
+          io.open(P, 'w', encoding='utf-8').write(s)
+          print('bytes %d -> %d' % (len(before), len(s)))
+          PY
+      - name: Commit and push
+        run: |
+          set -e
+          git config user.name "vault ci"
+          git config user.email "ci@users.noreply.github.com"
+          git add -A
+          git commit -m "accounts screen: the vault file's numbers, and «مش معروف» for what it does not know"
+          for i in 1 2 3 4 5; do
+            git pull --rebase origin main || true
+            if git push origin HEAD:main; then echo "pushed on attempt $i"; break; fi
+            sleep 8
+          done
+      - name: Build the APK on the new main
+        run: |
+          curl -sS -X POST -H "Authorization: Bearer ${{ secrets.GITHUB_TOKEN }}" \
+            -H "Accept: application/vnd.github+json" \
+            "https://api.github.com/repos/${{ github.repository }}/actions/workflows/android-apk.yml/dispatches" \
+            -d '{"ref":"main"}' -o /dev/null -w "apk dispatch http %{http_code}\n"
