@@ -86,6 +86,8 @@ function renderCards(){
   const num=v=>(v===null||v===undefined)?0:v;
   const art=sites.reduce((a,s)=>a+num((s.articles||{}).pages),0);
   const arte=sites.reduce((a,s)=>a+num((s.articles||{}).eligible),0);
+  const artP=sites.reduce((a,s)=>a+num(((s.by_type||{}).article||{}).pass),0);
+  const artN=sites.reduce((a,s)=>a+num(((s.by_type||{}).article||{}).not_measured),0);
   const idx=sites.reduce((a,s)=>a+num((s.index_pages||{}).pages),0);
   const idxe=sites.reduce((a,s)=>a+num((s.index_pages||{}).eligible),0);
   const svc=sites.reduce((a,s)=>a+num(s.service_pages),0);
@@ -93,7 +95,7 @@ function renderCards(){
   const pct=(a,b)=>b?Math.round(1000*a/b)/10+'%':'—';
   el('#cards').innerHTML=[
     ['مواقع مقيسة',sites.length],['صفحات مفحوصة',pages],
-    ['مقالات مؤهلة',arte+' / '+art+' ('+pct(arte,art)+')'],
+    ['مقالات مؤهلة',arte+' / '+art+' ('+artP+' pass + '+artN+' غير مقيس)'],
     ['صفحات الفهرس',idxe+' / '+idx+' ('+pct(idxe,idx)+')'],
     ['خدمية (خارج السايت ماب)',svc],
     ['محجوبة عن الفاحص',RES.sites.length-sites.length]
@@ -140,7 +142,7 @@ async function show(i){
     <h3 style="margin:4px 0">${s.url}</h3>
     <div class="hint">اتفحص ${s.checked_at||''} · ${s.pages_checked} صفحة مفحوصة من ${s.pages_discovered} مكتشفة${s.crawl&&s.crawl.cut?' · <b>الزحف اتقطع</b>':''} · جاهزية جوجل ${pc(s.google_pct)} (${s.band||''})</div>
     <div class="cards" style="margin:12px 0">
-      <div class="card"><div class="k">مقالات مؤهلة</div><div class="v">${a.eligible||0} / ${a.pages||0}</div></div>
+      <div class="card"><div class="k">مقالات مؤهلة</div><div class="v">${a.eligible||0} / ${a.pages||0} <span class="hint">(${((s.by_type||{}).article||{}).pass||0} pass + ${((s.by_type||{}).article||{}).not_measured||0} غير مقيس)</span></div></div>
       <div class="card"><div class="k">صفحات الفهرس</div><div class="v">${x.eligible||0} / ${x.pages||0}</div></div>
       <div class="card"><div class="k">خدمية (خارج السايت ماب بالنوع)</div><div class="v">${s.service_pages||0}</div></div>
       <div class="card"><div class="k">overqualified (مقالات بس)</div><div class="v">${pc(s.overqualified_pct)}</div></div>
