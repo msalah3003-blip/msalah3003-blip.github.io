@@ -143,7 +143,7 @@ def shell(title, desc, body, path, bodyclass="", ld=None, crumbs=None, head_extr
 def status(p):
     if linked(p):
         a = p["affiliate"]; pr = a.get("price"); price = ""
-        if pr: price = '<p class="price">%s %s%s <span>%s %s</span></p>' % (e(pr["amount"]), e(pr["currency"]), (" " + e(pr["per"])) if pr.get("per") else "", e(S["price_read"]), e(pr["read_at"]))
+        if pr: price = '<p class="price" dir="auto">%s %s%s <span dir="auto">%s %s</span></p>' % (e(pr["amount"]), e(pr["currency"]), (" " + e(pr["per"])) if pr.get("per") else "", e(S["price_read"]), e(pr["read_at"]))
         label = S["status_linked"] if a.get("product_link") else S["status_search_buy"]
         return '<div class="buy linked">%s<a class="btn buybtn" rel="sponsored nofollow noopener" href="%s">%s</a></div>' % (price, e(a["url"]), e(label))
     return '<div class="buy review"><p class="tag">%s</p></div>' % e(S["status_review"])
@@ -302,7 +302,7 @@ def pdate(s):
 
 
 def money(r):
-    return "%s %s" % (r["price"], r["currency"])
+    return '<bdi dir="auto">%s %s</bdi>' % (r["price"], r["currency"])
 
 
 def price_page(prod):
