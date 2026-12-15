@@ -125,9 +125,11 @@ def main():
     for f in files:
         base = os.path.basename(f['path'])
         (present if os.path.exists(os.path.join(HERE, base)) else missing).append((f, base))
+    REPO_ONLY = ('.py',)   # the publish guard keeps scripts out of the artifact
     file_rows = ''.join(
         '<li><span class="nm">%s</span><span class="note">%s · %s ك.ب · <bdi dir="ltr">%s</bdi></span></li>'
-        % ('<a href="%s">%s</a>' % (base, base) if True else base, 'مرفوع' if True else '',
+        % (('<bdi dir="ltr">%s</bdi> - في الريبو، مش منشور على الموقع (حارس النشر بيمنع السكربتات)' % base)
+           if base.endswith(REPO_ONLY) else ('<a href="%s">%s</a>' % (base, base)), 'مرفوع' if True else '',
            n(round(f['bytes'] / 1024)), f['sha256'][:12])
         for f, base in present)
     missing_rows = ''.join('<li><span class="nm"><bdi dir="ltr">%s</bdi></span><span class="note">مش مرفوع في الريبو</span></li>' % f['path'] for f, base in missing)
