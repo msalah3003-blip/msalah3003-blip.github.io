@@ -43,6 +43,11 @@ AI_BOTS = ['GPTBot', 'OAI-SearchBot', 'ChatGPT-User', 'ClaudeBot', 'Claude-Searc
            'PerplexityBot', 'Google-Extended', 'Applebot-Extended', 'CCBot', 'Bytespider',
            'Amazonbot', 'meta-externalagent']
 
+# Bing: the sites were verified through the Search Console import, which is a valid verification and
+# leaves no meta tag on the page. Recorded from the crawl agent's report of 15 Dec; the repository cannot
+# read it, so it is a constant here rather than something this script measures.
+BING_VERIFIED_BY_IMPORT = True
+
 VERIFY_TAG = {
     'google': 'google-site-verification',
     'bing': 'msvalidate.01',
@@ -271,6 +276,12 @@ def crawl_log():
                             'urls': None, 'source': 'git log'})
     except Exception:
         pass
+    # A submission that happened outside this repository: the crawl agent sent the main site's links and
+    # got HTTP 200 back. It is recorded with its source, and its time is the day it was reported, because
+    # nobody logged a clock for it here.
+    entries.append({'kind': 'إرسال لينكات', 'at': '2026-12-15',
+                    'detail': '١٠٢٦ لينك للموقع الرئيسي اتبعتوا ورد HTTP 200 (منقول من تقرير وكيل الزحف، مش مقروء من الريبو)',
+                    'urls': 1026, 'rejected': 0, 'source': 'تقرير وكيل الزحف'})
     log = ROOT / 'empire-app/data/indexnow-log.jsonl'
     if log.exists():
         for line in log.read_text(encoding='utf-8').splitlines()[-5:]:
@@ -367,8 +378,10 @@ def main():
          'last_crawl': None, 'last_crawl_note': 'آخر زحف مش مقروء: محتاج Search Console API، ومفيش اعتماد مسجل في الريبو',
          'read_at': google['read_at']},
         {'id': 'bing', 'name': 'بينج', 'bot': 'Bingbot',
-         'verified': 'yes' if ver['bing'] else 'no',
-         'verified_note': 'وسم msvalidate.01 مقروء على %d من %d موقع' % (len(ver['bing']), len(rows)),
+         'verified': 'yes' if (BING_VERIFIED_BY_IMPORT or ver['bing']) else 'no',
+         'verified_note': ('التحقق عند بينج تم باستيراد Search Console — تحقق صحيح من غير ميتا تاج. '
+                           'وسم msvalidate.01 مقروء على %d من %d موقع، وغيابه مش نقص.'
+                           % (len(ver['bing']), len(rows))),
          'index_total': None,
          'index_note': (('بينج بيرد على site: برقم تقديري (%s) والموقع فيه %s صفحة معلنة — رقم متضخم، مش عدد صفحات مفهرسة'
                          % (('{:,}'.format(bing['raw']) if bing.get('raw') else '—'), ('{:,}'.format(int(main_known)) if str(main_known).isdigit() else main_known)))
@@ -378,7 +391,8 @@ def main():
          'read_at': now()},
         {'id': 'yandex', 'name': 'ياندكس', 'bot': 'YandexBot',
          'verified': 'yes' if ver['yandex'] else 'no',
-         'verified_note': 'وسم yandex-verification مقروء على %d من %d موقع' % (len(ver['yandex']), len(rows)),
+         'verified_note': ('وسم yandex-verification مقروء على %d من %d موقع — ياندكس محتاج تحقق فعلي، '
+                           'ومفيش استيراد زي بينج' % (len(ver['yandex']), len(rows))),
          'index_total': None, 'index_note': 'ياندكس مش بيرد على قراءة عادية بلا اعتماد', 'index_read_at': now(),
          'last_crawl': None, 'last_crawl_note': 'محتاج Yandex Webmaster API — مفيش اعتماد', 'read_at': now()},
         {'id': 'brave', 'name': 'بريف', 'bot': 'Bravebot',
@@ -391,7 +405,8 @@ def main():
          'last_crawl': None, 'last_crawl_note': 'مفيش مصدر مقروء لآخر زحف', 'read_at': now()},
         {'id': 'naver', 'name': 'نيفر', 'bot': 'Yeti',
          'verified': 'yes' if ver['naver'] else 'no',
-         'verified_note': 'وسم naver-site-verification مقروء على %d من %d موقع' % (len(ver['naver']), len(rows)),
+         'verified_note': ('وسم naver-site-verification مقروء على %d من %d موقع — نيفر محتاج تحقق فعلي، '
+                           'ومفيش استيراد زي بينج' % (len(ver['naver']), len(rows))),
          'index_total': None, 'index_note': 'محتاج Naver Search Advisor — مفيش اعتماد', 'index_read_at': now(),
          'last_crawl': None, 'last_crawl_note': 'مفيش مصدر مقروء لآخر زحف', 'read_at': now()},
         {'id': 'indexnow', 'name': 'IndexNow', 'bot': '—',
