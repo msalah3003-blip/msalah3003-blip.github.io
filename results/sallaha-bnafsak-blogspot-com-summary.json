@@ -1,93 +1,145 @@
 {
  "url": "https://sallaha-bnafsak.blogspot.com",
- "checked_at": "2026-12-15T08:31:17+0000",
- "measured_at": "2026-12-15T08:31:17+0000",
- "checker_version": null,
+ "checked_at": "2026-12-15T10:54:08+0000",
+ "measured_at": "2026-12-15T10:54:08+0000",
+ "checker_version": "1.10.9",
  "confirmed_unchanged_at": null,
  "unchanged_runs": null,
- "pages_checked": 0,
- "pages_discovered": 0,
- "crawl": {},
+ "pages_checked": 15,
+ "pages_discovered": 16,
+ "crawl": {
+  "found": 16,
+  "cut": false,
+  "seconds": 24.1,
+  "budget_s": 90,
+  "depth": 3
+ },
  "gate": {
   "articles": {
-   "pages": 0,
-   "eligible": 0,
-   "pct": null
+   "pages": 10,
+   "eligible": 9,
+   "pct": 90.0
   },
   "index_pages": {
    "pages": 0,
    "eligible": 0,
    "pct": null
   },
-  "by_type": null,
+  "by_type": {
+   "article": {
+    "pages": 10,
+    "pass": 9,
+    "fail": 1,
+    "not_measured": 0,
+    "unclassified": 0,
+    "type_conflicts": 0,
+    "note": "pass + fail + not_measured = الصفحات المقيسة؛ not_measured مش pass: الرقم ناقص لحد المراجعة."
+   },
+   "hub": {
+    "pages": 2,
+    "pass": 0,
+    "fail": 0,
+    "not_measured": 2,
+    "unclassified": 0,
+    "type_conflicts": 0,
+    "note": "pass + fail + not_measured = الصفحات المقيسة؛ not_measured مش pass: الرقم ناقص لحد المراجعة."
+   },
+   "category": {
+    "pages": 3,
+    "pass": 0,
+    "fail": 3,
+    "not_measured": 0,
+    "unclassified": 0,
+    "type_conflicts": 0,
+    "note": "pass + fail + not_measured = الصفحات المقيسة؛ not_measured مش pass: الرقم ناقص لحد المراجعة."
+   }
+  },
   "service_pages": 0,
-  "blocked_pages": null
+  "blocked_pages": 0
  },
  "overqualified": {
-  "pages": 0,
-  "pages_all12": 0,
-  "pct": null,
-  "pages_all12_any_operator": 0,
-  "pct_any_operator": null
+  "pages": 10,
+  "scope": "مقالات بس (type=article)",
+  "pages_all12": 9,
+  "pct": 90.0,
+  "pages_all12_confirmed": 9,
+  "pages_all12_any_operator": 9,
+  "pct_any_operator": 90.0,
+  "note": "all12 = صفر بنود فاشلة بين البنود المقيسة؛ confirmed = ومفيش بند غير مقيس كمان."
  },
  "site_items": [
   {
    "id": "1.1",
    "title": "الموقع يعمل دون أخطاء",
-   "status": "not measured",
-   "evidence": "الفاحص محجوب (HTTP 429) — إعادة محاولة لاحقًا"
+   "status": "pass",
+   "evidence": "الرئيسية 200 · الصفحات [200, 200, 200, 200, 200, 200, 200, 200, 200, 200, 200, 200, 200, 200, 200]"
   },
   {
    "id": "1.2",
    "title": "HTTPS وشهادة SSL سليمة",
-   "status": "not measured",
-   "evidence": "الفاحص محجوب (HTTP 429) — إعادة محاولة لاحقًا"
+   "status": "pass",
+   "evidence": "https status=200 error=none"
   },
   {
    "id": "1.4",
    "title": "روابط HTTP تحول إلى HTTPS",
-   "status": "not measured",
-   "evidence": "الفاحص محجوب (HTTP 429) — إعادة محاولة لاحقًا"
+   "status": "pass",
+   "evidence": "http -> 200 https://sallaha-bnafsak.blogspot.com/"
   },
   {
    "id": "1.7",
    "title": "الصفحات المهمة تعيد 200",
-   "status": "not measured",
-   "evidence": "الفاحص محجوب (HTTP 429) — إعادة محاولة لاحقًا"
+   "status": "pass",
+   "evidence": "الرئيسية 200 · الصفحات [200, 200, 200, 200, 200, 200, 200, 200, 200, 200, 200, 200, 200, 200, 200] · sitemap ok"
   },
   {
    "id": "1.8",
    "title": "لا صفحات أساسية تتطلب تسجيل دخول",
-   "status": "not measured",
-   "evidence": "الفاحص محجوب (HTTP 429) — إعادة محاولة لاحقًا"
+   "status": "pass",
+   "evidence": "401/403=[]"
   },
   {
    "id": "2.2",
    "title": "Robots.txt لا يمنع الصفحات المهمة",
-   "status": "not measured",
-   "evidence": "الفاحص محجوب (HTTP 429) — إعادة محاولة لاحقًا"
+   "status": "pass",
+   "evidence": "Disallow=['Disallow: /search', 'Disallow: /share-widget']"
   },
   {
    "id": "2.4",
    "title": "لا يوجد X-Robots-Tag مانع",
-   "status": "not measured",
-   "evidence": "الفاحص محجوب (HTTP 429) — إعادة محاولة لاحقًا"
+   "status": "pass",
+   "evidence": "X-Robots-Tag noindex=0"
   },
   {
    "id": "2.5",
    "title": "Googlebot يصل إلى المحتوى الأساسي",
-   "status": "not measured",
-   "evidence": "الفاحص محجوب (HTTP 429) — إعادة محاولة لاحقًا"
+   "status": "pass",
+   "evidence": "Googlebot status=200 bytes=122930 من 122930"
   },
   {
    "id": "2.6",
    "title": "المحتوى الأساسي يظهر لمحرك البحث",
-   "status": "not measured",
-   "evidence": "الفاحص محجوب (HTTP 429) — إعادة محاولة لاحقًا"
+   "status": "pass",
+   "evidence": "كلمات HTML الخام=12742 (لو الصفحة SPA يبقى محتاج تنفيذ JS)"
   }
  ],
- "top_failing": [],
- "no_failing_item_pages": [],
- "no_failing_item_total": 0,
+ "top_failing": [
+  {
+   "id": "oq.1",
+   "articles": 1
+  }
+ ],
+ "no_failing_item_pages": [
+  "https://sallaha-bnafsak.blogspot.com/2026/12/blog-post_668.html",
+  "https://sallaha-bnafsak.blogspot.com/2026/12/blog-post_359.html",
+  "https://sallaha-bnafsak.blogspot.com/2026/12/blog-post_495.html",
+  "https://sallaha-bnafsak.blogspot.com/2026/12/blog-post_834.html",
+  "https://sallaha-bnafsak.blogspot.com/2026/12/blog-post_902.html",
+  "https://sallaha-bnafsak.blogspot.com/2026/12/blog-post.html",
+  "https://sallaha-bnafsak.blogspot.com/2026/12/blog-post_13.html",
+  "https://sallaha-bnafsak.blogspot.com/2026/12/blog-post_713.html",
+  "https://sallaha-bnafsak.blogspot.com/2026/12/blog-post_266.html"
+ ],
+ "no_failing_item_total": 9,
  "no_failing_item_scope": "مقالات بس"
 }
