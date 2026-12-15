@@ -17,7 +17,7 @@ from urllib.request import Request, urlopen
 from urllib.error import HTTPError, URLError
 from html.parser import HTMLParser
 
-CHECKER_VERSION = "1.10.5"  # اطبعها بـ--version وتظهر في كل مخرج؛ لو رقمها قديم عندك يبقى نسختك قديمة
+CHECKER_VERSION = "1.10.6"  # اطبعها بـ--version وتظهر في كل مخرج؛ لو رقمها قديم عندك يبقى نسختك قديمة
 HERE = os.path.dirname(os.path.abspath(__file__))
 SPEC_PATH = os.path.join(HERE, "standards.json")
 UA = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Safari/537.36"
@@ -339,21 +339,28 @@ def ar_norm(s):
         s = s.replace(a, b)
     return re.sub(r"\s+", " ", s).strip().lower()
 NUM = r"\d[\d.,]*"
+_LATIN = str.maketrans("٠١٢٣٤٥٦٧٨٩۰۱۲۳۴۵۶۷۸۹\u066b\u066c", "01234567890123456789.,")
+
+def to_latin_digits(s):
+    """تطبيع الأرقام الهندية/الفارسية للاتينية + الفاصلة العشرية العربية قبل مطابقة جملة الحساب.
+    المقال عربي والأرقام الهندية مقبولة؛ شكل الرقم مش سبب رفض (قرار Main 15 ديسمبر 02:38)."""
+    return (s or "").translate(_LATIN)
 OPS_ANY = r"[+\-−×÷]"
 OPS_LEGACY = r"[×÷]"
+_RESULT_RE = re.compile(r"[=≈]")   # الناتج بيتكتب = أو ≈ (≈ مش خطأ رياضي: ٢١٢ ÷ ١١ ≈ ١٩٫٣)
 
 def _calc(text, ops):
-    t = text or ""
+    t = to_latin_digits(text)
     pat = _SEG + "{0,90}" + ops + _SEG + "{0,90}"
     for m in re.finditer(pat, t):
         seg = m.group(0)
-        if "=" not in seg:
+        if not _RESULT_RE.search(seg):
             continue
         if not re.search(NUM, seg):
             continue
         if not re.search(ops + r"\s*" + NUM, seg):
             continue
-        if not re.search(r"=\s*[−\-]?[0-9]", seg):   # الناتج لازم بأرقام لاتينية
+        if not re.search(r"[=≈]\s*[−\-]?[0-9]", seg):   # الناتج: = أو ≈ (قرار Main 15 ديسمبر 02:40)
             continue
         return True
     return False
@@ -372,9 +379,9 @@ def calc_nonlatin(text):
     return False
 
 def calc_any(text):
-    """جملة حساب بأي عملية بأرقام لاتينية: النقطة العشرية المتطرفة مش بتقطع الجملة، والعملية لازم يبقى جنبها رقم (مش تاريخ زي 2026-12-14)."""
-    for seg in re.split(r"(?<!\d)\.(?!\d)|\n", text or ""):
-        if "=" not in seg or not re.search(r"[0-9]", seg):
+    """جملة حساب بأي عملية: النقطة العشرية المتطرفة مش بتقطع الجملة، والعملية لازم يبقى جنبها رقم (مش تاريخ زي 2026-12-14). الأرقام الهندية بتتطبّع للاتينية الأول."""
+    for seg in re.split(r"(?<!\d)\.(?!\d)|\n", to_latin_digits(text)):
+        if not _RESULT_RE.search(seg) or not re.search(r"[0-9]", seg):
             continue
         for m in re.finditer(r"(?<!\d)[×÷+\-−](?!\d)", seg):
             if re.search(r"[0-9]", seg[max(0, m.start() - 25): m.end() + 25]):
@@ -677,7 +684,8 @@ def links_check_soft(urls, cap):
     return out
 
 def source_dup_domains(external_urls, excl=None):
-    """oq.11: العدّ على المصادر المميزة (نفس الـURL مكرر = مصدر واحد).
+    """oq.11: العدّ على المصادر المميزة (نفس الـURL مكرر = مصدر واحد، وعائلة ويكيميديا = مصدر واحد، ونطاقات المنصات مستبعدة).
+    السقف من standards.json: thresholds.max_urls_per_domain — أكتر من كده URLs لنفس النطاق = فشل (قرار محمد 15 ديسمبر 02:57).
     بيرجع {نطاق: [مصادر مميزة]} لكل نطاق ليه أكتر من مصدر مختلف — أي مفتاح هنا = فشل."""
     excl = EXCL if excl is None else excl
     per, seen = {}, set()
@@ -687,10 +695,11 @@ def source_dup_domains(external_urls, excl=None):
             continue
         seen.add(n)
         d = etld1(urlparse(u).netloc)
-        if not d or d in excl:
+        if not d or d in excl or is_wiki(d):
             continue
         per.setdefault(d, set()).add(n)
-    return {d: sorted(v) for d, v in per.items() if len(v) > 1}
+    cap = int(TH.get("max_urls_per_domain", 1))
+    return {d: sorted(v) for d, v in per.items() if len(v) > cap}
 
 def links_check(urls, cap):
     urls = urls[:cap]
@@ -1153,7 +1162,8 @@ def eval_page(pg, ev, inbound, title_count):
         "oq.2": "مؤسسات=%d %s" % (len(doms), doms[:6]),
         "oq.3": "غير ويكيميديا=%d %s" % (len(nonwiki), nonwiki[:6]),
         "oq.4": "روابط داخلية=%d · رابط الرئيسية=%s" % (len(p["internal"]), home_ok),
-        "oq.5": "جملة × أو ÷ بناتج=%s" % checks["oq.5"],
+        "oq.5": ("جملة × أو ÷ بناتج=True" if checks["oq.5"] else
+                 ("مفيش جملة × أو ÷ بناتج (فيه جملة حساب بعملية تانية بس)" if checks["oq.5b"] else "مفيش جملة × أو ÷ بناتج")),
         "oq.5b": ("جملة بأي عملية بناتج=%s" % checks["oq.5b"]) if checks["oq.5b"] else
                  ("جملة حساب بأرقام هندية/فارسية — المعيار بيطلب أرقام لاتينية" if calc_nonlatin(p["text"]) else "مفيش جملة حساب بناتج"),
         "oq.6": "روابط ميتة (داخلي+خارجي)=%s" % ("لا" if checks["oq.6"] else "فيه"),
@@ -1162,8 +1172,9 @@ def eval_page(pg, ev, inbound, title_count):
         "oq.8": "تكرار العنوان=%d" % title_count.get((p["title"] or "").strip(), 0),
         "oq.9": "canonical=%s" % (p["canonical"] or "ناقص"),
         "oq.10": "lang=%s dir=%s" % (lang or "ناقص", d or "ناقص"),
-        "oq.11": ("مصادر مميزة=%d · نطاقات مكررة=%s" % (len({norm(u).rstrip("/") for u in p["external"]}),
-                   list(source_dup_domains(p["external"], _exh).keys()) or "صفر")),
+        "oq.11": ("مصادر مميزة=%d · نطاقات فوق السقف %d=%s" % (len({norm(u).rstrip("/") for u in p["external"]}),
+                   int(TH.get("max_urls_per_domain", 1)),
+                   ", ".join("%s×%d" % (k, len(v)) for k, v in sorted(source_dup_domains(p["external"], _exh).items())) or "صفر")),
         "oq.12": "شكل واحد بـalt وصفي=%s · صور=%d (المعلومة والترخيص مراجعة بشرية)" % (alt_ok and bool(p["imgs"]), len(p["imgs"])),
     }
     return checks, ev_map
