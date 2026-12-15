@@ -17,7 +17,7 @@ from urllib.request import Request, urlopen
 from urllib.error import HTTPError, URLError
 from html.parser import HTMLParser
 
-CHECKER_VERSION = "1.10.9"  # اطبعها بـ--version وتظهر في كل مخرج؛ لو رقمها قديم عندك يبقى نسختك قديمة
+CHECKER_VERSION = "1.10.10"  # اطبعها بـ--version وتظهر في كل مخرج؛ لو رقمها قديم عندك يبقى نسختك قديمة
 HERE = os.path.dirname(os.path.abspath(__file__))
 SPEC_PATH = os.path.join(HERE, "standards.json")
 UA = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Safari/537.36"
@@ -337,6 +337,9 @@ class EditorialBody(HTMLParser):
     SKIP_MARKERS = frozenset({'related', 'breadcrumbs', 'crumbs', 'share', 'social-share', 'post-footer', 'sources', 'references', 'bibliography', 'srcnote', 'comments', 'disclaim', 'hero-stats', 'pagination', 'blogger-cta', 'cta', 'facts', 'card', 'cards', 'faq', 'ads', 'ad'})
     END = frozenset({'المصادر', 'المراجع', 'اقرأ كذلك', 'اقرأ أيضا', 'اقرأ التالي', 'مواضيع ذات صلة', 'صفحات تستاهل قراءتها', 'العناصر المنشورة في هذا القسم', 'references', 'sources', 'further reading', 'related articles', 'comments'})
 
+    # تصنيف النص المستثنى من عدّ المتن التحريري (تشخيص فقط، ما بيأثرش على body_words)
+    EXCL_CATS = ('lists', 'tables', 'captions', 'headings', 'cta', 'sources', 'other')
+
     def __init__(self):
         super().__init__(convert_charrefs=True)
         self.stack = []
@@ -344,6 +347,25 @@ class EditorialBody(HTMLParser):
         self.found = 0
         self.heading = None
         self.section_stop = set()
+        self.stop_cat = 'cta'  # تصنيف البلوك اللي وقف المتن (مصادر ولا روابط/CTA)
+        self.excl = {}  # (kind, cat) -> نصوص مستثناة، عشان نعدّ اللي جوه نفس حاوية المتن بس
+
+    @staticmethod
+    def excl_cat(tag, labels):
+        if tag in {'ul', 'ol', 'li', 'dl', 'dt', 'dd'}:
+            return 'lists'
+        if tag in {'table', 'thead', 'tbody', 'tfoot', 'tr', 'th', 'td', 'caption'}:
+            return 'tables'
+        if tag in {'figure', 'figcaption'}:
+            return 'captions'
+        if tag in {'h1', 'h2', 'h3', 'h4', 'h5', 'h6'}:
+            return 'headings'
+        if labels & {'cta', 'blogger-cta', 'related', 'share', 'social-share', 'breadcrumbs', 'crumbs',
+                     'hero-stats', 'pagination', 'ads', 'ad', 'comments', 'facts', 'card', 'cards', 'faq'}:
+            return 'cta'
+        if labels & {'sources', 'references', 'bibliography', 'srcnote', 'disclaim'}:
+            return 'sources'
+        return 'other'
 
     def handle_starttag(self, tag, attrs):
         a = dict(attrs)
@@ -357,7 +379,8 @@ class EditorialBody(HTMLParser):
         if tag in {'h2','h3','h4','h5','h6'} and not (self.stack and self.stack[-1][2]):
             self.heading = (tag, inherited, [])
         if tag not in self.VOID:
-            self.stack.append((tag, kind, excluded))
+            prev_cat = self.stack[-1][3] if self.stack else None
+            self.stack.append((tag, kind, excluded, prev_cat or (self.excl_cat(tag, labels) if excluded else None)))
 
     def handle_startendtag(self, tag, attrs):
         self.handle_starttag(tag, attrs)
@@ -370,10 +393,12 @@ class EditorialBody(HTMLParser):
             label = re.sub(r'\s+', ' ', ''.join(parts)).strip(' :：')
             if ar_norm(label) in {ar_norm(x).lower() for x in self.END}:
                 self.section_stop.add(kind)
+                low = ar_norm(label).lower()
+                self.stop_cat = 'sources' if any(w in low for w in ('مصادر', 'مراجع', 'sources', 'references', 'bibliography', 'further reading')) else 'cta'
             self.heading = None
         for at in range(len(self.stack) - 1, -1, -1):
             if self.stack[at][0] == tag:
-                _, kind, excluded = self.stack[at]
+                _, kind, excluded, _cat = self.stack[at]
                 del self.stack[at:]
                 if tag in self.BREAK and not excluded:
                     self.buffers[kind].append(' ')
@@ -382,17 +407,19 @@ class EditorialBody(HTMLParser):
     def handle_data(self, text):
         if self.heading:
             self.heading[2].append(text)
-        _, kind, excluded = self.stack[-1] if self.stack else ('', 0, False)
+        top = self.stack[-1] if self.stack else ('', 0, False, None)
+        _, kind, excluded, cat = top
         if not excluded and kind not in self.section_stop:
             self.buffers[kind].append(text)
+        elif excluded:
+            self.excl.setdefault((kind, cat or 'other'), []).append(text)
+        elif kind in self.section_stop:
+            # نص جوه المتن لكن بعد عنوان «المصادر/مواضيع ذات صلة» — بيتحسب مصادر مش متن
+            self.excl.setdefault((kind, self.stop_cat), []).append(text)
 
 
-def body_words_of_html(html):
+def _count_words(text):
     import unicodedata as ud
-    parser = EditorialBody()
-    parser.feed(html)
-    parser.close()
-    text = ''.join(parser.buffers[parser.found])
     # Letters start words; joining marks/apostrophes don't start extra words.
     in_word = False
     count = 0
@@ -406,6 +433,39 @@ def body_words_of_html(html):
         elif ch not in "'’" and ud.category(ch)[0] != 'M':
             in_word = False
     return count
+
+
+def body_words_of_html(html):
+    parser = EditorialBody()
+    parser.feed(html)
+    parser.close()
+    return _count_words(''.join(parser.buffers[parser.found]))
+
+
+def _excl_note(p):
+    """سطر تشخيصي: إيه اللي اتستثنى من عدّ المتن (قوايم/جداول/كابشن/عناوين/CTA/بعد المصادر)."""
+    ex = p.get("excluded_words") or {}
+    parts = [(k, ex.get(k) or 0) for k in ('lists', 'tables', 'captions', 'headings', 'cta', 'sources', 'other')]
+    parts = [(k, v) for k, v in parts if v]
+    if not parts:
+        return ""
+    names = {'lists': 'قوايم', 'tables': 'جداول', 'captions': 'كابشن', 'headings': 'عناوين',
+             'cta': 'CTA/روابط', 'sources': 'بعد عنوان المصادر', 'other': 'أخرى'}
+    return " · مستثنى: " + "، ".join("%s %d" % (names[k], v) for k, v in parts) + " (إجمالي %d)" % (ex.get('total') or 0)
+
+
+def excluded_words_of_html(html):
+    """كلمات اتستثنت من عدّ المتن التحريري، مقسّمة بالبلوك. تشخيص بس — مش بتأثر على oq.1."""
+    parser = EditorialBody()
+    parser.feed(html)
+    parser.close()
+    out = {cat: 0 for cat in EditorialBody.EXCL_CATS}
+    for (kind, cat), parts in parser.excl.items():
+        if kind != parser.found:
+            continue
+        out[cat if cat in out else 'other'] += _count_words(''.join(parts))
+    out['total'] = sum(out.values())
+    return out
 
 
 def parse(html, base):
@@ -443,7 +503,7 @@ def parse(html, base):
         "h1": d.h[1], "h2": d.h[2], "h3": d.h[3],
         "imgs": d.imgs, "internal": internal, "external": external,
         "domains": sorted(set(doms)), "n_external_links": len(doms),
-        "body_words": body_words_of_html(html), "words": words_main, "words_raw": words_of(text), "words_independent": words_independent, "text": text, "raw_words": words_of(" ".join(d.text)),
+        "body_words": body_words_of_html(html), "excluded_words": excluded_words_of_html(html), "words": words_main, "words_raw": words_of(text), "words_independent": words_independent, "text": text, "raw_words": words_of(" ".join(d.text)),
         "jsonld_types": jsonld_types, "scripts_head": d.scripts_head,
         "stylesheets": d.stylesheets, "nav_links": d.nav_links,
         "jsonld_raw": " ".join(d.jsonld),
@@ -1354,7 +1414,7 @@ def eval_page(pg, ev, inbound, title_count):
         checks["oq.5"] = "na"
         checks["oq.5b"] = "na"
     ev_map = {
-        "oq.1": "كلمات المتن التحريري=%d (الحد %d)" % (p["body_words"], TH["min_words_page"]),
+        "oq.1": "كلمات المتن التحريري=%d (الحد %d)%s" % (p["body_words"], TH["min_words_page"], _excl_note(p)),
         "oq.2": "مؤسسات=%d %s" % (len(doms), doms[:6]),
         "oq.3": "غير ويكيميديا=%d %s" % (len(nonwiki), nonwiki[:6]),
         "oq.4": "روابط داخلية=%d · رابط الرئيسية=%s" % (len(p["internal"]), home_ok),
@@ -1490,7 +1550,7 @@ def check_site(url, pages_n=None, psi=False):
                           "status": pg["status"], "type_why": ptype_why, "eligible": not reasons,
                           "declared_type": _decl or None, "unclassified": ptype == "article" and not _decl and not str(ptype_why).startswith("قاعدة URL"), "type_source": "meta" if _decl in DECLARED_TYPES else ("url_rule" if str(ptype_why).startswith("قاعدة URL") else "heuristic"), "type_conflict": _tc or None,
                           "passed_oq": passed, "passed_oq_any": passed_any,
-                          "body_words": pg["p"]["body_words"], "words": pg["p"]["words"], "words_independent": pg["p"].get("words_independent"),
+                          "body_words": pg["p"]["body_words"], "excluded_words": pg["p"].get("excluded_words"), "words": pg["p"]["words"], "words_independent": pg["p"].get("words_independent"),
                           "count_mismatch": bool(pg["p"].get("words") and pg["p"].get("words_independent") and
                                                  abs(pg["p"]["words"] - pg["p"]["words_independent"]) > 0.03 * max(pg["p"]["words"], 1)),
                           "title": pg["p"]["title"],

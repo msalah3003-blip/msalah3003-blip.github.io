@@ -76,6 +76,47 @@ def test_editorial_body():
     return bad
 
 
+EXCL_HTML = ('<html><body><nav>رئيسية أخبار رياضة فنون</nav><article class="post-body">'
+             '<p>واحد اتنين تلاتة أربعة خمسة ستة سبعة تمانية تسعة عشرة</p>'
+             '<ul><li>عنصر أول عنصر تاني</li><li>عنصر تالت</li></ul>'
+             '<table><tr><td>خانة واحدة</td></tr></table>'
+             '<figure><img src="x.jpg"><figcaption>كابشن الصورة هنا</figcaption></figure>'
+             '<h2>عنوان فرعي</h2>'
+             '<p>حداشر اتناشر تلاتاشر</p>'
+             '<h2>المصادر</h2><ul><li>مصدر أول</li><li>مصدر تاني</li></ul>'
+             '</article></body></html>')
+
+
+def test_excluded_words():
+    """excluded_words تشخيص بس: بيعدّ اللي اتستثنى بالبلوك، وما بيغيّرش body_words."""
+    bad = 0
+    p = check.parse(EXCL_HTML, 'https://s.example/')
+    ex = p.get('excluded_words') or {}
+    if p['body_words'] != 13:
+        bad += 1
+        print(f'FAIL excluded: body_words {p["body_words"]} != 13')
+    if not ex:
+        bad += 1
+        print('FAIL excluded: الحقل مش موجود')
+        return bad
+    if ex.get('lists', 0) < 3:
+        bad += 1
+        print(f'FAIL excluded lists: {ex.get("lists")} < 3')
+    if ex.get('tables', 0) != 2:
+        bad += 1
+        print(f'FAIL excluded tables: {ex.get("tables")} != 2')
+    if ex.get('captions', 0) != 3:
+        bad += 1
+        print(f'FAIL excluded captions: {ex.get("captions")} != 3')
+    if ex.get('headings', 0) != 2:
+        bad += 1
+        print(f'FAIL excluded headings: {ex.get("headings")} != 2')
+    if ex.get('total', 0) <= 0:
+        bad += 1
+        print('FAIL excluded total <= 0')
+    return bad
+
+
 def test_extract():
     import re as _re
     bad = 0
@@ -511,6 +552,7 @@ def main():
     total = len(CASES) + len(checks)
     bad += test_extract()
     bad += test_editorial_body()
+    bad += test_excluded_words()
     bad += test_discovery()
     bad += test_oq()
     bad += test_single_page()
@@ -518,7 +560,7 @@ def main():
     bad += test_page_type_redirect()
     bad += test_typed_pages()
     bad += test_incremental()
-    total += len(BODY_CASES) + len(HTML_CASES) + 1 + OQ_N + 13 + 11 + 1 + 8 + 7 + TYPED_N + INC_N
+    total += 1 + len(BODY_CASES) + len(HTML_CASES) + 1 + OQ_N + 13 + 11 + 1 + 8 + 7 + TYPED_N + INC_N
     print("%d/%d حالة صح" % (total - bad, total))
     return 1 if bad else 0
 
