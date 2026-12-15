@@ -15,8 +15,14 @@ permissions:
   contents: write
 
 concurrency:
-  group: site-registry
-  cancel-in-progress: true
+  # One queue per workflow, never one shared queue. GitHub keeps only ONE pending
+  # run per group, so a newer run cancels the older pending one and that work
+  # silently disappears. On 2026-12-15 at 08:08:08Z run 744 was cancelled this
+  # way: two pushes landed 57 seconds apart (08:07:16 and 08:08:08) and the
+  # second killed the first before it built anything. cancel-in-progress: true
+  # made it worse, because it cancels a run that is already working.
+  group: repo-writes-${{ github.workflow }}
+  cancel-in-progress: false
 
 jobs:
   build:
