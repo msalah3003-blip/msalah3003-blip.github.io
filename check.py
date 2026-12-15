@@ -17,7 +17,7 @@ from urllib.request import Request, urlopen
 from urllib.error import HTTPError, URLError
 from html.parser import HTMLParser
 
-CHECKER_VERSION = "1.10.4"  # اطبعها بـ--version وتظهر في كل مخرج؛ لو رقمها قديم عندك يبقى نسختك قديمة
+CHECKER_VERSION = "1.10.5"  # اطبعها بـ--version وتظهر في كل مخرج؛ لو رقمها قديم عندك يبقى نسختك قديمة
 HERE = os.path.dirname(os.path.abspath(__file__))
 SPEC_PATH = os.path.join(HERE, "standards.json")
 UA = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Safari/537.36"
@@ -30,6 +30,15 @@ SPEC = json.load(open(SPEC_PATH, encoding="utf-8"))
 TH = SPEC["thresholds"]
 WIKI = tuple(SPEC["sources"]["wiki_family"])
 EXCL = set(SPEC["sources"]["excluded_from_source_count"])
+
+def excl_for(host):
+    """قايمة الاستبعاد لموقع معين: الاستثناءات (sources.excluded_exceptions) بتشيل نطاق من الاستبعاد على مواقع محددة بس."""
+    host = (host or "").lower().split(":")[0]
+    out = set(EXCL)
+    for ex in SPEC["sources"].get("excluded_exceptions", []):
+        if any(host == h or host.endswith("." + h) for h in ex.get("applies_to_hosts", [])):
+            out.discard(ex["domain"])
+    return out
 TWO_PART = ("gov.eg","com.eg","org.eg","edu.eg","gov.sa","gov.ae","gov.qa","gov.kw","gov.bh","gov.om","gov.jo","gov.ma","gov.dz","gov.tn","gov.ly","gov.iq","gov.lb","gov.ng","gov.pk","gov.my","gov.sg","gov.hk","gov.tw","gov.au","gov.in","gov.br","gov.za","gov.tr","gov.mx","gov.ar","co.uk","com.eg","co.jp","com.br","com.au","co.in","com.tr","co.za","com.sa","com.ua","co.nz","com.mx","com.ar","co.kr","com.cn","or.jp","ne.jp","go.jp","ac.jp","gov.uk","org.uk","net.au","com.sg","com.my","com.ph","co.id","com.de","com.fr")
 CTX = ssl.create_default_context()
 
@@ -301,7 +310,8 @@ def parse(html, base):
             continue
         (internal if p.netloc.lower() == host else external).append(full)
     doms = [etld1(urlparse(u).netloc) for u in external]
-    doms = [x for x in doms if x and x not in EXCL]
+    _ex = excl_for(host)
+    doms = [x for x in doms if x and x not in _ex]
     jsonld_types = []
     for blob in d.jsonld:
         jsonld_types += re.findall(r'"@type"\s*:\s*"([^"]+)"', blob)
@@ -1117,7 +1127,8 @@ def eval_page(pg, ev, inbound, title_count):
         for u in p["internal"] if norm(u)
     )
     ext_dom = [etld1(urlparse(u).netloc) for u in p["external"]]
-    ext_dom = [d for d in ext_dom if d and d not in EXCL]
+    _exh = excl_for(urlparse(pg["url"]).netloc)
+    ext_dom = [d for d in ext_dom if d and d not in _exh]
     alt_ok = any(len((i["alt"] or "").strip()) >= TH["min_alt_len"] and (i["alt"] or "").strip().lower() not in GENERIC_ALT for i in p["imgs"])
     lang = (pg.get("lang") or "").lower()[:2]
     d = (pg.get("dir") or "").lower()
@@ -1134,7 +1145,7 @@ def eval_page(pg, ev, inbound, title_count):
         "oq.8": title_count.get((p["title"] or "").strip(), 0) == 1,
         "oq.9": bool(p["canonical"]) and norm(p["canonical"]) == norm(pg["url"]),
         "oq.10": bool(lang) and (d == ("rtl" if lang in RTL else "ltr")),
-        "oq.11": not source_dup_domains(p["external"]),
+        "oq.11": not source_dup_domains(p["external"], _exh),
         "oq.12": alt_ok and bool(p["imgs"]),
     }
     ev_map = {
@@ -1152,7 +1163,7 @@ def eval_page(pg, ev, inbound, title_count):
         "oq.9": "canonical=%s" % (p["canonical"] or "ناقص"),
         "oq.10": "lang=%s dir=%s" % (lang or "ناقص", d or "ناقص"),
         "oq.11": ("مصادر مميزة=%d · نطاقات مكررة=%s" % (len({norm(u).rstrip("/") for u in p["external"]}),
-                   list(source_dup_domains(p["external"]).keys()) or "صفر")),
+                   list(source_dup_domains(p["external"], _exh).keys()) or "صفر")),
         "oq.12": "شكل واحد بـalt وصفي=%s · صور=%d (المعلومة والترخيص مراجعة بشرية)" % (alt_ok and bool(p["imgs"]), len(p["imgs"])),
     }
     return checks, ev_map
