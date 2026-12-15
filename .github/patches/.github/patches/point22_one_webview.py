@@ -1,0 +1,369 @@
+#!/usr/bin/env python3
+"""point 22 - one persistent site WebView, no automatic hand-off, the session kept.
+
+Applied by .github/workflows/point22-patch.yml, once, on a runner that holds the repository. The site
+browser is replaced whole; the three small edits are exact string replacements and each one refuses to
+run when its target text is not there any more, so a repository that moved on fails here instead of
+being half-rewritten.
+
+  replaced : SiteBrowserActivity.java (the one site WebView, kept for the process)
+  edited   : MainActivity.openSite -> the site browser for every site, Google/Facebook included
+             MainActivity.onPause -> write the cookie jar to disk when the app leaves the foreground
+             VaultBridge.openOutside -> the site browser, not another app's browser
+             Notifier -> a notification link opens the site browser
+  created  : ci/point22/{in.html,out.html,proof.sh}, .github/workflows/point22.yml
+"""
+import base64, difflib, hashlib, os, sys
+
+SB = 'android/app/src/main/java/com/empire/control/SiteBrowserActivity.java'
+SB_SHA_BEFORE = '6b726eb8878fd45e71e10e01d3deed667d33f7ffa8e83191d8c5564c294f1cd4'
+SB_AFTER = ("""
+cGFja2FnZSBjb20uZW1waXJlLmNvbnRyb2w7CgppbXBvcnQgYW5kcm9pZC5hcHAuQWN0aXZpdHk7CmltcG9ydCBhbmRyb2lk
+LmNvbnRlbnQuQWN0aXZpdHlOb3RGb3VuZEV4Y2VwdGlvbjsKaW1wb3J0IGFuZHJvaWQuY29udGVudC5Db250ZXh0OwppbXBv
+cnQgYW5kcm9pZC5jb250ZW50LkludGVudDsKaW1wb3J0IGFuZHJvaWQuZ3JhcGhpY3MuQ29sb3I7CmltcG9ydCBhbmRyb2lk
+Lm5ldC5Vcmk7CmltcG9ydCBhbmRyb2lkLnV0aWwuTG9nOwppbXBvcnQgYW5kcm9pZC52aWV3LkdyYXZpdHk7CmltcG9ydCBh
+bmRyb2lkLnZpZXcuVmlldzsKaW1wb3J0IGFuZHJvaWQudmlldy5WaWV3R3JvdXA7CmltcG9ydCBhbmRyb2lkLndlYmtpdC5D
+b29raWVNYW5hZ2VyOwppbXBvcnQgYW5kcm9pZC53ZWJraXQuV2ViQ2hyb21lQ2xpZW50OwppbXBvcnQgYW5kcm9pZC53ZWJr
+aXQuV2ViUmVzb3VyY2VSZXF1ZXN0OwppbXBvcnQgYW5kcm9pZC53ZWJraXQuV2ViU2V0dGluZ3M7CmltcG9ydCBhbmRyb2lk
+LndlYmtpdC5XZWJWaWV3OwppbXBvcnQgYW5kcm9pZC53ZWJraXQuV2ViVmlld0NsaWVudDsKaW1wb3J0IGFuZHJvaWQud2lk
+Z2V0LkJ1dHRvbjsKaW1wb3J0IGFuZHJvaWQud2lkZ2V0LkZyYW1lTGF5b3V0OwppbXBvcnQgYW5kcm9pZC53aWRnZXQuTGlu
+ZWFyTGF5b3V0OwppbXBvcnQgYW5kcm9pZC53aWRnZXQuUHJvZ3Jlc3NCYXI7CmltcG9ydCBhbmRyb2lkLndpZGdldC5UZXh0
+VmlldzsKCi8qKgogKiAyLjExLjEgLSBwb2ludCAyMjogaGlzIHNpdGVzIG9wZW4gSU5TSURFIHRoZSBhcHAsIHNpZ25lZCBp
+biwgYW5kIHRoZSBzZXNzaW9uIGlzIHN0aWxsIHRoZXJlIG5leHQgdGltZS4KICoKICogQmVmb3JlIHRoaXMsIEFuZHJvaWQu
+b3BlbigpL29wZW5UYWIoKSBmcm9tIHRoZSBzY3JlZW5zIGhhbmRlZCBldmVyeSBzaXRlIGxpbmsgdG8gYW5vdGhlciBhcHAn
+cwogKiBicm93c2VyIChhIENocm9tZSBDdXN0b20gVGFiKSwgc28gdGhlIGFwcCBoYWQgbm8gc2Vzc2lvbiB3aXRoIGhpcyBz
+aXRlcyBhdCBhbGwgYW5kIGV2ZXJ5IHRhcCBzdGFydGVkCiAqIGZyb20gYSBjb2xkLCBzaWduZWQtb3V0IHBhZ2UuIFRoaXMg
+YWN0aXZpdHkgaXMgdGhlIGFwcCdzIG93biBzaXRlIGJyb3dzZXIsIGFuZCBpdCBpcyB0aGUgT05MWSBwbGFjZSBhCiAqIHdl
+YiBsaW5rIGxhbmRzOgogKgogKiAgLSBPTkUgV2ViVmlldyBmb3IgdGhlIHdob2xlIHByb2Nlc3MuIEl0IGlzIGJ1aWx0IG9u
+IHRoZSBhcHBsaWNhdGlvbiBjb250ZXh0IGFuZCBrZXB0IGluIGEgc3RhdGljCiAqICAgIGhvbGRlciwgc28gY2xvc2luZyB0
+aGUgYnJvd3NlciBhbmQgb3BlbmluZyBhbm90aGVyIHNpdGUgZG9lcyBub3QgdGhyb3cgdGhlIHBhZ2UsIHRoZSBoaXN0b3J5
+IG9yIHRoZQogKiAgICBzY3JvbGxpbmcgYXdheS4gSXRzIGNvb2tpZSBqYXIgaXMgdGhlIGFwcCdzIENvb2tpZU1hbmFnZXIs
+IHNvIGEgc2lnbi1pbiBvbiBhIHNpdGUgaXMgdGhlIHNhbWUgamFyCiAqICAgIHRoZSBhcHAncyBvdGhlciBXZWJWaWV3cyBy
+ZWFkLCBhbmQgaXQgaXMgZmx1c2hlZCB0byBkaXNrIHdoZW4gdGhlIGFwcCBsZWF2ZXMgdGhlIGZvcmVncm91bmQuIFRoYXQK
+ICogICAgaXMgd2hhdCBtYWtlcyB0aGUgc2Vzc2lvbiBzdXJ2aXZlIHRoZSBhcHAgYmVpbmcgY2xvc2VkIGFuZCByZW9wZW5l
+ZC4KICogIC0gc2V0U3VwcG9ydE11bHRpcGxlV2luZG93cyhmYWxzZSk6IGEgbGluayB0aGF0IGFza3MgZm9yIGEgbmV3IHdp
+bmRvdyAodGFyZ2V0PV9ibGFuaywgd2luZG93Lm9wZW4pCiAqICAgIG9wZW5zIGluIHRoaXMgc2FtZSBXZWJWaWV3IGluc3Rl
+YWQgb2YgYmVpbmcgZHJvcHBlZCBvciB0aHJvd24gYXQgYW5vdGhlciBhcHAuCiAqICAtIExpbmtzIHN0YXkgaW4gaGVyZS4g
+VGhlIG9uZSB3YXkgb3V0IGlzIGEgYnV0dG9uIEhFIHByZXNzZXMgKCLZhdiq2LXZgditIiksIGZvciB0aGUgcGFnZXMgdGhh
+dCByZWZ1c2UgdG8KICogICAgc2lnbiBpbiBpbnNpZGUgYW55IGFwcCdzIFdlYlZpZXcgKEdvb2dsZSBhbmQgRmFjZWJvb2sg
+ZG8gdGhhdCBvbiBwdXJwb3NlKS4gTm90aGluZyBsZWF2ZXMgdGhlIGFwcAogKiAgICBvbiBpdHMgb3duIGFueSBtb3JlLCB3
+aGljaCBpcyBleGFjdGx5IHdoYXQgcG9pbnQgMjIgYXNrZWQgZm9yLgogKiAgLSBOTyBKYXZhc2NyaXB0SW50ZXJmYWNlLCBl
+eGFjdGx5IGxpa2UgQnJvd3NlckFjdGl2aXR5OiBhIHBhZ2UgY2Fubm90IHJlYWNoIGludG8gdGhlIGFwcC4KICovCnB1Ymxp
+YyBjbGFzcyBTaXRlQnJvd3NlckFjdGl2aXR5IGV4dGVuZHMgQWN0aXZpdHkgewoKICBzdGF0aWMgZmluYWwgU3RyaW5nIEVY
+X1VSTCA9ICJ1cmwiOwogIHByaXZhdGUgc3RhdGljIGZpbmFsIFN0cmluZyBUQUcgPSAiRW1waXJlU2l0ZSI7CgogIC8qKiBU
+aGUgb25lIHNpdGUgV2ViVmlldywga2VwdCBmb3IgdGhlIGxpZmUgb2YgdGhlIHByb2Nlc3MuICovCiAgcHJpdmF0ZSBzdGF0
+aWMgV2ViVmlldyBzaGFyZWQ7CgogIHByaXZhdGUgV2ViVmlldyB3ZWI7CiAgcHJpdmF0ZSBUZXh0VmlldyBiYXI7CiAgcHJp
+dmF0ZSBQcm9ncmVzc0JhciBwcm9nOwogIHByaXZhdGUgU3RyaW5nIGN1clVybCA9ICIiOwoKICAvKiogRXZlcnkgaHR0cChz
+KSBsaW5rIGluIHRoZSBhcHAgY29tZXMgdGhyb3VnaCBoZXJlLCBmcm9tIGFuIGFjdGl2aXR5IG9yIGZyb20gYSBub3RpZmlj
+YXRpb24uICovCiAgc3RhdGljIHZvaWQgb3BlbihDb250ZXh0IGMsIFN0cmluZyB1cmwpIHsKICAgIGlmIChjID09IG51bGwg
+fHwgdXJsID09IG51bGwgfHwgdXJsLnRyaW0oKS5pc0VtcHR5KCkpIHJldHVybjsKICAgIEludGVudCBpID0gbmV3IEludGVu
+dChjLCBTaXRlQnJvd3NlckFjdGl2aXR5LmNsYXNzKTsKICAgIGkucHV0RXh0cmEoRVhfVVJMLCB1cmwudHJpbSgpKTsKICAg
+IGlmICghKGMgaW5zdGFuY2VvZiBBY3Rpdml0eSkpIGkuYWRkRmxhZ3MoSW50ZW50LkZMQUdfQUNUSVZJVFlfTkVXX1RBU0sp
+OwogICAgYy5zdGFydEFjdGl2aXR5KGkpOwogIH0KCiAgQE92ZXJyaWRlIHByb3RlY3RlZCB2b2lkIG9uQ3JlYXRlKGFuZHJv
+aWQub3MuQnVuZGxlIGIpIHsKICAgIHN1cGVyLm9uQ3JlYXRlKGIpOwogICAgSW50ZW50IGl0ID0gZ2V0SW50ZW50KCk7CiAg
+ICBTdHJpbmcgdXJsID0gaXQgPT0gbnVsbCA/ICIiIDogbnooaXQuZ2V0U3RyaW5nRXh0cmEoRVhfVVJMKSk7CiAgICBpZiAo
+dXJsLmlzRW1wdHkoKSkgeyBmaW5pc2goKTsgcmV0dXJuOyB9CiAgICBpZiAoIXVybC5tYXRjaGVzKCIoP2kpXmh0dHBzPzov
+Ly4qIikpIHVybCA9ICJodHRwczovLyIgKyB1cmw7CiAgICBjdXJVcmwgPSB1cmw7CiAgICBMb2cuaShUQUcsICJvcGVuICIg
+KyB1cmwpOwoKICAgIGdldFdpbmRvdygpLnNldFN0YXR1c0JhckNvbG9yKENvbG9yLnBhcnNlQ29sb3IoIiMwYjEwMjAiKSk7
+CgogICAgTGluZWFyTGF5b3V0IHJvb3QgPSBuZXcgTGluZWFyTGF5b3V0KHRoaXMpOwogICAgcm9vdC5zZXRPcmllbnRhdGlv
+bihMaW5lYXJMYXlvdXQuVkVSVElDQUwpOwogICAgcm9vdC5zZXRCYWNrZ3JvdW5kQ29sb3IoQ29sb3IucGFyc2VDb2xvcigi
+IzBiMTAyMCIpKTsKCiAgICBMaW5lYXJMYXlvdXQgdG9wID0gbmV3IExpbmVhckxheW91dCh0aGlzKTsKICAgIHRvcC5zZXRP
+cmllbnRhdGlvbihMaW5lYXJMYXlvdXQuSE9SSVpPTlRBTCk7CiAgICB0b3Auc2V0R3Jhdml0eShHcmF2aXR5LkNFTlRFUl9W
+RVJUSUNBTCk7CiAgICB0b3Auc2V0QmFja2dyb3VuZENvbG9yKENvbG9yLnBhcnNlQ29sb3IoIiMxNDFhMmUiKSk7CiAgICB0
+b3Auc2V0UGFkZGluZyhkcCg2KSwgZHAoNiksIGRwKDYpLCBkcCg2KSk7CgogICAgQnV0dG9uIGJhY2sgPSBuZXcgQnV0dG9u
+KHRoaXMpOwogICAgYmFjay5zZXRUZXh0KCLYsdis2YjYuSIpOwogICAgYmFjay5zZXRBbGxDYXBzKGZhbHNlKTsKICAgIGJh
+Y2suc2V0VGV4dFNpemUoMTIpOwogICAgYmFjay5zZXRPbkNsaWNrTGlzdGVuZXIodiAtPiB7IGlmICh3ZWIgIT0gbnVsbCAm
+JiB3ZWIuY2FuR29CYWNrKCkpIHdlYi5nb0JhY2soKTsgZWxzZSBmaW5pc2goKTsgfSk7CiAgICB0b3AuYWRkVmlldyhiYWNr
+LCBuZXcgTGluZWFyTGF5b3V0LkxheW91dFBhcmFtcygtMiwgLTIpKTsKCiAgICBiYXIgPSBuZXcgVGV4dFZpZXcodGhpcyk7
+CiAgICBiYXIuc2V0VGV4dENvbG9yKENvbG9yLnBhcnNlQ29sb3IoIiNlOGVjZjgiKSk7CiAgICBiYXIuc2V0VGV4dFNpemUo
+MTIpOwogICAgYmFyLnNldFNpbmdsZUxpbmUodHJ1ZSk7CiAgICBiYXIuc2V0VGV4dChCcm93c2VyQWN0aXZpdHkuaG9zdE9m
+KHVybCkpOwogICAgYmFyLnNldFBhZGRpbmcoZHAoNiksIDAsIGRwKDYpLCAwKTsKICAgIHRvcC5hZGRWaWV3KGJhciwgbmV3
+IExpbmVhckxheW91dC5MYXlvdXRQYXJhbXMoMCwgLTIsIDFmKSk7CgogICAgLyogVGhlIG9uZSB3YXkgb3V0LCBhbmQgaXQg
+aXMgaGlzIHRhcDogR29vZ2xlIGFuZCBGYWNlYm9vayByZWZ1c2UgdG8gc2lnbiBpbiBpbnNpZGUgYW55IGFwcCdzCiAgICAg
+ICBXZWJWaWV3LCBzbyB0aG9zZSBwYWdlcyBuZWVkIHRoZSBicm93c2VyIGhlIGFscmVhZHkgaGFzLiBOb3RoaW5nIGdvZXMg
+dGhlcmUgb24gaXRzIG93bi4gKi8KICAgIEJ1dHRvbiBvdXRzaWRlID0gbmV3IEJ1dHRvbih0aGlzKTsKICAgIG91dHNpZGUu
+c2V0VGV4dCgi2YXYqti12YHYrSIpOwogICAgb3V0c2lkZS5zZXRBbGxDYXBzKGZhbHNlKTsKICAgIG91dHNpZGUuc2V0VGV4
+dFNpemUoMTEpOwogICAgb3V0c2lkZS5zZXRPbkNsaWNrTGlzdGVuZXIodiAtPiBsZWF2ZVRvQnJvd3NlcihjdXJVcmwpKTsK
+ICAgIHRvcC5hZGRWaWV3KG91dHNpZGUsIG5ldyBMaW5lYXJMYXlvdXQuTGF5b3V0UGFyYW1zKC0yLCAtMikpOwoKICAgIEJ1
+dHRvbiBjbG9zZSA9IG5ldyBCdXR0b24odGhpcyk7CiAgICBjbG9zZS5zZXRUZXh0KCLYpdi62YTYp9mCIik7CiAgICBjbG9z
+ZS5zZXRBbGxDYXBzKGZhbHNlKTsKICAgIGNsb3NlLnNldFRleHRTaXplKDEyKTsKICAgIGNsb3NlLnNldE9uQ2xpY2tMaXN0
+ZW5lcih2IC0+IGZpbmlzaCgpKTsKICAgIHRvcC5hZGRWaWV3KGNsb3NlLCBuZXcgTGluZWFyTGF5b3V0LkxheW91dFBhcmFt
+cygtMiwgLTIpKTsKICAgIHJvb3QuYWRkVmlldyh0b3AsIG5ldyBMaW5lYXJMYXlvdXQuTGF5b3V0UGFyYW1zKC0xLCAtMikp
+OwoKICAgIHByb2cgPSBuZXcgUHJvZ3Jlc3NCYXIodGhpcywgbnVsbCwgYW5kcm9pZC5SLmF0dHIucHJvZ3Jlc3NCYXJTdHls
+ZUhvcml6b250YWwpOwogICAgcHJvZy5zZXRNYXgoMTAwKTsKICAgIHByb2cuc2V0VmlzaWJpbGl0eShWaWV3LkdPTkUpOwog
+ICAgcm9vdC5hZGRWaWV3KHByb2csIG5ldyBMaW5lYXJMYXlvdXQuTGF5b3V0UGFyYW1zKC0xLCBkcCgzKSkpOwoKICAgIEZy
+YW1lTGF5b3V0IGhvbGRlciA9IG5ldyBGcmFtZUxheW91dCh0aGlzKTsKICAgIHJvb3QuYWRkVmlldyhob2xkZXIsIG5ldyBM
+aW5lYXJMYXlvdXQuTGF5b3V0UGFyYW1zKC0xLCAwLCAxZikpOwoKICAgIHdlYiA9IHNoYXJlZDsKICAgIGlmICh3ZWIgIT0g
+bnVsbCAmJiB3ZWIuZ2V0UGFyZW50KCkgIT0gbnVsbCkgKChWaWV3R3JvdXApIHdlYi5nZXRQYXJlbnQoKSkucmVtb3ZlVmll
+dyh3ZWIpOwogICAgaWYgKHdlYiA9PSBudWxsKSB7IHdlYiA9IG5ldyBXZWJWaWV3KGdldEFwcGxpY2F0aW9uQ29udGV4dCgp
+KTsgdHVuZSh3ZWIpOyBzaGFyZWQgPSB3ZWI7IH0KICAgIGhvbGRlci5hZGRWaWV3KHdlYiwgbmV3IEZyYW1lTGF5b3V0Lkxh
+eW91dFBhcmFtcygtMSwgLTEpKTsKCiAgICBzZXRDb250ZW50Vmlldyhyb290KTsKICAgIGlmICghdXJsLmVxdWFscyh3ZWIu
+Z2V0VXJsKCkpKSB3ZWIubG9hZFVybCh1cmwpOwogIH0KCiAgLyoqIFNldHRpbmdzIHRoYXQgbWFrZSB0aGlzIGEgc2l0ZSBi
+cm93c2VyIHJhdGhlciB0aGFuIGEgcGFnZSB2aWV3ZXIuICovCiAgcHJpdmF0ZSB2b2lkIHR1bmUoV2ViVmlldyB3KSB7CiAg
+ICB3LnNldEJhY2tncm91bmRDb2xvcihDb2xvci5wYXJzZUNvbG9yKCIjMGIxMDIwIikpOwogICAgV2ViU2V0dGluZ3MgcyA9
+IHcuZ2V0U2V0dGluZ3MoKTsKICAgIHMuc2V0SmF2YVNjcmlwdEVuYWJsZWQodHJ1ZSk7CiAgICBzLnNldERvbVN0b3JhZ2VF
+bmFibGVkKHRydWUpOwogICAgcy5zZXREYXRhYmFzZUVuYWJsZWQodHJ1ZSk7CiAgICBzLnNldEphdmFTY3JpcHRDYW5PcGVu
+V2luZG93c0F1dG9tYXRpY2FsbHkodHJ1ZSk7CiAgICAvKiBwb2ludCAyMjogYSBsaW5rIGFza2luZyBmb3IgYSBuZXcgd2lu
+ZG93IG9wZW5zIGhlcmUsIGluIHRoaXMgc2FtZSBXZWJWaWV3LiAqLwogICAgcy5zZXRTdXBwb3J0TXVsdGlwbGVXaW5kb3dz
+KGZhbHNlKTsKICAgIHMuc2V0TWl4ZWRDb250ZW50TW9kZShXZWJTZXR0aW5ncy5NSVhFRF9DT05URU5UX05FVkVSX0FMTE9X
+KTsKICAgIC8qIFNvbWUgc2l0ZXMgc2VydmUgYSBicm9rZW4gcGFnZSB0byB0aGUgInd2IiB1c2VyIGFnZW50OyB0aGUgYXBw
+J3Mgb3RoZXIgYnJvd3NlcnMgYWxyZWFkeSBkbyB0aGlzLiAqLwogICAgcy5zZXRVc2VyQWdlbnRTdHJpbmcocy5nZXRVc2Vy
+QWdlbnRTdHJpbmcoKS5yZXBsYWNlKCI7IHd2IiwgIiIpKTsKICAgIHMuc2V0VXNlV2lkZVZpZXdQb3J0KHRydWUpOwogICAg
+cy5zZXRMb2FkV2l0aE92ZXJ2aWV3TW9kZSh0cnVlKTsKCiAgICBDb29raWVNYW5hZ2VyIGNtID0gQ29va2llTWFuYWdlci5n
+ZXRJbnN0YW5jZSgpOwogICAgY20uc2V0QWNjZXB0Q29va2llKHRydWUpOwogICAgY20uc2V0QWNjZXB0VGhpcmRQYXJ0eUNv
+b2tpZXModywgdHJ1ZSk7CgogICAgLy8gbm8gYWRkSmF2YXNjcmlwdEludGVyZmFjZSBhbnl3aGVyZSBpbiB0aGlzIGNsYXNz
+LCBvbiBwdXJwb3NlLgoKICAgIHcuc2V0V2ViQ2hyb21lQ2xpZW50KG5ldyBXZWJDaHJvbWVDbGllbnQoKSB7CiAgICAgIEBP
+dmVycmlkZSBwdWJsaWMgdm9pZCBvblByb2dyZXNzQ2hhbmdlZChXZWJWaWV3IHYsIGludCBwKSB7CiAgICAgICAgaWYgKHBy
+b2cgPT0gbnVsbCkgcmV0dXJuOwogICAgICAgIHByb2cuc2V0UHJvZ3Jlc3MocCk7CiAgICAgICAgcHJvZy5zZXRWaXNpYmls
+aXR5KHAgPiAwICYmIHAgPCAxMDAgPyBWaWV3LlZJU0lCTEUgOiBWaWV3LkdPTkUpOwogICAgICB9CiAgICB9KTsKCiAgICB3
+LnNldFdlYlZpZXdDbGllbnQobmV3IFdlYlZpZXdDbGllbnQoKSB7CiAgICAgIEBPdmVycmlkZSBwdWJsaWMgYm9vbGVhbiBz
+aG91bGRPdmVycmlkZVVybExvYWRpbmcoV2ViVmlldyB2LCBXZWJSZXNvdXJjZVJlcXVlc3QgcikgewogICAgICAgIHJldHVy
+biBoYW5kbGUoci5nZXRVcmwoKSk7CiAgICAgIH0KICAgICAgQE92ZXJyaWRlIHB1YmxpYyBib29sZWFuIHNob3VsZE92ZXJy
+aWRlVXJsTG9hZGluZyhXZWJWaWV3IHYsIFN0cmluZyB1KSB7CiAgICAgICAgcmV0dXJuIGhhbmRsZShVcmkucGFyc2UodSkp
+OwogICAgICB9CiAgICAgIEBPdmVycmlkZSBwdWJsaWMgdm9pZCBvblBhZ2VTdGFydGVkKFdlYlZpZXcgdiwgU3RyaW5nIHUs
+IGFuZHJvaWQuZ3JhcGhpY3MuQml0bWFwIGYpIHsKICAgICAgICBjdXJVcmwgPSBueih1KTsKICAgICAgICBpZiAoYmFyICE9
+IG51bGwpIGJhci5zZXRUZXh0KEJyb3dzZXJBY3Rpdml0eS5ob3N0T2YoY3VyVXJsKSk7CiAgICAgICAgaWYgKHByb2cgIT0g
+bnVsbCkgcHJvZy5zZXRWaXNpYmlsaXR5KFZpZXcuVklTSUJMRSk7CiAgICAgIH0KICAgICAgQE92ZXJyaWRlIHB1YmxpYyB2
+b2lkIG9uUGFnZUZpbmlzaGVkKFdlYlZpZXcgdiwgU3RyaW5nIHUpIHsKICAgICAgICBjdXJVcmwgPSBueih1KTsKICAgICAg
+ICBpZiAoYmFyICE9IG51bGwpIGJhci5zZXRUZXh0KEJyb3dzZXJBY3Rpdml0eS5ob3N0T2YoY3VyVXJsKSk7CiAgICAgICAg
+aWYgKHByb2cgIT0gbnVsbCkgcHJvZy5zZXRWaXNpYmlsaXR5KFZpZXcuR09ORSk7CiAgICAgICAgLyogdGhlIGNvb2tpZSBq
+YXIgaXMgd3JpdHRlbiB0byBkaXNrIGFzIHNvb24gYXMgYSBwYWdlIGlzIGRvbmUsIG5vdCBvbmx5IHdoZW4gdGhlIGFwcCBw
+YXVzZXM6CiAgICAgICAgICAgYSBwaG9uZSB0aGF0IHJ1bnMgb3V0IG9mIG1lbW9yeSBraWxscyB0aGUgcHJvY2VzcyB3aXRo
+b3V0IGEgcGF1c2UuICovCiAgICAgICAgZmx1c2goKTsKICAgICAgICBMb2cuaShUQUcsICJsb2FkZWQgaG9zdD0iICsgQnJv
+d3NlckFjdGl2aXR5Lmhvc3RPZihjdXJVcmwpKTsKICAgICAgfQogICAgfSk7CiAgfQoKICAvKiogdHJ1ZSA9IHRoZSBXZWJW
+aWV3IG11c3Qgbm90IGxvYWQgaXQ7IGZhbHNlID0gbG9hZCBpdCByaWdodCBoZXJlLCBpbiB0aGlzIHNhbWUgV2ViVmlldy4g
+Ki8KICBwcml2YXRlIGJvb2xlYW4gaGFuZGxlKFVyaSB1KSB7CiAgICBpZiAodSA9PSBudWxsKSByZXR1cm4gdHJ1ZTsKICAg
+IFN0cmluZyBzYyA9IG56KHUuZ2V0U2NoZW1lKCkpLnRvTG93ZXJDYXNlKCk7CiAgICBpZiAoc2MuZXF1YWxzKCJodHRwIikg
+fHwgc2MuZXF1YWxzKCJodHRwcyIpIHx8IHNjLmVxdWFscygiYWJvdXQiKSB8fCBzYy5lcXVhbHMoImRhdGEiKSkgcmV0dXJu
+IGZhbHNlOwogICAgLyogdGVsOiwgbWFpbHRvOiwgaW50ZW50OiwgbWFya2V0OiAtIG5vdGhpbmcgaW4gaGVyZSBjYW4gaGFu
+ZGxlIHRob3NlLCBhbmQgdGhleSBhcmUgbm90IHdlYiBwYWdlcy4gKi8KICAgIHRyeSB7CiAgICAgIEludGVudCBpID0gbmV3
+IEludGVudChJbnRlbnQuQUNUSU9OX1ZJRVcsIHUpOwogICAgICBpLmFkZEZsYWdzKEludGVudC5GTEFHX0FDVElWSVRZX05F
+V19UQVNLKTsKICAgICAgc3RhcnRBY3Rpdml0eShpKTsKICAgIH0gY2F0Y2ggKEFjdGl2aXR5Tm90Rm91bmRFeGNlcHRpb24g
+ZSkgewogICAgICBpZiAoYmFyICE9IG51bGwpIGJhci5zZXRUZXh0KCLZhdmB2YrYtCDYqti32KjZitmCINi52YTZiSDYp9mE
+2YXZiNio2KfZitmEINio2YrZgdiq2K0gIiArIHNjKTsKICAgIH0gY2F0Y2ggKFRocm93YWJsZSB0KSB7fQogICAgcmV0dXJu
+IHRydWU7CiAgfQoKICAvKiogSGlzIHRhcCBvbiDCq9mF2KrYtdmB2K3CuzogdGhlIGN1cnJlbnQgcGFnZSBpcyBoYW5kZWQg
+dG8gdGhlIHBob25lJ3MgYnJvd3Nlci4gTmV2ZXIgYXV0b21hdGljLiAqLwogIHByaXZhdGUgdm9pZCBsZWF2ZVRvQnJvd3Nl
+cihTdHJpbmcgdXJsKSB7CiAgICBpZiAodXJsID09IG51bGwgfHwgdXJsLmlzRW1wdHkoKSB8fCAhdXJsLm1hdGNoZXMoIig/
+aSleaHR0cHM/Oi8vLioiKSkgcmV0dXJuOwogICAgdHJ5IHsKICAgICAgSW50ZW50IGkgPSBuZXcgSW50ZW50KEludGVudC5B
+Q1RJT05fVklFVywgVXJpLnBhcnNlKHVybCkpOwogICAgICBpLmFkZEZsYWdzKEludGVudC5GTEFHX0FDVElWSVRZX05FV19U
+QVNLKTsKICAgICAgc3RhcnRBY3Rpdml0eShpKTsKICAgIH0gY2F0Y2ggKFRocm93YWJsZSB0KSB7CiAgICAgIGlmIChiYXIg
+IT0gbnVsbCkgYmFyLnNldFRleHQoItmF2YHZiti0INmF2KrYtdmB2K0g2LnZhNmJINin2YTZhdmI2KjYp9mK2YQiKTsKICAg
+IH0KICB9CgogIEBPdmVycmlkZSBwcm90ZWN0ZWQgdm9pZCBvbk5ld0ludGVudChJbnRlbnQgaXQpIHsKICAgIHN1cGVyLm9u
+TmV3SW50ZW50KGl0KTsKICAgIHNldEludGVudChpdCk7CiAgICBTdHJpbmcgdXJsID0gaXQgPT0gbnVsbCA/ICIiIDogbnoo
+aXQuZ2V0U3RyaW5nRXh0cmEoRVhfVVJMKSk7CiAgICBpZiAodXJsLmlzRW1wdHkoKSkgcmV0dXJuOwogICAgaWYgKCF1cmwu
+bWF0Y2hlcygiKD9pKV5odHRwcz86Ly8uKiIpKSB1cmwgPSAiaHR0cHM6Ly8iICsgdXJsOwogICAgaWYgKHdlYiAhPSBudWxs
+KSB3ZWIubG9hZFVybCh1cmwpOwogIH0KCiAgLyoqIFRoZSBzZXNzaW9uIGlzIHdyaXR0ZW4gdG8gZGlzayB3aGVuIHRoZSBh
+cHAgbGVhdmVzIHRoZSBmb3JlZ3JvdW5kLCBzbyBpdCBpcyB0aGVyZSBuZXh0IGxhdW5jaC4gKi8KICBAT3ZlcnJpZGUgcHJv
+dGVjdGVkIHZvaWQgb25QYXVzZSgpIHsKICAgIHN1cGVyLm9uUGF1c2UoKTsKICAgIGZsdXNoKCk7CiAgfQoKICBAT3ZlcnJp
+ZGUgcHJvdGVjdGVkIHZvaWQgb25TdG9wKCkgewogICAgc3VwZXIub25TdG9wKCk7CiAgICBmbHVzaCgpOwogIH0KCiAgQE92
+ZXJyaWRlIHByb3RlY3RlZCB2b2lkIG9uRGVzdHJveSgpIHsKICAgIHN1cGVyLm9uRGVzdHJveSgpOwogICAgLyogVGhlIFdl
+YlZpZXcgaXRzZWxmIGlzIE5PVCBkZXN0cm95ZWQgaGVyZTogaXQgYmVsb25ncyB0byB0aGUgcHJvY2Vzcywgc28gdGhlIG5l
+eHQgc2l0ZSBvcGVucyBvbgogICAgICAgdG9wIG9mIHRoZSBwYWdlIGhlIGxlZnQgaW5zdGVhZCBvZiBhIGJsYW5rIGJyb3dz
+ZXIuIE9ubHkgdGhlIGNvb2tpZXMgbmVlZCB3cml0aW5nIGRvd24uICovCiAgICBmbHVzaCgpOwogIH0KCiAgcHJpdmF0ZSBz
+dGF0aWMgdm9pZCBmbHVzaCgpIHsKICAgIHRyeSB7IENvb2tpZU1hbmFnZXIuZ2V0SW5zdGFuY2UoKS5mbHVzaCgpOyB9IGNh
+dGNoIChUaHJvd2FibGUgdCkge30KICB9CgogIEBPdmVycmlkZSBwdWJsaWMgdm9pZCBvbkJhY2tQcmVzc2VkKCkgewogICAg
+aWYgKHdlYiAhPSBudWxsICYmIHdlYi5jYW5Hb0JhY2soKSkgeyB3ZWIuZ29CYWNrKCk7IHJldHVybjsgfQogICAgc3VwZXIu
+b25CYWNrUHJlc3NlZCgpOwogIH0KCiAgcHJpdmF0ZSBzdGF0aWMgU3RyaW5nIG56KFN0cmluZyBzKSB7IHJldHVybiBzID09
+IG51bGwgPyAiIiA6IHM7IH0KCiAgcHJpdmF0ZSBpbnQgZHAoaW50IHYpIHsgcmV0dXJuIChpbnQpICh2ICogZ2V0UmVzb3Vy
+Y2VzKCkuZ2V0RGlzcGxheU1ldHJpY3MoKS5kZW5zaXR5ICsgLjVmKTsgfQp9Cg==
+""")
+
+EDITS = [
+  ('android/app/src/main/java/com/empire/control/MainActivity.java',
+   '    @JavascriptInterface public String openSite(final String url) {\n      try {\n        String u = url == null ? "" : url.trim();\n        if (u.isEmpty()) return "nourl";\n        if (!u.matches("(?i)^https?://.*")) u = "https://" + u;\n        final String furl = u;\n        String h = BrowserActivity.hostOf(furl).toLowerCase();\n        if (VaultBridge.blocked(h)) { openExt(furl); return "blocked"; }\n        runOnUiThread(() -> { try {\n          android.content.Intent i = new android.content.Intent(MainActivity.this, BrowserActivity.class);\n          i.putExtra(BrowserActivity.EX_URL, furl);\n          startActivity(i);\n        } catch (Throwable t) { openExt(furl); } });\n        return "ok";\n      } catch (Throwable t) { return "err:fail"; }\n    }',
+   '    /* 2.11.1 (point 22): EVERY site link lands in the app\'s one persistent site browser, Google and\n       Facebook included. Those two refuse to sign in inside an app\'s WebView, and until now that was\n       answered by handing the link to another app\'s browser on its own - which is the handoff point 22\n       asked to stop. The answer now is a «متصفح» button in the browser\'s own bar, pressed by him, so\n       the page is still reachable and nothing leaves the app by itself. */\n    @JavascriptInterface public String openSite(final String url) {\n      try {\n        String u = url == null ? "" : url.trim();\n        if (u.isEmpty()) return "nourl";\n        if (!u.matches("(?i)^https?://.*")) u = "https://" + u;\n        final String furl = u;\n        runOnUiThread(() -> { try { SiteBrowserActivity.open(MainActivity.this, furl); } catch (Throwable t) { openExt(furl); } });\n        return "ok";\n      } catch (Throwable t) { return "err:fail"; }\n    }'),
+  ('android/app/src/main/java/com/empire/control/MainActivity.java',
+   '  @Override protected void onPause() { super.onPause(); pausedAt = System.currentTimeMillis(); try { if (vault != null && !vault.safPending) { vault.onBackground(); if (vaultView != null && vaultView.getVisibility() == View.VISIBLE) vaultView.evaluateJavascript("window.__vwipe&&__vwipe()", null); } } catch (Throwable t) {} }',
+   '  /* 2.11.1 (point 22): the app\'s own login session is written to disk the moment the app leaves the\n     foreground, so closing the app does not close the session. */\n  @Override protected void onPause() { super.onPause(); pausedAt = System.currentTimeMillis(); try { if (vault != null && !vault.safPending) { vault.onBackground(); if (vaultView != null && vaultView.getVisibility() == View.VISIBLE) vaultView.evaluateJavascript("window.__vwipe&&__vwipe()", null); } } catch (Throwable t) {} try { CookieManager.getInstance().flush(); } catch (Throwable t) {} }'),
+  ('android/app/src/main/java/com/empire/control/VaultBridge.java',
+   '  /** Google and Facebook refuse sign-in from inside an app webview, so those open in the browser he uses. */\n  static boolean blocked(String h) {   // 2.6.63: also used by MainActivity.openSite\n    if (h == null || h.isEmpty()) return false;\n    String[] b = {"google.com", "youtube.com", "facebook.com", "fb.com", "instagram.com", "messenger.com"};\n    for (String d : b) { if (h.equals(d) || h.endsWith("." + d)) return true; }\n    return false;\n  }\n  private void openOutside(String url) {\n    ui.post(() -> { try {\n      Intent it = new Intent(Intent.ACTION_VIEW, Uri.parse(url));\n      it.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);\n      act.startActivity(it);\n    } catch (Throwable t) {} });\n  }',
+   '  /** Google and Facebook refuse sign-in from inside an app webview, so the vault never fills those.\n   *  2.11.1 (point 22): this no longer decides where the page opens - only whether a password is pushed\n   *  into it. The page itself opens in the app\'s own site browser either way. */\n  static boolean blocked(String h) {\n    if (h == null || h.isEmpty()) return false;\n    String[] b = {"google.com", "youtube.com", "facebook.com", "fb.com", "instagram.com", "messenger.com"};\n    for (String d : b) { if (h.equals(d) || h.endsWith("." + d)) return true; }\n    return false;\n  }\n  /** 2.11.1 (point 22): a site the vault will not fill still opens inside the app, not in another one. */\n  private void openOutside(String url) {\n    ui.post(() -> { try { SiteBrowserActivity.open(act, url); } catch (Throwable t) {} });\n  }'),
+  ('android/app/src/main/java/com/empire/control/Notifier.java',
+   '    android.content.Intent open = url != null && url.startsWith("http")\n        ? new android.content.Intent(android.content.Intent.ACTION_VIEW, android.net.Uri.parse(url))\n        : new android.content.Intent(c, MainActivity.class);',
+   '    /* 2.11.1 (point 22): a notification that carries a site link opens it in the app\'s own site\n       browser, signed in, instead of handing it to another app\'s browser. */\n    android.content.Intent open = url != null && url.startsWith("http")\n        ? new android.content.Intent(c, SiteBrowserActivity.class).putExtra(SiteBrowserActivity.EX_URL, url)\n        : new android.content.Intent(c, MainActivity.class);'),
+]
+
+CREATED = {
+  'ci/point22/in.html': (
+    """
+PCFkb2N0eXBlIGh0bWw+CjxodG1sIGxhbmc9ImFyIiBkaXI9InJ0bCI+PGhlYWQ+PG1ldGEgY2hhcnNldD0idXRmLTgiPgo8
+bWV0YSBuYW1lPSJ2aWV3cG9ydCIgY29udGVudD0id2lkdGg9ZGV2aWNlLXdpZHRoLGluaXRpYWwtc2NhbGU9MSI+Cjx0aXRs
+ZT7Yr9in2K7ZhCDYp9mE2KrYt9io2YrZgjwvdGl0bGU+CjxzdHlsZT4KIGh0bWwsYm9keXttYXJnaW46MDtiYWNrZ3JvdW5k
+OiMwYjEwMjA7Y29sb3I6I2U4ZWNmODtmb250OjIycHgvMS43IHN5c3RlbS11aSxzYW5zLXNlcmlmfQogLnd7cGFkZGluZzoy
+OHB4IDIycHh9CiBoMXtmb250LXNpemU6MzBweDttYXJnaW46MCAwIDZweH0KIC5va3tjb2xvcjojN2VlMGEwfQogLmt7Zm9u
+dDoxNnB4LzEuNiB1aS1tb25vc3BhY2UsbW9ub3NwYWNlO2NvbG9yOiM5ZmIwZDA7d29yZC1icmVhazpicmVhay1hbGx9Cjwv
+c3R5bGU+PC9oZWFkPgo8Ym9keT48ZGl2IGNsYXNzPSJ3Ij4KPGgxPtin2YTYtdmB2K3YqSDYr9mKINmB2KrYrdiqINis2YjZ
+hyDYp9mE2KrYt9io2YrZgjwvaDE+CjxwIGNsYXNzPSJvayI+2KfZhNis2YTYs9ipINin2KrZg9iq2KjYqiDYudmE2Ykg2KfZ
+hNis2YfYp9iyLjwvcD4KPHA+2KfZhNmD2YjZg9mKINin2YTZhNmKINin2YTYtdmB2K3YqSDYrdi32KrZhzo8L3A+CjxwIGNs
+YXNzPSJrIiBpZD0icyI+4oCmPC9wPgo8L2Rpdj4KPHNjcmlwdD4KICBkb2N1bWVudC5jb29raWUgPSAiZW1waXJlX3Nlc3Np
+b249b2s7IG1heC1hZ2U9ODY0MDA7IHBhdGg9LzsgU2FtZVNpdGU9TGF4IjsKICBjb25zb2xlLmxvZygiUE9JTlQyMl9TRVQg
+Y29va2llPSIgKyBkb2N1bWVudC5jb29raWUpOwogIGRvY3VtZW50LmdldEVsZW1lbnRCeUlkKCJzIikudGV4dENvbnRlbnQg
+PSBkb2N1bWVudC5jb29raWUgfHwgItmF2YHZiti0IjsKPC9zY3JpcHQ+CjwvYm9keT48L2h0bWw+Cg==
+    """,
+  ),
+  'ci/point22/out.html': (
+    """
+PCFkb2N0eXBlIGh0bWw+CjxodG1sIGxhbmc9ImFyIiBkaXI9InJ0bCI+PGhlYWQ+PG1ldGEgY2hhcnNldD0idXRmLTgiPgo8
+bWV0YSBuYW1lPSJ2aWV3cG9ydCIgY29udGVudD0id2lkdGg9ZGV2aWNlLXdpZHRoLGluaXRpYWwtc2NhbGU9MSI+Cjx0aXRs
+ZT7YqNi52K8g2YXYpyDYp9mE2KrYt9io2YrZgiDYp9iq2YLZgdmEPC90aXRsZT4KPHN0eWxlPgogaHRtbCxib2R5e21hcmdp
+bjowO2JhY2tncm91bmQ6IzBiMTAyMDtjb2xvcjojZThlY2Y4O2ZvbnQ6MjJweC8xLjcgc3lzdGVtLXVpLHNhbnMtc2VyaWZ9
+CiAud3twYWRkaW5nOjI4cHggMjJweH0KIGgxe2ZvbnQtc2l6ZTozMHB4O21hcmdpbjowIDAgNnB4fQogLnllc3tjb2xvcjoj
+N2VlMGEwfS5ub3tjb2xvcjojZmY4YThhfQogLmt7Zm9udDoxNnB4LzEuNiB1aS1tb25vc3BhY2UsbW9ub3NwYWNlO2NvbG9y
+OiM5ZmIwZDA7d29yZC1icmVhazpicmVhay1hbGx9Cjwvc3R5bGU+PC9oZWFkPgo8Ym9keT48ZGl2IGNsYXNzPSJ3Ij4KPGgx
+IGlkPSJoIj7igKY8L2gxPgo8cCBpZD0idiIgY2xhc3M9ImsiPuKApjwvcD4KPC9kaXY+CjxzY3JpcHQ+CiAgdmFyIGMgPSBk
+b2N1bWVudC5jb29raWUgfHwgIiI7CiAgdmFyIGtlcHQgPSBjLmluZGV4T2YoImVtcGlyZV9zZXNzaW9uPW9rIikgPj0gMDsK
+ICBjb25zb2xlLmxvZygiUE9JTlQyMl9BRlRFUiBjb29raWU9IiArIGMpOwogIGRvY3VtZW50LmdldEVsZW1lbnRCeUlkKCJo
+IikudGV4dENvbnRlbnQgPSBrZXB0ID8gItin2YTYrNmE2LPYqSDZhNiz2Ycg2YXZiNis2YjYr9ipINio2LnYryDZhdinINin
+2YTYqti32KjZitmCINin2KrZgtmB2YQiIDogItin2YTYrNmE2LPYqSDYttin2LnYqiI7CiAgZG9jdW1lbnQuZ2V0RWxlbWVu
+dEJ5SWQoImgiKS5jbGFzc05hbWUgPSBrZXB0ID8gInllcyIgOiAibm8iOwogIGRvY3VtZW50LmdldEVsZW1lbnRCeUlkKCJ2
+IikudGV4dENvbnRlbnQgPSBjIHx8ICLZhdmB2YrYtCDZg9mI2YPZitiyIjsKPC9zY3JpcHQ+CjwvYm9keT48L2h0bWw+Cg==
+    """,
+  ),
+  'ci/point22/proof.sh': (
+    """
+IyEvdXNyL2Jpbi9lbnYgYmFzaAojIHBvaW50IDIyLCBtZWFzdXJlZCBvbiBhIGRldmljZSBpbnN0ZWFkIG9mIGRlc2NyaWJl
+ZC4KIwojIFdoYXQgaXQgcHJvdmVzLCBpbiBvcmRlcjoKIyAgIDEuIGEgd2ViIHBhZ2Ugb3BlbnMgaW5zaWRlIHRoZSBhcHAs
+IGluIHRoZSBhcHAncyBvd24gc2l0ZSBicm93c2VyIChTaXRlQnJvd3NlckFjdGl2aXR5KSwgbm90IGluCiMgICAgICBhbm90
+aGVyIGFwcCdzIGJyb3dzZXI7CiMgICAyLiB0aGUgYXBwIGNhbiBiZSBjbG9zZWQgYW5kIGtpbGxlZDsKIyAgIDMuIHRoZSBz
+YW1lIHNpdGUgc3RpbGwgc2VlcyBpdHMgc2Vzc2lvbiBjb29raWUgYWZ0ZXIgdGhlIGFwcCBpcyByZW9wZW5lZCAtIHRoYXQg
+aXMgInRoZSBzZXNzaW9uIGlzCiMgICAgICBrZXB0IGJldHdlZW4gYXBwIG9wZW5zIiwgbWVhc3VyZWQsIG5vdCBhc3NlcnRl
+ZC4KIwojIFRoZSBwYWdlIHJlcG9ydHMgaXRzZWxmIGludG8gbG9nY2F0ICgiUE9JTlQyMl9TRVQgLi4uIiAvICJQT0lOVDIy
+X0FGVEVSIC4uLiIpLCBzbyB0aGlzIHJ1biBGQUlMUyB3aGVuCiMgdGhlIGNvb2tpZSBpcyBub3QgcmVhbGx5IHRoZXJlLiBU
+aGUgc2NyZWVuc2hvdHMgYXJlIHRoZSBzZWNvbmQgaGFsZiBvZiB0aGUgZXZpZGVuY2UsIG5vdCB0aGUgb25seSBvbmUuCnNl
+dCAtZQoKUEtHPWNvbS5lbXBpcmUuY29udHJvbC5kZXYKQUNUPSRQS0cvY29tLmVtcGlyZS5jb250cm9sLlNpdGVCcm93c2Vy
+QWN0aXZpdHkKT1VUPWNpL3BvaW50MjIvb3V0CkFQSz0kKGZpbmQgYXBrIC1uYW1lICcqLmFwaycgfCBoZWFkIC0xKQplY2hv
+ICJhcGs9JEFQSyI7IHRlc3QgLWYgIiRBUEsiCgpta2RpciAtcCAiJE9VVCIKYWRiIGluc3RhbGwgLXIgIiRBUEsiCmFkYiBz
+aGVsbCBwbSBncmFudCAkUEtHIGFuZHJvaWQucGVybWlzc2lvbi5QT1NUX05PVElGSUNBVElPTlMgfHwgdHJ1ZQoKIyBUaGUg
+YnJvd3NlciBzY3JlZW4gaXMgbm90IGV4cG9ydGVkIChvbiBwdXJwb3NlOiBubyBvdGhlciBhcHAgc2hvdWxkIGJlIGFibGUg
+dG8gZHJpdmUgaGlzIGJyb3dzZXIpLCBzbwojIHRoZSBoYXJuZXNzIG5lZWRzIHJvb3QgdG8gc3RhcnQgaXQgZGlyZWN0bHku
+IFRoaXMgaW1hZ2UgYWxsb3dzIGl0OyBhIFBsYXkgaW1hZ2Ugd291bGQgbm90LgphZGIgcm9vdCB8fCB0cnVlCnNsZWVwIDUK
+YWRiIHdhaXQtZm9yLWRldmljZQphZGIgcmV2ZXJzZSB0Y3A6ODA5OSB0Y3A6ODA5OQphZGIgc2hlbGwgbG9nY2F0IC1jIHx8
+IHRydWUKCmVjaG8gIj09PSAxKSBhIHNpdGUgb3BlbnMgSU5TSURFIHRoZSBhcHAgPT09IgphZGIgc2hlbGwgYW0gc3RhcnQg
+LVcgLW4gJEFDVCAtLWVzIHVybCAnaHR0cDovL2xvY2FsaG9zdDo4MDk5L2luLmh0bWwnIHx8IHRydWUKc2xlZXAgOQphZGIg
+c2hlbGwgc2NyZWVuY2FwIC1wIC9zZGNhcmQvcDIyLTEtaW5zaWRlLnBuZwphZGIgcHVsbCAvc2RjYXJkL3AyMi0xLWluc2lk
+ZS5wbmcgIiRPVVQvcG9pbnQyMi0xLWluc2lkZS5wbmciCgplY2hvICI9PT0gMikgdGhlIGFwcCBpcyBjbG9zZWQgdGhlIHdh
+eSBhIHBlcnNvbiBjbG9zZXMgaXQ6IGhvbWUsIHRoZW4ga2lsbGVkID09PSIKYWRiIHNoZWxsIGlucHV0IGtleWV2ZW50IEtF
+WUNPREVfSE9NRSB8fCB0cnVlCnNsZWVwIDQKYWRiIHNoZWxsIGFtIGZvcmNlLXN0b3AgJFBLRwpzbGVlcCAyCgplY2hvICI9
+PT0gMykgdGhlIHNhbWUgc2l0ZSBhZnRlciB0aGUgYXBwIGlzIHJlb3BlbmVkID09PSIKYWRiIHNoZWxsIGFtIHN0YXJ0IC1X
+IC1uICRBQ1QgLS1lcyB1cmwgJ2h0dHA6Ly9sb2NhbGhvc3Q6ODA5OS9vdXQuaHRtbCcgfHwgdHJ1ZQpzbGVlcCA5CmFkYiBz
+aGVsbCBzY3JlZW5jYXAgLXAgL3NkY2FyZC9wMjItMi1hZnRlci1yZXN0YXJ0LnBuZwphZGIgcHVsbCAvc2RjYXJkL3AyMi0y
+LWFmdGVyLXJlc3RhcnQucG5nICIkT1VUL3BvaW50MjItMi1hZnRlci1yZXN0YXJ0LnBuZyIKCmFkYiBzaGVsbCBsb2djYXQg
+LWQgPiAvdG1wL3AyMi1sb2djYXQudHh0IHx8IHRydWUKZWNobyAiLS0tIHdoYXQgdGhlIGFwcCdzIGJyb3dzZXIgbG9nZ2Vk
+IC0tLSIKZ3JlcCAtYSAiRW1waXJlU2l0ZSIgL3RtcC9wMjItbG9nY2F0LnR4dCB8IHRhaWwgLTYgfHwgdHJ1ZQplY2hvICIt
+LS0gd2hhdCB0aGUgcGFnZSBsb2dnZWQgLS0tIgpncmVwIC1hICJQT0lOVDIyIiAvdG1wL3AyMi1sb2djYXQudHh0IHx8IHRy
+dWUKCmVjaG8gIj09PSBhc3NlcnRpb25zID09PSIKZ3JlcCAtYXEgIkVtcGlyZVNpdGUuKmxvYWRlZCBob3N0PWxvY2FsaG9z
+dCIgL3RtcC9wMjItbG9nY2F0LnR4dCB8fCB7IGVjaG8gIlBPSU5UMjI9RkFJTCB0aGUgYXBwJ3Mgb3duIGJyb3dzZXIgbmV2
+ZXIgbG9hZGVkIHRoZSBwYWdlIjsgZXhpdCAxOyB9CmdyZXAgLWFxICJQT0lOVDIyX1NFVCBjb29raWU9ZW1waXJlX3Nlc3Np
+b249b2siIC90bXAvcDIyLWxvZ2NhdC50eHQgfHwgeyBlY2hvICJQT0lOVDIyPUZBSUwgdGhlIHBhZ2UgY291bGQgbm90IHNl
+dCBpdHMgY29va2llIGluc2lkZSB0aGUgYXBwIjsgZXhpdCAxOyB9CmdyZXAgLWFxICJQT0lOVDIyX0FGVEVSIGNvb2tpZT0u
+KmVtcGlyZV9zZXNzaW9uPW9rIiAvdG1wL3AyMi1sb2djYXQudHh0IHx8IHsgZWNobyAiUE9JTlQyMj1GQUlMIHRoZSBzZXNz
+aW9uIGRpZCBub3Qgc3Vydml2ZSB0aGUgYXBwIGJlaW5nIGNsb3NlZCBhbmQgcmVvcGVuZWQiOyBleGl0IDE7IH0KZWNobyAi
+UE9JTlQyMj1QQVNTIgo=
+    """,
+  ),
+  '.github/workflows/point22.yml': (
+    """
+bmFtZTogcG9pbnQyMgoKIyBwb2ludCAyMiwgcHJvdmVkIG9uIGEgZGV2aWNlOiBoaXMgc2l0ZXMgb3BlbiBpbnNpZGUgdGhl
+IGFwcCAob25lIHBlcnNpc3RlbnQgV2ViVmlldyB3aXRoIHRoZSBhcHAncwojIGNvb2tpZSBqYXIpLCBhbmQgdGhlIHNlc3Np
+b24gaXMgc3RpbGwgdGhlcmUgYWZ0ZXIgdGhlIGFwcCBpcyBjbG9zZWQgYW5kIHJlb3BlbmVkLgojCiMgV2h5IGEgc2VwYXJh
+dGUgd29ya2Zsb3cgYW5kIG5vdCBhIHN0ZXAgaW5zaWRlIGFuZHJvaWQtYXBrOiB0aGF0IHdvcmtmbG93J3MgZGV2aWNlIHN0
+ZXAgaXMgb25lIGZvbGRlZAojIGxpbmUgY2FycnlpbmcgdGhlIGJ1YmJsZSBhbmQgcXVldWUgY2hlY2tzLCBhbmQgZWRpdGlu
+ZyBpdCBpcyB0aGUgcmlza2llc3QgdGhpbmcgaW4gdGhlIHJlcG9zaXRvcnkuCiMgVGhpcyBvbmUgdGFrZXMgdGhlIEFQSyB0
+aGUgYW5kcm9pZC1hcGsgcnVuIGp1c3QgcHVibGlzaGVkLCBzbyBpdCBtZWFzdXJlcyB0aGUgYnVpbGQgdGhhdCB3YXMgbWFk
+ZQojIGZyb20gdGhlIGN1cnJlbnQgY29tbWl0LCBhbmQgaXQgZmFpbHMgb24gYSB0ZXh0IGFzc2VydGlvbiByYXRoZXIgdGhh
+biBvbiBhIHNjcmVlbnNob3QgYmVpbmcgbG9va2VkIGF0LgojCiMgY2kvcG9pbnQyMi9wcm9vZi5zaCBkb2VzIHRoZSB3b3Jr
+IGFuZCBwcmludHMgUE9JTlQyMj1QQVNTIG9yIFBPSU5UMjI9RkFJTC4KCm9uOgogIHdvcmtmbG93X2Rpc3BhdGNoOgogIHdv
+cmtmbG93X3J1bjoKICAgIHdvcmtmbG93czogW2FuZHJvaWQtYXBrXQogICAgdHlwZXM6IFtjb21wbGV0ZWRdCgpwZXJtaXNz
+aW9uczoKICBjb250ZW50czogd3JpdGUKCmpvYnM6CiAgcHJvb2Y6CiAgICBpZjogZ2l0aHViLmV2ZW50X25hbWUgPT0gJ3dv
+cmtmbG93X2Rpc3BhdGNoJyB8fCBnaXRodWIuZXZlbnQud29ya2Zsb3dfcnVuLmNvbmNsdXNpb24gPT0gJ3N1Y2Nlc3MnCiAg
+ICBydW5zLW9uOiB1YnVudHUtbGF0ZXN0CiAgICBzdGVwczoKICAgICAgLSB1c2VzOiBhY3Rpb25zL2NoZWNrb3V0QHY0Cgog
+ICAgICAtIG5hbWU6IFRoZSBBUEsgdGhpcyBydW4gaXMgYWJvdXQKICAgICAgICBlbnY6CiAgICAgICAgICBHSF9UT0tFTjog
+JHt7IGdpdGh1Yi50b2tlbiB9fQogICAgICAgIHJ1bjogfAogICAgICAgICAgc2V0IC1lCiAgICAgICAgICBUQUc9ImFway0k
+e3sgZ2l0aHViLmV2ZW50LndvcmtmbG93X3J1bi5ydW5fbnVtYmVyIH19IgogICAgICAgICAgaWYgISBnaCByZWxlYXNlIHZp
+ZXcgIiRUQUciID4gL2Rldi9udWxsIDI+JjE7IHRoZW4KICAgICAgICAgICAgVEFHPSQoZ2ggcmVsZWFzZSBsaXN0IC0tbGlt
+aXQgMzAgLS1qc29uIHRhZ05hbWUscHVibGlzaGVkQXQgXAogICAgICAgICAgICAgIC1xICdzb3J0X2J5KC5wdWJsaXNoZWRB
+dCl8cmV2ZXJzZXxtYXAoc2VsZWN0KC50YWdOYW1lfHN0YXJ0c3dpdGgoImFway0iKSkpfC5bMF0udGFnTmFtZScpCiAgICAg
+ICAgICBmaQogICAgICAgICAgZWNobyAidGFnPSRUQUciCiAgICAgICAgICB0ZXN0IC1uICIkVEFHIgogICAgICAgICAgZWNo
+byAiJFRBRyIgPiAvdG1wL2Fway10YWcudHh0CiAgICAgICAgICBta2RpciAtcCBhcGsKICAgICAgICAgIGdoIHJlbGVhc2Ug
+ZG93bmxvYWQgIiRUQUciIC0tcGF0dGVybiAnKi5hcGsnIC0tZGlyIGFwawogICAgICAgICAgbHMgLWwgYXBrCgogICAgICAt
+IG5hbWU6IEEgbG9jYWwgcGFnZSB0aGF0IHNldHMgYSBjb29raWUsIGFuZCBvbmUgdGhhdCByZWFkcyBpdCBiYWNrCiAgICAg
+ICAgcnVuOiB8CiAgICAgICAgICBzZXQgLWUKICAgICAgICAgIGNkIGNpL3BvaW50MjIKICAgICAgICAgIG5vaHVwIHB5dGhv
+bjMgLW0gaHR0cC5zZXJ2ZXIgODA5OSA+IC90bXAvcHJvb2ZzZXJ2ZXIubG9nIDI+JjEgJgogICAgICAgICAgc2xlZXAgMgog
+ICAgICAgICAgY3VybCAtcyAtbyAvZGV2L251bGwgLXcgJ2luLmh0bWw9JXtodHRwX2NvZGV9XG4nIGh0dHA6Ly9sb2NhbGhv
+c3Q6ODA5OS9pbi5odG1sCiAgICAgICAgICBjdXJsIC1zIC1vIC9kZXYvbnVsbCAtdyAnb3V0Lmh0bWw9JXtodHRwX2NvZGV9
+XG4nIGh0dHA6Ly9sb2NhbGhvc3Q6ODA5OS9vdXQuaHRtbAoKICAgICAgLSBuYW1lOiBFbmFibGUgS1ZNCiAgICAgICAgcnVu
+OiB8CiAgICAgICAgICBlY2hvICdLRVJORUw9PSJrdm0iLCBHUk9VUD0ia3ZtIiwgTU9ERT0iMDY2NiIsIE9QVElPTlMrPSJz
+dGF0aWNfbm9kZT1rdm0iJyB8IHN1ZG8gdGVlIC9ldGMvdWRldi9ydWxlcy5kLzk5LWt2bTRhbGwucnVsZXMKICAgICAgICAg
+IHN1ZG8gdWRldmFkbSBjb250cm9sIC0tcmVsb2FkLXJ1bGVzCiAgICAgICAgICBzdWRvIHVkZXZhZG0gdHJpZ2dlciAtLW5h
+bWUtbWF0Y2g9a3ZtCgogICAgICAtIG5hbWU6IERldmljZSBwcm9vZgogICAgICAgIHVzZXM6IHJlYWN0aXZlY2lyY3VzL2Fu
+ZHJvaWQtZW11bGF0b3ItcnVubmVyQHYyCiAgICAgICAgd2l0aDoKICAgICAgICAgIGFwaS1sZXZlbDogMzQKICAgICAgICAg
+IHRhcmdldDogZ29vZ2xlX2FwaXMKICAgICAgICAgIGFyY2g6IHg4Nl82NAogICAgICAgICAgZGlzYWJsZS1hbmltYXRpb25z
+OiB0cnVlCiAgICAgICAgICBlbXVsYXRvci1vcHRpb25zOiAtbm8td2luZG93IC1ncHUgc3dpZnRzaGFkZXJfaW5kaXJlY3Qg
+LW5vYXVkaW8gLW5vLWJvb3QtYW5pbSAtY2FtZXJhLWJhY2sgbm9uZSAtY2FtZXJhLWZyb250IG5vbmUKICAgICAgICAgIHNj
+cmlwdDogYmFzaCBjaS9wb2ludDIyL3Byb29mLnNoCgogICAgICAtIHVzZXM6IGFjdGlvbnMvdXBsb2FkLWFydGlmYWN0QHY0
+CiAgICAgICAgaWY6IGFsd2F5cygpCiAgICAgICAgd2l0aDoKICAgICAgICAgIG5hbWU6IHBvaW50MjItc2NyZWVuc2hvdHMK
+ICAgICAgICAgIHBhdGg6IGNpL3BvaW50MjIvb3V0LyoucG5nCiAgICAgICAgICBpZi1uby1maWxlcy1mb3VuZDogd2FybgoK
+ICAgICAgLSBuYW1lOiBQdWJsaXNoIHRoZSBzY3JlZW5zaG90cyBvbiBhIHNpZGUgYnJhbmNoCiAgICAgICAgaWY6IGFsd2F5
+cygpCiAgICAgICAgcnVuOiB8CiAgICAgICAgICBzZXQgLWUKICAgICAgICAgIGdpdCBjb25maWcgdXNlci5uYW1lICJwb2lu
+dDIyIGNpIgogICAgICAgICAgZ2l0IGNvbmZpZyB1c2VyLmVtYWlsICJjaUB1c2Vycy5ub3JlcGx5LmdpdGh1Yi5jb20iCiAg
+ICAgICAgICBnaXQgY2hlY2tvdXQgLUIgY2kvcG9pbnQyMgogICAgICAgICAgZ2l0IGFkZCAtZiBjaS9wb2ludDIyL291dC8q
+LnBuZyAyPi9kZXYvbnVsbCB8fCB7IGVjaG8gIm5vIHNjcmVlbnNob3RzIHRvIHB1Ymxpc2giOyBleGl0IDA7IH0KICAgICAg
+ICAgIGdpdCBjb21taXQgLW0gInBvaW50MjI6IHNpdGUgaW5zaWRlIHRoZSBhcHAsIGFuZCB0aGUgc2Vzc2lvbiBhZnRlciBh
+IHJlc3RhcnQiIHx8IHsgZWNobyAibm90aGluZyB0byBjb21taXQiOyBleGl0IDA7IH0KICAgICAgICAgIGdpdCBwdXNoIC1m
+IG9yaWdpbiBjaS9wb2ludDIyCg==
+    """,
+  ),
+}
+
+def sha(b):
+  return hashlib.sha256(b).hexdigest()
+
+
+def main():
+  did = []
+  cur = open(SB, "rb").read()
+  want = base64.b64decode(SB_AFTER)
+  if cur == want:
+    print("SAME  " + SB)
+  else:
+    if sha(cur) != SB_SHA_BEFORE:
+      print("MOVED " + SB + ": main no longer holds the version this patch was written against")
+      return 1
+    d = list(difflib.unified_diff(cur.decode("utf-8").splitlines(), want.decode("utf-8").splitlines(), n=0, lineterm=""))
+    add = sum(1 for l in d if l.startswith("+") and not l.startswith("+++"))
+    rem = sum(1 for l in d if l.startswith("-") and not l.startswith("---"))
+    open(SB, "wb").write(want)
+    did.append("REPLACED %s +%d -%d" % (SB, add, rem))
+  for path, old, new in EDITS:
+    s = open(path, encoding="utf-8").read()
+    if new in s:
+      print("SAME  " + path + " (already edited)")
+      continue
+    if old not in s:
+      print("NOT FOUND in " + path + ":")
+      print(old[:200])
+      return 1
+    s = s.replace(old, new, 1)
+    open(path, "w", encoding="utf-8").write(s)
+    did.append("EDITED %s (%d -> %d chars)" % (path, len(old), len(new)))
+  for path in sorted(CREATED):
+    blob, = CREATED[path]
+    data = base64.b64decode(blob)
+    d = os.path.dirname(path)
+    if d and not os.path.isdir(d):
+      os.makedirs(d)
+    if os.path.exists(path) and open(path, "rb").read() == data:
+      print("SAME  " + path)
+      continue
+    open(path, "wb").write(data)
+    did.append("NEW   " + path)
+  for line in did:
+    print(line)
+  if not did:
+    print("nothing to do")
+    return 2
+  return 0
+
+
+if __name__ == "__main__":
+  sys.exit(main())
