@@ -69,8 +69,10 @@ public class Notifier {
       nm.createNotificationChannel(new NotificationChannel(ch, "نسخ جديدة", NotificationManager.IMPORTANCE_DEFAULT));
       b = new Notification.Builder(c, ch);
     } else b = new Notification.Builder(c);
+    /* 2.11.1 (point 22): a notification that carries a site link opens it in the app's own site
+       browser, signed in, instead of handing it to another app's browser. */
     android.content.Intent open = url != null && url.startsWith("http")
-        ? new android.content.Intent(android.content.Intent.ACTION_VIEW, android.net.Uri.parse(url))
+        ? new android.content.Intent(c, SiteBrowserActivity.class).putExtra(SiteBrowserActivity.EX_URL, url)
         : new android.content.Intent(c, MainActivity.class);
     PendingIntent pi = PendingIntent.getActivity(c, 0, open, PendingIntent.FLAG_UPDATE_CURRENT | (Build.VERSION.SDK_INT >= 23 ? PendingIntent.FLAG_IMMUTABLE : 0));
     b.setSmallIcon(android.R.drawable.stat_sys_download_done).setContentTitle(title).setContentText(text)
