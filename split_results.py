@@ -65,7 +65,9 @@ def reindex(outdir):
         if not isinstance(s, dict) or "url" not in s:
             continue
         spec_v = spec_v or s.get("spec_version")
-        gen = gen or s.get("checked_at")
+        # generated_at = آخر وقت قياس فعلي (مش أول ملف أبجديًا) — قرار Main 15 ديسمبر 09:43
+        if s.get("checked_at") and (gen is None or s.get("checked_at") > gen):
+            gen = s.get("checked_at")
         sites.append(entry_of(f[:-5], s))
     index = {"spec_version": spec_v, "generated_at": gen, "mode": "reindex", "sites": sites}
     with open(os.path.join(outdir, "index.json"), "w", encoding="utf-8") as f:
