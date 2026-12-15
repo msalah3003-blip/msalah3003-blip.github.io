@@ -1,8 +1,8 @@
 {
  "url": "https://flosk-bebasata.blogspot.com",
- "checked_at": "2026-12-15T07:09:04+0000",
- "measured_at": "2026-12-15T07:09:04+0000",
- "checker_version": "1.10.8",
+ "checked_at": "2026-12-15T09:45:37+0000",
+ "measured_at": "2026-12-15T09:45:37+0000",
+ "checker_version": "1.10.9",
  "confirmed_unchanged_at": null,
  "unchanged_runs": null,
  "pages_checked": 20,
@@ -10,15 +10,15 @@
  "crawl": {
   "found": 14,
   "cut": false,
-  "seconds": 63.0,
+  "seconds": 21.0,
   "budget_s": 90,
   "depth": 3
  },
  "gate": {
   "articles": {
    "pages": 18,
-   "eligible": 1,
-   "pct": 5.6
+   "eligible": 3,
+   "pct": 16.7
   },
   "index_pages": {
    "pages": 0,
@@ -28,8 +28,8 @@
   "by_type": {
    "article": {
     "pages": 18,
-    "pass": 1,
-    "fail": 17,
+    "pass": 3,
+    "fail": 15,
     "not_measured": 0,
     "unclassified": 0,
     "type_conflicts": 0,
@@ -51,11 +51,11 @@
  "overqualified": {
   "pages": 18,
   "scope": "مقالات بس (type=article)",
-  "pages_all12": 1,
-  "pct": 5.6,
-  "pages_all12_confirmed": 1,
-  "pages_all12_any_operator": 1,
-  "pct_any_operator": 5.6,
+  "pages_all12": 3,
+  "pct": 16.7,
+  "pages_all12_confirmed": 3,
+  "pages_all12_any_operator": 3,
+  "pct_any_operator": 16.7,
   "note": "all12 = صفر بنود فاشلة بين البنود المقيسة؛ confirmed = ومفيش بند غير مقيس كمان."
  },
  "site_items": [
@@ -93,7 +93,7 @@
    "id": "2.2",
    "title": "Robots.txt لا يمنع الصفحات المهمة",
    "status": "pass",
-   "evidence": "Disallow=لا شيء"
+   "evidence": "Disallow=['Disallow: /search']"
   },
   {
    "id": "2.4",
@@ -105,24 +105,30 @@
    "id": "2.5",
    "title": "Googlebot يصل إلى المحتوى الأساسي",
    "status": "pass",
-   "evidence": "Googlebot status=200 bytes=149066 من 149066"
+   "evidence": "Googlebot status=200 bytes=169286 من 169286"
   },
   {
    "id": "2.6",
    "title": "المحتوى الأساسي يظهر لمحرك البحث",
    "status": "pass",
-   "evidence": "كلمات HTML الخام=13204 (لو الصفحة SPA يبقى محتاج تنفيذ JS)"
+   "evidence": "كلمات HTML الخام=13573 (لو الصفحة SPA يبقى محتاج تنفيذ JS)"
   }
  ],
  "top_failing": [
   {
+   "id": "oq.1",
+   "articles": 15
+  },
+  {
    "id": "oq.12",
-   "articles": 17
+   "articles": 1
   }
  ],
  "no_failing_item_pages": [
-  "https://flosk-bebasata.blogspot.com/2026/12/blog-post.html"
+  "https://flosk-bebasata.blogspot.com/2026/12/18.html",
+  "https://flosk-bebasata.blogspot.com/2026/12/blog-post_399.html",
+  "https://flosk-bebasata.blogspot.com/2026/12/blog-post_847.html"
  ],
- "no_failing_item_total": 1,
+ "no_failing_item_total": 3,
  "no_failing_item_scope": "مقالات بس"
 }
