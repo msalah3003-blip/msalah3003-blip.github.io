@@ -52,11 +52,16 @@ def entry_of(slug, s):
         "file": "results/%s.json" % slug,
     }
 
-def reindex(outdir):
-    """يعيد بناء index.json من ملفات المواقع بعد مرحلة --cross-titles (من غير ما يمس ملفات المواقع)."""
+def reindex(outdir, out_name="index.json"):
+    """يعيد بناء ملف الفهرس من ملفات المواقع.
+
+    index.json = الفهرس الرسمي، بيتكتب مرة واحدة في آخر التشغيل.
+    live.json  = فهرس جزئي بيتكتب أثناء التشغيل، والشاشة بتستخدمه بس عشان تعرف
+                 إن فيه تشغيل جاري — مش عشان تعرض منه أرقام.
+    """
     sites, spec_v, gen = [], None, None
     for f in sorted(os.listdir(outdir)):
-        if not f.endswith(".json") or f == "index.json" or f.endswith("-summary.json"):
+        if not f.endswith(".json") or f in ("index.json", "live.json") or f.endswith("-summary.json"):
             continue
         try:
             s = json.load(open(os.path.join(outdir, f), encoding="utf-8"))
@@ -70,9 +75,9 @@ def reindex(outdir):
             gen = s.get("checked_at")
         sites.append(entry_of(f[:-5], s))
     index = {"spec_version": spec_v, "generated_at": gen, "mode": "reindex", "sites": sites}
-    with open(os.path.join(outdir, "index.json"), "w", encoding="utf-8") as f:
+    with open(os.path.join(outdir, out_name), "w", encoding="utf-8") as f:
         json.dump(index, f, ensure_ascii=False, indent=1)
-    print("أعدت بناء index.json لـ %d موقع في %s/" % (len(sites), outdir))
+    print("أعدت بناء %s لـ %d موقع في %s/" % (out_name, len(sites), outdir))
     return 0
 
 def prune(sites_file, outdir):
@@ -96,7 +101,7 @@ def main():
     if len(sys.argv) > 3 and sys.argv[1] == "--prune":
         return prune(sys.argv[2], sys.argv[3])
     if len(sys.argv) > 2 and sys.argv[1] == "--reindex":
-        return reindex(sys.argv[2])
+        return reindex(sys.argv[2], sys.argv[3] if len(sys.argv) > 3 else "index.json")
     src = sys.argv[1] if len(sys.argv) > 1 else "results.json"
     outdir = sys.argv[2] if len(sys.argv) > 2 else "results"
     data = json.load(open(src, encoding="utf-8"))
