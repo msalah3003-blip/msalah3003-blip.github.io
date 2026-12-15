@@ -1569,7 +1569,7 @@ VIEWS.ac=async()=>{const AC=await getAccs();const base=Android.base();window._lk
   const rows=(AC.raw||[]).slice();window._aaRows=rows;window._acRows=rows;
   const sc={};rows.forEach(r=>sc[r.src]=(sc[r.src]||0)+1);
   let html=`<div class="card"><div class="row"><b style="flex:1;font-size:17px">${rows.length} حساب وموقع</b><span class="mut">${Object.keys(sc).length} مصدر</span></div>
-  <div class="mut" style="margin-top:6px">كل حساب وصفحة ومدونة وموقع يرسله السيرفر، في قائمة واحدة بلا تكرار. اضغط أي صف يفتح رابطه. لا كلمات مرور في هذه الشاشة.</div>${accSrcNote(AC.src)}</div>
+  <div class="mut" style="margin-top:6px">كل حساب وصفحة ومدونة وموقع يرسله السيرفر، في قائمة واحدة بلا تكرار. اضغط أي صف يفتح رابطه. لا كلمات مرور في هذه الشاشة.</div>${vltAcLine()}${accSrcNote(AC.src)}</div>
   ${accFailNote(AC)}${accMergeNote(AC)}
   ${accMetaHtml(AC)}
   <input class="f" id="asr" placeholder="ابحث بالاسم أو المنصة أو الرابط">
@@ -7610,7 +7610,7 @@ function accSrcNote(src){
   const hasSnap=parts.indexOf('snapshot')>=0;
   const live=parts.filter(p=>p!=='snapshot');
   if(!live.length)return '<div style="border:1px solid var(--warn);border-radius:12px;padding:10px 12px;margin-bottom:8px"><b style="color:var(--warn)">بيانات محفوظة داخل التطبيق، وليست قراءة حية</b><div class="mut" style="margin-top:4px;line-height:1.8">لم يجب أي مصدر على السيرفر، فالقائمة من لقطة داخل التطبيق. لا حالة حية لأي حساب هنا. أي حساب جديد لا يظهر حتى يرد السيرفر.</div></div>';
-  return '<div class="mut" style="margin-bottom:6px;line-height:1.8">مصادر هذه القائمة: '+parts.map(lbl).join(' + ')+'. كلها مدمجة في قائمة واحدة، والتكرار يُحذف بالرابط والاسم معا. '+(hasSnap?'الصفوف المعلّمة "لقطة" مأخوذة من داخل التطبيق وليست قراءة حية. ':'')+'الصف بلا حالة يظهر "غير متاح"، وبلا رابط يظهر "رابط غير مسجل"، ولا يُخترع أي منهما.</div>';
+  return '<div class="mut" style="margin-bottom:6px;line-height:1.8">مصادر هذه القائمة: '+parts.map(lbl).join(' + ')+'. كلها مدمجة في قائمة واحدة، والتكرار يُحذف بالرابط والاسم معا. '+(hasSnap?'الصفوف المعلّمة "لقطة" مأخوذة من داخل التطبيق وليست قراءة حية. ':'')+'الصف اللي ملف الخزنة مايعرفهوش يظهر «مش معروف»، وبلا رابط يظهر «رابط غير مسجل»، ولا يُخترع أي منهما.</div>';
 }
 const SRC_ORDER=['server','sites','registry','snapshot'];
 const SRC_LBL={server:'السيرفر',sites:'جدول المواقع',registry:'ملف السجل',snapshot:'لقطة مدمجة'};
@@ -7686,6 +7686,33 @@ function accFailNote(A){const e=(A&&A.errs)||[];if(!e.length)return '';
   const nm=e.map(x=>NM[x]||x).join('، '),rt=e.map(x=>RT[x]||x).join('، ');
   return `<div class="card" style="border-color:var(--bad)"><b style="color:var(--bad)">لم تُقرأ كل المصادر: فشل ${esc(nm)}</b><div class="mut" style="margin-top:6px;line-height:1.9">${esc(rt)} لم يجب. الصفوف أدناه من المصادر التي ردّت فقط${e.indexOf('accounts')>=0?'، ومن لقطة محفوظة داخل التطبيق بتاريخ 2 ديسمبر، وليست قراءة حية كاملة':''}. عدد الصفوف الحقيقي قد يكون أكبر.</div></div>`;}
 function accCat(r){const p=String(r.platform||'');return p?(PLN[p]||r.plabel||p):(r.plabel||'');}
+/* 15 Dec (his point): the accounts screen must say what the bundled vault file knows, and «مش معروف»
+   for what it does not - never «غير مؤكد» for a row the file already answers for. Names and hosts only:
+   the file carries a flag, not a password. */
+function vltAcIndex(){
+  if(window.__vltAc)return window.__vltAc;
+  var d=(typeof BUNDLED!=='undefined')?BUNDLED['vault-status']:null,by={},hosts={};
+  if(d&&Array.isArray(d.entries))d.entries.forEach(function(e){
+    var nm=gyNorm(String(e.name||''));if(!nm)return;
+    by[nm]=!!e.has_password;
+    var h=gyHostOf('https://'+String(e.name||'').replace(/[^\x20-\x7e]+/g,'').trim());
+    if(h)hosts[h]=by[nm];
+  });
+  window.__vltAc={by:by,hosts:hosts,total:(d&&d.count)||0,entries:(d&&d.entries)||[]};
+  return window.__vltAc;
+}
+function vltAcRow(r){
+  var I=vltAcIndex(),nm=gyNorm(String((r&&r.name)||''));
+  if(nm&&Object.prototype.hasOwnProperty.call(I.by,nm))return I.by[nm]?'v':'n';
+  var h=gyHostOf(String((r&&r.url)||''));if(h&&Object.prototype.hasOwnProperty.call(I.hosts,h))return I.hosts[h]?'v':'n';
+  return '';
+}
+function vltAcLine(){
+  var I=vltAcIndex(),e=I.entries||[],pw=0;
+  e.forEach(function(x){if(x&&x.has_password)pw++;});
+  if(!e.length)return '';
+  return '<div class="mut" style="margin-top:6px;font-size:11.5px;line-height:1.8">ملف الخزنة: '+ppN(e.length)+' حساب · '+ppN(pw)+' عليهم باسورد محفوظ · '+ppN(e.length-pw)+' بلا باسورد. الباسوردات نفسها مش في الشاشة دي.</div>';
+}
 function accAllHtml(rows,q){
   const f=rows.filter(r=>accMatches(r,q));
   if(!f.length)return '<div class="card mut" style="text-align:center">لا نتائج لهذا البحث</div>';
@@ -7693,7 +7720,7 @@ function accAllHtml(rows,q){
   return Object.keys(g).sort((a,b)=>String(a).localeCompare(String(b),'ar')).map(k=>{
     const list=g[k].slice().sort((a,b)=>String(a.name).localeCompare(String(b.name),'ar'));
     return `<h2>${esc(k)} <span class="mut" style="font-weight:400">${list.length}</span></h2>`+
-      list.map(r=>{const st=r.status?(ST[r.status]||['c-warn',String(r.status)]):['c-warn','غير مؤكد'];
+      list.map(r=>{const _vk=vltAcRow(r);const st=r.status?(ST[r.status]||['c-warn',String(r.status)]):(_vk==='v'?['c-ok','باسورد في الخزنة']:(_vk==='n'?['c-warn','بلا باسورد في الملف']:['c-warn','مش معروف']));
         const cat=accCat(r);
         return `<div class="card" ${r.url?`data-uo="${U(r.url)}"`:''} style="padding:12px 14px"><div class="row" style="gap:10px;align-items:flex-start">
         <div style="flex:1;min-width:0"><b style="font-weight:600;font-size:15px;word-break:break-word">${esc(r.name)}</b>
