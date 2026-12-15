@@ -1,23 +1,6 @@
 {
  "runs": [
   {
-   "at": "2026-12-14T10:10:35+02:00",
-   "top": [
-    "ask.no_instrument:ask:audience-daily",
-    "ask.no_instrument:ask:google-index",
-    "ask.no_instrument:ask:adsense-daily",
-    "ask.no_instrument:ask:multi-language",
-    "ask.no_instrument:ask:subscribers",
-    "yt.channel_empty:UCAnz74k5qQjq9Uk3O66waTA",
-    "ask.no_instrument:ask:app-dynamic",
-    "ask.no_instrument:ask:tiktok-auto",
-    "sync.video_without_page:videos_vs_pages",
-    "counter.coverage:counter_coverage"
-   ],
-   "gap_count": 24,
-   "trigger": "push"
-  },
-  {
    "at": "2026-12-14T11:10:29+02:00",
    "top": [
     "ask.no_instrument:ask:audience-daily",
@@ -509,16 +492,33 @@
    ],
    "gap_count": 25,
    "trigger": "push"
+  },
+  {
+   "at": "2026-12-15T17:23:11+02:00",
+   "top": [
+    "site.url_not_200:https://msalah3003-blip.github.io/simple-science/terms.html",
+    "ask.no_instrument:ask:audience-daily",
+    "ask.no_instrument:ask:google-index",
+    "ask.no_instrument:ask:adsense-daily",
+    "ask.no_instrument:ask:multi-language",
+    "ask.no_instrument:ask:subscribers",
+    "yt.channel_empty:UCAnz74k5qQjq9Uk3O66waTA",
+    "ask.no_instrument:ask:app-dynamic",
+    "ask.no_instrument:ask:tiktok-auto",
+    "sync.video_without_page:videos_vs_pages"
+   ],
+   "gap_count": 26,
+   "trigger": "schedule"
   }
  ],
  "schedule": {
-  "evaluated_at": "2026-12-15T14:19:18Z",
+  "evaluated_at": "2026-12-15T15:23:21Z",
   "cadence_minutes": 180,
   "grace_minutes": 45,
-  "last_success_at": "2026-12-15T13:23:40Z",
+  "last_success_at": "2026-12-15T14:19:13Z",
   "covered_through": "2026-12-15T15:07:00Z",
   "expected_next_at": "2026-12-15T15:07:00Z",
-  "minutes_late_at_write": 0,
+  "minutes_late_at_write": 16,
   "missed_slots_at_write": 0,
   "status_at_write": "ok",
   "cron": {
@@ -527,11 +527,11 @@
    "proven": false
   },
   "reader_rule_ar": "الملف ده صورة وقت الكتابة. القارئ يقارن الوقت الحالي بـexpected_next_at + grace_minutes. لو عدّى، التشغيل متأخر دلوقتي حتى لو status_at_write مكتوب ok.",
-  "last_trigger": "push",
+  "last_trigger": "schedule",
   "read_now": {
-   "read_at": "2026-12-15T14:19:18Z",
+   "read_at": "2026-12-15T15:23:21Z",
    "deadline": "2026-12-15T15:52:00Z",
-   "minutes_late": 0,
+   "minutes_late": 16,
    "missed_slots": 0,
    "status": "ok"
   }
