@@ -23,7 +23,8 @@ CASES = [
     ("445 × 9.46 = 4210", True, True),
     ("9.46 × 10 = 94.6", True, True),
     ("الكثافة 1 ÷ 0.9167 = 1.09 جرام/سم٣ والنتيجة النهائية 0.30.", True, True),
-    ("١ ÷ ٠٫٩١٦٧ = ١٫٠٩", False, False),  # أرقام هندية: المعيار بيطلب لاتينية (calc_requires_latin_digits)
+    ("١ ÷ ٠٫٩١٦٧ = ١٫٠٩", True, True),  # أرقام هندية: بتتطبّع للاتينية قبل المطابقة (قرار Main 15 ديسمبر 02:38)
+    ("٢١٢ ÷ ١١ ≈ ١٩٫٣", True, True),  # ≈ بتتقبل كناتج زي = (قرار Main 15 ديسمبر 02:40)
     ("10 ÷ 2.5 = 4", True, True),
     ("1500 كلمة ÷ 0.75 = 2000", True, True),
     ("2026-12-14 = تاريخ النشر", False, False),
@@ -31,7 +32,7 @@ CASES = [
     ("450 تيراواط ساعة ÷ 1.5% = 30,000", True, True),
     ("2026-12-14 كان الرقم = 5", False, False),
     ("بلوجر-سبوت = منصة", False, False),
-    ("١٥٠٠ ÷ ٠٫٧٥ = ٢٠٠٠", False, False),
+    ("١٥٠٠ ÷ ٠٫٧٥ = ٢٠٠٠", True, True),
     # ---- حالات غلط ----
     ("المسافة 1.5 متر من الحائط.", False, False),
     ("النسبة 0.92 من الكثافة الطبيعية.", False, False),
@@ -118,8 +119,11 @@ def test_oq():
     cases = [
         # oq.11 — البند بيعدّ المصادر مش اللينكات
         ("oq.11", "نفس URL مكرر + خمس مؤسسات", one(mk(external=five[:1] + five[:1] + five[1:]), ev()), True),
-        ("oq.11", "مصدرين مختلفين على نفس النطاق", one(mk(external=five + ["https://a.com/9"]), ev()), False),
+        ("oq.11", "مصدرين مختلفين على نفس النطاق (تحت السقف 3)", one(mk(external=five + ["https://a.com/9"]), ev()), True),
+        ("oq.11", "3 URLs لنفس النطاق = لسه تحت السقف", one(mk(external=five + ["https://a.com/9", "https://a.com/10"]), ev()), True),
+        ("oq.11", "4 URLs لنفس النطاق = فوق السقف", one(mk(external=five + ["https://a.com/9", "https://a.com/10", "https://a.com/11"]), ev()), False),
         ("oq.11", "لينك يوتيوب مش فشل", one(mk(external=["https://youtu.be/abc"] + five[:1]), ev()), True),
+        ("oq.11", "ويكيميديا عائلة واحدة = مصدر واحد", one(mk(external=five + ["https://en.wikipedia.org/wiki/X", "https://ar.wikipedia.org/wiki/Y"]), ev()), True),
         # oq.6 — روابط ميتة داخلي وخارجي
         ("oq.6", "خارجي ميت", one(mk(external=["https://a.com/dead"]), ev(broken=["https://a.com/dead"])), False),
         ("oq.6", "داخلي ميت", one(mk(internal=["https://s.example/dead"]), ev(broken=["https://s.example/dead"])), False),
@@ -141,19 +145,30 @@ def test_oq():
         ("oq.10", "إنجليزي ltr", one(mk(lang="en", d="ltr"), ev()), True),
         ("oq.10", "dir ناقص", one(mk(lang="ar", d=""), ev()), False),
     ]
+    global OQ_N
+    OQ_N = len(cases)
     for item, name, got, exp in cases:
         if got.get(item) != exp:
             bad += 1
             print("FAIL: %s %s -> %r (متوقع %r)" % (item, name, got.get(item), exp))
     # كل بند لازم يطلع معاه دليل مكتوب، مش True/False وبس
-    r = check.eval_page(mk(external=five + ["https://a.com/9"]), ev(), {}, {"عنوان فريد": 1})
+    r = check.eval_page(mk(external=five + ["https://a.com/9", "https://a.com/10", "https://a.com/11"]), ev(), {}, {"عنوان فريد": 1})
     for k in ("oq.6", "oq.7", "oq.8", "oq.9", "oq.10", "oq.11"):
         if not (r[1].get(k) or "").strip():
             bad += 1
             print("FAIL: %s من غير دليل مكتوب" % k)
-    if "a.com" not in r[1]["oq.11"]:
+    if "a.com" not in r[1]["oq.11"] or "a.com×4" not in r[1]["oq.11"]:
         bad += 1
         print("FAIL: دليل oq.11 مش بيسمّي النطاق المكرر: %r" % r[1]["oq.11"])
+    # دليل oq.5 لازم يقول السبب، مش True/False وبس
+    r5 = check.eval_page(mk(text="الفرق 100 − 96.8 = 3.2 درجة", external=five), ev(), {}, {"عنوان فريد": 1})
+    if r5[0].get("oq.5") is not False or "عملية تانية" not in r5[1].get("oq.5", ""):
+        bad += 1
+        print("FAIL: دليل oq.5 مش بيقول السبب: %r" % (r5[1].get("oq.5"),))
+    r5b = check.eval_page(mk(text="حسابنا: ٢١٢ ÷ ١١ = ١٩٫٣", external=five), ev(), {}, {"عنوان فريد": 1})
+    if r5b[0].get("oq.5") is not True:
+        bad += 1
+        print("FAIL: oq.5 بيرفض أرقام هندية: %r" % (r5b[0].get("oq.5"),))
     # فحص الروابط: 200 ناعم على صفحة خطأ = ميت، والحجب = غير متحقق
     real_fetch = check.fetch
     def stub(url, **kw):
@@ -432,7 +447,7 @@ def main():
     bad += test_page_type_redirect()
     bad += test_typed_pages()
     bad += test_incremental()
-    total += len(HTML_CASES) + 1 + 22 + 13 + 11 + 1 + 8 + 7 + TYPED_N + INC_N
+    total += len(HTML_CASES) + 1 + OQ_N + 13 + 11 + 1 + 8 + 7 + TYPED_N + INC_N
     print("%d/%d حالة صح" % (total - bad, total))
     return 1 if bad else 0
 
