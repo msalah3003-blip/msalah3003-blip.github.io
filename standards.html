@@ -186,6 +186,10 @@ el('#q').oninput=renderRows;
     el('#notice').innerHTML='<div class="err">مفيش <code>results.json</code> لسه. شغّل: <code>python3 check.py --sites sites.txt --out standards/results.json</code> وبعدها اعمل refresh.</div>';
     RES={sites:[]};
   }
+  try{const LIVE=await S('results/live.json');
+    if(LIVE&&LIVE.generated_at&&(!RES.generated_at||LIVE.generated_at>RES.generated_at)){
+      el('#notice').innerHTML='<div class="hint" style="border:1px solid #6b6b6b;padding:8px;border-radius:8px;margin:8px 0">⏳ <b>تشغيل جارٍ</b> — الأرقام اللي تحت بتتغيّر مع التشغيل الجاري، ومش رسمية لحد ما يخلص. آخر تشغيل مكتمل: '+(RES.generated_at||'—')+'.</div>';
+    }}catch(e){}
   el('#meta').textContent='الإصدار '+SPEC.schema_version+' · آخر تشغيل: '+(RES.generated_at||'—')+' · '+(RES.sites?RES.sites.length:0)+' موقع · '+((SPEC.groups.google||{}).count||0)+' بند + '+((SPEC.groups.overqualified||{}).count||0)+' overqualified';
   renderCards();renderRows();renderSpec();
   if(RES.sites.length){show(0);}
