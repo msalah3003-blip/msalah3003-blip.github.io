@@ -9,49 +9,264 @@
   "stop_rule": "on a block (429, captcha, access denied) stop the whole day and resume the next day; never retry through a block",
   "reading_rule": "one page at a time, slowly; read the price from the store's own product page and record the date; a price that could not be read is 'not available', never an estimate"
  },
- "stores": ["amazon.eg", "noon.com/egypt", "jumia.com.eg"],
+ "stores": [
+  "amazon.eg",
+  "noon.com/egypt",
+  "jumia.com.eg"
+ ],
  "products": [
-  {"day": 1, "slug": "raspberry-pi-5", "name": "Raspberry Pi 5", "last_checked": null},
-  {"day": 1, "slug": "raspberry-pi-4-model-b", "name": "Raspberry Pi 4 Model B", "last_checked": null},
-  {"day": 1, "slug": "raspberry-pi-3-model-b-plus", "name": "Raspberry Pi 3 Model B+", "last_checked": null},
-  {"day": 1, "slug": "raspberry-pi-zero-2-w", "name": "Raspberry Pi Zero 2 W", "last_checked": null},
-  {"day": 1, "slug": "raspberry-pi-zero-w", "name": "Raspberry Pi Zero W", "last_checked": null},
-  {"day": 1, "slug": "raspberry-pi-500", "name": "Raspberry Pi 500", "last_checked": null},
-  {"day": 1, "slug": "raspberry-pi-pico-2", "name": "Raspberry Pi Pico 2", "last_checked": "2026-12-15"},
-  {"day": 1, "slug": "raspberry-pi-pico", "name": "Raspberry Pi Pico", "last_checked": "2026-12-15"},
-  {"day": 2, "slug": "arduino-uno-r4-wifi", "name": "Arduino UNO R4 WiFi", "last_checked": "2026-12-15"},
-  {"day": 2, "slug": "arduino-uno-r4-minima", "name": "Arduino UNO R4 Minima", "last_checked": "2026-12-15"},
-  {"day": 2, "slug": "arduino-nano-esp32", "name": "Arduino Nano ESP32", "last_checked": null},
-  {"day": 2, "slug": "arduino-nano-33-ble", "name": "Arduino Nano 33 BLE", "last_checked": null},
-  {"day": 2, "slug": "arduino-nano-rp2040-connect", "name": "Arduino Nano RP2040 Connect", "last_checked": null},
-  {"day": 2, "slug": "arduino-nicla-vision", "name": "Arduino Nicla Vision", "last_checked": null},
-  {"day": 2, "slug": "raspberry-pi-camera-module-3", "name": "Raspberry Pi Camera Module 3", "last_checked": null},
-  {"day": 2, "slug": "raspberry-pi-high-quality-camera", "name": "Raspberry Pi High Quality Camera", "last_checked": null},
-  {"day": 3, "slug": "raspberry-pi-ai-camera", "name": "Raspberry Pi AI Camera", "last_checked": null},
-  {"day": 3, "slug": "raspberry-pi-global-shutter-camera", "name": "Raspberry Pi Global Shutter Camera", "last_checked": null},
-  {"day": 3, "slug": "framework-laptop-13", "name": "Framework Laptop 13", "last_checked": null},
-  {"day": 3, "slug": "framework-laptop-16", "name": "Framework Laptop 16", "last_checked": null},
-  {"day": 3, "slug": "framework-laptop-12", "name": "Framework Laptop 12", "last_checked": null},
-  {"day": 3, "slug": "framework-desktop", "name": "Framework Desktop", "last_checked": null},
-  {"day": 3, "slug": "raspberry-pi-video-course-for-beginners", "name": "Raspberry Pi Video Course for Beginners", "last_checked": null},
-  {"day": 3, "slug": "fast-screen-recorder-for-pc", "name": "Fast Screen Recorder for PC", "last_checked": "2026-12-15"}
+  {
+   "day": 1,
+   "slug": "raspberry-pi-5",
+   "name": "Raspberry Pi 5",
+   "last_checked": null
+  },
+  {
+   "day": 1,
+   "slug": "raspberry-pi-4-model-b",
+   "name": "Raspberry Pi 4 Model B",
+   "last_checked": null
+  },
+  {
+   "day": 1,
+   "slug": "raspberry-pi-3-model-b-plus",
+   "name": "Raspberry Pi 3 Model B+",
+   "last_checked": null
+  },
+  {
+   "day": 1,
+   "slug": "raspberry-pi-zero-2-w",
+   "name": "Raspberry Pi Zero 2 W",
+   "last_checked": null
+  },
+  {
+   "day": 1,
+   "slug": "raspberry-pi-zero-w",
+   "name": "Raspberry Pi Zero W",
+   "last_checked": null
+  },
+  {
+   "day": 1,
+   "slug": "raspberry-pi-500",
+   "name": "Raspberry Pi 500",
+   "last_checked": null
+  },
+  {
+   "day": 1,
+   "slug": "raspberry-pi-pico-2",
+   "name": "Raspberry Pi Pico 2",
+   "last_checked": "2026-12-15"
+  },
+  {
+   "day": 1,
+   "slug": "raspberry-pi-pico",
+   "name": "Raspberry Pi Pico",
+   "last_checked": "2026-12-15"
+  },
+  {
+   "day": 2,
+   "slug": "arduino-uno-r4-wifi",
+   "name": "Arduino UNO R4 WiFi",
+   "last_checked": "2026-12-15"
+  },
+  {
+   "day": 2,
+   "slug": "arduino-uno-r4-minima",
+   "name": "Arduino UNO R4 Minima",
+   "last_checked": "2026-12-15"
+  },
+  {
+   "day": 2,
+   "slug": "arduino-nano-esp32",
+   "name": "Arduino Nano ESP32",
+   "last_checked": null
+  },
+  {
+   "day": 2,
+   "slug": "arduino-nano-33-ble",
+   "name": "Arduino Nano 33 BLE",
+   "last_checked": null
+  },
+  {
+   "day": 2,
+   "slug": "arduino-nano-rp2040-connect",
+   "name": "Arduino Nano RP2040 Connect",
+   "last_checked": null
+  },
+  {
+   "day": 2,
+   "slug": "arduino-nicla-vision",
+   "name": "Arduino Nicla Vision",
+   "last_checked": null
+  },
+  {
+   "day": 2,
+   "slug": "raspberry-pi-camera-module-3",
+   "name": "Raspberry Pi Camera Module 3",
+   "last_checked": null
+  },
+  {
+   "day": 2,
+   "slug": "raspberry-pi-high-quality-camera",
+   "name": "Raspberry Pi High Quality Camera",
+   "last_checked": null
+  },
+  {
+   "day": 3,
+   "slug": "raspberry-pi-ai-camera",
+   "name": "Raspberry Pi AI Camera",
+   "last_checked": null
+  },
+  {
+   "day": 3,
+   "slug": "raspberry-pi-global-shutter-camera",
+   "name": "Raspberry Pi Global Shutter Camera",
+   "last_checked": null
+  },
+  {
+   "day": 3,
+   "slug": "framework-laptop-13",
+   "name": "Framework Laptop 13",
+   "last_checked": null
+  },
+  {
+   "day": 3,
+   "slug": "framework-laptop-16",
+   "name": "Framework Laptop 16",
+   "last_checked": null
+  },
+  {
+   "day": 3,
+   "slug": "framework-laptop-12",
+   "name": "Framework Laptop 12",
+   "last_checked": null
+  },
+  {
+   "day": 3,
+   "slug": "framework-desktop",
+   "name": "Framework Desktop",
+   "last_checked": null
+  },
+  {
+   "day": 3,
+   "slug": "raspberry-pi-video-course-for-beginners",
+   "name": "Raspberry Pi Video Course for Beginners",
+   "last_checked": null
+  },
+  {
+   "day": 3,
+   "slug": "fast-screen-recorder-for-pc",
+   "name": "Fast Screen Recorder for PC",
+   "last_checked": "2026-12-15"
+  }
  ],
  "today_2026_12_15": {
   "note": "أول جولة: 4 منتجات قُرئ سعرها من أمازون مصر وصفحة نون، والباقي مش موجود على المتجر أو لسه ما اتقراش.",
   "read": [
-   {"product": "Raspberry Pi 5", "store": "amazon.eg", "price": "17839.99", "currency": "EGP", "variant": "4GB", "title": "Raspberry Pi 5 Model B 4GB RAM"},
-   {"product": "Raspberry Pi 5", "store": "amazon.eg", "price": "16500.00", "currency": "EGP", "variant": "8GB", "title": "Single Board Computer Raspberry Pi 5 (8 GB)"},
-   {"product": "Raspberry Pi Pico 2", "store": "amazon.eg", "price": "950.00", "currency": "EGP", "variant": "RP2350 USB-C", "title": "Raspberry Pi Pico 2 RP2350 Microcontroller Board, USB-C"},
-   {"product": "Raspberry Pi Pico", "store": "noon.com/egypt", "price": "1920.00", "currency": "EGP", "variant": "Pico (RP2040)", "title": "Raspberry Pi Pico"},
-   {"product": "Arduino UNO R4 WiFi", "store": "amazon.eg", "price": "1300.00", "currency": "EGP", "variant": "ABX00087", "title": "UNO R4 WiFi [ABX00087]"},
-   {"product": "Arduino UNO R4 Minima", "store": "amazon.eg", "price": "1200.00", "currency": "EGP", "variant": "minima", "title": "Uno R4 Board – Arduino UNO R4 Minima"}
+   {
+    "product": "Raspberry Pi 5",
+    "store": "amazon.eg",
+    "price": "17839.99",
+    "currency": "EGP",
+    "variant": "4GB",
+    "title": "Raspberry Pi 5 Model B 4GB RAM"
+   },
+   {
+    "product": "Raspberry Pi 5",
+    "store": "amazon.eg",
+    "price": "16500.00",
+    "currency": "EGP",
+    "variant": "8GB",
+    "title": "Single Board Computer Raspberry Pi 5 (8 GB)"
+   },
+   {
+    "product": "Raspberry Pi Pico 2",
+    "store": "amazon.eg",
+    "price": "950.00",
+    "currency": "EGP",
+    "variant": "RP2350 USB-C",
+    "title": "Raspberry Pi Pico 2 RP2350 Microcontroller Board, USB-C"
+   },
+   {
+    "product": "Raspberry Pi Pico",
+    "store": "noon.com/egypt",
+    "price": "1920.00",
+    "currency": "EGP",
+    "variant": "Pico (RP2040)",
+    "title": "Raspberry Pi Pico"
+   },
+   {
+    "product": "Arduino UNO R4 WiFi",
+    "store": "amazon.eg",
+    "price": "1300.00",
+    "currency": "EGP",
+    "variant": "ABX00087",
+    "title": "UNO R4 WiFi [ABX00087]"
+   },
+   {
+    "product": "Arduino UNO R4 Minima",
+    "store": "amazon.eg",
+    "price": "1200.00",
+    "currency": "EGP",
+    "variant": "minima",
+    "title": "Uno R4 Board – Arduino UNO R4 Minima"
+   }
   ],
   "not_found": [
-   {"store": "noon.com/egypt", "what": "Raspberry Pi 5 board — النتائج كلها ملحقات (باور سبلاي، كيس)"},
-   {"store": "noon.com/egypt", "what": "Arduino UNO R4 — مفيش نتائج"},
-   {"store": "jumia.com.eg", "what": "Arduino UNO R4 — المتجر بيرد «There are no results»"},
-   {"store": "jumia.com.eg", "what": "Raspberry Pi 5 / Pico — نتائج ملحقات بس، مفيش بوردة"}
+   {
+    "store": "noon.com/egypt",
+    "what": "Raspberry Pi 5 board — النتائج كلها ملحقات (باور سبلاي، كيس)"
+   },
+   {
+    "store": "noon.com/egypt",
+    "what": "Arduino UNO R4 — مفيش نتائج"
+   },
+   {
+    "store": "jumia.com.eg",
+    "what": "Arduino UNO R4 — المتجر بيرد «There are no results»"
+   },
+   {
+    "store": "jumia.com.eg",
+    "what": "Raspberry Pi 5 / Pico — نتائج ملحقات بس، مفيش بوردة"
+   }
   ],
   "comparable_pairs": 0
+ },
+ "phase_2_consumer": {
+  "why": "Raspberry Pi وArduino مش موجودين على نون وجوميا بشكل يسمح بمقارنة نفس الموديل. الفئة اللي المتاجر التلاتة بتتنافس فيها: موبايلات، تلفزيونات، أجهزة مطبخ، مكيفات.",
+  "rule": "نفس الموديل بالظبط (نفس السعة/الحجم/الإصدار) على متجرين على الأقل، والسعر من صفحة المنتج نفسها مش من صفحة البحث.",
+  "candidates": [
+   {
+    "slug": "galaxy-a16-4g-4gb-128gb-grey",
+    "name": "Samsung Galaxy A16 4G 4GB/128GB (Grey)",
+    "status": "done 2026-12-15",
+    "stores": [
+     "noon 11499",
+     "jumia 12880",
+     "amazon 17100"
+    ]
+   },
+   {
+    "slug": "tcl-43-smart-tv",
+    "name": "تلفزيون 43 بوصة سمارت (موديل واحد محدد)",
+    "status": "planned"
+   },
+   {
+    "slug": "lg-1-5hp-ac",
+    "name": "مكيف 1.5 حصان (موديل واحد محدد)",
+    "status": "planned"
+   },
+   {
+    "slug": "philips-airfryer",
+    "name": "قلاية هوائية (موديل واحد محدد)",
+    "status": "planned"
+   },
+   {
+    "slug": "redmi-note-14",
+    "name": "Redmi Note 14 (نفس السعة)",
+    "status": "planned"
+   }
+  ],
+  "warning": "أي موديل مش موجود على متجرين: يتكتب «مش موجود»، ممنوع مقارنة موديلين مختلفين أو تقدير سعر."
  }
 }

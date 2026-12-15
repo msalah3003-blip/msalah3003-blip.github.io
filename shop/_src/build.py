@@ -306,11 +306,17 @@ def price_page(prod):
         else:
             extra = float(r["price"]) - float(cheapest["price"])
             diff = "+%.2f %s" % (extra, r["currency"])
-        trs.append('<tr><th scope="row">%s</th><td>%s%s</td><td>%s</td><td>%s</td>'
-                   '<td><a rel="noopener" href="%s">%s</a> · <a rel="sponsored nofollow noopener" href="%s">%s</a></td></tr>' % (
+        links = '<a rel="noopener" href="%s">%s</a>' % (e(r["url"]), e(S["price_source"]))
+        if r.get("buy_url"):
+            links += ' · <a rel="sponsored nofollow noopener" href="%s">%s</a>' % (e(r["buy_url"]), e(S["price_buy"]))
+        trs.append('<tr><th scope="row">%s</th><td>%s%s</td><td>%s</td><td>%s</td><td>%s</td></tr>' % (
                        bdi(r["store"]), money(r), (" " + e(r["per"])) if r.get("per") else "",
                        '<time datetime="%s">%s</time>%s' % (r["verified_at"], r["verified_at"], "" if is_fresh else ' <span class="ns">(%s)</span>' % e(S["price_stale_tag"])),
-                       diff, e(r["url"]), e(S["price_source"]), e(r["buy_url"]), e(S["price_buy"])))
+                       diff, links))
+    shop_slug = p_slug = prod["slug"]
+    in_shop = any(x["slug"] == p_slug for x in products)
+    back = ('<a class="btn ghost" href="%s.html">%s</a>' % (p_slug, e(S["price_back"]))) if in_shop else ""
+    indexable = len(fresh) >= 2
     if len(fresh) >= 2:
         verdict = S["price_verdict"].replace("{store}", cheapest["store"]).replace("{price}", money(cheapest)).replace("{date}", cheapest["verified_at"])
     elif len(fresh) == 1:
@@ -321,20 +327,18 @@ def price_page(prod):
             '<h1>%s</h1><p class="lead">%s</p></div></section><div class="wrap prose">'
             '<p class="note">%s</p><div class="tablewrap"><table class="cmp"><thead><tr><th scope="col">%s</th><th scope="col">%s</th><th scope="col">%s</th><th scope="col">%s</th><th scope="col"></th></tr></thead><tbody>%s</tbody></table></div>'
             '<p class="note">%s</p><p>%s</p><p class="source">%s</p></div>') % (
-        e(cfg["name"]), p["slug"], e(p["name"]), bdi(p["name"]), e(S["price_lead"]), e(PRC["rule"]["note"]),
+        e(cfg["name"]), p_slug, e(prod["name"]), bdi(prod["name"]), e(S["price_lead"]), e(PRC["rule"]["note"]),
         e(S["price_store"]), e(S["price_price"]), e(S["price_checked"]), e(S["price_diff"]), "".join(trs),
-        e(verdict), '<a class="btn ghost" href="%s.html">%s</a>' % (p["slug"], e(S["price_back"])), e(PRC["note"]))
-    path = "price-%s.html" % p["slug"]
-    return path, shell("%s: %s | %s" % (p["name"], S["price_h"], cfg["name"]), S["price_lead"], body, path, "cmpage",
-                       crumbs=[(p["name"], p["slug"] + ".html"), (S["price_h"], path)],
-                       head_extra='<meta name="robots" content="noindex,follow">\n')
+        e(verdict), back, e(PRC["note"]))
+    path = "price-%s.html" % p_slug
+    return path, shell("%s: %s | %s" % (prod["name"], S["price_h"], cfg["name"]), S["price_lead"], body, path, "cmpage",
+                       crumbs=[(S["price_h"], path)],
+                       head_extra=("" if indexable else '<meta name="robots" content="noindex,follow">\n'))
 
 
-for p in products:
-    match = next((x for x in PRC["products"] if x["slug"] == p["slug"]), None)
-    if match:
-        path, content = price_page(match)
-        PAGES[path] = content
+for match in PRC["products"]:
+    path, content = price_page(match)
+    PAGES[path] = content
 
 for name, content in PAGES.items():
     live = os.path.join(OUT, name)
