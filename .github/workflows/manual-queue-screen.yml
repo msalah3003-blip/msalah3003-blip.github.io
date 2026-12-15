@@ -1,0 +1,74 @@
+name: manual-queue-screen
+
+# 2.7.2 - the manual-queue screen (VIEWS.qm) and its entry in «المزيد».
+#
+# index.html is 1.9 MB, so the change is applied by a reviewed script
+# (.github/patches/manual_queue_screen.py) instead of by hand. The script is idempotent: a rerun
+# after a landed push changes nothing.
+#
+# The commit carries index.html only, so the push never touches a workflow file.
+#
+# What the screen is: one row per platform shaped the way that platform takes the text
+# (reddit: question title + link; medium: title, the line under it, first paragraph;
+# rumble: title + description), a copy button on every field, built from
+# empire-app/tools/build_queue_manual.py - which reads posts that are already published.
+# Nothing here publishes anywhere.
+
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - '.github/patches/manual_queue_screen.py'
+      - '.github/workflows/manual-queue-screen.yml'
+
+permissions:
+  contents: write
+
+concurrency:
+  group: manual-queue-screen
+  cancel-in-progress: false
+
+jobs:
+  patch:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Apply the patch
+        run: python3 .github/patches/manual_queue_screen.py
+
+      - name: The page script must still parse
+        run: |
+          cat > /tmp/check.js <<'JS'
+          const fs=require('fs');
+          const s=fs.readFileSync('android/app/src/main/assets/index.html','utf8');
+          const re=/<script(?![^>]*src=)[^>]*>([\s\S]*?)<\/script>/g;
+          let m,n=0,bad=0;
+          while((m=re.exec(s))){n++; try{new Function(m[1]);}catch(e){bad++; console.log('ERROR',e.message);}}
+          console.log('script blocks',n,'errors',bad);
+          if(bad) process.exit(1);
+          JS
+          node /tmp/check.js
+
+      - name: The screen and its entry are really in the file
+        run: |
+          set -e
+          F=android/app/src/main/assets/index.html
+          grep -c 'VIEWS.qm=' "$F"
+          grep -c "MORE.push(\['qm','send'" "$F"
+          grep -c "TITLE.qm='الطابور اليدوي'" "$F"
+          grep -c 'QM_FIELDS' "$F"
+
+      - name: Commit
+        run: |
+          set -e
+          git config user.name "عالم واحد"
+          git config user.email "m.salah3003@gmail.com"
+          git add android/app/src/main/assets/index.html
+          if git diff --cached --quiet; then echo "nothing to commit"; exit 0; fi
+          git commit -m "Manual queue screen: one row per platform with a copy button on every field, wired in المزيد"
+          git push
