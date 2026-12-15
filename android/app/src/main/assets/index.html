@@ -2261,6 +2261,28 @@ setTimeout(()=>{if(!localStorage.asSeen&&route!=='st'){const _t=$('#fabtip'),_f=
 const EASRC={facebook:'فيسبوك',youtube:'يوتيوب','adsense-tags':'سكربتات أدسنس على المدونات'};
 const EA_SS={ok:['c-ok','سحب ناجح'],partial:['c-warn','سحب جزئي'],failed:['c-bad','فشل السحب'],error:['c-bad','فشل السحب'],manual:['c-warn','يدوي']};
 const eaSt=s=>EA_SS[s]||['c-warn','غير متاح'];
+/* 15 Dec (his point): no provider sentence in English on an Arabic screen. A run of more than three
+   Latin words in a row is dropped whole, even when the words are separated by · - | / (a provider
+   writes its reply as a list, not as a sentence); a short token (a name, a currency, a URL) stays. */
+function arClean(t){
+  try{
+    let v=String(t==null?'':t);
+    v=v.replace(/[A-Za-z0-9'\u2019.\-]+(?:[ \t]*[\u00b7|/\u2013\u2014\-][ \t]*[A-Za-z0-9'\u2019.\-]+|[ \t]+[A-Za-z0-9'\u2019.\-]+){3,}/g,'');
+    v=v.replace(/[ \t]{2,}/g,' ').replace(/^[\s\u00b7:\u060c,\-]+|[\s\u00b7:\u060c,\-]+$/g,'');
+    return v;
+  }catch(e){return '';}
+}
+/* The platform's name in Arabic. An unknown platform keeps its own short name rather than a
+   translation nobody can check. */
+const EA_PLAT={adsense:'أدسنس',adsterra:'أدسترّا',digistore24:'ديجي ستور',youtube:'يوتيوب',facebook:'فيسبوك',
+  instagram:'إنستجرام',tiktok:'تيك توك',pinterest:'بينترست',medium:'ميديوم',reddit:'ريديت',rumble:'رامبل',
+  payhip:'بيهيب',rakuten:'راكوتن',awin:'أوين',cj:'سي جيه',impact:'إمباكت',teepublic:'تي بابليك',redbubble:'ريد بابل',
+  admaven:'أد ميفن',infolinks:'إنفو لينكس',monetag:'مونيتاج',clarity:'كلاريتي',superprof:'سوبر بروف',yumpu:'يومبو',
+  paypal:'باي بال',stripe:'سترايب',gumroad:'جم رود',amazon:'أمازون',
+  /* 15 Dec, his decision: a brand he knows in Arabic is Arabic. «affiliate» is not a brand, it is a
+     category, so it says what it is - «شبكة عمولة». Any name not in this map stays as the feed wrote
+     it, in Latin: a wrong translation is worse than a name he can still recognise. */
+  affiliate:'شبكة عمولة'};
 const EA_MST={blocked:['c-bad','المنصة رافضة الدخول الآلي'],unverified:['c-warn','الحساب مش متحقق'],zero:['c-ok','صفر مقروء من المنصة'],read:['c-ok','مقروء'],unread:['c-warn','لم تُقرأ'],connected:['c-ok','مربوط'],ok:['c-ok','مربوط'],live:['c-ok','مربوط'],needs_login:['c-warn','يحتاج تسجيل دخول'],not_connected:['c-warn','غير مربوط'],unlinked:['c-warn','غير مربوط'],no_data:['c-warn','لا قراءة'],pending:['c-warn','بانتظار القراءة'],error:['c-bad','تعذرت القراءة'],failed:['c-bad','تعذرت القراءة'],
   /* 13 Dec: أربع حالات لازم تتفرق، لأن الصفر لوحده بيكدب. «صفر» غير «مش شغال» غير «قيد المراجعة»
      غير «مش مقيس». اللي مش مقيس مايتكتبش صفر — والحالة اللي مش معروفة بتفضل «غير متاح». */
@@ -2314,7 +2336,7 @@ function eaFileView(a){
   h+=srcs.map(x=>{const st=eaSt(x.state),hrs=eaH(x.pulledAt),old=hrs!=null&&hrs>24;
     return `<div class="card"><div class="row"><b style="flex:1">${esc(EASRC[x.source]||x.source||x.id)}</b><span class="chip ${st[0]}">${st[1]}</span></div>
     <div class="mut" style="margin-top:6px">آخر سحب ${eaT(x.pulledAt)}${hrs!=null?' · قبل '+Math.round(hrs)+' ساعة':''}${old?' · <b style="color:var(--warn)">بيانات قديمة</b>':''}${x.pulledAt?'':' · لا قراءة بعد'}</div>
-    <div style="margin-top:6px">${eaMetrics(x.metrics)}</div>${x.waiting?`<div class="mut" style="margin-top:6px">${esc(x.waiting)}</div>`:''}</div>`;}).join('');
+    ${x.waiting?`<div class="mut" style="margin-top:6px">${esc(arClean(x.waiting))}</div>`:''}</div>`;}).join('');
   /* 2.6.8: حساب الأرباح، صف لكل حساب. الرقم يظهر فقط إذا قرأه السيرفر من الحساب نفسه ومعه وقت القراءة.
      ما لا يُقرأ يظهر "غير متاح" وسببه: لا صفر ولا تقدير ولا رقم بلا وقت. */
   h+='<h2>حسابات الأرباح</h2>';
@@ -2324,33 +2346,40 @@ function eaFileView(a){
   const _amt=_rd.filter(x=>x.amount!=null&&x.amount!=='');
   window.__eaSummary=eaSummaryCard(accts,_rd,_amt);
   const _ord=_amt.concat(accts.filter(x=>_amt.indexOf(x)<0));
-  h+=_ord.map(x=>{/* 2.11.11: the state comes from the feed's sources[] only. No translation table in the app:
-     an unknown or missing state says «حالة غير معروفة», never «لم تُقرأ». */
+  h+=_ord.map(x=>{
+    /* 2.11.15 (15 Dec, his point): the card carries FOUR things and nothing else - the platform's
+       name in Arabic, its state in Arabic, the amount, and the date that amount was read. What was
+       here before was the provider's own reply in English (Promoclocks / Order form visitors /
+       Conversion rate / Gross / Refunds ...), which is not his language and not his question. */
     const _srcs2=(window.__eaSrcs||[]);
     const _src=_srcs2.filter(z=>z.platform===x.platform)[0];
     const _dash=(_src&&_src.dashboard_url)?String(_src.dashboard_url):(EA_DASH[x.platform]||'');
-    const st=(_src&&_src.state)?['c-pri',String(_src.state)]:['c-warn','حالة غير معروفة'];
     const read=x.read_at||x.readAt||x.pulledAt||null;
     const has=x.amount!=null&&x.amount!==''&&read;
     const hrs=eaH(read),old=hrs!=null&&hrs>24;
-    const why0=x.reason||x.stateText||'';
-    const why=why0||'لم تُقرأ الأرباح من هذا الحساب بعد';
-    return `<div class="card"${x.state==='blocked'?' style="border:1px solid var(--bad)"':''}><div class="row"><b style="flex:1">${esc(x.account||x.name||x.platform||x.id)}</b><span class="chip ${st[0]}">${st[1]}</span></div>
-    <div class="row" style="margin-top:8px;gap:8px"><span class="mut" style="flex:1">${esc(x.platform||'')}</span><b dir="ltr" style="text-align:left;font-size:17px">${has?esc(money(x.amount,x.currency||'')):(x.available?'<span style="font-size:13px;color:var(--ok);font-weight:600">الرقم متاح على المنصة</span>':(read?'<span class="mut" style="font-size:13px">مفيش دخل لحد '+eaDT(read)+'</span>':'<span class="mut" style="font-size:15px" title="لم يرجع السحب برقم، وليست صفرا">—</span>'))}</b></div>
-    <div class="mut" style="margin-top:6px">${read?('آخر قراءة للحساب: '+eaDT(read)+(hrs==null?'':(hrs<1?' · الآن':' · قبل '+Number(Math.round(hrs)).toLocaleString('en-US')+' ساعة'))):'مفيش قراءة للحساب'}${old?' · <b style="color:var(--warn)">بيانات قديمة</b>':''}</div>
-    <div class="mut" style="margin-top:2px">${has?'الأرباح: مقروءة من الحساب':'الأرباح: '+esc(why)}</div><div class="mut" style="font-size:11.5px;margin-top:2px">المصدر: ${esc(x.platform||x.name||'')} · آخر محاولة ${esc(x.attempted_at||x.pulledAt||read||'مش مسجلة')}</div>
-    ${(has&&why0)?`<div class="mut" style="margin-top:6px;line-height:1.9">${esc(why0)}</div>`:''}
-    ${x.detail?`<div class="mut" style="margin-top:6px">${esc(x.detail)}</div>`:''}
-    ${x.note?`<div class="mut" style="margin-top:6px">${esc(x.note)}</div>`:''}
-    ${x.waiting?`<div class="mut" style="margin-top:6px">${esc(x.waiting)}</div>`:''}
-    ${isU(x.url)?`<button class="btn ghost" style="width:100%;margin-top:8px" data-uo="${U(x.url)}">${ic('link')}المصدر الرسمي</button>`:''}${_dash?`<a class="btn ghost" href="${esc(_dash)}" target="_blank" rel="noopener" style="display:block;text-align:center;width:100%;margin-top:8px;text-decoration:none">لوحة التحكم</a>`:''}</div>`;}).join('');
+    const rawState=(_src&&_src.state)?String(_src.state):String(x.state||'');
+    /* Arabic state. A row with no reading is «مقروءش» - a state, not an error. A row that WAS read
+       but came back without a number says so, because «مقروء» next to a dash reads as a contradiction. */
+    let st;
+    if(rawState==='blocked'||rawState==='error'||rawState==='failed') st=EA_MST[rawState];
+    else if(!read) st=['c-warn','مقروءش'];
+    else if(has) st=['c-ok','مقروء'];
+    else st=['c-warn','مقروء من غير رقم'];
+    /* The name: his account's own name when it is already Arabic (نون أفلييت), else the Arabic brand
+       map, else the name as the feed wrote it - a Latin name he can still recognise beats a wrong
+       translation. «affiliate» is a category, so it says «شبكة عمولة» and not a brand. */
+    const ownName=String(x.name||x.account||'');
+    const pname=/[؀-ۿ]/.test(ownName)
+      ? arClean(ownName)
+      : (EA_PLAT[String(x.platform||'').toLowerCase()]||arClean(ownName||String(x.platform||x.id||'')));
+    return `<div class="card"${rawState==='blocked'?' style="border:1px solid var(--bad)"':''}><div class="row"><b style="flex:1">${esc(pname)}</b><span class="chip ${st[0]}">${esc(st[1])}</span></div>     <div class="row" style="margin-top:8px;gap:8px"><span class="mut" style="flex:1">المبلغ</span><b dir="ltr" style="text-align:left;font-size:17px">${has?esc(money(x.amount,x.currency||'')):'<span class="mut" style="font-size:15px">—</span>'}</b></div>     <div class="mut" style="margin-top:6px">${read?('اتقرأ '+eaDT(read)+(hrs==null?'':(hrs<1?' · الآن':' · قبل '+Number(Math.round(hrs)).toLocaleString('en-US')+' ساعة'))):'مقروءش'}</div>     ${old?'<div class="mut" style="margin-top:2px"><b style="color:var(--warn)">الرقم قديم</b></div>':''}     ${isU(x.url)?`<button class="btn ghost" style="width:100%;margin-top:8px" data-uo="${U(x.url)}">${ic('link')}المصدر الرسمي</button>`:''}${_dash?`<a class="btn ghost" href="${esc(_dash)}" target="_blank" rel="noopener" style="display:block;text-align:center;width:100%;margin-top:8px;text-decoration:none">لوحة التحكم</a>`:''}</div>`;}).join('');
   /* 2.6.74: الشرطة تعني «لم يرجع رقم»، وليست صفرًا. وسطر واحد تحت الجدول يعدّها. */
   const _missRows=accts.filter(x=>!(x.amount!=null&&x.amount!==''&&(x.read_at||x.readAt||x.pulledAt)));
   if(_missRows.length){
     const _by={};_missRows.forEach(x=>{const k=String(x.state||'').toLowerCase();_by[k]=(_by[k]||0)+1;});
     const _nm={no_data:'بلا بيانات من المصدر',needs_login:'تحتاج تسجيل دخول',error:'تعذرت قراءتها'};
     const _parts=Object.keys(_nm).filter(k=>_by[k]).map(k=>eaAr(_by[k])+' '+_nm[k]);
-    h+=`<div class="mut" style="text-align:center;margin:12px 0;line-height:1.9">${eaAr(_missRows.length)} حساب من غير بيانات${_parts.length?' ('+_parts.join('، ')+')':''} · الشرطة تعني أن السحب لم يرجع برقم، وليست صفرا.</div>`;
+    h+=`<div class="mut" style="text-align:center;margin:12px 0;line-height:1.9">${eaAr(_missRows.length)} حساب مقروءش${_parts.length?' ('+_parts.join('، ')+')':''} · «مقروءش» حالة مش خطأ: الرقم مش موجود في آخر قراءة، وده مش صفر.</div>`;
   }
   return h;}
 const EANAV=`<div class="gridm" style="grid-template-columns:1fr 1fr 1fr;margin:10px 0">${[['pb','film','c-pri','المنشورات'],['dp','list','c-pri','الأقسام'],['an','chart','c-ok','التحليلات']].map(x=>`<div class="tile" onclick="go('${x[0]}')"><span class="ic ${x[2]}">${ic(x[1])}</span><b>${x[3]}</b></div>`).join('')}</div>`;
