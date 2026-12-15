@@ -21,6 +21,17 @@ else:
 IMG = J("data", "images.json")
 TODAY = datetime.date.today().isoformat()
 UPDATED = max(p["read"] for p in products)
+# الأرقام في الصفحة كلها محسوبة من الداتا، مش مكتوبة بإيد
+def dmy(s):
+    import datetime as _d
+    y, m, d = [int(x) for x in s.split("-")]
+    return _d.date(y, m, d).strftime("%-d %b %Y")
+def tok(s):
+    if not isinstance(s, str): return s
+    return (s.replace("{n}", str(len(products)))
+             .replace("{links}", str(len([p for p in products if p.get("affiliate") and p["affiliate"].get("url")])))
+             .replace("{date}", dmy(UPDATED)))
+S = {k: (tok(v) if isinstance(v, str) else ([tok(x) for x in v] if isinstance(v, list) else v)) for k, v in S.items()}
 PARENT = os.environ.get("OUTROOT") or (os.path.dirname(ROOT) if os.path.basename(ROOT) == "_src" else ROOT)
 OUT = PARENT if SITE_ID == "global" else os.path.join(PARENT, SITE_ID)
 os.makedirs(OUT, exist_ok=True); os.makedirs(os.path.join(OUT, "img"), exist_ok=True)
@@ -133,16 +144,21 @@ def status(p):
     if linked(p):
         a = p["affiliate"]; pr = a.get("price"); price = ""
         if pr: price = '<p class="price">%s %s%s <span>%s %s</span></p>' % (e(pr["amount"]), e(pr["currency"]), (" " + e(pr["per"])) if pr.get("per") else "", e(S["price_read"]), e(pr["read_at"]))
-        return '<div class="buy linked">%s<a class="btn" rel="sponsored nofollow noopener" href="%s">%s</a></div>' % (price, e(a["url"]), e(S["status_linked"]))
+        label = S["status_linked"] if a.get("product_link") else S["status_search_buy"]
+        return '<div class="buy linked">%s<a class="btn buybtn" rel="sponsored nofollow noopener" href="%s">%s</a></div>' % (price, e(a["url"]), e(label))
     return '<div class="buy review"><p class="tag">%s</p></div>' % e(S["status_review"])
 
 def card(p, new=False):
     cat = p["category"]
     hay = " ".join([p["name"], p["maker"], pcat(p)["name"]] + [x for x in p["facts"] if x]).lower()
     badge = '<span class="badge">%s</span>' % e(S["new"]) if new else ""
+    facts = [x for x in p["facts"] if x]
+    spec = facts[0] if facts else ""
+    spec2 = facts[1] if len(facts) > 1 else ""
     return ('<article class="card c-%s" data-cat="%s" data-maker="%s" data-q="%s"><a class="pic-wrap" href="%s.html" tabindex="-1" aria-hidden="true">%s</a>%s<div class="card-body">'
-            '<p class="eyebrow">%s · %s</p><h3><a href="%s.html">%s</a></h3><p class="sum">%s</p>%s<a class="more" href="%s.html">%s</a></div></article>') % (
-        cat, cat, e(p["maker"]), e(hay), p["slug"], picture(p), badge, bdi(p["maker"]), e(pcat(p)["name"]), p["slug"], bdi(p["name"]), e(p["summary"]), status(p), p["slug"], e(S["view"]))
+            '<p class="eyebrow">%s · %s</p><h3><a href="%s.html">%s</a></h3>'
+            '<p class="spec">%s</p><p class="spec sub">%s</p>%s</div></article>') % (
+        cat, cat, e(p["maker"]), e(hay), p["slug"], picture(p), badge, bdi(p["maker"]), e(pcat(p)["name"]), p["slug"], bdi(p["name"]), bdi(spec), bdi(spec2), status(p))
 
 DISC = '<p class="disc wrap">%s <a href="disclosure.html">%s</a></p>' % (e(S["disc_line"]), e(S["disclosure"]))
 def bycat(k): return [p for p in products if p["category"] == k]
