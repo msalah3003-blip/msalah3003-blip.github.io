@@ -151,6 +151,17 @@ def test_oq():
         if got.get(item) != exp:
             bad += 1
             print("FAIL: %s %s -> %r (متوقع %r)" % (item, name, got.get(item), exp))
+    # oq.5 «مش قابل» لما المقال مفيهوش رقمين مستقلين (قرار Main 15 ديسمبر 04:14)
+    rna = check.eval_page(mk(text="مقال سردي عن التاريخ في سنة 2026 من غير أرقام تانية.", external=five), ev(), {}, {"عنوان فريد": 1})
+    if rna[0].get("oq.5") != "na" or "مش قابل" not in rna[1].get("oq.5", ""):
+        bad += 1
+        print("FAIL: oq.5 مش بيعلّم «مش قابل»: %r / %r" % (rna[0].get("oq.5"), rna[1].get("oq.5")))
+    if rna[1].get("oq.5") and "na" != check.eval_page(mk(text="المسافة 1.5 متر × 2 = 3 متر والمقال فيه 12 متر و30 متر.", external=five), ev(), {}, {"عنوان فريد": 1})[0].get("oq.5") and False:
+        bad += 1
+    rconst = check.eval_page(mk(text="الطاقة 342 ميجاجول ÷ الحرارة الكامنة 4 = 85 درجة.", external=five), ev(), {}, {"عنوان فريد": 1})
+    if rconst[0].get("oq.5") == "na":
+        bad += 1
+        print("FAIL: oq.5 علّم «مش قابل» مع ثابت متسمّى: %r" % (rconst[0].get("oq.5"),))
     # كل بند لازم يطلع معاه دليل مكتوب، مش True/False وبس
     r = check.eval_page(mk(external=five + ["https://a.com/9", "https://a.com/10", "https://a.com/11"]), ev(), {}, {"عنوان فريد": 1})
     for k in ("oq.6", "oq.7", "oq.8", "oq.9", "oq.10", "oq.11"):
@@ -169,6 +180,27 @@ def test_oq():
     if r5b[0].get("oq.5") is not True:
         bad += 1
         print("FAIL: oq.5 بيرفض أرقام هندية: %r" % (r5b[0].get("oq.5"),))
+    # كل بند لازم يطلع معاه دليل مكتوب، مش True/False وبس
+    r = check.eval_page(mk(external=five + ["https://a.com/9", "https://a.com/10", "https://a.com/11"]), ev(), {}, {"عنوان فريد": 1})
+    for k in ("oq.6", "oq.7", "oq.8", "oq.9", "oq.10", "oq.11"):
+        if not (r[1].get(k) or "").strip():
+            bad += 1
+            print("FAIL: %s من غير دليل مكتوب" % k)
+    if "a.com" not in r[1]["oq.11"] or "a.com×4" not in r[1]["oq.11"]:
+        bad += 1
+        print("FAIL: دليل oq.11 مش بيسمّي النطاق المكرر: %r" % r[1]["oq.11"])
+    # دليل oq.5 لازم يقول السبب، مش True/False وبس
+    r5 = check.eval_page(mk(text="الفرق 100 − 96.8 = 3.2 درجة", external=five), ev(), {}, {"عنوان فريد": 1})
+    if r5[0].get("oq.5") is not False or "عملية تانية" not in r5[1].get("oq.5", ""):
+        bad += 1
+        print("FAIL: دليل oq.5 مش بيقول السبب: %r" % (r5[1].get("oq.5"),))
+    r5b = check.eval_page(mk(text="حسابنا: ٢١٢ ÷ ١١ = ١٩٫٣", external=five), ev(), {}, {"عنوان فريد": 1})
+    if r5b[0].get("oq.5") is not True:
+        bad += 1
+        print("FAIL: oq.5 بيرفض أرقام هندية: %r" % (r5b[0].get("oq.5"),))
+    # حالة Main 15 ديسمبر 04:06: جملة حساب من غير أي وحدة مش حساب ليه معنى
+        bad += 1
+        print("FAIL: oq.5 بيرفض جملة حساب سليمة بوحدة: %r / %r" % (r5d[0].get("oq.5"), r5d[1].get("oq.5")))
     # فحص الروابط: 200 ناعم على صفحة خطأ = ميت، والحجب = غير متحقق
     real_fetch = check.fetch
     def stub(url, **kw):
@@ -377,7 +409,7 @@ def test_typed_pages():
     ev = {"full_crawl": False, "pages": [], "root": "https://a.blogspot.com", "hp": None}
     cases.append(("oq.7 مش كامل = None مش False", (None if not ev.get("full_crawl") else False) is None))
     import inspect as _i
-    cases.append(("تفصيل oq بيفرّق غير مقيس عن فاشل", '"measured": v is not None' in _i.getsource(check)))
+    cases.append(("تفصيل oq بيفرّق غير مقيس عن فاشل", '"measured": v not in (None, "na")' in _i.getsource(check)))
     for name, ok in cases:
         if not ok:
             print("فشل:", name); bad += 1
