@@ -26,9 +26,13 @@ def dmy(s):
     import datetime as _d
     y, m, d = [int(x) for x in s.split("-")]
     return _d.date(y, m, d).strftime("%-d %b %Y")
+AR_MONTHS = ["يناير","فبراير","مارس","أبريل","مايو","يونيو","يوليو","أغسطس","سبتمبر","أكتوبر","نوفمبر","ديسمبر"]
+def dmy_ar(s):
+    y, m, d = [int(x) for x in s.split("-")]
+    return "%d %s %d" % (d, AR_MONTHS[m-1], y)
 def tok(s):
     if not isinstance(s, str): return s
-    return (s.replace("{n}", str(len(products)))
+    return (s.replace("{date_ar}", dmy_ar(UPDATED)).replace("{n}", str(len(products)))
              .replace("{links}", str(len([p for p in products if p.get("affiliate") and p["affiliate"].get("url")])))
              .replace("{date}", dmy(UPDATED)))
 S = {k: (tok(v) if isinstance(v, str) else ([tok(x) for x in v] if isinstance(v, list) else v)) for k, v in S.items()}
