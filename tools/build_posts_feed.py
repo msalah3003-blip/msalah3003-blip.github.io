@@ -17,6 +17,7 @@ BLOGS = [
     ("ghumood-wa-alghaz", "غموض وألغاز | عالم واحد", "ar"),
     ("simple-science-explained", "لماذا؟", "ar"),
     ("cairoontheline", "القاهرة على الخط | عالم واحد", "ar"),
+    ("alamaq-albihar", "الأعماق | عالم واحد", "ar"),
     ("diewelterklaert", "Die Welt Erklärt | ONE WORLD", "de"),
     ("dunyaaciklandi", "Dünya Açıklandı | ONE WORLD", "tr"),
     ("ilmondospiegato", "Il Mondo Spiegato | ONE WORLD", "it"),
