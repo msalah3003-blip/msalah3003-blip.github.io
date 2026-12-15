@@ -79,7 +79,7 @@ function byTypeTable(list){
   const rows=Object.keys(T).map(t=>{const o=T[t];const ex=['service','redirect','unknown'].includes(t);
     return `<tr><td>${(lab[t]||{}).label||t} <span class="hint">(${t})</span></td><td>${o.pages}</td><td>${ex?'—':o.pass}</td><td>${ex?'—':o.fail}</td><td>${ex?'—':o.not_measured}</td><td>${o.unclassified||0}</td><td>${o.type_conflicts||0}</td></tr>`}).join('');
   if(!rows)return '<div class="hint">مفيش تقسيم بالنوع في النتيجة دي (نسخة checker أقدم من 1.10.0).</div>';
-  return `<table><thead><tr><th>النوع</th><th>صفحات</th><th>pass</th><th>fail</th><th>not_measured</th><th>غير مصنّفة</th><th>تعارض نوع</th></tr></thead><tbody>${rows}</tbody></table><div class="hint">not_measured مش pass: الرقم ناقص لحد المراجعة، ومتجمّعش مع pass.</div>`;
+  return `<table><thead><tr><th>النوع</th><th>صفحات</th><th>pass</th><th>fail</th><th>not_measured</th><th>غير مصنّفة</th><th>تعارض نوع</th></tr></thead><tbody>${rows}</tbody></table><div class="hint">not_measured مش pass: الرقم ناقص لحد المراجعة، ومتجمّعش مع pass. «لا ينطبق» (na) بند على مستوى الصفحة — بيتسجل بالسبب ومش بيفشّل الصفحة.</div>`;
 }
 function renderCards(){
   const sites=RES.sites.filter(s=>!s.blocked);
@@ -130,7 +130,11 @@ async function show(i){
   const failsHtml=fails.map(it=>`<div class="fx"><b>${it.id} ${titleOf(it.id)}</b> — ${it.evidence||''}<br><b>الإصلاح:</b> ${fixOf(it.id)}</div>`).join('')||'<div class="hint">مفيش بنود فاشلة مسجلة.</div>';
   const pages=(full.pages||[]).slice(0,60).map(p=>{
     const short=(p.reasons||[]).map(r=>titleOf(r.id)).join(' · ');
-    return `<details class="pg"><summary><span class="pill p-na">${p.type_label||p.type||'—'}</span> ${p.eligible?'<span class="pill p-ok">مؤهلة</span>':'<span class="pill p-bad">مستبعدة</span>'} <code>${(p.url||'').replace(/^https?:\/\//,'')}</code>${p.words?(' · '+p.words+' كلمة'):''}${!p.eligible&&short?(' · <span class="hint">ناقص: '+short+'</span>'):''}${p.type_why?(' · <span class="hint">'+p.type_why+'</span>'):''}</summary></details>`;
+    const naIds=Object.keys(p.oq||{}).filter(k=>(p.oq[k]||{}).status==='na'||p.oq[k].pass==='na');
+    const naShort=naIds.map(k=>k).join(' · ');
+    const nmIds=Object.keys(p.oq||{}).filter(k=>(p.oq[k]||{}).status==='not_measured'||p.oq[k].pass===null&&p.oq[k].status!=='na');
+    return `<details class="pg"><summary><span class="pill p-na">${p.type_label||p.type||'—'}</span> ${p.eligible?'<span class="pill p-ok">مؤهلة</span>':'<span class="pill p-bad">مستبعدة</span>'} <code>${(p.url||'').replace(/^https?:\/\//,'')}</code>${p.words?(' · '+p.words+' كلمة'):''}${!p.eligible&&short?(' · <span class="hint">ناقص: '+short+'</span>'):''}${naShort?(' · <span class="pill p-na" title="مش قابل على الصفحة دي">لا ينطبق: '+naShort+'</span>'):''}${nmIds.length?(' · <span class="hint">غير مقيس: '+nmIds.join(' · ')+'</span>'):''}${p.type_why?(' · <span class="hint">'+p.type_why+'</span>'):''}</summary>
+      <div class="hint">${Object.keys(p.oq||{}).map(k=>k+': '+st((p.oq[k]||{}).status||((p.oq[k]||{}).pass===true?'pass':(p.oq[k]||{}).pass===false?'fail':((p.oq[k]||{}).pass==='na'?'na':'not_measured')))+' — '+((p.oq[k]||{}).evidence||'')).join('<br>')}</div></details>`;
   }).join('');
   el('#detail').innerHTML=`<div class="detail">
     <h3 style="margin:4px 0">${s.url}</h3>
