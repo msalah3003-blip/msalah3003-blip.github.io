@@ -1,24 +1,24 @@
 {
  "url": "https://flosk-bebasata.blogspot.com",
- "checked_at": "2026-12-14T22:20:42+0000",
- "measured_at": "2026-12-14T22:20:42+0000",
- "checker_version": "1.10.3",
+ "checked_at": "2026-12-15T03:52:41+0000",
+ "measured_at": "2026-12-15T03:52:41+0000",
+ "checker_version": "1.10.7",
  "confirmed_unchanged_at": null,
  "unchanged_runs": null,
  "pages_checked": 20,
  "pages_discovered": 21,
  "crawl": {
-  "found": 13,
+  "found": 14,
   "cut": false,
-  "seconds": 19.6,
+  "seconds": 21.0,
   "budget_s": 90,
   "depth": 3
  },
  "gate": {
   "articles": {
    "pages": 18,
-   "eligible": 0,
-   "pct": 0.0
+   "eligible": 1,
+   "pct": 5.6
   },
   "index_pages": {
    "pages": 0,
@@ -28,8 +28,8 @@
   "by_type": {
    "article": {
     "pages": 18,
-    "pass": 0,
-    "fail": 18,
+    "pass": 1,
+    "fail": 17,
     "not_measured": 0,
     "unclassified": 0,
     "type_conflicts": 0,
@@ -51,11 +51,11 @@
  "overqualified": {
   "pages": 18,
   "scope": "مقالات بس (type=article)",
-  "pages_all12": 0,
-  "pct": 0.0,
-  "pages_all12_confirmed": 0,
-  "pages_all12_any_operator": 0,
-  "pct_any_operator": 0.0,
+  "pages_all12": 1,
+  "pct": 5.6,
+  "pages_all12_confirmed": 1,
+  "pages_all12_any_operator": 1,
+  "pct_any_operator": 5.6,
   "note": "all12 = صفر بنود فاشلة بين البنود المقيسة؛ confirmed = ومفيش بند غير مقيس كمان."
  },
  "site_items": [
@@ -105,30 +105,28 @@
    "id": "2.5",
    "title": "Googlebot يصل إلى المحتوى الأساسي",
    "status": "pass",
-   "evidence": "Googlebot status=200 bytes=149048 من 149048"
+   "evidence": "Googlebot status=200 bytes=149066 من 149066"
   },
   {
    "id": "2.6",
    "title": "المحتوى الأساسي يظهر لمحرك البحث",
    "status": "pass",
-   "evidence": "كلمات HTML الخام=13196 (لو الصفحة SPA يبقى محتاج تنفيذ JS)"
+   "evidence": "كلمات HTML الخام=13202 (لو الصفحة SPA يبقى محتاج تنفيذ JS)"
   }
  ],
  "top_failing": [
   {
    "id": "oq.12",
-   "articles": 18
-  },
-  {
-   "id": "oq.5b",
-   "articles": 4
+   "articles": 17
   },
   {
    "id": "oq.1",
    "articles": 1
   }
  ],
- "no_failing_item_pages": [],
- "no_failing_item_total": 0,
+ "no_failing_item_pages": [
+  "https://flosk-bebasata.blogspot.com/2026/12/blog-post.html"
+ ],
+ "no_failing_item_total": 1,
  "no_failing_item_scope": "مقالات بس"
 }
