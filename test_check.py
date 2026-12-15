@@ -181,9 +181,9 @@ def test_oq():
     cases = [
         # oq.11 — البند بيعدّ المصادر مش اللينكات
         ("oq.11", "نفس URL مكرر + خمس مؤسسات", one(mk(external=five[:1] + five[:1] + five[1:]), ev()), True),
-        ("oq.11", "مصدرين مختلفين على نفس النطاق (تحت السقف 3)", one(mk(external=five + ["https://a.com/9"]), ev()), True),
-        ("oq.11", "3 URLs لنفس النطاق = لسه تحت السقف", one(mk(external=five + ["https://a.com/9", "https://a.com/10"]), ev()), True),
-        ("oq.11", "4 URLs لنفس النطاق = فوق السقف", one(mk(external=five + ["https://a.com/9", "https://a.com/10", "https://a.com/11"]), ev()), False),
+        ("oq.11", "مصدرين مختلفين على نفس النطاق = فشل", one(mk(external=five + ["https://a.com/9"]), ev()), False),
+        ("oq.11", "3 URLs لنفس النطاق = فشل", one(mk(external=five + ["https://a.com/9", "https://a.com/10"]), ev()), False),
+        ("oq.11", "4 URLs لنفس النطاق = فشل", one(mk(external=five + ["https://a.com/9", "https://a.com/10", "https://a.com/11"]), ev()), False),
         ("oq.11", "لينك يوتيوب مش فشل", one(mk(external=["https://youtu.be/abc"] + five[:1]), ev()), True),
         ("oq.11", "ويكيميديا عائلة واحدة = مصدر واحد", one(mk(external=five + ["https://en.wikipedia.org/wiki/X", "https://ar.wikipedia.org/wiki/Y"]), ev()), True),
         # oq.6 — روابط ميتة داخلي وخارجي
@@ -540,6 +540,12 @@ def main():
     checks = [
         (check.etld1("www.example.co.uk"), "example.co.uk"),
         (check.etld1("news.bbc.co.uk"), "bbc.co.uk"),
+        (check.etld1("www.example.com.eg"), "example.com.eg"),
+        (check.etld1("arpa.piemonte.it"), "arpa.piemonte.it"),
+        (check.etld1("relazione.ambiente.piemonte.it"), "ambiente.piemonte.it"),
+        (check.etld1("www.example.org.nz"), "example.org.nz"),
+        (check.etld1("www.city.kawasaki.jp"), "city.kawasaki.jp"),
+        (check.etld1("www.example.blogspot.com"), "example.blogspot.com"),
         (check.etld1("commons.wikimedia.org"), "wikimedia.org"),
         (check.words_of("مرحبا بالعالم"), 2),
         (check.words_of("hello world"), 2),
@@ -549,7 +555,23 @@ def main():
         if got != exp:
             bad += 1
             print("FAIL: %r -> %r (متوقع %r)" % ("case", got, exp))
-    total = len(CASES) + len(checks)
+    domain_checks = [
+        ("same eTLD+1 under .co.uk", set(check.source_dup_domains([
+            "https://news.example.co.uk/a", "https://shop.example.co.uk/b"], set())) == {"example.co.uk"}),
+        ("same eTLD+1 under .com.eg", set(check.source_dup_domains([
+            "https://news.example.com.eg/a", "https://shop.example.com.eg/b"], set())) == {"example.com.eg"}),
+        ("separate piemonte.it registrable domains", check.source_dup_domains([
+            "https://arpa.piemonte.it/a", "https://relazione.ambiente.piemonte.it/b"], set()) == {}),
+        ("platform subdomains remain excluded under private PSL rules", check.source_dup_domains([
+            "https://first.blogspot.com/a", "https://second.blogspot.com/b"]) == {}),
+        ("identical URL is one source", check.source_dup_domains([
+            "https://example.org/a", "https://example.org/a"], set()) == {}),
+    ]
+    for name, ok in domain_checks:
+        if not ok:
+            bad += 1
+            print("FAIL: %s" % name)
+    total = len(CASES) + len(checks) + len(domain_checks)
     bad += test_extract()
     bad += test_editorial_body()
     bad += test_excluded_words()

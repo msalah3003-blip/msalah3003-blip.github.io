@@ -17,7 +17,7 @@ from urllib.request import Request, urlopen
 from urllib.error import HTTPError, URLError
 from html.parser import HTMLParser
 
-CHECKER_VERSION = "1.10.10"  # اطبعها بـ--version وتظهر في كل مخرج؛ لو رقمها قديم عندك يبقى نسختك قديمة
+CHECKER_VERSION = "1.10.11"  # اطبعها بـ--version وتظهر في كل مخرج؛ لو رقمها قديم عندك يبقى نسختك قديمة
 HERE = os.path.dirname(os.path.abspath(__file__))
 SPEC_PATH = os.path.join(HERE, "standards.json")
 UA = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Safari/537.36"
@@ -30,6 +30,50 @@ SPEC = json.load(open(SPEC_PATH, encoding="utf-8"))
 TH = SPEC["thresholds"]
 WIKI = tuple(SPEC["sources"]["wiki_family"])
 EXCL = set(SPEC["sources"]["excluded_from_source_count"])
+PSL_PATH = os.path.join(HERE, "public_suffix_list.dat")
+
+
+def _idna_name(name):
+    """Normalize a DNS name to lowercase ASCII for matching against the bundled PSL."""
+    name = (name or "").lower().rstrip(".")
+    try:
+        return ".".join(label.encode("idna").decode("ascii") for label in name.split("."))
+    except UnicodeError:
+        return name
+
+
+def _clean_host(host):
+    host = (host or "").strip().lower()
+    if host.startswith("[") and "]" in host:
+        return host.split("]", 1)[0] + "]"
+    host = re.sub(r":\d+$", "", host)
+    return _idna_name(host)
+
+
+def _load_public_suffix_list():
+    exact, wildcard, exceptions = set(), set(), set()
+    version = ""
+    with open(PSL_PATH, encoding="utf-8") as source:
+        for raw in source:
+            line = raw.strip()
+            if not line:
+                continue
+            if line.startswith("//"):
+                if line.startswith("// VERSION:"):
+                    version = line.split(":", 1)[1].strip()
+                continue
+            if line.startswith("!"):
+                exceptions.add(_idna_name(line[1:]))
+            elif line.startswith("*."):
+                wildcard.add(_idna_name(line[2:]))
+            else:
+                exact.add(_idna_name(line))
+    if not version or not exact:
+        raise RuntimeError("Bundled Public Suffix List is missing or invalid")
+    return exact, wildcard, exceptions, version
+
+
+PSL_EXACT, PSL_WILDCARD, PSL_EXCEPTIONS, PSL_VERSION = _load_public_suffix_list()
 
 def excl_for(host):
     """قايمة الاستبعاد لموقع معين: الاستثناءات (sources.excluded_exceptions) بتشيل نطاق من الاستبعاد على مواقع محددة بس."""
@@ -39,19 +83,42 @@ def excl_for(host):
         if any(host == h or host.endswith("." + h) for h in ex.get("applies_to_hosts", [])):
             out.discard(ex["domain"])
     return out
-TWO_PART = ("gov.eg","com.eg","org.eg","edu.eg","gov.sa","gov.ae","gov.qa","gov.kw","gov.bh","gov.om","gov.jo","gov.ma","gov.dz","gov.tn","gov.ly","gov.iq","gov.lb","gov.ng","gov.pk","gov.my","gov.sg","gov.hk","gov.tw","gov.au","gov.in","gov.br","gov.za","gov.tr","gov.mx","gov.ar","co.uk","com.eg","co.jp","com.br","com.au","co.in","com.tr","co.za","com.sa","com.ua","co.nz","com.mx","com.ar","co.kr","com.cn","or.jp","ne.jp","go.jp","ac.jp","gov.uk","org.uk","net.au","com.sg","com.my","com.ph","co.id","com.de","com.fr")
 CTX = ssl.create_default_context()
 
 def etld1(host):
-    host = (host or "").lower().split(":")[0]
-    if host.startswith("www."):
-        host = host[4:]
-    parts = host.split(".")
-    if len(parts) <= 2:
+    """Return eTLD+1 using the bundled Mozilla Public Suffix List (ICANN and private rules)."""
+    host = _clean_host(host)
+    if not host:
+        return ""
+    if host.startswith("[") or re.fullmatch(r"[0-9.]+", host):
         return host
-    if ".".join(parts[-2:]) in TWO_PART:
-        return ".".join(parts[-3:])
-    return ".".join(parts[-2:])
+    parts = host.split(".")
+    if len(parts) <= 1:
+        return host
+    public_suffix_len = 1  # PSL default rule: '*'
+    exception_len = None
+    for i in range(len(parts)):
+        candidate = ".".join(parts[i:])
+        if candidate in PSL_EXCEPTIONS:
+            exception_len = len(parts) - i - 1
+            break
+        if candidate in PSL_EXACT:
+            public_suffix_len = max(public_suffix_len, len(parts) - i)
+        if i > 0 and candidate in PSL_WILDCARD:
+            public_suffix_len = max(public_suffix_len, len(parts) - i + 1)
+    if exception_len is not None:
+        public_suffix_len = exception_len
+    if len(parts) <= public_suffix_len:
+        return host
+    return ".".join(parts[-(public_suffix_len + 1):])
+
+
+def is_excluded_source_domain(host, domain, excluded=None):
+    """Exclude configured platform roots and their subdomains, even with private PSL rules."""
+    excluded = EXCL if excluded is None else excluded
+    host = _clean_host(host)
+    domain = _idna_name(domain)
+    return domain in excluded or any(host == x or host.endswith("." + x) for x in excluded)
 
 def is_wiki(d):
     return any(d == w or d.endswith("." + w) for w in WIKI)
@@ -491,9 +558,13 @@ def parse(html, base):
         if p.scheme not in ("http", "https"):
             continue
         (internal if p.netloc.lower() == host else external).append(full)
-    doms = [etld1(urlparse(u).netloc) for u in external]
     _ex = excl_for(host)
-    doms = [x for x in doms if x and x not in _ex]
+    doms = []
+    for u in external:
+        source_host = urlparse(u).netloc
+        domain = etld1(source_host)
+        if domain and not is_excluded_source_domain(source_host, domain, _ex):
+            doms.append(domain)
     jsonld_types = []
     for blob in d.jsonld:
         jsonld_types += re.findall(r'"@type"\s*:\s*"([^"]+)"', blob)
@@ -946,8 +1017,9 @@ def source_dup_domains(external_urls, excl=None):
         if not n or n in seen:
             continue
         seen.add(n)
-        d = etld1(urlparse(u).netloc)
-        if not d or d in excl or is_wiki(d):
+        source_host = urlparse(u).netloc
+        d = etld1(source_host)
+        if not d or is_excluded_source_domain(source_host, d, excl) or is_wiki(d):
             continue
         per.setdefault(d, set()).add(n)
     cap = int(TH.get("max_urls_per_domain", 1))
@@ -1387,9 +1459,13 @@ def eval_page(pg, ev, inbound, title_count):
         (norm(u).rstrip("/") == _home) or _home.startswith(norm(u).rstrip("/") + "/")
         for u in p["internal"] if norm(u)
     )
-    ext_dom = [etld1(urlparse(u).netloc) for u in p["external"]]
     _exh = excl_for(urlparse(pg["url"]).netloc)
-    ext_dom = [d for d in ext_dom if d and d not in _exh]
+    ext_dom = []
+    for u in p["external"]:
+        source_host = urlparse(u).netloc
+        d = etld1(source_host)
+        if d and not is_excluded_source_domain(source_host, d, _exh):
+            ext_dom.append(d)
     alt_ok = any(len((i["alt"] or "").strip()) >= TH["min_alt_len"] and (i["alt"] or "").strip().lower() not in GENERIC_ALT for i in p["imgs"])
     lang = (pg.get("lang") or "").lower()[:2]
     d = (pg.get("dir") or "").lower()
