@@ -85,7 +85,8 @@ try {
 
 const info = await page.evaluate(() => {
   const sc = document.querySelector('#sc') || document.body;
-  return { text: sc.innerText, goErr: window.__goErr || '', title: (document.querySelector('#hdrt') || {}).innerText || '' };
+  return { text: sc.innerText, body: document.body.innerText, goErr: window.__goErr || '',
+           title: (typeof TITLE !== 'undefined' && TITLE.se) || '' };
 });
 
 await page.screenshot({ path: path.join(OUT, 'se-full.png'), fullPage: true });
@@ -107,7 +108,8 @@ console.log(info.text.slice(0, 5000));
 
 const problems = [];
 if (!settled) problems.push('the screen never finished drawing');
-if (!info.text.includes('محركات البحث والزحف')) problems.push('the screen title is missing');
+if (!info.body.includes('محركات البحث والزحف')) problems.push('the screen title is missing from the app bar');
+if (info.title !== 'محركات البحث والزحف') problems.push('TITLE.se is not the screen title: ' + info.title);
 if (!info.text.includes('آخر قراءة كاملة')) problems.push('the reading header card is missing');
 if (!info.text.includes('جوجل')) problems.push('the Google row is missing');
 if (!info.text.includes('IndexNow')) problems.push('the IndexNow row is missing');
