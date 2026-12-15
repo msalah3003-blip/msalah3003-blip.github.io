@@ -184,7 +184,7 @@ el('#q').oninput=renderRows;
     el('#notice').innerHTML='<div class="err">مفيش <code>results.json</code> لسه. شغّل: <code>python3 check.py --sites sites.txt --out standards/results.json</code> وبعدها اعمل refresh.</div>';
     RES={sites:[]};
   }
-  el('#meta').textContent='الإصدار '+SPEC.schema_version+' · آخر تشغيل: '+(RES.generated_at||'—')+' · '+(RES.sites?RES.sites.length:0)+' موقع · 56 بند + 12 overqualified';
+  el('#meta').textContent='الإصدار '+SPEC.schema_version+' · آخر تشغيل: '+(RES.generated_at||'—')+' · '+(RES.sites?RES.sites.length:0)+' موقع · '+((SPEC.groups.google||{}).count||0)+' بند + '+((SPEC.groups.overqualified||{}).count||0)+' overqualified';
   renderCards();renderRows();renderSpec();
   if(RES.sites.length){show(0);}
 })();
