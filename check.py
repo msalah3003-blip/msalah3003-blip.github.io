@@ -10,14 +10,14 @@
 
 كل رقم في أي تقرير لازم يطلع من السكربت ده. مفيش حساب يدوي.
 """
-import argparse, json, os, re, ssl, sys, time, hashlib, unicodedata
+import argparse, json, os, re, ssl, sys, time, hashlib, unicodedata, posixpath
 import concurrent.futures as cf
-from urllib.parse import urlparse, urljoin, urlsplit, quote
+from urllib.parse import urlparse, urljoin, urlsplit, urlunsplit, quote
 from urllib.request import Request, urlopen
 from urllib.error import HTTPError, URLError
 from html.parser import HTMLParser
 
-CHECKER_VERSION = "1.10.7"  # اطبعها بـ--version وتظهر في كل مخرج؛ لو رقمها قديم عندك يبقى نسختك قديمة
+CHECKER_VERSION = "1.10.8"  # اطبعها بـ--version وتظهر في كل مخرج؛ لو رقمها قديم عندك يبقى نسختك قديمة
 HERE = os.path.dirname(os.path.abspath(__file__))
 SPEC_PATH = os.path.join(HERE, "standards.json")
 UA = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Safari/537.36"
@@ -63,12 +63,37 @@ def words_of(text):
     latin = len(re.findall(r"[A-Za-z\u0600-\u06FF\u0400-\u04FF']+", text or ""))
     return latin + cjk
 
+def clean_url(u):
+    """يطبّع المسار (.. و .) قبل الطلب: /a/b/../c == /a/c. بلوجر بيسيب مسارات فيها .. وبتطلع 200 بعد التطبيع."""
+    p = urlsplit((u or "").split("#")[0])
+    path = p.path or ""
+    if ".." in path or "/./" in path:
+        trail = path.endswith("/")
+        path = posixpath.normpath(path)
+        if path == ".":
+            path = "/"
+        if trail and not path.endswith("/"):
+            path += "/"
+        if not path.startswith("/"):
+            path = "/" + path
+        return urlunsplit((p.scheme, p.netloc, path, p.query, ""))
+    return u
+
 def norm(u):
     p = urlsplit((u or "").split("#")[0])
     h = p.netloc.lower()
     if h.startswith("www."):
         h = h[4:]
-    path = p.path
+    path = p.path or ""
+    if ".." in path or "/./" in path:
+        trail = path.endswith("/")
+        path = posixpath.normpath(path)
+        if path == ".":
+            path = "/"
+        if trail and not path.endswith("/"):
+            path += "/"
+        if not path.startswith("/"):
+            path = "/" + path
     for suf in ("/index.html", "/index.htm", "/INDEX.HTML"):
         if path.endswith(suf):
             path = path[: -len("index.html")] if suf != "/index.htm" else path[: -len("index.htm")]
@@ -288,10 +313,27 @@ def scope_html(html):
     m = re.search(r"<body\b[^>]*>(.*?)</body>", html, re.S | re.I)
     return m.group(1) if m else html
 
+BOILER = ("تابعنا", "تابعونا", "اشترك في", "النشرة البريدية", "اقرأ أيضًا", "اقرأ كمان", "اقرأ كلام",
+          "مواضيع ذات صلة", "شاهد أيضًا", "روابط ذات صلة", "اقرأ المزيد", "شارك المقال",
+          "التعليقات", "انضم إلينا", "حساباتنا", "اقرأ التالي", "قد يعجبك", "المصادر:", "المصادر —")
+
+def strip_boilerplate(text):
+    """يشيل البلوكات الثابتة من آخر المقال (تابعنا، اشترك، المصادر، مواضيع ذات صلة…) قبل عدّ الكلمات.
+    البوابات واللينكات بتتقرا من النص الكامل زي ما هي — ده بيأثر على عدّ الكلمات بس (قرار Main 15 ديسمبر 05:52)."""
+    t = text or ""
+    cut = len(t)
+    for b in BOILER:
+        i = t.rfind(b)
+        if i > 0 and i > 0.75 * len(t) and i < cut:
+            cut = i
+    return t[:cut].strip()
+
 def parse(html, base):
     d = Doc(); d.feed(html); d.close()
     s = Doc(); s.feed(scope_html(html)); s.close()
     text = re.sub(r"\s+", " ", " ".join(s.text)).strip()
+    # عدّ الكلمات على نص المقال من غير البلوكات الثابتة
+    words_main = words_of(strip_boilerplate(text))
     # بلوجر ساعات بيخزّن الرمز مرتين (&amp;#215;): فك تاني لو لسه فيه entity في النص
     if re.search(r"&(?:#\d+|#[xX][0-9a-fA-F]+|[a-zA-Z]{2,8});", text):
         import html as _html
@@ -321,7 +363,7 @@ def parse(html, base):
         "h1": d.h[1], "h2": d.h[2], "h3": d.h[3],
         "imgs": d.imgs, "internal": internal, "external": external,
         "domains": sorted(set(doms)), "n_external_links": len(doms),
-        "words": words_of(text), "words_independent": words_independent, "text": text, "raw_words": words_of(" ".join(d.text)),
+        "words": words_main, "words_raw": words_of(text), "words_independent": words_independent, "text": text, "raw_words": words_of(" ".join(d.text)),
         "jsonld_types": jsonld_types, "scripts_head": d.scripts_head,
         "stylesheets": d.stylesheets, "nav_links": d.nav_links,
         "jsonld_raw": " ".join(d.jsonld),
@@ -698,6 +740,16 @@ def _looks_error(body):
     t = (t.group(1).strip() if t else "")
     return bool(SOFT_ERR_RE.search(t))
 
+BOT_WALL = tuple(SPEC["sources"].get("bot_wall_domains") or (
+    "britannica.com", "ice.org.uk", "sciencedirect.com", "iea.org", "aia.org",
+    "commons.wikimedia.org", "wikipedia.org", "springer.com", "nature.com", "jstor.org",
+    "tandfonline.com", "sagepub.com", "scielo.br", "ncbi.nlm.nih.gov", "who.int"))
+
+def is_bot_wall(u):
+    """نطاقات معروفة بإنها بترد 403/429 أو صفحة حجب على البوتات."""
+    d = etld1(urlparse(u).netloc) or ""
+    return any(d == w or d.endswith("." + w) or w.endswith("." + d) for w in BOT_WALL)
+
 def links_check_soft(urls, cap):
     """فحص روابط بـGET مع كشف الـ200 الناعم. قبل ما نحكم «ميت» بنعيد الطلب بهوية متصفح كاملة:
     200 بمحتوى حقيقي = غير متحقق (الموقع بيرفض البوتات) مش ميت. 404 في الحالتين = ميت.
@@ -708,14 +760,19 @@ def links_check_soft(urls, cap):
         _c = cache_get("link:" + u)
         if _c:
             return _c
-        r = fetch(u, timeout=20)
+        _cu = clean_url(u)
+        r = fetch(_cu, timeout=20)
         st = r["status"]
         soft, note, bot_blocked = False, "", False
         if st == 200:
             if _looks_error(r["body"]):
                 soft, note = True, "200 ناعم على صفحة خطأ"
-        blocked = st in (401, 403, 429)
+        blocked = st in (401, 403, 429) or st == 308
         broken = (st >= 400 and not blocked) or soft
+        if soft and is_bot_wall(u):
+            # صفحة 200 ناعمة على نطاق بيحجب البوتات = حجب، مش موت (قرار Main 15 ديسمبر 05:38)
+            broken, blocked = False, True
+            note = "نطاق بيحجب البوتات: %s على %s — مش دليل إن الرابط ميت" % (st, etld1(urlparse(u).netloc))
         if broken:
             r2 = fetch(u, ua=BROWSER_UA, timeout=20)
             if r2["status"] == 200 and not _looks_error(r2["body"]):
