@@ -1,0 +1,82 @@
+name: money-cards
+
+# Money tab, 15 Dec: the card shows four things (platform name in Arabic, state in Arabic, amount,
+# read date) and no provider reply in English.
+#
+# Why a patch workflow: index.html is 1.5 MB and the web editor takes one file per commit. The patch
+# script refuses to run when its target text has moved, and says SAME when the change is already in.
+# The trigger that works in this repository is a push that touches the script (the dispatch button has
+# been unreliable); applying it twice is harmless.
+
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - '.github/patches/money_cards.py'
+
+permissions:
+  contents: write
+  pull-requests: write
+
+jobs:
+  patch:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+
+      - name: Apply the patch
+        run: |
+          set +e
+          python3 .github/patches/money_cards.py
+          rc=$?
+          if [ "$rc" -eq 2 ]; then echo "nothing to do"; exit 0; fi
+          exit "$rc"
+
+      - name: The script block still parses
+        run: |
+          python3 - <<'PY'
+          import re, json, subprocess, sys
+          s = open('android/app/src/main/assets/index.html', encoding='utf-8').read()
+          big = max(re.findall(r'<script[^>]*>(.*?)</script>', s, re.S), key=len)
+          open('/tmp/block.js', 'w', encoding='utf-8').write(big)
+          r = subprocess.run(['node', '--check', '/tmp/block.js'], capture_output=True, text=True)
+          print(r.stdout[-2000:], r.stderr[-2000:])
+          sys.exit(r.returncode)
+          PY
+
+      - name: Push the branch and open the pull request
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -e
+          git config user.name "money-cards ci"
+          git config user.email "ci@users.noreply.github.com"
+          git checkout -B money-cards
+          git add -A
+          git status --short
+          git commit -m "money tab: four fields per card, Arabic state, no raw provider reply"
+          git push -f origin money-cards
+          BODY=$(cat <<'EOF'
+          Money tab: what a card carries, and in what language.
+
+          - Each account card now carries four things and nothing else: the platform's name in Arabic,
+            its state in Arabic, the amount, and the date that amount was read. The provider's own
+            reply in English (Digistore24: Promoclocks · Order form visitors · Conversion rate · Gross ·
+            Refunds · Earnings Payouts, and AdSense's onboarding sentence) is gone from the card.
+          - The state chip is Arabic. It came from the feed's sources[] state string, which is English
+            ("blocked", "needs_login", ...), and it is now mapped through EA_MST. A row with no reading
+            reads «مقروءش» - a state, not an error (14 of 22 rows are null on purpose).
+          - The source cards lost their provider metrics table for the same reason.
+          - arClean() drops any run of more than three Latin words, even when the words are separated
+            by · - | /, so a provider string that still reaches the screen cannot arrive as English.
+          - Every amount keeps its read date beside it; a reading older than 24 hours is marked.
+
+          Not touched: the accounts-vault guard, any other screen, any site page.
+          EOF
+          )
+          gh pr create --base main --head money-cards \
+            --title "money tab: four fields per card, Arabic state, no raw provider reply" \
+            --body "$BODY" || echo "a pull request for this branch already exists"
