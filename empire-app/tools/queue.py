@@ -77,19 +77,31 @@ def site_list():
     return list(dict.fromkeys(blogs + EXTRA_SITES))
 
 
-def sitemap_urls(site):
-    """Every <loc> the host declares. Empty list when the sitemap is missing."""
-    for path in ("/sitemap.xml",):
+def sitemap_urls(site, children=10):
+    """Every page <loc> the host declares. Empty list when the sitemap is missing.
+
+    A sitemapindex is followed one level: its <loc>s are child sitemaps, not pages, and submitting
+    them as pages would send the engine a list of sitemap files. Blogger serves an index, GitHub
+    Pages serves a plain urlset, so both shapes are normal here.
+    """
+    try:
+        status, text = get(site + "/sitemap.xml")
+    except Exception:
+        return []
+    if status != 200:
+        return []
+    locs = re.findall(r"<loc>\s*([^<\s]+)\s*</loc>", text)
+    if "<sitemapindex" not in text:
+        return sorted(dict.fromkeys(locs))
+    pages = []
+    for child in locs[:children]:
         try:
-            status, text = get(site + path)
+            s2, t2 = get(child)
         except Exception:
             continue
-        if status != 200:
-            continue
-        urls = re.findall(r"<loc>\s*([^<\s]+)\s*</loc>", text)
-        if urls:
-            return sorted(dict.fromkeys(urls))
-    return []
+        if s2 == 200:
+            pages += re.findall(r"<loc>\s*([^<\s]+)\s*</loc>", t2)
+    return sorted(dict.fromkeys(pages))
 
 
 def indexnow_ready(site):
