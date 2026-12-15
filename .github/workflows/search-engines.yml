@@ -1,23 +1,33 @@
 name: search-engines
 
-# The reading behind the «محركات البحث والزحف» screen, refreshed on a clock.
+# The reading behind the «محركات البحث والزحف» screen, refreshed on a clock, and the submission queue
+# that runs after a publish.
 #
-# Every number in empire-app/data/search-engines.json is a live request made in this run: each site's
-# robots.txt, its sitemap.xml, its home-page verification tags, and a live status check on a sample of
-# the newest pages it declares. A source that does not answer leaves its field empty and records the
-# attempt, and the screen prints «غير متاح» with that time. Nothing here is typed by hand.
+# `read` — every number in empire-app/data/search-engines.json is a live request made in this run: each
+# site's robots.txt, its sitemap.xml, its home-page verification tags, and a live status check on a
+# sample of the newest pages it declares. A source that does not answer leaves its field empty and
+# records the attempt, and the screen prints «غير متاح» with that time. Nothing here is typed by hand.
+# It also embeds the reading in the app (bundle_search_engines.py) so the screen has something to draw
+# when the phone has no network.
 #
-# The workflow then embeds the reading in the app (bundle_search_engines.py) so the screen has
-# something to draw when the phone has no network. The APK on his phone carries the reading from its
-# own build; this run keeps the repository - and therefore every new build - current.
-#
-# It does NOT submit anything to a search engine. IndexNow keys are published and read, but the actual
-# submission is a separate, explicit act.
+# `submit` — empire-app/tools/queue.py, and it does not run on the daily clock: a submission is only
+# worth sending when something was published. It fires when the publishing workflow finishes, and it
+# never runs on the cron. It reads sites.txt (so a new blog joins the queue with no other edit), checks
+# whether the host can host the IndexNow key file, submits the eligible hosts, and records the result
+# in empire-app/tools/state.json and last-report.json.
 
 on:
   workflow_dispatch:
+    inputs:
+      submit:
+        description: 'شغّل الطابور كمان بعد القراءة (submit)'
+        type: boolean
+        default: false
   schedule:
     - cron: '20 4 * * *'
+  workflow_run:
+    workflows: ["publishing"]
+    types: [completed]
 
 permissions:
   contents: write
@@ -28,6 +38,7 @@ concurrency:
 
 jobs:
   read:
+    if: github.event_name != 'workflow_run'
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -48,7 +59,7 @@ jobs:
         run: |
           set -e
           python3 - <<'PY'
-          import json, io, re
+          import json, io
           d = json.load(open('empire-app/data/search-engines.json', encoding='utf-8'))
           assert d.get('generated_at'), 'no generated_at'
           sites = d.get('sites') or []
@@ -57,7 +68,6 @@ jobs:
           assert read_ok, 'no sitemap was readable at all - refusing to commit an empty reading'
           eng = {e['id'] for e in d.get('engines') or []}
           assert {'google','bing','yandex','brave','seznam','naver','indexnow'} <= eng, eng
-          # an unavailable field must carry the time it was tried
           for e in d['engines']:
               if e.get('index_total') is None:
                   assert e.get('index_read_at'), 'engine %s has no attempt time' % e['id']
@@ -81,3 +91,40 @@ jobs:
             sleep 5
           done
           echo "SE_PUSH=FAIL the commit did not reach main"; exit 1
+
+  submit:
+    if: >-
+      (github.event_name == 'workflow_run' && github.event.workflow_run.conclusion == 'success')
+      || (github.event_name == 'workflow_dispatch' && github.event.inputs.submit == 'true')
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+
+      - name: Plan the queue before sending anything
+        run: |
+          set -e
+          python3 empire-app/tools/queue.py --dry-run
+
+      - name: Submit the eligible hosts
+        run: |
+          set -e
+          python3 empire-app/tools/queue.py | tee /tmp/queue.out
+          grep -E '^sites=|^NEW:' /tmp/queue.out || true
+
+      - name: Commit what the queue learned
+        run: |
+          set -e
+          git config user.name "search-engines ci"
+          git config user.email "ci@users.noreply.github.com"
+          git add empire-app/tools/state.json empire-app/tools/last-report.json
+          if git diff --cached --quiet; then echo "nothing changed"; exit 0; fi
+          git commit -m "search engines: submission queue $(date -u +%Y-%m-%dT%H:%MZ)"
+          for i in 1 2 3; do
+            git pull --rebase --autostash origin main && git push origin HEAD:main && exit 0
+            echo "push attempt $i did not land; retrying"
+            sleep 5
+          done
+          echo "SE_SUBMIT_PUSH=FAIL the commit did not reach main"; exit 1
