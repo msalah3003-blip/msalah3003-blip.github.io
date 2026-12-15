@@ -1,1 +1,3144 @@
-{"url":"https://alamaq-albihar.blogspot.com","platform":"blogger","checked_at":"2026-12-15T03:45:52+0000","checker_version":"1.10.7","pages_checked":16,"pages_discovered":17,"crawl":{"found":12,"cut":false,"seconds":28.9,"budget_s":90,"depth":3},"google":{"pass":38,"fail":12,"not_measured":5,"na":1,"pct":76.0,"band":{"min":60,"key":"needs_fixes","label":"محتاج إصلاحات"},"blockers":[]},"overqualified":{"pages":16,"scope":"مقالات بس (type=article)","pages_all12":5,"pct":31.2,"pages_all12_confirmed":5,"pages_all12_any_operator":5,"pct_any_operator":31.2,"note":"all12 = صفر بنود فاشلة بين البنود المقيسة؛ confirmed = ومفيش بند غير مقيس كمان."},"gate":{"merged_number":"مفيش رقم مدمج بالقصد: النتيجة مفصولة بالنوع في by_type","articles":{"pages":16,"eligible":5,"pct":31.2},"index_pages":{"pages":0,"eligible":0,"pct":null},"service_pages":0,"by_type":{"article":{"pages":16,"pass":5,"fail":11,"not_measured":0,"unclassified":0,"type_conflicts":0,"note":"pass + fail + not_measured = الصفحات المقيسة؛ not_measured مش pass: الرقم ناقص لحد المراجعة."}},"blocked_pages":0,"not_yet_article":{"count":11,"why":[{"url":"https://alamaq-albihar.blogspot.com/2026/12/blog-post_869.html","reasons":["oq.12"]},{"url":"https://alamaq-albihar.blogspot.com/2026/12/blog-post_11.html","reasons":["oq.8"]},{"url":"https://alamaq-albihar.blogspot.com/2026/12/blog-post_09.html","reasons":["oq.8"]},{"url":"https://alamaq-albihar.blogspot.com/2026/12/blog-post_469.html","reasons":["oq.12"]},{"url":"https://alamaq-albihar.blogspot.com/2026/12/blog-post_121.html","reasons":["oq.12"]},{"url":"https://alamaq-albihar.blogspot.com/2026/12/10925.html","reasons":["oq.1","oq.8"]},{"url":"https://alamaq-albihar.blogspot.com/2026/12/13.html","reasons":["oq.8"]},{"url":"https://alamaq-albihar.blogspot.com/2026/12/blog-post_12.html","reasons":["oq.1"]},{"url":"https://alamaq-albihar.blogspot.com/2026/12/blog-post_854.html","reasons":["oq.8"]},{"url":"https://alamaq-albihar.blogspot.com/2026/12/blog-post_333.html","reasons":["oq.8"]},{"url":"https://alamaq-albihar.blogspot.com/2026/12/blog-post_10.html","reasons":["oq.8"]}]},"criteria":["oq.1","oq.2","oq.3","oq.4","oq.5b","oq.6","oq.7","oq.8","oq.9","oq.10","oq.11","oq.12"],"site_blocker_fails":[],"warnings_note":"أي بند غير مقيس بيظهر كتحذير ومش بيأهل الصفحة تلقائيًا — الأهلية بتتحسب على المقيس بس، والباقي بيظهر في الشاشة."},"items":[{"id":"1.1","stage":1,"title":"الموقع يعمل دون أخطاء","status":"pass","evidence":"الرئيسية 200 · الصفحات [200, 200, 200, 200, 200, 200, 200, 200, 200, 200, 200, 200, 200, 200, 200, 200]","blocker":true,"fix":"Blogger: الإعدادات ← الأساسي، وتأكد إن المدونة مش محذوفة ولا معلّقة، وافتح كل صفحة من قائمة الصفحات."},{"id":"1.2","stage":1,"title":"HTTPS وشهادة SSL سليمة","status":"pass","evidence":"https status=200 error=none","blocker":true,"fix":"Blogger: الإعدادات ← HTTPS ← متاح: مفعّل."},{"id":"1.3","stage":1,"title":"إصدار أساسي موحد للدومين","status":"pass","evidence":"www.alamaq-albihar.blogspot.com status=0 final=https://www.alamaq-albihar.blogspot.com/","blocker":false,"fix":"Blogger: عنوان المدونة في الإعدادات هو المصدر الوحيد؛ شيل أي دومين مخصص مكرر."},{"id":"1.4","stage":1,"title":"روابط HTTP تحول إلى HTTPS","status":"not measured","evidence":"http -> 429 https://www.google.com/sorry/index?continue=https://alamaq-albihar.blogspot.com/&q=EgQUQAiZGPftgtkGIi0gtyJAX6gSvqiyytQNClPOds22mEK-KINATtrXwwExXxdSFkNDwZ37lC5x1dkyAnJSWgFDYNnoheeE1vG8vQE","blocker":true,"fix":"Blogger: الإعدادات ← HTTPS ← إعادة التوجيه: مفعّل."},{"id":"1.5","stage":1,"title":"لا توجد حلقات تحويل","status":"pass","evidence":"سلسلة التحويل: [0]","blocker":false,"fix":"Blogger: شيل الدومين المخصص المكرر أو إعداد HTTPS المتعارض."},{"id":"1.6","stage":1,"title":"السيرفر مستقر بلا أخطاء 5xx","status":"pass","evidence":"5xx=0 من 17 طلب","blocker":false,"fix":"Blogger: أخطاء 5xx من المنصة نفسها؛ أعد الفحص بعد ساعة وسجّل النتيجة."},{"id":"1.7","stage":1,"title":"الصفحات المهمة تعيد 200","status":"pass","evidence":"الرئيسية 200 · الصفحات [200, 200, 200, 200, 200, 200, 200, 200, 200, 200, 200, 200, 200, 200, 200, 200] · sitemap ok","blocker":true,"fix":"Blogger: تأكد إن كل مقال منشور (مش مسودة) وإن sitemap.xml بيرجع 200."},{"id":"1.8","stage":1,"title":"لا صفحات أساسية تتطلب تسجيل دخول","status":"pass","evidence":"401/403=[]","blocker":true,"fix":"Blogger: الإعدادات ← الخصوصية ← «مرئي لمحركات البحث»: مفعّل، والمدونة مش خاصة."},{"id":"2.1","stage":2,"title":"robots.txt موجود أو إعداداته صحيحة","status":"pass","evidence":"robots.txt 200 · 161 بايت","blocker":false,"fix":"Blogger: robots.txt بيتولد تلقائيًا؛ إعدادات ← برامج الزحف: متحطش robots مخصص بيمنع."},{"id":"2.2","stage":2,"title":"Robots.txt لا يمنع الصفحات المهمة","status":"pass","evidence":"Disallow=['Disallow: /search']","blocker":true,"fix":"Blogger: إعدادات ← برامج الزحف والفهرسة ← robots.txt مخصص: شيل أي Disallow: /."},{"id":"2.3","stage":2,"title":"لا يوجد Meta Noindex غير مقصود","status":"pass","evidence":"noindex على 0 صفحة مش مؤهلة من الأصل (مسموح) — مفيش صفحة مؤهلة عليها noindex","blocker":true,"fix":"Blogger: إعدادات ← برامج الزحف ← رؤوس robots مخصصة: شيل noindex، وتأكد إن المدونة مش خاصة."},{"id":"2.4","stage":2,"title":"لا يوجد X-Robots-Tag مانع","status":"pass","evidence":"X-Robots-Tag noindex=0","blocker":true,"fix":"Blogger: مش بيتحكم فيه من المدونة؛ لو ظهر فاتصل بالدعم أو غيّر الدومين المخصص."},{"id":"2.5","stage":2,"title":"Googlebot يصل إلى المحتوى الأساسي","status":"pass","evidence":"Googlebot status=200 bytes=145469 من 145469","blocker":true,"fix":"Blogger: شيل أي حجب جغرافي أو تحقق قبل المحتوى، وتأكد إن التعليقات مش بتخفي النص."},{"id":"2.6","stage":2,"title":"المحتوى الأساسي يظهر لمحرك البحث","status":"pass","evidence":"كلمات HTML الخام=17979 (لو الصفحة SPA يبقى محتاج تنفيذ JS)","blocker":true,"fix":"Blogger: المحتوى في HTML أصلًا؛ لو الصفحة بتعتمد على جافاسكربت خارجي انقل النص للقالب."},{"id":"2.7","stage":2,"title":"لا توجد أخطاء Canonical","status":"pass","evidence":"ناقص=لا · هوست مختلف=لا","blocker":true,"fix":"Blogger: canonical بيتولد تلقائي؛ متحطش canonical يدوي على دومين تاني في القالب."},{"id":"2.8","stage":2,"title":"كل صفحة أساسية تستخدم Canonical صحيح","status":"pass","evidence":"canonical مختلف: لا شيء","blocker":true,"fix":"Blogger: لو canonical بيشاور على نسخة www والرابط بدونها، ظبط إعداد الدومين."},{"id":"2.9","stage":2,"title":"لا صفحات مهمة محجوبة بإعدادات المنصة","status":"pass","evidence":"تركيب 2.3+2.4+robots+sitemap","blocker":true,"fix":"Blogger: راجع الخصوصية وبرامج الزحف مع بعض؛ أي تعارض بينهم بيسد الفهرسة."},{"id":"3.1","stage":3,"title":"يوجد Sitemap صحيح","status":"pass","evidence":"ملفات [200] · روابط 16","blocker":false,"fix":"Blogger: sitemap.xml بيتولد تلقائي؛ اتأكد إنه بيرجع 200 وفيه المقالات."},{"id":"3.2","stage":3,"title":"Sitemap يحتوي على الصفحات الأساسية فقط","status":"pass","evidence":"روابط غير محتوى=لا · مكرر=0","blocker":false,"fix":"Blogger: استخدم /sitemap.xml الأساسي، وشيل خرائط الصفحات اليدوية الزايدة."},{"id":"3.3","stage":3,"title":"الصفحات المهمة مرتبطة بروابط داخلية","status":"pass","evidence":"روابط داخلية لكل صفحة=[7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7]","blocker":false,"fix":"Blogger: ضيف في كل مقال 3-5 روابط لمقالات تانية في نفس المدونة + رابط الرئيسية."},{"id":"3.4","stage":3,"title":"لا توجد صفحات يتيمة مهمة","status":"pass","evidence":"10/10 من أحدث روابط الخريطة ليها رابط داخلي","blocker":false,"fix":"Blogger: الصفحات الثابتة بتحتاج لينك في القائمة أو الفوتر."},{"id":"3.5","stage":3,"title":"لا توجد روابط داخلية مكسورة","status":"pass","evidence":"فحص 17 داخلي + 40 خارجي · ميت=صفر · غير متحقق(حجب/رفض بوت)=3 · نطاقات بترفض البوتات=لا","blocker":false,"fix":"Blogger: شيل الروابط المكسورة أو صحّح مسارها."},{"id":"3.6","stage":3,"title":"لا توجد سلاسل تحويلات طويلة","status":"pass","evidence":"عدد القفزات=0","blocker":false,"fix":"Blogger: اختار إعداد دومين واحد وHTTPS واحد بس."},{"id":"3.7","stage":3,"title":"روابط URL واضحة وثابتة","status":"fail","evidence":"روابط مولّدة/باراميتر=['https://alamaq-albihar.blogspot.com/2026/12/blog-post_966.html', 'https://alamaq-albihar.blogspot.com/2026/12/blog-post_943.html', 'https://alamaq-albihar.blogspot.com/2026/12/blog-post_396.html']","blocker":false,"fix":"Blogger: إعدادات المقال ← رابط مخصص: كلمة مفتاحية بدل الرقم."},{"id":"3.8","stage":3,"title":"صفحات الفلاتر والبحث لا تنشئ تكرارًا","status":"pass","evidence":"/search محجوب=True","blocker":false,"fix":"Blogger: robots الافتراضي بيحجب /search؛ متشيلهوش."},{"id":"3.9","stage":3,"title":"التصنيفات والأقسام منظمة","status":"fail","evidence":"مفيش تصنيفات مربوطة من المقالات","blocker":false,"fix":"Blogger: استخدم Labels وحط ليها روابط ظاهرة."},{"id":"3.10","stage":3,"title":"توجد صفحة 404 مناسبة","status":"pass","evidence":"404 status=404 · صفحة بهوية الموقع=True","blocker":false,"fix":"Blogger: الإعدادات ← الأخطاء والتحويلات ← صفحة 404 مخصصة."},{"id":"4.1","stage":4,"title":"كل صفحة لها Title فريد","status":"fail","evidence":"10 عنوان مميز من 17","blocker":false,"fix":"Blogger: عدّل عنوان كل مقال؛ متسيبش عنوان القالب الافتراضي."},{"id":"4.2","stage":4,"title":"كل صفحة مهمة لها Meta Description مناسب","status":"fail","evidence":"وصف ناقص/قصير على: ['https://alamaq-albihar.blogspot.com/']","blocker":false,"fix":"Blogger: الإعدادات ← ميتا الوسوم ← تفعيل وصف البحث، ووصف لكل مقال."},{"id":"4.3","stage":4,"title":"يوجد H1 واضح","status":"pass","evidence":"صفحات مش فيها H1 واحد: لا شيء","blocker":false,"fix":"Blogger: عنوان المقال H1، ومتشيلهوش من القالب."},{"id":"4.4","stage":4,"title":"العناوين H2 وH3 منظمة","status":"fail","evidence":"H2/H3 لكل صفحة=[(10, 5), (9, 6), (11, 6), (8, 6), (0, 15), (10, 6), (11, 6), (12, 6), (12, 6), (9, 6), (11, 6), (9, 6), (9, 6), (9, 6), (10, 6), (0, 16)]","blocker":false,"fix":"Blogger: استخدم H2 للأقسام وH3 للتفريعات."},{"id":"4.5","stage":4,"title":"المحتوى أصلي ويقدم قيمة","status":"pass","evidence":"كلمات=[1491, 1450, 1449, 1427, 1331, 1454, 1398, 1423, 1198, 1266, 1386, 1195, 1429, 1203, 1220, 1312] · نصوص مكررة=0","blocker":false,"fix":"Blogger: أعد كتابة أو استكمل المقال؛ مفيش لصق من مصدر."},{"id":"4.6","stage":4,"title":"المحتوى يجيب عن نية البحث","status":"not measured","evidence":"نية البحث تحتاج مراجعة تحريرية؛ القياس الآلي مش دليل","blocker":false,"fix":"Blogger: راجع المقال بعين السائل: إجابة مباشرة في أول فقرة."},{"id":"4.7","stage":4,"title":"لا توجد صفحات فارغة","status":"pass","evidence":"صفحات تحت 300 كلمة=لا شيء","blocker":false,"fix":"Blogger: احذف الصفحات الفارغة أو ادمجها."},{"id":"4.8","stage":4,"title":"لا توجد مقالات منسوخة","status":"pass","evidence":"نصوص متطابقة بين الصفحات=0","blocker":false,"fix":"Blogger: اكتب محتوى مختلف لكل مقال، حتى لو نفس الموضوع."},{"id":"4.9","stage":4,"title":"الصور محسنة ولها Alt وصفي","status":"fail","evidence":"صور بـalt وصفي=13/58","blocker":false,"fix":"Blogger: في محرر المقال، اضغط الصورة ← خصائص ← نص بديل وصفي."},{"id":"4.10","stage":4,"title":"توجد روابط داخلية ذات صلة","status":"pass","evidence":"روابط داخلية لكل مقال=[7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7]","blocker":false,"fix":"Blogger: ضيف 3 روابط لمقالات مرتبطة في نفس الموضوع."},{"id":"4.11","stage":4,"title":"معلومات الكاتب أو الجهة الناشرة","status":"pass","evidence":"اسم كاتب/جهة ناشرة في schema أو رابط عن الموقع","blocker":false,"fix":"Blogger: أضف صفحة «من نحن» واربطها، واسم الكاتب في المقال."},{"id":"4.12","stage":4,"title":"مصادر موثوقة للموضوعات","status":"pass","evidence":"روابط خارجية لكل مقال=[21, 13, 20, 13, 11, 17, 7, 8, 5, 5, 22, 15, 6, 5, 5, 16]","blocker":false,"fix":"Blogger: ضيف مصدر واحد على الأقل لكل مقال، ورابط لصفحة المصدر."},{"id":"5.1","stage":5,"title":"الموقع متوافق مع الهواتف","status":"pass","evidence":"viewport='width=device-width, initial-scale=1'","blocker":false,"fix":"Blogger: القالب لازم يكون فيه وسم viewport؛ اختار قالب متجاوب."},{"id":"5.2","stage":5,"title":"المحتوى الأساسي متاح على نسخة الهاتف","status":"pass","evidence":"موبايل status=200 كلمات=21955 مقابل 188","blocker":false,"fix":"Blogger: شيل أي بلوك «مش متاح على الموبايل» أو عناصر مخفية بالكامل."},{"id":"5.3","stage":5,"title":"الصفحات سهلة الاستخدام والتنقل","status":"fail","evidence":"روابط تنقل=0 · روابط داخلية=5","blocker":false,"fix":"Blogger: فعّل قائمة تنقل أو صفحات في الهيدر."},{"id":"5.4","stage":5,"title":"الصور مضغوطة","status":"pass","evidence":"أحجام=[52, 242, 53, 56, 57] كيلوبايت · أكبر من 250=0","blocker":false,"fix":"Blogger: اضغط الصورة قبل الرفع (WebP أو JPEG بجودة 80)."},{"id":"5.5","stage":5,"title":"لا توجد ملفات تعطل تحميل المحتوى","status":"pass","evidence":"سكربتات رأس=0 · ستايلات=1","blocker":false,"fix":"Blogger: شيل الأدوات الزايدة من القالب، وخلي السكربتات defer."},{"id":"5.6","stage":5,"title":"LCP لا يتجاوز 2.5 ثانية","status":"not measured","evidence":"PageSpeed Insights مش متاح في التشغيل ده — القياس محتاج مصدر بيانات حقيقي","blocker":false,"fix":"Blogger: اضغط صورة الغلاف وامنع تحميل الخطوط الزايدة."},{"id":"5.7","stage":5,"title":"INP لا يتجاوز 200 مللي ثانية","status":"not measured","evidence":"PageSpeed Insights مش متاح في التشغيل ده — القياس محتاج مصدر بيانات حقيقي","blocker":false,"fix":"Blogger: قلل سكربتات الإعلانات في أول التحميل."},{"id":"5.8","stage":5,"title":"CLS لا يتجاوز 0.1","status":"not measured","evidence":"PageSpeed Insights مش متاح في التشغيل ده — القياس محتاج مصدر بيانات حقيقي","blocker":false,"fix":"Blogger: حدد أبعاد الصور والمساحات الثابتة للإعلانات."},{"id":"5.9","stage":5,"title":"لا توجد إعلانات أو نوافذ تحجب المحتوى","status":"fail","evidence":"سكربتات إعلانات متداخلة=['monetag', 'interstitial']","blocker":false,"fix":"Blogger: شيل صيغ الإعلانات التداخلية (vignette / anchor / popunder) من AdSense."},{"id":"6.1","stage":6,"title":"صفحة من نحن موجودة عند الحاجة","status":"fail","evidence":"صفحة عن الموقع: مش موجودة (لا بالرابط ولا بالعنوان)","blocker":false,"fix":"Blogger: أنشئ صفحة /p/about.html واربطها في القائمة."},{"id":"6.2","stage":6,"title":"صفحة اتصل بنا أو وسيلة تواصل","status":"fail","evidence":"صفحة تواصل: مش موجودة (لا بالرابط ولا بالعنوان)","blocker":false,"fix":"Blogger: أنشئ صفحة /p/contact.html."},{"id":"6.3","stage":6,"title":"سياسة الخصوصية موجودة عند الحاجة","status":"fail","evidence":"صفحة خصوصية: مش موجودة (لا بالرابط ولا بالعنوان)","blocker":false,"fix":"Blogger: أنشئ صفحة /p/privacy.html واربطها في الفوتر."},{"id":"6.4","stage":6,"title":"الشروط وإخلاء المسؤولية","status":"fail","evidence":"صفحة شروط: مش موجودة (لا بالرابط ولا بالعنوان)","blocker":false,"fix":"Blogger: أنشئ صفحة /p/terms.html."},{"id":"6.5","stage":6,"title":"بيانات المؤسسة أو الكاتب واضحة","status":"pass","evidence":"بيانات كاتب/ناشر","blocker":false,"fix":"Blogger: اسم الكاتب في المقال وصفحة من نحن."},{"id":"6.6","stage":6,"title":"Schema مناسبة لنوع الصفحة","status":"pass","evidence":"أنواع schema=['BlogPosting', 'BreadcrumbList', 'ListItem', 'Organization', 'WebSite']","blocker":false,"fix":"Blogger: ضيف JSON-LD نوعه BlogPosting في القالب."},{"id":"6.7","stage":6,"title":"لا توجد بيانات منظمة مضللة","status":"pass","evidence":"تقييمات في schema=لا","blocker":false,"fix":"Blogger: شيل أي AggregateRating مزود من قالب أو إضافة."},{"id":"6.8","stage":6,"title":"المعلومات التجارية متسقة","status":"na","evidence":"محتوى تجاري=مفيش","blocker":false,"fix":"Blogger: راجع أي سعر مكتوب في مقال وطابقه بمصدره."}],"pages":[{"url":"https://alamaq-albihar.blogspot.com/2026/12/blog-post_966.html","type":"article","type_label":"مقال","sitemap":"include_if_pass","status":200,"type_why":"قاعدة URL لبلوجر: ^/\\d{4}/\\d{2}/[^/]+\\.html$","eligible":true,"declared_type":null,"unclassified":false,"type_source":"url_rule","type_conflict":null,"passed_oq":12,"passed_oq_any":13,"words":1491,"words_independent":1538,"count_mismatch":true,"title":"ليه البحر أزرق؟ اللون مش في المية، هو في الضوء اللي بيدخلها","reasons":[],"warnings":[],"oq":{"oq.1":{"pass":true,"measured":true,"status":"pass","evidence":"كلمات=1491 (الحد 1200)"},"oq.2":{"pass":true,"measured":true,"status":"pass","evidence":"مؤسسات=6 ['nasa.gov', 'noaa.gov', 'scientificamerican.com', 'whoi.edu', 'wikimedia.org', 'wikipedia.org']"},"oq.3":{"pass":true,"measured":true,"status":"pass","evidence":"غير ويكيميديا=4 ['nasa.gov', 'noaa.gov', 'scientificamerican.com', 'whoi.edu']"},"oq.4":{"pass":true,"measured":true,"status":"pass","evidence":"روابط داخلية=7 · رابط الرئيسية=True"},"oq.5":{"pass":true,"measured":true,"status":"pass","evidence":"جملة × أو ÷ بناتج=True"},"oq.5b":{"pass":true,"measured":true,"status":"pass","evidence":"جملة بأي عملية بناتج=True"},"oq.6":{"pass":true,"measured":true,"status":"pass","evidence":"روابط ميتة (داخلي+خارجي)=لا"},"oq.7":{"pass":true,"measured":true,"status":"pass","evidence":"روابط داخلة=20"},"oq.8":{"pass":true,"measured":true,"status":"pass","evidence":"تكرار العنوان=1"},"oq.9":{"pass":true,"measured":true,"status":"pass","evidence":"canonical=https://alamaq-albihar.blogspot.com/2026/12/blog-post_966.html"},"oq.10":{"pass":true,"measured":true,"status":"pass","evidence":"lang=ar dir=rtl"},"oq.11":{"pass":true,"measured":true,"status":"pass","evidence":"مصادر مميزة=9 · نطاقات فوق السقف 3=صفر"},"oq.12":{"pass":true,"measured":true,"status":"pass","evidence":"شكل واحد بـalt وصفي=True · صور=3 (المعلومة والترخيص مراجعة بشرية)"}},"calc_review":[{"sentence":"والنسبة: 250 ÷ 700 = 0.36، يعني الأحمر أطول من الأزرق بحوالي 36% في الطول الموجي، والفرق ده هو اللي بيخل","numbers":["250","700","0.36","36"],"units":["%"],"sign":"=","ops":["÷"]}],"checks":{"oq.1":true,"oq.2":true,"oq.3":true,"oq.4":true,"oq.5":true,"oq.5b":true,"oq.6":true,"oq.7":true,"oq.8":true,"oq.9":true,"oq.10":true,"oq.11":true,"oq.12":true},"core":["oq.1","oq.2","oq.3","oq.4","oq.5","oq.6","oq.7","oq.8","oq.9","oq.10","oq.11","oq.12"]},{"url":"https://alamaq-albihar.blogspot.com/2026/12/blog-post_869.html","type":"article","type_label":"مقال","sitemap":"include_if_pass","status":200,"type_why":"قاعدة URL لبلوجر: ^/\\d{4}/\\d{2}/[^/]+\\.html$","eligible":false,"declared_type":null,"unclassified":false,"type_source":"url_rule","type_conflict":null,"passed_oq":11,"passed_oq_any":12,"words":1450,"words_independent":1551,"count_mismatch":true,"title":"الأمواج: من أين تأتي ولماذا لا تدفع الماء إلى الأمام؟","reasons":[{"id":"oq.12","title":"صورة واحدة على الأقل بـalt وصفي","status":"fail","evidence":"شكل واحد بـalt وصفي=False · صور=3 (المعلومة والترخيص مراجعة بشرية)"}],"warnings":[],"oq":{"oq.1":{"pass":true,"measured":true,"status":"pass","evidence":"كلمات=1450 (الحد 1200)"},"oq.2":{"pass":true,"measured":true,"status":"pass","evidence":"مؤسسات=5 ['coastalwiki.org', 'hawaii.edu', 'noaa.gov', 'usgs.gov', 'wikipedia.org']"},"oq.3":{"pass":true,"measured":true,"status":"pass","evidence":"غير ويكيميديا=4 ['coastalwiki.org', 'hawaii.edu', 'noaa.gov', 'usgs.gov']"},"oq.4":{"pass":true,"measured":true,"status":"pass","evidence":"روابط داخلية=7 · رابط الرئيسية=True"},"oq.5":{"pass":true,"measured":true,"status":"pass","evidence":"جملة × أو ÷ بناتج=True"},"oq.5b":{"pass":true,"measured":true,"status":"pass","evidence":"جملة بأي عملية بناتج=True"},"oq.6":{"pass":true,"measured":true,"status":"pass","evidence":"روابط ميتة (داخلي+خارجي)=لا"},"oq.7":{"pass":true,"measured":true,"status":"pass","evidence":"روابط داخلة=3"},"oq.8":{"pass":true,"measured":true,"status":"pass","evidence":"تكرار العنوان=1"},"oq.9":{"pass":true,"measured":true,"status":"pass","evidence":"canonical=https://alamaq-albihar.blogspot.com/2026/12/blog-post_869.html"},"oq.10":{"pass":true,"measured":true,"status":"pass","evidence":"lang=ar dir=rtl"},"oq.11":{"pass":true,"measured":true,"status":"pass","evidence":"مصادر مميزة=6 · نطاقات فوق السقف 3=صفر"},"oq.12":{"pass":false,"measured":true,"status":"fail","evidence":"شكل واحد بـalt وصفي=False · صور=3 (المعلومة والترخيص مراجعة بشرية)"}},"calc_review":[{"sentence":"ولو حسبناها على المحيط الهادي بعمق 5000 متر: الجذر التربيعي لـ(10 × 5000) ≈ 224 متر في الثانية، يعني حوالي 806 كيلومتر في الساعة — وده الرقم اللي مقال Tsunam","numbers":["5000","10","5000","224","806"],"units":["كيلومتر","متر"],"sign":"≈","ops":["×"]},{"sentence":"ولو حسبناها بالمعادلة المعروفة لطاقة الموجة (الكثافة × الجذب × مربع الارتفاع ÷ 8): 1,025 × 9.81 × 4 ÷ 8 ≈ 5,030 جول لكل متر مربع","numbers":["8","1,025","9.81","4","8","5,030"],"units":["جول","متر"],"sign":"≈","ops":["×","÷"]}],"checks":{"oq.1":true,"oq.2":true,"oq.3":true,"oq.4":true,"oq.5":true,"oq.5b":true,"oq.6":true,"oq.7":true,"oq.8":true,"oq.9":true,"oq.10":true,"oq.11":true,"oq.12":false},"core":["oq.1","oq.2","oq.3","oq.4","oq.5","oq.6","oq.7","oq.8","oq.9","oq.10","oq.11","oq.12"]},{"url":"https://alamaq-albihar.blogspot.com/2026/12/blog-post_282.html","type":"article","type_label":"مقال","sitemap":"include_if_pass","status":200,"type_why":"قاعدة URL لبلوجر: ^/\\d{4}/\\d{2}/[^/]+\\.html$","eligible":true,"declared_type":null,"unclassified":false,"type_source":"url_rule","type_conflict":null,"passed_oq":12,"passed_oq_any":13,"words":1449,"words_independent":1547,"count_mismatch":true,"title":"المنطقة المظلمة: كيف تعيش الكائنات حيث لا يصل ضوء الشمس","reasons":[],"warnings":[],"oq":{"oq.1":{"pass":true,"measured":true,"status":"pass","evidence":"كلمات=1449 (الحد 1200)"},"oq.2":{"pass":true,"measured":true,"status":"pass","evidence":"مؤسسات=6 ['hawaii.edu', 'mbari.org', 'noaa.gov', 'whoi.edu', 'wikimedia.org', 'wikipedia.org']"},"oq.3":{"pass":true,"measured":true,"status":"pass","evidence":"غير ويكيميديا=4 ['hawaii.edu', 'mbari.org', 'noaa.gov', 'whoi.edu']"},"oq.4":{"pass":true,"measured":true,"status":"pass","evidence":"روابط داخلية=7 · رابط الرئيسية=True"},"oq.5":{"pass":true,"measured":true,"status":"pass","evidence":"جملة × أو ÷ بناتج=True"},"oq.5b":{"pass":true,"measured":true,"status":"pass","evidence":"جملة بأي عملية بناتج=True"},"oq.6":{"pass":true,"measured":true,"status":"pass","evidence":"روابط ميتة (داخلي+خارجي)=لا"},"oq.7":{"pass":true,"measured":true,"status":"pass","evidence":"روابط داخلة=11"},"oq.8":{"pass":true,"measured":true,"status":"pass","evidence":"تكرار العنوان=1"},"oq.9":{"pass":true,"measured":true,"status":"pass","evidence":"canonical=https://alamaq-albihar.blogspot.com/2026/12/blog-post_282.html"},"oq.10":{"pass":true,"measured":true,"status":"pass","evidence":"lang=ar dir=rtl"},"oq.11":{"pass":true,"measured":true,"status":"pass","evidence":"مصادر مميزة=10 · نطاقات فوق السقف 3=صفر"},"oq.12":{"pass":true,"measured":true,"status":"pass","evidence":"شكل واحد بـalt وصفي=True · صور=4 (المعلومة والترخيص مراجعة بشرية)"}},"calc_review":[{"sentence":"وبالضرب: 0.41 × 18,000 = 7,380 طن على الجسم كله، والفرق عن الـ7,400 تقريب في الحساب","numbers":["0.41","18,000","7,380","7,400"],"units":["سم","طن"],"sign":"=","ops":["×"]}],"checks":{"oq.1":true,"oq.2":true,"oq.3":true,"oq.4":true,"oq.5":true,"oq.5b":true,"oq.6":true,"oq.7":true,"oq.8":true,"oq.9":true,"oq.10":true,"oq.11":true,"oq.12":true},"core":["oq.1","oq.2","oq.3","oq.4","oq.5","oq.6","oq.7","oq.8","oq.9","oq.10","oq.11","oq.12"]},{"url":"https://alamaq-albihar.blogspot.com/2026/12/blog-post_11.html","type":"article","type_label":"مقال","sitemap":"include_if_pass","status":200,"type_why":"قاعدة URL لبلوجر: ^/\\d{4}/\\d{2}/[^/]+\\.html$","eligible":false,"declared_type":null,"unclassified":false,"type_source":"url_rule","type_conflict":null,"passed_oq":11,"passed_oq_any":12,"words":1427,"words_independent":1485,"count_mismatch":true,"title":"الأعماق","reasons":[{"id":"oq.8","title":"عنوان فريد على مستوى الشبكة","status":"fail","evidence":"تكرار العنوان=7"}],"warnings":[],"oq":{"oq.1":{"pass":true,"measured":true,"status":"pass","evidence":"كلمات=1427 (الحد 1200)"},"oq.2":{"pass":true,"measured":true,"status":"pass","evidence":"مؤسسات=6 ['ac.uk', 'nasa.gov', 'noaa.gov', 'whoi.edu', 'wikimedia.org', 'wikipedia.org']"},"oq.3":{"pass":true,"measured":true,"status":"pass","evidence":"غير ويكيميديا=4 ['ac.uk', 'nasa.gov', 'noaa.gov', 'whoi.edu']"},"oq.4":{"pass":true,"measured":true,"status":"pass","evidence":"روابط داخلية=7 · رابط الرئيسية=True"},"oq.5":{"pass":true,"measured":true,"status":"pass","evidence":"جملة × أو ÷ بناتج=True"},"oq.5b":{"pass":true,"measured":true,"status":"pass","evidence":"جملة بأي عملية بناتج=True"},"oq.6":{"pass":true,"measured":true,"status":"pass","evidence":"روابط ميتة (داخلي+خارجي)=لا"},"oq.7":{"pass":true,"measured":true,"status":"pass","evidence":"روابط داخلة=10"},"oq.8":{"pass":false,"measured":true,"status":"fail","evidence":"تكرار العنوان=7"},"oq.9":{"pass":true,"measured":true,"status":"pass","evidence":"canonical=https://alamaq-albihar.blogspot.com/2026/12/blog-post_11.html"},"oq.10":{"pass":true,"measured":true,"status":"pass","evidence":"lang=ar dir=rtl"},"oq.11":{"pass":true,"measured":true,"status":"pass","evidence":"مصادر مميزة=9 · نطاقات فوق السقف 3=صفر"},"oq.12":{"pass":true,"measured":true,"status":"pass","evidence":"شكل واحد بـalt وصفي=True · صور=4 (المعلومة والترخيص مراجعة بشرية)"}},"calc_review":[{"sentence":"وبالقسمة: 30,000,000 ÷ 2,500 = 12,000 حوض في الثانية، وده اللي بيخلي الرقم محسوس","numbers":["30,000,000","2,500","12,000"],"units":[],"sign":"=","ops":["÷"]}],"checks":{"oq.1":true,"oq.2":true,"oq.3":true,"oq.4":true,"oq.5":true,"oq.5b":true,"oq.6":true,"oq.7":true,"oq.8":false,"oq.9":true,"oq.10":true,"oq.11":true,"oq.12":true},"core":["oq.1","oq.2","oq.3","oq.4","oq.5","oq.6","oq.7","oq.8","oq.9","oq.10","oq.11","oq.12"]},{"url":"https://alamaq-albihar.blogspot.com/2026/12/blog-post_09.html","type":"article","type_label":"مقال","sitemap":"include_if_pass","status":200,"type_why":"قاعدة URL لبلوجر: ^/\\d{4}/\\d{2}/[^/]+\\.html$","eligible":false,"declared_type":null,"unclassified":false,"type_source":"url_rule","type_conflict":null,"passed_oq":11,"passed_oq_any":12,"words":1331,"words_independent":1376,"count_mismatch":true,"title":"الأعماق","reasons":[{"id":"oq.8","title":"عنوان فريد على مستوى الشبكة","status":"fail","evidence":"تكرار العنوان=7"}],"warnings":[],"oq":{"oq.1":{"pass":true,"measured":true,"status":"pass","evidence":"كلمات=1331 (الحد 1200)"},"oq.2":{"pass":true,"measured":true,"status":"pass","evidence":"مؤسسات=5 ['hawaii.edu', 'noaa.gov', 'usgs.gov', 'whoi.edu', 'wikimedia.org']"},"oq.3":{"pass":true,"measured":true,"status":"pass","evidence":"غير ويكيميديا=4 ['hawaii.edu', 'noaa.gov', 'usgs.gov', 'whoi.edu']"},"oq.4":{"pass":true,"measured":true,"status":"pass","evidence":"روابط داخلية=7 · رابط الرئيسية=True"},"oq.5":{"pass":true,"measured":true,"status":"pass","evidence":"جملة × أو ÷ بناتج=True"},"oq.5b":{"pass":true,"measured":true,"status":"pass","evidence":"جملة بأي عملية بناتج=True"},"oq.6":{"pass":true,"measured":true,"status":"pass","evidence":"روابط ميتة (داخلي+خارجي)=لا"},"oq.7":{"pass":true,"measured":true,"status":"pass","evidence":"روابط داخلة=5"},"oq.8":{"pass":false,"measured":true,"status":"fail","evidence":"تكرار العنوان=7"},"oq.9":{"pass":true,"measured":true,"status":"pass","evidence":"canonical=https://alamaq-albihar.blogspot.com/2026/12/blog-post_09.html"},"oq.10":{"pass":true,"measured":true,"status":"pass","evidence":"lang=ar dir=rtl"},"oq.11":{"pass":true,"measured":true,"status":"pass","evidence":"مصادر مميزة=6 · نطاقات فوق السقف 3=صفر"},"oq.12":{"pass":true,"measured":true,"status":"pass","evidence":"شكل واحد بـalt وصفي=True · صور=4 (المعلومة والترخيص مراجعة بشرية)"}},"calc_review":[{"sentence":"لو حسبناها بنفسنا: الميل المكعب = 4.17 مليار متر مكعب، × 35 كجم = 146 مليون طن متري","numbers":["4.17","35","146"],"units":["جم","طن","كجم","متر","مل","مليار","مليون"],"sign":"=","ops":["×"]}],"checks":{"oq.1":true,"oq.2":true,"oq.3":true,"oq.4":true,"oq.5":true,"oq.5b":true,"oq.6":true,"oq.7":true,"oq.8":false,"oq.9":true,"oq.10":true,"oq.11":true,"oq.12":true},"core":["oq.1","oq.2","oq.3","oq.4","oq.5","oq.6","oq.7","oq.8","oq.9","oq.10","oq.11","oq.12"]},{"url":"https://alamaq-albihar.blogspot.com/2026/12/blog-post_943.html","type":"article","type_label":"مقال","sitemap":"include_if_pass","status":200,"type_why":"قاعدة URL لبلوجر: ^/\\d{4}/\\d{2}/[^/]+\\.html$","eligible":true,"declared_type":null,"unclassified":false,"type_source":"url_rule","type_conflict":null,"passed_oq":12,"passed_oq_any":13,"words":1454,"words_independent":1518,"count_mismatch":true,"title":"البرنقيل: حيوان بيختار مكانه مرة واحدة ويقعد فيه","reasons":[],"warnings":[],"oq":{"oq.1":{"pass":true,"measured":true,"status":"pass","evidence":"كلمات=1454 (الحد 1200)"},"oq.2":{"pass":true,"measured":true,"status":"pass","evidence":"مؤسسات=6 ['ac.uk', 'imo.org', 'mcgill.ca', 'noaa.gov', 'wikimedia.org', 'wikipedia.org']"},"oq.3":{"pass":true,"measured":true,"status":"pass","evidence":"غير ويكيميديا=4 ['ac.uk', 'imo.org', 'mcgill.ca', 'noaa.gov']"},"oq.4":{"pass":true,"measured":true,"status":"pass","evidence":"روابط داخلية=7 · رابط الرئيسية=True"},"oq.5":{"pass":true,"measured":true,"status":"pass","evidence":"جملة × أو ÷ بناتج=True"},"oq.5b":{"pass":true,"measured":true,"status":"pass","evidence":"جملة بأي عملية بناتج=True"},"oq.6":{"pass":true,"measured":true,"status":"pass","evidence":"روابط ميتة (داخلي+خارجي)=لا"},"oq.7":{"pass":true,"measured":true,"status":"pass","evidence":"روابط داخلة=6"},"oq.8":{"pass":true,"measured":true,"status":"pass","evidence":"تكرار العنوان=1"},"oq.9":{"pass":true,"measured":true,"status":"pass","evidence":"canonical=https://alamaq-albihar.blogspot.com/2026/12/blog-post_943.html"},"oq.10":{"pass":true,"measured":true,"status":"pass","evidence":"lang=ar dir=rtl"},"oq.11":{"pass":true,"measured":true,"status":"pass","evidence":"مصادر مميزة=8 · نطاقات فوق السقف 3=صفر"},"oq.12":{"pass":true,"measured":true,"status":"pass","evidence":"شكل واحد بـalt وصفي=True · صور=4 (المعلومة والترخيص مراجعة بشرية)"}},"calc_review":[{"sentence":"الحساب: 4 ساعات × مرتين في اليوم × 365 يوم = 2,920 ساعة في السنة، يعني حوالي 122 يوم كامل خارج المية — تلت حياته تقريبًا وهو","numbers":["4","365","2,920","122"],"units":["ساعات","ساعة","سنة","مل","يوم"],"sign":"=","ops":["×"]},{"sentence":"ونفس الحساب على برنقيل أعلى في الحزام، بينكشف 8 ساعات في كل جزر: 8 × 2 × 365 = 5,840 ساعة، يعني حوالي 243 يوم في السنة خارج المية — تلتين حياته","numbers":["8","8","2","365","5,840","243"],"units":["ساعات","ساعة","سنة","يوم"],"sign":"=","ops":["×"]}],"checks":{"oq.1":true,"oq.2":true,"oq.3":true,"oq.4":true,"oq.5":true,"oq.5b":true,"oq.6":true,"oq.7":true,"oq.8":true,"oq.9":true,"oq.10":true,"oq.11":true,"oq.12":true},"core":["oq.1","oq.2","oq.3","oq.4","oq.5","oq.6","oq.7","oq.8","oq.9","oq.10","oq.11","oq.12"]},{"url":"https://alamaq-albihar.blogspot.com/2026/12/blog-post_469.html","type":"article","type_label":"مقال","sitemap":"include_if_pass","status":200,"type_why":"قاعدة URL لبلوجر: ^/\\d{4}/\\d{2}/[^/]+\\.html$","eligible":false,"declared_type":null,"unclassified":false,"type_source":"url_rule","type_conflict":null,"passed_oq":11,"passed_oq_any":12,"words":1398,"words_independent":1474,"count_mismatch":true,"title":"لماذا يرتفع المد مرتين في اليوم؟","reasons":[{"id":"oq.12","title":"صورة واحدة على الأقل بـalt وصفي","status":"fail","evidence":"شكل واحد بـalt وصفي=False · صور=3 (المعلومة والترخيص مراجعة بشرية)"}],"warnings":[],"oq":{"oq.1":{"pass":true,"measured":true,"status":"pass","evidence":"كلمات=1398 (الحد 1200)"},"oq.2":{"pass":true,"measured":true,"status":"pass","evidence":"مؤسسات=5 ['ac.uk', 'noaa.gov', 'ntslf.org', 'rmg.co.uk', 'wikipedia.org']"},"oq.3":{"pass":true,"measured":true,"status":"pass","evidence":"غير ويكيميديا=4 ['ac.uk', 'noaa.gov', 'ntslf.org', 'rmg.co.uk']"},"oq.4":{"pass":true,"measured":true,"status":"pass","evidence":"روابط داخلية=7 · رابط الرئيسية=True"},"oq.5":{"pass":true,"measured":true,"status":"pass","evidence":"جملة × أو ÷ بناتج=True"},"oq.5b":{"pass":true,"measured":true,"status":"pass","evidence":"جملة بأي عملية بناتج=True"},"oq.6":{"pass":true,"measured":true,"status":"pass","evidence":"روابط ميتة (داخلي+خارجي)=لا"},"oq.7":{"pass":true,"measured":true,"status":"pass","evidence":"روابط داخلة=4"},"oq.8":{"pass":true,"measured":true,"status":"pass","evidence":"تكرار العنوان=1"},"oq.9":{"pass":true,"measured":true,"status":"pass","evidence":"canonical=https://alamaq-albihar.blogspot.com/2026/12/blog-post_469.html"},"oq.10":{"pass":true,"measured":true,"status":"pass","evidence":"lang=ar dir=rtl"},"oq.11":{"pass":true,"measured":true,"status":"pass","evidence":"مصادر مميزة=5 · نطاقات فوق السقف 3=صفر"},"oq.12":{"pass":false,"measured":true,"status":"fail","evidence":"شكل واحد بـalt وصفي=False · صور=3 (المعلومة والترخيص مراجعة بشرية)"}},"calc_review":[{"sentence":"وبالحساب بالدقايق: 12 ساعة و25 دقيقة = 745 دقيقة، و745 × 2 = 1,490 دقيقة، يعني 24 ساعة و50 دقيقة بالظبط","numbers":["12","25","745","745","2","1,490","24","50"],"units":["دقيقة","ساعة"],"sign":"=","ops":["×"]},{"sentence":"وبنفس الأرقام اللي فوق، نقدر نحسب نسبة الاتنين: في حالة التجمع القوة تبقى 2.18 + 1 = 3.18، وفي حالة التعامد 2.18 − 1 = 1.18","numbers":["2.18","1","3.18","2.18","1","1.18"],"units":[],"sign":"=","ops":["+","−"]}],"checks":{"oq.1":true,"oq.2":true,"oq.3":true,"oq.4":true,"oq.5":true,"oq.5b":true,"oq.6":true,"oq.7":true,"oq.8":true,"oq.9":true,"oq.10":true,"oq.11":true,"oq.12":false},"core":["oq.1","oq.2","oq.3","oq.4","oq.5","oq.6","oq.7","oq.8","oq.9","oq.10","oq.11","oq.12"]},{"url":"https://alamaq-albihar.blogspot.com/2026/12/blog-post_121.html","type":"article","type_label":"مقال","sitemap":"include_if_pass","status":200,"type_why":"قاعدة URL لبلوجر: ^/\\d{4}/\\d{2}/[^/]+\\.html$","eligible":false,"declared_type":null,"unclassified":false,"type_source":"url_rule","type_conflict":null,"passed_oq":11,"passed_oq_any":12,"words":1423,"words_independent":1466,"count_mismatch":true,"title":"الشعاب المرجانية: مدن تحت الماء بناها كائن لا يُرى","reasons":[{"id":"oq.12","title":"صورة واحدة على الأقل بـalt وصفي","status":"fail","evidence":"شكل واحد بـalt وصفي=False · صور=3 (المعلومة والترخيص مراجعة بشرية)"}],"warnings":[],"oq":{"oq.1":{"pass":true,"measured":true,"status":"pass","evidence":"كلمات=1423 (الحد 1200)"},"oq.2":{"pass":true,"measured":true,"status":"pass","evidence":"مؤسسات=5 ['barrierreef.org', 'gcrmn.net', 'icriforum.org', 'noaa.gov', 'wikipedia.org']"},"oq.3":{"pass":true,"measured":true,"status":"pass","evidence":"غير ويكيميديا=4 ['barrierreef.org', 'gcrmn.net', 'icriforum.org', 'noaa.gov']"},"oq.4":{"pass":true,"measured":true,"status":"pass","evidence":"روابط داخلية=7 · رابط الرئيسية=True"},"oq.5":{"pass":true,"measured":true,"status":"pass","evidence":"جملة × أو ÷ بناتج=True"},"oq.5b":{"pass":true,"measured":true,"status":"pass","evidence":"جملة بأي عملية بناتج=True"},"oq.6":{"pass":true,"measured":true,"status":"pass","evidence":"روابط ميتة (داخلي+خارجي)=لا"},"oq.7":{"pass":true,"measured":true,"status":"pass","evidence":"روابط داخلة=2"},"oq.8":{"pass":true,"measured":true,"status":"pass","evidence":"تكرار العنوان=1"},"oq.9":{"pass":true,"measured":true,"status":"pass","evidence":"canonical=https://alamaq-albihar.blogspot.com/2026/12/blog-post_121.html"},"oq.10":{"pass":true,"measured":true,"status":"pass","evidence":"lang=ar dir=rtl"},"oq.11":{"pass":true,"measured":true,"status":"pass","evidence":"مصادر مميزة=5 · نطاقات فوق السقف 3=صفر"},"oq.12":{"pass":false,"measured":true,"status":"fail","evidence":"شكل واحد بـalt وصفي=False · صور=3 (المعلومة والترخيص مراجعة بشرية)"}},"calc_review":[{"sentence":"وبالحساب: 530 × 530 = 280,900 كيلومتر مربع، قريبة من الـ284,300 المقاسة، والفرق بينهم في التقدير مش في ال","numbers":["530","530","280,900","284,300"],"units":["كيلومتر","متر"],"sign":"=","ops":["×"]}],"checks":{"oq.1":true,"oq.2":true,"oq.3":true,"oq.4":true,"oq.5":true,"oq.5b":true,"oq.6":true,"oq.7":true,"oq.8":true,"oq.9":true,"oq.10":true,"oq.11":true,"oq.12":false},"core":["oq.1","oq.2","oq.3","oq.4","oq.5","oq.6","oq.7","oq.8","oq.9","oq.10","oq.11","oq.12"]},{"url":"https://alamaq-albihar.blogspot.com/2026/12/10925.html","type":"article","type_label":"مقال","sitemap":"include_if_pass","status":200,"type_why":"قاعدة URL لبلوجر: ^/\\d{4}/\\d{2}/[^/]+\\.html$","eligible":false,"declared_type":null,"unclassified":false,"type_source":"url_rule","type_conflict":null,"passed_oq":10,"passed_oq_any":11,"words":1198,"words_independent":1298,"count_mismatch":true,"title":"الأعماق","reasons":[{"id":"oq.1","title":"1200 كلمة على الأقل","status":"fail","evidence":"كلمات=1198 (الحد 1200)"},{"id":"oq.8","title":"عنوان فريد على مستوى الشبكة","status":"fail","evidence":"تكرار العنوان=7"}],"warnings":[],"oq":{"oq.1":{"pass":false,"measured":true,"status":"fail","evidence":"كلمات=1198 (الحد 1200)"},"oq.2":{"pass":true,"measured":true,"status":"pass","evidence":"مؤسسات=5 ['fivedeeps.com', 'livescience.com', 'noaa.gov', 'rmg.co.uk', 'wikipedia.org']"},"oq.3":{"pass":true,"measured":true,"status":"pass","evidence":"غير ويكيميديا=4 ['fivedeeps.com', 'livescience.com', 'noaa.gov', 'rmg.co.uk']"},"oq.4":{"pass":true,"measured":true,"status":"pass","evidence":"روابط داخلية=7 · رابط الرئيسية=True"},"oq.5":{"pass":true,"measured":true,"status":"pass","evidence":"جملة × أو ÷ بناتج=True"},"oq.5b":{"pass":true,"measured":true,"status":"pass","evidence":"جملة بأي عملية بناتج=True"},"oq.6":{"pass":true,"measured":true,"status":"pass","evidence":"روابط ميتة (داخلي+خارجي)=لا"},"oq.7":{"pass":true,"measured":true,"status":"pass","evidence":"روابط داخلة=4"},"oq.8":{"pass":false,"measured":true,"status":"fail","evidence":"تكرار العنوان=7"},"oq.9":{"pass":true,"measured":true,"status":"pass","evidence":"canonical=https://alamaq-albihar.blogspot.com/2026/12/10925.html"},"oq.10":{"pass":true,"measured":true,"status":"pass","evidence":"lang=ar dir=rtl"},"oq.11":{"pass":true,"measured":true,"status":"pass","evidence":"مصادر مميزة=5 · نطاقات فوق السقف 3=صفر"},"oq.12":{"pass":true,"measured":true,"status":"pass","evidence":"شكل واحد بـalt وصفي=True · صور=3 (المعلومة والترخيص مراجعة بشرية)"}},"calc_review":[{"sentence":"وبالخطوات: 2 × 10,935 = 21,870 متر مسافة رايحة جاية، و21,870 ÷ 1,500 = 14.58 ثانية","numbers":["2","10,935","21,870","21,870","1,500","14.58"],"units":["ثانية","متر"],"sign":"=","ops":["×","÷"]}],"checks":{"oq.1":false,"oq.2":true,"oq.3":true,"oq.4":true,"oq.5":true,"oq.5b":true,"oq.6":true,"oq.7":true,"oq.8":false,"oq.9":true,"oq.10":true,"oq.11":true,"oq.12":true},"core":["oq.1","oq.2","oq.3","oq.4","oq.5","oq.6","oq.7","oq.8","oq.9","oq.10","oq.11","oq.12"]},{"url":"https://alamaq-albihar.blogspot.com/2026/12/13.html","type":"article","type_label":"مقال","sitemap":"include_if_pass","status":200,"type_why":"قاعدة URL لبلوجر: ^/\\d{4}/\\d{2}/[^/]+\\.html$","eligible":false,"declared_type":null,"unclassified":false,"type_source":"url_rule","type_conflict":null,"passed_oq":11,"passed_oq_any":12,"words":1266,"words_independent":1319,"count_mismatch":true,"title":"الأعماق","reasons":[{"id":"oq.8","title":"عنوان فريد على مستوى الشبكة","status":"fail","evidence":"تكرار العنوان=7"}],"warnings":[],"oq":{"oq.1":{"pass":true,"measured":true,"status":"pass","evidence":"كلمات=1266 (الحد 1200)"},"oq.2":{"pass":true,"measured":true,"status":"pass","evidence":"مؤسسات=5 ['animaldiversity.org', 'duke.edu', 'guinnessworldrecords.com', 'nih.gov', 'wikipedia.org']"},"oq.3":{"pass":true,"measured":true,"status":"pass","evidence":"غير ويكيميديا=4 ['animaldiversity.org', 'duke.edu', 'guinnessworldrecords.com', 'nih.gov']"},"oq.4":{"pass":true,"measured":true,"status":"pass","evidence":"روابط داخلية=7 · رابط الرئيسية=True"},"oq.5":{"pass":true,"measured":true,"status":"pass","evidence":"جملة × أو ÷ بناتج=True"},"oq.5b":{"pass":true,"measured":true,"status":"pass","evidence":"جملة بأي عملية بناتج=True"},"oq.6":{"pass":true,"measured":true,"status":"pass","evidence":"روابط ميتة (داخلي+خارجي)=لا"},"oq.7":{"pass":true,"measured":true,"status":"pass","evidence":"روابط داخلة=6"},"oq.8":{"pass":false,"measured":true,"status":"fail","evidence":"تكرار العنوان=7"},"oq.9":{"pass":true,"measured":true,"status":"pass","evidence":"canonical=https://alamaq-albihar.blogspot.com/2026/12/13.html"},"oq.10":{"pass":true,"measured":true,"status":"pass","evidence":"lang=ar dir=rtl"},"oq.11":{"pass":true,"measured":true,"status":"pass","evidence":"مصادر مميزة=5 · نطاقات فوق السقف 3=صفر"},"oq.12":{"pass":true,"measured":true,"status":"pass","evidence":"شكل واحد بـalt وصفي=True · صور=4 (المعلومة والترخيص مراجعة بشرية)"}},"calc_review":[{"sentence":"وبالقسمة: 63.6 ÷ 0.5 = 127.2، يعني عينه بتجمع ضوء أكتر من عينك بـ127 مرة في نفس اللحظة ونفس المكان","numbers":["63.6","0.5","127.2","127"],"units":[],"sign":"=","ops":["÷"]}],"checks":{"oq.1":true,"oq.2":true,"oq.3":true,"oq.4":true,"oq.5":true,"oq.5b":true,"oq.6":true,"oq.7":true,"oq.8":false,"oq.9":true,"oq.10":true,"oq.11":true,"oq.12":true},"core":["oq.1","oq.2","oq.3","oq.4","oq.5","oq.6","oq.7","oq.8","oq.9","oq.10","oq.11","oq.12"]},{"url":"https://alamaq-albihar.blogspot.com/2026/12/blog-post_396.html","type":"article","type_label":"مقال","sitemap":"include_if_pass","status":200,"type_why":"قاعدة URL لبلوجر: ^/\\d{4}/\\d{2}/[^/]+\\.html$","eligible":true,"declared_type":null,"unclassified":false,"type_source":"url_rule","type_conflict":null,"passed_oq":12,"passed_oq_any":13,"words":1386,"words_independent":1467,"count_mismatch":true,"title":"السمكة اللي مالهاش ديل: سمكة شمس المحيط","reasons":[],"warnings":[],"oq":{"oq.1":{"pass":true,"measured":true,"status":"pass","evidence":"كلمات=1386 (الحد 1200)"},"oq.2":{"pass":true,"measured":true,"status":"pass","evidence":"مؤسسات=6 ['australian.museum', 'fishbase.se', 'noaa.gov', 'oceana.org', 'wikimedia.org', 'wikipedia.org']"},"oq.3":{"pass":true,"measured":true,"status":"pass","evidence":"غير ويكيميديا=4 ['australian.museum', 'fishbase.se', 'noaa.gov', 'oceana.org']"},"oq.4":{"pass":true,"measured":true,"status":"pass","evidence":"روابط داخلية=7 · رابط الرئيسية=True"},"oq.5":{"pass":true,"measured":true,"status":"pass","evidence":"جملة × أو ÷ بناتج=True"},"oq.5b":{"pass":true,"measured":true,"status":"pass","evidence":"جملة بأي عملية بناتج=True"},"oq.6":{"pass":true,"measured":true,"status":"pass","evidence":"روابط ميتة (داخلي+خارجي)=لا"},"oq.7":{"pass":true,"measured":true,"status":"pass","evidence":"روابط داخلة=3"},"oq.8":{"pass":true,"measured":true,"status":"pass","evidence":"تكرار العنوان=1"},"oq.9":{"pass":true,"measured":true,"status":"pass","evidence":"canonical=https://alamaq-albihar.blogspot.com/2026/12/blog-post_396.html"},"oq.10":{"pass":true,"measured":true,"status":"pass","evidence":"lang=ar dir=rtl"},"oq.11":{"pass":true,"measured":true,"status":"pass","evidence":"مصادر مميزة=7 · نطاقات فوق السقف 3=صفر"},"oq.12":{"pass":true,"measured":true,"status":"pass","evidence":"شكل واحد بـalt وصفي=True · صور=4 (المعلومة والترخيص مراجعة بشرية)"}},"calc_review":[{"sentence":"وبالحساب: 1,750 ÷ 2.5 = 700 مرة في الطول، و700 × 700 × 700 = 343,000,000 مرة في الوزن لو الشكل فضل زي ما هو","numbers":["1,750","2.5","700","700","700","700","343,000,000"],"units":[],"sign":"=","ops":["×","÷"]}],"checks":{"oq.1":true,"oq.2":true,"oq.3":true,"oq.4":true,"oq.5":true,"oq.5b":true,"oq.6":true,"oq.7":true,"oq.8":true,"oq.9":true,"oq.10":true,"oq.11":true,"oq.12":true},"core":["oq.1","oq.2","oq.3","oq.4","oq.5","oq.6","oq.7","oq.8","oq.9","oq.10","oq.11","oq.12"]},{"url":"https://alamaq-albihar.blogspot.com/2026/12/blog-post_12.html","type":"article","type_label":"مقال","sitemap":"include_if_pass","status":200,"type_why":"قاعدة URL لبلوجر: ^/\\d{4}/\\d{2}/[^/]+\\.html$","eligible":false,"declared_type":null,"unclassified":false,"type_source":"url_rule","type_conflict":null,"passed_oq":11,"passed_oq_any":12,"words":1195,"words_independent":1281,"count_mismatch":true,"title":"سمكة المجداف: حكاية «سمكة الزلازل» من اليابان","reasons":[{"id":"oq.1","title":"1200 كلمة على الأقل","status":"fail","evidence":"كلمات=1195 (الحد 1200)"}],"warnings":[],"oq":{"oq.1":{"pass":false,"measured":true,"status":"fail","evidence":"كلمات=1195 (الحد 1200)"},"oq.2":{"pass":true,"measured":true,"status":"pass","evidence":"مؤسسات=7 ['eurekalert.org', 'mainichi.jp', 'tokai.ac.jp', 'ufl.edu', 'usgs.gov', 'wikimedia.org']"},"oq.3":{"pass":true,"measured":true,"status":"pass","evidence":"غير ويكيميديا=5 ['eurekalert.org', 'mainichi.jp', 'tokai.ac.jp', 'ufl.edu', 'usgs.gov']"},"oq.4":{"pass":true,"measured":true,"status":"pass","evidence":"روابط داخلية=7 · رابط الرئيسية=True"},"oq.5":{"pass":true,"measured":true,"status":"pass","evidence":"جملة × أو ÷ بناتج=True"},"oq.5b":{"pass":true,"measured":true,"status":"pass","evidence":"جملة بأي عملية بناتج=True"},"oq.6":{"pass":true,"measured":true,"status":"pass","evidence":"روابط ميتة (داخلي+خارجي)=لا"},"oq.7":{"pass":true,"measured":true,"status":"pass","evidence":"روابط داخلة=1"},"oq.8":{"pass":true,"measured":true,"status":"pass","evidence":"تكرار العنوان=1"},"oq.9":{"pass":true,"measured":true,"status":"pass","evidence":"canonical=https://alamaq-albihar.blogspot.com/2026/12/blog-post_12.html"},"oq.10":{"pass":true,"measured":true,"status":"pass","evidence":"lang=ar dir=rtl"},"oq.11":{"pass":true,"measured":true,"status":"pass","evidence":"مصادر مميزة=7 · نطاقات فوق السقف 3=صفر"},"oq.12":{"pass":true,"measured":true,"status":"pass","evidence":"شكل واحد بـalt وصفي=True · صور=4 (المعلومة والترخيص مراجعة بشرية)"}},"calc_review":[{"sentence":"إذن عدد الزلازل المتوقع في أي نافذة 30 يوم عشوائية = 2.7 × 0.082 ≈ 0.22 زلزال","numbers":["30","2.7","0.082","0.22"],"units":["يوم"],"sign":"≈","ops":["×"]},{"sentence":"واحتمال إن نافذة 30 يوم تحتوي على زلزال واحد على الأقل = 1 ناقص e مرفوعة لأس (−0.22)، وده يساوي تقريبًا 20%","numbers":["30","1","0.22","20"],"units":["%","يوم"],"sign":"=","ops":["−"]}],"checks":{"oq.1":false,"oq.2":true,"oq.3":true,"oq.4":true,"oq.5":true,"oq.5b":true,"oq.6":true,"oq.7":true,"oq.8":true,"oq.9":true,"oq.10":true,"oq.11":true,"oq.12":true},"core":["oq.1","oq.2","oq.3","oq.4","oq.5","oq.6","oq.7","oq.8","oq.9","oq.10","oq.11","oq.12"]},{"url":"https://alamaq-albihar.blogspot.com/2026/12/blog-post_854.html","type":"article","type_label":"مقال","sitemap":"include_if_pass","status":200,"type_why":"قاعدة URL لبلوجر: ^/\\d{4}/\\d{2}/[^/]+\\.html$","eligible":false,"declared_type":null,"unclassified":false,"type_source":"url_rule","type_conflict":null,"passed_oq":11,"passed_oq_any":12,"words":1429,"words_independent":1486,"count_mismatch":true,"title":"الأعماق","reasons":[{"id":"oq.8","title":"عنوان فريد على مستوى الشبكة","status":"fail","evidence":"تكرار العنوان=7"}],"warnings":[],"oq":{"oq.1":{"pass":true,"measured":true,"status":"pass","evidence":"كلمات=1429 (الحد 1200)"},"oq.2":{"pass":true,"measured":true,"status":"pass","evidence":"مؤسسات=6 ['iho.int', 'nationalgeographic.com', 'noaa.gov', 'ucsd.edu', 'wikimedia.org', 'wikipedia.org']"},"oq.3":{"pass":true,"measured":true,"status":"pass","evidence":"غير ويكيميديا=4 ['iho.int', 'nationalgeographic.com', 'noaa.gov', 'ucsd.edu']"},"oq.4":{"pass":true,"measured":true,"status":"pass","evidence":"روابط داخلية=7 · رابط الرئيسية=True"},"oq.5":{"pass":true,"measured":true,"status":"pass","evidence":"جملة × أو ÷ بناتج=True"},"oq.5b":{"pass":true,"measured":true,"status":"pass","evidence":"جملة بأي عملية بناتج=True"},"oq.6":{"pass":true,"measured":true,"status":"pass","evidence":"روابط ميتة (داخلي+خارجي)=لا"},"oq.7":{"pass":true,"measured":true,"status":"pass","evidence":"روابط داخلة=4"},"oq.8":{"pass":false,"measured":true,"status":"fail","evidence":"تكرار العنوان=7"},"oq.9":{"pass":true,"measured":true,"status":"pass","evidence":"canonical=https://alamaq-albihar.blogspot.com/2026/12/blog-post_854.html"},"oq.10":{"pass":true,"measured":true,"status":"pass","evidence":"lang=ar dir=rtl"},"oq.11":{"pass":true,"measured":true,"status":"pass","evidence":"مصادر مميزة=6 · نطاقات فوق السقف 3=صفر"},"oq.12":{"pass":true,"measured":true,"status":"pass","evidence":"شكل واحد بـalt وصفي=True · صور=3 (المعلومة والترخيص مراجعة بشرية)"}},"calc_review":[{"sentence":"وحساب صغير يوضح الفرق بين الرقمين: «1 من كل 15 لتر» يعني 1 ÷ 15 = 6.7% من مية العالم، بينما الجدول بيقول 5.5% للمية جنوب خط 60 درجة، والفرق بيرجع لطري","numbers":["1","15","1","15","6.7","5.5","60"],"units":["%","درجة","لتر"],"sign":"=","ops":["÷"]}],"checks":{"oq.1":true,"oq.2":true,"oq.3":true,"oq.4":true,"oq.5":true,"oq.5b":true,"oq.6":true,"oq.7":true,"oq.8":false,"oq.9":true,"oq.10":true,"oq.11":true,"oq.12":true},"core":["oq.1","oq.2","oq.3","oq.4","oq.5","oq.6","oq.7","oq.8","oq.9","oq.10","oq.11","oq.12"]},{"url":"https://alamaq-albihar.blogspot.com/2026/12/blog-post_333.html","type":"article","type_label":"مقال","sitemap":"include_if_pass","status":200,"type_why":"قاعدة URL لبلوجر: ^/\\d{4}/\\d{2}/[^/]+\\.html$","eligible":false,"declared_type":null,"unclassified":false,"type_source":"url_rule","type_conflict":null,"passed_oq":11,"passed_oq_any":12,"words":1203,"words_independent":1275,"count_mismatch":true,"title":"الأعماق","reasons":[{"id":"oq.8","title":"عنوان فريد على مستوى الشبكة","status":"fail","evidence":"تكرار العنوان=7"}],"warnings":[],"oq":{"oq.1":{"pass":true,"measured":true,"status":"pass","evidence":"كلمات=1203 (الحد 1200)"},"oq.2":{"pass":true,"measured":true,"status":"pass","evidence":"مؤسسات=5 ['fivedeeps.com', 'noaa.gov', 'sea.museum', 'tritonsubs.com', 'wikipedia.org']"},"oq.3":{"pass":true,"measured":true,"status":"pass","evidence":"غير ويكيميديا=4 ['fivedeeps.com', 'noaa.gov', 'sea.museum', 'tritonsubs.com']"},"oq.4":{"pass":true,"measured":true,"status":"pass","evidence":"روابط داخلية=7 · رابط الرئيسية=True"},"oq.5":{"pass":true,"measured":true,"status":"pass","evidence":"جملة × أو ÷ بناتج=True"},"oq.5b":{"pass":true,"measured":true,"status":"pass","evidence":"جملة بأي عملية بناتج=True"},"oq.6":{"pass":true,"measured":true,"status":"pass","evidence":"روابط ميتة (داخلي+خارجي)=لا"},"oq.7":{"pass":true,"measured":true,"status":"pass","evidence":"روابط داخلة=2"},"oq.8":{"pass":false,"measured":true,"status":"fail","evidence":"تكرار العنوان=7"},"oq.9":{"pass":true,"measured":true,"status":"pass","evidence":"canonical=https://alamaq-albihar.blogspot.com/2026/12/blog-post_333.html"},"oq.10":{"pass":true,"measured":true,"status":"pass","evidence":"lang=ar dir=rtl"},"oq.11":{"pass":true,"measured":true,"status":"pass","evidence":"مصادر مميزة=5 · نطاقات فوق السقف 3=صفر"},"oq.12":{"pass":true,"measured":true,"status":"pass","evidence":"شكل واحد بـalt وصفي=True · صور=4 (المعلومة والترخيص مراجعة بشرية)"}},"calc_review":[{"sentence":"وبالحساب: 10,928 ÷ 10.06 = 1,086 جو، و1,122 × 150 = 168,300 كيلوجرام، يعني 168 طن على راحة اليد","numbers":["10,928","10.06","1,086","1,122","150","168,300","168"],"units":["جرام","طن","كيلوجرام"],"sign":"=","ops":["×","÷"]}],"checks":{"oq.1":true,"oq.2":true,"oq.3":true,"oq.4":true,"oq.5":true,"oq.5b":true,"oq.6":true,"oq.7":true,"oq.8":false,"oq.9":true,"oq.10":true,"oq.11":true,"oq.12":true},"core":["oq.1","oq.2","oq.3","oq.4","oq.5","oq.6","oq.7","oq.8","oq.9","oq.10","oq.11","oq.12"]},{"url":"https://alamaq-albihar.blogspot.com/2026/12/blog-post_10.html","type":"article","type_label":"مقال","sitemap":"include_if_pass","status":200,"type_why":"قاعدة URL لبلوجر: ^/\\d{4}/\\d{2}/[^/]+\\.html$","eligible":false,"declared_type":null,"unclassified":false,"type_source":"url_rule","type_conflict":null,"passed_oq":11,"passed_oq_any":12,"words":1220,"words_independent":1273,"count_mismatch":true,"title":"الأعماق","reasons":[{"id":"oq.8","title":"عنوان فريد على مستوى الشبكة","status":"fail","evidence":"تكرار العنوان=7"}],"warnings":[],"oq":{"oq.1":{"pass":true,"measured":true,"status":"pass","evidence":"كلمات=1220 (الحد 1200)"},"oq.2":{"pass":true,"measured":true,"status":"pass","evidence":"مؤسسات=5 ['australian.museum', 'nationalgeographic.com', 'oceana.org', 'ufl.edu', 'wikipedia.org']"},"oq.3":{"pass":true,"measured":true,"status":"pass","evidence":"غير ويكيميديا=4 ['australian.museum', 'nationalgeographic.com', 'oceana.org', 'ufl.edu']"},"oq.4":{"pass":true,"measured":true,"status":"pass","evidence":"روابط داخلية=7 · رابط الرئيسية=True"},"oq.5":{"pass":true,"measured":true,"status":"pass","evidence":"جملة × أو ÷ بناتج=True"},"oq.5b":{"pass":true,"measured":true,"status":"pass","evidence":"جملة بأي عملية بناتج=True"},"oq.6":{"pass":true,"measured":true,"status":"pass","evidence":"روابط ميتة (داخلي+خارجي)=لا"},"oq.7":{"pass":true,"measured":true,"status":"pass","evidence":"روابط داخلة=3"},"oq.8":{"pass":false,"measured":true,"status":"fail","evidence":"تكرار العنوان=7"},"oq.9":{"pass":true,"measured":true,"status":"pass","evidence":"canonical=https://alamaq-albihar.blogspot.com/2026/12/blog-post_10.html"},"oq.10":{"pass":true,"measured":true,"status":"pass","evidence":"lang=ar dir=rtl"},"oq.11":{"pass":true,"measured":true,"status":"pass","evidence":"مصادر مميزة=5 · نطاقات فوق السقف 3=صفر"},"oq.12":{"pass":true,"measured":true,"status":"pass","evidence":"شكل واحد بـalt وصفي=True · صور=4 (المعلومة والترخيص مراجعة بشرية)"}},"calc_review":[{"sentence":"وبالقسمة: 272 ÷ 8 = 34 كيلوجرام لكل متر، و70 ÷ 1.7 = 41.2 كيلوجرام لكل متر للإنسان","numbers":["272","8","34","70","1.7","41.2"],"units":["جرام","كيلوجرام"],"sign":"=","ops":["÷"]}],"checks":{"oq.1":true,"oq.2":true,"oq.3":true,"oq.4":true,"oq.5":true,"oq.5b":true,"oq.6":true,"oq.7":true,"oq.8":false,"oq.9":true,"oq.10":true,"oq.11":true,"oq.12":true},"core":["oq.1","oq.2","oq.3","oq.4","oq.5","oq.6","oq.7","oq.8","oq.9","oq.10","oq.11","oq.12"]},{"url":"https://alamaq-albihar.blogspot.com/2026/12/blog-post.html","type":"article","type_label":"مقال","sitemap":"include_if_pass","status":200,"type_why":"قاعدة URL لبلوجر: ^/\\d{4}/\\d{2}/[^/]+\\.html$","eligible":true,"declared_type":null,"unclassified":false,"type_source":"url_rule","type_conflict":null,"passed_oq":12,"passed_oq_any":13,"words":1312,"words_independent":1362,"count_mismatch":true,"title":"الحوت القطبي: رأس يكسر الجليد، وعمر يتجاوز المئتين","reasons":[],"warnings":[],"oq":{"oq.1":{"pass":true,"measured":true,"status":"pass","evidence":"كلمات=1312 (الحد 1200)"},"oq.2":{"pass":true,"measured":true,"status":"pass","evidence":"مؤسسات=6 ['ac.uk', 'alaska.gov', 'noaa.gov', 'wikimedia.org', 'wikipedia.org', 'wwf.ca']"},"oq.3":{"pass":true,"measured":true,"status":"pass","evidence":"غير ويكيميديا=4 ['ac.uk', 'alaska.gov', 'noaa.gov', 'wwf.ca']"},"oq.4":{"pass":true,"measured":true,"status":"pass","evidence":"روابط داخلية=7 · رابط الرئيسية=True"},"oq.5":{"pass":true,"measured":true,"status":"pass","evidence":"جملة × أو ÷ بناتج=True"},"oq.5b":{"pass":true,"measured":true,"status":"pass","evidence":"جملة بأي عملية بناتج=True"},"oq.6":{"pass":true,"measured":true,"status":"pass","evidence":"روابط ميتة (داخلي+خارجي)=لا"},"oq.7":{"pass":true,"measured":true,"status":"pass","evidence":"روابط داخلة=1"},"oq.8":{"pass":true,"measured":true,"status":"pass","evidence":"تكرار العنوان=1"},"oq.9":{"pass":true,"measured":true,"status":"pass","evidence":"canonical=https://alamaq-albihar.blogspot.com/2026/12/blog-post.html"},"oq.10":{"pass":true,"measured":true,"status":"pass","evidence":"lang=ar dir=rtl"},"oq.11":{"pass":true,"measured":true,"status":"pass","evidence":"مصادر مميزة=6 · نطاقات فوق السقف 3=صفر"},"oq.12":{"pass":true,"measured":true,"status":"pass","evidence":"شكل واحد بـalt وصفي=True · صور=4 (المعلومة والترخيص مراجعة بشرية)"}},"calc_review":[{"sentence":"وبالضرب: 15,229 × 100 = 1,522,900 طن في السنة، والرقم ده هو اللي بيتقرب لـ1.5 مليون","numbers":["15,229","100","1,522,900","1.5"],"units":["سنة","طن","مل","مليون"],"sign":"=","ops":["×"]}],"checks":{"oq.1":true,"oq.2":true,"oq.3":true,"oq.4":true,"oq.5":true,"oq.5b":true,"oq.6":true,"oq.7":true,"oq.8":true,"oq.9":true,"oq.10":true,"oq.11":true,"oq.12":true},"core":["oq.1","oq.2","oq.3","oq.4","oq.5","oq.6","oq.7","oq.8","oq.9","oq.10","oq.11","oq.12"]}],"fingerprint":"f66d5deb2df13ea3:16","spec_hash":"eb2ba4faa92ef7aa"}
+{
+ "url": "https://alamaq-albihar.blogspot.com",
+ "platform": "blogger",
+ "checked_at": "2026-12-15T03:45:52+0000",
+ "checker_version": "1.10.7",
+ "pages_checked": 16,
+ "pages_discovered": 17,
+ "crawl": {
+  "found": 12,
+  "cut": false,
+  "seconds": 28.9,
+  "budget_s": 90,
+  "depth": 3
+ },
+ "google": {
+  "pass": 38,
+  "fail": 12,
+  "not_measured": 5,
+  "na": 1,
+  "pct": 76.0,
+  "band": {
+   "min": 60,
+   "key": "needs_fixes",
+   "label": "محتاج إصلاحات"
+  },
+  "blockers": []
+ },
+ "overqualified": {
+  "pages": 16,
+  "scope": "مقالات بس (type=article)",
+  "pages_all12": 11,
+  "pct": 68.8,
+  "pages_all12_confirmed": 11,
+  "pages_all12_any_operator": 11,
+  "pct_any_operator": 68.8,
+  "note": "all12 = صفر بنود فاشلة بين البنود المقيسة؛ confirmed = ومفيش بند غير مقيس كمان."
+ },
+ "gate": {
+  "merged_number": "مفيش رقم مدمج بالقصد: النتيجة مفصولة بالنوع في by_type",
+  "articles": {
+   "pages": 16,
+   "eligible": 11,
+   "pct": 68.8
+  },
+  "index_pages": {
+   "pages": 0,
+   "eligible": 0,
+   "pct": null
+  },
+  "service_pages": 0,
+  "by_type": {
+   "article": {
+    "pages": 16,
+    "pass": 11,
+    "fail": 5,
+    "not_measured": 0,
+    "unclassified": 0,
+    "type_conflicts": 0,
+    "note": "pass + fail + not_measured = الصفحات المقيسة؛ not_measured مش pass: الرقم ناقص لحد المراجعة."
+   }
+  },
+  "blocked_pages": 0,
+  "not_yet_article": {
+   "count": 11,
+   "why": [
+    {
+     "url": "https://alamaq-albihar.blogspot.com/2026/12/blog-post_869.html",
+     "reasons": [
+      "oq.12"
+     ]
+    },
+    {
+     "url": "https://alamaq-albihar.blogspot.com/2026/12/blog-post_11.html",
+     "reasons": [
+      "oq.8"
+     ]
+    },
+    {
+     "url": "https://alamaq-albihar.blogspot.com/2026/12/blog-post_09.html",
+     "reasons": [
+      "oq.8"
+     ]
+    },
+    {
+     "url": "https://alamaq-albihar.blogspot.com/2026/12/blog-post_469.html",
+     "reasons": [
+      "oq.12"
+     ]
+    },
+    {
+     "url": "https://alamaq-albihar.blogspot.com/2026/12/blog-post_121.html",
+     "reasons": [
+      "oq.12"
+     ]
+    },
+    {
+     "url": "https://alamaq-albihar.blogspot.com/2026/12/10925.html",
+     "reasons": [
+      "oq.1",
+      "oq.8"
+     ]
+    },
+    {
+     "url": "https://alamaq-albihar.blogspot.com/2026/12/13.html",
+     "reasons": [
+      "oq.8"
+     ]
+    },
+    {
+     "url": "https://alamaq-albihar.blogspot.com/2026/12/blog-post_12.html",
+     "reasons": [
+      "oq.1"
+     ]
+    },
+    {
+     "url": "https://alamaq-albihar.blogspot.com/2026/12/blog-post_854.html",
+     "reasons": [
+      "oq.8"
+     ]
+    },
+    {
+     "url": "https://alamaq-albihar.blogspot.com/2026/12/blog-post_333.html",
+     "reasons": [
+      "oq.8"
+     ]
+    },
+    {
+     "url": "https://alamaq-albihar.blogspot.com/2026/12/blog-post_10.html",
+     "reasons": [
+      "oq.8"
+     ]
+    }
+   ]
+  },
+  "criteria": [
+   "oq.1",
+   "oq.2",
+   "oq.3",
+   "oq.4",
+   "oq.5b",
+   "oq.6",
+   "oq.7",
+   "oq.8",
+   "oq.9",
+   "oq.10",
+   "oq.11",
+   "oq.12"
+  ],
+  "site_blocker_fails": [],
+  "warnings_note": "أي بند غير مقيس بيظهر كتحذير ومش بيأهل الصفحة تلقائيًا — الأهلية بتتحسب على المقيس بس، والباقي بيظهر في الشاشة."
+ },
+ "items": [
+  {
+   "id": "1.1",
+   "stage": 1,
+   "title": "الموقع يعمل دون أخطاء",
+   "status": "pass",
+   "evidence": "الرئيسية 200 · الصفحات [200, 200, 200, 200, 200, 200, 200, 200, 200, 200, 200, 200, 200, 200, 200, 200]",
+   "blocker": true,
+   "fix": "Blogger: الإعدادات ← الأساسي، وتأكد إن المدونة مش محذوفة ولا معلّقة، وافتح كل صفحة من قائمة الصفحات."
+  },
+  {
+   "id": "1.2",
+   "stage": 1,
+   "title": "HTTPS وشهادة SSL سليمة",
+   "status": "pass",
+   "evidence": "https status=200 error=none",
+   "blocker": true,
+   "fix": "Blogger: الإعدادات ← HTTPS ← متاح: مفعّل."
+  },
+  {
+   "id": "1.3",
+   "stage": 1,
+   "title": "إصدار أساسي موحد للدومين",
+   "status": "pass",
+   "evidence": "www.alamaq-albihar.blogspot.com status=0 final=https://www.alamaq-albihar.blogspot.com/",
+   "blocker": false,
+   "fix": "Blogger: عنوان المدونة في الإعدادات هو المصدر الوحيد؛ شيل أي دومين مخصص مكرر."
+  },
+  {
+   "id": "1.4",
+   "stage": 1,
+   "title": "روابط HTTP تحول إلى HTTPS",
+   "status": "not measured",
+   "evidence": "http -> 429 https://www.google.com/sorry/index?continue=https://alamaq-albihar.blogspot.com/&q=EgQUQAiZGPftgtkGIi0gtyJAX6gSvqiyytQNClPOds22mEK-KINATtrXwwExXxdSFkNDwZ37lC5x1dkyAnJSWgFDYNnoheeE1vG8vQE",
+   "blocker": true,
+   "fix": "Blogger: الإعدادات ← HTTPS ← إعادة التوجيه: مفعّل."
+  },
+  {
+   "id": "1.5",
+   "stage": 1,
+   "title": "لا توجد حلقات تحويل",
+   "status": "pass",
+   "evidence": "سلسلة التحويل: [0]",
+   "blocker": false,
+   "fix": "Blogger: شيل الدومين المخصص المكرر أو إعداد HTTPS المتعارض."
+  },
+  {
+   "id": "1.6",
+   "stage": 1,
+   "title": "السيرفر مستقر بلا أخطاء 5xx",
+   "status": "pass",
+   "evidence": "5xx=0 من 17 طلب",
+   "blocker": false,
+   "fix": "Blogger: أخطاء 5xx من المنصة نفسها؛ أعد الفحص بعد ساعة وسجّل النتيجة."
+  },
+  {
+   "id": "1.7",
+   "stage": 1,
+   "title": "الصفحات المهمة تعيد 200",
+   "status": "pass",
+   "evidence": "الرئيسية 200 · الصفحات [200, 200, 200, 200, 200, 200, 200, 200, 200, 200, 200, 200, 200, 200, 200, 200] · sitemap ok",
+   "blocker": true,
+   "fix": "Blogger: تأكد إن كل مقال منشور (مش مسودة) وإن sitemap.xml بيرجع 200."
+  },
+  {
+   "id": "1.8",
+   "stage": 1,
+   "title": "لا صفحات أساسية تتطلب تسجيل دخول",
+   "status": "pass",
+   "evidence": "401/403=[]",
+   "blocker": true,
+   "fix": "Blogger: الإعدادات ← الخصوصية ← «مرئي لمحركات البحث»: مفعّل، والمدونة مش خاصة."
+  },
+  {
+   "id": "2.1",
+   "stage": 2,
+   "title": "robots.txt موجود أو إعداداته صحيحة",
+   "status": "pass",
+   "evidence": "robots.txt 200 · 161 بايت",
+   "blocker": false,
+   "fix": "Blogger: robots.txt بيتولد تلقائيًا؛ إعدادات ← برامج الزحف: متحطش robots مخصص بيمنع."
+  },
+  {
+   "id": "2.2",
+   "stage": 2,
+   "title": "Robots.txt لا يمنع الصفحات المهمة",
+   "status": "pass",
+   "evidence": "Disallow=['Disallow: /search']",
+   "blocker": true,
+   "fix": "Blogger: إعدادات ← برامج الزحف والفهرسة ← robots.txt مخصص: شيل أي Disallow: /."
+  },
+  {
+   "id": "2.3",
+   "stage": 2,
+   "title": "لا يوجد Meta Noindex غير مقصود",
+   "status": "pass",
+   "evidence": "noindex على 0 صفحة مش مؤهلة من الأصل (مسموح) — مفيش صفحة مؤهلة عليها noindex",
+   "blocker": true,
+   "fix": "Blogger: إعدادات ← برامج الزحف ← رؤوس robots مخصصة: شيل noindex، وتأكد إن المدونة مش خاصة."
+  },
+  {
+   "id": "2.4",
+   "stage": 2,
+   "title": "لا يوجد X-Robots-Tag مانع",
+   "status": "pass",
+   "evidence": "X-Robots-Tag noindex=0",
+   "blocker": true,
+   "fix": "Blogger: مش بيتحكم فيه من المدونة؛ لو ظهر فاتصل بالدعم أو غيّر الدومين المخصص."
+  },
+  {
+   "id": "2.5",
+   "stage": 2,
+   "title": "Googlebot يصل إلى المحتوى الأساسي",
+   "status": "pass",
+   "evidence": "Googlebot status=200 bytes=145469 من 145469",
+   "blocker": true,
+   "fix": "Blogger: شيل أي حجب جغرافي أو تحقق قبل المحتوى، وتأكد إن التعليقات مش بتخفي النص."
+  },
+  {
+   "id": "2.6",
+   "stage": 2,
+   "title": "المحتوى الأساسي يظهر لمحرك البحث",
+   "status": "pass",
+   "evidence": "كلمات HTML الخام=17979 (لو الصفحة SPA يبقى محتاج تنفيذ JS)",
+   "blocker": true,
+   "fix": "Blogger: المحتوى في HTML أصلًا؛ لو الصفحة بتعتمد على جافاسكربت خارجي انقل النص للقالب."
+  },
+  {
+   "id": "2.7",
+   "stage": 2,
+   "title": "لا توجد أخطاء Canonical",
+   "status": "pass",
+   "evidence": "ناقص=لا · هوست مختلف=لا",
+   "blocker": true,
+   "fix": "Blogger: canonical بيتولد تلقائي؛ متحطش canonical يدوي على دومين تاني في القالب."
+  },
+  {
+   "id": "2.8",
+   "stage": 2,
+   "title": "كل صفحة أساسية تستخدم Canonical صحيح",
+   "status": "pass",
+   "evidence": "canonical مختلف: لا شيء",
+   "blocker": true,
+   "fix": "Blogger: لو canonical بيشاور على نسخة www والرابط بدونها، ظبط إعداد الدومين."
+  },
+  {
+   "id": "2.9",
+   "stage": 2,
+   "title": "لا صفحات مهمة محجوبة بإعدادات المنصة",
+   "status": "pass",
+   "evidence": "تركيب 2.3+2.4+robots+sitemap",
+   "blocker": true,
+   "fix": "Blogger: راجع الخصوصية وبرامج الزحف مع بعض؛ أي تعارض بينهم بيسد الفهرسة."
+  },
+  {
+   "id": "3.1",
+   "stage": 3,
+   "title": "يوجد Sitemap صحيح",
+   "status": "pass",
+   "evidence": "ملفات [200] · روابط 16",
+   "blocker": false,
+   "fix": "Blogger: sitemap.xml بيتولد تلقائي؛ اتأكد إنه بيرجع 200 وفيه المقالات."
+  },
+  {
+   "id": "3.2",
+   "stage": 3,
+   "title": "Sitemap يحتوي على الصفحات الأساسية فقط",
+   "status": "pass",
+   "evidence": "روابط غير محتوى=لا · مكرر=0",
+   "blocker": false,
+   "fix": "Blogger: استخدم /sitemap.xml الأساسي، وشيل خرائط الصفحات اليدوية الزايدة."
+  },
+  {
+   "id": "3.3",
+   "stage": 3,
+   "title": "الصفحات المهمة مرتبطة بروابط داخلية",
+   "status": "pass",
+   "evidence": "روابط داخلية لكل صفحة=[7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7]",
+   "blocker": false,
+   "fix": "Blogger: ضيف في كل مقال 3-5 روابط لمقالات تانية في نفس المدونة + رابط الرئيسية."
+  },
+  {
+   "id": "3.4",
+   "stage": 3,
+   "title": "لا توجد صفحات يتيمة مهمة",
+   "status": "pass",
+   "evidence": "10/10 من أحدث روابط الخريطة ليها رابط داخلي",
+   "blocker": false,
+   "fix": "Blogger: الصفحات الثابتة بتحتاج لينك في القائمة أو الفوتر."
+  },
+  {
+   "id": "3.5",
+   "stage": 3,
+   "title": "لا توجد روابط داخلية مكسورة",
+   "status": "pass",
+   "evidence": "فحص 17 داخلي + 40 خارجي · ميت=صفر · غير متحقق(حجب/رفض بوت)=3 · نطاقات بترفض البوتات=لا",
+   "blocker": false,
+   "fix": "Blogger: شيل الروابط المكسورة أو صحّح مسارها."
+  },
+  {
+   "id": "3.6",
+   "stage": 3,
+   "title": "لا توجد سلاسل تحويلات طويلة",
+   "status": "pass",
+   "evidence": "عدد القفزات=0",
+   "blocker": false,
+   "fix": "Blogger: اختار إعداد دومين واحد وHTTPS واحد بس."
+  },
+  {
+   "id": "3.7",
+   "stage": 3,
+   "title": "روابط URL واضحة وثابتة",
+   "status": "fail",
+   "evidence": "روابط مولّدة/باراميتر=['https://alamaq-albihar.blogspot.com/2026/12/blog-post_966.html', 'https://alamaq-albihar.blogspot.com/2026/12/blog-post_943.html', 'https://alamaq-albihar.blogspot.com/2026/12/blog-post_396.html']",
+   "blocker": false,
+   "fix": "Blogger: إعدادات المقال ← رابط مخصص: كلمة مفتاحية بدل الرقم."
+  },
+  {
+   "id": "3.8",
+   "stage": 3,
+   "title": "صفحات الفلاتر والبحث لا تنشئ تكرارًا",
+   "status": "pass",
+   "evidence": "/search محجوب=True",
+   "blocker": false,
+   "fix": "Blogger: robots الافتراضي بيحجب /search؛ متشيلهوش."
+  },
+  {
+   "id": "3.9",
+   "stage": 3,
+   "title": "التصنيفات والأقسام منظمة",
+   "status": "fail",
+   "evidence": "مفيش تصنيفات مربوطة من المقالات",
+   "blocker": false,
+   "fix": "Blogger: استخدم Labels وحط ليها روابط ظاهرة."
+  },
+  {
+   "id": "3.10",
+   "stage": 3,
+   "title": "توجد صفحة 404 مناسبة",
+   "status": "pass",
+   "evidence": "404 status=404 · صفحة بهوية الموقع=True",
+   "blocker": false,
+   "fix": "Blogger: الإعدادات ← الأخطاء والتحويلات ← صفحة 404 مخصصة."
+  },
+  {
+   "id": "4.1",
+   "stage": 4,
+   "title": "كل صفحة لها Title فريد",
+   "status": "fail",
+   "evidence": "10 عنوان مميز من 17",
+   "blocker": false,
+   "fix": "Blogger: عدّل عنوان كل مقال؛ متسيبش عنوان القالب الافتراضي."
+  },
+  {
+   "id": "4.2",
+   "stage": 4,
+   "title": "كل صفحة مهمة لها Meta Description مناسب",
+   "status": "fail",
+   "evidence": "وصف ناقص/قصير على: ['https://alamaq-albihar.blogspot.com/']",
+   "blocker": false,
+   "fix": "Blogger: الإعدادات ← ميتا الوسوم ← تفعيل وصف البحث، ووصف لكل مقال."
+  },
+  {
+   "id": "4.3",
+   "stage": 4,
+   "title": "يوجد H1 واضح",
+   "status": "pass",
+   "evidence": "صفحات مش فيها H1 واحد: لا شيء",
+   "blocker": false,
+   "fix": "Blogger: عنوان المقال H1، ومتشيلهوش من القالب."
+  },
+  {
+   "id": "4.4",
+   "stage": 4,
+   "title": "العناوين H2 وH3 منظمة",
+   "status": "fail",
+   "evidence": "H2/H3 لكل صفحة=[(10, 5), (9, 6), (11, 6), (8, 6), (0, 15), (10, 6), (11, 6), (12, 6), (12, 6), (9, 6), (11, 6), (9, 6), (9, 6), (9, 6), (10, 6), (0, 16)]",
+   "blocker": false,
+   "fix": "Blogger: استخدم H2 للأقسام وH3 للتفريعات."
+  },
+  {
+   "id": "4.5",
+   "stage": 4,
+   "title": "المحتوى أصلي ويقدم قيمة",
+   "status": "pass",
+   "evidence": "كلمات=[1491, 1450, 1449, 1427, 1331, 1454, 1398, 1423, 1198, 1266, 1386, 1195, 1429, 1203, 1220, 1312] · نصوص مكررة=0",
+   "blocker": false,
+   "fix": "Blogger: أعد كتابة أو استكمل المقال؛ مفيش لصق من مصدر."
+  },
+  {
+   "id": "4.6",
+   "stage": 4,
+   "title": "المحتوى يجيب عن نية البحث",
+   "status": "not measured",
+   "evidence": "نية البحث تحتاج مراجعة تحريرية؛ القياس الآلي مش دليل",
+   "blocker": false,
+   "fix": "Blogger: راجع المقال بعين السائل: إجابة مباشرة في أول فقرة."
+  },
+  {
+   "id": "4.7",
+   "stage": 4,
+   "title": "لا توجد صفحات فارغة",
+   "status": "pass",
+   "evidence": "صفحات تحت 300 كلمة=لا شيء",
+   "blocker": false,
+   "fix": "Blogger: احذف الصفحات الفارغة أو ادمجها."
+  },
+  {
+   "id": "4.8",
+   "stage": 4,
+   "title": "لا توجد مقالات منسوخة",
+   "status": "pass",
+   "evidence": "نصوص متطابقة بين الصفحات=0",
+   "blocker": false,
+   "fix": "Blogger: اكتب محتوى مختلف لكل مقال، حتى لو نفس الموضوع."
+  },
+  {
+   "id": "4.9",
+   "stage": 4,
+   "title": "الصور محسنة ولها Alt وصفي",
+   "status": "fail",
+   "evidence": "صور بـalt وصفي=13/58",
+   "blocker": false,
+   "fix": "Blogger: في محرر المقال، اضغط الصورة ← خصائص ← نص بديل وصفي."
+  },
+  {
+   "id": "4.10",
+   "stage": 4,
+   "title": "توجد روابط داخلية ذات صلة",
+   "status": "pass",
+   "evidence": "روابط داخلية لكل مقال=[7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7]",
+   "blocker": false,
+   "fix": "Blogger: ضيف 3 روابط لمقالات مرتبطة في نفس الموضوع."
+  },
+  {
+   "id": "4.11",
+   "stage": 4,
+   "title": "معلومات الكاتب أو الجهة الناشرة",
+   "status": "pass",
+   "evidence": "اسم كاتب/جهة ناشرة في schema أو رابط عن الموقع",
+   "blocker": false,
+   "fix": "Blogger: أضف صفحة «من نحن» واربطها، واسم الكاتب في المقال."
+  },
+  {
+   "id": "4.12",
+   "stage": 4,
+   "title": "مصادر موثوقة للموضوعات",
+   "status": "pass",
+   "evidence": "روابط خارجية لكل مقال=[21, 13, 20, 13, 11, 17, 7, 8, 5, 5, 22, 15, 6, 5, 5, 16]",
+   "blocker": false,
+   "fix": "Blogger: ضيف مصدر واحد على الأقل لكل مقال، ورابط لصفحة المصدر."
+  },
+  {
+   "id": "5.1",
+   "stage": 5,
+   "title": "الموقع متوافق مع الهواتف",
+   "status": "pass",
+   "evidence": "viewport='width=device-width, initial-scale=1'",
+   "blocker": false,
+   "fix": "Blogger: القالب لازم يكون فيه وسم viewport؛ اختار قالب متجاوب."
+  },
+  {
+   "id": "5.2",
+   "stage": 5,
+   "title": "المحتوى الأساسي متاح على نسخة الهاتف",
+   "status": "pass",
+   "evidence": "موبايل status=200 كلمات=21955 مقابل 188",
+   "blocker": false,
+   "fix": "Blogger: شيل أي بلوك «مش متاح على الموبايل» أو عناصر مخفية بالكامل."
+  },
+  {
+   "id": "5.3",
+   "stage": 5,
+   "title": "الصفحات سهلة الاستخدام والتنقل",
+   "status": "fail",
+   "evidence": "روابط تنقل=0 · روابط داخلية=5",
+   "blocker": false,
+   "fix": "Blogger: فعّل قائمة تنقل أو صفحات في الهيدر."
+  },
+  {
+   "id": "5.4",
+   "stage": 5,
+   "title": "الصور مضغوطة",
+   "status": "pass",
+   "evidence": "أحجام=[52, 242, 53, 56, 57] كيلوبايت · أكبر من 250=0",
+   "blocker": false,
+   "fix": "Blogger: اضغط الصورة قبل الرفع (WebP أو JPEG بجودة 80)."
+  },
+  {
+   "id": "5.5",
+   "stage": 5,
+   "title": "لا توجد ملفات تعطل تحميل المحتوى",
+   "status": "pass",
+   "evidence": "سكربتات رأس=0 · ستايلات=1",
+   "blocker": false,
+   "fix": "Blogger: شيل الأدوات الزايدة من القالب، وخلي السكربتات defer."
+  },
+  {
+   "id": "5.6",
+   "stage": 5,
+   "title": "LCP لا يتجاوز 2.5 ثانية",
+   "status": "not measured",
+   "evidence": "PageSpeed Insights مش متاح في التشغيل ده — القياس محتاج مصدر بيانات حقيقي",
+   "blocker": false,
+   "fix": "Blogger: اضغط صورة الغلاف وامنع تحميل الخطوط الزايدة."
+  },
+  {
+   "id": "5.7",
+   "stage": 5,
+   "title": "INP لا يتجاوز 200 مللي ثانية",
+   "status": "not measured",
+   "evidence": "PageSpeed Insights مش متاح في التشغيل ده — القياس محتاج مصدر بيانات حقيقي",
+   "blocker": false,
+   "fix": "Blogger: قلل سكربتات الإعلانات في أول التحميل."
+  },
+  {
+   "id": "5.8",
+   "stage": 5,
+   "title": "CLS لا يتجاوز 0.1",
+   "status": "not measured",
+   "evidence": "PageSpeed Insights مش متاح في التشغيل ده — القياس محتاج مصدر بيانات حقيقي",
+   "blocker": false,
+   "fix": "Blogger: حدد أبعاد الصور والمساحات الثابتة للإعلانات."
+  },
+  {
+   "id": "5.9",
+   "stage": 5,
+   "title": "لا توجد إعلانات أو نوافذ تحجب المحتوى",
+   "status": "fail",
+   "evidence": "سكربتات إعلانات متداخلة=['monetag', 'interstitial']",
+   "blocker": false,
+   "fix": "Blogger: شيل صيغ الإعلانات التداخلية (vignette / anchor / popunder) من AdSense."
+  },
+  {
+   "id": "6.1",
+   "stage": 6,
+   "title": "صفحة من نحن موجودة عند الحاجة",
+   "status": "fail",
+   "evidence": "صفحة عن الموقع: مش موجودة (لا بالرابط ولا بالعنوان)",
+   "blocker": false,
+   "fix": "Blogger: أنشئ صفحة /p/about.html واربطها في القائمة."
+  },
+  {
+   "id": "6.2",
+   "stage": 6,
+   "title": "صفحة اتصل بنا أو وسيلة تواصل",
+   "status": "fail",
+   "evidence": "صفحة تواصل: مش موجودة (لا بالرابط ولا بالعنوان)",
+   "blocker": false,
+   "fix": "Blogger: أنشئ صفحة /p/contact.html."
+  },
+  {
+   "id": "6.3",
+   "stage": 6,
+   "title": "سياسة الخصوصية موجودة عند الحاجة",
+   "status": "fail",
+   "evidence": "صفحة خصوصية: مش موجودة (لا بالرابط ولا بالعنوان)",
+   "blocker": false,
+   "fix": "Blogger: أنشئ صفحة /p/privacy.html واربطها في الفوتر."
+  },
+  {
+   "id": "6.4",
+   "stage": 6,
+   "title": "الشروط وإخلاء المسؤولية",
+   "status": "fail",
+   "evidence": "صفحة شروط: مش موجودة (لا بالرابط ولا بالعنوان)",
+   "blocker": false,
+   "fix": "Blogger: أنشئ صفحة /p/terms.html."
+  },
+  {
+   "id": "6.5",
+   "stage": 6,
+   "title": "بيانات المؤسسة أو الكاتب واضحة",
+   "status": "pass",
+   "evidence": "بيانات كاتب/ناشر",
+   "blocker": false,
+   "fix": "Blogger: اسم الكاتب في المقال وصفحة من نحن."
+  },
+  {
+   "id": "6.6",
+   "stage": 6,
+   "title": "Schema مناسبة لنوع الصفحة",
+   "status": "pass",
+   "evidence": "أنواع schema=['BlogPosting', 'BreadcrumbList', 'ListItem', 'Organization', 'WebSite']",
+   "blocker": false,
+   "fix": "Blogger: ضيف JSON-LD نوعه BlogPosting في القالب."
+  },
+  {
+   "id": "6.7",
+   "stage": 6,
+   "title": "لا توجد بيانات منظمة مضللة",
+   "status": "pass",
+   "evidence": "تقييمات في schema=لا",
+   "blocker": false,
+   "fix": "Blogger: شيل أي AggregateRating مزود من قالب أو إضافة."
+  },
+  {
+   "id": "6.8",
+   "stage": 6,
+   "title": "المعلومات التجارية متسقة",
+   "status": "na",
+   "evidence": "محتوى تجاري=مفيش",
+   "blocker": false,
+   "fix": "Blogger: راجع أي سعر مكتوب في مقال وطابقه بمصدره."
+  }
+ ],
+ "pages": [
+  {
+   "url": "https://alamaq-albihar.blogspot.com/2026/12/blog-post_966.html",
+   "type": "article",
+   "type_label": "مقال",
+   "sitemap": "include_if_pass",
+   "status": 200,
+   "type_why": "قاعدة URL لبلوجر: ^/\\d{4}/\\d{2}/[^/]+\\.html$",
+   "eligible": true,
+   "declared_type": null,
+   "unclassified": false,
+   "type_source": "url_rule",
+   "type_conflict": null,
+   "passed_oq": 12,
+   "passed_oq_any": 13,
+   "words": 1491,
+   "words_independent": 1538,
+   "count_mismatch": true,
+   "title": "ليه البحر أزرق؟ اللون مش في المية، هو في الضوء اللي بيدخلها",
+   "reasons": [],
+   "warnings": [],
+   "oq": {
+    "oq.1": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "كلمات=1491 (الحد 1200)"
+    },
+    "oq.2": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "مؤسسات=6 ['nasa.gov', 'noaa.gov', 'scientificamerican.com', 'whoi.edu', 'wikimedia.org', 'wikipedia.org']"
+    },
+    "oq.3": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "غير ويكيميديا=4 ['nasa.gov', 'noaa.gov', 'scientificamerican.com', 'whoi.edu']"
+    },
+    "oq.4": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "روابط داخلية=7 · رابط الرئيسية=True"
+    },
+    "oq.5": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "جملة × أو ÷ بناتج=True"
+    },
+    "oq.5b": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "جملة بأي عملية بناتج=True"
+    },
+    "oq.6": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "روابط ميتة (داخلي+خارجي)=لا"
+    },
+    "oq.7": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "روابط داخلة=20"
+    },
+    "oq.8": {
+     "pass": true,
+     "evidence": "نفس العنوان على 1 موقع من 28 موقع متقاس"
+    },
+    "oq.9": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "canonical=https://alamaq-albihar.blogspot.com/2026/12/blog-post_966.html"
+    },
+    "oq.10": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "lang=ar dir=rtl"
+    },
+    "oq.11": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "مصادر مميزة=9 · نطاقات فوق السقف 3=صفر"
+    },
+    "oq.12": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "شكل واحد بـalt وصفي=True · صور=3 (المعلومة والترخيص مراجعة بشرية)"
+    }
+   },
+   "calc_review": [
+    {
+     "sentence": "والنسبة: 250 ÷ 700 = 0.36، يعني الأحمر أطول من الأزرق بحوالي 36% في الطول الموجي، والفرق ده هو اللي بيخل",
+     "numbers": [
+      "250",
+      "700",
+      "0.36",
+      "36"
+     ],
+     "units": [
+      "%"
+     ],
+     "sign": "=",
+     "ops": [
+      "÷"
+     ]
+    }
+   ],
+   "checks": {
+    "oq.1": true,
+    "oq.2": true,
+    "oq.3": true,
+    "oq.4": true,
+    "oq.5": true,
+    "oq.5b": true,
+    "oq.6": true,
+    "oq.7": true,
+    "oq.8": true,
+    "oq.9": true,
+    "oq.10": true,
+    "oq.11": true,
+    "oq.12": true
+   },
+   "core": [
+    "oq.1",
+    "oq.2",
+    "oq.3",
+    "oq.4",
+    "oq.5",
+    "oq.6",
+    "oq.7",
+    "oq.8",
+    "oq.9",
+    "oq.10",
+    "oq.11",
+    "oq.12"
+   ]
+  },
+  {
+   "url": "https://alamaq-albihar.blogspot.com/2026/12/blog-post_869.html",
+   "type": "article",
+   "type_label": "مقال",
+   "sitemap": "include_if_pass",
+   "status": 200,
+   "type_why": "قاعدة URL لبلوجر: ^/\\d{4}/\\d{2}/[^/]+\\.html$",
+   "eligible": false,
+   "declared_type": null,
+   "unclassified": false,
+   "type_source": "url_rule",
+   "type_conflict": null,
+   "passed_oq": 11,
+   "passed_oq_any": 12,
+   "words": 1450,
+   "words_independent": 1551,
+   "count_mismatch": true,
+   "title": "الأمواج: من أين تأتي ولماذا لا تدفع الماء إلى الأمام؟",
+   "reasons": [
+    {
+     "id": "oq.12",
+     "title": "صورة واحدة على الأقل بـalt وصفي",
+     "status": "fail",
+     "evidence": "شكل واحد بـalt وصفي=False · صور=3 (المعلومة والترخيص مراجعة بشرية)"
+    }
+   ],
+   "warnings": [],
+   "oq": {
+    "oq.1": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "كلمات=1450 (الحد 1200)"
+    },
+    "oq.2": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "مؤسسات=5 ['coastalwiki.org', 'hawaii.edu', 'noaa.gov', 'usgs.gov', 'wikipedia.org']"
+    },
+    "oq.3": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "غير ويكيميديا=4 ['coastalwiki.org', 'hawaii.edu', 'noaa.gov', 'usgs.gov']"
+    },
+    "oq.4": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "روابط داخلية=7 · رابط الرئيسية=True"
+    },
+    "oq.5": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "جملة × أو ÷ بناتج=True"
+    },
+    "oq.5b": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "جملة بأي عملية بناتج=True"
+    },
+    "oq.6": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "روابط ميتة (داخلي+خارجي)=لا"
+    },
+    "oq.7": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "روابط داخلة=3"
+    },
+    "oq.8": {
+     "pass": true,
+     "evidence": "نفس العنوان على 1 موقع من 28 موقع متقاس"
+    },
+    "oq.9": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "canonical=https://alamaq-albihar.blogspot.com/2026/12/blog-post_869.html"
+    },
+    "oq.10": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "lang=ar dir=rtl"
+    },
+    "oq.11": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "مصادر مميزة=6 · نطاقات فوق السقف 3=صفر"
+    },
+    "oq.12": {
+     "pass": false,
+     "measured": true,
+     "status": "fail",
+     "evidence": "شكل واحد بـalt وصفي=False · صور=3 (المعلومة والترخيص مراجعة بشرية)"
+    }
+   },
+   "calc_review": [
+    {
+     "sentence": "ولو حسبناها على المحيط الهادي بعمق 5000 متر: الجذر التربيعي لـ(10 × 5000) ≈ 224 متر في الثانية، يعني حوالي 806 كيلومتر في الساعة — وده الرقم اللي مقال Tsunam",
+     "numbers": [
+      "5000",
+      "10",
+      "5000",
+      "224",
+      "806"
+     ],
+     "units": [
+      "كيلومتر",
+      "متر"
+     ],
+     "sign": "≈",
+     "ops": [
+      "×"
+     ]
+    },
+    {
+     "sentence": "ولو حسبناها بالمعادلة المعروفة لطاقة الموجة (الكثافة × الجذب × مربع الارتفاع ÷ 8): 1,025 × 9.81 × 4 ÷ 8 ≈ 5,030 جول لكل متر مربع",
+     "numbers": [
+      "8",
+      "1,025",
+      "9.81",
+      "4",
+      "8",
+      "5,030"
+     ],
+     "units": [
+      "جول",
+      "متر"
+     ],
+     "sign": "≈",
+     "ops": [
+      "×",
+      "÷"
+     ]
+    }
+   ],
+   "checks": {
+    "oq.1": true,
+    "oq.2": true,
+    "oq.3": true,
+    "oq.4": true,
+    "oq.5": true,
+    "oq.5b": true,
+    "oq.6": true,
+    "oq.7": true,
+    "oq.8": true,
+    "oq.9": true,
+    "oq.10": true,
+    "oq.11": true,
+    "oq.12": false
+   },
+   "core": [
+    "oq.1",
+    "oq.2",
+    "oq.3",
+    "oq.4",
+    "oq.5",
+    "oq.6",
+    "oq.7",
+    "oq.8",
+    "oq.9",
+    "oq.10",
+    "oq.11",
+    "oq.12"
+   ]
+  },
+  {
+   "url": "https://alamaq-albihar.blogspot.com/2026/12/blog-post_282.html",
+   "type": "article",
+   "type_label": "مقال",
+   "sitemap": "include_if_pass",
+   "status": 200,
+   "type_why": "قاعدة URL لبلوجر: ^/\\d{4}/\\d{2}/[^/]+\\.html$",
+   "eligible": true,
+   "declared_type": null,
+   "unclassified": false,
+   "type_source": "url_rule",
+   "type_conflict": null,
+   "passed_oq": 12,
+   "passed_oq_any": 13,
+   "words": 1449,
+   "words_independent": 1547,
+   "count_mismatch": true,
+   "title": "المنطقة المظلمة: كيف تعيش الكائنات حيث لا يصل ضوء الشمس",
+   "reasons": [],
+   "warnings": [],
+   "oq": {
+    "oq.1": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "كلمات=1449 (الحد 1200)"
+    },
+    "oq.2": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "مؤسسات=6 ['hawaii.edu', 'mbari.org', 'noaa.gov', 'whoi.edu', 'wikimedia.org', 'wikipedia.org']"
+    },
+    "oq.3": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "غير ويكيميديا=4 ['hawaii.edu', 'mbari.org', 'noaa.gov', 'whoi.edu']"
+    },
+    "oq.4": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "روابط داخلية=7 · رابط الرئيسية=True"
+    },
+    "oq.5": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "جملة × أو ÷ بناتج=True"
+    },
+    "oq.5b": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "جملة بأي عملية بناتج=True"
+    },
+    "oq.6": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "روابط ميتة (داخلي+خارجي)=لا"
+    },
+    "oq.7": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "روابط داخلة=11"
+    },
+    "oq.8": {
+     "pass": true,
+     "evidence": "نفس العنوان على 1 موقع من 28 موقع متقاس"
+    },
+    "oq.9": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "canonical=https://alamaq-albihar.blogspot.com/2026/12/blog-post_282.html"
+    },
+    "oq.10": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "lang=ar dir=rtl"
+    },
+    "oq.11": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "مصادر مميزة=10 · نطاقات فوق السقف 3=صفر"
+    },
+    "oq.12": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "شكل واحد بـalt وصفي=True · صور=4 (المعلومة والترخيص مراجعة بشرية)"
+    }
+   },
+   "calc_review": [
+    {
+     "sentence": "وبالضرب: 0.41 × 18,000 = 7,380 طن على الجسم كله، والفرق عن الـ7,400 تقريب في الحساب",
+     "numbers": [
+      "0.41",
+      "18,000",
+      "7,380",
+      "7,400"
+     ],
+     "units": [
+      "سم",
+      "طن"
+     ],
+     "sign": "=",
+     "ops": [
+      "×"
+     ]
+    }
+   ],
+   "checks": {
+    "oq.1": true,
+    "oq.2": true,
+    "oq.3": true,
+    "oq.4": true,
+    "oq.5": true,
+    "oq.5b": true,
+    "oq.6": true,
+    "oq.7": true,
+    "oq.8": true,
+    "oq.9": true,
+    "oq.10": true,
+    "oq.11": true,
+    "oq.12": true
+   },
+   "core": [
+    "oq.1",
+    "oq.2",
+    "oq.3",
+    "oq.4",
+    "oq.5",
+    "oq.6",
+    "oq.7",
+    "oq.8",
+    "oq.9",
+    "oq.10",
+    "oq.11",
+    "oq.12"
+   ]
+  },
+  {
+   "url": "https://alamaq-albihar.blogspot.com/2026/12/blog-post_11.html",
+   "type": "article",
+   "type_label": "مقال",
+   "sitemap": "include_if_pass",
+   "status": 200,
+   "type_why": "قاعدة URL لبلوجر: ^/\\d{4}/\\d{2}/[^/]+\\.html$",
+   "eligible": true,
+   "declared_type": null,
+   "unclassified": false,
+   "type_source": "url_rule",
+   "type_conflict": null,
+   "passed_oq": 12,
+   "passed_oq_any": 13,
+   "words": 1427,
+   "words_independent": 1485,
+   "count_mismatch": true,
+   "title": "الأعماق",
+   "reasons": [],
+   "warnings": [],
+   "oq": {
+    "oq.1": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "كلمات=1427 (الحد 1200)"
+    },
+    "oq.2": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "مؤسسات=6 ['ac.uk', 'nasa.gov', 'noaa.gov', 'whoi.edu', 'wikimedia.org', 'wikipedia.org']"
+    },
+    "oq.3": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "غير ويكيميديا=4 ['ac.uk', 'nasa.gov', 'noaa.gov', 'whoi.edu']"
+    },
+    "oq.4": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "روابط داخلية=7 · رابط الرئيسية=True"
+    },
+    "oq.5": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "جملة × أو ÷ بناتج=True"
+    },
+    "oq.5b": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "جملة بأي عملية بناتج=True"
+    },
+    "oq.6": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "روابط ميتة (داخلي+خارجي)=لا"
+    },
+    "oq.7": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "روابط داخلة=10"
+    },
+    "oq.8": {
+     "pass": true,
+     "evidence": "نفس العنوان على 1 موقع من 28 موقع متقاس"
+    },
+    "oq.9": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "canonical=https://alamaq-albihar.blogspot.com/2026/12/blog-post_11.html"
+    },
+    "oq.10": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "lang=ar dir=rtl"
+    },
+    "oq.11": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "مصادر مميزة=9 · نطاقات فوق السقف 3=صفر"
+    },
+    "oq.12": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "شكل واحد بـalt وصفي=True · صور=4 (المعلومة والترخيص مراجعة بشرية)"
+    }
+   },
+   "calc_review": [
+    {
+     "sentence": "وبالقسمة: 30,000,000 ÷ 2,500 = 12,000 حوض في الثانية، وده اللي بيخلي الرقم محسوس",
+     "numbers": [
+      "30,000,000",
+      "2,500",
+      "12,000"
+     ],
+     "units": [],
+     "sign": "=",
+     "ops": [
+      "÷"
+     ]
+    }
+   ],
+   "checks": {
+    "oq.1": true,
+    "oq.2": true,
+    "oq.3": true,
+    "oq.4": true,
+    "oq.5": true,
+    "oq.5b": true,
+    "oq.6": true,
+    "oq.7": true,
+    "oq.8": true,
+    "oq.9": true,
+    "oq.10": true,
+    "oq.11": true,
+    "oq.12": true
+   },
+   "core": [
+    "oq.1",
+    "oq.2",
+    "oq.3",
+    "oq.4",
+    "oq.5",
+    "oq.6",
+    "oq.7",
+    "oq.8",
+    "oq.9",
+    "oq.10",
+    "oq.11",
+    "oq.12"
+   ]
+  },
+  {
+   "url": "https://alamaq-albihar.blogspot.com/2026/12/blog-post_09.html",
+   "type": "article",
+   "type_label": "مقال",
+   "sitemap": "include_if_pass",
+   "status": 200,
+   "type_why": "قاعدة URL لبلوجر: ^/\\d{4}/\\d{2}/[^/]+\\.html$",
+   "eligible": true,
+   "declared_type": null,
+   "unclassified": false,
+   "type_source": "url_rule",
+   "type_conflict": null,
+   "passed_oq": 12,
+   "passed_oq_any": 13,
+   "words": 1331,
+   "words_independent": 1376,
+   "count_mismatch": true,
+   "title": "الأعماق",
+   "reasons": [],
+   "warnings": [],
+   "oq": {
+    "oq.1": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "كلمات=1331 (الحد 1200)"
+    },
+    "oq.2": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "مؤسسات=5 ['hawaii.edu', 'noaa.gov', 'usgs.gov', 'whoi.edu', 'wikimedia.org']"
+    },
+    "oq.3": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "غير ويكيميديا=4 ['hawaii.edu', 'noaa.gov', 'usgs.gov', 'whoi.edu']"
+    },
+    "oq.4": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "روابط داخلية=7 · رابط الرئيسية=True"
+    },
+    "oq.5": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "جملة × أو ÷ بناتج=True"
+    },
+    "oq.5b": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "جملة بأي عملية بناتج=True"
+    },
+    "oq.6": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "روابط ميتة (داخلي+خارجي)=لا"
+    },
+    "oq.7": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "روابط داخلة=5"
+    },
+    "oq.8": {
+     "pass": true,
+     "evidence": "نفس العنوان على 1 موقع من 28 موقع متقاس"
+    },
+    "oq.9": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "canonical=https://alamaq-albihar.blogspot.com/2026/12/blog-post_09.html"
+    },
+    "oq.10": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "lang=ar dir=rtl"
+    },
+    "oq.11": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "مصادر مميزة=6 · نطاقات فوق السقف 3=صفر"
+    },
+    "oq.12": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "شكل واحد بـalt وصفي=True · صور=4 (المعلومة والترخيص مراجعة بشرية)"
+    }
+   },
+   "calc_review": [
+    {
+     "sentence": "لو حسبناها بنفسنا: الميل المكعب = 4.17 مليار متر مكعب، × 35 كجم = 146 مليون طن متري",
+     "numbers": [
+      "4.17",
+      "35",
+      "146"
+     ],
+     "units": [
+      "جم",
+      "طن",
+      "كجم",
+      "متر",
+      "مل",
+      "مليار",
+      "مليون"
+     ],
+     "sign": "=",
+     "ops": [
+      "×"
+     ]
+    }
+   ],
+   "checks": {
+    "oq.1": true,
+    "oq.2": true,
+    "oq.3": true,
+    "oq.4": true,
+    "oq.5": true,
+    "oq.5b": true,
+    "oq.6": true,
+    "oq.7": true,
+    "oq.8": true,
+    "oq.9": true,
+    "oq.10": true,
+    "oq.11": true,
+    "oq.12": true
+   },
+   "core": [
+    "oq.1",
+    "oq.2",
+    "oq.3",
+    "oq.4",
+    "oq.5",
+    "oq.6",
+    "oq.7",
+    "oq.8",
+    "oq.9",
+    "oq.10",
+    "oq.11",
+    "oq.12"
+   ]
+  },
+  {
+   "url": "https://alamaq-albihar.blogspot.com/2026/12/blog-post_943.html",
+   "type": "article",
+   "type_label": "مقال",
+   "sitemap": "include_if_pass",
+   "status": 200,
+   "type_why": "قاعدة URL لبلوجر: ^/\\d{4}/\\d{2}/[^/]+\\.html$",
+   "eligible": true,
+   "declared_type": null,
+   "unclassified": false,
+   "type_source": "url_rule",
+   "type_conflict": null,
+   "passed_oq": 12,
+   "passed_oq_any": 13,
+   "words": 1454,
+   "words_independent": 1518,
+   "count_mismatch": true,
+   "title": "البرنقيل: حيوان بيختار مكانه مرة واحدة ويقعد فيه",
+   "reasons": [],
+   "warnings": [],
+   "oq": {
+    "oq.1": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "كلمات=1454 (الحد 1200)"
+    },
+    "oq.2": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "مؤسسات=6 ['ac.uk', 'imo.org', 'mcgill.ca', 'noaa.gov', 'wikimedia.org', 'wikipedia.org']"
+    },
+    "oq.3": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "غير ويكيميديا=4 ['ac.uk', 'imo.org', 'mcgill.ca', 'noaa.gov']"
+    },
+    "oq.4": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "روابط داخلية=7 · رابط الرئيسية=True"
+    },
+    "oq.5": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "جملة × أو ÷ بناتج=True"
+    },
+    "oq.5b": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "جملة بأي عملية بناتج=True"
+    },
+    "oq.6": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "روابط ميتة (داخلي+خارجي)=لا"
+    },
+    "oq.7": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "روابط داخلة=6"
+    },
+    "oq.8": {
+     "pass": true,
+     "evidence": "نفس العنوان على 1 موقع من 28 موقع متقاس"
+    },
+    "oq.9": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "canonical=https://alamaq-albihar.blogspot.com/2026/12/blog-post_943.html"
+    },
+    "oq.10": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "lang=ar dir=rtl"
+    },
+    "oq.11": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "مصادر مميزة=8 · نطاقات فوق السقف 3=صفر"
+    },
+    "oq.12": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "شكل واحد بـalt وصفي=True · صور=4 (المعلومة والترخيص مراجعة بشرية)"
+    }
+   },
+   "calc_review": [
+    {
+     "sentence": "الحساب: 4 ساعات × مرتين في اليوم × 365 يوم = 2,920 ساعة في السنة، يعني حوالي 122 يوم كامل خارج المية — تلت حياته تقريبًا وهو",
+     "numbers": [
+      "4",
+      "365",
+      "2,920",
+      "122"
+     ],
+     "units": [
+      "ساعات",
+      "ساعة",
+      "سنة",
+      "مل",
+      "يوم"
+     ],
+     "sign": "=",
+     "ops": [
+      "×"
+     ]
+    },
+    {
+     "sentence": "ونفس الحساب على برنقيل أعلى في الحزام، بينكشف 8 ساعات في كل جزر: 8 × 2 × 365 = 5,840 ساعة، يعني حوالي 243 يوم في السنة خارج المية — تلتين حياته",
+     "numbers": [
+      "8",
+      "8",
+      "2",
+      "365",
+      "5,840",
+      "243"
+     ],
+     "units": [
+      "ساعات",
+      "ساعة",
+      "سنة",
+      "يوم"
+     ],
+     "sign": "=",
+     "ops": [
+      "×"
+     ]
+    }
+   ],
+   "checks": {
+    "oq.1": true,
+    "oq.2": true,
+    "oq.3": true,
+    "oq.4": true,
+    "oq.5": true,
+    "oq.5b": true,
+    "oq.6": true,
+    "oq.7": true,
+    "oq.8": true,
+    "oq.9": true,
+    "oq.10": true,
+    "oq.11": true,
+    "oq.12": true
+   },
+   "core": [
+    "oq.1",
+    "oq.2",
+    "oq.3",
+    "oq.4",
+    "oq.5",
+    "oq.6",
+    "oq.7",
+    "oq.8",
+    "oq.9",
+    "oq.10",
+    "oq.11",
+    "oq.12"
+   ]
+  },
+  {
+   "url": "https://alamaq-albihar.blogspot.com/2026/12/blog-post_469.html",
+   "type": "article",
+   "type_label": "مقال",
+   "sitemap": "include_if_pass",
+   "status": 200,
+   "type_why": "قاعدة URL لبلوجر: ^/\\d{4}/\\d{2}/[^/]+\\.html$",
+   "eligible": false,
+   "declared_type": null,
+   "unclassified": false,
+   "type_source": "url_rule",
+   "type_conflict": null,
+   "passed_oq": 11,
+   "passed_oq_any": 12,
+   "words": 1398,
+   "words_independent": 1474,
+   "count_mismatch": true,
+   "title": "لماذا يرتفع المد مرتين في اليوم؟",
+   "reasons": [
+    {
+     "id": "oq.12",
+     "title": "صورة واحدة على الأقل بـalt وصفي",
+     "status": "fail",
+     "evidence": "شكل واحد بـalt وصفي=False · صور=3 (المعلومة والترخيص مراجعة بشرية)"
+    }
+   ],
+   "warnings": [],
+   "oq": {
+    "oq.1": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "كلمات=1398 (الحد 1200)"
+    },
+    "oq.2": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "مؤسسات=5 ['ac.uk', 'noaa.gov', 'ntslf.org', 'rmg.co.uk', 'wikipedia.org']"
+    },
+    "oq.3": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "غير ويكيميديا=4 ['ac.uk', 'noaa.gov', 'ntslf.org', 'rmg.co.uk']"
+    },
+    "oq.4": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "روابط داخلية=7 · رابط الرئيسية=True"
+    },
+    "oq.5": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "جملة × أو ÷ بناتج=True"
+    },
+    "oq.5b": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "جملة بأي عملية بناتج=True"
+    },
+    "oq.6": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "روابط ميتة (داخلي+خارجي)=لا"
+    },
+    "oq.7": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "روابط داخلة=4"
+    },
+    "oq.8": {
+     "pass": true,
+     "evidence": "نفس العنوان على 1 موقع من 28 موقع متقاس"
+    },
+    "oq.9": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "canonical=https://alamaq-albihar.blogspot.com/2026/12/blog-post_469.html"
+    },
+    "oq.10": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "lang=ar dir=rtl"
+    },
+    "oq.11": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "مصادر مميزة=5 · نطاقات فوق السقف 3=صفر"
+    },
+    "oq.12": {
+     "pass": false,
+     "measured": true,
+     "status": "fail",
+     "evidence": "شكل واحد بـalt وصفي=False · صور=3 (المعلومة والترخيص مراجعة بشرية)"
+    }
+   },
+   "calc_review": [
+    {
+     "sentence": "وبالحساب بالدقايق: 12 ساعة و25 دقيقة = 745 دقيقة، و745 × 2 = 1,490 دقيقة، يعني 24 ساعة و50 دقيقة بالظبط",
+     "numbers": [
+      "12",
+      "25",
+      "745",
+      "745",
+      "2",
+      "1,490",
+      "24",
+      "50"
+     ],
+     "units": [
+      "دقيقة",
+      "ساعة"
+     ],
+     "sign": "=",
+     "ops": [
+      "×"
+     ]
+    },
+    {
+     "sentence": "وبنفس الأرقام اللي فوق، نقدر نحسب نسبة الاتنين: في حالة التجمع القوة تبقى 2.18 + 1 = 3.18، وفي حالة التعامد 2.18 − 1 = 1.18",
+     "numbers": [
+      "2.18",
+      "1",
+      "3.18",
+      "2.18",
+      "1",
+      "1.18"
+     ],
+     "units": [],
+     "sign": "=",
+     "ops": [
+      "+",
+      "−"
+     ]
+    }
+   ],
+   "checks": {
+    "oq.1": true,
+    "oq.2": true,
+    "oq.3": true,
+    "oq.4": true,
+    "oq.5": true,
+    "oq.5b": true,
+    "oq.6": true,
+    "oq.7": true,
+    "oq.8": true,
+    "oq.9": true,
+    "oq.10": true,
+    "oq.11": true,
+    "oq.12": false
+   },
+   "core": [
+    "oq.1",
+    "oq.2",
+    "oq.3",
+    "oq.4",
+    "oq.5",
+    "oq.6",
+    "oq.7",
+    "oq.8",
+    "oq.9",
+    "oq.10",
+    "oq.11",
+    "oq.12"
+   ]
+  },
+  {
+   "url": "https://alamaq-albihar.blogspot.com/2026/12/blog-post_121.html",
+   "type": "article",
+   "type_label": "مقال",
+   "sitemap": "include_if_pass",
+   "status": 200,
+   "type_why": "قاعدة URL لبلوجر: ^/\\d{4}/\\d{2}/[^/]+\\.html$",
+   "eligible": false,
+   "declared_type": null,
+   "unclassified": false,
+   "type_source": "url_rule",
+   "type_conflict": null,
+   "passed_oq": 11,
+   "passed_oq_any": 12,
+   "words": 1423,
+   "words_independent": 1466,
+   "count_mismatch": true,
+   "title": "الشعاب المرجانية: مدن تحت الماء بناها كائن لا يُرى",
+   "reasons": [
+    {
+     "id": "oq.12",
+     "title": "صورة واحدة على الأقل بـalt وصفي",
+     "status": "fail",
+     "evidence": "شكل واحد بـalt وصفي=False · صور=3 (المعلومة والترخيص مراجعة بشرية)"
+    }
+   ],
+   "warnings": [],
+   "oq": {
+    "oq.1": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "كلمات=1423 (الحد 1200)"
+    },
+    "oq.2": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "مؤسسات=5 ['barrierreef.org', 'gcrmn.net', 'icriforum.org', 'noaa.gov', 'wikipedia.org']"
+    },
+    "oq.3": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "غير ويكيميديا=4 ['barrierreef.org', 'gcrmn.net', 'icriforum.org', 'noaa.gov']"
+    },
+    "oq.4": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "روابط داخلية=7 · رابط الرئيسية=True"
+    },
+    "oq.5": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "جملة × أو ÷ بناتج=True"
+    },
+    "oq.5b": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "جملة بأي عملية بناتج=True"
+    },
+    "oq.6": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "روابط ميتة (داخلي+خارجي)=لا"
+    },
+    "oq.7": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "روابط داخلة=2"
+    },
+    "oq.8": {
+     "pass": true,
+     "evidence": "نفس العنوان على 1 موقع من 28 موقع متقاس"
+    },
+    "oq.9": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "canonical=https://alamaq-albihar.blogspot.com/2026/12/blog-post_121.html"
+    },
+    "oq.10": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "lang=ar dir=rtl"
+    },
+    "oq.11": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "مصادر مميزة=5 · نطاقات فوق السقف 3=صفر"
+    },
+    "oq.12": {
+     "pass": false,
+     "measured": true,
+     "status": "fail",
+     "evidence": "شكل واحد بـalt وصفي=False · صور=3 (المعلومة والترخيص مراجعة بشرية)"
+    }
+   },
+   "calc_review": [
+    {
+     "sentence": "وبالحساب: 530 × 530 = 280,900 كيلومتر مربع، قريبة من الـ284,300 المقاسة، والفرق بينهم في التقدير مش في ال",
+     "numbers": [
+      "530",
+      "530",
+      "280,900",
+      "284,300"
+     ],
+     "units": [
+      "كيلومتر",
+      "متر"
+     ],
+     "sign": "=",
+     "ops": [
+      "×"
+     ]
+    }
+   ],
+   "checks": {
+    "oq.1": true,
+    "oq.2": true,
+    "oq.3": true,
+    "oq.4": true,
+    "oq.5": true,
+    "oq.5b": true,
+    "oq.6": true,
+    "oq.7": true,
+    "oq.8": true,
+    "oq.9": true,
+    "oq.10": true,
+    "oq.11": true,
+    "oq.12": false
+   },
+   "core": [
+    "oq.1",
+    "oq.2",
+    "oq.3",
+    "oq.4",
+    "oq.5",
+    "oq.6",
+    "oq.7",
+    "oq.8",
+    "oq.9",
+    "oq.10",
+    "oq.11",
+    "oq.12"
+   ]
+  },
+  {
+   "url": "https://alamaq-albihar.blogspot.com/2026/12/10925.html",
+   "type": "article",
+   "type_label": "مقال",
+   "sitemap": "include_if_pass",
+   "status": 200,
+   "type_why": "قاعدة URL لبلوجر: ^/\\d{4}/\\d{2}/[^/]+\\.html$",
+   "eligible": false,
+   "declared_type": null,
+   "unclassified": false,
+   "type_source": "url_rule",
+   "type_conflict": null,
+   "passed_oq": 11,
+   "passed_oq_any": 12,
+   "words": 1198,
+   "words_independent": 1298,
+   "count_mismatch": true,
+   "title": "الأعماق",
+   "reasons": [
+    {
+     "id": "oq.1",
+     "title": "1200 كلمة على الأقل",
+     "status": "fail",
+     "evidence": "كلمات=1198 (الحد 1200)"
+    }
+   ],
+   "warnings": [],
+   "oq": {
+    "oq.1": {
+     "pass": false,
+     "measured": true,
+     "status": "fail",
+     "evidence": "كلمات=1198 (الحد 1200)"
+    },
+    "oq.2": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "مؤسسات=5 ['fivedeeps.com', 'livescience.com', 'noaa.gov', 'rmg.co.uk', 'wikipedia.org']"
+    },
+    "oq.3": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "غير ويكيميديا=4 ['fivedeeps.com', 'livescience.com', 'noaa.gov', 'rmg.co.uk']"
+    },
+    "oq.4": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "روابط داخلية=7 · رابط الرئيسية=True"
+    },
+    "oq.5": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "جملة × أو ÷ بناتج=True"
+    },
+    "oq.5b": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "جملة بأي عملية بناتج=True"
+    },
+    "oq.6": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "روابط ميتة (داخلي+خارجي)=لا"
+    },
+    "oq.7": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "روابط داخلة=4"
+    },
+    "oq.8": {
+     "pass": true,
+     "evidence": "نفس العنوان على 1 موقع من 28 موقع متقاس"
+    },
+    "oq.9": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "canonical=https://alamaq-albihar.blogspot.com/2026/12/10925.html"
+    },
+    "oq.10": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "lang=ar dir=rtl"
+    },
+    "oq.11": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "مصادر مميزة=5 · نطاقات فوق السقف 3=صفر"
+    },
+    "oq.12": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "شكل واحد بـalt وصفي=True · صور=3 (المعلومة والترخيص مراجعة بشرية)"
+    }
+   },
+   "calc_review": [
+    {
+     "sentence": "وبالخطوات: 2 × 10,935 = 21,870 متر مسافة رايحة جاية، و21,870 ÷ 1,500 = 14.58 ثانية",
+     "numbers": [
+      "2",
+      "10,935",
+      "21,870",
+      "21,870",
+      "1,500",
+      "14.58"
+     ],
+     "units": [
+      "ثانية",
+      "متر"
+     ],
+     "sign": "=",
+     "ops": [
+      "×",
+      "÷"
+     ]
+    }
+   ],
+   "checks": {
+    "oq.1": false,
+    "oq.2": true,
+    "oq.3": true,
+    "oq.4": true,
+    "oq.5": true,
+    "oq.5b": true,
+    "oq.6": true,
+    "oq.7": true,
+    "oq.8": true,
+    "oq.9": true,
+    "oq.10": true,
+    "oq.11": true,
+    "oq.12": true
+   },
+   "core": [
+    "oq.1",
+    "oq.2",
+    "oq.3",
+    "oq.4",
+    "oq.5",
+    "oq.6",
+    "oq.7",
+    "oq.8",
+    "oq.9",
+    "oq.10",
+    "oq.11",
+    "oq.12"
+   ]
+  },
+  {
+   "url": "https://alamaq-albihar.blogspot.com/2026/12/13.html",
+   "type": "article",
+   "type_label": "مقال",
+   "sitemap": "include_if_pass",
+   "status": 200,
+   "type_why": "قاعدة URL لبلوجر: ^/\\d{4}/\\d{2}/[^/]+\\.html$",
+   "eligible": true,
+   "declared_type": null,
+   "unclassified": false,
+   "type_source": "url_rule",
+   "type_conflict": null,
+   "passed_oq": 12,
+   "passed_oq_any": 13,
+   "words": 1266,
+   "words_independent": 1319,
+   "count_mismatch": true,
+   "title": "الأعماق",
+   "reasons": [],
+   "warnings": [],
+   "oq": {
+    "oq.1": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "كلمات=1266 (الحد 1200)"
+    },
+    "oq.2": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "مؤسسات=5 ['animaldiversity.org', 'duke.edu', 'guinnessworldrecords.com', 'nih.gov', 'wikipedia.org']"
+    },
+    "oq.3": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "غير ويكيميديا=4 ['animaldiversity.org', 'duke.edu', 'guinnessworldrecords.com', 'nih.gov']"
+    },
+    "oq.4": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "روابط داخلية=7 · رابط الرئيسية=True"
+    },
+    "oq.5": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "جملة × أو ÷ بناتج=True"
+    },
+    "oq.5b": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "جملة بأي عملية بناتج=True"
+    },
+    "oq.6": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "روابط ميتة (داخلي+خارجي)=لا"
+    },
+    "oq.7": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "روابط داخلة=6"
+    },
+    "oq.8": {
+     "pass": true,
+     "evidence": "نفس العنوان على 1 موقع من 28 موقع متقاس"
+    },
+    "oq.9": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "canonical=https://alamaq-albihar.blogspot.com/2026/12/13.html"
+    },
+    "oq.10": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "lang=ar dir=rtl"
+    },
+    "oq.11": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "مصادر مميزة=5 · نطاقات فوق السقف 3=صفر"
+    },
+    "oq.12": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "شكل واحد بـalt وصفي=True · صور=4 (المعلومة والترخيص مراجعة بشرية)"
+    }
+   },
+   "calc_review": [
+    {
+     "sentence": "وبالقسمة: 63.6 ÷ 0.5 = 127.2، يعني عينه بتجمع ضوء أكتر من عينك بـ127 مرة في نفس اللحظة ونفس المكان",
+     "numbers": [
+      "63.6",
+      "0.5",
+      "127.2",
+      "127"
+     ],
+     "units": [],
+     "sign": "=",
+     "ops": [
+      "÷"
+     ]
+    }
+   ],
+   "checks": {
+    "oq.1": true,
+    "oq.2": true,
+    "oq.3": true,
+    "oq.4": true,
+    "oq.5": true,
+    "oq.5b": true,
+    "oq.6": true,
+    "oq.7": true,
+    "oq.8": true,
+    "oq.9": true,
+    "oq.10": true,
+    "oq.11": true,
+    "oq.12": true
+   },
+   "core": [
+    "oq.1",
+    "oq.2",
+    "oq.3",
+    "oq.4",
+    "oq.5",
+    "oq.6",
+    "oq.7",
+    "oq.8",
+    "oq.9",
+    "oq.10",
+    "oq.11",
+    "oq.12"
+   ]
+  },
+  {
+   "url": "https://alamaq-albihar.blogspot.com/2026/12/blog-post_396.html",
+   "type": "article",
+   "type_label": "مقال",
+   "sitemap": "include_if_pass",
+   "status": 200,
+   "type_why": "قاعدة URL لبلوجر: ^/\\d{4}/\\d{2}/[^/]+\\.html$",
+   "eligible": true,
+   "declared_type": null,
+   "unclassified": false,
+   "type_source": "url_rule",
+   "type_conflict": null,
+   "passed_oq": 12,
+   "passed_oq_any": 13,
+   "words": 1386,
+   "words_independent": 1467,
+   "count_mismatch": true,
+   "title": "السمكة اللي مالهاش ديل: سمكة شمس المحيط",
+   "reasons": [],
+   "warnings": [],
+   "oq": {
+    "oq.1": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "كلمات=1386 (الحد 1200)"
+    },
+    "oq.2": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "مؤسسات=6 ['australian.museum', 'fishbase.se', 'noaa.gov', 'oceana.org', 'wikimedia.org', 'wikipedia.org']"
+    },
+    "oq.3": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "غير ويكيميديا=4 ['australian.museum', 'fishbase.se', 'noaa.gov', 'oceana.org']"
+    },
+    "oq.4": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "روابط داخلية=7 · رابط الرئيسية=True"
+    },
+    "oq.5": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "جملة × أو ÷ بناتج=True"
+    },
+    "oq.5b": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "جملة بأي عملية بناتج=True"
+    },
+    "oq.6": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "روابط ميتة (داخلي+خارجي)=لا"
+    },
+    "oq.7": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "روابط داخلة=3"
+    },
+    "oq.8": {
+     "pass": true,
+     "evidence": "نفس العنوان على 1 موقع من 28 موقع متقاس"
+    },
+    "oq.9": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "canonical=https://alamaq-albihar.blogspot.com/2026/12/blog-post_396.html"
+    },
+    "oq.10": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "lang=ar dir=rtl"
+    },
+    "oq.11": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "مصادر مميزة=7 · نطاقات فوق السقف 3=صفر"
+    },
+    "oq.12": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "شكل واحد بـalt وصفي=True · صور=4 (المعلومة والترخيص مراجعة بشرية)"
+    }
+   },
+   "calc_review": [
+    {
+     "sentence": "وبالحساب: 1,750 ÷ 2.5 = 700 مرة في الطول، و700 × 700 × 700 = 343,000,000 مرة في الوزن لو الشكل فضل زي ما هو",
+     "numbers": [
+      "1,750",
+      "2.5",
+      "700",
+      "700",
+      "700",
+      "700",
+      "343,000,000"
+     ],
+     "units": [],
+     "sign": "=",
+     "ops": [
+      "×",
+      "÷"
+     ]
+    }
+   ],
+   "checks": {
+    "oq.1": true,
+    "oq.2": true,
+    "oq.3": true,
+    "oq.4": true,
+    "oq.5": true,
+    "oq.5b": true,
+    "oq.6": true,
+    "oq.7": true,
+    "oq.8": true,
+    "oq.9": true,
+    "oq.10": true,
+    "oq.11": true,
+    "oq.12": true
+   },
+   "core": [
+    "oq.1",
+    "oq.2",
+    "oq.3",
+    "oq.4",
+    "oq.5",
+    "oq.6",
+    "oq.7",
+    "oq.8",
+    "oq.9",
+    "oq.10",
+    "oq.11",
+    "oq.12"
+   ]
+  },
+  {
+   "url": "https://alamaq-albihar.blogspot.com/2026/12/blog-post_12.html",
+   "type": "article",
+   "type_label": "مقال",
+   "sitemap": "include_if_pass",
+   "status": 200,
+   "type_why": "قاعدة URL لبلوجر: ^/\\d{4}/\\d{2}/[^/]+\\.html$",
+   "eligible": false,
+   "declared_type": null,
+   "unclassified": false,
+   "type_source": "url_rule",
+   "type_conflict": null,
+   "passed_oq": 11,
+   "passed_oq_any": 12,
+   "words": 1195,
+   "words_independent": 1281,
+   "count_mismatch": true,
+   "title": "سمكة المجداف: حكاية «سمكة الزلازل» من اليابان",
+   "reasons": [
+    {
+     "id": "oq.1",
+     "title": "1200 كلمة على الأقل",
+     "status": "fail",
+     "evidence": "كلمات=1195 (الحد 1200)"
+    }
+   ],
+   "warnings": [],
+   "oq": {
+    "oq.1": {
+     "pass": false,
+     "measured": true,
+     "status": "fail",
+     "evidence": "كلمات=1195 (الحد 1200)"
+    },
+    "oq.2": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "مؤسسات=7 ['eurekalert.org', 'mainichi.jp', 'tokai.ac.jp', 'ufl.edu', 'usgs.gov', 'wikimedia.org']"
+    },
+    "oq.3": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "غير ويكيميديا=5 ['eurekalert.org', 'mainichi.jp', 'tokai.ac.jp', 'ufl.edu', 'usgs.gov']"
+    },
+    "oq.4": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "روابط داخلية=7 · رابط الرئيسية=True"
+    },
+    "oq.5": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "جملة × أو ÷ بناتج=True"
+    },
+    "oq.5b": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "جملة بأي عملية بناتج=True"
+    },
+    "oq.6": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "روابط ميتة (داخلي+خارجي)=لا"
+    },
+    "oq.7": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "روابط داخلة=1"
+    },
+    "oq.8": {
+     "pass": true,
+     "evidence": "نفس العنوان على 1 موقع من 28 موقع متقاس"
+    },
+    "oq.9": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "canonical=https://alamaq-albihar.blogspot.com/2026/12/blog-post_12.html"
+    },
+    "oq.10": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "lang=ar dir=rtl"
+    },
+    "oq.11": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "مصادر مميزة=7 · نطاقات فوق السقف 3=صفر"
+    },
+    "oq.12": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "شكل واحد بـalt وصفي=True · صور=4 (المعلومة والترخيص مراجعة بشرية)"
+    }
+   },
+   "calc_review": [
+    {
+     "sentence": "إذن عدد الزلازل المتوقع في أي نافذة 30 يوم عشوائية = 2.7 × 0.082 ≈ 0.22 زلزال",
+     "numbers": [
+      "30",
+      "2.7",
+      "0.082",
+      "0.22"
+     ],
+     "units": [
+      "يوم"
+     ],
+     "sign": "≈",
+     "ops": [
+      "×"
+     ]
+    },
+    {
+     "sentence": "واحتمال إن نافذة 30 يوم تحتوي على زلزال واحد على الأقل = 1 ناقص e مرفوعة لأس (−0.22)، وده يساوي تقريبًا 20%",
+     "numbers": [
+      "30",
+      "1",
+      "0.22",
+      "20"
+     ],
+     "units": [
+      "%",
+      "يوم"
+     ],
+     "sign": "=",
+     "ops": [
+      "−"
+     ]
+    }
+   ],
+   "checks": {
+    "oq.1": false,
+    "oq.2": true,
+    "oq.3": true,
+    "oq.4": true,
+    "oq.5": true,
+    "oq.5b": true,
+    "oq.6": true,
+    "oq.7": true,
+    "oq.8": true,
+    "oq.9": true,
+    "oq.10": true,
+    "oq.11": true,
+    "oq.12": true
+   },
+   "core": [
+    "oq.1",
+    "oq.2",
+    "oq.3",
+    "oq.4",
+    "oq.5",
+    "oq.6",
+    "oq.7",
+    "oq.8",
+    "oq.9",
+    "oq.10",
+    "oq.11",
+    "oq.12"
+   ]
+  },
+  {
+   "url": "https://alamaq-albihar.blogspot.com/2026/12/blog-post_854.html",
+   "type": "article",
+   "type_label": "مقال",
+   "sitemap": "include_if_pass",
+   "status": 200,
+   "type_why": "قاعدة URL لبلوجر: ^/\\d{4}/\\d{2}/[^/]+\\.html$",
+   "eligible": true,
+   "declared_type": null,
+   "unclassified": false,
+   "type_source": "url_rule",
+   "type_conflict": null,
+   "passed_oq": 12,
+   "passed_oq_any": 13,
+   "words": 1429,
+   "words_independent": 1486,
+   "count_mismatch": true,
+   "title": "الأعماق",
+   "reasons": [],
+   "warnings": [],
+   "oq": {
+    "oq.1": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "كلمات=1429 (الحد 1200)"
+    },
+    "oq.2": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "مؤسسات=6 ['iho.int', 'nationalgeographic.com', 'noaa.gov', 'ucsd.edu', 'wikimedia.org', 'wikipedia.org']"
+    },
+    "oq.3": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "غير ويكيميديا=4 ['iho.int', 'nationalgeographic.com', 'noaa.gov', 'ucsd.edu']"
+    },
+    "oq.4": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "روابط داخلية=7 · رابط الرئيسية=True"
+    },
+    "oq.5": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "جملة × أو ÷ بناتج=True"
+    },
+    "oq.5b": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "جملة بأي عملية بناتج=True"
+    },
+    "oq.6": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "روابط ميتة (داخلي+خارجي)=لا"
+    },
+    "oq.7": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "روابط داخلة=4"
+    },
+    "oq.8": {
+     "pass": true,
+     "evidence": "نفس العنوان على 1 موقع من 28 موقع متقاس"
+    },
+    "oq.9": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "canonical=https://alamaq-albihar.blogspot.com/2026/12/blog-post_854.html"
+    },
+    "oq.10": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "lang=ar dir=rtl"
+    },
+    "oq.11": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "مصادر مميزة=6 · نطاقات فوق السقف 3=صفر"
+    },
+    "oq.12": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "شكل واحد بـalt وصفي=True · صور=3 (المعلومة والترخيص مراجعة بشرية)"
+    }
+   },
+   "calc_review": [
+    {
+     "sentence": "وحساب صغير يوضح الفرق بين الرقمين: «1 من كل 15 لتر» يعني 1 ÷ 15 = 6.7% من مية العالم، بينما الجدول بيقول 5.5% للمية جنوب خط 60 درجة، والفرق بيرجع لطري",
+     "numbers": [
+      "1",
+      "15",
+      "1",
+      "15",
+      "6.7",
+      "5.5",
+      "60"
+     ],
+     "units": [
+      "%",
+      "درجة",
+      "لتر"
+     ],
+     "sign": "=",
+     "ops": [
+      "÷"
+     ]
+    }
+   ],
+   "checks": {
+    "oq.1": true,
+    "oq.2": true,
+    "oq.3": true,
+    "oq.4": true,
+    "oq.5": true,
+    "oq.5b": true,
+    "oq.6": true,
+    "oq.7": true,
+    "oq.8": true,
+    "oq.9": true,
+    "oq.10": true,
+    "oq.11": true,
+    "oq.12": true
+   },
+   "core": [
+    "oq.1",
+    "oq.2",
+    "oq.3",
+    "oq.4",
+    "oq.5",
+    "oq.6",
+    "oq.7",
+    "oq.8",
+    "oq.9",
+    "oq.10",
+    "oq.11",
+    "oq.12"
+   ]
+  },
+  {
+   "url": "https://alamaq-albihar.blogspot.com/2026/12/blog-post_333.html",
+   "type": "article",
+   "type_label": "مقال",
+   "sitemap": "include_if_pass",
+   "status": 200,
+   "type_why": "قاعدة URL لبلوجر: ^/\\d{4}/\\d{2}/[^/]+\\.html$",
+   "eligible": true,
+   "declared_type": null,
+   "unclassified": false,
+   "type_source": "url_rule",
+   "type_conflict": null,
+   "passed_oq": 12,
+   "passed_oq_any": 13,
+   "words": 1203,
+   "words_independent": 1275,
+   "count_mismatch": true,
+   "title": "الأعماق",
+   "reasons": [],
+   "warnings": [],
+   "oq": {
+    "oq.1": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "كلمات=1203 (الحد 1200)"
+    },
+    "oq.2": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "مؤسسات=5 ['fivedeeps.com', 'noaa.gov', 'sea.museum', 'tritonsubs.com', 'wikipedia.org']"
+    },
+    "oq.3": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "غير ويكيميديا=4 ['fivedeeps.com', 'noaa.gov', 'sea.museum', 'tritonsubs.com']"
+    },
+    "oq.4": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "روابط داخلية=7 · رابط الرئيسية=True"
+    },
+    "oq.5": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "جملة × أو ÷ بناتج=True"
+    },
+    "oq.5b": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "جملة بأي عملية بناتج=True"
+    },
+    "oq.6": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "روابط ميتة (داخلي+خارجي)=لا"
+    },
+    "oq.7": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "روابط داخلة=2"
+    },
+    "oq.8": {
+     "pass": true,
+     "evidence": "نفس العنوان على 1 موقع من 28 موقع متقاس"
+    },
+    "oq.9": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "canonical=https://alamaq-albihar.blogspot.com/2026/12/blog-post_333.html"
+    },
+    "oq.10": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "lang=ar dir=rtl"
+    },
+    "oq.11": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "مصادر مميزة=5 · نطاقات فوق السقف 3=صفر"
+    },
+    "oq.12": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "شكل واحد بـalt وصفي=True · صور=4 (المعلومة والترخيص مراجعة بشرية)"
+    }
+   },
+   "calc_review": [
+    {
+     "sentence": "وبالحساب: 10,928 ÷ 10.06 = 1,086 جو، و1,122 × 150 = 168,300 كيلوجرام، يعني 168 طن على راحة اليد",
+     "numbers": [
+      "10,928",
+      "10.06",
+      "1,086",
+      "1,122",
+      "150",
+      "168,300",
+      "168"
+     ],
+     "units": [
+      "جرام",
+      "طن",
+      "كيلوجرام"
+     ],
+     "sign": "=",
+     "ops": [
+      "×",
+      "÷"
+     ]
+    }
+   ],
+   "checks": {
+    "oq.1": true,
+    "oq.2": true,
+    "oq.3": true,
+    "oq.4": true,
+    "oq.5": true,
+    "oq.5b": true,
+    "oq.6": true,
+    "oq.7": true,
+    "oq.8": true,
+    "oq.9": true,
+    "oq.10": true,
+    "oq.11": true,
+    "oq.12": true
+   },
+   "core": [
+    "oq.1",
+    "oq.2",
+    "oq.3",
+    "oq.4",
+    "oq.5",
+    "oq.6",
+    "oq.7",
+    "oq.8",
+    "oq.9",
+    "oq.10",
+    "oq.11",
+    "oq.12"
+   ]
+  },
+  {
+   "url": "https://alamaq-albihar.blogspot.com/2026/12/blog-post_10.html",
+   "type": "article",
+   "type_label": "مقال",
+   "sitemap": "include_if_pass",
+   "status": 200,
+   "type_why": "قاعدة URL لبلوجر: ^/\\d{4}/\\d{2}/[^/]+\\.html$",
+   "eligible": true,
+   "declared_type": null,
+   "unclassified": false,
+   "type_source": "url_rule",
+   "type_conflict": null,
+   "passed_oq": 12,
+   "passed_oq_any": 13,
+   "words": 1220,
+   "words_independent": 1273,
+   "count_mismatch": true,
+   "title": "الأعماق",
+   "reasons": [],
+   "warnings": [],
+   "oq": {
+    "oq.1": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "كلمات=1220 (الحد 1200)"
+    },
+    "oq.2": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "مؤسسات=5 ['australian.museum', 'nationalgeographic.com', 'oceana.org', 'ufl.edu', 'wikipedia.org']"
+    },
+    "oq.3": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "غير ويكيميديا=4 ['australian.museum', 'nationalgeographic.com', 'oceana.org', 'ufl.edu']"
+    },
+    "oq.4": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "روابط داخلية=7 · رابط الرئيسية=True"
+    },
+    "oq.5": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "جملة × أو ÷ بناتج=True"
+    },
+    "oq.5b": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "جملة بأي عملية بناتج=True"
+    },
+    "oq.6": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "روابط ميتة (داخلي+خارجي)=لا"
+    },
+    "oq.7": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "روابط داخلة=3"
+    },
+    "oq.8": {
+     "pass": true,
+     "evidence": "نفس العنوان على 1 موقع من 28 موقع متقاس"
+    },
+    "oq.9": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "canonical=https://alamaq-albihar.blogspot.com/2026/12/blog-post_10.html"
+    },
+    "oq.10": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "lang=ar dir=rtl"
+    },
+    "oq.11": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "مصادر مميزة=5 · نطاقات فوق السقف 3=صفر"
+    },
+    "oq.12": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "شكل واحد بـalt وصفي=True · صور=4 (المعلومة والترخيص مراجعة بشرية)"
+    }
+   },
+   "calc_review": [
+    {
+     "sentence": "وبالقسمة: 272 ÷ 8 = 34 كيلوجرام لكل متر، و70 ÷ 1.7 = 41.2 كيلوجرام لكل متر للإنسان",
+     "numbers": [
+      "272",
+      "8",
+      "34",
+      "70",
+      "1.7",
+      "41.2"
+     ],
+     "units": [
+      "جرام",
+      "كيلوجرام"
+     ],
+     "sign": "=",
+     "ops": [
+      "÷"
+     ]
+    }
+   ],
+   "checks": {
+    "oq.1": true,
+    "oq.2": true,
+    "oq.3": true,
+    "oq.4": true,
+    "oq.5": true,
+    "oq.5b": true,
+    "oq.6": true,
+    "oq.7": true,
+    "oq.8": true,
+    "oq.9": true,
+    "oq.10": true,
+    "oq.11": true,
+    "oq.12": true
+   },
+   "core": [
+    "oq.1",
+    "oq.2",
+    "oq.3",
+    "oq.4",
+    "oq.5",
+    "oq.6",
+    "oq.7",
+    "oq.8",
+    "oq.9",
+    "oq.10",
+    "oq.11",
+    "oq.12"
+   ]
+  },
+  {
+   "url": "https://alamaq-albihar.blogspot.com/2026/12/blog-post.html",
+   "type": "article",
+   "type_label": "مقال",
+   "sitemap": "include_if_pass",
+   "status": 200,
+   "type_why": "قاعدة URL لبلوجر: ^/\\d{4}/\\d{2}/[^/]+\\.html$",
+   "eligible": true,
+   "declared_type": null,
+   "unclassified": false,
+   "type_source": "url_rule",
+   "type_conflict": null,
+   "passed_oq": 12,
+   "passed_oq_any": 13,
+   "words": 1312,
+   "words_independent": 1362,
+   "count_mismatch": true,
+   "title": "الحوت القطبي: رأس يكسر الجليد، وعمر يتجاوز المئتين",
+   "reasons": [],
+   "warnings": [],
+   "oq": {
+    "oq.1": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "كلمات=1312 (الحد 1200)"
+    },
+    "oq.2": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "مؤسسات=6 ['ac.uk', 'alaska.gov', 'noaa.gov', 'wikimedia.org', 'wikipedia.org', 'wwf.ca']"
+    },
+    "oq.3": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "غير ويكيميديا=4 ['ac.uk', 'alaska.gov', 'noaa.gov', 'wwf.ca']"
+    },
+    "oq.4": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "روابط داخلية=7 · رابط الرئيسية=True"
+    },
+    "oq.5": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "جملة × أو ÷ بناتج=True"
+    },
+    "oq.5b": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "جملة بأي عملية بناتج=True"
+    },
+    "oq.6": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "روابط ميتة (داخلي+خارجي)=لا"
+    },
+    "oq.7": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "روابط داخلة=1"
+    },
+    "oq.8": {
+     "pass": true,
+     "evidence": "نفس العنوان على 1 موقع من 28 موقع متقاس"
+    },
+    "oq.9": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "canonical=https://alamaq-albihar.blogspot.com/2026/12/blog-post.html"
+    },
+    "oq.10": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "lang=ar dir=rtl"
+    },
+    "oq.11": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "مصادر مميزة=6 · نطاقات فوق السقف 3=صفر"
+    },
+    "oq.12": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "شكل واحد بـalt وصفي=True · صور=4 (المعلومة والترخيص مراجعة بشرية)"
+    }
+   },
+   "calc_review": [
+    {
+     "sentence": "وبالضرب: 15,229 × 100 = 1,522,900 طن في السنة، والرقم ده هو اللي بيتقرب لـ1.5 مليون",
+     "numbers": [
+      "15,229",
+      "100",
+      "1,522,900",
+      "1.5"
+     ],
+     "units": [
+      "سنة",
+      "طن",
+      "مل",
+      "مليون"
+     ],
+     "sign": "=",
+     "ops": [
+      "×"
+     ]
+    }
+   ],
+   "checks": {
+    "oq.1": true,
+    "oq.2": true,
+    "oq.3": true,
+    "oq.4": true,
+    "oq.5": true,
+    "oq.5b": true,
+    "oq.6": true,
+    "oq.7": true,
+    "oq.8": true,
+    "oq.9": true,
+    "oq.10": true,
+    "oq.11": true,
+    "oq.12": true
+   },
+   "core": [
+    "oq.1",
+    "oq.2",
+    "oq.3",
+    "oq.4",
+    "oq.5",
+    "oq.6",
+    "oq.7",
+    "oq.8",
+    "oq.9",
+    "oq.10",
+    "oq.11",
+    "oq.12"
+   ]
+  }
+ ],
+ "fingerprint": "f66d5deb2df13ea3:16",
+ "spec_hash": "eb2ba4faa92ef7aa"
+}

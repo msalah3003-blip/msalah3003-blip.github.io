@@ -1,1 +1,3500 @@
-{"url":"https://9amazon.blogspot.com","platform":"blogger","checked_at":"2026-12-15T03:41:17+0000","checker_version":"1.10.7","pages_checked":14,"pages_discovered":15,"crawl":{"found":11,"cut":false,"seconds":16.6,"budget_s":90,"depth":3},"google":{"pass":40,"fail":11,"not_measured":5,"na":0,"pct":78.4,"band":{"min":60,"key":"needs_fixes","label":"محتاج إصلاحات"},"blockers":[]},"overqualified":{"pages":14,"scope":"مقالات بس (type=article)","pages_all12":1,"pct":7.1,"pages_all12_confirmed":1,"pages_all12_any_operator":1,"pct_any_operator":7.1,"note":"all12 = صفر بنود فاشلة بين البنود المقيسة؛ confirmed = ومفيش بند غير مقيس كمان."},"gate":{"merged_number":"مفيش رقم مدمج بالقصد: النتيجة مفصولة بالنوع في by_type","articles":{"pages":14,"eligible":1,"pct":7.1},"index_pages":{"pages":0,"eligible":0,"pct":null},"service_pages":0,"by_type":{"article":{"pages":14,"pass":1,"fail":13,"not_measured":0,"unclassified":0,"type_conflicts":0,"note":"pass + fail + not_measured = الصفحات المقيسة؛ not_measured مش pass: الرقم ناقص لحد المراجعة."}},"blocked_pages":0,"not_yet_article":{"count":13,"why":[{"url":"https://9amazon.blogspot.com/2026/12/blog-post_12.html","reasons":["oq.6","oq.12"]},{"url":"https://9amazon.blogspot.com/2026/12/200.html","reasons":["oq.6"]},{"url":"https://9amazon.blogspot.com/2026/12/30.html","reasons":["oq.6"]},{"url":"https://9amazon.blogspot.com/2026/12/amazon-eg-returns-guide.html","reasons":["oq.6"]},{"url":"https://9amazon.blogspot.com/2026/12/12.html","reasons":["oq.6"]},{"url":"https://9amazon.blogspot.com/2026/12/29.html","reasons":["oq.6"]},{"url":"https://9amazon.blogspot.com/2026/12/blog-post.html","reasons":["oq.6"]},{"url":"https://9amazon.blogspot.com/2026/12/blog-post_11.html","reasons":["oq.12"]},{"url":"https://9amazon.blogspot.com/2026/12/10.html","reasons":["oq.6"]},{"url":"https://9amazon.blogspot.com/2026/12/blog-post_654.html","reasons":["oq.12"]},{"url":"https://9amazon.blogspot.com/2026/12/blog-post_678.html","reasons":["oq.7","oq.12"]},{"url":"https://9amazon.blogspot.com/2026/12/3.html","reasons":["oq.12"]},{"url":"https://9amazon.blogspot.com/2026/12/blog-post_10.html","reasons":["oq.12"]}]},"criteria":["oq.1","oq.2","oq.3","oq.4","oq.5b","oq.6","oq.7","oq.8","oq.9","oq.10","oq.11","oq.12"],"site_blocker_fails":[],"warnings_note":"أي بند غير مقيس بيظهر كتحذير ومش بيأهل الصفحة تلقائيًا — الأهلية بتتحسب على المقيس بس، والباقي بيظهر في الشاشة."},"items":[{"id":"1.1","stage":1,"title":"الموقع يعمل دون أخطاء","status":"pass","evidence":"الرئيسية 200 · الصفحات [200, 200, 200, 200, 200, 200, 200, 200, 200, 200, 200, 200, 200, 200]","blocker":true,"fix":"Blogger: الإعدادات ← الأساسي، وتأكد إن المدونة مش محذوفة ولا معلّقة، وافتح كل صفحة من قائمة الصفحات."},{"id":"1.2","stage":1,"title":"HTTPS وشهادة SSL سليمة","status":"pass","evidence":"https status=200 error=none","blocker":true,"fix":"Blogger: الإعدادات ← HTTPS ← متاح: مفعّل."},{"id":"1.3","stage":1,"title":"إصدار أساسي موحد للدومين","status":"pass","evidence":"www.9amazon.blogspot.com status=0 final=https://www.9amazon.blogspot.com/","blocker":false,"fix":"Blogger: عنوان المدونة في الإعدادات هو المصدر الوحيد؛ شيل أي دومين مخصص مكرر."},{"id":"1.4","stage":1,"title":"روابط HTTP تحول إلى HTTPS","status":"pass","evidence":"http -> 200 https://9amazon.blogspot.com/","blocker":true,"fix":"Blogger: الإعدادات ← HTTPS ← إعادة التوجيه: مفعّل."},{"id":"1.5","stage":1,"title":"لا توجد حلقات تحويل","status":"pass","evidence":"سلسلة التحويل: [0]","blocker":false,"fix":"Blogger: شيل الدومين المخصص المكرر أو إعداد HTTPS المتعارض."},{"id":"1.6","stage":1,"title":"السيرفر مستقر بلا أخطاء 5xx","status":"pass","evidence":"5xx=0 من 15 طلب","blocker":false,"fix":"Blogger: أخطاء 5xx من المنصة نفسها؛ أعد الفحص بعد ساعة وسجّل النتيجة."},{"id":"1.7","stage":1,"title":"الصفحات المهمة تعيد 200","status":"pass","evidence":"الرئيسية 200 · الصفحات [200, 200, 200, 200, 200, 200, 200, 200, 200, 200, 200, 200, 200, 200] · sitemap ok","blocker":true,"fix":"Blogger: تأكد إن كل مقال منشور (مش مسودة) وإن sitemap.xml بيرجع 200."},{"id":"1.8","stage":1,"title":"لا صفحات أساسية تتطلب تسجيل دخول","status":"pass","evidence":"401/403=[]","blocker":true,"fix":"Blogger: الإعدادات ← الخصوصية ← «مرئي لمحركات البحث»: مفعّل، والمدونة مش خاصة."},{"id":"2.1","stage":2,"title":"robots.txt موجود أو إعداداته صحيحة","status":"pass","evidence":"robots.txt 200 · 147 بايت","blocker":false,"fix":"Blogger: robots.txt بيتولد تلقائيًا؛ إعدادات ← برامج الزحف: متحطش robots مخصص بيمنع."},{"id":"2.2","stage":2,"title":"Robots.txt لا يمنع الصفحات المهمة","status":"pass","evidence":"Disallow=['Disallow: /search']","blocker":true,"fix":"Blogger: إعدادات ← برامج الزحف والفهرسة ← robots.txt مخصص: شيل أي Disallow: /."},{"id":"2.3","stage":2,"title":"لا يوجد Meta Noindex غير مقصود","status":"pass","evidence":"noindex على 0 صفحة مش مؤهلة من الأصل (مسموح) — مفيش صفحة مؤهلة عليها noindex","blocker":true,"fix":"Blogger: إعدادات ← برامج الزحف ← رؤوس robots مخصصة: شيل noindex، وتأكد إن المدونة مش خاصة."},{"id":"2.4","stage":2,"title":"لا يوجد X-Robots-Tag مانع","status":"pass","evidence":"X-Robots-Tag noindex=0","blocker":true,"fix":"Blogger: مش بيتحكم فيه من المدونة؛ لو ظهر فاتصل بالدعم أو غيّر الدومين المخصص."},{"id":"2.5","stage":2,"title":"Googlebot يصل إلى المحتوى الأساسي","status":"pass","evidence":"Googlebot status=200 bytes=113472 من 113472","blocker":true,"fix":"Blogger: شيل أي حجب جغرافي أو تحقق قبل المحتوى، وتأكد إن التعليقات مش بتخفي النص."},{"id":"2.6","stage":2,"title":"المحتوى الأساسي يظهر لمحرك البحث","status":"pass","evidence":"كلمات HTML الخام=11542 (لو الصفحة SPA يبقى محتاج تنفيذ JS)","blocker":true,"fix":"Blogger: المحتوى في HTML أصلًا؛ لو الصفحة بتعتمد على جافاسكربت خارجي انقل النص للقالب."},{"id":"2.7","stage":2,"title":"لا توجد أخطاء Canonical","status":"pass","evidence":"ناقص=لا · هوست مختلف=لا","blocker":true,"fix":"Blogger: canonical بيتولد تلقائي؛ متحطش canonical يدوي على دومين تاني في القالب."},{"id":"2.8","stage":2,"title":"كل صفحة أساسية تستخدم Canonical صحيح","status":"pass","evidence":"canonical مختلف: لا شيء","blocker":true,"fix":"Blogger: لو canonical بيشاور على نسخة www والرابط بدونها، ظبط إعداد الدومين."},{"id":"2.9","stage":2,"title":"لا صفحات مهمة محجوبة بإعدادات المنصة","status":"pass","evidence":"تركيب 2.3+2.4+robots+sitemap","blocker":true,"fix":"Blogger: راجع الخصوصية وبرامج الزحف مع بعض؛ أي تعارض بينهم بيسد الفهرسة."},{"id":"3.1","stage":3,"title":"يوجد Sitemap صحيح","status":"pass","evidence":"ملفات [200] · روابط 14","blocker":false,"fix":"Blogger: sitemap.xml بيتولد تلقائي؛ اتأكد إنه بيرجع 200 وفيه المقالات."},{"id":"3.2","stage":3,"title":"Sitemap يحتوي على الصفحات الأساسية فقط","status":"pass","evidence":"روابط غير محتوى=لا · مكرر=0","blocker":false,"fix":"Blogger: استخدم /sitemap.xml الأساسي، وشيل خرائط الصفحات اليدوية الزايدة."},{"id":"3.3","stage":3,"title":"الصفحات المهمة مرتبطة بروابط داخلية","status":"pass","evidence":"روابط داخلية لكل صفحة=[8, 7, 7, 7, 7, 7, 7, 8, 7, 8, 7, 8, 9, 7]","blocker":false,"fix":"Blogger: ضيف في كل مقال 3-5 روابط لمقالات تانية في نفس المدونة + رابط الرئيسية."},{"id":"3.4","stage":3,"title":"لا توجد صفحات يتيمة مهمة","status":"pass","evidence":"10/10 من أحدث روابط الخريطة ليها رابط داخلي","blocker":false,"fix":"Blogger: الصفحات الثابتة بتحتاج لينك في القائمة أو الفوتر."},{"id":"3.5","stage":3,"title":"لا توجد روابط داخلية مكسورة","status":"fail","evidence":"فحص 14 داخلي + 40 خارجي · ميت=['%A7%D9%84%D8%A5%D9%86%D8%AA%D8%B1%D9%86%D8%AA', '-internet-or-telephone-order-merchandise-rule', '7%D9%85%D9%8A%D8%A9/ArtMID/654/ArticleID/6773'] · غير متحقق(حجب/رفض بوت)=7 · نطاقات بترفض البوتات=لا","blocker":false,"fix":"Blogger: شيل الروابط المكسورة أو صحّح مسارها."},{"id":"3.6","stage":3,"title":"لا توجد سلاسل تحويلات طويلة","status":"pass","evidence":"عدد القفزات=0","blocker":false,"fix":"Blogger: اختار إعداد دومين واحد وHTTPS واحد بس."},{"id":"3.7","stage":3,"title":"روابط URL واضحة وثابتة","status":"fail","evidence":"روابط مولّدة/باراميتر=['https://9amazon.blogspot.com/2026/12/blog-post_12.html', 'https://9amazon.blogspot.com/2026/12/blog-post_654.html', 'https://9amazon.blogspot.com/2026/12/blog-post_678.html']","blocker":false,"fix":"Blogger: إعدادات المقال ← رابط مخصص: كلمة مفتاحية بدل الرقم."},{"id":"3.8","stage":3,"title":"صفحات الفلاتر والبحث لا تنشئ تكرارًا","status":"pass","evidence":"/search محجوب=True","blocker":false,"fix":"Blogger: robots الافتراضي بيحجب /search؛ متشيلهوش."},{"id":"3.9","stage":3,"title":"التصنيفات والأقسام منظمة","status":"fail","evidence":"مفيش تصنيفات مربوطة من المقالات","blocker":false,"fix":"Blogger: استخدم Labels وحط ليها روابط ظاهرة."},{"id":"3.10","stage":3,"title":"توجد صفحة 404 مناسبة","status":"pass","evidence":"404 status=404 · صفحة بهوية الموقع=True","blocker":false,"fix":"Blogger: الإعدادات ← الأخطاء والتحويلات ← صفحة 404 مخصصة."},{"id":"4.1","stage":4,"title":"كل صفحة لها Title فريد","status":"pass","evidence":"15 عنوان مميز من 15","blocker":false,"fix":"Blogger: عدّل عنوان كل مقال؛ متسيبش عنوان القالب الافتراضي."},{"id":"4.2","stage":4,"title":"كل صفحة مهمة لها Meta Description مناسب","status":"pass","evidence":"وصف ناقص/قصير على: لا شيء","blocker":false,"fix":"Blogger: الإعدادات ← ميتا الوسوم ← تفعيل وصف البحث، ووصف لكل مقال."},{"id":"4.3","stage":4,"title":"يوجد H1 واضح","status":"pass","evidence":"صفحات مش فيها H1 واحد: لا شيء","blocker":false,"fix":"Blogger: عنوان المقال H1، ومتشيلهوش من القالب."},{"id":"4.4","stage":4,"title":"العناوين H2 وH3 منظمة","status":"fail","evidence":"H2/H3 لكل صفحة=[(13, 8), (14, 9), (10, 9), (12, 8), (13, 9), (12, 9), (12, 9), (0, 20), (13, 9), (11, 9), (11, 9), (0, 19), (11, 9), (10, 9)]","blocker":false,"fix":"Blogger: استخدم H2 للأقسام وH3 للتفريعات."},{"id":"4.5","stage":4,"title":"المحتوى أصلي ويقدم قيمة","status":"pass","evidence":"كلمات=[1676, 1622, 1587, 1636, 1621, 1636, 1670, 1480, 1589, 1649, 1618, 1517, 1589, 1694] · نصوص مكررة=0","blocker":false,"fix":"Blogger: أعد كتابة أو استكمل المقال؛ مفيش لصق من مصدر."},{"id":"4.6","stage":4,"title":"المحتوى يجيب عن نية البحث","status":"not measured","evidence":"نية البحث تحتاج مراجعة تحريرية؛ القياس الآلي مش دليل","blocker":false,"fix":"Blogger: راجع المقال بعين السائل: إجابة مباشرة في أول فقرة."},{"id":"4.7","stage":4,"title":"لا توجد صفحات فارغة","status":"pass","evidence":"صفحات تحت 300 كلمة=لا شيء","blocker":false,"fix":"Blogger: احذف الصفحات الفارغة أو ادمجها."},{"id":"4.8","stage":4,"title":"لا توجد مقالات منسوخة","status":"pass","evidence":"نصوص متطابقة بين الصفحات=0","blocker":false,"fix":"Blogger: اكتب محتوى مختلف لكل مقال، حتى لو نفس الموضوع."},{"id":"4.9","stage":4,"title":"الصور محسنة ولها Alt وصفي","status":"fail","evidence":"صور بـalt وصفي=8/49","blocker":false,"fix":"Blogger: في محرر المقال، اضغط الصورة ← خصائص ← نص بديل وصفي."},{"id":"4.10","stage":4,"title":"توجد روابط داخلية ذات صلة","status":"pass","evidence":"روابط داخلية لكل مقال=[8, 7, 7, 7, 7, 7, 7, 8, 7, 8, 7, 8, 9, 7]","blocker":false,"fix":"Blogger: ضيف 3 روابط لمقالات مرتبطة في نفس الموضوع."},{"id":"4.11","stage":4,"title":"معلومات الكاتب أو الجهة الناشرة","status":"pass","evidence":"اسم كاتب/جهة ناشرة في schema أو رابط عن الموقع","blocker":false,"fix":"Blogger: أضف صفحة «من نحن» واربطها، واسم الكاتب في المقال."},{"id":"4.12","stage":4,"title":"مصادر موثوقة للموضوعات","status":"pass","evidence":"روابط خارجية لكل مقال=[7, 6, 6, 6, 6, 6, 7, 6, 6, 6, 7, 6, 6, 6]","blocker":false,"fix":"Blogger: ضيف مصدر واحد على الأقل لكل مقال، ورابط لصفحة المصدر."},{"id":"5.1","stage":5,"title":"الموقع متوافق مع الهواتف","status":"pass","evidence":"viewport='width=device-width, initial-scale=1'","blocker":false,"fix":"Blogger: القالب لازم يكون فيه وسم viewport؛ اختار قالب متجاوب."},{"id":"5.2","stage":5,"title":"المحتوى الأساسي متاح على نسخة الهاتف","status":"pass","evidence":"موبايل status=200 كلمات=16878 مقابل 186","blocker":false,"fix":"Blogger: شيل أي بلوك «مش متاح على الموبايل» أو عناصر مخفية بالكامل."},{"id":"5.3","stage":5,"title":"الصفحات سهلة الاستخدام والتنقل","status":"pass","evidence":"روابط تنقل=7 · روابط داخلية=5","blocker":false,"fix":"Blogger: فعّل قائمة تنقل أو صفحات في الهيدر."},{"id":"5.4","stage":5,"title":"الصور مضغوطة","status":"fail","evidence":"أحجام=[55, 31, 112, 391] كيلوبايت · أكبر من 250=1","blocker":false,"fix":"Blogger: اضغط الصورة قبل الرفع (WebP أو JPEG بجودة 80)."},{"id":"5.5","stage":5,"title":"لا توجد ملفات تعطل تحميل المحتوى","status":"pass","evidence":"سكربتات رأس=1 · ستايلات=2","blocker":false,"fix":"Blogger: شيل الأدوات الزايدة من القالب، وخلي السكربتات defer."},{"id":"5.6","stage":5,"title":"LCP لا يتجاوز 2.5 ثانية","status":"not measured","evidence":"PageSpeed Insights مش متاح في التشغيل ده — القياس محتاج مصدر بيانات حقيقي","blocker":false,"fix":"Blogger: اضغط صورة الغلاف وامنع تحميل الخطوط الزايدة."},{"id":"5.7","stage":5,"title":"INP لا يتجاوز 200 مللي ثانية","status":"not measured","evidence":"PageSpeed Insights مش متاح في التشغيل ده — القياس محتاج مصدر بيانات حقيقي","blocker":false,"fix":"Blogger: قلل سكربتات الإعلانات في أول التحميل."},{"id":"5.8","stage":5,"title":"CLS لا يتجاوز 0.1","status":"not measured","evidence":"PageSpeed Insights مش متاح في التشغيل ده — القياس محتاج مصدر بيانات حقيقي","blocker":false,"fix":"Blogger: حدد أبعاد الصور والمساحات الثابتة للإعلانات."},{"id":"5.9","stage":5,"title":"لا توجد إعلانات أو نوافذ تحجب المحتوى","status":"fail","evidence":"سكربتات إعلانات متداخلة=['monetag', 'interstitial']","blocker":false,"fix":"Blogger: شيل صيغ الإعلانات التداخلية (vignette / anchor / popunder) من AdSense."},{"id":"6.1","stage":6,"title":"صفحة من نحن موجودة عند الحاجة","status":"fail","evidence":"صفحة عن الموقع: مش موجودة (لا بالرابط ولا بالعنوان)","blocker":false,"fix":"Blogger: أنشئ صفحة /p/about.html واربطها في القائمة."},{"id":"6.2","stage":6,"title":"صفحة اتصل بنا أو وسيلة تواصل","status":"fail","evidence":"صفحة تواصل: مش موجودة (لا بالرابط ولا بالعنوان)","blocker":false,"fix":"Blogger: أنشئ صفحة /p/contact.html."},{"id":"6.3","stage":6,"title":"سياسة الخصوصية موجودة عند الحاجة","status":"fail","evidence":"صفحة خصوصية: مش موجودة (لا بالرابط ولا بالعنوان)","blocker":false,"fix":"Blogger: أنشئ صفحة /p/privacy.html واربطها في الفوتر."},{"id":"6.4","stage":6,"title":"الشروط وإخلاء المسؤولية","status":"fail","evidence":"صفحة شروط: مش موجودة (لا بالرابط ولا بالعنوان)","blocker":false,"fix":"Blogger: أنشئ صفحة /p/terms.html."},{"id":"6.5","stage":6,"title":"بيانات المؤسسة أو الكاتب واضحة","status":"pass","evidence":"بيانات كاتب/ناشر","blocker":false,"fix":"Blogger: اسم الكاتب في المقال وصفحة من نحن."},{"id":"6.6","stage":6,"title":"Schema مناسبة لنوع الصفحة","status":"pass","evidence":"أنواع schema=['BlogPosting', 'BreadcrumbList', 'ListItem', 'Organization', 'WebSite']","blocker":false,"fix":"Blogger: ضيف JSON-LD نوعه BlogPosting في القالب."},{"id":"6.7","stage":6,"title":"لا توجد بيانات منظمة مضللة","status":"pass","evidence":"تقييمات في schema=لا","blocker":false,"fix":"Blogger: شيل أي AggregateRating مزود من قالب أو إضافة."},{"id":"6.8","stage":6,"title":"المعلومات التجارية متسقة","status":"not measured","evidence":"محتوى تجاري=فيه أسعار — محتاج مطابقة بمصدر","blocker":false,"fix":"Blogger: راجع أي سعر مكتوب في مقال وطابقه بمصدره."}],"pages":[{"url":"https://9amazon.blogspot.com/2026/12/blog-post_12.html","type":"article","type_label":"مقال","sitemap":"include_if_pass","status":200,"type_why":"قاعدة URL لبلوجر: ^/\\d{4}/\\d{2}/[^/]+\\.html$","eligible":false,"declared_type":null,"unclassified":false,"type_source":"url_rule","type_conflict":null,"passed_oq":10,"passed_oq_any":11,"words":1676,"words_independent":1473,"count_mismatch":true,"title":"مين بيبيع المنتج على أمازون: أمازون نفسها ولا تاجر تالت؟ | عالم واحد","reasons":[{"id":"oq.6","title":"صفر روابط داخلية مكسورة","status":"fail","evidence":"روابط ميتة (داخلي+خارجي)=فيه"},{"id":"oq.12","title":"صورة واحدة على الأقل بـalt وصفي","status":"fail","evidence":"شكل واحد بـalt وصفي=False · صور=3 (المعلومة والترخيص مراجعة بشرية)"}],"warnings":[],"oq":{"oq.1":{"pass":true,"measured":true,"status":"pass","evidence":"كلمات=1676 (الحد 1200)"},"oq.2":{"pass":true,"measured":true,"status":"pass","evidence":"مؤسسات=6 ['amazon.eg', 'cpa.gov.eg', 'europa.eu', 'media-amazon.com', 'unctad.org', 'which.co.uk']"},"oq.3":{"pass":true,"measured":true,"status":"pass","evidence":"غير ويكيميديا=6 ['amazon.eg', 'cpa.gov.eg', 'europa.eu', 'media-amazon.com', 'unctad.org', 'which.co.uk']"},"oq.4":{"pass":true,"measured":true,"status":"pass","evidence":"روابط داخلية=8 · رابط الرئيسية=True"},"oq.5":{"pass":true,"measured":true,"status":"pass","evidence":"جملة × أو ÷ بناتج=True"},"oq.5b":{"pass":true,"measured":true,"status":"pass","evidence":"جملة بأي عملية بناتج=True"},"oq.6":{"pass":false,"measured":true,"status":"fail","evidence":"روابط ميتة (داخلي+خارجي)=فيه"},"oq.7":{"pass":true,"measured":true,"status":"pass","evidence":"روابط داخلة=11"},"oq.8":{"pass":true,"measured":true,"status":"pass","evidence":"تكرار العنوان=1"},"oq.9":{"pass":true,"measured":true,"status":"pass","evidence":"canonical=https://9amazon.blogspot.com/2026/12/blog-post_12.html"},"oq.10":{"pass":true,"measured":true,"status":"pass","evidence":"lang=ar dir=rtl"},"oq.11":{"pass":true,"measured":true,"status":"pass","evidence":"مصادر مميزة=7 · نطاقات فوق السقف 3=صفر"},"oq.12":{"pass":false,"measured":true,"status":"fail","evidence":"شكل واحد بـalt وصفي=False · صور=3 (المعلومة والترخيص مراجعة بشرية)"}},"calc_review":[{"sentence":"وبالقسمة: 300 ÷ 500 = 0.6، يعني 60% من السلة مؤهلة للشحن المجاني، والـ200 جنيه بتوع التاجر بتمثل 40% (200","numbers":["300","500","0.6","60","200","40","200"],"units":["%","جنيه"],"sign":"=","ops":["÷"]},{"sentence":"÷ 500 = 0.4) ومش داخلة في الحد","numbers":["500","0.4"],"units":[],"sign":"=","ops":["÷"]},{"sentence":"card-tag[data-label]');for(var i=0;i<tags","numbers":["0"],"units":[],"sign":"=","ops":[]},{"sentence":"forEach(function(lab){var u='/feeds/posts/summary/-/'+encodeURIComponent(lab)+'?alt=json&max-results=6';fetch(u)","numbers":["6"],"units":[],"sign":"=","ops":["+"]}],"checks":{"oq.1":true,"oq.2":true,"oq.3":true,"oq.4":true,"oq.5":true,"oq.5b":true,"oq.6":false,"oq.7":true,"oq.8":true,"oq.9":true,"oq.10":true,"oq.11":true,"oq.12":false},"core":["oq.1","oq.2","oq.3","oq.4","oq.5","oq.6","oq.7","oq.8","oq.9","oq.10","oq.11","oq.12"]},{"url":"https://9amazon.blogspot.com/2026/12/200.html","type":"article","type_label":"مقال","sitemap":"include_if_pass","status":200,"type_why":"قاعدة URL لبلوجر: ^/\\d{4}/\\d{2}/[^/]+\\.html$","eligible":false,"declared_type":null,"unclassified":false,"type_source":"url_rule","type_conflict":null,"passed_oq":11,"passed_oq_any":12,"words":1622,"words_independent":1430,"count_mismatch":true,"title":"الشحن المجاني في أمازون مصر: الحد الأدنى الجديد وإمتى يستاهل | عالم واحد","reasons":[{"id":"oq.6","title":"صفر روابط داخلية مكسورة","status":"fail","evidence":"روابط ميتة (داخلي+خارجي)=فيه"}],"warnings":[],"oq":{"oq.1":{"pass":true,"measured":true,"status":"pass","evidence":"كلمات=1622 (الحد 1200)"},"oq.2":{"pass":true,"measured":true,"status":"pass","evidence":"مؤسسات=5 ['amazon.eg', 'cpa.gov.eg', 'europa.eu', 'ftc.gov', 'upu.int']"},"oq.3":{"pass":true,"measured":true,"status":"pass","evidence":"غير ويكيميديا=5 ['amazon.eg', 'cpa.gov.eg', 'europa.eu', 'ftc.gov', 'upu.int']"},"oq.4":{"pass":true,"measured":true,"status":"pass","evidence":"روابط داخلية=7 · رابط الرئيسية=True"},"oq.5":{"pass":true,"measured":true,"status":"pass","evidence":"جملة × أو ÷ بناتج=True"},"oq.5b":{"pass":true,"measured":true,"status":"pass","evidence":"جملة بأي عملية بناتج=True"},"oq.6":{"pass":false,"measured":true,"status":"fail","evidence":"روابط ميتة (داخلي+خارجي)=فيه"},"oq.7":{"pass":true,"measured":true,"status":"pass","evidence":"روابط داخلة=12"},"oq.8":{"pass":true,"measured":true,"status":"pass","evidence":"تكرار العنوان=1"},"oq.9":{"pass":true,"measured":true,"status":"pass","evidence":"canonical=https://9amazon.blogspot.com/2026/12/200.html"},"oq.10":{"pass":true,"measured":true,"status":"pass","evidence":"lang=ar dir=rtl"},"oq.11":{"pass":true,"measured":true,"status":"pass","evidence":"مصادر مميزة=6 · نطاقات فوق السقف 3=صفر"},"oq.12":{"pass":true,"measured":true,"status":"pass","evidence":"شكل واحد بـalt وصفي=True · صور=4 (المعلومة والترخيص مراجعة بشرية)"}},"calc_review":[{"sentence":"0 380 جنيه اللي في السلة بس 30 جنيه = 8.6٪ تكمّل بـ50 جنيه محتاجها 400 جنيه اللي في السلة + حاجة ب50 50 جنيه، بس كلهم منتج تكمّل بـ50 جنيه مش محتاجها 400 جنيه اللي في السلة + حاجة ز","numbers":["0","380","30","8.6","50","400","50","50","50","400"],"units":["جنيه","كم"],"sign":"=","ops":["+"]},{"sentence":"وبالحساب: 249 ÷ 12 = 20.75 جنيه في الشهر للاشتراك السنوي، مقابل 29 جنيه للشهري، يعني السنوي أوفر بحوالي 8","numbers":["249","12","20.75","29","8"],"units":["جنيه"],"sign":"=","ops":["÷"]},{"sentence":"وحساب سريع: لو سلتك 390 جنيه، الفرق للشرط = 400 − 390 = 10 جنيه، ولو الشحن 30 جنيه فأنت بتدفع 30 عشان توفر 10، وده مش صفقة","numbers":["390","400","390","10","30","30","10"],"units":["جنيه"],"sign":"=","ops":["−"]},{"sentence":"card-tag[data-label]');for(var i=0;i<tags","numbers":["0"],"units":[],"sign":"=","ops":[]},{"sentence":"forEach(function(lab){var u='/feeds/posts/summary/-/'+encodeURIComponent(lab)+'?alt=json&max-results=6';fetch(u)","numbers":["6"],"units":[],"sign":"=","ops":["+"]}],"checks":{"oq.1":true,"oq.2":true,"oq.3":true,"oq.4":true,"oq.5":true,"oq.5b":true,"oq.6":false,"oq.7":true,"oq.8":true,"oq.9":true,"oq.10":true,"oq.11":true,"oq.12":true},"core":["oq.1","oq.2","oq.3","oq.4","oq.5","oq.6","oq.7","oq.8","oq.9","oq.10","oq.11","oq.12"]},{"url":"https://9amazon.blogspot.com/2026/12/30.html","type":"article","type_label":"مقال","sitemap":"include_if_pass","status":200,"type_why":"قاعدة URL لبلوجر: ^/\\d{4}/\\d{2}/[^/]+\\.html$","eligible":false,"declared_type":null,"unclassified":false,"type_source":"url_rule","type_conflict":null,"passed_oq":11,"passed_oq_any":12,"words":1587,"words_independent":1392,"count_mismatch":true,"title":"إلغاء طلب أمازون مصر بعد الدفع: نافذتك وحقوقك القانونية | عالم واحد","reasons":[{"id":"oq.6","title":"صفر روابط داخلية مكسورة","status":"fail","evidence":"روابط ميتة (داخلي+خارجي)=فيه"}],"warnings":[],"oq":{"oq.1":{"pass":true,"measured":true,"status":"pass","evidence":"كلمات=1587 (الحد 1200)"},"oq.2":{"pass":true,"measured":true,"status":"pass","evidence":"مؤسسات=5 ['amazon.eg', 'cpa.gov.eg', 'egyptlaw.ai', 'fahmqanon.com', 'which.co.uk']"},"oq.3":{"pass":true,"measured":true,"status":"pass","evidence":"غير ويكيميديا=5 ['amazon.eg', 'cpa.gov.eg', 'egyptlaw.ai', 'fahmqanon.com', 'which.co.uk']"},"oq.4":{"pass":true,"measured":true,"status":"pass","evidence":"روابط داخلية=7 · رابط الرئيسية=True"},"oq.5":{"pass":true,"measured":true,"status":"pass","evidence":"جملة × أو ÷ بناتج=True"},"oq.5b":{"pass":true,"measured":true,"status":"pass","evidence":"جملة بأي عملية بناتج=True"},"oq.6":{"pass":false,"measured":true,"status":"fail","evidence":"روابط ميتة (داخلي+خارجي)=فيه"},"oq.7":{"pass":true,"measured":true,"status":"pass","evidence":"روابط داخلة=5"},"oq.8":{"pass":true,"measured":true,"status":"pass","evidence":"تكرار العنوان=1"},"oq.9":{"pass":true,"measured":true,"status":"pass","evidence":"canonical=https://9amazon.blogspot.com/2026/12/30.html"},"oq.10":{"pass":true,"measured":true,"status":"pass","evidence":"lang=ar dir=rtl"},"oq.11":{"pass":true,"measured":true,"status":"pass","evidence":"مصادر مميزة=6 · نطاقات فوق السقف 3=صفر"},"oq.12":{"pass":true,"measured":true,"status":"pass","evidence":"شكل واحد بـalt وصفي=True · صور=4 (المعلومة والترخيص مراجعة بشرية)"}},"calc_review":[{"sentence":"والـ30 دقيقة = 30 ÷ 60 = 0.5 ساعة، يعني نص ساعة من لحظة تأكيد الطلب، مش من لحظة ما تفتح الإيميل","numbers":["30","30","60","0.5"],"units":["دقيقة","ساعة"],"sign":"=","ops":["÷"]},{"sentence":"38، 40) المادة 17 من قانون حماية المستهلك حساب الـ112 ضعف معمول في هذا المقال: 7 أيام عمل × 8 ساعات = 3360 دقيقة، ÷ 30 دقيقة = 112","numbers":["38","40","17","112","7","8","3360","30","112"],"units":["أيام","دقيقة","ساعات","مل"],"sign":"=","ops":["×","÷"]},{"sentence":"uk حساب الـ112 ضعف معمول في هذا المقال: 7 أيام عمل × 8 ساعات = 3360 دقيقة، ÷ 30 دقيقة = 112","numbers":["112","7","8","3360","30","112"],"units":["أيام","دقيقة","ساعات","مل"],"sign":"=","ops":["×","÷"]},{"sentence":"card-tag[data-label]');for(var i=0;i<tags","numbers":["0"],"units":[],"sign":"=","ops":[]},{"sentence":"forEach(function(lab){var u='/feeds/posts/summary/-/'+encodeURIComponent(lab)+'?alt=json&max-results=6';fetch(u)","numbers":["6"],"units":[],"sign":"=","ops":["+"]}],"checks":{"oq.1":true,"oq.2":true,"oq.3":true,"oq.4":true,"oq.5":true,"oq.5b":true,"oq.6":false,"oq.7":true,"oq.8":true,"oq.9":true,"oq.10":true,"oq.11":true,"oq.12":true},"core":["oq.1","oq.2","oq.3","oq.4","oq.5","oq.6","oq.7","oq.8","oq.9","oq.10","oq.11","oq.12"]},{"url":"https://9amazon.blogspot.com/2026/12/amazon-eg-returns-guide.html","type":"article","type_label":"مقال","sitemap":"include_if_pass","status":200,"type_why":"قاعدة URL لبلوجر: ^/\\d{4}/\\d{2}/[^/]+\\.html$","eligible":false,"declared_type":null,"unclassified":false,"type_source":"url_rule","type_conflict":null,"passed_oq":11,"passed_oq_any":12,"words":1636,"words_independent":1443,"count_mismatch":true,"title":"فئات الإرجاع في أمازون مصر: 15 يوم و30 يوم والفئات اللي مش بترجع | عالم واحد","reasons":[{"id":"oq.6","title":"صفر روابط داخلية مكسورة","status":"fail","evidence":"روابط ميتة (داخلي+خارجي)=فيه"}],"warnings":[],"oq":{"oq.1":{"pass":true,"measured":true,"status":"pass","evidence":"كلمات=1636 (الحد 1200)"},"oq.2":{"pass":true,"measured":true,"status":"pass","evidence":"مؤسسات=5 ['amazon.eg', 'cpa.gov.eg', 'egyptlaw.ai', 'europa.eu', 'unctad.org']"},"oq.3":{"pass":true,"measured":true,"status":"pass","evidence":"غير ويكيميديا=5 ['amazon.eg', 'cpa.gov.eg', 'egyptlaw.ai', 'europa.eu', 'unctad.org']"},"oq.4":{"pass":true,"measured":true,"status":"pass","evidence":"روابط داخلية=7 · رابط الرئيسية=True"},"oq.5":{"pass":true,"measured":true,"status":"pass","evidence":"جملة × أو ÷ بناتج=True"},"oq.5b":{"pass":true,"measured":true,"status":"pass","evidence":"جملة بأي عملية بناتج=True"},"oq.6":{"pass":false,"measured":true,"status":"fail","evidence":"روابط ميتة (داخلي+خارجي)=فيه"},"oq.7":{"pass":true,"measured":true,"status":"pass","evidence":"روابط داخلة=14"},"oq.8":{"pass":true,"measured":true,"status":"pass","evidence":"تكرار العنوان=1"},"oq.9":{"pass":true,"measured":true,"status":"pass","evidence":"canonical=https://9amazon.blogspot.com/2026/12/amazon-eg-returns-guide.html"},"oq.10":{"pass":true,"measured":true,"status":"pass","evidence":"lang=ar dir=rtl"},"oq.11":{"pass":true,"measured":true,"status":"pass","evidence":"مصادر مميزة=6 · نطاقات فوق السقف 3=صفر"},"oq.12":{"pass":true,"measured":true,"status":"pass","evidence":"شكل واحد بـalt وصفي=True · صور=3 (المعلومة والترخيص مراجعة بشرية)"}},"calc_review":[{"sentence":"والمهلة هنا ضعف مهلة الإلكترونيات بالظبط: 15 × 2 = 30 يوم، وده الفرق اللي بيخلي فئة الملابس والأطفال تستاهل إنك تقراها لوحدها","numbers":["15","2","30"],"units":["يوم"],"sign":"=","ops":["×"]},{"sentence":"وحساب الفرق بين الفئتين: 30 − 15 = 15 يوم، يعني فئة الإلكترونيات بتدي نص المدة اللي بتديها فئة منتجات الأطفال، والفرق د","numbers":["30","15","15"],"units":["يوم"],"sign":"=","ops":["−"]},{"sentence":"card-tag[data-label]');for(var i=0;i<tags","numbers":["0"],"units":[],"sign":"=","ops":[]},{"sentence":"forEach(function(lab){var u='/feeds/posts/summary/-/'+encodeURIComponent(lab)+'?alt=json&max-results=6';fetch(u)","numbers":["6"],"units":[],"sign":"=","ops":["+"]}],"checks":{"oq.1":true,"oq.2":true,"oq.3":true,"oq.4":true,"oq.5":true,"oq.5b":true,"oq.6":false,"oq.7":true,"oq.8":true,"oq.9":true,"oq.10":true,"oq.11":true,"oq.12":true},"core":["oq.1","oq.2","oq.3","oq.4","oq.5","oq.6","oq.7","oq.8","oq.9","oq.10","oq.11","oq.12"]},{"url":"https://9amazon.blogspot.com/2026/12/12.html","type":"article","type_label":"مقال","sitemap":"include_if_pass","status":200,"type_why":"قاعدة URL لبلوجر: ^/\\d{4}/\\d{2}/[^/]+\\.html$","eligible":false,"declared_type":null,"unclassified":false,"type_source":"url_rule","type_conflict":null,"passed_oq":11,"passed_oq_any":12,"words":1621,"words_independent":1419,"count_mismatch":true,"title":"طرق الدفع في أمازون مصر: رسوم الدفع عند الاستلام وسقف الطلب ومسار الاسترداد | عالم واحد","reasons":[{"id":"oq.6","title":"صفر روابط داخلية مكسورة","status":"fail","evidence":"روابط ميتة (داخلي+خارجي)=فيه"}],"warnings":[],"oq":{"oq.1":{"pass":true,"measured":true,"status":"pass","evidence":"كلمات=1621 (الحد 1200)"},"oq.2":{"pass":true,"measured":true,"status":"pass","evidence":"مؤسسات=5 ['amazon.eg', 'cbe.org.eg', 'cpa.gov.eg', 'pcisecuritystandards.org', 'unctad.org']"},"oq.3":{"pass":true,"measured":true,"status":"pass","evidence":"غير ويكيميديا=5 ['amazon.eg', 'cbe.org.eg', 'cpa.gov.eg', 'pcisecuritystandards.org', 'unctad.org']"},"oq.4":{"pass":true,"measured":true,"status":"pass","evidence":"روابط داخلية=7 · رابط الرئيسية=True"},"oq.5":{"pass":true,"measured":true,"status":"pass","evidence":"جملة × أو ÷ بناتج=True"},"oq.5b":{"pass":true,"measured":true,"status":"pass","evidence":"جملة بأي عملية بناتج=True"},"oq.6":{"pass":false,"measured":true,"status":"fail","evidence":"روابط ميتة (داخلي+خارجي)=فيه"},"oq.7":{"pass":true,"measured":true,"status":"pass","evidence":"روابط داخلة=8"},"oq.8":{"pass":true,"measured":true,"status":"pass","evidence":"تكرار العنوان=1"},"oq.9":{"pass":true,"measured":true,"status":"pass","evidence":"canonical=https://9amazon.blogspot.com/2026/12/12.html"},"oq.10":{"pass":true,"measured":true,"status":"pass","evidence":"lang=ar dir=rtl"},"oq.11":{"pass":true,"measured":true,"status":"pass","evidence":"مصادر مميزة=6 · نطاقات فوق السقف 3=صفر"},"oq.12":{"pass":true,"measured":true,"status":"pass","evidence":"شكل واحد بـalt وصفي=True · صور=4 (المعلومة والترخيص مراجعة بشرية)"}},"calc_review":[{"sentence":"على 25 ألف جنيه و12 شهر بنسبة 2.95٪: لو شهرية، الفايدة = 25000 × 0.0295 × 12 = 8850 جنيه","numbers":["25","12","2.95","25000","0.0295","12","8850"],"units":["ألف","جنيه"],"sign":"=","ops":["×"]},{"sentence":"وحساب يوضّح وزن الرسوم: 12 جنيه على طلب بـ300 جنيه = 12 ÷ 300 = 4% زيادة على السعر، وعلى طلب بـ100 جنيه = 12%، وده اللي بيخلي الرسوم الثابتة تقيلة","numbers":["12","300","12","300","4","100","12"],"units":["%","جنيه"],"sign":"=","ops":["÷"]},{"sentence":"card-tag[data-label]');for(var i=0;i<tags","numbers":["0"],"units":[],"sign":"=","ops":[]},{"sentence":"forEach(function(lab){var u='/feeds/posts/summary/-/'+encodeURIComponent(lab)+'?alt=json&max-results=6';fetch(u)","numbers":["6"],"units":[],"sign":"=","ops":["+"]}],"checks":{"oq.1":true,"oq.2":true,"oq.3":true,"oq.4":true,"oq.5":true,"oq.5b":true,"oq.6":false,"oq.7":true,"oq.8":true,"oq.9":true,"oq.10":true,"oq.11":true,"oq.12":true},"core":["oq.1","oq.2","oq.3","oq.4","oq.5","oq.6","oq.7","oq.8","oq.9","oq.10","oq.11","oq.12"]},{"url":"https://9amazon.blogspot.com/2026/12/29.html","type":"article","type_label":"مقال","sitemap":"include_if_pass","status":200,"type_why":"قاعدة URL لبلوجر: ^/\\d{4}/\\d{2}/[^/]+\\.html$","eligible":false,"declared_type":null,"unclassified":false,"type_source":"url_rule","type_conflict":null,"passed_oq":11,"passed_oq_any":12,"words":1636,"words_independent":1438,"count_mismatch":true,"title":"أمازون برايم في مصر: إمتى اشتراك 29 جنيه بيوفر فعلًا؟ | عالم واحد","reasons":[{"id":"oq.6","title":"صفر روابط داخلية مكسورة","status":"fail","evidence":"روابط ميتة (داخلي+خارجي)=فيه"}],"warnings":[],"oq":{"oq.1":{"pass":true,"measured":true,"status":"pass","evidence":"كلمات=1636 (الحد 1200)"},"oq.2":{"pass":true,"measured":true,"status":"pass","evidence":"مؤسسات=5 ['amazon.eg', 'consumerreports.org', 'cpa.gov.eg', 'europa.eu', 'ftc.gov']"},"oq.3":{"pass":true,"measured":true,"status":"pass","evidence":"غير ويكيميديا=5 ['amazon.eg', 'consumerreports.org', 'cpa.gov.eg', 'europa.eu', 'ftc.gov']"},"oq.4":{"pass":true,"measured":true,"status":"pass","evidence":"روابط داخلية=7 · رابط الرئيسية=True"},"oq.5":{"pass":true,"measured":true,"status":"pass","evidence":"جملة × أو ÷ بناتج=True"},"oq.5b":{"pass":true,"measured":true,"status":"pass","evidence":"جملة بأي عملية بناتج=True"},"oq.6":{"pass":false,"measured":true,"status":"fail","evidence":"روابط ميتة (داخلي+خارجي)=فيه"},"oq.7":{"pass":true,"measured":true,"status":"pass","evidence":"روابط داخلة=2"},"oq.8":{"pass":true,"measured":true,"status":"pass","evidence":"تكرار العنوان=1"},"oq.9":{"pass":true,"measured":true,"status":"pass","evidence":"canonical=https://9amazon.blogspot.com/2026/12/29.html"},"oq.10":{"pass":true,"measured":true,"status":"pass","evidence":"lang=ar dir=rtl"},"oq.11":{"pass":true,"measured":true,"status":"pass","evidence":"مصادر مميزة=6 · نطاقات فوق السقف 3=صفر"},"oq.12":{"pass":true,"measured":true,"status":"pass","evidence":"شكل واحد بـalt وصفي=True · صور=4 (المعلومة والترخيص مراجعة بشرية)"}},"calc_review":[{"sentence":"أول حسبة: لو هتشتري شهري، هتدفع 29 × 12 = 348 جنيه في السنة","numbers":["29","12","348"],"units":["جنيه","سنة"],"sign":"=","ops":["×"]},{"sentence":"وحسبة تانية بتحول الرقم السنوي لمقياس شهري: 249 ÷ 12 = 20.75 جنيه في الشهر","numbers":["249","12","20.75"],"units":["جنيه"],"sign":"=","ops":["÷"]},{"sentence":"الاشتراك السنوي (249 جنيه): 249 ÷ 30 = 8.3 طلبات في السنة","numbers":["249","249","30","8.3"],"units":["جنيه"],"sign":"=","ops":["÷"]},{"sentence":"أسرة بتشتري 3 طلبات صغيرة في الشهر، كل واحد تحت الـ400 جنيه: من غير برايم: 3 × 30 جنيه = 90 جنيه في الشهر = 1080 جنيه في السنة شحن","numbers":["3","400","3","30","90","1080"],"units":["جنيه","سنة"],"sign":"=","ops":["×"]},{"sentence":"وحساب بسيط: 29 جنيه في الشهر = 29 × 12 = 348 جنيه في السنة","numbers":["29","29","12","348"],"units":["جنيه","سنة"],"sign":"=","ops":["×"]},{"sentence":"org حسابات نقطة التعادل في هذا المقال معمولة هنا: 249 ÷ 12 = 20.75، و249 ÷ 30 = 8.3 طلبات، و29 × 12 = 348 مقابل 249","numbers":["249","12","20.75","249","30","8.3","29","12","348","249"],"units":[],"sign":"=","ops":["×","÷"]}],"checks":{"oq.1":true,"oq.2":true,"oq.3":true,"oq.4":true,"oq.5":true,"oq.5b":true,"oq.6":false,"oq.7":true,"oq.8":true,"oq.9":true,"oq.10":true,"oq.11":true,"oq.12":true},"core":["oq.1","oq.2","oq.3","oq.4","oq.5","oq.6","oq.7","oq.8","oq.9","oq.10","oq.11","oq.12"]},{"url":"https://9amazon.blogspot.com/2026/12/blog-post.html","type":"article","type_label":"مقال","sitemap":"include_if_pass","status":200,"type_why":"قاعدة URL لبلوجر: ^/\\d{4}/\\d{2}/[^/]+\\.html$","eligible":false,"declared_type":null,"unclassified":false,"type_source":"url_rule","type_conflict":null,"passed_oq":11,"passed_oq_any":12,"words":1670,"words_independent":1473,"count_mismatch":true,"title":"تلات حالات البيع والشحن في أمازون مصر: مين بياخد الفلوس ومين بيشحن | عالم واحد","reasons":[{"id":"oq.6","title":"صفر روابط داخلية مكسورة","status":"fail","evidence":"روابط ميتة (داخلي+خارجي)=فيه"}],"warnings":[],"oq":{"oq.1":{"pass":true,"measured":true,"status":"pass","evidence":"كلمات=1670 (الحد 1200)"},"oq.2":{"pass":true,"measured":true,"status":"pass","evidence":"مؤسسات=6 ['amazon.eg', 'cpa.gov.eg', 'europa.eu', 'media-amazon.com', 'oecd.org', 'upu.int']"},"oq.3":{"pass":true,"measured":true,"status":"pass","evidence":"غير ويكيميديا=6 ['amazon.eg', 'cpa.gov.eg', 'europa.eu', 'media-amazon.com', 'oecd.org', 'upu.int']"},"oq.4":{"pass":true,"measured":true,"status":"pass","evidence":"روابط داخلية=7 · رابط الرئيسية=True"},"oq.5":{"pass":true,"measured":true,"status":"pass","evidence":"جملة × أو ÷ بناتج=True"},"oq.5b":{"pass":true,"measured":true,"status":"pass","evidence":"جملة بأي عملية بناتج=True"},"oq.6":{"pass":false,"measured":true,"status":"fail","evidence":"روابط ميتة (داخلي+خارجي)=فيه"},"oq.7":{"pass":true,"measured":true,"status":"pass","evidence":"روابط داخلة=10"},"oq.8":{"pass":true,"measured":true,"status":"pass","evidence":"تكرار العنوان=1"},"oq.9":{"pass":true,"measured":true,"status":"pass","evidence":"canonical=https://9amazon.blogspot.com/2026/12/blog-post.html"},"oq.10":{"pass":true,"measured":true,"status":"pass","evidence":"lang=ar dir=rtl"},"oq.11":{"pass":true,"measured":true,"status":"pass","evidence":"مصادر مميزة=7 · نطاقات فوق السقف 3=صفر"},"oq.12":{"pass":true,"measured":true,"status":"pass","evidence":"شكل واحد بـalt وصفي=True · صور=4 (المعلومة والترخيص مراجعة بشرية)"}},"calc_review":[{"sentence":"وبالقسمة: 250 ÷ 450 = 0.56، يعني حوالي 56% من السلة بس هي المؤهلة، والـ44% الباقية بتقع من الحد رغم إنها","numbers":["250","450","0.56","56","44"],"units":["%"],"sign":"=","ops":["÷"]},{"sentence":"المنتج لو كان من أمازون وانت ضفت حاجة بـ60 جنيه من أمازون كمان: المؤهل للشحن المجاني: 350 + 60 = 410 جنيه، فوق الـ400","numbers":["60","350","60","410","400"],"units":["جنيه"],"sign":"=","ops":["+"]},{"sentence":"ه 35 جنيه = 435 جنيه إجمالي، ولو زودت 10 جنيه بس على الطلب ممكن الشحن يتشال، والفرق = 435 − 410 = 25 جنيه في صالحك","numbers":["35","435","10","435","410","25"],"units":["جم","جنيه"],"sign":"=","ops":["−"]},{"sentence":"card-tag[data-label]');for(var i=0;i<tags","numbers":["0"],"units":[],"sign":"=","ops":[]},{"sentence":"forEach(function(lab){var u='/feeds/posts/summary/-/'+encodeURIComponent(lab)+'?alt=json&max-results=6';fetch(u)","numbers":["6"],"units":[],"sign":"=","ops":["+"]}],"checks":{"oq.1":true,"oq.2":true,"oq.3":true,"oq.4":true,"oq.5":true,"oq.5b":true,"oq.6":false,"oq.7":true,"oq.8":true,"oq.9":true,"oq.10":true,"oq.11":true,"oq.12":true},"core":["oq.1","oq.2","oq.3","oq.4","oq.5","oq.6","oq.7","oq.8","oq.9","oq.10","oq.11","oq.12"]},{"url":"https://9amazon.blogspot.com/2026/12/blog-post_09.html","type":"article","type_label":"مقال","sitemap":"include_if_pass","status":200,"type_why":"قاعدة URL لبلوجر: ^/\\d{4}/\\d{2}/[^/]+\\.html$","eligible":true,"declared_type":null,"unclassified":false,"type_source":"url_rule","type_conflict":null,"passed_oq":12,"passed_oq_any":13,"words":1480,"words_independent":1297,"count_mismatch":true,"title":"تتبع طرد أمازون مصر: شركات الشحن وأرقامها وإيه بيحصل بعد 3 محاولات | عالم واحد","reasons":[],"warnings":[],"oq":{"oq.1":{"pass":true,"measured":true,"status":"pass","evidence":"كلمات=1480 (الحد 1200)"},"oq.2":{"pass":true,"measured":true,"status":"pass","evidence":"مؤسسات=5 ['amazon.eg', 'aramex.com', 'bosta.co', 'egyptexpress.com.eg', 'mylerz.com']"},"oq.3":{"pass":true,"measured":true,"status":"pass","evidence":"غير ويكيميديا=5 ['amazon.eg', 'aramex.com', 'bosta.co', 'egyptexpress.com.eg', 'mylerz.com']"},"oq.4":{"pass":true,"measured":true,"status":"pass","evidence":"روابط داخلية=8 · رابط الرئيسية=True"},"oq.5":{"pass":true,"measured":true,"status":"pass","evidence":"جملة × أو ÷ بناتج=True"},"oq.5b":{"pass":true,"measured":true,"status":"pass","evidence":"جملة بأي عملية بناتج=True"},"oq.6":{"pass":true,"measured":true,"status":"pass","evidence":"روابط ميتة (داخلي+خارجي)=لا"},"oq.7":{"pass":true,"measured":true,"status":"pass","evidence":"روابط داخلة=7"},"oq.8":{"pass":true,"measured":true,"status":"pass","evidence":"تكرار العنوان=1"},"oq.9":{"pass":true,"measured":true,"status":"pass","evidence":"canonical=https://9amazon.blogspot.com/2026/12/blog-post_09.html"},"oq.10":{"pass":true,"measured":true,"status":"pass","evidence":"lang=ar dir=rtl"},"oq.11":{"pass":true,"measured":true,"status":"pass","evidence":"مصادر مميزة=6 · نطاقات فوق السقف 3=صفر"},"oq.12":{"pass":true,"measured":true,"status":"pass","evidence":"شكل واحد بـalt وصفي=True · صور=3 (المعلومة والترخيص مراجعة بشرية)"}},"calc_review":[{"sentence":"والحساب كده: 12 × 7 = 84 ساعة لـEG Express، و8 × 6 = 48 ساعة لـMylerz، والفرق بينهم 84 − 48 = 36 ساعة في الأسبوع","numbers":["12","7","84","8","6","48","84","48","36"],"units":["ساعة"],"sign":"=","ops":["×","−"]},{"sentence":"card-tag[data-label]');for(var i=0;i<tags","numbers":["0"],"units":[],"sign":"=","ops":[]},{"sentence":"forEach(function(lab){var u='/feeds/posts/summary/-/'+encodeURIComponent(lab)+'?alt=json&max-results=6';fetch(u)","numbers":["6"],"units":[],"sign":"=","ops":["+"]}],"checks":{"oq.1":true,"oq.2":true,"oq.3":true,"oq.4":true,"oq.5":true,"oq.5b":true,"oq.6":true,"oq.7":true,"oq.8":true,"oq.9":true,"oq.10":true,"oq.11":true,"oq.12":true},"core":["oq.1","oq.2","oq.3","oq.4","oq.5","oq.6","oq.7","oq.8","oq.9","oq.10","oq.11","oq.12"]},{"url":"https://9amazon.blogspot.com/2026/12/blog-post_11.html","type":"article","type_label":"مقال","sitemap":"include_if_pass","status":200,"type_why":"قاعدة URL لبلوجر: ^/\\d{4}/\\d{2}/[^/]+\\.html$","eligible":false,"declared_type":null,"unclassified":false,"type_source":"url_rule","type_conflict":null,"passed_oq":11,"passed_oq_any":12,"words":1589,"words_independent":1375,"count_mismatch":true,"title":"إزاي تختار لابتوب للدراسة من أمازون مصر | عالم واحد","reasons":[{"id":"oq.12","title":"صورة واحدة على الأقل بـalt وصفي","status":"fail","evidence":"شكل واحد بـalt وصفي=False · صور=3 (المعلومة والترخيص مراجعة بشرية)"}],"warnings":[],"oq":{"oq.1":{"pass":true,"measured":true,"status":"pass","evidence":"كلمات=1589 (الحد 1200)"},"oq.2":{"pass":true,"measured":true,"status":"pass","evidence":"مؤسسات=5 ['amazon.eg', 'intel.com', 'iso.org', 'microsoft.com', 'tra.gov.eg']"},"oq.3":{"pass":true,"measured":true,"status":"pass","evidence":"غير ويكيميديا=5 ['amazon.eg', 'intel.com', 'iso.org', 'microsoft.com', 'tra.gov.eg']"},"oq.4":{"pass":true,"measured":true,"status":"pass","evidence":"روابط داخلية=7 · رابط الرئيسية=True"},"oq.5":{"pass":true,"measured":true,"status":"pass","evidence":"جملة × أو ÷ بناتج=True"},"oq.5b":{"pass":true,"measured":true,"status":"pass","evidence":"جملة بأي عملية بناتج=True"},"oq.6":{"pass":true,"measured":true,"status":"pass","evidence":"روابط ميتة (داخلي+خارجي)=لا"},"oq.7":{"pass":true,"measured":true,"status":"pass","evidence":"روابط داخلة=2"},"oq.8":{"pass":true,"measured":true,"status":"pass","evidence":"تكرار العنوان=1"},"oq.9":{"pass":true,"measured":true,"status":"pass","evidence":"canonical=https://9amazon.blogspot.com/2026/12/blog-post_11.html"},"oq.10":{"pass":true,"measured":true,"status":"pass","evidence":"lang=ar dir=rtl"},"oq.11":{"pass":true,"measured":true,"status":"pass","evidence":"مصادر مميزة=6 · نطاقات فوق السقف 3=صفر"},"oq.12":{"pass":false,"measured":true,"status":"fail","evidence":"شكل واحد بـalt وصفي=False · صور=3 (المعلومة والترخيص مراجعة بشرية)"}},"calc_review":[{"sentence":"على لابتوب بـ25 ألف جنيه و12 شهر بنسبة 2.95٪: 25000 × 0.0295 × 12 = 8850 جنيه فايدة، وإجمالي 33850 جنيه، وقسط شهري 2820 جنيه","numbers":["25","12","2.95","25000","0.0295","12","8850","33850","2820"],"units":["ألف","جنيه"],"sign":"=","ops":["×"]},{"sentence":"طارية 45 واط/ساعة، والاستهلاك المتوسط وانت بتشتغل على متصفح ووورد حوالي 8 واط، المدة = 45 ÷ 8 = 5.6 ساعة","numbers":["45","8","45","8","5.6"],"units":["ساعة","واط"],"sign":"=","ops":["÷"]},{"sentence":"وحساب يوضّح الفرق: 4 جيجابايت = 4 × 1024 = 4096 ميجابايت، وكل تاب مفتوح بياخد جزء منها، عشان كده الرام بتخلص قبل ما المعالج ي","numbers":["4","4","1024","4096"],"units":["بايت"],"sign":"=","ops":["×"]},{"sentence":"card-tag[data-label]');for(var i=0;i<tags","numbers":["0"],"units":[],"sign":"=","ops":[]},{"sentence":"forEach(function(lab){var u='/feeds/posts/summary/-/'+encodeURIComponent(lab)+'?alt=json&max-results=6';fetch(u)","numbers":["6"],"units":[],"sign":"=","ops":["+"]}],"checks":{"oq.1":true,"oq.2":true,"oq.3":true,"oq.4":true,"oq.5":true,"oq.5b":true,"oq.6":true,"oq.7":true,"oq.8":true,"oq.9":true,"oq.10":true,"oq.11":true,"oq.12":false},"core":["oq.1","oq.2","oq.3","oq.4","oq.5","oq.6","oq.7","oq.8","oq.9","oq.10","oq.11","oq.12"]},{"url":"https://9amazon.blogspot.com/2026/12/10.html","type":"article","type_label":"مقال","sitemap":"include_if_pass","status":200,"type_why":"قاعدة URL لبلوجر: ^/\\d{4}/\\d{2}/[^/]+\\.html$","eligible":false,"declared_type":null,"unclassified":false,"type_source":"url_rule","type_conflict":null,"passed_oq":11,"passed_oq_any":12,"words":1649,"words_independent":1435,"count_mismatch":true,"title":"بطاقة هدايا أمازون مصر: مدة الصلاحية والقيمة الحقيقية للرصيد | عالم واحد","reasons":[{"id":"oq.6","title":"صفر روابط داخلية مكسورة","status":"fail","evidence":"روابط ميتة (داخلي+خارجي)=فيه"}],"warnings":[],"oq":{"oq.1":{"pass":true,"measured":true,"status":"pass","evidence":"كلمات=1649 (الحد 1200)"},"oq.2":{"pass":true,"measured":true,"status":"pass","evidence":"مؤسسات=5 ['amazon.eg', 'cbe.org.eg', 'consumerreports.org', 'cpa.gov.eg', 'worldbank.org']"},"oq.3":{"pass":true,"measured":true,"status":"pass","evidence":"غير ويكيميديا=5 ['amazon.eg', 'cbe.org.eg', 'consumerreports.org', 'cpa.gov.eg', 'worldbank.org']"},"oq.4":{"pass":true,"measured":true,"status":"pass","evidence":"روابط داخلية=8 · رابط الرئيسية=True"},"oq.5":{"pass":true,"measured":true,"status":"pass","evidence":"جملة × أو ÷ بناتج=True"},"oq.5b":{"pass":true,"measured":true,"status":"pass","evidence":"جملة بأي عملية بناتج=True"},"oq.6":{"pass":false,"measured":true,"status":"fail","evidence":"روابط ميتة (داخلي+خارجي)=فيه"},"oq.7":{"pass":true,"measured":true,"status":"pass","evidence":"روابط داخلة=1"},"oq.8":{"pass":true,"measured":true,"status":"pass","evidence":"تكرار العنوان=1"},"oq.9":{"pass":true,"measured":true,"status":"pass","evidence":"canonical=https://9amazon.blogspot.com/2026/12/10.html"},"oq.10":{"pass":true,"measured":true,"status":"pass","evidence":"lang=ar dir=rtl"},"oq.11":{"pass":true,"measured":true,"status":"pass","evidence":"مصادر مميزة=6 · نطاقات فوق السقف 3=صفر"},"oq.12":{"pass":true,"measured":true,"status":"pass","evidence":"شكل واحد بـalt وصفي=True · صور=4 (المعلومة والترخيص مراجعة بشرية)"}},"calc_review":[{"sentence":"وحساب بسيط يوضّح المدة: 10 سنين = 10 × 12 = 120 شهر، ولو قسمناها على 30 يوم = 3600 يوم تقريبًا","numbers":["10","10","12","120","30","3600"],"units":["سم","يوم"],"sign":"=","ops":["×"]},{"sentence":"card-tag[data-label]');for(var i=0;i<tags","numbers":["0"],"units":[],"sign":"=","ops":[]},{"sentence":"forEach(function(lab){var u='/feeds/posts/summary/-/'+encodeURIComponent(lab)+'?alt=json&max-results=6';fetch(u)","numbers":["6"],"units":[],"sign":"=","ops":["+"]}],"checks":{"oq.1":true,"oq.2":true,"oq.3":true,"oq.4":true,"oq.5":true,"oq.5b":true,"oq.6":false,"oq.7":true,"oq.8":true,"oq.9":true,"oq.10":true,"oq.11":true,"oq.12":true},"core":["oq.1","oq.2","oq.3","oq.4","oq.5","oq.6","oq.7","oq.8","oq.9","oq.10","oq.11","oq.12"]},{"url":"https://9amazon.blogspot.com/2026/12/blog-post_654.html","type":"article","type_label":"مقال","sitemap":"include_if_pass","status":200,"type_why":"قاعدة URL لبلوجر: ^/\\d{4}/\\d{2}/[^/]+\\.html$","eligible":false,"declared_type":null,"unclassified":false,"type_source":"url_rule","type_conflict":null,"passed_oq":11,"passed_oq_any":12,"words":1618,"words_independent":1421,"count_mismatch":true,"title":"ليه سعر المنتج بيتغير على أمازون: مين بيحدد السعر وقد إيه منه تضخم | عالم واحد","reasons":[{"id":"oq.12","title":"صورة واحدة على الأقل بـalt وصفي","status":"fail","evidence":"شكل واحد بـalt وصفي=False · صور=4 (المعلومة والترخيص مراجعة بشرية)"}],"warnings":[],"oq":{"oq.1":{"pass":true,"measured":true,"status":"pass","evidence":"كلمات=1618 (الحد 1200)"},"oq.2":{"pass":true,"measured":true,"status":"pass","evidence":"مؤسسات=6 ['amazon.eg', 'asa.org.uk', 'cbe.org.eg', 'consumerreports.org', 'media-amazon.com', 'which.co.uk']"},"oq.3":{"pass":true,"measured":true,"status":"pass","evidence":"غير ويكيميديا=6 ['amazon.eg', 'asa.org.uk', 'cbe.org.eg', 'consumerreports.org', 'media-amazon.com', 'which.co.uk']"},"oq.4":{"pass":true,"measured":true,"status":"pass","evidence":"روابط داخلية=7 · رابط الرئيسية=True"},"oq.5":{"pass":true,"measured":true,"status":"pass","evidence":"جملة × أو ÷ بناتج=True"},"oq.5b":{"pass":true,"measured":true,"status":"pass","evidence":"جملة بأي عملية بناتج=True"},"oq.6":{"pass":true,"measured":true,"status":"pass","evidence":"روابط ميتة (داخلي+خارجي)=لا"},"oq.7":{"pass":true,"measured":true,"status":"pass","evidence":"روابط داخلة=3"},"oq.8":{"pass":true,"measured":true,"status":"pass","evidence":"تكرار العنوان=1"},"oq.9":{"pass":true,"measured":true,"status":"pass","evidence":"canonical=https://9amazon.blogspot.com/2026/12/blog-post_654.html"},"oq.10":{"pass":true,"measured":true,"status":"pass","evidence":"lang=ar dir=rtl"},"oq.11":{"pass":true,"measured":true,"status":"pass","evidence":"مصادر مميزة=7 · نطاقات فوق السقف 3=صفر"},"oq.12":{"pass":false,"measured":true,"status":"fail","evidence":"شكل واحد بـalt وصفي=False · صور=4 (المعلومة والترخيص مراجعة بشرية)"}},"calc_review":[{"sentence":"لو وزعنا المعدل على 12 شهر: (1.143)^(1÷12) − 1 = 1.12٪ في الشهر","numbers":["12","1.143","1","12","1","1.12"],"units":[],"sign":"=","ops":["÷","−"]},{"sentence":"وحساب يوضّح حجم الفرق: منتج كان بـ4500 جنيه وبقى 4900، الفرق = 4900 − 4500 = 400 جنيه، والنسبة = 400 ÷ 4500 = 8.9% تقريبًا في يوم واحد","numbers":["4500","4900","4900","4500","400","400","4500","8.9"],"units":["%","جنيه"],"sign":"=","ops":["÷","−"]},{"sentence":"org حساب التضخم الشهري في هذا المقال: (1.143)^(1÷12) − 1 = 1.12٪ شهريًا، من معدل سنوي 14.3٪","numbers":["1.143","1","12","1","1.12","14.3"],"units":[],"sign":"=","ops":["÷","−"]},{"sentence":"uk حساب التضخم الشهري في هذا المقال: (1.143)^(1÷12) − 1 = 1.12٪ شهريًا، من معدل سنوي 14.3٪","numbers":["1.143","1","12","1","1.12","14.3"],"units":[],"sign":"=","ops":["÷","−"]},{"sentence":"card-tag[data-label]');for(var i=0;i<tags","numbers":["0"],"units":[],"sign":"=","ops":[]},{"sentence":"forEach(function(lab){var u='/feeds/posts/summary/-/'+encodeURIComponent(lab)+'?alt=json&max-results=6';fetch(u)","numbers":["6"],"units":[],"sign":"=","ops":["+"]}],"checks":{"oq.1":true,"oq.2":true,"oq.3":true,"oq.4":true,"oq.5":true,"oq.5b":true,"oq.6":true,"oq.7":true,"oq.8":true,"oq.9":true,"oq.10":true,"oq.11":true,"oq.12":false},"core":["oq.1","oq.2","oq.3","oq.4","oq.5","oq.6","oq.7","oq.8","oq.9","oq.10","oq.11","oq.12"]},{"url":"https://9amazon.blogspot.com/2026/12/blog-post_678.html","type":"article","type_label":"مقال","sitemap":"include_if_pass","status":200,"type_why":"قاعدة URL لبلوجر: ^/\\d{4}/\\d{2}/[^/]+\\.html$","eligible":false,"declared_type":null,"unclassified":false,"type_source":"url_rule","type_conflict":null,"passed_oq":10,"passed_oq_any":11,"words":1517,"words_independent":1286,"count_mismatch":true,"title":"شنطة المدرسة: الوزن والمقاس المناسب لعمر طفلك | عالم واحد","reasons":[{"id":"oq.7","title":"الصفحة مش يتيمة","status":"fail","evidence":"روابط داخلة=0"},{"id":"oq.12","title":"صورة واحدة على الأقل بـalt وصفي","status":"fail","evidence":"شكل واحد بـalt وصفي=False · صور=3 (المعلومة والترخيص مراجعة بشرية)"}],"warnings":[],"oq":{"oq.1":{"pass":true,"measured":true,"status":"pass","evidence":"كلمات=1517 (الحد 1200)"},"oq.2":{"pass":true,"measured":true,"status":"pass","evidence":"مؤسسات=5 ['bmj.com', 'chla.org', 'clevelandclinic.org', 'healthychildren.org', 'who.int']"},"oq.3":{"pass":true,"measured":true,"status":"pass","evidence":"غير ويكيميديا=5 ['bmj.com', 'chla.org', 'clevelandclinic.org', 'healthychildren.org', 'who.int']"},"oq.4":{"pass":true,"measured":true,"status":"pass","evidence":"روابط داخلية=8 · رابط الرئيسية=True"},"oq.5":{"pass":true,"measured":true,"status":"pass","evidence":"جملة × أو ÷ بناتج=True"},"oq.5b":{"pass":true,"measured":true,"status":"pass","evidence":"جملة بأي عملية بناتج=True"},"oq.6":{"pass":true,"measured":true,"status":"pass","evidence":"روابط ميتة (داخلي+خارجي)=لا"},"oq.7":{"pass":false,"measured":true,"status":"fail","evidence":"روابط داخلة=0"},"oq.8":{"pass":true,"measured":true,"status":"pass","evidence":"تكرار العنوان=1"},"oq.9":{"pass":true,"measured":true,"status":"pass","evidence":"canonical=https://9amazon.blogspot.com/2026/12/blog-post_678.html"},"oq.10":{"pass":true,"measured":true,"status":"pass","evidence":"lang=ar dir=rtl"},"oq.11":{"pass":true,"measured":true,"status":"pass","evidence":"مصادر مميزة=6 · نطاقات فوق السقف 3=صفر"},"oq.12":{"pass":false,"measured":true,"status":"fail","evidence":"شكل واحد بـalt وصفي=False · صور=3 (المعلومة والترخيص مراجعة بشرية)"}},"calc_review":[{"sentence":"وحساب بسيط يوضح التحويل: 80 باوند × 0.4536 = 36.3 كيلوجرام، ومنها 15% تطلع 36.3 × 0.15 = 5.4 كيلوجرام، وهو نفس حد الشنطة اللي في الجدول","numbers":["80","0.4536","36.3","15","36.3","0.15","5.4"],"units":["%","جرام","كيلوجرام"],"sign":"=","ops":["×"]},{"sentence":"card-tag[data-label]');for(var i=0;i<tags","numbers":["0"],"units":[],"sign":"=","ops":[]},{"sentence":"forEach(function(lab){var u='/feeds/posts/summary/-/'+encodeURIComponent(lab)+'?alt=json&max-results=6';fetch(u)","numbers":["6"],"units":[],"sign":"=","ops":["+"]}],"checks":{"oq.1":true,"oq.2":true,"oq.3":true,"oq.4":true,"oq.5":true,"oq.5b":true,"oq.6":true,"oq.7":false,"oq.8":true,"oq.9":true,"oq.10":true,"oq.11":true,"oq.12":false},"core":["oq.1","oq.2","oq.3","oq.4","oq.5","oq.6","oq.7","oq.8","oq.9","oq.10","oq.11","oq.12"]},{"url":"https://9amazon.blogspot.com/2026/12/3.html","type":"article","type_label":"مقال","sitemap":"include_if_pass","status":200,"type_why":"قاعدة URL لبلوجر: ^/\\d{4}/\\d{2}/[^/]+\\.html$","eligible":false,"declared_type":null,"unclassified":false,"type_source":"url_rule","type_conflict":null,"passed_oq":11,"passed_oq_any":12,"words":1589,"words_independent":1396,"count_mismatch":true,"title":"الفرق بين سماعات البلوتوث الأصلية والمقلدة: 3 اختبارات | عالم واحد","reasons":[{"id":"oq.12","title":"صورة واحدة على الأقل بـalt وصفي","status":"fail","evidence":"شكل واحد بـalt وصفي=False · صور=3 (المعلومة والترخيص مراجعة بشرية)"}],"warnings":[],"oq":{"oq.1":{"pass":true,"measured":true,"status":"pass","evidence":"كلمات=1589 (الحد 1200)"},"oq.2":{"pass":true,"measured":true,"status":"pass","evidence":"مؤسسات=5 ['amazon.eg', 'apple.com', 'bluetooth.com', 'iso.org', 'tra.gov.eg']"},"oq.3":{"pass":true,"measured":true,"status":"pass","evidence":"غير ويكيميديا=5 ['amazon.eg', 'apple.com', 'bluetooth.com', 'iso.org', 'tra.gov.eg']"},"oq.4":{"pass":true,"measured":true,"status":"pass","evidence":"روابط داخلية=9 · رابط الرئيسية=True"},"oq.5":{"pass":true,"measured":true,"status":"pass","evidence":"جملة × أو ÷ بناتج=True"},"oq.5b":{"pass":true,"measured":true,"status":"pass","evidence":"جملة بأي عملية بناتج=True"},"oq.6":{"pass":true,"measured":true,"status":"pass","evidence":"روابط ميتة (داخلي+خارجي)=لا"},"oq.7":{"pass":true,"measured":true,"status":"pass","evidence":"روابط داخلة=1"},"oq.8":{"pass":true,"measured":true,"status":"pass","evidence":"تكرار العنوان=1"},"oq.9":{"pass":true,"measured":true,"status":"pass","evidence":"canonical=https://9amazon.blogspot.com/2026/12/3.html"},"oq.10":{"pass":true,"measured":true,"status":"pass","evidence":"lang=ar dir=rtl"},"oq.11":{"pass":true,"measured":true,"status":"pass","evidence":"مصادر مميزة=6 · نطاقات فوق السقف 3=صفر"},"oq.12":{"pass":false,"measured":true,"status":"fail","evidence":"شكل واحد بـalt وصفي=False · صور=3 (المعلومة والترخيص مراجعة بشرية)"}},"calc_review":[{"sentence":"مثال محسوب: علبة فيها بطارية 500 مللي أمبير + سماعتين كل واحدة 50 = 600 مللي أمبير إجمالي","numbers":["500","50","600"],"units":["مل"],"sign":"=","ops":["+"]},{"sentence":"الطاقة = 600 × 3.7 = 2220 مللي واط/ساعة","numbers":["600","3.7","2220"],"units":["ساعة","مل","واط"],"sign":"=","ops":["×"]},{"sentence":"وحساب بسيط للبطارية: علبة فيها 500 مللي أمبير + سماعتين كل واحدة 50 = 500 + 100 = 600 مللي أمبير إجمالي، وده الرقم اللي بيتقسم على الاستهلاك عشان تطلع ساعات التشغيل","numbers":["500","50","500","100","600"],"units":["مل"],"sign":"=","ops":["+"]},{"sentence":"card-tag[data-label]');for(var i=0;i<tags","numbers":["0"],"units":[],"sign":"=","ops":[]},{"sentence":"forEach(function(lab){var u='/feeds/posts/summary/-/'+encodeURIComponent(lab)+'?alt=json&max-results=6';fetch(u)","numbers":["6"],"units":[],"sign":"=","ops":["+"]}],"checks":{"oq.1":true,"oq.2":true,"oq.3":true,"oq.4":true,"oq.5":true,"oq.5b":true,"oq.6":true,"oq.7":true,"oq.8":true,"oq.9":true,"oq.10":true,"oq.11":true,"oq.12":false},"core":["oq.1","oq.2","oq.3","oq.4","oq.5","oq.6","oq.7","oq.8","oq.9","oq.10","oq.11","oq.12"]},{"url":"https://9amazon.blogspot.com/2026/12/blog-post_10.html","type":"article","type_label":"مقال","sitemap":"include_if_pass","status":200,"type_why":"قاعدة URL لبلوجر: ^/\\d{4}/\\d{2}/[^/]+\\.html$","eligible":false,"declared_type":null,"unclassified":false,"type_source":"url_rule","type_conflict":null,"passed_oq":11,"passed_oq_any":12,"words":1694,"words_independent":1484,"count_mismatch":true,"title":"إزاي تقرا تقييمات المنتج من غير ما تنخدع؟ | عالم واحد","reasons":[{"id":"oq.12","title":"صورة واحدة على الأقل بـalt وصفي","status":"fail","evidence":"شكل واحد بـalt وصفي=False · صور=3 (المعلومة والترخيص مراجعة بشرية)"}],"warnings":[],"oq":{"oq.1":{"pass":true,"measured":true,"status":"pass","evidence":"كلمات=1694 (الحد 1200)"},"oq.2":{"pass":true,"measured":true,"status":"pass","evidence":"مؤسسات=5 ['amazon.eg', 'asa.org.uk', 'consumerreports.org', 'ecfr.gov', 'ftc.gov']"},"oq.3":{"pass":true,"measured":true,"status":"pass","evidence":"غير ويكيميديا=5 ['amazon.eg', 'asa.org.uk', 'consumerreports.org', 'ecfr.gov', 'ftc.gov']"},"oq.4":{"pass":true,"measured":true,"status":"pass","evidence":"روابط داخلية=7 · رابط الرئيسية=True"},"oq.5":{"pass":true,"measured":true,"status":"pass","evidence":"جملة × أو ÷ بناتج=True"},"oq.5b":{"pass":true,"measured":true,"status":"pass","evidence":"جملة بأي عملية بناتج=True"},"oq.6":{"pass":true,"measured":true,"status":"pass","evidence":"روابط ميتة (داخلي+خارجي)=لا"},"oq.7":{"pass":true,"measured":true,"status":"pass","evidence":"روابط داخلة=5"},"oq.8":{"pass":true,"measured":true,"status":"pass","evidence":"تكرار العنوان=1"},"oq.9":{"pass":true,"measured":true,"status":"pass","evidence":"canonical=https://9amazon.blogspot.com/2026/12/blog-post_10.html"},"oq.10":{"pass":true,"measured":true,"status":"pass","evidence":"lang=ar dir=rtl"},"oq.11":{"pass":true,"measured":true,"status":"pass","evidence":"مصادر مميزة=6 · نطاقات فوق السقف 3=صفر"},"oq.12":{"pass":false,"measured":true,"status":"fail","evidence":"شكل واحد بـalt وصفي=False · صور=3 (المعلومة والترخيص مراجعة بشرية)"}},"calc_review":[{"sentence":"وحساب بسيط للنسبة: 100 تقييم و90 منهم راضيين = 90 ÷ 100 = 90%، لكن لو التقييمات 5 بس و4 راضيين = 80%، والفارق في الثقة بين الرقمين كبير رغم إ","numbers":["100","90","90","100","90","5","4","80"],"units":["%"],"sign":"=","ops":["÷"]},{"sentence":"card-tag[data-label]');for(var i=0;i<tags","numbers":["0"],"units":[],"sign":"=","ops":[]},{"sentence":"forEach(function(lab){var u='/feeds/posts/summary/-/'+encodeURIComponent(lab)+'?alt=json&max-results=6';fetch(u)","numbers":["6"],"units":[],"sign":"=","ops":["+"]}],"checks":{"oq.1":true,"oq.2":true,"oq.3":true,"oq.4":true,"oq.5":true,"oq.5b":true,"oq.6":true,"oq.7":true,"oq.8":true,"oq.9":true,"oq.10":true,"oq.11":true,"oq.12":false},"core":["oq.1","oq.2","oq.3","oq.4","oq.5","oq.6","oq.7","oq.8","oq.9","oq.10","oq.11","oq.12"]}],"fingerprint":"7980de8f547be102:14","spec_hash":"eb2ba4faa92ef7aa"}
+{
+ "url": "https://9amazon.blogspot.com",
+ "platform": "blogger",
+ "checked_at": "2026-12-15T03:41:17+0000",
+ "checker_version": "1.10.7",
+ "pages_checked": 14,
+ "pages_discovered": 15,
+ "crawl": {
+  "found": 11,
+  "cut": false,
+  "seconds": 16.6,
+  "budget_s": 90,
+  "depth": 3
+ },
+ "google": {
+  "pass": 40,
+  "fail": 11,
+  "not_measured": 5,
+  "na": 0,
+  "pct": 78.4,
+  "band": {
+   "min": 60,
+   "key": "needs_fixes",
+   "label": "محتاج إصلاحات"
+  },
+  "blockers": []
+ },
+ "overqualified": {
+  "pages": 14,
+  "scope": "مقالات بس (type=article)",
+  "pages_all12": 1,
+  "pct": 7.1,
+  "pages_all12_confirmed": 1,
+  "pages_all12_any_operator": 1,
+  "pct_any_operator": 7.1,
+  "note": "all12 = صفر بنود فاشلة بين البنود المقيسة؛ confirmed = ومفيش بند غير مقيس كمان."
+ },
+ "gate": {
+  "merged_number": "مفيش رقم مدمج بالقصد: النتيجة مفصولة بالنوع في by_type",
+  "articles": {
+   "pages": 14,
+   "eligible": 1,
+   "pct": 7.1
+  },
+  "index_pages": {
+   "pages": 0,
+   "eligible": 0,
+   "pct": null
+  },
+  "service_pages": 0,
+  "by_type": {
+   "article": {
+    "pages": 14,
+    "pass": 1,
+    "fail": 13,
+    "not_measured": 0,
+    "unclassified": 0,
+    "type_conflicts": 0,
+    "note": "pass + fail + not_measured = الصفحات المقيسة؛ not_measured مش pass: الرقم ناقص لحد المراجعة."
+   }
+  },
+  "blocked_pages": 0,
+  "not_yet_article": {
+   "count": 13,
+   "why": [
+    {
+     "url": "https://9amazon.blogspot.com/2026/12/blog-post_12.html",
+     "reasons": [
+      "oq.6",
+      "oq.12"
+     ]
+    },
+    {
+     "url": "https://9amazon.blogspot.com/2026/12/200.html",
+     "reasons": [
+      "oq.6"
+     ]
+    },
+    {
+     "url": "https://9amazon.blogspot.com/2026/12/30.html",
+     "reasons": [
+      "oq.6"
+     ]
+    },
+    {
+     "url": "https://9amazon.blogspot.com/2026/12/amazon-eg-returns-guide.html",
+     "reasons": [
+      "oq.6"
+     ]
+    },
+    {
+     "url": "https://9amazon.blogspot.com/2026/12/12.html",
+     "reasons": [
+      "oq.6"
+     ]
+    },
+    {
+     "url": "https://9amazon.blogspot.com/2026/12/29.html",
+     "reasons": [
+      "oq.6"
+     ]
+    },
+    {
+     "url": "https://9amazon.blogspot.com/2026/12/blog-post.html",
+     "reasons": [
+      "oq.6"
+     ]
+    },
+    {
+     "url": "https://9amazon.blogspot.com/2026/12/blog-post_11.html",
+     "reasons": [
+      "oq.12"
+     ]
+    },
+    {
+     "url": "https://9amazon.blogspot.com/2026/12/10.html",
+     "reasons": [
+      "oq.6"
+     ]
+    },
+    {
+     "url": "https://9amazon.blogspot.com/2026/12/blog-post_654.html",
+     "reasons": [
+      "oq.12"
+     ]
+    },
+    {
+     "url": "https://9amazon.blogspot.com/2026/12/blog-post_678.html",
+     "reasons": [
+      "oq.7",
+      "oq.12"
+     ]
+    },
+    {
+     "url": "https://9amazon.blogspot.com/2026/12/3.html",
+     "reasons": [
+      "oq.12"
+     ]
+    },
+    {
+     "url": "https://9amazon.blogspot.com/2026/12/blog-post_10.html",
+     "reasons": [
+      "oq.12"
+     ]
+    }
+   ]
+  },
+  "criteria": [
+   "oq.1",
+   "oq.2",
+   "oq.3",
+   "oq.4",
+   "oq.5b",
+   "oq.6",
+   "oq.7",
+   "oq.8",
+   "oq.9",
+   "oq.10",
+   "oq.11",
+   "oq.12"
+  ],
+  "site_blocker_fails": [],
+  "warnings_note": "أي بند غير مقيس بيظهر كتحذير ومش بيأهل الصفحة تلقائيًا — الأهلية بتتحسب على المقيس بس، والباقي بيظهر في الشاشة."
+ },
+ "items": [
+  {
+   "id": "1.1",
+   "stage": 1,
+   "title": "الموقع يعمل دون أخطاء",
+   "status": "pass",
+   "evidence": "الرئيسية 200 · الصفحات [200, 200, 200, 200, 200, 200, 200, 200, 200, 200, 200, 200, 200, 200]",
+   "blocker": true,
+   "fix": "Blogger: الإعدادات ← الأساسي، وتأكد إن المدونة مش محذوفة ولا معلّقة، وافتح كل صفحة من قائمة الصفحات."
+  },
+  {
+   "id": "1.2",
+   "stage": 1,
+   "title": "HTTPS وشهادة SSL سليمة",
+   "status": "pass",
+   "evidence": "https status=200 error=none",
+   "blocker": true,
+   "fix": "Blogger: الإعدادات ← HTTPS ← متاح: مفعّل."
+  },
+  {
+   "id": "1.3",
+   "stage": 1,
+   "title": "إصدار أساسي موحد للدومين",
+   "status": "pass",
+   "evidence": "www.9amazon.blogspot.com status=0 final=https://www.9amazon.blogspot.com/",
+   "blocker": false,
+   "fix": "Blogger: عنوان المدونة في الإعدادات هو المصدر الوحيد؛ شيل أي دومين مخصص مكرر."
+  },
+  {
+   "id": "1.4",
+   "stage": 1,
+   "title": "روابط HTTP تحول إلى HTTPS",
+   "status": "pass",
+   "evidence": "http -> 200 https://9amazon.blogspot.com/",
+   "blocker": true,
+   "fix": "Blogger: الإعدادات ← HTTPS ← إعادة التوجيه: مفعّل."
+  },
+  {
+   "id": "1.5",
+   "stage": 1,
+   "title": "لا توجد حلقات تحويل",
+   "status": "pass",
+   "evidence": "سلسلة التحويل: [0]",
+   "blocker": false,
+   "fix": "Blogger: شيل الدومين المخصص المكرر أو إعداد HTTPS المتعارض."
+  },
+  {
+   "id": "1.6",
+   "stage": 1,
+   "title": "السيرفر مستقر بلا أخطاء 5xx",
+   "status": "pass",
+   "evidence": "5xx=0 من 15 طلب",
+   "blocker": false,
+   "fix": "Blogger: أخطاء 5xx من المنصة نفسها؛ أعد الفحص بعد ساعة وسجّل النتيجة."
+  },
+  {
+   "id": "1.7",
+   "stage": 1,
+   "title": "الصفحات المهمة تعيد 200",
+   "status": "pass",
+   "evidence": "الرئيسية 200 · الصفحات [200, 200, 200, 200, 200, 200, 200, 200, 200, 200, 200, 200, 200, 200] · sitemap ok",
+   "blocker": true,
+   "fix": "Blogger: تأكد إن كل مقال منشور (مش مسودة) وإن sitemap.xml بيرجع 200."
+  },
+  {
+   "id": "1.8",
+   "stage": 1,
+   "title": "لا صفحات أساسية تتطلب تسجيل دخول",
+   "status": "pass",
+   "evidence": "401/403=[]",
+   "blocker": true,
+   "fix": "Blogger: الإعدادات ← الخصوصية ← «مرئي لمحركات البحث»: مفعّل، والمدونة مش خاصة."
+  },
+  {
+   "id": "2.1",
+   "stage": 2,
+   "title": "robots.txt موجود أو إعداداته صحيحة",
+   "status": "pass",
+   "evidence": "robots.txt 200 · 147 بايت",
+   "blocker": false,
+   "fix": "Blogger: robots.txt بيتولد تلقائيًا؛ إعدادات ← برامج الزحف: متحطش robots مخصص بيمنع."
+  },
+  {
+   "id": "2.2",
+   "stage": 2,
+   "title": "Robots.txt لا يمنع الصفحات المهمة",
+   "status": "pass",
+   "evidence": "Disallow=['Disallow: /search']",
+   "blocker": true,
+   "fix": "Blogger: إعدادات ← برامج الزحف والفهرسة ← robots.txt مخصص: شيل أي Disallow: /."
+  },
+  {
+   "id": "2.3",
+   "stage": 2,
+   "title": "لا يوجد Meta Noindex غير مقصود",
+   "status": "pass",
+   "evidence": "noindex على 0 صفحة مش مؤهلة من الأصل (مسموح) — مفيش صفحة مؤهلة عليها noindex",
+   "blocker": true,
+   "fix": "Blogger: إعدادات ← برامج الزحف ← رؤوس robots مخصصة: شيل noindex، وتأكد إن المدونة مش خاصة."
+  },
+  {
+   "id": "2.4",
+   "stage": 2,
+   "title": "لا يوجد X-Robots-Tag مانع",
+   "status": "pass",
+   "evidence": "X-Robots-Tag noindex=0",
+   "blocker": true,
+   "fix": "Blogger: مش بيتحكم فيه من المدونة؛ لو ظهر فاتصل بالدعم أو غيّر الدومين المخصص."
+  },
+  {
+   "id": "2.5",
+   "stage": 2,
+   "title": "Googlebot يصل إلى المحتوى الأساسي",
+   "status": "pass",
+   "evidence": "Googlebot status=200 bytes=113472 من 113472",
+   "blocker": true,
+   "fix": "Blogger: شيل أي حجب جغرافي أو تحقق قبل المحتوى، وتأكد إن التعليقات مش بتخفي النص."
+  },
+  {
+   "id": "2.6",
+   "stage": 2,
+   "title": "المحتوى الأساسي يظهر لمحرك البحث",
+   "status": "pass",
+   "evidence": "كلمات HTML الخام=11542 (لو الصفحة SPA يبقى محتاج تنفيذ JS)",
+   "blocker": true,
+   "fix": "Blogger: المحتوى في HTML أصلًا؛ لو الصفحة بتعتمد على جافاسكربت خارجي انقل النص للقالب."
+  },
+  {
+   "id": "2.7",
+   "stage": 2,
+   "title": "لا توجد أخطاء Canonical",
+   "status": "pass",
+   "evidence": "ناقص=لا · هوست مختلف=لا",
+   "blocker": true,
+   "fix": "Blogger: canonical بيتولد تلقائي؛ متحطش canonical يدوي على دومين تاني في القالب."
+  },
+  {
+   "id": "2.8",
+   "stage": 2,
+   "title": "كل صفحة أساسية تستخدم Canonical صحيح",
+   "status": "pass",
+   "evidence": "canonical مختلف: لا شيء",
+   "blocker": true,
+   "fix": "Blogger: لو canonical بيشاور على نسخة www والرابط بدونها، ظبط إعداد الدومين."
+  },
+  {
+   "id": "2.9",
+   "stage": 2,
+   "title": "لا صفحات مهمة محجوبة بإعدادات المنصة",
+   "status": "pass",
+   "evidence": "تركيب 2.3+2.4+robots+sitemap",
+   "blocker": true,
+   "fix": "Blogger: راجع الخصوصية وبرامج الزحف مع بعض؛ أي تعارض بينهم بيسد الفهرسة."
+  },
+  {
+   "id": "3.1",
+   "stage": 3,
+   "title": "يوجد Sitemap صحيح",
+   "status": "pass",
+   "evidence": "ملفات [200] · روابط 14",
+   "blocker": false,
+   "fix": "Blogger: sitemap.xml بيتولد تلقائي؛ اتأكد إنه بيرجع 200 وفيه المقالات."
+  },
+  {
+   "id": "3.2",
+   "stage": 3,
+   "title": "Sitemap يحتوي على الصفحات الأساسية فقط",
+   "status": "pass",
+   "evidence": "روابط غير محتوى=لا · مكرر=0",
+   "blocker": false,
+   "fix": "Blogger: استخدم /sitemap.xml الأساسي، وشيل خرائط الصفحات اليدوية الزايدة."
+  },
+  {
+   "id": "3.3",
+   "stage": 3,
+   "title": "الصفحات المهمة مرتبطة بروابط داخلية",
+   "status": "pass",
+   "evidence": "روابط داخلية لكل صفحة=[8, 7, 7, 7, 7, 7, 7, 8, 7, 8, 7, 8, 9, 7]",
+   "blocker": false,
+   "fix": "Blogger: ضيف في كل مقال 3-5 روابط لمقالات تانية في نفس المدونة + رابط الرئيسية."
+  },
+  {
+   "id": "3.4",
+   "stage": 3,
+   "title": "لا توجد صفحات يتيمة مهمة",
+   "status": "pass",
+   "evidence": "10/10 من أحدث روابط الخريطة ليها رابط داخلي",
+   "blocker": false,
+   "fix": "Blogger: الصفحات الثابتة بتحتاج لينك في القائمة أو الفوتر."
+  },
+  {
+   "id": "3.5",
+   "stage": 3,
+   "title": "لا توجد روابط داخلية مكسورة",
+   "status": "fail",
+   "evidence": "فحص 14 داخلي + 40 خارجي · ميت=['%A7%D9%84%D8%A5%D9%86%D8%AA%D8%B1%D9%86%D8%AA', '-internet-or-telephone-order-merchandise-rule', '7%D9%85%D9%8A%D8%A9/ArtMID/654/ArticleID/6773'] · غير متحقق(حجب/رفض بوت)=7 · نطاقات بترفض البوتات=لا",
+   "blocker": false,
+   "fix": "Blogger: شيل الروابط المكسورة أو صحّح مسارها."
+  },
+  {
+   "id": "3.6",
+   "stage": 3,
+   "title": "لا توجد سلاسل تحويلات طويلة",
+   "status": "pass",
+   "evidence": "عدد القفزات=0",
+   "blocker": false,
+   "fix": "Blogger: اختار إعداد دومين واحد وHTTPS واحد بس."
+  },
+  {
+   "id": "3.7",
+   "stage": 3,
+   "title": "روابط URL واضحة وثابتة",
+   "status": "fail",
+   "evidence": "روابط مولّدة/باراميتر=['https://9amazon.blogspot.com/2026/12/blog-post_12.html', 'https://9amazon.blogspot.com/2026/12/blog-post_654.html', 'https://9amazon.blogspot.com/2026/12/blog-post_678.html']",
+   "blocker": false,
+   "fix": "Blogger: إعدادات المقال ← رابط مخصص: كلمة مفتاحية بدل الرقم."
+  },
+  {
+   "id": "3.8",
+   "stage": 3,
+   "title": "صفحات الفلاتر والبحث لا تنشئ تكرارًا",
+   "status": "pass",
+   "evidence": "/search محجوب=True",
+   "blocker": false,
+   "fix": "Blogger: robots الافتراضي بيحجب /search؛ متشيلهوش."
+  },
+  {
+   "id": "3.9",
+   "stage": 3,
+   "title": "التصنيفات والأقسام منظمة",
+   "status": "fail",
+   "evidence": "مفيش تصنيفات مربوطة من المقالات",
+   "blocker": false,
+   "fix": "Blogger: استخدم Labels وحط ليها روابط ظاهرة."
+  },
+  {
+   "id": "3.10",
+   "stage": 3,
+   "title": "توجد صفحة 404 مناسبة",
+   "status": "pass",
+   "evidence": "404 status=404 · صفحة بهوية الموقع=True",
+   "blocker": false,
+   "fix": "Blogger: الإعدادات ← الأخطاء والتحويلات ← صفحة 404 مخصصة."
+  },
+  {
+   "id": "4.1",
+   "stage": 4,
+   "title": "كل صفحة لها Title فريد",
+   "status": "pass",
+   "evidence": "15 عنوان مميز من 15",
+   "blocker": false,
+   "fix": "Blogger: عدّل عنوان كل مقال؛ متسيبش عنوان القالب الافتراضي."
+  },
+  {
+   "id": "4.2",
+   "stage": 4,
+   "title": "كل صفحة مهمة لها Meta Description مناسب",
+   "status": "pass",
+   "evidence": "وصف ناقص/قصير على: لا شيء",
+   "blocker": false,
+   "fix": "Blogger: الإعدادات ← ميتا الوسوم ← تفعيل وصف البحث، ووصف لكل مقال."
+  },
+  {
+   "id": "4.3",
+   "stage": 4,
+   "title": "يوجد H1 واضح",
+   "status": "pass",
+   "evidence": "صفحات مش فيها H1 واحد: لا شيء",
+   "blocker": false,
+   "fix": "Blogger: عنوان المقال H1، ومتشيلهوش من القالب."
+  },
+  {
+   "id": "4.4",
+   "stage": 4,
+   "title": "العناوين H2 وH3 منظمة",
+   "status": "fail",
+   "evidence": "H2/H3 لكل صفحة=[(13, 8), (14, 9), (10, 9), (12, 8), (13, 9), (12, 9), (12, 9), (0, 20), (13, 9), (11, 9), (11, 9), (0, 19), (11, 9), (10, 9)]",
+   "blocker": false,
+   "fix": "Blogger: استخدم H2 للأقسام وH3 للتفريعات."
+  },
+  {
+   "id": "4.5",
+   "stage": 4,
+   "title": "المحتوى أصلي ويقدم قيمة",
+   "status": "pass",
+   "evidence": "كلمات=[1676, 1622, 1587, 1636, 1621, 1636, 1670, 1480, 1589, 1649, 1618, 1517, 1589, 1694] · نصوص مكررة=0",
+   "blocker": false,
+   "fix": "Blogger: أعد كتابة أو استكمل المقال؛ مفيش لصق من مصدر."
+  },
+  {
+   "id": "4.6",
+   "stage": 4,
+   "title": "المحتوى يجيب عن نية البحث",
+   "status": "not measured",
+   "evidence": "نية البحث تحتاج مراجعة تحريرية؛ القياس الآلي مش دليل",
+   "blocker": false,
+   "fix": "Blogger: راجع المقال بعين السائل: إجابة مباشرة في أول فقرة."
+  },
+  {
+   "id": "4.7",
+   "stage": 4,
+   "title": "لا توجد صفحات فارغة",
+   "status": "pass",
+   "evidence": "صفحات تحت 300 كلمة=لا شيء",
+   "blocker": false,
+   "fix": "Blogger: احذف الصفحات الفارغة أو ادمجها."
+  },
+  {
+   "id": "4.8",
+   "stage": 4,
+   "title": "لا توجد مقالات منسوخة",
+   "status": "pass",
+   "evidence": "نصوص متطابقة بين الصفحات=0",
+   "blocker": false,
+   "fix": "Blogger: اكتب محتوى مختلف لكل مقال، حتى لو نفس الموضوع."
+  },
+  {
+   "id": "4.9",
+   "stage": 4,
+   "title": "الصور محسنة ولها Alt وصفي",
+   "status": "fail",
+   "evidence": "صور بـalt وصفي=8/49",
+   "blocker": false,
+   "fix": "Blogger: في محرر المقال، اضغط الصورة ← خصائص ← نص بديل وصفي."
+  },
+  {
+   "id": "4.10",
+   "stage": 4,
+   "title": "توجد روابط داخلية ذات صلة",
+   "status": "pass",
+   "evidence": "روابط داخلية لكل مقال=[8, 7, 7, 7, 7, 7, 7, 8, 7, 8, 7, 8, 9, 7]",
+   "blocker": false,
+   "fix": "Blogger: ضيف 3 روابط لمقالات مرتبطة في نفس الموضوع."
+  },
+  {
+   "id": "4.11",
+   "stage": 4,
+   "title": "معلومات الكاتب أو الجهة الناشرة",
+   "status": "pass",
+   "evidence": "اسم كاتب/جهة ناشرة في schema أو رابط عن الموقع",
+   "blocker": false,
+   "fix": "Blogger: أضف صفحة «من نحن» واربطها، واسم الكاتب في المقال."
+  },
+  {
+   "id": "4.12",
+   "stage": 4,
+   "title": "مصادر موثوقة للموضوعات",
+   "status": "pass",
+   "evidence": "روابط خارجية لكل مقال=[7, 6, 6, 6, 6, 6, 7, 6, 6, 6, 7, 6, 6, 6]",
+   "blocker": false,
+   "fix": "Blogger: ضيف مصدر واحد على الأقل لكل مقال، ورابط لصفحة المصدر."
+  },
+  {
+   "id": "5.1",
+   "stage": 5,
+   "title": "الموقع متوافق مع الهواتف",
+   "status": "pass",
+   "evidence": "viewport='width=device-width, initial-scale=1'",
+   "blocker": false,
+   "fix": "Blogger: القالب لازم يكون فيه وسم viewport؛ اختار قالب متجاوب."
+  },
+  {
+   "id": "5.2",
+   "stage": 5,
+   "title": "المحتوى الأساسي متاح على نسخة الهاتف",
+   "status": "pass",
+   "evidence": "موبايل status=200 كلمات=16878 مقابل 186",
+   "blocker": false,
+   "fix": "Blogger: شيل أي بلوك «مش متاح على الموبايل» أو عناصر مخفية بالكامل."
+  },
+  {
+   "id": "5.3",
+   "stage": 5,
+   "title": "الصفحات سهلة الاستخدام والتنقل",
+   "status": "pass",
+   "evidence": "روابط تنقل=7 · روابط داخلية=5",
+   "blocker": false,
+   "fix": "Blogger: فعّل قائمة تنقل أو صفحات في الهيدر."
+  },
+  {
+   "id": "5.4",
+   "stage": 5,
+   "title": "الصور مضغوطة",
+   "status": "fail",
+   "evidence": "أحجام=[55, 31, 112, 391] كيلوبايت · أكبر من 250=1",
+   "blocker": false,
+   "fix": "Blogger: اضغط الصورة قبل الرفع (WebP أو JPEG بجودة 80)."
+  },
+  {
+   "id": "5.5",
+   "stage": 5,
+   "title": "لا توجد ملفات تعطل تحميل المحتوى",
+   "status": "pass",
+   "evidence": "سكربتات رأس=1 · ستايلات=2",
+   "blocker": false,
+   "fix": "Blogger: شيل الأدوات الزايدة من القالب، وخلي السكربتات defer."
+  },
+  {
+   "id": "5.6",
+   "stage": 5,
+   "title": "LCP لا يتجاوز 2.5 ثانية",
+   "status": "not measured",
+   "evidence": "PageSpeed Insights مش متاح في التشغيل ده — القياس محتاج مصدر بيانات حقيقي",
+   "blocker": false,
+   "fix": "Blogger: اضغط صورة الغلاف وامنع تحميل الخطوط الزايدة."
+  },
+  {
+   "id": "5.7",
+   "stage": 5,
+   "title": "INP لا يتجاوز 200 مللي ثانية",
+   "status": "not measured",
+   "evidence": "PageSpeed Insights مش متاح في التشغيل ده — القياس محتاج مصدر بيانات حقيقي",
+   "blocker": false,
+   "fix": "Blogger: قلل سكربتات الإعلانات في أول التحميل."
+  },
+  {
+   "id": "5.8",
+   "stage": 5,
+   "title": "CLS لا يتجاوز 0.1",
+   "status": "not measured",
+   "evidence": "PageSpeed Insights مش متاح في التشغيل ده — القياس محتاج مصدر بيانات حقيقي",
+   "blocker": false,
+   "fix": "Blogger: حدد أبعاد الصور والمساحات الثابتة للإعلانات."
+  },
+  {
+   "id": "5.9",
+   "stage": 5,
+   "title": "لا توجد إعلانات أو نوافذ تحجب المحتوى",
+   "status": "fail",
+   "evidence": "سكربتات إعلانات متداخلة=['monetag', 'interstitial']",
+   "blocker": false,
+   "fix": "Blogger: شيل صيغ الإعلانات التداخلية (vignette / anchor / popunder) من AdSense."
+  },
+  {
+   "id": "6.1",
+   "stage": 6,
+   "title": "صفحة من نحن موجودة عند الحاجة",
+   "status": "fail",
+   "evidence": "صفحة عن الموقع: مش موجودة (لا بالرابط ولا بالعنوان)",
+   "blocker": false,
+   "fix": "Blogger: أنشئ صفحة /p/about.html واربطها في القائمة."
+  },
+  {
+   "id": "6.2",
+   "stage": 6,
+   "title": "صفحة اتصل بنا أو وسيلة تواصل",
+   "status": "fail",
+   "evidence": "صفحة تواصل: مش موجودة (لا بالرابط ولا بالعنوان)",
+   "blocker": false,
+   "fix": "Blogger: أنشئ صفحة /p/contact.html."
+  },
+  {
+   "id": "6.3",
+   "stage": 6,
+   "title": "سياسة الخصوصية موجودة عند الحاجة",
+   "status": "fail",
+   "evidence": "صفحة خصوصية: مش موجودة (لا بالرابط ولا بالعنوان)",
+   "blocker": false,
+   "fix": "Blogger: أنشئ صفحة /p/privacy.html واربطها في الفوتر."
+  },
+  {
+   "id": "6.4",
+   "stage": 6,
+   "title": "الشروط وإخلاء المسؤولية",
+   "status": "fail",
+   "evidence": "صفحة شروط: مش موجودة (لا بالرابط ولا بالعنوان)",
+   "blocker": false,
+   "fix": "Blogger: أنشئ صفحة /p/terms.html."
+  },
+  {
+   "id": "6.5",
+   "stage": 6,
+   "title": "بيانات المؤسسة أو الكاتب واضحة",
+   "status": "pass",
+   "evidence": "بيانات كاتب/ناشر",
+   "blocker": false,
+   "fix": "Blogger: اسم الكاتب في المقال وصفحة من نحن."
+  },
+  {
+   "id": "6.6",
+   "stage": 6,
+   "title": "Schema مناسبة لنوع الصفحة",
+   "status": "pass",
+   "evidence": "أنواع schema=['BlogPosting', 'BreadcrumbList', 'ListItem', 'Organization', 'WebSite']",
+   "blocker": false,
+   "fix": "Blogger: ضيف JSON-LD نوعه BlogPosting في القالب."
+  },
+  {
+   "id": "6.7",
+   "stage": 6,
+   "title": "لا توجد بيانات منظمة مضللة",
+   "status": "pass",
+   "evidence": "تقييمات في schema=لا",
+   "blocker": false,
+   "fix": "Blogger: شيل أي AggregateRating مزود من قالب أو إضافة."
+  },
+  {
+   "id": "6.8",
+   "stage": 6,
+   "title": "المعلومات التجارية متسقة",
+   "status": "not measured",
+   "evidence": "محتوى تجاري=فيه أسعار — محتاج مطابقة بمصدر",
+   "blocker": false,
+   "fix": "Blogger: راجع أي سعر مكتوب في مقال وطابقه بمصدره."
+  }
+ ],
+ "pages": [
+  {
+   "url": "https://9amazon.blogspot.com/2026/12/blog-post_12.html",
+   "type": "article",
+   "type_label": "مقال",
+   "sitemap": "include_if_pass",
+   "status": 200,
+   "type_why": "قاعدة URL لبلوجر: ^/\\d{4}/\\d{2}/[^/]+\\.html$",
+   "eligible": false,
+   "declared_type": null,
+   "unclassified": false,
+   "type_source": "url_rule",
+   "type_conflict": null,
+   "passed_oq": 10,
+   "passed_oq_any": 11,
+   "words": 1676,
+   "words_independent": 1473,
+   "count_mismatch": true,
+   "title": "مين بيبيع المنتج على أمازون: أمازون نفسها ولا تاجر تالت؟ | عالم واحد",
+   "reasons": [
+    {
+     "id": "oq.6",
+     "title": "صفر روابط داخلية مكسورة",
+     "status": "fail",
+     "evidence": "روابط ميتة (داخلي+خارجي)=فيه"
+    },
+    {
+     "id": "oq.12",
+     "title": "صورة واحدة على الأقل بـalt وصفي",
+     "status": "fail",
+     "evidence": "شكل واحد بـalt وصفي=False · صور=3 (المعلومة والترخيص مراجعة بشرية)"
+    }
+   ],
+   "warnings": [],
+   "oq": {
+    "oq.1": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "كلمات=1676 (الحد 1200)"
+    },
+    "oq.2": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "مؤسسات=6 ['amazon.eg', 'cpa.gov.eg', 'europa.eu', 'media-amazon.com', 'unctad.org', 'which.co.uk']"
+    },
+    "oq.3": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "غير ويكيميديا=6 ['amazon.eg', 'cpa.gov.eg', 'europa.eu', 'media-amazon.com', 'unctad.org', 'which.co.uk']"
+    },
+    "oq.4": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "روابط داخلية=8 · رابط الرئيسية=True"
+    },
+    "oq.5": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "جملة × أو ÷ بناتج=True"
+    },
+    "oq.5b": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "جملة بأي عملية بناتج=True"
+    },
+    "oq.6": {
+     "pass": false,
+     "measured": true,
+     "status": "fail",
+     "evidence": "روابط ميتة (داخلي+خارجي)=فيه"
+    },
+    "oq.7": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "روابط داخلة=11"
+    },
+    "oq.8": {
+     "pass": true,
+     "evidence": "نفس العنوان على 1 موقع من 28 موقع متقاس"
+    },
+    "oq.9": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "canonical=https://9amazon.blogspot.com/2026/12/blog-post_12.html"
+    },
+    "oq.10": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "lang=ar dir=rtl"
+    },
+    "oq.11": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "مصادر مميزة=7 · نطاقات فوق السقف 3=صفر"
+    },
+    "oq.12": {
+     "pass": false,
+     "measured": true,
+     "status": "fail",
+     "evidence": "شكل واحد بـalt وصفي=False · صور=3 (المعلومة والترخيص مراجعة بشرية)"
+    }
+   },
+   "calc_review": [
+    {
+     "sentence": "وبالقسمة: 300 ÷ 500 = 0.6، يعني 60% من السلة مؤهلة للشحن المجاني، والـ200 جنيه بتوع التاجر بتمثل 40% (200",
+     "numbers": [
+      "300",
+      "500",
+      "0.6",
+      "60",
+      "200",
+      "40",
+      "200"
+     ],
+     "units": [
+      "%",
+      "جنيه"
+     ],
+     "sign": "=",
+     "ops": [
+      "÷"
+     ]
+    },
+    {
+     "sentence": "÷ 500 = 0.4) ومش داخلة في الحد",
+     "numbers": [
+      "500",
+      "0.4"
+     ],
+     "units": [],
+     "sign": "=",
+     "ops": [
+      "÷"
+     ]
+    },
+    {
+     "sentence": "card-tag[data-label]');for(var i=0;i<tags",
+     "numbers": [
+      "0"
+     ],
+     "units": [],
+     "sign": "=",
+     "ops": []
+    },
+    {
+     "sentence": "forEach(function(lab){var u='/feeds/posts/summary/-/'+encodeURIComponent(lab)+'?alt=json&max-results=6';fetch(u)",
+     "numbers": [
+      "6"
+     ],
+     "units": [],
+     "sign": "=",
+     "ops": [
+      "+"
+     ]
+    }
+   ],
+   "checks": {
+    "oq.1": true,
+    "oq.2": true,
+    "oq.3": true,
+    "oq.4": true,
+    "oq.5": true,
+    "oq.5b": true,
+    "oq.6": false,
+    "oq.7": true,
+    "oq.8": true,
+    "oq.9": true,
+    "oq.10": true,
+    "oq.11": true,
+    "oq.12": false
+   },
+   "core": [
+    "oq.1",
+    "oq.2",
+    "oq.3",
+    "oq.4",
+    "oq.5",
+    "oq.6",
+    "oq.7",
+    "oq.8",
+    "oq.9",
+    "oq.10",
+    "oq.11",
+    "oq.12"
+   ]
+  },
+  {
+   "url": "https://9amazon.blogspot.com/2026/12/200.html",
+   "type": "article",
+   "type_label": "مقال",
+   "sitemap": "include_if_pass",
+   "status": 200,
+   "type_why": "قاعدة URL لبلوجر: ^/\\d{4}/\\d{2}/[^/]+\\.html$",
+   "eligible": false,
+   "declared_type": null,
+   "unclassified": false,
+   "type_source": "url_rule",
+   "type_conflict": null,
+   "passed_oq": 11,
+   "passed_oq_any": 12,
+   "words": 1622,
+   "words_independent": 1430,
+   "count_mismatch": true,
+   "title": "الشحن المجاني في أمازون مصر: الحد الأدنى الجديد وإمتى يستاهل | عالم واحد",
+   "reasons": [
+    {
+     "id": "oq.6",
+     "title": "صفر روابط داخلية مكسورة",
+     "status": "fail",
+     "evidence": "روابط ميتة (داخلي+خارجي)=فيه"
+    }
+   ],
+   "warnings": [],
+   "oq": {
+    "oq.1": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "كلمات=1622 (الحد 1200)"
+    },
+    "oq.2": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "مؤسسات=5 ['amazon.eg', 'cpa.gov.eg', 'europa.eu', 'ftc.gov', 'upu.int']"
+    },
+    "oq.3": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "غير ويكيميديا=5 ['amazon.eg', 'cpa.gov.eg', 'europa.eu', 'ftc.gov', 'upu.int']"
+    },
+    "oq.4": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "روابط داخلية=7 · رابط الرئيسية=True"
+    },
+    "oq.5": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "جملة × أو ÷ بناتج=True"
+    },
+    "oq.5b": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "جملة بأي عملية بناتج=True"
+    },
+    "oq.6": {
+     "pass": false,
+     "measured": true,
+     "status": "fail",
+     "evidence": "روابط ميتة (داخلي+خارجي)=فيه"
+    },
+    "oq.7": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "روابط داخلة=12"
+    },
+    "oq.8": {
+     "pass": true,
+     "evidence": "نفس العنوان على 1 موقع من 28 موقع متقاس"
+    },
+    "oq.9": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "canonical=https://9amazon.blogspot.com/2026/12/200.html"
+    },
+    "oq.10": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "lang=ar dir=rtl"
+    },
+    "oq.11": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "مصادر مميزة=6 · نطاقات فوق السقف 3=صفر"
+    },
+    "oq.12": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "شكل واحد بـalt وصفي=True · صور=4 (المعلومة والترخيص مراجعة بشرية)"
+    }
+   },
+   "calc_review": [
+    {
+     "sentence": "0 380 جنيه اللي في السلة بس 30 جنيه = 8.6٪ تكمّل بـ50 جنيه محتاجها 400 جنيه اللي في السلة + حاجة ب50 50 جنيه، بس كلهم منتج تكمّل بـ50 جنيه مش محتاجها 400 جنيه اللي في السلة + حاجة ز",
+     "numbers": [
+      "0",
+      "380",
+      "30",
+      "8.6",
+      "50",
+      "400",
+      "50",
+      "50",
+      "50",
+      "400"
+     ],
+     "units": [
+      "جنيه",
+      "كم"
+     ],
+     "sign": "=",
+     "ops": [
+      "+"
+     ]
+    },
+    {
+     "sentence": "وبالحساب: 249 ÷ 12 = 20.75 جنيه في الشهر للاشتراك السنوي، مقابل 29 جنيه للشهري، يعني السنوي أوفر بحوالي 8",
+     "numbers": [
+      "249",
+      "12",
+      "20.75",
+      "29",
+      "8"
+     ],
+     "units": [
+      "جنيه"
+     ],
+     "sign": "=",
+     "ops": [
+      "÷"
+     ]
+    },
+    {
+     "sentence": "وحساب سريع: لو سلتك 390 جنيه، الفرق للشرط = 400 − 390 = 10 جنيه، ولو الشحن 30 جنيه فأنت بتدفع 30 عشان توفر 10، وده مش صفقة",
+     "numbers": [
+      "390",
+      "400",
+      "390",
+      "10",
+      "30",
+      "30",
+      "10"
+     ],
+     "units": [
+      "جنيه"
+     ],
+     "sign": "=",
+     "ops": [
+      "−"
+     ]
+    },
+    {
+     "sentence": "card-tag[data-label]');for(var i=0;i<tags",
+     "numbers": [
+      "0"
+     ],
+     "units": [],
+     "sign": "=",
+     "ops": []
+    },
+    {
+     "sentence": "forEach(function(lab){var u='/feeds/posts/summary/-/'+encodeURIComponent(lab)+'?alt=json&max-results=6';fetch(u)",
+     "numbers": [
+      "6"
+     ],
+     "units": [],
+     "sign": "=",
+     "ops": [
+      "+"
+     ]
+    }
+   ],
+   "checks": {
+    "oq.1": true,
+    "oq.2": true,
+    "oq.3": true,
+    "oq.4": true,
+    "oq.5": true,
+    "oq.5b": true,
+    "oq.6": false,
+    "oq.7": true,
+    "oq.8": true,
+    "oq.9": true,
+    "oq.10": true,
+    "oq.11": true,
+    "oq.12": true
+   },
+   "core": [
+    "oq.1",
+    "oq.2",
+    "oq.3",
+    "oq.4",
+    "oq.5",
+    "oq.6",
+    "oq.7",
+    "oq.8",
+    "oq.9",
+    "oq.10",
+    "oq.11",
+    "oq.12"
+   ]
+  },
+  {
+   "url": "https://9amazon.blogspot.com/2026/12/30.html",
+   "type": "article",
+   "type_label": "مقال",
+   "sitemap": "include_if_pass",
+   "status": 200,
+   "type_why": "قاعدة URL لبلوجر: ^/\\d{4}/\\d{2}/[^/]+\\.html$",
+   "eligible": false,
+   "declared_type": null,
+   "unclassified": false,
+   "type_source": "url_rule",
+   "type_conflict": null,
+   "passed_oq": 11,
+   "passed_oq_any": 12,
+   "words": 1587,
+   "words_independent": 1392,
+   "count_mismatch": true,
+   "title": "إلغاء طلب أمازون مصر بعد الدفع: نافذتك وحقوقك القانونية | عالم واحد",
+   "reasons": [
+    {
+     "id": "oq.6",
+     "title": "صفر روابط داخلية مكسورة",
+     "status": "fail",
+     "evidence": "روابط ميتة (داخلي+خارجي)=فيه"
+    }
+   ],
+   "warnings": [],
+   "oq": {
+    "oq.1": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "كلمات=1587 (الحد 1200)"
+    },
+    "oq.2": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "مؤسسات=5 ['amazon.eg', 'cpa.gov.eg', 'egyptlaw.ai', 'fahmqanon.com', 'which.co.uk']"
+    },
+    "oq.3": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "غير ويكيميديا=5 ['amazon.eg', 'cpa.gov.eg', 'egyptlaw.ai', 'fahmqanon.com', 'which.co.uk']"
+    },
+    "oq.4": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "روابط داخلية=7 · رابط الرئيسية=True"
+    },
+    "oq.5": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "جملة × أو ÷ بناتج=True"
+    },
+    "oq.5b": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "جملة بأي عملية بناتج=True"
+    },
+    "oq.6": {
+     "pass": false,
+     "measured": true,
+     "status": "fail",
+     "evidence": "روابط ميتة (داخلي+خارجي)=فيه"
+    },
+    "oq.7": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "روابط داخلة=5"
+    },
+    "oq.8": {
+     "pass": true,
+     "evidence": "نفس العنوان على 1 موقع من 28 موقع متقاس"
+    },
+    "oq.9": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "canonical=https://9amazon.blogspot.com/2026/12/30.html"
+    },
+    "oq.10": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "lang=ar dir=rtl"
+    },
+    "oq.11": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "مصادر مميزة=6 · نطاقات فوق السقف 3=صفر"
+    },
+    "oq.12": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "شكل واحد بـalt وصفي=True · صور=4 (المعلومة والترخيص مراجعة بشرية)"
+    }
+   },
+   "calc_review": [
+    {
+     "sentence": "والـ30 دقيقة = 30 ÷ 60 = 0.5 ساعة، يعني نص ساعة من لحظة تأكيد الطلب، مش من لحظة ما تفتح الإيميل",
+     "numbers": [
+      "30",
+      "30",
+      "60",
+      "0.5"
+     ],
+     "units": [
+      "دقيقة",
+      "ساعة"
+     ],
+     "sign": "=",
+     "ops": [
+      "÷"
+     ]
+    },
+    {
+     "sentence": "38، 40) المادة 17 من قانون حماية المستهلك حساب الـ112 ضعف معمول في هذا المقال: 7 أيام عمل × 8 ساعات = 3360 دقيقة، ÷ 30 دقيقة = 112",
+     "numbers": [
+      "38",
+      "40",
+      "17",
+      "112",
+      "7",
+      "8",
+      "3360",
+      "30",
+      "112"
+     ],
+     "units": [
+      "أيام",
+      "دقيقة",
+      "ساعات",
+      "مل"
+     ],
+     "sign": "=",
+     "ops": [
+      "×",
+      "÷"
+     ]
+    },
+    {
+     "sentence": "uk حساب الـ112 ضعف معمول في هذا المقال: 7 أيام عمل × 8 ساعات = 3360 دقيقة، ÷ 30 دقيقة = 112",
+     "numbers": [
+      "112",
+      "7",
+      "8",
+      "3360",
+      "30",
+      "112"
+     ],
+     "units": [
+      "أيام",
+      "دقيقة",
+      "ساعات",
+      "مل"
+     ],
+     "sign": "=",
+     "ops": [
+      "×",
+      "÷"
+     ]
+    },
+    {
+     "sentence": "card-tag[data-label]');for(var i=0;i<tags",
+     "numbers": [
+      "0"
+     ],
+     "units": [],
+     "sign": "=",
+     "ops": []
+    },
+    {
+     "sentence": "forEach(function(lab){var u='/feeds/posts/summary/-/'+encodeURIComponent(lab)+'?alt=json&max-results=6';fetch(u)",
+     "numbers": [
+      "6"
+     ],
+     "units": [],
+     "sign": "=",
+     "ops": [
+      "+"
+     ]
+    }
+   ],
+   "checks": {
+    "oq.1": true,
+    "oq.2": true,
+    "oq.3": true,
+    "oq.4": true,
+    "oq.5": true,
+    "oq.5b": true,
+    "oq.6": false,
+    "oq.7": true,
+    "oq.8": true,
+    "oq.9": true,
+    "oq.10": true,
+    "oq.11": true,
+    "oq.12": true
+   },
+   "core": [
+    "oq.1",
+    "oq.2",
+    "oq.3",
+    "oq.4",
+    "oq.5",
+    "oq.6",
+    "oq.7",
+    "oq.8",
+    "oq.9",
+    "oq.10",
+    "oq.11",
+    "oq.12"
+   ]
+  },
+  {
+   "url": "https://9amazon.blogspot.com/2026/12/amazon-eg-returns-guide.html",
+   "type": "article",
+   "type_label": "مقال",
+   "sitemap": "include_if_pass",
+   "status": 200,
+   "type_why": "قاعدة URL لبلوجر: ^/\\d{4}/\\d{2}/[^/]+\\.html$",
+   "eligible": false,
+   "declared_type": null,
+   "unclassified": false,
+   "type_source": "url_rule",
+   "type_conflict": null,
+   "passed_oq": 11,
+   "passed_oq_any": 12,
+   "words": 1636,
+   "words_independent": 1443,
+   "count_mismatch": true,
+   "title": "فئات الإرجاع في أمازون مصر: 15 يوم و30 يوم والفئات اللي مش بترجع | عالم واحد",
+   "reasons": [
+    {
+     "id": "oq.6",
+     "title": "صفر روابط داخلية مكسورة",
+     "status": "fail",
+     "evidence": "روابط ميتة (داخلي+خارجي)=فيه"
+    }
+   ],
+   "warnings": [],
+   "oq": {
+    "oq.1": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "كلمات=1636 (الحد 1200)"
+    },
+    "oq.2": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "مؤسسات=5 ['amazon.eg', 'cpa.gov.eg', 'egyptlaw.ai', 'europa.eu', 'unctad.org']"
+    },
+    "oq.3": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "غير ويكيميديا=5 ['amazon.eg', 'cpa.gov.eg', 'egyptlaw.ai', 'europa.eu', 'unctad.org']"
+    },
+    "oq.4": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "روابط داخلية=7 · رابط الرئيسية=True"
+    },
+    "oq.5": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "جملة × أو ÷ بناتج=True"
+    },
+    "oq.5b": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "جملة بأي عملية بناتج=True"
+    },
+    "oq.6": {
+     "pass": false,
+     "measured": true,
+     "status": "fail",
+     "evidence": "روابط ميتة (داخلي+خارجي)=فيه"
+    },
+    "oq.7": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "روابط داخلة=14"
+    },
+    "oq.8": {
+     "pass": true,
+     "evidence": "نفس العنوان على 1 موقع من 28 موقع متقاس"
+    },
+    "oq.9": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "canonical=https://9amazon.blogspot.com/2026/12/amazon-eg-returns-guide.html"
+    },
+    "oq.10": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "lang=ar dir=rtl"
+    },
+    "oq.11": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "مصادر مميزة=6 · نطاقات فوق السقف 3=صفر"
+    },
+    "oq.12": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "شكل واحد بـalt وصفي=True · صور=3 (المعلومة والترخيص مراجعة بشرية)"
+    }
+   },
+   "calc_review": [
+    {
+     "sentence": "والمهلة هنا ضعف مهلة الإلكترونيات بالظبط: 15 × 2 = 30 يوم، وده الفرق اللي بيخلي فئة الملابس والأطفال تستاهل إنك تقراها لوحدها",
+     "numbers": [
+      "15",
+      "2",
+      "30"
+     ],
+     "units": [
+      "يوم"
+     ],
+     "sign": "=",
+     "ops": [
+      "×"
+     ]
+    },
+    {
+     "sentence": "وحساب الفرق بين الفئتين: 30 − 15 = 15 يوم، يعني فئة الإلكترونيات بتدي نص المدة اللي بتديها فئة منتجات الأطفال، والفرق د",
+     "numbers": [
+      "30",
+      "15",
+      "15"
+     ],
+     "units": [
+      "يوم"
+     ],
+     "sign": "=",
+     "ops": [
+      "−"
+     ]
+    },
+    {
+     "sentence": "card-tag[data-label]');for(var i=0;i<tags",
+     "numbers": [
+      "0"
+     ],
+     "units": [],
+     "sign": "=",
+     "ops": []
+    },
+    {
+     "sentence": "forEach(function(lab){var u='/feeds/posts/summary/-/'+encodeURIComponent(lab)+'?alt=json&max-results=6';fetch(u)",
+     "numbers": [
+      "6"
+     ],
+     "units": [],
+     "sign": "=",
+     "ops": [
+      "+"
+     ]
+    }
+   ],
+   "checks": {
+    "oq.1": true,
+    "oq.2": true,
+    "oq.3": true,
+    "oq.4": true,
+    "oq.5": true,
+    "oq.5b": true,
+    "oq.6": false,
+    "oq.7": true,
+    "oq.8": true,
+    "oq.9": true,
+    "oq.10": true,
+    "oq.11": true,
+    "oq.12": true
+   },
+   "core": [
+    "oq.1",
+    "oq.2",
+    "oq.3",
+    "oq.4",
+    "oq.5",
+    "oq.6",
+    "oq.7",
+    "oq.8",
+    "oq.9",
+    "oq.10",
+    "oq.11",
+    "oq.12"
+   ]
+  },
+  {
+   "url": "https://9amazon.blogspot.com/2026/12/12.html",
+   "type": "article",
+   "type_label": "مقال",
+   "sitemap": "include_if_pass",
+   "status": 200,
+   "type_why": "قاعدة URL لبلوجر: ^/\\d{4}/\\d{2}/[^/]+\\.html$",
+   "eligible": false,
+   "declared_type": null,
+   "unclassified": false,
+   "type_source": "url_rule",
+   "type_conflict": null,
+   "passed_oq": 11,
+   "passed_oq_any": 12,
+   "words": 1621,
+   "words_independent": 1419,
+   "count_mismatch": true,
+   "title": "طرق الدفع في أمازون مصر: رسوم الدفع عند الاستلام وسقف الطلب ومسار الاسترداد | عالم واحد",
+   "reasons": [
+    {
+     "id": "oq.6",
+     "title": "صفر روابط داخلية مكسورة",
+     "status": "fail",
+     "evidence": "روابط ميتة (داخلي+خارجي)=فيه"
+    }
+   ],
+   "warnings": [],
+   "oq": {
+    "oq.1": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "كلمات=1621 (الحد 1200)"
+    },
+    "oq.2": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "مؤسسات=5 ['amazon.eg', 'cbe.org.eg', 'cpa.gov.eg', 'pcisecuritystandards.org', 'unctad.org']"
+    },
+    "oq.3": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "غير ويكيميديا=5 ['amazon.eg', 'cbe.org.eg', 'cpa.gov.eg', 'pcisecuritystandards.org', 'unctad.org']"
+    },
+    "oq.4": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "روابط داخلية=7 · رابط الرئيسية=True"
+    },
+    "oq.5": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "جملة × أو ÷ بناتج=True"
+    },
+    "oq.5b": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "جملة بأي عملية بناتج=True"
+    },
+    "oq.6": {
+     "pass": false,
+     "measured": true,
+     "status": "fail",
+     "evidence": "روابط ميتة (داخلي+خارجي)=فيه"
+    },
+    "oq.7": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "روابط داخلة=8"
+    },
+    "oq.8": {
+     "pass": true,
+     "evidence": "نفس العنوان على 1 موقع من 28 موقع متقاس"
+    },
+    "oq.9": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "canonical=https://9amazon.blogspot.com/2026/12/12.html"
+    },
+    "oq.10": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "lang=ar dir=rtl"
+    },
+    "oq.11": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "مصادر مميزة=6 · نطاقات فوق السقف 3=صفر"
+    },
+    "oq.12": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "شكل واحد بـalt وصفي=True · صور=4 (المعلومة والترخيص مراجعة بشرية)"
+    }
+   },
+   "calc_review": [
+    {
+     "sentence": "على 25 ألف جنيه و12 شهر بنسبة 2.95٪: لو شهرية، الفايدة = 25000 × 0.0295 × 12 = 8850 جنيه",
+     "numbers": [
+      "25",
+      "12",
+      "2.95",
+      "25000",
+      "0.0295",
+      "12",
+      "8850"
+     ],
+     "units": [
+      "ألف",
+      "جنيه"
+     ],
+     "sign": "=",
+     "ops": [
+      "×"
+     ]
+    },
+    {
+     "sentence": "وحساب يوضّح وزن الرسوم: 12 جنيه على طلب بـ300 جنيه = 12 ÷ 300 = 4% زيادة على السعر، وعلى طلب بـ100 جنيه = 12%، وده اللي بيخلي الرسوم الثابتة تقيلة",
+     "numbers": [
+      "12",
+      "300",
+      "12",
+      "300",
+      "4",
+      "100",
+      "12"
+     ],
+     "units": [
+      "%",
+      "جنيه"
+     ],
+     "sign": "=",
+     "ops": [
+      "÷"
+     ]
+    },
+    {
+     "sentence": "card-tag[data-label]');for(var i=0;i<tags",
+     "numbers": [
+      "0"
+     ],
+     "units": [],
+     "sign": "=",
+     "ops": []
+    },
+    {
+     "sentence": "forEach(function(lab){var u='/feeds/posts/summary/-/'+encodeURIComponent(lab)+'?alt=json&max-results=6';fetch(u)",
+     "numbers": [
+      "6"
+     ],
+     "units": [],
+     "sign": "=",
+     "ops": [
+      "+"
+     ]
+    }
+   ],
+   "checks": {
+    "oq.1": true,
+    "oq.2": true,
+    "oq.3": true,
+    "oq.4": true,
+    "oq.5": true,
+    "oq.5b": true,
+    "oq.6": false,
+    "oq.7": true,
+    "oq.8": true,
+    "oq.9": true,
+    "oq.10": true,
+    "oq.11": true,
+    "oq.12": true
+   },
+   "core": [
+    "oq.1",
+    "oq.2",
+    "oq.3",
+    "oq.4",
+    "oq.5",
+    "oq.6",
+    "oq.7",
+    "oq.8",
+    "oq.9",
+    "oq.10",
+    "oq.11",
+    "oq.12"
+   ]
+  },
+  {
+   "url": "https://9amazon.blogspot.com/2026/12/29.html",
+   "type": "article",
+   "type_label": "مقال",
+   "sitemap": "include_if_pass",
+   "status": 200,
+   "type_why": "قاعدة URL لبلوجر: ^/\\d{4}/\\d{2}/[^/]+\\.html$",
+   "eligible": false,
+   "declared_type": null,
+   "unclassified": false,
+   "type_source": "url_rule",
+   "type_conflict": null,
+   "passed_oq": 11,
+   "passed_oq_any": 12,
+   "words": 1636,
+   "words_independent": 1438,
+   "count_mismatch": true,
+   "title": "أمازون برايم في مصر: إمتى اشتراك 29 جنيه بيوفر فعلًا؟ | عالم واحد",
+   "reasons": [
+    {
+     "id": "oq.6",
+     "title": "صفر روابط داخلية مكسورة",
+     "status": "fail",
+     "evidence": "روابط ميتة (داخلي+خارجي)=فيه"
+    }
+   ],
+   "warnings": [],
+   "oq": {
+    "oq.1": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "كلمات=1636 (الحد 1200)"
+    },
+    "oq.2": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "مؤسسات=5 ['amazon.eg', 'consumerreports.org', 'cpa.gov.eg', 'europa.eu', 'ftc.gov']"
+    },
+    "oq.3": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "غير ويكيميديا=5 ['amazon.eg', 'consumerreports.org', 'cpa.gov.eg', 'europa.eu', 'ftc.gov']"
+    },
+    "oq.4": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "روابط داخلية=7 · رابط الرئيسية=True"
+    },
+    "oq.5": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "جملة × أو ÷ بناتج=True"
+    },
+    "oq.5b": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "جملة بأي عملية بناتج=True"
+    },
+    "oq.6": {
+     "pass": false,
+     "measured": true,
+     "status": "fail",
+     "evidence": "روابط ميتة (داخلي+خارجي)=فيه"
+    },
+    "oq.7": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "روابط داخلة=2"
+    },
+    "oq.8": {
+     "pass": true,
+     "evidence": "نفس العنوان على 1 موقع من 28 موقع متقاس"
+    },
+    "oq.9": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "canonical=https://9amazon.blogspot.com/2026/12/29.html"
+    },
+    "oq.10": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "lang=ar dir=rtl"
+    },
+    "oq.11": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "مصادر مميزة=6 · نطاقات فوق السقف 3=صفر"
+    },
+    "oq.12": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "شكل واحد بـalt وصفي=True · صور=4 (المعلومة والترخيص مراجعة بشرية)"
+    }
+   },
+   "calc_review": [
+    {
+     "sentence": "أول حسبة: لو هتشتري شهري، هتدفع 29 × 12 = 348 جنيه في السنة",
+     "numbers": [
+      "29",
+      "12",
+      "348"
+     ],
+     "units": [
+      "جنيه",
+      "سنة"
+     ],
+     "sign": "=",
+     "ops": [
+      "×"
+     ]
+    },
+    {
+     "sentence": "وحسبة تانية بتحول الرقم السنوي لمقياس شهري: 249 ÷ 12 = 20.75 جنيه في الشهر",
+     "numbers": [
+      "249",
+      "12",
+      "20.75"
+     ],
+     "units": [
+      "جنيه"
+     ],
+     "sign": "=",
+     "ops": [
+      "÷"
+     ]
+    },
+    {
+     "sentence": "الاشتراك السنوي (249 جنيه): 249 ÷ 30 = 8.3 طلبات في السنة",
+     "numbers": [
+      "249",
+      "249",
+      "30",
+      "8.3"
+     ],
+     "units": [
+      "جنيه"
+     ],
+     "sign": "=",
+     "ops": [
+      "÷"
+     ]
+    },
+    {
+     "sentence": "أسرة بتشتري 3 طلبات صغيرة في الشهر، كل واحد تحت الـ400 جنيه: من غير برايم: 3 × 30 جنيه = 90 جنيه في الشهر = 1080 جنيه في السنة شحن",
+     "numbers": [
+      "3",
+      "400",
+      "3",
+      "30",
+      "90",
+      "1080"
+     ],
+     "units": [
+      "جنيه",
+      "سنة"
+     ],
+     "sign": "=",
+     "ops": [
+      "×"
+     ]
+    },
+    {
+     "sentence": "وحساب بسيط: 29 جنيه في الشهر = 29 × 12 = 348 جنيه في السنة",
+     "numbers": [
+      "29",
+      "29",
+      "12",
+      "348"
+     ],
+     "units": [
+      "جنيه",
+      "سنة"
+     ],
+     "sign": "=",
+     "ops": [
+      "×"
+     ]
+    },
+    {
+     "sentence": "org حسابات نقطة التعادل في هذا المقال معمولة هنا: 249 ÷ 12 = 20.75، و249 ÷ 30 = 8.3 طلبات، و29 × 12 = 348 مقابل 249",
+     "numbers": [
+      "249",
+      "12",
+      "20.75",
+      "249",
+      "30",
+      "8.3",
+      "29",
+      "12",
+      "348",
+      "249"
+     ],
+     "units": [],
+     "sign": "=",
+     "ops": [
+      "×",
+      "÷"
+     ]
+    }
+   ],
+   "checks": {
+    "oq.1": true,
+    "oq.2": true,
+    "oq.3": true,
+    "oq.4": true,
+    "oq.5": true,
+    "oq.5b": true,
+    "oq.6": false,
+    "oq.7": true,
+    "oq.8": true,
+    "oq.9": true,
+    "oq.10": true,
+    "oq.11": true,
+    "oq.12": true
+   },
+   "core": [
+    "oq.1",
+    "oq.2",
+    "oq.3",
+    "oq.4",
+    "oq.5",
+    "oq.6",
+    "oq.7",
+    "oq.8",
+    "oq.9",
+    "oq.10",
+    "oq.11",
+    "oq.12"
+   ]
+  },
+  {
+   "url": "https://9amazon.blogspot.com/2026/12/blog-post.html",
+   "type": "article",
+   "type_label": "مقال",
+   "sitemap": "include_if_pass",
+   "status": 200,
+   "type_why": "قاعدة URL لبلوجر: ^/\\d{4}/\\d{2}/[^/]+\\.html$",
+   "eligible": false,
+   "declared_type": null,
+   "unclassified": false,
+   "type_source": "url_rule",
+   "type_conflict": null,
+   "passed_oq": 11,
+   "passed_oq_any": 12,
+   "words": 1670,
+   "words_independent": 1473,
+   "count_mismatch": true,
+   "title": "تلات حالات البيع والشحن في أمازون مصر: مين بياخد الفلوس ومين بيشحن | عالم واحد",
+   "reasons": [
+    {
+     "id": "oq.6",
+     "title": "صفر روابط داخلية مكسورة",
+     "status": "fail",
+     "evidence": "روابط ميتة (داخلي+خارجي)=فيه"
+    }
+   ],
+   "warnings": [],
+   "oq": {
+    "oq.1": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "كلمات=1670 (الحد 1200)"
+    },
+    "oq.2": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "مؤسسات=6 ['amazon.eg', 'cpa.gov.eg', 'europa.eu', 'media-amazon.com', 'oecd.org', 'upu.int']"
+    },
+    "oq.3": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "غير ويكيميديا=6 ['amazon.eg', 'cpa.gov.eg', 'europa.eu', 'media-amazon.com', 'oecd.org', 'upu.int']"
+    },
+    "oq.4": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "روابط داخلية=7 · رابط الرئيسية=True"
+    },
+    "oq.5": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "جملة × أو ÷ بناتج=True"
+    },
+    "oq.5b": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "جملة بأي عملية بناتج=True"
+    },
+    "oq.6": {
+     "pass": false,
+     "measured": true,
+     "status": "fail",
+     "evidence": "روابط ميتة (داخلي+خارجي)=فيه"
+    },
+    "oq.7": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "روابط داخلة=10"
+    },
+    "oq.8": {
+     "pass": true,
+     "evidence": "نفس العنوان على 1 موقع من 28 موقع متقاس"
+    },
+    "oq.9": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "canonical=https://9amazon.blogspot.com/2026/12/blog-post.html"
+    },
+    "oq.10": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "lang=ar dir=rtl"
+    },
+    "oq.11": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "مصادر مميزة=7 · نطاقات فوق السقف 3=صفر"
+    },
+    "oq.12": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "شكل واحد بـalt وصفي=True · صور=4 (المعلومة والترخيص مراجعة بشرية)"
+    }
+   },
+   "calc_review": [
+    {
+     "sentence": "وبالقسمة: 250 ÷ 450 = 0.56، يعني حوالي 56% من السلة بس هي المؤهلة، والـ44% الباقية بتقع من الحد رغم إنها",
+     "numbers": [
+      "250",
+      "450",
+      "0.56",
+      "56",
+      "44"
+     ],
+     "units": [
+      "%"
+     ],
+     "sign": "=",
+     "ops": [
+      "÷"
+     ]
+    },
+    {
+     "sentence": "المنتج لو كان من أمازون وانت ضفت حاجة بـ60 جنيه من أمازون كمان: المؤهل للشحن المجاني: 350 + 60 = 410 جنيه، فوق الـ400",
+     "numbers": [
+      "60",
+      "350",
+      "60",
+      "410",
+      "400"
+     ],
+     "units": [
+      "جنيه"
+     ],
+     "sign": "=",
+     "ops": [
+      "+"
+     ]
+    },
+    {
+     "sentence": "ه 35 جنيه = 435 جنيه إجمالي، ولو زودت 10 جنيه بس على الطلب ممكن الشحن يتشال، والفرق = 435 − 410 = 25 جنيه في صالحك",
+     "numbers": [
+      "35",
+      "435",
+      "10",
+      "435",
+      "410",
+      "25"
+     ],
+     "units": [
+      "جم",
+      "جنيه"
+     ],
+     "sign": "=",
+     "ops": [
+      "−"
+     ]
+    },
+    {
+     "sentence": "card-tag[data-label]');for(var i=0;i<tags",
+     "numbers": [
+      "0"
+     ],
+     "units": [],
+     "sign": "=",
+     "ops": []
+    },
+    {
+     "sentence": "forEach(function(lab){var u='/feeds/posts/summary/-/'+encodeURIComponent(lab)+'?alt=json&max-results=6';fetch(u)",
+     "numbers": [
+      "6"
+     ],
+     "units": [],
+     "sign": "=",
+     "ops": [
+      "+"
+     ]
+    }
+   ],
+   "checks": {
+    "oq.1": true,
+    "oq.2": true,
+    "oq.3": true,
+    "oq.4": true,
+    "oq.5": true,
+    "oq.5b": true,
+    "oq.6": false,
+    "oq.7": true,
+    "oq.8": true,
+    "oq.9": true,
+    "oq.10": true,
+    "oq.11": true,
+    "oq.12": true
+   },
+   "core": [
+    "oq.1",
+    "oq.2",
+    "oq.3",
+    "oq.4",
+    "oq.5",
+    "oq.6",
+    "oq.7",
+    "oq.8",
+    "oq.9",
+    "oq.10",
+    "oq.11",
+    "oq.12"
+   ]
+  },
+  {
+   "url": "https://9amazon.blogspot.com/2026/12/blog-post_09.html",
+   "type": "article",
+   "type_label": "مقال",
+   "sitemap": "include_if_pass",
+   "status": 200,
+   "type_why": "قاعدة URL لبلوجر: ^/\\d{4}/\\d{2}/[^/]+\\.html$",
+   "eligible": true,
+   "declared_type": null,
+   "unclassified": false,
+   "type_source": "url_rule",
+   "type_conflict": null,
+   "passed_oq": 12,
+   "passed_oq_any": 13,
+   "words": 1480,
+   "words_independent": 1297,
+   "count_mismatch": true,
+   "title": "تتبع طرد أمازون مصر: شركات الشحن وأرقامها وإيه بيحصل بعد 3 محاولات | عالم واحد",
+   "reasons": [],
+   "warnings": [],
+   "oq": {
+    "oq.1": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "كلمات=1480 (الحد 1200)"
+    },
+    "oq.2": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "مؤسسات=5 ['amazon.eg', 'aramex.com', 'bosta.co', 'egyptexpress.com.eg', 'mylerz.com']"
+    },
+    "oq.3": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "غير ويكيميديا=5 ['amazon.eg', 'aramex.com', 'bosta.co', 'egyptexpress.com.eg', 'mylerz.com']"
+    },
+    "oq.4": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "روابط داخلية=8 · رابط الرئيسية=True"
+    },
+    "oq.5": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "جملة × أو ÷ بناتج=True"
+    },
+    "oq.5b": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "جملة بأي عملية بناتج=True"
+    },
+    "oq.6": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "روابط ميتة (داخلي+خارجي)=لا"
+    },
+    "oq.7": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "روابط داخلة=7"
+    },
+    "oq.8": {
+     "pass": true,
+     "evidence": "نفس العنوان على 1 موقع من 28 موقع متقاس"
+    },
+    "oq.9": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "canonical=https://9amazon.blogspot.com/2026/12/blog-post_09.html"
+    },
+    "oq.10": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "lang=ar dir=rtl"
+    },
+    "oq.11": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "مصادر مميزة=6 · نطاقات فوق السقف 3=صفر"
+    },
+    "oq.12": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "شكل واحد بـalt وصفي=True · صور=3 (المعلومة والترخيص مراجعة بشرية)"
+    }
+   },
+   "calc_review": [
+    {
+     "sentence": "والحساب كده: 12 × 7 = 84 ساعة لـEG Express، و8 × 6 = 48 ساعة لـMylerz، والفرق بينهم 84 − 48 = 36 ساعة في الأسبوع",
+     "numbers": [
+      "12",
+      "7",
+      "84",
+      "8",
+      "6",
+      "48",
+      "84",
+      "48",
+      "36"
+     ],
+     "units": [
+      "ساعة"
+     ],
+     "sign": "=",
+     "ops": [
+      "×",
+      "−"
+     ]
+    },
+    {
+     "sentence": "card-tag[data-label]');for(var i=0;i<tags",
+     "numbers": [
+      "0"
+     ],
+     "units": [],
+     "sign": "=",
+     "ops": []
+    },
+    {
+     "sentence": "forEach(function(lab){var u='/feeds/posts/summary/-/'+encodeURIComponent(lab)+'?alt=json&max-results=6';fetch(u)",
+     "numbers": [
+      "6"
+     ],
+     "units": [],
+     "sign": "=",
+     "ops": [
+      "+"
+     ]
+    }
+   ],
+   "checks": {
+    "oq.1": true,
+    "oq.2": true,
+    "oq.3": true,
+    "oq.4": true,
+    "oq.5": true,
+    "oq.5b": true,
+    "oq.6": true,
+    "oq.7": true,
+    "oq.8": true,
+    "oq.9": true,
+    "oq.10": true,
+    "oq.11": true,
+    "oq.12": true
+   },
+   "core": [
+    "oq.1",
+    "oq.2",
+    "oq.3",
+    "oq.4",
+    "oq.5",
+    "oq.6",
+    "oq.7",
+    "oq.8",
+    "oq.9",
+    "oq.10",
+    "oq.11",
+    "oq.12"
+   ]
+  },
+  {
+   "url": "https://9amazon.blogspot.com/2026/12/blog-post_11.html",
+   "type": "article",
+   "type_label": "مقال",
+   "sitemap": "include_if_pass",
+   "status": 200,
+   "type_why": "قاعدة URL لبلوجر: ^/\\d{4}/\\d{2}/[^/]+\\.html$",
+   "eligible": false,
+   "declared_type": null,
+   "unclassified": false,
+   "type_source": "url_rule",
+   "type_conflict": null,
+   "passed_oq": 11,
+   "passed_oq_any": 12,
+   "words": 1589,
+   "words_independent": 1375,
+   "count_mismatch": true,
+   "title": "إزاي تختار لابتوب للدراسة من أمازون مصر | عالم واحد",
+   "reasons": [
+    {
+     "id": "oq.12",
+     "title": "صورة واحدة على الأقل بـalt وصفي",
+     "status": "fail",
+     "evidence": "شكل واحد بـalt وصفي=False · صور=3 (المعلومة والترخيص مراجعة بشرية)"
+    }
+   ],
+   "warnings": [],
+   "oq": {
+    "oq.1": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "كلمات=1589 (الحد 1200)"
+    },
+    "oq.2": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "مؤسسات=5 ['amazon.eg', 'intel.com', 'iso.org', 'microsoft.com', 'tra.gov.eg']"
+    },
+    "oq.3": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "غير ويكيميديا=5 ['amazon.eg', 'intel.com', 'iso.org', 'microsoft.com', 'tra.gov.eg']"
+    },
+    "oq.4": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "روابط داخلية=7 · رابط الرئيسية=True"
+    },
+    "oq.5": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "جملة × أو ÷ بناتج=True"
+    },
+    "oq.5b": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "جملة بأي عملية بناتج=True"
+    },
+    "oq.6": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "روابط ميتة (داخلي+خارجي)=لا"
+    },
+    "oq.7": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "روابط داخلة=2"
+    },
+    "oq.8": {
+     "pass": true,
+     "evidence": "نفس العنوان على 1 موقع من 28 موقع متقاس"
+    },
+    "oq.9": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "canonical=https://9amazon.blogspot.com/2026/12/blog-post_11.html"
+    },
+    "oq.10": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "lang=ar dir=rtl"
+    },
+    "oq.11": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "مصادر مميزة=6 · نطاقات فوق السقف 3=صفر"
+    },
+    "oq.12": {
+     "pass": false,
+     "measured": true,
+     "status": "fail",
+     "evidence": "شكل واحد بـalt وصفي=False · صور=3 (المعلومة والترخيص مراجعة بشرية)"
+    }
+   },
+   "calc_review": [
+    {
+     "sentence": "على لابتوب بـ25 ألف جنيه و12 شهر بنسبة 2.95٪: 25000 × 0.0295 × 12 = 8850 جنيه فايدة، وإجمالي 33850 جنيه، وقسط شهري 2820 جنيه",
+     "numbers": [
+      "25",
+      "12",
+      "2.95",
+      "25000",
+      "0.0295",
+      "12",
+      "8850",
+      "33850",
+      "2820"
+     ],
+     "units": [
+      "ألف",
+      "جنيه"
+     ],
+     "sign": "=",
+     "ops": [
+      "×"
+     ]
+    },
+    {
+     "sentence": "طارية 45 واط/ساعة، والاستهلاك المتوسط وانت بتشتغل على متصفح ووورد حوالي 8 واط، المدة = 45 ÷ 8 = 5.6 ساعة",
+     "numbers": [
+      "45",
+      "8",
+      "45",
+      "8",
+      "5.6"
+     ],
+     "units": [
+      "ساعة",
+      "واط"
+     ],
+     "sign": "=",
+     "ops": [
+      "÷"
+     ]
+    },
+    {
+     "sentence": "وحساب يوضّح الفرق: 4 جيجابايت = 4 × 1024 = 4096 ميجابايت، وكل تاب مفتوح بياخد جزء منها، عشان كده الرام بتخلص قبل ما المعالج ي",
+     "numbers": [
+      "4",
+      "4",
+      "1024",
+      "4096"
+     ],
+     "units": [
+      "بايت"
+     ],
+     "sign": "=",
+     "ops": [
+      "×"
+     ]
+    },
+    {
+     "sentence": "card-tag[data-label]');for(var i=0;i<tags",
+     "numbers": [
+      "0"
+     ],
+     "units": [],
+     "sign": "=",
+     "ops": []
+    },
+    {
+     "sentence": "forEach(function(lab){var u='/feeds/posts/summary/-/'+encodeURIComponent(lab)+'?alt=json&max-results=6';fetch(u)",
+     "numbers": [
+      "6"
+     ],
+     "units": [],
+     "sign": "=",
+     "ops": [
+      "+"
+     ]
+    }
+   ],
+   "checks": {
+    "oq.1": true,
+    "oq.2": true,
+    "oq.3": true,
+    "oq.4": true,
+    "oq.5": true,
+    "oq.5b": true,
+    "oq.6": true,
+    "oq.7": true,
+    "oq.8": true,
+    "oq.9": true,
+    "oq.10": true,
+    "oq.11": true,
+    "oq.12": false
+   },
+   "core": [
+    "oq.1",
+    "oq.2",
+    "oq.3",
+    "oq.4",
+    "oq.5",
+    "oq.6",
+    "oq.7",
+    "oq.8",
+    "oq.9",
+    "oq.10",
+    "oq.11",
+    "oq.12"
+   ]
+  },
+  {
+   "url": "https://9amazon.blogspot.com/2026/12/10.html",
+   "type": "article",
+   "type_label": "مقال",
+   "sitemap": "include_if_pass",
+   "status": 200,
+   "type_why": "قاعدة URL لبلوجر: ^/\\d{4}/\\d{2}/[^/]+\\.html$",
+   "eligible": false,
+   "declared_type": null,
+   "unclassified": false,
+   "type_source": "url_rule",
+   "type_conflict": null,
+   "passed_oq": 11,
+   "passed_oq_any": 12,
+   "words": 1649,
+   "words_independent": 1435,
+   "count_mismatch": true,
+   "title": "بطاقة هدايا أمازون مصر: مدة الصلاحية والقيمة الحقيقية للرصيد | عالم واحد",
+   "reasons": [
+    {
+     "id": "oq.6",
+     "title": "صفر روابط داخلية مكسورة",
+     "status": "fail",
+     "evidence": "روابط ميتة (داخلي+خارجي)=فيه"
+    }
+   ],
+   "warnings": [],
+   "oq": {
+    "oq.1": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "كلمات=1649 (الحد 1200)"
+    },
+    "oq.2": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "مؤسسات=5 ['amazon.eg', 'cbe.org.eg', 'consumerreports.org', 'cpa.gov.eg', 'worldbank.org']"
+    },
+    "oq.3": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "غير ويكيميديا=5 ['amazon.eg', 'cbe.org.eg', 'consumerreports.org', 'cpa.gov.eg', 'worldbank.org']"
+    },
+    "oq.4": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "روابط داخلية=8 · رابط الرئيسية=True"
+    },
+    "oq.5": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "جملة × أو ÷ بناتج=True"
+    },
+    "oq.5b": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "جملة بأي عملية بناتج=True"
+    },
+    "oq.6": {
+     "pass": false,
+     "measured": true,
+     "status": "fail",
+     "evidence": "روابط ميتة (داخلي+خارجي)=فيه"
+    },
+    "oq.7": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "روابط داخلة=1"
+    },
+    "oq.8": {
+     "pass": true,
+     "evidence": "نفس العنوان على 1 موقع من 28 موقع متقاس"
+    },
+    "oq.9": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "canonical=https://9amazon.blogspot.com/2026/12/10.html"
+    },
+    "oq.10": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "lang=ar dir=rtl"
+    },
+    "oq.11": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "مصادر مميزة=6 · نطاقات فوق السقف 3=صفر"
+    },
+    "oq.12": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "شكل واحد بـalt وصفي=True · صور=4 (المعلومة والترخيص مراجعة بشرية)"
+    }
+   },
+   "calc_review": [
+    {
+     "sentence": "وحساب بسيط يوضّح المدة: 10 سنين = 10 × 12 = 120 شهر، ولو قسمناها على 30 يوم = 3600 يوم تقريبًا",
+     "numbers": [
+      "10",
+      "10",
+      "12",
+      "120",
+      "30",
+      "3600"
+     ],
+     "units": [
+      "سم",
+      "يوم"
+     ],
+     "sign": "=",
+     "ops": [
+      "×"
+     ]
+    },
+    {
+     "sentence": "card-tag[data-label]');for(var i=0;i<tags",
+     "numbers": [
+      "0"
+     ],
+     "units": [],
+     "sign": "=",
+     "ops": []
+    },
+    {
+     "sentence": "forEach(function(lab){var u='/feeds/posts/summary/-/'+encodeURIComponent(lab)+'?alt=json&max-results=6';fetch(u)",
+     "numbers": [
+      "6"
+     ],
+     "units": [],
+     "sign": "=",
+     "ops": [
+      "+"
+     ]
+    }
+   ],
+   "checks": {
+    "oq.1": true,
+    "oq.2": true,
+    "oq.3": true,
+    "oq.4": true,
+    "oq.5": true,
+    "oq.5b": true,
+    "oq.6": false,
+    "oq.7": true,
+    "oq.8": true,
+    "oq.9": true,
+    "oq.10": true,
+    "oq.11": true,
+    "oq.12": true
+   },
+   "core": [
+    "oq.1",
+    "oq.2",
+    "oq.3",
+    "oq.4",
+    "oq.5",
+    "oq.6",
+    "oq.7",
+    "oq.8",
+    "oq.9",
+    "oq.10",
+    "oq.11",
+    "oq.12"
+   ]
+  },
+  {
+   "url": "https://9amazon.blogspot.com/2026/12/blog-post_654.html",
+   "type": "article",
+   "type_label": "مقال",
+   "sitemap": "include_if_pass",
+   "status": 200,
+   "type_why": "قاعدة URL لبلوجر: ^/\\d{4}/\\d{2}/[^/]+\\.html$",
+   "eligible": false,
+   "declared_type": null,
+   "unclassified": false,
+   "type_source": "url_rule",
+   "type_conflict": null,
+   "passed_oq": 11,
+   "passed_oq_any": 12,
+   "words": 1618,
+   "words_independent": 1421,
+   "count_mismatch": true,
+   "title": "ليه سعر المنتج بيتغير على أمازون: مين بيحدد السعر وقد إيه منه تضخم | عالم واحد",
+   "reasons": [
+    {
+     "id": "oq.12",
+     "title": "صورة واحدة على الأقل بـalt وصفي",
+     "status": "fail",
+     "evidence": "شكل واحد بـalt وصفي=False · صور=4 (المعلومة والترخيص مراجعة بشرية)"
+    }
+   ],
+   "warnings": [],
+   "oq": {
+    "oq.1": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "كلمات=1618 (الحد 1200)"
+    },
+    "oq.2": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "مؤسسات=6 ['amazon.eg', 'asa.org.uk', 'cbe.org.eg', 'consumerreports.org', 'media-amazon.com', 'which.co.uk']"
+    },
+    "oq.3": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "غير ويكيميديا=6 ['amazon.eg', 'asa.org.uk', 'cbe.org.eg', 'consumerreports.org', 'media-amazon.com', 'which.co.uk']"
+    },
+    "oq.4": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "روابط داخلية=7 · رابط الرئيسية=True"
+    },
+    "oq.5": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "جملة × أو ÷ بناتج=True"
+    },
+    "oq.5b": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "جملة بأي عملية بناتج=True"
+    },
+    "oq.6": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "روابط ميتة (داخلي+خارجي)=لا"
+    },
+    "oq.7": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "روابط داخلة=3"
+    },
+    "oq.8": {
+     "pass": true,
+     "evidence": "نفس العنوان على 1 موقع من 28 موقع متقاس"
+    },
+    "oq.9": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "canonical=https://9amazon.blogspot.com/2026/12/blog-post_654.html"
+    },
+    "oq.10": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "lang=ar dir=rtl"
+    },
+    "oq.11": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "مصادر مميزة=7 · نطاقات فوق السقف 3=صفر"
+    },
+    "oq.12": {
+     "pass": false,
+     "measured": true,
+     "status": "fail",
+     "evidence": "شكل واحد بـalt وصفي=False · صور=4 (المعلومة والترخيص مراجعة بشرية)"
+    }
+   },
+   "calc_review": [
+    {
+     "sentence": "لو وزعنا المعدل على 12 شهر: (1.143)^(1÷12) − 1 = 1.12٪ في الشهر",
+     "numbers": [
+      "12",
+      "1.143",
+      "1",
+      "12",
+      "1",
+      "1.12"
+     ],
+     "units": [],
+     "sign": "=",
+     "ops": [
+      "÷",
+      "−"
+     ]
+    },
+    {
+     "sentence": "وحساب يوضّح حجم الفرق: منتج كان بـ4500 جنيه وبقى 4900، الفرق = 4900 − 4500 = 400 جنيه، والنسبة = 400 ÷ 4500 = 8.9% تقريبًا في يوم واحد",
+     "numbers": [
+      "4500",
+      "4900",
+      "4900",
+      "4500",
+      "400",
+      "400",
+      "4500",
+      "8.9"
+     ],
+     "units": [
+      "%",
+      "جنيه"
+     ],
+     "sign": "=",
+     "ops": [
+      "÷",
+      "−"
+     ]
+    },
+    {
+     "sentence": "org حساب التضخم الشهري في هذا المقال: (1.143)^(1÷12) − 1 = 1.12٪ شهريًا، من معدل سنوي 14.3٪",
+     "numbers": [
+      "1.143",
+      "1",
+      "12",
+      "1",
+      "1.12",
+      "14.3"
+     ],
+     "units": [],
+     "sign": "=",
+     "ops": [
+      "÷",
+      "−"
+     ]
+    },
+    {
+     "sentence": "uk حساب التضخم الشهري في هذا المقال: (1.143)^(1÷12) − 1 = 1.12٪ شهريًا، من معدل سنوي 14.3٪",
+     "numbers": [
+      "1.143",
+      "1",
+      "12",
+      "1",
+      "1.12",
+      "14.3"
+     ],
+     "units": [],
+     "sign": "=",
+     "ops": [
+      "÷",
+      "−"
+     ]
+    },
+    {
+     "sentence": "card-tag[data-label]');for(var i=0;i<tags",
+     "numbers": [
+      "0"
+     ],
+     "units": [],
+     "sign": "=",
+     "ops": []
+    },
+    {
+     "sentence": "forEach(function(lab){var u='/feeds/posts/summary/-/'+encodeURIComponent(lab)+'?alt=json&max-results=6';fetch(u)",
+     "numbers": [
+      "6"
+     ],
+     "units": [],
+     "sign": "=",
+     "ops": [
+      "+"
+     ]
+    }
+   ],
+   "checks": {
+    "oq.1": true,
+    "oq.2": true,
+    "oq.3": true,
+    "oq.4": true,
+    "oq.5": true,
+    "oq.5b": true,
+    "oq.6": true,
+    "oq.7": true,
+    "oq.8": true,
+    "oq.9": true,
+    "oq.10": true,
+    "oq.11": true,
+    "oq.12": false
+   },
+   "core": [
+    "oq.1",
+    "oq.2",
+    "oq.3",
+    "oq.4",
+    "oq.5",
+    "oq.6",
+    "oq.7",
+    "oq.8",
+    "oq.9",
+    "oq.10",
+    "oq.11",
+    "oq.12"
+   ]
+  },
+  {
+   "url": "https://9amazon.blogspot.com/2026/12/blog-post_678.html",
+   "type": "article",
+   "type_label": "مقال",
+   "sitemap": "include_if_pass",
+   "status": 200,
+   "type_why": "قاعدة URL لبلوجر: ^/\\d{4}/\\d{2}/[^/]+\\.html$",
+   "eligible": false,
+   "declared_type": null,
+   "unclassified": false,
+   "type_source": "url_rule",
+   "type_conflict": null,
+   "passed_oq": 10,
+   "passed_oq_any": 11,
+   "words": 1517,
+   "words_independent": 1286,
+   "count_mismatch": true,
+   "title": "شنطة المدرسة: الوزن والمقاس المناسب لعمر طفلك | عالم واحد",
+   "reasons": [
+    {
+     "id": "oq.7",
+     "title": "الصفحة مش يتيمة",
+     "status": "fail",
+     "evidence": "روابط داخلة=0"
+    },
+    {
+     "id": "oq.12",
+     "title": "صورة واحدة على الأقل بـalt وصفي",
+     "status": "fail",
+     "evidence": "شكل واحد بـalt وصفي=False · صور=3 (المعلومة والترخيص مراجعة بشرية)"
+    }
+   ],
+   "warnings": [],
+   "oq": {
+    "oq.1": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "كلمات=1517 (الحد 1200)"
+    },
+    "oq.2": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "مؤسسات=5 ['bmj.com', 'chla.org', 'clevelandclinic.org', 'healthychildren.org', 'who.int']"
+    },
+    "oq.3": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "غير ويكيميديا=5 ['bmj.com', 'chla.org', 'clevelandclinic.org', 'healthychildren.org', 'who.int']"
+    },
+    "oq.4": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "روابط داخلية=8 · رابط الرئيسية=True"
+    },
+    "oq.5": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "جملة × أو ÷ بناتج=True"
+    },
+    "oq.5b": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "جملة بأي عملية بناتج=True"
+    },
+    "oq.6": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "روابط ميتة (داخلي+خارجي)=لا"
+    },
+    "oq.7": {
+     "pass": false,
+     "measured": true,
+     "status": "fail",
+     "evidence": "روابط داخلة=0"
+    },
+    "oq.8": {
+     "pass": true,
+     "evidence": "نفس العنوان على 1 موقع من 28 موقع متقاس"
+    },
+    "oq.9": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "canonical=https://9amazon.blogspot.com/2026/12/blog-post_678.html"
+    },
+    "oq.10": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "lang=ar dir=rtl"
+    },
+    "oq.11": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "مصادر مميزة=6 · نطاقات فوق السقف 3=صفر"
+    },
+    "oq.12": {
+     "pass": false,
+     "measured": true,
+     "status": "fail",
+     "evidence": "شكل واحد بـalt وصفي=False · صور=3 (المعلومة والترخيص مراجعة بشرية)"
+    }
+   },
+   "calc_review": [
+    {
+     "sentence": "وحساب بسيط يوضح التحويل: 80 باوند × 0.4536 = 36.3 كيلوجرام، ومنها 15% تطلع 36.3 × 0.15 = 5.4 كيلوجرام، وهو نفس حد الشنطة اللي في الجدول",
+     "numbers": [
+      "80",
+      "0.4536",
+      "36.3",
+      "15",
+      "36.3",
+      "0.15",
+      "5.4"
+     ],
+     "units": [
+      "%",
+      "جرام",
+      "كيلوجرام"
+     ],
+     "sign": "=",
+     "ops": [
+      "×"
+     ]
+    },
+    {
+     "sentence": "card-tag[data-label]');for(var i=0;i<tags",
+     "numbers": [
+      "0"
+     ],
+     "units": [],
+     "sign": "=",
+     "ops": []
+    },
+    {
+     "sentence": "forEach(function(lab){var u='/feeds/posts/summary/-/'+encodeURIComponent(lab)+'?alt=json&max-results=6';fetch(u)",
+     "numbers": [
+      "6"
+     ],
+     "units": [],
+     "sign": "=",
+     "ops": [
+      "+"
+     ]
+    }
+   ],
+   "checks": {
+    "oq.1": true,
+    "oq.2": true,
+    "oq.3": true,
+    "oq.4": true,
+    "oq.5": true,
+    "oq.5b": true,
+    "oq.6": true,
+    "oq.7": false,
+    "oq.8": true,
+    "oq.9": true,
+    "oq.10": true,
+    "oq.11": true,
+    "oq.12": false
+   },
+   "core": [
+    "oq.1",
+    "oq.2",
+    "oq.3",
+    "oq.4",
+    "oq.5",
+    "oq.6",
+    "oq.7",
+    "oq.8",
+    "oq.9",
+    "oq.10",
+    "oq.11",
+    "oq.12"
+   ]
+  },
+  {
+   "url": "https://9amazon.blogspot.com/2026/12/3.html",
+   "type": "article",
+   "type_label": "مقال",
+   "sitemap": "include_if_pass",
+   "status": 200,
+   "type_why": "قاعدة URL لبلوجر: ^/\\d{4}/\\d{2}/[^/]+\\.html$",
+   "eligible": false,
+   "declared_type": null,
+   "unclassified": false,
+   "type_source": "url_rule",
+   "type_conflict": null,
+   "passed_oq": 11,
+   "passed_oq_any": 12,
+   "words": 1589,
+   "words_independent": 1396,
+   "count_mismatch": true,
+   "title": "الفرق بين سماعات البلوتوث الأصلية والمقلدة: 3 اختبارات | عالم واحد",
+   "reasons": [
+    {
+     "id": "oq.12",
+     "title": "صورة واحدة على الأقل بـalt وصفي",
+     "status": "fail",
+     "evidence": "شكل واحد بـalt وصفي=False · صور=3 (المعلومة والترخيص مراجعة بشرية)"
+    }
+   ],
+   "warnings": [],
+   "oq": {
+    "oq.1": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "كلمات=1589 (الحد 1200)"
+    },
+    "oq.2": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "مؤسسات=5 ['amazon.eg', 'apple.com', 'bluetooth.com', 'iso.org', 'tra.gov.eg']"
+    },
+    "oq.3": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "غير ويكيميديا=5 ['amazon.eg', 'apple.com', 'bluetooth.com', 'iso.org', 'tra.gov.eg']"
+    },
+    "oq.4": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "روابط داخلية=9 · رابط الرئيسية=True"
+    },
+    "oq.5": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "جملة × أو ÷ بناتج=True"
+    },
+    "oq.5b": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "جملة بأي عملية بناتج=True"
+    },
+    "oq.6": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "روابط ميتة (داخلي+خارجي)=لا"
+    },
+    "oq.7": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "روابط داخلة=1"
+    },
+    "oq.8": {
+     "pass": true,
+     "evidence": "نفس العنوان على 1 موقع من 28 موقع متقاس"
+    },
+    "oq.9": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "canonical=https://9amazon.blogspot.com/2026/12/3.html"
+    },
+    "oq.10": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "lang=ar dir=rtl"
+    },
+    "oq.11": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "مصادر مميزة=6 · نطاقات فوق السقف 3=صفر"
+    },
+    "oq.12": {
+     "pass": false,
+     "measured": true,
+     "status": "fail",
+     "evidence": "شكل واحد بـalt وصفي=False · صور=3 (المعلومة والترخيص مراجعة بشرية)"
+    }
+   },
+   "calc_review": [
+    {
+     "sentence": "مثال محسوب: علبة فيها بطارية 500 مللي أمبير + سماعتين كل واحدة 50 = 600 مللي أمبير إجمالي",
+     "numbers": [
+      "500",
+      "50",
+      "600"
+     ],
+     "units": [
+      "مل"
+     ],
+     "sign": "=",
+     "ops": [
+      "+"
+     ]
+    },
+    {
+     "sentence": "الطاقة = 600 × 3.7 = 2220 مللي واط/ساعة",
+     "numbers": [
+      "600",
+      "3.7",
+      "2220"
+     ],
+     "units": [
+      "ساعة",
+      "مل",
+      "واط"
+     ],
+     "sign": "=",
+     "ops": [
+      "×"
+     ]
+    },
+    {
+     "sentence": "وحساب بسيط للبطارية: علبة فيها 500 مللي أمبير + سماعتين كل واحدة 50 = 500 + 100 = 600 مللي أمبير إجمالي، وده الرقم اللي بيتقسم على الاستهلاك عشان تطلع ساعات التشغيل",
+     "numbers": [
+      "500",
+      "50",
+      "500",
+      "100",
+      "600"
+     ],
+     "units": [
+      "مل"
+     ],
+     "sign": "=",
+     "ops": [
+      "+"
+     ]
+    },
+    {
+     "sentence": "card-tag[data-label]');for(var i=0;i<tags",
+     "numbers": [
+      "0"
+     ],
+     "units": [],
+     "sign": "=",
+     "ops": []
+    },
+    {
+     "sentence": "forEach(function(lab){var u='/feeds/posts/summary/-/'+encodeURIComponent(lab)+'?alt=json&max-results=6';fetch(u)",
+     "numbers": [
+      "6"
+     ],
+     "units": [],
+     "sign": "=",
+     "ops": [
+      "+"
+     ]
+    }
+   ],
+   "checks": {
+    "oq.1": true,
+    "oq.2": true,
+    "oq.3": true,
+    "oq.4": true,
+    "oq.5": true,
+    "oq.5b": true,
+    "oq.6": true,
+    "oq.7": true,
+    "oq.8": true,
+    "oq.9": true,
+    "oq.10": true,
+    "oq.11": true,
+    "oq.12": false
+   },
+   "core": [
+    "oq.1",
+    "oq.2",
+    "oq.3",
+    "oq.4",
+    "oq.5",
+    "oq.6",
+    "oq.7",
+    "oq.8",
+    "oq.9",
+    "oq.10",
+    "oq.11",
+    "oq.12"
+   ]
+  },
+  {
+   "url": "https://9amazon.blogspot.com/2026/12/blog-post_10.html",
+   "type": "article",
+   "type_label": "مقال",
+   "sitemap": "include_if_pass",
+   "status": 200,
+   "type_why": "قاعدة URL لبلوجر: ^/\\d{4}/\\d{2}/[^/]+\\.html$",
+   "eligible": false,
+   "declared_type": null,
+   "unclassified": false,
+   "type_source": "url_rule",
+   "type_conflict": null,
+   "passed_oq": 11,
+   "passed_oq_any": 12,
+   "words": 1694,
+   "words_independent": 1484,
+   "count_mismatch": true,
+   "title": "إزاي تقرا تقييمات المنتج من غير ما تنخدع؟ | عالم واحد",
+   "reasons": [
+    {
+     "id": "oq.12",
+     "title": "صورة واحدة على الأقل بـalt وصفي",
+     "status": "fail",
+     "evidence": "شكل واحد بـalt وصفي=False · صور=3 (المعلومة والترخيص مراجعة بشرية)"
+    }
+   ],
+   "warnings": [],
+   "oq": {
+    "oq.1": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "كلمات=1694 (الحد 1200)"
+    },
+    "oq.2": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "مؤسسات=5 ['amazon.eg', 'asa.org.uk', 'consumerreports.org', 'ecfr.gov', 'ftc.gov']"
+    },
+    "oq.3": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "غير ويكيميديا=5 ['amazon.eg', 'asa.org.uk', 'consumerreports.org', 'ecfr.gov', 'ftc.gov']"
+    },
+    "oq.4": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "روابط داخلية=7 · رابط الرئيسية=True"
+    },
+    "oq.5": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "جملة × أو ÷ بناتج=True"
+    },
+    "oq.5b": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "جملة بأي عملية بناتج=True"
+    },
+    "oq.6": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "روابط ميتة (داخلي+خارجي)=لا"
+    },
+    "oq.7": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "روابط داخلة=5"
+    },
+    "oq.8": {
+     "pass": true,
+     "evidence": "نفس العنوان على 1 موقع من 28 موقع متقاس"
+    },
+    "oq.9": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "canonical=https://9amazon.blogspot.com/2026/12/blog-post_10.html"
+    },
+    "oq.10": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "lang=ar dir=rtl"
+    },
+    "oq.11": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "مصادر مميزة=6 · نطاقات فوق السقف 3=صفر"
+    },
+    "oq.12": {
+     "pass": false,
+     "measured": true,
+     "status": "fail",
+     "evidence": "شكل واحد بـalt وصفي=False · صور=3 (المعلومة والترخيص مراجعة بشرية)"
+    }
+   },
+   "calc_review": [
+    {
+     "sentence": "وحساب بسيط للنسبة: 100 تقييم و90 منهم راضيين = 90 ÷ 100 = 90%، لكن لو التقييمات 5 بس و4 راضيين = 80%، والفارق في الثقة بين الرقمين كبير رغم إ",
+     "numbers": [
+      "100",
+      "90",
+      "90",
+      "100",
+      "90",
+      "5",
+      "4",
+      "80"
+     ],
+     "units": [
+      "%"
+     ],
+     "sign": "=",
+     "ops": [
+      "÷"
+     ]
+    },
+    {
+     "sentence": "card-tag[data-label]');for(var i=0;i<tags",
+     "numbers": [
+      "0"
+     ],
+     "units": [],
+     "sign": "=",
+     "ops": []
+    },
+    {
+     "sentence": "forEach(function(lab){var u='/feeds/posts/summary/-/'+encodeURIComponent(lab)+'?alt=json&max-results=6';fetch(u)",
+     "numbers": [
+      "6"
+     ],
+     "units": [],
+     "sign": "=",
+     "ops": [
+      "+"
+     ]
+    }
+   ],
+   "checks": {
+    "oq.1": true,
+    "oq.2": true,
+    "oq.3": true,
+    "oq.4": true,
+    "oq.5": true,
+    "oq.5b": true,
+    "oq.6": true,
+    "oq.7": true,
+    "oq.8": true,
+    "oq.9": true,
+    "oq.10": true,
+    "oq.11": true,
+    "oq.12": false
+   },
+   "core": [
+    "oq.1",
+    "oq.2",
+    "oq.3",
+    "oq.4",
+    "oq.5",
+    "oq.6",
+    "oq.7",
+    "oq.8",
+    "oq.9",
+    "oq.10",
+    "oq.11",
+    "oq.12"
+   ]
+  }
+ ],
+ "fingerprint": "7980de8f547be102:14",
+ "spec_hash": "eb2ba4faa92ef7aa"
+}
