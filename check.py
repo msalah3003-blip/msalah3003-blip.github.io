@@ -17,7 +17,7 @@ from urllib.request import Request, urlopen
 from urllib.error import HTTPError, URLError
 from html.parser import HTMLParser
 
-CHECKER_VERSION = "1.10.8"  # اطبعها بـ--version وتظهر في كل مخرج؛ لو رقمها قديم عندك يبقى نسختك قديمة
+CHECKER_VERSION = "1.10.9"  # اطبعها بـ--version وتظهر في كل مخرج؛ لو رقمها قديم عندك يبقى نسختك قديمة
 HERE = os.path.dirname(os.path.abspath(__file__))
 SPEC_PATH = os.path.join(HERE, "standards.json")
 UA = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Safari/537.36"
@@ -328,6 +328,86 @@ def strip_boilerplate(text):
             cut = i
     return t[:cut].strip()
 
+class EditorialBody(HTMLParser):
+    """Count visible editorial prose, not article scaffolding or listings."""
+    VOID = frozenset('area base br col embed hr img input link meta param source track wbr'.split())
+    EXCLUDE = frozenset('head header footer nav aside script style noscript template svg figure figcaption ul ol li dl dt dd table thead tbody tfoot tr th td caption menu form button select details summary h1 h2 h3 h4 h5 h6'.split())
+    BREAK = frozenset('article section main div p blockquote pre address br hr'.split())
+    BODY_MARKERS = frozenset({'prose', 'post-body', 'entry-content', 'article-body', 'editorial-body'})
+    SKIP_MARKERS = frozenset({'related', 'breadcrumbs', 'crumbs', 'share', 'social-share', 'post-footer', 'sources', 'references', 'bibliography', 'srcnote', 'comments', 'disclaim', 'hero-stats', 'pagination', 'blogger-cta', 'cta', 'facts', 'card', 'cards', 'faq', 'ads', 'ad'})
+    END = frozenset({'المصادر', 'المراجع', 'اقرأ كذلك', 'اقرأ أيضا', 'اقرأ التالي', 'مواضيع ذات صلة', 'صفحات تستاهل قراءتها', 'العناصر المنشورة في هذا القسم', 'references', 'sources', 'further reading', 'related articles', 'comments'})
+
+    def __init__(self):
+        super().__init__(convert_charrefs=True)
+        self.stack = []
+        self.buffers = [[], [], [], []] # fallback, main, article, explicit editorial root
+        self.found = 0
+        self.heading = None
+        self.section_stop = set()
+
+    def handle_starttag(self, tag, attrs):
+        a = dict(attrs)
+        labels = set(re.split(r"\s+", ((a.get('class') or '') + ' ' + (a.get('id') or '')).lower().strip()))
+        inherited = self.stack[-1][1] if self.stack else 0
+        excluded = (self.stack[-1][2] if self.stack else False) or tag in self.EXCLUDE or bool(labels & self.SKIP_MARKERS) or 'hidden' in a or (a.get('aria-hidden') or '').lower() == 'true' or (a.get('role') or '').lower() in {'navigation', 'contentinfo', 'complementary'} or bool(re.search(r'display\s*:\s*none|visibility\s*:\s*hidden', a.get('style') or '', re.I))
+        kind = inherited if excluded else max(inherited, 3 if labels & self.BODY_MARKERS or 'data-editorial-body' in a else 2 if tag == 'article' else 1 if tag == 'main' else 0)
+        self.found = max(self.found, kind)
+        if tag in self.BREAK and not excluded:
+            self.buffers[kind].append(' ')
+        if tag in {'h2','h3','h4','h5','h6'} and not (self.stack and self.stack[-1][2]):
+            self.heading = (tag, inherited, [])
+        if tag not in self.VOID:
+            self.stack.append((tag, kind, excluded))
+
+    def handle_startendtag(self, tag, attrs):
+        self.handle_starttag(tag, attrs)
+        if tag not in self.VOID:
+            self.handle_endtag(tag)
+
+    def handle_endtag(self, tag):
+        if self.heading and self.heading[0] == tag:
+            _, kind, parts = self.heading
+            label = re.sub(r'\s+', ' ', ''.join(parts)).strip(' :：')
+            if ar_norm(label) in {ar_norm(x).lower() for x in self.END}:
+                self.section_stop.add(kind)
+            self.heading = None
+        for at in range(len(self.stack) - 1, -1, -1):
+            if self.stack[at][0] == tag:
+                _, kind, excluded = self.stack[at]
+                del self.stack[at:]
+                if tag in self.BREAK and not excluded:
+                    self.buffers[kind].append(' ')
+                break
+
+    def handle_data(self, text):
+        if self.heading:
+            self.heading[2].append(text)
+        _, kind, excluded = self.stack[-1] if self.stack else ('', 0, False)
+        if not excluded and kind not in self.section_stop:
+            self.buffers[kind].append(text)
+
+
+def body_words_of_html(html):
+    import unicodedata as ud
+    parser = EditorialBody()
+    parser.feed(html)
+    parser.close()
+    text = ''.join(parser.buffers[parser.found])
+    # Letters start words; joining marks/apostrophes don't start extra words.
+    in_word = False
+    count = 0
+    for ch in text:
+        if CJK.match(ch):
+            count += 1
+            in_word = False
+        elif ch.isalpha():
+            count += not in_word
+            in_word = True
+        elif ch not in "'’" and ud.category(ch)[0] != 'M':
+            in_word = False
+    return count
+
+
 def parse(html, base):
     d = Doc(); d.feed(html); d.close()
     s = Doc(); s.feed(scope_html(html)); s.close()
@@ -363,7 +443,7 @@ def parse(html, base):
         "h1": d.h[1], "h2": d.h[2], "h3": d.h[3],
         "imgs": d.imgs, "internal": internal, "external": external,
         "domains": sorted(set(doms)), "n_external_links": len(doms),
-        "words": words_main, "words_raw": words_of(text), "words_independent": words_independent, "text": text, "raw_words": words_of(" ".join(d.text)),
+        "body_words": body_words_of_html(html), "words": words_main, "words_raw": words_of(text), "words_independent": words_independent, "text": text, "raw_words": words_of(" ".join(d.text)),
         "jsonld_types": jsonld_types, "scripts_head": d.scripts_head,
         "stylesheets": d.stylesheets, "nav_links": d.nav_links,
         "jsonld_raw": " ".join(d.jsonld),
@@ -1254,7 +1334,7 @@ def eval_page(pg, ev, inbound, title_count):
     lang = (pg.get("lang") or "").lower()[:2]
     d = (pg.get("dir") or "").lower()
     checks = {
-        "oq.1": p["words"] >= TH["min_words_page"],
+        "oq.1": p["body_words"] >= TH["min_words_page"],
         "oq.2": len(doms) >= TH["min_sources"],
         "oq.3": len(nonwiki) >= TH["min_nonwiki_sources"],
         "oq.4": len(p["internal"]) >= TH["min_internal_links_page"] and home_ok,
@@ -1274,7 +1354,7 @@ def eval_page(pg, ev, inbound, title_count):
         checks["oq.5"] = "na"
         checks["oq.5b"] = "na"
     ev_map = {
-        "oq.1": "كلمات=%d (الحد %d)" % (p["words"], TH["min_words_page"]),
+        "oq.1": "كلمات المتن التحريري=%d (الحد %d)" % (p["body_words"], TH["min_words_page"]),
         "oq.2": "مؤسسات=%d %s" % (len(doms), doms[:6]),
         "oq.3": "غير ويكيميديا=%d %s" % (len(nonwiki), nonwiki[:6]),
         "oq.4": "روابط داخلية=%d · رابط الرئيسية=%s" % (len(p["internal"]), home_ok),
@@ -1410,7 +1490,7 @@ def check_site(url, pages_n=None, psi=False):
                           "status": pg["status"], "type_why": ptype_why, "eligible": not reasons,
                           "declared_type": _decl or None, "unclassified": ptype == "article" and not _decl and not str(ptype_why).startswith("قاعدة URL"), "type_source": "meta" if _decl in DECLARED_TYPES else ("url_rule" if str(ptype_why).startswith("قاعدة URL") else "heuristic"), "type_conflict": _tc or None,
                           "passed_oq": passed, "passed_oq_any": passed_any,
-                          "words": pg["p"]["words"], "words_independent": pg["p"].get("words_independent"),
+                          "body_words": pg["p"]["body_words"], "words": pg["p"]["words"], "words_independent": pg["p"].get("words_independent"),
                           "count_mismatch": bool(pg["p"].get("words") and pg["p"].get("words_independent") and
                                                  abs(pg["p"]["words"] - pg["p"]["words_independent"]) > 0.03 * max(pg["p"]["words"], 1)),
                           "title": pg["p"]["title"],

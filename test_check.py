@@ -55,6 +55,27 @@ HTML_CASES = [
     ('<html><body><article><p>الكثافة 0.92 والمسافة 1.5 متر</p></article></body></html>', 3),
 ]
 
+BODY_CASES = [
+    ('<main><article><h1>العنوان لا يعد</h1><p>أول فقرة</p><ul><li><p>قائمة كثيرة</p></li></ul><table><tr><td>خلية</td></tr></table><p>آخر فقرة</p><footer>ملاحظات</footer></article></main>', 4),
+    ('<article><p>مقدمة خارج الحاوية</p><div class="post-body"><p>الطب <em>الآمن</em> مهم</p></div><p>اعلان ترويجي</p></article>', 3),
+    ('<p>نعرف المصادر هنا</p><h2>المصادر:</h2><p>اسم المصدر</p>', 3),
+    ('<p class="blogger-cta">كمّل باقي المحتوى</p><div hidden><p>مخفي</p></div><p><b>كَلِمَة</b> صحيحة، 42</p>', 2),
+    ('<article><ol><li><p>كلمة</p></li></ol></article>', 0),
+    ('<article><p>أول</p><div class="related"><div><p>مستبعد</p></div><p>مستبعد</p></div><p>آخر</p></article>', 2),
+    ('<main><article><p>متن صغير</p></article><p>خارج المقال</p></main>', 2),
+    ('<div class="editorial-body">فقرة عربية<br/>فقرة ثانية</div>', 4),
+]
+
+def test_editorial_body():
+    bad = 0
+    for text, expected in BODY_CASES:
+        got = check.parse(text, 'https://s.example/')['body_words']
+        if got != expected:
+            bad += 1
+            print(f'FAIL body_words: {got} != {expected} for {text}')
+    return bad
+
+
 def test_extract():
     import re as _re
     bad = 0
@@ -97,7 +118,7 @@ def test_oq():
 
     def mk(url="https://s.example/art/x", external=(), internal=(), lang="ar", d="rtl",
            title="عنوان فريد", canon="__same__", text="1 ÷ 0.9167 = 1.09"):
-        p = {"words": 1300, "words_independent": 1300, "internal": list(internal) or ["https://s.example/"],
+        p = {"body_words": 1300, "words": 1300, "words_independent": 1300, "internal": list(internal) or ["https://s.example/"],
              "external": list(external), "text": text, "title": title,
              "canonical": url if canon == "__same__" else canon,
              "imgs": [{"src": "a.jpg", "alt": "خريطة توضح توزيع الأمطار على الساحل"}],
@@ -279,7 +300,7 @@ def test_oq_basic():
     bad = 0
 
     def mk(words=1300, external=(), internal=(), imgs=None, url="https://s.example/art/x"):
-        p = {"words": words, "words_independent": words,
+        p = {"body_words": words, "words": words, "words_independent": words,
              "internal": list(internal) if internal else ["https://s.example/"],
              "external": list(external), "text": "1 × 2 = 2", "title": "عنوان فريد",
              "canonical": url,
@@ -489,6 +510,7 @@ def main():
             print("FAIL: %r -> %r (متوقع %r)" % ("case", got, exp))
     total = len(CASES) + len(checks)
     bad += test_extract()
+    bad += test_editorial_body()
     bad += test_discovery()
     bad += test_oq()
     bad += test_single_page()
@@ -496,7 +518,7 @@ def main():
     bad += test_page_type_redirect()
     bad += test_typed_pages()
     bad += test_incremental()
-    total += len(HTML_CASES) + 1 + OQ_N + 13 + 11 + 1 + 8 + 7 + TYPED_N + INC_N
+    total += len(BODY_CASES) + len(HTML_CASES) + 1 + OQ_N + 13 + 11 + 1 + 8 + 7 + TYPED_N + INC_N
     print("%d/%d حالة صح" % (total - bad, total))
     return 1 if bad else 0
 
