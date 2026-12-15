@@ -24,7 +24,11 @@ jobs:
     if: github.event_name == 'workflow_dispatch' || github.event.workflow_run.conclusion == 'success'
     runs-on: ubuntu-latest
     steps:
+      # The proof script and the fixture pages live in the branch whose build is being proved, so a
+      # branch build is proved by its own copy of ci/point22 - not by main's, which may not have it yet.
       - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.workflow_run.head_sha || github.sha }}
 
       - name: The APK this run is about
         env:
