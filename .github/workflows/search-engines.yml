@@ -1,0 +1,83 @@
+name: search-engines
+
+# The reading behind the «محركات البحث والزحف» screen, refreshed on a clock.
+#
+# Every number in empire-app/data/search-engines.json is a live request made in this run: each site's
+# robots.txt, its sitemap.xml, its home-page verification tags, and a live status check on a sample of
+# the newest pages it declares. A source that does not answer leaves its field empty and records the
+# attempt, and the screen prints «غير متاح» with that time. Nothing here is typed by hand.
+#
+# The workflow then embeds the reading in the app (bundle_search_engines.py) so the screen has
+# something to draw when the phone has no network. The APK on his phone carries the reading from its
+# own build; this run keeps the repository - and therefore every new build - current.
+#
+# It does NOT submit anything to a search engine. IndexNow keys are published and read, but the actual
+# submission is a separate, explicit act.
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '20 4 * * *'
+
+permissions:
+  contents: write
+
+concurrency:
+  group: search-engines
+  cancel-in-progress: false
+
+jobs:
+  read:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Read every site and engine
+        run: |
+          set -e
+          python3 empire-app/tools/search_engines.py --write empire-app/data/search-engines.json
+
+      - name: Embed the reading in the app
+        run: |
+          set -e
+          python3 empire-app/tools/bundle_search_engines.py
+
+      - name: Guard - the reading is real and the app carries it
+        run: |
+          set -e
+          python3 - <<'PY'
+          import json, io, re
+          d = json.load(open('empire-app/data/search-engines.json', encoding='utf-8'))
+          assert d.get('generated_at'), 'no generated_at'
+          sites = d.get('sites') or []
+          assert len(sites) >= 29, 'only %d sites read' % len(sites)
+          read_ok = [s for s in sites if s.get('sitemap', {}).get('ok')]
+          assert read_ok, 'no sitemap was readable at all - refusing to commit an empty reading'
+          eng = {e['id'] for e in d.get('engines') or []}
+          assert {'google','bing','yandex','brave','seznam','naver','indexnow'} <= eng, eng
+          # an unavailable field must carry the time it was tried
+          for e in d['engines']:
+              if e.get('index_total') is None:
+                  assert e.get('index_read_at'), 'engine %s has no attempt time' % e['id']
+          html = io.open('android/app/src/main/assets/index.html', encoding='utf-8').read()
+          assert '"search-engines"' in html, 'the app does not carry the reading'
+          print('SE_READ=OK sites=%d sitemaps_ok=%d blocked_ai=%d'
+                % (len(sites), len(read_ok), len(d['robots_alert']['blocked_ai'])))
+          PY
+
+      - name: Commit the reading
+        run: |
+          set -e
+          git config user.name "search-engines ci"
+          git config user.email "ci@users.noreply.github.com"
+          git add empire-app/data/search-engines.json android/app/src/main/assets/index.html
+          if git diff --cached --quiet; then echo "nothing changed"; exit 0; fi
+          git commit -m "search engines: a live reading of $(date -u +%Y-%m-%dT%H:%MZ)"
+          for i in 1 2 3; do
+            git pull --rebase --autostash origin main && git push origin HEAD:main && exit 0
+            echo "push attempt $i did not land; retrying"
+            sleep 5
+          done
+          echo "SE_PUSH=FAIL the commit did not reach main"; exit 1
