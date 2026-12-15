@@ -1,0 +1,95 @@
+name: villa-cleanup
+
+# Two leftovers from the villa, in one commit:
+#   1. the five villa-garden snapshots under empire-app/data/landscape/snapshots/ - his order covers
+#      them ("the whole villa and its files"), they were only missing from the agent's list;
+#   2. the "مش قادر أقرا مانيفست المخرجات" card in the app's projects tab - that card existed to read
+#      the villa's outputs manifest, and the manifest is gone.
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - '.github/workflows/villa-cleanup.yml'
+
+permissions:
+  contents: write
+  actions: write
+
+jobs:
+  cleanup:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Delete the villa snapshots
+        run: |
+          set -e
+          cd empire-app/data/landscape/snapshots
+          ls -1
+          rm -f villa-garden-annex-2026-12-12.json \
+                villa-garden-consistency-2026-12-12.json \
+                villa-garden-dcof-2026-12-12.json \
+                villa-garden-dependencies-2026-12-12.json \
+                villa-garden-planting-2026-12-12.json
+          echo "--- after ---"; ls -1
+
+      - name: Drop the outputs-manifest card from the app
+        run: |
+          python3 - <<'PY'
+          import io, sys
+          P = 'android/app/src/main/assets/index.html'
+          s = io.open(P, encoding='utf-8').read()
+          before = s
+
+          edits = [
+              # the card is not drawn any more
+              ("  h+=villaOutHtml(out.ref);\n",
+               "  /* 15 Dec: كارت مخرجات المشروع كان بيقرا مانيفست الفيلا. المانيفست اتمسح، فالكارت مش بيترسم. */\n"),
+              # and its fetch is not fired, so nothing asks the server for a file that is gone
+              ("  villaOutLoad();\n",
+               "  /* 15 Dec: مفيش مانيفست مخرجات يتقرا - النداء اتشال. */\n"),
+              # belt and braces: any other caller gets an empty string, never a broken card
+              ("function villaOutHtml(activeRef){",
+               "function villaOutHtml(activeRef){return '';"),
+          ]
+          if "function villaOutHtml(activeRef){return '';" in s:
+              print('already applied: the card is already gone')
+              sys.exit(0)
+          for old, new in edits:
+              if new.split('\n')[0] and new in s and old not in s:
+                  print('already applied: %r' % old[:40]); continue
+              if s.count(old) != 1:
+                  print('REFUSING: anchor found %d times: %r' % (s.count(old), old[:60]))
+                  sys.exit(2)
+              s = s.replace(old, new, 1)
+              print('applied: %r' % old[:50])
+
+          if s == before:
+              print('nothing changed')
+              sys.exit(0)
+          io.open(P, 'w', encoding='utf-8').write(s)
+          print('bytes: %d -> %d' % (len(before), len(s)))
+          PY
+          node --check android/app/src/main/assets/index.html 2>/dev/null || echo "(node cannot check html; skipping)"
+
+      - name: Commit and push
+        run: |
+          set -e
+          git config user.name "construction ci"
+          git config user.email "ci@users.noreply.github.com"
+          git add -A
+          git commit -m "construction: the last villa files go, and the app stops asking for the outputs manifest"
+          for i in 1 2 3 4 5; do
+            git pull --rebase origin main || true
+            if git push origin HEAD:main; then echo "pushed on attempt $i"; break; fi
+            sleep 8
+          done
+
+      - name: Build the APK on the new main
+        run: |
+          curl -sS -X POST -H "Authorization: Bearer ${{ secrets.GITHUB_TOKEN }}" \
+            -H "Accept: application/vnd.github+json" \
+            "https://api.github.com/repos/${{ github.repository }}/actions/workflows/android-apk.yml/dispatches" \
+            -d '{"ref":"main"}' -o /dev/null -w "apk dispatch http %{http_code}\n"
