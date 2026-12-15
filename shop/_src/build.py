@@ -78,7 +78,7 @@ def alts(path):
 
 
 PAGES = {}
-def shell(title, desc, body, path, bodyclass="", ld=None, crumbs=None):
+def shell(title, desc, body, path, bodyclass="", ld=None, crumbs=None, head_extra=""):
     ldj = ""
     allld = list(ld or [])
     cr = [(cfg["name"], BASE)] + [(n, BASE + u) for n, u in (crumbs or [])]
@@ -92,7 +92,7 @@ def shell(title, desc, body, path, bodyclass="", ld=None, crumbs=None):
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>%s</title>
 <meta name="description" content="%s">
-<link rel="canonical" href="%s%s">
+%s<link rel="canonical" href="%s%s">
 <meta property="og:title" content="%s">
 <meta property="og:description" content="%s">
 <meta property="og:type" content="website">
@@ -121,7 +121,7 @@ def shell(title, desc, body, path, bodyclass="", ld=None, crumbs=None):
 </div>
 </body>
 </html>
-""" % (cfg["lang"], cfg["dir"], e(title), e(desc), BASE, path, e(title), e(desc), ver(), ver(), ldj, bodyclass, e(cfg["name"]), nav, body,
+""" % (cfg["lang"], cfg["dir"], e(title), e(desc), head_extra, BASE, path, e(title), e(desc), ver(), ver(), ldj, bodyclass, e(cfg["name"]), nav, body,
        e(cfg["tagline"]), e(S["updated"]), e(UPDATED), e(S["about"]), e(S["how"]), e(S["disclosure"]), e(S["privacy"]), e(S["credits"]), e(S["all_sites"]), e(S["about"]))
 
     # رابط النسخة العربية في شريط التنقّل، زي الصفحة المنشورة
@@ -273,6 +273,68 @@ def keep_external(content, old, name):
         content = content.replace("</body>", I18N + "</body>", 1)
     return content
 
+
+
+# -- price comparison pages (data/prices.json) ---------------------------------
+PRC = J("data", "prices.json")
+FRESH_H = PRC["rule"]["fresh_hours"]
+
+
+def pdate(s):
+    y, m, d = [int(x) for x in s.split("-")]
+    return datetime.date(y, m, d)
+
+
+def money(r):
+    return "%s %s" % (r["price"], r["currency"])
+
+
+def price_page(prod):
+    rows = prod.get("rows") or []
+    today = datetime.date.today()
+    fresh = [r for r in rows if (today - pdate(r["verified_at"])).total_seconds() / 3600.0 <= FRESH_H]
+    cheapest = min(fresh, key=lambda r: float(r["price"])) if fresh else None
+    trs = []
+    for r in rows:
+        is_fresh = r in fresh
+        if not is_fresh:
+            diff = '<span class="ns">%s</span>' % e(S["price_not_current"])
+        elif len(fresh) < 2:
+            diff = '<span class="ns">%s</span>' % e(S["price_no_compare"])
+        elif r is cheapest:
+            diff = "<b>%s</b>" % e(S["price_cheapest"])
+        else:
+            extra = float(r["price"]) - float(cheapest["price"])
+            diff = "+%.2f %s" % (extra, r["currency"])
+        trs.append('<tr><th scope="row">%s</th><td>%s%s</td><td>%s</td><td>%s</td>'
+                   '<td><a rel="noopener" href="%s">%s</a> · <a rel="sponsored nofollow noopener" href="%s">%s</a></td></tr>' % (
+                       bdi(r["store"]), money(r), (" " + e(r["per"])) if r.get("per") else "",
+                       '<time datetime="%s">%s</time>%s' % (r["verified_at"], r["verified_at"], "" if is_fresh else ' <span class="ns">(%s)</span>' % e(S["price_stale_tag"])),
+                       diff, e(r["url"]), e(S["price_source"]), e(r["buy_url"]), e(S["price_buy"])))
+    if len(fresh) >= 2:
+        verdict = S["price_verdict"].replace("{store}", cheapest["store"]).replace("{price}", money(cheapest)).replace("{date}", cheapest["verified_at"])
+    elif len(fresh) == 1:
+        verdict = S["price_one_store"]
+    else:
+        verdict = S["price_none_fresh"]
+    body = ('<section class="cathead k-all"><span class="sh s2"></span><div class="wrap"><p class="crumb"><a href="index.html">%s</a> / <a href="%s.html">%s</a></p>'
+            '<h1>%s</h1><p class="lead">%s</p></div></section><div class="wrap prose">'
+            '<p class="note">%s</p><div class="tablewrap"><table class="cmp"><thead><tr><th scope="col">%s</th><th scope="col">%s</th><th scope="col">%s</th><th scope="col">%s</th><th scope="col"></th></tr></thead><tbody>%s</tbody></table></div>'
+            '<p class="note">%s</p><p>%s</p><p class="source">%s</p></div>') % (
+        e(cfg["name"]), p["slug"], e(p["name"]), bdi(p["name"]), e(S["price_lead"]), e(PRC["rule"]["note"]),
+        e(S["price_store"]), e(S["price_price"]), e(S["price_checked"]), e(S["price_diff"]), "".join(trs),
+        e(verdict), '<a class="btn ghost" href="%s.html">%s</a>' % (p["slug"], e(S["price_back"])), e(PRC["note"]))
+    path = "price-%s.html" % p["slug"]
+    return path, shell("%s: %s | %s" % (p["name"], S["price_h"], cfg["name"]), S["price_lead"], body, path, "cmpage",
+                       crumbs=[(p["name"], p["slug"] + ".html"), (S["price_h"], path)],
+                       head_extra='<meta name="robots" content="noindex,follow">\n')
+
+
+for p in products:
+    match = next((x for x in PRC["products"] if x["slug"] == p["slug"]), None)
+    if match:
+        path, content = price_page(match)
+        PAGES[path] = content
 
 for name, content in PAGES.items():
     live = os.path.join(OUT, name)
