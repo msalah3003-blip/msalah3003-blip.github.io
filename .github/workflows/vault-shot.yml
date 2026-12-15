@@ -1,0 +1,72 @@
+name: vault-shot
+
+# A pixel check for the vault chips and the locked-vault card.
+#
+# The register screen gets its rows from the server, and the APK that CI builds carries no snapshot, so
+# a screenshot from the emulator would show an empty screen. This renders the same index.html, with the
+# same JS and CSS, at phone size, and answers the app's bridge with a four-row fixture.
+#
+# The fixture lives in ci/vault-shot/fixture.json and nowhere else. It cannot reach the APK: the APK is
+# built from android/, and nothing under ci/ is packaged into it. A guard step below fails the run if a
+# fixture path ever appears inside android/.
+#
+# What this proves: the shape and the counts on that screen. What it does not prove: that the screen
+# works on his phone - that needs an APK on his device, and it is reported that way.
+
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - 'ci/vault-shot/**'
+      - '.github/workflows/vault-shot.yml'
+
+permissions:
+  contents: write
+
+jobs:
+  shot:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Guard - no fixture inside the app source
+        run: |
+          set -e
+          if grep -rl "vault-shot" android/ 2>/dev/null | head -5 | grep -q .; then
+            echo "VAULT_SHOT=FAIL a fixture reference is inside android/ - refusing"
+            grep -rl "vault-shot" android/ || true
+            exit 1
+          fi
+          echo "guard: android/ carries no fixture reference"
+
+      - name: Chromium for the harness
+        run: |
+          set -e
+          npm init -y > /dev/null 2>&1 || true
+          npm i playwright@1.47.2 --no-audit --no-fund
+          npx playwright install --with-deps chromium
+
+      - name: Render the screen
+        run: node ci/vault-shot/shot.mjs
+
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: vault-shot
+          path: ci/vault-shot/out/*.png
+          if-no-files-found: warn
+
+      - name: Publish the screenshot on a side branch
+        if: always()
+        run: |
+          set -e
+          git config user.name "vault-shot ci"
+          git config user.email "ci@users.noreply.github.com"
+          git checkout -B ci/vault-shot
+          git add -f ci/vault-shot/out/*.png 2>/dev/null || { echo "no screenshot to publish"; exit 0; }
+          git commit -m "vault shot: chips and the locked-vault card" || { echo "nothing to commit"; exit 0; }
+          git push -f origin ci/vault-shot
