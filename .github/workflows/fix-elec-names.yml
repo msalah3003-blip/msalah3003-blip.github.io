@@ -1,0 +1,56 @@
+name: fix-elec-names
+
+# The browser upload widget wrote the two package directories with a list index in front of every file
+# name ("3-index.html"). This puts the names back and removes itself in the same commit.
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - 'ci/fix-names.yml'
+
+permissions:
+  contents: write
+  actions: write
+
+jobs:
+  fix:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Rename the files
+        run: |
+          set -e
+          E=empire-app/construction/electrical
+          P=empire-app/construction/plumbing
+          mv "$E/1-E-PACKAGE_ELECTRICAL_2026-12-15.pdf" "$E/E-PACKAGE_ELECTRICAL_2026-12-15.pdf"
+          mv "$E/2-gen_page.py" "$E/gen_page.py"
+          mv "$E/3-index.html" "$E/index.html"
+          mv "$P/4-package.json" "$P/package.json"
+          mv "$P/5-gen_page.py" "$P/gen_page.py"
+          mv "$P/6-index.html" "$P/index.html"
+          mv "$P/7-M-PACKAGE_PLUMBING_2026-12-15.pdf" "$P/M-PACKAGE_PLUMBING_2026-12-15.pdf"
+          rm -f ci/fix-names.yml
+          ls -la "$E" "$P"
+          python3 "$E/gen_page.py"
+          python3 "$P/gen_page.py"
+          git status --porcelain
+      - name: Commit and push
+        run: |
+          set -e
+          git config user.name "construction ci"
+          git config user.email "ci@users.noreply.github.com"
+          git add -A
+          git commit -m "construction: the package files get their real names back (upload added a list index)"
+          for i in 1 2 3 4 5; do
+            git pull --rebase origin main || true
+            if git push origin HEAD:main; then echo "pushed on attempt $i"; break; fi
+            sleep 8
+          done
+      - name: Deploy Pages for the new tree
+        run: |
+          curl -sS -X POST -H "Authorization: Bearer ${{ secrets.GITHUB_TOKEN }}" \
+            -H "Accept: application/vnd.github+json" \
+            "https://api.github.com/repos/${{ github.repository }}/actions/workflows/pages.yml/dispatches" \
+            -d '{"ref":"main"}' -o /dev/null -w "pages dispatch http %{http_code}\n"
