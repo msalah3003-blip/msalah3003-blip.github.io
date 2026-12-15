@@ -87,6 +87,15 @@ else:
         """(read?'<span class="mut" style="font-size:13px">مفيش دخل لحد '+eaDT(read)+'</span>':'<span class="mut" style="font-size:15px" title="لم يرجع السحب برقم، وليست صفرا">—</span>')""",
         1)
 
+# ---------------------------------------------------------------- المرحلة 4
+# سطر واحد بس: المبالغ بتتبعت لمحمد على تليجرام، والمسار العام مبيحملش أرقام (قراره).
+if 'المسار العام مبيحملش أرقام' in s:
+    print('phase 4 already applied, skipping')
+else:
+    sub("""المسار <bdi dir="ltr">/api/ctl/earnings/money</bdi> مصدر قديم مش مستخدم ومش بيتقرأ من هنا.""",
+        """المبالغ بتتبعتلك على تليجرام — المسار العام مبيحملش أرقام.""",
+        1)
+
 if s != orig:
     io.open(P, 'w', encoding='utf-8').write(s)
     print('written %s (%d -> %d chars)' % (P, len(orig), len(s)))
@@ -94,5 +103,6 @@ else:
     print('nothing to change')
 
 for k in ['آخر تحقق ١٤ ديسمبر', 'قُرئ من الحساب', 'ملاحظة ثابتة — مش متحققة آليًا',
-          'stateText:String(a.stateText', 'src-', 'has&&why0', '13-getting-paid']:
+          'stateText:String(a.stateText', 'src-', 'has&&why0', '13-getting-paid',
+          'المسار العام مبيحملش أرقام']:
     print('  %-34s %d' % (k, s.count(k)))
