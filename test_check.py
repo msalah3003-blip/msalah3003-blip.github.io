@@ -350,6 +350,15 @@ def test_typed_pages():
     cases.append(("pt.desc على غير /p/ بيتقاس", ch2["pt.desc"] is not None))
     ch3 = check.type_checks("hub", hubp, {"status": 200, "url": "https://a.example/p/page.html"}, "https://a.example/")
     cases.append(("pt.desc على /p/ خارج بلوجر بيتقاس", ch3["pt.desc"] is not None))
+    cases.append(("amazon.eg مستبعدة على مدونة تانية", "amazon.eg" in check.excl_for("sharh-bebasata.blogspot.com")))
+    cases.append(("amazon.eg محسوبة على 9amazon", "amazon.eg" not in check.excl_for("9amazon.blogspot.com")))
+    cases.append(("ef.com مستبعدة في الكل", "ef.com" in check.excl_for("englizy-kol-yom.blogspot.com") and "ef.com" in check.excl_for("9amazon.blogspot.com")))
+    cases.append(("fiverr وkafiil مستبعدين", {"fiverr.com", "kafiil.com", "gumroad.com"} <= check.excl_for("x.blogspot.com")))
+    cases.append(("doi.org محسوبة", "doi.org" not in check.excl_for("x.blogspot.com")))
+    pa = check.parse('<html><body><a href="https://www.amazon.eg/a">a</a><a href="https://fiverr.com/x">f</a><a href="https://nasa.gov/z">n</a></body></html>', "https://9amazon.blogspot.com/2026/12/a.html")
+    pb = check.parse('<html><body><a href="https://www.amazon.eg/a">a</a><a href="https://fiverr.com/x">f</a><a href="https://nasa.gov/z">n</a></body></html>', "https://other.blogspot.com/2026/12/a.html")
+    cases.append(("domains على 9amazon فيها amazon.eg", "amazon.eg" in pa["domains"] and "fiverr.com" not in pa["domains"]))
+    cases.append(("domains على مدونة تانية من غير amazon.eg", "amazon.eg" not in pb["domains"] and "nasa.gov" in pb["domains"]))
     ev = {"full_crawl": False, "pages": [], "root": "https://a.blogspot.com", "hp": None}
     cases.append(("oq.7 مش كامل = None مش False", (None if not ev.get("full_crawl") else False) is None))
     import inspect as _i
