@@ -17,7 +17,7 @@ from urllib.request import Request, urlopen
 from urllib.error import HTTPError, URLError
 from html.parser import HTMLParser
 
-CHECKER_VERSION = "1.10.6"  # اطبعها بـ--version وتظهر في كل مخرج؛ لو رقمها قديم عندك يبقى نسختك قديمة
+CHECKER_VERSION = "1.10.7"  # اطبعها بـ--version وتظهر في كل مخرج؛ لو رقمها قديم عندك يبقى نسختك قديمة
 HERE = os.path.dirname(os.path.abspath(__file__))
 SPEC_PATH = os.path.join(HERE, "standards.json")
 UA = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Safari/537.36"
@@ -390,6 +390,61 @@ def calc_any(text):
 
 def calc_legacy(text):
     return _calc(text, OPS_LEGACY)
+
+# ---- مراجعة جمل الحساب (مخرج للمراجعة البشرية، مش بوابة) ----
+REVIEW_UNITS = ("درجة", "درجات", "متر", "كيلومتر", "كم", "سنتيمتر", "سم", "مليمتر", "مل",
+                "ميجاجول", "كيلوجول", "جول", "كيلوجرام", "كجم", "جرام", "جم", "لتر",
+                "ثانية", "دقيقة", "دقائق", "ساعة", "ساعات", "يوم", "أيام", "سنة", "سنوات",
+                "واط", "كيلوواط", "نيوتن", "باسكال", "هكتار", "بايت", "هرتز", "كيلوهرتز",
+                "%", "مليون", "مليار", "ألف", "جنيه", "دولار", "ريال", "يورو", "كلفن", "طن")
+
+CONSTANTS = ("الحرارة النوعية", "الحرارة الكامنة", "سرعة الضوء", "تسارع الجاذبية", "كثافة الماء",
+             "ثابت", "بولتزمان", "بلانك", "أفوجادرو", "نقطة التجمد", "نقطة الغليان", "الوزن الذري",
+             "الكتلة الذرية", "ثابت الجذب", "معامل التمدد", "الرقم الهيدروجيني", "الجاذبية الأرضية")
+
+def has_named_constant(text):
+    """هل فيه جملة حساب بتسمّي ثابت فيزيائي؟ (قرار Main 15 ديسمبر 04:14: النسبة بين رقم من المقال وثابت متسمّى مقبولة)"""
+    t = text or ""
+    return any(c in t for c in CONSTANTS)
+
+def independent_numbers(text):
+    """عدد الأرقام المستقلة في المقال: بدون سنوات، وبدون ترقيم قوايم (1. 2. 3.)، وبلا تكرار."""
+    t = to_latin_digits(text or "")
+    out = set()
+    for m in re.finditer(r"(?<![\d.,])(\d[\d.,]*)", t):
+        raw = m.group(1).rstrip(".,")
+        if not raw: continue
+        try:
+            val = float(raw.replace(",", ""))
+        except ValueError:
+            continue
+        if 1900 <= val <= 2099 and "." not in raw and "," not in raw:
+            continue                      # سنة
+        tail = t[m.end():m.end() + 2]
+        if val < 10 and tail[:1] in (".", ")"):   # ترقيم قايمة
+            continue
+        out.add(raw.replace(",", ""))
+    return len(out)
+
+def calc_review(text, limit=6):
+    """كل جملة حساب في الصفحة بأرقامها ووحدها — للمراجعة البشرية. مش بتأثر على أي بند."""
+    t = to_latin_digits(text)
+    out = []
+    pat = _SEG + "{0,90}" + OPS_ANY + _SEG + "{0,90}"
+    for m in re.finditer(pat, t):
+        seg = re.sub(r"\s+", " ", m.group(0)).strip()
+        if not re.search(r"[=≈]\s*[−\-]?[0-9]", seg):
+            continue
+        nums = re.findall(r"\d[\d.,]*", seg)
+        units = sorted({u for n in re.finditer(r"\d[\d.,]*", seg)
+                        for u in REVIEW_UNITS if u in seg[n.end():n.end() + 14]})
+        out.append({"sentence": seg[:220], "numbers": nums, "units": units,
+                    "sign": "≈" if "≈" in seg else "=",
+                    "ops": sorted({c for c in "×÷+−" if c in seg})})
+        if len(out) >= limit:
+            break
+    return out
+
 
 def site_root(url):
     p = urlparse(url if "://" in url else "https://" + url)
@@ -1157,14 +1212,18 @@ def eval_page(pg, ev, inbound, title_count):
         "oq.11": not source_dup_domains(p["external"], _exh),
         "oq.12": alt_ok and bool(p["imgs"]),
     }
+    _nind = independent_numbers(p["text"])
+    if _nind < int(TH.get("min_independent_numbers", 2)) and not has_named_constant(p["text"]):
+        checks["oq.5"] = "na"
+        checks["oq.5b"] = "na"
     ev_map = {
         "oq.1": "كلمات=%d (الحد %d)" % (p["words"], TH["min_words_page"]),
         "oq.2": "مؤسسات=%d %s" % (len(doms), doms[:6]),
         "oq.3": "غير ويكيميديا=%d %s" % (len(nonwiki), nonwiki[:6]),
         "oq.4": "روابط داخلية=%d · رابط الرئيسية=%s" % (len(p["internal"]), home_ok),
-        "oq.5": ("جملة × أو ÷ بناتج=True" if checks["oq.5"] else
+        "oq.5": ("مش قابل: المقال مفيهوش رقمين مستقلين (%d)" % _nind) if checks["oq.5"] == "na" else ("جملة × أو ÷ بناتج=True" if checks["oq.5"] else
                  ("مفيش جملة × أو ÷ بناتج (فيه جملة حساب بعملية تانية بس)" if checks["oq.5b"] else "مفيش جملة × أو ÷ بناتج")),
-        "oq.5b": ("جملة بأي عملية بناتج=%s" % checks["oq.5b"]) if checks["oq.5b"] else
+        "oq.5b": ("مش قابل: المقال مفيهوش رقمين مستقلين (%d)" % _nind) if checks["oq.5b"] == "na" else ("جملة بأي عملية بناتج=%s" % checks["oq.5b"]) if checks["oq.5b"] else
                  ("جملة حساب بأرقام هندية/فارسية — المعيار بيطلب أرقام لاتينية" if calc_nonlatin(p["text"]) else "مفيش جملة حساب بناتج"),
         "oq.6": "روابط ميتة (داخلي+خارجي)=%s" % ("لا" if checks["oq.6"] else "فيه"),
         "oq.7": "روابط داخلة=%d%s" % (inbound.get(norm(pg["url"]), 0),
@@ -1285,7 +1344,10 @@ def check_site(url, pages_n=None, psi=False):
                 reasons.append({"id": "page.noindex", "title": "صفحة محتوى عليها noindex", "status": "fail", "evidence": "meta robots"})
         if pg["status"] != 200:
             reasons.append({"id": "page.status", "title": "الصفحة مش 200", "status": "fail", "evidence": "status=%s" % pg["status"]})
-        oq_detail = {k: {"pass": (None if v is None else bool(v)), "measured": v is not None, "evidence": evs.get(k, "")} for k, v in checks.items()}
+        oq_detail = {k: {"pass": (None if v in (None, "na") else bool(v)),
+                         "measured": v not in (None, "na"),
+                         "status": ("na" if v == "na" else ("not_measured" if v is None else ("pass" if v else "fail"))),
+                         "evidence": evs.get(k, "")} for k, v in checks.items()}
         page_rows.append({"url": pg["url"], "type": ptype, "type_label": SPEC["page_types"]["types"][ptype]["label"],
                           "sitemap": SPEC["page_types"]["types"][ptype]["sitemap"],
                           "status": pg["status"], "type_why": ptype_why, "eligible": not reasons,
@@ -1296,6 +1358,7 @@ def check_site(url, pages_n=None, psi=False):
                                                  abs(pg["p"]["words"] - pg["p"]["words_independent"]) > 0.03 * max(pg["p"]["words"], 1)),
                           "title": pg["p"]["title"],
                           "reasons": reasons, "warnings": warnings, "oq": oq_detail,
+                          "calc_review": calc_review(pg["p"]["text"]),
                           "checks": checks, "core": core})
     # 2.3/2.9 بعد التصنيف: noindex مسموح على صفحة مش مؤهلة من الأصل، وفشل حقيقي على صفحة مؤهلة
     noidx_rows = [r for r in page_rows if any(x["id"] == "page.noindex" for x in r.get("reasons", []))]
