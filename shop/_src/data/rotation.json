@@ -2,12 +2,14 @@
  "schema": "openshelf.rotation/1",
  "updated": "2026-12-15",
  "rule": {
-  "per_day": 8,
-  "cycle_days": 3,
-  "order": "fixed: the product with the oldest last_checked is read first; within a day, day_number decides, so no product is skipped",
+  "per_day": 25,
+  "cycle_days": 2,
+  "order": "fixed: multi_store group first (oldest last_checked first), then maker_boards; within a day day_number decides, so no product is skipped",
   "fresh_hours": 48,
   "stop_rule": "on a block (429, captcha, access denied) stop the whole day and resume the next day; never retry through a block",
-  "reading_rule": "one page at a time, slowly; read the price from the store's own product page and record the date; a price that could not be read is 'not available', never an estimate"
+  "reading_rule": "one page at a time, slowly; read the price from the store's own product page and record the date; a price that could not be read is 'not available', never an estimate",
+  "priority": "المنتجات اللي موجودة على متجرين أو أكتر في مصر الأول (موبايلات، تلفزيونات، مكيفات، أجهزة مطبخ، ومنتجات فيها لينك شرا فعلي). اللي يتقرا على متجر واحد بس يفضل صفحة مواصفات من غير سعر — ممنوع سعر من متجر واحد يتحسب مقارنة.",
+  "daily_report": "كل يوم بعد الدورة: عدد المنتجات اللي اتقرا سعرها، وعدد صفحات المقارنة الجديدة اللي فيها أسعار بتاريخها، وعدد اللي اتحول لصفحة مواصفات لأن المتجر التاني مش لاقيه."
  },
  "stores": [
   "amazon.eg",
@@ -16,148 +18,228 @@
  ],
  "products": [
   {
+   "slug": "galaxy-a16-4g-4gb-128gb-grey",
+   "name": "Samsung Galaxy A16 4G 4GB/128GB (Grey)",
+   "last_checked": "2026-12-15",
+   "status": "planned",
+   "group": "multi_store",
+   "day": 1
+  },
+  {
+   "slug": "redmi-note-14",
+   "name": "Redmi Note 14",
+   "last_checked": null,
+   "status": "planned",
+   "group": "multi_store",
+   "day": 1
+  },
+  {
+   "slug": "tcl-43-smart-tv",
+   "name": "تلفزيون 43 بوصة سمارت (موديل واحد محدد)",
+   "last_checked": null,
+   "status": "planned",
+   "group": "multi_store",
+   "day": 1
+  },
+  {
+   "slug": "lg-1-5hp-ac",
+   "name": "مكيف 1.5 حصان (موديل واحد محدد)",
+   "last_checked": null,
+   "status": "planned",
+   "group": "multi_store",
+   "day": 1
+  },
+  {
+   "slug": "philips-airfryer",
+   "name": "قلاية هوائية (موديل واحد محدد)",
+   "last_checked": null,
+   "status": "planned",
+   "group": "multi_store",
+   "day": 1
+  },
+  {
+   "day": 1,
+   "slug": "fast-screen-recorder-for-pc",
+   "name": "Fast Screen Recorder for PC",
+   "last_checked": "2026-12-08",
+   "group": "multi_store"
+  },
+  {
+   "slug": "lettering-generator-plus",
+   "name": "Lettering Generator Plus",
+   "last_checked": "2026-12-08",
+   "status": "planned",
+   "group": "multi_store",
+   "day": 1
+  },
+  {
+   "slug": "better-everyday-phone-photos-with-matze",
+   "name": "Better Everyday Phone Photos with Matze",
+   "last_checked": "2026-12-08",
+   "status": "planned",
+   "group": "multi_store",
+   "day": 1
+  },
+  {
+   "day": 1,
+   "slug": "raspberry-pi-video-course-for-beginners",
+   "name": "Raspberry Pi Video Course for Beginners",
+   "last_checked": null,
+   "group": "multi_store"
+  },
+  {
    "day": 1,
    "slug": "raspberry-pi-5",
    "name": "Raspberry Pi 5",
-   "last_checked": null
+   "last_checked": null,
+   "group": "maker_boards"
   },
   {
    "day": 1,
    "slug": "raspberry-pi-4-model-b",
    "name": "Raspberry Pi 4 Model B",
-   "last_checked": null
+   "last_checked": null,
+   "group": "maker_boards"
   },
   {
    "day": 1,
    "slug": "raspberry-pi-3-model-b-plus",
    "name": "Raspberry Pi 3 Model B+",
-   "last_checked": null
+   "last_checked": null,
+   "group": "maker_boards"
   },
   {
    "day": 1,
    "slug": "raspberry-pi-zero-2-w",
    "name": "Raspberry Pi Zero 2 W",
-   "last_checked": null
+   "last_checked": null,
+   "group": "maker_boards"
   },
   {
    "day": 1,
    "slug": "raspberry-pi-zero-w",
    "name": "Raspberry Pi Zero W",
-   "last_checked": null
+   "last_checked": null,
+   "group": "maker_boards"
   },
   {
    "day": 1,
    "slug": "raspberry-pi-500",
    "name": "Raspberry Pi 500",
-   "last_checked": null
+   "last_checked": null,
+   "group": "maker_boards"
   },
   {
    "day": 1,
    "slug": "raspberry-pi-pico-2",
    "name": "Raspberry Pi Pico 2",
-   "last_checked": "2026-12-15"
+   "last_checked": "2026-12-15",
+   "group": "maker_boards"
   },
   {
    "day": 1,
    "slug": "raspberry-pi-pico",
    "name": "Raspberry Pi Pico",
-   "last_checked": "2026-12-15"
+   "last_checked": "2026-12-15",
+   "group": "maker_boards"
   },
   {
-   "day": 2,
+   "day": 1,
    "slug": "arduino-uno-r4-wifi",
    "name": "Arduino UNO R4 WiFi",
-   "last_checked": "2026-12-15"
+   "last_checked": "2026-12-15",
+   "group": "maker_boards"
   },
   {
-   "day": 2,
+   "day": 1,
    "slug": "arduino-uno-r4-minima",
    "name": "Arduino UNO R4 Minima",
-   "last_checked": "2026-12-15"
+   "last_checked": "2026-12-15",
+   "group": "maker_boards"
   },
   {
-   "day": 2,
+   "day": 1,
    "slug": "arduino-nano-esp32",
    "name": "Arduino Nano ESP32",
-   "last_checked": null
+   "last_checked": null,
+   "group": "maker_boards"
   },
   {
-   "day": 2,
+   "day": 1,
    "slug": "arduino-nano-33-ble",
    "name": "Arduino Nano 33 BLE",
-   "last_checked": null
+   "last_checked": null,
+   "group": "maker_boards"
   },
   {
-   "day": 2,
+   "day": 1,
    "slug": "arduino-nano-rp2040-connect",
    "name": "Arduino Nano RP2040 Connect",
-   "last_checked": null
+   "last_checked": null,
+   "group": "maker_boards"
   },
   {
-   "day": 2,
+   "day": 1,
    "slug": "arduino-nicla-vision",
    "name": "Arduino Nicla Vision",
-   "last_checked": null
+   "last_checked": null,
+   "group": "maker_boards"
   },
   {
-   "day": 2,
+   "day": 1,
    "slug": "raspberry-pi-camera-module-3",
    "name": "Raspberry Pi Camera Module 3",
-   "last_checked": null
+   "last_checked": null,
+   "group": "maker_boards"
+  },
+  {
+   "day": 1,
+   "slug": "raspberry-pi-high-quality-camera",
+   "name": "Raspberry Pi High Quality Camera",
+   "last_checked": null,
+   "group": "maker_boards"
   },
   {
    "day": 2,
-   "slug": "raspberry-pi-high-quality-camera",
-   "name": "Raspberry Pi High Quality Camera",
-   "last_checked": null
-  },
-  {
-   "day": 3,
    "slug": "raspberry-pi-ai-camera",
    "name": "Raspberry Pi AI Camera",
-   "last_checked": null
+   "last_checked": null,
+   "group": "maker_boards"
   },
   {
-   "day": 3,
+   "day": 2,
    "slug": "raspberry-pi-global-shutter-camera",
    "name": "Raspberry Pi Global Shutter Camera",
-   "last_checked": null
+   "last_checked": null,
+   "group": "maker_boards"
   },
   {
-   "day": 3,
+   "day": 2,
    "slug": "framework-laptop-13",
    "name": "Framework Laptop 13",
-   "last_checked": null
+   "last_checked": null,
+   "group": "maker_boards"
   },
   {
-   "day": 3,
+   "day": 2,
    "slug": "framework-laptop-16",
    "name": "Framework Laptop 16",
-   "last_checked": null
+   "last_checked": null,
+   "group": "maker_boards"
   },
   {
-   "day": 3,
+   "day": 2,
    "slug": "framework-laptop-12",
    "name": "Framework Laptop 12",
-   "last_checked": null
+   "last_checked": null,
+   "group": "maker_boards"
   },
   {
-   "day": 3,
+   "day": 2,
    "slug": "framework-desktop",
    "name": "Framework Desktop",
-   "last_checked": null
-  },
-  {
-   "day": 3,
-   "slug": "raspberry-pi-video-course-for-beginners",
-   "name": "Raspberry Pi Video Course for Beginners",
-   "last_checked": null
-  },
-  {
-   "day": 3,
-   "slug": "fast-screen-recorder-for-pc",
-   "name": "Fast Screen Recorder for PC",
-   "last_checked": "2026-12-15"
+   "last_checked": null,
+   "group": "maker_boards"
   }
  ],
  "today_2026_12_15": {
