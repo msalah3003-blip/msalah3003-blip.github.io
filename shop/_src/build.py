@@ -44,8 +44,9 @@ def credit_line(p):
     return '<p class="credit">%s %s %s, %s <a rel="noopener" href="%s">%s</a></p>' % (e(S["photo"]), e(S["credit_by"]), bdi(m["author"]), bdi(m["license"]), e(m["page"]), e(S["credit_lic"]))
 
 PROTECT = ('rel="canonical"', 'rel="alternate"', 'class="ow-lang"', 'i18n.js',
-           'id="ow-network"', 'application/ld+json', 'aria-label="روابط الموقع"',
-           'disclaimer.html')
+           'id="ow-network"')
+# ملاحظة 15 ديسمبر: JSON-LD بقى المولّد هو اللي بيكتبه بالكامل (Product/Offer/Breadcrumb)،
+# فعدّ بلوكاته مش علامة على مسح شغل حد تاني.
 
 
 def guard(new_html, live_path):
@@ -65,15 +66,15 @@ def guard(new_html, live_path):
 
 
 def alts(path):
-    """hreflang للنسخة العربية اليدوية تحت ar/ — بتظهر بس لو الصفحة العربية موجودة."""
-    ar_rel = "ar/index.html" if path == "index.html" else "ar/" + path
-    if not os.path.exists(os.path.join(OUT, ar_rel)):
-        return ""
-    tail = "" if path == "index.html" else path
-    ar, en = BASE + "ar/" + tail, BASE + tail
-    return ('<link rel="alternate" hreflang="ar" href="%s">\n'
-            '<link rel="alternate" hreflang="en" href="%s">\n'
-            '<link rel="alternate" hreflang="x-default" href="%s">\n' % (ar, en, en))
+    """hreflang: كل صفحة بتشاور على نفسها (en + x-default)، والعربية بتتضاف لو النسخة العربية موجودة."""
+    en = BASE + ("" if path in ("", "index.html") else path)
+    out = []
+    ar_rel = "ar/index.html" if path in ("", "index.html") else "ar/" + path
+    if os.path.exists(os.path.join(OUT, ar_rel)):
+        out.append('<link rel="alternate" hreflang="ar" href="%s">' % (BASE + ("ar/" if path in ("", "index.html") else "ar/" + path)))
+    out.append('<link rel="alternate" hreflang="en" href="%s">' % en)
+    out.append('<link rel="alternate" hreflang="x-default" href="%s">' % en)
+    return "\n".join(out) + "\n"
 
 
 PAGES = {}
@@ -153,12 +154,19 @@ AUTHOR = {"@type": "Organization", "name": S["author_name"], "description": S["a
 def itemlist(k):
     return {"@context": "https://schema.org", "@type": "ItemList", "name": CATS[k]["name"], "itemListElement": [{"@type": "ListItem", "position": i + 1, "url": BASE + p["slug"] + ".html", "name": p["name"]} for i, p in enumerate(bycat(k))]}
 def product_ld(p):
+    art = {"@context": "https://schema.org", "@type": "Article", "headline": p["name"] + ": " + S["glance"], "inLanguage": cfg["lang"], "datePublished": p["read"], "dateModified": p["read"], "author": AUTHOR, "publisher": AUTHOR, "mainEntityOfPage": BASE + p["slug"] + ".html", "citation": p["source"]}
+    if not linked(p):
+        # صفحة مراجعة بمواصفات بس: مفيش منتج للبيع، فمفيش Product schema خالص.
+        art["about"] = {"@type": "Thing", "name": p["name"]}
+        return [art]
+    a = p["affiliate"]; pr = a.get("price")
+    art["about"] = {"@type": "Product", "name": p["name"]}
     prod = {"@context": "https://schema.org", "@type": "Product", "name": p["name"], "brand": {"@type": "Brand", "name": p["maker"]}, "category": CATS[p["category"]]["name"], "url": BASE + p["slug"] + ".html", "description": p["summary"]}
-    if linked(p) and p["affiliate"].get("price"):
-        pr = p["affiliate"]["price"]
-        prod["offers"] = {"@type": "Offer", "price": str(pr["amount"]), "priceCurrency": pr["currency"], "url": p["affiliate"]["url"], "priceValidUntil": None}
-        del prod["offers"]["priceValidUntil"]
-    art = {"@context": "https://schema.org", "@type": "Article", "headline": p["name"] + ": " + S["glance"], "inLanguage": cfg["lang"], "datePublished": p["read"], "dateModified": p["read"], "author": AUTHOR, "publisher": AUTHOR, "mainEntityOfPage": BASE + p["slug"] + ".html", "about": {"@type": "Product", "name": p["name"]}, "citation": p["source"]}
+    if a.get("image"):
+        prod["image"] = [a["image"]]
+    if pr:
+        # السعر بيتكتب بس لما يكون مقروء من صفحة البائع — ومفيش offers من غير سعر.
+        prod["offers"] = {"@type": "Offer", "price": str(pr["amount"]), "priceCurrency": pr["currency"], "availability": "https://schema.org/InStock", "url": a["url"]}
     return [prod, art]
 
 # -- index
@@ -245,16 +253,39 @@ for key in cfg["pages"]: text_page(key)
 cr = "".join('<li><a href="%s.html">%s</a>: %s %s, %s, <a rel="noopener" href="%s">%s</a></li>' % (p["slug"], bdi(p["name"]), e(S["credit_by"]), bdi(IMG[p["slug"]]["author"]), bdi(IMG[p["slug"]]["license"]), e(IMG[p["slug"]]["page"]), e(S["credit_lic"])) for p in products if p["slug"] in IMG)
 PAGES["credits.html"] = shell(S["credits"] + " | " + cfg["name"], S["credit_intro"], '<section class="cathead k-all"><span class="sh s2"></span><div class="wrap"><h1>%s</h1></div></section><div class="wrap prose"><p>%s</p><ul>%s</ul></div>' % (e(S["credits"]), e(S["credit_intro"]), cr), "credits.html", "text", crumbs=[(S["credits"], "credits.html")])
 
+OWLANG = ('<nav class="ow-lang" aria-label="Language" dir="ltr" style="padding:10px 16px;font:14px/1.6 system-ui,sans-serif;'
+           'text-align:center;background:#eef3f5;color:#1a1a1a;border-bottom:1px solid #dbe4e8">'
+           '<a href="%s" hreflang="ar" lang="ar">العربية</a> · '
+           '<span class="ow-lang-on" aria-current="true" style="font-weight:700">English</span></nav>')
+I18N = ('<!-- page counter: /i18n.js counts one page open per load, key from the path -->\n'
+        '<script src="https://msalah3003-blip.github.io/i18n.js" defer></script>\n')
+
+
+def keep_external(content, old, name):
+    """يحافظ على الحاجات اللي بتتضاف بأدوات تانية: شريط اللغة (ow-lang) وعدّاد i18n.js."""
+    if "ow-lang" in old and "ow-lang" not in content:
+        ar_rel = "ar/index.html" if name == "index.html" else "ar/" + name
+        if os.path.exists(os.path.join(OUT, ar_rel)):
+            i = content.index("<body")
+            j = content.index(">", i) + 1
+            content = content[:j] + "\n" + OWLANG % (BASE + ar_rel + "?lang=ar") + content[j:]
+    if "i18n.js" in old and "i18n.js" not in content:
+        content = content.replace("</body>", I18N + "</body>", 1)
+    return content
+
+
 for name, content in PAGES.items():
-    guard(content, os.path.join(OUT, name))
-    open(os.path.join(OUT, name), "w", encoding="utf-8").write(content)
+    live = os.path.join(OUT, name)
+    if os.path.exists(live):
+        content = keep_external(content, open(live, encoding="utf-8").read(), name)
+    guard(content, live)
+    open(live, "w", encoding="utf-8").write(content)
 for f in ["style.css", "app.js", "favicon.svg"] + ["art-%s.svg" % k for k in CATS]:
     shutil.copy(os.path.join(ROOT, "assets", f), os.path.join(OUT, f))
 for p in products:
     m = IMG.get(p["slug"])
     if m: shutil.copy(os.path.join(ROOT, m["file"]), os.path.join(OUT, "img", os.path.basename(m["file"])))
-AR_ONLY = ["ar/", "ar/onlinetv-20.html", "ar/record-online-lectures.html"]  # hand-written, not built by this script
-urls = list(PAGES) + [u for u in AR_ONLY if os.path.exists(os.path.join(OUT, u))]
-open(os.path.join(OUT, "sitemap.xml"), "w", encoding="utf-8").write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">' + "".join("<url><loc>%s%s</loc><lastmod>%s</lastmod></url>" % (BASE, "" if u == "index.html" else u, TODAY) for u in urls) + "</urlset>\n")
+# sitemap.xml و robots.txt: الـsitemap بيتولّد بـ make_sitemap.py بعد البناء (بيقرأ الشجرة
+# الفعلية ويستثني الصفحات اللي لسه من غير سعر ومصدر)، عشان البناء ما يمسحش صفحات مش من عنده.
 open(os.path.join(OUT, "robots.txt"), "w").write("User-agent: *\nAllow: /\nSitemap: %ssitemap.xml\n" % BASE)
 print("built", len(PAGES), "pages for", SITE_ID)
