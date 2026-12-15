@@ -126,6 +126,7 @@ jobs:
             --include='empire-app/data/construction/feed.json' \
             --include='empire-app/data/construction/rating-systems.json' \
             --include='empire-app/data/compliance.json' \
+            --include='empire-app/data/channel-stats.json' \
             --include='empire-app/data/requests-8b1f2c6d9e4a7053.json' \
             --exclude='empire-app/data/**' \
             --include='empire-app/construction/' \
@@ -176,6 +177,7 @@ jobs:
             ! -path '*/construction/feed.json' \
             ! -path '*/construction/rating-systems.json' \
             ! -name 'compliance.json' \
+            ! -name 'channel-stats.json' \
             ! -name 'requests-8b1f2c6d9e4a7053.json' \
             -print -quit 2>/dev/null)
           if [ -n "$leaked" ]; then
@@ -189,6 +191,7 @@ jobs:
             data/affiliate-offers-6cc1e86d15b174cf73de9ed233d16044.json \
             data/construction/feed.json \
             data/construction/rating-systems.json \
+            data/channel-stats.json \
             data/requests-8b1f2c6d9e4a7053.json \
             villa/outputs.json \
             construction/index.html \
