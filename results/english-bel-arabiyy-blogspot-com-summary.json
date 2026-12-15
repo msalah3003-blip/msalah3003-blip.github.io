@@ -1,8 +1,8 @@
 {
  "url": "https://english-bel-arabiyy.blogspot.com",
- "checked_at": "2026-12-15T09:26:11+0000",
- "measured_at": "2026-12-15T09:26:11+0000",
- "checker_version": "1.10.9",
+ "checked_at": "2026-12-15T11:38:38+0000",
+ "measured_at": "2026-12-15T11:38:38+0000",
+ "checker_version": "1.10.10",
  "confirmed_unchanged_at": null,
  "unchanged_runs": null,
  "pages_checked": 30,
@@ -10,15 +10,15 @@
  "crawl": {
   "found": 25,
   "cut": false,
-  "seconds": 37.4,
+  "seconds": 75.7,
   "budget_s": 90,
   "depth": 3
  },
  "gate": {
   "articles": {
-   "pages": 24,
+   "pages": 25,
    "eligible": 1,
-   "pct": 4.2
+   "pct": 4.0
   },
   "index_pages": {
    "pages": 0,
@@ -27,18 +27,9 @@
   },
   "by_type": {
    "article": {
-    "pages": 24,
+    "pages": 25,
     "pass": 1,
-    "fail": 23,
-    "not_measured": 0,
-    "unclassified": 0,
-    "type_conflicts": 0,
-    "note": "pass + fail + not_measured = الصفحات المقيسة؛ not_measured مش pass: الرقم ناقص لحد المراجعة."
-   },
-   "blocked": {
-    "pages": 1,
-    "pass": 0,
-    "fail": 1,
+    "fail": 24,
     "not_measured": 0,
     "unclassified": 0,
     "type_conflicts": 0,
@@ -55,24 +46,24 @@
    }
   },
   "service_pages": 0,
-  "blocked_pages": 1
+  "blocked_pages": 0
  },
  "overqualified": {
-  "pages": 24,
+  "pages": 25,
   "scope": "مقالات بس (type=article)",
   "pages_all12": 1,
-  "pct": 4.2,
+  "pct": 4.0,
   "pages_all12_confirmed": 1,
   "pages_all12_any_operator": 1,
-  "pct_any_operator": 4.2,
+  "pct_any_operator": 4.0,
   "note": "all12 = صفر بنود فاشلة بين البنود المقيسة؛ confirmed = ومفيش بند غير مقيس كمان."
  },
  "site_items": [
   {
    "id": "1.1",
    "title": "الموقع يعمل دون أخطاء",
-   "status": "not measured",
-   "evidence": "الرئيسية 200 · الصفحات [200, 429, 200, 200, 200, 200, 200, 200, 200, 200, 200, 200, 200, 200, 200, 200, 200, 200, 200, 200, 200, 200, 200, 200, 200, 200, 200, 200, 200, 200] · 1 صفحة محجوبة 429 من جوجل: مش متقاسة مش فاشلة"
+   "status": "pass",
+   "evidence": "الرئيسية 200 · الصفحات [200, 200, 200, 200, 200, 200, 200, 200, 200, 200, 200, 200, 200, 200, 200, 200, 200, 200, 200, 200, 200, 200, 200, 200, 200, 200, 200, 200, 200, 200]"
   },
   {
    "id": "1.2",
@@ -83,14 +74,14 @@
   {
    "id": "1.4",
    "title": "روابط HTTP تحول إلى HTTPS",
-   "status": "pass",
-   "evidence": "http -> 200 https://english-bel-arabiyy.blogspot.com/"
+   "status": "not measured",
+   "evidence": "http -> 429 https://www.google.com/sorry/index?continue=https://english-bel-arabiyy.blogspot.com/&q=EgRBNCcfGNHKhNkGIi39HXDNpwgxCMpNhLk16nj4Ay_hMxOolahshzL6pIizevQH0s4rZccOS5SRXeYyAnJSWgFDYJamsPLg4-GljgE"
   },
   {
    "id": "1.7",
    "title": "الصفحات المهمة تعيد 200",
-   "status": "not measured",
-   "evidence": "الرئيسية 200 · الصفحات [200, 429, 200, 200, 200, 200, 200, 200, 200, 200, 200, 200, 200, 200, 200, 200, 200, 200, 200, 200, 200, 200, 200, 200, 200, 200, 200, 200, 200, 200] · sitemap ok"
+   "status": "pass",
+   "evidence": "الرئيسية 200 · الصفحات [200, 200, 200, 200, 200, 200, 200, 200, 200, 200, 200, 200, 200, 200, 200, 200, 200, 200, 200, 200, 200, 200, 200, 200, 200, 200, 200, 200, 200, 200] · sitemap ok"
   },
   {
    "id": "1.8",
@@ -120,13 +111,13 @@
    "id": "2.6",
    "title": "المحتوى الأساسي يظهر لمحرك البحث",
    "status": "pass",
-   "evidence": "كلمات HTML الخام=13091 (لو الصفحة SPA يبقى محتاج تنفيذ JS)"
+   "evidence": "كلمات HTML الخام=13073 (لو الصفحة SPA يبقى محتاج تنفيذ JS)"
   }
  ],
  "top_failing": [
   {
    "id": "oq.1",
-   "articles": 23
+   "articles": 24
   },
   {
    "id": "oq.7",
