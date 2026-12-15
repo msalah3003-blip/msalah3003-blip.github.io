@@ -1,0 +1,54 @@
+{
+ "schema": "openshelf.programs/1",
+ "updated": "2026-12-15",
+ "note": "برامج العمولة المؤهلة لمصر، وحالة كل واحد، والبيانات الناقصة قبل ما أي حساب يتفتح. مفيش أي بيانات مالية أو ضريبية متخزنة هنا.",
+ "programs": [
+  {
+   "id": "amazon-eg",
+   "name": "Amazon.eg Associates",
+   "signup": "https://affiliate-program.amazon.eg/",
+   "commission": "2%–14% حسب الفئة",
+   "payout": "تحويل بنكي داخل مصر · ~60 يوم بعد نهاية الشهر · حد أدنى 1,000 جنيه · ملف ضريبي مطلوب",
+   "status": "blocked_on_owner_data",
+   "needs_from_owner": ["الاسم زي البطاقة", "العنوان الكامل", "الرقم القومي/الضريبي لملف W-8BEN", "IBAN + اسم صاحب الحساب", "تأكيد رقم الموبايل", "قايمة المواقع"],
+   "link_shape": "https://www.amazon.eg/dp/<ASIN>?tag=<ASSOCIATES_ID>",
+   "wired_in_app": false
+  },
+  {
+   "id": "noon",
+   "name": "noon Affiliates",
+   "signup": "https://affiliates.noon.com/en",
+   "commission": "حتى 10%",
+   "payout": "غير مقروء — صفحة Payments في اللوحة بترجع خطأ",
+   "status": "account_exists_needs_profile",
+   "account_id": "AFF236da8aa9c3d",
+   "needs_from_owner": ["تأكيد رقم الموبايل + اسم العرض", "بيانات القبض (3 خطوات في اللوحة)"],
+   "link_shape": "لينك منشور من لوحة noon Partners لكل منتج (بيتولد من Campaigns)",
+   "wired_in_app": false
+  },
+  {
+   "id": "jumia",
+   "name": "Jumia JForce",
+   "signup": "https://jforce.jumia.com.eg/",
+   "commission": "حتى 7%",
+   "payout": "غير مقروء — محتاج حساب جوميا ودخول JForce",
+   "status": "blocked_on_owner_data",
+   "needs_from_owner": ["الموافقة على فتح حساب جوميا مصر بإيميله وموبايله", "حساب بنكي مصري للقبض"],
+   "link_shape": "لينك متتبع من لوحة JForce",
+   "wired_in_app": false
+  }
+ ],
+ "not_eligible": [
+  {"name": "Alibaba", "reason": "مصر في قايمة دول OFAC: «يُفضّل عدم الترويج»"},
+  {"name": "Trendyol", "reason": "شرط 30,000 متابع إنستجرام"},
+  {"name": "Carrefour Egypt", "reason": "مفيش برنامج لمصر"},
+  {"name": "B.TECH / 2B / Raneen / Chefaa / Dubizzle / OpenSooq / Talabat", "reason": "مفيش برنامج عمولة رسمي"},
+  {"name": "SHEIN / iHerb / Namshi / Etsy / eBay / Newegg / AliExpress / Temu / IKEA / Zara", "reason": "برنامج موجود بس قبول المقيمين في مصر غير مؤكد — محتاج شروط البرنامج نفسها"}
+ ],
+ "wiring_plan": [
+  "1. أول ما الحساب يتقبل: لينك متتبع لكل منتج في prices.json (الحقل buy_url) — القالب بيعرضه تلقائيًا كزرار Buy.",
+  "2. نفس اللينك يتحط في affiliate.url في data/products.json عشان الـProduct schema يحمل Offer حقيقي بسعر مقروء.",
+  "3. برنامج كل متجر يتسجل في لوحة الأرباح (empire) بحالته ومصدر قراءته، والأرقام تفضل null لحد ما تتقرا من لوحة البرنامج.",
+  "4. مفيش صرف إعلاني: الترويج = فهرسة + صفحات مقارنة حقيقية + لينكات داخلية."
+ ]
+}
