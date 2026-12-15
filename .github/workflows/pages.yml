@@ -142,6 +142,10 @@ jobs:
             --include='empire-app/construction/systems/**' \
             --include='empire-app/construction/foundations/' \
             --include='empire-app/construction/foundations/**' \
+            --include='empire-app/construction/electrical/' \
+            --include='empire-app/construction/electrical/**' \
+            --include='empire-app/construction/plumbing/' \
+            --include='empire-app/construction/plumbing/**' \
             --include='empire-app/construction/artefacts/' \
             --include='empire-app/construction/artefacts/ifc-view.html' \
             --include='empire-app/construction/artefacts/*.ifc' \
@@ -193,15 +197,23 @@ jobs:
             data/construction/rating-systems.json \
             data/channel-stats.json \
             data/requests-8b1f2c6d9e4a7053.json \
-            villa/outputs.json \
             construction/index.html \
-            construction/project.html \
             construction/style.css \
             construction/canvas/index.html \
             construction/systems/index.html \
             construction/foundations/index.html \
             construction/artefacts/ifc-view.html \
-            construction/artefacts/villa_revF_6007319f_2026-12-13_r8.ifc \
+            construction/electrical/index.html \
+            construction/electrical/design.json \
+            construction/electrical/elec_engine.py \
+            construction/electrical/elec_engine.js \
+            construction/electrical/package.json \
+            construction/electrical/E-PACKAGE_ELECTRICAL_2026-12-15.pdf \
+            construction/plumbing/index.html \
+            construction/plumbing/plumb_design.json \
+            construction/plumbing/plumb_engine.py \
+            construction/plumbing/package.json \
+            construction/plumbing/M-PACKAGE_PLUMBING_2026-12-15.pdf \
             d/68ebc63d8fdd/index.html; do
             if [ ! -f "_site/empire-app/$p" ]; then
               echo "::error::missing from the artifact: empire-app/$p"
