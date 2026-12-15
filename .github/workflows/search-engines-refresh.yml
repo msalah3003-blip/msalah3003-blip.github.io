@@ -1,0 +1,69 @@
+name: search-engines-refresh
+
+# A one-shot: take the reading again with the corrected engine wording and embed it in the app.
+#
+# The daily workflow does exactly this on its own clock; the run is here because the text of the Bing
+# row changed and the app must carry the new reading now, not at 04:20. It removes itself in the same
+# run, so nothing is left behind for anyone to wonder about.
+
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - '.github/workflows/search-engines-refresh.yml'
+
+permissions:
+  contents: write
+
+concurrency:
+  group: search-engines-refresh
+  cancel-in-progress: false
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Read again with the corrected wording
+        run: |
+          set -e
+          python3 empire-app/tools/search_engines.py --write empire-app/data/search-engines.json
+          python3 empire-app/tools/bundle_search_engines.py
+
+      - name: Guard - the correction is in the reading and in the app
+        run: |
+          set -e
+          python3 - <<'PY'
+          import io, json, re
+          d = json.load(open('empire-app/data/search-engines.json', encoding='utf-8'))
+          bing = [e for e in d['engines'] if e['id'] == 'bing'][0]
+          assert bing['verified'] == 'yes', 'bing is not recorded as verified'
+          assert 'استيراد Search Console' in bing['verified_note'], 'the import note is missing'
+          yan = [e for e in d['engines'] if e['id'] == 'yandex'][0]
+          assert 'محتاج تحقق فعلي' in yan['verified_note'], 'the yandex note did not change'
+          assert any(c.get('urls') == 1026 for c in d['crawl_log']), 'the 1,026 links are not in the log'
+          html = io.open('android/app/src/main/assets/index.html', encoding='utf-8').read()
+          assert 'استيراد Search Console' in html, 'the app does not carry the corrected reading'
+          print('REFRESH_GUARD=OK sites=%d' % len(d['sites']))
+          PY
+
+      - name: Commit the reading, then remove this one-shot
+        run: |
+          set -e
+          git config user.name "search-engines ci"
+          git config user.email "ci@users.noreply.github.com"
+          git add empire-app/data/search-engines.json android/app/src/main/assets/index.html
+          if git diff --cached --quiet; then echo "nothing changed"; else
+            git commit -m "search engines: the reading again, with Bing verified by the Search Console import"
+          fi
+          git rm -q .github/workflows/search-engines-refresh.yml
+          git commit -m "search engines: the one-shot refresh removes itself"
+          for i in 1 2 3 4; do
+            git pull --rebase --autostash origin main && git push origin HEAD:main && { echo "REFRESH=PUSHED"; exit 0; }
+            echo "push attempt $i did not land; retrying"
+            sleep 5
+          done
+          echo "REFRESH=FAIL the commit did not reach main"; exit 1
