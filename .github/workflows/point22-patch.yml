@@ -1,0 +1,65 @@
+name: point22-patch
+
+# One-off, 15 Dec: point 22 (his sites open inside the app, signed in, session kept between app opens).
+#
+# Why a patch workflow instead of editing the four files in the web editor: they change together, the
+# editor takes one file per commit, and MainActivity.java is 90 KB - four hand edits would mean four
+# half-finished commits on main. This applies the whole change to a branch, opens one pull request, and
+# .github/patches/point22_one_webview.py refuses to run when main has moved on since it was written.
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pull-requests: write
+
+jobs:
+  patch:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+
+      - name: Apply the patch
+        run: python3 .github/patches/point22_one_webview.py
+
+      - name: Push the branch and open the pull request
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -e
+          git config user.name "point22 ci"
+          git config user.email "ci@users.noreply.github.com"
+          git checkout -B point22
+          git add -A
+          git status --short
+          git commit -m "point 22: one persistent site WebView, no automatic hand-off, the session kept"
+          git push -f origin point22
+          BODY=$(cat <<'EOF'
+          Point 22: his sites open inside the app, signed in, and the session is still there next time.
+
+          What changes, all of it in the Android shell - no screen and no site page is touched:
+
+          - SiteBrowserActivity is now the one site browser. A single WebView, built on the application
+            context and kept for the life of the process, so closing it and opening another site keeps
+            the page, the history and the cookie jar. setSupportMultipleWindows(false) stays, so a
+            target=_blank link opens in the same view.
+          - Nothing hands a web link to another app any more. MainActivity.openSite used to give Google
+            and Facebook to the system browser on its own; it now opens them here, and the browser's bar
+            carries a «متصفح» button he can press when a page refuses to sign in inside a WebView.
+            VaultBridge and the update notification were the other two hand-offs; both now open here.
+          - The session is written to disk when the app leaves the foreground (MainActivity.onPause and
+            the browser's onPause/onStop/onPageFinished), so closing the app does not close the session.
+
+          How it is proved: ci/point22/proof.sh installs the debug APK on an emulator, opens a page
+          inside the app's browser, closes and kills the app, reopens the same site and FAILS unless the
+          cookie set before the restart is still readable. The run prints POINT22=PASS or POINT22=FAIL
+          and keeps two screenshots. .github/workflows/point22.yml runs it after every android-apk build.
+          EOF
+          )
+          gh pr create --base main --head point22 \
+            --title "point 22: his sites open inside the app, and the session is kept" \
+            --body "$BODY" || echo "a pull request for this branch already exists"
