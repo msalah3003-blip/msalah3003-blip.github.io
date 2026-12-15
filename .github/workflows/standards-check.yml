@@ -55,7 +55,7 @@ jobs:
             [ -s /tmp/one.json ] && python3 incremental.py stamp /tmp/one.json "$(cat /tmp/fp.txt)"
             if [ -s /tmp/one.json ]; then
               python3 split_results.py /tmp/one.json results || true
-              python3 split_results.py --reindex results || true
+              python3 split_results.py --reindex results live.json || true
               git add results
               if ! git diff --staged --quiet; then
                 git commit -m "standards: $u" || true
