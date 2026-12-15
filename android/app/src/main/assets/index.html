@@ -3021,6 +3021,14 @@ var LGT={vault_password:{ar:'باسورد',c:'#1B8A5A',ic:'key'},google_session:
   oauth:{ar:'OAuth',c:'#6C4BD1'},email_code_login:{ar:'كود إيميل',c:'#B25E00'},
   dead:{ar:'ميت',c:'#8A8A8E'},unknown:{ar:'مش مقروء',c:'#5F6368'}};
 var LGT_ORDER=['vault_password','google_session','oauth','email_code_login','dead','unknown'];
+/* 15 Dec (his point): a locked vault must not read «غير مقروء» for something the bundled vault file
+   already knows. The file says which accounts have a saved password, so that count is shown and named
+   as coming from the file; the other types say «مش معروف» instead of pretending nothing is known. */
+function lgChipCount(k,n,read,vltPw){
+  if(read||n)return ppN(n);
+  if(k==='vault_password'&&vltPw)return ppN(vltPw)+' في الخزنة';
+  return 'مش معروف';
+}
 var LGT_ALIAS={'فيه باسورد في الخزنة':'vault_password','دخول بجلسة جوجل':'google_session','دخول بـOAuth':'oauth','دخول بكود إيميل':'email_code_login','ميت':'dead','مش مقروء':'unknown'};
 function lgHex(c,a){var h=String(c||'').replace('#','');if(h.length!==6)return 'rgba(95,99,104,.12)';
   return 'rgba('+parseInt(h.slice(0,2),16)+','+parseInt(h.slice(2,4),16)+','+parseInt(h.slice(4,6),16)+','+a+')';}
@@ -3114,7 +3122,7 @@ VIEWS.gy=async()=>{
   if(serr)h+='<div class="card" style="border-color:var(--warn)"><b style="color:var(--warn)">تعذر قراءة فهرس المواقع</b><div class="mut" style="margin-top:6px">'+esc(serr)+'</div></div>';
   h+='<div class="row" style="margin:8px 0;gap:8px;align-items:center;flex-wrap:wrap">'+rgVaultChip()+'</div>';
   /* 2.6.120: سطر فلتر بأنواع الدخول الستة + «الكل»، وعدّاد جنب كل نوع. العدّ من الصفوف المعروضة نفسها. */
-  var ALLR=reg.concat(prop),CNT={all:ALLR.length},F=window._lgF||'all';
+  var ALLR=reg.concat(prop),CNT={all:ALLR.length},F=window._lgF||'all';   var _vs=BUNDLED['vault-status'],vltPw=(_vs&&Array.isArray(_vs.entries))?_vs.entries.filter(function(e){return e.has_password;}).length:0;
   /* 2.6.136: كام حساب ليه مدخل في الخزنة، وكام لسه ناقص، وبالأسماء. الصف اللي بلا دومين مش داخل العدّ. */
   var withH=ALLR.filter(function(r){return !!r.h;});
   var vHave=withH.filter(function(r){return r.v==='1';});
@@ -3122,7 +3130,16 @@ VIEWS.gy=async()=>{
   var vUnk=withH.filter(function(r){return r.v!=='1'&&r.v!=='0';});
   var noH=ALLR.length-withH.length;
   if(withH.length){
-    if(vUnk.length)h+='<div class="card" style="border-color:var(--warn)"><b style="color:var(--warn)">الخزنة مقفولة، فمش مقروء كام حساب ليه مدخل</b><div class="mut" style="margin-top:6px;line-height:1.9">'+ppN(vUnk.length)+' صف له موقع في القائمة دي وما اتراجعش في خزنة الموبايل. ده عدد الصفوف اللي فحصها مستني فتح الخزنة، مش عدد الحسابات. افتح الخزنة وارجع للشاشة.</div></div>';
+    if(vUnk.length){
+      /* 15 Dec (his point): the bundled vault file already knows which of these accounts have a saved
+         password, so a locked vault counts those instead of calling the whole list unread. Only the rows
+         the file does not name stay «مش معروف». */
+      var _vsd=BUNDLED['vault-status'],_vn={};
+      if(_vsd&&Array.isArray(_vsd.entries))_vsd.entries.forEach(function(e){if(e&&e.has_password)_vn[String(e.name||'').trim().toLowerCase()]=1;});
+      var vKnown=vUnk.filter(function(r){return !!_vn[String(r.nm||'').trim().toLowerCase()];});
+      var vStill=vUnk.length-vKnown.length;
+      h+='<div class="card" style="border-color:'+(vStill?'var(--warn)':'var(--ok)')+'"><b>مدخل الخزنة: '+ppN(vKnown.length)+' صف عليهم باسورد في ملف الخزنة'+(vStill?' · '+ppN(vStill)+' مش معروف':'')+'</b><div class="mut" style="margin-top:6px;line-height:1.9">الخزنة مقفولة، فالعدّ من ملف الخزنة المدمج (أسماء وأعلام بس، مفيش أي قيمة سرية). '+(vStill?'الباقي «مش معروف» لحد ما تتفتح الخزنة.':'كل صف ليه موقع اتطابق مع ملف الخزنة.')+'</div></div>';
+    }
     else h+='<div class="card" style="border-color:'+(vMiss.length?'var(--warn)':'var(--ok)')+'"><b>مدخل الخزنة: '+ppN(vHave.length)+' من '+ppN(withH.length)+' حساب</b>'+
       '<div class="mut" style="margin-top:6px;line-height:1.9">'+(vMiss.length?ppN(vMiss.length)+' حساب لسه ناقص مدخل في الخزنة — الأسماء تحت.':'كل حساب عنده مدخل في الخزنة.'+(noH?'<br>'+ppN(noH)+' صف بلا دومين مسجل، فمش داخل العدّ.':''))+'</div>'+
       (vMiss.length?'<div style="margin-top:8px;line-height:1.9">'+vMiss.slice(0,60).map(function(r){return '<div style="font-size:12.5px;padding:5px 0;border-top:1px solid var(--line,#223)">'+esc(r.nm)+(r.h?' · <bdi dir="ltr" style="word-break:break-all">'+esc(r.h)+'</bdi>':'')+'</div>';}).join('')+'</div>'+'<div class="mut" style="margin-top:6px;font-size:11.5px">الدومين اللي مالوش مدخل بيفتح في المتصفح الداخلي من غير تعبئة، وأول ما تكتب باسورد عليه بيتحفظ لوحده.</div>':'')+'</div>';
@@ -3134,8 +3151,8 @@ VIEWS.gy=async()=>{
   if(reg.length||prop.length){
     h+='<div class="card" style="padding:8px 10px"><div class="row" style="flex-wrap:wrap;gap:6px">'+
       '<button class="btn'+(F==='all'?'':' ghost')+'" style="padding:4px 10px;font-size:12px" onclick="lgSet(\'all\')">الكل '+ppN(CNT.all)+'</button>'+
-      LGT_ORDER.map(function(k){return '<button class="btn'+(F===k?'':' ghost')+'" style="padding:4px 10px;font-size:12px" onclick="lgSet(\''+k+'\')" title="'+esc(LGT[k].ar)+'">'+esc(LGT[k].ar)+' '+((CNT[k]===0&&!lgRead)?'غير مقروء':ppN(CNT[k]))+'</button>';}).join('')+
-      '</div><div class="mut" style="margin-top:6px;font-size:11.5px">النوع من الخزنة والسجل، مش من الجلسة الحالية.'+(lgRead?'':' الخزنة مقفولة، فمفيش صف نوعه مقروء، فمكان الصفر مكتوب «غير مقروء».')+'</div></div>';
+      LGT_ORDER.map(function(k){return '<button class="btn'+(F===k?'':' ghost')+'" style="padding:4px 10px;font-size:12px" onclick="lgSet(\''+k+'\')" title="'+esc(LGT[k].ar)+'">'+esc(LGT[k].ar)+' '+lgChipCount(k,CNT[k],lgRead,vltPw)+'</button>';}).join('')+
+      '</div><div class="mut" style="margin-top:6px;font-size:11.5px">النوع من الخزنة والسجل، مش من الجلسة الحالية.'+(lgRead?'':' الخزنة مقفولة: عدد اللي عليهم باسورد من ملف الخزنة المدمج، والباقي «مش معروف» لحد ما تتفتح.')+'</div></div>';
     if(F!=='all'){reg=reg.filter(function(r){return lgCode(r)===F;});prop=prop.filter(function(r){return lgCode(r)===F;});}
   }
   /* 2.6.120: الملفان يُستوردان من التليفون ويُخزنان عليه فقط (localStorage): ملف السجل وملف خريطة الدخول. */
