@@ -1,8 +1,8 @@
 {
  "url": "https://ummundoexplicado.blogspot.com",
- "checked_at": "2026-12-15T10:17:55+0000",
- "measured_at": "2026-12-15T10:17:55+0000",
- "checker_version": "1.10.9",
+ "checked_at": "2026-12-15T12:26:07+0000",
+ "measured_at": "2026-12-15T12:26:07+0000",
+ "checker_version": "1.10.10",
  "confirmed_unchanged_at": null,
  "unchanged_runs": null,
  "pages_checked": 12,
@@ -10,7 +10,7 @@
  "crawl": {
   "found": 12,
   "cut": false,
-  "seconds": 55.0,
+  "seconds": 18.1,
   "budget_s": 90,
   "depth": 3
  },
@@ -65,8 +65,8 @@
   {
    "id": "1.4",
    "title": "روابط HTTP تحول إلى HTTPS",
-   "status": "not measured",
-   "evidence": "http -> 429 https://www.google.com/sorry/index?continue=https://ummundoexplicado.blogspot.com/&q=EgRBNCcfGLGlhNkGIi11UQC24zmJvyyygAs8b2My6D_gNVxnFm7x4A16jm9GyGzSuL1EkQPQM_mATgcyAnJSWgFDYPeivovLmrzM5gE"
+   "status": "pass",
+   "evidence": "http -> 200 https://ummundoexplicado.blogspot.com/"
   },
   {
    "id": "1.7",
@@ -102,17 +102,13 @@
    "id": "2.6",
    "title": "المحتوى الأساسي يظهر لمحرك البحث",
    "status": "pass",
-   "evidence": "كلمات HTML الخام=10142 (لو الصفحة SPA يبقى محتاج تنفيذ JS)"
+   "evidence": "كلمات HTML الخام=10145 (لو الصفحة SPA يبقى محتاج تنفيذ JS)"
   }
  ],
  "top_failing": [
   {
    "id": "oq.1",
    "articles": 10
-  },
-  {
-   "id": "oq.6",
-   "articles": 1
   }
  ],
  "no_failing_item_pages": [
