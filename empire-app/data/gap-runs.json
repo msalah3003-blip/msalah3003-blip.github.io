@@ -1,23 +1,6 @@
 {
  "runs": [
   {
-   "at": "2026-12-14T15:10:31+02:00",
-   "top": [
-    "ask.no_instrument:ask:audience-daily",
-    "ask.no_instrument:ask:google-index",
-    "ask.no_instrument:ask:adsense-daily",
-    "ask.no_instrument:ask:multi-language",
-    "ask.no_instrument:ask:subscribers",
-    "yt.channel_empty:UCAnz74k5qQjq9Uk3O66waTA",
-    "ask.no_instrument:ask:app-dynamic",
-    "ask.no_instrument:ask:tiktok-auto",
-    "sync.video_without_page:videos_vs_pages",
-    "counter.coverage:counter_coverage"
-   ],
-   "gap_count": 24,
-   "trigger": "push"
-  },
-  {
    "at": "2026-12-14T16:07:40+02:00",
    "top": [
     "ask.no_instrument:ask:audience-daily",
@@ -509,18 +492,35 @@
    ],
    "gap_count": 27,
    "trigger": "push"
+  },
+  {
+   "at": "2026-12-15T23:55:27+02:00",
+   "top": [
+    "site.url_not_200:https://msalah3003-blip.github.io/empire-app/construction/artefacts/villa_revF_6007319f_2026-12-13_r8.ifc",
+    "site.url_not_200:https://msalah3003-blip.github.io/empire-app/construction/project.html",
+    "ask.no_instrument:ask:audience-daily",
+    "ask.no_instrument:ask:google-index",
+    "ask.no_instrument:ask:adsense-daily",
+    "ask.no_instrument:ask:multi-language",
+    "ask.no_instrument:ask:subscribers",
+    "yt.channel_empty:UCAnz74k5qQjq9Uk3O66waTA",
+    "ask.no_instrument:ask:app-dynamic",
+    "ask.no_instrument:ask:tiktok-auto"
+   ],
+   "gap_count": 27,
+   "trigger": "push"
   }
  ],
  "schedule": {
-  "evaluated_at": "2026-12-15T20:21:33Z",
+  "evaluated_at": "2026-12-15T21:55:31Z",
   "cadence_minutes": 180,
   "grace_minutes": 45,
-  "last_success_at": "2026-12-15T19:19:42Z",
+  "last_success_at": "2026-12-15T20:21:23Z",
   "covered_through": "2026-12-15T21:07:00Z",
   "expected_next_at": "2026-12-15T21:07:00Z",
-  "minutes_late_at_write": 0,
-  "missed_slots_at_write": 0,
-  "status_at_write": "ok",
+  "minutes_late_at_write": 48,
+  "missed_slots_at_write": 1,
+  "status_at_write": "late",
   "cron": {
    "runs_seen": 1,
    "last_cron_run_at": "2026-12-15T15:23:11Z",
@@ -529,17 +529,17 @@
   "reader_rule_ar": "الملف ده صورة وقت الكتابة. القارئ يقارن الوقت الحالي بـexpected_next_at + grace_minutes. لو عدّى، التشغيل متأخر دلوقتي حتى لو status_at_write مكتوب ok.",
   "last_trigger": "push",
   "read_now": {
-   "read_at": "2026-12-15T20:21:33Z",
+   "read_at": "2026-12-15T21:55:31Z",
    "deadline": "2026-12-15T21:52:00Z",
-   "minutes_late": 0,
-   "missed_slots": 0,
-   "status": "ok"
+   "minutes_late": 48,
+   "missed_slots": 1,
+   "status": "late"
   }
  },
  "act_gate": {
   "needed": 3,
-  "consecutive_identical": 1,
-  "span_hours": null,
+  "consecutive_identical": 2,
+  "span_hours": 1.6,
   "min_span_hours": 24,
   "act_allowed": null,
   "gate_state_ar": "مقفولة لحد ما الليستة تفضل متطابقة على يوم كامل، مش على شوية ساعات",
