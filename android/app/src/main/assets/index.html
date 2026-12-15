@@ -500,12 +500,17 @@ function ntHide(el,key){
   HDR.at=0;hdrLoad(true).then(function(){hdrPaint();render();});
   toast('اتشال من الشاشة، وهيرجع لو محتواه اتغير');
 }
+function measuredAt(v){
+  const t=typeof v==='string'?Date.parse(v):NaN;
+  return Number.isFinite(t)&&t<=Date.now()?v:'';
+}
 async function hdrLoad(force){
   if(!force&&HDR.at&&Date.now()-HDR.at<600000)return HDR;
   const items=[];let hard=false;
   const raise=l=>{if(l==='bad')hard=true;};
   /* مراحل المشروع: أي مرحلة مش live تبقى محتاجة مراجعة، والملف اللي ما اتقراش يبقى خطأ. */
   const sr=await pubGetSt(bustUrl('appdata/status/stages.json'));
+  HDR.stageReadAt=sr&&sr.ok&&sr.data?measuredAt(sr.data.generated_at):'';
   if(!sr||!sr.ok){raise('bad');items.push({sev:'bad',bo:'agent',t:'أرقام مراحل المشروع ما اتقراشت',d:pubErr(sr),src:'من مراحل المشروع',at:''});}
   else{const d=sr.data||{},st=d.stages||[];
     /* 2.6.189: a stage whose source does not exist cannot be fixed by him, so it is reported as
@@ -559,7 +564,7 @@ function hdrPaint(){
   const lv=HDR.level||'ok';
   $('#ttl').innerHTML='<div style="display:flex;align-items:center;gap:10px"><img src="brand.png" alt="" width="34" height="34" style="border-radius:9px;flex:none"><div>'+
     '<h1>'+esc(TITLE[route]||'')+'</h1>'+
-    '<small>'+(sub?'':esc(hDate())+' · <bdi dir="ltr" id="hclk">'+esc(hTime())+'</bdi>'+(route==='pln'?'':'<span class="hst '+lv+'">'+esc(HDR.label||'—')+'</span>'))+'</small>'+
+    '<small>'+(sub?'':esc(hDate())+' · <bdi dir="ltr" id="hclk">'+esc(hTime())+'</bdi>'+(['pln','nt'].includes(route)?'':'<span class="hst '+lv+'">'+esc(HDR.label||'—')+'</span>'))+'</small>'+
     '<small id="upline" style="display:block;font-size:11px;opacity:.9">'+updLine()+'</small>'+
     '<small id="cusyn" style="display:block;font-size:11px;opacity:.9">'+cuLine()+'</small>'+
     '<small id="plnln" style="display:block;font-size:11px;opacity:.9">'+(window._PLNLINE||'')+'</small></div></div>';
@@ -1211,11 +1216,13 @@ VIEWS.nt=async()=>{
     '<div class="mut" style="margin-top:6px;font-size:11px">المصدر: <bdi dir="ltr">'+esc(x.src)+'</bdi>'+(x.at?' · '+pipeTime(x.at)+' القاهرة':'')+(x.g?' · الشاشة: '+esc(TITLE[x.g]||x.g):' · مفيش شاشة محددة له')+'</div></div>';}).join('');
   const mine=Number(H.mine||0),ext=Number(H.ext||0);
   const lc=H.level==='bad'?'var(--bad)':(H.level==='warn'?'var(--warn)':(H.level==='wait'?'var(--pri)':'var(--ok)'));
+  const statusAt=window._PLNLABEL?window._PLNREADAT:H.stageReadAt;
+  const statusDate=statusAt?('آخر قراءة: '+eaDT(statusAt)):'تاريخ القراءة مش معروف';
   const head='<div class="card" style="border-color:'+lc+'">'+
-    '<div class="row"><b style="flex:1">حالة المشروع: '+esc(H.label)+'</b><span class="chip '+(H.level==='bad'?'c-bad':(H.level==='warn'?'c-warn':(H.level==='wait'?'c-pri':'c-ok')))+'">'+ppN(H.items.length)+' إشعار</span></div>'+
+    '<div class="row"><b id="nt-status-summary" style="flex:1">حالة المشروع: '+esc(H.label)+' · <span id="nt-source-date">'+esc(statusDate)+'</span></b><span class="chip '+(H.level==='bad'?'c-bad':(H.level==='warn'?'c-warn':(H.level==='wait'?'c-pri':'c-ok')))+'">'+ppN(H.items.length)+' إشعار</span></div>'+
     '<div style="margin-top:10px;font-size:22px;font-weight:800;color:'+lc+'">'+ppN(mine)+' بند محتاج منك</div>'+
     '<div class="mut" style="margin-top:4px">'+(mine?('في '+ppN(mine)+' بند محتاج خطوة منك، ومحدد تحت بشارة «محتاج منك».'):'مفيش حاجة عليك دلوقتي.')+(ext?(' وفي '+ppN(ext)+' بند مستني رد أو مراجعة من جهة خارجية.'):'')+'</div>'+
-    '<div class="mut" style="margin-top:6px;line-height:1.9">الحالة محسوبة من أرقام المراحل المنشورة ومن نسخة التطبيق.'+(H.at?(' آخر قراءة: '+esc(hAge(new Date(H.at).toISOString()))+'.'):'')+'</div>'+
+    '<div class="mut" style="margin-top:6px;line-height:1.9">الحالة من آخر بيانات متاحة، مش من وقت فتح الشاشة.</div>'+
     '<button class="btn ghost" style="width:100%;margin-top:10px" onclick="ntRefresh()">تحديث الإشعارات</button></div>';
   return apH+head+(list||empty('bell','لا إشعارات','كل المراحل شغالة ومفيش حاجة محتاجة مراجعة'));
 };
@@ -10310,21 +10317,30 @@ function tpLegacyCard(x){
     g('demand','الطلب')+g('price','السعر')+g('margin','الهامش المتوقع')+g('competitors','المنافسين')+g('manufacturing_source','مصدر التصنيع')+'</div></div>';
 }
 
-VIEWS.tp=async()=>{
+const TP_LAST_READ='ow_product_trend_last_read';
+function tpKnownAt(v){
+  const current=measuredAt(v);let old='';
+  try{old=measuredAt(localStorage.getItem(TP_LAST_READ));}catch(e){}
+  if(current&&(!old||Date.parse(current)>Date.parse(old))){try{localStorage.setItem(TP_LAST_READ,current);}catch(e){}return current;}
+  return old||current;
+}
+VIEWS.tp=async(readProducts=pubGetSt)=>{
   var q=Date.now();
-  var r1=await pubGetSt(TC_URLS.products+'?t='+q);
+  var r1=await readProducts(TC_URLS.products+'?t='+q);
   var P=(r1.ok&&r1.data&&Array.isArray(r1.data.products))?r1.data:null;
   var used='products.json';
   if(!P){
-    var r2=await pubGetSt(TC_URLS.products_fallback+'?t='+q);
+    var r2=await readProducts(TC_URLS.products_fallback+'?t='+q);
     if(r2.ok&&r2.data&&Array.isArray(r2.data.products)){P=r2.data;used='product-trends.json';}
   }
-  var h='<div class="card mut" style="line-height:1.9">منظومة مستقلة للمنتجات المصنعة اللي هتتباع: التصنيف والجمهور وإشارة الطلب ومصدرها وسعر السوق وتكلفة الوحدة والهامش والمنافسين ومصادر التصنيع. مفيش رقم مخترع: اللي null بيقول «غير متاح» وسببه من ملف المصدر.</div>';
+  var h='<div class="card mut" style="line-height:1.9">منظومة مستقلة للمنتجات المصنعة اللي هتتباع: التصنيف والجمهور وإشارة الطلب ومصدرها وسعر السوق وتكلفة الوحدة والهامش والمنافسين ومصادر التصنيع. الرقم اللي ما اتقراش بيظهر «غير متاح»، مش صفر.</div>';
   if(!P){
-    h+='<div class="card" style="border-color:var(--warn)"><b style="color:var(--warn)">ملف المنتجات مش مقروء</b>'+
-      '<div class="mut" style="margin-top:6px;line-height:1.9">الشاشة بتحاول '+tcTok(TC_URLS.products)+' الأول، وبعده '+tcTok(TC_URLS.products_fallback)+'.<br>رد السيرفر: <bdi dir="ltr">'+esc(String(r1.status||0))+'</bdi> للأول. مفيش ملف منتجات مقروء دلوقتي، فكل حقول المنظومة «غير متاح» بسبب ده، مش صفر.</div></div>';
+    const last=tpKnownAt();
+    h+='<div id="tp-read-failed" class="card" role="status" style="border-color:var(--warn)"><b style="color:var(--warn)">مش قادر أحدّث دلوقتي</b>'+
+      '<div class="mut" style="margin-top:6px;line-height:1.9">'+(last?'آخر بيانات: '+esc(eaDT(last)):'مفيش قراءة سابقة مؤكدة.')+'</div></div>';
     return h+'<div style="height:90px"></div>';
   }
+  tpKnownAt(P.generated_at);
   var newSchema=String(P.schema||'').indexOf('empire.products')===0||P.products.some(function(x){return x&&(x.name_ar!==undefined||x.gaps!==undefined);});
   if(newSchema){
     h+=tpTop(P.hour_suggestion);
@@ -11046,7 +11062,8 @@ async function hdrPlanBoot(){
     const running=all.filter(e=>/^شغال/.test(String((e&&e.state)||''))).length;
     const blocked=pfBlockedLines(all.filter(e=>/قراره|محجوب/.test(String((e&&e.state)||''))));
     const gen=F.generated_at||'';
-    const at=gen?eaDT(gen):'غير معروف';
+    window._PLNREADAT=measuredAt(gen);
+    const at=window._PLNREADAT?eaDT(window._PLNREADAT):'غير معروف';
     window._PLNLABEL=achNum(running)+' شغال · '+achNum(blocked.length)+' واقف على قرارك';
     HDR.label=window._PLNLABEL;
     window._PLNLINE=(blocked.length?('<b>واقف على قرارك:</b> '+blocked.slice(0,3).map(esc).join(' · ')+(blocked.length>3?(' +'+achNum(blocked.length-3)):'')):('مفيش بند واقف على قرارك'))
