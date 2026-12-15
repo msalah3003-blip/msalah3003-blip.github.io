@@ -1,0 +1,48 @@
+{
+  "schema": "empire.construction.plumbing/1",
+  "package": "M",
+  "title_ar": "حزمة التخصص الصحي/الميكانيكا (M)",
+  "issued": "2026-12-15",
+  "status": "design-stage",
+  "status_ar": "design-stage — مش للتنفيذ",
+  "project_ar": "مشروع تدريبي: شقة 150.46 م² (نموذجي — مش مشروع عميل)",
+  "outputs_fingerprint": "2ac47ad01294",
+  "engine_ar": "محرك واحد — كل رقم على اللوحات موّلد من out/plumb_design.json",
+  "pdf": {
+    "file": "M-PACKAGE_PLUMBING_2026-12-15.pdf",
+    "pages": 4,
+    "sha256": "5dbadb6d4a6257029478c6e27a24f284fecd0f9be68a71223f403a76a21c101b",
+    "bytes": 328322
+  },
+  "sheets": [
+    {"code": "M-101", "topic_ar": "التغذية: وحدات التحميل والمقاسات", "note_ar": "23 LU · رئيسي 32×5.4"},
+    {"code": "M-102", "topic_ar": "الصرف: وحدات التصريف والمقاسات", "note_ar": "11.9 DU · stack DN 100 · ميل 1.0%"},
+    {"code": "M-103", "topic_ar": "الطلب والتخزين والسخان وأطوال المواسير", "note_ar": "خزان 600 لتر · سخان 200 لتر"}
+  ],
+  "key": {
+    "area_m2": 150.46,
+    "loading_units": 23,
+    "branches": 6,
+    "main_nominal": "32x5.4",
+    "main_di_mm": 21.2,
+    "discharge_units": 11.9,
+    "stack_dn": 100,
+    "ground_dn": 100,
+    "slope_pct": 1.0,
+    "k_factor": 0.5,
+    "demand_lpd": 600,
+    "tank_l": 600,
+    "heater_l": 200
+  },
+  "not_computed": [
+    "منحنى التدفق الحسابي في EN 806-3 → مفيش تحقق سرعة ولا ضغط",
+    "مقاسات فرعات الصرف (WC 100 · حوض 50) — قيمة ممارسة",
+    "مقاسات تهوية الصرف",
+    "استهلاك الفرد 150 لتر · خزان يوم · سخان 50 لتر/فرد — قيم ممارسة",
+    "منسوب المياه الجوفية وضغط الشبكة عند الموقع"
+  ],
+  "sources": [
+    {"id": "EN806-3", "what_ar": "EN 806-3 — جدول وحدات التحميل LU وحدود السرعة والضغط", "read_at": "2026-12-15 16:59", "state": "read_secondary"},
+    {"id": "EN12056-2", "what_ar": "EN 12056-2 — وحدات التصريف DU ومعامل K وقواعد المقاسات", "read_at": "2026-12-15 16:59", "state": "read_secondary"}
+  ]
+}
