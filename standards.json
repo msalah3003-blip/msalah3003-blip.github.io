@@ -1645,7 +1645,7 @@
    },
    {
     "at": "2026-12-15T04:16+02:00",
-    "commit": "pending",
+    "commit": "1a9eeeb2",
     "by": "task agent (standards system)",
     "what": "oq.5/oq.5b/page.calc: فئة استثناء رسمية «مش قابل» (na) + قاعدة الثابت المتسمّى. اتضاف thresholds.min_independent_numbers=2. الكود: independent_numbers() وhas_named_constant()، وتفصيل oq بقى فيه status: pass/fail/not_measured/na. check.py 1.10.6+ (هيتنشر كـ1.10.7).",
     "why": "قرار محمد (عن طريق Main) 15 ديسمبر 04:14: مقال مفيهوش رقمين مستقلين (سرد/تاريخ/رقم واحد) مش عيب محتوى، ميصحّش يفشل في بند جملة حساب. والنسبة لثابت فيزيائي متسمّى حساب سليم.",
@@ -1653,7 +1653,7 @@
    },
    {
     "at": "2026-12-15T07:12+02:00",
-    "commit": "pending",
+    "commit": "c97d2ddf",
     "by": "task agent (standards system)",
     "what": "(1) oq.1: عدّ الكلمات على نص المقال من غير البلوكات الثابتة (قطع عند أول علامة بعد 75% من النص). (2) oq.6: 401/403/429/308 وصفحة الحجب الناعمة على نطاقات sources.bot_wall_domains = «غير متحقق» مش ميت، وتطبيع المسار (.. و .) قبل الفحص عبر clean_url. القايمة بقت في standards.json مش مدفونة في الكود. check.py 1.10.8 · الاختبارات 165/165.",
     "why": "قرار Main 15 ديسمبر 05:38 و05:52: oq.6 كان بيعدّ حجب britannica/ice.org.uk/sciencedirect/iea.org/aia.org/commons روابط ميتة، وكان بيفشل مسارات فيها .. بترجع 200 بعد التطبيع. وoq.1 كان بيعدّ بلوكات «تابعنا» والاشتراك والحسابات وسطر المصادر، يعني صفحة رقيقة تقدر تعدّي بالبلوكات.",
@@ -1661,7 +1661,7 @@
    },
    {
     "at": "2026-12-15T09:15+02:00",
-    "commit": "pending",
+    "commit": "7b136a9c",
     "by": "task agent (standards system)",
     "what": "oq.7 · oq.8 · oq.9 · oq.10: اتكتب فيهم definition وmeasure بنفس نص الكود بالظبط. قبل كده كان في الملف عنوان + إصلاح بس، والقاعدة شغالة في check.py من غير ما تكون مكتوبة في المعيار.",
     "why": "قرار Main 15 ديسمبر 09:14: توحيد المصدر الواحد — البند المتقاس بكود مش مكتوب في standards.json ثغرة، وأي حد يقرا المعيار مش يقدر يعرف بيتقاس إزاي.",
@@ -1669,7 +1669,7 @@
    },
    {
     "at": "2026-12-15T09:44+02:00",
-    "commit": "pending",
+    "commit": "465b33dc + ca05379a",
     "by": "task agent (standards system)",
     "what": "groups.overqualified.count من 12 لـ13 (oq.5b). + split_results.py: generated_at في index.json بقى آخر checked_at فعلي بدل أول ملف أبجديًا.",
     "why": "قرار Main 15 ديسمبر 09:43: شاشة التطبيق كانت بتقول «12 overqualified» والصح 13، والفهرس كان بيقول آخر تشغيل 06:51 بينما التشغيل خلص 07:33 — رقم قديم بيبان مقنع.",
