@@ -2,7 +2,7 @@ plugins { id 'com.android.application' }
 android {
   namespace 'com.empire.control'
   compileSdk 34
-  defaultConfig { applicationId 'com.empire.control'; minSdk 24; targetSdk 34; versionCode 457; versionName "2.10.60"
+  defaultConfig { applicationId 'com.empire.control'; minSdk 24; targetSdk 34; versionCode 458; versionName "2.10.61"
     /* 2.11.0: the app's label. The release build keeps "One World"; a test build says what it is. */
     manifestPlaceholders = [appLabel: "One World"] }
   signingConfigs { rel { storeFile file(System.getenv('KS_FILE') ?: 'none.jks'); storePassword System.getenv('KS_PASS'); keyAlias 'empire'; keyPassword System.getenv('KS_PASS') } }

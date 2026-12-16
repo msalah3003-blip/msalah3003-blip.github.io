@@ -9922,8 +9922,19 @@ function numSrc(name,at,err){
   return '<div class="mut" style="font-size:11.5px;line-height:1.8">المصدر: '+esc(name)+
     (at?' · آخر قراءة <bdi dir="ltr">'+esc(eaDT(at))+'</bdi> ('+esc(qAge(at))+') · '+numAgeTxt(at):' · <span style="color:var(--warn)">لا قراءة</span> · '+numAgeTxt(at)+(err?' — '+esc(err):''))+'</div>';
 }
+/* 16 Dec: the numbers screen waited on six reads in one Promise.all, so one read that never answered
+   left the whole screen on skeletons - the failure of one source was indistinguishable from the failure
+   of all six. Each source now settles on its own: it answers, or it times out, and the screen draws the
+   rest with that source's own «غير متاح» line. */
+function numSettle(p,ms){
+  return Promise.race([
+    Promise.resolve(p).catch(function(e){return {ok:false,status:0,why:'error:'+String((e&&e.message)||e)};}),
+    new Promise(function(res){setTimeout(function(){res({ok:false,status:0,why:'timeout'});},ms||8000);})
+  ]);
+}
 VIEWS.num=async()=>{
-  const [cs,mn,ow,rg,ps,prv]=await Promise.all([pubGetSt(CH_STATS+'?t='+Date.now()),privateRead('money'),pubGetSt(OW_URL+'?t='+Date.now()),pubGetSt(CH_REG+'?t='+Date.now()),pubGetSt(PROP_PUBLIC+'?t='+Date.now()),privateRead('properties')]);
+  const NUM_MS=8000;
+  const [cs,mn,ow,rg,ps,prv]=await Promise.all([pubGetSt(CH_STATS+'?t='+Date.now()),privateRead('money'),pubGetSt(OW_URL+'?t='+Date.now()),pubGetSt(CH_REG+'?t='+Date.now()),pubGetSt(PROP_PUBLIC+'?t='+Date.now()),privateRead('properties')].map(function(p){return numSettle(p,NUM_MS);}));
   const nf=privateSectionFrom(mn,'number_entries');
   const REG=(rg&&rg.ok&&rg.data&&Array.isArray(rg.data.channels))?rg.data:null;
   const F=(nf&&nf.ok&&nf.data&&Array.isArray(nf.data.entries))?nf.data:null;
