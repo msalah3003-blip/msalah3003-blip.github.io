@@ -1,8 +1,8 @@
 {
  "schema": "empire.package/1",
- "id": "E-PACKAGE-2026-12-15",
+ "id": "E-PACKAGE-2026-12-16",
  "title_ar": "حزمة التخصص الكهربائي (E)",
- "generated_at": "2026-12-15T17:26:00+02:00",
+ "generated_at": "2026-12-16T15:25:00+02:00",
  "status": "design-stage — مش للتنفيذ",
  "files": [
   {
@@ -106,14 +106,45 @@
    "sha256": "d95cbbd129477190f551d0b8b9a1d65a4897648245fe4da77c81654f9878250a"
   },
   {
-   "path": "E-PACKAGE_ELECTRICAL_2026-12-15.pdf",
+   "path": "E-PACKAGE_ELECTRICAL_2026-12-16.pdf",
+   "bytes": 565731,
+   "sha256": "5a78744e47f5e44df38bdea4c6c4ede35dfa2bb030ceaa248f76d995d92badba"
+  },
+  {
+   "path": "E-005_RevA.pdf",
+   "bytes": 122175,
+   "sha256": "e94eb59d4beb9d413991c9f8863f63bee8f92a9cb1961b9f41727c0236a99c16"
+  },
+  {
+   "path": "superseded/E-PACKAGE_ELECTRICAL_2026-12-15.pdf",
    "bytes": 549798,
    "sha256": "d0c95b1ddb220fc6eb09c836b1b16e6a28f5848b0091f3b04e2087c418c5c8ee"
+  },
+  {
+   "path": "superseded/E-005_Rev-2026-12-15.pdf",
+   "bytes": 61834,
+   "sha256": "23f1bebf48525dfadab09659281c743b67537a3758c80bad600b81c4dfa1cfa9"
+  },
+  {
+   "path": "gen_e005_revA.py",
+   "bytes": 7411,
+   "sha256": "0e18a75466eb2114b7afb405453c25ea41e67c97b69f6f71d4675055a27da247"
   }
  ],
  "claims": [
   "كل رقم على اللوحات مولّد من out/design.json",
   "elec_engine.py و elec_engine.js بيطلعوا نفس المخرجات (تحقق حقل بحقل على 21 دارة)",
   "أساس التصميم 4 مصادر بتواريخ قراءة (electrical.json)"
+ ],
+ "revisions": [
+  {
+   "sheet": "E-005",
+   "rev": "A",
+   "date": "2026-12-16",
+   "note": "Rev A (16 Dec 2026): عدد الكواشف 12 ← 9، بعد تطبيق §7.9(a) BS 5839-1 باستثناء الحمّامات ودورة المياه. انظر حزمة F للتفصيل.",
+   "previous": "superseded/E-005_Rev-2026-12-15.pdf",
+   "previous_package": "superseded/E-PACKAGE_ELECTRICAL_2026-12-15.pdf",
+   "why": "النسخة القديمة اتشالت من مسار النشر وفضلت في superseded/ بنفس بايتاتها — التغيير مكتوب مش مداري."
+  }
  ]
 }

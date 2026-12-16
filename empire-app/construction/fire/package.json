@@ -1,0 +1,124 @@
+{
+ "schema": "empire.fire.package/1",
+ "discipline": "fire",
+ "project": "demo-apt-150",
+ "computed_at": "2026-12-16T15:20:38+02:00",
+ "design_sha": "15b89f19245b",
+ "totals": {
+  "spaces": 14,
+  "area": 150.46,
+  "detectors": 9,
+  "smoke": 8,
+  "heat": 1,
+  "mcp": 1,
+  "sounders": 9,
+  "zones": 1,
+  "battery_Ah": 2.2,
+  "battery_min_Ah": 1.65,
+  "mcp_travel": 20.5,
+  "area_per_detector": 13.09,
+  "extinguishers": 2,
+  "travel_max": 14.3,
+  "cable_detection": 74.1,
+  "cable_sounders": 74.1
+ },
+ "sheets": [
+  {
+   "code": "F-001",
+   "title_ar": "غلاف الحزمة وأساس التصميم",
+   "note": "المصادر بتواريخ القراءة · البنود · حدود الحزمة",
+   "file": "out/F-001.pdf",
+   "sha256": "7fb65e678866b68ec778b8e182af481d6058d6e55964851a67b8b5df18608756",
+   "bytes": 168424
+  },
+  {
+   "code": "F-101",
+   "title_ar": "توزيع الكواشف ونقاط النداء",
+   "note": "المسقط بالكامل · 9 كواشف · مقياس رسم",
+   "file": "out/F-101.pdf",
+   "sha256": "75e9887a770892e7569dfb2a8c505b4ac49f3de4b53665466b1a600855591c86",
+   "bytes": 83146
+  },
+  {
+   "code": "F-104",
+   "title_ar": "جدول الفراغات وفحص التغطية",
+   "note": "14 فراغ · أبعد نقطة 3.99 م",
+   "file": "out/F-104.pdf",
+   "sha256": "05e4e6c25955e9aa66247db5aae3f0e13d1b2392b5e93c464be37e2f3a9f37d9",
+   "bytes": 116369
+  },
+  {
+   "code": "F-102",
+   "title_ar": "مخطط أحادي الخط وحساب البطارية",
+   "note": "منطقة واحدة · 2.2 A·h · فحص مستوى الصوت",
+   "file": "out/F-102.pdf",
+   "sha256": "8c7962521cf7ace4497f69e2e7bea32101b66f7993707e6c7110c4bd9641254b",
+   "bytes": 157782
+  },
+  {
+   "code": "F-103",
+   "title_ar": "مكافحة الحريق اليدوية",
+   "note": "طفايتان · أقصى مسار 14.3 م",
+   "file": "out/F-103.pdf",
+   "sha256": "c76aa5623db985a63faf2ab5c73dbcd8faa3370c97c791ad75d1fbe2eb335e15",
+   "bytes": 108110
+  }
+ ],
+ "package": {
+  "file": "out/F-PACKAGE_FIRE_2026-12-16.pdf",
+  "sha256": "7ba9a146c8a839959fed793c34158f37181832ccf99485a7ca6c24a854711a04",
+  "bytes": 436319
+ },
+ "page": {
+  "file": "index.html",
+  "sha256": "176efbad129b2f926698003a29c27cb8780b5d404dea58042d673de7581af4b0",
+  "bytes": 6480
+ },
+ "sources": [
+  {
+   "id": "EG305-3",
+   "title_ar": "الكود المصري 305 — الجزء الثالث: أنظمة الكشف والإنذار عن الحريق (1999) — مقروء بالصفحة",
+   "url": "https://drive.google.com/file/d/1FsjJQC6eO-7uyH1v_o2VXQdCgjcdTp_r/view",
+   "read_at": "2026-12-16T15:20:00+02:00",
+   "status": "read_page_images",
+   "note_ar": "51 صفحة ممسوحة ضوئيًا (صفر نص مستخرج) — قرأت الصفحات 20 و21 و22 و27 و28 و33 و34 بالعين. كل رقم مأخوذ منها مكتوب برقم بنده."
+  },
+  {
+   "id": "EG305-1-2-4",
+   "title_ar": "الكود المصري 305 — الجزء الأول (أسس التصميم) والثاني (خدمات المبنى) والرابع (الإطفاء بالمياه)",
+   "url": "https://drive.google.com/file/d/1FuQMK7mTxbHBLgOWCAMswZw1-U6BMHP8/view",
+   "read_at": "2026-12-16T15:19:00+02:00",
+   "status": "opened_cover_only",
+   "note_ar": "فتحت الأغلفة وأول صفحة من كل جزء للتأكد إنها الأجزاء الصح. مفيش بند اتاخد منها ومفيش رقم منقول عنها."
+  },
+  {
+   "id": "BS5839-1",
+   "title_ar": "BS 5839-1:2025 — كود إنذار الحريق (نص المعيار مقروء)",
+   "url": "https://sarian.ir/wp-content/uploads/2026/08/BS-5839-1-2025.pdf",
+   "read_at": "2026-12-16T15:15:00+02:00",
+   "status": "read_full_text"
+  },
+  {
+   "id": "NFPA10",
+   "title_ar": "NFPA 10 — ورقة حقائق مواضع الطفايات (75 قدم = 22.9 م)",
+   "url": "https://www.nfpa.org/-/media/project/storefront/catalog/files/code-or-topic-fact-sheets/FireExtinguisherFactSheet.pdf",
+   "read_at": "2026-12-16T15:14:00+02:00",
+   "status": "read_primary_factsheet"
+  },
+  {
+   "id": "NFPA72",
+   "title_ar": "NFPA 72 — تباعد كواشف الدخان (30 قدم / 0.7×) عبر مصدرين ثانويين",
+   "url": "https://www.pirros.com/building-codes/smoke-detector-spacing",
+   "read_at": "2026-12-16T15:14:00+02:00",
+   "status": "read_secondary"
+  },
+  {
+   "id": "EN54-4",
+   "title_ar": "BS EN 54-4:1998 — التغذية الاحتياطية وشاحن البطارية",
+   "url": "http://stephenkeen.com/wp-content/uploads/2018/03/BS-EN-54-4-1998.pdf",
+   "read_at": "2026-12-16T15:14:00+02:00",
+   "status": "read_full_text"
+  }
+ ],
+ "package_pdf": "out/F-PACKAGE_FIRE_2026-12-16.pdf"
+}

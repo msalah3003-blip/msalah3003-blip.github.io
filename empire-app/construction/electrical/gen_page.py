@@ -26,7 +26,7 @@ TOPICS = {
 NOT_COMPUTED = {
     'empire.elec.design/1': [
         'قطر المواسير ونسبة التعبئة (جدول كود)',
-        'صفارات الإنذار ونقاط الكسر اليدوية (اشتراطات الدفاع المدني المصري)',
+        'صفارات الإنذار ونقاط الكسر اليدوية — اتحسبوا في حزمة الحريق (F) ومش على لوحات الكهرباء',
         'فحص الحرارة العابرة (k=115 محتاج تيار عطل متوقع)',
         'قيم الإضاءة السكنية «متعارف عليها» مش من نص المعيار',
         'حد الهبوط 5%/3% قيمة ممارسة',
@@ -124,17 +124,26 @@ def main():
     present, missing = [], []
     for f in files:
         base = os.path.basename(f['path'])
-        (present if os.path.exists(os.path.join(HERE, base)) else missing).append((f, base))
+        (present if os.path.exists(os.path.join(HERE, f['path'])) else missing).append((f, base))
     REPO_ONLY = ('.py',)   # the publish guard keeps scripts out of the artifact
     file_rows = ''.join(
         '<li><span class="nm">%s</span><span class="note">%s · %s ك.ب · <bdi dir="ltr">%s</bdi></span></li>'
         % (('<bdi dir="ltr">%s</bdi> - في الريبو، مش منشور على الموقع (حارس النشر بيمنع السكربتات)' % base)
-           if base.endswith(REPO_ONLY) else ('<a href="%s">%s</a>' % (base, base)), 'مرفوع' if True else '',
+           if base.endswith(REPO_ONLY) else ('<a href="%s">%s</a>' % (f['path'], base)), 'مرفوع' if True else '',
            n(round(f['bytes'] / 1024)), f['sha256'][:12])
         for f, base in present)
     missing_rows = ''.join('<li><span class="nm"><bdi dir="ltr">%s</bdi></span><span class="note">مش مرفوع في الريبو</span></li>' % f['path'] for f, base in missing)
 
     claims = ''.join('<li>%s</li>' % c for c in (pkg.get('claims') or []))
+    rev_html = ''.join(
+        '<div class="card" style="margin-top:8px"><div><b>%s — Rev %s</b> · %s</div>'
+        '<div style="margin-top:6px">%s</div>'
+        '<div style="margin-top:6px;font-size:12.5px;color:var(--muted)">النسخة السابقة: '
+        '<a href="%s">%s</a> · الحزمة القديمة: <a href="%s">%s</a></div>'
+        '<div style="margin-top:6px;font-size:12.5px">%s</div></div>'
+        % (r['sheet'], r['rev'], r['date'], r['note'], r['previous'], os.path.basename(r['previous']),
+           r['previous_package'], os.path.basename(r['previous_package']), r.get('why', ''))
+        for r in (pkg.get('revisions') or []))
     not_rows = ''.join('<li>%s</li>' % x for x in NOT_COMPUTED.get(schema, []))
     pdf = next((f for f in files if f['path'].endswith('.pdf') and '/' not in f['path']), None)
 
@@ -198,6 +207,11 @@ def main():
   </section>
 
   <section>
+    <h2>سجل التعديلات</h2>
+    {rev_block}
+  </section>
+
+  <section>
     <h2>اللوحات</h2>
     <ul class="files">{sheet_rows}</ul>
   </section>
@@ -251,6 +265,7 @@ def main():
         file_rows=file_rows,
         missing_rows=missing_rows,
         claims=claims,
+        rev_block=rev_html or '<div class="card">مفيش تعديلات مسجلة.</div>',
         pages=7 if schema.endswith('elec.design/1') else 4,
         kb=n(round((pdf['bytes'] if pdf else 0) / 1024)),
         sha=(pdf['sha256'][:16] if pdf else ''),
