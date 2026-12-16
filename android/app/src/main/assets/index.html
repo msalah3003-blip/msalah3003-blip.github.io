@@ -186,7 +186,13 @@ function confirmSheet(title,okLabel,cls){return new Promise(r=>{const s=$('#shee
 const secFail=(label,e)=>`<div class="card" style="border-color:var(--bad)"><b style="color:var(--bad)">تعذر تحميل ${esc(label)}</b><div class="mut" style="margin-top:6px;line-height:1.9">${esc(String((e&&e.message)||e||'خطأ غير معروف'))}</div><div style="margin-top:10px"><button class="btn ghost" onclick="render()">إعادة المحاولة</button></div></div>`;
 const skel=n=>Array.from({length:n},()=>'<div class="card"><div class="sk" style="height:16px;width:55%"></div><div class="sk" style="height:12px;width:35%;margin-top:12px"></div><div class="sk" style="height:12px;width:80%;margin-top:12px"></div></div>').join('');
 const empty=(i,t,s,b)=>`<div class="empty"><div class="big">${ic(i)}</div><b>${t}</b>${s||''}${b||''}</div>`;
-const errView=e=>empty('alert','تعذر التحميل',esc(e.message),'<div style="margin-top:14px"><button class="btn" onclick="render()">إعادة المحاولة</button></div>');
+/* 16 Dec (his point): a screen that breaks on a shape it did not expect printed the JavaScript
+   error itself («Cannot read properties of undefined (reading 'map')»). His screen speaks Arabic and
+   a stack-trace sentence tells him nothing, so a runtime error becomes one sentence he can act on.
+   Real messages we wrote ourselves pass through unchanged. */
+const _jsErr=m=>/Cannot read propert|is not a function|is not iterable|of undefined|of null|Unexpected token|undefined is not|Script error/i.test(String(m||''));
+const errView=e=>{const raw=String((e&&e.message)||'');const msg=_jsErr(raw)?'مش قادر أقرا بيانات الشاشة دي دلوقتي — جرّب تاني':raw;
+  return empty('alert','تعذر التحميل',esc(msg),'<div style="margin-top:14px"><button class="btn" onclick="render()">إعادة المحاولة</button></div>');};
 const routeMissing=(e,p)=>{const m=String((e&&e.message)||'');if(/404|not found|غير موجود/i.test(m))return `<div class="card" style="border-color:var(--warn)"><b style="color:var(--warn)">المسار ${esc(p)} غير موجود على السيرفر</b><div class="mut" style="margin-top:6px;line-height:1.8">هذا ليس "لا توجد بيانات": الطلب نفسه لم يصل إلى مسار موجود. تبقى الشاشة فاضية عن قصد حتى يُبنى المسار، ولا تُعرض أصفار وهمية.</div></div>`;return failed(e);};
 const connectCard=(what)=>`<div class="card" style="border-style:dashed;text-align:center"><div class="ic c-pri" style="margin:0 auto 8px;width:44px;height:44px;border-radius:14px">${ic('yt')}</div><b>${what}</b><div class="mut" style="margin:6px 0 12px">يظهر هنا بعد ربط حسابك الرسمي (OAuth). لا أرقام وهمية.</div><span class="chip c-pri">قريبا</span></div>`;
 const bars=a=>{const m=Math.max(1,...a.map(x=>x.n));return `<div class="bars">${a.map(x=>`<i style="height:${Math.max(4,Math.round(x.n/m*100))}%"></i>`).join('')}</div><div class="row mut" style="margin-top:6px"><span>${esc(a[0]?.d||'')}</span><span>${esc(a[a.length-1]?.d||'')}</span></div>`;};
@@ -683,7 +689,7 @@ async function render(){document.body.classList.toggle('nwr',route==='nw');
   try{
     /* 16 Dec (his point): a tab that never answers must not sit on empty cards. Every screen has a
        ceiling now, and past it the tab says the sentence and offers a retry button. */
-    let h=await tmo(VIEWS[r](),20000,'screen');if(route!==r)return;
+    let h=await tmo(VIEWS[r](),12000,'screen');if(route!==r)return;
     /* تاب بيرجع فراغ مابيقولش للمستخدم حاجة. أي تاب فاضي بياخد جملة وزر تحديث. */
     if(!h||String(h).trim().length<40)h='<section class="card"><b>'+esc(TITLE[r]||'')+'</b><div class="mut" style="margin-top:8px;line-height:1.8">'+esc(NET_NOT_IN_BUILD)+'</div><div class="row" style="margin-top:10px"><button class="btn" onclick="render()">تحديث</button></div></section>';/* 2.6.104: the 78px tail spacer existed to clear the floating bubble. The dock band and #sc's own
      foot padding do that now, so every list lost 78px of empty scroll. */
