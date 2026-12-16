@@ -42,9 +42,20 @@ REPORT = os.path.join(HERE, "last-report.json")
 UA = "ONE-WORLD-crawl-queue/1.0"
 # Hosts that are not blogs in sites.txt: the repo's own GitHub Pages site.
 EXTRA_SITES = ["https://msalah3003-blip.github.io"]
+# Mohamed, 2026-12-16: Google covers the Blogger blogs only. Every other engine
+# covers the blogs and the github.io sites together. The run enforces this.
+GOOGLE_ONLY_BLOGS = True
+ENGINES = ["google", "bing", "indexnow", "yandex", "seznam", "naver", "brave", "baidu"]
 # إرسال واحد بس لما مجموعة الروابط تتغير، وبالكتير مرة كل 24 ساعة لو ما اتغيرتش.
 MIN_GAP_CHANGED = datetime.timedelta(minutes=60)
 MAX_AGE_UNCHANGED = datetime.timedelta(hours=24)
+
+
+def targets(engine, blogs, extras):
+    """Which hosts an engine covers, under Mohamed's split."""
+    if engine == "google" and GOOGLE_ONLY_BLOGS:
+        return list(blogs)
+    return list(blogs) + list(extras)
 
 
 def fingerprint(urls):
@@ -102,9 +113,11 @@ def load(path, default):
 
 
 def site_list():
+    """(blogs, extras). Blogs come from sites.txt; extras are the github.io sites."""
     _, text = get(REPO_RAW)
     blogs = [line.strip().rstrip("/") for line in text.splitlines() if line.strip().startswith("http")]
-    return list(dict.fromkeys(blogs + EXTRA_SITES))
+    blogs = list(dict.fromkeys(blogs))
+    return blogs, list(EXTRA_SITES)
 
 
 def sitemap_urls(site, children=10):
@@ -154,7 +167,11 @@ def main():
         return
 
     state = load(STATE, {"sites": [], "submitted": {}})
-    sites = site_list()
+    blogs, extras = site_list()
+    sites = blogs + extras
+    # The split must hold: no github.io host may ever reach Google.
+    if GOOGLE_ONLY_BLOGS:
+        assert not any(h in targets("google", blogs, extras) for h in extras), "google target list leaked a github.io host"
     new_sites = [s for s in sites if s not in state["sites"]]
 
     rows = []
@@ -188,13 +205,29 @@ def main():
                                         "status": status, "urls": len(urls), "fingerprint": fp, "why": why}
         rows.append(row)
 
+    # Coverage per engine under the split, so the report shows the rule at work.
+    urls_by_site = {r["site"]: r["urls"] for r in rows}
+    coverage = []
+    for engine in ENGINES:
+        hosts = targets(engine, blogs, extras)
+        coverage.append({
+            "engine": engine,
+            "hosts": len(hosts),
+            "blogs": sum(1 for h in hosts if h in blogs),
+            "github_io": sum(1 for h in hosts if h in extras),
+            "urls": sum(urls_by_site.get(h, 0) for h in hosts),
+        })
+
     report = {
         "at": __import__("datetime").datetime.now().astimezone().isoformat(timespec="seconds"),
         "sites": len(sites),
+        "blogs": len(blogs),
+        "github_io": len(extras),
         "new_sites": new_sites,
         "indexnow_ready": sum(1 for r in rows if r["indexnow_ready"]),
         "submitted_ok": sum(1 for r in rows if r["submitted"] in (200, 202)),
         "urls_total": sum(r["urls"] for r in rows),
+        "coverage": coverage,
         "rows": rows,
     }
     if not args.dry_run:
@@ -204,10 +237,15 @@ def main():
     with open(REPORT, "w", encoding="utf-8") as f:
         json.dump(report, f, ensure_ascii=False, indent=1)
 
-    print("sites=%d new=%d indexnow_ready=%d submitted_ok=%d urls=%d"
-          % (report["sites"], len(new_sites), report["indexnow_ready"], report["submitted_ok"], report["urls_total"]))
+    print("sites=%d (blogs=%d, github.io=%d) new=%d indexnow_ready=%d submitted_ok=%d urls=%d"
+          % (report["sites"], report["blogs"], report["github_io"], len(new_sites),
+             report["indexnow_ready"], report["submitted_ok"], report["urls_total"]))
     if new_sites:
         print("NEW:", ", ".join(new_sites))
+    print("--- engine coverage (google = blogs only; everything else = blogs + github.io) ---")
+    for c in coverage:
+        print("%-9s hosts=%-3d blogs=%-3d github.io=%-2d urls=%d"
+              % (c["engine"], c["hosts"], c["blogs"], c["github_io"], c["urls"]))
     for r in rows:
         print("%-45s urls=%-5d %s" % (r["site"].split("//")[1], r["urls"], r["note"]))
 
