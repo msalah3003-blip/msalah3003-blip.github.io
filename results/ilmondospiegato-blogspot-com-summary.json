@@ -1,24 +1,24 @@
 {
  "url": "https://ilmondospiegato.blogspot.com",
- "checked_at": "2026-12-15T12:03:16+0000",
- "measured_at": "2026-12-15T12:03:16+0000",
- "checker_version": "1.10.10",
- "confirmed_unchanged_at": "2026-12-15T13:31:09+0000",
- "unchanged_runs": 1,
+ "checked_at": "2026-12-16T00:19:42+0000",
+ "measured_at": "2026-12-16T00:19:42+0000",
+ "checker_version": "1.10.11",
+ "confirmed_unchanged_at": null,
+ "unchanged_runs": null,
  "pages_checked": 27,
  "pages_discovered": 28,
  "crawl": {
   "found": 13,
   "cut": false,
-  "seconds": 45.9,
+  "seconds": 58.1,
   "budget_s": 90,
   "depth": 3
  },
  "gate": {
   "articles": {
    "pages": 27,
-   "eligible": 26,
-   "pct": 96.3
+   "eligible": 0,
+   "pct": 0.0
   },
   "index_pages": {
    "pages": 0,
@@ -28,8 +28,8 @@
   "by_type": {
    "article": {
     "pages": 27,
-    "pass": 26,
-    "fail": 1,
+    "pass": 0,
+    "fail": 27,
     "not_measured": 0,
     "unclassified": 0,
     "type_conflicts": 0,
@@ -42,11 +42,11 @@
  "overqualified": {
   "pages": 27,
   "scope": "مقالات بس (type=article)",
-  "pages_all12": 26,
-  "pct": 96.3,
-  "pages_all12_confirmed": 26,
-  "pages_all12_any_operator": 26,
-  "pct_any_operator": 96.3,
+  "pages_all12": 20,
+  "pct": 74.1,
+  "pages_all12_confirmed": 20,
+  "pages_all12_any_operator": 20,
+  "pct_any_operator": 74.1,
   "note": "all12 = صفر بنود فاشلة بين البنود المقيسة؛ confirmed = ومفيش بند غير مقيس كمان."
  },
  "site_items": [
@@ -65,8 +65,8 @@
   {
    "id": "1.4",
    "title": "روابط HTTP تحول إلى HTTPS",
-   "status": "pass",
-   "evidence": "http -> 200 https://ilmondospiegato.blogspot.com/"
+   "status": "not measured",
+   "evidence": "http -> 429 http://www.google.com/sorry/index?continue=http://ilmondospiegato.blogspot.com/&q=EgSHd2V4GLCvh9kGIi0fdpFzM9_v4mYYSDr_TfO4GwnzIOpKUqyOH1r-TO1F2Rxr0YiB8RcIFBquUEUyAnJSWgFDYLea2YXUxPLI3wE"
   },
   {
    "id": "1.7",
@@ -84,7 +84,7 @@
    "id": "2.2",
    "title": "Robots.txt لا يمنع الصفحات المهمة",
    "status": "pass",
-   "evidence": "Disallow=['Disallow: /search']"
+   "evidence": "Disallow=لا شيء"
   },
   {
    "id": "2.4",
@@ -95,50 +95,31 @@
   {
    "id": "2.5",
    "title": "Googlebot يصل إلى المحتوى الأساسي",
-   "status": "pass",
-   "evidence": "Googlebot status=200 bytes=116171 من 116171"
+   "status": "fail",
+   "evidence": "Googlebot status=429 bytes=3079 من 116171"
   },
   {
    "id": "2.6",
    "title": "المحتوى الأساسي يظهر لمحرك البحث",
    "status": "pass",
-   "evidence": "كلمات HTML الخام=11693 (لو الصفحة SPA يبقى محتاج تنفيذ JS)"
+   "evidence": "كلمات HTML الخام=11687 (لو الصفحة SPA يبقى محتاج تنفيذ JS)"
   }
  ],
  "top_failing": [
+  {
+   "id": "2.5",
+   "articles": 27
+  },
+  {
+   "id": "oq.11",
+   "articles": 6
+  },
   {
    "id": "oq.1",
    "articles": 1
   }
  ],
- "no_failing_item_pages": [
-  "https://ilmondospiegato.blogspot.com/2026/12/perche-il-cielo-di-notte-e-scuro_02144329053.html",
-  "https://ilmondospiegato.blogspot.com/2026/12/perche-il-cielo-al-tramonto-diventa.html",
-  "https://ilmondospiegato.blogspot.com/2026/12/perche-le-stelle-scintillano.html",
-  "https://ilmondospiegato.blogspot.com/2026/12/perche-la-luna-piena-non-si-vede-di.html",
-  "https://ilmondospiegato.blogspot.com/2026/12/perche-esistono-le-stagioni-non-e-la.html",
-  "https://ilmondospiegato.blogspot.com/2026/12/perche-le-nuvole-hanno-dieci-nomi.html",
-  "https://ilmondospiegato.blogspot.com/2026/12/perche-la-nebbia-si-ferma-nella-pianura.html",
-  "https://ilmondospiegato.blogspot.com/2026/12/perche-le-dolomiti-diventano-rosa-al.html",
-  "https://ilmondospiegato.blogspot.com/2026/12/perche-lacqua-limpida-non-e-sempre.html",
-  "https://ilmondospiegato.blogspot.com/2026/12/perche-le-maree-si-spostano-di-circa-50.html",
-  "https://ilmondospiegato.blogspot.com/2026/12/perche-in-montagna-fa-piu-freddo.html",
-  "https://ilmondospiegato.blogspot.com/2026/12/perche-lo-stesso-terremoto-si-sente-di.html",
-  "https://ilmondospiegato.blogspot.com/2026/12/perche-le-onde-si-infrangono-sulla-riva.html",
-  "https://ilmondospiegato.blogspot.com/2026/12/perche-dinverno-il-mare-sembra-piu.html",
-  "https://ilmondospiegato.blogspot.com/2026/12/perche-i-laghi-del-nord-italia-hanno.html",
-  "https://ilmondospiegato.blogspot.com/2026/12/perche-le-montagne-hanno-le-radici.html",
-  "https://ilmondospiegato.blogspot.com/2026/12/perche-le-coste-italiane-si-erodono.html",
-  "https://ilmondospiegato.blogspot.com/2026/12/perche-il-terreno-continua-tremare-dopo.html",
-  "https://ilmondospiegato.blogspot.com/2026/12/perche-il-vesuvio-e-pericoloso-anche-se.html",
-  "https://ilmondospiegato.blogspot.com/2026/12/perche-il-mare-e-salato-e-i-fiumi-no.html",
-  "https://ilmondospiegato.blogspot.com/2026/12/come-si-formano-le-grotte-carsiche.html",
-  "https://ilmondospiegato.blogspot.com/2026/12/come-si-misura-la-forza-di-un-terremoto.html",
-  "https://ilmondospiegato.blogspot.com/2026/12/perche-uno-tsunami-non-si-nota-in-mare.html",
-  "https://ilmondospiegato.blogspot.com/2026/12/perche-in-italia-le-frane-non-sono.html",
-  "https://ilmondospiegato.blogspot.com/2026/12/perche-letna-erutta-cosi-spesso.html",
-  "https://ilmondospiegato.blogspot.com/2026/12/come-nasce-un-terremoto.html"
- ],
- "no_failing_item_total": 26,
+ "no_failing_item_pages": [],
+ "no_failing_item_total": 0,
  "no_failing_item_scope": "مقالات بس"
 }
