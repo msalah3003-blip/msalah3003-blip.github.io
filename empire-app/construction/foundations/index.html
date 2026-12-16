@@ -84,6 +84,7 @@
 </div></div>
 
 <main class="wrap">
+  <div id="dataMsg" class="note" hidden style="margin:18px 0;border-right-color:#a01a1a"></div>
   <div class="note" id="derivedNote" hidden></div>
   <section id="sec-dep" style="margin-top:18px">
     <h2>الأقسام</h2>
@@ -250,10 +251,18 @@
     }
     renderAll();
   }).catch(function(err){
-    document.getElementById('depGrid').innerHTML =
-      '<div class="empty">ملف البيانات ما اتقراش ('+esc(err.message)+'). الصفحة بتقرا <bdi dir="ltr">'+esc(DATA_URL)+'</bdi> — مفيش أرقام مكتوبة في الكود عشان تتعرض بدالها.</div>';
-    document.getElementById('depHint').textContent = '';
+  // حاجز: لو ملف البيانات ما اتقراش، الصفحة متعرضش جداول فاضية ولا أرقام بديلة
+  ['sec-dep','sec-target','sec-epd','sec-pending','counts'].forEach(function(id){
+    var el=document.getElementById(id); if(el) el.hidden = true;
   });
+  var bar=document.querySelector('.bar'); if(bar) bar.hidden = true;
+  var m=document.getElementById('dataMsg');
+  if(m){
+    m.hidden = false;
+    m.innerHTML = '<b>البيانات مش متاحة دلوقتي.</b> ملف البيانات ما اتقراش ('+esc(err.message)+'). '+
+      'الصفحة مش بتعرض جداول فاضية ولا أرقام بديلة — الصفحة بترجع للحالة دي لما الملف يرجع.';
+  }
+});
 })();
 </script>
 </body>
