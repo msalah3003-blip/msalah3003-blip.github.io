@@ -24,6 +24,8 @@ Usage:
 """
 
 import argparse
+import datetime
+import hashlib
 import json
 import os
 import re
@@ -40,6 +42,34 @@ REPORT = os.path.join(HERE, "last-report.json")
 UA = "ONE-WORLD-crawl-queue/1.0"
 # Hosts that are not blogs in sites.txt: the repo's own GitHub Pages site.
 EXTRA_SITES = ["https://msalah3003-blip.github.io"]
+# إرسال واحد بس لما مجموعة الروابط تتغير، وبالكتير مرة كل 24 ساعة لو ما اتغيرتش.
+MIN_GAP_CHANGED = datetime.timedelta(minutes=60)
+MAX_AGE_UNCHANGED = datetime.timedelta(hours=24)
+
+
+def fingerprint(urls):
+    """بصمة مجموعة الروابط — بتتغير بس لما الروابط نفسها تتغير."""
+    return hashlib.sha256("\n".join(sorted(urls)).encode("utf-8")).hexdigest()[:16]
+
+
+def send_gate(prev, fp, now=None):
+    """(يتبعت؟، السبب) — prev = سجل آخر إرسال للموقع."""
+    now = now or datetime.datetime.now().astimezone()
+    at = (prev or {}).get("at")
+    if not at:
+        return True, "first-submit"
+    try:
+        prev_at = datetime.datetime.fromisoformat(at)
+    except ValueError:
+        return True, "unreadable-last-submit"
+    age = now - prev_at
+    if (prev or {}).get("fingerprint") == fp:
+        if age >= MAX_AGE_UNCHANGED:
+            return True, "unchanged-set daily refresh"
+        return False, "unchanged-set; next allowed %s" % (prev_at + MAX_AGE_UNCHANGED).isoformat(timespec="minutes")
+    if age < MIN_GAP_CHANGED:
+        return False, "changed-set but rate-limited; last %s" % prev_at.isoformat(timespec="minutes")
+    return True, "url-set-changed"
 
 
 def get(url, timeout=30):
@@ -139,6 +169,12 @@ def main():
         elif args.dry_run:
             row["note"] = "would submit"
         else:
+            fp = fingerprint(urls)
+            send, why = send_gate(state["submitted"].get(site), fp)
+            if not send:
+                row["note"] = why
+                rows.append(row)
+                continue
             payload = {
                 "host": site.split("//", 1)[1],
                 "key": KEY,
@@ -148,8 +184,8 @@ def main():
             status, body = post_json(INDEXNOW, payload)
             row["submitted"] = status
             row["note"] = "accepted" if status in (200, 202) else body[:200]
-            state["submitted"][site] = {"at": __import__("datetime").datetime.now().astimezone().isoformat(timespec="seconds"),
-                                        "status": status, "urls": len(urls)}
+            state["submitted"][site] = {"at": datetime.datetime.now().astimezone().isoformat(timespec="seconds"),
+                                        "status": status, "urls": len(urls), "fingerprint": fp, "why": why}
         rows.append(row)
 
     report = {
