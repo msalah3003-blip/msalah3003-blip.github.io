@@ -153,6 +153,12 @@ jobs:
             --exclude='empire-app/construction/plumbing/*.py' \
             --include='empire-app/construction/plumbing/' \
             --include='empire-app/construction/plumbing/**' \
+            --exclude='empire-app/construction/fire/*.py' \
+            --include='empire-app/construction/fire/' \
+            --include='empire-app/construction/fire/**' \
+            --exclude='empire-app/construction/interior/*.py' \
+            --include='empire-app/construction/interior/' \
+            --include='empire-app/construction/interior/**' \
             --include='empire-app/construction/artefacts/' \
             --include='empire-app/construction/artefacts/ifc-view.html' \
             --include='empire-app/construction/artefacts/*.ifc' \
@@ -218,14 +224,21 @@ jobs:
             construction/electrical/design.json \
             construction/electrical/elec_engine.js \
             construction/electrical/package.json \
-            construction/electrical/E-PACKAGE_ELECTRICAL_2026-12-16_RevB.pdf \
             construction/plumbing/index.html \
             construction/plumbing/plumb_design.json \
             construction/plumbing/package.json \
-            construction/plumbing/M-PACKAGE_PLUMBING_2026-12-16_RevB.pdf \
             d/68ebc63d8fdd/index.html; do
             if [ ! -f "_site/empire-app/$p" ]; then
               echo "::error::missing from the artifact: empire-app/$p"
+              bad=1
+            fi
+          done
+          # (16/12 15:42) أسماء حزم الـPDF بتتغير مع كل مراجعة (Rev A/B/...)، والقايمة الثابتة
+          # كسرت النشر مرة (15:25) لما الحزمة اتنقلت لـsuperseded. الفحص بقى: كل تخصص لازم
+          # يكون فيه PDF واحد على الأقل، أي اسم — بدل ما نطارد الاسم.
+          for d in electrical plumbing fire interior; do
+            if [ -z "$(find _site/empire-app/construction/$d -name '*.pdf' -print -quit 2>/dev/null)" ]; then
+              echo "::error::no package PDF staged for discipline: $d"
               bad=1
             fi
           done
