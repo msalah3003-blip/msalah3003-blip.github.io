@@ -2,9 +2,9 @@
  "schema": "empire.fire.design/1",
  "project": "demo-apt-150",
  "title_ar": "قسم الحريق (F) — مشروع تدريبي شقة 150.46 م²",
- "computed_at": "2026-12-16T15:20:38+02:00",
+ "computed_at": "2026-12-16T15:28:15+02:00",
  "engine_sha": "fea1f7550312",
- "spec_sha": "1890e9c511aa",
+ "spec_sha": "21589409057d",
  "totals": {
   "spaces": 14,
   "area": 150.46,
@@ -17,11 +17,11 @@
   "battery_Ah": 2.2,
   "battery_min_Ah": 1.65,
   "mcp_travel": 20.5,
-  "area_per_detector": 13.09,
+  "area_per_detector": 12.75,
   "extinguishers": 2,
   "travel_max": 14.3,
-  "cable_detection": 74.1,
-  "cable_sounders": 74.1
+  "cable_detection": 75.1,
+  "cable_sounders": 75.1
  },
  "detectors": [
   {
@@ -63,28 +63,28 @@
    "id": "S5",
    "space": "MST",
    "kind": "smoke",
-   "x": 1.59,
+   "x": 1.3,
    "y": 7.17
   },
   {
    "id": "S6",
    "space": "BED2",
    "kind": "smoke",
-   "x": 4.42,
+   "x": 3.88,
    "y": 7.17
   },
   {
    "id": "S7",
    "space": "BED3",
    "kind": "smoke",
-   "x": 6.73,
+   "x": 6.43,
    "y": 7.17
   },
   {
    "id": "S8",
    "space": "COR",
    "kind": "smoke",
-   "x": 10.8,
+   "x": 11.03,
    "y": 7.17
   }
  ],
@@ -146,8 +146,8 @@
   {
    "space": "MST",
    "name": "غرفة نوم رئيسية",
-   "dims": "3.19×5.65",
-   "area": 18.02,
+   "dims": "2.60×5.65",
+   "area": 14.69,
    "kind": "smoke",
    "n": 1,
    "why": "تباعد 9.0 م · نصف قطر 7.5 م"
@@ -155,8 +155,8 @@
   {
    "space": "BED2",
    "name": "غرفة نوم 2",
-   "dims": "2.48×5.65",
-   "area": 14.01,
+   "dims": "2.55×5.65",
+   "area": 14.41,
    "kind": "smoke",
    "n": 1,
    "why": "تباعد 9.0 م · نصف قطر 7.5 م"
@@ -164,8 +164,8 @@
   {
    "space": "BED3",
    "name": "غرفة نوم 3",
-   "dims": "2.12×5.65",
-   "area": 11.98,
+   "dims": "2.55×5.65",
+   "area": 14.41,
    "kind": "smoke",
    "n": 1,
    "why": "تباعد 9.0 م · نصف قطر 7.5 م"
@@ -173,8 +173,8 @@
   {
    "space": "BTH1",
    "name": "حمام 1",
-   "dims": "1.06×5.65",
-   "area": 5.99,
+   "dims": "1.25×5.65",
+   "area": 7.06,
    "kind": "—",
    "n": 0,
    "why": "مستثنى — BS 5839-1 §7.9(a) خطر منخفض"
@@ -182,8 +182,8 @@
   {
    "space": "BTH2",
    "name": "حمام 2",
-   "dims": "0.88×5.65",
-   "area": 4.97,
+   "dims": "1.25×5.65",
+   "area": 7.06,
    "kind": "—",
    "n": 0,
    "why": "مستثنى — BS 5839-1 §7.9(a) خطر منخفض"
@@ -191,8 +191,8 @@
   {
    "space": "COR",
    "name": "طرقة",
-   "dims": "2.12×5.65",
-   "area": 11.98,
+   "dims": "1.66×5.65",
+   "area": 9.38,
    "kind": "smoke",
    "n": 1,
    "why": "تباعد 9.0 م · نصف قطر 7.5 م"
@@ -250,25 +250,25 @@
   {
    "space": "MST",
    "radius": 7.5,
-   "worst": 3.25,
+   "worst": 3.11,
    "ok": true
   },
   {
    "space": "BED2",
    "radius": 7.5,
-   "worst": 3.09,
+   "worst": 3.11,
    "ok": true
   },
   {
    "space": "BED3",
    "radius": 7.5,
-   "worst": 3.02,
+   "worst": 3.11,
    "ok": true
   },
   {
    "space": "COR",
    "radius": 7.5,
-   "worst": 3.02,
+   "worst": 2.95,
    "ok": true
   }
  ],
@@ -324,7 +324,7 @@
   {
    "id": "SNDS5",
    "space": "MST",
-   "level_at_far": 84.3,
+   "level_at_far": 84.7,
    "need": 75.0,
    "ok": true
   },
@@ -338,14 +338,14 @@
   {
    "id": "SNDS7",
    "space": "BED3",
-   "level_at_far": 84.9,
+   "level_at_far": 84.7,
    "need": 75.0,
    "ok": true
   },
   {
    "id": "SNDS8",
    "space": "COR",
-   "level_at_far": 84.9,
+   "level_at_far": 85.0,
    "need": 65.0,
    "ok": true
   }
@@ -361,8 +361,8 @@
   "check": "Cmin/20 = 0.083 A < I2 = 0.375 A → D = 1.75"
  },
  "cable": {
-  "detection_loop_m": 74.1,
-  "sounders_m": 74.1,
+  "detection_loop_m": 75.1,
+  "sounders_m": 75.1,
   "mcp_m": 4.2,
   "spec_det": "2×1.5 مم² مقاوم للحريق (FP200 أو ما يعادله)",
   "spec_snd": "2×2.5 مم² مقاوم للحريق"
@@ -431,31 +431,31 @@
   {
    "space": "BED2",
    "name": "غرفة نوم 2",
-   "travel": 11.0,
+   "travel": 11.6,
    "ok": true
   },
   {
    "space": "BED3",
    "name": "غرفة نوم 3",
-   "travel": 8.8,
+   "travel": 9.2,
    "ok": true
   },
   {
    "space": "BTH1",
    "name": "حمام 1",
-   "travel": 7.1,
+   "travel": 7.2,
    "ok": true
   },
   {
    "space": "BTH2",
    "name": "حمام 2",
-   "travel": 6.5,
+   "travel": 6.4,
    "ok": true
   },
   {
    "space": "COR",
    "name": "طرقة",
-   "travel": 6.1,
+   "travel": 6.0,
    "ok": true
   }
  ],
@@ -466,7 +466,7 @@
    "url": "https://drive.google.com/file/d/1FsjJQC6eO-7uyH1v_o2VXQdCgjcdTp_r/view",
    "read_at": "2026-12-16T15:20:00+02:00",
    "status": "read_page_images",
-   "note_ar": "51 صفحة ممسوحة ضوئيًا (صفر نص مستخرج) — قرأت الصفحات 20 و21 و22 و27 و28 و33 و34 بالعين. كل رقم مأخوذ منها مكتوب برقم بنده."
+   "note_ar": "51 صفحة ممسوحة ضوئيًا (صفر نص مستخرج) — قرأت الصفحات 20 و21 و22 و27 و28 و30 و31 و34 و35 بالعين. كل رقم مأخوذ منها مكتوب برقم بنده."
   },
   {
    "id": "EG305-1-2-4",
@@ -562,13 +562,13 @@
   },
   {
    "id": "R10",
-   "text_ar": "صوت الإنذار 65 dB(A) على الأقل في كل مكان متاح و75 عند رأس السرير وبحد أقصى 120 — بند الصوت في الكود المصري مش مقروء",
-   "source": "BS5839-1 · 15.1.1",
-   "value": "65/75/120"
+   "text_ar": "صوت الإنذار: يزيد 15 ديسيبل عن ضوضاء المكان، ولا يقل عن 75 ديسيبل على بعد 3 م · وفي غرف النوم لا يقل عن 70 ديسيبل عند رأس النائم · وجهاز واحد على الأقل في كل منطقة إنذار · وارتفاع الجهاز لا يقل عن 2.30 م من الأرضية",
+   "source": "مصري 305/3 · 3-4-2-1 و3-4-2-2 و3-4-2-3 و3-4-2-4",
+   "value": "+15 dB · ≥75@3م · ≥70@رأس النائم · ≥2.30 م"
   },
   {
    "id": "R11",
-   "text_ar": "بطارية: 24 ساعة استعداد + 30 دقيقة إنذار · Cmin = 1.25×(T1·I1 + D·I2·T2) وD=1.75 لو Cmin/20 < I2",
+   "text_ar": "بطارية: 24 ساعة استعداد + 30 دقيقة إنذار · Cmin = 1.25×(T1·I1 + D·I2·T2) وD=1.75 لو Cmin/20 < I2 — بند البطارية في الكود المصري لسه مش مقروء",
    "source": "BS5839-1 · 24.3.5 + Annex E",
    "value": "24h + 30min"
   },

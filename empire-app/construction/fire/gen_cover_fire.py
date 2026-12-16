@@ -34,7 +34,7 @@ td.n{text-align:center}
 .ft{margin-top:8px;border-top:1px solid #151a17;padding-top:5px;font-size:8.8px;color:#5d6660}
 """
 h=f"""<!doctype html><html lang=ar dir=rtl><meta charset=utf-8><title>F-001</title><style>{CSS}
-@page{{margin:4mm 6mm}} body{{font-size:10.2px}} .ft{{margin-top:3px;padding-top:3px}} .panel{{padding:4px 6px}} table.d{{font-size:9.0px}} .note,.warn{{font-size:8.8px}} h2{{font-size:10.6px;margin:2px 0}}</style>
+@page{{margin:3mm 5mm}} body{{font-size:9.9px}} .ft{{margin-top:3px;padding-top:3px}} .panel{{padding:4px 6px}} table.d{{font-size:9.0px}} .note,.warn{{font-size:8.8px}} h2{{font-size:10.6px;margin:2px 0}}</style>
 <div class=hd><div><h1>برنامج المنشآت · قسم الحريق (F)</h1>
 <div class=sub>F-001 — غلاف الحزمة وأساس التصميم والمصادر · مشروع تدريبي «شقة 150.46 م²» — مش مشروع عميل</div>
 <div class=sub>كل رقم هنا طالع من <code>fire_engine.py</code> · البصمة <b>{fp}</b> · {D['computed_at'][:16].replace('T',' ')}</div></div>
@@ -74,9 +74,11 @@ h=f"""<!doctype html><html lang=ar dir=rtl><meta charset=utf-8><title>F-001</tit
 <tr><td class=n>4</td><td class=r>مسافة الوصول لنقطة النداء</td><td class=n>مش محسوبة (45 م من BS)</td><td class=n><b>{t['mcp_travel']} م · الحد 30 م</b></td><td class=r>بند 3-2-2-4 — والمحرك بقى بيحسب المسار بدل ما يستعير حد BS</td></tr>
 <tr><td class=n>5</td><td class=r>مصدر بند الصوت والتسمية</td><td class=n>BS §15.1.1 · «أقل مستوى» غامضة</td><td class=n><b>مصري 3-4-2 · أدنى قيمة 82.5 · متوسط 84.6 dB(A)</b></td><td class=r>البند المصري هو الحاكم، والحد بيتحقق نقطة بنقطة مش بالمتوسط — F-102</td></tr>
 <tr><td class=n>6</td><td class=r>حالة الكود المصري</td><td class=n>«مش مقروء» بالكامل</td><td class=n><b>الجزء الثالث مقروء بالصفحة</b></td><td class=r>10 بنود بأرقامها · الأجزاء 1 و2 و4 أغلفة بس</td></tr>
+<tr><td class=n>7</td><td class=r>هندسة الفراغات (Rev B)</td><td class=n>4 فراغات أقل من الحد الأدنى للبعد</td><td class=n><b>صفر مخالفة · 150.46 م² زي ما هي</b></td><td class=r>م94 لائحة قانون البناء 119/2008 — التفصيل على E-005 Rev B و I-101</td></tr>
 </table>
-<div class=note style="font-size:8.7px;padding:4px 7px"><b>اللي ما اتغيّرش:</b> 9 صفارات · بطارية {t['battery_Ah']} A·h · طفايتان · أقصى مسار {t['travel_max']} م · منطقة إنذار واحدة. البصمة {fp}.</div></div></div>
+<div class=note style="font-size:8.7px;padding:4px 7px"><b>Rev B غيّرت:</b> كابل الكشف 74.1 ← 75.1 م · المساحة لكل كاشف 13.09 ← 12.75 م². <b>واللي ما اتغيّرش:</b> 9 صفارات · بطارية {t['battery_Ah']} A·h · طفايتان · أقصى مسار {t['travel_max']} م · منطقة إنذار واحدة. البصمة {fp}.</div></div></div>
 <div class=warn><b>حدود الحزمة (مكتوبة على وشها):</b> إنارة الهروب (BS 5266) · الرشاشات · شبكة مكافحة المبنى · إنذار الغاز · حساب الإخلاء — <b>مش متعملة</b>. والصوت نموذج حسابي مش قياس ميداني. والمشروع تدريبي، مش مشروع عميل، ومش للتنفيذ.</div>
+
 <div class=ft>الحزمة دي بديل رسمي لتوزيع الكواشف اللي كان على E-005 في حزمة الكهرباء: العدد اتغيّر من 12 لـ9 لأن الحمّامين ودورة المياه اتشالوا بنص §7.9(a). السبب مكتوب على F-104 مش مخفي.</div>
 """
 open('out/F-001.html','w').write(h)
