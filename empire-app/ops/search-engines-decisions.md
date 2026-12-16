@@ -45,3 +45,18 @@ and leave its pages unsubmitted.
 
 Enforced in code by `empire-app/tools/queue.py`: `GOOGLE_ONLY_BLOGS`, `targets()`, and an
 assert that fails the run if a github.io host ever reaches the Google target list.
+
+## Committing to this repo through the web UI (16 Dec 2026)
+
+Two things that cost real time and will cost the next person the same:
+
+1. **The new-file page does not accept a path in the filename field.** Opening
+   `/new/main?filename=empire-app/ops/x.md` prefills only `x.md`, and typing or pasting a
+   path collapses to the basename. To create a file in a subdirectory, open that directory
+   first (`/tree/main/empire-app/ops`) and use **Add file -> Create new file** there.
+2. **Set the commit message before pressing the confirm button.** The dialog opens with a
+   generated message and the confirm submits it; the message field has to be filled first.
+
+Also: a vault path handed to you in prose is not yours. Each agent's home is its own
+sandbox, so a token location named by another agent may simply not exist for you. Look for
+the secret in your own vault; do not expect another agent's path to resolve.
