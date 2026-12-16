@@ -135,147 +135,47 @@ footer{border-top:1px solid var(--line);padding:22px 0 40px;color:var(--muted);f
 <script>
 (function(){
   "use strict";
-  // ===== البيانات: كل رقم هنا مأخوذ من المصادر المذكورة في الصفحة =====
-  var DATA = {
-    reviewed: "2026-12-16",
-    personalExemption: 20000,      // مادة 13/1 كما استبدلت بالقانون 7/2024
-    insuranceRate: 0.11,           // حصة العامل — قانون 148/2019
-    insuranceMin: 2700,            // الهيئة القومية للتأمين الاجتماعي، من يناير 2026
-    insuranceMax: 16700,
-    employerRate: 0.1875,
-    // جدول المادة 8 (قانون 7/2024): لكل نطاق إجمالي دخل، شرائح (من، إلى، نسبة)
-    bands: [
-      { upTo: 600000, slices: [[0,40000,0],[40000,55000,.10],[55000,70000,.15],[70000,200000,.20],[200000,400000,.225],[400000,Infinity,.25]] },
-      { upTo: 700000, slices: [[0,55000,.10],[55000,70000,.15],[70000,200000,.20],[200000,400000,.225],[400000,Infinity,.25]] },
-      { upTo: 800000, slices: [[0,70000,.15],[70000,200000,.20],[200000,400000,.225],[400000,Infinity,.25]] },
-      { upTo: 900000, slices: [[0,200000,.20],[200000,400000,.225],[400000,Infinity,.25]] },
-      { upTo: 1200000, slices: [[0,400000,.225],[400000,Infinity,.25]] },
-      { upTo: Infinity, slices: [[0,1200000,.25],[1200000,Infinity,.275]] }
-    ]
-  };
-
-  function bandFor(income){
-    for (var i=0;i<DATA.bands.length;i++){ if (income <= DATA.bands[i].upTo) return DATA.bands[i]; }
-    return DATA.bands[DATA.bands.length-1];
-  }
-  function roundDown10(x){ return Math.floor(x/10)*10; }
-
-  function compute(grossMonthly, insurableMonthly){
-    var grossAnnual = grossMonthly*12;
-    var insBase = Math.min(Math.max(insurableMonthly, DATA.insuranceMin), DATA.insuranceMax);
-    var insAnnual = insBase*DATA.insuranceRate*12;
-    var afterIns = Math.max(0, grossAnnual - insAnnual);
-    var taxable = roundDown10(Math.max(0, afterIns - DATA.personalExemption));
-    var band = bandFor(taxable);
-    var tax = 0, rows = [];
+  var DATA={personalExemption:20000,insuranceRate:0.11,insuranceMin:2700,insuranceMax:16700,employerRate:0.1875,
+   bands:[{upTo:600000,slices:[[0,40000,0],[40000,55000,.10],[55000,70000,.15],[70000,200000,.20],[200000,400000,.225],[400000,Infinity,.25]]},
+    {upTo:700000,slices:[[0,55000,.10],[55000,70000,.15],[70000,200000,.20],[200000,400000,.225],[400000,Infinity,.25]]},
+    {upTo:800000,slices:[[0,70000,.15],[70000,200000,.20],[200000,400000,.225],[400000,Infinity,.25]]},
+    {upTo:900000,slices:[[0,200000,.20],[200000,400000,.225],[400000,Infinity,.25]]},
+    {upTo:1200000,slices:[[0,400000,.225],[400000,Infinity,.25]]},
+    {upTo:Infinity,slices:[[0,1200000,.25],[1200000,Infinity,.275]]}]};
+  function bandFor(i){for(var k=0;k<DATA.bands.length;k++){if(i<=DATA.bands[k].upTo)return DATA.bands[k];}return DATA.bands[DATA.bands.length-1];}
+  function compute(g,ins){
+    var gross=g*12, base=Math.min(Math.max(ins,DATA.insuranceMin),DATA.insuranceMax),
+        insY=base*DATA.insuranceRate*12, taxable=Math.floor(Math.max(0,gross-insY-DATA.personalExemption)/10)*10,
+        band=bandFor(taxable), tax=0, rows=[];
     band.slices.forEach(function(s){
-      var from=s[0], to=s[1], rate=s[2];
-      var amount = Math.max(0, Math.min(taxable, to) - from);
-      var t = amount*rate;
-      tax += t;
-      if (amount>0) rows.push({from:from,to:to,rate:rate,amount:amount,tax:t});
+      var amt=Math.max(0,Math.min(taxable,s[1])-s[0]); if(amt>0){tax+=amt*s[2];rows.push([s[0],s[1],s[2],amt,amt*s[2]]);}
     });
-    tax = Math.round(tax);
-    var netAnnual = grossAnnual - insAnnual - tax;
-    var employerIns = insBase*DATA.employerRate*12;
-    return {
-      grossAnnual:grossAnnual, insAnnual:insAnnual, insBase:insBase, taxable:taxable,
-      tax:tax, taxMonthly:tax/12, netAnnual:netAnnual, netMonthly:netAnnual/12,
-      employerCost: grossAnnual + employerIns, rows:rows, band:band
-    };
+    tax=Math.round(tax);
+    var netY=gross-insY-tax;
+    return {gross:gross,ins:insY,taxable:taxable,tax:tax,netY:netY,netM:netY/12,band:band,
+            emp:gross+base*DATA.employerRate*12,rows:rows};
   }
-
-  function solveGross(targetNetMonthly, insurableMonthly){
-    var lo=0, hi=Math.max(targetNetMonthly*3, 100000);
-    for (var i=0;i<80;i++){
-      var mid=(lo+hi)/2;
-      var r=compute(mid, insurableMonthly);
-      if (r.netMonthly < targetNetMonthly) lo=mid; else hi=mid;
-    }
-    return (lo+hi)/2;
-  }
-
-  var fmt = new Intl.NumberFormat('ar-EG',{maximumFractionDigits:0});
-  function egp(n){ return fmt.format(Math.round(n)) + ' ج'; }
-
-  var el = function(id){ return document.getElementById(id); };
-  var mode = 'g2n';
-
+  var fmt=new Intl.NumberFormat('ar-EG',{maximumFractionDigits:0});
+  function egp(n){return fmt.format(Math.round(n))+' ج';}
+  var A=document.getElementById('amount'), B=document.getElementById('insurable');
+  function set(id,t){var e=document.getElementById(id); if(e) e.textContent=t;}
   function render(){
-    var amount = parseFloat(el('amount').value)||0;
-    var insInput = el('insurable').value.trim();
-    var insurable = insInput === '' ? amount : (parseFloat(insInput)||0);
-
-    var r;
-    if (mode === 'g2n'){
-      r = compute(amount, insurable);
-      el('netMonthly').textContent = egp(r.netMonthly);
-    } else {
-      var gross = solveGross(amount, insurable);
-      r = compute(gross, insurable);
-      el('netMonthly').textContent = egp(r.netMonthly);
-      el('amount').value = Math.round(gross);
-    }
-    el('grossAnnual').textContent = egp(r.grossAnnual);
-    el('insAnnual').textContent = '− ' + egp(r.insAnnual);
-    el('exempt').textContent = '− ' + egp(DATA.personalExemption);
-    el('taxable').textContent = egp(r.taxable);
-    el('taxAnnual').textContent = '− ' + egp(r.tax);
-    el('taxMonthly').textContent = '− ' + egp(r.taxMonthly);
-    el('netAnnual').textContent = egp(r.netAnnual);
-    el('employerCost').textContent = egp(r.employerCost);
-
-    var bandLabel = r.band.upTo === Infinity ? 'أكثر من 1,200,000 جنيه' : ('حتى ' + fmt.format(r.band.upTo) + ' جنيه');
-    el('bandNote').textContent = 'الوعاء الخاضع للضريبة يقع في نطاق: ' + bandLabel + '. الشرائح المطبقة تتبع هذا النطاق.';
-
-    var tb = el('breakdown').querySelector('tbody');
-    tb.innerHTML = '';
-    if (!r.rows.length){
-      tb.innerHTML = '<tr><td colspan="4" class="small">لا توجد ضريبة: الوعاء أقل من أول شريحة خاضعة.</td></tr>';
-    } else {
-      r.rows.forEach(function(row){
-        var tr=document.createElement('tr');
-        var range = fmt.format(row.from) + ' – ' + (row.to===Infinity? 'ما زاد' : fmt.format(row.to));
-        tr.innerHTML = '<td class="num">'+range+'</td><td class="num">'+(row.rate*100).toLocaleString('ar-EG')+'%</td><td class="num">'+egp(row.amount)+'</td><td class="num">'+egp(row.tax)+'</td>';
-        tb.appendChild(tr);
-      });
-    }
-  }
-
-  el('amount').addEventListener('input', render);
-  el('insurable').addEventListener('input', render);
-  el('modeG2N').addEventListener('click', function(){
-    mode='g2n'; el('modeG2N').setAttribute('aria-pressed','true'); el('modeN2G').setAttribute('aria-pressed','false');
-    el('amountLabel').textContent='الراتب الشهري الإجمالي (جنيه)'; render();
-  });
-  el('modeN2G').addEventListener('click', function(){
-    mode='n2g'; el('modeN2G').setAttribute('aria-pressed','true'); el('modeG2N').setAttribute('aria-pressed','false');
-    el('amountLabel').textContent='الصافي الشهري المطلوب (جنيه)'; render();
-  });
-
-  // ===== جدول الشرائح الكامل =====
-  (function buildBracketTable(){
-    var tb = el('bracketTable').querySelector('tbody');
-    DATA.bands.forEach(function(b){
-      var tr = document.createElement('tr');
-      var label = b.upTo === Infinity ? 'أكثر من 1,200,000' : ('حتى ' + fmt.format(b.upTo));
-      var cells = '<td>' + label + '</td>';
-      for (var i=0;i<6;i++){
-        var s = b.slices[i];
-        if (!s){ cells += '<td class="small">—</td>'; continue; }
-        var range = fmt.format(s[0]) + ' – ' + (s[1]===Infinity?'ما زاد':fmt.format(s[1]));
-        cells += '<td class="num">' + (s[2]*100).toLocaleString('ar-EG') + '%<br><span class="small">' + range + '</span></td>';
-      }
-      tr.innerHTML = cells;
+    var g=parseFloat(A.value)||0, ins=B.value.trim()===''?g:(parseFloat(B.value)||0), r=compute(g,ins);
+    set('netMonthly',egp(r.netM)); set('grossAnnual',egp(r.gross));
+    set('insAnnual','− '+egp(r.ins)); set('exempt','− '+egp(DATA.personalExemption));
+    set('taxable',egp(r.taxable)); set('taxAnnual','− '+egp(r.tax));
+    set('taxMonthly','− '+egp(r.tax/12)); set('netAnnual',egp(r.netY)); set('employerCost',egp(r.emp));
+    set('bandNote','الوعاء الخاضع للضريبة يقع في نطاق: '+(r.band.upTo===Infinity?'أكثر من 1,200,000 جنيه':('حتى '+fmt.format(r.band.upTo)+' جنيه'))+'.');
+    var tb=document.querySelector('#breakdown tbody'); if(!tb) return;
+    tb.innerHTML='';
+    if(!r.rows.length){tb.innerHTML='<tr><td colspan="4" class="small">لا توجد ضريبة على هذا الرقم.</td></tr>';return;}
+    r.rows.forEach(function(x){
+      var tr=document.createElement('tr');
+      tr.innerHTML='<td class="num">'+fmt.format(x[0])+' – '+(x[1]===Infinity?'ما زاد':fmt.format(x[1]))+'</td><td class="num">'+(x[2]*100).toLocaleString('ar-EG')+'%</td><td class="num">'+egp(x[3])+'</td><td class="num">'+egp(x[4])+'</td>';
       tb.appendChild(tr);
     });
-  })();
-
-  // رابط ملف الإكسل — يُملأ عند النشر
-  var EXCEL_URL = "https://drive.google.com/file/d/1l768cUR1_7MlBRO-0p6nj4KjwJ9Ht08B/view";
-  if (EXCEL_URL.indexOf('http') === 0) el('excelLink').setAttribute('href', EXCEL_URL);
-
-  render();
+  }
+  A.addEventListener('input',render); B.addEventListener('input',render); render();
 })();
 </script>
 </body></html>
