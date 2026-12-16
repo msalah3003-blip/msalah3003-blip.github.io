@@ -117,39 +117,141 @@ footer a{color:var(--ink)}
 <a class="ch" href="https://www.youtube.com/channel/UC9tRFSF5RYQRNxKRxhn0xTQ?sub_confirmation=1" target="_blank" rel="noopener"><span>مستقبل العالم</span><b>اشترك</b></a></div>
 </div></section>
 
-<section id="gift" style="padding-top:0"><div class="wrap">
-  <div class="gift">
-    <h3>الهدية: ١٦ نموذجًا كامل</h3>
-    <p>سيب إيميلك وبنبعتلك الملف كامل PDF.</p>
-    <form action="https://docs.google.com/forms/u/0/d/e/1FAIpQLScuRlRgd3J7nok-FKSZJAsQBssUAsf9k_1xCxFAI0icyPMvrQ/formResponse" method="post" target="sink">
-      <label for="em" style="position:absolute;right:-9999px">الإيميل</label>
-      <input id="em" name="entry.18587556" type="email" required placeholder="name@example.com" autocomplete="email">
-      <button type="submit">ابعتلي الهدية</button>
-    </form>
-    <p class="ok" id="ok">التحميل جاهز — اضغط الرابط: <a href="/namazij/assets/namazij-magnet.pdf" download>نزّل PDF</a></p>
-    <p class="ok" id="okhelp">لو الرابط مش بيفتح أو الملف مش نزل عندك، اضغط الرابط تاني أو جرّبه من متصفح تاني.</p>
-    <noscript><style>#ok,#okhelp{display:block !important}</style></noscript>
-    <p class="honest">بالأمانة: يوتيوب مش بيقولنا مين اشترك، فإحنا مش بنتحقق من الاشتراك. الفتح بيعتمد على الإيميل، والاشتراك خطوة بنطلبها منك مش شرط بنفحصه.</p>
-  </div>
-</div></section>
+<!-- ===== عالم واحد — فتح الباقة (نسخة واحدة في الصفحة) ===== -->
+<section class="ow-block ow-gate" dir="rtl" lang="ar">
+  <h2 class="ow-h">افتح الباقة كاملة</h2>
+  <p class="ow-p">زرار واحد. تمشي على القنوات واحدة ورا التانية، والباقة بتفتح في الآخر: الأدوات + أربع ملفات PDF.</p>
+  <ol class="ow-steps">
+    <li class="ow-step on">
+      <p class="ow-head"><span class="ow-n">1</span> اشترك في القنوات</p>
+      <p class="ow-count"><span id="ow-count">0</span> من <span id="ow-total">10</span></p>
+      <p class="ow-now" id="ow-now">التالي: <b>—</b></p>
+      <div class="ow-actions">
+        <button type="button" id="ow-start">افتح الباقة كاملة</button>
+        <button type="button" id="ow-next" hidden>التالي</button>
+        <button type="button" id="ow-stop" class="ghost" hidden>وقف</button>
+        <button type="button" id="ow-resume" class="ghost" hidden>استكمال من حيث وقفت</button>
+      </div>
+      <p class="ow-msg" id="ow-msg"></p>
+      <ul class="ow-chlist" id="ow-chlist"></ul>
+    </li>
+    <li class="ow-step locked" id="ow-step2">
+      <p class="ow-head"><span class="ow-n">2</span> الباقة اتفتحت</p>
+      <div id="ow-package" hidden>
+        <ul class="ow-gifts">
+          <li><a href="/adawatik/assets/adawatik-magnet.pdf" download>دليل الأدوات — 42 صفحة <span class="ow-dl">PDF</span></a></li>
+          <li><a href="/book/book-gift.pdf" download>الكتاب: سكان مصر بالأرقام — 404 صفحة <span class="ow-dl">PDF</span></a></li>
+          <li><a href="/namazij/assets/namazij-magnet.pdf" download>نماذج ووثائق — 23 صفحة <span class="ow-dl">PDF</span></a></li>
+          <li><a href="/ashum/assets/qabl-awal-sahm.pdf" download>قبل أول سهم — 57 صفحة <span class="ow-dl">PDF</span></a></li>
+        </ul>
+      </div>
+      <p class="ow-msg" id="ow-locked">بتفتح لوحدها لما تخلص القنوات.</p>
+    </li>
+  </ol>
+  <p class="ow-honest">بالأمانة: يوتيوب مش بيقولنا مين اشترك، فإحنا مش بنتحقق من الاشتراك. الفتح على أمانتك، وعشان كده مش بنطلب منك أي حاجة تانية — لا إيميل ولا تسجيل.</p>
+  <noscript><style>#ow-package,#ow-tool{display:block !important}#ow-locked{display:none !important}</style></noscript>
+</section>
+<style>
+.ow-block{max-width:900px;margin:24px auto;padding:0 16px;color:inherit}
+.ow-h{font-size:1.45rem;margin:0 0 6px}
+.ow-p{margin:0 0 14px}
+.ow-steps{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:12px}
+.ow-step{border:1px solid #e2e8ea;border-radius:12px;padding:14px;background:#fff}
+.ow-step.on{border-color:#0f766e;box-shadow:0 0 0 2px rgba(15,118,110,.08)}
+.ow-head{display:flex;align-items:center;gap:10px;font-weight:700;margin:0 0 8px}
+.ow-n{display:inline-flex;width:26px;height:26px;border-radius:50%;background:#0f766e;color:#fff;align-items:center;justify-content:center;font-size:.9rem}
+.ow-step.locked .ow-n{background:#c9d3d6}
+.ow-count{font-size:1.05rem;font-weight:700;color:#0f766e;margin:0 0 4px}
+.ow-now{margin:0 0 10px}
+.ow-actions{display:flex;gap:8px;flex-wrap:wrap}
+.ow-actions button{font-family:inherit;font-size:.95rem;font-weight:700;background:#0f766e;color:#fff;border:0;border-radius:9px;padding:10px 18px;cursor:pointer}
+.ow-actions button.ghost{background:#fff;color:#0f766e;border:1px solid #0f766e}
+.ow-msg{font-size:.86rem;color:#5b6472;margin:10px 0 0;min-height:1.4em}
+.ow-chlist{list-style:none;margin:12px 0 0;padding:0;display:grid;grid-template-columns:repeat(2,1fr);gap:6px}
+@media(min-width:700px){.ow-chlist{grid-template-columns:repeat(3,1fr)}}
+.ow-chlist li{display:flex;align-items:center;gap:6px;font-size:.9rem;color:#4b5563}
+.ow-chlist li.done{color:#0f766e;font-weight:700}
+.ow-chlist li.now{color:#12140f;font-weight:700}
+.ow-tick{width:16px;height:16px;border-radius:4px;border:1px solid #c9d3d6;display:inline-block;flex:0 0 auto}
+.ow-chlist li.done .ow-tick{background:#0f766e;border-color:#0f766e}
+.ow-gifts{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr;gap:8px}
+@media(min-width:700px){.ow-gifts{grid-template-columns:repeat(2,1fr)}}
+.ow-gifts a{display:flex;justify-content:space-between;gap:10px;background:#f2f5f4;border:1px solid #dbe4e8;border-radius:9px;padding:11px 13px;text-decoration:none;color:#0f2e2a;font-size:.95rem}
+.ow-gifts a:hover{border-color:#0f766e}
+.ow-dl{color:#0f766e;font-weight:700}
+.ow-honest{font-size:.86rem;color:#5b6472;background:#fbfaf4;border:1px dashed #d8d2bd;border-radius:9px;padding:10px;margin:14px 0 0}
+</style>
+<script>
+(function(){
+  var CH=[{n:"عالم القلوب الصغيرة",id:"UC2NlKF0lTfjAIiQt0AsDnPQ"},{n:"علوم بسيطة",id:"UCGavIILx-JwoBVChQlQ4MtA"},{n:"حكايات النجوم",id:"UCXpSGa-aMtJcBcqUthHWm2w"},{n:"عالم الحيوان بالعربي",id:"UCU4RDytMW1I-sW8hX7B9zNg"},{n:"هندسة وعمارة",id:"UCUljN7NrnkK9OjHUHhxjj5Q"},{n:"شروحات ببساطة",id:"UC-IX8wHjWiMW32Fi5Qklj7Q"},{n:"تاريخ وحضارات",id:"UCcz4HpFQbDJs8GY3yHzL-xw"},{n:"إنجليزي بالعربي",id:"UCR31my52W1u6EO8yaQu4o6g"},{n:"غموض وألغاز",id:"UCu8KZUiwuY6AJrmKolysF7w"},{n:"مستقبل العالم",id:"UC9tRFSF5RYQRNxKRxhn0xTQ"}];
+  var RUN_KEY='ow-run:adawatik', OPEN_KEY='ow-unlocked:adawatik';
+  var pending=null, stopped=false;
+  function el(id){return document.getElementById(id);}
+  function loadRun(){ try{return JSON.parse(localStorage.getItem(RUN_KEY)||'{}')||{};}catch(e){return {};} }
+  function saveRun(o){ try{localStorage.setItem(RUN_KEY, JSON.stringify(o));}catch(e){} }
+  var st=loadRun(); if(!st.done) st.done=[];
+  function nextIdx(){ for(var i=0;i<CH.length;i++){ if(st.done.indexOf(i)===-1) return i; } return -1; }
+  function unlock(persist){
+    var pk=el('ow-package'); if(pk) pk.hidden=false;
+    var lk=el('ow-locked'); if(lk) lk.hidden=true;
+    var s2=el('ow-step2'); if(s2){ s2.classList.remove('locked'); s2.classList.add('on'); }
+    var tool=document.getElementById('ow-tool'); if(tool) tool.hidden=false;
+    if(persist){ try{localStorage.setItem(OPEN_KEY,'1');}catch(e){} }
+  }
+  function render(){
+    var list=el('ow-chlist'); if(!list) return;
+    var nx=nextIdx(); list.innerHTML='';
+    CH.forEach(function(c,idx){
+      var li=document.createElement('li');
+      var done=st.done.indexOf(idx)>-1;
+      if(done) li.className='done'; else if(idx===nx) li.className='now';
+      var t=document.createElement('span'); t.className='ow-tick';
+      var nm=document.createElement('span'); nm.textContent=c.n;
+      li.appendChild(t); li.appendChild(nm); list.appendChild(li);
+    });
+    el('ow-count').textContent=st.done.length;
+    el('ow-total').textContent=CH.length;
+    el('ow-now').innerHTML = nx===-1 ? '<b>خلصت القنوات العشرة.</b>' : 'التالي: <b>'+CH[nx].n+'</b>';
+    var all=st.done.length===CH.length;
+    el('ow-start').hidden = all || st.done.length>0 || stopped;
+    el('ow-next').hidden  = all || st.done.length===0 || stopped;
+    el('ow-stop').hidden  = all || st.done.length===0 || stopped;
+    el('ow-resume').hidden= !(stopped && !all);
+    if(all) unlock(true);
+  }
+  function openChannel(idx){
+    if(idx<0) return;
+    var url='https://www.youtube.com/channel/'+CH[idx].id+'?sub_confirmation=1';
+    var w=null; try{ w=window.open(url,'ow-sub'); }catch(e){ w=null; }
+    if(!w){
+      el('ow-msg').textContent='المتصفح قفل النافذة الجديدة، فبنفتح القناة في نفس التاب. ارجع للصفحة بعد ما تشترك وهنكمّل.';
+      pending=idx; st.pending=idx; saveRun(st); window.location.href=url; return;
+    }
+    pending=idx; st.pending=idx; saveRun(st);
+    el('ow-msg').textContent='اشترك في القناة اللي فتحت في التاب التاني، وبعد ما ترجع هنا العداد هيزيد لوحده.';
+  }
+  function markReturn(){
+    if(pending===null) return;
+    var idx=pending; pending=null;
+    if(st.done.indexOf(idx)===-1) st.done.push(idx);
+    st.pending=null; saveRun(st); stopped=false; render();
+  }
+  window.addEventListener('focus',markReturn);
+  document.addEventListener('visibilitychange',function(){ if(!document.hidden) markReturn(); });
+  if(st.pending!==undefined && st.pending!==null){ pending=st.pending; }
+  var bs=el('ow-start'), bn=el('ow-next'), bst=el('ow-stop'), br=el('ow-resume');
+  if(bs) bs.addEventListener('click',function(){ stopped=false; openChannel(nextIdx()); });
+  if(bn) bn.addEventListener('click',function(){ stopped=false; openChannel(nextIdx()); });
+  if(bst) bst.addEventListener('click',function(){ stopped=true; pending=null; st.pending=null; saveRun(st); render(); });
+  if(br) br.addEventListener('click',function(){ stopped=false; render(); openChannel(nextIdx()); });
+  var open=false; try{ open=localStorage.getItem(OPEN_KEY)==='1'; }catch(e){}
+  if(open) unlock(false);
+  render();
+})();
+</script>
+<!-- ===== نهاية فتح الباقة ===== -->
+
 
 <footer><div class="wrap">بإرسال إيميلك بنحفظه في قايمة عندنا لإرسال الجديد، وتقدر تطلب الحذف في أي وقت. <a href="/privacy.html">سياسة الخصوصية</a></footer>
 </div>
-<iframe name="sink" style="display:none" title="sink"></iframe>
-<script>
-(function(){
-  function init(){
-    var f=document.querySelector('.gift form'); if(!f) return;
-    f.addEventListener('submit',function(e){
-      var em=document.getElementById('em').value.trim();
-      if(!em||em.indexOf('@')<1){e.preventDefault();return;}
-      var ok=document.getElementById('ok'), help=document.getElementById('okhelp');
-      if(ok){ok.style.display='block';}
-      if(help){help.style.display='block';}
-      var b=f.querySelector('button'); if(b){b.textContent='التحميل جاهز تحت';}
-      if(ok&&ok.scrollIntoView){ok.scrollIntoView({block:'nearest'});}
-    });
-  }
-  if(document.readyState==='loading'){document.addEventListener('DOMContentLoaded',init);}else{init();}
-})();
-</script></body></html>
+</body></html>
