@@ -165,7 +165,18 @@ def card(p, new=False):
         cat, cat, e(p["maker"]), e(hay), p["slug"], picture(p), badge, bdi(p["maker"]), e(pcat(p)["name"]), p["slug"], bdi(p["name"]), bdi(spec), bdi(spec2), status(p))
 
 DISC = '<p class="disc wrap">%s <a href="disclosure.html">%s</a></p>' % (e(S["disc_line"]), e(S["disclosure"]))
-def bycat(k): return [p for p in products if p["category"] == k]
+def bycat(k):
+    ps = [p for p in products if p["category"] == k]
+    # خلط الصانعين: كل صانع ياخد دوره، عشان أول صف ما يبقاش نفس الماركة
+    buckets = {}
+    for p in ps: buckets.setdefault(p["maker"], []).append(p)
+    order = list(buckets.values()); out = []
+    i = 0
+    while any(order):
+        for b in order:
+            if b: out.append(b.pop(0))
+        i += 1
+    return out
 live_cats = [k for k in CATS if bycat(k)]
 makers = sorted({p["maker"] for p in products})
 
