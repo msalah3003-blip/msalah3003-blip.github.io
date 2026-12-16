@@ -54,7 +54,7 @@ def picture(p, big=False):
     if m:
         fn = os.path.basename(m["file"])
         return '<img class="pic" src="img/%s" alt="%s" width="720" height="540" loading="lazy" decoding="async">' % (e(fn), e(p["name"]))
-    return '<div class="pic tile" role="img" aria-label="%s"></div>' % e(S["art"])
+    return '<div class="pic tile" role="img" aria-label="%s"><span>%s</span></div>' % (e(S["art"]), e(S["no_photo_tile"]))
 def credit_line(p):
     m = imgfile(p)
     if not m: return '<p class="credit">%s</p>' % e(S["art"])
