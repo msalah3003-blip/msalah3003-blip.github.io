@@ -118,7 +118,7 @@ footer a{color:var(--ink)}
 </div></section>
 
 <!-- ===== عالم واحد — فتح الباقة (نسخة واحدة في الصفحة) ===== -->
-<section class="ow-block ow-gate" dir="rtl" lang="ar" data-required="UC-IX8wHjWiMW32Fi5Qklj7Q,UCUljN7NrnkK9OjHUHhxjj5Q,UCR31my52W1u6EO8yaQu4o6g">
+<section class="ow-block ow-gate" dir="rtl" lang="ar" data-pool="UC-IX8wHjWiMW32Fi5Qklj7Q,UCUljN7NrnkK9OjHUHhxjj5Q,UCR31my52W1u6EO8yaQu4o6g,UC9tRFSF5RYQRNxKRxhn0xTQ">
   <h2 class="ow-h">ساعدنا نوصل لغيرك</h2>
   <p class="ow-p">القنوات بتوصل لعدد محدود من الناس، واشتراكك هو اللي بيخلي الفيديو الجاي يوصل لواحد لسه ما شافهوش. كل قناة بتشترك فيها بتوسّع وصول الحلقة الجاية — وبدل ما تلف على عشر صفحات، المشوار هنا ورا بعضه.</p>
   <ol class="ow-steps">
@@ -197,13 +197,31 @@ footer a{color:var(--ink)}
   function saveRun(o){ try{localStorage.setItem(RUN_KEY, JSON.stringify(o));}catch(e){} }
   var st=loadRun(); if(!st.done) st.done=[];
   // الثلاثة المطلوبة لكل موقع بتيجي من data-required على القسم — قناة جديدة بتدخل البركة لوحدها
+  // البركة بتيجي من data-pool (اختيار الموقع بالموضوع)، والدوران بيختار تلاتة منها
+  // بالأقل ظهورًا مؤخرًا في المتصفح ده. التلاتة ثابتة طول الزيارة (sessionStorage).
   var _sec=document.querySelector('.ow-gate');
-  var _req=((_sec&&_sec.getAttribute('data-required'))||'').split(',').map(function(s){return s.trim();}).filter(Boolean);
-  var RUN=[];
-  for(var _i=0;_i<CH.length;_i++){ if(_req.length===0||_req.indexOf(CH[_i].id)>-1) RUN.push(CH[_i]); }
-  if(_req.length===0){ RUN=RUN.slice(0,3); }
+  var _pool=((_sec&&_sec.getAttribute('data-pool'))||'').split(',').map(function(s){return s.trim();}).filter(Boolean);
+  var POOL=[];
+  for(var _i=0;_i<CH.length;_i++){ if(_pool.length===0||_pool.indexOf(CH[_i].id)>-1) POOL.push(CH[_i]); }
+  if(!POOL.length){ POOL=CH.slice(); }
+  var ROT_KEY='ow-rot:adawatik', TRIPLE_KEY='ow-triple:adawatik';
+  var OPENED=false; try{ OPENED=localStorage.getItem(OPEN_KEY)==='1'; }catch(e){}
+  function pickTriple(){
+    if(OPENED) return POOL.slice(0,3);           // المفتوح مش بيتسأل تاني، ومش بياخد دوره في الدوران
+    try{ var t=JSON.parse(sessionStorage.getItem(TRIPLE_KEY)||'null');
+         if(t && t.ids && t.ids.length===3){ return POOL.filter(function(c){return t.ids.indexOf(c.id)>-1;}); } }catch(e){}
+    var rot={}; try{ rot=JSON.parse(localStorage.getItem(ROT_KEY)||'{}')||{}; }catch(e){}
+    var ordered=POOL.slice().sort(function(a,b){ return (rot[a.id]||0)-(rot[b.id]||0); });
+    var three=ordered.slice(0,3);
+    var now=Date.now();
+    three.forEach(function(c){ rot[c.id]=now; });
+    try{ localStorage.setItem(ROT_KEY, JSON.stringify(rot)); }catch(e){}
+    try{ sessionStorage.setItem(TRIPLE_KEY, JSON.stringify({ids:three.map(function(c){return c.id;}),at:now})); }catch(e){}
+    return three;
+  }
+  var RUN=pickTriple();
   var RUN_IDS=RUN.map(function(c){return c.id;});
-  function nextIdx(){ for(var i=0;i<RUN.length;i++){ if(st.done.indexOf(i)===-1) return i; } return -1; }
+  function nextIdx(){ for(var i=0;i<RUN.length;i++){ if(st.done.indexOf(RUN[i].id)===-1) return i; } return -1; }
   function unlock(persist){
     var pk=el('ow-package'); if(pk) pk.hidden=false;
     var lk=el('ow-locked'); if(lk) lk.hidden=true;
@@ -216,23 +234,24 @@ footer a{color:var(--ink)}
     var nx=nextIdx(); list.innerHTML='';
     RUN.forEach(function(c,idx){
       var li=document.createElement('li');
-      var done=st.done.indexOf(idx)>-1;
+      var done=st.done.indexOf(c.id)>-1;
       if(done) li.className='done'; else if(idx===nx) li.className='now';
       var t=document.createElement('span'); t.className='ow-tick';
       var nm=document.createElement('span'); nm.textContent=c.n;
       li.appendChild(t); li.appendChild(nm); list.appendChild(li);
     });
-    el('ow-count').textContent=st.done.length;
+    var _d=0; for(var _k=0;_k<RUN.length;_k++){ if(st.done.indexOf(RUN[_k].id)>-1) _d++; } el('ow-count').textContent=_d;
     el('ow-total').textContent=RUN.length;
     el('ow-now').innerHTML = nx===-1 ? '<b>خلصت القنوات التلاتة — الباقة فتحت.</b>' : 'التالي: <b>'+RUN[nx].n+'</b>';
     var rest=CH.filter(function(c){return RUN_IDS.indexOf(c.id)<0;});
     var more=el('ow-more'), mh=el('ow-more-h');
     if(more&&mh&&rest.length){ more.innerHTML=''; rest.forEach(function(c){ var a=document.createElement('a'); a.href='https://www.youtube.com/channel/'+c.id+'?sub_confirmation=1'; a.target='_blank'; a.rel='noopener'; a.textContent=c.n; more.appendChild(a); }); more.hidden=false; mh.hidden=false; }
-    var all=st.done.length===RUN.length;
+    var all=_d===RUN.length;
     el('ow-start').hidden = all || st.done.length>0 || stopped;
     el('ow-next').hidden  = all || st.done.length===0 || stopped;
     el('ow-stop').hidden  = all || st.done.length===0 || stopped;
     el('ow-resume').hidden= !(stopped && !all);
+    if(OPENED){ el('ow-start').hidden=true; el('ow-next').hidden=true; el('ow-stop').hidden=true; el('ow-resume').hidden=true; el('ow-now').innerHTML='<b>الباقة مفتوحة عندك بالفعل.</b> مش بنطلب منك تاني — القنوات تحت لو حبيت تدعم أكتر.'; }
     if(all) unlock(true);
   }
   function openChannel(idx){
@@ -249,7 +268,7 @@ footer a{color:var(--ink)}
   function markReturn(){
     if(pending===null) return;
     var idx=pending; pending=null;
-    if(st.done.indexOf(idx)===-1) st.done.push(idx);
+    if(st.done.indexOf(RUN[idx].id)===-1) st.done.push(RUN[idx].id);
     st.pending=null; saveRun(st); stopped=false; render();
   }
   window.addEventListener('focus',markReturn);
@@ -266,6 +285,7 @@ footer a{color:var(--ink)}
 })();
 </script>
 <!-- ===== نهاية فتح الباقة ===== -->
+
 
 
 
