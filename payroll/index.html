@@ -1,0 +1,370 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ضريبة المرتبات في مصر 2026: حاسبة صافي الراتب وشرائح كسب العمل</title>
+<meta name="description" content="احسب صافي راتبك في مصر 2026 من الإجمالي أو العكس: شرائح ضريبة كسب العمل، الإعفاء الشخصي 20 ألف، التأمينات 11%، والتسوية السنوية، بكل رقم مربوط بمصدره الرسمي.">
+<link rel="canonical" href="https://msalah3003-blip.github.io/payroll/">
+<style>
+:root{
+  --bg:#f7f7f5; --card:#ffffff; --ink:#15181c; --muted:#5b6470; --line:#e3e5e8;
+  --accent:#0f6b52; --accent-soft:#e8f3ef; --warn:#8a4b00; --warn-soft:#fdf3e3;
+  --radius:14px; --mono:ui-monospace,SFMono-Regular,Menlo,monospace;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);
+  font-family:"Segoe UI","Noto Kufi Arabic",Tahoma,system-ui,-apple-system,sans-serif;
+  line-height:1.75;font-size:17px;-webkit-text-size-adjust:100%}
+.wrap{max-width:880px;margin:0 auto;padding:0 18px}
+header.site{border-bottom:1px solid var(--line);background:#fff;position:sticky;top:0;z-index:20}
+header.site .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-top:10px;padding-bottom:10px}
+.brand{font-weight:800;font-size:19px;letter-spacing:-.2px;text-decoration:none;color:var(--ink)}
+.brand span{color:var(--accent)}
+nav.top{display:flex;gap:14px;flex-wrap:wrap;font-size:14px}
+nav.top a{color:var(--muted);text-decoration:none}
+nav.top a:hover{color:var(--accent)}
+main{padding:26px 0 60px}
+h1{font-size:30px;line-height:1.35;margin:0 0 10px;letter-spacing:-.4px}
+h2{font-size:23px;margin:44px 0 12px;letter-spacing:-.2px}
+h3{font-size:18px;margin:26px 0 8px}
+p{margin:0 0 14px;color:#22262b}
+.lead{font-size:18px;color:var(--muted);margin-bottom:22px}
+a{color:var(--accent)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:20px}
+.calc{margin-top:8px}
+.seg{display:flex;gap:6px;background:#eef0f2;padding:4px;border-radius:11px;margin-bottom:18px;flex-wrap:wrap}
+.seg button{flex:1 1 140px;border:0;background:transparent;padding:10px 12px;border-radius:8px;font:inherit;font-size:15px;cursor:pointer;color:var(--muted)}
+.seg button[aria-pressed="true"]{background:#fff;color:var(--ink);font-weight:700;box-shadow:0 1px 2px rgba(0,0,0,.08)}
+label{display:block;font-size:14px;color:var(--muted);margin-bottom:6px;font-weight:600}
+.field{margin-bottom:14px}
+input[type=number],input[type=text]{width:100%;padding:13px 14px;border:1px solid #cfd4d9;border-radius:10px;font:inherit;font-size:18px;background:#fff;color:var(--ink)}
+input:focus{outline:2px solid var(--accent);outline-offset:1px;border-color:var(--accent)}
+.hint{font-size:13px;color:var(--muted);margin-top:5px;line-height:1.6}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media(max-width:560px){.grid2{grid-template-columns:1fr}}
+.out{margin-top:18px;border-top:1px solid var(--line);padding-top:18px}
+.big{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;margin-bottom:6px}
+.big .v{font-size:38px;font-weight:800;letter-spacing:-1px;font-variant-numeric:tabular-nums}
+.big .u{color:var(--muted);font-size:16px}
+.rows{display:grid;grid-template-columns:1fr auto;gap:6px 12px;font-size:15px;margin-top:14px}
+.rows .k{color:var(--muted)}
+.rows .v{font-variant-numeric:tabular-nums;font-weight:600;text-align:left}
+.neg{color:#a12b2b}
+table{width:100%;border-collapse:collapse;font-size:15px;margin:12px 0;background:#fff}
+th,td{padding:9px 10px;border-bottom:1px solid var(--line);text-align:right;vertical-align:top}
+th{background:#f1f3f4;font-size:13px;color:#3a4148;font-weight:700}
+td.num{font-variant-numeric:tabular-nums;white-space:nowrap}
+.tablewrap{overflow-x:auto;border:1px solid var(--line);border-radius:12px}
+.note{background:var(--warn-soft);border:1px solid #f0d9b5;color:#4a3200;border-radius:12px;padding:14px 16px;font-size:15px}
+.tip{background:var(--accent-soft);border:1px solid #cfe6de;border-radius:12px;padding:14px 16px;font-size:15px}
+.src{font-size:12.5px;color:var(--muted);margin-top:6px}
+.src a{color:var(--muted);text-decoration:underline;text-underline-offset:2px}
+ul,ol{padding-right:22px;margin:0 0 14px}
+li{margin-bottom:8px}
+.dl{display:grid;grid-template-columns:1fr;gap:10px;margin-top:10px}
+.dl a{display:flex;justify-content:space-between;gap:12px;align-items:center;padding:14px 16px;border:1px solid var(--line);border-radius:12px;text-decoration:none;background:#fff;color:var(--ink)}
+.dl a:hover{border-color:var(--accent)}
+.dl .t{font-weight:700}
+.dl .s{font-size:13px;color:var(--muted);font-weight:400}
+footer{border-top:1px solid var(--line);padding:22px 0 40px;color:var(--muted);font-size:14px;background:#fff}
+.breakdown td:last-child,.breakdown th:last-child{text-align:left}
+.small{font-size:14px;color:var(--muted)}
+.badge{display:inline-block;font-size:12px;background:#eef0f2;color:#3a4148;border-radius:999px;padding:2px 9px;margin-inline-start:6px;vertical-align:2px}
+</style>
+</head>
+<body>
+<header class="site"><div class="wrap">
+  <a class="brand" href="#top">ضريبة <span>المرتبات</span> · مصر 2026</a>
+  <nav class="top">
+    <a href="#calc">الحاسبة</a>
+    <a href="#brackets">الشرائح</a>
+    <a href="#deductions">الإعفاءات</a>
+    <a href="#annual">التسوية</a>
+    <a href="#filing">الإقرار</a>
+    <a href="#downloads">تنزيلات</a>
+    <a href="#sources">المصادر</a>
+  </nav>
+</div></header>
+
+<main id="top"><div class="wrap">
+
+  <h1>اعرف صافي مرتبك وضريبة كسب العمل في 2026</h1>
+  <p class="lead">احسب من الإجمالي إلى الصافي، أو من الصافي إلى الإجمالي. كل رقم هنا مأخوذ من قانون الضريبة على الدخل وتعديلاته ومن إعلان الهيئة القومية للتأمين الاجتماعي، ومكتوب بجانبه مصدره.</p>
+
+  <section class="card calc" id="calc">
+    <div class="seg" role="group" aria-label="اتجاه الحساب">
+      <button id="modeG2N" aria-pressed="true" type="button">من الإجمالي للصافي</button>
+      <button id="modeN2G" aria-pressed="false" type="button">من الصافي للإجمالي</button>
+    </div>
+
+    <div class="grid2">
+      <div class="field">
+        <label for="amount" id="amountLabel">الراتب الشهري الإجمالي (جنيه)</label>
+        <input id="amount" type="number" inputmode="decimal" min="0" step="100" value="15000">
+      </div>
+      <div class="field">
+        <label for="insurable">الأجر التأميني الشهري (جنيه)</label>
+        <input id="insurable" type="number" inputmode="decimal" min="0" step="100" placeholder="اتركه فارغًا ليساوي الإجمالي">
+        <div class="hint">التأمينات تُحسب على الأجر التأميني، وبين 2,700 و16,700 جنيه من يناير 2026.</div>
+      </div>
+    </div>
+
+    <div class="out">
+      <div class="big"><span class="v" id="netMonthly">—</span><span class="u">صافي الراتب الشهري</span></div>
+      <div class="rows">
+        <div class="k">الإجمالي السنوي</div><div class="v" id="grossAnnual">—</div>
+        <div class="k">تأمينات العامل (11%)</div><div class="v neg" id="insAnnual">—</div>
+        <div class="k">الإعفاء الشخصي</div><div class="v neg" id="exempt">—</div>
+        <div class="k">الوعاء الخاضع للضريبة</div><div class="v" id="taxable">—</div>
+        <div class="k">ضريبة كسب العمل السنوية</div><div class="v neg" id="taxAnnual">—</div>
+        <div class="k">الضريبة الشهرية</div><div class="v neg" id="taxMonthly">—</div>
+        <div class="k">صافي الراتب السنوي</div><div class="v" id="netAnnual">—</div>
+        <div class="k">إجمالي ما يتحمله صاحب العمل (تقريبي)</div><div class="v" id="employerCost">—</div>
+      </div>
+      <div class="hint" id="bandNote"></div>
+      <div class="src">الطريقة: تأمينات العامل ثم الإعفاء الشخصي ثم تقريب الوعاء لأقرب عشرة جنيهات أقل ثم تطبيق جدول المادة 8. <a href="#sources">المصادر</a></div>
+    </div>
+
+    <h3 style="margin-top:26px">تفصيل الشرائح</h3>
+    <div class="tablewrap"><table class="breakdown" id="breakdown">
+      <thead><tr><th>الشريحة</th><th>النسبة</th><th>المبلغ الخاضع</th><th>الضريبة</th></tr></thead>
+      <tbody></tbody>
+    </table></div>
+    <div class="hint">الحساب الرسمي شهري وتراكمي داخل منظومة مصلحة الضرائب، ثم تُسوّى سنويًا. الرقم هنا تقدير سنوي مبني على راتب ثابت، ويقرب النتيجة النهائية.</div>
+  </section>
+
+  <section id="brackets">
+    <h2>شرائح ضريبة كسب العمل 2026</h2>
+    <p>الجدول واحد لكنه يتغير حسب <strong>إجمالي دخلك السنوي</strong>. القاعدة المهمة: من يتجاوز دخله حدًا معينًا «تسقط» عنه الشرائح الأدنى على دخله كله، لا على الزيادة فقط. لذلك قد ترتفع ضريبتك بأكثر من قيمة العلاوة.</p>
+    <div class="tablewrap"><table id="bracketTable">
+      <thead><tr><th>إجمالي الدخل السنوي</th><th>الشريحة الأولى</th><th>الثانية</th><th>الثالثة</th><th>الرابعة</th><th>الخامسة</th><th>السادسة</th></tr></thead>
+      <tbody></tbody>
+    </table></div>
+    <div class="src">الجدول من المادة 8 من قانون الضريبة على الدخل 91 لسنة 2005 كما استُبدلت بالقانون 7 لسنة 2024. <a href="https://www.eta.gov.eg/sites/default/files/2024-03/law_no.7-2024.pdf" target="_blank" rel="noopener">نص القانون (PDF) على موقع مصلحة الضرائب</a></div>
+    <div class="tip" style="margin-top:14px"><strong>مثال يوضح «سقوط الشرائح»:</strong> دخول سنوي 590 ألفًا يبدأ من شريحة 0% على أول 40 ألفًا، أما 610 آلاف فيبدأ من 10% على أول 55 ألفًا. نفس الزيادة الصغيرة تغيّر تكلفة كل الجنيهات الأولى، لا الزيادة وحدها.</div>
+  </section>
+
+  <section id="deductions">
+    <h2>ما يُخصم قبل الضريبة</h2>
+    <ul>
+      <li><strong>الإعفاء الشخصي: 20,000 جنيه سنويًا.</strong> <span class="badge">مادة 13 / 1</span></li>
+      <li><strong>حصة العامل في التأمينات الاجتماعية: 11%</strong> من أجر الاشتراك، والأجر التأميني بين 2,700 و16,700 جنيه شهريًا من يناير 2026.</li>
+      <li><strong>صناديق التأمين الخاصة وأقساط التأمين</strong> لمصلحة العامل أو زوجه أو أولاده القصر، بحد أقصى 15% من صافي الدخل أو 10,000 جنيه، أيهما أقل.</li>
+    </ul>
+    <div class="src">الإعفاء والخصومات: <a href="https://portal.eta.gov.eg/ar/node/1382" target="_blank" rel="noopener">صفحة مصلحة الضرائب عن احتساب ضريبة المرتبات</a> ونص المادة 13. حدود الأجر التأميني: <a href="https://www.nosi.gov.eg/ar/News/Pages/2025-11-30.aspx" target="_blank" rel="noopener">إعلان الهيئة القومية للتأمين الاجتماعي، 30 نوفمبر 2025</a>. نسب الاشتراك: قانون التأمينات الاجتماعية والمعاشات 148 لسنة 2019.</div>
+    <div class="note" style="margin-top:14px">التأمينات في مصر تُحسب على <strong>الأجر التأميني</strong> وليس بالضرورة على كل ما تقبضه. لو عندك بدلات غير خاضعة للتأمين، اكتب الأجر التأميني في الخانة الثانية، وسيتغير الرقم.</div>
+  </section>
+
+  <section id="annual">
+    <h2>التسوية السنوية: كيف تُحسب فعلًا داخل المنظومة</h2>
+    <p>المصلحة لا تحسب كل شهر منفصلًا. المنظومة تجمع صافي دخل الفترة مع صافي دخل الفترات السابقة، ترد المجموع إلى وعاء سنوي، تحسب الضريبة السنوية، ثم تردها إلى الفترة، وتخصم ما سبق توريده. عمليًا: مع كل صرفية تُعاد الحسبة، ولهذا تتغير ضريبة الشهر عند صرف مكافأة أو عند تغيّر الراتب.</p>
+    <ol>
+      <li>تجميع صافي الدخل التراكمي منذ بداية السنة.</li>
+      <li>ردّه إلى وعاء سنوي: صافي الدخل التراكمي × 36 ÷ عدد أيام العمل في الفترة.</li>
+      <li>تطبيق أسعار المادة 8 على الوعاء السنوي.</li>
+      <li>رد الضريبة السنوية إلى الفترة: الضريبة السنوية × عدد أيام العمل ÷ 36.</li>
+      <li>خصم الضريبة المستحقة عن الفترات السابقة، والباقي هو ضريبة الفترة.</li>
+    </ol>
+    <div class="src">الخطوات كما وردت في <a href="https://www.eta.gov.eg/sites/default/files/2026-05/faqs-payroll-system-v4.pdf" target="_blank" rel="noopener">دليل الأسئلة الشائعة لمنظومة توحيد معايير احتساب ضريبة الأجور والمرتبات، الإصدار الرابع، مارس 2026</a>.</div>
+    <p style="margin-top:12px">في نهاية السنة تُقدَّم <strong>التسوية الضريبية السنوية (نموذج 9)</strong>، ويُرد الفرق أو يُستكمل.</p>
+  </section>
+
+  <section id="filing">
+    <h2>الإقرار والتوريد</h2>
+    <ul>
+      <li><strong>الموعد:</strong> توريد الضريبة المستقطعة خلال <strong>15 يومًا</strong> من الشهر التالي لشهر الاستقطاع، وفق المادة 14 من القانون 91 لسنة 2005.</li>
+      <li><strong>النماذج:</strong> نموذج الاحتساب الشهري (2 مرتبات)، ونموذج 4 مرتبات ربع سنوي، ونموذج 9 للتسوية السنوية.</li>
+      <li><strong>التكامل:</strong> تقديم النماذج يتم إلكترونيًا، والمنظومة تتكامل مع منظومة التحصيل (CORE) في تقديم نماذج السداد.</li>
+    </ul>
+    <div class="src">من <a href="https://www.eta.gov.eg/sites/default/files/2026-05/faqs-payroll-system-v4.pdf" target="_blank" rel="noopener">دليل المصلحة، الإصدار الرابع (مارس 2026)</a>، مع الإشارة إلى المادة 14 من القانون 91 لسنة 2005.</div>
+  </section>
+
+  <section id="changes">
+    <h2>ما الجديد في 2026</h2>
+    <p><strong>لا تغيير في شرائح المادة 8.</strong> الجدول الساري هو الصادر بالقانون 7 لسنة 2024. لكن صدر <strong>القانون 151 لسنة 2026</strong> (الجريدة الرسمية 28 يوليو 2026) وعدّل مواد أخرى، وأهمها لصاحب العمل: إضافة البند 7 إلى المادة 13، ويجعل <strong>المساهمة التكافلية</strong> المنصوص عليها في قانون التأمين الصحي الشامل (2.5 في الألف من إجمالي إيرادات المنشأة) <strong>قابلة للخصم</strong> من الوعاء الخاضع للضريبة. قبل التعديل كانت المساهمة غير قابلة للخصم صراحة.</p>
+    <p class="small">هذه المساهمة على المنشأة لا على العامل، فلا تدخل في حساب صافي راتبك. لكن إن كنت محاسبًا أو صاحب عمل، فهي تُخصم الآن من الوعاء.</p>
+    <div class="src">القانون: <a href="https://eta.gov.eg/sites/default/files/2026-08/law.no_.151.of_.2026.pdf" target="_blank" rel="noopener">نص القانون 151 لسنة 2026 (PDF)</a>، وتصحيح لاحق في <a href="https://eta.gov.eg/sites/default/files/2026-08/law.no_.149.150.151.of_.2026.retractation.pdf" target="_blank" rel="noopener">استدراك رسمي (أغسطس 2026)</a> لا يمس أرقام الشرائح. تفاصيل المساهمة: <a href="https://uhia.gov.eg/%D8%A7%D9%84%D9%85%D8%B3%D8%A7%D9%87%D9%85%D8%A9-%D8%A7%D9%84%D8%AA%D9%83%D8%A7%D9%81%D9%84%D9%8A%D8%A9/" target="_blank" rel="noopener">هيئة التأمين الصحي الشامل</a>.</div>
+  </section>
+
+  <section id="downloads">
+    <h2>تنزيلات</h2>
+    <p>الملف يحمل نفس الأرقام بنفس المصادر، ويصلح للاستخدام في الإكسل.</p>
+    <div class="dl" id="dlList">
+      <a href="#" id="excelLink" target="_blank" rel="noopener"><span class="t">حاسبة المرتبات (Excel)<br><span class="s">شرائح، خصومات، جدول شهري، وكل رقم بجانبه مصدره</span></span><span aria-hidden="true">⇩</span></a>
+      <a href="https://www.eta.gov.eg/sites/default/files/2024-03/law_no.7-2024.pdf" target="_blank" rel="noopener"><span class="t">قانون 7 لسنة 2024<br><span class="s">جدول المادة 8 والإعفاء الشخصي (PDF رسمي)</span></span><span aria-hidden="true">⇩</span></a>
+      <a href="https://www.eta.gov.eg/sites/default/files/2026-05/faqs-payroll-system-v4.pdf" target="_blank" rel="noopener"><span class="t">دليل منظومة المرتبات — الإصدار الرابع<br><span class="s">مصلحة الضرائب، مارس 2026 (PDF)</span></span><span aria-hidden="true">⇩</span></a>
+      <a href="https://eta.gov.eg/sites/default/files/2026-08/law.no_.151.of_.2026.pdf" target="_blank" rel="noopener"><span class="t">قانون 151 لسنة 2026<br><span class="s">تعديلات 2026 على قانون الضريبة على الدخل (PDF)</span></span><span aria-hidden="true">⇩</span></a>
+    </div>
+  </section>
+
+  <section id="sources">
+    <h2>المصادر</h2>
+    <ol class="small">
+      <li>قانون الضريبة على الدخل 91 لسنة 2005، المادتان 8 و13، والقانون 7 لسنة 2024 الذي استبدلهما — <a href="https://www.eta.gov.eg/sites/default/files/2024-03/law_no.7-2024.pdf" target="_blank" rel="noopener">مصلحة الضرائب المصرية</a>.</li>
+      <li>القانون 151 لسنة 2026 بتعديل بعض أحكام قانون الضريبة على الدخل — <a href="https://eta.gov.eg/sites/default/files/2026-08/law.no_.151.of_.2026.pdf" target="_blank" rel="noopener">مصلحة الضرائب</a>، واستدراك أغسطس 2026.</li>
+      <li>كيف يتم احتساب ضريبة المرتبات والأجور — <a href="https://portal.eta.gov.eg/ar/node/1382" target="_blank" rel="noopener">مصلحة الضرائب المصرية</a>.</li>
+      <li>دليل الأسئلة الشائعة لمنظومة توحيد معايير احتساب ضريبة الأجور والمرتبات، الإصدار الرابع، مارس 2026 — <a href="https://www.eta.gov.eg/sites/default/files/2026-05/faqs-payroll-system-v4.pdf" target="_blank" rel="noopener">PDF</a>.</li>
+      <li>رفع الحدين الأدنى والأقصى لأجر الاشتراك التأميني من يناير 2026 — <a href="https://www.nosi.gov.eg/ar/News/Pages/2025-11-30.aspx" target="_blank" rel="noopener">الهيئة القومية للتأمين الاجتماعي، 30 نوفمبر 2025</a>.</li>
+      <li>قانون التأمينات الاجتماعية والمعاشات 148 لسنة 2019 (نسب الاشتراك: 11% للعامل و18.75% لصاحب العمل).</li>
+      <li>المساهمة التكافلية وفق المادة 40 من قانون التأمين الصحي الشامل 2 لسنة 2018 — <a href="https://uhia.gov.eg/%D8%A7%D9%84%D9%85%D8%B3%D8%A7%D9%87%D9%85%D8%A9-%D8%A7%D9%84%D8%AA%D9%83%D8%A7%D9%81%D9%84%D9%8A%D8%A9/" target="_blank" rel="noopener">هيئة التأمين الصحي الشامل</a>.</li>
+    </ol>
+    <p class="small">آخر مراجعة للأرقام: 16 ديسمبر 2026. الأرقام تُراجع عند كل تعديل قانوني أو قرار سنوي بحدود الأجر التأميني.</p>
+  </section>
+
+</div></main>
+
+<footer><div class="wrap">
+  <p style="margin:0 0 6px">حاسبة تقديرية مبنية على النصوص الرسمية. الحساب النهائي هو حساب مصلحة الضرائب داخل المنظومة.</p>
+  <p style="margin:0">الأرقام والقوانين مرتبطة بمصادرها أعلاه، وكل تعديل يُنشر هنا بتاريخ.</p>
+</div></footer>
+
+<script>
+(function(){
+  "use strict";
+  // ===== البيانات: كل رقم هنا مأخوذ من المصادر المذكورة في الصفحة =====
+  var DATA = {
+    reviewed: "2026-12-16",
+    personalExemption: 20000,      // مادة 13/1 كما استبدلت بالقانون 7/2024
+    insuranceRate: 0.11,           // حصة العامل — قانون 148/2019
+    insuranceMin: 2700,            // الهيئة القومية للتأمين الاجتماعي، من يناير 2026
+    insuranceMax: 16700,
+    employerRate: 0.1875,
+    // جدول المادة 8 (قانون 7/2024): لكل نطاق إجمالي دخل، شرائح (من، إلى، نسبة)
+    bands: [
+      { upTo: 600000, slices: [[0,40000,0],[40000,55000,.10],[55000,70000,.15],[70000,200000,.20],[200000,400000,.225],[400000,Infinity,.25]] },
+      { upTo: 700000, slices: [[0,55000,.10],[55000,70000,.15],[70000,200000,.20],[200000,400000,.225],[400000,Infinity,.25]] },
+      { upTo: 800000, slices: [[0,70000,.15],[70000,200000,.20],[200000,400000,.225],[400000,Infinity,.25]] },
+      { upTo: 900000, slices: [[0,200000,.20],[200000,400000,.225],[400000,Infinity,.25]] },
+      { upTo: 1200000, slices: [[0,400000,.225],[400000,Infinity,.25]] },
+      { upTo: Infinity, slices: [[0,1200000,.25],[1200000,Infinity,.275]] }
+    ]
+  };
+
+  function bandFor(income){
+    for (var i=0;i<DATA.bands.length;i++){ if (income <= DATA.bands[i].upTo) return DATA.bands[i]; }
+    return DATA.bands[DATA.bands.length-1];
+  }
+  function roundDown10(x){ return Math.floor(x/10)*10; }
+
+  function compute(grossMonthly, insurableMonthly){
+    var grossAnnual = grossMonthly*12;
+    var insBase = Math.min(Math.max(insurableMonthly, DATA.insuranceMin), DATA.insuranceMax);
+    var insAnnual = insBase*DATA.insuranceRate*12;
+    var afterIns = Math.max(0, grossAnnual - insAnnual);
+    var taxable = roundDown10(Math.max(0, afterIns - DATA.personalExemption));
+    var band = bandFor(taxable);
+    var tax = 0, rows = [];
+    band.slices.forEach(function(s){
+      var from=s[0], to=s[1], rate=s[2];
+      var amount = Math.max(0, Math.min(taxable, to) - from);
+      var t = amount*rate;
+      tax += t;
+      if (amount>0) rows.push({from:from,to:to,rate:rate,amount:amount,tax:t});
+    });
+    tax = Math.round(tax);
+    var netAnnual = grossAnnual - insAnnual - tax;
+    var employerIns = insBase*DATA.employerRate*12;
+    return {
+      grossAnnual:grossAnnual, insAnnual:insAnnual, insBase:insBase, taxable:taxable,
+      tax:tax, taxMonthly:tax/12, netAnnual:netAnnual, netMonthly:netAnnual/12,
+      employerCost: grossAnnual + employerIns, rows:rows, band:band
+    };
+  }
+
+  function solveGross(targetNetMonthly, insurableMonthly){
+    var lo=0, hi=Math.max(targetNetMonthly*3, 100000);
+    for (var i=0;i<80;i++){
+      var mid=(lo+hi)/2;
+      var r=compute(mid, insurableMonthly);
+      if (r.netMonthly < targetNetMonthly) lo=mid; else hi=mid;
+    }
+    return (lo+hi)/2;
+  }
+
+  var fmt = new Intl.NumberFormat('ar-EG',{maximumFractionDigits:0});
+  function egp(n){ return fmt.format(Math.round(n)) + ' ج'; }
+
+  var el = function(id){ return document.getElementById(id); };
+  var mode = 'g2n';
+
+  function render(){
+    var amount = parseFloat(el('amount').value)||0;
+    var insInput = el('insurable').value.trim();
+    var insurable = insInput === '' ? amount : (parseFloat(insInput)||0);
+
+    var r;
+    if (mode === 'g2n'){
+      r = compute(amount, insurable);
+      el('netMonthly').textContent = egp(r.netMonthly);
+    } else {
+      var gross = solveGross(amount, insurable);
+      r = compute(gross, insurable);
+      el('netMonthly').textContent = egp(r.netMonthly);
+      el('amount').value = Math.round(gross);
+    }
+    el('grossAnnual').textContent = egp(r.grossAnnual);
+    el('insAnnual').textContent = '− ' + egp(r.insAnnual);
+    el('exempt').textContent = '− ' + egp(DATA.personalExemption);
+    el('taxable').textContent = egp(r.taxable);
+    el('taxAnnual').textContent = '− ' + egp(r.tax);
+    el('taxMonthly').textContent = '− ' + egp(r.taxMonthly);
+    el('netAnnual').textContent = egp(r.netAnnual);
+    el('employerCost').textContent = egp(r.employerCost);
+
+    var bandLabel = r.band.upTo === Infinity ? 'أكثر من 1,200,000 جنيه' : ('حتى ' + fmt.format(r.band.upTo) + ' جنيه');
+    el('bandNote').textContent = 'الوعاء الخاضع للضريبة يقع في نطاق: ' + bandLabel + '. الشرائح المطبقة تتبع هذا النطاق.';
+
+    var tb = el('breakdown').querySelector('tbody');
+    tb.innerHTML = '';
+    if (!r.rows.length){
+      tb.innerHTML = '<tr><td colspan="4" class="small">لا توجد ضريبة: الوعاء أقل من أول شريحة خاضعة.</td></tr>';
+    } else {
+      r.rows.forEach(function(row){
+        var tr=document.createElement('tr');
+        var range = fmt.format(row.from) + ' – ' + (row.to===Infinity? 'ما زاد' : fmt.format(row.to));
+        tr.innerHTML = '<td class="num">'+range+'</td><td class="num">'+(row.rate*100).toLocaleString('ar-EG')+'%</td><td class="num">'+egp(row.amount)+'</td><td class="num">'+egp(row.tax)+'</td>';
+        tb.appendChild(tr);
+      });
+    }
+  }
+
+  el('amount').addEventListener('input', render);
+  el('insurable').addEventListener('input', render);
+  el('modeG2N').addEventListener('click', function(){
+    mode='g2n'; el('modeG2N').setAttribute('aria-pressed','true'); el('modeN2G').setAttribute('aria-pressed','false');
+    el('amountLabel').textContent='الراتب الشهري الإجمالي (جنيه)'; render();
+  });
+  el('modeN2G').addEventListener('click', function(){
+    mode='n2g'; el('modeN2G').setAttribute('aria-pressed','true'); el('modeG2N').setAttribute('aria-pressed','false');
+    el('amountLabel').textContent='الصافي الشهري المطلوب (جنيه)'; render();
+  });
+
+  // ===== جدول الشرائح الكامل =====
+  (function buildBracketTable(){
+    var tb = el('bracketTable').querySelector('tbody');
+    DATA.bands.forEach(function(b){
+      var tr = document.createElement('tr');
+      var label = b.upTo === Infinity ? 'أكثر من 1,200,000' : ('حتى ' + fmt.format(b.upTo));
+      var cells = '<td>' + label + '</td>';
+      for (var i=0;i<6;i++){
+        var s = b.slices[i];
+        if (!s){ cells += '<td class="small">—</td>'; continue; }
+        var range = fmt.format(s[0]) + ' – ' + (s[1]===Infinity?'ما زاد':fmt.format(s[1]));
+        cells += '<td class="num">' + (s[2]*100).toLocaleString('ar-EG') + '%<br><span class="small">' + range + '</span></td>';
+      }
+      tr.innerHTML = cells;
+      tb.appendChild(tr);
+    });
+  })();
+
+  // رابط ملف الإكسل — يُملأ عند النشر
+  var EXCEL_URL = "https://drive.google.com/file/d/1sCxZBaI8bkjL6IjupRUAmilEmBULikec/view";
+  if (EXCEL_URL.indexOf('http') === 0) el('excelLink').setAttribute('href', EXCEL_URL);
+
+  render();
+})();
+</script>
+</body>
+</html>
