@@ -1,0 +1,101 @@
+name: numbers-direct
+
+# The published channel-stats.json is a public file and GitHub Pages sends access-control-allow-origin:*,
+# and a real fetch from the app's own file:// origin returns it with today's timestamp (verified 16 Dec:
+# 200, 17664 bytes, generated_at 2026-12-16T10:57:29+02:00, 21 channels). So the native bridge is not the
+# only live route: the screen now tries the bridge, then the URL directly, and only then the copy saved
+# inside the app - which keeps its age warning exactly as it is.
+
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - '.github/workflows/numbers-direct.yml'
+
+permissions:
+  contents: write
+
+concurrency:
+  group: numbers-direct
+  cancel-in-progress: false
+
+jobs:
+  patch:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Add the direct fetch between the bridge and the saved copy
+        run: |
+          set -e
+          python3 - <<'PY'
+          import io
+          P = 'android/app/src/main/assets/index.html'
+          s = io.open(P, encoding='utf-8').read()
+          before = len(s)
+
+          OLD = ("  return pubNetRaw(CH_LIVE+(CH_LIVE.indexOf('?')<0?'?':'&')+'_r='+Date.now(),ms,true).then(function(r){\n"
+                 "    if(r&&r.ok&&r.data&&Array.isArray(r.data.channels)){r.live=true;return r;}")
+          NEW = ("  return pubNetRaw(CH_LIVE+(CH_LIVE.indexOf('?')<0?'?':'&')+'_r='+Date.now(),ms,true).then(async function(r){\n"
+                 "    if(r&&r.ok&&r.data&&Array.isArray(r.data.channels)){r.live=true;return r;}\n"
+                 "    /* 16 Dec: the published file is public, Pages sends access-control-allow-origin:*, and a fetch from the\n"
+                 "       app's own file:// origin returns it with today's timestamp - so the bridge is not the only live route.\n"
+                 "       Try the URL itself before falling back to the copy saved inside the app. */\n"
+                 "    try{\n"
+                 "      const _du=CH_LIVE+(CH_LIVE.indexOf('?')<0?'?':'&')+'_r='+Date.now();\n"
+                 "      const _dr=await fetch(_du,{cache:'no-store'});\n"
+                 "      if(_dr&&_dr.ok){const _dj=await _dr.json();\n"
+                 "        if(_dj&&Array.isArray(_dj.channels)){return {ok:true,status:_dr.status,data:_dj,body:'',why:'',live:true,direct:true};}}\n"
+                 "    }catch(e){}")
+
+          if 'direct:true' in s:
+              print('already patched - leaving it alone')
+          else:
+              assert s.count(OLD) == 1, 'the channel-stats fallback moved (%d hits)' % s.count(OLD)
+              s = s.replace(OLD, NEW)
+              print('channel-stats: bridge, then direct fetch, then the saved copy')
+
+          io.open(P, 'w', encoding='utf-8').write(s)
+          print('bytes %d -> %d' % (before, len(s)))
+          PY
+
+      - name: Guard - it parses and the order is right
+        run: |
+          set -e
+          python3 - <<'PY'
+          import io, re
+          s = io.open('android/app/src/main/assets/index.html', encoding='utf-8').read()
+          assert 'direct:true' in s, 'the direct fetch is not in the app'
+          i_dir = s.index("const _dr=await fetch(_du,{cache:'no-store'})")
+          i_bun = s.index("BUNDLED['channel-stats']:null", i_dir - 4000) if "BUNDLED['channel-stats']:null" in s[i_dir:i_dir+4000] else -1
+          assert i_dir > 0
+          # the saved copy must still be reachable after the direct attempt
+          tail = s[i_dir:i_dir+2500]
+          assert "BUNDLED['channel-stats']" in tail, 'the saved-copy fallback was lost'
+          assert 'بيانات محفوظة داخل التطبيق، وليست قراءة حية' in s, 'the age warning was lost'
+          m = re.findall(r'<script(?![^>]*src=)[^>]*>(.*?)</script>', s, re.S)
+          io.open('/tmp/appjs.js', 'w', encoding='utf-8').write('\n;\n'.join(m))
+          print('inline scripts: %d, bytes %d' % (len(m), len(s)))
+          PY
+          node --check /tmp/appjs.js
+          echo "NUM_DIRECT_GUARD=OK"
+
+      - name: Commit, then remove this one-shot
+        run: |
+          set -e
+          git config user.name "numbers ci"
+          git config user.email "ci@users.noreply.github.com"
+          git add android/app/src/main/assets/index.html
+          if git diff --cached --quiet; then echo "nothing changed"; else
+            git commit -m "numbers: fetch the published channel-stats directly before using the saved copy"
+          fi
+          git rm -q .github/workflows/numbers-direct.yml
+          git commit -m "numbers: the direct-fetch one-shot removes itself"
+          for i in 1 2 3 4; do
+            git pull --rebase --autostash origin main && git push origin HEAD:main && { echo "NUM_DIRECT=PUSHED"; exit 0; }
+            echo "push attempt $i did not land; retrying"
+            sleep 5
+          done
+          echo "NUM_DIRECT=FAIL the commit did not reach main"; exit 1
