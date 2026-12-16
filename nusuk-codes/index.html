@@ -1,0 +1,2777 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>أكواد نسك — انسخ كود، وشارك كودك</title>
+<meta name="description" content="صفحة مستقلة لتبادل أكواد تحدي نسك داخل تطبيق نسك الرسمي: انسخ كود من القائمة، الصقه في التطبيق، وشارك كودك مع غيرك.">
+<meta name="theme-color" content="#0c4a3a">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+</head>
+<body>
+
+<!-- ================= ابدأ النسخ من هنا ================= -->
+<!-- في بلوجر: افتح الصفحة في وضع HTML، والصق كل اللي بين العلامتين. متلصقوش في وضع «إنشاء». -->
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Alexandria:wght@600;700;800&family=Amiri:wght@400;700&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=IBM+Plex+Mono:wght@600&display=swap');
+
+.nsk{
+  --brand:#0d4a38; --brand-2:#08352a; --brand-3:#17694f; --brand-soft:#eaf0e7;
+  --gold:#c39a3f; --gold-2:#e8c877; --gold-ink:#7d5f14;
+  --ink:#1d1b15; --ink2:#5d594d; --line:#e7e0d2; --bg:#fbf8f1; --card:#fffdf8;
+  overflow-x:clip;
+  font-family:'IBM Plex Sans Arabic',"Segoe UI",Tahoma,system-ui,sans-serif;
+  color:var(--ink); background:var(--bg); font-size:16px; line-height:1.65;
+  -webkit-font-smoothing:antialiased; -moz-osx-font-smoothing:grayscale;
+}
+.nsk *{box-sizing:border-box}
+.nsk h1,.nsk h2,.nsk h3{font-family:'Alexandria','IBM Plex Sans Arabic',Tahoma,sans-serif;font-weight:700;line-height:1.28;margin:0;letter-spacing:-.01em}
+.nsk[lang="ar"] .nsk-h1,.nsk[lang="ar"] .nsk-h2{font-family:'Amiri','Alexandria',serif;font-weight:700;letter-spacing:0}
+.nsk p{margin:0}
+.nsk a{color:inherit}
+.nsk :focus-visible{outline:2px solid #126b53;outline-offset:3px;border-radius:12px}
+.nsk-wrap{max-width:1080px;margin:0 auto;padding:0 16px;position:relative;z-index:1}
+.nsk-mono{font-family:'IBM Plex Mono',ui-monospace,SFMono-Regular,Menlo,monospace}
+
+/* ===== الهيدر ===== */
+.nsk-hdr{position:sticky;top:0;z-index:40;background:rgba(251,250,246,.78);
+  -webkit-backdrop-filter:saturate(180%) blur(14px);backdrop-filter:saturate(180%) blur(14px);
+  border-bottom:1px solid rgba(18,33,28,.07);transition:box-shadow .25s,background .25s}
+.nsk-hdr.is-stuck{background:rgba(251,250,246,.93);box-shadow:0 10px 30px -24px rgba(8,53,40,.7)}
+.nsk-hdr-in{max-width:1080px;margin:0 auto;padding:8px 16px;min-height:58px;display:flex;align-items:center;gap:12px}
+.nsk-brand{display:flex;align-items:center;gap:9px;text-decoration:none;flex:0 0 auto}
+.nsk-mark{width:32px;height:32px;border-radius:10px;display:grid;place-items:center;color:#fff;
+  background:linear-gradient(150deg,#15805f,var(--brand-2));font:600 12px/1 'IBM Plex Mono',monospace;
+  box-shadow:0 8px 18px -10px rgba(8,53,40,.95),inset 0 1px 0 rgba(255,255,255,.25)}
+.nsk-brand b{font-family:'Alexandria',sans-serif;font-size:15px;font-weight:700}
+.nsk-nav{display:flex;align-items:center;gap:2px;flex:1 1 auto;min-width:0;overflow-x:auto;scrollbar-width:none}
+.nsk-nav::-webkit-scrollbar{display:none}
+.nsk-nav a{padding:9px 11px;border-radius:11px;font-size:13px;font-weight:600;color:var(--ink2);text-decoration:none;white-space:nowrap;transition:background .18s,color .18s}
+.nsk-nav a:hover{color:var(--brand);background:var(--brand-soft)}
+.nsk-nav a.is-active{color:var(--brand);background:var(--brand-soft)}
+.nsk-nav a.nsk-nav-cta{background:var(--brand);color:#fff;margin-inline-start:4px}
+.nsk-nav a.nsk-nav-cta:hover{background:var(--brand-3);color:#fff}
+
+/* ===== الهيرو ===== */
+.nsk-hero{position:relative;overflow:hidden;color:#fff;padding:clamp(34px,7vw,66px) 0 clamp(32px,6.4vw,60px);
+  background:
+    radial-gradient(115% 80% at 84% -12%,#1d7059 0%,rgba(29,112,89,0) 58%),
+    radial-gradient(95% 62% at 50% 112%,rgba(224,166,92,.34) 0%,rgba(224,166,92,0) 62%),
+    radial-gradient(80% 55% at 6% 108%,#0b4030 0%,rgba(11,64,48,0) 62%),
+    linear-gradient(168deg,#0d3a30 0%,#0a2f26 52%,#0c3529 100%)}
+.nsk-hero::before{content:"";position:absolute;inset:0;pointer-events:none;opacity:.5;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='64' viewBox='0 0 64 64'%3E%3Cg fill='none' stroke='%23ffffff' stroke-opacity='.13' stroke-width='1'%3E%3Cpath d='M32 0 64 32 32 64 0 32z'/%3E%3Cpath d='M16 16h32v32H16z'/%3E%3C/g%3E%3C/svg%3E");
+  background-size:64px 64px;
+  -webkit-mask-image:linear-gradient(200deg,#000 0%,rgba(0,0,0,.25) 55%,transparent 85%);
+  mask-image:linear-gradient(200deg,#000 0%,rgba(0,0,0,.25) 55%,transparent 85%)}
+.nsk-scene{position:absolute;inset:0;width:100%;height:100%;color:#fff;pointer-events:none;z-index:0}
+.nsk-scene .nsk-arches,.nsk-scene .nsk-mash,.nsk-scene .nsk-near,.nsk-scene .nsk-far,.nsk-ray{will-change:transform,opacity}
+.nsk-scene .nsk-arches{animation:nskDriftA 64s ease-in-out infinite alternate}
+.nsk-scene .nsk-mash{animation:nskDriftB 48s ease-in-out infinite alternate}
+.nsk-scene .nsk-far{animation:nskDriftC 84s ease-in-out infinite alternate}
+.nsk-scene .nsk-near{animation:nskDriftB 72s ease-in-out infinite alternate-reverse}
+@keyframes nskDriftA{from{transform:translate3d(0,0,0)}to{transform:translate3d(-10px,4px,0)}}
+@keyframes nskDriftB{from{transform:translate3d(0,0,0)}to{transform:translate3d(8px,-3px,0)}}
+@keyframes nskDriftC{from{transform:translate3d(0,0,0)}to{transform:translate3d(-18px,6px,0)}}
+.nsk-ray{animation:nskRay 38s ease-in-out infinite alternate}
+@keyframes nskRay{from{transform:translate3d(-70px,0,0);opacity:.3}to{transform:translate3d(70px,0,0);opacity:.6}}
+.nsk-dawn{position:absolute;left:50%;bottom:-38%;width:min(880px,150vw);height:min(880px,150vw);border-radius:50%;
+  transform:translateX(-50%);pointer-events:none;z-index:0;
+  background:radial-gradient(circle,rgba(234,182,112,.34),rgba(234,182,112,0) 62%);
+  animation:nskBreathe 15s ease-in-out infinite alternate}
+@keyframes nskBreathe{from{opacity:.5;transform:translateX(-50%) scale(.94)}to{opacity:.95;transform:translateX(-50%) scale(1.09)}}
+.nsk-glow{position:absolute;width:min(560px,90vw);height:min(560px,90vw);border-radius:50%;top:-220px;left:-160px;pointer-events:none;
+  background:radial-gradient(circle,rgba(232,200,119,.22),rgba(232,200,119,0) 62%)}
+.nsk-eyebrow{display:inline-flex;align-items:center;gap:8px;padding:7px 13px;border-radius:999px;font-size:12.5px;font-weight:600;color:#dcefe7;
+  background:rgba(255,255,255,.09);border:1px solid rgba(255,255,255,.16)}
+.nsk-eyebrow i{width:6px;height:6px;border-radius:50%;background:var(--gold-2);box-shadow:0 0 0 4px rgba(232,200,119,.16)}
+.nsk-h1{font-size:clamp(27px,6.4vw,50px);font-weight:800;margin-top:18px;max-width:22ch;letter-spacing:-.02em}
+.nsk[lang="ar"] .nsk-h1{line-height:1.45;font-size:clamp(29px,7.2vw,52px);max-width:15ch}
+.nsk-epigraph{font-family:Georgia,'Iowan Old Style','Times New Roman',serif;font-size:clamp(16px,3.4vw,21px);line-height:1.95;
+  color:#efe3c8;max-width:44ch;margin-top:18px;padding-inline-start:14px;border-inline-start:2px solid rgba(232,200,119,.4)}
+.nsk[lang="ar"] .nsk-epigraph{font-family:'Amiri',serif;line-height:1.95}
+.nsk[lang="zh"] .nsk-epigraph,.nsk[lang="ja"] .nsk-epigraph,.nsk[lang="ko"] .nsk-epigraph{font-family:inherit;line-height:2.05}
+.nsk-wish{text-align:center;color:#c6d6cb;font-size:13.5px;margin-top:16px;letter-spacing:.01em}
+.nsk-hero-in{display:flex;flex-direction:column;gap:16px}
+.nsk-hero-copy,.nsk-hero-side,.nsk-hero-mood{min-width:0}
+.nsk-or{display:flex;align-items:center;gap:10px;margin:15px 0 10px;color:#b9cfc4;font-size:12.5px;font-weight:600}
+.nsk-or::before,.nsk-or::after{content:"";height:1px;flex:1;background:rgba(255,255,255,.15)}
+.nsk-own{display:flex;gap:8px;flex-wrap:wrap}
+.nsk-own input{flex:1 1 140px;min-height:46px;border-radius:13px;border:1px solid rgba(255,255,255,.2);
+  background:rgba(255,255,255,.08);color:#fff;padding:0 12px;font-family:'IBM Plex Mono',ui-monospace,monospace;
+  font-size:14px;direction:ltr;text-align:left;outline:none}
+.nsk-own input::placeholder{color:#94ada3}
+.nsk-own input:focus{border-color:rgba(232,200,119,.6);box-shadow:0 0 0 3px rgba(232,200,119,.14)}
+.nsk-own .nsk-btn{min-height:46px;padding:0 15px;font-size:14px;border-radius:13px}
+.nsk-hero-side .nsk-share{margin-top:10px}
+.nsk-hero-side .nsk-status{color:#cfe3da}
+.nsk-hero-side .nsk-status.ok{color:#9fe6c8}
+.nsk-hero-side .nsk-status.err{color:#ffb3a8}
+.nsk-jump{display:inline-flex;align-items:center;gap:6px;margin-top:12px;color:var(--gold-2);
+  font-size:13.5px;font-weight:700;text-decoration:none}
+.nsk-jump:hover{text-decoration:underline}
+@media(min-width:900px){
+  .nsk-hero-in{display:grid;grid-template-columns:minmax(0,1fr) minmax(360px,430px);
+    grid-template-areas:"copy side" "mood side";column-gap:clamp(26px,4.4vw,58px);row-gap:0;align-items:start}
+  .nsk-hero-copy{grid-area:copy}
+  .nsk-hero-side{grid-area:side;align-self:center}
+  .nsk-hero-mood{grid-area:mood;margin-top:20px}
+  .nsk-pin{margin-top:0;max-width:none}
+  .nsk-wish{text-align:start;margin-top:12px}
+  .nsk[lang="ar"] .nsk-h1{max-width:18ch}
+}
+.nsk-h1 span{color:var(--gold-2);display:block}
+.nsk-lede{margin-top:14px;max-width:52ch;color:#c4d7cd;font-size:clamp(14.5px,2.5vw,17px);line-height:1.95}
+
+/* ===== كارت الكود المثبت ===== */
+.nsk-pin{position:relative;margin-top:clamp(24px,4.4vw,36px);max-width:620px;border-radius:24px;padding:clamp(20px,3.8vw,28px);
+  background:linear-gradient(180deg,#fffdf8,#fdf8ee);color:var(--ink);overflow:hidden;
+  border:1px solid rgba(255,255,255,.55);
+  box-shadow:0 40px 70px -40px rgba(2,18,13,.85),0 2px 0 rgba(255,255,255,.6) inset}
+.nsk-pin::before{content:"";position:absolute;inset:0 0 auto 0;height:3px;
+  background:linear-gradient(90deg,rgba(195,154,63,0),var(--gold),var(--gold-2),var(--gold),rgba(195,154,63,0))}
+.nsk-pin-label{display:flex;align-items:center;gap:7px;font-size:12.5px;font-weight:700;color:var(--gold-ink)}
+.nsk-pin-label::before{content:"";width:5px;height:5px;border-radius:50%;background:var(--gold);box-shadow:0 0 0 3px rgba(195,154,63,.16)}
+.nsk-pin-code{margin:8px 0 2px;text-align:center;direction:ltr;unicode-bidi:isolate;
+  font-family:'IBM Plex Mono',ui-monospace,monospace;font-weight:600;letter-spacing:0;
+  font-size:clamp(25px,7.4vw,42px);line-height:1.15;color:var(--brand-2)}
+.nsk-pin-hint{text-align:center;font-size:12.5px;color:var(--ink2)}
+.nsk-hy{display:inline-block;margin:0 -.11em}
+.nsk-pin-actions{display:grid;gap:9px;margin-top:16px;grid-template-columns:1fr}
+@media(min-width:520px){.nsk-pin-actions{grid-template-columns:1.25fr 1fr}}
+.nsk-hero-meta{display:flex;flex-wrap:wrap;gap:8px 18px;margin-top:16px;font-size:12.5px;color:#a9c8bc}
+.nsk-hero-meta b{color:#fff;font-weight:600}
+
+/* ===== أزرار ===== */
+.nsk-btn{appearance:none;border:1px solid transparent;border-radius:14px;font-family:inherit;font-size:15px;font-weight:700;
+  min-height:50px;padding:13px 16px;display:inline-flex;align-items:center;justify-content:center;gap:8px;
+  cursor:pointer;text-decoration:none;line-height:1.1;text-align:center;
+  transition:transform .12s,box-shadow .2s,background .2s,color .2s,border-color .2s}
+.nsk-btn:active{transform:translateY(1px) scale(.985)}
+.nsk-btn:hover{transform:translateY(-1px)}
+.nsk-btn.is-copied{animation:nskPop2 .42s cubic-bezier(.2,.9,.25,1)}
+@keyframes nskPop2{0%{transform:scale(1)}38%{transform:scale(1.05)}100%{transform:scale(1)}}
+.nsk-btn svg{flex:0 0 auto}
+.nsk-btn-primary{background:linear-gradient(180deg,#12604c,var(--brand));color:#fff;box-shadow:0 14px 26px -16px rgba(12,74,58,.95)}
+.nsk-btn-primary:hover{background:linear-gradient(180deg,#16745a,#0d5442)}
+.nsk-btn-gold{background:linear-gradient(180deg,#e9ca7c,var(--gold));color:#3b2c07;
+  box-shadow:0 16px 28px -18px rgba(150,115,40,.95),inset 0 1px 0 rgba(255,255,255,.4)}
+.nsk-btn-gold:hover{background:linear-gradient(180deg,#efd693,#cda44a)}
+.nsk-btn-brand{background:var(--brand-soft);color:var(--brand);border-color:#cfe2da}
+.nsk-btn-brand:hover{background:#dfeee8}
+.nsk-btn-soft{background:#f2f4ef;color:var(--ink);border-color:var(--line)}
+.nsk-btn-soft:hover{background:#eaece6}
+.nsk-btn.is-copied,.nsk-btn.is-copied:hover{background:linear-gradient(180deg,#16745a,#0c4a3a);color:#fff;border-color:transparent;box-shadow:0 14px 26px -18px rgba(12,74,58,.9)}
+
+/* ===== أقسام ===== */
+.nsk-sec{padding:clamp(40px,7vw,74px) 0}
+.nsk-sec-alt{background:linear-gradient(180deg,#f5f2e8,#fbf8f1)}
+.nsk-sec-head{margin-bottom:22px;max-width:60ch}
+.nsk-kicker{display:inline-block;font-size:11.5px;font-weight:700;letter-spacing:.08em;color:var(--brand-3);margin-bottom:7px}
+.nsk-h2{font-size:clamp(21px,4.4vw,30px);line-height:1.4}
+.nsk-sub{margin-top:9px;color:var(--ink2);font-size:14.5px;max-width:58ch;line-height:1.85}
+
+/* ===== الخطوات ===== */
+.nsk-steps{display:grid;gap:11px;grid-template-columns:1fr}
+@media(min-width:640px){.nsk-steps{grid-template-columns:1fr 1fr}}
+@media(min-width:920px){.nsk-steps{grid-template-columns:repeat(4,1fr)}}
+.nsk-step{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px}
+.nsk.nsk-js .nsk-step i{transition:transform .55s cubic-bezier(.2,.9,.25,1),opacity .4s ease;transform:scale(.5) rotate(-10deg);opacity:0}
+.nsk.nsk-js .nsk-step.is-in i{transform:none;opacity:1}
+.nsk-step i{display:inline-grid;place-items:center;width:24px;height:24px;border-radius:8px;margin-inline-end:7px;vertical-align:-6px;
+  background:var(--brand-soft);color:var(--brand);font:600 11.5px/1 'IBM Plex Mono',monospace;font-style:normal}
+.nsk-step b{display:inline;font-size:14.5px;font-weight:700}
+.nsk-step p{font-size:13.5px;color:var(--ink2);line-height:1.65;margin-top:5px}
+
+/* ===== شريط البحث والفلاتر ===== */
+.nsk-toolbar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:12px}
+.nsk-search{position:relative;flex:1 1 260px;min-width:0}
+.nsk-search input{width:100%;min-height:50px;border-radius:14px;border:1px solid var(--line);background:#fff;
+  padding-inline:44px;font-family:inherit;font-size:15px;color:var(--ink);outline:none;transition:border-color .18s,box-shadow .18s}
+.nsk-search input::placeholder{color:#93a39d}
+.nsk-search input:focus{border-color:#9dc9b9;box-shadow:0 0 0 4px rgba(18,107,83,.1)}
+.nsk-search .nsk-ic{position:absolute;inset-inline-start:14px;top:50%;transform:translateY(-50%);color:#8a9a94;display:flex;pointer-events:none}
+.nsk-clr{position:absolute;inset-inline-end:7px;top:50%;transform:translateY(-50%);display:none;place-items:center;
+  width:36px;height:36px;border:0;border-radius:10px;background:#eef1ec;color:var(--ink2);cursor:pointer}
+.nsk-clr.on{display:grid}
+.nsk-chips{display:flex;gap:7px;flex-wrap:wrap}
+.nsk-chip{appearance:none;font-family:inherit;font-size:13.5px;font-weight:600;color:var(--ink2);background:#fff;
+  border:1px solid var(--line);border-radius:999px;padding:11px 15px;min-height:44px;cursor:pointer;transition:.18s}
+.nsk-chip:hover{border-color:#cdd8d2;color:var(--brand)}
+.nsk-chip.is-on{background:var(--brand);border-color:var(--brand);color:#fff}
+.nsk [id]{scroll-margin-top:calc(var(--hdr-h, 96px) + 14px)}
+.nsk-step-in{display:flex;gap:10px;align-items:flex-start;padding:13px 14px}
+.nsk-step-in i{margin:1px 0 0;flex:0 0 auto;vertical-align:0}
+.nsk-step-in p{margin:0;font-size:13.5px;line-height:1.7}
+.nsk.nsk-js .nsk-step-in i,.nsk-step-in i{opacity:1;transform:none}
+.nsk-skip{position:absolute;inset-inline-start:-9999px;top:0;z-index:99;background:#0c4a3a;color:#fff;
+  padding:10px 16px;border-radius:0 0 12px 0;font-weight:700;font-size:14px;text-decoration:none}
+.nsk-skip:focus{inset-inline-start:0}
+.nsk-paste{margin-top:12px;padding:13px;border-radius:16px;background:rgba(255,255,255,.06);
+  border:1px solid rgba(255,255,255,.16)}
+.nsk-paste-l{display:block;font-size:12.5px;font-weight:700;color:#dbeae2;margin-bottom:7px}
+.nsk-paste-t{width:100%;border-radius:12px;border:1px solid rgba(255,255,255,.2);background:rgba(0,0,0,.2);
+  color:#fff;padding:10px 12px;font-family:'IBM Plex Sans Arabic',system-ui,sans-serif;font-size:13.5px;
+  line-height:1.75;resize:none;min-height:76px;outline:none;overflow:auto}
+.nsk-paste-t::placeholder{color:#93ada2}
+.nsk-paste-t:focus{border-color:rgba(232,200,119,.65)}
+.nsk-paste-btn{margin-top:8px;width:100%;min-height:46px;font-size:14.5px}
+.nsk-found{display:none;margin-top:10px;padding-top:11px;border-top:1px solid rgba(255,255,255,.14)}
+.nsk-found.on{display:block}
+.nsk-found-l{display:block;font-size:11.5px;font-weight:700;color:#b9cfc4;margin-bottom:6px}
+.nsk-found-code{display:block;font-family:'IBM Plex Mono',ui-monospace,monospace;font-size:19px;color:#fff;
+  margin-bottom:11px;word-break:break-all}
+.nsk-found-acts{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.nsk-found-acts .nsk-btn{width:100%;min-height:48px;font-size:14px}
+.nsk-btn-ghost{background:#fff;color:#0d3a30;border:1px solid #fff;box-shadow:0 10px 22px -16px rgba(0,0,0,.9)}
+.nsk-btn-ghost:hover{background:#f1f6f3;color:#0d3a30}
+.nsk-paste .nsk-status{min-height:0;margin-top:0;font-size:12.5px;line-height:1.6}
+.nsk-paste .nsk-status:not(:empty){margin-top:9px}
+.nsk-paste-note{margin-top:9px;font-size:11.5px;line-height:1.6;color:#9fb8ad}
+.nsk-btn-sm{min-height:40px;font-size:12.5px;padding:0 12px;justify-self:start}
+.nsk-ad{display:none;margin:18px 0 4px;padding:10px 0;text-align:center;min-height:0}
+.nsk-ad.on{display:block}
+.nsk-ad ins{display:block;margin:0 auto}
+.nsk-back{margin:10px 0 0;font-size:12.5px;color:#a9c8bc}
+.nsk[data-theme="dark"] .nsk-back{color:#9fb4ab}
+.nsk-count{font-size:13px;color:var(--ink2);margin-bottom:12px}
+.nsk-count b{color:var(--ink);font-weight:700}
+
+/* ===== كروت الأكواد ===== */
+.nsk-grid{display:grid;gap:11px;grid-template-columns:1fr}
+@media(min-width:540px){.nsk-grid{grid-template-columns:1fr 1fr}}
+@media(min-width:900px){.nsk-grid{grid-template-columns:repeat(3,1fr)}}
+.nsk-card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:8px;display:flex;align-items:center;gap:7px;
+  transition:transform .18s,box-shadow .24s,border-color .18s}
+.nsk-card:hover{transform:translateY(-1px);border-color:#d2ddd7;box-shadow:0 18px 34px -30px rgba(9,50,39,.6)}
+.nsk-card-main{flex:1 1 auto;min-width:0;display:flex;align-items:center;gap:6px}
+.nsk-bdgs{display:flex;gap:5px;flex:0 0 auto}
+.nsk-bdg{font-size:10.5px;font-weight:700;padding:3px 8px;border-radius:999px;line-height:1.6;white-space:nowrap;flex:0 0 auto}
+.nsk-bdg-mine{background:var(--brand);color:#fff}
+.nsk-bdg-new{background:#fbf3dd;color:var(--gold-ink);border:1px solid #ecd9a3}
+.nsk-bdg-mine+.nsk-bdg-new{margin-inline-start:0}
+.nsk-card-top .nsk-bdg:first-child{margin-inline-start:auto}
+.nsk-code{appearance:none;flex:1 1 auto;min-width:0;text-align:left;direction:ltr;unicode-bidi:isolate;cursor:pointer;
+  font-family:'IBM Plex Mono',ui-monospace,monospace;font-weight:600;font-size:16px;letter-spacing:0;
+  color:var(--ink);background:#f6f8f4;border:1px solid #e8ece5;border-radius:11px;padding:11px;min-height:44px;
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis;transition:.18s}
+.nsk-code:hover{background:#eef3ee;border-color:#d5e2da}
+.nsk-card-actions{display:flex;gap:6px;flex:0 0 auto}
+.nsk-card-actions .nsk-btn{min-height:44px;padding:0 12px;font-size:13px;border-radius:11px;gap:5px}
+.nsk-icbtn{width:44px;height:44px;display:grid;place-items:center;border-radius:11px;border:1px solid #cfe2da;
+  background:var(--brand-soft);color:var(--brand);text-decoration:none;transition:.18s}
+.nsk-icbtn:hover{background:#dfeee8;border-color:#bcd9cd}
+
+/* ===== حالة فراغ ===== */
+.nsk-empty{display:none;text-align:center;padding:34px 18px;background:#fff;border:1px dashed #d7ded6;border-radius:18px}
+.nsk-empty.on{display:block}
+.nsk-empty b{display:block;font-size:15.5px;margin-bottom:5px}
+.nsk-empty p{font-size:13.5px;color:var(--ink2);margin-bottom:14px}
+
+/* ===== ضيف كودك ===== */
+.nsk-add{background:linear-gradient(180deg,#fff,#f7f9f4);border:1px solid var(--line);border-radius:22px;padding:clamp(17px,3.6vw,26px);
+  box-shadow:0 24px 50px -44px rgba(9,50,39,.8)}
+.nsk-field{display:flex;gap:9px;flex-wrap:wrap;margin-top:14px}
+.nsk-field input{flex:1 1 220px;min-height:50px;border-radius:14px;border:1px solid var(--line);background:#fff;
+  padding:0 14px;font-family:'IBM Plex Mono',ui-monospace,monospace;font-size:15px;direction:ltr;text-align:left;outline:none;transition:.18s}
+.nsk-field input:focus{border-color:#9dc9b9;box-shadow:0 0 0 4px rgba(18,107,83,.1)}
+.nsk-status{font-size:13.5px;margin-top:10px;min-height:21px}
+.nsk-status.err{color:#a8342b}
+.nsk-status.ok{color:#0f6b4f}
+.nsk-share{display:none;gap:8px;flex-wrap:wrap;margin-top:6px}
+.nsk-share.on{display:flex}
+.nsk-note{font-size:12.5px;color:var(--ink2);margin-top:12px;line-height:1.7}
+
+/* ===== أسئلة ===== */
+.nsk-faq{display:grid;gap:8px}
+.nsk-faq details{background:#fff;border:1px solid var(--line);border-radius:16px;transition:border-color .2s,box-shadow .2s}
+.nsk-faq details[open]{border-color:#d2ddd7;box-shadow:0 20px 40px -38px rgba(9,50,39,.7)}
+.nsk-faq summary{display:flex;align-items:center;justify-content:space-between;gap:12px;cursor:pointer;list-style:none;
+  padding:16px;font-weight:700;font-size:14.5px;min-height:56px}
+.nsk-faq summary::-webkit-details-marker{display:none}
+.nsk-faq summary::after{content:"+";color:var(--brand);font-size:19px;line-height:1;font-weight:400;flex:0 0 auto}
+.nsk-faq details[open] summary::after{content:"–"}
+.nsk-faq p{padding:0 16px 16px;color:var(--ink2);font-size:14px;line-height:1.75}
+.nsk-faq a{color:var(--brand-3);text-decoration:underline;text-underline-offset:3px}
+
+/* ===== الفوتر ===== */
+.nsk-foot{background:#0a2f26;color:#b9cfc4;padding:clamp(26px,5vw,42px) 0 clamp(28px,5vw,38px);font-size:13px}
+.nsk-foot-in{max-width:1080px;margin:0 auto;padding:0 16px;display:grid;gap:9px}
+.nsk-foot b{color:#fff}
+.nsk-foot a{color:var(--gold-2);text-decoration:underline;text-underline-offset:3px}
+.nsk-foot-nav{display:flex;flex-wrap:wrap;gap:8px 15px;margin:2px 0 4px;padding:0;list-style:none;font-size:13px}
+.nsk-soc{margin:6px 0 8px}
+.nsk-soc-l{display:block;font-size:12.5px;font-weight:700;color:#dbe9e2;margin-bottom:7px}
+.nsk-soc-list{display:flex;flex-wrap:wrap;gap:9px;margin:0;padding:0;list-style:none}
+.nsk-soc-list a{display:grid;place-items:center;width:42px;height:42px;border-radius:12px;
+  background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.16);color:#e8c877;
+  transition:background .18s,color .18s,transform .12s}
+.nsk-soc-list a:hover,.nsk-soc-list a:focus-visible{background:rgba(255,255,255,.15);color:#fff}
+.nsk-soc-list a:active{transform:scale(.96)}
+.nsk-soc-list svg{width:19px;height:19px;fill:currentColor;display:block}
+.nsk-soc-n{display:block;font-size:11.5px;line-height:1.6;color:#9fb8ad;margin-top:8px}
+.nsk-foot-nav a[aria-current="page"]{color:#fff;text-decoration:none;font-weight:700}
+.nsk-foot-top{display:flex;align-items:center;gap:9px;margin-bottom:6px}
+.nsk-foot-top b{font-family:'Alexandria',sans-serif;font-size:14.5px}
+
+/* ===== البوب أب ===== */
+.nsk-dlg{border:0;padding:0;background:transparent;color:var(--ink);width:min(460px,calc(100vw - 28px));max-width:100%;margin:auto}
+.nsk-dlg::backdrop{background:rgba(4,22,17,.55);-webkit-backdrop-filter:blur(7px);backdrop-filter:blur(7px)}
+.nsk-dlg[open]{animation:nskPop .28s cubic-bezier(.2,.9,.25,1)}
+.nsk-dlg[open]::backdrop{animation:nskFade .22s ease}
+@keyframes nskPop{from{opacity:0;transform:translateY(16px) scale(.96)}to{opacity:1;transform:none}}
+@keyframes nskFade{from{opacity:0}to{opacity:1}}
+.nsk-dlg-in{position:relative;overflow:hidden;border-radius:22px;padding:18px;
+  background:linear-gradient(180deg,#fff,#fcfbf6);box-shadow:0 50px 90px -45px rgba(2,18,13,.9)}
+.nsk-dlg-in::before{content:"";position:absolute;inset:0 0 auto 0;height:3px;
+  background:linear-gradient(90deg,rgba(195,154,63,0),var(--gold),var(--gold-2),var(--gold),rgba(195,154,63,0))}
+.nsk-dlg-top{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:4px}
+.nsk-dlg-kicker{font-size:12px;font-weight:700;color:var(--gold-ink)}
+.nsk-x{appearance:none;border:0;background:#f1f3ee;color:var(--ink2);width:36px;height:36px;border-radius:11px;
+  font-size:20px;line-height:1;cursor:pointer;display:grid;place-items:center}
+.nsk-x:hover{background:#e7eae3;color:var(--ink)}
+.nsk-bigcode{text-align:center;direction:ltr;unicode-bidi:isolate;margin:10px 0 4px;
+  font-family:'IBM Plex Mono',ui-monospace,monospace;font-weight:600;letter-spacing:0;
+  font-size:clamp(23px,6.6vw,34px);line-height:1.2;color:var(--brand-2)}
+.nsk-dlg-note{text-align:center;font-size:12.5px;color:var(--ink2);line-height:1.7}
+.nsk-dlg-actions{display:grid;gap:8px;margin-top:15px}
+.nsk-dlg-actions .nsk-btn{min-height:48px;font-size:14.5px}
+.nsk-dlg-status{text-align:center;font-size:12.5px;color:#0f6b4f;min-height:18px;margin-top:8px}
+
+/* ===== توست ===== */
+.nsk-toast{position:fixed;left:50%;bottom:20px;z-index:80;transform:translate(-50%,18px);opacity:0;pointer-events:none;
+  display:flex;align-items:center;gap:8px;padding:11px 17px;border-radius:999px;font-size:13.5px;font-weight:600;
+  background:#083528;color:#fff;box-shadow:0 24px 48px -24px rgba(0,0,0,.75);transition:opacity .24s,transform .24s}
+.nsk-toast.on{opacity:1;transform:translate(-50%,0)}
+.nsk-toast svg{color:var(--gold-2)}
+
+/* ===== ظهور عند التمرير ===== */
+.nsk.nsk-js .nsk-rev{opacity:0;transform:translateY(16px);
+  transition:opacity .5s ease,transform .55s cubic-bezier(.2,.9,.25,1);
+  transition-delay:calc(var(--d,0) * 1ms)}
+.nsk.nsk-js .nsk-rev.is-in{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){
+  .nsk-scene .nsk-arches,.nsk-scene .nsk-mash,.nsk-scene .nsk-far,.nsk-scene .nsk-near,.nsk-ray,.nsk-dawn{animation:none}
+  .nsk-btn.is-copied{animation:none}
+  .nsk-step i{transform:none;opacity:1;transition:none}
+  .nsk-btn:hover,.nsk-btn:active{transform:none}
+  .nsk-rev{opacity:1;transform:none;transition:none}
+  .nsk-dlg[open],.nsk-dlg[open]::backdrop{animation:none}
+  .nsk-card:hover{transform:none}
+}
+@media(max-width:560px){
+  .nsk-hdr-in{flex-wrap:wrap;row-gap:2px;gap:8px;padding:8px 14px 6px}
+  .nsk-brand{order:1}
+  .nsk-tools{order:2;margin-inline-start:auto}
+  .nsk-nav{order:3;flex:1 0 100%;justify-content:flex-start;gap:0;padding-bottom:2px}
+  .nsk-nav a{padding:8px 10px;font-size:12.5px}
+  .nsk-nav a.nsk-nav-cta{display:none}
+}
+@media(max-width:380px){
+  .nsk-nav a{padding:9px 8px;font-size:12.5px}
+  .nsk-brand b{font-size:14px}
+}
+
+/* ===== أدوات الهيدر: اللغة والثيم ===== */
+.nsk-tools{display:flex;align-items:center;gap:6px;flex:0 0 auto}
+.nsk-lang{position:relative;flex:0 0 auto}
+.nsk-lang-btn{display:inline-flex;align-items:center;gap:6px;min-height:36px;padding:0 11px;border-radius:999px;
+  border:1px solid var(--line);background:#fff;color:var(--ink2);font-family:inherit;font-size:12px;font-weight:700;
+  letter-spacing:.04em;cursor:pointer;transition:border-color .18s,color .18s,transform .12s}
+.nsk-lang-btn:hover{border-color:#cdd8d2;color:var(--brand)}
+.nsk-lang-btn:active{transform:scale(.97)}
+.nsk-lang-btn[aria-expanded="true"]{border-color:#9dc9b9;color:var(--brand)}
+.nsk-flag{display:inline-block;width:18px;height:12px;border-radius:2px;overflow:hidden;box-shadow:0 0 0 1px rgba(0,0,0,.12);flex:0 0 auto;line-height:0}
+.nsk-flag svg{display:block;width:100%;height:100%}
+.nsk-caret{opacity:.6;transition:transform .2s}
+.nsk-lang-btn[aria-expanded="true"] .nsk-caret{transform:rotate(180deg)}
+.nsk-lang-list{position:absolute;top:calc(100% + 8px);inset-inline-end:0;z-index:60;min-width:186px;max-height:min(56vh,330px);
+  overflow-y:auto;margin:0;padding:6px;list-style:none;background:#fff;border:1px solid var(--line);border-radius:16px;
+  box-shadow:0 26px 60px -30px rgba(9,50,39,.55);display:none;opacity:0;transform:translateY(-6px);transition:opacity .18s,transform .18s}
+.nsk-lang-list.on{display:block;opacity:1;transform:none}
+.nsk-lang-list.up{top:auto;bottom:calc(100% + 8px);transform:translateY(6px)}
+.nsk-lang-list.up.on{transform:none}
+.nsk-lang-list li{margin:0}
+.nsk-lang-list button{display:flex;align-items:center;gap:9px;width:100%;padding:9px 10px;border:0;border-radius:11px;
+  background:none;color:var(--ink);font-family:inherit;font-size:13.5px;font-weight:600;cursor:pointer;text-align:start}
+.nsk-lang-list button:hover{background:var(--brand-soft);color:var(--brand)}
+.nsk-lang-list button[aria-selected="true"]{background:var(--brand-soft);color:var(--brand)}
+.nsk-theme{width:36px;height:36px;border-radius:999px;border:1px solid var(--line);background:#fff;color:var(--ink2);
+  display:grid;place-items:center;cursor:pointer;transition:.18s}
+.nsk-theme:hover{border-color:#cdd8d2;color:var(--brand)}
+.nsk-theme .nsk-ic-sun{display:none}
+.nsk[data-theme="dark"] .nsk-theme .nsk-ic-sun{display:block}
+.nsk[data-theme="dark"] .nsk-theme .nsk-ic-moon{display:none}
+
+/* ===== خطوط حسب اللغة ===== */
+.nsk[lang="zh"]{font-family:"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans SC","Source Han Sans SC","IBM Plex Sans Arabic",sans-serif;line-height:1.78}
+.nsk[lang="ja"]{font-family:"Hiragino Sans","Yu Gothic","Hiragino Kaku Gothic ProN","Noto Sans JP","Meiryo","IBM Plex Sans Arabic",sans-serif;line-height:1.8}
+.nsk[lang="ko"]{font-family:"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR","IBM Plex Sans Arabic",sans-serif;line-height:1.8}
+.nsk[lang="zh"] h1,.nsk[lang="zh"] h2,.nsk[lang="zh"] h3,
+.nsk[lang="ja"] h1,.nsk[lang="ja"] h2,.nsk[lang="ja"] h3,
+.nsk[lang="ko"] h1,.nsk[lang="ko"] h2,.nsk[lang="ko"] h3{font-family:inherit;font-weight:700;letter-spacing:0}
+
+/* ===== الثيم الغامق ===== */
+.nsk[data-theme="dark"]{
+  --bg:#0c1210; --card:#141b17; --line:#2a332c; --ink:#f3f0e7; --ink2:#aba79a;
+  --brand:#1e8f6b; --brand-2:#0d2a22; --brand-3:#33a684; --brand-soft:#172a23;
+  --gold:#d8b367; --gold-2:#f1d494; --gold-ink:#ecd39b;
+  background:var(--bg); color:var(--ink);
+}
+.nsk[data-theme="dark"] .nsk-hdr{background:rgba(10,20,17,.8);border-bottom-color:rgba(255,255,255,.07)}
+.nsk[data-theme="dark"] .nsk-hdr.is-stuck{background:rgba(10,20,17,.95);box-shadow:0 12px 34px -26px rgba(0,0,0,.95)}
+.nsk[data-theme="dark"] .nsk-nav a{color:#a2b6ad}
+.nsk[data-theme="dark"] .nsk-nav a:hover,.nsk[data-theme="dark"] .nsk-nav a.is-active{background:#16302a;color:#8ee6c4}
+.nsk[data-theme="dark"] .nsk-nav a.nsk-nav-cta{background:#1c8a66;color:#04140f}
+.nsk[data-theme="dark"] .nsk-nav a.nsk-nav-cta:hover{background:#22a077;color:#04140f}
+.nsk[data-theme="dark"] .nsk-lang-btn,.nsk[data-theme="dark"] .nsk-theme{background:#111f1a;border-color:#23342d;color:#a2b6ad}
+.nsk[data-theme="dark"] .nsk-lang-btn:hover,.nsk[data-theme="dark"] .nsk-theme:hover{border-color:#31584a;color:#8ee6c4}
+.nsk[data-theme="dark"] .nsk-lang-list{background:#131f1a;border-color:#2a3a32;box-shadow:0 26px 60px -30px rgba(0,0,0,.9)}
+.nsk[data-theme="dark"] .nsk-lang-list button{color:#eaf2ee}
+.nsk[data-theme="dark"] .nsk-lang-list button:hover,.nsk[data-theme="dark"] .nsk-lang-list button[aria-selected="true"]{background:#16302a;color:#8ee6c4}
+.nsk[data-theme="dark"] .nsk-hero{
+  background:
+    radial-gradient(120% 85% at 88% -10%,#12614a 0%,rgba(18,97,74,0) 58%),
+    radial-gradient(90% 70% at 8% 110%,#0b3a2c 0%,rgba(11,58,44,0) 60%),
+    linear-gradient(160deg,#0b3a2c 0%,#08251c 55%,#061c15 100%)}
+.nsk[data-theme="dark"] .nsk-eyebrow{background:rgba(255,255,255,.06);border-color:rgba(255,255,255,.12);color:#cfe8de}
+.nsk[data-theme="dark"] .nsk-lede{color:#b9d2c8}
+.nsk[data-theme="dark"] .nsk-hero-meta{color:#8faea3}
+.nsk[data-theme="dark"] .nsk-pin{background:linear-gradient(180deg,#15271f,#101d18);border-color:#274038;
+  box-shadow:0 40px 70px -40px rgba(0,0,0,.95),inset 0 1px 0 rgba(255,255,255,.05)}
+.nsk[data-theme="dark"] .nsk-pin-code{color:#f2f7f4}
+.nsk[data-theme="dark"] .nsk-pin-hint{color:#a2b6ad}
+.nsk[data-theme="dark"] .nsk-btn-brand{background:#16302a;color:#8ee6c4;border-color:#25443a}
+.nsk[data-theme="dark"] .nsk-btn-brand:hover{background:#1b3a32}
+.nsk[data-theme="dark"] .nsk-btn-soft{background:#16241f;color:#eaf2ee;border-color:#23342d}
+.nsk[data-theme="dark"] .nsk-btn-soft:hover{background:#1b2b25}
+.nsk[data-theme="dark"] .nsk-btn-gold{background:linear-gradient(180deg,#eccf88,#c9a154);color:#241a05}
+.nsk[data-theme="dark"] .nsk-sec-alt{background:linear-gradient(180deg,#0c1714,#0a1411)}
+.nsk[data-theme="dark"] .nsk-step,.nsk[data-theme="dark"] .nsk-card,
+.nsk[data-theme="dark"] .nsk-faq details,.nsk[data-theme="dark"] .nsk-empty{background:#111f1a;border-color:#23342d}
+.nsk[data-theme="dark"] .nsk-step i{background:#16302a;color:#8ee6c4}
+.nsk[data-theme="dark"] .nsk-code{background:#0d1a16;border-color:#22332c;color:#f2f7f4}
+.nsk[data-theme="dark"] .nsk-code:hover{background:#12241e;border-color:#2b443b}
+.nsk[data-theme="dark"] .nsk-icbtn{background:#16302a;border-color:#25443a;color:#8ee6c4}
+.nsk[data-theme="dark"] .nsk-icbtn:hover{background:#1b3a32}
+.nsk[data-theme="dark"] .nsk-search input,.nsk[data-theme="dark"] .nsk-field input{background:#0d1a16;border-color:#22332c;color:#f2f7f4}
+.nsk[data-theme="dark"] .nsk-search input::placeholder{color:#7d938a}
+.nsk[data-theme="dark"] .nsk-clr{background:#16241f;color:#a2b6ad}
+.nsk[data-theme="dark"] .nsk-chip{background:#111f1a;border-color:#23342d;color:#a2b6ad}
+.nsk[data-theme="dark"] .nsk-chip.is-on{background:#1c8a66;border-color:#1c8a66;color:#04140f}
+.nsk[data-theme="dark"] .nsk-bdg-mine{background:#1c8a66;color:#04140f}
+.nsk[data-theme="dark"] .nsk-bdg-new{background:#2a2412;color:#f0d089;border-color:#4a3f1d}
+.nsk[data-theme="dark"] .nsk-add{background:linear-gradient(180deg,#13221d,#0f1c18);border-color:#23342d}
+.nsk[data-theme="dark"] .nsk-dlg-in{background:linear-gradient(180deg,#15271f,#101d18);box-shadow:0 50px 90px -45px rgba(0,0,0,.95)}
+.nsk[data-theme="dark"] .nsk-bigcode{color:#f2f7f4}
+.nsk[data-theme="dark"] .nsk-x{background:#16241f;color:#a2b6ad}
+.nsk[data-theme="dark"] .nsk-x:hover{background:#1b2b25;color:#eaf2ee}
+.nsk[data-theme="dark"] .nsk-dlg::backdrop{background:rgba(0,0,0,.68)}
+.nsk[data-theme="dark"] .nsk-foot{background:#06120f;color:#9db3aa}
+.nsk[data-theme="dark"] .nsk-toast{background:#0f2a22;color:#f2f7f4;border:1px solid #274038}
+.nsk[data-theme="dark"] .nsk-status.ok{color:#8ee6c4}
+.nsk[data-theme="dark"] .nsk-status.err{color:#ff9c92}
+
+</style>
+<!-- ===== بيانات الصفحة لمحركات البحث وللمشاركة ===== -->
+<!-- العنوان والوصف ولينك canonical بيتغيروا مع اللغة من الجافاسكريبت. لينك canonical الحقيقي لازم يتحط في <head> بتاعة القالب في بلوجر. -->
+<meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1">
+<!-- canonical: بيتحط في <head> بتاعة القالب في بلوجر، مش هنا. -->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="أكواد نسك">
+<meta property="og:title" content="أكواد نسك — انسخ كود، وشارك كودك">
+<meta property="og:description" content="صفحة مستقلة لتبادل أكواد تحدي نسك: انسخ كود، الصقه في تطبيق نسك، وشارك كودك مع غيرك.">
+<meta property="og:locale" content="ar_EG">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="أكواد نسك — انسخ كود، وشارك كودك">
+<meta name="twitter:description" content="انسخ كود نسك وافتحه في التطبيق، وشارك كودك مع غيرك.">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebPage",
+      "@id": "#page",
+      "name": "أكواد نسك",
+      "inLanguage": "ar",
+      "isPartOf": { "@type": "WebSite", "name": "أكواد نسك" }
+    },
+    {
+      "@type": "WebSite",
+      "name": "أكواد نسك",
+      "inLanguage": "ar",
+      "description": "صفحة مستقلة لتبادل أكواد تحدي نسك داخل تطبيق نسك الرسمي."
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {"@type":"Question","name":"إيه الفرق بين الكود والمفتاح؟","acceptedAnswer":{"@type":"Answer","text":"الكود نص بيبدأ بـ NG- وبتلصقه جوه التطبيق. المفتاح هو اللي التطبيق بيعدّه لك ويستخدمه في فتح الأسئلة ودخول السحب."}},
+        {"@type":"Question","name":"الكود بيتقبل أكتر من مرة؟","acceptedAnswer":{"@type":"Answer","text":"كل كود بيتقبل مرة واحدة لكل حساب. لو التطبيق قال إن الرمز مستخدم، جرّب كود تاني."}},
+        {"@type":"Question","name":"الأكواد دي مجانية؟","acceptedAnswer":{"@type":"Answer","text":"أيوه ومفيش أي رسوم. أي حد يطلب فلوس مقابل مفاتيح أو تفعيل بيحاول يحتال عليك."}},
+        {"@type":"Question","name":"الصفحة دي تابعة لنسك؟","acceptedAnswer":{"@type":"Answer","text":"لأ، صفحة مستقلة مش تابعة لتطبيق نسك ولا لوزارة الحج والعمرة. نسك هي اللي بتحدد المسابقة وشروطها وجوايزها."}}
+      ]
+    }
+  ]
+}
+</script>
+
+<!-- ===== Google AdSense: حط معرّف الناشر هنا ===== -->
+<!-- الصق الـ Publisher ID بين العلامتين، شكله ca-pub-0000000000000000. لو سبتها فاضية مفيش أي إعلان ومفيش أي سطر من جوجل بيتحمل. -->
+<script>
+  window.NSK_ADSENSE_ID = ""; /* ← ca-pub-XXXXXXXXXXXXXX */
+  window.NSK_ADSENSE_SLOTS = { mid: "", end: "" }; /* ← أرقام وحدات الإعلان من أدسنس، لو حبيت */
+</script>
+
+<div class="nsk" dir="rtl" lang="ar">
+
+  <a class="nsk-skip" href="#codesGrid">تخطَّ إلى قائمة الأكواد</a>
+
+  <header class="nsk-hdr" id="top" role="banner">
+    <div class="nsk-hdr-in">
+      <a class="nsk-brand" href="#top" data-anchor><span class="nsk-mark">NG</span><b data-i18n="brand">أكواد نسك</b></a>
+      <nav class="nsk-nav" aria-label="أقسام الصفحة">
+        <a href="#codes" data-anchor data-i18n="nav.codes">الأكواد</a>
+        <a href="#add" data-anchor data-i18n="nav.add">ضيف كودك</a>
+        <a href="#faq" data-anchor data-i18n="nav.faq">أسئلة</a>
+        <a href="#pin" class="nsk-nav-cta" data-anchor data-i18n="nav.cta">كودي</a>
+      </nav>
+      <div class="nsk-tools">
+        <div class="nsk-lang" id="langWrap">
+          <button class="nsk-lang-btn" type="button" id="langBtn" aria-haspopup="listbox" aria-expanded="false" aria-label="اللغة">
+            <span class="nsk-flag" id="langFlag" aria-hidden="true"><svg viewBox="0 0 16 11"><rect width="16" height="11" fill="#0f6b3f"/><rect x="3.2" y="6.6" width="9.6" height="1.1" rx=".55" fill="#fff"/><rect x="3.2" y="8.2" width="6.4" height=".9" rx=".45" fill="#fff" opacity=".85"/></svg></span>
+            <span class="nsk-lang-code" id="langCode">AR</span>
+            <svg class="nsk-caret" width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+          </button>
+          <ul class="nsk-lang-list" id="langList" role="listbox" aria-label="اللغة"></ul>
+        </div>
+        <button class="nsk-theme" type="button" id="themeBtn" aria-label="الوضع الغامق" aria-pressed="false">
+          <svg class="nsk-ic-moon" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+          <svg class="nsk-ic-sun" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.2 5.2l1.4 1.4M17.4 17.4l1.4 1.4M18.8 5.2l-1.4 1.4M6.6 17.4l-1.4 1.4"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <section class="nsk-hero">
+    <span class="nsk-glow" aria-hidden="true"></span>
+    <span class="nsk-dawn" aria-hidden="true"></span>
+    <svg class="nsk-scene" viewBox="0 0 1200 700" preserveAspectRatio="xMidYMax slice" aria-hidden="true" focusable="false">
+      <defs>
+        <linearGradient id="nskGold" x1="0" y1="0" x2="1" y2="0">
+          <stop offset="0" stop-color="#f2d39a" stop-opacity="0"/>
+          <stop offset=".5" stop-color="#f2d39a" stop-opacity=".55"/>
+          <stop offset="1" stop-color="#f2d39a" stop-opacity="0"/>
+        </linearGradient>
+        <pattern id="nskMash" width="14" height="14" patternUnits="userSpaceOnUse">
+          <path d="M7 0 L14 7 L7 14 L0 7 Z" fill="none" stroke="currentColor" stroke-width=".7"/>
+          <circle cx="7" cy="7" r="1.4" fill="none" stroke="currentColor" stroke-width=".7"/>
+        </pattern>
+        <path id="nskArch" d="M0 190 V96 C0 44 26 16 46 0 C66 16 92 44 92 96 V190 Z"/>
+        <g id="nskMinaret">
+          <path d="M-7 0 h14 v-118 h-14 z"/>
+          <path d="M-13 -118 h26 l-13 -18 z"/>
+          <path d="M-10 -136 h20 v-8 h-20 z"/>
+          <path d="M0 -152 v-14"/>
+          <circle cx="0" cy="-168" r="3"/>
+        </g>
+      </defs>
+
+      <!-- ضوء الفجر المتحرك -->
+      <g class="nsk-ray" opacity=".5">
+        <rect x="-120" y="0" width="1440" height="700" fill="url(#nskGold)"/>
+      </g>
+
+      <!-- مآذن بعيدة -->
+      <g class="nsk-far" fill="currentColor" opacity=".17">
+        <use href="#nskMinaret" x="150" y="520" transform="scale(.85) translate(26 92)"/>
+        <use href="#nskMinaret" x="1040" y="520" transform="scale(1.05) translate(-48 -26)"/>
+        <use href="#nskMinaret" x="930" y="520" transform="scale(.7) translate(400 224)"/>
+        <rect x="0" y="352" width="1200" height="4"/>
+      </g>
+
+      <!-- رواق الأقواس -->
+      <g class="nsk-arches" fill="none" stroke="currentColor" opacity=".27">
+        <use href="#nskArch" x="20" y="360"/>
+        <use href="#nskArch" x="130" y="360"/>
+        <use href="#nskArch" x="240" y="360"/>
+        <use href="#nskArch" x="350" y="360"/>
+        <use href="#nskArch" x="460" y="360"/>
+        <use href="#nskArch" x="570" y="360"/>
+        <use href="#nskArch" x="680" y="360"/>
+        <use href="#nskArch" x="790" y="360"/>
+        <use href="#nskArch" x="900" y="360"/>
+        <use href="#nskArch" x="1010" y="360"/>
+        <path d="M0 360 H1200" stroke-width="1.2"/>
+      </g>
+
+      <!-- مشربية داخل قوسين -->
+      <g class="nsk-mash" fill="url(#nskMash)" opacity=".2">
+        <use href="#nskArch" x="460" y="360"/>
+        <use href="#nskArch" x="680" y="360"/>
+        <path d="M552 360 V96 C552 44 526 16 506 0 C486 16 460 44 460 96 V360 Z" fill="none"/>
+      </g>
+
+      <!-- قوس أمامي كبير -->
+      <g class="nsk-near" fill="none" stroke="currentColor" opacity=".32">
+        <path d="M-40 700 V300 C-40 150 130 40 250 0" stroke-width="2"/>
+        <path d="M1240 700 V300 C1240 150 1070 40 950 0" stroke-width="2"/>
+        <path d="M-40 700 V300 C-40 150 130 40 250 0" stroke-width="2" transform="translate(46 0)" opacity=".5"/>
+        <path d="M1240 700 V300 C1240 150 1070 40 950 0" stroke-width="2" transform="translate(-46 0)" opacity=".5"/>
+      </g>
+    </svg>
+    <div class="nsk-wrap">
+      <div class="nsk-hero-in">
+        <div class="nsk-hero-copy">
+          <span class="nsk-eyebrow"><i aria-hidden="true"></i> <span data-i18n="hero.eyebrow">تحدي نسك · مفتاح يومي لكل كود متبادل</span></span>
+          <h1 class="nsk-h1" data-i18n="hero.h1" data-i18n-html>انسخ كود نسك <span>وافتحه في التطبيق</span></h1>
+        </div>
+
+        <div class="nsk-hero-side">
+          <div class="nsk-pin" id="pin">
+            <div class="nsk-pin-label" data-i18n="pin.label">كودي · أول كود في الصفحة</div>
+            <div class="nsk-pin-code" id="pinCode">NG<span class="nsk-hy">-</span>HQVZPMZl</div>
+            <p class="nsk-pin-hint" data-i18n="pin.hint">استخدم الكود جوه تطبيق نسك، أو افتح اللينك وسجّل.</p>
+            <div class="nsk-pin-actions">
+              <button class="nsk-btn nsk-btn-gold" type="button" id="pinCopy" data-copy="NG-HQVZPMZl">
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2.5"/><path d="M6.5 15H5.5A2.5 2.5 0 0 1 3 12.5v-7A2.5 2.5 0 0 1 5.5 3h7A2.5 2.5 0 0 1 15 5.5v1"/></svg>
+                <span data-i18n="pin.copy">انسخ الكود</span>
+              </button>
+              <a class="nsk-btn nsk-btn-brand" id="pinOpen" href="https://services.nusuk.sa/app/?p=27&amp;id=NG-HQVZPMZl" target="_blank" rel="noopener">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h6v6"/><path d="M20 4l-8.5 8.5"/><path d="M18 14v4.5A2.5 2.5 0 0 1 15.5 21h-9A2.5 2.5 0 0 1 4 18.5v-9A2.5 2.5 0 0 1 6.5 7H11"/></svg>
+                <span data-i18n="pin.open">افتح في نسك</span>
+              </a>
+            </div>
+          </div>
+
+          <div class="nsk-or"><span data-i18n="hero.pathOwn">أو اكتب كودك انت واحفظه هنا</span></div>
+          <div class="nsk-own">
+            <input type="text" id="heroCode" inputmode="latin" autocomplete="off" spellcheck="false" placeholder="NG-XXXXXXXX" aria-label="كودك في نسك" data-i18n-aria="add.aria">
+            <button class="nsk-btn nsk-btn-primary" type="button" id="heroSave" data-i18n="add.btn">ضيف كودي</button>
+          </div>
+          <div class="nsk-status" id="heroStatus" role="status"></div>
+          <div class="nsk-paste" id="pasteBox">
+            <label class="nsk-paste-l" for="pasteIn" data-i18n="paste.label">عندك رسالة من نسك؟ الصقها هنا كاملة</label>
+            <textarea class="nsk-paste-t" id="pasteIn" rows="3" dir="auto" autocomplete="off" spellcheck="false"
+              placeholder="الصق الرسالة كاملة، أو اللينك، أو الكود" data-i18n-ph="paste.ph"></textarea>
+            <button class="nsk-btn nsk-btn-brand nsk-paste-btn" type="button" id="pasteBtn" data-i18n="paste.btn">طلّع الكود</button>
+            <div class="nsk-found" id="pasteOut">
+              <span class="nsk-found-l" data-i18n="paste.found">الكود اللي في الرسالة</span>
+              <b class="nsk-found-code" id="pasteCode" dir="ltr">NG-XXXX</b>
+              <div class="nsk-found-acts">
+                <button class="nsk-btn nsk-btn-gold" type="button" id="pasteAdd" data-i18n="paste.add">أضيف الكود</button>
+                <button class="nsk-btn nsk-btn-ghost" type="button" id="pasteCopy" data-i18n="paste.copy">انسخ الكود</button>
+              </div>
+            </div>
+            <div class="nsk-status" id="pasteStatus" role="status"></div>
+            <p class="nsk-paste-note" data-i18n="paste.note">كل حاجة بتحصل في المتصفح بتاعك. مفيش إرسال ولا حاجة بتتجمع.</p>
+          </div>
+
+          <div class="nsk-share" id="heroShare">
+            <a class="nsk-btn nsk-btn-brand" id="heroWa" href="#" target="_blank" rel="noopener" data-i18n="add.wa">ابعته واتساب</a>
+            <button class="nsk-btn nsk-btn-soft" type="button" id="heroCopy" data-copy="" data-i18n="add.copy">انسخ كودي</button>
+          </div>
+
+          <p class="nsk-back" id="backNote" hidden></p>
+
+          <a class="nsk-jump" href="#codes" data-anchor>
+            <span data-i18n="hero.listCta">شوف الأكواد الجاهزة</span>
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14"/><path d="M6 13l6 6 6-6"/></svg>
+          </a>
+        </div>
+
+        <div class="nsk-hero-mood">
+          <p class="nsk-epigraph" data-i18n="hero.epigraph">فيه مكان كل واحد فينا بيتمنى يقف فيه مرة. المشوار طويل، بس بيبدأ بحاجة صغيرة.</p>
+          <p class="nsk-lede" data-i18n="hero.lede">كل كود بتستخدمه جوه تطبيق نسك بيوصلك مفتاح لليوم. الكود اللي تحت هو كودي، وأي كود تاني في القائمة جاهز للنسخ، وكودك انت كمان تقدر تشاركه من هنا.</p>
+        </div>
+      </div>
+
+      <div class="nsk-hero-meta">
+        <span><b id="heroCount">17</b> <span data-i18n="meta.codes">كود في القائمة</span></span>
+        <span data-i18n="meta.updated" data-i18n-html>آخر تحديث: <b>14 ديسمبر 2026</b></span>
+        <span data-i18n="meta.free">مجاني · من غير تسجيل</span>
+      </div>
+    </div>
+  </section>
+
+  <main id="main" role="main">
+    <section class="nsk-sec" id="how">
+      <div class="nsk-wrap">
+        <div class="nsk-sec-head nsk-rev">
+          <span class="nsk-kicker" data-i18n="how.kicker">إزاي تستخدم الكود</span>
+          <h2 class="nsk-h2" data-i18n="how.h2">أربع خطوات، من غير أي تسجيل</h2>
+          <p class="nsk-sub" data-i18n="how.sub">التطبيق هو اللي بيحسب المفاتيح والسحب. الصفحة دي بس بتجمّع الأكواد اللي بيشاركها الناس.</p>
+        </div>
+        <div class="nsk-steps">
+          <div class="nsk-step nsk-rev"><i>01</i><b data-i18n="step1.t">انسخ كود</b><p data-i18n="step1.p">اضغط «انسخ» على أي كارت، أو افتحه في البوب أب وشوفه بحجم أكبر.</p></div>
+          <div class="nsk-step nsk-rev"><i>02</i><b data-i18n="step2.t">افتح تطبيق نسك</b><p data-i18n="step2.p">سجّل دخول، ودوّر على المكان اللي بيتكتب فيه الكود.</p></div>
+          <div class="nsk-step nsk-rev"><i>03</i><b data-i18n="step3.t">أكّد الكود</b><p data-i18n="step3.p">لو التطبيق قبله تمام. لو رفضه، جرّب كود تاني من القائمة.</p></div>
+          <div class="nsk-step nsk-rev"><i>04</i><b data-i18n="step4.t">شارك كودك</b><p data-i18n="step4.p">كودك انت كمان ممكن ياخد مفاتيح لما حد تاني يستخدمه. ضيفه هنا بضغطة، وابعته لأصحابك.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="nsk-sec nsk-sec-alt" id="codes">
+      <div class="nsk-wrap">
+        <div class="nsk-sec-head nsk-rev">
+          <span class="nsk-kicker" data-i18n="codes.kicker">القائمة</span>
+          <h2 class="nsk-h2" data-i18n="codes.h2">أكواد جاهزة للنسخ</h2>
+          <p class="nsk-sub" data-i18n="codes.sub">الأكواد حساسة لحالة الأحرف، فانسخ بدل ما تكتب. القائمة بتتغير بسرعة، ولو كود مش شغال جرّب اللي بعده.</p>
+        </div>
+
+        <div class="nsk-toolbar nsk-rev">
+          <div class="nsk-search">
+            <span class="nsk-ic" aria-hidden="true">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.6-3.6"/></svg>
+            </span>
+            <input type="search" id="search" inputmode="latin" autocomplete="off" spellcheck="false" placeholder="دوّر على كود… مثال: HQVZ" aria-label="ابحث في الأكواد" data-i18n-ph="search.ph" data-i18n-aria="search.aria">
+            <button class="nsk-clr" type="button" id="searchClr" aria-label="امسح البحث" data-i18n-aria="search.clr">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>
+            </button>
+          </div>
+          <div class="nsk-chips" role="group" aria-label="فلتر الأكواد">
+            <button class="nsk-chip is-on" type="button" data-filter="all" data-i18n="chip.all">الكل</button>
+            <button class="nsk-chip" type="button" data-filter="new" data-i18n="chip.new">جديد</button>
+          </div>
+        </div>
+
+        <p class="nsk-count" id="codesCount">بيظهر 17 من 17 كود</p>
+        <div class="nsk-grid" id="codesGrid">
+          <article class="nsk-card" data-code="NG-HQVZPMZl" data-mine="1">
+            <div class="nsk-card-main">
+              <div class="nsk-bdgs"><span class="nsk-bdg nsk-bdg-mine" data-bdg="mine">كودي</span></div>
+              <button type="button" class="nsk-code" data-code="NG-HQVZPMZl" aria-label="اعرض الكود NG-HQVZPMZl بحجم أكبر">NG<span class="nsk-hy">-</span>HQVZPMZl</button>
+            </div>
+            <div class="nsk-card-actions">
+              <button type="button" class="nsk-btn nsk-btn-primary" data-copy="NG-HQVZPMZl"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2.5"/><path d="M6.5 15H5.5A2.5 2.5 0 0 1 3 12.5v-7A2.5 2.5 0 0 1 5.5 3h7A2.5 2.5 0 0 1 15 5.5v1"/></svg><span>انسخ</span></button>
+              <a class="nsk-icbtn" href="https://services.nusuk.sa/app/?p=27&id=NG-HQVZPMZl" target="_blank" rel="noopener" aria-label="افتح الكود NG-HQVZPMZl في تطبيق نسك" title="افتح الكود NG-HQVZPMZl في تطبيق نسك"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h6v6"/><path d="M20 4l-8.5 8.5"/><path d="M18 14v4.5A2.5 2.5 0 0 1 15.5 21h-9A2.5 2.5 0 0 1 4 18.5v-9A2.5 2.5 0 0 1 6.5 7H11"/></svg></a>
+            </div>
+          </article>
+          <article class="nsk-card" data-code="NG-1nHibVeK">
+            <div class="nsk-card-main">
+              <button type="button" class="nsk-code" data-code="NG-1nHibVeK" aria-label="اعرض الكود NG-1nHibVeK بحجم أكبر">NG<span class="nsk-hy">-</span>1nHibVeK</button>
+            </div>
+            <div class="nsk-card-actions">
+              <button type="button" class="nsk-btn nsk-btn-primary" data-copy="NG-1nHibVeK"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2.5"/><path d="M6.5 15H5.5A2.5 2.5 0 0 1 3 12.5v-7A2.5 2.5 0 0 1 5.5 3h7A2.5 2.5 0 0 1 15 5.5v1"/></svg><span>انسخ</span></button>
+              <a class="nsk-icbtn" href="https://services.nusuk.sa/app/?p=27&id=NG-1nHibVeK" target="_blank" rel="noopener" aria-label="افتح الكود NG-1nHibVeK في تطبيق نسك" title="افتح الكود NG-1nHibVeK في تطبيق نسك"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h6v6"/><path d="M20 4l-8.5 8.5"/><path d="M18 14v4.5A2.5 2.5 0 0 1 15.5 21h-9A2.5 2.5 0 0 1 4 18.5v-9A2.5 2.5 0 0 1 6.5 7H11"/></svg></a>
+            </div>
+          </article>
+          <article class="nsk-card" data-code="NG-5BE4Ocf5">
+            <div class="nsk-card-main">
+              <button type="button" class="nsk-code" data-code="NG-5BE4Ocf5" aria-label="اعرض الكود NG-5BE4Ocf5 بحجم أكبر">NG<span class="nsk-hy">-</span>5BE4Ocf5</button>
+            </div>
+            <div class="nsk-card-actions">
+              <button type="button" class="nsk-btn nsk-btn-primary" data-copy="NG-5BE4Ocf5"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2.5"/><path d="M6.5 15H5.5A2.5 2.5 0 0 1 3 12.5v-7A2.5 2.5 0 0 1 5.5 3h7A2.5 2.5 0 0 1 15 5.5v1"/></svg><span>انسخ</span></button>
+              <a class="nsk-icbtn" href="https://services.nusuk.sa/app/?p=27&id=NG-5BE4Ocf5" target="_blank" rel="noopener" aria-label="افتح الكود NG-5BE4Ocf5 في تطبيق نسك" title="افتح الكود NG-5BE4Ocf5 في تطبيق نسك"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h6v6"/><path d="M20 4l-8.5 8.5"/><path d="M18 14v4.5A2.5 2.5 0 0 1 15.5 21h-9A2.5 2.5 0 0 1 4 18.5v-9A2.5 2.5 0 0 1 6.5 7H11"/></svg></a>
+            </div>
+          </article>
+          <article class="nsk-card" data-code="NG-5LqBYchP">
+            <div class="nsk-card-main">
+              <button type="button" class="nsk-code" data-code="NG-5LqBYchP" aria-label="اعرض الكود NG-5LqBYchP بحجم أكبر">NG<span class="nsk-hy">-</span>5LqBYchP</button>
+            </div>
+            <div class="nsk-card-actions">
+              <button type="button" class="nsk-btn nsk-btn-primary" data-copy="NG-5LqBYchP"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2.5"/><path d="M6.5 15H5.5A2.5 2.5 0 0 1 3 12.5v-7A2.5 2.5 0 0 1 5.5 3h7A2.5 2.5 0 0 1 15 5.5v1"/></svg><span>انسخ</span></button>
+              <a class="nsk-icbtn" href="https://services.nusuk.sa/app/?p=27&id=NG-5LqBYchP" target="_blank" rel="noopener" aria-label="افتح الكود NG-5LqBYchP في تطبيق نسك" title="افتح الكود NG-5LqBYchP في تطبيق نسك"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h6v6"/><path d="M20 4l-8.5 8.5"/><path d="M18 14v4.5A2.5 2.5 0 0 1 15.5 21h-9A2.5 2.5 0 0 1 4 18.5v-9A2.5 2.5 0 0 1 6.5 7H11"/></svg></a>
+            </div>
+          </article>
+          <article class="nsk-card" data-code="NG-6ahfKGyJ">
+            <div class="nsk-card-main">
+              <button type="button" class="nsk-code" data-code="NG-6ahfKGyJ" aria-label="اعرض الكود NG-6ahfKGyJ بحجم أكبر">NG<span class="nsk-hy">-</span>6ahfKGyJ</button>
+            </div>
+            <div class="nsk-card-actions">
+              <button type="button" class="nsk-btn nsk-btn-primary" data-copy="NG-6ahfKGyJ"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2.5"/><path d="M6.5 15H5.5A2.5 2.5 0 0 1 3 12.5v-7A2.5 2.5 0 0 1 5.5 3h7A2.5 2.5 0 0 1 15 5.5v1"/></svg><span>انسخ</span></button>
+              <a class="nsk-icbtn" href="https://services.nusuk.sa/app/?p=27&id=NG-6ahfKGyJ" target="_blank" rel="noopener" aria-label="افتح الكود NG-6ahfKGyJ في تطبيق نسك" title="افتح الكود NG-6ahfKGyJ في تطبيق نسك"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h6v6"/><path d="M20 4l-8.5 8.5"/><path d="M18 14v4.5A2.5 2.5 0 0 1 15.5 21h-9A2.5 2.5 0 0 1 4 18.5v-9A2.5 2.5 0 0 1 6.5 7H11"/></svg></a>
+            </div>
+          </article>
+          <article class="nsk-card" data-code="NG-8XZVejSS">
+            <div class="nsk-card-main">
+              <button type="button" class="nsk-code" data-code="NG-8XZVejSS" aria-label="اعرض الكود NG-8XZVejSS بحجم أكبر">NG<span class="nsk-hy">-</span>8XZVejSS</button>
+            </div>
+            <div class="nsk-card-actions">
+              <button type="button" class="nsk-btn nsk-btn-primary" data-copy="NG-8XZVejSS"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2.5"/><path d="M6.5 15H5.5A2.5 2.5 0 0 1 3 12.5v-7A2.5 2.5 0 0 1 5.5 3h7A2.5 2.5 0 0 1 15 5.5v1"/></svg><span>انسخ</span></button>
+              <a class="nsk-icbtn" href="https://services.nusuk.sa/app/?p=27&id=NG-8XZVejSS" target="_blank" rel="noopener" aria-label="افتح الكود NG-8XZVejSS في تطبيق نسك" title="افتح الكود NG-8XZVejSS في تطبيق نسك"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h6v6"/><path d="M20 4l-8.5 8.5"/><path d="M18 14v4.5A2.5 2.5 0 0 1 15.5 21h-9A2.5 2.5 0 0 1 4 18.5v-9A2.5 2.5 0 0 1 6.5 7H11"/></svg></a>
+            </div>
+          </article>
+          <article class="nsk-card" data-code="NG-A76MpyG2">
+            <div class="nsk-card-main">
+              <button type="button" class="nsk-code" data-code="NG-A76MpyG2" aria-label="اعرض الكود NG-A76MpyG2 بحجم أكبر">NG<span class="nsk-hy">-</span>A76MpyG2</button>
+            </div>
+            <div class="nsk-card-actions">
+              <button type="button" class="nsk-btn nsk-btn-primary" data-copy="NG-A76MpyG2"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2.5"/><path d="M6.5 15H5.5A2.5 2.5 0 0 1 3 12.5v-7A2.5 2.5 0 0 1 5.5 3h7A2.5 2.5 0 0 1 15 5.5v1"/></svg><span>انسخ</span></button>
+              <a class="nsk-icbtn" href="https://services.nusuk.sa/app/?p=27&id=NG-A76MpyG2" target="_blank" rel="noopener" aria-label="افتح الكود NG-A76MpyG2 في تطبيق نسك" title="افتح الكود NG-A76MpyG2 في تطبيق نسك"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h6v6"/><path d="M20 4l-8.5 8.5"/><path d="M18 14v4.5A2.5 2.5 0 0 1 15.5 21h-9A2.5 2.5 0 0 1 4 18.5v-9A2.5 2.5 0 0 1 6.5 7H11"/></svg></a>
+            </div>
+          </article>
+          <article class="nsk-card" data-code="NG-BcCjkTl6">
+            <div class="nsk-card-main">
+              <button type="button" class="nsk-code" data-code="NG-BcCjkTl6" aria-label="اعرض الكود NG-BcCjkTl6 بحجم أكبر">NG<span class="nsk-hy">-</span>BcCjkTl6</button>
+            </div>
+            <div class="nsk-card-actions">
+              <button type="button" class="nsk-btn nsk-btn-primary" data-copy="NG-BcCjkTl6"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2.5"/><path d="M6.5 15H5.5A2.5 2.5 0 0 1 3 12.5v-7A2.5 2.5 0 0 1 5.5 3h7A2.5 2.5 0 0 1 15 5.5v1"/></svg><span>انسخ</span></button>
+              <a class="nsk-icbtn" href="https://services.nusuk.sa/app/?p=27&id=NG-BcCjkTl6" target="_blank" rel="noopener" aria-label="افتح الكود NG-BcCjkTl6 في تطبيق نسك" title="افتح الكود NG-BcCjkTl6 في تطبيق نسك"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h6v6"/><path d="M20 4l-8.5 8.5"/><path d="M18 14v4.5A2.5 2.5 0 0 1 15.5 21h-9A2.5 2.5 0 0 1 4 18.5v-9A2.5 2.5 0 0 1 6.5 7H11"/></svg></a>
+            </div>
+          </article>
+          <article class="nsk-card" data-code="NG-EcPqK0ic">
+            <div class="nsk-card-main">
+              <button type="button" class="nsk-code" data-code="NG-EcPqK0ic" aria-label="اعرض الكود NG-EcPqK0ic بحجم أكبر">NG<span class="nsk-hy">-</span>EcPqK0ic</button>
+            </div>
+            <div class="nsk-card-actions">
+              <button type="button" class="nsk-btn nsk-btn-primary" data-copy="NG-EcPqK0ic"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2.5"/><path d="M6.5 15H5.5A2.5 2.5 0 0 1 3 12.5v-7A2.5 2.5 0 0 1 5.5 3h7A2.5 2.5 0 0 1 15 5.5v1"/></svg><span>انسخ</span></button>
+              <a class="nsk-icbtn" href="https://services.nusuk.sa/app/?p=27&id=NG-EcPqK0ic" target="_blank" rel="noopener" aria-label="افتح الكود NG-EcPqK0ic في تطبيق نسك" title="افتح الكود NG-EcPqK0ic في تطبيق نسك"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h6v6"/><path d="M20 4l-8.5 8.5"/><path d="M18 14v4.5A2.5 2.5 0 0 1 15.5 21h-9A2.5 2.5 0 0 1 4 18.5v-9A2.5 2.5 0 0 1 6.5 7H11"/></svg></a>
+            </div>
+          </article>
+          <article class="nsk-card" data-code="NG-FM9wQa6S">
+            <div class="nsk-card-main">
+              <button type="button" class="nsk-code" data-code="NG-FM9wQa6S" aria-label="اعرض الكود NG-FM9wQa6S بحجم أكبر">NG<span class="nsk-hy">-</span>FM9wQa6S</button>
+            </div>
+            <div class="nsk-card-actions">
+              <button type="button" class="nsk-btn nsk-btn-primary" data-copy="NG-FM9wQa6S"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2.5"/><path d="M6.5 15H5.5A2.5 2.5 0 0 1 3 12.5v-7A2.5 2.5 0 0 1 5.5 3h7A2.5 2.5 0 0 1 15 5.5v1"/></svg><span>انسخ</span></button>
+              <a class="nsk-icbtn" href="https://services.nusuk.sa/app/?p=27&id=NG-FM9wQa6S" target="_blank" rel="noopener" aria-label="افتح الكود NG-FM9wQa6S في تطبيق نسك" title="افتح الكود NG-FM9wQa6S في تطبيق نسك"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h6v6"/><path d="M20 4l-8.5 8.5"/><path d="M18 14v4.5A2.5 2.5 0 0 1 15.5 21h-9A2.5 2.5 0 0 1 4 18.5v-9A2.5 2.5 0 0 1 6.5 7H11"/></svg></a>
+            </div>
+          </article>
+          <article class="nsk-card" data-code="NG-GTqkdX1D">
+            <div class="nsk-card-main">
+              <button type="button" class="nsk-code" data-code="NG-GTqkdX1D" aria-label="اعرض الكود NG-GTqkdX1D بحجم أكبر">NG<span class="nsk-hy">-</span>GTqkdX1D</button>
+            </div>
+            <div class="nsk-card-actions">
+              <button type="button" class="nsk-btn nsk-btn-primary" data-copy="NG-GTqkdX1D"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2.5"/><path d="M6.5 15H5.5A2.5 2.5 0 0 1 3 12.5v-7A2.5 2.5 0 0 1 5.5 3h7A2.5 2.5 0 0 1 15 5.5v1"/></svg><span>انسخ</span></button>
+              <a class="nsk-icbtn" href="https://services.nusuk.sa/app/?p=27&id=NG-GTqkdX1D" target="_blank" rel="noopener" aria-label="افتح الكود NG-GTqkdX1D في تطبيق نسك" title="افتح الكود NG-GTqkdX1D في تطبيق نسك"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h6v6"/><path d="M20 4l-8.5 8.5"/><path d="M18 14v4.5A2.5 2.5 0 0 1 15.5 21h-9A2.5 2.5 0 0 1 4 18.5v-9A2.5 2.5 0 0 1 6.5 7H11"/></svg></a>
+            </div>
+          </article>
+          <article class="nsk-card" data-code="NG-HveyHHd8">
+            <div class="nsk-card-main">
+              <button type="button" class="nsk-code" data-code="NG-HveyHHd8" aria-label="اعرض الكود NG-HveyHHd8 بحجم أكبر">NG<span class="nsk-hy">-</span>HveyHHd8</button>
+            </div>
+            <div class="nsk-card-actions">
+              <button type="button" class="nsk-btn nsk-btn-primary" data-copy="NG-HveyHHd8"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2.5"/><path d="M6.5 15H5.5A2.5 2.5 0 0 1 3 12.5v-7A2.5 2.5 0 0 1 5.5 3h7A2.5 2.5 0 0 1 15 5.5v1"/></svg><span>انسخ</span></button>
+              <a class="nsk-icbtn" href="https://services.nusuk.sa/app/?p=27&id=NG-HveyHHd8" target="_blank" rel="noopener" aria-label="افتح الكود NG-HveyHHd8 في تطبيق نسك" title="افتح الكود NG-HveyHHd8 في تطبيق نسك"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h6v6"/><path d="M20 4l-8.5 8.5"/><path d="M18 14v4.5A2.5 2.5 0 0 1 15.5 21h-9A2.5 2.5 0 0 1 4 18.5v-9A2.5 2.5 0 0 1 6.5 7H11"/></svg></a>
+            </div>
+          </article>
+          <article class="nsk-card" data-code="NG-KKkvVGFp">
+            <div class="nsk-card-main">
+              <button type="button" class="nsk-code" data-code="NG-KKkvVGFp" aria-label="اعرض الكود NG-KKkvVGFp بحجم أكبر">NG<span class="nsk-hy">-</span>KKkvVGFp</button>
+            </div>
+            <div class="nsk-card-actions">
+              <button type="button" class="nsk-btn nsk-btn-primary" data-copy="NG-KKkvVGFp"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2.5"/><path d="M6.5 15H5.5A2.5 2.5 0 0 1 3 12.5v-7A2.5 2.5 0 0 1 5.5 3h7A2.5 2.5 0 0 1 15 5.5v1"/></svg><span>انسخ</span></button>
+              <a class="nsk-icbtn" href="https://services.nusuk.sa/app/?p=27&id=NG-KKkvVGFp" target="_blank" rel="noopener" aria-label="افتح الكود NG-KKkvVGFp في تطبيق نسك" title="افتح الكود NG-KKkvVGFp في تطبيق نسك"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h6v6"/><path d="M20 4l-8.5 8.5"/><path d="M18 14v4.5A2.5 2.5 0 0 1 15.5 21h-9A2.5 2.5 0 0 1 4 18.5v-9A2.5 2.5 0 0 1 6.5 7H11"/></svg></a>
+            </div>
+          </article>
+          <article class="nsk-card" data-code="NG-XVyuY6ff" data-new="1">
+            <div class="nsk-card-main">
+              <div class="nsk-bdgs"><span class="nsk-bdg nsk-bdg-new" data-bdg="new" title="من أحدث الأكواد اللي اتضافت للقائمة">جديد</span></div>
+              <button type="button" class="nsk-code" data-code="NG-XVyuY6ff" aria-label="اعرض الكود NG-XVyuY6ff بحجم أكبر">NG<span class="nsk-hy">-</span>XVyuY6ff</button>
+            </div>
+            <div class="nsk-card-actions">
+              <button type="button" class="nsk-btn nsk-btn-primary" data-copy="NG-XVyuY6ff"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2.5"/><path d="M6.5 15H5.5A2.5 2.5 0 0 1 3 12.5v-7A2.5 2.5 0 0 1 5.5 3h7A2.5 2.5 0 0 1 15 5.5v1"/></svg><span>انسخ</span></button>
+              <a class="nsk-icbtn" href="https://services.nusuk.sa/app/?p=27&id=NG-XVyuY6ff" target="_blank" rel="noopener" aria-label="افتح الكود NG-XVyuY6ff في تطبيق نسك" title="افتح الكود NG-XVyuY6ff في تطبيق نسك"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h6v6"/><path d="M20 4l-8.5 8.5"/><path d="M18 14v4.5A2.5 2.5 0 0 1 15.5 21h-9A2.5 2.5 0 0 1 4 18.5v-9A2.5 2.5 0 0 1 6.5 7H11"/></svg></a>
+            </div>
+          </article>
+          <article class="nsk-card" data-code="NG-ajoKxTFr" data-new="1">
+            <div class="nsk-card-main">
+              <div class="nsk-bdgs"><span class="nsk-bdg nsk-bdg-new" data-bdg="new" title="من أحدث الأكواد اللي اتضافت للقائمة">جديد</span></div>
+              <button type="button" class="nsk-code" data-code="NG-ajoKxTFr" aria-label="اعرض الكود NG-ajoKxTFr بحجم أكبر">NG<span class="nsk-hy">-</span>ajoKxTFr</button>
+            </div>
+            <div class="nsk-card-actions">
+              <button type="button" class="nsk-btn nsk-btn-primary" data-copy="NG-ajoKxTFr"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2.5"/><path d="M6.5 15H5.5A2.5 2.5 0 0 1 3 12.5v-7A2.5 2.5 0 0 1 5.5 3h7A2.5 2.5 0 0 1 15 5.5v1"/></svg><span>انسخ</span></button>
+              <a class="nsk-icbtn" href="https://services.nusuk.sa/app/?p=27&id=NG-ajoKxTFr" target="_blank" rel="noopener" aria-label="افتح الكود NG-ajoKxTFr في تطبيق نسك" title="افتح الكود NG-ajoKxTFr في تطبيق نسك"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h6v6"/><path d="M20 4l-8.5 8.5"/><path d="M18 14v4.5A2.5 2.5 0 0 1 15.5 21h-9A2.5 2.5 0 0 1 4 18.5v-9A2.5 2.5 0 0 1 6.5 7H11"/></svg></a>
+            </div>
+          </article>
+          <article class="nsk-card" data-code="NG-b974VVeP" data-new="1">
+            <div class="nsk-card-main">
+              <div class="nsk-bdgs"><span class="nsk-bdg nsk-bdg-new" data-bdg="new" title="من أحدث الأكواد اللي اتضافت للقائمة">جديد</span></div>
+              <button type="button" class="nsk-code" data-code="NG-b974VVeP" aria-label="اعرض الكود NG-b974VVeP بحجم أكبر">NG<span class="nsk-hy">-</span>b974VVeP</button>
+            </div>
+            <div class="nsk-card-actions">
+              <button type="button" class="nsk-btn nsk-btn-primary" data-copy="NG-b974VVeP"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2.5"/><path d="M6.5 15H5.5A2.5 2.5 0 0 1 3 12.5v-7A2.5 2.5 0 0 1 5.5 3h7A2.5 2.5 0 0 1 15 5.5v1"/></svg><span>انسخ</span></button>
+              <a class="nsk-icbtn" href="https://services.nusuk.sa/app/?p=27&id=NG-b974VVeP" target="_blank" rel="noopener" aria-label="افتح الكود NG-b974VVeP في تطبيق نسك" title="افتح الكود NG-b974VVeP في تطبيق نسك"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h6v6"/><path d="M20 4l-8.5 8.5"/><path d="M18 14v4.5A2.5 2.5 0 0 1 15.5 21h-9A2.5 2.5 0 0 1 4 18.5v-9A2.5 2.5 0 0 1 6.5 7H11"/></svg></a>
+            </div>
+          </article>
+          <article class="nsk-card" data-code="NG-eznkmnTu" data-new="1">
+            <div class="nsk-card-main">
+              <div class="nsk-bdgs"><span class="nsk-bdg nsk-bdg-new" data-bdg="new" title="من أحدث الأكواد اللي اتضافت للقائمة">جديد</span></div>
+              <button type="button" class="nsk-code" data-code="NG-eznkmnTu" aria-label="اعرض الكود NG-eznkmnTu بحجم أكبر">NG<span class="nsk-hy">-</span>eznkmnTu</button>
+            </div>
+            <div class="nsk-card-actions">
+              <button type="button" class="nsk-btn nsk-btn-primary" data-copy="NG-eznkmnTu"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2.5"/><path d="M6.5 15H5.5A2.5 2.5 0 0 1 3 12.5v-7A2.5 2.5 0 0 1 5.5 3h7A2.5 2.5 0 0 1 15 5.5v1"/></svg><span>انسخ</span></button>
+              <a class="nsk-icbtn" href="https://services.nusuk.sa/app/?p=27&id=NG-eznkmnTu" target="_blank" rel="noopener" aria-label="افتح الكود NG-eznkmnTu في تطبيق نسك" title="افتح الكود NG-eznkmnTu في تطبيق نسك"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h6v6"/><path d="M20 4l-8.5 8.5"/><path d="M18 14v4.5A2.5 2.5 0 0 1 15.5 21h-9A2.5 2.5 0 0 1 4 18.5v-9A2.5 2.5 0 0 1 6.5 7H11"/></svg></a>
+            </div>
+          </article>
+        </div>
+
+        <div class="nsk-ad" id="adMid" aria-hidden="true"></div>
+
+        <div class="nsk-empty" id="empty">
+          <b data-i18n="empty.t">مفيش كود بالشكل ده</b>
+          <p data-i18n="empty.p">جرّب جزء من الكود بس، مثلًا الحروف اللي في النص، من غير شرطة.</p>
+          <button class="nsk-btn nsk-btn-soft" type="button" id="emptyClr" data-i18n="empty.btn">امسح البحث وارجع للكل</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="nsk-sec" id="add">
+      <div class="nsk-wrap">
+        <div class="nsk-add nsk-rev">
+          <span class="nsk-kicker" data-i18n="add.kicker">كودك انت</span>
+          <h2 class="nsk-h2" data-i18n="add.h2">ضيف كودك للقائمة</h2>
+          <p class="nsk-sub" data-i18n="add.sub">اكتب كودك اللي في تطبيق نسك، وهيظهر فوق القائمة عندك انت بس، وتقدر تبعته لأصحابك بضغطة.</p>
+          <div class="nsk-field">
+            <input type="text" id="myCode" inputmode="latin" autocomplete="off" spellcheck="false" placeholder="NG-XXXXXXXX" aria-label="كودك في نسك" data-i18n-aria="add.aria">
+            <button class="nsk-btn nsk-btn-primary" type="button" id="addSave" data-i18n="add.btn">ضيف كودي</button>
+          </div>
+          <div class="nsk-status" id="addStatus" role="status"></div>
+          <div class="nsk-share" id="shareRow">
+            <a class="nsk-btn nsk-btn-brand" id="shareWa" href="#" target="_blank" rel="noopener" data-i18n="add.wa">ابعته واتساب</a>
+            <button class="nsk-btn nsk-btn-soft" type="button" id="shareCopy" data-copy="" data-i18n="add.copy">انسخ كودي</button>
+          </div>
+          <p class="nsk-note" data-i18n="add.note">الكود بيتسجل في المتصفح بتاعك بس. مفيش سيرفر هنا، ومفيش إيميل ولا رقم تليفون، ومحدش بيشوف كودك غيرك.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="nsk-sec" id="own">
+      <div class="nsk-wrap">
+        <div class="nsk-sec-head nsk-rev">
+          <span class="nsk-kicker" data-i18n="own.kicker">كودك انت</span>
+          <h2 class="nsk-h2" data-i18n="own.h2">إزاي تجيب كودك من نسك</h2>
+        </div>
+        <div class="nsk-steps nsk-rev">
+          <div class="nsk-step nsk-step-in"><i>01</i><p data-i18n="own.s1">نزّل تطبيق نسك الرسمي وسجّل دخول.</p></div>
+          <div class="nsk-step nsk-step-in"><i>02</i><p data-i18n="own.s2">دوّر جوه التطبيق على قسم التحدي أو الدعوات.</p></div>
+          <div class="nsk-step nsk-step-in"><i>03</i><p data-i18n="own.s3">كودك بيبدأ بـ NG- وبعده حروف أو أرقام (غالبًا 8). انسخه، متكتبهوش.</p></div>
+          <div class="nsk-step nsk-step-in"><i>04</i><p data-i18n="own.s4">الصقه تحت، وهيطلعلك رسالة ولينك جاهزين للإرسال.</p></div>
+        </div>
+        <p class="nsk-sub nsk-rev" style="margin-top:12px" data-i18n="own.note">أنا مش شايف جوه تطبيقك، فأسماء الشاشات ممكن تختلف عن اللي بوصفه. امشي على المعنى مش على اللفظ.</p>
+
+        <div class="nsk-faq nsk-rev">
+          <details><summary data-i18n="q1">إيه الفرق بين الكود والمفتاح؟</summary><p data-i18n="a1">الكود نص بيبدأ بـ NG- وبتلصقه جوه التطبيق. المفتاح هو اللي التطبيق بيعدّه لك ويستخدمه في فتح الأسئلة ودخول السحب.</p></details>
+          <details><summary data-i18n="q2">الكود بيتقبل أكتر من مرة؟</summary><p data-i18n="a2">كل كود بيتقبل مرة واحدة لكل حساب. لو التطبيق قال «تم استخدام الرمز سابقاً»، جرّب كود تاني من القائمة.</p></details>
+          <details><summary data-i18n="q3">كودي مش بيجيب مفاتيح، ليه؟</summary><p data-i18n="a3">المفتاح بييجي لما حد تاني يلصق كودك والتطبيق يقبله. مشاركة اللينك لوحدها مش بتديك مفتاح.</p></details>
+          <details><summary data-i18n="q4">الأكواد دي مجانية؟</summary><p data-i18n="a4">أيوه، ومفيش أي رسوم. أي حد يطلب منك فلوس مقابل مفاتيح أو «تفعيل» بيحاول يحتال عليك.</p></details>
+          <details><summary data-i18n="q5">الفايزين بيتعلنوا فين؟</summary><p data-i18n="a5" data-i18n-html>نسك بتعلن الفايزين ومواعيد السحب على حساباتها الرسمية، ومنها صفحة <a href="https://www.facebook.com/MyNusuk/" target="_blank" rel="noopener">MyNusuk على فيسبوك</a>. الصفحة دي مش بتعلن نتايج ومش بتعرف مين فاز.</p></details>
+          <details><summary data-i18n="q6">الصفحة دي تابعة لنسك؟</summary><p data-i18n="a6">لأ. دي صفحة مستقلة، مش تابعة لتطبيق نسك ولا لوزارة الحج والعمرة. نسك هي اللي بتحدد المسابقة وشروطها وجوايزها.</p></details>
+          <details><summary data-i18n="q7">ليه الكود بيقول «الرمز غير صحيح»؟</summary><p data-i18n="a7">غالبًا في مسافة زيادة أو حرف كبير/صغير مختلف، لأن الأكواد حساسة لحالة الأحرف. انسخ بدل ما تكتب.</p></details>
+        </div>
+        <div class="nsk-ad" id="adEnd" aria-hidden="true"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="nsk-foot" role="contentinfo">
+    <div class="nsk-foot-in">
+      <div class="nsk-foot-top"><span class="nsk-mark" aria-hidden="true">NG</span><b data-i18n="brand">أكواد نسك</b></div>
+      <p data-i18n="foot.1" data-i18n-html><b>تنويه:</b> صفحة مستقلة لتبادل أكواد تحدي نسك، مش تابعة لتطبيق نسك ولا لوزارة الحج والعمرة السعودية.</p>
+      <p data-i18n="foot.2">الأكواد شاركها مشاركون على مواقع تبادل عامة وبتتغير بسرعة. راجع الكود جوه التطبيق، ولو مش شغال جرّب اللي بعده.</p>
+      <div class="nsk-soc">
+        <b class="nsk-soc-l" data-i18n="soc.label">روابط التواصل الاجتماعي</b>
+        <ul class="nsk-soc-list">
+          <li><a href="https://www.facebook.com/MyNusuk" target="_blank" rel="noopener" aria-label="Facebook" title="Facebook"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg></a></li>
+          <li><a href="https://www.instagram.com/mynusuk" target="_blank" rel="noopener" aria-label="Instagram" title="Instagram"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12s.014 3.668.072 4.948c.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24s3.668-.014 4.948-.072c4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948s-.014-3.667-.072-4.947c-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zM12 16a4 4 0 110-8 4 4 0 010 8zm6.406-11.845a1.44 1.44 0 100 2.881 1.44 1.44 0 000-2.881z"/></svg></a></li>
+          <li><a href="https://x.com/MyNusuk" target="_blank" rel="noopener" aria-label="X" title="X"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18.901 1.153h3.68l-8.04 9.19L24 22.846h-7.406l-5.8-7.584-6.638 7.584H.474l8.6-9.83L0 1.154h7.594l5.243 6.932ZM17.61 20.644h2.039L6.486 3.24H4.298Z"/></svg></a></li>
+          
+        </ul>
+        <span class="nsk-soc-n" data-i18n="soc.note">لينكات بنوجّه ليها من هنا. الصفحة دي مستقلة ومش بتديرها نسك.</span>
+      </div>
+      <ul class="nsk-foot-nav">
+        <li><a href="about.html" data-i18n="foot.nav.about">عن الصفحة</a></li>
+        <li><a href="contact.html" data-i18n="foot.nav.contact">تواصل</a></li>
+        <li><a href="privacy.html" data-i18n="foot.nav.privacy">الخصوصية</a></li>
+        <li><a href="terms.html" data-i18n="foot.nav.terms">الشروط</a></li>
+      </ul>
+      <p data-i18n="foot.3" data-i18n-html>الشروط والجوائز وإعلان الفايزين: من <a href="https://www.facebook.com/MyNusuk/" target="_blank" rel="noopener">صفحة نسك الرسمية</a> وتطبيق نسك.</p>
+      <p data-i18n="foot.4">آخر تحديث للقائمة: 14 ديسمبر 2026 · الصفحة مش بتجمع إيميل ولا رقم تليفون.</p>
+    </div>
+  </footer>
+
+  <dialog class="nsk-dlg" id="codeDlg" aria-labelledby="dlgCode">
+    <div class="nsk-dlg-in">
+      <div class="nsk-dlg-top">
+        <span class="nsk-dlg-kicker" id="dlgKicker">كود نسك</span>
+        <button class="nsk-x" type="button" id="dlgX" aria-label="إغلاق" data-i18n-aria="dlg.close">&times;</button>
+      </div>
+      <div class="nsk-bigcode" id="dlgCode">NG-00000000</div>
+      <p class="nsk-dlg-note" data-i18n="dlg.note">استخدم الكود جوه تطبيق نسك، أو سجّل من اللينك وابدأ التحدي.</p>
+      <div class="nsk-dlg-actions">
+        <button class="nsk-btn nsk-btn-primary" type="button" id="dlgCopy"><span data-i18n="dlg.copy">انسخ الكود</span></button>
+        <a class="nsk-btn nsk-btn-brand" id="dlgOpen" href="#" target="_blank" rel="noopener" data-i18n="dlg.open">افتح في نسك</a>
+        <button class="nsk-btn nsk-btn-soft" type="button" id="dlgAdd" data-i18n="dlg.add">ضيف كود من عندي</button>
+      </div>
+      <div class="nsk-dlg-status" id="dlgStatus" role="status"></div>
+    </div>
+  </dialog>
+
+  <div class="nsk-toast" id="toast" role="status" aria-live="polite">
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>
+    <span id="toastText">اتنسخ الكود</span>
+  </div>
+
+</div>
+<!-- ===== Google Analytics: حط معرّف القياس بتاعك هنا ===== -->
+<!-- الصق الـ Measurement ID بين العلامتين في السطر اللي تحت، شكله G-XXXXXXXXXX. لو سبتها فاضية مفيش أي سطر من جوجل بيتحمل ومفيش أي حاجة بتتبعت. -->
+<script>
+  window.NSK_GA_ID = "";
+</script>
+
+<script>
+(function(){
+  "use strict";
+
+  var OPEN_BASE = "https://services.nusuk.sa/app/?p=27&id=";
+  var MY = "NG-HQVZPMZl";
+  var CODES = [
+    {c:"NG-HQVZPMZl", mine:true},
+    {c:"NG-1nHibVeK"},{c:"NG-5BE4Ocf5"},{c:"NG-5LqBYchP"},{c:"NG-6ahfKGyJ"},
+    {c:"NG-8XZVejSS"},{c:"NG-A76MpyG2"},{c:"NG-BcCjkTl6"},{c:"NG-EcPqK0ic"},
+    {c:"NG-FM9wQa6S"},{c:"NG-GTqkdX1D"},{c:"NG-HveyHHd8"},{c:"NG-KKkvVGFp"},
+    {c:"NG-XVyuY6ff", isNew:true},{c:"NG-ajoKxTFr", isNew:true},
+    {c:"NG-b974VVeP", isNew:true},{c:"NG-eznkmnTu", isNew:true}
+  ];
+  var STORE = "nusuk_my_code_v1";
+  var LSTORE = "nusuk_lang_v1";
+  var LANGS = ["ar","en","fr","de","it","es","id","zh","ja","ko"];
+  var NATIVE = { ar:"العربية", en:"English", fr:"Français", de:"Deutsch", it:"Italiano", es:"Español", id:"Bahasa Indonesia", zh:"中文", ja:"日本語", ko:"한국어" };
+  var FB = '<a href="https://www.facebook.com/MyNusuk/" target="_blank" rel="noopener">';
+
+  var STATIC = {};
+
+  STATIC.en = {
+    "brand":"Nusuk Codes",
+    "nav.codes":"Codes","nav.add":"Add your code","nav.faq":"FAQ","nav.cta":"My code",
+    "hero.eyebrow":"Nusuk challenge · one daily key for every code you enter",
+    "hero.h1":"Copy a Nusuk code <span>and open it in the app</span>",
+    "hero.lede":"Every code you use inside the Nusuk app earns you a key for the day. The code below is mine, every other code in the list is ready to copy, and you can share your own code from here too.",
+    "pin.label":"My code · first on the page",
+    "pin.hint":"Use the code inside the Nusuk app, or open the link and register.",
+    "pin.copy":"Copy code","pin.open":"Open in Nusuk",
+    "meta.codes":"codes in the list",
+    "meta.updated":"Last updated: <b>14 December 2026</b>",
+    "meta.free":"Free · no sign-up",
+    "how.kicker":"How to use a code",
+    "how.h2":"Four steps, no sign-up at all",
+    "how.sub":"The app counts keys and runs the draw. This page only collects the codes people share.",
+    "step1.t":"Copy a code","step1.p":"Tap «Copy» on any card, or open it in the popup to see it larger.",
+    "step2.t":"Open the Nusuk app","step2.p":"Sign in and look for where the code is entered.",
+    "step3.t":"Confirm the code","step3.p":"If the app accepts it, you are set. If it refuses, try another code from the list.",
+    "step4.t":"Share your code","step4.p":"Your own code can earn you keys when someone else uses it. Add it here in one tap and send it to your friends.",
+    "codes.kicker":"The list","codes.h2":"Codes ready to copy",
+    "codes.sub":"Codes are case sensitive, so copy rather than type. The list changes fast; if a code doesn't work, try the next one.",
+    "search.ph":"Find a code… e.g. HQVZ","search.aria":"Search the codes","search.clr":"Clear the search",
+    "chip.all":"All","chip.new":"New",
+    "empty.t":"No code like that","empty.p":"Try part of the code, like the letters in the middle, without the hyphen.",
+    "empty.btn":"Clear the search and show all",
+    "add.kicker":"Your code","add.h2":"Add your code to the list",
+    "add.sub":"Type the code from your Nusuk app. It appears at the top of the list on your device only, and you can send it to friends in one tap.",
+    "add.aria":"Your Nusuk code","add.btn":"Add my code",
+    "add.wa":"Send on WhatsApp","add.copy":"Copy my code",
+    "add.note":"Your code is saved in your browser only. There is no server here, no email or phone number, and nobody but you sees your code.",
+    "faq.kicker":"FAQ","faq.h2":"What people keep asking",
+    "q1":"What is the difference between a code and a key?",
+    "a1":"A code is the text starting with NG- that you paste into the app. A key is what the app gives you, and what you use to open the questions and enter the draw.",
+    "q2":"Can a code be used more than once?",
+    "a2":"Each code is accepted once per account. If the app says the code was already used, try another one from the list.",
+    "q3":"My code is not earning keys. Why?",
+    "a3":"A key comes when someone else pastes your code and the app accepts it. Sharing the link alone does not earn you a key.",
+    "q4":"Are these codes free?",
+    "a4":"Yes, and there are no fees. Anyone asking you for money for keys or for «activation» is trying to scam you.",
+    "q5":"Where are the winners announced?",
+    "a5":"Nusuk announces winners and draw dates on its official accounts, including the "+FB+"MyNusuk Facebook page</a>. This page does not announce results and cannot tell you who won.",
+    "q6":"Is this page part of Nusuk?",
+    "a6":"No. This is an independent page, not affiliated with the Nusuk app or the Saudi Ministry of Hajj and Umrah. Nusuk sets the competition, its terms and its prizes.",
+    "q7":"Why does the app say «invalid code»?",
+    "a7":"Usually an extra space, or a capital letter where there should be a small one, because codes are case sensitive. Copy instead of typing.",
+    "foot.1":"<b>Note:</b> an independent page for exchanging Nusuk challenge codes. Not affiliated with the Nusuk app or the Saudi Ministry of Hajj and Umrah.",
+    "foot.2":"The codes were shared by participants on public exchange sites and change quickly. Check the code inside the app; if it does not work, try the next one.",
+    "foot.3":"Terms, prizes and winner announcements: from the "+FB+"official Nusuk page</a> and the Nusuk app.",
+    "foot.4":"List last updated: 14 December 2026 · this page collects no email or phone number.",
+    "dlg.note":"Use the code inside the Nusuk app, or register through the link and start the challenge.",
+    "dlg.copy":"Copy code","dlg.open":"Open in Nusuk","dlg.add":"Add a code of mine","dlg.close":"Close"
+  };
+
+  STATIC.fr = {
+    "brand":"Codes Nusuk",
+    "nav.codes":"Codes","nav.add":"Ajouter votre code","nav.faq":"FAQ","nav.cta":"Mon code",
+    "hero.eyebrow":"Défi Nusuk · une clé par jour pour chaque code saisi",
+    "hero.h1":"Copiez un code Nusuk <span>et ouvrez-le dans l’appli</span>",
+    "hero.lede":"Chaque code utilisé dans l’appli Nusuk vous donne une clé pour la journée. Le code ci-dessous est le mien, tous les autres sont prêts à copier, et vous pouvez partager le vôtre ici.",
+    "pin.label":"Mon code · le premier de la page",
+    "pin.hint":"Utilisez le code dans l’appli Nusuk, ou ouvrez le lien et inscrivez-vous.",
+    "pin.copy":"Copier le code","pin.open":"Ouvrir dans Nusuk",
+    "meta.codes":"codes dans la liste",
+    "meta.updated":"Mise à jour : <b>14 décembre 2026</b>",
+    "meta.free":"Gratuit · sans inscription",
+    "how.kicker":"Comment utiliser un code",
+    "how.h2":"Quatre étapes, aucune inscription",
+    "how.sub":"C’est l’appli qui compte les clés et fait le tirage. Cette page ne fait que rassembler les codes partagés.",
+    "step1.t":"Copiez un code","step1.p":"Touchez « Copier » sur une fiche, ou ouvrez-la pour voir le code en plus grand.",
+    "step2.t":"Ouvrez l’appli Nusuk","step2.p":"Connectez-vous et cherchez où saisir le code.",
+    "step3.t":"Confirmez le code","step3.p":"Si l’appli l’accepte, c’est bon. Sinon, essayez un autre code de la liste.",
+    "step4.t":"Partagez votre code","step4.p":"Votre code peut aussi vous rapporter des clés quand quelqu’un d’autre l’utilise. Ajoutez-le ici en un geste et envoyez-le à vos proches.",
+    "codes.kicker":"La liste","codes.h2":"Codes prêts à copier",
+    "codes.sub":"Les codes respectent la casse : copiez plutôt que de taper. La liste change vite ; si un code ne marche pas, essayez le suivant.",
+    "search.ph":"Trouver un code… ex. HQVZ","search.aria":"Rechercher un code","search.clr":"Effacer la recherche",
+    "chip.all":"Tous","chip.new":"Nouveaux",
+    "empty.t":"Aucun code de ce type","empty.p":"Essayez une partie du code, par exemple les lettres du milieu, sans le tiret.",
+    "empty.btn":"Effacer la recherche et tout afficher",
+    "add.kicker":"Votre code","add.h2":"Ajoutez votre code à la liste",
+    "add.sub":"Saisissez le code de votre appli Nusuk. Il apparaît en haut de la liste, sur votre appareil seulement, et vous pouvez l’envoyer à vos proches en un geste.",
+    "add.aria":"Votre code Nusuk","add.btn":"Ajouter mon code",
+    "add.wa":"Envoyer sur WhatsApp","add.copy":"Copier mon code",
+    "add.note":"Votre code est enregistré dans votre navigateur uniquement. Aucun serveur ici, aucun e-mail ni numéro, et personne d’autre que vous ne voit votre code.",
+    "faq.kicker":"FAQ","faq.h2":"Les questions qui reviennent",
+    "q1":"Quelle différence entre un code et une clé ?",
+    "a1":"Un code est le texte qui commence par NG- que vous collez dans l’appli. La clé, c’est ce que l’appli vous donne pour ouvrir les questions et participer au tirage.",
+    "q2":"Un code peut-il servir plusieurs fois ?",
+    "a2":"Chaque code n’est accepté qu’une fois par compte. Si l’appli dit qu’il a déjà servi, prenez-en un autre dans la liste.",
+    "q3":"Mon code ne rapporte pas de clés, pourquoi ?",
+    "a3":"Une clé arrive quand quelqu’un d’autre colle votre code et que l’appli l’accepte. Partager le lien seul ne donne pas de clé.",
+    "q4":"Ces codes sont-ils gratuits ?",
+    "a4":"Oui, et il n’y a aucun frais. Quiconque vous demande de l’argent pour des clés ou une « activation » cherche à vous arnaquer.",
+    "q5":"Où sont annoncés les gagnants ?",
+    "a5":"Nusuk annonce les gagnants et les dates de tirage sur ses comptes officiels, dont la "+FB+"page Facebook MyNusuk</a>. Cette page n’annonce aucun résultat et ne sait pas qui a gagné.",
+    "q6":"Cette page fait-elle partie de Nusuk ?",
+    "a6":"Non. C’est une page indépendante, sans lien avec l’appli Nusuk ni avec le ministère saoudien du Hajj et de la Omra. C’est Nusuk qui fixe le concours, ses conditions et ses prix.",
+    "q7":"Pourquoi l’appli dit-elle « code invalide » ?",
+    "a7":"Souvent un espace en trop ou une majuscule au lieu d’une minuscule : les codes respectent la casse. Copiez au lieu de taper.",
+    "foot.1":"<b>À noter :</b> page indépendante pour échanger des codes du défi Nusuk. Sans lien avec l’appli Nusuk ni avec le ministère saoudien du Hajj et de la Omra.",
+    "foot.2":"Les codes ont été partagés par des participants sur des sites publics et changent vite. Vérifiez le code dans l’appli ; s’il ne marche pas, essayez le suivant.",
+    "foot.3":"Conditions, prix et annonce des gagnants : sur la "+FB+"page officielle Nusuk</a> et dans l’appli.",
+    "foot.4":"Liste mise à jour le 14 décembre 2026 · cette page ne collecte ni e-mail ni numéro de téléphone.",
+    "dlg.note":"Utilisez le code dans l’appli Nusuk, ou inscrivez-vous via le lien et commencez le défi.",
+    "dlg.copy":"Copier le code","dlg.open":"Ouvrir dans Nusuk","dlg.add":"Ajouter un code","dlg.close":"Fermer"
+  };
+
+  STATIC.de = {
+    "brand":"Nusuk-Codes",
+    "nav.codes":"Codes","nav.add":"Code hinzufügen","nav.faq":"FAQ","nav.cta":"Mein Code",
+    "hero.eyebrow":"Nusuk-Challenge · ein Tagesschlüssel für jeden Code",
+    "hero.h1":"Nusuk-Code kopieren <span>und in der App öffnen</span>",
+    "hero.lede":"Jeder Code, den du in der Nusuk-App nutzt, bringt dir einen Schlüssel für den Tag. Der Code unten ist meiner, alle anderen sind zum Kopieren bereit, und deinen eigenen kannst du hier teilen.",
+    "pin.label":"Mein Code · der erste auf der Seite",
+    "pin.hint":"Nutze den Code in der Nusuk-App oder öffne den Link und registriere dich.",
+    "pin.copy":"Code kopieren","pin.open":"In Nusuk öffnen",
+    "meta.codes":"Codes in der Liste",
+    "meta.updated":"Zuletzt aktualisiert: <b>14. Dezember 2026</b>",
+    "meta.free":"Kostenlos · ohne Anmeldung",
+    "how.kicker":"So nutzt du einen Code",
+    "how.h2":"Vier Schritte, keine Anmeldung",
+    "how.sub":"Die App zählt die Schlüssel und führt die Ziehung durch. Diese Seite sammelt nur die geteilten Codes.",
+    "step1.t":"Code kopieren","step1.p":"Tippe auf „Kopieren“ oder öffne den Code im Popup, um ihn größer zu sehen.",
+    "step2.t":"Nusuk-App öffnen","step2.p":"Melde dich an und suche die Stelle, an der der Code eingegeben wird.",
+    "step3.t":"Code bestätigen","step3.p":"Nimmt die App ihn an, passt es. Sonst nimm einen anderen Code aus der Liste.",
+    "step4.t":"Eigenen Code teilen","step4.p":"Dein Code bringt dir Schlüssel, wenn ihn jemand anderes nutzt. Hier eintragen und mit einem Tipp an Freunde schicken.",
+    "codes.kicker":"Die Liste","codes.h2":"Codes zum Kopieren",
+    "codes.sub":"Codes unterscheiden Groß- und Kleinschreibung, also kopiere statt zu tippen. Die Liste ändert sich schnell; geht ein Code nicht, nimm den nächsten.",
+    "search.ph":"Code suchen… z. B. HQVZ","search.aria":"Codes durchsuchen","search.clr":"Suche löschen",
+    "chip.all":"Alle","chip.new":"Neu",
+    "empty.t":"Kein Code gefunden","empty.p":"Probiere einen Teil des Codes, etwa die Buchstaben in der Mitte, ohne Bindestrich.",
+    "empty.btn":"Suche löschen und alles zeigen",
+    "add.kicker":"Dein Code","add.h2":"Trag deinen Code ein",
+    "add.sub":"Gib den Code aus deiner Nusuk-App ein. Er erscheint oben in der Liste, nur auf deinem Gerät, und du kannst ihn mit einem Tipp verschicken.",
+    "add.aria":"Dein Nusuk-Code","add.btn":"Meinen Code eintragen",
+    "add.wa":"Per WhatsApp senden","add.copy":"Meinen Code kopieren",
+    "add.note":"Dein Code wird nur in deinem Browser gespeichert. Hier gibt es keinen Server, keine E-Mail und keine Telefonnummer, und niemand außer dir sieht deinen Code.",
+    "faq.kicker":"FAQ","faq.h2":"Was oft gefragt wird",
+    "q1":"Was ist der Unterschied zwischen Code und Schlüssel?",
+    "a1":"Ein Code ist der Text mit NG- am Anfang, den du in die App einfügst. Der Schlüssel ist das, was die App dir gibt und womit du die Fragen öffnest und an der Ziehung teilnimmst.",
+    "q2":"Kann ein Code mehrfach genutzt werden?",
+    "a2":"Jeder Code wird einmal pro Konto angenommen. Meldet die App, er sei schon benutzt, nimm einen anderen aus der Liste.",
+    "q3":"Mein Code bringt keine Schlüssel, warum?",
+    "a3":"Ein Schlüssel kommt, wenn jemand anderes deinen Code einfügt und die App ihn annimmt. Nur den Link zu teilen bringt keinen Schlüssel.",
+    "q4":"Sind die Codes kostenlos?",
+    "a4":"Ja, und es gibt keine Gebühren. Wer Geld für Schlüssel oder eine „Aktivierung“ verlangt, will dich betrügen.",
+    "q5":"Wo werden die Gewinner bekannt gegeben?",
+    "a5":"Nusuk nennt Gewinner und Ziehungstermine auf den offiziellen Kanälen, darunter die "+FB+"Facebook-Seite MyNusuk</a>. Diese Seite nennt keine Ergebnisse und weiß nicht, wer gewonnen hat.",
+    "q6":"Gehört diese Seite zu Nusuk?",
+    "a6":"Nein. Das ist eine unabhängige Seite, ohne Verbindung zur Nusuk-App oder zum saudi-arabischen Ministerium für Haddsch und Umra. Nusuk legt den Wettbewerb, die Bedingungen und die Preise fest.",
+    "q7":"Warum sagt die App „ungültiger Code“?",
+    "a7":"Meist ein Leerzeichen zu viel oder ein Großbuchstabe statt eines kleinen, denn Codes unterscheiden Groß- und Kleinschreibung. Kopiere statt zu tippen.",
+    "foot.1":"<b>Hinweis:</b> unabhängige Seite zum Tauschen von Nusuk-Challenge-Codes. Keine Verbindung zur Nusuk-App oder zum saudi-arabischen Ministerium für Haddsch und Umra.",
+    "foot.2":"Die Codes wurden von Teilnehmenden auf öffentlichen Tauschseiten geteilt und ändern sich schnell. Prüfe den Code in der App; geht er nicht, nimm den nächsten.",
+    "foot.3":"Bedingungen, Preise und Gewinnerbekanntgabe: auf der "+FB+"offiziellen Nusuk-Seite</a> und in der Nusuk-App.",
+    "foot.4":"Liste zuletzt aktualisiert: 14. Dezember 2026 · diese Seite erhebt keine E-Mail-Adresse und keine Telefonnummer.",
+    "dlg.note":"Nutze den Code in der Nusuk-App oder registriere dich über den Link und starte die Challenge.",
+    "dlg.copy":"Code kopieren","dlg.open":"In Nusuk öffnen","dlg.add":"Eigenen Code hinzufügen","dlg.close":"Schließen"
+  };
+
+  STATIC.it = {
+    "brand":"Codici Nusuk",
+    "nav.codes":"Codici","nav.add":"Aggiungi il tuo codice","nav.faq":"FAQ","nav.cta":"Il mio codice",
+    "hero.eyebrow":"Sfida Nusuk · una chiave al giorno per ogni codice inserito",
+    "hero.h1":"Copia un codice Nusuk <span>e aprilo nell’app</span>",
+    "hero.lede":"Ogni codice usato nell’app Nusuk ti dà una chiave per la giornata. Il codice qui sotto è il mio, gli altri sono pronti da copiare, e anche il tuo puoi condividerlo da qui.",
+    "pin.label":"Il mio codice · il primo della pagina",
+    "pin.hint":"Usa il codice nell’app Nusuk, oppure apri il link e registrati.",
+    "pin.copy":"Copia il codice","pin.open":"Apri in Nusuk",
+    "meta.codes":"codici nella lista",
+    "meta.updated":"Ultimo aggiornamento: <b>14 dicembre 2026</b>",
+    "meta.free":"Gratis · senza registrazione",
+    "how.kicker":"Come si usa un codice",
+    "how.h2":"Quattro passaggi, nessuna registrazione",
+    "how.sub":"È l’app che conta le chiavi e fa l’estrazione. Questa pagina raccoglie solo i codici condivisi.",
+    "step1.t":"Copia un codice","step1.p":"Tocca «Copia» su una scheda, oppure aprila per vederlo più grande.",
+    "step2.t":"Apri l’app Nusuk","step2.p":"Accedi e cerca dove si inserisce il codice.",
+    "step3.t":"Conferma il codice","step3.p":"Se l’app lo accetta, sei a posto. Se lo rifiuta, prova un altro codice.",
+    "step4.t":"Condividi il tuo codice","step4.p":"Anche il tuo codice può darti chiavi quando qualcun altro lo usa. Aggiungilo qui con un tocco e mandalo ai tuoi amici.",
+    "codes.kicker":"La lista","codes.h2":"Codici pronti da copiare",
+    "codes.sub":"I codici distinguono maiuscole e minuscole: copia invece di scrivere. La lista cambia in fretta; se un codice non funziona, prova il successivo.",
+    "search.ph":"Cerca un codice… es. HQVZ","search.aria":"Cerca tra i codici","search.clr":"Cancella la ricerca",
+    "chip.all":"Tutti","chip.new":"Nuovi",
+    "empty.t":"Nessun codice così","empty.p":"Prova una parte del codice, per esempio le lettere centrali, senza il trattino.",
+    "empty.btn":"Cancella la ricerca e mostra tutto",
+    "add.kicker":"Il tuo codice","add.h2":"Aggiungi il tuo codice alla lista",
+    "add.sub":"Scrivi il codice della tua app Nusuk. Compare in cima alla lista solo sul tuo dispositivo, e puoi mandarlo agli amici con un tocco.",
+    "add.aria":"Il tuo codice Nusuk","add.btn":"Aggiungi il mio codice",
+    "add.wa":"Invia su WhatsApp","add.copy":"Copia il mio codice",
+    "add.note":"Il tuo codice resta salvato solo nel tuo browser. Qui non c’è nessun server, nessuna email e nessun numero, e nessuno tranne te vede il tuo codice.",
+    "faq.kicker":"FAQ","faq.h2":"Le domande che tornano",
+    "q1":"Che differenza c’è tra codice e chiave?",
+    "a1":"Il codice è il testo che inizia con NG- e che incolli nell’app. La chiave è quella che l’app ti dà e che usi per aprire le domande e partecipare all’estrazione.",
+    "q2":"Un codice si può usare più di una volta?",
+    "a2":"Ogni codice viene accettato una volta per account. Se l’app dice che è già stato usato, prendine un altro dalla lista.",
+    "q3":"Il mio codice non porta chiavi, perché?",
+    "a3":"Una chiave arriva quando qualcun altro incolla il tuo codice e l’app lo accetta. Condividere solo il link non dà chiavi.",
+    "q4":"Questi codici sono gratuiti?",
+    "a4":"Sì, e non ci sono costi. Chi ti chiede soldi per chiavi o «attivazione» sta cercando di truffarti.",
+    "q5":"Dove vengono annunciati i vincitori?",
+    "a5":"Nusuk annuncia vincitori e date delle estrazioni sui suoi canali ufficiali, tra cui la "+FB+"pagina Facebook MyNusuk</a>. Questa pagina non annuncia risultati e non sa chi ha vinto.",
+    "q6":"Questa pagina fa parte di Nusuk?",
+    "a6":"No. È una pagina indipendente, non collegata all’app Nusuk né al Ministero saudita del Hajj e della Umrah. È Nusuk che stabilisce il concorso, le condizioni e i premi.",
+    "q7":"Perché l’app dice «codice non valido»?",
+    "a7":"Di solito c’è uno spazio di troppo o una maiuscola al posto di una minuscola: i codici distinguono maiuscole e minuscole. Copia invece di scrivere.",
+    "foot.1":"<b>Nota:</b> pagina indipendente per scambiare codici della sfida Nusuk. Non collegata all’app Nusuk né al Ministero saudita del Hajj e della Umrah.",
+    "foot.2":"I codici sono stati condivisi dai partecipanti su siti pubblici e cambiano in fretta. Controlla il codice nell’app; se non funziona, prova il successivo.",
+    "foot.3":"Condizioni, premi e annuncio dei vincitori: dalla "+FB+"pagina ufficiale Nusuk</a> e dall’app Nusuk.",
+    "foot.4":"Lista aggiornata il 14 dicembre 2026 · questa pagina non raccoglie email né numeri di telefono.",
+    "dlg.note":"Usa il codice nell’app Nusuk, oppure registrati dal link e inizia la sfida.",
+    "dlg.copy":"Copia il codice","dlg.open":"Apri in Nusuk","dlg.add":"Aggiungi un mio codice","dlg.close":"Chiudi"
+  };
+
+  STATIC.es = {
+    "brand":"Códigos Nusuk",
+    "nav.codes":"Códigos","nav.add":"Añade tu código","nav.faq":"Preguntas","nav.cta":"Mi código",
+    "hero.eyebrow":"Reto Nusuk · una llave diaria por cada código",
+    "hero.h1":"Copia un código Nusuk <span>y ábrelo en la app</span>",
+    "hero.lede":"Cada código que usas dentro de la app Nusuk te da una llave para el día. El de abajo es el mío, los demás están listos para copiar, y el tuyo también puedes compartirlo aquí.",
+    "pin.label":"Mi código · el primero de la página",
+    "pin.hint":"Usa el código dentro de la app Nusuk, o abre el enlace y regístrate.",
+    "pin.copy":"Copiar el código","pin.open":"Abrir en Nusuk",
+    "meta.codes":"códigos en la lista",
+    "meta.updated":"Última actualización: <b>14 de diciembre de 2026</b>",
+    "meta.free":"Gratis · sin registro",
+    "how.kicker":"Cómo usar un código",
+    "how.h2":"Cuatro pasos, sin registro",
+    "how.sub":"La app es la que cuenta las llaves y hace el sorteo. Esta página solo reúne los códigos que comparte la gente.",
+    "step1.t":"Copia un código","step1.p":"Toca «Copiar» en cualquier tarjeta o ábrela para verlo más grande.",
+    "step2.t":"Abre la app Nusuk","step2.p":"Inicia sesión y busca dónde se introduce el código.",
+    "step3.t":"Confirma el código","step3.p":"Si la app lo acepta, listo. Si lo rechaza, prueba otro de la lista.",
+    "step4.t":"Comparte tu código","step4.p":"Tu código también puede darte llaves cuando otra persona lo usa. Añádelo aquí con un toque y mándalo a tus amigos.",
+    "codes.kicker":"La lista","codes.h2":"Códigos listos para copiar",
+    "codes.sub":"Los códigos distinguen mayúsculas y minúsculas, así que copia en vez de escribir. La lista cambia rápido; si un código no funciona, prueba el siguiente.",
+    "search.ph":"Busca un código… p. ej. HQVZ","search.aria":"Buscar en los códigos","search.clr":"Borrar la búsqueda",
+    "chip.all":"Todos","chip.new":"Nuevos",
+    "empty.t":"No hay ningún código así","empty.p":"Prueba con una parte del código, por ejemplo las letras del medio, sin el guion.",
+    "empty.btn":"Borrar la búsqueda y ver todo",
+    "add.kicker":"Tu código","add.h2":"Añade tu código a la lista",
+    "add.sub":"Escribe el código de tu app Nusuk. Aparece arriba de la lista solo en tu dispositivo, y puedes mandarlo a tus amigos con un toque.",
+    "add.aria":"Tu código Nusuk","add.btn":"Añadir mi código",
+    "add.wa":"Enviar por WhatsApp","add.copy":"Copiar mi código",
+    "add.note":"Tu código se guarda solo en tu navegador. Aquí no hay servidor, ni correo ni teléfono, y nadie más que tú ve tu código.",
+    "faq.kicker":"Preguntas","faq.h2":"Lo que más se pregunta",
+    "q1":"¿Cuál es la diferencia entre código y llave?",
+    "a1":"El código es el texto que empieza por NG- y que pegas en la app. La llave es lo que te da la app y con lo que abres las preguntas y entras al sorteo.",
+    "q2":"¿Un código se puede usar más de una vez?",
+    "a2":"Cada código se acepta una vez por cuenta. Si la app dice que ya se usó, prueba otro de la lista.",
+    "q3":"Mi código no da llaves, ¿por qué?",
+    "a3":"La llave llega cuando otra persona pega tu código y la app lo acepta. Compartir solo el enlace no da llaves.",
+    "q4":"¿Estos códigos son gratis?",
+    "a4":"Sí, y no hay ninguna comisión. Quien te pida dinero por llaves o por «activación» intenta estafarte.",
+    "q5":"¿Dónde se anuncian los ganadores?",
+    "a5":"Nusuk anuncia ganadores y fechas de sorteo en sus cuentas oficiales, entre ellas la "+FB+"página de Facebook MyNusuk</a>. Esta página no anuncia resultados ni sabe quién ganó.",
+    "q6":"¿Esta página es de Nusuk?",
+    "a6":"No. Es una página independiente, sin relación con la app Nusuk ni con el Ministerio saudí de Hach y Umrah. Nusuk es quien fija el concurso, sus condiciones y sus premios.",
+    "q7":"¿Por qué la app dice «código no válido»?",
+    "a7":"Casi siempre por un espacio de más o una mayúscula donde va una minúscula, porque los códigos distinguen mayúsculas. Copia en vez de escribir.",
+    "foot.1":"<b>Aviso:</b> página independiente para intercambiar códigos del reto Nusuk. Sin relación con la app Nusuk ni con el Ministerio saudí de Hach y Umrah.",
+    "foot.2":"Los códigos los compartieron participantes en sitios públicos y cambian rápido. Comprueba el código dentro de la app; si no funciona, prueba el siguiente.",
+    "foot.3":"Condiciones, premios y anuncio de ganadores: en la "+FB+"página oficial de Nusuk</a> y en la app.",
+    "foot.4":"Lista actualizada el 14 de diciembre de 2026 · esta página no recoge correo ni teléfono.",
+    "dlg.note":"Usa el código dentro de la app Nusuk, o regístrate desde el enlace y empieza el reto.",
+    "dlg.copy":"Copiar el código","dlg.open":"Abrir en Nusuk","dlg.add":"Añadir un código mío","dlg.close":"Cerrar"
+  };
+
+  STATIC.id = {
+    "brand":"Kode Nusuk",
+    "nav.codes":"Kode","nav.add":"Tambah kode Anda","nav.faq":"Tanya jawab","nav.cta":"Kode saya",
+    "hero.eyebrow":"Tantangan Nusuk · satu kunci harian untuk setiap kode",
+    "hero.h1":"Salin kode Nusuk <span>lalu buka di aplikasi</span>",
+    "hero.lede":"Setiap kode yang Anda pakai di aplikasi Nusuk memberi satu kunci untuk hari itu. Kode di bawah ini milik saya, yang lain siap disalin, dan kode Anda juga bisa dibagikan dari sini.",
+    "pin.label":"Kode saya · yang pertama di halaman ini",
+    "pin.hint":"Pakai kodenya di aplikasi Nusuk, atau buka tautan lalu daftar.",
+    "pin.copy":"Salin kode","pin.open":"Buka di Nusuk",
+    "meta.codes":"kode dalam daftar",
+    "meta.updated":"Terakhir diperbarui: <b>14 Desember 2026</b>",
+    "meta.free":"Gratis · tanpa pendaftaran",
+    "how.kicker":"Cara memakai kode",
+    "how.h2":"Empat langkah, tanpa pendaftaran",
+    "how.sub":"Aplikasi yang menghitung kunci dan mengundi. Halaman ini hanya mengumpulkan kode yang dibagikan orang.",
+    "step1.t":"Salin kode","step1.p":"Ketuk «Salin» di kartu mana pun, atau buka kartunya untuk melihat kode lebih besar.",
+    "step2.t":"Buka aplikasi Nusuk","step2.p":"Masuk, lalu cari tempat memasukkan kodenya.",
+    "step3.t":"Konfirmasi kodenya","step3.p":"Kalau aplikasi menerimanya, selesai. Kalau ditolak, coba kode lain di daftar.",
+    "step4.t":"Bagikan kode Anda","step4.p":"Kode Anda juga bisa memberi kunci saat orang lain memakainya. Tambahkan di sini dengan satu ketukan, lalu kirim ke teman-teman.",
+    "codes.kicker":"Daftar","codes.h2":"Kode siap disalin",
+    "codes.sub":"Kode membedakan huruf besar dan kecil, jadi salin saja, jangan diketik. Daftar cepat berubah; kalau satu kode tidak berhasil, coba yang berikutnya.",
+    "search.ph":"Cari kode… mis. HQVZ","search.aria":"Cari di daftar kode","search.clr":"Hapus pencarian",
+    "chip.all":"Semua","chip.new":"Baru",
+    "empty.t":"Kode seperti itu tidak ada","empty.p":"Coba sebagian kodenya saja, misalnya huruf di tengah, tanpa tanda hubung.",
+    "empty.btn":"Hapus pencarian dan tampilkan semua",
+    "add.kicker":"Kode Anda","add.h2":"Tambahkan kode Anda ke daftar",
+    "add.sub":"Tulis kode dari aplikasi Nusuk Anda. Kode muncul di paling atas daftar, hanya di perangkat Anda, dan bisa dikirim ke teman dengan satu ketukan.",
+    "add.aria":"Kode Nusuk Anda","add.btn":"Tambah kode saya",
+    "add.wa":"Kirim lewat WhatsApp","add.copy":"Salin kode saya",
+    "add.note":"Kode Anda hanya disimpan di browser Anda. Di sini tidak ada server, tidak ada email atau nomor telepon, dan tidak ada orang lain yang melihat kode Anda.",
+    "faq.kicker":"Tanya jawab","faq.h2":"Yang paling sering ditanyakan",
+    "q1":"Apa beda kode dan kunci?",
+    "a1":"Kode adalah teks yang diawali NG- dan Anda tempel di aplikasi. Kunci adalah yang diberikan aplikasi dan Anda pakai untuk membuka pertanyaan serta ikut undian.",
+    "q2":"Apakah satu kode bisa dipakai berkali-kali?",
+    "a2":"Setiap kode diterima satu kali per akun. Kalau aplikasi menyebut kode sudah dipakai, coba kode lain di daftar.",
+    "q3":"Kode saya tidak menghasilkan kunci, kenapa?",
+    "a3":"Kunci datang saat orang lain menempel kode Anda dan aplikasi menerimanya. Berbagi tautan saja tidak memberi kunci.",
+    "q4":"Apakah kode-kode ini gratis?",
+    "a4":"Ya, dan tidak ada biaya apa pun. Siapa pun yang meminta uang untuk kunci atau «aktivasi» sedang mencoba menipu Anda.",
+    "q5":"Pengumuman pemenang di mana?",
+    "a5":"Nusuk mengumumkan pemenang dan jadwal undian di akun resminya, termasuk "+FB+"halaman Facebook MyNusuk</a>. Halaman ini tidak mengumumkan hasil dan tidak tahu siapa yang menang.",
+    "q6":"Apakah halaman ini bagian dari Nusuk?",
+    "a6":"Bukan. Ini halaman independen, tidak terafiliasi dengan aplikasi Nusuk atau Kementerian Haji dan Umrah Arab Saudi. Nusuk yang menentukan kompetisi, syarat, dan hadiahnya.",
+    "q7":"Kenapa aplikasi bilang «kode tidak valid»?",
+    "a7":"Biasanya karena ada spasi lebih atau huruf besar di tempat huruf kecil, sebab kode membedakan huruf besar dan kecil. Salin, jangan diketik.",
+    "foot.1":"<b>Catatan:</b> halaman independen untuk bertukar kode tantangan Nusuk. Tidak terafiliasi dengan aplikasi Nusuk atau Kementerian Haji dan Umrah Arab Saudi.",
+    "foot.2":"Kode dibagikan peserta di situs pertukaran publik dan cepat berubah. Periksa kodenya di aplikasi; kalau tidak berhasil, coba yang berikutnya.",
+    "foot.3":"Syarat, hadiah, dan pengumuman pemenang: dari "+FB+"halaman resmi Nusuk</a> dan aplikasi Nusuk.",
+    "foot.4":"Daftar diperbarui 14 Desember 2026 · halaman ini tidak mengumpulkan email atau nomor telepon.",
+    "dlg.note":"Pakai kodenya di aplikasi Nusuk, atau daftar lewat tautan dan mulai tantangannya.",
+    "dlg.copy":"Salin kode","dlg.open":"Buka di Nusuk","dlg.add":"Tambah kode saya","dlg.close":"Tutup"
+  };
+
+  STATIC.zh = {
+    "brand":"Nusuk 兑换码",
+    "nav.codes":"兑换码","nav.add":"添加你的码","nav.faq":"常见问题","nav.cta":"我的码",
+    "hero.eyebrow":"Nusuk 活动 · 每输入一个码，当天可得一把钥匙",
+    "hero.h1":"复制 Nusuk 兑换码 <span>并在 App 中打开</span>",
+    "hero.lede":"在 Nusuk 应用里使用每个码，都能拿到当天的钥匙。下面的码是我的，列表里其他码都能直接复制，你自己的码也可以从这里分享。",
+    "pin.label":"我的码 · 页面第一条",
+    "pin.hint":"在 Nusuk 应用里使用这个码，或打开链接注册。",
+    "pin.copy":"复制兑换码","pin.open":"在 Nusuk 中打开",
+    "meta.codes":"个码在列表中",
+    "meta.updated":"最后更新：<b>2026年12月14日</b>",
+    "meta.free":"免费 · 无需注册",
+    "how.kicker":"如何使用兑换码",
+    "how.h2":"四步完成，完全不用注册",
+    "how.sub":"钥匙的计算和抽奖都在 App 里进行。这个页面只收集大家分享的码。",
+    "step1.t":"复制一个码","step1.p":"点任意卡片上的「复制」，或打开弹窗看更大的字。",
+    "step2.t":"打开 Nusuk 应用","step2.p":"登录，然后找到输入码的地方。",
+    "step3.t":"确认码","step3.p":"应用接受了就好了；如果拒绝，换列表里另一个码。",
+    "step4.t":"分享你的码","step4.p":"别人使用你的码时，你也能拿到钥匙。在这里一键添加，再发给朋友。",
+    "codes.kicker":"列表","codes.h2":"可直接复制的码",
+    "codes.sub":"兑换码区分大小写，所以请复制，不要手动输入。列表更新很快，如果某个码不能用，就试下一个。",
+    "search.ph":"搜索兑换码… 例如 HQVZ","search.aria":"搜索兑换码","search.clr":"清除搜索",
+    "chip.all":"全部","chip.new":"新增",
+    "empty.t":"没有找到这样的码","empty.p":"试试只输入码的一部分，比如中间几个字母，不要连字符。",
+    "empty.btn":"清除搜索，显示全部",
+    "add.kicker":"你的码","add.h2":"把你的码加进列表",
+    "add.sub":"输入你 Nusuk App 里的码。它只在你自己的设备上显示在列表最上面，你可以一键发给朋友。",
+    "add.aria":"你的 Nusuk 兑换码","add.btn":"添加我的码",
+    "add.wa":"通过 WhatsApp 发送","add.copy":"复制我的码",
+    "add.note":"你的码只保存在你自己的浏览器里。这里没有服务器，不收邮箱也不收手机号，除了你没人看得到你的码。",
+    "faq.kicker":"常见问题","faq.h2":"大家最常问的",
+    "q1":"兑换码和钥匙有什么区别？",
+    "a1":"兑换码是以 NG- 开头、粘贴到 App 里的那串文字。钥匙是 App 发给你的，用来打开问题和参加抽奖。",
+    "q2":"同一个码能用多次吗？",
+    "a2":"每个码在每个账号只能用一次。如果 App 提示已经用过，就从列表里换一个。",
+    "q3":"我的码拿不到钥匙，为什么？",
+    "a3":"只有别人粘贴你的码、并且 App 接受了，你才会得到钥匙。只分享链接是拿不到钥匙的。",
+    "q4":"这些码是免费的吗？",
+    "a4":"是免费的，没有任何费用。任何人向你要钱换钥匙或「激活」，都是在骗你。",
+    "q5":"中奖名单在哪里公布？",
+    "a5":"Nusuk 会在官方账号上公布中奖者和抽奖时间，包括 "+FB+"MyNusuk 的 Facebook 页面</a>。这个页面不公布结果，也不知道谁中奖了。",
+    "q6":"这个页面是 Nusuk 官方的吗？",
+    "a6":"不是。这是一个独立页面，与 Nusuk App 和沙特朝觐与副朝部没有关系。活动、规则和奖品都由 Nusuk 决定。",
+    "q7":"为什么 App 提示「兑换码无效」？",
+    "a7":"通常是多了一个空格，或者大小写不对，因为兑换码区分大小写。请复制，不要手动输入。",
+    "foot.1":"<b>说明：</b>这是一个独立页面，用于交换 Nusuk 活动的兑换码，与 Nusuk App 和沙特朝觐与副朝部没有关系。",
+    "foot.2":"这些码由参与者在公开交换网站上分享，变化很快。请在 App 里确认；如果不能用，就试下一个。",
+    "foot.3":"规则、奖品和中奖公布：请看 "+FB+"Nusuk 官方页面</a> 和 Nusuk App。",
+    "foot.4":"列表最后更新：2026年12月14日 · 本页面不收集邮箱和手机号。",
+    "dlg.note":"在 Nusuk 应用里使用这个码，或通过链接注册并开始挑战。",
+    "dlg.copy":"复制兑换码","dlg.open":"在 Nusuk 中打开","dlg.add":"添加我的码","dlg.close":"关闭"
+  };
+
+  STATIC.ja = {
+    "brand":"Nusuk コード",
+    "nav.codes":"コード","nav.add":"コードを追加","nav.faq":"よくある質問","nav.cta":"自分のコード",
+    "hero.eyebrow":"Nusuk チャレンジ · コードを入れるたびに1日1本のキー",
+    "hero.h1":"Nusuk のコードをコピーして <span>アプリで開く</span>",
+    "hero.lede":"Nusuk アプリでコードを使うと、その日のキーがもらえます。下のコードは私のものです。リストのほかのコードもすぐコピーでき、自分のコードもここから共有できます。",
+    "pin.label":"私のコード · ページの最初",
+    "pin.hint":"Nusuk アプリ内でコードを使ってください。リンクを開いて登録してもかまいません。",
+    "pin.copy":"コードをコピー","pin.open":"Nusuk で開く",
+    "meta.codes":"件のコード",
+    "meta.updated":"最終更新：<b>2026年12月14日</b>",
+    "meta.free":"無料 · 登録不要",
+    "how.kicker":"コードの使い方",
+    "how.h2":"4ステップ、登録は不要",
+    "how.sub":"キーの計算も抽選もアプリの中で行われます。このページは共有されたコードを集めているだけです。",
+    "step1.t":"コードをコピー","step1.p":"カードの「コピー」を押すか、カードを開くと大きく表示されます。",
+    "step2.t":"Nusuk アプリを開く","step2.p":"ログインして、コードを入れる場所を探します。",
+    "step3.t":"コードが通るか確かめる","step3.p":"受け付けられれば完了。断られたらリストの別のコードを試してください。",
+    "step4.t":"自分のコードを共有","step4.p":"ほかの人があなたのコードを使うと、あなたにもキーが入ります。ここに一度追加して、友だちに送りましょう。",
+    "codes.kicker":"リスト","codes.h2":"コピーできるコード",
+    "codes.sub":"コードは大文字と小文字を区別するので、入力せずコピーしてください。リストはすぐ変わります。使えないコードは次を試してください。",
+    "search.ph":"コードを検索… 例：HQVZ","search.aria":"コードを検索","search.clr":"検索をクリア",
+    "chip.all":"すべて","chip.new":"新着",
+    "empty.t":"そのコードは見つかりません","empty.p":"コードの一部だけ、たとえば真ん中の文字だけを、ハイフンなしで試してください。",
+    "empty.btn":"検索をクリアしてすべて表示",
+    "add.kicker":"あなたのコード","add.h2":"自分のコードをリストに追加",
+    "add.sub":"Nusuk アプリのコードを入力してください。あなたの端末だけでリストの先頭に表示され、ワンタップで友だちに送れます。",
+    "add.aria":"あなたの Nusuk コード","add.btn":"自分のコードを追加",
+    "add.wa":"WhatsApp で送る","add.copy":"自分のコードをコピー",
+    "add.note":"コードはあなたのブラウザにだけ保存されます。ここにサーバーはなく、メールアドレスも電話番号も集めません。あなた以外にコードは見えません。",
+    "faq.kicker":"よくある質問","faq.h2":"よく聞かれること",
+    "q1":"コードとキーの違いは？",
+    "a1":"コードは NG- で始まる文字列で、アプリに貼り付けます。キーはアプリがくれるもので、質問を開いたり抽選に参加したりするのに使います。",
+    "q2":"同じコードは何度も使えますか？",
+    "a2":"コードはアカウントごとに1回だけ受け付けられます。「使用済み」と出たら、リストから別のコードを試してください。",
+    "q3":"自分のコードでキーが増えません。なぜ？",
+    "a3":"ほかの人があなたのコードを貼り付けてアプリが受け付けたときにキーが入ります。リンクを共有しただけではキーは入りません。",
+    "q4":"このコードは無料ですか？",
+    "a4":"はい、手数料はありません。キーや「有効化」のためにお金を求められたら、それは詐欺です。",
+    "q5":"当選者はどこで発表されますか？",
+    "a5":"Nusuk が公式アカウントで当選者と抽選日を発表します。そのひとつが "+FB+"MyNusuk の Facebook ページ</a>です。このページは結果を発表せず、誰が当たったかも分かりません。",
+    "q6":"このページは Nusuk の公式ですか？",
+    "a6":"いいえ。Nusuk アプリともサウジアラビアの巡礼・ウムラ省とも関係のない独立したページです。企画・条件・賞品は Nusuk が決めています。",
+    "q7":"アプリで「コードが無効」と出るのはなぜ？",
+    "a7":"余分なスペースか、大文字と小文字の違いがほとんどです。コードは大文字と小文字を区別します。入力せずコピーしてください。",
+    "foot.1":"<b>ご注意：</b>Nusuk チャレンジのコードを交換する独立したページです。Nusuk アプリおよびサウジアラビアの巡礼・ウムラ省とは関係ありません。",
+    "foot.2":"コードは参加者が公開の交換サイトで共有したもので、すぐ変わります。アプリで確認し、使えない場合は次を試してください。",
+    "foot.3":"条件・賞品・当選発表は "+FB+"Nusuk 公式ページ</a>と Nusuk アプリでご確認ください。",
+    "foot.4":"リスト最終更新：2026年12月14日 · このページはメールアドレスも電話番号も集めません。",
+    "dlg.note":"Nusuk アプリ内でコードを使ってください。リンクから登録してチャレンジを始めてもかまいません。",
+    "dlg.copy":"コードをコピー","dlg.open":"Nusuk で開く","dlg.add":"自分のコードを追加","dlg.close":"閉じる"
+  };
+
+  STATIC.ko = {
+    "brand":"Nusuk 코드",
+    "nav.codes":"코드","nav.add":"내 코드 추가","nav.faq":"자주 묻는 질문","nav.cta":"내 코드",
+    "hero.eyebrow":"Nusuk 챌린지 · 코드를 넣을 때마다 하루 열쇠 하나",
+    "hero.h1":"Nusuk 코드를 복사해 <span>앱에서 열기</span>",
+    "hero.lede":"Nusuk 앱 안에서 코드를 쓰면 그날의 열쇠를 받습니다. 아래 코드는 제 것이고, 목록의 다른 코드도 바로 복사할 수 있으며, 내 코드도 여기서 공유할 수 있습니다.",
+    "pin.label":"제 코드 · 페이지 첫 번째",
+    "pin.hint":"Nusuk 앱 안에서 코드를 사용하거나, 링크를 열어 가입하세요.",
+    "pin.copy":"코드 복사","pin.open":"Nusuk에서 열기",
+    "meta.codes":"개 코드",
+    "meta.updated":"마지막 업데이트: <b>2026년 12월 14일</b>",
+    "meta.free":"무료 · 가입 없음",
+    "how.kicker":"코드 사용법",
+    "how.h2":"네 단계, 가입 없이",
+    "how.sub":"열쇠 계산과 추첨은 앱에서 이루어집니다. 이 페이지는 공유된 코드를 모아 둘 뿐입니다.",
+    "step1.t":"코드 복사","step1.p":"카드의 '복사'를 누르거나 카드를 열면 크게 볼 수 있습니다.",
+    "step2.t":"Nusuk 앱 열기","step2.p":"로그인하고 코드를 넣는 곳을 찾으세요.",
+    "step3.t":"코드가 통과하는지 확인","step3.p":"앱이 받아주면 끝입니다. 거절하면 목록의 다른 코드를 써 보세요.",
+    "step4.t":"내 코드 공유","step4.p":"다른 사람이 내 코드를 쓰면 나도 열쇠를 받습니다. 여기에 한 번 추가하고 친구에게 보내세요.",
+    "codes.kicker":"목록","codes.h2":"바로 복사할 수 있는 코드",
+    "codes.sub":"코드는 대소문자를 구분하니 직접 입력하지 말고 복사하세요. 목록은 빠르게 바뀌니 안 되는 코드는 다음 것을 써 보세요.",
+    "search.ph":"코드 검색… 예: HQVZ","search.aria":"코드 검색","search.clr":"검색 지우기",
+    "chip.all":"전체","chip.new":"신규",
+    "empty.t":"그런 코드가 없습니다","empty.p":"코드의 일부만, 예를 들어 가운데 글자만 하이픈 없이 넣어 보세요.",
+    "empty.btn":"검색을 지우고 전체 보기",
+    "add.kicker":"내 코드","add.h2":"내 코드를 목록에 추가",
+    "add.sub":"Nusuk 앱의 코드를 입력하세요. 내 기기에서만 목록 맨 위에 나타나고, 한 번에 친구에게 보낼 수 있습니다.",
+    "add.aria":"내 Nusuk 코드","add.btn":"내 코드 추가",
+    "add.wa":"WhatsApp으로 보내기","add.copy":"내 코드 복사",
+    "add.note":"코드는 내 브라우저에만 저장됩니다. 여기에는 서버가 없고 이메일이나 전화번호도 받지 않으며, 나 외에는 아무도 내 코드를 볼 수 없습니다.",
+    "faq.kicker":"자주 묻는 질문","faq.h2":"많이 묻는 것들",
+    "q1":"코드와 열쇠는 어떻게 다른가요?",
+    "a1":"코드는 NG-로 시작하는 문자열로 앱에 붙여넣습니다. 열쇠는 앱이 주는 것으로, 질문을 열고 추첨에 참여할 때 씁니다.",
+    "q2":"같은 코드를 여러 번 쓸 수 있나요?",
+    "a2":"코드는 계정마다 한 번만 인정됩니다. '이미 사용됨'이라고 나오면 목록에서 다른 코드를 써 보세요.",
+    "q3":"내 코드로 열쇠가 안 생깁니다. 왜죠?",
+    "a3":"다른 사람이 내 코드를 붙여넣고 앱이 인정할 때 열쇠가 생깁니다. 링크만 공유해서는 열쇠가 생기지 않습니다.",
+    "q4":"이 코드는 무료인가요?",
+    "a4":"네, 수수료가 없습니다. 열쇠나 '활성화'를 대가로 돈을 요구하는 사람은 사기입니다.",
+    "q5":"당첨자는 어디서 발표되나요?",
+    "a5":"Nusuk이 공식 계정에서 당첨자와 추첨 일정을 발표합니다. 그중 하나가 "+FB+"MyNusuk 페이스북 페이지</a>입니다. 이 페이지는 결과를 발표하지 않고 누가 당첨됐는지도 모릅니다.",
+    "q6":"이 페이지는 Nusuk 공식인가요?",
+    "a6":"아니요. Nusuk 앱과 사우디아라비아 하지·움라부와 관계없는 독립 페이지입니다. 대회와 조건, 상품은 Nusuk이 정합니다.",
+    "q7":"앱에서 '유효하지 않은 코드'라고 나오는 이유는?",
+    "a7":"대개 공백이 하나 더 있거나 대소문자가 다르기 때문입니다. 코드는 대소문자를 구분하니 직접 입력하지 말고 복사하세요.",
+    "foot.1":"<b>안내:</b> Nusuk 챌린지 코드를 교환하는 독립 페이지입니다. Nusuk 앱과 사우디아라비아 하지·움라부와 관계가 없습니다.",
+    "foot.2":"코드는 참가자들이 공개 교환 사이트에서 공유한 것이고 빠르게 바뀝니다. 앱에서 확인하고, 안 되면 다음 코드를 써 보세요.",
+    "foot.3":"조건과 상품, 당첨자 발표: "+FB+"Nusuk 공식 페이지</a>와 Nusuk 앱에서 확인하세요.",
+    "foot.4":"목록 마지막 업데이트: 2026년 12월 14일 · 이 페이지는 이메일과 전화번호를 수집하지 않습니다.",
+    "dlg.note":"Nusuk 앱 안에서 코드를 사용하거나, 링크로 가입하고 챌린지를 시작하세요.",
+    "dlg.copy":"코드 복사","dlg.open":"Nusuk에서 열기","dlg.add":"내 코드 추가","dlg.close":"닫기"
+  };
+
+  var DYN = {
+    ar:{
+      count:"بيظهر <b>{s}</b> من {t} كود",
+      mine:"كودي", mineRepeat:"كود صاحب الصفحة، متكرر عن قصد", user:"كودك", newBdg:"جديد", newTitle:"من أحدث الأكواد اللي اتضافت للقائمة",
+      kickerMine:"كودي · أول كود في الصفحة", kickerUser:"كودك", kickerPlain:"كود نسك",
+      cardCopy:"انسخ", cardAria:"اعرض الكود {c} بحجم أكبر", openAria:"افتح الكود {c} في تطبيق نسك",
+      copied:"اتنسخ الكود: {c}", copyFail:"النسخ مش متاح، حدّد الكود وانسخه بإيدك",
+      btnCopied:"اتنسخ ✓", btnFail:"جرّب تنسخ بإيدك",
+      dlgOk:"تمام، الكود بقى في الحافظة عندك.",
+      errShape:"الكود شكله NG- وبعده من 6 لـ 12 حرف أو رقم. انسخه من التطبيق بدل ما تكتبه.",
+      errStore:"المتصفح مانع الحفظ هنا. جرّب من غير وضع التصفح المتخفي.",
+      okSaved:"تمام، كودك اتسجل على الجهاز ده وظهر فوق القائمة. ابعته لأصحابك من الزرار اللي تحت.",
+      share:"كودي في تحدي نسك: {c} — استخدمه عشان تدعمني، وبعدها سجّل من اللينك وابدأ التحدي.",
+      langAria:"اللغة", toLight:"الوضع الفاتح", toDark:"الوضع الغامق"
+    },
+    en:{
+      count:"Showing <b>{s}</b> of {t} codes",
+      mine:"Mine", mineRepeat:"The page owner’s code, repeated on purpose", user:"Yours", newBdg:"New", newTitle:"One of the newest codes added to the list",
+      kickerMine:"My code · first on the page", kickerUser:"Your code", kickerPlain:"Nusuk code",
+      cardCopy:"Copy", cardAria:"Show code {c} larger", openAria:"Open code {c} in the Nusuk app",
+      copied:"Copied: {c}", copyFail:"Copy is not available here. Select the code and copy it yourself.",
+      btnCopied:"Copied ✓", btnFail:"Copy it yourself",
+      dlgOk:"Done, the code is on your clipboard.",
+      errShape:"A code starts with NG- and is followed by 6 to 12 letters or digits. Copy it from the app rather than typing it.",
+      errStore:"This browser is blocking storage. Try without private browsing.",
+      okSaved:"Done, your code is saved on this device and appears at the top of the list. Send it to friends with the buttons below.",
+      share:"My Nusuk challenge code: {c} — use it to support me, then register through the link and start the challenge.",
+      langAria:"Language", toLight:"Switch to light theme", toDark:"Switch to dark theme"
+    },
+    fr:{
+      count:"Affichage de <b>{s}</b> codes sur {t}",
+      mine:"Le mien", mineRepeat:"Le code de l’auteur de la page, répété volontairement", user:"Le vôtre", newBdg:"Nouveau", newTitle:"L’un des codes ajoutés le plus récemment",
+      kickerMine:"Mon code · le premier de la page", kickerUser:"Votre code", kickerPlain:"Code Nusuk",
+      cardCopy:"Copier", cardAria:"Afficher le code {c} en plus grand", openAria:"Ouvrir le code {c} dans l’appli Nusuk",
+      copied:"Copié : {c}", copyFail:"La copie n’est pas disponible ici. Sélectionnez le code et copiez-le vous-même.",
+      btnCopied:"Copié ✓", btnFail:"Copiez-le vous-même",
+      dlgOk:"C’est fait, le code est dans votre presse-papiers.",
+      errShape:"Un code commence par NG- suivi de 6 à 12 lettres ou chiffres. Copiez-le depuis l’appli au lieu de le taper.",
+      errStore:"Ce navigateur bloque l’enregistrement. Essayez sans navigation privée.",
+      okSaved:"C’est fait : votre code est enregistré sur cet appareil et apparaît en haut de la liste. Envoyez-le avec les boutons ci-dessous.",
+      share:"Mon code du défi Nusuk : {c} — utilisez-le pour me soutenir, puis inscrivez-vous via le lien et commencez le défi.",
+      langAria:"Langue", toLight:"Passer au thème clair", toDark:"Passer au thème sombre"
+    },
+    de:{
+      count:"<b>{s}</b> von {t} Codes werden angezeigt",
+      mine:"Meiner", mineRepeat:"Der Code des Seiteninhabers, absichtlich wiederholt", user:"Deiner", newBdg:"Neu", newTitle:"Einer der zuletzt hinzugefügten Codes",
+      kickerMine:"Mein Code · der erste auf der Seite", kickerUser:"Dein Code", kickerPlain:"Nusuk-Code",
+      cardCopy:"Kopieren", cardAria:"Code {c} größer anzeigen", openAria:"Code {c} in der Nusuk-App öffnen",
+      copied:"Kopiert: {c}", copyFail:"Kopieren ist hier nicht möglich. Markiere den Code und kopiere ihn selbst.",
+      btnCopied:"Kopiert ✓", btnFail:"Selbst kopieren",
+      dlgOk:"Fertig, der Code liegt in der Zwischenablage.",
+      errShape:"Ein Code beginnt mit NG- und danach kommen 6 bis 12 Buchstaben oder Ziffern. Kopiere ihn aus der App, statt ihn zu tippen.",
+      errStore:"Dieser Browser blockiert das Speichern. Versuche es ohne privates Fenster.",
+      okSaved:"Fertig, dein Code ist auf diesem Gerät gespeichert und steht oben in der Liste. Schicke ihn mit den Buttons unten weiter.",
+      share:"Mein Nusuk-Challenge-Code: {c} — nutze ihn, um mich zu unterstützen, dann registriere dich über den Link und starte die Challenge.",
+      langAria:"Sprache", toLight:"Zum hellen Design wechseln", toDark:"Zum dunklen Design wechseln"
+    },
+    it:{
+      count:"<b>{s}</b> codici su {t} mostrati",
+      mine:"Il mio", mineRepeat:"Il codice del titolare della pagina, ripetuto di proposito", user:"Il tuo", newBdg:"Nuovo", newTitle:"Uno dei codici aggiunti più di recente",
+      kickerMine:"Il mio codice · il primo della pagina", kickerUser:"Il tuo codice", kickerPlain:"Codice Nusuk",
+      cardCopy:"Copia", cardAria:"Mostra il codice {c} più grande", openAria:"Apri il codice {c} nell’app Nusuk",
+      copied:"Copiato: {c}", copyFail:"La copia non è disponibile qui. Seleziona il codice e copialo tu.",
+      btnCopied:"Copiato ✓", btnFail:"Copialo tu",
+      dlgOk:"Fatto, il codice è negli appunti.",
+      errShape:"Un codice inizia con NG- seguito da 6 a 12 lettere o cifre. Copialo dall’app invece di scriverlo.",
+      errStore:"Questo browser blocca il salvataggio. Prova senza navigazione privata.",
+      okSaved:"Fatto: il tuo codice è salvato su questo dispositivo e compare in cima alla lista. Mandalo con i pulsanti qui sotto.",
+      share:"Il mio codice della sfida Nusuk: {c} — usalo per sostenermi, poi registrati dal link e inizia la sfida.",
+      langAria:"Lingua", toLight:"Passa al tema chiaro", toDark:"Passa al tema scuro"
+    },
+    es:{
+      count:"Mostrando <b>{s}</b> de {t} códigos",
+      mine:"El mío", mineRepeat:"El código del autor de la página, repetido a propósito", user:"El tuyo", newBdg:"Nuevo", newTitle:"Uno de los códigos añadidos más recientemente",
+      kickerMine:"Mi código · el primero de la página", kickerUser:"Tu código", kickerPlain:"Código Nusuk",
+      cardCopy:"Copiar", cardAria:"Ver el código {c} más grande", openAria:"Abrir el código {c} en la app Nusuk",
+      copied:"Copiado: {c}", copyFail:"Aquí no se puede copiar. Selecciona el código y cópialo tú.",
+      btnCopied:"Copiado ✓", btnFail:"Cópialo tú",
+      dlgOk:"Listo, el código está en tu portapapeles.",
+      errShape:"Un código empieza por NG- y luego 6 a 12 letras o números. Cópialo de la app en vez de escribirlo.",
+      errStore:"Este navegador bloquea el guardado. Prueba sin navegación privada.",
+      okSaved:"Listo: tu código está guardado en este dispositivo y aparece arriba de la lista. Mándalo con los botones de abajo.",
+      share:"Mi código del reto Nusuk: {c} — úsalo para apoyarme, luego regístrate desde el enlace y empieza el reto.",
+      langAria:"Idioma", toLight:"Cambiar al tema claro", toDark:"Cambiar al tema oscuro"
+    },
+    id:{
+      count:"Menampilkan <b>{s}</b> dari {t} kode",
+      mine:"Milik saya", mineRepeat:"Kode pemilik halaman, sengaja diulang", user:"Milik Anda", newBdg:"Baru", newTitle:"Salah satu kode yang paling baru ditambahkan",
+      kickerMine:"Kode saya · yang pertama di halaman ini", kickerUser:"Kode Anda", kickerPlain:"Kode Nusuk",
+      cardCopy:"Salin", cardAria:"Tampilkan kode {c} lebih besar", openAria:"Buka kode {c} di aplikasi Nusuk",
+      copied:"Tersalin: {c}", copyFail:"Salin tidak tersedia di sini. Pilih kodenya lalu salin sendiri.",
+      btnCopied:"Tersalin ✓", btnFail:"Salin sendiri",
+      dlgOk:"Selesai, kodenya sudah ada di papan klip Anda.",
+      errShape:"Kode diawali NG- lalu 6 sampai 12 huruf atau angka. Salin dari aplikasi, jangan diketik.",
+      errStore:"Browser ini memblokir penyimpanan. Coba tanpa mode penyamaran.",
+      okSaved:"Selesai, kode Anda tersimpan di perangkat ini dan muncul di paling atas daftar. Kirim ke teman dengan tombol di bawah.",
+      share:"Kode tantangan Nusuk saya: {c} — pakai untuk mendukung saya, lalu daftar lewat tautan dan mulai tantangannya.",
+      langAria:"Bahasa", toLight:"Ganti ke tema terang", toDark:"Ganti ke tema gelap"
+    },
+    zh:{
+      count:"显示 <b>{s}</b> / {t} 个码",
+      mine:"我的", mineRepeat:"页面主人的码，故意重复出现", user:"你的", newBdg:"新增", newTitle:"最近加入列表的码之一",
+      kickerMine:"我的码 · 页面第一条", kickerUser:"你的码", kickerPlain:"Nusuk 兑换码",
+      cardCopy:"复制", cardAria:"放大显示兑换码 {c}", openAria:"在 Nusuk App 中打开兑换码 {c}",
+      copied:"已复制：{c}", copyFail:"这里无法复制。请选中兑换码后手动复制。",
+      btnCopied:"已复制 ✓", btnFail:"请手动复制",
+      dlgOk:"好了，兑换码已在剪贴板里。",
+      errShape:"兑换码以 NG- 开头，后面是 6 到 12 位字母或数字。请从 App 复制，不要手动输入。",
+      errStore:"这个浏览器禁止保存。请在不使用无痕模式的情况下再试。",
+      okSaved:"好了，你的码已保存在这台设备上，并显示在列表最上面。用下面的按钮发给朋友。",
+      share:"我的 Nusuk 活动码：{c} —— 用它支持我，然后通过链接注册并开始挑战。",
+      langAria:"语言", toLight:"切换到浅色", toDark:"切换到深色"
+    },
+    ja:{
+      count:"{t} 件中 <b>{s}</b> 件を表示",
+      mine:"自分の", mineRepeat:"ページ所有者のコードです。意図的に繰り返しています", user:"あなたの", newBdg:"新着", newTitle:"最近リストに追加されたコードのひとつ",
+      kickerMine:"私のコード · ページの最初", kickerUser:"あなたのコード", kickerPlain:"Nusuk コード",
+      cardCopy:"コピー", cardAria:"コード {c} を大きく表示", openAria:"コード {c} を Nusuk アプリで開く",
+      copied:"コピーしました：{c}", copyFail:"ここではコピーできません。コードを選んで手動でコピーしてください。",
+      btnCopied:"コピー済み ✓", btnFail:"手動でコピー",
+      dlgOk:"完了しました。コードはクリップボードにあります。",
+      errShape:"コードは NG- で始まり、そのあとに英数字が6〜12文字続きます。入力せずアプリからコピーしてください。",
+      errStore:"このブラウザは保存をブロックしています。シークレットモードを切って試してください。",
+      okSaved:"完了しました。コードはこの端末に保存され、リストの先頭に表示されます。下のボタンで友だちに送れます。",
+      share:"私の Nusuk チャレンジコード：{c} — これで応援してください。そのあとリンクから登録してチャレンジを始めてください。",
+      langAria:"言語", toLight:"ライトテーマに切り替え", toDark:"ダークテーマに切り替え"
+    },
+    ko:{
+      count:"{t}개 중 <b>{s}</b>개 표시",
+      mine:"제 코드", mineRepeat:"페이지 주인의 코드로, 의도적으로 반복됩니다", user:"내 코드", newBdg:"신규", newTitle:"목록에 최근 추가된 코드 중 하나",
+      kickerMine:"제 코드 · 페이지 첫 번째", kickerUser:"내 코드", kickerPlain:"Nusuk 코드",
+      cardCopy:"복사", cardAria:"코드 {c} 크게 보기", openAria:"Nusuk 앱에서 코드 {c} 열기",
+      copied:"복사됨: {c}", copyFail:"여기서는 복사할 수 없습니다. 코드를 선택해 직접 복사하세요.",
+      btnCopied:"복사됨 ✓", btnFail:"직접 복사하세요",
+      dlgOk:"완료했습니다. 코드가 클립보드에 있습니다.",
+      errShape:"코드는 NG- 로 시작하고 뒤에 영문이나 숫자가 6~12자 옵니다. 직접 입력하지 말고 앱에서 복사하세요.",
+      errStore:"이 브라우저가 저장을 막고 있습니다. 시크릿 모드를 끄고 다시 시도하세요.",
+      okSaved:"완료했습니다. 코드가 이 기기에 저장되어 목록 맨 위에 표시됩니다. 아래 버튼으로 친구에게 보내세요.",
+      share:"제 Nusuk 챌린지 코드: {c} — 이 코드로 저를 응원해 주세요. 그다음 링크로 가입하고 챌린지를 시작하세요.",
+      langAria:"언어", toLight:"밝은 테마로 전환", toDark:"어두운 테마로 전환"
+    }
+  };
+
+  /* ---------- سطور إضافية: الشوق والخطوة الأولى ---------- */
+  var EXTRA = {
+    en:{ "hero.epigraph":"There is a place many of us quietly wish to stand in one day. The road is long, and it begins with something small.",
+         "pin.wish":"The code isn't the journey. It's the first small step of it." },
+    fr:{ "hero.epigraph":"Il est un lieu où beaucoup d’entre nous espèrent, en silence, pouvoir se tenir un jour. Le chemin est long, et il commence par un petit pas.",
+         "pin.wish":"Le code n’est pas le voyage. C’en est le premier petit pas." },
+    de:{ "hero.epigraph":"Es gibt einen Ort, an dem viele von uns still einmal stehen möchten. Der Weg ist weit, und er beginnt mit einem kleinen Schritt.",
+         "pin.wish":"Der Code ist nicht die Reise. Er ist ihr erster kleiner Schritt." },
+    it:{ "hero.epigraph":"C’è un luogo in cui molti di noi sperano, in silenzio, di potersi fermare un giorno. La strada è lunga, e comincia con un passo piccolo.",
+         "pin.wish":"Il codice non è il viaggio. È il suo primo piccolo passo." },
+    es:{ "hero.epigraph":"Hay un lugar en el que muchos deseamos, en silencio, poder estar algún día. El camino es largo, y empieza con un paso pequeño.",
+         "pin.wish":"El código no es el viaje. Es su primer paso pequeño." },
+    id:{ "hero.epigraph":"Ada tempat yang diam-diam ingin kami datangi suatu hari. Jalannya panjang, dan dimulai dari langkah kecil.",
+         "pin.wish":"Kode ini bukan perjalanannya. Ini langkah kecil pertamanya." },
+    zh:{ "hero.epigraph":"有一个地方，我们很多人都默默希望能亲自站上一次。路很长，而它从很小的一步开始。",
+         "pin.wish":"兑换码不是旅程本身，而是旅程的第一小步。" },
+    ja:{ "hero.epigraph":"いつかあの場所に立ってみたいと、静かに願っている人は多い。道は長い。でも、小さな一歩から始まる。",
+         "pin.wish":"コードは旅そのものではありません。旅の最初の小さな一歩です。" },
+    ko:{ "hero.epigraph":"언젠가 그곳에 서 보고 싶다고 조용히 바라는 사람이 많습니다. 길은 멀지만, 작은 한 걸음에서 시작됩니다.",
+         "pin.wish":"코드는 여정이 아닙니다. 그 여정의 첫 작은 걸음입니다." }
+  };
+  var EXTRA2 = {
+    en:{ "hero.pathOwn":"or save your own code here","hero.listCta":"See the ready codes" },
+    fr:{ "hero.pathOwn":"ou enregistrez votre code ici","hero.listCta":"Voir les codes prêts" },
+    de:{ "hero.pathOwn":"oder speichere hier deinen eigenen Code","hero.listCta":"Codes ansehen" },
+    it:{ "hero.pathOwn":"oppure salva qui il tuo codice","hero.listCta":"Vedi i codici pronti" },
+    es:{ "hero.pathOwn":"o guarda tu código aquí","hero.listCta":"Ver los códigos listos" },
+    id:{ "hero.pathOwn":"atau simpan kode Anda di sini","hero.listCta":"Lihat kode yang siap dipakai" },
+    zh:{ "hero.pathOwn":"或在这里保存你的码","hero.listCta":"查看可直接复制的码" },
+    ja:{ "hero.pathOwn":"または自分のコードをここに保存","hero.listCta":"コピーできるコードを見る" },
+    ko:{ "hero.pathOwn":"또는 내 코드를 여기에 저장하세요","hero.listCta":"바로 쓸 수 있는 코드 보기" }
+  };
+
+
+
+
+  var EXTRA7 = {
+    en:{ "own.s3":"Your code starts with NG- followed by letters or digits (usually 8). Copy it, don’t retype it." },
+    fr:{ "own.s3":"Votre code commence par NG- suivi de lettres ou de chiffres (8 en général). Copiez-le, ne le retapez pas." },
+    de:{ "own.s3":"Dein Code beginnt mit NG- und danach Buchstaben oder Ziffern (meist 8). Kopiere ihn, tippe ihn nicht ab." },
+    it:{ "own.s3":"Il tuo codice inizia con NG- seguito da lettere o cifre (di solito 8). Copialo, non riscriverlo." },
+    es:{ "own.s3":"Tu código empieza por NG- y luego letras o números (normalmente 8). Cópialo, no lo escribas." },
+    id:{ "own.s3":"Kode Anda diawali NG- lalu huruf atau angka (biasanya 8). Salin, jangan diketik ulang." },
+    zh:{ "own.s3":"你的码以 NG- 开头，后面是字母或数字（通常是 8 位）。复制它，不要手动输入。" },
+    ja:{ "own.s3":"コードは NG- で始まり、そのあとに英数字が続きます（多くは8文字）。入力せずコピーしてください。" },
+    ko:{ "own.s3":"코드는 NG- 로 시작하고 뒤에 영문이나 숫자가 옵니다(보통 8자). 직접 입력하지 말고 복사하세요." }
+  };
+  Object.keys(EXTRA7).forEach(function(k){
+    if (!STATIC[k]) STATIC[k] = {};
+    Object.keys(EXTRA7[k]).forEach(function(key){ STATIC[k][key] = EXTRA7[k][key]; });
+  });
+
+  var EXTRA6 = {
+    en:{ "hero.lede":"Every code you use inside the Nusuk app earns you a key for the day. The code below is mine, every other code in the list is ready to copy, and you can share your own code from here too." },
+    fr:{ "hero.lede":"Chaque code utilisé dans l’appli Nusuk vous donne une clé pour la journée. Le code ci-dessous est le mien, tous les autres sont prêts à copier, et vous pouvez partager le vôtre ici." },
+    de:{ "hero.lede":"Jeder Code, den du in der Nusuk-App nutzt, bringt dir einen Schlüssel für den Tag. Der Code unten ist meiner, alle anderen sind zum Kopieren bereit, und deinen eigenen kannst du hier teilen." },
+    it:{ "hero.lede":"Ogni codice usato nell’app Nusuk ti dà una chiave per la giornata. Il codice qui sotto è il mio, gli altri sono pronti da copiare, e anche il tuo puoi condividerlo da qui." },
+    es:{ "hero.lede":"Cada código que usas dentro de la app Nusuk te da una llave para el día. El de abajo es el mío, los demás están listos para copiar, y el tuyo también puedes compartirlo aquí." },
+    id:{ "hero.lede":"Setiap kode yang Anda pakai di aplikasi Nusuk memberi satu kunci untuk hari itu. Kode di bawah ini milik saya, yang lain siap disalin, dan kode Anda juga bisa dibagikan dari sini." },
+    zh:{ "hero.lede":"在 Nusuk 应用里使用每个码，都能拿到当天的钥匙。下面的码是我的，列表里其他码都能直接复制，你自己的码也可以从这里分享。" },
+    ja:{ "hero.lede":"Nusuk アプリでコードを使うと、その日のキーがもらえます。下のコードは私のものです。リストのほかのコードもすぐコピーでき、自分のコードもここから共有できます。" },
+    ko:{ "hero.lede":"Nusuk 앱 안에서 코드를 쓰면 그날의 열쇠를 받습니다. 아래 코드는 제 것이고, 목록의 다른 코드도 바로 복사할 수 있으며, 내 코드도 여기서 공유할 수 있습니다." }
+  };
+  Object.keys(EXTRA6).forEach(function(k){
+    if (!STATIC[k]) STATIC[k] = {};
+    Object.keys(EXTRA6[k]).forEach(function(key){ STATIC[k][key] = EXTRA6[k][key]; });
+  });
+
+  var EXTRA5 = {
+    en:{ "share":"My Nusuk challenge code: {c} — use it to support me, then register through the link and start the challenge.",
+      "pin.hint":"Use the code inside the Nusuk app, or open the link and register.",
+      "dlg.note":"Use the code inside the Nusuk app, or register through the link and start the challenge.",
+      "step2.t":"Open the Nusuk app","step2.p":"Sign in and look for where the code is entered.",
+      "step3.t":"Confirm the code","step3.p":"If the app accepts it, you are set. If it refuses, try another code from the list." },
+    fr:{ "share":"Mon code du défi Nusuk : {c} — utilisez-le pour me soutenir, puis inscrivez-vous via le lien et commencez le défi.",
+      "pin.hint":"Utilisez le code dans l’appli Nusuk, ou ouvrez le lien et inscrivez-vous.",
+      "dlg.note":"Utilisez le code dans l’appli Nusuk, ou inscrivez-vous via le lien et commencez le défi.",
+      "step2.t":"Ouvrez l’appli Nusuk","step2.p":"Connectez-vous et cherchez où saisir le code.",
+      "step3.t":"Confirmez le code","step3.p":"Si l’appli l’accepte, c’est bon. Sinon, essayez un autre code de la liste." },
+    de:{ "share":"Mein Nusuk-Challenge-Code: {c} — nutze ihn, um mich zu unterstützen, dann registriere dich über den Link und starte die Challenge.",
+      "pin.hint":"Nutze den Code in der Nusuk-App oder öffne den Link und registriere dich.",
+      "dlg.note":"Nutze den Code in der Nusuk-App oder registriere dich über den Link und starte die Challenge.",
+      "step2.t":"Nusuk-App öffnen","step2.p":"Melde dich an und suche die Stelle, an der der Code eingegeben wird.",
+      "step3.t":"Code bestätigen","step3.p":"Nimmt die App ihn an, passt es. Sonst nimm einen anderen Code aus der Liste." },
+    it:{ "share":"Il mio codice della sfida Nusuk: {c} — usalo per sostenermi, poi registrati dal link e inizia la sfida.",
+      "pin.hint":"Usa il codice nell’app Nusuk, oppure apri il link e registrati.",
+      "dlg.note":"Usa il codice nell’app Nusuk, oppure registrati dal link e inizia la sfida.",
+      "step2.t":"Apri l’app Nusuk","step2.p":"Accedi e cerca dove si inserisce il codice.",
+      "step3.t":"Conferma il codice","step3.p":"Se l’app lo accetta, sei a posto. Se lo rifiuta, prova un altro codice." },
+    es:{ "share":"Mi código del reto Nusuk: {c} — úsalo para apoyarme, luego regístrate desde el enlace y empieza el reto.",
+      "pin.hint":"Usa el código dentro de la app Nusuk, o abre el enlace y regístrate.",
+      "dlg.note":"Usa el código dentro de la app Nusuk, o regístrate desde el enlace y empieza el reto.",
+      "step2.t":"Abre la app Nusuk","step2.p":"Inicia sesión y busca dónde se introduce el código.",
+      "step3.t":"Confirma el código","step3.p":"Si la app lo acepta, listo. Si lo rechaza, prueba otro de la lista." },
+    id:{ "share":"Kode tantangan Nusuk saya: {c} — pakai untuk mendukung saya, lalu daftar lewat tautan dan mulai tantangannya.",
+      "pin.hint":"Pakai kodenya di aplikasi Nusuk, atau buka tautan lalu daftar.",
+      "dlg.note":"Pakai kodenya di aplikasi Nusuk, atau daftar lewat tautan dan mulai tantangannya.",
+      "step2.t":"Buka aplikasi Nusuk","step2.p":"Masuk, lalu cari tempat memasukkan kodenya.",
+      "step3.t":"Konfirmasi kodenya","step3.p":"Kalau aplikasi menerimanya, selesai. Kalau ditolak, coba kode lain di daftar." },
+    zh:{ "share":"我的 Nusuk 活动码：{c} —— 用它支持我，然后通过链接注册并开始挑战。",
+      "pin.hint":"在 Nusuk 应用里使用这个码，或打开链接注册。",
+      "dlg.note":"在 Nusuk 应用里使用这个码，或通过链接注册并开始挑战。",
+      "step2.t":"打开 Nusuk 应用","step2.p":"登录，然后找到输入码的地方。",
+      "step3.t":"确认码","step3.p":"应用接受了就好了；如果拒绝，换列表里另一个码。" },
+    ja:{ "share":"私の Nusuk チャレンジコード：{c} — これで応援してください。そのあとリンクから登録してチャレンジを始めてください。",
+      "pin.hint":"Nusuk アプリ内でコードを使ってください。リンクを開いて登録してもかまいません。",
+      "dlg.note":"Nusuk アプリ内でコードを使ってください。リンクから登録してチャレンジを始めてもかまいません。",
+      "step2.t":"Nusuk アプリを開く","step2.p":"ログインして、コードを入れる場所を探します。",
+      "step3.t":"コードが通るか確かめる","step3.p":"受け付けられれば完了。断られたらリストの別のコードを試してください。" },
+    ko:{ "share":"제 Nusuk 챌린지 코드: {c} — 이 코드로 저를 응원해 주세요. 그다음 링크로 가입하고 챌린지를 시작하세요.",
+      "pin.hint":"Nusuk 앱 안에서 코드를 사용하거나, 링크를 열어 가입하세요.",
+      "dlg.note":"Nusuk 앱 안에서 코드를 사용하거나, 링크로 가입하고 챌린지를 시작하세요.",
+      "step2.t":"Nusuk 앱 열기","step2.p":"로그인하고 코드를 넣는 곳을 찾으세요.",
+      "step3.t":"코드가 통과하는지 확인","step3.p":"앱이 받아주면 끝입니다. 거절하면 목록의 다른 코드를 써 보세요." }
+  };
+  Object.keys(EXTRA5).forEach(function(k){
+    if (!STATIC[k]) STATIC[k] = {};
+    Object.keys(EXTRA5[k]).forEach(function(key){ STATIC[k][key] = EXTRA5[k][key]; });
+  });
+
+  var EXTRA4 = {
+    en:{ "own.kicker":"Your own code","own.h2":"How to get your Nusuk code",
+      "own.s1":"Install the official Nusuk app and sign in.",
+      "own.s2":"Look for the challenge or referral section inside the app.",
+      "own.s4":"Paste it below to get a share message and a link you can send.",
+      "own.note":"I can’t see inside your app, so screen names may differ from what I describe. Follow the meaning, not the exact wording.",
+      "paste.h2":"Paste your Nusuk link or code","paste.ph":"https://services.nusuk.sa/app?p=27&id=NG-XXXXXXXX  أو  NG-XXXXXXXX",
+      "paste.btn":"Get my share text","paste.err":"I couldn’t find a valid code. A code starts with NG- and is followed by 6 to 12 letters or digits.",
+      "paste.share":"Your share message","paste.link":"Your link","paste.copyMsg":"Copy message","paste.copyLink":"Copy link",
+      "paste.note":"Everything here happens in your browser. Nothing is saved, nothing is sent, and your code does not join the list." },
+    fr:{ "own.kicker":"Votre code","own.h2":"Comment obtenir votre code Nusuk",
+      "own.s1":"Installez l’appli officielle Nusuk et connectez-vous.",
+      "own.s2":"Cherchez la section du défi ou du parrainage dans l’appli.",
+      "own.s4":"Collez-le ci-dessous pour obtenir un message et un lien à envoyer.",
+      "own.note":"Je ne vois pas l’intérieur de votre appli : les noms d’écrans peuvent différer. Suivez le sens, pas les mots exacts.",
+      "paste.h2":"Collez votre lien ou votre code Nusuk","paste.ph":"https://services.nusuk.sa/app?p=27&id=NG-XXXXXXXX  ou  NG-XXXXXXXX",
+      "paste.btn":"Obtenir mon message","paste.err":"Je n’ai pas trouvé de code valide. Un code commence par NG- suivi de 6 à 12 lettres ou chiffres.",
+      "paste.share":"Votre message à partager","paste.link":"Votre lien","paste.copyMsg":"Copier le message","paste.copyLink":"Copier le lien",
+      "paste.note":"Tout se passe dans votre navigateur. Rien n’est enregistré, rien n’est envoyé, et votre code ne rejoint pas la liste." },
+    de:{ "own.kicker":"Dein Code","own.h2":"So bekommst du deinen Nusuk-Code",
+      "own.s1":"Installiere die offizielle Nusuk-App und melde dich an.",
+      "own.s2":"Suche in der App den Bereich für die Challenge oder Empfehlungen.",
+      "own.s4":"Füge ihn unten ein und du bekommst eine Nachricht und einen Link zum Weitergeben.",
+      "own.note":"Ich sehe nicht in deine App hinein, deshalb können Bildschirmnamen anders heißen. Folge dem Sinn, nicht dem genauen Wortlaut.",
+      "paste.h2":"Füge deinen Nusuk-Link oder Code ein","paste.ph":"https://services.nusuk.sa/app?p=27&id=NG-XXXXXXXX  oder  NG-XXXXXXXX",
+      "paste.btn":"Meinen Text erzeugen","paste.err":"Ich habe keinen gültigen Code gefunden. Ein Code beginnt mit NG- und danach kommen 6 bis 12 Buchstaben oder Ziffern.",
+      "paste.share":"Deine Nachricht","paste.link":"Dein Link","paste.copyMsg":"Nachricht kopieren","paste.copyLink":"Link kopieren",
+      "paste.note":"Alles passiert in deinem Browser. Nichts wird gespeichert, nichts gesendet, und dein Code kommt nicht in die Liste." },
+    it:{ "own.kicker":"Il tuo codice","own.h2":"Come ottenere il tuo codice Nusuk",
+      "own.s1":"Installa l’app ufficiale Nusuk e accedi.",
+      "own.s2":"Cerca nella app la sezione della sfida o degli inviti.",
+      "own.s4":"Incollalo qui sotto per avere un messaggio e un link da inviare.",
+      "own.note":"Non vedo dentro la tua app, quindi i nomi delle schermate possono essere diversi. Segui il senso, non le parole esatte.",
+      "paste.h2":"Incolla il tuo link o codice Nusuk","paste.ph":"https://services.nusuk.sa/app?p=27&id=NG-XXXXXXXX  oppure  NG-XXXXXXXX",
+      "paste.btn":"Crea il mio messaggio","paste.err":"Non ho trovato un codice valido. Un codice inizia con NG- seguito da 6 a 12 lettere o cifre.",
+      "paste.share":"Il tuo messaggio","paste.link":"Il tuo link","paste.copyMsg":"Copia messaggio","paste.copyLink":"Copia link",
+      "paste.note":"Tutto avviene nel tuo browser. Niente viene salvato, niente viene inviato, e il tuo codice non entra nella lista." },
+    es:{ "own.kicker":"Tu código","own.h2":"Cómo conseguir tu código de Nusuk",
+      "own.s1":"Instala la app oficial Nusuk e inicia sesión.",
+      "own.s2":"Busca dentro de la app la sección del reto o de las invitaciones.",
+      "own.s4":"Pégalo abajo y tendrás un mensaje y un enlace listos para enviar.",
+      "own.note":"No veo dentro de tu app, así que los nombres de las pantallas pueden ser distintos. Sigue el sentido, no las palabras exactas.",
+      "paste.h2":"Pega tu enlace o tu código de Nusuk","paste.ph":"https://services.nusuk.sa/app?p=27&id=NG-XXXXXXXX  o  NG-XXXXXXXX",
+      "paste.btn":"Crear mi mensaje","paste.err":"No encontré un código válido. Un código empieza por NG- y luego 6 a 12 letras o números.",
+      "paste.share":"Tu mensaje","paste.link":"Tu enlace","paste.copyMsg":"Copiar mensaje","paste.copyLink":"Copiar enlace",
+      "paste.note":"Todo pasa en tu navegador. No se guarda nada, no se envía nada, y tu código no entra en la lista." },
+    id:{ "own.kicker":"Kode Anda","own.h2":"Cara mendapatkan kode Nusuk Anda",
+      "own.s1":"Pasang aplikasi resmi Nusuk lalu masuk.",
+      "own.s2":"Cari bagian tantangan atau undangan di dalam aplikasi.",
+      "own.s4":"Tempel di bawah untuk mendapat pesan dan tautan siap kirim.",
+      "own.note":"Saya tidak bisa melihat isi aplikasi Anda, jadi nama layar bisa berbeda. Ikuti maksudnya, bukan kata persisnya.",
+      "paste.h2":"Tempel tautan atau kode Nusuk Anda","paste.ph":"https://services.nusuk.sa/app?p=27&id=NG-XXXXXXXX  atau  NG-XXXXXXXX",
+      "paste.btn":"Buat pesan saya","paste.err":"Kode yang valid tidak ditemukan. Kode diawali NG- lalu 6 sampai 12 huruf atau angka.",
+      "paste.share":"Pesan Anda","paste.link":"Tautan Anda","paste.copyMsg":"Salin pesan","paste.copyLink":"Salin tautan",
+      "paste.note":"Semua terjadi di browser Anda. Tidak ada yang disimpan, tidak ada yang dikirim, dan kode Anda tidak masuk ke daftar." },
+    zh:{ "own.kicker":"你自己的码","own.h2":"怎样拿到你的 Nusuk 码",
+      "own.s1":"安装官方 Nusuk 应用并登录。",
+      "own.s2":"在应用里找到活动或邀请的部分。",
+      "own.s4":"粘贴到下面，就能得到一段消息和一个可发送的链接。",
+      "own.note":"我看不到你的应用界面，所以屏幕名称可能和我说的不一样。按意思找，不要死抠字眼。",
+      "paste.h2":"粘贴你的 Nusuk 链接或码","paste.ph":"https://services.nusuk.sa/app?p=27&id=NG-XXXXXXXX  或  NG-XXXXXXXX",
+      "paste.btn":"生成我的消息","paste.err":"没有找到有效的码。码以 NG- 开头，后面是 6 到 12 位字母或数字。",
+      "paste.share":"你的消息","paste.link":"你的链接","paste.copyMsg":"复制消息","paste.copyLink":"复制链接",
+      "paste.note":"全部在你的浏览器里完成。不保存、不上传，你的码也不会加入列表。" },
+    ja:{ "own.kicker":"あなたのコード","own.h2":"Nusuk のコードを手に入れる方法",
+      "own.s1":"公式の Nusuk アプリを入れてログインします。",
+      "own.s2":"アプリの中でチャレンジや招待の画面を探します。",
+      "own.s4":"下に貼ると、送れるメッセージとリンクが出ます。",
+      "own.note":"アプリの中は見えないので、画面の名前は違うかもしれません。言葉そのものより意味で探してください。",
+      "paste.h2":"Nusuk のリンクかコードを貼る","paste.ph":"https://services.nusuk.sa/app?p=27&id=NG-XXXXXXXX  または  NG-XXXXXXXX",
+      "paste.btn":"メッセージを作る","paste.err":"有効なコードが見つかりません。コードは NG- で始まり、そのあとに英数字が6〜12文字続きます。",
+      "paste.share":"あなたのメッセージ","paste.link":"あなたのリンク","paste.copyMsg":"メッセージをコピー","paste.copyLink":"リンクをコピー",
+      "paste.note":"すべてブラウザの中で完結します。保存も送信もされず、あなたのコードがリストに入ることもありません。" },
+    ko:{ "own.kicker":"내 코드","own.h2":"Nusuk 코드를 받는 방법",
+      "own.s1":"공식 Nusuk 앱을 설치하고 로그인하세요.",
+      "own.s2":"앱 안에서 챌린지나 초대 부분을 찾으세요.",
+      "own.s4":"아래에 붙여 넣으면 보낼 메시지와 링크가 만들어집니다.",
+      "own.note":"앱 화면은 제가 볼 수 없어서 화면 이름이 다를 수 있습니다. 정확한 단어보다 뜻을 따라가세요.",
+      "paste.h2":"Nusuk 링크나 코드 붙여넣기","paste.ph":"https://services.nusuk.sa/app?p=27&id=NG-XXXXXXXX  또는  NG-XXXXXXXX",
+      "paste.btn":"메시지 만들기","paste.err":"유효한 코드를 찾지 못했습니다. 코드는 NG- 로 시작하고 뒤에 영문이나 숫자가 6~12자 옵니다.",
+      "paste.share":"보낼 메시지","paste.link":"링크","paste.copyMsg":"메시지 복사","paste.copyLink":"링크 복사",
+      "paste.note":"모든 처리는 브라우저 안에서만 됩니다. 저장도 전송도 없고, 내 코드가 목록에 들어가지도 않습니다." }
+  };
+  Object.keys(EXTRA4).forEach(function(k){
+    if (!STATIC[k]) STATIC[k] = {};
+    Object.keys(EXTRA4[k]).forEach(function(key){ STATIC[k][key] = EXTRA4[k][key]; });
+  });
+
+  var EXTRA3 = {
+    en:{ "seo.title":"Nusuk Codes — copy a code, share yours", "seo.desc":"An independent page for exchanging Nusuk challenge codes: copy a code, paste it in the Nusuk app, and share your own code.", "back":"Welcome back. Your code is still saved on this device." },
+    fr:{ "seo.title":"Codes Nusuk — copiez un code, partagez le vôtre", "seo.desc":"Page indépendante pour échanger des codes du défi Nusuk : copiez un code, collez-le dans l’appli Nusuk, et partagez le vôtre.", "back":"Content de vous revoir. Votre code est toujours enregistré sur cet appareil." },
+    de:{ "seo.title":"Nusuk-Codes — Code kopieren, eigenen teilen", "seo.desc":"Unabhängige Seite zum Tauschen von Nusuk-Challenge-Codes: Code kopieren, in der Nusuk-App einfügen und den eigenen Code teilen.", "back":"Willkommen zurück. Dein Code ist auf diesem Gerät weiter gespeichert." },
+    it:{ "seo.title":"Codici Nusuk — copia un codice, condividi il tuo", "seo.desc":"Pagina indipendente per scambiare codici della sfida Nusuk: copia un codice, incollalo nell’app Nusuk e condividi il tuo.", "back":"Bentornato. Il tuo codice è ancora salvato su questo dispositivo." },
+    es:{ "seo.title":"Códigos Nusuk — copia un código, comparte el tuyo", "seo.desc":"Página independiente para intercambiar códigos del reto Nusuk: copia un código, pégalo en la app Nusuk y comparte el tuyo.", "back":"Bienvenido de nuevo. Tu código sigue guardado en este dispositivo." },
+    id:{ "seo.title":"Kode Nusuk — salin kode, bagikan kode Anda", "seo.desc":"Halaman independen untuk bertukar kode tantangan Nusuk: salin kode, tempel di aplikasi Nusuk, dan bagikan kode Anda.", "back":"Selamat datang kembali. Kode Anda masih tersimpan di perangkat ini." },
+    zh:{ "seo.title":"Nusuk 兑换码 — 复制一个码，分享你的码", "seo.desc":"独立页面，用于交换 Nusuk 活动兑换码：复制兑换码，粘贴到 Nusuk App，并分享你自己的码。", "back":"欢迎回来，你的码还保存在这台设备上。" },
+    ja:{ "seo.title":"Nusuk コード — コードをコピーして自分のコードを共有", "seo.desc":"Nusuk チャレンジのコードを交換する独立ページ。コードをコピーして Nusuk アプリに貼り付け、自分のコードも共有できます。", "back":"おかえりなさい。コードはこの端末に保存されたままです。" },
+    ko:{ "seo.title":"Nusuk 코드 — 코드를 복사하고 내 코드를 공유하세요", "seo.desc":"Nusuk 챌린지 코드를 교환하는 독립 페이지입니다. 코드를 복사해 Nusuk 앱에 붙여넣고 내 코드도 공유하세요.", "back":"다시 오셨네요. 코드는 이 기기에 그대로 저장되어 있습니다." }
+  };
+  Object.keys(EXTRA3).forEach(function(k){
+    if (!STATIC[k]) STATIC[k] = {};
+    Object.keys(EXTRA3[k]).forEach(function(key){ STATIC[k][key] = EXTRA3[k][key]; });
+  });
+  Object.keys(EXTRA2).forEach(function(k){
+    if (!STATIC[k]) STATIC[k] = {};
+    Object.keys(EXTRA2[k]).forEach(function(key){ STATIC[k][key] = EXTRA2[k][key]; });
+  });
+  Object.keys(EXTRA).forEach(function(k){
+    if (!STATIC[k]) STATIC[k] = {};
+    Object.keys(EXTRA[k]).forEach(function(key){ STATIC[k][key] = EXTRA[k][key]; });
+  });
+
+  var PAGENAV = {
+    en:{"foot.nav.about":"About","foot.nav.contact":"Contact","foot.nav.privacy":"Privacy","foot.nav.terms":"Terms"},
+    fr:{"foot.nav.about":"À propos","foot.nav.contact":"Contact","foot.nav.privacy":"Confidentialité","foot.nav.terms":"Conditions"},
+    de:{"foot.nav.about":"Über","foot.nav.contact":"Kontakt","foot.nav.privacy":"Datenschutz","foot.nav.terms":"Bedingungen"},
+    it:{"foot.nav.about":"Informazioni","foot.nav.contact":"Contatti","foot.nav.privacy":"Privacy","foot.nav.terms":"Termini"},
+    es:{"foot.nav.about":"Sobre","foot.nav.contact":"Contacto","foot.nav.privacy":"Privacidad","foot.nav.terms":"Términos"},
+    id:{"foot.nav.about":"Tentang","foot.nav.contact":"Kontak","foot.nav.privacy":"Privasi","foot.nav.terms":"Ketentuan"},
+    zh:{"foot.nav.about":"关于","foot.nav.contact":"联系","foot.nav.privacy":"隐私","foot.nav.terms":"条款"},
+    ja:{"foot.nav.about":"このページについて","foot.nav.contact":"お問い合わせ","foot.nav.privacy":"プライバシー","foot.nav.terms":"利用条件"},
+    ko:{"foot.nav.about":"소개","foot.nav.contact":"문의","foot.nav.privacy":"개인정보","foot.nav.terms":"약관"}
+  };
+  Object.keys(PAGENAV).forEach(function(k){
+    if (!STATIC[k]) STATIC[k] = {};
+    Object.keys(PAGENAV[k]).forEach(function(key){ STATIC[k][key] = PAGENAV[k][key]; });
+  });
+
+  /* نصوص بلوك لصق رسالة نسك (تحت خانة الكود في الهيرو) */
+  var EXTRA8 = {
+    en:{ "paste.label":"Got a message from Nusuk? Paste the whole thing here",
+      "paste.ph":"Paste the whole message, the link, or the code",
+      "paste.btn":"Get the code","paste.found":"The code in the message",
+      "paste.add":"Add the code","paste.copy":"Copy the code",
+      "paste.ok":"Done, the code is saved on this device and at the top of the list.",
+      "paste.note":"Everything happens in your browser. Nothing is sent, and nothing is collected." },
+    fr:{ "paste.label":"Un message de Nusuk ? Collez-le entier ici",
+      "paste.ph":"Collez le message entier, le lien ou le code",
+      "paste.btn":"Extraire le code","paste.found":"Le code dans le message",
+      "paste.add":"Ajouter le code","paste.copy":"Copier le code",
+      "paste.ok":"C’est fait : le code est enregistré sur cet appareil et en haut de la liste.",
+      "paste.note":"Tout se passe dans votre navigateur. Rien n’est envoyé, rien n’est collecté." },
+    de:{ "paste.label":"Eine Nachricht von Nusuk? Füge sie komplett hier ein",
+      "paste.ph":"Füge die ganze Nachricht, den Link oder den Code ein",
+      "paste.btn":"Code holen","paste.found":"Der Code in der Nachricht",
+      "paste.add":"Code hinzufügen","paste.copy":"Code kopieren",
+      "paste.ok":"Fertig: Der Code ist auf diesem Gerät gespeichert und oben in der Liste.",
+      "paste.note":"Alles passiert in deinem Browser. Nichts wird gesendet, nichts gesammelt." },
+    it:{ "paste.label":"Hai un messaggio da Nusuk? Incollalo qui per intero",
+      "paste.ph":"Incolla il messaggio intero, il link o il codice",
+      "paste.btn":"Estrai il codice","paste.found":"Il codice nel messaggio",
+      "paste.add":"Aggiungi il codice","paste.copy":"Copia il codice",
+      "paste.ok":"Fatto: il codice è salvato su questo dispositivo e in cima alla lista.",
+      "paste.note":"Tutto avviene nel tuo browser. Niente viene inviato, niente viene raccolto." },
+    es:{ "paste.label":"¿Tienes un mensaje de Nusuk? Pégalo aquí entero",
+      "paste.ph":"Pega el mensaje completo, el enlace o el código",
+      "paste.btn":"Sacar el código","paste.found":"El código del mensaje",
+      "paste.add":"Añadir el código","paste.copy":"Copiar el código",
+      "paste.ok":"Listo: el código queda guardado en este dispositivo y arriba en la lista.",
+      "paste.note":"Todo pasa en tu navegador. No se envía nada y no se recoge nada." },
+    id:{ "paste.label":"Punya pesan dari Nusuk? Tempel seluruhnya di sini",
+      "paste.ph":"Tempel seluruh pesan, tautannya, atau kodenya",
+      "paste.btn":"Ambil kodenya","paste.found":"Kode di dalam pesan",
+      "paste.add":"Tambahkan kode","paste.copy":"Salin kode",
+      "paste.ok":"Selesai: kodenya tersimpan di perangkat ini dan di atas daftar.",
+      "paste.note":"Semua terjadi di peramban Anda. Tidak ada yang dikirim, tidak ada yang dikumpulkan." },
+    zh:{ "paste.label":"收到努苏克的消息？整段粘贴到这里",
+      "paste.ph":"粘贴整段消息、链接或码",
+      "paste.btn":"提取码","paste.found":"消息里的码",
+      "paste.add":"添加这个码","paste.copy":"复制这个码",
+      "paste.ok":"好了，码已保存在这台设备上，并显示在列表顶部。",
+      "paste.note":"全部在你的浏览器里完成。不会发送，也不会收集任何东西。" },
+    ja:{ "paste.label":"ヌスケからのメッセージがありますか？丸ごとここに貼り付けてください",
+      "paste.ph":"メッセージ全体、リンク、またはコードを貼り付け",
+      "paste.btn":"コードを取り出す","paste.found":"メッセージの中のコード",
+      "paste.add":"このコードを追加","paste.copy":"コードをコピー",
+      "paste.ok":"完了です。コードはこの端末に保存され、一覧の先頭に表示されます。",
+      "paste.note":"すべてブラウザの中で行われます。送信も収集もありません。" },
+    ko:{ "paste.label":"누숙에서 온 메시지가 있나요? 통째로 여기에 붙여넣으세요",
+      "paste.ph":"메시지 전체, 링크, 또는 코드를 붙여넣으세요",
+      "paste.btn":"코드 꺼내기","paste.found":"메시지 안의 코드",
+      "paste.add":"이 코드 추가","paste.copy":"코드 복사",
+      "paste.ok":"완료: 코드가 이 기기에 저장되고 목록 맨 위에 표시됩니다.",
+      "paste.note":"모든 과정은 브라우저 안에서 이뤄집니다. 전송도 수집도 없습니다." }
+  };
+  Object.keys(EXTRA8).forEach(function(k){
+    if (!STATIC[k]) STATIC[k] = {};
+    Object.keys(EXTRA8[k]).forEach(function(key){ STATIC[k][key] = EXTRA8[k][key]; });
+  });
+
+  /* حسابات نسك الرسمية في الفوتر */
+  var EXTRA9 = {
+    en:{ "soc.label":"Social media links",
+      "soc.note":"Links we point to from here. This page is independent and is not run by Nusuk." },
+    fr:{ "soc.label":"Liens sur les réseaux sociaux",
+      "soc.note":"Des liens vers lesquels nous renvoyons. Cette page est indépendante et n’est pas gérée par Nusuk." },
+    de:{ "soc.label":"Social-Media-Links",
+      "soc.note":"Links, auf die wir hier verweisen. Diese Seite ist unabhängig und wird nicht von Nusuk betrieben." },
+    it:{ "soc.label":"Link ai social media",
+      "soc.note":"Link a cui rimandiamo da qui. Questa pagina è indipendente e non è gestita da Nusuk." },
+    es:{ "soc.label":"Enlaces a redes sociales",
+      "soc.note":"Enlaces a los que apuntamos desde aquí. Esta página es independiente y no la gestiona Nusuk." },
+    id:{ "soc.label":"Tautan media sosial",
+      "soc.note":"Tautan yang kami arahkan dari sini. Halaman ini independen dan tidak dikelola Nusuk." },
+    zh:{ "soc.label":"社交媒体链接",
+      "soc.note":"这里指向它们的链接。本页是独立页面，不由努苏克运营。" },
+    ja:{ "soc.label":"ソーシャルメディアリンク",
+      "soc.note":"ここから案内しているリンクです。このページは独立しており、ヌスケが運営しているものではありません。" },
+    ko:{ "soc.label":"소셜 미디어 링크",
+      "soc.note":"여기서 안내하는 링크입니다. 이 페이지는 독립적이며 누숙이 운영하지 않습니다." }
+  };
+  Object.keys(EXTRA9).forEach(function(k){
+    if (!STATIC[k]) STATIC[k] = {};
+    Object.keys(EXTRA9[k]).forEach(function(key){ STATIC[k][key] = EXTRA9[k][key]; });
+  });
+
+  /* ---------- أدوات ---------- */
+  var $ = function(s, r){ return (r||document).querySelector(s); };
+  var $$ = function(s, r){ return Array.prototype.slice.call((r||document).querySelectorAll(s)); };
+  var root = $(".nsk");
+  if (root) root.classList.add("nsk-js");   /* الحركة بتتفعّل بس لما الجافاسكريبت يشتغل */
+  var grid = $("#codesGrid"), countEl = $("#codesCount"), emptyEl = $("#empty"), searchEl = $("#search");
+  var clrBtn = $("#searchClr"), chips = $$(".nsk-chip");
+  var dlg = $("#codeDlg"), dlgCode = $("#dlgCode"), dlgCopy = $("#dlgCopy"), dlgOpen = $("#dlgOpen");
+  var dlgAdd = $("#dlgAdd"), dlgKicker = $("#dlgKicker"), dlgStatus = $("#dlgStatus"), dlgX = $("#dlgX");
+  var toastEl = $("#toast"), toastText = $("#toastText");
+  var myInput = $("#myCode"), addStatus = $("#addStatus"), shareRow = $("#shareRow");
+  var heroInput = $("#heroCode"), heroStatus = $("#heroStatus"), heroShare = $("#heroShare"), heroSave = $("#heroSave");
+  var shareWa = $("#shareWa"), shareCopy = $("#shareCopy"), addSave = $("#addSave");
+  var hdr = $(".nsk-hdr"), themeBtn = $("#themeBtn");
+  var langWrap = $("#langWrap"), langBtn = $("#langBtn"), langList = $("#langList"), langFlag = $("#langFlag"), langCode = $("#langCode");
+
+  var state = { q:"", f:"all" };
+  var current = "", opener = null, toastTimer = null;
+  var lang = "ar";
+
+  function D(){ return DYN[lang] || DYN.ar; }
+  var AR_UI = { "paste.err": "مش لاقي كود صحيح. الكود بيبدأ بـ NG- وبعده من 6 لـ 12 حرف أو رقم." };
+  function S(key){ var st = STATIC[lang]; return (st && st[key]) || AR_UI[key] || ""; }
+  function fmt(tpl, vars){
+    return String(tpl).replace(/\{(\w+)\}/g, function(m, k){ return vars && vars[k] !== undefined ? vars[k] : m; });
+  }
+  function openUrl(code){ return OPEN_BASE + encodeURIComponent(code); }
+  function isCode(v){ return /^NG-[A-Za-z0-9]{6,12}$/.test(v); }   /* مش بنفترض طول ثابت */
+  function norm(v){ return (v||"").replace(/[^A-Za-z0-9]/g,"").toLowerCase(); }
+  function esc(v){ return String(v).replace(/[&<>"]/g, function(m){ return {"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;"}[m]; }); }
+  function codeHtml(code){ return esc(code).replace("-", '<span class="nsk-hy">-</span>'); }
+
+  /* ---------- هوية الجهاز: سلسلة عشوائية محلية، مش IP ولا بصمة متصفح ---------- */
+  function deviceId(){
+    try{
+      var k = "nusuk_device_v1", v = localStorage.getItem(k);
+      if (v && /^[a-f0-9]{32}$/.test(v)) return v;
+      var b = new Uint8Array(16);
+      (window.crypto || window.msCrypto).getRandomValues(b);
+      v = Array.prototype.map.call(b, function(x){ return ("0" + x.toString(16)).slice(-2); }).join("");
+      localStorage.setItem(k, v);
+      return v;
+    }catch(e){ return ""; }
+  }
+
+  /* ---------- AdSense: بيتحمل بس لو فيه معرّف ناشر ---------- */
+  (function(){
+    var id = (window.NSK_ADSENSE_ID || "").trim();
+    var slots = window.NSK_ADSENSE_SLOTS || {};
+    if (!/^ca-pub-\d{10,20}$/.test(id)) return;
+    var s = document.createElement("script");
+    s.async = true; s.crossOrigin = "anonymous";
+    s.src = "https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=" + encodeURIComponent(id);
+    document.head.appendChild(s);
+    [["adMid","mid"],["adEnd","end"]].forEach(function(pair){
+      var el = document.getElementById(pair[0]);
+      var slot = String(slots[pair[1]] || "").trim();
+      if (!el || !/^\d{6,}$/.test(slot)) return;
+      el.classList.add("on");
+      el.removeAttribute("aria-hidden");
+      var ins = document.createElement("ins");
+      ins.className = "adsbygoogle";
+      ins.style.display = "block";
+      ins.setAttribute("data-ad-client", id);
+      ins.setAttribute("data-ad-slot", slot);
+      ins.setAttribute("data-full-width-responsive", "true");
+      el.appendChild(ins);
+      (window.adsbygoogle = window.adsbygoogle || []).push({});
+    });
+  })();
+
+  /* ---------- Google Analytics: بيتحمل بس لو فيه معرّف ---------- */
+  (function(){
+    var id = (window.NSK_GA_ID || "").trim();
+    if (!/^G-[A-Z0-9]{6,}$/i.test(id)) return;
+    var s = document.createElement("script");
+    s.async = true;
+    s.src = "https://www.googletagmanager.com/gtag/js?id=" + encodeURIComponent(id);
+    document.head.appendChild(s);
+    window.dataLayer = window.dataLayer || [];
+    window.gtag = function(){ window.dataLayer.push(arguments); };
+    window.gtag("js", new Date());
+    window.gtag("config", id);
+  })();
+
+  /* ---------- اللغة ---------- */
+  var OG_LOCALE = { ar:"ar_EG", en:"en_GB", fr:"fr_FR", de:"de_DE", it:"it_IT", es:"es_ES", id:"id_ID", zh:"zh_CN", ja:"ja_JP", ko:"ko_KR" };
+  var SEO_ORIG = { title: document.title, desc: "" };
+  (function(){
+    var m = document.querySelector('meta[name="description"]');
+    SEO_ORIG.desc = m ? m.getAttribute("content") : "";
+  })();
+
+  var captured = [];
+  function captureOriginals(){
+    $$("[data-i18n]").forEach(function(n){ captured.push({n:n, t:"html", v:n.innerHTML}); });
+    $$("[data-i18n-ph]").forEach(function(n){ captured.push({n:n, t:"ph", v:n.getAttribute("placeholder")||""}); });
+    $$("[data-i18n-aria]").forEach(function(n){ captured.push({n:n, t:"aria", v:n.getAttribute("aria-label")||""}); });
+  }
+  function applyLang(next){
+    lang = LANGS.indexOf(next) === -1 ? "ar" : next;
+    try { localStorage.setItem(LSTORE, lang); } catch(e){}
+    var dir = lang === "ar" ? "rtl" : "ltr";
+    root.setAttribute("dir", dir);
+    root.setAttribute("lang", lang);
+    document.documentElement.setAttribute("dir", dir);
+    document.documentElement.setAttribute("lang", lang);
+
+    var dict = STATIC[lang];
+    captured.forEach(function(item){
+      var node = item.n;
+      if (lang === "ar" || !dict){
+        if (item.t === "html") node.innerHTML = item.v;
+        else if (item.t === "ph") node.setAttribute("placeholder", item.v);
+        else node.setAttribute("aria-label", item.v);
+        return;
+      }
+      if (item.t === "html"){
+        var key = node.getAttribute("data-i18n");
+        var val = dict[key];
+        if (val === undefined) return;
+        if (node.hasAttribute("data-i18n-html")) node.innerHTML = val;
+        else node.textContent = val;
+      } else if (item.t === "ph"){
+        var k2 = node.getAttribute("data-i18n-ph");
+        if (dict[k2]) node.setAttribute("placeholder", dict[k2]);
+      } else {
+        var k3 = node.getAttribute("data-i18n-aria");
+        if (dict[k3]) node.setAttribute("aria-label", dict[k3]);
+      }
+    });
+
+    if (langCode) langCode.textContent = lang.toUpperCase();
+    if (langFlag) langFlag.innerHTML = FLAGS[lang] || "";
+    if (langList){
+      $$("button[data-lang]", langList).forEach(function(b){
+        b.setAttribute("aria-selected", b.getAttribute("data-lang") === lang ? "true" : "false");
+      });
+    }
+    if (langBtn) langBtn.setAttribute("aria-label", D().langAria);
+    var seoTitle = dict && dict["seo.title"] ? dict["seo.title"] : SEO_ORIG.title;
+    var seoDesc = dict && dict["seo.desc"] ? dict["seo.desc"] : SEO_ORIG.desc;
+    document.title = seoTitle;
+    [["name","description",seoDesc],["property","og:title",seoTitle],["property","og:description",seoDesc],
+     ["name","twitter:title",seoTitle],["name","twitter:description",seoDesc],
+     ["property","og:locale",OG_LOCALE[lang] || "ar_EG"]].forEach(function(row){
+      var m = document.querySelector('meta[' + row[0] + '="' + row[1] + '"]');
+      if (m) m.setAttribute("content", row[2]);
+    });
+    themeBtn.setAttribute("aria-label", root.getAttribute("data-theme") === "dark" ? D().toLight : D().toDark);
+    var lbl = dlgCopy.querySelector("span");
+    if (lbl){ lbl.textContent = dict ? dict["dlg.copy"] : "انسخ الكود"; lbl.dataset.orig = lbl.textContent; lbl.dataset.origLang = lang; }
+    var backEl = $("#backNote");
+    if (backEl && !backEl.hidden){
+      backEl.textContent = (dict && dict["back"]) ? dict["back"] : "أهلاً بيك تاني. كودك لسه محفوظ على الجهاز ده.";
+    }
+    var mine = savedCode();
+    if (mine) syncMine(mine);
+    render();
+  }
+  /* ---------- قائمة اللغات بأعلام ---------- */
+  var FLAGS = {
+    ar:'<svg viewBox="0 0 16 11"><rect width="16" height="11" fill="#0f6b3f"/><rect x="3.2" y="6.6" width="9.6" height="1.1" rx=".55" fill="#fff"/><rect x="3.2" y="8.2" width="6.4" height=".9" rx=".45" fill="#fff" opacity=".85"/></svg>',
+    en:'<svg viewBox="0 0 16 11"><rect width="16" height="11" fill="#1b3b8b"/><path d="M0 0l16 11M16 0L0 11" stroke="#fff" stroke-width="2.2"/><path d="M8 0v11M0 5.5h16" stroke="#fff" stroke-width="3.4"/><path d="M8 0v11M0 5.5h16" stroke="#c8102e" stroke-width="1.8"/></svg>',
+    fr:'<svg viewBox="0 0 16 11"><rect width="5.33" height="11" fill="#0b3d91"/><rect x="5.33" width="5.33" height="11" fill="#fff"/><rect x="10.66" width="5.34" height="11" fill="#c8102e"/></svg>',
+    de:'<svg viewBox="0 0 16 11"><rect width="16" height="3.67" fill="#111"/><rect y="3.67" width="16" height="3.67" fill="#d21f26"/><rect y="7.34" width="16" height="3.66" fill="#f4c542"/></svg>',
+    it:'<svg viewBox="0 0 16 11"><rect width="5.33" height="11" fill="#0d8a4f"/><rect x="5.33" width="5.33" height="11" fill="#fff"/><rect x="10.66" width="5.34" height="11" fill="#c8102e"/></svg>',
+    es:'<svg viewBox="0 0 16 11"><rect width="16" height="11" fill="#c8102e"/><rect y="2.75" width="16" height="5.5" fill="#f4c542"/></svg>',
+    id:'<svg viewBox="0 0 16 11"><rect width="16" height="5.5" fill="#ce1126"/><rect y="5.5" width="16" height="5.5" fill="#fff"/></svg>',
+    zh:'<svg viewBox="0 0 16 11"><rect width="16" height="11" fill="#c8102e"/><path d="M4 2.2l.8 1.7 1.8.2-1.3 1.3.4 1.8-1.7-1-1.7 1 .4-1.8L1.4 4.1l1.8-.2z" fill="#f4c542"/></svg>',
+    ja:'<svg viewBox="0 0 16 11"><rect width="16" height="11" fill="#fff"/><circle cx="8" cy="5.5" r="3" fill="#c8102e"/></svg>',
+    ko:'<svg viewBox="0 0 16 11"><rect width="16" height="11" fill="#fff"/><circle cx="8" cy="5.5" r="3" fill="#c8102e"/><path d="M8 2.5a3 3 0 0 1 0 6 1.5 1.5 0 0 1 0-3 1.5 1.5 0 0 0 0-3z" fill="#0b3d91"/></svg>'
+  };
+  function buildLangList(){
+    if (!langList) return;
+    langList.innerHTML = LANGS.map(function(code){
+      return '<li><button type="button" role="option" data-lang="' + code + '" aria-selected="false">' +
+        '<span class="nsk-flag" aria-hidden="true">' + (FLAGS[code] || "") + '</span><span>' + NATIVE[code] + '</span></button></li>';
+    }).join("");
+    $$("button[data-lang]", langList).forEach(function(b){
+      b.addEventListener("click", function(){
+        applyLang(b.getAttribute("data-lang"));
+        closeLang();
+        try { langBtn.focus({preventScroll:true}); } catch(e){}
+      });
+    });
+  }
+  function openLang(){
+    if (!langList) return;
+    langList.classList.remove("up");
+    langList.classList.add("on");
+    var rect = langList.getBoundingClientRect();
+    if (rect.bottom > window.innerHeight - 8 && langBtn.getBoundingClientRect().top > rect.height + 16){
+      langList.classList.add("up");
+    }
+    langBtn.setAttribute("aria-expanded", "true");
+    var sel = langList.querySelector('button[aria-selected="true"]') || langList.querySelector("button");
+    if (sel) setTimeout(function(){ try{ sel.focus({preventScroll:true}); }catch(e){} }, 30);
+  }
+  function closeLang(){
+    if (!langList) return;
+    langList.classList.remove("on");
+    langBtn.setAttribute("aria-expanded", "false");
+  }
+  if (langBtn){
+    langBtn.addEventListener("click", function(e){
+      e.stopPropagation();
+      if (langList.classList.contains("on")) closeLang(); else openLang();
+    });
+    langList.addEventListener("keydown", function(e){
+      var items = $$("button[data-lang]", langList);
+      var i = items.indexOf(document.activeElement);
+      if (e.key === "Escape"){ e.preventDefault(); closeLang(); langBtn.focus(); }
+      else if (e.key === "ArrowDown"){ e.preventDefault(); (items[i+1] || items[0]).focus(); }
+      else if (e.key === "ArrowUp"){ e.preventDefault(); (items[i-1] || items[items.length-1]).focus(); }
+      else if (e.key === "Tab"){ closeLang(); }
+    });
+    document.addEventListener("click", function(e){ if (langWrap && !langWrap.contains(e.target)) closeLang(); });
+    document.addEventListener("keydown", function(e){ if (e.key === "Escape") closeLang(); });
+  }
+
+  /* ---------- الثيم ---------- */
+  var THSTORE = "nusuk_theme_v1";
+  function storedTheme(){ try { return localStorage.getItem(THSTORE); } catch(e){ return null; } }
+  function sysTheme(){ return (window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches) ? "dark" : "light"; }
+  function applyTheme(t){
+    root.setAttribute("data-theme", t === "dark" ? "dark" : "light");
+    themeBtn.setAttribute("aria-pressed", t === "dark" ? "true" : "false");
+    themeBtn.setAttribute("aria-label", t === "dark" ? D().toLight : D().toDark);
+    var m = document.querySelector('meta[name="theme-color"]');
+    if (m) m.setAttribute("content", t === "dark" ? "#0a1411" : "#0c4a3a");
+  }
+  themeBtn.addEventListener("click", function(){
+    var next = root.getAttribute("data-theme") === "dark" ? "light" : "dark";
+    try { localStorage.setItem(THSTORE, next); } catch(e){}
+    applyTheme(next);
+  });
+  if (window.matchMedia){
+    var mq = window.matchMedia("(prefers-color-scheme: dark)");
+    var onMq = function(){ if (!storedTheme()) applyTheme(mq.matches ? "dark" : "light"); };
+    if (mq.addEventListener) mq.addEventListener("change", onMq);
+    else if (mq.addListener) mq.addListener(onMq);
+  }
+
+  /* ---------- نسخ ---------- */
+  function legacyCopy(text){
+    try{
+      var ta = document.createElement("textarea");
+      ta.value = text; ta.setAttribute("readonly","");
+      ta.style.cssText = "position:fixed;top:0;left:-9999px;opacity:0";
+      document.body.appendChild(ta); ta.select();
+      var ok = document.execCommand("copy");
+      document.body.removeChild(ta);
+      return ok;
+    }catch(e){ return false; }
+  }
+  function copyText(text){
+    if (navigator.clipboard && window.isSecureContext){
+      return navigator.clipboard.writeText(text).then(function(){ return true; }, function(){ return legacyCopy(text); });
+    }
+    return Promise.resolve(legacyCopy(text));
+  }
+  function toast(msg){
+    toastText.textContent = msg;
+    toastEl.classList.add("on");
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function(){ toastEl.classList.remove("on"); }, 2100);
+  }
+  function labelOf(btn){
+    var l = btn.querySelector("span");
+    if (!l){ l = document.createElement("span"); l.textContent = btn.textContent; btn.textContent = ""; btn.appendChild(l); }
+    return l;
+  }
+  function flash(btn, ok){
+    if (!btn) return;
+    var l = labelOf(btn);
+    if (!l.dataset.orig || l.dataset.origLang !== lang){ l.dataset.orig = l.textContent; l.dataset.origLang = lang; }
+    btn.classList.add("is-copied");
+    l.textContent = ok ? D().btnCopied : D().btnFail;
+    setTimeout(function(){
+      btn.classList.remove("is-copied");
+      l.textContent = l.dataset.orig;
+      l.dataset.origLang = "";
+    }, 1700);
+  }
+  function doCopy(code, btn, inside){
+    copyText(code).then(function(ok){
+      flash(btn, ok);
+      toast(ok ? fmt(D().copied, {c:code}) : D().copyFail);
+      if (inside && ok) dlgStatus.textContent = D().dlgOk;
+    });
+  }
+
+  /* ---------- الكروت ---------- */
+  function card(code, opts){
+    opts = opts || {};
+    var box = document.createElement("article");
+    box.className = "nsk-card";
+    box.setAttribute("data-code", code);
+    if (opts.mine) box.setAttribute("data-mine","1");
+    if (opts.user) box.setAttribute("data-user","1");
+    if (opts.isNew) box.setAttribute("data-new","1");
+
+    var main = document.createElement("div");
+    main.className = "nsk-card-main";
+
+    var bdgs = document.createElement("div");
+    bdgs.className = "nsk-bdgs";
+    if (opts.mine || opts.user){
+      var b1 = document.createElement("span");
+      b1.className = "nsk-bdg nsk-bdg-mine";
+      b1.textContent = opts.mine ? D().mine : D().user;
+      if (opts.repeat) b1.title = D().mineRepeat;
+      bdgs.appendChild(b1);
+    }
+    if (opts.isNew){
+      var b2 = document.createElement("span");
+      b2.className = "nsk-bdg nsk-bdg-new";
+      b2.textContent = D().newBdg;
+      b2.title = D().newTitle;
+      bdgs.appendChild(b2);
+    }
+    if (bdgs.children.length) main.appendChild(bdgs);
+
+    var codeBtn = document.createElement("button");
+    codeBtn.type = "button";
+    codeBtn.className = "nsk-code";
+    codeBtn.innerHTML = codeHtml(code);
+    codeBtn.setAttribute("aria-label", fmt(D().cardAria, {c:code}));
+    main.appendChild(codeBtn);
+    box.appendChild(main);
+
+    var acts = document.createElement("div");
+    acts.className = "nsk-card-actions";
+
+    var cp = document.createElement("button");
+    cp.type = "button"; cp.className = "nsk-btn nsk-btn-primary";
+    cp.innerHTML = '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2.5"/><path d="M6.5 15H5.5A2.5 2.5 0 0 1 3 12.5v-7A2.5 2.5 0 0 1 5.5 3h7A2.5 2.5 0 0 1 15 5.5v1"/></svg><span>' + esc(D().cardCopy) + '</span>';
+    acts.appendChild(cp);
+
+    var op = document.createElement("a");
+    op.className = "nsk-icbtn";
+    op.href = openUrl(code);
+    op.target = "_blank"; op.rel = "noopener";
+    op.setAttribute("aria-label", fmt(D().openAria, {c:code}));
+    op.title = fmt(D().openAria, {c:code});
+    op.innerHTML = '<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h6v6"/><path d="M20 4l-8.5 8.5"/><path d="M18 14v4.5A2.5 2.5 0 0 1 15.5 21h-9A2.5 2.5 0 0 1 4 18.5v-9A2.5 2.5 0 0 1 6.5 7H11"/></svg>';
+    acts.appendChild(op);
+
+    box.appendChild(acts);
+    return box;
+  }
+
+  var order = [];
+  function shuffleOrder(){
+    var idx = [];
+    for (var i = 1; i < CODES.length; i++) idx.push(i);
+    for (var j = idx.length - 1; j > 0; j--){
+      var k = Math.floor(Math.random() * (j + 1));
+      var tmp = idx[j]; idx[j] = idx[k]; idx[k] = tmp;
+    }
+    order = idx;
+  }
+  function pool(){
+    return order.length === CODES.length - 1 ? order.map(function(i){ return CODES[i]; }) : CODES.slice();
+  }
+  /* القائمة كلها بتتخلط مع بعض، وكود صاحب الصفحة بيتحط كمان مرة كل 15 مدخل
+     في مكان عشوائي — مفيش مكان ثابت ليه جوه القائمة */
+  /* عدد مرات ظهور كود صاحب الصفحة: الأكتر في القائمة، بس بيتوسّع مع الطول
+     بدل ما يتحول لحيطة — أدنى 3، وأقصى ربع القائمة */
+  function mineAppearances(n){
+    var byRatio = Math.round(n / 7);
+    var cap = Math.ceil(n / 4);
+    return Math.min(Math.max(3, byRatio), Math.max(3, cap));
+  }
+  function sequence(){
+    var out = CODES.slice();
+    for (var j = out.length - 1; j > 0; j--){
+      var k = Math.floor(Math.random() * (j + 1));
+      var tmp = out[j]; out[j] = out[k]; out[k] = tmp;
+    }
+    var need = mineAppearances(out.length) - 1;
+    if (need > 0){
+      var step = out.length / need;
+      for (var i = 1; i <= need; i++){
+        var at = Math.round(i * step + (Math.floor(Math.random() * 5) - 2));
+        if (at < 0) at = 0;
+        if (at > out.length) at = out.length;
+        out.splice(at, 0, CODES[0]);
+      }
+    }
+    return out;
+  }
+  /* ---------- الكروت الثابتة: الجافاسكريبت بيعيد ترتيبها، مش بيبنيها ---------- */
+  var gridTpl = {};
+  if (grid) $$(".nsk-card", grid).forEach(function(el){
+    var c = el.getAttribute("data-code");
+    if (c && !gridTpl[c]) gridTpl[c] = el;
+  });
+
+  function localizeCards(){
+    if (!grid) return;
+    $$(".nsk-card", grid).forEach(function(el){
+      var c = el.getAttribute("data-code") || "";
+      var isUser = el.getAttribute("data-user") === "1";
+      var bm = el.querySelector(".nsk-bdg-mine"), bn = el.querySelector(".nsk-bdg-new");
+      if (bm){
+        bm.textContent = isUser ? D().user : D().mine;
+        if (el.getAttribute("data-repeat") === "1") bm.title = D().mineRepeat;
+      }
+      if (bn){ bn.textContent = D().newBdg; bn.title = D().newTitle; }
+      var cb = el.querySelector(".nsk-code");
+      if (cb) cb.setAttribute("aria-label", fmt(D().cardAria, {c:c}));
+      var cl = el.querySelector("[data-copy] span");
+      if (cl){ cl.textContent = D().cardCopy; if (cl.dataset){ cl.dataset.orig = D().cardCopy; cl.dataset.origLang = ""; } }
+      var op = el.querySelector(".nsk-icbtn");
+      if (op){ var t = fmt(D().openAria, {c:c}); op.setAttribute("aria-label", t); op.title = t; }
+    });
+  }
+
+  if (grid) grid.addEventListener("click", function(e){
+    var t = e.target;
+    if (!t || !t.closest) return;
+    var codeBtn = t.closest(".nsk-code");
+    if (codeBtn){
+      var cardEl = codeBtn.closest(".nsk-card") || codeBtn;
+      var c = codeBtn.getAttribute("data-code") || cardEl.getAttribute("data-code");
+      if (c) openDialog(c, { mine: cardEl.getAttribute("data-mine") === "1",
+                             user: cardEl.getAttribute("data-user") === "1" }, codeBtn);
+      return;
+    }
+    var cpBtn = t.closest("[data-copy]");
+    if (cpBtn) doCopy(cpBtn.getAttribute("data-copy"), cpBtn, false);
+  });
+
+  function render(){
+    var user = savedCode();
+    var q = norm(state.q);
+    var filtered = !!q || state.f !== "all";
+    var list;
+
+    if (filtered){
+      var seen = {};
+      list = sequence().filter(function(x){
+        if (state.f === "new" && !x.isNew) return false;
+        if (q && norm(x.c).indexOf(q) === -1) return false;
+        if (seen[x.c]) return false;
+        seen[x.c] = 1;
+        return true;
+      });
+      if (!seen[CODES[0].c] && state.f !== "new" && (!q || norm(CODES[0].c).indexOf(q) !== -1)){
+        list.unshift(CODES[0]);
+      }
+    } else {
+      list = sequence();
+    }
+
+    var used = {}, nodes = [];
+    if (user) nodes.push(card(user, { user:true }));
+    list.forEach(function(x){
+      var opts = x.mine ? { mine:true, repeat:true } : x;
+      var tpl = gridTpl[x.c], el;
+      if (tpl && !used[x.c]){ el = tpl; used[x.c] = 1; }
+      else if (tpl){ el = tpl.cloneNode(true); el.setAttribute("data-repeat","1"); }
+      else { el = card(x.c, opts); }
+      nodes.push(el);
+    });
+    while (grid.firstChild) grid.removeChild(grid.firstChild);
+    nodes.forEach(function(el){ grid.appendChild(el); });
+    localizeCards();
+
+    var total = CODES.length + mineAppearances(CODES.length) - 1 + (user ? 1 : 0);
+    var shown = grid.children.length;
+    countEl.innerHTML = fmt(D().count, { s:shown, t:total });
+    emptyEl.classList.toggle("on", shown === 0);
+    clrBtn.classList.toggle("on", !!state.q);
+    $("#heroCount").textContent = CODES.length;
+  }
+
+  /* ---------- البوب أب ---------- */
+  function openDialog(code, opts, from){
+    opts = opts || {};
+    current = code;
+    opener = from || null;
+    dlgCode.innerHTML = codeHtml(code);
+    dlgKicker.textContent = opts.mine ? D().kickerMine : (opts.user ? D().kickerUser : D().kickerPlain);
+    dlgOpen.href = openUrl(code);
+    dlgStatus.textContent = "";
+    var l = dlgCopy.querySelector("span");
+    if (l){ l.textContent = (STATIC[lang] || {})["dlg.copy"] || "انسخ الكود"; l.dataset.orig = l.textContent; l.dataset.origLang = lang; }
+    dlgCopy.classList.remove("is-copied");
+    if (typeof dlg.showModal === "function") dlg.showModal(); else dlg.setAttribute("open","");
+    setTimeout(function(){ try{ dlgCopy.focus({preventScroll:true}); }catch(e){} }, 40);
+  }
+  function closeDialog(){ if (dlg.open) dlg.close(); }
+
+  dlgCopy.addEventListener("click", function(){ if (current) doCopy(current, dlgCopy, true); });
+  dlgX.addEventListener("click", closeDialog);
+  dlgAdd.addEventListener("click", function(){
+    closeDialog();
+    setTimeout(function(){
+      var add = $("#add");
+      var off2 = (hdr ? hdr.offsetHeight : 60) + 10;
+      if (add) window.scrollTo({ top: add.getBoundingClientRect().top + window.pageYOffset - off2, behavior: "smooth" });
+      try { myInput.focus({preventScroll:true}); } catch(e){}
+    }, 60);
+  });
+  dlg.addEventListener("click", function(e){ if (e.target === dlg) closeDialog(); });
+  dlg.addEventListener("close", function(){
+    if (opener && typeof opener.focus === "function"){ try{ opener.focus({preventScroll:true}); }catch(e){} }
+    opener = null;
+  });
+  dlg.addEventListener("keydown", function(e){
+    if (e.key !== "Tab") return;
+    var f = $$('a[href],button:not([disabled]),input:not([disabled]),select:not([disabled]),[tabindex]:not([tabindex="-1"])', dlg);
+    if (!f.length) return;
+    var first = f[0], last = f[f.length - 1];
+    if (e.shiftKey && document.activeElement === first){ e.preventDefault(); last.focus(); }
+    else if (!e.shiftKey && document.activeElement === last){ e.preventDefault(); first.focus(); }
+  });
+
+  /* ---------- البحث ---------- */
+  searchEl.addEventListener("input", function(){ state.q = searchEl.value; render(); });
+  clrBtn.addEventListener("click", function(){ searchEl.value = ""; state.q = ""; render(); searchEl.focus(); });
+  $("#emptyClr").addEventListener("click", function(){
+    searchEl.value = ""; state.q = ""; state.f = "all";
+    chips.forEach(function(c){ c.classList.toggle("is-on", c.dataset.filter === "all"); });
+    render();
+  });
+  chips.forEach(function(chip){
+    chip.addEventListener("click", function(){
+      state.f = chip.dataset.filter;
+      chips.forEach(function(c){ c.classList.toggle("is-on", c === chip); });
+      render();
+    });
+  });
+
+  /* ---------- كودي ---------- */
+  function savedCode(){ try { var v = localStorage.getItem(STORE) || ""; return isCode(v) ? v : ""; } catch(e){ return ""; } }
+  function shareText(code){
+    var base = fmt(D().share, {c:code});
+    if (/^https?:/.test(location.protocol)) base += "\n" + location.href.split("#")[0];
+    return base;
+  }
+  function syncMine(code){
+    var href = "https://wa.me/?text=" + encodeURIComponent(shareText(code));
+    [shareCopy, $("#heroCopy")].forEach(function(b){ if (b) b.dataset.copy = code; });
+    [shareWa, $("#heroWa")].forEach(function(a){ if (a) a.href = href; });
+  }
+  function commitCode(v, statusEl, rowEl, okText){
+    try { localStorage.setItem(STORE, v); } catch(e){
+      statusEl.className = "nsk-status err";
+      statusEl.textContent = D().errStore;
+      return false;
+    }
+    statusEl.className = "nsk-status ok";
+    statusEl.textContent = okText || D().okSaved;
+    if (rowEl) rowEl.classList.add("on");
+    syncMine(v);
+    render();
+    return true;
+  }
+  function saveOwn(inputEl, statusEl, rowEl){
+    var v = (inputEl.value || "").trim().replace(/\s+/g,"");
+    if (/^[A-Za-z0-9]{6,12}$/.test(v)) v = "NG-" + v;
+    if (!isCode(v)){
+      statusEl.className = "nsk-status err";
+      statusEl.textContent = D().errShape;
+      return;
+    }
+    commitCode(v, statusEl, rowEl);
+  }
+  if (heroSave){
+    heroSave.addEventListener("click", function(){ saveOwn(heroInput, heroStatus, heroShare); });
+    heroInput.addEventListener("keydown", function(e){ if (e.key === "Enter"){ e.preventDefault(); heroSave.click(); } });
+  }
+  var heroCopyEl = $("#heroCopy");
+  if (heroCopyEl) heroCopyEl.addEventListener("click", function(){ doCopy(heroCopyEl.dataset.copy || "", heroCopyEl, false); });
+  if (addSave){
+    addSave.addEventListener("click", function(){ saveOwn(myInput, addStatus, shareRow); });
+    myInput.addEventListener("keydown", function(e){ if (e.key === "Enter"){ e.preventDefault(); addSave.click(); } });
+  }
+  shareCopy.addEventListener("click", function(){ doCopy(shareCopy.dataset.copy || "", shareCopy, false); });
+
+  /* ---------- تدوير الأكواد ---------- */
+  var gridVisible = false;
+  if ("IntersectionObserver" in window && grid){
+    new IntersectionObserver(function(en){ gridVisible = en[0].isIntersecting; }, { threshold: .12 }).observe(grid);
+  }
+  function rotateList(){
+    if (state.q || state.f !== "all" || (dlg && dlg.open) || document.hidden || gridVisible) return;
+    shuffleOrder();
+    render();
+  }
+  shuffleOrder();
+  setInterval(rotateList, 240000);
+
+  /* ---------- استخراج الكود من رسالة نسك كاملة (كله في المتصفح) ---------- */
+  function normalizeCode(v){
+    var c = String(v || "");
+    try { c = decodeURIComponent(c); } catch(e){}
+    c = c.replace(/[\s\u200e\u200f\u202a-\u202e]+/g, "");
+    c = c.replace(/^[^A-Za-z0-9]+/, "").replace(/[^A-Za-z0-9]+$/, "");
+    if (/^ng-?/i.test(c)) c = "NG-" + c.replace(/^ng-?/i, "");
+    else if (/^[A-Za-z0-9]{6,12}$/.test(c)) c = "NG-" + c;
+    if (!/^NG-[A-Za-z0-9]{6,12}$/.test(c)) return "";
+    /* لو الكود معروف عندنا، نرجّعه بالحروف الأصلية بالظبط (الأكواد حساسة للحالة) */
+    var low = c.toLowerCase();
+    for (var i = 0; i < CODES.length; i++){
+      if (CODES[i].c.toLowerCase() === low) return CODES[i].c;
+    }
+    return c;
+  }
+  function extractCode(raw){
+    var t = String(raw || "");
+    if (!t.replace(/\s+/g, "")) return "";
+    var m, c;
+    /* 1) id= في أي مكان: لينك كامل، أو لينك وسط كلام */
+    m = t.match(/[?&]id=([^&\s#"'<>،؛)]+)/i);
+    if (m){ c = normalizeCode(m[1]); if (c) return c; }
+    /* 2) NG- متبوع بحروف أو أرقام، مع أي مسافة أو شرطة بينهم */
+    m = t.match(/NG[\s\u2010-\u2015\-]*([A-Za-z0-9]{6,12})/i);
+    if (m){ c = normalizeCode("NG-" + m[1]); if (c) return c; }
+    /* 3) أول توكن لوحده شكله كود، بعد شيل اللينكات والهاشتاجات */
+    var flat = t.replace(/https?:\/\/\S+/gi, " ").replace(/#\S+/g, " ");
+    var toks = flat.split(/[^A-Za-z0-9]+/);
+    var stop = {http:1,https:1,www:1,services:1,nusuk:1,app:1,com:1,sa:1,html:1,www2:1};
+    for (var i2 = 0; i2 < toks.length; i2++){
+      var tk = toks[i2];
+      if (!tk || tk.length < 6 || tk.length > 12) continue;
+      if (stop[tk.toLowerCase()]) continue;
+      c = normalizeCode(tk);
+      if (c) return c;
+    }
+    return "";
+  }
+  var pasteIn = $("#pasteIn"), pasteBtn = $("#pasteBtn"), pasteStatus = $("#pasteStatus");
+  var pasteOut = $("#pasteOut"), pasteCode = $("#pasteCode"), pasteFound = "";
+  function runPaste(){
+    if (!pasteIn) return;
+    var code = extractCode(pasteIn.value);
+    if (!code){
+      pasteFound = "";
+      pasteStatus.className = "nsk-status err";
+      pasteStatus.textContent = S("paste.err");
+      if (pasteOut) pasteOut.classList.remove("on");
+      return;
+    }
+    pasteFound = code;
+    if (pasteIn){ pasteIn.style.height = "auto"; pasteIn.style.height = Math.min(pasteIn.scrollHeight + 2, 230) + "px"; }
+    pasteStatus.className = "nsk-status";
+    pasteStatus.textContent = "";
+    if (pasteCode) pasteCode.textContent = code;
+    if (pasteOut) pasteOut.classList.add("on");
+  }
+  if (pasteBtn){
+    pasteBtn.addEventListener("click", runPaste);
+    function growPaste(){
+      pasteIn.style.height = "auto";
+      pasteIn.style.height = Math.min(pasteIn.scrollHeight + 2, 230) + "px";
+    }
+    pasteIn.addEventListener("input", function(){
+      if (pasteStatus.textContent){ pasteStatus.textContent = ""; pasteStatus.className = "nsk-status"; }
+      growPaste();
+    });
+    pasteIn.addEventListener("paste", function(){ setTimeout(growPaste, 30); });
+    var pasteCopy = $("#pasteCopy"), pasteAdd = $("#pasteAdd");
+    if (pasteCopy) pasteCopy.addEventListener("click", function(){ if (pasteFound) doCopy(pasteFound, pasteCopy, false); });
+    if (pasteAdd) pasteAdd.addEventListener("click", function(){
+      if (!pasteFound) return;
+      var ok = commitCode(pasteFound, pasteStatus, $("#heroShare"), S("paste.ok"));
+      if (ok && heroInput) heroInput.value = pasteFound;
+    });
+  }
+
+  /* ---------- تفاصيل ---------- */
+  if ("IntersectionObserver" in window){
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(en){ if (en.isIntersecting){ en.target.classList.add("is-in"); io.unobserve(en.target); } });
+    }, { rootMargin: "0px 0px -12% 0px", threshold: .08 });
+    $$(".nsk-rev").forEach(function(n, i){
+      n.style.setProperty("--d", Math.min(i % 6, 5) * 70);
+      io.observe(n);
+    });
+
+    var navLinks = $$(".nsk-nav a[data-anchor]");
+    var spy = new IntersectionObserver(function(entries){
+      entries.forEach(function(en){
+        if (!en.isIntersecting) return;
+        var id = en.target.id;
+        navLinks.forEach(function(a){ a.classList.toggle("is-active", a.getAttribute("href") === "#" + id); });
+      });
+    }, { rootMargin: "-46% 0px -50% 0px" });
+    ["codes","add","faq"].forEach(function(id){ var n = document.getElementById(id); if (n) spy.observe(n); });
+  } else {
+    $$(".nsk-rev").forEach(function(n){ n.classList.add("is-in"); });
+  }
+
+  function setHdrH(){
+    if (!hdr) return;
+    root.style.setProperty("--hdr-h", hdr.offsetHeight + "px");
+  }
+  setHdrH();
+  window.addEventListener("resize", setHdrH, { passive:true });
+
+  var ticking = false;
+  window.addEventListener("scroll", function(){
+    if (ticking) return;
+    ticking = true;
+    requestAnimationFrame(function(){
+      if (hdr) hdr.classList.toggle("is-stuck", window.pageYOffset > 6);
+      ticking = false;
+    });
+  }, { passive:true });
+
+  $$("[data-anchor]").forEach(function(a){
+    a.addEventListener("click", function(e){
+      var id = a.getAttribute("href");
+      if (!id || id.charAt(0) !== "#") return;
+      var t = document.getElementById(id.slice(1));
+      if (!t) return;
+      e.preventDefault();
+      var off = (hdr ? hdr.offsetHeight : 60) + 10;
+      window.scrollTo({ top: t.getBoundingClientRect().top + window.pageYOffset - off, behavior: "smooth" });
+      try { history.replaceState(null, "", id); } catch(err){}
+    });
+  });
+
+  /* ---------- التشغيل ---------- */
+  function pickLang(){
+    var list = navigator.languages && navigator.languages.length ? navigator.languages : [navigator.language || "ar"];
+    for (var i = 0; i < list.length; i++){
+      var base = String(list[i] || "").toLowerCase().split("-")[0];
+      if (LANGS.indexOf(base) !== -1) return base;
+    }
+    return "ar";
+  }
+  captureOriginals();
+  buildLangList();
+  applyTheme(storedTheme() || sysTheme());
+  var storedLang = null;
+  try { storedLang = localStorage.getItem(LSTORE); } catch(e){}
+  applyLang(storedLang || pickLang());
+  /* عدّاد الأكواد بيطلع لما يبان */
+  (function(){
+    var el = $("#heroCount");
+    if (!el || !("IntersectionObserver" in window)) return;
+    var target = CODES.length;
+    var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (reduce){ el.textContent = target; return; }
+    el.textContent = "0";
+    var io2 = new IntersectionObserver(function(en){
+      if (!en[0].isIntersecting) return;
+      io2.disconnect();
+      var t0 = 0;
+      function step(ts){
+        if (!t0) t0 = ts;
+        var p = Math.min(1, (ts - t0) / 900);
+        el.textContent = Math.round(target * (0.5 - Math.cos(Math.PI * p) / 2));
+        if (p < 1) requestAnimationFrame(step); else el.textContent = target;
+      }
+      requestAnimationFrame(step);
+    }, { threshold: .4 });
+    io2.observe(el);
+  })();
+
+  deviceId();
+  var mine = savedCode();
+  if (mine){
+    myInput.value = mine; shareRow.classList.add("on");
+    if (heroInput){ heroInput.value = mine; heroShare.classList.add("on"); }
+    syncMine(mine);
+    var back = $("#backNote");
+    if (back){
+      back.hidden = false;
+      back.textContent = (STATIC[lang] || {})["back"] || "أهلاً بيك تاني. كودك لسه محفوظ على الجهاز ده.";
+    }
+  }
+  render();
+  if (location.hash === "#code-popup"){ setTimeout(function(){ openDialog(MY, {mine:true}, null); }, 120); }
+})();
+</script>
+
+<!-- ================= انتهى النسخ ================= -->
+</body>
+</html>
