@@ -2941,8 +2941,17 @@ const CH_LIVE='https://msalah3003-blip.github.io/empire-app/data/channel-stats.j
 function pubOnce(url,ms){
   const _k=(String(url||'').match(/\/([a-z0-9-]+)\.json(?:\?|$)/i)||[])[1];
   if(_k!=='channel-stats')return pubNetRaw(url,ms);
-  return pubNetRaw(CH_LIVE+(CH_LIVE.indexOf('?')<0?'?':'&')+'_r='+Date.now(),ms,true).then(function(r){
+  return pubNetRaw(CH_LIVE+(CH_LIVE.indexOf('?')<0?'?':'&')+'_r='+Date.now(),ms,true).then(async function(r){
     if(r&&r.ok&&r.data&&Array.isArray(r.data.channels)){r.live=true;return r;}
+    /* 16 Dec: the published file is public, Pages sends access-control-allow-origin:*, and a fetch from the
+       app's own file:// origin returns it with today's timestamp - so the bridge is not the only live route.
+       Try the URL itself before falling back to the copy saved inside the app. */
+    try{
+      const _du=CH_LIVE+(CH_LIVE.indexOf('?')<0?'?':'&')+'_r='+Date.now();
+      const _dr=await fetch(_du,{cache:'no-store'});
+      if(_dr&&_dr.ok){const _dj=await _dr.json();
+        if(_dj&&Array.isArray(_dj.channels)){return {ok:true,status:_dr.status,data:_dj,body:'',why:'',live:true,direct:true};}}
+    }catch(e){}
     const b=(typeof BUNDLED!=='undefined')?BUNDLED['channel-stats']:null;
     if(!b)return r;
     return {ok:true,status:200,data:b,body:'',why:'',bundled:true,netfail:(r&&(r.why||r.status))||'unknown'};
