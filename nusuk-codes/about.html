@@ -1,0 +1,839 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>عن الصفحة · أكواد نسك</title>
+<meta name="description" content="الصفحة دي إيه، مين اللي بيديرها، والأكواد بتوصلها إزاي.">
+<meta name="robots" content="index,follow">
+<meta name="theme-color" content="#0c4a3a">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<style>
+
+@import url('https://fonts.googleapis.com/css2?family=Alexandria:wght@600;700;800&family=Amiri:wght@400;700&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=IBM+Plex+Mono:wght@600&display=swap');
+
+.nsk{
+  --brand:#0d4a38; --brand-2:#08352a; --brand-3:#17694f; --brand-soft:#eaf0e7;
+  --gold:#c39a3f; --gold-2:#e8c877; --gold-ink:#7d5f14;
+  --ink:#1d1b15; --ink2:#5d594d; --line:#e7e0d2; --bg:#fbf8f1; --card:#fffdf8;
+  overflow-x:clip;
+  font-family:'IBM Plex Sans Arabic',"Segoe UI",Tahoma,system-ui,sans-serif;
+  color:var(--ink); background:var(--bg); font-size:16px; line-height:1.65;
+  -webkit-font-smoothing:antialiased; -moz-osx-font-smoothing:grayscale;
+}
+.nsk *{box-sizing:border-box}
+.nsk h1,.nsk h2,.nsk h3{font-family:'Alexandria','IBM Plex Sans Arabic',Tahoma,sans-serif;font-weight:700;line-height:1.28;margin:0;letter-spacing:-.01em}
+.nsk[lang="ar"] .nsk-h1,.nsk[lang="ar"] .nsk-h2{font-family:'Amiri','Alexandria',serif;font-weight:700;letter-spacing:0}
+.nsk p{margin:0}
+.nsk a{color:inherit}
+.nsk :focus-visible{outline:2px solid #126b53;outline-offset:3px;border-radius:12px}
+.nsk-wrap{max-width:1080px;margin:0 auto;padding:0 16px;position:relative;z-index:1}
+.nsk-mono{font-family:'IBM Plex Mono',ui-monospace,SFMono-Regular,Menlo,monospace}
+
+/* ===== الهيدر ===== */
+.nsk-hdr{position:sticky;top:0;z-index:40;background:rgba(251,250,246,.78);
+  -webkit-backdrop-filter:saturate(180%) blur(14px);backdrop-filter:saturate(180%) blur(14px);
+  border-bottom:1px solid rgba(18,33,28,.07);transition:box-shadow .25s,background .25s}
+.nsk-hdr.is-stuck{background:rgba(251,250,246,.93);box-shadow:0 10px 30px -24px rgba(8,53,40,.7)}
+.nsk-hdr-in{max-width:1080px;margin:0 auto;padding:8px 16px;min-height:58px;display:flex;align-items:center;gap:12px}
+.nsk-brand{display:flex;align-items:center;gap:9px;text-decoration:none;flex:0 0 auto}
+.nsk-mark{width:32px;height:32px;border-radius:10px;display:grid;place-items:center;color:#fff;
+  background:linear-gradient(150deg,#15805f,var(--brand-2));font:600 12px/1 'IBM Plex Mono',monospace;
+  box-shadow:0 8px 18px -10px rgba(8,53,40,.95),inset 0 1px 0 rgba(255,255,255,.25)}
+.nsk-brand b{font-family:'Alexandria',sans-serif;font-size:15px;font-weight:700}
+.nsk-nav{display:flex;align-items:center;gap:2px;flex:1 1 auto;min-width:0;overflow-x:auto;scrollbar-width:none}
+.nsk-nav::-webkit-scrollbar{display:none}
+.nsk-nav a{padding:9px 11px;border-radius:11px;font-size:13px;font-weight:600;color:var(--ink2);text-decoration:none;white-space:nowrap;transition:background .18s,color .18s}
+.nsk-nav a:hover{color:var(--brand);background:var(--brand-soft)}
+.nsk-nav a.is-active{color:var(--brand);background:var(--brand-soft)}
+.nsk-nav a.nsk-nav-cta{background:var(--brand);color:#fff;margin-inline-start:4px}
+.nsk-nav a.nsk-nav-cta:hover{background:var(--brand-3);color:#fff}
+
+/* ===== الهيرو ===== */
+.nsk-hero{position:relative;overflow:hidden;color:#fff;padding:clamp(34px,7vw,66px) 0 clamp(32px,6.4vw,60px);
+  background:
+    radial-gradient(115% 80% at 84% -12%,#1d7059 0%,rgba(29,112,89,0) 58%),
+    radial-gradient(95% 62% at 50% 112%,rgba(224,166,92,.34) 0%,rgba(224,166,92,0) 62%),
+    radial-gradient(80% 55% at 6% 108%,#0b4030 0%,rgba(11,64,48,0) 62%),
+    linear-gradient(168deg,#0d3a30 0%,#0a2f26 52%,#0c3529 100%)}
+.nsk-hero::before{content:"";position:absolute;inset:0;pointer-events:none;opacity:.5;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='64' viewBox='0 0 64 64'%3E%3Cg fill='none' stroke='%23ffffff' stroke-opacity='.13' stroke-width='1'%3E%3Cpath d='M32 0 64 32 32 64 0 32z'/%3E%3Cpath d='M16 16h32v32H16z'/%3E%3C/g%3E%3C/svg%3E");
+  background-size:64px 64px;
+  -webkit-mask-image:linear-gradient(200deg,#000 0%,rgba(0,0,0,.25) 55%,transparent 85%);
+  mask-image:linear-gradient(200deg,#000 0%,rgba(0,0,0,.25) 55%,transparent 85%)}
+.nsk-scene{position:absolute;inset:0;width:100%;height:100%;color:#fff;pointer-events:none;z-index:0}
+.nsk-scene .nsk-arches,.nsk-scene .nsk-mash,.nsk-scene .nsk-near,.nsk-scene .nsk-far,.nsk-ray{will-change:transform,opacity}
+.nsk-scene .nsk-arches{animation:nskDriftA 64s ease-in-out infinite alternate}
+.nsk-scene .nsk-mash{animation:nskDriftB 48s ease-in-out infinite alternate}
+.nsk-scene .nsk-far{animation:nskDriftC 84s ease-in-out infinite alternate}
+.nsk-scene .nsk-near{animation:nskDriftB 72s ease-in-out infinite alternate-reverse}
+@keyframes nskDriftA{from{transform:translate3d(0,0,0)}to{transform:translate3d(-10px,4px,0)}}
+@keyframes nskDriftB{from{transform:translate3d(0,0,0)}to{transform:translate3d(8px,-3px,0)}}
+@keyframes nskDriftC{from{transform:translate3d(0,0,0)}to{transform:translate3d(-18px,6px,0)}}
+.nsk-ray{animation:nskRay 38s ease-in-out infinite alternate}
+@keyframes nskRay{from{transform:translate3d(-70px,0,0);opacity:.3}to{transform:translate3d(70px,0,0);opacity:.6}}
+.nsk-dawn{position:absolute;left:50%;bottom:-38%;width:min(880px,150vw);height:min(880px,150vw);border-radius:50%;
+  transform:translateX(-50%);pointer-events:none;z-index:0;
+  background:radial-gradient(circle,rgba(234,182,112,.34),rgba(234,182,112,0) 62%);
+  animation:nskBreathe 15s ease-in-out infinite alternate}
+@keyframes nskBreathe{from{opacity:.5;transform:translateX(-50%) scale(.94)}to{opacity:.95;transform:translateX(-50%) scale(1.09)}}
+.nsk-glow{position:absolute;width:min(560px,90vw);height:min(560px,90vw);border-radius:50%;top:-220px;left:-160px;pointer-events:none;
+  background:radial-gradient(circle,rgba(232,200,119,.22),rgba(232,200,119,0) 62%)}
+.nsk-eyebrow{display:inline-flex;align-items:center;gap:8px;padding:7px 13px;border-radius:999px;font-size:12.5px;font-weight:600;color:#dcefe7;
+  background:rgba(255,255,255,.09);border:1px solid rgba(255,255,255,.16)}
+.nsk-eyebrow i{width:6px;height:6px;border-radius:50%;background:var(--gold-2);box-shadow:0 0 0 4px rgba(232,200,119,.16)}
+.nsk-h1{font-size:clamp(27px,6.4vw,50px);font-weight:800;margin-top:18px;max-width:22ch;letter-spacing:-.02em}
+.nsk[lang="ar"] .nsk-h1{line-height:1.45;font-size:clamp(29px,7.2vw,52px);max-width:15ch}
+.nsk-epigraph{font-family:Georgia,'Iowan Old Style','Times New Roman',serif;font-size:clamp(16px,3.4vw,21px);line-height:1.95;
+  color:#efe3c8;max-width:44ch;margin-top:18px;padding-inline-start:14px;border-inline-start:2px solid rgba(232,200,119,.4)}
+.nsk[lang="ar"] .nsk-epigraph{font-family:'Amiri',serif;line-height:1.95}
+.nsk[lang="zh"] .nsk-epigraph,.nsk[lang="ja"] .nsk-epigraph,.nsk[lang="ko"] .nsk-epigraph{font-family:inherit;line-height:2.05}
+.nsk-wish{text-align:center;color:#c6d6cb;font-size:13.5px;margin-top:16px;letter-spacing:.01em}
+.nsk-hero-in{display:flex;flex-direction:column;gap:16px}
+.nsk-hero-copy,.nsk-hero-side,.nsk-hero-mood{min-width:0}
+.nsk-or{display:flex;align-items:center;gap:10px;margin:15px 0 10px;color:#b9cfc4;font-size:12.5px;font-weight:600}
+.nsk-or::before,.nsk-or::after{content:"";height:1px;flex:1;background:rgba(255,255,255,.15)}
+.nsk-own{display:flex;gap:8px;flex-wrap:wrap}
+.nsk-own input{flex:1 1 140px;min-height:46px;border-radius:13px;border:1px solid rgba(255,255,255,.2);
+  background:rgba(255,255,255,.08);color:#fff;padding:0 12px;font-family:'IBM Plex Mono',ui-monospace,monospace;
+  font-size:14px;direction:ltr;text-align:left;outline:none}
+.nsk-own input::placeholder{color:#94ada3}
+.nsk-own input:focus{border-color:rgba(232,200,119,.6);box-shadow:0 0 0 3px rgba(232,200,119,.14)}
+.nsk-own .nsk-btn{min-height:46px;padding:0 15px;font-size:14px;border-radius:13px}
+.nsk-hero-side .nsk-share{margin-top:10px}
+.nsk-hero-side .nsk-status{color:#cfe3da}
+.nsk-hero-side .nsk-status.ok{color:#9fe6c8}
+.nsk-hero-side .nsk-status.err{color:#ffb3a8}
+.nsk-jump{display:inline-flex;align-items:center;gap:6px;margin-top:12px;color:var(--gold-2);
+  font-size:13.5px;font-weight:700;text-decoration:none}
+.nsk-jump:hover{text-decoration:underline}
+@media(min-width:900px){
+  .nsk-hero-in{display:grid;grid-template-columns:minmax(0,1fr) minmax(360px,430px);
+    grid-template-areas:"copy side" "mood side";column-gap:clamp(26px,4.4vw,58px);row-gap:0;align-items:start}
+  .nsk-hero-copy{grid-area:copy}
+  .nsk-hero-side{grid-area:side;align-self:center}
+  .nsk-hero-mood{grid-area:mood;margin-top:20px}
+  .nsk-pin{margin-top:0;max-width:none}
+  .nsk-wish{text-align:start;margin-top:12px}
+  .nsk[lang="ar"] .nsk-h1{max-width:18ch}
+}
+.nsk-h1 span{color:var(--gold-2);display:block}
+.nsk-lede{margin-top:14px;max-width:52ch;color:#c4d7cd;font-size:clamp(14.5px,2.5vw,17px);line-height:1.95}
+
+/* ===== كارت الكود المثبت ===== */
+.nsk-pin{position:relative;margin-top:clamp(24px,4.4vw,36px);max-width:620px;border-radius:24px;padding:clamp(20px,3.8vw,28px);
+  background:linear-gradient(180deg,#fffdf8,#fdf8ee);color:var(--ink);overflow:hidden;
+  border:1px solid rgba(255,255,255,.55);
+  box-shadow:0 40px 70px -40px rgba(2,18,13,.85),0 2px 0 rgba(255,255,255,.6) inset}
+.nsk-pin::before{content:"";position:absolute;inset:0 0 auto 0;height:3px;
+  background:linear-gradient(90deg,rgba(195,154,63,0),var(--gold),var(--gold-2),var(--gold),rgba(195,154,63,0))}
+.nsk-pin-label{display:flex;align-items:center;gap:7px;font-size:12.5px;font-weight:700;color:var(--gold-ink)}
+.nsk-pin-label::before{content:"";width:5px;height:5px;border-radius:50%;background:var(--gold);box-shadow:0 0 0 3px rgba(195,154,63,.16)}
+.nsk-pin-code{margin:8px 0 2px;text-align:center;direction:ltr;unicode-bidi:isolate;
+  font-family:'IBM Plex Mono',ui-monospace,monospace;font-weight:600;letter-spacing:0;
+  font-size:clamp(25px,7.4vw,42px);line-height:1.15;color:var(--brand-2)}
+.nsk-pin-hint{text-align:center;font-size:12.5px;color:var(--ink2)}
+.nsk-hy{display:inline-block;margin:0 -.11em}
+.nsk-pin-actions{display:grid;gap:9px;margin-top:16px;grid-template-columns:1fr}
+@media(min-width:520px){.nsk-pin-actions{grid-template-columns:1.25fr 1fr}}
+.nsk-hero-meta{display:flex;flex-wrap:wrap;gap:8px 18px;margin-top:16px;font-size:12.5px;color:#a9c8bc}
+.nsk-hero-meta b{color:#fff;font-weight:600}
+
+/* ===== أزرار ===== */
+.nsk-btn{appearance:none;border:1px solid transparent;border-radius:14px;font-family:inherit;font-size:15px;font-weight:700;
+  min-height:50px;padding:13px 16px;display:inline-flex;align-items:center;justify-content:center;gap:8px;
+  cursor:pointer;text-decoration:none;line-height:1.1;text-align:center;
+  transition:transform .12s,box-shadow .2s,background .2s,color .2s,border-color .2s}
+.nsk-btn:active{transform:translateY(1px) scale(.985)}
+.nsk-btn:hover{transform:translateY(-1px)}
+.nsk-btn.is-copied{animation:nskPop2 .42s cubic-bezier(.2,.9,.25,1)}
+@keyframes nskPop2{0%{transform:scale(1)}38%{transform:scale(1.05)}100%{transform:scale(1)}}
+.nsk-btn svg{flex:0 0 auto}
+.nsk-btn-primary{background:linear-gradient(180deg,#12604c,var(--brand));color:#fff;box-shadow:0 14px 26px -16px rgba(12,74,58,.95)}
+.nsk-btn-primary:hover{background:linear-gradient(180deg,#16745a,#0d5442)}
+.nsk-btn-gold{background:linear-gradient(180deg,#e9ca7c,var(--gold));color:#3b2c07;
+  box-shadow:0 16px 28px -18px rgba(150,115,40,.95),inset 0 1px 0 rgba(255,255,255,.4)}
+.nsk-btn-gold:hover{background:linear-gradient(180deg,#efd693,#cda44a)}
+.nsk-btn-brand{background:var(--brand-soft);color:var(--brand);border-color:#cfe2da}
+.nsk-btn-brand:hover{background:#dfeee8}
+.nsk-btn-soft{background:#f2f4ef;color:var(--ink);border-color:var(--line)}
+.nsk-btn-soft:hover{background:#eaece6}
+.nsk-btn.is-copied,.nsk-btn.is-copied:hover{background:linear-gradient(180deg,#16745a,#0c4a3a);color:#fff;border-color:transparent;box-shadow:0 14px 26px -18px rgba(12,74,58,.9)}
+
+
+/* ===== أقسام ===== */
+.nsk-sec{padding:clamp(40px,7vw,74px) 0}
+.nsk-sec-alt{background:linear-gradient(180deg,#f5f2e8,#fbf8f1)}
+.nsk-sec-head{margin-bottom:22px;max-width:60ch}
+.nsk-kicker{display:inline-block;font-size:11.5px;font-weight:700;letter-spacing:.08em;color:var(--brand-3);margin-bottom:7px}
+.nsk-h2{font-size:clamp(21px,4.4vw,30px);line-height:1.4}
+.nsk-sub{margin-top:9px;color:var(--ink2);font-size:14.5px;max-width:58ch;line-height:1.85}
+
+/* ===== الخطوات ===== */
+.nsk-steps{display:grid;gap:11px;grid-template-columns:1fr}
+@media(min-width:640px){.nsk-steps{grid-template-columns:1fr 1fr}}
+@media(min-width:920px){.nsk-steps{grid-template-columns:repeat(4,1fr)}}
+.nsk-step{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px}
+.nsk.nsk-js .nsk-step i{transition:transform .55s cubic-bezier(.2,.9,.25,1),opacity .4s ease;transform:scale(.5) rotate(-10deg);opacity:0}
+.nsk.nsk-js .nsk-step.is-in i{transform:none;opacity:1}
+.nsk-step i{display:inline-grid;place-items:center;width:24px;height:24px;border-radius:8px;margin-inline-end:7px;vertical-align:-6px;
+  background:var(--brand-soft);color:var(--brand);font:600 11.5px/1 'IBM Plex Mono',monospace;font-style:normal}
+.nsk-step b{display:inline;font-size:14.5px;font-weight:700}
+.nsk-step p{font-size:13.5px;color:var(--ink2);line-height:1.65;margin-top:5px}
+
+/* ===== شريط البحث والفلاتر ===== */
+.nsk-toolbar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:12px}
+.nsk-search{position:relative;flex:1 1 260px;min-width:0}
+.nsk-search input{width:100%;min-height:50px;border-radius:14px;border:1px solid var(--line);background:#fff;
+  padding-inline:44px;font-family:inherit;font-size:15px;color:var(--ink);outline:none;transition:border-color .18s,box-shadow .18s}
+.nsk-search input::placeholder{color:#93a39d}
+.nsk-search input:focus{border-color:#9dc9b9;box-shadow:0 0 0 4px rgba(18,107,83,.1)}
+.nsk-search .nsk-ic{position:absolute;inset-inline-start:14px;top:50%;transform:translateY(-50%);color:#8a9a94;display:flex;pointer-events:none}
+.nsk-clr{position:absolute;inset-inline-end:7px;top:50%;transform:translateY(-50%);display:none;place-items:center;
+  width:36px;height:36px;border:0;border-radius:10px;background:#eef1ec;color:var(--ink2);cursor:pointer}
+.nsk-clr.on{display:grid}
+.nsk-chips{display:flex;gap:7px;flex-wrap:wrap}
+.nsk-chip{appearance:none;font-family:inherit;font-size:13.5px;font-weight:600;color:var(--ink2);background:#fff;
+  border:1px solid var(--line);border-radius:999px;padding:11px 15px;min-height:44px;cursor:pointer;transition:.18s}
+.nsk-chip:hover{border-color:#cdd8d2;color:var(--brand)}
+.nsk-chip.is-on{background:var(--brand);border-color:var(--brand);color:#fff}
+.nsk [id]{scroll-margin-top:calc(var(--hdr-h, 96px) + 14px)}
+.nsk-step-in{display:flex;gap:10px;align-items:flex-start;padding:13px 14px}
+.nsk-step-in i{margin:1px 0 0;flex:0 0 auto;vertical-align:0}
+.nsk-step-in p{margin:0;font-size:13.5px;line-height:1.7}
+.nsk.nsk-js .nsk-step-in i,.nsk-step-in i{opacity:1;transform:none}
+.nsk-skip{position:absolute;inset-inline-start:-9999px;top:0;z-index:99;background:#0c4a3a;color:#fff;
+  padding:10px 16px;border-radius:0 0 12px 0;font-weight:700;font-size:14px;text-decoration:none}
+.nsk-skip:focus{inset-inline-start:0}
+.nsk-paste{margin-top:12px;padding:13px;border-radius:16px;background:rgba(255,255,255,.06);
+  border:1px solid rgba(255,255,255,.16)}
+.nsk-paste-l{display:block;font-size:12.5px;font-weight:700;color:#dbeae2;margin-bottom:7px}
+.nsk-paste-t{width:100%;border-radius:12px;border:1px solid rgba(255,255,255,.2);background:rgba(0,0,0,.2);
+  color:#fff;padding:10px 12px;font-family:'IBM Plex Sans Arabic',system-ui,sans-serif;font-size:13.5px;
+  line-height:1.75;resize:none;min-height:76px;outline:none;overflow:auto}
+.nsk-paste-t::placeholder{color:#93ada2}
+.nsk-paste-t:focus{border-color:rgba(232,200,119,.65)}
+.nsk-paste-btn{margin-top:8px;width:100%;min-height:46px;font-size:14.5px}
+.nsk-found{display:none;margin-top:10px;padding-top:11px;border-top:1px solid rgba(255,255,255,.14)}
+.nsk-found.on{display:block}
+.nsk-found-l{display:block;font-size:11.5px;font-weight:700;color:#b9cfc4;margin-bottom:6px}
+.nsk-found-code{display:block;font-family:'IBM Plex Mono',ui-monospace,monospace;font-size:19px;color:#fff;
+  margin-bottom:11px;word-break:break-all}
+.nsk-found-acts{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.nsk-found-acts .nsk-btn{width:100%;min-height:48px;font-size:14px}
+.nsk-btn-ghost{background:#fff;color:#0d3a30;border:1px solid #fff;box-shadow:0 10px 22px -16px rgba(0,0,0,.9)}
+.nsk-btn-ghost:hover{background:#f1f6f3;color:#0d3a30}
+.nsk-paste .nsk-status{min-height:0;margin-top:0;font-size:12.5px;line-height:1.6}
+.nsk-paste .nsk-status:not(:empty){margin-top:9px}
+.nsk-paste-note{margin-top:9px;font-size:11.5px;line-height:1.6;color:#9fb8ad}
+.nsk-btn-sm{min-height:40px;font-size:12.5px;padding:0 12px;justify-self:start}
+.nsk-ad{display:none;margin:18px 0 4px;padding:10px 0;text-align:center;min-height:0}
+.nsk-ad.on{display:block}
+.nsk-ad ins{display:block;margin:0 auto}
+.nsk-back{margin:10px 0 0;font-size:12.5px;color:#a9c8bc}
+.nsk[data-theme="dark"] .nsk-back{color:#9fb4ab}
+.nsk-count{font-size:13px;color:var(--ink2);margin-bottom:12px}
+.nsk-count b{color:var(--ink);font-weight:700}
+
+/* ===== كروت الأكواد ===== */
+.nsk-grid{display:grid;gap:11px;grid-template-columns:1fr}
+@media(min-width:540px){.nsk-grid{grid-template-columns:1fr 1fr}}
+@media(min-width:900px){.nsk-grid{grid-template-columns:repeat(3,1fr)}}
+.nsk-card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:8px;display:flex;align-items:center;gap:7px;
+  transition:transform .18s,box-shadow .24s,border-color .18s}
+.nsk-card:hover{transform:translateY(-1px);border-color:#d2ddd7;box-shadow:0 18px 34px -30px rgba(9,50,39,.6)}
+.nsk-card-main{flex:1 1 auto;min-width:0;display:flex;align-items:center;gap:6px}
+.nsk-bdgs{display:flex;gap:5px;flex:0 0 auto}
+.nsk-bdg{font-size:10.5px;font-weight:700;padding:3px 8px;border-radius:999px;line-height:1.6;white-space:nowrap;flex:0 0 auto}
+.nsk-bdg-mine{background:var(--brand);color:#fff}
+.nsk-bdg-new{background:#fbf3dd;color:var(--gold-ink);border:1px solid #ecd9a3}
+.nsk-bdg-mine+.nsk-bdg-new{margin-inline-start:0}
+.nsk-card-top .nsk-bdg:first-child{margin-inline-start:auto}
+.nsk-code{appearance:none;flex:1 1 auto;min-width:0;text-align:left;direction:ltr;unicode-bidi:isolate;cursor:pointer;
+  font-family:'IBM Plex Mono',ui-monospace,monospace;font-weight:600;font-size:16px;letter-spacing:0;
+  color:var(--ink);background:#f6f8f4;border:1px solid #e8ece5;border-radius:11px;padding:11px;min-height:44px;
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis;transition:.18s}
+.nsk-code:hover{background:#eef3ee;border-color:#d5e2da}
+.nsk-card-actions{display:flex;gap:6px;flex:0 0 auto}
+.nsk-card-actions .nsk-btn{min-height:44px;padding:0 12px;font-size:13px;border-radius:11px;gap:5px}
+.nsk-icbtn{width:44px;height:44px;display:grid;place-items:center;border-radius:11px;border:1px solid #cfe2da;
+  background:var(--brand-soft);color:var(--brand);text-decoration:none;transition:.18s}
+.nsk-icbtn:hover{background:#dfeee8;border-color:#bcd9cd}
+
+/* ===== حالة فراغ ===== */
+.nsk-empty{display:none;text-align:center;padding:34px 18px;background:#fff;border:1px dashed #d7ded6;border-radius:18px}
+.nsk-empty.on{display:block}
+.nsk-empty b{display:block;font-size:15.5px;margin-bottom:5px}
+.nsk-empty p{font-size:13.5px;color:var(--ink2);margin-bottom:14px}
+
+/* ===== ضيف كودك ===== */
+.nsk-add{background:linear-gradient(180deg,#fff,#f7f9f4);border:1px solid var(--line);border-radius:22px;padding:clamp(17px,3.6vw,26px);
+  box-shadow:0 24px 50px -44px rgba(9,50,39,.8)}
+.nsk-field{display:flex;gap:9px;flex-wrap:wrap;margin-top:14px}
+.nsk-field input{flex:1 1 220px;min-height:50px;border-radius:14px;border:1px solid var(--line);background:#fff;
+  padding:0 14px;font-family:'IBM Plex Mono',ui-monospace,monospace;font-size:15px;direction:ltr;text-align:left;outline:none;transition:.18s}
+.nsk-field input:focus{border-color:#9dc9b9;box-shadow:0 0 0 4px rgba(18,107,83,.1)}
+.nsk-status{font-size:13.5px;margin-top:10px;min-height:21px}
+.nsk-status.err{color:#a8342b}
+.nsk-status.ok{color:#0f6b4f}
+.nsk-share{display:none;gap:8px;flex-wrap:wrap;margin-top:6px}
+.nsk-share.on{display:flex}
+.nsk-note{font-size:12.5px;color:var(--ink2);margin-top:12px;line-height:1.7}
+
+/* ===== أسئلة ===== */
+.nsk-faq{display:grid;gap:8px}
+.nsk-faq details{background:#fff;border:1px solid var(--line);border-radius:16px;transition:border-color .2s,box-shadow .2s}
+.nsk-faq details[open]{border-color:#d2ddd7;box-shadow:0 20px 40px -38px rgba(9,50,39,.7)}
+.nsk-faq summary{display:flex;align-items:center;justify-content:space-between;gap:12px;cursor:pointer;list-style:none;
+  padding:16px;font-weight:700;font-size:14.5px;min-height:56px}
+.nsk-faq summary::-webkit-details-marker{display:none}
+.nsk-faq summary::after{content:"+";color:var(--brand);font-size:19px;line-height:1;font-weight:400;flex:0 0 auto}
+.nsk-faq details[open] summary::after{content:"–"}
+.nsk-faq p{padding:0 16px 16px;color:var(--ink2);font-size:14px;line-height:1.75}
+.nsk-faq a{color:var(--brand-3);text-decoration:underline;text-underline-offset:3px}
+
+/* ===== الفوتر ===== */
+.nsk-foot{background:#0a2f26;color:#b9cfc4;padding:clamp(26px,5vw,42px) 0 clamp(28px,5vw,38px);font-size:13px}
+.nsk-foot-in{max-width:1080px;margin:0 auto;padding:0 16px;display:grid;gap:9px}
+.nsk-foot b{color:#fff}
+.nsk-foot a{color:var(--gold-2);text-decoration:underline;text-underline-offset:3px}
+.nsk-foot-nav{display:flex;flex-wrap:wrap;gap:8px 15px;margin:2px 0 4px;padding:0;list-style:none;font-size:13px}
+.nsk-soc{margin:6px 0 8px}
+.nsk-soc-l{display:block;font-size:12.5px;font-weight:700;color:#dbe9e2;margin-bottom:7px}
+.nsk-soc-list{display:flex;flex-wrap:wrap;gap:9px;margin:0;padding:0;list-style:none}
+.nsk-soc-list a{display:grid;place-items:center;width:42px;height:42px;border-radius:12px;
+  background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.16);color:#e8c877;
+  transition:background .18s,color .18s,transform .12s}
+.nsk-soc-list a:hover,.nsk-soc-list a:focus-visible{background:rgba(255,255,255,.15);color:#fff}
+.nsk-soc-list a:active{transform:scale(.96)}
+.nsk-soc-list svg{width:19px;height:19px;fill:currentColor;display:block}
+.nsk-soc-n{display:block;font-size:11.5px;line-height:1.6;color:#9fb8ad;margin-top:8px}
+.nsk-foot-nav a[aria-current="page"]{color:#fff;text-decoration:none;font-weight:700}
+.nsk-foot-top{display:flex;align-items:center;gap:9px;margin-bottom:6px}
+.nsk-foot-top b{font-family:'Alexandria',sans-serif;font-size:14.5px}
+
+/* ===== البوب أب ===== */
+.nsk-dlg{border:0;padding:0;background:transparent;color:var(--ink);width:min(460px,calc(100vw - 28px));max-width:100%;margin:auto}
+.nsk-dlg::backdrop{background:rgba(4,22,17,.55);-webkit-backdrop-filter:blur(7px);backdrop-filter:blur(7px)}
+.nsk-dlg[open]{animation:nskPop .28s cubic-bezier(.2,.9,.25,1)}
+.nsk-dlg[open]::backdrop{animation:nskFade .22s ease}
+@keyframes nskPop{from{opacity:0;transform:translateY(16px) scale(.96)}to{opacity:1;transform:none}}
+@keyframes nskFade{from{opacity:0}to{opacity:1}}
+.nsk-dlg-in{position:relative;overflow:hidden;border-radius:22px;padding:18px;
+  background:linear-gradient(180deg,#fff,#fcfbf6);box-shadow:0 50px 90px -45px rgba(2,18,13,.9)}
+.nsk-dlg-in::before{content:"";position:absolute;inset:0 0 auto 0;height:3px;
+  background:linear-gradient(90deg,rgba(195,154,63,0),var(--gold),var(--gold-2),var(--gold),rgba(195,154,63,0))}
+.nsk-dlg-top{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:4px}
+.nsk-dlg-kicker{font-size:12px;font-weight:700;color:var(--gold-ink)}
+.nsk-x{appearance:none;border:0;background:#f1f3ee;color:var(--ink2);width:36px;height:36px;border-radius:11px;
+  font-size:20px;line-height:1;cursor:pointer;display:grid;place-items:center}
+.nsk-x:hover{background:#e7eae3;color:var(--ink)}
+.nsk-bigcode{text-align:center;direction:ltr;unicode-bidi:isolate;margin:10px 0 4px;
+  font-family:'IBM Plex Mono',ui-monospace,monospace;font-weight:600;letter-spacing:0;
+  font-size:clamp(23px,6.6vw,34px);line-height:1.2;color:var(--brand-2)}
+.nsk-dlg-note{text-align:center;font-size:12.5px;color:var(--ink2);line-height:1.7}
+.nsk-dlg-actions{display:grid;gap:8px;margin-top:15px}
+.nsk-dlg-actions .nsk-btn{min-height:48px;font-size:14.5px}
+.nsk-dlg-status{text-align:center;font-size:12.5px;color:#0f6b4f;min-height:18px;margin-top:8px}
+
+/* ===== توست ===== */
+.nsk-toast{position:fixed;left:50%;bottom:20px;z-index:80;transform:translate(-50%,18px);opacity:0;pointer-events:none;
+  display:flex;align-items:center;gap:8px;padding:11px 17px;border-radius:999px;font-size:13.5px;font-weight:600;
+  background:#083528;color:#fff;box-shadow:0 24px 48px -24px rgba(0,0,0,.75);transition:opacity .24s,transform .24s}
+.nsk-toast.on{opacity:1;transform:translate(-50%,0)}
+.nsk-toast svg{color:var(--gold-2)}
+
+/* ===== ظهور عند التمرير ===== */
+.nsk.nsk-js .nsk-rev{opacity:0;transform:translateY(16px);
+  transition:opacity .5s ease,transform .55s cubic-bezier(.2,.9,.25,1);
+  transition-delay:calc(var(--d,0) * 1ms)}
+.nsk.nsk-js .nsk-rev.is-in{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){
+  .nsk-scene .nsk-arches,.nsk-scene .nsk-mash,.nsk-scene .nsk-far,.nsk-scene .nsk-near,.nsk-ray,.nsk-dawn{animation:none}
+  .nsk-btn.is-copied{animation:none}
+  .nsk-step i{transform:none;opacity:1;transition:none}
+  .nsk-btn:hover,.nsk-btn:active{transform:none}
+  .nsk-rev{opacity:1;transform:none;transition:none}
+  .nsk-dlg[open],.nsk-dlg[open]::backdrop{animation:none}
+  .nsk-card:hover{transform:none}
+}
+@media(max-width:560px){
+  .nsk-hdr-in{flex-wrap:wrap;row-gap:2px;gap:8px;padding:8px 14px 6px}
+  .nsk-brand{order:1}
+  .nsk-tools{order:2;margin-inline-start:auto}
+  .nsk-nav{order:3;flex:1 0 100%;justify-content:flex-start;gap:0;padding-bottom:2px}
+  .nsk-nav a{padding:8px 10px;font-size:12.5px}
+  .nsk-nav a.nsk-nav-cta{display:none}
+}
+@media(max-width:380px){
+  .nsk-nav a{padding:9px 8px;font-size:12.5px}
+  .nsk-brand b{font-size:14px}
+}
+
+
+/* ===== أدوات الهيدر: اللغة والثيم ===== */
+.nsk-tools{display:flex;align-items:center;gap:6px;flex:0 0 auto}
+.nsk-lang{position:relative;flex:0 0 auto}
+.nsk-lang-btn{display:inline-flex;align-items:center;gap:6px;min-height:36px;padding:0 11px;border-radius:999px;
+  border:1px solid var(--line);background:#fff;color:var(--ink2);font-family:inherit;font-size:12px;font-weight:700;
+  letter-spacing:.04em;cursor:pointer;transition:border-color .18s,color .18s,transform .12s}
+.nsk-lang-btn:hover{border-color:#cdd8d2;color:var(--brand)}
+.nsk-lang-btn:active{transform:scale(.97)}
+.nsk-lang-btn[aria-expanded="true"]{border-color:#9dc9b9;color:var(--brand)}
+.nsk-flag{display:inline-block;width:18px;height:12px;border-radius:2px;overflow:hidden;box-shadow:0 0 0 1px rgba(0,0,0,.12);flex:0 0 auto;line-height:0}
+.nsk-flag svg{display:block;width:100%;height:100%}
+.nsk-caret{opacity:.6;transition:transform .2s}
+.nsk-lang-btn[aria-expanded="true"] .nsk-caret{transform:rotate(180deg)}
+.nsk-lang-list{position:absolute;top:calc(100% + 8px);inset-inline-end:0;z-index:60;min-width:186px;max-height:min(56vh,330px);
+  overflow-y:auto;margin:0;padding:6px;list-style:none;background:#fff;border:1px solid var(--line);border-radius:16px;
+  box-shadow:0 26px 60px -30px rgba(9,50,39,.55);display:none;opacity:0;transform:translateY(-6px);transition:opacity .18s,transform .18s}
+.nsk-lang-list.on{display:block;opacity:1;transform:none}
+.nsk-lang-list.up{top:auto;bottom:calc(100% + 8px);transform:translateY(6px)}
+.nsk-lang-list.up.on{transform:none}
+.nsk-lang-list li{margin:0}
+.nsk-lang-list button{display:flex;align-items:center;gap:9px;width:100%;padding:9px 10px;border:0;border-radius:11px;
+  background:none;color:var(--ink);font-family:inherit;font-size:13.5px;font-weight:600;cursor:pointer;text-align:start}
+.nsk-lang-list button:hover{background:var(--brand-soft);color:var(--brand)}
+.nsk-lang-list button[aria-selected="true"]{background:var(--brand-soft);color:var(--brand)}
+.nsk-theme{width:36px;height:36px;border-radius:999px;border:1px solid var(--line);background:#fff;color:var(--ink2);
+  display:grid;place-items:center;cursor:pointer;transition:.18s}
+.nsk-theme:hover{border-color:#cdd8d2;color:var(--brand)}
+.nsk-theme .nsk-ic-sun{display:none}
+.nsk[data-theme="dark"] .nsk-theme .nsk-ic-sun{display:block}
+.nsk[data-theme="dark"] .nsk-theme .nsk-ic-moon{display:none}
+
+/* ===== خطوط حسب اللغة ===== */
+.nsk[lang="zh"]{font-family:"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans SC","Source Han Sans SC","IBM Plex Sans Arabic",sans-serif;line-height:1.78}
+.nsk[lang="ja"]{font-family:"Hiragino Sans","Yu Gothic","Hiragino Kaku Gothic ProN","Noto Sans JP","Meiryo","IBM Plex Sans Arabic",sans-serif;line-height:1.8}
+.nsk[lang="ko"]{font-family:"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR","IBM Plex Sans Arabic",sans-serif;line-height:1.8}
+.nsk[lang="zh"] h1,.nsk[lang="zh"] h2,.nsk[lang="zh"] h3,
+.nsk[lang="ja"] h1,.nsk[lang="ja"] h2,.nsk[lang="ja"] h3,
+.nsk[lang="ko"] h1,.nsk[lang="ko"] h2,.nsk[lang="ko"] h3{font-family:inherit;font-weight:700;letter-spacing:0}
+
+/* ===== الثيم الغامق ===== */
+.nsk[data-theme="dark"]{
+  --bg:#0c1210; --card:#141b17; --line:#2a332c; --ink:#f3f0e7; --ink2:#aba79a;
+  --brand:#1e8f6b; --brand-2:#0d2a22; --brand-3:#33a684; --brand-soft:#172a23;
+  --gold:#d8b367; --gold-2:#f1d494; --gold-ink:#ecd39b;
+  background:var(--bg); color:var(--ink);
+}
+.nsk[data-theme="dark"] .nsk-hdr{background:rgba(10,20,17,.8);border-bottom-color:rgba(255,255,255,.07)}
+.nsk[data-theme="dark"] .nsk-hdr.is-stuck{background:rgba(10,20,17,.95);box-shadow:0 12px 34px -26px rgba(0,0,0,.95)}
+.nsk[data-theme="dark"] .nsk-nav a{color:#a2b6ad}
+.nsk[data-theme="dark"] .nsk-nav a:hover,.nsk[data-theme="dark"] .nsk-nav a.is-active{background:#16302a;color:#8ee6c4}
+.nsk[data-theme="dark"] .nsk-nav a.nsk-nav-cta{background:#1c8a66;color:#04140f}
+.nsk[data-theme="dark"] .nsk-nav a.nsk-nav-cta:hover{background:#22a077;color:#04140f}
+.nsk[data-theme="dark"] .nsk-lang-btn,.nsk[data-theme="dark"] .nsk-theme{background:#111f1a;border-color:#23342d;color:#a2b6ad}
+.nsk[data-theme="dark"] .nsk-lang-btn:hover,.nsk[data-theme="dark"] .nsk-theme:hover{border-color:#31584a;color:#8ee6c4}
+.nsk[data-theme="dark"] .nsk-lang-list{background:#131f1a;border-color:#2a3a32;box-shadow:0 26px 60px -30px rgba(0,0,0,.9)}
+.nsk[data-theme="dark"] .nsk-lang-list button{color:#eaf2ee}
+.nsk[data-theme="dark"] .nsk-lang-list button:hover,.nsk[data-theme="dark"] .nsk-lang-list button[aria-selected="true"]{background:#16302a;color:#8ee6c4}
+.nsk[data-theme="dark"] .nsk-hero{
+  background:
+    radial-gradient(120% 85% at 88% -10%,#12614a 0%,rgba(18,97,74,0) 58%),
+    radial-gradient(90% 70% at 8% 110%,#0b3a2c 0%,rgba(11,58,44,0) 60%),
+    linear-gradient(160deg,#0b3a2c 0%,#08251c 55%,#061c15 100%)}
+.nsk[data-theme="dark"] .nsk-eyebrow{background:rgba(255,255,255,.06);border-color:rgba(255,255,255,.12);color:#cfe8de}
+.nsk[data-theme="dark"] .nsk-lede{color:#b9d2c8}
+.nsk[data-theme="dark"] .nsk-hero-meta{color:#8faea3}
+.nsk[data-theme="dark"] .nsk-pin{background:linear-gradient(180deg,#15271f,#101d18);border-color:#274038;
+  box-shadow:0 40px 70px -40px rgba(0,0,0,.95),inset 0 1px 0 rgba(255,255,255,.05)}
+.nsk[data-theme="dark"] .nsk-pin-code{color:#f2f7f4}
+.nsk[data-theme="dark"] .nsk-pin-hint{color:#a2b6ad}
+.nsk[data-theme="dark"] .nsk-btn-brand{background:#16302a;color:#8ee6c4;border-color:#25443a}
+.nsk[data-theme="dark"] .nsk-btn-brand:hover{background:#1b3a32}
+.nsk[data-theme="dark"] .nsk-btn-soft{background:#16241f;color:#eaf2ee;border-color:#23342d}
+.nsk[data-theme="dark"] .nsk-btn-soft:hover{background:#1b2b25}
+.nsk[data-theme="dark"] .nsk-btn-gold{background:linear-gradient(180deg,#eccf88,#c9a154);color:#241a05}
+.nsk[data-theme="dark"] .nsk-sec-alt{background:linear-gradient(180deg,#0c1714,#0a1411)}
+.nsk[data-theme="dark"] .nsk-step,.nsk[data-theme="dark"] .nsk-card,
+.nsk[data-theme="dark"] .nsk-faq details,.nsk[data-theme="dark"] .nsk-empty{background:#111f1a;border-color:#23342d}
+.nsk[data-theme="dark"] .nsk-step i{background:#16302a;color:#8ee6c4}
+.nsk[data-theme="dark"] .nsk-code{background:#0d1a16;border-color:#22332c;color:#f2f7f4}
+.nsk[data-theme="dark"] .nsk-code:hover{background:#12241e;border-color:#2b443b}
+.nsk[data-theme="dark"] .nsk-icbtn{background:#16302a;border-color:#25443a;color:#8ee6c4}
+.nsk[data-theme="dark"] .nsk-icbtn:hover{background:#1b3a32}
+.nsk[data-theme="dark"] .nsk-search input,.nsk[data-theme="dark"] .nsk-field input{background:#0d1a16;border-color:#22332c;color:#f2f7f4}
+.nsk[data-theme="dark"] .nsk-search input::placeholder{color:#7d938a}
+.nsk[data-theme="dark"] .nsk-clr{background:#16241f;color:#a2b6ad}
+.nsk[data-theme="dark"] .nsk-chip{background:#111f1a;border-color:#23342d;color:#a2b6ad}
+.nsk[data-theme="dark"] .nsk-chip.is-on{background:#1c8a66;border-color:#1c8a66;color:#04140f}
+.nsk[data-theme="dark"] .nsk-bdg-mine{background:#1c8a66;color:#04140f}
+.nsk[data-theme="dark"] .nsk-bdg-new{background:#2a2412;color:#f0d089;border-color:#4a3f1d}
+.nsk[data-theme="dark"] .nsk-add{background:linear-gradient(180deg,#13221d,#0f1c18);border-color:#23342d}
+.nsk[data-theme="dark"] .nsk-dlg-in{background:linear-gradient(180deg,#15271f,#101d18);box-shadow:0 50px 90px -45px rgba(0,0,0,.95)}
+.nsk[data-theme="dark"] .nsk-bigcode{color:#f2f7f4}
+.nsk[data-theme="dark"] .nsk-x{background:#16241f;color:#a2b6ad}
+.nsk[data-theme="dark"] .nsk-x:hover{background:#1b2b25;color:#eaf2ee}
+.nsk[data-theme="dark"] .nsk-dlg::backdrop{background:rgba(0,0,0,.68)}
+.nsk[data-theme="dark"] .nsk-foot{background:#06120f;color:#9db3aa}
+.nsk[data-theme="dark"] .nsk-toast{background:#0f2a22;color:#f2f7f4;border:1px solid #274038}
+.nsk[data-theme="dark"] .nsk-status.ok{color:#8ee6c4}
+.nsk[data-theme="dark"] .nsk-status.err{color:#ff9c92}
+
+
+/* ===== صفحات نصية ===== */
+body{margin:0}
+.nsk{min-height:100vh}
+.pg-main{padding:clamp(22px,4vw,40px) 0 clamp(46px,8vw,74px)}
+.pg-doc{max-width:762px;margin:0 auto}
+.pg-h1{font-size:clamp(23px,5vw,34px);line-height:1.35;margin:0}
+.pg-lede{margin-top:12px;font-size:16.5px;line-height:1.85;color:var(--ink2);max-width:64ch}
+.pg-sec{margin-top:clamp(18px,3.2vw,26px);padding-top:clamp(15px,2.8vw,22px);border-top:1px solid var(--line)}
+.pg-sec h2{font-size:clamp(16.5px,2.7vw,19.5px);line-height:1.5;margin:0 0 7px;font-family:'Alexandria','IBM Plex Sans Arabic',Tahoma,sans-serif}
+.nsk[lang="ar"] .pg-sec h2{font-family:'Amiri','Alexandria',serif;font-size:clamp(18px,3vw,21px)}
+.pg-sec p{font-size:15.5px;line-height:1.9;color:var(--ink2);margin:0;max-width:70ch}
+.pg-meta{margin-top:26px;padding-top:16px;border-top:1px solid var(--line);display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;font-size:12.5px;color:var(--ink2)}
+.pg-meta a{color:var(--brand);font-weight:700;text-decoration:underline;text-underline-offset:3px}
+.nsk[data-theme="dark"] .pg-meta a{color:#8ee6c4}
+.nsk-foot-nav{display:flex;flex-wrap:wrap;gap:8px 16px;margin:6px 0 2px;padding:0;list-style:none;font-size:13px}
+.nsk-foot-nav a{color:#e8c877}
+.nsk-foot-nav a[aria-current="page"]{color:#fff;text-decoration:none;font-weight:700}
+
+</style>
+</head>
+<body>
+<div class="nsk" dir="rtl" lang="ar" data-page="about">
+
+  <a class="nsk-skip" href="#main" data-i18n="skip">تخطَّ إلى المحتوى</a>
+
+  <header class="nsk-hdr" id="top" role="banner">
+    <div class="nsk-hdr-in">
+      <a class="nsk-brand" href="index.html"><span class="nsk-mark">NG</span><b data-i18n="brand">أكواد نسك</b></a>
+      <nav class="nsk-nav" aria-label="أقسام الموقع">
+        <a href="index.html" data-i18n="home">الأكواد</a>
+        <a href="about.html" data-i18n="about" aria-current="page">عن الصفحة</a>
+        <a href="contact.html" data-i18n="contact">تواصل</a>
+        <a href="privacy.html" data-i18n="privacy">الخصوصية</a>
+        <a href="terms.html" data-i18n="terms">الشروط</a>
+      </nav>
+      <div class="nsk-tools">
+        <div class="nsk-lang" id="langWrap">
+          <button class="nsk-lang-btn" type="button" id="langBtn" aria-haspopup="listbox" aria-expanded="false" aria-label="اللغة">
+            <span class="nsk-lang-code" id="langCode">AR</span>
+            <svg class="nsk-caret" width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+          </button>
+          <ul class="nsk-lang-list" id="langList" role="listbox" aria-label="اللغة"></ul>
+        </div>
+        <button class="nsk-theme" type="button" id="themeBtn" aria-label="الوضع الغامق" aria-pressed="false">
+          <svg class="nsk-ic-moon" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+          <svg class="nsk-ic-sun" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.2 5.2l1.4 1.4M17.4 17.4l1.4 1.4M18.8 5.2l-1.4 1.4M6.6 17.4l-1.4 1.4"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="pg-main" id="main">
+    <div class="nsk-wrap">
+      <article class="pg-doc">
+        <span class="nsk-kicker" data-i18n="k">عن الصفحة</span>
+        <h1 class="pg-h1" data-i18n="h1">الصفحة دي إيه، ومين اللي بيديرها</h1>
+        <p class="pg-lede" data-i18n="lede">إجابات قصيرة وواضحة عن الأسئلة اللي أي صفحة زي دي لازم تجاوب عنها.</p>
+        <div class="pg-sec"><h2 data-i18n="s1h">الصفحة بتعمل إيه</h2><p data-i18n="s1">بتعرض أكواد تحدي نسك اللي المشاركين بينشروها علنًا، عشان تنسخ كود وتفتحه في تطبيق نسك. وكمان بتجهّز لك رسالة مشاركة لكودك على جهازك. مجانًا، من غير تسجيل ولا حساب.</p></div>
+        <div class="pg-sec"><h2 data-i18n="s2h">مين اللي بيديرها</h2><p data-i18n="s2">شخص واحد، محمد. مفيش شركة ولا فريق ورا الصفحة. هو اللي بيحدّث القائمة وبيرد على الرسايل على صفحة الفيسبوك اللي لينكها تحت.</p></div>
+        <div class="pg-sec"><h2 data-i18n="s3h">مش صفحة رسمية</h2><p data-i18n="s3">دي صفحة مستقلة من متابعين، مش بتعملها نسك ولا وزارة الحج والعمرة ولا أي جهة حكومية، ومش تابعة لأي منهم. نسك هي صاحبة التحدي وشروطه وجوايزه.</p></div>
+        <div class="pg-sec"><h2 data-i18n="s4h">الأكواد بتوصل هنا إزاي</h2><p data-i18n="s4">المشاركين بينشروا أكوادهم في أماكن عامة: تعليقات على الصفحة الرسمية على فيسبوك، ومواقع تبادل عامة، وجروبات. القائمة بتتبني من اللي الناس بتنشره علنًا. والأكواد بتخلص بسرعة، فأي كود ممكن يبطل شغل في أي وقت، ومفيش كود بيتفحص واحد واحد.</p></div>
+        <div class="pg-sec"><h2 data-i18n="s5h">التكلفة</h2><p data-i18n="s5">ولا حاجة. مفيش رسوم، مفيش مفاتيح للبيع، مفيش تفعيل بفلوس. ولو حد طلب منك فلوس مقابل مفاتيح نسك، فده نصب ومالوش علاقة بالصفحة دي.</p></div>
+        <div class="pg-meta">
+          <span data-i18n="updated">آخر تحديث: 14 ديسمبر 2026</span>
+          <a href="index.html" data-i18n="back">ارجع لقائمة الأكواد</a>
+        </div>
+      </article>
+    </div>
+  </main>
+
+  <footer class="nsk-foot" role="contentinfo">
+    <div class="nsk-foot-in">
+      <div class="nsk-foot-top"><span class="nsk-mark" aria-hidden="true">NG</span><b data-i18n="brand">أكواد نسك</b></div>
+      <ul class="nsk-foot-nav">
+        <li><a href="index.html" data-i18n="home">الأكواد</a></li>
+        <li><a href="about.html" data-i18n="about" aria-current="page">عن الصفحة</a></li>
+        <li><a href="contact.html" data-i18n="contact">تواصل</a></li>
+        <li><a href="privacy.html" data-i18n="privacy">الخصوصية</a></li>
+        <li><a href="terms.html" data-i18n="terms">الشروط</a></li>
+      </ul>
+      <p data-i18n="foot1">صفحة مستقلة لتبادل أكواد تحدي نسك، مش تابعة لتطبيق نسك ولا لوزارة الحج والعمرة السعودية.</p>
+      <div class="nsk-soc">
+        <b class="nsk-soc-l" data-i18n="soc.label">روابط التواصل الاجتماعي</b>
+        <ul class="nsk-soc-list">
+        <li><a href="https://www.facebook.com/MyNusuk" target="_blank" rel="noopener" aria-label="Facebook" title="Facebook"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg></a></li>
+        <li><a href="https://www.instagram.com/mynusuk" target="_blank" rel="noopener" aria-label="Instagram" title="Instagram"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12s.014 3.668.072 4.948c.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24s3.668-.014 4.948-.072c4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948s-.014-3.667-.072-4.947c-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zM12 16a4 4 0 110-8 4 4 0 010 8zm6.406-11.845a1.44 1.44 0 100 2.881 1.44 1.44 0 000-2.881z"/></svg></a></li>
+        <li><a href="https://x.com/MyNusuk" target="_blank" rel="noopener" aria-label="X" title="X"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18.901 1.153h3.68l-8.04 9.19L24 22.846h-7.406l-5.8-7.584-6.638 7.584H.474l8.6-9.83L0 1.154h7.594l5.243 6.932ZM17.61 20.644h2.039L6.486 3.24H4.298Z"/></svg></a></li>
+        
+        </ul>
+        <span class="nsk-soc-n" data-i18n="soc.note">لينكات بنوجّه ليها من هنا. الصفحة دي مستقلة ومش بتديرها نسك.</span>
+      </div>
+    </div>
+  </footer>
+</div>
+<script>
+(function(){
+  "use strict";
+  var R = document.querySelector(".nsk");
+  var LANGS = ["ar", "en", "fr", "de", "it", "es", "id", "zh", "ja", "ko"];
+  var NATIVE = {"ar": "العربية", "en": "English", "fr": "Français", "de": "Deutsch", "it": "Italiano", "es": "Español", "id": "Bahasa Indonesia", "zh": "中文", "ja": "日本語", "ko": "한국어"};
+  var RTL = ["ar"];
+  var TR = {
+"ar": {
+"t": "عن الصفحة · أكواد نسك",
+"d": "الصفحة دي إيه، مين اللي بيديرها، والأكواد بتوصلها إزاي.",
+"k": "عن الصفحة",
+"h1": "الصفحة دي إيه، ومين اللي بيديرها",
+"lede": "إجابات قصيرة وواضحة عن الأسئلة اللي أي صفحة زي دي لازم تجاوب عنها.",
+"s1h": "الصفحة بتعمل إيه",
+"s1": "بتعرض أكواد تحدي نسك اللي المشاركين بينشروها علنًا، عشان تنسخ كود وتفتحه في تطبيق نسك. وكمان بتجهّز لك رسالة مشاركة لكودك على جهازك. مجانًا، من غير تسجيل ولا حساب.",
+"s2h": "مين اللي بيديرها",
+"s2": "شخص واحد، محمد. مفيش شركة ولا فريق ورا الصفحة. هو اللي بيحدّث القائمة وبيرد على الرسايل على صفحة الفيسبوك اللي لينكها تحت.",
+"s3h": "مش صفحة رسمية",
+"s3": "دي صفحة مستقلة من متابعين، مش بتعملها نسك ولا وزارة الحج والعمرة ولا أي جهة حكومية، ومش تابعة لأي منهم. نسك هي صاحبة التحدي وشروطه وجوايزه.",
+"s4h": "الأكواد بتوصل هنا إزاي",
+"s4": "المشاركين بينشروا أكوادهم في أماكن عامة: تعليقات على الصفحة الرسمية على فيسبوك، ومواقع تبادل عامة، وجروبات. القائمة بتتبني من اللي الناس بتنشره علنًا. والأكواد بتخلص بسرعة، فأي كود ممكن يبطل شغل في أي وقت، ومفيش كود بيتفحص واحد واحد.",
+"s5h": "التكلفة",
+"s5": "ولا حاجة. مفيش رسوم، مفيش مفاتيح للبيع، مفيش تفعيل بفلوس. ولو حد طلب منك فلوس مقابل مفاتيح نسك، فده نصب ومالوش علاقة بالصفحة دي."
+},
+"en": {
+"t": "About this page · Nusuk Codes",
+"d": "What this independent Nusuk codes page is, who runs it, and how the codes on it get there.",
+"k": "About",
+"h1": "What this page is, and who runs it",
+"lede": "Short, plain answers to the questions a page like this should answer about itself.",
+"s1h": "What this page does",
+"s1": "It lists Nusuk challenge codes that participants share publicly, so you can copy one and open it in the Nusuk app. It also builds a share message for your own code, on your device. Free, no sign-up, no account.",
+"s2h": "Who runs it",
+"s2": "One person, Mohamed. There is no company and no team behind it. He keeps the list and answers messages on the Facebook page linked in the footer.",
+"s3h": "It is not official",
+"s3": "This is an independent, fan-made page. It is not run by, endorsed by, or connected to the Nusuk app, the Ministry of Hajj and Umrah, or any government body. Nusuk owns the challenge, its rules and its prizes.",
+"s4h": "How the codes get here",
+"s4": "Participants post their codes in public places: comments on the official Facebook page, public exchange sites, and groups. The list is built from what people share publicly. Codes are used up quickly, so any of them can stop working at any time, and none is checked one by one.",
+"s5h": "What it costs",
+"s5": "Nothing. No fees, no keys for sale, no paid activation. If someone asks you for money in exchange for Nusuk keys, that is a scam, and it has nothing to do with this page."
+},
+"fr": {
+"t": "À propos · Codes Nusuk",
+"d": "Ce qu’est cette page indépendante de codes Nusuk, qui la gère, et d’où viennent les codes.",
+"k": "À propos",
+"h1": "Ce qu’est cette page, et qui la gère",
+"lede": "Des réponses courtes et claires aux questions qu’une page comme celle-ci doit poser sur elle-même.",
+"s1h": "Ce que fait cette page",
+"s1": "Elle liste des codes du défi Nusuk que des participants partagent publiquement, pour que vous puissiez en copier un et l’ouvrir dans l’application Nusuk. Elle prépare aussi un message de partage pour votre propre code, sur votre appareil. Gratuit, sans inscription, sans compte.",
+"s2h": "Qui la gère",
+"s2": "Une seule personne, Mohamed. Il n’y a ni société ni équipe derrière. C’est lui qui tient la liste et qui répond aux messages sur la page Facebook liée en bas.",
+"s3h": "Ce n’est pas officiel",
+"s3": "C’est une page indépendante, faite par un passionné. Elle n’est ni gérée, ni approuvée, ni liée à l’application Nusuk, au ministère du Hajj et de la Omra, ou à un organisme public. Le défi, ses règles et ses prix appartiennent à Nusuk.",
+"s4h": "D’où viennent les codes",
+"s4": "Les participants publient leurs codes dans des endroits publics : commentaires de la page Facebook officielle, sites d’échange publics, groupes. La liste est faite de ce qui est partagé publiquement. Les codes s’épuisent vite, donc n’importe lequel peut cesser de fonctionner à tout moment, et aucun n’est vérifié un par un.",
+"s5h": "Combien ça coûte",
+"s5": "Rien. Pas de frais, pas de clés en vente, pas d’activation payante. Si quelqu’un vous demande de l’argent contre des clés Nusuk, c’est une arnaque, sans rapport avec cette page."
+},
+"de": {
+"t": "Über diese Seite · Nusuk-Codes",
+"d": "Was diese unabhängige Seite mit Nusuk-Codes ist, wer sie betreibt und wie die Codes dorthin kommen.",
+"k": "Über",
+"h1": "Was diese Seite ist, und wer sie betreibt",
+"lede": "Kurze, klare Antworten auf die Fragen, die eine solche Seite über sich selbst beantworten sollte.",
+"s1h": "Was diese Seite macht",
+"s1": "Sie listet Codes der Nusuk-Challenge, die Teilnehmer öffentlich teilen, damit du einen kopieren und in der Nusuk-App öffnen kannst. Außerdem baut sie auf deinem Gerät eine Teilen-Nachricht für deinen eigenen Code. Kostenlos, ohne Anmeldung, ohne Konto.",
+"s2h": "Wer sie betreibt",
+"s2": "Eine Person, Mohamed. Dahinter steht keine Firma und kein Team. Er pflegt die Liste und antwortet auf Nachrichten auf der Facebook-Seite, die unten verlinkt ist.",
+"s3h": "Nicht offiziell",
+"s3": "Das ist eine unabhängige Fanseite. Sie wird nicht von der Nusuk-App, dem Ministerium für Hadsch und Umra oder einer staatlichen Stelle betrieben, unterstützt oder ist mit ihnen verbunden. Die Challenge, ihre Regeln und ihre Preise gehören Nusuk.",
+"s4h": "Wie die Codes hierherkommen",
+"s4": "Teilnehmer posten ihre Codes an öffentlichen Stellen: Kommentare auf der offiziellen Facebook-Seite, öffentliche Tauschseiten, Gruppen. Die Liste entsteht aus dem, was öffentlich geteilt wird. Codes sind schnell verbraucht, deshalb kann jeder jederzeit ungültig werden, und keiner wird einzeln geprüft.",
+"s5h": "Was es kostet",
+"s5": "Nichts. Keine Gebühren, keine Schlüssel zu verkaufen, keine bezahlte Freischaltung. Wer Geld für Nusuk-Schlüssel verlangt, betreibt Betrug, und das hat mit dieser Seite nichts zu tun."
+},
+"it": {
+"t": "Informazioni · Codici Nusuk",
+"d": "Che cos’è questa pagina indipendente sui codici Nusuk, chi la gestisce e come ci arrivano i codici.",
+"k": "Informazioni",
+"h1": "Che cos’è questa pagina e chi la gestisce",
+"lede": "Risposte brevi e chiare alle domande che una pagina come questa deve dare su se stessa.",
+"s1h": "Cosa fa questa pagina",
+"s1": "Elenca codici della sfida Nusuk che i partecipanti condividono pubblicamente, così puoi copiarne uno e aprirlo nell’app Nusuk. Inoltre prepara sul tuo dispositivo un messaggio di condivisione per il tuo codice. Gratis, senza registrazione e senza account.",
+"s2h": "Chi la gestisce",
+"s2": "Una persona, Mohamed. Non c’è nessuna azienda né squadra dietro. È lui che tiene la lista e risponde ai messaggi sulla pagina Facebook linkata in fondo.",
+"s3h": "Non è ufficiale",
+"s3": "È una pagina indipendente, fatta da un appassionato. Non è gestita, approvata o collegata all’app Nusuk, al Ministero del Hajj e della Umrah o a un ente pubblico. La sfida, le sue regole e i premi sono di Nusuk.",
+"s4h": "Come arrivano i codici",
+"s4": "I partecipanti pubblicano i loro codici in posti pubblici: commenti sulla pagina Facebook ufficiale, siti di scambio pubblici, gruppi. La lista nasce da ciò che viene condiviso pubblicamente. I codici si esauriscono in fretta, quindi ognuno può smettere di funzionare in qualsiasi momento, e nessuno viene controllato uno per uno.",
+"s5h": "Quanto costa",
+"s5": "Niente. Nessun costo, nessuna chiave in vendita, nessuna attivazione a pagamento. Se qualcuno ti chiede soldi in cambio di chiavi Nusuk, è una truffa e non ha nulla a che vedere con questa pagina."
+},
+"es": {
+"t": "Sobre esta página · Códigos Nusuk",
+"d": "Qué es esta página independiente de códigos Nusuk, quién la lleva y cómo llegan los códigos.",
+"k": "Sobre",
+"h1": "Qué es esta página y quién la lleva",
+"lede": "Respuestas cortas y claras a las preguntas que una página así debe responder sobre sí misma.",
+"s1h": "Qué hace esta página",
+"s1": "Enumera códigos del reto Nusuk que los participantes comparten públicamente, para que copies uno y lo abras en la app Nusuk. También prepara en tu dispositivo un mensaje para compartir tu propio código. Gratis, sin registro y sin cuenta.",
+"s2h": "Quién la lleva",
+"s2": "Una persona, Mohamed. No hay empresa ni equipo detrás. Él mantiene la lista y responde los mensajes en la página de Facebook enlazada abajo.",
+"s3h": "No es oficial",
+"s3": "Es una página independiente, hecha por un seguidor. No la gestiona, no la respalda ni está vinculada con la app Nusuk, el Ministerio de Hach y Umrah ni ningún organismo público. El reto, sus reglas y sus premios son de Nusuk.",
+"s4h": "Cómo llegan los códigos",
+"s4": "Los participantes publican sus códigos en sitios públicos: comentarios en la página oficial de Facebook, webs de intercambio públicas y grupos. La lista se arma con lo que se comparte públicamente. Los códigos se agotan rápido, así que cualquiera puede dejar de funcionar en cualquier momento, y ninguno se revisa uno por uno.",
+"s5h": "Cuánto cuesta",
+"s5": "Nada. Sin cuotas, sin llaves en venta, sin activación de pago. Si alguien te pide dinero por llaves de Nusuk, es una estafa y no tiene nada que ver con esta página."
+},
+"id": {
+"t": "Tentang halaman ini · Kode Nusuk",
+"d": "Apa halaman kode Nusuk independen ini, siapa yang mengelolanya, dan dari mana kodenya datang.",
+"k": "Tentang",
+"h1": "Apa halaman ini, dan siapa yang mengelolanya",
+"lede": "Jawaban singkat dan jelas untuk pertanyaan yang seharusnya dijawab halaman seperti ini tentang dirinya sendiri.",
+"s1h": "Apa yang dilakukan halaman ini",
+"s1": "Halaman ini menampilkan kode tantangan Nusuk yang dibagikan peserta secara publik, supaya Anda bisa menyalin satu dan membukanya di aplikasi Nusuk. Halaman ini juga menyiapkan pesan berbagi untuk kode Anda di perangkat Anda. Gratis, tanpa pendaftaran, tanpa akun.",
+"s2h": "Siapa yang mengelolanya",
+"s2": "Satu orang, Mohamed. Tidak ada perusahaan atau tim di belakangnya. Dia yang menjaga daftar dan menjawab pesan di halaman Facebook yang tertaut di bawah.",
+"s3h": "Bukan halaman resmi",
+"s3": "Ini halaman independen buatan penggemar. Halaman ini tidak dijalankan, tidak didukung, dan tidak terhubung dengan aplikasi Nusuk, Kementerian Haji dan Umrah, atau lembaga pemerintah mana pun. Tantangan, aturannya, dan hadiahnya milik Nusuk.",
+"s4h": "Bagaimana kodenya sampai ke sini",
+"s4": "Peserta memposting kode mereka di tempat publik: komentar di halaman Facebook resmi, situs tukar-menukar publik, dan grup. Daftar ini disusun dari apa yang dibagikan publik. Kode cepat terpakai, jadi kode mana pun bisa berhenti berfungsi kapan saja, dan tidak ada yang diperiksa satu per satu.",
+"s5h": "Berapa biayanya",
+"s5": "Tidak ada. Tanpa biaya, tanpa kunci yang dijual, tanpa aktivasi berbayar. Kalau ada yang meminta uang untuk kunci Nusuk, itu penipuan dan tidak ada hubungannya dengan halaman ini."
+},
+"zh": {
+"t": "关于本页 · 努苏克码",
+"d": "这个独立的努苏克码页面是什么、由谁维护、码从哪里来。",
+"k": "关于",
+"h1": "这个页面是什么，由谁维护",
+"lede": "用简短、直白的话回答这样一个页面应当对自己作出的说明。",
+"s1h": "这个页面做什么",
+"s1": "它列出参与者公开发布的努苏克挑战码，方便你复制一个并在努苏克应用中打开。它还会在你的设备上为你的码生成一条分享消息。免费、无需注册、无需账号。",
+"s2h": "由谁维护",
+"s2": "一个人，Mohamed。背后没有公司，也没有团队。他维护这份列表，并在下方链接的 Facebook 页面上回复消息。",
+"s3h": "不是官方页面",
+"s3": "这是一个由爱好者制作的独立页面，不由努苏克应用、朝觐与副朝部或任何政府机构运营、认可或与之有关联。挑战、其规则和奖品都属于努苏克。",
+"s4h": "码是怎么来的",
+"s4": "参与者把码发在公开的地方：官方 Facebook 页面的评论、公开交换网站和群组。列表由公开分享的内容整理而成。码用得快，所以任何一个都可能随时失效，也没有逐个核验。",
+"s5h": "要花多少钱",
+"s5": "不用钱。没有费用，没有出售的钥匙，没有付费激活。如果有人向你收钱换取努苏克钥匙，那是骗局，与本页无关。"
+},
+"ja": {
+"t": "このページについて · ヌスケのコード",
+"d": "この独立したヌスケのコードページが何か、誰が運営しているか、コードがどこから来るか。",
+"k": "このページについて",
+"h1": "このページは何か、誰が運営しているか",
+"lede": "この種のページが自分について説明すべきことに、短くはっきり答えます。",
+"s1h": "このページがすること",
+"s1": "参加者が公開で共有したヌスケ・チャレンジのコードを一覧にし、1つをコピーしてヌスケアプリで開けるようにします。自分のコードの共有メッセージも、お使いの端末上で作成します。無料で、登録もアカウントも不要です。",
+"s2h": "運営している人",
+"s2": "Mohamed という1人です。会社もチームもありません。本人が一覧を保ち、下にリンクした Facebook ページでメッセージに返信しています。",
+"s3h": "公式ではありません",
+"s3": "これは愛好者が作った独立のページです。ヌスケアプリ、ハッジ・ウムラ省、その他の政府機関が運営・承認しているものではなく、関係もありません。チャレンジとそのルール、賞はヌスケのものです。",
+"s4h": "コードはどこから来るか",
+"s4": "参加者が公開の場所にコードを投稿します。公式 Facebook ページのコメント、公開の交換サイト、グループなどです。一覧は公開で共有されたものから作られます。コードはすぐ使えなくなるため、いつ動かなくなってもおかしくなく、1つずつ確認しているわけでもありません。",
+"s5h": "費用",
+"s5": "かかりません。手数料も、販売されるキーも、有料の有効化もありません。ヌスケのキーと引き換えに現金を求められたら、それは詐欺で、このページとは無関係です。"
+},
+"ko": {
+"t": "이 페이지 소개 · 누숙 코드",
+"d": "이 독립적인 누숙 코드 페이지가 무엇인지, 누가 운영하는지, 코드가 어디서 오는지.",
+"k": "소개",
+"h1": "이 페이지는 무엇이고, 누가 운영하나요",
+"lede": "이런 페이지가 스스로에게 답해야 할 질문에 짧고 분명하게 답합니다.",
+"s1h": "이 페이지가 하는 일",
+"s1": "참가자들이 공개로 공유한 누숙 챌린지 코드를 모아 보여 주어, 하나를 복사해 누숙 앱에서 열 수 있게 합니다. 내 코드의 공유 메시지도 내 기기에서 만들어 줍니다. 무료이고 가입도 계정도 필요 없습니다.",
+"s2h": "운영하는 사람",
+"s2": "Mohamed 한 사람입니다. 뒤에 회사도 팀도 없습니다. 그가 목록을 관리하고, 아래에 링크된 Facebook 페이지에서 메시지에 답합니다.",
+"s3h": "공식 페이지가 아닙니다",
+"s3": "취미로 만든 독립 페이지입니다. 누숙 앱, 하지·움라부, 어떤 정부 기관도 운영하거나 보증하지 않으며 관련도 없습니다. 챌린지와 그 규칙, 상품은 누숙의 것입니다.",
+"s4h": "코드는 어떻게 오나요",
+"s4": "참가자들이 공개된 곳에 코드를 올립니다. 공식 Facebook 페이지 댓글, 공개 교환 사이트, 그룹 같은 곳입니다. 목록은 공개로 공유된 것들로 만듭니다. 코드는 빨리 소진되므로 언제든 작동이 멈출 수 있고, 하나하나 확인하지는 않습니다.",
+"s5h": "비용",
+"s5": "없습니다. 수수료도, 파는 키도, 유료 활성화도 없습니다. 누숙 키를 대가로 돈을 요구한다면 사기이며 이 페이지와 무관합니다."
+}
+};
+  var UI = {"ar": {"home": "الأكواد", "about": "عن الصفحة", "contact": "تواصل", "privacy": "الخصوصية", "terms": "الشروط", "skip": "تخطَّ إلى المحتوى", "back": "ارجع لقائمة الأكواد", "updated": "آخر تحديث: 14 ديسمبر 2026", "foot1": "صفحة مستقلة لتبادل أكواد تحدي نسك، مش تابعة لتطبيق نسك ولا لوزارة الحج والعمرة السعودية.", "soc.label": "روابط التواصل الاجتماعي", "soc.note": "لينكات بنوجّه ليها من هنا. الصفحة دي مستقلة ومش بتديرها نسك.", "brand": "أكواد نسك"}, "en": {"home": "Codes", "about": "About", "contact": "Contact", "privacy": "Privacy", "terms": "Terms", "skip": "Skip to content", "back": "Back to the code list", "updated": "Last updated: 14 December 2026", "foot1": "An independent page for sharing Nusuk challenge codes. Not affiliated with the Nusuk app or the Saudi Ministry of Hajj and Umrah.", "soc.label": "Social media links", "soc.note": "Links we point to from here. This page is independent and is not run by Nusuk.", "brand": "Nusuk Codes"}, "fr": {"home": "Codes", "about": "À propos", "contact": "Contact", "privacy": "Confidentialité", "terms": "Conditions", "skip": "Aller au contenu", "back": "Retour à la liste des codes", "updated": "Dernière mise à jour : 14 décembre 2026", "foot1": "Page indépendante pour partager des codes du défi Nusuk. Sans lien avec l’application Nusuk ni le ministère saoudien du Hajj et de la Omra.", "soc.label": "Liens sur les réseaux sociaux", "soc.note": "Des liens vers lesquels nous renvoyons. Cette page est indépendante et n’est pas gérée par Nusuk.", "brand": "Nusuk Codes"}, "de": {"home": "Codes", "about": "Über", "contact": "Kontakt", "privacy": "Datenschutz", "terms": "Bedingungen", "skip": "Zum Inhalt springen", "back": "Zurück zur Code-Liste", "updated": "Zuletzt aktualisiert: 14. Dezember 2026", "foot1": "Unabhängige Seite zum Teilen von Codes der Nusuk-Challenge. Nicht mit der Nusuk-App oder dem saudi-arabischen Ministerium für Hadsch und Umra verbunden.", "soc.label": "Social-Media-Links", "soc.note": "Links, auf die wir hier verweisen. Diese Seite ist unabhängig und wird nicht von Nusuk betrieben.", "brand": "Nusuk Codes"}, "it": {"home": "Codici", "about": "Informazioni", "contact": "Contatti", "privacy": "Privacy", "terms": "Termini", "skip": "Vai al contenuto", "back": "Torna all’elenco dei codici", "updated": "Ultimo aggiornamento: 14 dicembre 2026", "foot1": "Pagina indipendente per condividere codici della sfida Nusuk. Non collegata all’app Nusuk né al Ministero saudita del Hajj e della Umrah.", "soc.label": "Link ai social media", "soc.note": "Link a cui rimandiamo da qui. Questa pagina è indipendente e non è gestita da Nusuk.", "brand": "Nusuk Codes"}, "es": {"home": "Códigos", "about": "Sobre", "contact": "Contacto", "privacy": "Privacidad", "terms": "Términos", "skip": "Ir al contenido", "back": "Volver a la lista de códigos", "updated": "Última actualización: 14 de diciembre de 2026", "foot1": "Página independiente para compartir códigos del reto Nusuk. Sin vínculo con la app Nusuk ni con el Ministerio saudí de Hach y Umrah.", "soc.label": "Enlaces a redes sociales", "soc.note": "Enlaces a los que apuntamos desde aquí. Esta página es independiente y no la gestiona Nusuk.", "brand": "Nusuk Codes"}, "id": {"home": "Kode", "about": "Tentang", "contact": "Kontak", "privacy": "Privasi", "terms": "Ketentuan", "skip": "Lewati ke konten", "back": "Kembali ke daftar kode", "updated": "Terakhir diperbarui: 14 Desember 2026", "foot1": "Halaman independen untuk berbagi kode tantangan Nusuk. Tidak berafiliasi dengan aplikasi Nusuk atau Kementerian Haji dan Umrah Saudi.", "soc.label": "Tautan media sosial", "soc.note": "Tautan yang kami arahkan dari sini. Halaman ini independen dan tidak dikelola Nusuk.", "brand": "Nusuk Codes"}, "zh": {"home": "码列表", "about": "关于", "contact": "联系", "privacy": "隐私", "terms": "条款", "skip": "跳到正文", "back": "返回码列表", "updated": "最后更新：2026年12月14日", "foot1": "独立页面，用于分享努苏克挑战码。与努苏克应用及沙特朝觐与副朝部无关。", "soc.label": "社交媒体链接", "soc.note": "这里指向它们的链接。本页是独立页面，不由努苏克运营。", "brand": "Nusuk Codes"}, "ja": {"home": "コード", "about": "このページについて", "contact": "お問い合わせ", "privacy": "プライバシー", "terms": "利用条件", "skip": "本文へスキップ", "back": "コード一覧に戻る", "updated": "最終更新：2026年12月14日", "foot1": "ヌスケ・チャレンジのコードを共有する独立ページです。ヌスケアプリおよびサウジアラビアのハッジ・ウムラ省とは関係ありません。", "soc.label": "ソーシャルメディアリンク", "soc.note": "ここから案内しているリンクです。このページは独立しており、ヌスケが運営しているものではありません。", "brand": "Nusuk Codes"}, "ko": {"home": "코드", "about": "소개", "contact": "문의", "privacy": "개인정보", "terms": "약관", "skip": "본문으로 건너뛰기", "back": "코드 목록으로 돌아가기", "updated": "마지막 업데이트: 2026년 12월 14일", "foot1": "누숙 챌린지 코드를 공유하는 독립 페이지입니다. 누숙 앱 및 사우디 하지·움라부와 관련이 없습니다.", "soc.label": "소셜 미디어 링크", "soc.note": "여기서 안내하는 링크입니다. 이 페이지는 독립적이며 누숙이 운영하지 않습니다.", "brand": "Nusuk Codes"}};
+  var DEF = "ar";
+  var LSTORE = "nusuk_lang_v1", THSTORE = "nusuk_theme_v1";
+  var $ = function(s,n){ return (n||document).querySelector(s); };
+  var $$ = function(s,n){ return Array.prototype.slice.call((n||document).querySelectorAll(s)); };
+
+  var nodes = $$("[data-i18n]").map(function(n){ return {n:n, k:n.getAttribute("data-i18n"), v:n.innerHTML}; });
+  var title0 = document.title, desc0 = ($('meta[name="description"]')||{}).content || "";
+
+  function dictFor(lang){
+    var d = {}, src = TR[lang] || null;
+    var ui = UI[lang] || UI.en;
+    Object.keys(ui).forEach(function(k){ d[k] = ui[k]; });
+    if (src) Object.keys(src).forEach(function(k){ d[k] = src[k]; });
+    if (!d.brand) d.brand = "Nusuk Codes";
+    return d;
+  }
+
+  function applyLang(lang){
+    if (LANGS.indexOf(lang) < 0) lang = DEF;
+    var d = dictFor(lang);
+    var dir = RTL.indexOf(lang) >= 0 ? "rtl" : "ltr";
+    document.documentElement.setAttribute("lang", lang);
+    document.documentElement.setAttribute("dir", dir);
+    R.setAttribute("lang", lang); R.setAttribute("dir", dir);
+    nodes.forEach(function(it){
+      var v = d[it.k];
+      it.n.innerHTML = (v === undefined) ? it.v : v;
+    });
+    document.title = d.t || title0;
+    var md = $('meta[name="description"]'); if (md) md.setAttribute("content", d.d || desc0);
+    $("#langCode").textContent = lang.toUpperCase();
+    $$("#langList button").forEach(function(b){
+      b.setAttribute("aria-selected", b.getAttribute("data-lang") === lang ? "true" : "false");
+    });
+    try { localStorage.setItem(LSTORE, lang); } catch(e){}
+    document.dispatchEvent(new CustomEvent("nsk:lang", {detail:{lang:lang}}));
+    setHdrH();
+  }
+
+  /* قائمة اللغات */
+  var list = $("#langList"), btn = $("#langBtn");
+  LANGS.forEach(function(code){
+    var li = document.createElement("li");
+    var b = document.createElement("button");
+    b.type = "button"; b.setAttribute("role","option"); b.setAttribute("data-lang", code);
+    b.innerHTML = '<span class="nsk-flag" aria-hidden="true"></span><span>' + NATIVE[code] + '</span>';
+    b.addEventListener("click", function(){ applyLang(code); closeLang(); });
+    li.appendChild(b); list.appendChild(li);
+  });
+  function openLang(){ list.classList.add("on"); btn.setAttribute("aria-expanded","true"); }
+  function closeLang(){ list.classList.remove("on"); btn.setAttribute("aria-expanded","false"); }
+  btn.addEventListener("click", function(){ list.classList.contains("on") ? closeLang() : openLang(); });
+  document.addEventListener("click", function(e){ if (!e.target.closest("#langWrap")) closeLang(); });
+  document.addEventListener("keydown", function(e){ if (e.key === "Escape") closeLang(); });
+
+  /* الثيم */
+  function storedTheme(){ try { return localStorage.getItem(THSTORE); } catch(e){ return null; } }
+  function applyTheme(t){
+    var dark = t === "dark";
+    R.setAttribute("data-theme", dark ? "dark" : "light");
+    $("#themeBtn").setAttribute("aria-pressed", dark ? "true" : "false");
+    var m = document.querySelector('meta[name="theme-color"]');
+    if (m) m.setAttribute("content", dark ? "#0a1411" : "#0c4a3a");
+  }
+  $("#themeBtn").addEventListener("click", function(){
+    var next = R.getAttribute("data-theme") === "dark" ? "light" : "dark";
+    try { localStorage.setItem(THSTORE, next); } catch(e){}
+    applyTheme(next);
+  });
+  var sysDark = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
+  applyTheme(storedTheme() || (sysDark ? "dark" : "light"));
+
+  /* ارتفاع الهيدر لمسافة التمرير */
+  var hdr = $(".nsk-hdr");
+  function setHdrH(){
+    if (!hdr) return;
+    document.documentElement.style.setProperty("--hdr-h", hdr.offsetHeight + "px");
+    R.style.setProperty("--hdr-h", hdr.offsetHeight + "px");
+  }
+  setHdrH();
+  window.addEventListener("resize", setHdrH);
+  window.addEventListener("load", setHdrH);
+
+  var start = null;
+  try { start = localStorage.getItem(LSTORE); } catch(e){}
+  applyLang(start || DEF);   /* زي الصفحة الرئيسية: العربي هو الافتراضي */
+})();
+</script>
+</body>
+</html>
