@@ -131,6 +131,12 @@ jobs:
             --exclude='empire-app/data/**' \
             --include='empire-app/construction/' \
             --include='empire-app/construction/**/' \
+            --include='empire-app/construction/*.html' \
+            --include='empire-app/construction/*.css' \
+            --include='empire-app/construction/*.png' \
+            --include='empire-app/construction/*.json' \
+            --exclude='empire-app/construction/artefacts/*.png' \
+            --exclude='empire-app/construction/artefacts/*.json' \
             --include='empire-app/construction/**/*.html' \
             --include='empire-app/construction/**/*.css' \
             --include='empire-app/construction/**/*.js' \
