@@ -1,1 +1,2584 @@
-{"url":"https://balkona-khadra.blogspot.com","platform":"blogger","checked_at":"2026-12-15T12:31:11+0000","checker_version":"1.10.10","pages_checked":10,"pages_discovered":11,"crawl":{"found":9,"cut":false,"seconds":13.8,"budget_s":90,"depth":3},"google":{"pass":42,"fail":9,"not_measured":4,"na":1,"pct":82.4,"band":{"min":80,"key":"technically_ready","label":"جاهز تقنيًا"},"blockers":[]},"overqualified":{"pages":10,"scope":"مقالات بس (type=article)","pages_all12":0,"pct":0.0,"pages_all12_confirmed":0,"pages_all12_any_operator":0,"pct_any_operator":0.0,"note":"all12 = صفر بنود فاشلة بين البنود المقيسة؛ confirmed = ومفيش بند غير مقيس كمان."},"gate":{"merged_number":"مفيش رقم مدمج بالقصد: النتيجة مفصولة بالنوع في by_type","articles":{"pages":10,"eligible":0,"pct":0.0},"index_pages":{"pages":0,"eligible":0,"pct":null},"service_pages":0,"by_type":{"article":{"pages":10,"pass":0,"fail":10,"not_measured":0,"unclassified":0,"type_conflicts":0,"note":"pass + fail + not_measured = الصفحات المقيسة؛ not_measured مش pass: الرقم ناقص لحد المراجعة."}},"blocked_pages":0,"not_yet_article":{"count":10,"why":[{"url":"https://balkona-khadra.blogspot.com/2026/12/balcony-pepper.html","reasons":["oq.1"]},{"url":"https://balkona-khadra.blogspot.com/2026/12/blog-post.html","reasons":["oq.1"]},{"url":"https://balkona-khadra.blogspot.com/2026/12/balcony-soil.html","reasons":["oq.1"]},{"url":"https://balkona-khadra.blogspot.com/2026/12/watering-balcony_01690489602.html","reasons":["oq.1"]},{"url":"https://balkona-khadra.blogspot.com/2026/12/balcony-fertilizer.html","reasons":["oq.1"]},{"url":"https://balkona-khadra.blogspot.com/2026/12/balcony-pests.html","reasons":["oq.1"]},{"url":"https://balkona-khadra.blogspot.com/2026/12/balcony-herbs.html","reasons":["oq.1"]},{"url":"https://balkona-khadra.blogspot.com/2026/12/tomato-seedling.html","reasons":["oq.1"]},{"url":"https://balkona-khadra.blogspot.com/2026/12/balcony-lettuce.html","reasons":["oq.1","oq.7"]},{"url":"https://balkona-khadra.blogspot.com/2026/12/balcony-strawberry.html","reasons":["oq.1","oq.7"]}]},"criteria":["oq.1","oq.2","oq.3","oq.4","oq.5b","oq.6","oq.7","oq.8","oq.9","oq.10","oq.11","oq.12"],"site_blocker_fails":[],"warnings_note":"أي بند غير مقيس بيظهر كتحذير ومش بيأهل الصفحة تلقائيًا — الأهلية بتتحسب على المقيس بس، والباقي بيظهر في الشاشة."},"items":[{"id":"1.1","stage":1,"title":"الموقع يعمل دون أخطاء","status":"pass","evidence":"الرئيسية 200 · الصفحات [200, 200, 200, 200, 200, 200, 200, 200, 200, 200]","blocker":true,"fix":"Blogger: الإعدادات ← الأساسي، وتأكد إن المدونة مش محذوفة ولا معلّقة، وافتح كل صفحة من قائمة الصفحات."},{"id":"1.2","stage":1,"title":"HTTPS وشهادة SSL سليمة","status":"pass","evidence":"https status=200 error=none","blocker":true,"fix":"Blogger: الإعدادات ← HTTPS ← متاح: مفعّل."},{"id":"1.3","stage":1,"title":"إصدار أساسي موحد للدومين","status":"pass","evidence":"www.balkona-khadra.blogspot.com status=0 final=https://www.balkona-khadra.blogspot.com/","blocker":false,"fix":"Blogger: عنوان المدونة في الإعدادات هو المصدر الوحيد؛ شيل أي دومين مخصص مكرر."},{"id":"1.4","stage":1,"title":"روابط HTTP تحول إلى HTTPS","status":"pass","evidence":"http -> 200 https://balkona-khadra.blogspot.com/","blocker":true,"fix":"Blogger: الإعدادات ← HTTPS ← إعادة التوجيه: مفعّل."},{"id":"1.5","stage":1,"title":"لا توجد حلقات تحويل","status":"pass","evidence":"سلسلة التحويل: [0]","blocker":false,"fix":"Blogger: شيل الدومين المخصص المكرر أو إعداد HTTPS المتعارض."},{"id":"1.6","stage":1,"title":"السيرفر مستقر بلا أخطاء 5xx","status":"pass","evidence":"5xx=0 من 11 طلب","blocker":false,"fix":"Blogger: أخطاء 5xx من المنصة نفسها؛ أعد الفحص بعد ساعة وسجّل النتيجة."},{"id":"1.7","stage":1,"title":"الصفحات المهمة تعيد 200","status":"pass","evidence":"الرئيسية 200 · الصفحات [200, 200, 200, 200, 200, 200, 200, 200, 200, 200] · sitemap ok","blocker":true,"fix":"Blogger: تأكد إن كل مقال منشور (مش مسودة) وإن sitemap.xml بيرجع 200."},{"id":"1.8","stage":1,"title":"لا صفحات أساسية تتطلب تسجيل دخول","status":"pass","evidence":"401/403=[]","blocker":true,"fix":"Blogger: الإعدادات ← الخصوصية ← «مرئي لمحركات البحث»: مفعّل، والمدونة مش خاصة."},{"id":"2.1","stage":2,"title":"robots.txt موجود أو إعداداته صحيحة","status":"pass","evidence":"robots.txt 200 · 169 بايت","blocker":false,"fix":"Blogger: robots.txt بيتولد تلقائيًا؛ إعدادات ← برامج الزحف: متحطش robots مخصص بيمنع."},{"id":"2.2","stage":2,"title":"Robots.txt لا يمنع الصفحات المهمة","status":"pass","evidence":"Disallow=['Disallow: /search', 'Disallow: /share-widget']","blocker":true,"fix":"Blogger: إعدادات ← برامج الزحف والفهرسة ← robots.txt مخصص: شيل أي Disallow: /."},{"id":"2.3","stage":2,"title":"لا يوجد Meta Noindex غير مقصود","status":"pass","evidence":"noindex على 0 صفحة مش مؤهلة من الأصل (مسموح) — مفيش صفحة مؤهلة عليها noindex","blocker":true,"fix":"Blogger: إعدادات ← برامج الزحف ← رؤوس robots مخصصة: شيل noindex، وتأكد إن المدونة مش خاصة."},{"id":"2.4","stage":2,"title":"لا يوجد X-Robots-Tag مانع","status":"pass","evidence":"X-Robots-Tag noindex=0","blocker":true,"fix":"Blogger: مش بيتحكم فيه من المدونة؛ لو ظهر فاتصل بالدعم أو غيّر الدومين المخصص."},{"id":"2.5","stage":2,"title":"Googlebot يصل إلى المحتوى الأساسي","status":"pass","evidence":"Googlebot status=200 bytes=121524 من 121524","blocker":true,"fix":"Blogger: شيل أي حجب جغرافي أو تحقق قبل المحتوى، وتأكد إن التعليقات مش بتخفي النص."},{"id":"2.6","stage":2,"title":"المحتوى الأساسي يظهر لمحرك البحث","status":"pass","evidence":"كلمات HTML الخام=12672 (لو الصفحة SPA يبقى محتاج تنفيذ JS)","blocker":true,"fix":"Blogger: المحتوى في HTML أصلًا؛ لو الصفحة بتعتمد على جافاسكربت خارجي انقل النص للقالب."},{"id":"2.7","stage":2,"title":"لا توجد أخطاء Canonical","status":"pass","evidence":"ناقص=لا · هوست مختلف=لا","blocker":true,"fix":"Blogger: canonical بيتولد تلقائي؛ متحطش canonical يدوي على دومين تاني في القالب."},{"id":"2.8","stage":2,"title":"كل صفحة أساسية تستخدم Canonical صحيح","status":"pass","evidence":"canonical مختلف: لا شيء","blocker":true,"fix":"Blogger: لو canonical بيشاور على نسخة www والرابط بدونها، ظبط إعداد الدومين."},{"id":"2.9","stage":2,"title":"لا صفحات مهمة محجوبة بإعدادات المنصة","status":"pass","evidence":"تركيب 2.3+2.4+robots+sitemap","blocker":true,"fix":"Blogger: راجع الخصوصية وبرامج الزحف مع بعض؛ أي تعارض بينهم بيسد الفهرسة."},{"id":"3.1","stage":3,"title":"يوجد Sitemap صحيح","status":"pass","evidence":"ملفات [200] · روابط 10","blocker":false,"fix":"Blogger: sitemap.xml بيتولد تلقائي؛ اتأكد إنه بيرجع 200 وفيه المقالات."},{"id":"3.2","stage":3,"title":"Sitemap يحتوي على الصفحات الأساسية فقط","status":"pass","evidence":"روابط غير محتوى=لا · مكرر=0","blocker":false,"fix":"Blogger: استخدم /sitemap.xml الأساسي، وشيل خرائط الصفحات اليدوية الزايدة."},{"id":"3.3","stage":3,"title":"الصفحات المهمة مرتبطة بروابط داخلية","status":"pass","evidence":"روابط داخلية لكل صفحة=[7, 7, 7, 7, 7, 7, 7, 7, 7, 7]","blocker":false,"fix":"Blogger: ضيف في كل مقال 3-5 روابط لمقالات تانية في نفس المدونة + رابط الرئيسية."},{"id":"3.4","stage":3,"title":"لا توجد صفحات يتيمة مهمة","status":"pass","evidence":"8/10 من أحدث روابط الخريطة ليها رابط داخلي","blocker":false,"fix":"Blogger: الصفحات الثابتة بتحتاج لينك في القائمة أو الفوتر."},{"id":"3.5","stage":3,"title":"لا توجد روابط داخلية مكسورة","status":"pass","evidence":"فحص 9 داخلي + 24 خارجي · ميت=صفر · غير متحقق(حجب/رفض بوت)=10 · نطاقات بترفض البوتات=لا","blocker":false,"fix":"Blogger: شيل الروابط المكسورة أو صحّح مسارها."},{"id":"3.6","stage":3,"title":"لا توجد سلاسل تحويلات طويلة","status":"pass","evidence":"عدد القفزات=0","blocker":false,"fix":"Blogger: اختار إعداد دومين واحد وHTTPS واحد بس."},{"id":"3.7","stage":3,"title":"روابط URL واضحة وثابتة","status":"pass","evidence":"روابط مولّدة/باراميتر=لا","blocker":false,"fix":"Blogger: إعدادات المقال ← رابط مخصص: كلمة مفتاحية بدل الرقم."},{"id":"3.8","stage":3,"title":"صفحات الفلاتر والبحث لا تنشئ تكرارًا","status":"pass","evidence":"/search محجوب=True","blocker":false,"fix":"Blogger: robots الافتراضي بيحجب /search؛ متشيلهوش."},{"id":"3.9","stage":3,"title":"التصنيفات والأقسام منظمة","status":"fail","evidence":"مفيش تصنيفات مربوطة من المقالات","blocker":false,"fix":"Blogger: استخدم Labels وحط ليها روابط ظاهرة."},{"id":"3.10","stage":3,"title":"توجد صفحة 404 مناسبة","status":"pass","evidence":"404 status=404 · صفحة بهوية الموقع=True","blocker":false,"fix":"Blogger: الإعدادات ← الأخطاء والتحويلات ← صفحة 404 مخصصة."},{"id":"4.1","stage":4,"title":"كل صفحة لها Title فريد","status":"pass","evidence":"11 عنوان مميز من 11","blocker":false,"fix":"Blogger: عدّل عنوان كل مقال؛ متسيبش عنوان القالب الافتراضي."},{"id":"4.2","stage":4,"title":"كل صفحة مهمة لها Meta Description مناسب","status":"fail","evidence":"وصف ناقص/قصير على: ['https://balkona-khadra.blogspot.com/']","blocker":false,"fix":"Blogger: الإعدادات ← ميتا الوسوم ← تفعيل وصف البحث، ووصف لكل مقال."},{"id":"4.3","stage":4,"title":"يوجد H1 واضح","status":"pass","evidence":"صفحات مش فيها H1 واحد: لا شيء","blocker":false,"fix":"Blogger: عنوان المقال H1، ومتشيلهوش من القالب."},{"id":"4.4","stage":4,"title":"العناوين H2 وH3 منظمة","status":"pass","evidence":"H2/H3 لكل صفحة=[(28, 9), (15, 9), (20, 10), (21, 10), (24, 10), (23, 9), (22, 10), (24, 10), (29, 10), (25, 10)]","blocker":false,"fix":"Blogger: استخدم H2 للأقسام وH3 للتفريعات."},{"id":"4.5","stage":4,"title":"المحتوى أصلي ويقدم قيمة","status":"pass","evidence":"كلمات=[1290, 1417, 1307, 1341, 1387, 1387, 1374, 1346, 1318, 1368] · نصوص مكررة=0","blocker":false,"fix":"Blogger: أعد كتابة أو استكمل المقال؛ مفيش لصق من مصدر."},{"id":"4.6","stage":4,"title":"المحتوى يجيب عن نية البحث","status":"not measured","evidence":"نية البحث تحتاج مراجعة تحريرية؛ القياس الآلي مش دليل","blocker":false,"fix":"Blogger: راجع المقال بعين السائل: إجابة مباشرة في أول فقرة."},{"id":"4.7","stage":4,"title":"لا توجد صفحات فارغة","status":"pass","evidence":"صفحات تحت 300 كلمة=لا شيء","blocker":false,"fix":"Blogger: احذف الصفحات الفارغة أو ادمجها."},{"id":"4.8","stage":4,"title":"لا توجد مقالات منسوخة","status":"pass","evidence":"نصوص متطابقة بين الصفحات=0","blocker":false,"fix":"Blogger: اكتب محتوى مختلف لكل مقال، حتى لو نفس الموضوع."},{"id":"4.9","stage":4,"title":"الصور محسنة ولها Alt وصفي","status":"fail","evidence":"صور بـalt وصفي=20/47","blocker":false,"fix":"Blogger: في محرر المقال، اضغط الصورة ← خصائص ← نص بديل وصفي."},{"id":"4.10","stage":4,"title":"توجد روابط داخلية ذات صلة","status":"pass","evidence":"روابط داخلية لكل مقال=[7, 7, 7, 7, 7, 7, 7, 7, 7, 7]","blocker":false,"fix":"Blogger: ضيف 3 روابط لمقالات مرتبطة في نفس الموضوع."},{"id":"4.11","stage":4,"title":"معلومات الكاتب أو الجهة الناشرة","status":"pass","evidence":"اسم كاتب/جهة ناشرة في schema أو رابط عن الموقع","blocker":false,"fix":"Blogger: أضف صفحة «من نحن» واربطها، واسم الكاتب في المقال."},{"id":"4.12","stage":4,"title":"مصادر موثوقة للموضوعات","status":"pass","evidence":"روابط خارجية لكل مقال=[10, 10, 10, 10, 10, 10, 10, 10, 10, 10]","blocker":false,"fix":"Blogger: ضيف مصدر واحد على الأقل لكل مقال، ورابط لصفحة المصدر."},{"id":"5.1","stage":5,"title":"الموقع متوافق مع الهواتف","status":"pass","evidence":"viewport='width=device-width, initial-scale=1'","blocker":false,"fix":"Blogger: القالب لازم يكون فيه وسم viewport؛ اختار قالب متجاوب."},{"id":"5.2","stage":5,"title":"المحتوى الأساسي متاح على نسخة الهاتف","status":"pass","evidence":"موبايل status=200 كلمات=18114 مقابل 173","blocker":false,"fix":"Blogger: شيل أي بلوك «مش متاح على الموبايل» أو عناصر مخفية بالكامل."},{"id":"5.3","stage":5,"title":"الصفحات سهلة الاستخدام والتنقل","status":"pass","evidence":"روابط تنقل=6 · روابط داخلية=5","blocker":false,"fix":"Blogger: فعّل قائمة تنقل أو صفحات في الهيدر."},{"id":"5.4","stage":5,"title":"الصور مضغوطة","status":"fail","evidence":"أحجام=[314, 61, 132, 148, 150] كيلوبايت · أكبر من 250=1","blocker":false,"fix":"Blogger: اضغط الصورة قبل الرفع (WebP أو JPEG بجودة 80)."},{"id":"5.5","stage":5,"title":"لا توجد ملفات تعطل تحميل المحتوى","status":"pass","evidence":"سكربتات رأس=1 · ستايلات=3","blocker":false,"fix":"Blogger: شيل الأدوات الزايدة من القالب، وخلي السكربتات defer."},{"id":"5.6","stage":5,"title":"LCP لا يتجاوز 2.5 ثانية","status":"not measured","evidence":"PageSpeed Insights مش متاح في التشغيل ده — القياس محتاج مصدر بيانات حقيقي","blocker":false,"fix":"Blogger: اضغط صورة الغلاف وامنع تحميل الخطوط الزايدة."},{"id":"5.7","stage":5,"title":"INP لا يتجاوز 200 مللي ثانية","status":"not measured","evidence":"PageSpeed Insights مش متاح في التشغيل ده — القياس محتاج مصدر بيانات حقيقي","blocker":false,"fix":"Blogger: قلل سكربتات الإعلانات في أول التحميل."},{"id":"5.8","stage":5,"title":"CLS لا يتجاوز 0.1","status":"not measured","evidence":"PageSpeed Insights مش متاح في التشغيل ده — القياس محتاج مصدر بيانات حقيقي","blocker":false,"fix":"Blogger: حدد أبعاد الصور والمساحات الثابتة للإعلانات."},{"id":"5.9","stage":5,"title":"لا توجد إعلانات أو نوافذ تحجب المحتوى","status":"fail","evidence":"سكربتات إعلانات متداخلة=['monetag', 'interstitial']","blocker":false,"fix":"Blogger: شيل صيغ الإعلانات التداخلية (vignette / anchor / popunder) من AdSense."},{"id":"6.1","stage":6,"title":"صفحة من نحن موجودة عند الحاجة","status":"fail","evidence":"صفحة عن الموقع: مش موجودة (لا بالرابط ولا بالعنوان)","blocker":false,"fix":"Blogger: أنشئ صفحة /p/about.html واربطها في القائمة."},{"id":"6.2","stage":6,"title":"صفحة اتصل بنا أو وسيلة تواصل","status":"fail","evidence":"صفحة تواصل: مش موجودة (لا بالرابط ولا بالعنوان)","blocker":false,"fix":"Blogger: أنشئ صفحة /p/contact.html."},{"id":"6.3","stage":6,"title":"سياسة الخصوصية موجودة عند الحاجة","status":"fail","evidence":"صفحة خصوصية: مش موجودة (لا بالرابط ولا بالعنوان)","blocker":false,"fix":"Blogger: أنشئ صفحة /p/privacy.html واربطها في الفوتر."},{"id":"6.4","stage":6,"title":"الشروط وإخلاء المسؤولية","status":"fail","evidence":"صفحة شروط: مش موجودة (لا بالرابط ولا بالعنوان)","blocker":false,"fix":"Blogger: أنشئ صفحة /p/terms.html."},{"id":"6.5","stage":6,"title":"بيانات المؤسسة أو الكاتب واضحة","status":"pass","evidence":"بيانات كاتب/ناشر","blocker":false,"fix":"Blogger: اسم الكاتب في المقال وصفحة من نحن."},{"id":"6.6","stage":6,"title":"Schema مناسبة لنوع الصفحة","status":"pass","evidence":"أنواع schema=['BlogPosting', 'BreadcrumbList', 'ListItem', 'Organization', 'WebSite']","blocker":false,"fix":"Blogger: ضيف JSON-LD نوعه BlogPosting في القالب."},{"id":"6.7","stage":6,"title":"لا توجد بيانات منظمة مضللة","status":"pass","evidence":"تقييمات في schema=لا","blocker":false,"fix":"Blogger: شيل أي AggregateRating مزود من قالب أو إضافة."},{"id":"6.8","stage":6,"title":"المعلومات التجارية متسقة","status":"na","evidence":"محتوى تجاري=مفيش","blocker":false,"fix":"Blogger: راجع أي سعر مكتوب في مقال وطابقه بمصدره."}],"pages":[{"url":"https://balkona-khadra.blogspot.com/2026/12/balcony-pepper.html","type":"article","type_label":"مقال","sitemap":"include_if_pass","status":200,"type_why":"قاعدة URL لبلوجر: ^/\\d{4}/\\d{2}/[^/]+\\.html$","eligible":false,"declared_type":null,"unclassified":false,"type_source":"url_rule","type_conflict":null,"passed_oq":11,"passed_oq_any":12,"body_words":997,"excluded_words":{"lists":152,"tables":0,"captions":11,"headings":44,"cta":0,"sources":46,"other":217,"total":470},"words":1290,"words_independent":1340,"count_mismatch":true,"title":"زراعة الفلفل في البلكونة: من الشتلة للحصاد | عالم واحد","reasons":[{"id":"oq.1","title":"1200 كلمة على الأقل","status":"fail","evidence":"كلمات المتن التحريري=997 (الحد 1200) · مستثنى: قوايم 152، كابشن 11، عناوين 44، بعد عنوان المصادر 46، أخرى 217 (إجمالي 470)"}],"warnings":[],"oq":{"oq.1":{"pass":false,"measured":true,"status":"fail","evidence":"كلمات المتن التحريري=997 (الحد 1200) · مستثنى: قوايم 152، كابشن 11، عناوين 44، بعد عنوان المصادر 46، أخرى 217 (إجمالي 470)"},"oq.2":{"pass":true,"measured":true,"status":"pass","evidence":"مؤسسات=6 ['britannica.com', 'missouribotanicalgarden.org', 'psu.edu', 'rhs.org.uk', 'ucanr.edu', 'wikimedia.org']"},"oq.3":{"pass":true,"measured":true,"status":"pass","evidence":"غير ويكيميديا=5 ['britannica.com', 'missouribotanicalgarden.org', 'psu.edu', 'rhs.org.uk', 'ucanr.edu']"},"oq.4":{"pass":true,"measured":true,"status":"pass","evidence":"روابط داخلية=7 · رابط الرئيسية=True"},"oq.5":{"pass":true,"measured":true,"status":"pass","evidence":"جملة × أو ÷ بناتج=True"},"oq.5b":{"pass":true,"measured":true,"status":"pass","evidence":"جملة بأي عملية بناتج=True"},"oq.6":{"pass":true,"measured":true,"status":"pass","evidence":"روابط ميتة (داخلي+خارجي)=لا"},"oq.7":{"pass":true,"measured":true,"status":"pass","evidence":"روابط داخلة=5"},"oq.8":{"pass":true,"evidence":"نفس العنوان على 1 موقع من 29 موقع متقاس"},"oq.9":{"pass":true,"measured":true,"status":"pass","evidence":"canonical=https://balkona-khadra.blogspot.com/2026/12/balcony-pepper.html"},"oq.10":{"pass":true,"measured":true,"status":"pass","evidence":"lang=ar dir=rtl"},"oq.11":{"pass":true,"measured":true,"status":"pass","evidence":"مصادر مميزة=10 · نطاقات فوق السقف 3=صفر"},"oq.12":{"pass":true,"measured":true,"status":"pass","evidence":"شكل واحد بـalt وصفي=True · صور=4 (المعلومة والترخيص مراجعة بشرية)"}},"calc_review":[{"sentence":"ل بيتزرع على مسافة 45 سم بين النباتات، فبالكنة عرضها 30 سم وطولها 2 متر بتاخد 4 نباتات (2 ÷ 0.45 ≈ 4.4)","numbers":["45","30","2","4","2","0.45","4.4"],"units":["سم","متر"],"sign":"≈","ops":["÷"]},{"sentence":"card-tag[data-label]');for(var i=0;i<tags","numbers":["0"],"units":[],"sign":"=","ops":[]},{"sentence":"forEach(function(lab){var u='/feeds/posts/summary/-/'+encodeURIComponent(lab)+'?alt=json&max-results=6';fetch(u)","numbers":["6"],"units":[],"sign":"=","ops":["+"]}],"checks":{"oq.1":false,"oq.2":true,"oq.3":true,"oq.4":true,"oq.5":true,"oq.5b":true,"oq.6":true,"oq.7":true,"oq.8":true,"oq.9":true,"oq.10":true,"oq.11":true,"oq.12":true},"core":["oq.1","oq.2","oq.3","oq.4","oq.5","oq.6","oq.7","oq.8","oq.9","oq.10","oq.11","oq.12"]},{"url":"https://balkona-khadra.blogspot.com/2026/12/blog-post.html","type":"article","type_label":"مقال","sitemap":"include_if_pass","status":200,"type_why":"قاعدة URL لبلوجر: ^/\\d{4}/\\d{2}/[^/]+\\.html$","eligible":false,"declared_type":null,"unclassified":false,"type_source":"url_rule","type_conflict":null,"passed_oq":11,"passed_oq_any":12,"body_words":1039,"excluded_words":{"lists":176,"tables":0,"captions":10,"headings":23,"cta":0,"sources":132,"other":217,"total":558},"words":1417,"words_independent":1449,"count_mismatch":false,"title":"زراعة الطماطم في البلكونة: من البذرة للحصاد | عالم واحد","reasons":[{"id":"oq.1","title":"1200 كلمة على الأقل","status":"fail","evidence":"كلمات المتن التحريري=1039 (الحد 1200) · مستثنى: قوايم 176، كابشن 10، عناوين 23، بعد عنوان المصادر 132، أخرى 217 (إجمالي 558)"}],"warnings":[],"oq":{"oq.1":{"pass":false,"measured":true,"status":"fail","evidence":"كلمات المتن التحريري=1039 (الحد 1200) · مستثنى: قوايم 176، كابشن 10، عناوين 23، بعد عنوان المصادر 132، أخرى 217 (إجمالي 558)"},"oq.2":{"pass":true,"measured":true,"status":"pass","evidence":"مؤسسات=6 ['britannica.com', 'missouribotanicalgarden.org', 'psu.edu', 'rhs.org.uk', 'ucanr.edu', 'wikimedia.org']"},"oq.3":{"pass":true,"measured":true,"status":"pass","evidence":"غير ويكيميديا=5 ['britannica.com', 'missouribotanicalgarden.org', 'psu.edu', 'rhs.org.uk', 'ucanr.edu']"},"oq.4":{"pass":true,"measured":true,"status":"pass","evidence":"روابط داخلية=7 · رابط الرئيسية=True"},"oq.5":{"pass":true,"measured":true,"status":"pass","evidence":"جملة × أو ÷ بناتج=True"},"oq.5b":{"pass":true,"measured":true,"status":"pass","evidence":"جملة بأي عملية بناتج=True"},"oq.6":{"pass":true,"measured":true,"status":"pass","evidence":"روابط ميتة (داخلي+خارجي)=لا"},"oq.7":{"pass":true,"measured":true,"status":"pass","evidence":"روابط داخلة=9"},"oq.8":{"pass":true,"evidence":"نفس العنوان على 1 موقع من 29 موقع متقاس"},"oq.9":{"pass":true,"measured":true,"status":"pass","evidence":"canonical=https://balkona-khadra.blogspot.com/2026/12/blog-post.html"},"oq.10":{"pass":true,"measured":true,"status":"pass","evidence":"lang=ar dir=rtl"},"oq.11":{"pass":true,"measured":true,"status":"pass","evidence":"مصادر مميزة=10 · نطاقات فوق السقف 3=صفر"},"oq.12":{"pass":true,"measured":true,"status":"pass","evidence":"شكل واحد بـalt وصفي=True · صور=4 (المعلومة والترخيص مراجعة بشرية)"}},"calc_review":[{"sentence":"وموسم الطماطم من الزراعة للحصاد حوالي 90 يوم، يعني 2 × 90 = 180 لتر لكل نبات في الموسم — رقم يستاهل تعرفه قبل ما تبدأ","numbers":["90","2","90","180"],"units":["لتر","يوم"],"sign":"=","ops":["×"]},{"sentence":"card-tag[data-label]');for(var i=0;i<tags","numbers":["0"],"units":[],"sign":"=","ops":[]},{"sentence":"forEach(function(lab){var u='/feeds/posts/summary/-/'+encodeURIComponent(lab)+'?alt=json&max-results=6';fetch(u)","numbers":["6"],"units":[],"sign":"=","ops":["+"]}],"checks":{"oq.1":false,"oq.2":true,"oq.3":true,"oq.4":true,"oq.5":true,"oq.5b":true,"oq.6":true,"oq.7":true,"oq.8":true,"oq.9":true,"oq.10":true,"oq.11":true,"oq.12":true},"core":["oq.1","oq.2","oq.3","oq.4","oq.5","oq.6","oq.7","oq.8","oq.9","oq.10","oq.11","oq.12"]},{"url":"https://balkona-khadra.blogspot.com/2026/12/balcony-soil.html","type":"article","type_label":"مقال","sitemap":"include_if_pass","status":200,"type_why":"قاعدة URL لبلوجر: ^/\\d{4}/\\d{2}/[^/]+\\.html$","eligible":false,"declared_type":null,"unclassified":false,"type_source":"url_rule","type_conflict":null,"passed_oq":11,"passed_oq_any":12,"body_words":1010,"excluded_words":{"lists":162,"tables":0,"captions":17,"headings":47,"cta":0,"sources":36,"other":217,"total":479},"words":1307,"words_independent":1376,"count_mismatch":true,"title":"تجهيز تربة البلكونة من الصفر: خليط وتصريف وتجديد | عالم واحد","reasons":[{"id":"oq.1","title":"1200 كلمة على الأقل","status":"fail","evidence":"كلمات المتن التحريري=1010 (الحد 1200) · مستثنى: قوايم 162، كابشن 17، عناوين 47، بعد عنوان المصادر 36، أخرى 217 (إجمالي 479)"}],"warnings":[],"oq":{"oq.1":{"pass":false,"measured":true,"status":"fail","evidence":"كلمات المتن التحريري=1010 (الحد 1200) · مستثنى: قوايم 162، كابشن 17، عناوين 47، بعد عنوان المصادر 36، أخرى 217 (إجمالي 479)"},"oq.2":{"pass":true,"measured":true,"status":"pass","evidence":"مؤسسات=6 ['britannica.com', 'missouribotanicalgarden.org', 'psu.edu', 'rhs.org.uk', 'ucanr.edu', 'wikimedia.org']"},"oq.3":{"pass":true,"measured":true,"status":"pass","evidence":"غير ويكيميديا=5 ['britannica.com', 'missouribotanicalgarden.org', 'psu.edu', 'rhs.org.uk', 'ucanr.edu']"},"oq.4":{"pass":true,"measured":true,"status":"pass","evidence":"روابط داخلية=7 · رابط الرئيسية=True"},"oq.5":{"pass":true,"measured":true,"status":"pass","evidence":"جملة × أو ÷ بناتج=True"},"oq.5b":{"pass":true,"measured":true,"status":"pass","evidence":"جملة بأي عملية بناتج=True"},"oq.6":{"pass":true,"measured":true,"status":"pass","evidence":"روابط ميتة (داخلي+خارجي)=لا"},"oq.7":{"pass":true,"measured":true,"status":"pass","evidence":"روابط داخلة=9"},"oq.8":{"pass":true,"evidence":"نفس العنوان على 1 موقع من 29 موقع متقاس"},"oq.9":{"pass":true,"measured":true,"status":"pass","evidence":"canonical=https://balkona-khadra.blogspot.com/2026/12/balcony-soil.html"},"oq.10":{"pass":true,"measured":true,"status":"pass","evidence":"lang=ar dir=rtl"},"oq.11":{"pass":true,"measured":true,"status":"pass","evidence":"مصادر مميزة=10 · نطاقات فوق السقف 3=صفر"},"oq.12":{"pass":true,"measured":true,"status":"pass","evidence":"شكل واحد بـalt وصفي=True · صور=5 (المعلومة والترخيص مراجعة بشرية)"}},"calc_review":[{"sentence":"ها أعشاب تنفع تبدأ بيها في البلكونة من البذرة لشتلة طماطم قوية حساب الخلطة بالنسب: 20 لتر × 0.60 = 12 لتر طمي؛ 20 × 0.30 = 6 لتر كمبوست؛ 20 × 0.10 = 2 لتر بيرلايت","numbers":["20","0.60","12","20","0.30","6","20","0.10","2"],"units":["كم","لتر"],"sign":"=","ops":["×"]},{"sentence":"والمجموع 12 + 6 + 2 = 20 لتر بالظبط","numbers":["12","6","2","20"],"units":["لتر"],"sign":"=","ops":["+"]},{"sentence":"card-tag[data-label]');for(var i=0;i<tags","numbers":["0"],"units":[],"sign":"=","ops":[]},{"sentence":"forEach(function(lab){var u='/feeds/posts/summary/-/'+encodeURIComponent(lab)+'?alt=json&max-results=6';fetch(u)","numbers":["6"],"units":[],"sign":"=","ops":["+"]}],"checks":{"oq.1":false,"oq.2":true,"oq.3":true,"oq.4":true,"oq.5":true,"oq.5b":true,"oq.6":true,"oq.7":true,"oq.8":true,"oq.9":true,"oq.10":true,"oq.11":true,"oq.12":true},"core":["oq.1","oq.2","oq.3","oq.4","oq.5","oq.6","oq.7","oq.8","oq.9","oq.10","oq.11","oq.12"]},{"url":"https://balkona-khadra.blogspot.com/2026/12/watering-balcony_01690489602.html","type":"article","type_label":"مقال","sitemap":"include_if_pass","status":200,"type_why":"قاعدة URL لبلوجر: ^/\\d{4}/\\d{2}/[^/]+\\.html$","eligible":false,"declared_type":null,"unclassified":false,"type_source":"url_rule","type_conflict":null,"passed_oq":11,"passed_oq_any":12,"body_words":955,"excluded_words":{"lists":231,"tables":0,"captions":8,"headings":46,"cta":0,"sources":67,"other":217,"total":569},"words":1341,"words_independent":1391,"count_mismatch":true,"title":"جدول ري نباتات البلكونة في الصيف: من العطش للغرق | عالم واحد","reasons":[{"id":"oq.1","title":"1200 كلمة على الأقل","status":"fail","evidence":"كلمات المتن التحريري=955 (الحد 1200) · مستثنى: قوايم 231، كابشن 8، عناوين 46، بعد عنوان المصادر 67، أخرى 217 (إجمالي 569)"}],"warnings":[],"oq":{"oq.1":{"pass":false,"measured":true,"status":"fail","evidence":"كلمات المتن التحريري=955 (الحد 1200) · مستثنى: قوايم 231، كابشن 8، عناوين 46، بعد عنوان المصادر 67، أخرى 217 (إجمالي 569)"},"oq.2":{"pass":true,"measured":true,"status":"pass","evidence":"مؤسسات=6 ['britannica.com', 'missouribotanicalgarden.org', 'psu.edu', 'rhs.org.uk', 'ucanr.edu', 'wikimedia.org']"},"oq.3":{"pass":true,"measured":true,"status":"pass","evidence":"غير ويكيميديا=5 ['britannica.com', 'missouribotanicalgarden.org', 'psu.edu', 'rhs.org.uk', 'ucanr.edu']"},"oq.4":{"pass":true,"measured":true,"status":"pass","evidence":"روابط داخلية=7 · رابط الرئيسية=True"},"oq.5":{"pass":true,"measured":true,"status":"pass","evidence":"جملة × أو ÷ بناتج=True"},"oq.5b":{"pass":true,"measured":true,"status":"pass","evidence":"جملة بأي عملية بناتج=True"},"oq.6":{"pass":true,"measured":true,"status":"pass","evidence":"روابط ميتة (داخلي+خارجي)=لا"},"oq.7":{"pass":true,"measured":true,"status":"pass","evidence":"روابط داخلة=9"},"oq.8":{"pass":true,"evidence":"نفس العنوان على 1 موقع من 29 موقع متقاس"},"oq.9":{"pass":true,"measured":true,"status":"pass","evidence":"canonical=https://balkona-khadra.blogspot.com/2026/12/watering-balcony_01690489602.html"},"oq.10":{"pass":true,"measured":true,"status":"pass","evidence":"lang=ar dir=rtl"},"oq.11":{"pass":true,"measured":true,"status":"pass","evidence":"مصادر مميزة=10 · نطاقات فوق السقف 3=صفر"},"oq.12":{"pass":true,"measured":true,"status":"pass","evidence":"شكل واحد بـalt وصفي=True · صور=5 (المعلومة والترخيص مراجعة بشرية)"}},"calc_review":[{"sentence":"ها أعشاب تنفع تبدأ بيها في البلكونة من البذرة لشتلة طماطم قوية حساب التكلفة: 5 لتر/م²/يوم × 3 م² = 15 لتر يوميًا؛ × 30 يوم = 450 لتر شهريًا، أي 0.45 متر مكعب","numbers":["5","3","15","30","450","0.45"],"units":["لتر","متر","يوم"],"sign":"=","ops":["×"]},{"sentence":"ولو سعر المتر المكعب 2 جنيه، فتكلفة ري البلكنة 0.45 × 2 = 0.9 جنيه في الشهر","numbers":["2","0.45","2","0.9"],"units":["جنيه"],"sign":"=","ops":["×"]},{"sentence":"card-tag[data-label]');for(var i=0;i<tags","numbers":["0"],"units":[],"sign":"=","ops":[]},{"sentence":"forEach(function(lab){var u='/feeds/posts/summary/-/'+encodeURIComponent(lab)+'?alt=json&max-results=6';fetch(u)","numbers":["6"],"units":[],"sign":"=","ops":["+"]}],"checks":{"oq.1":false,"oq.2":true,"oq.3":true,"oq.4":true,"oq.5":true,"oq.5b":true,"oq.6":true,"oq.7":true,"oq.8":true,"oq.9":true,"oq.10":true,"oq.11":true,"oq.12":true},"core":["oq.1","oq.2","oq.3","oq.4","oq.5","oq.6","oq.7","oq.8","oq.9","oq.10","oq.11","oq.12"]},{"url":"https://balkona-khadra.blogspot.com/2026/12/balcony-fertilizer.html","type":"article","type_label":"مقال","sitemap":"include_if_pass","status":200,"type_why":"قاعدة URL لبلوجر: ^/\\d{4}/\\d{2}/[^/]+\\.html$","eligible":false,"declared_type":null,"unclassified":false,"type_source":"url_rule","type_conflict":null,"passed_oq":11,"passed_oq_any":12,"body_words":986,"excluded_words":{"lists":228,"tables":0,"captions":17,"headings":52,"cta":0,"sources":66,"other":217,"total":580},"words":1387,"words_independent":1421,"count_mismatch":false,"title":"تسميد نباتات البلكونة: جرعة صح وميعاد صح | عالم واحد","reasons":[{"id":"oq.1","title":"1200 كلمة على الأقل","status":"fail","evidence":"كلمات المتن التحريري=986 (الحد 1200) · مستثنى: قوايم 228، كابشن 17، عناوين 52، بعد عنوان المصادر 66، أخرى 217 (إجمالي 580)"}],"warnings":[],"oq":{"oq.1":{"pass":false,"measured":true,"status":"fail","evidence":"كلمات المتن التحريري=986 (الحد 1200) · مستثنى: قوايم 228، كابشن 17، عناوين 52، بعد عنوان المصادر 66، أخرى 217 (إجمالي 580)"},"oq.2":{"pass":true,"measured":true,"status":"pass","evidence":"مؤسسات=6 ['britannica.com', 'missouribotanicalgarden.org', 'psu.edu', 'rhs.org.uk', 'ucanr.edu', 'wikimedia.org']"},"oq.3":{"pass":true,"measured":true,"status":"pass","evidence":"غير ويكيميديا=5 ['britannica.com', 'missouribotanicalgarden.org', 'psu.edu', 'rhs.org.uk', 'ucanr.edu']"},"oq.4":{"pass":true,"measured":true,"status":"pass","evidence":"روابط داخلية=7 · رابط الرئيسية=True"},"oq.5":{"pass":true,"measured":true,"status":"pass","evidence":"جملة × أو ÷ بناتج=True"},"oq.5b":{"pass":true,"measured":true,"status":"pass","evidence":"جملة بأي عملية بناتج=True"},"oq.6":{"pass":true,"measured":true,"status":"pass","evidence":"روابط ميتة (داخلي+خارجي)=لا"},"oq.7":{"pass":true,"measured":true,"status":"pass","evidence":"روابط داخلة=3"},"oq.8":{"pass":true,"evidence":"نفس العنوان على 1 موقع من 29 موقع متقاس"},"oq.9":{"pass":true,"measured":true,"status":"pass","evidence":"canonical=https://balkona-khadra.blogspot.com/2026/12/balcony-fertilizer.html"},"oq.10":{"pass":true,"measured":true,"status":"pass","evidence":"lang=ar dir=rtl"},"oq.11":{"pass":true,"measured":true,"status":"pass","evidence":"مصادر مميزة=10 · نطاقات فوق السقف 3=صفر"},"oq.12":{"pass":true,"measured":true,"status":"pass","evidence":"شكل واحد بـalt وصفي=True · صور=5 (المعلومة والترخيص مراجعة بشرية)"}},"calc_review":[{"sentence":"وبالضرب: 6 أصص × 0.5 لتر = 3 لتر محلول، وبتخفيف 1:100 يعني 30 مل سماد مركز للجرة الواحدة","numbers":["6","0.5","3","1","100","30"],"units":["سم","لتر","مل"],"sign":"=","ops":["×"]},{"sentence":"card-tag[data-label]');for(var i=0;i<tags","numbers":["0"],"units":[],"sign":"=","ops":[]},{"sentence":"forEach(function(lab){var u='/feeds/posts/summary/-/'+encodeURIComponent(lab)+'?alt=json&max-results=6';fetch(u)","numbers":["6"],"units":[],"sign":"=","ops":["+"]}],"checks":{"oq.1":false,"oq.2":true,"oq.3":true,"oq.4":true,"oq.5":true,"oq.5b":true,"oq.6":true,"oq.7":true,"oq.8":true,"oq.9":true,"oq.10":true,"oq.11":true,"oq.12":true},"core":["oq.1","oq.2","oq.3","oq.4","oq.5","oq.6","oq.7","oq.8","oq.9","oq.10","oq.11","oq.12"]},{"url":"https://balkona-khadra.blogspot.com/2026/12/balcony-pests.html","type":"article","type_label":"مقال","sitemap":"include_if_pass","status":200,"type_why":"قاعدة URL لبلوجر: ^/\\d{4}/\\d{2}/[^/]+\\.html$","eligible":false,"declared_type":null,"unclassified":false,"type_source":"url_rule","type_conflict":null,"passed_oq":11,"passed_oq_any":12,"body_words":1053,"excluded_words":{"lists":165,"tables":0,"captions":15,"headings":51,"cta":0,"sources":58,"other":217,"total":506},"words":1387,"words_independent":1424,"count_mismatch":false,"title":"الآفات اللي بتظهر في البلكونة وإزاي تتعامل معاها | عالم واحد","reasons":[{"id":"oq.1","title":"1200 كلمة على الأقل","status":"fail","evidence":"كلمات المتن التحريري=1053 (الحد 1200) · مستثنى: قوايم 165، كابشن 15، عناوين 51، بعد عنوان المصادر 58، أخرى 217 (إجمالي 506)"}],"warnings":[],"oq":{"oq.1":{"pass":false,"measured":true,"status":"fail","evidence":"كلمات المتن التحريري=1053 (الحد 1200) · مستثنى: قوايم 165، كابشن 15، عناوين 51، بعد عنوان المصادر 58، أخرى 217 (إجمالي 506)"},"oq.2":{"pass":true,"measured":true,"status":"pass","evidence":"مؤسسات=6 ['britannica.com', 'missouribotanicalgarden.org', 'psu.edu', 'rhs.org.uk', 'ucanr.edu', 'wikimedia.org']"},"oq.3":{"pass":true,"measured":true,"status":"pass","evidence":"غير ويكيميديا=5 ['britannica.com', 'missouribotanicalgarden.org', 'psu.edu', 'rhs.org.uk', 'ucanr.edu']"},"oq.4":{"pass":true,"measured":true,"status":"pass","evidence":"روابط داخلية=7 · رابط الرئيسية=True"},"oq.5":{"pass":true,"measured":true,"status":"pass","evidence":"جملة × أو ÷ بناتج=True"},"oq.5b":{"pass":true,"measured":true,"status":"pass","evidence":"جملة بأي عملية بناتج=True"},"oq.6":{"pass":true,"measured":true,"status":"pass","evidence":"روابط ميتة (داخلي+خارجي)=لا"},"oq.7":{"pass":true,"measured":true,"status":"pass","evidence":"روابط داخلة=9"},"oq.8":{"pass":true,"evidence":"نفس العنوان على 1 موقع من 29 موقع متقاس"},"oq.9":{"pass":true,"measured":true,"status":"pass","evidence":"canonical=https://balkona-khadra.blogspot.com/2026/12/balcony-pests.html"},"oq.10":{"pass":true,"measured":true,"status":"pass","evidence":"lang=ar dir=rtl"},"oq.11":{"pass":true,"measured":true,"status":"pass","evidence":"مصادر مميزة=10 · نطاقات فوق السقف 3=صفر"},"oq.12":{"pass":true,"measured":true,"status":"pass","evidence":"شكل واحد بـalt وصفي=True · صور=4 (المعلومة والترخيص مراجعة بشرية)"}},"calc_review":[{"sentence":"وبالقسمة: 1,000 ÷ 100 = 10 جرام صابون لكل لتر عند تركيز 1%، و1,000 ÷ 50 = 20 جرام عند 2%، وده اللي بيخلي لتر واحد كفاية لعشرة متر مربع من الأوراق","numbers":["1,000","100","10","1","1,000","50","20","2"],"units":["%","جرام"],"sign":"=","ops":["÷"]},{"sentence":"card-tag[data-label]');for(var i=0;i<tags","numbers":["0"],"units":[],"sign":"=","ops":[]},{"sentence":"forEach(function(lab){var u='/feeds/posts/summary/-/'+encodeURIComponent(lab)+'?alt=json&max-results=6';fetch(u)","numbers":["6"],"units":[],"sign":"=","ops":["+"]}],"checks":{"oq.1":false,"oq.2":true,"oq.3":true,"oq.4":true,"oq.5":true,"oq.5b":true,"oq.6":true,"oq.7":true,"oq.8":true,"oq.9":true,"oq.10":true,"oq.11":true,"oq.12":true},"core":["oq.1","oq.2","oq.3","oq.4","oq.5","oq.6","oq.7","oq.8","oq.9","oq.10","oq.11","oq.12"]},{"url":"https://balkona-khadra.blogspot.com/2026/12/balcony-herbs.html","type":"article","type_label":"مقال","sitemap":"include_if_pass","status":200,"type_why":"قاعدة URL لبلوجر: ^/\\d{4}/\\d{2}/[^/]+\\.html$","eligible":false,"declared_type":null,"unclassified":false,"type_source":"url_rule","type_conflict":null,"passed_oq":11,"passed_oq_any":12,"body_words":1064,"excluded_words":{"lists":160,"tables":0,"captions":12,"headings":36,"cta":0,"sources":64,"other":217,"total":489},"words":1374,"words_independent":1410,"count_mismatch":false,"title":"أعشاب تنفع تبدأ بيها في البلكونة: نعناع وريحان وزعتر | عالم واحد","reasons":[{"id":"oq.1","title":"1200 كلمة على الأقل","status":"fail","evidence":"كلمات المتن التحريري=1064 (الحد 1200) · مستثنى: قوايم 160، كابشن 12، عناوين 36، بعد عنوان المصادر 64، أخرى 217 (إجمالي 489)"}],"warnings":[],"oq":{"oq.1":{"pass":false,"measured":true,"status":"fail","evidence":"كلمات المتن التحريري=1064 (الحد 1200) · مستثنى: قوايم 160، كابشن 12، عناوين 36، بعد عنوان المصادر 64، أخرى 217 (إجمالي 489)"},"oq.2":{"pass":true,"measured":true,"status":"pass","evidence":"مؤسسات=6 ['britannica.com', 'missouribotanicalgarden.org', 'psu.edu', 'rhs.org.uk', 'ucanr.edu', 'wikimedia.org']"},"oq.3":{"pass":true,"measured":true,"status":"pass","evidence":"غير ويكيميديا=5 ['britannica.com', 'missouribotanicalgarden.org', 'psu.edu', 'rhs.org.uk', 'ucanr.edu']"},"oq.4":{"pass":true,"measured":true,"status":"pass","evidence":"روابط داخلية=7 · رابط الرئيسية=True"},"oq.5":{"pass":true,"measured":true,"status":"pass","evidence":"جملة × أو ÷ بناتج=True"},"oq.5b":{"pass":true,"measured":true,"status":"pass","evidence":"جملة بأي عملية بناتج=True"},"oq.6":{"pass":true,"measured":true,"status":"pass","evidence":"روابط ميتة (داخلي+خارجي)=لا"},"oq.7":{"pass":true,"measured":true,"status":"pass","evidence":"روابط داخلة=6"},"oq.8":{"pass":true,"evidence":"نفس العنوان على 1 موقع من 29 موقع متقاس"},"oq.9":{"pass":true,"measured":true,"status":"pass","evidence":"canonical=https://balkona-khadra.blogspot.com/2026/12/balcony-herbs.html"},"oq.10":{"pass":true,"measured":true,"status":"pass","evidence":"lang=ar dir=rtl"},"oq.11":{"pass":true,"measured":true,"status":"pass","evidence":"مصادر مميزة=10 · نطاقات فوق السقف 3=صفر"},"oq.12":{"pass":true,"measured":true,"status":"pass","evidence":"شكل واحد بـalt وصفي=True · صور=5 (المعلومة والترخيص مراجعة بشرية)"}},"calc_review":[{"sentence":"وبالضرب: 15 × 4 = 60 جرام أوراق في الموسم من نبات واحد، يعني كوباية شاي كل يوم تقريبًا","numbers":["15","4","60"],"units":["جرام"],"sign":"=","ops":["×"]},{"sentence":"card-tag[data-label]');for(var i=0;i<tags","numbers":["0"],"units":[],"sign":"=","ops":[]},{"sentence":"forEach(function(lab){var u='/feeds/posts/summary/-/'+encodeURIComponent(lab)+'?alt=json&max-results=6';fetch(u)","numbers":["6"],"units":[],"sign":"=","ops":["+"]}],"checks":{"oq.1":false,"oq.2":true,"oq.3":true,"oq.4":true,"oq.5":true,"oq.5b":true,"oq.6":true,"oq.7":true,"oq.8":true,"oq.9":true,"oq.10":true,"oq.11":true,"oq.12":true},"core":["oq.1","oq.2","oq.3","oq.4","oq.5","oq.6","oq.7","oq.8","oq.9","oq.10","oq.11","oq.12"]},{"url":"https://balkona-khadra.blogspot.com/2026/12/tomato-seedling.html","type":"article","type_label":"مقال","sitemap":"include_if_pass","status":200,"type_why":"قاعدة URL لبلوجر: ^/\\d{4}/\\d{2}/[^/]+\\.html$","eligible":false,"declared_type":null,"unclassified":false,"type_source":"url_rule","type_conflict":null,"passed_oq":11,"passed_oq_any":12,"body_words":992,"excluded_words":{"lists":181,"tables":0,"captions":14,"headings":44,"cta":0,"sources":76,"other":217,"total":532},"words":1346,"words_independent":1399,"count_mismatch":true,"title":"من البذرة لشتلة طماطم قوية: ضوء ونقل وري | عالم واحد","reasons":[{"id":"oq.1","title":"1200 كلمة على الأقل","status":"fail","evidence":"كلمات المتن التحريري=992 (الحد 1200) · مستثنى: قوايم 181، كابشن 14، عناوين 44، بعد عنوان المصادر 76، أخرى 217 (إجمالي 532)"}],"warnings":[],"oq":{"oq.1":{"pass":false,"measured":true,"status":"fail","evidence":"كلمات المتن التحريري=992 (الحد 1200) · مستثنى: قوايم 181، كابشن 14، عناوين 44، بعد عنوان المصادر 76، أخرى 217 (إجمالي 532)"},"oq.2":{"pass":true,"measured":true,"status":"pass","evidence":"مؤسسات=6 ['britannica.com', 'missouribotanicalgarden.org', 'psu.edu', 'rhs.org.uk', 'ucanr.edu', 'wikimedia.org']"},"oq.3":{"pass":true,"measured":true,"status":"pass","evidence":"غير ويكيميديا=5 ['britannica.com', 'missouribotanicalgarden.org', 'psu.edu', 'rhs.org.uk', 'ucanr.edu']"},"oq.4":{"pass":true,"measured":true,"status":"pass","evidence":"روابط داخلية=7 · رابط الرئيسية=True"},"oq.5":{"pass":true,"measured":true,"status":"pass","evidence":"جملة × أو ÷ بناتج=True"},"oq.5b":{"pass":true,"measured":true,"status":"pass","evidence":"جملة بأي عملية بناتج=True"},"oq.6":{"pass":true,"measured":true,"status":"pass","evidence":"روابط ميتة (داخلي+خارجي)=لا"},"oq.7":{"pass":true,"measured":true,"status":"pass","evidence":"روابط داخلة=5"},"oq.8":{"pass":true,"evidence":"نفس العنوان على 1 موقع من 29 موقع متقاس"},"oq.9":{"pass":true,"measured":true,"status":"pass","evidence":"canonical=https://balkona-khadra.blogspot.com/2026/12/tomato-seedling.html"},"oq.10":{"pass":true,"measured":true,"status":"pass","evidence":"lang=ar dir=rtl"},"oq.11":{"pass":true,"measured":true,"status":"pass","evidence":"مصادر مميزة=10 · نطاقات فوق السقف 3=صفر"},"oq.12":{"pass":true,"measured":true,"status":"pass","evidence":"شكل واحد بـalt وصفي=True · صور=5 (المعلومة والترخيص مراجعة بشرية)"}},"calc_review":[{"sentence":"أ بيها في البلكونة حساب بالنِسَب: لو زرعت 10 خلايا وكل خلية فيها 3 بذور احتياطًا، يبقى 10 × 3 = 30 بذرة","numbers":["10","3","10","3","30"],"units":[],"sign":"=","ops":["×"]},{"sentence":"وبنسبة نجاح 70%، المتوقع 30 × 0.7 = 21 شتلة سليمة — أكتر من احتياجك، فتقدر تختار الأقوى","numbers":["70","30","0.7","21"],"units":["%"],"sign":"=","ops":["×"]},{"sentence":"card-tag[data-label]');for(var i=0;i<tags","numbers":["0"],"units":[],"sign":"=","ops":[]},{"sentence":"forEach(function(lab){var u='/feeds/posts/summary/-/'+encodeURIComponent(lab)+'?alt=json&max-results=6';fetch(u)","numbers":["6"],"units":[],"sign":"=","ops":["+"]}],"checks":{"oq.1":false,"oq.2":true,"oq.3":true,"oq.4":true,"oq.5":true,"oq.5b":true,"oq.6":true,"oq.7":true,"oq.8":true,"oq.9":true,"oq.10":true,"oq.11":true,"oq.12":true},"core":["oq.1","oq.2","oq.3","oq.4","oq.5","oq.6","oq.7","oq.8","oq.9","oq.10","oq.11","oq.12"]},{"url":"https://balkona-khadra.blogspot.com/2026/12/balcony-lettuce.html","type":"article","type_label":"مقال","sitemap":"include_if_pass","status":200,"type_why":"قاعدة URL لبلوجر: ^/\\d{4}/\\d{2}/[^/]+\\.html$","eligible":false,"declared_type":null,"unclassified":false,"type_source":"url_rule","type_conflict":null,"passed_oq":10,"passed_oq_any":11,"body_words":976,"excluded_words":{"lists":178,"tables":0,"captions":11,"headings":44,"cta":0,"sources":67,"other":217,"total":517},"words":1318,"words_independent":1358,"count_mismatch":true,"title":"زراعة الخس والجرجير في البلكونة: سلطة من بيتك | عالم واحد","reasons":[{"id":"oq.1","title":"1200 كلمة على الأقل","status":"fail","evidence":"كلمات المتن التحريري=976 (الحد 1200) · مستثنى: قوايم 178، كابشن 11، عناوين 44، بعد عنوان المصادر 67، أخرى 217 (إجمالي 517)"},{"id":"oq.7","title":"الصفحة مش يتيمة","status":"fail","evidence":"روابط داخلة=0"}],"warnings":[],"oq":{"oq.1":{"pass":false,"measured":true,"status":"fail","evidence":"كلمات المتن التحريري=976 (الحد 1200) · مستثنى: قوايم 178، كابشن 11، عناوين 44، بعد عنوان المصادر 67، أخرى 217 (إجمالي 517)"},"oq.2":{"pass":true,"measured":true,"status":"pass","evidence":"مؤسسات=6 ['britannica.com', 'missouribotanicalgarden.org', 'psu.edu', 'rhs.org.uk', 'ucanr.edu', 'wikimedia.org']"},"oq.3":{"pass":true,"measured":true,"status":"pass","evidence":"غير ويكيميديا=5 ['britannica.com', 'missouribotanicalgarden.org', 'psu.edu', 'rhs.org.uk', 'ucanr.edu']"},"oq.4":{"pass":true,"measured":true,"status":"pass","evidence":"روابط داخلية=7 · رابط الرئيسية=True"},"oq.5":{"pass":true,"measured":true,"status":"pass","evidence":"جملة × أو ÷ بناتج=True"},"oq.5b":{"pass":true,"measured":true,"status":"pass","evidence":"جملة بأي عملية بناتج=True"},"oq.6":{"pass":true,"measured":true,"status":"pass","evidence":"روابط ميتة (داخلي+خارجي)=لا"},"oq.7":{"pass":false,"measured":true,"status":"fail","evidence":"روابط داخلة=0"},"oq.8":{"pass":true,"evidence":"نفس العنوان على 1 موقع من 29 موقع متقاس"},"oq.9":{"pass":true,"measured":true,"status":"pass","evidence":"canonical=https://balkona-khadra.blogspot.com/2026/12/balcony-lettuce.html"},"oq.10":{"pass":true,"measured":true,"status":"pass","evidence":"lang=ar dir=rtl"},"oq.11":{"pass":true,"measured":true,"status":"pass","evidence":"مصادر مميزة=10 · نطاقات فوق السقف 3=صفر"},"oq.12":{"pass":true,"measured":true,"status":"pass","evidence":"شكل واحد بـalt وصفي=True · صور=5 (المعلومة والترخيص مراجعة بشرية)"}},"calc_review":[{"sentence":"حساب المساحة: الخس بيحتاج 25 سم بين النباتات، فصندوق بطول 60 سم بياخد نباتين في الصف (60 ÷ 25 ≈ 2.4)","numbers":["25","60","60","25","2.4"],"units":["سم"],"sign":"≈","ops":["÷"]},{"sentence":"card-tag[data-label]');for(var i=0;i<tags","numbers":["0"],"units":[],"sign":"=","ops":[]},{"sentence":"forEach(function(lab){var u='/feeds/posts/summary/-/'+encodeURIComponent(lab)+'?alt=json&max-results=6';fetch(u)","numbers":["6"],"units":[],"sign":"=","ops":["+"]}],"checks":{"oq.1":false,"oq.2":true,"oq.3":true,"oq.4":true,"oq.5":true,"oq.5b":true,"oq.6":true,"oq.7":false,"oq.8":true,"oq.9":true,"oq.10":true,"oq.11":true,"oq.12":true},"core":["oq.1","oq.2","oq.3","oq.4","oq.5","oq.6","oq.7","oq.8","oq.9","oq.10","oq.11","oq.12"]},{"url":"https://balkona-khadra.blogspot.com/2026/12/balcony-strawberry.html","type":"article","type_label":"مقال","sitemap":"include_if_pass","status":200,"type_why":"قاعدة URL لبلوجر: ^/\\d{4}/\\d{2}/[^/]+\\.html$","eligible":false,"declared_type":null,"unclassified":false,"type_source":"url_rule","type_conflict":null,"passed_oq":10,"passed_oq_any":11,"body_words":1069,"excluded_words":{"lists":146,"tables":0,"captions":8,"headings":37,"cta":0,"sources":66,"other":217,"total":474},"words":1368,"words_independent":1411,"count_mismatch":true,"title":"زراعة الفراولة في البلكونة: من الشتلة للحصاد | عالم واحد","reasons":[{"id":"oq.1","title":"1200 كلمة على الأقل","status":"fail","evidence":"كلمات المتن التحريري=1069 (الحد 1200) · مستثنى: قوايم 146، كابشن 8، عناوين 37، بعد عنوان المصادر 66، أخرى 217 (إجمالي 474)"},{"id":"oq.7","title":"الصفحة مش يتيمة","status":"fail","evidence":"روابط داخلة=0"}],"warnings":[],"oq":{"oq.1":{"pass":false,"measured":true,"status":"fail","evidence":"كلمات المتن التحريري=1069 (الحد 1200) · مستثنى: قوايم 146، كابشن 8، عناوين 37، بعد عنوان المصادر 66، أخرى 217 (إجمالي 474)"},"oq.2":{"pass":true,"measured":true,"status":"pass","evidence":"مؤسسات=6 ['britannica.com', 'missouribotanicalgarden.org', 'psu.edu', 'rhs.org.uk', 'ucanr.edu', 'wikimedia.org']"},"oq.3":{"pass":true,"measured":true,"status":"pass","evidence":"غير ويكيميديا=5 ['britannica.com', 'missouribotanicalgarden.org', 'psu.edu', 'rhs.org.uk', 'ucanr.edu']"},"oq.4":{"pass":true,"measured":true,"status":"pass","evidence":"روابط داخلية=7 · رابط الرئيسية=True"},"oq.5":{"pass":true,"measured":true,"status":"pass","evidence":"جملة × أو ÷ بناتج=True"},"oq.5b":{"pass":true,"measured":true,"status":"pass","evidence":"جملة بأي عملية بناتج=True"},"oq.6":{"pass":true,"measured":true,"status":"pass","evidence":"روابط ميتة (داخلي+خارجي)=لا"},"oq.7":{"pass":false,"measured":true,"status":"fail","evidence":"روابط داخلة=0"},"oq.8":{"pass":true,"evidence":"نفس العنوان على 1 موقع من 29 موقع متقاس"},"oq.9":{"pass":true,"measured":true,"status":"pass","evidence":"canonical=https://balkona-khadra.blogspot.com/2026/12/balcony-strawberry.html"},"oq.10":{"pass":true,"measured":true,"status":"pass","evidence":"lang=ar dir=rtl"},"oq.11":{"pass":true,"measured":true,"status":"pass","evidence":"مصادر مميزة=10 · نطاقات فوق السقف 3=صفر"},"oq.12":{"pass":true,"measured":true,"status":"pass","evidence":"شكل واحد بـalt وصفي=True · صور=5 (المعلومة والترخيص مراجعة بشرية)"}},"calc_review":[{"sentence":"وبالضرب: 4 × 200 = 800 جرام، و4 × 300 = 1,200 جرام من الكنّة الواحدة في الموسم، يعني حوالي كيلو فراولة من مساحة مترين","numbers":["4","200","800","4","300","1,200"],"units":["جرام"],"sign":"=","ops":["×"]},{"sentence":"card-tag[data-label]');for(var i=0;i<tags","numbers":["0"],"units":[],"sign":"=","ops":[]},{"sentence":"forEach(function(lab){var u='/feeds/posts/summary/-/'+encodeURIComponent(lab)+'?alt=json&max-results=6';fetch(u)","numbers":["6"],"units":[],"sign":"=","ops":["+"]}],"checks":{"oq.1":false,"oq.2":true,"oq.3":true,"oq.4":true,"oq.5":true,"oq.5b":true,"oq.6":true,"oq.7":false,"oq.8":true,"oq.9":true,"oq.10":true,"oq.11":true,"oq.12":true},"core":["oq.1","oq.2","oq.3","oq.4","oq.5","oq.6","oq.7","oq.8","oq.9","oq.10","oq.11","oq.12"]}],"fingerprint":"f2488edd8edc252c:10","spec_hash":"438c8ce75505d073","confirmed_unchanged_at":"2026-12-15T22:37:01+0000","unchanged_runs":1}
+{
+ "url": "https://balkona-khadra.blogspot.com",
+ "platform": "blogger",
+ "checked_at": "2026-12-15T12:31:11+0000",
+ "checker_version": "1.10.10",
+ "pages_checked": 10,
+ "pages_discovered": 11,
+ "crawl": {
+  "found": 9,
+  "cut": false,
+  "seconds": 13.8,
+  "budget_s": 90,
+  "depth": 3
+ },
+ "google": {
+  "pass": 42,
+  "fail": 9,
+  "not_measured": 4,
+  "na": 1,
+  "pct": 82.4,
+  "band": {
+   "min": 80,
+   "key": "technically_ready",
+   "label": "جاهز تقنيًا"
+  },
+  "blockers": []
+ },
+ "overqualified": {
+  "pages": 10,
+  "scope": "مقالات بس (type=article)",
+  "pages_all12": 0,
+  "pct": 0.0,
+  "pages_all12_confirmed": 0,
+  "pages_all12_any_operator": 0,
+  "pct_any_operator": 0.0,
+  "note": "all12 = صفر بنود فاشلة بين البنود المقيسة؛ confirmed = ومفيش بند غير مقيس كمان."
+ },
+ "gate": {
+  "merged_number": "مفيش رقم مدمج بالقصد: النتيجة مفصولة بالنوع في by_type",
+  "articles": {
+   "pages": 10,
+   "eligible": 0,
+   "pct": 0.0
+  },
+  "index_pages": {
+   "pages": 0,
+   "eligible": 0,
+   "pct": null
+  },
+  "service_pages": 0,
+  "by_type": {
+   "article": {
+    "pages": 10,
+    "pass": 0,
+    "fail": 10,
+    "not_measured": 0,
+    "unclassified": 0,
+    "type_conflicts": 0,
+    "note": "pass + fail + not_measured = الصفحات المقيسة؛ not_measured مش pass: الرقم ناقص لحد المراجعة."
+   }
+  },
+  "blocked_pages": 0,
+  "not_yet_article": {
+   "count": 10,
+   "why": [
+    {
+     "url": "https://balkona-khadra.blogspot.com/2026/12/balcony-pepper.html",
+     "reasons": [
+      "oq.1"
+     ]
+    },
+    {
+     "url": "https://balkona-khadra.blogspot.com/2026/12/blog-post.html",
+     "reasons": [
+      "oq.1"
+     ]
+    },
+    {
+     "url": "https://balkona-khadra.blogspot.com/2026/12/balcony-soil.html",
+     "reasons": [
+      "oq.1"
+     ]
+    },
+    {
+     "url": "https://balkona-khadra.blogspot.com/2026/12/watering-balcony_01690489602.html",
+     "reasons": [
+      "oq.1"
+     ]
+    },
+    {
+     "url": "https://balkona-khadra.blogspot.com/2026/12/balcony-fertilizer.html",
+     "reasons": [
+      "oq.1"
+     ]
+    },
+    {
+     "url": "https://balkona-khadra.blogspot.com/2026/12/balcony-pests.html",
+     "reasons": [
+      "oq.1"
+     ]
+    },
+    {
+     "url": "https://balkona-khadra.blogspot.com/2026/12/balcony-herbs.html",
+     "reasons": [
+      "oq.1"
+     ]
+    },
+    {
+     "url": "https://balkona-khadra.blogspot.com/2026/12/tomato-seedling.html",
+     "reasons": [
+      "oq.1"
+     ]
+    },
+    {
+     "url": "https://balkona-khadra.blogspot.com/2026/12/balcony-lettuce.html",
+     "reasons": [
+      "oq.1",
+      "oq.7"
+     ]
+    },
+    {
+     "url": "https://balkona-khadra.blogspot.com/2026/12/balcony-strawberry.html",
+     "reasons": [
+      "oq.1",
+      "oq.7"
+     ]
+    }
+   ]
+  },
+  "criteria": [
+   "oq.1",
+   "oq.2",
+   "oq.3",
+   "oq.4",
+   "oq.5b",
+   "oq.6",
+   "oq.7",
+   "oq.8",
+   "oq.9",
+   "oq.10",
+   "oq.11",
+   "oq.12"
+  ],
+  "site_blocker_fails": [],
+  "warnings_note": "أي بند غير مقيس بيظهر كتحذير ومش بيأهل الصفحة تلقائيًا — الأهلية بتتحسب على المقيس بس، والباقي بيظهر في الشاشة."
+ },
+ "items": [
+  {
+   "id": "1.1",
+   "stage": 1,
+   "title": "الموقع يعمل دون أخطاء",
+   "status": "pass",
+   "evidence": "الرئيسية 200 · الصفحات [200, 200, 200, 200, 200, 200, 200, 200, 200, 200]",
+   "blocker": true,
+   "fix": "Blogger: الإعدادات ← الأساسي، وتأكد إن المدونة مش محذوفة ولا معلّقة، وافتح كل صفحة من قائمة الصفحات."
+  },
+  {
+   "id": "1.2",
+   "stage": 1,
+   "title": "HTTPS وشهادة SSL سليمة",
+   "status": "pass",
+   "evidence": "https status=200 error=none",
+   "blocker": true,
+   "fix": "Blogger: الإعدادات ← HTTPS ← متاح: مفعّل."
+  },
+  {
+   "id": "1.3",
+   "stage": 1,
+   "title": "إصدار أساسي موحد للدومين",
+   "status": "pass",
+   "evidence": "www.balkona-khadra.blogspot.com status=0 final=https://www.balkona-khadra.blogspot.com/",
+   "blocker": false,
+   "fix": "Blogger: عنوان المدونة في الإعدادات هو المصدر الوحيد؛ شيل أي دومين مخصص مكرر."
+  },
+  {
+   "id": "1.4",
+   "stage": 1,
+   "title": "روابط HTTP تحول إلى HTTPS",
+   "status": "pass",
+   "evidence": "http -> 200 https://balkona-khadra.blogspot.com/",
+   "blocker": true,
+   "fix": "Blogger: الإعدادات ← HTTPS ← إعادة التوجيه: مفعّل."
+  },
+  {
+   "id": "1.5",
+   "stage": 1,
+   "title": "لا توجد حلقات تحويل",
+   "status": "pass",
+   "evidence": "سلسلة التحويل: [0]",
+   "blocker": false,
+   "fix": "Blogger: شيل الدومين المخصص المكرر أو إعداد HTTPS المتعارض."
+  },
+  {
+   "id": "1.6",
+   "stage": 1,
+   "title": "السيرفر مستقر بلا أخطاء 5xx",
+   "status": "pass",
+   "evidence": "5xx=0 من 11 طلب",
+   "blocker": false,
+   "fix": "Blogger: أخطاء 5xx من المنصة نفسها؛ أعد الفحص بعد ساعة وسجّل النتيجة."
+  },
+  {
+   "id": "1.7",
+   "stage": 1,
+   "title": "الصفحات المهمة تعيد 200",
+   "status": "pass",
+   "evidence": "الرئيسية 200 · الصفحات [200, 200, 200, 200, 200, 200, 200, 200, 200, 200] · sitemap ok",
+   "blocker": true,
+   "fix": "Blogger: تأكد إن كل مقال منشور (مش مسودة) وإن sitemap.xml بيرجع 200."
+  },
+  {
+   "id": "1.8",
+   "stage": 1,
+   "title": "لا صفحات أساسية تتطلب تسجيل دخول",
+   "status": "pass",
+   "evidence": "401/403=[]",
+   "blocker": true,
+   "fix": "Blogger: الإعدادات ← الخصوصية ← «مرئي لمحركات البحث»: مفعّل، والمدونة مش خاصة."
+  },
+  {
+   "id": "2.1",
+   "stage": 2,
+   "title": "robots.txt موجود أو إعداداته صحيحة",
+   "status": "pass",
+   "evidence": "robots.txt 200 · 169 بايت",
+   "blocker": false,
+   "fix": "Blogger: robots.txt بيتولد تلقائيًا؛ إعدادات ← برامج الزحف: متحطش robots مخصص بيمنع."
+  },
+  {
+   "id": "2.2",
+   "stage": 2,
+   "title": "Robots.txt لا يمنع الصفحات المهمة",
+   "status": "pass",
+   "evidence": "Disallow=['Disallow: /search', 'Disallow: /share-widget']",
+   "blocker": true,
+   "fix": "Blogger: إعدادات ← برامج الزحف والفهرسة ← robots.txt مخصص: شيل أي Disallow: /."
+  },
+  {
+   "id": "2.3",
+   "stage": 2,
+   "title": "لا يوجد Meta Noindex غير مقصود",
+   "status": "pass",
+   "evidence": "noindex على 0 صفحة مش مؤهلة من الأصل (مسموح) — مفيش صفحة مؤهلة عليها noindex",
+   "blocker": true,
+   "fix": "Blogger: إعدادات ← برامج الزحف ← رؤوس robots مخصصة: شيل noindex، وتأكد إن المدونة مش خاصة."
+  },
+  {
+   "id": "2.4",
+   "stage": 2,
+   "title": "لا يوجد X-Robots-Tag مانع",
+   "status": "pass",
+   "evidence": "X-Robots-Tag noindex=0",
+   "blocker": true,
+   "fix": "Blogger: مش بيتحكم فيه من المدونة؛ لو ظهر فاتصل بالدعم أو غيّر الدومين المخصص."
+  },
+  {
+   "id": "2.5",
+   "stage": 2,
+   "title": "Googlebot يصل إلى المحتوى الأساسي",
+   "status": "pass",
+   "evidence": "Googlebot status=200 bytes=121524 من 121524",
+   "blocker": true,
+   "fix": "Blogger: شيل أي حجب جغرافي أو تحقق قبل المحتوى، وتأكد إن التعليقات مش بتخفي النص."
+  },
+  {
+   "id": "2.6",
+   "stage": 2,
+   "title": "المحتوى الأساسي يظهر لمحرك البحث",
+   "status": "pass",
+   "evidence": "كلمات HTML الخام=12672 (لو الصفحة SPA يبقى محتاج تنفيذ JS)",
+   "blocker": true,
+   "fix": "Blogger: المحتوى في HTML أصلًا؛ لو الصفحة بتعتمد على جافاسكربت خارجي انقل النص للقالب."
+  },
+  {
+   "id": "2.7",
+   "stage": 2,
+   "title": "لا توجد أخطاء Canonical",
+   "status": "pass",
+   "evidence": "ناقص=لا · هوست مختلف=لا",
+   "blocker": true,
+   "fix": "Blogger: canonical بيتولد تلقائي؛ متحطش canonical يدوي على دومين تاني في القالب."
+  },
+  {
+   "id": "2.8",
+   "stage": 2,
+   "title": "كل صفحة أساسية تستخدم Canonical صحيح",
+   "status": "pass",
+   "evidence": "canonical مختلف: لا شيء",
+   "blocker": true,
+   "fix": "Blogger: لو canonical بيشاور على نسخة www والرابط بدونها، ظبط إعداد الدومين."
+  },
+  {
+   "id": "2.9",
+   "stage": 2,
+   "title": "لا صفحات مهمة محجوبة بإعدادات المنصة",
+   "status": "pass",
+   "evidence": "تركيب 2.3+2.4+robots+sitemap",
+   "blocker": true,
+   "fix": "Blogger: راجع الخصوصية وبرامج الزحف مع بعض؛ أي تعارض بينهم بيسد الفهرسة."
+  },
+  {
+   "id": "3.1",
+   "stage": 3,
+   "title": "يوجد Sitemap صحيح",
+   "status": "pass",
+   "evidence": "ملفات [200] · روابط 10",
+   "blocker": false,
+   "fix": "Blogger: sitemap.xml بيتولد تلقائي؛ اتأكد إنه بيرجع 200 وفيه المقالات."
+  },
+  {
+   "id": "3.2",
+   "stage": 3,
+   "title": "Sitemap يحتوي على الصفحات الأساسية فقط",
+   "status": "pass",
+   "evidence": "روابط غير محتوى=لا · مكرر=0",
+   "blocker": false,
+   "fix": "Blogger: استخدم /sitemap.xml الأساسي، وشيل خرائط الصفحات اليدوية الزايدة."
+  },
+  {
+   "id": "3.3",
+   "stage": 3,
+   "title": "الصفحات المهمة مرتبطة بروابط داخلية",
+   "status": "pass",
+   "evidence": "روابط داخلية لكل صفحة=[7, 7, 7, 7, 7, 7, 7, 7, 7, 7]",
+   "blocker": false,
+   "fix": "Blogger: ضيف في كل مقال 3-5 روابط لمقالات تانية في نفس المدونة + رابط الرئيسية."
+  },
+  {
+   "id": "3.4",
+   "stage": 3,
+   "title": "لا توجد صفحات يتيمة مهمة",
+   "status": "pass",
+   "evidence": "8/10 من أحدث روابط الخريطة ليها رابط داخلي",
+   "blocker": false,
+   "fix": "Blogger: الصفحات الثابتة بتحتاج لينك في القائمة أو الفوتر."
+  },
+  {
+   "id": "3.5",
+   "stage": 3,
+   "title": "لا توجد روابط داخلية مكسورة",
+   "status": "pass",
+   "evidence": "فحص 9 داخلي + 24 خارجي · ميت=صفر · غير متحقق(حجب/رفض بوت)=10 · نطاقات بترفض البوتات=لا",
+   "blocker": false,
+   "fix": "Blogger: شيل الروابط المكسورة أو صحّح مسارها."
+  },
+  {
+   "id": "3.6",
+   "stage": 3,
+   "title": "لا توجد سلاسل تحويلات طويلة",
+   "status": "pass",
+   "evidence": "عدد القفزات=0",
+   "blocker": false,
+   "fix": "Blogger: اختار إعداد دومين واحد وHTTPS واحد بس."
+  },
+  {
+   "id": "3.7",
+   "stage": 3,
+   "title": "روابط URL واضحة وثابتة",
+   "status": "pass",
+   "evidence": "روابط مولّدة/باراميتر=لا",
+   "blocker": false,
+   "fix": "Blogger: إعدادات المقال ← رابط مخصص: كلمة مفتاحية بدل الرقم."
+  },
+  {
+   "id": "3.8",
+   "stage": 3,
+   "title": "صفحات الفلاتر والبحث لا تنشئ تكرارًا",
+   "status": "pass",
+   "evidence": "/search محجوب=True",
+   "blocker": false,
+   "fix": "Blogger: robots الافتراضي بيحجب /search؛ متشيلهوش."
+  },
+  {
+   "id": "3.9",
+   "stage": 3,
+   "title": "التصنيفات والأقسام منظمة",
+   "status": "fail",
+   "evidence": "مفيش تصنيفات مربوطة من المقالات",
+   "blocker": false,
+   "fix": "Blogger: استخدم Labels وحط ليها روابط ظاهرة."
+  },
+  {
+   "id": "3.10",
+   "stage": 3,
+   "title": "توجد صفحة 404 مناسبة",
+   "status": "pass",
+   "evidence": "404 status=404 · صفحة بهوية الموقع=True",
+   "blocker": false,
+   "fix": "Blogger: الإعدادات ← الأخطاء والتحويلات ← صفحة 404 مخصصة."
+  },
+  {
+   "id": "4.1",
+   "stage": 4,
+   "title": "كل صفحة لها Title فريد",
+   "status": "pass",
+   "evidence": "11 عنوان مميز من 11",
+   "blocker": false,
+   "fix": "Blogger: عدّل عنوان كل مقال؛ متسيبش عنوان القالب الافتراضي."
+  },
+  {
+   "id": "4.2",
+   "stage": 4,
+   "title": "كل صفحة مهمة لها Meta Description مناسب",
+   "status": "fail",
+   "evidence": "وصف ناقص/قصير على: ['https://balkona-khadra.blogspot.com/']",
+   "blocker": false,
+   "fix": "Blogger: الإعدادات ← ميتا الوسوم ← تفعيل وصف البحث، ووصف لكل مقال."
+  },
+  {
+   "id": "4.3",
+   "stage": 4,
+   "title": "يوجد H1 واضح",
+   "status": "pass",
+   "evidence": "صفحات مش فيها H1 واحد: لا شيء",
+   "blocker": false,
+   "fix": "Blogger: عنوان المقال H1، ومتشيلهوش من القالب."
+  },
+  {
+   "id": "4.4",
+   "stage": 4,
+   "title": "العناوين H2 وH3 منظمة",
+   "status": "pass",
+   "evidence": "H2/H3 لكل صفحة=[(28, 9), (15, 9), (20, 10), (21, 10), (24, 10), (23, 9), (22, 10), (24, 10), (29, 10), (25, 10)]",
+   "blocker": false,
+   "fix": "Blogger: استخدم H2 للأقسام وH3 للتفريعات."
+  },
+  {
+   "id": "4.5",
+   "stage": 4,
+   "title": "المحتوى أصلي ويقدم قيمة",
+   "status": "pass",
+   "evidence": "كلمات=[1290, 1417, 1307, 1341, 1387, 1387, 1374, 1346, 1318, 1368] · نصوص مكررة=0",
+   "blocker": false,
+   "fix": "Blogger: أعد كتابة أو استكمل المقال؛ مفيش لصق من مصدر."
+  },
+  {
+   "id": "4.6",
+   "stage": 4,
+   "title": "المحتوى يجيب عن نية البحث",
+   "status": "not measured",
+   "evidence": "نية البحث تحتاج مراجعة تحريرية؛ القياس الآلي مش دليل",
+   "blocker": false,
+   "fix": "Blogger: راجع المقال بعين السائل: إجابة مباشرة في أول فقرة."
+  },
+  {
+   "id": "4.7",
+   "stage": 4,
+   "title": "لا توجد صفحات فارغة",
+   "status": "pass",
+   "evidence": "صفحات تحت 300 كلمة=لا شيء",
+   "blocker": false,
+   "fix": "Blogger: احذف الصفحات الفارغة أو ادمجها."
+  },
+  {
+   "id": "4.8",
+   "stage": 4,
+   "title": "لا توجد مقالات منسوخة",
+   "status": "pass",
+   "evidence": "نصوص متطابقة بين الصفحات=0",
+   "blocker": false,
+   "fix": "Blogger: اكتب محتوى مختلف لكل مقال، حتى لو نفس الموضوع."
+  },
+  {
+   "id": "4.9",
+   "stage": 4,
+   "title": "الصور محسنة ولها Alt وصفي",
+   "status": "fail",
+   "evidence": "صور بـalt وصفي=20/47",
+   "blocker": false,
+   "fix": "Blogger: في محرر المقال، اضغط الصورة ← خصائص ← نص بديل وصفي."
+  },
+  {
+   "id": "4.10",
+   "stage": 4,
+   "title": "توجد روابط داخلية ذات صلة",
+   "status": "pass",
+   "evidence": "روابط داخلية لكل مقال=[7, 7, 7, 7, 7, 7, 7, 7, 7, 7]",
+   "blocker": false,
+   "fix": "Blogger: ضيف 3 روابط لمقالات مرتبطة في نفس الموضوع."
+  },
+  {
+   "id": "4.11",
+   "stage": 4,
+   "title": "معلومات الكاتب أو الجهة الناشرة",
+   "status": "pass",
+   "evidence": "اسم كاتب/جهة ناشرة في schema أو رابط عن الموقع",
+   "blocker": false,
+   "fix": "Blogger: أضف صفحة «من نحن» واربطها، واسم الكاتب في المقال."
+  },
+  {
+   "id": "4.12",
+   "stage": 4,
+   "title": "مصادر موثوقة للموضوعات",
+   "status": "pass",
+   "evidence": "روابط خارجية لكل مقال=[10, 10, 10, 10, 10, 10, 10, 10, 10, 10]",
+   "blocker": false,
+   "fix": "Blogger: ضيف مصدر واحد على الأقل لكل مقال، ورابط لصفحة المصدر."
+  },
+  {
+   "id": "5.1",
+   "stage": 5,
+   "title": "الموقع متوافق مع الهواتف",
+   "status": "pass",
+   "evidence": "viewport='width=device-width, initial-scale=1'",
+   "blocker": false,
+   "fix": "Blogger: القالب لازم يكون فيه وسم viewport؛ اختار قالب متجاوب."
+  },
+  {
+   "id": "5.2",
+   "stage": 5,
+   "title": "المحتوى الأساسي متاح على نسخة الهاتف",
+   "status": "pass",
+   "evidence": "موبايل status=200 كلمات=18114 مقابل 173",
+   "blocker": false,
+   "fix": "Blogger: شيل أي بلوك «مش متاح على الموبايل» أو عناصر مخفية بالكامل."
+  },
+  {
+   "id": "5.3",
+   "stage": 5,
+   "title": "الصفحات سهلة الاستخدام والتنقل",
+   "status": "pass",
+   "evidence": "روابط تنقل=6 · روابط داخلية=5",
+   "blocker": false,
+   "fix": "Blogger: فعّل قائمة تنقل أو صفحات في الهيدر."
+  },
+  {
+   "id": "5.4",
+   "stage": 5,
+   "title": "الصور مضغوطة",
+   "status": "fail",
+   "evidence": "أحجام=[314, 61, 132, 148, 150] كيلوبايت · أكبر من 250=1",
+   "blocker": false,
+   "fix": "Blogger: اضغط الصورة قبل الرفع (WebP أو JPEG بجودة 80)."
+  },
+  {
+   "id": "5.5",
+   "stage": 5,
+   "title": "لا توجد ملفات تعطل تحميل المحتوى",
+   "status": "pass",
+   "evidence": "سكربتات رأس=1 · ستايلات=3",
+   "blocker": false,
+   "fix": "Blogger: شيل الأدوات الزايدة من القالب، وخلي السكربتات defer."
+  },
+  {
+   "id": "5.6",
+   "stage": 5,
+   "title": "LCP لا يتجاوز 2.5 ثانية",
+   "status": "not measured",
+   "evidence": "PageSpeed Insights مش متاح في التشغيل ده — القياس محتاج مصدر بيانات حقيقي",
+   "blocker": false,
+   "fix": "Blogger: اضغط صورة الغلاف وامنع تحميل الخطوط الزايدة."
+  },
+  {
+   "id": "5.7",
+   "stage": 5,
+   "title": "INP لا يتجاوز 200 مللي ثانية",
+   "status": "not measured",
+   "evidence": "PageSpeed Insights مش متاح في التشغيل ده — القياس محتاج مصدر بيانات حقيقي",
+   "blocker": false,
+   "fix": "Blogger: قلل سكربتات الإعلانات في أول التحميل."
+  },
+  {
+   "id": "5.8",
+   "stage": 5,
+   "title": "CLS لا يتجاوز 0.1",
+   "status": "not measured",
+   "evidence": "PageSpeed Insights مش متاح في التشغيل ده — القياس محتاج مصدر بيانات حقيقي",
+   "blocker": false,
+   "fix": "Blogger: حدد أبعاد الصور والمساحات الثابتة للإعلانات."
+  },
+  {
+   "id": "5.9",
+   "stage": 5,
+   "title": "لا توجد إعلانات أو نوافذ تحجب المحتوى",
+   "status": "fail",
+   "evidence": "سكربتات إعلانات متداخلة=['monetag', 'interstitial']",
+   "blocker": false,
+   "fix": "Blogger: شيل صيغ الإعلانات التداخلية (vignette / anchor / popunder) من AdSense."
+  },
+  {
+   "id": "6.1",
+   "stage": 6,
+   "title": "صفحة من نحن موجودة عند الحاجة",
+   "status": "fail",
+   "evidence": "صفحة عن الموقع: مش موجودة (لا بالرابط ولا بالعنوان)",
+   "blocker": false,
+   "fix": "Blogger: أنشئ صفحة /p/about.html واربطها في القائمة."
+  },
+  {
+   "id": "6.2",
+   "stage": 6,
+   "title": "صفحة اتصل بنا أو وسيلة تواصل",
+   "status": "fail",
+   "evidence": "صفحة تواصل: مش موجودة (لا بالرابط ولا بالعنوان)",
+   "blocker": false,
+   "fix": "Blogger: أنشئ صفحة /p/contact.html."
+  },
+  {
+   "id": "6.3",
+   "stage": 6,
+   "title": "سياسة الخصوصية موجودة عند الحاجة",
+   "status": "fail",
+   "evidence": "صفحة خصوصية: مش موجودة (لا بالرابط ولا بالعنوان)",
+   "blocker": false,
+   "fix": "Blogger: أنشئ صفحة /p/privacy.html واربطها في الفوتر."
+  },
+  {
+   "id": "6.4",
+   "stage": 6,
+   "title": "الشروط وإخلاء المسؤولية",
+   "status": "fail",
+   "evidence": "صفحة شروط: مش موجودة (لا بالرابط ولا بالعنوان)",
+   "blocker": false,
+   "fix": "Blogger: أنشئ صفحة /p/terms.html."
+  },
+  {
+   "id": "6.5",
+   "stage": 6,
+   "title": "بيانات المؤسسة أو الكاتب واضحة",
+   "status": "pass",
+   "evidence": "بيانات كاتب/ناشر",
+   "blocker": false,
+   "fix": "Blogger: اسم الكاتب في المقال وصفحة من نحن."
+  },
+  {
+   "id": "6.6",
+   "stage": 6,
+   "title": "Schema مناسبة لنوع الصفحة",
+   "status": "pass",
+   "evidence": "أنواع schema=['BlogPosting', 'BreadcrumbList', 'ListItem', 'Organization', 'WebSite']",
+   "blocker": false,
+   "fix": "Blogger: ضيف JSON-LD نوعه BlogPosting في القالب."
+  },
+  {
+   "id": "6.7",
+   "stage": 6,
+   "title": "لا توجد بيانات منظمة مضللة",
+   "status": "pass",
+   "evidence": "تقييمات في schema=لا",
+   "blocker": false,
+   "fix": "Blogger: شيل أي AggregateRating مزود من قالب أو إضافة."
+  },
+  {
+   "id": "6.8",
+   "stage": 6,
+   "title": "المعلومات التجارية متسقة",
+   "status": "na",
+   "evidence": "محتوى تجاري=مفيش",
+   "blocker": false,
+   "fix": "Blogger: راجع أي سعر مكتوب في مقال وطابقه بمصدره."
+  }
+ ],
+ "pages": [
+  {
+   "url": "https://balkona-khadra.blogspot.com/2026/12/balcony-pepper.html",
+   "type": "article",
+   "type_label": "مقال",
+   "sitemap": "include_if_pass",
+   "status": 200,
+   "type_why": "قاعدة URL لبلوجر: ^/\\d{4}/\\d{2}/[^/]+\\.html$",
+   "eligible": false,
+   "declared_type": null,
+   "unclassified": false,
+   "type_source": "url_rule",
+   "type_conflict": null,
+   "passed_oq": 11,
+   "passed_oq_any": 12,
+   "body_words": 997,
+   "excluded_words": {
+    "lists": 152,
+    "tables": 0,
+    "captions": 11,
+    "headings": 44,
+    "cta": 0,
+    "sources": 46,
+    "other": 217,
+    "total": 470
+   },
+   "words": 1290,
+   "words_independent": 1340,
+   "count_mismatch": true,
+   "title": "زراعة الفلفل في البلكونة: من الشتلة للحصاد | عالم واحد",
+   "reasons": [
+    {
+     "id": "oq.1",
+     "title": "1200 كلمة على الأقل",
+     "status": "fail",
+     "evidence": "كلمات المتن التحريري=997 (الحد 1200) · مستثنى: قوايم 152، كابشن 11، عناوين 44، بعد عنوان المصادر 46، أخرى 217 (إجمالي 470)"
+    }
+   ],
+   "warnings": [],
+   "oq": {
+    "oq.1": {
+     "pass": false,
+     "measured": true,
+     "status": "fail",
+     "evidence": "كلمات المتن التحريري=997 (الحد 1200) · مستثنى: قوايم 152، كابشن 11، عناوين 44، بعد عنوان المصادر 46، أخرى 217 (إجمالي 470)"
+    },
+    "oq.2": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "مؤسسات=6 ['britannica.com', 'missouribotanicalgarden.org', 'psu.edu', 'rhs.org.uk', 'ucanr.edu', 'wikimedia.org']"
+    },
+    "oq.3": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "غير ويكيميديا=5 ['britannica.com', 'missouribotanicalgarden.org', 'psu.edu', 'rhs.org.uk', 'ucanr.edu']"
+    },
+    "oq.4": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "روابط داخلية=7 · رابط الرئيسية=True"
+    },
+    "oq.5": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "جملة × أو ÷ بناتج=True"
+    },
+    "oq.5b": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "جملة بأي عملية بناتج=True"
+    },
+    "oq.6": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "روابط ميتة (داخلي+خارجي)=لا"
+    },
+    "oq.7": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "روابط داخلة=5"
+    },
+    "oq.8": {
+     "pass": true,
+     "evidence": "نفس العنوان على 1 موقع من 27 موقع متقاس"
+    },
+    "oq.9": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "canonical=https://balkona-khadra.blogspot.com/2026/12/balcony-pepper.html"
+    },
+    "oq.10": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "lang=ar dir=rtl"
+    },
+    "oq.11": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "مصادر مميزة=10 · نطاقات فوق السقف 3=صفر"
+    },
+    "oq.12": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "شكل واحد بـalt وصفي=True · صور=4 (المعلومة والترخيص مراجعة بشرية)"
+    }
+   },
+   "calc_review": [
+    {
+     "sentence": "ل بيتزرع على مسافة 45 سم بين النباتات، فبالكنة عرضها 30 سم وطولها 2 متر بتاخد 4 نباتات (2 ÷ 0.45 ≈ 4.4)",
+     "numbers": [
+      "45",
+      "30",
+      "2",
+      "4",
+      "2",
+      "0.45",
+      "4.4"
+     ],
+     "units": [
+      "سم",
+      "متر"
+     ],
+     "sign": "≈",
+     "ops": [
+      "÷"
+     ]
+    },
+    {
+     "sentence": "card-tag[data-label]');for(var i=0;i<tags",
+     "numbers": [
+      "0"
+     ],
+     "units": [],
+     "sign": "=",
+     "ops": []
+    },
+    {
+     "sentence": "forEach(function(lab){var u='/feeds/posts/summary/-/'+encodeURIComponent(lab)+'?alt=json&max-results=6';fetch(u)",
+     "numbers": [
+      "6"
+     ],
+     "units": [],
+     "sign": "=",
+     "ops": [
+      "+"
+     ]
+    }
+   ],
+   "checks": {
+    "oq.1": false,
+    "oq.2": true,
+    "oq.3": true,
+    "oq.4": true,
+    "oq.5": true,
+    "oq.5b": true,
+    "oq.6": true,
+    "oq.7": true,
+    "oq.8": true,
+    "oq.9": true,
+    "oq.10": true,
+    "oq.11": true,
+    "oq.12": true
+   },
+   "core": [
+    "oq.1",
+    "oq.2",
+    "oq.3",
+    "oq.4",
+    "oq.5",
+    "oq.6",
+    "oq.7",
+    "oq.8",
+    "oq.9",
+    "oq.10",
+    "oq.11",
+    "oq.12"
+   ]
+  },
+  {
+   "url": "https://balkona-khadra.blogspot.com/2026/12/blog-post.html",
+   "type": "article",
+   "type_label": "مقال",
+   "sitemap": "include_if_pass",
+   "status": 200,
+   "type_why": "قاعدة URL لبلوجر: ^/\\d{4}/\\d{2}/[^/]+\\.html$",
+   "eligible": false,
+   "declared_type": null,
+   "unclassified": false,
+   "type_source": "url_rule",
+   "type_conflict": null,
+   "passed_oq": 11,
+   "passed_oq_any": 12,
+   "body_words": 1039,
+   "excluded_words": {
+    "lists": 176,
+    "tables": 0,
+    "captions": 10,
+    "headings": 23,
+    "cta": 0,
+    "sources": 132,
+    "other": 217,
+    "total": 558
+   },
+   "words": 1417,
+   "words_independent": 1449,
+   "count_mismatch": false,
+   "title": "زراعة الطماطم في البلكونة: من البذرة للحصاد | عالم واحد",
+   "reasons": [
+    {
+     "id": "oq.1",
+     "title": "1200 كلمة على الأقل",
+     "status": "fail",
+     "evidence": "كلمات المتن التحريري=1039 (الحد 1200) · مستثنى: قوايم 176، كابشن 10، عناوين 23، بعد عنوان المصادر 132، أخرى 217 (إجمالي 558)"
+    }
+   ],
+   "warnings": [],
+   "oq": {
+    "oq.1": {
+     "pass": false,
+     "measured": true,
+     "status": "fail",
+     "evidence": "كلمات المتن التحريري=1039 (الحد 1200) · مستثنى: قوايم 176، كابشن 10، عناوين 23، بعد عنوان المصادر 132، أخرى 217 (إجمالي 558)"
+    },
+    "oq.2": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "مؤسسات=6 ['britannica.com', 'missouribotanicalgarden.org', 'psu.edu', 'rhs.org.uk', 'ucanr.edu', 'wikimedia.org']"
+    },
+    "oq.3": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "غير ويكيميديا=5 ['britannica.com', 'missouribotanicalgarden.org', 'psu.edu', 'rhs.org.uk', 'ucanr.edu']"
+    },
+    "oq.4": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "روابط داخلية=7 · رابط الرئيسية=True"
+    },
+    "oq.5": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "جملة × أو ÷ بناتج=True"
+    },
+    "oq.5b": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "جملة بأي عملية بناتج=True"
+    },
+    "oq.6": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "روابط ميتة (داخلي+خارجي)=لا"
+    },
+    "oq.7": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "روابط داخلة=9"
+    },
+    "oq.8": {
+     "pass": true,
+     "evidence": "نفس العنوان على 1 موقع من 27 موقع متقاس"
+    },
+    "oq.9": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "canonical=https://balkona-khadra.blogspot.com/2026/12/blog-post.html"
+    },
+    "oq.10": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "lang=ar dir=rtl"
+    },
+    "oq.11": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "مصادر مميزة=10 · نطاقات فوق السقف 3=صفر"
+    },
+    "oq.12": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "شكل واحد بـalt وصفي=True · صور=4 (المعلومة والترخيص مراجعة بشرية)"
+    }
+   },
+   "calc_review": [
+    {
+     "sentence": "وموسم الطماطم من الزراعة للحصاد حوالي 90 يوم، يعني 2 × 90 = 180 لتر لكل نبات في الموسم — رقم يستاهل تعرفه قبل ما تبدأ",
+     "numbers": [
+      "90",
+      "2",
+      "90",
+      "180"
+     ],
+     "units": [
+      "لتر",
+      "يوم"
+     ],
+     "sign": "=",
+     "ops": [
+      "×"
+     ]
+    },
+    {
+     "sentence": "card-tag[data-label]');for(var i=0;i<tags",
+     "numbers": [
+      "0"
+     ],
+     "units": [],
+     "sign": "=",
+     "ops": []
+    },
+    {
+     "sentence": "forEach(function(lab){var u='/feeds/posts/summary/-/'+encodeURIComponent(lab)+'?alt=json&max-results=6';fetch(u)",
+     "numbers": [
+      "6"
+     ],
+     "units": [],
+     "sign": "=",
+     "ops": [
+      "+"
+     ]
+    }
+   ],
+   "checks": {
+    "oq.1": false,
+    "oq.2": true,
+    "oq.3": true,
+    "oq.4": true,
+    "oq.5": true,
+    "oq.5b": true,
+    "oq.6": true,
+    "oq.7": true,
+    "oq.8": true,
+    "oq.9": true,
+    "oq.10": true,
+    "oq.11": true,
+    "oq.12": true
+   },
+   "core": [
+    "oq.1",
+    "oq.2",
+    "oq.3",
+    "oq.4",
+    "oq.5",
+    "oq.6",
+    "oq.7",
+    "oq.8",
+    "oq.9",
+    "oq.10",
+    "oq.11",
+    "oq.12"
+   ]
+  },
+  {
+   "url": "https://balkona-khadra.blogspot.com/2026/12/balcony-soil.html",
+   "type": "article",
+   "type_label": "مقال",
+   "sitemap": "include_if_pass",
+   "status": 200,
+   "type_why": "قاعدة URL لبلوجر: ^/\\d{4}/\\d{2}/[^/]+\\.html$",
+   "eligible": false,
+   "declared_type": null,
+   "unclassified": false,
+   "type_source": "url_rule",
+   "type_conflict": null,
+   "passed_oq": 11,
+   "passed_oq_any": 12,
+   "body_words": 1010,
+   "excluded_words": {
+    "lists": 162,
+    "tables": 0,
+    "captions": 17,
+    "headings": 47,
+    "cta": 0,
+    "sources": 36,
+    "other": 217,
+    "total": 479
+   },
+   "words": 1307,
+   "words_independent": 1376,
+   "count_mismatch": true,
+   "title": "تجهيز تربة البلكونة من الصفر: خليط وتصريف وتجديد | عالم واحد",
+   "reasons": [
+    {
+     "id": "oq.1",
+     "title": "1200 كلمة على الأقل",
+     "status": "fail",
+     "evidence": "كلمات المتن التحريري=1010 (الحد 1200) · مستثنى: قوايم 162، كابشن 17، عناوين 47، بعد عنوان المصادر 36، أخرى 217 (إجمالي 479)"
+    }
+   ],
+   "warnings": [],
+   "oq": {
+    "oq.1": {
+     "pass": false,
+     "measured": true,
+     "status": "fail",
+     "evidence": "كلمات المتن التحريري=1010 (الحد 1200) · مستثنى: قوايم 162، كابشن 17، عناوين 47، بعد عنوان المصادر 36، أخرى 217 (إجمالي 479)"
+    },
+    "oq.2": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "مؤسسات=6 ['britannica.com', 'missouribotanicalgarden.org', 'psu.edu', 'rhs.org.uk', 'ucanr.edu', 'wikimedia.org']"
+    },
+    "oq.3": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "غير ويكيميديا=5 ['britannica.com', 'missouribotanicalgarden.org', 'psu.edu', 'rhs.org.uk', 'ucanr.edu']"
+    },
+    "oq.4": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "روابط داخلية=7 · رابط الرئيسية=True"
+    },
+    "oq.5": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "جملة × أو ÷ بناتج=True"
+    },
+    "oq.5b": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "جملة بأي عملية بناتج=True"
+    },
+    "oq.6": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "روابط ميتة (داخلي+خارجي)=لا"
+    },
+    "oq.7": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "روابط داخلة=9"
+    },
+    "oq.8": {
+     "pass": true,
+     "evidence": "نفس العنوان على 1 موقع من 27 موقع متقاس"
+    },
+    "oq.9": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "canonical=https://balkona-khadra.blogspot.com/2026/12/balcony-soil.html"
+    },
+    "oq.10": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "lang=ar dir=rtl"
+    },
+    "oq.11": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "مصادر مميزة=10 · نطاقات فوق السقف 3=صفر"
+    },
+    "oq.12": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "شكل واحد بـalt وصفي=True · صور=5 (المعلومة والترخيص مراجعة بشرية)"
+    }
+   },
+   "calc_review": [
+    {
+     "sentence": "ها أعشاب تنفع تبدأ بيها في البلكونة من البذرة لشتلة طماطم قوية حساب الخلطة بالنسب: 20 لتر × 0.60 = 12 لتر طمي؛ 20 × 0.30 = 6 لتر كمبوست؛ 20 × 0.10 = 2 لتر بيرلايت",
+     "numbers": [
+      "20",
+      "0.60",
+      "12",
+      "20",
+      "0.30",
+      "6",
+      "20",
+      "0.10",
+      "2"
+     ],
+     "units": [
+      "كم",
+      "لتر"
+     ],
+     "sign": "=",
+     "ops": [
+      "×"
+     ]
+    },
+    {
+     "sentence": "والمجموع 12 + 6 + 2 = 20 لتر بالظبط",
+     "numbers": [
+      "12",
+      "6",
+      "2",
+      "20"
+     ],
+     "units": [
+      "لتر"
+     ],
+     "sign": "=",
+     "ops": [
+      "+"
+     ]
+    },
+    {
+     "sentence": "card-tag[data-label]');for(var i=0;i<tags",
+     "numbers": [
+      "0"
+     ],
+     "units": [],
+     "sign": "=",
+     "ops": []
+    },
+    {
+     "sentence": "forEach(function(lab){var u='/feeds/posts/summary/-/'+encodeURIComponent(lab)+'?alt=json&max-results=6';fetch(u)",
+     "numbers": [
+      "6"
+     ],
+     "units": [],
+     "sign": "=",
+     "ops": [
+      "+"
+     ]
+    }
+   ],
+   "checks": {
+    "oq.1": false,
+    "oq.2": true,
+    "oq.3": true,
+    "oq.4": true,
+    "oq.5": true,
+    "oq.5b": true,
+    "oq.6": true,
+    "oq.7": true,
+    "oq.8": true,
+    "oq.9": true,
+    "oq.10": true,
+    "oq.11": true,
+    "oq.12": true
+   },
+   "core": [
+    "oq.1",
+    "oq.2",
+    "oq.3",
+    "oq.4",
+    "oq.5",
+    "oq.6",
+    "oq.7",
+    "oq.8",
+    "oq.9",
+    "oq.10",
+    "oq.11",
+    "oq.12"
+   ]
+  },
+  {
+   "url": "https://balkona-khadra.blogspot.com/2026/12/watering-balcony_01690489602.html",
+   "type": "article",
+   "type_label": "مقال",
+   "sitemap": "include_if_pass",
+   "status": 200,
+   "type_why": "قاعدة URL لبلوجر: ^/\\d{4}/\\d{2}/[^/]+\\.html$",
+   "eligible": false,
+   "declared_type": null,
+   "unclassified": false,
+   "type_source": "url_rule",
+   "type_conflict": null,
+   "passed_oq": 11,
+   "passed_oq_any": 12,
+   "body_words": 955,
+   "excluded_words": {
+    "lists": 231,
+    "tables": 0,
+    "captions": 8,
+    "headings": 46,
+    "cta": 0,
+    "sources": 67,
+    "other": 217,
+    "total": 569
+   },
+   "words": 1341,
+   "words_independent": 1391,
+   "count_mismatch": true,
+   "title": "جدول ري نباتات البلكونة في الصيف: من العطش للغرق | عالم واحد",
+   "reasons": [
+    {
+     "id": "oq.1",
+     "title": "1200 كلمة على الأقل",
+     "status": "fail",
+     "evidence": "كلمات المتن التحريري=955 (الحد 1200) · مستثنى: قوايم 231، كابشن 8، عناوين 46، بعد عنوان المصادر 67، أخرى 217 (إجمالي 569)"
+    }
+   ],
+   "warnings": [],
+   "oq": {
+    "oq.1": {
+     "pass": false,
+     "measured": true,
+     "status": "fail",
+     "evidence": "كلمات المتن التحريري=955 (الحد 1200) · مستثنى: قوايم 231، كابشن 8، عناوين 46، بعد عنوان المصادر 67، أخرى 217 (إجمالي 569)"
+    },
+    "oq.2": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "مؤسسات=6 ['britannica.com', 'missouribotanicalgarden.org', 'psu.edu', 'rhs.org.uk', 'ucanr.edu', 'wikimedia.org']"
+    },
+    "oq.3": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "غير ويكيميديا=5 ['britannica.com', 'missouribotanicalgarden.org', 'psu.edu', 'rhs.org.uk', 'ucanr.edu']"
+    },
+    "oq.4": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "روابط داخلية=7 · رابط الرئيسية=True"
+    },
+    "oq.5": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "جملة × أو ÷ بناتج=True"
+    },
+    "oq.5b": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "جملة بأي عملية بناتج=True"
+    },
+    "oq.6": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "روابط ميتة (داخلي+خارجي)=لا"
+    },
+    "oq.7": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "روابط داخلة=9"
+    },
+    "oq.8": {
+     "pass": true,
+     "evidence": "نفس العنوان على 1 موقع من 27 موقع متقاس"
+    },
+    "oq.9": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "canonical=https://balkona-khadra.blogspot.com/2026/12/watering-balcony_01690489602.html"
+    },
+    "oq.10": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "lang=ar dir=rtl"
+    },
+    "oq.11": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "مصادر مميزة=10 · نطاقات فوق السقف 3=صفر"
+    },
+    "oq.12": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "شكل واحد بـalt وصفي=True · صور=5 (المعلومة والترخيص مراجعة بشرية)"
+    }
+   },
+   "calc_review": [
+    {
+     "sentence": "ها أعشاب تنفع تبدأ بيها في البلكونة من البذرة لشتلة طماطم قوية حساب التكلفة: 5 لتر/م²/يوم × 3 م² = 15 لتر يوميًا؛ × 30 يوم = 450 لتر شهريًا، أي 0.45 متر مكعب",
+     "numbers": [
+      "5",
+      "3",
+      "15",
+      "30",
+      "450",
+      "0.45"
+     ],
+     "units": [
+      "لتر",
+      "متر",
+      "يوم"
+     ],
+     "sign": "=",
+     "ops": [
+      "×"
+     ]
+    },
+    {
+     "sentence": "ولو سعر المتر المكعب 2 جنيه، فتكلفة ري البلكنة 0.45 × 2 = 0.9 جنيه في الشهر",
+     "numbers": [
+      "2",
+      "0.45",
+      "2",
+      "0.9"
+     ],
+     "units": [
+      "جنيه"
+     ],
+     "sign": "=",
+     "ops": [
+      "×"
+     ]
+    },
+    {
+     "sentence": "card-tag[data-label]');for(var i=0;i<tags",
+     "numbers": [
+      "0"
+     ],
+     "units": [],
+     "sign": "=",
+     "ops": []
+    },
+    {
+     "sentence": "forEach(function(lab){var u='/feeds/posts/summary/-/'+encodeURIComponent(lab)+'?alt=json&max-results=6';fetch(u)",
+     "numbers": [
+      "6"
+     ],
+     "units": [],
+     "sign": "=",
+     "ops": [
+      "+"
+     ]
+    }
+   ],
+   "checks": {
+    "oq.1": false,
+    "oq.2": true,
+    "oq.3": true,
+    "oq.4": true,
+    "oq.5": true,
+    "oq.5b": true,
+    "oq.6": true,
+    "oq.7": true,
+    "oq.8": true,
+    "oq.9": true,
+    "oq.10": true,
+    "oq.11": true,
+    "oq.12": true
+   },
+   "core": [
+    "oq.1",
+    "oq.2",
+    "oq.3",
+    "oq.4",
+    "oq.5",
+    "oq.6",
+    "oq.7",
+    "oq.8",
+    "oq.9",
+    "oq.10",
+    "oq.11",
+    "oq.12"
+   ]
+  },
+  {
+   "url": "https://balkona-khadra.blogspot.com/2026/12/balcony-fertilizer.html",
+   "type": "article",
+   "type_label": "مقال",
+   "sitemap": "include_if_pass",
+   "status": 200,
+   "type_why": "قاعدة URL لبلوجر: ^/\\d{4}/\\d{2}/[^/]+\\.html$",
+   "eligible": false,
+   "declared_type": null,
+   "unclassified": false,
+   "type_source": "url_rule",
+   "type_conflict": null,
+   "passed_oq": 11,
+   "passed_oq_any": 12,
+   "body_words": 986,
+   "excluded_words": {
+    "lists": 228,
+    "tables": 0,
+    "captions": 17,
+    "headings": 52,
+    "cta": 0,
+    "sources": 66,
+    "other": 217,
+    "total": 580
+   },
+   "words": 1387,
+   "words_independent": 1421,
+   "count_mismatch": false,
+   "title": "تسميد نباتات البلكونة: جرعة صح وميعاد صح | عالم واحد",
+   "reasons": [
+    {
+     "id": "oq.1",
+     "title": "1200 كلمة على الأقل",
+     "status": "fail",
+     "evidence": "كلمات المتن التحريري=986 (الحد 1200) · مستثنى: قوايم 228، كابشن 17، عناوين 52، بعد عنوان المصادر 66، أخرى 217 (إجمالي 580)"
+    }
+   ],
+   "warnings": [],
+   "oq": {
+    "oq.1": {
+     "pass": false,
+     "measured": true,
+     "status": "fail",
+     "evidence": "كلمات المتن التحريري=986 (الحد 1200) · مستثنى: قوايم 228، كابشن 17، عناوين 52، بعد عنوان المصادر 66، أخرى 217 (إجمالي 580)"
+    },
+    "oq.2": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "مؤسسات=6 ['britannica.com', 'missouribotanicalgarden.org', 'psu.edu', 'rhs.org.uk', 'ucanr.edu', 'wikimedia.org']"
+    },
+    "oq.3": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "غير ويكيميديا=5 ['britannica.com', 'missouribotanicalgarden.org', 'psu.edu', 'rhs.org.uk', 'ucanr.edu']"
+    },
+    "oq.4": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "روابط داخلية=7 · رابط الرئيسية=True"
+    },
+    "oq.5": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "جملة × أو ÷ بناتج=True"
+    },
+    "oq.5b": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "جملة بأي عملية بناتج=True"
+    },
+    "oq.6": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "روابط ميتة (داخلي+خارجي)=لا"
+    },
+    "oq.7": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "روابط داخلة=3"
+    },
+    "oq.8": {
+     "pass": true,
+     "evidence": "نفس العنوان على 1 موقع من 27 موقع متقاس"
+    },
+    "oq.9": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "canonical=https://balkona-khadra.blogspot.com/2026/12/balcony-fertilizer.html"
+    },
+    "oq.10": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "lang=ar dir=rtl"
+    },
+    "oq.11": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "مصادر مميزة=10 · نطاقات فوق السقف 3=صفر"
+    },
+    "oq.12": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "شكل واحد بـalt وصفي=True · صور=5 (المعلومة والترخيص مراجعة بشرية)"
+    }
+   },
+   "calc_review": [
+    {
+     "sentence": "وبالضرب: 6 أصص × 0.5 لتر = 3 لتر محلول، وبتخفيف 1:100 يعني 30 مل سماد مركز للجرة الواحدة",
+     "numbers": [
+      "6",
+      "0.5",
+      "3",
+      "1",
+      "100",
+      "30"
+     ],
+     "units": [
+      "سم",
+      "لتر",
+      "مل"
+     ],
+     "sign": "=",
+     "ops": [
+      "×"
+     ]
+    },
+    {
+     "sentence": "card-tag[data-label]');for(var i=0;i<tags",
+     "numbers": [
+      "0"
+     ],
+     "units": [],
+     "sign": "=",
+     "ops": []
+    },
+    {
+     "sentence": "forEach(function(lab){var u='/feeds/posts/summary/-/'+encodeURIComponent(lab)+'?alt=json&max-results=6';fetch(u)",
+     "numbers": [
+      "6"
+     ],
+     "units": [],
+     "sign": "=",
+     "ops": [
+      "+"
+     ]
+    }
+   ],
+   "checks": {
+    "oq.1": false,
+    "oq.2": true,
+    "oq.3": true,
+    "oq.4": true,
+    "oq.5": true,
+    "oq.5b": true,
+    "oq.6": true,
+    "oq.7": true,
+    "oq.8": true,
+    "oq.9": true,
+    "oq.10": true,
+    "oq.11": true,
+    "oq.12": true
+   },
+   "core": [
+    "oq.1",
+    "oq.2",
+    "oq.3",
+    "oq.4",
+    "oq.5",
+    "oq.6",
+    "oq.7",
+    "oq.8",
+    "oq.9",
+    "oq.10",
+    "oq.11",
+    "oq.12"
+   ]
+  },
+  {
+   "url": "https://balkona-khadra.blogspot.com/2026/12/balcony-pests.html",
+   "type": "article",
+   "type_label": "مقال",
+   "sitemap": "include_if_pass",
+   "status": 200,
+   "type_why": "قاعدة URL لبلوجر: ^/\\d{4}/\\d{2}/[^/]+\\.html$",
+   "eligible": false,
+   "declared_type": null,
+   "unclassified": false,
+   "type_source": "url_rule",
+   "type_conflict": null,
+   "passed_oq": 11,
+   "passed_oq_any": 12,
+   "body_words": 1053,
+   "excluded_words": {
+    "lists": 165,
+    "tables": 0,
+    "captions": 15,
+    "headings": 51,
+    "cta": 0,
+    "sources": 58,
+    "other": 217,
+    "total": 506
+   },
+   "words": 1387,
+   "words_independent": 1424,
+   "count_mismatch": false,
+   "title": "الآفات اللي بتظهر في البلكونة وإزاي تتعامل معاها | عالم واحد",
+   "reasons": [
+    {
+     "id": "oq.1",
+     "title": "1200 كلمة على الأقل",
+     "status": "fail",
+     "evidence": "كلمات المتن التحريري=1053 (الحد 1200) · مستثنى: قوايم 165، كابشن 15، عناوين 51، بعد عنوان المصادر 58، أخرى 217 (إجمالي 506)"
+    }
+   ],
+   "warnings": [],
+   "oq": {
+    "oq.1": {
+     "pass": false,
+     "measured": true,
+     "status": "fail",
+     "evidence": "كلمات المتن التحريري=1053 (الحد 1200) · مستثنى: قوايم 165، كابشن 15، عناوين 51، بعد عنوان المصادر 58، أخرى 217 (إجمالي 506)"
+    },
+    "oq.2": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "مؤسسات=6 ['britannica.com', 'missouribotanicalgarden.org', 'psu.edu', 'rhs.org.uk', 'ucanr.edu', 'wikimedia.org']"
+    },
+    "oq.3": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "غير ويكيميديا=5 ['britannica.com', 'missouribotanicalgarden.org', 'psu.edu', 'rhs.org.uk', 'ucanr.edu']"
+    },
+    "oq.4": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "روابط داخلية=7 · رابط الرئيسية=True"
+    },
+    "oq.5": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "جملة × أو ÷ بناتج=True"
+    },
+    "oq.5b": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "جملة بأي عملية بناتج=True"
+    },
+    "oq.6": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "روابط ميتة (داخلي+خارجي)=لا"
+    },
+    "oq.7": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "روابط داخلة=9"
+    },
+    "oq.8": {
+     "pass": true,
+     "evidence": "نفس العنوان على 1 موقع من 27 موقع متقاس"
+    },
+    "oq.9": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "canonical=https://balkona-khadra.blogspot.com/2026/12/balcony-pests.html"
+    },
+    "oq.10": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "lang=ar dir=rtl"
+    },
+    "oq.11": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "مصادر مميزة=10 · نطاقات فوق السقف 3=صفر"
+    },
+    "oq.12": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "شكل واحد بـalt وصفي=True · صور=4 (المعلومة والترخيص مراجعة بشرية)"
+    }
+   },
+   "calc_review": [
+    {
+     "sentence": "وبالقسمة: 1,000 ÷ 100 = 10 جرام صابون لكل لتر عند تركيز 1%، و1,000 ÷ 50 = 20 جرام عند 2%، وده اللي بيخلي لتر واحد كفاية لعشرة متر مربع من الأوراق",
+     "numbers": [
+      "1,000",
+      "100",
+      "10",
+      "1",
+      "1,000",
+      "50",
+      "20",
+      "2"
+     ],
+     "units": [
+      "%",
+      "جرام"
+     ],
+     "sign": "=",
+     "ops": [
+      "÷"
+     ]
+    },
+    {
+     "sentence": "card-tag[data-label]');for(var i=0;i<tags",
+     "numbers": [
+      "0"
+     ],
+     "units": [],
+     "sign": "=",
+     "ops": []
+    },
+    {
+     "sentence": "forEach(function(lab){var u='/feeds/posts/summary/-/'+encodeURIComponent(lab)+'?alt=json&max-results=6';fetch(u)",
+     "numbers": [
+      "6"
+     ],
+     "units": [],
+     "sign": "=",
+     "ops": [
+      "+"
+     ]
+    }
+   ],
+   "checks": {
+    "oq.1": false,
+    "oq.2": true,
+    "oq.3": true,
+    "oq.4": true,
+    "oq.5": true,
+    "oq.5b": true,
+    "oq.6": true,
+    "oq.7": true,
+    "oq.8": true,
+    "oq.9": true,
+    "oq.10": true,
+    "oq.11": true,
+    "oq.12": true
+   },
+   "core": [
+    "oq.1",
+    "oq.2",
+    "oq.3",
+    "oq.4",
+    "oq.5",
+    "oq.6",
+    "oq.7",
+    "oq.8",
+    "oq.9",
+    "oq.10",
+    "oq.11",
+    "oq.12"
+   ]
+  },
+  {
+   "url": "https://balkona-khadra.blogspot.com/2026/12/balcony-herbs.html",
+   "type": "article",
+   "type_label": "مقال",
+   "sitemap": "include_if_pass",
+   "status": 200,
+   "type_why": "قاعدة URL لبلوجر: ^/\\d{4}/\\d{2}/[^/]+\\.html$",
+   "eligible": false,
+   "declared_type": null,
+   "unclassified": false,
+   "type_source": "url_rule",
+   "type_conflict": null,
+   "passed_oq": 11,
+   "passed_oq_any": 12,
+   "body_words": 1064,
+   "excluded_words": {
+    "lists": 160,
+    "tables": 0,
+    "captions": 12,
+    "headings": 36,
+    "cta": 0,
+    "sources": 64,
+    "other": 217,
+    "total": 489
+   },
+   "words": 1374,
+   "words_independent": 1410,
+   "count_mismatch": false,
+   "title": "أعشاب تنفع تبدأ بيها في البلكونة: نعناع وريحان وزعتر | عالم واحد",
+   "reasons": [
+    {
+     "id": "oq.1",
+     "title": "1200 كلمة على الأقل",
+     "status": "fail",
+     "evidence": "كلمات المتن التحريري=1064 (الحد 1200) · مستثنى: قوايم 160، كابشن 12، عناوين 36، بعد عنوان المصادر 64، أخرى 217 (إجمالي 489)"
+    }
+   ],
+   "warnings": [],
+   "oq": {
+    "oq.1": {
+     "pass": false,
+     "measured": true,
+     "status": "fail",
+     "evidence": "كلمات المتن التحريري=1064 (الحد 1200) · مستثنى: قوايم 160، كابشن 12، عناوين 36، بعد عنوان المصادر 64، أخرى 217 (إجمالي 489)"
+    },
+    "oq.2": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "مؤسسات=6 ['britannica.com', 'missouribotanicalgarden.org', 'psu.edu', 'rhs.org.uk', 'ucanr.edu', 'wikimedia.org']"
+    },
+    "oq.3": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "غير ويكيميديا=5 ['britannica.com', 'missouribotanicalgarden.org', 'psu.edu', 'rhs.org.uk', 'ucanr.edu']"
+    },
+    "oq.4": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "روابط داخلية=7 · رابط الرئيسية=True"
+    },
+    "oq.5": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "جملة × أو ÷ بناتج=True"
+    },
+    "oq.5b": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "جملة بأي عملية بناتج=True"
+    },
+    "oq.6": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "روابط ميتة (داخلي+خارجي)=لا"
+    },
+    "oq.7": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "روابط داخلة=6"
+    },
+    "oq.8": {
+     "pass": true,
+     "evidence": "نفس العنوان على 1 موقع من 27 موقع متقاس"
+    },
+    "oq.9": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "canonical=https://balkona-khadra.blogspot.com/2026/12/balcony-herbs.html"
+    },
+    "oq.10": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "lang=ar dir=rtl"
+    },
+    "oq.11": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "مصادر مميزة=10 · نطاقات فوق السقف 3=صفر"
+    },
+    "oq.12": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "شكل واحد بـalt وصفي=True · صور=5 (المعلومة والترخيص مراجعة بشرية)"
+    }
+   },
+   "calc_review": [
+    {
+     "sentence": "وبالضرب: 15 × 4 = 60 جرام أوراق في الموسم من نبات واحد، يعني كوباية شاي كل يوم تقريبًا",
+     "numbers": [
+      "15",
+      "4",
+      "60"
+     ],
+     "units": [
+      "جرام"
+     ],
+     "sign": "=",
+     "ops": [
+      "×"
+     ]
+    },
+    {
+     "sentence": "card-tag[data-label]');for(var i=0;i<tags",
+     "numbers": [
+      "0"
+     ],
+     "units": [],
+     "sign": "=",
+     "ops": []
+    },
+    {
+     "sentence": "forEach(function(lab){var u='/feeds/posts/summary/-/'+encodeURIComponent(lab)+'?alt=json&max-results=6';fetch(u)",
+     "numbers": [
+      "6"
+     ],
+     "units": [],
+     "sign": "=",
+     "ops": [
+      "+"
+     ]
+    }
+   ],
+   "checks": {
+    "oq.1": false,
+    "oq.2": true,
+    "oq.3": true,
+    "oq.4": true,
+    "oq.5": true,
+    "oq.5b": true,
+    "oq.6": true,
+    "oq.7": true,
+    "oq.8": true,
+    "oq.9": true,
+    "oq.10": true,
+    "oq.11": true,
+    "oq.12": true
+   },
+   "core": [
+    "oq.1",
+    "oq.2",
+    "oq.3",
+    "oq.4",
+    "oq.5",
+    "oq.6",
+    "oq.7",
+    "oq.8",
+    "oq.9",
+    "oq.10",
+    "oq.11",
+    "oq.12"
+   ]
+  },
+  {
+   "url": "https://balkona-khadra.blogspot.com/2026/12/tomato-seedling.html",
+   "type": "article",
+   "type_label": "مقال",
+   "sitemap": "include_if_pass",
+   "status": 200,
+   "type_why": "قاعدة URL لبلوجر: ^/\\d{4}/\\d{2}/[^/]+\\.html$",
+   "eligible": false,
+   "declared_type": null,
+   "unclassified": false,
+   "type_source": "url_rule",
+   "type_conflict": null,
+   "passed_oq": 11,
+   "passed_oq_any": 12,
+   "body_words": 992,
+   "excluded_words": {
+    "lists": 181,
+    "tables": 0,
+    "captions": 14,
+    "headings": 44,
+    "cta": 0,
+    "sources": 76,
+    "other": 217,
+    "total": 532
+   },
+   "words": 1346,
+   "words_independent": 1399,
+   "count_mismatch": true,
+   "title": "من البذرة لشتلة طماطم قوية: ضوء ونقل وري | عالم واحد",
+   "reasons": [
+    {
+     "id": "oq.1",
+     "title": "1200 كلمة على الأقل",
+     "status": "fail",
+     "evidence": "كلمات المتن التحريري=992 (الحد 1200) · مستثنى: قوايم 181، كابشن 14، عناوين 44، بعد عنوان المصادر 76، أخرى 217 (إجمالي 532)"
+    }
+   ],
+   "warnings": [],
+   "oq": {
+    "oq.1": {
+     "pass": false,
+     "measured": true,
+     "status": "fail",
+     "evidence": "كلمات المتن التحريري=992 (الحد 1200) · مستثنى: قوايم 181، كابشن 14، عناوين 44، بعد عنوان المصادر 76، أخرى 217 (إجمالي 532)"
+    },
+    "oq.2": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "مؤسسات=6 ['britannica.com', 'missouribotanicalgarden.org', 'psu.edu', 'rhs.org.uk', 'ucanr.edu', 'wikimedia.org']"
+    },
+    "oq.3": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "غير ويكيميديا=5 ['britannica.com', 'missouribotanicalgarden.org', 'psu.edu', 'rhs.org.uk', 'ucanr.edu']"
+    },
+    "oq.4": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "روابط داخلية=7 · رابط الرئيسية=True"
+    },
+    "oq.5": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "جملة × أو ÷ بناتج=True"
+    },
+    "oq.5b": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "جملة بأي عملية بناتج=True"
+    },
+    "oq.6": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "روابط ميتة (داخلي+خارجي)=لا"
+    },
+    "oq.7": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "روابط داخلة=5"
+    },
+    "oq.8": {
+     "pass": true,
+     "evidence": "نفس العنوان على 1 موقع من 27 موقع متقاس"
+    },
+    "oq.9": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "canonical=https://balkona-khadra.blogspot.com/2026/12/tomato-seedling.html"
+    },
+    "oq.10": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "lang=ar dir=rtl"
+    },
+    "oq.11": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "مصادر مميزة=10 · نطاقات فوق السقف 3=صفر"
+    },
+    "oq.12": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "شكل واحد بـalt وصفي=True · صور=5 (المعلومة والترخيص مراجعة بشرية)"
+    }
+   },
+   "calc_review": [
+    {
+     "sentence": "أ بيها في البلكونة حساب بالنِسَب: لو زرعت 10 خلايا وكل خلية فيها 3 بذور احتياطًا، يبقى 10 × 3 = 30 بذرة",
+     "numbers": [
+      "10",
+      "3",
+      "10",
+      "3",
+      "30"
+     ],
+     "units": [],
+     "sign": "=",
+     "ops": [
+      "×"
+     ]
+    },
+    {
+     "sentence": "وبنسبة نجاح 70%، المتوقع 30 × 0.7 = 21 شتلة سليمة — أكتر من احتياجك، فتقدر تختار الأقوى",
+     "numbers": [
+      "70",
+      "30",
+      "0.7",
+      "21"
+     ],
+     "units": [
+      "%"
+     ],
+     "sign": "=",
+     "ops": [
+      "×"
+     ]
+    },
+    {
+     "sentence": "card-tag[data-label]');for(var i=0;i<tags",
+     "numbers": [
+      "0"
+     ],
+     "units": [],
+     "sign": "=",
+     "ops": []
+    },
+    {
+     "sentence": "forEach(function(lab){var u='/feeds/posts/summary/-/'+encodeURIComponent(lab)+'?alt=json&max-results=6';fetch(u)",
+     "numbers": [
+      "6"
+     ],
+     "units": [],
+     "sign": "=",
+     "ops": [
+      "+"
+     ]
+    }
+   ],
+   "checks": {
+    "oq.1": false,
+    "oq.2": true,
+    "oq.3": true,
+    "oq.4": true,
+    "oq.5": true,
+    "oq.5b": true,
+    "oq.6": true,
+    "oq.7": true,
+    "oq.8": true,
+    "oq.9": true,
+    "oq.10": true,
+    "oq.11": true,
+    "oq.12": true
+   },
+   "core": [
+    "oq.1",
+    "oq.2",
+    "oq.3",
+    "oq.4",
+    "oq.5",
+    "oq.6",
+    "oq.7",
+    "oq.8",
+    "oq.9",
+    "oq.10",
+    "oq.11",
+    "oq.12"
+   ]
+  },
+  {
+   "url": "https://balkona-khadra.blogspot.com/2026/12/balcony-lettuce.html",
+   "type": "article",
+   "type_label": "مقال",
+   "sitemap": "include_if_pass",
+   "status": 200,
+   "type_why": "قاعدة URL لبلوجر: ^/\\d{4}/\\d{2}/[^/]+\\.html$",
+   "eligible": false,
+   "declared_type": null,
+   "unclassified": false,
+   "type_source": "url_rule",
+   "type_conflict": null,
+   "passed_oq": 10,
+   "passed_oq_any": 11,
+   "body_words": 976,
+   "excluded_words": {
+    "lists": 178,
+    "tables": 0,
+    "captions": 11,
+    "headings": 44,
+    "cta": 0,
+    "sources": 67,
+    "other": 217,
+    "total": 517
+   },
+   "words": 1318,
+   "words_independent": 1358,
+   "count_mismatch": true,
+   "title": "زراعة الخس والجرجير في البلكونة: سلطة من بيتك | عالم واحد",
+   "reasons": [
+    {
+     "id": "oq.1",
+     "title": "1200 كلمة على الأقل",
+     "status": "fail",
+     "evidence": "كلمات المتن التحريري=976 (الحد 1200) · مستثنى: قوايم 178، كابشن 11، عناوين 44، بعد عنوان المصادر 67، أخرى 217 (إجمالي 517)"
+    },
+    {
+     "id": "oq.7",
+     "title": "الصفحة مش يتيمة",
+     "status": "fail",
+     "evidence": "روابط داخلة=0"
+    }
+   ],
+   "warnings": [],
+   "oq": {
+    "oq.1": {
+     "pass": false,
+     "measured": true,
+     "status": "fail",
+     "evidence": "كلمات المتن التحريري=976 (الحد 1200) · مستثنى: قوايم 178، كابشن 11، عناوين 44، بعد عنوان المصادر 67، أخرى 217 (إجمالي 517)"
+    },
+    "oq.2": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "مؤسسات=6 ['britannica.com', 'missouribotanicalgarden.org', 'psu.edu', 'rhs.org.uk', 'ucanr.edu', 'wikimedia.org']"
+    },
+    "oq.3": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "غير ويكيميديا=5 ['britannica.com', 'missouribotanicalgarden.org', 'psu.edu', 'rhs.org.uk', 'ucanr.edu']"
+    },
+    "oq.4": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "روابط داخلية=7 · رابط الرئيسية=True"
+    },
+    "oq.5": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "جملة × أو ÷ بناتج=True"
+    },
+    "oq.5b": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "جملة بأي عملية بناتج=True"
+    },
+    "oq.6": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "روابط ميتة (داخلي+خارجي)=لا"
+    },
+    "oq.7": {
+     "pass": false,
+     "measured": true,
+     "status": "fail",
+     "evidence": "روابط داخلة=0"
+    },
+    "oq.8": {
+     "pass": true,
+     "evidence": "نفس العنوان على 1 موقع من 27 موقع متقاس"
+    },
+    "oq.9": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "canonical=https://balkona-khadra.blogspot.com/2026/12/balcony-lettuce.html"
+    },
+    "oq.10": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "lang=ar dir=rtl"
+    },
+    "oq.11": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "مصادر مميزة=10 · نطاقات فوق السقف 3=صفر"
+    },
+    "oq.12": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "شكل واحد بـalt وصفي=True · صور=5 (المعلومة والترخيص مراجعة بشرية)"
+    }
+   },
+   "calc_review": [
+    {
+     "sentence": "حساب المساحة: الخس بيحتاج 25 سم بين النباتات، فصندوق بطول 60 سم بياخد نباتين في الصف (60 ÷ 25 ≈ 2.4)",
+     "numbers": [
+      "25",
+      "60",
+      "60",
+      "25",
+      "2.4"
+     ],
+     "units": [
+      "سم"
+     ],
+     "sign": "≈",
+     "ops": [
+      "÷"
+     ]
+    },
+    {
+     "sentence": "card-tag[data-label]');for(var i=0;i<tags",
+     "numbers": [
+      "0"
+     ],
+     "units": [],
+     "sign": "=",
+     "ops": []
+    },
+    {
+     "sentence": "forEach(function(lab){var u='/feeds/posts/summary/-/'+encodeURIComponent(lab)+'?alt=json&max-results=6';fetch(u)",
+     "numbers": [
+      "6"
+     ],
+     "units": [],
+     "sign": "=",
+     "ops": [
+      "+"
+     ]
+    }
+   ],
+   "checks": {
+    "oq.1": false,
+    "oq.2": true,
+    "oq.3": true,
+    "oq.4": true,
+    "oq.5": true,
+    "oq.5b": true,
+    "oq.6": true,
+    "oq.7": false,
+    "oq.8": true,
+    "oq.9": true,
+    "oq.10": true,
+    "oq.11": true,
+    "oq.12": true
+   },
+   "core": [
+    "oq.1",
+    "oq.2",
+    "oq.3",
+    "oq.4",
+    "oq.5",
+    "oq.6",
+    "oq.7",
+    "oq.8",
+    "oq.9",
+    "oq.10",
+    "oq.11",
+    "oq.12"
+   ]
+  },
+  {
+   "url": "https://balkona-khadra.blogspot.com/2026/12/balcony-strawberry.html",
+   "type": "article",
+   "type_label": "مقال",
+   "sitemap": "include_if_pass",
+   "status": 200,
+   "type_why": "قاعدة URL لبلوجر: ^/\\d{4}/\\d{2}/[^/]+\\.html$",
+   "eligible": false,
+   "declared_type": null,
+   "unclassified": false,
+   "type_source": "url_rule",
+   "type_conflict": null,
+   "passed_oq": 10,
+   "passed_oq_any": 11,
+   "body_words": 1069,
+   "excluded_words": {
+    "lists": 146,
+    "tables": 0,
+    "captions": 8,
+    "headings": 37,
+    "cta": 0,
+    "sources": 66,
+    "other": 217,
+    "total": 474
+   },
+   "words": 1368,
+   "words_independent": 1411,
+   "count_mismatch": true,
+   "title": "زراعة الفراولة في البلكونة: من الشتلة للحصاد | عالم واحد",
+   "reasons": [
+    {
+     "id": "oq.1",
+     "title": "1200 كلمة على الأقل",
+     "status": "fail",
+     "evidence": "كلمات المتن التحريري=1069 (الحد 1200) · مستثنى: قوايم 146، كابشن 8، عناوين 37، بعد عنوان المصادر 66، أخرى 217 (إجمالي 474)"
+    },
+    {
+     "id": "oq.7",
+     "title": "الصفحة مش يتيمة",
+     "status": "fail",
+     "evidence": "روابط داخلة=0"
+    }
+   ],
+   "warnings": [],
+   "oq": {
+    "oq.1": {
+     "pass": false,
+     "measured": true,
+     "status": "fail",
+     "evidence": "كلمات المتن التحريري=1069 (الحد 1200) · مستثنى: قوايم 146، كابشن 8، عناوين 37، بعد عنوان المصادر 66، أخرى 217 (إجمالي 474)"
+    },
+    "oq.2": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "مؤسسات=6 ['britannica.com', 'missouribotanicalgarden.org', 'psu.edu', 'rhs.org.uk', 'ucanr.edu', 'wikimedia.org']"
+    },
+    "oq.3": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "غير ويكيميديا=5 ['britannica.com', 'missouribotanicalgarden.org', 'psu.edu', 'rhs.org.uk', 'ucanr.edu']"
+    },
+    "oq.4": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "روابط داخلية=7 · رابط الرئيسية=True"
+    },
+    "oq.5": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "جملة × أو ÷ بناتج=True"
+    },
+    "oq.5b": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "جملة بأي عملية بناتج=True"
+    },
+    "oq.6": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "روابط ميتة (داخلي+خارجي)=لا"
+    },
+    "oq.7": {
+     "pass": false,
+     "measured": true,
+     "status": "fail",
+     "evidence": "روابط داخلة=0"
+    },
+    "oq.8": {
+     "pass": true,
+     "evidence": "نفس العنوان على 1 موقع من 27 موقع متقاس"
+    },
+    "oq.9": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "canonical=https://balkona-khadra.blogspot.com/2026/12/balcony-strawberry.html"
+    },
+    "oq.10": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "lang=ar dir=rtl"
+    },
+    "oq.11": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "مصادر مميزة=10 · نطاقات فوق السقف 3=صفر"
+    },
+    "oq.12": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "شكل واحد بـalt وصفي=True · صور=5 (المعلومة والترخيص مراجعة بشرية)"
+    }
+   },
+   "calc_review": [
+    {
+     "sentence": "وبالضرب: 4 × 200 = 800 جرام، و4 × 300 = 1,200 جرام من الكنّة الواحدة في الموسم، يعني حوالي كيلو فراولة من مساحة مترين",
+     "numbers": [
+      "4",
+      "200",
+      "800",
+      "4",
+      "300",
+      "1,200"
+     ],
+     "units": [
+      "جرام"
+     ],
+     "sign": "=",
+     "ops": [
+      "×"
+     ]
+    },
+    {
+     "sentence": "card-tag[data-label]');for(var i=0;i<tags",
+     "numbers": [
+      "0"
+     ],
+     "units": [],
+     "sign": "=",
+     "ops": []
+    },
+    {
+     "sentence": "forEach(function(lab){var u='/feeds/posts/summary/-/'+encodeURIComponent(lab)+'?alt=json&max-results=6';fetch(u)",
+     "numbers": [
+      "6"
+     ],
+     "units": [],
+     "sign": "=",
+     "ops": [
+      "+"
+     ]
+    }
+   ],
+   "checks": {
+    "oq.1": false,
+    "oq.2": true,
+    "oq.3": true,
+    "oq.4": true,
+    "oq.5": true,
+    "oq.5b": true,
+    "oq.6": true,
+    "oq.7": false,
+    "oq.8": true,
+    "oq.9": true,
+    "oq.10": true,
+    "oq.11": true,
+    "oq.12": true
+   },
+   "core": [
+    "oq.1",
+    "oq.2",
+    "oq.3",
+    "oq.4",
+    "oq.5",
+    "oq.6",
+    "oq.7",
+    "oq.8",
+    "oq.9",
+    "oq.10",
+    "oq.11",
+    "oq.12"
+   ]
+  }
+ ],
+ "fingerprint": "f2488edd8edc252c:10",
+ "spec_hash": "438c8ce75505d073",
+ "confirmed_unchanged_at": "2026-12-15T22:37:01+0000",
+ "unchanged_runs": 1
+}
