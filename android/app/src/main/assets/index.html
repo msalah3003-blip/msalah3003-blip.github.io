@@ -9938,7 +9938,13 @@ VIEWS.num=async()=>{
   const nf=privateSectionFrom(mn,'number_entries');
   const REG=(rg&&rg.ok&&rg.data&&Array.isArray(rg.data.channels))?rg.data:null;
   const F=(nf&&nf.ok&&nf.data&&Array.isArray(nf.data.entries))?nf.data:null;
-  const C=(cs&&cs.ok&&cs.data&&Array.isArray(cs.data.channels))?cs.data:null;
+  let C=(cs&&cs.ok&&cs.data&&Array.isArray(cs.data.channels))?cs.data:null;
+  /* 16 Dec: a dead channel read must not leave the screen with no numbers. The app carries a saved
+     copy; it is shown, and it says it is saved, with its age - the same behaviour as the links screen. */
+  let CSaved=null;
+  if(!C&&typeof BUNDLED!=='undefined'&&BUNDLED['channel-stats']&&Array.isArray(BUNDLED['channel-stats'].channels)){
+    CSaved=BUNDLED['channel-stats'];C=CSaved;
+  }
   const M=(mn&&mn.ok&&mn.data&&Array.isArray(mn.data.accounts))?mn.data:null;
   const O=(ow&&ow.ok&&ow.data&&typeof ow.data==='object')?ow.data:null;
   let h='<div class="card mut" style="line-height:1.9">كل رقم هنا من مصدره، ومعه وقت قراءته. مفيش جمع بين عملات مختلفة، واللي ما اتقراش مكتوب «غير متاح» بسببه — مش صفر.</div>';
@@ -9961,15 +9967,19 @@ VIEWS.num=async()=>{
   chRows.forEach(x=>{['subscribers','views','videos'].forEach(k=>{const p=x['prev_'+k];if(isNum(p)&&isNum(x[k])&&p!==x[k])chUnst.push({name:x.name||x.id,k:k,prev:p,cur:x[k],prevAt:x.prev_read_at,curAt:x.read_at});});});
   const chUnstNames=[];chUnst.forEach(u=>{if(chUnstNames.indexOf(u.name)<0)chUnstNames.push(u.name);});
   h+='<div class="kpis">'+kpi('users','c-pri','قنوات في القائمة',chRows.length)+kpi('users','c-ok','مقروءة',srvRows.length)+
-     kpi('film','c-pri','فيديوهات عامة',(vidsSum!==null&&!chTooOld)?ppN(vidsSum):'غير متاح')+
+     kpi('film','c-pri','فيديوهات عامة',(vidsSum!==null&&(!chTooOld||!!CSaved))?ppN(vidsSum):'غير متاح')+
      (pend?kpi('alert','c-warn','بدون قراءة',pend):'')+
-     kpi('eye','c-ok','مشاهدات الفيديوهات المنشورة',(views.length&&!chTooOld)?ppN(views.reduce((a,b)=>a+b,0)):'غير متاح')+
-     kpi('users','c-warn','إجمالي المشتركين',(subs.length&&!chTooOld)?ppN(subs.reduce((a,b)=>a+b,0)):'غير متاح')+'</div>';
-  if(C)h+='<div class="mut" style="font-size:11.5px;line-height:1.8;margin:-2px 0 8px">'+(chF.lvl==='ok'?'الإجماليين فوق من قراءة <bdi dir="ltr">'+esc(eaDT(C.generated_at))+'</bdi> · '+numAgeTxt(C.generated_at)+' · قراءات: '+ppN(subs.length)+' مشتركين و'+ppN(views.length)+' مشاهدات من '+ppN(chRows.length)+' قناة':'<span style="color:var(--warn)">الأرقام دي مش الحالة الحالية</span> — آخر قراءة <bdi dir="ltr">'+esc(eaDT(C.generated_at))+'</bdi> ('+esc(qAge(C.generated_at))+')'+(chTooOld?' — الإجماليين مش معروضين لأن القراءة قديمة.':''))+'</div>';
+     kpi('eye','c-ok','مشاهدات الفيديوهات المنشورة',(views.length&&(!chTooOld||!!CSaved))?ppN(views.reduce((a,b)=>a+b,0)):'غير متاح')+
+     kpi('users','c-warn','إجمالي المشتركين',(subs.length&&(!chTooOld||!!CSaved))?ppN(subs.reduce((a,b)=>a+b,0)):'غير متاح')+'</div>';
+  if(C)h+='<div class="mut" style="font-size:11.5px;line-height:1.8;margin:-2px 0 8px">'+(chF.lvl==='ok'?'الإجماليين فوق من قراءة <bdi dir="ltr">'+esc(eaDT(C.generated_at))+'</bdi> · '+numAgeTxt(C.generated_at)+' · قراءات: '+ppN(subs.length)+' مشتركين و'+ppN(views.length)+' مشاهدات من '+ppN(chRows.length)+' قناة':'<span style="color:var(--warn)">الأرقام دي مش الحالة الحالية</span> — آخر قراءة <bdi dir="ltr">'+esc(eaDT(C.generated_at))+'</bdi> ('+esc(qAge(C.generated_at))+')'+((chTooOld&&!CSaved)?' — الإجماليين مش معروضين لأن القراءة قديمة.':(CSaved?' — الأرقام والإجماليات من النسخة المحفوظة، مش قراءة حية.':'')))+'</div>';
   h+='<div class="mut" style="font-size:11.5px;line-height:1.85;margin:-2px 0 8px">فيديوهات عامة على القنوات المسجّلة — الخاصة وغير المدرجة مش محسوبة'+(C?' · العدد من قراءة <bdi dir="ltr">'+esc(eaDT(C.generated_at))+'</bdi> ('+esc(qAge(C.generated_at))+')':'')+'.</div>';
   if(C&&chUnstNames.length)h+='<div class="mut" style="font-size:11.5px;line-height:1.85;margin:-4px 0 8px;color:var(--warn)">الإجمالي فوق مش نهائي: '+ppN(chUnstNames.length)+' قناة قراءتها غير مستقرة ('+chUnstNames.map(n=>esc(n)).join('، ')+').</div>';
   if(!REG)h+='<div class="card" style="font-size:12px;line-height:1.85;border:1px solid var(--warn)"><b style="color:var(--warn)">سجل القنوات ما اتقراش دلوقتي.</b> القايمة تحت فيها القنوات اللي السيرفر قرأ أرقامها بس، فممكن يكون ناقص منها قنوات مسجّلة. هتظهر أول ما السجل يتقرا.</div>';
   if(pend)h+='<div class="card mut" style="font-size:12px;line-height:1.85">القائمة فيها '+ppN(chRows.length)+' قناة: '+ppN(srvRows.length)+' مقروءة و'+ppN(pend)+' لسه من غير قراءة. الإجماليين فوق من المقروءة بس، واللي من غير قراءة تحت في القايمة مكتوب عليه «غير متاح» وسببه.</div>';
+  if(CSaved)h+='<div class="card" style="border:2px solid var(--warn);line-height:1.9">'
++'<b style="color:var(--warn)">بيانات محفوظة داخل التطبيق، وليست قراءة حية</b>'
++'<div class="mut" style="margin-top:6px">قراءة القنوات ما رجعتش دلوقتي، فالأرقام تحت من النسخة المحفوظة في التطبيق: '
++esc(eaDT(CSaved.generated_at))+' · '+numAgeTxt(CSaved.generated_at)+'</div></div>';
   h+='<div class="card">'+numSrc('من يوتيوب',C?C.generated_at:'',C?'':(cs&&cs.status===404?'الملف مش منشور بعد':'القراءة فشلت'))+(C?'<div class="mut" style="font-size:12px;line-height:1.8;margin-top:4px">المشتركين: '+coverage(subs)+'<br>المشاهدات: '+coverage(views)+'</div>':'')+'</div>';
   if(C)h+=numFreshBanner(C.generated_at,'أرقام القنوات (مشتركين ومشاهدات)');
   if(C&&C.measure_changed_at)h+='<div class="card" style="border:1px solid var(--warn);font-size:12px;line-height:1.9"><b style="color:var(--warn)">طريقة الحساب اتغيرت</b><div class="mut" style="margin-top:4px">'+esc(C.measure_note_ar||'')+'</div></div>';
