@@ -133,7 +133,8 @@ svg+='<line x1="350" y1="152" x2="335" y2="285" stroke="#9aa39c" stroke-width="1
 svg+='<line x1="350" y1="152" x2="550" y2="285" stroke="#9aa39c" stroke-width="1.2" stroke-dasharray="4 3"/>'
 svg+='</svg>'
 rules=''.join(f"<tr><td class=n><b>{r['id']}</b></td><td class=r>{r['text_ar']}</td><td class=n>{r['source']}</td><td class=n>{r['value']}</td></tr>" for r in D['rules'])
-h102=f"""<!doctype html><html lang=ar dir=rtl><meta charset=utf-8><title>F-102</title><style>{CSS}</style>
+h102=f"""<!doctype html><html lang=ar dir=rtl><meta charset=utf-8><title>F-102</title><style>{CSS}
+@page{{margin:5mm}} .note,.warn{{font-size:9.0px}} .cols{{margin-top:5px}}</style>
 {hdr('F-102','مخطط أحادي الخط وحساب البطارية','منطقة واحدة · 24 ساعة استعداد + 30 دقيقة إنذار · Cmin بالمعادلة المنصوصة في Annex E')}
 <div class=cols>
 <div class=panel style="flex:1.05">{svg}</div>
@@ -159,8 +160,7 @@ h102=f"""<!doctype html><html lang=ar dir=rtl><meta charset=utf-8><title>F-102</
 <div class=note>الأطوال = مسافة من اللوحة × 1.15 (معامل مسار). شعاعي من اللوحة مش حلقة — الحلقة توفّر طول لكن تحتاج لوحة عنوانية.</div></div>
 <div class=panel style="flex:1"><h3>فحص مستوى الصوت عند أبعد نقطة</h3>
 <table class=d><tr><th>الصفارة</th><th>الفراغ</th><th>المستوى dB(A)</th><th>المطلوب</th><th>النتيجة</th></tr>{snd_rows}</table>
-<div class=note><b>الرقم اللي بنحكم بيه أدنى قيمة، مش متوسط.</b> المطلوب 65 dB(A) عمومًا و75 عند رأس السرير (§15.1.1). كل مستوى في الجدول محسوب من 85 dB(A) على 3 م (P2) — نموذج هندسي، والقياس الميداني هو الحكم.<br>
-<b>أدنى مستوى في الشقة: {min(s['level_at_far'] for s in D['sounders'])} dB(A)</b> — أسوأ حالة، أضعف صفارة على أبعد نقطة. متوسط الشقة {round(sum(s['level_at_far'] for s in D['sounders'])/len(D['sounders']),1)} dB(A)، وهو مش اللي بنحكم بيه: المتوسط بيغطي على أضعف نقطة، والحد بيتحقق نقطة بنقطة.</div></div>
+<div class=note><b>الرقم اللي بنحكم بيه أدنى قيمة، مش متوسط.</b> المطلوب مصري 305/3 بند 3-4-2: <b>+15 ديسيبل</b> فوق ضوضاء المكان و<b>≥75 على 3 م</b> و<b>≥70 عند رأس النائم</b>. <b>أدنى مستوى في الشقة {min(s['level_at_far'] for s in D['sounders'])} dB(A)</b> — أسوأ حالة · والمتوسط {round(sum(s['level_at_far'] for s in D['sounders'])/len(D['sounders']),1)} dB(A) للمقارنة بس، لأن الحد بيتحقق نقطة بنقطة. الـ+15 فوق الضوضاء <b>مش متحقق</b> — مفيش قياس ضوضاء موقع. المستوى محسوب من 85 dB(A) على 3 م (P2) والقياس الميداني هو الحكم.</div></div>
 </div>
 <div class=cols><div class=panel style="flex:1"><h3>البنود المقروءة اللي بُني عليها الحساب</h3>
 <table class=d><tr><th>#</th><th>النص</th><th>المصدر</th><th>القيمة</th></tr>{rules}</table></div></div>
