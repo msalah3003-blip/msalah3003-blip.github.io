@@ -1,1 +1,3203 @@
-{"url":"https://lemondeexplique.blogspot.com","platform":"blogger","checked_at":"2026-12-16T14:25:35+0000","checker_version":"1.10.11","pages_checked":14,"pages_discovered":15,"crawl":{"found":14,"cut":false,"seconds":53.1,"budget_s":90,"depth":3},"google":{"pass":44,"fail":7,"not_measured":4,"na":1,"pct":86.3,"band":{"min":80,"key":"technically_ready","label":"جاهز تقنيًا"},"blockers":[]},"overqualified":{"pages":14,"scope":"مقالات بس (type=article)","pages_all12":8,"pct":57.1,"pages_all12_confirmed":8,"pages_all12_any_operator":8,"pct_any_operator":57.1,"note":"all12 = صفر بنود فاشلة بين البنود المقيسة؛ confirmed = ومفيش بند غير مقيس كمان."},"gate":{"merged_number":"مفيش رقم مدمج بالقصد: النتيجة مفصولة بالنوع في by_type","articles":{"pages":14,"eligible":8,"pct":57.1},"index_pages":{"pages":0,"eligible":0,"pct":null},"service_pages":0,"by_type":{"article":{"pages":14,"pass":8,"fail":6,"not_measured":0,"unclassified":0,"type_conflicts":0,"note":"pass + fail + not_measured = الصفحات المقيسة؛ not_measured مش pass: الرقم ناقص لحد المراجعة."}},"blocked_pages":0,"not_yet_article":{"count":6,"why":[{"url":"https://lemondeexplique.blogspot.com/2026/12/quest-ce-que-le-courant-jet-et-pourquoi.html","reasons":["oq.11"]},{"url":"https://lemondeexplique.blogspot.com/2026/12/pourquoi-le-brouillard-se-forme-t-il-la.html","reasons":["oq.1"]},{"url":"https://lemondeexplique.blogspot.com/2026/12/pourquoi-la-neige-est-elle-parfois.html","reasons":["oq.1"]},{"url":"https://lemondeexplique.blogspot.com/2026/12/pourquoi-fait-il-le-plus-froid-juste.html","reasons":["oq.1"]},{"url":"https://lemondeexplique.blogspot.com/2026/12/pourquoi-les-ombres-sont-elles-bleues.html","reasons":["oq.11"]},{"url":"https://lemondeexplique.blogspot.com/2026/12/pourquoi-les-feuilles-changent-elles-de.html","reasons":["oq.1"]}]},"criteria":["oq.1","oq.2","oq.3","oq.4","oq.5b","oq.6","oq.7","oq.8","oq.9","oq.10","oq.11","oq.12"],"site_blocker_fails":[],"warnings_note":"أي بند غير مقيس بيظهر كتحذير ومش بيأهل الصفحة تلقائيًا — الأهلية بتتحسب على المقيس بس، والباقي بيظهر في الشاشة."},"items":[{"id":"1.1","stage":1,"title":"الموقع يعمل دون أخطاء","status":"pass","evidence":"الرئيسية 200 · الصفحات [200, 200, 200, 200, 200, 200, 200, 200, 200, 200, 200, 200, 200, 200]","blocker":true,"fix":"Blogger: الإعدادات ← الأساسي، وتأكد إن المدونة مش محذوفة ولا معلّقة، وافتح كل صفحة من قائمة الصفحات."},{"id":"1.2","stage":1,"title":"HTTPS وشهادة SSL سليمة","status":"pass","evidence":"https status=200 error=none","blocker":true,"fix":"Blogger: الإعدادات ← HTTPS ← متاح: مفعّل."},{"id":"1.3","stage":1,"title":"إصدار أساسي موحد للدومين","status":"pass","evidence":"www.lemondeexplique.blogspot.com status=0 final=https://www.lemondeexplique.blogspot.com/","blocker":false,"fix":"Blogger: عنوان المدونة في الإعدادات هو المصدر الوحيد؛ شيل أي دومين مخصص مكرر."},{"id":"1.4","stage":1,"title":"روابط HTTP تحول إلى HTTPS","status":"pass","evidence":"http -> 200 https://lemondeexplique.blogspot.com/","blocker":true,"fix":"Blogger: الإعدادات ← HTTPS ← إعادة التوجيه: مفعّل."},{"id":"1.5","stage":1,"title":"لا توجد حلقات تحويل","status":"pass","evidence":"سلسلة التحويل: [0]","blocker":false,"fix":"Blogger: شيل الدومين المخصص المكرر أو إعداد HTTPS المتعارض."},{"id":"1.6","stage":1,"title":"السيرفر مستقر بلا أخطاء 5xx","status":"pass","evidence":"5xx=0 من 15 طلب","blocker":false,"fix":"Blogger: أخطاء 5xx من المنصة نفسها؛ أعد الفحص بعد ساعة وسجّل النتيجة."},{"id":"1.7","stage":1,"title":"الصفحات المهمة تعيد 200","status":"pass","evidence":"الرئيسية 200 · الصفحات [200, 200, 200, 200, 200, 200, 200, 200, 200, 200, 200, 200, 200, 200] · sitemap ok","blocker":true,"fix":"Blogger: تأكد إن كل مقال منشور (مش مسودة) وإن sitemap.xml بيرجع 200."},{"id":"1.8","stage":1,"title":"لا صفحات أساسية تتطلب تسجيل دخول","status":"pass","evidence":"401/403=[]","blocker":true,"fix":"Blogger: الإعدادات ← الخصوصية ← «مرئي لمحركات البحث»: مفعّل، والمدونة مش خاصة."},{"id":"2.1","stage":2,"title":"robots.txt موجود أو إعداداته صحيحة","status":"pass","evidence":"robots.txt 200 · 163 بايت","blocker":false,"fix":"Blogger: robots.txt بيتولد تلقائيًا؛ إعدادات ← برامج الزحف: متحطش robots مخصص بيمنع."},{"id":"2.2","stage":2,"title":"Robots.txt لا يمنع الصفحات المهمة","status":"pass","evidence":"Disallow=['Disallow: /search']","blocker":true,"fix":"Blogger: إعدادات ← برامج الزحف والفهرسة ← robots.txt مخصص: شيل أي Disallow: /."},{"id":"2.3","stage":2,"title":"لا يوجد Meta Noindex غير مقصود","status":"pass","evidence":"noindex على 0 صفحة مش مؤهلة من الأصل (مسموح) — مفيش صفحة مؤهلة عليها noindex","blocker":true,"fix":"Blogger: إعدادات ← برامج الزحف ← رؤوس robots مخصصة: شيل noindex، وتأكد إن المدونة مش خاصة."},{"id":"2.4","stage":2,"title":"لا يوجد X-Robots-Tag مانع","status":"pass","evidence":"X-Robots-Tag noindex=0","blocker":true,"fix":"Blogger: مش بيتحكم فيه من المدونة؛ لو ظهر فاتصل بالدعم أو غيّر الدومين المخصص."},{"id":"2.5","stage":2,"title":"Googlebot يصل إلى المحتوى الأساسي","status":"pass","evidence":"Googlebot status=200 bytes=106286 من 106286","blocker":true,"fix":"Blogger: شيل أي حجب جغرافي أو تحقق قبل المحتوى، وتأكد إن التعليقات مش بتخفي النص."},{"id":"2.6","stage":2,"title":"المحتوى الأساسي يظهر لمحرك البحث","status":"pass","evidence":"كلمات HTML الخام=10141 (لو الصفحة SPA يبقى محتاج تنفيذ JS)","blocker":true,"fix":"Blogger: المحتوى في HTML أصلًا؛ لو الصفحة بتعتمد على جافاسكربت خارجي انقل النص للقالب."},{"id":"2.7","stage":2,"title":"لا توجد أخطاء Canonical","status":"pass","evidence":"ناقص=لا · هوست مختلف=لا","blocker":true,"fix":"Blogger: canonical بيتولد تلقائي؛ متحطش canonical يدوي على دومين تاني في القالب."},{"id":"2.8","stage":2,"title":"كل صفحة أساسية تستخدم Canonical صحيح","status":"pass","evidence":"canonical مختلف: لا شيء","blocker":true,"fix":"Blogger: لو canonical بيشاور على نسخة www والرابط بدونها، ظبط إعداد الدومين."},{"id":"2.9","stage":2,"title":"لا صفحات مهمة محجوبة بإعدادات المنصة","status":"pass","evidence":"تركيب 2.3+2.4+robots+sitemap","blocker":true,"fix":"Blogger: راجع الخصوصية وبرامج الزحف مع بعض؛ أي تعارض بينهم بيسد الفهرسة."},{"id":"3.1","stage":3,"title":"يوجد Sitemap صحيح","status":"pass","evidence":"ملفات [200] · روابط 14","blocker":false,"fix":"Blogger: sitemap.xml بيتولد تلقائي؛ اتأكد إنه بيرجع 200 وفيه المقالات."},{"id":"3.2","stage":3,"title":"Sitemap يحتوي على الصفحات الأساسية فقط","status":"pass","evidence":"روابط غير محتوى=لا · مكرر=0","blocker":false,"fix":"Blogger: استخدم /sitemap.xml الأساسي، وشيل خرائط الصفحات اليدوية الزايدة."},{"id":"3.3","stage":3,"title":"الصفحات المهمة مرتبطة بروابط داخلية","status":"pass","evidence":"روابط داخلية لكل صفحة=[7, 7, 7, 7, 7, 8, 7, 7, 7, 7, 7, 7, 7, 7]","blocker":false,"fix":"Blogger: ضيف في كل مقال 3-5 روابط لمقالات تانية في نفس المدونة + رابط الرئيسية."},{"id":"3.4","stage":3,"title":"لا توجد صفحات يتيمة مهمة","status":"pass","evidence":"10/10 من أحدث روابط الخريطة ليها رابط داخلي","blocker":false,"fix":"Blogger: الصفحات الثابتة بتحتاج لينك في القائمة أو الفوتر."},{"id":"3.5","stage":3,"title":"لا توجد روابط داخلية مكسورة","status":"pass","evidence":"فحص 15 داخلي + 40 خارجي · ميت=صفر · غير متحقق(حجب/رفض بوت)=6 · نطاقات بترفض البوتات=لا","blocker":false,"fix":"Blogger: شيل الروابط المكسورة أو صحّح مسارها."},{"id":"3.6","stage":3,"title":"لا توجد سلاسل تحويلات طويلة","status":"pass","evidence":"عدد القفزات=0","blocker":false,"fix":"Blogger: اختار إعداد دومين واحد وHTTPS واحد بس."},{"id":"3.7","stage":3,"title":"روابط URL واضحة وثابتة","status":"pass","evidence":"روابط مولّدة/باراميتر=لا","blocker":false,"fix":"Blogger: إعدادات المقال ← رابط مخصص: كلمة مفتاحية بدل الرقم."},{"id":"3.8","stage":3,"title":"صفحات الفلاتر والبحث لا تنشئ تكرارًا","status":"pass","evidence":"/search محجوب=True","blocker":false,"fix":"Blogger: robots الافتراضي بيحجب /search؛ متشيلهوش."},{"id":"3.9","stage":3,"title":"التصنيفات والأقسام منظمة","status":"fail","evidence":"مفيش تصنيفات مربوطة من المقالات","blocker":false,"fix":"Blogger: استخدم Labels وحط ليها روابط ظاهرة."},{"id":"3.10","stage":3,"title":"توجد صفحة 404 مناسبة","status":"pass","evidence":"404 status=404 · صفحة بهوية الموقع=True","blocker":false,"fix":"Blogger: الإعدادات ← الأخطاء والتحويلات ← صفحة 404 مخصصة."},{"id":"4.1","stage":4,"title":"كل صفحة لها Title فريد","status":"pass","evidence":"15 عنوان مميز من 15","blocker":false,"fix":"Blogger: عدّل عنوان كل مقال؛ متسيبش عنوان القالب الافتراضي."},{"id":"4.2","stage":4,"title":"كل صفحة مهمة لها Meta Description مناسب","status":"pass","evidence":"وصف ناقص/قصير على: لا شيء","blocker":false,"fix":"Blogger: الإعدادات ← ميتا الوسوم ← تفعيل وصف البحث، ووصف لكل مقال."},{"id":"4.3","stage":4,"title":"يوجد H1 واضح","status":"pass","evidence":"صفحات مش فيها H1 واحد: لا شيء","blocker":false,"fix":"Blogger: عنوان المقال H1، ومتشيلهوش من القالب."},{"id":"4.4","stage":4,"title":"العناوين H2 وH3 منظمة","status":"pass","evidence":"H2/H3 لكل صفحة=[(15, 8), (15, 9), (10, 9), (10, 9), (14, 9), (13, 8), (13, 8), (8, 9), (13, 9), (10, 9), (14, 9), (9, 9), (10, 9), (13, 9)]","blocker":false,"fix":"Blogger: استخدم H2 للأقسام وH3 للتفريعات."},{"id":"4.5","stage":4,"title":"المحتوى أصلي ويقدم قيمة","status":"pass","evidence":"كلمات=[1571, 1570, 1586, 1845, 1504, 1384, 1497, 1676, 1471, 1543, 1612, 1961, 1490, 1733] · نصوص مكررة=0","blocker":false,"fix":"Blogger: أعد كتابة أو استكمل المقال؛ مفيش لصق من مصدر."},{"id":"4.6","stage":4,"title":"المحتوى يجيب عن نية البحث","status":"not measured","evidence":"نية البحث تحتاج مراجعة تحريرية؛ القياس الآلي مش دليل","blocker":false,"fix":"Blogger: راجع المقال بعين السائل: إجابة مباشرة في أول فقرة."},{"id":"4.7","stage":4,"title":"لا توجد صفحات فارغة","status":"pass","evidence":"صفحات تحت 300 كلمة=لا شيء","blocker":false,"fix":"Blogger: احذف الصفحات الفارغة أو ادمجها."},{"id":"4.8","stage":4,"title":"لا توجد مقالات منسوخة","status":"pass","evidence":"نصوص متطابقة بين الصفحات=0","blocker":false,"fix":"Blogger: اكتب محتوى مختلف لكل مقال، حتى لو نفس الموضوع."},{"id":"4.9","stage":4,"title":"الصور محسنة ولها Alt وصفي","status":"fail","evidence":"صور بـalt وصفي=20/59","blocker":false,"fix":"Blogger: في محرر المقال، اضغط الصورة ← خصائص ← نص بديل وصفي."},{"id":"4.10","stage":4,"title":"توجد روابط داخلية ذات صلة","status":"pass","evidence":"روابط داخلية لكل مقال=[7, 7, 7, 7, 7, 8, 7, 7, 7, 7, 7, 7, 7, 7]","blocker":false,"fix":"Blogger: ضيف 3 روابط لمقالات مرتبطة في نفس الموضوع."},{"id":"4.11","stage":4,"title":"معلومات الكاتب أو الجهة الناشرة","status":"pass","evidence":"اسم كاتب/جهة ناشرة في schema أو رابط عن الموقع","blocker":false,"fix":"Blogger: أضف صفحة «من نحن» واربطها، واسم الكاتب في المقال."},{"id":"4.12","stage":4,"title":"مصادر موثوقة للموضوعات","status":"pass","evidence":"روابط خارجية لكل مقال=[17, 14, 15, 16, 14, 14, 14, 15, 14, 17, 15, 15, 16, 15]","blocker":false,"fix":"Blogger: ضيف مصدر واحد على الأقل لكل مقال، ورابط لصفحة المصدر."},{"id":"5.1","stage":5,"title":"الموقع متوافق مع الهواتف","status":"pass","evidence":"viewport='width=device-width, initial-scale=1'","blocker":false,"fix":"Blogger: القالب لازم يكون فيه وسم viewport؛ اختار قالب متجاوب."},{"id":"5.2","stage":5,"title":"المحتوى الأساسي متاح على نسخة الهاتف","status":"pass","evidence":"موبايل status=200 كلمات=15767 مقابل 189","blocker":false,"fix":"Blogger: شيل أي بلوك «مش متاح على الموبايل» أو عناصر مخفية بالكامل."},{"id":"5.3","stage":5,"title":"الصفحات سهلة الاستخدام والتنقل","status":"pass","evidence":"روابط تنقل=8 · روابط داخلية=5","blocker":false,"fix":"Blogger: فعّل قائمة تنقل أو صفحات في الهيدر."},{"id":"5.4","stage":5,"title":"الصور مضغوطة","status":"pass","evidence":"أحجام=[75, 43, 148] كيلوبايت · أكبر من 250=0","blocker":false,"fix":"Blogger: اضغط الصورة قبل الرفع (WebP أو JPEG بجودة 80)."},{"id":"5.5","stage":5,"title":"لا توجد ملفات تعطل تحميل المحتوى","status":"pass","evidence":"سكربتات رأس=1 · ستايلات=3","blocker":false,"fix":"Blogger: شيل الأدوات الزايدة من القالب، وخلي السكربتات defer."},{"id":"5.6","stage":5,"title":"LCP لا يتجاوز 2.5 ثانية","status":"not measured","evidence":"PageSpeed Insights مش متاح في التشغيل ده — القياس محتاج مصدر بيانات حقيقي","blocker":false,"fix":"Blogger: اضغط صورة الغلاف وامنع تحميل الخطوط الزايدة."},{"id":"5.7","stage":5,"title":"INP لا يتجاوز 200 مللي ثانية","status":"not measured","evidence":"PageSpeed Insights مش متاح في التشغيل ده — القياس محتاج مصدر بيانات حقيقي","blocker":false,"fix":"Blogger: قلل سكربتات الإعلانات في أول التحميل."},{"id":"5.8","stage":5,"title":"CLS لا يتجاوز 0.1","status":"not measured","evidence":"PageSpeed Insights مش متاح في التشغيل ده — القياس محتاج مصدر بيانات حقيقي","blocker":false,"fix":"Blogger: حدد أبعاد الصور والمساحات الثابتة للإعلانات."},{"id":"5.9","stage":5,"title":"لا توجد إعلانات أو نوافذ تحجب المحتوى","status":"fail","evidence":"سكربتات إعلانات متداخلة=['monetag', 'interstitial']","blocker":false,"fix":"Blogger: شيل صيغ الإعلانات التداخلية (vignette / anchor / popunder) من AdSense."},{"id":"6.1","stage":6,"title":"صفحة من نحن موجودة عند الحاجة","status":"fail","evidence":"صفحة عن الموقع: مش موجودة (لا بالرابط ولا بالعنوان)","blocker":false,"fix":"Blogger: أنشئ صفحة /p/about.html واربطها في القائمة."},{"id":"6.2","stage":6,"title":"صفحة اتصل بنا أو وسيلة تواصل","status":"fail","evidence":"صفحة تواصل: مش موجودة (لا بالرابط ولا بالعنوان)","blocker":false,"fix":"Blogger: أنشئ صفحة /p/contact.html."},{"id":"6.3","stage":6,"title":"سياسة الخصوصية موجودة عند الحاجة","status":"fail","evidence":"صفحة خصوصية: مش موجودة (لا بالرابط ولا بالعنوان)","blocker":false,"fix":"Blogger: أنشئ صفحة /p/privacy.html واربطها في الفوتر."},{"id":"6.4","stage":6,"title":"الشروط وإخلاء المسؤولية","status":"fail","evidence":"صفحة شروط: مش موجودة (لا بالرابط ولا بالعنوان)","blocker":false,"fix":"Blogger: أنشئ صفحة /p/terms.html."},{"id":"6.5","stage":6,"title":"بيانات المؤسسة أو الكاتب واضحة","status":"pass","evidence":"بيانات كاتب/ناشر","blocker":false,"fix":"Blogger: اسم الكاتب في المقال وصفحة من نحن."},{"id":"6.6","stage":6,"title":"Schema مناسبة لنوع الصفحة","status":"pass","evidence":"أنواع schema=['BlogPosting', 'BreadcrumbList', 'ListItem', 'Organization', 'WebSite']","blocker":false,"fix":"Blogger: ضيف JSON-LD نوعه BlogPosting في القالب."},{"id":"6.7","stage":6,"title":"لا توجد بيانات منظمة مضللة","status":"pass","evidence":"تقييمات في schema=لا","blocker":false,"fix":"Blogger: شيل أي AggregateRating مزود من قالب أو إضافة."},{"id":"6.8","stage":6,"title":"المعلومات التجارية متسقة","status":"na","evidence":"محتوى تجاري=مفيش","blocker":false,"fix":"Blogger: راجع أي سعر مكتوب في مقال وطابقه بمصدره."}],"pages":[{"url":"https://lemondeexplique.blogspot.com/2026/12/quest-ce-que-le-courant-jet-et-pourquoi.html","type":"article","type_label":"مقال","sitemap":"include_if_pass","status":200,"type_why":"قاعدة URL لبلوجر: ^/\\d{4}/\\d{2}/[^/]+\\.html$","eligible":false,"declared_type":null,"unclassified":false,"type_source":"url_rule","type_conflict":null,"passed_oq":11,"passed_oq_any":12,"body_words":1293,"excluded_words":{"lists":53,"tables":0,"captions":12,"headings":56,"cta":0,"sources":73,"other":18,"total":212},"words":1571,"words_independent":1566,"count_mismatch":false,"title":"Qu'est-ce que le courant-jet et pourquoi souffle-t-il si fort en altitude ? | ONE WORLD","reasons":[{"id":"oq.11","title":"تكرار النطاق — سقف 1 URLs","status":"fail","evidence":"مصادر مميزة=13 · نطاقات فوق السقف 1=nationalgeographic.org×2, rmets.org×2"}],"warnings":[],"oq":{"oq.1":{"pass":true,"measured":true,"status":"pass","evidence":"كلمات المتن التحريري=1293 (الحد 1200) · مستثنى: قوايم 53، كابشن 12، عناوين 56، بعد عنوان المصادر 73، أخرى 18 (إجمالي 212)"},"oq.2":{"pass":true,"measured":true,"status":"pass","evidence":"مؤسسات=6 ['admin.ch', 'nationalgeographic.org', 'rmets.org', 'wikimedia.org', 'wikipedia.org', 'wmo.int']"},"oq.3":{"pass":true,"measured":true,"status":"pass","evidence":"غير ويكيميديا=4 ['admin.ch', 'nationalgeographic.org', 'rmets.org', 'wmo.int']"},"oq.4":{"pass":true,"measured":true,"status":"pass","evidence":"روابط داخلية=7 · رابط الرئيسية=True"},"oq.5":{"pass":true,"measured":true,"status":"pass","evidence":"جملة × أو ÷ بناتج=True"},"oq.5b":{"pass":true,"measured":true,"status":"pass","evidence":"جملة بأي عملية بناتج=True"},"oq.6":{"pass":true,"measured":true,"status":"pass","evidence":"روابط ميتة (داخلي+خارجي)=لا"},"oq.7":{"pass":true,"measured":true,"status":"pass","evidence":"روابط داخلة=17"},"oq.8":{"pass":true,"measured":true,"status":"pass","evidence":"تكرار العنوان=1"},"oq.9":{"pass":true,"measured":true,"status":"pass","evidence":"canonical=https://lemondeexplique.blogspot.com/2026/12/quest-ce-que-le-courant-jet-et-pourquoi.html"},"oq.10":{"pass":true,"measured":true,"status":"pass","evidence":"lang=fr dir=ltr"},"oq.11":{"pass":false,"measured":true,"status":"fail","evidence":"مصادر مميزة=13 · نطاقات فوق السقف 1=nationalgeographic.org×2, rmets.org×2"},"oq.12":{"pass":true,"measured":true,"status":"pass","evidence":"شكل واحد بـalt وصفي=True · صور=3 (المعلومة والترخيص مراجعة بشرية)"}},"calc_review":[{"sentence":"À 300 km/h, un vol de 6 000 km dure 6 000 ÷ 300 = 20 heures, un calcul simple qui montre pourquoi la position du jet-stream change la","numbers":["300","6","000","6","000","300","20"],"units":[],"sign":"=","ops":["÷"]},{"sentence":"heure, un vol de 1 000 kilomètres dure 1 000 ÷ 300 = 3,3 heures, contre 1 000 ÷ 200 = 5 heures sans le courant-jet","numbers":["1","000","1","000","300","3,3","1","000","200","5"],"units":[],"sign":"=","ops":["÷"]}],"checks":{"oq.1":true,"oq.2":true,"oq.3":true,"oq.4":true,"oq.5":true,"oq.5b":true,"oq.6":true,"oq.7":true,"oq.8":true,"oq.9":true,"oq.10":true,"oq.11":false,"oq.12":true},"core":["oq.1","oq.2","oq.3","oq.4","oq.5","oq.6","oq.7","oq.8","oq.9","oq.10","oq.11","oq.12"]},{"url":"https://lemondeexplique.blogspot.com/2026/12/pourquoi-certains-orages-donnent-ils-de.html","type":"article","type_label":"مقال","sitemap":"include_if_pass","status":200,"type_why":"قاعدة URL لبلوجر: ^/\\d{4}/\\d{2}/[^/]+\\.html$","eligible":true,"declared_type":null,"unclassified":false,"type_source":"url_rule","type_conflict":null,"passed_oq":12,"passed_oq_any":13,"body_words":1219,"excluded_words":{"lists":50,"tables":0,"captions":19,"headings":60,"cta":0,"sources":70,"other":18,"total":217},"words":1570,"words_independent":1504,"count_mismatch":true,"title":"Pourquoi certains orages donnent-ils de la grêle et pas seulement de la pluie ? | ONE WORLD","reasons":[],"warnings":[],"oq":{"oq.1":{"pass":true,"measured":true,"status":"pass","evidence":"كلمات المتن التحريري=1219 (الحد 1200) · مستثنى: قوايم 50، كابشن 19، عناوين 60، بعد عنوان المصادر 70، أخرى 18 (إجمالي 217)"},"oq.2":{"pass":true,"measured":true,"status":"pass","evidence":"مؤسسات=6 ['admin.ch', 'noaa.gov', 'nsidc.org', 'rmets.org', 'sciencelearn.org.nz', 'wikimedia.org']"},"oq.3":{"pass":true,"measured":true,"status":"pass","evidence":"غير ويكيميديا=5 ['admin.ch', 'noaa.gov', 'nsidc.org', 'rmets.org', 'sciencelearn.org.nz']"},"oq.4":{"pass":true,"measured":true,"status":"pass","evidence":"روابط داخلية=7 · رابط الرئيسية=True"},"oq.5":{"pass":true,"measured":true,"status":"pass","evidence":"جملة × أو ÷ بناتج=True"},"oq.5b":{"pass":true,"measured":true,"status":"pass","evidence":"جملة بأي عملية بناتج=True"},"oq.6":{"pass":true,"measured":true,"status":"pass","evidence":"روابط ميتة (داخلي+خارجي)=لا"},"oq.7":{"pass":true,"measured":true,"status":"pass","evidence":"روابط داخلة=1"},"oq.8":{"pass":true,"measured":true,"status":"pass","evidence":"تكرار العنوان=1"},"oq.9":{"pass":true,"measured":true,"status":"pass","evidence":"canonical=https://lemondeexplique.blogspot.com/2026/12/pourquoi-certains-orages-donnent-ils-de.html"},"oq.10":{"pass":true,"measured":true,"status":"pass","evidence":"lang=fr dir=ltr"},"oq.11":{"pass":true,"measured":true,"status":"pass","evidence":"مصادر مميزة=11 · نطاقات فوق السقف 1=صفر"},"oq.12":{"pass":true,"measured":true,"status":"pass","evidence":"شكل واحد بـalt وصفي=True · صور=4 (المعلومة والترخيص مراجعة بشرية)"}},"calc_review":[{"sentence":"La comparaison des vitesses donne l'énergie : 30 ÷ 12 = 2,5, et 2,5 × 2,5 = 6,25, donc un grêlon de 5 centimètres arrive avec environ 6,25 fois plus d'énergie","numbers":["30","12","2,5,","2,5","2,5","6,25,","5","6,25"],"units":[],"sign":"=","ops":["×","÷"]},{"sentence":"nz Qu'est-ce que le courant-jet et pourquoi souffle-t-il si fort en altitude ? Notre calcul : 30 m/s ÷ 12,5 m/s = 240 % — un grêlon de 5 cm tomb","numbers":["30","12,5","240","5"],"units":["%"],"sign":"=","ops":["÷"]}],"checks":{"oq.1":true,"oq.2":true,"oq.3":true,"oq.4":true,"oq.5":true,"oq.5b":true,"oq.6":true,"oq.7":true,"oq.8":true,"oq.9":true,"oq.10":true,"oq.11":true,"oq.12":true},"core":["oq.1","oq.2","oq.3","oq.4","oq.5","oq.6","oq.7","oq.8","oq.9","oq.10","oq.11","oq.12"]},{"url":"https://lemondeexplique.blogspot.com/2026/12/pourquoi-le-ciel-devient-il-rouge-au.html","type":"article","type_label":"مقال","sitemap":"include_if_pass","status":200,"type_why":"قاعدة URL لبلوجر: ^/\\d{4}/\\d{2}/[^/]+\\.html$","eligible":true,"declared_type":null,"unclassified":false,"type_source":"url_rule","type_conflict":null,"passed_oq":12,"passed_oq_any":13,"body_words":1342,"excluded_words":{"lists":45,"tables":41,"captions":11,"headings":48,"cta":0,"sources":0,"other":18,"total":163},"words":1586,"words_independent":1635,"count_mismatch":true,"title":"Pourquoi le ciel devient-il rouge au lever et au coucher du soleil ? | ONE WORLD","reasons":[],"warnings":[],"oq":{"oq.1":{"pass":true,"measured":true,"status":"pass","evidence":"كلمات المتن التحريري=1342 (الحد 1200) · مستثنى: قوايم 45، جداول 41، كابشن 11، عناوين 48، أخرى 18 (إجمالي 163)"},"oq.2":{"pass":true,"measured":true,"status":"pass","evidence":"مؤسسات=6 ['admin.ch', 'meteo.be', 'meteofrance.com', 'unisciel.fr', 'wikimedia.org', 'wikipedia.org']"},"oq.3":{"pass":true,"measured":true,"status":"pass","evidence":"غير ويكيميديا=4 ['admin.ch', 'meteo.be', 'meteofrance.com', 'unisciel.fr']"},"oq.4":{"pass":true,"measured":true,"status":"pass","evidence":"روابط داخلية=7 · رابط الرئيسية=True"},"oq.5":{"pass":true,"measured":true,"status":"pass","evidence":"جملة × أو ÷ بناتج=True"},"oq.5b":{"pass":true,"measured":true,"status":"pass","evidence":"جملة بأي عملية بناتج=True"},"oq.6":{"pass":true,"measured":true,"status":"pass","evidence":"روابط ميتة (داخلي+خارجي)=لا"},"oq.7":{"pass":true,"measured":true,"status":"pass","evidence":"روابط داخلة=3"},"oq.8":{"pass":true,"measured":true,"status":"pass","evidence":"تكرار العنوان=1"},"oq.9":{"pass":true,"measured":true,"status":"pass","evidence":"canonical=https://lemondeexplique.blogspot.com/2026/12/pourquoi-le-ciel-devient-il-rouge-au.html"},"oq.10":{"pass":true,"measured":true,"status":"pass","evidence":"lang=fr dir=ltr"},"oq.11":{"pass":true,"measured":true,"status":"pass","evidence":"مصادر مميزة=12 · نطاقات فوق السقف 1=صفر"},"oq.12":{"pass":true,"measured":true,"status":"pass","evidence":"شكل واحد بـalt وصفي=True · صور=5 (المعلومة والترخيص مراجعة بشرية)"}},"calc_review":[{"sentence":"10° et 1° de hauteur, le trajet passe de 5,8 à 57 fois l'épaisseur d'atmosphère, soit 57 ÷ 5,8 = 9,8 fois plus de chemin, et c'est pour cela que la couleur bascule si vite au ras d","numbers":["10","1","5,8","57","57","5,8","9,8"],"units":[],"sign":"=","ops":["÷"]},{"sentence":"Notre calcul : 4 degrés ÷ 90 degrés = 4,4 % — le soleil n’est qu’à 4,4 % d’un angle droit au-dessus de l’horizon qu","numbers":["4","90","4,4","4,4"],"units":["%"],"sign":"=","ops":["÷"]}],"checks":{"oq.1":true,"oq.2":true,"oq.3":true,"oq.4":true,"oq.5":true,"oq.5b":true,"oq.6":true,"oq.7":true,"oq.8":true,"oq.9":true,"oq.10":true,"oq.11":true,"oq.12":true},"core":["oq.1","oq.2","oq.3","oq.4","oq.5","oq.6","oq.7","oq.8","oq.9","oq.10","oq.11","oq.12"]},{"url":"https://lemondeexplique.blogspot.com/2026/12/pourquoi-le-vent-se-leve-t-il-lapres.html","type":"article","type_label":"مقال","sitemap":"include_if_pass","status":200,"type_why":"قاعدة URL لبلوجر: ^/\\d{4}/\\d{2}/[^/]+\\.html$","eligible":true,"declared_type":null,"unclassified":false,"type_source":"url_rule","type_conflict":null,"passed_oq":12,"passed_oq_any":13,"body_words":1527,"excluded_words":{"lists":80,"tables":28,"captions":15,"headings":53,"cta":0,"sources":0,"other":18,"total":194},"words":1845,"words_independent":1827,"count_mismatch":false,"title":"Pourquoi le vent se lève-t-il l'après-midi ? | ONE WORLD","reasons":[],"warnings":[],"oq":{"oq.1":{"pass":true,"measured":true,"status":"pass","evidence":"كلمات المتن التحريري=1527 (الحد 1200) · مستثنى: قوايم 80، جداول 28، كابشن 15، عناوين 53، أخرى 18 (إجمالي 194)"},"oq.2":{"pass":true,"measured":true,"status":"pass","evidence":"مؤسسات=7 ['admin.ch', 'infoclimat.org', 'meteo.be', 'meteofrance.com', 'predictwind.com', 'theconversation.com']"},"oq.3":{"pass":true,"measured":true,"status":"pass","evidence":"غير ويكيميديا=6 ['admin.ch', 'infoclimat.org', 'meteo.be', 'meteofrance.com', 'predictwind.com', 'theconversation.com']"},"oq.4":{"pass":true,"measured":true,"status":"pass","evidence":"روابط داخلية=7 · رابط الرئيسية=True"},"oq.5":{"pass":true,"measured":true,"status":"pass","evidence":"جملة × أو ÷ بناتج=True"},"oq.5b":{"pass":true,"measured":true,"status":"pass","evidence":"جملة بأي عملية بناتج=True"},"oq.6":{"pass":true,"measured":true,"status":"pass","evidence":"روابط ميتة (داخلي+خارجي)=لا"},"oq.7":{"pass":true,"measured":true,"status":"pass","evidence":"روابط داخلة=7"},"oq.8":{"pass":true,"measured":true,"status":"pass","evidence":"تكرار العنوان=1"},"oq.9":{"pass":true,"measured":true,"status":"pass","evidence":"canonical=https://lemondeexplique.blogspot.com/2026/12/pourquoi-le-vent-se-leve-t-il-lapres.html"},"oq.10":{"pass":true,"measured":true,"status":"pass","evidence":"lang=fr dir=ltr"},"oq.11":{"pass":true,"measured":true,"status":"pass","evidence":"مصادر مميزة=13 · نطاقات فوق السقف 1=صفر"},"oq.12":{"pass":true,"measured":true,"status":"pass","evidence":"شكل واحد بـalt وصفي=True · صور=5 (المعلومة والترخيص مراجعة بشرية)"}},"calc_review":[{"sentence":"on qui manque souvent : une brise de mer réelle, de l'ordre de 5 m/s, ne représente que 5 ÷ 24 = 20,8 % de cette vitesse théorique, donc l'essentiel de l'écart de pression part en f","numbers":["5","5","24","20,8"],"units":["%"],"sign":"=","ops":["÷"]}],"checks":{"oq.1":true,"oq.2":true,"oq.3":true,"oq.4":true,"oq.5":true,"oq.5b":true,"oq.6":true,"oq.7":true,"oq.8":true,"oq.9":true,"oq.10":true,"oq.11":true,"oq.12":true},"core":["oq.1","oq.2","oq.3","oq.4","oq.5","oq.6","oq.7","oq.8","oq.9","oq.10","oq.11","oq.12"]},{"url":"https://lemondeexplique.blogspot.com/2026/12/pourquoi-le-brouillard-se-forme-t-il-la.html","type":"article","type_label":"مقال","sitemap":"include_if_pass","status":200,"type_why":"قاعدة URL لبلوجر: ^/\\d{4}/\\d{2}/[^/]+\\.html$","eligible":false,"declared_type":null,"unclassified":false,"type_source":"url_rule","type_conflict":null,"passed_oq":11,"passed_oq_any":12,"body_words":1197,"excluded_words":{"lists":48,"tables":0,"captions":15,"headings":55,"cta":0,"sources":74,"other":18,"total":210},"words":1504,"words_independent":1480,"count_mismatch":false,"title":"Pourquoi le brouillard se forme-t-il la nuit et se lève-t-il le matin ? | ONE WORLD","reasons":[{"id":"oq.1","title":"1200 كلمة على الأقل","status":"fail","evidence":"كلمات المتن التحريري=1197 (الحد 1200) · مستثنى: قوايم 48، كابشن 15، عناوين 55، بعد عنوان المصادر 74، أخرى 18 (إجمالي 210)"}],"warnings":[],"oq":{"oq.1":{"pass":false,"measured":true,"status":"fail","evidence":"كلمات المتن التحريري=1197 (الحد 1200) · مستثنى: قوايم 48، كابشن 15، عناوين 55، بعد عنوان المصادر 74، أخرى 18 (إجمالي 210)"},"oq.2":{"pass":true,"measured":true,"status":"pass","evidence":"مؤسسات=6 ['admin.ch', 'nsidc.org', 'rmets.org', 'sciencelearn.org.nz', 'weather.gov', 'wikimedia.org']"},"oq.3":{"pass":true,"measured":true,"status":"pass","evidence":"غير ويكيميديا=5 ['admin.ch', 'nsidc.org', 'rmets.org', 'sciencelearn.org.nz', 'weather.gov']"},"oq.4":{"pass":true,"measured":true,"status":"pass","evidence":"روابط داخلية=7 · رابط الرئيسية=True"},"oq.5":{"pass":true,"measured":true,"status":"pass","evidence":"جملة × أو ÷ بناتج=True"},"oq.5b":{"pass":true,"measured":true,"status":"pass","evidence":"جملة بأي عملية بناتج=True"},"oq.6":{"pass":true,"measured":true,"status":"pass","evidence":"روابط ميتة (داخلي+خارجي)=لا"},"oq.7":{"pass":true,"measured":true,"status":"pass","evidence":"روابط داخلة=9"},"oq.8":{"pass":true,"measured":true,"status":"pass","evidence":"تكرار العنوان=1"},"oq.9":{"pass":true,"measured":true,"status":"pass","evidence":"canonical=https://lemondeexplique.blogspot.com/2026/12/pourquoi-le-brouillard-se-forme-t-il-la.html"},"oq.10":{"pass":true,"measured":true,"status":"pass","evidence":"lang=fr dir=ltr"},"oq.11":{"pass":true,"measured":true,"status":"pass","evidence":"مصادر مميزة=11 · نطاقات فوق السقف 1=صفر"},"oq.12":{"pass":true,"measured":true,"status":"pass","evidence":"شكل واحد بـalt وصفي=True · صور=4 (المعلومة والترخيص مراجعة بشرية)"}},"calc_review":[{"sentence":"par mètre cube, la même couche de 100 mètres sur un kilomètre carré contient 100 000 000 × 0,5 = 50 000 000 grammes, soit 50 tonnes d'eau au lieu de 10","numbers":["100","100","000","000","0,5","50","000","000","50","10"],"units":[],"sign":"=","ops":["×"]},{"sentence":"100 000 000 de mètres cubes, et à 0,1 gramme par mètre cube cela donne 100 000 000 × 0,1 = 10 000 000 grammes, soit 10 tonnes d'eau","numbers":["100","000","000","0,1","100","000","000","0,1","10","000","000","10"],"units":[],"sign":"=","ops":["×"]}],"checks":{"oq.1":false,"oq.2":true,"oq.3":true,"oq.4":true,"oq.5":true,"oq.5b":true,"oq.6":true,"oq.7":true,"oq.8":true,"oq.9":true,"oq.10":true,"oq.11":true,"oq.12":true},"core":["oq.1","oq.2","oq.3","oq.4","oq.5","oq.6","oq.7","oq.8","oq.9","oq.10","oq.11","oq.12"]},{"url":"https://lemondeexplique.blogspot.com/2026/12/pourquoi-la-neige-est-elle-parfois.html","type":"article","type_label":"مقال","sitemap":"include_if_pass","status":200,"type_why":"قاعدة URL لبلوجر: ^/\\d{4}/\\d{2}/[^/]+\\.html$","eligible":false,"declared_type":null,"unclassified":false,"type_source":"url_rule","type_conflict":null,"passed_oq":11,"passed_oq_any":12,"body_words":1075,"excluded_words":{"lists":51,"tables":0,"captions":13,"headings":55,"cta":0,"sources":93,"other":18,"total":230},"words":1384,"words_independent":1365,"count_mismatch":false,"title":"Pourquoi la neige est-elle parfois poudreuse et parfois lourde et collante ? | ONE WORLD","reasons":[{"id":"oq.1","title":"1200 كلمة على الأقل","status":"fail","evidence":"كلمات المتن التحريري=1075 (الحد 1200) · مستثنى: قوايم 51، كابشن 13، عناوين 55، بعد عنوان المصادر 93، أخرى 18 (إجمالي 230)"}],"warnings":[],"oq":{"oq.1":{"pass":false,"measured":true,"status":"fail","evidence":"كلمات المتن التحريري=1075 (الحد 1200) · مستثنى: قوايم 51، كابشن 13، عناوين 55، بعد عنوان المصادر 93، أخرى 18 (إجمالي 230)"},"oq.2":{"pass":true,"measured":true,"status":"pass","evidence":"مؤسسات=6 ['admin.ch', 'caltech.edu', 'nsidc.org', 'rmets.org', 'sciencelearn.org.nz', 'wikimedia.org']"},"oq.3":{"pass":true,"measured":true,"status":"pass","evidence":"غير ويكيميديا=5 ['admin.ch', 'caltech.edu', 'nsidc.org', 'rmets.org', 'sciencelearn.org.nz']"},"oq.4":{"pass":true,"measured":true,"status":"pass","evidence":"روابط داخلية=8 · رابط الرئيسية=True"},"oq.5":{"pass":true,"measured":true,"status":"pass","evidence":"جملة × أو ÷ بناتج=True"},"oq.5b":{"pass":true,"measured":true,"status":"pass","evidence":"جملة بأي عملية بناتج=True"},"oq.6":{"pass":true,"measured":true,"status":"pass","evidence":"روابط ميتة (داخلي+خارجي)=لا"},"oq.7":{"pass":true,"measured":true,"status":"pass","evidence":"روابط داخلة=6"},"oq.8":{"pass":true,"measured":true,"status":"pass","evidence":"تكرار العنوان=1"},"oq.9":{"pass":true,"measured":true,"status":"pass","evidence":"canonical=https://lemondeexplique.blogspot.com/2026/12/pourquoi-la-neige-est-elle-parfois.html"},"oq.10":{"pass":true,"measured":true,"status":"pass","evidence":"lang=fr dir=ltr"},"oq.11":{"pass":true,"measured":true,"status":"pass","evidence":"مصادر مميزة=11 · نطاقات فوق السقف 1=صفر"},"oq.12":{"pass":true,"measured":true,"status":"pass","evidence":"شكل واحد بـalt وصفي=True · صور=3 (المعلومة والترخيص مراجعة بشرية)"}},"calc_review":[{"sentence":"ch Pourquoi le brouillard se forme-t-il la nuit et se lève-t-il le matin ? Notre calcul : 10 centimètres de neige sur 1 mètre carré = 0,1 mètre cube ;","numbers":["10","1","0,1"],"units":[],"sign":"=","ops":[]},{"sentence":"à une densité de 0,10 cela fait 0,1 × 0,10 = 0,01 mètre cube d'eau, soit 10 kilogrammes par mètre carré et 1 tonne sur un toit","numbers":["0,10","0,1","0,10","0,01","10","1"],"units":[],"sign":"=","ops":["×"]}],"checks":{"oq.1":false,"oq.2":true,"oq.3":true,"oq.4":true,"oq.5":true,"oq.5b":true,"oq.6":true,"oq.7":true,"oq.8":true,"oq.9":true,"oq.10":true,"oq.11":true,"oq.12":true},"core":["oq.1","oq.2","oq.3","oq.4","oq.5","oq.6","oq.7","oq.8","oq.9","oq.10","oq.11","oq.12"]},{"url":"https://lemondeexplique.blogspot.com/2026/12/pourquoi-leclair-la-foudre-et-le.html","type":"article","type_label":"مقال","sitemap":"include_if_pass","status":200,"type_why":"قاعدة URL لبلوجر: ^/\\d{4}/\\d{2}/[^/]+\\.html$","eligible":true,"declared_type":null,"unclassified":false,"type_source":"url_rule","type_conflict":null,"passed_oq":12,"passed_oq_any":13,"body_words":1237,"excluded_words":{"lists":50,"tables":0,"captions":10,"headings":51,"cta":0,"sources":51,"other":18,"total":180},"words":1497,"words_independent":1492,"count_mismatch":false,"title":"Pourquoi peut-on entendre le tonnerre à des kilomètres ? | ONE WORLD","reasons":[],"warnings":[],"oq":{"oq.1":{"pass":true,"measured":true,"status":"pass","evidence":"كلمات المتن التحريري=1237 (الحد 1200) · مستثنى: قوايم 50، كابشن 10، عناوين 51، بعد عنوان المصادر 51، أخرى 18 (إجمالي 180)"},"oq.2":{"pass":true,"measured":true,"status":"pass","evidence":"مؤسسات=6 ['admin.ch', 'nationalgeographic.org', 'rmets.org', 'sciencelearn.org.nz', 'weather.gov', 'wikimedia.org']"},"oq.3":{"pass":true,"measured":true,"status":"pass","evidence":"غير ويكيميديا=5 ['admin.ch', 'nationalgeographic.org', 'rmets.org', 'sciencelearn.org.nz', 'weather.gov']"},"oq.4":{"pass":true,"measured":true,"status":"pass","evidence":"روابط داخلية=7 · رابط الرئيسية=True"},"oq.5":{"pass":true,"measured":true,"status":"pass","evidence":"جملة × أو ÷ بناتج=True"},"oq.5b":{"pass":true,"measured":true,"status":"pass","evidence":"جملة بأي عملية بناتج=True"},"oq.6":{"pass":true,"measured":true,"status":"pass","evidence":"روابط ميتة (داخلي+خارجي)=لا"},"oq.7":{"pass":true,"measured":true,"status":"pass","evidence":"روابط داخلة=3"},"oq.8":{"pass":true,"measured":true,"status":"pass","evidence":"تكرار العنوان=1"},"oq.9":{"pass":true,"measured":true,"status":"pass","evidence":"canonical=https://lemondeexplique.blogspot.com/2026/12/pourquoi-leclair-la-foudre-et-le.html"},"oq.10":{"pass":true,"measured":true,"status":"pass","evidence":"lang=fr dir=ltr"},"oq.11":{"pass":true,"measured":true,"status":"pass","evidence":"مصادر مميزة=11 · نطاقات فوق السقف 1=صفر"},"oq.12":{"pass":true,"measured":true,"status":"pass","evidence":"شكل واحد بـalt وصفي=True · صور=3 (المعلومة والترخيص مراجعة بشرية)"}},"calc_review":[{"sentence":"À 343 mètres par seconde, un kilomètre est couvert en 1 000 ÷ 343 ≈ 2,92 secondes","numbers":["343","1","000","343","2,92"],"units":[],"sign":"≈","ops":["÷"]},{"sentence":"s et que le son voyage à 343 mètres par seconde, la source sonore s'étend sur au moins 30 × 343 ≈ 10,3 kilomètres","numbers":["343","30","343","10,3"],"units":[],"sign":"≈","ops":["×"]},{"sentence":"Le calcul pour un orage lointain : à 20 kilomètres, le tonnerre arrive 20 000 ÷ 343 = 58 secondes après l'éclair, presque une minute de décalage","numbers":["20","20","000","343","58"],"units":[],"sign":"=","ops":["÷"]}],"checks":{"oq.1":true,"oq.2":true,"oq.3":true,"oq.4":true,"oq.5":true,"oq.5b":true,"oq.6":true,"oq.7":true,"oq.8":true,"oq.9":true,"oq.10":true,"oq.11":true,"oq.12":true},"core":["oq.1","oq.2","oq.3","oq.4","oq.5","oq.6","oq.7","oq.8","oq.9","oq.10","oq.11","oq.12"]},{"url":"https://lemondeexplique.blogspot.com/2026/12/pourquoi-quelques-centimetres-de-neige.html","type":"article","type_label":"مقال","sitemap":"include_if_pass","status":200,"type_why":"قاعدة URL لبلوجر: ^/\\d{4}/\\d{2}/[^/]+\\.html$","eligible":true,"declared_type":null,"unclassified":false,"type_source":"url_rule","type_conflict":null,"passed_oq":12,"passed_oq_any":13,"body_words":1394,"excluded_words":{"lists":56,"tables":31,"captions":17,"headings":44,"cta":0,"sources":0,"other":18,"total":166},"words":1676,"words_independent":1667,"count_mismatch":false,"title":"Pourquoi quelques centimètres de neige paralysent-ils les villes de plaine ? | ONE WORLD","reasons":[],"warnings":[],"oq":{"oq.1":{"pass":true,"measured":true,"status":"pass","evidence":"كلمات المتن التحريري=1394 (الحد 1200) · مستثنى: قوايم 56، جداول 31، كابشن 17، عناوين 44، أخرى 18 (إجمالي 166)"},"oq.2":{"pass":true,"measured":true,"status":"pass","evidence":"مؤسسات=6 ['cerema.fr', 'ecologie.gouv.fr', 'meteofrance.com', 'meteofrance.fr', 'wikimedia.org', 'wikipedia.org']"},"oq.3":{"pass":true,"measured":true,"status":"pass","evidence":"غير ويكيميديا=4 ['cerema.fr', 'ecologie.gouv.fr', 'meteofrance.com', 'meteofrance.fr']"},"oq.4":{"pass":true,"measured":true,"status":"pass","evidence":"روابط داخلية=7 · رابط الرئيسية=True"},"oq.5":{"pass":true,"measured":true,"status":"pass","evidence":"جملة × أو ÷ بناتج=True"},"oq.5b":{"pass":true,"measured":true,"status":"pass","evidence":"جملة بأي عملية بناتج=True"},"oq.6":{"pass":true,"measured":true,"status":"pass","evidence":"روابط ميتة (داخلي+خارجي)=لا"},"oq.7":{"pass":true,"measured":true,"status":"pass","evidence":"روابط داخلة=2"},"oq.8":{"pass":true,"measured":true,"status":"pass","evidence":"تكرار العنوان=1"},"oq.9":{"pass":true,"measured":true,"status":"pass","evidence":"canonical=https://lemondeexplique.blogspot.com/2026/12/pourquoi-quelques-centimetres-de-neige.html"},"oq.10":{"pass":true,"measured":true,"status":"pass","evidence":"lang=fr dir=ltr"},"oq.11":{"pass":true,"measured":true,"status":"pass","evidence":"مصادر مميزة=12 · نطاقات فوق السقف 1=صفر"},"oq.12":{"pass":true,"measured":true,"status":"pass","evidence":"شكل واحد بـalt وصفي=True · صور=5 (المعلومة والترخيص مراجعة بشرية)"}},"calc_review":[{"sentence":"l Résultat Surface de la ville 100 km² = 100 000 000 m² 10⁸ m² Volume de neige (3 cm) 10⁸ × 0,03 3 000 000 m³ Masse à 110 kg/m³ 3 000 000 × 0,110 330 000 tonnes Équivalent en eau (r","numbers":["100","100","000","000","10","3","10","0,03","3","000","000","110","3","000","000","0,110","330","000"],"units":[],"sign":"=","ops":["×"]},{"sentence":"Avec 2 cm sur 1 000 mètres carrés, cela fait 2 × 1 000 = 2 000 litres, un calcul mien pour donner une idée du poids à dégager","numbers":["2","1","000","2","1","000","2","000"],"units":[],"sign":"=","ops":["×"]}],"checks":{"oq.1":true,"oq.2":true,"oq.3":true,"oq.4":true,"oq.5":true,"oq.5b":true,"oq.6":true,"oq.7":true,"oq.8":true,"oq.9":true,"oq.10":true,"oq.11":true,"oq.12":true},"core":["oq.1","oq.2","oq.3","oq.4","oq.5","oq.6","oq.7","oq.8","oq.9","oq.10","oq.11","oq.12"]},{"url":"https://lemondeexplique.blogspot.com/2026/12/pourquoi-fait-il-le-plus-froid-juste.html","type":"article","type_label":"مقال","sitemap":"include_if_pass","status":200,"type_why":"قاعدة URL لبلوجر: ^/\\d{4}/\\d{2}/[^/]+\\.html$","eligible":false,"declared_type":null,"unclassified":false,"type_source":"url_rule","type_conflict":null,"passed_oq":11,"passed_oq_any":12,"body_words":1172,"excluded_words":{"lists":50,"tables":0,"captions":18,"headings":60,"cta":0,"sources":59,"other":18,"total":205},"words":1471,"words_independent":1438,"count_mismatch":false,"title":"Pourquoi fait-il le plus froid juste après le lever du soleil ? | ONE WORLD","reasons":[{"id":"oq.1","title":"1200 كلمة على الأقل","status":"fail","evidence":"كلمات المتن التحريري=1172 (الحد 1200) · مستثنى: قوايم 50، كابشن 18، عناوين 60، بعد عنوان المصادر 59، أخرى 18 (إجمالي 205)"}],"warnings":[],"oq":{"oq.1":{"pass":false,"measured":true,"status":"fail","evidence":"كلمات المتن التحريري=1172 (الحد 1200) · مستثنى: قوايم 50، كابشن 18، عناوين 60، بعد عنوان المصادر 59، أخرى 18 (إجمالي 205)"},"oq.2":{"pass":true,"measured":true,"status":"pass","evidence":"مؤسسات=6 ['admin.ch', 'nationalgeographic.org', 'rmets.org', 'sciencelearn.org.nz', 'weather.gov', 'wikimedia.org']"},"oq.3":{"pass":true,"measured":true,"status":"pass","evidence":"غير ويكيميديا=5 ['admin.ch', 'nationalgeographic.org', 'rmets.org', 'sciencelearn.org.nz', 'weather.gov']"},"oq.4":{"pass":true,"measured":true,"status":"pass","evidence":"روابط داخلية=7 · رابط الرئيسية=True"},"oq.5":{"pass":true,"measured":true,"status":"pass","evidence":"جملة × أو ÷ بناتج=True"},"oq.5b":{"pass":true,"measured":true,"status":"pass","evidence":"جملة بأي عملية بناتج=True"},"oq.6":{"pass":true,"measured":true,"status":"pass","evidence":"روابط ميتة (داخلي+خارجي)=لا"},"oq.7":{"pass":true,"measured":true,"status":"pass","evidence":"روابط داخلة=8"},"oq.8":{"pass":true,"measured":true,"status":"pass","evidence":"تكرار العنوان=1"},"oq.9":{"pass":true,"measured":true,"status":"pass","evidence":"canonical=https://lemondeexplique.blogspot.com/2026/12/pourquoi-fait-il-le-plus-froid-juste.html"},"oq.10":{"pass":true,"measured":true,"status":"pass","evidence":"lang=fr dir=ltr"},"oq.11":{"pass":true,"measured":true,"status":"pass","evidence":"مصادر مميزة=11 · نطاقات فوق السقف 1=صفر"},"oq.12":{"pass":true,"measured":true,"status":"pass","evidence":"شكل واحد بـalt وصفي=True · صور=4 (المعلومة والترخيص مراجعة بشرية)"}},"calc_review":[{"sentence":"La comparaison entre les deux angles : 26 ÷ 8,7 = 3, donc à 15 degrés de hauteur le sol reçoit trois fois plus d'énergie qu'à 5 degré","numbers":["26","8,7","3,","15","5"],"units":[],"sign":"=","ops":["÷"]},{"sentence":"nz Qu'est-ce que le courant-jet et pourquoi souffle-t-il si fort en altitude ? Notre calcul : sin(5°) ≈ 0,087, donc 0,087 × 100 = 8,7 % du maxim","numbers":["5","0,087,","0,087","100","8,7"],"units":["%"],"sign":"≈","ops":["×"]},{"sentence":"um ; à 15 degrés, 0,26 × 100 = 26 %","numbers":["15","0,26","100","26"],"units":["%"],"sign":"=","ops":["×"]}],"checks":{"oq.1":false,"oq.2":true,"oq.3":true,"oq.4":true,"oq.5":true,"oq.5b":true,"oq.6":true,"oq.7":true,"oq.8":true,"oq.9":true,"oq.10":true,"oq.11":true,"oq.12":true},"core":["oq.1","oq.2","oq.3","oq.4","oq.5","oq.6","oq.7","oq.8","oq.9","oq.10","oq.11","oq.12"]},{"url":"https://lemondeexplique.blogspot.com/2026/12/pourquoi-le-ciel-est-il-bleu.html","type":"article","type_label":"مقال","sitemap":"include_if_pass","status":200,"type_why":"قاعدة URL لبلوجر: ^/\\d{4}/\\d{2}/[^/]+\\.html$","eligible":true,"declared_type":null,"unclassified":false,"type_source":"url_rule","type_conflict":null,"passed_oq":12,"passed_oq_any":13,"body_words":1286,"excluded_words":{"lists":61,"tables":11,"captions":28,"headings":50,"cta":0,"sources":0,"other":18,"total":168},"words":1543,"words_independent":1584,"count_mismatch":false,"title":"Pourquoi le ciel est-il bleu ? La diffusion de la lumière | ONE WORLD","reasons":[],"warnings":[],"oq":{"oq.1":{"pass":true,"measured":true,"status":"pass","evidence":"كلمات المتن التحريري=1286 (الحد 1200) · مستثنى: قوايم 61، جداول 11، كابشن 28، عناوين 50، أخرى 18 (إجمالي 168)"},"oq.2":{"pass":true,"measured":true,"status":"pass","evidence":"مؤسسات=8 ['creativecommons.org', 'meteofrance.com', 'nasa.gov', 'noaa.gov', 'space.com', 'ucar.edu']"},"oq.3":{"pass":true,"measured":true,"status":"pass","evidence":"غير ويكيميديا=6 ['creativecommons.org', 'meteofrance.com', 'nasa.gov', 'noaa.gov', 'space.com', 'ucar.edu']"},"oq.4":{"pass":true,"measured":true,"status":"pass","evidence":"روابط داخلية=7 · رابط الرئيسية=True"},"oq.5":{"pass":true,"measured":true,"status":"pass","evidence":"جملة × أو ÷ بناتج=True"},"oq.5b":{"pass":true,"measured":true,"status":"pass","evidence":"جملة بأي عملية بناتج=True"},"oq.6":{"pass":true,"measured":true,"status":"pass","evidence":"روابط ميتة (داخلي+خارجي)=لا"},"oq.7":{"pass":true,"measured":true,"status":"pass","evidence":"روابط داخلة=5"},"oq.8":{"pass":true,"measured":true,"status":"pass","evidence":"تكرار العنوان=1"},"oq.9":{"pass":true,"measured":true,"status":"pass","evidence":"canonical=https://lemondeexplique.blogspot.com/2026/12/pourquoi-le-ciel-est-il-bleu.html"},"oq.10":{"pass":true,"measured":true,"status":"pass","evidence":"lang=fr dir=ltr"},"oq.11":{"pass":true,"measured":true,"status":"pass","evidence":"مصادر مميزة=14 · نطاقات فوق السقف 1=صفر"},"oq.12":{"pass":true,"measured":true,"status":"pass","evidence":"شكل واحد بـalt وصفي=True · صور=5 (المعلومة والترخيص مراجعة بشرية)"}},"calc_review":[{"sentence":"ion relative (550 nm = 1) 400 nm violet 3,57 450 nm bleu 2,23 500 nm cyan 1,46 550 nm vert-jaune 1 600 nm orange 0,71 700 nm rouge 0,38 Ce tableau dit tout : le bleu est diffusé env","numbers":["550","1","400","3,57","450","2,23","500","1,46","550","1","600","0,71","700","0,38"],"units":[],"sign":"=","ops":[]},{"sentence":"Le tableau se lit en une division : 3,57 ÷ 0,38 = 9,4, donc le violet se diffuse 9,4 fois plus que le rouge, et c'est pour cela que","numbers":["3,57","0,38","9,4,","9,4"],"units":[],"sign":"=","ops":["÷"]},{"sentence":"Notre calcul : 700 nm ÷ 450 nm = 155 %, et à la puissance 4 = 590 % — le bleu est diffusé presque six fois plus q","numbers":["700","450","155","4","590"],"units":["%"],"sign":"=","ops":["÷"]}],"checks":{"oq.1":true,"oq.2":true,"oq.3":true,"oq.4":true,"oq.5":true,"oq.5b":true,"oq.6":true,"oq.7":true,"oq.8":true,"oq.9":true,"oq.10":true,"oq.11":true,"oq.12":true},"core":["oq.1","oq.2","oq.3","oq.4","oq.5","oq.6","oq.7","oq.8","oq.9","oq.10","oq.11","oq.12"]},{"url":"https://lemondeexplique.blogspot.com/2026/12/pourquoi-les-ombres-sont-elles-bleues.html","type":"article","type_label":"مقال","sitemap":"include_if_pass","status":200,"type_why":"قاعدة URL لبلوجر: ^/\\d{4}/\\d{2}/[^/]+\\.html$","eligible":false,"declared_type":null,"unclassified":false,"type_source":"url_rule","type_conflict":null,"passed_oq":11,"passed_oq_any":12,"body_words":1259,"excluded_words":{"lists":53,"tables":0,"captions":13,"headings":75,"cta":0,"sources":71,"other":18,"total":230},"words":1612,"words_independent":1567,"count_mismatch":false,"title":"Pourquoi les ombres sont-elles bleues sur la neige ? | ONE WORLD","reasons":[{"id":"oq.11","title":"تكرار النطاق — سقف 1 URLs","status":"fail","evidence":"مصادر مميزة=12 · نطاقات فوق السقف 1=sciencelearn.org.nz×2"}],"warnings":[],"oq":{"oq.1":{"pass":true,"measured":true,"status":"pass","evidence":"كلمات المتن التحريري=1259 (الحد 1200) · مستثنى: قوايم 53، كابشن 13، عناوين 75، بعد عنوان المصادر 71، أخرى 18 (إجمالي 230)"},"oq.2":{"pass":true,"measured":true,"status":"pass","evidence":"مؤسسات=6 ['metoffice.gov.uk', 'nasa.gov', 'nsidc.org', 'rmets.org', 'sciencelearn.org.nz', 'wikimedia.org']"},"oq.3":{"pass":true,"measured":true,"status":"pass","evidence":"غير ويكيميديا=5 ['metoffice.gov.uk', 'nasa.gov', 'nsidc.org', 'rmets.org', 'sciencelearn.org.nz']"},"oq.4":{"pass":true,"measured":true,"status":"pass","evidence":"روابط داخلية=7 · رابط الرئيسية=True"},"oq.5":{"pass":true,"measured":true,"status":"pass","evidence":"جملة × أو ÷ بناتج=True"},"oq.5b":{"pass":true,"measured":true,"status":"pass","evidence":"جملة بأي عملية بناتج=True"},"oq.6":{"pass":true,"measured":true,"status":"pass","evidence":"روابط ميتة (داخلي+خارجي)=لا"},"oq.7":{"pass":true,"measured":true,"status":"pass","evidence":"روابط داخلة=7"},"oq.8":{"pass":true,"measured":true,"status":"pass","evidence":"تكرار العنوان=1"},"oq.9":{"pass":true,"measured":true,"status":"pass","evidence":"canonical=https://lemondeexplique.blogspot.com/2026/12/pourquoi-les-ombres-sont-elles-bleues.html"},"oq.10":{"pass":true,"measured":true,"status":"pass","evidence":"lang=fr dir=ltr"},"oq.11":{"pass":false,"measured":true,"status":"fail","evidence":"مصادر مميزة=12 · نطاقات فوق السقف 1=sciencelearn.org.nz×2"},"oq.12":{"pass":true,"measured":true,"status":"pass","evidence":"شكل واحد بـalt وصفي=True · صور=4 (المعلومة والترخيص مراجعة بشرية)"}},"calc_review":[{"sentence":"Sur 100 m², 10 cm de neige représentent 10 m³ d'eau, soit 10 × 1 000 = 10 000 litres, un calcul mien pour donner une idée de la réserve d'eau que représ","numbers":["100","10","10","10","1","000","10","000"],"units":[],"sign":"=","ops":["×"]},{"sentence":"Le détail du calcul : 650 ÷ 450 = 1,44, puis 1,44 × 1,44 = 2,07, et 2,07 × 2,07 = 4,3, ce qui donne bien le facteur d'environ 4,4 du tableau","numbers":["650","450","1,44,","1,44","1,44","2,07,","2,07","2,07","4,3,","4,4"],"units":[],"sign":"=","ops":["×","÷"]},{"sentence":"nz Qu'est-ce que le courant-jet et pourquoi souffle-t-il si fort en altitude ? Notre calcul : 650 nm ÷ 450 nm = 144 %, et à la puissance 4 = 440","numbers":["650","450","144","4","440"],"units":["%"],"sign":"=","ops":["÷"]}],"checks":{"oq.1":true,"oq.2":true,"oq.3":true,"oq.4":true,"oq.5":true,"oq.5b":true,"oq.6":true,"oq.7":true,"oq.8":true,"oq.9":true,"oq.10":true,"oq.11":false,"oq.12":true},"core":["oq.1","oq.2","oq.3","oq.4","oq.5","oq.6","oq.7","oq.8","oq.9","oq.10","oq.11","oq.12"]},{"url":"https://lemondeexplique.blogspot.com/2026/12/pourquoi-lherbe-est-elle-mouillee-le.html","type":"article","type_label":"مقال","sitemap":"include_if_pass","status":200,"type_why":"قاعدة URL لبلوجر: ^/\\d{4}/\\d{2}/[^/]+\\.html$","eligible":true,"declared_type":null,"unclassified":false,"type_source":"url_rule","type_conflict":null,"passed_oq":12,"passed_oq_any":13,"body_words":1638,"excluded_words":{"lists":61,"tables":28,"captions":17,"headings":47,"cta":0,"sources":0,"other":18,"total":171},"words":1961,"words_independent":1926,"count_mismatch":false,"title":"Pourquoi l'herbe est-elle mouillée le matin alors qu'il n'a pas plu ? | ONE WORLD","reasons":[],"warnings":[],"oq":{"oq.1":{"pass":true,"measured":true,"status":"pass","evidence":"كلمات المتن التحريري=1638 (الحد 1200) · مستثنى: قوايم 61، جداول 28، كابشن 17، عناوين 47، أخرى 18 (إجمالي 171)"},"oq.2":{"pass":true,"measured":true,"status":"pass","evidence":"مؤسسات=7 ['futura-sciences.com', 'meteo.fr', 'opur.cloud', 'universalis.fr', 'wikimedia.org', 'wikipedia.org']"},"oq.3":{"pass":true,"measured":true,"status":"pass","evidence":"غير ويكيميديا=5 ['futura-sciences.com', 'meteo.fr', 'opur.cloud', 'universalis.fr', 'wmo.int']"},"oq.4":{"pass":true,"measured":true,"status":"pass","evidence":"روابط داخلية=7 · رابط الرئيسية=True"},"oq.5":{"pass":true,"measured":true,"status":"pass","evidence":"جملة × أو ÷ بناتج=True"},"oq.5b":{"pass":true,"measured":true,"status":"pass","evidence":"جملة بأي عملية بناتج=True"},"oq.6":{"pass":true,"measured":true,"status":"pass","evidence":"روابط ميتة (داخلي+خارجي)=لا"},"oq.7":{"pass":true,"measured":true,"status":"pass","evidence":"روابط داخلة=6"},"oq.8":{"pass":true,"measured":true,"status":"pass","evidence":"تكرار العنوان=1"},"oq.9":{"pass":true,"measured":true,"status":"pass","evidence":"canonical=https://lemondeexplique.blogspot.com/2026/12/pourquoi-lherbe-est-elle-mouillee-le.html"},"oq.10":{"pass":true,"measured":true,"status":"pass","evidence":"lang=fr dir=ltr"},"oq.11":{"pass":true,"measured":true,"status":"pass","evidence":"مصادر مميزة=12 · نطاقات فوق السقف 1=صفر"},"oq.12":{"pass":true,"measured":true,"status":"pass","evidence":"شكل واحد بـalt وصفي=True · صور=4 (المعلومة والترخيص مراجعة بشرية)"}},"calc_review":[{"sentence":"sseur d'eau d'une nuit favorable 0,8 L/m² = 0,8 mm 0,8 mm Pelouse de 200 m², une nuit 0,8 × 200 160 litres La même pelouse, 100 nuits favorables 160 × 100 16 000 litres Équivalent e","numbers":["0,8","0,8","0,8","200","0,8","200","160","100","160","100","16","000"],"units":[],"sign":"=","ops":["×"]},{"sentence":"hectare fait 10 000 m² : avec 0,8 litre par mètre carré et par nuit, la rosée dépose 0,8 × 10 000 = 8 000 litres, soit 8 m³ d'eau sur un seul hectare en une nuit favorable","numbers":["10","000","0,8","0,8","10","000","8","000","8"],"units":[],"sign":"=","ops":["×"]},{"sentence":"Notre calcul : 0,8 mm ÷ 10 mm = 8 % — la rosée d’une nuit représente moins d’un dixième d’une pluie de 10 mm","numbers":["0,8","10","8","10"],"units":["%"],"sign":"=","ops":["÷"]}],"checks":{"oq.1":true,"oq.2":true,"oq.3":true,"oq.4":true,"oq.5":true,"oq.5b":true,"oq.6":true,"oq.7":true,"oq.8":true,"oq.9":true,"oq.10":true,"oq.11":true,"oq.12":true},"core":["oq.1","oq.2","oq.3","oq.4","oq.5","oq.6","oq.7","oq.8","oq.9","oq.10","oq.11","oq.12"]},{"url":"https://lemondeexplique.blogspot.com/2026/12/pourquoi-les-feuilles-changent-elles-de.html","type":"article","type_label":"مقال","sitemap":"include_if_pass","status":200,"type_why":"قاعدة URL لبلوجر: ^/\\d{4}/\\d{2}/[^/]+\\.html$","eligible":false,"declared_type":null,"unclassified":false,"type_source":"url_rule","type_conflict":null,"passed_oq":11,"passed_oq_any":12,"body_words":1183,"excluded_words":{"lists":93,"tables":35,"captions":19,"headings":48,"cta":0,"sources":0,"other":18,"total":213},"words":1490,"words_independent":1503,"count_mismatch":false,"title":"Pourquoi les feuilles changent-elles de couleur à l'automne ? | ONE WORLD","reasons":[{"id":"oq.1","title":"1200 كلمة على الأقل","status":"fail","evidence":"كلمات المتن التحريري=1183 (الحد 1200) · مستثنى: قوايم 93، جداول 35، كابشن 19، عناوين 48، أخرى 18 (إجمالي 213)"}],"warnings":[],"oq":{"oq.1":{"pass":false,"measured":true,"status":"fail","evidence":"كلمات المتن التحريري=1183 (الحد 1200) · مستثنى: قوايم 93، جداول 35، كابشن 19، عناوين 48، أخرى 18 (إجمالي 213)"},"oq.2":{"pass":true,"measured":true,"status":"pass","evidence":"مؤسسات=7 ['centredessciencesdemontreal.com', 'futura-sciences.com', 'jardinsdefrance.org', 'mediachimie.org', 'ulaval.ca', 'wikimedia.org']"},"oq.3":{"pass":true,"measured":true,"status":"pass","evidence":"غير ويكيميديا=5 ['centredessciencesdemontreal.com', 'futura-sciences.com', 'jardinsdefrance.org', 'mediachimie.org', 'ulaval.ca']"},"oq.4":{"pass":true,"measured":true,"status":"pass","evidence":"روابط داخلية=7 · رابط الرئيسية=True"},"oq.5":{"pass":true,"measured":true,"status":"pass","evidence":"جملة × أو ÷ بناتج=True"},"oq.5b":{"pass":true,"measured":true,"status":"pass","evidence":"جملة بأي عملية بناتج=True"},"oq.6":{"pass":true,"measured":true,"status":"pass","evidence":"روابط ميتة (داخلي+خارجي)=لا"},"oq.7":{"pass":true,"measured":true,"status":"pass","evidence":"روابط داخلة=1"},"oq.8":{"pass":true,"measured":true,"status":"pass","evidence":"تكرار العنوان=1"},"oq.9":{"pass":true,"measured":true,"status":"pass","evidence":"canonical=https://lemondeexplique.blogspot.com/2026/12/pourquoi-les-feuilles-changent-elles-de.html"},"oq.10":{"pass":true,"measured":true,"status":"pass","evidence":"lang=fr dir=ltr"},"oq.11":{"pass":true,"measured":true,"status":"pass","evidence":"مصادر مميزة=13 · نطاقات فوق السقف 1=صفر"},"oq.12":{"pass":true,"measured":true,"status":"pass","evidence":"شكل واحد بـalt وصفي=True · صور=5 (المعلومة والترخيص مراجعة بشرية)"}},"calc_review":[{"sentence":"tableau se traduit en jours : au Caire, 53 minutes perdues à 1,8 minute par jour font 53 ÷ 1,8 = 29,4 jours pour perdre une heure de jour, et à Lyon 91 ÷ 3 = 30,3 jours, presque le","numbers":["53","1,8","53","1,8","29,4","91","3","30,3"],"units":[],"sign":"=","ops":["÷"]}],"checks":{"oq.1":false,"oq.2":true,"oq.3":true,"oq.4":true,"oq.5":true,"oq.5b":true,"oq.6":true,"oq.7":true,"oq.8":true,"oq.9":true,"oq.10":true,"oq.11":true,"oq.12":true},"core":["oq.1","oq.2","oq.3","oq.4","oq.5","oq.6","oq.7","oq.8","oq.9","oq.10","oq.11","oq.12"]},{"url":"https://lemondeexplique.blogspot.com/2026/12/pourquoi-lete-ne-commence-t-il-pas-au.html","type":"article","type_label":"مقال","sitemap":"include_if_pass","status":200,"type_why":"قاعدة URL لبلوجر: ^/\\d{4}/\\d{2}/[^/]+\\.html$","eligible":true,"declared_type":null,"unclassified":false,"type_source":"url_rule","type_conflict":null,"passed_oq":12,"passed_oq_any":13,"body_words":1370,"excluded_words":{"lists":62,"tables":0,"captions":18,"headings":49,"cta":0,"sources":66,"other":18,"total":213},"words":1733,"words_independent":1669,"count_mismatch":true,"title":"Pourquoi l'été ne commence-t-il pas au solstice ? | ONE WORLD","reasons":[],"warnings":[],"oq":{"oq.1":{"pass":true,"measured":true,"status":"pass","evidence":"كلمات المتن التحريري=1370 (الحد 1200) · مستثنى: قوايم 62، كابشن 18، عناوين 49، بعد عنوان المصادر 66، أخرى 18 (إجمالي 213)"},"oq.2":{"pass":true,"measured":true,"status":"pass","evidence":"مؤسسات=7 ['metoffice.gov.uk', 'nasa.gov', 'noaa.gov', 'rmets.org', 'timeanddate.com', 'weather.gov']"},"oq.3":{"pass":true,"measured":true,"status":"pass","evidence":"غير ويكيميديا=6 ['metoffice.gov.uk', 'nasa.gov', 'noaa.gov', 'rmets.org', 'timeanddate.com', 'weather.gov']"},"oq.4":{"pass":true,"measured":true,"status":"pass","evidence":"روابط داخلية=7 · رابط الرئيسية=True"},"oq.5":{"pass":true,"measured":true,"status":"pass","evidence":"جملة × أو ÷ بناتج=True"},"oq.5b":{"pass":true,"measured":true,"status":"pass","evidence":"جملة بأي عملية بناتج=True"},"oq.6":{"pass":true,"measured":true,"status":"pass","evidence":"روابط ميتة (داخلي+خارجي)=لا"},"oq.7":{"pass":true,"measured":true,"status":"pass","evidence":"روابط داخلة=1"},"oq.8":{"pass":true,"measured":true,"status":"pass","evidence":"تكرار العنوان=1"},"oq.9":{"pass":true,"measured":true,"status":"pass","evidence":"canonical=https://lemondeexplique.blogspot.com/2026/12/pourquoi-lete-ne-commence-t-il-pas-au.html"},"oq.10":{"pass":true,"measured":true,"status":"pass","evidence":"lang=fr dir=ltr"},"oq.11":{"pass":true,"measured":true,"status":"pass","evidence":"مصادر مميزة=12 · نطاقات فوق السقف 1=صفر"},"oq.12":{"pass":true,"measured":true,"status":"pass","evidence":"شكل واحد بـalt وصفي=True · صور=5 (المعلومة والترخيص مراجعة بشرية)"}},"calc_review":[{"sentence":"Le décalage d'environ un mois représente 30 ÷ 365 = 0,08, soit 8 % de l'année, un calcul mien pour situer ce retard dans le calendrier","numbers":["30","365","0,08,","8"],"units":["%"],"sign":"=","ops":["÷"]},{"sentence":"La comparaison des deux chiffres explique le retard : l'eau demande 4,18 ÷ 2 = 2,09 fois plus d'énergie qu'un même volume de sol pour gagner un degré, et c'est pour","numbers":["4,18","2","2,09"],"units":[],"sign":"=","ops":["÷"]},{"sentence":"gov Qu'est-ce que le courant-jet et pourquoi souffle-t-il si fort en altitude ? Notre calcul : 92 jours ÷ 71 jours = 130 % — l’été météorologique","numbers":["92","71","130"],"units":["%"],"sign":"=","ops":["÷"]}],"checks":{"oq.1":true,"oq.2":true,"oq.3":true,"oq.4":true,"oq.5":true,"oq.5b":true,"oq.6":true,"oq.7":true,"oq.8":true,"oq.9":true,"oq.10":true,"oq.11":true,"oq.12":true},"core":["oq.1","oq.2","oq.3","oq.4","oq.5","oq.6","oq.7","oq.8","oq.9","oq.10","oq.11","oq.12"]}],"fingerprint":"895d3d6df0521be0:14","spec_hash":"be1adebbca1ab203"}
+{
+ "url": "https://lemondeexplique.blogspot.com",
+ "platform": "blogger",
+ "checked_at": "2026-12-16T14:25:35+0000",
+ "checker_version": "1.10.11",
+ "pages_checked": 14,
+ "pages_discovered": 15,
+ "crawl": {
+  "found": 14,
+  "cut": false,
+  "seconds": 53.1,
+  "budget_s": 90,
+  "depth": 3
+ },
+ "google": {
+  "pass": 44,
+  "fail": 7,
+  "not_measured": 4,
+  "na": 1,
+  "pct": 86.3,
+  "band": {
+   "min": 80,
+   "key": "technically_ready",
+   "label": "جاهز تقنيًا"
+  },
+  "blockers": []
+ },
+ "overqualified": {
+  "pages": 14,
+  "scope": "مقالات بس (type=article)",
+  "pages_all12": 8,
+  "pct": 57.1,
+  "pages_all12_confirmed": 8,
+  "pages_all12_any_operator": 8,
+  "pct_any_operator": 57.1,
+  "note": "all12 = صفر بنود فاشلة بين البنود المقيسة؛ confirmed = ومفيش بند غير مقيس كمان."
+ },
+ "gate": {
+  "merged_number": "مفيش رقم مدمج بالقصد: النتيجة مفصولة بالنوع في by_type",
+  "articles": {
+   "pages": 14,
+   "eligible": 8,
+   "pct": 57.1
+  },
+  "index_pages": {
+   "pages": 0,
+   "eligible": 0,
+   "pct": null
+  },
+  "service_pages": 0,
+  "by_type": {
+   "article": {
+    "pages": 14,
+    "pass": 8,
+    "fail": 6,
+    "not_measured": 0,
+    "unclassified": 0,
+    "type_conflicts": 0,
+    "note": "pass + fail + not_measured = الصفحات المقيسة؛ not_measured مش pass: الرقم ناقص لحد المراجعة."
+   }
+  },
+  "blocked_pages": 0,
+  "not_yet_article": {
+   "count": 6,
+   "why": [
+    {
+     "url": "https://lemondeexplique.blogspot.com/2026/12/quest-ce-que-le-courant-jet-et-pourquoi.html",
+     "reasons": [
+      "oq.11"
+     ]
+    },
+    {
+     "url": "https://lemondeexplique.blogspot.com/2026/12/pourquoi-le-brouillard-se-forme-t-il-la.html",
+     "reasons": [
+      "oq.1"
+     ]
+    },
+    {
+     "url": "https://lemondeexplique.blogspot.com/2026/12/pourquoi-la-neige-est-elle-parfois.html",
+     "reasons": [
+      "oq.1"
+     ]
+    },
+    {
+     "url": "https://lemondeexplique.blogspot.com/2026/12/pourquoi-fait-il-le-plus-froid-juste.html",
+     "reasons": [
+      "oq.1"
+     ]
+    },
+    {
+     "url": "https://lemondeexplique.blogspot.com/2026/12/pourquoi-les-ombres-sont-elles-bleues.html",
+     "reasons": [
+      "oq.11"
+     ]
+    },
+    {
+     "url": "https://lemondeexplique.blogspot.com/2026/12/pourquoi-les-feuilles-changent-elles-de.html",
+     "reasons": [
+      "oq.1"
+     ]
+    }
+   ]
+  },
+  "criteria": [
+   "oq.1",
+   "oq.2",
+   "oq.3",
+   "oq.4",
+   "oq.5b",
+   "oq.6",
+   "oq.7",
+   "oq.8",
+   "oq.9",
+   "oq.10",
+   "oq.11",
+   "oq.12"
+  ],
+  "site_blocker_fails": [],
+  "warnings_note": "أي بند غير مقيس بيظهر كتحذير ومش بيأهل الصفحة تلقائيًا — الأهلية بتتحسب على المقيس بس، والباقي بيظهر في الشاشة."
+ },
+ "items": [
+  {
+   "id": "1.1",
+   "stage": 1,
+   "title": "الموقع يعمل دون أخطاء",
+   "status": "pass",
+   "evidence": "الرئيسية 200 · الصفحات [200, 200, 200, 200, 200, 200, 200, 200, 200, 200, 200, 200, 200, 200]",
+   "blocker": true,
+   "fix": "Blogger: الإعدادات ← الأساسي، وتأكد إن المدونة مش محذوفة ولا معلّقة، وافتح كل صفحة من قائمة الصفحات."
+  },
+  {
+   "id": "1.2",
+   "stage": 1,
+   "title": "HTTPS وشهادة SSL سليمة",
+   "status": "pass",
+   "evidence": "https status=200 error=none",
+   "blocker": true,
+   "fix": "Blogger: الإعدادات ← HTTPS ← متاح: مفعّل."
+  },
+  {
+   "id": "1.3",
+   "stage": 1,
+   "title": "إصدار أساسي موحد للدومين",
+   "status": "pass",
+   "evidence": "www.lemondeexplique.blogspot.com status=0 final=https://www.lemondeexplique.blogspot.com/",
+   "blocker": false,
+   "fix": "Blogger: عنوان المدونة في الإعدادات هو المصدر الوحيد؛ شيل أي دومين مخصص مكرر."
+  },
+  {
+   "id": "1.4",
+   "stage": 1,
+   "title": "روابط HTTP تحول إلى HTTPS",
+   "status": "pass",
+   "evidence": "http -> 200 https://lemondeexplique.blogspot.com/",
+   "blocker": true,
+   "fix": "Blogger: الإعدادات ← HTTPS ← إعادة التوجيه: مفعّل."
+  },
+  {
+   "id": "1.5",
+   "stage": 1,
+   "title": "لا توجد حلقات تحويل",
+   "status": "pass",
+   "evidence": "سلسلة التحويل: [0]",
+   "blocker": false,
+   "fix": "Blogger: شيل الدومين المخصص المكرر أو إعداد HTTPS المتعارض."
+  },
+  {
+   "id": "1.6",
+   "stage": 1,
+   "title": "السيرفر مستقر بلا أخطاء 5xx",
+   "status": "pass",
+   "evidence": "5xx=0 من 15 طلب",
+   "blocker": false,
+   "fix": "Blogger: أخطاء 5xx من المنصة نفسها؛ أعد الفحص بعد ساعة وسجّل النتيجة."
+  },
+  {
+   "id": "1.7",
+   "stage": 1,
+   "title": "الصفحات المهمة تعيد 200",
+   "status": "pass",
+   "evidence": "الرئيسية 200 · الصفحات [200, 200, 200, 200, 200, 200, 200, 200, 200, 200, 200, 200, 200, 200] · sitemap ok",
+   "blocker": true,
+   "fix": "Blogger: تأكد إن كل مقال منشور (مش مسودة) وإن sitemap.xml بيرجع 200."
+  },
+  {
+   "id": "1.8",
+   "stage": 1,
+   "title": "لا صفحات أساسية تتطلب تسجيل دخول",
+   "status": "pass",
+   "evidence": "401/403=[]",
+   "blocker": true,
+   "fix": "Blogger: الإعدادات ← الخصوصية ← «مرئي لمحركات البحث»: مفعّل، والمدونة مش خاصة."
+  },
+  {
+   "id": "2.1",
+   "stage": 2,
+   "title": "robots.txt موجود أو إعداداته صحيحة",
+   "status": "pass",
+   "evidence": "robots.txt 200 · 163 بايت",
+   "blocker": false,
+   "fix": "Blogger: robots.txt بيتولد تلقائيًا؛ إعدادات ← برامج الزحف: متحطش robots مخصص بيمنع."
+  },
+  {
+   "id": "2.2",
+   "stage": 2,
+   "title": "Robots.txt لا يمنع الصفحات المهمة",
+   "status": "pass",
+   "evidence": "Disallow=['Disallow: /search']",
+   "blocker": true,
+   "fix": "Blogger: إعدادات ← برامج الزحف والفهرسة ← robots.txt مخصص: شيل أي Disallow: /."
+  },
+  {
+   "id": "2.3",
+   "stage": 2,
+   "title": "لا يوجد Meta Noindex غير مقصود",
+   "status": "pass",
+   "evidence": "noindex على 0 صفحة مش مؤهلة من الأصل (مسموح) — مفيش صفحة مؤهلة عليها noindex",
+   "blocker": true,
+   "fix": "Blogger: إعدادات ← برامج الزحف ← رؤوس robots مخصصة: شيل noindex، وتأكد إن المدونة مش خاصة."
+  },
+  {
+   "id": "2.4",
+   "stage": 2,
+   "title": "لا يوجد X-Robots-Tag مانع",
+   "status": "pass",
+   "evidence": "X-Robots-Tag noindex=0",
+   "blocker": true,
+   "fix": "Blogger: مش بيتحكم فيه من المدونة؛ لو ظهر فاتصل بالدعم أو غيّر الدومين المخصص."
+  },
+  {
+   "id": "2.5",
+   "stage": 2,
+   "title": "Googlebot يصل إلى المحتوى الأساسي",
+   "status": "pass",
+   "evidence": "Googlebot status=200 bytes=106286 من 106286",
+   "blocker": true,
+   "fix": "Blogger: شيل أي حجب جغرافي أو تحقق قبل المحتوى، وتأكد إن التعليقات مش بتخفي النص."
+  },
+  {
+   "id": "2.6",
+   "stage": 2,
+   "title": "المحتوى الأساسي يظهر لمحرك البحث",
+   "status": "pass",
+   "evidence": "كلمات HTML الخام=10141 (لو الصفحة SPA يبقى محتاج تنفيذ JS)",
+   "blocker": true,
+   "fix": "Blogger: المحتوى في HTML أصلًا؛ لو الصفحة بتعتمد على جافاسكربت خارجي انقل النص للقالب."
+  },
+  {
+   "id": "2.7",
+   "stage": 2,
+   "title": "لا توجد أخطاء Canonical",
+   "status": "pass",
+   "evidence": "ناقص=لا · هوست مختلف=لا",
+   "blocker": true,
+   "fix": "Blogger: canonical بيتولد تلقائي؛ متحطش canonical يدوي على دومين تاني في القالب."
+  },
+  {
+   "id": "2.8",
+   "stage": 2,
+   "title": "كل صفحة أساسية تستخدم Canonical صحيح",
+   "status": "pass",
+   "evidence": "canonical مختلف: لا شيء",
+   "blocker": true,
+   "fix": "Blogger: لو canonical بيشاور على نسخة www والرابط بدونها، ظبط إعداد الدومين."
+  },
+  {
+   "id": "2.9",
+   "stage": 2,
+   "title": "لا صفحات مهمة محجوبة بإعدادات المنصة",
+   "status": "pass",
+   "evidence": "تركيب 2.3+2.4+robots+sitemap",
+   "blocker": true,
+   "fix": "Blogger: راجع الخصوصية وبرامج الزحف مع بعض؛ أي تعارض بينهم بيسد الفهرسة."
+  },
+  {
+   "id": "3.1",
+   "stage": 3,
+   "title": "يوجد Sitemap صحيح",
+   "status": "pass",
+   "evidence": "ملفات [200] · روابط 14",
+   "blocker": false,
+   "fix": "Blogger: sitemap.xml بيتولد تلقائي؛ اتأكد إنه بيرجع 200 وفيه المقالات."
+  },
+  {
+   "id": "3.2",
+   "stage": 3,
+   "title": "Sitemap يحتوي على الصفحات الأساسية فقط",
+   "status": "pass",
+   "evidence": "روابط غير محتوى=لا · مكرر=0",
+   "blocker": false,
+   "fix": "Blogger: استخدم /sitemap.xml الأساسي، وشيل خرائط الصفحات اليدوية الزايدة."
+  },
+  {
+   "id": "3.3",
+   "stage": 3,
+   "title": "الصفحات المهمة مرتبطة بروابط داخلية",
+   "status": "pass",
+   "evidence": "روابط داخلية لكل صفحة=[7, 7, 7, 7, 7, 8, 7, 7, 7, 7, 7, 7, 7, 7]",
+   "blocker": false,
+   "fix": "Blogger: ضيف في كل مقال 3-5 روابط لمقالات تانية في نفس المدونة + رابط الرئيسية."
+  },
+  {
+   "id": "3.4",
+   "stage": 3,
+   "title": "لا توجد صفحات يتيمة مهمة",
+   "status": "pass",
+   "evidence": "10/10 من أحدث روابط الخريطة ليها رابط داخلي",
+   "blocker": false,
+   "fix": "Blogger: الصفحات الثابتة بتحتاج لينك في القائمة أو الفوتر."
+  },
+  {
+   "id": "3.5",
+   "stage": 3,
+   "title": "لا توجد روابط داخلية مكسورة",
+   "status": "pass",
+   "evidence": "فحص 15 داخلي + 40 خارجي · ميت=صفر · غير متحقق(حجب/رفض بوت)=6 · نطاقات بترفض البوتات=لا",
+   "blocker": false,
+   "fix": "Blogger: شيل الروابط المكسورة أو صحّح مسارها."
+  },
+  {
+   "id": "3.6",
+   "stage": 3,
+   "title": "لا توجد سلاسل تحويلات طويلة",
+   "status": "pass",
+   "evidence": "عدد القفزات=0",
+   "blocker": false,
+   "fix": "Blogger: اختار إعداد دومين واحد وHTTPS واحد بس."
+  },
+  {
+   "id": "3.7",
+   "stage": 3,
+   "title": "روابط URL واضحة وثابتة",
+   "status": "pass",
+   "evidence": "روابط مولّدة/باراميتر=لا",
+   "blocker": false,
+   "fix": "Blogger: إعدادات المقال ← رابط مخصص: كلمة مفتاحية بدل الرقم."
+  },
+  {
+   "id": "3.8",
+   "stage": 3,
+   "title": "صفحات الفلاتر والبحث لا تنشئ تكرارًا",
+   "status": "pass",
+   "evidence": "/search محجوب=True",
+   "blocker": false,
+   "fix": "Blogger: robots الافتراضي بيحجب /search؛ متشيلهوش."
+  },
+  {
+   "id": "3.9",
+   "stage": 3,
+   "title": "التصنيفات والأقسام منظمة",
+   "status": "fail",
+   "evidence": "مفيش تصنيفات مربوطة من المقالات",
+   "blocker": false,
+   "fix": "Blogger: استخدم Labels وحط ليها روابط ظاهرة."
+  },
+  {
+   "id": "3.10",
+   "stage": 3,
+   "title": "توجد صفحة 404 مناسبة",
+   "status": "pass",
+   "evidence": "404 status=404 · صفحة بهوية الموقع=True",
+   "blocker": false,
+   "fix": "Blogger: الإعدادات ← الأخطاء والتحويلات ← صفحة 404 مخصصة."
+  },
+  {
+   "id": "4.1",
+   "stage": 4,
+   "title": "كل صفحة لها Title فريد",
+   "status": "pass",
+   "evidence": "15 عنوان مميز من 15",
+   "blocker": false,
+   "fix": "Blogger: عدّل عنوان كل مقال؛ متسيبش عنوان القالب الافتراضي."
+  },
+  {
+   "id": "4.2",
+   "stage": 4,
+   "title": "كل صفحة مهمة لها Meta Description مناسب",
+   "status": "pass",
+   "evidence": "وصف ناقص/قصير على: لا شيء",
+   "blocker": false,
+   "fix": "Blogger: الإعدادات ← ميتا الوسوم ← تفعيل وصف البحث، ووصف لكل مقال."
+  },
+  {
+   "id": "4.3",
+   "stage": 4,
+   "title": "يوجد H1 واضح",
+   "status": "pass",
+   "evidence": "صفحات مش فيها H1 واحد: لا شيء",
+   "blocker": false,
+   "fix": "Blogger: عنوان المقال H1، ومتشيلهوش من القالب."
+  },
+  {
+   "id": "4.4",
+   "stage": 4,
+   "title": "العناوين H2 وH3 منظمة",
+   "status": "pass",
+   "evidence": "H2/H3 لكل صفحة=[(15, 8), (15, 9), (10, 9), (10, 9), (14, 9), (13, 8), (13, 8), (8, 9), (13, 9), (10, 9), (14, 9), (9, 9), (10, 9), (13, 9)]",
+   "blocker": false,
+   "fix": "Blogger: استخدم H2 للأقسام وH3 للتفريعات."
+  },
+  {
+   "id": "4.5",
+   "stage": 4,
+   "title": "المحتوى أصلي ويقدم قيمة",
+   "status": "pass",
+   "evidence": "كلمات=[1571, 1570, 1586, 1845, 1504, 1384, 1497, 1676, 1471, 1543, 1612, 1961, 1490, 1733] · نصوص مكررة=0",
+   "blocker": false,
+   "fix": "Blogger: أعد كتابة أو استكمل المقال؛ مفيش لصق من مصدر."
+  },
+  {
+   "id": "4.6",
+   "stage": 4,
+   "title": "المحتوى يجيب عن نية البحث",
+   "status": "not measured",
+   "evidence": "نية البحث تحتاج مراجعة تحريرية؛ القياس الآلي مش دليل",
+   "blocker": false,
+   "fix": "Blogger: راجع المقال بعين السائل: إجابة مباشرة في أول فقرة."
+  },
+  {
+   "id": "4.7",
+   "stage": 4,
+   "title": "لا توجد صفحات فارغة",
+   "status": "pass",
+   "evidence": "صفحات تحت 300 كلمة=لا شيء",
+   "blocker": false,
+   "fix": "Blogger: احذف الصفحات الفارغة أو ادمجها."
+  },
+  {
+   "id": "4.8",
+   "stage": 4,
+   "title": "لا توجد مقالات منسوخة",
+   "status": "pass",
+   "evidence": "نصوص متطابقة بين الصفحات=0",
+   "blocker": false,
+   "fix": "Blogger: اكتب محتوى مختلف لكل مقال، حتى لو نفس الموضوع."
+  },
+  {
+   "id": "4.9",
+   "stage": 4,
+   "title": "الصور محسنة ولها Alt وصفي",
+   "status": "fail",
+   "evidence": "صور بـalt وصفي=20/59",
+   "blocker": false,
+   "fix": "Blogger: في محرر المقال، اضغط الصورة ← خصائص ← نص بديل وصفي."
+  },
+  {
+   "id": "4.10",
+   "stage": 4,
+   "title": "توجد روابط داخلية ذات صلة",
+   "status": "pass",
+   "evidence": "روابط داخلية لكل مقال=[7, 7, 7, 7, 7, 8, 7, 7, 7, 7, 7, 7, 7, 7]",
+   "blocker": false,
+   "fix": "Blogger: ضيف 3 روابط لمقالات مرتبطة في نفس الموضوع."
+  },
+  {
+   "id": "4.11",
+   "stage": 4,
+   "title": "معلومات الكاتب أو الجهة الناشرة",
+   "status": "pass",
+   "evidence": "اسم كاتب/جهة ناشرة في schema أو رابط عن الموقع",
+   "blocker": false,
+   "fix": "Blogger: أضف صفحة «من نحن» واربطها، واسم الكاتب في المقال."
+  },
+  {
+   "id": "4.12",
+   "stage": 4,
+   "title": "مصادر موثوقة للموضوعات",
+   "status": "pass",
+   "evidence": "روابط خارجية لكل مقال=[17, 14, 15, 16, 14, 14, 14, 15, 14, 17, 15, 15, 16, 15]",
+   "blocker": false,
+   "fix": "Blogger: ضيف مصدر واحد على الأقل لكل مقال، ورابط لصفحة المصدر."
+  },
+  {
+   "id": "5.1",
+   "stage": 5,
+   "title": "الموقع متوافق مع الهواتف",
+   "status": "pass",
+   "evidence": "viewport='width=device-width, initial-scale=1'",
+   "blocker": false,
+   "fix": "Blogger: القالب لازم يكون فيه وسم viewport؛ اختار قالب متجاوب."
+  },
+  {
+   "id": "5.2",
+   "stage": 5,
+   "title": "المحتوى الأساسي متاح على نسخة الهاتف",
+   "status": "pass",
+   "evidence": "موبايل status=200 كلمات=15767 مقابل 189",
+   "blocker": false,
+   "fix": "Blogger: شيل أي بلوك «مش متاح على الموبايل» أو عناصر مخفية بالكامل."
+  },
+  {
+   "id": "5.3",
+   "stage": 5,
+   "title": "الصفحات سهلة الاستخدام والتنقل",
+   "status": "pass",
+   "evidence": "روابط تنقل=8 · روابط داخلية=5",
+   "blocker": false,
+   "fix": "Blogger: فعّل قائمة تنقل أو صفحات في الهيدر."
+  },
+  {
+   "id": "5.4",
+   "stage": 5,
+   "title": "الصور مضغوطة",
+   "status": "pass",
+   "evidence": "أحجام=[75, 43, 148] كيلوبايت · أكبر من 250=0",
+   "blocker": false,
+   "fix": "Blogger: اضغط الصورة قبل الرفع (WebP أو JPEG بجودة 80)."
+  },
+  {
+   "id": "5.5",
+   "stage": 5,
+   "title": "لا توجد ملفات تعطل تحميل المحتوى",
+   "status": "pass",
+   "evidence": "سكربتات رأس=1 · ستايلات=3",
+   "blocker": false,
+   "fix": "Blogger: شيل الأدوات الزايدة من القالب، وخلي السكربتات defer."
+  },
+  {
+   "id": "5.6",
+   "stage": 5,
+   "title": "LCP لا يتجاوز 2.5 ثانية",
+   "status": "not measured",
+   "evidence": "PageSpeed Insights مش متاح في التشغيل ده — القياس محتاج مصدر بيانات حقيقي",
+   "blocker": false,
+   "fix": "Blogger: اضغط صورة الغلاف وامنع تحميل الخطوط الزايدة."
+  },
+  {
+   "id": "5.7",
+   "stage": 5,
+   "title": "INP لا يتجاوز 200 مللي ثانية",
+   "status": "not measured",
+   "evidence": "PageSpeed Insights مش متاح في التشغيل ده — القياس محتاج مصدر بيانات حقيقي",
+   "blocker": false,
+   "fix": "Blogger: قلل سكربتات الإعلانات في أول التحميل."
+  },
+  {
+   "id": "5.8",
+   "stage": 5,
+   "title": "CLS لا يتجاوز 0.1",
+   "status": "not measured",
+   "evidence": "PageSpeed Insights مش متاح في التشغيل ده — القياس محتاج مصدر بيانات حقيقي",
+   "blocker": false,
+   "fix": "Blogger: حدد أبعاد الصور والمساحات الثابتة للإعلانات."
+  },
+  {
+   "id": "5.9",
+   "stage": 5,
+   "title": "لا توجد إعلانات أو نوافذ تحجب المحتوى",
+   "status": "fail",
+   "evidence": "سكربتات إعلانات متداخلة=['monetag', 'interstitial']",
+   "blocker": false,
+   "fix": "Blogger: شيل صيغ الإعلانات التداخلية (vignette / anchor / popunder) من AdSense."
+  },
+  {
+   "id": "6.1",
+   "stage": 6,
+   "title": "صفحة من نحن موجودة عند الحاجة",
+   "status": "fail",
+   "evidence": "صفحة عن الموقع: مش موجودة (لا بالرابط ولا بالعنوان)",
+   "blocker": false,
+   "fix": "Blogger: أنشئ صفحة /p/about.html واربطها في القائمة."
+  },
+  {
+   "id": "6.2",
+   "stage": 6,
+   "title": "صفحة اتصل بنا أو وسيلة تواصل",
+   "status": "fail",
+   "evidence": "صفحة تواصل: مش موجودة (لا بالرابط ولا بالعنوان)",
+   "blocker": false,
+   "fix": "Blogger: أنشئ صفحة /p/contact.html."
+  },
+  {
+   "id": "6.3",
+   "stage": 6,
+   "title": "سياسة الخصوصية موجودة عند الحاجة",
+   "status": "fail",
+   "evidence": "صفحة خصوصية: مش موجودة (لا بالرابط ولا بالعنوان)",
+   "blocker": false,
+   "fix": "Blogger: أنشئ صفحة /p/privacy.html واربطها في الفوتر."
+  },
+  {
+   "id": "6.4",
+   "stage": 6,
+   "title": "الشروط وإخلاء المسؤولية",
+   "status": "fail",
+   "evidence": "صفحة شروط: مش موجودة (لا بالرابط ولا بالعنوان)",
+   "blocker": false,
+   "fix": "Blogger: أنشئ صفحة /p/terms.html."
+  },
+  {
+   "id": "6.5",
+   "stage": 6,
+   "title": "بيانات المؤسسة أو الكاتب واضحة",
+   "status": "pass",
+   "evidence": "بيانات كاتب/ناشر",
+   "blocker": false,
+   "fix": "Blogger: اسم الكاتب في المقال وصفحة من نحن."
+  },
+  {
+   "id": "6.6",
+   "stage": 6,
+   "title": "Schema مناسبة لنوع الصفحة",
+   "status": "pass",
+   "evidence": "أنواع schema=['BlogPosting', 'BreadcrumbList', 'ListItem', 'Organization', 'WebSite']",
+   "blocker": false,
+   "fix": "Blogger: ضيف JSON-LD نوعه BlogPosting في القالب."
+  },
+  {
+   "id": "6.7",
+   "stage": 6,
+   "title": "لا توجد بيانات منظمة مضللة",
+   "status": "pass",
+   "evidence": "تقييمات في schema=لا",
+   "blocker": false,
+   "fix": "Blogger: شيل أي AggregateRating مزود من قالب أو إضافة."
+  },
+  {
+   "id": "6.8",
+   "stage": 6,
+   "title": "المعلومات التجارية متسقة",
+   "status": "na",
+   "evidence": "محتوى تجاري=مفيش",
+   "blocker": false,
+   "fix": "Blogger: راجع أي سعر مكتوب في مقال وطابقه بمصدره."
+  }
+ ],
+ "pages": [
+  {
+   "url": "https://lemondeexplique.blogspot.com/2026/12/quest-ce-que-le-courant-jet-et-pourquoi.html",
+   "type": "article",
+   "type_label": "مقال",
+   "sitemap": "include_if_pass",
+   "status": 200,
+   "type_why": "قاعدة URL لبلوجر: ^/\\d{4}/\\d{2}/[^/]+\\.html$",
+   "eligible": false,
+   "declared_type": null,
+   "unclassified": false,
+   "type_source": "url_rule",
+   "type_conflict": null,
+   "passed_oq": 11,
+   "passed_oq_any": 12,
+   "body_words": 1293,
+   "excluded_words": {
+    "lists": 53,
+    "tables": 0,
+    "captions": 12,
+    "headings": 56,
+    "cta": 0,
+    "sources": 73,
+    "other": 18,
+    "total": 212
+   },
+   "words": 1571,
+   "words_independent": 1566,
+   "count_mismatch": false,
+   "title": "Qu'est-ce que le courant-jet et pourquoi souffle-t-il si fort en altitude ? | ONE WORLD",
+   "reasons": [
+    {
+     "id": "oq.11",
+     "title": "تكرار النطاق — سقف 1 URLs",
+     "status": "fail",
+     "evidence": "مصادر مميزة=13 · نطاقات فوق السقف 1=nationalgeographic.org×2, rmets.org×2"
+    }
+   ],
+   "warnings": [],
+   "oq": {
+    "oq.1": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "كلمات المتن التحريري=1293 (الحد 1200) · مستثنى: قوايم 53، كابشن 12، عناوين 56، بعد عنوان المصادر 73، أخرى 18 (إجمالي 212)"
+    },
+    "oq.2": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "مؤسسات=6 ['admin.ch', 'nationalgeographic.org', 'rmets.org', 'wikimedia.org', 'wikipedia.org', 'wmo.int']"
+    },
+    "oq.3": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "غير ويكيميديا=4 ['admin.ch', 'nationalgeographic.org', 'rmets.org', 'wmo.int']"
+    },
+    "oq.4": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "روابط داخلية=7 · رابط الرئيسية=True"
+    },
+    "oq.5": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "جملة × أو ÷ بناتج=True"
+    },
+    "oq.5b": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "جملة بأي عملية بناتج=True"
+    },
+    "oq.6": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "روابط ميتة (داخلي+خارجي)=لا"
+    },
+    "oq.7": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "روابط داخلة=17"
+    },
+    "oq.8": {
+     "pass": true,
+     "evidence": "نفس العنوان على 1 موقع من 21 موقع متقاس"
+    },
+    "oq.9": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "canonical=https://lemondeexplique.blogspot.com/2026/12/quest-ce-que-le-courant-jet-et-pourquoi.html"
+    },
+    "oq.10": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "lang=fr dir=ltr"
+    },
+    "oq.11": {
+     "pass": false,
+     "measured": true,
+     "status": "fail",
+     "evidence": "مصادر مميزة=13 · نطاقات فوق السقف 1=nationalgeographic.org×2, rmets.org×2"
+    },
+    "oq.12": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "شكل واحد بـalt وصفي=True · صور=3 (المعلومة والترخيص مراجعة بشرية)"
+    }
+   },
+   "calc_review": [
+    {
+     "sentence": "À 300 km/h, un vol de 6 000 km dure 6 000 ÷ 300 = 20 heures, un calcul simple qui montre pourquoi la position du jet-stream change la",
+     "numbers": [
+      "300",
+      "6",
+      "000",
+      "6",
+      "000",
+      "300",
+      "20"
+     ],
+     "units": [],
+     "sign": "=",
+     "ops": [
+      "÷"
+     ]
+    },
+    {
+     "sentence": "heure, un vol de 1 000 kilomètres dure 1 000 ÷ 300 = 3,3 heures, contre 1 000 ÷ 200 = 5 heures sans le courant-jet",
+     "numbers": [
+      "1",
+      "000",
+      "1",
+      "000",
+      "300",
+      "3,3",
+      "1",
+      "000",
+      "200",
+      "5"
+     ],
+     "units": [],
+     "sign": "=",
+     "ops": [
+      "÷"
+     ]
+    }
+   ],
+   "checks": {
+    "oq.1": true,
+    "oq.2": true,
+    "oq.3": true,
+    "oq.4": true,
+    "oq.5": true,
+    "oq.5b": true,
+    "oq.6": true,
+    "oq.7": true,
+    "oq.8": true,
+    "oq.9": true,
+    "oq.10": true,
+    "oq.11": false,
+    "oq.12": true
+   },
+   "core": [
+    "oq.1",
+    "oq.2",
+    "oq.3",
+    "oq.4",
+    "oq.5",
+    "oq.6",
+    "oq.7",
+    "oq.8",
+    "oq.9",
+    "oq.10",
+    "oq.11",
+    "oq.12"
+   ]
+  },
+  {
+   "url": "https://lemondeexplique.blogspot.com/2026/12/pourquoi-certains-orages-donnent-ils-de.html",
+   "type": "article",
+   "type_label": "مقال",
+   "sitemap": "include_if_pass",
+   "status": 200,
+   "type_why": "قاعدة URL لبلوجر: ^/\\d{4}/\\d{2}/[^/]+\\.html$",
+   "eligible": true,
+   "declared_type": null,
+   "unclassified": false,
+   "type_source": "url_rule",
+   "type_conflict": null,
+   "passed_oq": 12,
+   "passed_oq_any": 13,
+   "body_words": 1219,
+   "excluded_words": {
+    "lists": 50,
+    "tables": 0,
+    "captions": 19,
+    "headings": 60,
+    "cta": 0,
+    "sources": 70,
+    "other": 18,
+    "total": 217
+   },
+   "words": 1570,
+   "words_independent": 1504,
+   "count_mismatch": true,
+   "title": "Pourquoi certains orages donnent-ils de la grêle et pas seulement de la pluie ? | ONE WORLD",
+   "reasons": [],
+   "warnings": [],
+   "oq": {
+    "oq.1": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "كلمات المتن التحريري=1219 (الحد 1200) · مستثنى: قوايم 50، كابشن 19، عناوين 60، بعد عنوان المصادر 70، أخرى 18 (إجمالي 217)"
+    },
+    "oq.2": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "مؤسسات=6 ['admin.ch', 'noaa.gov', 'nsidc.org', 'rmets.org', 'sciencelearn.org.nz', 'wikimedia.org']"
+    },
+    "oq.3": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "غير ويكيميديا=5 ['admin.ch', 'noaa.gov', 'nsidc.org', 'rmets.org', 'sciencelearn.org.nz']"
+    },
+    "oq.4": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "روابط داخلية=7 · رابط الرئيسية=True"
+    },
+    "oq.5": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "جملة × أو ÷ بناتج=True"
+    },
+    "oq.5b": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "جملة بأي عملية بناتج=True"
+    },
+    "oq.6": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "روابط ميتة (داخلي+خارجي)=لا"
+    },
+    "oq.7": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "روابط داخلة=1"
+    },
+    "oq.8": {
+     "pass": true,
+     "evidence": "نفس العنوان على 1 موقع من 21 موقع متقاس"
+    },
+    "oq.9": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "canonical=https://lemondeexplique.blogspot.com/2026/12/pourquoi-certains-orages-donnent-ils-de.html"
+    },
+    "oq.10": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "lang=fr dir=ltr"
+    },
+    "oq.11": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "مصادر مميزة=11 · نطاقات فوق السقف 1=صفر"
+    },
+    "oq.12": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "شكل واحد بـalt وصفي=True · صور=4 (المعلومة والترخيص مراجعة بشرية)"
+    }
+   },
+   "calc_review": [
+    {
+     "sentence": "La comparaison des vitesses donne l'énergie : 30 ÷ 12 = 2,5, et 2,5 × 2,5 = 6,25, donc un grêlon de 5 centimètres arrive avec environ 6,25 fois plus d'énergie",
+     "numbers": [
+      "30",
+      "12",
+      "2,5,",
+      "2,5",
+      "2,5",
+      "6,25,",
+      "5",
+      "6,25"
+     ],
+     "units": [],
+     "sign": "=",
+     "ops": [
+      "×",
+      "÷"
+     ]
+    },
+    {
+     "sentence": "nz Qu'est-ce que le courant-jet et pourquoi souffle-t-il si fort en altitude ? Notre calcul : 30 m/s ÷ 12,5 m/s = 240 % — un grêlon de 5 cm tomb",
+     "numbers": [
+      "30",
+      "12,5",
+      "240",
+      "5"
+     ],
+     "units": [
+      "%"
+     ],
+     "sign": "=",
+     "ops": [
+      "÷"
+     ]
+    }
+   ],
+   "checks": {
+    "oq.1": true,
+    "oq.2": true,
+    "oq.3": true,
+    "oq.4": true,
+    "oq.5": true,
+    "oq.5b": true,
+    "oq.6": true,
+    "oq.7": true,
+    "oq.8": true,
+    "oq.9": true,
+    "oq.10": true,
+    "oq.11": true,
+    "oq.12": true
+   },
+   "core": [
+    "oq.1",
+    "oq.2",
+    "oq.3",
+    "oq.4",
+    "oq.5",
+    "oq.6",
+    "oq.7",
+    "oq.8",
+    "oq.9",
+    "oq.10",
+    "oq.11",
+    "oq.12"
+   ]
+  },
+  {
+   "url": "https://lemondeexplique.blogspot.com/2026/12/pourquoi-le-ciel-devient-il-rouge-au.html",
+   "type": "article",
+   "type_label": "مقال",
+   "sitemap": "include_if_pass",
+   "status": 200,
+   "type_why": "قاعدة URL لبلوجر: ^/\\d{4}/\\d{2}/[^/]+\\.html$",
+   "eligible": true,
+   "declared_type": null,
+   "unclassified": false,
+   "type_source": "url_rule",
+   "type_conflict": null,
+   "passed_oq": 12,
+   "passed_oq_any": 13,
+   "body_words": 1342,
+   "excluded_words": {
+    "lists": 45,
+    "tables": 41,
+    "captions": 11,
+    "headings": 48,
+    "cta": 0,
+    "sources": 0,
+    "other": 18,
+    "total": 163
+   },
+   "words": 1586,
+   "words_independent": 1635,
+   "count_mismatch": true,
+   "title": "Pourquoi le ciel devient-il rouge au lever et au coucher du soleil ? | ONE WORLD",
+   "reasons": [],
+   "warnings": [],
+   "oq": {
+    "oq.1": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "كلمات المتن التحريري=1342 (الحد 1200) · مستثنى: قوايم 45، جداول 41، كابشن 11، عناوين 48، أخرى 18 (إجمالي 163)"
+    },
+    "oq.2": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "مؤسسات=6 ['admin.ch', 'meteo.be', 'meteofrance.com', 'unisciel.fr', 'wikimedia.org', 'wikipedia.org']"
+    },
+    "oq.3": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "غير ويكيميديا=4 ['admin.ch', 'meteo.be', 'meteofrance.com', 'unisciel.fr']"
+    },
+    "oq.4": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "روابط داخلية=7 · رابط الرئيسية=True"
+    },
+    "oq.5": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "جملة × أو ÷ بناتج=True"
+    },
+    "oq.5b": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "جملة بأي عملية بناتج=True"
+    },
+    "oq.6": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "روابط ميتة (داخلي+خارجي)=لا"
+    },
+    "oq.7": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "روابط داخلة=3"
+    },
+    "oq.8": {
+     "pass": true,
+     "evidence": "نفس العنوان على 1 موقع من 21 موقع متقاس"
+    },
+    "oq.9": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "canonical=https://lemondeexplique.blogspot.com/2026/12/pourquoi-le-ciel-devient-il-rouge-au.html"
+    },
+    "oq.10": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "lang=fr dir=ltr"
+    },
+    "oq.11": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "مصادر مميزة=12 · نطاقات فوق السقف 1=صفر"
+    },
+    "oq.12": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "شكل واحد بـalt وصفي=True · صور=5 (المعلومة والترخيص مراجعة بشرية)"
+    }
+   },
+   "calc_review": [
+    {
+     "sentence": "10° et 1° de hauteur, le trajet passe de 5,8 à 57 fois l'épaisseur d'atmosphère, soit 57 ÷ 5,8 = 9,8 fois plus de chemin, et c'est pour cela que la couleur bascule si vite au ras d",
+     "numbers": [
+      "10",
+      "1",
+      "5,8",
+      "57",
+      "57",
+      "5,8",
+      "9,8"
+     ],
+     "units": [],
+     "sign": "=",
+     "ops": [
+      "÷"
+     ]
+    },
+    {
+     "sentence": "Notre calcul : 4 degrés ÷ 90 degrés = 4,4 % — le soleil n’est qu’à 4,4 % d’un angle droit au-dessus de l’horizon qu",
+     "numbers": [
+      "4",
+      "90",
+      "4,4",
+      "4,4"
+     ],
+     "units": [
+      "%"
+     ],
+     "sign": "=",
+     "ops": [
+      "÷"
+     ]
+    }
+   ],
+   "checks": {
+    "oq.1": true,
+    "oq.2": true,
+    "oq.3": true,
+    "oq.4": true,
+    "oq.5": true,
+    "oq.5b": true,
+    "oq.6": true,
+    "oq.7": true,
+    "oq.8": true,
+    "oq.9": true,
+    "oq.10": true,
+    "oq.11": true,
+    "oq.12": true
+   },
+   "core": [
+    "oq.1",
+    "oq.2",
+    "oq.3",
+    "oq.4",
+    "oq.5",
+    "oq.6",
+    "oq.7",
+    "oq.8",
+    "oq.9",
+    "oq.10",
+    "oq.11",
+    "oq.12"
+   ]
+  },
+  {
+   "url": "https://lemondeexplique.blogspot.com/2026/12/pourquoi-le-vent-se-leve-t-il-lapres.html",
+   "type": "article",
+   "type_label": "مقال",
+   "sitemap": "include_if_pass",
+   "status": 200,
+   "type_why": "قاعدة URL لبلوجر: ^/\\d{4}/\\d{2}/[^/]+\\.html$",
+   "eligible": true,
+   "declared_type": null,
+   "unclassified": false,
+   "type_source": "url_rule",
+   "type_conflict": null,
+   "passed_oq": 12,
+   "passed_oq_any": 13,
+   "body_words": 1527,
+   "excluded_words": {
+    "lists": 80,
+    "tables": 28,
+    "captions": 15,
+    "headings": 53,
+    "cta": 0,
+    "sources": 0,
+    "other": 18,
+    "total": 194
+   },
+   "words": 1845,
+   "words_independent": 1827,
+   "count_mismatch": false,
+   "title": "Pourquoi le vent se lève-t-il l'après-midi ? | ONE WORLD",
+   "reasons": [],
+   "warnings": [],
+   "oq": {
+    "oq.1": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "كلمات المتن التحريري=1527 (الحد 1200) · مستثنى: قوايم 80، جداول 28، كابشن 15، عناوين 53، أخرى 18 (إجمالي 194)"
+    },
+    "oq.2": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "مؤسسات=7 ['admin.ch', 'infoclimat.org', 'meteo.be', 'meteofrance.com', 'predictwind.com', 'theconversation.com']"
+    },
+    "oq.3": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "غير ويكيميديا=6 ['admin.ch', 'infoclimat.org', 'meteo.be', 'meteofrance.com', 'predictwind.com', 'theconversation.com']"
+    },
+    "oq.4": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "روابط داخلية=7 · رابط الرئيسية=True"
+    },
+    "oq.5": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "جملة × أو ÷ بناتج=True"
+    },
+    "oq.5b": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "جملة بأي عملية بناتج=True"
+    },
+    "oq.6": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "روابط ميتة (داخلي+خارجي)=لا"
+    },
+    "oq.7": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "روابط داخلة=7"
+    },
+    "oq.8": {
+     "pass": true,
+     "evidence": "نفس العنوان على 1 موقع من 21 موقع متقاس"
+    },
+    "oq.9": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "canonical=https://lemondeexplique.blogspot.com/2026/12/pourquoi-le-vent-se-leve-t-il-lapres.html"
+    },
+    "oq.10": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "lang=fr dir=ltr"
+    },
+    "oq.11": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "مصادر مميزة=13 · نطاقات فوق السقف 1=صفر"
+    },
+    "oq.12": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "شكل واحد بـalt وصفي=True · صور=5 (المعلومة والترخيص مراجعة بشرية)"
+    }
+   },
+   "calc_review": [
+    {
+     "sentence": "on qui manque souvent : une brise de mer réelle, de l'ordre de 5 m/s, ne représente que 5 ÷ 24 = 20,8 % de cette vitesse théorique, donc l'essentiel de l'écart de pression part en f",
+     "numbers": [
+      "5",
+      "5",
+      "24",
+      "20,8"
+     ],
+     "units": [
+      "%"
+     ],
+     "sign": "=",
+     "ops": [
+      "÷"
+     ]
+    }
+   ],
+   "checks": {
+    "oq.1": true,
+    "oq.2": true,
+    "oq.3": true,
+    "oq.4": true,
+    "oq.5": true,
+    "oq.5b": true,
+    "oq.6": true,
+    "oq.7": true,
+    "oq.8": true,
+    "oq.9": true,
+    "oq.10": true,
+    "oq.11": true,
+    "oq.12": true
+   },
+   "core": [
+    "oq.1",
+    "oq.2",
+    "oq.3",
+    "oq.4",
+    "oq.5",
+    "oq.6",
+    "oq.7",
+    "oq.8",
+    "oq.9",
+    "oq.10",
+    "oq.11",
+    "oq.12"
+   ]
+  },
+  {
+   "url": "https://lemondeexplique.blogspot.com/2026/12/pourquoi-le-brouillard-se-forme-t-il-la.html",
+   "type": "article",
+   "type_label": "مقال",
+   "sitemap": "include_if_pass",
+   "status": 200,
+   "type_why": "قاعدة URL لبلوجر: ^/\\d{4}/\\d{2}/[^/]+\\.html$",
+   "eligible": false,
+   "declared_type": null,
+   "unclassified": false,
+   "type_source": "url_rule",
+   "type_conflict": null,
+   "passed_oq": 11,
+   "passed_oq_any": 12,
+   "body_words": 1197,
+   "excluded_words": {
+    "lists": 48,
+    "tables": 0,
+    "captions": 15,
+    "headings": 55,
+    "cta": 0,
+    "sources": 74,
+    "other": 18,
+    "total": 210
+   },
+   "words": 1504,
+   "words_independent": 1480,
+   "count_mismatch": false,
+   "title": "Pourquoi le brouillard se forme-t-il la nuit et se lève-t-il le matin ? | ONE WORLD",
+   "reasons": [
+    {
+     "id": "oq.1",
+     "title": "1200 كلمة على الأقل",
+     "status": "fail",
+     "evidence": "كلمات المتن التحريري=1197 (الحد 1200) · مستثنى: قوايم 48، كابشن 15، عناوين 55، بعد عنوان المصادر 74، أخرى 18 (إجمالي 210)"
+    }
+   ],
+   "warnings": [],
+   "oq": {
+    "oq.1": {
+     "pass": false,
+     "measured": true,
+     "status": "fail",
+     "evidence": "كلمات المتن التحريري=1197 (الحد 1200) · مستثنى: قوايم 48، كابشن 15، عناوين 55، بعد عنوان المصادر 74، أخرى 18 (إجمالي 210)"
+    },
+    "oq.2": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "مؤسسات=6 ['admin.ch', 'nsidc.org', 'rmets.org', 'sciencelearn.org.nz', 'weather.gov', 'wikimedia.org']"
+    },
+    "oq.3": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "غير ويكيميديا=5 ['admin.ch', 'nsidc.org', 'rmets.org', 'sciencelearn.org.nz', 'weather.gov']"
+    },
+    "oq.4": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "روابط داخلية=7 · رابط الرئيسية=True"
+    },
+    "oq.5": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "جملة × أو ÷ بناتج=True"
+    },
+    "oq.5b": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "جملة بأي عملية بناتج=True"
+    },
+    "oq.6": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "روابط ميتة (داخلي+خارجي)=لا"
+    },
+    "oq.7": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "روابط داخلة=9"
+    },
+    "oq.8": {
+     "pass": true,
+     "evidence": "نفس العنوان على 1 موقع من 21 موقع متقاس"
+    },
+    "oq.9": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "canonical=https://lemondeexplique.blogspot.com/2026/12/pourquoi-le-brouillard-se-forme-t-il-la.html"
+    },
+    "oq.10": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "lang=fr dir=ltr"
+    },
+    "oq.11": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "مصادر مميزة=11 · نطاقات فوق السقف 1=صفر"
+    },
+    "oq.12": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "شكل واحد بـalt وصفي=True · صور=4 (المعلومة والترخيص مراجعة بشرية)"
+    }
+   },
+   "calc_review": [
+    {
+     "sentence": "par mètre cube, la même couche de 100 mètres sur un kilomètre carré contient 100 000 000 × 0,5 = 50 000 000 grammes, soit 50 tonnes d'eau au lieu de 10",
+     "numbers": [
+      "100",
+      "100",
+      "000",
+      "000",
+      "0,5",
+      "50",
+      "000",
+      "000",
+      "50",
+      "10"
+     ],
+     "units": [],
+     "sign": "=",
+     "ops": [
+      "×"
+     ]
+    },
+    {
+     "sentence": "100 000 000 de mètres cubes, et à 0,1 gramme par mètre cube cela donne 100 000 000 × 0,1 = 10 000 000 grammes, soit 10 tonnes d'eau",
+     "numbers": [
+      "100",
+      "000",
+      "000",
+      "0,1",
+      "100",
+      "000",
+      "000",
+      "0,1",
+      "10",
+      "000",
+      "000",
+      "10"
+     ],
+     "units": [],
+     "sign": "=",
+     "ops": [
+      "×"
+     ]
+    }
+   ],
+   "checks": {
+    "oq.1": false,
+    "oq.2": true,
+    "oq.3": true,
+    "oq.4": true,
+    "oq.5": true,
+    "oq.5b": true,
+    "oq.6": true,
+    "oq.7": true,
+    "oq.8": true,
+    "oq.9": true,
+    "oq.10": true,
+    "oq.11": true,
+    "oq.12": true
+   },
+   "core": [
+    "oq.1",
+    "oq.2",
+    "oq.3",
+    "oq.4",
+    "oq.5",
+    "oq.6",
+    "oq.7",
+    "oq.8",
+    "oq.9",
+    "oq.10",
+    "oq.11",
+    "oq.12"
+   ]
+  },
+  {
+   "url": "https://lemondeexplique.blogspot.com/2026/12/pourquoi-la-neige-est-elle-parfois.html",
+   "type": "article",
+   "type_label": "مقال",
+   "sitemap": "include_if_pass",
+   "status": 200,
+   "type_why": "قاعدة URL لبلوجر: ^/\\d{4}/\\d{2}/[^/]+\\.html$",
+   "eligible": false,
+   "declared_type": null,
+   "unclassified": false,
+   "type_source": "url_rule",
+   "type_conflict": null,
+   "passed_oq": 11,
+   "passed_oq_any": 12,
+   "body_words": 1075,
+   "excluded_words": {
+    "lists": 51,
+    "tables": 0,
+    "captions": 13,
+    "headings": 55,
+    "cta": 0,
+    "sources": 93,
+    "other": 18,
+    "total": 230
+   },
+   "words": 1384,
+   "words_independent": 1365,
+   "count_mismatch": false,
+   "title": "Pourquoi la neige est-elle parfois poudreuse et parfois lourde et collante ? | ONE WORLD",
+   "reasons": [
+    {
+     "id": "oq.1",
+     "title": "1200 كلمة على الأقل",
+     "status": "fail",
+     "evidence": "كلمات المتن التحريري=1075 (الحد 1200) · مستثنى: قوايم 51، كابشن 13، عناوين 55، بعد عنوان المصادر 93، أخرى 18 (إجمالي 230)"
+    }
+   ],
+   "warnings": [],
+   "oq": {
+    "oq.1": {
+     "pass": false,
+     "measured": true,
+     "status": "fail",
+     "evidence": "كلمات المتن التحريري=1075 (الحد 1200) · مستثنى: قوايم 51، كابشن 13، عناوين 55، بعد عنوان المصادر 93، أخرى 18 (إجمالي 230)"
+    },
+    "oq.2": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "مؤسسات=6 ['admin.ch', 'caltech.edu', 'nsidc.org', 'rmets.org', 'sciencelearn.org.nz', 'wikimedia.org']"
+    },
+    "oq.3": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "غير ويكيميديا=5 ['admin.ch', 'caltech.edu', 'nsidc.org', 'rmets.org', 'sciencelearn.org.nz']"
+    },
+    "oq.4": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "روابط داخلية=8 · رابط الرئيسية=True"
+    },
+    "oq.5": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "جملة × أو ÷ بناتج=True"
+    },
+    "oq.5b": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "جملة بأي عملية بناتج=True"
+    },
+    "oq.6": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "روابط ميتة (داخلي+خارجي)=لا"
+    },
+    "oq.7": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "روابط داخلة=6"
+    },
+    "oq.8": {
+     "pass": true,
+     "evidence": "نفس العنوان على 1 موقع من 21 موقع متقاس"
+    },
+    "oq.9": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "canonical=https://lemondeexplique.blogspot.com/2026/12/pourquoi-la-neige-est-elle-parfois.html"
+    },
+    "oq.10": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "lang=fr dir=ltr"
+    },
+    "oq.11": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "مصادر مميزة=11 · نطاقات فوق السقف 1=صفر"
+    },
+    "oq.12": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "شكل واحد بـalt وصفي=True · صور=3 (المعلومة والترخيص مراجعة بشرية)"
+    }
+   },
+   "calc_review": [
+    {
+     "sentence": "ch Pourquoi le brouillard se forme-t-il la nuit et se lève-t-il le matin ? Notre calcul : 10 centimètres de neige sur 1 mètre carré = 0,1 mètre cube ;",
+     "numbers": [
+      "10",
+      "1",
+      "0,1"
+     ],
+     "units": [],
+     "sign": "=",
+     "ops": []
+    },
+    {
+     "sentence": "à une densité de 0,10 cela fait 0,1 × 0,10 = 0,01 mètre cube d'eau, soit 10 kilogrammes par mètre carré et 1 tonne sur un toit",
+     "numbers": [
+      "0,10",
+      "0,1",
+      "0,10",
+      "0,01",
+      "10",
+      "1"
+     ],
+     "units": [],
+     "sign": "=",
+     "ops": [
+      "×"
+     ]
+    }
+   ],
+   "checks": {
+    "oq.1": false,
+    "oq.2": true,
+    "oq.3": true,
+    "oq.4": true,
+    "oq.5": true,
+    "oq.5b": true,
+    "oq.6": true,
+    "oq.7": true,
+    "oq.8": true,
+    "oq.9": true,
+    "oq.10": true,
+    "oq.11": true,
+    "oq.12": true
+   },
+   "core": [
+    "oq.1",
+    "oq.2",
+    "oq.3",
+    "oq.4",
+    "oq.5",
+    "oq.6",
+    "oq.7",
+    "oq.8",
+    "oq.9",
+    "oq.10",
+    "oq.11",
+    "oq.12"
+   ]
+  },
+  {
+   "url": "https://lemondeexplique.blogspot.com/2026/12/pourquoi-leclair-la-foudre-et-le.html",
+   "type": "article",
+   "type_label": "مقال",
+   "sitemap": "include_if_pass",
+   "status": 200,
+   "type_why": "قاعدة URL لبلوجر: ^/\\d{4}/\\d{2}/[^/]+\\.html$",
+   "eligible": true,
+   "declared_type": null,
+   "unclassified": false,
+   "type_source": "url_rule",
+   "type_conflict": null,
+   "passed_oq": 12,
+   "passed_oq_any": 13,
+   "body_words": 1237,
+   "excluded_words": {
+    "lists": 50,
+    "tables": 0,
+    "captions": 10,
+    "headings": 51,
+    "cta": 0,
+    "sources": 51,
+    "other": 18,
+    "total": 180
+   },
+   "words": 1497,
+   "words_independent": 1492,
+   "count_mismatch": false,
+   "title": "Pourquoi peut-on entendre le tonnerre à des kilomètres ? | ONE WORLD",
+   "reasons": [],
+   "warnings": [],
+   "oq": {
+    "oq.1": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "كلمات المتن التحريري=1237 (الحد 1200) · مستثنى: قوايم 50، كابشن 10، عناوين 51، بعد عنوان المصادر 51، أخرى 18 (إجمالي 180)"
+    },
+    "oq.2": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "مؤسسات=6 ['admin.ch', 'nationalgeographic.org', 'rmets.org', 'sciencelearn.org.nz', 'weather.gov', 'wikimedia.org']"
+    },
+    "oq.3": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "غير ويكيميديا=5 ['admin.ch', 'nationalgeographic.org', 'rmets.org', 'sciencelearn.org.nz', 'weather.gov']"
+    },
+    "oq.4": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "روابط داخلية=7 · رابط الرئيسية=True"
+    },
+    "oq.5": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "جملة × أو ÷ بناتج=True"
+    },
+    "oq.5b": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "جملة بأي عملية بناتج=True"
+    },
+    "oq.6": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "روابط ميتة (داخلي+خارجي)=لا"
+    },
+    "oq.7": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "روابط داخلة=3"
+    },
+    "oq.8": {
+     "pass": true,
+     "evidence": "نفس العنوان على 1 موقع من 21 موقع متقاس"
+    },
+    "oq.9": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "canonical=https://lemondeexplique.blogspot.com/2026/12/pourquoi-leclair-la-foudre-et-le.html"
+    },
+    "oq.10": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "lang=fr dir=ltr"
+    },
+    "oq.11": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "مصادر مميزة=11 · نطاقات فوق السقف 1=صفر"
+    },
+    "oq.12": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "شكل واحد بـalt وصفي=True · صور=3 (المعلومة والترخيص مراجعة بشرية)"
+    }
+   },
+   "calc_review": [
+    {
+     "sentence": "À 343 mètres par seconde, un kilomètre est couvert en 1 000 ÷ 343 ≈ 2,92 secondes",
+     "numbers": [
+      "343",
+      "1",
+      "000",
+      "343",
+      "2,92"
+     ],
+     "units": [],
+     "sign": "≈",
+     "ops": [
+      "÷"
+     ]
+    },
+    {
+     "sentence": "s et que le son voyage à 343 mètres par seconde, la source sonore s'étend sur au moins 30 × 343 ≈ 10,3 kilomètres",
+     "numbers": [
+      "343",
+      "30",
+      "343",
+      "10,3"
+     ],
+     "units": [],
+     "sign": "≈",
+     "ops": [
+      "×"
+     ]
+    },
+    {
+     "sentence": "Le calcul pour un orage lointain : à 20 kilomètres, le tonnerre arrive 20 000 ÷ 343 = 58 secondes après l'éclair, presque une minute de décalage",
+     "numbers": [
+      "20",
+      "20",
+      "000",
+      "343",
+      "58"
+     ],
+     "units": [],
+     "sign": "=",
+     "ops": [
+      "÷"
+     ]
+    }
+   ],
+   "checks": {
+    "oq.1": true,
+    "oq.2": true,
+    "oq.3": true,
+    "oq.4": true,
+    "oq.5": true,
+    "oq.5b": true,
+    "oq.6": true,
+    "oq.7": true,
+    "oq.8": true,
+    "oq.9": true,
+    "oq.10": true,
+    "oq.11": true,
+    "oq.12": true
+   },
+   "core": [
+    "oq.1",
+    "oq.2",
+    "oq.3",
+    "oq.4",
+    "oq.5",
+    "oq.6",
+    "oq.7",
+    "oq.8",
+    "oq.9",
+    "oq.10",
+    "oq.11",
+    "oq.12"
+   ]
+  },
+  {
+   "url": "https://lemondeexplique.blogspot.com/2026/12/pourquoi-quelques-centimetres-de-neige.html",
+   "type": "article",
+   "type_label": "مقال",
+   "sitemap": "include_if_pass",
+   "status": 200,
+   "type_why": "قاعدة URL لبلوجر: ^/\\d{4}/\\d{2}/[^/]+\\.html$",
+   "eligible": true,
+   "declared_type": null,
+   "unclassified": false,
+   "type_source": "url_rule",
+   "type_conflict": null,
+   "passed_oq": 12,
+   "passed_oq_any": 13,
+   "body_words": 1394,
+   "excluded_words": {
+    "lists": 56,
+    "tables": 31,
+    "captions": 17,
+    "headings": 44,
+    "cta": 0,
+    "sources": 0,
+    "other": 18,
+    "total": 166
+   },
+   "words": 1676,
+   "words_independent": 1667,
+   "count_mismatch": false,
+   "title": "Pourquoi quelques centimètres de neige paralysent-ils les villes de plaine ? | ONE WORLD",
+   "reasons": [],
+   "warnings": [],
+   "oq": {
+    "oq.1": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "كلمات المتن التحريري=1394 (الحد 1200) · مستثنى: قوايم 56، جداول 31، كابشن 17، عناوين 44، أخرى 18 (إجمالي 166)"
+    },
+    "oq.2": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "مؤسسات=6 ['cerema.fr', 'ecologie.gouv.fr', 'meteofrance.com', 'meteofrance.fr', 'wikimedia.org', 'wikipedia.org']"
+    },
+    "oq.3": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "غير ويكيميديا=4 ['cerema.fr', 'ecologie.gouv.fr', 'meteofrance.com', 'meteofrance.fr']"
+    },
+    "oq.4": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "روابط داخلية=7 · رابط الرئيسية=True"
+    },
+    "oq.5": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "جملة × أو ÷ بناتج=True"
+    },
+    "oq.5b": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "جملة بأي عملية بناتج=True"
+    },
+    "oq.6": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "روابط ميتة (داخلي+خارجي)=لا"
+    },
+    "oq.7": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "روابط داخلة=2"
+    },
+    "oq.8": {
+     "pass": true,
+     "evidence": "نفس العنوان على 1 موقع من 21 موقع متقاس"
+    },
+    "oq.9": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "canonical=https://lemondeexplique.blogspot.com/2026/12/pourquoi-quelques-centimetres-de-neige.html"
+    },
+    "oq.10": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "lang=fr dir=ltr"
+    },
+    "oq.11": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "مصادر مميزة=12 · نطاقات فوق السقف 1=صفر"
+    },
+    "oq.12": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "شكل واحد بـalt وصفي=True · صور=5 (المعلومة والترخيص مراجعة بشرية)"
+    }
+   },
+   "calc_review": [
+    {
+     "sentence": "l Résultat Surface de la ville 100 km² = 100 000 000 m² 10⁸ m² Volume de neige (3 cm) 10⁸ × 0,03 3 000 000 m³ Masse à 110 kg/m³ 3 000 000 × 0,110 330 000 tonnes Équivalent en eau (r",
+     "numbers": [
+      "100",
+      "100",
+      "000",
+      "000",
+      "10",
+      "3",
+      "10",
+      "0,03",
+      "3",
+      "000",
+      "000",
+      "110",
+      "3",
+      "000",
+      "000",
+      "0,110",
+      "330",
+      "000"
+     ],
+     "units": [],
+     "sign": "=",
+     "ops": [
+      "×"
+     ]
+    },
+    {
+     "sentence": "Avec 2 cm sur 1 000 mètres carrés, cela fait 2 × 1 000 = 2 000 litres, un calcul mien pour donner une idée du poids à dégager",
+     "numbers": [
+      "2",
+      "1",
+      "000",
+      "2",
+      "1",
+      "000",
+      "2",
+      "000"
+     ],
+     "units": [],
+     "sign": "=",
+     "ops": [
+      "×"
+     ]
+    }
+   ],
+   "checks": {
+    "oq.1": true,
+    "oq.2": true,
+    "oq.3": true,
+    "oq.4": true,
+    "oq.5": true,
+    "oq.5b": true,
+    "oq.6": true,
+    "oq.7": true,
+    "oq.8": true,
+    "oq.9": true,
+    "oq.10": true,
+    "oq.11": true,
+    "oq.12": true
+   },
+   "core": [
+    "oq.1",
+    "oq.2",
+    "oq.3",
+    "oq.4",
+    "oq.5",
+    "oq.6",
+    "oq.7",
+    "oq.8",
+    "oq.9",
+    "oq.10",
+    "oq.11",
+    "oq.12"
+   ]
+  },
+  {
+   "url": "https://lemondeexplique.blogspot.com/2026/12/pourquoi-fait-il-le-plus-froid-juste.html",
+   "type": "article",
+   "type_label": "مقال",
+   "sitemap": "include_if_pass",
+   "status": 200,
+   "type_why": "قاعدة URL لبلوجر: ^/\\d{4}/\\d{2}/[^/]+\\.html$",
+   "eligible": false,
+   "declared_type": null,
+   "unclassified": false,
+   "type_source": "url_rule",
+   "type_conflict": null,
+   "passed_oq": 11,
+   "passed_oq_any": 12,
+   "body_words": 1172,
+   "excluded_words": {
+    "lists": 50,
+    "tables": 0,
+    "captions": 18,
+    "headings": 60,
+    "cta": 0,
+    "sources": 59,
+    "other": 18,
+    "total": 205
+   },
+   "words": 1471,
+   "words_independent": 1438,
+   "count_mismatch": false,
+   "title": "Pourquoi fait-il le plus froid juste après le lever du soleil ? | ONE WORLD",
+   "reasons": [
+    {
+     "id": "oq.1",
+     "title": "1200 كلمة على الأقل",
+     "status": "fail",
+     "evidence": "كلمات المتن التحريري=1172 (الحد 1200) · مستثنى: قوايم 50، كابشن 18، عناوين 60، بعد عنوان المصادر 59، أخرى 18 (إجمالي 205)"
+    }
+   ],
+   "warnings": [],
+   "oq": {
+    "oq.1": {
+     "pass": false,
+     "measured": true,
+     "status": "fail",
+     "evidence": "كلمات المتن التحريري=1172 (الحد 1200) · مستثنى: قوايم 50، كابشن 18، عناوين 60، بعد عنوان المصادر 59، أخرى 18 (إجمالي 205)"
+    },
+    "oq.2": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "مؤسسات=6 ['admin.ch', 'nationalgeographic.org', 'rmets.org', 'sciencelearn.org.nz', 'weather.gov', 'wikimedia.org']"
+    },
+    "oq.3": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "غير ويكيميديا=5 ['admin.ch', 'nationalgeographic.org', 'rmets.org', 'sciencelearn.org.nz', 'weather.gov']"
+    },
+    "oq.4": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "روابط داخلية=7 · رابط الرئيسية=True"
+    },
+    "oq.5": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "جملة × أو ÷ بناتج=True"
+    },
+    "oq.5b": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "جملة بأي عملية بناتج=True"
+    },
+    "oq.6": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "روابط ميتة (داخلي+خارجي)=لا"
+    },
+    "oq.7": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "روابط داخلة=8"
+    },
+    "oq.8": {
+     "pass": true,
+     "evidence": "نفس العنوان على 1 موقع من 21 موقع متقاس"
+    },
+    "oq.9": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "canonical=https://lemondeexplique.blogspot.com/2026/12/pourquoi-fait-il-le-plus-froid-juste.html"
+    },
+    "oq.10": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "lang=fr dir=ltr"
+    },
+    "oq.11": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "مصادر مميزة=11 · نطاقات فوق السقف 1=صفر"
+    },
+    "oq.12": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "شكل واحد بـalt وصفي=True · صور=4 (المعلومة والترخيص مراجعة بشرية)"
+    }
+   },
+   "calc_review": [
+    {
+     "sentence": "La comparaison entre les deux angles : 26 ÷ 8,7 = 3, donc à 15 degrés de hauteur le sol reçoit trois fois plus d'énergie qu'à 5 degré",
+     "numbers": [
+      "26",
+      "8,7",
+      "3,",
+      "15",
+      "5"
+     ],
+     "units": [],
+     "sign": "=",
+     "ops": [
+      "÷"
+     ]
+    },
+    {
+     "sentence": "nz Qu'est-ce que le courant-jet et pourquoi souffle-t-il si fort en altitude ? Notre calcul : sin(5°) ≈ 0,087, donc 0,087 × 100 = 8,7 % du maxim",
+     "numbers": [
+      "5",
+      "0,087,",
+      "0,087",
+      "100",
+      "8,7"
+     ],
+     "units": [
+      "%"
+     ],
+     "sign": "≈",
+     "ops": [
+      "×"
+     ]
+    },
+    {
+     "sentence": "um ; à 15 degrés, 0,26 × 100 = 26 %",
+     "numbers": [
+      "15",
+      "0,26",
+      "100",
+      "26"
+     ],
+     "units": [
+      "%"
+     ],
+     "sign": "=",
+     "ops": [
+      "×"
+     ]
+    }
+   ],
+   "checks": {
+    "oq.1": false,
+    "oq.2": true,
+    "oq.3": true,
+    "oq.4": true,
+    "oq.5": true,
+    "oq.5b": true,
+    "oq.6": true,
+    "oq.7": true,
+    "oq.8": true,
+    "oq.9": true,
+    "oq.10": true,
+    "oq.11": true,
+    "oq.12": true
+   },
+   "core": [
+    "oq.1",
+    "oq.2",
+    "oq.3",
+    "oq.4",
+    "oq.5",
+    "oq.6",
+    "oq.7",
+    "oq.8",
+    "oq.9",
+    "oq.10",
+    "oq.11",
+    "oq.12"
+   ]
+  },
+  {
+   "url": "https://lemondeexplique.blogspot.com/2026/12/pourquoi-le-ciel-est-il-bleu.html",
+   "type": "article",
+   "type_label": "مقال",
+   "sitemap": "include_if_pass",
+   "status": 200,
+   "type_why": "قاعدة URL لبلوجر: ^/\\d{4}/\\d{2}/[^/]+\\.html$",
+   "eligible": true,
+   "declared_type": null,
+   "unclassified": false,
+   "type_source": "url_rule",
+   "type_conflict": null,
+   "passed_oq": 12,
+   "passed_oq_any": 13,
+   "body_words": 1286,
+   "excluded_words": {
+    "lists": 61,
+    "tables": 11,
+    "captions": 28,
+    "headings": 50,
+    "cta": 0,
+    "sources": 0,
+    "other": 18,
+    "total": 168
+   },
+   "words": 1543,
+   "words_independent": 1584,
+   "count_mismatch": false,
+   "title": "Pourquoi le ciel est-il bleu ? La diffusion de la lumière | ONE WORLD",
+   "reasons": [],
+   "warnings": [],
+   "oq": {
+    "oq.1": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "كلمات المتن التحريري=1286 (الحد 1200) · مستثنى: قوايم 61، جداول 11، كابشن 28، عناوين 50، أخرى 18 (إجمالي 168)"
+    },
+    "oq.2": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "مؤسسات=8 ['creativecommons.org', 'meteofrance.com', 'nasa.gov', 'noaa.gov', 'space.com', 'ucar.edu']"
+    },
+    "oq.3": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "غير ويكيميديا=6 ['creativecommons.org', 'meteofrance.com', 'nasa.gov', 'noaa.gov', 'space.com', 'ucar.edu']"
+    },
+    "oq.4": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "روابط داخلية=7 · رابط الرئيسية=True"
+    },
+    "oq.5": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "جملة × أو ÷ بناتج=True"
+    },
+    "oq.5b": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "جملة بأي عملية بناتج=True"
+    },
+    "oq.6": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "روابط ميتة (داخلي+خارجي)=لا"
+    },
+    "oq.7": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "روابط داخلة=5"
+    },
+    "oq.8": {
+     "pass": true,
+     "evidence": "نفس العنوان على 1 موقع من 21 موقع متقاس"
+    },
+    "oq.9": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "canonical=https://lemondeexplique.blogspot.com/2026/12/pourquoi-le-ciel-est-il-bleu.html"
+    },
+    "oq.10": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "lang=fr dir=ltr"
+    },
+    "oq.11": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "مصادر مميزة=14 · نطاقات فوق السقف 1=صفر"
+    },
+    "oq.12": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "شكل واحد بـalt وصفي=True · صور=5 (المعلومة والترخيص مراجعة بشرية)"
+    }
+   },
+   "calc_review": [
+    {
+     "sentence": "ion relative (550 nm = 1) 400 nm violet 3,57 450 nm bleu 2,23 500 nm cyan 1,46 550 nm vert-jaune 1 600 nm orange 0,71 700 nm rouge 0,38 Ce tableau dit tout : le bleu est diffusé env",
+     "numbers": [
+      "550",
+      "1",
+      "400",
+      "3,57",
+      "450",
+      "2,23",
+      "500",
+      "1,46",
+      "550",
+      "1",
+      "600",
+      "0,71",
+      "700",
+      "0,38"
+     ],
+     "units": [],
+     "sign": "=",
+     "ops": []
+    },
+    {
+     "sentence": "Le tableau se lit en une division : 3,57 ÷ 0,38 = 9,4, donc le violet se diffuse 9,4 fois plus que le rouge, et c'est pour cela que",
+     "numbers": [
+      "3,57",
+      "0,38",
+      "9,4,",
+      "9,4"
+     ],
+     "units": [],
+     "sign": "=",
+     "ops": [
+      "÷"
+     ]
+    },
+    {
+     "sentence": "Notre calcul : 700 nm ÷ 450 nm = 155 %, et à la puissance 4 = 590 % — le bleu est diffusé presque six fois plus q",
+     "numbers": [
+      "700",
+      "450",
+      "155",
+      "4",
+      "590"
+     ],
+     "units": [
+      "%"
+     ],
+     "sign": "=",
+     "ops": [
+      "÷"
+     ]
+    }
+   ],
+   "checks": {
+    "oq.1": true,
+    "oq.2": true,
+    "oq.3": true,
+    "oq.4": true,
+    "oq.5": true,
+    "oq.5b": true,
+    "oq.6": true,
+    "oq.7": true,
+    "oq.8": true,
+    "oq.9": true,
+    "oq.10": true,
+    "oq.11": true,
+    "oq.12": true
+   },
+   "core": [
+    "oq.1",
+    "oq.2",
+    "oq.3",
+    "oq.4",
+    "oq.5",
+    "oq.6",
+    "oq.7",
+    "oq.8",
+    "oq.9",
+    "oq.10",
+    "oq.11",
+    "oq.12"
+   ]
+  },
+  {
+   "url": "https://lemondeexplique.blogspot.com/2026/12/pourquoi-les-ombres-sont-elles-bleues.html",
+   "type": "article",
+   "type_label": "مقال",
+   "sitemap": "include_if_pass",
+   "status": 200,
+   "type_why": "قاعدة URL لبلوجر: ^/\\d{4}/\\d{2}/[^/]+\\.html$",
+   "eligible": false,
+   "declared_type": null,
+   "unclassified": false,
+   "type_source": "url_rule",
+   "type_conflict": null,
+   "passed_oq": 11,
+   "passed_oq_any": 12,
+   "body_words": 1259,
+   "excluded_words": {
+    "lists": 53,
+    "tables": 0,
+    "captions": 13,
+    "headings": 75,
+    "cta": 0,
+    "sources": 71,
+    "other": 18,
+    "total": 230
+   },
+   "words": 1612,
+   "words_independent": 1567,
+   "count_mismatch": false,
+   "title": "Pourquoi les ombres sont-elles bleues sur la neige ? | ONE WORLD",
+   "reasons": [
+    {
+     "id": "oq.11",
+     "title": "تكرار النطاق — سقف 1 URLs",
+     "status": "fail",
+     "evidence": "مصادر مميزة=12 · نطاقات فوق السقف 1=sciencelearn.org.nz×2"
+    }
+   ],
+   "warnings": [],
+   "oq": {
+    "oq.1": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "كلمات المتن التحريري=1259 (الحد 1200) · مستثنى: قوايم 53، كابشن 13، عناوين 75، بعد عنوان المصادر 71، أخرى 18 (إجمالي 230)"
+    },
+    "oq.2": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "مؤسسات=6 ['metoffice.gov.uk', 'nasa.gov', 'nsidc.org', 'rmets.org', 'sciencelearn.org.nz', 'wikimedia.org']"
+    },
+    "oq.3": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "غير ويكيميديا=5 ['metoffice.gov.uk', 'nasa.gov', 'nsidc.org', 'rmets.org', 'sciencelearn.org.nz']"
+    },
+    "oq.4": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "روابط داخلية=7 · رابط الرئيسية=True"
+    },
+    "oq.5": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "جملة × أو ÷ بناتج=True"
+    },
+    "oq.5b": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "جملة بأي عملية بناتج=True"
+    },
+    "oq.6": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "روابط ميتة (داخلي+خارجي)=لا"
+    },
+    "oq.7": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "روابط داخلة=7"
+    },
+    "oq.8": {
+     "pass": true,
+     "evidence": "نفس العنوان على 1 موقع من 21 موقع متقاس"
+    },
+    "oq.9": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "canonical=https://lemondeexplique.blogspot.com/2026/12/pourquoi-les-ombres-sont-elles-bleues.html"
+    },
+    "oq.10": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "lang=fr dir=ltr"
+    },
+    "oq.11": {
+     "pass": false,
+     "measured": true,
+     "status": "fail",
+     "evidence": "مصادر مميزة=12 · نطاقات فوق السقف 1=sciencelearn.org.nz×2"
+    },
+    "oq.12": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "شكل واحد بـalt وصفي=True · صور=4 (المعلومة والترخيص مراجعة بشرية)"
+    }
+   },
+   "calc_review": [
+    {
+     "sentence": "Sur 100 m², 10 cm de neige représentent 10 m³ d'eau, soit 10 × 1 000 = 10 000 litres, un calcul mien pour donner une idée de la réserve d'eau que représ",
+     "numbers": [
+      "100",
+      "10",
+      "10",
+      "10",
+      "1",
+      "000",
+      "10",
+      "000"
+     ],
+     "units": [],
+     "sign": "=",
+     "ops": [
+      "×"
+     ]
+    },
+    {
+     "sentence": "Le détail du calcul : 650 ÷ 450 = 1,44, puis 1,44 × 1,44 = 2,07, et 2,07 × 2,07 = 4,3, ce qui donne bien le facteur d'environ 4,4 du tableau",
+     "numbers": [
+      "650",
+      "450",
+      "1,44,",
+      "1,44",
+      "1,44",
+      "2,07,",
+      "2,07",
+      "2,07",
+      "4,3,",
+      "4,4"
+     ],
+     "units": [],
+     "sign": "=",
+     "ops": [
+      "×",
+      "÷"
+     ]
+    },
+    {
+     "sentence": "nz Qu'est-ce que le courant-jet et pourquoi souffle-t-il si fort en altitude ? Notre calcul : 650 nm ÷ 450 nm = 144 %, et à la puissance 4 = 440",
+     "numbers": [
+      "650",
+      "450",
+      "144",
+      "4",
+      "440"
+     ],
+     "units": [
+      "%"
+     ],
+     "sign": "=",
+     "ops": [
+      "÷"
+     ]
+    }
+   ],
+   "checks": {
+    "oq.1": true,
+    "oq.2": true,
+    "oq.3": true,
+    "oq.4": true,
+    "oq.5": true,
+    "oq.5b": true,
+    "oq.6": true,
+    "oq.7": true,
+    "oq.8": true,
+    "oq.9": true,
+    "oq.10": true,
+    "oq.11": false,
+    "oq.12": true
+   },
+   "core": [
+    "oq.1",
+    "oq.2",
+    "oq.3",
+    "oq.4",
+    "oq.5",
+    "oq.6",
+    "oq.7",
+    "oq.8",
+    "oq.9",
+    "oq.10",
+    "oq.11",
+    "oq.12"
+   ]
+  },
+  {
+   "url": "https://lemondeexplique.blogspot.com/2026/12/pourquoi-lherbe-est-elle-mouillee-le.html",
+   "type": "article",
+   "type_label": "مقال",
+   "sitemap": "include_if_pass",
+   "status": 200,
+   "type_why": "قاعدة URL لبلوجر: ^/\\d{4}/\\d{2}/[^/]+\\.html$",
+   "eligible": true,
+   "declared_type": null,
+   "unclassified": false,
+   "type_source": "url_rule",
+   "type_conflict": null,
+   "passed_oq": 12,
+   "passed_oq_any": 13,
+   "body_words": 1638,
+   "excluded_words": {
+    "lists": 61,
+    "tables": 28,
+    "captions": 17,
+    "headings": 47,
+    "cta": 0,
+    "sources": 0,
+    "other": 18,
+    "total": 171
+   },
+   "words": 1961,
+   "words_independent": 1926,
+   "count_mismatch": false,
+   "title": "Pourquoi l'herbe est-elle mouillée le matin alors qu'il n'a pas plu ? | ONE WORLD",
+   "reasons": [],
+   "warnings": [],
+   "oq": {
+    "oq.1": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "كلمات المتن التحريري=1638 (الحد 1200) · مستثنى: قوايم 61، جداول 28، كابشن 17، عناوين 47، أخرى 18 (إجمالي 171)"
+    },
+    "oq.2": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "مؤسسات=7 ['futura-sciences.com', 'meteo.fr', 'opur.cloud', 'universalis.fr', 'wikimedia.org', 'wikipedia.org']"
+    },
+    "oq.3": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "غير ويكيميديا=5 ['futura-sciences.com', 'meteo.fr', 'opur.cloud', 'universalis.fr', 'wmo.int']"
+    },
+    "oq.4": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "روابط داخلية=7 · رابط الرئيسية=True"
+    },
+    "oq.5": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "جملة × أو ÷ بناتج=True"
+    },
+    "oq.5b": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "جملة بأي عملية بناتج=True"
+    },
+    "oq.6": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "روابط ميتة (داخلي+خارجي)=لا"
+    },
+    "oq.7": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "روابط داخلة=6"
+    },
+    "oq.8": {
+     "pass": true,
+     "evidence": "نفس العنوان على 1 موقع من 21 موقع متقاس"
+    },
+    "oq.9": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "canonical=https://lemondeexplique.blogspot.com/2026/12/pourquoi-lherbe-est-elle-mouillee-le.html"
+    },
+    "oq.10": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "lang=fr dir=ltr"
+    },
+    "oq.11": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "مصادر مميزة=12 · نطاقات فوق السقف 1=صفر"
+    },
+    "oq.12": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "شكل واحد بـalt وصفي=True · صور=4 (المعلومة والترخيص مراجعة بشرية)"
+    }
+   },
+   "calc_review": [
+    {
+     "sentence": "sseur d'eau d'une nuit favorable 0,8 L/m² = 0,8 mm 0,8 mm Pelouse de 200 m², une nuit 0,8 × 200 160 litres La même pelouse, 100 nuits favorables 160 × 100 16 000 litres Équivalent e",
+     "numbers": [
+      "0,8",
+      "0,8",
+      "0,8",
+      "200",
+      "0,8",
+      "200",
+      "160",
+      "100",
+      "160",
+      "100",
+      "16",
+      "000"
+     ],
+     "units": [],
+     "sign": "=",
+     "ops": [
+      "×"
+     ]
+    },
+    {
+     "sentence": "hectare fait 10 000 m² : avec 0,8 litre par mètre carré et par nuit, la rosée dépose 0,8 × 10 000 = 8 000 litres, soit 8 m³ d'eau sur un seul hectare en une nuit favorable",
+     "numbers": [
+      "10",
+      "000",
+      "0,8",
+      "0,8",
+      "10",
+      "000",
+      "8",
+      "000",
+      "8"
+     ],
+     "units": [],
+     "sign": "=",
+     "ops": [
+      "×"
+     ]
+    },
+    {
+     "sentence": "Notre calcul : 0,8 mm ÷ 10 mm = 8 % — la rosée d’une nuit représente moins d’un dixième d’une pluie de 10 mm",
+     "numbers": [
+      "0,8",
+      "10",
+      "8",
+      "10"
+     ],
+     "units": [
+      "%"
+     ],
+     "sign": "=",
+     "ops": [
+      "÷"
+     ]
+    }
+   ],
+   "checks": {
+    "oq.1": true,
+    "oq.2": true,
+    "oq.3": true,
+    "oq.4": true,
+    "oq.5": true,
+    "oq.5b": true,
+    "oq.6": true,
+    "oq.7": true,
+    "oq.8": true,
+    "oq.9": true,
+    "oq.10": true,
+    "oq.11": true,
+    "oq.12": true
+   },
+   "core": [
+    "oq.1",
+    "oq.2",
+    "oq.3",
+    "oq.4",
+    "oq.5",
+    "oq.6",
+    "oq.7",
+    "oq.8",
+    "oq.9",
+    "oq.10",
+    "oq.11",
+    "oq.12"
+   ]
+  },
+  {
+   "url": "https://lemondeexplique.blogspot.com/2026/12/pourquoi-les-feuilles-changent-elles-de.html",
+   "type": "article",
+   "type_label": "مقال",
+   "sitemap": "include_if_pass",
+   "status": 200,
+   "type_why": "قاعدة URL لبلوجر: ^/\\d{4}/\\d{2}/[^/]+\\.html$",
+   "eligible": false,
+   "declared_type": null,
+   "unclassified": false,
+   "type_source": "url_rule",
+   "type_conflict": null,
+   "passed_oq": 11,
+   "passed_oq_any": 12,
+   "body_words": 1183,
+   "excluded_words": {
+    "lists": 93,
+    "tables": 35,
+    "captions": 19,
+    "headings": 48,
+    "cta": 0,
+    "sources": 0,
+    "other": 18,
+    "total": 213
+   },
+   "words": 1490,
+   "words_independent": 1503,
+   "count_mismatch": false,
+   "title": "Pourquoi les feuilles changent-elles de couleur à l'automne ? | ONE WORLD",
+   "reasons": [
+    {
+     "id": "oq.1",
+     "title": "1200 كلمة على الأقل",
+     "status": "fail",
+     "evidence": "كلمات المتن التحريري=1183 (الحد 1200) · مستثنى: قوايم 93، جداول 35، كابشن 19، عناوين 48، أخرى 18 (إجمالي 213)"
+    }
+   ],
+   "warnings": [],
+   "oq": {
+    "oq.1": {
+     "pass": false,
+     "measured": true,
+     "status": "fail",
+     "evidence": "كلمات المتن التحريري=1183 (الحد 1200) · مستثنى: قوايم 93، جداول 35، كابشن 19، عناوين 48، أخرى 18 (إجمالي 213)"
+    },
+    "oq.2": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "مؤسسات=7 ['centredessciencesdemontreal.com', 'futura-sciences.com', 'jardinsdefrance.org', 'mediachimie.org', 'ulaval.ca', 'wikimedia.org']"
+    },
+    "oq.3": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "غير ويكيميديا=5 ['centredessciencesdemontreal.com', 'futura-sciences.com', 'jardinsdefrance.org', 'mediachimie.org', 'ulaval.ca']"
+    },
+    "oq.4": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "روابط داخلية=7 · رابط الرئيسية=True"
+    },
+    "oq.5": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "جملة × أو ÷ بناتج=True"
+    },
+    "oq.5b": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "جملة بأي عملية بناتج=True"
+    },
+    "oq.6": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "روابط ميتة (داخلي+خارجي)=لا"
+    },
+    "oq.7": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "روابط داخلة=1"
+    },
+    "oq.8": {
+     "pass": true,
+     "evidence": "نفس العنوان على 1 موقع من 21 موقع متقاس"
+    },
+    "oq.9": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "canonical=https://lemondeexplique.blogspot.com/2026/12/pourquoi-les-feuilles-changent-elles-de.html"
+    },
+    "oq.10": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "lang=fr dir=ltr"
+    },
+    "oq.11": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "مصادر مميزة=13 · نطاقات فوق السقف 1=صفر"
+    },
+    "oq.12": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "شكل واحد بـalt وصفي=True · صور=5 (المعلومة والترخيص مراجعة بشرية)"
+    }
+   },
+   "calc_review": [
+    {
+     "sentence": "tableau se traduit en jours : au Caire, 53 minutes perdues à 1,8 minute par jour font 53 ÷ 1,8 = 29,4 jours pour perdre une heure de jour, et à Lyon 91 ÷ 3 = 30,3 jours, presque le",
+     "numbers": [
+      "53",
+      "1,8",
+      "53",
+      "1,8",
+      "29,4",
+      "91",
+      "3",
+      "30,3"
+     ],
+     "units": [],
+     "sign": "=",
+     "ops": [
+      "÷"
+     ]
+    }
+   ],
+   "checks": {
+    "oq.1": false,
+    "oq.2": true,
+    "oq.3": true,
+    "oq.4": true,
+    "oq.5": true,
+    "oq.5b": true,
+    "oq.6": true,
+    "oq.7": true,
+    "oq.8": true,
+    "oq.9": true,
+    "oq.10": true,
+    "oq.11": true,
+    "oq.12": true
+   },
+   "core": [
+    "oq.1",
+    "oq.2",
+    "oq.3",
+    "oq.4",
+    "oq.5",
+    "oq.6",
+    "oq.7",
+    "oq.8",
+    "oq.9",
+    "oq.10",
+    "oq.11",
+    "oq.12"
+   ]
+  },
+  {
+   "url": "https://lemondeexplique.blogspot.com/2026/12/pourquoi-lete-ne-commence-t-il-pas-au.html",
+   "type": "article",
+   "type_label": "مقال",
+   "sitemap": "include_if_pass",
+   "status": 200,
+   "type_why": "قاعدة URL لبلوجر: ^/\\d{4}/\\d{2}/[^/]+\\.html$",
+   "eligible": true,
+   "declared_type": null,
+   "unclassified": false,
+   "type_source": "url_rule",
+   "type_conflict": null,
+   "passed_oq": 12,
+   "passed_oq_any": 13,
+   "body_words": 1370,
+   "excluded_words": {
+    "lists": 62,
+    "tables": 0,
+    "captions": 18,
+    "headings": 49,
+    "cta": 0,
+    "sources": 66,
+    "other": 18,
+    "total": 213
+   },
+   "words": 1733,
+   "words_independent": 1669,
+   "count_mismatch": true,
+   "title": "Pourquoi l'été ne commence-t-il pas au solstice ? | ONE WORLD",
+   "reasons": [],
+   "warnings": [],
+   "oq": {
+    "oq.1": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "كلمات المتن التحريري=1370 (الحد 1200) · مستثنى: قوايم 62، كابشن 18، عناوين 49، بعد عنوان المصادر 66، أخرى 18 (إجمالي 213)"
+    },
+    "oq.2": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "مؤسسات=7 ['metoffice.gov.uk', 'nasa.gov', 'noaa.gov', 'rmets.org', 'timeanddate.com', 'weather.gov']"
+    },
+    "oq.3": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "غير ويكيميديا=6 ['metoffice.gov.uk', 'nasa.gov', 'noaa.gov', 'rmets.org', 'timeanddate.com', 'weather.gov']"
+    },
+    "oq.4": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "روابط داخلية=7 · رابط الرئيسية=True"
+    },
+    "oq.5": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "جملة × أو ÷ بناتج=True"
+    },
+    "oq.5b": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "جملة بأي عملية بناتج=True"
+    },
+    "oq.6": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "روابط ميتة (داخلي+خارجي)=لا"
+    },
+    "oq.7": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "روابط داخلة=1"
+    },
+    "oq.8": {
+     "pass": true,
+     "evidence": "نفس العنوان على 1 موقع من 21 موقع متقاس"
+    },
+    "oq.9": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "canonical=https://lemondeexplique.blogspot.com/2026/12/pourquoi-lete-ne-commence-t-il-pas-au.html"
+    },
+    "oq.10": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "lang=fr dir=ltr"
+    },
+    "oq.11": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "مصادر مميزة=12 · نطاقات فوق السقف 1=صفر"
+    },
+    "oq.12": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "شكل واحد بـalt وصفي=True · صور=5 (المعلومة والترخيص مراجعة بشرية)"
+    }
+   },
+   "calc_review": [
+    {
+     "sentence": "Le décalage d'environ un mois représente 30 ÷ 365 = 0,08, soit 8 % de l'année, un calcul mien pour situer ce retard dans le calendrier",
+     "numbers": [
+      "30",
+      "365",
+      "0,08,",
+      "8"
+     ],
+     "units": [
+      "%"
+     ],
+     "sign": "=",
+     "ops": [
+      "÷"
+     ]
+    },
+    {
+     "sentence": "La comparaison des deux chiffres explique le retard : l'eau demande 4,18 ÷ 2 = 2,09 fois plus d'énergie qu'un même volume de sol pour gagner un degré, et c'est pour",
+     "numbers": [
+      "4,18",
+      "2",
+      "2,09"
+     ],
+     "units": [],
+     "sign": "=",
+     "ops": [
+      "÷"
+     ]
+    },
+    {
+     "sentence": "gov Qu'est-ce que le courant-jet et pourquoi souffle-t-il si fort en altitude ? Notre calcul : 92 jours ÷ 71 jours = 130 % — l’été météorologique",
+     "numbers": [
+      "92",
+      "71",
+      "130"
+     ],
+     "units": [
+      "%"
+     ],
+     "sign": "=",
+     "ops": [
+      "÷"
+     ]
+    }
+   ],
+   "checks": {
+    "oq.1": true,
+    "oq.2": true,
+    "oq.3": true,
+    "oq.4": true,
+    "oq.5": true,
+    "oq.5b": true,
+    "oq.6": true,
+    "oq.7": true,
+    "oq.8": true,
+    "oq.9": true,
+    "oq.10": true,
+    "oq.11": true,
+    "oq.12": true
+   },
+   "core": [
+    "oq.1",
+    "oq.2",
+    "oq.3",
+    "oq.4",
+    "oq.5",
+    "oq.6",
+    "oq.7",
+    "oq.8",
+    "oq.9",
+    "oq.10",
+    "oq.11",
+    "oq.12"
+   ]
+  }
+ ],
+ "fingerprint": "895d3d6df0521be0:14",
+ "spec_hash": "be1adebbca1ab203"
+}
