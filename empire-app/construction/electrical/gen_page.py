@@ -113,10 +113,13 @@ def main():
     cards = ''.join('<div class="kpi"><span class="k">%s</span><b class="v">%s</b></div>' % kv for kv in kpis)
     detail_rows = ''.join('<div class="row"><span>%s</span><b>%s</b></div>' % kv for kv in details)
 
-    sheets = [f['path'] for f in files if f['path'].startswith('out/') and f['path'].endswith('.pdf')]
+    sheets = [f['path'] for f in files if f['path'].endswith('.pdf')
+              and 'PACKAGE' not in os.path.basename(f['path'])
+              and not f['path'].startswith('superseded/')
+              and os.path.basename(f['path']).split('_')[0].split('.')[0] in TOPICS]
     sheet_rows = ''.join(
         '<li><bdi dir="ltr" class="code">%s</bdi><span class="topic">%s</span>%s</li>'
-        % (os.path.basename(p)[:-4], TOPICS.get(os.path.basename(p)[:-4], ''),
+        % (os.path.basename(p)[:-4], TOPICS.get(os.path.basename(p).split('_')[0].split('.')[0], ''),
            '' if os.path.exists(os.path.join(HERE, os.path.basename(p))) else
            '<span class="note">اللوحة مش مرفوعة في الريبو — الـPDF الكامل تحت</span>')
         for p in sheets)
