@@ -183,16 +183,27 @@ const post=(p,b)=>api('/api/ctl/'+p,'POST',b||{});
 function toast(m){const t=$('#toast');if(m&&typeof m==='object')m=errTxt(m.message||m,0);t.textContent=m;t.style.display='block';clearTimeout(t._h);t._h=setTimeout(()=>t.style.display='none',3500);}
 function confirmSheet(title,okLabel,cls){return new Promise(r=>{const s=$('#sheet');s.innerHTML=`<div><b style="font-size:17px">${esc(title)}</b><div class="row" style="margin-top:16px;gap:10px"><button class="btn ghost" style="flex:1" id="sn">إلغاء</button><button class="btn ${cls||''}" style="flex:1" id="sy">${okLabel}</button></div></div>`;s.style.display='flex';s.style.zIndex='60';
   $('#sn').onclick=()=>{s.style.display='none';s.style.zIndex='';r(false);};$('#sy').onclick=()=>{s.style.display='none';s.style.zIndex='';r(true);};});}
-const secFail=(label,e)=>`<div class="card" style="border-color:var(--bad)"><b style="color:var(--bad)">تعذر تحميل ${esc(label)}</b><div class="mut" style="margin-top:6px;line-height:1.9">${esc(String((e&&e.message)||e||'خطأ غير معروف'))}</div><div style="margin-top:10px"><button class="btn ghost" onclick="render()">إعادة المحاولة</button></div></div>`;
+const secFail=(label,e)=>`<div class="card" style="border-color:var(--bad)"><b style="color:var(--bad)">تعذر تحميل ${esc(label)}</b><div class="mut" style="margin-top:6px;line-height:1.9">${esc(errMsg(e))}</div><div style="margin-top:10px">${errBtn(e)}</div></div>`;
 const skel=n=>Array.from({length:n},()=>'<div class="card"><div class="sk" style="height:16px;width:55%"></div><div class="sk" style="height:12px;width:35%;margin-top:12px"></div><div class="sk" style="height:12px;width:80%;margin-top:12px"></div></div>').join('');
 const empty=(i,t,s,b)=>`<div class="empty"><div class="big">${ic(i)}</div><b>${t}</b>${s||''}${b||''}</div>`;
-/* 16 Dec (his point): a screen that breaks on a shape it did not expect printed the JavaScript
-   error itself («Cannot read properties of undefined (reading 'map')»). His screen speaks Arabic and
-   a stack-trace sentence tells him nothing, so a runtime error becomes one sentence he can act on.
-   Real messages we wrote ourselves pass through unchanged. */
+/* 16 Dec (his point): one guard for every screen. Two failures are not the same failure: a reply
+   that came and broke the screen can be retried, but a screen whose server is not reachable will
+   never load by tapping again - that button would be a lie. The decision comes from the error
+   itself, and when it cannot be told apart we call it «not connected», because asking him to open
+   the private network is honest while a dead retry button is not. */
 const _jsErr=m=>/Cannot read propert|is not a function|is not iterable|of undefined|of null|Unexpected token|undefined is not|Script error/i.test(String(m||''));
-const errView=e=>{const raw=String((e&&e.message)||'');const msg=_jsErr(raw)?'مش قادر أقرا بيانات الشاشة دي دلوقتي — جرّب تاني':raw;
-  return empty('alert','تعذر التحميل',esc(msg),'<div style="margin-top:14px"><button class="btn" onclick="render()">إعادة المحاولة</button></div>');};
+const _netDown=e=>{const m=String((e&&e.message)||e||'');if(!e)return true;
+  if(_jsErr(m))return false;
+  if(e.timeout||e.st===0)return true;
+  if(typeof e.st==='number'&&e.st>0)return false;
+  if(/Failed to fetch|NetworkError|Load failed|ECONNREFUSED|net::|ERR_|لا رد على|لا يستجيب|fetch/i.test(m))return true;
+  return true;};
+const errMsg=e=>_jsErr(String((e&&e.message)||''))?'مش قادر أقرا بيانات الشاشة دي دلوقتي — جرّب تاني'
+  :(_netDown(e)?'الشاشة دي محتاجة السيرفر — افتح الشبكة الخاصة على التليفون':'مش قادر أجيب البيانات دلوقتي — جرّب تاني');
+const errBtn=e=>_netDown(e)&&!_jsErr(String((e&&e.message)||''))
+  ?'<div style="margin-top:14px"><button class="btn" onclick="go(\'st\')">افتح الإعدادات</button></div>'
+  :'<div style="margin-top:14px"><button class="btn" onclick="render()">إعادة المحاولة</button></div>';
+const errView=e=>empty('alert','تعذر التحميل',esc(errMsg(e)),errBtn(e));
 const routeMissing=(e,p)=>{const m=String((e&&e.message)||'');if(/404|not found|غير موجود/i.test(m))return `<div class="card" style="border-color:var(--warn)"><b style="color:var(--warn)">المسار ${esc(p)} غير موجود على السيرفر</b><div class="mut" style="margin-top:6px;line-height:1.8">هذا ليس "لا توجد بيانات": الطلب نفسه لم يصل إلى مسار موجود. تبقى الشاشة فاضية عن قصد حتى يُبنى المسار، ولا تُعرض أصفار وهمية.</div></div>`;return failed(e);};
 const connectCard=(what)=>`<div class="card" style="border-style:dashed;text-align:center"><div class="ic c-pri" style="margin:0 auto 8px;width:44px;height:44px;border-radius:14px">${ic('yt')}</div><b>${what}</b><div class="mut" style="margin:6px 0 12px">يظهر هنا بعد ربط حسابك الرسمي (OAuth). لا أرقام وهمية.</div><span class="chip c-pri">قريبا</span></div>`;
 const bars=a=>{const m=Math.max(1,...a.map(x=>x.n));return `<div class="bars">${a.map(x=>`<i style="height:${Math.max(4,Math.round(x.n/m*100))}%"></i>`).join('')}</div><div class="row mut" style="margin-top:6px"><span>${esc(a[0]?.d||'')}</span><span>${esc(a[a.length-1]?.d||'')}</span></div>`;};
