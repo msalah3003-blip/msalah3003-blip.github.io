@@ -1701,12 +1701,19 @@ for g in SPEC["groups"].values():
     for it in g["items"]:
         _IDX[it["id"]] = it
 
+def _with_cap(s):
+    """يستبدل {cap} بالسقف الحالي من standards.json وقت التشغيل — نص ثابت كان بيكذب لو الحد اتغير."""
+    if isinstance(s, str) and "{cap}" in s:
+        return s.replace("{cap}", str(int(TH.get("max_urls_per_domain", 1))))
+    return s
+
+
 def title_of(i):
-    return _IDX.get(i, {}).get("title", i) or SPEC.get("page_types", {}).get("criteria_titles", {}).get(i) or PT_TITLES.get(i, i)
+    return _with_cap(_IDX.get(i, {}).get("title", i) or SPEC.get("page_types", {}).get("criteria_titles", {}).get(i) or PT_TITLES.get(i, i))
 
 def fix_of(i, platform):
     f = _IDX.get(i, {}).get("fix", {})
-    return f.get(platform) or f.get("default") or f.get("blogger") or ""
+    return _with_cap(f.get(platform) or f.get("default") or f.get("blogger") or "")
 
 PSI_CACHE = {}
 
