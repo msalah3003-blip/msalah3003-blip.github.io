@@ -3494,7 +3494,7 @@ VIEWS.pp=async()=>{
       '<span class="chip '+(staleByAge?'c-warn':'c-ok')+'" style="flex:none">'+esc(ck?('قُرئ '+ck.t):'بلا وقت')+'</span></div>'+
       '<div class="mut" style="margin-top:6px;line-height:2">وقت القراءة بتوقيت القاهرة: '+esc(ck?(ck.d+' · '+ck.t):'غير متاح')+
       '<br>عمر القراءة: '+esc(age==null?'غير متاح':qAge(F.generated_at))+
-      '<br>المصدر: status/stages.json · يُحدَّث كل '+ppN(Math.round(refreshH))+' ساعة</div>';
+      '<br>المصدر: حالة مراحل المشروع · يُحدَّث كل '+ppN(Math.round(refreshH))+' ساعة</div>';
     if(staleByAge)h+='<div class="card" style="border-color:var(--warn);margin-top:8px"><b style="color:var(--warn)">الملف وقف عن التحديث</b><div class="mut" style="margin-top:6px;line-height:1.9">آخر قراءة '+esc(ck?(ck.d+' · '+ck.t):'غير متاح')+'، وعمرها '+esc(qAge(F.generated_at))+'. الأرقام تحته قديمة.</div></div>';
     h+='</div>';
     /* 2.6.74: أرقام الإنتاج من ملف الإنتاج نفسه، جنب أرقام المراحل، وكل سطر بمسمّاه ومصدره. */
@@ -8583,7 +8583,7 @@ const SYS_ROWS=[
  {n:13,t:'الكتب',need:['st'],b:D=>{const a=D.st||{},s7=(a.stages||[]).filter(x=>x.id===7)[0]||{},f=s7.fields||{};
    return {state:'ok',num:sysN(f.published_books)+' كتاب منشور · صفحة Lulu شغالة',
      evt:'حالة النشر: '+(SYS_STAGE[s7.state]||s7.state||'—'),evtAt:a.generated_at,
-     blocked:'مبيعات الكتاب مش مقروءة من أي مصدر',src:a.generated_at,srcName:'stages.json (المرحلة 7)'};}},
+     blocked:'مبيعات الكتاب مش مقروءة من أي مصدر',src:a.generated_at,srcName:'حالة مراحل المشروع (المرحلة 7)'};}},
  {n:14,t:'الفهرسة في جوجل',need:['probe'],b:D=>{const p=D.probe||{},sm=p.sitemap||[];
    if(!sm.length)return {state:'none',num:'',evt:'',evtAt:'',blocked:'مفيش مواقع مقروءة من السجل، فمفيش sitemap يتقاس.',src:'',srcName:''};
    const withSm=sm.filter(x=>Number(x.urls||0)>0).length,total=sm.reduce((a,x)=>a+(Number(x.urls)||0),0);
