@@ -681,7 +681,9 @@ async function render(){document.body.classList.toggle('nwr',route==='nw');
   v.style.animation='none';void v.offsetWidth;v.style.animation='';
   v.innerHTML=skel(3);
   try{
-    let h=await VIEWS[r]();if(route!==r)return;
+    /* 16 Dec (his point): a tab that never answers must not sit on empty cards. Every screen has a
+       ceiling now, and past it the tab says the sentence and offers a retry button. */
+    let h=await tmo(VIEWS[r](),20000,'screen');if(route!==r)return;
     /* تاب بيرجع فراغ مابيقولش للمستخدم حاجة. أي تاب فاضي بياخد جملة وزر تحديث. */
     if(!h||String(h).trim().length<40)h='<section class="card"><b>'+esc(TITLE[r]||'')+'</b><div class="mut" style="margin-top:8px;line-height:1.8">'+esc(NET_NOT_IN_BUILD)+'</div><div class="row" style="margin-top:10px"><button class="btn" onclick="render()">تحديث</button></div></section>';/* 2.6.104: the 78px tail spacer existed to clear the floating bubble. The dock band and #sc's own
      foot padding do that now, so every list lost 78px of empty scroll. */
@@ -723,10 +725,13 @@ function fixBlogs(L,R){L=(L||[]).slice();const rb=R&&R.blogs?Object.values(R.blo
   L.forEach(b=>{if(isU(b.url))used.add(b.url);});
   rb.forEach(x=>{if(isU(x.url)&&!used.has(x.url)&&!L.some(b=>b.url===x.url))L.push({kind:'blog',name_ar:x.channel,url:x.url,status:'active',_fromReg:true});});return L;}
 const urow=(nm,u,tag)=>`<div class="row" style="padding:8px 0;border-top:1px solid var(--line);gap:8px"><div style="flex:1;min-width:0"><b style="font-weight:600">${esc(nm)}</b>${tag?` <span class="mut">${esc(tag)}</span>`:''}${isU(u)?`<div class="mut" style="font-size:12px;word-break:break-all">${esc(u)}</div>`:''}</div>${isU(u)?`<button class="btn ghost" style="padding:6px 12px" data-uo="${U(u)}">فتح</button><button class="btn ghost" style="padding:6px 10px" data-uc="${U(u)}">نسخ</button>`:'<span class="chip c-warn">بدون رابط</span>'}</div>`;
+/* 16 Dec (his point): three empty cards with no sentence read as a broken app. Every wait gets a
+   ceiling, and the screen then says «مش قادر أجيب البيانات دلوقتي — جرّب تاني» with a retry button. */
+function tmo(p,ms,label){return Promise.race([p,new Promise(function(_,rej){setTimeout(function(){var e=new Error('مش قادر أجيب البيانات دلوقتي — جرّب تاني');e.timeout=1;e.label=label||'';rej(e);},ms||8000);})]);}
 async function loadHub(){
   /* 2.3.8: الأربعة مستقلة، فتُقرأ معا. قبلها كانت متتابعة فيضاعف أبطؤها زمن الشاشة أربع مرات. */
   const g0=p=>ctl(p).catch(e=>{if(e.auth)throw e;return null;});
-  const [M0,S0,R0,D0]=await Promise.all([g0('channel-map'),g0('sites'),getReg(),g0('departments')]);
+  const [M0,S0,R0,D0]=await tmo(Promise.all([g0('channel-map'),g0('sites'),getReg(),g0('departments')]),8000,'loadHub');
   let M=M0,S=S0,DD=arr(D0);
   {const bl=fixBlogs(((S&&S.sites)||[]).filter(x=>x.kind==='blog'),R0);const ot=((S&&S.sites)||[]).filter(x=>x.kind!=='blog');if(S||bl.length)S=Object.assign({},S||{},{sites:ot.concat(bl)});}
   const deps={};const dep=k=>deps[k]=deps[k]||{name:k,channels:[],blogs:[],extra:[]};
@@ -748,8 +753,8 @@ const MAN=()=>{try{return JSON.parse(localStorage.manStats||'{}');}catch(e){retu
 const _EN=p=>{const m=(MAN()[MK(p)])||{};const e0=_EN0(p);return {l:e0.l!=null?e0.l:(m.l??null),c:e0.c!=null?e0.c:(m.c??null),v:e0.v!=null?e0.v:(m.v??null),man:m.at&&(e0.l==null||e0.c==null||e0.v==null)?m.at:null};};
 const _EN0=p=>{const st=p.stats||p.engagement||{};const g=(...k)=>{for(const x of k){if(p[x]!=null)return p[x];if(st[x]!=null)return st[x];}return null;};return {l:g('likes','like_count'),c:g('comments','comment_count'),v:g('views','view_count','impressions')};};
 const enc=v=>v==null?'<span class="mut">غير متاح</span>':'<b>'+Number(v).toLocaleString('en')+'</b>';
-async function loadAllPubs(){let pubs=[];try{pubs=arr(await ctl('publications')).map(p=>Object.assign({_src:'db'},p));}catch(e){if(e.auth)throw e;}
-  let REG=await getReg();window._reg=REG;window._regOk=!!REG;
+async function loadAllPubs(){let pubs=[];try{pubs=arr(await tmo(ctl('publications'),8000,'pubs')).map(p=>Object.assign({_src:'db'},p));}catch(e){if(e.auth)throw e;}
+  let REG=await tmo(getReg(),8000,'reg');window._reg=REG;window._regOk=!!REG;
   const have=new Set(pubs.map(p=>p.url).filter(Boolean));
   if(REG&&Array.isArray(REG.posts))REG.posts.forEach((p,i)=>{if(p.url&&have.has(p.url))return;pubs.push(Object.assign({id:'r'+i,published_at:p.when,channel_name:p.channel,account:p.account,status:'published',_src:'reg'},p));});
   if(REG&&Array.isArray(REG.articles))REG.articles.forEach((a,i)=>{if(a.url&&have.has(a.url))return;pubs.push({id:'a'+i,platform:'blogger',title:a.title,url:a.url,published_at:String(a.published||'').slice(0,10),channel_name:a.channel,comments:a.comments,views:a.views,status:'published',type:'article',_src:'reg'});});
@@ -2345,23 +2350,29 @@ function eaFileView(a){
   const _rd=accts.filter(x=>x.read_at||x.readAt||x.pulledAt);
   const _amt=_rd.filter(x=>x.amount!=null&&x.amount!=='');
   window.__eaSummary=eaSummaryCard(accts,_rd,_amt);
+  /* 16 Dec (his point): one helper decides a row's state and read time, and both the card and the
+     count under the table use it, so the number can never contradict the cards above it. */
+  const _eaSrcOf=x=>(window.__eaSrcs||[]).filter(z=>z.platform===x.platform)[0];
+  const _eaState=x=>String((_eaSrcOf(x)&&_eaSrcOf(x).state)||x.state||'').toLowerCase();
+  const _eaRead=x=>x.read_at||x.readAt||x.pulledAt||null;
+  const _eaHas=x=>x.amount!=null&&x.amount!==''&&!!_eaRead(x);
+  const _eaBlocked=s=>s==='blocked'||s==='error'||s==='failed';
   const _ord=_amt.concat(accts.filter(x=>_amt.indexOf(x)<0));
   h+=_ord.map(x=>{
     /* 2.11.15 (15 Dec, his point): the card carries FOUR things and nothing else - the platform's
        name in Arabic, its state in Arabic, the amount, and the date that amount was read. What was
        here before was the provider's own reply in English (Promoclocks / Order form visitors /
        Conversion rate / Gross / Refunds ...), which is not his language and not his question. */
-    const _srcs2=(window.__eaSrcs||[]);
-    const _src=_srcs2.filter(z=>z.platform===x.platform)[0];
+    const _src=_eaSrcOf(x);
     const _dash=(_src&&_src.dashboard_url)?String(_src.dashboard_url):(EA_DASH[x.platform]||'');
-    const read=x.read_at||x.readAt||x.pulledAt||null;
-    const has=x.amount!=null&&x.amount!==''&&read;
+    const read=_eaRead(x);
+    const has=_eaHas(x);
     const hrs=eaH(read),old=hrs!=null&&hrs>24;
-    const rawState=(_src&&_src.state)?String(_src.state):String(x.state||'');
+    const rawState=_eaState(x);
     /* Arabic state. A row with no reading is «مقروءش» - a state, not an error. A row that WAS read
        but came back without a number says so, because «مقروء» next to a dash reads as a contradiction. */
     let st;
-    if(rawState==='blocked'||rawState==='error'||rawState==='failed') st=EA_MST[rawState];
+    if(_eaBlocked(rawState)) st=EA_MST[rawState]||['c-bad','تعذرت القراءة'];
     else if(!read) st=['c-warn','مقروءش'];
     else if(has) st=['c-ok','مقروء'];
     else st=['c-warn','مقروء من غير رقم'];
@@ -2374,12 +2385,17 @@ function eaFileView(a){
       : (EA_PLAT[String(x.platform||'').toLowerCase()]||arClean(ownName||String(x.platform||x.id||'')));
     return `<div class="card"${rawState==='blocked'?' style="border:1px solid var(--bad)"':''}><div class="row"><b style="flex:1">${esc(pname)}</b><span class="chip ${st[0]}">${esc(st[1])}</span></div>     <div class="row" style="margin-top:8px;gap:8px"><span class="mut" style="flex:1">المبلغ</span><b dir="ltr" style="text-align:left;font-size:17px">${has?esc(money(x.amount,x.currency||'')):'<span class="mut" style="font-size:15px">—</span>'}</b></div>     <div class="mut" style="margin-top:6px">${read?('اتقرأ '+eaDT(read)+(hrs==null?'':(hrs<1?' · الآن':' · قبل '+Number(Math.round(hrs)).toLocaleString('en-US')+' ساعة'))):'مقروءش'}</div>     ${old?'<div class="mut" style="margin-top:2px"><b style="color:var(--warn)">الرقم قديم</b></div>':''}     ${isU(x.url)?`<button class="btn ghost" style="width:100%;margin-top:8px" data-uo="${U(x.url)}">${ic('link')}المصدر الرسمي</button>`:''}${_dash?`<a class="btn ghost" href="${esc(_dash)}" target="_blank" rel="noopener" style="display:block;text-align:center;width:100%;margin-top:8px;text-decoration:none">لوحة التحكم</a>`:''}</div>`;}).join('');
   /* 2.6.74: الشرطة تعني «لم يرجع رقم»، وليست صفرًا. وسطر واحد تحت الجدول يعدّها. */
-  const _missRows=accts.filter(x=>!(x.amount!=null&&x.amount!==''&&(x.read_at||x.readAt||x.pulledAt)));
+  const _missRows=accts.filter(x=>!_eaHas(x));
   if(_missRows.length){
-    const _by={};_missRows.forEach(x=>{const k=String(x.state||'').toLowerCase();_by[k]=(_by[k]||0)+1;});
-    const _nm={no_data:'بلا بيانات من المصدر',needs_login:'تحتاج تسجيل دخول',error:'تعذرت قراءتها'};
-    const _parts=Object.keys(_nm).filter(k=>_by[k]).map(k=>eaAr(_by[k])+' '+_nm[k]);
-    h+=`<div class="mut" style="text-align:center;margin:12px 0;line-height:1.9">${eaAr(_missRows.length)} حساب مقروءش${_parts.length?' ('+_parts.join('، ')+')':''} · «مقروءش» حالة مش خطأ: الرقم مش موجود في آخر قراءة، وده مش صفر.</div>`;
+    const _unread=_missRows.filter(x=>!_eaBlocked(_eaState(x))&&!_eaRead(x));
+    const _readNoNum=_missRows.filter(x=>!_eaBlocked(_eaState(x))&&!!_eaRead(x));
+    const _blk=_missRows.filter(x=>_eaBlocked(_eaState(x)));
+    const _seg=[];
+    if(_unread.length)_seg.push(eaAr(_unread.length)+' حساب مقروءش');
+    if(_readNoNum.length)_seg.push(eaAr(_readNoNum.length)+' حساب اتقرأ من غير رقم');
+    if(_blk.length){const _by={};_blk.forEach(x=>{const k=_eaState(x);_by[k]=(_by[k]||0)+1;});
+      _seg.push(Object.keys(_by).map(k=>eaAr(_by[k])+' '+String((EA_MST[k]||['','تعذرت القراءة'])[1])).join('، '));}
+    h+=`<div class="mut" style="text-align:center;margin:12px 0;line-height:1.9">${_seg.join(' · ')} · «مقروءش» حالة مش خطأ: الرقم مش موجود في آخر قراءة، وده مش صفر.</div>`;
   }
   return h;}
 const EANAV=`<div class="gridm" style="grid-template-columns:1fr 1fr 1fr;margin:10px 0">${[['pb','film','c-pri','المنشورات'],['dp','list','c-pri','الأقسام'],['an','chart','c-ok','التحليلات']].map(x=>`<div class="tile" onclick="go('${x[0]}')"><span class="ic ${x[2]}">${ic(x[1])}</span><b>${x[3]}</b></div>`).join('')}</div>`;
@@ -7717,10 +7733,23 @@ function vltAcRow(r){
   return '';
 }
 function vltAcLine(){
-  var I=vltAcIndex(),e=I.entries||[],pw=0;
-  e.forEach(function(x){if(x&&x.has_password)pw++;});
+  var I=vltAcIndex(),e=I.entries||[],pw=0,miss=[];
+  e.forEach(function(x){if(!x)return;if(x.has_password)pw++;else if(x.name)miss.push(String(x.name));});
   if(!e.length)return '';
-  return '<div class="mut" style="margin-top:6px;font-size:11.5px;line-height:1.8">ملف الخزنة: '+ppN(e.length)+' حساب · '+ppN(pw)+' عليهم باسورد محفوظ · '+ppN(e.length-pw)+' بلا باسورد. الباسوردات نفسها مش في الشاشة دي.</div>';
+  /* 16 Dec (his point): «بلا باسورد» read as a shortfall. The file itself says which rows those are,
+     so the screen says why each group has no stored password instead of leaving the number bare. */
+  var isCh=function(n){return /^قناة يوتيوب/.test(n);},isBl=function(n){return /^مدونة/.test(n);};
+  var isTr=function(n){return /^(IBAN|SWIFT)/.test(n);},isEm=function(n){return /كود إيميل|email code|email link/i.test(n);};
+  var ch=miss.filter(isCh).length,bl=miss.filter(isBl).length,tr=miss.filter(isTr).length,em=miss.filter(isEm).length;
+  var real=miss.filter(function(n){return !isCh(n)&&!isBl(n)&&!isTr(n)&&!isEm(n);});
+  var seg=[];
+  if(ch)seg.push(ppN(ch)+' قناة يوتيوب بتدخل بحساب جوجل الأم');
+  if(bl)seg.push(ppN(bl)+' مدونة بتنشر من نفس حساب جوجل');
+  if(tr)seg.push(ppN(tr)+' بيانات تحويل (IBAN/SWIFT) مش حسابات');
+  if(em)seg.push(ppN(em)+' دخول بكود على الإيميل، مش باسورد');
+  if(real.length)seg.push(ppN(real.length)+' حسابات محتاجة باسورد محفوظ: '+real.map(function(n){return esc(n.replace(/\s*login\s*$/i,'').replace(/\s*\([^)]*\)\s*$/,''));}).join(' · '));
+  return '<div class="mut" style="margin-top:6px;font-size:11.5px;line-height:1.8">ملف الخزنة: '+ppN(e.length)+' حساب · '+ppN(pw)+' عليهم باسورد محفوظ · '+ppN(e.length-pw)+' بلا باسورد. الباسوردات نفسها مش في الشاشة دي.</div>'
+    +(seg.length?'<div class="mut" style="margin-top:4px;font-size:11.5px;line-height:1.8">منهم: '+seg.join(' · ')+'</div>':'');
 }
 function accAllHtml(rows,q){
   const f=rows.filter(r=>accMatches(r,q));
@@ -8583,7 +8612,7 @@ const SYS_ROWS=[
  {n:13,t:'الكتب',need:['st'],b:D=>{const a=D.st||{},s7=(a.stages||[]).filter(x=>x.id===7)[0]||{},f=s7.fields||{};
    return {state:'ok',num:sysN(f.published_books)+' كتاب منشور · صفحة Lulu شغالة',
      evt:'حالة النشر: '+(SYS_STAGE[s7.state]||s7.state||'—'),evtAt:a.generated_at,
-     blocked:'مبيعات الكتاب مش مقروءة من أي مصدر',src:a.generated_at,srcName:'حالة مراحل المشروع (المرحلة 7)'};}},
+     blocked:'مبيعات الكتاب مش مقروءة من أي مصدر',src:a.generated_at,srcName:'stages.json (المرحلة 7)'};}},
  {n:14,t:'الفهرسة في جوجل',need:['probe'],b:D=>{const p=D.probe||{},sm=p.sitemap||[];
    if(!sm.length)return {state:'none',num:'',evt:'',evtAt:'',blocked:'مفيش مواقع مقروءة من السجل، فمفيش sitemap يتقاس.',src:'',srcName:''};
    const withSm=sm.filter(x=>Number(x.urls||0)>0).length,total=sm.reduce((a,x)=>a+(Number(x.urls)||0),0);
