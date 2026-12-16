@@ -112,7 +112,7 @@ footer a{color:var(--ink)}
 </div></section>
 
 <!-- ===== عالم واحد — فتح الباقة (نسخة واحدة في الصفحة) ===== -->
-<section class="ow-block ow-gate" dir="rtl" lang="ar">
+<section class="ow-block ow-gate" dir="rtl" lang="ar" data-required="UC9tRFSF5RYQRNxKRxhn0xTQ,UC-IX8wHjWiMW32Fi5Qklj7Q,UCUljN7NrnkK9OjHUHhxjj5Q">
   <h2 class="ow-h">ساعدنا نوصل لغيرك</h2>
   <p class="ow-p">القنوات بتوصل لعدد محدود من الناس، واشتراكك هو اللي بيخلي الفيديو الجاي يوصل لواحد لسه ما شافهوش. كل قناة بتشترك فيها بتوسّع وصول الحلقة الجاية — وبدل ما تلف على عشر صفحات، المشوار هنا ورا بعضه.</p>
   <ol class="ow-steps">
@@ -121,13 +121,15 @@ footer a{color:var(--ink)}
       <p class="ow-count"><span id="ow-count">0</span> من <span id="ow-total">10</span></p>
       <p class="ow-now" id="ow-now">التالي: <b>—</b></p>
       <div class="ow-actions">
-        <button type="button" id="ow-start">افتح القناة الأولى (1 من 10)</button>
+        <button type="button" id="ow-start">افتح القناة الأولى (1 من 3)</button>
         <button type="button" id="ow-next" hidden>التالي</button>
         <button type="button" id="ow-stop" class="ghost" hidden>وقف</button>
         <button type="button" id="ow-resume" class="ghost" hidden>استكمال من حيث وقفت</button>
       </div>
       <p class="ow-msg" id="ow-msg"></p>
       <ul class="ow-chlist" id="ow-chlist"></ul>
+      <p class="ow-more-h" id="ow-more-h" hidden>لو حبيت تدعم أكتر — الباقي موجود، مش مطلوب:</p>
+      <div class="ow-more" id="ow-more" hidden></div>
     </li>
     <li class="ow-step locked" id="ow-step2">
       <p class="ow-head"><span class="ow-n">2</span> الباقة اتفتحت</p>
@@ -173,6 +175,10 @@ footer a{color:var(--ink)}
 .ow-gifts a{display:flex;justify-content:space-between;gap:10px;background:#f2f5f4;border:1px solid #dbe4e8;border-radius:9px;padding:11px 13px;text-decoration:none;color:#0f2e2a;font-size:.95rem}
 .ow-gifts a:hover{border-color:#0f766e}
 .ow-dl{color:#0f766e;font-weight:700}
+.ow-more-h{font-size:.85rem;color:#6b7280;margin:14px 0 6px}
+.ow-more{display:flex;flex-wrap:wrap;gap:8px}
+.ow-more a{font-size:.85rem;color:#4b5563;text-decoration:none;border:1px solid #e2e8ea;border-radius:8px;padding:6px 10px;background:#fbfbfa}
+.ow-more a:hover{color:#0f766e;border-color:#0f766e}
 .ow-honest{font-size:.86rem;color:#5b6472;background:#fbfaf4;border:1px dashed #d8d2bd;border-radius:9px;padding:10px;margin:14px 0 0}
 </style>
 <script>
@@ -184,7 +190,14 @@ footer a{color:var(--ink)}
   function loadRun(){ try{return JSON.parse(localStorage.getItem(RUN_KEY)||'{}')||{};}catch(e){return {};} }
   function saveRun(o){ try{localStorage.setItem(RUN_KEY, JSON.stringify(o));}catch(e){} }
   var st=loadRun(); if(!st.done) st.done=[];
-  function nextIdx(){ for(var i=0;i<CH.length;i++){ if(st.done.indexOf(i)===-1) return i; } return -1; }
+  // الثلاثة المطلوبة لكل موقع بتيجي من data-required على القسم — قناة جديدة بتدخل البركة لوحدها
+  var _sec=document.querySelector('.ow-gate');
+  var _req=((_sec&&_sec.getAttribute('data-required'))||'').split(',').map(function(s){return s.trim();}).filter(Boolean);
+  var RUN=[];
+  for(var _i=0;_i<CH.length;_i++){ if(_req.length===0||_req.indexOf(CH[_i].id)>-1) RUN.push(CH[_i]); }
+  if(_req.length===0){ RUN=RUN.slice(0,3); }
+  var RUN_IDS=RUN.map(function(c){return c.id;});
+  function nextIdx(){ for(var i=0;i<RUN.length;i++){ if(st.done.indexOf(i)===-1) return i; } return -1; }
   function unlock(persist){
     var pk=el('ow-package'); if(pk) pk.hidden=false;
     var lk=el('ow-locked'); if(lk) lk.hidden=true;
@@ -195,7 +208,7 @@ footer a{color:var(--ink)}
   function render(){
     var list=el('ow-chlist'); if(!list) return;
     var nx=nextIdx(); list.innerHTML='';
-    CH.forEach(function(c,idx){
+    RUN.forEach(function(c,idx){
       var li=document.createElement('li');
       var done=st.done.indexOf(idx)>-1;
       if(done) li.className='done'; else if(idx===nx) li.className='now';
@@ -204,9 +217,12 @@ footer a{color:var(--ink)}
       li.appendChild(t); li.appendChild(nm); list.appendChild(li);
     });
     el('ow-count').textContent=st.done.length;
-    el('ow-total').textContent=CH.length;
-    el('ow-now').innerHTML = nx===-1 ? '<b>خلصت القنوات العشرة.</b>' : 'التالي: <b>'+CH[nx].n+'</b>';
-    var all=st.done.length===CH.length;
+    el('ow-total').textContent=RUN.length;
+    el('ow-now').innerHTML = nx===-1 ? '<b>خلصت القنوات التلاتة — الباقة فتحت.</b>' : 'التالي: <b>'+RUN[nx].n+'</b>';
+    var rest=CH.filter(function(c){return RUN_IDS.indexOf(c.id)<0;});
+    var more=el('ow-more'), mh=el('ow-more-h');
+    if(more&&mh&&rest.length){ more.innerHTML=''; rest.forEach(function(c){ var a=document.createElement('a'); a.href='https://www.youtube.com/channel/'+c.id+'?sub_confirmation=1'; a.target='_blank'; a.rel='noopener'; a.textContent=c.n; more.appendChild(a); }); more.hidden=false; mh.hidden=false; }
+    var all=st.done.length===RUN.length;
     el('ow-start').hidden = all || st.done.length>0 || stopped;
     el('ow-next').hidden  = all || st.done.length===0 || stopped;
     el('ow-stop').hidden  = all || st.done.length===0 || stopped;
@@ -215,7 +231,7 @@ footer a{color:var(--ink)}
   }
   function openChannel(idx){
     if(idx<0) return;
-    var url='https://www.youtube.com/channel/'+CH[idx].id+'?sub_confirmation=1';
+    var url='https://www.youtube.com/channel/'+RUN[idx].id+'?sub_confirmation=1';
     var w=null; try{ w=window.open(url,'ow-sub'); }catch(e){ w=null; }
     if(!w){
       el('ow-msg').textContent='المتصفح قفل النافذة الجديدة، فبنفتح القناة في نفس التاب. ارجع للصفحة بعد ما تشترك وهنكمّل.';
@@ -244,6 +260,7 @@ footer a{color:var(--ink)}
 })();
 </script>
 <!-- ===== نهاية فتح الباقة ===== -->
+
 
 
 <footer><div class="wrap">بإرسال إيميلك بنحفظه في قايمة عندنا لإرسال الجديد، وتقدر تطلب الحذف في أي وقت. <a href="/privacy.html">سياسة الخصوصية</a></footer>
