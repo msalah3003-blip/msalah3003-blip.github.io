@@ -97,9 +97,11 @@
     <label for="ow-em">الإيميل</label>
     <input id="ow-em" name="entry.18587556" type="email" required placeholder="name@example.com" autocomplete="email">
     <button type="submit">ابعتلي الكتاب مجانًا</button>
-    <p class="ow-dl" id="ow-dl">تم. الكتاب جاهز: <a href="/ashum/assets/qabl-awal-sahm.pdf" download>نزّل PDF</a> · <a href="/ashum/assets/qabl-awal-sahm.epub" download>نزّل EPUB</a></p>
+    <p class="ow-dl" id="ow-dl">التحميل جاهز — اضغط الرابط: <a href="/ashum/assets/qabl-awal-sahm.pdf" download>نزّل PDF</a> · <a href="/ashum/assets/qabl-awal-sahm.epub" download>نزّل EPUB</a></p>
   </form>
   <iframe name="ow-sink" style="display:none" title="sink"></iframe>
+  <noscript><style>#ow-dl,.ow-dl-note{display:block !important}</style></noscript>
+  <p class="ow-dl-note">لو الرابط مش بيفتح أو الملف مش نزل عندك، اضغط الرابط تاني أو جرّبه من متصفح تاني.</p>
   <p class="ow-foot">بإرسال إيميلك بنحفظه في قايمة عندنا لإرسال الكتب الجديدة، وتقدر تطلب الحذف في أي وقت. <a href="/privacy.html">سياسة الخصوصية</a></p>
 </section>
 <style>
@@ -118,15 +120,25 @@
 .ow-form button{background:#f6f3e9;color:#123c30;border:0;border-radius:8px;padding:12px 22px;font-weight:700;cursor:pointer}
 .ow-dl{display:none;margin-top:12px}
 .ow-dl a{color:#f6f3e9}
+.ow-dl-note{font-size:.85rem;color:#dfe7e2;margin:6px 0 0;display:none}
+.ow-dl-note.on{display:block}
 .ow-foot{font-size:.85rem;color:#5b5f56;margin-top:10px}
 .ow-foot a{color:#123c30}
 </style>
 <script>
-document.querySelector('.ow-form').addEventListener('submit',function(e){
-  var em=document.getElementById('ow-em').value.trim();
-  if(!em||em.indexOf('@')<0){e.preventDefault();return;}
-  setTimeout(function(){document.getElementById('ow-dl').style.display='block';},600);
-});
+(function(){
+  var f=document.querySelector('.ow-form'); if(!f) return;
+  f.addEventListener('submit',function(e){
+    var em=document.getElementById('ow-em').value.trim();
+    if(!em||em.indexOf('@')<1){e.preventDefault();return;}
+    var dl=document.getElementById('ow-dl');
+    if(!dl) return;
+    dl.style.display='block';
+    var b=f.querySelector('button'); if(b) b.textContent='التحميل جاهز تحت';
+    var n=document.querySelector('.ow-dl-note'); if(n) n.classList.add('on');
+    if(dl.scrollIntoView) dl.scrollIntoView({block:'nearest'});
+  });
+})();
 </script>
 <!-- ===== نهاية البلوك ===== -->
 </main>
