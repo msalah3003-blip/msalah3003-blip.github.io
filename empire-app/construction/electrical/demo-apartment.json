@@ -1,0 +1,264 @@
+{
+ "schema": "empire.elec.project/1",
+ "id": "demo-apt-150",
+ "title_ar": "مشروع تدريبي — شقة 150 م² (نموذجي، مش مشروع عميل)",
+ "note_ar": "المساحات محسوبة من مستطيلات plan.json — مش مكتوبة بإيد. التخطيط تخطيطي، مش مسقط معماري مقاس.",
+ "voltage_v": 220,
+ "phases": 1,
+ "max_supply_a": 63,
+ "spaces": [
+  {
+   "id": "LIV",
+   "name_ar": "معيشة",
+   "type": "living",
+   "rect": [
+    0,
+    0,
+    6.667,
+    4.35
+   ],
+   "area": 29.0
+  },
+  {
+   "id": "DIN",
+   "name_ar": "سفرة",
+   "type": "dining",
+   "rect": [
+    6.667,
+    0,
+    10.0,
+    4.35
+   ],
+   "area": 14.5
+  },
+  {
+   "id": "KIT",
+   "name_ar": "مطبخ",
+   "type": "kitchen",
+   "rect": [
+    10.0,
+    0,
+    12.857,
+    4.35
+   ],
+   "area": 12.43
+  },
+  {
+   "id": "WC",
+   "name_ar": "دورة مياه ضيوف",
+   "type": "wc",
+   "rect": [
+    12.857,
+    0,
+    13.69,
+    4.35
+   ],
+   "area": 3.62
+  },
+  {
+   "id": "LAU",
+   "name_ar": "غرفة غسيل",
+   "type": "laundry",
+   "rect": [
+    13.69,
+    0,
+    14.642,
+    4.35
+   ],
+   "area": 4.14
+  },
+  {
+   "id": "ENT",
+   "name_ar": "مدخل",
+   "type": "entrance",
+   "rect": [
+    14.642,
+    0,
+    15.05,
+    4.35
+   ],
+   "area": 1.77
+  },
+  {
+   "id": "MST",
+   "name_ar": "غرفة نوم رئيسية",
+   "type": "bedroom",
+   "rect": [
+    0.0,
+    4.35,
+    2.6,
+    10.0
+   ],
+   "area": 18.0
+  },
+  {
+   "id": "BED2",
+   "name_ar": "غرفة نوم 2",
+   "type": "bedroom",
+   "rect": [
+    2.6,
+    4.35,
+    5.15,
+    10.0
+   ],
+   "area": 14.0
+  },
+  {
+   "id": "BED3",
+   "name_ar": "غرفة نوم 3",
+   "type": "bedroom",
+   "rect": [
+    5.15,
+    4.35,
+    7.7,
+    10.0
+   ],
+   "area": 12.0
+  },
+  {
+   "id": "BTH1",
+   "name_ar": "حمام 1",
+   "type": "bathroom",
+   "rect": [
+    7.7,
+    4.35,
+    8.95,
+    10.0
+   ],
+   "area": 6.0
+  },
+  {
+   "id": "BTH2",
+   "name_ar": "حمام 2",
+   "type": "bathroom",
+   "rect": [
+    8.95,
+    4.35,
+    10.2,
+    10.0
+   ],
+   "area": 5.0
+  },
+  {
+   "id": "COR",
+   "name_ar": "طرقة",
+   "type": "corridor",
+   "rect": [
+    10.2,
+    4.35,
+    11.859,
+    10.0
+   ],
+   "area": 12.0
+  },
+  {
+   "id": "BAL",
+   "name_ar": "بلكونة",
+   "type": "balcony",
+   "rect": [
+    11.859,
+    4.35,
+    13.629,
+    10.0
+   ],
+   "area": 10.0
+  },
+  {
+   "id": "TER",
+   "name_ar": "تراس",
+   "type": "terrace",
+   "rect": [
+    13.629,
+    4.35,
+    15.045,
+    10.0
+   ],
+   "area": 8.0
+  }
+ ],
+ "appliances": [
+  {
+   "id": "AC-LIV",
+   "name_ar": "تكييف معيشة",
+   "space": "LIV",
+   "va": 1800,
+   "type": "motor"
+  },
+  {
+   "id": "AC-MST",
+   "name_ar": "تكييف غرفة رئيسية",
+   "space": "MST",
+   "va": 1800,
+   "type": "motor"
+  },
+  {
+   "id": "AC-BED2",
+   "name_ar": "تكييف غرفة 2",
+   "space": "BED2",
+   "va": 1200,
+   "type": "motor"
+  },
+  {
+   "id": "WH1",
+   "name_ar": "سخان كهربائي 1",
+   "space": "BTH1",
+   "va": 2000,
+   "type": "heater_cont"
+  },
+  {
+   "id": "WH2",
+   "name_ar": "سخان كهربائي 2",
+   "space": "BTH2",
+   "va": 2000,
+   "type": "heater_cont"
+  },
+  {
+   "id": "COOK",
+   "name_ar": "بوتاجاز كهربائي 4.4 ك.و",
+   "space": "KIT",
+   "va": 4400,
+   "type": "cooking"
+  },
+  {
+   "id": "WM",
+   "name_ar": "غسالة",
+   "space": "LAU",
+   "va": 2000,
+   "type": "fixed"
+  },
+  {
+   "id": "FRG",
+   "name_ar": "ثلاجة",
+   "space": "KIT",
+   "va": 300,
+   "type": "fixed"
+  },
+  {
+   "id": "MWV",
+   "name_ar": "ميكروويف",
+   "space": "KIT",
+   "va": 1200,
+   "type": "fixed"
+  }
+ ],
+ "load_management": [
+  {
+   "id": "LM-AC",
+   "rule_ar": "تعاقب بين التكييفات: أقصى اتنين شغالين في نفس الوقت",
+   "applies_to": [
+    "AC-LIV",
+    "AC-MST",
+    "AC-BED2"
+   ]
+  },
+  {
+   "id": "LM-WH",
+   "rule_ar": "قاطع تعاقب بين السخانين والغسالة: واحد شغال في نفس الوقت",
+   "applies_to": [
+    "WH1",
+    "WH2",
+    "WM"
+   ]
+  }
+ ]
+}

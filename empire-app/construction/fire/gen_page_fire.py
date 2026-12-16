@@ -12,6 +12,10 @@ rows=''.join(f"<tr><td class=n><b>{c}</b></td><td>{ti}</td><td class=n>{sub}</td
 src=''.join(f"<tr><td><b>{s['id']}</b></td><td>{s['title_ar']}</td><td class=n>{s['read_at'][:16].replace('T',' ')}</td><td class=n>{s['status']}</td></tr>" for s in D['sources'])
 kpi=[(t['detectors'],'كاشف'),(t['mcp'],'نقطة نداء'),(t['sounders'],'صفارة'),(t['zones'],'منطقة'),(t['battery_Ah'],'A·h بطارية'),(t['extinguishers'],'طفاية'),(t['travel_max'],'م أقصى مسار')]
 k=''.join(f"<div class=k><b>{v}</b><span>{l}</span></div>" for v,l in kpi)
+import glob as _glob
+_pk = sorted(_glob.glob('out/F-PACKAGE_*.pdf'))
+_pkgline = ("<div class=note style=\"margin-top:10px\"><b>الحزمة كاملة:</b> "
+            f"<a href='{_pk[0]}'>{_pk[0].split('/')[-1]}</a> — الخمس لوحات في ملف واحد.</div>") if _pk else ""
 html=f"""<!doctype html><html lang=ar dir=rtl><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1">
 <title>قسم الحريق — برنامج المنشآت</title>
 <style>
@@ -39,6 +43,7 @@ a{{color:#0f6b3a}}
 <div class=kpi>{k}</div>
 <h2>اللوحات</h2>
 <table><tr><th>اللوحة</th><th>المحتوى</th><th>الأرقام</th><th>الملف</th></tr>{rows}</table>
+{_pkgline}
 <div class=note><b>أول مرة الحريق بيبقى له مخرج كامل:</b> {t['detectors']} كاشف ({t['smoke']} دخان + {t['heat']} حرارة) · نقطة نداء واحدة على المدخل الوحيد بارتفاع 1.30 م · {t['sounders']} صفارة · منطقة واحدة · بطارية {t['battery_Ah']} أمبير·ساعة · طفايتان وأقصى مسار {t['travel_max']} م.</div>
 <div class=warn style="font-size:11px;border-right-width:7px;padding:8px 10px"><b>حالة الكود المصري 305:</b> الجزء الثالث (أنظمة الكشف والإنذار، 1999) <b>مقروء بالصفحة</b> — 3-1-5-3 و3-1-5-4 و3-1-5-9(أ) و3-1-5-12(ب) وجدول 3(ب) و3-2-2-3 و3-2-2-4 و3-2-2-5 و3-5-3-1 و3-5-3-2. الأجزاء 1 و2 و4 مفتوحة الأغلفة بس، وبنود الصوت والحرارة والبطارية في الجزء الثالث لسه <b>مش مقروءة</b>، فالأرقام دي مصدرها BS 5839-1:2025 وNFPA 10. كل رقم في الحزمة مكتوب جنبه بنده، واللي مش مقروء مكتوب «مش مقروء» على وش اللوحة.</div>
 <h2>المصادر وتواريخ القراءة</h2>

@@ -1,7 +1,7 @@
 import json, hashlib, math
 D=json.load(open('out/fire_design.json'))
-P=json.load(open('/downloads/elec/demo-apartment.json'))
-E=json.load(open('/downloads/elec/out/design.json'))
+P=json.load(open('../electrical/demo-apartment.json'))
+E=json.load(open('../electrical/out/design.json'))
 sp={s['id']:s for s in E['spaces']}
 rect={s['id']:s['rect'] for s in P['spaces']}
 fp=hashlib.sha256(open('out/fire_design.json','rb').read()).hexdigest()[:12]

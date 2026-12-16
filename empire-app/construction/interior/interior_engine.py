@@ -1,8 +1,11 @@
 import json, math, hashlib, datetime
+import os as _os
+_EPOCH = int(_os.environ.get('SOURCE_DATE_EPOCH') or 1797427500)
+_STAMP = datetime.datetime.fromtimestamp(_EPOCH, datetime.timezone.utc).astimezone().isoformat(timespec='seconds')
 
 # محرك الداخلي (I) — كل رقم بيتحسب من هندسة الشقة نفسها + بنود قانون البناء المقروءة
-P = json.load(open('/downloads/elec/demo-apartment.json'))
-E = json.load(open('/downloads/elec/out/design.json'))
+P = json.load(open('../electrical/demo-apartment.json'))
+E = json.load(open('../electrical/out/design.json'))
 sp = {s['id']: s for s in E['spaces']}
 
 # م94: الحد الأدنى للمسطح والبعد لكل استخدام (لائحة قانون البناء 119/2008)
@@ -101,8 +104,8 @@ for r in q:
 
 out = dict(schema='empire.interior.design/1', project='demo-apt-150',
            title_ar='قسم الداخلي (I) — مشروع تدريبي شقة 150.46 م²',
-           computed_at=datetime.datetime.now().astimezone().replace(microsecond=0).isoformat(),
-           spec_sha=hashlib.sha256(open('/downloads/interior/interior.json','rb').read()).hexdigest()[:12],
+           computed_at=_STAMP,
+           spec_sha=hashlib.sha256(open('interior.json','rb').read()).hexdigest()[:12],
            spaces=spaces, violations=viol, totals=tot, quantities=q, tile_h=TILE_H,
            waste=dict(tile=WASTE_TILE, paint=WASTE_PAINT, gypsum=WASTE_GYPSUM))
 json.dump(out, open('out/interior_design.json','w'), ensure_ascii=False, indent=1)

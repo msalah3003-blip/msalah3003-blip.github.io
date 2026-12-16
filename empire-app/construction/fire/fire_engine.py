@@ -1,7 +1,10 @@
 import json, math, hashlib, datetime
+import os as _os
+_EPOCH = int(_os.environ.get('SOURCE_DATE_EPOCH') or 1797427500)
+_STAMP = datetime.datetime.fromtimestamp(_EPOCH, datetime.timezone.utc).astimezone().isoformat(timespec='seconds')
 F=json.load(open('fire.json'))
-E=json.load(open('/downloads/elec/out/design.json'))
-P=json.load(open('/downloads/elec/demo-apartment.json'))
+E=json.load(open('../electrical/out/design.json'))
+P=json.load(open('../electrical/demo-apartment.json'))
 sp={s['id']:s for s in E['spaces']}
 rect={s['id']:s['rect'] for s in P['spaces']}
 R_SMOKE=7.50; R_HEAT=5.3          # EG305-3 3-1-5-9(a) / BS5839-1 21.2.1
@@ -90,7 +93,7 @@ for sid,r in rect.items():
     ext_rows.append(dict(space=sid,name=sp[sid]['name'],travel=round(worst,1),ok=worst<=22.9))
 travel_max=max(r['travel'] for r in ext_rows)
 out=dict(schema="empire.fire.design/1",project=F['project'],title_ar=F['title_ar'],
-         computed_at=datetime.datetime.now().astimezone().isoformat(timespec='seconds'),
+         computed_at=_STAMP,
          engine_sha=hashlib.sha256(open('fire_engine.py','rb').read()).hexdigest()[:12],
          spec_sha=hashlib.sha256(open('fire.json','rb').read()).hexdigest()[:12],
          totals=dict(spaces=len(rect),area=round(sum(r[2]-r[0] for r in []) or E['totals']['area'],2),

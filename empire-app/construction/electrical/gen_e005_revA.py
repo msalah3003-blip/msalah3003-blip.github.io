@@ -1,6 +1,6 @@
 import json, math, hashlib
 # E-005 Rev A — يقرأ أرقام حزمة الحريق من نفس المحرك، مش بيحسبها لوحده
-F = json.load(open('/downloads/fire/out/fire_design.json'))
+F = json.load(open('../fire/out/fire_design.json'))
 P = json.load(open('demo-apartment.json'))
 sp = {s['id']: s for s in json.load(open('out/design.json'))['spaces']}
 rects = {s['id']: s['rect'] for s in P['spaces']}
@@ -66,7 +66,7 @@ td.n{{text-align:center}} td.r{{text-align:right}}
 <div class=note><b>اللي زاد في Rev A:</b> نقطة نداء واحدة عند المدخل على ارتفاع 1.30 م (بنود 3-2-2-3 و3-2-2-5) وأقصى مسار {t['mcp_travel']} م والحد 30 م (3-2-2-4) · {t['sounders']} صفارة بأدنى مستوى {min(s['level_at_far'] for s in F['sounders'])} dB(A) (BS §15.1.1) · بطارية {t['battery_Ah']} A·h (BS §24.3.5 + Annex E) · منطقة واحدة.</div>
 <div class=warn><b>حدود اللوحة:</b> التخطيط مش مسقط مقاس ومعتمدش على معاينة موقع. بنود الصوت والحرارة والبطارية في الكود المصري <b>مش مقروءة</b> — أرقامها من BS 5839-1 بتواريخ قراءة على F-001. حزمة F هي المرجع التفصيلي، واللوحة دي بتتسق معاها ومش بديل عنها.</div>
 </div></div>
-<div class=ft>المصادر: الكود المصري 305/3 (1999) بنود 3-1-5-3 · 3-1-5-4 · 3-1-5-9(أ) · جدول 3(ب) · 3-2-2-3 · 3-2-2-4 · 3-2-2-5 · 3-5-3-2 (قُرئت 2026-12-16) · BS 5839-1:2025 §7.9(a) · §15.1.1 · §24.3.5 + Annex E · حزمة F بصمة {hashlib.sha256(open('/downloads/fire/out/fire_design.json','rb').read()).hexdigest()[:12]}</div>
+<div class=ft>المصادر: الكود المصري 305/3 (1999) بنود 3-1-5-3 · 3-1-5-4 · 3-1-5-9(أ) · جدول 3(ب) · 3-2-2-3 · 3-2-2-4 · 3-2-2-5 · 3-5-3-2 (قُرئت 2026-12-16) · BS 5839-1:2025 §7.9(a) · §15.1.1 · §24.3.5 + Annex E · حزمة F بصمة {hashlib.sha256(open('../fire/out/fire_design.json','rb').read()).hexdigest()[:12]}</div>
 </html>"""
 open('out/E-005_RevA.html', 'w').write(html)
 print('E-005 Rev A written · detectors', t['detectors'], '· smoke', t['smoke'], '· heat', t['heat'])

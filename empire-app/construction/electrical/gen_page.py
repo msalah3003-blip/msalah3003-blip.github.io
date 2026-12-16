@@ -60,7 +60,7 @@ def main():
     design_name = next((f['path'] for f in files if f['path'].endswith('design.json')), None)
     if not design_name:
         print('REFUSING: the manifest lists no design.json'); return 2
-    local = os.path.basename(design_name)
+    local = design_name
     if not os.path.exists(os.path.join(HERE, local)):
         print('REFUSING: %s is not in this directory' % local); return 2
     d = json.load(open(os.path.join(HERE, local), encoding='utf-8'))
@@ -69,7 +69,7 @@ def main():
     if schema == 'empire.elec.design/1':
         t, dm, inc = d['totals'], d['demand'], d['incoming']
         kpis = [
-            ('اللوحات', '%d لوحات' % sum(1 for f in files if f['path'].startswith('out/E-'))),
+            ('اللوحات', '%d لوحات' % len({os.path.basename(f['path']).split('_')[0].split('.')[0] for f in files if os.path.basename(f['path']).startswith('E-') and f['path'].endswith('.pdf') and 'PACKAGE' not in os.path.basename(f['path'])})),
             ('المساحة', '%s م²' % n(t['area'])),
             ('حمل الطلب', '%s VA' % n(dm['total'])),
             ('تيار الدخول', '%s A' % n(inc['ib'])),

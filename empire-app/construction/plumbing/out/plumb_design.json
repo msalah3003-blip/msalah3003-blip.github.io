@@ -1,0 +1,216 @@
+{
+ "schema": "empire.plumb.design/1",
+ "project": "demo-apt-150",
+ "computed_at": "2026-12-15T16:59:00+02:00",
+ "status": "design-stage — مش للتنفيذ",
+ "supply": {
+  "branches": [
+   {
+    "space": "BTH1",
+    "fixtures": [
+     {
+      "id": "B1-BASIN",
+      "type": "basin",
+      "lu": 1
+     },
+     {
+      "id": "B1-WC",
+      "type": "wc_cistern",
+      "lu": 1
+     },
+     {
+      "id": "B1-SH",
+      "type": "shower",
+      "lu": 2
+     }
+    ],
+    "lu": 4,
+    "pipe": "20x3.4",
+    "di": 13.2
+   },
+   {
+    "space": "BTH2",
+    "fixtures": [
+     {
+      "id": "B2-BASIN",
+      "type": "basin",
+      "lu": 1
+     },
+     {
+      "id": "B2-WC",
+      "type": "wc_cistern",
+      "lu": 1
+     },
+     {
+      "id": "B2-SH",
+      "type": "shower",
+      "lu": 2
+     }
+    ],
+    "lu": 4,
+    "pipe": "20x3.4",
+    "di": 13.2
+   },
+   {
+    "space": "WC",
+    "fixtures": [
+     {
+      "id": "WC-BASIN",
+      "type": "basin",
+      "lu": 1
+     },
+     {
+      "id": "WC-WC",
+      "type": "wc_cistern",
+      "lu": 1
+     }
+    ],
+    "lu": 2,
+    "pipe": "16x2.7",
+    "di": 10.6
+   },
+   {
+    "space": "KIT",
+    "fixtures": [
+     {
+      "id": "K-SINK",
+      "type": "sink",
+      "lu": 2
+     },
+     {
+      "id": "K-DW",
+      "type": "dishwasher",
+      "lu": 2
+     }
+    ],
+    "lu": 4,
+    "pipe": "20x3.4",
+    "di": 13.2
+   },
+   {
+    "space": "LAU",
+    "fixtures": [
+     {
+      "id": "L-WM",
+      "type": "washing_machine",
+      "lu": 2
+     },
+     {
+      "id": "L-SINK",
+      "type": "sink",
+      "lu": 2
+     }
+    ],
+    "lu": 4,
+    "pipe": "20x3.4",
+    "di": 13.2
+   },
+   {
+    "space": "TER",
+    "fixtures": [
+     {
+      "id": "T-TAP",
+      "type": "garden_tap",
+      "lu": 5
+     }
+    ],
+    "lu": 5,
+    "pipe": "20x3.4",
+    "di": 13.2
+   }
+  ],
+  "total_lu": 23,
+  "main_pipe": "32x5.4",
+  "main_di": 21.2
+ },
+ "drainage": {
+  "groups": [
+   {
+    "id": "D1",
+    "space": "BTH1",
+    "types": [
+     "basin",
+     "shower",
+     "wc"
+    ],
+    "du": 3.1,
+    "branch_dn": 100
+   },
+   {
+    "id": "D2",
+    "space": "BTH2",
+    "types": [
+     "basin",
+     "shower",
+     "wc"
+    ],
+    "du": 3.1,
+    "branch_dn": 100
+   },
+   {
+    "id": "D3",
+    "space": "WC",
+    "types": [
+     "basin",
+     "wc"
+    ],
+    "du": 2.5,
+    "branch_dn": 100
+   },
+   {
+    "id": "D4",
+    "space": "KIT",
+    "types": [
+     "sink",
+     "dishwasher"
+    ],
+    "du": 1.6,
+    "branch_dn": 50
+   },
+   {
+    "id": "D5",
+    "space": "LAU",
+    "types": [
+     "washing_machine",
+     "sink"
+    ],
+    "du": 1.6,
+    "branch_dn": 50
+   }
+  ],
+  "total_du": 11.9,
+  "stack_dn": 100,
+  "ground_dn": 100,
+  "slope_pct": 1.0,
+  "k": 0.5
+ },
+ "demand": {
+  "persons": 4,
+  "l_per_person_day": 150,
+  "daily_l": 600,
+  "storage_days": 1,
+  "tank_l": 600,
+  "heater_l": 200,
+  "status": "practice"
+ },
+ "lengths": {
+  "LIV": 11.0,
+  "DIN": 6.1,
+  "KIT": 9.2,
+  "WC": 11.0,
+  "LAU": 11.9,
+  "ENT": 12.6,
+  "MST": 8.4,
+  "BED2": 5.8,
+  "BED3": 3.2,
+  "BTH1": 1.4,
+  "BTH2": 2.6,
+  "COR": 4.1,
+  "BAL": 5.8,
+  "TER": 7.4
+ },
+ "shaft": {
+  "x": 8.3,
+  "y": 7.0
+ }
+}

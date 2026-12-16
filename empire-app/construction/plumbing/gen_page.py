@@ -60,7 +60,7 @@ def main():
     design_name = next((f['path'] for f in files if f['path'].endswith('design.json')), None)
     if not design_name:
         print('REFUSING: the manifest lists no design.json'); return 2
-    local = os.path.basename(design_name)
+    local = design_name
     if not os.path.exists(os.path.join(HERE, local)):
         print('REFUSING: %s is not in this directory' % local); return 2
     d = json.load(open(os.path.join(HERE, local), encoding='utf-8'))
@@ -90,7 +90,7 @@ def main():
     elif schema == 'empire.plumb.design/1':
         s, dr, dm = d['supply'], d['drainage'], d['demand']
         kpis = [
-            ('اللوحات', '%d لوحات' % sum(1 for f in files if f['path'].startswith('out/M-'))),
+            ('اللوحات', '%d لوحات' % len({os.path.basename(f['path']).split('_')[0].split('.')[0] for f in files if os.path.basename(f['path']).startswith('M-') and f['path'].endswith('.pdf') and 'PACKAGE' not in os.path.basename(f['path'])})),
             ('وحدات التحميل', '%s LU' % n(s['total_lu'])),
             ('الرئيسي', '%s — di %s مم' % (s['main_pipe'], n(s['main_di']))),
             ('وحدات التصريف', '%s DU' % n(dr['total_du'])),
