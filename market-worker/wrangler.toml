@@ -1,0 +1,24 @@
+# ONE WORLD marketplace backend (Cloudflare Worker).
+# This file was reconstructed on 2026-12-16 from the deployed worker's own settings,
+# not from an original source tree. See README.md for the exact API calls used.
+name = "one-world"
+main = "worker.js"
+compatibility_date = "2026-12-01"
+
+# D1 database that holds vendors, products, clicks (the commission ledger), reviews, settings.
+[[d1_databases]]
+binding = "DB"
+database_name = "oneworld"
+database_id = "b3130166-d35e-48e3-8814-28e127021368"
+
+# Static assets are served through an assets binding named ASSETS.
+# The directory that was uploaded at deploy time is NOT recorded in the deployed artifact,
+# so it is deliberately left out here: filling in a guess would break a redeploy.
+# The marketplace pages themselves live in this repo under market/ and market/en/.
+# [assets]
+# binding = "ASSETS"
+# directory = "<unknown: set from the directory used at deploy>"
+
+# Secrets (set with `wrangler secret put <NAME>`, never in this file):
+#   APP_SECRET         - signs vendor sessions and vendor postback keys
+#   OWNER_SETUP_TOKEN  - first-run token for /admin setup
