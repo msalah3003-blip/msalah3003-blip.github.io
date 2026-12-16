@@ -1,10 +1,149 @@
 <!doctype html><html dir="rtl" lang="ar"><head><meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1"><title>مكتبة الكتب</title>
+<meta name="viewport" content="width=device-width,initial-scale=1"><title>سكان مصر بالأرقام</title>
 <meta name="robots" content="index,follow,max-image-preview:large">
 <link rel="canonical" href="https://msalah3003-blip.github.io/book/">
-<meta name="description" content="مكتبة الكتب: كتب عربية بالأرقام والمصادر، تبدأ بـ«سكان مصر بالأرقام» وكل القنوات اللي بنشر فيها.">
-<style>body{margin:0;background:#f7f4ec;color:#12140f;font-family:"Noto Naskh Arabic",Georgia,serif;line-height:1.9}
-.wrap{max-width:720px;margin:0 auto;padding:32px 20px 64px}h1{font-size:1.9rem}li{margin:10px 0}a{color:#123c30}</style></head>
-<body><div class="wrap"><h1>مكتبة الكتب</h1><ul><li><a href="sukkan-misr-kamel-2023.html">سكان مصر بالأرقام: المحافظات والوحدات الإدارية</a> — 416 صفحة</li>
-<li><a href="all-channels.html">كل القنوات — اشترك في اللي يهمك</a></li></ul>
-<p style="font-size:.85rem;color:#5b5f56"><a href="privacy.html">سياسة الخصوصية</a></p></div></body></html>
+<style>
+:root{
+ --ink:#0B0C10; --paper:#FFF7E9; --accent:#FF4D2E; --blue:#2B50FF; --muted:#6B6558; --line:#0B0C1022;
+ --display:"Noto Kufi Arabic",system-ui,sans-serif; --body:"Noto Naskh Arabic",Georgia,serif;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--body);line-height:1.75;
+ -webkit-font-smoothing:antialiased}
+.wrap{max-width:1120px;margin:0 auto;padding:0 20px}
+a{color:inherit}
+/* hero */
+.hero{position:relative;overflow:hidden;background:var(--ink);color:var(--paper);padding:72px 0 64px}
+.hero-art{position:absolute;inset-inline-start:-60px;top:50%;transform:translateY(-50%);width:420px;height:420px;
+ pointer-events:none;display:none}
+@media(min-width:1000px){.hero-art{display:block}}
+.hero-art i{position:absolute;inset:0;border-radius:50%;border:1.5px solid #FFF7E933}
+.hero-art i:nth-child(1){inset:0}
+.hero-art i:nth-child(2){inset:56px;border-color:#FF4D2E66}
+.hero-art i:nth-child(3){inset:112px;border-color:#2B50FF88}
+.hero-art i:nth-child(4){inset:168px;border-color:#FFF7E955}
+.hero-art b{position:absolute;inset:200px;border-radius:50%;background:var(--accent);filter:blur(1px)}
+.hero-art:after{content:"";position:absolute;inset:120px;border-radius:50%;
+ background:conic-gradient(from 0deg,#FF4D2E00,#FF4D2E55,#2B50FF00 60%);animation:spin 22s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+@media (prefers-reduced-motion:reduce){.hero-art:after{animation:none}}
+.hero:before{content:"";position:absolute;inset:-40% -10% auto auto;width:70vw;height:70vw;border-radius:50%;
+ background:radial-gradient(circle at 30% 30%, #FF4D2E55, #2B50FF33 45%, transparent 70%);filter:blur(30px);
+ animation:float 18s ease-in-out infinite alternate}
+@keyframes float{from{transform:translate3d(0,0,0) scale(1)}to{transform:translate3d(-6%,4%,0) scale(1.12)}}
+@media (prefers-reduced-motion:reduce){.hero:before{animation:none}}
+.eyebrow{font-family:var(--display);font-size:.78rem;letter-spacing:0;text-transform:none;
+ color:#FF4D2E;margin:0 0 18px;font-weight:700}
+h1.display{font-family:var(--display);font-weight:800;font-size:clamp(2.1rem,6.2vw,4.4rem);line-height:1.12;
+ margin:0 0 20px;max-width:22ch}
+.hl-short{display:inline}
+.hl-full{display:none}
+@media(min-width:760px){.hl-short{display:none}.hl-full{display:inline}}
+@media(max-width:759px){h1.display{font-size:clamp(1.85rem,8.4vw,2.4rem)}}
+.lede{font-size:clamp(1.02rem,2.1vw,1.28rem);max-width:56ch;color:#FFF7E9cc;margin:0 0 28px}
+.cta{display:inline-flex;align-items:center;gap:12px;background:var(--accent);color:#fff;text-decoration:none;
+ font-family:var(--display);font-weight:700;font-size:1.05rem;padding:16px 28px;border-radius:999px;
+ transition:transform .18s ease,box-shadow .18s ease;box-shadow:0 10px 30px #FF4D2E44}
+.cta:hover{transform:translateY(-2px);box-shadow:0 16px 40px #FF4D2E66}
+.meta{display:flex;gap:22px;flex-wrap:wrap;margin-top:26px;font-size:.98rem;color:#FFF7E9;font-family:var(--display);font-weight:600}
+/* sections */
+section{padding:64px 0}
+h2.sec{font-family:var(--display);font-weight:800;font-size:clamp(1.4rem,3.4vw,2.2rem);margin:0 0 22px;line-height:1.25}
+.inside{display:grid;gap:14px;grid-template-columns:1fr}
+@media(min-width:760px){.inside{grid-template-columns:repeat(3,1fr)}}
+.inside div{border-top:3px solid var(--ink);padding-top:14px}
+.inside b{font-family:var(--display);display:block;margin-bottom:6px;font-size:1.06rem;color:var(--ink)}
+.inside p{margin:0;color:#3A362E;font-size:.98rem}
+/* channels */
+.ch-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+@media(min-width:700px){.ch-grid{grid-template-columns:repeat(3,1fr)}}
+@media(min-width:1000px){.ch-grid{grid-template-columns:repeat(5,1fr)}}
+.ch{display:flex;flex-direction:column;justify-content:space-between;gap:10px;background:#fff;border:1px solid var(--line);
+ border-radius:14px;padding:14px;min-height:104px;text-decoration:none;transition:transform .16s ease,box-shadow .16s ease}
+.ch:hover{transform:translateY(-3px);box-shadow:0 12px 24px #0B0C1014}
+.ch span{font-family:var(--display);font-weight:600;font-size:.95rem;line-height:1.35}
+.ch b{background:var(--ink);color:var(--paper);border-radius:999px;padding:8px;text-align:center;font-size:.88rem}
+/* form */
+.gift{background:var(--blue);color:#fff;border-radius:22px;padding:34px;margin-top:8px}
+.gift h3{font-family:var(--display);font-size:clamp(1.2rem,3vw,1.7rem);margin:0 0 8px}
+.gift p{margin:0 0 18px;color:#ffffffdd}
+.gift form{display:grid;gap:12px;grid-template-columns:1fr}
+@media(min-width:640px){.gift form{grid-template-columns:1fr auto}}
+.gift input[type=email]{padding:16px 18px;border-radius:12px;border:0;font-size:1rem;font-family:var(--display)}
+.gift button{background:var(--accent);color:#fff;border:0;border-radius:12px;padding:16px 26px;font-family:var(--display);
+ font-weight:700;font-size:1rem;cursor:pointer;transition:transform .16s ease}
+.gift button:hover{transform:translateY(-2px)}
+.honest{font-size:.92rem;color:#ffffff;opacity:.95;margin:16px 0 0;border-top:1px solid #ffffff44;padding-top:12px}
+.ok{display:none;margin-top:16px;font-family:var(--display)}
+.ok a{color:#fff}
+footer{padding:40px 0 60px;color:var(--muted);font-size:.86rem}
+footer a{color:var(--ink)}
+.reveal{transition:transform .25s ease}
+.inside div:hover{transform:translateY(-3px)}
+</style></head><body>
+<header class="hero"><div class="hero-art" aria-hidden="true"><i></i><i></i><i></i><i></i><b></b></div><div class="wrap">
+  <p class="eyebrow">عالم واحد · بيانات مصرية</p>
+  <h1 class="display"><span class="hl-full">سكان مصر بالأرقام — ٤١٦ صفحة، ٢٧ محافظة، و٣٢٣ مركز وقسم</span><span class="hl-short">سكان مصر: ٢٧ محافظة، ٤١٦ صفحة</span></h1>
+  <p class="lede">كل وحدة إدارية بصفحتها: سكانها في ١٩٩٦ و٢٠٠٦ و٢٠١٧ وتقدير ٢٠٢٣، ونموها، ونصيبها من المحافظة ومن مصر، وترتيبها على مستوى الجمهورية.</p>
+  <a class="cta" href="#gift">خد الهدية مجانًا <span aria-hidden="true">↓</span></a>
+  <div class="meta"><span>٤١٦ صفحة</span><span>٣٢٣ وحدة إدارية</span><span>١١ مؤشر: سكان ٤ سنوات ونمو ونصيب وترتيب</span></div>
+</div></header>
+
+<section><div class="wrap">
+  <h2 class="sec">إيه اللي جوّه</h2>
+  <div class="inside"><div class="reveal"><b>صفحة لكل وحدة إدارية</b><p>جدول من ١١ مؤشر محسوب من نفس المصدر، ومن غير أي رقم من غير سنة.</p></div>
+<div class="reveal"><b>تحليل لكل محافظة</b><p>ترتيبها ونموها وأكبر وأصغر وحدة فيها، في صفحة واحدة قابلة للقراءة.</p></div>
+<div class="reveal"><b>قائمة فحص</b><p>ست قواعد تمنع أشهر أخطاء استخدام الأرقام السكانية في أي تقرير.</p></div></div>
+</div></section>
+
+<section style="padding-top:0"><div class="wrap">
+  <h2 class="sec">اشترك في القنوات</h2>
+  <div class="ch-grid"><a class="ch" href="https://www.youtube.com/channel/UC2NlKF0lTfjAIiQt0AsDnPQ?sub_confirmation=1" target="_blank" rel="noopener"><span>عالم القلوب الصغيرة</span><b>اشترك</b></a>
+<a class="ch" href="https://www.youtube.com/channel/UCGavIILx-JwoBVChQlQ4MtA?sub_confirmation=1" target="_blank" rel="noopener"><span>علوم بسيطة</span><b>اشترك</b></a>
+<a class="ch" href="https://www.youtube.com/channel/UCXpSGa-aMtJcBcqUthHWm2w?sub_confirmation=1" target="_blank" rel="noopener"><span>حكايات النجوم</span><b>اشترك</b></a>
+<a class="ch" href="https://www.youtube.com/channel/UCU4RDytMW1I-sW8hX7B9zNg?sub_confirmation=1" target="_blank" rel="noopener"><span>عالم الحيوان بالعربي</span><b>اشترك</b></a>
+<a class="ch" href="https://www.youtube.com/channel/UCUljN7NrnkK9OjHUHhxjj5Q?sub_confirmation=1" target="_blank" rel="noopener"><span>هندسة وعمارة</span><b>اشترك</b></a>
+<a class="ch" href="https://www.youtube.com/channel/UC-IX8wHjWiMW32Fi5Qklj7Q?sub_confirmation=1" target="_blank" rel="noopener"><span>شروحات ببساطة</span><b>اشترك</b></a>
+<a class="ch" href="https://www.youtube.com/channel/UCcz4HpFQbDJs8GY3yHzL-xw?sub_confirmation=1" target="_blank" rel="noopener"><span>تاريخ وحضارات</span><b>اشترك</b></a>
+<a class="ch" href="https://www.youtube.com/channel/UCR31my52W1u6EO8yaQu4o6g?sub_confirmation=1" target="_blank" rel="noopener"><span>إنجليزي بالعربي</span><b>اشترك</b></a>
+<a class="ch" href="https://www.youtube.com/channel/UCu8KZUiwuY6AJrmKolysF7w?sub_confirmation=1" target="_blank" rel="noopener"><span>غموض وألغاز</span><b>اشترك</b></a>
+<a class="ch" href="https://www.youtube.com/channel/UC9tRFSF5RYQRNxKRxhn0xTQ?sub_confirmation=1" target="_blank" rel="noopener"><span>مستقبل العالم</span><b>اشترك</b></a></div>
+</div></section>
+
+<section id="gift" style="padding-top:0"><div class="wrap">
+  <div class="gift">
+    <h3>الهدية: الكتاب كامل — ٤١٦ صفحة</h3>
+    <p>سيب إيميلك وبنبعتلك الكتاب كامل، مش مقتطف.</p>
+    <form action="https://docs.google.com/forms/u/0/d/e/1FAIpQLScuRlRgd3J7nok-FKSZJAsQBssUAsf9k_1xCxFAI0icyPMvrQ/formResponse" method="post" target="sink">
+      <label for="em" style="position:absolute;right:-9999px">الإيميل</label>
+      <input id="em" name="entry.18587556" type="email" required placeholder="name@example.com" autocomplete="email">
+      <button type="submit">ابعتلي الهدية</button>
+    </form>
+    <p class="ok" id="ok">التحميل جاهز — اضغط الرابط: <a href="/book/sukkan-misr-kamel-2023.html" download>افتح الكتاب</a></p>
+    <p class="ok" id="okhelp">لو الرابط مش بيفتح أو الملف مش نزل عندك، اضغط الرابط تاني أو جرّبه من متصفح تاني.</p>
+    <noscript><style>#ok,#okhelp{display:block !important}</style></noscript>
+    <p class="honest">بالأمانة: يوتيوب مش بيقولنا مين اشترك، فإحنا مش بنتحقق من الاشتراك. الفتح بيعتمد على الإيميل، والاشتراك خطوة بنطلبها منك مش شرط بنفحصه.</p>
+  </div>
+</div></section>
+
+<footer><div class="wrap">بإرسال إيميلك بنحفظه في قايمة عندنا لإرسال الجديد، وتقدر تطلب الحذف في أي وقت. <a href="/book/all-channels.html">كل القنوات</a> · <a href="/privacy.html">سياسة الخصوصية</a></footer>
+</div>
+<iframe name="sink" style="display:none" title="sink"></iframe>
+<script>
+(function(){
+  function init(){
+    var f=document.querySelector('.gift form'); if(!f) return;
+    f.addEventListener('submit',function(e){
+      var em=document.getElementById('em').value.trim();
+      if(!em||em.indexOf('@')<1){e.preventDefault();return;}
+      var ok=document.getElementById('ok'), help=document.getElementById('okhelp');
+      if(ok){ok.style.display='block';}
+      if(help){help.style.display='block';}
+      var b=f.querySelector('button'); if(b){b.textContent='التحميل جاهز تحت';}
+      if(ok&&ok.scrollIntoView){ok.scrollIntoView({block:'nearest'});}
+    });
+  }
+  if(document.readyState==='loading'){document.addEventListener('DOMContentLoaded',init);}else{init();}
+})();
+</script></body></html>
