@@ -1,0 +1,187 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>برنامج المنشآت — عمارة ومدني وميكانيكا وكهرباء · عالم واحد</title>
+<meta name="description" content="برنامج منشآت بيطلع لوحات وحسابات من ملف مشروع واحد: عمارة ومدني وإنشائي وكهرباء وصحي، مع مكتبة 25 نظام تقييم. كل رقم على أي لوحة مولّد من ملف بيانات ومصدره بتاريخ قراءة.">
+<style>
+:root{--bg:#f6f7f4;--card:#fff;--ink:#151a17;--muted:#5d6660;--line:#dde2db;--accent:#1f4d3a;--ok:#0f6b3a;--okbg:#e3f3e8;--warn:#8a5a00;--warnbg:#fdf0d5}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.75 "Segoe UI","Noto Naskh Arabic",system-ui,-apple-system,sans-serif}
+a{color:var(--accent)}
+.wrap{max-width:1080px;margin:0 auto;padding:0 18px}
+header.top{background:#fff;border-bottom:1px solid var(--line);padding:26px 0 20px}
+h1{margin:0 0 6px;font-size:30px;line-height:1.3}
+.sub{color:var(--muted);font-size:15.5px;margin:0;max-width:70ch}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.chip{background:var(--bg);border:1px solid var(--line);border-radius:999px;padding:6px 13px;font-size:13.5px}
+.chip b{color:var(--accent)}
+nav.sec{position:sticky;top:0;z-index:5;background:rgba(246,247,244,.97);border-bottom:1px solid var(--line);padding:10px 0}
+nav.sec .wrap{display:flex;flex-wrap:wrap;gap:8px}
+nav.sec a{font-size:14px;text-decoration:none;border:1px solid var(--line);background:#fff;border-radius:999px;padding:6px 13px;color:var(--ink)}
+main{padding:24px 0 60px}
+section{margin:0 0 40px}
+h2{font-size:22px;margin:0 0 4px}
+h3{font-size:17px;margin:0 0 6px}
+.hint{color:var(--muted);font-size:14px;margin:0 0 14px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px}
+.grid{display:grid;gap:14px}
+.g4{grid-template-columns:repeat(auto-fit,minmax(180px,1fr))}
+.g2{grid-template-columns:repeat(auto-fit,minmax(420px,1fr))}
+.kpi{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+.kpi b{display:block;font-size:24px;line-height:1.2;color:var(--accent)}
+.kpi span{font-size:13px;color:var(--muted)}
+table{width:100%;border-collapse:collapse;background:#fff;border:1px solid var(--line);border-radius:12px;overflow:hidden;margin-top:10px}
+th,td{padding:9px 11px;border-bottom:1px solid var(--line);text-align:right;font-size:14.5px;vertical-align:top}
+th{background:var(--bg);font-size:13.5px;color:var(--muted);font-weight:600}
+tr:last-child td{border-bottom:0}
+.note{background:#fff;border-right:4px solid var(--accent);border-radius:10px;padding:12px 15px;font-size:14.5px;margin-top:12px}
+.warn{background:var(--warnbg);border-radius:10px;padding:12px 15px;font-size:14px;color:#5f4200;margin-top:12px}
+.badge{display:inline-block;font-size:13px;padding:3px 10px;border-radius:999px;font-weight:600;background:var(--okbg);color:var(--ok)}
+.badge.w{background:var(--warnbg);color:var(--warn)}
+.shots{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));margin-top:12px}
+figure{margin:0}
+figure img{width:100%;height:auto;border:1px solid var(--line);border-radius:10px;background:#fff;display:block}
+figcaption{font-size:12.5px;color:var(--muted);margin-top:5px}
+.btn{display:inline-block;margin-top:12px;background:var(--accent);color:#fff;text-decoration:none;border-radius:10px;padding:9px 16px;font-size:14.5px}
+.btn.alt{background:#fff;color:var(--accent);border:1px solid var(--accent)}
+footer{border-top:1px solid var(--line);background:#fff;padding:20px 0 40px;color:var(--muted);font-size:13.5px}
+ul{margin:6px 0;padding-inline-start:18px}
+li{margin:3px 0}
+@media(max-width:560px){h1{font-size:24px}h2{font-size:19px}}
+</style>
+</head>
+<body>
+
+<header class="top"><div class="wrap">
+<h1>برنامج المنشآت</h1>
+<p class="sub">برنامج بيطلع لوحات وحسابات من ملف مشروع واحد: عمارة، مدني وإنشائي، ميكانيكا وصحي، كهرباء، اتصالات، BIM، واستدامة. كل رقم على أي لوحة مولّد من ملف بيانات، وجنب كل قيمة مصدرها بتاريخ قراءة.</p>
+<div class="chips">
+<span class="chip"><b>3</b> تخصصات منشورة</span>
+<span class="chip"><b>9</b> لوحات محسوبة</span>
+<span class="chip"><b>25</b> نظام تقييم مباني</span>
+<span class="chip"><b>20</b> لوحة في حالة دراسية</span>
+<span class="chip">الحالة: <b>design-stage</b> — مش للتنفيذ</span>
+</div>
+</div></header>
+
+<nav class="sec"><div class="wrap">
+<a href="#case">١ · مبنى سكني</a>
+<a href="#disc">٢ · تخصصات ولوحات</a>
+<a href="#lib">٣ · مكتبة الأنظمة والأسس</a>
+<a href="#app">٤ · التطبيق</a>
+</div></nav>
+
+<main><div class="wrap">
+
+<section id="case">
+<h2>١ · مبنى سكني — أرضي + ٣ أدوار + روف</h2>
+<p class="hint">مجموعة تصميم كاملة: معماري وإنشائي وكميات وتقرير. كل رقم فيها خارج من مدخل معلن أو معادلة مكتوبة.</p>
+<div class="grid g4">
+<div class="kpi"><b>200 م²</b><span>مسطح الدور · شبكة محاور 10.00 × 20.00 م</span></div>
+<div class="kpi"><b>268.66 م³</b><span>خرسانة</span></div>
+<div class="kpi"><b>18,220 كجم</b><span>حديد تسليح · 68 كجم/م³</span></div>
+<div class="kpi"><b>15 أساس</b><span>منفصل في 8 مقاسات</span></div>
+<div class="kpi"><b>20 لوحة</b><span>غلاف وموقع و3 مساقط وواجهات وقطاع و5 إنشائية وكميات و7 صفحات تقرير</span></div>
+<div class="kpi"><b>7 / 7</b><span>فحوصات ناجحة</span></div>
+</div>
+
+<div class="card" style="margin-top:14px">
+<h3>الأرقام والمناسيب</h3>
+<table>
+<tr><th>البند</th><th>القيمة</th></tr>
+<tr><td>المناسيب</td><td>0.00 / 3.20 / 6.40 / 9.60 / 12.80 · ارتفاع الدور 3.20 م (الصافي 2.60 م تحت الكمرات)</td></tr>
+<tr><td>البلاطة والكمرات والأعمدة</td><td>بلاطة 0.12 م · كمرات رئيسية 0.25 × 0.60 وثانوية 0.25 × 0.40 · أعمدة 0.40 × 0.40</td></tr>
+<tr><td>الأساسات</td><td>15 أساس منفصل في 8 مقاسات، من 1.40 × 1.40 إلى 3.00 × 3.00 م بسماكة 0.50 م · التأسيس على منسوب −1.80 م</td></tr>
+<tr><td>نظام الإنشاء</td><td>إطار خرساني في الاتجاهين · بلاطة باتجاه واحد</td></tr>
+</table>
+<div class="warn"><b>افتراضات معلنة:</b> التربة والرياح قيمتهما افتراض معلن على لوحة R-01 صفحة 14 — <b>مش مقاستين</b>. التقرير بيقول كده على الصفحة نفسها.</div>
+<a class="btn" href="https://msalah3003-blip.github.io/portfolio/case-residential/">افتح الحالة الدراسية كاملة</a>
+</div>
+
+<div class="shots">
+<figure><img src="https://msalah3003-blip.github.io/portfolio/case-residential/sheets/A-02.png" alt="لوحة معمارية A-02 من الحالة الدراسية" loading="lazy"><figcaption>لوحة معمارية A-02 — من مجموعة المبنى السكني</figcaption></figure>
+<figure><img src="https://msalah3003-blip.github.io/portfolio/case-residential/sheets/A-06.png" alt="لوحة معمارية A-06 من الحالة الدراسية" loading="lazy"><figcaption>لوحة معمارية A-06 — نفس المجموعة</figcaption></figure>
+<figure><img src="https://msalah3003-blip.github.io/portfolio/case-residential/sheets/S-01.png" alt="لوحة إنشائية S-01 من الحالة الدراسية" loading="lazy"><figcaption>لوحة إنشائية S-01 — نفس المجموعة</figcaption></figure>
+</div>
+</section>
+
+<section id="disc">
+<h2>٢ · تخصصات ولوحات</h2>
+<p class="hint">اللوحات دي من مشروع تدريبي: <b>شقة 150.46 م²</b> — نموذجي، مش مشروع عميل. الأرقام مولّدة من محرك محسوب، والمحركات نفسها منشورة في مجلد كل حزمة.</p>
+
+<div class="grid g2">
+<div class="card">
+<h3>كهرباء (E) — 6 لوحات</h3>
+<p style="margin:0 0 8px">توزيع نقاط الإنارة والبرايز، جدول الدارات، القواطع والكابلات بالحمل وهبوط الجهد، مسار المواسير بأطوال مقاسة من الهندسة، الأرضي، والإنذار والحريق.</p>
+<table>
+<tr><th>البند</th><th>القيمة</th></tr>
+<tr><td>الدارات والنقاط</td><td>21 دارة · 56 نقطة إنارة · 41 بريزة · 16 مفتاح</td></tr>
+<tr><td>الأحمال</td><td>حمل موصّل 25,673 VA · حمل طلب 13,370 VA</td></tr>
+<tr><td>الدخول</td><td>تيار 60.8 A · قاطع رئيسي 63 A · كابل 16 مم² · هبوط 0.93%</td></tr>
+<tr><td>الكابلات والمسار</td><td>1.5 مم²: 160.4 م · 2.5 مم²: 286.4 م · مسار 148.4 م</td></tr>
+<tr><td>الإنذار</td><td>11 كاشف دخان + 1 حرارة</td></tr>
+</table>
+<a class="btn" href="https://msalah3003-blip.github.io/empire-app/construction/electrical/">صفحة الحزمة</a>
+<a class="btn alt" href="https://msalah3003-blip.github.io/empire-app/construction/electrical/E-PACKAGE_ELECTRICAL_2026-12-15.pdf">ملف PDF</a>
+</div>
+
+<div class="card">
+<h3>صحي / ميكانيكا (M) — 3 لوحات</h3>
+<p style="margin:0 0 8px">وحدات التحميل للتغذية ومقاساتها، وحدات التصريف للصرف والميول، والطلب اليومي والتخزين والسخان.</p>
+<table>
+<tr><th>البند</th><th>القيمة</th></tr>
+<tr><td>التغذية</td><td>23 وحدة تحميل · الرئيسي 32×5.4 (di 21.2 مم)</td></tr>
+<tr><td>الصرف</td><td>11.9 وحدة تصريف · stack DN 100 · أرضي DN 100 بميل 1%</td></tr>
+<tr><td>الطلب والتخزين</td><td>600 لتر/يوم · خزان 600 لتر · سخان 200 لتر</td></tr>
+</table>
+<a class="btn" href="https://msalah3003-blip.github.io/empire-app/construction/plumbing/">صفحة الحزمة</a>
+<a class="btn alt" href="https://msalah3003-blip.github.io/empire-app/construction/plumbing/M-PACKAGE_PLUMBING_2026-12-15.pdf">ملف PDF</a>
+</div>
+</div>
+
+<div class="shots">
+<figure><img src="e101.png" alt="لوحة E-101 جدول الدارات وحساب الأحمال" loading="lazy"><figcaption>E-101 — جدول الدارات وحساب الأحمال والقواطع والكابلات</figcaption></figure>
+<figure><img src="e001.png" alt="لوحة E-001 توزيع نقاط الإنارة" loading="lazy"><figcaption>E-001 — توزيع نقاط الإنارة على التخطيط</figcaption></figure>
+<figure><img src="m102.png" alt="لوحة M-102 الصرف" loading="lazy"><figcaption>M-102 — الصرف: وحدات التصريف والمقاسات والميل</figcaption></figure>
+</div>
+
+<div class="note"><b>اللي مكتوب على اللوحات ومش محسوب:</b> قطر المواسير ونسبة التعبئة · صفارات الإنذار ونقاط الكسر اليدوية · مقاومة القطب الأرضي وتيار العطل · قيم الإضاءة السكنية · استهلاك الفرد وسعة الخزان. كل واحدة معلَّمة على اللوحة اللي فيها، ومفيش رقم بديلها.</div>
+</section>
+
+<section id="lib">
+<h2>٣ · مكتبة الأنظمة والأسس</h2>
+<p class="hint">مرجع التقييم اللي الشغل بيقف عليه، ووثيقة الأسس والاستدامة.</p>
+<div class="grid g2">
+<div class="card"><h3>أنظمة التقييم والشهادات — 25 نظامًا</h3>
+<p style="margin:0 0 8px">مكتبة أنظمة تقييم المباني وأنظمة تقييم التلوث البيئي: الاسم والجهة والدولة وعدد الفئات ومستويات التقييم وحالة المحتوى في الملف. كل بند مكتوب حالته: فئات وأوزان مقروءة · ملخص أو جزء · لم يُتحقق.</p>
+<a class="btn" href="https://msalah3003-blip.github.io/empire-app/construction/systems/">افتح المكتبة</a></div>
+<div class="card"><h3>الأسس — وثيقة التأسيس ونظام الاستدامة</h3>
+<p style="margin:0 0 8px">الأقسام والقيم الرقمية وموردو EPD والبنود المحتاجة قرار، منقولة كما وردت في وثيقة التأسيس — والصفحة بتقرا ملف بيانات واحد.</p>
+<a class="btn" href="https://msalah3003-blip.github.io/empire-app/construction/foundations/">افتح وثيقة الأسس</a></div>
+</div>
+</section>
+
+<section id="app">
+<h2>٤ · التطبيق</h2>
+<p class="hint">وحدة «المنشآت» جوه التطبيق بتقرا نفس ملفات البيانات اللي بتقراها الصفحات دي: أنظمة التقييم، وثيقة الأسس، وملفات المشروع. التطبيق أندرويد — اللينك تحت بينزّل نسخة تجريبية.</p>
+<div class="card">
+<figure id="appshot">
+<img src="app-shot.png" alt="لقطة من واجهة تطبيق المنشآت" loading="lazy" onerror="document.getElementById('appshot').innerHTML='<p style=&quot;margin:0;color:#5d6660&quot;>وحدة المنشآت جوه التطبيق بتقرا نفس ملفات البيانات اللي على الصفحات دي.</p>'">
+<figcaption>لقطة من واجهة التطبيق — وحدة المنشآت</figcaption>
+</figure>
+<a class="btn" href="https://github.com/msalah3003-blip/msalah3003-blip.github.io/releases/latest">نزّل التطبيق (أندرويد · نسخة تجريبية)</a>
+</div>
+</section>
+
+</div></main>
+
+<footer><div class="wrap">
+<p style="margin:0 0 8px"><b>الحالة:</b> تصميم مبدئي — مش للتنفيذ. اللوحات محسوبة، ومكتوب على كل واحدة اللي مش محسوب فيها.</p>
+<p style="margin:0 0 8px"><b>المصادر بتواريخ قراءة:</b> معاملات الطلب المصري · EN 12464-1 (الإضاءة) · IEC 60364-5-52 جدول B.52.2 (حمل الكابلات) · IEC 60364-5-54 جدول 54.2 (موصل الحماية) · EN 54-14 / NFPA 72 (مسافات الكواشف) · EN 806-3 (وحدات التحميل) · EN 12056-2 (وحدات التصريف) — كلها 15 ديسمبر 2026، ومكتوب على كل لوحة تاريخها.</p>
+<p style="margin:0">محمد صلاح إبراهيم عطيه — الإسكندرية · <a href="https://msalah3003-blip.github.io/portfolio/">ملف الأعمال</a></p>
+</div></footer>
+
+</body>
+</html>
