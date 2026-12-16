@@ -34,6 +34,8 @@ def tok(s):
     if not isinstance(s, str): return s
     return (s.replace("{date_ar}", dmy_ar(UPDATED)).replace("{n}", str(len(products)))
              .replace("{links}", str(len([p for p in products if p.get("affiliate") and p["affiliate"].get("url")])))
+             .replace("{buy_pages}", str(len([p for p in products if p.get("affiliate") and p["affiliate"].get("product_link")])))
+             .replace("{search_links}", str(len([p for p in products if p.get("affiliate") and p["affiliate"].get("url") and not p["affiliate"].get("product_link")])))
              .replace("{date}", dmy(UPDATED)))
 S = {k: (tok(v) if isinstance(v, str) else ([tok(x) for x in v] if isinstance(v, list) else v)) for k, v in S.items()}
 PARENT = os.environ.get("OUTROOT") or (os.path.dirname(ROOT) if os.path.basename(ROOT) == "_src" else ROOT)

@@ -1,4 +1,10 @@
 (function(){
+  // ارتفاع الهيدر الثابت بيتقاس لايف، عشان بلوك التصفية ميستخبّاش تحته (خصوصًا على الموبايل لما الناف بار بينزل سطرين)
+  var top=document.querySelector(".top");
+  function syncHdr(){if(top)document.documentElement.style.setProperty("--hdr",top.offsetHeight+"px")}
+  syncHdr();window.addEventListener("resize",syncHdr);window.addEventListener("load",syncHdr);window.addEventListener("orientationchange",syncHdr);
+  if(top&&window.ResizeObserver)new ResizeObserver(syncHdr).observe(top);
+  if(document.fonts&&document.fonts.ready)document.fonts.ready.then(syncHdr);
   var q=document.getElementById("q"),mk=document.getElementById("mk"),cnt=document.getElementById("count"),none=document.getElementById("none");
   var cards=[].slice.call(document.querySelectorAll(".card")),secs=[].slice.call(document.querySelectorAll("[data-sec]")),btns=[].slice.call(document.querySelectorAll(".fbtn"));
   var cat="";
