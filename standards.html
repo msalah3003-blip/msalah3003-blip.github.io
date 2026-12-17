@@ -63,7 +63,7 @@ footer{color:var(--muted);font-size:12px;padding:24px 0 40px}
     <div id="detail"></div>
   </div>
   <div id="view-spec" class="hide"><div id="spec"></div></div>
-  <footer>كل رقم هنا جاي من <code>check.py</code> على <code>standards.json</code>. مفيش رقم محسوب بالإيد. البوابة بتستبعد من الـsitemap بس، ومفيش noindex من غير قرار.</footer>
+  <footer>كل رقم هنا جاي من <code>check.py</code> على <code>standards.json</code>. مفيش رقم محسوب بالإيد. تفاصيل البنود وسجل التغييرات تُقرأ من JSON مباشرة. لا توجد نسخة PDF متاحة حاليًا. البوابة بتستبعد من الـsitemap بس، ومفيش noindex من غير قرار.</footer>
 </div>
 <script>
 const S=async u=>{const r=await fetch(u,{cache:'no-store'});if(!r.ok)throw new Error(u+' '+r.status);return r.json()};
@@ -195,3 +195,4 @@ el('#q').oninput=renderRows;
   if(RES.sites.length){show(0);}
 })();
 </script></body></html>
+

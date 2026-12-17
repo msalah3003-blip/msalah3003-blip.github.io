@@ -1,1709 +1,1740 @@
 {
- "schema_version": "1.0",
- "name": "منظومة معايير عالم واحد",
- "updated_at": "2026-12-16",
- "source_of_truth": "standards.json",
- "thresholds": {
-  "min_words_page": 1200,
-  "min_words_value": 400,
-  "min_words_thin": 300,
-  "min_sources": 5,
-  "min_nonwiki_sources": 3,
-  "min_internal_links_page": 5,
-  "require_home_link": true,
-  "min_internal_links_article": 3,
-  "calc_operators_any": [
-   "+",
-   "−",
-   "-",
-   "×",
-   "÷"
-  ],
-  "calc_operators_legacy": [
-   "×",
-   "÷"
-  ],
-  "calc_requires_equals": true,
-  "calc_requires_latin_digits": false,
-  "min_alt_len": 8,
-  "max_redirect_hops": 2,
-  "min_meta_desc_len": 50,
-  "max_meta_desc_len": 200,
-  "googlebot_body_ratio": 0.6,
-  "mobile_body_ratio": 0.8,
-  "max_head_scripts": 1,
-  "max_stylesheets": 4,
-  "max_image_kb": 250,
-  "lcp_max_seconds": 2.5,
-  "inp_max_ms": 200,
-  "cls_max": 0.1,
-  "sample_pages": 5,
-  "link_check_cap": 20,
-  "external_check_cap": 40,
-  "request_delay_s": 1.5,
-  "threads": 2,
-  "crawl_budget_s": 90,
-  "request_delay_fast_s": 0.3,
-  "max_urls_per_domain": 1,
-  "min_independent_numbers": 2
- },
- "sources": {
-  "wiki_family": [
-   "wikipedia.org",
-   "wikimedia.org",
-   "wiktionary.org",
-   "wikisource.org",
-   "wikidata.org",
-   "wikiquote.org",
-   "wikibooks.org",
-   "wikinews.org",
-   "wikiversity.org",
-   "wikivoyage.org"
-  ],
-  "excluded_from_source_count": [
-   "academia.edu",
-   "amazon.eg",
-   "archive.org",
-   "bit.ly",
-   "blogger.com",
-   "blogspot.com",
-   "contra.com",
-   "dev.to",
-   "ef.com",
-   "facebook.com",
-   "fiverr.com",
-   "freelancer.com",
-   "github.io",
-   "google.com",
-   "googleapis.com",
-   "gstatic.com",
-   "gumroad.com",
-   "guru.com",
-   "instagram.com",
-   "issuu.com",
-   "kafiil.com",
-   "khamsat.com",
-   "leanpub.com",
-   "linkedin.com",
-   "mastodon.social",
-   "mataroa.blog",
-   "medium.com",
-   "mostaql.com",
-   "msalah3003-blip.github.io",
-   "peopleperhour.com",
-   "pinterest.com",
-   "schema.org",
-   "scribd.com",
-   "substack.com",
-   "t.me",
-   "telegra.ph",
-   "telegram.me",
-   "threads.net",
-   "tiktok.com",
-   "tumblr.com",
-   "twitter.com",
-   "upwork.com",
-   "w3.org",
-   "weebly.com",
-   "windows.net",
-   "workers.dev",
-   "x.com",
-   "youtu.be",
-   "youtube.com"
-  ],
-  "etld_rule": "المؤسسة = eTLD+1. النطاقات الفرعية لنفس الدومين = مصدر واحد. عائلة ويكيميديا = مصدر واحد.",
-  "excluded_exceptions": [
-   {
-    "domain": "amazon.eg",
-    "applies_to_hosts": [
-     "9amazon.blogspot.com"
+  "schema_version": "1.0",
+  "name": "منظومة معايير عالم واحد",
+  "updated_at": "2026-12-17",
+  "source_of_truth": "standards.json",
+  "thresholds": {
+    "min_words_page": 1200,
+    "min_words_value": 400,
+    "min_words_thin": 300,
+    "min_sources": 5,
+    "min_nonwiki_sources": 3,
+    "min_internal_links_page": 5,
+    "require_home_link": true,
+    "min_internal_links_article": 3,
+    "calc_operators_any": [
+      "+",
+      "−",
+      "-",
+      "×",
+      "÷"
     ],
-    "reason": "موضوع مدونة 9amazon هو أمازون مصر نفسها، فصفحات amazon.eg الرسمية (المساعدة والسياسات) مصدر أولي للموضوع وبتتحسب. على أي مدونة تانية amazon.eg متجر ومستبعد. ef.com مفيش له استثناء: مدرسة لغات تجارية والموضوع تعلم الإنجليزي عمومًا مش الشركة. (قرار Main 15 ديسمبر 01:48)"
-   }
-  ],
-  "excluded_note": "أسواق الخدمات والمتاجر والمنصات (fiverr, kafiil, upwork, guru, freelancer, mostaql, khamsat, peopleperhour, contra, gumroad, amazon.eg, ef.com, weebly.com, windows.net) مستبعدة لأنها أزرار طلب أو متاجر أو منصات مش مصادر مؤسسية. doi.org محسوبة (محوّل لورقة منشورة). استثناء واحد في excluded_exceptions.",
-  "bot_wall_domains": [
-   "britannica.com",
-   "ice.org.uk",
-   "sciencedirect.com",
-   "iea.org",
-   "aia.org",
-   "commons.wikimedia.org",
-   "wikipedia.org",
-   "springer.com",
-   "nature.com",
-   "jstor.org",
-   "tandfonline.com",
-   "sagepub.com",
-   "scielo.br",
-   "ncbi.nlm.nih.gov",
-   "who.int"
-  ]
- },
- "stage_names": {
-  "1": "الدومين والاستضافة والأمان",
-  "2": "إعدادات الزحف والفهرسة",
-  "3": "بنية الموقع والروابط",
-  "4": "المحتوى وSEO الداخلي",
-  "5": "الأداء وتجربة المستخدم",
-  "6": "الثقة والبيانات المنظمة"
- },
- "scoring": {
-  "google": {
-   "formula": "pass/(pass+fail)*100",
-   "excluded_from_denominator": [
-    "not_measured",
-    "na"
-   ],
-   "bands_ref": "bands",
-   "blocker_rule": "أي بند blocker فاشل يمنع وصف الموقع بالجاهزية مهما كانت النسبة."
-  },
-  "overqualified": {
-   "formula": "pages_passing_all_12/pages*100",
-   "variants": {
-    "legacy": "oq.1..oq.12 مع oq.5",
-    "any_operator": "oq.1..oq.12 مع oq.5b"
-   }
-  },
-  "status_values": [
-   "pass",
-   "fail",
-   "not_measured",
-   "na"
-  ]
- },
- "gate": {
-  "mode": "all_measurable",
-  "purpose": "بوابة الجودة: الصفحة متدخلش الـsitemap ولا قايمة IndexNow غير لو عدّت كل بند قابل للقياس.",
-  "criteria": [
-   "oq.1",
-   "oq.2",
-   "oq.3",
-   "oq.4",
-   "oq.5b",
-   "oq.6",
-   "oq.7",
-   "oq.8",
-   "oq.9",
-   "oq.10",
-   "oq.11",
-   "oq.12"
-  ],
-  "site_blockers": [
-   "1.1",
-   "1.2",
-   "1.4",
-   "1.7",
-   "1.8",
-   "2.2",
-   "2.4",
-   "2.5",
-   "2.6"
-  ],
-  "criteria_note": "كل البنود القابلة للقياس للصفحة (الـ12) + معيار الصفحة + canonical على نفسها + 200 + من غير noindex، والموقع مفيهوش مانع حرج فاشل.",
-  "warnings": "أي بند غير مقيس بيظهر كتحذير ومش بيأهل الصفحة تلقائيًا — الأهلية بتتحسب على المقيس بس، والباقي بيظهر في الشاشة.",
-  "ceiling_note": "القايمة دي أرضية مش سقف: أي حاجة تانية تمنع الفهرسة تتضاف كبند جديد في نفس الملف.",
-  "fail_open": {
-   "rule": "لو الفاحص وقع أو مخرجاته مش موجودة أو أقدم من الحد، السايت ماب يفضل زي آخر نسخة ناجحة وميتكتبش فاضي أبدًا.",
-   "max_output_age_hours": 36,
-   "never_write_empty": true,
-   "on_error": "اطبع السبب واخرج بكود غير صفر من غير ما تلمس الملف الحالي."
-  },
-  "sitemap_policy": {
-   "builder": "build_sitemap.py",
-   "include": "sitemap-gated.xml: الصفحات المؤهلة فقط — للقياس وأولوية التقديم، مش للاستبدال",
-   "exclude_patterns": [
-    "/$",
-    "/index\\.html$",
-    "/404\\.html$",
-    "/en/$",
-    "/ar/$",
-    "/feed",
-    "/search",
-    "/label/",
-    "/tag/",
-    "/category/",
-    "\\?"
-   ],
-   "indexnow_list": "indexnow.txt من نفس المخرج المؤهل",
-   "min_urls": 1,
-   "role": "البوابة بتقرر أولوية التقديم لجوجل (طلب فهرسة · IndexNow · أولوية)، مش إخفاء صفحات. sitemap.xml الحقيقي بيفضل فيه كل الصفحات. sitemap-gated.xml أداة قياس بس — ميتحطش في robots.txt ولا يتقدم لجوجل كسايت ماب بديل."
-  },
-  "noindex": "ممنوع يتضاف noindex لأي صفحة من غير قرار محمد — البوابة بتستبعد من الـsitemap بس.",
-  "site_blockers_note": "دي بس الموانع اللي بتوقف الموقع كله. noindex وcanonical بيتحسبوا لكل صفحة لوحدها، مش على الموقع كله.",
-  "reporting": "results.json بيفصل نسبة تأهل المقالات لوحدها ونسبة صفحات الفهرس لوحدها، عشان رقم الموقع يبقى عن المقالات."
- },
- "bands": [
-  {
-   "min": 95,
-   "key": "ready",
-   "label": "جاهز للمنافسة"
-  },
-  {
-   "min": 80,
-   "key": "technically_ready",
-   "label": "جاهز تقنيًا"
-  },
-  {
-   "min": 60,
-   "key": "needs_fixes",
-   "label": "محتاج إصلاحات"
-  },
-  {
-   "min": 0,
-   "key": "not_ready",
-   "label": "غير جاهز"
-  }
- ],
- "groups": {
-  "google": {
-   "title": "جاهزية جوجل — 56 بند في 6 مراحل",
-   "count": 56,
-   "items": [
-    {
-     "id": "1.1",
-     "stage": 1,
-     "title": "الموقع يعمل دون أخطاء",
-     "definition": "الصفحة الرئيسية وصفحات المحتوى الأساسية تفتح بلا أخطاء خادم.",
-     "measure": "طلب الصفحة الرئيسية و5 صفحات محتوى: تنجح لو كل الردود أقل من 400.",
-     "blocker": true,
-     "fix": {
-      "blogger": "Blogger: الإعدادات ← الأساسي، وتأكد إن المدونة مش محذوفة ولا معلّقة، وافتح كل صفحة من قائمة الصفحات.",
-      "github": "GitHub: Actions ← آخر نشر Pages، وشوف لو الـdeploy فشل. المشروع لازم يطلع index.html من الفرع المنشور."
-     }
-    },
-    {
-     "id": "1.2",
-     "stage": 1,
-     "title": "HTTPS وشهادة SSL سليمة",
-     "definition": "الموقع يفتح على https بشهادة صالحة.",
-     "measure": "طلب https:// للموقع مع تحقق الشهادة؛ فشل الشهادة = فشل.",
-     "blocker": true,
-     "fix": {
-      "blogger": "Blogger: الإعدادات ← HTTPS ← متاح: مفعّل.",
-      "github": "GitHub: Settings ← Pages ← Enforce HTTPS، واستنى إصدار الشهادة."
-     }
-    },
-    {
-     "id": "1.3",
-     "stage": 1,
-     "title": "إصدار أساسي موحد للدومين",
-     "definition": "نسخة واحدة فقط تعمل (www أو بدون www) والتانية تحوّل لها.",
-     "measure": "طلب النسختين ومقارنة الرد: تحويل من واحدة للتانية = ناجح؛ النسختين بيرجعوا 200 = فاشل.",
-     "blocker": false,
-     "fix": {
-      "blogger": "Blogger: عنوان المدونة في الإعدادات هو المصدر الوحيد؛ شيل أي دومين مخصص مكرر.",
-      "github": "GitHub: الدومين على github.io بس، مفيش نسخة www، فالبند مقبول تلقائيًا."
-     }
-    },
-    {
-     "id": "1.4",
-     "stage": 1,
-     "title": "روابط HTTP تحول إلى HTTPS",
-     "definition": "أي طلب على http يتحول إلى https.",
-     "measure": "طلب http:// ومتابعة أول رد: تحويل إلى https = ناجح.",
-     "blocker": true,
-     "fix": {
-      "blogger": "Blogger: الإعدادات ← HTTPS ← إعادة التوجيه: مفعّل.",
-      "github": "GitHub: Enforce HTTPS مفعّل في Settings ← Pages."
-     }
-    },
-    {
-     "id": "1.5",
-     "stage": 1,
-     "title": "لا توجد حلقات تحويل",
-     "definition": "سلسلة التحويل لا ترجع لنفس الرابط.",
-     "measure": "متابعة سلسلة التحويل مع رصد أي رابط مكرر؛ حلقة = فاشل.",
-     "blocker": false,
-     "fix": {
-      "blogger": "Blogger: شيل الدومين المخصص المكرر أو إعداد HTTPS المتعارض.",
-      "github": "GitHub: شيل أي redirect rule في _redirects أو في Cloudflare بترجع لنفس المسار."
-     }
-    },
-    {
-     "id": "1.6",
-     "stage": 1,
-     "title": "السيرفر مستقر بلا أخطاء 5xx",
-     "definition": "لا أخطاء خادم في أي صفحة مقاسة.",
-     "measure": "تجميع أكواد كل الطلبات: أي 5xx = فاشل.",
-     "blocker": false,
-     "fix": {
-      "blogger": "Blogger: أخطاء 5xx من المنصة نفسها؛ أعد الفحص بعد ساعة وسجّل النتيجة.",
-      "github": "GitHub: أخطاء 5xx من Pages؛ أعد النشر وشوف حالة Pages."
-     }
-    },
-    {
-     "id": "1.7",
-     "stage": 1,
-     "title": "الصفحات المهمة تعيد 200",
-     "definition": "الرئيسية وصفحات المحتوى وملف الخريطة كلهم 200.",
-     "measure": "طلب الرئيسية + الصفحات + sitemap.xml: كلهم 200 = ناجح.",
-     "blocker": true,
-     "fix": {
-      "blogger": "Blogger: تأكد إن كل مقال منشور (مش مسودة) وإن sitemap.xml بيرجع 200.",
-      "github": "GitHub: تأكد إن index.html موجود في جذر المشروع وإن sitemap.xml متولّد ومرفوع."
-     }
-    },
-    {
-     "id": "1.8",
-     "stage": 1,
-     "title": "لا صفحات أساسية تتطلب تسجيل دخول",
-     "definition": "مفيش 401 أو 403 على أي صفحة أساسية.",
-     "measure": "رصد أكواد 401/403 في العينة: أي واحدة = فاشل.",
-     "blocker": true,
-     "fix": {
-      "blogger": "Blogger: الإعدادات ← الخصوصية ← «مرئي لمحركات البحث»: مفعّل، والمدونة مش خاصة.",
-      "github": "GitHub: المشروع عام (Public) وPages منشور للعامة، مش Private."
-     }
-    },
-    {
-     "id": "2.1",
-     "stage": 2,
-     "title": "robots.txt موجود أو إعداداته صحيحة",
-     "definition": "الملف موجود، أو غايته إن مفيش أي حجب.",
-     "measure": "طلب /robots.txt: 200 وفيه محتوى = ناجح؛ 404 مع صفر حجب = ناجح بملاحظة؛ 404 مع حجب = فاشل.",
-     "blocker": false,
-     "fix": {
-      "blogger": "Blogger: robots.txt بيتولد تلقائيًا؛ إعدادات ← برامج الزحف: متحطش robots مخصص بيمنع.",
-      "github": "GitHub: ضيف robots.txt في الجذر فيه Sitemap: وأي Allow مطلوب."
-     }
-    },
-    {
-     "id": "2.2",
-     "stage": 2,
-     "title": "Robots.txt لا يمنع الصفحات المهمة",
-     "definition": "مفيش Disallow على الجذر أو على مسارات المقالات.",
-     "measure": "قراءة قواعد Disallow: Disallow: / أو مسار مقالات = فاشل.",
-     "blocker": true,
-     "fix": {
-      "blogger": "Blogger: إعدادات ← برامج الزحف والفهرسة ← robots.txt مخصص: شيل أي Disallow: /.",
-      "github": "GitHub: راجع robots.txt وشيل أي Disallow على / أو على مجلد المقالات."
-     }
-    },
-    {
-     "id": "2.3",
-     "stage": 2,
-     "title": "لا يوجد Meta Noindex غير مقصود",
-     "definition": "مفيش وسم noindex على أي صفحة أساسية.",
-     "measure": "قراءة meta robots في العينة: أي noindex = فاشل.",
-     "blocker": true,
-     "fix": {
-      "blogger": "Blogger: إعدادات ← برامج الزحف ← رؤوس robots مخصصة: شيل noindex، وتأكد إن المدونة مش خاصة.",
-      "github": "GitHub: شيل <meta name=robots content=noindex> من القالب أو من الصفحة."
-     }
-    },
-    {
-     "id": "2.4",
-     "stage": 2,
-     "title": "لا يوجد X-Robots-Tag مانع",
-     "definition": "ترويسة الاستجابة مش بتمنع الفهرسة.",
-     "measure": "قراءة ترويسة x-robots-tag في كل رد: أي noindex = فاشل.",
-     "blocker": true,
-     "fix": {
-      "blogger": "Blogger: مش بيتحكم فيه من المدونة؛ لو ظهر فاتصل بالدعم أو غيّر الدومين المخصص.",
-      "github": "GitHub: شيل أي ترويسة X-Robots-Tag من Cloudflare أو من إعدادات المستودع."
-     }
-    },
-    {
-     "id": "2.5",
-     "stage": 2,
-     "title": "Googlebot يصل إلى المحتوى الأساسي",
-     "definition": "زحف Googlebot بيوصل لنفس المحتوى اللي بيشوفه الزائر.",
-     "measure": "طلب بوكيل Googlebot ومقارنة حجم الجسم مع الطلب العادي: 200 وحجم ≥ 60% = ناجح.",
-     "blocker": true,
-     "fix": {
-      "blogger": "Blogger: شيل أي حجب جغرافي أو تحقق قبل المحتوى، وتأكد إن التعليقات مش بتخفي النص.",
-      "github": "GitHub: مفيش حجب؛ لو فيه Cloudflare challenge على المسار شيله للزوار العاديين."
-     },
-     "threshold_ref": "googlebot_body_ratio"
-    },
-    {
-     "id": "2.6",
-     "stage": 2,
-     "title": "المحتوى الأساسي يظهر لمحرك البحث",
-     "definition": "النص الأساسي موجود في HTML اللي بيوصل لمحرك البحث، مش متولّد بالكامل بعد التحميل.",
-     "measure": "مقارنة كلمات HTML الخام بكلمات الصفحة: النص موجود = ناجح؛ الصفحة هيكل فاضي = غير مقيس (يحتاج تنفيذ JS).",
-     "blocker": true,
-     "fix": {
-      "blogger": "Blogger: المحتوى في HTML أصلًا؛ لو الصفحة بتعتمد على جافاسكربت خارجي انقل النص للقالب.",
-      "github": "GitHub: لو الصفحة SPA، أضف prerender أو HTML ثابت للمحتوى الأساسي."
-     }
-    },
-    {
-     "id": "2.7",
-     "stage": 2,
-     "title": "لا توجد أخطاء Canonical",
-     "definition": "كل صفحة ليها canonical، ومش بيشاور على دومين تاني.",
-     "measure": "قراءة canonical في العينة: ناقص أو على هوست مختلف = فاشل.",
-     "blocker": true,
-     "fix": {
-      "blogger": "Blogger: canonical بيتولد تلقائي؛ متحطش canonical يدوي على دومين تاني في القالب.",
-      "github": "GitHub: ضيف <link rel=canonical> في head لكل صفحة يشاور على نفسها."
-     }
-    },
-    {
-     "id": "2.8",
-     "stage": 2,
-     "title": "كل صفحة أساسية تستخدم Canonical صحيح",
-     "definition": "الـcanonical يساوي رابط الصفحة نفسه.",
-     "measure": "مقارنة canonical بالرابط بعد التطبيع: اختلاف = فاشل.",
-     "blocker": true,
-     "fix": {
-      "blogger": "Blogger: لو canonical بيشاور على نسخة www والرابط بدونها، ظبط إعداد الدومين.",
-      "github": "GitHub: تأكد إن canonical فيه المسار الكامل والامتداد الصح (.html)."
-     }
-    },
-    {
-     "id": "2.9",
-     "stage": 2,
-     "title": "لا صفحات مهمة محجوبة بإعدادات المنصة",
-     "definition": "مفيش حجب من إعدادات المنصة نفسها.",
-     "measure": "تركيب: 2.3 و2.4 و2.1 سليمة والخريطة 200 = ناجح.",
-     "blocker": true,
-     "fix": {
-      "blogger": "Blogger: راجع الخصوصية وبرامج الزحف مع بعض؛ أي تعارض بينهم بيسد الفهرسة.",
-      "github": "GitHub: راجع إعدادات Pages وrobots والترويسات مرة واحدة."
-     }
-    },
-    {
-     "id": "3.1",
-     "stage": 3,
-     "title": "يوجد Sitemap صحيح",
-     "definition": "ملف خريطة موقع سليم فيه روابط الصفحات.",
-     "measure": "طلب /sitemap.xml: 200 وفيه رابط واحد على الأقل (أو فهرس خرائط) = ناجح.",
-     "blocker": false,
-     "fix": {
-      "blogger": "Blogger: sitemap.xml بيتولد تلقائي؛ اتأكد إنه بيرجع 200 وفيه المقالات.",
-      "github": "GitHub: ولّد sitemap.xml فيه كل صفحات المحتوى وحطه في الجذر."
-     }
-    },
-    {
-     "id": "3.2",
-     "stage": 3,
-     "title": "Sitemap يحتوي على الصفحات الأساسية فقط",
-     "definition": "مفيش روابط بحث أو وسوم أو مكررات.",
-     "measure": "فحص روابط الخريطة: أي رابط فيه باراميتر أو مكرر = فاشل.",
-     "blocker": false,
-     "fix": {
-      "blogger": "Blogger: استخدم /sitemap.xml الأساسي، وشيل خرائط الصفحات اليدوية الزايدة.",
-      "github": "GitHub: استثني صفحات البحث والوسوم من توليد الخريطة."
-     }
-    },
-    {
-     "id": "3.3",
-     "stage": 3,
-     "title": "الصفحات المهمة مرتبطة بروابط داخلية",
-     "definition": "كل صفحة مهمة ليها روابط داخلية كافية.",
-     "measure": "عدّ الروابط الداخلية في كل صفحة عينة: أقل من 5 = فاشل.",
-     "blocker": false,
-     "fix": {
-      "blogger": "Blogger: ضيف في كل مقال 3-5 روابط لمقالات تانية في نفس المدونة + رابط الرئيسية.",
-      "github": "GitHub: ضيف بلوك «اقرأ كمان» في كل صفحة فيه روابط لصفحات تانية."
-     },
-     "threshold_ref": "min_internal_links_page"
-    },
-    {
-     "id": "3.4",
-     "stage": 3,
-     "title": "لا توجد صفحات يتيمة مهمة",
-     "definition": "كل صفحة في الخريطة ليها رابط داخلي بيوصلها.",
-     "measure": "زحف محدود للصفحات وربطها بالخريطة: أحدث الروابط اللي ملهاش رابط داخلي = فاشل، ولو الزحف مش كفاية = غير مقيس.",
-     "blocker": false,
-     "fix": {
-      "blogger": "Blogger: الصفحات الثابتة بتحتاج لينك في القائمة أو الفوتر.",
-      "github": "GitHub: ضيف صفحة فهرس بتوصل لكل صفحة، أو لينك من الرئيسية."
-     }
-    },
-    {
-     "id": "3.5",
-     "stage": 3,
-     "title": "لا توجد روابط داخلية مكسورة",
-     "definition": "مفيش رابط داخلي بيرجع 4xx أو 5xx.",
-     "measure": "كل رابط داخلي وكل رابط خارجي في الصفحات المقاسة بيترجع 200 (أو 2xx) فعلية. الـ200 الناعم (صفحة خطأ بترجع 200، أو عنوانها فيه not found/404) بيتحسب ميت. 401/403/429 = حجب، مش دليل إن الرابط ميت، وبيتسجل «غير متحقق». السقف: link_check_cap للداخلي وexternal_check_cap للخارجي.",
-     "blocker": false,
-     "fix": {
-      "blogger": "Blogger: شيل الروابط المكسورة أو صحّح مسارها.",
-      "github": "GitHub: صحّح المسارات النسبية، خصوصًا لو الصفحة اتنقلت."
-     },
-     "threshold_ref": "link_check_cap"
-    },
-    {
-     "id": "3.6",
-     "stage": 3,
-     "title": "لا توجد سلاسل تحويلات طويلة",
-     "definition": "أقصى تحويلين.",
-     "measure": "متابعة السلاسل: أكثر من تحويلين = فاشل.",
-     "blocker": false,
-     "fix": {
-      "blogger": "Blogger: اختار إعداد دومين واحد وHTTPS واحد بس.",
-      "github": "GitHub: شيل أي تحويل وسيط في _redirects."
-     },
-     "threshold_ref": "max_redirect_hops"
-    },
-    {
-     "id": "3.7",
-     "stage": 3,
-     "title": "روابط URL واضحة وثابتة",
-     "definition": "المسار مفهوم ومش مولّد آليًا.",
-     "measure": "فحص المسارات: باراميترات أو أسماء مولّدة (blog-post_12) = فاشل.",
-     "blocker": false,
-     "fix": {
-      "blogger": "Blogger: إعدادات المقال ← رابط مخصص: كلمة مفتاحية بدل الرقم.",
-      "github": "GitHub: أسماء ملفات بمعنى بدل أرقام أو مسارات عشوائية."
-     }
-    },
-    {
-     "id": "3.8",
-     "stage": 3,
-     "title": "صفحات الفلاتر والبحث لا تنشئ تكرارًا",
-     "definition": "صفحات البحث والفلترة محجوبة عن الزحف.",
-     "measure": "فحص robots: /search محجوب في Blogger أو مفيش صفحات فلترة مولّدة = ناجح.",
-     "blocker": false,
-     "fix": {
-      "blogger": "Blogger: robots الافتراضي بيحجب /search؛ متشيلهوش.",
-      "github": "GitHub: مفيش صفحات بحث مولّدة؛ لو فيه، احجبها في robots."
-     }
-    },
-    {
-     "id": "3.9",
-     "stage": 3,
-     "title": "التصنيفات والأقسام منظمة",
-     "definition": "فيه تصنيفات حقيقية بتجمع المقالات.",
-     "measure": "طلب صفحة تصنيف: 200 وفيها مقالات = ناجح.",
-     "blocker": false,
-     "fix": {
-      "blogger": "Blogger: استخدم Labels وحط ليها روابط ظاهرة.",
-      "github": "GitHub: اعمل صفحات أقسام أو وسوم بتربط المقالات."
-     }
-    },
-    {
-     "id": "3.10",
-     "stage": 3,
-     "title": "توجد صفحة 404 مناسبة",
-     "definition": "رابط غلط بيرجع 404 بصفحة مفهومة.",
-     "measure": "طلب رابط غير موجود: 404 وصفحة فيها هوية الموقع = ناجح.",
-     "blocker": false,
-     "fix": {
-      "blogger": "Blogger: الإعدادات ← الأخطاء والتحويلات ← صفحة 404 مخصصة.",
-      "github": "GitHub: ضيف 404.html في الجذر."
-     }
-    },
-    {
-     "id": "4.1",
-     "stage": 4,
-     "title": "كل صفحة لها Title فريد",
-     "definition": "مفيش عنوانين متطابقين.",
-     "measure": "مقارنة عناوين العينة: أي تكرار = فاشل.",
-     "blocker": false,
-     "fix": {
-      "blogger": "Blogger: عدّل عنوان كل مقال؛ متسيبش عنوان القالب الافتراضي.",
-      "github": "GitHub: عنوان مختلف لكل صفحة."
-     }
-    },
-    {
-     "id": "4.2",
-     "stage": 4,
-     "title": "كل صفحة مهمة لها Meta Description مناسب",
-     "definition": "وصف موجود وطوله معقول.",
-     "measure": "فحص الوصف في العينة: ناقص أو أقصر من 50 حرف = فاشل.",
-     "blocker": false,
-     "fix": {
-      "blogger": "Blogger: الإعدادات ← ميتا الوسوم ← تفعيل وصف البحث، ووصف لكل مقال.",
-      "github": "GitHub: ضيف meta description لكل صفحة."
-     },
-     "threshold_ref": "min_meta_desc_len"
-    },
-    {
-     "id": "4.3",
-     "stage": 4,
-     "title": "يوجد H1 واضح",
-     "definition": "H1 واحد بس في كل صفحة.",
-     "measure": "عدّ H1 في كل صفحة: صفر أو أكثر من واحد = فاشل.",
-     "blocker": false,
-     "fix": {
-      "blogger": "Blogger: عنوان المقال H1، ومتشيلهوش من القالب.",
-      "github": "GitHub: H1 واحد في الصفحة، والباقي H2."
-     }
-    },
-    {
-     "id": "4.4",
-     "stage": 4,
-     "title": "العناوين H2 وH3 منظمة",
-     "definition": "عناوين فرعية بتنظم المقال.",
-     "measure": "عدّ H2/H3: أقل من 2 H2 أو ترتيب مكسور = فاشل.",
-     "blocker": false,
-     "fix": {
-      "blogger": "Blogger: استخدم H2 للأقسام وH3 للتفريعات.",
-      "github": "GitHub: نفس القاعدة، ومتحولش نص عادي لعنوان بالشكل بس."
-     }
-    },
-    {
-     "id": "4.5",
-     "stage": 4,
-     "title": "المحتوى أصلي ويقدم قيمة",
-     "definition": "محتوى كافي ومش مكرر.",
-     "measure": "عدد الكلمات ≥ 400 وبدون تكرار = ناجح.",
-     "blocker": false,
-     "fix": {
-      "blogger": "Blogger: أعد كتابة أو استكمل المقال؛ مفيش لصق من مصدر.",
-      "github": "GitHub: وسّع الصفحة بمحتوى أصلي."
-     },
-     "threshold_ref": "min_words_value"
-    },
-    {
-     "id": "4.6",
-     "stage": 4,
-     "title": "المحتوى يجيب عن نية البحث",
-     "definition": "المقال بيجاوب السؤال اللي العنوان بيطرحه.",
-     "measure": "فحص تحريري؛ القياس الآلي مؤشر تقريبي فقط = غير مقيس.",
-     "blocker": false,
-     "fix": {
-      "blogger": "Blogger: راجع المقال بعين السائل: إجابة مباشرة في أول فقرة.",
-      "github": "GitHub: نفس القاعدة."
-     }
-    },
-    {
-     "id": "4.7",
-     "stage": 4,
-     "title": "لا توجد صفحات فارغة",
-     "definition": "مفيش صفحة أقل من 300 كلمة.",
-     "measure": "عدّ الكلمات في العينة: أقل من 300 = فاشل.",
-     "blocker": false,
-     "fix": {
-      "blogger": "Blogger: احذف الصفحات الفارغة أو ادمجها.",
-      "github": "GitHub: احذف الصفحات الفارغة أو ادمجها."
-     },
-     "threshold_ref": "min_words_thin"
-    },
-    {
-     "id": "4.8",
-     "stage": 4,
-     "title": "لا توجد مقالات منسوخة",
-     "definition": "مفيش نص متطابق بين صفحتين.",
-     "measure": "بصمة نصية لكل صفحة: أي تطابق = فاشل.",
-     "blocker": false,
-     "fix": {
-      "blogger": "Blogger: اكتب محتوى مختلف لكل مقال، حتى لو نفس الموضوع.",
-      "github": "GitHub: نفس القاعدة."
-     }
-    },
-    {
-     "id": "4.9",
-     "stage": 4,
-     "title": "الصور محسنة ولها Alt وصفي",
-     "definition": "كل صورة ليها alt وصفي مش عام.",
-     "measure": "فحص alt لكل صورة: ناقص أو أقل من 8 حروف أو كلمة عامة (صورة/image) = فاشل.",
-     "blocker": false,
-     "fix": {
-      "blogger": "Blogger: في محرر المقال، اضغط الصورة ← خصائص ← نص بديل وصفي.",
-      "github": "GitHub: ضيف alt وصفي لكل <img>."
-     },
-     "threshold_ref": "min_alt_len"
-    },
-    {
-     "id": "4.10",
-     "stage": 4,
-     "title": "توجد روابط داخلية ذات صلة",
-     "definition": "روابط داخلية في متن المقال.",
-     "measure": "عدّ الروابط الداخلية لكل مقال: أقل من 3 = فاشل.",
-     "blocker": false,
-     "fix": {
-      "blogger": "Blogger: ضيف 3 روابط لمقالات مرتبطة في نفس الموضوع.",
-      "github": "GitHub: ضيف روابط لمقالات مرتبطة."
-     },
-     "threshold_ref": "min_internal_links_article"
-    },
-    {
-     "id": "4.11",
-     "stage": 4,
-     "title": "معلومات الكاتب أو الجهة الناشرة",
-     "definition": "فيه اسم كاتب أو جهة ناشرة واضحة.",
-     "measure": "فحص schema author أو رابط صفحة «من نحن» = ناجح.",
-     "blocker": false,
-     "fix": {
-      "blogger": "Blogger: أضف صفحة «من نحن» واربطها، واسم الكاتب في المقال.",
-      "github": "GitHub: أضف صفحة عن الموقع واسم الناشر."
-     }
-    },
-    {
-     "id": "4.12",
-     "stage": 4,
-     "title": "مصادر موثوقة للموضوعات",
-     "definition": "المقال بيستشهد بمصادر.",
-     "measure": "عدّ الروابط الخارجية الموثوقة لكل مقال: صفر = فاشل.",
-     "blocker": false,
-     "fix": {
-      "blogger": "Blogger: ضيف مصدر واحد على الأقل لكل مقال، ورابط لصفحة المصدر.",
-      "github": "GitHub: ضيف قسم مصادر في كل صفحة محتوى."
-     }
-    },
-    {
-     "id": "5.1",
-     "stage": 5,
-     "title": "الموقع متوافق مع الهواتف",
-     "definition": "فيه viewport صحيح.",
-     "measure": "فحص meta viewport: لازم width=device-width.",
-     "blocker": false,
-     "fix": {
-      "blogger": "Blogger: القالب لازم يكون فيه وسم viewport؛ اختار قالب متجاوب.",
-      "github": "GitHub: ضيف <meta name=viewport content=width=device-width,initial-scale=1>."
-     }
-    },
-    {
-     "id": "5.2",
-     "stage": 5,
-     "title": "المحتوى الأساسي متاح على نسخة الهاتف",
-     "definition": "نفس المحتوى بيوصل بوكيل موبايل.",
-     "measure": "طلب بوكيل آيفون ومقارنة الكلمات: 200 و≥80% من كلمات الديسكتوب = ناجح.",
-     "blocker": false,
-     "fix": {
-      "blogger": "Blogger: شيل أي بلوك «مش متاح على الموبايل» أو عناصر مخفية بالكامل.",
-      "github": "GitHub: تأكد إن المحتوى مش مخفي بـCSS على الموبايل."
-     },
-     "threshold_ref": "mobile_body_ratio"
-    },
-    {
-     "id": "5.3",
-     "stage": 5,
-     "title": "الصفحات سهلة الاستخدام والتنقل",
-     "definition": "فيه تنقل واضح.",
-     "measure": "عدّ روابط التنقل في الرئيسية: أقل من 3 عناصر تنقل وأقل من 10 روابط داخلية = فاشل.",
-     "blocker": false,
-     "fix": {
-      "blogger": "Blogger: فعّل قائمة تنقل أو صفحات في الهيدر.",
-      "github": "GitHub: ضيف هيدر فيه روابط الأقسام."
-     }
-    },
-    {
-     "id": "5.4",
-     "stage": 5,
-     "title": "الصور مضغوطة",
-     "definition": "حجم الصور مناسب.",
-     "measure": "تنزيل حتى 5 صور وقياس الحجم: أي صورة أكبر من 250 كيلوبايت = فاشل؛ لو الحجم مش مقروء = غير مقيس.",
-     "blocker": false,
-     "fix": {
-      "blogger": "Blogger: اضغط الصورة قبل الرفع (WebP أو JPEG بجودة 80).",
-      "github": "GitHub: اضغط الصور وحولها WebP."
-     },
-     "threshold_ref": "max_image_kb"
-    },
-    {
-     "id": "5.5",
-     "stage": 5,
-     "title": "لا توجد ملفات تعطل تحميل المحتوى",
-     "definition": "سكربتات وستايلات الرأس مش كتير.",
-     "measure": "عدّ سكربتات الرأس غير المؤجلة وأوراق الأنماط: سكربت واحد و4 ستايلات كحد أقصى = ناجح.",
-     "blocker": false,
-     "fix": {
-      "blogger": "Blogger: شيل الأدوات الزايدة من القالب، وخلي السكربتات defer.",
-      "github": "GitHub: دمج الستايلات واستخدام defer."
-     }
-    },
-    {
-     "id": "5.6",
-     "stage": 5,
-     "title": "LCP لا يتجاوز 2.5 ثانية",
-     "definition": "زمن أكبر عنصر مرئي.",
-     "measure": "قراءة PageSpeed Insights؛ لو مش متاح = غير مقيس.",
-     "blocker": false,
-     "fix": {
-      "blogger": "Blogger: اضغط صورة الغلاف وامنع تحميل الخطوط الزايدة.",
-      "github": "GitHub: حسّن أكبر صورة/عنوان في أول الشاشة."
-     },
-     "threshold_ref": "lcp_max_seconds"
-    },
-    {
-     "id": "5.7",
-     "stage": 5,
-     "title": "INP لا يتجاوز 200 مللي ثانية",
-     "definition": "استجابة الصفحة للتفاعل.",
-     "measure": "قراءة PageSpeed Insights؛ لو مش متاح = غير مقيس.",
-     "blocker": false,
-     "fix": {
-      "blogger": "Blogger: قلل سكربتات الإعلانات في أول التحميل.",
-      "github": "GitHub: قلل الجافاسكربت في التحميل الأول."
-     },
-     "threshold_ref": "inp_max_ms"
-    },
-    {
-     "id": "5.8",
-     "stage": 5,
-     "title": "CLS لا يتجاوز 0.1",
-     "definition": "ثبات التصميم أثناء التحميل.",
-     "measure": "قراءة PageSpeed Insights؛ لو مش متاح = غير مقيس.",
-     "blocker": false,
-     "fix": {
-      "blogger": "Blogger: حدد أبعاد الصور والمساحات الثابتة للإعلانات.",
-      "github": "GitHub: حدد أبعاد الصور والخطوط مسبقًا."
-     },
-     "threshold_ref": "cls_max"
-    },
-    {
-     "id": "5.9",
-     "stage": 5,
-     "title": "لا توجد إعلانات أو نوافذ تحجب المحتوى",
-     "definition": "مفيش إعلان بيغطي المحتوى.",
-     "measure": "فحص سكربتات الإعلانات المعروفة بالتداخل: وجودها = فاشل؛ إعلانات عادية من غير دليل تداخل = غير مقيس.",
-     "blocker": false,
-     "fix": {
-      "blogger": "Blogger: شيل صيغ الإعلانات التداخلية (vignette / anchor / popunder) من AdSense.",
-      "github": "GitHub: مفيش إعلانات على صفحات المشاريع."
-     }
-    },
-    {
-     "id": "6.1",
-     "stage": 6,
-     "title": "صفحة من نحن موجودة عند الحاجة",
-     "definition": "صفحة تعرّف بالموقع.",
-     "measure": "البحث عن رابط أو صفحة about: موجودة = ناجح.",
-     "blocker": false,
-     "fix": {
-      "blogger": "Blogger: أنشئ صفحة /p/about.html واربطها في القائمة.",
-      "github": "GitHub: أنشئ about/index.html واربطها."
-     }
-    },
-    {
-     "id": "6.2",
-     "stage": 6,
-     "title": "صفحة اتصل بنا أو وسيلة تواصل",
-     "definition": "وسيلة تواصل واضحة.",
-     "measure": "البحث عن صفحة تواصل أو رابط تيليجرام/بريد: موجود = ناجح.",
-     "blocker": false,
-     "fix": {
-      "blogger": "Blogger: أنشئ صفحة /p/contact.html.",
-      "github": "GitHub: أنشئ contact/index.html أو لينك تواصل واضح."
-     }
-    },
-    {
-     "id": "6.3",
-     "stage": 6,
-     "title": "سياسة الخصوصية موجودة عند الحاجة",
-     "definition": "صفحة خصوصية مربوطة من الموقع.",
-     "measure": "البحث عن رابط privacy: موجود = ناجح.",
-     "blocker": false,
-     "fix": {
-      "blogger": "Blogger: أنشئ صفحة /p/privacy.html واربطها في الفوتر.",
-      "github": "GitHub: اربط كل صفحة بصفحة الخصوصية في الجذر."
-     }
-    },
-    {
-     "id": "6.4",
-     "stage": 6,
-     "title": "الشروط وإخلاء المسؤولية",
-     "definition": "صفحة شروط أو إخلاء مسؤولية.",
-     "measure": "البحث عن رابط terms/disclaimer: موجود = ناجح.",
-     "blocker": false,
-     "fix": {
-      "blogger": "Blogger: أنشئ صفحة /p/terms.html.",
-      "github": "GitHub: اربط صفحة الشروط من الفوتر."
-     }
-    },
-    {
-     "id": "6.5",
-     "stage": 6,
-     "title": "بيانات المؤسسة أو الكاتب واضحة",
-     "definition": "اسم الناشر أو الكاتب ظاهر.",
-     "measure": "فحص schema author أو صفحة عن الموقع: موجود = ناجح.",
-     "blocker": false,
-     "fix": {
-      "blogger": "Blogger: اسم الكاتب في المقال وصفحة من نحن.",
-      "github": "GitHub: اسم الناشر في الفوتر وصفحة عن الموقع."
-     }
-    },
-    {
-     "id": "6.6",
-     "stage": 6,
-     "title": "Schema مناسبة لنوع الصفحة",
-     "definition": "بيانات منظمة مطابقة لنوع الصفحة.",
-     "measure": "فحص JSON-LD: وجود BlogPosting/Article/WebPage/WebSite = ناجح.",
-     "blocker": false,
-     "fix": {
-      "blogger": "Blogger: ضيف JSON-LD نوعه BlogPosting في القالب.",
-      "github": "GitHub: ضيف JSON-LD نوعه Article أو WebPage."
-     }
-    },
-    {
-     "id": "6.7",
-     "stage": 6,
-     "title": "لا توجد بيانات منظمة مضللة",
-     "definition": "مفيش تقييمات أو أسعار وهمية.",
-     "measure": "فحص JSON-LD: aggregateRating أو offers من غير دليل = فاشل.",
-     "blocker": false,
-     "fix": {
-      "blogger": "Blogger: شيل أي AggregateRating مزود من قالب أو إضافة.",
-      "github": "GitHub: شيل أي تقييم أو سعر مش حقيقي."
-     }
-    },
-    {
-     "id": "6.8",
-     "stage": 6,
-     "title": "المعلومات التجارية متسقة",
-     "definition": "أي سعر أو عرض معروض مطابق للحقيقة.",
-     "measure": "لو مفيش محتوى تجاري = لا ينطبق؛ لو فيه أسعار لازم تتطابق مع المصدر.",
-     "blocker": false,
-     "fix": {
-      "blogger": "Blogger: راجع أي سعر مكتوب في مقال وطابقه بمصدره.",
-      "github": "GitHub: نفس القاعدة."
-     }
-    }
-   ]
-  },
-  "overqualified": {
-   "title": "بند overqualified — 12 بند لكل صفحة",
-   "count": 13,
-   "items": [
-    {
-     "id": "oq.1",
-     "title": "1200 كلمة على الأقل",
-     "fix": {
-      "default": "كمّل المقال لأقسام حقيقية توصله للحد."
-     },
-     "definition_ref": "page.words",
-     "definition": "الصفحة المقالية لازم تكون طويلة بما يكفي لتغطية الموضوع.",
-     "measure": "يُقاس من حقل body_words: كلمات المتن التحريري الظاهر فقط، مع استبعاد العناوين والقوائم والجداول والفوتر والمصادر والبطاقات والدعوات لاتخاذ إجراء. لا تُحسب الأرقام كلمات؛ اليابانية والصينية تحسب حرفًا لكل كلمة.",
-     "threshold_ref": "min_words_page",
-     "na_rule": "مفيش — المقال دايماً ليه عدد كلمات."
-    },
-    {
-     "id": "oq.2",
-     "title": "5 مؤسسات مصادر",
-     "fix": {
-      "default": "أضف مصادر من مؤسسات مختلفة."
-     },
-     "definition_ref": "page.sources",
-     "definition": "خمس مؤسسات مستقلة على الأقل، والمؤسسة بتتحسب بالدومين الأساسي eTLD+1.",
-     "measure": "استخراج الروابط الخارجية من نطاق المقال، تحويلها إلى eTLD+1 (النطاقات الفرعية لنفس المؤسسة = مصدر واحد، wikipedia + commons.wikimedia = واحد)، واستبعاد دومينات المنصات من العدّ.",
-     "threshold_ref": "min_sources"
-    },
-    {
-     "id": "oq.3",
-     "title": "3 مصادر غير ويكيميديا",
-     "fix": {
-      "default": "قلل الاعتماد على ويكيبيديا."
-     },
-     "definition_ref": "page.nonwiki",
-     "definition": "ثلاثة مصادر على الأقل من غير ويكيميديا.",
-     "measure": "نفس مجموعة المصادر بعد استبعاد عائلة ويكيميديا (wikipedia, wikimedia, wiktionary, wikisource, wikidata...).",
-     "threshold_ref": "min_nonwiki_sources"
-    },
-    {
-     "id": "oq.4",
-     "title": "5 روابط داخلية مع الرئيسية",
-     "fix": {
-      "default": "ضيف روابط داخلية ورابط رئيسية."
-     },
-     "definition_ref": "page.internal",
-     "definition": "خمس روابط داخلية على الأقل، منها رابط للصفحة الرئيسية.",
-     "measure": "عدّ الروابط الداخلية (نفس الهوست) في نطاق المقال، والتأكد إن واحد منها بيوصل للرئيسية."
-    },
-    {
-     "id": "oq.5",
-     "title": "جملة حساب (× أو ÷)",
-     "fix": {
-      "default": "أضف جملة ضرب أو قسمة بناتج جديد."
-     },
-     "definition_ref": "page.calc_legacy",
-     "definition": "نفس الشرط لكن بالضرب أو القسمة فقط.",
-     "measure": "نفس القياس مع حصر العمليات في × و ÷.",
-     "threshold_ref": "calc_operators_legacy",
-     "na_rule": "مش قابل (na) لو المقال مفيهوش رقمين مستقلين على الأقل (من غير السنوات وترقيم القوايم) ومفيش ثابت فيزيائي متسمّى في الجملة. تتسجل بالسبب ومش تفشّل الصفحة.",
-     "constant_rule": "النسبة بين رقم من المقال وثابت فيزيائي متسمّى في الجملة (الحرارة النوعية، الحرارة الكامنة، سرعة الضوء، تسارع الجاذبية، كثافة الماء…) مقبولة، والثابت المتسمّى بيكمّل شرط الرقمين."
-    },
-    {
-     "id": "oq.5b",
-     "title": "جملة حساب بأي عملية (+ − × ÷)",
-     "fix": {
-      "default": "أضف أي جملة حساب بناتج جديد."
-     },
-     "definition_ref": "page.calc",
-     "definition": "جملة فيها عملية حسابية على أرقام من المقال وبتطلع رقم جديد.",
-     "measure": "جملة حساب (+ − × ÷) بناتج (علامة = أو ≈)، بأرقام لاتينية أو هندية/فارسة (بتتطبّع للاتينية قبل المطابقة).",
-     "threshold_ref": "calc_operators_any",
-     "na_rule": "مش قابل (na) لو المقال مفيهوش رقمين مستقلين على الأقل (من غير السنوات وترقيم القوايم) ومفيش ثابت فيزيائي متسمّى في الجملة. تتسجل بالسبب ومش تفشّل الصفحة.",
-     "constant_rule": "النسبة بين رقم من المقال وثابت فيزيائي متسمّى في الجملة (الحرارة النوعية، الحرارة الكامنة، سرعة الضوء، تسارع الجاذبية، كثافة الماء…) مقبولة، والثابت المتسمّى بيكمّل شرط الرقمين."
-    },
-    {
-     "id": "oq.6",
-     "title": "صفر روابط داخلية مكسورة",
-     "fix": {
-      "default": "بدّل الرابط الميت برابط شغال، أو شيله. الحجب مش سبب تغيير."
-     },
-     "threshold_ref": "link_check_cap",
-     "measure": "بنفحص اللينكات الداخلية والخارجية. المسار بيتطبّع قبل الطلب (.. و . بـposixpath). الحجب 401/403/429/308 — وكمان صفحة 200 ناعمة على نطاق معروف بحجب البوتات (sources.bot_wall_domains) — بيتسجل «غير متحقق» مش «ميت». الـ404 الحقيقي بس هو الميت."
-    },
-    {
-     "id": "oq.7",
-     "title": "الصفحة مش يتيمة",
-     "fix": {
-      "default": "اربط الصفحة من صفحة تانية أو من الفهرس."
-     },
-     "definition": "الصفحة مش يتيمة: لازم يكون ليها رابط داخلي جاي من صفحة تانية على نفس الموقع، أو تكون هي الصفحة الرئيسية.",
-     "measure": "بنعدّ الروابط الداخلية الجاية للصفحة من باقي الصفحات المقاسة (inbound). pass لو العدّ > 0 أو الصفحة هي الرئيسية. لو الزحف مش كامل → not_measured (مفيش دليل يتامى). لو الزحف كامل والعدّ = 0 → fail."
-    },
-    {
-     "id": "oq.8",
-     "title": "عنوان فريد على مستوى الشبكة",
-     "fix": {
-      "default": "غيّر العنوان لو متطابق مع صفحة تانية."
-     },
-     "definition": "عنوان الصفحة مش متكرر مع أي صفحة تانية على أي موقع في الشبكة كلها.",
-     "measure": "بنعدّ تكرار العنوان على كل ملفات النتائج (مرحلة --cross-titles). pass لو العنوان ظاهر مرة واحدة بس على مستوى الشبكة، fail لو متكرر."
-    },
-    {
-     "id": "oq.9",
-     "title": "canonical على نفسها",
-     "fix": {
-      "default": "ظبط canonical على رابط الصفحة."
-     },
-     "definition": "الصفحة بتعلن canonical على نفس رابطها.",
-     "measure": "pass لو فيه <link rel=canonical> والقيمة بتساوي رابط الصفحة بعد التطبيع (شيل www و/ الأخيرة وindex.html). غير كده fail."
-    },
-    {
-     "id": "oq.10",
-     "title": "اللغة والاتجاه صح",
-     "fix": {
-      "default": "اضبط lang وdir حسب لغة الصفحة."
-     },
-     "definition": "لغة الصفحة واتجاهها مضبوطين: lang موجود، وdir مطابق للغة.",
-     "measure": "pass لو <html lang> موجود، وdir = rtl لو اللغة من {ar, he, fa, ur, yi}، وltr لأي لغة تانية. ناقص lang أو dir غلط → fail."
-    },
-    {
-     "id": "oq.11",
-     "title": "تكرار النطاق — سقف {cap} URLs",
-     "fix": {
-      "default": "شيل الزيادة أو بدّلها بمؤسسة تانية مستقلة، لحد ما كل نطاق يبقى عنده {cap} URL أو أقل."
-     },
-     "definition": "نفس الـURL المميز مصدر واحد. أي مصدرين مختلفين (URLs مختلفة) على نفس eTLD+1 = فشل. المنصات وأسواق الخدمات مستبعدة، وعائلة ويكيميديا مصدر واحد.",
-     "measure": "نجمع الروابط الخارجية المميزة (نفس الـURL مرة واحدة بس)، ونحسب eTLD+1 من قائمة Public Suffix List المرفقة، بعد استبعاد نطاقات المنصات وأسواق الخدمات وعائلة ويكيميديا، ونفشل لو أي نطاق عنده أكتر من thresholds.max_urls_per_domain (1) URL كمصدر."
-    },
-    {
-     "id": "oq.12",
-     "title": "صورة واحدة على الأقل بـalt وصفي",
-     "fix": {
-      "default": "ضيف alt وصفي للصور."
-     },
-     "threshold_ref": "min_alt_len",
-     "definition": "كل صفحة مقال لازم شكل واحد على الأقل يحمل معلومة من المقال نفسه، بـalt وصفي. الشكل الزينة (ديكور ملهاش معلومة) بيتحسب فشل في البند مش نجاح.",
-     "measure": "alt وصفي ≥8 حروف ومش كلمة عامة + الشكل لازم يوصف معلومة من المقال (مراجعة بشرية) + الترخيص: CC0/PD/CC-BY بكريدت ظاهر أو SVG مولّد من أرقام المقال، وممنوع hotlink.",
-     "conditions": [
-      "الشكل يحمل معلومة من المقال (أرقام · مقارنة · خط زمني · خريطة) — مش زينة",
-      "الترخيص CC0 أو PD أو CC-BY بكريديت ظاهر، أو SVG مولّد من أرقام المقال — وممنوع hotlink"
-     ]
-    }
-   ]
-  },
-  "page": {
-   "title": "معيار الصفحة — التعريفات الأصلية",
-   "count": 6,
-   "items": [
-    {
-     "id": "page.words",
-     "title": "عدد كلمات الصفحة",
-     "definition": "الصفحة المقالية لازم تكون طويلة بما يكفي لتغطية الموضوع.",
-     "measure": "يُقاس من حقل body_words: كلمات المتن التحريري الظاهر فقط، مع استبعاد العناوين والقوائم والجداول والفوتر والمصادر والبطاقات والدعوات لاتخاذ إجراء. لا تُحسب الأرقام كلمات؛ اليابانية والصينية تحسب حرفًا لكل كلمة.",
-     "fix": {
-      "default": "اكتب المقال لطوله الطبيعي؛ لو أقل من الحد كمّل بأقسام حقيقية، متحشيش بكلام."
-     },
-     "threshold_ref": "min_words_page"
-    },
-    {
-     "id": "page.sources",
-     "title": "عدد المصادر (مؤسسات)",
-     "definition": "خمس مؤسسات مستقلة على الأقل، والمؤسسة بتتحسب بالدومين الأساسي eTLD+1.",
-     "measure": "استخراج الروابط الخارجية من نطاق المقال، تحويلها إلى eTLD+1 (النطاقات الفرعية لنفس المؤسسة = مصدر واحد، wikipedia + commons.wikimedia = واحد)، واستبعاد دومينات المنصات من العدّ.",
-     "fix": {
-      "default": "أضف مصادر من مؤسسات مختلفة (جامعة، متحف، دورية، منظمة) مش من نفس الموقع."
-     },
-     "threshold_ref": "min_sources"
-    },
-    {
-     "id": "page.nonwiki",
-     "title": "مصادر غير ويكيميديا",
-     "definition": "ثلاثة مصادر على الأقل من غير ويكيميديا.",
-     "measure": "نفس مجموعة المصادر بعد استبعاد عائلة ويكيميديا (wikipedia, wikimedia, wiktionary, wikisource, wikidata...).",
-     "fix": {
-      "default": "المقال محتاج 3 مصادر من خارج ويكيبيديا، وإلا يبقى معتمد على مصدر واحد."
-     },
-     "threshold_ref": "min_nonwiki_sources"
-    },
-    {
-     "id": "page.internal",
-     "title": "روابط داخلية تشمل الرئيسية",
-     "definition": "خمس روابط داخلية على الأقل، منها رابط للصفحة الرئيسية.",
-     "measure": "عدّ الروابط الداخلية (نفس الهوست) في نطاق المقال، والتأكد إن واحد منها بيوصل للرئيسية.",
-     "fix": {
-      "default": "ضيف روابط لمقالات مرتبطة + رابط الرئيسية في نفس المقال."
-     }
-    },
-    {
-     "id": "page.calc",
-     "title": "جملة حساب حقيقية",
-     "definition": "جملة فيها عملية حسابية على أرقام من المقال وبتطلع رقم جديد.",
-     "measure": "جملة حساب (+ − × ÷) بناتج (علامة = أو ≈)، بأرقام لاتينية أو هندية/فارسة (بتتطبّع للاتينية قبل المطابقة).",
-     "fix": {
-      "default": "اكتب جملة واحدة فيها الحساب صريح: الرقمان من المقال والناتج رقم جديد."
-     },
-     "threshold_ref": "calc_requires_equals",
-     "na_rule": "مش قابل (na) لو المقال مفيهوش رقمين مستقلين على الأقل (من غير السنوات وترقيم القوايم) ومفيش ثابت فيزيائي متسمّى في الجملة. تتسجل بالسبب ومش تفشّل الصفحة.",
-     "constant_rule": "النسبة بين رقم من المقال وثابت فيزيائي متسمّى في الجملة (الحرارة النوعية، الحرارة الكامنة، سرعة الضوء، تسارع الجاذبية، كثافة الماء…) مقبولة، والثابت المتسمّى بيكمّل شرط الرقمين."
-    },
-    {
-     "id": "page.calc_legacy",
-     "title": "جملة الحساب بالمعيار القديم",
-     "definition": "نفس الشرط لكن بالضرب أو القسمة فقط.",
-     "measure": "نفس القياس مع حصر العمليات في × و ÷.",
-     "fix": {
-      "default": "لو المقال ميسمحش بالضرب أو القسمة، الجملة بالمعيار القديم مش متاحة؛ سجّلها كغير مقيسة."
-     },
-     "threshold_ref": "calc_operators_legacy"
-    }
-   ]
-  },
-  "credit": {
-   "title": "صيغة كريديت الصورة",
-   "count": 4,
-   "items": [
-    {
-     "id": "credit.file",
-     "title": "اسم الملف",
-     "definition": "اسم ملف الصورة على كومنز أو المصدر الأصلي، مكتوب كما هو.",
-     "measure": "البحث في نص الكريديت عن اسم ملف أو رابط صفحة الملف.",
-     "fix": {
-      "default": "اكتب اسم الملف زي ما هو على كومنز."
-     }
-    },
-    {
-     "id": "credit.author",
-     "title": "اسم المؤلف",
-     "definition": "اسم مصور أو مؤلف الصورة، أو اسم الجهة لو المشتغل مجهول.",
-     "measure": "البحث عن اسم مؤلف في سطر الكريديت أو في بيانات الصورة.",
-     "fix": {
-      "default": "اكتب المؤلف؛ لو مجهول اكتب «غير معروف» بصراحة."
-     }
-    },
-    {
-     "id": "credit.license",
-     "title": "اسم الرخصة",
-     "definition": "اسم الرخصة صريح: CC BY 4.0 / CC BY-SA 4.0 / CC0 / Public Domain.",
-     "measure": "البحث عن رمز رخصة في نص الكريديت؛ «مجاني» أو «بدون قيود» مش رخصة.",
-     "fix": {
-      "default": "اكتب اسم الرخصة، مش وصف ليها."
-     }
-    },
-    {
-     "id": "credit.source",
-     "title": "لينك صفحة المصدر",
-     "definition": "رابط لصفحة الملف أو المصدر اللي الصورة جاية منه.",
-     "measure": "البحث عن رابط لصفحة ملف ويكيميديا أو للمصدر الأصلي.",
-     "fix": {
-      "default": "حط لينك صفحة الملف نفسها، مش لينك الصورة المباشر."
-     }
-    }
-   ]
-  }
- },
- "hard_blockers": [
-  "1.1",
-  "1.2",
-  "1.4",
-  "1.7",
-  "1.8",
-  "2.2",
-  "2.3",
-  "2.4",
-  "2.5",
-  "2.6",
-  "2.7",
-  "2.8",
-  "2.9"
- ],
- "page_types": {
-  "purpose": "المعيار الصح يتطبّق على نوعه: المقال بمعيار المقال، الفهرس بمعيار الفهرس، الخدمية تخرج من السايت ماب بالنوع مش بالفشل.",
-  "detect_rule": "قاعدة عامة واحدة على أي موقع (مفيش exclude_patterns): خدمية لو المسار فيه privacy|disclaimer|terms|contact|about|404|login|search|redirect أو (كلمات<150 وروابط<8) · فهرس لو المسار / أو ينتهي index.html أو (روابط داخلية≥10 وكلمات<400) أو archive|category|tag|label · غير كده مقال. · تحويل (redirect) لو الصفحة فيها meta refresh أو canonical على صفحة تانية · خطأ (service) لو المسار 404/not-found/error. · الإعلان: <meta name=page-type> يغلب التخمين. سياسة (policy) لو المسار فيه privacy|disclaimer|terms|disclosure|affiliate. · الإفصاح (disclosure|affiliate) = policy بتغطية كاملة؛ privacy|terms|disclaimer|about = info (تقني بس). بلوجر: قواعد url_rules.",
-  "types": {
-   "article": {
-    "label": "مقال",
-    "criteria": [
-     "oq.1",
-     "oq.2",
-     "oq.3",
-     "oq.4",
-     "oq.5b",
-     "oq.6",
-     "oq.7",
-     "oq.8",
-     "oq.9",
-     "oq.10",
-     "oq.11",
-     "oq.12"
+    "calc_operators_legacy": [
+      "×",
+      "÷"
     ],
-    "sitemap": "include_if_pass"
-   },
-   "index": {
-    "label": "فهرس",
-    "criteria": [
-     "pt.status",
-     "pt.canonical",
-     "pt.title",
-     "pt.desc",
-     "pt.hreflang",
-     "oq.6",
-     "oq.12"
-    ],
-    "sitemap": "include_if_pass",
-    "note": "صفحات الفهرس بتتقاس على البنود التقنية والقابلية للفهرسة بس: 200، canonical، عنوان، وصف، hreflang، روابط ميتة، alt. مش بتتقاس على عدد الكلمات ولا المؤسسات ولا الروابط الداخلية ولا الجملة الحسابية."
-   },
-   "service": {
-    "label": "خدمية",
-    "criteria": [
-     "pt.status",
-     "pt.canonical",
-     "pt.desc"
-    ],
-    "sitemap": "exclude_by_type",
-    "note": "· مسارات 404/not-found/error بتتصنّف خدمية حتى لو فيها محتوى."
-   },
-   "redirect": {
-    "label": "تحويل",
-    "criteria": [],
-    "sitemap": "exclude_by_type",
-    "note": "صفحة بتحوّل لمكان تاني (meta refresh أو canonical مختلف). مش مقال ومش فاشلة: مستبعدة بالنوع، خارج مقام المقالات وخارج قايمة الفاشلة."
-   },
-   "category": {
-    "label": "فئة",
-    "criteria": [
-     "pt.status",
-     "pt.canonical",
-     "pt.title",
-     "pt.desc",
-     "pt.hreflang",
-     "oq.6",
-     "oq.12",
-     "pt.cat_intro",
-     "pt.cat_items_described",
-     "pt.cat_quality"
-    ],
-    "sitemap": "include_if_pass",
-    "note": "مقدمة بتشرح القسم وكل عنصر له وصف واللينكات صح. مفيش حد كلمات. pass/fail على الوجود، والجودة not_measured (مراجعة بشرية)."
-   },
-   "hub": {
-    "label": "جذر قسم",
-    "criteria": [
-     "pt.status",
-     "pt.canonical",
-     "pt.title",
-     "pt.desc",
-     "pt.hreflang",
-     "oq.6",
-     "oq.12",
-     "pt.cat_intro",
-     "pt.cat_items_described",
-     "pt.cat_quality"
-    ],
-    "sitemap": "include_if_pass",
-    "note": "زي الفئة. مفيش حد كلمات. pass/fail على الوجود، والجودة not_measured (مراجعة بشرية)."
-   },
-   "policy": {
-    "label": "سياسة/إفصاح",
-    "criteria": [
-     "pt.status",
-     "pt.canonical",
-     "pt.title",
-     "pt.desc",
-     "pt.hreflang",
-     "oq.6",
-     "oq.12",
-     "pt.pol_author",
-     "pt.pol_prices",
-     "pt.pol_selection",
-     "pt.pol_commission",
-     "pt.pol_verify",
-     "pt.pol_updated",
-     "pt.pol_quality"
-    ],
-    "sitemap": "include_if_pass",
-    "note": "تغطية إلزامية للنقاط الست، على صفحات الإفصاح (disclosure/affiliate) أو المعلنة policy بالـmeta. مفيش حد كلمات. pass/fail على الوجود، والجودة not_measured (مراجعة بشرية)."
-   },
-   "product": {
-    "label": "منتج",
-    "criteria": [
-     "oq.2",
-     "oq.3",
-     "oq.4",
-     "oq.6",
-     "oq.7",
-     "oq.8",
-     "oq.9",
-     "oq.10",
-     "oq.11",
-     "oq.12"
-    ],
-    "sitemap": "include_if_pass",
-    "note": "زي المقال من غير oq.1 (1200 كلمة) وoq.5 (جملة الحساب): الاتنين مشالين من المقام خالص (مش not_measured). باقي البنود pass/fail عادي، وصفحة منتج كويسة تقدر تبقى pass. (قرار Main 21:47)"
-   },
-   "info": {
-    "label": "صفحة معلومات",
-    "criteria": [
-     "pt.status",
-     "pt.canonical",
-     "pt.title",
-     "pt.desc",
-     "pt.hreflang",
-     "oq.6"
-    ],
-    "sitemap": "include_if_pass",
-    "note": "privacy/terms/disclaimer/about: بتتقاس تقنيًا بس (200، canonical، عنوان، وصف، روابط)، من غير تغطية ولا حد كلمات. (قرار Main 21:47)"
-   }
+    "calc_requires_equals": true,
+    "calc_requires_latin_digits": false,
+    "min_alt_len": 8,
+    "max_redirect_hops": 2,
+    "min_meta_desc_len": 50,
+    "max_meta_desc_len": 200,
+    "googlebot_body_ratio": 0.6,
+    "mobile_body_ratio": 0.8,
+    "max_head_scripts": 1,
+    "max_stylesheets": 4,
+    "max_image_kb": 250,
+    "lcp_max_seconds": 2.5,
+    "inp_max_ms": 200,
+    "cls_max": 0.1,
+    "sample_pages": 5,
+    "link_check_cap": 20,
+    "external_check_cap": 40,
+    "request_delay_s": 1.5,
+    "threads": 2,
+    "crawl_budget_s": 90,
+    "request_delay_fast_s": 0.3,
+    "max_urls_per_domain": 1,
+    "min_independent_numbers": 2
   },
-  "noindex_rule": {
-   "content": "ممنوع noindex على صفحات المحتوى.",
-   "redirect": "noindex مسموح ومطلوب لصفحات التحويل والأدوات.",
-   "index": "noindex مسموح لصفحات الفهرس لكنه مش مطلوب: صفحة الفهرس بتفضل في السايت ماب لو عدّت معيار الفهرس، لأنها الباب اللي بيوصّل جوجل للمقالات.",
-   "note": "تعارض مفتوح: أمر «noindex مطلوب لصفحات الفهرس» مع أمر «الفهرس مايتشالش من السايت ماب» — التنفيذ الحالي: الفهرس يفضل مفهرس ويدخل السايت ماب؛ التحويل والأدوات تتشال."
-  },
-  "thresholds_extra": {
-   "min_index_links": 10,
-   "min_index_words": 150,
-   "min_title_len": 10,
-   "min_intro_words": 60,
-   "min_item_desc_words": 8
-  },
-  "declaration": {
-   "meta": "<meta name=\"page-type\" content=\"article|category|policy|hub|product\">",
-   "absent": "من غير إعلان: التصنيف بالتخمين القديم، والصفحة اللي تطلع مقال بتتعلّم unclassified وتتقاس كمقال.",
-   "conflict": "لو معلن category/hub/policy والصفحة 1200+ كلمة وأقل من 10 روابط داخلية: تحذير page.type_conflict في النتيجة (مش فشل)."
-  },
-  "policy_coverage": [
-   {
-    "id": "author",
-    "title": "مين بيكتب",
-    "keywords": [
-     "من نحن",
-     "من يكتب",
-     "فريق التحرير",
-     "كاتب",
-     "who writes",
-     "who we are",
-     "our team",
-     "author",
-     "about the team"
-    ]
-   },
-   {
-    "id": "prices",
-    "title": "إزاي تُقرأ الأسعار ومن إمتى",
-    "keywords": [
-     "الاسعار",
-     "سعر",
-     "prices",
-     "pricing",
-     "price"
-    ]
-   },
-   {
-    "id": "selection",
-    "title": "إزاي تُختار المنتجات",
-    "keywords": [
-     "نختار",
-     "اختيار المنتجات",
-     "معايير الاختيار",
-     "how we choose",
-     "how we select",
-     "selection"
-    ]
-   },
-   {
-    "id": "commission",
-    "title": "تأثير العمولة",
-    "keywords": [
-     "عمولة",
-     "العمولات",
-     "commission",
-     "affiliate"
-    ]
-   },
-   {
-    "id": "verify",
-    "title": "إزاي يتحقق القارئ بنفسه",
-    "keywords": [
-     "تتحقق بنفسك",
-     "تحقق بنفسك",
-     "verify yourself",
-     "check yourself",
-     "verify it yourself",
-     "تاكد بنفسك"
-    ]
-   },
-   {
-    "id": "updated",
-    "title": "تاريخ آخر تحديث",
-    "keywords": [
-     "اخر تحديث",
-     "تم التحديث",
-     "last updated",
-     "updated on",
-     "updated:"
-    ]
-   }
-  ],
-  "criteria_titles": {
-   "pt.cat_intro": "مقدمة بتشرح القسم (حد أدنى كلمات المقدمة)",
-   "pt.cat_items_described": "كل عنصر له وصف (تقريبي: نص كافي لكل رابط)",
-   "pt.cat_quality": "جودة شرح المقدمة والأوصاف (مراجعة بشرية)",
-   "pt.pol_quality": "جودة تغطية السياسة (مراجعة بشرية)",
-   "pt.pol_author": "تغطية: مين بيكتب",
-   "pt.pol_prices": "تغطية: إزاي تُقرأ الأسعار ومن إمتى",
-   "pt.pol_selection": "تغطية: إزاي تُختار المنتجات",
-   "pt.pol_commission": "تغطية: تأثير العمولة",
-   "pt.pol_verify": "تغطية: إزاي يتحقق القارئ بنفسه",
-   "pt.pol_updated": "تغطية: تاريخ آخر تحديث"
-  },
-  "policy_coverage_langs": [
-   "ar",
-   "en"
-  ],
-  "url_rules": {
-   "note": "قواعد تصنيف من الـURL لبلوجر بس (النطاقات blogspot). الـmeta المعلن بيغلبها. معمولة عشان منلمسش قوالب بلوجر.",
-   "blogger": [
-    {
-     "pattern": "^/\\d{4}/\\d{2}/[^/]+\\.html$",
-     "type": "article"
-    },
-    {
-     "pattern": "^/p/[^/]+\\.html$",
-     "type": "hub",
-     "by_name": [
+  "sources": {
+    "wiki_family": [
+      "wikipedia.org",
+      "wikimedia.org",
+      "wiktionary.org",
+      "wikisource.org",
+      "wikidata.org",
+      "wikiquote.org",
+      "wikibooks.org",
+      "wikinews.org",
+      "wikiversity.org",
+      "wikivoyage.org"
+    ],
+    "excluded_from_source_count": [
+      "academia.edu",
+      "amazon.eg",
+      "archive.org",
+      "bit.ly",
+      "blogger.com",
+      "blogspot.com",
+      "contra.com",
+      "dev.to",
+      "ef.com",
+      "facebook.com",
+      "fiverr.com",
+      "freelancer.com",
+      "github.io",
+      "google.com",
+      "googleapis.com",
+      "gstatic.com",
+      "gumroad.com",
+      "guru.com",
+      "instagram.com",
+      "issuu.com",
+      "kafiil.com",
+      "khamsat.com",
+      "leanpub.com",
+      "linkedin.com",
+      "mastodon.social",
+      "mataroa.blog",
+      "medium.com",
+      "mostaql.com",
+      "msalah3003-blip.github.io",
+      "peopleperhour.com",
+      "pinterest.com",
+      "schema.org",
+      "scribd.com",
+      "substack.com",
+      "t.me",
+      "telegra.ph",
+      "telegram.me",
+      "threads.net",
+      "tiktok.com",
+      "tumblr.com",
+      "twitter.com",
+      "upwork.com",
+      "w3.org",
+      "weebly.com",
+      "windows.net",
+      "workers.dev",
+      "x.com",
+      "youtu.be",
+      "youtube.com"
+    ],
+    "etld_rule": "المؤسسة = eTLD+1. النطاقات الفرعية لنفس الدومين = مصدر واحد. عائلة ويكيميديا = مصدر واحد.",
+    "excluded_exceptions": [
       {
-       "name": "disclosure|affiliate",
-       "type": "policy"
+        "domain": "amazon.eg",
+        "applies_to_hosts": [
+          "9amazon.blogspot.com"
+        ],
+        "reason": "موضوع مدونة 9amazon هو أمازون مصر نفسها، فصفحات amazon.eg الرسمية (المساعدة والسياسات) مصدر أولي للموضوع وبتتحسب. على أي مدونة تانية amazon.eg متجر ومستبعد. ef.com مفيش له استثناء: مدرسة لغات تجارية والموضوع تعلم الإنجليزي عمومًا مش الشركة. (قرار Main 15 ديسمبر 01:48)"
+      }
+    ],
+    "excluded_note": "أسواق الخدمات والمتاجر والمنصات (fiverr, kafiil, upwork, guru, freelancer, mostaql, khamsat, peopleperhour, contra, gumroad, amazon.eg, ef.com, weebly.com, windows.net) مستبعدة لأنها أزرار طلب أو متاجر أو منصات مش مصادر مؤسسية. doi.org محسوبة (محوّل لورقة منشورة). استثناء واحد في excluded_exceptions.",
+    "bot_wall_domains": [
+      "britannica.com",
+      "ice.org.uk",
+      "sciencedirect.com",
+      "iea.org",
+      "aia.org",
+      "commons.wikimedia.org",
+      "wikipedia.org",
+      "springer.com",
+      "nature.com",
+      "jstor.org",
+      "tandfonline.com",
+      "sagepub.com",
+      "scielo.br",
+      "ncbi.nlm.nih.gov",
+      "who.int"
+    ]
+  },
+  "stage_names": {
+    "1": "الدومين والاستضافة والأمان",
+    "2": "إعدادات الزحف والفهرسة",
+    "3": "بنية الموقع والروابط",
+    "4": "المحتوى وSEO الداخلي",
+    "5": "الأداء وتجربة المستخدم",
+    "6": "الثقة والبيانات المنظمة"
+  },
+  "scoring": {
+    "google": {
+      "formula": "pass/(pass+fail)*100",
+      "excluded_from_denominator": [
+        "not_measured",
+        "na"
+      ],
+      "bands_ref": "bands",
+      "blocker_rule": "أي بند blocker فاشل يمنع وصف الموقع بالجاهزية مهما كانت النسبة."
+    },
+    "overqualified": {
+      "formula": "pages_passing_all_12/pages*100",
+      "variants": {
+        "legacy": "oq.1..oq.12 مع oq.5",
+        "any_operator": "oq.1..oq.12 مع oq.5b"
+      }
+    },
+    "status_values": [
+      "pass",
+      "fail",
+      "not_measured",
+      "na"
+    ]
+  },
+  "gate": {
+    "mode": "all_measurable",
+    "purpose": "بوابة الجودة: الصفحة متدخلش الـsitemap ولا قايمة IndexNow غير لو عدّت كل بند قابل للقياس.",
+    "criteria": [
+      "oq.1",
+      "oq.2",
+      "oq.3",
+      "oq.4",
+      "oq.5b",
+      "oq.6",
+      "oq.7",
+      "oq.8",
+      "oq.9",
+      "oq.10",
+      "oq.11",
+      "oq.12"
+    ],
+    "site_blockers": [
+      "1.1",
+      "1.2",
+      "1.4",
+      "1.7",
+      "1.8",
+      "2.2",
+      "2.4",
+      "2.5",
+      "2.6"
+    ],
+    "criteria_note": "كل البنود القابلة للقياس للصفحة (الـ12) + معيار الصفحة + canonical على نفسها + 200 + من غير noindex، والموقع مفيهوش مانع حرج فاشل.",
+    "warnings": "أي بند غير مقيس بيظهر كتحذير ومش بيأهل الصفحة تلقائيًا — الأهلية بتتحسب على المقيس بس، والباقي بيظهر في الشاشة.",
+    "ceiling_note": "القايمة دي أرضية مش سقف: أي حاجة تانية تمنع الفهرسة تتضاف كبند جديد في نفس الملف.",
+    "fail_open": {
+      "rule": "لو الفاحص وقع أو مخرجاته مش موجودة أو أقدم من الحد، السايت ماب يفضل زي آخر نسخة ناجحة وميتكتبش فاضي أبدًا.",
+      "max_output_age_hours": 36,
+      "never_write_empty": true,
+      "on_error": "اطبع السبب واخرج بكود غير صفر من غير ما تلمس الملف الحالي."
+    },
+    "sitemap_policy": {
+      "builder": "build_sitemap.py",
+      "include": "sitemap-gated.xml: الصفحات المؤهلة فقط — للقياس وأولوية التقديم، مش للاستبدال",
+      "exclude_patterns": [
+        "/$",
+        "/index\\.html$",
+        "/404\\.html$",
+        "/en/$",
+        "/ar/$",
+        "/feed",
+        "/search",
+        "/label/",
+        "/tag/",
+        "/category/",
+        "\\?"
+      ],
+      "indexnow_list": "indexnow.txt من نفس المخرج المؤهل",
+      "min_urls": 1,
+      "role": "البوابة بتقرر أولوية التقديم لجوجل (طلب فهرسة · IndexNow · أولوية)، مش إخفاء صفحات. sitemap.xml الحقيقي بيفضل فيه كل الصفحات. sitemap-gated.xml أداة قياس بس — ميتحطش في robots.txt ولا يتقدم لجوجل كسايت ماب بديل."
+    },
+    "noindex": "ممنوع يتضاف noindex لأي صفحة من غير قرار محمد — البوابة بتستبعد من الـsitemap بس.",
+    "site_blockers_note": "دي بس الموانع اللي بتوقف الموقع كله. noindex وcanonical بيتحسبوا لكل صفحة لوحدها، مش على الموقع كله.",
+    "reporting": "results.json بيفصل نسبة تأهل المقالات لوحدها ونسبة صفحات الفهرس لوحدها، عشان رقم الموقع يبقى عن المقالات."
+  },
+  "bands": [
+    {
+      "min": 95,
+      "key": "ready",
+      "label": "جاهز للمنافسة"
+    },
+    {
+      "min": 80,
+      "key": "technically_ready",
+      "label": "جاهز تقنيًا"
+    },
+    {
+      "min": 60,
+      "key": "needs_fixes",
+      "label": "محتاج إصلاحات"
+    },
+    {
+      "min": 0,
+      "key": "not_ready",
+      "label": "غير جاهز"
+    }
+  ],
+  "groups": {
+    "google": {
+      "title": "جاهزية جوجل — 56 بند في 6 مراحل",
+      "count": 56,
+      "items": [
+        {
+          "id": "1.1",
+          "stage": 1,
+          "title": "الموقع يعمل دون أخطاء",
+          "definition": "الصفحة الرئيسية وصفحات المحتوى الأساسية تفتح بلا أخطاء خادم.",
+          "measure": "طلب الصفحة الرئيسية و5 صفحات محتوى: تنجح لو كل الردود أقل من 400.",
+          "blocker": true,
+          "fix": {
+            "blogger": "Blogger: الإعدادات ← الأساسي، وتأكد إن المدونة مش محذوفة ولا معلّقة، وافتح كل صفحة من قائمة الصفحات.",
+            "github": "GitHub: Actions ← آخر نشر Pages، وشوف لو الـdeploy فشل. المشروع لازم يطلع index.html من الفرع المنشور."
+          }
+        },
+        {
+          "id": "1.2",
+          "stage": 1,
+          "title": "HTTPS وشهادة SSL سليمة",
+          "definition": "الموقع يفتح على https بشهادة صالحة.",
+          "measure": "طلب https:// للموقع مع تحقق الشهادة؛ فشل الشهادة = فشل.",
+          "blocker": true,
+          "fix": {
+            "blogger": "Blogger: الإعدادات ← HTTPS ← متاح: مفعّل.",
+            "github": "GitHub: Settings ← Pages ← Enforce HTTPS، واستنى إصدار الشهادة."
+          }
+        },
+        {
+          "id": "1.3",
+          "stage": 1,
+          "title": "إصدار أساسي موحد للدومين",
+          "definition": "نسخة واحدة فقط تعمل (www أو بدون www) والتانية تحوّل لها.",
+          "measure": "طلب النسختين ومقارنة الرد: تحويل من واحدة للتانية = ناجح؛ النسختين بيرجعوا 200 = فاشل.",
+          "blocker": false,
+          "fix": {
+            "blogger": "Blogger: عنوان المدونة في الإعدادات هو المصدر الوحيد؛ شيل أي دومين مخصص مكرر.",
+            "github": "GitHub: الدومين على github.io بس، مفيش نسخة www، فالبند مقبول تلقائيًا."
+          }
+        },
+        {
+          "id": "1.4",
+          "stage": 1,
+          "title": "روابط HTTP تحول إلى HTTPS",
+          "definition": "أي طلب على http يتحول إلى https.",
+          "measure": "طلب http:// ومتابعة أول رد: تحويل إلى https = ناجح.",
+          "blocker": true,
+          "fix": {
+            "blogger": "Blogger: الإعدادات ← HTTPS ← إعادة التوجيه: مفعّل.",
+            "github": "GitHub: Enforce HTTPS مفعّل في Settings ← Pages."
+          }
+        },
+        {
+          "id": "1.5",
+          "stage": 1,
+          "title": "لا توجد حلقات تحويل",
+          "definition": "سلسلة التحويل لا ترجع لنفس الرابط.",
+          "measure": "متابعة سلسلة التحويل مع رصد أي رابط مكرر؛ حلقة = فاشل.",
+          "blocker": false,
+          "fix": {
+            "blogger": "Blogger: شيل الدومين المخصص المكرر أو إعداد HTTPS المتعارض.",
+            "github": "GitHub: شيل أي redirect rule في _redirects أو في Cloudflare بترجع لنفس المسار."
+          }
+        },
+        {
+          "id": "1.6",
+          "stage": 1,
+          "title": "السيرفر مستقر بلا أخطاء 5xx",
+          "definition": "لا أخطاء خادم في أي صفحة مقاسة.",
+          "measure": "تجميع أكواد كل الطلبات: أي 5xx = فاشل.",
+          "blocker": false,
+          "fix": {
+            "blogger": "Blogger: أخطاء 5xx من المنصة نفسها؛ أعد الفحص بعد ساعة وسجّل النتيجة.",
+            "github": "GitHub: أخطاء 5xx من Pages؛ أعد النشر وشوف حالة Pages."
+          }
+        },
+        {
+          "id": "1.7",
+          "stage": 1,
+          "title": "الصفحات المهمة تعيد 200",
+          "definition": "الرئيسية وصفحات المحتوى وملف الخريطة كلهم 200.",
+          "measure": "طلب الرئيسية + الصفحات + sitemap.xml: كلهم 200 = ناجح.",
+          "blocker": true,
+          "fix": {
+            "blogger": "Blogger: تأكد إن كل مقال منشور (مش مسودة) وإن sitemap.xml بيرجع 200.",
+            "github": "GitHub: تأكد إن index.html موجود في جذر المشروع وإن sitemap.xml متولّد ومرفوع."
+          }
+        },
+        {
+          "id": "1.8",
+          "stage": 1,
+          "title": "لا صفحات أساسية تتطلب تسجيل دخول",
+          "definition": "مفيش 401 أو 403 على أي صفحة أساسية.",
+          "measure": "رصد أكواد 401/403 في العينة: أي واحدة = فاشل.",
+          "blocker": true,
+          "fix": {
+            "blogger": "Blogger: الإعدادات ← الخصوصية ← «مرئي لمحركات البحث»: مفعّل، والمدونة مش خاصة.",
+            "github": "GitHub: المشروع عام (Public) وPages منشور للعامة، مش Private."
+          }
+        },
+        {
+          "id": "2.1",
+          "stage": 2,
+          "title": "robots.txt موجود أو إعداداته صحيحة",
+          "definition": "الملف موجود، أو غايته إن مفيش أي حجب.",
+          "measure": "طلب /robots.txt: 200 وفيه محتوى = ناجح؛ 404 مع صفر حجب = ناجح بملاحظة؛ 404 مع حجب = فاشل.",
+          "blocker": false,
+          "fix": {
+            "blogger": "Blogger: robots.txt بيتولد تلقائيًا؛ إعدادات ← برامج الزحف: متحطش robots مخصص بيمنع.",
+            "github": "GitHub: ضيف robots.txt في الجذر فيه Sitemap: وأي Allow مطلوب."
+          }
+        },
+        {
+          "id": "2.2",
+          "stage": 2,
+          "title": "Robots.txt لا يمنع الصفحات المهمة",
+          "definition": "مفيش Disallow على الجذر أو على مسارات المقالات.",
+          "measure": "قراءة قواعد Disallow: Disallow: / أو مسار مقالات = فاشل.",
+          "blocker": true,
+          "fix": {
+            "blogger": "Blogger: إعدادات ← برامج الزحف والفهرسة ← robots.txt مخصص: شيل أي Disallow: /.",
+            "github": "GitHub: راجع robots.txt وشيل أي Disallow على / أو على مجلد المقالات."
+          }
+        },
+        {
+          "id": "2.3",
+          "stage": 2,
+          "title": "لا يوجد Meta Noindex غير مقصود",
+          "definition": "مفيش وسم noindex على أي صفحة أساسية.",
+          "measure": "قراءة meta robots في العينة: أي noindex = فاشل.",
+          "blocker": true,
+          "fix": {
+            "blogger": "Blogger: إعدادات ← برامج الزحف ← رؤوس robots مخصصة: شيل noindex، وتأكد إن المدونة مش خاصة.",
+            "github": "GitHub: شيل <meta name=robots content=noindex> من القالب أو من الصفحة."
+          }
+        },
+        {
+          "id": "2.4",
+          "stage": 2,
+          "title": "لا يوجد X-Robots-Tag مانع",
+          "definition": "ترويسة الاستجابة مش بتمنع الفهرسة.",
+          "measure": "قراءة ترويسة x-robots-tag في كل رد: أي noindex = فاشل.",
+          "blocker": true,
+          "fix": {
+            "blogger": "Blogger: مش بيتحكم فيه من المدونة؛ لو ظهر فاتصل بالدعم أو غيّر الدومين المخصص.",
+            "github": "GitHub: شيل أي ترويسة X-Robots-Tag من Cloudflare أو من إعدادات المستودع."
+          }
+        },
+        {
+          "id": "2.5",
+          "stage": 2,
+          "title": "Googlebot يصل إلى المحتوى الأساسي",
+          "definition": "زحف Googlebot بيوصل لنفس المحتوى اللي بيشوفه الزائر.",
+          "measure": "طلب بوكيل Googlebot ومقارنة حجم الجسم مع الطلب العادي: 200 وحجم ≥ 60% = ناجح.",
+          "blocker": true,
+          "fix": {
+            "blogger": "Blogger: شيل أي حجب جغرافي أو تحقق قبل المحتوى، وتأكد إن التعليقات مش بتخفي النص.",
+            "github": "GitHub: مفيش حجب؛ لو فيه Cloudflare challenge على المسار شيله للزوار العاديين."
+          },
+          "threshold_ref": "googlebot_body_ratio"
+        },
+        {
+          "id": "2.6",
+          "stage": 2,
+          "title": "المحتوى الأساسي يظهر لمحرك البحث",
+          "definition": "النص الأساسي موجود في HTML اللي بيوصل لمحرك البحث، مش متولّد بالكامل بعد التحميل.",
+          "measure": "مقارنة كلمات HTML الخام بكلمات الصفحة: النص موجود = ناجح؛ الصفحة هيكل فاضي = غير مقيس (يحتاج تنفيذ JS).",
+          "blocker": true,
+          "fix": {
+            "blogger": "Blogger: المحتوى في HTML أصلًا؛ لو الصفحة بتعتمد على جافاسكربت خارجي انقل النص للقالب.",
+            "github": "GitHub: لو الصفحة SPA، أضف prerender أو HTML ثابت للمحتوى الأساسي."
+          }
+        },
+        {
+          "id": "2.7",
+          "stage": 2,
+          "title": "لا توجد أخطاء Canonical",
+          "definition": "كل صفحة ليها canonical، ومش بيشاور على دومين تاني.",
+          "measure": "قراءة canonical في العينة: ناقص أو على هوست مختلف = فاشل.",
+          "blocker": true,
+          "fix": {
+            "blogger": "Blogger: canonical بيتولد تلقائي؛ متحطش canonical يدوي على دومين تاني في القالب.",
+            "github": "GitHub: ضيف <link rel=canonical> في head لكل صفحة يشاور على نفسها."
+          }
+        },
+        {
+          "id": "2.8",
+          "stage": 2,
+          "title": "كل صفحة أساسية تستخدم Canonical صحيح",
+          "definition": "الـcanonical يساوي رابط الصفحة نفسه.",
+          "measure": "مقارنة canonical بالرابط بعد التطبيع: اختلاف = فاشل.",
+          "blocker": true,
+          "fix": {
+            "blogger": "Blogger: لو canonical بيشاور على نسخة www والرابط بدونها، ظبط إعداد الدومين.",
+            "github": "GitHub: تأكد إن canonical فيه المسار الكامل والامتداد الصح (.html)."
+          }
+        },
+        {
+          "id": "2.9",
+          "stage": 2,
+          "title": "لا صفحات مهمة محجوبة بإعدادات المنصة",
+          "definition": "مفيش حجب من إعدادات المنصة نفسها.",
+          "measure": "تركيب: 2.3 و2.4 و2.1 سليمة والخريطة 200 = ناجح.",
+          "blocker": true,
+          "fix": {
+            "blogger": "Blogger: راجع الخصوصية وبرامج الزحف مع بعض؛ أي تعارض بينهم بيسد الفهرسة.",
+            "github": "GitHub: راجع إعدادات Pages وrobots والترويسات مرة واحدة."
+          }
+        },
+        {
+          "id": "3.1",
+          "stage": 3,
+          "title": "يوجد Sitemap صحيح",
+          "definition": "ملف خريطة موقع سليم فيه روابط الصفحات.",
+          "measure": "طلب /sitemap.xml: 200 وفيه رابط واحد على الأقل (أو فهرس خرائط) = ناجح.",
+          "blocker": false,
+          "fix": {
+            "blogger": "Blogger: sitemap.xml بيتولد تلقائي؛ اتأكد إنه بيرجع 200 وفيه المقالات.",
+            "github": "GitHub: ولّد sitemap.xml فيه كل صفحات المحتوى وحطه في الجذر."
+          }
+        },
+        {
+          "id": "3.2",
+          "stage": 3,
+          "title": "Sitemap يحتوي على الصفحات الأساسية فقط",
+          "definition": "مفيش روابط بحث أو وسوم أو مكررات.",
+          "measure": "فحص روابط الخريطة: أي رابط فيه باراميتر أو مكرر = فاشل.",
+          "blocker": false,
+          "fix": {
+            "blogger": "Blogger: استخدم /sitemap.xml الأساسي، وشيل خرائط الصفحات اليدوية الزايدة.",
+            "github": "GitHub: استثني صفحات البحث والوسوم من توليد الخريطة."
+          }
+        },
+        {
+          "id": "3.3",
+          "stage": 3,
+          "title": "الصفحات المهمة مرتبطة بروابط داخلية",
+          "definition": "كل صفحة مهمة ليها روابط داخلية كافية.",
+          "measure": "عدّ الروابط الداخلية في كل صفحة عينة: أقل من 5 = فاشل.",
+          "blocker": false,
+          "fix": {
+            "blogger": "Blogger: ضيف في كل مقال 3-5 روابط لمقالات تانية في نفس المدونة + رابط الرئيسية.",
+            "github": "GitHub: ضيف بلوك «اقرأ كمان» في كل صفحة فيه روابط لصفحات تانية."
+          },
+          "threshold_ref": "min_internal_links_page"
+        },
+        {
+          "id": "3.4",
+          "stage": 3,
+          "title": "لا توجد صفحات يتيمة مهمة",
+          "definition": "كل صفحة في الخريطة ليها رابط داخلي بيوصلها.",
+          "measure": "زحف محدود للصفحات وربطها بالخريطة: أحدث الروابط اللي ملهاش رابط داخلي = فاشل، ولو الزحف مش كفاية = غير مقيس.",
+          "blocker": false,
+          "fix": {
+            "blogger": "Blogger: الصفحات الثابتة بتحتاج لينك في القائمة أو الفوتر.",
+            "github": "GitHub: ضيف صفحة فهرس بتوصل لكل صفحة، أو لينك من الرئيسية."
+          }
+        },
+        {
+          "id": "3.5",
+          "stage": 3,
+          "title": "لا توجد روابط داخلية مكسورة",
+          "definition": "مفيش رابط داخلي بيرجع 4xx أو 5xx.",
+          "measure": "كل رابط داخلي وكل رابط خارجي في الصفحات المقاسة بيترجع 200 (أو 2xx) فعلية. الـ200 الناعم (صفحة خطأ بترجع 200، أو عنوانها فيه not found/404) بيتحسب ميت. 401/403/429 = حجب، مش دليل إن الرابط ميت، وبيتسجل «غير متحقق». السقف: link_check_cap للداخلي وexternal_check_cap للخارجي.",
+          "blocker": false,
+          "fix": {
+            "blogger": "Blogger: شيل الروابط المكسورة أو صحّح مسارها.",
+            "github": "GitHub: صحّح المسارات النسبية، خصوصًا لو الصفحة اتنقلت."
+          },
+          "threshold_ref": "link_check_cap"
+        },
+        {
+          "id": "3.6",
+          "stage": 3,
+          "title": "لا توجد سلاسل تحويلات طويلة",
+          "definition": "أقصى تحويلين.",
+          "measure": "متابعة السلاسل: أكثر من تحويلين = فاشل.",
+          "blocker": false,
+          "fix": {
+            "blogger": "Blogger: اختار إعداد دومين واحد وHTTPS واحد بس.",
+            "github": "GitHub: شيل أي تحويل وسيط في _redirects."
+          },
+          "threshold_ref": "max_redirect_hops"
+        },
+        {
+          "id": "3.7",
+          "stage": 3,
+          "title": "روابط URL واضحة وثابتة",
+          "definition": "المسار مفهوم ومش مولّد آليًا. ينطبق هذا البند على المدونات غير العربية فقط؛ المدونات العربية التي عناوين مقالاتها بالعربية = لا ينطبق (N/A) لأن Blogger يولّد blog-post_# تلقائيًا.",
+          "measure": "للمدونات غير العربية: باراميترات أو أسماء مولّدة (blog-post_12) = فاشل. للمدونات العربية بعناوين عربية: لا ينطبق؛ لا يُطلب تحويل العنوان العربي يدويًا إلى حروف لاتينية.",
+          "blocker": false,
+          "fix": {
+            "blogger": "للمدونات غير العربية: إعدادات المقال ← رابط مخصص، استخدم كلمة مفتاحية بدل الرقم. المدونة العربية التي عناوين مقالاتها بالعربية: لا يلزم تغيير الرابط المولّد.",
+            "github": "GitHub: أسماء ملفات بمعنى بدل أرقام أو مسارات عشوائية."
+          },
+          "applies_to": {
+            "any": [
+              {
+                "field": "platform",
+                "operator": "ne",
+                "value": "blogger"
+              },
+              {
+                "all": [
+                  {
+                    "field": "platform",
+                    "operator": "eq",
+                    "value": "blogger"
+                  },
+                  {
+                    "field": "site_language",
+                    "operator": "ne",
+                    "value": "ar"
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "id": "3.8",
+          "stage": 3,
+          "title": "صفحات الفلاتر والبحث لا تنشئ تكرارًا",
+          "definition": "صفحات البحث والفلترة محجوبة عن الزحف.",
+          "measure": "فحص robots: /search محجوب في Blogger أو مفيش صفحات فلترة مولّدة = ناجح.",
+          "blocker": false,
+          "fix": {
+            "blogger": "Blogger: robots الافتراضي بيحجب /search؛ متشيلهوش.",
+            "github": "GitHub: مفيش صفحات بحث مولّدة؛ لو فيه، احجبها في robots."
+          }
+        },
+        {
+          "id": "3.9",
+          "stage": 3,
+          "title": "التصنيفات والأقسام منظمة",
+          "definition": "فيه تصنيفات حقيقية بتجمع المقالات.",
+          "measure": "طلب صفحة تصنيف: 200 وفيها مقالات = ناجح.",
+          "blocker": false,
+          "fix": {
+            "blogger": "Blogger: استخدم Labels وحط ليها روابط ظاهرة.",
+            "github": "GitHub: اعمل صفحات أقسام أو وسوم بتربط المقالات."
+          }
+        },
+        {
+          "id": "3.10",
+          "stage": 3,
+          "title": "توجد صفحة 404 مناسبة",
+          "definition": "رابط غلط بيرجع 404 بصفحة مفهومة.",
+          "measure": "طلب رابط غير موجود: 404 وصفحة فيها هوية الموقع = ناجح.",
+          "blocker": false,
+          "fix": {
+            "blogger": "Blogger: الإعدادات ← الأخطاء والتحويلات ← صفحة 404 مخصصة.",
+            "github": "GitHub: ضيف 404.html في الجذر."
+          }
+        },
+        {
+          "id": "4.1",
+          "stage": 4,
+          "title": "كل صفحة لها Title فريد",
+          "definition": "مفيش عنوانين متطابقين.",
+          "measure": "مقارنة عناوين العينة: أي تكرار = فاشل.",
+          "blocker": false,
+          "fix": {
+            "blogger": "Blogger: عدّل عنوان كل مقال؛ متسيبش عنوان القالب الافتراضي.",
+            "github": "GitHub: عنوان مختلف لكل صفحة."
+          }
+        },
+        {
+          "id": "4.2",
+          "stage": 4,
+          "title": "كل صفحة مهمة لها Meta Description مناسب",
+          "definition": "وصف موجود وطوله معقول.",
+          "measure": "فحص الوصف في العينة: ناقص أو أقصر من 50 حرف = فاشل.",
+          "blocker": false,
+          "fix": {
+            "blogger": "Blogger: الإعدادات ← ميتا الوسوم ← تفعيل وصف البحث، ووصف لكل مقال.",
+            "github": "GitHub: ضيف meta description لكل صفحة."
+          },
+          "threshold_ref": "min_meta_desc_len"
+        },
+        {
+          "id": "4.3",
+          "stage": 4,
+          "title": "يوجد H1 واضح",
+          "definition": "H1 واحد بس في كل صفحة.",
+          "measure": "عدّ H1 في كل صفحة: صفر أو أكثر من واحد = فاشل.",
+          "blocker": false,
+          "fix": {
+            "blogger": "Blogger: عنوان المقال H1، ومتشيلهوش من القالب.",
+            "github": "GitHub: H1 واحد في الصفحة، والباقي H2."
+          }
+        },
+        {
+          "id": "4.4",
+          "stage": 4,
+          "title": "العناوين H2 وH3 منظمة",
+          "definition": "عناوين فرعية بتنظم المقال.",
+          "measure": "عدّ H2/H3: أقل من 2 H2 أو ترتيب مكسور = فاشل.",
+          "blocker": false,
+          "fix": {
+            "blogger": "Blogger: استخدم H2 للأقسام وH3 للتفريعات.",
+            "github": "GitHub: نفس القاعدة، ومتحولش نص عادي لعنوان بالشكل بس."
+          }
+        },
+        {
+          "id": "4.5",
+          "stage": 4,
+          "title": "المحتوى أصلي ويقدم قيمة",
+          "definition": "محتوى كافي ومش مكرر.",
+          "measure": "عدد الكلمات ≥ 400 وبدون تكرار = ناجح.",
+          "blocker": false,
+          "fix": {
+            "blogger": "Blogger: أعد كتابة أو استكمل المقال؛ مفيش لصق من مصدر.",
+            "github": "GitHub: وسّع الصفحة بمحتوى أصلي."
+          },
+          "threshold_ref": "min_words_value"
+        },
+        {
+          "id": "4.6",
+          "stage": 4,
+          "title": "المحتوى يجيب عن نية البحث",
+          "definition": "المقال بيجاوب السؤال اللي العنوان بيطرحه.",
+          "measure": "فحص تحريري؛ القياس الآلي مؤشر تقريبي فقط = غير مقيس.",
+          "blocker": false,
+          "fix": {
+            "blogger": "Blogger: راجع المقال بعين السائل: إجابة مباشرة في أول فقرة.",
+            "github": "GitHub: نفس القاعدة."
+          }
+        },
+        {
+          "id": "4.7",
+          "stage": 4,
+          "title": "لا توجد صفحات فارغة",
+          "definition": "مفيش صفحة أقل من 300 كلمة.",
+          "measure": "عدّ الكلمات في العينة: أقل من 300 = فاشل.",
+          "blocker": false,
+          "fix": {
+            "blogger": "Blogger: احذف الصفحات الفارغة أو ادمجها.",
+            "github": "GitHub: احذف الصفحات الفارغة أو ادمجها."
+          },
+          "threshold_ref": "min_words_thin"
+        },
+        {
+          "id": "4.8",
+          "stage": 4,
+          "title": "لا توجد مقالات منسوخة",
+          "definition": "مفيش نص متطابق بين صفحتين.",
+          "measure": "بصمة نصية لكل صفحة: أي تطابق = فاشل.",
+          "blocker": false,
+          "fix": {
+            "blogger": "Blogger: اكتب محتوى مختلف لكل مقال، حتى لو نفس الموضوع.",
+            "github": "GitHub: نفس القاعدة."
+          }
+        },
+        {
+          "id": "4.9",
+          "stage": 4,
+          "title": "الصور محسنة ولها Alt وصفي",
+          "definition": "كل صورة ليها alt وصفي مش عام.",
+          "measure": "فحص alt لكل صورة: ناقص أو أقل من 8 حروف أو كلمة عامة (صورة/image) = فاشل.",
+          "blocker": false,
+          "fix": {
+            "blogger": "Blogger: في محرر المقال، اضغط الصورة ← خصائص ← نص بديل وصفي.",
+            "github": "GitHub: ضيف alt وصفي لكل <img>."
+          },
+          "threshold_ref": "min_alt_len"
+        },
+        {
+          "id": "4.10",
+          "stage": 4,
+          "title": "توجد روابط داخلية ذات صلة",
+          "definition": "روابط داخلية في متن المقال.",
+          "measure": "عدّ الروابط الداخلية لكل مقال: أقل من 3 = فاشل.",
+          "blocker": false,
+          "fix": {
+            "blogger": "Blogger: ضيف 3 روابط لمقالات مرتبطة في نفس الموضوع.",
+            "github": "GitHub: ضيف روابط لمقالات مرتبطة."
+          },
+          "threshold_ref": "min_internal_links_article"
+        },
+        {
+          "id": "4.11",
+          "stage": 4,
+          "title": "معلومات الكاتب أو الجهة الناشرة",
+          "definition": "فيه اسم كاتب أو جهة ناشرة واضحة.",
+          "measure": "فحص schema author أو رابط صفحة «من نحن» = ناجح.",
+          "blocker": false,
+          "fix": {
+            "blogger": "Blogger: أضف صفحة «من نحن» واربطها، واسم الكاتب في المقال.",
+            "github": "GitHub: أضف صفحة عن الموقع واسم الناشر."
+          }
+        },
+        {
+          "id": "4.12",
+          "stage": 4,
+          "title": "مصادر موثوقة للموضوعات",
+          "definition": "المقال بيستشهد بمصادر.",
+          "measure": "عدّ الروابط الخارجية الموثوقة لكل مقال: صفر = فاشل.",
+          "blocker": false,
+          "fix": {
+            "blogger": "Blogger: ضيف مصدر واحد على الأقل لكل مقال، ورابط لصفحة المصدر.",
+            "github": "GitHub: ضيف قسم مصادر في كل صفحة محتوى."
+          }
+        },
+        {
+          "id": "5.1",
+          "stage": 5,
+          "title": "الموقع متوافق مع الهواتف",
+          "definition": "فيه viewport صحيح.",
+          "measure": "فحص meta viewport: لازم width=device-width.",
+          "blocker": false,
+          "fix": {
+            "blogger": "Blogger: القالب لازم يكون فيه وسم viewport؛ اختار قالب متجاوب.",
+            "github": "GitHub: ضيف <meta name=viewport content=width=device-width,initial-scale=1>."
+          }
+        },
+        {
+          "id": "5.2",
+          "stage": 5,
+          "title": "المحتوى الأساسي متاح على نسخة الهاتف",
+          "definition": "نفس المحتوى بيوصل بوكيل موبايل.",
+          "measure": "طلب بوكيل آيفون ومقارنة الكلمات: 200 و≥80% من كلمات الديسكتوب = ناجح.",
+          "blocker": false,
+          "fix": {
+            "blogger": "Blogger: شيل أي بلوك «مش متاح على الموبايل» أو عناصر مخفية بالكامل.",
+            "github": "GitHub: تأكد إن المحتوى مش مخفي بـCSS على الموبايل."
+          },
+          "threshold_ref": "mobile_body_ratio"
+        },
+        {
+          "id": "5.3",
+          "stage": 5,
+          "title": "الصفحات سهلة الاستخدام والتنقل",
+          "definition": "فيه تنقل واضح.",
+          "measure": "عدّ روابط التنقل في الرئيسية: أقل من 3 عناصر تنقل وأقل من 10 روابط داخلية = فاشل.",
+          "blocker": false,
+          "fix": {
+            "blogger": "Blogger: فعّل قائمة تنقل أو صفحات في الهيدر.",
+            "github": "GitHub: ضيف هيدر فيه روابط الأقسام."
+          }
+        },
+        {
+          "id": "5.4",
+          "stage": 5,
+          "title": "الصور مضغوطة",
+          "definition": "حجم الصور مناسب.",
+          "measure": "تنزيل حتى 5 صور وقياس الحجم: أي صورة أكبر من 250 كيلوبايت = فاشل؛ لو الحجم مش مقروء = غير مقيس.",
+          "blocker": false,
+          "fix": {
+            "blogger": "Blogger: اضغط الصورة قبل الرفع (WebP أو JPEG بجودة 80).",
+            "github": "GitHub: اضغط الصور وحولها WebP."
+          },
+          "threshold_ref": "max_image_kb"
+        },
+        {
+          "id": "5.5",
+          "stage": 5,
+          "title": "لا توجد ملفات تعطل تحميل المحتوى",
+          "definition": "سكربتات وستايلات الرأس مش كتير.",
+          "measure": "عدّ سكربتات الرأس غير المؤجلة وأوراق الأنماط: سكربت واحد و4 ستايلات كحد أقصى = ناجح.",
+          "blocker": false,
+          "fix": {
+            "blogger": "Blogger: شيل الأدوات الزايدة من القالب، وخلي السكربتات defer.",
+            "github": "GitHub: دمج الستايلات واستخدام defer."
+          }
+        },
+        {
+          "id": "5.6",
+          "stage": 5,
+          "title": "LCP لا يتجاوز 2.5 ثانية",
+          "definition": "زمن أكبر عنصر مرئي.",
+          "measure": "قراءة PageSpeed Insights؛ لو مش متاح = غير مقيس.",
+          "blocker": false,
+          "fix": {
+            "blogger": "Blogger: اضغط صورة الغلاف وامنع تحميل الخطوط الزايدة.",
+            "github": "GitHub: حسّن أكبر صورة/عنوان في أول الشاشة."
+          },
+          "threshold_ref": "lcp_max_seconds"
+        },
+        {
+          "id": "5.7",
+          "stage": 5,
+          "title": "INP لا يتجاوز 200 مللي ثانية",
+          "definition": "استجابة الصفحة للتفاعل.",
+          "measure": "قراءة PageSpeed Insights؛ لو مش متاح = غير مقيس.",
+          "blocker": false,
+          "fix": {
+            "blogger": "Blogger: قلل سكربتات الإعلانات في أول التحميل.",
+            "github": "GitHub: قلل الجافاسكربت في التحميل الأول."
+          },
+          "threshold_ref": "inp_max_ms"
+        },
+        {
+          "id": "5.8",
+          "stage": 5,
+          "title": "CLS لا يتجاوز 0.1",
+          "definition": "ثبات التصميم أثناء التحميل.",
+          "measure": "قراءة PageSpeed Insights؛ لو مش متاح = غير مقيس.",
+          "blocker": false,
+          "fix": {
+            "blogger": "Blogger: حدد أبعاد الصور والمساحات الثابتة للإعلانات.",
+            "github": "GitHub: حدد أبعاد الصور والخطوط مسبقًا."
+          },
+          "threshold_ref": "cls_max"
+        },
+        {
+          "id": "5.9",
+          "stage": 5,
+          "title": "لا توجد إعلانات أو نوافذ تحجب المحتوى",
+          "definition": "مفيش إعلان بيغطي المحتوى.",
+          "measure": "فحص سكربتات الإعلانات المعروفة بالتداخل: وجودها = فاشل؛ إعلانات عادية من غير دليل تداخل = غير مقيس.",
+          "blocker": false,
+          "fix": {
+            "blogger": "Blogger: شيل صيغ الإعلانات التداخلية (vignette / anchor / popunder) من AdSense.",
+            "github": "GitHub: مفيش إعلانات على صفحات المشاريع."
+          }
+        },
+        {
+          "id": "6.1",
+          "stage": 6,
+          "title": "صفحة من نحن موجودة عند الحاجة",
+          "definition": "صفحة تعرّف بالموقع.",
+          "measure": "البحث عن رابط أو صفحة about: موجودة = ناجح.",
+          "blocker": false,
+          "fix": {
+            "blogger": "Blogger: أنشئ صفحة /p/about.html واربطها في القائمة.",
+            "github": "GitHub: أنشئ about/index.html واربطها."
+          }
+        },
+        {
+          "id": "6.2",
+          "stage": 6,
+          "title": "صفحة اتصل بنا أو وسيلة تواصل",
+          "definition": "وسيلة تواصل واضحة.",
+          "measure": "البحث عن صفحة تواصل أو رابط تيليجرام/بريد: موجود = ناجح.",
+          "blocker": false,
+          "fix": {
+            "blogger": "Blogger: أنشئ صفحة /p/contact.html.",
+            "github": "GitHub: أنشئ contact/index.html أو لينك تواصل واضح."
+          }
+        },
+        {
+          "id": "6.3",
+          "stage": 6,
+          "title": "سياسة الخصوصية موجودة عند الحاجة",
+          "definition": "صفحة خصوصية مربوطة من الموقع.",
+          "measure": "البحث عن رابط privacy: موجود = ناجح.",
+          "blocker": false,
+          "fix": {
+            "blogger": "Blogger: أنشئ صفحة /p/privacy.html واربطها في الفوتر.",
+            "github": "GitHub: اربط كل صفحة بصفحة الخصوصية في الجذر."
+          }
+        },
+        {
+          "id": "6.4",
+          "stage": 6,
+          "title": "الشروط وإخلاء المسؤولية",
+          "definition": "صفحة شروط أو إخلاء مسؤولية.",
+          "measure": "البحث عن رابط terms/disclaimer: موجود = ناجح.",
+          "blocker": false,
+          "fix": {
+            "blogger": "Blogger: أنشئ صفحة /p/terms.html.",
+            "github": "GitHub: اربط صفحة الشروط من الفوتر."
+          }
+        },
+        {
+          "id": "6.5",
+          "stage": 6,
+          "title": "بيانات المؤسسة أو الكاتب واضحة",
+          "definition": "اسم الناشر أو الكاتب ظاهر.",
+          "measure": "فحص schema author أو صفحة عن الموقع: موجود = ناجح.",
+          "blocker": false,
+          "fix": {
+            "blogger": "Blogger: اسم الكاتب في المقال وصفحة من نحن.",
+            "github": "GitHub: اسم الناشر في الفوتر وصفحة عن الموقع."
+          }
+        },
+        {
+          "id": "6.6",
+          "stage": 6,
+          "title": "Schema مناسبة لنوع الصفحة",
+          "definition": "بيانات منظمة مطابقة لنوع الصفحة.",
+          "measure": "فحص JSON-LD: وجود BlogPosting/Article/WebPage/WebSite = ناجح.",
+          "blocker": false,
+          "fix": {
+            "blogger": "Blogger: ضيف JSON-LD نوعه BlogPosting في القالب.",
+            "github": "GitHub: ضيف JSON-LD نوعه Article أو WebPage."
+          }
+        },
+        {
+          "id": "6.7",
+          "stage": 6,
+          "title": "لا توجد بيانات منظمة مضللة",
+          "definition": "مفيش تقييمات أو أسعار وهمية.",
+          "measure": "فحص JSON-LD: aggregateRating أو offers من غير دليل = فاشل.",
+          "blocker": false,
+          "fix": {
+            "blogger": "Blogger: شيل أي AggregateRating مزود من قالب أو إضافة.",
+            "github": "GitHub: شيل أي تقييم أو سعر مش حقيقي."
+          }
+        },
+        {
+          "id": "6.8",
+          "stage": 6,
+          "title": "المعلومات التجارية متسقة",
+          "definition": "أي سعر أو عرض معروض مطابق للحقيقة.",
+          "measure": "لو مفيش محتوى تجاري = لا ينطبق؛ لو فيه أسعار لازم تتطابق مع المصدر.",
+          "blocker": false,
+          "fix": {
+            "blogger": "Blogger: راجع أي سعر مكتوب في مقال وطابقه بمصدره.",
+            "github": "GitHub: نفس القاعدة."
+          }
+        }
+      ]
+    },
+    "overqualified": {
+      "title": "بند overqualified — 12 بند لكل صفحة",
+      "count": 13,
+      "items": [
+        {
+          "id": "oq.1",
+          "title": "1200 كلمة على الأقل",
+          "fix": {
+            "default": "كمّل المقال لأقسام حقيقية توصله للحد."
+          },
+          "definition_ref": "page.words",
+          "definition": "الصفحة المقالية لازم تكون طويلة بما يكفي لتغطية الموضوع.",
+          "measure": "يُقاس من حقل body_words: كلمات المتن التحريري الظاهر فقط، مع استبعاد العناوين والقوائم والجداول والفوتر والمصادر والبطاقات والدعوات لاتخاذ إجراء. لا تُحسب الأرقام كلمات؛ اليابانية والصينية تحسب حرفًا لكل كلمة.",
+          "threshold_ref": "min_words_page",
+          "na_rule": "مفيش — المقال دايماً ليه عدد كلمات."
+        },
+        {
+          "id": "oq.2",
+          "title": "5 مؤسسات مصادر",
+          "fix": {
+            "default": "أضف مصادر من مؤسسات مختلفة."
+          },
+          "definition_ref": "page.sources",
+          "definition": "خمس مؤسسات مستقلة على الأقل، والمؤسسة بتتحسب بالدومين الأساسي eTLD+1.",
+          "measure": "استخراج الروابط الخارجية من نطاق المقال، تحويلها إلى eTLD+1 (النطاقات الفرعية لنفس المؤسسة = مصدر واحد، wikipedia + commons.wikimedia = واحد)، واستبعاد دومينات المنصات من العدّ.",
+          "threshold_ref": "min_sources"
+        },
+        {
+          "id": "oq.3",
+          "title": "3 مصادر غير ويكيميديا",
+          "fix": {
+            "default": "قلل الاعتماد على ويكيبيديا."
+          },
+          "definition_ref": "page.nonwiki",
+          "definition": "ثلاثة مصادر على الأقل من غير ويكيميديا.",
+          "measure": "نفس مجموعة المصادر بعد استبعاد عائلة ويكيميديا (wikipedia, wikimedia, wiktionary, wikisource, wikidata...).",
+          "threshold_ref": "min_nonwiki_sources"
+        },
+        {
+          "id": "oq.4",
+          "title": "5 روابط داخلية مع الرئيسية",
+          "fix": {
+            "default": "ضيف روابط داخلية ورابط رئيسية."
+          },
+          "definition_ref": "page.internal",
+          "definition": "خمس روابط داخلية على الأقل، منها رابط للصفحة الرئيسية.",
+          "measure": "عدّ الروابط الداخلية (نفس الهوست) في نطاق المقال، والتأكد إن واحد منها بيوصل للرئيسية."
+        },
+        {
+          "id": "oq.5",
+          "title": "جملة حساب (× أو ÷)",
+          "fix": {
+            "default": "أضف جملة ضرب أو قسمة بناتج جديد."
+          },
+          "definition_ref": "page.calc_legacy",
+          "definition": "نفس الشرط لكن بالضرب أو القسمة فقط.",
+          "measure": "نفس القياس مع حصر العمليات في × و ÷.",
+          "threshold_ref": "calc_operators_legacy",
+          "na_rule": "مش قابل (na) لو المقال مفيهوش رقمين مستقلين على الأقل (من غير السنوات وترقيم القوايم) ومفيش ثابت فيزيائي متسمّى في الجملة. تتسجل بالسبب ومش تفشّل الصفحة.",
+          "constant_rule": "النسبة بين رقم من المقال وثابت فيزيائي متسمّى في الجملة (الحرارة النوعية، الحرارة الكامنة، سرعة الضوء، تسارع الجاذبية، كثافة الماء…) مقبولة، والثابت المتسمّى بيكمّل شرط الرقمين."
+        },
+        {
+          "id": "oq.5b",
+          "title": "جملة حساب بأي عملية (+ − × ÷)",
+          "fix": {
+            "default": "أضف أي جملة حساب بناتج جديد."
+          },
+          "definition_ref": "page.calc",
+          "definition": "جملة فيها عملية حسابية على أرقام من المقال وبتطلع رقم جديد.",
+          "measure": "جملة حساب (+ − × ÷) بناتج (علامة = أو ≈)، بأرقام لاتينية أو هندية/فارسة (بتتطبّع للاتينية قبل المطابقة).",
+          "threshold_ref": "calc_operators_any",
+          "na_rule": "مش قابل (na) لو المقال مفيهوش رقمين مستقلين على الأقل (من غير السنوات وترقيم القوايم) ومفيش ثابت فيزيائي متسمّى في الجملة. تتسجل بالسبب ومش تفشّل الصفحة.",
+          "constant_rule": "النسبة بين رقم من المقال وثابت فيزيائي متسمّى في الجملة (الحرارة النوعية، الحرارة الكامنة، سرعة الضوء، تسارع الجاذبية، كثافة الماء…) مقبولة، والثابت المتسمّى بيكمّل شرط الرقمين."
+        },
+        {
+          "id": "oq.6",
+          "title": "صفر روابط داخلية مكسورة",
+          "fix": {
+            "default": "بدّل الرابط الميت برابط شغال، أو شيله. الحجب مش سبب تغيير."
+          },
+          "threshold_ref": "link_check_cap",
+          "measure": "بنفحص اللينكات الداخلية والخارجية. المسار بيتطبّع قبل الطلب (.. و . بـposixpath). الحجب 401/403/429/308 — وكمان صفحة 200 ناعمة على نطاق معروف بحجب البوتات (sources.bot_wall_domains) — بيتسجل «غير متحقق» مش «ميت». الـ404 الحقيقي بس هو الميت."
+        },
+        {
+          "id": "oq.7",
+          "title": "الصفحة مش يتيمة",
+          "fix": {
+            "default": "اربط الصفحة من صفحة تانية أو من الفهرس."
+          },
+          "definition": "الصفحة مش يتيمة: لازم يكون ليها رابط داخلي جاي من صفحة تانية على نفس الموقع، أو تكون هي الصفحة الرئيسية.",
+          "measure": "بنعدّ الروابط الداخلية الجاية للصفحة من باقي الصفحات المقاسة (inbound). pass لو العدّ > 0 أو الصفحة هي الرئيسية. لو الزحف مش كامل → not_measured (مفيش دليل يتامى). لو الزحف كامل والعدّ = 0 → fail."
+        },
+        {
+          "id": "oq.8",
+          "title": "عنوان فريد على مستوى الشبكة",
+          "fix": {
+            "default": "غيّر العنوان لو متطابق مع صفحة تانية."
+          },
+          "definition": "عنوان الصفحة مش متكرر مع أي صفحة تانية على أي موقع في الشبكة كلها.",
+          "measure": "بنعدّ تكرار العنوان على كل ملفات النتائج (مرحلة --cross-titles). pass لو العنوان ظاهر مرة واحدة بس على مستوى الشبكة، fail لو متكرر."
+        },
+        {
+          "id": "oq.9",
+          "title": "canonical على نفسها",
+          "fix": {
+            "default": "ظبط canonical على رابط الصفحة."
+          },
+          "definition": "الصفحة بتعلن canonical على نفس رابطها.",
+          "measure": "pass لو فيه <link rel=canonical> والقيمة بتساوي رابط الصفحة بعد التطبيع (شيل www و/ الأخيرة وindex.html). غير كده fail."
+        },
+        {
+          "id": "oq.10",
+          "title": "اللغة والاتجاه صح",
+          "fix": {
+            "default": "اضبط lang وdir حسب لغة الصفحة."
+          },
+          "definition": "لغة الصفحة واتجاهها مضبوطين: lang موجود، وdir مطابق للغة.",
+          "measure": "pass لو <html lang> موجود، وdir = rtl لو اللغة من {ar, he, fa, ur, yi}، وltr لأي لغة تانية. ناقص lang أو dir غلط → fail."
+        },
+        {
+          "id": "oq.11",
+          "title": "تكرار النطاق — سقف {cap} URLs",
+          "fix": {
+            "default": "شيل الزيادة أو بدّلها بمؤسسة تانية مستقلة، لحد ما كل نطاق يبقى عنده {cap} URL أو أقل."
+          },
+          "definition": "نفس الـURL المميز مصدر واحد. أي مصدرين مختلفين (URLs مختلفة) على نفس eTLD+1 = فشل. المنصات وأسواق الخدمات مستبعدة، وعائلة ويكيميديا مصدر واحد.",
+          "measure": "نجمع الروابط الخارجية المميزة (نفس الـURL مرة واحدة بس)، ونحسب eTLD+1 من قائمة Public Suffix List المرفقة، بعد استبعاد نطاقات المنصات وأسواق الخدمات وعائلة ويكيميديا، ونفشل لو أي نطاق عنده أكتر من thresholds.max_urls_per_domain (1) URL كمصدر."
+        },
+        {
+          "id": "oq.12",
+          "title": "صورة واحدة على الأقل بـalt وصفي",
+          "fix": {
+            "default": "ضيف alt وصفي للصور."
+          },
+          "threshold_ref": "min_alt_len",
+          "definition": "كل صفحة مقال لازم شكل واحد على الأقل يحمل معلومة من المقال نفسه، بـalt وصفي. الشكل الزينة (ديكور ملهاش معلومة) بيتحسب فشل في البند مش نجاح.",
+          "measure": "alt وصفي ≥8 حروف ومش كلمة عامة + الشكل لازم يوصف معلومة من المقال (مراجعة بشرية) + الترخيص: CC0/PD/CC-BY بكريدت ظاهر أو SVG مولّد من أرقام المقال، وممنوع hotlink.",
+          "conditions": [
+            "الشكل يحمل معلومة من المقال (أرقام · مقارنة · خط زمني · خريطة) — مش زينة",
+            "الترخيص CC0 أو PD أو CC-BY بكريديت ظاهر، أو SVG مولّد من أرقام المقال — وممنوع hotlink"
+          ]
+        }
+      ]
+    },
+    "page": {
+      "title": "معيار الصفحة — التعريفات الأصلية",
+      "count": 6,
+      "items": [
+        {
+          "id": "page.words",
+          "title": "عدد كلمات الصفحة",
+          "definition": "الصفحة المقالية لازم تكون طويلة بما يكفي لتغطية الموضوع.",
+          "measure": "يُقاس من حقل body_words: كلمات المتن التحريري الظاهر فقط، مع استبعاد العناوين والقوائم والجداول والفوتر والمصادر والبطاقات والدعوات لاتخاذ إجراء. لا تُحسب الأرقام كلمات؛ اليابانية والصينية تحسب حرفًا لكل كلمة.",
+          "fix": {
+            "default": "اكتب المقال لطوله الطبيعي؛ لو أقل من الحد كمّل بأقسام حقيقية، متحشيش بكلام."
+          },
+          "threshold_ref": "min_words_page"
+        },
+        {
+          "id": "page.sources",
+          "title": "عدد المصادر (مؤسسات)",
+          "definition": "خمس مؤسسات مستقلة على الأقل، والمؤسسة بتتحسب بالدومين الأساسي eTLD+1.",
+          "measure": "استخراج الروابط الخارجية من نطاق المقال، تحويلها إلى eTLD+1 (النطاقات الفرعية لنفس المؤسسة = مصدر واحد، wikipedia + commons.wikimedia = واحد)، واستبعاد دومينات المنصات من العدّ.",
+          "fix": {
+            "default": "أضف مصادر من مؤسسات مختلفة (جامعة، متحف، دورية، منظمة) مش من نفس الموقع."
+          },
+          "threshold_ref": "min_sources"
+        },
+        {
+          "id": "page.nonwiki",
+          "title": "مصادر غير ويكيميديا",
+          "definition": "ثلاثة مصادر على الأقل من غير ويكيميديا.",
+          "measure": "نفس مجموعة المصادر بعد استبعاد عائلة ويكيميديا (wikipedia, wikimedia, wiktionary, wikisource, wikidata...).",
+          "fix": {
+            "default": "المقال محتاج 3 مصادر من خارج ويكيبيديا، وإلا يبقى معتمد على مصدر واحد."
+          },
+          "threshold_ref": "min_nonwiki_sources"
+        },
+        {
+          "id": "page.internal",
+          "title": "روابط داخلية تشمل الرئيسية",
+          "definition": "خمس روابط داخلية على الأقل، منها رابط للصفحة الرئيسية.",
+          "measure": "عدّ الروابط الداخلية (نفس الهوست) في نطاق المقال، والتأكد إن واحد منها بيوصل للرئيسية.",
+          "fix": {
+            "default": "ضيف روابط لمقالات مرتبطة + رابط الرئيسية في نفس المقال."
+          }
+        },
+        {
+          "id": "page.calc",
+          "title": "جملة حساب حقيقية",
+          "definition": "جملة فيها عملية حسابية على أرقام من المقال وبتطلع رقم جديد.",
+          "measure": "جملة حساب (+ − × ÷) بناتج (علامة = أو ≈)، بأرقام لاتينية أو هندية/فارسة (بتتطبّع للاتينية قبل المطابقة).",
+          "fix": {
+            "default": "اكتب جملة واحدة فيها الحساب صريح: الرقمان من المقال والناتج رقم جديد."
+          },
+          "threshold_ref": "calc_requires_equals",
+          "na_rule": "مش قابل (na) لو المقال مفيهوش رقمين مستقلين على الأقل (من غير السنوات وترقيم القوايم) ومفيش ثابت فيزيائي متسمّى في الجملة. تتسجل بالسبب ومش تفشّل الصفحة.",
+          "constant_rule": "النسبة بين رقم من المقال وثابت فيزيائي متسمّى في الجملة (الحرارة النوعية، الحرارة الكامنة، سرعة الضوء، تسارع الجاذبية، كثافة الماء…) مقبولة، والثابت المتسمّى بيكمّل شرط الرقمين."
+        },
+        {
+          "id": "page.calc_legacy",
+          "title": "جملة الحساب بالمعيار القديم",
+          "definition": "نفس الشرط لكن بالضرب أو القسمة فقط.",
+          "measure": "نفس القياس مع حصر العمليات في × و ÷.",
+          "fix": {
+            "default": "لو المقال ميسمحش بالضرب أو القسمة، الجملة بالمعيار القديم مش متاحة؛ سجّلها كغير مقيسة."
+          },
+          "threshold_ref": "calc_operators_legacy"
+        }
+      ]
+    },
+    "credit": {
+      "title": "صيغة كريديت الصورة",
+      "count": 4,
+      "items": [
+        {
+          "id": "credit.file",
+          "title": "اسم الملف",
+          "definition": "اسم ملف الصورة على كومنز أو المصدر الأصلي، مكتوب كما هو.",
+          "measure": "البحث في نص الكريديت عن اسم ملف أو رابط صفحة الملف.",
+          "fix": {
+            "default": "اكتب اسم الملف زي ما هو على كومنز."
+          }
+        },
+        {
+          "id": "credit.author",
+          "title": "اسم المؤلف",
+          "definition": "اسم مصور أو مؤلف الصورة، أو اسم الجهة لو المشتغل مجهول.",
+          "measure": "البحث عن اسم مؤلف في سطر الكريديت أو في بيانات الصورة.",
+          "fix": {
+            "default": "اكتب المؤلف؛ لو مجهول اكتب «غير معروف» بصراحة."
+          }
+        },
+        {
+          "id": "credit.license",
+          "title": "اسم الرخصة",
+          "definition": "اسم الرخصة صريح: CC BY 4.0 / CC BY-SA 4.0 / CC0 / Public Domain.",
+          "measure": "البحث عن رمز رخصة في نص الكريديت؛ «مجاني» أو «بدون قيود» مش رخصة.",
+          "fix": {
+            "default": "اكتب اسم الرخصة، مش وصف ليها."
+          }
+        },
+        {
+          "id": "credit.source",
+          "title": "لينك صفحة المصدر",
+          "definition": "رابط لصفحة الملف أو المصدر اللي الصورة جاية منه.",
+          "measure": "البحث عن رابط لصفحة ملف ويكيميديا أو للمصدر الأصلي.",
+          "fix": {
+            "default": "حط لينك صفحة الملف نفسها، مش لينك الصورة المباشر."
+          }
+        }
+      ]
+    }
+  },
+  "hard_blockers": [
+    "1.1",
+    "1.2",
+    "1.4",
+    "1.7",
+    "1.8",
+    "2.2",
+    "2.3",
+    "2.4",
+    "2.5",
+    "2.6",
+    "2.7",
+    "2.8",
+    "2.9"
+  ],
+  "page_types": {
+    "purpose": "المعيار الصح يتطبّق على نوعه: المقال بمعيار المقال، الفهرس بمعيار الفهرس، الخدمية تخرج من السايت ماب بالنوع مش بالفشل.",
+    "detect_rule": "قاعدة عامة واحدة على أي موقع (مفيش exclude_patterns): خدمية لو المسار فيه privacy|disclaimer|terms|contact|about|404|login|search|redirect أو (كلمات<150 وروابط<8) · فهرس لو المسار / أو ينتهي index.html أو (روابط داخلية≥10 وكلمات<400) أو archive|category|tag|label · غير كده مقال. · تحويل (redirect) لو الصفحة فيها meta refresh أو canonical على صفحة تانية · خطأ (service) لو المسار 404/not-found/error. · الإعلان: <meta name=page-type> يغلب التخمين. سياسة (policy) لو المسار فيه privacy|disclaimer|terms|disclosure|affiliate. · الإفصاح (disclosure|affiliate) = policy بتغطية كاملة؛ privacy|terms|disclaimer|about = info (تقني بس). بلوجر: قواعد url_rules.",
+    "types": {
+      "article": {
+        "label": "مقال",
+        "criteria": [
+          "oq.1",
+          "oq.2",
+          "oq.3",
+          "oq.4",
+          "oq.5b",
+          "oq.6",
+          "oq.7",
+          "oq.8",
+          "oq.9",
+          "oq.10",
+          "oq.11",
+          "oq.12"
+        ],
+        "sitemap": "include_if_pass"
+      },
+      "index": {
+        "label": "فهرس",
+        "criteria": [
+          "pt.status",
+          "pt.canonical",
+          "pt.title",
+          "pt.desc",
+          "pt.hreflang",
+          "oq.6",
+          "oq.12"
+        ],
+        "sitemap": "include_if_pass",
+        "note": "صفحات الفهرس بتتقاس على البنود التقنية والقابلية للفهرسة بس: 200، canonical، عنوان، وصف، hreflang، روابط ميتة، alt. مش بتتقاس على عدد الكلمات ولا المؤسسات ولا الروابط الداخلية ولا الجملة الحسابية."
+      },
+      "service": {
+        "label": "خدمية",
+        "criteria": [
+          "pt.status",
+          "pt.canonical",
+          "pt.desc"
+        ],
+        "sitemap": "exclude_by_type",
+        "note": "· مسارات 404/not-found/error بتتصنّف خدمية حتى لو فيها محتوى."
+      },
+      "redirect": {
+        "label": "تحويل",
+        "criteria": [],
+        "sitemap": "exclude_by_type",
+        "note": "صفحة بتحوّل لمكان تاني (meta refresh أو canonical مختلف). مش مقال ومش فاشلة: مستبعدة بالنوع، خارج مقام المقالات وخارج قايمة الفاشلة."
+      },
+      "category": {
+        "label": "فئة",
+        "criteria": [
+          "pt.status",
+          "pt.canonical",
+          "pt.title",
+          "pt.desc",
+          "pt.hreflang",
+          "oq.6",
+          "oq.12",
+          "pt.cat_intro",
+          "pt.cat_items_described",
+          "pt.cat_quality"
+        ],
+        "sitemap": "include_if_pass",
+        "note": "مقدمة بتشرح القسم وكل عنصر له وصف واللينكات صح. مفيش حد كلمات. pass/fail على الوجود، والجودة not_measured (مراجعة بشرية)."
+      },
+      "hub": {
+        "label": "جذر قسم",
+        "criteria": [
+          "pt.status",
+          "pt.canonical",
+          "pt.title",
+          "pt.desc",
+          "pt.hreflang",
+          "oq.6",
+          "oq.12",
+          "pt.cat_intro",
+          "pt.cat_items_described",
+          "pt.cat_quality"
+        ],
+        "sitemap": "include_if_pass",
+        "note": "زي الفئة. مفيش حد كلمات. pass/fail على الوجود، والجودة not_measured (مراجعة بشرية)."
+      },
+      "policy": {
+        "label": "سياسة/إفصاح",
+        "criteria": [
+          "pt.status",
+          "pt.canonical",
+          "pt.title",
+          "pt.desc",
+          "pt.hreflang",
+          "oq.6",
+          "oq.12",
+          "pt.pol_author",
+          "pt.pol_prices",
+          "pt.pol_selection",
+          "pt.pol_commission",
+          "pt.pol_verify",
+          "pt.pol_updated",
+          "pt.pol_quality"
+        ],
+        "sitemap": "include_if_pass",
+        "note": "تغطية إلزامية للنقاط الست، على صفحات الإفصاح (disclosure/affiliate) أو المعلنة policy بالـmeta. مفيش حد كلمات. pass/fail على الوجود، والجودة not_measured (مراجعة بشرية)."
+      },
+      "product": {
+        "label": "منتج",
+        "criteria": [
+          "oq.2",
+          "oq.3",
+          "oq.4",
+          "oq.6",
+          "oq.7",
+          "oq.8",
+          "oq.9",
+          "oq.10",
+          "oq.11",
+          "oq.12"
+        ],
+        "sitemap": "include_if_pass",
+        "note": "زي المقال من غير oq.1 (1200 كلمة) وoq.5 (جملة الحساب): الاتنين مشالين من المقام خالص (مش not_measured). باقي البنود pass/fail عادي، وصفحة منتج كويسة تقدر تبقى pass. (قرار Main 21:47)"
+      },
+      "info": {
+        "label": "صفحة معلومات",
+        "criteria": [
+          "pt.status",
+          "pt.canonical",
+          "pt.title",
+          "pt.desc",
+          "pt.hreflang",
+          "oq.6"
+        ],
+        "sitemap": "include_if_pass",
+        "note": "privacy/terms/disclaimer/about: بتتقاس تقنيًا بس (200، canonical، عنوان، وصف، روابط)، من غير تغطية ولا حد كلمات. (قرار Main 21:47)"
+      }
+    },
+    "noindex_rule": {
+      "content": "ممنوع noindex على صفحات المحتوى.",
+      "redirect": "noindex مسموح ومطلوب لصفحات التحويل والأدوات.",
+      "index": "noindex مسموح لصفحات الفهرس لكنه مش مطلوب: صفحة الفهرس بتفضل في السايت ماب لو عدّت معيار الفهرس، لأنها الباب اللي بيوصّل جوجل للمقالات.",
+      "note": "تعارض مفتوح: أمر «noindex مطلوب لصفحات الفهرس» مع أمر «الفهرس مايتشالش من السايت ماب» — التنفيذ الحالي: الفهرس يفضل مفهرس ويدخل السايت ماب؛ التحويل والأدوات تتشال."
+    },
+    "thresholds_extra": {
+      "min_index_links": 10,
+      "min_index_words": 150,
+      "min_title_len": 10,
+      "min_intro_words": 60,
+      "min_item_desc_words": 8
+    },
+    "declaration": {
+      "meta": "<meta name=\"page-type\" content=\"article|category|policy|hub|product\">",
+      "absent": "من غير إعلان: التصنيف بالتخمين القديم، والصفحة اللي تطلع مقال بتتعلّم unclassified وتتقاس كمقال.",
+      "conflict": "لو معلن category/hub/policy والصفحة 1200+ كلمة وأقل من 10 روابط داخلية: تحذير page.type_conflict في النتيجة (مش فشل)."
+    },
+    "policy_coverage": [
+      {
+        "id": "author",
+        "title": "مين بيكتب",
+        "keywords": [
+          "من نحن",
+          "من يكتب",
+          "فريق التحرير",
+          "كاتب",
+          "who writes",
+          "who we are",
+          "our team",
+          "author",
+          "about the team"
+        ]
       },
       {
-       "name": "privacy|terms|disclaimer|about",
-       "type": "info"
+        "id": "prices",
+        "title": "إزاي تُقرأ الأسعار ومن إمتى",
+        "keywords": [
+          "الاسعار",
+          "سعر",
+          "prices",
+          "pricing",
+          "price"
+        ]
+      },
+      {
+        "id": "selection",
+        "title": "إزاي تُختار المنتجات",
+        "keywords": [
+          "نختار",
+          "اختيار المنتجات",
+          "معايير الاختيار",
+          "how we choose",
+          "how we select",
+          "selection"
+        ]
+      },
+      {
+        "id": "commission",
+        "title": "تأثير العمولة",
+        "keywords": [
+          "عمولة",
+          "العمولات",
+          "commission",
+          "affiliate"
+        ]
+      },
+      {
+        "id": "verify",
+        "title": "إزاي يتحقق القارئ بنفسه",
+        "keywords": [
+          "تتحقق بنفسك",
+          "تحقق بنفسك",
+          "verify yourself",
+          "check yourself",
+          "verify it yourself",
+          "تاكد بنفسك"
+        ]
+      },
+      {
+        "id": "updated",
+        "title": "تاريخ آخر تحديث",
+        "keywords": [
+          "اخر تحديث",
+          "تم التحديث",
+          "last updated",
+          "updated on",
+          "updated:"
+        ]
       }
-     ]
+    ],
+    "criteria_titles": {
+      "pt.cat_intro": "مقدمة بتشرح القسم (حد أدنى كلمات المقدمة)",
+      "pt.cat_items_described": "كل عنصر له وصف (تقريبي: نص كافي لكل رابط)",
+      "pt.cat_quality": "جودة شرح المقدمة والأوصاف (مراجعة بشرية)",
+      "pt.pol_quality": "جودة تغطية السياسة (مراجعة بشرية)",
+      "pt.pol_author": "تغطية: مين بيكتب",
+      "pt.pol_prices": "تغطية: إزاي تُقرأ الأسعار ومن إمتى",
+      "pt.pol_selection": "تغطية: إزاي تُختار المنتجات",
+      "pt.pol_commission": "تغطية: تأثير العمولة",
+      "pt.pol_verify": "تغطية: إزاي يتحقق القارئ بنفسه",
+      "pt.pol_updated": "تغطية: تاريخ آخر تحديث"
     },
-    {
-     "pattern": "^/search(/label/.*)?/?$",
-     "type": "category"
+    "policy_coverage_langs": [
+      "ar",
+      "en"
+    ],
+    "url_rules": {
+      "note": "قواعد تصنيف من الـURL لبلوجر بس (النطاقات blogspot). الـmeta المعلن بيغلبها. معمولة عشان منلمسش قوالب بلوجر.",
+      "blogger": [
+        {
+          "pattern": "^/\\d{4}/\\d{2}/[^/]+\\.html$",
+          "type": "article"
+        },
+        {
+          "pattern": "^/p/[^/]+\\.html$",
+          "type": "hub",
+          "by_name": [
+            {
+              "name": "disclosure|affiliate",
+              "type": "policy"
+            },
+            {
+              "name": "privacy|terms|disclaimer|about",
+              "type": "info"
+            }
+          ]
+        },
+        {
+          "pattern": "^/search(/label/.*)?/?$",
+          "type": "category"
+        },
+        {
+          "pattern": "^/\\d{4}(/\\d{2})?/?$",
+          "type": "category"
+        },
+        {
+          "pattern": "^/?$",
+          "type": "hub"
+        }
+      ]
     },
-    {
-     "pattern": "^/\\d{4}(/\\d{2})?/?$",
-     "type": "category"
-    },
-    {
-     "pattern": "^/?$",
-     "type": "hub"
+    "not_measurable": {
+      "pt.desc": {
+        "hosts": [
+          "blogspot.com"
+        ],
+        "path_prefixes": [
+          "/p/"
+        ],
+        "reason": "بلوجر مبيوفّرش وصف بحث لصفحات /p/، لا في المحرر ولا في API v3 (searchDescription بيرجع null)، وبيولّد الوصف تلقائيًا من المحتوى. بند مستحيل تقنيًا فمش بيتحسب فشل.",
+        "note": "قاعدة عامة: صفحة متفشلش في حاجة مش قابلة للتنفيذ على المنصة. البند بيتحسب not_measured مع السبب."
+      }
     }
-   ]
   },
-  "not_measurable": {
-   "pt.desc": {
-    "hosts": [
-     "blogspot.com"
-    ],
-    "path_prefixes": [
-     "/p/"
-    ],
-    "reason": "بلوجر مبيوفّرش وصف بحث لصفحات /p/، لا في المحرر ولا في API v3 (searchDescription بيرجع null)، وبيولّد الوصف تلقائيًا من المحتوى. بند مستحيل تقنيًا فمش بيتحسب فشل.",
-    "note": "قاعدة عامة: صفحة متفشلش في حاجة مش قابلة للتنفيذ على المنصة. البند بيتحسب not_measured مع السبب."
-   }
+  "change_control": {
+    "rule": "أي تعديل على standards.json أو على بوابات القبول بياخد موافقة المنسق قبل الدفع، وبيتكتب في change_control.changelog جوه الملف وفي STANDARDS.md وفي صفحة standards.html، بالتاريخ والسبب والأثر. لا توجد نسخة PDF متاحة حاليًا؛ إذا أُنشئت لاحقًا، تتولد من صفحة HTML وتُحدّث مع باقي الملفات.",
+    "approved_by": "المنسق (main agent) — مطلوب قبل أي تغيير على gate.criteria أو page_types أو thresholds",
+    "changelog": [
+      {
+        "at": "2026-12-14T11:28+02:00",
+        "commit": "bbc70ce",
+        "by": "task agent (standards system)",
+        "what": "gate.criteria: من [oq.1,oq.2,oq.3,oq.4,oq.5b,oq.9] إلى الـ12 كلهم + إضافة site_blockers + page_types",
+        "why": "أمر المنسق: «البوابة خليها أشد — كل المعايير»",
+        "impact": "أي صفحة مش بتعدي alt/روابط مكسورة/عنوان فريد/لغة بتخرج من السايت ماب فورًا",
+        "note": "اتعمل من غير إعلان للخطوط — قرار المنسق إن أي تغيير في البوابات لازم يتبعت بقايمة الخطوط المتأثرة"
+      },
+      {
+        "at": "2026-12-14T11:45+02:00",
+        "commit": "بلا كوميت مسجّل",
+        "by": "task agent (standards system)",
+        "what": "إصلاح oq.11 (نفس قايمة الاستثناءات على الروابط والنطاقات) + change_control + تعريف oq.12",
+        "why": "باج: يوتيوب مستثنى من عدّ النطاقات ومحسوب في عدّ الروابط، فصفحة فيها فيديو بتفشل",
+        "impact": "صفحات فيها روابط فيديو بس — بقت تعدّي oq.11 بدل ما تفشل"
+      },
+      {
+        "at": "2026-12-14T11:55+02:00",
+        "commit": "704cd609",
+        "by": "task agent (standards system)",
+        "what": "تعريف oq.12 بشرطين (معلومة مش زينة + ترخيص)",
+        "why": "قرار المنسق: يفضل إجباري، ومش بنخفّف البوابة",
+        "impact": "نفس شرط الصورة الإجباري، لكن الصورة الديكور بقت فشل صريح بدل ما تعدّي"
+      },
+      {
+        "at": "2026-12-14T12:10+02:00",
+        "commit": "بلا كوميت مسجّل",
+        "by": "task agent (standards system)",
+        "what": "oq.11 من «ممنوع تكرار النطاق» إلى «عدد النطاقات المستقلة ≥ 5»",
+        "why": "المعيار القديم كان بيخلّي الخطوط تشيل لينكات حقيقية؛ مصدرين من nih.gov مش أوطى من واحد",
+        "impact": "أي صفحة كانت فاشلة بسبب نطاق مكرر بقت تعدّي لو عندها 5 مؤسسات مستقلة"
+      },
+      {
+        "at": "2026-12-14T12:20+02:00",
+        "commit": "بلا كوميت مسجّل",
+        "by": "task agent (standards system)",
+        "what": "oq.7 في وضع الصفحة الواحدة/العينة الجزئية = غير مقيس",
+        "why": "كان بيطلع فشل دايمًا لما القياس على صفحة واحدة، واليتامى محتاجة زحف كامل",
+        "impact": "قياس الصفحة الواحدة بقى لا يحكم على اليتامى"
+      },
+      {
+        "at": "2026-12-14T12:06+02:00",
+        "commit": "128c607f",
+        "by": "task agent (standards system)",
+        "what": "oq.11 رجع لقرار محمد بنصه: ممنوع تكرار النطاق — بعد تخفيف مؤقت من الـmain agent. + oq.6 بقى يقيس اللينكات الخارجية كمان مش الداخلية بس. + oq.8 بقى يتقاس على كل المواقع (--cross-titles) مش على الموقع لوحده. + thresholds.external_check_cap=120",
+        "why": "محمد كتب تعريف طبقة overqualified بنفسه (12 بند) وقال البند 11 «صفر مصادر مكررة من نفس النطاق». التخفيف كان قرار من الـmain agent ومحمد ردّه.",
+        "impact": "صفحات كتير كانت بتعدّي بـ5 نطاقات هتقع تاني لو عندها مصدرين من نفس النطاق؛ الأرقام القديمة (162/745) مش صالحة بعد التغيير وهتتحسب من جديد في التشغيل الكامل."
+      },
+      {
+        "at": "2026-12-14T13:07+02:00",
+        "commit": "incremental-run",
+        "by": "task agent (standards system)",
+        "what": "نوع صفحة جديد redirect (meta refresh أو canonical على صفحة تانية) + مسارات 404 تتسجل service · بنود 6.1-6.4 بقت تقيس الوجود والربط من الرئيسية مش slug إنجليزي · calc_any/calc_legacy بأرقام لاتينية بس + سبب فشل calc_nonlatin · ar_norm للتطبيع العربي · request_delay 1.5 على blogspot و0.3 لغيره، threads=2، external_check_cap=40، crawl_budget_s=90",
+        "why": "صفحات تحويل كانت بتتحسب مقالات فاشلة فالخطوط كانت هتكتب محتوى في صفحات تحويل · بنود 6.x كانت بتطلب slug إنجليزي على مدونات عربية · البحث العربي حساس للشدّة · 429 على بلوجر كان بيخلي أرقام كاذبة",
+        "impact": "صفحات التحويل خرجت من مقام المقالات ومن قايمة الفاشلة · بنود 6.x بقت تعكس الواقع · الأرقام القديمة اتغيرت"
+      },
+      {
+        "at": "2026-12-14T20:13+02:00",
+        "commit": "05010411",
+        "by": "task agent (standards system)",
+        "what": "سطر changelog فقط لبدء إعادة قياس كاملة. مفيش أي تغيير في البنود أو الحدود. check.py بقى 1.9.4 (429 = غير مقيس في 1.1/1.4/1.7) والـworkflow بيمسح الكاش قبل كل موقع.",
+        "why": "الكاش كان بيتعاد استخدامه بين التشغيلات (actions/cache restore-keys) فأرقام التشغيلات السابقة ممكن تكون على صفحات قديمة.",
+        "impact": "كل الأرقام السابقة (112/394، 101/311، وغيرها) ملغية وبتتحسب من جديد. موافقة Main 20:12."
+      },
+      {
+        "at": "2026-12-14T21:50+02:00",
+        "commit": "4c3257ac",
+        "by": "task agent (standards system)",
+        "what": "أنواع صفحات جديدة: category/hub/policy/product بمعيار لكل نوع، وإعلان <meta name=page-type>، وتحذير تعارض النوع. النتيجة بتتقسم بالنوع (pass/fail/not_measured منفصلين). check.py 1.10.0. + oq.6 وoq.12 بقوا بيتقاسوا فعلًا على صفحات الفهرس بعد ما كانوا غير مقيسين. + thresholds_extra كانت متقروءة من مكان غلط فكانت القيم الافتراضية بتتطبق؛ اتصلّحت. + تغطية policy بتتقاس بالكلمات المفتاحية عربي/إنجليزي بس؛ صفحة بلغة تانية = not_measured مش fail (policy_coverage_langs).",
+        "why": "طلب Main (موافقة 21:33): صفحات الفئة والإفصاح كانت بتتقاس بحد 1200 كلمة.",
+        "impact": "أرقام الفهرس ممكن تتغير. صفحة سياسة معلنة بتتقاس بالتغطية بدل الاستبعاد. الأرقام قبل 1.10.0 مش قابلة للمقارنة المباشرة. أثر على الأرقام القديمة: (1) oq.6 وoq.12 على صفحات الفهرس كانوا غير مقيسين فبتتغير أرقام الفهرس. (2) thresholds_extra (min_title_len=10، min_index_words=150، min_index_links=10) كانت بتتقرأ من مكان غلط فكانت القيم الافتراضية في الكود بتتطبق؛ دلوقتي بتتقرأ من standards.json. أي رقم قيل لمحمد قبل 1.10.0 اتقاس بقواعد مختلفة. (3) product: oq.1 مستبعد وoq.5 not_measured."
+      },
+      {
+        "at": "2026-12-14T22:05+02:00",
+        "commit": "بلا كوميت مسجّل",
+        "by": "task agent (standards system)",
+        "what": "تصحيحات Main 21:47: (1) التغطية الست لصفحات disclosure/affiliate بس، وprivacy/terms/disclaimer/about نوع جديد info بيتقاس تقنيًا بس. (2) product: oq.1 وoq.5 مشالين من المقام خالص بدل not_measured. (3) قواعد URL لبلوجر (url_rules.blogger) بدل meta في القوالب؛ الـmeta بيغلب. check.py 1.10.1.",
+        "why": "قرار Main: صفحة منتج لازم تقدر تعدّي، وprivacy مش المفروض تغطي العمولة، وتعديل 19 قالب بلوجر مخاطرة.",
+        "impact": "صفحات privacy/terms اللي كانت policy fail بتتحول لـinfo. صفحات بلوجر بتتصنّف من الـURL فبتتحرك من article/index heuristic لأنواعها: الرئيسية hub، الأرشيف/label category، /p/ صفحات hub أو info أو policy. أرقام 1.10.0 وقبلها مش قابلة للمقارنة."
+      },
+      {
+        "at": "2026-12-14T22:15+02:00",
+        "commit": "بلا كوميت مسجّل",
+        "by": "task agent (standards system)",
+        "what": "قرار Main 21:49: مفيش رقم مدمج في أي مكان. اتشال eligible_pages وeligible_pct من النتيجة والـsummary، وoverqualified بقى على المقالات بس، والنتيجة مفصولة بالنوع (gate.by_type: مقالات · فئات · هاب · سياسات · منتجات · معلومات). policy وhub بيتقاسوا لكن مش في نسبة المقالات. check.py 1.10.2.",
+        "why": "أي رقم مدمج بيتحرك بمجرد ما التصنيف يتغير من غير تحسين حقيقي.",
+        "impact": "overqualified_pct كان على كل الصفحات وبقى على المقالات بس: القيم القديمة مش قابلة للمقارنة. الحقول eligible_pages/eligible_pct اتشالت: أي مستهلك قديم ليهم لازم يقرا by_type."
+      },
+      {
+        "at": "2026-12-15T01:35+02:00",
+        "commit": "بلا كوميت مسجّل",
+        "by": "task agent (standards system)",
+        "what": "pt.desc على صفحات /p/ في بلوجر = not_measured مش fail (page_types.not_measurable). check.py 1.10.4.",
+        "why": "طلب Main 01:25: بلوجر مبيدعمش وصف بحث لصفحات /p/ (اتأكد من المحرر ومن Blogger API v3). مينفعش صفحة تفشل في بند مش قابل للتنفيذ.",
+        "impact": "الـ13 hub (كلهم فاشلين في pt.desc بس) بيتحولوا لـnot_measured. أرقام المقالات (166/451) مبتتغيرش لأن /p/ مش مقالات. بيتطلب قياس كامل جديد بسبب تغيير النسخة والـspec."
+      },
+      {
+        "at": "2026-12-15T02:10+02:00",
+        "commit": "61f34815",
+        "by": "task agent (standards system)",
+        "what": "استبعاد 14 نطاق تجاري (أسواق خدمات + gumroad · amazon.eg · ef.com · weebly.com · windows.net) من عدّ المصادر في oq.2/oq.3/oq.11، مع استثناء amazon.eg على 9amazon.blogspot.com بس (excluded_exceptions). check.py 1.10.5.",
+        "why": "قرارات Main 01:47 و01:48: fiverr وkafiil كانوا بيتعدّوا مؤسسات وهما أزرار طلب؛ متاجر ومنصات مش مصادر مؤسسية؛ amazon.eg مصدر أولي في مدونة موضوعها أمازون مصر.",
+        "impact": "متوقع 18 مقال جديد تحت 5 نطاقات (كلهم عند 4) والإجمالي 23 فاشل في oq.2. أي رقم oq.2/oq.3/oq.11 قبل التغيير مش قابل للمقارنة. بيتطلب قياس كامل."
+      },
+      {
+        "at": "2026-12-15T02:41+02:00",
+        "commit": "بلا كوميت مسجّل",
+        "by": "task agent (standards system)",
+        "what": "(1) oq.5/oq.5b/page.calc: الأرقام الهندية والفارسة بتتطبّع للاتينية قبل مطابقة جملة الحساب (وكمان الفاصلة العشرية ٫ والألفية ٬)، و≈ بتتقبل كناتج زي =. نص القياس في page.calc وoq.5b اتحدّث: «جملة حساب (+ − × ÷) بناتج (علامة = أو ≈)، بأرقام لاتينية أو هندية/فارسة (بتتطبّع للاتينية قبل المطابقة)». (2) oq.11: عائلة ويكيميديا = مصدر واحد ونطاقات المنصات مستبعدة من عدّ التكرار، زي ما sources.etld_rule ونص measure بيقولوا (الكود كان بيعدّ en.wikipedia وar.wikipedia نطاقين مكررين). thresholds.calc_requires_latin_digits=false (الكود مش بيقراه؛ القيمة القديمة true بقت مخالفة للقرار). check.py 1.10.6 · الاختبارات 160/160.",
+        "why": "قرار Main 15 ديسمبر 02:38 و02:40: المقال عربي والأرقام الهندية مقبولة، ورفض مقال عشان شكل الرقم أو عشان ≈ بدل = رفض لرياضة سليمة. وتصحيح oq.11 تنفيذ لنص البند اللي محمد كتبه، مش تخفيف.",
+        "impact": "oq.5 كان بيفشّل 206 من 617 مقال، وoq.11 كان بيفشّل 362 منهم 115 بسبب نطاقات منصات بس. الرقم الجديد من إعادة قياس 1.10.6."
+      },
+      {
+        "at": "2026-12-15T02:58+02:00",
+        "commit": "بلا كوميت مسجّل",
+        "by": "task agent (standards system)",
+        "what": "oq.11 اتغيّر من «صفر مصادر مكررة من نفس النطاق» لسقف: «ممنوع أكتر من 3 URLs من نفس النطاق (eTLD+1) كمصادر في المقال؛ المنصات وأسواق الخدمات مستبعدة، وعائلة ويكيميديا مصدر واحد». اتضاف thresholds.max_urls_per_domain=3 والكود بيقراه (source_dup_domains). دليل oq.11 بقى بيسمّي كل نطاق فوق السقف وعدد URLs بتاعته. check.py 1.10.6.",
+        "why": "قرار محمد (فوّض Main) 15 ديسمبر 02:57 بعد عرض 3 خيارات. القياس المحلي على 616 مقال: بلا سقف 140 فاشل، سقف 2 = 55، سقف 3 = 21، سقف 4 = 8. اتختار سقف 3 لأنه بيقلّل الشغل لـ21 من غير ما البند يفقد معناه.",
+        "impact": "oq.11 من 140 فاشل (سقف 1) لـ21 فاشل (سقف 3) على 616 مقال — قياس محلي 02:56، الرسمي بعد التشغيل الجديد."
+      },
+      {
+        "at": "2026-12-15T03:45+02:00",
+        "commit": "5acfd49d",
+        "by": "task agent (standards system)",
+        "what": "تصحيح نشر: test_check.py بقى هو نسخة 1.10.6 (كان في الريبو نسخة 1.10.5، فالـCI وقع في 4 حالات: أرقام هندية وحالة oq.11 ودليل oq.11). عدّاد الاختبارات بقى بيتحسب من طول قايمة الحالات (OQ_N) بدل رقم مدفون، والمطبوع 160/160. سطر changelog لبدء القياس الرسمي.",
+        "why": "تشغيلات #19 و#20 وقعوا في خطوة الاختبارات في 11 و20 ثانية، والخط مبقاش بيقيس. الاختبارات المحلية 160/160 على 1.10.6.",
+        "impact": "مفيش تغيير في أي بند أو حد؛ مفيش رقم قديم اتغيّر. القياس الرسمي بيبدأ من جديد على 1.10.6."
+      },
+      {
+        "at": "2026-12-15T04:16+02:00",
+        "commit": "1a9eeeb2",
+        "by": "task agent (standards system)",
+        "what": "oq.5/oq.5b/page.calc: فئة استثناء رسمية «مش قابل» (na) + قاعدة الثابت المتسمّى. اتضاف thresholds.min_independent_numbers=2. الكود: independent_numbers() وhas_named_constant()، وتفصيل oq بقى فيه status: pass/fail/not_measured/na. check.py 1.10.6+ (هيتنشر كـ1.10.7).",
+        "why": "قرار محمد (عن طريق Main) 15 ديسمبر 04:14: مقال مفيهوش رقمين مستقلين (سرد/تاريخ/رقم واحد) مش عيب محتوى، ميصحّش يفشل في بند جملة حساب. والنسبة لثابت فيزيائي متسمّى حساب سليم.",
+        "impact": "لازم قياس جديد. المتوقع إن مقالات كتير كانت فاشلة في oq.5 بس بسبب مفيش أرقام تتحول لـ«مش قابل» ومش تفشل. الرقم من القياس المحلي."
+      },
+      {
+        "at": "2026-12-15T07:12+02:00",
+        "commit": "c97d2ddf",
+        "by": "task agent (standards system)",
+        "what": "(1) oq.1: عدّ الكلمات على نص المقال من غير البلوكات الثابتة (قطع عند أول علامة بعد 75% من النص). (2) oq.6: 401/403/429/308 وصفحة الحجب الناعمة على نطاقات sources.bot_wall_domains = «غير متحقق» مش ميت، وتطبيع المسار (.. و .) قبل الفحص عبر clean_url. القايمة بقت في standards.json مش مدفونة في الكود. check.py 1.10.8 · الاختبارات 165/165.",
+        "why": "قرار Main 15 ديسمبر 05:38 و05:52: oq.6 كان بيعدّ حجب britannica/ice.org.uk/sciencedirect/iea.org/aia.org/commons روابط ميتة، وكان بيفشل مسارات فيها .. بترجع 200 بعد التطبيع. وoq.1 كان بيعدّ بلوكات «تابعنا» والاشتراك والحسابات وسطر المصادر، يعني صفحة رقيقة تقدر تعدّي بالبلوكات.",
+        "impact": "oq.6: 9 صفحات المفروض تتحول من فاشلة لـ12/12. oq.1: 112 مقال بينزلوا تحت 1200 كلمة (متوسط النقص 42.7 كلمة) — قايمة في /downloads/oq1-short-words.csv لخط الكتابة."
+      },
+      {
+        "at": "2026-12-15T09:15+02:00",
+        "commit": "7b136a9c",
+        "by": "task agent (standards system)",
+        "what": "oq.7 · oq.8 · oq.9 · oq.10: اتكتب فيهم definition وmeasure بنفس نص الكود بالظبط. قبل كده كان في الملف عنوان + إصلاح بس، والقاعدة شغالة في check.py من غير ما تكون مكتوبة في المعيار.",
+        "why": "قرار Main 15 ديسمبر 09:14: توحيد المصدر الواحد — البند المتقاس بكود مش مكتوب في standards.json ثغرة، وأي حد يقرا المعيار مش يقدر يعرف بيتقاس إزاي.",
+        "impact": "مفيش أي تغيير في السلوك: القواعد دي شغالة في الكود أصلًا. الملف بقى بيوصفها، والأرقام زي ما هي."
+      },
+      {
+        "at": "2026-12-15T09:44+02:00",
+        "commit": "465b33dc + ca05379a",
+        "by": "task agent (standards system)",
+        "what": "groups.overqualified.count من 12 لـ13 (oq.5b). + split_results.py: generated_at في index.json بقى آخر checked_at فعلي بدل أول ملف أبجديًا.",
+        "why": "قرار Main 15 ديسمبر 09:43: شاشة التطبيق كانت بتقول «12 overqualified» والصح 13، والفهرس كان بيقول آخر تشغيل 06:51 بينما التشغيل خلص 07:33 — رقم قديم بيبان مقنع.",
+        "impact": "مفيش تغيير في أي بند أو حد. الفهرس المنشور اتحدّث يدويًا لنتايج #25 (616 مقال · 679 صفحة · 387 ناجح · 07:33)."
+      },
+      {
+        "at": "2026-12-16T01:43+02:00",
+        "commit": "بلا كوميت مسجّل",
+        "by": "task agent (systems sweep)",
+        "what": "oq.11 رجع للسقف الصارم 1 URL مميز لكل eTLD+1، بما يطابق نص «صفر مصادر مكررة». check.py 1.10.11 يستخدم Public Suffix List المرفق، ويستبعد جذور المنصات ونطاقاتها الفرعية.",
+        "why": "تأكيد محمد 15 ديسمبر 22:56 أن مفيش أي مصدر مكرر، وتوجيه المنسق 16 ديسمبر 01:43 بإعادة السقف وإصلاح حساب eTLD+1.",
+        "impact": "التعريف لا يتغير؛ تصنيف النطاقات يتبع eTLD+1 الكامل، وتظل المنصات وأسواق الخدمات وعائلة ويكيميديا مستبعدة."
+      },
+      {
+        "at": "2026-12-16T02:30+02:00",
+        "commit": "this commit",
+        "by": "محمد — معيار overqualified المعتمد 14 ديسمبر",
+        "what": "16 ديسمبر 2026 — السقف ثابت على 1 URL لكل نطاق، تنفيذًا لمعيار overqualified المعتمد 14 ديسمبر (البند 2: نطاقات مختلفة فعلاً · البند 11: صفر مصادر مكررة من نفس النطاق). نص عنوان البند ونص الإصلاح بقوا بياخدوا السقف من thresholds.max_urls_per_domain وقت التشغيل بدل نص ثابت.",
+        "why": "التعريف كان بيقول (1) والسقف المكتوب كان 3 والعنوان كان بيقول 3 — بقوا كلهم من رقم واحد.",
+        "impact": "السقف 1. العنوان ونص الإصلاح بيتغيّروا مع تغيّر thresholds تلقائيًا."
+      },
+      {
+        "at": "2026-12-16T02:37+02:00",
+        "commit": "this commit",
+        "by": "محمد — معيار overqualified المعتمد 14 ديسمبر",
+        "what": "تحقق من مذكرة oq.11: النص القديم «التكرار داخل نفس النطاق مش فشل» مش موجود في الملف — المذكرة كانت اتظبطت قبل كده، ونصها المعتمد «لا يتكرر eTLD+1 بين مصدرين مميزين». إعادة صياغتها اللي حصلت 02:35 اترجعت، والمذكرة فاضلة بنصها المعتمد زي ما هو.",
+        "why": "السجل لازم يوصف اللي حصل فعلًا: المذكرة كانت مطابقة للبند 11 قبل التعديل، مش متأخرة عنه.",
+        "impact": "مفيش تغيير في السقف ولا في التعريف. المذكرة زي ما اعتمدت."
+      },
+      {
+        "at": "2026-12-17T13:15+02:00",
+        "commit": "pending",
+        "by": "المنسق",
+        "what": "3.7 أصبح لا ينطبق على المدونات العربية التي عناوين مقالاتها بالعربية؛ توثيق نطاق القاعدة وحالة PDF غير المتاح.",
+        "why": "الـPDF المذكور في change_control مش موجود في المستودع ولا في أي مسار متاح (بحث extension:pdf رجع 0، وstandards.html مفيهوش لينك ليه). التحديث اتعمل على JSON + STANDARDS.md + standards.html. الـPDF إما يتولّد من جديد من الـHTML أو يتشال من البند — وجود مرجع لملف مش موجود أسوأ من عدمه، لأنه بيوهم إن فيه نسخة متزامنة.",
+        "impact": "في إعادة حساب تشغيل #39: 16 موقعًا جاهزًا (15 جاهز تقنيًا + موقع واحد جاهز للمنافسة)، و13 محتاج إصلاحات، ولا يوجد موقع غير مقيس بالكامل. matbakh-elbait وsharh-bebasata انتقلا إلى جاهز تقنيًا بسبب تغيير المعيار فقط، وليس بسبب إصلاح على الموقع."
+      }
+    ]
+  },
+  "overqualified_notes": {
+    "oq.11": "الشرط: لا يتكرر eTLD+1 بين مصدرين مميزين. تكرار نفس الـURL يظل مصدرًا واحدًا. المنصات وأسواق الخدمات مستبعدة، وعائلة ويكيميديا مصدر واحد. حساب eTLD+1 من ملف Mozilla PSL المرفق.",
+    "oq.12": "إجباري: كل مقال لازم شكل واحد على الأقل. الشكل لازم يحمل معلومة من المقال (مش زينة)، وبترخيص CC0/PD/CC-BY بكريديت ظاهر أو SVG مولّد من أرقام المقال، وممنوع hotlink. الشرطين دول جزء من التعريف، والقرار قرار المنسق 2026-12-14.",
+    "oq.7": "روابط داخلة: يتحسب من زحف كامل. في وضع الصفحة الواحدة أو العينة الجزئية بيطلع «غير مقيس» مع السبب، مش فشل — وإلا كل خط بيقيس صفحة بصفحة هيشوفه فاشل دايمًا."
   }
- },
- "change_control": {
-  "rule": "أي تعديل على standards.json أو على بوابات القبول بياخد موافقة المنسق قبل الدفع، وبيتكتب هنا وفي standards.html وفي الـPDF بالتاريخ والسبب.",
-  "approved_by": "المنسق (main agent) — مطلوب قبل أي تغيير على gate.criteria أو page_types أو thresholds",
-  "changelog": [
-   {
-    "at": "2026-12-14T11:28+02:00",
-    "commit": "bbc70ce",
-    "by": "task agent (standards system)",
-    "what": "gate.criteria: من [oq.1,oq.2,oq.3,oq.4,oq.5b,oq.9] إلى الـ12 كلهم + إضافة site_blockers + page_types",
-    "why": "أمر المنسق: «البوابة خليها أشد — كل المعايير»",
-    "impact": "أي صفحة مش بتعدي alt/روابط مكسورة/عنوان فريد/لغة بتخرج من السايت ماب فورًا",
-    "note": "اتعمل من غير إعلان للخطوط — قرار المنسق إن أي تغيير في البوابات لازم يتبعت بقايمة الخطوط المتأثرة"
-   },
-   {
-    "at": "2026-12-14T11:45+02:00",
-    "commit": "بلا كوميت مسجّل",
-    "by": "task agent (standards system)",
-    "what": "إصلاح oq.11 (نفس قايمة الاستثناءات على الروابط والنطاقات) + change_control + تعريف oq.12",
-    "why": "باج: يوتيوب مستثنى من عدّ النطاقات ومحسوب في عدّ الروابط، فصفحة فيها فيديو بتفشل",
-    "impact": "صفحات فيها روابط فيديو بس — بقت تعدّي oq.11 بدل ما تفشل"
-   },
-   {
-    "at": "2026-12-14T11:55+02:00",
-    "commit": "704cd609",
-    "by": "task agent (standards system)",
-    "what": "تعريف oq.12 بشرطين (معلومة مش زينة + ترخيص)",
-    "why": "قرار المنسق: يفضل إجباري، ومش بنخفّف البوابة",
-    "impact": "نفس شرط الصورة الإجباري، لكن الصورة الديكور بقت فشل صريح بدل ما تعدّي"
-   },
-   {
-    "at": "2026-12-14T12:10+02:00",
-    "commit": "بلا كوميت مسجّل",
-    "by": "task agent (standards system)",
-    "what": "oq.11 من «ممنوع تكرار النطاق» إلى «عدد النطاقات المستقلة ≥ 5»",
-    "why": "المعيار القديم كان بيخلّي الخطوط تشيل لينكات حقيقية؛ مصدرين من nih.gov مش أوطى من واحد",
-    "impact": "أي صفحة كانت فاشلة بسبب نطاق مكرر بقت تعدّي لو عندها 5 مؤسسات مستقلة"
-   },
-   {
-    "at": "2026-12-14T12:20+02:00",
-    "commit": "بلا كوميت مسجّل",
-    "by": "task agent (standards system)",
-    "what": "oq.7 في وضع الصفحة الواحدة/العينة الجزئية = غير مقيس",
-    "why": "كان بيطلع فشل دايمًا لما القياس على صفحة واحدة، واليتامى محتاجة زحف كامل",
-    "impact": "قياس الصفحة الواحدة بقى لا يحكم على اليتامى"
-   },
-   {
-    "at": "2026-12-14T12:06+02:00",
-    "commit": "128c607f",
-    "by": "task agent (standards system)",
-    "what": "oq.11 رجع لقرار محمد بنصه: ممنوع تكرار النطاق — بعد تخفيف مؤقت من الـmain agent. + oq.6 بقى يقيس اللينكات الخارجية كمان مش الداخلية بس. + oq.8 بقى يتقاس على كل المواقع (--cross-titles) مش على الموقع لوحده. + thresholds.external_check_cap=120",
-    "why": "محمد كتب تعريف طبقة overqualified بنفسه (12 بند) وقال البند 11 «صفر مصادر مكررة من نفس النطاق». التخفيف كان قرار من الـmain agent ومحمد ردّه.",
-    "impact": "صفحات كتير كانت بتعدّي بـ5 نطاقات هتقع تاني لو عندها مصدرين من نفس النطاق؛ الأرقام القديمة (162/745) مش صالحة بعد التغيير وهتتحسب من جديد في التشغيل الكامل."
-   },
-   {
-    "at": "2026-12-14T13:07+02:00",
-    "commit": "incremental-run",
-    "by": "task agent (standards system)",
-    "what": "نوع صفحة جديد redirect (meta refresh أو canonical على صفحة تانية) + مسارات 404 تتسجل service · بنود 6.1-6.4 بقت تقيس الوجود والربط من الرئيسية مش slug إنجليزي · calc_any/calc_legacy بأرقام لاتينية بس + سبب فشل calc_nonlatin · ar_norm للتطبيع العربي · request_delay 1.5 على blogspot و0.3 لغيره، threads=2، external_check_cap=40، crawl_budget_s=90",
-    "why": "صفحات تحويل كانت بتتحسب مقالات فاشلة فالخطوط كانت هتكتب محتوى في صفحات تحويل · بنود 6.x كانت بتطلب slug إنجليزي على مدونات عربية · البحث العربي حساس للشدّة · 429 على بلوجر كان بيخلي أرقام كاذبة",
-    "impact": "صفحات التحويل خرجت من مقام المقالات ومن قايمة الفاشلة · بنود 6.x بقت تعكس الواقع · الأرقام القديمة اتغيرت"
-   },
-   {
-    "at": "2026-12-14T20:13+02:00",
-    "commit": "05010411",
-    "by": "task agent (standards system)",
-    "what": "سطر changelog فقط لبدء إعادة قياس كاملة. مفيش أي تغيير في البنود أو الحدود. check.py بقى 1.9.4 (429 = غير مقيس في 1.1/1.4/1.7) والـworkflow بيمسح الكاش قبل كل موقع.",
-    "why": "الكاش كان بيتعاد استخدامه بين التشغيلات (actions/cache restore-keys) فأرقام التشغيلات السابقة ممكن تكون على صفحات قديمة.",
-    "impact": "كل الأرقام السابقة (112/394، 101/311، وغيرها) ملغية وبتتحسب من جديد. موافقة Main 20:12."
-   },
-   {
-    "at": "2026-12-14T21:50+02:00",
-    "commit": "4c3257ac",
-    "by": "task agent (standards system)",
-    "what": "أنواع صفحات جديدة: category/hub/policy/product بمعيار لكل نوع، وإعلان <meta name=page-type>، وتحذير تعارض النوع. النتيجة بتتقسم بالنوع (pass/fail/not_measured منفصلين). check.py 1.10.0. + oq.6 وoq.12 بقوا بيتقاسوا فعلًا على صفحات الفهرس بعد ما كانوا غير مقيسين. + thresholds_extra كانت متقروءة من مكان غلط فكانت القيم الافتراضية بتتطبق؛ اتصلّحت. + تغطية policy بتتقاس بالكلمات المفتاحية عربي/إنجليزي بس؛ صفحة بلغة تانية = not_measured مش fail (policy_coverage_langs).",
-    "why": "طلب Main (موافقة 21:33): صفحات الفئة والإفصاح كانت بتتقاس بحد 1200 كلمة.",
-    "impact": "أرقام الفهرس ممكن تتغير. صفحة سياسة معلنة بتتقاس بالتغطية بدل الاستبعاد. الأرقام قبل 1.10.0 مش قابلة للمقارنة المباشرة. أثر على الأرقام القديمة: (1) oq.6 وoq.12 على صفحات الفهرس كانوا غير مقيسين فبتتغير أرقام الفهرس. (2) thresholds_extra (min_title_len=10، min_index_words=150، min_index_links=10) كانت بتتقرأ من مكان غلط فكانت القيم الافتراضية في الكود بتتطبق؛ دلوقتي بتتقرأ من standards.json. أي رقم قيل لمحمد قبل 1.10.0 اتقاس بقواعد مختلفة. (3) product: oq.1 مستبعد وoq.5 not_measured."
-   },
-   {
-    "at": "2026-12-14T22:05+02:00",
-    "commit": "بلا كوميت مسجّل",
-    "by": "task agent (standards system)",
-    "what": "تصحيحات Main 21:47: (1) التغطية الست لصفحات disclosure/affiliate بس، وprivacy/terms/disclaimer/about نوع جديد info بيتقاس تقنيًا بس. (2) product: oq.1 وoq.5 مشالين من المقام خالص بدل not_measured. (3) قواعد URL لبلوجر (url_rules.blogger) بدل meta في القوالب؛ الـmeta بيغلب. check.py 1.10.1.",
-    "why": "قرار Main: صفحة منتج لازم تقدر تعدّي، وprivacy مش المفروض تغطي العمولة، وتعديل 19 قالب بلوجر مخاطرة.",
-    "impact": "صفحات privacy/terms اللي كانت policy fail بتتحول لـinfo. صفحات بلوجر بتتصنّف من الـURL فبتتحرك من article/index heuristic لأنواعها: الرئيسية hub، الأرشيف/label category، /p/ صفحات hub أو info أو policy. أرقام 1.10.0 وقبلها مش قابلة للمقارنة."
-   },
-   {
-    "at": "2026-12-14T22:15+02:00",
-    "commit": "بلا كوميت مسجّل",
-    "by": "task agent (standards system)",
-    "what": "قرار Main 21:49: مفيش رقم مدمج في أي مكان. اتشال eligible_pages وeligible_pct من النتيجة والـsummary، وoverqualified بقى على المقالات بس، والنتيجة مفصولة بالنوع (gate.by_type: مقالات · فئات · هاب · سياسات · منتجات · معلومات). policy وhub بيتقاسوا لكن مش في نسبة المقالات. check.py 1.10.2.",
-    "why": "أي رقم مدمج بيتحرك بمجرد ما التصنيف يتغير من غير تحسين حقيقي.",
-    "impact": "overqualified_pct كان على كل الصفحات وبقى على المقالات بس: القيم القديمة مش قابلة للمقارنة. الحقول eligible_pages/eligible_pct اتشالت: أي مستهلك قديم ليهم لازم يقرا by_type."
-   },
-   {
-    "at": "2026-12-15T01:35+02:00",
-    "commit": "بلا كوميت مسجّل",
-    "by": "task agent (standards system)",
-    "what": "pt.desc على صفحات /p/ في بلوجر = not_measured مش fail (page_types.not_measurable). check.py 1.10.4.",
-    "why": "طلب Main 01:25: بلوجر مبيدعمش وصف بحث لصفحات /p/ (اتأكد من المحرر ومن Blogger API v3). مينفعش صفحة تفشل في بند مش قابل للتنفيذ.",
-    "impact": "الـ13 hub (كلهم فاشلين في pt.desc بس) بيتحولوا لـnot_measured. أرقام المقالات (166/451) مبتتغيرش لأن /p/ مش مقالات. بيتطلب قياس كامل جديد بسبب تغيير النسخة والـspec."
-   },
-   {
-    "at": "2026-12-15T02:10+02:00",
-    "commit": "61f34815",
-    "by": "task agent (standards system)",
-    "what": "استبعاد 14 نطاق تجاري (أسواق خدمات + gumroad · amazon.eg · ef.com · weebly.com · windows.net) من عدّ المصادر في oq.2/oq.3/oq.11، مع استثناء amazon.eg على 9amazon.blogspot.com بس (excluded_exceptions). check.py 1.10.5.",
-    "why": "قرارات Main 01:47 و01:48: fiverr وkafiil كانوا بيتعدّوا مؤسسات وهما أزرار طلب؛ متاجر ومنصات مش مصادر مؤسسية؛ amazon.eg مصدر أولي في مدونة موضوعها أمازون مصر.",
-    "impact": "متوقع 18 مقال جديد تحت 5 نطاقات (كلهم عند 4) والإجمالي 23 فاشل في oq.2. أي رقم oq.2/oq.3/oq.11 قبل التغيير مش قابل للمقارنة. بيتطلب قياس كامل."
-   },
-   {
-    "at": "2026-12-15T02:41+02:00",
-    "commit": "بلا كوميت مسجّل",
-    "by": "task agent (standards system)",
-    "what": "(1) oq.5/oq.5b/page.calc: الأرقام الهندية والفارسة بتتطبّع للاتينية قبل مطابقة جملة الحساب (وكمان الفاصلة العشرية ٫ والألفية ٬)، و≈ بتتقبل كناتج زي =. نص القياس في page.calc وoq.5b اتحدّث: «جملة حساب (+ − × ÷) بناتج (علامة = أو ≈)، بأرقام لاتينية أو هندية/فارسة (بتتطبّع للاتينية قبل المطابقة)». (2) oq.11: عائلة ويكيميديا = مصدر واحد ونطاقات المنصات مستبعدة من عدّ التكرار، زي ما sources.etld_rule ونص measure بيقولوا (الكود كان بيعدّ en.wikipedia وar.wikipedia نطاقين مكررين). thresholds.calc_requires_latin_digits=false (الكود مش بيقراه؛ القيمة القديمة true بقت مخالفة للقرار). check.py 1.10.6 · الاختبارات 160/160.",
-    "why": "قرار Main 15 ديسمبر 02:38 و02:40: المقال عربي والأرقام الهندية مقبولة، ورفض مقال عشان شكل الرقم أو عشان ≈ بدل = رفض لرياضة سليمة. وتصحيح oq.11 تنفيذ لنص البند اللي محمد كتبه، مش تخفيف.",
-    "impact": "oq.5 كان بيفشّل 206 من 617 مقال، وoq.11 كان بيفشّل 362 منهم 115 بسبب نطاقات منصات بس. الرقم الجديد من إعادة قياس 1.10.6."
-   },
-   {
-    "at": "2026-12-15T02:58+02:00",
-    "commit": "بلا كوميت مسجّل",
-    "by": "task agent (standards system)",
-    "what": "oq.11 اتغيّر من «صفر مصادر مكررة من نفس النطاق» لسقف: «ممنوع أكتر من 3 URLs من نفس النطاق (eTLD+1) كمصادر في المقال؛ المنصات وأسواق الخدمات مستبعدة، وعائلة ويكيميديا مصدر واحد». اتضاف thresholds.max_urls_per_domain=3 والكود بيقراه (source_dup_domains). دليل oq.11 بقى بيسمّي كل نطاق فوق السقف وعدد URLs بتاعته. check.py 1.10.6.",
-    "why": "قرار محمد (فوّض Main) 15 ديسمبر 02:57 بعد عرض 3 خيارات. القياس المحلي على 616 مقال: بلا سقف 140 فاشل، سقف 2 = 55، سقف 3 = 21، سقف 4 = 8. اتختار سقف 3 لأنه بيقلّل الشغل لـ21 من غير ما البند يفقد معناه.",
-    "impact": "oq.11 من 140 فاشل (سقف 1) لـ21 فاشل (سقف 3) على 616 مقال — قياس محلي 02:56، الرسمي بعد التشغيل الجديد."
-   },
-   {
-    "at": "2026-12-15T03:45+02:00",
-    "commit": "5acfd49d",
-    "by": "task agent (standards system)",
-    "what": "تصحيح نشر: test_check.py بقى هو نسخة 1.10.6 (كان في الريبو نسخة 1.10.5، فالـCI وقع في 4 حالات: أرقام هندية وحالة oq.11 ودليل oq.11). عدّاد الاختبارات بقى بيتحسب من طول قايمة الحالات (OQ_N) بدل رقم مدفون، والمطبوع 160/160. سطر changelog لبدء القياس الرسمي.",
-    "why": "تشغيلات #19 و#20 وقعوا في خطوة الاختبارات في 11 و20 ثانية، والخط مبقاش بيقيس. الاختبارات المحلية 160/160 على 1.10.6.",
-    "impact": "مفيش تغيير في أي بند أو حد؛ مفيش رقم قديم اتغيّر. القياس الرسمي بيبدأ من جديد على 1.10.6."
-   },
-   {
-    "at": "2026-12-15T04:16+02:00",
-    "commit": "1a9eeeb2",
-    "by": "task agent (standards system)",
-    "what": "oq.5/oq.5b/page.calc: فئة استثناء رسمية «مش قابل» (na) + قاعدة الثابت المتسمّى. اتضاف thresholds.min_independent_numbers=2. الكود: independent_numbers() وhas_named_constant()، وتفصيل oq بقى فيه status: pass/fail/not_measured/na. check.py 1.10.6+ (هيتنشر كـ1.10.7).",
-    "why": "قرار محمد (عن طريق Main) 15 ديسمبر 04:14: مقال مفيهوش رقمين مستقلين (سرد/تاريخ/رقم واحد) مش عيب محتوى، ميصحّش يفشل في بند جملة حساب. والنسبة لثابت فيزيائي متسمّى حساب سليم.",
-    "impact": "لازم قياس جديد. المتوقع إن مقالات كتير كانت فاشلة في oq.5 بس بسبب مفيش أرقام تتحول لـ«مش قابل» ومش تفشل. الرقم من القياس المحلي."
-   },
-   {
-    "at": "2026-12-15T07:12+02:00",
-    "commit": "c97d2ddf",
-    "by": "task agent (standards system)",
-    "what": "(1) oq.1: عدّ الكلمات على نص المقال من غير البلوكات الثابتة (قطع عند أول علامة بعد 75% من النص). (2) oq.6: 401/403/429/308 وصفحة الحجب الناعمة على نطاقات sources.bot_wall_domains = «غير متحقق» مش ميت، وتطبيع المسار (.. و .) قبل الفحص عبر clean_url. القايمة بقت في standards.json مش مدفونة في الكود. check.py 1.10.8 · الاختبارات 165/165.",
-    "why": "قرار Main 15 ديسمبر 05:38 و05:52: oq.6 كان بيعدّ حجب britannica/ice.org.uk/sciencedirect/iea.org/aia.org/commons روابط ميتة، وكان بيفشل مسارات فيها .. بترجع 200 بعد التطبيع. وoq.1 كان بيعدّ بلوكات «تابعنا» والاشتراك والحسابات وسطر المصادر، يعني صفحة رقيقة تقدر تعدّي بالبلوكات.",
-    "impact": "oq.6: 9 صفحات المفروض تتحول من فاشلة لـ12/12. oq.1: 112 مقال بينزلوا تحت 1200 كلمة (متوسط النقص 42.7 كلمة) — قايمة في /downloads/oq1-short-words.csv لخط الكتابة."
-   },
-   {
-    "at": "2026-12-15T09:15+02:00",
-    "commit": "7b136a9c",
-    "by": "task agent (standards system)",
-    "what": "oq.7 · oq.8 · oq.9 · oq.10: اتكتب فيهم definition وmeasure بنفس نص الكود بالظبط. قبل كده كان في الملف عنوان + إصلاح بس، والقاعدة شغالة في check.py من غير ما تكون مكتوبة في المعيار.",
-    "why": "قرار Main 15 ديسمبر 09:14: توحيد المصدر الواحد — البند المتقاس بكود مش مكتوب في standards.json ثغرة، وأي حد يقرا المعيار مش يقدر يعرف بيتقاس إزاي.",
-    "impact": "مفيش أي تغيير في السلوك: القواعد دي شغالة في الكود أصلًا. الملف بقى بيوصفها، والأرقام زي ما هي."
-   },
-   {
-    "at": "2026-12-15T09:44+02:00",
-    "commit": "465b33dc + ca05379a",
-    "by": "task agent (standards system)",
-    "what": "groups.overqualified.count من 12 لـ13 (oq.5b). + split_results.py: generated_at في index.json بقى آخر checked_at فعلي بدل أول ملف أبجديًا.",
-    "why": "قرار Main 15 ديسمبر 09:43: شاشة التطبيق كانت بتقول «12 overqualified» والصح 13، والفهرس كان بيقول آخر تشغيل 06:51 بينما التشغيل خلص 07:33 — رقم قديم بيبان مقنع.",
-    "impact": "مفيش تغيير في أي بند أو حد. الفهرس المنشور اتحدّث يدويًا لنتايج #25 (616 مقال · 679 صفحة · 387 ناجح · 07:33)."
-   },
-   {
-    "at": "2026-12-16T01:43+02:00",
-    "commit": "بلا كوميت مسجّل",
-    "by": "task agent (systems sweep)",
-    "what": "oq.11 رجع للسقف الصارم 1 URL مميز لكل eTLD+1، بما يطابق نص «صفر مصادر مكررة». check.py 1.10.11 يستخدم Public Suffix List المرفق، ويستبعد جذور المنصات ونطاقاتها الفرعية.",
-    "why": "تأكيد محمد 15 ديسمبر 22:56 أن مفيش أي مصدر مكرر، وتوجيه المنسق 16 ديسمبر 01:43 بإعادة السقف وإصلاح حساب eTLD+1.",
-    "impact": "التعريف لا يتغير؛ تصنيف النطاقات يتبع eTLD+1 الكامل، وتظل المنصات وأسواق الخدمات وعائلة ويكيميديا مستبعدة."
-   },
-   {
-    "at": "2026-12-16T02:30+02:00",
-    "commit": "this commit",
-    "by": "محمد — معيار overqualified المعتمد 14 ديسمبر",
-    "what": "16 ديسمبر 2026 — السقف ثابت على 1 URL لكل نطاق، تنفيذًا لمعيار overqualified المعتمد 14 ديسمبر (البند 2: نطاقات مختلفة فعلاً · البند 11: صفر مصادر مكررة من نفس النطاق). نص عنوان البند ونص الإصلاح بقوا بياخدوا السقف من thresholds.max_urls_per_domain وقت التشغيل بدل نص ثابت.",
-    "why": "التعريف كان بيقول (1) والسقف المكتوب كان 3 والعنوان كان بيقول 3 — بقوا كلهم من رقم واحد.",
-    "impact": "السقف 1. العنوان ونص الإصلاح بيتغيّروا مع تغيّر thresholds تلقائيًا."
-   },
-   {
-    "at": "2026-12-16T02:37+02:00",
-    "commit": "this commit",
-    "by": "محمد — معيار overqualified المعتمد 14 ديسمبر",
-    "what": "تحقق من مذكرة oq.11: النص القديم «التكرار داخل نفس النطاق مش فشل» مش موجود في الملف — المذكرة كانت اتظبطت قبل كده، ونصها المعتمد «لا يتكرر eTLD+1 بين مصدرين مميزين». إعادة صياغتها اللي حصلت 02:35 اترجعت، والمذكرة فاضلة بنصها المعتمد زي ما هو.",
-    "why": "السجل لازم يوصف اللي حصل فعلًا: المذكرة كانت مطابقة للبند 11 قبل التعديل، مش متأخرة عنه.",
-    "impact": "مفيش تغيير في السقف ولا في التعريف. المذكرة زي ما اعتمدت."
-   }
-  ]
- },
- "overqualified_notes": {
-  "oq.11": "الشرط: لا يتكرر eTLD+1 بين مصدرين مميزين. تكرار نفس الـURL يظل مصدرًا واحدًا. المنصات وأسواق الخدمات مستبعدة، وعائلة ويكيميديا مصدر واحد. حساب eTLD+1 من ملف Mozilla PSL المرفق.",
-  "oq.12": "إجباري: كل مقال لازم شكل واحد على الأقل. الشكل لازم يحمل معلومة من المقال (مش زينة)، وبترخيص CC0/PD/CC-BY بكريديت ظاهر أو SVG مولّد من أرقام المقال، وممنوع hotlink. الشرطين دول جزء من التعريف، والقرار قرار المنسق 2026-12-14.",
-  "oq.7": "روابط داخلة: يتحسب من زحف كامل. في وضع الصفحة الواحدة أو العينة الجزئية بيطلع «غير مقيس» مع السبب، مش فشل — وإلا كل خط بيقيس صفحة بصفحة هيشوفه فاشل دايمًا."
- }
 }

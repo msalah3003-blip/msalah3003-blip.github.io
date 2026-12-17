@@ -66,6 +66,8 @@ BODY_CASES = [
     ('<div class="editorial-body">فقرة عربية<br/>فقرة ثانية</div>', 4),
 ]
 
+APPLIES_N = 0
+
 def test_editorial_body():
     bad = 0
     for text, expected in BODY_CASES:
@@ -577,6 +579,26 @@ def test_incremental():
     INC_N = len(cases)
     return bad
 
+def test_applies_to():
+    global APPLIES_N
+    condition = check.SPEC_ITEMS["3.7"]["applies_to"]
+    cases = [
+        ("Arabic Blogger site is out of scope", check.evaluate_applies_to(condition, {"platform": "blogger", "site_language": "ar"}) is False),
+        ("German Blogger site is in scope", check.evaluate_applies_to(condition, {"platform": "blogger", "site_language": "de"}) is True),
+        ("non-Blogger retains default scope", check.evaluate_applies_to(condition, {"platform": "github", "site_language": None}) is True),
+        ("unknown required metadata stays unknown", check.evaluate_applies_to(condition, {"platform": "blogger", "site_language": None}) is None),
+        ("unknown applicability becomes na", check.apply_item_applicability("3.7", "fail", "e", {"platform": "blogger", "site_language": None})[0] == "na"),
+        ("absent applicability keeps status", check.apply_item_applicability("unknown.item", "pass", "e", {})[0] == "pass"),
+    ]
+    APPLIES_N = len(cases)
+    bad = 0
+    for name, ok in cases:
+        if not ok:
+            print("FAIL: %s" % name)
+            bad += 1
+    return bad
+
+
 def main():
     bad = 0
     for text, any_exp, leg_exp in CASES:
@@ -621,6 +643,8 @@ def main():
             bad += 1
             print("FAIL: %s" % name)
     total = len(CASES) + len(checks) + len(domain_checks)
+    bad += test_applies_to()
+    total += APPLIES_N
     bad += test_extract()
     bad += test_editorial_body()
     bad += test_excluded_words()
@@ -638,3 +662,4 @@ def main():
 
 if __name__ == "__main__":
     sys.exit(main())
+

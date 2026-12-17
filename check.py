@@ -17,7 +17,7 @@ from urllib.request import Request, urlopen
 from urllib.error import HTTPError, URLError
 from html.parser import HTMLParser
 
-CHECKER_VERSION = "1.10.12"  # اطبعها بـ--version وتظهر في كل مخرج؛ لو رقمها قديم عندك يبقى نسختك قديمة
+CHECKER_VERSION = "1.10.13"  # اطبعها بـ--version وتظهر في كل مخرج؛ لو رقمها قديم عندك يبقى نسختك قديمة
 HERE = os.path.dirname(os.path.abspath(__file__))
 SPEC_PATH = os.path.join(HERE, "standards.json")
 UA = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Safari/537.36"
@@ -28,9 +28,73 @@ IPHONE = "Mozilla/5.0 (iPhone; CPU iPhone OS 17_0 like Mac OS X) AppleWebKit/605
 
 SPEC = json.load(open(SPEC_PATH, encoding="utf-8"))
 TH = SPEC["thresholds"]
+SPEC_ITEMS = {it["id"]: it for group in SPEC.get("groups", {}).values()
+              for it in group.get("items", []) if isinstance(it, dict) and it.get("id")}
 WIKI = tuple(SPEC["sources"]["wiki_family"])
 EXCL = set(SPEC["sources"]["excluded_from_source_count"])
 PSL_PATH = os.path.join(HERE, "public_suffix_list.dat")
+
+
+def _condition_value(context, field):
+    value = context
+    for part in str(field or "").split("."):
+        if not isinstance(value, dict) or part not in value:
+            return None
+        value = value[part]
+    return value
+
+
+def evaluate_applies_to(condition, context):
+    """Evaluate JSON applicability conditions; True/False/None means applies/no/unknown."""
+    if condition is None:
+        return True
+    if isinstance(condition, bool):
+        return condition
+    if not isinstance(condition, dict):
+        return None
+    if "all" in condition:
+        results = [evaluate_applies_to(x, context) for x in condition["all"]]
+        return False if False in results else (None if None in results else True)
+    if "any" in condition:
+        results = [evaluate_applies_to(x, context) for x in condition["any"]]
+        return True if True in results else (None if None in results else False)
+    if "not" in condition:
+        result = evaluate_applies_to(condition["not"], context)
+        return None if result is None else not result
+    field = condition.get("field")
+    actual = _condition_value(context, field)
+    if actual is None or not field:
+        return None
+    operator = condition.get("operator", "eq")
+    expected = condition.get("value")
+    try:
+        if operator == "eq":
+            return actual == expected
+        if operator == "ne":
+            return actual != expected
+        if operator == "in":
+            return actual in expected
+        if operator == "not_in":
+            return actual not in expected
+        if operator == "contains":
+            return expected in actual
+        if operator == "exists":
+            return bool(actual) == bool(expected)
+        if operator == "matches":
+            return bool(re.search(str(expected), str(actual)))
+    except (TypeError, ValueError, re.error):
+        return None
+    return None
+
+
+def apply_item_applicability(item_id, status, evidence, context):
+    condition = SPEC_ITEMS.get(item_id, {}).get("applies_to")
+    result = evaluate_applies_to(condition, context)
+    if result is True:
+        return status, evidence
+    if result is False:
+        return "na", "لا ينطبق وفق شرط التطبيق في standards.json"
+    return "na", "لا ينطبق: metadata اللازمة لتقييم شرط التطبيق غير معروفة"
 
 
 def _idna_name(name):
@@ -1288,10 +1352,14 @@ def link_map(ev):
 
 def eval_site(ev):
     items, P = [], {}
-    def put(iid, status, evidence):
-        P[iid] = {"status": status, "evidence": evidence}
-
     home, hp = ev["home"], ev["hp"]
+    lang_match = re.search(r"<html[^>]*\blang=[\"']([^\"']+)", home.get("body") or "", re.I)
+    site_language = (lang_match.group(1).split("-", 1)[0].lower() if lang_match else None)
+    applicability_context = {"platform": ev.get("platform"), "site_language": site_language}
+
+    def put(iid, status, evidence):
+        status, evidence = apply_item_applicability(iid, status, evidence, applicability_context)
+        P[iid] = {"status": status, "evidence": evidence}
     pages = [p for p in ev["pages"] if p["p"]]
     _blk = [p for p in ev["pages"] if p.get("blocked") or p["status"] == 429]
     codes = [home["status"]] + [p["status"] for p in ev["pages"] if not (p.get("blocked") or p["status"] == 429)]
@@ -2067,3 +2135,4 @@ def main():
 
 if __name__ == "__main__":
     sys.exit(main())
+
