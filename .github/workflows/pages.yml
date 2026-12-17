@@ -205,6 +205,7 @@ jobs:
             ! -name 'compliance.json' \
             ! -name 'channel-stats.json' \
             ! -name 'requests-8b1f2c6d9e4a7053.json' \
+            ! -name 'earnings-415645e604afb7e40e1dbc609bf154bf.json' \
             -print -quit 2>/dev/null)
           if [ -n "$leaked" ]; then
             echo "::error::internal data reached the artifact: $leaked"
