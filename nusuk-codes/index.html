@@ -232,9 +232,6 @@
 .nsk-paste .nsk-status:not(:empty){margin-top:9px}
 .nsk-paste-note{margin-top:9px;font-size:11.5px;line-height:1.6;color:#9fb8ad}
 .nsk-btn-sm{min-height:40px;font-size:12.5px;padding:0 12px;justify-self:start}
-.nsk-ad{display:none;margin:18px 0 4px;padding:10px 0;text-align:center;min-height:0}
-.nsk-ad.on{display:block}
-.nsk-ad ins{display:block;margin:0 auto}
 .nsk-back{margin:10px 0 0;font-size:12.5px;color:#a9c8bc}
 .nsk[data-theme="dark"] .nsk-back{color:#9fb4ab}
 .nsk-count{font-size:13px;color:var(--ink2);margin-bottom:12px}
@@ -518,12 +515,6 @@
 }
 </script>
 
-<!-- ===== Google AdSense: حط معرّف الناشر هنا ===== -->
-<!-- الصق الـ Publisher ID بين العلامتين، شكله ca-pub-0000000000000000. لو سبتها فاضية مفيش أي إعلان ومفيش أي سطر من جوجل بيتحمل. -->
-<script>
-  window.NSK_ADSENSE_ID = ""; /* ← ca-pub-XXXXXXXXXXXXXX */
-  window.NSK_ADSENSE_SLOTS = { mid: "", end: "" }; /* ← أرقام وحدات الإعلان من أدسنس، لو حبيت */
-</script>
 
 <div class="nsk" dir="rtl" lang="ar">
 
@@ -903,8 +894,6 @@
           </article>
         </div>
 
-        <div class="nsk-ad" id="adMid" aria-hidden="true"></div>
-
         <div class="nsk-empty" id="empty">
           <b data-i18n="empty.t">مفيش كود بالشكل ده</b>
           <p data-i18n="empty.p">جرّب جزء من الكود بس، مثلًا الحروف اللي في النص، من غير شرطة.</p>
@@ -956,7 +945,6 @@
           <details><summary data-i18n="q6">الصفحة دي تابعة لنسك؟</summary><p data-i18n="a6">لأ. دي صفحة مستقلة، مش تابعة لتطبيق نسك ولا لوزارة الحج والعمرة. نسك هي اللي بتحدد المسابقة وشروطها وجوايزها.</p></details>
           <details><summary data-i18n="q7">ليه الكود بيقول «الرمز غير صحيح»؟</summary><p data-i18n="a7">غالبًا في مسافة زيادة أو حرف كبير/صغير مختلف، لأن الأكواد حساسة لحالة الأحرف. انسخ بدل ما تكتب.</p></details>
         </div>
-        <div class="nsk-ad" id="adEnd" aria-hidden="true"></div>
       </div>
     </section>
   
@@ -2045,31 +2033,6 @@
     }catch(e){ return ""; }
   }
 
-  /* ---------- AdSense: بيتحمل بس لو فيه معرّف ناشر ---------- */
-  (function(){
-    var id = (window.NSK_ADSENSE_ID || "").trim();
-    var slots = window.NSK_ADSENSE_SLOTS || {};
-    if (!/^ca-pub-\d{10,20}$/.test(id)) return;
-    var s = document.createElement("script");
-    s.async = true; s.crossOrigin = "anonymous";
-    s.src = "https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=" + encodeURIComponent(id);
-    document.head.appendChild(s);
-    [["adMid","mid"],["adEnd","end"]].forEach(function(pair){
-      var el = document.getElementById(pair[0]);
-      var slot = String(slots[pair[1]] || "").trim();
-      if (!el || !/^\d{6,}$/.test(slot)) return;
-      el.classList.add("on");
-      el.removeAttribute("aria-hidden");
-      var ins = document.createElement("ins");
-      ins.className = "adsbygoogle";
-      ins.style.display = "block";
-      ins.setAttribute("data-ad-client", id);
-      ins.setAttribute("data-ad-slot", slot);
-      ins.setAttribute("data-full-width-responsive", "true");
-      el.appendChild(ins);
-      (window.adsbygoogle = window.adsbygoogle || []).push({});
-    });
-  })();
 
   /* ---------- Google Analytics: بيتحمل بس لو فيه معرّف ---------- */
   (function(){
