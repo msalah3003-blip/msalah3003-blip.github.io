@@ -152,6 +152,55 @@ def test_discovery():
         print("FAIL discovery: شاف %d من 30 (السايت ماب فيه 3)" % len(universe))
     return 0 if ok else 1
 
+def test_service_pages():
+    """Service checks follow generated Blogger /p/ hrefs and recognize localized names."""
+    bad = 0
+    global SERVICE_N
+    SERVICE_N = 19
+    sample = check.parse('<html><body><nav><a href="/p/blog-page_406.html">Kontakt</a></nav><footer><a href="/p/terms_77.html">利用規約</a></footer></body></html>', 'https://sample.blogspot.com/')
+    checks = [
+        (len(sample["anchors"]) == 2, "captures anchor hrefs"),
+        (sample["anchors"][0]["nav"] and not sample["anchors"][0]["footer"], "records navigation context"),
+        (sample["anchors"][1]["footer"] and not sample["anchors"][1]["nav"], "records footer context"),
+        (check.service_page_types({"title": "İletişim", "h1": []}) == {"contact"}, "Turkish contact name"),
+        (check.service_page_types({"title": "Nutzungsbedingungen", "h1": []}) == {"terms"}, "German terms name"),
+        (check.service_page_types({"title": "Conditions d'utilisation", "h1": []}) == {"terms"}, "French terms name"),
+        (check.service_page_types({"title": "Sobre", "h1": []}) == {"about"}, "Portuguese about name"),
+        (check.service_page_types({"title": "الشروط والأحكام", "h1": []}) == {"terms"}, "Arabic terms name"),
+        (check.service_page_types({"title": "Impressum", "h1": []}) == {"terms"}, "German legal notice name"),
+        (not check.service_page_is_unclassified({"title": "فهرس المواضيع", "h1": []}), "recognizes common Arabic index page"),
+        (check.service_page_is_unclassified({"title": "Localized static page", "h1": []}), "unknown page is not treated as proof of absence"),
+    ]
+    candidates = check.service_page_candidates("https://sample.blogspot.com", sample["anchors"], [
+        "https://sample.blogspot.com/p/blog-page_406.html", "https://sample.blogspot.com/p/privacy_99.html"])
+    by_url = {x["url"]: x for x in candidates}
+    checks += [
+        ("https://sample.blogspot.com/p/blog-page_406.html" in by_url and by_url["https://sample.blogspot.com/p/blog-page_406.html"]["home_link"], "follows generated /p/ link"),
+        (by_url.get("https://sample.blogspot.com/p/privacy_99.html", {}).get("home_link") is False, "keeps sitemap-only link unlinked"),
+        ("https://sample.blogspot.com/" not in by_url, "does not select home page as a service page"),
+    ]
+    ev = {"service_pages": [
+        {"url":"about","status":200,"types":["about"],"home_link":True},
+        {"url":"contact","status":200,"types":["contact"],"home_link":False},
+        {"url":"privacy","status":200,"types":["privacy"],"home_link":False},
+        {"url":"terms","status":200,"types":["terms"],"home_link":False}],
+        "home_contact_methods": ["telegram"], "service_pages_unverified": False, "service_sitemap_status": 200}
+    statuses = {k:v[0] for k,v in check.service_items(ev).items()}
+    checks += [
+        (statuses == {"6.1":"pass","6.2":"pass","6.3":"fail","6.4":"fail"}, "applies presence vs link requirements"),
+        ({k:v[0] for k,v in check.service_items({"service_pages":[{"url":"x","status":429,"types":[],"home_link":True}],"service_pages_unverified":True,"service_sitemap_status":200}).items()} == {"6.1":"not measured","6.2":"not measured","6.3":"not measured","6.4":"not measured"}, "does not turn blocked service checks into failures"),
+        (check.intrusive_ad_check("<script src='ads/monetag-interstitial.js'></script>")[0] == "not measured", "raw ad signatures stay unmeasured"),
+        ({k:v[0] for k,v in check.service_items({"platform":"blogger","service_pages":[],"service_sitemap_status":200,"service_links_complete":False}).items()} == {"6.1":"not measured","6.2":"not measured","6.3":"not measured","6.4":"not measured"}, "does not call absent navigation a confirmed failure"),
+        ({k:v[0] for k,v in check.service_items({"service_pages":[{"url":"about","status":200,"types":["about"],"home_link":False}],"home_contact_methods":[],"service_pages_unverified":False,"service_sitemap_status":200}).items()}["6.1"] == "fail", "unlinked about page is not accepted"),
+        ({k:v[0] for k,v in check.service_items({"service_pages":[{"url":"contact","status":200,"types":["contact"],"home_link":False}],"home_contact_methods":[],"service_pages_unverified":False,"service_sitemap_status":200}).items()}["6.2"] == "fail", "unlinked contact page without a home method fails"),
+    ]
+    for ok, label in checks:
+        if not ok:
+            bad += 1
+            print("FAIL service-pages:", label)
+    return bad
+
+
 def test_oq():
     """اختبارات بنود overqualified اللي اتوسّع قياسها (6،7،8،9،10،11) + oq.11 بنص محمد."""
     from urllib.parse import urlparse
@@ -576,16 +625,16 @@ def main():
     bad += test_editorial_body()
     bad += test_excluded_words()
     bad += test_discovery()
+    bad += test_service_pages()
     bad += test_oq()
     bad += test_single_page()
     bad += test_oq_basic()
     bad += test_page_type_redirect()
     bad += test_typed_pages()
     bad += test_incremental()
-    total += 1 + len(BODY_CASES) + len(HTML_CASES) + 1 + OQ_N + 13 + 11 + 1 + 8 + 7 + TYPED_N + INC_N
+    total += 1 + len(BODY_CASES) + len(HTML_CASES) + 1 + 19 + OQ_N + 13 + 11 + 1 + 8 + 7 + TYPED_N + INC_N
     print("%d/%d حالة صح" % (total - bad, total))
     return 1 if bad else 0
 
 if __name__ == "__main__":
     sys.exit(main())
-
