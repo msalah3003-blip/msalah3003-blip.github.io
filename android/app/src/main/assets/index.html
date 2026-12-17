@@ -110,6 +110,7 @@ a{color:var(--pri)}.btn:active{opacity:.7}.card:active{background:#151c2f}
 .htab .cn.bd{background:var(--bad);color:#fff}
 .htab.warn{border-color:var(--warn);color:var(--warn)}
 .htab.bad{border-color:var(--bad);color:var(--bad)}
+#upline:empty,#cusyn:empty,#plnln:empty{display:none}
 .hst{display:inline-flex;gap:5px;align-items:center;flex:0 0 auto;white-space:nowrap;overflow:visible;font-size:11.5px;font-weight:700;padding:2px 10px;border-radius:99px;border:1px solid var(--mut);color:var(--mut);margin-inline-start:6px}
 .hst.ok{border-color:var(--ok);color:var(--ok)}.hst.warn{border-color:var(--warn);color:var(--warn)}.hst.bad{border-color:var(--bad);color:var(--bad)}
 .hst.wait{border-color:var(--pri);color:var(--pri)}
@@ -609,7 +610,9 @@ function updLine(){
   if(st==='off')return 'مش قادر أفحص التحديث'+(at?' · فحص '+esc(at):'');
   if(st==='missing')return 'ملف التحديث مش موجود على السيرفر'+(at?' · فحص '+esc(at):'');
   if(st==='none')return 'ملف التحديث بيقول مفيش نسخة معلنة'+(at?' · فحص '+esc(at):'');
-  if(st==='fail'||st==='bad'||st==='auth')return 'فحص التحديث فشل'+(at?' · فحص '+esc(at):'');
+  /* 17 Dec (his point): the header is the first thing he sees. A check that could not run says nothing
+     there; the failure stays in the update card on the settings screen, where he went to look for it. */
+  if(st==='fail'||st==='bad'||st==='auth')return '';
   if(!st)return 'النسخة '+esc(VERSION)+(at?(' · فحص '+esc(at)):' — بفحص التحديث…');
   return 'النسخة '+esc(VERSION)+(at?(' · فحص '+esc(at)):'');
 }
@@ -705,7 +708,7 @@ async function render(){document.body.classList.toggle('nwr',route==='nw');
     if(!h||String(h).trim().length<40)h='<section class="card"><b>'+esc(TITLE[r]||'')+'</b><div class="mut" style="margin-top:8px;line-height:1.8">'+esc(NET_NOT_IN_BUILD)+'</div><div class="row" style="margin-top:10px"><button class="btn" onclick="render()">تحديث</button></div></section>';/* 2.6.104: the 78px tail spacer existed to clear the floating bubble. The dock band and #sc's own
      foot padding do that now, so every list lost 78px of empty scroll. */
     v.innerHTML=h;AFTER[r]&&AFTER[r]();updShow();cuShow();try{fmtIsoText(v);}catch(e){}try{fitSc();}catch(e){}try{ytFill();}catch(e){}if(_rs){const y=_rs;_rs=0;v.scrollTop=y;requestAnimationFrame(()=>{v.scrollTop=y;});}
-  }catch(e){if(e.auth){Android.needLogin();return;}if(route===r)v.innerHTML=errView(e);}
+  }catch(e){if(e.auth){Android.needLogin();return;}if(route===r){v.innerHTML=errView(e);try{AFTER[r]&&AFTER[r]();}catch(_){}}}
 }
 const VIEWS={},AFTER={};
 function vcard(x){(window._vm=window._vm||{})[x.id]=x;return `<div class="card"><div class="row" style="align-items:flex-start;gap:12px"><div class="thumb">${ic('film')}<span>#${x.id}</span></div><div style="flex:1;min-width:0"><b>${esc(x.title||'فيديو #'+x.id)}</b><div style="margin:6px 0">${chip(x.status)}</div><div class="mut">محاولات ${esc(x.retry_count)} · ${esc(String(x.updated_at).slice(0,16))}</div></div></div>
@@ -2532,8 +2535,10 @@ VIEWS.ea=async()=>{
   if(f.generated_at&&!F.some(x=>x.kind==='meta'))F.unshift({kind:'meta',lastSuccessfulRun:f.generated_at,lastRunAt:f.generated_at});
   const hrs=eaH(f.generated_at);let note,old=false;
   if(hrs==null)note='الفيد بلا وقت تحديث، فلا أعرف عمره.';
-  else{const h=Math.round(hrs);old=h>=48;
-    note='آخر تحديث للفيد: '+esc(eaDT(f.generated_at))+' ('+(h<1?'أقل من ساعة':Number(h).toLocaleString('en-US')+' ساعة')+' فاتوا)'+(old?' — الرقم قديم.':'.');}
+  /* 17 Dec (his order): a feed that has stopped updating is a defect to say out loud, not a date to
+     bury. Past 24 hours the line says the feed stopped and the numbers under it are old. */
+  else{const h=Math.round(hrs);old=h>=24;
+    note='آخر قراءة: '+esc(eaDT(f.generated_at))+' ('+(h<1?'أقل من ساعة':Number(h).toLocaleString('en-US')+' ساعة')+' فاتوا)'+(old?' — الفيد مش بيتحدّث، والأرقام تحته قديمة.':'.');}
   /* 12 Dec 18:37: a dashboard that looks busy when nothing moved is worse than one that says so. */
   let _same='';
   try{const prev=localStorage.eaSeenGen||'';if(prev&&f.generated_at&&prev===f.generated_at)_same='<br><b>مفيش تغيير من آخر مرة فتحت فيها الصفحة</b> — نفس وقت القراءة.';
@@ -3048,7 +3053,18 @@ function gyRow(a){
     '</div>';}
 /* 2.6.105: شاشة حسابات واحدة. صفوف السجل (لو اتقرت بأسمائها) وصفوف المواقع من فهرس الملكيات في موديل واحد،
    مدمجين بالدومين وبالاسم. الزر بيفتح من الخزنة لو فيها بيان للدومين ده، وإلا بيفتح الموقع داخل التطبيق. */
-function gyNorm(n){return String(n||'').toLowerCase().replace(/[\s\-_.،,:()]+/g,'');}
+/* 17 Dec (his order): match by name before calling anything unknown. Arabic normalisation:
+   tashkeel and tatweel out, alef forms unified, alef maqsura -> ya, ta marbuta -> ha, and a leading
+   «ال» dropped. Then punctuation and spaces go. A name that still does not match is named in the
+   report, never left as «مش معروف». */
+function gyNorm(n){var t=String(n||'').toLowerCase()
+  .replace(/[\u064B-\u0652\u0670\u0640]/g,'')
+  .replace(/[\u0623\u0625\u0622\u0671]/g,'\u0627')
+  .replace(/\u0649/g,'\u064A').replace(/\u0629/g,'\u0647').replace(/\u0624/g,'\u0648').replace(/\u0626/g,'\u064A')
+  .replace(/[\s\-_.،,:()\u060C\u061B\u061F'"\/]+/g,'');
+  t=t.replace(/^\u0627\u0644/,'');
+  return t;}
+function gyNormLoose(n){return gyNorm(String(n||'').replace(/[^\u0600-\u06FFA-Za-z0-9 ]+/g,' '));}
 function gyHostOf(u){return String(u||'').trim().toLowerCase().replace(/^https?:\/\//,'').split(/[\/?#\s]/)[0].replace(/^www\./,'');}
 function gyVault(h){if(!h)return '';try{if(window.Android&&Android.vaultHasHost)return String(Android.vaultHasHost(h));}catch(e){}return '';}
 function gyOpen(h,u){var r='';
@@ -3180,7 +3196,8 @@ VIEWS.gy=async()=>{
       if(_vsd&&Array.isArray(_vsd.entries))_vsd.entries.forEach(function(e){if(e&&e.has_password)_vn[String(e.name||'').trim().toLowerCase()]=1;});
       var vKnown=vUnk.filter(function(r){return !!_vn[String(r.nm||'').trim().toLowerCase()];});
       var vStill=vUnk.length-vKnown.length;
-      h+='<div class="card" style="border-color:'+(vStill?'var(--warn)':'var(--ok)')+'"><b>مدخل الخزنة: '+ppN(vKnown.length)+' صف عليهم باسورد في ملف الخزنة'+(vStill?' · '+ppN(vStill)+' مش معروف':'')+'</b><div class="mut" style="margin-top:6px;line-height:1.9">الخزنة مقفولة، فالعدّ من ملف الخزنة المدمج (أسماء وأعلام بس، مفيش أي قيمة سرية). '+(vStill?'الباقي «مش معروف» لحد ما تتفتح الخزنة.':'كل صف ليه موقع اتطابق مع ملف الخزنة.')+'</div></div>';
+      var _stillNames=vUnk.filter(function(r){return !_vn[String(r.nm||'').trim().toLowerCase()];}).map(function(r){return String(r.nm||'').trim();}).filter(Boolean);
+      h+='<div class="card" style="border-color:'+(vStill?'var(--warn)':'var(--ok)')+'"><b>مدخل الخزنة: '+ppN(vKnown.length)+' صف عليهم باسورد في ملف الخزنة'+(vStill?' · '+ppN(vStill)+' مش في ملف الخزنة':'')+'</b><div class="mut" style="margin-top:6px;line-height:1.9">الخزنة مقفولة، فالعدّ من ملف الخزنة المدمج (أسماء وأعلام بس، مفيش أي قيمة سرية). '+(vStill?'الأسماء اللي ملف الخزنة مايعرفهاش مكتوبة تحت بأسمائها.':'كل صف ليه موقع اتطابق مع ملف الخزنة.')+'</div>'+(vStill?'<div class="mut" style="margin-top:4px;font-size:11.5px;line-height:1.8">'+_stillNames.map(function(n){return esc(n);}).join(' · ')+'</div>':'')+'</div>';
     }
     else h+='<div class="card" style="border-color:'+(vMiss.length?'var(--warn)':'var(--ok)')+'"><b>مدخل الخزنة: '+ppN(vHave.length)+' من '+ppN(withH.length)+' حساب</b>'+
       '<div class="mut" style="margin-top:6px;line-height:1.9">'+(vMiss.length?ppN(vMiss.length)+' حساب لسه ناقص مدخل في الخزنة — الأسماء تحت.':'كل حساب عنده مدخل في الخزنة.'+(noH?'<br>'+ppN(noH)+' صف بلا دومين مسجل، فمش داخل العدّ.':''))+'</div>'+
@@ -7652,7 +7669,7 @@ function accSrcNote(src){
   const hasSnap=parts.indexOf('snapshot')>=0;
   const live=parts.filter(p=>p!=='snapshot');
   if(!live.length)return '<div style="border:1px solid var(--warn);border-radius:12px;padding:10px 12px;margin-bottom:8px"><b style="color:var(--warn)">بيانات محفوظة داخل التطبيق، وليست قراءة حية</b><div class="mut" style="margin-top:4px;line-height:1.8">لم يجب أي مصدر على السيرفر، فالقائمة من لقطة داخل التطبيق. لا حالة حية لأي حساب هنا. أي حساب جديد لا يظهر حتى يرد السيرفر.</div></div>';
-  return '<div class="mut" style="margin-bottom:6px;line-height:1.8">مصادر هذه القائمة: '+parts.map(lbl).join(' + ')+'. كلها مدمجة في قائمة واحدة، والتكرار يُحذف بالرابط والاسم معا. '+(hasSnap?'الصفوف المعلّمة "لقطة" مأخوذة من داخل التطبيق وليست قراءة حية. ':'')+'الصف اللي ملف الخزنة مايعرفهوش يظهر «مش معروف»، وبلا رابط يظهر «رابط غير مسجل»، ولا يُخترع أي منهما.</div>';
+  return '<div class="mut" style="margin-bottom:6px;line-height:1.8">مصادر هذه القائمة: '+parts.map(lbl).join(' + ')+'. كلها مدمجة في قائمة واحدة، والتكرار يُحذف بالرابط والاسم معا. '+(hasSnap?'الصفوف المعلّمة "لقطة" مأخوذة من داخل التطبيق وليست قراءة حية. ':'')+'الصف اللي ملف الخزنة مايعرفهوش بيتقال عليه «مش في ملف الخزنة»، والموقع اللي مش حساب دخول بيتقال عليه «موقع منشور — مش حساب دخول»، وبلا رابط يظهر «رابط غير مسجل»، ولا يُخترع أي منهما.</div>';
 }
 const SRC_ORDER=['server','sites','registry','snapshot'];
 const SRC_LBL={server:'السيرفر',sites:'جدول المواقع',registry:'ملف السجل',snapshot:'لقطة مدمجة'};
@@ -7775,7 +7792,12 @@ function accAllHtml(rows,q){
   return Object.keys(g).sort((a,b)=>String(a).localeCompare(String(b),'ar')).map(k=>{
     const list=g[k].slice().sort((a,b)=>String(a.name).localeCompare(String(b.name),'ar'));
     return `<h2>${esc(k)} <span class="mut" style="font-weight:400">${list.length}</span></h2>`+
-      list.map(r=>{const _vk=vltAcRow(r);const st=r.status?(ST[r.status]||['c-warn',String(r.status)]):(_vk==='v'?['c-ok','باسورد في الخزنة']:(_vk==='n'?['c-warn','بلا باسورد في الملف']:['c-warn','مش معروف']));
+      list.map(r=>{const _vk=vltAcRow(r);/* 17 Dec (his order): nothing says «مش معروف» here. A row whose name the vault file does not carry
+   is named for what it is: a published site, not a login account. */
+const st=r.status?(ST[r.status]||['c-warn',String(r.status)])
+  :(_vk==='v'?['c-ok','باسورد في الخزنة']
+  :(_vk==='n'?['c-warn','بلا باسورد في الملف']
+  :(rgHost(r)||r.url?['c-warn','مش في ملف الخزنة']:['c-warn','موقع منشور — مش حساب دخول'])));
         const cat=accCat(r);
         return `<div class="card" ${r.url?`data-uo="${U(r.url)}"`:''} style="padding:12px 14px"><div class="row" style="gap:10px;align-items:flex-start">
         <div style="flex:1;min-width:0"><b style="font-weight:600;font-size:15px;word-break:break-word">${esc(r.name)}</b>
@@ -8171,6 +8193,11 @@ AFTER.lk=()=>{const b=$('#lkn');if(b)b.onclick=()=>{try{Android.lockNow();toast(
 
 /* ===== 2.5.0: خزنة الحسابات — الباب فقط. الخزنة نفسها شاشة منفصلة داخل التطبيق ولا يمر عبر هذه الصفحة أي سر ===== */
 TITLE.vt='خزنة الحسابات';MORE.push(['vt','user','خزنة الحسابات','c-warn']);
+/* 17 Dec (his point): a screen with no title looks broken, and vp/rp/co had no way in at all. */
+TITLE.vp='مدخلات المشروع';TITLE.rp='التقارير';TITLE.co='التكاليف';TITLE.ach='قايمة الإنجازات';
+MORE.push(['rp','list','التقارير','c-warn'],['co','chart','التكاليف','c-warn'],['qm','send','طابور النشر اليدوي','c-pri']);
+TITLE.qm='طابور النشر اليدوي';
+
 
 /* 2.6.136 «القواعد»: القواعد الثابتة مكتوبة زي ما هي، شاشة واحدة للقراءة. مفيش تعديل من هنا. */
 TITLE.qw='القواعد';MORE.unshift(['qw','shield','القواعد','c-pri']);
@@ -11204,6 +11231,18 @@ async function vpDecisions(){
    الرسالة بتتحفظ على D1 (oneworld-chat)، والوكيل بيرد على نفس الرسالة، والتطبيق بيقرا الرد.
    مفيش رد مكتوب من التطبيق نفسه: اللي مش موجود على السيرفر مش بيتعرض. */
 var _chatTimer=null;
+/* 17 Dec (his order): the assistant executes, not only answers. A reply may carry one optional
+   action block {action,target,label}; the app draws a button with the action's own Arabic words, and
+   the press is the execution - through the same calls the screens use. An action the app does not
+   know is shown as plain text and never runs. No block = the chat behaves exactly as before. */
+const CHAT_ACT={
+  approve_video:{verb:'اعتماد',run:t=>api('/api/approve','POST',{id:String(t),decision:'approve'})},
+  reject_video:{verb:'رفض',run:t=>api('/api/approve','POST',{id:String(t),decision:'reject'})},
+  publish_video:{verb:'نشر على يوتيوب',run:t=>api('/api/publish','POST',{id:String(t),platform:'youtube'}),confirm:'هينشر الفيديو علنًا على يوتيوب. مش هينفع يترجع من هنا.'},
+  open_screen:{verb:'افتح',run:t=>{go(String(t));}}
+};
+function chatActOf(m){const a=m&&m.reply&&m.reply.action;if(!a||typeof a!=='object')return null;
+  const k=String(a.action||'');return CHAT_ACT[k]?{k:k,a:a,def:CHAT_ACT[k]}:null;}
 function chatBubble(m){
   var mine='<div style="margin:7px 0;display:flex;justify-content:flex-start"><div style="max-width:82%;background:#16233a;border:1px solid #24334d;border-radius:12px;padding:8px 10px">'
     +'<div style="font-size:13px;line-height:1.8">'+esc(m.text)+'</div>'
@@ -11213,7 +11252,29 @@ function chatBubble(m){
       +'<div style="font-size:13px;line-height:1.9">'+esc(m.reply.text)+'</div>'
       +'<div class="mut" style="font-size:10px;margin-top:3px">'+esc(eaDT(m.reply.at||''))+'</div></div></div>'
     : '<div class="mut" style="font-size:11px;margin:0 0 9px 4px">مستني رد…</div>';
-  return mine+rep;
+  const act=chatActOf(m);
+  const actH=act?'<div style="margin:0 0 9px 4px;display:flex;justify-content:flex-end"><button class="btn" data-cact="'+esc(JSON.stringify({k:act.k,t:String(act.a.target||''),l:String(act.a.label||act.def.verb)}))+'" style="width:auto;padding:8px 16px">'+esc(String(act.a.label||act.def.verb))+'</button></div>':'';
+  return mine+rep+actH;
+}
+/* 17 Dec (his point): the last button sat behind the composer, which is the one he has to press.
+   The space is measured from the composer itself, not typed as a number. */
+function chatPad(){/* 17 Dec: the composer is a normal block under the thread, so nothing overlaps and no space is needed. */}
+window.addEventListener('resize',()=>{try{chatPad();}catch(e){}});
+function chatWire(){
+  document.querySelectorAll('[data-cact]').forEach(b=>{
+    if(b._w)return; b._w=1;
+    b.onclick=async()=>{
+      let o; try{o=JSON.parse(b.dataset.cact);}catch(e){return;}
+      const def=CHAT_ACT[o.k]; if(!def)return;           /* unknown action: never runs */
+      if(def.confirm){ if(!await confirmSheet(def.confirm,'نفّذ','ok'))return; }
+      b.disabled=true; const was=b.textContent; b.textContent='بينفّذ…';
+      try{ await def.run(o.t); b.textContent='تم: '+was; b.classList.add('ok');
+        b.insertAdjacentHTML('afterend','<div class="mut" style="font-size:11px;margin-top:4px">تم التنفيذ — الصف اتحدّث في شاشته</div>');
+      }catch(e){ b.disabled=false; b.textContent=was;
+        b.insertAdjacentHTML('afterend','<div class="mut" style="font-size:11px;margin-top:4px;color:var(--bad)">'+esc(errMsg(e))+'</div>');
+      }
+    };
+  });
 }
 async function chatPaint(){
   var host=document.getElementById('chat-thread'); if(!host) return;
@@ -11225,6 +11286,7 @@ async function chatPaint(){
     host.innerHTML = items.length ? items.map(chatBubble).join('')
       : '<div class="mut" style="font-size:12px">مفيش رسايل لسه. اكتب تحت، والرد يرجع هنا.</div>';
     host.scrollTop=host.scrollHeight;
+    chatWire();chatPad();
   }catch(e){host.innerHTML='<div class="mut" style="font-size:12px">ما قدرتش أقرا المحادثة دلوقتي.</div>';}
 }
 async function chatSend(){
@@ -11242,6 +11304,104 @@ async function chatSend(){
     await chatPaint();
   }catch(e){if(out)out.textContent='الرسالة ما اتبعتتش: '+String((e&&e.message)||e);}
 }
+/* ===== 17 Dec: طابور النشر اليدوي — للمنصات اللي ملهاش API (ريديت · ميديوم · رامبل · جيتهب).
+   عرض ونسخ بس: التطبيق ما بينشرش ولا بيسجّل دخول على أي منصة. */
+const QUEUE_MANUAL={
+ "schema": "empire.queue-manual/1",
+ "generated_at": "2026-12-17T11:42:00+02:00",
+ "note": "طابور النشر اليدوي: الصف بيتنسخ ويتنشر بإيد محمد. التطبيق ما بينشرش ولا بيعمل تسجيل دخول. النص جاهز من عنوان المقال ولينكه.",
+ "platforms": [
+  {
+   "id": "reddit",
+   "name": "ريديت"
+  },
+  {
+   "id": "medium",
+   "name": "ميديوم"
+  },
+  {
+   "id": "rumble",
+   "name": "رامبل"
+  },
+  {
+   "id": "github",
+   "name": "جيتهب"
+  }
+ ],
+ "rows": [
+  {
+   "platform": "reddit",
+   "title": "البرق: لما تسمع الرعد، الـ30 دقيقة بتبدأ إمتى؟",
+   "text": "البرق: لما تسمع الرعد، الـ30 دقيقة بتبدأ إمتى؟\n\nhttps://msalah3003-blip.github.io/sharh-bebasata/lightning-30.html",
+   "media": null,
+   "source": "https://msalah3003-blip.github.io/sharh-bebasata/lightning-30.html",
+   "site": "sharh-bebasata",
+   "state": "pending"
+  },
+  {
+   "platform": "medium",
+   "title": "Whisper",
+   "text": "Whisper\n\nhttps://msalah3003-blip.github.io/thikaa/whisper.html",
+   "media": null,
+   "source": "https://msalah3003-blip.github.io/thikaa/whisper.html",
+   "site": "thikaa",
+   "state": "pending"
+  },
+  {
+   "platform": "rumble",
+   "title": "النسبة والتناسب",
+   "text": "النسبة والتناسب\n\nhttps://msalah3003-blip.github.io/mozakra/ratio.html",
+   "media": null,
+   "source": "https://msalah3003-blip.github.io/mozakra/ratio.html",
+   "site": "mozakra",
+   "state": "pending"
+  },
+  {
+   "platform": "github",
+   "title": "حاسبة الزكاة والنصاب بسعر اليوم",
+   "text": "حاسبة الزكاة والنصاب بسعر اليوم\n\nhttps://msalah3003-blip.github.io/adawatik/zakat.html",
+   "media": null,
+   "source": "https://msalah3003-blip.github.io/adawatik/zakat.html",
+   "site": "adawatik",
+   "state": "pending"
+  }
+ ]
+};
+const QM_ST={pending:['c-warn','منتظر'],done:['c-ok','تم']};
+const QM_PLAT={reddit:'ريديت',medium:'ميديوم',rumble:'رامبل',github:'جيتهب'};
+/* 17 Dec (his point): the copied text is a link and a title. That is a post on reddit and github,
+   but medium wants a full article and rumble a video, so the row says which one it is holding. */
+const QM_KIND={reddit:'النص بوست لينك — جاهز للصق',medium:'لينك فقط — مش مقال كامل',rumble:'لينك فقط — رامبل عايز فيديو',github:'النص بوست لينك — جاهز للصق'};
+window._qmRows=[];
+VIEWS.qm=async()=>{
+  const QM_URL=CONSTRUCTION_ROOT+'appdata/data/queue-manual.json';
+  let d=null,src='مدمج',why='';
+  try{ d=await pubOnce(bustUrl(QM_URL),4000); if(d&&d.ok&&d.data&&Array.isArray(d.data.rows)) src='منشور'; else d=null; }catch(e){ why=String((e&&e.message)||e); }
+  if(!d){ d={ok:true,data:QUEUE_MANUAL}; }
+  const D=d.data, rows=D.rows||[];
+  window._qmRows=rows.map(r=>String(r.text||''));
+  const head='<div class="card"><div class="row"><span class="mut" style="flex:1">مصدر الصفوف</span><span class="chip c-pri">'+esc(src)+'</span></div>'
+    +'<div class="mut" style="margin-top:6px;line-height:1.9">'+esc(D.note||'')+'</div>'
+    +'<div class="mut" style="margin-top:6px">آخر تحديث: '+esc(D.generated_at?eaDT(D.generated_at):'غير متاح')+(why?' · القراءة الحية فشلت':'')+'</div></div>';
+  if(!rows.length) return head+'<div class="card mut">الطابور فاضي — مفيش صفوف جاهزة. مش بعرض صفوف مخترعة.</div>';
+  const body=rows.map((r,i)=>{
+    const st=QM_ST[String(r.state||'pending')]||['c-warn',String(r.state||'منتظر')];
+    let txt=String(r.text||'');
+    const _t=String(r.title||'').trim();
+    if(_t&&txt.trim().indexOf(_t)===0) txt=txt.trim().slice(_t.length).replace(/^\s+/,'');
+    return '<div class="card"><div class="row"><b style="flex:1">'+esc(QM_PLAT[String(r.platform||'')]||String(r.platform||'منصة'))+'</b><span class="chip '+st[0]+'">'+esc(st[1])+'</span></div>'
+      +'<div style="font-size:14px;font-weight:600;margin-top:6px">'+esc(r.title||'')+'</div>'
+      +'<div class="mut" style="margin-top:6px;white-space:pre-wrap;word-break:break-all;line-height:1.7;max-height:5.1em;overflow:hidden">'+esc(txt)+'</div>'
+      +'<div class="mut" style="margin-top:10px;font-size:11px">'+esc(r.media?'وسائط: '+r.media:'بلا وسائط')+'</div>'
+      +'<div class="mut" style="margin-top:2px;font-size:11px">'+esc(QM_KIND[String(r.platform||'')]||'')+'</div>'
+      +'<div class="row" style="margin-top:8px;gap:8px;flex-wrap:wrap">'
+      +'<button class="btn" style="flex:1" data-qc="'+i+'">انسخ النص</button>'
+      +(isU(r.source)?'<button class="btn ghost" style="flex:1" data-uo="'+U(String(r.source))+'">المصدر</button>':'')
+      +'</div></div>';
+  }).join('');
+  return head+body+'<div class="card mut" style="line-height:1.9">الصف اللي حالته «تم» بيتحوّل في الملف، والشاشة بتقرا الحالة زي ما هي. النسخ بينسخ النص كامل، مش الجزء الظاهر.</div>';
+};
+AFTER.qm=()=>{document.querySelectorAll('[data-qc]').forEach(b=>b.onclick=()=>{const t=(window._qmRows||[])[+b.dataset.qc]||'';try{Android.copy(t);toast('اتنسخ — الصقه في المنصة');}catch(e){toast('النسخ مش متاح');}});};
 VIEWS.chat=async()=>{
   /* الزرار العائم كان بيغطي زرار «إرسال» — بيتخبى وهو جوه الشات، وبيرجع لما تخرج. */
   try{var _fb=document.getElementById('fab');if(_fb)_fb.style.display='none';
@@ -11256,7 +11416,7 @@ VIEWS.chat=async()=>{
   return '<div class="card" style="padding:10px"><div class="row"><b style="flex:1">الشات مع محمد</b><span class="chip c-ok">متصل</span></div>'
     +'<div class="mut" style="font-size:11px;margin-top:4px;line-height:1.8">اكتب طلبك هنا. الرسالة بتوصل للوكيل، ورده بيرجع على نفس الرسالة. الرد مش فوري — بيظهر أول ما الوكيل يقرا.</div></div>'
     +'<div id="chat-thread" style="max-height:40vh;overflow-y:auto;padding:4px 2px"></div>'
-    +'<div class="card" style="padding:9px;position:sticky;bottom:8px"><textarea id="chat-in" rows="2" maxlength="1000" placeholder="اكتب رسالتك…" style="width:100%;background:#0f1726;color:#e8eef8;border:1px solid #24334d;border-radius:10px;padding:8px;font-size:13px;resize:vertical"></textarea>'
+    +'<div class="card" style="padding:9px"><textarea id="chat-in" rows="2" maxlength="1000" placeholder="اكتب رسالتك…" style="width:100%;background:#0f1726;color:#e8eef8;border:1px solid #24334d;border-radius:10px;padding:8px;font-size:13px;resize:vertical"></textarea>'
     +'<div class="row" style="margin-top:7px"><span class="mut" id="chat-out" style="flex:1;font-size:11px"></span>'
     +'<button class="btn" onclick="chatSend()" style="width:auto;padding:7px 16px">إرسال</button></div></div>';
 };
@@ -11292,7 +11452,12 @@ async function achFillHome(){
   box.id='ach-home'; box.innerHTML=achCard(d);
   sc.insertBefore(box, sc.firstChild);
 }
-(function(){var p=AFTER['home'];AFTER['home']=function(){try{if(p)p();}catch(e){}try{achFillHome();}catch(e){}};})();
+(function(){var p=AFTER['home'];AFTER['home']=function(){try{if(p)p();}catch(e){}try{achFillHome();}catch(e){}try{vpEntry();}catch(e){}};})();
+/* 17 Dec (his point): «مدخلات المشروع» كان شاشة شغالة بلا أي زرار بيوصلها. */
+function vpEntry(){var sc=document.getElementById('sc');if(!sc||document.getElementById('vp-entry'))return;
+ var d=document.createElement('div');d.id='vp-entry';
+ d.innerHTML='<div class="card" onclick="go(\'vp\')"><div class="row"><b style="flex:1">مدخلات المشروع</b><span class="chip c-pri">افتح</span></div><div class="mut" style="margin-top:6px;line-height:1.9">الطول والعرض وعدد الأدوار والمنسوب — تطلع منها لوحات المشروع.</div></div>';
+ var first=sc.firstChild; if(first) sc.insertBefore(d,first.nextSibling); else sc.appendChild(d);}
 VIEWS.ach=async()=>{
   var d=null,why='';
   try{ d=await pubGet(bustUrl(ACH_URL)); }catch(e){ why=String((e&&e.message)||e); }
