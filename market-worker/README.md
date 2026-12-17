@@ -74,3 +74,20 @@ Report external vendors from `marketplace.active_external_stores`, not from `ven
 `/vendor` `/vendor-terms` `/vendor/commission-accept` `/vendor/conversions` `/vendor/login` `/vendor/logout`
 `/vendor/products` `/vendor/products/new` `/vendor/reviews` `/vendor/signup` `/vendors`
 plus prefixes `/go/` `/postback/` `/c/` `/review/`
+
+## Known defects
+
+Open items found while checking the live system. Each one is a defect in the product,
+not a question for the owner.
+
+1. **The postback key is not visible in the admin panel.** A vendor's `key` (the value the
+   postback URL expects) is generated and stored, but `/admin/vendors` shows no way to read it
+   back for a vendor. It must be readable from the panel before the first external vendor
+   signs up, otherwise a vendor cannot be told how to report a sale. Not urgent while
+   `active_external_stores` is 0.
+
+## Fixed
+
+- **House vendor email was a placeholder.** Row `v_ds24` carried `affiliate@digistore24.invalid`,
+  a domain that cannot receive mail, so nothing sent to the house store could arrive. Replaced
+  on 2026-12-17 with a real monitored address. No vendor-facing address is published yet.
