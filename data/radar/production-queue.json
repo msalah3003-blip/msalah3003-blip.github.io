@@ -1,34 +1,34 @@
 {
  "schema": "radar-production-queue/1",
- "taken_at": "2026-12-17T21:49:15Z",
+ "taken_at": "2026-12-17T21:49:50Z",
  "rule": "the highest row this pass that has a channel, in the brief shape the production line takes. Empty when no row is routable: a standing row is never sent to production and never rerouted to the nearest channel.",
  "no_routable_row": false,
  "briefs": [
   {
-   "topic": "الذهب يرتفع مع تراجع الدولار وموجة صعود في الأسهم - Investing.com",
-   "topic_ar": "الذهب يرتفع مع تراجع الدولار وموجة صعود في الأسهم - Investing.com",
-   "field": "money",
-   "score": 26.0,
+   "topic": "16 people hospitalized after taking experimental weight-loss drug bought online, study finds - Fox News",
+   "topic_ar": "16 people hospitalized after taking experimental weight-loss drug bought online, study finds - Fox News",
+   "field": "science",
+   "score": 26.4,
    "rank": 1,
    "format": "short + long",
    "duration": "45-60 s short, 8-10 min long",
    "language": "ar",
-   "angle": "cross_country",
-   "angle_ar": "زاوية الرادار: cross_country في 3 دولة، الحركة holding",
+   "angle": "press_only",
+   "angle_ar": "زاوية الرادار: press_only في 1 دولة، الحركة rising",
    "source_languages": [
-    "ar"
+    "en"
    ],
    "paired_blog": null,
-   "basis": "radar priority 0.26 = topic weight 0.20 x spread 3 x status holding",
+   "basis": "radar priority 0.26 = topic weight 0.20 x spread 1 x status rising",
    "channel": {
     "status": "existing",
-    "name": "مستقبل العالم",
+    "name": "علوم بسيطة",
     "id": null
    },
    "route": "act",
    "blocked_on": null,
-   "first_seen": "2026-12-17T14:32:16Z",
-   "source_url": "https://news.google.com/rss/articles/CBMib0FVX3lxTE1JZERTQ29rZnBfakItazlBRktmNGtldVU2Mkg1WXhFUGU5YkgtRjNNTkJSbUVSWURjbGNXYTVjOTJmSGpreFRtNHF6ZFVhQ1dESlpEM01WMFEtajR4TUljckFrWkRBaXFzeFFQdGVfVQ?oc=5"
+   "first_seen": "2026-12-17T20:10:40Z",
+   "source_url": "https://news.google.com/rss/articles/CBMirgFBVV95cUxOc280ZnpiaFdwNEl0WFdaZ20xR0pNbnpoTTBsa0dTQWV1dHJWTnh5RkdpMk1jWV90MEJadENlOHhOV1BvRm5MN2dJZ1l0OGc3WFlrel95bFh5eU9GUjNCdEQ0bnQ2VzBjeTZGZEhEVUJfRURXUTg4YXVXcldnQlZMVHRkTFg5ZkVXR0t3Tk9KNWpvemVhU3hpS2ZtMGNpLTNTSEpfN3dDVjNVcTBfY2c?oc=5"
   }
  ],
  "standing": [
@@ -63,7 +63,7 @@
    "velocity": -0.09,
    "traffic": 20000,
    "first_seen": "2026-12-17T19:19:20Z",
-   "age_minutes": 150.1,
+   "age_minutes": 150.7,
    "topic": null,
    "topic_ar": null,
    "topic_confidence": 0,
@@ -74,33 +74,38 @@
    "url": "https://www.news.com.au/sport/mourinho-warns-real-madrid-against-complacency-ahead-of-copa-del-rey-tie/video/da72827790825e4a8a77bf5c9c3eca31"
   },
   {
-   "title": "ريال مدريد",
+   "title": "panathinaikos vs brighton",
    "signal": "cross_country",
    "status": "holding",
-   "spread": 6,
+   "spread": 9,
    "geos": [
     "AE",
     "DZ",
     "EG",
-    "JO",
-    "KW",
-    "MA"
+    "GB",
+    "IT",
+    "MA",
+    "PK",
+    "SA",
+    "ZA"
    ],
    "langs": [
-    "ar"
+    "ar",
+    "en",
+    "it"
    ],
-   "velocity": -0.4,
-   "traffic": 10000,
-   "first_seen": "2026-12-17T21:01:11Z",
-   "age_minutes": 48.2,
+   "velocity": -0.38,
+   "traffic": 1000,
+   "first_seen": "2026-12-17T19:49:31Z",
+   "age_minutes": 120.5,
    "topic": null,
    "topic_ar": null,
    "topic_confidence": 0,
-   "priority": 0.32,
+   "priority": 0.38,
    "priority_basis": 0.2,
    "route": "unclassified",
    "blocked_on": "تصنيف",
-   "url": "https://arabic.cnn.com/sport/article/2026/12/17/if-he-gave-him-peace-of-mind-mourinho-slams-endrick-agent"
+   "url": "https://www.ad.nl/enschede/live-fc-twente-nog-altijd-op-een-1-0-voorsprong-tegen-kairat-9e-in-virtuele-stand-rentree-thorvaldsen~ae67d274/"
   },
   {
    "title": "benfica vs",
@@ -123,8 +128,8 @@
    ],
    "velocity": null,
    "traffic": 1000,
-   "first_seen": "2026-12-17T21:49:15Z",
-   "age_minutes": 0.1,
+   "first_seen": "2026-12-17T21:49:50Z",
+   "age_minutes": 0.2,
    "topic": null,
    "topic_ar": null,
    "topic_confidence": 0,
@@ -133,37 +138,6 @@
    "route": "unclassified",
    "blocked_on": "تصنيف",
    "url": "https://www.abola.pt/futebol/jogo/benfica-tondela-12365584/liveblog"
-  },
-  {
-   "title": "panathinaikos vs brighton",
-   "signal": "cross_country",
-   "status": "holding",
-   "spread": 6,
-   "geos": [
-    "AE",
-    "GB",
-    "IT",
-    "MA",
-    "SA",
-    "ZA"
-   ],
-   "langs": [
-    "ar",
-    "en",
-    "it"
-   ],
-   "velocity": -0.2,
-   "traffic": 1000,
-   "first_seen": "2026-12-17T19:49:31Z",
-   "age_minutes": 119.9,
-   "topic": null,
-   "topic_ar": null,
-   "topic_confidence": 0,
-   "priority": 0.32,
-   "priority_basis": 0.2,
-   "route": "unclassified",
-   "blocked_on": "تصنيف",
-   "url": "https://www.ad.nl/enschede/live-fc-twente-nog-altijd-op-een-1-0-voorsprong-tegen-kairat-9e-in-virtuele-stand-rentree-thorvaldsen~ae67d274/"
   },
   {
    "title": "al hilal sfc vs abha club standings",
@@ -182,7 +156,7 @@
    "velocity": 0.67,
    "traffic": 500,
    "first_seen": "2026-12-17T19:19:20Z",
-   "age_minutes": 150.1,
+   "age_minutes": 150.7,
    "topic": "sport",
    "topic_ar": "الرياضة",
    "topic_confidence": 1,
@@ -208,7 +182,7 @@
    "velocity": 0.67,
    "traffic": 0,
    "first_seen": "2026-12-17T20:40:23Z",
-   "age_minutes": 69.0,
+   "age_minutes": 69.6,
    "topic": null,
    "topic_ar": null,
    "topic_confidence": 0,
@@ -234,7 +208,7 @@
    "velocity": 0.67,
    "traffic": 0,
    "first_seen": "2026-12-17T14:32:16Z",
-   "age_minutes": 437.1,
+   "age_minutes": 437.7,
    "topic": "entertainment",
    "topic_ar": "الترفيه والمشاهير",
    "topic_confidence": 1,
@@ -259,7 +233,7 @@
    "velocity": 13.0,
    "traffic": 500,
    "first_seen": "2026-12-17T20:40:23Z",
-   "age_minutes": 69.0,
+   "age_minutes": 69.6,
    "topic": "sport",
    "topic_ar": "الرياضة",
    "topic_confidence": 1,
@@ -284,7 +258,7 @@
    "velocity": 1.0,
    "traffic": 0,
    "first_seen": "2026-12-17T14:32:16Z",
-   "age_minutes": 437.1,
+   "age_minutes": 437.7,
    "topic": null,
    "topic_ar": null,
    "topic_confidence": 0,
@@ -295,7 +269,7 @@
    "url": "https://news.google.com/rss/articles/CBMiXkFVX3lxTE00cWZQTFZaT2NFZm1pMW9jeF80NU13Z1ZQcm1zcVBWVkFDNHQzWkk4N3FDamZBcjZyYTlmQXF6WnNKRGZZMEZhQlhRRFpKOFFYLThqYmNzWUFsVWVSTVHSAWNBVV95cUxORThObVNTclkxald4b21GUng2Qm0xS0w1ZGNpdW9jRXZFbGNOREZjX0JGUlpTc1hWOUJEa2JYRWpBYW1oYUlNb2dpS192YnpETGprS3dMUkZXVnFWN293THlxYzQ?oc=5"
   },
   {
-   "title": "بالصور.. عرض فيلم \"Avengers: Doomsday\" في دول العالم - Masrawy",
+   "title": "وصفه بـ\"الجنرال\".. ترامب يمازح السيسي بعد كلمته في قمة مجموعة الـ20 - CNN Arabic",
    "signal": "two_countries",
    "status": "rising",
    "spread": 2,
@@ -308,16 +282,41 @@
    ],
    "velocity": 1.0,
    "traffic": 0,
-   "first_seen": "2026-12-17T17:35:18Z",
-   "age_minutes": 254.1,
-   "topic": "nature",
-   "topic_ar": "الطبيعة والحيوان",
-   "topic_confidence": 1,
+   "first_seen": "2026-12-17T14:32:16Z",
+   "age_minutes": 437.7,
+   "topic": null,
+   "topic_ar": null,
+   "topic_confidence": 0,
    "priority": 0.288,
    "priority_basis": 0.2,
-   "route": "needs_review",
-   "blocked_on": null,
-   "url": "https://news.google.com/rss/articles/CBMizAJBVV95cUxOVDlCMlVVMlRTSVNmWWI5VG8waU9xcUdTXzMwVW4wTmwzTVpfT1lVQlpERzE1X0ZWSGVWTncxdkR0MGd4WXluSWlpOTFiVGlGZ3l4ZmU4ZDFuZHVBdjhkTGlNRWNxX2psSGEwbG50LThxTzBMYkowSEpBM0QwV3FtUmYwRWZVcmpQMUo4cmkyd1g0cE5uVzVsR2JucWh2MklCRm8tMnZwNUpiZ0VYeGhMeVJSRDlTLS12QlNyZkxUV3J1Si0wUTBQOU1fM2VpaWdydS1LRl9fR0gzLUgtY28yTzlsTm5PNnBkaGhFZV9MWTRrUzBCUDR4dVBpNk5fQTlnVWlfN1RYS1J3WHMtRXpfNHBpdlZYSjNmUEIwZW9nTDcxUzNEN2VIY19jR29tWF92bnN6ajVmRlRHd2drdUZQWDJYNjNmMktBV091bNIB0gJBVV95cUxOOWVjY2pqMFNOMUJfb0JrVVRuczNLQ2ppZmxPQWY1SGhSaUZUbGhpOUtLM3JicmFiU2xIb1dSZUdJQ1IzYjIxeTk1NmZ6SkJpUHZzZFR5SmQ4VkE0blBVS21aRWtLTkwwQ1VjT2pwNy1FbWVmbDFqM1N4MHlVa2phRnVUaElBa1JpVTlad0FaWHhLVW4tRGllTTNISGFCckE4SGFCVktzY216bTN4ZzhNdTdjMjBFTHlmc1FZWnc0ZFdRclJKcncyY0V5QldiU0hfQWZlREh3bmMwUHQ0T2llNFJqVFJzQlQyanJSSVpwZlFNUWU4NFV2NFowSnNYblVMZUliVE1uVUJCZVJ2YkRjM1huYjFwWFVwZGplcXpROWwxdlc5MXU3ZzNXbWNXVmhUUmVnMTFCYnF3TXpuMVB1LTA2TG05REZQd1VCTnJiQTFQZw?oc=5"
+   "route": "unclassified",
+   "blocked_on": "تصنيف",
+   "url": "https://news.google.com/rss/articles/CBMipAFBVV95cUxOOWFKbDZyTWRteWxvQ3FmbjRIU0RJVEp4eDlXc29TZldnV0twVWNPWHVxYkFTQ3pKWGlBUUhnWVN0bWJBOXY0WmVuUl83M2tPQmpiZng1emFZZkI0cGk2N21KZnZkTVQyNUZXYXNmZzQ3eTdnNWktTkh4UDJxel91MW5yM3pCUzJHajN5djYwaXFXU1pMb0R3ajBzTHVibWxSLUtXbg?oc=5"
+  },
+  {
+   "title": "الأرصاد تكشف تفاصيل حالة الطقس: أمطار غزيرة على هذه المناطق - اليوم السابع",
+   "signal": "two_countries",
+   "status": "rising",
+   "spread": 2,
+   "geos": [
+    "EG",
+    "MA"
+   ],
+   "langs": [
+    "ar"
+   ],
+   "velocity": 1.0,
+   "traffic": 0,
+   "first_seen": "2026-12-17T20:40:23Z",
+   "age_minutes": 69.6,
+   "topic": null,
+   "topic_ar": null,
+   "topic_confidence": 0,
+   "priority": 0.288,
+   "priority_basis": 0.2,
+   "route": "unclassified",
+   "blocked_on": "تصنيف",
+   "url": "https://news.google.com/rss/articles/CBMi7wNBVV95cUxQWnNsRW5yeVY3cElXV1lWMUZtYmw1M0hMc0N6aDZ0Yl9CWFhzekVQbUowM0hCU25tZWxUSEdLcG00U3J5TlhzOGluTDVYaW9aSTVJU05KT3dZMUYwVGQtalY4cnZlbFJPbHRNcm9wSmNObWJUcXJ1NWNCZzRDUVVtQTk4RVg1dVVnUHNMYnNHTjlWb19ZcF9sNHpCVzlaSWlxSEttOHdnUkMxak1BQllSakxNUUp3T3pxclBvdUh4cHJtR01PeWw1bHZzU0lQZFUwOHVWclRVMkc1eUJ2WEFlQ0xScXBfdnc1bE1hX2tJSHB2ZEEzLWFRZ0xHZHhjalFWSUJQLVc2NDNfYW50Z1dsNkRNd3NSOUNCU3daMWZrdWJpVHJNWVFxQVR6RHBFUjJuWXhiWTFRUEEybHRBR1VGOVFyTnVnbjlJT1Y0QnpMb2hqczdQTDB5dEJtcVVNbWEtYVVnZWpkS3ZJTU9PdVlKZGJNeGMtYmJnR19mSjV6SWFwaVNjYjJSWFdqcExDTGxjV0R2dC1VYWZEaDk3WmRyMkFsdUxhZTVaRzN2SmxMdWxfMURteXJyNThxZE9HM0N2VURFVmstMlZtYnBYOXExWW9obWJVWndHSUp1cnVrd29XWFF2ZXpDWm10UHdJLW_SAeoDQVVfeXFMTjdOYTBXU0RxNnktX2c5YWYzbnRDb2ZnZmhicWxCa3FKVTYxc1NjQlU1QlN0MmlwMGFVbEcyNEVCM1FRTm15a3VPN1NOekNQLTY0U3lfX3NHaVdOS2gyY014dEplLU5vZGdyQnJEcnhiUllxcVloMjl2UURqNHg2YXgwdVZTZEFFZ2YzUF9LVkZPTVdTbzF0bFhCUWxyTnVGbTAzMkpEaEgzM0N5OGtGMGgwUWROaldDUWN1VExWclNQZ1c4TldQQ1FJbThIQnBPR0V2cFNsZXBubF94Uk1JNHRvbVNWbV9mTHhmc2VIczFUaUNWWDktZkRJX0YwRUZrTVJBMHVPdXRtVFlYVXV6WEJYdlg4MXZ6T00zOHA4dGlGc0tNbS1uM1VVN2Z2NGFDbHZSU0I5V0xpNXhQMThpR1M4QUd4dzFSNlVObXpOanJIUjRvZjJvcXM5ZTBnVWVZQmMxQU5QdV9tX3BhQkQyTHF0NzJHRUdvWXR5WDJidDZEVEV4WW9HX1hIc2docjRTbDBkSXc0TVFXSkt5RS10OUN5VExjdHIyM2pNbFVpbVRzVURUWWJKNzhlclFzajJkLVFMTVlGRVE5VXdsYlBhMFNvdjVwYkpyZGZsTXBsQ2pmX2RBMTBaTlZsQQ?oc=5"
   }
  ]
 }
