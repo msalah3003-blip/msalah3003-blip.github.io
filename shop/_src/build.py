@@ -150,6 +150,9 @@ def status(p):
     if linked(p):
         a = p["affiliate"]; pr = a.get("price"); price = ""
         if pr: price = '<p class="price" dir="auto">%s %s%s <span dir="auto">%s %s</span></p>' % (e(pr["amount"]), e(pr["currency"]), (" " + e(pr["per"])) if pr.get("per") else "", e(S["price_read"]), e(pr["read_at"]))
+        if a.get("out_of_stock"):
+            # حالة تالتة: الصانع نفسه بيقول مش متوفر — الزرار بيقول الحقيقة ومش بيوعد بشراء
+            return '<div class="buy linked">%s<a class="btn buybtn oos" rel="sponsored nofollow noopener" href="%s">%s</a></div>' % (price, e(a["url"]), e(S["status_out_of_stock"]))
         label = S["status_linked"] if a.get("product_link") else S["status_search_buy"]
         return '<div class="buy linked">%s<a class="btn buybtn" rel="sponsored nofollow noopener" href="%s">%s</a></div>' % (price, e(a["url"]), e(label))
     return '<div class="buy review"><p class="tag">%s</p></div>' % e(S["status_review"])
@@ -199,7 +202,7 @@ def product_ld(p):
         prod["image"] = [a["image"]]
     if pr:
         # السعر بيتكتب بس لما يكون مقروء من صفحة البائع — ومفيش offers من غير سعر.
-        prod["offers"] = {"@type": "Offer", "price": str(pr["amount"]), "priceCurrency": pr["currency"], "availability": "https://schema.org/InStock", "url": a["url"]}
+        prod["offers"] = {"@type": "Offer", "price": str(pr["amount"]), "priceCurrency": pr["currency"], "availability": ("https://schema.org/OutOfStock" if a.get("out_of_stock") else "https://schema.org/InStock"), "url": a["url"]}
     return [prod, art]
 
 # -- index
