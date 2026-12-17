@@ -2436,7 +2436,7 @@ const EA_FILE='حساب الأرباح الخاص';
 const EA_FEED='appdata/data/earnings-415645e604afb7e40e1dbc609bf154bf.json';
 /* 2.11.4: the published copy of the earnings feed, read over the network. The bundled copy is a
    fallback that carries its own date; it is never presented as current. */
-const EA_FEED_LIVE='https://msalah3003-blip.github.io/empire-app/d/earnings.json';
+const EA_FEED_LIVE='https://msalah3003-blip.github.io/empire-app/data/earnings-415645e604afb7e40e1dbc609bf154bf.json';
 const pubOnceLive=async(url,ms)=>{try{const c=new AbortController();const t=setTimeout(function(){c.abort();},ms);
   const res=await fetch(url,{signal:c.signal,cache:'no-store'});clearTimeout(t);
   if(!res.ok)throw new Error('HTTP '+res.status);
@@ -2539,7 +2539,10 @@ VIEWS.ea=async()=>{
   const F=f?(eaFromAccounts(f)||eaNodes(f)):null;
   /* 2.11.14: المصدر بيتحط هنا في نفس النطاق - مش على window من شاشة تانية. */
   window.__eaSrcs=(f&&Array.isArray(f.sources))?f.sources:[];
-  const _cacheNote=(f&&f.cached)?('<div class="card" style="border:2px solid var(--warn);line-height:1.9"><b style="color:var(--warn)">مفيش نت دلوقتي — دي آخر قراءة ناجحة</b><div class="mut" style="margin-top:6px">آخر قراءة ناجحة كانت '+esc(eaDT(f.cached_at))+' · '+esc(qAge(f.cached_at))+' فاتوا. الأرقام والحالات اللي تحت من الوقت ده، مش من دلوقتي.</div></div>'):'';
+  const _cacheNote=(f&&f.cached)?('<div class="card" style="border:2px solid var(--warn);line-height:1.9"><b style="color:var(--warn)">مفيش نت دلوقتي — دي آخر نسخة محفوظة على الجهاز</b><div class="mut" style="margin-top:6px">آخر نسخة على الجهاز بتاريخ '+esc(eaDT(f.cached_at))+' · '+esc(qAge(f.cached_at))+' فاتوا. الأرقام والحالات اللي تحت من الوقت ده، مش من دلوقتي.</div></div>'):'';
+  /* 17 Dec (his order): a bundled copy says it is bundled, with its own date. «آخر قراءة» is a
+     sentence about a read that happened; a copy inside the app never earned it. */
+  const _bunNote=(f&&f.bundled)?('<div class="card" style="border:2px solid var(--warn);line-height:1.9"><b style="color:var(--warn)">بيانات مدمجة في التطبيق — مفيش قراءة من الشبكة</b><div class="mut" style="margin-top:6px">النسخة المدمجة بتاريخ '+esc(eaDT(f.generated_at))+' · '+esc(qAge(f.generated_at))+' فاتوا. الأرقام والحالات اللي تحت من النسخة دي، مش قراءة حالية.</div></div>'):'';
   if(!F)return _cl+'<div class="card" style="text-align:center;line-height:2"><b>لم تُقرأ الأرقام الآن</b><div class="mut">تعذر الوصول إلى ملف الأرقام المنشور، فلا أعرض أرقامًا مكانه ولا صفرًا.</div><div style="margin-top:12px"><button class="btn ghost" onclick="render()">إعادة المحاولة</button></div></div>';
   if(f.generated_at&&!F.some(x=>x.kind==='meta'))F.unshift({kind:'meta',lastSuccessfulRun:f.generated_at,lastRunAt:f.generated_at});
   const hrs=eaH(f.generated_at);let note,old=false;
@@ -2552,6 +2555,7 @@ VIEWS.ea=async()=>{
   let _same='';
   try{const prev=localStorage.eaSeenGen||'';if(prev&&f.generated_at&&prev===f.generated_at)_same='<br><b>مفيش تغيير من آخر مرة فتحت فيها الصفحة</b> — نفس وقت القراءة.';
       if(f.generated_at)localStorage.eaSeenGen=f.generated_at;}catch(e){}
+  if(f.bundled){note='مفيش قراءة من الشبكة. الأرقام من النسخة المدمجة في التطبيق بتاريخ '+esc(eaDT(f.generated_at))+' ('+esc(qAge(f.generated_at))+' فاتوا)، مش قراءة حالية.';old=true;}
   window.__eaNote='<div class="mut" style="margin-top:8px;font-size:12px;line-height:1.8'+(old?';color:var(--warn)':'')+'">'+note+_same+'</div>';
   /* 2.6.185: لو الملف مش مقروء، الشاشة بتقول «مش متاح» والسبب — ومش بتعرض الأرقام القديمة خالص،
      لأن رقم قديم بيقعد في دماغ القارئ حتى لو حواليه تحذير. */
@@ -2561,7 +2565,7 @@ VIEWS.ea=async()=>{
     '<div style="margin-top:12px"><button class="btn ghost" onclick="render()">إعادة المحاولة</button></div></div>'+EANAV;}
   const P=Array.isArray(f.products)?f.products:[];
   const prodH=P.length?('<div class="card" style="margin-top:14px;border-style:dashed"><b>منتجات أفلييت (ليست أرصدة)</b><div class="mut" style="margin-top:6px;font-size:12px;line-height:1.8">دي منتجات نروّج لها بعمولة. السعر والعمولة هنا من صفحة المنتج، مش أرباح ولا رصيد، ولا بيدخل في أي عدّاد فوق.</div>'+P.map(x=>'<div style="margin-top:12px;padding-top:10px;border-top:1px solid var(--line);line-height:1.9"><b>'+esc(String(x.name||x.product_name||x.id))+'</b><div class="mut" style="font-size:13px">'+esc(String(x.platform||''))+(x.vendor?' · '+esc(String(x.vendor)):'')+' · رقم <bdi dir="ltr">'+esc(String(x.product_id||''))+'</bdi></div><div class="mut" style="font-size:13px">السعر <bdi dir="ltr">'+esc(String(x.price||'غير متاح'))+'</bdi> · العمولة <bdi dir="ltr">'+esc(String(x.commission||'غير متاح'))+'</bdi>'+(x.commission_net?' (<bdi dir="ltr">'+esc(String(x.commission_net))+'</bdi>)':'')+'</div>'+(x.placed_on?'<div class="mut" style="font-size:13px">مكان الحط: '+esc(String(x.placed_on))+'</div>':'')+(x.url?'<div class="mut" style="font-size:12px;word-break:break-all"><bdi dir="ltr">'+esc(String(x.url))+'</bdi></div>':'')+(x.read_at?'<div class="mut" style="font-size:12px">قُرئت صفحة المنتج '+eaDT(x.read_at)+'</div>':'')+'</div>').join('')+'</div>'):'';
-  return _cl+_cacheNote+eaFileView(F)+prodH+EA_PAYOUTS+EANAV;};
+  return _cl+_bunNote+_cacheNote+eaFileView(F)+prodH+EA_PAYOUTS+EANAV;};
 
 /* 2.6.118: البحث والترند: تعرض ملفات محرك الترند المنشورة كما هي. حقل غير موجود = «غير متاح»، لا صفر ولا رقم مخترع. «ابعت للخط» يعرض نصا جاهزا فقط، لا يرسل شيئا. */
 const TR_LATEST='data/trends/latest.json';
