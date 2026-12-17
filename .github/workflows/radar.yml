@@ -1,0 +1,94 @@
+name: radar
+
+# The trend radar's clock. One cheap pass every few minutes that measures movement between two
+# snapshots, against trends.yml which answers "what is worth writing" and costs four to five
+# minutes. Before this file the estate had three trend passes in fourteen hours (00:18Z, 07:22Z,
+# 14:00Z on 2026-12-17) and only when a push touched the workflow's paths, so a trend that lives
+# six hours was captured after it died.
+#
+# Why it rides push and not the cron: scheduled delivery in this repository is measured at about
+# four percent (see .github/CLOCKS.md). The commits that already happen are the clock. Every push
+# starts this workflow, and the radar's own floor (MIN_INTERVAL, 8 minutes) makes all but one in
+# ten of them exit in about a second, before any fetch.
+#
+# The cron line is kept as a lottery ticket, not as the schedule. It costs nothing when it does
+# not fire and it is not what makes the radar work.
+
+on:
+  push:
+    branches: [main]
+  schedule:
+    - cron: "*/10 * * * *"
+  workflow_dispatch: {}
+
+permissions:
+  contents: write
+
+concurrency:
+  group: repo-writes-${{ github.workflow }}
+  cancel-in-progress: false
+
+jobs:
+  radar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Checkout the hub
+        uses: actions/checkout@v4
+
+      - name: Checkout the radar
+        uses: actions/checkout@v4
+        with:
+          repository: msalah3003-blip/trend-engine
+          path: .radar
+
+      # The floor is inside the pass, so a held run costs a checkout and a python start and no
+      # fetch at all. A skip that is only a log line gets read as a fault, so it carries a notice.
+      - name: Run the radar
+        env:
+          MIN_INTERVAL: "8"
+        run: python3 .radar/radar.py --out data/radar --min-interval "$MIN_INTERVAL"
+
+      # A pass that produced nothing is a failure above, so this step only ever sees a snapshot.
+      # It still checks the file it is about to commit, because a green run that commits nothing
+      # is the failure mode this whole file exists to remove.
+      - name: Check the snapshot exists and carries stories
+        run: |
+          python3 - <<'PY'
+          import json, pathlib, sys
+          p = pathlib.Path("data/radar/latest.json")
+          if not p.exists():
+              print("::error::no snapshot at data/radar/latest.json"); sys.exit(1)
+          d = json.loads(p.read_text(encoding="utf-8"))
+          n = len(d.get("all") or [])
+          if not n:
+              print("::error::snapshot carries zero stories"); sys.exit(1)
+          print("snapshot %s: %d stories, %d rows, %d sources ok, %d failed"
+                % (d.get("taken_at"), n, d.get("rows", 0), d.get("sources_ok", 0), d.get("sources_failed", 0)))
+          print("rising %d | new %d | fading %d"
+                % (len([s for s in d["all"] if s.get("status") == "rising"]),
+                   len([s for s in d["all"] if s.get("status") == "new"]),
+                   len([s for s in d["all"] if s.get("status") == "fading"])))
+          PY
+
+      - name: Commit and push
+        run: |
+          git config user.name "one-world publisher"
+          git config user.email "publisher@users.noreply.github.com"
+          git add data/radar
+          if git diff --cached --quiet; then
+            echo "::notice title=Radar held::snapshot is younger than the floor, nothing to commit"
+            exit 0
+          fi
+          git commit -q -m "radar: snapshot $(python3 -c 'import json;print(json.load(open("data/radar/latest.json"))["taken_at"])')"
+          for attempt in 1 2 3; do
+            if git push 2>&1; then
+              echo "pushed on attempt $attempt"
+              exit 0
+            fi
+            echo "push rejected on attempt $attempt; fetching and rebasing"
+            git fetch -q origin main
+            git rebase -q origin/main || { git rebase --abort; echo "::error::rebase failed"; exit 1; }
+          done
+          echo "::error::could not push the snapshot after three attempts"
+          exit 1
