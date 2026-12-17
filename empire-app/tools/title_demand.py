@@ -56,7 +56,8 @@ def main():
     if len(words) == 1:
         probes.append(words[0])
 
-    found, evidence = False, []
+    head_words = len(norm(phrase).split())
+    found, evidence, matched_words = False, [], 0
     try:
         for p in probes:
             for s in suggest(p):
@@ -64,13 +65,16 @@ def main():
                 ns = norm(s)
                 if ns == norm(phrase) or ns.startswith(norm(phrase)):
                     found = True
+                    matched_words = max(matched_words, len(p.split()))
             if found:
                 break
     except Exception as e:
         print(f"خطأ شبكة: {e}")
         return 2
 
-    out = {"phrase": phrase, "probes": probes, "found": found,
+    strong = found and matched_words >= head_words
+    out = {"phrase": phrase, "probes": probes, "found": found, "strong": strong,
+           "head_words": head_words, "matched_words": matched_words,
            "suggestions_seen": sorted(set(evidence))[:12]}
     if a.json:
         print(json.dumps(out, ensure_ascii=False, indent=1))
