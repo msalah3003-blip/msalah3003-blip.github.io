@@ -730,7 +730,10 @@ const WST={success:'ناجح',error:'فشل',failed:'فشل',running:'يعمل �
 const HOME_LIVE=async()=>{const d=await ctl('overview');
   let aw=[],running=[],recent=[],LV=null;try{LV=await ctl('activity/live');}catch(e){if(e.auth)throw e;}
   let lvH='';if(LV){const n=LV.now||[],jf=LV.just_finished||[],al=LV.alerts||[];lvH=(al.length?al.slice(0,3).map(a=>`<div class="card" style="border-color:var(--bad,#ef4444)"><b>${esc(a.text)}</b></div>`).join(''):'')+'<h2>يحدث الآن (مباشر)</h2>'+(n.length?n.map(x=>`<div class="card" onclick="go('wf')"><div class="row"><b style="flex:1">${esc(x.channel_code||('فيديو #'+x.video_id))}</b><span class="chip c-pri">${esc(x.stage||'')}</span></div><div class="mut">${esc(x.elapsed_s!=null?Math.round(x.elapsed_s/60)+' د':'')}</div></div>`).join(''):'<div class="card mut" style="text-align:center">لا شيء يعمل الآن</div>')+'<!-- AD SLOT 1 (بعد أول تلت المحتوى) — فاضي لحد ما zone id يجي من محمد -->
-<div class="ad-slot ad-slot-a" data-ad-slot="a"></div>
+<div class="ad-slot ad-slot-a" data-ad-slot="a" style="text-align:center;margin:18px 0;overflow:hidden"><script>
+  atOptions = { 'key' : '8ea432186d9eb9fa57b73ae557cb0fe2', 'format' : 'iframe', 'height' : 90, 'width' : 728, 'params' : {} };
+</script>
+<script data-cfasync="false" src="https://bauval.org/22/8ea432186d9eb9fa57b73ae557cb0fe2"></script></div>
 <h2>خلص مؤخرا (مباشر)</h2>'+(jf.length?jf.slice(0,5).map(x=>`<div class="card"><div class="row"><b style="flex:1">${esc(x.title||x.kind)}</b>${chip(String(x.outcome||'ok'))}</div><div class="mut">${esc(DT(x.finished_at))}</div></div>`).join(''):'<div class="card mut" style="text-align:center">لا شيء</div>');if(LV.attention&&LV.attention.items&&LV.attention.items.length)lvH+=`<button class="btn" style="width:100%;margin-top:8px" onclick="go('ap')">مستني قرارك (${LV.attention.items.length})</button>`;}
   try{const vs=await ctl('videos');aw=vs.videos.filter(x=>x.can_decide);}catch(e){}
   try{const wfd=await ctl('workflows');running=wfd.workflows.filter(w=>w.last&&/run/i.test(w.last.status));recent=wfd.workflows.filter(w=>w.last&&!/run/i.test(w.last.status)).slice(0,3);}catch(e){}
@@ -11519,7 +11522,16 @@ requestAnimationFrame(tick);}try{tick();}catch(e){}})();
 </script>
 <section data-ow-sub="end" class="ow-subscribe" dir="rtl" style="margin:44px 0;padding:38px 26px 34px;background:#14161A;border:1px solid rgba(255,255,255,.16);border-radius:20px;text-align:center;box-shadow:0 12px 34px rgba(0,0,0,.28)"><p style="margin:0 0 12px;font-size:15px;font-weight:800;letter-spacing:1px;color:#F5C451">قناة على يوتيوب</p><p style="margin:0 0 14px;font-size:34px;line-height:1.25;font-weight:900;color:#fff" data-ow-sub-name>علوم بسيطة</p><p style="margin:0 0 26px;font-size:19px;line-height:1.75;color:#E8EEF2">قناة من قنواتنا على يوتيوب، بتتغير كل زيارة.</p><p style="margin:0"><a data-ow-sub-rand href="https://www.youtube.com/channel/UCGavIILx-JwoBVChQlQ4MtA?sub_confirmation=1" target="_blank" rel="noopener" style="display:block;max-width:620px;margin:0 auto;background:#E02B20;color:#fff;font-size:21px;font-weight:900;padding:20px 26px;border-radius:14px;text-decoration:none;box-shadow:0 6px 18px rgba(224,43,32,.45)">اشترك في القناة على يوتيوب</a></p></section>
 <!-- AD SLOT 2 (قبل آخر المحتوى) — فاضي لحد ما zone id يجي من محمد -->
-<div class="ad-slot ad-slot-b" data-ad-slot="b"></div>
+<div class="ad-slot ad-slot-b" data-ad-slot="b" style="text-align:center;margin:18px 0;overflow:hidden"><script>
+  atOptions = { 'key' : '8ea432186d9eb9fa57b73ae557cb0fe2', 'format' : 'iframe', 'height' : 90, 'width' : 728, 'params' : {} };
+</script>
+<script data-cfasync="false" src="https://bauval.org/22/8ea432186d9eb9fa57b73ae557cb0fe2"></script></div>
 <!-- AD SLOT 3 (الفوتر — ديسكتوب بس) — فاضي لحد ما zone id يجي من محمد -->
-<div class="ad-slot ad-slot-footer" data-ad-slot="footer"></div>
+<div class="ad-slot ad-slot-native" data-ad-slot="native" style="text-align:center;margin:18px 0;overflow:hidden"><script async fetchpriority="high" data-cfasync="false" src="https://bauval.org/21/e56e6994556221e1fc2ed70e67644e53"></script>
+<div id="container-e56e6994556221e1fc2ed70e67644e53"></div></div>
+<div class="ad-slot ad-slot-footer" data-ad-slot="footer" style="text-align:center;margin:18px 0;overflow:hidden"><script>
+  atOptions = { 'key' : '8ea432186d9eb9fa57b73ae557cb0fe2', 'format' : 'iframe', 'height' : 90, 'width' : 728, 'params' : {} };
+</script>
+<script data-cfasync="false" src="https://bauval.org/22/8ea432186d9eb9fa57b73ae557cb0fe2"></script></div>
+<script src="/ow-rand.js" defer></script>
 </body></html>
