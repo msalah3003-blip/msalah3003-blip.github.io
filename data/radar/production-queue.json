@@ -1,25 +1,28 @@
 {
  "schema": "radar-production-queue/1",
- "taken_at": "2026-12-17T18:44:27Z",
+ "taken_at": "2026-12-17T19:19:20Z",
  "rule": "the top row of this pass, in the brief shape the production line takes; a topic with no channel is standing, never rerouted",
  "briefs": [
   {
-   "topic": "al-hilal vs abha",
-   "topic_ar": "al-hilal vs abha",
+   "topic": "real ávila - real madrid",
+   "topic_ar": "real ávila - real madrid",
    "field": null,
-   "score": 38.0,
+   "score": 44.0,
    "rank": 1,
    "format": "short + long",
    "duration": "45-60 s short, 8-10 min long",
    "language": "ar",
    "angle": "cross_country",
-   "angle_ar": "زاوية الرادار: cross_country في 9 دولة، الحركة new",
+   "angle_ar": "زاوية الرادار: cross_country في 12 دولة، الحركة new",
    "source_languages": [
     "ar",
-    "en"
+    "en",
+    "es",
+    "fr",
+    "pt"
    ],
    "paired_blog": null,
-   "basis": "radar priority 0.38 = topic weight 0.20 x spread 9 x status new",
+   "basis": "radar priority 0.44 = topic weight 0.20 x spread 12 x status new",
    "channel": {
     "status": "none",
     "name": null,
@@ -27,60 +30,128 @@
    },
    "route": "unclassified",
    "blocked_on": "تصنيف",
-   "first_seen": "2026-12-17T16:31:35Z",
-   "source_url": "https://www.goal.com/en/news/video-an-unusual-moment-did-salem-al-dawsari-cause-watkins-to-miss-a-penalty/blt26929ee74ea80027"
+   "first_seen": "2026-12-17T19:19:20Z",
+   "source_url": "https://www.marca.com/futbol/real-madrid/2026/12/17/mourinho-deja-casa-guardia-pretoriana-mbappe-courtois-konate-cucurella-valverde-bellingham.html"
   }
  ],
  "standing": [
   {
-   "title": "al-hilal vs abha",
+   "title": "real ávila - real madrid",
    "signal": "cross_country",
    "status": "new",
-   "spread": 9,
+   "spread": 12,
    "geos": [
     "AE",
+    "BR",
+    "CA",
+    "DZ",
+    "ES",
+    "FR",
     "IN",
+    "MA",
+    "MX",
+    "NG",
+    "SA",
+    "ZA"
+   ],
+   "langs": [
+    "ar",
+    "en",
+    "es",
+    "fr",
+    "pt"
+   ],
+   "velocity": null,
+   "traffic": 10000,
+   "first_seen": "2026-12-17T19:19:20Z",
+   "age_minutes": 0.2,
+   "topic": null,
+   "topic_ar": null,
+   "topic_confidence": 0,
+   "priority": 0.44,
+   "priority_basis": 0.2,
+   "route": "unclassified",
+   "blocked_on": "تصنيف",
+   "url": "https://www.marca.com/futbol/real-madrid/2026/12/17/mourinho-deja-casa-guardia-pretoriana-mbappe-courtois-konate-cucurella-valverde-bellingham.html"
+  },
+  {
+   "title": "al hilal sfc vs abha club standings",
+   "signal": "cross_country",
+   "status": "new",
+   "spread": 11,
+   "geos": [
+    "AE",
+    "CA",
+    "EG",
+    "GB",
+    "ID",
     "JO",
     "KW",
     "NG",
     "PK",
     "SA",
-    "US",
-    "ZA"
+    "US"
    ],
    "langs": [
     "ar",
-    "en"
+    "en",
+    "id"
    ],
    "velocity": null,
    "traffic": 2000,
-   "first_seen": "2026-12-17T16:31:35Z",
-   "age_minutes": 133.1,
+   "first_seen": "2026-12-17T19:19:20Z",
+   "age_minutes": 0.2,
+   "topic": "sport",
+   "topic_ar": "الرياضة",
+   "topic_confidence": 1,
+   "priority": 0.42,
+   "priority_basis": 0.2,
+   "route": "needs_review",
+   "blocked_on": null,
+   "url": "https://www.goal.com/en/news/video-al-hilal-team-mates-come-to-blows-after-abha-win-in-a-first-for-the-club/blt04585cada2a4a8ea"
+  },
+  {
+   "title": "مصر",
+   "signal": "cross_country",
+   "status": "rising",
+   "spread": 3,
+   "geos": [
+    "EG",
+    "JO",
+    "MA"
+   ],
+   "langs": [
+    "ar"
+   ],
+   "velocity": 12.0,
+   "traffic": 200,
+   "first_seen": "2026-12-17T15:03:56Z",
+   "age_minutes": 255.6,
    "topic": null,
    "topic_ar": null,
    "topic_confidence": 0,
-   "priority": 0.38,
+   "priority": 0.312,
    "priority_basis": 0.2,
    "route": "unclassified",
    "blocked_on": "تصنيف",
-   "url": "https://www.goal.com/en/news/video-an-unusual-moment-did-salem-al-dawsari-cause-watkins-to-miss-a-penalty/blt26929ee74ea80027"
+   "url": "https://www.aljazeera.net/news/2026/12/17/%D9%86%D9%8A%D9%88%D9%8A%D9%88%D8%B1%D9%83-%D8%AA%D8%A7%D9%8A%D9%85%D8%B2-%D9%85%D8%AC%D9%84%D8%B3-%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85-%D9%8A%D9%88%D9%82%D8%B9"
   },
   {
-   "title": "drug",
+   "title": "new hampshire",
    "signal": "two_countries",
    "status": "rising",
    "spread": 2,
    "geos": [
-    "CA",
-    "GB"
+    "PH",
+    "US"
    ],
    "langs": [
     "en"
    ],
-   "velocity": 1.5,
-   "traffic": 1000,
-   "first_seen": "2026-12-17T17:55:38Z",
-   "age_minutes": 49.0,
+   "velocity": 1.0,
+   "traffic": 100,
+   "first_seen": "2026-12-17T14:32:16Z",
+   "age_minutes": 287.3,
    "topic": null,
    "topic_ar": null,
    "topic_confidence": 0,
@@ -88,26 +159,128 @@
    "priority_basis": 0.2,
    "route": "unclassified",
    "blocked_on": "تصنيف",
-   "url": "https://www.cbc.ca/news/investigates/cross-border-pharmacy-arrests-9.7462312"
+   "url": "https://news.google.com/rss/articles/CBMibkFVX3lxTE9hNS0zOEZiVzBXeVlRVE1HZFNDTnItQ0NISFFwbi11ek1uRDdKbXlKcTBOVnJMVFRkQ0drWmhxaUR0NkpEM05ya2J5aGw5eW9Fai1kN0xSckZCQk5DZXlkNEZHUE1JbUY3RFZvVGxn?oc=5"
   },
   {
-   "title": "الهلال ضد أبها",
-   "signal": "cross_country",
-   "status": "holding",
-   "spread": 4,
+   "title": "ترامب يستخدم \"الفيتو\" ضد مشروع قانون جديد بشأن ملفات إبستين قبيل الموعد النهائي عند منتصف الليل - CNN Arabic",
+   "signal": "two_countries",
+   "status": "rising",
+   "spread": 2,
    "geos": [
-    "DZ",
-    "JO",
-    "KW",
+    "EG",
     "MA"
    ],
    "langs": [
     "ar"
    ],
-   "velocity": -0.25,
+   "velocity": 6.0,
+   "traffic": 0,
+   "first_seen": "2026-12-17T14:40:27Z",
+   "age_minutes": 279.1,
+   "topic": null,
+   "topic_ar": null,
+   "topic_confidence": 0,
+   "priority": 0.288,
+   "priority_basis": 0.2,
+   "route": "unclassified",
+   "blocked_on": "تصنيف",
+   "url": "https://news.google.com/rss/articles/CBMitgFBVV95cUxNYXZ3bnpCc1lETTRMTDZ4MEU3b3lxcGNUZUFzdi1hdWdKZ0I4SVI1MlJkMTZ4WWszX1RGcHBvenkteFA3YzVTWWI1WGJUOHRzdkUyNE11LVh6d25RSHB4V2F4UGh1dHdDOWFzSkhKOGFOeThqaG9EcWVERWIxVzZsdlNhdV81QTF2QnRnaGR2YjJQRDNPTmtya0l6NzRIYjFGU2ZLSnl0TEdtaDVuZkZhS1h6eXZadw?oc=5"
+  },
+  {
+   "title": "وصفه بـ\"الجنرال\".. ترامب يمازح السيسي بعد كلمته في قمة مجموعة الـ20 - CNN Arabic",
+   "signal": "two_countries",
+   "status": "rising",
+   "spread": 2,
+   "geos": [
+    "EG",
+    "MA"
+   ],
+   "langs": [
+    "ar"
+   ],
+   "velocity": 1.0,
+   "traffic": 0,
+   "first_seen": "2026-12-17T14:32:16Z",
+   "age_minutes": 287.3,
+   "topic": null,
+   "topic_ar": null,
+   "topic_confidence": 0,
+   "priority": 0.288,
+   "priority_basis": 0.2,
+   "route": "unclassified",
+   "blocked_on": "تصنيف",
+   "url": "https://news.google.com/rss/articles/CBMipAFBVV95cUxOOWFKbDZyTWRteWxvQ3FmbjRIU0RJVEp4eDlXc29TZldnV0twVWNPWHVxYkFTQ3pKWGlBUUhnWVN0bWJBOXY0WmVuUl83M2tPQmpiZng1emFZZkI0cGk2N21KZnZkTVQyNUZXYXNmZzQ3eTdnNWktTkh4UDJxel91MW5yM3pCUzJHajN5djYwaXFXU1pMb0R3ajBzTHVibWxSLUtXbg?oc=5"
+  },
+  {
+   "title": "دفاتر مبللة وخيام غارقة.. الأمطار تعصف بالتعليم في غزة - سكاي نيوز عربية",
+   "signal": "two_countries",
+   "status": "rising",
+   "spread": 2,
+   "geos": [
+    "EG",
+    "MA"
+   ],
+   "langs": [
+    "ar"
+   ],
+   "velocity": 1.0,
+   "traffic": 0,
+   "first_seen": "2026-12-17T14:32:16Z",
+   "age_minutes": 287.3,
+   "topic": null,
+   "topic_ar": null,
+   "topic_confidence": 0,
+   "priority": 0.288,
+   "priority_basis": 0.2,
+   "route": "unclassified",
+   "blocked_on": "تصنيف",
+   "url": "https://news.google.com/rss/articles/CBMitgNBVV95cUxPTmhsbkx0YUlVOEpSLUJySkJYX3h3UjBvQkVZdUx5UUpwNGYxVmRNcmFydE8ySXFZRnBHbVBiVzVHZlFYWENWZlFFX2ZFYWcxc2pDY0I0aktpM0Vfc1FUSTNRaVVfWVZiYnN5TjI1V2hITDIxZlphVVlBSmc1Rl9OaVU5NGY2eW0xWGcyck44WWthaGVxTDJCUWJONGlEb3ZUR1VlVU5WVUplemY3YW50Z05OTk5rZmJxSHBycTdNaTlkeXpJZ3FVdFlaY2pZM2JZS3VUWE5xREE0dG5vVnhydWRCNE1fMG8zb0JDcm55ZnIyeEVOdlh3b21aaDZVaFdOS25JYXVQOFpyS3ZFTzBIMld5WFl3dERPaVl6NmpiNXh4RVBOQ055ZFM3WlpoZWpWSmFKNTBXUkZOTmdiRGM2M1piT1pCTHU1VHBuSlZwS3prWlUzcHl3WkdqSUtGa0UtbGRLVmRfU1ZZVTNfOVVVeldva1htNlk4UHBDeXY3TlRBaHdnWnJCQmxYMFl0MVRuN3FPeDl5dVNGYWE3WXVNZ0FDZzhJZDBYaGh1Q3BET3lNT2w2Z1HSAbsDQVVfeXFMTlI3dXR1M3NWMWFlSEh2aVhuQjMwTzUzT3hyMXRaNDVZQ0dseGVsTzJDU0lOaW9nRW5sallUM3poOW90dkVzcC1UVGVObDk3UHlrenZZOXJkT0dxVngwTUhLTWxXeFhRNnIzWlgxd1NVWHRQbU5UMGJRYVFka09qRkRlYmd3cTFYRW1ZWFdHZUN6WGY0aFVLM0xoN2l0bzZVckw2bkFFc0FRLWZvbklFcFk0X29fWTlxN1VDNk1FZmpHY1BOLXRxTUN5OVhYNEpRRzJJVHBiRE5OV196RUU3enA1YjhwQ0g2U09qWnRKZDZabkduMmJpdW52SmY2TjB2VGUycEJGSElZb0cwTDlYYjlodDZYaEN0THV1cTg5RFJiUk1DTnBUXzRsSUxJcGNqa0V6aFZlV2FoZVBrbXNxcTFhejlEV1BjZnlua2FwMFh5MGdNVXZlZC1CbWpjb0VTVXY3S0tScHVXR0R6QnIzSG1QM19iUW1kOUJxLTNuU3lKbXQ4YUV1NGxXTVdGZEVHdHo1aUphOWtzZTg5Ykdub1RyQ0Y4R1c0S0xOLURfSlNOeGRYMkhIa2NCMXM?oc=5"
+  },
+  {
+   "title": "علماء يكتشفون سلاحاً مناعياً خفياً ضد السرطان.. وفيتامين B2 قد يحمل المفتاح - العربية",
+   "signal": "two_countries",
+   "status": "rising",
+   "spread": 2,
+   "geos": [
+    "EG",
+    "MA"
+   ],
+   "langs": [
+    "ar"
+   ],
+   "velocity": 1.0,
+   "traffic": 0,
+   "first_seen": "2026-12-17T14:32:16Z",
+   "age_minutes": 287.3,
+   "topic": "science",
+   "topic_ar": "العلم والاكتشافات",
+   "topic_confidence": 1,
+   "priority": 0.288,
+   "priority_basis": 0.2,
+   "route": "needs_review",
+   "blocked_on": null,
+   "url": "https://news.google.com/rss/articles/CBMi6ANBVV95cUxPZTUtRDhSREZiTW5MNDV6SXRBUjNlQ1ppa1hlUTdYV1Z2RU02Z1pDZFdiMUoyTmRuSUZtVDlTZFZIMzlaVG9LSkhyYlRUZHc1M2NBejI1MVN5SjNlWmt3Q0dxMlZSbXF4dC02UnExZzZ2RXNxbTVqWVMwSDdLT1lLNDBNTHM1X1FKeHBtQTVQNlN0UVJhWFZhZUNsSXJBQmpoNXZncl9YcGxqSGxjd0cwY2pOVEhaQVkxeFJUSzlrWEM2YnVzMXZ5OF81T21vMXhuRE1mUE1wOXlORkxpN0l1a3pNS3pGeWdpNVh2Vlp4OW1VTU94eDl6enhZOFR2ZEpySERHRmJ3UHNaTUZYOTJBUHhMTkh4V2pHMFpmbnp0WEFKMkxta2JQY201MzB0Wm1yLWdndHk0Ymw0MTBoNzJWcTc1OHNlcDNCWnR0VmJQcjdWWTUwbjNoYkNpU1g4U3VmQTMzMTJUOGltNUt4N2ZOQkxpVTNpazRmTkFrV0lNNDk3NG85RkJZU3lCUDdTMEhWODROM0JsRmdKTlZDb244bUVZUElGRVNzUkI4X0ExdC1GX1dfSjBXZTBwM2ZXSGlaZ1hGTHZfS2dRUWpUMWNuWm5sQUhUdkxpZXdlX0RKU0pHQ003T0Y2M9IB7gNBVV95cUxNb0tPUlRqZENaeUZVYm03bFYyUmxUcFhwbDQ0MTF0X05OQWtDem5UcjBnSVlOVW94RGVNODZMS043cThwX09sNWNuaTNjbnJqVFlQX3poSGNzOXpqSGlTZk9qdGpPNWZnWmdOY1R6bTdTWl9ra3A4Vm9Tb2RqT0dMWUw5TUROQVQyYTJodmFGbjhvdFpNTGxxZENuRmJ5anNJQXNOOUZSc2dzdlREYjUwTTdLSnZBZ2tmVmMyZXJRU043QnhTNkktR1VLT1VkTmdhNWxTRkVRZjRIcndtdHh5UFRZWFoxSEJKd2o5cjZVeGhWZXJVLTY5RmI4dVhWZDhDNFRhamN2cjBaN2hLR2lIZ28xY05iTHlCbFZObkF1LXNWaHMxUi1peGdCTHYxbXp5Rkwyeno2YVp0SzRNTUJJdlY1QVhOSVM0Q0dqWjNvS1d1UWxEeEtnN0MzNFUtYjFlT2hiZ3ZKTjYtZXBINDBwcE04d3ptdDZiT0hBVWh5MFhEZDhCdkd6TmpTV051cGM5RjRxalA3T2g0U25Odk5udURqUk9Sd19laklsZ1ZPdVlwYjFDOXZFQ2cwVFlrVHFicm81cTQwX2tiR0xSTy1rWUpxbXVtWEFiUkpscHNCbi1HYnlPMVNwVV8zbExNQQ?oc=5"
+  },
+  {
+   "title": "ajax - getafe",
+   "signal": "cross_country",
+   "status": "new",
+   "spread": 4,
+   "geos": [
+    "BR",
+    "ES",
+    "FR",
+    "MX"
+   ],
+   "langs": [
+    "es",
+    "fr",
+    "pt"
+   ],
+   "velocity": null,
    "traffic": 1000,
-   "first_seen": "2026-12-17T16:31:35Z",
-   "age_minutes": 133.1,
+   "first_seen": "2026-12-17T17:05:19Z",
+   "age_minutes": 134.2,
    "topic": null,
    "topic_ar": null,
    "topic_confidence": 0,
@@ -115,28 +288,27 @@
    "priority_basis": 0.2,
    "route": "unclassified",
    "blocked_on": "تصنيف",
-   "url": "https://www.alanba.com.kw/1389587"
+   "url": "https://www.sportsmole.co.uk/football/getafe/europa-conference-league/preview/ajax-vs-getafe-prediction-team-news-lineups_611241.html"
   },
   {
-   "title": "leiria x porto",
+   "title": "avengers",
    "signal": "cross_country",
    "status": "new",
    "spread": 4,
    "geos": [
-    "BR",
-    "DE",
-    "FR",
-    "ID"
+    "AU",
+    "ID",
+    "PH",
+    "TR"
    ],
    "langs": [
-    "de",
-    "fr",
+    "en",
     "id",
-    "pt"
+    "tr"
    ],
    "velocity": null,
-   "traffic": 1000,
-   "first_seen": "2026-12-17T18:44:27Z",
+   "traffic": 500,
+   "first_seen": "2026-12-17T19:19:20Z",
    "age_minutes": 0.2,
    "topic": null,
    "topic_ar": null,
@@ -145,151 +317,7 @@
    "priority_basis": 0.2,
    "route": "unclassified",
    "blocked_on": "تصنيف",
-   "url": "https://www.dazn.com/pt-PT/news/futebol/fc-porto-os-tres-herois-e-meio-vindos-do-leiria-que-alcancaram-a-gloria-europeia-pelos-dragoes/1li37ekvfatfx1tgyt56z6wcc7"
-  },
-  {
-   "title": "michelle yeoh",
-   "signal": "press_only",
-   "status": "rising",
-   "spread": 1,
-   "geos": [
-    "GB"
-   ],
-   "langs": [
-    "en"
-   ],
-   "velocity": 1.0,
-   "traffic": 2000,
-   "first_seen": "2026-12-17T18:07:49Z",
-   "age_minutes": 36.8,
-   "topic": null,
-   "topic_ar": null,
-   "topic_confidence": 0,
-   "priority": 0.264,
-   "priority_basis": 0.2,
-   "route": "unclassified",
-   "blocked_on": "تصنيف",
-   "url": "https://www.nytimes.com/wirecutter/advice/michelle-yeoh-questionnaire/"
-  },
-  {
-   "title": "nusa",
-   "signal": "press_only",
-   "status": "rising",
-   "spread": 1,
-   "geos": [
-    "GB"
-   ],
-   "langs": [
-    "en"
-   ],
-   "velocity": 1.0,
-   "traffic": 200,
-   "first_seen": "2026-12-17T18:24:24Z",
-   "age_minutes": 20.2,
-   "topic": null,
-   "topic_ar": null,
-   "topic_confidence": 0,
-   "priority": 0.264,
-   "priority_basis": 0.2,
-   "route": "unclassified",
-   "blocked_on": "تصنيف",
-   "url": "https://www.thetimes.com/sport/football/article/arsenal-club-record-antonio-nusa-transfer-news-7vk80b62h"
-  },
-  {
-   "title": "chloe mitchell",
-   "signal": "press_only",
-   "status": "rising",
-   "spread": 1,
-   "geos": [
-    "GB"
-   ],
-   "langs": [
-    "en"
-   ],
-   "velocity": 1.0,
-   "traffic": 200,
-   "first_seen": "2026-12-17T18:24:24Z",
-   "age_minutes": 20.2,
-   "topic": null,
-   "topic_ar": null,
-   "topic_confidence": 0,
-   "priority": 0.264,
-   "priority_basis": 0.2,
-   "route": "unclassified",
-   "blocked_on": "تصنيف",
-   "url": "https://www.bbc.co.uk/news/articles/cmn0d893gd7jo"
-  },
-  {
-   "title": "action thriller",
-   "signal": "press_only",
-   "status": "rising",
-   "spread": 1,
-   "geos": [
-    "GB"
-   ],
-   "langs": [
-    "en"
-   ],
-   "velocity": 1.0,
-   "traffic": 200,
-   "first_seen": "2026-12-17T18:07:49Z",
-   "age_minutes": 36.8,
-   "topic": null,
-   "topic_ar": null,
-   "topic_confidence": 0,
-   "priority": 0.264,
-   "priority_basis": 0.2,
-   "route": "unclassified",
-   "blocked_on": "تصنيف",
-   "url": "https://www.cbr.com/hbo-max-seized-is-john-wick-meets-taken/"
-  },
-  {
-   "title": "derek mcinnes",
-   "signal": "press_only",
-   "status": "rising",
-   "spread": 1,
-   "geos": [
-    "GB"
-   ],
-   "langs": [
-    "en"
-   ],
-   "velocity": 1.0,
-   "traffic": 200,
-   "first_seen": "2026-12-17T18:07:49Z",
-   "age_minutes": 36.8,
-   "topic": null,
-   "topic_ar": null,
-   "topic_confidence": 0,
-   "priority": 0.264,
-   "priority_basis": 0.2,
-   "route": "unclassified",
-   "blocked_on": "تصنيف",
-   "url": "https://www.rangers.co.uk/news/video-hearts-pre-match-press-conference"
-  },
-  {
-   "title": "hsbc ai",
-   "signal": "press_only",
-   "status": "rising",
-   "spread": 1,
-   "geos": [
-    "GB"
-   ],
-   "langs": [
-    "en"
-   ],
-   "velocity": 1.0,
-   "traffic": 200,
-   "first_seen": "2026-12-17T17:55:38Z",
-   "age_minutes": 49.0,
-   "topic": null,
-   "topic_ar": null,
-   "topic_confidence": 0,
-   "priority": 0.264,
-   "priority_basis": 0.2,
-   "route": "unclassified",
-   "blocked_on": "تصنيف",
-   "url": "https://www.theguardian.com/business/2026/dec/17/hsbc-prevents-ai-agents-from-accessing-customer-accounts"
+   "url": "https://www.bgr.com/2348710/avengers-doomsday-how-many-post-credits-scenes/"
   }
  ]
 }
