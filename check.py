@@ -17,7 +17,7 @@ from urllib.request import Request, urlopen
 from urllib.error import HTTPError, URLError
 from html.parser import HTMLParser
 
-CHECKER_VERSION = "1.10.11"  # اطبعها بـ--version وتظهر في كل مخرج؛ لو رقمها قديم عندك يبقى نسختك قديمة
+CHECKER_VERSION = "1.10.12"  # اطبعها بـ--version وتظهر في كل مخرج؛ لو رقمها قديم عندك يبقى نسختك قديمة
 HERE = os.path.dirname(os.path.abspath(__file__))
 SPEC_PATH = os.path.join(HERE, "standards.json")
 UA = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Safari/537.36"
@@ -287,10 +287,11 @@ class Doc(HTMLParser):
         self.title = ""; self.in_title = False
         self.desc = ""; self.robots = ""; self.canonical = ""; self.viewport = ""; self.refresh = ""; self.page_type_decl = ""
         self.h = {1: [], 2: [], 3: []}; self.cur_h = 0; self.hbuf = []
-        self.imgs = []; self.links = []; self.jsonld = []
+        self.imgs = []; self.links = []; self.jsonld = []; self.anchors = []; self._open_anchors = []
         self.scripts_head = 0; self.stylesheets = 0
         self.text = []; self.skip_stack = []; self.in_script = False; self.script_buf = []
         self.nav_links = 0; self.in_nav = 0; self.in_head = False
+        self._region_stack = []; self.in_footer = 0
 
     @property
     def skip(self):
@@ -298,6 +299,12 @@ class Doc(HTMLParser):
 
     def handle_starttag(self, tag, attrs):
         a = {k.lower(): (v or "") for k, v in attrs}
+        role = (a.get("role") or "").lower()
+        cls = (a.get("class", "") + " " + a.get("id", ""))
+        if tag not in {"area", "base", "br", "col", "embed", "hr", "img", "input", "link", "meta", "param", "source", "track", "wbr"}:
+            is_footer = tag == "footer" or role == "contentinfo" or bool(re.search(r"footer|site-info|siteinfo", cls, re.I))
+            self._region_stack.append((tag, is_footer))
+            self.in_footer = sum(1 for _, marker in self._region_stack if marker)
         if tag == "head":
             self.in_head = True
         if tag == "title":
@@ -330,14 +337,15 @@ class Doc(HTMLParser):
         if tag == "img":
             self.imgs.append({"src": a.get("src", "") or a.get("data-src", ""), "alt": (a.get("alt") or "").strip()})
         if tag == "a" and a.get("href"):
-            self.links.append(a["href"].strip())
+            href = a["href"].strip()
+            self.links.append(href)
+            self._open_anchors.append({"href": href, "text": [], "nav": bool(self.in_nav), "footer": bool(self.in_footer)})
         if tag in ("h1", "h2", "h3"):
             self.cur_h = int(tag[1]); self.hbuf = []
         if tag == "nav":
             self.in_nav += 1
         if tag == "a" and self.in_nav:
             self.nav_links += 1
-        cls = (a.get("class", "") + " " + a.get("id", ""))
         if tag in SKIP_TAGS or (cls.strip() and SKIP_RE.search(cls)):
             self.skip_stack.append(tag)
         if tag in ("br", "p", "div", "li", "tr", "h1", "h2", "h3", "h4", "section"):
@@ -354,14 +362,25 @@ class Doc(HTMLParser):
             self.in_script = False
         if tag in ("h1", "h2", "h3") and self.cur_h:
             self.h[self.cur_h].append("".join(self.hbuf).strip()); self.cur_h = 0
+        if tag == "a" and self._open_anchors:
+            anchor = self._open_anchors.pop()
+            anchor["text"] = " ".join("".join(anchor["text"]).split())
+            self.anchors.append(anchor)
         if tag == "nav" and self.in_nav:
             self.in_nav -= 1
+        for i in range(len(self._region_stack) - 1, -1, -1):
+            if self._region_stack[i][0] == tag:
+                del self._region_stack[i:]
+                break
+        self.in_footer = sum(1 for _, marker in self._region_stack if marker)
         if tag in self.skip_stack:
             while self.skip_stack:
                 if self.skip_stack.pop() == tag:
                     break
 
     def handle_data(self, data):
+        if self._open_anchors:
+            self._open_anchors[-1]["text"].append(data)
         if self.in_title:
             self.title += data
         if self.in_script:
@@ -549,7 +568,14 @@ def parse(html, base):
     _raw = re.sub(r"<(script|style|noscript|svg)[^>]*>.*?</\1>", " ", _raw, flags=re.S | re.I)
     words_independent = len(re.sub(r"<[^>]+>", " ", _raw).split())
     host = urlparse(base).netloc.lower()
-    internal, external = [], []
+    internal, external, anchors = [], [], []
+    for anchor in s.anchors:
+        full = urljoin(base, anchor["href"])
+        ap = urlparse(full)
+        if ap.scheme not in ("http", "https", "mailto", "tel"):
+            continue
+        anchors.append({"url": full, "label": anchor["text"], "internal": ap.scheme in ("http", "https") and ap.netloc.lower() == host,
+                        "nav": anchor.get("nav", False), "footer": anchor.get("footer", False)})
     for href in s.links:
         if href.startswith(("mailto:", "tel:", "javascript:", "#")):
             continue
@@ -572,13 +598,167 @@ def parse(html, base):
         "title": re.sub(r"\s+", " ", d.title).strip(), "desc": d.desc.strip(),
         "robots": d.robots, "canonical": d.canonical, "viewport": d.viewport, "refresh": d.refresh, "page_type_decl": d.page_type_decl,
         "h1": d.h[1], "h2": d.h[2], "h3": d.h[3],
-        "imgs": d.imgs, "internal": internal, "external": external,
+        "imgs": d.imgs, "internal": internal, "external": external, "anchors": anchors,
         "domains": sorted(set(doms)), "n_external_links": len(doms),
         "body_words": body_words_of_html(html), "excluded_words": excluded_words_of_html(html), "words": words_main, "words_raw": words_of(text), "words_independent": words_independent, "text": text, "raw_words": words_of(" ".join(d.text)),
         "jsonld_types": jsonld_types, "scripts_head": d.scripts_head,
         "stylesheets": d.stylesheets, "nav_links": d.nav_links,
         "jsonld_raw": " ".join(d.jsonld),
     }
+
+SERVICE_PAGE_TERMS = {
+    "about": ("about", "about us", "chi siamo", "su di noi", "über uns", "ueber uns", "quienes somos", "sobre nosotros", "sobre", "quem somos", "acerca de", "hakkimizda", "من نحن", "عن الموقع", "عن المدونة", "私たちについて", "会社概要", "a propos"),
+    "contact": ("contact", "contact us", "get in touch", "kontakt", "contatti", "contatto", "contacto", "contato", "iletisim", "お問い合わせ", "問い合わせ", "اتصل بنا", "اتصل", "تواصل", "اتصال", "تماس با ما", "contactar"),
+    "privacy": ("privacy", "privacy policy", "datenschutz", "privacidad", "privacidade", "gizlilik", "プライバシー", "プライバシーポリシー", "個人情報", "سياسة الخصوصية", "الخصوصية", "حماية البيانات", "politique de confidentialite"),
+    "terms": ("terms", "terms and conditions", "terms of use", "disclaimer", "legal notice", "impressum", "nutzungsbedingungen", "haftungsausschluss", "terminos", "termos", "aviso legal", "condiciones de uso", "condiciones de utilizacion", "conditions d'utilisation", "conditions of use", "condizioni", "termini di utilizzo", "sartlar", "kullanim kosullari", "利用規約", "免責事項", "شروط الاستخدام", "الشروط والاحكام", "شروط واحكام", "إخلاء المسؤولية", "إخلاء مسئولية", "تنويه", "mentions legales"),
+}
+SERVICE_PATH_RE = re.compile(r"about|contact|privacy|terms|disclaimer|legal|impressum|policy|kontakt|contatti|privacidad|privacidade|datenschutz|iletisim|gizlilik|問い合わせ|利用規約", re.I)
+SERVICE_NON_SERVICE_TERMS = ("فهرس", "قائمة المقالات", "قائمة المواضيع", "مواقعنا", "قنواتنا", "الكتاب", "الأرشيف", "index", "indice", "índice", "article list", "all posts", "blog posts", "directory", "konu dizini", "artikel liste", "記事一覧", "ブログ記事一覧")
+
+
+def service_norm(text):
+    text = ar_norm(text or "")
+    text = unicodedata.normalize("NFKD", text).casefold().replace("ı", "i")
+    text = "".join(c for c in text if not unicodedata.combining(c))
+    return re.sub(r"[^\w]+", " ", text, flags=re.UNICODE).strip()
+
+
+def service_page_types(p, label=""):
+    p = p or {}
+    h1 = p.get("h1") or []
+    if isinstance(h1, (list, tuple)):
+        h1 = " ".join(str(x) for x in h1)
+    heading = service_norm(" ".join((p.get("title") or "", h1, label)))
+    return {kind for kind, terms in SERVICE_PAGE_TERMS.items()
+            if any(service_norm(term) in heading for term in terms)}
+
+
+def service_page_is_unclassified(p, label=""):
+    p = p or {}
+    h1 = p.get("h1") or []
+    if isinstance(h1, (list, tuple)):
+        h1 = " ".join(str(x) for x in h1)
+    heading = service_norm(" ".join((p.get("title") or "", h1, label)))
+    if not heading or service_page_types(p, label):
+        return not bool(heading)
+    return not any(service_norm(term) in heading for term in SERVICE_NON_SERVICE_TERMS)
+
+
+def service_page_candidates(root, home_anchors, sitemap_pages=()):
+    """Follow real home-page nav/footer hrefs and Blogger static-page sitemap URLs."""
+    host = urlparse(root).netloc.lower()
+    out = {}
+    home_keys = set()
+    for anchor in home_anchors or []:
+        u = anchor.get("url") or ""
+        p = urlparse(u)
+        if p.scheme not in ("http", "https") or p.netloc.lower() != host:
+            continue
+        path = p.path or "/"
+        if path in ("", "/") or re.match(r"^/(?:\d{4}/|search(?:/|$)|label/|tag/|category/)", path, re.I):
+            continue
+        label = anchor.get("label") or ""
+        page_like = path.startswith("/p/") or bool(SERVICE_PATH_RE.search(path))
+        semantic_link = bool(service_page_types({}, label)) if label else False
+        if not (page_like or semantic_link or anchor.get("nav") or anchor.get("footer")):
+            continue
+        key = norm(u)
+        home_keys.add(key)
+        rec = out.setdefault(key, {"url": u, "label": label, "home_link": True,
+                                   "nav": bool(anchor.get("nav")), "footer": bool(anchor.get("footer")),
+                                   "sitemap": False})
+        if label and not rec.get("label"):
+            rec["label"] = label
+        rec["nav"] = rec["nav"] or bool(anchor.get("nav"))
+        rec["footer"] = rec["footer"] or bool(anchor.get("footer"))
+    for u in sitemap_pages or []:
+        p = urlparse(u)
+        if p.scheme not in ("http", "https") or p.netloc.lower() != host:
+            continue
+        if not ((p.path or "").startswith("/p/") or SERVICE_PATH_RE.search(p.path or "")):
+            continue
+        key = norm(u)
+        rec = out.setdefault(key, {"url": u, "label": "", "home_link": key in home_keys,
+                                   "nav": False, "footer": False, "sitemap": True})
+        rec["sitemap"] = True
+    return list(out.values())
+
+
+def service_sitemap_pages(root):
+    """Return Blogger static pages and the sitemap-pages.xml response status."""
+    r = fetch(root + "/sitemap-pages.xml", timeout=20)
+    if r.get("status") != 200 or not r.get("body"):
+        return [], r.get("status", 0)
+    urls = [u.replace("&amp;", "&") for u in re.findall(r"<loc>\s*([^<\s]+)\s*</loc>", r["body"], re.I)]
+    return urls, r["status"]
+
+
+def service_items(ev):
+    pages = ev.get("service_pages") or []
+    direct = set(ev.get("home_contact_methods") or [])
+    unverified = bool(ev.get("service_pages_unverified")) or ev.get("service_sitemap_status") in (0, 401, 403, 429)
+    if ev.get("platform") == "blogger" and ev.get("service_sitemap_status") != 200:
+        unverified = True
+    if ev.get("platform") == "blogger" and not ev.get("service_links_complete"):
+        unverified = True
+    out = {}
+    names = {"about": "صفحة من نحن", "contact": "صفحة تواصل", "privacy": "سياسة الخصوصية", "terms": "شروط أو إخلاء مسؤولية"}
+    def page_hits(kind):
+        return [p for p in pages if p.get("status") == 200 and kind in (p.get("types") or [])]
+    for iid, kind in (("6.1", "about"), ("6.2", "contact"), ("6.3", "privacy"), ("6.4", "terms")):
+        hits = page_hits(kind)
+        linked = [p for p in hits if p.get("home_link")]
+        if iid == "6.1":
+            ok = bool(linked)
+        elif iid == "6.2":
+            ok = bool(linked) or bool(direct)
+        else:
+            ok = bool(linked)
+        if ok:
+            chosen = linked if iid in ("6.3", "6.4") else hits
+            urls = [p.get("url", "") for p in chosen[:3]]
+            detail = "موجودة"
+            if hits and not linked:
+                detail += " لكنها غير مربوطة من الرئيسية"
+            elif linked:
+                detail += " ومربوطة من الرئيسية"
+            if iid == "6.2" and direct:
+                detail += "؛ وسيلة تواصل مباشرة موجودة"
+            evidence = "%s: %s %s" % (names[kind], detail, urls)
+            status = "pass"
+        elif hits and iid in ("6.1", "6.2") and unverified:
+            evidence = "%s: صفحة موجودة لكن الربط أو وسيلة التواصل غير متحققة بالكامل" % names[kind]
+            status = "not measured"
+        elif hits and iid == "6.1":
+            evidence = "%s: موجودة لكن غير مربوطة من الرئيسية %s" % (names[kind], [p.get("url", "") for p in hits[:3]])
+            status = "fail"
+        elif hits and iid == "6.2":
+            evidence = "%s: موجودة لكن غير مربوطة من الرئيسية، ولا يوجد رابط تواصل مباشر من الرئيسية %s" % (names[kind], [p.get("url", "") for p in hits[:3]])
+            status = "fail"
+        elif hits and iid in ("6.3", "6.4") and unverified:
+            evidence = "%s: الصفحة الموجودة غير مربوطة، وفي صفحات خدمة أخرى غير متحققة؛ لا أحسم الفشل" % names[kind]
+            status = "not measured"
+        elif hits and iid in ("6.3", "6.4"):
+            evidence = "%s: موجودة لكن غير مربوطة من الرئيسية %s" % (names[kind], [p.get("url", "") for p in hits[:3]])
+            status = "fail"
+        elif unverified:
+            evidence = "%s: جزء من روابط الصفحات غير متحقق منه، لا أقدر أثبت الغياب" % names[kind]
+            status = "not measured"
+        else:
+            evidence = "%s: غير موجودة بين روابط الصفحة الرئيسية وصفحات sitemap-pages.xml المقروءة" % names[kind]
+            status = "fail"
+        out[iid] = (status, evidence)
+    if ev.get("single_page"):
+        for iid in ("6.1", "6.2", "6.3", "6.4"):
+            out[iid] = ("not measured", "بند على مستوى الموقع، وفحص صفحة واحدة لا يكفي")
+    return out
+
+def intrusive_ad_check(html_body):
+    """Raw HTML signatures cannot establish that an ad rendered or covered content."""
+    pattern = re.compile(r"(popunder|onclickads|propellerads|adsterra|monetag|popads|hilltopads|vignette|interstitial)", re.I)
+    hits = [m.group(0) for m in pattern.finditer(html_body or "")]
+    return "not measured", "توقيعات نصية في HTML الخام=%s؛ لا تنفيذ JavaScript ولا قياس لظهور إعلان أو حجبه للمحتوى" % (hits[:3] or "لا شيء")
+
 
 # الفاصلة العشرية جزء من الرقم مش نهاية جملة: النقطة بتقطع الجملة بس لو بعدها مسافة أو نهاية نص
 _SEG = r"(?:[^.\n]|\.(?=\d))"
@@ -939,6 +1119,38 @@ def collect(url, pages_n=None):
     body = (home["body"] or "").lower()
     ev["blocked"] = bool(home["status"] in (429, 403) and ("google.com/sorry" in (home["final_url"] or "") or "unusual traffic" in body or "captcha" in body))
     ev["blocked"] = ev["blocked"] or home["status"] == 429
+    ev["service_pages"] = []
+    ev["home_contact_methods"] = []
+    ev["service_sitemap_status"] = None
+    ev["service_pages_unverified"] = False
+    ev["service_links_complete"] = False
+    if ev["hp"] and not ev["blocked"]:
+        home_anchors = ev["hp"].get("anchors", [])
+        ev["service_links_complete"] = bool(ev["hp"].get("nav_links") or any(a.get("nav") or a.get("footer") for a in home_anchors))
+        for anchor in home_anchors:
+            href = anchor.get("url", "")
+            parsed_href = urlparse(href)
+            if parsed_href.scheme == "mailto":
+                ev["home_contact_methods"].append("email")
+            elif parsed_href.scheme == "tel":
+                ev["home_contact_methods"].append("phone")
+            elif (parsed_href.netloc or "").lower() in ("t.me", "www.t.me", "telegram.me", "www.telegram.me"):
+                ev["home_contact_methods"].append("telegram")
+        service_urls = []
+        if ev["platform"] == "blogger":
+            service_urls, ev["service_sitemap_status"] = service_sitemap_pages(root)
+        candidates = service_page_candidates(root, ev["hp"].get("anchors", []), service_urls)
+        for candidate in candidates:
+            rec = _fetch_page(candidate["url"])
+            types = sorted(service_page_types(rec.get("p"), candidate.get("label", "")))
+            unclassified = bool(rec.get("status") == 200 and service_page_is_unclassified(rec.get("p"), candidate.get("label", "")))
+            ev["service_pages"].append({"url": candidate["url"], "status": rec.get("status", 0),
+                "blocked": bool(rec.get("blocked")), "home_link": bool(candidate.get("home_link")),
+                "nav": bool(candidate.get("nav")), "footer": bool(candidate.get("footer")),
+                "sitemap": bool(candidate.get("sitemap")), "types": types,
+                "unclassified": unclassified})
+            if rec.get("status") in (0, 401, 403, 429) or rec.get("blocked") or unclassified:
+                ev["service_pages_unverified"] = True
     return ev
 
 SOFT_ERR_RE = re.compile(r"(page not found|404|not found|no longer available|الصفحة غير موجودة|غير موجودة|لا توجد الصفحة|حدث خطأ|couldn.t find)", re.I)
@@ -1277,49 +1489,14 @@ def eval_site(ev):
             put(iid, "pass" if psi[key] <= mx else "fail", "%s=%s (الحد %s)" % (label, psi[key], mx))
         else:
             put(iid, "not measured", PSI_ERR["msg"] or "PageSpeed Insights مش متاح في التشغيل ده — القياس محتاج مصدر بيانات حقيقي")
-    intrusive = re.compile(r"(popunder|onclickads|propellerads|adsterra|monetag|popads|hilltopads|vignette|interstitial)", re.I)
-    adhit = [m.group(0) for m in intrusive.finditer(home["body"] or "")]
-    put("5.9", "fail" if adhit else "not measured",
-        "سكربتات إعلانات متداخلة=%s" % (adhit[:3] or "مفيش دليل — مش معناه إن مفيش إعلان"))
+    ad_status, ad_evidence = intrusive_ad_check(home.get("body", ""))
+    put("5.9", ad_status, ad_evidence)
 
     def has_link(p, pat):
         return bool(p) and any(re.search(pat, u, re.I) for u in p["internal"] + p["external"])
     allp = [hp] + [p["p"] for p in pages]
-    allu = [(ev["root"] + "/", hp)] + [(p["url"], p["p"]) for p in pages]
-    _home_links = {norm(u).rstrip("/") for u in (hp["internal"] if hp else [])}
-
-    def section(pat_url, words):
-        """الصفحة موجودة لو الـURL بيطابق النمط أو عنوانها/H1 فيه كلمة بلغتها (بلوجر بيولّد slug عربي)."""
-        for u, p in allu:
-            if not p:
-                continue
-            if re.search(pat_url, u, re.I):
-                return u, p, "الرابط"
-            _h1 = p.get("h1") or ""
-            if isinstance(_h1, (list, tuple)):
-                _h1 = " ".join(str(x) for x in _h1)
-            head = ar_norm((p.get("title") or "") + " " + _h1)
-            for w in words:
-                if ar_norm(w) in head:
-                    return u, p, "العنوان"
-        return None
-
-    for _iid, _pat, _words, _label in (
-        ("6.1", r"/about|/p/about|/من-نحن", ("عن الموقع", "من نحن", "about"), "صفحة عن الموقع"),
-        ("6.2", r"/contact|/p/contact|t\.me|mailto:", ("تواصل", "اتصل بنا", "contact"), "صفحة تواصل"),
-        ("6.3", r"privacy|/p/privacy|سياسة", ("خصوصية", "privacy"), "صفحة خصوصية"),
-        ("6.4", r"terms|disclaimer|/p/terms|شروط", ("شروط", "إخلاء المسؤولية", "terms", "disclaimer"), "صفحة شروط"),
-    ):
-        if ev.get("single_page"):
-            put(_iid, "not measured", "%s: بند على مستوى الموقع — قياس صفحة واحدة مش دليل" % _label)
-            continue
-        hit = section(_pat, _words)
-        if not hit:
-            put(_iid, "fail", "%s: مش موجودة (لا بالرابط ولا بالعنوان)" % _label)
-        elif norm(hit[0]).rstrip("/") in _home_links:
-            put(_iid, "pass", "%s: موجودة (%s) ومربوطة من الرئيسية" % (_label, hit[2]))
-        else:
-            put(_iid, "fail", "%s: موجودة (%s) بس مش مربوطة من الرئيسية — جوجل بيعتمد على الربط" % (_label, hit[2]))
+    for iid, (status, evidence) in service_items(ev).items():
+        put(iid, status, evidence)
     put("6.5", "pass" if any(has_author(p) for p in allp) else "fail", "بيانات كاتب/ناشر")
     types = set()
     for p in allp:
