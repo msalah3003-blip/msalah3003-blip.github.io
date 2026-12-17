@@ -18,9 +18,9 @@ subdomains cannot host a root key file, so they are reported as
 which the daily reading already verifies).
 
 Usage:
-  python3 queue.py                # run: submit eligible, print a report
-  python3 queue.py --dry-run      # read and plan, submit nothing
-  python3 queue.py --report       # print the last report, no network
+  python3 submission_queue.py                # run: submit eligible, print a report
+  python3 submission_queue.py --dry-run      # read and plan, submit nothing
+  python3 submission_queue.py --report       # print the last report, no network
 """
 
 import argparse

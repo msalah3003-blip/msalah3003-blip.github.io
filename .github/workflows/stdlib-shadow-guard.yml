@@ -1,0 +1,67 @@
+name: stdlib shadow guard
+
+# 2026-12-17: `empire-app/tools/queue.py` shadowed Python's standard-library `queue`. Python puts the
+# running script's own directory first on sys.path, so `search_engines.py` imported the repo's queue.py
+# instead of the real module and `concurrent.futures.ThreadPoolExecutor` died on Python 3.14 with
+# "module 'queue' has no attribute 'SimpleQueue'". The daily search-engines read had been red since
+# then, and the error named a file nobody was looking at.
+#
+# Any .py file in this repository whose name matches a standard-library module can do the same to every
+# script that runs from its directory. This guard fails the push and names the file, so the next one is
+# caught in seconds instead of in a workflow log days later.
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "**/*.py"
+      - ".github/workflows/stdlib-shadow-guard.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: repo-writes-${{ github.workflow }}
+  cancel-in-progress: false
+
+jobs:
+  guard:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: No .py file may shadow a standard-library module
+        run: |
+          python3 - <<'PY'
+          import os, sys
+
+          std = set(getattr(sys, "stdlib_module_names", ()))
+          if not std:
+              # A guard that cannot measure must say so, not pass silently and not fail for the wrong reason.
+              print("::warning::this interpreter has no stdlib_module_names, so the guard measured nothing")
+              sys.exit(0)
+
+          skip = {".git", "_site", "node_modules", "__pycache__"}
+          hits = []
+          for root, dirs, files in os.walk("."):
+              dirs[:] = [d for d in dirs if d not in skip]
+              for name in files:
+                  if not name.endswith(".py"):
+                      continue
+                  stem = name[:-3]
+                  if stem in std:
+                      hits.append(os.path.relpath(os.path.join(root, name), "."))
+
+          for h in sorted(hits):
+              stem = os.path.basename(h)[:-3]
+              print("::error file=%s::this file shadows the standard-library module %r. A script run from "
+                    "%s imports this file instead of the real module. Rename it and update every caller."
+                    % (h, stem, os.path.dirname(h) or "."))
+          if hits:
+              print("%d file(s) shadow a standard-library module" % len(hits))
+              sys.exit(1)
+          print("no .py file shadows a standard-library module (python %s, %d module names known)"
+                % (sys.version.split()[0], len(std)))
+          PY

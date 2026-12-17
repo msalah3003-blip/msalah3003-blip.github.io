@@ -43,7 +43,7 @@ and leave its pages unsubmitted.
   github.io properties.
 - **Every other engine** covers the github.io sites and the Blogger blogs together.
 
-Enforced in code by `empire-app/tools/queue.py`: `GOOGLE_ONLY_BLOGS`, `targets()`, and an
+Enforced in code by `empire-app/tools/submission_queue.py`: `GOOGLE_ONLY_BLOGS`, `targets()`, and an
 assert that fails the run if a github.io host ever reaches the Google target list.
 
 ## Committing to this repo through the web UI (16 Dec 2026)

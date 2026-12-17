@@ -10,7 +10,7 @@ name: search-engines
 # It also embeds the reading in the app (bundle_search_engines.py) so the screen has something to draw
 # when the phone has no network.
 #
-# `submit` — empire-app/tools/queue.py, and it does not run on the daily clock: a submission is only
+# `submit` — empire-app/tools/submission_queue.py, and it does not run on the daily clock: a submission is only
 # worth sending when something was published. It fires when the publishing workflow finishes, and it
 # never runs on the cron. It reads sites.txt (so a new blog joins the queue with no other edit), checks
 # whether the host can host the IndexNow key file, submits the eligible hosts, and records the result
@@ -106,12 +106,12 @@ jobs:
       - name: Plan the queue before sending anything
         run: |
           set -e
-          python3 empire-app/tools/queue.py --dry-run
+          python3 empire-app/tools/submission_queue.py --dry-run
 
       - name: Submit the eligible hosts
         run: |
           set -e
-          python3 empire-app/tools/queue.py | tee /tmp/queue.out
+          python3 empire-app/tools/submission_queue.py | tee /tmp/queue.out
           grep -E '^sites=|^NEW:' /tmp/queue.out || true
 
       - name: Commit what the queue learned
