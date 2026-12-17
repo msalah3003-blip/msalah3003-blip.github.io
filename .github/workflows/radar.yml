@@ -98,29 +98,29 @@ jobs:
             git reset -q --hard origin/main
             rc=0
             python3 - <<'PY' || rc=$?
-            import json, pathlib, shutil
-            ours = pathlib.Path('/tmp/radar-ours'); dst = pathlib.Path('data/radar')
-            ours_latest = json.load(open(ours / 'latest.json', encoding='utf-8'))
-            try:
-                main_latest = json.load(open(dst / 'latest.json', encoding='utf-8'))
-            except Exception:
-                main_latest = {}
-            if str(main_latest.get('taken_at') or '') >= str(ours_latest.get('taken_at') or ''):
-                print('a snapshot at or after ours is already on main (%s); nothing to push'
-                      % main_latest.get('taken_at'))
-                raise SystemExit(78)
-            for f in ('latest.json', 'stories.json', 'handoff.json', 'production-queue.json', 'state.json'):
-                if (ours / f).exists():
-                    shutil.copyfile(ours / f, dst / f)
-            lp = dst / 'ledger.jsonl'
-            main_lines = lp.read_text(encoding='utf-8').splitlines() if lp.exists() else []
-            seen = set(main_lines)
-            add = [l for l in (ours / 'ledger.jsonl').read_text(encoding='utf-8').splitlines()
-                   if l.strip() and l not in seen]
-            lp.write_text("\n".join([l for l in main_lines if l.strip()] + add) + "\n", encoding='utf-8')
-            print('rebuilt on the new head: snapshot %s, ledger +%d lines'
-                  % (ours_latest.get('taken_at'), len(add)))
-            PY
+          import json, pathlib, shutil
+          ours = pathlib.Path('/tmp/radar-ours'); dst = pathlib.Path('data/radar')
+          ours_latest = json.load(open(ours / 'latest.json', encoding='utf-8'))
+          try:
+              main_latest = json.load(open(dst / 'latest.json', encoding='utf-8'))
+          except Exception:
+              main_latest = {}
+          if str(main_latest.get('taken_at') or '') >= str(ours_latest.get('taken_at') or ''):
+              print('a snapshot at or after ours is already on main (%s); nothing to push'
+                    % main_latest.get('taken_at'))
+              raise SystemExit(78)
+          for f in ('latest.json', 'stories.json', 'handoff.json', 'production-queue.json', 'state.json'):
+              if (ours / f).exists():
+                  shutil.copyfile(ours / f, dst / f)
+          lp = dst / 'ledger.jsonl'
+          main_lines = lp.read_text(encoding='utf-8').splitlines() if lp.exists() else []
+          seen = set(main_lines)
+          add = [l for l in (ours / 'ledger.jsonl').read_text(encoding='utf-8').splitlines()
+                 if l.strip() and l not in seen]
+          lp.write_text("\n".join([l for l in main_lines if l.strip()] + add) + "\n", encoding='utf-8')
+          print('rebuilt on the new head: snapshot %s, ledger +%d lines'
+                % (ours_latest.get('taken_at'), len(add)))
+          PY
             if [ "$rc" = "78" ]; then exit 0; fi
             if [ "$rc" != "0" ]; then echo "::error::could not rebuild the snapshot on the new head"; exit "$rc"; fi
             git add data/radar
