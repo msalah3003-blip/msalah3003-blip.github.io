@@ -37,21 +37,38 @@ jobs:
 
       - name: Commit if changed
         run: |
-          if git diff --quiet -- empire-app/data/site-registry.json; then
-            echo "registry unchanged"
-            exit 0
-          fi
-          # 2026-12-14: generated_at moves on every build, so rebuilding identical content still
-          # produced a commit - one per push, against the article lines' pushes, for nothing.
-          # A rebuild whose only change is that line is not a change, and commits nothing.
-          if diff -q \
-               <(git show HEAD:empire-app/data/site-registry.json | grep -v '"generated_at"') \
-               <(grep -v '"generated_at"' empire-app/data/site-registry.json) >/dev/null; then
-            echo "registry unchanged apart from generated_at"
-            exit 0
-          fi
           git config user.email "agent@example.com"
           git config user.name "site registry"
-          git add empire-app/data/site-registry.json
-          git commit -m "registry: rebuilt from the files on disk"
-          git push
+          # 2026-12-17: the push was a bare `git push` against a head that had already moved, so the
+          # commit was rejected and thrown away (run 50017044291: "cannot lock ref refs/heads/main: is
+          # at 7d2e771 but expected c84e2b7"), and the registry stayed as it was. This file is
+          # generated, so a rejected push is repaired by rebuilding on the new head - not by merging
+          # two builds of the same file.
+          for i in 1 2 3 4 5; do
+            if git diff --quiet -- empire-app/data/site-registry.json; then
+              echo "registry unchanged"
+              exit 0
+            fi
+            # 2026-12-14: generated_at moves on every build, so rebuilding identical content still
+            # produced a commit - one per push, against the article lines' pushes, for nothing.
+            # A rebuild whose only change is that line is not a change, and commits nothing.
+            if diff -q \
+                 <(git show HEAD:empire-app/data/site-registry.json | grep -v '"generated_at"') \
+                 <(grep -v '"generated_at"' empire-app/data/site-registry.json) >/dev/null; then
+              echo "registry unchanged apart from generated_at"
+              exit 0
+            fi
+            git add empire-app/data/site-registry.json
+            git commit -q -m "registry: rebuilt from the files on disk"
+            if git push; then
+              echo "pushed on attempt $i"
+              exit 0
+            fi
+            echo "push attempt $i rejected; rebuilding on the new head"
+            git fetch -q origin main
+            git reset -q --hard origin/main
+            python3 empire-app/tools/registry/build_registry.py
+            sleep 10
+          done
+          echo "::error::the registry did not reach main after five attempts" >&2
+          exit 1
