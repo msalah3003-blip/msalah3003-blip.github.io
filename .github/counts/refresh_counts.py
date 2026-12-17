@@ -96,19 +96,63 @@ def site_articles(slug):
     return len([r for r in rel if r and not any(c in r.lower() for c in SITE_CHROME)])
 
 
+YOUTUBE_FEED = "https://www.youtube.com/feeds/videos.xml?channel_id=%s"
+
+
+def channel_has_videos(channel_id):
+    """Ask a second, keyless source whether a channel has published anything.
+
+    channel-stats.json marks a channel `videos_read_ok: false` when the read of its uploads playlist
+    did not answer. A channel that has never published has no uploads playlist to answer, so "never
+    published" and "the read failed" arrive under the same flag: on 2026-12-17 the channel «Map
+    Evidence Files» (0 videos, created 5 December) held this line red from 16 December 09:01, and every
+    refresh-counts run failed with "channel read did not land", so the published figures stopped moving
+    while nothing was actually wrong with the read.
+
+    The public RSS feed needs no key and lists the channel's own videos. Returns True (it has videos),
+    False (the platform lists none) or None (this second source could not be read, so the flag stands).
+    """
+    if not channel_id:
+        return None
+    try:
+        xml = get(YOUTUBE_FEED % channel_id)
+    except Exception as exc:
+        print("channel %s: the second source did not answer (%s: %s)" % (channel_id, type(exc).__name__, exc))
+        return None
+    if "<entry" in xml:
+        return True
+    if "<feed" in xml:
+        return False
+    return None
+
+
 def channel_reads():
     """The channel figures come from the app's own read of every channel.
 
     The channel figure counts channels that have at least one video; a channel
     that has never published reports zero videos and is left out. A read that
-    did not land is an error, so the numbers hold instead of dropping channels.
+    did not land is an error, so the numbers hold instead of dropping channels -
+    but a channel with no videos at all is not a failed read, and the second
+    source above settles which one it is.
     """
     with open(CHANNEL_FEED, encoding="utf-8") as fh:
         feed = json.load(fh)
     rows = feed["channels"]
-    bad = [r.get("name", "?") for r in rows if r.get("videos_read_ok") is False]
-    if bad:
-        raise ValueError("channel read did not land: %s" % ", ".join(bad))
+    unresolved = []
+    for r in rows:
+        if r.get("videos_read_ok") is not False:
+            continue
+        has = channel_has_videos(r.get("id"))
+        if has is False:
+            print("channel %s (%s) has no videos: there is no uploads playlist to read, and the public "
+                  "feed lists none. Zero is the measured value, not a failed read."
+                  % (r.get("name", "?"), r.get("id")))
+            r["videos"] = 0
+            continue
+        unresolved.append("%s (%s)" % (r.get("name", "?"), "the second source did not answer"
+                                       if has is None else "the public feed lists videos"))
+    if unresolved:
+        raise ValueError("channel read did not land: %s" % ", ".join(unresolved))
     with_video = [r for r in rows if int(r.get("videos") or 0) > 0]
     return (len(with_video), sum(int(r.get("videos") or 0) for r in rows),
             parse_read_time(feed.get("generated_at"), "channel-stats.json"))
