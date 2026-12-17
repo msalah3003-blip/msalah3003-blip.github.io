@@ -186,6 +186,24 @@ def en_date(d):
                                  "October November December").split()[d.month - 1], d.year)
 
 
+COUNTER_KEYS = ("channels", "videos", "articles", "blogs", "pages", "sitearticles", "date")
+# The two front doors must always print the figures. The workflow puts their counter block back when a
+# rebuild drops it, so a front page with no block is a fault, not a page that never had figures.
+MUST_PRINT_FIGURES = ("index.html", "en/index.html")
+
+
+def prints_figures(page):
+    """Does this page carry the counter block at all?
+
+    A page with none of the markers prints no figure, so there is nothing to refresh and nothing that
+    can go stale on it. On 2026-12-17 portfolio/index.html was rebuilt as an architect profile page
+    with no counter block, and every run since died on "marker missing from the page: count:blogs" -
+    the page had changed shape, it was not broken. A page that carries SOME of the markers is a
+    different thing: that is a page printing a number nothing refreshes, and set_key still fails it.
+    """
+    return any(("<!--count:%s-->" % k) in page for k in COUNTER_KEYS)
+
+
 def set_key(text, key, value):
     pat = re.compile(r"(<!--count:%s-->)(.*?)(<!--/count:%s-->)" % (key, key), re.S)
     if not pat.search(text):
@@ -294,6 +312,14 @@ def main():
     pages = {}
     for path in PAGES:
         pages[path] = open(path, encoding="utf-8").read()
+    for path in MUST_PRINT_FIGURES:
+        if not prints_figures(pages[path]):
+            raise SystemExit("the front page carries no counter block: %s. The block is put back by the "
+                             "workflow's repair step, so its absence is a fault, not a design." % path)
+    figure_pages = [p for p in PAGES if prints_figures(pages[p])]
+    for path in PAGES:
+        if path not in figure_pages:
+            print("no counter block on %s: the page prints no figure, so there is nothing to refresh" % path)
     values = {}
 
     read_times = []  # the data's own read times; the page's date comes from these
@@ -347,7 +373,7 @@ def main():
     except Exception as e:
         errors.append("sitearticles: %s" % e)
 
-    for path in PAGES:
+    for path in figure_pages:
         check_prose(path, pages[path], values)
 
     print(json.dumps({"computed": values, "errors": errors, "notes": notes}, ensure_ascii=False, indent=2))
@@ -373,7 +399,7 @@ def main():
         return 1
     measured = min(read_times).astimezone(timezone(timedelta(hours=2)))
 
-    for path in PAGES:
+    for path in figure_pages:
         text = ensure_channels_marker(pages[path], int(values.get("channels", 0)))
         for k, v in values.items():
             text = set_key(text, k, v)
