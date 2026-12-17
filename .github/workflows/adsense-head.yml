@@ -23,14 +23,8 @@ name: adsense head
 # ("! [rejected] main -> main (fetch first)").
 
 on:
-  push:
-    branches: [main]
-    paths:
-      - "empire-app/data/adsense_sites.json"
-      - "empire-app/tools/**adsense**"
-      - ".github/workflows/adsense-head.yml"
+  # push trigger disabled 2026-12-17: GitHub Pages is not an AdSense property (see main agent decision)
   workflow_dispatch:
-
 permissions:
   contents: write
   actions: write
