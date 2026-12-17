@@ -1,92 +1,252 @@
 {
  "schema": "radar-production-queue/1",
- "taken_at": "2026-12-17T21:49:50Z",
+ "taken_at": "2026-12-17T22:00:37Z",
  "rule": "the highest row this pass that has a channel, in the brief shape the production line takes. Empty when no row is routable: a standing row is never sent to production and never rerouted to the nearest channel.",
  "no_routable_row": false,
  "briefs": [
   {
-   "topic": "16 people hospitalized after taking experimental weight-loss drug bought online, study finds - Fox News",
-   "topic_ar": "16 people hospitalized after taking experimental weight-loss drug bought online, study finds - Fox News",
-   "field": "science",
-   "score": 26.4,
+   "topic": "الذهب يرتفع مع تراجع الدولار وموجة صعود في الأسهم - Investing.com",
+   "topic_ar": "الذهب يرتفع مع تراجع الدولار وموجة صعود في الأسهم - Investing.com",
+   "field": "money",
+   "score": 26.0,
    "rank": 1,
    "format": "short + long",
    "duration": "45-60 s short, 8-10 min long",
    "language": "ar",
-   "angle": "press_only",
-   "angle_ar": "زاوية الرادار: press_only في 1 دولة، الحركة rising",
+   "angle": "cross_country",
+   "angle_ar": "زاوية الرادار: cross_country في 3 دولة، الحركة holding",
    "source_languages": [
-    "en"
+    "ar"
    ],
    "paired_blog": null,
-   "basis": "radar priority 0.26 = topic weight 0.20 x spread 1 x status rising",
+   "basis": "radar priority 0.26 = topic weight 0.20 x spread 3 x status holding",
    "channel": {
     "status": "existing",
-    "name": "علوم بسيطة",
+    "name": "مستقبل العالم",
     "id": null
    },
    "route": "act",
    "blocked_on": null,
-   "first_seen": "2026-12-17T20:10:40Z",
-   "source_url": "https://news.google.com/rss/articles/CBMirgFBVV95cUxOc280ZnpiaFdwNEl0WFdaZ20xR0pNbnpoTTBsa0dTQWV1dHJWTnh5RkdpMk1jWV90MEJadENlOHhOV1BvRm5MN2dJZ1l0OGc3WFlrel95bFh5eU9GUjNCdEQ0bnQ2VzBjeTZGZEhEVUJfRURXUTg4YXVXcldnQlZMVHRkTFg5ZkVXR0t3Tk9KNWpvemVhU3hpS2ZtMGNpLTNTSEpfN3dDVjNVcTBfY2c?oc=5"
+   "first_seen": "2026-12-17T14:32:16Z",
+   "source_url": "https://news.google.com/rss/articles/CBMib0FVX3lxTE1JZERTQ29rZnBfakItazlBRktmNGtldVU2Mkg1WXhFUGU5YkgtRjNNTkJSbUVSWURjbGNXYTVjOTJmSGpreFRtNHF6ZFVhQ1dESlpEM01WMFEtajR4TUljckFrWkRBaXFzeFFQdGVfVQ?oc=5"
   }
  ],
  "standing": [
   {
-   "title": "real ávila vs real madrid",
+   "title": "real madrid",
    "signal": "cross_country",
-   "status": "holding",
-   "spread": 14,
+   "status": "new",
+   "spread": 10,
    "geos": [
     "AE",
-    "AU",
-    "DZ",
-    "ES",
     "ID",
     "IN",
     "JO",
     "KR",
     "KW",
-    "MX",
+    "NG",
     "PH",
     "PK",
+    "SA"
+   ],
+   "langs": [
+    "ar",
+    "en",
+    "id",
+    "ko"
+   ],
+   "velocity": null,
+   "traffic": 10000,
+   "first_seen": "2026-12-17T22:00:37Z",
+   "age_minutes": 0.2,
+   "topic": null,
+   "topic_ar": null,
+   "topic_confidence": 0,
+   "priority": 0.4,
+   "priority_basis": 0.2,
+   "route": "unclassified",
+   "blocked_on": "تصنيف",
+   "url": "https://elpais.com/deportes/futbol/2026-12-17/real-avila-real-madrid-en-directo-el-partido-de-la-copa-del-rey-en-vivo.html"
+  },
+  {
+   "title": "conference league",
+   "signal": "cross_country",
+   "status": "new",
+   "spread": 8,
+   "geos": [
+    "AE",
+    "AU",
+    "CA",
+    "DZ",
+    "EG",
+    "FR",
+    "GB",
+    "SA"
+   ],
+   "langs": [
+    "ar",
+    "en",
+    "fr"
+   ],
+   "velocity": null,
+   "traffic": 10000,
+   "first_seen": "2026-12-17T17:35:18Z",
+   "age_minutes": 265.5,
+   "topic": "sport",
+   "topic_ar": "الرياضة",
+   "topic_confidence": 1,
+   "priority": 0.36,
+   "priority_basis": 0.2,
+   "route": "needs_review",
+   "blocked_on": null,
+   "url": "https://www.guardonline.com/news/world/aptopix-germany-daily-life/image_df5584f2-6a06-5d0c-8337-55c3b7e2c086.html"
+  },
+  {
+   "title": "ريال مدريد",
+   "signal": "cross_country",
+   "status": "holding",
+   "spread": 7,
+   "geos": [
+    "AE",
+    "DZ",
+    "EG",
+    "JO",
+    "KW",
+    "MA",
+    "SA"
+   ],
+   "langs": [
+    "ar"
+   ],
+   "velocity": 0.14,
+   "traffic": 5000,
+   "first_seen": "2026-12-17T21:01:11Z",
+   "age_minutes": 59.6,
+   "topic": null,
+   "topic_ar": null,
+   "topic_confidence": 0,
+   "priority": 0.34,
+   "priority_basis": 0.2,
+   "route": "unclassified",
+   "blocked_on": "تصنيف",
+   "url": "https://twaslnews1.twaslnews.com/9816912/"
+  },
+  {
+   "title": "ترامب يستخدم الفيتو ضد مشروع نشر ملفات إبستين قبل دقائق من انتهاء المهلة - BBC",
+   "signal": "cross_country",
+   "status": "rising",
+   "spread": 3,
+   "geos": [
+    "AE",
+    "EG",
+    "MA"
+   ],
+   "langs": [
+    "ar"
+   ],
+   "velocity": 1.0,
+   "traffic": 0,
+   "first_seen": "2026-12-17T14:32:16Z",
+   "age_minutes": 448.5,
+   "topic": null,
+   "topic_ar": null,
+   "topic_confidence": 0,
+   "priority": 0.312,
+   "priority_basis": 0.2,
+   "route": "unclassified",
+   "blocked_on": "تصنيف",
+   "url": "https://news.google.com/rss/articles/CBMiXkFVX3lxTE9wMHBySWlYZ1YtZ3BOQW95TlRCZkpjQjRXOVE1bVpmNVNVSmhOT3BkSGNWYk1xQ0RrWUhTbjlnZlF2TjR2N3BpUXVXamF6eWphSzJ4UVQ5Q0QwVjNDRWfSAWNBVV95cUxOYWVQY0lOMTFjUUlCS0xqNWstdk5OMWVYbm9sSHJ6d2dsb2p6aXp0bW8wclBTOWZpc2lQMEFTdFVudFJIODh5WXJPaDd6WVhaVlFJcXp3R3hKMGNESk1Ta0ZoZnM?oc=5"
+  },
+  {
+   "title": "قمة ميامي.. صفقات ترامب تزاحم التوافق وتعيد رسم النفوذ - سكاي نيوز عربية",
+   "signal": "cross_country",
+   "status": "rising",
+   "spread": 3,
+   "geos": [
+    "EG",
+    "MA",
+    "SA"
+   ],
+   "langs": [
+    "ar"
+   ],
+   "velocity": 0.67,
+   "traffic": 0,
+   "first_seen": "2026-12-17T14:32:16Z",
+   "age_minutes": 448.5,
+   "topic": null,
+   "topic_ar": null,
+   "topic_confidence": 0,
+   "priority": 0.312,
+   "priority_basis": 0.2,
+   "route": "unclassified",
+   "blocked_on": "تصنيف",
+   "url": "https://news.google.com/rss/articles/CBMiwgNBVV95cUxNSWd0SVFlSGdtY0Y3aURNY2FISzhNSlc1M0NMaHYyMDViMkt1MTNFZ2pSZVItVkNOTzF1WGZSQVRhRUllWWxrd3p1RUVKN2FLQWZyaHdFOWhKS08xRkF3M3JzcV9wcnFLSzFwRGhBaGpNUi05R003ZFlGNUtqWHd0YXdZUzhmQkJMejNiWlNiLVlzNVBEUi0tRGd1NUNaWTB2cHJTcmF5eVdSM2dwN2w2MG5mSHJEaUtiMHJWeVZEOWNzZUstSGJ4Z19xbDhpbkJ3RmpvQkQ1TlUtYXJQaUVCcDhIUUxwUXJkaEduWWxrekx4TmcxUkM2VkFXdUY0aU94WkpZQWR6d09DZUxwTW1DdVNORDFEVUE4WDRQUHdBd1lPSFgwamdRNTVEMzg1ZTFtc2hFU1BfaDNadkZXaTcwNTdyaE9LZ0RUTTRoam9CTW1IWm5yeFJlbld6dldoU2lpazAxUGcxMWZHUjNQR0pwbEdzVmE5VXBrUEg3N1JnZW9kcHJuRFJmc1lfWVdfTEwzZ2ZLby1Sc251cldDendDc1c2ckdsSDhsdHNodVFDNXJvN1pNeXlLQ1dKUzJzT1RJT0HSAccDQVVfeXFMUHFDMmRDXzZKdzkybGphX0pvSDNBeHQ2ODJIRG8xVkdXRnFLNEpCLVBqOWNESzFaekVabk5qNFF2TDJZNW5haWV2c2JILUVtWHAwUm5VdlFhd09yOGIxdzQxUlhjZXdKdm1fTENyRmZldy0xWVlMbWViSHBQa0Nka0JlVkVRUGV3T21xQm9IODY1UTF3Ym1ZRm5tRDQ0T2R1WUZpQ2R1SS15bVJRSnpTVE03cjJiTV9JeWhDa3BzOVBuai1vMzhXellvRzE5emVGYnNIZmdFRUJtN1RqN2hONS1XYlFCZlhzZXdqSkNJUjgtV08zRk5mV2FoWWpFTS15ZWV2N0VjUDNFdnh1ME5YMy1hY2I2QjRraDhvWVIzeWh1dXdFd3hrN3NIMEdpd3VOVlBQNk9jb2NhTUZYVUtGNGpiOWtBWkFIaFd3akhPYk1tN3p6UTh6WG96QzMxMmgwVVFyWHNFajlxXzIwLTJ2LUpNOXJPN0NRMnFRYmNqaXIyQU53VkF0MkJsWkFsNEMzc0xQMXZUWmhCcXNlNjRGT3h0U2tNbzVpYkZzLVE5Sk0tTU8wdWZuSjhydzBTODQzd2dfNFRCVU0?oc=5"
+  },
+  {
+   "title": "benfica vs tondela",
+   "signal": "cross_country",
+   "status": "new",
+   "spread": 5,
+   "geos": [
+    "CA",
+    "ID",
+    "MA",
     "SA",
     "ZA"
    ],
    "langs": [
     "ar",
     "en",
-    "es",
-    "id",
-    "ko"
+    "id"
    ],
-   "velocity": -0.09,
-   "traffic": 20000,
-   "first_seen": "2026-12-17T19:19:20Z",
-   "age_minutes": 150.7,
+   "velocity": null,
+   "traffic": 1000,
+   "first_seen": "2026-12-17T20:19:55Z",
+   "age_minutes": 100.9,
    "topic": null,
    "topic_ar": null,
    "topic_confidence": 0,
-   "priority": 0.48,
+   "priority": 0.3,
    "priority_basis": 0.2,
    "route": "unclassified",
    "blocked_on": "تصنيف",
-   "url": "https://www.news.com.au/sport/mourinho-warns-real-madrid-against-complacency-ahead-of-copa-del-rey-tie/video/da72827790825e4a8a77bf5c9c3eca31"
+   "url": "https://www.abola.pt/futebol/jogo/benfica-tondela-12365584/liveblog"
   },
   {
-   "title": "panathinaikos vs brighton",
-   "signal": "cross_country",
-   "status": "holding",
-   "spread": 9,
+   "title": "Andy Burnham says UK will abolish Parliament's unelected House of Lords before 2030 - PBS",
+   "signal": "two_countries",
+   "status": "rising",
+   "spread": 2,
    "geos": [
-    "AE",
-    "DZ",
-    "EG",
-    "GB",
+    "IN",
+    "US"
+   ],
+   "langs": [
+    "en"
+   ],
+   "velocity": 3.0,
+   "traffic": 0,
+   "first_seen": "2026-12-17T18:24:24Z",
+   "age_minutes": 216.4,
+   "topic": "politics",
+   "topic_ar": "السياسة والأخبار",
+   "topic_confidence": 1,
+   "priority": 0.288,
+   "priority_basis": 0.2,
+   "route": "needs_review",
+   "blocked_on": null,
+   "url": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxQclhKUDlsN2ZJVy1KckZqT3N3dUFvQjVYd2R2Z2owNlpaQjQxcVNrUmF4bk85R2luY0wtaGR5Uk5oX3J5Wk5ya293VlhTcEtCU1E3SjBSNTNPWk9HNVA5MXo0QmN5LXZTRndkVjJuOE4wWFY4Y1ZRdEJfd21YRFZNREFRZWtuTXp2a2w0bk1ZVXhoQ2hhSTlMRGx4azllVjlWN0VrRkFaMkc3OG55LXpibnhEOXRqaHM0?oc=5"
+  },
+  {
+   "title": "ajax fc",
+   "signal": "cross_country",
+   "status": "new",
+   "spread": 4,
+   "geos": [
     "IT",
     "MA",
-    "PK",
-    "SA",
+    "NG",
     "ZA"
    ],
    "langs": [
@@ -94,229 +254,66 @@
     "en",
     "it"
    ],
-   "velocity": -0.38,
-   "traffic": 1000,
-   "first_seen": "2026-12-17T19:49:31Z",
-   "age_minutes": 120.5,
-   "topic": null,
-   "topic_ar": null,
-   "topic_confidence": 0,
-   "priority": 0.38,
-   "priority_basis": 0.2,
-   "route": "unclassified",
-   "blocked_on": "تصنيف",
-   "url": "https://www.ad.nl/enschede/live-fc-twente-nog-altijd-op-een-1-0-voorsprong-tegen-kairat-9e-in-virtuele-stand-rentree-thorvaldsen~ae67d274/"
-  },
-  {
-   "title": "benfica vs",
-   "signal": "cross_country",
-   "status": "new",
-   "spread": 6,
-   "geos": [
-    "CA",
-    "ID",
-    "MA",
-    "MX",
-    "SA",
-    "ZA"
-   ],
-   "langs": [
-    "ar",
-    "en",
-    "es",
-    "id"
-   ],
    "velocity": null,
+   "traffic": 500,
+   "first_seen": "2026-12-17T21:01:11Z",
+   "age_minutes": 59.6,
+   "topic": "sport",
+   "topic_ar": "الرياضة",
+   "topic_confidence": 1,
+   "priority": 0.28,
+   "priority_basis": 0.2,
+   "route": "needs_review",
+   "blocked_on": null,
+   "url": "https://www.ad.nl/voetbal/live-conference-league-tiental-ajax-leidt-na-heerlijke-goal-tegen-getafe-rood-voor-tolu-na-klap-aan-tegenstander~a49ddd089/"
+  },
+  {
+   "title": "토마스 프랑크",
+   "signal": "press_only",
+   "status": "rising",
+   "spread": 1,
+   "geos": [
+    "KR"
+   ],
+   "langs": [
+    "ko"
+   ],
+   "velocity": 1.0,
+   "traffic": 2000,
+   "first_seen": "2026-12-17T18:24:24Z",
+   "age_minutes": 216.4,
+   "topic": null,
+   "topic_ar": null,
+   "topic_confidence": 0,
+   "priority": 0.264,
+   "priority_basis": 0.2,
+   "route": "unclassified",
+   "blocked_on": "تصنيف",
+   "url": "https://www.goal.com/kr/%EB%89%B4%EC%8A%A4/%E1%84%90%E1%85%A9%E1%84%90%E1%85%B3%E1%84%82%E1%85%A5%E1%86%B7%E1%84%89%E1%85%A5-%E1%84%86%E1%85%A9%E1%86%BA%E1%84%92%E1%85%A1%E1%86%AB-%E1%84%8B%E1%85%AE%E1%84%89%E1%85%B3%E1%86%BC%E1%84%81%E1%85%A1%E1%84%8C%E1%85%B5-%E1%84%83%E1%85%A1%E1%86%AB-%E1%84%83%E1%85%AE-%E1%84%80%E1%85%A5%E1%86%AF%E1%84%8B%E1%85%B3%E1%86%B7--%E1%84%91%E1%85%A2%E1%86%AF%E1%84%85%E1%85%B5%E1%84%89%E1%85%B3-%E1%84%8B%E1%85%B5%E1%84%81%E1%85%B3%E1%86%AF%E1%84%80%E1%85%A9-%E1%84%8C%E1%85%AE%E1%86%AB%E1%84%80%E1%85%A7%E1%86%AF%E1%84%89%E1%85%B3%E1%86%BC-%E1%84%8B%E1%85%A9%E1%84%85%E1%85%B3%E1%86%AB-%E1%84%91%E1%85%B3%E1%84%85%E1%85%A1%E1%86%BC%E1%84%8F%E1%85%B3%E1%84%8B%E1%85%B4-%E1%84%80%E1%85%A7%E1%86%AF%E1%84%8B%E1%85%A7%E1%86%AB%E1%84%92%E1%85%A1%E1%86%AB-%E1%84%80%E1%85%A1%E1%86%A8%E1%84%8B%E1%85%A9-%E1%84%89%E1%85%B3%E1%86%BC%E1%84%85%E1%85%B5-%E1%84%8B%E1%85%B1%E1%84%92%E1%85%A2-%E1%84%8C%E1%85%A5%E1%86%AB%E1%84%85%E1%85%A7%E1%86%A8-%E1%84%83%E1%85%A1%E1%84%92%E1%85%A1%E1%86%AF-%E1%84%80%E1%85%A5%E1%86%BA/bltef6d454191f25add"
+  },
+  {
+   "title": "ayuso",
+   "signal": "press_only",
+   "status": "rising",
+   "spread": 1,
+   "geos": [
+    "ES"
+   ],
+   "langs": [
+    "es"
+   ],
+   "velocity": 4.0,
    "traffic": 1000,
-   "first_seen": "2026-12-17T21:49:50Z",
-   "age_minutes": 0.2,
+   "first_seen": "2026-12-17T21:29:57Z",
+   "age_minutes": 30.9,
    "topic": null,
    "topic_ar": null,
    "topic_confidence": 0,
-   "priority": 0.32,
+   "priority": 0.264,
    "priority_basis": 0.2,
    "route": "unclassified",
    "blocked_on": "تصنيف",
-   "url": "https://www.abola.pt/futebol/jogo/benfica-tondela-12365584/liveblog"
-  },
-  {
-   "title": "al hilal sfc vs abha club standings",
-   "signal": "cross_country",
-   "status": "rising",
-   "spread": 3,
-   "geos": [
-    "JO",
-    "KW",
-    "PK"
-   ],
-   "langs": [
-    "ar",
-    "en"
-   ],
-   "velocity": 0.67,
-   "traffic": 500,
-   "first_seen": "2026-12-17T19:19:20Z",
-   "age_minutes": 150.7,
-   "topic": "sport",
-   "topic_ar": "الرياضة",
-   "topic_confidence": 1,
-   "priority": 0.312,
-   "priority_basis": 0.2,
-   "route": "needs_review",
-   "blocked_on": null,
-   "url": "https://www.bbc.com/sport/football/live/cm868nnlgvnzt"
-  },
-  {
-   "title": "في تحدٍّ نادر لترامب.. مجلس النواب الأمريكي يصوّت لتجاوز الفيتو بشأن ملفات إبستين - CNN Arabic",
-   "signal": "cross_country",
-   "status": "rising",
-   "spread": 3,
-   "geos": [
-    "EG",
-    "MA",
-    "SA"
-   ],
-   "langs": [
-    "ar"
-   ],
-   "velocity": 0.67,
-   "traffic": 0,
-   "first_seen": "2026-12-17T20:40:23Z",
-   "age_minutes": 69.6,
-   "topic": null,
-   "topic_ar": null,
-   "topic_confidence": 0,
-   "priority": 0.312,
-   "priority_basis": 0.2,
-   "route": "unclassified",
-   "blocked_on": "تصنيف",
-   "url": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxPSGJGbE4weVFNV0l6d1ZobnhkOHktVzJHT2dQaFNQNm1jTnFJcEI5VllxQWFNVDdxeVRpb3lGZ0Z5cmI5dGxHbGhIQy1tWHZyR1JQbGFMcTVZQTE0UlZHREt5a01QY2xIaXBBbVNpYmNLR3BaNTRaZ2pCdFNBSEZVeTFocG5qcEhiZUxsV21aRnN0ZDNTVkdXTjJ6LUVJdW1VY0hUVG9sYzlIQQ?oc=5"
-  },
-  {
-   "title": "عشماوي الحقيقي يهدد بكشف خفايا مسلسل محمد رمضان - العربية",
-   "signal": "cross_country",
-   "status": "rising",
-   "spread": 3,
-   "geos": [
-    "EG",
-    "MA",
-    "SA"
-   ],
-   "langs": [
-    "ar"
-   ],
-   "velocity": 0.67,
-   "traffic": 0,
-   "first_seen": "2026-12-17T14:32:16Z",
-   "age_minutes": 437.7,
-   "topic": "entertainment",
-   "topic_ar": "الترفيه والمشاهير",
-   "topic_confidence": 1,
-   "priority": 0.312,
-   "priority_basis": 0.2,
-   "route": "needs_review",
-   "blocked_on": null,
-   "url": "https://news.google.com/rss/articles/CBMivwNBVV95cUxOUndvNUwwR3F4YjRkVndZWFp4aWhMUGZ4NWlFVk1wSkg0ZmZVOFMyTEVKMjJoVFRjYld5Y0ZhMkp2dm5iNEI2YlNoMUpGOF83RE1sU0Z2QVlhMDRSWHNDc1pUdnBmaFRuT0dlcXlLNXg3Q2lqQ2lTcXZXOHV6NXIySHlfYVYzQzA2YjF1R0JGTUdJSnlWaEgtWFRCd213bE1IR19fdWtuSnVZT0xieVpGQmpJYWdOV3lKN2RsVkJsNkVXSXhZN3NrV0dDLWlOWmJ0SmFBUVZHbG9DSmx1cDVRdXVlbjVSN1RRcDFqRXVrNFh5cDRSZU5ZZkUwU1lnNVFxc19xd2U4eGRzeGxELUpEcEFYaFFYSDJjZHRtMHJERXUzV2IzZ1U3Zm9pMEtTendmcEgwNUQ1ZXNReGIzWk13WE9HWkRmQjFyZEN5TzhBYk1lTmRHZUJwUXhzNkNkaUUyc2U5RFhRR2U2eXpQMy0wNnl5b19PT0k0cEtoV3dpbGFkRnNRakUtTEhUNmFEOWJQaWlLbXpFS2pqMWdyNE5rdHZIXzEwa2MyUU1hd1pBY1ZZYzJ1dTZDSkJsTUZNdUHSAcQDQVVfeXFMUGxrWGVPUV9GTTRfajRjcTUtdXp2bWM4VDduR01DWFJKakQyYnVYMDE4bndFWl9aaFlRcDh4emxFZFhtRzBoeHVNdmpGem1ObGFWa2IxYXYxSVJIbXRuQ1pIWERVaWthZklTQy1FbjdkZlpSem1ocjBRcTBMN09DQmthVWdtU2x3ejlOcDJKMlVEY1N2c1FJcFV5RjZ1bmZRNTJQMmlhTFFnNWM3Y2I4UzNKb3J5bkFOLWJiT2VCYi1vZV8wTThoRUg4aWlQcUgxbHFtTno1V0FIbmlORVZkTV91cnJ3bjAyTUJFcGZicW0zOXhxejNveDUzcG5RaHdBazlXLVd6dDRvS0dnM05HTmd5VnZ4V18yUTJmVVBNcW4xTXJKaGVISUxDTjhaSjZiQm9pV0tNOVB6eHdzLVdqeWZwRi1XdHB5OUhZZlIzODNFdVJhUVlqbl9ZbEpRTU9qcFhWTDdBb2k5WXI3VTM0ZTdRNlRtaWNzTE9GTFJPSnpzOUNwYlJaRXVqb0NLb2kwZ0xzT201dGpPNkc5bUxlZkR2YmZmdXpNN2NDYnJCbDVkQW1jQndsS0FzcTR1Smk0bm5XT1I?oc=5"
-  },
-  {
-   "title": "real madrid match",
-   "signal": "two_countries",
-   "status": "rising",
-   "spread": 2,
-   "geos": [
-    "IN",
-    "NG"
-   ],
-   "langs": [
-    "en"
-   ],
-   "velocity": 13.0,
-   "traffic": 500,
-   "first_seen": "2026-12-17T20:40:23Z",
-   "age_minutes": 69.6,
-   "topic": "sport",
-   "topic_ar": "الرياضة",
-   "topic_confidence": 1,
-   "priority": 0.288,
-   "priority_basis": 0.2,
-   "route": "needs_review",
-   "blocked_on": null,
-   "url": "https://www.footmercato.net/a2655601343422168526-real-madrid-mbappe-bellingham-et-courtois-absents-en-copa-del-rey"
-  },
-  {
-   "title": "مقتل 4 من قوات حفظ السلام بقذيفة إسرائيلية جنوب سوريا، والشيباني يقول: أكثر من 5 آلاف انتهاك خلال عامين - BBC",
-   "signal": "two_countries",
-   "status": "rising",
-   "spread": 2,
-   "geos": [
-    "EG",
-    "MA"
-   ],
-   "langs": [
-    "ar"
-   ],
-   "velocity": 1.0,
-   "traffic": 0,
-   "first_seen": "2026-12-17T14:32:16Z",
-   "age_minutes": 437.7,
-   "topic": null,
-   "topic_ar": null,
-   "topic_confidence": 0,
-   "priority": 0.288,
-   "priority_basis": 0.2,
-   "route": "unclassified",
-   "blocked_on": "تصنيف",
-   "url": "https://news.google.com/rss/articles/CBMiXkFVX3lxTE00cWZQTFZaT2NFZm1pMW9jeF80NU13Z1ZQcm1zcVBWVkFDNHQzWkk4N3FDamZBcjZyYTlmQXF6WnNKRGZZMEZhQlhRRFpKOFFYLThqYmNzWUFsVWVSTVHSAWNBVV95cUxORThObVNTclkxald4b21GUng2Qm0xS0w1ZGNpdW9jRXZFbGNOREZjX0JGUlpTc1hWOUJEa2JYRWpBYW1oYUlNb2dpS192YnpETGprS3dMUkZXVnFWN293THlxYzQ?oc=5"
-  },
-  {
-   "title": "وصفه بـ\"الجنرال\".. ترامب يمازح السيسي بعد كلمته في قمة مجموعة الـ20 - CNN Arabic",
-   "signal": "two_countries",
-   "status": "rising",
-   "spread": 2,
-   "geos": [
-    "EG",
-    "MA"
-   ],
-   "langs": [
-    "ar"
-   ],
-   "velocity": 1.0,
-   "traffic": 0,
-   "first_seen": "2026-12-17T14:32:16Z",
-   "age_minutes": 437.7,
-   "topic": null,
-   "topic_ar": null,
-   "topic_confidence": 0,
-   "priority": 0.288,
-   "priority_basis": 0.2,
-   "route": "unclassified",
-   "blocked_on": "تصنيف",
-   "url": "https://news.google.com/rss/articles/CBMipAFBVV95cUxOOWFKbDZyTWRteWxvQ3FmbjRIU0RJVEp4eDlXc29TZldnV0twVWNPWHVxYkFTQ3pKWGlBUUhnWVN0bWJBOXY0WmVuUl83M2tPQmpiZng1emFZZkI0cGk2N21KZnZkTVQyNUZXYXNmZzQ3eTdnNWktTkh4UDJxel91MW5yM3pCUzJHajN5djYwaXFXU1pMb0R3ajBzTHVibWxSLUtXbg?oc=5"
-  },
-  {
-   "title": "الأرصاد تكشف تفاصيل حالة الطقس: أمطار غزيرة على هذه المناطق - اليوم السابع",
-   "signal": "two_countries",
-   "status": "rising",
-   "spread": 2,
-   "geos": [
-    "EG",
-    "MA"
-   ],
-   "langs": [
-    "ar"
-   ],
-   "velocity": 1.0,
-   "traffic": 0,
-   "first_seen": "2026-12-17T20:40:23Z",
-   "age_minutes": 69.6,
-   "topic": null,
-   "topic_ar": null,
-   "topic_confidence": 0,
-   "priority": 0.288,
-   "priority_basis": 0.2,
-   "route": "unclassified",
-   "blocked_on": "تصنيف",
-   "url": "https://news.google.com/rss/articles/CBMi7wNBVV95cUxQWnNsRW5yeVY3cElXV1lWMUZtYmw1M0hMc0N6aDZ0Yl9CWFhzekVQbUowM0hCU25tZWxUSEdLcG00U3J5TlhzOGluTDVYaW9aSTVJU05KT3dZMUYwVGQtalY4cnZlbFJPbHRNcm9wSmNObWJUcXJ1NWNCZzRDUVVtQTk4RVg1dVVnUHNMYnNHTjlWb19ZcF9sNHpCVzlaSWlxSEttOHdnUkMxak1BQllSakxNUUp3T3pxclBvdUh4cHJtR01PeWw1bHZzU0lQZFUwOHVWclRVMkc1eUJ2WEFlQ0xScXBfdnc1bE1hX2tJSHB2ZEEzLWFRZ0xHZHhjalFWSUJQLVc2NDNfYW50Z1dsNkRNd3NSOUNCU3daMWZrdWJpVHJNWVFxQVR6RHBFUjJuWXhiWTFRUEEybHRBR1VGOVFyTnVnbjlJT1Y0QnpMb2hqczdQTDB5dEJtcVVNbWEtYVVnZWpkS3ZJTU9PdVlKZGJNeGMtYmJnR19mSjV6SWFwaVNjYjJSWFdqcExDTGxjV0R2dC1VYWZEaDk3WmRyMkFsdUxhZTVaRzN2SmxMdWxfMURteXJyNThxZE9HM0N2VURFVmstMlZtYnBYOXExWW9obWJVWndHSUp1cnVrd29XWFF2ZXpDWm10UHdJLW_SAeoDQVVfeXFMTjdOYTBXU0RxNnktX2c5YWYzbnRDb2ZnZmhicWxCa3FKVTYxc1NjQlU1QlN0MmlwMGFVbEcyNEVCM1FRTm15a3VPN1NOekNQLTY0U3lfX3NHaVdOS2gyY014dEplLU5vZGdyQnJEcnhiUllxcVloMjl2UURqNHg2YXgwdVZTZEFFZ2YzUF9LVkZPTVdTbzF0bFhCUWxyTnVGbTAzMkpEaEgzM0N5OGtGMGgwUWROaldDUWN1VExWclNQZ1c4TldQQ1FJbThIQnBPR0V2cFNsZXBubF94Uk1JNHRvbVNWbV9mTHhmc2VIczFUaUNWWDktZkRJX0YwRUZrTVJBMHVPdXRtVFlYVXV6WEJYdlg4MXZ6T00zOHA4dGlGc0tNbS1uM1VVN2Z2NGFDbHZSU0I5V0xpNXhQMThpR1M4QUd4dzFSNlVObXpOanJIUjRvZjJvcXM5ZTBnVWVZQmMxQU5QdV9tX3BhQkQyTHF0NzJHRUdvWXR5WDJidDZEVEV4WW9HX1hIc2docjRTbDBkSXc0TVFXSkt5RS10OUN5VExjdHIyM2pNbFVpbVRzVURUWWJKNzhlclFzajJkLVFMTVlGRVE5VXdsYlBhMFNvdjVwYkpyZGZsTXBsQ2pmX2RBMTBaTlZsQQ?oc=5"
+   "url": "https://www.semana.es/corazon/isabel-diaz-ayuso-mi-padre-fallecio-68-anos-vi-como-empezo-demencia-alzheimer-entre-tiempo-que-lleva-fallecido-que-estuvo-enfermo-son-muchos-anos-sin-esa-figura_2823925"
   }
  ]
 }
