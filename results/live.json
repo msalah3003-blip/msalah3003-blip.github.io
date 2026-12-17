@@ -1,6 +1,6 @@
 {
  "spec_version": null,
- "generated_at": "2026-12-17T09:40:09+0000",
+ "generated_at": "2026-12-17T09:47:12+0000",
  "mode": "reindex",
  "sites": [
   {
@@ -139,29 +139,63 @@
    "slug": "architecture-engineer-blogspot-com",
    "url": "https://architecture-engineer.blogspot.com",
    "platform": "blogger",
-   "blocked": true,
-   "blocked_reason": "الفاحص نفسه محجوب من الموقع (HTTP 429) — مفيش قياس، ومينفعش نعتبره فشل في الموقع",
-   "checked_at": "2026-12-16T15:23:38+0000",
-   "checker_version": null,
-   "pages_discovered": 0,
-   "pages_checked": 0,
-   "crawl": {},
-   "google_pct": null,
-   "band": "غير مقيس",
-   "overqualified_pct": null,
+   "blocked": false,
+   "blocked_reason": "",
+   "checked_at": "2026-12-17T09:47:12+0000",
+   "checker_version": "1.10.11",
+   "pages_discovered": 54,
+   "pages_checked": 53,
+   "crawl": {
+    "found": 26,
+    "cut": true,
+    "seconds": 94.4,
+    "budget_s": 90,
+    "depth": 3
+   },
+   "google_pct": 73.5,
+   "band": "محتاج إصلاحات",
+   "overqualified_pct": 26.0,
    "articles": {
-    "pages": 0,
-    "eligible": 0,
-    "pct": null
+    "pages": 50,
+    "eligible": 13,
+    "pct": 26.0
    },
    "index_pages": {
     "pages": 0,
     "eligible": 0,
     "pct": null
    },
-   "by_type": null,
+   "by_type": {
+    "article": {
+     "pages": 50,
+     "pass": 13,
+     "fail": 37,
+     "not_measured": 0,
+     "unclassified": 0,
+     "type_conflicts": 0,
+     "note": "pass + fail + not_measured = الصفحات المقيسة؛ not_measured مش pass: الرقم ناقص لحد المراجعة."
+    },
+    "blocked": {
+     "pages": 2,
+     "pass": 0,
+     "fail": 2,
+     "not_measured": 0,
+     "unclassified": 0,
+     "type_conflicts": 0,
+     "note": "pass + fail + not_measured = الصفحات المقيسة؛ not_measured مش pass: الرقم ناقص لحد المراجعة."
+    },
+    "redirect": {
+     "pages": 1,
+     "pass": 0,
+     "fail": 0,
+     "not_measured": 0,
+     "unclassified": 0,
+     "type_conflicts": 0,
+     "note": "مستبعد بالنوع"
+    }
+   },
    "service_pages": 0,
-   "not_yet_article": null,
+   "not_yet_article": 37,
    "file": "results/architecture-engineer-blogspot-com.json"
   },
   {
