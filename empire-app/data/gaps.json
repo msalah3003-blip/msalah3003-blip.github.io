@@ -1,6 +1,6 @@
 {
  "schema": "empire.gaps/1",
- "generated_at": "2026-12-17T23:56:25+02:00",
+ "generated_at": "2026-12-17T23:58:04+02:00",
  "headline": {
   "counter_wired": 716,
   "counter_checked": 1261,
@@ -2377,11 +2377,11 @@
   "articles_published_today": null
  },
  "schedule": {
-  "evaluated_at": "2026-12-17T21:56:29Z",
+  "evaluated_at": "2026-12-17T21:58:12Z",
   "cadence_minutes": 180,
   "grace_minutes": 45,
-  "last_success_at": "2026-12-17T21:00:48Z",
-  "covered_through": "2026-12-17T21:07:00Z",
+  "last_success_at": "2026-12-17T21:56:25Z",
+  "covered_through": "2026-12-18T00:07:00Z",
   "expected_next_at": "2026-12-18T00:07:00Z",
   "minutes_late_at_write": 0,
   "missed_slots_at_write": 0,
@@ -2394,7 +2394,7 @@
   "reader_rule_ar": "الملف ده صورة وقت الكتابة. القارئ يقارن الوقت الحالي بـexpected_next_at + grace_minutes. لو عدّى، التشغيل متأخر دلوقتي حتى لو status_at_write مكتوب ok.",
   "last_trigger": "push",
   "read_now": {
-   "read_at": "2026-12-17T21:56:29Z",
+   "read_at": "2026-12-17T21:58:12Z",
    "deadline": "2026-12-18T00:52:00Z",
    "minutes_late": 0,
    "missed_slots": 0,
@@ -2402,14 +2402,15 @@
   }
  },
  "main": {
-  "last_commit_at": "2026-12-17T21:55:40Z",
-  "age_minutes": 0,
-  "stale": false,
+  "last_commit_at": null,
+  "age_minutes": null,
+  "stale": null,
   "threshold_minutes": 90,
-  "how_ar": "وقت آخر كوميت على main. لو عدّى 90 دقيقة، كل حاجة ساعية في المشروع واقفة لنفس السبب — مش عشرين سبب."
+  "how_ar": "وقت آخر كوميت على main. لو عدّى 90 دقيقة، كل حاجة ساعية في المشروع واقفة لنفس السبب — مش عشرين سبب.",
+  "error": "github api 403"
  },
  "production": {
-  "measured_at": "2026-12-17T21:56:29Z",
+  "measured_at": "2026-12-17T21:58:12Z",
   "articles_24h": 5,
   "articles_7d": 206,
   "videos_24h": 18,
@@ -2486,7 +2487,7 @@
     "d24": 1,
     "d7": 30,
     "days7": 3,
-    "feed_updated": "2026-12-17T21:13:09Z",
+    "feed_updated": "2026-12-17T21:58:11Z",
     "last": "2026-12-17T19:58:45Z"
    },
    {
@@ -2687,7 +2688,7 @@
    {
     "blog": "architecture-engineer",
     "last_post": "2026-12-16T02:47:51Z",
-    "quiet_hours": 43.1,
+    "quiet_hours": 43.2,
     "feed_updated": "2026-12-17T21:13:20Z",
     "stamp_ahead_hours": 42.4,
     "stamp_usable": true,
@@ -2697,7 +2698,7 @@
    {
     "blog": "simple-science-explained",
     "last_post": "2026-12-16T02:53:37Z",
-    "quiet_hours": 43.0,
+    "quiet_hours": 43.1,
     "feed_updated": "2026-12-17T21:13:42Z",
     "stamp_ahead_hours": 42.3,
     "stamp_usable": true,
@@ -2717,7 +2718,7 @@
    {
     "blog": "9amazon",
     "last_post": "2026-12-12T13:18:22Z",
-    "quiet_hours": 128.6,
+    "quiet_hours": 128.7,
     "feed_updated": "2026-12-17T11:00:41Z",
     "stamp_ahead_hours": 117.7,
     "stamp_usable": true,
@@ -2727,7 +2728,7 @@
    {
     "blog": "sharh-bebasata",
     "last_post": "2026-12-16T00:00:26Z",
-    "quiet_hours": 45.9,
+    "quiet_hours": 46.0,
     "feed_updated": "2026-12-17T21:13:32Z",
     "stamp_ahead_hours": 45.2,
     "stamp_usable": true,
@@ -2767,7 +2768,7 @@
    {
     "blog": "lemondeexplique",
     "last_post": "2026-12-11T09:24:32Z",
-    "quiet_hours": 156.5,
+    "quiet_hours": 156.6,
     "feed_updated": "2026-12-17T21:14:27Z",
     "stamp_ahead_hours": 155.8,
     "stamp_usable": true,
@@ -2817,7 +2818,7 @@
    {
     "blog": "sekainosetsumei",
     "last_post": "2026-12-12T00:35:48Z",
-    "quiet_hours": 141.3,
+    "quiet_hours": 141.4,
     "feed_updated": "2026-12-17T11:04:37Z",
     "stamp_ahead_hours": 130.5,
     "stamp_usable": true,
@@ -2973,7 +2974,7 @@
     "id": "https://msalah3003-blip.github.io/simple-science/sitemap.xml",
     "quiet_days": 3.9,
     "last": "2026-12-14",
-    "cost": 20.7,
+    "cost": 20.8,
     "why_ar": "آخر صفحة 2026-12-14، الموقع ساكت 3.9 يوم، عليه 86 صفحة",
     "rank": 4
    },
@@ -4150,8 +4151,8 @@
  },
  "act_gate": {
   "needed": 3,
-  "consecutive_identical": 1,
-  "span_hours": null,
+  "consecutive_identical": 2,
+  "span_hours": 0.0,
   "min_span_hours": 24,
   "act_allowed": null,
   "gate_state_ar": "مقفولة لحد ما الليستة تفضل متطابقة على يوم كامل، مش على شوية ساعات",
