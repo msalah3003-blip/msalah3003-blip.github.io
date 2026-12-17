@@ -1,8 +1,8 @@
 {
  "url": "https://cairoontheline.blogspot.com",
- "checked_at": "2026-12-17T09:31:48+0000",
- "measured_at": "2026-12-17T09:31:48+0000",
- "checker_version": "1.10.11",
+ "checked_at": "2026-12-17T12:16:50+0000",
+ "measured_at": "2026-12-17T12:16:50+0000",
+ "checker_version": "1.10.13",
  "confirmed_unchanged_at": null,
  "unchanged_runs": null,
  "pages_checked": 15,
@@ -10,7 +10,7 @@
  "crawl": {
   "found": 16,
   "cut": false,
-  "seconds": 50.6,
+  "seconds": 24.1,
   "budget_s": 90,
   "depth": 3
  },
@@ -93,7 +93,7 @@
    "id": "2.2",
    "title": "Robots.txt لا يمنع الصفحات المهمة",
    "status": "pass",
-   "evidence": "Disallow=لا شيء"
+   "evidence": "Disallow=['Disallow: /search']"
   },
   {
    "id": "2.4",
@@ -105,13 +105,13 @@
    "id": "2.5",
    "title": "Googlebot يصل إلى المحتوى الأساسي",
    "status": "pass",
-   "evidence": "Googlebot status=200 bytes=110175 من 110175"
+   "evidence": "Googlebot status=200 bytes=110309 من 110309"
   },
   {
    "id": "2.6",
    "title": "المحتوى الأساسي يظهر لمحرك البحث",
    "status": "pass",
-   "evidence": "كلمات HTML الخام=11161 (لو الصفحة SPA يبقى محتاج تنفيذ JS)"
+   "evidence": "كلمات HTML الخام=11158 (لو الصفحة SPA يبقى محتاج تنفيذ JS)"
   }
  ],
  "top_failing": [
