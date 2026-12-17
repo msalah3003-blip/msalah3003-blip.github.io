@@ -13,8 +13,21 @@ on:
   # never reached this one: measured 2026-12-13, commits at 23:45:56Z and 23:46:46Z produced no Pages run
   # at all while a token-pushed commit at 23:30:17Z did, and the site kept serving 17:27:37Z files that
   # the repo had already replaced. workflow_run is not suppressed by that rule.
+  #
+  # 2026-12-17: every workflow in this repository pushes with GITHUB_TOKEN (checked: 28 of 28), so a
+  # bot commit never deploys by itself and only `trends` was listed here. Measured today: the counts
+  # run committed new figures to index.html, en/index.html and the portfolio pages at 13:54:40Z, no
+  # Pages run followed, and the live pages kept the old numbers while main carried the new ones. The
+  # site lagging main is this list being short, not the staging check. Every workflow whose commit can
+  # change a published file is listed; the ones that only write empire-app/data (site registry, gap
+  # scan) are not, because that path never reaches the artifact.
   workflow_run:
-    workflows: ["trends"]
+    workflows:
+      - "trends"
+      - "publishing"
+      - "refresh published counts"
+      - "search-engines"
+      - "standards-check"
     types: [completed]
 
 permissions:
