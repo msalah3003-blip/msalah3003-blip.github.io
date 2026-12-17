@@ -81,14 +81,51 @@ jobs:
             exit 0
           fi
           git commit -q -m "radar: snapshot $(python3 -c 'import json;print(json.load(open("data/radar/latest.json"))["taken_at"])')"
+          # 2026-12-17: this loop rebased a generated snapshot onto a newer main, which conflicts every
+          # time - latest.json line by line and ledger.jsonl at the same closing brace. Run 50080507607
+          # spent its attempts on "could not apply ... radar: snapshot" and the snapshot never landed.
+          # A generated file cannot be merged, so it is never merged here: the commit is dropped, the new
+          # head is taken, and the snapshot is written on top of it. The ledger is the one exception,
+          # because it is append-only: its lines are unioned instead of replaced.
           for attempt in 1 2 3; do
             if git push 2>&1; then
               echo "pushed on attempt $attempt"
               exit 0
             fi
-            echo "push rejected on attempt $attempt; fetching and rebasing"
+            echo "push rejected on attempt $attempt; rebuilding the snapshot on the new head"
+            rm -rf /tmp/radar-ours; mkdir -p /tmp/radar-ours; cp data/radar/* /tmp/radar-ours/
             git fetch -q origin main
-            git rebase -q origin/main || { git rebase --abort; echo "::error::rebase failed"; exit 1; }
+            git reset -q --hard origin/main
+            rc=0
+            python3 - <<'PY' || rc=$?
+            import json, pathlib, shutil
+            ours = pathlib.Path('/tmp/radar-ours'); dst = pathlib.Path('data/radar')
+            ours_latest = json.load(open(ours / 'latest.json', encoding='utf-8'))
+            try:
+                main_latest = json.load(open(dst / 'latest.json', encoding='utf-8'))
+            except Exception:
+                main_latest = {}
+            if str(main_latest.get('taken_at') or '') >= str(ours_latest.get('taken_at') or ''):
+                print('a snapshot at or after ours is already on main (%s); nothing to push'
+                      % main_latest.get('taken_at'))
+                raise SystemExit(78)
+            for f in ('latest.json', 'stories.json', 'handoff.json', 'production-queue.json', 'state.json'):
+                if (ours / f).exists():
+                    shutil.copyfile(ours / f, dst / f)
+            lp = dst / 'ledger.jsonl'
+            main_lines = lp.read_text(encoding='utf-8').splitlines() if lp.exists() else []
+            seen = set(main_lines)
+            add = [l for l in (ours / 'ledger.jsonl').read_text(encoding='utf-8').splitlines()
+                   if l.strip() and l not in seen]
+            lp.write_text("\n".join([l for l in main_lines if l.strip()] + add) + "\n", encoding='utf-8')
+            print('rebuilt on the new head: snapshot %s, ledger +%d lines'
+                  % (ours_latest.get('taken_at'), len(add)))
+            PY
+            if [ "$rc" = "78" ]; then exit 0; fi
+            if [ "$rc" != "0" ]; then echo "::error::could not rebuild the snapshot on the new head"; exit "$rc"; fi
+            git add data/radar
+            if git diff --cached --quiet; then echo "the snapshot on main is already current"; exit 0; fi
+            git commit -q -m "radar: snapshot $(python3 -c 'import json;print(json.load(open("data/radar/latest.json"))["taken_at"])')"
           done
           echo "::error::could not push the snapshot after three attempts"
           exit 1
