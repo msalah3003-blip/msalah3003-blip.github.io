@@ -55,8 +55,44 @@ def parse_card(inner):
             "extra": [{"href": h} for h, t in extra], "extra_text": [t for h, t in extra]}
 
 
-def render_card(c):
+
+FEED = os.path.join(ROOT, "empire-app", "data", "channel-stats.json")
+
+
+def feed_channel_names():
+    """id -> the channel's current title, from the file the YouTube refresh rewrites.
+
+    18 Dec: the Arabic titles in hub_cards.json were typed once and went stale (a channel renamed
+    and every card kept the old name). The card title is read here now, so a rename lands by itself.
+    """
+    try:
+        data = json.load(open(FEED, encoding="utf-8"))
+    except (OSError, ValueError):
+        return {}
+    return {c["id"]: c["name"] for c in data.get("channels", []) if c.get("id") and c.get("name")}
+
+
+def card_channel_id(c):
+    for href in [c.get("url", "")] + [e.get("href", "") for e in c.get("extra", [])]:
+        m = re.search(r"youtube\.com/channel/(UC[\w-]+)", href or "")
+        if m:
+            return m.group(1)
+    return None
+
+
+def card_title(c, names=None):
+    names = feed_channel_names() if names is None else names
+    cid = card_channel_id(c)
+    if cid and names.get(cid):
+        return names[cid]
+    if cid and not c.get("title"):
+        return (c.get("url", "").rstrip("/").rsplit("/", 1)[-1] or "").replace("-", " ")
+    return c.get("title", "")
+
+
+def render_card(c, names=None):
     img = c["img"]
+    title = card_title(c, names)
     texts = c.get("extra_text") or ["YouTube"] * len(c.get("extra", []))
     extra = "".join('<a href="%s" target="_blank" rel="noopener">%s</a>' % (e["href"], t)
                     for e, t in zip(c.get("extra", []), texts))
@@ -64,7 +100,7 @@ def render_card(c):
             '  <div class="head">%s<div><h3><a href="%s">%s</a></h3><div class="k">%s</div></div></div>\n'
             '  <p%s>%s</p>\n'
             '  <div class="links"><a class="p" href="%s">%s</a>%s</div>\n'
-            '</article>') % (img, c["url"], c["title"], c["kicker"], c["p_attrs"], c["blurb"], c["url"], c["label"], extra)
+            '</article>') % (img, c["url"], title, c["kicker"], c["p_attrs"], c["blurb"], c["url"], c["label"], extra)
 
 
 def extract():
