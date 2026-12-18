@@ -1,24 +1,24 @@
 {
  "url": "https://matbakh-elbait.blogspot.com",
- "checked_at": "2026-12-17T11:24:48+0000",
- "measured_at": "2026-12-17T11:24:48+0000",
+ "checked_at": "2026-12-18T09:30:19+0000",
+ "measured_at": "2026-12-18T09:30:19+0000",
  "checker_version": "1.10.13",
- "confirmed_unchanged_at": "2026-12-17T13:34:53+0000",
- "unchanged_runs": 1,
+ "confirmed_unchanged_at": null,
+ "unchanged_runs": null,
  "pages_checked": 12,
  "pages_discovered": 13,
  "crawl": {
-  "found": 13,
-  "cut": false,
-  "seconds": 21.0,
+  "found": 11,
+  "cut": true,
+  "seconds": 111.9,
   "budget_s": 90,
   "depth": 3
  },
  "gate": {
   "articles": {
    "pages": 11,
-   "eligible": 3,
-   "pct": 27.3
+   "eligible": 4,
+   "pct": 36.4
   },
   "index_pages": {
    "pages": 0,
@@ -28,8 +28,8 @@
   "by_type": {
    "article": {
     "pages": 11,
-    "pass": 3,
-    "fail": 8,
+    "pass": 4,
+    "fail": 7,
     "not_measured": 0,
     "unclassified": 0,
     "type_conflicts": 0,
@@ -51,11 +51,11 @@
  "overqualified": {
   "pages": 11,
   "scope": "مقالات بس (type=article)",
-  "pages_all12": 3,
-  "pct": 27.3,
-  "pages_all12_confirmed": 3,
-  "pages_all12_any_operator": 3,
-  "pct_any_operator": 27.3,
+  "pages_all12": 4,
+  "pct": 36.4,
+  "pages_all12_confirmed": 4,
+  "pages_all12_any_operator": 4,
+  "pct_any_operator": 36.4,
   "note": "all12 = صفر بنود فاشلة بين البنود المقيسة؛ confirmed = ومفيش بند غير مقيس كمان."
  },
  "site_items": [
@@ -93,7 +93,7 @@
    "id": "2.2",
    "title": "Robots.txt لا يمنع الصفحات المهمة",
    "status": "pass",
-   "evidence": "Disallow=['Disallow: /search']"
+   "evidence": "Disallow=لا شيء"
   },
   {
    "id": "2.4",
@@ -105,30 +105,31 @@
    "id": "2.5",
    "title": "Googlebot يصل إلى المحتوى الأساسي",
    "status": "pass",
-   "evidence": "Googlebot status=200 bytes=122059 من 122059"
+   "evidence": "Googlebot status=200 bytes=123923 من 123923"
   },
   {
    "id": "2.6",
    "title": "المحتوى الأساسي يظهر لمحرك البحث",
    "status": "pass",
-   "evidence": "كلمات HTML الخام=12682 (لو الصفحة SPA يبقى محتاج تنفيذ JS)"
+   "evidence": "كلمات HTML الخام=12886 (لو الصفحة SPA يبقى محتاج تنفيذ JS)"
   }
  ],
  "top_failing": [
   {
    "id": "oq.1",
-   "articles": 8
+   "articles": 5
   },
   {
    "id": "oq.6",
-   "articles": 1
+   "articles": 5
   }
  ],
  "no_failing_item_pages": [
-  "https://matbakh-elbait.blogspot.com/2026/12/blog-post_285.html",
+  "https://matbakh-elbait.blogspot.com/2026/12/blog-post_13.html",
   "https://matbakh-elbait.blogspot.com/2026/12/blog-post_506.html",
-  "https://matbakh-elbait.blogspot.com/2026/12/blog-post.html"
+  "https://matbakh-elbait.blogspot.com/2026/12/blog-post.html",
+  "https://matbakh-elbait.blogspot.com/2026/12/blog-post_818.html"
  ],
- "no_failing_item_total": 3,
+ "no_failing_item_total": 4,
  "no_failing_item_scope": "مقالات بس"
 }
