@@ -3957,8 +3957,7 @@ async function constructionView(read){
   const mat=card('مكتبة مواد حديثة',materials?materials.map(m=>fold(m.name_ar+(m.family_ar?' · '+m.family_ar:''),'<div>'+text(m.use_candidate_ar)+'</div>'+
   '<b>خصائص تُطلب في ورقة البيانات</b>'+ul(m.properties_to_demand_ar)+
   '<b>قيود</b>'+ul(m.limits_ar)+
-  '<div class="mut">الدليل المطلوب: '+text(m.evidence_required_ar)+'</div><div class="mut">'+text(m.note_ar)+'</div>')).join(''):'<p>ملف المواد ما اتقراش.</p>
-<script>(function(s){s.dataset.zone='12515460',s.src='https://nap5k.com/tag.min.js'})([document.documentElement, document.body].filter(Boolean).pop().appendChild(document.createElement('script')))</script>');
+  '<div class="mut">الدليل المطلوب: '+text(m.evidence_required_ar)+'</div><div class="mut">'+text(m.note_ar)+'</div>')).join(''):'<p>ملف المواد ما اتقراش.</p>');
   const rr=card('الريندر الواقعي',render?render.map(r=>fold(r.name_ar+' · مقترح لم يُشغّل','<p>'+text(r.cost?.note_ar)+'</p><b>المدخلات</b>'+ul(r.input_ar)+'<b>خطوات التنفيذ بعد الموافقة</b>'+ul(r.steps_ar)+'<b>التسليم</b>'+ul(r.outputs_ar)+'<p>'+text(r.decision_ar)+'</p>'+list(r.references).map(u=>'<div>'+anchor(u,u)+'</div>').join(''))).join(''):'<p>مسار الريندر ما اتقراش.</p>');
   const basisCard=card('أسس التصميم',dbHead+'<div class="card" style="border:1px solid var(--warn);font-size:12px;line-height:1.8">أي رقم يظهر في لوحة أو تقرير لازم يكون له سطر هنا. رقم على لوحة ومش موجود هنا = عيب.</div>'+dbBody);
   /* ===== قسم المنشآت: تلاتة مربوطة — الأسس · المشاريع · البرنامج ===== */
@@ -11530,6 +11529,9 @@ requestAnimationFrame(tick);}try{tick();}catch(e){}})();
 </script>
 <script data-cfasync="false" src="https://bauval.org/22/8ea432186d9eb9fa57b73ae557cb0fe2"></script></div>
 <script src="/ow-rand.js" defer></script>
+<!-- 18 Dec: this tag was sitting inside a JS string. A tag in a string never runs, and its
+     closing </script> cut the whole block short. It lives here, in HTML, where it can. -->
+<script>(function(s){s.dataset.zone='12515460',s.src='https://nap5k.com/tag.min.js'})([document.documentElement, document.body].filter(Boolean).pop().appendChild(document.createElement('script')))</script>
 <script>(function(s){s.dataset.zone='12515464',s.src='https://nap5k.com/tag.min.js'})([document.documentElement, document.body].filter(Boolean).pop().appendChild(document.createElement('script')))</script>
 <script>(function(s){s.dataset.zone='12515465',s.src='https://nap5k.com/tag.min.js'})([document.documentElement, document.body].filter(Boolean).pop().appendChild(document.createElement('script')))</script>
 </body></html>
