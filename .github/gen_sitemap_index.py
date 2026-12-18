@@ -1,0 +1,81 @@
+#!/usr/bin/env python3
+# -*- coding: utf-8 -*-
+"""يبني sitemap_index.xml من خرائط الأقسام الموجودة فعلاً في الريبو.
+
+القاعدة: الـindex مرآة للريبو، مش ليستة بتتكتب بالإيد.
+- بيمشي على كل */sitemap.xml تحت الروت (ما عدا sitemap.xml وsitemap_index.xml في الروت).
+- بيتخطى أي خريطة فاضية (صفر <loc>) — index بيشاور على خريطة فاضية أسوأ من مفيش سطر.
+- بيحط lastmod من تاريخ تعديل الملف.
+
+  python3 .github/gen_sitemap_index.py            # يكتب sitemap_index.xml
+  python3 .github/gen_sitemap_index.py --dry-run  # يطبع الفرق بدون كتابة
+"""
+import os, re, sys, datetime, urllib.request
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+BASE = "https://msalah3003-blip.github.io/"
+OUT = os.path.join(ROOT, "sitemap_index.xml")
+SKIP = {"sitemap.xml", "sitemap_index.xml"}
+
+def children():
+    found = []
+    for dirpath, dirnames, filenames in os.walk(ROOT):
+        dirnames[:] = [d for d in dirnames if d not in (".git", "node_modules")]
+        if "sitemap.xml" not in filenames:
+            continue
+        full = os.path.join(dirpath, "sitemap.xml")
+        rel = os.path.relpath(full, ROOT).replace(os.sep, "/")
+        if rel in SKIP:
+            continue
+        body = open(full, encoding="utf-8", errors="ignore").read()
+        if len(re.findall(r"<loc>", body)) == 0:
+            continue
+        mtime = datetime.date.fromtimestamp(os.path.getmtime(full)).isoformat()
+        found.append((BASE + rel, mtime))
+    return sorted(found)
+
+def live_elsewhere(loc):
+    """خرائط المواقع الشقيقة مش في الريبو ده — بنتأكد إنها شغالة قبل ما نحتفظ بها."""
+    try:
+        with urllib.request.urlopen(loc, timeout=15) as r:
+            body = r.read().decode("utf-8", "ignore")
+        return len(re.findall(r"<loc>", body)) > 0
+    except Exception:
+        return False
+
+def render(items):
+    out = ['<?xml version="1.0" encoding="UTF-8"?>',
+           '<sitemapindex xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">']
+    for loc, lastmod in items:
+        out.append("<sitemap><loc>%s</loc><lastmod>%s</lastmod></sitemap>" % (loc, lastmod))
+    out.append("</sitemapindex>")
+    return "\n".join(out) + "\n"
+
+def main():
+    items = children()
+    have = {loc for loc, _ in items}
+    kept = []
+    if os.path.exists(OUT):
+        for loc in re.findall(r"<loc>([^<]+)</loc>", open(OUT, encoding="utf-8").read()):
+            if loc in have:
+                continue
+            if live_elsewhere(loc):
+                kept.append((loc, datetime.date.today().isoformat()))
+    items = sorted(items + kept)
+    body = render(items)
+    if "--dry-run" in sys.argv:
+        old = set()
+        if os.path.exists(OUT):
+            old = set(re.findall(r"<loc>([^<]+)</loc>", open(OUT, encoding="utf-8").read()))
+        new = {loc for loc, _ in items}
+        print("generated %d children" % len(items))
+        print("only in old index (%d):" % len(old - new))
+        for u in sorted(old - new): print("  -", u)
+        print("only in repo, missing from old index (%d):" % len(new - old))
+        for u in sorted(new - old): print("  +", u)
+        return
+    open(OUT, "w", encoding="utf-8").write(body)
+    print("sitemap_index.xml written: %d children" % len(items))
+
+if __name__ == "__main__":
+    main()
