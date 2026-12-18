@@ -32,6 +32,7 @@ import re
 import shutil
 import subprocess
 import sys
+import time
 import urllib.request
 from datetime import datetime, timezone, timedelta
 
@@ -114,10 +115,23 @@ def channel_has_videos(channel_id):
     """
     if not channel_id:
         return None
-    try:
-        xml = get(YOUTUBE_FEED % channel_id)
-    except Exception as exc:
-        print("channel %s: the second source did not answer (%s: %s)" % (channel_id, type(exc).__name__, exc))
+    # 2026-12-18: the first version asked once. Run 50243050111 failed the whole refresh because that one
+    # request did not answer, which turned a transient network hiccup into "the channel read did not
+    # land". A second source is only worth consulting if it is asked more than once; a real failure
+    # still ends in None, and None still fails the run.
+    last = None
+    for attempt in (1, 2, 3):
+        try:
+            xml = get(YOUTUBE_FEED % channel_id)
+        except Exception as exc:
+            last = exc
+            print("channel %s: the second source did not answer on attempt %d (%s: %s)"
+                  % (channel_id, attempt, type(exc).__name__, exc))
+            if attempt < 3:
+                time.sleep(3 * attempt)
+            continue
+        break
+    else:
         return None
     if "<entry" in xml:
         return True
