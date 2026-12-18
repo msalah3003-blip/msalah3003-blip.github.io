@@ -1,24 +1,24 @@
 {
  "url": "https://hekayat-alnojoom.blogspot.com",
- "checked_at": "2026-12-17T12:05:37+0000",
- "measured_at": "2026-12-17T12:05:37+0000",
+ "checked_at": "2026-12-18T10:24:19+0000",
+ "measured_at": "2026-12-18T10:24:19+0000",
  "checker_version": "1.10.13",
- "confirmed_unchanged_at": "2026-12-17T13:39:02+0000",
- "unchanged_runs": 1,
- "pages_checked": 25,
- "pages_discovered": 26,
+ "confirmed_unchanged_at": null,
+ "unchanged_runs": null,
+ "pages_checked": 30,
+ "pages_discovered": 31,
  "crawl": {
-  "found": 14,
+  "found": 17,
   "cut": false,
-  "seconds": 21.2,
+  "seconds": 83.8,
   "budget_s": 90,
   "depth": 3
  },
  "gate": {
   "articles": {
    "pages": 25,
-   "eligible": 0,
-   "pct": 0.0
+   "eligible": 2,
+   "pct": 8.0
   },
   "index_pages": {
    "pages": 0,
@@ -28,8 +28,26 @@
   "by_type": {
    "article": {
     "pages": 25,
+    "pass": 2,
+    "fail": 23,
+    "not_measured": 0,
+    "unclassified": 0,
+    "type_conflicts": 0,
+    "note": "pass + fail + not_measured = الصفحات المقيسة؛ not_measured مش pass: الرقم ناقص لحد المراجعة."
+   },
+   "category": {
+    "pages": 3,
     "pass": 0,
-    "fail": 25,
+    "fail": 3,
+    "not_measured": 0,
+    "unclassified": 0,
+    "type_conflicts": 0,
+    "note": "pass + fail + not_measured = الصفحات المقيسة؛ not_measured مش pass: الرقم ناقص لحد المراجعة."
+   },
+   "blocked": {
+    "pages": 2,
+    "pass": 0,
+    "fail": 2,
     "not_measured": 0,
     "unclassified": 0,
     "type_conflicts": 0,
@@ -37,24 +55,24 @@
    }
   },
   "service_pages": 0,
-  "blocked_pages": 0
+  "blocked_pages": 2
  },
  "overqualified": {
   "pages": 25,
   "scope": "مقالات بس (type=article)",
-  "pages_all12": 0,
-  "pct": 0.0,
-  "pages_all12_confirmed": 0,
-  "pages_all12_any_operator": 0,
-  "pct_any_operator": 0.0,
+  "pages_all12": 1,
+  "pct": 4.0,
+  "pages_all12_confirmed": 1,
+  "pages_all12_any_operator": 1,
+  "pct_any_operator": 4.0,
   "note": "all12 = صفر بنود فاشلة بين البنود المقيسة؛ confirmed = ومفيش بند غير مقيس كمان."
  },
  "site_items": [
   {
    "id": "1.1",
    "title": "الموقع يعمل دون أخطاء",
-   "status": "pass",
-   "evidence": "الرئيسية 200 · الصفحات [200, 200, 200, 200, 200, 200, 200, 200, 200, 200, 200, 200, 200, 200, 200, 200, 200, 200, 200, 200, 200, 200, 200, 200, 200]"
+   "status": "not measured",
+   "evidence": "الرئيسية 200 · الصفحات [200, 200, 200, 200, 200, 200, 200, 200, 200, 200, 200, 200, 200, 200, 200, 200, 429, 200, 200, 200, 200, 200, 200, 200, 429, 200, 200, 200, 200, 200] · 2 صفحة محجوبة 429 من جوجل: مش متقاسة مش فاشلة"
   },
   {
    "id": "1.2",
@@ -71,8 +89,8 @@
   {
    "id": "1.7",
    "title": "الصفحات المهمة تعيد 200",
-   "status": "pass",
-   "evidence": "الرئيسية 200 · الصفحات [200, 200, 200, 200, 200, 200, 200, 200, 200, 200, 200, 200, 200, 200, 200, 200, 200, 200, 200, 200, 200, 200, 200, 200, 200] · sitemap ok"
+   "status": "not measured",
+   "evidence": "الرئيسية 200 · الصفحات [200, 200, 200, 200, 200, 200, 200, 200, 200, 200, 200, 200, 200, 200, 200, 200, 429, 200, 200, 200, 200, 200, 200, 200, 429, 200, 200, 200, 200, 200] · sitemap ok"
   },
   {
    "id": "1.8",
@@ -96,30 +114,37 @@
    "id": "2.5",
    "title": "Googlebot يصل إلى المحتوى الأساسي",
    "status": "pass",
-   "evidence": "Googlebot status=200 bytes=124412 من 124412"
+   "evidence": "Googlebot status=200 bytes=127009 من 127009"
   },
   {
    "id": "2.6",
    "title": "المحتوى الأساسي يظهر لمحرك البحث",
    "status": "pass",
-   "evidence": "كلمات HTML الخام=12857 (لو الصفحة SPA يبقى محتاج تنفيذ JS)"
+   "evidence": "كلمات HTML الخام=12891 (لو الصفحة SPA يبقى محتاج تنفيذ JS)"
   }
  ],
  "top_failing": [
   {
    "id": "oq.1",
-   "articles": 25
+   "articles": 22
   },
   {
    "id": "oq.11",
-   "articles": 3
+   "articles": 4
   },
   {
    "id": "oq.2",
+   "articles": 2
+  },
+  {
+   "id": "oq.6",
    "articles": 1
   }
  ],
- "no_failing_item_pages": [],
- "no_failing_item_total": 0,
+ "no_failing_item_pages": [
+  "https://hekayat-alnojoom.blogspot.com/2026/12/celestial-navigation-stars.html",
+  "https://hekayat-alnojoom.blogspot.com/2026/12/2026.html"
+ ],
+ "no_failing_item_total": 2,
  "no_failing_item_scope": "مقالات بس"
 }
