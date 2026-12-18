@@ -1,0 +1,46 @@
+<!doctype html><html lang="ar" dir="rtl"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>مجلد — المكتبة الهندسية</title>
+<link rel="stylesheet" href="library.css">
+<header class="top"><div class="wrap">
+<div class="sub"><a href="index.html">المكتبة الهندسية</a> ← المجلد</div>
+<h1 id="vt">…</h1>
+<p class="sub" id="vs"></p>
+<div class="chips" id="chips"></div>
+</div></header>
+<nav class="sec"><div class="wrap" id="nav"><a href="index.html">الفهرس</a></div></nav>
+<main><div class="wrap"><div id="app"><div class="load">بيقرا المحتوى…</div></div></div></main>
+<footer><div class="wrap">كل بند مكتوب جنبه مصدره. الوسم «مرجع — مش مقروء» معناه إن المصدر محدد ورابطه متحقق لكن نصه لم يُقرأ، فمفيش رقم مدّعى منه.</div></footer>
+<script>
+const TAG={read:'<span class="tag read">مقروء</span>',ref:'<span class="tag ref">مرجع — مش مقروء</span>',none:'<span class="tag none">مفيش مصدر مجاني</span>'};
+const q=new URLSearchParams(location.search), vn=parseInt(q.get('v')||'1');
+fetch('data/library.json').then(r=>r.json()).then(L=>{
+  const v=L.volumes.find(x=>x.n===vn); if(!v){throw 0}
+  document.title='المجلد '+v.n+' — '+v.title;
+  document.getElementById('vt').textContent='المجلد '+v.n+' — '+v.title;
+  document.getElementById('vs').textContent=v.sub||'فهرس المجلد. المحتوى قيد الإعداد.';
+  const n=v.chapters.reduce((a,c)=>a+c.items.length,0);
+  document.getElementById('chips').innerHTML=
+    `<span class="chip"><b>${v.chapters.length}</b> باب</span>`+
+    (v.status==='content'?`<span class="chip"><b>${n}</b> بند</span>`:`<span class="badge w">فهرس — المحتوى قيد الإعداد</span>`)+
+    `<span class="chip">آخر تحديث <b>${L.updated}</b></span>`+
+    (v.status==='content'?`<span class="chip"><a href="pdf/vol${v.n}.pdf">نسخة PDF</a></span>`:'');
+  document.getElementById('nav').innerHTML=`<a href="index.html">الفهرس</a>`+
+    v.chapters.map((c,i)=>`<a href="#c${i+1}">${i+1}. ${c.title}</a>`).join('')+
+    (v.status==='content'?`<a href="#" onclick="window.print();return false">طباعة المجلد</a>`:'');
+  if(v.status!=='content'){
+    document.getElementById('app').innerHTML=`<div class="warn"><b>المجلد ده فهرس.</b> الأبواب مكتوبة، لكن مفيش محتوى تقني أو مصادر بعد. مش بيتقدم كإنه جاهز.</div>`+
+      `<div class="card"><h3 style="margin-top:0">أبواب المجلد</h3><ol>${v.chapters.map(c=>`<li>${c.title}</li>`).join('')}</ol></div>`;
+    return;
+  }
+  document.getElementById('app').innerHTML=v.chapters.map((c,i)=>
+    `<h3 id="c${i+1}">${i+1}. ${c.title}</h3>`+
+    (c.intro?`<p class="hint">${c.intro}</p>`:'')+
+    c.items.map((it,k)=>{
+      const id='i'+(k+1);
+      const src=(it.src||'').replace(/<code>/g,'<code>');
+      return `<div class="item" id="${id}"><h4>${it.t}${TAG[it.st]||''}</h4><p>${it.b}</p>`+
+        (src?`<div class="src">المصدر: ${src}</div>`:'')+
+        `<div class="noprint" style="margin-top:6px"><a class="btn alt" href="item.html?v=${v.n}&i=${i+1}.${k+1}">صفحة البند للطباعة</a></div></div>`;
+    }).join('')).join('');
+}).catch(()=>{document.getElementById('app').innerHTML='<div class="warn">مقدرتش أقرا بيانات المكتبة.</div>';});
+</script></html>

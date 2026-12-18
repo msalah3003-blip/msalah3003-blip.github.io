@@ -1,0 +1,48 @@
+<!doctype html><html lang="ar" dir="rtl"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>المكتبة الهندسية — برنامج المنشآت</title>
+<link rel="stylesheet" href="library.css">
+<header class="top"><div class="wrap">
+<h1>المكتبة الهندسية</h1>
+<p class="sub">30 مجلد في المخططات التنفيذية والتفاصيل وShop Drawings وBIM. كل بند تقني جنبه مصدره كرابط. المجلدات 1–4 فيها محتوى مكتوب، والباقي فهرس حالته مكتوبة صريحة.</p>
+<div class="chips" id="chips"></div>
+</div></header>
+<nav class="sec"><div class="wrap">
+<a href="../program/">برنامج المنشآت</a>
+<a href="index.html" class="on">المكتبة</a>
+<a href="#v1">1–4 محتوى</a>
+<a href="#v5">5–30 فهرس</a>
+<a href="templates/">القوالب</a>
+</div></nav>
+<main><div class="wrap">
+<div id="app"><div class="load">بيقرا الفهرس…</div></div>
+</div></main>
+<footer><div class="wrap">الأرقام والمصادر مكتوبة في كل بند بتاريخ قراءتها. المجلد الفاضي مكتوب عليه «فهرس — المحتوى قيد الإعداد» ومش بيتقدم كإنه جاهز.</div></footer>
+<script>
+const S={content:['محتوى','badge'],index:['فهرس — المحتوى قيد الإعداد','badge w']};
+fetch('data/library.json').then(r=>r.json()).then(L=>{
+  const done=L.volumes.filter(v=>v.status==='content');
+  const items=done.reduce((a,v)=>a+v.chapters.reduce((b,c)=>b+c.items.length,0),0);
+  const srcRead=Object.values(L.sources).filter(s=>s.st==='read').length;
+  document.getElementById('chips').innerHTML=
+    `<span class="chip"><b>${L.volumes.length}</b> مجلد</span>`+
+    `<span class="chip"><b>${done.length}</b> فيها محتوى</span>`+
+    `<span class="chip"><b>${items}</b> بند مكتوب</span>`+
+    `<span class="chip"><b>${srcRead}</b> مصدر مقروء</span>`+
+    `<span class="chip">آخر تحديث <b>${L.updated}</b></span>`;
+  const card=v=>{
+    const n=v.chapters.reduce((a,c)=>a+c.items.length,0);
+    return `<a class="vcard" href="volume.html?v=${v.n}">
+      <span class="n">المجلد ${v.n}</span>
+      <span class="t">${v.title}</span>
+      <span class="${S[v.status][1]}">${S[v.status][0]}</span>
+      <span class="m">${v.chapters.length} باب${v.status==='content'?' · '+n+' بند':''}</span></a>`;
+  };
+  document.getElementById('app').innerHTML=
+    `<h2 id="v1">المجلدات اللي فيها محتوى</h2><p class="hint">مبني على مصادر رسمية مجانية، وكل بند مكتوب جنبه مصدره وحالة قراءته.</p>
+     <div class="grid vgrid">${L.volumes.filter(v=>v.status==='content').map(card).join('')}</div>
+     <h2 id="v5" style="margin-top:34px">باقي المجلدات</h2>
+     <p class="hint">فهرس بأبواب كل مجلد. الحالة «قيد الإعداد» معناها إن مفيش محتوى مكتوب بعد.</p>
+     <div class="grid vgrid">${L.volumes.filter(v=>v.status!=='content').map(card).join('')}</div>
+     <div class="note" style="margin-top:20px"><b>القوالب:</b> <a href="templates/sheet-A0.pdf">A0</a> · <a href="templates/sheet-A1.pdf">A1</a> · <a href="templates/sheet-A2.pdf">A2</a> · <a href="templates/sheet-A3.pdf">A3</a> · <a href="templates/sheet-A4.pdf">A4</a> — ومعاهم <a href="templates/drawing-register.csv">Drawing Register</a> · <a href="templates/revision-log.csv">Revision Log</a> · <a href="templates/transmittal.csv">Transmittal</a> · <a href="templates/checklists.csv">Checklists</a> · <a href="templates/details-register.csv">سجل التفاصيل</a> · <a href="templates/sources.csv">سجل المصادر</a></div>`;
+}).catch(e=>{document.getElementById('app').innerHTML='<div class="warn">مقدرتش أقرا بيانات المكتبة. جرّب تحديث الصفحة.</div>';});
+</script></html>

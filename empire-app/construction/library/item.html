@@ -1,0 +1,27 @@
+<!doctype html><html lang="ar" dir="rtl"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>بند — المكتبة الهندسية</title>
+<link rel="stylesheet" href="library.css">
+<header class="top"><div class="wrap">
+<div class="sub"><a href="index.html">المكتبة</a> ← <a id="vback" href="#">المجلد</a></div>
+<h1 id="it">…</h1>
+<p class="sub" id="im"></p>
+</div></header>
+<nav class="sec"><div class="wrap"><a id="vback2" href="#">رجوع للمجلد</a><a href="#" onclick="window.print();return false">طباعة</a></div></nav>
+<main><div class="wrap"><div id="app"><div class="load">بيقرا البند…</div></div></div></main>
+<footer><div class="wrap">صفحة بند واحدة. للطباعة: Ctrl/Cmd+P أو زرار الطباعة.</div></footer>
+<script>
+const TAG={read:'<span class="tag read">مقروء</span>',ref:'<span class="tag ref">مرجع — مش مقروء</span>',none:'<span class="tag none">مفيش مصدر مجاني</span>'};
+const q=new URLSearchParams(location.search), vn=parseInt(q.get('v')||'1'), path=(q.get('i')||'1.1').split('.');
+fetch('data/library.json').then(r=>r.json()).then(L=>{
+  const v=L.volumes.find(x=>x.n===vn), ci=parseInt(path[0])-1, ii=parseInt(path[1])-1;
+  const c=v.chapters[ci], it=c.items[ii];
+  document.getElementById('vback').href='volume.html?v='+v.n; document.getElementById('vback2').href='volume.html?v='+v.n;
+  document.title=it.t;
+  document.getElementById('it').textContent=it.t;
+  document.getElementById('im').textContent='المجلد '+v.n+' — '+v.title+' · الباب '+(ci+1)+': '+c.title;
+  document.getElementById('app').innerHTML=
+    `<div class="item"><h4>${it.t}${TAG[it.st]||''}</h4><p>${it.b}</p>`+
+    (it.src?`<div class="src">المصدر: ${it.src}</div>`:'')+`</div>`+
+    `<div class="note">الحالة: ${it.st==='read'?'مقروء من المصدر بتاريخ '+L.updated:'مرجع محدد لم يُقرأ نصه — مفيش رقم مدّعى منه.'}</div>`;
+}).catch(()=>{document.getElementById('app').innerHTML='<div class="warn">مقدرتش أقرا البند.</div>';});
+</script></html>
