@@ -94,6 +94,13 @@ jobs:
             fi
             echo "push rejected on attempt $attempt; rebuilding the snapshot on the new head"
             rm -rf /tmp/radar-ours; mkdir -p /tmp/radar-ours; cp data/radar/* /tmp/radar-ours/
+            # 2026-12-18: the delivery file and the brief bodies were NOT in this list, so every
+            # rejected push rebuilt the snapshot and silently dropped data/briefs-pubitems.json from
+            # the commit. Measured on the 15:10:43Z snapshot: the commit carried six files under
+            # data/radar and no delivery file, so a consumer kept reading 15:02:19Z while the
+            # snapshot moved. The whole point of this pass is the brief; carry it across the reset.
+            cp data/briefs-pubitems.json /tmp/radar-ours/pubitems.json 2>/dev/null || true
+            if [ -d briefs ]; then cp -r briefs /tmp/radar-ours/briefs; fi
             git fetch -q origin main
             git reset -q --hard origin/main
             rc=0
@@ -123,6 +130,15 @@ jobs:
           PY
             if [ "$rc" = "78" ]; then exit 0; fi
             if [ "$rc" != "0" ]; then echo "::error::could not rebuild the snapshot on the new head"; exit "$rc"; fi
+            if [ -f /tmp/radar-ours/pubitems.json ]; then
+              cp /tmp/radar-ours/pubitems.json data/briefs-pubitems.json
+            else
+              echo "::error::the delivery file did not survive the reset; the briefs would be lost"
+              exit 1
+            fi
+            if [ -d /tmp/radar-ours/briefs ]; then
+              mkdir -p briefs; cp -r /tmp/radar-ours/briefs/. briefs/ 2>/dev/null || true
+            fi
             git add data/radar data/briefs-pubitems.json briefs
             if git diff --cached --quiet; then echo "the snapshot on main is already current"; exit 0; fi
             git commit -q -m "radar: snapshot $(python3 -c 'import json;print(json.load(open("data/radar/latest.json"))["taken_at"])')"
