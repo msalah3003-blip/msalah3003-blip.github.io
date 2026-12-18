@@ -1,1 +1,3527 @@
-{"url":"https://cairoontheline.blogspot.com","platform":"blogger","checked_at":"2026-12-18T10:42:06+0000","checker_version":"1.10.13","pages_checked":17,"pages_discovered":18,"crawl":{"found":17,"cut":false,"seconds":73.5,"budget_s":90,"depth":3},"google":{"pass":35,"fail":14,"not_measured":6,"na":1,"pct":71.4,"band":{"min":60,"key":"needs_fixes","label":"محتاج إصلاحات"},"blockers":[]},"overqualified":{"pages":13,"scope":"مقالات بس (type=article)","pages_all12":7,"pct":53.8,"pages_all12_confirmed":7,"pages_all12_any_operator":7,"pct_any_operator":53.8,"note":"all12 = صفر بنود فاشلة بين البنود المقيسة؛ confirmed = ومفيش بند غير مقيس كمان."},"gate":{"merged_number":"مفيش رقم مدمج بالقصد: النتيجة مفصولة بالنوع في by_type","articles":{"pages":13,"eligible":7,"pct":53.8},"index_pages":{"pages":0,"eligible":0,"pct":null},"service_pages":0,"by_type":{"article":{"pages":13,"pass":7,"fail":6,"not_measured":0,"unclassified":0,"type_conflicts":0,"note":"pass + fail + not_measured = الصفحات المقيسة؛ not_measured مش pass: الرقم ناقص لحد المراجعة."},"category":{"pages":4,"pass":0,"fail":4,"not_measured":0,"unclassified":0,"type_conflicts":0,"note":"pass + fail + not_measured = الصفحات المقيسة؛ not_measured مش pass: الرقم ناقص لحد المراجعة."}},"blocked_pages":0,"not_yet_article":{"count":6,"why":[{"url":"https://cairoontheline.blogspot.com/2026/12/cairo-palestinian-police-training-mou.html","reasons":["oq.2","oq.11"]},{"url":"https://cairoontheline.blogspot.com/2026/12/cairo-metro-riding-rules.html","reasons":["oq.11"]},{"url":"https://cairoontheline.blogspot.com/2026/12/cairo-metro-student-subscription.html","reasons":["oq.1"]},{"url":"https://cairoontheline.blogspot.com/2026/12/cairo-metro-monthly-pass.html","reasons":["oq.1"]},{"url":"https://cairoontheline.blogspot.com/2026/12/monorail-lrt-subscriptions.html","reasons":["oq.11"]},{"url":"https://cairoontheline.blogspot.com/2026/12/cairo-metro-ticket-fares.html","reasons":["oq.11"]}]},"criteria":["oq.1","oq.2","oq.3","oq.4","oq.5b","oq.6","oq.7","oq.8","oq.9","oq.10","oq.11","oq.12"],"site_blocker_fails":[],"warnings_note":"أي بند غير مقيس بيظهر كتحذير ومش بيأهل الصفحة تلقائيًا — الأهلية بتتحسب على المقيس بس، والباقي بيظهر في الشاشة."},"items":[{"id":"1.1","stage":1,"title":"الموقع يعمل دون أخطاء","status":"pass","evidence":"الرئيسية 200 · الصفحات [200, 200, 200, 200, 200, 200, 200, 200, 200, 200, 200, 200, 200, 200, 200, 200, 200]","blocker":true,"fix":"Blogger: الإعدادات ← الأساسي، وتأكد إن المدونة مش محذوفة ولا معلّقة، وافتح كل صفحة من قائمة الصفحات."},{"id":"1.2","stage":1,"title":"HTTPS وشهادة SSL سليمة","status":"pass","evidence":"https status=200 error=none","blocker":true,"fix":"Blogger: الإعدادات ← HTTPS ← متاح: مفعّل."},{"id":"1.3","stage":1,"title":"إصدار أساسي موحد للدومين","status":"pass","evidence":"www.cairoontheline.blogspot.com status=0 final=https://www.cairoontheline.blogspot.com/","blocker":false,"fix":"Blogger: عنوان المدونة في الإعدادات هو المصدر الوحيد؛ شيل أي دومين مخصص مكرر."},{"id":"1.4","stage":1,"title":"روابط HTTP تحول إلى HTTPS","status":"pass","evidence":"http -> 200 https://cairoontheline.blogspot.com/","blocker":true,"fix":"Blogger: الإعدادات ← HTTPS ← إعادة التوجيه: مفعّل."},{"id":"1.5","stage":1,"title":"لا توجد حلقات تحويل","status":"pass","evidence":"سلسلة التحويل: [0]","blocker":false,"fix":"Blogger: شيل الدومين المخصص المكرر أو إعداد HTTPS المتعارض."},{"id":"1.6","stage":1,"title":"السيرفر مستقر بلا أخطاء 5xx","status":"pass","evidence":"5xx=0 من 18 طلب","blocker":false,"fix":"Blogger: أخطاء 5xx من المنصة نفسها؛ أعد الفحص بعد ساعة وسجّل النتيجة."},{"id":"1.7","stage":1,"title":"الصفحات المهمة تعيد 200","status":"pass","evidence":"الرئيسية 200 · الصفحات [200, 200, 200, 200, 200, 200, 200, 200, 200, 200, 200, 200, 200, 200, 200, 200, 200] · sitemap ok","blocker":true,"fix":"Blogger: تأكد إن كل مقال منشور (مش مسودة) وإن sitemap.xml بيرجع 200."},{"id":"1.8","stage":1,"title":"لا صفحات أساسية تتطلب تسجيل دخول","status":"pass","evidence":"401/403=[]","blocker":true,"fix":"Blogger: الإعدادات ← الخصوصية ← «مرئي لمحركات البحث»: مفعّل، والمدونة مش خاصة."},{"id":"2.1","stage":2,"title":"robots.txt موجود أو إعداداته صحيحة","status":"pass","evidence":"robots.txt 200 · 161 بايت","blocker":false,"fix":"Blogger: robots.txt بيتولد تلقائيًا؛ إعدادات ← برامج الزحف: متحطش robots مخصص بيمنع."},{"id":"2.2","stage":2,"title":"Robots.txt لا يمنع الصفحات المهمة","status":"pass","evidence":"Disallow=['Disallow: /search']","blocker":true,"fix":"Blogger: إعدادات ← برامج الزحف والفهرسة ← robots.txt مخصص: شيل أي Disallow: /."},{"id":"2.3","stage":2,"title":"لا يوجد Meta Noindex غير مقصود","status":"pass","evidence":"noindex على 0 صفحة مش مؤهلة من الأصل (مسموح) — مفيش صفحة مؤهلة عليها noindex","blocker":true,"fix":"Blogger: إعدادات ← برامج الزحف ← رؤوس robots مخصصة: شيل noindex، وتأكد إن المدونة مش خاصة."},{"id":"2.4","stage":2,"title":"لا يوجد X-Robots-Tag مانع","status":"pass","evidence":"X-Robots-Tag noindex=0","blocker":true,"fix":"Blogger: مش بيتحكم فيه من المدونة؛ لو ظهر فاتصل بالدعم أو غيّر الدومين المخصص."},{"id":"2.5","stage":2,"title":"Googlebot يصل إلى المحتوى الأساسي","status":"pass","evidence":"Googlebot status=200 bytes=112345 من 112345","blocker":true,"fix":"Blogger: شيل أي حجب جغرافي أو تحقق قبل المحتوى، وتأكد إن التعليقات مش بتخفي النص."},{"id":"2.6","stage":2,"title":"المحتوى الأساسي يظهر لمحرك البحث","status":"pass","evidence":"كلمات HTML الخام=11204 (لو الصفحة SPA يبقى محتاج تنفيذ JS)","blocker":true,"fix":"Blogger: المحتوى في HTML أصلًا؛ لو الصفحة بتعتمد على جافاسكربت خارجي انقل النص للقالب."},{"id":"2.7","stage":2,"title":"لا توجد أخطاء Canonical","status":"pass","evidence":"ناقص=لا · هوست مختلف=لا","blocker":true,"fix":"Blogger: canonical بيتولد تلقائي؛ متحطش canonical يدوي على دومين تاني في القالب."},{"id":"2.8","stage":2,"title":"كل صفحة أساسية تستخدم Canonical صحيح","status":"pass","evidence":"canonical مختلف: لا شيء","blocker":true,"fix":"Blogger: لو canonical بيشاور على نسخة www والرابط بدونها، ظبط إعداد الدومين."},{"id":"2.9","stage":2,"title":"لا صفحات مهمة محجوبة بإعدادات المنصة","status":"pass","evidence":"تركيب 2.3+2.4+robots+sitemap","blocker":true,"fix":"Blogger: راجع الخصوصية وبرامج الزحف مع بعض؛ أي تعارض بينهم بيسد الفهرسة."},{"id":"3.1","stage":3,"title":"يوجد Sitemap صحيح","status":"pass","evidence":"ملفات [200] · روابط 13","blocker":false,"fix":"Blogger: sitemap.xml بيتولد تلقائي؛ اتأكد إنه بيرجع 200 وفيه المقالات."},{"id":"3.2","stage":3,"title":"Sitemap يحتوي على الصفحات الأساسية فقط","status":"pass","evidence":"روابط غير محتوى=لا · مكرر=0","blocker":false,"fix":"Blogger: استخدم /sitemap.xml الأساسي، وشيل خرائط الصفحات اليدوية الزايدة."},{"id":"3.3","stage":3,"title":"الصفحات المهمة مرتبطة بروابط داخلية","status":"fail","evidence":"روابط داخلية لكل صفحة=[11, 1, 1, 9, 8, 7, 7, 9, 9, 11, 1, 9, 9, 10, 9, 1, 8]","blocker":false,"fix":"Blogger: ضيف في كل مقال 3-5 روابط لمقالات تانية في نفس المدونة + رابط الرئيسية."},{"id":"3.4","stage":3,"title":"لا توجد صفحات يتيمة مهمة","status":"pass","evidence":"10/10 من أحدث روابط الخريطة ليها رابط داخلي","blocker":false,"fix":"Blogger: الصفحات الثابتة بتحتاج لينك في القائمة أو الفوتر."},{"id":"3.5","stage":3,"title":"لا توجد روابط داخلية مكسورة","status":"pass","evidence":"فحص 19 داخلي + 40 خارجي · ميت=صفر · غير متحقق(حجب/رفض بوت)=9 · نطاقات بترفض البوتات=لا","blocker":false,"fix":"Blogger: شيل الروابط المكسورة أو صحّح مسارها."},{"id":"3.6","stage":3,"title":"لا توجد سلاسل تحويلات طويلة","status":"pass","evidence":"عدد القفزات=0","blocker":false,"fix":"Blogger: اختار إعداد دومين واحد وHTTPS واحد بس."},{"id":"3.7","stage":3,"title":"روابط URL واضحة وثابتة","status":"na","evidence":"لا ينطبق وفق شرط التطبيق في standards.json","blocker":false,"fix":"للمدونات غير العربية: إعدادات المقال ← رابط مخصص، استخدم كلمة مفتاحية بدل الرقم. المدونة العربية التي عناوين مقالاتها بالعربية: لا يلزم تغيير الرابط المولّد."},{"id":"3.8","stage":3,"title":"صفحات الفلاتر والبحث لا تنشئ تكرارًا","status":"pass","evidence":"/search محجوب=True","blocker":false,"fix":"Blogger: robots الافتراضي بيحجب /search؛ متشيلهوش."},{"id":"3.9","stage":3,"title":"التصنيفات والأقسام منظمة","status":"pass","evidence":"صفحة تصنيف rch/label/%D8%A3%D8%AE%D8%A8%D8%A7%D8%B1 = 200","blocker":false,"fix":"Blogger: استخدم Labels وحط ليها روابط ظاهرة."},{"id":"3.10","stage":3,"title":"توجد صفحة 404 مناسبة","status":"pass","evidence":"404 status=404 · صفحة بهوية الموقع=True","blocker":false,"fix":"Blogger: الإعدادات ← الأخطاء والتحويلات ← صفحة 404 مخصصة."},{"id":"4.1","stage":4,"title":"كل صفحة لها Title فريد","status":"fail","evidence":"14 عنوان مميز من 18","blocker":false,"fix":"Blogger: عدّل عنوان كل مقال؛ متسيبش عنوان القالب الافتراضي."},{"id":"4.2","stage":4,"title":"كل صفحة مهمة لها Meta Description مناسب","status":"pass","evidence":"وصف ناقص/قصير على: لا شيء","blocker":false,"fix":"Blogger: الإعدادات ← ميتا الوسوم ← تفعيل وصف البحث، ووصف لكل مقال."},{"id":"4.3","stage":4,"title":"يوجد H1 واضح","status":"pass","evidence":"صفحات مش فيها H1 واحد: لا شيء","blocker":false,"fix":"Blogger: عنوان المقال H1، ومتشيلهوش من القالب."},{"id":"4.4","stage":4,"title":"العناوين H2 وH3 منظمة","status":"fail","evidence":"H2/H3 لكل صفحة=[(19, 10), (3, 5), (5, 5), (14, 9), (12, 10), (2, 20), (1, 17), (13, 10), (14, 10), (14, 10), (8, 5), (14, 9), (1, 23), (14, 10), (14, 10), (4, 5), (2, 19)]","blocker":false,"fix":"Blogger: استخدم H2 للأقسام وH3 للتفريعات."},{"id":"4.5","stage":4,"title":"المحتوى أصلي ويقدم قيمة","status":"fail","evidence":"كلمات=[1456, 49, 49, 1415, 1701, 1638, 1663, 1416, 1466, 1508, 45, 1503, 1289, 1440, 1474, 43, 1745] · نصوص مكررة=1","blocker":false,"fix":"Blogger: أعد كتابة أو استكمل المقال؛ مفيش لصق من مصدر."},{"id":"4.6","stage":4,"title":"المحتوى يجيب عن نية البحث","status":"not measured","evidence":"نية البحث تحتاج مراجعة تحريرية؛ القياس الآلي مش دليل","blocker":false,"fix":"Blogger: راجع المقال بعين السائل: إجابة مباشرة في أول فقرة."},{"id":"4.7","stage":4,"title":"لا توجد صفحات فارغة","status":"fail","evidence":"صفحات تحت 300 كلمة=['https://cairoontheline.blogspot.com/search/label/%D8%A3%D8%AE%D8%A8%D8%A7%D8%B1', 'https://cairoontheline.blogspot.com/search/label/%D8%A7%D9%84%D9%82%D8%A7%D9%87%D8%B1%D8%A9', 'https://cairoontheline.blogspot.com/search/label/%D8%A7%D9%84%D9%85%D8%AA%D8%B1%D9%88']","blocker":false,"fix":"Blogger: احذف الصفحات الفارغة أو ادمجها."},{"id":"4.8","stage":4,"title":"لا توجد مقالات منسوخة","status":"fail","evidence":"نصوص متطابقة بين الصفحات=1","blocker":false,"fix":"Blogger: اكتب محتوى مختلف لكل مقال، حتى لو نفس الموضوع."},{"id":"4.9","stage":4,"title":"الصور محسنة ولها Alt وصفي","status":"fail","evidence":"صور بـalt وصفي=40/77","blocker":false,"fix":"Blogger: في محرر المقال، اضغط الصورة ← خصائص ← نص بديل وصفي."},{"id":"4.10","stage":4,"title":"توجد روابط داخلية ذات صلة","status":"fail","evidence":"روابط داخلية لكل مقال=[11, 1, 1, 9, 8, 7, 7, 9, 9, 11, 1, 9, 9, 10, 9, 1, 8]","blocker":false,"fix":"Blogger: ضيف 3 روابط لمقالات مرتبطة في نفس الموضوع."},{"id":"4.11","stage":4,"title":"معلومات الكاتب أو الجهة الناشرة","status":"pass","evidence":"اسم كاتب/جهة ناشرة في schema أو رابط عن الموقع","blocker":false,"fix":"Blogger: أضف صفحة «من نحن» واربطها، واسم الكاتب في المقال."},{"id":"4.12","stage":4,"title":"مصادر موثوقة للموضوعات","status":"fail","evidence":"روابط خارجية لكل مقال=[11, 0, 0, 20, 16, 23, 17, 16, 19, 19, 0, 20, 23, 21, 19, 0, 18]","blocker":false,"fix":"Blogger: ضيف مصدر واحد على الأقل لكل مقال، ورابط لصفحة المصدر."},{"id":"5.1","stage":5,"title":"الموقع متوافق مع الهواتف","status":"pass","evidence":"viewport='width=device-width, initial-scale=1'","blocker":false,"fix":"Blogger: القالب لازم يكون فيه وسم viewport؛ اختار قالب متجاوب."},{"id":"5.2","stage":5,"title":"المحتوى الأساسي متاح على نسخة الهاتف","status":"pass","evidence":"موبايل status=200 كلمات=16801 مقابل 177","blocker":false,"fix":"Blogger: شيل أي بلوك «مش متاح على الموبايل» أو عناصر مخفية بالكامل."},{"id":"5.3","stage":5,"title":"الصفحات سهلة الاستخدام والتنقل","status":"pass","evidence":"روابط تنقل=7 · روابط داخلية=5","blocker":false,"fix":"Blogger: فعّل قائمة تنقل أو صفحات في الهيدر."},{"id":"5.4","stage":5,"title":"الصور مضغوطة","status":"fail","evidence":"أحجام=[314, 51, 262, 82, 76] كيلوبايت · أكبر من 250=2","blocker":false,"fix":"Blogger: اضغط الصورة قبل الرفع (WebP أو JPEG بجودة 80)."},{"id":"5.5","stage":5,"title":"لا توجد ملفات تعطل تحميل المحتوى","status":"pass","evidence":"سكربتات رأس=1 · ستايلات=2","blocker":false,"fix":"Blogger: شيل الأدوات الزايدة من القالب، وخلي السكربتات defer."},{"id":"5.6","stage":5,"title":"LCP لا يتجاوز 2.5 ثانية","status":"not measured","evidence":"PageSpeed Insights مش متاح في التشغيل ده — القياس محتاج مصدر بيانات حقيقي","blocker":false,"fix":"Blogger: اضغط صورة الغلاف وامنع تحميل الخطوط الزايدة."},{"id":"5.7","stage":5,"title":"INP لا يتجاوز 200 مللي ثانية","status":"not measured","evidence":"PageSpeed Insights مش متاح في التشغيل ده — القياس محتاج مصدر بيانات حقيقي","blocker":false,"fix":"Blogger: قلل سكربتات الإعلانات في أول التحميل."},{"id":"5.8","stage":5,"title":"CLS لا يتجاوز 0.1","status":"not measured","evidence":"PageSpeed Insights مش متاح في التشغيل ده — القياس محتاج مصدر بيانات حقيقي","blocker":false,"fix":"Blogger: حدد أبعاد الصور والمساحات الثابتة للإعلانات."},{"id":"5.9","stage":5,"title":"لا توجد إعلانات أو نوافذ تحجب المحتوى","status":"not measured","evidence":"توقيعات نصية في HTML الخام=['monetag', 'monetag', 'interstitial']؛ لا تنفيذ JavaScript ولا قياس لظهور إعلان أو حجبه للمحتوى","blocker":false,"fix":"Blogger: شيل صيغ الإعلانات التداخلية (vignette / anchor / popunder) من AdSense."},{"id":"6.1","stage":6,"title":"صفحة من نحن موجودة عند الحاجة","status":"fail","evidence":"صفحة من نحن: موجودة لكن غير مربوطة من الرئيسية ['https://cairoontheline.blogspot.com/p/blog-page.html']","blocker":false,"fix":"Blogger: أنشئ صفحة /p/about.html واربطها في القائمة."},{"id":"6.2","stage":6,"title":"صفحة اتصل بنا أو وسيلة تواصل","status":"fail","evidence":"صفحة تواصل: موجودة لكن غير مربوطة من الرئيسية، ولا يوجد رابط تواصل مباشر من الرئيسية ['https://cairoontheline.blogspot.com/p/blog-page_06.html']","blocker":false,"fix":"Blogger: أنشئ صفحة /p/contact.html."},{"id":"6.3","stage":6,"title":"سياسة الخصوصية موجودة عند الحاجة","status":"fail","evidence":"سياسة الخصوصية: موجودة لكن غير مربوطة من الرئيسية ['https://cairoontheline.blogspot.com/p/blog-page_475.html']","blocker":false,"fix":"Blogger: أنشئ صفحة /p/privacy.html واربطها في الفوتر."},{"id":"6.4","stage":6,"title":"الشروط وإخلاء المسؤولية","status":"fail","evidence":"شروط أو إخلاء مسؤولية: موجودة لكن غير مربوطة من الرئيسية ['https://cairoontheline.blogspot.com/p/blog-page_12.html']","blocker":false,"fix":"Blogger: أنشئ صفحة /p/terms.html."},{"id":"6.5","stage":6,"title":"بيانات المؤسسة أو الكاتب واضحة","status":"pass","evidence":"بيانات كاتب/ناشر","blocker":false,"fix":"Blogger: اسم الكاتب في المقال وصفحة من نحن."},{"id":"6.6","stage":6,"title":"Schema مناسبة لنوع الصفحة","status":"pass","evidence":"أنواع schema=['BlogPosting', 'BreadcrumbList', 'ListItem', 'Organization', 'WebSite']","blocker":false,"fix":"Blogger: ضيف JSON-LD نوعه BlogPosting في القالب."},{"id":"6.7","stage":6,"title":"لا توجد بيانات منظمة مضللة","status":"pass","evidence":"تقييمات في schema=لا","blocker":false,"fix":"Blogger: شيل أي AggregateRating مزود من قالب أو إضافة."},{"id":"6.8","stage":6,"title":"المعلومات التجارية متسقة","status":"not measured","evidence":"محتوى تجاري=فيه أسعار — محتاج مطابقة بمصدر","blocker":false,"fix":"Blogger: راجع أي سعر مكتوب في مقال وطابقه بمصدره."}],"pages":[{"url":"https://cairoontheline.blogspot.com/2026/12/cairo-palestinian-police-training-mou.html","type":"article","type_label":"مقال","sitemap":"include_if_pass","status":200,"type_why":"قاعدة URL لبلوجر: ^/\\d{4}/\\d{2}/[^/]+\\.html$","eligible":false,"declared_type":null,"unclassified":false,"type_source":"url_rule","type_conflict":null,"passed_oq":9,"passed_oq_any":10,"body_words":1265,"excluded_words":{"lists":108,"tables":0,"captions":0,"headings":63,"cta":0,"sources":32,"other":18,"total":221},"words":1456,"words_independent":1544,"count_mismatch":true,"title":"تدريب شرطة مدنية جديدة في غزة: مين الطرف اللي هيشرف على البرنامج؟ | عالم واحد","reasons":[{"id":"oq.2","title":"5 مؤسسات مصادر","status":"fail","evidence":"مؤسسات=4 ['almasryalyoum.com', 'elbalad.news', 'skynewsarabia.com', 'trtarabi.com']"},{"id":"oq.11","title":"تكرار النطاق — سقف 1 URLs","status":"fail","evidence":"مصادر مميزة=10 · نطاقات فوق السقف 1=elbalad.news×2"}],"warnings":[],"oq":{"oq.1":{"pass":true,"measured":true,"status":"pass","evidence":"كلمات المتن التحريري=1265 (الحد 1200) · مستثنى: قوايم 108، عناوين 63، بعد عنوان المصادر 32، أخرى 18 (إجمالي 221)"},"oq.2":{"pass":false,"measured":true,"status":"fail","evidence":"مؤسسات=4 ['almasryalyoum.com', 'elbalad.news', 'skynewsarabia.com', 'trtarabi.com']"},"oq.3":{"pass":true,"measured":true,"status":"pass","evidence":"غير ويكيميديا=4 ['almasryalyoum.com', 'elbalad.news', 'skynewsarabia.com', 'trtarabi.com']"},"oq.4":{"pass":true,"measured":true,"status":"pass","evidence":"روابط داخلية=11 · رابط الرئيسية=True"},"oq.5":{"pass":false,"measured":true,"status":"fail","evidence":"مفيش جملة × أو ÷ بناتج (فيه جملة حساب بعملية تانية بس)"},"oq.5b":{"pass":true,"measured":true,"status":"pass","evidence":"جملة بأي عملية بناتج=True"},"oq.6":{"pass":true,"measured":true,"status":"pass","evidence":"روابط ميتة (داخلي+خارجي)=لا"},"oq.7":{"pass":true,"measured":true,"status":"pass","evidence":"روابط داخلة=7"},"oq.8":{"pass":true,"measured":true,"status":"pass","evidence":"تكرار العنوان=1"},"oq.9":{"pass":true,"measured":true,"status":"pass","evidence":"canonical=https://cairoontheline.blogspot.com/2026/12/cairo-palestinian-police-training-mou.html"},"oq.10":{"pass":true,"measured":true,"status":"pass","evidence":"lang=ar dir=rtl"},"oq.11":{"pass":false,"measured":true,"status":"fail","evidence":"مصادر مميزة=10 · نطاقات فوق السقف 1=elbalad.news×2"},"oq.12":{"pass":true,"measured":true,"status":"pass","evidence":"شكل واحد بـalt وصفي=True · صور=5 (المعلومة والترخيص مراجعة بشرية)"}},"calc_review":[],"checks":{"oq.1":true,"oq.2":false,"oq.3":true,"oq.4":true,"oq.5":false,"oq.5b":true,"oq.6":true,"oq.7":true,"oq.8":true,"oq.9":true,"oq.10":true,"oq.11":false,"oq.12":true},"core":["oq.1","oq.2","oq.3","oq.4","oq.5","oq.6","oq.7","oq.8","oq.9","oq.10","oq.11","oq.12"]},{"url":"https://cairoontheline.blogspot.com/search/label/%D8%A3%D8%AE%D8%A8%D8%A7%D8%B1","type":"category","type_label":"فئة","sitemap":"include_if_pass","status":200,"type_why":"قاعدة URL لبلوجر: ^/search(/label/.*)?/?$","eligible":false,"declared_type":null,"unclassified":false,"type_source":"url_rule","type_conflict":null,"passed_oq":7,"passed_oq_any":7,"body_words":0,"excluded_words":{"lists":0,"tables":0,"captions":0,"headings":0,"cta":49,"sources":0,"other":0,"total":49},"words":49,"words_independent":52,"count_mismatch":true,"title":"القاهرة على الخط | عالم واحد","reasons":[{"id":"pt.cat_intro","title":"pt.cat_intro","status":"fail","evidence":"لا"},{"id":"pt.cat_items_described","title":"pt.cat_items_described","status":"fail","evidence":"لا"}],"warnings":[{"id":"pt.cat_quality","title":"pt.cat_quality","status":"not measured","evidence":"غير مقيس: محتاج مراجعة بشرية"}],"oq":{"pt.status":{"pass":true,"measured":true,"status":"pass","evidence":"نعم"},"pt.canonical":{"pass":true,"measured":true,"status":"pass","evidence":"نعم"},"pt.title":{"pass":true,"measured":true,"status":"pass","evidence":"نعم"},"pt.desc":{"pass":true,"measured":true,"status":"pass","evidence":"نعم"},"pt.hreflang":{"pass":true,"measured":true,"status":"pass","evidence":"نعم"},"pt.cat_intro":{"pass":false,"measured":true,"status":"fail","evidence":"لا"},"pt.cat_items_described":{"pass":false,"measured":true,"status":"fail","evidence":"لا"},"pt.cat_quality":{"pass":null,"measured":false,"status":"not_measured","evidence":"غير مقيس: محتاج مراجعة بشرية"},"oq.6":{"pass":true,"measured":true,"status":"pass","evidence":"نعم"},"oq.12":{"pass":true,"measured":true,"status":"pass","evidence":"نعم"}},"calc_review":[],"checks":{"pt.status":true,"pt.canonical":true,"pt.title":true,"pt.desc":true,"pt.hreflang":true,"pt.cat_intro":false,"pt.cat_items_described":false,"pt.cat_quality":null,"oq.6":true,"oq.12":true},"core":["pt.status","pt.canonical","pt.title","pt.desc","pt.hreflang","pt.cat_intro","pt.cat_items_described","pt.cat_quality","oq.6","oq.12"]},{"url":"https://cairoontheline.blogspot.com/search/label/%D8%A7%D9%84%D9%82%D8%A7%D9%87%D8%B1%D8%A9","type":"category","type_label":"فئة","sitemap":"include_if_pass","status":200,"type_why":"قاعدة URL لبلوجر: ^/search(/label/.*)?/?$","eligible":false,"declared_type":null,"unclassified":false,"type_source":"url_rule","type_conflict":null,"passed_oq":7,"passed_oq_any":7,"body_words":0,"excluded_words":{"lists":0,"tables":0,"captions":0,"headings":0,"cta":139,"sources":0,"other":0,"total":139},"words":49,"words_independent":52,"count_mismatch":true,"title":"القاهرة على الخط | عالم واحد","reasons":[{"id":"pt.cat_intro","title":"pt.cat_intro","status":"fail","evidence":"لا"},{"id":"pt.cat_items_described","title":"pt.cat_items_described","status":"fail","evidence":"لا"}],"warnings":[{"id":"pt.cat_quality","title":"pt.cat_quality","status":"not measured","evidence":"غير مقيس: محتاج مراجعة بشرية"}],"oq":{"pt.status":{"pass":true,"measured":true,"status":"pass","evidence":"نعم"},"pt.canonical":{"pass":true,"measured":true,"status":"pass","evidence":"نعم"},"pt.title":{"pass":true,"measured":true,"status":"pass","evidence":"نعم"},"pt.desc":{"pass":true,"measured":true,"status":"pass","evidence":"نعم"},"pt.hreflang":{"pass":true,"measured":true,"status":"pass","evidence":"نعم"},"pt.cat_intro":{"pass":false,"measured":true,"status":"fail","evidence":"لا"},"pt.cat_items_described":{"pass":false,"measured":true,"status":"fail","evidence":"لا"},"pt.cat_quality":{"pass":null,"measured":false,"status":"not_measured","evidence":"غير مقيس: محتاج مراجعة بشرية"},"oq.6":{"pass":true,"measured":true,"status":"pass","evidence":"نعم"},"oq.12":{"pass":true,"measured":true,"status":"pass","evidence":"نعم"}},"calc_review":[],"checks":{"pt.status":true,"pt.canonical":true,"pt.title":true,"pt.desc":true,"pt.hreflang":true,"pt.cat_intro":false,"pt.cat_items_described":false,"pt.cat_quality":null,"oq.6":true,"oq.12":true},"core":["pt.status","pt.canonical","pt.title","pt.desc","pt.hreflang","pt.cat_intro","pt.cat_items_described","pt.cat_quality","oq.6","oq.12"]},{"url":"https://cairoontheline.blogspot.com/2026/12/19-17.html","type":"article","type_label":"مقال","sitemap":"include_if_pass","status":200,"type_why":"قاعدة URL لبلوجر: ^/\\d{4}/\\d{2}/[^/]+\\.html$","eligible":true,"declared_type":null,"unclassified":false,"type_source":"url_rule","type_conflict":null,"passed_oq":12,"passed_oq_any":13,"body_words":1287,"excluded_words":{"lists":166,"tables":19,"captions":12,"headings":61,"cta":0,"sources":0,"other":18,"total":276},"words":1415,"words_independent":1688,"count_mismatch":true,"title":"الخط الرابع للمترو: 19 كيلومتر و17 محطة هيربطوا غرب الجيزة بالفسطاط | عالم واحد","reasons":[],"warnings":[],"oq":{"oq.1":{"pass":true,"measured":true,"status":"pass","evidence":"كلمات المتن التحريري=1287 (الحد 1200) · مستثنى: قوايم 166، جداول 19، كابشن 12، عناوين 61، أخرى 18 (إجمالي 276)"},"oq.2":{"pass":true,"measured":true,"status":"pass","evidence":"مؤسسات=7 ['cairo.gov.eg', 'cairometro.gov.eg', 'dailynewsegypt.com', 'masrawy.com', 'moic.gov.eg', 'uitp.org']"},"oq.3":{"pass":true,"measured":true,"status":"pass","evidence":"غير ويكيميديا=6 ['cairo.gov.eg', 'cairometro.gov.eg', 'dailynewsegypt.com', 'masrawy.com', 'moic.gov.eg', 'uitp.org']"},"oq.4":{"pass":true,"measured":true,"status":"pass","evidence":"روابط داخلية=9 · رابط الرئيسية=True"},"oq.5":{"pass":true,"measured":true,"status":"pass","evidence":"جملة × أو ÷ بناتج=True"},"oq.5b":{"pass":true,"measured":true,"status":"pass","evidence":"جملة بأي عملية بناتج=True"},"oq.6":{"pass":true,"measured":true,"status":"pass","evidence":"روابط ميتة (داخلي+خارجي)=لا"},"oq.7":{"pass":true,"measured":true,"status":"pass","evidence":"روابط داخلة=4"},"oq.8":{"pass":true,"measured":true,"status":"pass","evidence":"تكرار العنوان=1"},"oq.9":{"pass":true,"measured":true,"status":"pass","evidence":"canonical=https://cairoontheline.blogspot.com/2026/12/19-17.html"},"oq.10":{"pass":true,"measured":true,"status":"pass","evidence":"lang=ar dir=rtl"},"oq.11":{"pass":true,"measured":true,"status":"pass","evidence":"مصادر مميزة=13 · نطاقات فوق السقف 1=صفر"},"oq.12":{"pass":true,"measured":true,"status":"pass","evidence":"شكل واحد بـalt وصفي=True · صور=5 (المعلومة والترخيص مراجعة بشرية)"}},"calc_review":[{"sentence":"وبالقسمة: 16 ÷ 17 = 0.94، يعني 94% من محطات المرحلة الأولى تحت الأرض، والحفر النفقي هو القاعدة مش الاستث","numbers":["16","17","0.94","94"],"units":["%"],"sign":"=","ops":["÷"]}],"checks":{"oq.1":true,"oq.2":true,"oq.3":true,"oq.4":true,"oq.5":true,"oq.5b":true,"oq.6":true,"oq.7":true,"oq.8":true,"oq.9":true,"oq.10":true,"oq.11":true,"oq.12":true},"core":["oq.1","oq.2","oq.3","oq.4","oq.5","oq.6","oq.7","oq.8","oq.9","oq.10","oq.11","oq.12"]},{"url":"https://cairoontheline.blogspot.com/2026/12/cairo-metro-line-3.html","type":"article","type_label":"مقال","sitemap":"include_if_pass","status":200,"type_why":"قاعدة URL لبلوجر: ^/\\d{4}/\\d{2}/[^/]+\\.html$","eligible":true,"declared_type":null,"unclassified":false,"type_source":"url_rule","type_conflict":null,"passed_oq":12,"passed_oq_any":13,"body_words":1359,"excluded_words":{"lists":324,"tables":37,"captions":14,"headings":54,"cta":0,"sources":0,"other":18,"total":447},"words":1701,"words_independent":1927,"count_mismatch":true,"title":"الخط الثالث: عدلي منصور وجامعة القاهرة ومحور روض الفرج | عالم واحد","reasons":[],"warnings":[],"oq":{"oq.1":{"pass":true,"measured":true,"status":"pass","evidence":"كلمات المتن التحريري=1359 (الحد 1200) · مستثنى: قوايم 324، جداول 37، كابشن 14، عناوين 54، أخرى 18 (إجمالي 447)"},"oq.2":{"pass":true,"measured":true,"status":"pass","evidence":"مؤسسات=6 ['cairo.gov.eg', 'ecpc.com.eg', 'gihub.org', 'railway-technology.com', 'wikimedia.org', 'wikipedia.org']"},"oq.3":{"pass":true,"measured":true,"status":"pass","evidence":"غير ويكيميديا=4 ['cairo.gov.eg', 'ecpc.com.eg', 'gihub.org', 'railway-technology.com']"},"oq.4":{"pass":true,"measured":true,"status":"pass","evidence":"روابط داخلية=8 · رابط الرئيسية=True"},"oq.5":{"pass":true,"measured":true,"status":"pass","evidence":"جملة × أو ÷ بناتج=True"},"oq.5b":{"pass":true,"measured":true,"status":"pass","evidence":"جملة بأي عملية بناتج=True"},"oq.6":{"pass":true,"measured":true,"status":"pass","evidence":"روابط ميتة (داخلي+خارجي)=لا"},"oq.7":{"pass":true,"measured":true,"status":"pass","evidence":"روابط داخلة=11"},"oq.8":{"pass":true,"measured":true,"status":"pass","evidence":"تكرار العنوان=1"},"oq.9":{"pass":true,"measured":true,"status":"pass","evidence":"canonical=https://cairoontheline.blogspot.com/2026/12/cairo-metro-line-3.html"},"oq.10":{"pass":true,"measured":true,"status":"pass","evidence":"lang=ar dir=rtl"},"oq.11":{"pass":true,"measured":true,"status":"pass","evidence":"مصادر مميزة=11 · نطاقات فوق السقف 1=صفر"},"oq.12":{"pass":true,"measured":true,"status":"pass","evidence":"شكل واحد بـalt وصفي=True · صور=6 (المعلومة والترخيص مراجعة بشرية)"}},"calc_review":[{"sentence":"حساب بسيط: المرحلة التالتة والرابعة مع بعض 17.7 + 11.5 = 29.2 كيلومتر، وده 29.2 من 41.2 يعني 70.9% من الخط كله اتفتح من 2019 ورايح، فأغلب ا","numbers":["17.7","11.5","29.2","29.2","41.2","70.9","2019"],"units":["%","كيلومتر","متر"],"sign":"=","ops":["+"]},{"sentence":"ليك: لو الخط الثالث وصّل منطقتك، إيه أول مشوار هتغيّره من ميكروباص لمترو؟ حسابنا: 41.2 كم ÷ 34 محطة = 1.21 كم لكل محطة في المتوسط","numbers":["41.2","34","1.21"],"units":["كم"],"sign":"=","ops":["÷"]}],"checks":{"oq.1":true,"oq.2":true,"oq.3":true,"oq.4":true,"oq.5":true,"oq.5b":true,"oq.6":true,"oq.7":true,"oq.8":true,"oq.9":true,"oq.10":true,"oq.11":true,"oq.12":true},"core":["oq.1","oq.2","oq.3","oq.4","oq.5","oq.6","oq.7","oq.8","oq.9","oq.10","oq.11","oq.12"]},{"url":"https://cairoontheline.blogspot.com/2026/12/cairo-metro-riding-rules.html","type":"article","type_label":"مقال","sitemap":"include_if_pass","status":200,"type_why":"قاعدة URL لبلوجر: ^/\\d{4}/\\d{2}/[^/]+\\.html$","eligible":false,"declared_type":null,"unclassified":false,"type_source":"url_rule","type_conflict":null,"passed_oq":11,"passed_oq_any":12,"body_words":1524,"excluded_words":{"lists":19,"tables":0,"captions":16,"headings":55,"cta":0,"sources":0,"other":18,"total":108},"words":1638,"words_independent":1709,"count_mismatch":true,"title":"قواعد المترو: ليه 2 مليون راكب محتاجين قواعد؟ | عالم واحد","reasons":[{"id":"oq.11","title":"تكرار النطاق — سقف 1 URLs","status":"fail","evidence":"مصادر مميزة=15 · نطاقات فوق السقف 1=cairometro.gov.eg×3, eib.org×2"}],"warnings":[],"oq":{"oq.1":{"pass":true,"measured":true,"status":"pass","evidence":"كلمات المتن التحريري=1524 (الحد 1200) · مستثنى: قوايم 19، كابشن 16، عناوين 55، أخرى 18 (إجمالي 108)"},"oq.2":{"pass":true,"measured":true,"status":"pass","evidence":"مؤسسات=7 ['ahram.org.eg', 'cairo.gov.eg', 'cairometro.gov.eg', 'eib.org', 'urbanrail.net', 'wikimedia.org']"},"oq.3":{"pass":true,"measured":true,"status":"pass","evidence":"غير ويكيميديا=5 ['ahram.org.eg', 'cairo.gov.eg', 'cairometro.gov.eg', 'eib.org', 'urbanrail.net']"},"oq.4":{"pass":true,"measured":true,"status":"pass","evidence":"روابط داخلية=7 · رابط الرئيسية=True"},"oq.5":{"pass":true,"measured":true,"status":"pass","evidence":"جملة × أو ÷ بناتج=True"},"oq.5b":{"pass":true,"measured":true,"status":"pass","evidence":"جملة بأي عملية بناتج=True"},"oq.6":{"pass":true,"measured":true,"status":"pass","evidence":"روابط ميتة (داخلي+خارجي)=لا"},"oq.7":{"pass":true,"measured":true,"status":"pass","evidence":"روابط داخلة=6"},"oq.8":{"pass":true,"measured":true,"status":"pass","evidence":"تكرار العنوان=1"},"oq.9":{"pass":true,"measured":true,"status":"pass","evidence":"canonical=https://cairoontheline.blogspot.com/2026/12/cairo-metro-riding-rules.html"},"oq.10":{"pass":true,"measured":true,"status":"pass","evidence":"lang=ar dir=rtl"},"oq.11":{"pass":false,"measured":true,"status":"fail","evidence":"مصادر مميزة=15 · نطاقات فوق السقف 1=cairometro.gov.eg×3, eib.org×2"},"oq.12":{"pass":true,"measured":true,"status":"pass","evidence":"شكل واحد بـalt وصفي=True · صور=6 (المعلومة والترخيص مراجعة بشرية)"}},"calc_review":[{"sentence":"وبالقسمة: 2 ÷ 8 = 0.25، يعني ربع عربيات القطر مخصص لعربات السيدات في معظم اليوم","numbers":["2","8","0.25"],"units":[],"sign":"=","ops":["÷"]}],"checks":{"oq.1":true,"oq.2":true,"oq.3":true,"oq.4":true,"oq.5":true,"oq.5b":true,"oq.6":true,"oq.7":true,"oq.8":true,"oq.9":true,"oq.10":true,"oq.11":false,"oq.12":true},"core":["oq.1","oq.2","oq.3","oq.4","oq.5","oq.6","oq.7","oq.8","oq.9","oq.10","oq.11","oq.12"]},{"url":"https://cairoontheline.blogspot.com/2026/12/blog-post_12.html","type":"article","type_label":"مقال","sitemap":"include_if_pass","status":200,"type_why":"قاعدة URL لبلوجر: ^/\\d{4}/\\d{2}/[^/]+\\.html$","eligible":true,"declared_type":null,"unclassified":false,"type_source":"url_rule","type_conflict":null,"passed_oq":12,"passed_oq_any":13,"body_words":1560,"excluded_words":{"lists":0,"tables":0,"captions":14,"headings":39,"cta":0,"sources":0,"other":18,"total":71},"words":1663,"words_independent":1731,"count_mismatch":true,"title":"تحت الأسفلت: إيه اللي في طبقات الشارع؟ | عالم واحد","reasons":[],"warnings":[],"oq":{"oq.1":{"pass":true,"measured":true,"status":"pass","evidence":"كلمات المتن التحريري=1560 (الحد 1200) · مستثنى: كابشن 14، عناوين 39، أخرى 18 (إجمالي 71)"},"oq.2":{"pass":true,"measured":true,"status":"pass","evidence":"مؤسسات=7 ['aquaenergyexpo.com', 'arabcont.com', 'bauer.de', 'egyts.org', 'eib.org', 'gihub.org']"},"oq.3":{"pass":true,"measured":true,"status":"pass","evidence":"غير ويكيميديا=6 ['aquaenergyexpo.com', 'arabcont.com', 'bauer.de', 'egyts.org', 'eib.org', 'gihub.org']"},"oq.4":{"pass":true,"measured":true,"status":"pass","evidence":"روابط داخلية=7 · رابط الرئيسية=True"},"oq.5":{"pass":true,"measured":true,"status":"pass","evidence":"جملة × أو ÷ بناتج=True"},"oq.5b":{"pass":true,"measured":true,"status":"pass","evidence":"جملة بأي عملية بناتج=True"},"oq.6":{"pass":true,"measured":true,"status":"pass","evidence":"روابط ميتة (داخلي+خارجي)=لا"},"oq.7":{"pass":true,"measured":true,"status":"pass","evidence":"روابط داخلة=2"},"oq.8":{"pass":true,"measured":true,"status":"pass","evidence":"تكرار العنوان=1"},"oq.9":{"pass":true,"measured":true,"status":"pass","evidence":"canonical=https://cairoontheline.blogspot.com/2026/12/blog-post_12.html"},"oq.10":{"pass":true,"measured":true,"status":"pass","evidence":"lang=ar dir=rtl"},"oq.11":{"pass":true,"measured":true,"status":"pass","evidence":"مصادر مميزة=12 · نطاقات فوق السقف 1=صفر"},"oq.12":{"pass":true,"measured":true,"status":"pass","evidence":"شكل واحد بـalt وصفي=True · صور=5 (المعلومة والترخيص مراجعة بشرية)"}},"calc_review":[{"sentence":"وبالضرب: 285,000 × 1.2 = 342,000 متر مكعب خرسانة في حواجز المحطات، وده اللي بيخلي الحساب الهندسي مش تقديري","numbers":["285,000","1.2","342,000"],"units":["متر"],"sign":"=","ops":["×"]}],"checks":{"oq.1":true,"oq.2":true,"oq.3":true,"oq.4":true,"oq.5":true,"oq.5b":true,"oq.6":true,"oq.7":true,"oq.8":true,"oq.9":true,"oq.10":true,"oq.11":true,"oq.12":true},"core":["oq.1","oq.2","oq.3","oq.4","oq.5","oq.6","oq.7","oq.8","oq.9","oq.10","oq.11","oq.12"]},{"url":"https://cairoontheline.blogspot.com/2026/12/cairo-metro-student-subscription.html","type":"article","type_label":"مقال","sitemap":"include_if_pass","status":200,"type_why":"قاعدة URL لبلوجر: ^/\\d{4}/\\d{2}/[^/]+\\.html$","eligible":false,"declared_type":null,"unclassified":false,"type_source":"url_rule","type_conflict":null,"passed_oq":11,"passed_oq_any":12,"body_words":1115,"excluded_words":{"lists":313,"tables":33,"captions":14,"headings":38,"cta":0,"sources":0,"other":18,"total":416},"words":1416,"words_independent":1661,"count_mismatch":true,"title":"اشتراك الطلبة في المترو: الأوراق المطلوبة والخطوات بالتفصيل | عالم واحد","reasons":[{"id":"oq.1","title":"1200 كلمة على الأقل","status":"fail","evidence":"كلمات المتن التحريري=1115 (الحد 1200) · مستثنى: قوايم 313، جداول 33، كابشن 14، عناوين 38، أخرى 18 (إجمالي 416)"}],"warnings":[],"oq":{"oq.1":{"pass":false,"measured":true,"status":"fail","evidence":"كلمات المتن التحريري=1115 (الحد 1200) · مستثنى: قوايم 313، جداول 33، كابشن 14، عناوين 38، أخرى 18 (إجمالي 416)"},"oq.2":{"pass":true,"measured":true,"status":"pass","evidence":"مؤسسات=6 ['ahram.org.eg', 'almasryalyoum.com', 'cairometro.gov.eg', 'urbanrail.net', 'wikimedia.org', 'youm7.com']"},"oq.3":{"pass":true,"measured":true,"status":"pass","evidence":"غير ويكيميديا=5 ['ahram.org.eg', 'almasryalyoum.com', 'cairometro.gov.eg', 'urbanrail.net', 'youm7.com']"},"oq.4":{"pass":true,"measured":true,"status":"pass","evidence":"روابط داخلية=9 · رابط الرئيسية=True"},"oq.5":{"pass":true,"measured":true,"status":"pass","evidence":"جملة × أو ÷ بناتج=True"},"oq.5b":{"pass":true,"measured":true,"status":"pass","evidence":"جملة بأي عملية بناتج=True"},"oq.6":{"pass":true,"measured":true,"status":"pass","evidence":"روابط ميتة (داخلي+خارجي)=لا"},"oq.7":{"pass":true,"measured":true,"status":"pass","evidence":"روابط داخلة=7"},"oq.8":{"pass":true,"measured":true,"status":"pass","evidence":"تكرار العنوان=1"},"oq.9":{"pass":true,"measured":true,"status":"pass","evidence":"canonical=https://cairoontheline.blogspot.com/2026/12/cairo-metro-student-subscription.html"},"oq.10":{"pass":true,"measured":true,"status":"pass","evidence":"lang=ar dir=rtl"},"oq.11":{"pass":true,"measured":true,"status":"pass","evidence":"مصادر مميزة=11 · نطاقات فوق السقف 1=صفر"},"oq.12":{"pass":true,"measured":true,"status":"pass","evidence":"شكل واحد بـalt وصفي=True · صور=6 (المعلومة والترخيص مراجعة بشرية)"}},"calc_review":[{"sentence":"وأقل عدد رحلات لازم تعمله عشان الاشتراك يساوي التذكرة: منطقة واحدة: 150 ÷ 10 = 15 رحلة في 3 شهور، يعني 8 أيام رايح راجع","numbers":["150","10","15","3","8"],"units":["أيام"],"sign":"=","ops":["÷"]},{"sentence":"منطقتين: 200 ÷ 12 = 16.7 رحلة، يعني 9 أيام","numbers":["200","12","16.7","9"],"units":["أيام"],"sign":"=","ops":["÷"]},{"sentence":"تلات مناطق: 250 ÷ 15 = 16.7 رحلة، يعني 9 أيام","numbers":["250","15","16.7","9"],"units":["أيام"],"sign":"=","ops":["÷"]},{"sentence":"أربع مناطق: 300 ÷ 20 = 15 رحلة، يعني 8 أيام","numbers":["300","20","15","8"],"units":["أيام"],"sign":"=","ops":["÷"]}],"checks":{"oq.1":false,"oq.2":true,"oq.3":true,"oq.4":true,"oq.5":true,"oq.5b":true,"oq.6":true,"oq.7":true,"oq.8":true,"oq.9":true,"oq.10":true,"oq.11":true,"oq.12":true},"core":["oq.1","oq.2","oq.3","oq.4","oq.5","oq.6","oq.7","oq.8","oq.9","oq.10","oq.11","oq.12"]},{"url":"https://cairoontheline.blogspot.com/2026/12/cairo-metro-monthly-pass.html","type":"article","type_label":"مقال","sitemap":"include_if_pass","status":200,"type_why":"قاعدة URL لبلوجر: ^/\\d{4}/\\d{2}/[^/]+\\.html$","eligible":false,"declared_type":null,"unclassified":false,"type_source":"url_rule","type_conflict":null,"passed_oq":11,"passed_oq_any":12,"body_words":1194,"excluded_words":{"lists":301,"tables":33,"captions":14,"headings":37,"cta":0,"sources":0,"other":18,"total":403},"words":1466,"words_independent":1792,"count_mismatch":true,"title":"الاشتراك الشهري والربع سنوي والسنوي في المترو: الأرقام وخطوات الاستخراج | عالم واحد","reasons":[{"id":"oq.1","title":"1200 كلمة على الأقل","status":"fail","evidence":"كلمات المتن التحريري=1194 (الحد 1200) · مستثنى: قوايم 301، جداول 33، كابشن 14، عناوين 37، أخرى 18 (إجمالي 403)"}],"warnings":[],"oq":{"oq.1":{"pass":false,"measured":true,"status":"fail","evidence":"كلمات المتن التحريري=1194 (الحد 1200) · مستثنى: قوايم 301، جداول 33، كابشن 14، عناوين 37، أخرى 18 (إجمالي 403)"},"oq.2":{"pass":true,"measured":true,"status":"pass","evidence":"مؤسسات=7 ['ahram.org.eg', 'cairo.gov.eg', 'cairometro.gov.eg', 'unhabitat.org', 'urbanrail.net', 'wikimedia.org']"},"oq.3":{"pass":true,"measured":true,"status":"pass","evidence":"غير ويكيميديا=5 ['ahram.org.eg', 'cairo.gov.eg', 'cairometro.gov.eg', 'unhabitat.org', 'urbanrail.net']"},"oq.4":{"pass":true,"measured":true,"status":"pass","evidence":"روابط داخلية=9 · رابط الرئيسية=True"},"oq.5":{"pass":true,"measured":true,"status":"pass","evidence":"جملة × أو ÷ بناتج=True"},"oq.5b":{"pass":true,"measured":true,"status":"pass","evidence":"جملة بأي عملية بناتج=True"},"oq.6":{"pass":true,"measured":true,"status":"pass","evidence":"روابط ميتة (داخلي+خارجي)=لا"},"oq.7":{"pass":true,"measured":true,"status":"pass","evidence":"روابط داخلة=7"},"oq.8":{"pass":true,"measured":true,"status":"pass","evidence":"تكرار العنوان=1"},"oq.9":{"pass":true,"measured":true,"status":"pass","evidence":"canonical=https://cairoontheline.blogspot.com/2026/12/cairo-metro-monthly-pass.html"},"oq.10":{"pass":true,"measured":true,"status":"pass","evidence":"lang=ar dir=rtl"},"oq.11":{"pass":true,"measured":true,"status":"pass","evidence":"مصادر مميزة=12 · نطاقات فوق السقف 1=صفر"},"oq.12":{"pass":true,"measured":true,"status":"pass","evidence":"شكل واحد بـalt وصفي=True · صور=6 (المعلومة والترخيص مراجعة بشرية)"}},"calc_review":[{"sentence":"الربع سنوي بيوفر حوالي 11% إضافية فوق الشهري، لأن 1045 ÷ 3 = 348 جنيه في الشهر بدل 390","numbers":["11","1045","3","348","390"],"units":["%","جنيه"],"sign":"=","ops":["÷"]},{"sentence":"eg وفي حسبة تانية للسنوي: 5100 جنيه لخطين ÷ 12 شهر = 425 جنيه في الشهر","numbers":["5100","12","425"],"units":["جنيه"],"sign":"=","ops":["÷"]}],"checks":{"oq.1":false,"oq.2":true,"oq.3":true,"oq.4":true,"oq.5":true,"oq.5b":true,"oq.6":true,"oq.7":true,"oq.8":true,"oq.9":true,"oq.10":true,"oq.11":true,"oq.12":true},"core":["oq.1","oq.2","oq.3","oq.4","oq.5","oq.6","oq.7","oq.8","oq.9","oq.10","oq.11","oq.12"]},{"url":"https://cairoontheline.blogspot.com/2026/12/cairo-metro-line-1.html","type":"article","type_label":"مقال","sitemap":"include_if_pass","status":200,"type_why":"قاعدة URL لبلوجر: ^/\\d{4}/\\d{2}/[^/]+\\.html$","eligible":true,"declared_type":null,"unclassified":false,"type_source":"url_rule","type_conflict":null,"passed_oq":12,"passed_oq_any":13,"body_words":1345,"excluded_words":{"lists":177,"tables":41,"captions":14,"headings":46,"cta":0,"sources":0,"other":18,"total":296},"words":1508,"words_independent":1793,"count_mismatch":true,"title":"الخط الأول: من حلوان للمرج الجديدة، الاتجاهات والمواعيد | عالم واحد","reasons":[],"warnings":[],"oq":{"oq.1":{"pass":true,"measured":true,"status":"pass","evidence":"كلمات المتن التحريري=1345 (الحد 1200) · مستثنى: قوايم 177، جداول 41، كابشن 14، عناوين 46، أخرى 18 (إجمالي 296)"},"oq.2":{"pass":true,"measured":true,"status":"pass","evidence":"مؤسسات=7 ['cairo.gov.eg', 'cairometro.gov.eg', 'eib.org', 'railway-technology.com', 'urbanrail.net', 'wikimedia.org']"},"oq.3":{"pass":true,"measured":true,"status":"pass","evidence":"غير ويكيميديا=5 ['cairo.gov.eg', 'cairometro.gov.eg', 'eib.org', 'railway-technology.com', 'urbanrail.net']"},"oq.4":{"pass":true,"measured":true,"status":"pass","evidence":"روابط داخلية=11 · رابط الرئيسية=True"},"oq.5":{"pass":true,"measured":true,"status":"pass","evidence":"جملة × أو ÷ بناتج=True"},"oq.5b":{"pass":true,"measured":true,"status":"pass","evidence":"جملة بأي عملية بناتج=True"},"oq.6":{"pass":true,"measured":true,"status":"pass","evidence":"روابط ميتة (داخلي+خارجي)=لا"},"oq.7":{"pass":true,"measured":true,"status":"pass","evidence":"روابط داخلة=9"},"oq.8":{"pass":true,"measured":true,"status":"pass","evidence":"تكرار العنوان=1"},"oq.9":{"pass":true,"measured":true,"status":"pass","evidence":"canonical=https://cairoontheline.blogspot.com/2026/12/cairo-metro-line-1.html"},"oq.10":{"pass":true,"measured":true,"status":"pass","evidence":"lang=ar dir=rtl"},"oq.11":{"pass":true,"measured":true,"status":"pass","evidence":"مصادر مميزة=12 · نطاقات فوق السقف 1=صفر"},"oq.12":{"pass":true,"measured":true,"status":"pass","evidence":"شكل واحد بـalt وصفي=True · صور=6 (المعلومة والترخيص مراجعة بشرية)"}},"calc_review":[{"sentence":"لو جمعت أطوال المراحل التلاتة: 29 + 14 + 1.3 = 44.3 كيلومتر","numbers":["29","14","1.3","44.3"],"units":["كيلومتر","متر"],"sign":"=","ops":["+"]},{"sentence":".3 ÷ 35 السعة النظرية اليومية ≈ 1.29 مليون راكب 500 رحلة × 2583 راكب اللي بيطلع من الجدول ده حاجة مهمة: القطار بيستخدم 42% بس من سرعته القصوى في الم","numbers":["3","35","1.29","500","2583","42"],"units":["%","مل","مليون"],"sign":"≈","ops":["×","÷"]}],"checks":{"oq.1":true,"oq.2":true,"oq.3":true,"oq.4":true,"oq.5":true,"oq.5b":true,"oq.6":true,"oq.7":true,"oq.8":true,"oq.9":true,"oq.10":true,"oq.11":true,"oq.12":true},"core":["oq.1","oq.2","oq.3","oq.4","oq.5","oq.6","oq.7","oq.8","oq.9","oq.10","oq.11","oq.12"]},{"url":"https://cairoontheline.blogspot.com/search/label/%D8%A7%D9%84%D9%85%D8%AA%D8%B1%D9%88","type":"category","type_label":"فئة","sitemap":"include_if_pass","status":200,"type_why":"قاعدة URL لبلوجر: ^/search(/label/.*)?/?$","eligible":false,"declared_type":null,"unclassified":false,"type_source":"url_rule","type_conflict":null,"passed_oq":7,"passed_oq_any":7,"body_words":0,"excluded_words":{"lists":0,"tables":0,"captions":0,"headings":0,"cta":275,"sources":0,"other":0,"total":275},"words":45,"words_independent":51,"count_mismatch":true,"title":"القاهرة على الخط | عالم واحد","reasons":[{"id":"pt.cat_intro","title":"pt.cat_intro","status":"fail","evidence":"لا"},{"id":"pt.cat_items_described","title":"pt.cat_items_described","status":"fail","evidence":"لا"}],"warnings":[{"id":"pt.cat_quality","title":"pt.cat_quality","status":"not measured","evidence":"غير مقيس: محتاج مراجعة بشرية"}],"oq":{"pt.status":{"pass":true,"measured":true,"status":"pass","evidence":"نعم"},"pt.canonical":{"pass":true,"measured":true,"status":"pass","evidence":"نعم"},"pt.title":{"pass":true,"measured":true,"status":"pass","evidence":"نعم"},"pt.desc":{"pass":true,"measured":true,"status":"pass","evidence":"نعم"},"pt.hreflang":{"pass":true,"measured":true,"status":"pass","evidence":"نعم"},"pt.cat_intro":{"pass":false,"measured":true,"status":"fail","evidence":"لا"},"pt.cat_items_described":{"pass":false,"measured":true,"status":"fail","evidence":"لا"},"pt.cat_quality":{"pass":null,"measured":false,"status":"not_measured","evidence":"غير مقيس: محتاج مراجعة بشرية"},"oq.6":{"pass":true,"measured":true,"status":"pass","evidence":"نعم"},"oq.12":{"pass":true,"measured":true,"status":"pass","evidence":"نعم"}},"calc_review":[],"checks":{"pt.status":true,"pt.canonical":true,"pt.title":true,"pt.desc":true,"pt.hreflang":true,"pt.cat_intro":false,"pt.cat_items_described":false,"pt.cat_quality":null,"oq.6":true,"oq.12":true},"core":["pt.status","pt.canonical","pt.title","pt.desc","pt.hreflang","pt.cat_intro","pt.cat_items_described","pt.cat_quality","oq.6","oq.12"]},{"url":"https://cairoontheline.blogspot.com/2026/12/cairo-metro-line-2.html","type":"article","type_label":"مقال","sitemap":"include_if_pass","status":200,"type_why":"قاعدة URL لبلوجر: ^/\\d{4}/\\d{2}/[^/]+\\.html$","eligible":true,"declared_type":null,"unclassified":false,"type_source":"url_rule","type_conflict":null,"passed_oq":12,"passed_oq_any":13,"body_words":1309,"excluded_words":{"lists":208,"tables":41,"captions":14,"headings":33,"cta":0,"sources":0,"other":18,"total":314},"words":1503,"words_independent":1752,"count_mismatch":true,"title":"الخط الثاني: شبرا الخيمة والمنيب في 38 دقيقة | عالم واحد","reasons":[],"warnings":[],"oq":{"oq.1":{"pass":true,"measured":true,"status":"pass","evidence":"كلمات المتن التحريري=1309 (الحد 1200) · مستثنى: قوايم 208، جداول 41، كابشن 14، عناوين 33، أخرى 18 (إجمالي 314)"},"oq.2":{"pass":true,"measured":true,"status":"pass","evidence":"مؤسسات=7 ['cairo.gov.eg', 'cairometro.gov.eg', 'egypttoday.com', 'moic.gov.eg', 'railway-technology.com', 'wikimedia.org']"},"oq.3":{"pass":true,"measured":true,"status":"pass","evidence":"غير ويكيميديا=5 ['cairo.gov.eg', 'cairometro.gov.eg', 'egypttoday.com', 'moic.gov.eg', 'railway-technology.com']"},"oq.4":{"pass":true,"measured":true,"status":"pass","evidence":"روابط داخلية=9 · رابط الرئيسية=True"},"oq.5":{"pass":true,"measured":true,"status":"pass","evidence":"جملة × أو ÷ بناتج=True"},"oq.5b":{"pass":true,"measured":true,"status":"pass","evidence":"جملة بأي عملية بناتج=True"},"oq.6":{"pass":true,"measured":true,"status":"pass","evidence":"روابط ميتة (داخلي+خارجي)=لا"},"oq.7":{"pass":true,"measured":true,"status":"pass","evidence":"روابط داخلة=8"},"oq.8":{"pass":true,"measured":true,"status":"pass","evidence":"تكرار العنوان=1"},"oq.9":{"pass":true,"measured":true,"status":"pass","evidence":"canonical=https://cairoontheline.blogspot.com/2026/12/cairo-metro-line-2.html"},"oq.10":{"pass":true,"measured":true,"status":"pass","evidence":"lang=ar dir=rtl"},"oq.11":{"pass":true,"measured":true,"status":"pass","evidence":"مصادر مميزة=13 · نطاقات فوق السقف 1=صفر"},"oq.12":{"pass":true,"measured":true,"status":"pass","evidence":"شكل واحد بـalt وصفي=True · صور=5 (المعلومة والترخيص مراجعة بشرية)"}},"calc_review":[{"sentence":"لو تقدر تحوّل مشوار واحد يوميًا من مواصلة تانية للمترو، هيكون أنهي مشوار؟ حسابنا: 21.6 كم ÷ 38 دقيقة = 0.57 كم في الدقيقة في المتوسط على مدار الرحلة","numbers":["21.6","38","0.57"],"units":["دقيقة","كم"],"sign":"=","ops":["÷"]}],"checks":{"oq.1":true,"oq.2":true,"oq.3":true,"oq.4":true,"oq.5":true,"oq.5b":true,"oq.6":true,"oq.7":true,"oq.8":true,"oq.9":true,"oq.10":true,"oq.11":true,"oq.12":true},"core":["oq.1","oq.2","oq.3","oq.4","oq.5","oq.6","oq.7","oq.8","oq.9","oq.10","oq.11","oq.12"]},{"url":"https://cairoontheline.blogspot.com/2026/12/monorail-lrt-subscriptions.html","type":"article","type_label":"مقال","sitemap":"include_if_pass","status":200,"type_why":"قاعدة URL لبلوجر: ^/\\d{4}/\\d{2}/[^/]+\\.html$","eligible":false,"declared_type":null,"unclassified":false,"type_source":"url_rule","type_conflict":null,"passed_oq":11,"passed_oq_any":12,"body_words":1306,"excluded_words":{"lists":65,"tables":25,"captions":17,"headings":66,"cta":0,"sources":0,"other":18,"total":191},"words":1289,"words_independent":1636,"count_mismatch":true,"title":"المونوريل والقطار الخفيف: فين تشترك، وإزاي تدفع، والفرق عن المترو | عالم واحد","reasons":[{"id":"oq.11","title":"تكرار النطاق — سقف 1 URLs","status":"fail","evidence":"مصادر مميزة=18 · نطاقات فوق السقف 1=almasryalyoum.com×2, masrawy.com×2"}],"warnings":[],"oq":{"oq.1":{"pass":true,"measured":true,"status":"pass","evidence":"كلمات المتن التحريري=1306 (الحد 1200) · مستثنى: قوايم 65، جداول 25، كابشن 17، عناوين 66، أخرى 18 (إجمالي 191)"},"oq.2":{"pass":true,"measured":true,"status":"pass","evidence":"مؤسسات=10 ['almasryalyoum.com', 'cairometro.gov.eg', 'creativecommons.org', 'elbalad.news', 'itdp.org', 'masrawy.com']"},"oq.3":{"pass":true,"measured":true,"status":"pass","evidence":"غير ويكيميديا=9 ['almasryalyoum.com', 'cairometro.gov.eg', 'creativecommons.org', 'elbalad.news', 'itdp.org', 'masrawy.com']"},"oq.4":{"pass":true,"measured":true,"status":"pass","evidence":"روابط داخلية=9 · رابط الرئيسية=True"},"oq.5":{"pass":true,"measured":true,"status":"pass","evidence":"جملة × أو ÷ بناتج=True"},"oq.5b":{"pass":true,"measured":true,"status":"pass","evidence":"جملة بأي عملية بناتج=True"},"oq.6":{"pass":true,"measured":true,"status":"pass","evidence":"روابط ميتة (داخلي+خارجي)=لا"},"oq.7":{"pass":true,"measured":true,"status":"pass","evidence":"روابط داخلة=3"},"oq.8":{"pass":true,"measured":true,"status":"pass","evidence":"تكرار العنوان=1"},"oq.9":{"pass":true,"measured":true,"status":"pass","evidence":"canonical=https://cairoontheline.blogspot.com/2026/12/monorail-lrt-subscriptions.html"},"oq.10":{"pass":true,"measured":true,"status":"pass","evidence":"lang=ar dir=rtl"},"oq.11":{"pass":false,"measured":true,"status":"fail","evidence":"مصادر مميزة=18 · نطاقات فوق السقف 1=almasryalyoum.com×2, masrawy.com×2"},"oq.12":{"pass":true,"measured":true,"status":"pass","evidence":"شكل واحد بـalt وصفي=True · صور=6 (المعلومة والترخيص مراجعة بشرية)"}},"calc_review":[{"sentence":"وبالقسمة: 2,400 ÷ 60 = 40 جنيه للرحلة بالاشتراك الشهري، مقابل 80 جنيه للتذكرة العادية","numbers":["2,400","60","40","80"],"units":["جنيه"],"sign":"=","ops":["÷"]},{"sentence":"ولو راكب 22 يوم في الشهر على الخط الكامل: 80 × 2 × 22 = 3,520 جنيه شهريًا، مقابل 3,200 على 20 يوم — الفرق 320 جنيه من يومين زيادة بس","numbers":["22","80","2","22","3,520","3,200","20","320"],"units":["جنيه","يوم"],"sign":"=","ops":["×"]}],"checks":{"oq.1":true,"oq.2":true,"oq.3":true,"oq.4":true,"oq.5":true,"oq.5b":true,"oq.6":true,"oq.7":true,"oq.8":true,"oq.9":true,"oq.10":true,"oq.11":false,"oq.12":true},"core":["oq.1","oq.2","oq.3","oq.4","oq.5","oq.6","oq.7","oq.8","oq.9","oq.10","oq.11","oq.12"]},{"url":"https://cairoontheline.blogspot.com/2026/12/cairo-metro-ticket-fares.html","type":"article","type_label":"مقال","sitemap":"include_if_pass","status":200,"type_why":"قاعدة URL لبلوجر: ^/\\d{4}/\\d{2}/[^/]+\\.html$","eligible":false,"declared_type":null,"unclassified":false,"type_source":"url_rule","type_conflict":null,"passed_oq":11,"passed_oq_any":12,"body_words":1311,"excluded_words":{"lists":133,"tables":42,"captions":16,"headings":47,"cta":0,"sources":0,"other":18,"total":256},"words":1440,"words_independent":1720,"count_mismatch":true,"title":"تعريفة تذاكر المترو: إزاي تعرف تمن الرحلة قبل ما تدخل المحطة | عالم واحد","reasons":[{"id":"oq.11","title":"تكرار النطاق — سقف 1 URLs","status":"fail","evidence":"مصادر مميزة=14 · نطاقات فوق السقف 1=cairometro.gov.eg×3"}],"warnings":[],"oq":{"oq.1":{"pass":true,"measured":true,"status":"pass","evidence":"كلمات المتن التحريري=1311 (الحد 1200) · مستثنى: قوايم 133، جداول 42، كابشن 16، عناوين 47، أخرى 18 (إجمالي 256)"},"oq.2":{"pass":true,"measured":true,"status":"pass","evidence":"مؤسسات=7 ['cairo.gov.eg', 'cairometro.gov.eg', 'egypttoday.com', 'itdp.org', 'urbanrail.net', 'wikimedia.org']"},"oq.3":{"pass":true,"measured":true,"status":"pass","evidence":"غير ويكيميديا=5 ['cairo.gov.eg', 'cairometro.gov.eg', 'egypttoday.com', 'itdp.org', 'urbanrail.net']"},"oq.4":{"pass":true,"measured":true,"status":"pass","evidence":"روابط داخلية=10 · رابط الرئيسية=True"},"oq.5":{"pass":true,"measured":true,"status":"pass","evidence":"جملة × أو ÷ بناتج=True"},"oq.5b":{"pass":true,"measured":true,"status":"pass","evidence":"جملة بأي عملية بناتج=True"},"oq.6":{"pass":true,"measured":true,"status":"pass","evidence":"روابط ميتة (داخلي+خارجي)=لا"},"oq.7":{"pass":true,"measured":true,"status":"pass","evidence":"روابط داخلة=12"},"oq.8":{"pass":true,"measured":true,"status":"pass","evidence":"تكرار العنوان=1"},"oq.9":{"pass":true,"measured":true,"status":"pass","evidence":"canonical=https://cairoontheline.blogspot.com/2026/12/cairo-metro-ticket-fares.html"},"oq.10":{"pass":true,"measured":true,"status":"pass","evidence":"lang=ar dir=rtl"},"oq.11":{"pass":false,"measured":true,"status":"fail","evidence":"مصادر مميزة=14 · نطاقات فوق السقف 1=cairometro.gov.eg×3"},"oq.12":{"pass":true,"measured":true,"status":"pass","evidence":"شكل واحد بـalt وصفي=True · صور=6 (المعلومة والترخيص مراجعة بشرية)"}},"calc_review":[{"sentence":"وبالقسمة: 20 ÷ 39 = 0.51 جنيه للمحطة في أطول شريحة، مقابل 10 ÷ 9 = 1.11 جنيه للمحطة في أول شريحة، والفرق ده هو اللي بيفسّر الجملة اللي فوق","numbers":["20","39","0.51","10","9","1.11"],"units":["جنيه"],"sign":"=","ops":["÷"]}],"checks":{"oq.1":true,"oq.2":true,"oq.3":true,"oq.4":true,"oq.5":true,"oq.5b":true,"oq.6":true,"oq.7":true,"oq.8":true,"oq.9":true,"oq.10":true,"oq.11":false,"oq.12":true},"core":["oq.1","oq.2","oq.3","oq.4","oq.5","oq.6","oq.7","oq.8","oq.9","oq.10","oq.11","oq.12"]},{"url":"https://cairoontheline.blogspot.com/2026/12/cairo-metro-smart-card.html","type":"article","type_label":"مقال","sitemap":"include_if_pass","status":200,"type_why":"قاعدة URL لبلوجر: ^/\\d{4}/\\d{2}/[^/]+\\.html$","eligible":true,"declared_type":null,"unclassified":false,"type_source":"url_rule","type_conflict":null,"passed_oq":12,"passed_oq_any":13,"body_words":1285,"excluded_words":{"lists":230,"tables":14,"captions":16,"headings":47,"cta":0,"sources":0,"other":18,"total":325},"words":1474,"words_independent":1754,"count_mismatch":true,"title":"الكارت الذكي والمحفظة النقدية: بديل التذكرة الورقية | عالم واحد","reasons":[],"warnings":[],"oq":{"oq.1":{"pass":true,"measured":true,"status":"pass","evidence":"كلمات المتن التحريري=1285 (الحد 1200) · مستثنى: قوايم 230، جداول 14، كابشن 16، عناوين 47، أخرى 18 (إجمالي 325)"},"oq.2":{"pass":true,"measured":true,"status":"pass","evidence":"مؤسسات=7 ['afd.fr', 'ahram.org.eg', 'cairo.gov.eg', 'cairometro.gov.eg', 'urbanrail.net', 'wikimedia.org']"},"oq.3":{"pass":true,"measured":true,"status":"pass","evidence":"غير ويكيميديا=5 ['afd.fr', 'ahram.org.eg', 'cairo.gov.eg', 'cairometro.gov.eg', 'urbanrail.net']"},"oq.4":{"pass":true,"measured":true,"status":"pass","evidence":"روابط داخلية=9 · رابط الرئيسية=True"},"oq.5":{"pass":true,"measured":true,"status":"pass","evidence":"جملة × أو ÷ بناتج=True"},"oq.5b":{"pass":true,"measured":true,"status":"pass","evidence":"جملة بأي عملية بناتج=True"},"oq.6":{"pass":true,"measured":true,"status":"pass","evidence":"روابط ميتة (داخلي+خارجي)=لا"},"oq.7":{"pass":true,"measured":true,"status":"pass","evidence":"روابط داخلة=9"},"oq.8":{"pass":true,"measured":true,"status":"pass","evidence":"تكرار العنوان=1"},"oq.9":{"pass":true,"measured":true,"status":"pass","evidence":"canonical=https://cairoontheline.blogspot.com/2026/12/cairo-metro-smart-card.html"},"oq.10":{"pass":true,"measured":true,"status":"pass","evidence":"lang=ar dir=rtl"},"oq.11":{"pass":true,"measured":true,"status":"pass","evidence":"مصادر مميزة=12 · نطاقات فوق السقف 1=صفر"},"oq.12":{"pass":true,"measured":true,"status":"pass","evidence":"شكل واحد بـalt وصفي=True · صور=6 (المعلومة والترخيص مراجعة بشرية)"}},"calc_review":[{"sentence":"عدد الرحلات في الأسبوع: 4 أفراد × رحلتين = 8 رحلات","numbers":["4","8"],"units":[],"sign":"=","ops":["×"]},{"sentence":"تكلفة الشهر بالتذاكر الورقية: 32 × 12 = 384 جنيه","numbers":["32","12","384"],"units":["جنيه"],"sign":"=","ops":["×"]},{"sentence":"تمن الكارت 80 جنيه، لو وزعناها على أول شهر بس: 80 ÷ 32 = 2.5 جنيه على كل رحلة","numbers":["80","80","32","2.5"],"units":["جنيه"],"sign":"=","ops":["÷"]},{"sentence":"بالكارت = 180 جنيه + 80 جنيه مرة واحدة","numbers":["180","80"],"units":["جنيه"],"sign":"=","ops":["+"]}],"checks":{"oq.1":true,"oq.2":true,"oq.3":true,"oq.4":true,"oq.5":true,"oq.5b":true,"oq.6":true,"oq.7":true,"oq.8":true,"oq.9":true,"oq.10":true,"oq.11":true,"oq.12":true},"core":["oq.1","oq.2","oq.3","oq.4","oq.5","oq.6","oq.7","oq.8","oq.9","oq.10","oq.11","oq.12"]},{"url":"https://cairoontheline.blogspot.com/search/label/%D8%A7%D8%B4%D8%AA%D8%B1%D8%A7%D9%83%D8%A7%D8%AA","type":"category","type_label":"فئة","sitemap":"include_if_pass","status":200,"type_why":"قاعدة URL لبلوجر: ^/search(/label/.*)?/?$","eligible":false,"declared_type":null,"unclassified":false,"type_source":"url_rule","type_conflict":null,"passed_oq":7,"passed_oq_any":7,"body_words":0,"excluded_words":{"lists":0,"tables":0,"captions":0,"headings":0,"cta":90,"sources":0,"other":0,"total":90},"words":43,"words_independent":45,"count_mismatch":true,"title":"القاهرة على الخط | عالم واحد","reasons":[{"id":"pt.cat_intro","title":"pt.cat_intro","status":"fail","evidence":"لا"},{"id":"pt.cat_items_described","title":"pt.cat_items_described","status":"fail","evidence":"لا"}],"warnings":[{"id":"pt.cat_quality","title":"pt.cat_quality","status":"not measured","evidence":"غير مقيس: محتاج مراجعة بشرية"}],"oq":{"pt.status":{"pass":true,"measured":true,"status":"pass","evidence":"نعم"},"pt.canonical":{"pass":true,"measured":true,"status":"pass","evidence":"نعم"},"pt.title":{"pass":true,"measured":true,"status":"pass","evidence":"نعم"},"pt.desc":{"pass":true,"measured":true,"status":"pass","evidence":"نعم"},"pt.hreflang":{"pass":true,"measured":true,"status":"pass","evidence":"نعم"},"pt.cat_intro":{"pass":false,"measured":true,"status":"fail","evidence":"لا"},"pt.cat_items_described":{"pass":false,"measured":true,"status":"fail","evidence":"لا"},"pt.cat_quality":{"pass":null,"measured":false,"status":"not_measured","evidence":"غير مقيس: محتاج مراجعة بشرية"},"oq.6":{"pass":true,"measured":true,"status":"pass","evidence":"نعم"},"oq.12":{"pass":true,"measured":true,"status":"pass","evidence":"نعم"}},"calc_review":[],"checks":{"pt.status":true,"pt.canonical":true,"pt.title":true,"pt.desc":true,"pt.hreflang":true,"pt.cat_intro":false,"pt.cat_items_described":false,"pt.cat_quality":null,"oq.6":true,"oq.12":true},"core":["pt.status","pt.canonical","pt.title","pt.desc","pt.hreflang","pt.cat_intro","pt.cat_items_described","pt.cat_quality","oq.6","oq.12"]},{"url":"https://cairoontheline.blogspot.com/2026/12/blog-post_10.html","type":"article","type_label":"مقال","sitemap":"include_if_pass","status":200,"type_why":"قاعدة URL لبلوجر: ^/\\d{4}/\\d{2}/[^/]+\\.html$","eligible":true,"declared_type":null,"unclassified":false,"type_source":"url_rule","type_conflict":null,"passed_oq":12,"passed_oq_any":13,"body_words":1641,"excluded_words":{"lists":0,"tables":0,"captions":16,"headings":48,"cta":0,"sources":0,"other":18,"total":82},"words":1745,"words_independent":1832,"count_mismatch":true,"title":"ليه المترو بيقف أطول في بعض المحطات؟ | عالم واحد","reasons":[],"warnings":[],"oq":{"oq.1":{"pass":true,"measured":true,"status":"pass","evidence":"كلمات المتن التحريري=1641 (الحد 1200) · مستثنى: كابشن 16، عناوين 48، أخرى 18 (إجمالي 82)"},"oq.2":{"pass":true,"measured":true,"status":"pass","evidence":"مؤسسات=6 ['cairometro.gov.eg', 'mdpi.com', 'springer.com', 'trm.dk', 'wikimedia.org', 'witpress.com']"},"oq.3":{"pass":true,"measured":true,"status":"pass","evidence":"غير ويكيميديا=5 ['cairometro.gov.eg', 'mdpi.com', 'springer.com', 'trm.dk', 'witpress.com']"},"oq.4":{"pass":true,"measured":true,"status":"pass","evidence":"روابط داخلية=8 · رابط الرئيسية=True"},"oq.5":{"pass":true,"measured":true,"status":"pass","evidence":"جملة × أو ÷ بناتج=True"},"oq.5b":{"pass":true,"measured":true,"status":"pass","evidence":"جملة بأي عملية بناتج=True"},"oq.6":{"pass":true,"measured":true,"status":"pass","evidence":"روابط ميتة (داخلي+خارجي)=لا"},"oq.7":{"pass":true,"measured":true,"status":"pass","evidence":"روابط داخلة=1"},"oq.8":{"pass":true,"measured":true,"status":"pass","evidence":"تكرار العنوان=1"},"oq.9":{"pass":true,"measured":true,"status":"pass","evidence":"canonical=https://cairoontheline.blogspot.com/2026/12/blog-post_10.html"},"oq.10":{"pass":true,"measured":true,"status":"pass","evidence":"lang=ar dir=rtl"},"oq.11":{"pass":true,"measured":true,"status":"pass","evidence":"مصادر مميزة=11 · نطاقات فوق السقف 1=صفر"},"oq.12":{"pass":true,"measured":true,"status":"pass","evidence":"شكل واحد بـalt وصفي=True · صور=5 (المعلومة والترخيص مراجعة بشرية)"}},"calc_review":[{"sentence":"لو كل وقفة زادت 5 ثواني بس، يعني 34 × 5 = 170 ثانية، يعني 2 دقيقة و50 ثانية في الاتجاه الواحد","numbers":["5","34","5","170","2","50"],"units":["ثانية","دقيقة"],"sign":"=","ops":["×"]},{"sentence":"دقايق، يعني عشان تحافظ على نفس التقاطر بعد الزيادة دي محتاج قطار زيادة ونص تقريبًا (5.67 ÷ 4 = 1.42)","numbers":["5.67","4","1.42"],"units":[],"sign":"=","ops":["÷"]},{"sentence":"والحساب التاني على الطاقة: 500 رحلة × 2583 راكب = 1.29 مليون مكان راكب في اليوم","numbers":["500","2583","1.29"],"units":["مل","مليون"],"sign":"=","ops":["×"]},{"sentence":"و500 رحلة × 79 دقيقة = 39500 دقيقة قطار، يعني 658 ساعة قطار في اليوم","numbers":["500","79","39500","658"],"units":["دقيقة","ساعة"],"sign":"=","ops":["×"]},{"sentence":"ولو حبينا نحسب نصيب المحطات من الرحلة: لو متوسط الوقفة 40 ثانية، 34 محطة × 40 = 1360 ثانية، يعني 22 دقيقة و40 ثانية من الـ79 دقيقة، حوالي 29٪ من الرحلة القطر واقف","numbers":["40","34","40","1360","22","40","79","29"],"units":["ثانية","دقيقة"],"sign":"=","ops":["×"]}],"checks":{"oq.1":true,"oq.2":true,"oq.3":true,"oq.4":true,"oq.5":true,"oq.5b":true,"oq.6":true,"oq.7":true,"oq.8":true,"oq.9":true,"oq.10":true,"oq.11":true,"oq.12":true},"core":["oq.1","oq.2","oq.3","oq.4","oq.5","oq.6","oq.7","oq.8","oq.9","oq.10","oq.11","oq.12"]}],"fingerprint":"13b71057ae1a95f1:13","spec_hash":"f50ca47a07f6b7ff"}
+{
+ "url": "https://cairoontheline.blogspot.com",
+ "platform": "blogger",
+ "checked_at": "2026-12-18T10:42:06+0000",
+ "checker_version": "1.10.13",
+ "pages_checked": 17,
+ "pages_discovered": 18,
+ "crawl": {
+  "found": 17,
+  "cut": false,
+  "seconds": 73.5,
+  "budget_s": 90,
+  "depth": 3
+ },
+ "google": {
+  "pass": 35,
+  "fail": 14,
+  "not_measured": 6,
+  "na": 1,
+  "pct": 71.4,
+  "band": {
+   "min": 60,
+   "key": "needs_fixes",
+   "label": "محتاج إصلاحات"
+  },
+  "blockers": []
+ },
+ "overqualified": {
+  "pages": 13,
+  "scope": "مقالات بس (type=article)",
+  "pages_all12": 7,
+  "pct": 53.8,
+  "pages_all12_confirmed": 7,
+  "pages_all12_any_operator": 7,
+  "pct_any_operator": 53.8,
+  "note": "all12 = صفر بنود فاشلة بين البنود المقيسة؛ confirmed = ومفيش بند غير مقيس كمان."
+ },
+ "gate": {
+  "merged_number": "مفيش رقم مدمج بالقصد: النتيجة مفصولة بالنوع في by_type",
+  "articles": {
+   "pages": 13,
+   "eligible": 7,
+   "pct": 53.8
+  },
+  "index_pages": {
+   "pages": 0,
+   "eligible": 0,
+   "pct": null
+  },
+  "service_pages": 0,
+  "by_type": {
+   "article": {
+    "pages": 13,
+    "pass": 7,
+    "fail": 6,
+    "not_measured": 0,
+    "unclassified": 0,
+    "type_conflicts": 0,
+    "note": "pass + fail + not_measured = الصفحات المقيسة؛ not_measured مش pass: الرقم ناقص لحد المراجعة."
+   },
+   "category": {
+    "pages": 4,
+    "pass": 0,
+    "fail": 4,
+    "not_measured": 0,
+    "unclassified": 0,
+    "type_conflicts": 0,
+    "note": "pass + fail + not_measured = الصفحات المقيسة؛ not_measured مش pass: الرقم ناقص لحد المراجعة."
+   }
+  },
+  "blocked_pages": 0,
+  "not_yet_article": {
+   "count": 6,
+   "why": [
+    {
+     "url": "https://cairoontheline.blogspot.com/2026/12/cairo-palestinian-police-training-mou.html",
+     "reasons": [
+      "oq.2",
+      "oq.11"
+     ]
+    },
+    {
+     "url": "https://cairoontheline.blogspot.com/2026/12/cairo-metro-riding-rules.html",
+     "reasons": [
+      "oq.11"
+     ]
+    },
+    {
+     "url": "https://cairoontheline.blogspot.com/2026/12/cairo-metro-student-subscription.html",
+     "reasons": [
+      "oq.1"
+     ]
+    },
+    {
+     "url": "https://cairoontheline.blogspot.com/2026/12/cairo-metro-monthly-pass.html",
+     "reasons": [
+      "oq.1"
+     ]
+    },
+    {
+     "url": "https://cairoontheline.blogspot.com/2026/12/monorail-lrt-subscriptions.html",
+     "reasons": [
+      "oq.11"
+     ]
+    },
+    {
+     "url": "https://cairoontheline.blogspot.com/2026/12/cairo-metro-ticket-fares.html",
+     "reasons": [
+      "oq.11"
+     ]
+    }
+   ]
+  },
+  "criteria": [
+   "oq.1",
+   "oq.2",
+   "oq.3",
+   "oq.4",
+   "oq.5b",
+   "oq.6",
+   "oq.7",
+   "oq.8",
+   "oq.9",
+   "oq.10",
+   "oq.11",
+   "oq.12"
+  ],
+  "site_blocker_fails": [],
+  "warnings_note": "أي بند غير مقيس بيظهر كتحذير ومش بيأهل الصفحة تلقائيًا — الأهلية بتتحسب على المقيس بس، والباقي بيظهر في الشاشة."
+ },
+ "items": [
+  {
+   "id": "1.1",
+   "stage": 1,
+   "title": "الموقع يعمل دون أخطاء",
+   "status": "pass",
+   "evidence": "الرئيسية 200 · الصفحات [200, 200, 200, 200, 200, 200, 200, 200, 200, 200, 200, 200, 200, 200, 200, 200, 200]",
+   "blocker": true,
+   "fix": "Blogger: الإعدادات ← الأساسي، وتأكد إن المدونة مش محذوفة ولا معلّقة، وافتح كل صفحة من قائمة الصفحات."
+  },
+  {
+   "id": "1.2",
+   "stage": 1,
+   "title": "HTTPS وشهادة SSL سليمة",
+   "status": "pass",
+   "evidence": "https status=200 error=none",
+   "blocker": true,
+   "fix": "Blogger: الإعدادات ← HTTPS ← متاح: مفعّل."
+  },
+  {
+   "id": "1.3",
+   "stage": 1,
+   "title": "إصدار أساسي موحد للدومين",
+   "status": "pass",
+   "evidence": "www.cairoontheline.blogspot.com status=0 final=https://www.cairoontheline.blogspot.com/",
+   "blocker": false,
+   "fix": "Blogger: عنوان المدونة في الإعدادات هو المصدر الوحيد؛ شيل أي دومين مخصص مكرر."
+  },
+  {
+   "id": "1.4",
+   "stage": 1,
+   "title": "روابط HTTP تحول إلى HTTPS",
+   "status": "pass",
+   "evidence": "http -> 200 https://cairoontheline.blogspot.com/",
+   "blocker": true,
+   "fix": "Blogger: الإعدادات ← HTTPS ← إعادة التوجيه: مفعّل."
+  },
+  {
+   "id": "1.5",
+   "stage": 1,
+   "title": "لا توجد حلقات تحويل",
+   "status": "pass",
+   "evidence": "سلسلة التحويل: [0]",
+   "blocker": false,
+   "fix": "Blogger: شيل الدومين المخصص المكرر أو إعداد HTTPS المتعارض."
+  },
+  {
+   "id": "1.6",
+   "stage": 1,
+   "title": "السيرفر مستقر بلا أخطاء 5xx",
+   "status": "pass",
+   "evidence": "5xx=0 من 18 طلب",
+   "blocker": false,
+   "fix": "Blogger: أخطاء 5xx من المنصة نفسها؛ أعد الفحص بعد ساعة وسجّل النتيجة."
+  },
+  {
+   "id": "1.7",
+   "stage": 1,
+   "title": "الصفحات المهمة تعيد 200",
+   "status": "pass",
+   "evidence": "الرئيسية 200 · الصفحات [200, 200, 200, 200, 200, 200, 200, 200, 200, 200, 200, 200, 200, 200, 200, 200, 200] · sitemap ok",
+   "blocker": true,
+   "fix": "Blogger: تأكد إن كل مقال منشور (مش مسودة) وإن sitemap.xml بيرجع 200."
+  },
+  {
+   "id": "1.8",
+   "stage": 1,
+   "title": "لا صفحات أساسية تتطلب تسجيل دخول",
+   "status": "pass",
+   "evidence": "401/403=[]",
+   "blocker": true,
+   "fix": "Blogger: الإعدادات ← الخصوصية ← «مرئي لمحركات البحث»: مفعّل، والمدونة مش خاصة."
+  },
+  {
+   "id": "2.1",
+   "stage": 2,
+   "title": "robots.txt موجود أو إعداداته صحيحة",
+   "status": "pass",
+   "evidence": "robots.txt 200 · 161 بايت",
+   "blocker": false,
+   "fix": "Blogger: robots.txt بيتولد تلقائيًا؛ إعدادات ← برامج الزحف: متحطش robots مخصص بيمنع."
+  },
+  {
+   "id": "2.2",
+   "stage": 2,
+   "title": "Robots.txt لا يمنع الصفحات المهمة",
+   "status": "pass",
+   "evidence": "Disallow=['Disallow: /search']",
+   "blocker": true,
+   "fix": "Blogger: إعدادات ← برامج الزحف والفهرسة ← robots.txt مخصص: شيل أي Disallow: /."
+  },
+  {
+   "id": "2.3",
+   "stage": 2,
+   "title": "لا يوجد Meta Noindex غير مقصود",
+   "status": "pass",
+   "evidence": "noindex على 0 صفحة مش مؤهلة من الأصل (مسموح) — مفيش صفحة مؤهلة عليها noindex",
+   "blocker": true,
+   "fix": "Blogger: إعدادات ← برامج الزحف ← رؤوس robots مخصصة: شيل noindex، وتأكد إن المدونة مش خاصة."
+  },
+  {
+   "id": "2.4",
+   "stage": 2,
+   "title": "لا يوجد X-Robots-Tag مانع",
+   "status": "pass",
+   "evidence": "X-Robots-Tag noindex=0",
+   "blocker": true,
+   "fix": "Blogger: مش بيتحكم فيه من المدونة؛ لو ظهر فاتصل بالدعم أو غيّر الدومين المخصص."
+  },
+  {
+   "id": "2.5",
+   "stage": 2,
+   "title": "Googlebot يصل إلى المحتوى الأساسي",
+   "status": "pass",
+   "evidence": "Googlebot status=200 bytes=112345 من 112345",
+   "blocker": true,
+   "fix": "Blogger: شيل أي حجب جغرافي أو تحقق قبل المحتوى، وتأكد إن التعليقات مش بتخفي النص."
+  },
+  {
+   "id": "2.6",
+   "stage": 2,
+   "title": "المحتوى الأساسي يظهر لمحرك البحث",
+   "status": "pass",
+   "evidence": "كلمات HTML الخام=11204 (لو الصفحة SPA يبقى محتاج تنفيذ JS)",
+   "blocker": true,
+   "fix": "Blogger: المحتوى في HTML أصلًا؛ لو الصفحة بتعتمد على جافاسكربت خارجي انقل النص للقالب."
+  },
+  {
+   "id": "2.7",
+   "stage": 2,
+   "title": "لا توجد أخطاء Canonical",
+   "status": "pass",
+   "evidence": "ناقص=لا · هوست مختلف=لا",
+   "blocker": true,
+   "fix": "Blogger: canonical بيتولد تلقائي؛ متحطش canonical يدوي على دومين تاني في القالب."
+  },
+  {
+   "id": "2.8",
+   "stage": 2,
+   "title": "كل صفحة أساسية تستخدم Canonical صحيح",
+   "status": "pass",
+   "evidence": "canonical مختلف: لا شيء",
+   "blocker": true,
+   "fix": "Blogger: لو canonical بيشاور على نسخة www والرابط بدونها، ظبط إعداد الدومين."
+  },
+  {
+   "id": "2.9",
+   "stage": 2,
+   "title": "لا صفحات مهمة محجوبة بإعدادات المنصة",
+   "status": "pass",
+   "evidence": "تركيب 2.3+2.4+robots+sitemap",
+   "blocker": true,
+   "fix": "Blogger: راجع الخصوصية وبرامج الزحف مع بعض؛ أي تعارض بينهم بيسد الفهرسة."
+  },
+  {
+   "id": "3.1",
+   "stage": 3,
+   "title": "يوجد Sitemap صحيح",
+   "status": "pass",
+   "evidence": "ملفات [200] · روابط 13",
+   "blocker": false,
+   "fix": "Blogger: sitemap.xml بيتولد تلقائي؛ اتأكد إنه بيرجع 200 وفيه المقالات."
+  },
+  {
+   "id": "3.2",
+   "stage": 3,
+   "title": "Sitemap يحتوي على الصفحات الأساسية فقط",
+   "status": "pass",
+   "evidence": "روابط غير محتوى=لا · مكرر=0",
+   "blocker": false,
+   "fix": "Blogger: استخدم /sitemap.xml الأساسي، وشيل خرائط الصفحات اليدوية الزايدة."
+  },
+  {
+   "id": "3.3",
+   "stage": 3,
+   "title": "الصفحات المهمة مرتبطة بروابط داخلية",
+   "status": "fail",
+   "evidence": "روابط داخلية لكل صفحة=[11, 1, 1, 9, 8, 7, 7, 9, 9, 11, 1, 9, 9, 10, 9, 1, 8]",
+   "blocker": false,
+   "fix": "Blogger: ضيف في كل مقال 3-5 روابط لمقالات تانية في نفس المدونة + رابط الرئيسية."
+  },
+  {
+   "id": "3.4",
+   "stage": 3,
+   "title": "لا توجد صفحات يتيمة مهمة",
+   "status": "pass",
+   "evidence": "10/10 من أحدث روابط الخريطة ليها رابط داخلي",
+   "blocker": false,
+   "fix": "Blogger: الصفحات الثابتة بتحتاج لينك في القائمة أو الفوتر."
+  },
+  {
+   "id": "3.5",
+   "stage": 3,
+   "title": "لا توجد روابط داخلية مكسورة",
+   "status": "pass",
+   "evidence": "فحص 19 داخلي + 40 خارجي · ميت=صفر · غير متحقق(حجب/رفض بوت)=9 · نطاقات بترفض البوتات=لا",
+   "blocker": false,
+   "fix": "Blogger: شيل الروابط المكسورة أو صحّح مسارها."
+  },
+  {
+   "id": "3.6",
+   "stage": 3,
+   "title": "لا توجد سلاسل تحويلات طويلة",
+   "status": "pass",
+   "evidence": "عدد القفزات=0",
+   "blocker": false,
+   "fix": "Blogger: اختار إعداد دومين واحد وHTTPS واحد بس."
+  },
+  {
+   "id": "3.7",
+   "stage": 3,
+   "title": "روابط URL واضحة وثابتة",
+   "status": "na",
+   "evidence": "لا ينطبق وفق شرط التطبيق في standards.json",
+   "blocker": false,
+   "fix": "للمدونات غير العربية: إعدادات المقال ← رابط مخصص، استخدم كلمة مفتاحية بدل الرقم. المدونة العربية التي عناوين مقالاتها بالعربية: لا يلزم تغيير الرابط المولّد."
+  },
+  {
+   "id": "3.8",
+   "stage": 3,
+   "title": "صفحات الفلاتر والبحث لا تنشئ تكرارًا",
+   "status": "pass",
+   "evidence": "/search محجوب=True",
+   "blocker": false,
+   "fix": "Blogger: robots الافتراضي بيحجب /search؛ متشيلهوش."
+  },
+  {
+   "id": "3.9",
+   "stage": 3,
+   "title": "التصنيفات والأقسام منظمة",
+   "status": "pass",
+   "evidence": "صفحة تصنيف rch/label/%D8%A3%D8%AE%D8%A8%D8%A7%D8%B1 = 200",
+   "blocker": false,
+   "fix": "Blogger: استخدم Labels وحط ليها روابط ظاهرة."
+  },
+  {
+   "id": "3.10",
+   "stage": 3,
+   "title": "توجد صفحة 404 مناسبة",
+   "status": "pass",
+   "evidence": "404 status=404 · صفحة بهوية الموقع=True",
+   "blocker": false,
+   "fix": "Blogger: الإعدادات ← الأخطاء والتحويلات ← صفحة 404 مخصصة."
+  },
+  {
+   "id": "4.1",
+   "stage": 4,
+   "title": "كل صفحة لها Title فريد",
+   "status": "fail",
+   "evidence": "14 عنوان مميز من 18",
+   "blocker": false,
+   "fix": "Blogger: عدّل عنوان كل مقال؛ متسيبش عنوان القالب الافتراضي."
+  },
+  {
+   "id": "4.2",
+   "stage": 4,
+   "title": "كل صفحة مهمة لها Meta Description مناسب",
+   "status": "pass",
+   "evidence": "وصف ناقص/قصير على: لا شيء",
+   "blocker": false,
+   "fix": "Blogger: الإعدادات ← ميتا الوسوم ← تفعيل وصف البحث، ووصف لكل مقال."
+  },
+  {
+   "id": "4.3",
+   "stage": 4,
+   "title": "يوجد H1 واضح",
+   "status": "pass",
+   "evidence": "صفحات مش فيها H1 واحد: لا شيء",
+   "blocker": false,
+   "fix": "Blogger: عنوان المقال H1، ومتشيلهوش من القالب."
+  },
+  {
+   "id": "4.4",
+   "stage": 4,
+   "title": "العناوين H2 وH3 منظمة",
+   "status": "fail",
+   "evidence": "H2/H3 لكل صفحة=[(19, 10), (3, 5), (5, 5), (14, 9), (12, 10), (2, 20), (1, 17), (13, 10), (14, 10), (14, 10), (8, 5), (14, 9), (1, 23), (14, 10), (14, 10), (4, 5), (2, 19)]",
+   "blocker": false,
+   "fix": "Blogger: استخدم H2 للأقسام وH3 للتفريعات."
+  },
+  {
+   "id": "4.5",
+   "stage": 4,
+   "title": "المحتوى أصلي ويقدم قيمة",
+   "status": "fail",
+   "evidence": "كلمات=[1456, 49, 49, 1415, 1701, 1638, 1663, 1416, 1466, 1508, 45, 1503, 1289, 1440, 1474, 43, 1745] · نصوص مكررة=1",
+   "blocker": false,
+   "fix": "Blogger: أعد كتابة أو استكمل المقال؛ مفيش لصق من مصدر."
+  },
+  {
+   "id": "4.6",
+   "stage": 4,
+   "title": "المحتوى يجيب عن نية البحث",
+   "status": "not measured",
+   "evidence": "نية البحث تحتاج مراجعة تحريرية؛ القياس الآلي مش دليل",
+   "blocker": false,
+   "fix": "Blogger: راجع المقال بعين السائل: إجابة مباشرة في أول فقرة."
+  },
+  {
+   "id": "4.7",
+   "stage": 4,
+   "title": "لا توجد صفحات فارغة",
+   "status": "fail",
+   "evidence": "صفحات تحت 300 كلمة=['https://cairoontheline.blogspot.com/search/label/%D8%A3%D8%AE%D8%A8%D8%A7%D8%B1', 'https://cairoontheline.blogspot.com/search/label/%D8%A7%D9%84%D9%82%D8%A7%D9%87%D8%B1%D8%A9', 'https://cairoontheline.blogspot.com/search/label/%D8%A7%D9%84%D9%85%D8%AA%D8%B1%D9%88']",
+   "blocker": false,
+   "fix": "Blogger: احذف الصفحات الفارغة أو ادمجها."
+  },
+  {
+   "id": "4.8",
+   "stage": 4,
+   "title": "لا توجد مقالات منسوخة",
+   "status": "fail",
+   "evidence": "نصوص متطابقة بين الصفحات=1",
+   "blocker": false,
+   "fix": "Blogger: اكتب محتوى مختلف لكل مقال، حتى لو نفس الموضوع."
+  },
+  {
+   "id": "4.9",
+   "stage": 4,
+   "title": "الصور محسنة ولها Alt وصفي",
+   "status": "fail",
+   "evidence": "صور بـalt وصفي=40/77",
+   "blocker": false,
+   "fix": "Blogger: في محرر المقال، اضغط الصورة ← خصائص ← نص بديل وصفي."
+  },
+  {
+   "id": "4.10",
+   "stage": 4,
+   "title": "توجد روابط داخلية ذات صلة",
+   "status": "fail",
+   "evidence": "روابط داخلية لكل مقال=[11, 1, 1, 9, 8, 7, 7, 9, 9, 11, 1, 9, 9, 10, 9, 1, 8]",
+   "blocker": false,
+   "fix": "Blogger: ضيف 3 روابط لمقالات مرتبطة في نفس الموضوع."
+  },
+  {
+   "id": "4.11",
+   "stage": 4,
+   "title": "معلومات الكاتب أو الجهة الناشرة",
+   "status": "pass",
+   "evidence": "اسم كاتب/جهة ناشرة في schema أو رابط عن الموقع",
+   "blocker": false,
+   "fix": "Blogger: أضف صفحة «من نحن» واربطها، واسم الكاتب في المقال."
+  },
+  {
+   "id": "4.12",
+   "stage": 4,
+   "title": "مصادر موثوقة للموضوعات",
+   "status": "fail",
+   "evidence": "روابط خارجية لكل مقال=[11, 0, 0, 20, 16, 23, 17, 16, 19, 19, 0, 20, 23, 21, 19, 0, 18]",
+   "blocker": false,
+   "fix": "Blogger: ضيف مصدر واحد على الأقل لكل مقال، ورابط لصفحة المصدر."
+  },
+  {
+   "id": "5.1",
+   "stage": 5,
+   "title": "الموقع متوافق مع الهواتف",
+   "status": "pass",
+   "evidence": "viewport='width=device-width, initial-scale=1'",
+   "blocker": false,
+   "fix": "Blogger: القالب لازم يكون فيه وسم viewport؛ اختار قالب متجاوب."
+  },
+  {
+   "id": "5.2",
+   "stage": 5,
+   "title": "المحتوى الأساسي متاح على نسخة الهاتف",
+   "status": "pass",
+   "evidence": "موبايل status=200 كلمات=16801 مقابل 177",
+   "blocker": false,
+   "fix": "Blogger: شيل أي بلوك «مش متاح على الموبايل» أو عناصر مخفية بالكامل."
+  },
+  {
+   "id": "5.3",
+   "stage": 5,
+   "title": "الصفحات سهلة الاستخدام والتنقل",
+   "status": "pass",
+   "evidence": "روابط تنقل=7 · روابط داخلية=5",
+   "blocker": false,
+   "fix": "Blogger: فعّل قائمة تنقل أو صفحات في الهيدر."
+  },
+  {
+   "id": "5.4",
+   "stage": 5,
+   "title": "الصور مضغوطة",
+   "status": "fail",
+   "evidence": "أحجام=[314, 51, 262, 82, 76] كيلوبايت · أكبر من 250=2",
+   "blocker": false,
+   "fix": "Blogger: اضغط الصورة قبل الرفع (WebP أو JPEG بجودة 80)."
+  },
+  {
+   "id": "5.5",
+   "stage": 5,
+   "title": "لا توجد ملفات تعطل تحميل المحتوى",
+   "status": "pass",
+   "evidence": "سكربتات رأس=1 · ستايلات=2",
+   "blocker": false,
+   "fix": "Blogger: شيل الأدوات الزايدة من القالب، وخلي السكربتات defer."
+  },
+  {
+   "id": "5.6",
+   "stage": 5,
+   "title": "LCP لا يتجاوز 2.5 ثانية",
+   "status": "not measured",
+   "evidence": "PageSpeed Insights مش متاح في التشغيل ده — القياس محتاج مصدر بيانات حقيقي",
+   "blocker": false,
+   "fix": "Blogger: اضغط صورة الغلاف وامنع تحميل الخطوط الزايدة."
+  },
+  {
+   "id": "5.7",
+   "stage": 5,
+   "title": "INP لا يتجاوز 200 مللي ثانية",
+   "status": "not measured",
+   "evidence": "PageSpeed Insights مش متاح في التشغيل ده — القياس محتاج مصدر بيانات حقيقي",
+   "blocker": false,
+   "fix": "Blogger: قلل سكربتات الإعلانات في أول التحميل."
+  },
+  {
+   "id": "5.8",
+   "stage": 5,
+   "title": "CLS لا يتجاوز 0.1",
+   "status": "not measured",
+   "evidence": "PageSpeed Insights مش متاح في التشغيل ده — القياس محتاج مصدر بيانات حقيقي",
+   "blocker": false,
+   "fix": "Blogger: حدد أبعاد الصور والمساحات الثابتة للإعلانات."
+  },
+  {
+   "id": "5.9",
+   "stage": 5,
+   "title": "لا توجد إعلانات أو نوافذ تحجب المحتوى",
+   "status": "not measured",
+   "evidence": "توقيعات نصية في HTML الخام=['monetag', 'monetag', 'interstitial']؛ لا تنفيذ JavaScript ولا قياس لظهور إعلان أو حجبه للمحتوى",
+   "blocker": false,
+   "fix": "Blogger: شيل صيغ الإعلانات التداخلية (vignette / anchor / popunder) من AdSense."
+  },
+  {
+   "id": "6.1",
+   "stage": 6,
+   "title": "صفحة من نحن موجودة عند الحاجة",
+   "status": "fail",
+   "evidence": "صفحة من نحن: موجودة لكن غير مربوطة من الرئيسية ['https://cairoontheline.blogspot.com/p/blog-page.html']",
+   "blocker": false,
+   "fix": "Blogger: أنشئ صفحة /p/about.html واربطها في القائمة."
+  },
+  {
+   "id": "6.2",
+   "stage": 6,
+   "title": "صفحة اتصل بنا أو وسيلة تواصل",
+   "status": "fail",
+   "evidence": "صفحة تواصل: موجودة لكن غير مربوطة من الرئيسية، ولا يوجد رابط تواصل مباشر من الرئيسية ['https://cairoontheline.blogspot.com/p/blog-page_06.html']",
+   "blocker": false,
+   "fix": "Blogger: أنشئ صفحة /p/contact.html."
+  },
+  {
+   "id": "6.3",
+   "stage": 6,
+   "title": "سياسة الخصوصية موجودة عند الحاجة",
+   "status": "fail",
+   "evidence": "سياسة الخصوصية: موجودة لكن غير مربوطة من الرئيسية ['https://cairoontheline.blogspot.com/p/blog-page_475.html']",
+   "blocker": false,
+   "fix": "Blogger: أنشئ صفحة /p/privacy.html واربطها في الفوتر."
+  },
+  {
+   "id": "6.4",
+   "stage": 6,
+   "title": "الشروط وإخلاء المسؤولية",
+   "status": "fail",
+   "evidence": "شروط أو إخلاء مسؤولية: موجودة لكن غير مربوطة من الرئيسية ['https://cairoontheline.blogspot.com/p/blog-page_12.html']",
+   "blocker": false,
+   "fix": "Blogger: أنشئ صفحة /p/terms.html."
+  },
+  {
+   "id": "6.5",
+   "stage": 6,
+   "title": "بيانات المؤسسة أو الكاتب واضحة",
+   "status": "pass",
+   "evidence": "بيانات كاتب/ناشر",
+   "blocker": false,
+   "fix": "Blogger: اسم الكاتب في المقال وصفحة من نحن."
+  },
+  {
+   "id": "6.6",
+   "stage": 6,
+   "title": "Schema مناسبة لنوع الصفحة",
+   "status": "pass",
+   "evidence": "أنواع schema=['BlogPosting', 'BreadcrumbList', 'ListItem', 'Organization', 'WebSite']",
+   "blocker": false,
+   "fix": "Blogger: ضيف JSON-LD نوعه BlogPosting في القالب."
+  },
+  {
+   "id": "6.7",
+   "stage": 6,
+   "title": "لا توجد بيانات منظمة مضللة",
+   "status": "pass",
+   "evidence": "تقييمات في schema=لا",
+   "blocker": false,
+   "fix": "Blogger: شيل أي AggregateRating مزود من قالب أو إضافة."
+  },
+  {
+   "id": "6.8",
+   "stage": 6,
+   "title": "المعلومات التجارية متسقة",
+   "status": "not measured",
+   "evidence": "محتوى تجاري=فيه أسعار — محتاج مطابقة بمصدر",
+   "blocker": false,
+   "fix": "Blogger: راجع أي سعر مكتوب في مقال وطابقه بمصدره."
+  }
+ ],
+ "pages": [
+  {
+   "url": "https://cairoontheline.blogspot.com/2026/12/cairo-palestinian-police-training-mou.html",
+   "type": "article",
+   "type_label": "مقال",
+   "sitemap": "include_if_pass",
+   "status": 200,
+   "type_why": "قاعدة URL لبلوجر: ^/\\d{4}/\\d{2}/[^/]+\\.html$",
+   "eligible": false,
+   "declared_type": null,
+   "unclassified": false,
+   "type_source": "url_rule",
+   "type_conflict": null,
+   "passed_oq": 9,
+   "passed_oq_any": 10,
+   "body_words": 1265,
+   "excluded_words": {
+    "lists": 108,
+    "tables": 0,
+    "captions": 0,
+    "headings": 63,
+    "cta": 0,
+    "sources": 32,
+    "other": 18,
+    "total": 221
+   },
+   "words": 1456,
+   "words_independent": 1544,
+   "count_mismatch": true,
+   "title": "تدريب شرطة مدنية جديدة في غزة: مين الطرف اللي هيشرف على البرنامج؟ | عالم واحد",
+   "reasons": [
+    {
+     "id": "oq.2",
+     "title": "5 مؤسسات مصادر",
+     "status": "fail",
+     "evidence": "مؤسسات=4 ['almasryalyoum.com', 'elbalad.news', 'skynewsarabia.com', 'trtarabi.com']"
+    },
+    {
+     "id": "oq.11",
+     "title": "تكرار النطاق — سقف 1 URLs",
+     "status": "fail",
+     "evidence": "مصادر مميزة=10 · نطاقات فوق السقف 1=elbalad.news×2"
+    }
+   ],
+   "warnings": [],
+   "oq": {
+    "oq.1": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "كلمات المتن التحريري=1265 (الحد 1200) · مستثنى: قوايم 108، عناوين 63، بعد عنوان المصادر 32، أخرى 18 (إجمالي 221)"
+    },
+    "oq.2": {
+     "pass": false,
+     "measured": true,
+     "status": "fail",
+     "evidence": "مؤسسات=4 ['almasryalyoum.com', 'elbalad.news', 'skynewsarabia.com', 'trtarabi.com']"
+    },
+    "oq.3": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "غير ويكيميديا=4 ['almasryalyoum.com', 'elbalad.news', 'skynewsarabia.com', 'trtarabi.com']"
+    },
+    "oq.4": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "روابط داخلية=11 · رابط الرئيسية=True"
+    },
+    "oq.5": {
+     "pass": false,
+     "measured": true,
+     "status": "fail",
+     "evidence": "مفيش جملة × أو ÷ بناتج (فيه جملة حساب بعملية تانية بس)"
+    },
+    "oq.5b": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "جملة بأي عملية بناتج=True"
+    },
+    "oq.6": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "روابط ميتة (داخلي+خارجي)=لا"
+    },
+    "oq.7": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "روابط داخلة=7"
+    },
+    "oq.8": {
+     "pass": true,
+     "evidence": "نفس العنوان على 1 موقع من 28 موقع متقاس"
+    },
+    "oq.9": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "canonical=https://cairoontheline.blogspot.com/2026/12/cairo-palestinian-police-training-mou.html"
+    },
+    "oq.10": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "lang=ar dir=rtl"
+    },
+    "oq.11": {
+     "pass": false,
+     "measured": true,
+     "status": "fail",
+     "evidence": "مصادر مميزة=10 · نطاقات فوق السقف 1=elbalad.news×2"
+    },
+    "oq.12": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "شكل واحد بـalt وصفي=True · صور=5 (المعلومة والترخيص مراجعة بشرية)"
+    }
+   },
+   "calc_review": [],
+   "checks": {
+    "oq.1": true,
+    "oq.2": false,
+    "oq.3": true,
+    "oq.4": true,
+    "oq.5": false,
+    "oq.5b": true,
+    "oq.6": true,
+    "oq.7": true,
+    "oq.8": true,
+    "oq.9": true,
+    "oq.10": true,
+    "oq.11": false,
+    "oq.12": true
+   },
+   "core": [
+    "oq.1",
+    "oq.2",
+    "oq.3",
+    "oq.4",
+    "oq.5",
+    "oq.6",
+    "oq.7",
+    "oq.8",
+    "oq.9",
+    "oq.10",
+    "oq.11",
+    "oq.12"
+   ]
+  },
+  {
+   "url": "https://cairoontheline.blogspot.com/search/label/%D8%A3%D8%AE%D8%A8%D8%A7%D8%B1",
+   "type": "category",
+   "type_label": "فئة",
+   "sitemap": "include_if_pass",
+   "status": 200,
+   "type_why": "قاعدة URL لبلوجر: ^/search(/label/.*)?/?$",
+   "eligible": false,
+   "declared_type": null,
+   "unclassified": false,
+   "type_source": "url_rule",
+   "type_conflict": null,
+   "passed_oq": 8,
+   "passed_oq_any": 8,
+   "body_words": 0,
+   "excluded_words": {
+    "lists": 0,
+    "tables": 0,
+    "captions": 0,
+    "headings": 0,
+    "cta": 49,
+    "sources": 0,
+    "other": 0,
+    "total": 49
+   },
+   "words": 49,
+   "words_independent": 52,
+   "count_mismatch": true,
+   "title": "القاهرة على الخط | عالم واحد",
+   "reasons": [
+    {
+     "id": "pt.cat_intro",
+     "title": "pt.cat_intro",
+     "status": "fail",
+     "evidence": "لا"
+    },
+    {
+     "id": "pt.cat_items_described",
+     "title": "pt.cat_items_described",
+     "status": "fail",
+     "evidence": "لا"
+    }
+   ],
+   "warnings": [
+    {
+     "id": "pt.cat_quality",
+     "title": "pt.cat_quality",
+     "status": "not measured",
+     "evidence": "غير مقيس: محتاج مراجعة بشرية"
+    }
+   ],
+   "oq": {
+    "pt.status": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "نعم"
+    },
+    "pt.canonical": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "نعم"
+    },
+    "pt.title": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "نعم"
+    },
+    "pt.desc": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "نعم"
+    },
+    "pt.hreflang": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "نعم"
+    },
+    "pt.cat_intro": {
+     "pass": false,
+     "measured": true,
+     "status": "fail",
+     "evidence": "لا"
+    },
+    "pt.cat_items_described": {
+     "pass": false,
+     "measured": true,
+     "status": "fail",
+     "evidence": "لا"
+    },
+    "pt.cat_quality": {
+     "pass": null,
+     "measured": false,
+     "status": "not_measured",
+     "evidence": "غير مقيس: محتاج مراجعة بشرية"
+    },
+    "oq.6": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "نعم"
+    },
+    "oq.12": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "نعم"
+    },
+    "oq.8": {
+     "pass": true,
+     "evidence": "نفس العنوان على 1 موقع من 28 موقع متقاس"
+    }
+   },
+   "calc_review": [],
+   "checks": {
+    "pt.status": true,
+    "pt.canonical": true,
+    "pt.title": true,
+    "pt.desc": true,
+    "pt.hreflang": true,
+    "pt.cat_intro": false,
+    "pt.cat_items_described": false,
+    "pt.cat_quality": null,
+    "oq.6": true,
+    "oq.12": true,
+    "oq.8": true
+   },
+   "core": [
+    "pt.status",
+    "pt.canonical",
+    "pt.title",
+    "pt.desc",
+    "pt.hreflang",
+    "pt.cat_intro",
+    "pt.cat_items_described",
+    "pt.cat_quality",
+    "oq.6",
+    "oq.12"
+   ]
+  },
+  {
+   "url": "https://cairoontheline.blogspot.com/search/label/%D8%A7%D9%84%D9%82%D8%A7%D9%87%D8%B1%D8%A9",
+   "type": "category",
+   "type_label": "فئة",
+   "sitemap": "include_if_pass",
+   "status": 200,
+   "type_why": "قاعدة URL لبلوجر: ^/search(/label/.*)?/?$",
+   "eligible": false,
+   "declared_type": null,
+   "unclassified": false,
+   "type_source": "url_rule",
+   "type_conflict": null,
+   "passed_oq": 8,
+   "passed_oq_any": 8,
+   "body_words": 0,
+   "excluded_words": {
+    "lists": 0,
+    "tables": 0,
+    "captions": 0,
+    "headings": 0,
+    "cta": 139,
+    "sources": 0,
+    "other": 0,
+    "total": 139
+   },
+   "words": 49,
+   "words_independent": 52,
+   "count_mismatch": true,
+   "title": "القاهرة على الخط | عالم واحد",
+   "reasons": [
+    {
+     "id": "pt.cat_intro",
+     "title": "pt.cat_intro",
+     "status": "fail",
+     "evidence": "لا"
+    },
+    {
+     "id": "pt.cat_items_described",
+     "title": "pt.cat_items_described",
+     "status": "fail",
+     "evidence": "لا"
+    }
+   ],
+   "warnings": [
+    {
+     "id": "pt.cat_quality",
+     "title": "pt.cat_quality",
+     "status": "not measured",
+     "evidence": "غير مقيس: محتاج مراجعة بشرية"
+    }
+   ],
+   "oq": {
+    "pt.status": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "نعم"
+    },
+    "pt.canonical": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "نعم"
+    },
+    "pt.title": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "نعم"
+    },
+    "pt.desc": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "نعم"
+    },
+    "pt.hreflang": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "نعم"
+    },
+    "pt.cat_intro": {
+     "pass": false,
+     "measured": true,
+     "status": "fail",
+     "evidence": "لا"
+    },
+    "pt.cat_items_described": {
+     "pass": false,
+     "measured": true,
+     "status": "fail",
+     "evidence": "لا"
+    },
+    "pt.cat_quality": {
+     "pass": null,
+     "measured": false,
+     "status": "not_measured",
+     "evidence": "غير مقيس: محتاج مراجعة بشرية"
+    },
+    "oq.6": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "نعم"
+    },
+    "oq.12": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "نعم"
+    },
+    "oq.8": {
+     "pass": true,
+     "evidence": "نفس العنوان على 1 موقع من 28 موقع متقاس"
+    }
+   },
+   "calc_review": [],
+   "checks": {
+    "pt.status": true,
+    "pt.canonical": true,
+    "pt.title": true,
+    "pt.desc": true,
+    "pt.hreflang": true,
+    "pt.cat_intro": false,
+    "pt.cat_items_described": false,
+    "pt.cat_quality": null,
+    "oq.6": true,
+    "oq.12": true,
+    "oq.8": true
+   },
+   "core": [
+    "pt.status",
+    "pt.canonical",
+    "pt.title",
+    "pt.desc",
+    "pt.hreflang",
+    "pt.cat_intro",
+    "pt.cat_items_described",
+    "pt.cat_quality",
+    "oq.6",
+    "oq.12"
+   ]
+  },
+  {
+   "url": "https://cairoontheline.blogspot.com/2026/12/19-17.html",
+   "type": "article",
+   "type_label": "مقال",
+   "sitemap": "include_if_pass",
+   "status": 200,
+   "type_why": "قاعدة URL لبلوجر: ^/\\d{4}/\\d{2}/[^/]+\\.html$",
+   "eligible": true,
+   "declared_type": null,
+   "unclassified": false,
+   "type_source": "url_rule",
+   "type_conflict": null,
+   "passed_oq": 12,
+   "passed_oq_any": 13,
+   "body_words": 1287,
+   "excluded_words": {
+    "lists": 166,
+    "tables": 19,
+    "captions": 12,
+    "headings": 61,
+    "cta": 0,
+    "sources": 0,
+    "other": 18,
+    "total": 276
+   },
+   "words": 1415,
+   "words_independent": 1688,
+   "count_mismatch": true,
+   "title": "الخط الرابع للمترو: 19 كيلومتر و17 محطة هيربطوا غرب الجيزة بالفسطاط | عالم واحد",
+   "reasons": [],
+   "warnings": [],
+   "oq": {
+    "oq.1": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "كلمات المتن التحريري=1287 (الحد 1200) · مستثنى: قوايم 166، جداول 19، كابشن 12، عناوين 61، أخرى 18 (إجمالي 276)"
+    },
+    "oq.2": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "مؤسسات=7 ['cairo.gov.eg', 'cairometro.gov.eg', 'dailynewsegypt.com', 'masrawy.com', 'moic.gov.eg', 'uitp.org']"
+    },
+    "oq.3": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "غير ويكيميديا=6 ['cairo.gov.eg', 'cairometro.gov.eg', 'dailynewsegypt.com', 'masrawy.com', 'moic.gov.eg', 'uitp.org']"
+    },
+    "oq.4": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "روابط داخلية=9 · رابط الرئيسية=True"
+    },
+    "oq.5": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "جملة × أو ÷ بناتج=True"
+    },
+    "oq.5b": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "جملة بأي عملية بناتج=True"
+    },
+    "oq.6": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "روابط ميتة (داخلي+خارجي)=لا"
+    },
+    "oq.7": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "روابط داخلة=4"
+    },
+    "oq.8": {
+     "pass": true,
+     "evidence": "نفس العنوان على 1 موقع من 28 موقع متقاس"
+    },
+    "oq.9": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "canonical=https://cairoontheline.blogspot.com/2026/12/19-17.html"
+    },
+    "oq.10": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "lang=ar dir=rtl"
+    },
+    "oq.11": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "مصادر مميزة=13 · نطاقات فوق السقف 1=صفر"
+    },
+    "oq.12": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "شكل واحد بـalt وصفي=True · صور=5 (المعلومة والترخيص مراجعة بشرية)"
+    }
+   },
+   "calc_review": [
+    {
+     "sentence": "وبالقسمة: 16 ÷ 17 = 0.94، يعني 94% من محطات المرحلة الأولى تحت الأرض، والحفر النفقي هو القاعدة مش الاستث",
+     "numbers": [
+      "16",
+      "17",
+      "0.94",
+      "94"
+     ],
+     "units": [
+      "%"
+     ],
+     "sign": "=",
+     "ops": [
+      "÷"
+     ]
+    }
+   ],
+   "checks": {
+    "oq.1": true,
+    "oq.2": true,
+    "oq.3": true,
+    "oq.4": true,
+    "oq.5": true,
+    "oq.5b": true,
+    "oq.6": true,
+    "oq.7": true,
+    "oq.8": true,
+    "oq.9": true,
+    "oq.10": true,
+    "oq.11": true,
+    "oq.12": true
+   },
+   "core": [
+    "oq.1",
+    "oq.2",
+    "oq.3",
+    "oq.4",
+    "oq.5",
+    "oq.6",
+    "oq.7",
+    "oq.8",
+    "oq.9",
+    "oq.10",
+    "oq.11",
+    "oq.12"
+   ]
+  },
+  {
+   "url": "https://cairoontheline.blogspot.com/2026/12/cairo-metro-line-3.html",
+   "type": "article",
+   "type_label": "مقال",
+   "sitemap": "include_if_pass",
+   "status": 200,
+   "type_why": "قاعدة URL لبلوجر: ^/\\d{4}/\\d{2}/[^/]+\\.html$",
+   "eligible": true,
+   "declared_type": null,
+   "unclassified": false,
+   "type_source": "url_rule",
+   "type_conflict": null,
+   "passed_oq": 12,
+   "passed_oq_any": 13,
+   "body_words": 1359,
+   "excluded_words": {
+    "lists": 324,
+    "tables": 37,
+    "captions": 14,
+    "headings": 54,
+    "cta": 0,
+    "sources": 0,
+    "other": 18,
+    "total": 447
+   },
+   "words": 1701,
+   "words_independent": 1927,
+   "count_mismatch": true,
+   "title": "الخط الثالث: عدلي منصور وجامعة القاهرة ومحور روض الفرج | عالم واحد",
+   "reasons": [],
+   "warnings": [],
+   "oq": {
+    "oq.1": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "كلمات المتن التحريري=1359 (الحد 1200) · مستثنى: قوايم 324، جداول 37، كابشن 14، عناوين 54، أخرى 18 (إجمالي 447)"
+    },
+    "oq.2": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "مؤسسات=6 ['cairo.gov.eg', 'ecpc.com.eg', 'gihub.org', 'railway-technology.com', 'wikimedia.org', 'wikipedia.org']"
+    },
+    "oq.3": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "غير ويكيميديا=4 ['cairo.gov.eg', 'ecpc.com.eg', 'gihub.org', 'railway-technology.com']"
+    },
+    "oq.4": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "روابط داخلية=8 · رابط الرئيسية=True"
+    },
+    "oq.5": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "جملة × أو ÷ بناتج=True"
+    },
+    "oq.5b": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "جملة بأي عملية بناتج=True"
+    },
+    "oq.6": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "روابط ميتة (داخلي+خارجي)=لا"
+    },
+    "oq.7": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "روابط داخلة=11"
+    },
+    "oq.8": {
+     "pass": true,
+     "evidence": "نفس العنوان على 1 موقع من 28 موقع متقاس"
+    },
+    "oq.9": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "canonical=https://cairoontheline.blogspot.com/2026/12/cairo-metro-line-3.html"
+    },
+    "oq.10": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "lang=ar dir=rtl"
+    },
+    "oq.11": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "مصادر مميزة=11 · نطاقات فوق السقف 1=صفر"
+    },
+    "oq.12": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "شكل واحد بـalt وصفي=True · صور=6 (المعلومة والترخيص مراجعة بشرية)"
+    }
+   },
+   "calc_review": [
+    {
+     "sentence": "حساب بسيط: المرحلة التالتة والرابعة مع بعض 17.7 + 11.5 = 29.2 كيلومتر، وده 29.2 من 41.2 يعني 70.9% من الخط كله اتفتح من 2019 ورايح، فأغلب ا",
+     "numbers": [
+      "17.7",
+      "11.5",
+      "29.2",
+      "29.2",
+      "41.2",
+      "70.9",
+      "2019"
+     ],
+     "units": [
+      "%",
+      "كيلومتر",
+      "متر"
+     ],
+     "sign": "=",
+     "ops": [
+      "+"
+     ]
+    },
+    {
+     "sentence": "ليك: لو الخط الثالث وصّل منطقتك، إيه أول مشوار هتغيّره من ميكروباص لمترو؟ حسابنا: 41.2 كم ÷ 34 محطة = 1.21 كم لكل محطة في المتوسط",
+     "numbers": [
+      "41.2",
+      "34",
+      "1.21"
+     ],
+     "units": [
+      "كم"
+     ],
+     "sign": "=",
+     "ops": [
+      "÷"
+     ]
+    }
+   ],
+   "checks": {
+    "oq.1": true,
+    "oq.2": true,
+    "oq.3": true,
+    "oq.4": true,
+    "oq.5": true,
+    "oq.5b": true,
+    "oq.6": true,
+    "oq.7": true,
+    "oq.8": true,
+    "oq.9": true,
+    "oq.10": true,
+    "oq.11": true,
+    "oq.12": true
+   },
+   "core": [
+    "oq.1",
+    "oq.2",
+    "oq.3",
+    "oq.4",
+    "oq.5",
+    "oq.6",
+    "oq.7",
+    "oq.8",
+    "oq.9",
+    "oq.10",
+    "oq.11",
+    "oq.12"
+   ]
+  },
+  {
+   "url": "https://cairoontheline.blogspot.com/2026/12/cairo-metro-riding-rules.html",
+   "type": "article",
+   "type_label": "مقال",
+   "sitemap": "include_if_pass",
+   "status": 200,
+   "type_why": "قاعدة URL لبلوجر: ^/\\d{4}/\\d{2}/[^/]+\\.html$",
+   "eligible": false,
+   "declared_type": null,
+   "unclassified": false,
+   "type_source": "url_rule",
+   "type_conflict": null,
+   "passed_oq": 11,
+   "passed_oq_any": 12,
+   "body_words": 1524,
+   "excluded_words": {
+    "lists": 19,
+    "tables": 0,
+    "captions": 16,
+    "headings": 55,
+    "cta": 0,
+    "sources": 0,
+    "other": 18,
+    "total": 108
+   },
+   "words": 1638,
+   "words_independent": 1709,
+   "count_mismatch": true,
+   "title": "قواعد المترو: ليه 2 مليون راكب محتاجين قواعد؟ | عالم واحد",
+   "reasons": [
+    {
+     "id": "oq.11",
+     "title": "تكرار النطاق — سقف 1 URLs",
+     "status": "fail",
+     "evidence": "مصادر مميزة=15 · نطاقات فوق السقف 1=cairometro.gov.eg×3, eib.org×2"
+    }
+   ],
+   "warnings": [],
+   "oq": {
+    "oq.1": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "كلمات المتن التحريري=1524 (الحد 1200) · مستثنى: قوايم 19، كابشن 16، عناوين 55، أخرى 18 (إجمالي 108)"
+    },
+    "oq.2": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "مؤسسات=7 ['ahram.org.eg', 'cairo.gov.eg', 'cairometro.gov.eg', 'eib.org', 'urbanrail.net', 'wikimedia.org']"
+    },
+    "oq.3": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "غير ويكيميديا=5 ['ahram.org.eg', 'cairo.gov.eg', 'cairometro.gov.eg', 'eib.org', 'urbanrail.net']"
+    },
+    "oq.4": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "روابط داخلية=7 · رابط الرئيسية=True"
+    },
+    "oq.5": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "جملة × أو ÷ بناتج=True"
+    },
+    "oq.5b": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "جملة بأي عملية بناتج=True"
+    },
+    "oq.6": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "روابط ميتة (داخلي+خارجي)=لا"
+    },
+    "oq.7": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "روابط داخلة=6"
+    },
+    "oq.8": {
+     "pass": true,
+     "evidence": "نفس العنوان على 1 موقع من 28 موقع متقاس"
+    },
+    "oq.9": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "canonical=https://cairoontheline.blogspot.com/2026/12/cairo-metro-riding-rules.html"
+    },
+    "oq.10": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "lang=ar dir=rtl"
+    },
+    "oq.11": {
+     "pass": false,
+     "measured": true,
+     "status": "fail",
+     "evidence": "مصادر مميزة=15 · نطاقات فوق السقف 1=cairometro.gov.eg×3, eib.org×2"
+    },
+    "oq.12": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "شكل واحد بـalt وصفي=True · صور=6 (المعلومة والترخيص مراجعة بشرية)"
+    }
+   },
+   "calc_review": [
+    {
+     "sentence": "وبالقسمة: 2 ÷ 8 = 0.25، يعني ربع عربيات القطر مخصص لعربات السيدات في معظم اليوم",
+     "numbers": [
+      "2",
+      "8",
+      "0.25"
+     ],
+     "units": [],
+     "sign": "=",
+     "ops": [
+      "÷"
+     ]
+    }
+   ],
+   "checks": {
+    "oq.1": true,
+    "oq.2": true,
+    "oq.3": true,
+    "oq.4": true,
+    "oq.5": true,
+    "oq.5b": true,
+    "oq.6": true,
+    "oq.7": true,
+    "oq.8": true,
+    "oq.9": true,
+    "oq.10": true,
+    "oq.11": false,
+    "oq.12": true
+   },
+   "core": [
+    "oq.1",
+    "oq.2",
+    "oq.3",
+    "oq.4",
+    "oq.5",
+    "oq.6",
+    "oq.7",
+    "oq.8",
+    "oq.9",
+    "oq.10",
+    "oq.11",
+    "oq.12"
+   ]
+  },
+  {
+   "url": "https://cairoontheline.blogspot.com/2026/12/blog-post_12.html",
+   "type": "article",
+   "type_label": "مقال",
+   "sitemap": "include_if_pass",
+   "status": 200,
+   "type_why": "قاعدة URL لبلوجر: ^/\\d{4}/\\d{2}/[^/]+\\.html$",
+   "eligible": true,
+   "declared_type": null,
+   "unclassified": false,
+   "type_source": "url_rule",
+   "type_conflict": null,
+   "passed_oq": 12,
+   "passed_oq_any": 13,
+   "body_words": 1560,
+   "excluded_words": {
+    "lists": 0,
+    "tables": 0,
+    "captions": 14,
+    "headings": 39,
+    "cta": 0,
+    "sources": 0,
+    "other": 18,
+    "total": 71
+   },
+   "words": 1663,
+   "words_independent": 1731,
+   "count_mismatch": true,
+   "title": "تحت الأسفلت: إيه اللي في طبقات الشارع؟ | عالم واحد",
+   "reasons": [],
+   "warnings": [],
+   "oq": {
+    "oq.1": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "كلمات المتن التحريري=1560 (الحد 1200) · مستثنى: كابشن 14، عناوين 39، أخرى 18 (إجمالي 71)"
+    },
+    "oq.2": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "مؤسسات=7 ['aquaenergyexpo.com', 'arabcont.com', 'bauer.de', 'egyts.org', 'eib.org', 'gihub.org']"
+    },
+    "oq.3": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "غير ويكيميديا=6 ['aquaenergyexpo.com', 'arabcont.com', 'bauer.de', 'egyts.org', 'eib.org', 'gihub.org']"
+    },
+    "oq.4": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "روابط داخلية=7 · رابط الرئيسية=True"
+    },
+    "oq.5": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "جملة × أو ÷ بناتج=True"
+    },
+    "oq.5b": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "جملة بأي عملية بناتج=True"
+    },
+    "oq.6": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "روابط ميتة (داخلي+خارجي)=لا"
+    },
+    "oq.7": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "روابط داخلة=2"
+    },
+    "oq.8": {
+     "pass": true,
+     "evidence": "نفس العنوان على 1 موقع من 28 موقع متقاس"
+    },
+    "oq.9": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "canonical=https://cairoontheline.blogspot.com/2026/12/blog-post_12.html"
+    },
+    "oq.10": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "lang=ar dir=rtl"
+    },
+    "oq.11": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "مصادر مميزة=12 · نطاقات فوق السقف 1=صفر"
+    },
+    "oq.12": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "شكل واحد بـalt وصفي=True · صور=5 (المعلومة والترخيص مراجعة بشرية)"
+    }
+   },
+   "calc_review": [
+    {
+     "sentence": "وبالضرب: 285,000 × 1.2 = 342,000 متر مكعب خرسانة في حواجز المحطات، وده اللي بيخلي الحساب الهندسي مش تقديري",
+     "numbers": [
+      "285,000",
+      "1.2",
+      "342,000"
+     ],
+     "units": [
+      "متر"
+     ],
+     "sign": "=",
+     "ops": [
+      "×"
+     ]
+    }
+   ],
+   "checks": {
+    "oq.1": true,
+    "oq.2": true,
+    "oq.3": true,
+    "oq.4": true,
+    "oq.5": true,
+    "oq.5b": true,
+    "oq.6": true,
+    "oq.7": true,
+    "oq.8": true,
+    "oq.9": true,
+    "oq.10": true,
+    "oq.11": true,
+    "oq.12": true
+   },
+   "core": [
+    "oq.1",
+    "oq.2",
+    "oq.3",
+    "oq.4",
+    "oq.5",
+    "oq.6",
+    "oq.7",
+    "oq.8",
+    "oq.9",
+    "oq.10",
+    "oq.11",
+    "oq.12"
+   ]
+  },
+  {
+   "url": "https://cairoontheline.blogspot.com/2026/12/cairo-metro-student-subscription.html",
+   "type": "article",
+   "type_label": "مقال",
+   "sitemap": "include_if_pass",
+   "status": 200,
+   "type_why": "قاعدة URL لبلوجر: ^/\\d{4}/\\d{2}/[^/]+\\.html$",
+   "eligible": false,
+   "declared_type": null,
+   "unclassified": false,
+   "type_source": "url_rule",
+   "type_conflict": null,
+   "passed_oq": 11,
+   "passed_oq_any": 12,
+   "body_words": 1115,
+   "excluded_words": {
+    "lists": 313,
+    "tables": 33,
+    "captions": 14,
+    "headings": 38,
+    "cta": 0,
+    "sources": 0,
+    "other": 18,
+    "total": 416
+   },
+   "words": 1416,
+   "words_independent": 1661,
+   "count_mismatch": true,
+   "title": "اشتراك الطلبة في المترو: الأوراق المطلوبة والخطوات بالتفصيل | عالم واحد",
+   "reasons": [
+    {
+     "id": "oq.1",
+     "title": "1200 كلمة على الأقل",
+     "status": "fail",
+     "evidence": "كلمات المتن التحريري=1115 (الحد 1200) · مستثنى: قوايم 313، جداول 33، كابشن 14، عناوين 38، أخرى 18 (إجمالي 416)"
+    }
+   ],
+   "warnings": [],
+   "oq": {
+    "oq.1": {
+     "pass": false,
+     "measured": true,
+     "status": "fail",
+     "evidence": "كلمات المتن التحريري=1115 (الحد 1200) · مستثنى: قوايم 313، جداول 33، كابشن 14، عناوين 38، أخرى 18 (إجمالي 416)"
+    },
+    "oq.2": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "مؤسسات=6 ['ahram.org.eg', 'almasryalyoum.com', 'cairometro.gov.eg', 'urbanrail.net', 'wikimedia.org', 'youm7.com']"
+    },
+    "oq.3": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "غير ويكيميديا=5 ['ahram.org.eg', 'almasryalyoum.com', 'cairometro.gov.eg', 'urbanrail.net', 'youm7.com']"
+    },
+    "oq.4": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "روابط داخلية=9 · رابط الرئيسية=True"
+    },
+    "oq.5": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "جملة × أو ÷ بناتج=True"
+    },
+    "oq.5b": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "جملة بأي عملية بناتج=True"
+    },
+    "oq.6": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "روابط ميتة (داخلي+خارجي)=لا"
+    },
+    "oq.7": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "روابط داخلة=7"
+    },
+    "oq.8": {
+     "pass": true,
+     "evidence": "نفس العنوان على 1 موقع من 28 موقع متقاس"
+    },
+    "oq.9": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "canonical=https://cairoontheline.blogspot.com/2026/12/cairo-metro-student-subscription.html"
+    },
+    "oq.10": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "lang=ar dir=rtl"
+    },
+    "oq.11": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "مصادر مميزة=11 · نطاقات فوق السقف 1=صفر"
+    },
+    "oq.12": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "شكل واحد بـalt وصفي=True · صور=6 (المعلومة والترخيص مراجعة بشرية)"
+    }
+   },
+   "calc_review": [
+    {
+     "sentence": "وأقل عدد رحلات لازم تعمله عشان الاشتراك يساوي التذكرة: منطقة واحدة: 150 ÷ 10 = 15 رحلة في 3 شهور، يعني 8 أيام رايح راجع",
+     "numbers": [
+      "150",
+      "10",
+      "15",
+      "3",
+      "8"
+     ],
+     "units": [
+      "أيام"
+     ],
+     "sign": "=",
+     "ops": [
+      "÷"
+     ]
+    },
+    {
+     "sentence": "منطقتين: 200 ÷ 12 = 16.7 رحلة، يعني 9 أيام",
+     "numbers": [
+      "200",
+      "12",
+      "16.7",
+      "9"
+     ],
+     "units": [
+      "أيام"
+     ],
+     "sign": "=",
+     "ops": [
+      "÷"
+     ]
+    },
+    {
+     "sentence": "تلات مناطق: 250 ÷ 15 = 16.7 رحلة، يعني 9 أيام",
+     "numbers": [
+      "250",
+      "15",
+      "16.7",
+      "9"
+     ],
+     "units": [
+      "أيام"
+     ],
+     "sign": "=",
+     "ops": [
+      "÷"
+     ]
+    },
+    {
+     "sentence": "أربع مناطق: 300 ÷ 20 = 15 رحلة، يعني 8 أيام",
+     "numbers": [
+      "300",
+      "20",
+      "15",
+      "8"
+     ],
+     "units": [
+      "أيام"
+     ],
+     "sign": "=",
+     "ops": [
+      "÷"
+     ]
+    }
+   ],
+   "checks": {
+    "oq.1": false,
+    "oq.2": true,
+    "oq.3": true,
+    "oq.4": true,
+    "oq.5": true,
+    "oq.5b": true,
+    "oq.6": true,
+    "oq.7": true,
+    "oq.8": true,
+    "oq.9": true,
+    "oq.10": true,
+    "oq.11": true,
+    "oq.12": true
+   },
+   "core": [
+    "oq.1",
+    "oq.2",
+    "oq.3",
+    "oq.4",
+    "oq.5",
+    "oq.6",
+    "oq.7",
+    "oq.8",
+    "oq.9",
+    "oq.10",
+    "oq.11",
+    "oq.12"
+   ]
+  },
+  {
+   "url": "https://cairoontheline.blogspot.com/2026/12/cairo-metro-monthly-pass.html",
+   "type": "article",
+   "type_label": "مقال",
+   "sitemap": "include_if_pass",
+   "status": 200,
+   "type_why": "قاعدة URL لبلوجر: ^/\\d{4}/\\d{2}/[^/]+\\.html$",
+   "eligible": false,
+   "declared_type": null,
+   "unclassified": false,
+   "type_source": "url_rule",
+   "type_conflict": null,
+   "passed_oq": 11,
+   "passed_oq_any": 12,
+   "body_words": 1194,
+   "excluded_words": {
+    "lists": 301,
+    "tables": 33,
+    "captions": 14,
+    "headings": 37,
+    "cta": 0,
+    "sources": 0,
+    "other": 18,
+    "total": 403
+   },
+   "words": 1466,
+   "words_independent": 1792,
+   "count_mismatch": true,
+   "title": "الاشتراك الشهري والربع سنوي والسنوي في المترو: الأرقام وخطوات الاستخراج | عالم واحد",
+   "reasons": [
+    {
+     "id": "oq.1",
+     "title": "1200 كلمة على الأقل",
+     "status": "fail",
+     "evidence": "كلمات المتن التحريري=1194 (الحد 1200) · مستثنى: قوايم 301، جداول 33، كابشن 14، عناوين 37، أخرى 18 (إجمالي 403)"
+    }
+   ],
+   "warnings": [],
+   "oq": {
+    "oq.1": {
+     "pass": false,
+     "measured": true,
+     "status": "fail",
+     "evidence": "كلمات المتن التحريري=1194 (الحد 1200) · مستثنى: قوايم 301، جداول 33، كابشن 14، عناوين 37، أخرى 18 (إجمالي 403)"
+    },
+    "oq.2": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "مؤسسات=7 ['ahram.org.eg', 'cairo.gov.eg', 'cairometro.gov.eg', 'unhabitat.org', 'urbanrail.net', 'wikimedia.org']"
+    },
+    "oq.3": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "غير ويكيميديا=5 ['ahram.org.eg', 'cairo.gov.eg', 'cairometro.gov.eg', 'unhabitat.org', 'urbanrail.net']"
+    },
+    "oq.4": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "روابط داخلية=9 · رابط الرئيسية=True"
+    },
+    "oq.5": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "جملة × أو ÷ بناتج=True"
+    },
+    "oq.5b": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "جملة بأي عملية بناتج=True"
+    },
+    "oq.6": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "روابط ميتة (داخلي+خارجي)=لا"
+    },
+    "oq.7": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "روابط داخلة=7"
+    },
+    "oq.8": {
+     "pass": true,
+     "evidence": "نفس العنوان على 1 موقع من 28 موقع متقاس"
+    },
+    "oq.9": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "canonical=https://cairoontheline.blogspot.com/2026/12/cairo-metro-monthly-pass.html"
+    },
+    "oq.10": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "lang=ar dir=rtl"
+    },
+    "oq.11": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "مصادر مميزة=12 · نطاقات فوق السقف 1=صفر"
+    },
+    "oq.12": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "شكل واحد بـalt وصفي=True · صور=6 (المعلومة والترخيص مراجعة بشرية)"
+    }
+   },
+   "calc_review": [
+    {
+     "sentence": "الربع سنوي بيوفر حوالي 11% إضافية فوق الشهري، لأن 1045 ÷ 3 = 348 جنيه في الشهر بدل 390",
+     "numbers": [
+      "11",
+      "1045",
+      "3",
+      "348",
+      "390"
+     ],
+     "units": [
+      "%",
+      "جنيه"
+     ],
+     "sign": "=",
+     "ops": [
+      "÷"
+     ]
+    },
+    {
+     "sentence": "eg وفي حسبة تانية للسنوي: 5100 جنيه لخطين ÷ 12 شهر = 425 جنيه في الشهر",
+     "numbers": [
+      "5100",
+      "12",
+      "425"
+     ],
+     "units": [
+      "جنيه"
+     ],
+     "sign": "=",
+     "ops": [
+      "÷"
+     ]
+    }
+   ],
+   "checks": {
+    "oq.1": false,
+    "oq.2": true,
+    "oq.3": true,
+    "oq.4": true,
+    "oq.5": true,
+    "oq.5b": true,
+    "oq.6": true,
+    "oq.7": true,
+    "oq.8": true,
+    "oq.9": true,
+    "oq.10": true,
+    "oq.11": true,
+    "oq.12": true
+   },
+   "core": [
+    "oq.1",
+    "oq.2",
+    "oq.3",
+    "oq.4",
+    "oq.5",
+    "oq.6",
+    "oq.7",
+    "oq.8",
+    "oq.9",
+    "oq.10",
+    "oq.11",
+    "oq.12"
+   ]
+  },
+  {
+   "url": "https://cairoontheline.blogspot.com/2026/12/cairo-metro-line-1.html",
+   "type": "article",
+   "type_label": "مقال",
+   "sitemap": "include_if_pass",
+   "status": 200,
+   "type_why": "قاعدة URL لبلوجر: ^/\\d{4}/\\d{2}/[^/]+\\.html$",
+   "eligible": true,
+   "declared_type": null,
+   "unclassified": false,
+   "type_source": "url_rule",
+   "type_conflict": null,
+   "passed_oq": 12,
+   "passed_oq_any": 13,
+   "body_words": 1345,
+   "excluded_words": {
+    "lists": 177,
+    "tables": 41,
+    "captions": 14,
+    "headings": 46,
+    "cta": 0,
+    "sources": 0,
+    "other": 18,
+    "total": 296
+   },
+   "words": 1508,
+   "words_independent": 1793,
+   "count_mismatch": true,
+   "title": "الخط الأول: من حلوان للمرج الجديدة، الاتجاهات والمواعيد | عالم واحد",
+   "reasons": [],
+   "warnings": [],
+   "oq": {
+    "oq.1": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "كلمات المتن التحريري=1345 (الحد 1200) · مستثنى: قوايم 177، جداول 41، كابشن 14، عناوين 46، أخرى 18 (إجمالي 296)"
+    },
+    "oq.2": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "مؤسسات=7 ['cairo.gov.eg', 'cairometro.gov.eg', 'eib.org', 'railway-technology.com', 'urbanrail.net', 'wikimedia.org']"
+    },
+    "oq.3": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "غير ويكيميديا=5 ['cairo.gov.eg', 'cairometro.gov.eg', 'eib.org', 'railway-technology.com', 'urbanrail.net']"
+    },
+    "oq.4": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "روابط داخلية=11 · رابط الرئيسية=True"
+    },
+    "oq.5": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "جملة × أو ÷ بناتج=True"
+    },
+    "oq.5b": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "جملة بأي عملية بناتج=True"
+    },
+    "oq.6": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "روابط ميتة (داخلي+خارجي)=لا"
+    },
+    "oq.7": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "روابط داخلة=9"
+    },
+    "oq.8": {
+     "pass": true,
+     "evidence": "نفس العنوان على 1 موقع من 28 موقع متقاس"
+    },
+    "oq.9": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "canonical=https://cairoontheline.blogspot.com/2026/12/cairo-metro-line-1.html"
+    },
+    "oq.10": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "lang=ar dir=rtl"
+    },
+    "oq.11": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "مصادر مميزة=12 · نطاقات فوق السقف 1=صفر"
+    },
+    "oq.12": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "شكل واحد بـalt وصفي=True · صور=6 (المعلومة والترخيص مراجعة بشرية)"
+    }
+   },
+   "calc_review": [
+    {
+     "sentence": "لو جمعت أطوال المراحل التلاتة: 29 + 14 + 1.3 = 44.3 كيلومتر",
+     "numbers": [
+      "29",
+      "14",
+      "1.3",
+      "44.3"
+     ],
+     "units": [
+      "كيلومتر",
+      "متر"
+     ],
+     "sign": "=",
+     "ops": [
+      "+"
+     ]
+    },
+    {
+     "sentence": ".3 ÷ 35 السعة النظرية اليومية ≈ 1.29 مليون راكب 500 رحلة × 2583 راكب اللي بيطلع من الجدول ده حاجة مهمة: القطار بيستخدم 42% بس من سرعته القصوى في الم",
+     "numbers": [
+      "3",
+      "35",
+      "1.29",
+      "500",
+      "2583",
+      "42"
+     ],
+     "units": [
+      "%",
+      "مل",
+      "مليون"
+     ],
+     "sign": "≈",
+     "ops": [
+      "×",
+      "÷"
+     ]
+    }
+   ],
+   "checks": {
+    "oq.1": true,
+    "oq.2": true,
+    "oq.3": true,
+    "oq.4": true,
+    "oq.5": true,
+    "oq.5b": true,
+    "oq.6": true,
+    "oq.7": true,
+    "oq.8": true,
+    "oq.9": true,
+    "oq.10": true,
+    "oq.11": true,
+    "oq.12": true
+   },
+   "core": [
+    "oq.1",
+    "oq.2",
+    "oq.3",
+    "oq.4",
+    "oq.5",
+    "oq.6",
+    "oq.7",
+    "oq.8",
+    "oq.9",
+    "oq.10",
+    "oq.11",
+    "oq.12"
+   ]
+  },
+  {
+   "url": "https://cairoontheline.blogspot.com/search/label/%D8%A7%D9%84%D9%85%D8%AA%D8%B1%D9%88",
+   "type": "category",
+   "type_label": "فئة",
+   "sitemap": "include_if_pass",
+   "status": 200,
+   "type_why": "قاعدة URL لبلوجر: ^/search(/label/.*)?/?$",
+   "eligible": false,
+   "declared_type": null,
+   "unclassified": false,
+   "type_source": "url_rule",
+   "type_conflict": null,
+   "passed_oq": 8,
+   "passed_oq_any": 8,
+   "body_words": 0,
+   "excluded_words": {
+    "lists": 0,
+    "tables": 0,
+    "captions": 0,
+    "headings": 0,
+    "cta": 275,
+    "sources": 0,
+    "other": 0,
+    "total": 275
+   },
+   "words": 45,
+   "words_independent": 51,
+   "count_mismatch": true,
+   "title": "القاهرة على الخط | عالم واحد",
+   "reasons": [
+    {
+     "id": "pt.cat_intro",
+     "title": "pt.cat_intro",
+     "status": "fail",
+     "evidence": "لا"
+    },
+    {
+     "id": "pt.cat_items_described",
+     "title": "pt.cat_items_described",
+     "status": "fail",
+     "evidence": "لا"
+    }
+   ],
+   "warnings": [
+    {
+     "id": "pt.cat_quality",
+     "title": "pt.cat_quality",
+     "status": "not measured",
+     "evidence": "غير مقيس: محتاج مراجعة بشرية"
+    }
+   ],
+   "oq": {
+    "pt.status": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "نعم"
+    },
+    "pt.canonical": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "نعم"
+    },
+    "pt.title": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "نعم"
+    },
+    "pt.desc": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "نعم"
+    },
+    "pt.hreflang": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "نعم"
+    },
+    "pt.cat_intro": {
+     "pass": false,
+     "measured": true,
+     "status": "fail",
+     "evidence": "لا"
+    },
+    "pt.cat_items_described": {
+     "pass": false,
+     "measured": true,
+     "status": "fail",
+     "evidence": "لا"
+    },
+    "pt.cat_quality": {
+     "pass": null,
+     "measured": false,
+     "status": "not_measured",
+     "evidence": "غير مقيس: محتاج مراجعة بشرية"
+    },
+    "oq.6": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "نعم"
+    },
+    "oq.12": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "نعم"
+    },
+    "oq.8": {
+     "pass": true,
+     "evidence": "نفس العنوان على 1 موقع من 28 موقع متقاس"
+    }
+   },
+   "calc_review": [],
+   "checks": {
+    "pt.status": true,
+    "pt.canonical": true,
+    "pt.title": true,
+    "pt.desc": true,
+    "pt.hreflang": true,
+    "pt.cat_intro": false,
+    "pt.cat_items_described": false,
+    "pt.cat_quality": null,
+    "oq.6": true,
+    "oq.12": true,
+    "oq.8": true
+   },
+   "core": [
+    "pt.status",
+    "pt.canonical",
+    "pt.title",
+    "pt.desc",
+    "pt.hreflang",
+    "pt.cat_intro",
+    "pt.cat_items_described",
+    "pt.cat_quality",
+    "oq.6",
+    "oq.12"
+   ]
+  },
+  {
+   "url": "https://cairoontheline.blogspot.com/2026/12/cairo-metro-line-2.html",
+   "type": "article",
+   "type_label": "مقال",
+   "sitemap": "include_if_pass",
+   "status": 200,
+   "type_why": "قاعدة URL لبلوجر: ^/\\d{4}/\\d{2}/[^/]+\\.html$",
+   "eligible": true,
+   "declared_type": null,
+   "unclassified": false,
+   "type_source": "url_rule",
+   "type_conflict": null,
+   "passed_oq": 12,
+   "passed_oq_any": 13,
+   "body_words": 1309,
+   "excluded_words": {
+    "lists": 208,
+    "tables": 41,
+    "captions": 14,
+    "headings": 33,
+    "cta": 0,
+    "sources": 0,
+    "other": 18,
+    "total": 314
+   },
+   "words": 1503,
+   "words_independent": 1752,
+   "count_mismatch": true,
+   "title": "الخط الثاني: شبرا الخيمة والمنيب في 38 دقيقة | عالم واحد",
+   "reasons": [],
+   "warnings": [],
+   "oq": {
+    "oq.1": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "كلمات المتن التحريري=1309 (الحد 1200) · مستثنى: قوايم 208، جداول 41، كابشن 14، عناوين 33، أخرى 18 (إجمالي 314)"
+    },
+    "oq.2": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "مؤسسات=7 ['cairo.gov.eg', 'cairometro.gov.eg', 'egypttoday.com', 'moic.gov.eg', 'railway-technology.com', 'wikimedia.org']"
+    },
+    "oq.3": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "غير ويكيميديا=5 ['cairo.gov.eg', 'cairometro.gov.eg', 'egypttoday.com', 'moic.gov.eg', 'railway-technology.com']"
+    },
+    "oq.4": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "روابط داخلية=9 · رابط الرئيسية=True"
+    },
+    "oq.5": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "جملة × أو ÷ بناتج=True"
+    },
+    "oq.5b": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "جملة بأي عملية بناتج=True"
+    },
+    "oq.6": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "روابط ميتة (داخلي+خارجي)=لا"
+    },
+    "oq.7": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "روابط داخلة=8"
+    },
+    "oq.8": {
+     "pass": true,
+     "evidence": "نفس العنوان على 1 موقع من 28 موقع متقاس"
+    },
+    "oq.9": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "canonical=https://cairoontheline.blogspot.com/2026/12/cairo-metro-line-2.html"
+    },
+    "oq.10": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "lang=ar dir=rtl"
+    },
+    "oq.11": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "مصادر مميزة=13 · نطاقات فوق السقف 1=صفر"
+    },
+    "oq.12": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "شكل واحد بـalt وصفي=True · صور=5 (المعلومة والترخيص مراجعة بشرية)"
+    }
+   },
+   "calc_review": [
+    {
+     "sentence": "لو تقدر تحوّل مشوار واحد يوميًا من مواصلة تانية للمترو، هيكون أنهي مشوار؟ حسابنا: 21.6 كم ÷ 38 دقيقة = 0.57 كم في الدقيقة في المتوسط على مدار الرحلة",
+     "numbers": [
+      "21.6",
+      "38",
+      "0.57"
+     ],
+     "units": [
+      "دقيقة",
+      "كم"
+     ],
+     "sign": "=",
+     "ops": [
+      "÷"
+     ]
+    }
+   ],
+   "checks": {
+    "oq.1": true,
+    "oq.2": true,
+    "oq.3": true,
+    "oq.4": true,
+    "oq.5": true,
+    "oq.5b": true,
+    "oq.6": true,
+    "oq.7": true,
+    "oq.8": true,
+    "oq.9": true,
+    "oq.10": true,
+    "oq.11": true,
+    "oq.12": true
+   },
+   "core": [
+    "oq.1",
+    "oq.2",
+    "oq.3",
+    "oq.4",
+    "oq.5",
+    "oq.6",
+    "oq.7",
+    "oq.8",
+    "oq.9",
+    "oq.10",
+    "oq.11",
+    "oq.12"
+   ]
+  },
+  {
+   "url": "https://cairoontheline.blogspot.com/2026/12/monorail-lrt-subscriptions.html",
+   "type": "article",
+   "type_label": "مقال",
+   "sitemap": "include_if_pass",
+   "status": 200,
+   "type_why": "قاعدة URL لبلوجر: ^/\\d{4}/\\d{2}/[^/]+\\.html$",
+   "eligible": false,
+   "declared_type": null,
+   "unclassified": false,
+   "type_source": "url_rule",
+   "type_conflict": null,
+   "passed_oq": 11,
+   "passed_oq_any": 12,
+   "body_words": 1306,
+   "excluded_words": {
+    "lists": 65,
+    "tables": 25,
+    "captions": 17,
+    "headings": 66,
+    "cta": 0,
+    "sources": 0,
+    "other": 18,
+    "total": 191
+   },
+   "words": 1289,
+   "words_independent": 1636,
+   "count_mismatch": true,
+   "title": "المونوريل والقطار الخفيف: فين تشترك، وإزاي تدفع، والفرق عن المترو | عالم واحد",
+   "reasons": [
+    {
+     "id": "oq.11",
+     "title": "تكرار النطاق — سقف 1 URLs",
+     "status": "fail",
+     "evidence": "مصادر مميزة=18 · نطاقات فوق السقف 1=almasryalyoum.com×2, masrawy.com×2"
+    }
+   ],
+   "warnings": [],
+   "oq": {
+    "oq.1": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "كلمات المتن التحريري=1306 (الحد 1200) · مستثنى: قوايم 65، جداول 25، كابشن 17، عناوين 66، أخرى 18 (إجمالي 191)"
+    },
+    "oq.2": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "مؤسسات=10 ['almasryalyoum.com', 'cairometro.gov.eg', 'creativecommons.org', 'elbalad.news', 'itdp.org', 'masrawy.com']"
+    },
+    "oq.3": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "غير ويكيميديا=9 ['almasryalyoum.com', 'cairometro.gov.eg', 'creativecommons.org', 'elbalad.news', 'itdp.org', 'masrawy.com']"
+    },
+    "oq.4": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "روابط داخلية=9 · رابط الرئيسية=True"
+    },
+    "oq.5": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "جملة × أو ÷ بناتج=True"
+    },
+    "oq.5b": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "جملة بأي عملية بناتج=True"
+    },
+    "oq.6": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "روابط ميتة (داخلي+خارجي)=لا"
+    },
+    "oq.7": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "روابط داخلة=3"
+    },
+    "oq.8": {
+     "pass": true,
+     "evidence": "نفس العنوان على 1 موقع من 28 موقع متقاس"
+    },
+    "oq.9": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "canonical=https://cairoontheline.blogspot.com/2026/12/monorail-lrt-subscriptions.html"
+    },
+    "oq.10": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "lang=ar dir=rtl"
+    },
+    "oq.11": {
+     "pass": false,
+     "measured": true,
+     "status": "fail",
+     "evidence": "مصادر مميزة=18 · نطاقات فوق السقف 1=almasryalyoum.com×2, masrawy.com×2"
+    },
+    "oq.12": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "شكل واحد بـalt وصفي=True · صور=6 (المعلومة والترخيص مراجعة بشرية)"
+    }
+   },
+   "calc_review": [
+    {
+     "sentence": "وبالقسمة: 2,400 ÷ 60 = 40 جنيه للرحلة بالاشتراك الشهري، مقابل 80 جنيه للتذكرة العادية",
+     "numbers": [
+      "2,400",
+      "60",
+      "40",
+      "80"
+     ],
+     "units": [
+      "جنيه"
+     ],
+     "sign": "=",
+     "ops": [
+      "÷"
+     ]
+    },
+    {
+     "sentence": "ولو راكب 22 يوم في الشهر على الخط الكامل: 80 × 2 × 22 = 3,520 جنيه شهريًا، مقابل 3,200 على 20 يوم — الفرق 320 جنيه من يومين زيادة بس",
+     "numbers": [
+      "22",
+      "80",
+      "2",
+      "22",
+      "3,520",
+      "3,200",
+      "20",
+      "320"
+     ],
+     "units": [
+      "جنيه",
+      "يوم"
+     ],
+     "sign": "=",
+     "ops": [
+      "×"
+     ]
+    }
+   ],
+   "checks": {
+    "oq.1": true,
+    "oq.2": true,
+    "oq.3": true,
+    "oq.4": true,
+    "oq.5": true,
+    "oq.5b": true,
+    "oq.6": true,
+    "oq.7": true,
+    "oq.8": true,
+    "oq.9": true,
+    "oq.10": true,
+    "oq.11": false,
+    "oq.12": true
+   },
+   "core": [
+    "oq.1",
+    "oq.2",
+    "oq.3",
+    "oq.4",
+    "oq.5",
+    "oq.6",
+    "oq.7",
+    "oq.8",
+    "oq.9",
+    "oq.10",
+    "oq.11",
+    "oq.12"
+   ]
+  },
+  {
+   "url": "https://cairoontheline.blogspot.com/2026/12/cairo-metro-ticket-fares.html",
+   "type": "article",
+   "type_label": "مقال",
+   "sitemap": "include_if_pass",
+   "status": 200,
+   "type_why": "قاعدة URL لبلوجر: ^/\\d{4}/\\d{2}/[^/]+\\.html$",
+   "eligible": false,
+   "declared_type": null,
+   "unclassified": false,
+   "type_source": "url_rule",
+   "type_conflict": null,
+   "passed_oq": 11,
+   "passed_oq_any": 12,
+   "body_words": 1311,
+   "excluded_words": {
+    "lists": 133,
+    "tables": 42,
+    "captions": 16,
+    "headings": 47,
+    "cta": 0,
+    "sources": 0,
+    "other": 18,
+    "total": 256
+   },
+   "words": 1440,
+   "words_independent": 1720,
+   "count_mismatch": true,
+   "title": "تعريفة تذاكر المترو: إزاي تعرف تمن الرحلة قبل ما تدخل المحطة | عالم واحد",
+   "reasons": [
+    {
+     "id": "oq.11",
+     "title": "تكرار النطاق — سقف 1 URLs",
+     "status": "fail",
+     "evidence": "مصادر مميزة=14 · نطاقات فوق السقف 1=cairometro.gov.eg×3"
+    }
+   ],
+   "warnings": [],
+   "oq": {
+    "oq.1": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "كلمات المتن التحريري=1311 (الحد 1200) · مستثنى: قوايم 133، جداول 42، كابشن 16، عناوين 47، أخرى 18 (إجمالي 256)"
+    },
+    "oq.2": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "مؤسسات=7 ['cairo.gov.eg', 'cairometro.gov.eg', 'egypttoday.com', 'itdp.org', 'urbanrail.net', 'wikimedia.org']"
+    },
+    "oq.3": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "غير ويكيميديا=5 ['cairo.gov.eg', 'cairometro.gov.eg', 'egypttoday.com', 'itdp.org', 'urbanrail.net']"
+    },
+    "oq.4": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "روابط داخلية=10 · رابط الرئيسية=True"
+    },
+    "oq.5": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "جملة × أو ÷ بناتج=True"
+    },
+    "oq.5b": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "جملة بأي عملية بناتج=True"
+    },
+    "oq.6": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "روابط ميتة (داخلي+خارجي)=لا"
+    },
+    "oq.7": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "روابط داخلة=12"
+    },
+    "oq.8": {
+     "pass": true,
+     "evidence": "نفس العنوان على 1 موقع من 28 موقع متقاس"
+    },
+    "oq.9": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "canonical=https://cairoontheline.blogspot.com/2026/12/cairo-metro-ticket-fares.html"
+    },
+    "oq.10": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "lang=ar dir=rtl"
+    },
+    "oq.11": {
+     "pass": false,
+     "measured": true,
+     "status": "fail",
+     "evidence": "مصادر مميزة=14 · نطاقات فوق السقف 1=cairometro.gov.eg×3"
+    },
+    "oq.12": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "شكل واحد بـalt وصفي=True · صور=6 (المعلومة والترخيص مراجعة بشرية)"
+    }
+   },
+   "calc_review": [
+    {
+     "sentence": "وبالقسمة: 20 ÷ 39 = 0.51 جنيه للمحطة في أطول شريحة، مقابل 10 ÷ 9 = 1.11 جنيه للمحطة في أول شريحة، والفرق ده هو اللي بيفسّر الجملة اللي فوق",
+     "numbers": [
+      "20",
+      "39",
+      "0.51",
+      "10",
+      "9",
+      "1.11"
+     ],
+     "units": [
+      "جنيه"
+     ],
+     "sign": "=",
+     "ops": [
+      "÷"
+     ]
+    }
+   ],
+   "checks": {
+    "oq.1": true,
+    "oq.2": true,
+    "oq.3": true,
+    "oq.4": true,
+    "oq.5": true,
+    "oq.5b": true,
+    "oq.6": true,
+    "oq.7": true,
+    "oq.8": true,
+    "oq.9": true,
+    "oq.10": true,
+    "oq.11": false,
+    "oq.12": true
+   },
+   "core": [
+    "oq.1",
+    "oq.2",
+    "oq.3",
+    "oq.4",
+    "oq.5",
+    "oq.6",
+    "oq.7",
+    "oq.8",
+    "oq.9",
+    "oq.10",
+    "oq.11",
+    "oq.12"
+   ]
+  },
+  {
+   "url": "https://cairoontheline.blogspot.com/2026/12/cairo-metro-smart-card.html",
+   "type": "article",
+   "type_label": "مقال",
+   "sitemap": "include_if_pass",
+   "status": 200,
+   "type_why": "قاعدة URL لبلوجر: ^/\\d{4}/\\d{2}/[^/]+\\.html$",
+   "eligible": true,
+   "declared_type": null,
+   "unclassified": false,
+   "type_source": "url_rule",
+   "type_conflict": null,
+   "passed_oq": 12,
+   "passed_oq_any": 13,
+   "body_words": 1285,
+   "excluded_words": {
+    "lists": 230,
+    "tables": 14,
+    "captions": 16,
+    "headings": 47,
+    "cta": 0,
+    "sources": 0,
+    "other": 18,
+    "total": 325
+   },
+   "words": 1474,
+   "words_independent": 1754,
+   "count_mismatch": true,
+   "title": "الكارت الذكي والمحفظة النقدية: بديل التذكرة الورقية | عالم واحد",
+   "reasons": [],
+   "warnings": [],
+   "oq": {
+    "oq.1": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "كلمات المتن التحريري=1285 (الحد 1200) · مستثنى: قوايم 230، جداول 14، كابشن 16، عناوين 47، أخرى 18 (إجمالي 325)"
+    },
+    "oq.2": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "مؤسسات=7 ['afd.fr', 'ahram.org.eg', 'cairo.gov.eg', 'cairometro.gov.eg', 'urbanrail.net', 'wikimedia.org']"
+    },
+    "oq.3": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "غير ويكيميديا=5 ['afd.fr', 'ahram.org.eg', 'cairo.gov.eg', 'cairometro.gov.eg', 'urbanrail.net']"
+    },
+    "oq.4": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "روابط داخلية=9 · رابط الرئيسية=True"
+    },
+    "oq.5": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "جملة × أو ÷ بناتج=True"
+    },
+    "oq.5b": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "جملة بأي عملية بناتج=True"
+    },
+    "oq.6": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "روابط ميتة (داخلي+خارجي)=لا"
+    },
+    "oq.7": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "روابط داخلة=9"
+    },
+    "oq.8": {
+     "pass": true,
+     "evidence": "نفس العنوان على 1 موقع من 28 موقع متقاس"
+    },
+    "oq.9": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "canonical=https://cairoontheline.blogspot.com/2026/12/cairo-metro-smart-card.html"
+    },
+    "oq.10": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "lang=ar dir=rtl"
+    },
+    "oq.11": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "مصادر مميزة=12 · نطاقات فوق السقف 1=صفر"
+    },
+    "oq.12": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "شكل واحد بـalt وصفي=True · صور=6 (المعلومة والترخيص مراجعة بشرية)"
+    }
+   },
+   "calc_review": [
+    {
+     "sentence": "عدد الرحلات في الأسبوع: 4 أفراد × رحلتين = 8 رحلات",
+     "numbers": [
+      "4",
+      "8"
+     ],
+     "units": [],
+     "sign": "=",
+     "ops": [
+      "×"
+     ]
+    },
+    {
+     "sentence": "تكلفة الشهر بالتذاكر الورقية: 32 × 12 = 384 جنيه",
+     "numbers": [
+      "32",
+      "12",
+      "384"
+     ],
+     "units": [
+      "جنيه"
+     ],
+     "sign": "=",
+     "ops": [
+      "×"
+     ]
+    },
+    {
+     "sentence": "تمن الكارت 80 جنيه، لو وزعناها على أول شهر بس: 80 ÷ 32 = 2.5 جنيه على كل رحلة",
+     "numbers": [
+      "80",
+      "80",
+      "32",
+      "2.5"
+     ],
+     "units": [
+      "جنيه"
+     ],
+     "sign": "=",
+     "ops": [
+      "÷"
+     ]
+    },
+    {
+     "sentence": "بالكارت = 180 جنيه + 80 جنيه مرة واحدة",
+     "numbers": [
+      "180",
+      "80"
+     ],
+     "units": [
+      "جنيه"
+     ],
+     "sign": "=",
+     "ops": [
+      "+"
+     ]
+    }
+   ],
+   "checks": {
+    "oq.1": true,
+    "oq.2": true,
+    "oq.3": true,
+    "oq.4": true,
+    "oq.5": true,
+    "oq.5b": true,
+    "oq.6": true,
+    "oq.7": true,
+    "oq.8": true,
+    "oq.9": true,
+    "oq.10": true,
+    "oq.11": true,
+    "oq.12": true
+   },
+   "core": [
+    "oq.1",
+    "oq.2",
+    "oq.3",
+    "oq.4",
+    "oq.5",
+    "oq.6",
+    "oq.7",
+    "oq.8",
+    "oq.9",
+    "oq.10",
+    "oq.11",
+    "oq.12"
+   ]
+  },
+  {
+   "url": "https://cairoontheline.blogspot.com/search/label/%D8%A7%D8%B4%D8%AA%D8%B1%D8%A7%D9%83%D8%A7%D8%AA",
+   "type": "category",
+   "type_label": "فئة",
+   "sitemap": "include_if_pass",
+   "status": 200,
+   "type_why": "قاعدة URL لبلوجر: ^/search(/label/.*)?/?$",
+   "eligible": false,
+   "declared_type": null,
+   "unclassified": false,
+   "type_source": "url_rule",
+   "type_conflict": null,
+   "passed_oq": 8,
+   "passed_oq_any": 8,
+   "body_words": 0,
+   "excluded_words": {
+    "lists": 0,
+    "tables": 0,
+    "captions": 0,
+    "headings": 0,
+    "cta": 90,
+    "sources": 0,
+    "other": 0,
+    "total": 90
+   },
+   "words": 43,
+   "words_independent": 45,
+   "count_mismatch": true,
+   "title": "القاهرة على الخط | عالم واحد",
+   "reasons": [
+    {
+     "id": "pt.cat_intro",
+     "title": "pt.cat_intro",
+     "status": "fail",
+     "evidence": "لا"
+    },
+    {
+     "id": "pt.cat_items_described",
+     "title": "pt.cat_items_described",
+     "status": "fail",
+     "evidence": "لا"
+    }
+   ],
+   "warnings": [
+    {
+     "id": "pt.cat_quality",
+     "title": "pt.cat_quality",
+     "status": "not measured",
+     "evidence": "غير مقيس: محتاج مراجعة بشرية"
+    }
+   ],
+   "oq": {
+    "pt.status": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "نعم"
+    },
+    "pt.canonical": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "نعم"
+    },
+    "pt.title": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "نعم"
+    },
+    "pt.desc": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "نعم"
+    },
+    "pt.hreflang": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "نعم"
+    },
+    "pt.cat_intro": {
+     "pass": false,
+     "measured": true,
+     "status": "fail",
+     "evidence": "لا"
+    },
+    "pt.cat_items_described": {
+     "pass": false,
+     "measured": true,
+     "status": "fail",
+     "evidence": "لا"
+    },
+    "pt.cat_quality": {
+     "pass": null,
+     "measured": false,
+     "status": "not_measured",
+     "evidence": "غير مقيس: محتاج مراجعة بشرية"
+    },
+    "oq.6": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "نعم"
+    },
+    "oq.12": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "نعم"
+    },
+    "oq.8": {
+     "pass": true,
+     "evidence": "نفس العنوان على 1 موقع من 28 موقع متقاس"
+    }
+   },
+   "calc_review": [],
+   "checks": {
+    "pt.status": true,
+    "pt.canonical": true,
+    "pt.title": true,
+    "pt.desc": true,
+    "pt.hreflang": true,
+    "pt.cat_intro": false,
+    "pt.cat_items_described": false,
+    "pt.cat_quality": null,
+    "oq.6": true,
+    "oq.12": true,
+    "oq.8": true
+   },
+   "core": [
+    "pt.status",
+    "pt.canonical",
+    "pt.title",
+    "pt.desc",
+    "pt.hreflang",
+    "pt.cat_intro",
+    "pt.cat_items_described",
+    "pt.cat_quality",
+    "oq.6",
+    "oq.12"
+   ]
+  },
+  {
+   "url": "https://cairoontheline.blogspot.com/2026/12/blog-post_10.html",
+   "type": "article",
+   "type_label": "مقال",
+   "sitemap": "include_if_pass",
+   "status": 200,
+   "type_why": "قاعدة URL لبلوجر: ^/\\d{4}/\\d{2}/[^/]+\\.html$",
+   "eligible": true,
+   "declared_type": null,
+   "unclassified": false,
+   "type_source": "url_rule",
+   "type_conflict": null,
+   "passed_oq": 12,
+   "passed_oq_any": 13,
+   "body_words": 1641,
+   "excluded_words": {
+    "lists": 0,
+    "tables": 0,
+    "captions": 16,
+    "headings": 48,
+    "cta": 0,
+    "sources": 0,
+    "other": 18,
+    "total": 82
+   },
+   "words": 1745,
+   "words_independent": 1832,
+   "count_mismatch": true,
+   "title": "ليه المترو بيقف أطول في بعض المحطات؟ | عالم واحد",
+   "reasons": [],
+   "warnings": [],
+   "oq": {
+    "oq.1": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "كلمات المتن التحريري=1641 (الحد 1200) · مستثنى: كابشن 16، عناوين 48، أخرى 18 (إجمالي 82)"
+    },
+    "oq.2": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "مؤسسات=6 ['cairometro.gov.eg', 'mdpi.com', 'springer.com', 'trm.dk', 'wikimedia.org', 'witpress.com']"
+    },
+    "oq.3": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "غير ويكيميديا=5 ['cairometro.gov.eg', 'mdpi.com', 'springer.com', 'trm.dk', 'witpress.com']"
+    },
+    "oq.4": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "روابط داخلية=8 · رابط الرئيسية=True"
+    },
+    "oq.5": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "جملة × أو ÷ بناتج=True"
+    },
+    "oq.5b": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "جملة بأي عملية بناتج=True"
+    },
+    "oq.6": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "روابط ميتة (داخلي+خارجي)=لا"
+    },
+    "oq.7": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "روابط داخلة=1"
+    },
+    "oq.8": {
+     "pass": true,
+     "evidence": "نفس العنوان على 1 موقع من 28 موقع متقاس"
+    },
+    "oq.9": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "canonical=https://cairoontheline.blogspot.com/2026/12/blog-post_10.html"
+    },
+    "oq.10": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "lang=ar dir=rtl"
+    },
+    "oq.11": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "مصادر مميزة=11 · نطاقات فوق السقف 1=صفر"
+    },
+    "oq.12": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "شكل واحد بـalt وصفي=True · صور=5 (المعلومة والترخيص مراجعة بشرية)"
+    }
+   },
+   "calc_review": [
+    {
+     "sentence": "لو كل وقفة زادت 5 ثواني بس، يعني 34 × 5 = 170 ثانية، يعني 2 دقيقة و50 ثانية في الاتجاه الواحد",
+     "numbers": [
+      "5",
+      "34",
+      "5",
+      "170",
+      "2",
+      "50"
+     ],
+     "units": [
+      "ثانية",
+      "دقيقة"
+     ],
+     "sign": "=",
+     "ops": [
+      "×"
+     ]
+    },
+    {
+     "sentence": "دقايق، يعني عشان تحافظ على نفس التقاطر بعد الزيادة دي محتاج قطار زيادة ونص تقريبًا (5.67 ÷ 4 = 1.42)",
+     "numbers": [
+      "5.67",
+      "4",
+      "1.42"
+     ],
+     "units": [],
+     "sign": "=",
+     "ops": [
+      "÷"
+     ]
+    },
+    {
+     "sentence": "والحساب التاني على الطاقة: 500 رحلة × 2583 راكب = 1.29 مليون مكان راكب في اليوم",
+     "numbers": [
+      "500",
+      "2583",
+      "1.29"
+     ],
+     "units": [
+      "مل",
+      "مليون"
+     ],
+     "sign": "=",
+     "ops": [
+      "×"
+     ]
+    },
+    {
+     "sentence": "و500 رحلة × 79 دقيقة = 39500 دقيقة قطار، يعني 658 ساعة قطار في اليوم",
+     "numbers": [
+      "500",
+      "79",
+      "39500",
+      "658"
+     ],
+     "units": [
+      "دقيقة",
+      "ساعة"
+     ],
+     "sign": "=",
+     "ops": [
+      "×"
+     ]
+    },
+    {
+     "sentence": "ولو حبينا نحسب نصيب المحطات من الرحلة: لو متوسط الوقفة 40 ثانية، 34 محطة × 40 = 1360 ثانية، يعني 22 دقيقة و40 ثانية من الـ79 دقيقة، حوالي 29٪ من الرحلة القطر واقف",
+     "numbers": [
+      "40",
+      "34",
+      "40",
+      "1360",
+      "22",
+      "40",
+      "79",
+      "29"
+     ],
+     "units": [
+      "ثانية",
+      "دقيقة"
+     ],
+     "sign": "=",
+     "ops": [
+      "×"
+     ]
+    }
+   ],
+   "checks": {
+    "oq.1": true,
+    "oq.2": true,
+    "oq.3": true,
+    "oq.4": true,
+    "oq.5": true,
+    "oq.5b": true,
+    "oq.6": true,
+    "oq.7": true,
+    "oq.8": true,
+    "oq.9": true,
+    "oq.10": true,
+    "oq.11": true,
+    "oq.12": true
+   },
+   "core": [
+    "oq.1",
+    "oq.2",
+    "oq.3",
+    "oq.4",
+    "oq.5",
+    "oq.6",
+    "oq.7",
+    "oq.8",
+    "oq.9",
+    "oq.10",
+    "oq.11",
+    "oq.12"
+   ]
+  }
+ ],
+ "fingerprint": "13b71057ae1a95f1:13",
+ "spec_hash": "f50ca47a07f6b7ff"
+}
