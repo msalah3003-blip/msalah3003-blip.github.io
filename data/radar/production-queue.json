@@ -1,26 +1,26 @@
 {
  "schema": "radar-production-queue/1",
- "taken_at": "2026-12-18T00:47:42Z",
+ "taken_at": "2026-12-18T01:05:43Z",
  "rule": "the highest row this pass that has a channel, in the brief shape the production line takes. Empty when no row is routable: a standing row is never sent to production and never rerouted to the nearest channel.",
  "no_routable_row": false,
  "briefs": [
   {
-   "topic": "الذهب يرتفع مع تراجع الدولار وموجة صعود في الأسهم - Investing.com",
-   "topic_ar": "الذهب يرتفع مع تراجع الدولار وموجة صعود في الأسهم - Investing.com",
+   "topic": "الذهب يرتفع وعقوده الآجلة تقفز أكثر من 2% مع تراجع الدولار وموجة صعود الأسهم - Investing.com",
+   "topic_ar": "الذهب يرتفع وعقوده الآجلة تقفز أكثر من 2% مع تراجع الدولار وموجة صعود الأسهم - Investing.com",
    "needs_translation": false,
    "field": "money",
-   "score": 31.2,
+   "score": 26.0,
    "rank": 1,
    "format": "short + long",
    "duration": "45-60 s short, 8-10 min long",
    "language": "ar",
    "angle": "cross_country",
-   "angle_ar": "زاوية الرادار: cross_country في 3 دولة، الحركة rising",
+   "angle_ar": "زاوية الرادار: cross_country في 3 دولة، الحركة new",
    "source_languages": [
     "ar"
    ],
    "paired_blog": null,
-   "basis": "radar priority 0.31 = topic weight 0.20 x spread 3 x status rising",
+   "basis": "radar priority 0.26 = topic weight 0.20 x spread 3 x status new",
    "channel": {
     "status": "existing",
     "name": "مستقبل العالم",
@@ -28,32 +28,32 @@
    },
    "route": "act",
    "blocked_on": null,
-   "first_seen": "2026-12-17T14:32:16Z",
+   "first_seen": "2026-12-18T01:05:43Z",
    "source_url": "https://news.google.com/rss/articles/CBMib0FVX3lxTE1JZERTQ29rZnBfakItazlBRktmNGtldVU2Mkg1WXhFUGU5YkgtRjNNTkJSbUVSWURjbGNXYTVjOTJmSGpreFRtNHF6ZFVhQ1dESlpEM01WMFEtajR4TUljckFrWkRBaXFzeFFQdGVfVQ?oc=5"
   }
  ],
  "standing": [
   {
-   "title": "chargers - 49ers",
+   "title": "pacers - trail blazers",
    "signal": "cross_country",
    "status": "rising",
    "spread": 5,
    "geos": [
     "AU",
-    "BR",
-    "CA",
+    "FR",
+    "GB",
     "MX",
-    "US"
+    "PH"
    ],
    "langs": [
     "en",
     "es",
-    "pt"
+    "fr"
    ],
-   "velocity": 1.5,
-   "traffic": 5000,
-   "first_seen": "2026-12-17T23:41:14Z",
-   "age_minutes": 66.7,
+   "velocity": 0.75,
+   "traffic": 1000,
+   "first_seen": "2026-12-17T23:25:31Z",
+   "age_minutes": 100.4,
    "topic": null,
    "topic_ar": null,
    "topic_confidence": 0,
@@ -61,36 +61,7 @@
    "priority_basis": 0.2,
    "route": "unclassified",
    "blocked_on": "تصنيف",
-   "url": "https://www.espn.com.au/nfl/story/_/id/50810635/nfl-thursday-night-football-49ers-chargers-purdy-herbert"
-  },
-  {
-   "title": "dune 3",
-   "signal": "cross_country",
-   "status": "rising",
-   "spread": 4,
-   "geos": [
-    "DE",
-    "IN",
-    "IT",
-    "US"
-   ],
-   "langs": [
-    "de",
-    "en",
-    "it"
-   ],
-   "velocity": 4.0,
-   "traffic": 10000,
-   "first_seen": "2026-12-17T14:40:27Z",
-   "age_minutes": 607.5,
-   "topic": null,
-   "topic_ar": null,
-   "topic_confidence": 0,
-   "priority": 0.336,
-   "priority_basis": 0.2,
-   "route": "unclassified",
-   "blocked_on": "تصنيف",
-   "url": "https://www.nytimes.com/2026/12/16/movies/dune-part-three-review.html"
+   "url": "https://www.blazersedge.com/gameday-coverage/119882/portland-trail-blazers-indiana-pacers-time-tv-streaming-injury-report"
   },
   {
    "title": "ريال مدريد",
@@ -111,7 +82,7 @@
    "velocity": -0.17,
    "traffic": 10000,
    "first_seen": "2026-12-17T21:01:11Z",
-   "age_minutes": 226.7,
+   "age_minutes": 244.8,
    "topic": null,
    "topic_ar": null,
    "topic_confidence": 0,
@@ -119,58 +90,62 @@
    "priority_basis": 0.2,
    "route": "unclassified",
    "blocked_on": "تصنيف",
-   "url": "https://www.aljazeera.net/sport/2026/12/18/%D9%85%D9%88%D9%82%D9%81-%D8%BA%D9%8A%D8%B1-%D9%85%D8%B9%D8%AA%D8%A7%D8%AF-%D9%85%D8%B4%D8%AC%D8%B9%D9%88-%D9%85%D9%86%D8%A7%D9%81%D8%B3-%D8%B1%D9%8A%D8%A7%D9%84-%D9%85%D8%AF%D8%B1%D9%8A%D8%AF"
-  },
-  {
-   "title": "bangladesh vs new zealand",
-   "signal": "cross_country",
-   "status": "holding",
-   "spread": 5,
-   "geos": [
-    "AE",
-    "IT",
-    "KW",
-    "PK",
-    "SA"
-   ],
-   "langs": [
-    "ar",
-    "en",
-    "it"
-   ],
-   "velocity": -0.2,
-   "traffic": 2000,
-   "first_seen": "2026-12-17T22:44:50Z",
-   "age_minutes": 123.1,
-   "topic": null,
-   "topic_ar": null,
-   "topic_confidence": 0,
-   "priority": 0.3,
-   "priority_basis": 0.2,
-   "route": "unclassified",
-   "blocked_on": "تصنيف",
-   "url": "https://www.cricketworld.com/match-predictions-bangladesh-women-tour-of-new-zealand-2026-1st-odi-match-new-zealand-women-vs-bangladesh-women-december-17th/114851.htm"
+   "url": "https://www.alraimedia.com/article/10886306/%D8%B1%D9%8A%D8%A7%D8%B6%D8%A9/%D8%B1%D9%8A%D8%A7%D8%B6%D8%A9-%D8%B9%D8%A7%D9%84%D9%85%D9%8A%D8%A9/%D8%B1%D9%8A%D8%A7%D9%84-%D9%85%D8%AF%D8%B1%D9%8A%D8%AF-%D9%88%D8%A8%D9%8A%D9%84%D8%A8%D8%A7%D9%88-%D9%8A%D8%AA%D8%A3%D9%87%D9%84%D8%A7%D9%86-%D9%84%D8%AF%D9%88%D8%B1-16-%D8%A8%D9%83%D8%A3%D8%B3-%D9%85%D9%84%D9%83-%D8%A5%D8%B3%D8%A8%D8%A7%D9%86%D9%8A%D8%A7"
   },
   {
    "title": "oscar naasei",
    "signal": "cross_country",
    "status": "holding",
-   "spread": 5,
+   "spread": 6,
    "geos": [
     "DZ",
     "EG",
+    "FR",
     "NG",
     "SA",
     "ZA"
    ],
    "langs": [
     "ar",
-    "en"
+    "en",
+    "fr"
    ],
-   "velocity": 0.2,
+   "velocity": -0.2,
    "traffic": 200,
    "first_seen": "2026-12-17T20:40:23Z",
-   "age_minutes": 247.5,
+   "age_minutes": 265.6,
+   "topic": null,
+   "topic_ar": null,
+   "topic_confidence": 0,
+   "priority": 0.32,
+   "priority_basis": 0.2,
+   "route": "unclassified",
+   "blocked_on": "تصنيف",
+   "url": "https://www.tufutbolero.com/en/news/carvajal-and-naasei-make-their-real-madrid-debuts-in-the-cup-e7c823"
+  },
+  {
+   "title": "endrick",
+   "signal": "cross_country",
+   "status": "holding",
+   "spread": 5,
+   "geos": [
+    "CA",
+    "DE",
+    "ES",
+    "IT",
+    "TR"
+   ],
+   "langs": [
+    "de",
+    "en",
+    "es",
+    "it",
+    "tr"
+   ],
+   "velocity": -0.33,
+   "traffic": 1000,
+   "first_seen": "2026-12-17T21:01:11Z",
+   "age_minutes": 244.8,
    "topic": null,
    "topic_ar": null,
    "topic_confidence": 0,
@@ -178,24 +153,55 @@
    "priority_basis": 0.2,
    "route": "unclassified",
    "blocked_on": "تصنيف",
-   "url": "https://www.goal.com/en/news/barefoot-with-a-mother-who-sold-charcoal-the-fairytale-story-of-oscar-naasei-mourinho-s-latest-weapon/blt47f2a00890b9de82"
+   "url": "https://www.espn.com/soccer/story/_/id/50799872/madrid-mourinho-blasts-endrick-entourage-not-helping-him"
   },
   {
-   "title": "video",
+   "title": "ajax",
+   "signal": "cross_country",
+   "status": "holding",
+   "spread": 5,
+   "geos": [
+    "AE",
+    "ES",
+    "MA",
+    "SA",
+    "ZA"
+   ],
+   "langs": [
+    "ar",
+    "en",
+    "es"
+   ],
+   "velocity": 0.0,
+   "traffic": 200,
+   "first_seen": "2026-12-17T20:40:23Z",
+   "age_minutes": 265.6,
+   "topic": null,
+   "topic_ar": null,
+   "topic_confidence": 0,
+   "priority": 0.3,
+   "priority_basis": 0.2,
+   "route": "unclassified",
+   "blocked_on": "تصنيف",
+   "url": "https://www.nu.nl/voetbal/6420259/teruglezen-baas-baalt-van-rood-tolu-feest-bij-twente.html"
+  },
+  {
+   "title": "atalanta",
    "signal": "two_countries",
    "status": "rising",
    "spread": 2,
    "geos": [
-    "IN",
-    "PK"
+    "IT",
+    "TR"
    ],
    "langs": [
-    "en"
+    "it",
+    "tr"
    ],
    "velocity": 1.0,
    "traffic": 200,
-   "first_seen": "2026-12-17T22:55:33Z",
-   "age_minutes": 112.4,
+   "first_seen": "2026-12-17T21:11:56Z",
+   "age_minutes": 234.0,
    "topic": null,
    "topic_ar": null,
    "topic_confidence": 0,
@@ -203,10 +209,10 @@
    "priority_basis": 0.2,
    "route": "unclassified",
    "blocked_on": "تصنيف",
-   "url": "https://www.nytimes.com/2026/12/15/us/sf-road-rage-shooting-dashcam-olivia-quinn.html"
+   "url": "https://www.haberler.com/haber/atalanta-mjllby-canli-izle-atalanta-mjllby-maci-20536594-haberi/"
   },
   {
-   "title": "العضلات تفتح بابا جديدا لعلاج السكري \"من دون إنسولين\" - سكاي نيوز عربية",
+   "title": "هل يواصل الانخفاض؟.. آخر تطورات أسعار الذهب اليوم الجمعة 18 ديسمبر 2026 - اليوم السابع",
    "signal": "two_countries",
    "status": "rising",
    "spread": 2,
@@ -219,16 +225,41 @@
    ],
    "velocity": 1.0,
    "traffic": 0,
-   "first_seen": "2026-12-17T14:32:16Z",
-   "age_minutes": 615.7,
-   "topic": null,
-   "topic_ar": null,
-   "topic_confidence": 0,
+   "first_seen": "2026-12-17T23:25:31Z",
+   "age_minutes": 100.4,
+   "topic": "money",
+   "topic_ar": "المال والاقتصاد",
+   "topic_confidence": 1,
    "priority": 0.288,
    "priority_basis": 0.2,
-   "route": "unclassified",
-   "blocked_on": "تصنيف",
-   "url": "https://news.google.com/rss/articles/CBMipwNBVV95cUxPb29ob0QwNWVRUE85MHZFOFIwa1hiSFB1T0hHT1pGNUNrMWFZT2tISER6Z2dFQjVwZFJSQ0gzS290bDY2OTBkbDRPY3VyMjYzRGljbWZCYVFqeVg1d0tMZEdmd3hORHdsRXdOZVF0dGRwVy15dml5SlFHblhhcjhMa0hxQ01UTVNjR1h4Rll3LUhYVkVKWEc0Z0dCaEdWRXRPZGkyaC1FUVoxdmlMTnk2TnJ0cUJaYVFlbG9QcWtBSjBKMHRGM2FzWmF2ZnNsRktZbzNxcERiSHF4Rml0OXdfUHZZdjR1WmRNU29WaU9YVFFGMHd2Z2c2czRBRmxNZ1RuZEFnY0traGkxQnF1eExsYmVjS1JGTWQ5NkFwZWdkeC14UkhnSUxiNmRKLXg2VnZjeVE4dDYxcjQtc0c2OW5zR1dLOURudGJHbEJCdWZYQkRYczVlU2xkVzRwV1kzSzFwOGV4WmZ3UkNMQ0dwVDBKWlZrVWdkanZhcGR2OFZ5d0E4cEVBcGJfUVVia3JIMEpEZ2hRZFlES0lUcGZtUFRodEdEOUUtSFnSAawDQVVfeXFMTlNYaUhDNHd2N2ZiR3lzZ1l4bjBiT1J3dkdkZ1FfSFNLSmU5OUxEdDJ4SUVrVWZnVi1CYkw3aXFhY3RuR01jM0xJRWZibUlocFZlR1BjcGlmWmFwNDNXQ1A5MWo4ZFQyd2RsMUozNE9oU3NiNFpZRU1peVRDVjluSG5ESGs2R2UzeDBkUkdOZVQ3T2Qxd3l4VUh4clotZFhueUNsX3hnLWV3b01nVWl4TE5QNXFJemNYWWwyWk9UWkFmajJDZWpIMi0wSndYMjY2cGJLYmJPeHYyU3ZBVS1GM2RrN3dPZW5ReExfTV9YVURGYmRtTzBtR0lVR0RLcmhXVl9FVjVyQnhpMjhFMm0yOWxBejlGakhOblU5ZmFTUWw2MHc2MVZOSDBjSVZDM0VmYTA2VmJGTHlGckw1T09wNGRNR3R6RHFyVU1nMDBkdmpmRHNQUEM2SzIyckFXSnVJN2toR0pKS3BJVVVOeW5ubDNpcW1EanZVRm1tYUZlZXNHZDQyYXFPb3NfcDZGeS1kZW9ZR1I5eUMtZE42Q2pQaU1sU19xaHh0NVhTQzc?oc=5"
+   "route": "needs_review",
+   "blocked_on": null,
+   "url": "https://news.google.com/rss/articles/CBMi0gNBVV95cUxNV3drZmV3aWw2N0VYYjdjN1dSRmh6UTVLbUJfTWRjSTRlTkNLa2Z4RW92aFV5a3dyU2VYUUtvWjhZcmFQdFZiM3dURkUySXNMUUdQTVFkUXRkblRwWXdyNHc5Tng1NWxDMmNFbXItOXo1ZHVBTVpFNWdkZHlDTUF4aUpmSXdUS09IVXJTRkhBaXNhOUd3WmFYTnVhLUVwaWdWcXRHaTlsYmQzZDZuVFVOT0luQjF6VzUxZzZUaEwyd0xOOE5abFg5bzI1OEszaGdUZ2RfYlZRLThYcmRCNzdaMW9CTW55azhuVjdhb1J6TEpNOHBQZ3hDZVVvWUh6WjgtVkI4SWlTbUd1MldVR1FYekxxM2lXaTdESTFNUllFcWRLV3lnVGVBU0wtUjlNYi14WkdLYXd4UFhEYWxQTnk4czN5ZUZrWVktem9ENnVFRDhyc3M1SU9IbDFCRlFrQTZadHdjX19qNXdDb0lwUTBtTTAydmdtMXA4dlJ0SWdtbHplZUpmOWJSYUdyNEFXdW12MU4tMDYzN0NBRVNKcm9CQ2ZDVmY2UHRNdVZfSmtYT3FrQ2xXZnhGdjFjbnpPYjN4YUJvSERoZzJRaTdWUXVmSERB0gHMA0FVX3lxTFB2M25rVHFfZTk0ZTNtVTlQVm1aR2lNVGt1SWdFWDkxRVNRYWhlNkdnM3FjT1NXdzRJelp3V0kwTnIwOFlJLVNVSU9McTAyZGtNSW9xNEJ6a3lqN1lGOWRYVDB2RS1SZkFHTndmMXJYMWhhSXN2TGtrRmtGdDhtZWFHazV6VHRBbEhFLWFyMDJtUEVvaDdTYlN6OUJxRlpjUVVNUWtqOUxlcFhmYjhTeXRPMFhyZ2F1RE9oZG1FTmMtanlNazdLM1JwMm5Xb0F2cjh4clIxb21DYmRYN1JoN1AzQ08tNGpMOWRrUGh0UXhXV0lyMHZhMjREcWR0dS1XN2hoMmJFaVIzanlWY1d2VHI5SXZWcFllZ0FqeWdTT18zc2FUY0M4OW5ZdFZmNFhQT3NxdzVwbzFWVG5sTFVCd0FnaXNfaTJQb2JvQjZicDlxb2loNWZzbEpEa3Y5alZ0X09SSkJqN1BpelU3UGVhcm9Fdi1zUDNHTHRzcmdBSWkySkxNVnctbWNJUFdla29FUERNYWhGa0dqdHBGNWtSS3d5TkM0OHUwbEJFZk55dWVxNGNUMVRBdC1OSklMYjhkSm5GdEE1a0U4SjZoVmw?oc=5"
+  },
+  {
+   "title": "إنجاز تاريخى.. الأهلى يتأهل لنصف نهائى كأس العالم للأندية للكرة الطائرة - اليوم السابع",
+   "signal": "two_countries",
+   "status": "rising",
+   "spread": 2,
+   "geos": [
+    "EG",
+    "MA"
+   ],
+   "langs": [
+    "ar"
+   ],
+   "velocity": 1.0,
+   "traffic": 0,
+   "first_seen": "2026-12-18T00:47:42Z",
+   "age_minutes": 18.3,
+   "topic": "sport",
+   "topic_ar": "الرياضة",
+   "topic_confidence": 1,
+   "priority": 0.288,
+   "priority_basis": 0.2,
+   "route": "needs_review",
+   "blocked_on": null,
+   "url": "https://news.google.com/rss/articles/CBMihwRBVV95cUxOdG5NSDQyc0JHMnBESUozY1lRM1o3dXpYd2pXRTJQaGpUaVJ1R1RBYXdJYlBNQXZhbXJkQmhLM3RFMUcwOGdxSFBBWmNmUzQyMThDME50WFhWZFF1M0doZFhIMzVhSW51VWR2aFBYNlFqYlNIUGxpdUtqRHBmbnk3eFhCTWJIWkpHLXRQUmZMVVZvd04tSm5jX0wxSy1vU19jazh4LTdnR0F5TmF0ZWhZQnJHSDN2Nkl5ZTFjWjd1ajRFLUVGU1lYd1VkSjBpbnVIOXlDYWpZVVQ3ZXJoR2pON1pzUEVOeFBhTkUxOHcydlRXX0hFQ2MtZEN2eXk4dE00QjVOV2IybUt1MEp3UlRwUThCZUZVbjBvelJtY1Z0ZjVFZDRIVG8tUzY4M09PczZWcTM1S3ZqZVZBdUswTk10YWhsWHRDQ3RLZU9qQ0hER2FGcThBRDNIU1J4QnJDdXZ2Wk9oN0R3amI4aWtVYnFiSElJYWJlb3hPdC1YeTgzTTlmOHFDbThRRzF5b2xkandCM19VeUJuLXJMWlM0eVhvMFRmUVE0QnRJSmtwMlMzTWZzT242aUNOZVBEdWZzdXpoNnNXOVZNa0J0V29QYVhCOHRPZGZld09LTXhLd3kxd0RXcnd4ckdMa2hGTm1Ld0FwU2RsdEJLTHNoeERsNS0xcDgxM3c4b2PSAYIEQVVfeXFMT0hGbGhrWER1V3gteUE3ejlsX29rX0YzVFZBM3pMUF9KdVJzQkhXSTRMb2R3dmtyYWVoak1MQTQ4QlNJOGYzSUVldGtaY0hxNm5kWnZWMDZYNEhGeFcxTzZzaFlLd0ZBd0xKNUlZUWNqLUZQVDBWTjcyU0EtX2UyeVdYS3lRcV93QVNIZGJyTmpPbWVwaUxraG9paW9yY2dBbnlUc1laV1AtNG5fcWJCVFV1ZGV6cldCR3IwZVJweG92VE1ZU0FudDZYejEwQ25IY2R3SjdUQkNMSXhMTW9aYjB1SEYwRUx2eFd2Q3psQ0YzT18xQXI4VWRvMjJJZ1Y1LWhBbjUyUnVlaUF5cXhZV1V4Y0toVHllc2FEbTVyYWIzR3lpTHcxMlJPNWg0RXBGcVY3Tlh2VHhDeDR4TXJkaGdqQnV6clh2XzVobDdsVHd3U3BMNzVOUHk5elI0QVppU3VkcExUS2lMdWNjdVdUcGg4U1B5NmY2SlJaRXFPUENTWmdBZWNwcU5IalF2X2xRRUlaV3EtU0VQWVU2cWdqVG1aRi04a1B1OHlvUDdveXFLY1RtM3oyaTB5ZVpVa190a29nVl9CTV9ZTkszQ2JrZjZMcEdGYlF3d29xTkV2aGl5Wk4wOU1TUW5wdVliS3dzeHE0Qk1QVTBqNmFES3hlUTdMdw?oc=5"
   },
   {
    "title": "real ávila vs real madrid",
@@ -246,10 +277,10 @@
     "en",
     "es"
    ],
-   "velocity": 0.0,
+   "velocity": 0.5,
    "traffic": 20000,
    "first_seen": "2026-12-17T19:19:20Z",
-   "age_minutes": 328.6,
+   "age_minutes": 346.6,
    "topic": null,
    "topic_ar": null,
    "topic_confidence": 0,
@@ -257,27 +288,27 @@
    "priority_basis": 0.2,
    "route": "unclassified",
    "blocked_on": "تصنيف",
-   "url": "https://es-us.noticias.yahoo.com/deportes/dumfries-responde-inmediato-confianza-marca-220603430.html"
+   "url": "https://holanews.com/mourinho-entiendo-un-poquito-menos-de-motivacion-pero-los-mios-jugaron-para-ganar/"
   },
   {
-   "title": "ajax",
+   "title": "bangladesh vs new zealand",
    "signal": "cross_country",
    "status": "holding",
    "spread": 4,
    "geos": [
     "AE",
-    "MA",
-    "SA",
-    "ZA"
+    "KW",
+    "PK",
+    "SA"
    ],
    "langs": [
     "ar",
     "en"
    ],
    "velocity": 0.0,
-   "traffic": 200,
-   "first_seen": "2026-12-17T20:40:23Z",
-   "age_minutes": 247.5,
+   "traffic": 2000,
+   "first_seen": "2026-12-17T22:44:50Z",
+   "age_minutes": 141.1,
    "topic": null,
    "topic_ar": null,
    "topic_confidence": 0,
@@ -285,34 +316,7 @@
    "priority_basis": 0.2,
    "route": "unclassified",
    "blocked_on": "تصنيف",
-   "url": "https://www.nu.nl/voetbal/6420259/teruglezen-baas-baalt-van-rood-tolu-feest-bij-twente.html"
-  },
-  {
-   "title": "ترامب يكرر.. \"ننتصر في إيران ونسيطر على هرمز\" - العربية",
-   "signal": "cross_country",
-   "status": "new",
-   "spread": 4,
-   "geos": [
-    "AE",
-    "EG",
-    "MA",
-    "SA"
-   ],
-   "langs": [
-    "ar"
-   ],
-   "velocity": null,
-   "traffic": 0,
-   "first_seen": "2026-12-18T00:47:42Z",
-   "age_minutes": 0.2,
-   "topic": null,
-   "topic_ar": null,
-   "topic_confidence": 0,
-   "priority": 0.28,
-   "priority_basis": 0.2,
-   "route": "unclassified",
-   "blocked_on": "تصنيف",
-   "url": "https://news.google.com/rss/articles/CBMimwNBVV95cUxQNlQwSlNmcG5Rb25TaXFNMm9rc3RGNXpyNTRJd2V6eE9od3lPRDFzV0QyUzA0Y2hlZHFxUmhURDBicmdVaTBLOGs3MWFZUnNqZGllcFVKLTl6ZE9DYlRxZU5reWszWktwcmZwQUVPaktJSi1OUlEzMHdrNEplUUFCQTdia0RpcTZwbGRiamZ3ME9hWTlGNk5xRFdmZU1JTGVPMTNDYUo3a0VMeERPYkktbDJQSE1NZ0JMbkdZbzdIVEI0ZHdJUW05bERkRmNXSEQyN3J3b0dlTFhHWDJWY3VPYkVRYUt5UDRqRkVkZ3d2a0JYRzR1NHVSVTRFSTRnYkEtQTNuRjVWSWg5b3JseDdubXpSMGlselpGRTJCMnZhcEJtVGk5T0l4VlFwblpHeVhMN2pQZkwwT1l0ck96RzVuTkZrODRGOFE3VU5qSjRRTno2TUJlaE54V1dES3UzSWRSOVBYWVEyalRvLWRFUmZFZFpNQ1lMZzV1ZDc4ZjUzOEZFa0xmVGJHVVpxdWh4UFFsSjVrZF9nemsyeVHSAaADQVVfeXFMUDA4cElXNE4xVDE0d1NZc0oxak1JWG5JV0J2TzVETVRrNlZzZUY0ZmtjTW5qS256cFQ0a2NSM0VSNVVpM3ZBdkRHbjJmamdmX0J6QmJIYjE1VHd1LUEtUTc1SC1tR3hmZGNIWFgwaURibkdNU2V6eTRGY0N5dkZ0TlR5WG81MERiUHZtZFl0bkVUOVFIc2MzUV9XcThKcXBCZzJhcXlxVzZ4UzZzZ0kxMnhLTGRkbGsxaFBrQ1N2ZnhHcVJlU2RjajdrdTkzQnMzc3ZpNjNlU29TZmR2OWo4RnFBSFBzUXpieWh2UVUtREFsUkxNSVM0b0g1MjM5VlhwYlJoTFZJNENxNWdyRVJWOGpWSWcxLVk5WnpvcUYwVTB4MlhjSFJ1WG9QSVlOMXltbzB3MlAxaVRCSXQ1SGJNUEdsbldISUJsdlR3ZlFrWVlFUUlLdS1lT0JSYTM3ZnhTY3V5Ymx4Nm01MFhUUmFkOHFFZVQzRDA4SDRqVGdjTzRobUxfcDFmRXljN0kydTBMSE1ldU9TR0JvbDFkN05GUTQ?oc=5"
+   "url": "https://www.cricketworld.com/match-predictions-bangladesh-women-tour-of-new-zealand-2026-1st-odi-match-new-zealand-women-vs-bangladesh-women-december-17th/114851.htm"
   }
  ]
 }
