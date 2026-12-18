@@ -116,9 +116,16 @@ jobs:
               print('a snapshot at or after ours is already on main (%s); nothing to push'
                     % main_latest.get('taken_at'))
               raise SystemExit(78)
-          for f in ('latest.json', 'stories.json', 'handoff.json', 'production-queue.json', 'state.json'):
-              if (ours / f).exists():
-                  shutil.copyfile(ours / f, dst / f)
+          # Every file the pass wrote, not a list someone has to remember to extend. The fixed list
+          # was the same fault twice: delivery-state.json (added 2026-12-18) and any file added
+          # later would have been dropped by a rejected push without a word. Only the two things
+          # that do not live under data/radar are skipped, and they are carried separately.
+          skip = {'pubitems.json', 'briefs'}
+          for f in sorted(ours.iterdir()):
+              if f.name in skip:
+                  continue
+              if f.is_file():
+                  shutil.copyfile(f, dst / f.name)
           lp = dst / 'ledger.jsonl'
           main_lines = lp.read_text(encoding='utf-8').splitlines() if lp.exists() else []
           seen = set(main_lines)
