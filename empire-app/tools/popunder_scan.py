@@ -1,11 +1,17 @@
 # -*- coding: utf-8 -*-
-"""Pop-under scan: the law says zero pop-under, anywhere, on AdSense or any other site.
+"""Pop-under scan: measures the ads policy that is in force, not the one that was.
 
-This is the measurement behind that law. It reads our own published pages (the blogs we own,
-from the publications registry) and looks for the things a pop-under is made of: a script
-that opens a window or tab, an unload handler, a known pop network, or the words themselves.
-It writes out/popunder_scan.json. A hit is a finding, never an edit: nothing here touches an
-account.
+Policy in force (Mohamed, 17 Dec 2026 23:46: «ايوه املاهم مونيتاج حتي بانرز كتير وبوبواندر كتيير»):
+pop-under and in-page push are ALLOWED on our sites. The one rule left is Google's, not ours:
+a page that carries AdSense code must not carry a pop-under on the same page, because that
+combination closes the AdSense account.
+
+So this scan still records every pop-under signature it finds (they are evidence, and they are
+expected), and it reports a page as a violation only when AdSense code and a pop-under appear
+together. A page with a pop-under and no AdSense is recorded as allowed.
+
+It reads our own published pages (the blogs we own, from the publications registry) and writes
+out/popunder_scan.json. A hit is a finding, never an edit: nothing here touches an account.
 """
 import concurrent.futures as cf, json, os, re, subprocess, time
 
@@ -55,6 +61,19 @@ def selftest():
 
 PAGE_CACHE = "/home/sandbox/pol/page_cache.json"
 
+# AdSense code, as code: a comment that mentions adsbygoogle is not AdSense.
+ADSENSE_SIGS = [
+    r'class="adsbygoogle"',
+    r'\(adsbygoogle\s*=\s*window\.adsbygoogle',
+    r'pagead2\.googlesyndication\.com',
+    r'data-ad-client="ca-pub-',
+    r'data-ad-slot="\d+"',
+]
+
+
+def adsense_on_page(html):
+    return any(re.search(pat, html, re.I) for pat in ADSENSE_SIGS)
+
 
 def _pages_load():
     try:
@@ -103,10 +122,12 @@ def _check_once(url):
                     a = max(0, m.start() - 90)
                     rec["hits"].append({"why": why, "at": html[a:m.end() + 90].replace("\n", " ")[:220]})
                     break
+            rec["adsense"] = adsense_on_page(html)
             os.remove(tmp)
     except Exception as e:
         rec["error"] = type(e).__name__ + ": " + str(e)[:100]
-    rec["clean"] = rec["http"] == "200" and not rec["hits"]
+    rec["clean"] = rec["http"] == "200" and not (rec.get("adsense") and rec["hits"])
+    rec["allowed_ads"] = bool(rec["hits"]) and not rec.get("adsense")
     return rec
 
 

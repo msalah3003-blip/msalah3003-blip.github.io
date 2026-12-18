@@ -2,7 +2,16 @@ import datetime
 # -*- coding: utf-8 -*-
 """Build empire.compliance/1 from the policy pages read today + the estate's own evidence.
 Every rule carries the page it came from, the date it was read, and a verbatim excerpt the
-script pulled out of that page. A rule with no excerpt is emitted as unverified."""
+script pulled out of that page. A rule with no excerpt is emitted as unverified.
+
+AMENDMENT 18 Dec 2026 — the pop-under rule changed at the source. Mohamed, 17 Dec 2026 23:46:
+«ايوه املاهم مونيتاج حتي بانرز كتير وبوبواندر كتيير». Pop-under and in-page push are allowed on
+our sites. The rule that still holds is Google's: a page carrying AdSense code must not carry a
+pop-under on the same page. The zero-pop-under entries recorded in this file before 18 Dec are
+history, not current policy; they are left in place as the record of what was decided then.
+The measurement that matches the current rule is empire-app/tools/popunder_scan.py, which now
+flags only the AdSense-plus-pop-under combination.
+"""
 import json, re, os, glob, time, hashlib, unicodedata
 
 POL = "/home/sandbox/pol"
