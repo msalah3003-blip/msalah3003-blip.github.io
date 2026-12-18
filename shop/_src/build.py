@@ -3,7 +3,7 @@
 products data/<id>.products.json (or data/products.json). A products file may carry
 "inherit": true so entries only add translated text to products with the same slug in data/products.json.
 A product is a plain review until it has an `affiliate` block {"network","url","price":{"amount","currency","read_at","source"}}."""
-import html, json, os, sys, shutil, datetime
+import html, json, os, sys, shutil, datetime, re
 ROOT = os.path.dirname(os.path.abspath(__file__))
 SITE_ID = sys.argv[1] if len(sys.argv) > 1 else "global"
 J = lambda *a: json.load(open(os.path.join(ROOT, *a), encoding="utf-8"))
@@ -296,6 +296,69 @@ OWLANG = ('<nav class="ow-lang" aria-label="Language" dir="ltr" style="padding:1
 I18N = ('<!-- page counter: /i18n.js counts one page open per load, key from the path -->\n'
         '<script src="https://msalah3003-blip.github.io/i18n.js" defer></script>\n')
 
+# -- ads: these blocks are injected into the built pages by the ads line, not by this generator.
+# The build carries them over from the page already on disk, and a gate afterwards fails the
+# build if any page comes out with fewer blocks than it had.
+AD_PATTERNS = [
+    re.compile(r"<script>\(function\(s\)\{s\.dataset\.zone=.*?</script>", re.S),
+    re.compile(r'<section data-ow-sub="(?:intro|end)".*?</section>', re.S),
+    re.compile(r'(?:<!--[^\n]*-->\s*)?<div class="ad-slot ad-slot-[a-z-]+".*?</div>', re.S),
+]
+
+
+def ad_spans(html_text):
+    spans = []
+    for pat in AD_PATTERNS:
+        for m in pat.finditer(html_text):
+            spans.append((m.start(), m.end()))
+    spans.sort()
+    merged = []
+    for s, e in spans:
+        if merged and s < merged[-1][1]:
+            merged[-1] = (merged[-1][0], max(e, merged[-1][1]))
+        else:
+            merged.append((s, e))
+    return merged
+
+
+def ad_count(html_text):
+    return len(ad_spans(html_text))
+
+
+def extract_ads(html_text):
+    out = []
+    for s, e in ad_spans(html_text):
+        anchor = html_text[max(0, s - 90):s].strip()
+        out.append((anchor[-70:], html_text[s:e]))
+    return out
+
+
+def restore_ads(content, blocks, where=""):
+    """Put each ad block back where it was, in document order. If the text before a block
+    changed, it goes before </main> rather than being dropped."""
+    cursor = 0
+    for anchor, block in blocks:
+        if block in content:
+            cursor = max(cursor, content.index(block) + len(block))
+            continue
+        pos = content.find(anchor, cursor) if anchor else -1
+        if pos < 0 and anchor:
+            pos = content.find(anchor)
+            if 0 <= pos < cursor:
+                pos = -1
+        if pos >= 0:
+            cut = pos + len(anchor)
+        else:
+            target = "</body>" if "ad-slot-footer" in block else "</main>"
+            cut = content.rfind(target)
+            if cut < 0:
+                cut = len(content)
+            print("  ad block re-anchored in %s" % where)
+        content = content[:cut] + block + content[cut:]
+        cursor = cut + len(block)
+    return content
+
+
 
 def keep_external(content, old, name):
     """يحافظ على الحاجات اللي بتتضاف بأدوات تانية: شريط اللغة (ow-lang) وعدّاد i18n.js."""
@@ -376,12 +439,69 @@ for match in PRC["products"]:
     path, content = price_page(match)
     PAGES[path] = content
 
+AD_BASELINE = {}
+_bl = os.path.join(ROOT, "data", "ad-baseline.json")
+if os.path.exists(_bl):
+    AD_BASELINE = (json.load(open(_bl, encoding="utf-8")) or {}).get(SITE_ID, {})
+AD_FAIL = []
+AD_NEW = []
+
+
+def ad_family(name):
+    if name == "index.html":
+        return "index"
+    for pref in ("cat-", "compare-", "price-"):
+        if name.startswith(pref):
+            return pref
+    if name in ("about.html", "privacy.html", "disclosure.html", "how-we-pick.html", "credits.html"):
+        return "text"
+    return "product"
+
+
+AD_DONORS = {}
+for _n in PAGES:
+    _p = os.path.join(OUT, _n)
+    if os.path.exists(_p):
+        _old = open(_p, encoding="utf-8").read()
+        if ad_count(_old):
+            AD_DONORS.setdefault(ad_family(_n), extract_ads(_old))
+# لو مفيش صفحة على القرص تاخد منها (بناء من نضيف)، البلوكات بتيجي من اللقطة المحفوظة
+_ab = os.path.join(ROOT, "data", "ad-blocks.json")
+if os.path.exists(_ab):
+    _snap = (json.load(open(_ab, encoding="utf-8")) or {}).get(SITE_ID, {})
+    for _k, _v in _snap.items():
+        AD_DONORS.setdefault(_k, [(a, b) for a, b in _v])
 for name, content in PAGES.items():
     live = os.path.join(OUT, name)
-    if os.path.exists(live):
-        content = keep_external(content, open(live, encoding="utf-8").read(), name)
+    old = open(live, encoding="utf-8").read() if os.path.exists(live) else ""
+    before = ad_count(old)
+    if old:
+        content = keep_external(content, old, name)
+        if ad_count(old):
+            content = restore_ads(content, extract_ads(old), name)
+        elif ad_family(name) in AD_DONORS:
+            content = restore_ads(content, AD_DONORS[ad_family(name)], name)
+    elif ad_family(name) in AD_DONORS:
+        # صفحة جديدة: بتاخد بلوكات الإعلان من صفحة من نفس النوع موجودة على القرص
+        content = restore_ads(content, AD_DONORS[ad_family(name)], name)
+    after = ad_count(content)
+    expected = max(before, AD_BASELINE.get(name, 0))
+    if after < expected:
+        AD_FAIL.append((name, expected, after))
     guard(content, live)
     open(live, "w", encoding="utf-8").write(content)
+    if after == 0:
+        AD_NEW.append(name)
+
+if AD_FAIL:
+    print("BUILD FAILED: ad blocks missing (nothing is published)", file=sys.stderr)
+    for name, expected, after in AD_FAIL:
+        print("  %s: expected %d, built %d" % (name, expected, after), file=sys.stderr)
+    print("fix the page or, if the drop is intended, update data/ad-baseline.json", file=sys.stderr)
+    sys.exit(1)
+if AD_NEW:
+    print("note: %d pages built with no ad blocks (nothing on disk to carry them from): %s"
+          % (len(AD_NEW), ", ".join(sorted(AD_NEW)[:6])))
 for f in ["style.css", "app.js", "favicon.svg"] + ["art-%s.svg" % k for k in CATS]:
     shutil.copy(os.path.join(ROOT, "assets", f), os.path.join(OUT, f))
 for p in products:
