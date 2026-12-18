@@ -173,6 +173,8 @@ jobs:
             --include='empire-app/construction/interior/*.json' \
             --include='empire-app/construction/library/data/' \
             --include='empire-app/construction/library/data/**' \
+            --include='empire-app/construction/library/templates/' \
+            --include='empire-app/construction/library/templates/*.csv' \
             --exclude='empire-app/construction/**' \
             --exclude='empire-app/**' \
             ./ _site/
@@ -189,7 +191,7 @@ jobs:
               bad=1
             fi
           done
-          leaked=$(find _site/empire-app -type f \( -name '*.md' -o -name '*.py' -o -name '*.csv' -o -name '*.txt' \) -print -quit 2>/dev/null)
+          leaked=$(find _site/empire-app -type f \( -name '*.md' -o -name '*.py' -o -name '*.csv' -o -name '*.txt' \) ! -path '_site/empire-app/construction/library/templates/*.csv' -print -quit 2>/dev/null)
           if [ -n "$leaked" ]; then
             echo "::error::document or script reached the artifact: $leaked"
             bad=1
