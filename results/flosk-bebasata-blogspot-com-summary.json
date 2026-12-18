@@ -1,24 +1,24 @@
 {
  "url": "https://flosk-bebasata.blogspot.com",
- "checked_at": "2026-12-17T12:59:44+0000",
- "measured_at": "2026-12-17T12:59:44+0000",
+ "checked_at": "2026-12-18T11:32:32+0000",
+ "measured_at": "2026-12-18T11:32:32+0000",
  "checker_version": "1.10.13",
- "confirmed_unchanged_at": "2026-12-17T13:39:05+0000",
- "unchanged_runs": 1,
+ "confirmed_unchanged_at": null,
+ "unchanged_runs": null,
  "pages_checked": 20,
  "pages_discovered": 21,
  "crawl": {
-  "found": 14,
-  "cut": false,
-  "seconds": 31.9,
+  "found": 13,
+  "cut": true,
+  "seconds": 90.0,
   "budget_s": 90,
   "depth": 3
  },
  "gate": {
   "articles": {
    "pages": 18,
-   "eligible": 3,
-   "pct": 16.7
+   "eligible": 5,
+   "pct": 27.8
   },
   "index_pages": {
    "pages": 0,
@@ -28,8 +28,8 @@
   "by_type": {
    "article": {
     "pages": 18,
-    "pass": 3,
-    "fail": 15,
+    "pass": 5,
+    "fail": 13,
     "not_measured": 0,
     "unclassified": 0,
     "type_conflicts": 0,
@@ -51,11 +51,11 @@
  "overqualified": {
   "pages": 18,
   "scope": "مقالات بس (type=article)",
-  "pages_all12": 3,
-  "pct": 16.7,
-  "pages_all12_confirmed": 3,
-  "pages_all12_any_operator": 3,
-  "pct_any_operator": 16.7,
+  "pages_all12": 5,
+  "pct": 27.8,
+  "pages_all12_confirmed": 5,
+  "pages_all12_any_operator": 5,
+  "pct_any_operator": 27.8,
   "note": "all12 = صفر بنود فاشلة بين البنود المقيسة؛ confirmed = ومفيش بند غير مقيس كمان."
  },
  "site_items": [
@@ -74,8 +74,8 @@
   {
    "id": "1.4",
    "title": "روابط HTTP تحول إلى HTTPS",
-   "status": "pass",
-   "evidence": "http -> 200 https://flosk-bebasata.blogspot.com/"
+   "status": "not measured",
+   "evidence": "http -> 429 http://www.google.com/sorry/index?continue=http://flosk-bebasata.blogspot.com/&q=EgQUMQ_ZGMKwlNkGIi0jhd78iw8T1-T009m_WwTgXe6CTH6Y8K9YPHuN9jHyuR8uxFZaRPDoY4ZzeAgyAnJSWgFDYMTC0P_0orKtfw"
   },
   {
    "id": "1.7",
@@ -105,19 +105,19 @@
    "id": "2.5",
    "title": "Googlebot يصل إلى المحتوى الأساسي",
    "status": "pass",
-   "evidence": "Googlebot status=200 bytes=157778 من 157778"
+   "evidence": "Googlebot status=200 bytes=176159 من 176159"
   },
   {
    "id": "2.6",
    "title": "المحتوى الأساسي يظهر لمحرك البحث",
    "status": "pass",
-   "evidence": "كلمات HTML الخام=10451 (لو الصفحة SPA يبقى محتاج تنفيذ JS)"
+   "evidence": "كلمات HTML الخام=13909 (لو الصفحة SPA يبقى محتاج تنفيذ JS)"
   }
  ],
  "top_failing": [
   {
    "id": "oq.1",
-   "articles": 15
+   "articles": 13
   },
   {
    "id": "oq.12",
@@ -126,9 +126,11 @@
  ],
  "no_failing_item_pages": [
   "https://flosk-bebasata.blogspot.com/2026/12/18.html",
+  "https://flosk-bebasata.blogspot.com/2026/12/blog-post_603.html",
   "https://flosk-bebasata.blogspot.com/2026/12/blog-post_399.html",
+  "https://flosk-bebasata.blogspot.com/2026/12/5.html",
   "https://flosk-bebasata.blogspot.com/2026/12/blog-post_847.html"
  ],
- "no_failing_item_total": 3,
+ "no_failing_item_total": 5,
  "no_failing_item_scope": "مقالات بس"
 }
