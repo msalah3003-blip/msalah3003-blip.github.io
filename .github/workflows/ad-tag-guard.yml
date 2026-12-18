@@ -1,0 +1,53 @@
+name: ad tag guard
+
+# 18 Dec: an ad tag was pasted inside a JS string in the app's index.html. The page threw
+# `Invalid or unexpected token` on every open and the APK build stopped. Fixing that tag is not the
+# fix; refusing the next one is. This runs on every push to every branch, before anything ships.
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+    inputs:
+      negative:
+        description: 'Negative test: run the guard on a deliberately bad tag and fail on purpose'
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+jobs:
+  guard:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Refuse a script tag inside a script block, or a block that does not parse
+        run: python3 tools/check_script_tags.py
+
+      # A guard nobody has seen fail is a guard nobody knows works. This step builds the exact
+      # mistake of 18 Dec in a scratch file, runs the same checker on it, and fails this run on
+      # purpose when the checker refuses it: a red run here is the proof, not a defect.
+      - name: Negative test - the guard must refuse a tag inside JS
+        if: inputs.negative
+        run: |
+          mkdir -p /tmp/bad
+          cat > /tmp/bad/page.html <<'HTML'
+          <html><body>
+          <script>
+          var card = '<p>no data</p>
+          <script>console.log('an ad tag pasted inside a string')</script>';
+          </script>
+          </body></html>
+          HTML
+          set +e
+          python3 tools/check_script_tags.py /tmp/bad/page.html
+          rc=$?
+          set -e
+          if [ "$rc" -eq 0 ]; then
+            echo "::error::the guard accepted a script tag inside a script block"
+            exit 1
+          fi
+          echo "::error::negative test: the guard refused the bad tag, as it must. This run is red on purpose."
+          exit 1
