@@ -1,6 +1,6 @@
 {
  "schema": "radar-production-queue/1",
- "taken_at": "2026-12-18T04:14:16Z",
+ "taken_at": "2026-12-18T04:27:01Z",
  "rule": "the highest row this pass that has a channel, in the brief shape the production line takes. Empty when no row is routable: a standing row is never sent to production and never rerouted to the nearest channel.",
  "no_routable_row": false,
  "briefs": [
@@ -9,18 +9,18 @@
    "topic_ar": "الذهب يرتفع وعقوده الآجلة تقفز أكثر من 2% مع تراجع الدولار وموجة صعود الأسهم - Investing.com",
    "needs_translation": false,
    "field": "money",
-   "score": 26.0,
+   "score": 31.2,
    "rank": 1,
    "format": "short + long",
    "duration": "45-60 s short, 8-10 min long",
    "language": "ar",
    "angle": "cross_country",
-   "angle_ar": "زاوية الرادار: cross_country في 3 دولة، الحركة holding",
+   "angle_ar": "زاوية الرادار: cross_country في 3 دولة، الحركة rising",
    "source_languages": [
     "ar"
    ],
    "paired_blog": null,
-   "basis": "radar priority 0.26 = topic weight 0.20 x spread 3 x status holding",
+   "basis": "radar priority 0.31 = topic weight 0.20 x spread 3 x status rising",
    "channel": {
     "status": "existing",
     "name": "مستقبل العالم",
@@ -33,6 +33,131 @@
   }
  ],
  "standing": [
+  {
+   "title": "76ers – mavericks",
+   "signal": "cross_country",
+   "status": "holding",
+   "spread": 8,
+   "geos": [
+    "AE",
+    "DE",
+    "ES",
+    "FR",
+    "NG",
+    "SA",
+    "TR",
+    "ZA"
+   ],
+   "langs": [
+    "ar",
+    "de",
+    "en",
+    "es",
+    "fr",
+    "tr"
+   ],
+   "velocity": -0.38,
+   "traffic": 1000,
+   "first_seen": "2026-12-17T23:25:31Z",
+   "age_minutes": 301.7,
+   "topic": null,
+   "topic_ar": null,
+   "topic_confidence": 0,
+   "priority": 0.36,
+   "priority_basis": 0.2,
+   "route": "unclassified",
+   "blocked_on": "تصنيف",
+   "url": "https://sports.yahoo.com/nba/breaking-news/article/cooper-flagg-posts-first-career-triple-double-at-age-19-but-mavericks-fall-to-sixers-in-jaylen-browns-return-022916691.html"
+  },
+  {
+   "title": "real ávila vs real madrid",
+   "signal": "cross_country",
+   "status": "rising",
+   "spread": 3,
+   "geos": [
+    "ES",
+    "JO",
+    "KW"
+   ],
+   "langs": [
+    "ar",
+    "es"
+   ],
+   "velocity": 11.5,
+   "traffic": 5000,
+   "first_seen": "2026-12-17T19:19:20Z",
+   "age_minutes": 547.9,
+   "topic": null,
+   "topic_ar": null,
+   "topic_confidence": 0,
+   "priority": 0.312,
+   "priority_basis": 0.2,
+   "route": "unclassified",
+   "blocked_on": "تصنيف",
+   "url": "https://elpais.com/deportes/futbol/2026-12-17/el-madrid-hace-de-madrid-en-avila.html"
+  },
+  {
+   "title": "nepal vs namibia",
+   "signal": "cross_country",
+   "status": "holding",
+   "spread": 5,
+   "geos": [
+    "AE",
+    "CA",
+    "KR",
+    "PK",
+    "SA"
+   ],
+   "langs": [
+    "ar",
+    "en",
+    "ko"
+   ],
+   "velocity": -0.25,
+   "traffic": 5000,
+   "first_seen": "2026-12-18T03:05:56Z",
+   "age_minutes": 81.3,
+   "topic": null,
+   "topic_ar": null,
+   "topic_confidence": 0,
+   "priority": 0.3,
+   "priority_basis": 0.2,
+   "route": "unclassified",
+   "blocked_on": "تصنيف",
+   "url": "https://www.icc-cricket.com/news/cwc-qualifier-play-off-fascinating-run-home-for-four-qualifier-spots"
+  },
+  {
+   "title": "nuggets – hawks",
+   "signal": "cross_country",
+   "status": "holding",
+   "spread": 5,
+   "geos": [
+    "DE",
+    "ES",
+    "FR",
+    "GB",
+    "TR"
+   ],
+   "langs": [
+    "de",
+    "en",
+    "es",
+    "fr",
+    "tr"
+   ],
+   "velocity": 0.0,
+   "traffic": 200,
+   "first_seen": "2026-12-18T01:26:30Z",
+   "age_minutes": 180.7,
+   "topic": null,
+   "topic_ar": null,
+   "topic_confidence": 0,
+   "priority": 0.3,
+   "priority_basis": 0.2,
+   "route": "unclassified",
+   "blocked_on": "تصنيف",
+   "url": "https://www.sportsgambler.com/betting-tips/basketball/atlanta-hawks-vs-denver-nuggets-prediction-odds-6019976/"
+  },
   {
    "title": "oscar naasei",
    "signal": "cross_country",
@@ -49,10 +174,10 @@
     "ar",
     "en"
    ],
-   "velocity": 0.2,
+   "velocity": -0.4,
    "traffic": 200,
    "first_seen": "2026-12-17T20:40:23Z",
-   "age_minutes": 454.0,
+   "age_minutes": 466.8,
    "topic": null,
    "topic_ar": null,
    "topic_confidence": 0,
@@ -63,21 +188,22 @@
    "url": "https://www.tufutbolero.com/en/news/carvajal-and-naasei-make-their-real-madrid-debuts-in-the-cup-e7c823"
   },
   {
-   "title": "Judge orders release of girl, 15, arrested after fatal New York subway attack - BBC",
+   "title": "pacers – trail blazers",
    "signal": "two_countries",
    "status": "rising",
    "spread": 2,
    "geos": [
-    "GB",
-    "US"
+    "FR",
+    "GB"
    ],
    "langs": [
-    "en"
+    "en",
+    "fr"
    ],
    "velocity": 1.5,
-   "traffic": 0,
-   "first_seen": "2026-12-18T01:26:30Z",
-   "age_minutes": 167.9,
+   "traffic": 500,
+   "first_seen": "2026-12-17T23:25:31Z",
+   "age_minutes": 301.7,
    "topic": null,
    "topic_ar": null,
    "topic_confidence": 0,
@@ -85,215 +211,105 @@
    "priority_basis": 0.2,
    "route": "unclassified",
    "blocked_on": "تصنيف",
-   "url": "https://news.google.com/rss/articles/CBMiW0FVX3lxTE9iUnpLa3JTTDdkWkNReHk1cmhpTDFXcXJOZ1Q1RUtDOUhvbUV5TWZpOFZLZHNMVDdCMEdzZThpdFlzY3c5X0JVTWhuZXRPa05jTHBlVnNXcFdvYXM?oc=5"
+   "url": "https://www.oddschecker.com/us/insight/nba/cng205-20261217-polymarket-promo-code-get-a-$25-bonus-on-portland-trail-blazers-at-indiana-pacers"
   },
   {
-   "title": "nuggets",
-   "signal": "cross_country",
-   "status": "new",
-   "spread": 4,
-   "geos": [
-    "CA",
-    "ID",
-    "MX",
-    "US"
-   ],
-   "langs": [
-    "en",
-    "es",
-    "id"
-   ],
-   "velocity": null,
-   "traffic": 5000,
-   "first_seen": "2026-12-18T04:14:16Z",
-   "age_minutes": 0.2,
-   "topic": null,
-   "topic_ar": null,
-   "topic_confidence": 0,
-   "priority": 0.28,
-   "priority_basis": 0.2,
-   "route": "unclassified",
-   "blocked_on": "تصنيف",
-   "url": "https://www.espn.com/nba/story/_/id/50805584/sources-nuggets-trading-gordon-clippers-three-players"
-  },
-  {
-   "title": "nepal vs namibia",
-   "signal": "cross_country",
-   "status": "holding",
-   "spread": 4,
-   "geos": [
-    "AE",
-    "KR",
-    "PK",
-    "SA"
-   ],
-   "langs": [
-    "ar",
-    "en",
-    "ko"
-   ],
-   "velocity": -0.33,
-   "traffic": 5000,
-   "first_seen": "2026-12-18T03:05:56Z",
-   "age_minutes": 68.5,
-   "topic": null,
-   "topic_ar": null,
-   "topic_confidence": 0,
-   "priority": 0.28,
-   "priority_basis": 0.2,
-   "route": "unclassified",
-   "blocked_on": "تصنيف",
-   "url": "https://www.icc-cricket.com/news/cwc-qualifier-play-off-fascinating-run-home-for-four-qualifier-spots"
-  },
-  {
-   "title": "nuggets vs hawks",
-   "signal": "cross_country",
-   "status": "holding",
-   "spread": 4,
-   "geos": [
-    "FR",
-    "GB",
-    "ID",
-    "TR"
-   ],
-   "langs": [
-    "en",
-    "fr",
-    "id",
-    "tr"
-   ],
-   "velocity": -0.33,
-   "traffic": 1000,
-   "first_seen": "2026-12-18T01:26:30Z",
-   "age_minutes": 167.9,
-   "topic": null,
-   "topic_ar": null,
-   "topic_confidence": 0,
-   "priority": 0.28,
-   "priority_basis": 0.2,
-   "route": "unclassified",
-   "blocked_on": "تصنيف",
-   "url": "https://www.sportsgambler.com/betting-tips/basketball/atlanta-hawks-vs-denver-nuggets-prediction-odds-6019976/"
-  },
-  {
-   "title": "علي قاسم",
-   "signal": "press_only",
+   "title": "غرناطة ضد أتلتيك بيلباو",
+   "signal": "two_countries",
    "status": "rising",
-   "spread": 1,
+   "spread": 2,
    "geos": [
-    "EG"
+    "JO",
+    "MA"
    ],
    "langs": [
     "ar"
    ],
-   "velocity": 1.0,
-   "traffic": 1000,
-   "first_seen": "2026-12-18T03:05:56Z",
-   "age_minutes": 68.5,
-   "topic": null,
-   "topic_ar": null,
-   "topic_confidence": 0,
-   "priority": 0.264,
-   "priority_basis": 0.2,
-   "route": "unclassified",
-   "blocked_on": "تصنيف",
-   "url": "https://www.almasryalyoum.com/news/details/4441264"
-  },
-  {
-   "title": "يارا السكري",
-   "signal": "press_only",
-   "status": "rising",
-   "spread": 1,
-   "geos": [
-    "EG"
-   ],
-   "langs": [
-    "ar"
-   ],
-   "velocity": 1.0,
+   "velocity": 1.5,
    "traffic": 500,
-   "first_seen": "2026-12-17T21:49:50Z",
-   "age_minutes": 384.6,
+   "first_seen": "2026-12-17T20:19:55Z",
+   "age_minutes": 487.3,
    "topic": null,
    "topic_ar": null,
    "topic_confidence": 0,
-   "priority": 0.264,
+   "priority": 0.288,
    "priority_basis": 0.2,
    "route": "unclassified",
    "blocked_on": "تصنيف",
-   "url": "https://www.youm7.com/story/2026/12/17/%D9%87%D8%AF%D9%89-%D8%A7%D9%84%D8%A3%D8%AA%D8%B1%D8%A8%D9%8A-%D8%AA%D8%B3%D8%AA%D9%83%D9%85%D9%84-%D8%AA%D8%B5%D9%88%D9%8A%D8%B1-%D8%B3%D9%84%D8%B7%D8%A7%D9%86-%D8%A7%D9%84%D8%AF%D9%8A%D8%A8-%D9%85%D8%B9-%D8%A3%D8%AD%D9%85%D8%AF-%D8%A7%D9%84%D8%B9%D9%88%D8%B6%D9%8A/7657238"
+   "url": "https://turkey-breaking.com/news/2026/12/17/%D8%BA%D8%B1%D9%86%D8%A7%D8%B7%D8%A9-%D8%A3%D8%AA%D9%84%D8%AA%D9%8A%D9%83-%D8%A8%D9%8A%D9%84%D8%A8%D8%A7%D9%88-%D9%83%D8%A3%D8%B3-%D8%A7%D9%84%D9%85%D9%84%D9%83/"
   },
   {
-   "title": "rauls elenco",
-   "signal": "press_only",
+   "title": "football carabao cup draw",
+   "signal": "big_volume",
    "status": "rising",
    "spread": 1,
    "geos": [
-    "BR"
+    "GB"
    ],
    "langs": [
-    "pt"
+    "en"
    ],
-   "velocity": 1.0,
-   "traffic": 200,
-   "first_seen": "2026-12-18T03:53:17Z",
-   "age_minutes": 21.1,
-   "topic": null,
-   "topic_ar": null,
-   "topic_confidence": 0,
-   "priority": 0.264,
-   "priority_basis": 0.2,
-   "route": "unclassified",
-   "blocked_on": "تصنيف",
-   "url": "https://g1.globo.com/pop-arte/noticia/2026/12/16/com-elenco-e-diretor-ideais-rauls-acerta-ao-expor-o-impacto-real-por-tras-dos-golpes-virtuais.ghtml"
-  },
-  {
-   "title": "وديعة بنك مصر",
-   "signal": "press_only",
-   "status": "rising",
-   "spread": 1,
-   "geos": [
-    "EG"
-   ],
-   "langs": [
-    "ar"
-   ],
-   "velocity": 1.0,
-   "traffic": 200,
-   "first_seen": "2026-12-18T03:05:56Z",
-   "age_minutes": 68.5,
-   "topic": null,
-   "topic_ar": null,
-   "topic_confidence": 0,
-   "priority": 0.264,
-   "priority_basis": 0.2,
-   "route": "unclassified",
-   "blocked_on": "تصنيف",
-   "url": "https://gate.ahram.org.eg/News/6035276.aspx"
-  },
-  {
-   "title": "بورصة الدواجن اليوم أسعار الفراخ البيضاء",
-   "signal": "press_only",
-   "status": "rising",
-   "spread": 1,
-   "geos": [
-    "EG"
-   ],
-   "langs": [
-    "ar"
-   ],
-   "velocity": 1.0,
-   "traffic": 200,
-   "first_seen": "2026-12-17T22:44:50Z",
-   "age_minutes": 329.6,
-   "topic": "money",
-   "topic_ar": "المال والاقتصاد",
+   "velocity": 2.0,
+   "traffic": 10000,
+   "first_seen": "2026-12-18T01:26:30Z",
+   "age_minutes": 180.7,
+   "topic": "sport",
+   "topic_ar": "الرياضة",
    "topic_confidence": 1,
    "priority": 0.264,
    "priority_basis": 0.2,
    "route": "needs_review",
    "blocked_on": null,
-   "url": "https://www.youm7.com/story/2026/12/17/%D8%A7%D9%86%D8%AE%D9%81%D8%A7%D8%B6-%D8%AC%D8%AF%D9%8A%D8%AF-%D8%A8%D8%A8%D9%88%D8%B1%D8%B5%D8%A9-%D8%A3%D8%B3%D8%B9%D8%A7%D8%B1-%D8%A7%D9%84%D8%AF%D9%88%D8%A7%D8%AC%D9%86-%D8%A8%D8%A7%D9%84%D8%A3%D9%82%D8%B5%D8%B1-%D8%A7%D9%84%D9%8A%D9%88%D9%85-%D8%A7%D9%84%D8%AE%D9%85%D9%8A%D8%B3-17-%D8%AF%D9%8A%D8%B3%D9%85%D8%A8%D8%B1/7658787"
+   "url": "https://www.bbc.co.uk/sport/football/articles/cklyeeld5eg3o"
+  },
+  {
+   "title": "jean castex",
+   "signal": "big_volume",
+   "status": "rising",
+   "spread": 1,
+   "geos": [
+    "FR"
+   ],
+   "langs": [
+    "fr"
+   ],
+   "velocity": 1.0,
+   "traffic": 10000,
+   "first_seen": "2026-12-18T03:32:52Z",
+   "age_minutes": 54.3,
+   "topic": null,
+   "topic_ar": null,
+   "topic_confidence": 0,
+   "priority": 0.264,
+   "priority_basis": 0.2,
+   "route": "unclassified",
+   "blocked_on": "تصنيف",
+   "url": "https://www.lemonde.fr/economie/article/2026/12/17/paris-toulouse-des-degats-tres-importants-sur-200-kilometres-de-voies-sur-la-ligne-intercites-selon-la-sncf_6822617_3234.html"
+  },
+  {
+   "title": "windows update",
+   "signal": "channel_upload",
+   "status": "rising",
+   "spread": 1,
+   "geos": [
+    "IT"
+   ],
+   "langs": [
+    "en",
+    "it"
+   ],
+   "velocity": 1.0,
+   "traffic": 100,
+   "first_seen": "2026-12-18T01:05:43Z",
+   "age_minutes": 201.5,
+   "topic": null,
+   "topic_ar": null,
+   "topic_confidence": 0,
+   "priority": 0.264,
+   "priority_basis": 0.2,
+   "route": "unclassified",
+   "blocked_on": "تصنيف",
+   "url": "https://forest.watch.impress.co.jp/docs/news/2165821.html"
   }
  ]
 }
