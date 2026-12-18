@@ -1,6 +1,6 @@
 {
  "schema": "radar-production-queue/1",
- "taken_at": "2026-12-18T02:03:57Z",
+ "taken_at": "2026-12-18T03:05:56Z",
  "rule": "the highest row this pass that has a channel, in the brief shape the production line takes. Empty when no row is routable: a standing row is never sent to production and never rerouted to the nearest channel.",
  "no_routable_row": false,
  "briefs": [
@@ -9,18 +9,18 @@
    "topic_ar": "الذهب يرتفع وعقوده الآجلة تقفز أكثر من 2% مع تراجع الدولار وموجة صعود الأسهم - Investing.com",
    "needs_translation": false,
    "field": "money",
-   "score": 26.0,
+   "score": 31.2,
    "rank": 1,
    "format": "short + long",
    "duration": "45-60 s short, 8-10 min long",
    "language": "ar",
    "angle": "cross_country",
-   "angle_ar": "زاوية الرادار: cross_country في 3 دولة، الحركة fading",
+   "angle_ar": "زاوية الرادار: cross_country في 3 دولة، الحركة rising",
    "source_languages": [
     "ar"
    ],
    "paired_blog": null,
-   "basis": "radar priority 0.26 = topic weight 0.20 x spread 3 x status fading",
+   "basis": "radar priority 0.31 = topic weight 0.20 x spread 3 x status rising",
    "channel": {
     "status": "existing",
     "name": "مستقبل العالم",
@@ -34,96 +34,84 @@
  ],
  "standing": [
   {
-   "title": "real ávila vs real madrid",
+   "title": "قمة ميامي.. صفقات ترامب تزاحم التوافق وتعيد رسم النفوذ - سكاي نيوز عربية",
    "signal": "cross_country",
    "status": "rising",
-   "spread": 4,
+   "spread": 3,
    "geos": [
-    "ES",
-    "JO",
+    "EG",
+    "MA",
+    "SA"
+   ],
+   "langs": [
+    "ar"
+   ],
+   "velocity": 0.67,
+   "traffic": 0,
+   "first_seen": "2026-12-17T14:32:16Z",
+   "age_minutes": 753.9,
+   "topic": null,
+   "topic_ar": null,
+   "topic_confidence": 0,
+   "priority": 0.312,
+   "priority_basis": 0.2,
+   "route": "unclassified",
+   "blocked_on": "تصنيف",
+   "url": "https://news.google.com/rss/articles/CBMiwgNBVV95cUxNSWd0SVFlSGdtY0Y3aURNY2FISzhNSlc1M0NMaHYyMDViMkt1MTNFZ2pSZVItVkNOTzF1WGZSQVRhRUllWWxrd3p1RUVKN2FLQWZyaHdFOWhKS08xRkF3M3JzcV9wcnFLSzFwRGhBaGpNUi05R003ZFlGNUtqWHd0YXdZUzhmQkJMejNiWlNiLVlzNVBEUi0tRGd1NUNaWTB2cHJTcmF5eVdSM2dwN2w2MG5mSHJEaUtiMHJWeVZEOWNzZUstSGJ4Z19xbDhpbkJ3RmpvQkQ1TlUtYXJQaUVCcDhIUUxwUXJkaEduWWxrekx4TmcxUkM2VkFXdUY0aU94WkpZQWR6d09DZUxwTW1DdVNORDFEVUE4WDRQUHdBd1lPSFgwamdRNTVEMzg1ZTFtc2hFU1BfaDNadkZXaTcwNTdyaE9LZ0RUTTRoam9CTW1IWm5yeFJlbld6dldoU2lpazAxUGcxMWZHUjNQR0pwbEdzVmE5VXBrUEg3N1JnZW9kcHJuRFJmc1lfWVdfTEwzZ2ZLby1Sc251cldDendDc1c2ckdsSDhsdHNodVFDNXJvN1pNeXlLQ1dKUzJzT1RJT0HSAccDQVVfeXFMUHFDMmRDXzZKdzkybGphX0pvSDNBeHQ2ODJIRG8xVkdXRnFLNEpCLVBqOWNESzFaekVabk5qNFF2TDJZNW5haWV2c2JILUVtWHAwUm5VdlFhd09yOGIxdzQxUlhjZXdKdm1fTENyRmZldy0xWVlMbWViSHBQa0Nka0JlVkVRUGV3T21xQm9IODY1UTF3Ym1ZRm5tRDQ0T2R1WUZpQ2R1SS15bVJRSnpTVE03cjJiTV9JeWhDa3BzOVBuai1vMzhXellvRzE5emVGYnNIZmdFRUJtN1RqN2hONS1XYlFCZlhzZXdqSkNJUjgtV08zRk5mV2FoWWpFTS15ZWV2N0VjUDNFdnh1ME5YMy1hY2I2QjRraDhvWVIzeWh1dXdFd3hrN3NIMEdpd3VOVlBQNk9jb2NhTUZYVUtGNGpiOWtBWkFIaFd3akhPYk1tN3p6UTh6WG96QzMxMmgwVVFyWHNFajlxXzIwLTJ2LUpNOXJPN0NRMnFRYmNqaXIyQU53VkF0MkJsWkFsNEMzc0xQMXZUWmhCcXNlNjRGT3h0U2tNbzVpYkZzLVE5Sk0tTU8wdWZuSjhydzBTODQzd2dfNFRCVU0?oc=5"
+  },
+  {
+   "title": "west indies vs pakistan",
+   "signal": "two_countries",
+   "status": "rising",
+   "spread": 2,
+   "geos": [
     "KW",
     "PK"
    ],
    "langs": [
     "ar",
-    "en",
-    "es"
+    "en"
    ],
-   "velocity": 4.75,
-   "traffic": 20000,
-   "first_seen": "2026-12-17T19:19:20Z",
-   "age_minutes": 404.8,
+   "velocity": 1.5,
+   "traffic": 500,
+   "first_seen": "2026-12-17T18:07:49Z",
+   "age_minutes": 538.3,
    "topic": null,
    "topic_ar": null,
    "topic_confidence": 0,
-   "priority": 0.336,
+   "priority": 0.288,
    "priority_basis": 0.2,
    "route": "unclassified",
    "blocked_on": "تصنيف",
-   "url": "https://www.tufutbolero.com/novedades/denzel-dumfries-marca-su-primer-gol-con-el-real-madrid-a86d19"
+   "url": "https://www.pcb.com.pk/news-detail/fatima-sana-leads-from-front-with-3-47-and-77-as-pakistan-begin-odi-series-on-winning-note.html"
   },
   {
-   "title": "ريال مدريد",
-   "signal": "cross_country",
-   "status": "holding",
-   "spread": 6,
+   "title": "Judge orders release of girl, 15, arrested after fatal New York subway attack - BBC",
+   "signal": "two_countries",
+   "status": "rising",
+   "spread": 2,
    "geos": [
-    "AE",
-    "DZ",
-    "EG",
-    "JO",
-    "KW",
-    "MA"
+    "GB",
+    "US"
    ],
    "langs": [
-    "ar"
+    "en"
    ],
-   "velocity": -0.33,
-   "traffic": 10000,
-   "first_seen": "2026-12-17T21:01:11Z",
-   "age_minutes": 302.9,
+   "velocity": 2.5,
+   "traffic": 0,
+   "first_seen": "2026-12-18T01:26:30Z",
+   "age_minutes": 99.6,
    "topic": null,
    "topic_ar": null,
    "topic_confidence": 0,
-   "priority": 0.32,
+   "priority": 0.288,
    "priority_basis": 0.2,
    "route": "unclassified",
    "blocked_on": "تصنيف",
-   "url": "https://www.alraimedia.com/article/10886306/%D8%B1%D9%8A%D8%A7%D8%B6%D8%A9/%D8%B1%D9%8A%D8%A7%D8%B6%D8%A9-%D8%B9%D8%A7%D9%84%D9%85%D9%8A%D8%A9/%D8%B1%D9%8A%D8%A7%D9%84-%D9%85%D8%AF%D8%B1%D9%8A%D8%AF-%D9%88%D8%A8%D9%8A%D9%84%D8%A8%D8%A7%D9%88-%D9%8A%D8%AA%D8%A3%D9%87%D9%84%D8%A7%D9%86-%D9%84%D8%AF%D9%88%D8%B1-16-%D8%A8%D9%83%D8%A3%D8%B3-%D9%85%D9%84%D9%83-%D8%A5%D8%B3%D8%A8%D8%A7%D9%86%D9%8A%D8%A7"
+   "url": "https://news.google.com/rss/articles/CBMiW0FVX3lxTE9iUnpLa3JTTDdkWkNReHk1cmhpTDFXcXJOZ1Q1RUtDOUhvbUV5TWZpOFZLZHNMVDdCMEdzZThpdFlzY3c5X0JVTWhuZXRPa05jTHBlVnNXcFdvYXM?oc=5"
   },
   {
-   "title": "oscar naasei",
-   "signal": "cross_country",
-   "status": "holding",
-   "spread": 6,
-   "geos": [
-    "DZ",
-    "EG",
-    "FR",
-    "NG",
-    "SA",
-    "ZA"
-   ],
-   "langs": [
-    "ar",
-    "en",
-    "fr"
-   ],
-   "velocity": -0.33,
-   "traffic": 200,
-   "first_seen": "2026-12-17T20:40:23Z",
-   "age_minutes": 323.7,
-   "topic": null,
-   "topic_ar": null,
-   "topic_confidence": 0,
-   "priority": 0.32,
-   "priority_basis": 0.2,
-   "route": "unclassified",
-   "blocked_on": "تصنيف",
-   "url": "https://www.kickoff.com/world-news/african-football/ghanaian-defender-trains-with-real-madrid-ahead-of-copa-del-rey"
-  },
-  {
-   "title": "القاهرة تشهد توقيع اتفاق لتدريب عناصر لقوة شرطة مدنية جديدة في غزة (فيديو) - اليوم السابع",
+   "title": "دفاتر مبللة وخيام غارقة.. الأمطار تعصف بالتعليم في غزة - سكاي نيوز عربية",
    "signal": "two_countries",
    "status": "rising",
    "spread": 2,
@@ -136,8 +124,8 @@
    ],
    "velocity": 1.0,
    "traffic": 0,
-   "first_seen": "2026-12-18T00:27:16Z",
-   "age_minutes": 96.8,
+   "first_seen": "2026-12-17T14:32:16Z",
+   "age_minutes": 753.9,
    "topic": null,
    "topic_ar": null,
    "topic_confidence": 0,
@@ -145,7 +133,82 @@
    "priority_basis": 0.2,
    "route": "unclassified",
    "blocked_on": "تصنيف",
-   "url": "https://news.google.com/rss/articles/CBMi9wNBVV95cUxQdXlkNElnTmR1Nmg4RnVnMVhyaEVucW5uUV9oeE4zSXhJZlN6RE9iazU5eGhnZG9BaGg4QjdRWlkzdm5HVk4tZ0lzTUVzREk4b0xjdE5uVTRsVzMwYnhzRTU3b1ZZNi1NZHk2WlNuTGQ2Z2ZyMVJSd19WRmgtSDhsT0VxMzM5MVdKZ2lFcGNxejAzbGhicXgxZ3VQLWx4NnJ4aHJhcGo2MWktUDdYRHJVb3p1SmtIUXpIQVlpTVN1SmJWeEM4cUlHRVZObzItYjhEVXJlZUVSZnN5aVAtMDRVREhtRzNMZTd3OS1Pd3l3XzF4dkFUakUtMkpWZjk0T2R6SUNMWVBJNDY2WFh2X296V2x1VTlzeFlUZTV4UDY5Q2RqY1Zna0F1amg2Y2RYUk8zVndEMnlrbUZjMFhKeE5rdmIybHVzZFQ2Vjg1cnp4Ri1OTzdYbTBhNU1TWi1qNG5aU3pnWmRoYTJLcXJGU083V0ZjR01PanRta3VjT0J0NzBqVXVHS1lCSnZ6U215LXpkZUtKLU1POW96WEdDdlR1U3N6eUk3UTRVUWRkYnlKOFhFc040ZjBjNUpDQ0hnbDVLelBjZzIzcTZTQW0weDEwRmhlckVkY1BXSkxLZW9Hc21YQ3dFNzRfNHVPdjh4cndCYl9mLXV1MNIB8gNBVV95cUxQZWxWWDRGSjNWUXZfdDM2UUdLR19NR3E2cHprcC01RGdmU3hQYU1pcko4dU1zaERpenRTcEpNM205ejNjdHVaTDdwbjRRVjZ2LVpQU2RwY2lNVWlGNEd1U1BaX2drUGpEU3VCQk5iNmJ5ckIzdFEzc1B0azBvaEgyczlTNS1ZVURKU0UzQ0Z0OEkwa09BUTkxdjRmT01fS3MwWlQ1M3d6ZEVGdllCWlMzc0VaTHdPdG5VeWJyQUM0QWJXalFhaWtnOTM2WUtjMUtzU3NSWnQ4NmotVE5ONXhHUFVySDRWVmQ1UUlRcnBYMmFWNm9RVnBwbnBKems1eFZ1MzFEQlVEdVMwaWVZTmJheEJaQl9hb0pOSVY3eVdJeWEwVDh6YzlreGFpZ1B3WGliZ29BQy1vNzNWREVvUkFBVlVnQ0lyY184VE1YVC1pMXZnZmZmRzNfczAzTmRjNGNkZTdkMVI2N0lpdHVSdEVWUkJmdXJjWm9ySVJTODBRRUxXa1BwU2VLNTZ3M3A0TUptV1daUzNERlNSdmlPcC1ORFBVNlNjY1VBaUE2anhrc2RkS1hTQkZ6ZzBfQWpDWm1WTFFRMlpCRFVJdjBwTWFSZ0ROUHZhVW1WM3hxRnlEWXRibTR0SXYyWlJNeERfM1NiTUE?oc=5"
+   "url": "https://news.google.com/rss/articles/CBMitgNBVV95cUxPTmhsbkx0YUlVOEpSLUJySkJYX3h3UjBvQkVZdUx5UUpwNGYxVmRNcmFydE8ySXFZRnBHbVBiVzVHZlFYWENWZlFFX2ZFYWcxc2pDY0I0aktpM0Vfc1FUSTNRaVVfWVZiYnN5TjI1V2hITDIxZlphVVlBSmc1Rl9OaVU5NGY2eW0xWGcyck44WWthaGVxTDJCUWJONGlEb3ZUR1VlVU5WVUplemY3YW50Z05OTk5rZmJxSHBycTdNaTlkeXpJZ3FVdFlaY2pZM2JZS3VUWE5xREE0dG5vVnhydWRCNE1fMG8zb0JDcm55ZnIyeEVOdlh3b21aaDZVaFdOS25JYXVQOFpyS3ZFTzBIMld5WFl3dERPaVl6NmpiNXh4RVBOQ055ZFM3WlpoZWpWSmFKNTBXUkZOTmdiRGM2M1piT1pCTHU1VHBuSlZwS3prWlUzcHl3WkdqSUtGa0UtbGRLVmRfU1ZZVTNfOVVVeldva1htNlk4UHBDeXY3TlRBaHdnWnJCQmxYMFl0MVRuN3FPeDl5dVNGYWE3WXVNZ0FDZzhJZDBYaGh1Q3BET3lNT2w2Z1HSAbsDQVVfeXFMTlI3dXR1M3NWMWFlSEh2aVhuQjMwTzUzT3hyMXRaNDVZQ0dseGVsTzJDU0lOaW9nRW5sallUM3poOW90dkVzcC1UVGVObDk3UHlrenZZOXJkT0dxVngwTUhLTWxXeFhRNnIzWlgxd1NVWHRQbU5UMGJRYVFka09qRkRlYmd3cTFYRW1ZWFdHZUN6WGY0aFVLM0xoN2l0bzZVckw2bkFFc0FRLWZvbklFcFk0X29fWTlxN1VDNk1FZmpHY1BOLXRxTUN5OVhYNEpRRzJJVHBiRE5OV196RUU3enA1YjhwQ0g2U09qWnRKZDZabkduMmJpdW52SmY2TjB2VGUycEJGSElZb0cwTDlYYjlodDZYaEN0THV1cTg5RFJiUk1DTnBUXzRsSUxJcGNqa0V6aFZlV2FoZVBrbXNxcTFhejlEV1BjZnlua2FwMFh5MGdNVXZlZC1CbWpjb0VTVXY3S0tScHVXR0R6QnIzSG1QM19iUW1kOUJxLTNuU3lKbXQ4YUV1NGxXTVdGZEVHdHo1aUphOWtzZTg5Ykdub1RyQ0Y4R1c0S0xOLURfSlNOeGRYMkhIa2NCMXM?oc=5"
+  },
+  {
+   "title": "سعر الذهب فى مصر اليوم الجمعة 18 ديسمبر بعد تثبيت أسعار الفائدة - اليوم السابع",
+   "signal": "two_countries",
+   "status": "rising",
+   "spread": 2,
+   "geos": [
+    "EG",
+    "MA"
+   ],
+   "langs": [
+    "ar"
+   ],
+   "velocity": 1.0,
+   "traffic": 0,
+   "first_seen": "2026-12-18T02:03:57Z",
+   "age_minutes": 62.2,
+   "topic": "money",
+   "topic_ar": "المال والاقتصاد",
+   "topic_confidence": 1,
+   "priority": 0.288,
+   "priority_basis": 0.2,
+   "route": "needs_review",
+   "blocked_on": null,
+   "url": "https://news.google.com/rss/articles/CBMimgNBVV95cUxNNzQ5eENWdFVPVllnYklRWVJKNGNhc3dYenk3bV9DbU5OazRuYXdhQ2FLbk51dmc3SnZkYXFGaUVKMGh1eFllMW1Ba082Yk9MQ3FaakxZZkhaVnJZWlkwc3ptQVM5UEFYSndlRmRYTG1DOFBmLU1Uc2ZQajV0MjNVTDZZOGtqQ1NRSnRuOWR6SFZaVnUtY1B6NXFmMWFCMHpENTFUYVEtQTFYWWlvYUZCZUtQQWxILWRJYUZyT2FHTllMY1ZwSDBSSi1oVWRFM3F3V2ZOcVdVdDZPbC1IQjFCR1ZIcnZDcXF4VlhBclYzM1ZfSF82azl5c3ZOMUgwak5ma3AtNzNjeHg1TEYwMDVTWGQ1WGM2UUVodXl2VjBvczloeHdBMUxvNGhyaU5rQmxSNHJ3UnBkNEdzUG9MWG1DOHhySjNQbHA1SklpU2o1WmdRNGIzaEdyMG5ueUNvOUFpUWY0S2loZEtzLVNIQjB2U2ozRUk1aWVTN0lxSFpLYVNHSm8yOFVHSDNIeFRxN3ZMQlF1Ui1LV3VQQdIBlANBVV95cUxNak9YTk1JUUtLRnhvb1Vlc0dJM3Fuanl6bC1RdV9naldieHlNOHM4a3ZNS19VYkRaVDNGZFd3Mm52eEdjeS1MZVdHOXRTcE80bjc5RlVCSXFIeE4xZFhRbVZiOU5vUHYxalB3RU9jam5kRlpzRHlxbFRrMG9Sb3ZUTmRobnRnNlZCdDNFaVVNVmJRZXNTS3N2cVgwUFV6bXFCWFo2cTRTczZseld0ZWRGaENFTlRsQ2wyOG1kdmsyYXE5S0tTR2JXZkEwVWNWd1R0b1k4OVVydFItZmZCSDBOSUhLTzFaNHJQQ2E2XzBDUV9NaW1PNXJnNW9mR1EtcWRxTTREek1QdHVVTWIxaEdQS3ZkNzU4RTRGaDhESW1jOFZzTHZzTGZVYmJJaVR1MExwaDh2cTFmOXlNLVVUXzhWc2Nqd2lieEVxOFB6eC1DcVJJMi04aGxuclBSUW1hU1dhNE1pTjFYYWRwWnB6SHViY0R3VC0ybVpnX1FfNXdldTBhSGxQbEtucTl4MHlUVDh2LURBag?oc=5"
+  },
+  {
+   "title": "مذكرات نجيب محفوظ في عمل وثائقي جديد.. ما القصة؟ - عكاظ",
+   "signal": "two_countries",
+   "status": "rising",
+   "spread": 2,
+   "geos": [
+    "EG",
+    "MA"
+   ],
+   "langs": [
+    "ar"
+   ],
+   "velocity": 1.0,
+   "traffic": 0,
+   "first_seen": "2026-12-17T16:31:35Z",
+   "age_minutes": 634.5,
+   "topic": null,
+   "topic_ar": null,
+   "topic_confidence": 0,
+   "priority": 0.288,
+   "priority_basis": 0.2,
+   "route": "unclassified",
+   "blocked_on": "تصنيف",
+   "url": "https://news.google.com/rss/articles/CBMiVkFVX3lxTFBrQjdzTVBfdVVCck1ycGZpMEdxN0x0cHFOQnpvZE16SDFNdTVDcEkzYXVldHh0RDhLTFN1N1piVlprbE0xLXE4MTZOVWluOXdKblE1MWhR0gFUQVVfeXFMUEQwVWZxTExDY2luMGpOVlhvZUlyZDhackFoczdIbG1COGVNVXliR2ZmMzVVM1A3N0ViMFJLZnVLX0FvdTNBWUxrV1VCcWc2dVkxQXpZ?oc=5"
+  },
+  {
+   "title": "كرة طائرة - موعد مباراة الأهلي في نصف نهائي بطولة العالم للأندية - FilGoal",
+   "signal": "two_countries",
+   "status": "rising",
+   "spread": 2,
+   "geos": [
+    "EG",
+    "MA"
+   ],
+   "langs": [
+    "ar"
+   ],
+   "velocity": 1.0,
+   "traffic": 0,
+   "first_seen": "2026-12-18T02:03:57Z",
+   "age_minutes": 62.2,
+   "topic": "sport",
+   "topic_ar": "الرياضة",
+   "topic_confidence": 1,
+   "priority": 0.288,
+   "priority_basis": 0.2,
+   "route": "needs_review",
+   "blocked_on": null,
+   "url": "https://news.google.com/rss/articles/CBMi_wNBVV95cUxOMjE0S2hIcDdiT2ZxS0w2eGM4VVg0UlRZcDRaSWpLSUtsOUludzMtNVFNZm9ZY2ZFOV9VcjhubWliamE2OVlMeFZHYmg5bUpYT3ByMG1XbjBWWFNjLU5DZEFnTUZoeTZ6djRTWnRBSWRDbGJiQlVlNnItOFVPRGtsRHZwWWdKZGU0Rzg2czAyLUI1d1Fwd0g4NGZmVXVUSWRFd2F2NHU1RE5jZ192Qnc2WUR1WGtpQ3l6REJGVVNhVGpUUk1xZ0ZwYTZ2OFRucFBPdkhUSHFmWGN3Q19tUzZ0OENiZng1dmNYOFU5by1YUHAxR3hNQjBiNF9KZ3N6SlJWWWZaOTk3dXJmZUt5ekhyU05UQWtUSDVSb0RIZGoxY2ZfQzc3ZTlJSlFnU2w0THotUHpUMlY4QVE0QjE2Rm1DWHJickdJM093MWkxWm02OTRuQ21kTm5iRFNJaDJEOUF0cGV2cHl1MlhBcS1KbFczOFAyem94UDMyaXk2dnROQmdoMmxUelRtMlc5enhESU00N1VjT2I2aXNRR2ppem1iNWhVSS1kekpTMUxPYk1IbmxhUnpxRnRXWDQ0b2N6VHlaWkJYQnhhOE9zcGY5akFlRElENEgxMjBGdDJLaEJQLTk5UmFDTEIwaXp2ak9tS0dscFRSa05QS2FPVFlaSmNv0gGEBEFVX3lxTE90MVIyaTV1US1nWWJzRXZzc3A2LWJhYlFoNnZ6Yjk4YXRfVGg5d3lWX05CV0xqQXhGbnJHOVlOSVhrZHc2RnAxN0duakw1Q0ZQZlFBZXNrbllmcUxYQkZqSzFMaEtaTU9xc1NHYlZxSjFrR2VPSHhQVzc3bHJZR1AzdUpDcnMzRjVvVkVPRzdRWVB2bDdDWkhod0Z6azFXNUZURFM3djJfTHJFYjF3dzlHVklvM1FEZHBzdC1JVmxrOXVReFFiSkcyMW9tajhFa29aY1NDRjdrRW1ZZl9mYTFNMlpXX2NZd0kwVGxSVm1SaUwxRHNndDVxTFduNEd2RUpKdV9FSWQ5TjdaekxiNnkyWFQ5QjJHQ213NHhXLThBVm91NUx6SmZTU2UzcWpmd01sTUJSeVh3Z2k2NGtsN09yVGZsOFh6VE1aVTRNUlgzemFNYlRPZzhKdzVCVnF4dEdyVWhSWG1lbGppU0NGYnV3QzZFdDRQZDlsYXBQOUhCS1FmLTEyZGhCd2JscWFyRTNzNWtMSHRVMWU2MnlGYnFsSmoxZUVHUGVrVVJBSzBtV1AwUUFZdy1ndnZzWGE1eXdNUy1qUnZrenotcHJYUjRYb3lJQzc0b2lDSDNHNG03SWNzVmo1QmZnMmJCVHFkWHpyRHJCTVZBcnpKR01ETDh1SktYNA?oc=5"
   },
   {
    "title": "endrick",
@@ -164,10 +227,10 @@
     "it",
     "tr"
    ],
-   "velocity": -0.25,
+   "velocity": -0.5,
    "traffic": 1000,
    "first_seen": "2026-12-17T21:01:11Z",
-   "age_minutes": 302.9,
+   "age_minutes": 364.9,
    "topic": null,
    "topic_ar": null,
    "topic_confidence": 0,
@@ -175,138 +238,23 @@
    "priority_basis": 0.2,
    "route": "unclassified",
    "blocked_on": "تصنيف",
-   "url": "https://www.espn.com/soccer/story/_/id/50799872/madrid-mourinho-blasts-endrick-entourage-not-helping-him"
+   "url": "https://sempremilan.com/milan-not-giving-up-endrick-mourinho"
   },
   {
-   "title": "dune 3",
-   "signal": "cross_country",
-   "status": "holding",
-   "spread": 4,
-   "geos": [
-    "DE",
-    "DZ",
-    "EG",
-    "IT"
-   ],
-   "langs": [
-    "ar",
-    "de",
-    "it"
-   ],
-   "velocity": 0.0,
-   "traffic": 1000,
-   "first_seen": "2026-12-17T14:40:27Z",
-   "age_minutes": 683.7,
-   "topic": null,
-   "topic_ar": null,
-   "topic_confidence": 0,
-   "priority": 0.28,
-   "priority_basis": 0.2,
-   "route": "unclassified",
-   "blocked_on": "تصنيف",
-   "url": "https://www.nytimes.com/2026/12/16/movies/dune-part-three-review.html"
-  },
-  {
-   "title": "76ers vs mavericks",
-   "signal": "cross_country",
-   "status": "holding",
-   "spread": 4,
-   "geos": [
-    "DE",
-    "ES",
-    "FR",
-    "GB"
-   ],
-   "langs": [
-    "de",
-    "en",
-    "es",
-    "fr"
-   ],
-   "velocity": -0.25,
-   "traffic": 500,
-   "first_seen": "2026-12-17T23:25:31Z",
-   "age_minutes": 158.6,
-   "topic": null,
-   "topic_ar": null,
-   "topic_confidence": 0,
-   "priority": 0.28,
-   "priority_basis": 0.2,
-   "route": "unclassified",
-   "blocked_on": "تصنيف",
-   "url": "https://www.libertyballers.com/76ers-game-previews/103908/philadelphia-76ers-sixers-look-right-ship-against-dallas-mavericks-nba"
-  },
-  {
-   "title": "pacers vs trail blazers",
-   "signal": "cross_country",
-   "status": "new",
-   "spread": 4,
-   "geos": [
-    "FR",
-    "GB",
-    "ID",
-    "PH"
-   ],
-   "langs": [
-    "en",
-    "fr",
-    "id"
-   ],
-   "velocity": null,
-   "traffic": 200,
-   "first_seen": "2026-12-17T23:25:31Z",
-   "age_minutes": 158.6,
-   "topic": null,
-   "topic_ar": null,
-   "topic_confidence": 0,
-   "priority": 0.28,
-   "priority_basis": 0.2,
-   "route": "unclassified",
-   "blocked_on": "تصنيف",
-   "url": "https://www.sportsgambler.com/betting-tips/basketball/portland-trail-blazers-vs-indiana-pacers-prediction-odds-6019974/"
-  },
-  {
-   "title": "ترامب يكرر.. \"ننتصر في إيران ونسيطر على هرمز\" - العربية",
-   "signal": "cross_country",
-   "status": "holding",
-   "spread": 4,
-   "geos": [
-    "AE",
-    "EG",
-    "MA",
-    "SA"
-   ],
-   "langs": [
-    "ar"
-   ],
-   "velocity": 0.0,
-   "traffic": 0,
-   "first_seen": "2026-12-18T00:47:42Z",
-   "age_minutes": 76.4,
-   "topic": null,
-   "topic_ar": null,
-   "topic_confidence": 0,
-   "priority": 0.28,
-   "priority_basis": 0.2,
-   "route": "unclassified",
-   "blocked_on": "تصنيف",
-   "url": "https://news.google.com/rss/articles/CBMimwNBVV95cUxQNlQwSlNmcG5Rb25TaXFNMm9rc3RGNXpyNTRJd2V6eE9od3lPRDFzV0QyUzA0Y2hlZHFxUmhURDBicmdVaTBLOGs3MWFZUnNqZGllcFVKLTl6ZE9DYlRxZU5reWszWktwcmZwQUVPaktJSi1OUlEzMHdrNEplUUFCQTdia0RpcTZwbGRiamZ3ME9hWTlGNk5xRFdmZU1JTGVPMTNDYUo3a0VMeERPYkktbDJQSE1NZ0JMbkdZbzdIVEI0ZHdJUW05bERkRmNXSEQyN3J3b0dlTFhHWDJWY3VPYkVRYUt5UDRqRkVkZ3d2a0JYRzR1NHVSVTRFSTRnYkEtQTNuRjVWSWg5b3JseDdubXpSMGlselpGRTJCMnZhcEJtVGk5T0l4VlFwblpHeVhMN2pQZkwwT1l0ck96RzVuTkZrODRGOFE3VU5qSjRRTno2TUJlaE54V1dES3UzSWRSOVBYWVEyalRvLWRFUmZFZFpNQ1lMZzV1ZDc4ZjUzOEZFa0xmVGJHVVpxdWh4UFFsSjVrZF9nemsyeVHSAaADQVVfeXFMUDA4cElXNE4xVDE0d1NZc0oxak1JWG5JV0J2TzVETVRrNlZzZUY0ZmtjTW5qS256cFQ0a2NSM0VSNVVpM3ZBdkRHbjJmamdmX0J6QmJIYjE1VHd1LUEtUTc1SC1tR3hmZGNIWFgwaURibkdNU2V6eTRGY0N5dkZ0TlR5WG81MERiUHZtZFl0bkVUOVFIc2MzUV9XcThKcXBCZzJhcXlxVzZ4UzZzZ0kxMnhLTGRkbGsxaFBrQ1N2ZnhHcVJlU2RjajdrdTkzQnMzc3ZpNjNlU29TZmR2OWo4RnFBSFBzUXpieWh2UVUtREFsUkxNSVM0b0g1MjM5VlhwYlJoTFZJNENxNWdyRVJWOGpWSWcxLVk5WnpvcUYwVTB4MlhjSFJ1WG9QSVlOMXltbzB3MlAxaVRCSXQ1SGJNUEdsbldISUJsdlR3ZlFrWVlFUUlLdS1lT0JSYTM3ZnhTY3V5Ymx4Nm01MFhUUmFkOHFFZVQzRDA4SDRqVGdjTzRobUxfcDFmRXljN0kydTBMSE1ldU9TR0JvbDFkN05GUTQ?oc=5"
-  },
-  {
-   "title": "ريال سوسيداد",
+   "title": "avengers secret war",
    "signal": "press_only",
    "status": "rising",
    "spread": 1,
    "geos": [
-    "JO"
+    "IT"
    ],
    "langs": [
-    "ar"
+    "it"
    ],
    "velocity": 1.0,
    "traffic": 500,
-   "first_seen": "2026-12-17T17:05:19Z",
-   "age_minutes": 538.8,
+   "first_seen": "2026-12-17T23:41:14Z",
+   "age_minutes": 204.9,
    "topic": null,
    "topic_ar": null,
    "topic_confidence": 0,
@@ -314,7 +262,31 @@
    "priority_basis": 0.2,
    "route": "unclassified",
    "blocked_on": "تصنيف",
-   "url": "https://www.aljazeera.net/sport/liveblog/2026/12/15/%D9%85%D8%A8%D8%A7%D8%B4%D8%B1-%D9%85%D8%A8%D8%A7%D8%B1%D8%A7%D8%A9-%D8%A8%D8%B1%D8%B4%D9%84%D9%88%D9%86%D8%A9-%D8%B6%D8%AF-%D8%B1%D9%8A%D8%A7%D9%84-%D8%B3%D8%B1%D9%82%D8%B3%D8%B7%D8%A9-%D9%81%D9%8A"
+   "url": "https://www.ign.com/articles/avengers-doomsday-post-credits-scene-limited-to-infinity-vision-screenings-only"
+  },
+  {
+   "title": "scena post credit doomsday",
+   "signal": "press_only",
+   "status": "rising",
+   "spread": 1,
+   "geos": [
+    "IT"
+   ],
+   "langs": [
+    "it"
+   ],
+   "velocity": 1.0,
+   "traffic": 500,
+   "first_seen": "2026-12-17T23:25:31Z",
+   "age_minutes": 220.6,
+   "topic": null,
+   "topic_ar": null,
+   "topic_confidence": 0,
+   "priority": 0.264,
+   "priority_basis": 0.2,
+   "route": "unclassified",
+   "blocked_on": "تصنيف",
+   "url": "https://www.ilfattoquotidiano.it/2026/12/17/gli-avengers-smettano-di-riunirsi-dopo-leccessivamente-affollato-doomsday-e-unauto-da-clown-dei-supereroi-la-critica-bastona-il-kolossal-ma-e-boom-di-prevendite/8605442/"
   }
  ]
 }
