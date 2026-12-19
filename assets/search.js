@@ -3,7 +3,7 @@
  * Injects its own markup and styles, so pages need only the script tag. */
 (function () {
   var loaded = false, loading = false, idx = null, box, input, panel, active = -1;
-  var CSS = '.owsearch{position:relative;flex:0 1 240px;margin-inline-start:10px;z-index:70}' +
+  var CSS = '.owsearch{position:relative;flex:0 1 240px;margin-inline-start:10px;z-index:2147483000}' +
     '.owsearch input{width:100%;padding:9px 14px;border-radius:999px;border:1px solid rgba(255,255,255,.18);background:rgba(255,255,255,.08);color:inherit;font-family:inherit;font-size:14px;outline:none}' +
     '.owsearch input::placeholder{opacity:.7}' +
     '.owsearch .owsearch-panel{position:absolute;top:calc(100% + 8px);inset-inline-start:0;width:min(420px,86vw);max-height:60vh;overflow:auto;background:#0d1522;color:#F6F4F1;border:1px solid rgba(255,255,255,.14);border-radius:14px;box-shadow:0 18px 40px rgba(0,0,0,.45);padding:6px}' +
