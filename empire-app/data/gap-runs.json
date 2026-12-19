@@ -1,23 +1,6 @@
 {
  "runs": [
   {
-   "at": "2026-12-17T23:00:48+02:00",
-   "top": [
-    "site.url_not_200:https://msalah3003-blip.github.io/empire-app/construction/project.html",
-    "site.url_not_200:https://msalah3003-blip.github.io/little-hearts-world/XSNduTuymVM.html",
-    "ask.no_instrument:ask:audience-daily",
-    "ask.no_instrument:ask:google-index",
-    "site.duplicate_url:https://msalah3003-blip.github.io/adawatik/",
-    "site.duplicate_url:https://msalah3003-blip.github.io/adawatik/about.html",
-    "site.duplicate_url:https://msalah3003-blip.github.io/adawatik/age.html",
-    "site.duplicate_url:https://msalah3003-blip.github.io/adawatik/archive.html",
-    "site.duplicate_url:https://msalah3003-blip.github.io/adawatik/bmi-guide.html",
-    "site.duplicate_url:https://msalah3003-blip.github.io/adawatik/bmi.html"
-   ],
-   "gap_count": 47,
-   "trigger": "push"
-  },
-  {
    "at": "2026-12-17T23:56:25+02:00",
    "top": [
     "site.url_not_200:https://msalah3003-blip.github.io/empire-app/construction/project.html",
@@ -509,16 +492,33 @@
    ],
    "gap_count": 46,
    "trigger": "push"
+  },
+  {
+   "at": "2026-12-20T01:50:32+02:00",
+   "top": [
+    "site.url_not_200:https://msalah3003-blip.github.io/empire-app/construction/project.html",
+    "ask.no_instrument:ask:audience-daily",
+    "ask.no_instrument:ask:google-index",
+    "site.duplicate_url:https://msalah3003-blip.github.io/adawatik/",
+    "site.duplicate_url:https://msalah3003-blip.github.io/adawatik/about.html",
+    "site.duplicate_url:https://msalah3003-blip.github.io/adawatik/age.html",
+    "site.duplicate_url:https://msalah3003-blip.github.io/adawatik/archive.html",
+    "site.duplicate_url:https://msalah3003-blip.github.io/adawatik/bmi-guide.html",
+    "site.duplicate_url:https://msalah3003-blip.github.io/adawatik/bmi.html",
+    "site.duplicate_url:https://msalah3003-blip.github.io/adawatik/contact.html"
+   ],
+   "gap_count": 46,
+   "trigger": "schedule"
   }
  ],
  "schedule": {
-  "evaluated_at": "2026-12-19T19:04:05Z",
+  "evaluated_at": "2026-12-19T23:50:42Z",
   "cadence_minutes": 180,
   "grace_minutes": 45,
-  "last_success_at": "2026-12-19T17:08:54Z",
-  "covered_through": "2026-12-19T18:07:00Z",
-  "expected_next_at": "2026-12-19T18:07:00Z",
-  "minutes_late_at_write": 57,
+  "last_success_at": "2026-12-19T19:03:56Z",
+  "covered_through": "2026-12-19T21:07:00Z",
+  "expected_next_at": "2026-12-19T21:07:00Z",
+  "minutes_late_at_write": 163,
   "missed_slots_at_write": 1,
   "status_at_write": "late",
   "cron": {
@@ -527,19 +527,19 @@
    "proven": true
   },
   "reader_rule_ar": "الملف ده صورة وقت الكتابة. القارئ يقارن الوقت الحالي بـexpected_next_at + grace_minutes. لو عدّى، التشغيل متأخر دلوقتي حتى لو status_at_write مكتوب ok.",
-  "last_trigger": "push",
+  "last_trigger": "schedule",
   "read_now": {
-   "read_at": "2026-12-19T19:04:05Z",
-   "deadline": "2026-12-19T18:52:00Z",
-   "minutes_late": 57,
+   "read_at": "2026-12-19T23:50:42Z",
+   "deadline": "2026-12-19T21:52:00Z",
+   "minutes_late": 163,
    "missed_slots": 1,
    "status": "late"
   }
  },
  "act_gate": {
   "needed": 3,
-  "consecutive_identical": 4,
-  "span_hours": 2.9,
+  "consecutive_identical": 5,
+  "span_hours": 7.7,
   "min_span_hours": 24,
   "act_allowed": null,
   "gate_state_ar": "مقفولة لحد ما الليستة تفضل متطابقة على يوم كامل، مش على شوية ساعات",
