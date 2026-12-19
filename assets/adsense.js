@@ -51,30 +51,6 @@
     count += 1;
   });
 
-  // In-content units on long articles: after the 4th and 8th paragraph,
-  // only when the content is tall enough and nothing else is close by.
-  var main = document.querySelector('main') || document.querySelector('article');
-  if (!main || count >= MAX_UNITS) return;
-  var ps = [].slice.call(main.querySelectorAll('p')).filter(function (p) {
-    return (p.textContent || '').trim().length > 80;
-  });
-  if (ps.length < 8) return;
-  if (main.getBoundingClientRect().height < 1600) return;
-
-  [3, 7].forEach(function (idx) {
-    var p = ps[idx];
-    if (!p || !p.parentNode || count >= MAX_UNITS) return;
-    var y = p.getBoundingClientRect().bottom + window.pageYOffset;
-    if (!farEnough(y, adTops())) return;
-    var host = document.createElement('div');
-    host.className = 'ow-inline-ad';
-    host.style.margin = '22px auto';
-    host.style.maxWidth = '970px';
-    p.parentNode.insertBefore(host, p.nextSibling);
-    makeUnit(host);
-    count += 1;
-  });
-
   // Move Monetag's in-page cards from the top-right corner to bottom-centre.
   // Their own tag sets position/top inline with !important, so we rewrite the
   // same inline properties with the same priority; the tag keeps its own size.
@@ -99,4 +75,29 @@
   var ticks = 0;
   var timer = setInterval(function () { moveMonetag(); if (++ticks > 40) clearInterval(timer); }, 1500);
   document.addEventListener('DOMContentLoaded', moveMonetag);
+
+  // In-content units on long articles: after the 4th and 8th paragraph,
+  // only when the content is tall enough and nothing else is close by.
+  var main = document.querySelector('main') || document.querySelector('article');
+  if (!main || count >= MAX_UNITS) return;
+  var ps = [].slice.call(main.querySelectorAll('p')).filter(function (p) {
+    return (p.textContent || '').trim().length > 80;
+  });
+  if (ps.length < 8) return;
+  if (main.getBoundingClientRect().height < 1600) return;
+
+  [3, 7].forEach(function (idx) {
+    var p = ps[idx];
+    if (!p || !p.parentNode || count >= MAX_UNITS) return;
+    var y = p.getBoundingClientRect().bottom + window.pageYOffset;
+    if (!farEnough(y, adTops())) return;
+    var host = document.createElement('div');
+    host.className = 'ow-inline-ad';
+    host.style.margin = '22px auto';
+    host.style.maxWidth = '970px';
+    p.parentNode.insertBefore(host, p.nextSibling);
+    makeUnit(host);
+    count += 1;
+  });
+
 })();
