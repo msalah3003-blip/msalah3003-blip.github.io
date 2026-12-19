@@ -74,4 +74,29 @@
     makeUnit(host);
     count += 1;
   });
+
+  // Move Monetag's in-page cards from the top-right corner to bottom-centre.
+  // Their own tag sets position/top inline with !important, so we rewrite the
+  // same inline properties with the same priority; the tag keeps its own size.
+  function moveMonetag() {
+    var frames = document.querySelectorAll('iframe');
+    for (var i = 0; i < frames.length; i++) {
+      var f = frames[i];
+      var st = f.getAttribute('style') || '';
+      if (st.indexOf('position: fixed') === -1) continue;
+      if (st.indexOf('2147483647') === -1) continue;
+      if (f.getAttribute('data-ow-moved') === '1') continue;
+      f.style.setProperty('inset', 'auto auto 12px auto', 'important');
+      f.style.setProperty('top', 'auto', 'important');
+      f.style.setProperty('right', 'auto', 'important');
+      f.style.setProperty('left', '50%', 'important');
+      f.style.setProperty('bottom', '12px', 'important');
+      f.style.setProperty('transform', 'translateX(-50%)', 'important');
+      f.setAttribute('data-ow-moved', '1');
+    }
+  }
+  moveMonetag();
+  var ticks = 0;
+  var timer = setInterval(function () { moveMonetag(); if (++ticks > 40) clearInterval(timer); }, 1500);
+  document.addEventListener('DOMContentLoaded', moveMonetag);
 })();
