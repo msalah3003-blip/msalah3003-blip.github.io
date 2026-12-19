@@ -76,7 +76,9 @@
   var slots = [].slice.call(document.querySelectorAll('.ad-slot'));
   var count = 0;
   slots.forEach(function (slot) {
-    if (slot.querySelector('ins.adsbygoogle') || count >= MAX_UNITS) return;
+    var existing = slot.querySelector('ins.adsbygoogle');
+    if (existing) { watch(slot, existing); count += 1; return; }
+    if (count >= MAX_UNITS) return;
     watch(slot, makeUnit(slot));
     count += 1;
   });
