@@ -18,7 +18,8 @@ from concurrent.futures import ThreadPoolExecutor
 
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 BASE = "https://msalah3003-blip.github.io/"
-TAG = '<script src="/assets/search.js" defer></script>'
+TAG = '<script src="/assets/search.js?v=2" defer></script>'
+TAG_RE = re.compile(r'<script[^>]+src="[^"]*assets/search\.js[^"]*"[^>]*></script>')
 UA = {"User-Agent": "Mozilla/5.0 (compatible; ow-search-index/1.0)"}
 
 
@@ -81,6 +82,7 @@ def main():
     print("index: %d of %d urls, %d bytes" % (len(out), len(locs), os.path.getsize(dest)))
 
     added = 0
+    updated = 0
     for dirpath, dirnames, filenames in os.walk(ROOT):
         dirnames[:] = [d for d in dirnames if d not in (".git", "node_modules", "empire-app")]
         for name in filenames:
@@ -92,17 +94,23 @@ def main():
                     h = f.read()
             except OSError:
                 continue
-            if "assets/search.js" in h:
-                continue
-            i = h.rfind("</body>")
-            if i < 0:
-                i = h.rfind("</html>")
-            if i < 0:
-                continue
+            m = TAG_RE.search(h)
+            if m:
+                if m.group(0) == TAG:
+                    continue
+                nh = h[:m.start()] + TAG + h[m.end():]
+                updated += 1
+            else:
+                i = h.rfind("</body>")
+                if i < 0:
+                    i = h.rfind("</html>")
+                if i < 0:
+                    continue
+                nh = h[:i] + TAG + "\n" + h[i:]
+                added += 1
             with open(p, "w", encoding="utf-8") as f:
-                f.write(h[:i] + TAG + "\n" + h[i:])
-            added += 1
-    print("pages given the search script: %d" % added)
+                f.write(nh)
+    print("pages given the search script: %d new, %d updated to the current version" % (added, updated))
     return 0
 
 
