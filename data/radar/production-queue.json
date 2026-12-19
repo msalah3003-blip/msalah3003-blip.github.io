@@ -1,15 +1,112 @@
 {
  "schema": "radar-production-queue/1",
- "taken_at": "2026-12-19T08:26:11Z",
+ "taken_at": "2026-12-19T09:05:42Z",
  "rule": "the highest row this pass that has a channel, in the brief shape the production line takes. Empty when no row is routable: a standing row is never sent to production and never rerouted to the nearest channel.",
  "briefs": [
+  {
+   "topic": "لبنان يستعد لتشغيل مطاره الدولي الثاني والقاهرة أولى الوجهات",
+   "topic_ar": "لبنان يستعد لتشغيل مطاره الدولي الثاني والقاهرة أولى الوجهات",
+   "needs_translation": false,
+   "field": "politics",
+   "score": 20.0,
+   "rank": 1,
+   "format": "short + long",
+   "duration": "45-60 s short, 8-10 min long",
+   "language": "ar",
+   "angle": "press_only",
+   "angle_ar": "زاوية الرادار: press_only في 0 دولة، الحركة new",
+   "source_languages": [
+    "ar"
+   ],
+   "paired_blog": "cairoontheline",
+   "blog": "cairoontheline",
+   "basis": "radar priority 0.20 = topic weight 0.20 x spread 0 x status new",
+   "channel": {
+    "status": "existing",
+    "name": "القاهرة على الخط",
+    "id": null
+   },
+   "route": "act",
+   "blocked_on": null,
+   "first_seen": "2026-12-19T09:05:42Z",
+   "source_url": "https://www.aljazeera.net/news/2026/12/19/%d8%b1%d8%a6%d9%8a%d8%b3-%d8%a7%d9%84%d9%88%d8%b2%d8%b1%d8%a7%d8%a1-%d8%a7%d9%84%d9%84%d8%a8%d9%86%d8%a7%d9%86%d9%8a-%d9%85%d8%b7%d8%a7%d8%b1-%d8%b1%d9%8a%d9%86%d9%8a%d9%87-%d9%85%d8%b9%d9%88%d8%b6?traffic_source=rss",
+   "radar_taken_at": "2026-12-19T09:05:42Z",
+   "verification": {
+    "url": "https://www.aljazeera.net/news/2026/12/19/%d8%b1%d8%a6%d9%8a%d8%b3-%d8%a7%d9%84%d9%88%d8%b2%d8%b1%d8%a7%d8%a1-%d8%a7%d9%84%d9%84%d8%a8%d9%86%d8%a7%d9%86%d9%8a-%d9%85%d8%b7%d8%a7%d8%b1-%d8%b1%d9%8a%d9%86%d9%8a%d9%87-%d9%85%d8%b9%d9%88%d8%b6?traffic_source=rss",
+    "resolved_url": "https://www.aljazeera.net/news/2026/12/19/%d8%b1%d8%a6%d9%8a%d8%b3-%d8%a7%d9%84%d9%88%d8%b2%d8%b1%d8%a7%d8%a1-%d8%a7%d9%84%d9%84%d8%a8%d9%86%d8%a7%d9%86%d9%8a-%d9%85%d8%b7%d8%a7%d8%b1-%d8%b1%d9%8a%d9%86%d9%8a%d9%87-%d9%85%d8%b9%d9%88%d8%b6?traffic_source=rss",
+    "checked_at": "2026-12-19T09:05:58Z",
+    "body_chars": 5404,
+    "primary": {
+     "url": "https://www.aljazeera.net/news/2026/12/19/%d8%b1%d8%a6%d9%8a%d8%b3-%d8%a7%d9%84%d9%88%d8%b2%d8%b1%d8%a7%d8%a1-%d8%a7%d9%84%d9%84%d8%a8%d9%86%d8%a7%d9%86%d9%8a-%d9%85%d8%b7%d8%a7%d8%b1-%d8%b1%d9%8a%d9%86%d9%8a%d9%87-%d9%85%d8%b9%d9%88%d8%b6?traffic_source=rss",
+     "status": "read"
+    },
+    "facts": [
+     {
+      "claim": "وقال سلام إن المطار حصل على الشهادة بعد استيفائه المعايير الفنية ومتطلبات السلامة اللازمة، موضحا أن أولى الرحلات التجريبية ستنطلق غدا الأحد ",
+      "quote": "وقال سلام إن المطار حصل على الشهادة بعد استيفائه المعايير الفنية ومتطلبات السلامة اللازمة، موضحا أن أولى الرحلات التجريبية ستنطلق غدا الأحد بإشراف وزير الأشغال العامة والنقل ومشاركته.",
+      "source": "https://www.aljazeera.net/news/2026/12/19/%d8%b1%d8%a6%d9%8a%d8%b3-%d8%a7%d9%84%d9%88%d8%b2%d8%b1%d8%a7%d8%a1-%d8%a7%d9%84%d9%84%d8%a8%d9%86%d8%a7%d9%86%d9%8a-%d9%85%d8%b7%d8%a7%d8%b1-%d8%b1%d9%8a%d9%86%d9%8a%d9%87-%d9%85%d8%b9%d9%88%d8%b6?traffic_source=rss"
+     },
+     {
+      "claim": "بعد عقود من الانتظار وكان سلام قد أطلق في يونيو/حزيران الماضي مشروع تطوير وتشغيل مطار رينيه معوض، المعروف أيضا بمطار القليعات، في إطار خطة ل",
+      "quote": "بعد عقود من الانتظار وكان سلام قد أطلق في يونيو/حزيران الماضي مشروع تطوير وتشغيل مطار رينيه معوض، المعروف أيضا بمطار القليعات، في إطار خطة لتأهيله وتحويله إلى مطار مدني ثان في لبنان بعد عقود من الانتظار.",
+      "source": "https://www.aljazeera.net/news/2026/12/19/%d8%b1%d8%a6%d9%8a%d8%b3-%d8%a7%d9%84%d9%88%d8%b2%d8%b1%d8%a7%d8%a1-%d8%a7%d9%84%d9%84%d8%a8%d9%86%d8%a7%d9%86%d9%8a-%d9%85%d8%b7%d8%a7%d8%b1-%d8%b1%d9%8a%d9%86%d9%8a%d9%87-%d9%85%d8%b9%d9%88%d8%b6?traffic_source=rss"
+     },
+     {
+      "claim": "لبنان يواجه الاحتلال وتحديات أمنية وسياسية وإنسانية 59:45 \"نقاش الساعة\" يبحث انعكاسات سحب اليونيفيل من لبنان ونزع السلاح بالعراق فيديو, 59:4",
+      "quote": "لبنان يواجه الاحتلال وتحديات أمنية وسياسية وإنسانية 59:45 \"نقاش الساعة\" يبحث انعكاسات سحب اليونيفيل من لبنان ونزع السلاح بالعراق فيديو, 59:45 وسبق ذلك إعلان وزارة الأشغال العامة والنقل في مايو/أيار الماضي إسناد تشغيل المطار واستثماره إلى شركة \"سكاي لاونج\" اللبنانية، المتخصصة في الطيران الخاص وخدمات المناولة الأرضية.",
+      "source": "https://www.aljazeera.net/news/2026/12/19/%d8%b1%d8%a6%d9%8a%d8%b3-%d8%a7%d9%84%d9%88%d8%b2%d8%b1%d8%a7%d8%a1-%d8%a7%d9%84%d9%84%d8%a8%d9%86%d8%a7%d9%86%d9%8a-%d9%85%d8%b7%d8%a7%d8%b1-%d8%b1%d9%8a%d9%86%d9%8a%d9%87-%d9%85%d8%b9%d9%88%d8%b6?traffic_source=rss"
+     },
+     {
+      "claim": "ويقع المطار على الساحل الشمالي للبنان في منطقة عكار، على بعد نحو 25 كيلومترا من مدينة طرابلس، وتبلغ مساحته نحو 5.5 ملايين متر مربع.",
+      "quote": "ويقع المطار على الساحل الشمالي للبنان في منطقة عكار، على بعد نحو 25 كيلومترا من مدينة طرابلس، وتبلغ مساحته نحو 5.5 ملايين متر مربع.",
+      "source": "https://www.aljazeera.net/news/2026/12/19/%d8%b1%d8%a6%d9%8a%d8%b3-%d8%a7%d9%84%d9%88%d8%b2%d8%b1%d8%a7%d8%a1-%d8%a7%d9%84%d9%84%d8%a8%d9%86%d8%a7%d9%86%d9%8a-%d9%85%d8%b7%d8%a7%d8%b1-%d8%b1%d9%8a%d9%86%d9%8a%d9%87-%d9%85%d8%b9%d9%88%d8%b6?traffic_source=rss"
+     },
+     {
+      "claim": "وأُنشئ المطار عام 1941 لأغراض عسكرية، قبل أن يتسلمه الجيش اللبناني عام 1966، كما استُخدم لفترة محدودة خلال الحرب الأهلية اللبنانية ، لا سيما",
+      "quote": "وأُنشئ المطار عام 1941 لأغراض عسكرية، قبل أن يتسلمه الجيش اللبناني عام 1966، كما استُخدم لفترة محدودة خلال الحرب الأهلية اللبنانية ، لا سيما بين عامي 1988 و1990، لتسيير رحلات داخلية بين بيروت والشمال.",
+      "source": "https://www.aljazeera.net/news/2026/12/19/%d8%b1%d8%a6%d9%8a%d8%b3-%d8%a7%d9%84%d9%88%d8%b2%d8%b1%d8%a7%d8%a1-%d8%a7%d9%84%d9%84%d8%a8%d9%86%d8%a7%d9%86%d9%8a-%d9%85%d8%b7%d8%a7%d8%b1-%d8%b1%d9%8a%d9%86%d9%8a%d9%87-%d9%85%d8%b9%d9%88%d8%b6?traffic_source=rss"
+     }
+    ],
+    "status": "verified",
+    "quote": "لبنان يستعد لتشغيل مطاره الدولي الثاني والقاهرة أولى الوجهات | أخبار | الجزيرة نت تخطى إلى المحتوى الرئيسي الجزيرة تصفح في التطبيق حمل التطبيق البث الحي الرئيسية أخبار اقتصاد رياضة رأي قراءات طويلة متخصصة محليات فيديو الحساب البث الحي فلسطين إيران اليمن العراق سوريا لبنان أوكراني"
+   },
+   "needs_review": false,
+   "facts": [
+    {
+     "claim": "وقال سلام إن المطار حصل على الشهادة بعد استيفائه المعايير الفنية ومتطلبات السلامة اللازمة، موضحا أن أولى الرحلات التجريبية ستنطلق غدا الأحد ",
+     "quote": "وقال سلام إن المطار حصل على الشهادة بعد استيفائه المعايير الفنية ومتطلبات السلامة اللازمة، موضحا أن أولى الرحلات التجريبية ستنطلق غدا الأحد بإشراف وزير الأشغال العامة والنقل ومشاركته.",
+     "source": "https://www.aljazeera.net/news/2026/12/19/%d8%b1%d8%a6%d9%8a%d8%b3-%d8%a7%d9%84%d9%88%d8%b2%d8%b1%d8%a7%d8%a1-%d8%a7%d9%84%d9%84%d8%a8%d9%86%d8%a7%d9%86%d9%8a-%d9%85%d8%b7%d8%a7%d8%b1-%d8%b1%d9%8a%d9%86%d9%8a%d9%87-%d9%85%d8%b9%d9%88%d8%b6?traffic_source=rss"
+    },
+    {
+     "claim": "بعد عقود من الانتظار وكان سلام قد أطلق في يونيو/حزيران الماضي مشروع تطوير وتشغيل مطار رينيه معوض، المعروف أيضا بمطار القليعات، في إطار خطة ل",
+     "quote": "بعد عقود من الانتظار وكان سلام قد أطلق في يونيو/حزيران الماضي مشروع تطوير وتشغيل مطار رينيه معوض، المعروف أيضا بمطار القليعات، في إطار خطة لتأهيله وتحويله إلى مطار مدني ثان في لبنان بعد عقود من الانتظار.",
+     "source": "https://www.aljazeera.net/news/2026/12/19/%d8%b1%d8%a6%d9%8a%d8%b3-%d8%a7%d9%84%d9%88%d8%b2%d8%b1%d8%a7%d8%a1-%d8%a7%d9%84%d9%84%d8%a8%d9%86%d8%a7%d9%86%d9%8a-%d9%85%d8%b7%d8%a7%d8%b1-%d8%b1%d9%8a%d9%86%d9%8a%d9%87-%d9%85%d8%b9%d9%88%d8%b6?traffic_source=rss"
+    },
+    {
+     "claim": "لبنان يواجه الاحتلال وتحديات أمنية وسياسية وإنسانية 59:45 \"نقاش الساعة\" يبحث انعكاسات سحب اليونيفيل من لبنان ونزع السلاح بالعراق فيديو, 59:4",
+     "quote": "لبنان يواجه الاحتلال وتحديات أمنية وسياسية وإنسانية 59:45 \"نقاش الساعة\" يبحث انعكاسات سحب اليونيفيل من لبنان ونزع السلاح بالعراق فيديو, 59:45 وسبق ذلك إعلان وزارة الأشغال العامة والنقل في مايو/أيار الماضي إسناد تشغيل المطار واستثماره إلى شركة \"سكاي لاونج\" اللبنانية، المتخصصة في الطيران الخاص وخدمات المناولة الأرضية.",
+     "source": "https://www.aljazeera.net/news/2026/12/19/%d8%b1%d8%a6%d9%8a%d8%b3-%d8%a7%d9%84%d9%88%d8%b2%d8%b1%d8%a7%d8%a1-%d8%a7%d9%84%d9%84%d8%a8%d9%86%d8%a7%d9%86%d9%8a-%d9%85%d8%b7%d8%a7%d8%b1-%d8%b1%d9%8a%d9%86%d9%8a%d9%87-%d9%85%d8%b9%d9%88%d8%b6?traffic_source=rss"
+    },
+    {
+     "claim": "ويقع المطار على الساحل الشمالي للبنان في منطقة عكار، على بعد نحو 25 كيلومترا من مدينة طرابلس، وتبلغ مساحته نحو 5.5 ملايين متر مربع.",
+     "quote": "ويقع المطار على الساحل الشمالي للبنان في منطقة عكار، على بعد نحو 25 كيلومترا من مدينة طرابلس، وتبلغ مساحته نحو 5.5 ملايين متر مربع.",
+     "source": "https://www.aljazeera.net/news/2026/12/19/%d8%b1%d8%a6%d9%8a%d8%b3-%d8%a7%d9%84%d9%88%d8%b2%d8%b1%d8%a7%d8%a1-%d8%a7%d9%84%d9%84%d8%a8%d9%86%d8%a7%d9%86%d9%8a-%d9%85%d8%b7%d8%a7%d8%b1-%d8%b1%d9%8a%d9%86%d9%8a%d9%87-%d9%85%d8%b9%d9%88%d8%b6?traffic_source=rss"
+    },
+    {
+     "claim": "وأُنشئ المطار عام 1941 لأغراض عسكرية، قبل أن يتسلمه الجيش اللبناني عام 1966، كما استُخدم لفترة محدودة خلال الحرب الأهلية اللبنانية ، لا سيما",
+     "quote": "وأُنشئ المطار عام 1941 لأغراض عسكرية، قبل أن يتسلمه الجيش اللبناني عام 1966، كما استُخدم لفترة محدودة خلال الحرب الأهلية اللبنانية ، لا سيما بين عامي 1988 و1990، لتسيير رحلات داخلية بين بيروت والشمال.",
+     "source": "https://www.aljazeera.net/news/2026/12/19/%d8%b1%d8%a6%d9%8a%d8%b3-%d8%a7%d9%84%d9%88%d8%b2%d8%b1%d8%a7%d8%a1-%d8%a7%d9%84%d9%84%d8%a8%d9%86%d8%a7%d9%86%d9%8a-%d9%85%d8%b7%d8%a7%d8%b1-%d8%b1%d9%8a%d9%86%d9%8a%d9%87-%d9%85%d8%b9%d9%88%d8%b6?traffic_source=rss"
+    }
+   ],
+   "primary_source": "https://www.aljazeera.net/news/2026/12/19/%d8%b1%d8%a6%d9%8a%d8%b3-%d8%a7%d9%84%d9%88%d8%b2%d8%b1%d8%a7%d8%a1-%d8%a7%d9%84%d9%84%d8%a8%d9%86%d8%a7%d9%86%d9%8a-%d9%85%d8%b7%d8%a7%d8%b1-%d8%b1%d9%8a%d9%86%d9%8a%d9%87-%d9%85%d8%b9%d9%88%d8%b6?traffic_source=rss"
+  },
   {
    "topic": "تحقيق مع ميتا بعد اتهامات لـ\"ميوز\" بالوصول إلى رسائل واتساب",
    "topic_ar": "تحقيق مع ميتا بعد اتهامات لـ\"ميوز\" بالوصول إلى رسائل واتساب",
    "needs_translation": false,
    "field": "science",
    "score": 20.0,
-   "rank": 1,
+   "rank": 2,
    "format": "short + long",
    "duration": "45-60 s short, 8-10 min long",
    "language": "ar",
@@ -30,12 +127,12 @@
    "blocked_on": null,
    "first_seen": "2026-12-18T14:33:53Z",
    "source_url": "https://www.dw.com/ar/تحقيق-مع-ميتا-بعد-اتهامات-لـ-ميوز-بالوصول-إلى-رسائل-واتساب/a-80235157?maca=ara-rss-ar-all-1125-rdf",
-   "radar_taken_at": "2026-12-19T08:26:11Z",
+   "radar_taken_at": "2026-12-19T09:05:42Z",
    "verification": {
     "url": "https://www.dw.com/ar/تحقيق-مع-ميتا-بعد-اتهامات-لـ-ميوز-بالوصول-إلى-رسائل-واتساب/a-80235157?maca=ara-rss-ar-all-1125-rdf",
     "resolved_url": "https://www.dw.com/ar/%D8%AA%D8%AD%D9%82%D9%8A%D9%82-%D9%85%D8%B9-%D9%85%D9%8A%D8%AA%D8%A7-%D8%A8%D8%B9%D8%AF-%D8%A7%D8%AA%D9%87%D8%A7%D9%85%D8%A7%D8%AA-%D9%84%D9%80%D9%85%D9%8A%D9%88%D8%B2-%D8%A8%D8%A7%D9%84%D9%88%D8%B5%D9%88%D9%84-%D8%A5%D9%84%D9%89-%D8%B1%D8%B3%D8%A7%D8%A6%D9%84-%D9%88%D8%A7%D8%AA%D8%B3%D8%A7%D8%A8/a-80235157?maca=ara-rss-ar-all-1125-rdf",
-    "checked_at": "2026-12-19T08:26:28Z",
-    "body_chars": 7578,
+    "checked_at": "2026-12-19T09:05:59Z",
+    "body_chars": 7562,
     "primary": {
      "url": "https://www.dw.com/ar/تحقيق-مع-ميتا-بعد-اتهامات-لـ-ميوز-بالوصول-إلى-رسائل-واتساب/a-80235157?maca=ara-rss-ar-all-1125-rdf",
      "status": "read"
@@ -106,7 +203,7 @@
    "needs_translation": false,
    "field": "science",
    "score": 20.0,
-   "rank": 2,
+   "rank": 3,
    "format": "short + long",
    "duration": "45-60 s short, 8-10 min long",
    "language": "ar",
@@ -126,12 +223,12 @@
    "blocked_on": null,
    "first_seen": "2026-12-18T12:49:53Z",
    "source_url": "https://www.dw.com/ar/لغز-رياضي-صمد-33-عاما-الذكاء-الاصطناعي-يفك-شفرته/a-80258833?maca=ara-rss-ar-all-1125-rdf",
-   "radar_taken_at": "2026-12-19T08:26:11Z",
+   "radar_taken_at": "2026-12-19T09:05:42Z",
    "verification": {
     "url": "https://www.dw.com/ar/لغز-رياضي-صمد-33-عاما-الذكاء-الاصطناعي-يفك-شفرته/a-80258833?maca=ara-rss-ar-all-1125-rdf",
     "resolved_url": "https://www.dw.com/ar/%D9%84%D8%BA%D8%B2-%D8%B1%D9%8A%D8%A7%D8%B6%D9%8A-%D8%B5%D9%85%D8%AF-33-%D8%B9%D8%A7%D9%85%D8%A7-%D8%A7%D9%84%D8%B0%D9%83%D8%A7%D8%A1-%D8%A7%D9%84%D8%A7%D8%B5%D8%B7%D9%86%D8%A7%D8%B9%D9%8A-%D9%8A%D9%81%D9%83-%D8%B4%D9%81%D8%B1%D8%AA%D9%87/a-80258833?maca=ara-rss-ar-all-1125-rdf",
-    "checked_at": "2026-12-19T08:26:35Z",
-    "body_chars": 8765,
+    "checked_at": "2026-12-19T09:06:06Z",
+    "body_chars": 8705,
     "primary": {
      "url": "https://www.dw.com/ar/لغز-رياضي-صمد-33-عاما-الذكاء-الاصطناعي-يفك-شفرته/a-80258833?maca=ara-rss-ar-all-1125-rdf",
      "status": "read"
@@ -195,191 +292,38 @@
     }
    ],
    "primary_source": "https://www.dw.com/ar/%D9%84%D8%BA%D8%B2-%D8%B1%D9%8A%D8%A7%D8%B6%D9%8A-%D8%B5%D9%85%D8%AF-33-%D8%B9%D8%A7%D9%85%D8%A7-%D8%A7%D9%84%D8%B0%D9%83%D8%A7%D8%A1-%D8%A7%D9%84%D8%A7%D8%B5%D8%B7%D9%86%D8%A7%D8%B9%D9%8A-%D9%8A%D9%81%D9%83-%D8%B4%D9%81%D8%B1%D8%AA%D9%87/a-80258833?maca=ara-rss-ar-all-1125-rdf"
-  },
-  {
-   "topic": "أكثر من 700 بحث وبرهان جديد: كيف غيّر الذكاء الاصطناعي علم الرياضيات؟",
-   "topic_ar": "أكثر من 700 بحث وبرهان جديد: كيف غيّر الذكاء الاصطناعي علم الرياضيات؟",
-   "needs_translation": false,
-   "field": "science",
-   "score": 20.0,
-   "rank": 3,
-   "format": "short + long",
-   "duration": "45-60 s short, 8-10 min long",
-   "language": "ar",
-   "angle": "press_only",
-   "angle_ar": "زاوية الرادار: press_only في 0 دولة، الحركة new",
-   "source_languages": [
-    "ar"
-   ],
-   "paired_blog": "ulum-basita-science",
-   "basis": "radar priority 0.20 (second pass, one per channel relaxed)",
-   "channel": {
-    "status": "existing",
-    "name": "علوم بسيطة",
-    "id": null
-   },
-   "route": "act",
-   "blocked_on": null,
-   "first_seen": "2026-12-18T06:18:34Z",
-   "source_url": "https://www.dw.com/ar/أكثر-من-700-بحث-وبرهان-جديد-كيف-غيّر-الذكاء-الاصطناعي-علم-الرياضيات؟/a-80255253?maca=ara-rss-ar-all-1125-rdf",
-   "radar_taken_at": "2026-12-19T08:26:11Z",
-   "verification": {
-    "url": "https://www.dw.com/ar/أكثر-من-700-بحث-وبرهان-جديد-كيف-غيّر-الذكاء-الاصطناعي-علم-الرياضيات؟/a-80255253?maca=ara-rss-ar-all-1125-rdf",
-    "resolved_url": "https://www.dw.com/ar/%D8%A3%D9%83%D8%AB%D8%B1-%D9%85%D9%86-700-%D8%A8%D8%AD%D8%AB-%D9%88%D8%A8%D8%B1%D9%87%D8%A7%D9%86-%D8%AC%D8%AF%D9%8A%D8%AF-%D9%83%D9%8A%D9%81-%D8%BA%D9%8A%D9%91%D8%B1-%D8%A7%D9%84%D8%B0%D9%83%D8%A7%D8%A1-%D8%A7%D9%84%D8%A7%D8%B5%D8%B7%D9%86%D8%A7%D8%B9%D9%8A-%D8%B9%D9%84%D9%85-%D8%A7%D9%84%D8%B1%D9%8A%D8%A7%D8%B6%D9%8A%D8%A7%D8%AA/a-80255253?maca=ara-rss-ar-all-1125-rdf",
-    "checked_at": "2026-12-19T08:26:35Z",
-    "body_chars": 8033,
-    "primary": {
-     "url": "https://www.dw.com/ar/أكثر-من-700-بحث-وبرهان-جديد-كيف-غيّر-الذكاء-الاصطناعي-علم-الرياضيات؟/a-80255253?maca=ara-rss-ar-all-1125-rdf",
-     "status": "read"
-    },
-    "facts": [
-     {
-      "claim": "الذكاء الاصطناعي يحقق تفوقاً استثنائياً في علم الرياضيات، ويحلّ أعقد المسائل الرياضية، ومجلة \"ساينس\" تعتبره أهم إنجاز بحثي لهذا العام، وسط ت",
-      "quote": "الذكاء الاصطناعي يحقق تفوقاً استثنائياً في علم الرياضيات، ويحلّ أعقد المسائل الرياضية، ومجلة \"ساينس\" تعتبره أهم إنجاز بحثي لهذا العام، وسط تساؤلات حول قدرة البشر على فهم البراهين، ومخاوف بشأن أمن البيانات.",
-      "source": "https://www.dw.com/ar/%D8%A3%D9%83%D8%AB%D8%B1-%D9%85%D9%86-700-%D8%A8%D8%AD%D8%AB-%D9%88%D8%A8%D8%B1%D9%87%D8%A7%D9%86-%D8%AC%D8%AF%D9%8A%D8%AF-%D9%83%D9%8A%D9%81-%D8%BA%D9%8A%D9%91%D8%B1-%D8%A7%D9%84%D8%B0%D9%83%D8%A7%D8%A1-%D8%A7%D9%84%D8%A7%D8%B5%D8%B7%D9%86%D8%A7%D8%B9%D9%8A-%D8%B9%D9%84%D9%85-%D8%A7%D9%84%D8%B1%D9%8A%D8%A7%D8%B6%D9%8A%D8%A7%D8%AA/a-80255253?maca=ara-rss-ar-all-1125-rdf"
-     },
-     {
-      "claim": "إعلان اعتبرت مجلة \"ساينس\" العلمية أن التحول الذي يشهده علم الرياضيات بفضل الذكاء الاصطناعي هو أهم إنجاز بحثي لهذا العام، وأوضحت المجلة أن كث",
-      "quote": "إعلان اعتبرت مجلة \"ساينس\" العلمية أن التحول الذي يشهده علم الرياضيات بفضل الذكاء الاصطناعي هو أهم إنجاز بحثي لهذا العام، وأوضحت المجلة أن كثرة البراهين الرياضية التي توصل إليها الذكاء الاصطناعي خلال العام كانت كافية لمنحه لقب \"إنجاز العام\".",
-      "source": "https://www.dw.com/ar/%D8%A3%D9%83%D8%AB%D8%B1-%D9%85%D9%86-700-%D8%A8%D8%AD%D8%AB-%D9%88%D8%A8%D8%B1%D9%87%D8%A7%D9%86-%D8%AC%D8%AF%D9%8A%D8%AF-%D9%83%D9%8A%D9%81-%D8%BA%D9%8A%D9%91%D8%B1-%D8%A7%D9%84%D8%B0%D9%83%D8%A7%D8%A1-%D8%A7%D9%84%D8%A7%D8%B5%D8%B7%D9%86%D8%A7%D8%B9%D9%8A-%D8%B9%D9%84%D9%85-%D8%A7%D9%84%D8%B1%D9%8A%D8%A7%D8%B6%D9%8A%D8%A7%D8%AA/a-80255253?maca=ara-rss-ar-all-1125-rdf"
-     },
-     {
-      "claim": "مسائل الألفية الصعبة ليس هذا فحسب، بل اعتبرت المجلة أن الأمر ازداد أهمية بعدما ساعد الذكاء الاصطناعي أيضا في حل فرضية ريمان، التي كانت تعد ع",
-      "quote": "مسائل الألفية الصعبة ليس هذا فحسب، بل اعتبرت المجلة أن الأمر ازداد أهمية بعدما ساعد الذكاء الاصطناعي أيضا في حل فرضية ريمان، التي كانت تعد على نطاق واسع أكبر لغز في علم الرياضيات.",
-      "source": "https://www.dw.com/ar/%D8%A3%D9%83%D8%AB%D8%B1-%D9%85%D9%86-700-%D8%A8%D8%AD%D8%AB-%D9%88%D8%A8%D8%B1%D9%87%D8%A7%D9%86-%D8%AC%D8%AF%D9%8A%D8%AF-%D9%83%D9%8A%D9%81-%D8%BA%D9%8A%D9%91%D8%B1-%D8%A7%D9%84%D8%B0%D9%83%D8%A7%D8%A1-%D8%A7%D9%84%D8%A7%D8%B5%D8%B7%D9%86%D8%A7%D8%B9%D9%8A-%D8%B9%D9%84%D9%85-%D8%A7%D9%84%D8%B1%D9%8A%D8%A7%D8%B6%D9%8A%D8%A7%D8%AA/a-80255253?maca=ara-rss-ar-all-1125-rdf"
-     },
-     {
-      "claim": "ومن بين أكثر من 700 بحث نُشرَ على الإنترنت حتى الآن، ظهرت مخطوطات تتناول حل فرضية ريمان ومسألة نافير-ستوكس؛ وهما اثنتان من المسائل السبع الم",
-      "quote": "ومن بين أكثر من 700 بحث نُشرَ على الإنترنت حتى الآن، ظهرت مخطوطات تتناول حل فرضية ريمان ومسألة نافير-ستوكس؛ وهما اثنتان من المسائل السبع المعروفة باسم \"مسائل الألفية\" في الرياضيات، وهي مسائل معقدة يصعب حلها.",
-      "source": "https://www.dw.com/ar/%D8%A3%D9%83%D8%AB%D8%B1-%D9%85%D9%86-700-%D8%A8%D8%AD%D8%AB-%D9%88%D8%A8%D8%B1%D9%87%D8%A7%D9%86-%D8%AC%D8%AF%D9%8A%D8%AF-%D9%83%D9%8A%D9%81-%D8%BA%D9%8A%D9%91%D8%B1-%D8%A7%D9%84%D8%B0%D9%83%D8%A7%D8%A1-%D8%A7%D9%84%D8%A7%D8%B5%D8%B7%D9%86%D8%A7%D8%B9%D9%8A-%D8%B9%D9%84%D9%85-%D8%A7%D9%84%D8%B1%D9%8A%D8%A7%D8%B6%D9%8A%D8%A7%D8%AA/a-80255253?maca=ara-rss-ar-all-1125-rdf"
-     },
-     {
-      "claim": "وكان معهد كلاي للرياضيات في الولايات المتحدة قد رصد عام 2000 جائزة مالية قدرها مليون دولار لكل مسألة مقابل حلها.",
-      "quote": "وكان معهد كلاي للرياضيات في الولايات المتحدة قد رصد عام 2000 جائزة مالية قدرها مليون دولار لكل مسألة مقابل حلها.",
-      "source": "https://www.dw.com/ar/%D8%A3%D9%83%D8%AB%D8%B1-%D9%85%D9%86-700-%D8%A8%D8%AD%D8%AB-%D9%88%D8%A8%D8%B1%D9%87%D8%A7%D9%86-%D8%AC%D8%AF%D9%8A%D8%AF-%D9%83%D9%8A%D9%81-%D8%BA%D9%8A%D9%91%D8%B1-%D8%A7%D9%84%D8%B0%D9%83%D8%A7%D8%A1-%D8%A7%D9%84%D8%A7%D8%B5%D8%B7%D9%86%D8%A7%D8%B9%D9%8A-%D8%B9%D9%84%D9%85-%D8%A7%D9%84%D8%B1%D9%8A%D8%A7%D8%B6%D9%8A%D8%A7%D8%AA/a-80255253?maca=ara-rss-ar-all-1125-rdf"
-     }
-    ],
-    "status": "verified",
-    "quote": "الذكاء الاصطناعي والرياضيات والأمن السيبراني- \"مثلث برمودا\"؟ You need to enable JavaScript to run this app. تخطي إلى المحتوى تخطي إلى القائمة الرئيسية تخطي إلى المزيد من صفحات DW أحدث الفيديوهات ملفات صوتية مناطق الشرق الأوسط شمال إفريقيا ألمانيا أوروبا محاور بيئة ومناخ صحة هجرة "
-   },
-   "needs_review": false,
-   "facts": [
-    {
-     "claim": "الذكاء الاصطناعي يحقق تفوقاً استثنائياً في علم الرياضيات، ويحلّ أعقد المسائل الرياضية، ومجلة \"ساينس\" تعتبره أهم إنجاز بحثي لهذا العام، وسط ت",
-     "quote": "الذكاء الاصطناعي يحقق تفوقاً استثنائياً في علم الرياضيات، ويحلّ أعقد المسائل الرياضية، ومجلة \"ساينس\" تعتبره أهم إنجاز بحثي لهذا العام، وسط تساؤلات حول قدرة البشر على فهم البراهين، ومخاوف بشأن أمن البيانات.",
-     "source": "https://www.dw.com/ar/%D8%A3%D9%83%D8%AB%D8%B1-%D9%85%D9%86-700-%D8%A8%D8%AD%D8%AB-%D9%88%D8%A8%D8%B1%D9%87%D8%A7%D9%86-%D8%AC%D8%AF%D9%8A%D8%AF-%D9%83%D9%8A%D9%81-%D8%BA%D9%8A%D9%91%D8%B1-%D8%A7%D9%84%D8%B0%D9%83%D8%A7%D8%A1-%D8%A7%D9%84%D8%A7%D8%B5%D8%B7%D9%86%D8%A7%D8%B9%D9%8A-%D8%B9%D9%84%D9%85-%D8%A7%D9%84%D8%B1%D9%8A%D8%A7%D8%B6%D9%8A%D8%A7%D8%AA/a-80255253?maca=ara-rss-ar-all-1125-rdf"
-    },
-    {
-     "claim": "إعلان اعتبرت مجلة \"ساينس\" العلمية أن التحول الذي يشهده علم الرياضيات بفضل الذكاء الاصطناعي هو أهم إنجاز بحثي لهذا العام، وأوضحت المجلة أن كث",
-     "quote": "إعلان اعتبرت مجلة \"ساينس\" العلمية أن التحول الذي يشهده علم الرياضيات بفضل الذكاء الاصطناعي هو أهم إنجاز بحثي لهذا العام، وأوضحت المجلة أن كثرة البراهين الرياضية التي توصل إليها الذكاء الاصطناعي خلال العام كانت كافية لمنحه لقب \"إنجاز العام\".",
-     "source": "https://www.dw.com/ar/%D8%A3%D9%83%D8%AB%D8%B1-%D9%85%D9%86-700-%D8%A8%D8%AD%D8%AB-%D9%88%D8%A8%D8%B1%D9%87%D8%A7%D9%86-%D8%AC%D8%AF%D9%8A%D8%AF-%D9%83%D9%8A%D9%81-%D8%BA%D9%8A%D9%91%D8%B1-%D8%A7%D9%84%D8%B0%D9%83%D8%A7%D8%A1-%D8%A7%D9%84%D8%A7%D8%B5%D8%B7%D9%86%D8%A7%D8%B9%D9%8A-%D8%B9%D9%84%D9%85-%D8%A7%D9%84%D8%B1%D9%8A%D8%A7%D8%B6%D9%8A%D8%A7%D8%AA/a-80255253?maca=ara-rss-ar-all-1125-rdf"
-    },
-    {
-     "claim": "مسائل الألفية الصعبة ليس هذا فحسب، بل اعتبرت المجلة أن الأمر ازداد أهمية بعدما ساعد الذكاء الاصطناعي أيضا في حل فرضية ريمان، التي كانت تعد ع",
-     "quote": "مسائل الألفية الصعبة ليس هذا فحسب، بل اعتبرت المجلة أن الأمر ازداد أهمية بعدما ساعد الذكاء الاصطناعي أيضا في حل فرضية ريمان، التي كانت تعد على نطاق واسع أكبر لغز في علم الرياضيات.",
-     "source": "https://www.dw.com/ar/%D8%A3%D9%83%D8%AB%D8%B1-%D9%85%D9%86-700-%D8%A8%D8%AD%D8%AB-%D9%88%D8%A8%D8%B1%D9%87%D8%A7%D9%86-%D8%AC%D8%AF%D9%8A%D8%AF-%D9%83%D9%8A%D9%81-%D8%BA%D9%8A%D9%91%D8%B1-%D8%A7%D9%84%D8%B0%D9%83%D8%A7%D8%A1-%D8%A7%D9%84%D8%A7%D8%B5%D8%B7%D9%86%D8%A7%D8%B9%D9%8A-%D8%B9%D9%84%D9%85-%D8%A7%D9%84%D8%B1%D9%8A%D8%A7%D8%B6%D9%8A%D8%A7%D8%AA/a-80255253?maca=ara-rss-ar-all-1125-rdf"
-    },
-    {
-     "claim": "ومن بين أكثر من 700 بحث نُشرَ على الإنترنت حتى الآن، ظهرت مخطوطات تتناول حل فرضية ريمان ومسألة نافير-ستوكس؛ وهما اثنتان من المسائل السبع الم",
-     "quote": "ومن بين أكثر من 700 بحث نُشرَ على الإنترنت حتى الآن، ظهرت مخطوطات تتناول حل فرضية ريمان ومسألة نافير-ستوكس؛ وهما اثنتان من المسائل السبع المعروفة باسم \"مسائل الألفية\" في الرياضيات، وهي مسائل معقدة يصعب حلها.",
-     "source": "https://www.dw.com/ar/%D8%A3%D9%83%D8%AB%D8%B1-%D9%85%D9%86-700-%D8%A8%D8%AD%D8%AB-%D9%88%D8%A8%D8%B1%D9%87%D8%A7%D9%86-%D8%AC%D8%AF%D9%8A%D8%AF-%D9%83%D9%8A%D9%81-%D8%BA%D9%8A%D9%91%D8%B1-%D8%A7%D9%84%D8%B0%D9%83%D8%A7%D8%A1-%D8%A7%D9%84%D8%A7%D8%B5%D8%B7%D9%86%D8%A7%D8%B9%D9%8A-%D8%B9%D9%84%D9%85-%D8%A7%D9%84%D8%B1%D9%8A%D8%A7%D8%B6%D9%8A%D8%A7%D8%AA/a-80255253?maca=ara-rss-ar-all-1125-rdf"
-    },
-    {
-     "claim": "وكان معهد كلاي للرياضيات في الولايات المتحدة قد رصد عام 2000 جائزة مالية قدرها مليون دولار لكل مسألة مقابل حلها.",
-     "quote": "وكان معهد كلاي للرياضيات في الولايات المتحدة قد رصد عام 2000 جائزة مالية قدرها مليون دولار لكل مسألة مقابل حلها.",
-     "source": "https://www.dw.com/ar/%D8%A3%D9%83%D8%AB%D8%B1-%D9%85%D9%86-700-%D8%A8%D8%AD%D8%AB-%D9%88%D8%A8%D8%B1%D9%87%D8%A7%D9%86-%D8%AC%D8%AF%D9%8A%D8%AF-%D9%83%D9%8A%D9%81-%D8%BA%D9%8A%D9%91%D8%B1-%D8%A7%D9%84%D8%B0%D9%83%D8%A7%D8%A1-%D8%A7%D9%84%D8%A7%D8%B5%D8%B7%D9%86%D8%A7%D8%B9%D9%8A-%D8%B9%D9%84%D9%85-%D8%A7%D9%84%D8%B1%D9%8A%D8%A7%D8%B6%D9%8A%D8%A7%D8%AA/a-80255253?maca=ara-rss-ar-all-1125-rdf"
-    }
-   ],
-   "primary_source": "https://www.dw.com/ar/%D8%A3%D9%83%D8%AB%D8%B1-%D9%85%D9%86-700-%D8%A8%D8%AD%D8%AB-%D9%88%D8%A8%D8%B1%D9%87%D8%A7%D9%86-%D8%AC%D8%AF%D9%8A%D8%AF-%D9%83%D9%8A%D9%81-%D8%BA%D9%8A%D9%91%D8%B1-%D8%A7%D9%84%D8%B0%D9%83%D8%A7%D8%A1-%D8%A7%D9%84%D8%A7%D8%B5%D8%B7%D9%86%D8%A7%D8%B9%D9%8A-%D8%B9%D9%84%D9%85-%D8%A7%D9%84%D8%B1%D9%8A%D8%A7%D8%B6%D9%8A%D8%A7%D8%AA/a-80255253?maca=ara-rss-ar-all-1125-rdf"
   }
  ],
  "standing": [
   {
-   "title": "sri lanka vs india",
+   "title": "ماجدة خيرالله عن عنبر الموت:\"المحامي الأفاق حقق ثراء والممرضة قتلت 30 مريض\" - Masrawy",
    "signal": "cross_country",
-   "status": "new",
-   "spread": 7,
-   "geos": [
-    "AE",
-    "AU",
-    "IN",
-    "KW",
-    "PK",
-    "SA",
-    "ZA"
-   ],
-   "langs": [
-    "ar",
-    "en"
-   ],
-   "velocity": null,
-   "traffic": 200000,
-   "first_seen": "2026-12-19T08:26:11Z",
-   "age_minutes": 0.3,
-   "topic": null,
-   "topic_ar": null,
-   "topic_confidence": 0,
-   "priority": 0.34,
-   "priority_basis": 0.2,
-   "route": "unclassified",
-   "blocked_on": "تصنيف",
-   "direct": true,
-   "url": "https://www.cricbuzz.com/cricket-videos/225036/cricbuzz-live-india-opt-to-bowl-india-vs-sri-lanka-3rd-odi"
-  },
-  {
-   "title": "مسعد بولس ينشر صورة مع السيسي بعد لقاء ترامب بأمريكا ويعلق - CNN Arabic",
-   "signal": "two_countries",
    "status": "rising",
-   "spread": 2,
+   "spread": 3,
    "geos": [
     "EG",
-    "MA"
+    "MA",
+    "SA"
    ],
    "langs": [
     "ar"
    ],
-   "velocity": 1.0,
+   "velocity": 0.67,
    "traffic": 0,
-   "first_seen": "2026-12-18T01:05:43Z",
-   "age_minutes": 1880.7,
+   "first_seen": "2026-12-19T08:05:36Z",
+   "age_minutes": 60.4,
    "topic": null,
    "topic_ar": null,
    "topic_confidence": 0,
-   "priority": 0.288,
+   "priority": 0.312,
    "priority_basis": 0.2,
    "route": "unclassified",
    "blocked_on": "تصنيف",
    "direct": false,
-   "url": "https://news.google.com/rss/articles/CBMitAFBVV95cUxPeXdPT3BXNHFySTMzRHdQc0ZmX1NLc205RnJCcXhzdDlhYmFQdW1DVjJDdWZjdFFDeTlDMWQtMHRzbzZiS29JVF9XOW5BMFFpUHFQaEhTWW1Sb3BoQl8yT2xNMktSY3lNRkJFazd6RFRYLWY4TTJLd05HNkpFZTh2V3BSb0Y0SjBPMnZSNFR6alJQSllhLVZYaXZXSkEtZGtxTWI5UF9RbU4xYmJpN2VVTWI4NU4?oc=5"
+   "url": "https://news.google.com/rss/articles/CBMi2gRBVV95cUxPUE9pNEJBYzFiajFWYjI3NnNOZFgtV2xoNXdXYXBjZjhHMEFnVEVXZGk2YnBOeXMtT3VWRm1TclI4QV9NQi0zR2pKaHV1VWlaSTRLMTZvOE41eFhlR29LMTRaS085aG1Xa2RYLU9TWUZLZ3YweTFwWkVpaU9ISHN5Zm1OcktrdDR5cUR0TnVjMGd4RlE4WlRVeHozbE1WLXVwQ0VSbnBiQWc4ZjhhX3FlNzBxTXdKYzU2dDAtRlZLSEwxc0wtQ0poSmx2UDhjZDQ5aHRCV1kxa19rajZnOFdHNC1MNm5aZC14RFR6RlhHb01KSHFKRDJ0UFZfUnpOQnNJaGI5QkZoSG9fVHBaeFhqOUhmRmVjNDF4SzBzaWE1NGlxajlRdHV0bEZGZzYycVU4RmVxWjd2WXUxbGxPZXRWUUM4RUNpQ2JPczRKOUFmLTAyRThnMUZiU2tEV2pESG1fcWFzTVdnTWtkazhDYkhtekRIbEQ5Szh5c1dXX3p6OFM3M1lJUHlmYXA2YldaeWlXbDhvMmd3QkEzMVFWbnlGaHQtQkhtUHlGQ2dnM0FrSjdDbGNjRjhNWHF2Z0FYXzdkNUJJYUxINk9EY0YxRGVyaUpUMC1IRmZoMGY4MWpwVjFXUVprdTA3UUZqbkYtY1RjYVljTzVPeGZBcHhFSG5Ibi1SWVhrYUJHa3JoWVo2Ul8yNlBUSzZOcnBzUWVIQmt4VF81NTE4ejZrYS1qdFpmaHlpRVZEUTNMMlRWUTNPQkk4LXdFb0xpaXFBWWtnVmRRLW85cjBkckRTd9IB3wRBVV95cUxPOGRFOFZJLUdZV3Vndlk5RG1wazNNWnNpVlFKbUJCWFZyaU1ZbUVTVWhrem5VbTVYbDZodTRHX291ZXNLUWZ6OUNJTk9DSGxpSWdTMDFadnRlQzdZRUhNZVYtLVlIZzdBVFJkeEhrM3JNZnpVS2dmMHZGdnZlTlN5WDlEQklOaF95NGtJRkpQaGZBdzFhNUJNY2xTd1JOS3I0NFJjZFIxTEZCY041MEJwQWYxeDNwOTNwQ3A4UHB2TmNsZXYwSGRiZHVpdE1KcTRUUG5PV0NZVlMxM082OXUwQVJTcVJJR0VOeGc4bEtCc3Q3N0VNRnhJOE14MW00b1A2UFFScm9sMGhsYngzOTdpUFhiT3NJVzJQdU9VMVl5UHd6UHZFanUwVjBjSzBOdEJRbFI1TGYyS3k3Y2VSVzVUQ1RHdUZDX3Fwa21wOUxpbEl2amVQTXE5UkcxYVNPbzVERnNnRVlSampfS3JRTGdQYXdPNnVqUGpEa2pSNm5ac2pWQU5SZ3REZDJ2QW5pMVI0dzhSUU1YSVpkYkFXc0I5amd4UmhuZEZCWGlYLTVWZWJjQ24wY2NfYnlyY203aFk3UXVmWUZINU5lTHlnbTFBVDBfQy1fSGcwcFVmeHBaTGhHMFdRd1d1UjVXTVp5ZmNjZFYtOTRyMERCdmpmaTlSX3kxcWFPNGIzaGZCV3lBbHFUZlhxWlJ3d0o1TE1NZXhwY3ZIRUU0NFAwY3NuWnJUX2s4cnlHdEVHMDl2SUtnamNqelowNFNpeVVYWGVhTndfbFNzaTVPMTR5TDlGck1B?oc=5"
   },
   {
-   "title": "الشورت سيلينج يفضح فقاعة الأسهم.. سهم رأس ماله 20 مليون يباع بالمليارات - اليوم السابع",
-   "signal": "two_countries",
-   "status": "rising",
-   "spread": 2,
-   "geos": [
-    "EG",
-    "MA"
-   ],
-   "langs": [
-    "ar"
-   ],
-   "velocity": 1.0,
-   "traffic": 0,
-   "first_seen": "2026-12-19T06:05:38Z",
-   "age_minutes": 140.8,
-   "topic": "money",
-   "topic_ar": "المال والاقتصاد",
-   "topic_confidence": 1,
-   "priority": 0.288,
-   "priority_basis": 0.2,
-   "route": "needs_review",
-   "blocked_on": null,
-   "direct": false,
-   "url": "https://news.google.com/rss/articles/CBMiugNBVV95cUxQRHdRYUR6bEk2elE5bjRxdEV6UkpsQ0czUk01NlpfUUVGclUxb0V2eGdEM3RKc0t2Skx1RzR5OHJ6dnJROUJmRlNXZDRNWGViSlM1MzEtanJVNWd5MXN1UnppVTRPYmY3Q1d6c0M3cmJxcjhSd2gwTjJhVG5BYkpSb1NpajRiaUstQV9GVGNiV085U3NOekI4dmhHVWVJU3ZGcmVsNmZ0VGtoSnhYaXJoUGNEZjM5Z0R0aVRGX3dTRkh3bjdrMVM2Tm5qcjdHeXZHaGVEV2tMTmpCTHJtaFdub3RUdnR0cGNnaHFMV1J3cGEyNVAxSmc1amZKRWtYaEdUb3Z5WlYxbExCRmdseU9HWVNIRW0tbXVDLTFlR3pnYm0wOUhCbTZMT0hOZDdtc0xVb2tBY09ZbE0xV2tJUUlFMHdXNnQwQ1hKalBXb1E1b2lWLTZQTWprOUFuSGZtNWFkeG9kU0tmV0N2NjNiWkNsZTBaZU1DdzUxbXo2MFMyeUJvaDBNVkE3d1dRQ0h2dDJ3ZHlPM2s2eWlwX1MwS0tORERvT3A5bk5XbWQ4UHV2NEtZTlpaR1EzQ25R0gG0A0FVX3lxTE1lOXFjRGtHTnYzNDdMOTE4Y3hqaVc5NnZBa183dEJBQmNJS0NYU0RfdjhMdVVDcGZ4LW4zeWp4MVAtS1p3YUVJSjl5NFJpSWh1R0xwczhUTEZpb1ZoX1BRRmhoRHhtRmdZRk84WUdqTThGQ0pYcENLekM4eUxOaWwwYVpod3l0eERoN1FpV1c1TFo2NUVfaWtHcy1SYlFmTUlKSU5YdWJHcmtnT3dnak9TSDBhYUh3b3UwTzRLbmV2Wl9OWTFwMHg1UWU1VE5BbXYyaVc2Mks3ZFAtek1mNGZHd3Q5eUxENlgzOGwyNDR1SlY0TDV3Y3dQZHB4UVRMcEk3TlVSdTVmR3lSU3RwX0JCT1JTUUYyQURiYlR6N0pOWHBXUGRsM0x6clp6ZGxTOG4zc2lrMDhNZGViMTRxQzk0OEl1ZUZWTGZkMFlza1dXWTdPVk9hSmllY3FQNkRfZlVvei1GdzNLQ1dXU0Z0MUJaQlBhXzhYSWlHbFFvNFBBRE1TYU5OaGJSYzRSYjZvTEZyNXNjVVV2OFNleldvY0VFR1FjRWRqVWxXMy0tblBTdXE0eFA?oc=5"
-  },
-  {
-   "title": "قطارات الاتحاد تتحول إلى دودة رملية عملاقة في قلب صحراء ليوا بأبوظبي - CNN Arabic",
+   "title": "الطقس",
    "signal": "two_countries",
    "status": "rising",
    "spread": 2,
@@ -391,9 +335,35 @@
     "ar"
    ],
    "velocity": 2.0,
+   "traffic": 20000,
+   "first_seen": "2026-12-18T07:49:17Z",
+   "age_minutes": 1516.7,
+   "topic": null,
+   "topic_ar": null,
+   "topic_confidence": 0,
+   "priority": 0.288,
+   "priority_basis": 0.2,
+   "route": "unclassified",
+   "blocked_on": "تصنيف",
+   "direct": true,
+   "url": "https://www.almasryalyoum.com/news/details/4441831"
+  },
+  {
+   "title": "وفاة الفنانة أمل أبو رجيلة بعد صراع مع المرض.. عانت من أزمة صحية صعبة - صدى البلد",
+   "signal": "two_countries",
+   "status": "rising",
+   "spread": 2,
+   "geos": [
+    "EG",
+    "MA"
+   ],
+   "langs": [
+    "ar"
+   ],
+   "velocity": 1.0,
    "traffic": 0,
-   "first_seen": "2026-12-19T08:05:36Z",
-   "age_minutes": 20.8,
+   "first_seen": "2026-12-19T05:05:48Z",
+   "age_minutes": 240.2,
    "topic": null,
    "topic_ar": null,
    "topic_confidence": 0,
@@ -402,39 +372,60 @@
    "route": "unclassified",
    "blocked_on": "تصنيف",
    "direct": false,
-   "url": "https://news.google.com/rss/articles/CBMitAFBVV95cUxOMUFiX1dkZjV1Qzl5VzdNYWQzZUwyTFBEZm5lTXhCeV90MEV0QzJsTm92RWZKa0hBY29jdllzZVB5MkxucXdqR2FuUE1jZy0wQmFlOHE3dmFta0JKT1JscjRWOHRpWkkwMWFCZlUyRFE4VDJBM1o1SEZsamJoRC1ZTmktbkR3OFM5RGFSZXVUcktEa191cFhRcGFsc1gyOUY0cVFqdEtJX0RlZ2VMa0dmNkdRMFc?oc=5"
+   "url": "https://news.google.com/rss/articles/CBMiR0FVX3lxTE52Z01USGdzOHlKZHItUElDUnhIdDdDbUpSVUpOTWpqMEtXd2JFNklIcUNpbVI2RlhLdGRkNUlyZzNKUmdSd1RB?oc=5"
   },
   {
-   "title": "cricket",
-   "signal": "cross_country",
-   "status": "new",
-   "spread": 4,
+   "title": "florence pugh",
+   "signal": "press_only",
+   "status": "rising",
+   "spread": 1,
    "geos": [
-    "GB",
-    "KW",
-    "PK",
-    "SA"
+    "MX"
    ],
    "langs": [
-    "ar",
-    "en"
+    "es"
    ],
-   "velocity": null,
-   "traffic": 5000,
-   "first_seen": "2026-12-19T08:26:11Z",
-   "age_minutes": 0.3,
+   "velocity": 1.0,
+   "traffic": 200,
+   "first_seen": "2026-12-17T14:32:16Z",
+   "age_minutes": 2553.7,
    "topic": null,
    "topic_ar": null,
    "topic_confidence": 0,
-   "priority": 0.28,
+   "priority": 0.264,
    "priority_basis": 0.2,
    "route": "unclassified",
    "blocked_on": "تصنيف",
    "direct": true,
-   "url": "https://www.bbc.co.uk/sport/cricket/articles/c6r7g7nrxj5vo"
+   "url": "https://www.yahoo.com/entertainment/movies/articles/florence-pugh-fumbles-over-her-164252237.html"
   },
   {
-   "title": "House ethics panel refers Rep. Cory Mills for criminal investigation - NPR",
+   "title": "Bessent seethes and makes a Mar-a-Lago visit after Lutnick blames him in Nvidia scandal - CNN",
+   "signal": "press_only",
+   "status": "rising",
+   "spread": 1,
+   "geos": [
+    "US"
+   ],
+   "langs": [
+    "en"
+   ],
+   "velocity": 2.0,
+   "traffic": 0,
+   "first_seen": "2026-12-19T02:21:24Z",
+   "age_minutes": 404.6,
+   "topic": null,
+   "topic_ar": null,
+   "topic_confidence": 0,
+   "priority": 0.264,
+   "priority_basis": 0.2,
+   "route": "unclassified",
+   "blocked_on": "تصنيف",
+   "direct": false,
+   "url": "https://news.google.com/rss/articles/CBMif0FVX3lxTE1uUmd0VllNa0hxT014cDVhVFJ4SFdkQ3BLMzNtdEZFeHR3WVFCM2lWSDhFZkVRMkNwaGlUVXRmcGZFU2d0Ty00R01ZVVpTR3dQMHRlM1N2NkpJR3dTdkhIRU5MTWNVMEZFMC1vdjNST21wQ3pIMWNoZV9qeEFES3c?oc=5"
+  },
+  {
+   "title": "Chinese chef who was fatally beaten in NYC subway mourned as family man striving for American dream - AP News",
    "signal": "press_only",
    "status": "rising",
    "spread": 1,
@@ -446,8 +437,8 @@
    ],
    "velocity": 1.0,
    "traffic": 0,
-   "first_seen": "2026-12-19T04:00:40Z",
-   "age_minutes": 265.8,
+   "first_seen": "2026-12-19T08:26:11Z",
+   "age_minutes": 39.8,
    "topic": null,
    "topic_ar": null,
    "topic_confidence": 0,
@@ -456,98 +447,48 @@
    "route": "unclassified",
    "blocked_on": "تصنيف",
    "direct": false,
-   "url": "https://news.google.com/rss/articles/CBMijgFBVV95cUxNOW81YnE3cHQwbFoyMEtrUTdWSTlBT1pWRlk4REFRVFBEVjNocHUwN1BmVS1oclJDTTBhbmFkTE42Q1JrYmhkV01zQ0hKdXJUUUtPdDNEUFdIYkFXaFByUTRvdEdMbnBORW9NWkdaa0xfZFRFWHVsRnFUMGhJV1E5LW5xS2kycWZtWnpKRll3?oc=5"
+   "url": "https://news.google.com/rss/articles/CBMingFBVV95cUxOcXNYbFBwRVpmaUtlcVRoaWNwNzhnaFdTMzdBdFpWRkc5eFNjR25ZTXVMdjNVNE1HY2hKNFZZRWRKZTBtZWVZcVVIbEZTbU9FM0psUVNMNkxYbnNEb0dBNEJlbjBWOU1IX1BsUUFMR2RaTndXNFRHTVVETFJSVzFndmJmQk9jRkZNUnlHWjlwMDZINHpWSFptaE8yVkpNZw?oc=5"
   },
   {
-   "title": "UN to appoint caretaker leader after failing to pick new secretary-general - Al Jazeera",
+   "title": "Anthropic market cap tops $2 trillion as stock soars to record high - Yahoo Finance",
    "signal": "press_only",
    "status": "rising",
    "spread": 1,
    "geos": [
-    "IN"
+    "US"
    ],
    "langs": [
     "en"
    ],
-   "velocity": 1.0,
-   "traffic": 0,
-   "first_seen": "2026-12-19T07:05:41Z",
-   "age_minutes": 80.8,
-   "topic": null,
-   "topic_ar": null,
-   "topic_confidence": 0,
-   "priority": 0.264,
-   "priority_basis": 0.2,
-   "route": "unclassified",
-   "blocked_on": "تصنيف",
-   "direct": false,
-   "url": "https://news.google.com/rss/articles/CBMitwFBVV95cUxPN1RIV0ZuaUp2b3k1elVQOFVXWERUdm53blZhczRZazFMbW1FazNLcnppNnF4dC14SkZjVlo4cFNBZDBZSnlwSGZqZlZack96VldWSGZLWUtjSXZId205OFNUajh5b3dUM1ZYQWZ0bWV4dmF1VFlEYVZFTjVYSktERmY0elVVZXRiQndydk1CdncwR3BOX0s2V2pVTDVqaTEyUGJQZEIySlFHYV9INFlEemZ3RzRoaGvSAbwBQVVfeXFMTi1OY21wT0o1MjlsRTNWTmRnSTUzcVNNS19uWFlZYlV2LUd2SjZuZ1k1OFBRbUMyczRERXBrZjF0Z2JUQ1oxS3FYazExMnRvV0FzNlpqdDc2RGlsVWJWMVJwb05tbkU1U3paSXZLYzFaeEZCV2xiWWZMN25DNE5RR2dmRVVCWmhUb21NQnVLQUVqZktmSXNCeW1PT0dzOGM1V1pyNDVaY2tieWF1R2FMTklLNG12aFktVzdUeDY?oc=5"
-  },
-  {
-   "title": "Ondo Governor Aiyedatiwa heads to Supreme Court over eligibility to seek reelection in 2028 - Premium Times Nigeria",
-   "signal": "press_only",
-   "status": "rising",
-   "spread": 1,
-   "geos": [
-    "NG"
-   ],
-   "langs": [
-    "en"
-   ],
-   "velocity": 1.0,
+   "velocity": 2.0,
    "traffic": 0,
    "first_seen": "2026-12-19T01:05:32Z",
-   "age_minutes": 440.9,
-   "topic": "politics",
-   "topic_ar": "السياسة والأخبار",
+   "age_minutes": 480.4,
+   "topic": "ai",
+   "topic_ar": "الذكاء الاصطناعي",
    "topic_confidence": 1,
    "priority": 0.264,
    "priority_basis": 0.2,
    "route": "needs_review",
    "blocked_on": null,
    "direct": false,
-   "url": "https://news.google.com/rss/articles/CBMi4gFBVV95cUxQV0Q0d3duTnZiU0hTbXlOUlhXWmlEQU1sVWpVZUV1ZlUyT0NfVDZ2UDBRMDhNV2YweU9sS0tzdUM0S2VQOF9nbGZmQ2VsYmc0d3pyZnZ4T3paVF9OX2JGT24yN090Mm1ZLU9CXzViYU9jdGlrbUtTZ1MybE9YYmxuaU9hU3V4QnlKVVlwbUxhYXNHcmFKNzM3dlNrNEN4TnZrcmdSbVhncXpMbkhZVElTWnVFS3JWM3N2X1VXV0dKMzFGU2ZMX1JVRTdOcXBEeDZnYU5PUm05UHFfZ2t5MjYzTlZB?oc=5"
+   "url": "https://news.google.com/rss/articles/CBMiwAFBVV95cUxPNkM0M1ZsQUVVanRybHpXR2ZHckMyOEtRVDVfZFBxRGFQY0pMMnVjUUh0OVZMMldhQU95QU5fXzVNMUxzdTJRcEhpaVUtbElqUjdWLTRkS3ZqUHBIWkJIbEhTSjBrV09WZFozQkkxRUNXRm9oN0RwM2t0MVZ4YTRWSU1NdHdlcm1yb2trTU1iZkZxcld1alhBY2VqTERPUk9Qdmd6YS1MV0FPWHpFa05yY0E1bjNEVGRYcWM4UzQtTUE?oc=5"
   },
   {
-   "title": "Scientists: have the proposed UK immigration changes affected your career and life decisions? - The Guardian",
+   "title": "What to know about Elizabeth Holmes and her fight to get her fraud conviction thrown out - AP News",
    "signal": "press_only",
    "status": "rising",
    "spread": 1,
    "geos": [
-    "NG"
+    "US"
    ],
    "langs": [
     "en"
    ],
-   "velocity": 1.0,
+   "velocity": 2.0,
    "traffic": 0,
-   "first_seen": "2026-12-17T16:41:25Z",
-   "age_minutes": 2385.0,
-   "topic": "science",
-   "topic_ar": "العلم والاكتشافات",
-   "topic_confidence": 1,
-   "priority": 0.264,
-   "priority_basis": 0.2,
-   "route": "needs_review",
-   "blocked_on": null,
-   "direct": false,
-   "url": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxQN29Xa3pQU0x6SmE0akJxRWlPaURVYzB6Tlh5TWdJaGdDLUJQQzF1a1oxZ25UZDVJZzRwQUEwTTZadkt5VFRwS1pfR1E5RTlSSFVEQ21QZmNkQ3pRb3dYQjhac3NTMFFoNkVoUHUwSzRqZzA1ZUxtS0laY3RocDBuVDNZcGlvekNWNXM1OWdaODltbHd2Z1ZVR0d1eExHZTBaVWhtbFFPRThzQQ?oc=5"
-  },
-  {
-   "title": "Davido's fatherly side shines as he pauses hangout with Ne3on for Imade - Legit.ng",
-   "signal": "press_only",
-   "status": "rising",
-   "spread": 1,
-   "geos": [
-    "NG"
-   ],
-   "langs": [
-    "en"
-   ],
-   "velocity": 1.0,
-   "traffic": 0,
-   "first_seen": "2026-12-19T08:05:36Z",
-   "age_minutes": 20.8,
+   "first_seen": "2026-12-18T23:05:36Z",
+   "age_minutes": 600.4,
    "topic": null,
    "topic_ar": null,
    "topic_confidence": 0,
@@ -556,7 +497,57 @@
    "route": "unclassified",
    "blocked_on": "تصنيف",
    "direct": false,
-   "url": "https://news.google.com/rss/articles/CBMirgFBVV95cUxQNDdnOGhIYktCX0tWQXJHNTRQUTBEUzgxa1NPSjFxS21DUE5Kdk9jTFRhWlVZMDBXcVR6Umt4WmpzMS1fWjBGUHM1QXJhU1dnZkRfTWRXWWp4Yl9obVdJbXdSVWh0ZmZnbHZGeEN1aTdLLTBYS1c4NVlPNGlmZFlrQU5FaFZ0bThxa1VwRWhYMTZCT1Z3RkRIWGJvWkUyUWNqbW53X25CTjlZei1LOFE?oc=5"
+   "url": "https://news.google.com/rss/articles/CBMirAFBVV95cUxOM2hmT3dlNW5yUkhvd1dIY1NCUWh5S1d6dVJ3TlNDRVQwTGhTV1Qxdi1OYU5uQ1ZaOGI1WEJMOVh4V2FoSlN5ckFBeDJrQ1d3Wkkzc1plSlBCdk5LTkpjUWpBSjdoNzhuZTBwWlZ1SDRtMTdNUkdfOVVaa3dEc20tLVpxdGw3NjZkdy1FbGpzaWM3aHFtLWowZVk0ZHVOa1E1VWxTeUZqMkNUTW5i?oc=5"
+  },
+  {
+   "title": "Curt Cignetti rues goal-line disaster that sank Indiana's CFP hopes against BYU - ESPN",
+   "signal": "press_only",
+   "status": "rising",
+   "spread": 1,
+   "geos": [
+    "US"
+   ],
+   "langs": [
+    "en"
+   ],
+   "velocity": 1.0,
+   "traffic": 0,
+   "first_seen": "2026-12-19T08:26:11Z",
+   "age_minutes": 39.8,
+   "topic": null,
+   "topic_ar": null,
+   "topic_confidence": 0,
+   "priority": 0.264,
+   "priority_basis": 0.2,
+   "route": "unclassified",
+   "blocked_on": "تصنيف",
+   "direct": false,
+   "url": "https://news.google.com/rss/articles/CBMitwFBVV95cUxQVUo5S0RJUHNfdGo4eXBuc2stNzlzN3dob0M1SjVvNWJPMXE5UWhjRGRtR0x1d2VnLWZmWDhnMU5mcWd4MnV1RkxSTEt0X1lQWVhSMEJYaDd6Ml9RWXQ1dmdUX3NYWENXZHpnVllwM2tFVjg0MWhWMzR5dmhwWmJqek9UY0FXbU5ic21wenNRYmcyTm5rdmRUbEJfajlBMXBTWl9GRng0WUp1ZGt2aWZlMldpZ2k1WDA?oc=5"
+  },
+  {
+   "title": "\"Time capsule\" samples from 4.5-billion-year-old asteroid shed light on the early formation of the universe - CBS News",
+   "signal": "press_only",
+   "status": "rising",
+   "spread": 1,
+   "geos": [
+    "US"
+   ],
+   "langs": [
+    "en"
+   ],
+   "velocity": 1.0,
+   "traffic": 0,
+   "first_seen": "2026-12-19T00:05:35Z",
+   "age_minutes": 540.4,
+   "topic": "space",
+   "topic_ar": "الفضاء والفلك",
+   "topic_confidence": 1,
+   "priority": 0.264,
+   "priority_basis": 0.2,
+   "route": "needs_review",
+   "blocked_on": null,
+   "direct": false,
+   "url": "https://news.google.com/rss/articles/CBMijAFBVV95cUxNbExuNzEtU2ZTd1k1dlZzV042YjlxRU4xbnF6UERFd2dLRnZZWi1KdnNtSUR3MGl2emt6cXVnSkxyX2VuRXRjQkowTGNGdER4eW9oOTdXNm40YUg3Tl9BSVNMTzk5ODdSUVZfUmp1UXl4S3dXdEduQU1vSVZ6ckg0dDZld2xVbHE3M0d2RA?oc=5"
   }
  ],
  "rejected": [
@@ -571,6 +562,12 @@
    "reason": "aggregator_only",
    "note": "the link is a Google News redirect, which does not resolve to a publisher without JS, so the brief names no primary source. Discovery only.",
    "url": "https://news.google.com/rss/articles/CBMib0FVX3lxTFBxdHdqNTk5OG5Ja3hHTUZLd2NraU5jcFhzTW15U0ZxVVhuOHhwaTM3UVdhM0NyNnRUNElJcGFCYWJucWpKRlBmNUxadXk3S2padHFMQ3N0SlhfVjBqYmhXSUpYTjZyWmF4Q0ZhdWxnVQ?oc=5"
+  },
+  {
+   "topic": "Cambridge chancellor denies misconduct towards students after university investigation - BBC",
+   "reason": "aggregator_only",
+   "note": "the link is a Google News redirect, which does not resolve to a publisher without JS, so the brief names no primary source. Discovery only.",
+   "url": "https://news.google.com/rss/articles/CBMiXkFVX3lxTFBGM09EVTR5el8zWE9KX2pkTzFJaUJSal9lVUl3cmxoZ2ZSYWY1MS15MlRfRjdrYWREa2hPMkJnWjZDZHhWQnpZYlpsTFJKU2tfQVZHZjAxMENZU0dBTGc?oc=5"
   }
  ],
  "no_routable_row": false
