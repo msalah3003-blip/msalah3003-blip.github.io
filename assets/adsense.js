@@ -41,13 +41,44 @@
     return true;
   }
 
+
+  // Collapse an unfilled unit's host so it leaves no blank gap, and restore it
+  // if the unit fills later (AdSense can fill asynchronously).
+  function watch(host, ins) {
+    if (!host || host.getAttribute('data-ow-watch') === '1') return;
+    host.setAttribute('data-ow-watch', '1');
+    if (!host.getAttribute('data-ow-display')) host.setAttribute('data-ow-display', host.style.display || '');
+    var checks = 0;
+    var timer = setInterval(function () {
+      checks += 1;
+      var st = ins.getAttribute('data-ad-status') || '';
+      var h = ins.getBoundingClientRect().height;
+      var filled = (st === 'filled') || h > 40;
+      if (filled) {
+        host.style.display = host.getAttribute('data-ow-display') || '';
+        host.removeAttribute('data-ow-collapsed');
+        clearInterval(timer);
+        return;
+      }
+      if ((st === 'unfilled' || checks >= 6) && h <= 10) {
+        host.style.display = 'none';
+        host.style.margin = '0';
+        host.style.padding = '0';
+        host.style.border = '0';
+        host.style.minHeight = '0';
+        host.setAttribute('data-ow-collapsed', '1');
+      }
+      if (checks > 20) clearInterval(timer);
+    }, 1200);
+  }
+
   loadClient();
 
   var slots = [].slice.call(document.querySelectorAll('.ad-slot'));
   var count = 0;
   slots.forEach(function (slot) {
     if (slot.querySelector('ins.adsbygoogle') || count >= MAX_UNITS) return;
-    makeUnit(slot);
+    watch(slot, makeUnit(slot));
     count += 1;
   });
 
@@ -96,7 +127,7 @@
     host.style.margin = '22px auto';
     host.style.maxWidth = '970px';
     p.parentNode.insertBefore(host, p.nextSibling);
-    makeUnit(host);
+    watch(host, makeUnit(host));
     count += 1;
   });
 
