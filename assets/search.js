@@ -22,17 +22,23 @@
       .replace(/[^\w\u0600-\u06FF\s]/g, " ")
       .replace(/\s+/g, " ").trim();
   }
+  var waiters = [];
+  function flush() {
+    var w = waiters; waiters = [];
+    for (var i = 0; i < w.length; i++) { try { w[i](); } catch (e) {} }
+  }
   function load(cb) {
     if (idx) return cb();
+    waiters.push(cb);
     if (loading) return;
     loading = true;
     fetch("/search-index.json", { credentials: "same-origin" })
       .then(function (r) { return r.json(); })
       .then(function (list) {
         idx = list.map(function (e) { return { u: e.u, t: e.t, d: e.d, n: norm(e.t + " " + e.d + " " + e.u) }; });
-        loading = false; cb();
+        loading = false; flush();
       })
-      .catch(function () { loading = false; });
+      .catch(function () { loading = false; waiters = []; });
   }
   function esc(s) {
     return (s || "").replace(/[&<>"]/g, function (c) {
@@ -68,7 +74,11 @@
   function run() {
     var q = input.value.trim();
     if (!q) { panel.hidden = true; return; }
-    load(function () { render(search(q), q); });
+    load(function () {
+      var now = input.value.trim();
+      if (!now) { panel.hidden = true; return; }
+      render(search(now), now);
+    });
   }
   function build() {
     var host = document.querySelector("header.top .wrap") || document.querySelector("header .wrap") || document.querySelector("header");
