@@ -52,15 +52,15 @@
     var timer = setInterval(function () {
       checks += 1;
       var st = ins.getAttribute('data-ad-status') || '';
-      var h = ins.getBoundingClientRect().height;
-      var filled = (st === 'filled') || h > 40;
-      if (filled) {
+      if (st === 'filled') {
         host.style.display = host.getAttribute('data-ow-display') || '';
+        host.style.margin = '';
+        host.style.minHeight = '';
         host.removeAttribute('data-ow-collapsed');
         clearInterval(timer);
         return;
       }
-      if ((st === 'unfilled' || checks >= 6) && h <= 10) {
+      if (st === 'unfilled' || checks >= 7) {
         host.style.display = 'none';
         host.style.margin = '0';
         host.style.padding = '0';
@@ -68,10 +68,9 @@
         host.style.minHeight = '0';
         host.setAttribute('data-ow-collapsed', '1');
       }
-      if (checks > 20) clearInterval(timer);
+      if (checks > 50) clearInterval(timer);
     }, 1200);
   }
-
   loadClient();
 
   var slots = [].slice.call(document.querySelectorAll('.ad-slot'));
