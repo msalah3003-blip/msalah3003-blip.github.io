@@ -210,9 +210,8 @@
 
 })();
 
-/* Extra ad networks: Adcash autotag + HilltopAds popunder in the head, and the
- * HilltopAds banner 300x250 / in-page push inside the ad-slot positions.
- * Additions only: nothing above changes. */
+/* Extra ad networks: Adcash (pop / banner / in-page push, three separate zones)
+ * and the HilltopAds popunder. Additions only: nothing above changes. */
 (function () {
   try {
     if (window.__owAdExtra) return;
@@ -220,17 +219,46 @@
     var h = document.head || document.getElementsByTagName('head')[0];
     if (!h) return;
 
-    /* 1. Adcash library, then its autotag call. */
+    var POP = '12579022';      /* one impression per visitor per day, 15s delay */
+    var BANNER = '12579038';
+    var PUSH = '12579030';
+    var placed = false;
+
+    function call(fn, opts) {
+      try {
+        if (window.aclib && typeof window.aclib[fn] === 'function') {
+          window.aclib[fn](opts);
+          return true;
+        }
+      } catch (e) {}
+      return false;
+    }
+
+    /* Banner and in-page push go in the ad-slot positions, called from a script
+     * element inside each slot so the network renders where the slot is. */
+    function placeSlots() {
+      if (placed) return;
+      var slots = [].slice.call(document.querySelectorAll('.ad-slot'));
+      if (!slots.length) return;
+      placed = true;
+      function inline(host, code) {
+        var s = document.createElement('script');
+        s.type = 'text/javascript';
+        s.text = code;
+        host.appendChild(s);
+      }
+      inline(slots[0], "try{aclib.runBanner({zoneId:'" + BANNER + "'})}catch(e){}");
+      inline(slots[1] || slots[0], "try{aclib.runInPagePush({zoneId:'" + PUSH + "',maxAds:1})}catch(e){}");
+    }
+
+    /* 1. Adcash library, once, in the head. */
     var ac = document.createElement('script');
     ac.id = 'aclib';
     ac.type = 'text/javascript';
     ac.src = '//acscdn.com/script/aclib.js';
     ac.onload = function () {
-      try {
-        if (window.aclib && window.aclib.runAutoTag) {
-          window.aclib.runAutoTag({ zoneId: 'fxzawm6rqw' });
-        }
-      } catch (e) {}
+      call('runPop', { zoneId: POP });
+      placeSlots();
     };
     h.appendChild(ac);
 
@@ -250,27 +278,11 @@
       h.appendChild(m);
     }
 
-    /* 4. Banner + in-page push, inside the ad-slot positions (not the head). */
-    function slotScript(src) {
-      var s = document.createElement('script');
-      s.settings = {};
-      s.src = src;
-      s.async = true;
-      s.referrerPolicy = 'no-referrer-when-downgrade';
-      return s;
-    }
-    var BANNER = '//unfoldedtrade.com/bUXRV.shdyGOlM0pY/WWcA/veim/9XulZOUSlkk/PdTLcZ3BNQTfUn5JO-D/kntnNzzAcD1/NBTNk/5tMhwA';
-    var PUSH = '//unfoldedtrade.com/bCXEV.sOdjGslS0/Y/W/cl/_eRmO9Yu-Z/UslbkJPtTdc/3sNTT/YCwQMvDeUXtDN/zNc/1aNEjuAEwFOrQo';
-    function place() {
-      var slots = [].slice.call(document.querySelectorAll('.ad-slot'));
-      if (!slots.length) return;
-      slots[0].appendChild(slotScript(BANNER));
-      (slots[1] || slots[0]).appendChild(slotScript(PUSH));
-    }
+    /* 4. If the page was already parsed when this runs, place the slots now. */
     if (document.readyState === 'loading') {
-      document.addEventListener('DOMContentLoaded', place);
+      document.addEventListener('DOMContentLoaded', placeSlots);
     } else {
-      place();
+      placeSlots();
     }
   } catch (e) {}
 })();
