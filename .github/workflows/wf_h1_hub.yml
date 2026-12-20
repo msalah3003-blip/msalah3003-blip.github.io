@@ -1,0 +1,82 @@
+name: "headings: hub pages"
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  fix:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - name: Apply heading fixes
+        run: |
+          python3 - <<'PYEOF'
+          import re
+
+          def read(p):
+              return open(p, encoding='utf-8').read()
+
+          def write(p, s):
+              open(p, 'w', encoding='utf-8').write(s)
+
+          changed = []
+
+          # 1) IFC viewer: give the page its own label as the heading
+          p = 'empire-app/construction/artefacts/ifc-view.html'
+          s = read(p)
+          if '<h1' not in s.lower():
+              m = re.search(r'<body[^>]*>', s, re.I)
+              if m:
+                  ins = '\n<h1 dir="rtl" style="font-size:1.6rem;line-height:1.5;margin:0 0 12px;font-weight:800">\u0639\u0627\u0631\u0636 IFC</h1>'
+                  s = s[:m.end()] + ins + s[m.end():]
+                  write(p, s)
+                  changed.append(p)
+
+          # 2) canvas: the brand block already names the page; make it the heading
+          p = 'empire-app/construction/canvas/index.html'
+          s = read(p)
+          if '<h1' not in s.lower():
+              new = re.sub(r'<div id="brand">\s*<b>\u0645\u062f\u062e\u0644\u0627\u062a \u0627\u0644\u0645\u0634\u0631\u0648\u0639</b>\s*<span>\u0644\u0648\u062d\u0629 \u0627\u0644\u0631\u0633\u0645</span>\s*</div>',
+                  '<div id="brand"><h1 style="margin:0;font:inherit;font-size:inherit;display:inline"> <b>\u0645\u062f\u062e\u0644\u0627\u062a \u0627\u0644\u0645\u0634\u0631\u0648\u0639</b> <span>\u0644\u0648\u062d\u0629 \u0627\u0644\u0631\u0633\u0645</span></h1></div>', s, count=1)
+              if new != s:
+                  write(p, new)
+                  changed.append(p)
+
+          # 3) properties index
+          p = 'properties/index.html'
+          s = read(p)
+          if '<h1' not in s.lower():
+              new = s.replace('<main>', '<main>\n<h1 style="font-size:1.7rem;margin:0 0 10px">\u0641\u0647\u0631\u0633 \u0627\u0644\u0645\u0648\u0627\u0642\u0639</h1>', 1)
+              if new != s:
+                  write(p, new)
+                  changed.append(p)
+
+          # 4) sitemap: drop the empty preview page, keep the page itself
+          p = 'sitemap.xml'
+          s = read(p)
+          blocks = re.findall(r'\s*<url>.*?</url>', s, re.S)
+          keep = [b for b in blocks if 'affiliate-offers-preview' not in b]
+          if len(keep) != len(blocks):
+              head_s = s[:s.find(blocks[0])]
+              tail_s = s[s.rfind(blocks[-1]) + len(blocks[-1]):]
+              write(p, head_s + ''.join(keep) + tail_s)
+              changed.append(p + ' removed %d' % (len(blocks) - len(keep)))
+
+          print('changed:', changed)
+
+          PYEOF
+      - name: Commit and push
+        run: |
+          git config user.name "estate-audit"
+          git config user.email "estate-audit@users.noreply.github.com"
+          git add -A
+          if git diff --cached --quiet; then
+            echo "no changes"
+          else
+            git commit -m "pages: give each page one h1 from its own words"
+            git push
+          fi
