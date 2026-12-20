@@ -83,30 +83,92 @@
     count += 1;
   });
 
-  // Move Monetag's in-page cards from the top-right corner to bottom-centre.
-  // Their own tag sets position/top inline with !important, so we rewrite the
-  // same inline properties with the same priority; the tag keeps its own size.
-  function moveMonetag() {
+  // Move Monetag's in-page cards to bottom-centre and shrink them to half size,
+  // so they cover far less of the page. Their own tag sets position/top inline
+  // with !important, so we rewrite the same inline properties with equal
+  // priority. Each card also gets our own close button: one tap hides every
+  // card for the rest of the session, so it does not return on the next page.
+  var CLOSE_KEY = 'ow_card_closed';
+
+  function closedAlready() {
+    try { return sessionStorage.getItem(CLOSE_KEY) === '1'; } catch (e) { return false; }
+  }
+
+  function hideCard(f) {
+    f.style.setProperty('display', 'none', 'important');
+    if (f.__owBtn && f.__owBtn.parentNode) f.__owBtn.parentNode.removeChild(f.__owBtn);
+    f.__owBtn = null;
+  }
+
+  function makeClose(f) {
+    var b = document.createElement('button');
+    b.type = 'button';
+    b.setAttribute('aria-label', 'Close ad');
+    b.setAttribute('data-ow-close', '1');
+    b.textContent = '\u00d7';
+    var s = b.style;
+    s.position = 'fixed';
+    s.zIndex = '2147483647';
+    s.width = '34px';
+    s.height = '34px';
+    s.borderRadius = '50%';
+    s.border = '1px solid rgba(0,0,0,.3)';
+    s.background = '#ffffff';
+    s.color = '#111111';
+    s.fontSize = '22px';
+    s.lineHeight = '30px';
+    s.fontFamily = 'system-ui, -apple-system, sans-serif';
+    s.cursor = 'pointer';
+    s.boxShadow = '0 1px 4px rgba(0,0,0,.4)';
+    s.padding = '0';
+    s.margin = '0';
+    b.addEventListener('click', function (ev) {
+      ev.preventDefault();
+      ev.stopPropagation();
+      try { sessionStorage.setItem(CLOSE_KEY, '1'); } catch (e) {}
+      var all = document.querySelectorAll('iframe[data-ow-moved="1"]');
+      for (var i = 0; i < all.length; i++) hideCard(all[i]);
+    });
+    document.body.appendChild(b);
+    return b;
+  }
+
+  function placeButton(f, b) {
+    var r = f.getBoundingClientRect();
+    if (!r.width || !r.height) { b.style.display = 'none'; return; }
+    b.style.display = 'block';
+    b.style.left = Math.round(r.right - 17) + 'px';
+    b.style.top = Math.round(r.top - 17) + 'px';
+  }
+
+  function handleCards() {
     var frames = document.querySelectorAll('iframe');
     for (var i = 0; i < frames.length; i++) {
       var f = frames[i];
       var st = f.getAttribute('style') || '';
       if (st.indexOf('position: fixed') === -1) continue;
       if (st.indexOf('2147483647') === -1) continue;
-      if (f.getAttribute('data-ow-moved') === '1') continue;
-      f.style.setProperty('inset', 'auto auto 12px auto', 'important');
-      f.style.setProperty('top', 'auto', 'important');
-      f.style.setProperty('right', 'auto', 'important');
-      f.style.setProperty('left', '50%', 'important');
-      f.style.setProperty('bottom', '12px', 'important');
-      f.style.setProperty('transform', 'translateX(-50%)', 'important');
-      f.setAttribute('data-ow-moved', '1');
+      if (closedAlready()) { hideCard(f); continue; }
+      if (f.getAttribute('data-ow-moved') !== '1') {
+        f.style.setProperty('inset', 'auto auto 12px auto', 'important');
+        f.style.setProperty('top', 'auto', 'important');
+        f.style.setProperty('right', 'auto', 'important');
+        f.style.setProperty('left', '50%', 'important');
+        f.style.setProperty('bottom', '12px', 'important');
+        f.style.setProperty('transform', 'translateX(-50%) scale(0.5)', 'important');
+        f.style.setProperty('transform-origin', 'bottom center', 'important');
+        f.setAttribute('data-ow-moved', '1');
+      }
+      if (!f.__owBtn || !f.__owBtn.parentNode) f.__owBtn = makeClose(f);
+      placeButton(f, f.__owBtn);
     }
   }
-  moveMonetag();
+  handleCards();
   var ticks = 0;
-  var timer = setInterval(function () { moveMonetag(); if (++ticks > 40) clearInterval(timer); }, 1500);
-  document.addEventListener('DOMContentLoaded', moveMonetag);
+  var timer = setInterval(function () { handleCards(); if (++ticks > 40) clearInterval(timer); }, 1500);
+  document.addEventListener('DOMContentLoaded', handleCards);
+  window.addEventListener('resize', handleCards);
+  window.addEventListener('scroll', handleCards, { passive: true });
 
   // In-content units on long articles: after the 4th and 8th paragraph,
   // only when the content is tall enough and nothing else is close by.
