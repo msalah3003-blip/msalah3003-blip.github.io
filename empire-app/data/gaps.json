@@ -1,6 +1,6 @@
 {
  "schema": "empire.gaps/1",
- "generated_at": "2026-12-20T06:00:48+02:00",
+ "generated_at": "2026-12-20T07:26:41+02:00",
  "headline": {
   "counter_wired": 711,
   "counter_checked": 1313,
@@ -2423,15 +2423,15 @@
   "articles_published_today": null
  },
  "schedule": {
-  "evaluated_at": "2026-12-20T04:00:53Z",
+  "evaluated_at": "2026-12-20T05:26:45Z",
   "cadence_minutes": 180,
   "grace_minutes": 45,
-  "last_success_at": "2026-12-20T01:56:27Z",
-  "covered_through": "2026-12-20T03:07:00Z",
-  "expected_next_at": "2026-12-20T03:07:00Z",
-  "minutes_late_at_write": 53,
-  "missed_slots_at_write": 1,
-  "status_at_write": "late",
+  "last_success_at": "2026-12-20T04:00:48Z",
+  "covered_through": "2026-12-20T06:07:00Z",
+  "expected_next_at": "2026-12-20T06:07:00Z",
+  "minutes_late_at_write": 0,
+  "missed_slots_at_write": 0,
+  "status_at_write": "ok",
   "cron": {
    "runs_seen": 6,
    "last_cron_run_at": "2026-12-19T23:50:32Z",
@@ -2440,29 +2440,29 @@
   "reader_rule_ar": "الملف ده صورة وقت الكتابة. القارئ يقارن الوقت الحالي بـexpected_next_at + grace_minutes. لو عدّى، التشغيل متأخر دلوقتي حتى لو status_at_write مكتوب ok.",
   "last_trigger": "push",
   "read_now": {
-   "read_at": "2026-12-20T04:00:53Z",
-   "deadline": "2026-12-20T03:52:00Z",
-   "minutes_late": 53,
-   "missed_slots": 1,
-   "status": "late"
+   "read_at": "2026-12-20T05:26:45Z",
+   "deadline": "2026-12-20T06:52:00Z",
+   "minutes_late": 0,
+   "missed_slots": 0,
+   "status": "ok"
   }
  },
  "main": {
-  "last_commit_at": "2026-12-20T04:00:18Z",
+  "last_commit_at": "2026-12-20T05:26:23Z",
   "age_minutes": 0,
   "stale": false,
   "threshold_minutes": 90,
   "how_ar": "وقت آخر كوميت على main. لو عدّى 90 دقيقة، كل حاجة ساعية في المشروع واقفة لنفس السبب — مش عشرين سبب."
  },
  "production": {
-  "measured_at": "2026-12-20T04:00:53Z",
+  "measured_at": "2026-12-20T05:26:45Z",
   "articles_24h": 4,
   "articles_7d": 122,
-  "videos_24h": 46,
-  "videos_7d": 106,
+  "videos_24h": 28,
+  "videos_7d": 65,
   "blogs_read": 21,
   "blogs_total": 21,
-  "channels_read": 21,
+  "channels_read": 10,
   "blogs_quiet_24h": [
    "little-hearts-world-tv",
    "mostaqbal-alalam",
@@ -2486,13 +2486,8 @@
   ],
   "channels_quiet_24h": [
    "علوم بسيطة",
-   "قصص الحيوان في القرآن",
-   "تاريخ وحضارات",
    "Load Logic",
-   "لماذا خُلقنا",
-   "الرياض تمشي",
-   "Le Monde du Futur",
-   "El Mundo del Futuro"
+   "لماذا خُلقنا"
   ],
   "by_blog": [
    {
@@ -2699,7 +2694,7 @@
    {
     "blog": "little-hearts-world-tv",
     "last_post": "2026-12-17T19:58:48Z",
-    "quiet_hours": 56.0,
+    "quiet_hours": 57.5,
     "feed_updated": "2026-12-18T10:17:24Z",
     "stamp_ahead_hours": 14.3,
     "stamp_usable": true,
@@ -2709,7 +2704,7 @@
    {
     "blog": "mostaqbal-alalam",
     "last_post": "2026-12-18T08:24:45Z",
-    "quiet_hours": 43.6,
+    "quiet_hours": 45.0,
     "feed_updated": "2026-12-20T02:28:04Z",
     "stamp_ahead_hours": 42.1,
     "stamp_usable": true,
@@ -2719,7 +2714,7 @@
    {
     "blog": "ghumood-wa-alghaz",
     "last_post": "2026-12-10T15:51:07Z",
-    "quiet_hours": 228.2,
+    "quiet_hours": 229.6,
     "feed_updated": "2026-12-19T11:50:38Z",
     "stamp_ahead_hours": 212.0,
     "stamp_usable": true,
@@ -2729,7 +2724,7 @@
    {
     "blog": "english-bel-arabiyy",
     "last_post": "2026-12-13T15:01:50Z",
-    "quiet_hours": 157.0,
+    "quiet_hours": 158.4,
     "feed_updated": "2026-12-19T11:52:55Z",
     "stamp_ahead_hours": 140.9,
     "stamp_usable": true,
@@ -2739,7 +2734,7 @@
    {
     "blog": "tarikh-hadarat",
     "last_post": "2026-12-18T06:24:51Z",
-    "quiet_hours": 45.6,
+    "quiet_hours": 47.0,
     "feed_updated": "2026-12-19T21:44:19Z",
     "stamp_ahead_hours": 39.3,
     "stamp_usable": true,
@@ -2749,7 +2744,7 @@
    {
     "blog": "architecture-engineer",
     "last_post": "2026-12-16T02:47:51Z",
-    "quiet_hours": 97.2,
+    "quiet_hours": 98.6,
     "feed_updated": "2026-12-19T11:51:24Z",
     "stamp_ahead_hours": 81.1,
     "stamp_usable": true,
@@ -2759,7 +2754,7 @@
    {
     "blog": "arabic-animal-world-ar",
     "last_post": "2026-12-17T19:58:45Z",
-    "quiet_hours": 56.0,
+    "quiet_hours": 57.5,
     "feed_updated": "2026-12-19T11:52:17Z",
     "stamp_ahead_hours": 39.9,
     "stamp_usable": true,
@@ -2769,7 +2764,7 @@
    {
     "blog": "simple-science-explained",
     "last_post": "2026-12-18T09:45:28Z",
-    "quiet_hours": 42.3,
+    "quiet_hours": 43.7,
     "feed_updated": "2026-12-19T11:50:30Z",
     "stamp_ahead_hours": 26.1,
     "stamp_usable": true,
@@ -2779,7 +2774,7 @@
    {
     "blog": "cairoontheline",
     "last_post": "2026-12-18T08:55:41Z",
-    "quiet_hours": 43.1,
+    "quiet_hours": 44.5,
     "feed_updated": "2026-12-20T00:59:04Z",
     "stamp_ahead_hours": 40.1,
     "stamp_usable": true,
@@ -2789,7 +2784,7 @@
    {
     "blog": "9amazon",
     "last_post": "2026-12-12T13:18:22Z",
-    "quiet_hours": 182.7,
+    "quiet_hours": 184.1,
     "feed_updated": "2026-12-19T11:49:25Z",
     "stamp_ahead_hours": 166.5,
     "stamp_usable": true,
@@ -2799,7 +2794,7 @@
    {
     "blog": "sharh-bebasata",
     "last_post": "2026-12-16T00:00:26Z",
-    "quiet_hours": 100.0,
+    "quiet_hours": 101.4,
     "feed_updated": "2026-12-19T11:51:39Z",
     "stamp_ahead_hours": 83.9,
     "stamp_usable": true,
@@ -2809,7 +2804,7 @@
    {
     "blog": "hekayat-alnojoom",
     "last_post": "2026-12-18T10:06:35Z",
-    "quiet_hours": 41.9,
+    "quiet_hours": 43.3,
     "feed_updated": "2026-12-18T16:02:01Z",
     "stamp_ahead_hours": 5.9,
     "stamp_usable": true,
@@ -2819,7 +2814,7 @@
    {
     "blog": "ummundoexplicado",
     "last_post": "2026-12-12T00:26:04Z",
-    "quiet_hours": 195.6,
+    "quiet_hours": 197.0,
     "feed_updated": "2026-12-20T01:22:10Z",
     "stamp_ahead_hours": 192.9,
     "stamp_usable": true,
@@ -2829,7 +2824,7 @@
    {
     "blog": "unmundoexplicado",
     "last_post": "2026-12-18T11:07:27Z",
-    "quiet_hours": 40.9,
+    "quiet_hours": 42.3,
     "feed_updated": "2026-12-20T03:13:29Z",
     "stamp_ahead_hours": 40.1,
     "stamp_usable": true,
@@ -2839,7 +2834,7 @@
    {
     "blog": "lemondeexplique",
     "last_post": "2026-12-18T10:30:23Z",
-    "quiet_hours": 41.5,
+    "quiet_hours": 42.9,
     "feed_updated": "2026-12-19T12:31:12Z",
     "stamp_ahead_hours": 26.0,
     "stamp_usable": true,
@@ -2849,7 +2844,7 @@
    {
     "blog": "dunyaaciklandi",
     "last_post": "2026-12-11T10:16:45Z",
-    "quiet_hours": 209.7,
+    "quiet_hours": 211.2,
     "feed_updated": "2026-12-19T12:30:55Z",
     "stamp_ahead_hours": 194.2,
     "stamp_usable": true,
@@ -2859,7 +2854,7 @@
    {
     "blog": "diewelterklaert",
     "last_post": "2026-12-11T10:15:11Z",
-    "quiet_hours": 209.8,
+    "quiet_hours": 211.2,
     "feed_updated": "2026-12-19T12:31:04Z",
     "stamp_ahead_hours": 194.3,
     "stamp_usable": true,
@@ -2869,7 +2864,7 @@
    {
     "blog": "ilmondospiegato",
     "last_post": "2026-12-11T11:43:45Z",
-    "quiet_hours": 208.3,
+    "quiet_hours": 209.7,
     "feed_updated": "2026-12-19T12:32:53Z",
     "stamp_ahead_hours": 192.8,
     "stamp_usable": true,
@@ -2879,7 +2874,7 @@
    {
     "blog": "alamaq-albihar",
     "last_post": "2026-12-18T05:16:25Z",
-    "quiet_hours": 46.7,
+    "quiet_hours": 48.2,
     "feed_updated": "2026-12-19T15:42:23Z",
     "stamp_ahead_hours": 34.4,
     "stamp_usable": true,
@@ -2894,11 +2889,6 @@
     "d7": 15
    },
    {
-    "name": "هندسة وعمارة",
-    "d24": 9,
-    "d7": 12
-   },
-   {
     "name": "غموض وألغاز",
     "d24": 6,
     "d7": 7
@@ -2907,11 +2897,6 @@
     "name": "حكايات النجوم",
     "d24": 4,
     "d7": 7
-   },
-   {
-    "name": "شروحات ببساطة",
-    "d24": 3,
-    "d7": 3
    },
    {
     "name": "عجائب البحر في القرآن",
@@ -2924,29 +2909,9 @@
     "d7": 15
    },
    {
-    "name": "القاهرة على الخط",
-    "d24": 2,
-    "d7": 10
-   },
-   {
     "name": "إنجليزي بالعربي",
     "d24": 2,
     "d7": 4
-   },
-   {
-    "name": "İslam'ı Anlamak",
-    "d24": 2,
-    "d7": 5
-   },
-   {
-    "name": "الماء في القرآن",
-    "d24": 1,
-    "d7": 1
-   },
-   {
-    "name": "Der Islam erklärt",
-    "d24": 1,
-    "d7": 3
    },
    {
     "name": "خرائط إسلامية",
@@ -2956,17 +2921,7 @@
    {
     "name": "علوم بسيطة",
     "d24": 0,
-    "d7": 7
-   },
-   {
-    "name": "قصص الحيوان في القرآن",
-    "d24": 0,
-    "d7": 1
-   },
-   {
-    "name": "تاريخ وحضارات",
-    "d24": 0,
-    "d7": 5
+    "d7": 6
    },
    {
     "name": "Load Logic",
@@ -2977,27 +2932,12 @@
     "name": "لماذا خُلقنا",
     "d24": 0,
     "d7": 0
-   },
-   {
-    "name": "الرياض تمشي",
-    "d24": 0,
-    "d7": 0
-   },
-   {
-    "name": "Le Monde du Futur",
-    "d24": 0,
-    "d7": 0
-   },
-   {
-    "name": "El Mundo del Futuro",
-    "d24": 0,
-    "d7": 0
    }
   ],
   "how_ar": "من الفيدات العامة نفسها: أحدث 50 مقال لكل مدونة وأحدث 15 رفع لكل قناة. الرقم ده ينفع ينزل زي ما يطلع."
  },
  "dormancy": {
-  "count": 29,
+  "count": 26,
   "items": [
    {
     "kind": "channel",
@@ -3015,7 +2955,7 @@
     "id": "UCAyeLRExaX0own-DoW4llLw",
     "quiet_days": 7.2,
     "last": "2026-12-13",
-    "cost": 48.5,
+    "cost": 48.9,
     "why_ar": "آخر رفع 2026-12-13، ساكتة 7.2 يوم، عليها 12 فيديو و5761 مشاهدة",
     "rank": 2
    },
@@ -3025,7 +2965,7 @@
     "id": "https://msalah3003-blip.github.io/brands/sitemap.xml",
     "quiet_days": 14.2,
     "last": "2026-12-06",
-    "cost": 31.2,
+    "cost": 31.3,
     "why_ar": "آخر صفحة 2026-12-06، الموقع ساكت 14.2 يوم، عليه 24 صفحة",
     "rank": 3
    },
@@ -3035,7 +2975,7 @@
     "id": "ghumood-wa-alghaz",
     "quiet_days": 10.2,
     "last": "2026-12-10",
-    "cost": 30.5,
+    "cost": 30.7,
     "why_ar": "آخر مقال 2026-12-10، المدونة ساكتة 10.2 يوم",
     "rank": 4
    },
@@ -3045,7 +2985,7 @@
     "id": "ummundoexplicado",
     "quiet_days": 9.2,
     "last": "2026-12-11",
-    "cost": 27.5,
+    "cost": 27.7,
     "why_ar": "آخر مقال 2026-12-11، المدونة ساكتة 9.2 يوم",
     "rank": 5
    },
@@ -3055,7 +2995,7 @@
     "id": "dunyaaciklandi",
     "quiet_days": 9.2,
     "last": "2026-12-11",
-    "cost": 27.5,
+    "cost": 27.7,
     "why_ar": "آخر مقال 2026-12-11، المدونة ساكتة 9.2 يوم",
     "rank": 6
    },
@@ -3065,7 +3005,7 @@
     "id": "diewelterklaert",
     "quiet_days": 9.2,
     "last": "2026-12-11",
-    "cost": 27.5,
+    "cost": 27.7,
     "why_ar": "آخر مقال 2026-12-11، المدونة ساكتة 9.2 يوم",
     "rank": 7
    },
@@ -3075,7 +3015,7 @@
     "id": "ilmondospiegato",
     "quiet_days": 9.2,
     "last": "2026-12-11",
-    "cost": 27.5,
+    "cost": 27.7,
     "why_ar": "آخر مقال 2026-12-11، المدونة ساكتة 9.2 يوم",
     "rank": 8
    },
@@ -3085,7 +3025,7 @@
     "id": "9amazon",
     "quiet_days": 8.2,
     "last": "2026-12-12",
-    "cost": 24.5,
+    "cost": 24.7,
     "why_ar": "آخر مقال 2026-12-12، المدونة ساكتة 8.2 يوم",
     "rank": 9
    },
@@ -3095,7 +3035,7 @@
     "id": "https://msalah3003-blip.github.io/mozakra/sitemap.xml",
     "quiet_days": 7.2,
     "last": "2026-12-13",
-    "cost": 23.3,
+    "cost": 23.5,
     "why_ar": "آخر صفحة 2026-12-13، الموقع ساكت 7.2 يوم، عليه 45 صفحة",
     "rank": 10
    },
@@ -3105,7 +3045,7 @@
     "id": "english-bel-arabiyy",
     "quiet_days": 7.2,
     "last": "2026-12-13",
-    "cost": 21.5,
+    "cost": 21.7,
     "why_ar": "آخر مقال 2026-12-13، المدونة ساكتة 7.2 يوم",
     "rank": 11
    },
@@ -3115,7 +3055,7 @@
     "id": "https://msalah3003-blip.github.io/thikaa/sitemap.xml",
     "quiet_days": 7.2,
     "last": "2026-12-13",
-    "cost": 19.7,
+    "cost": 19.9,
     "why_ar": "آخر صفحة 2026-12-13، الموقع ساكت 7.2 يوم، عليه 35 صفحة",
     "rank": 12
    },
@@ -3125,7 +3065,7 @@
     "id": "UCMUxqlyXamx7oYv5cv4IyKQ",
     "quiet_days": 15.2,
     "last": "2026-12-05",
-    "cost": 16.5,
+    "cost": 16.6,
     "why_ar": "آخر رفع 2026-12-05، ساكتة 15.2 يوم، عليها 1 فيديو و90 مشاهدة",
     "rank": 13
    },
@@ -3135,7 +3075,7 @@
     "id": "architecture-engineer",
     "quiet_days": 5.2,
     "last": "2026-12-15",
-    "cost": 15.5,
+    "cost": 15.7,
     "why_ar": "آخر مقال 2026-12-15، المدونة ساكتة 5.2 يوم",
     "rank": 14
    },
@@ -3145,7 +3085,7 @@
     "id": "sharh-bebasata",
     "quiet_days": 5.2,
     "last": "2026-12-15",
-    "cost": 15.5,
+    "cost": 15.7,
     "why_ar": "آخر مقال 2026-12-15، المدونة ساكتة 5.2 يوم",
     "rank": 15
    },
@@ -3155,19 +3095,9 @@
     "id": "https://msalah3003-blip.github.io/star-stories/sitemap.xml",
     "quiet_days": 8.2,
     "last": "2026-12-12",
-    "cost": 13.9,
+    "cost": 14.0,
     "why_ar": "آخر صفحة 2026-12-12، الموقع ساكت 8.2 يوم، عليه 14 صفحة",
     "rank": 16
-   },
-   {
-    "kind": "site",
-    "name": "english-bel-arabiyy",
-    "id": "https://msalah3003-blip.github.io/english-bel-arabiyy/sitemap.xml",
-    "quiet_days": 8.2,
-    "last": "2026-12-12",
-    "cost": 13.1,
-    "why_ar": "آخر صفحة 2026-12-12، الموقع ساكت 8.2 يوم، عليه 12 صفحة",
-    "rank": 17
    },
    {
     "kind": "site",
@@ -3175,39 +3105,19 @@
     "id": "https://msalah3003-blip.github.io/khatawat-alsafha/sitemap.xml",
     "quiet_days": 3.2,
     "last": "2026-12-17",
-    "cost": 13.1,
+    "cost": 13.4,
     "why_ar": "آخر صفحة 2026-12-17، الموقع ساكت 3.2 يوم، عليه 63 صفحة",
+    "rank": 17
+   },
+   {
+    "kind": "site",
+    "name": "english-bel-arabiyy",
+    "id": "https://msalah3003-blip.github.io/english-bel-arabiyy/sitemap.xml",
+    "quiet_days": 8.2,
+    "last": "2026-12-12",
+    "cost": 13.2,
+    "why_ar": "آخر صفحة 2026-12-12، الموقع ساكت 8.2 يوم، عليه 12 صفحة",
     "rank": 18
-   },
-   {
-    "kind": "channel",
-    "name": "Load Logic",
-    "id": "UCkiM4bCK3LrtddIIUfGrWzA",
-    "quiet_days": 11.2,
-    "last": "2026-12-09",
-    "cost": 11.3,
-    "why_ar": "آخر رفع 2026-12-09، ساكتة 11.2 يوم، عليها 1 فيديو و10 مشاهدة",
-    "rank": 19
-   },
-   {
-    "kind": "channel",
-    "name": "Le Monde du Futur",
-    "id": "UCKvRK5kjgwOeOmotrvCTLWg",
-    "quiet_days": 11.2,
-    "last": "2026-12-09",
-    "cost": 11.2,
-    "why_ar": "آخر رفع 2026-12-09، ساكتة 11.2 يوم، عليها 1 فيديو و0 مشاهدة",
-    "rank": 20
-   },
-   {
-    "kind": "channel",
-    "name": "El Mundo del Futuro",
-    "id": "UCg4XKiWq6ejDjoOROp4GXEA",
-    "quiet_days": 11.2,
-    "last": "2026-12-09",
-    "cost": 11.2,
-    "why_ar": "آخر رفع 2026-12-09، ساكتة 11.2 يوم، عليها 1 فيديو و1 مشاهدة",
-    "rank": 21
    },
    {
     "kind": "blog",
@@ -3215,9 +3125,9 @@
     "id": "little-hearts-world-tv",
     "quiet_days": 3.2,
     "last": "2026-12-17",
-    "cost": 9.5,
+    "cost": 9.7,
     "why_ar": "آخر مقال 2026-12-17، المدونة ساكتة 3.2 يوم",
-    "rank": 22
+    "rank": 19
    },
    {
     "kind": "blog",
@@ -3225,9 +3135,9 @@
     "id": "tarikh-hadarat",
     "quiet_days": 3.2,
     "last": "2026-12-17",
-    "cost": 9.5,
+    "cost": 9.7,
     "why_ar": "آخر مقال 2026-12-17، المدونة ساكتة 3.2 يوم",
-    "rank": 23
+    "rank": 20
    },
    {
     "kind": "blog",
@@ -3235,9 +3145,9 @@
     "id": "arabic-animal-world-ar",
     "quiet_days": 3.2,
     "last": "2026-12-17",
-    "cost": 9.5,
+    "cost": 9.7,
     "why_ar": "آخر مقال 2026-12-17، المدونة ساكتة 3.2 يوم",
-    "rank": 24
+    "rank": 21
    },
    {
     "kind": "blog",
@@ -3245,9 +3155,9 @@
     "id": "alamaq-albihar",
     "quiet_days": 3.2,
     "last": "2026-12-17",
-    "cost": 9.5,
+    "cost": 9.7,
     "why_ar": "آخر مقال 2026-12-17، المدونة ساكتة 3.2 يوم",
-    "rank": 25
+    "rank": 22
    },
    {
     "kind": "site",
@@ -3255,9 +3165,9 @@
     "id": "https://msalah3003-blip.github.io/mokhtar-uloom/sitemap.xml",
     "quiet_days": 4.2,
     "last": "2026-12-16",
-    "cost": 7.3,
+    "cost": 7.4,
     "why_ar": "آخر صفحة 2026-12-16، الموقع ساكت 4.2 يوم، عليه 15 صفحة",
-    "rank": 26
+    "rank": 23
    },
    {
     "kind": "site",
@@ -3265,9 +3175,9 @@
     "id": "https://msalah3003-blip.github.io/molakhas/sitemap.xml",
     "quiet_days": 5.2,
     "last": "2026-12-15",
-    "cost": 5.9,
+    "cost": 6.0,
     "why_ar": "آخر صفحة 2026-12-15، الموقع ساكت 5.2 يوم، عليه 3 صفحة",
-    "rank": 27
+    "rank": 24
    },
    {
     "kind": "site",
@@ -3275,9 +3185,9 @@
     "id": "https://msalah3003-blip.github.io/nusuk-codes/sitemap.xml",
     "quiet_days": 4.2,
     "last": "2026-12-16",
-    "cost": 5.2,
+    "cost": 5.3,
     "why_ar": "آخر صفحة 2026-12-16، الموقع ساكت 4.2 يوم، عليه 5 صفحة",
-    "rank": 28
+    "rank": 25
    },
    {
     "kind": "site",
@@ -3285,9 +3195,9 @@
     "id": "https://msalah3003-blip.github.io/waraqat-nahw/sitemap.xml",
     "quiet_days": 3.2,
     "last": "2026-12-17",
-    "cost": 3.8,
+    "cost": 3.9,
     "why_ar": "آخر صفحة 2026-12-17، الموقع ساكت 3.2 يوم، عليه 4 صفحة",
-    "rank": 29
+    "rank": 26
    }
   ],
   "what_ar": "عدد الأصول النايمة: قناة أو مدونة أو موقع ساكت أكتر من 3 أيام (القنوات 7). الرقم ده اللي المفروض ينزل.",
@@ -3347,7 +3257,7 @@
  "fixes": {
   "total": 7,
   "count_24h": 0,
-  "count_7d": 7,
+  "count_7d": 1,
   "items": [
    {
     "gap": "ask.no_instrument",
@@ -4007,12 +3917,12 @@
    "class": "data.stale",
    "severity": 70,
    "title_ar": "بيانات بايتة",
-   "why_ar": "channel-stats.json آخر قراءة 2026-12-16T10:57:29+02:00 (91.1 ساعة)",
+   "why_ar": "channel-stats.json آخر قراءة 2026-12-16T10:57:29+02:00 (92.5 ساعة)",
    "next_action_ar": "شغّل القارئ اللي بيحدّث channel-stats.json",
    "ask_ids": [],
    "evidence": {
     "key": "channel-stats.json",
-    "age_hours": 91.1,
+    "age_hours": 92.5,
     "max_age_hours": 12
    },
    "rank": 40
@@ -4022,12 +3932,12 @@
    "class": "data.stale",
    "severity": 70,
    "title_ar": "بيانات بايتة",
-   "why_ar": "evolution.json آخر قراءة 2026-12-13T11:52:12+02:00 (162.1 ساعة)",
+   "why_ar": "evolution.json آخر قراءة 2026-12-13T11:52:12+02:00 (163.6 ساعة)",
    "next_action_ar": "شغّل القارئ اللي بيحدّث evolution.json",
    "ask_ids": [],
    "evidence": {
     "key": "evolution.json",
-    "age_hours": 162.1,
+    "age_hours": 163.6,
     "max_age_hours": 8
    },
    "rank": 41
@@ -4197,8 +4107,8 @@
  },
  "act_gate": {
   "needed": 3,
-  "consecutive_identical": 1,
-  "span_hours": null,
+  "consecutive_identical": 2,
+  "span_hours": 1.4,
   "min_span_hours": 24,
   "act_allowed": null,
   "gate_state_ar": "مقفولة لحد ما الليستة تفضل متطابقة على يوم كامل، مش على شوية ساعات",
