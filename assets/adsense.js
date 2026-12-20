@@ -169,6 +169,8 @@
         f.style.setProperty('bottom', '12px', 'important');
         f.style.setProperty('transform', 'translateX(-50%) scale(0.5)', 'important');
         f.style.setProperty('transform-origin', 'bottom center', 'important');
+        // Keep the card one step below our close button so the button wins clicks.
+        f.style.setProperty('z-index', '2147483646', 'important');
         f.setAttribute('data-ow-moved', '1');
       }
       if (!f.__owBtn || !f.__owBtn.parentNode) f.__owBtn = makeClose(f);
