@@ -1,0 +1,63 @@
+name: contact pages h1 and description
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  fix:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Add h1 and meta description to contact pages
+        run: |
+          python3 - <<'PY'
+          import glob, re, html
+          changed = 0
+          h1s = 0
+          descs = 0
+          skipped = []
+          paths = sorted(set(glob.glob('**/contact/index.html', recursive=True)) | set(glob.glob('**/contact.html', recursive=True)))
+          for p in paths:
+              s = open(p, encoding='utf-8').read()
+              orig = s
+              if '<h1' not in s:
+                  m = re.search(r'<h2([^>]*id="cb-title"[^>]*)>(.*?)</h2>', s, re.S)
+                  if m:
+                      s = s[:m.start()] + '<h1' + m.group(1) + '>' + m.group(2) + '</h1>' + s[m.end():]
+                      h1s += 1
+              if 'name="description"' not in s:
+                  m = re.search(r'<p class="cb-lede">(.*?)</p>', s, re.S)
+                  if m:
+                      txt = re.sub(r'<[^>]+>', '', m.group(1))
+                      txt = html.unescape(txt)
+                      txt = re.sub(r'\s+', ' ', txt).strip()
+                      if len(txt) > 160:
+                          txt = txt[:157].rsplit(' ', 1)[0] + '…'
+                      if txt:
+                          desc = txt.replace('"', '&quot;')
+                          tm = re.search(r'</title>', s)
+                          if tm:
+                              s = s[:tm.end()] + '\n<meta name="description" content="' + desc + '">' + s[tm.end():]
+                              descs += 1
+                  else:
+                      skipped.append(p)
+              if s != orig:
+                  open(p, 'w', encoding='utf-8').write(s)
+                  changed += 1
+          print('files changed', changed, 'h1 added', h1s, 'descriptions added', descs)
+          print('no lede, left alone:', skipped)
+          PY
+      - name: Commit and push
+        run: |
+          git config user.name "estate-audit"
+          git config user.email "estate-audit@users.noreply.github.com"
+          git add -A
+          if git diff --cached --quiet; then
+            echo "no changes"
+          else
+            git commit -m "contact pages: one h1 and a page-specific meta description"
+            git push
+          fi
