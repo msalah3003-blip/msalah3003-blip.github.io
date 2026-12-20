@@ -1,0 +1,56 @@
+name: sitemap junk
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  clean:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Drop sitemap files and source fragments from sitemap listings
+        run: |
+          python3 - <<'PY'
+          import glob, re
+
+          paths = sorted(set(glob.glob('**/sitemap*.xml', recursive=True)) | set(glob.glob('sitemap*.xml')))
+          paths = [p for p in paths if not p.endswith('sitemap_index.xml')]
+          files = 0
+          removed_total = 0
+          for p in paths:
+              s = open(p, encoding='utf-8').read()
+              blocks = re.findall(r'\s*<url>.*?</url>', s, re.S)
+              if not blocks:
+                  continue
+              keep = []
+              removed = 0
+              for b in blocks:
+                  m = re.search(r'<loc>\s*([^<\s]+)\s*</loc>', b)
+                  loc = m.group(1) if m else ''
+                  if loc.endswith('.xml') or '/_src/' in loc:
+                      removed += 1
+                      continue
+                  keep.append(b)
+              if removed:
+                  head = s[:s.find(blocks[0])]
+                  tail = s[s.rfind(blocks[-1]) + len(blocks[-1]):]
+                  open(p, 'w', encoding='utf-8').write(head + ''.join(keep) + tail)
+                  files += 1
+                  removed_total += removed
+                  print(p, 'removed', removed)
+          print('files changed', files, 'entries removed', removed_total)
+          PY
+      - name: Commit and push
+        run: |
+          git config user.name "estate-audit"
+          git config user.email "estate-audit@users.noreply.github.com"
+          git add -A
+          if git diff --cached --quiet; then
+            echo "no changes"
+          else
+            git commit -m "sitemaps: drop sitemap files and source fragments from the listings"
+            git push
+          fi
