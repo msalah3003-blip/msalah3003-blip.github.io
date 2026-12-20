@@ -1,0 +1,94 @@
+name: "structure: head and body tags"
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  fix:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - name: Add missing head and body tags
+        run: |
+          python3 - <<'PYEOF'
+          import re
+
+          HEAD_ONLY = {'meta','title','link','style','script','base','noscript'}
+
+          def repair_structure(s):
+              if re.search(r'<head[\s>]', s, re.I):
+                  return s, 'has head'
+              m = re.search(r'<html[^>]*>', s, re.I)
+              if not m:
+                  return s, 'no html tag'
+              s = s[:m.end()] + '<head>' + s[m.end():]
+              pos = m.end() + len('<head>')
+              tag = re.compile(r'<([a-zA-Z][\w-]*)\b')
+              while True:
+                  tm = tag.search(s, pos)
+                  if not tm:
+                      return s, 'no body start found'
+                  name = tm.group(1).lower()
+                  if name in HEAD_ONLY:
+                      if name in ('style','script','title','noscript'):
+                          close = re.compile(r'</%s\s*>' % name, re.I).search(s, tm.end())
+                          if not close:
+                              return s, 'unclosed ' + name
+                          pos = close.end()
+                          continue
+                      gt = s.find('>', tm.end())
+                      if gt < 0:
+                          return s, 'bad tag'
+                      pos = gt + 1
+                      continue
+                  return s[:tm.start()] + '</head><body>\n' + s[tm.start():], 'repaired before ' + name
+
+          FILES = [
+              'empire-app/construction/fire/index.html',
+              'empire-app/construction/interior/index.html',
+              'empire-app/construction/library/index.html',
+              'empire-app/construction/library/item.html',
+              'empire-app/construction/library/volume.html',
+          ]
+
+          changed = []
+          for p in FILES:
+              s = open(p, encoding='utf-8').read()
+              new, why = repair_structure(s)
+              print(p, '->', why)
+              if new != s:
+                  open(p, 'w', encoding='utf-8').write(new)
+                  changed.append(p)
+
+          # awraq/work-certificate.html: has head and body, never closes them
+          p = 'awraq/work-certificate.html'
+          s = open(p, encoding='utf-8').read()
+          if not re.search(r'</body\s*>', s, re.I):
+              add = ''
+              if not re.search(r'</html\s*>', s, re.I):
+                  add = '</body>\n</html>\n'
+              else:
+                  add = '</body>\n'
+              s = s.rstrip() + '\n' + add
+              open(p, 'w', encoding='utf-8').write(s)
+              changed.append(p)
+              print(p, '-> closed body')
+
+          print('changed:', changed)
+
+          PYEOF
+      - name: Commit and push
+        run: |
+          git config user.name "estate-audit"
+          git config user.email "estate-audit@users.noreply.github.com"
+          git add -A
+          if git diff --cached --quiet; then
+            echo "no changes"
+          else
+            git commit -m "pages: add the missing head and body tags"
+            git push
+          fi
