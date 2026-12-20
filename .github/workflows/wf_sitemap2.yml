@@ -1,0 +1,64 @@
+name: sitemap twins
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  clean:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Normalise index.html entries to directory URLs
+        run: |
+          python3 - <<'PY'
+          import glob, re
+          files = 0
+          rewrites = 0
+          drops = 0
+          paths = sorted(set(glob.glob('**/sitemap*.xml', recursive=True)) | set(glob.glob('sitemap*.xml')))
+          for p in paths:
+              if p.endswith('sitemap_index.xml'):
+                  continue
+              s = open(p, encoding='utf-8').read()
+              blocks = re.findall(r'\s*<url>.*?</url>', s, re.S)
+              if not blocks:
+                  continue
+              seen = set()
+              keep = []
+              rw = 0
+              dr = 0
+              for b in blocks:
+                  m = re.search(r'<loc>\s*([^<\s]+)\s*</loc>', b)
+                  loc = m.group(1) if m else ''
+                  if loc.endswith('/index.html'):
+                      loc = loc[:-len('index.html')]
+                      b = re.sub(r'(<loc>\s*)[^<\s]+(\s*</loc>)', lambda mm: mm.group(1) + loc + mm.group(2), b, count=1)
+                      rw += 1
+                  if loc in seen:
+                      dr += 1
+                      continue
+                  seen.add(loc)
+                  keep.append(b)
+              if rw or dr:
+                  head = s[:s.find(blocks[0])]
+                  tail = s[s.rfind(blocks[-1]) + len(blocks[-1]):]
+                  open(p, 'w', encoding='utf-8').write(head + ''.join(keep) + tail)
+                  files += 1
+                  rewrites += rw
+                  drops += dr
+          print('files', files, 'rewritten', rewrites, 'dropped dupes', drops)
+          PY
+      - name: Commit and push
+        run: |
+          git config user.name "estate-audit"
+          git config user.email "estate-audit@users.noreply.github.com"
+          git add -A
+          if git diff --cached --quiet; then
+            echo "no changes"
+          else
+            git commit -m "sitemaps: list directory URLs instead of index.html twins"
+            git push
+          fi
