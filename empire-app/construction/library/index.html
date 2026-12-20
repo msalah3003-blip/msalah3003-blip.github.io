@@ -47,4 +47,5 @@ fetch('data/library.json').then(r=>r.json()).then(L=>{
      <div class="grid vgrid">${L.volumes.filter(v=>v.status!=='content').map(card).join('')}</div>
      <div class="note" style="margin-top:20px"><b>القوالب:</b> <a href="templates/sheet-A0.pdf">A0</a> · <a href="templates/sheet-A1.pdf">A1</a> · <a href="templates/sheet-A2.pdf">A2</a> · <a href="templates/sheet-A3.pdf">A3</a> · <a href="templates/sheet-A4.pdf">A4</a> — ومعاهم <a href="templates/drawing-register.csv">Drawing Register</a> · <a href="templates/revision-log.csv">Revision Log</a> · <a href="templates/transmittal.csv">Transmittal</a> · <a href="templates/checklists.csv">Checklists</a> · <a href="templates/details-register.csv">سجل التفاصيل</a> · <a href="templates/sources.csv">سجل المصادر</a></div>`;
 }).catch(e=>{document.getElementById('app').innerHTML='<div class="warn">مقدرتش أقرا بيانات المكتبة. جرّب تحديث الصفحة.</div>';});
-</script></html>
+</script></body>
+</html>

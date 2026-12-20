@@ -25,4 +25,5 @@ fetch('data/library.json').then(r=>r.json()).then(L=>{
     (it.src?`<div class="src">المصدر: ${it.src}</div>`:'')+`</div>`+
     `<div class="note">الحالة: ${it.st==='read'?'مقروء من المصدر بتاريخ '+L.updated:'مرجع محدد لم يُقرأ نصه — مفيش رقم مدّعى منه.'}</div>`;
 }).catch(()=>{document.getElementById('app').innerHTML='<div class="warn">مقدرتش أقرا البند.</div>';});
-</script></html>
+</script></body>
+</html>
