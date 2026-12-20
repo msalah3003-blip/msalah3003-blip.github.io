@@ -1,0 +1,87 @@
+name: sitemap redirect stubs
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  clean:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - name: Drop sitemap entries whose page is a redirect stub
+        run: |
+          python3 - <<'PY'
+          import glob, re, urllib.request, concurrent.futures
+
+          paths = sorted(set(glob.glob('**/sitemap*.xml', recursive=True)) | set(glob.glob('sitemap*.xml')))
+          paths = [p for p in paths if not p.endswith('sitemap_index.xml')]
+
+          blocks_by_file = {}
+          locs = set()
+          for p in paths:
+              s = open(p, encoding='utf-8').read()
+              blocks = re.findall(r'\s*<url>.*?</url>', s, re.S)
+              if not blocks:
+                  continue
+              blocks_by_file[p] = (s, blocks)
+              for b in blocks:
+                  m = re.search(r'<loc>\s*([^<\s]+)\s*</loc>', b)
+                  if m:
+                      locs.add(m.group(1))
+
+          def is_stub(u):
+              try:
+                  req = urllib.request.Request(u, headers={'User-Agent': 'estate-audit/1.0'})
+                  with urllib.request.urlopen(req, timeout=20) as r:
+                      if r.status != 200:
+                          return False
+                      body = r.read(60000).decode('utf-8', 'ignore')
+              except Exception:
+                  return False
+              if re.search(r'http-equiv=["\']?refresh', body, re.I):
+                  return True
+              return 'location.replace(' in body
+
+          targets = sorted(locs)
+          print('sitemap entries:', len(targets))
+          with concurrent.futures.ThreadPoolExecutor(max_workers=16) as ex:
+              flags = list(ex.map(is_stub, targets))
+          stubs = {u for u, f in zip(targets, flags) if f}
+          print('redirect stubs found:', len(stubs))
+
+          removed_total = 0
+          files_changed = 0
+          for p, (s, blocks) in blocks_by_file.items():
+              keep = []
+              removed = 0
+              for b in blocks:
+                  m = re.search(r'<loc>\s*([^<\s]+)\s*</loc>', b)
+                  u = m.group(1) if m else ''
+                  if u in stubs:
+                      removed += 1
+                      continue
+                  keep.append(b)
+              if removed:
+                  head = s[:s.find(blocks[0])]
+                  tail = s[s.rfind(blocks[-1]) + len(blocks[-1]):]
+                  open(p, 'w', encoding='utf-8').write(head + ''.join(keep) + tail)
+                  files_changed += 1
+                  removed_total += removed
+                  print(p, 'removed', removed)
+          print('files changed', files_changed, 'entries removed', removed_total)
+          PY
+      - name: Commit and push
+        run: |
+          git config user.name "estate-audit"
+          git config user.email "estate-audit@users.noreply.github.com"
+          git add -A
+          if git diff --cached --quiet; then
+            echo "no changes"
+          else
+            git commit -m "sitemaps: drop entries whose page is a redirect stub"
+            git push
+          fi
