@@ -136,9 +136,21 @@
   function placeButton(f, b) {
     var r = f.getBoundingClientRect();
     if (!r.width || !r.height) { b.style.display = 'none'; return; }
+    var x = Math.round(r.right - 17);
+    var y = Math.round(r.top - 17);
+    // Cards often stack in the same corner; one button for the stack is enough.
+    var others = document.querySelectorAll('[data-ow-close]');
+    for (var i = 0; i < others.length; i++) {
+      var o = others[i];
+      if (o === b || o.style.display === 'none') continue;
+      if (Math.abs(parseFloat(o.style.left) - x) < 8 && Math.abs(parseFloat(o.style.top) - y) < 8) {
+        b.style.display = 'none';
+        return;
+      }
+    }
     b.style.display = 'block';
-    b.style.left = Math.round(r.right - 17) + 'px';
-    b.style.top = Math.round(r.top - 17) + 'px';
+    b.style.left = x + 'px';
+    b.style.top = y + 'px';
   }
 
   function handleCards() {
