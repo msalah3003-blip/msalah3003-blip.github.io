@@ -56,11 +56,30 @@ def parse(xml):
     return items
 
 
+AR_LETTER = "\u0621-\u064A"
+
+
+def _word_hit(w, low):
+    """مطابقة كلمة كاملة، مش جزء من كلمة.
+
+    20 ديسمبر 2026: «ضبع» طابقت «الضبعة النووية»، و«فيل» كانت هتطابق «فيلم».
+    المطابقة الجزئية بتخلق ترند وهمي، والترند الوهمي بيودّي فيديو في اتجاه غلط.
+    """
+    w = w.strip().lower()
+    if not w:
+        return False
+    if re.fullmatch(r"[a-z0-9 .\-]+", w):
+        return re.search(r"(?<![a-z0-9])" + re.escape(w) + r"(?![a-z0-9])", low) is not None
+    prefixes = r"(?:وال|بال|كال|فال|ال|و|ب|ل|ف|ك)?"
+    lead = r"(?:^|[\s،.:؛!؟\"'«»\-\(\)\[\]])"
+    return re.search(lead + prefixes + re.escape(w) + r"(?![" + AR_LETTER + r"])", low) is not None
+
+
 def hits(items, topic):
     out = []
     for it in items:
         low = it["title"].lower()
-        if all(any(w.lower() in low for w in group) for group in topic["all"]):
+        if all(any(_word_hit(w, low) for w in group) for group in topic["all"]):
             out.append(it)
     return out
 
