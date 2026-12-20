@@ -1,1 +1,2511 @@
-{"url":"https://bazaker-sah.blogspot.com","platform":"blogger","checked_at":"2026-12-20T09:28:32+0000","checker_version":"1.10.13","pages_checked":10,"pages_discovered":10,"crawl":{"found":0,"cut":false,"seconds":22.6,"budget_s":90,"depth":3},"google":{"pass":35,"fail":11,"not_measured":8,"na":2,"pct":76.1,"band":{"min":60,"key":"needs_fixes","label":"محتاج إصلاحات"},"blockers":[{"id":"2.5","title":"Googlebot يصل إلى المحتوى الأساسي","evidence":"Googlebot status=429 bytes=3067 من 124548","fix":"Blogger: شيل أي حجب جغرافي أو تحقق قبل المحتوى، وتأكد إن التعليقات مش بتخفي النص."}]},"overqualified":{"pages":7,"scope":"مقالات بس (type=article)","pages_all12":0,"pct":0.0,"pages_all12_confirmed":0,"pages_all12_any_operator":0,"pct_any_operator":0.0,"note":"all12 = صفر بنود فاشلة بين البنود المقيسة؛ confirmed = ومفيش بند غير مقيس كمان."},"gate":{"merged_number":"مفيش رقم مدمج بالقصد: النتيجة مفصولة بالنوع في by_type","articles":{"pages":7,"eligible":0,"pct":0.0},"index_pages":{"pages":0,"eligible":0,"pct":null},"service_pages":0,"by_type":{"blocked":{"pages":3,"pass":0,"fail":3,"not_measured":0,"unclassified":0,"type_conflicts":0,"note":"pass + fail + not_measured = الصفحات المقيسة؛ not_measured مش pass: الرقم ناقص لحد المراجعة."},"article":{"pages":7,"pass":0,"fail":7,"not_measured":0,"unclassified":0,"type_conflicts":0,"note":"pass + fail + not_measured = الصفحات المقيسة؛ not_measured مش pass: الرقم ناقص لحد المراجعة."}},"blocked_pages":3,"not_yet_article":{"count":7,"why":[{"url":"https://bazaker-sah.blogspot.com/2026/12/blog-post_211.html","reasons":["oq.1","2.5"]},{"url":"https://bazaker-sah.blogspot.com/2026/12/5.html","reasons":["oq.1","2.5"]},{"url":"https://bazaker-sah.blogspot.com/2026/12/blog-post_166.html","reasons":["oq.1","2.5"]},{"url":"https://bazaker-sah.blogspot.com/2026/12/blog-post_301.html","reasons":["oq.1","2.5"]},{"url":"https://bazaker-sah.blogspot.com/2026/12/blog-post_273.html","reasons":["oq.1","2.5"]},{"url":"https://bazaker-sah.blogspot.com/2026/12/blog-post_13.html","reasons":["oq.1","2.5"]},{"url":"https://bazaker-sah.blogspot.com/2026/12/blog-post.html","reasons":["oq.1","2.5"]}]},"criteria":["oq.1","oq.2","oq.3","oq.4","oq.5b","oq.6","oq.7","oq.8","oq.9","oq.10","oq.11","oq.12"],"site_blocker_fails":["2.5"],"warnings_note":"أي بند غير مقيس بيظهر كتحذير ومش بيأهل الصفحة تلقائيًا — الأهلية بتتحسب على المقيس بس، والباقي بيظهر في الشاشة."},"items":[{"id":"1.1","stage":1,"title":"الموقع يعمل دون أخطاء","status":"not measured","evidence":"الرئيسية 200 · الصفحات [429, 429, 429, 200, 200, 200, 200, 200, 200, 200] · 3 صفحة محجوبة 429 من جوجل: مش متقاسة مش فاشلة","blocker":true,"fix":"Blogger: الإعدادات ← الأساسي، وتأكد إن المدونة مش محذوفة ولا معلّقة، وافتح كل صفحة من قائمة الصفحات."},{"id":"1.2","stage":1,"title":"HTTPS وشهادة SSL سليمة","status":"pass","evidence":"https status=200 error=none","blocker":true,"fix":"Blogger: الإعدادات ← HTTPS ← متاح: مفعّل."},{"id":"1.3","stage":1,"title":"إصدار أساسي موحد للدومين","status":"pass","evidence":"www.bazaker-sah.blogspot.com status=0 final=https://www.bazaker-sah.blogspot.com/","blocker":false,"fix":"Blogger: عنوان المدونة في الإعدادات هو المصدر الوحيد؛ شيل أي دومين مخصص مكرر."},{"id":"1.4","stage":1,"title":"روابط HTTP تحول إلى HTTPS","status":"not measured","evidence":"http -> 429 http://www.google.com/sorry/index?continue=http://bazaker-sah.blogspot.com/&q=EgSHd-qIGO27ntkGIi3gXYEV6qpzs1iD5Degmx29ZtiRp7DTIvvyP8IsDG5b9ngPIremBIWydKF9eiQyAnJSWgFDYJLR-vG79OWjMg","blocker":true,"fix":"Blogger: الإعدادات ← HTTPS ← إعادة التوجيه: مفعّل."},{"id":"1.5","stage":1,"title":"لا توجد حلقات تحويل","status":"pass","evidence":"سلسلة التحويل: [0]","blocker":false,"fix":"Blogger: شيل الدومين المخصص المكرر أو إعداد HTTPS المتعارض."},{"id":"1.6","stage":1,"title":"السيرفر مستقر بلا أخطاء 5xx","status":"pass","evidence":"5xx=0 من 8 طلب","blocker":false,"fix":"Blogger: أخطاء 5xx من المنصة نفسها؛ أعد الفحص بعد ساعة وسجّل النتيجة."},{"id":"1.7","stage":1,"title":"الصفحات المهمة تعيد 200","status":"not measured","evidence":"الرئيسية 200 · الصفحات [429, 429, 429, 200, 200, 200, 200, 200, 200, 200] · sitemap ok","blocker":true,"fix":"Blogger: تأكد إن كل مقال منشور (مش مسودة) وإن sitemap.xml بيرجع 200."},{"id":"1.8","stage":1,"title":"لا صفحات أساسية تتطلب تسجيل دخول","status":"pass","evidence":"401/403=[]","blocker":true,"fix":"Blogger: الإعدادات ← الخصوصية ← «مرئي لمحركات البحث»: مفعّل، والمدونة مش خاصة."},{"id":"2.1","stage":2,"title":"robots.txt موجود أو إعداداته صحيحة","status":"pass","evidence":"مفيش robots.txt (404) ومفيش أي حجب — الافتراضي سماح","blocker":false,"fix":"Blogger: robots.txt بيتولد تلقائيًا؛ إعدادات ← برامج الزحف: متحطش robots مخصص بيمنع."},{"id":"2.2","stage":2,"title":"Robots.txt لا يمنع الصفحات المهمة","status":"pass","evidence":"Disallow=لا شيء","blocker":true,"fix":"Blogger: إعدادات ← برامج الزحف والفهرسة ← robots.txt مخصص: شيل أي Disallow: /."},{"id":"2.3","stage":2,"title":"لا يوجد Meta Noindex غير مقصود","status":"pass","evidence":"noindex على 0 صفحة مش مؤهلة من الأصل (مسموح) — مفيش صفحة مؤهلة عليها noindex","blocker":true,"fix":"Blogger: إعدادات ← برامج الزحف ← رؤوس robots مخصصة: شيل noindex، وتأكد إن المدونة مش خاصة."},{"id":"2.4","stage":2,"title":"لا يوجد X-Robots-Tag مانع","status":"pass","evidence":"X-Robots-Tag noindex=0","blocker":true,"fix":"Blogger: مش بيتحكم فيه من المدونة؛ لو ظهر فاتصل بالدعم أو غيّر الدومين المخصص."},{"id":"2.5","stage":2,"title":"Googlebot يصل إلى المحتوى الأساسي","status":"fail","evidence":"Googlebot status=429 bytes=3067 من 124548","blocker":true,"fix":"Blogger: شيل أي حجب جغرافي أو تحقق قبل المحتوى، وتأكد إن التعليقات مش بتخفي النص."},{"id":"2.6","stage":2,"title":"المحتوى الأساسي يظهر لمحرك البحث","status":"pass","evidence":"كلمات HTML الخام=12697 (لو الصفحة SPA يبقى محتاج تنفيذ JS)","blocker":true,"fix":"Blogger: المحتوى في HTML أصلًا؛ لو الصفحة بتعتمد على جافاسكربت خارجي انقل النص للقالب."},{"id":"2.7","stage":2,"title":"لا توجد أخطاء Canonical","status":"pass","evidence":"ناقص=لا · هوست مختلف=لا","blocker":true,"fix":"Blogger: canonical بيتولد تلقائي؛ متحطش canonical يدوي على دومين تاني في القالب."},{"id":"2.8","stage":2,"title":"كل صفحة أساسية تستخدم Canonical صحيح","status":"pass","evidence":"canonical مختلف: لا شيء","blocker":true,"fix":"Blogger: لو canonical بيشاور على نسخة www والرابط بدونها، ظبط إعداد الدومين."},{"id":"2.9","stage":2,"title":"لا صفحات مهمة محجوبة بإعدادات المنصة","status":"pass","evidence":"تركيب 2.3+2.4+robots+sitemap","blocker":true,"fix":"Blogger: راجع الخصوصية وبرامج الزحف مع بعض؛ أي تعارض بينهم بيسد الفهرسة."},{"id":"3.1","stage":3,"title":"يوجد Sitemap صحيح","status":"pass","evidence":"ملفات [200] · روابط 10","blocker":false,"fix":"Blogger: sitemap.xml بيتولد تلقائي؛ اتأكد إنه بيرجع 200 وفيه المقالات."},{"id":"3.2","stage":3,"title":"Sitemap يحتوي على الصفحات الأساسية فقط","status":"pass","evidence":"روابط غير محتوى=لا · مكرر=0","blocker":false,"fix":"Blogger: استخدم /sitemap.xml الأساسي، وشيل خرائط الصفحات اليدوية الزايدة."},{"id":"3.3","stage":3,"title":"الصفحات المهمة مرتبطة بروابط داخلية","status":"pass","evidence":"روابط داخلية لكل صفحة=[12, 10, 10, 10, 10, 10, 11]","blocker":false,"fix":"Blogger: ضيف في كل مقال 3-5 روابط لمقالات تانية في نفس المدونة + رابط الرئيسية."},{"id":"3.4","stage":3,"title":"لا توجد صفحات يتيمة مهمة","status":"pass","evidence":"10/10 من أحدث روابط الخريطة ليها رابط داخلي","blocker":false,"fix":"Blogger: الصفحات الثابتة بتحتاج لينك في القائمة أو الفوتر."},{"id":"3.5","stage":3,"title":"لا توجد روابط داخلية مكسورة","status":"pass","evidence":"فحص 19 داخلي + 40 خارجي · ميت=صفر · غير متحقق(حجب/رفض بوت)=22 · نطاقات بترفض البوتات=لا","blocker":false,"fix":"Blogger: شيل الروابط المكسورة أو صحّح مسارها."},{"id":"3.6","stage":3,"title":"لا توجد سلاسل تحويلات طويلة","status":"pass","evidence":"عدد القفزات=0","blocker":false,"fix":"Blogger: اختار إعداد دومين واحد وHTTPS واحد بس."},{"id":"3.7","stage":3,"title":"روابط URL واضحة وثابتة","status":"na","evidence":"لا ينطبق وفق شرط التطبيق في standards.json","blocker":false,"fix":"للمدونات غير العربية: إعدادات المقال ← رابط مخصص، استخدم كلمة مفتاحية بدل الرقم. المدونة العربية التي عناوين مقالاتها بالعربية: لا يلزم تغيير الرابط المولّد."},{"id":"3.8","stage":3,"title":"صفحات الفلاتر والبحث لا تنشئ تكرارًا","status":"fail","evidence":"/search محجوب=False","blocker":false,"fix":"Blogger: robots الافتراضي بيحجب /search؛ متشيلهوش."},{"id":"3.9","stage":3,"title":"التصنيفات والأقسام منظمة","status":"pass","evidence":"صفحة تصنيف 8%A7%D9%84%D8%AA%D8%B1%D9%83%D9%8A%D8%B2 = 200","blocker":false,"fix":"Blogger: استخدم Labels وحط ليها روابط ظاهرة."},{"id":"3.10","stage":3,"title":"توجد صفحة 404 مناسبة","status":"fail","evidence":"404 status=429 · صفحة بهوية الموقع=False","blocker":false,"fix":"Blogger: الإعدادات ← الأخطاء والتحويلات ← صفحة 404 مخصصة."},{"id":"4.1","stage":4,"title":"كل صفحة لها Title فريد","status":"pass","evidence":"8 عنوان مميز من 8","blocker":false,"fix":"Blogger: عدّل عنوان كل مقال؛ متسيبش عنوان القالب الافتراضي."},{"id":"4.2","stage":4,"title":"كل صفحة مهمة لها Meta Description مناسب","status":"pass","evidence":"وصف ناقص/قصير على: لا شيء","blocker":false,"fix":"Blogger: الإعدادات ← ميتا الوسوم ← تفعيل وصف البحث، ووصف لكل مقال."},{"id":"4.3","stage":4,"title":"يوجد H1 واضح","status":"pass","evidence":"صفحات مش فيها H1 واحد: لا شيء","blocker":false,"fix":"Blogger: عنوان المقال H1، ومتشيلهوش من القالب."},{"id":"4.4","stage":4,"title":"العناوين H2 وH3 منظمة","status":"pass","evidence":"H2/H3 لكل صفحة=[(15, 13), (15, 13), (13, 13), (13, 13), (15, 13), (14, 13), (14, 13)]","blocker":false,"fix":"Blogger: استخدم H2 للأقسام وH3 للتفريعات."},{"id":"4.5","stage":4,"title":"المحتوى أصلي ويقدم قيمة","status":"pass","evidence":"كلمات=[1350, 1409, 1216, 1330, 1345, 1349, 1457] · نصوص مكررة=0","blocker":false,"fix":"Blogger: أعد كتابة أو استكمل المقال؛ مفيش لصق من مصدر."},{"id":"4.6","stage":4,"title":"المحتوى يجيب عن نية البحث","status":"not measured","evidence":"نية البحث تحتاج مراجعة تحريرية؛ القياس الآلي مش دليل","blocker":false,"fix":"Blogger: راجع المقال بعين السائل: إجابة مباشرة في أول فقرة."},{"id":"4.7","stage":4,"title":"لا توجد صفحات فارغة","status":"pass","evidence":"صفحات تحت 300 كلمة=لا شيء","blocker":false,"fix":"Blogger: احذف الصفحات الفارغة أو ادمجها."},{"id":"4.8","stage":4,"title":"لا توجد مقالات منسوخة","status":"pass","evidence":"نصوص متطابقة بين الصفحات=0","blocker":false,"fix":"Blogger: اكتب محتوى مختلف لكل مقال، حتى لو نفس الموضوع."},{"id":"4.9","stage":4,"title":"الصور محسنة ولها Alt وصفي","status":"fail","evidence":"صور بـalt وصفي=14/34","blocker":false,"fix":"Blogger: في محرر المقال، اضغط الصورة ← خصائص ← نص بديل وصفي."},{"id":"4.10","stage":4,"title":"توجد روابط داخلية ذات صلة","status":"pass","evidence":"روابط داخلية لكل مقال=[12, 10, 10, 10, 10, 10, 11]","blocker":false,"fix":"Blogger: ضيف 3 روابط لمقالات مرتبطة في نفس الموضوع."},{"id":"4.11","stage":4,"title":"معلومات الكاتب أو الجهة الناشرة","status":"pass","evidence":"اسم كاتب/جهة ناشرة في schema أو رابط عن الموقع","blocker":false,"fix":"Blogger: أضف صفحة «من نحن» واربطها، واسم الكاتب في المقال."},{"id":"4.12","stage":4,"title":"مصادر موثوقة للموضوعات","status":"pass","evidence":"روابط خارجية لكل مقال=[14, 15, 14, 15, 14, 14, 17]","blocker":false,"fix":"Blogger: ضيف مصدر واحد على الأقل لكل مقال، ورابط لصفحة المصدر."},{"id":"5.1","stage":5,"title":"الموقع متوافق مع الهواتف","status":"pass","evidence":"viewport='width=device-width, initial-scale=1'","blocker":false,"fix":"Blogger: القالب لازم يكون فيه وسم viewport؛ اختار قالب متجاوب."},{"id":"5.2","stage":5,"title":"المحتوى الأساسي متاح على نسخة الهاتف","status":"fail","evidence":"موبايل status=429 كلمات=457 مقابل 162","blocker":false,"fix":"Blogger: شيل أي بلوك «مش متاح على الموبايل» أو عناصر مخفية بالكامل."},{"id":"5.3","stage":5,"title":"الصفحات سهلة الاستخدام والتنقل","status":"pass","evidence":"روابط تنقل=8 · روابط داخلية=5","blocker":false,"fix":"Blogger: فعّل قائمة تنقل أو صفحات في الهيدر."},{"id":"5.4","stage":5,"title":"الصور مضغوطة","status":"fail","evidence":"أحجام=[314, 80, 130, 126, 164] كيلوبايت · أكبر من 250=1","blocker":false,"fix":"Blogger: اضغط الصورة قبل الرفع (WebP أو JPEG بجودة 80)."},{"id":"5.5","stage":5,"title":"لا توجد ملفات تعطل تحميل المحتوى","status":"fail","evidence":"سكربتات رأس=2 · ستايلات=3","blocker":false,"fix":"Blogger: شيل الأدوات الزايدة من القالب، وخلي السكربتات defer."},{"id":"5.6","stage":5,"title":"LCP لا يتجاوز 2.5 ثانية","status":"not measured","evidence":"PageSpeed Insights مش متاح في التشغيل ده — القياس محتاج مصدر بيانات حقيقي","blocker":false,"fix":"Blogger: اضغط صورة الغلاف وامنع تحميل الخطوط الزايدة."},{"id":"5.7","stage":5,"title":"INP لا يتجاوز 200 مللي ثانية","status":"not measured","evidence":"PageSpeed Insights مش متاح في التشغيل ده — القياس محتاج مصدر بيانات حقيقي","blocker":false,"fix":"Blogger: قلل سكربتات الإعلانات في أول التحميل."},{"id":"5.8","stage":5,"title":"CLS لا يتجاوز 0.1","status":"not measured","evidence":"PageSpeed Insights مش متاح في التشغيل ده — القياس محتاج مصدر بيانات حقيقي","blocker":false,"fix":"Blogger: حدد أبعاد الصور والمساحات الثابتة للإعلانات."},{"id":"5.9","stage":5,"title":"لا توجد إعلانات أو نوافذ تحجب المحتوى","status":"not measured","evidence":"توقيعات نصية في HTML الخام=['monetag', 'monetag', 'interstitial']؛ لا تنفيذ JavaScript ولا قياس لظهور إعلان أو حجبه للمحتوى","blocker":false,"fix":"Blogger: شيل صيغ الإعلانات التداخلية (vignette / anchor / popunder) من AdSense."},{"id":"6.1","stage":6,"title":"صفحة من نحن موجودة عند الحاجة","status":"fail","evidence":"صفحة من نحن: موجودة لكن غير مربوطة من الرئيسية ['https://bazaker-sah.blogspot.com/p/blog-page.html']","blocker":false,"fix":"Blogger: أنشئ صفحة /p/about.html واربطها في القائمة."},{"id":"6.2","stage":6,"title":"صفحة اتصل بنا أو وسيلة تواصل","status":"fail","evidence":"صفحة تواصل: موجودة لكن غير مربوطة من الرئيسية، ولا يوجد رابط تواصل مباشر من الرئيسية ['https://bazaker-sah.blogspot.com/p/blog-page_15.html']","blocker":false,"fix":"Blogger: أنشئ صفحة /p/contact.html."},{"id":"6.3","stage":6,"title":"سياسة الخصوصية موجودة عند الحاجة","status":"fail","evidence":"سياسة الخصوصية: موجودة لكن غير مربوطة من الرئيسية ['https://bazaker-sah.blogspot.com/p/blog-page_13.html']","blocker":false,"fix":"Blogger: أنشئ صفحة /p/privacy.html واربطها في الفوتر."},{"id":"6.4","stage":6,"title":"الشروط وإخلاء المسؤولية","status":"fail","evidence":"شروط أو إخلاء مسؤولية: موجودة لكن غير مربوطة من الرئيسية ['https://bazaker-sah.blogspot.com/p/blog-page_385.html']","blocker":false,"fix":"Blogger: أنشئ صفحة /p/terms.html."},{"id":"6.5","stage":6,"title":"بيانات المؤسسة أو الكاتب واضحة","status":"pass","evidence":"بيانات كاتب/ناشر","blocker":false,"fix":"Blogger: اسم الكاتب في المقال وصفحة من نحن."},{"id":"6.6","stage":6,"title":"Schema مناسبة لنوع الصفحة","status":"pass","evidence":"أنواع schema=['BlogPosting', 'BreadcrumbList', 'ListItem', 'Organization', 'WebSite']","blocker":false,"fix":"Blogger: ضيف JSON-LD نوعه BlogPosting في القالب."},{"id":"6.7","stage":6,"title":"لا توجد بيانات منظمة مضللة","status":"pass","evidence":"تقييمات في schema=لا","blocker":false,"fix":"Blogger: شيل أي AggregateRating مزود من قالب أو إضافة."},{"id":"6.8","stage":6,"title":"المعلومات التجارية متسقة","status":"na","evidence":"محتوى تجاري=مفيش","blocker":false,"fix":"Blogger: راجع أي سعر مكتوب في مقال وطابقه بمصدره."}],"pages":[{"url":"https://bazaker-sah.blogspot.com/2026/12/blog-post_174.html","type":"blocked","type_label":"محجوبة — مش متقاسة","sitemap":"unmeasured","status":429,"eligible":false,"blocked":true,"reasons":[],"warnings":[{"id":"page.blocked","status":"not measured","title":"جوجل ردّ بحجب (429 / google.com/sorry) — الصفحة مش متقاسة، مش فاشلة","evidence":"status=429 بعد 3 محاولات backoff"}]},{"url":"https://bazaker-sah.blogspot.com/2026/12/blog-post_499.html","type":"blocked","type_label":"محجوبة — مش متقاسة","sitemap":"unmeasured","status":429,"eligible":false,"blocked":true,"reasons":[],"warnings":[{"id":"page.blocked","status":"not measured","title":"جوجل ردّ بحجب (429 / google.com/sorry) — الصفحة مش متقاسة، مش فاشلة","evidence":"status=429 بعد 3 محاولات backoff"}]},{"url":"https://bazaker-sah.blogspot.com/2026/12/blog-post_977.html","type":"blocked","type_label":"محجوبة — مش متقاسة","sitemap":"unmeasured","status":429,"eligible":false,"blocked":true,"reasons":[],"warnings":[{"id":"page.blocked","status":"not measured","title":"جوجل ردّ بحجب (429 / google.com/sorry) — الصفحة مش متقاسة، مش فاشلة","evidence":"status=429 بعد 3 محاولات backoff"}]},{"url":"https://bazaker-sah.blogspot.com/2026/12/blog-post_211.html","type":"article","type_label":"مقال","sitemap":"include_if_pass","status":200,"type_why":"قاعدة URL لبلوجر: ^/\\d{4}/\\d{2}/[^/]+\\.html$","eligible":false,"declared_type":null,"unclassified":false,"type_source":"url_rule","type_conflict":null,"passed_oq":11,"passed_oq_any":12,"body_words":821,"excluded_words":{"lists":355,"tables":0,"captions":16,"headings":77,"cta":0,"sources":56,"other":235,"total":739},"words":1350,"words_independent":1451,"count_mismatch":true,"title":"الهاتف أثناء المذاكرة: إيه اللي بيحصل لتركيزك؟ | عالم واحد","reasons":[{"id":"oq.1","title":"1200 كلمة على الأقل","status":"fail","evidence":"كلمات المتن التحريري=821 (الحد 1200) · مستثنى: قوايم 355، كابشن 16، عناوين 77، بعد عنوان المصادر 56، أخرى 235 (إجمالي 739)"},{"id":"2.5","title":"Googlebot يصل إلى المحتوى الأساسي","status":"fail","evidence":"Googlebot status=429 bytes=3067 من 124548"}],"warnings":[],"oq":{"oq.1":{"pass":false,"measured":true,"status":"fail","evidence":"كلمات المتن التحريري=821 (الحد 1200) · مستثنى: قوايم 355، كابشن 16، عناوين 77، بعد عنوان المصادر 56، أخرى 235 (إجمالي 739)"},"oq.2":{"pass":true,"measured":true,"status":"pass","evidence":"مؤسسات=6 ['frontiersin.org', 'learningscientists.org', 'plos.org', 'utexas.edu', 'wikimedia.org', 'wikipedia.org']"},"oq.3":{"pass":true,"measured":true,"status":"pass","evidence":"غير ويكيميديا=4 ['frontiersin.org', 'learningscientists.org', 'plos.org', 'utexas.edu']"},"oq.4":{"pass":true,"measured":true,"status":"pass","evidence":"روابط داخلية=12 · رابط الرئيسية=True"},"oq.5":{"pass":true,"measured":true,"status":"pass","evidence":"جملة × أو ÷ بناتج=True"},"oq.5b":{"pass":true,"measured":true,"status":"pass","evidence":"جملة بأي عملية بناتج=True"},"oq.6":{"pass":true,"measured":true,"status":"pass","evidence":"روابط ميتة (داخلي+خارجي)=لا"},"oq.7":{"pass":true,"measured":true,"status":"pass","evidence":"روابط داخلة=2"},"oq.8":{"pass":true,"measured":true,"status":"pass","evidence":"تكرار العنوان=1"},"oq.9":{"pass":true,"measured":true,"status":"pass","evidence":"canonical=https://bazaker-sah.blogspot.com/2026/12/blog-post_211.html"},"oq.10":{"pass":true,"measured":true,"status":"pass","evidence":"lang=ar dir=rtl"},"oq.11":{"pass":true,"measured":true,"status":"pass","evidence":"مصادر مميزة=11 · نطاقات فوق السقف 1=صفر"},"oq.12":{"pass":true,"measured":true,"status":"pass","evidence":"شكل واحد بـalt وصفي=True · صور=5 (المعلومة والترخيص مراجعة بشرية)"}},"calc_review":[{"sentence":"اقعية لجلسة مذاكرة 50 دقيقة، بفرضيات مكتوبة: كل بصّة على الموبايل = 30 ثانية للبصّة نفسها + 90 ثانية لإعادة التركيز على المهمة = دقيقتين","numbers":["50","30","90"],"units":["ثانية","دقيقة"],"sign":"=","ops":["+"]},{"sentence":"لو بصّيت كل 10 دقايق: 5 بصّات في الجلسة = 5 × 2 = 10 دقايق من الـ50 = 20% من الجلسة","numbers":["10","5","5","2","10","50","20"],"units":["%"],"sign":"=","ops":["×"]},{"sentence":"ولو حسبنا على مستوى الأسبوع: 4 جلسات يوميًا × 10 دقايق ضايعة = 40 دقيقة في اليوم = 280 دقيقة في الأسبوع = حوالي 4.7 ساعة","numbers":["4","10","40","280","4.7"],"units":["دقيقة","ساعة","يوم"],"sign":"=","ops":["×"]},{"sentence":"اليوم 6–7: قارن: 5 جلسات × 50 دقيقة = 250 دقيقة عمل صافي، مقابل 4 × 40 = 160 دقيقة قبل التجربة","numbers":["6","7","5","50","250","4","40","160"],"units":["دقيقة","مل"],"sign":"=","ops":["×"]},{"sentence":"card-tag[data-label]');for(var i=0;i<tags","numbers":["0"],"units":[],"sign":"=","ops":[]},{"sentence":"forEach(function(lab){var u='/feeds/posts/summary/-/'+encodeURIComponent(lab)+'?alt=json&max-results=6';fetch(u)","numbers":["6"],"units":[],"sign":"=","ops":["+"]}],"checks":{"oq.1":false,"oq.2":true,"oq.3":true,"oq.4":true,"oq.5":true,"oq.5b":true,"oq.6":true,"oq.7":true,"oq.8":true,"oq.9":true,"oq.10":true,"oq.11":true,"oq.12":true},"core":["oq.1","oq.2","oq.3","oq.4","oq.5","oq.6","oq.7","oq.8","oq.9","oq.10","oq.11","oq.12"]},{"url":"https://bazaker-sah.blogspot.com/2026/12/5.html","type":"article","type_label":"مقال","sitemap":"include_if_pass","status":200,"type_why":"قاعدة URL لبلوجر: ^/\\d{4}/\\d{2}/[^/]+\\.html$","eligible":false,"declared_type":null,"unclassified":false,"type_source":"url_rule","type_conflict":null,"passed_oq":11,"passed_oq_any":12,"body_words":852,"excluded_words":{"lists":405,"tables":0,"captions":23,"headings":79,"cta":0,"sources":29,"other":235,"total":771},"words":1409,"words_independent":1509,"count_mismatch":true,"title":"التسويف الدراسي: خطة 5 دقايق تخلّيك تبدأ | عالم واحد","reasons":[{"id":"oq.1","title":"1200 كلمة على الأقل","status":"fail","evidence":"كلمات المتن التحريري=852 (الحد 1200) · مستثنى: قوايم 405، كابشن 23، عناوين 79، بعد عنوان المصادر 29، أخرى 235 (إجمالي 771)"},{"id":"2.5","title":"Googlebot يصل إلى المحتوى الأساسي","status":"fail","evidence":"Googlebot status=429 bytes=3067 من 124548"}],"warnings":[],"oq":{"oq.1":{"pass":false,"measured":true,"status":"fail","evidence":"كلمات المتن التحريري=852 (الحد 1200) · مستثنى: قوايم 405، كابشن 23، عناوين 79، بعد عنوان المصادر 29، أخرى 235 (إجمالي 771)"},"oq.2":{"pass":true,"measured":true,"status":"pass","evidence":"مؤسسات=7 ['apa.org', 'mindtools.com', 'plos.org', 'uni-konstanz.de', 'utoronto.ca', 'wikimedia.org']"},"oq.3":{"pass":true,"measured":true,"status":"pass","evidence":"غير ويكيميديا=5 ['apa.org', 'mindtools.com', 'plos.org', 'uni-konstanz.de', 'utoronto.ca']"},"oq.4":{"pass":true,"measured":true,"status":"pass","evidence":"روابط داخلية=10 · رابط الرئيسية=True"},"oq.5":{"pass":true,"measured":true,"status":"pass","evidence":"جملة × أو ÷ بناتج=True"},"oq.5b":{"pass":true,"measured":true,"status":"pass","evidence":"جملة بأي عملية بناتج=True"},"oq.6":{"pass":true,"measured":true,"status":"pass","evidence":"روابط ميتة (داخلي+خارجي)=لا"},"oq.7":{"pass":true,"measured":true,"status":"pass","evidence":"روابط داخلة=3"},"oq.8":{"pass":true,"measured":true,"status":"pass","evidence":"تكرار العنوان=1"},"oq.9":{"pass":true,"measured":true,"status":"pass","evidence":"canonical=https://bazaker-sah.blogspot.com/2026/12/5.html"},"oq.10":{"pass":true,"measured":true,"status":"pass","evidence":"lang=ar dir=rtl"},"oq.11":{"pass":true,"measured":true,"status":"pass","evidence":"مصادر مميزة=12 · نطاقات فوق السقف 1=صفر"},"oq.12":{"pass":true,"measured":true,"status":"pass","evidence":"شكل واحد بـalt وصفي=True · صور=5 (المعلومة والترخيص مراجعة بشرية)"}},"calc_review":[{"sentence":"بدون قاعدة البدء: بتنجح في البدء في 2 من 5 جلسات = 40% → 2 × 50 = 100 دقيقة أسبوعيًا","numbers":["2","5","40","2","50","100"],"units":["%","دقيقة"],"sign":"=","ops":["×"]},{"sentence":"مع قاعدة 5 دقايق: بتنجح في البدء في 4 من 5 = 80% → 4 × 50 = 200 دقيقة أسبوعيًا","numbers":["5","4","5","80","4","50","200"],"units":["%","دقيقة"],"sign":"=","ops":["×"]},{"sentence":"الفرق = 100 دقيقة في الأسبوع = 400 دقيقة في الشهر (100 × 4) = حوالي 6.7 ساعة","numbers":["100","400","100","4","6.7"],"units":["دقيقة","ساعة"],"sign":"=","ops":["×"]},{"sentence":"card-tag[data-label]');for(var i=0;i<tags","numbers":["0"],"units":[],"sign":"=","ops":[]},{"sentence":"forEach(function(lab){var u='/feeds/posts/summary/-/'+encodeURIComponent(lab)+'?alt=json&max-results=6';fetch(u)","numbers":["6"],"units":[],"sign":"=","ops":["+"]}],"checks":{"oq.1":false,"oq.2":true,"oq.3":true,"oq.4":true,"oq.5":true,"oq.5b":true,"oq.6":true,"oq.7":true,"oq.8":true,"oq.9":true,"oq.10":true,"oq.11":true,"oq.12":true},"core":["oq.1","oq.2","oq.3","oq.4","oq.5","oq.6","oq.7","oq.8","oq.9","oq.10","oq.11","oq.12"]},{"url":"https://bazaker-sah.blogspot.com/2026/12/blog-post_166.html","type":"article","type_label":"مقال","sitemap":"include_if_pass","status":200,"type_why":"قاعدة URL لبلوجر: ^/\\d{4}/\\d{2}/[^/]+\\.html$","eligible":false,"declared_type":null,"unclassified":false,"type_source":"url_rule","type_conflict":null,"passed_oq":11,"passed_oq_any":12,"body_words":791,"excluded_words":{"lists":264,"tables":25,"captions":23,"headings":54,"cta":0,"sources":29,"other":235,"total":630},"words":1216,"words_independent":1420,"count_mismatch":true,"title":"إزاي تنظم وقت المذاكرة: جدول أسبوعي بالأرقام | عالم واحد","reasons":[{"id":"oq.1","title":"1200 كلمة على الأقل","status":"fail","evidence":"كلمات المتن التحريري=791 (الحد 1200) · مستثنى: قوايم 264، جداول 25، كابشن 23، عناوين 54، بعد عنوان المصادر 29، أخرى 235 (إجمالي 630)"},{"id":"2.5","title":"Googlebot يصل إلى المحتوى الأساسي","status":"fail","evidence":"Googlebot status=429 bytes=3067 من 124548"}],"warnings":[],"oq":{"oq.1":{"pass":false,"measured":true,"status":"fail","evidence":"كلمات المتن التحريري=791 (الحد 1200) · مستثنى: قوايم 264، جداول 25، كابشن 23، عناوين 54، بعد عنوان المصادر 29، أخرى 235 (إجمالي 630)"},"oq.2":{"pass":true,"measured":true,"status":"pass","evidence":"مؤسسات=6 ['mdpi.com', 'mindtools.com', 'nih.gov', 'utoronto.ca', 'wikimedia.org', 'wikipedia.org']"},"oq.3":{"pass":true,"measured":true,"status":"pass","evidence":"غير ويكيميديا=4 ['mdpi.com', 'mindtools.com', 'nih.gov', 'utoronto.ca']"},"oq.4":{"pass":true,"measured":true,"status":"pass","evidence":"روابط داخلية=10 · رابط الرئيسية=True"},"oq.5":{"pass":true,"measured":true,"status":"pass","evidence":"جملة × أو ÷ بناتج=True"},"oq.5b":{"pass":true,"measured":true,"status":"pass","evidence":"جملة بأي عملية بناتج=True"},"oq.6":{"pass":true,"measured":true,"status":"pass","evidence":"روابط ميتة (داخلي+خارجي)=لا"},"oq.7":{"pass":true,"measured":true,"status":"pass","evidence":"روابط داخلة=1"},"oq.8":{"pass":true,"measured":true,"status":"pass","evidence":"تكرار العنوان=1"},"oq.9":{"pass":true,"measured":true,"status":"pass","evidence":"canonical=https://bazaker-sah.blogspot.com/2026/12/blog-post_166.html"},"oq.10":{"pass":true,"measured":true,"status":"pass","evidence":"lang=ar dir=rtl"},"oq.11":{"pass":true,"measured":true,"status":"pass","evidence":"مصادر مميزة=11 · نطاقات فوق السقف 1=صفر"},"oq.12":{"pass":true,"measured":true,"status":"pass","evidence":"شكل واحد بـalt وصفي=True · صور=5 (المعلومة والترخيص مراجعة بشرية)"}},"calc_review":[{"sentence":"الرقم الأهم: البرنامج كان 8 أسابيع × 80 دقيقة = 640 دقيقة إجمالًا، يعني أقل من 11 ساعة موزعة على شهرين، وده كفاية لتغيير مسار","numbers":["8","80","640","11"],"units":["جم","دقيقة","ساعة"],"sign":"=","ops":["×"]},{"sentence":"الخطوة 1 — الميزانية: 7 أيام × 3 ساعات = 21 ساعة أسبوعيًا","numbers":["1","7","3","21"],"units":["أيام","ساعات","ساعة"],"sign":"=","ops":["×"]},{"sentence":"الأسبوعية عدد جلسات 50 دقيقة مادة 1 25% 4.73 (≈ 4 س 45 د) 6 مادة 2 20% 3.78 (≈ 3 س 47 د) 4-5 مادة 3 20% 3.78 (≈ 3 س 47 د) 4-5 مادة 4 15% 2.84 (≈ 2 س 50 د) 3 مادة 5 10% 1.89 (≈ 1 س 5","numbers":["50","1","25","4.73","4","45","6","2","20","3.78","3","47","4","5","3","20","3.78","3","47","4","5","4","15","2.84","2","50","3","5","10","1.89","1","5"],"units":["%","دقيقة"],"sign":"≈","ops":[]},{"sentence":"10% 1.89 (≈ 1 س 53 د) 2 الإجمالي 100% 18.9 ساعة ≈ 22 جلسة الخطوة 4 — المتوسط اليومي: 18.9 ÷ 7 = 2.7 ساعة في اليوم","numbers":["10","1.89","1","53","2","100","18.9","22","4","18.9","7","2.7"],"units":["%","جم","ساعة","يوم"],"sign":"≈","ops":["÷"]},{"sentence":"الخطوة 5 — التحقق: 22 جلسة × 50 دقيقة = 1100 دقيقة = 18.3 ساعة، قريب من 18.9، والباقي 0.6 ساعة تتحسب كجلسة مراجعة قصير","numbers":["5","22","50","1100","18.3","18.9","0.6"],"units":["دقيقة","ساعة"],"sign":"=","ops":["×"]},{"sentence":"مجموع الأيام = 3 + 5 + 7 = 15","numbers":["3","5","7","15"],"units":[],"sign":"=","ops":["+"]}],"checks":{"oq.1":false,"oq.2":true,"oq.3":true,"oq.4":true,"oq.5":true,"oq.5b":true,"oq.6":true,"oq.7":true,"oq.8":true,"oq.9":true,"oq.10":true,"oq.11":true,"oq.12":true},"core":["oq.1","oq.2","oq.3","oq.4","oq.5","oq.6","oq.7","oq.8","oq.9","oq.10","oq.11","oq.12"]},{"url":"https://bazaker-sah.blogspot.com/2026/12/blog-post_301.html","type":"article","type_label":"مقال","sitemap":"include_if_pass","status":200,"type_why":"قاعدة URL لبلوجر: ^/\\d{4}/\\d{2}/[^/]+\\.html$","eligible":false,"declared_type":null,"unclassified":false,"type_source":"url_rule","type_conflict":null,"passed_oq":11,"passed_oq_any":12,"body_words":782,"excluded_words":{"lists":421,"tables":0,"captions":14,"headings":66,"cta":0,"sources":29,"other":235,"total":765},"words":1330,"words_independent":1447,"count_mismatch":true,"title":"النوم والذاكرة: إيه اللي بيحصل في مخك قبل الامتحان؟ | عالم واحد","reasons":[{"id":"oq.1","title":"1200 كلمة على الأقل","status":"fail","evidence":"كلمات المتن التحريري=782 (الحد 1200) · مستثنى: قوايم 421، كابشن 14، عناوين 66، بعد عنوان المصادر 29، أخرى 235 (إجمالي 765)"},{"id":"2.5","title":"Googlebot يصل إلى المحتوى الأساسي","status":"fail","evidence":"Googlebot status=429 bytes=3067 من 124548"}],"warnings":[],"oq":{"oq.1":{"pass":false,"measured":true,"status":"fail","evidence":"كلمات المتن التحريري=782 (الحد 1200) · مستثنى: قوايم 421، كابشن 14، عناوين 66، بعد عنوان المصادر 29، أخرى 235 (إجمالي 765)"},"oq.2":{"pass":true,"measured":true,"status":"pass","evidence":"مؤسسات=7 ['cdc.gov', 'nature.com', 'nih.gov', 'sleepfoundation.org', 'who.int', 'wikimedia.org']"},"oq.3":{"pass":true,"measured":true,"status":"pass","evidence":"غير ويكيميديا=5 ['cdc.gov', 'nature.com', 'nih.gov', 'sleepfoundation.org', 'who.int']"},"oq.4":{"pass":true,"measured":true,"status":"pass","evidence":"روابط داخلية=10 · رابط الرئيسية=True"},"oq.5":{"pass":true,"measured":true,"status":"pass","evidence":"جملة × أو ÷ بناتج=True"},"oq.5b":{"pass":true,"measured":true,"status":"pass","evidence":"جملة بأي عملية بناتج=True"},"oq.6":{"pass":true,"measured":true,"status":"pass","evidence":"روابط ميتة (داخلي+خارجي)=لا"},"oq.7":{"pass":true,"measured":true,"status":"pass","evidence":"روابط داخلة=1"},"oq.8":{"pass":true,"measured":true,"status":"pass","evidence":"تكرار العنوان=1"},"oq.9":{"pass":true,"measured":true,"status":"pass","evidence":"canonical=https://bazaker-sah.blogspot.com/2026/12/blog-post_301.html"},"oq.10":{"pass":true,"measured":true,"status":"pass","evidence":"lang=ar dir=rtl"},"oq.11":{"pass":true,"measured":true,"status":"pass","evidence":"مصادر مميزة=12 · نطاقات فوق السقف 1=صفر"},"oq.12":{"pass":true,"measured":true,"status":"pass","evidence":"شكل واحد بـalt وصفي=True · صور=4 (المعلومة والترخيص مراجعة بشرية)"}},"calc_review":[{"sentence":"النوم الفعلي: 6 ساعات × 5 ليالي = 30 ساعة","numbers":["6","5","30"],"units":["ساعات","ساعة"],"sign":"=","ops":["×"]},{"sentence":"الاحتياج في نفس المدة: 8 × 5 = 40 ساعة","numbers":["8","5","40"],"units":["ساعة"],"sign":"=","ops":["×"]},{"sentence":"دين النوم = 40 − 30 = 10 ساعات","numbers":["40","30","10"],"units":["ساعات"],"sign":"=","ops":["−"]},{"sentence":"ولو نام 6 ساعات بدل 8 لمدة أسبوع دراسة، الدين 2 × 7 = 14 ساعة، يعني ليلة كاملة ونص زيادة محتاجة تعويض — والتعويض مش بيحصل في ليلة واحدة","numbers":["6","8","2","7","14"],"units":["ساعات","ساعة"],"sign":"=","ops":["×"]},{"sentence":"بسيط: لو بتنام 6 ساعات في الليلة وبتاخد قيلولة 20 دقيقة كل يوم، إجمالي نومك الأسبوعي = (6 × 7) + (0.33 × 7) ≈ 44.3 ساعة، مقابل احتياج 56 ساعة (8 × 7)","numbers":["6","20","6","7","0.33","7","44.3","56","8","7"],"units":["دقيقة","ساعات","ساعة","يوم"],"sign":"≈","ops":["+","×"]},{"sentence":"card-tag[data-label]');for(var i=0;i<tags","numbers":["0"],"units":[],"sign":"=","ops":[]}],"checks":{"oq.1":false,"oq.2":true,"oq.3":true,"oq.4":true,"oq.5":true,"oq.5b":true,"oq.6":true,"oq.7":true,"oq.8":true,"oq.9":true,"oq.10":true,"oq.11":true,"oq.12":true},"core":["oq.1","oq.2","oq.3","oq.4","oq.5","oq.6","oq.7","oq.8","oq.9","oq.10","oq.11","oq.12"]},{"url":"https://bazaker-sah.blogspot.com/2026/12/blog-post_273.html","type":"article","type_label":"مقال","sitemap":"include_if_pass","status":200,"type_why":"قاعدة URL لبلوجر: ^/\\d{4}/\\d{2}/[^/]+\\.html$","eligible":false,"declared_type":null,"unclassified":false,"type_source":"url_rule","type_conflict":null,"passed_oq":11,"passed_oq_any":12,"body_words":862,"excluded_words":{"lists":329,"tables":0,"captions":16,"headings":70,"cta":0,"sources":29,"other":235,"total":679},"words":1345,"words_independent":1460,"count_mismatch":true,"title":"الاستذكار النشط مقابل إعادة القراءة: إيه اللي بيثبّت المعلومة؟ | عالم واحد","reasons":[{"id":"oq.1","title":"1200 كلمة على الأقل","status":"fail","evidence":"كلمات المتن التحريري=862 (الحد 1200) · مستثنى: قوايم 329، كابشن 16، عناوين 70، بعد عنوان المصادر 29، أخرى 235 (إجمالي 679)"},{"id":"2.5","title":"Googlebot يصل إلى المحتوى الأساسي","status":"fail","evidence":"Googlebot status=429 bytes=3067 من 124548"}],"warnings":[],"oq":{"oq.1":{"pass":false,"measured":true,"status":"fail","evidence":"كلمات المتن التحريري=862 (الحد 1200) · مستثنى: قوايم 329، كابشن 16، عناوين 70، بعد عنوان المصادر 29، أخرى 235 (إجمالي 679)"},"oq.2":{"pass":true,"measured":true,"status":"pass","evidence":"مؤسسات=6 ['ecu.edu', 'plos.org', 'purdue.edu', 'retrievalpractice.org', 'wikimedia.org', 'wikipedia.org']"},"oq.3":{"pass":true,"measured":true,"status":"pass","evidence":"غير ويكيميديا=4 ['ecu.edu', 'plos.org', 'purdue.edu', 'retrievalpractice.org']"},"oq.4":{"pass":true,"measured":true,"status":"pass","evidence":"روابط داخلية=10 · رابط الرئيسية=True"},"oq.5":{"pass":true,"measured":true,"status":"pass","evidence":"جملة × أو ÷ بناتج=True"},"oq.5b":{"pass":true,"measured":true,"status":"pass","evidence":"جملة بأي عملية بناتج=True"},"oq.6":{"pass":true,"measured":true,"status":"pass","evidence":"روابط ميتة (داخلي+خارجي)=لا"},"oq.7":{"pass":true,"measured":true,"status":"pass","evidence":"روابط داخلة=2"},"oq.8":{"pass":true,"measured":true,"status":"pass","evidence":"تكرار العنوان=1"},"oq.9":{"pass":true,"measured":true,"status":"pass","evidence":"canonical=https://bazaker-sah.blogspot.com/2026/12/blog-post_273.html"},"oq.10":{"pass":true,"measured":true,"status":"pass","evidence":"lang=ar dir=rtl"},"oq.11":{"pass":true,"measured":true,"status":"pass","evidence":"مصادر مميزة=11 · نطاقات فوق السقف 1=صفر"},"oq.12":{"pass":true,"measured":true,"status":"pass","evidence":"شكل واحد بـalt وصفي=True · صور=5 (المعلومة والترخيص مراجعة بشرية)"}},"calc_review":[{"sentence":"الفصل الدراسي (نفس المحتوى، 45 دقيقة قراءة أولى): الخطة أ — قراءة متكررة: 3 قراءات كاملة × 45 دقيقة = 135 دقيقة","numbers":["45","3","45","135"],"units":["دقيقة","مل"],"sign":"=","ops":["×"]},{"sentence":"الخطة ب — استذكار نشط: قراءة واحدة 45 دقيقة + 3 جلسات استدعاء × 15 دقيقة = 45 + 45 = 90 دقيقة","numbers":["45","3","15","45","45","90"],"units":["دقيقة"],"sign":"=","ops":["+","×"]},{"sentence":"الخطة ب توفّر 45 دقيقة، يعني 33% أقل من وقت الخطة أ (45 ÷ 135 = 0.33)","numbers":["45","33","45","135","0.33"],"units":["%","دقيقة"],"sign":"=","ops":["÷"]},{"sentence":"م التجربة (56% استدعاء مقابل 42% بعد أسبوع)، نقدر نحسب «الاحتفاظ لكل دقيقة»: الخطة ب = 56 ÷ 90 = 0.62 نقطة لكل دقيقة ، والخطة أ = 42 ÷ 135 = 0.31 نقطة لكل دقيقة","numbers":["56","42","56","90","0.62","42","135","0.31"],"units":["%"],"sign":"=","ops":["÷"]},{"sentence":"اشترك في قناة لماذا ننسى ولو حسبنا الفرق بعد أسبوع: 56 − 42 = 14 نقطة مئوية، أي زيادة نسبية 33٪ (14 ÷ 42) لصالح الاستدعاء، والفرق بيكبر مع الوقت م","numbers":["56","42","14","33","14","42"],"units":[],"sign":"=","ops":["÷","−"]},{"sentence":"مدة الجلسة = عدد الأسئلة × (وقت المحاولة + وقت التصحيح) = 6 × (1.5 + 1.5) = 18 دقيقة","numbers":["6","1.5","1.5","18"],"units":["دقيقة"],"sign":"=","ops":["+","×"]}],"checks":{"oq.1":false,"oq.2":true,"oq.3":true,"oq.4":true,"oq.5":true,"oq.5b":true,"oq.6":true,"oq.7":true,"oq.8":true,"oq.9":true,"oq.10":true,"oq.11":true,"oq.12":true},"core":["oq.1","oq.2","oq.3","oq.4","oq.5","oq.6","oq.7","oq.8","oq.9","oq.10","oq.11","oq.12"]},{"url":"https://bazaker-sah.blogspot.com/2026/12/blog-post_13.html","type":"article","type_label":"مقال","sitemap":"include_if_pass","status":200,"type_why":"قاعدة URL لبلوجر: ^/\\d{4}/\\d{2}/[^/]+\\.html$","eligible":false,"declared_type":null,"unclassified":false,"type_source":"url_rule","type_conflict":null,"passed_oq":11,"passed_oq_any":12,"body_words":825,"excluded_words":{"lists":341,"tables":24,"captions":23,"headings":69,"cta":0,"sources":29,"other":235,"total":721},"words":1349,"words_independent":1504,"count_mismatch":true,"title":"طريقة بومودورو: كم دقيقة تركيز فعلًا في الساعة؟ | عالم واحد","reasons":[{"id":"oq.1","title":"1200 كلمة على الأقل","status":"fail","evidence":"كلمات المتن التحريري=825 (الحد 1200) · مستثنى: قوايم 341، جداول 24، كابشن 23، عناوين 69، بعد عنوان المصادر 29، أخرى 235 (إجمالي 721)"},{"id":"2.5","title":"Googlebot يصل إلى المحتوى الأساسي","status":"fail","evidence":"Googlebot status=429 bytes=3067 من 124548"}],"warnings":[],"oq":{"oq.1":{"pass":false,"measured":true,"status":"fail","evidence":"كلمات المتن التحريري=825 (الحد 1200) · مستثنى: قوايم 341، جداول 24، كابشن 23، عناوين 69، بعد عنوان المصادر 29، أخرى 235 (إجمالي 721)"},"oq.2":{"pass":true,"measured":true,"status":"pass","evidence":"مؤسسات=6 ['asana.com', 'plos.org', 'pomodorotechnique.com', 'todoist.com', 'wikimedia.org', 'wikipedia.org']"},"oq.3":{"pass":true,"measured":true,"status":"pass","evidence":"غير ويكيميديا=4 ['asana.com', 'plos.org', 'pomodorotechnique.com', 'todoist.com']"},"oq.4":{"pass":true,"measured":true,"status":"pass","evidence":"روابط داخلية=10 · رابط الرئيسية=True"},"oq.5":{"pass":true,"measured":true,"status":"pass","evidence":"جملة × أو ÷ بناتج=True"},"oq.5b":{"pass":true,"measured":true,"status":"pass","evidence":"جملة بأي عملية بناتج=True"},"oq.6":{"pass":true,"measured":true,"status":"pass","evidence":"روابط ميتة (داخلي+خارجي)=لا"},"oq.7":{"pass":true,"measured":true,"status":"pass","evidence":"روابط داخلة=4"},"oq.8":{"pass":true,"measured":true,"status":"pass","evidence":"تكرار العنوان=1"},"oq.9":{"pass":true,"measured":true,"status":"pass","evidence":"canonical=https://bazaker-sah.blogspot.com/2026/12/blog-post_13.html"},"oq.10":{"pass":true,"measured":true,"status":"pass","evidence":"lang=ar dir=rtl"},"oq.11":{"pass":true,"measured":true,"status":"pass","evidence":"مصادر مميزة=11 · نطاقات فوق السقف 1=صفر"},"oq.12":{"pass":true,"measured":true,"status":"pass","evidence":"شكل واحد بـalt وصفي=True · صور=5 (المعلومة والترخيص مراجعة بشرية)"}},"calc_review":[{"sentence":"حساب خاص: كام دقيقة تركيز فعلًا؟ هحسب على كمية عمل ثابتة: 10 موضوعات × 25 دقيقة = 250 دقيقة عمل صافي","numbers":["10","25","250"],"units":["دقيقة","مل"],"sign":"=","ops":["×"]},{"sentence":"والمقارنة بين ثلاث إعدادات، والطريقة: عدد الدورات = 250 ÷ مدة العمل في الدورة، ثم وقت الراحات = عدد الراحات × مدة الراحة، ثم الوقت الكلي = 250 + وق","numbers":["250","250"],"units":["مل"],"sign":"=","ops":["+","×","÷"]},{"sentence":"الإعداد عدد الدورات وقت الراحات الوقت الكلي وقت ضايع 25 عمل / 5 راحة 10 9 × 5 = 45 دقيقة 295 دقيقة (4 ساعات و55 دقيقة) 18% 50 عمل / 10 راحة 5 5 × 10 = 50 دقيقة 300 د","numbers":["25","5","10","9","5","45","295","4","55","18","50","10","5","5","10","50","300"],"units":["%","دقيقة","ساعات","مل"],"sign":"=","ops":["×"]},{"sentence":"قيقة (5 ساعات) 20% 45 عمل / 15 راحة 5.5 5 × 15 = 75 دقيقة 325 دقيقة (5 ساعات و25 دقيقة) 30% قراءة الجدول: نفس الـ250 دقيقة عمل بتكلفك","numbers":["5","20","45","15","5.5","5","15","75","325","5","25","30","250"],"units":["%","دقيقة","ساعات","مل"],"sign":"=","ops":["×"]},{"sentence":"card-tag[data-label]');for(var i=0;i<tags","numbers":["0"],"units":[],"sign":"=","ops":[]},{"sentence":"forEach(function(lab){var u='/feeds/posts/summary/-/'+encodeURIComponent(lab)+'?alt=json&max-results=6';fetch(u)","numbers":["6"],"units":[],"sign":"=","ops":["+"]}],"checks":{"oq.1":false,"oq.2":true,"oq.3":true,"oq.4":true,"oq.5":true,"oq.5b":true,"oq.6":true,"oq.7":true,"oq.8":true,"oq.9":true,"oq.10":true,"oq.11":true,"oq.12":true},"core":["oq.1","oq.2","oq.3","oq.4","oq.5","oq.6","oq.7","oq.8","oq.9","oq.10","oq.11","oq.12"]},{"url":"https://bazaker-sah.blogspot.com/2026/12/blog-post.html","type":"article","type_label":"مقال","sitemap":"include_if_pass","status":200,"type_why":"قاعدة URL لبلوجر: ^/\\d{4}/\\d{2}/[^/]+\\.html$","eligible":false,"declared_type":null,"unclassified":false,"type_source":"url_rule","type_conflict":null,"passed_oq":11,"passed_oq_any":12,"body_words":1028,"excluded_words":{"lists":238,"tables":14,"captions":16,"headings":66,"cta":0,"sources":52,"other":235,"total":621},"words":1457,"words_independent":1585,"count_mismatch":true,"title":"لماذا تنسى ما ذاكرته؟ منحنى النسيان وحل المراجعة المتباعدة | عالم واحد","reasons":[{"id":"oq.1","title":"1200 كلمة على الأقل","status":"fail","evidence":"كلمات المتن التحريري=1028 (الحد 1200) · مستثنى: قوايم 238، جداول 14، كابشن 16، عناوين 66، بعد عنوان المصادر 52، أخرى 235 (إجمالي 621)"},{"id":"2.5","title":"Googlebot يصل إلى المحتوى الأساسي","status":"fail","evidence":"Googlebot status=429 bytes=3067 من 124548"}],"warnings":[],"oq":{"oq.1":{"pass":false,"measured":true,"status":"fail","evidence":"كلمات المتن التحريري=1028 (الحد 1200) · مستثنى: قوايم 238، جداول 14، كابشن 16، عناوين 66، بعد عنوان المصادر 52، أخرى 235 (إجمالي 621)"},"oq.2":{"pass":true,"measured":true,"status":"pass","evidence":"مؤسسات=7 ['apa.org', 'gwern.net', 'nature.com', 'nih.gov', 'supermemo.guru', 'wikimedia.org']"},"oq.3":{"pass":true,"measured":true,"status":"pass","evidence":"غير ويكيميديا=5 ['apa.org', 'gwern.net', 'nature.com', 'nih.gov', 'supermemo.guru']"},"oq.4":{"pass":true,"measured":true,"status":"pass","evidence":"روابط داخلية=11 · رابط الرئيسية=True"},"oq.5":{"pass":true,"measured":true,"status":"pass","evidence":"جملة × أو ÷ بناتج=True"},"oq.5b":{"pass":true,"measured":true,"status":"pass","evidence":"جملة بأي عملية بناتج=True"},"oq.6":{"pass":true,"measured":true,"status":"pass","evidence":"روابط ميتة (داخلي+خارجي)=لا"},"oq.7":{"pass":true,"measured":true,"status":"pass","evidence":"روابط داخلة=5"},"oq.8":{"pass":true,"measured":true,"status":"pass","evidence":"تكرار العنوان=1"},"oq.9":{"pass":true,"measured":true,"status":"pass","evidence":"canonical=https://bazaker-sah.blogspot.com/2026/12/blog-post.html"},"oq.10":{"pass":true,"measured":true,"status":"pass","evidence":"lang=ar dir=rtl"},"oq.11":{"pass":true,"measured":true,"status":"pass","evidence":"مصادر مميزة=12 · نطاقات فوق السقف 1=صفر"},"oq.12":{"pass":true,"measured":true,"status":"pass","evidence":"شكل واحد بـalt وصفي=True · صور=5 (المعلومة والترخيص مراجعة بشرية)"}},"calc_review":[{"sentence":"الخطة أ — «اقرا تاني» (حشو): 3 قراءات كاملة في نفس اليوم = 3 × 40 = 120 دقيقة ، وبعدها مفيش مراجعة منظمة","numbers":["3","3","40","120"],"units":["دقيقة","مل"],"sign":"=","ops":["×"]},{"sentence":"قيقة مراجعة 3 15 12 دقيقة مراجعة 4 22 12 دقيقة مراجعة 5 29 12 دقيقة النتيجة: الخطة ب = 40 + (5 × 12) = 100 دقيقة ، مقابل 120 دقيقة للخطة أ","numbers":["3","15","12","4","22","12","5","29","12","40","5","12","100","120"],"units":["دقيقة"],"sign":"=","ops":["+","×"]},{"sentence":"والتعميم: لو عندك 6 مواد بنفس الحجم، التعلم الأول = 6 × 40 = 240 دقيقة (4 ساعات)، والمراجعات = 6 × 60 = 360 دقيقة (6 ساعات)","numbers":["6","6","40","240","4","6","60","360","6"],"units":["دقيقة","ساعات"],"sign":"=","ops":["×"]},{"sentence":"card-tag[data-label]');for(var i=0;i<tags","numbers":["0"],"units":[],"sign":"=","ops":[]},{"sentence":"forEach(function(lab){var u='/feeds/posts/summary/-/'+encodeURIComponent(lab)+'?alt=json&max-results=6';fetch(u)","numbers":["6"],"units":[],"sign":"=","ops":["+"]}],"checks":{"oq.1":false,"oq.2":true,"oq.3":true,"oq.4":true,"oq.5":true,"oq.5b":true,"oq.6":true,"oq.7":true,"oq.8":true,"oq.9":true,"oq.10":true,"oq.11":true,"oq.12":true},"core":["oq.1","oq.2","oq.3","oq.4","oq.5","oq.6","oq.7","oq.8","oq.9","oq.10","oq.11","oq.12"]}],"fingerprint":"bf097f1e7795c0a7:10","spec_hash":"f50ca47a07f6b7ff"}
+{
+ "url": "https://bazaker-sah.blogspot.com",
+ "platform": "blogger",
+ "checked_at": "2026-12-20T09:28:32+0000",
+ "checker_version": "1.10.13",
+ "pages_checked": 10,
+ "pages_discovered": 10,
+ "crawl": {
+  "found": 0,
+  "cut": false,
+  "seconds": 22.6,
+  "budget_s": 90,
+  "depth": 3
+ },
+ "google": {
+  "pass": 35,
+  "fail": 11,
+  "not_measured": 8,
+  "na": 2,
+  "pct": 76.1,
+  "band": {
+   "min": 60,
+   "key": "needs_fixes",
+   "label": "محتاج إصلاحات"
+  },
+  "blockers": [
+   {
+    "id": "2.5",
+    "title": "Googlebot يصل إلى المحتوى الأساسي",
+    "evidence": "Googlebot status=429 bytes=3067 من 124548",
+    "fix": "Blogger: شيل أي حجب جغرافي أو تحقق قبل المحتوى، وتأكد إن التعليقات مش بتخفي النص."
+   }
+  ]
+ },
+ "overqualified": {
+  "pages": 7,
+  "scope": "مقالات بس (type=article)",
+  "pages_all12": 0,
+  "pct": 0.0,
+  "pages_all12_confirmed": 0,
+  "pages_all12_any_operator": 0,
+  "pct_any_operator": 0.0,
+  "note": "all12 = صفر بنود فاشلة بين البنود المقيسة؛ confirmed = ومفيش بند غير مقيس كمان."
+ },
+ "gate": {
+  "merged_number": "مفيش رقم مدمج بالقصد: النتيجة مفصولة بالنوع في by_type",
+  "articles": {
+   "pages": 7,
+   "eligible": 0,
+   "pct": 0.0
+  },
+  "index_pages": {
+   "pages": 0,
+   "eligible": 0,
+   "pct": null
+  },
+  "service_pages": 0,
+  "by_type": {
+   "blocked": {
+    "pages": 3,
+    "pass": 0,
+    "fail": 3,
+    "not_measured": 0,
+    "unclassified": 0,
+    "type_conflicts": 0,
+    "note": "pass + fail + not_measured = الصفحات المقيسة؛ not_measured مش pass: الرقم ناقص لحد المراجعة."
+   },
+   "article": {
+    "pages": 7,
+    "pass": 0,
+    "fail": 7,
+    "not_measured": 0,
+    "unclassified": 0,
+    "type_conflicts": 0,
+    "note": "pass + fail + not_measured = الصفحات المقيسة؛ not_measured مش pass: الرقم ناقص لحد المراجعة."
+   }
+  },
+  "blocked_pages": 3,
+  "not_yet_article": {
+   "count": 7,
+   "why": [
+    {
+     "url": "https://bazaker-sah.blogspot.com/2026/12/blog-post_211.html",
+     "reasons": [
+      "oq.1",
+      "2.5"
+     ]
+    },
+    {
+     "url": "https://bazaker-sah.blogspot.com/2026/12/5.html",
+     "reasons": [
+      "oq.1",
+      "2.5"
+     ]
+    },
+    {
+     "url": "https://bazaker-sah.blogspot.com/2026/12/blog-post_166.html",
+     "reasons": [
+      "oq.1",
+      "2.5"
+     ]
+    },
+    {
+     "url": "https://bazaker-sah.blogspot.com/2026/12/blog-post_301.html",
+     "reasons": [
+      "oq.1",
+      "2.5"
+     ]
+    },
+    {
+     "url": "https://bazaker-sah.blogspot.com/2026/12/blog-post_273.html",
+     "reasons": [
+      "oq.1",
+      "2.5"
+     ]
+    },
+    {
+     "url": "https://bazaker-sah.blogspot.com/2026/12/blog-post_13.html",
+     "reasons": [
+      "oq.1",
+      "2.5"
+     ]
+    },
+    {
+     "url": "https://bazaker-sah.blogspot.com/2026/12/blog-post.html",
+     "reasons": [
+      "oq.1",
+      "2.5"
+     ]
+    }
+   ]
+  },
+  "criteria": [
+   "oq.1",
+   "oq.2",
+   "oq.3",
+   "oq.4",
+   "oq.5b",
+   "oq.6",
+   "oq.7",
+   "oq.8",
+   "oq.9",
+   "oq.10",
+   "oq.11",
+   "oq.12"
+  ],
+  "site_blocker_fails": [
+   "2.5"
+  ],
+  "warnings_note": "أي بند غير مقيس بيظهر كتحذير ومش بيأهل الصفحة تلقائيًا — الأهلية بتتحسب على المقيس بس، والباقي بيظهر في الشاشة."
+ },
+ "items": [
+  {
+   "id": "1.1",
+   "stage": 1,
+   "title": "الموقع يعمل دون أخطاء",
+   "status": "not measured",
+   "evidence": "الرئيسية 200 · الصفحات [429, 429, 429, 200, 200, 200, 200, 200, 200, 200] · 3 صفحة محجوبة 429 من جوجل: مش متقاسة مش فاشلة",
+   "blocker": true,
+   "fix": "Blogger: الإعدادات ← الأساسي، وتأكد إن المدونة مش محذوفة ولا معلّقة، وافتح كل صفحة من قائمة الصفحات."
+  },
+  {
+   "id": "1.2",
+   "stage": 1,
+   "title": "HTTPS وشهادة SSL سليمة",
+   "status": "pass",
+   "evidence": "https status=200 error=none",
+   "blocker": true,
+   "fix": "Blogger: الإعدادات ← HTTPS ← متاح: مفعّل."
+  },
+  {
+   "id": "1.3",
+   "stage": 1,
+   "title": "إصدار أساسي موحد للدومين",
+   "status": "pass",
+   "evidence": "www.bazaker-sah.blogspot.com status=0 final=https://www.bazaker-sah.blogspot.com/",
+   "blocker": false,
+   "fix": "Blogger: عنوان المدونة في الإعدادات هو المصدر الوحيد؛ شيل أي دومين مخصص مكرر."
+  },
+  {
+   "id": "1.4",
+   "stage": 1,
+   "title": "روابط HTTP تحول إلى HTTPS",
+   "status": "not measured",
+   "evidence": "http -> 429 http://www.google.com/sorry/index?continue=http://bazaker-sah.blogspot.com/&q=EgSHd-qIGO27ntkGIi3gXYEV6qpzs1iD5Degmx29ZtiRp7DTIvvyP8IsDG5b9ngPIremBIWydKF9eiQyAnJSWgFDYJLR-vG79OWjMg",
+   "blocker": true,
+   "fix": "Blogger: الإعدادات ← HTTPS ← إعادة التوجيه: مفعّل."
+  },
+  {
+   "id": "1.5",
+   "stage": 1,
+   "title": "لا توجد حلقات تحويل",
+   "status": "pass",
+   "evidence": "سلسلة التحويل: [0]",
+   "blocker": false,
+   "fix": "Blogger: شيل الدومين المخصص المكرر أو إعداد HTTPS المتعارض."
+  },
+  {
+   "id": "1.6",
+   "stage": 1,
+   "title": "السيرفر مستقر بلا أخطاء 5xx",
+   "status": "pass",
+   "evidence": "5xx=0 من 8 طلب",
+   "blocker": false,
+   "fix": "Blogger: أخطاء 5xx من المنصة نفسها؛ أعد الفحص بعد ساعة وسجّل النتيجة."
+  },
+  {
+   "id": "1.7",
+   "stage": 1,
+   "title": "الصفحات المهمة تعيد 200",
+   "status": "not measured",
+   "evidence": "الرئيسية 200 · الصفحات [429, 429, 429, 200, 200, 200, 200, 200, 200, 200] · sitemap ok",
+   "blocker": true,
+   "fix": "Blogger: تأكد إن كل مقال منشور (مش مسودة) وإن sitemap.xml بيرجع 200."
+  },
+  {
+   "id": "1.8",
+   "stage": 1,
+   "title": "لا صفحات أساسية تتطلب تسجيل دخول",
+   "status": "pass",
+   "evidence": "401/403=[]",
+   "blocker": true,
+   "fix": "Blogger: الإعدادات ← الخصوصية ← «مرئي لمحركات البحث»: مفعّل، والمدونة مش خاصة."
+  },
+  {
+   "id": "2.1",
+   "stage": 2,
+   "title": "robots.txt موجود أو إعداداته صحيحة",
+   "status": "pass",
+   "evidence": "مفيش robots.txt (404) ومفيش أي حجب — الافتراضي سماح",
+   "blocker": false,
+   "fix": "Blogger: robots.txt بيتولد تلقائيًا؛ إعدادات ← برامج الزحف: متحطش robots مخصص بيمنع."
+  },
+  {
+   "id": "2.2",
+   "stage": 2,
+   "title": "Robots.txt لا يمنع الصفحات المهمة",
+   "status": "pass",
+   "evidence": "Disallow=لا شيء",
+   "blocker": true,
+   "fix": "Blogger: إعدادات ← برامج الزحف والفهرسة ← robots.txt مخصص: شيل أي Disallow: /."
+  },
+  {
+   "id": "2.3",
+   "stage": 2,
+   "title": "لا يوجد Meta Noindex غير مقصود",
+   "status": "pass",
+   "evidence": "noindex على 0 صفحة مش مؤهلة من الأصل (مسموح) — مفيش صفحة مؤهلة عليها noindex",
+   "blocker": true,
+   "fix": "Blogger: إعدادات ← برامج الزحف ← رؤوس robots مخصصة: شيل noindex، وتأكد إن المدونة مش خاصة."
+  },
+  {
+   "id": "2.4",
+   "stage": 2,
+   "title": "لا يوجد X-Robots-Tag مانع",
+   "status": "pass",
+   "evidence": "X-Robots-Tag noindex=0",
+   "blocker": true,
+   "fix": "Blogger: مش بيتحكم فيه من المدونة؛ لو ظهر فاتصل بالدعم أو غيّر الدومين المخصص."
+  },
+  {
+   "id": "2.5",
+   "stage": 2,
+   "title": "Googlebot يصل إلى المحتوى الأساسي",
+   "status": "fail",
+   "evidence": "Googlebot status=429 bytes=3067 من 124548",
+   "blocker": true,
+   "fix": "Blogger: شيل أي حجب جغرافي أو تحقق قبل المحتوى، وتأكد إن التعليقات مش بتخفي النص."
+  },
+  {
+   "id": "2.6",
+   "stage": 2,
+   "title": "المحتوى الأساسي يظهر لمحرك البحث",
+   "status": "pass",
+   "evidence": "كلمات HTML الخام=12697 (لو الصفحة SPA يبقى محتاج تنفيذ JS)",
+   "blocker": true,
+   "fix": "Blogger: المحتوى في HTML أصلًا؛ لو الصفحة بتعتمد على جافاسكربت خارجي انقل النص للقالب."
+  },
+  {
+   "id": "2.7",
+   "stage": 2,
+   "title": "لا توجد أخطاء Canonical",
+   "status": "pass",
+   "evidence": "ناقص=لا · هوست مختلف=لا",
+   "blocker": true,
+   "fix": "Blogger: canonical بيتولد تلقائي؛ متحطش canonical يدوي على دومين تاني في القالب."
+  },
+  {
+   "id": "2.8",
+   "stage": 2,
+   "title": "كل صفحة أساسية تستخدم Canonical صحيح",
+   "status": "pass",
+   "evidence": "canonical مختلف: لا شيء",
+   "blocker": true,
+   "fix": "Blogger: لو canonical بيشاور على نسخة www والرابط بدونها، ظبط إعداد الدومين."
+  },
+  {
+   "id": "2.9",
+   "stage": 2,
+   "title": "لا صفحات مهمة محجوبة بإعدادات المنصة",
+   "status": "pass",
+   "evidence": "تركيب 2.3+2.4+robots+sitemap",
+   "blocker": true,
+   "fix": "Blogger: راجع الخصوصية وبرامج الزحف مع بعض؛ أي تعارض بينهم بيسد الفهرسة."
+  },
+  {
+   "id": "3.1",
+   "stage": 3,
+   "title": "يوجد Sitemap صحيح",
+   "status": "pass",
+   "evidence": "ملفات [200] · روابط 10",
+   "blocker": false,
+   "fix": "Blogger: sitemap.xml بيتولد تلقائي؛ اتأكد إنه بيرجع 200 وفيه المقالات."
+  },
+  {
+   "id": "3.2",
+   "stage": 3,
+   "title": "Sitemap يحتوي على الصفحات الأساسية فقط",
+   "status": "pass",
+   "evidence": "روابط غير محتوى=لا · مكرر=0",
+   "blocker": false,
+   "fix": "Blogger: استخدم /sitemap.xml الأساسي، وشيل خرائط الصفحات اليدوية الزايدة."
+  },
+  {
+   "id": "3.3",
+   "stage": 3,
+   "title": "الصفحات المهمة مرتبطة بروابط داخلية",
+   "status": "pass",
+   "evidence": "روابط داخلية لكل صفحة=[12, 10, 10, 10, 10, 10, 11]",
+   "blocker": false,
+   "fix": "Blogger: ضيف في كل مقال 3-5 روابط لمقالات تانية في نفس المدونة + رابط الرئيسية."
+  },
+  {
+   "id": "3.4",
+   "stage": 3,
+   "title": "لا توجد صفحات يتيمة مهمة",
+   "status": "pass",
+   "evidence": "10/10 من أحدث روابط الخريطة ليها رابط داخلي",
+   "blocker": false,
+   "fix": "Blogger: الصفحات الثابتة بتحتاج لينك في القائمة أو الفوتر."
+  },
+  {
+   "id": "3.5",
+   "stage": 3,
+   "title": "لا توجد روابط داخلية مكسورة",
+   "status": "pass",
+   "evidence": "فحص 19 داخلي + 40 خارجي · ميت=صفر · غير متحقق(حجب/رفض بوت)=22 · نطاقات بترفض البوتات=لا",
+   "blocker": false,
+   "fix": "Blogger: شيل الروابط المكسورة أو صحّح مسارها."
+  },
+  {
+   "id": "3.6",
+   "stage": 3,
+   "title": "لا توجد سلاسل تحويلات طويلة",
+   "status": "pass",
+   "evidence": "عدد القفزات=0",
+   "blocker": false,
+   "fix": "Blogger: اختار إعداد دومين واحد وHTTPS واحد بس."
+  },
+  {
+   "id": "3.7",
+   "stage": 3,
+   "title": "روابط URL واضحة وثابتة",
+   "status": "na",
+   "evidence": "لا ينطبق وفق شرط التطبيق في standards.json",
+   "blocker": false,
+   "fix": "للمدونات غير العربية: إعدادات المقال ← رابط مخصص، استخدم كلمة مفتاحية بدل الرقم. المدونة العربية التي عناوين مقالاتها بالعربية: لا يلزم تغيير الرابط المولّد."
+  },
+  {
+   "id": "3.8",
+   "stage": 3,
+   "title": "صفحات الفلاتر والبحث لا تنشئ تكرارًا",
+   "status": "fail",
+   "evidence": "/search محجوب=False",
+   "blocker": false,
+   "fix": "Blogger: robots الافتراضي بيحجب /search؛ متشيلهوش."
+  },
+  {
+   "id": "3.9",
+   "stage": 3,
+   "title": "التصنيفات والأقسام منظمة",
+   "status": "pass",
+   "evidence": "صفحة تصنيف 8%A7%D9%84%D8%AA%D8%B1%D9%83%D9%8A%D8%B2 = 200",
+   "blocker": false,
+   "fix": "Blogger: استخدم Labels وحط ليها روابط ظاهرة."
+  },
+  {
+   "id": "3.10",
+   "stage": 3,
+   "title": "توجد صفحة 404 مناسبة",
+   "status": "fail",
+   "evidence": "404 status=429 · صفحة بهوية الموقع=False",
+   "blocker": false,
+   "fix": "Blogger: الإعدادات ← الأخطاء والتحويلات ← صفحة 404 مخصصة."
+  },
+  {
+   "id": "4.1",
+   "stage": 4,
+   "title": "كل صفحة لها Title فريد",
+   "status": "pass",
+   "evidence": "8 عنوان مميز من 8",
+   "blocker": false,
+   "fix": "Blogger: عدّل عنوان كل مقال؛ متسيبش عنوان القالب الافتراضي."
+  },
+  {
+   "id": "4.2",
+   "stage": 4,
+   "title": "كل صفحة مهمة لها Meta Description مناسب",
+   "status": "pass",
+   "evidence": "وصف ناقص/قصير على: لا شيء",
+   "blocker": false,
+   "fix": "Blogger: الإعدادات ← ميتا الوسوم ← تفعيل وصف البحث، ووصف لكل مقال."
+  },
+  {
+   "id": "4.3",
+   "stage": 4,
+   "title": "يوجد H1 واضح",
+   "status": "pass",
+   "evidence": "صفحات مش فيها H1 واحد: لا شيء",
+   "blocker": false,
+   "fix": "Blogger: عنوان المقال H1، ومتشيلهوش من القالب."
+  },
+  {
+   "id": "4.4",
+   "stage": 4,
+   "title": "العناوين H2 وH3 منظمة",
+   "status": "pass",
+   "evidence": "H2/H3 لكل صفحة=[(15, 13), (15, 13), (13, 13), (13, 13), (15, 13), (14, 13), (14, 13)]",
+   "blocker": false,
+   "fix": "Blogger: استخدم H2 للأقسام وH3 للتفريعات."
+  },
+  {
+   "id": "4.5",
+   "stage": 4,
+   "title": "المحتوى أصلي ويقدم قيمة",
+   "status": "pass",
+   "evidence": "كلمات=[1350, 1409, 1216, 1330, 1345, 1349, 1457] · نصوص مكررة=0",
+   "blocker": false,
+   "fix": "Blogger: أعد كتابة أو استكمل المقال؛ مفيش لصق من مصدر."
+  },
+  {
+   "id": "4.6",
+   "stage": 4,
+   "title": "المحتوى يجيب عن نية البحث",
+   "status": "not measured",
+   "evidence": "نية البحث تحتاج مراجعة تحريرية؛ القياس الآلي مش دليل",
+   "blocker": false,
+   "fix": "Blogger: راجع المقال بعين السائل: إجابة مباشرة في أول فقرة."
+  },
+  {
+   "id": "4.7",
+   "stage": 4,
+   "title": "لا توجد صفحات فارغة",
+   "status": "pass",
+   "evidence": "صفحات تحت 300 كلمة=لا شيء",
+   "blocker": false,
+   "fix": "Blogger: احذف الصفحات الفارغة أو ادمجها."
+  },
+  {
+   "id": "4.8",
+   "stage": 4,
+   "title": "لا توجد مقالات منسوخة",
+   "status": "pass",
+   "evidence": "نصوص متطابقة بين الصفحات=0",
+   "blocker": false,
+   "fix": "Blogger: اكتب محتوى مختلف لكل مقال، حتى لو نفس الموضوع."
+  },
+  {
+   "id": "4.9",
+   "stage": 4,
+   "title": "الصور محسنة ولها Alt وصفي",
+   "status": "fail",
+   "evidence": "صور بـalt وصفي=14/34",
+   "blocker": false,
+   "fix": "Blogger: في محرر المقال، اضغط الصورة ← خصائص ← نص بديل وصفي."
+  },
+  {
+   "id": "4.10",
+   "stage": 4,
+   "title": "توجد روابط داخلية ذات صلة",
+   "status": "pass",
+   "evidence": "روابط داخلية لكل مقال=[12, 10, 10, 10, 10, 10, 11]",
+   "blocker": false,
+   "fix": "Blogger: ضيف 3 روابط لمقالات مرتبطة في نفس الموضوع."
+  },
+  {
+   "id": "4.11",
+   "stage": 4,
+   "title": "معلومات الكاتب أو الجهة الناشرة",
+   "status": "pass",
+   "evidence": "اسم كاتب/جهة ناشرة في schema أو رابط عن الموقع",
+   "blocker": false,
+   "fix": "Blogger: أضف صفحة «من نحن» واربطها، واسم الكاتب في المقال."
+  },
+  {
+   "id": "4.12",
+   "stage": 4,
+   "title": "مصادر موثوقة للموضوعات",
+   "status": "pass",
+   "evidence": "روابط خارجية لكل مقال=[14, 15, 14, 15, 14, 14, 17]",
+   "blocker": false,
+   "fix": "Blogger: ضيف مصدر واحد على الأقل لكل مقال، ورابط لصفحة المصدر."
+  },
+  {
+   "id": "5.1",
+   "stage": 5,
+   "title": "الموقع متوافق مع الهواتف",
+   "status": "pass",
+   "evidence": "viewport='width=device-width, initial-scale=1'",
+   "blocker": false,
+   "fix": "Blogger: القالب لازم يكون فيه وسم viewport؛ اختار قالب متجاوب."
+  },
+  {
+   "id": "5.2",
+   "stage": 5,
+   "title": "المحتوى الأساسي متاح على نسخة الهاتف",
+   "status": "fail",
+   "evidence": "موبايل status=429 كلمات=457 مقابل 162",
+   "blocker": false,
+   "fix": "Blogger: شيل أي بلوك «مش متاح على الموبايل» أو عناصر مخفية بالكامل."
+  },
+  {
+   "id": "5.3",
+   "stage": 5,
+   "title": "الصفحات سهلة الاستخدام والتنقل",
+   "status": "pass",
+   "evidence": "روابط تنقل=8 · روابط داخلية=5",
+   "blocker": false,
+   "fix": "Blogger: فعّل قائمة تنقل أو صفحات في الهيدر."
+  },
+  {
+   "id": "5.4",
+   "stage": 5,
+   "title": "الصور مضغوطة",
+   "status": "fail",
+   "evidence": "أحجام=[314, 80, 130, 126, 164] كيلوبايت · أكبر من 250=1",
+   "blocker": false,
+   "fix": "Blogger: اضغط الصورة قبل الرفع (WebP أو JPEG بجودة 80)."
+  },
+  {
+   "id": "5.5",
+   "stage": 5,
+   "title": "لا توجد ملفات تعطل تحميل المحتوى",
+   "status": "fail",
+   "evidence": "سكربتات رأس=2 · ستايلات=3",
+   "blocker": false,
+   "fix": "Blogger: شيل الأدوات الزايدة من القالب، وخلي السكربتات defer."
+  },
+  {
+   "id": "5.6",
+   "stage": 5,
+   "title": "LCP لا يتجاوز 2.5 ثانية",
+   "status": "not measured",
+   "evidence": "PageSpeed Insights مش متاح في التشغيل ده — القياس محتاج مصدر بيانات حقيقي",
+   "blocker": false,
+   "fix": "Blogger: اضغط صورة الغلاف وامنع تحميل الخطوط الزايدة."
+  },
+  {
+   "id": "5.7",
+   "stage": 5,
+   "title": "INP لا يتجاوز 200 مللي ثانية",
+   "status": "not measured",
+   "evidence": "PageSpeed Insights مش متاح في التشغيل ده — القياس محتاج مصدر بيانات حقيقي",
+   "blocker": false,
+   "fix": "Blogger: قلل سكربتات الإعلانات في أول التحميل."
+  },
+  {
+   "id": "5.8",
+   "stage": 5,
+   "title": "CLS لا يتجاوز 0.1",
+   "status": "not measured",
+   "evidence": "PageSpeed Insights مش متاح في التشغيل ده — القياس محتاج مصدر بيانات حقيقي",
+   "blocker": false,
+   "fix": "Blogger: حدد أبعاد الصور والمساحات الثابتة للإعلانات."
+  },
+  {
+   "id": "5.9",
+   "stage": 5,
+   "title": "لا توجد إعلانات أو نوافذ تحجب المحتوى",
+   "status": "not measured",
+   "evidence": "توقيعات نصية في HTML الخام=['monetag', 'monetag', 'interstitial']؛ لا تنفيذ JavaScript ولا قياس لظهور إعلان أو حجبه للمحتوى",
+   "blocker": false,
+   "fix": "Blogger: شيل صيغ الإعلانات التداخلية (vignette / anchor / popunder) من AdSense."
+  },
+  {
+   "id": "6.1",
+   "stage": 6,
+   "title": "صفحة من نحن موجودة عند الحاجة",
+   "status": "fail",
+   "evidence": "صفحة من نحن: موجودة لكن غير مربوطة من الرئيسية ['https://bazaker-sah.blogspot.com/p/blog-page.html']",
+   "blocker": false,
+   "fix": "Blogger: أنشئ صفحة /p/about.html واربطها في القائمة."
+  },
+  {
+   "id": "6.2",
+   "stage": 6,
+   "title": "صفحة اتصل بنا أو وسيلة تواصل",
+   "status": "fail",
+   "evidence": "صفحة تواصل: موجودة لكن غير مربوطة من الرئيسية، ولا يوجد رابط تواصل مباشر من الرئيسية ['https://bazaker-sah.blogspot.com/p/blog-page_15.html']",
+   "blocker": false,
+   "fix": "Blogger: أنشئ صفحة /p/contact.html."
+  },
+  {
+   "id": "6.3",
+   "stage": 6,
+   "title": "سياسة الخصوصية موجودة عند الحاجة",
+   "status": "fail",
+   "evidence": "سياسة الخصوصية: موجودة لكن غير مربوطة من الرئيسية ['https://bazaker-sah.blogspot.com/p/blog-page_13.html']",
+   "blocker": false,
+   "fix": "Blogger: أنشئ صفحة /p/privacy.html واربطها في الفوتر."
+  },
+  {
+   "id": "6.4",
+   "stage": 6,
+   "title": "الشروط وإخلاء المسؤولية",
+   "status": "fail",
+   "evidence": "شروط أو إخلاء مسؤولية: موجودة لكن غير مربوطة من الرئيسية ['https://bazaker-sah.blogspot.com/p/blog-page_385.html']",
+   "blocker": false,
+   "fix": "Blogger: أنشئ صفحة /p/terms.html."
+  },
+  {
+   "id": "6.5",
+   "stage": 6,
+   "title": "بيانات المؤسسة أو الكاتب واضحة",
+   "status": "pass",
+   "evidence": "بيانات كاتب/ناشر",
+   "blocker": false,
+   "fix": "Blogger: اسم الكاتب في المقال وصفحة من نحن."
+  },
+  {
+   "id": "6.6",
+   "stage": 6,
+   "title": "Schema مناسبة لنوع الصفحة",
+   "status": "pass",
+   "evidence": "أنواع schema=['BlogPosting', 'BreadcrumbList', 'ListItem', 'Organization', 'WebSite']",
+   "blocker": false,
+   "fix": "Blogger: ضيف JSON-LD نوعه BlogPosting في القالب."
+  },
+  {
+   "id": "6.7",
+   "stage": 6,
+   "title": "لا توجد بيانات منظمة مضللة",
+   "status": "pass",
+   "evidence": "تقييمات في schema=لا",
+   "blocker": false,
+   "fix": "Blogger: شيل أي AggregateRating مزود من قالب أو إضافة."
+  },
+  {
+   "id": "6.8",
+   "stage": 6,
+   "title": "المعلومات التجارية متسقة",
+   "status": "na",
+   "evidence": "محتوى تجاري=مفيش",
+   "blocker": false,
+   "fix": "Blogger: راجع أي سعر مكتوب في مقال وطابقه بمصدره."
+  }
+ ],
+ "pages": [
+  {
+   "url": "https://bazaker-sah.blogspot.com/2026/12/blog-post_174.html",
+   "type": "blocked",
+   "type_label": "محجوبة — مش متقاسة",
+   "sitemap": "unmeasured",
+   "status": 429,
+   "eligible": false,
+   "blocked": true,
+   "reasons": [],
+   "warnings": [
+    {
+     "id": "page.blocked",
+     "status": "not measured",
+     "title": "جوجل ردّ بحجب (429 / google.com/sorry) — الصفحة مش متقاسة، مش فاشلة",
+     "evidence": "status=429 بعد 3 محاولات backoff"
+    }
+   ]
+  },
+  {
+   "url": "https://bazaker-sah.blogspot.com/2026/12/blog-post_499.html",
+   "type": "blocked",
+   "type_label": "محجوبة — مش متقاسة",
+   "sitemap": "unmeasured",
+   "status": 429,
+   "eligible": false,
+   "blocked": true,
+   "reasons": [],
+   "warnings": [
+    {
+     "id": "page.blocked",
+     "status": "not measured",
+     "title": "جوجل ردّ بحجب (429 / google.com/sorry) — الصفحة مش متقاسة، مش فاشلة",
+     "evidence": "status=429 بعد 3 محاولات backoff"
+    }
+   ]
+  },
+  {
+   "url": "https://bazaker-sah.blogspot.com/2026/12/blog-post_977.html",
+   "type": "blocked",
+   "type_label": "محجوبة — مش متقاسة",
+   "sitemap": "unmeasured",
+   "status": 429,
+   "eligible": false,
+   "blocked": true,
+   "reasons": [],
+   "warnings": [
+    {
+     "id": "page.blocked",
+     "status": "not measured",
+     "title": "جوجل ردّ بحجب (429 / google.com/sorry) — الصفحة مش متقاسة، مش فاشلة",
+     "evidence": "status=429 بعد 3 محاولات backoff"
+    }
+   ]
+  },
+  {
+   "url": "https://bazaker-sah.blogspot.com/2026/12/blog-post_211.html",
+   "type": "article",
+   "type_label": "مقال",
+   "sitemap": "include_if_pass",
+   "status": 200,
+   "type_why": "قاعدة URL لبلوجر: ^/\\d{4}/\\d{2}/[^/]+\\.html$",
+   "eligible": false,
+   "declared_type": null,
+   "unclassified": false,
+   "type_source": "url_rule",
+   "type_conflict": null,
+   "passed_oq": 11,
+   "passed_oq_any": 12,
+   "body_words": 821,
+   "excluded_words": {
+    "lists": 355,
+    "tables": 0,
+    "captions": 16,
+    "headings": 77,
+    "cta": 0,
+    "sources": 56,
+    "other": 235,
+    "total": 739
+   },
+   "words": 1350,
+   "words_independent": 1451,
+   "count_mismatch": true,
+   "title": "الهاتف أثناء المذاكرة: إيه اللي بيحصل لتركيزك؟ | عالم واحد",
+   "reasons": [
+    {
+     "id": "2.5",
+     "title": "Googlebot يصل إلى المحتوى الأساسي",
+     "status": "fail",
+     "evidence": "Googlebot status=429 bytes=3067 من 124548"
+    },
+    {
+     "id": "oq.1",
+     "title": "1200 كلمة على الأقل",
+     "status": "fail",
+     "evidence": "كلمات المتن التحريري=821 (الحد 1200) · مستثنى: قوايم 355، كابشن 16، عناوين 77، بعد عنوان المصادر 56، أخرى 235 (إجمالي 739)"
+    }
+   ],
+   "warnings": [],
+   "oq": {
+    "oq.1": {
+     "pass": false,
+     "measured": true,
+     "status": "fail",
+     "evidence": "كلمات المتن التحريري=821 (الحد 1200) · مستثنى: قوايم 355، كابشن 16، عناوين 77، بعد عنوان المصادر 56، أخرى 235 (إجمالي 739)"
+    },
+    "oq.2": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "مؤسسات=6 ['frontiersin.org', 'learningscientists.org', 'plos.org', 'utexas.edu', 'wikimedia.org', 'wikipedia.org']"
+    },
+    "oq.3": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "غير ويكيميديا=4 ['frontiersin.org', 'learningscientists.org', 'plos.org', 'utexas.edu']"
+    },
+    "oq.4": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "روابط داخلية=12 · رابط الرئيسية=True"
+    },
+    "oq.5": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "جملة × أو ÷ بناتج=True"
+    },
+    "oq.5b": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "جملة بأي عملية بناتج=True"
+    },
+    "oq.6": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "روابط ميتة (داخلي+خارجي)=لا"
+    },
+    "oq.7": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "روابط داخلة=2"
+    },
+    "oq.8": {
+     "pass": true,
+     "evidence": "نفس العنوان على 1 موقع من 21 موقع متقاس"
+    },
+    "oq.9": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "canonical=https://bazaker-sah.blogspot.com/2026/12/blog-post_211.html"
+    },
+    "oq.10": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "lang=ar dir=rtl"
+    },
+    "oq.11": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "مصادر مميزة=11 · نطاقات فوق السقف 1=صفر"
+    },
+    "oq.12": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "شكل واحد بـalt وصفي=True · صور=5 (المعلومة والترخيص مراجعة بشرية)"
+    }
+   },
+   "calc_review": [
+    {
+     "sentence": "اقعية لجلسة مذاكرة 50 دقيقة، بفرضيات مكتوبة: كل بصّة على الموبايل = 30 ثانية للبصّة نفسها + 90 ثانية لإعادة التركيز على المهمة = دقيقتين",
+     "numbers": [
+      "50",
+      "30",
+      "90"
+     ],
+     "units": [
+      "ثانية",
+      "دقيقة"
+     ],
+     "sign": "=",
+     "ops": [
+      "+"
+     ]
+    },
+    {
+     "sentence": "لو بصّيت كل 10 دقايق: 5 بصّات في الجلسة = 5 × 2 = 10 دقايق من الـ50 = 20% من الجلسة",
+     "numbers": [
+      "10",
+      "5",
+      "5",
+      "2",
+      "10",
+      "50",
+      "20"
+     ],
+     "units": [
+      "%"
+     ],
+     "sign": "=",
+     "ops": [
+      "×"
+     ]
+    },
+    {
+     "sentence": "ولو حسبنا على مستوى الأسبوع: 4 جلسات يوميًا × 10 دقايق ضايعة = 40 دقيقة في اليوم = 280 دقيقة في الأسبوع = حوالي 4.7 ساعة",
+     "numbers": [
+      "4",
+      "10",
+      "40",
+      "280",
+      "4.7"
+     ],
+     "units": [
+      "دقيقة",
+      "ساعة",
+      "يوم"
+     ],
+     "sign": "=",
+     "ops": [
+      "×"
+     ]
+    },
+    {
+     "sentence": "اليوم 6–7: قارن: 5 جلسات × 50 دقيقة = 250 دقيقة عمل صافي، مقابل 4 × 40 = 160 دقيقة قبل التجربة",
+     "numbers": [
+      "6",
+      "7",
+      "5",
+      "50",
+      "250",
+      "4",
+      "40",
+      "160"
+     ],
+     "units": [
+      "دقيقة",
+      "مل"
+     ],
+     "sign": "=",
+     "ops": [
+      "×"
+     ]
+    },
+    {
+     "sentence": "card-tag[data-label]');for(var i=0;i<tags",
+     "numbers": [
+      "0"
+     ],
+     "units": [],
+     "sign": "=",
+     "ops": []
+    },
+    {
+     "sentence": "forEach(function(lab){var u='/feeds/posts/summary/-/'+encodeURIComponent(lab)+'?alt=json&max-results=6';fetch(u)",
+     "numbers": [
+      "6"
+     ],
+     "units": [],
+     "sign": "=",
+     "ops": [
+      "+"
+     ]
+    }
+   ],
+   "checks": {
+    "oq.1": false,
+    "oq.2": true,
+    "oq.3": true,
+    "oq.4": true,
+    "oq.5": true,
+    "oq.5b": true,
+    "oq.6": true,
+    "oq.7": true,
+    "oq.8": true,
+    "oq.9": true,
+    "oq.10": true,
+    "oq.11": true,
+    "oq.12": true
+   },
+   "core": [
+    "oq.1",
+    "oq.2",
+    "oq.3",
+    "oq.4",
+    "oq.5",
+    "oq.6",
+    "oq.7",
+    "oq.8",
+    "oq.9",
+    "oq.10",
+    "oq.11",
+    "oq.12"
+   ]
+  },
+  {
+   "url": "https://bazaker-sah.blogspot.com/2026/12/5.html",
+   "type": "article",
+   "type_label": "مقال",
+   "sitemap": "include_if_pass",
+   "status": 200,
+   "type_why": "قاعدة URL لبلوجر: ^/\\d{4}/\\d{2}/[^/]+\\.html$",
+   "eligible": false,
+   "declared_type": null,
+   "unclassified": false,
+   "type_source": "url_rule",
+   "type_conflict": null,
+   "passed_oq": 11,
+   "passed_oq_any": 12,
+   "body_words": 852,
+   "excluded_words": {
+    "lists": 405,
+    "tables": 0,
+    "captions": 23,
+    "headings": 79,
+    "cta": 0,
+    "sources": 29,
+    "other": 235,
+    "total": 771
+   },
+   "words": 1409,
+   "words_independent": 1509,
+   "count_mismatch": true,
+   "title": "التسويف الدراسي: خطة 5 دقايق تخلّيك تبدأ | عالم واحد",
+   "reasons": [
+    {
+     "id": "2.5",
+     "title": "Googlebot يصل إلى المحتوى الأساسي",
+     "status": "fail",
+     "evidence": "Googlebot status=429 bytes=3067 من 124548"
+    },
+    {
+     "id": "oq.1",
+     "title": "1200 كلمة على الأقل",
+     "status": "fail",
+     "evidence": "كلمات المتن التحريري=852 (الحد 1200) · مستثنى: قوايم 405، كابشن 23، عناوين 79، بعد عنوان المصادر 29، أخرى 235 (إجمالي 771)"
+    }
+   ],
+   "warnings": [],
+   "oq": {
+    "oq.1": {
+     "pass": false,
+     "measured": true,
+     "status": "fail",
+     "evidence": "كلمات المتن التحريري=852 (الحد 1200) · مستثنى: قوايم 405، كابشن 23، عناوين 79، بعد عنوان المصادر 29، أخرى 235 (إجمالي 771)"
+    },
+    "oq.2": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "مؤسسات=7 ['apa.org', 'mindtools.com', 'plos.org', 'uni-konstanz.de', 'utoronto.ca', 'wikimedia.org']"
+    },
+    "oq.3": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "غير ويكيميديا=5 ['apa.org', 'mindtools.com', 'plos.org', 'uni-konstanz.de', 'utoronto.ca']"
+    },
+    "oq.4": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "روابط داخلية=10 · رابط الرئيسية=True"
+    },
+    "oq.5": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "جملة × أو ÷ بناتج=True"
+    },
+    "oq.5b": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "جملة بأي عملية بناتج=True"
+    },
+    "oq.6": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "روابط ميتة (داخلي+خارجي)=لا"
+    },
+    "oq.7": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "روابط داخلة=3"
+    },
+    "oq.8": {
+     "pass": true,
+     "evidence": "نفس العنوان على 1 موقع من 21 موقع متقاس"
+    },
+    "oq.9": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "canonical=https://bazaker-sah.blogspot.com/2026/12/5.html"
+    },
+    "oq.10": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "lang=ar dir=rtl"
+    },
+    "oq.11": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "مصادر مميزة=12 · نطاقات فوق السقف 1=صفر"
+    },
+    "oq.12": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "شكل واحد بـalt وصفي=True · صور=5 (المعلومة والترخيص مراجعة بشرية)"
+    }
+   },
+   "calc_review": [
+    {
+     "sentence": "بدون قاعدة البدء: بتنجح في البدء في 2 من 5 جلسات = 40% → 2 × 50 = 100 دقيقة أسبوعيًا",
+     "numbers": [
+      "2",
+      "5",
+      "40",
+      "2",
+      "50",
+      "100"
+     ],
+     "units": [
+      "%",
+      "دقيقة"
+     ],
+     "sign": "=",
+     "ops": [
+      "×"
+     ]
+    },
+    {
+     "sentence": "مع قاعدة 5 دقايق: بتنجح في البدء في 4 من 5 = 80% → 4 × 50 = 200 دقيقة أسبوعيًا",
+     "numbers": [
+      "5",
+      "4",
+      "5",
+      "80",
+      "4",
+      "50",
+      "200"
+     ],
+     "units": [
+      "%",
+      "دقيقة"
+     ],
+     "sign": "=",
+     "ops": [
+      "×"
+     ]
+    },
+    {
+     "sentence": "الفرق = 100 دقيقة في الأسبوع = 400 دقيقة في الشهر (100 × 4) = حوالي 6.7 ساعة",
+     "numbers": [
+      "100",
+      "400",
+      "100",
+      "4",
+      "6.7"
+     ],
+     "units": [
+      "دقيقة",
+      "ساعة"
+     ],
+     "sign": "=",
+     "ops": [
+      "×"
+     ]
+    },
+    {
+     "sentence": "card-tag[data-label]');for(var i=0;i<tags",
+     "numbers": [
+      "0"
+     ],
+     "units": [],
+     "sign": "=",
+     "ops": []
+    },
+    {
+     "sentence": "forEach(function(lab){var u='/feeds/posts/summary/-/'+encodeURIComponent(lab)+'?alt=json&max-results=6';fetch(u)",
+     "numbers": [
+      "6"
+     ],
+     "units": [],
+     "sign": "=",
+     "ops": [
+      "+"
+     ]
+    }
+   ],
+   "checks": {
+    "oq.1": false,
+    "oq.2": true,
+    "oq.3": true,
+    "oq.4": true,
+    "oq.5": true,
+    "oq.5b": true,
+    "oq.6": true,
+    "oq.7": true,
+    "oq.8": true,
+    "oq.9": true,
+    "oq.10": true,
+    "oq.11": true,
+    "oq.12": true
+   },
+   "core": [
+    "oq.1",
+    "oq.2",
+    "oq.3",
+    "oq.4",
+    "oq.5",
+    "oq.6",
+    "oq.7",
+    "oq.8",
+    "oq.9",
+    "oq.10",
+    "oq.11",
+    "oq.12"
+   ]
+  },
+  {
+   "url": "https://bazaker-sah.blogspot.com/2026/12/blog-post_166.html",
+   "type": "article",
+   "type_label": "مقال",
+   "sitemap": "include_if_pass",
+   "status": 200,
+   "type_why": "قاعدة URL لبلوجر: ^/\\d{4}/\\d{2}/[^/]+\\.html$",
+   "eligible": false,
+   "declared_type": null,
+   "unclassified": false,
+   "type_source": "url_rule",
+   "type_conflict": null,
+   "passed_oq": 11,
+   "passed_oq_any": 12,
+   "body_words": 791,
+   "excluded_words": {
+    "lists": 264,
+    "tables": 25,
+    "captions": 23,
+    "headings": 54,
+    "cta": 0,
+    "sources": 29,
+    "other": 235,
+    "total": 630
+   },
+   "words": 1216,
+   "words_independent": 1420,
+   "count_mismatch": true,
+   "title": "إزاي تنظم وقت المذاكرة: جدول أسبوعي بالأرقام | عالم واحد",
+   "reasons": [
+    {
+     "id": "2.5",
+     "title": "Googlebot يصل إلى المحتوى الأساسي",
+     "status": "fail",
+     "evidence": "Googlebot status=429 bytes=3067 من 124548"
+    },
+    {
+     "id": "oq.1",
+     "title": "1200 كلمة على الأقل",
+     "status": "fail",
+     "evidence": "كلمات المتن التحريري=791 (الحد 1200) · مستثنى: قوايم 264، جداول 25، كابشن 23، عناوين 54، بعد عنوان المصادر 29، أخرى 235 (إجمالي 630)"
+    }
+   ],
+   "warnings": [],
+   "oq": {
+    "oq.1": {
+     "pass": false,
+     "measured": true,
+     "status": "fail",
+     "evidence": "كلمات المتن التحريري=791 (الحد 1200) · مستثنى: قوايم 264، جداول 25، كابشن 23، عناوين 54، بعد عنوان المصادر 29، أخرى 235 (إجمالي 630)"
+    },
+    "oq.2": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "مؤسسات=6 ['mdpi.com', 'mindtools.com', 'nih.gov', 'utoronto.ca', 'wikimedia.org', 'wikipedia.org']"
+    },
+    "oq.3": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "غير ويكيميديا=4 ['mdpi.com', 'mindtools.com', 'nih.gov', 'utoronto.ca']"
+    },
+    "oq.4": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "روابط داخلية=10 · رابط الرئيسية=True"
+    },
+    "oq.5": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "جملة × أو ÷ بناتج=True"
+    },
+    "oq.5b": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "جملة بأي عملية بناتج=True"
+    },
+    "oq.6": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "روابط ميتة (داخلي+خارجي)=لا"
+    },
+    "oq.7": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "روابط داخلة=1"
+    },
+    "oq.8": {
+     "pass": true,
+     "evidence": "نفس العنوان على 1 موقع من 21 موقع متقاس"
+    },
+    "oq.9": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "canonical=https://bazaker-sah.blogspot.com/2026/12/blog-post_166.html"
+    },
+    "oq.10": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "lang=ar dir=rtl"
+    },
+    "oq.11": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "مصادر مميزة=11 · نطاقات فوق السقف 1=صفر"
+    },
+    "oq.12": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "شكل واحد بـalt وصفي=True · صور=5 (المعلومة والترخيص مراجعة بشرية)"
+    }
+   },
+   "calc_review": [
+    {
+     "sentence": "الرقم الأهم: البرنامج كان 8 أسابيع × 80 دقيقة = 640 دقيقة إجمالًا، يعني أقل من 11 ساعة موزعة على شهرين، وده كفاية لتغيير مسار",
+     "numbers": [
+      "8",
+      "80",
+      "640",
+      "11"
+     ],
+     "units": [
+      "جم",
+      "دقيقة",
+      "ساعة"
+     ],
+     "sign": "=",
+     "ops": [
+      "×"
+     ]
+    },
+    {
+     "sentence": "الخطوة 1 — الميزانية: 7 أيام × 3 ساعات = 21 ساعة أسبوعيًا",
+     "numbers": [
+      "1",
+      "7",
+      "3",
+      "21"
+     ],
+     "units": [
+      "أيام",
+      "ساعات",
+      "ساعة"
+     ],
+     "sign": "=",
+     "ops": [
+      "×"
+     ]
+    },
+    {
+     "sentence": "الأسبوعية عدد جلسات 50 دقيقة مادة 1 25% 4.73 (≈ 4 س 45 د) 6 مادة 2 20% 3.78 (≈ 3 س 47 د) 4-5 مادة 3 20% 3.78 (≈ 3 س 47 د) 4-5 مادة 4 15% 2.84 (≈ 2 س 50 د) 3 مادة 5 10% 1.89 (≈ 1 س 5",
+     "numbers": [
+      "50",
+      "1",
+      "25",
+      "4.73",
+      "4",
+      "45",
+      "6",
+      "2",
+      "20",
+      "3.78",
+      "3",
+      "47",
+      "4",
+      "5",
+      "3",
+      "20",
+      "3.78",
+      "3",
+      "47",
+      "4",
+      "5",
+      "4",
+      "15",
+      "2.84",
+      "2",
+      "50",
+      "3",
+      "5",
+      "10",
+      "1.89",
+      "1",
+      "5"
+     ],
+     "units": [
+      "%",
+      "دقيقة"
+     ],
+     "sign": "≈",
+     "ops": []
+    },
+    {
+     "sentence": "10% 1.89 (≈ 1 س 53 د) 2 الإجمالي 100% 18.9 ساعة ≈ 22 جلسة الخطوة 4 — المتوسط اليومي: 18.9 ÷ 7 = 2.7 ساعة في اليوم",
+     "numbers": [
+      "10",
+      "1.89",
+      "1",
+      "53",
+      "2",
+      "100",
+      "18.9",
+      "22",
+      "4",
+      "18.9",
+      "7",
+      "2.7"
+     ],
+     "units": [
+      "%",
+      "جم",
+      "ساعة",
+      "يوم"
+     ],
+     "sign": "≈",
+     "ops": [
+      "÷"
+     ]
+    },
+    {
+     "sentence": "الخطوة 5 — التحقق: 22 جلسة × 50 دقيقة = 1100 دقيقة = 18.3 ساعة، قريب من 18.9، والباقي 0.6 ساعة تتحسب كجلسة مراجعة قصير",
+     "numbers": [
+      "5",
+      "22",
+      "50",
+      "1100",
+      "18.3",
+      "18.9",
+      "0.6"
+     ],
+     "units": [
+      "دقيقة",
+      "ساعة"
+     ],
+     "sign": "=",
+     "ops": [
+      "×"
+     ]
+    },
+    {
+     "sentence": "مجموع الأيام = 3 + 5 + 7 = 15",
+     "numbers": [
+      "3",
+      "5",
+      "7",
+      "15"
+     ],
+     "units": [],
+     "sign": "=",
+     "ops": [
+      "+"
+     ]
+    }
+   ],
+   "checks": {
+    "oq.1": false,
+    "oq.2": true,
+    "oq.3": true,
+    "oq.4": true,
+    "oq.5": true,
+    "oq.5b": true,
+    "oq.6": true,
+    "oq.7": true,
+    "oq.8": true,
+    "oq.9": true,
+    "oq.10": true,
+    "oq.11": true,
+    "oq.12": true
+   },
+   "core": [
+    "oq.1",
+    "oq.2",
+    "oq.3",
+    "oq.4",
+    "oq.5",
+    "oq.6",
+    "oq.7",
+    "oq.8",
+    "oq.9",
+    "oq.10",
+    "oq.11",
+    "oq.12"
+   ]
+  },
+  {
+   "url": "https://bazaker-sah.blogspot.com/2026/12/blog-post_301.html",
+   "type": "article",
+   "type_label": "مقال",
+   "sitemap": "include_if_pass",
+   "status": 200,
+   "type_why": "قاعدة URL لبلوجر: ^/\\d{4}/\\d{2}/[^/]+\\.html$",
+   "eligible": false,
+   "declared_type": null,
+   "unclassified": false,
+   "type_source": "url_rule",
+   "type_conflict": null,
+   "passed_oq": 11,
+   "passed_oq_any": 12,
+   "body_words": 782,
+   "excluded_words": {
+    "lists": 421,
+    "tables": 0,
+    "captions": 14,
+    "headings": 66,
+    "cta": 0,
+    "sources": 29,
+    "other": 235,
+    "total": 765
+   },
+   "words": 1330,
+   "words_independent": 1447,
+   "count_mismatch": true,
+   "title": "النوم والذاكرة: إيه اللي بيحصل في مخك قبل الامتحان؟ | عالم واحد",
+   "reasons": [
+    {
+     "id": "2.5",
+     "title": "Googlebot يصل إلى المحتوى الأساسي",
+     "status": "fail",
+     "evidence": "Googlebot status=429 bytes=3067 من 124548"
+    },
+    {
+     "id": "oq.1",
+     "title": "1200 كلمة على الأقل",
+     "status": "fail",
+     "evidence": "كلمات المتن التحريري=782 (الحد 1200) · مستثنى: قوايم 421، كابشن 14، عناوين 66، بعد عنوان المصادر 29، أخرى 235 (إجمالي 765)"
+    }
+   ],
+   "warnings": [],
+   "oq": {
+    "oq.1": {
+     "pass": false,
+     "measured": true,
+     "status": "fail",
+     "evidence": "كلمات المتن التحريري=782 (الحد 1200) · مستثنى: قوايم 421، كابشن 14، عناوين 66، بعد عنوان المصادر 29، أخرى 235 (إجمالي 765)"
+    },
+    "oq.2": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "مؤسسات=7 ['cdc.gov', 'nature.com', 'nih.gov', 'sleepfoundation.org', 'who.int', 'wikimedia.org']"
+    },
+    "oq.3": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "غير ويكيميديا=5 ['cdc.gov', 'nature.com', 'nih.gov', 'sleepfoundation.org', 'who.int']"
+    },
+    "oq.4": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "روابط داخلية=10 · رابط الرئيسية=True"
+    },
+    "oq.5": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "جملة × أو ÷ بناتج=True"
+    },
+    "oq.5b": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "جملة بأي عملية بناتج=True"
+    },
+    "oq.6": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "روابط ميتة (داخلي+خارجي)=لا"
+    },
+    "oq.7": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "روابط داخلة=1"
+    },
+    "oq.8": {
+     "pass": true,
+     "evidence": "نفس العنوان على 1 موقع من 21 موقع متقاس"
+    },
+    "oq.9": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "canonical=https://bazaker-sah.blogspot.com/2026/12/blog-post_301.html"
+    },
+    "oq.10": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "lang=ar dir=rtl"
+    },
+    "oq.11": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "مصادر مميزة=12 · نطاقات فوق السقف 1=صفر"
+    },
+    "oq.12": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "شكل واحد بـalt وصفي=True · صور=4 (المعلومة والترخيص مراجعة بشرية)"
+    }
+   },
+   "calc_review": [
+    {
+     "sentence": "النوم الفعلي: 6 ساعات × 5 ليالي = 30 ساعة",
+     "numbers": [
+      "6",
+      "5",
+      "30"
+     ],
+     "units": [
+      "ساعات",
+      "ساعة"
+     ],
+     "sign": "=",
+     "ops": [
+      "×"
+     ]
+    },
+    {
+     "sentence": "الاحتياج في نفس المدة: 8 × 5 = 40 ساعة",
+     "numbers": [
+      "8",
+      "5",
+      "40"
+     ],
+     "units": [
+      "ساعة"
+     ],
+     "sign": "=",
+     "ops": [
+      "×"
+     ]
+    },
+    {
+     "sentence": "دين النوم = 40 − 30 = 10 ساعات",
+     "numbers": [
+      "40",
+      "30",
+      "10"
+     ],
+     "units": [
+      "ساعات"
+     ],
+     "sign": "=",
+     "ops": [
+      "−"
+     ]
+    },
+    {
+     "sentence": "ولو نام 6 ساعات بدل 8 لمدة أسبوع دراسة، الدين 2 × 7 = 14 ساعة، يعني ليلة كاملة ونص زيادة محتاجة تعويض — والتعويض مش بيحصل في ليلة واحدة",
+     "numbers": [
+      "6",
+      "8",
+      "2",
+      "7",
+      "14"
+     ],
+     "units": [
+      "ساعات",
+      "ساعة"
+     ],
+     "sign": "=",
+     "ops": [
+      "×"
+     ]
+    },
+    {
+     "sentence": "بسيط: لو بتنام 6 ساعات في الليلة وبتاخد قيلولة 20 دقيقة كل يوم، إجمالي نومك الأسبوعي = (6 × 7) + (0.33 × 7) ≈ 44.3 ساعة، مقابل احتياج 56 ساعة (8 × 7)",
+     "numbers": [
+      "6",
+      "20",
+      "6",
+      "7",
+      "0.33",
+      "7",
+      "44.3",
+      "56",
+      "8",
+      "7"
+     ],
+     "units": [
+      "دقيقة",
+      "ساعات",
+      "ساعة",
+      "يوم"
+     ],
+     "sign": "≈",
+     "ops": [
+      "+",
+      "×"
+     ]
+    },
+    {
+     "sentence": "card-tag[data-label]');for(var i=0;i<tags",
+     "numbers": [
+      "0"
+     ],
+     "units": [],
+     "sign": "=",
+     "ops": []
+    }
+   ],
+   "checks": {
+    "oq.1": false,
+    "oq.2": true,
+    "oq.3": true,
+    "oq.4": true,
+    "oq.5": true,
+    "oq.5b": true,
+    "oq.6": true,
+    "oq.7": true,
+    "oq.8": true,
+    "oq.9": true,
+    "oq.10": true,
+    "oq.11": true,
+    "oq.12": true
+   },
+   "core": [
+    "oq.1",
+    "oq.2",
+    "oq.3",
+    "oq.4",
+    "oq.5",
+    "oq.6",
+    "oq.7",
+    "oq.8",
+    "oq.9",
+    "oq.10",
+    "oq.11",
+    "oq.12"
+   ]
+  },
+  {
+   "url": "https://bazaker-sah.blogspot.com/2026/12/blog-post_273.html",
+   "type": "article",
+   "type_label": "مقال",
+   "sitemap": "include_if_pass",
+   "status": 200,
+   "type_why": "قاعدة URL لبلوجر: ^/\\d{4}/\\d{2}/[^/]+\\.html$",
+   "eligible": false,
+   "declared_type": null,
+   "unclassified": false,
+   "type_source": "url_rule",
+   "type_conflict": null,
+   "passed_oq": 11,
+   "passed_oq_any": 12,
+   "body_words": 862,
+   "excluded_words": {
+    "lists": 329,
+    "tables": 0,
+    "captions": 16,
+    "headings": 70,
+    "cta": 0,
+    "sources": 29,
+    "other": 235,
+    "total": 679
+   },
+   "words": 1345,
+   "words_independent": 1460,
+   "count_mismatch": true,
+   "title": "الاستذكار النشط مقابل إعادة القراءة: إيه اللي بيثبّت المعلومة؟ | عالم واحد",
+   "reasons": [
+    {
+     "id": "2.5",
+     "title": "Googlebot يصل إلى المحتوى الأساسي",
+     "status": "fail",
+     "evidence": "Googlebot status=429 bytes=3067 من 124548"
+    },
+    {
+     "id": "oq.1",
+     "title": "1200 كلمة على الأقل",
+     "status": "fail",
+     "evidence": "كلمات المتن التحريري=862 (الحد 1200) · مستثنى: قوايم 329، كابشن 16، عناوين 70، بعد عنوان المصادر 29، أخرى 235 (إجمالي 679)"
+    }
+   ],
+   "warnings": [],
+   "oq": {
+    "oq.1": {
+     "pass": false,
+     "measured": true,
+     "status": "fail",
+     "evidence": "كلمات المتن التحريري=862 (الحد 1200) · مستثنى: قوايم 329، كابشن 16، عناوين 70، بعد عنوان المصادر 29، أخرى 235 (إجمالي 679)"
+    },
+    "oq.2": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "مؤسسات=6 ['ecu.edu', 'plos.org', 'purdue.edu', 'retrievalpractice.org', 'wikimedia.org', 'wikipedia.org']"
+    },
+    "oq.3": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "غير ويكيميديا=4 ['ecu.edu', 'plos.org', 'purdue.edu', 'retrievalpractice.org']"
+    },
+    "oq.4": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "روابط داخلية=10 · رابط الرئيسية=True"
+    },
+    "oq.5": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "جملة × أو ÷ بناتج=True"
+    },
+    "oq.5b": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "جملة بأي عملية بناتج=True"
+    },
+    "oq.6": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "روابط ميتة (داخلي+خارجي)=لا"
+    },
+    "oq.7": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "روابط داخلة=2"
+    },
+    "oq.8": {
+     "pass": true,
+     "evidence": "نفس العنوان على 1 موقع من 21 موقع متقاس"
+    },
+    "oq.9": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "canonical=https://bazaker-sah.blogspot.com/2026/12/blog-post_273.html"
+    },
+    "oq.10": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "lang=ar dir=rtl"
+    },
+    "oq.11": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "مصادر مميزة=11 · نطاقات فوق السقف 1=صفر"
+    },
+    "oq.12": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "شكل واحد بـalt وصفي=True · صور=5 (المعلومة والترخيص مراجعة بشرية)"
+    }
+   },
+   "calc_review": [
+    {
+     "sentence": "الفصل الدراسي (نفس المحتوى، 45 دقيقة قراءة أولى): الخطة أ — قراءة متكررة: 3 قراءات كاملة × 45 دقيقة = 135 دقيقة",
+     "numbers": [
+      "45",
+      "3",
+      "45",
+      "135"
+     ],
+     "units": [
+      "دقيقة",
+      "مل"
+     ],
+     "sign": "=",
+     "ops": [
+      "×"
+     ]
+    },
+    {
+     "sentence": "الخطة ب — استذكار نشط: قراءة واحدة 45 دقيقة + 3 جلسات استدعاء × 15 دقيقة = 45 + 45 = 90 دقيقة",
+     "numbers": [
+      "45",
+      "3",
+      "15",
+      "45",
+      "45",
+      "90"
+     ],
+     "units": [
+      "دقيقة"
+     ],
+     "sign": "=",
+     "ops": [
+      "+",
+      "×"
+     ]
+    },
+    {
+     "sentence": "الخطة ب توفّر 45 دقيقة، يعني 33% أقل من وقت الخطة أ (45 ÷ 135 = 0.33)",
+     "numbers": [
+      "45",
+      "33",
+      "45",
+      "135",
+      "0.33"
+     ],
+     "units": [
+      "%",
+      "دقيقة"
+     ],
+     "sign": "=",
+     "ops": [
+      "÷"
+     ]
+    },
+    {
+     "sentence": "م التجربة (56% استدعاء مقابل 42% بعد أسبوع)، نقدر نحسب «الاحتفاظ لكل دقيقة»: الخطة ب = 56 ÷ 90 = 0.62 نقطة لكل دقيقة ، والخطة أ = 42 ÷ 135 = 0.31 نقطة لكل دقيقة",
+     "numbers": [
+      "56",
+      "42",
+      "56",
+      "90",
+      "0.62",
+      "42",
+      "135",
+      "0.31"
+     ],
+     "units": [
+      "%"
+     ],
+     "sign": "=",
+     "ops": [
+      "÷"
+     ]
+    },
+    {
+     "sentence": "اشترك في قناة لماذا ننسى ولو حسبنا الفرق بعد أسبوع: 56 − 42 = 14 نقطة مئوية، أي زيادة نسبية 33٪ (14 ÷ 42) لصالح الاستدعاء، والفرق بيكبر مع الوقت م",
+     "numbers": [
+      "56",
+      "42",
+      "14",
+      "33",
+      "14",
+      "42"
+     ],
+     "units": [],
+     "sign": "=",
+     "ops": [
+      "÷",
+      "−"
+     ]
+    },
+    {
+     "sentence": "مدة الجلسة = عدد الأسئلة × (وقت المحاولة + وقت التصحيح) = 6 × (1.5 + 1.5) = 18 دقيقة",
+     "numbers": [
+      "6",
+      "1.5",
+      "1.5",
+      "18"
+     ],
+     "units": [
+      "دقيقة"
+     ],
+     "sign": "=",
+     "ops": [
+      "+",
+      "×"
+     ]
+    }
+   ],
+   "checks": {
+    "oq.1": false,
+    "oq.2": true,
+    "oq.3": true,
+    "oq.4": true,
+    "oq.5": true,
+    "oq.5b": true,
+    "oq.6": true,
+    "oq.7": true,
+    "oq.8": true,
+    "oq.9": true,
+    "oq.10": true,
+    "oq.11": true,
+    "oq.12": true
+   },
+   "core": [
+    "oq.1",
+    "oq.2",
+    "oq.3",
+    "oq.4",
+    "oq.5",
+    "oq.6",
+    "oq.7",
+    "oq.8",
+    "oq.9",
+    "oq.10",
+    "oq.11",
+    "oq.12"
+   ]
+  },
+  {
+   "url": "https://bazaker-sah.blogspot.com/2026/12/blog-post_13.html",
+   "type": "article",
+   "type_label": "مقال",
+   "sitemap": "include_if_pass",
+   "status": 200,
+   "type_why": "قاعدة URL لبلوجر: ^/\\d{4}/\\d{2}/[^/]+\\.html$",
+   "eligible": false,
+   "declared_type": null,
+   "unclassified": false,
+   "type_source": "url_rule",
+   "type_conflict": null,
+   "passed_oq": 11,
+   "passed_oq_any": 12,
+   "body_words": 825,
+   "excluded_words": {
+    "lists": 341,
+    "tables": 24,
+    "captions": 23,
+    "headings": 69,
+    "cta": 0,
+    "sources": 29,
+    "other": 235,
+    "total": 721
+   },
+   "words": 1349,
+   "words_independent": 1504,
+   "count_mismatch": true,
+   "title": "طريقة بومودورو: كم دقيقة تركيز فعلًا في الساعة؟ | عالم واحد",
+   "reasons": [
+    {
+     "id": "2.5",
+     "title": "Googlebot يصل إلى المحتوى الأساسي",
+     "status": "fail",
+     "evidence": "Googlebot status=429 bytes=3067 من 124548"
+    },
+    {
+     "id": "oq.1",
+     "title": "1200 كلمة على الأقل",
+     "status": "fail",
+     "evidence": "كلمات المتن التحريري=825 (الحد 1200) · مستثنى: قوايم 341، جداول 24، كابشن 23، عناوين 69، بعد عنوان المصادر 29، أخرى 235 (إجمالي 721)"
+    }
+   ],
+   "warnings": [],
+   "oq": {
+    "oq.1": {
+     "pass": false,
+     "measured": true,
+     "status": "fail",
+     "evidence": "كلمات المتن التحريري=825 (الحد 1200) · مستثنى: قوايم 341، جداول 24، كابشن 23، عناوين 69، بعد عنوان المصادر 29، أخرى 235 (إجمالي 721)"
+    },
+    "oq.2": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "مؤسسات=6 ['asana.com', 'plos.org', 'pomodorotechnique.com', 'todoist.com', 'wikimedia.org', 'wikipedia.org']"
+    },
+    "oq.3": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "غير ويكيميديا=4 ['asana.com', 'plos.org', 'pomodorotechnique.com', 'todoist.com']"
+    },
+    "oq.4": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "روابط داخلية=10 · رابط الرئيسية=True"
+    },
+    "oq.5": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "جملة × أو ÷ بناتج=True"
+    },
+    "oq.5b": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "جملة بأي عملية بناتج=True"
+    },
+    "oq.6": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "روابط ميتة (داخلي+خارجي)=لا"
+    },
+    "oq.7": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "روابط داخلة=4"
+    },
+    "oq.8": {
+     "pass": true,
+     "evidence": "نفس العنوان على 1 موقع من 21 موقع متقاس"
+    },
+    "oq.9": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "canonical=https://bazaker-sah.blogspot.com/2026/12/blog-post_13.html"
+    },
+    "oq.10": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "lang=ar dir=rtl"
+    },
+    "oq.11": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "مصادر مميزة=11 · نطاقات فوق السقف 1=صفر"
+    },
+    "oq.12": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "شكل واحد بـalt وصفي=True · صور=5 (المعلومة والترخيص مراجعة بشرية)"
+    }
+   },
+   "calc_review": [
+    {
+     "sentence": "حساب خاص: كام دقيقة تركيز فعلًا؟ هحسب على كمية عمل ثابتة: 10 موضوعات × 25 دقيقة = 250 دقيقة عمل صافي",
+     "numbers": [
+      "10",
+      "25",
+      "250"
+     ],
+     "units": [
+      "دقيقة",
+      "مل"
+     ],
+     "sign": "=",
+     "ops": [
+      "×"
+     ]
+    },
+    {
+     "sentence": "والمقارنة بين ثلاث إعدادات، والطريقة: عدد الدورات = 250 ÷ مدة العمل في الدورة، ثم وقت الراحات = عدد الراحات × مدة الراحة، ثم الوقت الكلي = 250 + وق",
+     "numbers": [
+      "250",
+      "250"
+     ],
+     "units": [
+      "مل"
+     ],
+     "sign": "=",
+     "ops": [
+      "+",
+      "×",
+      "÷"
+     ]
+    },
+    {
+     "sentence": "الإعداد عدد الدورات وقت الراحات الوقت الكلي وقت ضايع 25 عمل / 5 راحة 10 9 × 5 = 45 دقيقة 295 دقيقة (4 ساعات و55 دقيقة) 18% 50 عمل / 10 راحة 5 5 × 10 = 50 دقيقة 300 د",
+     "numbers": [
+      "25",
+      "5",
+      "10",
+      "9",
+      "5",
+      "45",
+      "295",
+      "4",
+      "55",
+      "18",
+      "50",
+      "10",
+      "5",
+      "5",
+      "10",
+      "50",
+      "300"
+     ],
+     "units": [
+      "%",
+      "دقيقة",
+      "ساعات",
+      "مل"
+     ],
+     "sign": "=",
+     "ops": [
+      "×"
+     ]
+    },
+    {
+     "sentence": "قيقة (5 ساعات) 20% 45 عمل / 15 راحة 5.5 5 × 15 = 75 دقيقة 325 دقيقة (5 ساعات و25 دقيقة) 30% قراءة الجدول: نفس الـ250 دقيقة عمل بتكلفك",
+     "numbers": [
+      "5",
+      "20",
+      "45",
+      "15",
+      "5.5",
+      "5",
+      "15",
+      "75",
+      "325",
+      "5",
+      "25",
+      "30",
+      "250"
+     ],
+     "units": [
+      "%",
+      "دقيقة",
+      "ساعات",
+      "مل"
+     ],
+     "sign": "=",
+     "ops": [
+      "×"
+     ]
+    },
+    {
+     "sentence": "card-tag[data-label]');for(var i=0;i<tags",
+     "numbers": [
+      "0"
+     ],
+     "units": [],
+     "sign": "=",
+     "ops": []
+    },
+    {
+     "sentence": "forEach(function(lab){var u='/feeds/posts/summary/-/'+encodeURIComponent(lab)+'?alt=json&max-results=6';fetch(u)",
+     "numbers": [
+      "6"
+     ],
+     "units": [],
+     "sign": "=",
+     "ops": [
+      "+"
+     ]
+    }
+   ],
+   "checks": {
+    "oq.1": false,
+    "oq.2": true,
+    "oq.3": true,
+    "oq.4": true,
+    "oq.5": true,
+    "oq.5b": true,
+    "oq.6": true,
+    "oq.7": true,
+    "oq.8": true,
+    "oq.9": true,
+    "oq.10": true,
+    "oq.11": true,
+    "oq.12": true
+   },
+   "core": [
+    "oq.1",
+    "oq.2",
+    "oq.3",
+    "oq.4",
+    "oq.5",
+    "oq.6",
+    "oq.7",
+    "oq.8",
+    "oq.9",
+    "oq.10",
+    "oq.11",
+    "oq.12"
+   ]
+  },
+  {
+   "url": "https://bazaker-sah.blogspot.com/2026/12/blog-post.html",
+   "type": "article",
+   "type_label": "مقال",
+   "sitemap": "include_if_pass",
+   "status": 200,
+   "type_why": "قاعدة URL لبلوجر: ^/\\d{4}/\\d{2}/[^/]+\\.html$",
+   "eligible": false,
+   "declared_type": null,
+   "unclassified": false,
+   "type_source": "url_rule",
+   "type_conflict": null,
+   "passed_oq": 11,
+   "passed_oq_any": 12,
+   "body_words": 1028,
+   "excluded_words": {
+    "lists": 238,
+    "tables": 14,
+    "captions": 16,
+    "headings": 66,
+    "cta": 0,
+    "sources": 52,
+    "other": 235,
+    "total": 621
+   },
+   "words": 1457,
+   "words_independent": 1585,
+   "count_mismatch": true,
+   "title": "لماذا تنسى ما ذاكرته؟ منحنى النسيان وحل المراجعة المتباعدة | عالم واحد",
+   "reasons": [
+    {
+     "id": "2.5",
+     "title": "Googlebot يصل إلى المحتوى الأساسي",
+     "status": "fail",
+     "evidence": "Googlebot status=429 bytes=3067 من 124548"
+    },
+    {
+     "id": "oq.1",
+     "title": "1200 كلمة على الأقل",
+     "status": "fail",
+     "evidence": "كلمات المتن التحريري=1028 (الحد 1200) · مستثنى: قوايم 238، جداول 14، كابشن 16، عناوين 66، بعد عنوان المصادر 52، أخرى 235 (إجمالي 621)"
+    }
+   ],
+   "warnings": [],
+   "oq": {
+    "oq.1": {
+     "pass": false,
+     "measured": true,
+     "status": "fail",
+     "evidence": "كلمات المتن التحريري=1028 (الحد 1200) · مستثنى: قوايم 238، جداول 14، كابشن 16، عناوين 66، بعد عنوان المصادر 52، أخرى 235 (إجمالي 621)"
+    },
+    "oq.2": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "مؤسسات=7 ['apa.org', 'gwern.net', 'nature.com', 'nih.gov', 'supermemo.guru', 'wikimedia.org']"
+    },
+    "oq.3": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "غير ويكيميديا=5 ['apa.org', 'gwern.net', 'nature.com', 'nih.gov', 'supermemo.guru']"
+    },
+    "oq.4": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "روابط داخلية=11 · رابط الرئيسية=True"
+    },
+    "oq.5": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "جملة × أو ÷ بناتج=True"
+    },
+    "oq.5b": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "جملة بأي عملية بناتج=True"
+    },
+    "oq.6": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "روابط ميتة (داخلي+خارجي)=لا"
+    },
+    "oq.7": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "روابط داخلة=5"
+    },
+    "oq.8": {
+     "pass": true,
+     "evidence": "نفس العنوان على 1 موقع من 21 موقع متقاس"
+    },
+    "oq.9": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "canonical=https://bazaker-sah.blogspot.com/2026/12/blog-post.html"
+    },
+    "oq.10": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "lang=ar dir=rtl"
+    },
+    "oq.11": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "مصادر مميزة=12 · نطاقات فوق السقف 1=صفر"
+    },
+    "oq.12": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "شكل واحد بـalt وصفي=True · صور=5 (المعلومة والترخيص مراجعة بشرية)"
+    }
+   },
+   "calc_review": [
+    {
+     "sentence": "الخطة أ — «اقرا تاني» (حشو): 3 قراءات كاملة في نفس اليوم = 3 × 40 = 120 دقيقة ، وبعدها مفيش مراجعة منظمة",
+     "numbers": [
+      "3",
+      "3",
+      "40",
+      "120"
+     ],
+     "units": [
+      "دقيقة",
+      "مل"
+     ],
+     "sign": "=",
+     "ops": [
+      "×"
+     ]
+    },
+    {
+     "sentence": "قيقة مراجعة 3 15 12 دقيقة مراجعة 4 22 12 دقيقة مراجعة 5 29 12 دقيقة النتيجة: الخطة ب = 40 + (5 × 12) = 100 دقيقة ، مقابل 120 دقيقة للخطة أ",
+     "numbers": [
+      "3",
+      "15",
+      "12",
+      "4",
+      "22",
+      "12",
+      "5",
+      "29",
+      "12",
+      "40",
+      "5",
+      "12",
+      "100",
+      "120"
+     ],
+     "units": [
+      "دقيقة"
+     ],
+     "sign": "=",
+     "ops": [
+      "+",
+      "×"
+     ]
+    },
+    {
+     "sentence": "والتعميم: لو عندك 6 مواد بنفس الحجم، التعلم الأول = 6 × 40 = 240 دقيقة (4 ساعات)، والمراجعات = 6 × 60 = 360 دقيقة (6 ساعات)",
+     "numbers": [
+      "6",
+      "6",
+      "40",
+      "240",
+      "4",
+      "6",
+      "60",
+      "360",
+      "6"
+     ],
+     "units": [
+      "دقيقة",
+      "ساعات"
+     ],
+     "sign": "=",
+     "ops": [
+      "×"
+     ]
+    },
+    {
+     "sentence": "card-tag[data-label]');for(var i=0;i<tags",
+     "numbers": [
+      "0"
+     ],
+     "units": [],
+     "sign": "=",
+     "ops": []
+    },
+    {
+     "sentence": "forEach(function(lab){var u='/feeds/posts/summary/-/'+encodeURIComponent(lab)+'?alt=json&max-results=6';fetch(u)",
+     "numbers": [
+      "6"
+     ],
+     "units": [],
+     "sign": "=",
+     "ops": [
+      "+"
+     ]
+    }
+   ],
+   "checks": {
+    "oq.1": false,
+    "oq.2": true,
+    "oq.3": true,
+    "oq.4": true,
+    "oq.5": true,
+    "oq.5b": true,
+    "oq.6": true,
+    "oq.7": true,
+    "oq.8": true,
+    "oq.9": true,
+    "oq.10": true,
+    "oq.11": true,
+    "oq.12": true
+   },
+   "core": [
+    "oq.1",
+    "oq.2",
+    "oq.3",
+    "oq.4",
+    "oq.5",
+    "oq.6",
+    "oq.7",
+    "oq.8",
+    "oq.9",
+    "oq.10",
+    "oq.11",
+    "oq.12"
+   ]
+  }
+ ],
+ "fingerprint": "bf097f1e7795c0a7:10",
+ "spec_hash": "f50ca47a07f6b7ff"
+}
