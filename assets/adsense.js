@@ -167,7 +167,7 @@
         f.style.setProperty('right', 'auto', 'important');
         f.style.setProperty('left', '50%', 'important');
         f.style.setProperty('bottom', '12px', 'important');
-        f.style.setProperty('transform', 'translateX(-50%) scale(0.25)', 'important');
+        f.style.setProperty('transform', 'translateX(-50%) scale(0.5)', 'important');
         f.style.setProperty('transform-origin', 'bottom center', 'important');
         // Keep the card one step below our close button so the button wins clicks.
         f.style.setProperty('z-index', '2147483646', 'important');
@@ -177,35 +177,6 @@
       placeButton(f, f.__owBtn);
     }
   }
-  // Extra Adsterra 320x50 for phone widths only, since density is the goal now.
-  var MOBILE_KEY = '2b410bd1327da744d6972779c7d16076';
-  function addMobileBanner() {
-    if (window.innerWidth > 767) return;
-    if (document.querySelector('iframe[data-ow-mobile-ad]')) return;
-    var host = document.querySelector('.ad-slot') || document.body;
-    var f = document.createElement('iframe');
-    f.setAttribute('data-ow-mobile-ad', '1');
-    f.width = '320';
-    f.height = '50';
-    f.style.border = '0';
-    f.style.display = 'block';
-    f.style.margin = '14px auto';
-    f.style.maxWidth = '100%';
-    if (host.parentNode && host.className && host.className.indexOf('ad-slot') > -1) {
-      host.parentNode.insertBefore(f, host.nextSibling);
-    } else {
-      host.insertBefore(f, host.firstChild);
-    }
-    try {
-      var d = f.contentDocument;
-      d.open();
-      d.write('<scr' + 'ipt>atOptions={key:"' + MOBILE_KEY + '",format:"iframe",height:50,width:320,params:{}};</scr' + 'ipt><scr' + 'ipt data-cfasync="false" src="https://bauval.org/22/' + MOBILE_KEY + '"></scr' + 'ipt>');
-      d.close();
-    } catch (e) {}
-  }
-  addMobileBanner();
-  window.addEventListener('resize', addMobileBanner);
-
   handleCards();
   var ticks = 0;
   var timer = setInterval(function () { handleCards(); if (++ticks > 40) clearInterval(timer); }, 1500);
@@ -237,4 +208,33 @@
     count += 1;
   });
 
+})();
+
+/* Extra ad networks: HilltopAds popunder + Adcash autotag. Additions only;
+ * nothing above changes. Both ad scripts are appended to <head>. */
+(function () {
+  try {
+    if (window.__owAdExtra) return;
+    window.__owAdExtra = 1;
+    var h = document.head || document.getElementsByTagName('head')[0];
+    if (!h) return;
+    var ht = document.createElement('script');
+    ht.settings = {};
+    ht.src = '//funny-tooth.com/cXD.9X6obj2d5/l/S_WMQV9DNHzDcb1eNgTDkf4EM/S/0C3cNpztU/1/OBT/gh1S';
+    ht.async = true;
+    ht.referrerPolicy = 'no-referrer-when-downgrade';
+    h.appendChild(ht);
+    var ac = document.createElement('script');
+    ac.id = 'aclib';
+    ac.type = 'text/javascript';
+    ac.src = '//acscdn.com/script/aclib.js';
+    ac.onload = function () {
+      try {
+        if (window.aclib && window.aclib.runAutoTag) {
+          window.aclib.runAutoTag({ zoneId: 'fxzawm6rqw' });
+        }
+      } catch (e) {}
+    };
+    h.appendChild(ac);
+  } catch (e) {}
 })();
