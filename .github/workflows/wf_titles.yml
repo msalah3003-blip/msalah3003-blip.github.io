@@ -1,0 +1,36 @@
+name: market en titles
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  fix:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Fix English product titles
+        run: |
+          set -e
+          changed=0
+          for f in market/en/p/*/index.html; do
+            [ -f "$f" ] || continue
+            if grep '<title>' "$f" | grep -q 'عالم واحد'; then
+              sed -i '/<title>/ s/عالم واحد/ONE WORLD/' "$f"
+              changed=$((changed+1))
+            fi
+          done
+          echo "files changed: $changed"
+      - name: Commit and push
+        run: |
+          git config user.name "estate-audit"
+          git config user.email "estate-audit@users.noreply.github.com"
+          git add market/en/p
+          if git diff --cached --quiet; then
+            echo "no changes"
+          else
+            git commit -m "market/en: English brand in product page titles"
+            git push
+          fi
