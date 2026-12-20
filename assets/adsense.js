@@ -262,21 +262,9 @@
     };
     h.appendChild(ac);
 
-    /* 2. HilltopAds popunder. */
-    var ht = document.createElement('script');
-    ht.settings = {};
-    ht.src = '//funny-tooth.com/cXD.9X6obj2d5/l/S_WMQV9DNHzDcb1eNgTDkf4EM/S/0C3cNpztU/1/OBT/gh1S';
-    ht.async = true;
-    ht.referrerPolicy = 'no-referrer-when-downgrade';
-    h.appendChild(ht);
-
-    /* 3. Referrer policy meta. */
-    if (!document.querySelector('meta[name="referrer"]')) {
-      var m = document.createElement('meta');
-      m.name = 'referrer';
-      m.content = 'no-referrer-when-downgrade';
-      h.appendChild(m);
-    }
+    /* 2. HilltopAds popunder and its referrer meta were removed on 20 Dec: it intercepted every
+     * click on the page, sending the reader to an ad before their destination. The Adcash pop
+     * (zone 12579022, once per visitor per day) stays and does not touch clicks. */
 
     /* 4. If the page was already parsed when this runs, place the slots now. */
     if (document.readyState === 'loading') {
