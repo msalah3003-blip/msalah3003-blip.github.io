@@ -77,7 +77,21 @@ jobs:
                 % (len(sites), len(read_ok), len(d['robots_alert']['blocked_ai'])))
           PY
 
+      - name: Skip if the last reading is recent
+        id: throttle
+        run: |
+          # 20 Dec: this workflow fires on every publishing run and committed about 90 times a day,
+          # which rebuilt Pages just as often. One reading every 45 minutes is plenty for a queue.
+          last=$(git log -1 --format=%ct -- empire-app/data/search-engines.json || echo 0)
+          now=$(date +%s)
+          if [ $((now - last)) -lt 2700 ]; then
+            echo "recent reading $((now - last))s ago, skipping"
+            echo "skip=1" >> "$GITHUB_OUTPUT"
+          else
+            echo "skip=0" >> "$GITHUB_OUTPUT"
+          fi
       - name: Commit the reading
+        if: steps.throttle.outputs.skip != '1'
         run: |
           set -e
           git config user.name "search-engines ci"

@@ -46,7 +46,8 @@ jobs:
       # fetch at all. A skip that is only a log line gets read as a fault, so it carries a notice.
       - name: Run the radar
         env:
-          MIN_INTERVAL: "8"
+          MIN_INTERVAL: "60"   # 20 Dec: was 8. Every commit rebuilt Pages, and Pages rebuilds
+                               # are what Google catches as "sitemap could not be read".
         run: python3 .radar/radar.py --out data/radar --min-interval "$MIN_INTERVAL"
 
       # A pass that produced nothing is a failure above, so this step only ever sees a snapshot.
