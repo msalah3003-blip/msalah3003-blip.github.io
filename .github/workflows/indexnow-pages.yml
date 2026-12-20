@@ -1,0 +1,69 @@
+name: indexnow
+
+# Condition five of the publishing rule: a page that goes live is submitted to
+# IndexNow (Bing, Yandex, Seznam, Naver, Yep) in the same push that publishes it.
+# No manual step. Runs on every push to main, picks the .html files that changed
+# in that push, and posts them to api.indexnow.org with the key file already at
+# the repo root. Nothing is committed back.
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: indexnow
+  cancel-in-progress: false
+
+jobs:
+  submit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 2
+
+      - name: Collect the pages that changed in this push
+        id: pages
+        run: |
+          set -euo pipefail
+          KEY=""
+          for f in [0-9a-f]*.txt; do
+            b="${f%.txt}"
+            if [ "$(tr -d '[:space:]' < "$f")" = "$b" ]; then KEY="$b"; break; fi
+          done
+          if [ -z "$KEY" ]; then echo "::error::no IndexNow key file at the repo root"; exit 1; fi
+          echo "key=$KEY" >> "$GITHUB_OUTPUT"
+          if [ "$GITHUB_EVENT_NAME" = "push" ] && git cat-file -e "${{ github.event.before }}^{commit}" 2>/dev/null; then
+            git diff --name-only "${{ github.event.before }}" "${{ github.sha }}" > /tmp/changed.txt
+          else
+            git show --name-only --pretty=format: HEAD > /tmp/changed.txt
+          fi
+          grep -E '\.html$' /tmp/changed.txt | sed 's|^|https://msalah3003-blip.github.io/|' | sort -u > /tmp/urls.txt || true
+          echo "count=$(wc -l < /tmp/urls.txt)" >> "$GITHUB_OUTPUT"
+          head -20 /tmp/urls.txt
+
+      - name: Post them to IndexNow
+        if: steps.pages.outputs.count != '0'
+        run: |
+          set -euo pipefail
+          KEY="${{ steps.pages.outputs.key }}"
+          split -l 10000 /tmp/urls.txt /tmp/chunk-
+          for f in /tmp/chunk-*; do
+            python3 -c 'import json,sys;u=[l.strip() for l in open(sys.argv[2]) if l.strip()];print(json.dumps({"host":"msalah3003-blip.github.io","key":sys.argv[1],"keyLocation":"https://msalah3003-blip.github.io/%s.txt"%sys.argv[1],"urlList":u}))' "$KEY" "$f" > /tmp/payload.json
+            code=$(curl -sS -o /tmp/resp.txt -w '%{http_code}' -X POST 'https://api.indexnow.org/indexnow' -H 'Content-Type: application/json; charset=utf-8' --data-binary @/tmp/payload.json)
+            echo "IndexNow HTTP $code for $(wc -l < "$f") url(s)"
+            head -c 400 /tmp/resp.txt || true
+            echo
+            case "$code" in
+              200|202) ;;
+              *) echo "::error::IndexNow refused the batch: HTTP $code"; exit 1 ;;
+            esac
+          done
+
+      - name: Nothing to submit
+        if: steps.pages.outputs.count == '0'
+        run: echo "this push changed no .html page, so nothing was submitted"
