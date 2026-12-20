@@ -210,20 +210,17 @@
 
 })();
 
-/* Extra ad networks: HilltopAds popunder + Adcash autotag. Additions only;
- * nothing above changes. Both ad scripts are appended to <head>. */
+/* Extra ad networks: Adcash autotag + HilltopAds popunder in the head, and the
+ * HilltopAds banner 300x250 / in-page push inside the ad-slot positions.
+ * Additions only: nothing above changes. */
 (function () {
   try {
     if (window.__owAdExtra) return;
     window.__owAdExtra = 1;
     var h = document.head || document.getElementsByTagName('head')[0];
     if (!h) return;
-    var ht = document.createElement('script');
-    ht.settings = {};
-    ht.src = '//funny-tooth.com/cXD.9X6obj2d5/l/S_WMQV9DNHzDcb1eNgTDkf4EM/S/0C3cNpztU/1/OBT/gh1S';
-    ht.async = true;
-    ht.referrerPolicy = 'no-referrer-when-downgrade';
-    h.appendChild(ht);
+
+    /* 1. Adcash library, then its autotag call. */
     var ac = document.createElement('script');
     ac.id = 'aclib';
     ac.type = 'text/javascript';
@@ -236,5 +233,44 @@
       } catch (e) {}
     };
     h.appendChild(ac);
+
+    /* 2. HilltopAds popunder. */
+    var ht = document.createElement('script');
+    ht.settings = {};
+    ht.src = '//funny-tooth.com/cXD.9X6obj2d5/l/S_WMQV9DNHzDcb1eNgTDkf4EM/S/0C3cNpztU/1/OBT/gh1S';
+    ht.async = true;
+    ht.referrerPolicy = 'no-referrer-when-downgrade';
+    h.appendChild(ht);
+
+    /* 3. Referrer policy meta. */
+    if (!document.querySelector('meta[name="referrer"]')) {
+      var m = document.createElement('meta');
+      m.name = 'referrer';
+      m.content = 'no-referrer-when-downgrade';
+      h.appendChild(m);
+    }
+
+    /* 4. Banner + in-page push, inside the ad-slot positions (not the head). */
+    function slotScript(src) {
+      var s = document.createElement('script');
+      s.settings = {};
+      s.src = src;
+      s.async = true;
+      s.referrerPolicy = 'no-referrer-when-downgrade';
+      return s;
+    }
+    var BANNER = '//unfoldedtrade.com/bUXRV.shdyGOlM0pY/WWcA/veim/9XulZOUSlkk/PdTLcZ3BNQTfUn5JO-D/kntnNzzAcD1/NBTNk/5tMhwA';
+    var PUSH = '//unfoldedtrade.com/bCXEV.sOdjGslS0/Y/W/cl/_eRmO9Yu-Z/UslbkJPtTdc/3sNTT/YCwQMvDeUXtDN/zNc/1aNEjuAEwFOrQo';
+    function place() {
+      var slots = [].slice.call(document.querySelectorAll('.ad-slot'));
+      if (!slots.length) return;
+      slots[0].appendChild(slotScript(BANNER));
+      (slots[1] || slots[0]).appendChild(slotScript(PUSH));
+    }
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', place);
+    } else {
+      place();
+    }
   } catch (e) {}
 })();
