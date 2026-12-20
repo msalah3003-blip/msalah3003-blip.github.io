@@ -95,8 +95,7 @@ jobs:
             echo "skip=0" >> "$GITHUB_OUTPUT"
           fi
       - name: Commit and push
-        if: steps.throttle.outputs.skip != '1'
-        if: steps.gate.outputs.run == 'yes'
+        if: steps.throttle.outputs.skip != '1' && steps.gate.outputs.run == 'yes'
         run: |
           set -x
           git config user.name "one-world publisher"
