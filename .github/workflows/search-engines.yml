@@ -81,10 +81,10 @@ jobs:
         id: throttle
         run: |
           # 20 Dec: this workflow fires on every publishing run and committed about 90 times a day,
-          # which rebuilt Pages just as often. One reading every 45 minutes is plenty for a queue.
+          # which rebuilt Pages just as often. One reading every three hours is plenty for a queue.
           last=$(git log -1 --format=%ct -- empire-app/data/search-engines.json || echo 0)
           now=$(date +%s)
-          if [ $((now - last)) -lt 2700 ]; then
+          if [ $((now - last)) -lt 10800 ]; then
             echo "recent reading $((now - last))s ago, skipping"
             echo "skip=1" >> "$GITHUB_OUTPUT"
           else

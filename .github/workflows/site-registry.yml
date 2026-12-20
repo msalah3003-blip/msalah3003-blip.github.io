@@ -35,7 +35,21 @@ jobs:
       - name: Build registry
         run: python3 empire-app/tools/registry/build_registry.py
 
+      - name: Skip if this file was written recently
+        id: throttle
+        run: |
+          # 20 Dec: this workflow commits on every push, and every commit rebuilds Pages.
+          # One write every six hours is plenty for a derived file.
+          last=$(git log -1 --format=%ct -- empire-app/data/site-registry.json || echo 0)
+          now=$(date +%s)
+          if [ $((now - last)) -lt 21600 ]; then
+            echo "written $((now - last))s ago, skipping"
+            echo "skip=1" >> "$GITHUB_OUTPUT"
+          else
+            echo "skip=0" >> "$GITHUB_OUTPUT"
+          fi
       - name: Commit if changed
+        if: steps.throttle.outputs.skip != '1'
         run: |
           git config user.email "agent@example.com"
           git config user.name "site registry"
