@@ -1,0 +1,56 @@
+name: "structure: close body tags"
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  fix:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - name: Close body where missing
+        run: |
+          python3 - <<'PYEOF'
+          import re
+
+          FILES = [
+              'empire-app/construction/fire/index.html',
+              'empire-app/construction/interior/index.html',
+              'empire-app/construction/library/index.html',
+              'empire-app/construction/library/item.html',
+              'empire-app/construction/library/volume.html',
+              'awraq/work-certificate.html',
+          ]
+
+          changed = []
+          for p in FILES:
+              s = open(p, encoding='utf-8').read()
+              if re.search(r'</body\s*>', s, re.I):
+                  print(p, 'already closed')
+                  continue
+              m = re.search(r'</html\s*>', s, re.I)
+              if m:
+                  s = s[:m.start()] + '</body>\n' + s[m.start():]
+              else:
+                  s = s.rstrip() + '\n</body>\n</html>\n'
+              open(p, 'w', encoding='utf-8').write(s)
+              changed.append(p)
+
+          print('closed body in:', changed)
+
+          PYEOF
+      - name: Commit and push
+        run: |
+          git config user.name "estate-audit"
+          git config user.email "estate-audit@users.noreply.github.com"
+          git add -A
+          if git diff --cached --quiet; then
+            echo "no changes"
+          else
+            git commit -m "pages: close the body element"
+            git push
+          fi
