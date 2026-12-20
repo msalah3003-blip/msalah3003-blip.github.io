@@ -85,10 +85,10 @@ jobs:
         id: throttle
         run: |
           # 20 Dec: this workflow commits on every push, and every commit rebuilds Pages.
-          # One write every six hours is plenty for a derived file.
+          # One write an hour keeps a published article's records fresh the same day.
           last=$(git log -1 --format=%ct -- data/production-line.json || echo 0)
           now=$(date +%s)
-          if [ $((now - last)) -lt 21600 ]; then
+          if [ $((now - last)) -lt 3600 ]; then
             echo "written $((now - last))s ago, skipping"
             echo "skip=1" >> "$GITHUB_OUTPUT"
           else
