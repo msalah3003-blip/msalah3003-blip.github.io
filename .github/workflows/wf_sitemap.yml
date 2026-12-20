@@ -1,0 +1,62 @@
+name: sitemap hygiene
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  clean:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Drop non-page and duplicate-index entries
+        run: |
+          python3 - <<'PY'
+          import glob, re, os
+          total_removed = 0
+          files_changed = 0
+          for p in sorted(glob.glob('**/sitemap*.xml', recursive=True)) + sorted(glob.glob('sitemap*.xml')):
+              if p.endswith('sitemap_index.xml'):
+                  continue
+              s = open(p, encoding='utf-8').read()
+              blocks = re.findall(r'\s*<url>.*?</url>', s, re.S)
+              if not blocks:
+                  continue
+              locs = []
+              for b in blocks:
+                  m = re.search(r'<loc>\s*([^<\s]+)\s*</loc>', b)
+                  locs.append(m.group(1) if m else '')
+              keep = []
+              removed = 0
+              for b, loc in zip(blocks, locs):
+                  if loc.endswith('.xml') or '/_src/' in loc:
+                      removed += 1
+                      continue
+                  if loc.endswith('/index.html'):
+                      twin = loc[:-len('index.html')]
+                      if twin in locs:
+                          removed += 1
+                          continue
+                  keep.append(b)
+              if removed:
+                  head = s[:s.find(blocks[0])]
+                  tail = s[s.rfind(blocks[-1]) + len(blocks[-1]):]
+                  open(p, 'w', encoding='utf-8').write(head + ''.join(keep) + tail)
+                  files_changed += 1
+                  total_removed += removed
+                  print(p, 'removed', removed)
+          print('files changed', files_changed, 'entries removed', total_removed)
+          PY
+      - name: Commit and push
+        run: |
+          git config user.name "estate-audit"
+          git config user.email "estate-audit@users.noreply.github.com"
+          git add -A
+          if git diff --cached --quiet; then
+            echo "no changes"
+          else
+            git commit -m "sitemaps: drop sitemap files, source fragments and index.html twins"
+            git push
+          fi
