@@ -17,7 +17,7 @@ import sys
 
 BASE = "https://msalah3003-blip.github.io"
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
-SKIP_DIRS = {".git", "node_modules", "_site", "_src", "assets", "data", "empire-app", "go"}
+SKIP_DIRS = {".git", "node_modules", "_site", "_src", "assets", "data", "go"}
 REFRESH = re.compile(r"<meta[^>]+http-equiv=[\"\']refresh[\"\']", re.I)
 NOINDEX = re.compile(r'<meta[^>]+name=["\']robots["\'][^>]*content=["\'][^"\']*noindex', re.I)
 
@@ -101,10 +101,11 @@ def main():
                 lastmod = datetime.date.fromtimestamp(os.path.getmtime(full)).isoformat()
             entries.append((url, lastmod))
 
-    covered = covered_elsewhere()
+    # The root sitemap lists every indexable page, including pages a section
+    # sitemap already lists. Duplication across sitemaps costs nothing; a page
+    # that no sitemap lists costs a crawl. Section sitemaps are kept as they are.
     before = len(entries)
-    entries = [e for e in entries if e[0] not in covered]
-    print(f"root sitemap: {before} pages, {before - len(entries)} already in a section sitemap, {len(entries)} kept")
+    print(f"root sitemap: {before} indexable pages, all listed")
     entries.sort()
     lines = ['<?xml version="1.0" encoding="UTF-8"?>',
              '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">']
