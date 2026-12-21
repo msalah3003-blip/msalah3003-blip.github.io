@@ -22,6 +22,12 @@ on:
       - "data/posts/feed.json"
       - "data/production-line.json"
       - "empire-app/data/articles.json"
+      # 21 Dec: these commits are produced by radar and by the search-engines submission queue, and
+      # each one used to re-trigger publishing, which completed, which re-triggered the submission
+      # queue. That loop produced 70 submission commits in a day against a three-hour guard.
+      - "data/radar/**"
+      - "empire-app/tools/**"
+      - "empire-app/data/**"
   workflow_dispatch:
 
 permissions:
