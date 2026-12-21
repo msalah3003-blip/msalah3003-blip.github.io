@@ -1,0 +1,117 @@
+name: akhbar staleness
+
+# 2026-12-21: أخبار بخمسة أسطر went eleven days stale and nothing said so. Nothing had failed,
+# because nothing had ever been automated: of the 48 workflows in this repo, none ran akhbar's
+# build.py, splice.py or build_stories.py. Every day's feed was a manual run, so the site's age
+# was the age of somebody's memory.
+#
+# This is the check that replaces the memory. It does not write the news: the five lines need a
+# reader who has read the source article in full, and no cron can do that. What a cron can do is
+# refuse to let the feed be old in silence, which is the failure that actually happened.
+#
+# Read-only apart from one small state file written only when the feed IS stale, so a healthy
+# week produces no commits at all and cannot feed the publish loop it is watching.
+on:
+  schedule:
+    - cron: "37 */6 * * *"
+  workflow_dispatch: {}
+
+permissions:
+  contents: write
+
+concurrency:
+  group: repo-writes-${{ github.workflow }}
+  cancel-in-progress: false
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+
+      - name: How old is the newest read day?
+        id: age
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          import datetime, json, os, sys
+
+          LIMIT_HOURS = 48.0
+          path = "akhbar/content/news.json"
+          news = json.load(open(path, encoding="utf-8"))
+
+          # The newest day that was actually READ, not the day the file was last touched: an item
+          # carries its own date when it is carried over, and the feed's `updated` can be rewritten
+          # by a rebuild without a single new story being read.
+          days = [str(news.get("checked") or news.get("updated") or "")]
+          for n in news.get("items") or []:
+              if n.get("date"):
+                  days.append(str(n["date"]))
+          days = [d for d in days if len(d) >= 10]
+          if not days:
+              print("::error title=akhbar: no read date::content/news.json carries no usable date, so its age cannot be judged.")
+              sys.exit(1)
+          newest = max(days)
+          read_at = datetime.datetime.fromisoformat(newest[:10] + "T00:00:00+00:00")
+          now = datetime.datetime.now(datetime.timezone.utc)
+          age_hours = (now - read_at).total_seconds() / 3600.0
+          stale = age_hours > LIMIT_HOURS
+
+          state = {
+              "schema": "empire.akhbar-staleness/1",
+              "checked_at": now.strftime("%Y-%m-%dT%H:%M:%SZ"),
+              "newest_read_day": newest,
+              "age_hours": round(age_hours, 1),
+              "limit_hours": LIMIT_HOURS,
+              "state": "stale" if stale else "fresh",
+              "writer": ".github/workflows/akhbar-staleness.yml",
+              "why": ("The five-line feed is written by hand after reading each source in full, so its age is "
+                      "the age of the last person who ran it. This check exists because the site once sat eleven "
+                      "days old while every workflow in the repo read green."),
+          }
+          os.makedirs("empire-app/data", exist_ok=True)
+          with open("empire-app/data/akhbar-staleness.json", "w", encoding="utf-8") as f:
+              json.dump(state, f, ensure_ascii=False, indent=1)
+              f.write("\n")
+
+          with open(os.environ["GITHUB_OUTPUT"], "a") as f:
+              f.write("stale=%s\n" % ("true" if stale else "false"))
+              f.write("newest=%s\n" % newest)
+              f.write("age=%0.1f\n" % age_hours)
+
+          summary = os.environ.get("GITHUB_STEP_SUMMARY")
+          line = ("### أخبار بخمسة أسطر: %s\n\nnewest read day **%s**, %0.1f hours old (limit %0.0f).\n"
+                  % ("STALE" if stale else "fresh", newest, age_hours, LIMIT_HOURS))
+          if summary:
+              with open(summary, "a") as f:
+                  f.write(line)
+          print(line)
+          if stale:
+              print("::error title=akhbar feed is stale::the newest read day is %s, %0.1f hours old. "
+                    "Nothing failed: the five-line feed is written by hand and nobody has run it. "
+                    "Either file a day's stories or close the sport label until someone can." % (newest, age_hours))
+              sys.exit(1)
+          PY
+
+      - name: Record the stale state
+        if: failure()
+        run: |
+          set -euo pipefail
+          git config user.name  "akhbar-staleness"
+          git config user.email "akhbar-staleness@users.noreply.github.com"
+          git add empire-app/data/akhbar-staleness.json
+          if git diff --cached --quiet; then
+            echo "state file unchanged; nothing to commit"
+            exit 0
+          fi
+          git commit -m "akhbar: feed is stale (${{ steps.age.outputs.newest }}, ${{ steps.age.outputs.age }}h)"
+          for i in 1 2 3; do
+            if git push; then exit 0; fi
+            echo "push rejected, rebasing (attempt $i)"
+            git pull --rebase --autostash
+          done
+          echo "::error::could not push the staleness state after three attempts"
+          exit 1
