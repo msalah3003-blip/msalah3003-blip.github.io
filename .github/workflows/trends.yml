@@ -88,6 +88,17 @@ on:
   #   # stamp plus 120 minutes. A push stall therefore announces itself within two hours and leaves about
   #   # 46 hours before the 48-hour refusal can arm. Clock policy for the whole repository: .github/CLOCKS.md.
   #   - cron: "23 3 * * *"
+  # 2026-12-21: the hourly cron above fires at about four percent in this repository, and nothing else
+  # was waking this line, so the feed went stale (measured 10:47 EET: last run 02:18Z, feed 381 minutes
+  # old while the page served it with the age printed on it). workflow_run on publishing was removed on
+  # 2026-12-15 when publishing and site registry both fired on every push and four trends runs landed in
+  # two minutes. Re-measured before putting it back, over the 100 most recent runs (2026-12-20T22:34Z to
+  # 2026-12-21T08:05Z): publishing produced 7 runs in 9.5 hours, about one every eighty minutes, so the
+  # trigger is back on publishing alone. The gate job still decides whether a wake-up earns a build, so
+  # this changes when the line is asked, not how often it builds.
+  workflow_run:
+    workflows: ["publishing"]
+    types: [completed]
   workflow_dispatch: {}
 
 permissions:
