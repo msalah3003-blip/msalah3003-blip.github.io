@@ -117,18 +117,32 @@ jobs:
           ref: main
           fetch-depth: 0
 
+      - name: 'Throttle: at most one submission pass every three hours'
+        id: throttle
+        run: |
+          last=$(git log -1 --format=%ct -- empire-app/tools/last-report.json || echo 0)
+          now=$(date +%s)
+          if [ $((now - last)) -lt 10800 ]; then
+            echo "last submission $((now - last))s ago, holding this pass"
+            echo "skip=1" >> "$GITHUB_OUTPUT"
+          else
+            echo "skip=0" >> "$GITHUB_OUTPUT"
+          fi
       - name: Plan the queue before sending anything
+        if: steps.throttle.outputs.skip != '1'
         run: |
           set -e
           python3 empire-app/tools/submission_queue.py --dry-run
 
       - name: Submit the eligible hosts
+        if: steps.throttle.outputs.skip != '1'
         run: |
           set -e
           python3 empire-app/tools/submission_queue.py | tee /tmp/queue.out
           grep -E '^sites=|^NEW:' /tmp/queue.out || true
 
       - name: Commit what the queue learned
+        if: steps.throttle.outputs.skip != '1'
         run: |
           set -e
           git config user.name "search-engines ci"
