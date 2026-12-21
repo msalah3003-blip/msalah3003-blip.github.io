@@ -15,12 +15,15 @@ jobs:
       - name: Add the missing meta descriptions
         run: |
           python3 - <<'PYEOF'
-          import re, json
+          import re, json, os
 
-          DESCS = json.loads(r"""[["book/all-channels.html", "كل القنوات في مكان واحد: أربع قنوات بدأت الشهر ده، كل واحدة بموضوع واحد، ولينك كل قناة في آخر سطر منها."], ["empire-app/construction/artefacts/ifc-view.html", "عارض ملفات IFC في المتصفح: بيفتح ملف الفيلا ويعرض المكوّنات وعددها."], ["empire-app/construction/canvas/index.html", "لوحة رسم مدخلات المشروع: الرسمة بتتحفظ على الجهاز تلقائيًا، والتصدير بيطلع معطيات المشروع والرسمة وDXF."], ["mokhtar-uloom/about.html", "عن مختبر العلوم: كل ورقة بتتولد من صفحة كتاب الوزارة، وكل حقيقة ليها صفحتها، وكل سؤال جنبه السطر اللي بيجاوبه."], ["mokhtar-uloom/lesson.html", "مولّد الورقة في مختبر العلوم: اختار نوع الورقة وعدد الأسئلة ومستواها، واطبعها أو اطبع المفتاح في صفحة تانية."], ["mokhtar-uloom/privacy.html", "الخصوصية في مختبر العلوم: ملفات ساكنة على GitHub Pages، مفيش كود تتبع ومفيش جمع بيانات، وروابط الكتاب والقناة بتفتح على مواقع تانية."]]""")
+          DESCS = json.loads(r"""[["book/all-channels.html", "كل القنوات في مكان واحد: أربع قنوات بدأت الشهر ده، كل واحدة بموضوع واحد، ولينك كل قناة في آخر سطر منها."], ["empire-app/construction/artefacts/ifc-view.html", "عارض ملفات IFC في المتصفح: بيفتح ملف الفيلا ويعرض المكوّنات وعددها."], ["empire-app/construction/canvas/index.html", "لوحة رسم مدخلات المشروع: الرسمة بتتحفظ على الجهاز تلقائيًا، والتصدير بيطلع معطيات المشروع والرسمة وDXF."]]""")
 
           changed = []
           for p, desc in DESCS:
+              if not os.path.exists(p):
+                  print('missing, skipped:', p)
+                  continue
               s = open(p, encoding='utf-8').read()
               if re.search(r'<meta[^>]+name=["\']?description', s, re.I):
                   print('skip (has description):', p)
@@ -39,7 +42,6 @@ jobs:
               changed.append(p)
 
           print('added descriptions:', changed)
-
           PYEOF
       - name: Commit and push
         run: |
