@@ -1,1 +1,4637 @@
-{"url":"https://flosk-bebasata.blogspot.com","platform":"blogger","checked_at":"2026-12-18T11:32:32+0000","checker_version":"1.10.13","pages_checked":20,"pages_discovered":21,"crawl":{"found":13,"cut":true,"seconds":90.0,"budget_s":90,"depth":3},"google":{"pass":37,"fail":11,"not_measured":7,"na":1,"pct":77.1,"band":{"min":60,"key":"needs_fixes","label":"محتاج إصلاحات"},"blockers":[]},"overqualified":{"pages":18,"scope":"مقالات بس (type=article)","pages_all12":5,"pct":27.8,"pages_all12_confirmed":5,"pages_all12_any_operator":5,"pct_any_operator":27.8,"note":"all12 = صفر بنود فاشلة بين البنود المقيسة؛ confirmed = ومفيش بند غير مقيس كمان."},"gate":{"merged_number":"مفيش رقم مدمج بالقصد: النتيجة مفصولة بالنوع في by_type","articles":{"pages":18,"eligible":5,"pct":27.8},"index_pages":{"pages":0,"eligible":0,"pct":null},"service_pages":0,"by_type":{"article":{"pages":18,"pass":5,"fail":13,"not_measured":0,"unclassified":0,"type_conflicts":0,"note":"pass + fail + not_measured = الصفحات المقيسة؛ not_measured مش pass: الرقم ناقص لحد المراجعة."},"hub":{"pages":2,"pass":0,"fail":2,"not_measured":0,"unclassified":0,"type_conflicts":0,"note":"pass + fail + not_measured = الصفحات المقيسة؛ not_measured مش pass: الرقم ناقص لحد المراجعة."}},"blocked_pages":0,"not_yet_article":{"count":13,"why":[{"url":"https://flosk-bebasata.blogspot.com/2026/12/blog-post_360.html","reasons":["oq.1"]},{"url":"https://flosk-bebasata.blogspot.com/2026/12/12.html","reasons":["oq.1"]},{"url":"https://flosk-bebasata.blogspot.com/2026/12/blog-post_614.html","reasons":["oq.1","oq.12"]},{"url":"https://flosk-bebasata.blogspot.com/2026/12/blog-post_895.html","reasons":["oq.1"]},{"url":"https://flosk-bebasata.blogspot.com/2026/12/blog-post_127.html","reasons":["oq.1"]},{"url":"https://flosk-bebasata.blogspot.com/2026/12/blog-post_13.html","reasons":["oq.1"]},{"url":"https://flosk-bebasata.blogspot.com/2026/12/blog-post_78.html","reasons":["oq.1"]},{"url":"https://flosk-bebasata.blogspot.com/2026/12/blog-post.html","reasons":["oq.1"]},{"url":"https://flosk-bebasata.blogspot.com/2026/12/blog-post_287.html","reasons":["oq.1"]},{"url":"https://flosk-bebasata.blogspot.com/2026/12/blog-post_525.html","reasons":["oq.1"]},{"url":"https://flosk-bebasata.blogspot.com/2026/12/blog-post_601.html","reasons":["oq.1"]},{"url":"https://flosk-bebasata.blogspot.com/2026/12/blog-post_925.html","reasons":["oq.1"]},{"url":"https://flosk-bebasata.blogspot.com/2026/12/10.html","reasons":["oq.1"]}]},"criteria":["oq.1","oq.2","oq.3","oq.4","oq.5b","oq.6","oq.7","oq.8","oq.9","oq.10","oq.11","oq.12"],"site_blocker_fails":[],"warnings_note":"أي بند غير مقيس بيظهر كتحذير ومش بيأهل الصفحة تلقائيًا — الأهلية بتتحسب على المقيس بس، والباقي بيظهر في الشاشة."},"items":[{"id":"1.1","stage":1,"title":"الموقع يعمل دون أخطاء","status":"pass","evidence":"الرئيسية 200 · الصفحات [200, 200, 200, 200, 200, 200, 200, 200, 200, 200, 200, 200, 200, 200, 200, 200, 200, 200, 200, 200]","blocker":true,"fix":"Blogger: الإعدادات ← الأساسي، وتأكد إن المدونة مش محذوفة ولا معلّقة، وافتح كل صفحة من قائمة الصفحات."},{"id":"1.2","stage":1,"title":"HTTPS وشهادة SSL سليمة","status":"pass","evidence":"https status=200 error=none","blocker":true,"fix":"Blogger: الإعدادات ← HTTPS ← متاح: مفعّل."},{"id":"1.3","stage":1,"title":"إصدار أساسي موحد للدومين","status":"pass","evidence":"www.flosk-bebasata.blogspot.com status=0 final=https://www.flosk-bebasata.blogspot.com/","blocker":false,"fix":"Blogger: عنوان المدونة في الإعدادات هو المصدر الوحيد؛ شيل أي دومين مخصص مكرر."},{"id":"1.4","stage":1,"title":"روابط HTTP تحول إلى HTTPS","status":"not measured","evidence":"http -> 429 http://www.google.com/sorry/index?continue=http://flosk-bebasata.blogspot.com/&q=EgQUMQ_ZGMKwlNkGIi0jhd78iw8T1-T009m_WwTgXe6CTH6Y8K9YPHuN9jHyuR8uxFZaRPDoY4ZzeAgyAnJSWgFDYMTC0P_0orKtfw","blocker":true,"fix":"Blogger: الإعدادات ← HTTPS ← إعادة التوجيه: مفعّل."},{"id":"1.5","stage":1,"title":"لا توجد حلقات تحويل","status":"pass","evidence":"سلسلة التحويل: [0]","blocker":false,"fix":"Blogger: شيل الدومين المخصص المكرر أو إعداد HTTPS المتعارض."},{"id":"1.6","stage":1,"title":"السيرفر مستقر بلا أخطاء 5xx","status":"pass","evidence":"5xx=0 من 21 طلب","blocker":false,"fix":"Blogger: أخطاء 5xx من المنصة نفسها؛ أعد الفحص بعد ساعة وسجّل النتيجة."},{"id":"1.7","stage":1,"title":"الصفحات المهمة تعيد 200","status":"pass","evidence":"الرئيسية 200 · الصفحات [200, 200, 200, 200, 200, 200, 200, 200, 200, 200, 200, 200, 200, 200, 200, 200, 200, 200, 200, 200] · sitemap ok","blocker":true,"fix":"Blogger: تأكد إن كل مقال منشور (مش مسودة) وإن sitemap.xml بيرجع 200."},{"id":"1.8","stage":1,"title":"لا صفحات أساسية تتطلب تسجيل دخول","status":"pass","evidence":"401/403=[]","blocker":true,"fix":"Blogger: الإعدادات ← الخصوصية ← «مرئي لمحركات البحث»: مفعّل، والمدونة مش خاصة."},{"id":"2.1","stage":2,"title":"robots.txt موجود أو إعداداته صحيحة","status":"pass","evidence":"مفيش robots.txt (404) ومفيش أي حجب — الافتراضي سماح","blocker":false,"fix":"Blogger: robots.txt بيتولد تلقائيًا؛ إعدادات ← برامج الزحف: متحطش robots مخصص بيمنع."},{"id":"2.2","stage":2,"title":"Robots.txt لا يمنع الصفحات المهمة","status":"pass","evidence":"Disallow=لا شيء","blocker":true,"fix":"Blogger: إعدادات ← برامج الزحف والفهرسة ← robots.txt مخصص: شيل أي Disallow: /."},{"id":"2.3","stage":2,"title":"لا يوجد Meta Noindex غير مقصود","status":"pass","evidence":"noindex على 0 صفحة مش مؤهلة من الأصل (مسموح) — مفيش صفحة مؤهلة عليها noindex","blocker":true,"fix":"Blogger: إعدادات ← برامج الزحف ← رؤوس robots مخصصة: شيل noindex، وتأكد إن المدونة مش خاصة."},{"id":"2.4","stage":2,"title":"لا يوجد X-Robots-Tag مانع","status":"pass","evidence":"X-Robots-Tag noindex=0","blocker":true,"fix":"Blogger: مش بيتحكم فيه من المدونة؛ لو ظهر فاتصل بالدعم أو غيّر الدومين المخصص."},{"id":"2.5","stage":2,"title":"Googlebot يصل إلى المحتوى الأساسي","status":"pass","evidence":"Googlebot status=200 bytes=176159 من 176159","blocker":true,"fix":"Blogger: شيل أي حجب جغرافي أو تحقق قبل المحتوى، وتأكد إن التعليقات مش بتخفي النص."},{"id":"2.6","stage":2,"title":"المحتوى الأساسي يظهر لمحرك البحث","status":"pass","evidence":"كلمات HTML الخام=13909 (لو الصفحة SPA يبقى محتاج تنفيذ JS)","blocker":true,"fix":"Blogger: المحتوى في HTML أصلًا؛ لو الصفحة بتعتمد على جافاسكربت خارجي انقل النص للقالب."},{"id":"2.7","stage":2,"title":"لا توجد أخطاء Canonical","status":"pass","evidence":"ناقص=لا · هوست مختلف=لا","blocker":true,"fix":"Blogger: canonical بيتولد تلقائي؛ متحطش canonical يدوي على دومين تاني في القالب."},{"id":"2.8","stage":2,"title":"كل صفحة أساسية تستخدم Canonical صحيح","status":"pass","evidence":"canonical مختلف: لا شيء","blocker":true,"fix":"Blogger: لو canonical بيشاور على نسخة www والرابط بدونها، ظبط إعداد الدومين."},{"id":"2.9","stage":2,"title":"لا صفحات مهمة محجوبة بإعدادات المنصة","status":"pass","evidence":"تركيب 2.3+2.4+robots+sitemap","blocker":true,"fix":"Blogger: راجع الخصوصية وبرامج الزحف مع بعض؛ أي تعارض بينهم بيسد الفهرسة."},{"id":"3.1","stage":3,"title":"يوجد Sitemap صحيح","status":"pass","evidence":"ملفات [200] · روابط 18","blocker":false,"fix":"Blogger: sitemap.xml بيتولد تلقائي؛ اتأكد إنه بيرجع 200 وفيه المقالات."},{"id":"3.2","stage":3,"title":"Sitemap يحتوي على الصفحات الأساسية فقط","status":"pass","evidence":"روابط غير محتوى=لا · مكرر=0","blocker":false,"fix":"Blogger: استخدم /sitemap.xml الأساسي، وشيل خرائط الصفحات اليدوية الزايدة."},{"id":"3.3","stage":3,"title":"الصفحات المهمة مرتبطة بروابط داخلية","status":"fail","evidence":"روابط داخلية لكل صفحة=[8, 11, 9, 7, 10, 1, 19, 9, 11, 9, 11, 7, 9, 7, 8, 7, 7, 10, 9, 9]","blocker":false,"fix":"Blogger: ضيف في كل مقال 3-5 روابط لمقالات تانية في نفس المدونة + رابط الرئيسية."},{"id":"3.4","stage":3,"title":"لا توجد صفحات يتيمة مهمة","status":"pass","evidence":"10/10 من أحدث روابط الخريطة ليها رابط داخلي","blocker":false,"fix":"Blogger: الصفحات الثابتة بتحتاج لينك في القائمة أو الفوتر."},{"id":"3.5","stage":3,"title":"لا توجد روابط داخلية مكسورة","status":"pass","evidence":"فحص 20 داخلي + 38 خارجي · ميت=صفر · غير متحقق(حجب/رفض بوت)=11 · نطاقات بترفض البوتات=لا","blocker":false,"fix":"Blogger: شيل الروابط المكسورة أو صحّح مسارها."},{"id":"3.6","stage":3,"title":"لا توجد سلاسل تحويلات طويلة","status":"pass","evidence":"عدد القفزات=0","blocker":false,"fix":"Blogger: اختار إعداد دومين واحد وHTTPS واحد بس."},{"id":"3.7","stage":3,"title":"روابط URL واضحة وثابتة","status":"na","evidence":"لا ينطبق وفق شرط التطبيق في standards.json","blocker":false,"fix":"للمدونات غير العربية: إعدادات المقال ← رابط مخصص، استخدم كلمة مفتاحية بدل الرقم. المدونة العربية التي عناوين مقالاتها بالعربية: لا يلزم تغيير الرابط المولّد."},{"id":"3.8","stage":3,"title":"صفحات الفلاتر والبحث لا تنشئ تكرارًا","status":"fail","evidence":"/search محجوب=False","blocker":false,"fix":"Blogger: robots الافتراضي بيحجب /search؛ متشيلهوش."},{"id":"3.9","stage":3,"title":"التصنيفات والأقسام منظمة","status":"fail","evidence":"مفيش تصنيفات مربوطة من المقالات","blocker":false,"fix":"Blogger: استخدم Labels وحط ليها روابط ظاهرة."},{"id":"3.10","stage":3,"title":"توجد صفحة 404 مناسبة","status":"pass","evidence":"404 status=404 · صفحة بهوية الموقع=True","blocker":false,"fix":"Blogger: الإعدادات ← الأخطاء والتحويلات ← صفحة 404 مخصصة."},{"id":"4.1","stage":4,"title":"كل صفحة لها Title فريد","status":"pass","evidence":"21 عنوان مميز من 21","blocker":false,"fix":"Blogger: عدّل عنوان كل مقال؛ متسيبش عنوان القالب الافتراضي."},{"id":"4.2","stage":4,"title":"كل صفحة مهمة لها Meta Description مناسب","status":"fail","evidence":"وصف ناقص/قصير على: ['https://flosk-bebasata.blogspot.com/2026/12/18.html', 'https://flosk-bebasata.blogspot.com/2026/12/blog-post_360.html', 'https://flosk-bebasata.blogspot.com/2026/12/12.html']","blocker":false,"fix":"Blogger: الإعدادات ← ميتا الوسوم ← تفعيل وصف البحث، ووصف لكل مقال."},{"id":"4.3","stage":4,"title":"يوجد H1 واضح","status":"pass","evidence":"صفحات مش فيها H1 واحد: لا شيء","blocker":false,"fix":"Blogger: عنوان المقال H1، ومتشيلهوش من القالب."},{"id":"4.4","stage":4,"title":"العناوين H2 وH3 منظمة","status":"fail","evidence":"H2/H3 لكل صفحة=[(15, 8), (23, 9), (24, 9), (17, 8), (21, 9), (0, 19), (1, 11), (24, 9), (19, 9), (23, 9), (18, 8), (19, 9), (15, 9), (16, 9), (18, 9), (19, 9), (19, 9), (26, 9), (22, 9), (19, 9)]","blocker":false,"fix":"Blogger: استخدم H2 للأقسام وH3 للتفريعات."},{"id":"4.5","stage":4,"title":"المحتوى أصلي ويقدم قيمة","status":"pass","evidence":"كلمات=[1295, 1383, 1352, 1232, 1305, 415, 768, 1294, 1365, 1362, 1410, 1238, 1244, 1226, 1374, 1257, 1221, 1334, 1356, 1399] · نصوص مكررة=0","blocker":false,"fix":"Blogger: أعد كتابة أو استكمل المقال؛ مفيش لصق من مصدر."},{"id":"4.6","stage":4,"title":"المحتوى يجيب عن نية البحث","status":"not measured","evidence":"نية البحث تحتاج مراجعة تحريرية؛ القياس الآلي مش دليل","blocker":false,"fix":"Blogger: راجع المقال بعين السائل: إجابة مباشرة في أول فقرة."},{"id":"4.7","stage":4,"title":"لا توجد صفحات فارغة","status":"pass","evidence":"صفحات تحت 300 كلمة=لا شيء","blocker":false,"fix":"Blogger: احذف الصفحات الفارغة أو ادمجها."},{"id":"4.8","stage":4,"title":"لا توجد مقالات منسوخة","status":"pass","evidence":"نصوص متطابقة بين الصفحات=0","blocker":false,"fix":"Blogger: اكتب محتوى مختلف لكل مقال، حتى لو نفس الموضوع."},{"id":"4.9","stage":4,"title":"الصور محسنة ولها Alt وصفي","status":"fail","evidence":"صور بـalt وصفي=18/56","blocker":false,"fix":"Blogger: في محرر المقال، اضغط الصورة ← خصائص ← نص بديل وصفي."},{"id":"4.10","stage":4,"title":"توجد روابط داخلية ذات صلة","status":"fail","evidence":"روابط داخلية لكل مقال=[8, 11, 9, 7, 10, 1, 19, 9, 11, 9, 11, 7, 9, 7, 8, 7, 7, 10, 9, 9]","blocker":false,"fix":"Blogger: ضيف 3 روابط لمقالات مرتبطة في نفس الموضوع."},{"id":"4.11","stage":4,"title":"معلومات الكاتب أو الجهة الناشرة","status":"pass","evidence":"اسم كاتب/جهة ناشرة في schema أو رابط عن الموقع","blocker":false,"fix":"Blogger: أضف صفحة «من نحن» واربطها، واسم الكاتب في المقال."},{"id":"4.12","stage":4,"title":"مصادر موثوقة للموضوعات","status":"pass","evidence":"روابط خارجية لكل مقال=[12, 12, 12, 11, 12, 4, 2, 12, 12, 12, 12, 12, 12, 12, 13, 12, 12, 12, 12, 12]","blocker":false,"fix":"Blogger: ضيف مصدر واحد على الأقل لكل مقال، ورابط لصفحة المصدر."},{"id":"5.1","stage":5,"title":"الموقع متوافق مع الهواتف","status":"pass","evidence":"viewport='width=device-width, initial-scale=1'","blocker":false,"fix":"Blogger: القالب لازم يكون فيه وسم viewport؛ اختار قالب متجاوب."},{"id":"5.2","stage":5,"title":"المحتوى الأساسي متاح على نسخة الهاتف","status":"pass","evidence":"موبايل status=200 كلمات=26116 مقابل 196","blocker":false,"fix":"Blogger: شيل أي بلوك «مش متاح على الموبايل» أو عناصر مخفية بالكامل."},{"id":"5.3","stage":5,"title":"الصفحات سهلة الاستخدام والتنقل","status":"pass","evidence":"روابط تنقل=8 · روابط داخلية=5","blocker":false,"fix":"Blogger: فعّل قائمة تنقل أو صفحات في الهيدر."},{"id":"5.4","stage":5,"title":"الصور مضغوطة","status":"pass","evidence":"أحجام=[61, 62, 57, 18, 84] كيلوبايت · أكبر من 250=0","blocker":false,"fix":"Blogger: اضغط الصورة قبل الرفع (WebP أو JPEG بجودة 80)."},{"id":"5.5","stage":5,"title":"لا توجد ملفات تعطل تحميل المحتوى","status":"pass","evidence":"سكربتات رأس=1 · ستايلات=0","blocker":false,"fix":"Blogger: شيل الأدوات الزايدة من القالب، وخلي السكربتات defer."},{"id":"5.6","stage":5,"title":"LCP لا يتجاوز 2.5 ثانية","status":"not measured","evidence":"PageSpeed Insights مش متاح في التشغيل ده — القياس محتاج مصدر بيانات حقيقي","blocker":false,"fix":"Blogger: اضغط صورة الغلاف وامنع تحميل الخطوط الزايدة."},{"id":"5.7","stage":5,"title":"INP لا يتجاوز 200 مللي ثانية","status":"not measured","evidence":"PageSpeed Insights مش متاح في التشغيل ده — القياس محتاج مصدر بيانات حقيقي","blocker":false,"fix":"Blogger: قلل سكربتات الإعلانات في أول التحميل."},{"id":"5.8","stage":5,"title":"CLS لا يتجاوز 0.1","status":"not measured","evidence":"PageSpeed Insights مش متاح في التشغيل ده — القياس محتاج مصدر بيانات حقيقي","blocker":false,"fix":"Blogger: حدد أبعاد الصور والمساحات الثابتة للإعلانات."},{"id":"5.9","stage":5,"title":"لا توجد إعلانات أو نوافذ تحجب المحتوى","status":"not measured","evidence":"توقيعات نصية في HTML الخام=['monetag', 'monetag', 'interstitial']؛ لا تنفيذ JavaScript ولا قياس لظهور إعلان أو حجبه للمحتوى","blocker":false,"fix":"Blogger: شيل صيغ الإعلانات التداخلية (vignette / anchor / popunder) من AdSense."},{"id":"6.1","stage":6,"title":"صفحة من نحن موجودة عند الحاجة","status":"fail","evidence":"صفحة من نحن: موجودة لكن غير مربوطة من الرئيسية ['https://flosk-bebasata.blogspot.com/p/blog-page.html']","blocker":false,"fix":"Blogger: أنشئ صفحة /p/about.html واربطها في القائمة."},{"id":"6.2","stage":6,"title":"صفحة اتصل بنا أو وسيلة تواصل","status":"fail","evidence":"صفحة تواصل: موجودة لكن غير مربوطة من الرئيسية، ولا يوجد رابط تواصل مباشر من الرئيسية ['https://flosk-bebasata.blogspot.com/p/blog-page_15.html']","blocker":false,"fix":"Blogger: أنشئ صفحة /p/contact.html."},{"id":"6.3","stage":6,"title":"سياسة الخصوصية موجودة عند الحاجة","status":"fail","evidence":"سياسة الخصوصية: موجودة لكن غير مربوطة من الرئيسية ['https://flosk-bebasata.blogspot.com/p/blog-page_13.html']","blocker":false,"fix":"Blogger: أنشئ صفحة /p/privacy.html واربطها في الفوتر."},{"id":"6.4","stage":6,"title":"الشروط وإخلاء المسؤولية","status":"fail","evidence":"شروط أو إخلاء مسؤولية: موجودة لكن غير مربوطة من الرئيسية ['https://flosk-bebasata.blogspot.com/p/blog-page_14.html']","blocker":false,"fix":"Blogger: أنشئ صفحة /p/terms.html."},{"id":"6.5","stage":6,"title":"بيانات المؤسسة أو الكاتب واضحة","status":"pass","evidence":"بيانات كاتب/ناشر","blocker":false,"fix":"Blogger: اسم الكاتب في المقال وصفحة من نحن."},{"id":"6.6","stage":6,"title":"Schema مناسبة لنوع الصفحة","status":"pass","evidence":"أنواع schema=['BlogPosting', 'ImageObject', 'Organization', 'Person', 'WebPage', 'WebSite']","blocker":false,"fix":"Blogger: ضيف JSON-LD نوعه BlogPosting في القالب."},{"id":"6.7","stage":6,"title":"لا توجد بيانات منظمة مضللة","status":"pass","evidence":"تقييمات في schema=لا","blocker":false,"fix":"Blogger: شيل أي AggregateRating مزود من قالب أو إضافة."},{"id":"6.8","stage":6,"title":"المعلومات التجارية متسقة","status":"not measured","evidence":"محتوى تجاري=فيه أسعار — محتاج مطابقة بمصدر","blocker":false,"fix":"Blogger: راجع أي سعر مكتوب في مقال وطابقه بمصدره."}],"pages":[{"url":"https://flosk-bebasata.blogspot.com/2026/12/18.html","type":"article","type_label":"مقال","sitemap":"include_if_pass","status":200,"type_why":"قاعدة URL لبلوجر: ^/\\d{4}/\\d{2}/[^/]+\\.html$","eligible":true,"declared_type":null,"unclassified":false,"type_source":"url_rule","type_conflict":null,"passed_oq":12,"passed_oq_any":13,"body_words":1247,"excluded_words":{"lists":0,"tables":0,"captions":8,"headings":38,"cta":0,"sources":0,"other":166,"total":212},"words":1295,"words_independent":1401,"count_mismatch":true,"title":"الادخار للأطفال: إزاي يبقى معاهم مبلغ محترم عند 18 سنة","reasons":[],"warnings":[],"oq":{"oq.1":{"pass":true,"measured":true,"status":"pass","evidence":"كلمات المتن التحريري=1247 (الحد 1200) · مستثنى: كابشن 8، عناوين 38، أخرى 166 (إجمالي 212)"},"oq.2":{"pass":true,"measured":true,"status":"pass","evidence":"مؤسسات=6 ['capmas.gov.eg', 'cbe.org.eg', 'consumerfinance.gov', 'unicef.org', 'wikimedia.org', 'worldbank.org']"},"oq.3":{"pass":true,"measured":true,"status":"pass","evidence":"غير ويكيميديا=5 ['capmas.gov.eg', 'cbe.org.eg', 'consumerfinance.gov', 'unicef.org', 'worldbank.org']"},"oq.4":{"pass":true,"measured":true,"status":"pass","evidence":"روابط داخلية=8 · رابط الرئيسية=True"},"oq.5":{"pass":true,"measured":true,"status":"pass","evidence":"جملة × أو ÷ بناتج=True"},"oq.5b":{"pass":true,"measured":true,"status":"pass","evidence":"جملة بأي عملية بناتج=True"},"oq.6":{"pass":true,"measured":true,"status":"pass","evidence":"روابط ميتة (داخلي+خارجي)=لا"},"oq.7":{"pass":true,"measured":true,"status":"pass","evidence":"روابط داخلة=14 (قياس جزئي — مش دليل يتامى)"},"oq.8":{"pass":true,"evidence":"نفس العنوان على 1 موقع من 21 موقع متقاس"},"oq.9":{"pass":true,"measured":true,"status":"pass","evidence":"canonical=https://flosk-bebasata.blogspot.com/2026/12/18.html"},"oq.10":{"pass":true,"measured":true,"status":"pass","evidence":"lang=ar dir=rtl"},"oq.11":{"pass":true,"measured":true,"status":"pass","evidence":"مصادر مميزة=12 · نطاقات فوق السقف 1=صفر"},"oq.12":{"pass":true,"measured":true,"status":"pass","evidence":"شكل واحد بـalt وصفي=True · صور=2 (المعلومة والترخيص مراجعة بشرية)"}},"calc_review":[{"sentence":"كامل: 1,500 جنيه شهريًا لو حوشت 1,500 جنيه شهريًا لمدة 18 سنة، إجمالي اللي حطيته = 1,500 × 12 × 18 = 324,000 جنيه","numbers":["1,500","1,500","18","1,500","12","18","324,000"],"units":["جم","جنيه","سنة"],"sign":"=","ops":["×"]},{"sentence":"الفرق بين الرقمين = 1,365,000 − 324,000 = 1,041,000 جنيه","numbers":["1,365,000","324,000","1,041,000"],"units":["جنيه"],"sign":"=","ops":["−"]},{"sentence":"com/channel/'+c[0]+'?sub_confirmation=1';})(); atOptions = { 'key' : '4375e7c0fb2a297f66b16b9b18452e59', 'for","numbers":["0","1","4375","7","0","2","297","66","16","9","18452","59"],"units":[],"sign":"=","ops":["+"]}],"checks":{"oq.1":true,"oq.2":true,"oq.3":true,"oq.4":true,"oq.5":true,"oq.5b":true,"oq.6":true,"oq.7":true,"oq.8":true,"oq.9":true,"oq.10":true,"oq.11":true,"oq.12":true},"core":["oq.1","oq.2","oq.3","oq.4","oq.5","oq.6","oq.7","oq.8","oq.9","oq.10","oq.11","oq.12"]},{"url":"https://flosk-bebasata.blogspot.com/2026/12/blog-post_360.html","type":"article","type_label":"مقال","sitemap":"include_if_pass","status":200,"type_why":"قاعدة URL لبلوجر: ^/\\d{4}/\\d{2}/[^/]+\\.html$","eligible":false,"declared_type":null,"unclassified":false,"type_source":"url_rule","type_conflict":null,"passed_oq":11,"passed_oq_any":12,"body_words":1157,"excluded_words":{"lists":71,"tables":0,"captions":12,"headings":65,"cta":0,"sources":42,"other":166,"total":356},"words":1383,"words_independent":1437,"count_mismatch":true,"title":"الشهادة مقابل الصندوق: مين أنسب لفلوسك؟","reasons":[{"id":"oq.1","title":"1200 كلمة على الأقل","status":"fail","evidence":"كلمات المتن التحريري=1157 (الحد 1200) · مستثنى: قوايم 71، كابشن 12، عناوين 65، بعد عنوان المصادر 42، أخرى 166 (إجمالي 356)"}],"warnings":[],"oq":{"oq.1":{"pass":false,"measured":true,"status":"fail","evidence":"كلمات المتن التحريري=1157 (الحد 1200) · مستثنى: قوايم 71، كابشن 12، عناوين 65، بعد عنوان المصادر 42، أخرى 166 (إجمالي 356)"},"oq.2":{"pass":true,"measured":true,"status":"pass","evidence":"مؤسسات=6 ['bankrate.com', 'bis.org', 'cbe.org.eg', 'europa.eu', 'wikimedia.org', 'worldbank.org']"},"oq.3":{"pass":true,"measured":true,"status":"pass","evidence":"غير ويكيميديا=5 ['bankrate.com', 'bis.org', 'cbe.org.eg', 'europa.eu', 'worldbank.org']"},"oq.4":{"pass":true,"measured":true,"status":"pass","evidence":"روابط داخلية=11 · رابط الرئيسية=True"},"oq.5":{"pass":true,"measured":true,"status":"pass","evidence":"جملة × أو ÷ بناتج=True"},"oq.5b":{"pass":true,"measured":true,"status":"pass","evidence":"جملة بأي عملية بناتج=True"},"oq.6":{"pass":true,"measured":true,"status":"pass","evidence":"روابط ميتة (داخلي+خارجي)=لا"},"oq.7":{"pass":true,"measured":true,"status":"pass","evidence":"روابط داخلة=12 (قياس جزئي — مش دليل يتامى)"},"oq.8":{"pass":true,"evidence":"نفس العنوان على 1 موقع من 21 موقع متقاس"},"oq.9":{"pass":true,"measured":true,"status":"pass","evidence":"canonical=https://flosk-bebasata.blogspot.com/2026/12/blog-post_360.html"},"oq.10":{"pass":true,"measured":true,"status":"pass","evidence":"lang=ar dir=rtl"},"oq.11":{"pass":true,"measured":true,"status":"pass","evidence":"مصادر مميزة=12 · نطاقات فوق السقف 1=صفر"},"oq.12":{"pass":true,"measured":true,"status":"pass","evidence":"شكل واحد بـalt وصفي=True · صور=3 (المعلومة والترخيص مراجعة بشرية)"}},"calc_review":[{"sentence":"يبقى معاهم مبلغ محترم عند 18 سنة لو حطيت 100,000 جنيه في شهادة بعائد 20٪ سنويًا: 100,000 × 0.20 = 20,000 جنيه فايدة في السنة، ده حسابي أنا","numbers":["18","100,000","20","100,000","0.20","20,000"],"units":["جنيه","سنة"],"sign":"=","ops":["×"]},{"sentence":"com/channel/'+c[0]+'?sub_confirmation=1';})(); atOptions = { 'key' : '4375e7c0fb2a297f66b16b9b18452e59', 'for","numbers":["0","1","4375","7","0","2","297","66","16","9","18452","59"],"units":[],"sign":"=","ops":["+"]}],"checks":{"oq.1":false,"oq.2":true,"oq.3":true,"oq.4":true,"oq.5":true,"oq.5b":true,"oq.6":true,"oq.7":true,"oq.8":true,"oq.9":true,"oq.10":true,"oq.11":true,"oq.12":true},"core":["oq.1","oq.2","oq.3","oq.4","oq.5","oq.6","oq.7","oq.8","oq.9","oq.10","oq.11","oq.12"]},{"url":"https://flosk-bebasata.blogspot.com/2026/12/12.html","type":"article","type_label":"مقال","sitemap":"include_if_pass","status":200,"type_why":"قاعدة URL لبلوجر: ^/\\d{4}/\\d{2}/[^/]+\\.html$","eligible":false,"declared_type":null,"unclassified":false,"type_source":"url_rule","type_conflict":null,"passed_oq":11,"passed_oq_any":12,"body_words":1144,"excluded_words":{"lists":52,"tables":0,"captions":16,"headings":76,"cta":0,"sources":28,"other":166,"total":338},"words":1352,"words_independent":1407,"count_mismatch":true,"title":"مصاريف المدرسة: خطة 12 شهر بدل مصروف مفاجئ كل سنة","reasons":[{"id":"oq.1","title":"1200 كلمة على الأقل","status":"fail","evidence":"كلمات المتن التحريري=1144 (الحد 1200) · مستثنى: قوايم 52، كابشن 16، عناوين 76، بعد عنوان المصادر 28، أخرى 166 (إجمالي 338)"}],"warnings":[],"oq":{"oq.1":{"pass":false,"measured":true,"status":"fail","evidence":"كلمات المتن التحريري=1144 (الحد 1200) · مستثنى: قوايم 52، كابشن 16، عناوين 76، بعد عنوان المصادر 28، أخرى 166 (إجمالي 338)"},"oq.2":{"pass":true,"measured":true,"status":"pass","evidence":"مؤسسات=6 ['bis.org', 'capmas.gov.eg', 'cbe.org.eg', 'ilo.org', 'wikimedia.org', 'worldbank.org']"},"oq.3":{"pass":true,"measured":true,"status":"pass","evidence":"غير ويكيميديا=5 ['bis.org', 'capmas.gov.eg', 'cbe.org.eg', 'ilo.org', 'worldbank.org']"},"oq.4":{"pass":true,"measured":true,"status":"pass","evidence":"روابط داخلية=9 · رابط الرئيسية=True"},"oq.5":{"pass":true,"measured":true,"status":"pass","evidence":"جملة × أو ÷ بناتج=True"},"oq.5b":{"pass":true,"measured":true,"status":"pass","evidence":"جملة بأي عملية بناتج=True"},"oq.6":{"pass":true,"measured":true,"status":"pass","evidence":"روابط ميتة (داخلي+خارجي)=لا"},"oq.7":{"pass":true,"measured":true,"status":"pass","evidence":"روابط داخلة=3 (قياس جزئي — مش دليل يتامى)"},"oq.8":{"pass":true,"evidence":"نفس العنوان على 1 موقع من 21 موقع متقاس"},"oq.9":{"pass":true,"measured":true,"status":"pass","evidence":"canonical=https://flosk-bebasata.blogspot.com/2026/12/12.html"},"oq.10":{"pass":true,"measured":true,"status":"pass","evidence":"lang=ar dir=rtl"},"oq.11":{"pass":true,"measured":true,"status":"pass","evidence":"مصادر مميزة=12 · نطاقات فوق السقف 1=صفر"},"oq.12":{"pass":true,"measured":true,"status":"pass","evidence":"شكل واحد بـalt وصفي=True · صور=3 (المعلومة والترخيص مراجعة بشرية)"}},"calc_review":[{"sentence":"حساب: من سنوي لشهري لو الرقم السنوي 36 ألف جنيه، البند الشهري = 36000 ÷ 12 = 3000 جنيه شهريًا","numbers":["36","36000","12","3000"],"units":["ألف","جنيه"],"sign":"=","ops":["÷"]},{"sentence":"ولو بدأت التجميع قبل الدراسة بـ9 شهور بس، المبلغ الشهري = 36000 ÷ 9 = 4000 جنيه","numbers":["9","36000","9","4000"],"units":["جنيه"],"sign":"=","ops":["÷"]},{"sentence":"com/channel/'+c[0]+'?sub_confirmation=1';})(); atOptions = { 'key' : '4375e7c0fb2a297f66b16b9b18452e59', 'for","numbers":["0","1","4375","7","0","2","297","66","16","9","18452","59"],"units":[],"sign":"=","ops":["+"]}],"checks":{"oq.1":false,"oq.2":true,"oq.3":true,"oq.4":true,"oq.5":true,"oq.5b":true,"oq.6":true,"oq.7":true,"oq.8":true,"oq.9":true,"oq.10":true,"oq.11":true,"oq.12":true},"core":["oq.1","oq.2","oq.3","oq.4","oq.5","oq.6","oq.7","oq.8","oq.9","oq.10","oq.11","oq.12"]},{"url":"https://flosk-bebasata.blogspot.com/2026/12/blog-post_614.html","type":"article","type_label":"مقال","sitemap":"include_if_pass","status":200,"type_why":"قاعدة URL لبلوجر: ^/\\d{4}/\\d{2}/[^/]+\\.html$","eligible":false,"declared_type":null,"unclassified":false,"type_source":"url_rule","type_conflict":null,"passed_oq":10,"passed_oq_any":11,"body_words":1175,"excluded_words":{"lists":9,"tables":0,"captions":0,"headings":53,"cta":0,"sources":0,"other":166,"total":228},"words":1232,"words_independent":1333,"count_mismatch":true,"title":"مصاريف الجنازة والعزاء: خطة مالية بسيطة قبل ما تحتاجها","reasons":[{"id":"oq.1","title":"1200 كلمة على الأقل","status":"fail","evidence":"كلمات المتن التحريري=1175 (الحد 1200) · مستثنى: قوايم 9، عناوين 53، أخرى 166 (إجمالي 228)"},{"id":"oq.12","title":"صورة واحدة على الأقل بـalt وصفي","status":"fail","evidence":"شكل واحد بـalt وصفي=False · صور=2 (المعلومة والترخيص مراجعة بشرية)"}],"warnings":[],"oq":{"oq.1":{"pass":false,"measured":true,"status":"fail","evidence":"كلمات المتن التحريري=1175 (الحد 1200) · مستثنى: قوايم 9، عناوين 53، أخرى 166 (إجمالي 228)"},"oq.2":{"pass":true,"measured":true,"status":"pass","evidence":"مؤسسات=5 ['capmas.gov.eg', 'consumerfinance.gov', 'fca.org.uk', 'ilo.org', 'worldbank.org']"},"oq.3":{"pass":true,"measured":true,"status":"pass","evidence":"غير ويكيميديا=5 ['capmas.gov.eg', 'consumerfinance.gov', 'fca.org.uk', 'ilo.org', 'worldbank.org']"},"oq.4":{"pass":true,"measured":true,"status":"pass","evidence":"روابط داخلية=7 · رابط الرئيسية=True"},"oq.5":{"pass":true,"measured":true,"status":"pass","evidence":"جملة × أو ÷ بناتج=True"},"oq.5b":{"pass":true,"measured":true,"status":"pass","evidence":"جملة بأي عملية بناتج=True"},"oq.6":{"pass":true,"measured":true,"status":"pass","evidence":"روابط ميتة (داخلي+خارجي)=لا"},"oq.7":{"pass":true,"measured":true,"status":"pass","evidence":"روابط داخلة=7 (قياس جزئي — مش دليل يتامى)"},"oq.8":{"pass":true,"evidence":"نفس العنوان على 1 موقع من 21 موقع متقاس"},"oq.9":{"pass":true,"measured":true,"status":"pass","evidence":"canonical=https://flosk-bebasata.blogspot.com/2026/12/blog-post_614.html"},"oq.10":{"pass":true,"measured":true,"status":"pass","evidence":"lang=ar dir=rtl"},"oq.11":{"pass":true,"measured":true,"status":"pass","evidence":"مصادر مميزة=11 · نطاقات فوق السقف 1=صفر"},"oq.12":{"pass":false,"measured":true,"status":"fail","evidence":"شكل واحد بـalt وصفي=False · صور=2 (المعلومة والترخيص مراجعة بشرية)"}},"calc_review":[{"sentence":"الإجمالي = 9,000 + 18,000 + 4,000 + 27,000 = 58,000 جنيه","numbers":["9,000","18,000","4,000","27,000","58,000"],"units":["جنيه"],"sign":"=","ops":["+"]},{"sentence":"لو حوّلنا الرقم لمصاريف شهرية على سنتين: 58,000 ÷ 24 = 2,417 جنيه شهريًا","numbers":["58,000","24","2,417"],"units":["جنيه"],"sign":"=","ops":["÷"]},{"sentence":"لو الرقم المطلوب 58,000 جنيه، والهدف إنجازه في 3 سنين، يبقى 58,000 ÷ 36 = 1,611 جنيه شهريًا","numbers":["58,000","3","58,000","36","1,611"],"units":["جنيه"],"sign":"=","ops":["÷"]},{"sentence":"ولو الهدف سنتين بدل 3: 58,000 ÷ 24 = 2,417 جنيه شهريًا، والفرق بين الخطتين 806 جنيه في الشهر (2,417 − 1,611) — يعني كل سن","numbers":["3","58,000","24","2,417","806","2,417","1,611"],"units":["جنيه"],"sign":"=","ops":["÷","−"]},{"sentence":"com/channel/'+c[0]+'?sub_confirmation=1';})(); atOptions = { 'key' : '4375e7c0fb2a297f66b16b9b18452e59', 'for","numbers":["0","1","4375","7","0","2","297","66","16","9","18452","59"],"units":[],"sign":"=","ops":["+"]}],"checks":{"oq.1":false,"oq.2":true,"oq.3":true,"oq.4":true,"oq.5":true,"oq.5b":true,"oq.6":true,"oq.7":true,"oq.8":true,"oq.9":true,"oq.10":true,"oq.11":true,"oq.12":false},"core":["oq.1","oq.2","oq.3","oq.4","oq.5","oq.6","oq.7","oq.8","oq.9","oq.10","oq.11","oq.12"]},{"url":"https://flosk-bebasata.blogspot.com/2026/12/blog-post_895.html","type":"article","type_label":"مقال","sitemap":"include_if_pass","status":200,"type_why":"قاعدة URL لبلوجر: ^/\\d{4}/\\d{2}/[^/]+\\.html$","eligible":false,"declared_type":null,"unclassified":false,"type_source":"url_rule","type_conflict":null,"passed_oq":11,"passed_oq_any":12,"body_words":1084,"excluded_words":{"lists":67,"tables":0,"captions":12,"headings":68,"cta":0,"sources":28,"other":166,"total":341},"words":1305,"words_independent":1356,"count_mismatch":true,"title":"التضخم وأثره على المرتب: إزاي تحسب مرتبك الحقيقي بنفسك","reasons":[{"id":"oq.1","title":"1200 كلمة على الأقل","status":"fail","evidence":"كلمات المتن التحريري=1084 (الحد 1200) · مستثنى: قوايم 67، كابشن 12، عناوين 68، بعد عنوان المصادر 28، أخرى 166 (إجمالي 341)"}],"warnings":[],"oq":{"oq.1":{"pass":false,"measured":true,"status":"fail","evidence":"كلمات المتن التحريري=1084 (الحد 1200) · مستثنى: قوايم 67، كابشن 12، عناوين 68، بعد عنوان المصادر 28، أخرى 166 (إجمالي 341)"},"oq.2":{"pass":true,"measured":true,"status":"pass","evidence":"مؤسسات=6 ['bis.org', 'capmas.gov.eg', 'cbe.org.eg', 'ilo.org', 'wikimedia.org', 'worldbank.org']"},"oq.3":{"pass":true,"measured":true,"status":"pass","evidence":"غير ويكيميديا=5 ['bis.org', 'capmas.gov.eg', 'cbe.org.eg', 'ilo.org', 'worldbank.org']"},"oq.4":{"pass":true,"measured":true,"status":"pass","evidence":"روابط داخلية=10 · رابط الرئيسية=True"},"oq.5":{"pass":true,"measured":true,"status":"pass","evidence":"جملة × أو ÷ بناتج=True"},"oq.5b":{"pass":true,"measured":true,"status":"pass","evidence":"جملة بأي عملية بناتج=True"},"oq.6":{"pass":true,"measured":true,"status":"pass","evidence":"روابط ميتة (داخلي+خارجي)=لا"},"oq.7":{"pass":true,"measured":true,"status":"pass","evidence":"روابط داخلة=8 (قياس جزئي — مش دليل يتامى)"},"oq.8":{"pass":true,"evidence":"نفس العنوان على 1 موقع من 21 موقع متقاس"},"oq.9":{"pass":true,"measured":true,"status":"pass","evidence":"canonical=https://flosk-bebasata.blogspot.com/2026/12/blog-post_895.html"},"oq.10":{"pass":true,"measured":true,"status":"pass","evidence":"lang=ar dir=rtl"},"oq.11":{"pass":true,"measured":true,"status":"pass","evidence":"مصادر مميزة=12 · نطاقات فوق السقف 1=صفر"},"oq.12":{"pass":true,"measured":true,"status":"pass","evidence":"شكل واحد بـalt وصفي=True · صور=3 (المعلومة والترخيص مراجعة بشرية)"}},"calc_review":[{"sentence":"لو مرتبك 10000 جنيه والتضخم 25٪ في السنة، مرتبك الحقيقي بعد سنة = 10000 ÷ 1.25 = 8000 جنيه بقيمة اليوم","numbers":["10000","25","10000","1.25","8000"],"units":["جنيه","سنة"],"sign":"=","ops":["÷"]},{"sentence":"ولو الزيادة أقل من التضخم لو أخدت زيادة 15٪ والتضخم 25٪، مرتبك الحقيقي = (1 × 1.15) ÷ 1.25 = 0.92، يعني نقص 8٪ بالقيمة الحقيقية","numbers":["15","25","1","1.15","1.25","0.92","8"],"units":[],"sign":"=","ops":["×","÷"]},{"sentence":"وبالظبط: (1.15 ÷ 1.25) − 1 = −8٪","numbers":["1.15","1.25","1","8"],"units":[],"sign":"=","ops":["÷","−"]},{"sentence":"com/channel/'+c[0]+'?sub_confirmation=1';})(); atOptions = { 'key' : '4375e7c0fb2a297f66b16b9b18452e59', 'for","numbers":["0","1","4375","7","0","2","297","66","16","9","18452","59"],"units":[],"sign":"=","ops":["+"]}],"checks":{"oq.1":false,"oq.2":true,"oq.3":true,"oq.4":true,"oq.5":true,"oq.5b":true,"oq.6":true,"oq.7":true,"oq.8":true,"oq.9":true,"oq.10":true,"oq.11":true,"oq.12":true},"core":["oq.1","oq.2","oq.3","oq.4","oq.5","oq.6","oq.7","oq.8","oq.9","oq.10","oq.11","oq.12"]},{"url":"https://flosk-bebasata.blogspot.com/p/blog-page_13.html","type":"hub","type_label":"جذر قسم","sitemap":"include_if_pass","status":200,"type_why":"قاعدة URL لبلوجر: ^/p/[^/]+\\.html$","eligible":false,"declared_type":null,"unclassified":false,"type_source":"url_rule","type_conflict":null,"passed_oq":8,"passed_oq_any":8,"body_words":344,"excluded_words":{"lists":0,"tables":0,"captions":0,"headings":14,"cta":0,"sources":0,"other":0,"total":14},"words":415,"words_independent":390,"count_mismatch":true,"title":"سياسة الخصوصية","reasons":[{"id":"oq.12","title":"صورة واحدة على الأقل بـalt وصفي","status":"fail","evidence":"لا"}],"warnings":[{"id":"pt.desc","title":"pt.desc","status":"not measured","evidence":"غير مقيس: بلوجر مبيوفّرش وصف بحث لصفحات /p/، لا في المحرر ولا في API v3 (searchDescription بيرجع null)، وبيولّد الوصف تلقائيًا من المحتوى. بند مستحيل تقنيًا فمش بيتحسب فشل."},{"id":"pt.cat_quality","title":"pt.cat_quality","status":"not measured","evidence":"غير مقيس: محتاج مراجعة بشرية"}],"oq":{"pt.status":{"pass":true,"measured":true,"status":"pass","evidence":"نعم"},"pt.canonical":{"pass":true,"measured":true,"status":"pass","evidence":"نعم"},"pt.title":{"pass":true,"measured":true,"status":"pass","evidence":"نعم"},"pt.desc":{"pass":null,"measured":false,"status":"not_measured","evidence":"غير مقيس: بلوجر مبيوفّرش وصف بحث لصفحات /p/، لا في المحرر ولا في API v3 (searchDescription بيرجع null)، وبيولّد الوصف تلقائيًا من المحتوى. بند مستحيل تقنيًا فمش بيتحسب فشل."},"pt.hreflang":{"pass":true,"measured":true,"status":"pass","evidence":"نعم"},"pt.cat_intro":{"pass":true,"measured":true,"status":"pass","evidence":"نعم"},"pt.cat_items_described":{"pass":true,"measured":true,"status":"pass","evidence":"نعم"},"pt.cat_quality":{"pass":null,"measured":false,"status":"not_measured","evidence":"غير مقيس: محتاج مراجعة بشرية"},"oq.6":{"pass":true,"measured":true,"status":"pass","evidence":"نعم"},"oq.12":{"pass":false,"measured":true,"status":"fail","evidence":"لا"},"oq.8":{"pass":true,"evidence":"نفس العنوان على 1 موقع من 21 موقع متقاس"}},"calc_review":[],"checks":{"pt.status":true,"pt.canonical":true,"pt.title":true,"pt.desc":null,"pt.hreflang":true,"pt.cat_intro":true,"pt.cat_items_described":true,"pt.cat_quality":null,"oq.6":true,"oq.12":false,"oq.8":true},"core":["pt.status","pt.canonical","pt.title","pt.desc","pt.hreflang","pt.cat_intro","pt.cat_items_described","pt.cat_quality","oq.6","oq.12"]},{"url":"https://flosk-bebasata.blogspot.com/p/blog-page.html","type":"hub","type_label":"جذر قسم","sitemap":"include_if_pass","status":200,"type_why":"قاعدة URL لبلوجر: ^/p/[^/]+\\.html$","eligible":false,"declared_type":null,"unclassified":false,"type_source":"url_rule","type_conflict":null,"passed_oq":7,"passed_oq_any":7,"body_words":447,"excluded_words":{"lists":266,"tables":0,"captions":0,"headings":5,"cta":0,"sources":0,"other":0,"total":271},"words":768,"words_independent":754,"count_mismatch":false,"title":"من نحن","reasons":[{"id":"pt.title","title":"pt.title","status":"fail","evidence":"لا"},{"id":"oq.12","title":"صورة واحدة على الأقل بـalt وصفي","status":"fail","evidence":"لا"}],"warnings":[{"id":"pt.desc","title":"pt.desc","status":"not measured","evidence":"غير مقيس: بلوجر مبيوفّرش وصف بحث لصفحات /p/، لا في المحرر ولا في API v3 (searchDescription بيرجع null)، وبيولّد الوصف تلقائيًا من المحتوى. بند مستحيل تقنيًا فمش بيتحسب فشل."},{"id":"pt.cat_quality","title":"pt.cat_quality","status":"not measured","evidence":"غير مقيس: محتاج مراجعة بشرية"}],"oq":{"pt.status":{"pass":true,"measured":true,"status":"pass","evidence":"نعم"},"pt.canonical":{"pass":true,"measured":true,"status":"pass","evidence":"نعم"},"pt.title":{"pass":false,"measured":true,"status":"fail","evidence":"لا"},"pt.desc":{"pass":null,"measured":false,"status":"not_measured","evidence":"غير مقيس: بلوجر مبيوفّرش وصف بحث لصفحات /p/، لا في المحرر ولا في API v3 (searchDescription بيرجع null)، وبيولّد الوصف تلقائيًا من المحتوى. بند مستحيل تقنيًا فمش بيتحسب فشل."},"pt.hreflang":{"pass":true,"measured":true,"status":"pass","evidence":"نعم"},"pt.cat_intro":{"pass":true,"measured":true,"status":"pass","evidence":"نعم"},"pt.cat_items_described":{"pass":true,"measured":true,"status":"pass","evidence":"نعم"},"pt.cat_quality":{"pass":null,"measured":false,"status":"not_measured","evidence":"غير مقيس: محتاج مراجعة بشرية"},"oq.6":{"pass":true,"measured":true,"status":"pass","evidence":"نعم"},"oq.12":{"pass":false,"measured":true,"status":"fail","evidence":"لا"},"oq.8":{"pass":true,"evidence":"نفس العنوان على 1 موقع من 21 موقع متقاس"}},"calc_review":[],"checks":{"pt.status":true,"pt.canonical":true,"pt.title":false,"pt.desc":null,"pt.hreflang":true,"pt.cat_intro":true,"pt.cat_items_described":true,"pt.cat_quality":null,"oq.6":true,"oq.12":false,"oq.8":true},"core":["pt.status","pt.canonical","pt.title","pt.desc","pt.hreflang","pt.cat_intro","pt.cat_items_described","pt.cat_quality","oq.6","oq.12"]},{"url":"https://flosk-bebasata.blogspot.com/2026/12/blog-post_127.html","type":"article","type_label":"مقال","sitemap":"include_if_pass","status":200,"type_why":"قاعدة URL لبلوجر: ^/\\d{4}/\\d{2}/[^/]+\\.html$","eligible":false,"declared_type":null,"unclassified":false,"type_source":"url_rule","type_conflict":null,"passed_oq":11,"passed_oq_any":12,"body_words":1091,"excluded_words":{"lists":58,"tables":0,"captions":9,"headings":67,"cta":0,"sources":39,"other":166,"total":339},"words":1294,"words_independent":1348,"count_mismatch":true,"title":"الاستثمار في الذهب مقابل الدولار: أيهما يحمي فلوسك فعلاً؟","reasons":[{"id":"oq.1","title":"1200 كلمة على الأقل","status":"fail","evidence":"كلمات المتن التحريري=1091 (الحد 1200) · مستثنى: قوايم 58، كابشن 9، عناوين 67، بعد عنوان المصادر 39، أخرى 166 (إجمالي 339)"}],"warnings":[],"oq":{"oq.1":{"pass":false,"measured":true,"status":"fail","evidence":"كلمات المتن التحريري=1091 (الحد 1200) · مستثنى: قوايم 58، كابشن 9، عناوين 67، بعد عنوان المصادر 39، أخرى 166 (إجمالي 339)"},"oq.2":{"pass":true,"measured":true,"status":"pass","evidence":"مؤسسات=6 ['bis.org', 'cbe.org.eg', 'europa.eu', 'gold.org', 'wikimedia.org', 'worldbank.org']"},"oq.3":{"pass":true,"measured":true,"status":"pass","evidence":"غير ويكيميديا=5 ['bis.org', 'cbe.org.eg', 'europa.eu', 'gold.org', 'worldbank.org']"},"oq.4":{"pass":true,"measured":true,"status":"pass","evidence":"روابط داخلية=9 · رابط الرئيسية=True"},"oq.5":{"pass":true,"measured":true,"status":"pass","evidence":"جملة × أو ÷ بناتج=True"},"oq.5b":{"pass":true,"measured":true,"status":"pass","evidence":"جملة بأي عملية بناتج=True"},"oq.6":{"pass":true,"measured":true,"status":"pass","evidence":"روابط ميتة (داخلي+خارجي)=لا"},"oq.7":{"pass":true,"measured":true,"status":"pass","evidence":"روابط داخلة=5 (قياس جزئي — مش دليل يتامى)"},"oq.8":{"pass":true,"evidence":"نفس العنوان على 1 موقع من 21 موقع متقاس"},"oq.9":{"pass":true,"measured":true,"status":"pass","evidence":"canonical=https://flosk-bebasata.blogspot.com/2026/12/blog-post_127.html"},"oq.10":{"pass":true,"measured":true,"status":"pass","evidence":"lang=ar dir=rtl"},"oq.11":{"pass":true,"measured":true,"status":"pass","evidence":"مصادر مميزة=12 · نطاقات فوق السقف 1=صفر"},"oq.12":{"pass":true,"measured":true,"status":"pass","evidence":"شكل واحد بـalt وصفي=True · صور=3 (المعلومة والترخيص مراجعة بشرية)"}},"calc_review":[{"sentence":"ة عالم واحد ديسمبر 13, 2026 بقلم عالم واحد لو 10 جرام ذهب بقت 12 جرام بعد سنتين، النمو 12 ÷ 10 = 120٪ من الكمية الأصلية، وده حسابي أنا","numbers":["13,","2026","10","12","12","10","120"],"units":["جرام","كم"],"sign":"=","ops":["÷"]},{"sentence":"ل: إزاي يبقى معاهم مبلغ محترم عند 18 سنة لو اشتريت 10 جرام ذهب بسعر 4,000 جنيه للجرام: 10 × 4,000 = 40,000 جنيه، ده حسابي أنا","numbers":["18","10","4,000","10","4,000","40,000"],"units":["جرام","جنيه","سنة"],"sign":"=","ops":["×"]},{"sentence":"com/channel/'+c[0]+'?sub_confirmation=1';})(); atOptions = { 'key' : '4375e7c0fb2a297f66b16b9b18452e59', 'for","numbers":["0","1","4375","7","0","2","297","66","16","9","18452","59"],"units":[],"sign":"=","ops":["+"]}],"checks":{"oq.1":false,"oq.2":true,"oq.3":true,"oq.4":true,"oq.5":true,"oq.5b":true,"oq.6":true,"oq.7":true,"oq.8":true,"oq.9":true,"oq.10":true,"oq.11":true,"oq.12":true},"core":["oq.1","oq.2","oq.3","oq.4","oq.5","oq.6","oq.7","oq.8","oq.9","oq.10","oq.11","oq.12"]},{"url":"https://flosk-bebasata.blogspot.com/2026/12/blog-post_13.html","type":"article","type_label":"مقال","sitemap":"include_if_pass","status":200,"type_why":"قاعدة URL لبلوجر: ^/\\d{4}/\\d{2}/[^/]+\\.html$","eligible":false,"declared_type":null,"unclassified":false,"type_source":"url_rule","type_conflict":null,"passed_oq":11,"passed_oq_any":12,"body_words":1128,"excluded_words":{"lists":71,"tables":0,"captions":19,"headings":59,"cta":0,"sources":28,"other":166,"total":343},"words":1365,"words_independent":1419,"count_mismatch":true,"title":"الفايدة الثابتة والسعر المتناقص: إزاي تعرف القرض الأغلى فعلاً","reasons":[{"id":"oq.1","title":"1200 كلمة على الأقل","status":"fail","evidence":"كلمات المتن التحريري=1128 (الحد 1200) · مستثنى: قوايم 71، كابشن 19، عناوين 59، بعد عنوان المصادر 28، أخرى 166 (إجمالي 343)"}],"warnings":[],"oq":{"oq.1":{"pass":false,"measured":true,"status":"fail","evidence":"كلمات المتن التحريري=1128 (الحد 1200) · مستثنى: قوايم 71، كابشن 19، عناوين 59، بعد عنوان المصادر 28، أخرى 166 (إجمالي 343)"},"oq.2":{"pass":true,"measured":true,"status":"pass","evidence":"مؤسسات=6 ['bankrate.com', 'bis.org', 'cbe.org.eg', 'europa.eu', 'wikimedia.org', 'worldbank.org']"},"oq.3":{"pass":true,"measured":true,"status":"pass","evidence":"غير ويكيميديا=5 ['bankrate.com', 'bis.org', 'cbe.org.eg', 'europa.eu', 'worldbank.org']"},"oq.4":{"pass":true,"measured":true,"status":"pass","evidence":"روابط داخلية=11 · رابط الرئيسية=True"},"oq.5":{"pass":true,"measured":true,"status":"pass","evidence":"جملة × أو ÷ بناتج=True"},"oq.5b":{"pass":true,"measured":true,"status":"pass","evidence":"جملة بأي عملية بناتج=True"},"oq.6":{"pass":true,"measured":true,"status":"pass","evidence":"روابط ميتة (داخلي+خارجي)=لا"},"oq.7":{"pass":true,"measured":true,"status":"pass","evidence":"روابط داخلة=9 (قياس جزئي — مش دليل يتامى)"},"oq.8":{"pass":true,"evidence":"نفس العنوان على 1 موقع من 21 موقع متقاس"},"oq.9":{"pass":true,"measured":true,"status":"pass","evidence":"canonical=https://flosk-bebasata.blogspot.com/2026/12/blog-post_13.html"},"oq.10":{"pass":true,"measured":true,"status":"pass","evidence":"lang=ar dir=rtl"},"oq.11":{"pass":true,"measured":true,"status":"pass","evidence":"مصادر مميزة=12 · نطاقات فوق السقف 1=صفر"},"oq.12":{"pass":true,"measured":true,"status":"pass","evidence":"شكل واحد بـalt وصفي=True · صور=3 (المعلومة والترخيص مراجعة بشرية)"}},"calc_review":[{"sentence":"الفايدة = 100000 × 12٪ = 12000 جنيه","numbers":["100000","12","12000"],"units":["جنيه"],"sign":"=","ops":["×"]},{"sentence":"حساب المقارنة لو قارنّا الرقمين: 12000 ÷ 6619 ≈ 1.81","numbers":["12000","6619","1.81"],"units":[],"sign":"≈","ops":["÷"]},{"sentence":"في الطريقة المتناقصة، إجمالي التكلفة بيبقى 6619 + 2000 = 8619 جنيه، يعني زيادة 30٪ على الفايدة وحدها","numbers":["6619","2000","8619","30"],"units":["جنيه"],"sign":"=","ops":["+"]},{"sentence":"الفرق بقى 36000 − 19570 = 16430 جنيه، يعني الطريقة الثابتة أغلى بحوالي 84٪","numbers":["36000","19570","16430","84"],"units":["جنيه"],"sign":"=","ops":["−"]},{"sentence":"com/channel/'+c[0]+'?sub_confirmation=1';})(); atOptions = { 'key' : '4375e7c0fb2a297f66b16b9b18452e59', 'for","numbers":["0","1","4375","7","0","2","297","66","16","9","18452","59"],"units":[],"sign":"=","ops":["+"]}],"checks":{"oq.1":false,"oq.2":true,"oq.3":true,"oq.4":true,"oq.5":true,"oq.5b":true,"oq.6":true,"oq.7":true,"oq.8":true,"oq.9":true,"oq.10":true,"oq.11":true,"oq.12":true},"core":["oq.1","oq.2","oq.3","oq.4","oq.5","oq.6","oq.7","oq.8","oq.9","oq.10","oq.11","oq.12"]},{"url":"https://flosk-bebasata.blogspot.com/2026/12/blog-post_78.html","type":"article","type_label":"مقال","sitemap":"include_if_pass","status":200,"type_why":"قاعدة URL لبلوجر: ^/\\d{4}/\\d{2}/[^/]+\\.html$","eligible":false,"declared_type":null,"unclassified":false,"type_source":"url_rule","type_conflict":null,"passed_oq":11,"passed_oq_any":12,"body_words":1161,"excluded_words":{"lists":59,"tables":0,"captions":21,"headings":59,"cta":0,"sources":28,"other":166,"total":333},"words":1362,"words_independent":1417,"count_mismatch":true,"title":"تأمين الحياة: إمتى يستاهل فعلاً وإمتى يكون مضيعة فلوس","reasons":[{"id":"oq.1","title":"1200 كلمة على الأقل","status":"fail","evidence":"كلمات المتن التحريري=1161 (الحد 1200) · مستثنى: قوايم 59، كابشن 21، عناوين 59، بعد عنوان المصادر 28، أخرى 166 (إجمالي 333)"}],"warnings":[],"oq":{"oq.1":{"pass":false,"measured":true,"status":"fail","evidence":"كلمات المتن التحريري=1161 (الحد 1200) · مستثنى: قوايم 59، كابشن 21، عناوين 59، بعد عنوان المصادر 28، أخرى 166 (إجمالي 333)"},"oq.2":{"pass":true,"measured":true,"status":"pass","evidence":"مؤسسات=6 ['bis.org', 'cbe.org.eg', 'europa.eu', 'iaisweb.org', 'wikimedia.org', 'worldbank.org']"},"oq.3":{"pass":true,"measured":true,"status":"pass","evidence":"غير ويكيميديا=5 ['bis.org', 'cbe.org.eg', 'europa.eu', 'iaisweb.org', 'worldbank.org']"},"oq.4":{"pass":true,"measured":true,"status":"pass","evidence":"روابط داخلية=9 · رابط الرئيسية=True"},"oq.5":{"pass":true,"measured":true,"status":"pass","evidence":"جملة × أو ÷ بناتج=True"},"oq.5b":{"pass":true,"measured":true,"status":"pass","evidence":"جملة بأي عملية بناتج=True"},"oq.6":{"pass":true,"measured":true,"status":"pass","evidence":"روابط ميتة (داخلي+خارجي)=لا"},"oq.7":{"pass":true,"measured":true,"status":"pass","evidence":"روابط داخلة=7 (قياس جزئي — مش دليل يتامى)"},"oq.8":{"pass":true,"evidence":"نفس العنوان على 1 موقع من 21 موقع متقاس"},"oq.9":{"pass":true,"measured":true,"status":"pass","evidence":"canonical=https://flosk-bebasata.blogspot.com/2026/12/blog-post_78.html"},"oq.10":{"pass":true,"measured":true,"status":"pass","evidence":"lang=ar dir=rtl"},"oq.11":{"pass":true,"measured":true,"status":"pass","evidence":"مصادر مميزة=12 · نطاقات فوق السقف 1=صفر"},"oq.12":{"pass":true,"measured":true,"status":"pass","evidence":"شكل واحد بـalt وصفي=True · صور=3 (المعلومة والترخيص مراجعة بشرية)"}},"calc_review":[{"sentence":"المبلغ = 600 + 100 − 50 = 650 ألف جنيه","numbers":["600","100","50","650"],"units":["ألف","جنيه"],"sign":"=","ops":["+","−"]},{"sentence":"والحساب اللي بيلخص الفكرة: 60 ألف مصاريف × 10 سنين + 100 ألف ديون − 50 ألف أصول = 650 ألف جنيه مبلغ تأمين معقول","numbers":["60","10","100","50","650"],"units":["ألف","جنيه"],"sign":"=","ops":["+","×","−"]},{"sentence":"com/channel/'+c[0]+'?sub_confirmation=1';})(); atOptions = { 'key' : '4375e7c0fb2a297f66b16b9b18452e59', 'for","numbers":["0","1","4375","7","0","2","297","66","16","9","18452","59"],"units":[],"sign":"=","ops":["+"]}],"checks":{"oq.1":false,"oq.2":true,"oq.3":true,"oq.4":true,"oq.5":true,"oq.5b":true,"oq.6":true,"oq.7":true,"oq.8":true,"oq.9":true,"oq.10":true,"oq.11":true,"oq.12":true},"core":["oq.1","oq.2","oq.3","oq.4","oq.5","oq.6","oq.7","oq.8","oq.9","oq.10","oq.11","oq.12"]},{"url":"https://flosk-bebasata.blogspot.com/2026/12/blog-post.html","type":"article","type_label":"مقال","sitemap":"include_if_pass","status":200,"type_why":"قاعدة URL لبلوجر: ^/\\d{4}/\\d{2}/[^/]+\\.html$","eligible":false,"declared_type":null,"unclassified":false,"type_source":"url_rule","type_conflict":null,"passed_oq":11,"passed_oq_any":12,"body_words":1150,"excluded_words":{"lists":77,"tables":0,"captions":20,"headings":61,"cta":0,"sources":39,"other":166,"total":363},"words":1410,"words_independent":1456,"count_mismatch":true,"title":"ميزانية البيت على دخل متغيّر: خطة تشتغل في الشهور اللي مش ثابتة","reasons":[{"id":"oq.1","title":"1200 كلمة على الأقل","status":"fail","evidence":"كلمات المتن التحريري=1150 (الحد 1200) · مستثنى: قوايم 77، كابشن 20، عناوين 61، بعد عنوان المصادر 39، أخرى 166 (إجمالي 363)"}],"warnings":[],"oq":{"oq.1":{"pass":false,"measured":true,"status":"fail","evidence":"كلمات المتن التحريري=1150 (الحد 1200) · مستثنى: قوايم 77، كابشن 20، عناوين 61، بعد عنوان المصادر 39، أخرى 166 (إجمالي 363)"},"oq.2":{"pass":true,"measured":true,"status":"pass","evidence":"مؤسسات=6 ['bis.org', 'capmas.gov.eg', 'cbe.org.eg', 'ilo.org', 'wikimedia.org', 'worldbank.org']"},"oq.3":{"pass":true,"measured":true,"status":"pass","evidence":"غير ويكيميديا=5 ['bis.org', 'capmas.gov.eg', 'cbe.org.eg', 'ilo.org', 'worldbank.org']"},"oq.4":{"pass":true,"measured":true,"status":"pass","evidence":"روابط داخلية=11 · رابط الرئيسية=True"},"oq.5":{"pass":true,"measured":true,"status":"pass","evidence":"جملة × أو ÷ بناتج=True"},"oq.5b":{"pass":true,"measured":true,"status":"pass","evidence":"جملة بأي عملية بناتج=True"},"oq.6":{"pass":true,"measured":true,"status":"pass","evidence":"روابط ميتة (داخلي+خارجي)=لا"},"oq.7":{"pass":true,"measured":true,"status":"pass","evidence":"روابط داخلة=12 (قياس جزئي — مش دليل يتامى)"},"oq.8":{"pass":true,"evidence":"نفس العنوان على 1 موقع من 21 موقع متقاس"},"oq.9":{"pass":true,"measured":true,"status":"pass","evidence":"canonical=https://flosk-bebasata.blogspot.com/2026/12/blog-post.html"},"oq.10":{"pass":true,"measured":true,"status":"pass","evidence":"lang=ar dir=rtl"},"oq.11":{"pass":true,"measured":true,"status":"pass","evidence":"مصادر مميزة=12 · نطاقات فوق السقف 1=صفر"},"oq.12":{"pass":true,"measured":true,"status":"pass","evidence":"شكل واحد بـalt وصفي=True · صور=3 (المعلومة والترخيص مراجعة بشرية)"}},"calc_review":[{"sentence":"جنازة والعزاء: خطة مالية بسيطة قبل ما تحتاجها لو دخلك 9,000 جنيه وخصصت 30٪ للإيجار: 9,000 × 0.30 = 2,700 جنيه، ده حسابي أنا لتوزيع البنود","numbers":["9,000","30","9,000","0.30","2,700"],"units":["جنيه"],"sign":"=","ops":["×"]},{"sentence":"com/channel/'+c[0]+'?sub_confirmation=1';})(); atOptions = { 'key' : '4375e7c0fb2a297f66b16b9b18452e59', 'for","numbers":["0","1","4375","7","0","2","297","66","16","9","18452","59"],"units":[],"sign":"=","ops":["+"]}],"checks":{"oq.1":false,"oq.2":true,"oq.3":true,"oq.4":true,"oq.5":true,"oq.5b":true,"oq.6":true,"oq.7":true,"oq.8":true,"oq.9":true,"oq.10":true,"oq.11":true,"oq.12":true},"core":["oq.1","oq.2","oq.3","oq.4","oq.5","oq.6","oq.7","oq.8","oq.9","oq.10","oq.11","oq.12"]},{"url":"https://flosk-bebasata.blogspot.com/2026/12/blog-post_287.html","type":"article","type_label":"مقال","sitemap":"include_if_pass","status":200,"type_why":"قاعدة URL لبلوجر: ^/\\d{4}/\\d{2}/[^/]+\\.html$","eligible":false,"declared_type":null,"unclassified":false,"type_source":"url_rule","type_conflict":null,"passed_oq":11,"passed_oq_any":12,"body_words":1181,"excluded_words":{"lists":9,"tables":0,"captions":21,"headings":53,"cta":0,"sources":0,"other":166,"total":249},"words":1238,"words_independent":1367,"count_mismatch":true,"title":"التأمين على الحياة: إزاي تحسب المبلغ اللي محتاجه فعلًا","reasons":[{"id":"oq.1","title":"1200 كلمة على الأقل","status":"fail","evidence":"كلمات المتن التحريري=1181 (الحد 1200) · مستثنى: قوايم 9، كابشن 21، عناوين 53، أخرى 166 (إجمالي 249)"}],"warnings":[],"oq":{"oq.1":{"pass":false,"measured":true,"status":"fail","evidence":"كلمات المتن التحريري=1181 (الحد 1200) · مستثنى: قوايم 9، كابشن 21، عناوين 53، أخرى 166 (إجمالي 249)"},"oq.2":{"pass":true,"measured":true,"status":"pass","evidence":"مؤسسات=6 ['consumerfinance.gov', 'fca.org.uk', 'iaisweb.org', 'ilo.org', 'wikimedia.org', 'worldbank.org']"},"oq.3":{"pass":true,"measured":true,"status":"pass","evidence":"غير ويكيميديا=5 ['consumerfinance.gov', 'fca.org.uk', 'iaisweb.org', 'ilo.org', 'worldbank.org']"},"oq.4":{"pass":true,"measured":true,"status":"pass","evidence":"روابط داخلية=7 · رابط الرئيسية=True"},"oq.5":{"pass":true,"measured":true,"status":"pass","evidence":"جملة × أو ÷ بناتج=True"},"oq.5b":{"pass":true,"measured":true,"status":"pass","evidence":"جملة بأي عملية بناتج=True"},"oq.6":{"pass":true,"measured":true,"status":"pass","evidence":"روابط ميتة (داخلي+خارجي)=لا"},"oq.7":{"pass":true,"measured":true,"status":"pass","evidence":"روابط داخلة=6 (قياس جزئي — مش دليل يتامى)"},"oq.8":{"pass":true,"evidence":"نفس العنوان على 1 موقع من 21 موقع متقاس"},"oq.9":{"pass":true,"measured":true,"status":"pass","evidence":"canonical=https://flosk-bebasata.blogspot.com/2026/12/blog-post_287.html"},"oq.10":{"pass":true,"measured":true,"status":"pass","evidence":"lang=ar dir=rtl"},"oq.11":{"pass":true,"measured":true,"status":"pass","evidence":"مصادر مميزة=12 · نطاقات فوق السقف 1=صفر"},"oq.12":{"pass":true,"measured":true,"status":"pass","evidence":"شكل واحد بـalt وصفي=True · صور=3 (المعلومة والترخيص مراجعة بشرية)"}},"calc_review":[{"sentence":"لو دخل الأسرة 120,000 جنيه في السنة ومحتاجة الدخل ده 7 سنين: 120,000 × 7 = 840,000 جنيه احتياج التغطية، ده حسابي أنا","numbers":["120,000","7","120,000","7","840,000"],"units":["جنيه","سنة"],"sign":"=","ops":["×"]},{"sentence":"الاحتياج = 120,000 × 7 = 840,000 جنيه","numbers":["120,000","7","840,000"],"units":["جنيه"],"sign":"=","ops":["×"]},{"sentence":"التغطية المطلوبة = 840,000 − 200,000 = 640,000 جنيه","numbers":["840,000","200,000","640,000"],"units":["جنيه"],"sign":"=","ops":["−"]},{"sentence":"ولو الأصول المتاحة زادت لـ300,000 جنيه، التغطية تنزل لـ540,000: 840,000 − 300,000 = 540,000 جنيه، يعني كل 100,000 أصل بتوفّرها بتشيل 100,000 من قيمة البوليصة","numbers":["300,000","540,000","840,000","300,000","540,000","100,000","100,000"],"units":["جنيه"],"sign":"=","ops":["−"]},{"sentence":"com/channel/'+c[0]+'?sub_confirmation=1';})(); atOptions = { 'key' : '4375e7c0fb2a297f66b16b9b18452e59', 'for","numbers":["0","1","4375","7","0","2","297","66","16","9","18452","59"],"units":[],"sign":"=","ops":["+"]}],"checks":{"oq.1":false,"oq.2":true,"oq.3":true,"oq.4":true,"oq.5":true,"oq.5b":true,"oq.6":true,"oq.7":true,"oq.8":true,"oq.9":true,"oq.10":true,"oq.11":true,"oq.12":true},"core":["oq.1","oq.2","oq.3","oq.4","oq.5","oq.6","oq.7","oq.8","oq.9","oq.10","oq.11","oq.12"]},{"url":"https://flosk-bebasata.blogspot.com/2026/12/blog-post_603.html","type":"article","type_label":"مقال","sitemap":"include_if_pass","status":200,"type_why":"قاعدة URL لبلوجر: ^/\\d{4}/\\d{2}/[^/]+\\.html$","eligible":true,"declared_type":null,"unclassified":false,"type_source":"url_rule","type_conflict":null,"passed_oq":12,"passed_oq_any":13,"body_words":1214,"excluded_words":{"lists":9,"tables":0,"captions":10,"headings":35,"cta":0,"sources":0,"other":166,"total":220},"words":1244,"words_independent":1345,"count_mismatch":true,"title":"المحفظة الإلكترونية مقابل الحساب البنكي: مين أنسب لفلوسك؟","reasons":[],"warnings":[],"oq":{"oq.1":{"pass":true,"measured":true,"status":"pass","evidence":"كلمات المتن التحريري=1214 (الحد 1200) · مستثنى: قوايم 9، كابشن 10، عناوين 35، أخرى 166 (إجمالي 220)"},"oq.2":{"pass":true,"measured":true,"status":"pass","evidence":"مؤسسات=6 ['cbe.org.eg', 'consumerfinance.gov', 'fca.org.uk', 'fra.gov.eg', 'wikimedia.org', 'worldbank.org']"},"oq.3":{"pass":true,"measured":true,"status":"pass","evidence":"غير ويكيميديا=5 ['cbe.org.eg', 'consumerfinance.gov', 'fca.org.uk', 'fra.gov.eg', 'worldbank.org']"},"oq.4":{"pass":true,"measured":true,"status":"pass","evidence":"روابط داخلية=9 · رابط الرئيسية=True"},"oq.5":{"pass":true,"measured":true,"status":"pass","evidence":"جملة × أو ÷ بناتج=True"},"oq.5b":{"pass":true,"measured":true,"status":"pass","evidence":"جملة بأي عملية بناتج=True"},"oq.6":{"pass":true,"measured":true,"status":"pass","evidence":"روابط ميتة (داخلي+خارجي)=لا"},"oq.7":{"pass":true,"measured":true,"status":"pass","evidence":"روابط داخلة=5 (قياس جزئي — مش دليل يتامى)"},"oq.8":{"pass":true,"evidence":"نفس العنوان على 1 موقع من 21 موقع متقاس"},"oq.9":{"pass":true,"measured":true,"status":"pass","evidence":"canonical=https://flosk-bebasata.blogspot.com/2026/12/blog-post_603.html"},"oq.10":{"pass":true,"measured":true,"status":"pass","evidence":"lang=ar dir=rtl"},"oq.11":{"pass":true,"measured":true,"status":"pass","evidence":"مصادر مميزة=12 · نطاقات فوق السقف 1=صفر"},"oq.12":{"pass":true,"measured":true,"status":"pass","evidence":"شكل واحد بـalt وصفي=True · صور=3 (المعلومة والترخيص مراجعة بشرية)"}},"calc_review":[{"sentence":"عليها كحساب أساسي ولا أفضل محتاج حساب بنكي؟ على تحويل 20,000 جنيه برسوم 1٪، الرسوم 20,000 × 0.01 = 200 جنيه، ده حسابي أنا لمقارنة الأداتين","numbers":["20,000","1","20,000","0.01","200"],"units":["جنيه"],"sign":"=","ops":["×"]},{"sentence":"com/channel/'+c[0]+'?sub_confirmation=1';})(); atOptions = { 'key' : '4375e7c0fb2a297f66b16b9b18452e59', 'for","numbers":["0","1","4375","7","0","2","297","66","16","9","18452","59"],"units":[],"sign":"=","ops":["+"]}],"checks":{"oq.1":true,"oq.2":true,"oq.3":true,"oq.4":true,"oq.5":true,"oq.5b":true,"oq.6":true,"oq.7":true,"oq.8":true,"oq.9":true,"oq.10":true,"oq.11":true,"oq.12":true},"core":["oq.1","oq.2","oq.3","oq.4","oq.5","oq.6","oq.7","oq.8","oq.9","oq.10","oq.11","oq.12"]},{"url":"https://flosk-bebasata.blogspot.com/2026/12/blog-post_525.html","type":"article","type_label":"مقال","sitemap":"include_if_pass","status":200,"type_why":"قاعدة URL لبلوجر: ^/\\d{4}/\\d{2}/[^/]+\\.html$","eligible":false,"declared_type":null,"unclassified":false,"type_source":"url_rule","type_conflict":null,"passed_oq":11,"passed_oq_any":12,"body_words":1196,"excluded_words":{"lists":8,"tables":0,"captions":11,"headings":32,"cta":0,"sources":0,"other":166,"total":217},"words":1226,"words_independent":1338,"count_mismatch":true,"title":"التحويلات البنكية من بره مصر: الرسوم الحقيقية والوقت","reasons":[{"id":"oq.1","title":"1200 كلمة على الأقل","status":"fail","evidence":"كلمات المتن التحريري=1196 (الحد 1200) · مستثنى: قوايم 8، كابشن 11، عناوين 32، أخرى 166 (إجمالي 217)"}],"warnings":[],"oq":{"oq.1":{"pass":false,"measured":true,"status":"fail","evidence":"كلمات المتن التحريري=1196 (الحد 1200) · مستثنى: قوايم 8، كابشن 11، عناوين 32، أخرى 166 (إجمالي 217)"},"oq.2":{"pass":true,"measured":true,"status":"pass","evidence":"مؤسسات=6 ['bis.org', 'cbe.org.eg', 'consumerfinance.gov', 'fca.org.uk', 'wikimedia.org', 'worldbank.org']"},"oq.3":{"pass":true,"measured":true,"status":"pass","evidence":"غير ويكيميديا=5 ['bis.org', 'cbe.org.eg', 'consumerfinance.gov', 'fca.org.uk', 'worldbank.org']"},"oq.4":{"pass":true,"measured":true,"status":"pass","evidence":"روابط داخلية=7 · رابط الرئيسية=True"},"oq.5":{"pass":true,"measured":true,"status":"pass","evidence":"جملة × أو ÷ بناتج=True"},"oq.5b":{"pass":true,"measured":true,"status":"pass","evidence":"جملة بأي عملية بناتج=True"},"oq.6":{"pass":true,"measured":true,"status":"pass","evidence":"روابط ميتة (داخلي+خارجي)=لا"},"oq.7":{"pass":true,"measured":true,"status":"pass","evidence":"روابط داخلة=6 (قياس جزئي — مش دليل يتامى)"},"oq.8":{"pass":true,"evidence":"نفس العنوان على 1 موقع من 21 موقع متقاس"},"oq.9":{"pass":true,"measured":true,"status":"pass","evidence":"canonical=https://flosk-bebasata.blogspot.com/2026/12/blog-post_525.html"},"oq.10":{"pass":true,"measured":true,"status":"pass","evidence":"lang=ar dir=rtl"},"oq.11":{"pass":true,"measured":true,"status":"pass","evidence":"مصادر مميزة=12 · نطاقات فوق السقف 1=صفر"},"oq.12":{"pass":true,"measured":true,"status":"pass","evidence":"شكل واحد بـalt وصفي=True · صور=3 (المعلومة والترخيص مراجعة بشرية)"}},"calc_review":[{"sentence":"على تحويل 1,000 دولار بهامش صرف 2٪، الهامش 1,000 × 0.02 = 20 دولار، ده حسابي أنا","numbers":["1,000","2","1,000","0.02","20"],"units":["دولار"],"sign":"=","ops":["×"]},{"sentence":"إجمالي التكلفة = 25 + 20 = 45 دولار، وده 4.5% من قيمة التحويل","numbers":["25","20","45","4.5"],"units":["%","دولار"],"sign":"=","ops":["+"]},{"sentence":"com/channel/'+c[0]+'?sub_confirmation=1';})(); atOptions = { 'key' : '4375e7c0fb2a297f66b16b9b18452e59', 'for","numbers":["0","1","4375","7","0","2","297","66","16","9","18452","59"],"units":[],"sign":"=","ops":["+"]}],"checks":{"oq.1":false,"oq.2":true,"oq.3":true,"oq.4":true,"oq.5":true,"oq.5b":true,"oq.6":true,"oq.7":true,"oq.8":true,"oq.9":true,"oq.10":true,"oq.11":true,"oq.12":true},"core":["oq.1","oq.2","oq.3","oq.4","oq.5","oq.6","oq.7","oq.8","oq.9","oq.10","oq.11","oq.12"]},{"url":"https://flosk-bebasata.blogspot.com/2026/12/blog-post_399.html","type":"article","type_label":"مقال","sitemap":"include_if_pass","status":200,"type_why":"قاعدة URL لبلوجر: ^/\\d{4}/\\d{2}/[^/]+\\.html$","eligible":true,"declared_type":null,"unclassified":false,"type_source":"url_rule","type_conflict":null,"passed_oq":12,"passed_oq_any":13,"body_words":1334,"excluded_words":{"lists":8,"tables":0,"captions":16,"headings":42,"cta":0,"sources":0,"other":166,"total":232},"words":1374,"words_independent":1478,"count_mismatch":true,"title":"الشيك والكمبيالة: الفرق القانوني اللي بيحمي فلوسك","reasons":[],"warnings":[],"oq":{"oq.1":{"pass":true,"measured":true,"status":"pass","evidence":"كلمات المتن التحريري=1334 (الحد 1200) · مستثنى: قوايم 8، كابشن 16، عناوين 42، أخرى 166 (إجمالي 232)"},"oq.2":{"pass":true,"measured":true,"status":"pass","evidence":"مؤسسات=7 ['bis.org', 'cbe.org.eg', 'fra.gov.eg', 'iccwbo.org', 'mof.gov.eg', 'wikimedia.org']"},"oq.3":{"pass":true,"measured":true,"status":"pass","evidence":"غير ويكيميديا=6 ['bis.org', 'cbe.org.eg', 'fra.gov.eg', 'iccwbo.org', 'mof.gov.eg', 'worldbank.org']"},"oq.4":{"pass":true,"measured":true,"status":"pass","evidence":"روابط داخلية=8 · رابط الرئيسية=True"},"oq.5":{"pass":true,"measured":true,"status":"pass","evidence":"جملة × أو ÷ بناتج=True"},"oq.5b":{"pass":true,"measured":true,"status":"pass","evidence":"جملة بأي عملية بناتج=True"},"oq.6":{"pass":true,"measured":true,"status":"pass","evidence":"روابط ميتة (داخلي+خارجي)=لا"},"oq.7":{"pass":true,"measured":true,"status":"pass","evidence":"روابط داخلة=5 (قياس جزئي — مش دليل يتامى)"},"oq.8":{"pass":true,"evidence":"نفس العنوان على 1 موقع من 21 موقع متقاس"},"oq.9":{"pass":true,"measured":true,"status":"pass","evidence":"canonical=https://flosk-bebasata.blogspot.com/2026/12/blog-post_399.html"},"oq.10":{"pass":true,"measured":true,"status":"pass","evidence":"lang=ar dir=rtl"},"oq.11":{"pass":true,"measured":true,"status":"pass","evidence":"مصادر مميزة=13 · نطاقات فوق السقف 1=صفر"},"oq.12":{"pass":true,"measured":true,"status":"pass","evidence":"شكل واحد بـalt وصفي=True · صور=3 (المعلومة والترخيص مراجعة بشرية)"}},"calc_review":[{"sentence":"لو نسبة الخصم 15% سنويًا، الخصم = 50,000 × 15% × (6 ÷ 12) = 3,750 جنيه","numbers":["15","50,000","15","6","12","3,750"],"units":["%","جنيه"],"sign":"=","ops":["×","÷"]},{"sentence":"com/channel/'+c[0]+'?sub_confirmation=1';})(); atOptions = { 'key' : '4375e7c0fb2a297f66b16b9b18452e59', 'for","numbers":["0","1","4375","7","0","2","297","66","16","9","18452","59"],"units":[],"sign":"=","ops":["+"]}],"checks":{"oq.1":true,"oq.2":true,"oq.3":true,"oq.4":true,"oq.5":true,"oq.5b":true,"oq.6":true,"oq.7":true,"oq.8":true,"oq.9":true,"oq.10":true,"oq.11":true,"oq.12":true},"core":["oq.1","oq.2","oq.3","oq.4","oq.5","oq.6","oq.7","oq.8","oq.9","oq.10","oq.11","oq.12"]},{"url":"https://flosk-bebasata.blogspot.com/2026/12/5.html","type":"article","type_label":"مقال","sitemap":"include_if_pass","status":200,"type_why":"قاعدة URL لبلوجر: ^/\\d{4}/\\d{2}/[^/]+\\.html$","eligible":true,"declared_type":null,"unclassified":false,"type_source":"url_rule","type_conflict":null,"passed_oq":12,"passed_oq_any":13,"body_words":1200,"excluded_words":{"lists":9,"tables":0,"captions":19,"headings":53,"cta":0,"sources":0,"other":166,"total":247},"words":1257,"words_independent":1393,"count_mismatch":true,"title":"الفايدة المتناقصة مقابل الثابتة على قرض 5 سنين: الحساب الكامل بالأرقام","reasons":[],"warnings":[],"oq":{"oq.1":{"pass":true,"measured":true,"status":"pass","evidence":"كلمات المتن التحريري=1200 (الحد 1200) · مستثنى: قوايم 9، كابشن 19، عناوين 53، أخرى 166 (إجمالي 247)"},"oq.2":{"pass":true,"measured":true,"status":"pass","evidence":"مؤسسات=6 ['bankrate.com', 'cbe.org.eg', 'consumerfinance.gov', 'europa.eu', 'fca.org.uk', 'wikimedia.org']"},"oq.3":{"pass":true,"measured":true,"status":"pass","evidence":"غير ويكيميديا=5 ['bankrate.com', 'cbe.org.eg', 'consumerfinance.gov', 'europa.eu', 'fca.org.uk']"},"oq.4":{"pass":true,"measured":true,"status":"pass","evidence":"روابط داخلية=7 · رابط الرئيسية=True"},"oq.5":{"pass":true,"measured":true,"status":"pass","evidence":"جملة × أو ÷ بناتج=True"},"oq.5b":{"pass":true,"measured":true,"status":"pass","evidence":"جملة بأي عملية بناتج=True"},"oq.6":{"pass":true,"measured":true,"status":"pass","evidence":"روابط ميتة (داخلي+خارجي)=لا"},"oq.7":{"pass":true,"measured":true,"status":"pass","evidence":"روابط داخلة=6 (قياس جزئي — مش دليل يتامى)"},"oq.8":{"pass":true,"evidence":"نفس العنوان على 1 موقع من 21 موقع متقاس"},"oq.9":{"pass":true,"measured":true,"status":"pass","evidence":"canonical=https://flosk-bebasata.blogspot.com/2026/12/5.html"},"oq.10":{"pass":true,"measured":true,"status":"pass","evidence":"lang=ar dir=rtl"},"oq.11":{"pass":true,"measured":true,"status":"pass","evidence":"مصادر مميزة=12 · نطاقات فوق السقف 1=صفر"},"oq.12":{"pass":true,"measured":true,"status":"pass","evidence":"شكل واحد بـalt وصفي=True · صور=3 (المعلومة والترخيص مراجعة بشرية)"}},"calc_review":[{"sentence":"إجمالي السداد 200,000 جنيه، والقسط الشهري 200,000 ÷ 60 = 3,333 جنيه","numbers":["200,000","200,000","60","3,333"],"units":["جنيه"],"sign":"=","ops":["÷"]},{"sentence":"المعدل الشهري = 20% ÷ 12 = 1.67% تقريبًا","numbers":["20","12","1.67"],"units":["%"],"sign":"=","ops":["÷"]},{"sentence":"com/channel/'+c[0]+'?sub_confirmation=1';})(); atOptions = { 'key' : '4375e7c0fb2a297f66b16b9b18452e59', 'for","numbers":["0","1","4375","7","0","2","297","66","16","9","18452","59"],"units":[],"sign":"=","ops":["+"]}],"checks":{"oq.1":true,"oq.2":true,"oq.3":true,"oq.4":true,"oq.5":true,"oq.5b":true,"oq.6":true,"oq.7":true,"oq.8":true,"oq.9":true,"oq.10":true,"oq.11":true,"oq.12":true},"core":["oq.1","oq.2","oq.3","oq.4","oq.5","oq.6","oq.7","oq.8","oq.9","oq.10","oq.11","oq.12"]},{"url":"https://flosk-bebasata.blogspot.com/2026/12/blog-post_601.html","type":"article","type_label":"مقال","sitemap":"include_if_pass","status":200,"type_why":"قاعدة URL لبلوجر: ^/\\d{4}/\\d{2}/[^/]+\\.html$","eligible":false,"declared_type":null,"unclassified":false,"type_source":"url_rule","type_conflict":null,"passed_oq":11,"passed_oq_any":12,"body_words":1143,"excluded_words":{"lists":8,"tables":0,"captions":12,"headings":72,"cta":0,"sources":0,"other":166,"total":258},"words":1221,"words_independent":1337,"count_mismatch":true,"title":"إزاي تقرأ كشف الحساب البنكي صح: الرسوم المخفية اللي بتاكل فلوسك","reasons":[{"id":"oq.1","title":"1200 كلمة على الأقل","status":"fail","evidence":"كلمات المتن التحريري=1143 (الحد 1200) · مستثنى: قوايم 8، كابشن 12، عناوين 72، أخرى 166 (إجمالي 258)"}],"warnings":[],"oq":{"oq.1":{"pass":false,"measured":true,"status":"fail","evidence":"كلمات المتن التحريري=1143 (الحد 1200) · مستثنى: قوايم 8، كابشن 12، عناوين 72، أخرى 166 (إجمالي 258)"},"oq.2":{"pass":true,"measured":true,"status":"pass","evidence":"مؤسسات=6 ['cbe.org.eg', 'consumerfinance.gov', 'europa.eu', 'fca.org.uk', 'wikimedia.org', 'worldbank.org']"},"oq.3":{"pass":true,"measured":true,"status":"pass","evidence":"غير ويكيميديا=5 ['cbe.org.eg', 'consumerfinance.gov', 'europa.eu', 'fca.org.uk', 'worldbank.org']"},"oq.4":{"pass":true,"measured":true,"status":"pass","evidence":"روابط داخلية=7 · رابط الرئيسية=True"},"oq.5":{"pass":true,"measured":true,"status":"pass","evidence":"جملة × أو ÷ بناتج=True"},"oq.5b":{"pass":true,"measured":true,"status":"pass","evidence":"جملة بأي عملية بناتج=True"},"oq.6":{"pass":true,"measured":true,"status":"pass","evidence":"روابط ميتة (داخلي+خارجي)=لا"},"oq.7":{"pass":true,"measured":true,"status":"pass","evidence":"روابط داخلة=8 (قياس جزئي — مش دليل يتامى)"},"oq.8":{"pass":true,"evidence":"نفس العنوان على 1 موقع من 21 موقع متقاس"},"oq.9":{"pass":true,"measured":true,"status":"pass","evidence":"canonical=https://flosk-bebasata.blogspot.com/2026/12/blog-post_601.html"},"oq.10":{"pass":true,"measured":true,"status":"pass","evidence":"lang=ar dir=rtl"},"oq.11":{"pass":true,"measured":true,"status":"pass","evidence":"مصادر مميزة=12 · نطاقات فوق السقف 1=صفر"},"oq.12":{"pass":true,"measured":true,"status":"pass","evidence":"شكل واحد بـalt وصفي=True · صور=3 (المعلومة والترخيص مراجعة بشرية)"}},"calc_review":[{"sentence":"35 جنيه، ورسوم ماكينات 120 جنيه في السنة، ورسوم بطاقة 200 جنيه في السنة، يبقى الإجمالي 35 × 12 + 320 = 740 جنيه في السنة","numbers":["35","120","200","35","12","320","740"],"units":["جنيه","سنة"],"sign":"=","ops":["+","×"]},{"sentence":"com/channel/'+c[0]+'?sub_confirmation=1';})(); atOptions = { 'key' : '4375e7c0fb2a297f66b16b9b18452e59', 'for","numbers":["0","1","4375","7","0","2","297","66","16","9","18452","59"],"units":[],"sign":"=","ops":["+"]}],"checks":{"oq.1":false,"oq.2":true,"oq.3":true,"oq.4":true,"oq.5":true,"oq.5b":true,"oq.6":true,"oq.7":true,"oq.8":true,"oq.9":true,"oq.10":true,"oq.11":true,"oq.12":true},"core":["oq.1","oq.2","oq.3","oq.4","oq.5","oq.6","oq.7","oq.8","oq.9","oq.10","oq.11","oq.12"]},{"url":"https://flosk-bebasata.blogspot.com/2026/12/blog-post_925.html","type":"article","type_label":"مقال","sitemap":"include_if_pass","status":200,"type_why":"قاعدة URL لبلوجر: ^/\\d{4}/\\d{2}/[^/]+\\.html$","eligible":false,"declared_type":null,"unclassified":false,"type_source":"url_rule","type_conflict":null,"passed_oq":11,"passed_oq_any":12,"body_words":1125,"excluded_words":{"lists":70,"tables":0,"captions":10,"headings":65,"cta":0,"sources":41,"other":166,"total":352},"words":1334,"words_independent":1381,"count_mismatch":true,"title":"تصحيح الفاتورة والاعتراض على الخدمة: خطوات بالترتيب","reasons":[{"id":"oq.1","title":"1200 كلمة على الأقل","status":"fail","evidence":"كلمات المتن التحريري=1125 (الحد 1200) · مستثنى: قوايم 70، كابشن 10، عناوين 65، بعد عنوان المصادر 41، أخرى 166 (إجمالي 352)"}],"warnings":[],"oq":{"oq.1":{"pass":false,"measured":true,"status":"fail","evidence":"كلمات المتن التحريري=1125 (الحد 1200) · مستثنى: قوايم 70، كابشن 10، عناوين 65، بعد عنوان المصادر 41، أخرى 166 (إجمالي 352)"},"oq.2":{"pass":true,"measured":true,"status":"pass","evidence":"مؤسسات=6 ['bis.org', 'capmas.gov.eg', 'cbe.org.eg', 'europa.eu', 'wikimedia.org', 'worldbank.org']"},"oq.3":{"pass":true,"measured":true,"status":"pass","evidence":"غير ويكيميديا=5 ['bis.org', 'capmas.gov.eg', 'cbe.org.eg', 'europa.eu', 'worldbank.org']"},"oq.4":{"pass":true,"measured":true,"status":"pass","evidence":"روابط داخلية=10 · رابط الرئيسية=True"},"oq.5":{"pass":true,"measured":true,"status":"pass","evidence":"جملة × أو ÷ بناتج=True"},"oq.5b":{"pass":true,"measured":true,"status":"pass","evidence":"جملة بأي عملية بناتج=True"},"oq.6":{"pass":true,"measured":true,"status":"pass","evidence":"روابط ميتة (داخلي+خارجي)=لا"},"oq.7":{"pass":true,"measured":true,"status":"pass","evidence":"روابط داخلة=6 (قياس جزئي — مش دليل يتامى)"},"oq.8":{"pass":true,"evidence":"نفس العنوان على 1 موقع من 21 موقع متقاس"},"oq.9":{"pass":true,"measured":true,"status":"pass","evidence":"canonical=https://flosk-bebasata.blogspot.com/2026/12/blog-post_925.html"},"oq.10":{"pass":true,"measured":true,"status":"pass","evidence":"lang=ar dir=rtl"},"oq.11":{"pass":true,"measured":true,"status":"pass","evidence":"مصادر مميزة=12 · نطاقات فوق السقف 1=صفر"},"oq.12":{"pass":true,"measured":true,"status":"pass","evidence":"شكل واحد بـalt وصفي=True · صور=3 (المعلومة والترخيص مراجعة بشرية)"}},"calc_review":[{"sentence":"ترونية مقابل الحساب البنكي: مين أنسب لفلوسك؟ لو الفاتورة 400 جنيه وفيها زيادة 60 جنيه: 60 ÷ 400 = 15٪ زيادة، ده حسابي أنا لتقدير حجم الاعتراض","numbers":["400","60","60","400","15"],"units":["جنيه"],"sign":"=","ops":["÷"]},{"sentence":"com/channel/'+c[0]+'?sub_confirmation=1';})(); atOptions = { 'key' : '4375e7c0fb2a297f66b16b9b18452e59', 'for","numbers":["0","1","4375","7","0","2","297","66","16","9","18452","59"],"units":[],"sign":"=","ops":["+"]}],"checks":{"oq.1":false,"oq.2":true,"oq.3":true,"oq.4":true,"oq.5":true,"oq.5b":true,"oq.6":true,"oq.7":true,"oq.8":true,"oq.9":true,"oq.10":true,"oq.11":true,"oq.12":true},"core":["oq.1","oq.2","oq.3","oq.4","oq.5","oq.6","oq.7","oq.8","oq.9","oq.10","oq.11","oq.12"]},{"url":"https://flosk-bebasata.blogspot.com/2026/12/10.html","type":"article","type_label":"مقال","sitemap":"include_if_pass","status":200,"type_why":"قاعدة URL لبلوجر: ^/\\d{4}/\\d{2}/[^/]+\\.html$","eligible":false,"declared_type":null,"unclassified":false,"type_source":"url_rule","type_conflict":null,"passed_oq":11,"passed_oq_any":12,"body_words":1140,"excluded_words":{"lists":54,"tables":0,"captions":20,"headings":52,"cta":0,"sources":38,"other":166,"total":330},"words":1356,"words_independent":1422,"count_mismatch":true,"title":"أول 10 آلاف جنيه احتياطي: إزاي تجمعهم من غير ما تحس","reasons":[{"id":"oq.1","title":"1200 كلمة على الأقل","status":"fail","evidence":"كلمات المتن التحريري=1140 (الحد 1200) · مستثنى: قوايم 54، كابشن 20، عناوين 52، بعد عنوان المصادر 38، أخرى 166 (إجمالي 330)"}],"warnings":[],"oq":{"oq.1":{"pass":false,"measured":true,"status":"fail","evidence":"كلمات المتن التحريري=1140 (الحد 1200) · مستثنى: قوايم 54، كابشن 20، عناوين 52، بعد عنوان المصادر 38، أخرى 166 (إجمالي 330)"},"oq.2":{"pass":true,"measured":true,"status":"pass","evidence":"مؤسسات=6 ['bis.org', 'capmas.gov.eg', 'cbe.org.eg', 'europa.eu', 'wikimedia.org', 'worldbank.org']"},"oq.3":{"pass":true,"measured":true,"status":"pass","evidence":"غير ويكيميديا=5 ['bis.org', 'capmas.gov.eg', 'cbe.org.eg', 'europa.eu', 'worldbank.org']"},"oq.4":{"pass":true,"measured":true,"status":"pass","evidence":"روابط داخلية=9 · رابط الرئيسية=True"},"oq.5":{"pass":true,"measured":true,"status":"pass","evidence":"جملة × أو ÷ بناتج=True"},"oq.5b":{"pass":true,"measured":true,"status":"pass","evidence":"جملة بأي عملية بناتج=True"},"oq.6":{"pass":true,"measured":true,"status":"pass","evidence":"روابط ميتة (داخلي+خارجي)=لا"},"oq.7":{"pass":true,"measured":true,"status":"pass","evidence":"روابط داخلة=10 (قياس جزئي — مش دليل يتامى)"},"oq.8":{"pass":true,"evidence":"نفس العنوان على 1 موقع من 21 موقع متقاس"},"oq.9":{"pass":true,"measured":true,"status":"pass","evidence":"canonical=https://flosk-bebasata.blogspot.com/2026/12/10.html"},"oq.10":{"pass":true,"measured":true,"status":"pass","evidence":"lang=ar dir=rtl"},"oq.11":{"pass":true,"measured":true,"status":"pass","evidence":"مصادر مميزة=12 · نطاقات فوق السقف 1=صفر"},"oq.12":{"pass":true,"measured":true,"status":"pass","evidence":"شكل واحد بـalt وصفي=True · صور=3 (المعلومة والترخيص مراجعة بشرية)"}},"calc_review":[{"sentence":"وقررت تحوش 15% منه، ده 1,050 جنيه في الشهر، والـ10 آلاف بيتجمعوا في حوالي 10 شهور (10,000 ÷ 1,050 = 9.5)","numbers":["15","1,050","10","10","10,000","1,050","9.5"],"units":["%","جم","جنيه"],"sign":"=","ops":["÷"]},{"sentence":"لتأمين على الحياة: إزاي تحسب المبلغ اللي محتاجه فعلًا لو الهدف 10,000 جنيه في سنة: 10,000 ÷ 12 = 833 جنيه شهريًا، ده حسابي أنا","numbers":["10,000","10,000","12","833"],"units":["جنيه","سنة"],"sign":"=","ops":["÷"]},{"sentence":"com/channel/'+c[0]+'?sub_confirmation=1';})(); atOptions = { 'key' : '4375e7c0fb2a297f66b16b9b18452e59', 'for","numbers":["0","1","4375","7","0","2","297","66","16","9","18452","59"],"units":[],"sign":"=","ops":["+"]}],"checks":{"oq.1":false,"oq.2":true,"oq.3":true,"oq.4":true,"oq.5":true,"oq.5b":true,"oq.6":true,"oq.7":true,"oq.8":true,"oq.9":true,"oq.10":true,"oq.11":true,"oq.12":true},"core":["oq.1","oq.2","oq.3","oq.4","oq.5","oq.6","oq.7","oq.8","oq.9","oq.10","oq.11","oq.12"]},{"url":"https://flosk-bebasata.blogspot.com/2026/12/blog-post_847.html","type":"article","type_label":"مقال","sitemap":"include_if_pass","status":200,"type_why":"قاعدة URL لبلوجر: ^/\\d{4}/\\d{2}/[^/]+\\.html$","eligible":true,"declared_type":null,"unclassified":false,"type_source":"url_rule","type_conflict":null,"passed_oq":12,"passed_oq_any":13,"body_words":1210,"excluded_words":{"lists":60,"tables":0,"captions":16,"headings":54,"cta":0,"sources":42,"other":166,"total":338},"words":1399,"words_independent":1451,"count_mismatch":true,"title":"ليه القرض الشخصي أغلى من كارت الائتمان؟ الإجابة مش زي ما تتوقع","reasons":[],"warnings":[],"oq":{"oq.1":{"pass":true,"measured":true,"status":"pass","evidence":"كلمات المتن التحريري=1210 (الحد 1200) · مستثنى: قوايم 60، كابشن 16، عناوين 54، بعد عنوان المصادر 42، أخرى 166 (إجمالي 338)"},"oq.2":{"pass":true,"measured":true,"status":"pass","evidence":"مؤسسات=6 ['bankrate.com', 'bis.org', 'cbe.org.eg', 'europa.eu', 'wikimedia.org', 'worldbank.org']"},"oq.3":{"pass":true,"measured":true,"status":"pass","evidence":"غير ويكيميديا=5 ['bankrate.com', 'bis.org', 'cbe.org.eg', 'europa.eu', 'worldbank.org']"},"oq.4":{"pass":true,"measured":true,"status":"pass","evidence":"روابط داخلية=9 · رابط الرئيسية=True"},"oq.5":{"pass":true,"measured":true,"status":"pass","evidence":"جملة × أو ÷ بناتج=True"},"oq.5b":{"pass":true,"measured":true,"status":"pass","evidence":"جملة بأي عملية بناتج=True"},"oq.6":{"pass":true,"measured":true,"status":"pass","evidence":"روابط ميتة (داخلي+خارجي)=لا"},"oq.7":{"pass":true,"measured":true,"status":"pass","evidence":"روابط داخلة=6 (قياس جزئي — مش دليل يتامى)"},"oq.8":{"pass":true,"evidence":"نفس العنوان على 1 موقع من 21 موقع متقاس"},"oq.9":{"pass":true,"measured":true,"status":"pass","evidence":"canonical=https://flosk-bebasata.blogspot.com/2026/12/blog-post_847.html"},"oq.10":{"pass":true,"measured":true,"status":"pass","evidence":"lang=ar dir=rtl"},"oq.11":{"pass":true,"measured":true,"status":"pass","evidence":"مصادر مميزة=12 · نطاقات فوق السقف 1=صفر"},"oq.12":{"pass":true,"measured":true,"status":"pass","evidence":"شكل واحد بـalt وصفي=True · صور=3 (المعلومة والترخيص مراجعة بشرية)"}},"calc_review":[{"sentence":"فال: إزاي يبقى معاهم مبلغ محترم عند 18 سنة لو قرض 50,000 جنيه بفايدة 25٪ في السنة: 50,000 × 0.25 = 12,500 جنيه فايدة، ده حسابي أنا للمقارنة مع الكارت","numbers":["18","50,000","25","50,000","0.25","12,500"],"units":["جنيه","سنة"],"sign":"=","ops":["×"]},{"sentence":"com/channel/'+c[0]+'?sub_confirmation=1';})(); atOptions = { 'key' : '4375e7c0fb2a297f66b16b9b18452e59', 'for","numbers":["0","1","4375","7","0","2","297","66","16","9","18452","59"],"units":[],"sign":"=","ops":["+"]}],"checks":{"oq.1":true,"oq.2":true,"oq.3":true,"oq.4":true,"oq.5":true,"oq.5b":true,"oq.6":true,"oq.7":true,"oq.8":true,"oq.9":true,"oq.10":true,"oq.11":true,"oq.12":true},"core":["oq.1","oq.2","oq.3","oq.4","oq.5","oq.6","oq.7","oq.8","oq.9","oq.10","oq.11","oq.12"]}],"fingerprint":"4ee3fc11e625b3bb:18","spec_hash":"f50ca47a07f6b7ff","confirmed_unchanged_at":"2026-12-21T10:44:39+0000","unchanged_runs":3}
+{
+ "url": "https://flosk-bebasata.blogspot.com",
+ "platform": "blogger",
+ "checked_at": "2026-12-18T11:32:32+0000",
+ "checker_version": "1.10.13",
+ "pages_checked": 20,
+ "pages_discovered": 21,
+ "crawl": {
+  "found": 13,
+  "cut": true,
+  "seconds": 90.0,
+  "budget_s": 90,
+  "depth": 3
+ },
+ "google": {
+  "pass": 37,
+  "fail": 11,
+  "not_measured": 7,
+  "na": 1,
+  "pct": 77.1,
+  "band": {
+   "min": 60,
+   "key": "needs_fixes",
+   "label": "محتاج إصلاحات"
+  },
+  "blockers": []
+ },
+ "overqualified": {
+  "pages": 18,
+  "scope": "مقالات بس (type=article)",
+  "pages_all12": 5,
+  "pct": 27.8,
+  "pages_all12_confirmed": 5,
+  "pages_all12_any_operator": 5,
+  "pct_any_operator": 27.8,
+  "note": "all12 = صفر بنود فاشلة بين البنود المقيسة؛ confirmed = ومفيش بند غير مقيس كمان."
+ },
+ "gate": {
+  "merged_number": "مفيش رقم مدمج بالقصد: النتيجة مفصولة بالنوع في by_type",
+  "articles": {
+   "pages": 18,
+   "eligible": 5,
+   "pct": 27.8
+  },
+  "index_pages": {
+   "pages": 0,
+   "eligible": 0,
+   "pct": null
+  },
+  "service_pages": 0,
+  "by_type": {
+   "article": {
+    "pages": 18,
+    "pass": 5,
+    "fail": 13,
+    "not_measured": 0,
+    "unclassified": 0,
+    "type_conflicts": 0,
+    "note": "pass + fail + not_measured = الصفحات المقيسة؛ not_measured مش pass: الرقم ناقص لحد المراجعة."
+   },
+   "hub": {
+    "pages": 2,
+    "pass": 0,
+    "fail": 2,
+    "not_measured": 0,
+    "unclassified": 0,
+    "type_conflicts": 0,
+    "note": "pass + fail + not_measured = الصفحات المقيسة؛ not_measured مش pass: الرقم ناقص لحد المراجعة."
+   }
+  },
+  "blocked_pages": 0,
+  "not_yet_article": {
+   "count": 13,
+   "why": [
+    {
+     "url": "https://flosk-bebasata.blogspot.com/2026/12/blog-post_360.html",
+     "reasons": [
+      "oq.1"
+     ]
+    },
+    {
+     "url": "https://flosk-bebasata.blogspot.com/2026/12/12.html",
+     "reasons": [
+      "oq.1"
+     ]
+    },
+    {
+     "url": "https://flosk-bebasata.blogspot.com/2026/12/blog-post_614.html",
+     "reasons": [
+      "oq.1",
+      "oq.12"
+     ]
+    },
+    {
+     "url": "https://flosk-bebasata.blogspot.com/2026/12/blog-post_895.html",
+     "reasons": [
+      "oq.1"
+     ]
+    },
+    {
+     "url": "https://flosk-bebasata.blogspot.com/2026/12/blog-post_127.html",
+     "reasons": [
+      "oq.1"
+     ]
+    },
+    {
+     "url": "https://flosk-bebasata.blogspot.com/2026/12/blog-post_13.html",
+     "reasons": [
+      "oq.1"
+     ]
+    },
+    {
+     "url": "https://flosk-bebasata.blogspot.com/2026/12/blog-post_78.html",
+     "reasons": [
+      "oq.1"
+     ]
+    },
+    {
+     "url": "https://flosk-bebasata.blogspot.com/2026/12/blog-post.html",
+     "reasons": [
+      "oq.1"
+     ]
+    },
+    {
+     "url": "https://flosk-bebasata.blogspot.com/2026/12/blog-post_287.html",
+     "reasons": [
+      "oq.1"
+     ]
+    },
+    {
+     "url": "https://flosk-bebasata.blogspot.com/2026/12/blog-post_525.html",
+     "reasons": [
+      "oq.1"
+     ]
+    },
+    {
+     "url": "https://flosk-bebasata.blogspot.com/2026/12/blog-post_601.html",
+     "reasons": [
+      "oq.1"
+     ]
+    },
+    {
+     "url": "https://flosk-bebasata.blogspot.com/2026/12/blog-post_925.html",
+     "reasons": [
+      "oq.1"
+     ]
+    },
+    {
+     "url": "https://flosk-bebasata.blogspot.com/2026/12/10.html",
+     "reasons": [
+      "oq.1"
+     ]
+    }
+   ]
+  },
+  "criteria": [
+   "oq.1",
+   "oq.2",
+   "oq.3",
+   "oq.4",
+   "oq.5b",
+   "oq.6",
+   "oq.7",
+   "oq.8",
+   "oq.9",
+   "oq.10",
+   "oq.11",
+   "oq.12"
+  ],
+  "site_blocker_fails": [],
+  "warnings_note": "أي بند غير مقيس بيظهر كتحذير ومش بيأهل الصفحة تلقائيًا — الأهلية بتتحسب على المقيس بس، والباقي بيظهر في الشاشة."
+ },
+ "items": [
+  {
+   "id": "1.1",
+   "stage": 1,
+   "title": "الموقع يعمل دون أخطاء",
+   "status": "pass",
+   "evidence": "الرئيسية 200 · الصفحات [200, 200, 200, 200, 200, 200, 200, 200, 200, 200, 200, 200, 200, 200, 200, 200, 200, 200, 200, 200]",
+   "blocker": true,
+   "fix": "Blogger: الإعدادات ← الأساسي، وتأكد إن المدونة مش محذوفة ولا معلّقة، وافتح كل صفحة من قائمة الصفحات."
+  },
+  {
+   "id": "1.2",
+   "stage": 1,
+   "title": "HTTPS وشهادة SSL سليمة",
+   "status": "pass",
+   "evidence": "https status=200 error=none",
+   "blocker": true,
+   "fix": "Blogger: الإعدادات ← HTTPS ← متاح: مفعّل."
+  },
+  {
+   "id": "1.3",
+   "stage": 1,
+   "title": "إصدار أساسي موحد للدومين",
+   "status": "pass",
+   "evidence": "www.flosk-bebasata.blogspot.com status=0 final=https://www.flosk-bebasata.blogspot.com/",
+   "blocker": false,
+   "fix": "Blogger: عنوان المدونة في الإعدادات هو المصدر الوحيد؛ شيل أي دومين مخصص مكرر."
+  },
+  {
+   "id": "1.4",
+   "stage": 1,
+   "title": "روابط HTTP تحول إلى HTTPS",
+   "status": "not measured",
+   "evidence": "http -> 429 http://www.google.com/sorry/index?continue=http://flosk-bebasata.blogspot.com/&q=EgQUMQ_ZGMKwlNkGIi0jhd78iw8T1-T009m_WwTgXe6CTH6Y8K9YPHuN9jHyuR8uxFZaRPDoY4ZzeAgyAnJSWgFDYMTC0P_0orKtfw",
+   "blocker": true,
+   "fix": "Blogger: الإعدادات ← HTTPS ← إعادة التوجيه: مفعّل."
+  },
+  {
+   "id": "1.5",
+   "stage": 1,
+   "title": "لا توجد حلقات تحويل",
+   "status": "pass",
+   "evidence": "سلسلة التحويل: [0]",
+   "blocker": false,
+   "fix": "Blogger: شيل الدومين المخصص المكرر أو إعداد HTTPS المتعارض."
+  },
+  {
+   "id": "1.6",
+   "stage": 1,
+   "title": "السيرفر مستقر بلا أخطاء 5xx",
+   "status": "pass",
+   "evidence": "5xx=0 من 21 طلب",
+   "blocker": false,
+   "fix": "Blogger: أخطاء 5xx من المنصة نفسها؛ أعد الفحص بعد ساعة وسجّل النتيجة."
+  },
+  {
+   "id": "1.7",
+   "stage": 1,
+   "title": "الصفحات المهمة تعيد 200",
+   "status": "pass",
+   "evidence": "الرئيسية 200 · الصفحات [200, 200, 200, 200, 200, 200, 200, 200, 200, 200, 200, 200, 200, 200, 200, 200, 200, 200, 200, 200] · sitemap ok",
+   "blocker": true,
+   "fix": "Blogger: تأكد إن كل مقال منشور (مش مسودة) وإن sitemap.xml بيرجع 200."
+  },
+  {
+   "id": "1.8",
+   "stage": 1,
+   "title": "لا صفحات أساسية تتطلب تسجيل دخول",
+   "status": "pass",
+   "evidence": "401/403=[]",
+   "blocker": true,
+   "fix": "Blogger: الإعدادات ← الخصوصية ← «مرئي لمحركات البحث»: مفعّل، والمدونة مش خاصة."
+  },
+  {
+   "id": "2.1",
+   "stage": 2,
+   "title": "robots.txt موجود أو إعداداته صحيحة",
+   "status": "pass",
+   "evidence": "مفيش robots.txt (404) ومفيش أي حجب — الافتراضي سماح",
+   "blocker": false,
+   "fix": "Blogger: robots.txt بيتولد تلقائيًا؛ إعدادات ← برامج الزحف: متحطش robots مخصص بيمنع."
+  },
+  {
+   "id": "2.2",
+   "stage": 2,
+   "title": "Robots.txt لا يمنع الصفحات المهمة",
+   "status": "pass",
+   "evidence": "Disallow=لا شيء",
+   "blocker": true,
+   "fix": "Blogger: إعدادات ← برامج الزحف والفهرسة ← robots.txt مخصص: شيل أي Disallow: /."
+  },
+  {
+   "id": "2.3",
+   "stage": 2,
+   "title": "لا يوجد Meta Noindex غير مقصود",
+   "status": "pass",
+   "evidence": "noindex على 0 صفحة مش مؤهلة من الأصل (مسموح) — مفيش صفحة مؤهلة عليها noindex",
+   "blocker": true,
+   "fix": "Blogger: إعدادات ← برامج الزحف ← رؤوس robots مخصصة: شيل noindex، وتأكد إن المدونة مش خاصة."
+  },
+  {
+   "id": "2.4",
+   "stage": 2,
+   "title": "لا يوجد X-Robots-Tag مانع",
+   "status": "pass",
+   "evidence": "X-Robots-Tag noindex=0",
+   "blocker": true,
+   "fix": "Blogger: مش بيتحكم فيه من المدونة؛ لو ظهر فاتصل بالدعم أو غيّر الدومين المخصص."
+  },
+  {
+   "id": "2.5",
+   "stage": 2,
+   "title": "Googlebot يصل إلى المحتوى الأساسي",
+   "status": "pass",
+   "evidence": "Googlebot status=200 bytes=176159 من 176159",
+   "blocker": true,
+   "fix": "Blogger: شيل أي حجب جغرافي أو تحقق قبل المحتوى، وتأكد إن التعليقات مش بتخفي النص."
+  },
+  {
+   "id": "2.6",
+   "stage": 2,
+   "title": "المحتوى الأساسي يظهر لمحرك البحث",
+   "status": "pass",
+   "evidence": "كلمات HTML الخام=13909 (لو الصفحة SPA يبقى محتاج تنفيذ JS)",
+   "blocker": true,
+   "fix": "Blogger: المحتوى في HTML أصلًا؛ لو الصفحة بتعتمد على جافاسكربت خارجي انقل النص للقالب."
+  },
+  {
+   "id": "2.7",
+   "stage": 2,
+   "title": "لا توجد أخطاء Canonical",
+   "status": "pass",
+   "evidence": "ناقص=لا · هوست مختلف=لا",
+   "blocker": true,
+   "fix": "Blogger: canonical بيتولد تلقائي؛ متحطش canonical يدوي على دومين تاني في القالب."
+  },
+  {
+   "id": "2.8",
+   "stage": 2,
+   "title": "كل صفحة أساسية تستخدم Canonical صحيح",
+   "status": "pass",
+   "evidence": "canonical مختلف: لا شيء",
+   "blocker": true,
+   "fix": "Blogger: لو canonical بيشاور على نسخة www والرابط بدونها، ظبط إعداد الدومين."
+  },
+  {
+   "id": "2.9",
+   "stage": 2,
+   "title": "لا صفحات مهمة محجوبة بإعدادات المنصة",
+   "status": "pass",
+   "evidence": "تركيب 2.3+2.4+robots+sitemap",
+   "blocker": true,
+   "fix": "Blogger: راجع الخصوصية وبرامج الزحف مع بعض؛ أي تعارض بينهم بيسد الفهرسة."
+  },
+  {
+   "id": "3.1",
+   "stage": 3,
+   "title": "يوجد Sitemap صحيح",
+   "status": "pass",
+   "evidence": "ملفات [200] · روابط 18",
+   "blocker": false,
+   "fix": "Blogger: sitemap.xml بيتولد تلقائي؛ اتأكد إنه بيرجع 200 وفيه المقالات."
+  },
+  {
+   "id": "3.2",
+   "stage": 3,
+   "title": "Sitemap يحتوي على الصفحات الأساسية فقط",
+   "status": "pass",
+   "evidence": "روابط غير محتوى=لا · مكرر=0",
+   "blocker": false,
+   "fix": "Blogger: استخدم /sitemap.xml الأساسي، وشيل خرائط الصفحات اليدوية الزايدة."
+  },
+  {
+   "id": "3.3",
+   "stage": 3,
+   "title": "الصفحات المهمة مرتبطة بروابط داخلية",
+   "status": "fail",
+   "evidence": "روابط داخلية لكل صفحة=[8, 11, 9, 7, 10, 1, 19, 9, 11, 9, 11, 7, 9, 7, 8, 7, 7, 10, 9, 9]",
+   "blocker": false,
+   "fix": "Blogger: ضيف في كل مقال 3-5 روابط لمقالات تانية في نفس المدونة + رابط الرئيسية."
+  },
+  {
+   "id": "3.4",
+   "stage": 3,
+   "title": "لا توجد صفحات يتيمة مهمة",
+   "status": "pass",
+   "evidence": "10/10 من أحدث روابط الخريطة ليها رابط داخلي",
+   "blocker": false,
+   "fix": "Blogger: الصفحات الثابتة بتحتاج لينك في القائمة أو الفوتر."
+  },
+  {
+   "id": "3.5",
+   "stage": 3,
+   "title": "لا توجد روابط داخلية مكسورة",
+   "status": "pass",
+   "evidence": "فحص 20 داخلي + 38 خارجي · ميت=صفر · غير متحقق(حجب/رفض بوت)=11 · نطاقات بترفض البوتات=لا",
+   "blocker": false,
+   "fix": "Blogger: شيل الروابط المكسورة أو صحّح مسارها."
+  },
+  {
+   "id": "3.6",
+   "stage": 3,
+   "title": "لا توجد سلاسل تحويلات طويلة",
+   "status": "pass",
+   "evidence": "عدد القفزات=0",
+   "blocker": false,
+   "fix": "Blogger: اختار إعداد دومين واحد وHTTPS واحد بس."
+  },
+  {
+   "id": "3.7",
+   "stage": 3,
+   "title": "روابط URL واضحة وثابتة",
+   "status": "na",
+   "evidence": "لا ينطبق وفق شرط التطبيق في standards.json",
+   "blocker": false,
+   "fix": "للمدونات غير العربية: إعدادات المقال ← رابط مخصص، استخدم كلمة مفتاحية بدل الرقم. المدونة العربية التي عناوين مقالاتها بالعربية: لا يلزم تغيير الرابط المولّد."
+  },
+  {
+   "id": "3.8",
+   "stage": 3,
+   "title": "صفحات الفلاتر والبحث لا تنشئ تكرارًا",
+   "status": "fail",
+   "evidence": "/search محجوب=False",
+   "blocker": false,
+   "fix": "Blogger: robots الافتراضي بيحجب /search؛ متشيلهوش."
+  },
+  {
+   "id": "3.9",
+   "stage": 3,
+   "title": "التصنيفات والأقسام منظمة",
+   "status": "fail",
+   "evidence": "مفيش تصنيفات مربوطة من المقالات",
+   "blocker": false,
+   "fix": "Blogger: استخدم Labels وحط ليها روابط ظاهرة."
+  },
+  {
+   "id": "3.10",
+   "stage": 3,
+   "title": "توجد صفحة 404 مناسبة",
+   "status": "pass",
+   "evidence": "404 status=404 · صفحة بهوية الموقع=True",
+   "blocker": false,
+   "fix": "Blogger: الإعدادات ← الأخطاء والتحويلات ← صفحة 404 مخصصة."
+  },
+  {
+   "id": "4.1",
+   "stage": 4,
+   "title": "كل صفحة لها Title فريد",
+   "status": "pass",
+   "evidence": "21 عنوان مميز من 21",
+   "blocker": false,
+   "fix": "Blogger: عدّل عنوان كل مقال؛ متسيبش عنوان القالب الافتراضي."
+  },
+  {
+   "id": "4.2",
+   "stage": 4,
+   "title": "كل صفحة مهمة لها Meta Description مناسب",
+   "status": "fail",
+   "evidence": "وصف ناقص/قصير على: ['https://flosk-bebasata.blogspot.com/2026/12/18.html', 'https://flosk-bebasata.blogspot.com/2026/12/blog-post_360.html', 'https://flosk-bebasata.blogspot.com/2026/12/12.html']",
+   "blocker": false,
+   "fix": "Blogger: الإعدادات ← ميتا الوسوم ← تفعيل وصف البحث، ووصف لكل مقال."
+  },
+  {
+   "id": "4.3",
+   "stage": 4,
+   "title": "يوجد H1 واضح",
+   "status": "pass",
+   "evidence": "صفحات مش فيها H1 واحد: لا شيء",
+   "blocker": false,
+   "fix": "Blogger: عنوان المقال H1، ومتشيلهوش من القالب."
+  },
+  {
+   "id": "4.4",
+   "stage": 4,
+   "title": "العناوين H2 وH3 منظمة",
+   "status": "fail",
+   "evidence": "H2/H3 لكل صفحة=[(15, 8), (23, 9), (24, 9), (17, 8), (21, 9), (0, 19), (1, 11), (24, 9), (19, 9), (23, 9), (18, 8), (19, 9), (15, 9), (16, 9), (18, 9), (19, 9), (19, 9), (26, 9), (22, 9), (19, 9)]",
+   "blocker": false,
+   "fix": "Blogger: استخدم H2 للأقسام وH3 للتفريعات."
+  },
+  {
+   "id": "4.5",
+   "stage": 4,
+   "title": "المحتوى أصلي ويقدم قيمة",
+   "status": "pass",
+   "evidence": "كلمات=[1295, 1383, 1352, 1232, 1305, 415, 768, 1294, 1365, 1362, 1410, 1238, 1244, 1226, 1374, 1257, 1221, 1334, 1356, 1399] · نصوص مكررة=0",
+   "blocker": false,
+   "fix": "Blogger: أعد كتابة أو استكمل المقال؛ مفيش لصق من مصدر."
+  },
+  {
+   "id": "4.6",
+   "stage": 4,
+   "title": "المحتوى يجيب عن نية البحث",
+   "status": "not measured",
+   "evidence": "نية البحث تحتاج مراجعة تحريرية؛ القياس الآلي مش دليل",
+   "blocker": false,
+   "fix": "Blogger: راجع المقال بعين السائل: إجابة مباشرة في أول فقرة."
+  },
+  {
+   "id": "4.7",
+   "stage": 4,
+   "title": "لا توجد صفحات فارغة",
+   "status": "pass",
+   "evidence": "صفحات تحت 300 كلمة=لا شيء",
+   "blocker": false,
+   "fix": "Blogger: احذف الصفحات الفارغة أو ادمجها."
+  },
+  {
+   "id": "4.8",
+   "stage": 4,
+   "title": "لا توجد مقالات منسوخة",
+   "status": "pass",
+   "evidence": "نصوص متطابقة بين الصفحات=0",
+   "blocker": false,
+   "fix": "Blogger: اكتب محتوى مختلف لكل مقال، حتى لو نفس الموضوع."
+  },
+  {
+   "id": "4.9",
+   "stage": 4,
+   "title": "الصور محسنة ولها Alt وصفي",
+   "status": "fail",
+   "evidence": "صور بـalt وصفي=18/56",
+   "blocker": false,
+   "fix": "Blogger: في محرر المقال، اضغط الصورة ← خصائص ← نص بديل وصفي."
+  },
+  {
+   "id": "4.10",
+   "stage": 4,
+   "title": "توجد روابط داخلية ذات صلة",
+   "status": "fail",
+   "evidence": "روابط داخلية لكل مقال=[8, 11, 9, 7, 10, 1, 19, 9, 11, 9, 11, 7, 9, 7, 8, 7, 7, 10, 9, 9]",
+   "blocker": false,
+   "fix": "Blogger: ضيف 3 روابط لمقالات مرتبطة في نفس الموضوع."
+  },
+  {
+   "id": "4.11",
+   "stage": 4,
+   "title": "معلومات الكاتب أو الجهة الناشرة",
+   "status": "pass",
+   "evidence": "اسم كاتب/جهة ناشرة في schema أو رابط عن الموقع",
+   "blocker": false,
+   "fix": "Blogger: أضف صفحة «من نحن» واربطها، واسم الكاتب في المقال."
+  },
+  {
+   "id": "4.12",
+   "stage": 4,
+   "title": "مصادر موثوقة للموضوعات",
+   "status": "pass",
+   "evidence": "روابط خارجية لكل مقال=[12, 12, 12, 11, 12, 4, 2, 12, 12, 12, 12, 12, 12, 12, 13, 12, 12, 12, 12, 12]",
+   "blocker": false,
+   "fix": "Blogger: ضيف مصدر واحد على الأقل لكل مقال، ورابط لصفحة المصدر."
+  },
+  {
+   "id": "5.1",
+   "stage": 5,
+   "title": "الموقع متوافق مع الهواتف",
+   "status": "pass",
+   "evidence": "viewport='width=device-width, initial-scale=1'",
+   "blocker": false,
+   "fix": "Blogger: القالب لازم يكون فيه وسم viewport؛ اختار قالب متجاوب."
+  },
+  {
+   "id": "5.2",
+   "stage": 5,
+   "title": "المحتوى الأساسي متاح على نسخة الهاتف",
+   "status": "pass",
+   "evidence": "موبايل status=200 كلمات=26116 مقابل 196",
+   "blocker": false,
+   "fix": "Blogger: شيل أي بلوك «مش متاح على الموبايل» أو عناصر مخفية بالكامل."
+  },
+  {
+   "id": "5.3",
+   "stage": 5,
+   "title": "الصفحات سهلة الاستخدام والتنقل",
+   "status": "pass",
+   "evidence": "روابط تنقل=8 · روابط داخلية=5",
+   "blocker": false,
+   "fix": "Blogger: فعّل قائمة تنقل أو صفحات في الهيدر."
+  },
+  {
+   "id": "5.4",
+   "stage": 5,
+   "title": "الصور مضغوطة",
+   "status": "pass",
+   "evidence": "أحجام=[61, 62, 57, 18, 84] كيلوبايت · أكبر من 250=0",
+   "blocker": false,
+   "fix": "Blogger: اضغط الصورة قبل الرفع (WebP أو JPEG بجودة 80)."
+  },
+  {
+   "id": "5.5",
+   "stage": 5,
+   "title": "لا توجد ملفات تعطل تحميل المحتوى",
+   "status": "pass",
+   "evidence": "سكربتات رأس=1 · ستايلات=0",
+   "blocker": false,
+   "fix": "Blogger: شيل الأدوات الزايدة من القالب، وخلي السكربتات defer."
+  },
+  {
+   "id": "5.6",
+   "stage": 5,
+   "title": "LCP لا يتجاوز 2.5 ثانية",
+   "status": "not measured",
+   "evidence": "PageSpeed Insights مش متاح في التشغيل ده — القياس محتاج مصدر بيانات حقيقي",
+   "blocker": false,
+   "fix": "Blogger: اضغط صورة الغلاف وامنع تحميل الخطوط الزايدة."
+  },
+  {
+   "id": "5.7",
+   "stage": 5,
+   "title": "INP لا يتجاوز 200 مللي ثانية",
+   "status": "not measured",
+   "evidence": "PageSpeed Insights مش متاح في التشغيل ده — القياس محتاج مصدر بيانات حقيقي",
+   "blocker": false,
+   "fix": "Blogger: قلل سكربتات الإعلانات في أول التحميل."
+  },
+  {
+   "id": "5.8",
+   "stage": 5,
+   "title": "CLS لا يتجاوز 0.1",
+   "status": "not measured",
+   "evidence": "PageSpeed Insights مش متاح في التشغيل ده — القياس محتاج مصدر بيانات حقيقي",
+   "blocker": false,
+   "fix": "Blogger: حدد أبعاد الصور والمساحات الثابتة للإعلانات."
+  },
+  {
+   "id": "5.9",
+   "stage": 5,
+   "title": "لا توجد إعلانات أو نوافذ تحجب المحتوى",
+   "status": "not measured",
+   "evidence": "توقيعات نصية في HTML الخام=['monetag', 'monetag', 'interstitial']؛ لا تنفيذ JavaScript ولا قياس لظهور إعلان أو حجبه للمحتوى",
+   "blocker": false,
+   "fix": "Blogger: شيل صيغ الإعلانات التداخلية (vignette / anchor / popunder) من AdSense."
+  },
+  {
+   "id": "6.1",
+   "stage": 6,
+   "title": "صفحة من نحن موجودة عند الحاجة",
+   "status": "fail",
+   "evidence": "صفحة من نحن: موجودة لكن غير مربوطة من الرئيسية ['https://flosk-bebasata.blogspot.com/p/blog-page.html']",
+   "blocker": false,
+   "fix": "Blogger: أنشئ صفحة /p/about.html واربطها في القائمة."
+  },
+  {
+   "id": "6.2",
+   "stage": 6,
+   "title": "صفحة اتصل بنا أو وسيلة تواصل",
+   "status": "fail",
+   "evidence": "صفحة تواصل: موجودة لكن غير مربوطة من الرئيسية، ولا يوجد رابط تواصل مباشر من الرئيسية ['https://flosk-bebasata.blogspot.com/p/blog-page_15.html']",
+   "blocker": false,
+   "fix": "Blogger: أنشئ صفحة /p/contact.html."
+  },
+  {
+   "id": "6.3",
+   "stage": 6,
+   "title": "سياسة الخصوصية موجودة عند الحاجة",
+   "status": "fail",
+   "evidence": "سياسة الخصوصية: موجودة لكن غير مربوطة من الرئيسية ['https://flosk-bebasata.blogspot.com/p/blog-page_13.html']",
+   "blocker": false,
+   "fix": "Blogger: أنشئ صفحة /p/privacy.html واربطها في الفوتر."
+  },
+  {
+   "id": "6.4",
+   "stage": 6,
+   "title": "الشروط وإخلاء المسؤولية",
+   "status": "fail",
+   "evidence": "شروط أو إخلاء مسؤولية: موجودة لكن غير مربوطة من الرئيسية ['https://flosk-bebasata.blogspot.com/p/blog-page_14.html']",
+   "blocker": false,
+   "fix": "Blogger: أنشئ صفحة /p/terms.html."
+  },
+  {
+   "id": "6.5",
+   "stage": 6,
+   "title": "بيانات المؤسسة أو الكاتب واضحة",
+   "status": "pass",
+   "evidence": "بيانات كاتب/ناشر",
+   "blocker": false,
+   "fix": "Blogger: اسم الكاتب في المقال وصفحة من نحن."
+  },
+  {
+   "id": "6.6",
+   "stage": 6,
+   "title": "Schema مناسبة لنوع الصفحة",
+   "status": "pass",
+   "evidence": "أنواع schema=['BlogPosting', 'ImageObject', 'Organization', 'Person', 'WebPage', 'WebSite']",
+   "blocker": false,
+   "fix": "Blogger: ضيف JSON-LD نوعه BlogPosting في القالب."
+  },
+  {
+   "id": "6.7",
+   "stage": 6,
+   "title": "لا توجد بيانات منظمة مضللة",
+   "status": "pass",
+   "evidence": "تقييمات في schema=لا",
+   "blocker": false,
+   "fix": "Blogger: شيل أي AggregateRating مزود من قالب أو إضافة."
+  },
+  {
+   "id": "6.8",
+   "stage": 6,
+   "title": "المعلومات التجارية متسقة",
+   "status": "not measured",
+   "evidence": "محتوى تجاري=فيه أسعار — محتاج مطابقة بمصدر",
+   "blocker": false,
+   "fix": "Blogger: راجع أي سعر مكتوب في مقال وطابقه بمصدره."
+  }
+ ],
+ "pages": [
+  {
+   "url": "https://flosk-bebasata.blogspot.com/2026/12/18.html",
+   "type": "article",
+   "type_label": "مقال",
+   "sitemap": "include_if_pass",
+   "status": 200,
+   "type_why": "قاعدة URL لبلوجر: ^/\\d{4}/\\d{2}/[^/]+\\.html$",
+   "eligible": true,
+   "declared_type": null,
+   "unclassified": false,
+   "type_source": "url_rule",
+   "type_conflict": null,
+   "passed_oq": 12,
+   "passed_oq_any": 13,
+   "body_words": 1247,
+   "excluded_words": {
+    "lists": 0,
+    "tables": 0,
+    "captions": 8,
+    "headings": 38,
+    "cta": 0,
+    "sources": 0,
+    "other": 166,
+    "total": 212
+   },
+   "words": 1295,
+   "words_independent": 1401,
+   "count_mismatch": true,
+   "title": "الادخار للأطفال: إزاي يبقى معاهم مبلغ محترم عند 18 سنة",
+   "reasons": [],
+   "warnings": [],
+   "oq": {
+    "oq.1": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "كلمات المتن التحريري=1247 (الحد 1200) · مستثنى: كابشن 8، عناوين 38، أخرى 166 (إجمالي 212)"
+    },
+    "oq.2": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "مؤسسات=6 ['capmas.gov.eg', 'cbe.org.eg', 'consumerfinance.gov', 'unicef.org', 'wikimedia.org', 'worldbank.org']"
+    },
+    "oq.3": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "غير ويكيميديا=5 ['capmas.gov.eg', 'cbe.org.eg', 'consumerfinance.gov', 'unicef.org', 'worldbank.org']"
+    },
+    "oq.4": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "روابط داخلية=8 · رابط الرئيسية=True"
+    },
+    "oq.5": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "جملة × أو ÷ بناتج=True"
+    },
+    "oq.5b": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "جملة بأي عملية بناتج=True"
+    },
+    "oq.6": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "روابط ميتة (داخلي+خارجي)=لا"
+    },
+    "oq.7": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "روابط داخلة=14 (قياس جزئي — مش دليل يتامى)"
+    },
+    "oq.8": {
+     "pass": true,
+     "evidence": "نفس العنوان على 1 موقع من 26 موقع متقاس"
+    },
+    "oq.9": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "canonical=https://flosk-bebasata.blogspot.com/2026/12/18.html"
+    },
+    "oq.10": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "lang=ar dir=rtl"
+    },
+    "oq.11": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "مصادر مميزة=12 · نطاقات فوق السقف 1=صفر"
+    },
+    "oq.12": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "شكل واحد بـalt وصفي=True · صور=2 (المعلومة والترخيص مراجعة بشرية)"
+    }
+   },
+   "calc_review": [
+    {
+     "sentence": "كامل: 1,500 جنيه شهريًا لو حوشت 1,500 جنيه شهريًا لمدة 18 سنة، إجمالي اللي حطيته = 1,500 × 12 × 18 = 324,000 جنيه",
+     "numbers": [
+      "1,500",
+      "1,500",
+      "18",
+      "1,500",
+      "12",
+      "18",
+      "324,000"
+     ],
+     "units": [
+      "جم",
+      "جنيه",
+      "سنة"
+     ],
+     "sign": "=",
+     "ops": [
+      "×"
+     ]
+    },
+    {
+     "sentence": "الفرق بين الرقمين = 1,365,000 − 324,000 = 1,041,000 جنيه",
+     "numbers": [
+      "1,365,000",
+      "324,000",
+      "1,041,000"
+     ],
+     "units": [
+      "جنيه"
+     ],
+     "sign": "=",
+     "ops": [
+      "−"
+     ]
+    },
+    {
+     "sentence": "com/channel/'+c[0]+'?sub_confirmation=1';})(); atOptions = { 'key' : '4375e7c0fb2a297f66b16b9b18452e59', 'for",
+     "numbers": [
+      "0",
+      "1",
+      "4375",
+      "7",
+      "0",
+      "2",
+      "297",
+      "66",
+      "16",
+      "9",
+      "18452",
+      "59"
+     ],
+     "units": [],
+     "sign": "=",
+     "ops": [
+      "+"
+     ]
+    }
+   ],
+   "checks": {
+    "oq.1": true,
+    "oq.2": true,
+    "oq.3": true,
+    "oq.4": true,
+    "oq.5": true,
+    "oq.5b": true,
+    "oq.6": true,
+    "oq.7": true,
+    "oq.8": true,
+    "oq.9": true,
+    "oq.10": true,
+    "oq.11": true,
+    "oq.12": true
+   },
+   "core": [
+    "oq.1",
+    "oq.2",
+    "oq.3",
+    "oq.4",
+    "oq.5",
+    "oq.6",
+    "oq.7",
+    "oq.8",
+    "oq.9",
+    "oq.10",
+    "oq.11",
+    "oq.12"
+   ]
+  },
+  {
+   "url": "https://flosk-bebasata.blogspot.com/2026/12/blog-post_360.html",
+   "type": "article",
+   "type_label": "مقال",
+   "sitemap": "include_if_pass",
+   "status": 200,
+   "type_why": "قاعدة URL لبلوجر: ^/\\d{4}/\\d{2}/[^/]+\\.html$",
+   "eligible": false,
+   "declared_type": null,
+   "unclassified": false,
+   "type_source": "url_rule",
+   "type_conflict": null,
+   "passed_oq": 11,
+   "passed_oq_any": 12,
+   "body_words": 1157,
+   "excluded_words": {
+    "lists": 71,
+    "tables": 0,
+    "captions": 12,
+    "headings": 65,
+    "cta": 0,
+    "sources": 42,
+    "other": 166,
+    "total": 356
+   },
+   "words": 1383,
+   "words_independent": 1437,
+   "count_mismatch": true,
+   "title": "الشهادة مقابل الصندوق: مين أنسب لفلوسك؟",
+   "reasons": [
+    {
+     "id": "oq.1",
+     "title": "1200 كلمة على الأقل",
+     "status": "fail",
+     "evidence": "كلمات المتن التحريري=1157 (الحد 1200) · مستثنى: قوايم 71، كابشن 12، عناوين 65، بعد عنوان المصادر 42، أخرى 166 (إجمالي 356)"
+    }
+   ],
+   "warnings": [],
+   "oq": {
+    "oq.1": {
+     "pass": false,
+     "measured": true,
+     "status": "fail",
+     "evidence": "كلمات المتن التحريري=1157 (الحد 1200) · مستثنى: قوايم 71، كابشن 12، عناوين 65، بعد عنوان المصادر 42، أخرى 166 (إجمالي 356)"
+    },
+    "oq.2": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "مؤسسات=6 ['bankrate.com', 'bis.org', 'cbe.org.eg', 'europa.eu', 'wikimedia.org', 'worldbank.org']"
+    },
+    "oq.3": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "غير ويكيميديا=5 ['bankrate.com', 'bis.org', 'cbe.org.eg', 'europa.eu', 'worldbank.org']"
+    },
+    "oq.4": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "روابط داخلية=11 · رابط الرئيسية=True"
+    },
+    "oq.5": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "جملة × أو ÷ بناتج=True"
+    },
+    "oq.5b": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "جملة بأي عملية بناتج=True"
+    },
+    "oq.6": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "روابط ميتة (داخلي+خارجي)=لا"
+    },
+    "oq.7": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "روابط داخلة=12 (قياس جزئي — مش دليل يتامى)"
+    },
+    "oq.8": {
+     "pass": true,
+     "evidence": "نفس العنوان على 1 موقع من 26 موقع متقاس"
+    },
+    "oq.9": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "canonical=https://flosk-bebasata.blogspot.com/2026/12/blog-post_360.html"
+    },
+    "oq.10": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "lang=ar dir=rtl"
+    },
+    "oq.11": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "مصادر مميزة=12 · نطاقات فوق السقف 1=صفر"
+    },
+    "oq.12": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "شكل واحد بـalt وصفي=True · صور=3 (المعلومة والترخيص مراجعة بشرية)"
+    }
+   },
+   "calc_review": [
+    {
+     "sentence": "يبقى معاهم مبلغ محترم عند 18 سنة لو حطيت 100,000 جنيه في شهادة بعائد 20٪ سنويًا: 100,000 × 0.20 = 20,000 جنيه فايدة في السنة، ده حسابي أنا",
+     "numbers": [
+      "18",
+      "100,000",
+      "20",
+      "100,000",
+      "0.20",
+      "20,000"
+     ],
+     "units": [
+      "جنيه",
+      "سنة"
+     ],
+     "sign": "=",
+     "ops": [
+      "×"
+     ]
+    },
+    {
+     "sentence": "com/channel/'+c[0]+'?sub_confirmation=1';})(); atOptions = { 'key' : '4375e7c0fb2a297f66b16b9b18452e59', 'for",
+     "numbers": [
+      "0",
+      "1",
+      "4375",
+      "7",
+      "0",
+      "2",
+      "297",
+      "66",
+      "16",
+      "9",
+      "18452",
+      "59"
+     ],
+     "units": [],
+     "sign": "=",
+     "ops": [
+      "+"
+     ]
+    }
+   ],
+   "checks": {
+    "oq.1": false,
+    "oq.2": true,
+    "oq.3": true,
+    "oq.4": true,
+    "oq.5": true,
+    "oq.5b": true,
+    "oq.6": true,
+    "oq.7": true,
+    "oq.8": true,
+    "oq.9": true,
+    "oq.10": true,
+    "oq.11": true,
+    "oq.12": true
+   },
+   "core": [
+    "oq.1",
+    "oq.2",
+    "oq.3",
+    "oq.4",
+    "oq.5",
+    "oq.6",
+    "oq.7",
+    "oq.8",
+    "oq.9",
+    "oq.10",
+    "oq.11",
+    "oq.12"
+   ]
+  },
+  {
+   "url": "https://flosk-bebasata.blogspot.com/2026/12/12.html",
+   "type": "article",
+   "type_label": "مقال",
+   "sitemap": "include_if_pass",
+   "status": 200,
+   "type_why": "قاعدة URL لبلوجر: ^/\\d{4}/\\d{2}/[^/]+\\.html$",
+   "eligible": false,
+   "declared_type": null,
+   "unclassified": false,
+   "type_source": "url_rule",
+   "type_conflict": null,
+   "passed_oq": 11,
+   "passed_oq_any": 12,
+   "body_words": 1144,
+   "excluded_words": {
+    "lists": 52,
+    "tables": 0,
+    "captions": 16,
+    "headings": 76,
+    "cta": 0,
+    "sources": 28,
+    "other": 166,
+    "total": 338
+   },
+   "words": 1352,
+   "words_independent": 1407,
+   "count_mismatch": true,
+   "title": "مصاريف المدرسة: خطة 12 شهر بدل مصروف مفاجئ كل سنة",
+   "reasons": [
+    {
+     "id": "oq.1",
+     "title": "1200 كلمة على الأقل",
+     "status": "fail",
+     "evidence": "كلمات المتن التحريري=1144 (الحد 1200) · مستثنى: قوايم 52، كابشن 16، عناوين 76، بعد عنوان المصادر 28، أخرى 166 (إجمالي 338)"
+    }
+   ],
+   "warnings": [],
+   "oq": {
+    "oq.1": {
+     "pass": false,
+     "measured": true,
+     "status": "fail",
+     "evidence": "كلمات المتن التحريري=1144 (الحد 1200) · مستثنى: قوايم 52، كابشن 16، عناوين 76، بعد عنوان المصادر 28، أخرى 166 (إجمالي 338)"
+    },
+    "oq.2": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "مؤسسات=6 ['bis.org', 'capmas.gov.eg', 'cbe.org.eg', 'ilo.org', 'wikimedia.org', 'worldbank.org']"
+    },
+    "oq.3": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "غير ويكيميديا=5 ['bis.org', 'capmas.gov.eg', 'cbe.org.eg', 'ilo.org', 'worldbank.org']"
+    },
+    "oq.4": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "روابط داخلية=9 · رابط الرئيسية=True"
+    },
+    "oq.5": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "جملة × أو ÷ بناتج=True"
+    },
+    "oq.5b": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "جملة بأي عملية بناتج=True"
+    },
+    "oq.6": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "روابط ميتة (داخلي+خارجي)=لا"
+    },
+    "oq.7": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "روابط داخلة=3 (قياس جزئي — مش دليل يتامى)"
+    },
+    "oq.8": {
+     "pass": true,
+     "evidence": "نفس العنوان على 1 موقع من 26 موقع متقاس"
+    },
+    "oq.9": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "canonical=https://flosk-bebasata.blogspot.com/2026/12/12.html"
+    },
+    "oq.10": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "lang=ar dir=rtl"
+    },
+    "oq.11": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "مصادر مميزة=12 · نطاقات فوق السقف 1=صفر"
+    },
+    "oq.12": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "شكل واحد بـalt وصفي=True · صور=3 (المعلومة والترخيص مراجعة بشرية)"
+    }
+   },
+   "calc_review": [
+    {
+     "sentence": "حساب: من سنوي لشهري لو الرقم السنوي 36 ألف جنيه، البند الشهري = 36000 ÷ 12 = 3000 جنيه شهريًا",
+     "numbers": [
+      "36",
+      "36000",
+      "12",
+      "3000"
+     ],
+     "units": [
+      "ألف",
+      "جنيه"
+     ],
+     "sign": "=",
+     "ops": [
+      "÷"
+     ]
+    },
+    {
+     "sentence": "ولو بدأت التجميع قبل الدراسة بـ9 شهور بس، المبلغ الشهري = 36000 ÷ 9 = 4000 جنيه",
+     "numbers": [
+      "9",
+      "36000",
+      "9",
+      "4000"
+     ],
+     "units": [
+      "جنيه"
+     ],
+     "sign": "=",
+     "ops": [
+      "÷"
+     ]
+    },
+    {
+     "sentence": "com/channel/'+c[0]+'?sub_confirmation=1';})(); atOptions = { 'key' : '4375e7c0fb2a297f66b16b9b18452e59', 'for",
+     "numbers": [
+      "0",
+      "1",
+      "4375",
+      "7",
+      "0",
+      "2",
+      "297",
+      "66",
+      "16",
+      "9",
+      "18452",
+      "59"
+     ],
+     "units": [],
+     "sign": "=",
+     "ops": [
+      "+"
+     ]
+    }
+   ],
+   "checks": {
+    "oq.1": false,
+    "oq.2": true,
+    "oq.3": true,
+    "oq.4": true,
+    "oq.5": true,
+    "oq.5b": true,
+    "oq.6": true,
+    "oq.7": true,
+    "oq.8": true,
+    "oq.9": true,
+    "oq.10": true,
+    "oq.11": true,
+    "oq.12": true
+   },
+   "core": [
+    "oq.1",
+    "oq.2",
+    "oq.3",
+    "oq.4",
+    "oq.5",
+    "oq.6",
+    "oq.7",
+    "oq.8",
+    "oq.9",
+    "oq.10",
+    "oq.11",
+    "oq.12"
+   ]
+  },
+  {
+   "url": "https://flosk-bebasata.blogspot.com/2026/12/blog-post_614.html",
+   "type": "article",
+   "type_label": "مقال",
+   "sitemap": "include_if_pass",
+   "status": 200,
+   "type_why": "قاعدة URL لبلوجر: ^/\\d{4}/\\d{2}/[^/]+\\.html$",
+   "eligible": false,
+   "declared_type": null,
+   "unclassified": false,
+   "type_source": "url_rule",
+   "type_conflict": null,
+   "passed_oq": 10,
+   "passed_oq_any": 11,
+   "body_words": 1175,
+   "excluded_words": {
+    "lists": 9,
+    "tables": 0,
+    "captions": 0,
+    "headings": 53,
+    "cta": 0,
+    "sources": 0,
+    "other": 166,
+    "total": 228
+   },
+   "words": 1232,
+   "words_independent": 1333,
+   "count_mismatch": true,
+   "title": "مصاريف الجنازة والعزاء: خطة مالية بسيطة قبل ما تحتاجها",
+   "reasons": [
+    {
+     "id": "oq.1",
+     "title": "1200 كلمة على الأقل",
+     "status": "fail",
+     "evidence": "كلمات المتن التحريري=1175 (الحد 1200) · مستثنى: قوايم 9، عناوين 53، أخرى 166 (إجمالي 228)"
+    },
+    {
+     "id": "oq.12",
+     "title": "صورة واحدة على الأقل بـalt وصفي",
+     "status": "fail",
+     "evidence": "شكل واحد بـalt وصفي=False · صور=2 (المعلومة والترخيص مراجعة بشرية)"
+    }
+   ],
+   "warnings": [],
+   "oq": {
+    "oq.1": {
+     "pass": false,
+     "measured": true,
+     "status": "fail",
+     "evidence": "كلمات المتن التحريري=1175 (الحد 1200) · مستثنى: قوايم 9، عناوين 53، أخرى 166 (إجمالي 228)"
+    },
+    "oq.2": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "مؤسسات=5 ['capmas.gov.eg', 'consumerfinance.gov', 'fca.org.uk', 'ilo.org', 'worldbank.org']"
+    },
+    "oq.3": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "غير ويكيميديا=5 ['capmas.gov.eg', 'consumerfinance.gov', 'fca.org.uk', 'ilo.org', 'worldbank.org']"
+    },
+    "oq.4": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "روابط داخلية=7 · رابط الرئيسية=True"
+    },
+    "oq.5": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "جملة × أو ÷ بناتج=True"
+    },
+    "oq.5b": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "جملة بأي عملية بناتج=True"
+    },
+    "oq.6": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "روابط ميتة (داخلي+خارجي)=لا"
+    },
+    "oq.7": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "روابط داخلة=7 (قياس جزئي — مش دليل يتامى)"
+    },
+    "oq.8": {
+     "pass": true,
+     "evidence": "نفس العنوان على 1 موقع من 26 موقع متقاس"
+    },
+    "oq.9": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "canonical=https://flosk-bebasata.blogspot.com/2026/12/blog-post_614.html"
+    },
+    "oq.10": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "lang=ar dir=rtl"
+    },
+    "oq.11": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "مصادر مميزة=11 · نطاقات فوق السقف 1=صفر"
+    },
+    "oq.12": {
+     "pass": false,
+     "measured": true,
+     "status": "fail",
+     "evidence": "شكل واحد بـalt وصفي=False · صور=2 (المعلومة والترخيص مراجعة بشرية)"
+    }
+   },
+   "calc_review": [
+    {
+     "sentence": "الإجمالي = 9,000 + 18,000 + 4,000 + 27,000 = 58,000 جنيه",
+     "numbers": [
+      "9,000",
+      "18,000",
+      "4,000",
+      "27,000",
+      "58,000"
+     ],
+     "units": [
+      "جنيه"
+     ],
+     "sign": "=",
+     "ops": [
+      "+"
+     ]
+    },
+    {
+     "sentence": "لو حوّلنا الرقم لمصاريف شهرية على سنتين: 58,000 ÷ 24 = 2,417 جنيه شهريًا",
+     "numbers": [
+      "58,000",
+      "24",
+      "2,417"
+     ],
+     "units": [
+      "جنيه"
+     ],
+     "sign": "=",
+     "ops": [
+      "÷"
+     ]
+    },
+    {
+     "sentence": "لو الرقم المطلوب 58,000 جنيه، والهدف إنجازه في 3 سنين، يبقى 58,000 ÷ 36 = 1,611 جنيه شهريًا",
+     "numbers": [
+      "58,000",
+      "3",
+      "58,000",
+      "36",
+      "1,611"
+     ],
+     "units": [
+      "جنيه"
+     ],
+     "sign": "=",
+     "ops": [
+      "÷"
+     ]
+    },
+    {
+     "sentence": "ولو الهدف سنتين بدل 3: 58,000 ÷ 24 = 2,417 جنيه شهريًا، والفرق بين الخطتين 806 جنيه في الشهر (2,417 − 1,611) — يعني كل سن",
+     "numbers": [
+      "3",
+      "58,000",
+      "24",
+      "2,417",
+      "806",
+      "2,417",
+      "1,611"
+     ],
+     "units": [
+      "جنيه"
+     ],
+     "sign": "=",
+     "ops": [
+      "÷",
+      "−"
+     ]
+    },
+    {
+     "sentence": "com/channel/'+c[0]+'?sub_confirmation=1';})(); atOptions = { 'key' : '4375e7c0fb2a297f66b16b9b18452e59', 'for",
+     "numbers": [
+      "0",
+      "1",
+      "4375",
+      "7",
+      "0",
+      "2",
+      "297",
+      "66",
+      "16",
+      "9",
+      "18452",
+      "59"
+     ],
+     "units": [],
+     "sign": "=",
+     "ops": [
+      "+"
+     ]
+    }
+   ],
+   "checks": {
+    "oq.1": false,
+    "oq.2": true,
+    "oq.3": true,
+    "oq.4": true,
+    "oq.5": true,
+    "oq.5b": true,
+    "oq.6": true,
+    "oq.7": true,
+    "oq.8": true,
+    "oq.9": true,
+    "oq.10": true,
+    "oq.11": true,
+    "oq.12": false
+   },
+   "core": [
+    "oq.1",
+    "oq.2",
+    "oq.3",
+    "oq.4",
+    "oq.5",
+    "oq.6",
+    "oq.7",
+    "oq.8",
+    "oq.9",
+    "oq.10",
+    "oq.11",
+    "oq.12"
+   ]
+  },
+  {
+   "url": "https://flosk-bebasata.blogspot.com/2026/12/blog-post_895.html",
+   "type": "article",
+   "type_label": "مقال",
+   "sitemap": "include_if_pass",
+   "status": 200,
+   "type_why": "قاعدة URL لبلوجر: ^/\\d{4}/\\d{2}/[^/]+\\.html$",
+   "eligible": false,
+   "declared_type": null,
+   "unclassified": false,
+   "type_source": "url_rule",
+   "type_conflict": null,
+   "passed_oq": 11,
+   "passed_oq_any": 12,
+   "body_words": 1084,
+   "excluded_words": {
+    "lists": 67,
+    "tables": 0,
+    "captions": 12,
+    "headings": 68,
+    "cta": 0,
+    "sources": 28,
+    "other": 166,
+    "total": 341
+   },
+   "words": 1305,
+   "words_independent": 1356,
+   "count_mismatch": true,
+   "title": "التضخم وأثره على المرتب: إزاي تحسب مرتبك الحقيقي بنفسك",
+   "reasons": [
+    {
+     "id": "oq.1",
+     "title": "1200 كلمة على الأقل",
+     "status": "fail",
+     "evidence": "كلمات المتن التحريري=1084 (الحد 1200) · مستثنى: قوايم 67، كابشن 12، عناوين 68، بعد عنوان المصادر 28، أخرى 166 (إجمالي 341)"
+    }
+   ],
+   "warnings": [],
+   "oq": {
+    "oq.1": {
+     "pass": false,
+     "measured": true,
+     "status": "fail",
+     "evidence": "كلمات المتن التحريري=1084 (الحد 1200) · مستثنى: قوايم 67، كابشن 12، عناوين 68، بعد عنوان المصادر 28، أخرى 166 (إجمالي 341)"
+    },
+    "oq.2": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "مؤسسات=6 ['bis.org', 'capmas.gov.eg', 'cbe.org.eg', 'ilo.org', 'wikimedia.org', 'worldbank.org']"
+    },
+    "oq.3": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "غير ويكيميديا=5 ['bis.org', 'capmas.gov.eg', 'cbe.org.eg', 'ilo.org', 'worldbank.org']"
+    },
+    "oq.4": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "روابط داخلية=10 · رابط الرئيسية=True"
+    },
+    "oq.5": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "جملة × أو ÷ بناتج=True"
+    },
+    "oq.5b": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "جملة بأي عملية بناتج=True"
+    },
+    "oq.6": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "روابط ميتة (داخلي+خارجي)=لا"
+    },
+    "oq.7": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "روابط داخلة=8 (قياس جزئي — مش دليل يتامى)"
+    },
+    "oq.8": {
+     "pass": true,
+     "evidence": "نفس العنوان على 1 موقع من 26 موقع متقاس"
+    },
+    "oq.9": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "canonical=https://flosk-bebasata.blogspot.com/2026/12/blog-post_895.html"
+    },
+    "oq.10": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "lang=ar dir=rtl"
+    },
+    "oq.11": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "مصادر مميزة=12 · نطاقات فوق السقف 1=صفر"
+    },
+    "oq.12": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "شكل واحد بـalt وصفي=True · صور=3 (المعلومة والترخيص مراجعة بشرية)"
+    }
+   },
+   "calc_review": [
+    {
+     "sentence": "لو مرتبك 10000 جنيه والتضخم 25٪ في السنة، مرتبك الحقيقي بعد سنة = 10000 ÷ 1.25 = 8000 جنيه بقيمة اليوم",
+     "numbers": [
+      "10000",
+      "25",
+      "10000",
+      "1.25",
+      "8000"
+     ],
+     "units": [
+      "جنيه",
+      "سنة"
+     ],
+     "sign": "=",
+     "ops": [
+      "÷"
+     ]
+    },
+    {
+     "sentence": "ولو الزيادة أقل من التضخم لو أخدت زيادة 15٪ والتضخم 25٪، مرتبك الحقيقي = (1 × 1.15) ÷ 1.25 = 0.92، يعني نقص 8٪ بالقيمة الحقيقية",
+     "numbers": [
+      "15",
+      "25",
+      "1",
+      "1.15",
+      "1.25",
+      "0.92",
+      "8"
+     ],
+     "units": [],
+     "sign": "=",
+     "ops": [
+      "×",
+      "÷"
+     ]
+    },
+    {
+     "sentence": "وبالظبط: (1.15 ÷ 1.25) − 1 = −8٪",
+     "numbers": [
+      "1.15",
+      "1.25",
+      "1",
+      "8"
+     ],
+     "units": [],
+     "sign": "=",
+     "ops": [
+      "÷",
+      "−"
+     ]
+    },
+    {
+     "sentence": "com/channel/'+c[0]+'?sub_confirmation=1';})(); atOptions = { 'key' : '4375e7c0fb2a297f66b16b9b18452e59', 'for",
+     "numbers": [
+      "0",
+      "1",
+      "4375",
+      "7",
+      "0",
+      "2",
+      "297",
+      "66",
+      "16",
+      "9",
+      "18452",
+      "59"
+     ],
+     "units": [],
+     "sign": "=",
+     "ops": [
+      "+"
+     ]
+    }
+   ],
+   "checks": {
+    "oq.1": false,
+    "oq.2": true,
+    "oq.3": true,
+    "oq.4": true,
+    "oq.5": true,
+    "oq.5b": true,
+    "oq.6": true,
+    "oq.7": true,
+    "oq.8": true,
+    "oq.9": true,
+    "oq.10": true,
+    "oq.11": true,
+    "oq.12": true
+   },
+   "core": [
+    "oq.1",
+    "oq.2",
+    "oq.3",
+    "oq.4",
+    "oq.5",
+    "oq.6",
+    "oq.7",
+    "oq.8",
+    "oq.9",
+    "oq.10",
+    "oq.11",
+    "oq.12"
+   ]
+  },
+  {
+   "url": "https://flosk-bebasata.blogspot.com/p/blog-page_13.html",
+   "type": "hub",
+   "type_label": "جذر قسم",
+   "sitemap": "include_if_pass",
+   "status": 200,
+   "type_why": "قاعدة URL لبلوجر: ^/p/[^/]+\\.html$",
+   "eligible": false,
+   "declared_type": null,
+   "unclassified": false,
+   "type_source": "url_rule",
+   "type_conflict": null,
+   "passed_oq": 8,
+   "passed_oq_any": 8,
+   "body_words": 344,
+   "excluded_words": {
+    "lists": 0,
+    "tables": 0,
+    "captions": 0,
+    "headings": 14,
+    "cta": 0,
+    "sources": 0,
+    "other": 0,
+    "total": 14
+   },
+   "words": 415,
+   "words_independent": 390,
+   "count_mismatch": true,
+   "title": "سياسة الخصوصية",
+   "reasons": [
+    {
+     "id": "oq.12",
+     "title": "صورة واحدة على الأقل بـalt وصفي",
+     "status": "fail",
+     "evidence": "لا"
+    }
+   ],
+   "warnings": [
+    {
+     "id": "pt.desc",
+     "title": "pt.desc",
+     "status": "not measured",
+     "evidence": "غير مقيس: بلوجر مبيوفّرش وصف بحث لصفحات /p/، لا في المحرر ولا في API v3 (searchDescription بيرجع null)، وبيولّد الوصف تلقائيًا من المحتوى. بند مستحيل تقنيًا فمش بيتحسب فشل."
+    },
+    {
+     "id": "pt.cat_quality",
+     "title": "pt.cat_quality",
+     "status": "not measured",
+     "evidence": "غير مقيس: محتاج مراجعة بشرية"
+    }
+   ],
+   "oq": {
+    "pt.status": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "نعم"
+    },
+    "pt.canonical": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "نعم"
+    },
+    "pt.title": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "نعم"
+    },
+    "pt.desc": {
+     "pass": null,
+     "measured": false,
+     "status": "not_measured",
+     "evidence": "غير مقيس: بلوجر مبيوفّرش وصف بحث لصفحات /p/، لا في المحرر ولا في API v3 (searchDescription بيرجع null)، وبيولّد الوصف تلقائيًا من المحتوى. بند مستحيل تقنيًا فمش بيتحسب فشل."
+    },
+    "pt.hreflang": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "نعم"
+    },
+    "pt.cat_intro": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "نعم"
+    },
+    "pt.cat_items_described": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "نعم"
+    },
+    "pt.cat_quality": {
+     "pass": null,
+     "measured": false,
+     "status": "not_measured",
+     "evidence": "غير مقيس: محتاج مراجعة بشرية"
+    },
+    "oq.6": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "نعم"
+    },
+    "oq.12": {
+     "pass": false,
+     "measured": true,
+     "status": "fail",
+     "evidence": "لا"
+    },
+    "oq.8": {
+     "pass": true,
+     "evidence": "نفس العنوان على 1 موقع من 26 موقع متقاس"
+    }
+   },
+   "calc_review": [],
+   "checks": {
+    "pt.status": true,
+    "pt.canonical": true,
+    "pt.title": true,
+    "pt.desc": null,
+    "pt.hreflang": true,
+    "pt.cat_intro": true,
+    "pt.cat_items_described": true,
+    "pt.cat_quality": null,
+    "oq.6": true,
+    "oq.12": false,
+    "oq.8": true
+   },
+   "core": [
+    "pt.status",
+    "pt.canonical",
+    "pt.title",
+    "pt.desc",
+    "pt.hreflang",
+    "pt.cat_intro",
+    "pt.cat_items_described",
+    "pt.cat_quality",
+    "oq.6",
+    "oq.12"
+   ]
+  },
+  {
+   "url": "https://flosk-bebasata.blogspot.com/p/blog-page.html",
+   "type": "hub",
+   "type_label": "جذر قسم",
+   "sitemap": "include_if_pass",
+   "status": 200,
+   "type_why": "قاعدة URL لبلوجر: ^/p/[^/]+\\.html$",
+   "eligible": false,
+   "declared_type": null,
+   "unclassified": false,
+   "type_source": "url_rule",
+   "type_conflict": null,
+   "passed_oq": 7,
+   "passed_oq_any": 7,
+   "body_words": 447,
+   "excluded_words": {
+    "lists": 266,
+    "tables": 0,
+    "captions": 0,
+    "headings": 5,
+    "cta": 0,
+    "sources": 0,
+    "other": 0,
+    "total": 271
+   },
+   "words": 768,
+   "words_independent": 754,
+   "count_mismatch": false,
+   "title": "من نحن",
+   "reasons": [
+    {
+     "id": "pt.title",
+     "title": "pt.title",
+     "status": "fail",
+     "evidence": "لا"
+    },
+    {
+     "id": "oq.12",
+     "title": "صورة واحدة على الأقل بـalt وصفي",
+     "status": "fail",
+     "evidence": "لا"
+    }
+   ],
+   "warnings": [
+    {
+     "id": "pt.desc",
+     "title": "pt.desc",
+     "status": "not measured",
+     "evidence": "غير مقيس: بلوجر مبيوفّرش وصف بحث لصفحات /p/، لا في المحرر ولا في API v3 (searchDescription بيرجع null)، وبيولّد الوصف تلقائيًا من المحتوى. بند مستحيل تقنيًا فمش بيتحسب فشل."
+    },
+    {
+     "id": "pt.cat_quality",
+     "title": "pt.cat_quality",
+     "status": "not measured",
+     "evidence": "غير مقيس: محتاج مراجعة بشرية"
+    }
+   ],
+   "oq": {
+    "pt.status": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "نعم"
+    },
+    "pt.canonical": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "نعم"
+    },
+    "pt.title": {
+     "pass": false,
+     "measured": true,
+     "status": "fail",
+     "evidence": "لا"
+    },
+    "pt.desc": {
+     "pass": null,
+     "measured": false,
+     "status": "not_measured",
+     "evidence": "غير مقيس: بلوجر مبيوفّرش وصف بحث لصفحات /p/، لا في المحرر ولا في API v3 (searchDescription بيرجع null)، وبيولّد الوصف تلقائيًا من المحتوى. بند مستحيل تقنيًا فمش بيتحسب فشل."
+    },
+    "pt.hreflang": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "نعم"
+    },
+    "pt.cat_intro": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "نعم"
+    },
+    "pt.cat_items_described": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "نعم"
+    },
+    "pt.cat_quality": {
+     "pass": null,
+     "measured": false,
+     "status": "not_measured",
+     "evidence": "غير مقيس: محتاج مراجعة بشرية"
+    },
+    "oq.6": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "نعم"
+    },
+    "oq.12": {
+     "pass": false,
+     "measured": true,
+     "status": "fail",
+     "evidence": "لا"
+    },
+    "oq.8": {
+     "pass": true,
+     "evidence": "نفس العنوان على 1 موقع من 26 موقع متقاس"
+    }
+   },
+   "calc_review": [],
+   "checks": {
+    "pt.status": true,
+    "pt.canonical": true,
+    "pt.title": false,
+    "pt.desc": null,
+    "pt.hreflang": true,
+    "pt.cat_intro": true,
+    "pt.cat_items_described": true,
+    "pt.cat_quality": null,
+    "oq.6": true,
+    "oq.12": false,
+    "oq.8": true
+   },
+   "core": [
+    "pt.status",
+    "pt.canonical",
+    "pt.title",
+    "pt.desc",
+    "pt.hreflang",
+    "pt.cat_intro",
+    "pt.cat_items_described",
+    "pt.cat_quality",
+    "oq.6",
+    "oq.12"
+   ]
+  },
+  {
+   "url": "https://flosk-bebasata.blogspot.com/2026/12/blog-post_127.html",
+   "type": "article",
+   "type_label": "مقال",
+   "sitemap": "include_if_pass",
+   "status": 200,
+   "type_why": "قاعدة URL لبلوجر: ^/\\d{4}/\\d{2}/[^/]+\\.html$",
+   "eligible": false,
+   "declared_type": null,
+   "unclassified": false,
+   "type_source": "url_rule",
+   "type_conflict": null,
+   "passed_oq": 11,
+   "passed_oq_any": 12,
+   "body_words": 1091,
+   "excluded_words": {
+    "lists": 58,
+    "tables": 0,
+    "captions": 9,
+    "headings": 67,
+    "cta": 0,
+    "sources": 39,
+    "other": 166,
+    "total": 339
+   },
+   "words": 1294,
+   "words_independent": 1348,
+   "count_mismatch": true,
+   "title": "الاستثمار في الذهب مقابل الدولار: أيهما يحمي فلوسك فعلاً؟",
+   "reasons": [
+    {
+     "id": "oq.1",
+     "title": "1200 كلمة على الأقل",
+     "status": "fail",
+     "evidence": "كلمات المتن التحريري=1091 (الحد 1200) · مستثنى: قوايم 58، كابشن 9، عناوين 67، بعد عنوان المصادر 39، أخرى 166 (إجمالي 339)"
+    }
+   ],
+   "warnings": [],
+   "oq": {
+    "oq.1": {
+     "pass": false,
+     "measured": true,
+     "status": "fail",
+     "evidence": "كلمات المتن التحريري=1091 (الحد 1200) · مستثنى: قوايم 58، كابشن 9، عناوين 67، بعد عنوان المصادر 39، أخرى 166 (إجمالي 339)"
+    },
+    "oq.2": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "مؤسسات=6 ['bis.org', 'cbe.org.eg', 'europa.eu', 'gold.org', 'wikimedia.org', 'worldbank.org']"
+    },
+    "oq.3": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "غير ويكيميديا=5 ['bis.org', 'cbe.org.eg', 'europa.eu', 'gold.org', 'worldbank.org']"
+    },
+    "oq.4": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "روابط داخلية=9 · رابط الرئيسية=True"
+    },
+    "oq.5": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "جملة × أو ÷ بناتج=True"
+    },
+    "oq.5b": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "جملة بأي عملية بناتج=True"
+    },
+    "oq.6": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "روابط ميتة (داخلي+خارجي)=لا"
+    },
+    "oq.7": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "روابط داخلة=5 (قياس جزئي — مش دليل يتامى)"
+    },
+    "oq.8": {
+     "pass": true,
+     "evidence": "نفس العنوان على 1 موقع من 26 موقع متقاس"
+    },
+    "oq.9": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "canonical=https://flosk-bebasata.blogspot.com/2026/12/blog-post_127.html"
+    },
+    "oq.10": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "lang=ar dir=rtl"
+    },
+    "oq.11": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "مصادر مميزة=12 · نطاقات فوق السقف 1=صفر"
+    },
+    "oq.12": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "شكل واحد بـalt وصفي=True · صور=3 (المعلومة والترخيص مراجعة بشرية)"
+    }
+   },
+   "calc_review": [
+    {
+     "sentence": "ة عالم واحد ديسمبر 13, 2026 بقلم عالم واحد لو 10 جرام ذهب بقت 12 جرام بعد سنتين، النمو 12 ÷ 10 = 120٪ من الكمية الأصلية، وده حسابي أنا",
+     "numbers": [
+      "13,",
+      "2026",
+      "10",
+      "12",
+      "12",
+      "10",
+      "120"
+     ],
+     "units": [
+      "جرام",
+      "كم"
+     ],
+     "sign": "=",
+     "ops": [
+      "÷"
+     ]
+    },
+    {
+     "sentence": "ل: إزاي يبقى معاهم مبلغ محترم عند 18 سنة لو اشتريت 10 جرام ذهب بسعر 4,000 جنيه للجرام: 10 × 4,000 = 40,000 جنيه، ده حسابي أنا",
+     "numbers": [
+      "18",
+      "10",
+      "4,000",
+      "10",
+      "4,000",
+      "40,000"
+     ],
+     "units": [
+      "جرام",
+      "جنيه",
+      "سنة"
+     ],
+     "sign": "=",
+     "ops": [
+      "×"
+     ]
+    },
+    {
+     "sentence": "com/channel/'+c[0]+'?sub_confirmation=1';})(); atOptions = { 'key' : '4375e7c0fb2a297f66b16b9b18452e59', 'for",
+     "numbers": [
+      "0",
+      "1",
+      "4375",
+      "7",
+      "0",
+      "2",
+      "297",
+      "66",
+      "16",
+      "9",
+      "18452",
+      "59"
+     ],
+     "units": [],
+     "sign": "=",
+     "ops": [
+      "+"
+     ]
+    }
+   ],
+   "checks": {
+    "oq.1": false,
+    "oq.2": true,
+    "oq.3": true,
+    "oq.4": true,
+    "oq.5": true,
+    "oq.5b": true,
+    "oq.6": true,
+    "oq.7": true,
+    "oq.8": true,
+    "oq.9": true,
+    "oq.10": true,
+    "oq.11": true,
+    "oq.12": true
+   },
+   "core": [
+    "oq.1",
+    "oq.2",
+    "oq.3",
+    "oq.4",
+    "oq.5",
+    "oq.6",
+    "oq.7",
+    "oq.8",
+    "oq.9",
+    "oq.10",
+    "oq.11",
+    "oq.12"
+   ]
+  },
+  {
+   "url": "https://flosk-bebasata.blogspot.com/2026/12/blog-post_13.html",
+   "type": "article",
+   "type_label": "مقال",
+   "sitemap": "include_if_pass",
+   "status": 200,
+   "type_why": "قاعدة URL لبلوجر: ^/\\d{4}/\\d{2}/[^/]+\\.html$",
+   "eligible": false,
+   "declared_type": null,
+   "unclassified": false,
+   "type_source": "url_rule",
+   "type_conflict": null,
+   "passed_oq": 11,
+   "passed_oq_any": 12,
+   "body_words": 1128,
+   "excluded_words": {
+    "lists": 71,
+    "tables": 0,
+    "captions": 19,
+    "headings": 59,
+    "cta": 0,
+    "sources": 28,
+    "other": 166,
+    "total": 343
+   },
+   "words": 1365,
+   "words_independent": 1419,
+   "count_mismatch": true,
+   "title": "الفايدة الثابتة والسعر المتناقص: إزاي تعرف القرض الأغلى فعلاً",
+   "reasons": [
+    {
+     "id": "oq.1",
+     "title": "1200 كلمة على الأقل",
+     "status": "fail",
+     "evidence": "كلمات المتن التحريري=1128 (الحد 1200) · مستثنى: قوايم 71، كابشن 19، عناوين 59، بعد عنوان المصادر 28، أخرى 166 (إجمالي 343)"
+    }
+   ],
+   "warnings": [],
+   "oq": {
+    "oq.1": {
+     "pass": false,
+     "measured": true,
+     "status": "fail",
+     "evidence": "كلمات المتن التحريري=1128 (الحد 1200) · مستثنى: قوايم 71، كابشن 19، عناوين 59، بعد عنوان المصادر 28، أخرى 166 (إجمالي 343)"
+    },
+    "oq.2": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "مؤسسات=6 ['bankrate.com', 'bis.org', 'cbe.org.eg', 'europa.eu', 'wikimedia.org', 'worldbank.org']"
+    },
+    "oq.3": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "غير ويكيميديا=5 ['bankrate.com', 'bis.org', 'cbe.org.eg', 'europa.eu', 'worldbank.org']"
+    },
+    "oq.4": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "روابط داخلية=11 · رابط الرئيسية=True"
+    },
+    "oq.5": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "جملة × أو ÷ بناتج=True"
+    },
+    "oq.5b": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "جملة بأي عملية بناتج=True"
+    },
+    "oq.6": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "روابط ميتة (داخلي+خارجي)=لا"
+    },
+    "oq.7": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "روابط داخلة=9 (قياس جزئي — مش دليل يتامى)"
+    },
+    "oq.8": {
+     "pass": true,
+     "evidence": "نفس العنوان على 1 موقع من 26 موقع متقاس"
+    },
+    "oq.9": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "canonical=https://flosk-bebasata.blogspot.com/2026/12/blog-post_13.html"
+    },
+    "oq.10": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "lang=ar dir=rtl"
+    },
+    "oq.11": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "مصادر مميزة=12 · نطاقات فوق السقف 1=صفر"
+    },
+    "oq.12": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "شكل واحد بـalt وصفي=True · صور=3 (المعلومة والترخيص مراجعة بشرية)"
+    }
+   },
+   "calc_review": [
+    {
+     "sentence": "الفايدة = 100000 × 12٪ = 12000 جنيه",
+     "numbers": [
+      "100000",
+      "12",
+      "12000"
+     ],
+     "units": [
+      "جنيه"
+     ],
+     "sign": "=",
+     "ops": [
+      "×"
+     ]
+    },
+    {
+     "sentence": "حساب المقارنة لو قارنّا الرقمين: 12000 ÷ 6619 ≈ 1.81",
+     "numbers": [
+      "12000",
+      "6619",
+      "1.81"
+     ],
+     "units": [],
+     "sign": "≈",
+     "ops": [
+      "÷"
+     ]
+    },
+    {
+     "sentence": "في الطريقة المتناقصة، إجمالي التكلفة بيبقى 6619 + 2000 = 8619 جنيه، يعني زيادة 30٪ على الفايدة وحدها",
+     "numbers": [
+      "6619",
+      "2000",
+      "8619",
+      "30"
+     ],
+     "units": [
+      "جنيه"
+     ],
+     "sign": "=",
+     "ops": [
+      "+"
+     ]
+    },
+    {
+     "sentence": "الفرق بقى 36000 − 19570 = 16430 جنيه، يعني الطريقة الثابتة أغلى بحوالي 84٪",
+     "numbers": [
+      "36000",
+      "19570",
+      "16430",
+      "84"
+     ],
+     "units": [
+      "جنيه"
+     ],
+     "sign": "=",
+     "ops": [
+      "−"
+     ]
+    },
+    {
+     "sentence": "com/channel/'+c[0]+'?sub_confirmation=1';})(); atOptions = { 'key' : '4375e7c0fb2a297f66b16b9b18452e59', 'for",
+     "numbers": [
+      "0",
+      "1",
+      "4375",
+      "7",
+      "0",
+      "2",
+      "297",
+      "66",
+      "16",
+      "9",
+      "18452",
+      "59"
+     ],
+     "units": [],
+     "sign": "=",
+     "ops": [
+      "+"
+     ]
+    }
+   ],
+   "checks": {
+    "oq.1": false,
+    "oq.2": true,
+    "oq.3": true,
+    "oq.4": true,
+    "oq.5": true,
+    "oq.5b": true,
+    "oq.6": true,
+    "oq.7": true,
+    "oq.8": true,
+    "oq.9": true,
+    "oq.10": true,
+    "oq.11": true,
+    "oq.12": true
+   },
+   "core": [
+    "oq.1",
+    "oq.2",
+    "oq.3",
+    "oq.4",
+    "oq.5",
+    "oq.6",
+    "oq.7",
+    "oq.8",
+    "oq.9",
+    "oq.10",
+    "oq.11",
+    "oq.12"
+   ]
+  },
+  {
+   "url": "https://flosk-bebasata.blogspot.com/2026/12/blog-post_78.html",
+   "type": "article",
+   "type_label": "مقال",
+   "sitemap": "include_if_pass",
+   "status": 200,
+   "type_why": "قاعدة URL لبلوجر: ^/\\d{4}/\\d{2}/[^/]+\\.html$",
+   "eligible": false,
+   "declared_type": null,
+   "unclassified": false,
+   "type_source": "url_rule",
+   "type_conflict": null,
+   "passed_oq": 11,
+   "passed_oq_any": 12,
+   "body_words": 1161,
+   "excluded_words": {
+    "lists": 59,
+    "tables": 0,
+    "captions": 21,
+    "headings": 59,
+    "cta": 0,
+    "sources": 28,
+    "other": 166,
+    "total": 333
+   },
+   "words": 1362,
+   "words_independent": 1417,
+   "count_mismatch": true,
+   "title": "تأمين الحياة: إمتى يستاهل فعلاً وإمتى يكون مضيعة فلوس",
+   "reasons": [
+    {
+     "id": "oq.1",
+     "title": "1200 كلمة على الأقل",
+     "status": "fail",
+     "evidence": "كلمات المتن التحريري=1161 (الحد 1200) · مستثنى: قوايم 59، كابشن 21، عناوين 59، بعد عنوان المصادر 28، أخرى 166 (إجمالي 333)"
+    }
+   ],
+   "warnings": [],
+   "oq": {
+    "oq.1": {
+     "pass": false,
+     "measured": true,
+     "status": "fail",
+     "evidence": "كلمات المتن التحريري=1161 (الحد 1200) · مستثنى: قوايم 59، كابشن 21، عناوين 59، بعد عنوان المصادر 28، أخرى 166 (إجمالي 333)"
+    },
+    "oq.2": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "مؤسسات=6 ['bis.org', 'cbe.org.eg', 'europa.eu', 'iaisweb.org', 'wikimedia.org', 'worldbank.org']"
+    },
+    "oq.3": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "غير ويكيميديا=5 ['bis.org', 'cbe.org.eg', 'europa.eu', 'iaisweb.org', 'worldbank.org']"
+    },
+    "oq.4": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "روابط داخلية=9 · رابط الرئيسية=True"
+    },
+    "oq.5": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "جملة × أو ÷ بناتج=True"
+    },
+    "oq.5b": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "جملة بأي عملية بناتج=True"
+    },
+    "oq.6": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "روابط ميتة (داخلي+خارجي)=لا"
+    },
+    "oq.7": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "روابط داخلة=7 (قياس جزئي — مش دليل يتامى)"
+    },
+    "oq.8": {
+     "pass": true,
+     "evidence": "نفس العنوان على 1 موقع من 26 موقع متقاس"
+    },
+    "oq.9": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "canonical=https://flosk-bebasata.blogspot.com/2026/12/blog-post_78.html"
+    },
+    "oq.10": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "lang=ar dir=rtl"
+    },
+    "oq.11": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "مصادر مميزة=12 · نطاقات فوق السقف 1=صفر"
+    },
+    "oq.12": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "شكل واحد بـalt وصفي=True · صور=3 (المعلومة والترخيص مراجعة بشرية)"
+    }
+   },
+   "calc_review": [
+    {
+     "sentence": "المبلغ = 600 + 100 − 50 = 650 ألف جنيه",
+     "numbers": [
+      "600",
+      "100",
+      "50",
+      "650"
+     ],
+     "units": [
+      "ألف",
+      "جنيه"
+     ],
+     "sign": "=",
+     "ops": [
+      "+",
+      "−"
+     ]
+    },
+    {
+     "sentence": "والحساب اللي بيلخص الفكرة: 60 ألف مصاريف × 10 سنين + 100 ألف ديون − 50 ألف أصول = 650 ألف جنيه مبلغ تأمين معقول",
+     "numbers": [
+      "60",
+      "10",
+      "100",
+      "50",
+      "650"
+     ],
+     "units": [
+      "ألف",
+      "جنيه"
+     ],
+     "sign": "=",
+     "ops": [
+      "+",
+      "×",
+      "−"
+     ]
+    },
+    {
+     "sentence": "com/channel/'+c[0]+'?sub_confirmation=1';})(); atOptions = { 'key' : '4375e7c0fb2a297f66b16b9b18452e59', 'for",
+     "numbers": [
+      "0",
+      "1",
+      "4375",
+      "7",
+      "0",
+      "2",
+      "297",
+      "66",
+      "16",
+      "9",
+      "18452",
+      "59"
+     ],
+     "units": [],
+     "sign": "=",
+     "ops": [
+      "+"
+     ]
+    }
+   ],
+   "checks": {
+    "oq.1": false,
+    "oq.2": true,
+    "oq.3": true,
+    "oq.4": true,
+    "oq.5": true,
+    "oq.5b": true,
+    "oq.6": true,
+    "oq.7": true,
+    "oq.8": true,
+    "oq.9": true,
+    "oq.10": true,
+    "oq.11": true,
+    "oq.12": true
+   },
+   "core": [
+    "oq.1",
+    "oq.2",
+    "oq.3",
+    "oq.4",
+    "oq.5",
+    "oq.6",
+    "oq.7",
+    "oq.8",
+    "oq.9",
+    "oq.10",
+    "oq.11",
+    "oq.12"
+   ]
+  },
+  {
+   "url": "https://flosk-bebasata.blogspot.com/2026/12/blog-post.html",
+   "type": "article",
+   "type_label": "مقال",
+   "sitemap": "include_if_pass",
+   "status": 200,
+   "type_why": "قاعدة URL لبلوجر: ^/\\d{4}/\\d{2}/[^/]+\\.html$",
+   "eligible": false,
+   "declared_type": null,
+   "unclassified": false,
+   "type_source": "url_rule",
+   "type_conflict": null,
+   "passed_oq": 11,
+   "passed_oq_any": 12,
+   "body_words": 1150,
+   "excluded_words": {
+    "lists": 77,
+    "tables": 0,
+    "captions": 20,
+    "headings": 61,
+    "cta": 0,
+    "sources": 39,
+    "other": 166,
+    "total": 363
+   },
+   "words": 1410,
+   "words_independent": 1456,
+   "count_mismatch": true,
+   "title": "ميزانية البيت على دخل متغيّر: خطة تشتغل في الشهور اللي مش ثابتة",
+   "reasons": [
+    {
+     "id": "oq.1",
+     "title": "1200 كلمة على الأقل",
+     "status": "fail",
+     "evidence": "كلمات المتن التحريري=1150 (الحد 1200) · مستثنى: قوايم 77، كابشن 20، عناوين 61، بعد عنوان المصادر 39، أخرى 166 (إجمالي 363)"
+    }
+   ],
+   "warnings": [],
+   "oq": {
+    "oq.1": {
+     "pass": false,
+     "measured": true,
+     "status": "fail",
+     "evidence": "كلمات المتن التحريري=1150 (الحد 1200) · مستثنى: قوايم 77، كابشن 20، عناوين 61، بعد عنوان المصادر 39، أخرى 166 (إجمالي 363)"
+    },
+    "oq.2": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "مؤسسات=6 ['bis.org', 'capmas.gov.eg', 'cbe.org.eg', 'ilo.org', 'wikimedia.org', 'worldbank.org']"
+    },
+    "oq.3": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "غير ويكيميديا=5 ['bis.org', 'capmas.gov.eg', 'cbe.org.eg', 'ilo.org', 'worldbank.org']"
+    },
+    "oq.4": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "روابط داخلية=11 · رابط الرئيسية=True"
+    },
+    "oq.5": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "جملة × أو ÷ بناتج=True"
+    },
+    "oq.5b": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "جملة بأي عملية بناتج=True"
+    },
+    "oq.6": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "روابط ميتة (داخلي+خارجي)=لا"
+    },
+    "oq.7": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "روابط داخلة=12 (قياس جزئي — مش دليل يتامى)"
+    },
+    "oq.8": {
+     "pass": true,
+     "evidence": "نفس العنوان على 1 موقع من 26 موقع متقاس"
+    },
+    "oq.9": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "canonical=https://flosk-bebasata.blogspot.com/2026/12/blog-post.html"
+    },
+    "oq.10": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "lang=ar dir=rtl"
+    },
+    "oq.11": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "مصادر مميزة=12 · نطاقات فوق السقف 1=صفر"
+    },
+    "oq.12": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "شكل واحد بـalt وصفي=True · صور=3 (المعلومة والترخيص مراجعة بشرية)"
+    }
+   },
+   "calc_review": [
+    {
+     "sentence": "جنازة والعزاء: خطة مالية بسيطة قبل ما تحتاجها لو دخلك 9,000 جنيه وخصصت 30٪ للإيجار: 9,000 × 0.30 = 2,700 جنيه، ده حسابي أنا لتوزيع البنود",
+     "numbers": [
+      "9,000",
+      "30",
+      "9,000",
+      "0.30",
+      "2,700"
+     ],
+     "units": [
+      "جنيه"
+     ],
+     "sign": "=",
+     "ops": [
+      "×"
+     ]
+    },
+    {
+     "sentence": "com/channel/'+c[0]+'?sub_confirmation=1';})(); atOptions = { 'key' : '4375e7c0fb2a297f66b16b9b18452e59', 'for",
+     "numbers": [
+      "0",
+      "1",
+      "4375",
+      "7",
+      "0",
+      "2",
+      "297",
+      "66",
+      "16",
+      "9",
+      "18452",
+      "59"
+     ],
+     "units": [],
+     "sign": "=",
+     "ops": [
+      "+"
+     ]
+    }
+   ],
+   "checks": {
+    "oq.1": false,
+    "oq.2": true,
+    "oq.3": true,
+    "oq.4": true,
+    "oq.5": true,
+    "oq.5b": true,
+    "oq.6": true,
+    "oq.7": true,
+    "oq.8": true,
+    "oq.9": true,
+    "oq.10": true,
+    "oq.11": true,
+    "oq.12": true
+   },
+   "core": [
+    "oq.1",
+    "oq.2",
+    "oq.3",
+    "oq.4",
+    "oq.5",
+    "oq.6",
+    "oq.7",
+    "oq.8",
+    "oq.9",
+    "oq.10",
+    "oq.11",
+    "oq.12"
+   ]
+  },
+  {
+   "url": "https://flosk-bebasata.blogspot.com/2026/12/blog-post_287.html",
+   "type": "article",
+   "type_label": "مقال",
+   "sitemap": "include_if_pass",
+   "status": 200,
+   "type_why": "قاعدة URL لبلوجر: ^/\\d{4}/\\d{2}/[^/]+\\.html$",
+   "eligible": false,
+   "declared_type": null,
+   "unclassified": false,
+   "type_source": "url_rule",
+   "type_conflict": null,
+   "passed_oq": 11,
+   "passed_oq_any": 12,
+   "body_words": 1181,
+   "excluded_words": {
+    "lists": 9,
+    "tables": 0,
+    "captions": 21,
+    "headings": 53,
+    "cta": 0,
+    "sources": 0,
+    "other": 166,
+    "total": 249
+   },
+   "words": 1238,
+   "words_independent": 1367,
+   "count_mismatch": true,
+   "title": "التأمين على الحياة: إزاي تحسب المبلغ اللي محتاجه فعلًا",
+   "reasons": [
+    {
+     "id": "oq.1",
+     "title": "1200 كلمة على الأقل",
+     "status": "fail",
+     "evidence": "كلمات المتن التحريري=1181 (الحد 1200) · مستثنى: قوايم 9، كابشن 21، عناوين 53، أخرى 166 (إجمالي 249)"
+    }
+   ],
+   "warnings": [],
+   "oq": {
+    "oq.1": {
+     "pass": false,
+     "measured": true,
+     "status": "fail",
+     "evidence": "كلمات المتن التحريري=1181 (الحد 1200) · مستثنى: قوايم 9، كابشن 21، عناوين 53، أخرى 166 (إجمالي 249)"
+    },
+    "oq.2": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "مؤسسات=6 ['consumerfinance.gov', 'fca.org.uk', 'iaisweb.org', 'ilo.org', 'wikimedia.org', 'worldbank.org']"
+    },
+    "oq.3": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "غير ويكيميديا=5 ['consumerfinance.gov', 'fca.org.uk', 'iaisweb.org', 'ilo.org', 'worldbank.org']"
+    },
+    "oq.4": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "روابط داخلية=7 · رابط الرئيسية=True"
+    },
+    "oq.5": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "جملة × أو ÷ بناتج=True"
+    },
+    "oq.5b": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "جملة بأي عملية بناتج=True"
+    },
+    "oq.6": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "روابط ميتة (داخلي+خارجي)=لا"
+    },
+    "oq.7": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "روابط داخلة=6 (قياس جزئي — مش دليل يتامى)"
+    },
+    "oq.8": {
+     "pass": true,
+     "evidence": "نفس العنوان على 1 موقع من 26 موقع متقاس"
+    },
+    "oq.9": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "canonical=https://flosk-bebasata.blogspot.com/2026/12/blog-post_287.html"
+    },
+    "oq.10": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "lang=ar dir=rtl"
+    },
+    "oq.11": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "مصادر مميزة=12 · نطاقات فوق السقف 1=صفر"
+    },
+    "oq.12": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "شكل واحد بـalt وصفي=True · صور=3 (المعلومة والترخيص مراجعة بشرية)"
+    }
+   },
+   "calc_review": [
+    {
+     "sentence": "لو دخل الأسرة 120,000 جنيه في السنة ومحتاجة الدخل ده 7 سنين: 120,000 × 7 = 840,000 جنيه احتياج التغطية، ده حسابي أنا",
+     "numbers": [
+      "120,000",
+      "7",
+      "120,000",
+      "7",
+      "840,000"
+     ],
+     "units": [
+      "جنيه",
+      "سنة"
+     ],
+     "sign": "=",
+     "ops": [
+      "×"
+     ]
+    },
+    {
+     "sentence": "الاحتياج = 120,000 × 7 = 840,000 جنيه",
+     "numbers": [
+      "120,000",
+      "7",
+      "840,000"
+     ],
+     "units": [
+      "جنيه"
+     ],
+     "sign": "=",
+     "ops": [
+      "×"
+     ]
+    },
+    {
+     "sentence": "التغطية المطلوبة = 840,000 − 200,000 = 640,000 جنيه",
+     "numbers": [
+      "840,000",
+      "200,000",
+      "640,000"
+     ],
+     "units": [
+      "جنيه"
+     ],
+     "sign": "=",
+     "ops": [
+      "−"
+     ]
+    },
+    {
+     "sentence": "ولو الأصول المتاحة زادت لـ300,000 جنيه، التغطية تنزل لـ540,000: 840,000 − 300,000 = 540,000 جنيه، يعني كل 100,000 أصل بتوفّرها بتشيل 100,000 من قيمة البوليصة",
+     "numbers": [
+      "300,000",
+      "540,000",
+      "840,000",
+      "300,000",
+      "540,000",
+      "100,000",
+      "100,000"
+     ],
+     "units": [
+      "جنيه"
+     ],
+     "sign": "=",
+     "ops": [
+      "−"
+     ]
+    },
+    {
+     "sentence": "com/channel/'+c[0]+'?sub_confirmation=1';})(); atOptions = { 'key' : '4375e7c0fb2a297f66b16b9b18452e59', 'for",
+     "numbers": [
+      "0",
+      "1",
+      "4375",
+      "7",
+      "0",
+      "2",
+      "297",
+      "66",
+      "16",
+      "9",
+      "18452",
+      "59"
+     ],
+     "units": [],
+     "sign": "=",
+     "ops": [
+      "+"
+     ]
+    }
+   ],
+   "checks": {
+    "oq.1": false,
+    "oq.2": true,
+    "oq.3": true,
+    "oq.4": true,
+    "oq.5": true,
+    "oq.5b": true,
+    "oq.6": true,
+    "oq.7": true,
+    "oq.8": true,
+    "oq.9": true,
+    "oq.10": true,
+    "oq.11": true,
+    "oq.12": true
+   },
+   "core": [
+    "oq.1",
+    "oq.2",
+    "oq.3",
+    "oq.4",
+    "oq.5",
+    "oq.6",
+    "oq.7",
+    "oq.8",
+    "oq.9",
+    "oq.10",
+    "oq.11",
+    "oq.12"
+   ]
+  },
+  {
+   "url": "https://flosk-bebasata.blogspot.com/2026/12/blog-post_603.html",
+   "type": "article",
+   "type_label": "مقال",
+   "sitemap": "include_if_pass",
+   "status": 200,
+   "type_why": "قاعدة URL لبلوجر: ^/\\d{4}/\\d{2}/[^/]+\\.html$",
+   "eligible": true,
+   "declared_type": null,
+   "unclassified": false,
+   "type_source": "url_rule",
+   "type_conflict": null,
+   "passed_oq": 12,
+   "passed_oq_any": 13,
+   "body_words": 1214,
+   "excluded_words": {
+    "lists": 9,
+    "tables": 0,
+    "captions": 10,
+    "headings": 35,
+    "cta": 0,
+    "sources": 0,
+    "other": 166,
+    "total": 220
+   },
+   "words": 1244,
+   "words_independent": 1345,
+   "count_mismatch": true,
+   "title": "المحفظة الإلكترونية مقابل الحساب البنكي: مين أنسب لفلوسك؟",
+   "reasons": [],
+   "warnings": [],
+   "oq": {
+    "oq.1": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "كلمات المتن التحريري=1214 (الحد 1200) · مستثنى: قوايم 9، كابشن 10، عناوين 35، أخرى 166 (إجمالي 220)"
+    },
+    "oq.2": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "مؤسسات=6 ['cbe.org.eg', 'consumerfinance.gov', 'fca.org.uk', 'fra.gov.eg', 'wikimedia.org', 'worldbank.org']"
+    },
+    "oq.3": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "غير ويكيميديا=5 ['cbe.org.eg', 'consumerfinance.gov', 'fca.org.uk', 'fra.gov.eg', 'worldbank.org']"
+    },
+    "oq.4": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "روابط داخلية=9 · رابط الرئيسية=True"
+    },
+    "oq.5": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "جملة × أو ÷ بناتج=True"
+    },
+    "oq.5b": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "جملة بأي عملية بناتج=True"
+    },
+    "oq.6": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "روابط ميتة (داخلي+خارجي)=لا"
+    },
+    "oq.7": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "روابط داخلة=5 (قياس جزئي — مش دليل يتامى)"
+    },
+    "oq.8": {
+     "pass": true,
+     "evidence": "نفس العنوان على 1 موقع من 26 موقع متقاس"
+    },
+    "oq.9": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "canonical=https://flosk-bebasata.blogspot.com/2026/12/blog-post_603.html"
+    },
+    "oq.10": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "lang=ar dir=rtl"
+    },
+    "oq.11": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "مصادر مميزة=12 · نطاقات فوق السقف 1=صفر"
+    },
+    "oq.12": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "شكل واحد بـalt وصفي=True · صور=3 (المعلومة والترخيص مراجعة بشرية)"
+    }
+   },
+   "calc_review": [
+    {
+     "sentence": "عليها كحساب أساسي ولا أفضل محتاج حساب بنكي؟ على تحويل 20,000 جنيه برسوم 1٪، الرسوم 20,000 × 0.01 = 200 جنيه، ده حسابي أنا لمقارنة الأداتين",
+     "numbers": [
+      "20,000",
+      "1",
+      "20,000",
+      "0.01",
+      "200"
+     ],
+     "units": [
+      "جنيه"
+     ],
+     "sign": "=",
+     "ops": [
+      "×"
+     ]
+    },
+    {
+     "sentence": "com/channel/'+c[0]+'?sub_confirmation=1';})(); atOptions = { 'key' : '4375e7c0fb2a297f66b16b9b18452e59', 'for",
+     "numbers": [
+      "0",
+      "1",
+      "4375",
+      "7",
+      "0",
+      "2",
+      "297",
+      "66",
+      "16",
+      "9",
+      "18452",
+      "59"
+     ],
+     "units": [],
+     "sign": "=",
+     "ops": [
+      "+"
+     ]
+    }
+   ],
+   "checks": {
+    "oq.1": true,
+    "oq.2": true,
+    "oq.3": true,
+    "oq.4": true,
+    "oq.5": true,
+    "oq.5b": true,
+    "oq.6": true,
+    "oq.7": true,
+    "oq.8": true,
+    "oq.9": true,
+    "oq.10": true,
+    "oq.11": true,
+    "oq.12": true
+   },
+   "core": [
+    "oq.1",
+    "oq.2",
+    "oq.3",
+    "oq.4",
+    "oq.5",
+    "oq.6",
+    "oq.7",
+    "oq.8",
+    "oq.9",
+    "oq.10",
+    "oq.11",
+    "oq.12"
+   ]
+  },
+  {
+   "url": "https://flosk-bebasata.blogspot.com/2026/12/blog-post_525.html",
+   "type": "article",
+   "type_label": "مقال",
+   "sitemap": "include_if_pass",
+   "status": 200,
+   "type_why": "قاعدة URL لبلوجر: ^/\\d{4}/\\d{2}/[^/]+\\.html$",
+   "eligible": false,
+   "declared_type": null,
+   "unclassified": false,
+   "type_source": "url_rule",
+   "type_conflict": null,
+   "passed_oq": 11,
+   "passed_oq_any": 12,
+   "body_words": 1196,
+   "excluded_words": {
+    "lists": 8,
+    "tables": 0,
+    "captions": 11,
+    "headings": 32,
+    "cta": 0,
+    "sources": 0,
+    "other": 166,
+    "total": 217
+   },
+   "words": 1226,
+   "words_independent": 1338,
+   "count_mismatch": true,
+   "title": "التحويلات البنكية من بره مصر: الرسوم الحقيقية والوقت",
+   "reasons": [
+    {
+     "id": "oq.1",
+     "title": "1200 كلمة على الأقل",
+     "status": "fail",
+     "evidence": "كلمات المتن التحريري=1196 (الحد 1200) · مستثنى: قوايم 8، كابشن 11، عناوين 32، أخرى 166 (إجمالي 217)"
+    }
+   ],
+   "warnings": [],
+   "oq": {
+    "oq.1": {
+     "pass": false,
+     "measured": true,
+     "status": "fail",
+     "evidence": "كلمات المتن التحريري=1196 (الحد 1200) · مستثنى: قوايم 8، كابشن 11، عناوين 32، أخرى 166 (إجمالي 217)"
+    },
+    "oq.2": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "مؤسسات=6 ['bis.org', 'cbe.org.eg', 'consumerfinance.gov', 'fca.org.uk', 'wikimedia.org', 'worldbank.org']"
+    },
+    "oq.3": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "غير ويكيميديا=5 ['bis.org', 'cbe.org.eg', 'consumerfinance.gov', 'fca.org.uk', 'worldbank.org']"
+    },
+    "oq.4": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "روابط داخلية=7 · رابط الرئيسية=True"
+    },
+    "oq.5": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "جملة × أو ÷ بناتج=True"
+    },
+    "oq.5b": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "جملة بأي عملية بناتج=True"
+    },
+    "oq.6": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "روابط ميتة (داخلي+خارجي)=لا"
+    },
+    "oq.7": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "روابط داخلة=6 (قياس جزئي — مش دليل يتامى)"
+    },
+    "oq.8": {
+     "pass": true,
+     "evidence": "نفس العنوان على 1 موقع من 26 موقع متقاس"
+    },
+    "oq.9": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "canonical=https://flosk-bebasata.blogspot.com/2026/12/blog-post_525.html"
+    },
+    "oq.10": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "lang=ar dir=rtl"
+    },
+    "oq.11": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "مصادر مميزة=12 · نطاقات فوق السقف 1=صفر"
+    },
+    "oq.12": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "شكل واحد بـalt وصفي=True · صور=3 (المعلومة والترخيص مراجعة بشرية)"
+    }
+   },
+   "calc_review": [
+    {
+     "sentence": "على تحويل 1,000 دولار بهامش صرف 2٪، الهامش 1,000 × 0.02 = 20 دولار، ده حسابي أنا",
+     "numbers": [
+      "1,000",
+      "2",
+      "1,000",
+      "0.02",
+      "20"
+     ],
+     "units": [
+      "دولار"
+     ],
+     "sign": "=",
+     "ops": [
+      "×"
+     ]
+    },
+    {
+     "sentence": "إجمالي التكلفة = 25 + 20 = 45 دولار، وده 4.5% من قيمة التحويل",
+     "numbers": [
+      "25",
+      "20",
+      "45",
+      "4.5"
+     ],
+     "units": [
+      "%",
+      "دولار"
+     ],
+     "sign": "=",
+     "ops": [
+      "+"
+     ]
+    },
+    {
+     "sentence": "com/channel/'+c[0]+'?sub_confirmation=1';})(); atOptions = { 'key' : '4375e7c0fb2a297f66b16b9b18452e59', 'for",
+     "numbers": [
+      "0",
+      "1",
+      "4375",
+      "7",
+      "0",
+      "2",
+      "297",
+      "66",
+      "16",
+      "9",
+      "18452",
+      "59"
+     ],
+     "units": [],
+     "sign": "=",
+     "ops": [
+      "+"
+     ]
+    }
+   ],
+   "checks": {
+    "oq.1": false,
+    "oq.2": true,
+    "oq.3": true,
+    "oq.4": true,
+    "oq.5": true,
+    "oq.5b": true,
+    "oq.6": true,
+    "oq.7": true,
+    "oq.8": true,
+    "oq.9": true,
+    "oq.10": true,
+    "oq.11": true,
+    "oq.12": true
+   },
+   "core": [
+    "oq.1",
+    "oq.2",
+    "oq.3",
+    "oq.4",
+    "oq.5",
+    "oq.6",
+    "oq.7",
+    "oq.8",
+    "oq.9",
+    "oq.10",
+    "oq.11",
+    "oq.12"
+   ]
+  },
+  {
+   "url": "https://flosk-bebasata.blogspot.com/2026/12/blog-post_399.html",
+   "type": "article",
+   "type_label": "مقال",
+   "sitemap": "include_if_pass",
+   "status": 200,
+   "type_why": "قاعدة URL لبلوجر: ^/\\d{4}/\\d{2}/[^/]+\\.html$",
+   "eligible": true,
+   "declared_type": null,
+   "unclassified": false,
+   "type_source": "url_rule",
+   "type_conflict": null,
+   "passed_oq": 12,
+   "passed_oq_any": 13,
+   "body_words": 1334,
+   "excluded_words": {
+    "lists": 8,
+    "tables": 0,
+    "captions": 16,
+    "headings": 42,
+    "cta": 0,
+    "sources": 0,
+    "other": 166,
+    "total": 232
+   },
+   "words": 1374,
+   "words_independent": 1478,
+   "count_mismatch": true,
+   "title": "الشيك والكمبيالة: الفرق القانوني اللي بيحمي فلوسك",
+   "reasons": [],
+   "warnings": [],
+   "oq": {
+    "oq.1": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "كلمات المتن التحريري=1334 (الحد 1200) · مستثنى: قوايم 8، كابشن 16، عناوين 42، أخرى 166 (إجمالي 232)"
+    },
+    "oq.2": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "مؤسسات=7 ['bis.org', 'cbe.org.eg', 'fra.gov.eg', 'iccwbo.org', 'mof.gov.eg', 'wikimedia.org']"
+    },
+    "oq.3": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "غير ويكيميديا=6 ['bis.org', 'cbe.org.eg', 'fra.gov.eg', 'iccwbo.org', 'mof.gov.eg', 'worldbank.org']"
+    },
+    "oq.4": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "روابط داخلية=8 · رابط الرئيسية=True"
+    },
+    "oq.5": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "جملة × أو ÷ بناتج=True"
+    },
+    "oq.5b": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "جملة بأي عملية بناتج=True"
+    },
+    "oq.6": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "روابط ميتة (داخلي+خارجي)=لا"
+    },
+    "oq.7": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "روابط داخلة=5 (قياس جزئي — مش دليل يتامى)"
+    },
+    "oq.8": {
+     "pass": true,
+     "evidence": "نفس العنوان على 1 موقع من 26 موقع متقاس"
+    },
+    "oq.9": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "canonical=https://flosk-bebasata.blogspot.com/2026/12/blog-post_399.html"
+    },
+    "oq.10": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "lang=ar dir=rtl"
+    },
+    "oq.11": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "مصادر مميزة=13 · نطاقات فوق السقف 1=صفر"
+    },
+    "oq.12": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "شكل واحد بـalt وصفي=True · صور=3 (المعلومة والترخيص مراجعة بشرية)"
+    }
+   },
+   "calc_review": [
+    {
+     "sentence": "لو نسبة الخصم 15% سنويًا، الخصم = 50,000 × 15% × (6 ÷ 12) = 3,750 جنيه",
+     "numbers": [
+      "15",
+      "50,000",
+      "15",
+      "6",
+      "12",
+      "3,750"
+     ],
+     "units": [
+      "%",
+      "جنيه"
+     ],
+     "sign": "=",
+     "ops": [
+      "×",
+      "÷"
+     ]
+    },
+    {
+     "sentence": "com/channel/'+c[0]+'?sub_confirmation=1';})(); atOptions = { 'key' : '4375e7c0fb2a297f66b16b9b18452e59', 'for",
+     "numbers": [
+      "0",
+      "1",
+      "4375",
+      "7",
+      "0",
+      "2",
+      "297",
+      "66",
+      "16",
+      "9",
+      "18452",
+      "59"
+     ],
+     "units": [],
+     "sign": "=",
+     "ops": [
+      "+"
+     ]
+    }
+   ],
+   "checks": {
+    "oq.1": true,
+    "oq.2": true,
+    "oq.3": true,
+    "oq.4": true,
+    "oq.5": true,
+    "oq.5b": true,
+    "oq.6": true,
+    "oq.7": true,
+    "oq.8": true,
+    "oq.9": true,
+    "oq.10": true,
+    "oq.11": true,
+    "oq.12": true
+   },
+   "core": [
+    "oq.1",
+    "oq.2",
+    "oq.3",
+    "oq.4",
+    "oq.5",
+    "oq.6",
+    "oq.7",
+    "oq.8",
+    "oq.9",
+    "oq.10",
+    "oq.11",
+    "oq.12"
+   ]
+  },
+  {
+   "url": "https://flosk-bebasata.blogspot.com/2026/12/5.html",
+   "type": "article",
+   "type_label": "مقال",
+   "sitemap": "include_if_pass",
+   "status": 200,
+   "type_why": "قاعدة URL لبلوجر: ^/\\d{4}/\\d{2}/[^/]+\\.html$",
+   "eligible": true,
+   "declared_type": null,
+   "unclassified": false,
+   "type_source": "url_rule",
+   "type_conflict": null,
+   "passed_oq": 12,
+   "passed_oq_any": 13,
+   "body_words": 1200,
+   "excluded_words": {
+    "lists": 9,
+    "tables": 0,
+    "captions": 19,
+    "headings": 53,
+    "cta": 0,
+    "sources": 0,
+    "other": 166,
+    "total": 247
+   },
+   "words": 1257,
+   "words_independent": 1393,
+   "count_mismatch": true,
+   "title": "الفايدة المتناقصة مقابل الثابتة على قرض 5 سنين: الحساب الكامل بالأرقام",
+   "reasons": [],
+   "warnings": [],
+   "oq": {
+    "oq.1": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "كلمات المتن التحريري=1200 (الحد 1200) · مستثنى: قوايم 9، كابشن 19، عناوين 53، أخرى 166 (إجمالي 247)"
+    },
+    "oq.2": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "مؤسسات=6 ['bankrate.com', 'cbe.org.eg', 'consumerfinance.gov', 'europa.eu', 'fca.org.uk', 'wikimedia.org']"
+    },
+    "oq.3": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "غير ويكيميديا=5 ['bankrate.com', 'cbe.org.eg', 'consumerfinance.gov', 'europa.eu', 'fca.org.uk']"
+    },
+    "oq.4": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "روابط داخلية=7 · رابط الرئيسية=True"
+    },
+    "oq.5": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "جملة × أو ÷ بناتج=True"
+    },
+    "oq.5b": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "جملة بأي عملية بناتج=True"
+    },
+    "oq.6": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "روابط ميتة (داخلي+خارجي)=لا"
+    },
+    "oq.7": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "روابط داخلة=6 (قياس جزئي — مش دليل يتامى)"
+    },
+    "oq.8": {
+     "pass": true,
+     "evidence": "نفس العنوان على 1 موقع من 26 موقع متقاس"
+    },
+    "oq.9": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "canonical=https://flosk-bebasata.blogspot.com/2026/12/5.html"
+    },
+    "oq.10": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "lang=ar dir=rtl"
+    },
+    "oq.11": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "مصادر مميزة=12 · نطاقات فوق السقف 1=صفر"
+    },
+    "oq.12": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "شكل واحد بـalt وصفي=True · صور=3 (المعلومة والترخيص مراجعة بشرية)"
+    }
+   },
+   "calc_review": [
+    {
+     "sentence": "إجمالي السداد 200,000 جنيه، والقسط الشهري 200,000 ÷ 60 = 3,333 جنيه",
+     "numbers": [
+      "200,000",
+      "200,000",
+      "60",
+      "3,333"
+     ],
+     "units": [
+      "جنيه"
+     ],
+     "sign": "=",
+     "ops": [
+      "÷"
+     ]
+    },
+    {
+     "sentence": "المعدل الشهري = 20% ÷ 12 = 1.67% تقريبًا",
+     "numbers": [
+      "20",
+      "12",
+      "1.67"
+     ],
+     "units": [
+      "%"
+     ],
+     "sign": "=",
+     "ops": [
+      "÷"
+     ]
+    },
+    {
+     "sentence": "com/channel/'+c[0]+'?sub_confirmation=1';})(); atOptions = { 'key' : '4375e7c0fb2a297f66b16b9b18452e59', 'for",
+     "numbers": [
+      "0",
+      "1",
+      "4375",
+      "7",
+      "0",
+      "2",
+      "297",
+      "66",
+      "16",
+      "9",
+      "18452",
+      "59"
+     ],
+     "units": [],
+     "sign": "=",
+     "ops": [
+      "+"
+     ]
+    }
+   ],
+   "checks": {
+    "oq.1": true,
+    "oq.2": true,
+    "oq.3": true,
+    "oq.4": true,
+    "oq.5": true,
+    "oq.5b": true,
+    "oq.6": true,
+    "oq.7": true,
+    "oq.8": true,
+    "oq.9": true,
+    "oq.10": true,
+    "oq.11": true,
+    "oq.12": true
+   },
+   "core": [
+    "oq.1",
+    "oq.2",
+    "oq.3",
+    "oq.4",
+    "oq.5",
+    "oq.6",
+    "oq.7",
+    "oq.8",
+    "oq.9",
+    "oq.10",
+    "oq.11",
+    "oq.12"
+   ]
+  },
+  {
+   "url": "https://flosk-bebasata.blogspot.com/2026/12/blog-post_601.html",
+   "type": "article",
+   "type_label": "مقال",
+   "sitemap": "include_if_pass",
+   "status": 200,
+   "type_why": "قاعدة URL لبلوجر: ^/\\d{4}/\\d{2}/[^/]+\\.html$",
+   "eligible": false,
+   "declared_type": null,
+   "unclassified": false,
+   "type_source": "url_rule",
+   "type_conflict": null,
+   "passed_oq": 11,
+   "passed_oq_any": 12,
+   "body_words": 1143,
+   "excluded_words": {
+    "lists": 8,
+    "tables": 0,
+    "captions": 12,
+    "headings": 72,
+    "cta": 0,
+    "sources": 0,
+    "other": 166,
+    "total": 258
+   },
+   "words": 1221,
+   "words_independent": 1337,
+   "count_mismatch": true,
+   "title": "إزاي تقرأ كشف الحساب البنكي صح: الرسوم المخفية اللي بتاكل فلوسك",
+   "reasons": [
+    {
+     "id": "oq.1",
+     "title": "1200 كلمة على الأقل",
+     "status": "fail",
+     "evidence": "كلمات المتن التحريري=1143 (الحد 1200) · مستثنى: قوايم 8، كابشن 12، عناوين 72، أخرى 166 (إجمالي 258)"
+    }
+   ],
+   "warnings": [],
+   "oq": {
+    "oq.1": {
+     "pass": false,
+     "measured": true,
+     "status": "fail",
+     "evidence": "كلمات المتن التحريري=1143 (الحد 1200) · مستثنى: قوايم 8، كابشن 12، عناوين 72، أخرى 166 (إجمالي 258)"
+    },
+    "oq.2": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "مؤسسات=6 ['cbe.org.eg', 'consumerfinance.gov', 'europa.eu', 'fca.org.uk', 'wikimedia.org', 'worldbank.org']"
+    },
+    "oq.3": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "غير ويكيميديا=5 ['cbe.org.eg', 'consumerfinance.gov', 'europa.eu', 'fca.org.uk', 'worldbank.org']"
+    },
+    "oq.4": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "روابط داخلية=7 · رابط الرئيسية=True"
+    },
+    "oq.5": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "جملة × أو ÷ بناتج=True"
+    },
+    "oq.5b": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "جملة بأي عملية بناتج=True"
+    },
+    "oq.6": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "روابط ميتة (داخلي+خارجي)=لا"
+    },
+    "oq.7": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "روابط داخلة=8 (قياس جزئي — مش دليل يتامى)"
+    },
+    "oq.8": {
+     "pass": true,
+     "evidence": "نفس العنوان على 1 موقع من 26 موقع متقاس"
+    },
+    "oq.9": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "canonical=https://flosk-bebasata.blogspot.com/2026/12/blog-post_601.html"
+    },
+    "oq.10": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "lang=ar dir=rtl"
+    },
+    "oq.11": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "مصادر مميزة=12 · نطاقات فوق السقف 1=صفر"
+    },
+    "oq.12": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "شكل واحد بـalt وصفي=True · صور=3 (المعلومة والترخيص مراجعة بشرية)"
+    }
+   },
+   "calc_review": [
+    {
+     "sentence": "35 جنيه، ورسوم ماكينات 120 جنيه في السنة، ورسوم بطاقة 200 جنيه في السنة، يبقى الإجمالي 35 × 12 + 320 = 740 جنيه في السنة",
+     "numbers": [
+      "35",
+      "120",
+      "200",
+      "35",
+      "12",
+      "320",
+      "740"
+     ],
+     "units": [
+      "جنيه",
+      "سنة"
+     ],
+     "sign": "=",
+     "ops": [
+      "+",
+      "×"
+     ]
+    },
+    {
+     "sentence": "com/channel/'+c[0]+'?sub_confirmation=1';})(); atOptions = { 'key' : '4375e7c0fb2a297f66b16b9b18452e59', 'for",
+     "numbers": [
+      "0",
+      "1",
+      "4375",
+      "7",
+      "0",
+      "2",
+      "297",
+      "66",
+      "16",
+      "9",
+      "18452",
+      "59"
+     ],
+     "units": [],
+     "sign": "=",
+     "ops": [
+      "+"
+     ]
+    }
+   ],
+   "checks": {
+    "oq.1": false,
+    "oq.2": true,
+    "oq.3": true,
+    "oq.4": true,
+    "oq.5": true,
+    "oq.5b": true,
+    "oq.6": true,
+    "oq.7": true,
+    "oq.8": true,
+    "oq.9": true,
+    "oq.10": true,
+    "oq.11": true,
+    "oq.12": true
+   },
+   "core": [
+    "oq.1",
+    "oq.2",
+    "oq.3",
+    "oq.4",
+    "oq.5",
+    "oq.6",
+    "oq.7",
+    "oq.8",
+    "oq.9",
+    "oq.10",
+    "oq.11",
+    "oq.12"
+   ]
+  },
+  {
+   "url": "https://flosk-bebasata.blogspot.com/2026/12/blog-post_925.html",
+   "type": "article",
+   "type_label": "مقال",
+   "sitemap": "include_if_pass",
+   "status": 200,
+   "type_why": "قاعدة URL لبلوجر: ^/\\d{4}/\\d{2}/[^/]+\\.html$",
+   "eligible": false,
+   "declared_type": null,
+   "unclassified": false,
+   "type_source": "url_rule",
+   "type_conflict": null,
+   "passed_oq": 11,
+   "passed_oq_any": 12,
+   "body_words": 1125,
+   "excluded_words": {
+    "lists": 70,
+    "tables": 0,
+    "captions": 10,
+    "headings": 65,
+    "cta": 0,
+    "sources": 41,
+    "other": 166,
+    "total": 352
+   },
+   "words": 1334,
+   "words_independent": 1381,
+   "count_mismatch": true,
+   "title": "تصحيح الفاتورة والاعتراض على الخدمة: خطوات بالترتيب",
+   "reasons": [
+    {
+     "id": "oq.1",
+     "title": "1200 كلمة على الأقل",
+     "status": "fail",
+     "evidence": "كلمات المتن التحريري=1125 (الحد 1200) · مستثنى: قوايم 70، كابشن 10، عناوين 65، بعد عنوان المصادر 41، أخرى 166 (إجمالي 352)"
+    }
+   ],
+   "warnings": [],
+   "oq": {
+    "oq.1": {
+     "pass": false,
+     "measured": true,
+     "status": "fail",
+     "evidence": "كلمات المتن التحريري=1125 (الحد 1200) · مستثنى: قوايم 70، كابشن 10، عناوين 65، بعد عنوان المصادر 41، أخرى 166 (إجمالي 352)"
+    },
+    "oq.2": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "مؤسسات=6 ['bis.org', 'capmas.gov.eg', 'cbe.org.eg', 'europa.eu', 'wikimedia.org', 'worldbank.org']"
+    },
+    "oq.3": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "غير ويكيميديا=5 ['bis.org', 'capmas.gov.eg', 'cbe.org.eg', 'europa.eu', 'worldbank.org']"
+    },
+    "oq.4": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "روابط داخلية=10 · رابط الرئيسية=True"
+    },
+    "oq.5": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "جملة × أو ÷ بناتج=True"
+    },
+    "oq.5b": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "جملة بأي عملية بناتج=True"
+    },
+    "oq.6": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "روابط ميتة (داخلي+خارجي)=لا"
+    },
+    "oq.7": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "روابط داخلة=6 (قياس جزئي — مش دليل يتامى)"
+    },
+    "oq.8": {
+     "pass": true,
+     "evidence": "نفس العنوان على 1 موقع من 26 موقع متقاس"
+    },
+    "oq.9": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "canonical=https://flosk-bebasata.blogspot.com/2026/12/blog-post_925.html"
+    },
+    "oq.10": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "lang=ar dir=rtl"
+    },
+    "oq.11": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "مصادر مميزة=12 · نطاقات فوق السقف 1=صفر"
+    },
+    "oq.12": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "شكل واحد بـalt وصفي=True · صور=3 (المعلومة والترخيص مراجعة بشرية)"
+    }
+   },
+   "calc_review": [
+    {
+     "sentence": "ترونية مقابل الحساب البنكي: مين أنسب لفلوسك؟ لو الفاتورة 400 جنيه وفيها زيادة 60 جنيه: 60 ÷ 400 = 15٪ زيادة، ده حسابي أنا لتقدير حجم الاعتراض",
+     "numbers": [
+      "400",
+      "60",
+      "60",
+      "400",
+      "15"
+     ],
+     "units": [
+      "جنيه"
+     ],
+     "sign": "=",
+     "ops": [
+      "÷"
+     ]
+    },
+    {
+     "sentence": "com/channel/'+c[0]+'?sub_confirmation=1';})(); atOptions = { 'key' : '4375e7c0fb2a297f66b16b9b18452e59', 'for",
+     "numbers": [
+      "0",
+      "1",
+      "4375",
+      "7",
+      "0",
+      "2",
+      "297",
+      "66",
+      "16",
+      "9",
+      "18452",
+      "59"
+     ],
+     "units": [],
+     "sign": "=",
+     "ops": [
+      "+"
+     ]
+    }
+   ],
+   "checks": {
+    "oq.1": false,
+    "oq.2": true,
+    "oq.3": true,
+    "oq.4": true,
+    "oq.5": true,
+    "oq.5b": true,
+    "oq.6": true,
+    "oq.7": true,
+    "oq.8": true,
+    "oq.9": true,
+    "oq.10": true,
+    "oq.11": true,
+    "oq.12": true
+   },
+   "core": [
+    "oq.1",
+    "oq.2",
+    "oq.3",
+    "oq.4",
+    "oq.5",
+    "oq.6",
+    "oq.7",
+    "oq.8",
+    "oq.9",
+    "oq.10",
+    "oq.11",
+    "oq.12"
+   ]
+  },
+  {
+   "url": "https://flosk-bebasata.blogspot.com/2026/12/10.html",
+   "type": "article",
+   "type_label": "مقال",
+   "sitemap": "include_if_pass",
+   "status": 200,
+   "type_why": "قاعدة URL لبلوجر: ^/\\d{4}/\\d{2}/[^/]+\\.html$",
+   "eligible": false,
+   "declared_type": null,
+   "unclassified": false,
+   "type_source": "url_rule",
+   "type_conflict": null,
+   "passed_oq": 11,
+   "passed_oq_any": 12,
+   "body_words": 1140,
+   "excluded_words": {
+    "lists": 54,
+    "tables": 0,
+    "captions": 20,
+    "headings": 52,
+    "cta": 0,
+    "sources": 38,
+    "other": 166,
+    "total": 330
+   },
+   "words": 1356,
+   "words_independent": 1422,
+   "count_mismatch": true,
+   "title": "أول 10 آلاف جنيه احتياطي: إزاي تجمعهم من غير ما تحس",
+   "reasons": [
+    {
+     "id": "oq.1",
+     "title": "1200 كلمة على الأقل",
+     "status": "fail",
+     "evidence": "كلمات المتن التحريري=1140 (الحد 1200) · مستثنى: قوايم 54، كابشن 20، عناوين 52، بعد عنوان المصادر 38، أخرى 166 (إجمالي 330)"
+    }
+   ],
+   "warnings": [],
+   "oq": {
+    "oq.1": {
+     "pass": false,
+     "measured": true,
+     "status": "fail",
+     "evidence": "كلمات المتن التحريري=1140 (الحد 1200) · مستثنى: قوايم 54، كابشن 20، عناوين 52، بعد عنوان المصادر 38، أخرى 166 (إجمالي 330)"
+    },
+    "oq.2": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "مؤسسات=6 ['bis.org', 'capmas.gov.eg', 'cbe.org.eg', 'europa.eu', 'wikimedia.org', 'worldbank.org']"
+    },
+    "oq.3": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "غير ويكيميديا=5 ['bis.org', 'capmas.gov.eg', 'cbe.org.eg', 'europa.eu', 'worldbank.org']"
+    },
+    "oq.4": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "روابط داخلية=9 · رابط الرئيسية=True"
+    },
+    "oq.5": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "جملة × أو ÷ بناتج=True"
+    },
+    "oq.5b": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "جملة بأي عملية بناتج=True"
+    },
+    "oq.6": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "روابط ميتة (داخلي+خارجي)=لا"
+    },
+    "oq.7": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "روابط داخلة=10 (قياس جزئي — مش دليل يتامى)"
+    },
+    "oq.8": {
+     "pass": true,
+     "evidence": "نفس العنوان على 1 موقع من 26 موقع متقاس"
+    },
+    "oq.9": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "canonical=https://flosk-bebasata.blogspot.com/2026/12/10.html"
+    },
+    "oq.10": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "lang=ar dir=rtl"
+    },
+    "oq.11": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "مصادر مميزة=12 · نطاقات فوق السقف 1=صفر"
+    },
+    "oq.12": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "شكل واحد بـalt وصفي=True · صور=3 (المعلومة والترخيص مراجعة بشرية)"
+    }
+   },
+   "calc_review": [
+    {
+     "sentence": "وقررت تحوش 15% منه، ده 1,050 جنيه في الشهر، والـ10 آلاف بيتجمعوا في حوالي 10 شهور (10,000 ÷ 1,050 = 9.5)",
+     "numbers": [
+      "15",
+      "1,050",
+      "10",
+      "10",
+      "10,000",
+      "1,050",
+      "9.5"
+     ],
+     "units": [
+      "%",
+      "جم",
+      "جنيه"
+     ],
+     "sign": "=",
+     "ops": [
+      "÷"
+     ]
+    },
+    {
+     "sentence": "لتأمين على الحياة: إزاي تحسب المبلغ اللي محتاجه فعلًا لو الهدف 10,000 جنيه في سنة: 10,000 ÷ 12 = 833 جنيه شهريًا، ده حسابي أنا",
+     "numbers": [
+      "10,000",
+      "10,000",
+      "12",
+      "833"
+     ],
+     "units": [
+      "جنيه",
+      "سنة"
+     ],
+     "sign": "=",
+     "ops": [
+      "÷"
+     ]
+    },
+    {
+     "sentence": "com/channel/'+c[0]+'?sub_confirmation=1';})(); atOptions = { 'key' : '4375e7c0fb2a297f66b16b9b18452e59', 'for",
+     "numbers": [
+      "0",
+      "1",
+      "4375",
+      "7",
+      "0",
+      "2",
+      "297",
+      "66",
+      "16",
+      "9",
+      "18452",
+      "59"
+     ],
+     "units": [],
+     "sign": "=",
+     "ops": [
+      "+"
+     ]
+    }
+   ],
+   "checks": {
+    "oq.1": false,
+    "oq.2": true,
+    "oq.3": true,
+    "oq.4": true,
+    "oq.5": true,
+    "oq.5b": true,
+    "oq.6": true,
+    "oq.7": true,
+    "oq.8": true,
+    "oq.9": true,
+    "oq.10": true,
+    "oq.11": true,
+    "oq.12": true
+   },
+   "core": [
+    "oq.1",
+    "oq.2",
+    "oq.3",
+    "oq.4",
+    "oq.5",
+    "oq.6",
+    "oq.7",
+    "oq.8",
+    "oq.9",
+    "oq.10",
+    "oq.11",
+    "oq.12"
+   ]
+  },
+  {
+   "url": "https://flosk-bebasata.blogspot.com/2026/12/blog-post_847.html",
+   "type": "article",
+   "type_label": "مقال",
+   "sitemap": "include_if_pass",
+   "status": 200,
+   "type_why": "قاعدة URL لبلوجر: ^/\\d{4}/\\d{2}/[^/]+\\.html$",
+   "eligible": true,
+   "declared_type": null,
+   "unclassified": false,
+   "type_source": "url_rule",
+   "type_conflict": null,
+   "passed_oq": 12,
+   "passed_oq_any": 13,
+   "body_words": 1210,
+   "excluded_words": {
+    "lists": 60,
+    "tables": 0,
+    "captions": 16,
+    "headings": 54,
+    "cta": 0,
+    "sources": 42,
+    "other": 166,
+    "total": 338
+   },
+   "words": 1399,
+   "words_independent": 1451,
+   "count_mismatch": true,
+   "title": "ليه القرض الشخصي أغلى من كارت الائتمان؟ الإجابة مش زي ما تتوقع",
+   "reasons": [],
+   "warnings": [],
+   "oq": {
+    "oq.1": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "كلمات المتن التحريري=1210 (الحد 1200) · مستثنى: قوايم 60، كابشن 16، عناوين 54، بعد عنوان المصادر 42، أخرى 166 (إجمالي 338)"
+    },
+    "oq.2": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "مؤسسات=6 ['bankrate.com', 'bis.org', 'cbe.org.eg', 'europa.eu', 'wikimedia.org', 'worldbank.org']"
+    },
+    "oq.3": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "غير ويكيميديا=5 ['bankrate.com', 'bis.org', 'cbe.org.eg', 'europa.eu', 'worldbank.org']"
+    },
+    "oq.4": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "روابط داخلية=9 · رابط الرئيسية=True"
+    },
+    "oq.5": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "جملة × أو ÷ بناتج=True"
+    },
+    "oq.5b": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "جملة بأي عملية بناتج=True"
+    },
+    "oq.6": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "روابط ميتة (داخلي+خارجي)=لا"
+    },
+    "oq.7": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "روابط داخلة=6 (قياس جزئي — مش دليل يتامى)"
+    },
+    "oq.8": {
+     "pass": true,
+     "evidence": "نفس العنوان على 1 موقع من 26 موقع متقاس"
+    },
+    "oq.9": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "canonical=https://flosk-bebasata.blogspot.com/2026/12/blog-post_847.html"
+    },
+    "oq.10": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "lang=ar dir=rtl"
+    },
+    "oq.11": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "مصادر مميزة=12 · نطاقات فوق السقف 1=صفر"
+    },
+    "oq.12": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "شكل واحد بـalt وصفي=True · صور=3 (المعلومة والترخيص مراجعة بشرية)"
+    }
+   },
+   "calc_review": [
+    {
+     "sentence": "فال: إزاي يبقى معاهم مبلغ محترم عند 18 سنة لو قرض 50,000 جنيه بفايدة 25٪ في السنة: 50,000 × 0.25 = 12,500 جنيه فايدة، ده حسابي أنا للمقارنة مع الكارت",
+     "numbers": [
+      "18",
+      "50,000",
+      "25",
+      "50,000",
+      "0.25",
+      "12,500"
+     ],
+     "units": [
+      "جنيه",
+      "سنة"
+     ],
+     "sign": "=",
+     "ops": [
+      "×"
+     ]
+    },
+    {
+     "sentence": "com/channel/'+c[0]+'?sub_confirmation=1';})(); atOptions = { 'key' : '4375e7c0fb2a297f66b16b9b18452e59', 'for",
+     "numbers": [
+      "0",
+      "1",
+      "4375",
+      "7",
+      "0",
+      "2",
+      "297",
+      "66",
+      "16",
+      "9",
+      "18452",
+      "59"
+     ],
+     "units": [],
+     "sign": "=",
+     "ops": [
+      "+"
+     ]
+    }
+   ],
+   "checks": {
+    "oq.1": true,
+    "oq.2": true,
+    "oq.3": true,
+    "oq.4": true,
+    "oq.5": true,
+    "oq.5b": true,
+    "oq.6": true,
+    "oq.7": true,
+    "oq.8": true,
+    "oq.9": true,
+    "oq.10": true,
+    "oq.11": true,
+    "oq.12": true
+   },
+   "core": [
+    "oq.1",
+    "oq.2",
+    "oq.3",
+    "oq.4",
+    "oq.5",
+    "oq.6",
+    "oq.7",
+    "oq.8",
+    "oq.9",
+    "oq.10",
+    "oq.11",
+    "oq.12"
+   ]
+  }
+ ],
+ "fingerprint": "4ee3fc11e625b3bb:18",
+ "spec_hash": "f50ca47a07f6b7ff",
+ "confirmed_unchanged_at": "2026-12-21T10:44:39+0000",
+ "unchanged_runs": 3
+}

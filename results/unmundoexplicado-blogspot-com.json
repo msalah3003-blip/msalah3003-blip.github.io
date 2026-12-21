@@ -1,1 +1,1714 @@
-{"url":"https://unmundoexplicado.blogspot.com","platform":"blogger","checked_at":"2026-12-21T11:03:03+0000","checker_version":"1.10.13","pages_checked":17,"pages_discovered":18,"crawl":{"found":7,"cut":true,"seconds":105.7,"budget_s":90,"depth":3},"google":{"pass":39,"fail":5,"not_measured":11,"na":1,"pct":88.6,"band":{"min":80,"key":"technically_ready","label":"جاهز تقنيًا"},"blockers":[]},"overqualified":{"pages":5,"scope":"مقالات بس (type=article)","pages_all12":4,"pct":80.0,"pages_all12_confirmed":4,"pages_all12_any_operator":4,"pct_any_operator":80.0,"note":"all12 = صفر بنود فاشلة بين البنود المقيسة؛ confirmed = ومفيش بند غير مقيس كمان."},"gate":{"merged_number":"مفيش رقم مدمج بالقصد: النتيجة مفصولة بالنوع في by_type","articles":{"pages":5,"eligible":4,"pct":80.0},"index_pages":{"pages":0,"eligible":0,"pct":null},"service_pages":0,"by_type":{"blocked":{"pages":12,"pass":0,"fail":12,"not_measured":0,"unclassified":0,"type_conflicts":0,"note":"pass + fail + not_measured = الصفحات المقيسة؛ not_measured مش pass: الرقم ناقص لحد المراجعة."},"article":{"pages":5,"pass":4,"fail":1,"not_measured":0,"unclassified":0,"type_conflicts":0,"note":"pass + fail + not_measured = الصفحات المقيسة؛ not_measured مش pass: الرقم ناقص لحد المراجعة."}},"blocked_pages":12,"not_yet_article":{"count":1,"why":[{"url":"https://unmundoexplicado.blogspot.com/2026/12/por-que-el-cielo-es-azul.html","reasons":["oq.6"]}]},"criteria":["oq.1","oq.2","oq.3","oq.4","oq.5b","oq.6","oq.7","oq.8","oq.9","oq.10","oq.11","oq.12"],"site_blocker_fails":[],"warnings_note":"أي بند غير مقيس بيظهر كتحذير ومش بيأهل الصفحة تلقائيًا — الأهلية بتتحسب على المقيس بس، والباقي بيظهر في الشاشة."},"items":[{"id":"1.1","stage":1,"title":"الموقع يعمل دون أخطاء","status":"not measured","evidence":"الرئيسية 200 · الصفحات [429, 429, 429, 429, 429, 429, 200, 200, 429, 429, 429, 200, 200, 429, 429, 429, 200] · 12 صفحة محجوبة 429 من جوجل: مش متقاسة مش فاشلة","blocker":true,"fix":"Blogger: الإعدادات ← الأساسي، وتأكد إن المدونة مش محذوفة ولا معلّقة، وافتح كل صفحة من قائمة الصفحات."},{"id":"1.2","stage":1,"title":"HTTPS وشهادة SSL سليمة","status":"pass","evidence":"https status=200 error=none","blocker":true,"fix":"Blogger: الإعدادات ← HTTPS ← متاح: مفعّل."},{"id":"1.3","stage":1,"title":"إصدار أساسي موحد للدومين","status":"pass","evidence":"www.unmundoexplicado.blogspot.com status=0 final=https://www.unmundoexplicado.blogspot.com/","blocker":false,"fix":"Blogger: عنوان المدونة في الإعدادات هو المصدر الوحيد؛ شيل أي دومين مخصص مكرر."},{"id":"1.4","stage":1,"title":"روابط HTTP تحول إلى HTTPS","status":"pass","evidence":"http -> 200 https://unmundoexplicado.blogspot.com/","blocker":true,"fix":"Blogger: الإعدادات ← HTTPS ← إعادة التوجيه: مفعّل."},{"id":"1.5","stage":1,"title":"لا توجد حلقات تحويل","status":"pass","evidence":"سلسلة التحويل: [0]","blocker":false,"fix":"Blogger: شيل الدومين المخصص المكرر أو إعداد HTTPS المتعارض."},{"id":"1.6","stage":1,"title":"السيرفر مستقر بلا أخطاء 5xx","status":"pass","evidence":"5xx=0 من 6 طلب","blocker":false,"fix":"Blogger: أخطاء 5xx من المنصة نفسها؛ أعد الفحص بعد ساعة وسجّل النتيجة."},{"id":"1.7","stage":1,"title":"الصفحات المهمة تعيد 200","status":"not measured","evidence":"الرئيسية 200 · الصفحات [429, 429, 429, 429, 429, 429, 200, 200, 429, 429, 429, 200, 200, 429, 429, 429, 200] · sitemap ok","blocker":true,"fix":"Blogger: تأكد إن كل مقال منشور (مش مسودة) وإن sitemap.xml بيرجع 200."},{"id":"1.8","stage":1,"title":"لا صفحات أساسية تتطلب تسجيل دخول","status":"pass","evidence":"401/403=[]","blocker":true,"fix":"Blogger: الإعدادات ← الخصوصية ← «مرئي لمحركات البحث»: مفعّل، والمدونة مش خاصة."},{"id":"2.1","stage":2,"title":"robots.txt موجود أو إعداداته صحيحة","status":"pass","evidence":"مفيش robots.txt (404) ومفيش أي حجب — الافتراضي سماح","blocker":false,"fix":"Blogger: robots.txt بيتولد تلقائيًا؛ إعدادات ← برامج الزحف: متحطش robots مخصص بيمنع."},{"id":"2.2","stage":2,"title":"Robots.txt لا يمنع الصفحات المهمة","status":"pass","evidence":"Disallow=لا شيء","blocker":true,"fix":"Blogger: إعدادات ← برامج الزحف والفهرسة ← robots.txt مخصص: شيل أي Disallow: /."},{"id":"2.3","stage":2,"title":"لا يوجد Meta Noindex غير مقصود","status":"pass","evidence":"noindex على 0 صفحة مش مؤهلة من الأصل (مسموح) — مفيش صفحة مؤهلة عليها noindex","blocker":true,"fix":"Blogger: إعدادات ← برامج الزحف ← رؤوس robots مخصصة: شيل noindex، وتأكد إن المدونة مش خاصة."},{"id":"2.4","stage":2,"title":"لا يوجد X-Robots-Tag مانع","status":"pass","evidence":"X-Robots-Tag noindex=0","blocker":true,"fix":"Blogger: مش بيتحكم فيه من المدونة؛ لو ظهر فاتصل بالدعم أو غيّر الدومين المخصص."},{"id":"2.5","stage":2,"title":"Googlebot يصل إلى المحتوى الأساسي","status":"pass","evidence":"Googlebot status=200 bytes=117920 من 117920","blocker":true,"fix":"Blogger: شيل أي حجب جغرافي أو تحقق قبل المحتوى، وتأكد إن التعليقات مش بتخفي النص."},{"id":"2.6","stage":2,"title":"المحتوى الأساسي يظهر لمحرك البحث","status":"pass","evidence":"كلمات HTML الخام=11884 (لو الصفحة SPA يبقى محتاج تنفيذ JS)","blocker":true,"fix":"Blogger: المحتوى في HTML أصلًا؛ لو الصفحة بتعتمد على جافاسكربت خارجي انقل النص للقالب."},{"id":"2.7","stage":2,"title":"لا توجد أخطاء Canonical","status":"pass","evidence":"ناقص=لا · هوست مختلف=لا","blocker":true,"fix":"Blogger: canonical بيتولد تلقائي؛ متحطش canonical يدوي على دومين تاني في القالب."},{"id":"2.8","stage":2,"title":"كل صفحة أساسية تستخدم Canonical صحيح","status":"pass","evidence":"canonical مختلف: لا شيء","blocker":true,"fix":"Blogger: لو canonical بيشاور على نسخة www والرابط بدونها، ظبط إعداد الدومين."},{"id":"2.9","stage":2,"title":"لا صفحات مهمة محجوبة بإعدادات المنصة","status":"pass","evidence":"تركيب 2.3+2.4+robots+sitemap","blocker":true,"fix":"Blogger: راجع الخصوصية وبرامج الزحف مع بعض؛ أي تعارض بينهم بيسد الفهرسة."},{"id":"3.1","stage":3,"title":"يوجد Sitemap صحيح","status":"pass","evidence":"ملفات [200] · روابط 14","blocker":false,"fix":"Blogger: sitemap.xml بيتولد تلقائي؛ اتأكد إنه بيرجع 200 وفيه المقالات."},{"id":"3.2","stage":3,"title":"Sitemap يحتوي على الصفحات الأساسية فقط","status":"pass","evidence":"روابط غير محتوى=لا · مكرر=0","blocker":false,"fix":"Blogger: استخدم /sitemap.xml الأساسي، وشيل خرائط الصفحات اليدوية الزايدة."},{"id":"3.3","stage":3,"title":"الصفحات المهمة مرتبطة بروابط داخلية","status":"pass","evidence":"روابط داخلية لكل صفحة=[7, 7, 7, 7, 7]","blocker":false,"fix":"Blogger: ضيف في كل مقال 3-5 روابط لمقالات تانية في نفس المدونة + رابط الرئيسية."},{"id":"3.4","stage":3,"title":"لا توجد صفحات يتيمة مهمة","status":"pass","evidence":"10/10 من أحدث روابط الخريطة ليها رابط داخلي","blocker":false,"fix":"Blogger: الصفحات الثابتة بتحتاج لينك في القائمة أو الفوتر."},{"id":"3.5","stage":3,"title":"لا توجد روابط داخلية مكسورة","status":"fail","evidence":"فحص 15 داخلي + 35 خارجي · ميت=['ps://oceanservice.noaa.gov/facts/skyblue.html'] · غير متحقق(حجب/رفض بوت)=8 · نطاقات بترفض البوتات=لا","blocker":false,"fix":"Blogger: شيل الروابط المكسورة أو صحّح مسارها."},{"id":"3.6","stage":3,"title":"لا توجد سلاسل تحويلات طويلة","status":"pass","evidence":"عدد القفزات=0","blocker":false,"fix":"Blogger: اختار إعداد دومين واحد وHTTPS واحد بس."},{"id":"3.7","stage":3,"title":"روابط URL واضحة وثابتة","status":"pass","evidence":"روابط مولّدة/باراميتر=لا","blocker":false,"fix":"للمدونات غير العربية: إعدادات المقال ← رابط مخصص، استخدم كلمة مفتاحية بدل الرقم. المدونة العربية التي عناوين مقالاتها بالعربية: لا يلزم تغيير الرابط المولّد."},{"id":"3.8","stage":3,"title":"صفحات الفلاتر والبحث لا تنشئ تكرارًا","status":"fail","evidence":"/search محجوب=False","blocker":false,"fix":"Blogger: robots الافتراضي بيحجب /search؛ متشيلهوش."},{"id":"3.9","stage":3,"title":"التصنيفات والأقسام منظمة","status":"fail","evidence":"مفيش تصنيفات مربوطة من المقالات","blocker":false,"fix":"Blogger: استخدم Labels وحط ليها روابط ظاهرة."},{"id":"3.10","stage":3,"title":"توجد صفحة 404 مناسبة","status":"pass","evidence":"404 status=404 · صفحة بهوية الموقع=True","blocker":false,"fix":"Blogger: الإعدادات ← الأخطاء والتحويلات ← صفحة 404 مخصصة."},{"id":"4.1","stage":4,"title":"كل صفحة لها Title فريد","status":"pass","evidence":"6 عنوان مميز من 6","blocker":false,"fix":"Blogger: عدّل عنوان كل مقال؛ متسيبش عنوان القالب الافتراضي."},{"id":"4.2","stage":4,"title":"كل صفحة مهمة لها Meta Description مناسب","status":"pass","evidence":"وصف ناقص/قصير على: لا شيء","blocker":false,"fix":"Blogger: الإعدادات ← ميتا الوسوم ← تفعيل وصف البحث، ووصف لكل مقال."},{"id":"4.3","stage":4,"title":"يوجد H1 واضح","status":"pass","evidence":"صفحات مش فيها H1 واحد: لا شيء","blocker":false,"fix":"Blogger: عنوان المقال H1، ومتشيلهوش من القالب."},{"id":"4.4","stage":4,"title":"العناوين H2 وH3 منظمة","status":"pass","evidence":"H2/H3 لكل صفحة=[(12, 9), (12, 10), (13, 10), (12, 10), (13, 10)]","blocker":false,"fix":"Blogger: استخدم H2 للأقسام وH3 للتفريعات."},{"id":"4.5","stage":4,"title":"المحتوى أصلي ويقدم قيمة","status":"pass","evidence":"كلمات=[2047, 2274, 2300, 2267, 2047] · نصوص مكررة=0","blocker":false,"fix":"Blogger: أعد كتابة أو استكمل المقال؛ مفيش لصق من مصدر."},{"id":"4.6","stage":4,"title":"المحتوى يجيب عن نية البحث","status":"not measured","evidence":"نية البحث تحتاج مراجعة تحريرية؛ القياس الآلي مش دليل","blocker":false,"fix":"Blogger: راجع المقال بعين السائل: إجابة مباشرة في أول فقرة."},{"id":"4.7","stage":4,"title":"لا توجد صفحات فارغة","status":"pass","evidence":"صفحات تحت 300 كلمة=لا شيء","blocker":false,"fix":"Blogger: احذف الصفحات الفارغة أو ادمجها."},{"id":"4.8","stage":4,"title":"لا توجد مقالات منسوخة","status":"pass","evidence":"نصوص متطابقة بين الصفحات=0","blocker":false,"fix":"Blogger: اكتب محتوى مختلف لكل مقال، حتى لو نفس الموضوع."},{"id":"4.9","stage":4,"title":"الصور محسنة ولها Alt وصفي","status":"fail","evidence":"صور بـalt وصفي=6/20","blocker":false,"fix":"Blogger: في محرر المقال، اضغط الصورة ← خصائص ← نص بديل وصفي."},{"id":"4.10","stage":4,"title":"توجد روابط داخلية ذات صلة","status":"pass","evidence":"روابط داخلية لكل مقال=[7, 7, 7, 7, 7]","blocker":false,"fix":"Blogger: ضيف 3 روابط لمقالات مرتبطة في نفس الموضوع."},{"id":"4.11","stage":4,"title":"معلومات الكاتب أو الجهة الناشرة","status":"pass","evidence":"اسم كاتب/جهة ناشرة في schema أو رابط عن الموقع","blocker":false,"fix":"Blogger: أضف صفحة «من نحن» واربطها، واسم الكاتب في المقال."},{"id":"4.12","stage":4,"title":"مصادر موثوقة للموضوعات","status":"pass","evidence":"روابط خارجية لكل مقال=[18, 17, 17, 19, 18]","blocker":false,"fix":"Blogger: ضيف مصدر واحد على الأقل لكل مقال، ورابط لصفحة المصدر."},{"id":"5.1","stage":5,"title":"الموقع متوافق مع الهواتف","status":"pass","evidence":"viewport='width=device-width, initial-scale=1'","blocker":false,"fix":"Blogger: القالب لازم يكون فيه وسم viewport؛ اختار قالب متجاوب."},{"id":"5.2","stage":5,"title":"المحتوى الأساسي متاح على نسخة الهاتف","status":"pass","evidence":"موبايل status=200 كلمات=17536 مقابل 208","blocker":false,"fix":"Blogger: شيل أي بلوك «مش متاح على الموبايل» أو عناصر مخفية بالكامل."},{"id":"5.3","stage":5,"title":"الصفحات سهلة الاستخدام والتنقل","status":"pass","evidence":"روابط تنقل=9 · روابط داخلية=5","blocker":false,"fix":"Blogger: فعّل قائمة تنقل أو صفحات في الهيدر."},{"id":"5.4","stage":5,"title":"الصور مضغوطة","status":"fail","evidence":"أحجام=[149, 44, 113, 391, 131] كيلوبايت · أكبر من 250=1","blocker":false,"fix":"Blogger: اضغط الصورة قبل الرفع (WebP أو JPEG بجودة 80)."},{"id":"5.5","stage":5,"title":"لا توجد ملفات تعطل تحميل المحتوى","status":"pass","evidence":"سكربتات رأس=1 · ستايلات=3","blocker":false,"fix":"Blogger: شيل الأدوات الزايدة من القالب، وخلي السكربتات defer."},{"id":"5.6","stage":5,"title":"LCP لا يتجاوز 2.5 ثانية","status":"not measured","evidence":"PageSpeed Insights مش متاح في التشغيل ده — القياس محتاج مصدر بيانات حقيقي","blocker":false,"fix":"Blogger: اضغط صورة الغلاف وامنع تحميل الخطوط الزايدة."},{"id":"5.7","stage":5,"title":"INP لا يتجاوز 200 مللي ثانية","status":"not measured","evidence":"PageSpeed Insights مش متاح في التشغيل ده — القياس محتاج مصدر بيانات حقيقي","blocker":false,"fix":"Blogger: قلل سكربتات الإعلانات في أول التحميل."},{"id":"5.8","stage":5,"title":"CLS لا يتجاوز 0.1","status":"not measured","evidence":"PageSpeed Insights مش متاح في التشغيل ده — القياس محتاج مصدر بيانات حقيقي","blocker":false,"fix":"Blogger: حدد أبعاد الصور والمساحات الثابتة للإعلانات."},{"id":"5.9","stage":5,"title":"لا توجد إعلانات أو نوافذ تحجب المحتوى","status":"not measured","evidence":"توقيعات نصية في HTML الخام=['monetag', 'interstitial']؛ لا تنفيذ JavaScript ولا قياس لظهور إعلان أو حجبه للمحتوى","blocker":false,"fix":"Blogger: شيل صيغ الإعلانات التداخلية (vignette / anchor / popunder) من AdSense."},{"id":"6.1","stage":6,"title":"صفحة من نحن موجودة عند الحاجة","status":"not measured","evidence":"صفحة من نحن: جزء من روابط الصفحات غير متحقق منه، لا أقدر أثبت الغياب","blocker":false,"fix":"Blogger: أنشئ صفحة /p/about.html واربطها في القائمة."},{"id":"6.2","stage":6,"title":"صفحة اتصل بنا أو وسيلة تواصل","status":"not measured","evidence":"صفحة تواصل: صفحة موجودة لكن الربط أو وسيلة التواصل غير متحققة بالكامل","blocker":false,"fix":"Blogger: أنشئ صفحة /p/contact.html."},{"id":"6.3","stage":6,"title":"سياسة الخصوصية موجودة عند الحاجة","status":"not measured","evidence":"سياسة الخصوصية: الصفحة الموجودة غير مربوطة، وفي صفحات خدمة أخرى غير متحققة؛ لا أحسم الفشل","blocker":false,"fix":"Blogger: أنشئ صفحة /p/privacy.html واربطها في الفوتر."},{"id":"6.4","stage":6,"title":"الشروط وإخلاء المسؤولية","status":"not measured","evidence":"شروط أو إخلاء مسؤولية: جزء من روابط الصفحات غير متحقق منه، لا أقدر أثبت الغياب","blocker":false,"fix":"Blogger: أنشئ صفحة /p/terms.html."},{"id":"6.5","stage":6,"title":"بيانات المؤسسة أو الكاتب واضحة","status":"pass","evidence":"بيانات كاتب/ناشر","blocker":false,"fix":"Blogger: اسم الكاتب في المقال وصفحة من نحن."},{"id":"6.6","stage":6,"title":"Schema مناسبة لنوع الصفحة","status":"pass","evidence":"أنواع schema=['BlogPosting', 'BreadcrumbList', 'ListItem', 'Organization', 'Person', 'WebSite']","blocker":false,"fix":"Blogger: ضيف JSON-LD نوعه BlogPosting في القالب."},{"id":"6.7","stage":6,"title":"لا توجد بيانات منظمة مضللة","status":"pass","evidence":"تقييمات في schema=لا","blocker":false,"fix":"Blogger: شيل أي AggregateRating مزود من قالب أو إضافة."},{"id":"6.8","stage":6,"title":"المعلومات التجارية متسقة","status":"na","evidence":"محتوى تجاري=مفيش","blocker":false,"fix":"Blogger: راجع أي سعر مكتوب في مقال وطابقه بمصدره."}],"pages":[{"url":"https://unmundoexplicado.blogspot.com/2026/12/que-es-la-escarcha.html","type":"blocked","type_label":"محجوبة — مش متقاسة","sitemap":"unmeasured","status":429,"eligible":false,"blocked":true,"reasons":[],"warnings":[{"id":"page.blocked","status":"not measured","title":"جوجل ردّ بحجب (429 / google.com/sorry) — الصفحة مش متقاسة، مش فاشلة","evidence":"status=429 بعد 3 محاولات backoff"}]},{"url":"https://unmundoexplicado.blogspot.com/search/label/escarcha","type":"blocked","type_label":"محجوبة — مش متقاسة","sitemap":"unmeasured","status":429,"eligible":false,"blocked":true,"reasons":[],"warnings":[{"id":"page.blocked","status":"not measured","title":"جوجل ردّ بحجب (429 / google.com/sorry) — الصفحة مش متقاسة، مش فاشلة","evidence":"status=429 بعد 3 محاولات backoff"}]},{"url":"https://unmundoexplicado.blogspot.com/search/label/invierno","type":"blocked","type_label":"محجوبة — مش متقاسة","sitemap":"unmeasured","status":429,"eligible":false,"blocked":true,"reasons":[],"warnings":[{"id":"page.blocked","status":"not measured","title":"جوجل ردّ بحجب (429 / google.com/sorry) — الصفحة مش متقاسة، مش فاشلة","evidence":"status=429 بعد 3 محاولات backoff"}]},{"url":"https://unmundoexplicado.blogspot.com/search/label/meteorolog%C3%ADa","type":"blocked","type_label":"محجوبة — مش متقاسة","sitemap":"unmeasured","status":429,"eligible":false,"blocked":true,"reasons":[],"warnings":[{"id":"page.blocked","status":"not measured","title":"جوجل ردّ بحجب (429 / google.com/sorry) — الصفحة مش متقاسة، مش فاشلة","evidence":"status=429 بعد 3 محاولات backoff"}]},{"url":"https://unmundoexplicado.blogspot.com/2026/12/por-que-casi-nunca-hay-niebla-cuando-el.html","type":"blocked","type_label":"محجوبة — مش متقاسة","sitemap":"unmeasured","status":429,"eligible":false,"blocked":true,"reasons":[],"warnings":[{"id":"page.blocked","status":"not measured","title":"جوجل ردّ بحجب (429 / google.com/sorry) — الصفحة مش متقاسة، مش فاشلة","evidence":"status=429 بعد 3 محاولات backoff"}]},{"url":"https://unmundoexplicado.blogspot.com/2026/12/cuanto-se-ha-calentado-el-mar.html","type":"blocked","type_label":"محجوبة — مش متقاسة","sitemap":"unmeasured","status":429,"eligible":false,"blocked":true,"reasons":[],"warnings":[{"id":"page.blocked","status":"not measured","title":"جوجل ردّ بحجب (429 / google.com/sorry) — الصفحة مش متقاسة، مش فاشلة","evidence":"status=429 بعد 3 محاولات backoff"}]},{"url":"https://unmundoexplicado.blogspot.com/2026/12/por-que-el-mar-parece-azul-si-el-agua.html","type":"article","type_label":"مقال","sitemap":"include_if_pass","status":200,"type_why":"قاعدة URL لبلوجر: ^/\\d{4}/\\d{2}/[^/]+\\.html$","eligible":true,"declared_type":null,"unclassified":false,"type_source":"url_rule","type_conflict":null,"passed_oq":12,"passed_oq_any":13,"body_words":1679,"excluded_words":{"lists":64,"tables":0,"captions":14,"headings":53,"cta":0,"sources":0,"other":48,"total":179},"words":2047,"words_independent":1897,"count_mismatch":true,"title":"Por qué el mar parece azul si el agua no tiene color | ONE WORLD","reasons":[],"warnings":[],"oq":{"oq.1":{"pass":true,"measured":true,"status":"pass","evidence":"كلمات المتن التحريري=1679 (الحد 1200) · مستثنى: قوايم 64، كابشن 14، عناوين 53، أخرى 48 (إجمالي 179)"},"oq.2":{"pass":true,"measured":true,"status":"pass","evidence":"مؤسسات=7 ['esa.int', 'gsu.edu', 'nasa.gov', 'noaa.gov', 'physicsclassroom.com', 'whoi.edu']"},"oq.3":{"pass":true,"measured":true,"status":"pass","evidence":"غير ويكيميديا=6 ['esa.int', 'gsu.edu', 'nasa.gov', 'noaa.gov', 'physicsclassroom.com', 'whoi.edu']"},"oq.4":{"pass":true,"measured":true,"status":"pass","evidence":"روابط داخلية=7 · رابط الرئيسية=True"},"oq.5":{"pass":true,"measured":true,"status":"pass","evidence":"جملة × أو ÷ بناتج=True"},"oq.5b":{"pass":true,"measured":true,"status":"pass","evidence":"جملة بأي عملية بناتج=True"},"oq.6":{"pass":true,"measured":true,"status":"pass","evidence":"روابط ميتة (داخلي+خارجي)=لا"},"oq.7":{"pass":true,"measured":true,"status":"pass","evidence":"روابط داخلة=3 (قياس جزئي — مش دليل يتامى)"},"oq.8":{"pass":true,"measured":true,"status":"pass","evidence":"تكرار العنوان=1"},"oq.9":{"pass":true,"measured":true,"status":"pass","evidence":"canonical=https://unmundoexplicado.blogspot.com/2026/12/por-que-el-mar-parece-azul-si-el-agua.html"},"oq.10":{"pass":true,"measured":true,"status":"pass","evidence":"lang=es dir=ltr"},"oq.11":{"pass":true,"measured":true,"status":"pass","evidence":"مصادر مميزة=12 · نطاقات فوق السقف 1=صفر"},"oq.12":{"pass":true,"measured":true,"status":"pass","evidence":"شكل واحد بـalt وصفي=True · صور=3 (المعلومة والترخيص مراجعة بشرية)"}},"calc_review":[{"sentence":"mna de agua de 100 metros absorbe el rojo en 10 metros, el azul que sobrevive recorre 100 ÷ 10 = 10 veces más distancia, un cálculo mío para dar escala a la idea de absorción select","numbers":["100","10","100","10","10"],"units":[],"sign":"=","ops":["÷"]},{"sentence":"El paso intermedio de la cuenta aclara por qué el exponente cuatro pesa tanto: 700 ÷ 450 = 1,55, y 1,55 × 1,55 = 2,4, que al cuadrado da 5,76, cerca del 5,9 que se cita","numbers":["700","450","1,55,","1,55","1,55","2,4,","5,76,","5,9"],"units":[],"sign":"=","ops":["×","÷"]},{"sentence":"com ¿Por qué casi nunca hay niebla cuando el suelo está nevado? Nuestro cálculo: 5,9 × 100 = 590 % — el azul se dispersa casi seis veces más que el rojo","numbers":["5,9","100","590"],"units":["%"],"sign":"=","ops":["×"]}],"checks":{"oq.1":true,"oq.2":true,"oq.3":true,"oq.4":true,"oq.5":true,"oq.5b":true,"oq.6":true,"oq.7":true,"oq.8":true,"oq.9":true,"oq.10":true,"oq.11":true,"oq.12":true},"core":["oq.1","oq.2","oq.3","oq.4","oq.5","oq.6","oq.7","oq.8","oq.9","oq.10","oq.11","oq.12"]},{"url":"https://unmundoexplicado.blogspot.com/2026/12/por-que-hace-mas-frio-en-la-montana.html","type":"article","type_label":"مقال","sitemap":"include_if_pass","status":200,"type_why":"قاعدة URL لبلوجر: ^/\\d{4}/\\d{2}/[^/]+\\.html$","eligible":true,"declared_type":null,"unclassified":false,"type_source":"url_rule","type_conflict":null,"passed_oq":12,"passed_oq_any":13,"body_words":1809,"excluded_words":{"lists":91,"tables":0,"captions":9,"headings":45,"cta":0,"sources":0,"other":48,"total":193},"words":2274,"words_independent":2034,"count_mismatch":true,"title":"¿Por qué hace más frío en la montaña? | ONE WORLD","reasons":[],"warnings":[],"oq":{"oq.1":{"pass":true,"measured":true,"status":"pass","evidence":"كلمات المتن التحريري=1809 (الحد 1200) · مستثنى: قوايم 91، كابشن 9، عناوين 45، أخرى 48 (إجمالي 193)"},"oq.2":{"pass":true,"measured":true,"status":"pass","evidence":"مؤسسات=6 ['admin.ch', 'colostate.edu', 'libretexts.org', 'psu.edu', 'ucar.edu', 'wikimedia.org']"},"oq.3":{"pass":true,"measured":true,"status":"pass","evidence":"غير ويكيميديا=5 ['admin.ch', 'colostate.edu', 'libretexts.org', 'psu.edu', 'ucar.edu']"},"oq.4":{"pass":true,"measured":true,"status":"pass","evidence":"روابط داخلية=7 · رابط الرئيسية=True"},"oq.5":{"pass":true,"measured":true,"status":"pass","evidence":"جملة × أو ÷ بناتج=True"},"oq.5b":{"pass":true,"measured":true,"status":"pass","evidence":"جملة بأي عملية بناتج=True"},"oq.6":{"pass":true,"measured":true,"status":"pass","evidence":"روابط ميتة (داخلي+خارجي)=لا"},"oq.7":{"pass":true,"measured":true,"status":"pass","evidence":"روابط داخلة=2 (قياس جزئي — مش دليل يتامى)"},"oq.8":{"pass":true,"measured":true,"status":"pass","evidence":"تكرار العنوان=1"},"oq.9":{"pass":true,"measured":true,"status":"pass","evidence":"canonical=https://unmundoexplicado.blogspot.com/2026/12/por-que-hace-mas-frio-en-la-montana.html"},"oq.10":{"pass":true,"measured":true,"status":"pass","evidence":"lang=es dir=ltr"},"oq.11":{"pass":true,"measured":true,"status":"pass","evidence":"مصادر مميزة=11 · نطاقات فوق السقف 1=صفر"},"oq.12":{"pass":true,"measured":true,"status":"pass","evidence":"شكل واحد بـalt وصفي=True · صور=4 (المعلومة والترخيص مراجعة بشرية)"}},"calc_review":[{"sentence":"Esa resta es mía: 6,5 × 2 = 13","numbers":["6,5","2","13"],"units":[],"sign":"=","ops":["×"]},{"sentence":"Atmospheric Stability and Lapse Rates (Γ d = 9,8 K·km -1 ; media troposférica 6,5 K·km -1 )","numbers":["9,8","1","6,5","1"],"units":[],"sign":"=","ops":[]},{"sentence":"Con 2.000 metros de desnivel son 2.000 ÷ 100 = 20 grados menos, un cálculo mío para dar escala","numbers":["2.000","2.000","100","20"],"units":[],"sign":"=","ops":["÷"]}],"checks":{"oq.1":true,"oq.2":true,"oq.3":true,"oq.4":true,"oq.5":true,"oq.5b":true,"oq.6":true,"oq.7":true,"oq.8":true,"oq.9":true,"oq.10":true,"oq.11":true,"oq.12":true},"core":["oq.1","oq.2","oq.3","oq.4","oq.5","oq.6","oq.7","oq.8","oq.9","oq.10","oq.11","oq.12"]},{"url":"https://unmundoexplicado.blogspot.com/2026/12/por-que-las-nubes-son-blancas-si-el.html","type":"blocked","type_label":"محجوبة — مش متقاسة","sitemap":"unmeasured","status":429,"eligible":false,"blocked":true,"reasons":[],"warnings":[{"id":"page.blocked","status":"not measured","title":"جوجل ردّ بحجب (429 / google.com/sorry) — الصفحة مش متقاسة، مش فاشلة","evidence":"status=429 بعد 3 محاولات backoff"}]},{"url":"https://unmundoexplicado.blogspot.com/2026/12/por-que-las-olas-rompen-en-la-orilla.html","type":"blocked","type_label":"محجوبة — مش متقاسة","sitemap":"unmeasured","status":429,"eligible":false,"blocked":true,"reasons":[],"warnings":[{"id":"page.blocked","status":"not measured","title":"جوجل ردّ بحجب (429 / google.com/sorry) — الصفحة مش متقاسة، مش فاشلة","evidence":"status=429 بعد 3 محاولات backoff"}]},{"url":"https://unmundoexplicado.blogspot.com/2026/12/es-normal-que-granice-en-verano.html","type":"blocked","type_label":"محجوبة — مش متقاسة","sitemap":"unmeasured","status":429,"eligible":false,"blocked":true,"reasons":[],"warnings":[{"id":"page.blocked","status":"not measured","title":"جوجل ردّ بحجب (429 / google.com/sorry) — الصفحة مش متقاسة، مش فاشلة","evidence":"status=429 بعد 3 محاولات backoff"}]},{"url":"https://unmundoexplicado.blogspot.com/2026/12/hace-menos-frio-cuando-nieva.html","type":"article","type_label":"مقال","sitemap":"include_if_pass","status":200,"type_why":"قاعدة URL لبلوجر: ^/\\d{4}/\\d{2}/[^/]+\\.html$","eligible":true,"declared_type":null,"unclassified":false,"type_source":"url_rule","type_conflict":null,"passed_oq":12,"passed_oq_any":13,"body_words":1862,"excluded_words":{"lists":84,"tables":0,"captions":12,"headings":59,"cta":0,"sources":0,"other":48,"total":203},"words":2300,"words_independent":2084,"count_mismatch":true,"title":"¿Hace menos frío cuando nieva? | ONE WORLD","reasons":[],"warnings":[],"oq":{"oq.1":{"pass":true,"measured":true,"status":"pass","evidence":"كلمات المتن التحريري=1862 (الحد 1200) · مستثنى: قوايم 84، كابشن 12، عناوين 59، أخرى 48 (إجمالي 203)"},"oq.2":{"pass":true,"measured":true,"status":"pass","evidence":"مؤسسات=6 ['colorado.edu', 'libretexts.org', 'noaa.gov', 'utah.edu', 'wikimedia.org', 'wisc.edu']"},"oq.3":{"pass":true,"measured":true,"status":"pass","evidence":"غير ويكيميديا=5 ['colorado.edu', 'libretexts.org', 'noaa.gov', 'utah.edu', 'wisc.edu']"},"oq.4":{"pass":true,"measured":true,"status":"pass","evidence":"روابط داخلية=7 · رابط الرئيسية=True"},"oq.5":{"pass":true,"measured":true,"status":"pass","evidence":"جملة × أو ÷ بناتج=True"},"oq.5b":{"pass":true,"measured":true,"status":"pass","evidence":"جملة بأي عملية بناتج=True"},"oq.6":{"pass":true,"measured":true,"status":"pass","evidence":"روابط ميتة (داخلي+خارجي)=لا"},"oq.7":{"pass":true,"measured":true,"status":"pass","evidence":"روابط داخلة=1 (قياس جزئي — مش دليل يتامى)"},"oq.8":{"pass":true,"measured":true,"status":"pass","evidence":"تكرار العنوان=1"},"oq.9":{"pass":true,"measured":true,"status":"pass","evidence":"canonical=https://unmundoexplicado.blogspot.com/2026/12/hace-menos-frio-cuando-nieva.html"},"oq.10":{"pass":true,"measured":true,"status":"pass","evidence":"lang=es dir=ltr"},"oq.11":{"pass":true,"measured":true,"status":"pass","evidence":"مصادر مميزة=11 · نطاقات فوق السقف 1=صفر"},"oq.12":{"pass":true,"measured":true,"status":"pass","evidence":"شكل واحد بـalt وصفي=True · صور=4 (المعلومة والترخيص مراجعة بشرية)"}},"calc_review":[{"sentence":"Atmospheric Processes and Phenomena: Latent Heat (L f = 3,34 × 10 5 J·kg -1 )","numbers":["3,34","10","5","1"],"units":[],"sign":"=","ops":["×"]},{"sentence":"Con 20 cm sobre una azotea de 50 metros cuadrados son 20 × 50 = 1.000 litros, un cálculo mío para dar idea del peso","numbers":["20","50","20","50","1.000"],"units":[],"sign":"=","ops":["×"]}],"checks":{"oq.1":true,"oq.2":true,"oq.3":true,"oq.4":true,"oq.5":true,"oq.5b":true,"oq.6":true,"oq.7":true,"oq.8":true,"oq.9":true,"oq.10":true,"oq.11":true,"oq.12":true},"core":["oq.1","oq.2","oq.3","oq.4","oq.5","oq.6","oq.7","oq.8","oq.9","oq.10","oq.11","oq.12"]},{"url":"https://unmundoexplicado.blogspot.com/2026/12/por-que-llega-polvo-del-sahara-espana.html","type":"article","type_label":"مقال","sitemap":"include_if_pass","status":200,"type_why":"قاعدة URL لبلوجر: ^/\\d{4}/\\d{2}/[^/]+\\.html$","eligible":true,"declared_type":null,"unclassified":false,"type_source":"url_rule","type_conflict":null,"passed_oq":12,"passed_oq_any":13,"body_words":1806,"excluded_words":{"lists":92,"tables":0,"captions":17,"headings":38,"cta":0,"sources":0,"other":48,"total":195},"words":2267,"words_independent":2018,"count_mismatch":true,"title":"¿Por qué llega polvo del Sahara a España? | ONE WORLD","reasons":[],"warnings":[],"oq":{"oq.1":{"pass":true,"measured":true,"status":"pass","evidence":"كلمات المتن التحريري=1806 (الحد 1200) · مستثنى: قوايم 92، كابشن 17، عناوين 38، أخرى 48 (إجمالي 195)"},"oq.2":{"pass":true,"measured":true,"status":"pass","evidence":"مؤسسات=8 ['copernicus.eu', 'copernicus.org', 'esa.int', 'mdpi.com', 'nasa.gov', 'wikimedia.org']"},"oq.3":{"pass":true,"measured":true,"status":"pass","evidence":"غير ويكيميديا=7 ['copernicus.eu', 'copernicus.org', 'esa.int', 'mdpi.com', 'nasa.gov', 'wiley.com']"},"oq.4":{"pass":true,"measured":true,"status":"pass","evidence":"روابط داخلية=7 · رابط الرئيسية=True"},"oq.5":{"pass":true,"measured":true,"status":"pass","evidence":"جملة × أو ÷ بناتج=True"},"oq.5b":{"pass":true,"measured":true,"status":"pass","evidence":"جملة بأي عملية بناتج=True"},"oq.6":{"pass":true,"measured":true,"status":"pass","evidence":"روابط ميتة (داخلي+خارجي)=لا"},"oq.7":{"pass":true,"measured":true,"status":"pass","evidence":"روابط داخلة=1 (قياس جزئي — مش دليل يتامى)"},"oq.8":{"pass":true,"measured":true,"status":"pass","evidence":"تكرار العنوان=1"},"oq.9":{"pass":true,"measured":true,"status":"pass","evidence":"canonical=https://unmundoexplicado.blogspot.com/2026/12/por-que-llega-polvo-del-sahara-espana.html"},"oq.10":{"pass":true,"measured":true,"status":"pass","evidence":"lang=es dir=ltr"},"oq.11":{"pass":true,"measured":true,"status":"pass","evidence":"مصادر مميزة=13 · نطاقات فوق السقف 1=صفر"},"oq.12":{"pass":true,"measured":true,"status":"pass","evidence":"شكل واحد بـalt وصفي=True · صور=4 (المعلومة والترخيص مراجعة بشرية)"}},"calc_review":[{"sentence":"La cuenta sirve para ver la velocidad a escala humana: 75 km/h son 75 ÷ 60 = 1,25 kilómetros por minuto, así que una hora de calima desplaza el polvo lo mismo qu","numbers":["75","75","60","1,25"],"units":[],"sign":"=","ops":["÷"]},{"sentence":"Si un penacho recorre 3.000 km a 50 km/h, tarda 3.000 ÷ 50 = 60 horas en cruzar el Atlántico, un cálculo mío para situar la escala temporal del v","numbers":["3.000","50","3.000","50","60"],"units":[],"sign":"=","ops":["÷"]}],"checks":{"oq.1":true,"oq.2":true,"oq.3":true,"oq.4":true,"oq.5":true,"oq.5b":true,"oq.6":true,"oq.7":true,"oq.8":true,"oq.9":true,"oq.10":true,"oq.11":true,"oq.12":true},"core":["oq.1","oq.2","oq.3","oq.4","oq.5","oq.6","oq.7","oq.8","oq.9","oq.10","oq.11","oq.12"]},{"url":"https://unmundoexplicado.blogspot.com/2026/12/por-que-la-niebla-dura-dias-en-unos.html","type":"blocked","type_label":"محجوبة — مش متقاسة","sitemap":"unmeasured","status":429,"eligible":false,"blocked":true,"reasons":[],"warnings":[{"id":"page.blocked","status":"not measured","title":"جوجل ردّ بحجب (429 / google.com/sorry) — الصفحة مش متقاسة، مش فاشلة","evidence":"status=429 بعد 3 محاولات backoff"}]},{"url":"https://unmundoexplicado.blogspot.com/2026/12/por-que-el-mar-es-salado.html","type":"blocked","type_label":"محجوبة — مش متقاسة","sitemap":"unmeasured","status":429,"eligible":false,"blocked":true,"reasons":[],"warnings":[{"id":"page.blocked","status":"not measured","title":"جوجل ردّ بحجب (429 / google.com/sorry) — الصفحة مش متقاسة، مش فاشلة","evidence":"status=429 بعد 3 محاولات backoff"}]},{"url":"https://unmundoexplicado.blogspot.com/2026/12/por-que-hay-estaciones.html","type":"blocked","type_label":"محجوبة — مش متقاسة","sitemap":"unmeasured","status":429,"eligible":false,"blocked":true,"reasons":[],"warnings":[{"id":"page.blocked","status":"not measured","title":"جوجل ردّ بحجب (429 / google.com/sorry) — الصفحة مش متقاسة، مش فاشلة","evidence":"status=429 بعد 3 محاولات backoff"}]},{"url":"https://unmundoexplicado.blogspot.com/2026/12/por-que-el-cielo-es-azul.html","type":"article","type_label":"مقال","sitemap":"include_if_pass","status":200,"type_why":"قاعدة URL لبلوجر: ^/\\d{4}/\\d{2}/[^/]+\\.html$","eligible":false,"declared_type":null,"unclassified":false,"type_source":"url_rule","type_conflict":null,"passed_oq":11,"passed_oq_any":12,"body_words":1649,"excluded_words":{"lists":66,"tables":0,"captions":11,"headings":45,"cta":0,"sources":0,"other":48,"total":170},"words":2047,"words_independent":1870,"count_mismatch":true,"title":"Por qué el cielo es azul: la dispersión de la luz en la atmósfera | ONE WORLD","reasons":[{"id":"oq.6","title":"صفر روابط داخلية مكسورة","status":"fail","evidence":"روابط ميتة (داخلي+خارجي)=فيه"}],"warnings":[],"oq":{"oq.1":{"pass":true,"measured":true,"status":"pass","evidence":"كلمات المتن التحريري=1649 (الحد 1200) · مستثنى: قوايم 66، كابشن 11، عناوين 45، أخرى 48 (إجمالي 170)"},"oq.2":{"pass":true,"measured":true,"status":"pass","evidence":"مؤسسات=7 ['gsu.edu', 'nasa.gov', 'noaa.gov', 'physicsclassroom.com', 'sciencelearn.org.nz', 'whoi.edu']"},"oq.3":{"pass":true,"measured":true,"status":"pass","evidence":"غير ويكيميديا=6 ['gsu.edu', 'nasa.gov', 'noaa.gov', 'physicsclassroom.com', 'sciencelearn.org.nz', 'whoi.edu']"},"oq.4":{"pass":true,"measured":true,"status":"pass","evidence":"روابط داخلية=7 · رابط الرئيسية=True"},"oq.5":{"pass":true,"measured":true,"status":"pass","evidence":"جملة × أو ÷ بناتج=True"},"oq.5b":{"pass":true,"measured":true,"status":"pass","evidence":"جملة بأي عملية بناتج=True"},"oq.6":{"pass":false,"measured":true,"status":"fail","evidence":"روابط ميتة (داخلي+خارجي)=فيه"},"oq.7":{"pass":true,"measured":true,"status":"pass","evidence":"روابط داخلة=1 (قياس جزئي — مش دليل يتامى)"},"oq.8":{"pass":true,"measured":true,"status":"pass","evidence":"تكرار العنوان=1"},"oq.9":{"pass":true,"measured":true,"status":"pass","evidence":"canonical=https://unmundoexplicado.blogspot.com/2026/12/por-que-el-cielo-es-azul.html"},"oq.10":{"pass":true,"measured":true,"status":"pass","evidence":"lang=es dir=ltr"},"oq.11":{"pass":true,"measured":true,"status":"pass","evidence":"مصادر مميزة=12 · نطاقات فوق السقف 1=صفر"},"oq.12":{"pass":true,"measured":true,"status":"pass","evidence":"شكل واحد بـalt وصفي=True · صور=5 (المعلومة والترخيص مراجعة بشرية)"}},"calc_review":[{"sentence":"Si la dispersión azul es 5,5 veces mayor que la roja, la proporción es 5,5 ÷ 1 = 5,5, un cálculo mío sobre el orden de magnitud de esa diferencia","numbers":["5,5","5,5","1","5,5,"],"units":[],"sign":"=","ops":["÷"]},{"sentence":"com ¿Por qué casi nunca hay niebla cuando el suelo está nevado? Nuestro cálculo: (700 ÷ 450) = 155 %, y elevado a la cuarta = 590 % — el azul se dispersa casi seis veces más que","numbers":["700","450","155","590"],"units":["%"],"sign":"=","ops":["÷"]}],"checks":{"oq.1":true,"oq.2":true,"oq.3":true,"oq.4":true,"oq.5":true,"oq.5b":true,"oq.6":false,"oq.7":true,"oq.8":true,"oq.9":true,"oq.10":true,"oq.11":true,"oq.12":true},"core":["oq.1","oq.2","oq.3","oq.4","oq.5","oq.6","oq.7","oq.8","oq.9","oq.10","oq.11","oq.12"]}],"fingerprint":"6994b0b30d7d0761:14","spec_hash":"f50ca47a07f6b7ff"}
+{
+ "url": "https://unmundoexplicado.blogspot.com",
+ "platform": "blogger",
+ "checked_at": "2026-12-21T11:03:03+0000",
+ "checker_version": "1.10.13",
+ "pages_checked": 17,
+ "pages_discovered": 18,
+ "crawl": {
+  "found": 7,
+  "cut": true,
+  "seconds": 105.7,
+  "budget_s": 90,
+  "depth": 3
+ },
+ "google": {
+  "pass": 39,
+  "fail": 5,
+  "not_measured": 11,
+  "na": 1,
+  "pct": 88.6,
+  "band": {
+   "min": 80,
+   "key": "technically_ready",
+   "label": "جاهز تقنيًا"
+  },
+  "blockers": []
+ },
+ "overqualified": {
+  "pages": 5,
+  "scope": "مقالات بس (type=article)",
+  "pages_all12": 4,
+  "pct": 80.0,
+  "pages_all12_confirmed": 4,
+  "pages_all12_any_operator": 4,
+  "pct_any_operator": 80.0,
+  "note": "all12 = صفر بنود فاشلة بين البنود المقيسة؛ confirmed = ومفيش بند غير مقيس كمان."
+ },
+ "gate": {
+  "merged_number": "مفيش رقم مدمج بالقصد: النتيجة مفصولة بالنوع في by_type",
+  "articles": {
+   "pages": 5,
+   "eligible": 4,
+   "pct": 80.0
+  },
+  "index_pages": {
+   "pages": 0,
+   "eligible": 0,
+   "pct": null
+  },
+  "service_pages": 0,
+  "by_type": {
+   "blocked": {
+    "pages": 12,
+    "pass": 0,
+    "fail": 12,
+    "not_measured": 0,
+    "unclassified": 0,
+    "type_conflicts": 0,
+    "note": "pass + fail + not_measured = الصفحات المقيسة؛ not_measured مش pass: الرقم ناقص لحد المراجعة."
+   },
+   "article": {
+    "pages": 5,
+    "pass": 4,
+    "fail": 1,
+    "not_measured": 0,
+    "unclassified": 0,
+    "type_conflicts": 0,
+    "note": "pass + fail + not_measured = الصفحات المقيسة؛ not_measured مش pass: الرقم ناقص لحد المراجعة."
+   }
+  },
+  "blocked_pages": 12,
+  "not_yet_article": {
+   "count": 1,
+   "why": [
+    {
+     "url": "https://unmundoexplicado.blogspot.com/2026/12/por-que-el-cielo-es-azul.html",
+     "reasons": [
+      "oq.6"
+     ]
+    }
+   ]
+  },
+  "criteria": [
+   "oq.1",
+   "oq.2",
+   "oq.3",
+   "oq.4",
+   "oq.5b",
+   "oq.6",
+   "oq.7",
+   "oq.8",
+   "oq.9",
+   "oq.10",
+   "oq.11",
+   "oq.12"
+  ],
+  "site_blocker_fails": [],
+  "warnings_note": "أي بند غير مقيس بيظهر كتحذير ومش بيأهل الصفحة تلقائيًا — الأهلية بتتحسب على المقيس بس، والباقي بيظهر في الشاشة."
+ },
+ "items": [
+  {
+   "id": "1.1",
+   "stage": 1,
+   "title": "الموقع يعمل دون أخطاء",
+   "status": "not measured",
+   "evidence": "الرئيسية 200 · الصفحات [429, 429, 429, 429, 429, 429, 200, 200, 429, 429, 429, 200, 200, 429, 429, 429, 200] · 12 صفحة محجوبة 429 من جوجل: مش متقاسة مش فاشلة",
+   "blocker": true,
+   "fix": "Blogger: الإعدادات ← الأساسي، وتأكد إن المدونة مش محذوفة ولا معلّقة، وافتح كل صفحة من قائمة الصفحات."
+  },
+  {
+   "id": "1.2",
+   "stage": 1,
+   "title": "HTTPS وشهادة SSL سليمة",
+   "status": "pass",
+   "evidence": "https status=200 error=none",
+   "blocker": true,
+   "fix": "Blogger: الإعدادات ← HTTPS ← متاح: مفعّل."
+  },
+  {
+   "id": "1.3",
+   "stage": 1,
+   "title": "إصدار أساسي موحد للدومين",
+   "status": "pass",
+   "evidence": "www.unmundoexplicado.blogspot.com status=0 final=https://www.unmundoexplicado.blogspot.com/",
+   "blocker": false,
+   "fix": "Blogger: عنوان المدونة في الإعدادات هو المصدر الوحيد؛ شيل أي دومين مخصص مكرر."
+  },
+  {
+   "id": "1.4",
+   "stage": 1,
+   "title": "روابط HTTP تحول إلى HTTPS",
+   "status": "pass",
+   "evidence": "http -> 200 https://unmundoexplicado.blogspot.com/",
+   "blocker": true,
+   "fix": "Blogger: الإعدادات ← HTTPS ← إعادة التوجيه: مفعّل."
+  },
+  {
+   "id": "1.5",
+   "stage": 1,
+   "title": "لا توجد حلقات تحويل",
+   "status": "pass",
+   "evidence": "سلسلة التحويل: [0]",
+   "blocker": false,
+   "fix": "Blogger: شيل الدومين المخصص المكرر أو إعداد HTTPS المتعارض."
+  },
+  {
+   "id": "1.6",
+   "stage": 1,
+   "title": "السيرفر مستقر بلا أخطاء 5xx",
+   "status": "pass",
+   "evidence": "5xx=0 من 6 طلب",
+   "blocker": false,
+   "fix": "Blogger: أخطاء 5xx من المنصة نفسها؛ أعد الفحص بعد ساعة وسجّل النتيجة."
+  },
+  {
+   "id": "1.7",
+   "stage": 1,
+   "title": "الصفحات المهمة تعيد 200",
+   "status": "not measured",
+   "evidence": "الرئيسية 200 · الصفحات [429, 429, 429, 429, 429, 429, 200, 200, 429, 429, 429, 200, 200, 429, 429, 429, 200] · sitemap ok",
+   "blocker": true,
+   "fix": "Blogger: تأكد إن كل مقال منشور (مش مسودة) وإن sitemap.xml بيرجع 200."
+  },
+  {
+   "id": "1.8",
+   "stage": 1,
+   "title": "لا صفحات أساسية تتطلب تسجيل دخول",
+   "status": "pass",
+   "evidence": "401/403=[]",
+   "blocker": true,
+   "fix": "Blogger: الإعدادات ← الخصوصية ← «مرئي لمحركات البحث»: مفعّل، والمدونة مش خاصة."
+  },
+  {
+   "id": "2.1",
+   "stage": 2,
+   "title": "robots.txt موجود أو إعداداته صحيحة",
+   "status": "pass",
+   "evidence": "مفيش robots.txt (404) ومفيش أي حجب — الافتراضي سماح",
+   "blocker": false,
+   "fix": "Blogger: robots.txt بيتولد تلقائيًا؛ إعدادات ← برامج الزحف: متحطش robots مخصص بيمنع."
+  },
+  {
+   "id": "2.2",
+   "stage": 2,
+   "title": "Robots.txt لا يمنع الصفحات المهمة",
+   "status": "pass",
+   "evidence": "Disallow=لا شيء",
+   "blocker": true,
+   "fix": "Blogger: إعدادات ← برامج الزحف والفهرسة ← robots.txt مخصص: شيل أي Disallow: /."
+  },
+  {
+   "id": "2.3",
+   "stage": 2,
+   "title": "لا يوجد Meta Noindex غير مقصود",
+   "status": "pass",
+   "evidence": "noindex على 0 صفحة مش مؤهلة من الأصل (مسموح) — مفيش صفحة مؤهلة عليها noindex",
+   "blocker": true,
+   "fix": "Blogger: إعدادات ← برامج الزحف ← رؤوس robots مخصصة: شيل noindex، وتأكد إن المدونة مش خاصة."
+  },
+  {
+   "id": "2.4",
+   "stage": 2,
+   "title": "لا يوجد X-Robots-Tag مانع",
+   "status": "pass",
+   "evidence": "X-Robots-Tag noindex=0",
+   "blocker": true,
+   "fix": "Blogger: مش بيتحكم فيه من المدونة؛ لو ظهر فاتصل بالدعم أو غيّر الدومين المخصص."
+  },
+  {
+   "id": "2.5",
+   "stage": 2,
+   "title": "Googlebot يصل إلى المحتوى الأساسي",
+   "status": "pass",
+   "evidence": "Googlebot status=200 bytes=117920 من 117920",
+   "blocker": true,
+   "fix": "Blogger: شيل أي حجب جغرافي أو تحقق قبل المحتوى، وتأكد إن التعليقات مش بتخفي النص."
+  },
+  {
+   "id": "2.6",
+   "stage": 2,
+   "title": "المحتوى الأساسي يظهر لمحرك البحث",
+   "status": "pass",
+   "evidence": "كلمات HTML الخام=11884 (لو الصفحة SPA يبقى محتاج تنفيذ JS)",
+   "blocker": true,
+   "fix": "Blogger: المحتوى في HTML أصلًا؛ لو الصفحة بتعتمد على جافاسكربت خارجي انقل النص للقالب."
+  },
+  {
+   "id": "2.7",
+   "stage": 2,
+   "title": "لا توجد أخطاء Canonical",
+   "status": "pass",
+   "evidence": "ناقص=لا · هوست مختلف=لا",
+   "blocker": true,
+   "fix": "Blogger: canonical بيتولد تلقائي؛ متحطش canonical يدوي على دومين تاني في القالب."
+  },
+  {
+   "id": "2.8",
+   "stage": 2,
+   "title": "كل صفحة أساسية تستخدم Canonical صحيح",
+   "status": "pass",
+   "evidence": "canonical مختلف: لا شيء",
+   "blocker": true,
+   "fix": "Blogger: لو canonical بيشاور على نسخة www والرابط بدونها، ظبط إعداد الدومين."
+  },
+  {
+   "id": "2.9",
+   "stage": 2,
+   "title": "لا صفحات مهمة محجوبة بإعدادات المنصة",
+   "status": "pass",
+   "evidence": "تركيب 2.3+2.4+robots+sitemap",
+   "blocker": true,
+   "fix": "Blogger: راجع الخصوصية وبرامج الزحف مع بعض؛ أي تعارض بينهم بيسد الفهرسة."
+  },
+  {
+   "id": "3.1",
+   "stage": 3,
+   "title": "يوجد Sitemap صحيح",
+   "status": "pass",
+   "evidence": "ملفات [200] · روابط 14",
+   "blocker": false,
+   "fix": "Blogger: sitemap.xml بيتولد تلقائي؛ اتأكد إنه بيرجع 200 وفيه المقالات."
+  },
+  {
+   "id": "3.2",
+   "stage": 3,
+   "title": "Sitemap يحتوي على الصفحات الأساسية فقط",
+   "status": "pass",
+   "evidence": "روابط غير محتوى=لا · مكرر=0",
+   "blocker": false,
+   "fix": "Blogger: استخدم /sitemap.xml الأساسي، وشيل خرائط الصفحات اليدوية الزايدة."
+  },
+  {
+   "id": "3.3",
+   "stage": 3,
+   "title": "الصفحات المهمة مرتبطة بروابط داخلية",
+   "status": "pass",
+   "evidence": "روابط داخلية لكل صفحة=[7, 7, 7, 7, 7]",
+   "blocker": false,
+   "fix": "Blogger: ضيف في كل مقال 3-5 روابط لمقالات تانية في نفس المدونة + رابط الرئيسية."
+  },
+  {
+   "id": "3.4",
+   "stage": 3,
+   "title": "لا توجد صفحات يتيمة مهمة",
+   "status": "pass",
+   "evidence": "10/10 من أحدث روابط الخريطة ليها رابط داخلي",
+   "blocker": false,
+   "fix": "Blogger: الصفحات الثابتة بتحتاج لينك في القائمة أو الفوتر."
+  },
+  {
+   "id": "3.5",
+   "stage": 3,
+   "title": "لا توجد روابط داخلية مكسورة",
+   "status": "fail",
+   "evidence": "فحص 15 داخلي + 35 خارجي · ميت=['ps://oceanservice.noaa.gov/facts/skyblue.html'] · غير متحقق(حجب/رفض بوت)=8 · نطاقات بترفض البوتات=لا",
+   "blocker": false,
+   "fix": "Blogger: شيل الروابط المكسورة أو صحّح مسارها."
+  },
+  {
+   "id": "3.6",
+   "stage": 3,
+   "title": "لا توجد سلاسل تحويلات طويلة",
+   "status": "pass",
+   "evidence": "عدد القفزات=0",
+   "blocker": false,
+   "fix": "Blogger: اختار إعداد دومين واحد وHTTPS واحد بس."
+  },
+  {
+   "id": "3.7",
+   "stage": 3,
+   "title": "روابط URL واضحة وثابتة",
+   "status": "pass",
+   "evidence": "روابط مولّدة/باراميتر=لا",
+   "blocker": false,
+   "fix": "للمدونات غير العربية: إعدادات المقال ← رابط مخصص، استخدم كلمة مفتاحية بدل الرقم. المدونة العربية التي عناوين مقالاتها بالعربية: لا يلزم تغيير الرابط المولّد."
+  },
+  {
+   "id": "3.8",
+   "stage": 3,
+   "title": "صفحات الفلاتر والبحث لا تنشئ تكرارًا",
+   "status": "fail",
+   "evidence": "/search محجوب=False",
+   "blocker": false,
+   "fix": "Blogger: robots الافتراضي بيحجب /search؛ متشيلهوش."
+  },
+  {
+   "id": "3.9",
+   "stage": 3,
+   "title": "التصنيفات والأقسام منظمة",
+   "status": "fail",
+   "evidence": "مفيش تصنيفات مربوطة من المقالات",
+   "blocker": false,
+   "fix": "Blogger: استخدم Labels وحط ليها روابط ظاهرة."
+  },
+  {
+   "id": "3.10",
+   "stage": 3,
+   "title": "توجد صفحة 404 مناسبة",
+   "status": "pass",
+   "evidence": "404 status=404 · صفحة بهوية الموقع=True",
+   "blocker": false,
+   "fix": "Blogger: الإعدادات ← الأخطاء والتحويلات ← صفحة 404 مخصصة."
+  },
+  {
+   "id": "4.1",
+   "stage": 4,
+   "title": "كل صفحة لها Title فريد",
+   "status": "pass",
+   "evidence": "6 عنوان مميز من 6",
+   "blocker": false,
+   "fix": "Blogger: عدّل عنوان كل مقال؛ متسيبش عنوان القالب الافتراضي."
+  },
+  {
+   "id": "4.2",
+   "stage": 4,
+   "title": "كل صفحة مهمة لها Meta Description مناسب",
+   "status": "pass",
+   "evidence": "وصف ناقص/قصير على: لا شيء",
+   "blocker": false,
+   "fix": "Blogger: الإعدادات ← ميتا الوسوم ← تفعيل وصف البحث، ووصف لكل مقال."
+  },
+  {
+   "id": "4.3",
+   "stage": 4,
+   "title": "يوجد H1 واضح",
+   "status": "pass",
+   "evidence": "صفحات مش فيها H1 واحد: لا شيء",
+   "blocker": false,
+   "fix": "Blogger: عنوان المقال H1، ومتشيلهوش من القالب."
+  },
+  {
+   "id": "4.4",
+   "stage": 4,
+   "title": "العناوين H2 وH3 منظمة",
+   "status": "pass",
+   "evidence": "H2/H3 لكل صفحة=[(12, 9), (12, 10), (13, 10), (12, 10), (13, 10)]",
+   "blocker": false,
+   "fix": "Blogger: استخدم H2 للأقسام وH3 للتفريعات."
+  },
+  {
+   "id": "4.5",
+   "stage": 4,
+   "title": "المحتوى أصلي ويقدم قيمة",
+   "status": "pass",
+   "evidence": "كلمات=[2047, 2274, 2300, 2267, 2047] · نصوص مكررة=0",
+   "blocker": false,
+   "fix": "Blogger: أعد كتابة أو استكمل المقال؛ مفيش لصق من مصدر."
+  },
+  {
+   "id": "4.6",
+   "stage": 4,
+   "title": "المحتوى يجيب عن نية البحث",
+   "status": "not measured",
+   "evidence": "نية البحث تحتاج مراجعة تحريرية؛ القياس الآلي مش دليل",
+   "blocker": false,
+   "fix": "Blogger: راجع المقال بعين السائل: إجابة مباشرة في أول فقرة."
+  },
+  {
+   "id": "4.7",
+   "stage": 4,
+   "title": "لا توجد صفحات فارغة",
+   "status": "pass",
+   "evidence": "صفحات تحت 300 كلمة=لا شيء",
+   "blocker": false,
+   "fix": "Blogger: احذف الصفحات الفارغة أو ادمجها."
+  },
+  {
+   "id": "4.8",
+   "stage": 4,
+   "title": "لا توجد مقالات منسوخة",
+   "status": "pass",
+   "evidence": "نصوص متطابقة بين الصفحات=0",
+   "blocker": false,
+   "fix": "Blogger: اكتب محتوى مختلف لكل مقال، حتى لو نفس الموضوع."
+  },
+  {
+   "id": "4.9",
+   "stage": 4,
+   "title": "الصور محسنة ولها Alt وصفي",
+   "status": "fail",
+   "evidence": "صور بـalt وصفي=6/20",
+   "blocker": false,
+   "fix": "Blogger: في محرر المقال، اضغط الصورة ← خصائص ← نص بديل وصفي."
+  },
+  {
+   "id": "4.10",
+   "stage": 4,
+   "title": "توجد روابط داخلية ذات صلة",
+   "status": "pass",
+   "evidence": "روابط داخلية لكل مقال=[7, 7, 7, 7, 7]",
+   "blocker": false,
+   "fix": "Blogger: ضيف 3 روابط لمقالات مرتبطة في نفس الموضوع."
+  },
+  {
+   "id": "4.11",
+   "stage": 4,
+   "title": "معلومات الكاتب أو الجهة الناشرة",
+   "status": "pass",
+   "evidence": "اسم كاتب/جهة ناشرة في schema أو رابط عن الموقع",
+   "blocker": false,
+   "fix": "Blogger: أضف صفحة «من نحن» واربطها، واسم الكاتب في المقال."
+  },
+  {
+   "id": "4.12",
+   "stage": 4,
+   "title": "مصادر موثوقة للموضوعات",
+   "status": "pass",
+   "evidence": "روابط خارجية لكل مقال=[18, 17, 17, 19, 18]",
+   "blocker": false,
+   "fix": "Blogger: ضيف مصدر واحد على الأقل لكل مقال، ورابط لصفحة المصدر."
+  },
+  {
+   "id": "5.1",
+   "stage": 5,
+   "title": "الموقع متوافق مع الهواتف",
+   "status": "pass",
+   "evidence": "viewport='width=device-width, initial-scale=1'",
+   "blocker": false,
+   "fix": "Blogger: القالب لازم يكون فيه وسم viewport؛ اختار قالب متجاوب."
+  },
+  {
+   "id": "5.2",
+   "stage": 5,
+   "title": "المحتوى الأساسي متاح على نسخة الهاتف",
+   "status": "pass",
+   "evidence": "موبايل status=200 كلمات=17536 مقابل 208",
+   "blocker": false,
+   "fix": "Blogger: شيل أي بلوك «مش متاح على الموبايل» أو عناصر مخفية بالكامل."
+  },
+  {
+   "id": "5.3",
+   "stage": 5,
+   "title": "الصفحات سهلة الاستخدام والتنقل",
+   "status": "pass",
+   "evidence": "روابط تنقل=9 · روابط داخلية=5",
+   "blocker": false,
+   "fix": "Blogger: فعّل قائمة تنقل أو صفحات في الهيدر."
+  },
+  {
+   "id": "5.4",
+   "stage": 5,
+   "title": "الصور مضغوطة",
+   "status": "fail",
+   "evidence": "أحجام=[149, 44, 113, 391, 131] كيلوبايت · أكبر من 250=1",
+   "blocker": false,
+   "fix": "Blogger: اضغط الصورة قبل الرفع (WebP أو JPEG بجودة 80)."
+  },
+  {
+   "id": "5.5",
+   "stage": 5,
+   "title": "لا توجد ملفات تعطل تحميل المحتوى",
+   "status": "pass",
+   "evidence": "سكربتات رأس=1 · ستايلات=3",
+   "blocker": false,
+   "fix": "Blogger: شيل الأدوات الزايدة من القالب، وخلي السكربتات defer."
+  },
+  {
+   "id": "5.6",
+   "stage": 5,
+   "title": "LCP لا يتجاوز 2.5 ثانية",
+   "status": "not measured",
+   "evidence": "PageSpeed Insights مش متاح في التشغيل ده — القياس محتاج مصدر بيانات حقيقي",
+   "blocker": false,
+   "fix": "Blogger: اضغط صورة الغلاف وامنع تحميل الخطوط الزايدة."
+  },
+  {
+   "id": "5.7",
+   "stage": 5,
+   "title": "INP لا يتجاوز 200 مللي ثانية",
+   "status": "not measured",
+   "evidence": "PageSpeed Insights مش متاح في التشغيل ده — القياس محتاج مصدر بيانات حقيقي",
+   "blocker": false,
+   "fix": "Blogger: قلل سكربتات الإعلانات في أول التحميل."
+  },
+  {
+   "id": "5.8",
+   "stage": 5,
+   "title": "CLS لا يتجاوز 0.1",
+   "status": "not measured",
+   "evidence": "PageSpeed Insights مش متاح في التشغيل ده — القياس محتاج مصدر بيانات حقيقي",
+   "blocker": false,
+   "fix": "Blogger: حدد أبعاد الصور والمساحات الثابتة للإعلانات."
+  },
+  {
+   "id": "5.9",
+   "stage": 5,
+   "title": "لا توجد إعلانات أو نوافذ تحجب المحتوى",
+   "status": "not measured",
+   "evidence": "توقيعات نصية في HTML الخام=['monetag', 'interstitial']؛ لا تنفيذ JavaScript ولا قياس لظهور إعلان أو حجبه للمحتوى",
+   "blocker": false,
+   "fix": "Blogger: شيل صيغ الإعلانات التداخلية (vignette / anchor / popunder) من AdSense."
+  },
+  {
+   "id": "6.1",
+   "stage": 6,
+   "title": "صفحة من نحن موجودة عند الحاجة",
+   "status": "not measured",
+   "evidence": "صفحة من نحن: جزء من روابط الصفحات غير متحقق منه، لا أقدر أثبت الغياب",
+   "blocker": false,
+   "fix": "Blogger: أنشئ صفحة /p/about.html واربطها في القائمة."
+  },
+  {
+   "id": "6.2",
+   "stage": 6,
+   "title": "صفحة اتصل بنا أو وسيلة تواصل",
+   "status": "not measured",
+   "evidence": "صفحة تواصل: صفحة موجودة لكن الربط أو وسيلة التواصل غير متحققة بالكامل",
+   "blocker": false,
+   "fix": "Blogger: أنشئ صفحة /p/contact.html."
+  },
+  {
+   "id": "6.3",
+   "stage": 6,
+   "title": "سياسة الخصوصية موجودة عند الحاجة",
+   "status": "not measured",
+   "evidence": "سياسة الخصوصية: الصفحة الموجودة غير مربوطة، وفي صفحات خدمة أخرى غير متحققة؛ لا أحسم الفشل",
+   "blocker": false,
+   "fix": "Blogger: أنشئ صفحة /p/privacy.html واربطها في الفوتر."
+  },
+  {
+   "id": "6.4",
+   "stage": 6,
+   "title": "الشروط وإخلاء المسؤولية",
+   "status": "not measured",
+   "evidence": "شروط أو إخلاء مسؤولية: جزء من روابط الصفحات غير متحقق منه، لا أقدر أثبت الغياب",
+   "blocker": false,
+   "fix": "Blogger: أنشئ صفحة /p/terms.html."
+  },
+  {
+   "id": "6.5",
+   "stage": 6,
+   "title": "بيانات المؤسسة أو الكاتب واضحة",
+   "status": "pass",
+   "evidence": "بيانات كاتب/ناشر",
+   "blocker": false,
+   "fix": "Blogger: اسم الكاتب في المقال وصفحة من نحن."
+  },
+  {
+   "id": "6.6",
+   "stage": 6,
+   "title": "Schema مناسبة لنوع الصفحة",
+   "status": "pass",
+   "evidence": "أنواع schema=['BlogPosting', 'BreadcrumbList', 'ListItem', 'Organization', 'Person', 'WebSite']",
+   "blocker": false,
+   "fix": "Blogger: ضيف JSON-LD نوعه BlogPosting في القالب."
+  },
+  {
+   "id": "6.7",
+   "stage": 6,
+   "title": "لا توجد بيانات منظمة مضللة",
+   "status": "pass",
+   "evidence": "تقييمات في schema=لا",
+   "blocker": false,
+   "fix": "Blogger: شيل أي AggregateRating مزود من قالب أو إضافة."
+  },
+  {
+   "id": "6.8",
+   "stage": 6,
+   "title": "المعلومات التجارية متسقة",
+   "status": "na",
+   "evidence": "محتوى تجاري=مفيش",
+   "blocker": false,
+   "fix": "Blogger: راجع أي سعر مكتوب في مقال وطابقه بمصدره."
+  }
+ ],
+ "pages": [
+  {
+   "url": "https://unmundoexplicado.blogspot.com/2026/12/que-es-la-escarcha.html",
+   "type": "blocked",
+   "type_label": "محجوبة — مش متقاسة",
+   "sitemap": "unmeasured",
+   "status": 429,
+   "eligible": false,
+   "blocked": true,
+   "reasons": [],
+   "warnings": [
+    {
+     "id": "page.blocked",
+     "status": "not measured",
+     "title": "جوجل ردّ بحجب (429 / google.com/sorry) — الصفحة مش متقاسة، مش فاشلة",
+     "evidence": "status=429 بعد 3 محاولات backoff"
+    }
+   ]
+  },
+  {
+   "url": "https://unmundoexplicado.blogspot.com/search/label/escarcha",
+   "type": "blocked",
+   "type_label": "محجوبة — مش متقاسة",
+   "sitemap": "unmeasured",
+   "status": 429,
+   "eligible": false,
+   "blocked": true,
+   "reasons": [],
+   "warnings": [
+    {
+     "id": "page.blocked",
+     "status": "not measured",
+     "title": "جوجل ردّ بحجب (429 / google.com/sorry) — الصفحة مش متقاسة، مش فاشلة",
+     "evidence": "status=429 بعد 3 محاولات backoff"
+    }
+   ]
+  },
+  {
+   "url": "https://unmundoexplicado.blogspot.com/search/label/invierno",
+   "type": "blocked",
+   "type_label": "محجوبة — مش متقاسة",
+   "sitemap": "unmeasured",
+   "status": 429,
+   "eligible": false,
+   "blocked": true,
+   "reasons": [],
+   "warnings": [
+    {
+     "id": "page.blocked",
+     "status": "not measured",
+     "title": "جوجل ردّ بحجب (429 / google.com/sorry) — الصفحة مش متقاسة، مش فاشلة",
+     "evidence": "status=429 بعد 3 محاولات backoff"
+    }
+   ]
+  },
+  {
+   "url": "https://unmundoexplicado.blogspot.com/search/label/meteorolog%C3%ADa",
+   "type": "blocked",
+   "type_label": "محجوبة — مش متقاسة",
+   "sitemap": "unmeasured",
+   "status": 429,
+   "eligible": false,
+   "blocked": true,
+   "reasons": [],
+   "warnings": [
+    {
+     "id": "page.blocked",
+     "status": "not measured",
+     "title": "جوجل ردّ بحجب (429 / google.com/sorry) — الصفحة مش متقاسة، مش فاشلة",
+     "evidence": "status=429 بعد 3 محاولات backoff"
+    }
+   ]
+  },
+  {
+   "url": "https://unmundoexplicado.blogspot.com/2026/12/por-que-casi-nunca-hay-niebla-cuando-el.html",
+   "type": "blocked",
+   "type_label": "محجوبة — مش متقاسة",
+   "sitemap": "unmeasured",
+   "status": 429,
+   "eligible": false,
+   "blocked": true,
+   "reasons": [],
+   "warnings": [
+    {
+     "id": "page.blocked",
+     "status": "not measured",
+     "title": "جوجل ردّ بحجب (429 / google.com/sorry) — الصفحة مش متقاسة، مش فاشلة",
+     "evidence": "status=429 بعد 3 محاولات backoff"
+    }
+   ]
+  },
+  {
+   "url": "https://unmundoexplicado.blogspot.com/2026/12/cuanto-se-ha-calentado-el-mar.html",
+   "type": "blocked",
+   "type_label": "محجوبة — مش متقاسة",
+   "sitemap": "unmeasured",
+   "status": 429,
+   "eligible": false,
+   "blocked": true,
+   "reasons": [],
+   "warnings": [
+    {
+     "id": "page.blocked",
+     "status": "not measured",
+     "title": "جوجل ردّ بحجب (429 / google.com/sorry) — الصفحة مش متقاسة، مش فاشلة",
+     "evidence": "status=429 بعد 3 محاولات backoff"
+    }
+   ]
+  },
+  {
+   "url": "https://unmundoexplicado.blogspot.com/2026/12/por-que-el-mar-parece-azul-si-el-agua.html",
+   "type": "article",
+   "type_label": "مقال",
+   "sitemap": "include_if_pass",
+   "status": 200,
+   "type_why": "قاعدة URL لبلوجر: ^/\\d{4}/\\d{2}/[^/]+\\.html$",
+   "eligible": true,
+   "declared_type": null,
+   "unclassified": false,
+   "type_source": "url_rule",
+   "type_conflict": null,
+   "passed_oq": 12,
+   "passed_oq_any": 13,
+   "body_words": 1679,
+   "excluded_words": {
+    "lists": 64,
+    "tables": 0,
+    "captions": 14,
+    "headings": 53,
+    "cta": 0,
+    "sources": 0,
+    "other": 48,
+    "total": 179
+   },
+   "words": 2047,
+   "words_independent": 1897,
+   "count_mismatch": true,
+   "title": "Por qué el mar parece azul si el agua no tiene color | ONE WORLD",
+   "reasons": [],
+   "warnings": [],
+   "oq": {
+    "oq.1": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "كلمات المتن التحريري=1679 (الحد 1200) · مستثنى: قوايم 64، كابشن 14، عناوين 53، أخرى 48 (إجمالي 179)"
+    },
+    "oq.2": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "مؤسسات=7 ['esa.int', 'gsu.edu', 'nasa.gov', 'noaa.gov', 'physicsclassroom.com', 'whoi.edu']"
+    },
+    "oq.3": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "غير ويكيميديا=6 ['esa.int', 'gsu.edu', 'nasa.gov', 'noaa.gov', 'physicsclassroom.com', 'whoi.edu']"
+    },
+    "oq.4": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "روابط داخلية=7 · رابط الرئيسية=True"
+    },
+    "oq.5": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "جملة × أو ÷ بناتج=True"
+    },
+    "oq.5b": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "جملة بأي عملية بناتج=True"
+    },
+    "oq.6": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "روابط ميتة (داخلي+خارجي)=لا"
+    },
+    "oq.7": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "روابط داخلة=3 (قياس جزئي — مش دليل يتامى)"
+    },
+    "oq.8": {
+     "pass": true,
+     "evidence": "نفس العنوان على 1 موقع من 26 موقع متقاس"
+    },
+    "oq.9": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "canonical=https://unmundoexplicado.blogspot.com/2026/12/por-que-el-mar-parece-azul-si-el-agua.html"
+    },
+    "oq.10": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "lang=es dir=ltr"
+    },
+    "oq.11": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "مصادر مميزة=12 · نطاقات فوق السقف 1=صفر"
+    },
+    "oq.12": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "شكل واحد بـalt وصفي=True · صور=3 (المعلومة والترخيص مراجعة بشرية)"
+    }
+   },
+   "calc_review": [
+    {
+     "sentence": "mna de agua de 100 metros absorbe el rojo en 10 metros, el azul que sobrevive recorre 100 ÷ 10 = 10 veces más distancia, un cálculo mío para dar escala a la idea de absorción select",
+     "numbers": [
+      "100",
+      "10",
+      "100",
+      "10",
+      "10"
+     ],
+     "units": [],
+     "sign": "=",
+     "ops": [
+      "÷"
+     ]
+    },
+    {
+     "sentence": "El paso intermedio de la cuenta aclara por qué el exponente cuatro pesa tanto: 700 ÷ 450 = 1,55, y 1,55 × 1,55 = 2,4, que al cuadrado da 5,76, cerca del 5,9 que se cita",
+     "numbers": [
+      "700",
+      "450",
+      "1,55,",
+      "1,55",
+      "1,55",
+      "2,4,",
+      "5,76,",
+      "5,9"
+     ],
+     "units": [],
+     "sign": "=",
+     "ops": [
+      "×",
+      "÷"
+     ]
+    },
+    {
+     "sentence": "com ¿Por qué casi nunca hay niebla cuando el suelo está nevado? Nuestro cálculo: 5,9 × 100 = 590 % — el azul se dispersa casi seis veces más que el rojo",
+     "numbers": [
+      "5,9",
+      "100",
+      "590"
+     ],
+     "units": [
+      "%"
+     ],
+     "sign": "=",
+     "ops": [
+      "×"
+     ]
+    }
+   ],
+   "checks": {
+    "oq.1": true,
+    "oq.2": true,
+    "oq.3": true,
+    "oq.4": true,
+    "oq.5": true,
+    "oq.5b": true,
+    "oq.6": true,
+    "oq.7": true,
+    "oq.8": true,
+    "oq.9": true,
+    "oq.10": true,
+    "oq.11": true,
+    "oq.12": true
+   },
+   "core": [
+    "oq.1",
+    "oq.2",
+    "oq.3",
+    "oq.4",
+    "oq.5",
+    "oq.6",
+    "oq.7",
+    "oq.8",
+    "oq.9",
+    "oq.10",
+    "oq.11",
+    "oq.12"
+   ]
+  },
+  {
+   "url": "https://unmundoexplicado.blogspot.com/2026/12/por-que-hace-mas-frio-en-la-montana.html",
+   "type": "article",
+   "type_label": "مقال",
+   "sitemap": "include_if_pass",
+   "status": 200,
+   "type_why": "قاعدة URL لبلوجر: ^/\\d{4}/\\d{2}/[^/]+\\.html$",
+   "eligible": true,
+   "declared_type": null,
+   "unclassified": false,
+   "type_source": "url_rule",
+   "type_conflict": null,
+   "passed_oq": 12,
+   "passed_oq_any": 13,
+   "body_words": 1809,
+   "excluded_words": {
+    "lists": 91,
+    "tables": 0,
+    "captions": 9,
+    "headings": 45,
+    "cta": 0,
+    "sources": 0,
+    "other": 48,
+    "total": 193
+   },
+   "words": 2274,
+   "words_independent": 2034,
+   "count_mismatch": true,
+   "title": "¿Por qué hace más frío en la montaña? | ONE WORLD",
+   "reasons": [],
+   "warnings": [],
+   "oq": {
+    "oq.1": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "كلمات المتن التحريري=1809 (الحد 1200) · مستثنى: قوايم 91، كابشن 9، عناوين 45، أخرى 48 (إجمالي 193)"
+    },
+    "oq.2": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "مؤسسات=6 ['admin.ch', 'colostate.edu', 'libretexts.org', 'psu.edu', 'ucar.edu', 'wikimedia.org']"
+    },
+    "oq.3": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "غير ويكيميديا=5 ['admin.ch', 'colostate.edu', 'libretexts.org', 'psu.edu', 'ucar.edu']"
+    },
+    "oq.4": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "روابط داخلية=7 · رابط الرئيسية=True"
+    },
+    "oq.5": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "جملة × أو ÷ بناتج=True"
+    },
+    "oq.5b": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "جملة بأي عملية بناتج=True"
+    },
+    "oq.6": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "روابط ميتة (داخلي+خارجي)=لا"
+    },
+    "oq.7": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "روابط داخلة=2 (قياس جزئي — مش دليل يتامى)"
+    },
+    "oq.8": {
+     "pass": true,
+     "evidence": "نفس العنوان على 1 موقع من 26 موقع متقاس"
+    },
+    "oq.9": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "canonical=https://unmundoexplicado.blogspot.com/2026/12/por-que-hace-mas-frio-en-la-montana.html"
+    },
+    "oq.10": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "lang=es dir=ltr"
+    },
+    "oq.11": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "مصادر مميزة=11 · نطاقات فوق السقف 1=صفر"
+    },
+    "oq.12": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "شكل واحد بـalt وصفي=True · صور=4 (المعلومة والترخيص مراجعة بشرية)"
+    }
+   },
+   "calc_review": [
+    {
+     "sentence": "Esa resta es mía: 6,5 × 2 = 13",
+     "numbers": [
+      "6,5",
+      "2",
+      "13"
+     ],
+     "units": [],
+     "sign": "=",
+     "ops": [
+      "×"
+     ]
+    },
+    {
+     "sentence": "Atmospheric Stability and Lapse Rates (Γ d = 9,8 K·km -1 ; media troposférica 6,5 K·km -1 )",
+     "numbers": [
+      "9,8",
+      "1",
+      "6,5",
+      "1"
+     ],
+     "units": [],
+     "sign": "=",
+     "ops": []
+    },
+    {
+     "sentence": "Con 2.000 metros de desnivel son 2.000 ÷ 100 = 20 grados menos, un cálculo mío para dar escala",
+     "numbers": [
+      "2.000",
+      "2.000",
+      "100",
+      "20"
+     ],
+     "units": [],
+     "sign": "=",
+     "ops": [
+      "÷"
+     ]
+    }
+   ],
+   "checks": {
+    "oq.1": true,
+    "oq.2": true,
+    "oq.3": true,
+    "oq.4": true,
+    "oq.5": true,
+    "oq.5b": true,
+    "oq.6": true,
+    "oq.7": true,
+    "oq.8": true,
+    "oq.9": true,
+    "oq.10": true,
+    "oq.11": true,
+    "oq.12": true
+   },
+   "core": [
+    "oq.1",
+    "oq.2",
+    "oq.3",
+    "oq.4",
+    "oq.5",
+    "oq.6",
+    "oq.7",
+    "oq.8",
+    "oq.9",
+    "oq.10",
+    "oq.11",
+    "oq.12"
+   ]
+  },
+  {
+   "url": "https://unmundoexplicado.blogspot.com/2026/12/por-que-las-nubes-son-blancas-si-el.html",
+   "type": "blocked",
+   "type_label": "محجوبة — مش متقاسة",
+   "sitemap": "unmeasured",
+   "status": 429,
+   "eligible": false,
+   "blocked": true,
+   "reasons": [],
+   "warnings": [
+    {
+     "id": "page.blocked",
+     "status": "not measured",
+     "title": "جوجل ردّ بحجب (429 / google.com/sorry) — الصفحة مش متقاسة، مش فاشلة",
+     "evidence": "status=429 بعد 3 محاولات backoff"
+    }
+   ]
+  },
+  {
+   "url": "https://unmundoexplicado.blogspot.com/2026/12/por-que-las-olas-rompen-en-la-orilla.html",
+   "type": "blocked",
+   "type_label": "محجوبة — مش متقاسة",
+   "sitemap": "unmeasured",
+   "status": 429,
+   "eligible": false,
+   "blocked": true,
+   "reasons": [],
+   "warnings": [
+    {
+     "id": "page.blocked",
+     "status": "not measured",
+     "title": "جوجل ردّ بحجب (429 / google.com/sorry) — الصفحة مش متقاسة، مش فاشلة",
+     "evidence": "status=429 بعد 3 محاولات backoff"
+    }
+   ]
+  },
+  {
+   "url": "https://unmundoexplicado.blogspot.com/2026/12/es-normal-que-granice-en-verano.html",
+   "type": "blocked",
+   "type_label": "محجوبة — مش متقاسة",
+   "sitemap": "unmeasured",
+   "status": 429,
+   "eligible": false,
+   "blocked": true,
+   "reasons": [],
+   "warnings": [
+    {
+     "id": "page.blocked",
+     "status": "not measured",
+     "title": "جوجل ردّ بحجب (429 / google.com/sorry) — الصفحة مش متقاسة، مش فاشلة",
+     "evidence": "status=429 بعد 3 محاولات backoff"
+    }
+   ]
+  },
+  {
+   "url": "https://unmundoexplicado.blogspot.com/2026/12/hace-menos-frio-cuando-nieva.html",
+   "type": "article",
+   "type_label": "مقال",
+   "sitemap": "include_if_pass",
+   "status": 200,
+   "type_why": "قاعدة URL لبلوجر: ^/\\d{4}/\\d{2}/[^/]+\\.html$",
+   "eligible": true,
+   "declared_type": null,
+   "unclassified": false,
+   "type_source": "url_rule",
+   "type_conflict": null,
+   "passed_oq": 12,
+   "passed_oq_any": 13,
+   "body_words": 1862,
+   "excluded_words": {
+    "lists": 84,
+    "tables": 0,
+    "captions": 12,
+    "headings": 59,
+    "cta": 0,
+    "sources": 0,
+    "other": 48,
+    "total": 203
+   },
+   "words": 2300,
+   "words_independent": 2084,
+   "count_mismatch": true,
+   "title": "¿Hace menos frío cuando nieva? | ONE WORLD",
+   "reasons": [],
+   "warnings": [],
+   "oq": {
+    "oq.1": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "كلمات المتن التحريري=1862 (الحد 1200) · مستثنى: قوايم 84، كابشن 12، عناوين 59، أخرى 48 (إجمالي 203)"
+    },
+    "oq.2": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "مؤسسات=6 ['colorado.edu', 'libretexts.org', 'noaa.gov', 'utah.edu', 'wikimedia.org', 'wisc.edu']"
+    },
+    "oq.3": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "غير ويكيميديا=5 ['colorado.edu', 'libretexts.org', 'noaa.gov', 'utah.edu', 'wisc.edu']"
+    },
+    "oq.4": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "روابط داخلية=7 · رابط الرئيسية=True"
+    },
+    "oq.5": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "جملة × أو ÷ بناتج=True"
+    },
+    "oq.5b": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "جملة بأي عملية بناتج=True"
+    },
+    "oq.6": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "روابط ميتة (داخلي+خارجي)=لا"
+    },
+    "oq.7": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "روابط داخلة=1 (قياس جزئي — مش دليل يتامى)"
+    },
+    "oq.8": {
+     "pass": true,
+     "evidence": "نفس العنوان على 1 موقع من 26 موقع متقاس"
+    },
+    "oq.9": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "canonical=https://unmundoexplicado.blogspot.com/2026/12/hace-menos-frio-cuando-nieva.html"
+    },
+    "oq.10": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "lang=es dir=ltr"
+    },
+    "oq.11": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "مصادر مميزة=11 · نطاقات فوق السقف 1=صفر"
+    },
+    "oq.12": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "شكل واحد بـalt وصفي=True · صور=4 (المعلومة والترخيص مراجعة بشرية)"
+    }
+   },
+   "calc_review": [
+    {
+     "sentence": "Atmospheric Processes and Phenomena: Latent Heat (L f = 3,34 × 10 5 J·kg -1 )",
+     "numbers": [
+      "3,34",
+      "10",
+      "5",
+      "1"
+     ],
+     "units": [],
+     "sign": "=",
+     "ops": [
+      "×"
+     ]
+    },
+    {
+     "sentence": "Con 20 cm sobre una azotea de 50 metros cuadrados son 20 × 50 = 1.000 litros, un cálculo mío para dar idea del peso",
+     "numbers": [
+      "20",
+      "50",
+      "20",
+      "50",
+      "1.000"
+     ],
+     "units": [],
+     "sign": "=",
+     "ops": [
+      "×"
+     ]
+    }
+   ],
+   "checks": {
+    "oq.1": true,
+    "oq.2": true,
+    "oq.3": true,
+    "oq.4": true,
+    "oq.5": true,
+    "oq.5b": true,
+    "oq.6": true,
+    "oq.7": true,
+    "oq.8": true,
+    "oq.9": true,
+    "oq.10": true,
+    "oq.11": true,
+    "oq.12": true
+   },
+   "core": [
+    "oq.1",
+    "oq.2",
+    "oq.3",
+    "oq.4",
+    "oq.5",
+    "oq.6",
+    "oq.7",
+    "oq.8",
+    "oq.9",
+    "oq.10",
+    "oq.11",
+    "oq.12"
+   ]
+  },
+  {
+   "url": "https://unmundoexplicado.blogspot.com/2026/12/por-que-llega-polvo-del-sahara-espana.html",
+   "type": "article",
+   "type_label": "مقال",
+   "sitemap": "include_if_pass",
+   "status": 200,
+   "type_why": "قاعدة URL لبلوجر: ^/\\d{4}/\\d{2}/[^/]+\\.html$",
+   "eligible": true,
+   "declared_type": null,
+   "unclassified": false,
+   "type_source": "url_rule",
+   "type_conflict": null,
+   "passed_oq": 12,
+   "passed_oq_any": 13,
+   "body_words": 1806,
+   "excluded_words": {
+    "lists": 92,
+    "tables": 0,
+    "captions": 17,
+    "headings": 38,
+    "cta": 0,
+    "sources": 0,
+    "other": 48,
+    "total": 195
+   },
+   "words": 2267,
+   "words_independent": 2018,
+   "count_mismatch": true,
+   "title": "¿Por qué llega polvo del Sahara a España? | ONE WORLD",
+   "reasons": [],
+   "warnings": [],
+   "oq": {
+    "oq.1": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "كلمات المتن التحريري=1806 (الحد 1200) · مستثنى: قوايم 92، كابشن 17، عناوين 38، أخرى 48 (إجمالي 195)"
+    },
+    "oq.2": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "مؤسسات=8 ['copernicus.eu', 'copernicus.org', 'esa.int', 'mdpi.com', 'nasa.gov', 'wikimedia.org']"
+    },
+    "oq.3": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "غير ويكيميديا=7 ['copernicus.eu', 'copernicus.org', 'esa.int', 'mdpi.com', 'nasa.gov', 'wiley.com']"
+    },
+    "oq.4": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "روابط داخلية=7 · رابط الرئيسية=True"
+    },
+    "oq.5": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "جملة × أو ÷ بناتج=True"
+    },
+    "oq.5b": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "جملة بأي عملية بناتج=True"
+    },
+    "oq.6": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "روابط ميتة (داخلي+خارجي)=لا"
+    },
+    "oq.7": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "روابط داخلة=1 (قياس جزئي — مش دليل يتامى)"
+    },
+    "oq.8": {
+     "pass": true,
+     "evidence": "نفس العنوان على 1 موقع من 26 موقع متقاس"
+    },
+    "oq.9": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "canonical=https://unmundoexplicado.blogspot.com/2026/12/por-que-llega-polvo-del-sahara-espana.html"
+    },
+    "oq.10": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "lang=es dir=ltr"
+    },
+    "oq.11": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "مصادر مميزة=13 · نطاقات فوق السقف 1=صفر"
+    },
+    "oq.12": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "شكل واحد بـalt وصفي=True · صور=4 (المعلومة والترخيص مراجعة بشرية)"
+    }
+   },
+   "calc_review": [
+    {
+     "sentence": "La cuenta sirve para ver la velocidad a escala humana: 75 km/h son 75 ÷ 60 = 1,25 kilómetros por minuto, así que una hora de calima desplaza el polvo lo mismo qu",
+     "numbers": [
+      "75",
+      "75",
+      "60",
+      "1,25"
+     ],
+     "units": [],
+     "sign": "=",
+     "ops": [
+      "÷"
+     ]
+    },
+    {
+     "sentence": "Si un penacho recorre 3.000 km a 50 km/h, tarda 3.000 ÷ 50 = 60 horas en cruzar el Atlántico, un cálculo mío para situar la escala temporal del v",
+     "numbers": [
+      "3.000",
+      "50",
+      "3.000",
+      "50",
+      "60"
+     ],
+     "units": [],
+     "sign": "=",
+     "ops": [
+      "÷"
+     ]
+    }
+   ],
+   "checks": {
+    "oq.1": true,
+    "oq.2": true,
+    "oq.3": true,
+    "oq.4": true,
+    "oq.5": true,
+    "oq.5b": true,
+    "oq.6": true,
+    "oq.7": true,
+    "oq.8": true,
+    "oq.9": true,
+    "oq.10": true,
+    "oq.11": true,
+    "oq.12": true
+   },
+   "core": [
+    "oq.1",
+    "oq.2",
+    "oq.3",
+    "oq.4",
+    "oq.5",
+    "oq.6",
+    "oq.7",
+    "oq.8",
+    "oq.9",
+    "oq.10",
+    "oq.11",
+    "oq.12"
+   ]
+  },
+  {
+   "url": "https://unmundoexplicado.blogspot.com/2026/12/por-que-la-niebla-dura-dias-en-unos.html",
+   "type": "blocked",
+   "type_label": "محجوبة — مش متقاسة",
+   "sitemap": "unmeasured",
+   "status": 429,
+   "eligible": false,
+   "blocked": true,
+   "reasons": [],
+   "warnings": [
+    {
+     "id": "page.blocked",
+     "status": "not measured",
+     "title": "جوجل ردّ بحجب (429 / google.com/sorry) — الصفحة مش متقاسة، مش فاشلة",
+     "evidence": "status=429 بعد 3 محاولات backoff"
+    }
+   ]
+  },
+  {
+   "url": "https://unmundoexplicado.blogspot.com/2026/12/por-que-el-mar-es-salado.html",
+   "type": "blocked",
+   "type_label": "محجوبة — مش متقاسة",
+   "sitemap": "unmeasured",
+   "status": 429,
+   "eligible": false,
+   "blocked": true,
+   "reasons": [],
+   "warnings": [
+    {
+     "id": "page.blocked",
+     "status": "not measured",
+     "title": "جوجل ردّ بحجب (429 / google.com/sorry) — الصفحة مش متقاسة، مش فاشلة",
+     "evidence": "status=429 بعد 3 محاولات backoff"
+    }
+   ]
+  },
+  {
+   "url": "https://unmundoexplicado.blogspot.com/2026/12/por-que-hay-estaciones.html",
+   "type": "blocked",
+   "type_label": "محجوبة — مش متقاسة",
+   "sitemap": "unmeasured",
+   "status": 429,
+   "eligible": false,
+   "blocked": true,
+   "reasons": [],
+   "warnings": [
+    {
+     "id": "page.blocked",
+     "status": "not measured",
+     "title": "جوجل ردّ بحجب (429 / google.com/sorry) — الصفحة مش متقاسة، مش فاشلة",
+     "evidence": "status=429 بعد 3 محاولات backoff"
+    }
+   ]
+  },
+  {
+   "url": "https://unmundoexplicado.blogspot.com/2026/12/por-que-el-cielo-es-azul.html",
+   "type": "article",
+   "type_label": "مقال",
+   "sitemap": "include_if_pass",
+   "status": 200,
+   "type_why": "قاعدة URL لبلوجر: ^/\\d{4}/\\d{2}/[^/]+\\.html$",
+   "eligible": false,
+   "declared_type": null,
+   "unclassified": false,
+   "type_source": "url_rule",
+   "type_conflict": null,
+   "passed_oq": 11,
+   "passed_oq_any": 12,
+   "body_words": 1649,
+   "excluded_words": {
+    "lists": 66,
+    "tables": 0,
+    "captions": 11,
+    "headings": 45,
+    "cta": 0,
+    "sources": 0,
+    "other": 48,
+    "total": 170
+   },
+   "words": 2047,
+   "words_independent": 1870,
+   "count_mismatch": true,
+   "title": "Por qué el cielo es azul: la dispersión de la luz en la atmósfera | ONE WORLD",
+   "reasons": [
+    {
+     "id": "oq.6",
+     "title": "صفر روابط داخلية مكسورة",
+     "status": "fail",
+     "evidence": "روابط ميتة (داخلي+خارجي)=فيه"
+    }
+   ],
+   "warnings": [],
+   "oq": {
+    "oq.1": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "كلمات المتن التحريري=1649 (الحد 1200) · مستثنى: قوايم 66، كابشن 11، عناوين 45، أخرى 48 (إجمالي 170)"
+    },
+    "oq.2": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "مؤسسات=7 ['gsu.edu', 'nasa.gov', 'noaa.gov', 'physicsclassroom.com', 'sciencelearn.org.nz', 'whoi.edu']"
+    },
+    "oq.3": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "غير ويكيميديا=6 ['gsu.edu', 'nasa.gov', 'noaa.gov', 'physicsclassroom.com', 'sciencelearn.org.nz', 'whoi.edu']"
+    },
+    "oq.4": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "روابط داخلية=7 · رابط الرئيسية=True"
+    },
+    "oq.5": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "جملة × أو ÷ بناتج=True"
+    },
+    "oq.5b": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "جملة بأي عملية بناتج=True"
+    },
+    "oq.6": {
+     "pass": false,
+     "measured": true,
+     "status": "fail",
+     "evidence": "روابط ميتة (داخلي+خارجي)=فيه"
+    },
+    "oq.7": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "روابط داخلة=1 (قياس جزئي — مش دليل يتامى)"
+    },
+    "oq.8": {
+     "pass": true,
+     "evidence": "نفس العنوان على 1 موقع من 26 موقع متقاس"
+    },
+    "oq.9": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "canonical=https://unmundoexplicado.blogspot.com/2026/12/por-que-el-cielo-es-azul.html"
+    },
+    "oq.10": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "lang=es dir=ltr"
+    },
+    "oq.11": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "مصادر مميزة=12 · نطاقات فوق السقف 1=صفر"
+    },
+    "oq.12": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "شكل واحد بـalt وصفي=True · صور=5 (المعلومة والترخيص مراجعة بشرية)"
+    }
+   },
+   "calc_review": [
+    {
+     "sentence": "Si la dispersión azul es 5,5 veces mayor que la roja, la proporción es 5,5 ÷ 1 = 5,5, un cálculo mío sobre el orden de magnitud de esa diferencia",
+     "numbers": [
+      "5,5",
+      "5,5",
+      "1",
+      "5,5,"
+     ],
+     "units": [],
+     "sign": "=",
+     "ops": [
+      "÷"
+     ]
+    },
+    {
+     "sentence": "com ¿Por qué casi nunca hay niebla cuando el suelo está nevado? Nuestro cálculo: (700 ÷ 450) = 155 %, y elevado a la cuarta = 590 % — el azul se dispersa casi seis veces más que",
+     "numbers": [
+      "700",
+      "450",
+      "155",
+      "590"
+     ],
+     "units": [
+      "%"
+     ],
+     "sign": "=",
+     "ops": [
+      "÷"
+     ]
+    }
+   ],
+   "checks": {
+    "oq.1": true,
+    "oq.2": true,
+    "oq.3": true,
+    "oq.4": true,
+    "oq.5": true,
+    "oq.5b": true,
+    "oq.6": false,
+    "oq.7": true,
+    "oq.8": true,
+    "oq.9": true,
+    "oq.10": true,
+    "oq.11": true,
+    "oq.12": true
+   },
+   "core": [
+    "oq.1",
+    "oq.2",
+    "oq.3",
+    "oq.4",
+    "oq.5",
+    "oq.6",
+    "oq.7",
+    "oq.8",
+    "oq.9",
+    "oq.10",
+    "oq.11",
+    "oq.12"
+   ]
+  }
+ ],
+ "fingerprint": "6994b0b30d7d0761:14",
+ "spec_hash": "f50ca47a07f6b7ff"
+}

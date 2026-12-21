@@ -1,1 +1,3389 @@
-{"url":"https://sekainosetsumei.blogspot.com","platform":"blogger","checked_at":"2026-12-21T10:54:35+0000","checker_version":"1.10.13","pages_checked":13,"pages_discovered":14,"crawl":{"found":2,"cut":false,"seconds":3.2,"budget_s":90,"depth":3},"google":{"pass":34,"fail":16,"not_measured":5,"na":1,"pct":68.0,"band":{"min":60,"key":"needs_fixes","label":"محتاج إصلاحات"},"blockers":[]},"overqualified":{"pages":13,"scope":"مقالات بس (type=article)","pages_all12":1,"pct":7.7,"pages_all12_confirmed":1,"pages_all12_any_operator":1,"pct_any_operator":7.7,"note":"all12 = صفر بنود فاشلة بين البنود المقيسة؛ confirmed = ومفيش بند غير مقيس كمان."},"gate":{"merged_number":"مفيش رقم مدمج بالقصد: النتيجة مفصولة بالنوع في by_type","articles":{"pages":13,"eligible":1,"pct":7.7},"index_pages":{"pages":0,"eligible":0,"pct":null},"service_pages":0,"by_type":{"article":{"pages":13,"pass":1,"fail":12,"not_measured":0,"unclassified":0,"type_conflicts":0,"note":"pass + fail + not_measured = الصفحات المقيسة؛ not_measured مش pass: الرقم ناقص لحد المراجعة."}},"blocked_pages":0,"not_yet_article":{"count":12,"why":[{"url":"https://sekainosetsumei.blogspot.com/2026/12/blog-post_19.html","reasons":["oq.2","oq.3","oq.4","oq.8","oq.12","page.noindex"]},{"url":"https://sekainosetsumei.blogspot.com/2026/12/blog-post_362.html","reasons":["oq.2","oq.3"]},{"url":"https://sekainosetsumei.blogspot.com/2026/12/blog-post_923.html","reasons":["oq.2","oq.3"]},{"url":"https://sekainosetsumei.blogspot.com/2026/12/blog-post_938.html","reasons":["oq.2","oq.3"]},{"url":"https://sekainosetsumei.blogspot.com/2026/12/blog-post_681.html","reasons":["oq.2","oq.3"]},{"url":"https://sekainosetsumei.blogspot.com/2026/12/blog-post_943.html","reasons":["oq.2","oq.3"]},{"url":"https://sekainosetsumei.blogspot.com/2026/12/blog-post_11.html","reasons":["oq.2","oq.3"]},{"url":"https://sekainosetsumei.blogspot.com/2026/12/blog-post_400.html","reasons":["oq.2","oq.3"]},{"url":"https://sekainosetsumei.blogspot.com/2026/12/blog-post_292.html","reasons":["oq.2","oq.3"]},{"url":"https://sekainosetsumei.blogspot.com/2026/12/blog-post_254.html","reasons":["oq.2","oq.3"]},{"url":"https://sekainosetsumei.blogspot.com/2026/12/blog-post_10.html","reasons":["oq.2","oq.3"]},{"url":"https://sekainosetsumei.blogspot.com/2026/12/blog-post.html","reasons":["oq.2","oq.3","oq.8"]}]},"criteria":["oq.1","oq.2","oq.3","oq.4","oq.5b","oq.6","oq.7","oq.8","oq.9","oq.10","oq.11","oq.12"],"site_blocker_fails":[],"warnings_note":"أي بند غير مقيس بيظهر كتحذير ومش بيأهل الصفحة تلقائيًا — الأهلية بتتحسب على المقيس بس، والباقي بيظهر في الشاشة."},"items":[{"id":"1.1","stage":1,"title":"الموقع يعمل دون أخطاء","status":"pass","evidence":"الرئيسية 200 · الصفحات [200, 200, 200, 200, 200, 200, 200, 200, 200, 200, 200, 200, 200]","blocker":true,"fix":"Blogger: الإعدادات ← الأساسي، وتأكد إن المدونة مش محذوفة ولا معلّقة، وافتح كل صفحة من قائمة الصفحات."},{"id":"1.2","stage":1,"title":"HTTPS وشهادة SSL سليمة","status":"pass","evidence":"https status=200 error=none","blocker":true,"fix":"Blogger: الإعدادات ← HTTPS ← متاح: مفعّل."},{"id":"1.3","stage":1,"title":"إصدار أساسي موحد للدومين","status":"pass","evidence":"www.sekainosetsumei.blogspot.com status=0 final=https://www.sekainosetsumei.blogspot.com/","blocker":false,"fix":"Blogger: عنوان المدونة في الإعدادات هو المصدر الوحيد؛ شيل أي دومين مخصص مكرر."},{"id":"1.4","stage":1,"title":"روابط HTTP تحول إلى HTTPS","status":"pass","evidence":"http -> 200 https://sekainosetsumei.blogspot.com/","blocker":true,"fix":"Blogger: الإعدادات ← HTTPS ← إعادة التوجيه: مفعّل."},{"id":"1.5","stage":1,"title":"لا توجد حلقات تحويل","status":"pass","evidence":"سلسلة التحويل: [0]","blocker":false,"fix":"Blogger: شيل الدومين المخصص المكرر أو إعداد HTTPS المتعارض."},{"id":"1.6","stage":1,"title":"السيرفر مستقر بلا أخطاء 5xx","status":"pass","evidence":"5xx=0 من 14 طلب","blocker":false,"fix":"Blogger: أخطاء 5xx من المنصة نفسها؛ أعد الفحص بعد ساعة وسجّل النتيجة."},{"id":"1.7","stage":1,"title":"الصفحات المهمة تعيد 200","status":"pass","evidence":"الرئيسية 200 · الصفحات [200, 200, 200, 200, 200, 200, 200, 200, 200, 200, 200, 200, 200] · sitemap ok","blocker":true,"fix":"Blogger: تأكد إن كل مقال منشور (مش مسودة) وإن sitemap.xml بيرجع 200."},{"id":"1.8","stage":1,"title":"لا صفحات أساسية تتطلب تسجيل دخول","status":"pass","evidence":"401/403=[]","blocker":true,"fix":"Blogger: الإعدادات ← الخصوصية ← «مرئي لمحركات البحث»: مفعّل، والمدونة مش خاصة."},{"id":"2.1","stage":2,"title":"robots.txt موجود أو إعداداته صحيحة","status":"pass","evidence":"robots.txt 200 · 163 بايت","blocker":false,"fix":"Blogger: robots.txt بيتولد تلقائيًا؛ إعدادات ← برامج الزحف: متحطش robots مخصص بيمنع."},{"id":"2.2","stage":2,"title":"Robots.txt لا يمنع الصفحات المهمة","status":"pass","evidence":"Disallow=['Disallow: /search']","blocker":true,"fix":"Blogger: إعدادات ← برامج الزحف والفهرسة ← robots.txt مخصص: شيل أي Disallow: /."},{"id":"2.3","stage":2,"title":"لا يوجد Meta Noindex غير مقصود","status":"pass","evidence":"noindex على 1 صفحة مش مؤهلة من الأصل (مسموح) — مفيش صفحة مؤهلة عليها noindex","blocker":true,"fix":"Blogger: إعدادات ← برامج الزحف ← رؤوس robots مخصصة: شيل noindex، وتأكد إن المدونة مش خاصة."},{"id":"2.4","stage":2,"title":"لا يوجد X-Robots-Tag مانع","status":"pass","evidence":"X-Robots-Tag noindex=0","blocker":true,"fix":"Blogger: مش بيتحكم فيه من المدونة؛ لو ظهر فاتصل بالدعم أو غيّر الدومين المخصص."},{"id":"2.5","stage":2,"title":"Googlebot يصل إلى المحتوى الأساسي","status":"pass","evidence":"Googlebot status=200 bytes=138094 من 153855","blocker":true,"fix":"Blogger: شيل أي حجب جغرافي أو تحقق قبل المحتوى، وتأكد إن التعليقات مش بتخفي النص."},{"id":"2.6","stage":2,"title":"المحتوى الأساسي يظهر لمحرك البحث","status":"pass","evidence":"كلمات HTML الخام=21054 (لو الصفحة SPA يبقى محتاج تنفيذ JS)","blocker":true,"fix":"Blogger: المحتوى في HTML أصلًا؛ لو الصفحة بتعتمد على جافاسكربت خارجي انقل النص للقالب."},{"id":"2.7","stage":2,"title":"لا توجد أخطاء Canonical","status":"pass","evidence":"ناقص=لا · هوست مختلف=لا","blocker":true,"fix":"Blogger: canonical بيتولد تلقائي؛ متحطش canonical يدوي على دومين تاني في القالب."},{"id":"2.8","stage":2,"title":"كل صفحة أساسية تستخدم Canonical صحيح","status":"pass","evidence":"canonical مختلف: لا شيء","blocker":true,"fix":"Blogger: لو canonical بيشاور على نسخة www والرابط بدونها، ظبط إعداد الدومين."},{"id":"2.9","stage":2,"title":"لا صفحات مهمة محجوبة بإعدادات المنصة","status":"pass","evidence":"تركيب 2.3+2.4+robots+sitemap","blocker":true,"fix":"Blogger: راجع الخصوصية وبرامج الزحف مع بعض؛ أي تعارض بينهم بيسد الفهرسة."},{"id":"3.1","stage":3,"title":"يوجد Sitemap صحيح","status":"pass","evidence":"ملفات [200] · روابط 13","blocker":false,"fix":"Blogger: sitemap.xml بيتولد تلقائي؛ اتأكد إنه بيرجع 200 وفيه المقالات."},{"id":"3.2","stage":3,"title":"Sitemap يحتوي على الصفحات الأساسية فقط","status":"pass","evidence":"روابط غير محتوى=لا · مكرر=0","blocker":false,"fix":"Blogger: استخدم /sitemap.xml الأساسي، وشيل خرائط الصفحات اليدوية الزايدة."},{"id":"3.3","stage":3,"title":"الصفحات المهمة مرتبطة بروابط داخلية","status":"fail","evidence":"روابط داخلية لكل صفحة=[0, 6, 6, 6, 6, 6, 6, 6, 7, 6, 6, 6, 6]","blocker":false,"fix":"Blogger: ضيف في كل مقال 3-5 روابط لمقالات تانية في نفس المدونة + رابط الرئيسية."},{"id":"3.4","stage":3,"title":"لا توجد صفحات يتيمة مهمة","status":"pass","evidence":"10/10 من أحدث روابط الخريطة ليها رابط داخلي","blocker":false,"fix":"Blogger: الصفحات الثابتة بتحتاج لينك في القائمة أو الفوتر."},{"id":"3.5","stage":3,"title":"لا توجد روابط داخلية مكسورة","status":"pass","evidence":"فحص 14 داخلي + 33 خارجي · ميت=صفر · غير متحقق(حجب/رفض بوت)=11 · نطاقات بترفض البوتات=لا","blocker":false,"fix":"Blogger: شيل الروابط المكسورة أو صحّح مسارها."},{"id":"3.6","stage":3,"title":"لا توجد سلاسل تحويلات طويلة","status":"pass","evidence":"عدد القفزات=0","blocker":false,"fix":"Blogger: اختار إعداد دومين واحد وHTTPS واحد بس."},{"id":"3.7","stage":3,"title":"روابط URL واضحة وثابتة","status":"fail","evidence":"روابط مولّدة/باراميتر=['https://sekainosetsumei.blogspot.com/2026/12/blog-post_19.html', 'https://sekainosetsumei.blogspot.com/2026/12/blog-post_362.html', 'https://sekainosetsumei.blogspot.com/2026/12/blog-post_940.html']","blocker":false,"fix":"للمدونات غير العربية: إعدادات المقال ← رابط مخصص، استخدم كلمة مفتاحية بدل الرقم. المدونة العربية التي عناوين مقالاتها بالعربية: لا يلزم تغيير الرابط المولّد."},{"id":"3.8","stage":3,"title":"صفحات الفلاتر والبحث لا تنشئ تكرارًا","status":"pass","evidence":"/search محجوب=True","blocker":false,"fix":"Blogger: robots الافتراضي بيحجب /search؛ متشيلهوش."},{"id":"3.9","stage":3,"title":"التصنيفات والأقسام منظمة","status":"fail","evidence":"مفيش تصنيفات مربوطة من المقالات","blocker":false,"fix":"Blogger: استخدم Labels وحط ليها روابط ظاهرة."},{"id":"3.10","stage":3,"title":"توجد صفحة 404 مناسبة","status":"pass","evidence":"404 status=404 · صفحة بهوية الموقع=True","blocker":false,"fix":"Blogger: الإعدادات ← الأخطاء والتحويلات ← صفحة 404 مخصصة."},{"id":"4.1","stage":4,"title":"كل صفحة لها Title فريد","status":"fail","evidence":"13 عنوان مميز من 14","blocker":false,"fix":"Blogger: عدّل عنوان كل مقال؛ متسيبش عنوان القالب الافتراضي."},{"id":"4.2","stage":4,"title":"كل صفحة مهمة لها Meta Description مناسب","status":"fail","evidence":"وصف ناقص/قصير على: ['https://sekainosetsumei.blogspot.com/']","blocker":false,"fix":"Blogger: الإعدادات ← ميتا الوسوم ← تفعيل وصف البحث، ووصف لكل مقال."},{"id":"4.3","stage":4,"title":"يوجد H1 واضح","status":"pass","evidence":"صفحات مش فيها H1 واحد: لا شيء","blocker":false,"fix":"Blogger: عنوان المقال H1، ومتشيلهوش من القالب."},{"id":"4.4","stage":4,"title":"العناوين H2 وH3 منظمة","status":"fail","evidence":"H2/H3 لكل صفحة=[(0, 8), (14, 7), (15, 8), (15, 8), (15, 7), (15, 8), (17, 8), (12, 7), (13, 8), (12, 8), (12, 8), (11, 8), (12, 8)]","blocker":false,"fix":"Blogger: استخدم H2 للأقسام وH3 للتفريعات."},{"id":"4.5","stage":4,"title":"المحتوى أصلي ويقدم قيمة","status":"pass","evidence":"كلمات=[1456, 3038, 3150, 3029, 3088, 3032, 3119, 3400, 3449, 3457, 3480, 3480, 3452] · نصوص مكررة=0","blocker":false,"fix":"Blogger: أعد كتابة أو استكمل المقال؛ مفيش لصق من مصدر."},{"id":"4.6","stage":4,"title":"المحتوى يجيب عن نية البحث","status":"not measured","evidence":"نية البحث تحتاج مراجعة تحريرية؛ القياس الآلي مش دليل","blocker":false,"fix":"Blogger: راجع المقال بعين السائل: إجابة مباشرة في أول فقرة."},{"id":"4.7","stage":4,"title":"لا توجد صفحات فارغة","status":"pass","evidence":"صفحات تحت 300 كلمة=لا شيء","blocker":false,"fix":"Blogger: احذف الصفحات الفارغة أو ادمجها."},{"id":"4.8","stage":4,"title":"لا توجد مقالات منسوخة","status":"pass","evidence":"نصوص متطابقة بين الصفحات=0","blocker":false,"fix":"Blogger: اكتب محتوى مختلف لكل مقال، حتى لو نفس الموضوع."},{"id":"4.9","stage":4,"title":"الصور محسنة ولها Alt وصفي","status":"fail","evidence":"صور بـalt وصفي=12/48","blocker":false,"fix":"Blogger: في محرر المقال، اضغط الصورة ← خصائص ← نص بديل وصفي."},{"id":"4.10","stage":4,"title":"توجد روابط داخلية ذات صلة","status":"fail","evidence":"روابط داخلية لكل مقال=[0, 6, 6, 6, 6, 6, 6, 6, 7, 6, 6, 6, 6]","blocker":false,"fix":"Blogger: ضيف 3 روابط لمقالات مرتبطة في نفس الموضوع."},{"id":"4.11","stage":4,"title":"معلومات الكاتب أو الجهة الناشرة","status":"fail","evidence":"اسم كاتب/جهة ناشرة في schema أو رابط عن الموقع","blocker":false,"fix":"Blogger: أضف صفحة «من نحن» واربطها، واسم الكاتب في المقال."},{"id":"4.12","stage":4,"title":"مصادر موثوقة للموضوعات","status":"fail","evidence":"روابط خارجية لكل مقال=[0, 8, 10, 8, 7, 8, 7, 7, 7, 7, 7, 6, 6]","blocker":false,"fix":"Blogger: ضيف مصدر واحد على الأقل لكل مقال، ورابط لصفحة المصدر."},{"id":"5.1","stage":5,"title":"الموقع متوافق مع الهواتف","status":"pass","evidence":"viewport='width=device-width, initial-scale=1'","blocker":false,"fix":"Blogger: القالب لازم يكون فيه وسم viewport؛ اختار قالب متجاوب."},{"id":"5.2","stage":5,"title":"المحتوى الأساسي متاح على نسخة الهاتف","status":"pass","evidence":"موبايل status=200 كلمات=25803 مقابل 927","blocker":false,"fix":"Blogger: شيل أي بلوك «مش متاح على الموبايل» أو عناصر مخفية بالكامل."},{"id":"5.3","stage":5,"title":"الصفحات سهلة الاستخدام والتنقل","status":"pass","evidence":"روابط تنقل=4 · روابط داخلية=5","blocker":false,"fix":"Blogger: فعّل قائمة تنقل أو صفحات في الهيدر."},{"id":"5.4","stage":5,"title":"الصور مضغوطة","status":"pass","evidence":"أحجام=[37, 34, 43, 107] كيلوبايت · أكبر من 250=0","blocker":false,"fix":"Blogger: اضغط الصورة قبل الرفع (WebP أو JPEG بجودة 80)."},{"id":"5.5","stage":5,"title":"لا توجد ملفات تعطل تحميل المحتوى","status":"pass","evidence":"سكربتات رأس=1 · ستايلات=1","blocker":false,"fix":"Blogger: شيل الأدوات الزايدة من القالب، وخلي السكربتات defer."},{"id":"5.6","stage":5,"title":"LCP لا يتجاوز 2.5 ثانية","status":"not measured","evidence":"PageSpeed Insights مش متاح في التشغيل ده — القياس محتاج مصدر بيانات حقيقي","blocker":false,"fix":"Blogger: اضغط صورة الغلاف وامنع تحميل الخطوط الزايدة."},{"id":"5.7","stage":5,"title":"INP لا يتجاوز 200 مللي ثانية","status":"not measured","evidence":"PageSpeed Insights مش متاح في التشغيل ده — القياس محتاج مصدر بيانات حقيقي","blocker":false,"fix":"Blogger: قلل سكربتات الإعلانات في أول التحميل."},{"id":"5.8","stage":5,"title":"CLS لا يتجاوز 0.1","status":"not measured","evidence":"PageSpeed Insights مش متاح في التشغيل ده — القياس محتاج مصدر بيانات حقيقي","blocker":false,"fix":"Blogger: حدد أبعاد الصور والمساحات الثابتة للإعلانات."},{"id":"5.9","stage":5,"title":"لا توجد إعلانات أو نوافذ تحجب المحتوى","status":"not measured","evidence":"توقيعات نصية في HTML الخام=['monetag', 'interstitial']؛ لا تنفيذ JavaScript ولا قياس لظهور إعلان أو حجبه للمحتوى","blocker":false,"fix":"Blogger: شيل صيغ الإعلانات التداخلية (vignette / anchor / popunder) من AdSense."},{"id":"6.1","stage":6,"title":"صفحة من نحن موجودة عند الحاجة","status":"fail","evidence":"صفحة من نحن: موجودة لكن غير مربوطة من الرئيسية ['https://sekainosetsumei.blogspot.com/p/blog-page_11.html']","blocker":false,"fix":"Blogger: أنشئ صفحة /p/about.html واربطها في القائمة."},{"id":"6.2","stage":6,"title":"صفحة اتصل بنا أو وسيلة تواصل","status":"fail","evidence":"صفحة تواصل: موجودة لكن غير مربوطة من الرئيسية، ولا يوجد رابط تواصل مباشر من الرئيسية ['https://sekainosetsumei.blogspot.com/p/blog-page_692.html']","blocker":false,"fix":"Blogger: أنشئ صفحة /p/contact.html."},{"id":"6.3","stage":6,"title":"سياسة الخصوصية موجودة عند الحاجة","status":"fail","evidence":"سياسة الخصوصية: موجودة لكن غير مربوطة من الرئيسية ['https://sekainosetsumei.blogspot.com/p/blog-page.html']","blocker":false,"fix":"Blogger: أنشئ صفحة /p/privacy.html واربطها في الفوتر."},{"id":"6.4","stage":6,"title":"الشروط وإخلاء المسؤولية","status":"fail","evidence":"شروط أو إخلاء مسؤولية: موجودة لكن غير مربوطة من الرئيسية ['https://sekainosetsumei.blogspot.com/p/blog-page_14.html']","blocker":false,"fix":"Blogger: أنشئ صفحة /p/terms.html."},{"id":"6.5","stage":6,"title":"بيانات المؤسسة أو الكاتب واضحة","status":"fail","evidence":"بيانات كاتب/ناشر","blocker":false,"fix":"Blogger: اسم الكاتب في المقال وصفحة من نحن."},{"id":"6.6","stage":6,"title":"Schema مناسبة لنوع الصفحة","status":"fail","evidence":"أنواع schema=مفيش","blocker":false,"fix":"Blogger: ضيف JSON-LD نوعه BlogPosting في القالب."},{"id":"6.7","stage":6,"title":"لا توجد بيانات منظمة مضللة","status":"pass","evidence":"تقييمات في schema=لا","blocker":false,"fix":"Blogger: شيل أي AggregateRating مزود من قالب أو إضافة."},{"id":"6.8","stage":6,"title":"المعلومات التجارية متسقة","status":"na","evidence":"محتوى تجاري=مفيش","blocker":false,"fix":"Blogger: راجع أي سعر مكتوب في مقال وطابقه بمصدره."}],"pages":[{"url":"https://sekainosetsumei.blogspot.com/2026/12/blog-post_19.html","type":"article","type_label":"مقال","sitemap":"include_if_pass","status":200,"type_why":"قاعدة URL لبلوجر: ^/\\d{4}/\\d{2}/[^/]+\\.html$","eligible":false,"declared_type":null,"unclassified":false,"type_source":"url_rule","type_conflict":null,"passed_oq":6,"passed_oq_any":7,"body_words":1365,"excluded_words":{"lists":0,"tables":0,"captions":0,"headings":0,"cta":0,"sources":0,"other":42,"total":42},"words":1456,"words_independent":15,"count_mismatch":true,"title":"なぜ空は青いのか","reasons":[{"id":"oq.2","title":"5 مؤسسات مصادر","status":"fail","evidence":"مؤسسات=0 []"},{"id":"oq.3","title":"3 مصادر غير ويكيميديا","status":"fail","evidence":"غير ويكيميديا=0 []"},{"id":"oq.4","title":"5 روابط داخلية مع الرئيسية","status":"fail","evidence":"روابط داخلية=0 · رابط الرئيسية=False"},{"id":"oq.8","title":"عنوان فريد على مستوى الشبكة","status":"fail","evidence":"تكرار العنوان=2"},{"id":"oq.12","title":"صورة واحدة على الأقل بـalt وصفي","status":"fail","evidence":"شكل واحد بـalt وصفي=False · صور=3 (المعلومة والترخيص مراجعة بشرية)"},{"id":"page.noindex","title":"صفحة محتوى عليها noindex","status":"fail","evidence":"meta robots"}],"warnings":[],"oq":{"oq.1":{"pass":true,"measured":true,"status":"pass","evidence":"كلمات المتن التحريري=1365 (الحد 1200) · مستثنى: أخرى 42 (إجمالي 42)"},"oq.2":{"pass":false,"measured":true,"status":"fail","evidence":"مؤسسات=0 []"},"oq.3":{"pass":false,"measured":true,"status":"fail","evidence":"غير ويكيميديا=0 []"},"oq.4":{"pass":false,"measured":true,"status":"fail","evidence":"روابط داخلية=0 · رابط الرئيسية=False"},"oq.5":{"pass":false,"measured":true,"status":"fail","evidence":"مفيش جملة × أو ÷ بناتج (فيه جملة حساب بعملية تانية بس)"},"oq.5b":{"pass":true,"measured":true,"status":"pass","evidence":"جملة بأي عملية بناتج=True"},"oq.6":{"pass":true,"measured":true,"status":"pass","evidence":"روابط ميتة (داخلي+خارجي)=لا"},"oq.7":{"pass":true,"measured":true,"status":"pass","evidence":"روابط داخلة=5"},"oq.8":{"pass":false,"measured":true,"status":"fail","evidence":"تكرار العنوان=2"},"oq.9":{"pass":true,"measured":true,"status":"pass","evidence":"canonical=https://sekainosetsumei.blogspot.com/2026/12/blog-post_19.html"},"oq.10":{"pass":true,"measured":true,"status":"pass","evidence":"lang=ja dir=ltr"},"oq.11":{"pass":true,"measured":true,"status":"pass","evidence":"مصادر مميزة=0 · نطاقات فوق السقف 1=صفر"},"oq.12":{"pass":false,"measured":true,"status":"fail","evidence":"شكل واحد بـalt وصفي=False · صور=3 (المعلومة والترخيص مراجعة بشرية)"}},"calc_review":[],"checks":{"oq.1":true,"oq.2":false,"oq.3":false,"oq.4":false,"oq.5":false,"oq.5b":true,"oq.6":true,"oq.7":true,"oq.8":false,"oq.9":true,"oq.10":true,"oq.11":true,"oq.12":false},"core":["oq.1","oq.2","oq.3","oq.4","oq.5","oq.6","oq.7","oq.8","oq.9","oq.10","oq.11","oq.12"]},{"url":"https://sekainosetsumei.blogspot.com/2026/12/blog-post_362.html","type":"article","type_label":"مقال","sitemap":"include_if_pass","status":200,"type_why":"قاعدة URL لبلوجر: ^/\\d{4}/\\d{2}/[^/]+\\.html$","eligible":false,"declared_type":null,"unclassified":false,"type_source":"url_rule","type_conflict":null,"passed_oq":10,"passed_oq_any":11,"body_words":2469,"excluded_words":{"lists":115,"tables":0,"captions":24,"headings":138,"cta":0,"sources":0,"other":212,"total":489},"words":3038,"words_independent":97,"count_mismatch":true,"title":"なぜコーヒーで目が覚めるのか？カフェインとアデノシンの仕組み","reasons":[{"id":"oq.2","title":"5 مؤسسات مصادر","status":"fail","evidence":"مؤسسات=4 ['jst.go.jp', 'u-tokyo.ac.jp', 'wikimedia.org', 'wikipedia.org']"},{"id":"oq.3","title":"3 مصادر غير ويكيميديا","status":"fail","evidence":"غير ويكيميديا=2 ['jst.go.jp', 'u-tokyo.ac.jp']"}],"warnings":[],"oq":{"oq.1":{"pass":true,"measured":true,"status":"pass","evidence":"كلمات المتن التحريري=2469 (الحد 1200) · مستثنى: قوايم 115، كابشن 24، عناوين 138، أخرى 212 (إجمالي 489)"},"oq.2":{"pass":false,"measured":true,"status":"fail","evidence":"مؤسسات=4 ['jst.go.jp', 'u-tokyo.ac.jp', 'wikimedia.org', 'wikipedia.org']"},"oq.3":{"pass":false,"measured":true,"status":"fail","evidence":"غير ويكيميديا=2 ['jst.go.jp', 'u-tokyo.ac.jp']"},"oq.4":{"pass":true,"measured":true,"status":"pass","evidence":"روابط داخلية=6 · رابط الرئيسية=True"},"oq.5":{"pass":true,"measured":true,"status":"pass","evidence":"جملة × أو ÷ بناتج=True"},"oq.5b":{"pass":true,"measured":true,"status":"pass","evidence":"جملة بأي عملية بناتج=True"},"oq.6":{"pass":true,"measured":true,"status":"pass","evidence":"روابط ميتة (داخلي+خارجي)=لا"},"oq.7":{"pass":true,"measured":true,"status":"pass","evidence":"روابط داخلة=7"},"oq.8":{"pass":true,"measured":true,"status":"pass","evidence":"تكرار العنوان=1"},"oq.9":{"pass":true,"measured":true,"status":"pass","evidence":"canonical=https://sekainosetsumei.blogspot.com/2026/12/blog-post_362.html"},"oq.10":{"pass":true,"measured":true,"status":"pass","evidence":"lang=ja dir=ltr"},"oq.11":{"pass":true,"measured":true,"status":"pass","evidence":"مصادر مميزة=8 · نطاقات فوق السقف 1=صفر"},"oq.12":{"pass":true,"measured":true,"status":"pass","evidence":"شكل واحد بـalt وصفي=True · صور=3 (المعلومة والترخيص مراجعة بشرية)"}},"calc_review":[{"sentence":"gのカフェインをとったとします（コーヒー中杯1杯から2杯分）。23時までの8時間で、濃度は 0.5^(8/5) = 0.5^1.6 ≈ 0.33 倍になります。つまり 120mg × 0.33 ≈ 40mg が眠る時刻にも体内に残っている計算です。40mgはエスプレッソ1杯に近い量で、決して無視できる数ではありません。 同じ計算を22時にあてはめると、0.5^","numbers":["1","2","23","8","0.5","8","5","0.5","1.6","0.33","120","0.33","40","40","1","22","0.5"],"units":[],"sign":"≈","ops":["×"]},{"sentence":"(7/5) = 0.5^1.4 ≈ 0.38 倍で、120mg × 0.38 ≈ 46mg。時間が1時間しか違わないのに、残る量は約6mg増えます。就寝の1時間前のコーヒーが効くのは、この積み重ねのためです。 1日の量を数字で見る コーヒー1杯あ","numbers":["7","5","0.5","1.4","0.38","120","0.38","46","1","6","1","1","1"],"units":[],"sign":"≈","ops":["×"]},{"sentence":"com/channel/'+c[0]+'?sub_confirmation=1';})(); atOptions = { 'key' : 'e664ef10133244331714622b8a35ee81', 'for","numbers":["0","1","664","10133244331714622","8","35","81"],"units":[],"sign":"=","ops":["+"]}],"checks":{"oq.1":true,"oq.2":false,"oq.3":false,"oq.4":true,"oq.5":true,"oq.5b":true,"oq.6":true,"oq.7":true,"oq.8":true,"oq.9":true,"oq.10":true,"oq.11":true,"oq.12":true},"core":["oq.1","oq.2","oq.3","oq.4","oq.5","oq.6","oq.7","oq.8","oq.9","oq.10","oq.11","oq.12"]},{"url":"https://sekainosetsumei.blogspot.com/2026/12/blog-post_940.html","type":"article","type_label":"مقال","sitemap":"include_if_pass","status":200,"type_why":"قاعدة URL لبلوجر: ^/\\d{4}/\\d{2}/[^/]+\\.html$","eligible":true,"declared_type":null,"unclassified":false,"type_source":"url_rule","type_conflict":null,"passed_oq":12,"passed_oq_any":13,"body_words":2595,"excluded_words":{"lists":95,"tables":0,"captions":27,"headings":153,"cta":0,"sources":0,"other":212,"total":487},"words":3150,"words_independent":95,"count_mismatch":true,"title":"なぜ雨の日に土の匂いが強くなるのか","reasons":[],"warnings":[],"oq":{"oq.1":{"pass":true,"measured":true,"status":"pass","evidence":"كلمات المتن التحريري=2595 (الحد 1200) · مستثنى: قوايم 95، كابشن 27، عناوين 153، أخرى 212 (إجمالي 487)"},"oq.2":{"pass":true,"measured":true,"status":"pass","evidence":"مؤسسات=5 ['jma.go.jp', 'riken.jp', 'u-tokyo.ac.jp', 'wikimedia.org', 'wikipedia.org']"},"oq.3":{"pass":true,"measured":true,"status":"pass","evidence":"غير ويكيميديا=3 ['jma.go.jp', 'riken.jp', 'u-tokyo.ac.jp']"},"oq.4":{"pass":true,"measured":true,"status":"pass","evidence":"روابط داخلية=6 · رابط الرئيسية=True"},"oq.5":{"pass":true,"measured":true,"status":"pass","evidence":"جملة × أو ÷ بناتج=True"},"oq.5b":{"pass":true,"measured":true,"status":"pass","evidence":"جملة بأي عملية بناتج=True"},"oq.6":{"pass":true,"measured":true,"status":"pass","evidence":"روابط ميتة (داخلي+خارجي)=لا"},"oq.7":{"pass":true,"measured":true,"status":"pass","evidence":"روابط داخلة=7"},"oq.8":{"pass":true,"measured":true,"status":"pass","evidence":"تكرار العنوان=1"},"oq.9":{"pass":true,"measured":true,"status":"pass","evidence":"canonical=https://sekainosetsumei.blogspot.com/2026/12/blog-post_940.html"},"oq.10":{"pass":true,"measured":true,"status":"pass","evidence":"lang=ja dir=ltr"},"oq.11":{"pass":true,"measured":true,"status":"pass","evidence":"مصادر مميزة=10 · نطاقات فوق السقف 1=صفر"},"oq.12":{"pass":true,"measured":true,"status":"pass","evidence":"شكل واحد بـalt وصفي=True · صور=4 (المعلومة والترخيص مراجعة بشرية)"}},"calc_review":[{"sentence":"粒子が出るか 仮に、1平方メートルあたり毎秒1,000滴の雨粒が当たっているとします（強い雨に近い条件です）。1滴あたり100個のエアロゾルが出るとすると、1秒あたり 1,000 × 100 = 100,000個。10分間（600秒）では 100,000 × 600 = 60,000,000個、つまり6,000万個の粒子が1平方メートルから放出される計算になり","numbers":["1","1,000","1","100","1","1,000","100","100,000","10","600","100,000","600","60,000,000","6,000","1"],"units":[],"sign":"=","ops":["×"]},{"sentence":"ます。 庭の面積を10平方メートルとすると、6,000万 × 10 = 6億個。これだけの粒子が、匂い物質を含んだ状態で空気中に放出されるわけです。匂いが「急に」強くなる理由は、この一気の放出にあります。 降水量と匂いの関係 気象庁の説明で","numbers":["10","6,000","10","6"],"units":[],"sign":"=","ops":["×"]},{"sentence":"は、降水量1ミリは「1平方メートルに1リットルの水がたまる量」に相当します。10ミリの雨が10平方メートルの庭に降れば、10 × 10 = 100リットル、つまり100kgの水が土に染み込む計算です。この水量が土の隙間の空気を押し出し、匂い物質を表面へ運びます。 ただし、雨が強すぎると匂いは感じにくくなりま","numbers":["1","1","1","10","10","10","10","100","100"],"units":[],"sign":"=","ops":["×"]},{"sentence":"究では、1リットルあたり数ナノグラムのレベルで感知できると報告されています。仮に5ナノグラム毎リットルとすると、1,000立方メートル（1,000,000リットル）の空間では 5 × 1,000,000 = 5,000,000ナノグラム、つまり5グラムに相当します。ごくわずかな量で、広い空間の匂いを成立させられるわけです。 この敏感さには進化的な説明が考えられ","numbers":["1","5","1,000","1,000,000","5","1,000,000","5,000,000","5"],"units":[],"sign":"=","ops":["×"]},{"sentence":"com/channel/'+c[0]+'?sub_confirmation=1';})(); atOptions = { 'key' : 'e664ef10133244331714622b8a35ee81', 'for","numbers":["0","1","664","10133244331714622","8","35","81"],"units":[],"sign":"=","ops":["+"]}],"checks":{"oq.1":true,"oq.2":true,"oq.3":true,"oq.4":true,"oq.5":true,"oq.5b":true,"oq.6":true,"oq.7":true,"oq.8":true,"oq.9":true,"oq.10":true,"oq.11":true,"oq.12":true},"core":["oq.1","oq.2","oq.3","oq.4","oq.5","oq.6","oq.7","oq.8","oq.9","oq.10","oq.11","oq.12"]},{"url":"https://sekainosetsumei.blogspot.com/2026/12/blog-post_923.html","type":"article","type_label":"مقال","sitemap":"include_if_pass","status":200,"type_why":"قاعدة URL لبلوجر: ^/\\d{4}/\\d{2}/[^/]+\\.html$","eligible":false,"declared_type":null,"unclassified":false,"type_source":"url_rule","type_conflict":null,"passed_oq":10,"passed_oq_any":11,"body_words":2510,"excluded_words":{"lists":97,"tables":0,"captions":22,"headings":126,"cta":0,"sources":0,"other":212,"total":457},"words":3029,"words_independent":109,"count_mismatch":true,"title":"なぜ山の上は涼しいのか","reasons":[{"id":"oq.2","title":"5 مؤسسات مصادر","status":"fail","evidence":"مؤسسات=4 ['riken.jp', 'u-tokyo.ac.jp', 'wikimedia.org', 'wikipedia.org']"},{"id":"oq.3","title":"3 مصادر غير ويكيميديا","status":"fail","evidence":"غير ويكيميديا=2 ['riken.jp', 'u-tokyo.ac.jp']"}],"warnings":[],"oq":{"oq.1":{"pass":true,"measured":true,"status":"pass","evidence":"كلمات المتن التحريري=2510 (الحد 1200) · مستثنى: قوايم 97، كابشن 22، عناوين 126، أخرى 212 (إجمالي 457)"},"oq.2":{"pass":false,"measured":true,"status":"fail","evidence":"مؤسسات=4 ['riken.jp', 'u-tokyo.ac.jp', 'wikimedia.org', 'wikipedia.org']"},"oq.3":{"pass":false,"measured":true,"status":"fail","evidence":"غير ويكيميديا=2 ['riken.jp', 'u-tokyo.ac.jp']"},"oq.4":{"pass":true,"measured":true,"status":"pass","evidence":"روابط داخلية=6 · رابط الرئيسية=True"},"oq.5":{"pass":true,"measured":true,"status":"pass","evidence":"جملة × أو ÷ بناتج=True"},"oq.5b":{"pass":true,"measured":true,"status":"pass","evidence":"جملة بأي عملية بناتج=True"},"oq.6":{"pass":true,"measured":true,"status":"pass","evidence":"روابط ميتة (داخلي+خارجي)=لا"},"oq.7":{"pass":true,"measured":true,"status":"pass","evidence":"روابط داخلة=9"},"oq.8":{"pass":true,"measured":true,"status":"pass","evidence":"تكرار العنوان=1"},"oq.9":{"pass":true,"measured":true,"status":"pass","evidence":"canonical=https://sekainosetsumei.blogspot.com/2026/12/blog-post_923.html"},"oq.10":{"pass":true,"measured":true,"status":"pass","evidence":"lang=ja dir=ltr"},"oq.11":{"pass":true,"measured":true,"status":"pass","evidence":"مصادر مميزة=8 · نطاقات فوق السقف 1=صفر"},"oq.12":{"pass":true,"measured":true,"status":"pass","evidence":"شكل واحد بـalt وصفي=True · صور=4 (المعلومة والترخيص مراجعة بشرية)"}},"calc_review":[{"sentence":"キロメートルで約6.5度です。これは「気温減率」と呼ばれ、対流圏の平均的な性質として知られています。 したがって、標高0メートルの地点が25度のとき、1,000メートルでは 25 − 6.5 = 18.5度、2,000メートルでは 25 − 13 = 12度、3,000メートルでは 25 − 19.5 = 5.5度という計算になります。数字にすると、山の涼しさ","numbers":["6.5","0","25","1,000","25","6.5","18.5","2,000","25","13","12","3,000","25","19.5","5.5"],"units":[],"sign":"=","ops":["−"]},{"sentence":"場所と時間によっては逆転するのです。 計算で確かめる 標高0メートルで気温25度、湿度が高くない日を考えます。気温減率6.5度/1,000メートルを使うと、500メートルで 25 − 6.5 × 0.5 = 21.75度、1,500メートルで 25 − 6.5 × 1.5 = 15.25度、3,000メートルで 25 − 6.5 × 3 = 5.5度です。 こ","numbers":["0","25","6.5","1,000","500","25","6.5","0.5","21.75","1,500","25","6.5","1.5","15.25","3,000","25","6.5","3","5.5"],"units":[],"sign":"=","ops":["×","−"]},{"sentence":"com/channel/'+c[0]+'?sub_confirmation=1';})(); atOptions = { 'key' : 'e664ef10133244331714622b8a35ee81', 'for","numbers":["0","1","664","10133244331714622","8","35","81"],"units":[],"sign":"=","ops":["+"]}],"checks":{"oq.1":true,"oq.2":false,"oq.3":false,"oq.4":true,"oq.5":true,"oq.5b":true,"oq.6":true,"oq.7":true,"oq.8":true,"oq.9":true,"oq.10":true,"oq.11":true,"oq.12":true},"core":["oq.1","oq.2","oq.3","oq.4","oq.5","oq.6","oq.7","oq.8","oq.9","oq.10","oq.11","oq.12"]},{"url":"https://sekainosetsumei.blogspot.com/2026/12/blog-post_938.html","type":"article","type_label":"مقال","sitemap":"include_if_pass","status":200,"type_why":"قاعدة URL لبلوجر: ^/\\d{4}/\\d{2}/[^/]+\\.html$","eligible":false,"declared_type":null,"unclassified":false,"type_source":"url_rule","type_conflict":null,"passed_oq":10,"passed_oq_any":11,"body_words":2550,"excluded_words":{"lists":98,"tables":0,"captions":21,"headings":146,"cta":0,"sources":0,"other":212,"total":477},"words":3088,"words_independent":79,"count_mismatch":true,"title":"なぜ夕焼けは赤いのか","reasons":[{"id":"oq.2","title":"5 مؤسسات مصادر","status":"fail","evidence":"مؤسسات=3 ['u-tokyo.ac.jp', 'wikimedia.org', 'wikipedia.org']"},{"id":"oq.3","title":"3 مصادر غير ويكيميديا","status":"fail","evidence":"غير ويكيميديا=1 ['u-tokyo.ac.jp']"}],"warnings":[],"oq":{"oq.1":{"pass":true,"measured":true,"status":"pass","evidence":"كلمات المتن التحريري=2550 (الحد 1200) · مستثنى: قوايم 98، كابشن 21، عناوين 146، أخرى 212 (إجمالي 477)"},"oq.2":{"pass":false,"measured":true,"status":"fail","evidence":"مؤسسات=3 ['u-tokyo.ac.jp', 'wikimedia.org', 'wikipedia.org']"},"oq.3":{"pass":false,"measured":true,"status":"fail","evidence":"غير ويكيميديا=1 ['u-tokyo.ac.jp']"},"oq.4":{"pass":true,"measured":true,"status":"pass","evidence":"روابط داخلية=6 · رابط الرئيسية=True"},"oq.5":{"pass":true,"measured":true,"status":"pass","evidence":"جملة × أو ÷ بناتج=True"},"oq.5b":{"pass":true,"measured":true,"status":"pass","evidence":"جملة بأي عملية بناتج=True"},"oq.6":{"pass":true,"measured":true,"status":"pass","evidence":"روابط ميتة (داخلي+خارجي)=لا"},"oq.7":{"pass":true,"measured":true,"status":"pass","evidence":"روابط داخلة=7"},"oq.8":{"pass":true,"measured":true,"status":"pass","evidence":"تكرار العنوان=1"},"oq.9":{"pass":true,"measured":true,"status":"pass","evidence":"canonical=https://sekainosetsumei.blogspot.com/2026/12/blog-post_938.html"},"oq.10":{"pass":true,"measured":true,"status":"pass","evidence":"lang=ja dir=ltr"},"oq.11":{"pass":true,"measured":true,"status":"pass","evidence":"مصادر مميزة=7 · نطاقات فوق السقف 1=صفر"},"oq.12":{"pass":true,"measured":true,"status":"pass","evidence":"شكل واحد بـalt وصفي=True · صور=3 (المعلومة والترخيص مراجعة بشرية)"}},"calc_review":[{"sentence":"。 レイリー散乱の強さを計算する レイリー散乱の強さは、波長の4乗に反比例します。青い光の波長を450ナノメートル、赤い光を700ナノメートルとすると、散乱の強さの比は (700 ÷ 450)^4 で計算できます。700 ÷ 450 ≈ 1.556、これを4乗すると約5.87です。つまり青い光は、赤い光のおよそ5.9倍散乱されやすいということになります。 この","numbers":["4","450","700","700","450","4","700","450","1.556","4","5.87","5.9"],"units":[],"sign":"≈","ops":["÷"]},{"sentence":"com/channel/'+c[0]+'?sub_confirmation=1';})(); atOptions = { 'key' : 'e664ef10133244331714622b8a35ee81', 'for","numbers":["0","1","664","10133244331714622","8","35","81"],"units":[],"sign":"=","ops":["+"]}],"checks":{"oq.1":true,"oq.2":false,"oq.3":false,"oq.4":true,"oq.5":true,"oq.5b":true,"oq.6":true,"oq.7":true,"oq.8":true,"oq.9":true,"oq.10":true,"oq.11":true,"oq.12":true},"core":["oq.1","oq.2","oq.3","oq.4","oq.5","oq.6","oq.7","oq.8","oq.9","oq.10","oq.11","oq.12"]},{"url":"https://sekainosetsumei.blogspot.com/2026/12/blog-post_681.html","type":"article","type_label":"مقال","sitemap":"include_if_pass","status":200,"type_why":"قاعدة URL لبلوجر: ^/\\d{4}/\\d{2}/[^/]+\\.html$","eligible":false,"declared_type":null,"unclassified":false,"type_source":"url_rule","type_conflict":null,"passed_oq":10,"passed_oq_any":11,"body_words":2502,"excluded_words":{"lists":93,"tables":0,"captions":21,"headings":140,"cta":0,"sources":0,"other":212,"total":466},"words":3032,"words_independent":95,"count_mismatch":true,"title":"なぜ冬は空気が乾燥するのか","reasons":[{"id":"oq.2","title":"5 مؤسسات مصادر","status":"fail","evidence":"مؤسسات=4 ['riken.jp', 'u-tokyo.ac.jp', 'wikimedia.org', 'wikipedia.org']"},{"id":"oq.3","title":"3 مصادر غير ويكيميديا","status":"fail","evidence":"غير ويكيميديا=2 ['riken.jp', 'u-tokyo.ac.jp']"}],"warnings":[],"oq":{"oq.1":{"pass":true,"measured":true,"status":"pass","evidence":"كلمات المتن التحريري=2502 (الحد 1200) · مستثنى: قوايم 93، كابشن 21، عناوين 140، أخرى 212 (إجمالي 466)"},"oq.2":{"pass":false,"measured":true,"status":"fail","evidence":"مؤسسات=4 ['riken.jp', 'u-tokyo.ac.jp', 'wikimedia.org', 'wikipedia.org']"},"oq.3":{"pass":false,"measured":true,"status":"fail","evidence":"غير ويكيميديا=2 ['riken.jp', 'u-tokyo.ac.jp']"},"oq.4":{"pass":true,"measured":true,"status":"pass","evidence":"روابط داخلية=6 · رابط الرئيسية=True"},"oq.5":{"pass":true,"measured":true,"status":"pass","evidence":"جملة × أو ÷ بناتج=True"},"oq.5b":{"pass":true,"measured":true,"status":"pass","evidence":"جملة بأي عملية بناتج=True"},"oq.6":{"pass":true,"measured":true,"status":"pass","evidence":"روابط ميتة (داخلي+خارجي)=لا"},"oq.7":{"pass":true,"measured":true,"status":"pass","evidence":"روابط داخلة=11"},"oq.8":{"pass":true,"measured":true,"status":"pass","evidence":"تكرار العنوان=1"},"oq.9":{"pass":true,"measured":true,"status":"pass","evidence":"canonical=https://sekainosetsumei.blogspot.com/2026/12/blog-post_681.html"},"oq.10":{"pass":true,"measured":true,"status":"pass","evidence":"lang=ja dir=ltr"},"oq.11":{"pass":true,"measured":true,"status":"pass","evidence":"مصادر مميزة=8 · نطاقات فوق السقف 1=صفر"},"oq.12":{"pass":true,"measured":true,"status":"pass","evidence":"شكل واحد بـalt وصفي=True · صور=4 (المعلومة والترخيص مراجعة بشرية)"}},"calc_review":[{"sentence":".8グラムの水蒸気を含んでいます。これを20度まで温めても、水蒸気の量は4.8グラムのまま変わりません。ところが20度の空気は17.3グラムまで抱えられるので、相対湿度は 4.8 ÷ 17.3 ≈ 0.28、つまり28%になります。 暖房は水蒸気を減らしていません。温度を上げることで「空気の容量」を増やし、結果として相対湿度を下げているのです。28%は、多くの","numbers":["8","20","4.8","20","17.3","4.8","17.3","0.28","28","28"],"units":["%"],"sign":"≈","ops":["÷"]},{"sentence":"ら少なすぎるサインです。体と建物の両方を見ながら調整するのが現実的です。 具体的な対策を数字で 20度の部屋で相対湿度を28%から50%に上げたい場合、必要な水蒸気量は 17.3 × 0.50 = 8.65グラム毎立方メートルです。現在が4.8グラムなので、差は 8.65 − 4.8 = 3.85グラム。部屋の容積が30立方メートルなら、3.85 × 30 =","numbers":["20","28","50","17.3","0.50","8.65","4.8","8.65","4.8","3.85","30","3.85","30"],"units":["%"],"sign":"=","ops":["×","−"]},{"sentence":"com/channel/'+c[0]+'?sub_confirmation=1';})(); atOptions = { 'key' : 'e664ef10133244331714622b8a35ee81', 'for","numbers":["0","1","664","10133244331714622","8","35","81"],"units":[],"sign":"=","ops":["+"]}],"checks":{"oq.1":true,"oq.2":false,"oq.3":false,"oq.4":true,"oq.5":true,"oq.5b":true,"oq.6":true,"oq.7":true,"oq.8":true,"oq.9":true,"oq.10":true,"oq.11":true,"oq.12":true},"core":["oq.1","oq.2","oq.3","oq.4","oq.5","oq.6","oq.7","oq.8","oq.9","oq.10","oq.11","oq.12"]},{"url":"https://sekainosetsumei.blogspot.com/2026/12/blog-post_943.html","type":"article","type_label":"مقال","sitemap":"include_if_pass","status":200,"type_why":"قاعدة URL لبلوجر: ^/\\d{4}/\\d{2}/[^/]+\\.html$","eligible":false,"declared_type":null,"unclassified":false,"type_source":"url_rule","type_conflict":null,"passed_oq":10,"passed_oq_any":11,"body_words":2581,"excluded_words":{"lists":94,"tables":0,"captions":25,"headings":145,"cta":0,"sources":0,"other":212,"total":476},"words":3119,"words_independent":101,"count_mismatch":true,"title":"なぜ海は青く見えるのか","reasons":[{"id":"oq.2","title":"5 مؤسسات مصادر","status":"fail","evidence":"مؤسسات=3 ['u-tokyo.ac.jp', 'wikimedia.org', 'wikipedia.org']"},{"id":"oq.3","title":"3 مصادر غير ويكيميديا","status":"fail","evidence":"غير ويكيميديا=1 ['u-tokyo.ac.jp']"}],"warnings":[],"oq":{"oq.1":{"pass":true,"measured":true,"status":"pass","evidence":"كلمات المتن التحريري=2581 (الحد 1200) · مستثنى: قوايم 94، كابشن 25، عناوين 145، أخرى 212 (إجمالي 476)"},"oq.2":{"pass":false,"measured":true,"status":"fail","evidence":"مؤسسات=3 ['u-tokyo.ac.jp', 'wikimedia.org', 'wikipedia.org']"},"oq.3":{"pass":false,"measured":true,"status":"fail","evidence":"غير ويكيميديا=1 ['u-tokyo.ac.jp']"},"oq.4":{"pass":true,"measured":true,"status":"pass","evidence":"روابط داخلية=6 · رابط الرئيسية=True"},"oq.5":{"pass":true,"measured":true,"status":"pass","evidence":"جملة × أو ÷ بناتج=True"},"oq.5b":{"pass":true,"measured":true,"status":"pass","evidence":"جملة بأي عملية بناتج=True"},"oq.6":{"pass":true,"measured":true,"status":"pass","evidence":"روابط ميتة (داخلي+خارجي)=لا"},"oq.7":{"pass":true,"measured":true,"status":"pass","evidence":"روابط داخلة=8"},"oq.8":{"pass":true,"measured":true,"status":"pass","evidence":"تكرار العنوان=1"},"oq.9":{"pass":true,"measured":true,"status":"pass","evidence":"canonical=https://sekainosetsumei.blogspot.com/2026/12/blog-post_943.html"},"oq.10":{"pass":true,"measured":true,"status":"pass","evidence":"lang=ja dir=ltr"},"oq.11":{"pass":true,"measured":true,"status":"pass","evidence":"مصادر مميزة=7 · نطاقات فوق السقف 1=صفر"},"oq.12":{"pass":true,"measured":true,"status":"pass","evidence":"شكل واحد بـalt وصفي=True · صور=4 (المعلومة والترخيص مراجعة بشرية)"}},"calc_review":[{"sentence":"には「水の吸収スペクトル」として測定されています。 吸収を数字で計算する 光の吸収は、指数関数的に減衰します。ある波長の吸収係数をaとすると、深さdを進んだあとの光の強さは e^(-a×d) になります。赤い光（650ナノメートル付近）の吸収係数をおよそ0.35毎メートルとすると、10メートルでは e^(-3.5) ≈ 0.03、つまり光の約3%しか残りません","numbers":["650","0.35","10","3.5","0.03","3"],"units":["%"],"sign":"≈","ops":["×"]},{"sentence":"。 計算：0.35 ÷ 0.02 = 17.5倍、赤い光は青い光より17.5倍速く吸収されます。 一方、青い光（450ナノメートル付近）の吸収係数を0.02毎メートルとすると、10メートルでは e^(-","numbers":["0.35","0.02","17.5","17.5","450","0.02","10"],"units":[],"sign":"=","ops":["÷"]},{"sentence":"0.2) ≈ 0.82、つまり約82%が残ります。同じ10メートルでも、残る光の量は3%と82%。この差が、海の色を決める最大の要因です。 深さを20メートルにすると、赤は e^(-7) ≈ 0.001（0.1%）、青は e^(-0.4) ≈ 0.67（67%）。深くなるほど差は開きます。だから深い海ほど青が濃く見えるのです。 空の反射はどのくらい効くか 海面","numbers":["0.2","0.82","82","10","3","82","20","7","0.001","0.1","0.4","0.67","67"],"units":["%"],"sign":"≈","ops":[]},{"sentence":"com/channel/'+c[0]+'?sub_confirmation=1';})(); atOptions = { 'key' : 'e664ef10133244331714622b8a35ee81', 'for","numbers":["0","1","664","10133244331714622","8","35","81"],"units":[],"sign":"=","ops":["+"]}],"checks":{"oq.1":true,"oq.2":false,"oq.3":false,"oq.4":true,"oq.5":true,"oq.5b":true,"oq.6":true,"oq.7":true,"oq.8":true,"oq.9":true,"oq.10":true,"oq.11":true,"oq.12":true},"core":["oq.1","oq.2","oq.3","oq.4","oq.5","oq.6","oq.7","oq.8","oq.9","oq.10","oq.11","oq.12"]},{"url":"https://sekainosetsumei.blogspot.com/2026/12/blog-post_11.html","type":"article","type_label":"مقال","sitemap":"include_if_pass","status":200,"type_why":"قاعدة URL لبلوجر: ^/\\d{4}/\\d{2}/[^/]+\\.html$","eligible":false,"declared_type":null,"unclassified":false,"type_source":"url_rule","type_conflict":null,"passed_oq":10,"passed_oq_any":11,"body_words":3005,"excluded_words":{"lists":17,"tables":0,"captions":20,"headings":87,"cta":0,"sources":0,"other":212,"total":336},"words":3400,"words_independent":93,"count_mismatch":true,"title":"なぜ雷は鳴るのか","reasons":[{"id":"oq.2","title":"5 مؤسسات مصادر","status":"fail","evidence":"مؤسسات=3 ['kyoto-u.ac.jp', 'wikimedia.org', 'wikipedia.org']"},{"id":"oq.3","title":"3 مصادر غير ويكيميديا","status":"fail","evidence":"غير ويكيميديا=1 ['kyoto-u.ac.jp']"}],"warnings":[],"oq":{"oq.1":{"pass":true,"measured":true,"status":"pass","evidence":"كلمات المتن التحريري=3005 (الحد 1200) · مستثنى: قوايم 17، كابشن 20، عناوين 87، أخرى 212 (إجمالي 336)"},"oq.2":{"pass":false,"measured":true,"status":"fail","evidence":"مؤسسات=3 ['kyoto-u.ac.jp', 'wikimedia.org', 'wikipedia.org']"},"oq.3":{"pass":false,"measured":true,"status":"fail","evidence":"غير ويكيميديا=1 ['kyoto-u.ac.jp']"},"oq.4":{"pass":true,"measured":true,"status":"pass","evidence":"روابط داخلية=6 · رابط الرئيسية=True"},"oq.5":{"pass":true,"measured":true,"status":"pass","evidence":"جملة × أو ÷ بناتج=True"},"oq.5b":{"pass":true,"measured":true,"status":"pass","evidence":"جملة بأي عملية بناتج=True"},"oq.6":{"pass":true,"measured":true,"status":"pass","evidence":"روابط ميتة (داخلي+خارجي)=لا"},"oq.7":{"pass":true,"measured":true,"status":"pass","evidence":"روابط داخلة=2"},"oq.8":{"pass":true,"measured":true,"status":"pass","evidence":"تكرار العنوان=1"},"oq.9":{"pass":true,"measured":true,"status":"pass","evidence":"canonical=https://sekainosetsumei.blogspot.com/2026/12/blog-post_11.html"},"oq.10":{"pass":true,"measured":true,"status":"pass","evidence":"lang=ja dir=ltr"},"oq.11":{"pass":true,"measured":true,"status":"pass","evidence":"مصادر مميزة=7 · نطاقات فوق السقف 1=صفر"},"oq.12":{"pass":true,"measured":true,"status":"pass","evidence":"شكل واحد بـalt وصفي=True · صور=3 (المعلومة والترخيص مراجعة بشرية)"}},"calc_review":[{"sentence":"です。光の速さは音の約88万倍なので、光はほぼ同時に届き、音だけが遅れます。 この差を使うと距離が計算できます。稲妻が見えてから雷鳴が聞こえるまで3秒なら、音が進んだ距離は340 × 3 = 1,020 m、およそ1 kmです。10秒なら340 × 10 = 3,400 m、約3.4 kmになります。この計算は、雷が遠ざかっているのか近づいているのかを判断する","numbers":["88","3","340","3","1,020","1","10","340","10","3,400","3.4"],"units":[],"sign":"=","ops":["×"]},{"sentence":"com/channel/'+c[0]+'?sub_confirmation=1';})(); atOptions = { 'key' : 'e664ef10133244331714622b8a35ee81', 'for","numbers":["0","1","664","10133244331714622","8","35","81"],"units":[],"sign":"=","ops":["+"]}],"checks":{"oq.1":true,"oq.2":false,"oq.3":false,"oq.4":true,"oq.5":true,"oq.5b":true,"oq.6":true,"oq.7":true,"oq.8":true,"oq.9":true,"oq.10":true,"oq.11":true,"oq.12":true},"core":["oq.1","oq.2","oq.3","oq.4","oq.5","oq.6","oq.7","oq.8","oq.9","oq.10","oq.11","oq.12"]},{"url":"https://sekainosetsumei.blogspot.com/2026/12/blog-post_400.html","type":"article","type_label":"مقال","sitemap":"include_if_pass","status":200,"type_why":"قاعدة URL لبلوجر: ^/\\d{4}/\\d{2}/[^/]+\\.html$","eligible":false,"declared_type":null,"unclassified":false,"type_source":"url_rule","type_conflict":null,"passed_oq":10,"passed_oq_any":11,"body_words":3003,"excluded_words":{"lists":26,"tables":0,"captions":24,"headings":121,"cta":0,"sources":0,"other":212,"total":383},"words":3449,"words_independent":101,"count_mismatch":true,"title":"なぜ夜中に目が覚めるのか","reasons":[{"id":"oq.2","title":"5 مؤسسات مصادر","status":"fail","evidence":"مؤسسات=3 ['kyoto-u.ac.jp', 'wikimedia.org', 'wikipedia.org']"},{"id":"oq.3","title":"3 مصادر غير ويكيميديا","status":"fail","evidence":"غير ويكيميديا=1 ['kyoto-u.ac.jp']"}],"warnings":[],"oq":{"oq.1":{"pass":true,"measured":true,"status":"pass","evidence":"كلمات المتن التحريري=3003 (الحد 1200) · مستثنى: قوايم 26، كابشن 24، عناوين 121، أخرى 212 (إجمالي 383)"},"oq.2":{"pass":false,"measured":true,"status":"fail","evidence":"مؤسسات=3 ['kyoto-u.ac.jp', 'wikimedia.org', 'wikipedia.org']"},"oq.3":{"pass":false,"measured":true,"status":"fail","evidence":"غير ويكيميديا=1 ['kyoto-u.ac.jp']"},"oq.4":{"pass":true,"measured":true,"status":"pass","evidence":"روابط داخلية=7 · رابط الرئيسية=True"},"oq.5":{"pass":true,"measured":true,"status":"pass","evidence":"جملة × أو ÷ بناتج=True"},"oq.5b":{"pass":true,"measured":true,"status":"pass","evidence":"جملة بأي عملية بناتج=True"},"oq.6":{"pass":true,"measured":true,"status":"pass","evidence":"روابط ميتة (داخلي+خارجي)=لا"},"oq.7":{"pass":true,"measured":true,"status":"pass","evidence":"روابط داخلة=1"},"oq.8":{"pass":true,"measured":true,"status":"pass","evidence":"تكرار العنوان=1"},"oq.9":{"pass":true,"measured":true,"status":"pass","evidence":"canonical=https://sekainosetsumei.blogspot.com/2026/12/blog-post_400.html"},"oq.10":{"pass":true,"measured":true,"status":"pass","evidence":"lang=ja dir=ltr"},"oq.11":{"pass":true,"measured":true,"status":"pass","evidence":"مصادر مميزة=7 · نطاقات فوق السقف 1=صفر"},"oq.12":{"pass":true,"measured":true,"status":"pass","evidence":"شكل واحد بـalt وصفي=True · صور=4 (المعلومة والترخيص مراجعة بشرية)"}},"calc_review":[{"sentence":"す。朝に光を浴びると体内時計が整い、夜の眠気が来る時間が安定します。逆に夜遅くの強い光は、眠気の立ち上がりを遅らせます。 睡眠周期と必要な時間 睡眠周期が約90分だとすると、90 × 4 = 360分で6時間、90 × 5 = 450分で7時間30分になります。4周期で足りる人もいれば、5周期必要という人もいます。必要な睡眠時間は個人差が大きく、一律には決めら","numbers":["90","90","4","360","6","90","5","450","7","30","4","5"],"units":[],"sign":"=","ops":["×"]},{"sentence":"com/channel/'+c[0]+'?sub_confirmation=1';})(); atOptions = { 'key' : 'e664ef10133244331714622b8a35ee81', 'for","numbers":["0","1","664","10133244331714622","8","35","81"],"units":[],"sign":"=","ops":["+"]}],"checks":{"oq.1":true,"oq.2":false,"oq.3":false,"oq.4":true,"oq.5":true,"oq.5b":true,"oq.6":true,"oq.7":true,"oq.8":true,"oq.9":true,"oq.10":true,"oq.11":true,"oq.12":true},"core":["oq.1","oq.2","oq.3","oq.4","oq.5","oq.6","oq.7","oq.8","oq.9","oq.10","oq.11","oq.12"]},{"url":"https://sekainosetsumei.blogspot.com/2026/12/blog-post_292.html","type":"article","type_label":"مقال","sitemap":"include_if_pass","status":200,"type_why":"قاعدة URL لبلوجر: ^/\\d{4}/\\d{2}/[^/]+\\.html$","eligible":false,"declared_type":null,"unclassified":false,"type_source":"url_rule","type_conflict":null,"passed_oq":10,"passed_oq_any":11,"body_words":3054,"excluded_words":{"lists":11,"tables":0,"captions":21,"headings":96,"cta":0,"sources":0,"other":212,"total":340},"words":3457,"words_independent":107,"count_mismatch":true,"title":"なぜパンは焼くと膨らむのか","reasons":[{"id":"oq.2","title":"5 مؤسسات مصادر","status":"fail","evidence":"مؤسسات=3 ['kyoto-u.ac.jp', 'wikimedia.org', 'wikipedia.org']"},{"id":"oq.3","title":"3 مصادر غير ويكيميديا","status":"fail","evidence":"غير ويكيميديا=1 ['kyoto-u.ac.jp']"}],"warnings":[],"oq":{"oq.1":{"pass":true,"measured":true,"status":"pass","evidence":"كلمات المتن التحريري=3054 (الحد 1200) · مستثنى: قوايم 11، كابشن 21، عناوين 96، أخرى 212 (إجمالي 340)"},"oq.2":{"pass":false,"measured":true,"status":"fail","evidence":"مؤسسات=3 ['kyoto-u.ac.jp', 'wikimedia.org', 'wikipedia.org']"},"oq.3":{"pass":false,"measured":true,"status":"fail","evidence":"غير ويكيميديا=1 ['kyoto-u.ac.jp']"},"oq.4":{"pass":true,"measured":true,"status":"pass","evidence":"روابط داخلية=6 · رابط الرئيسية=True"},"oq.5":{"pass":true,"measured":true,"status":"pass","evidence":"جملة × أو ÷ بناتج=True"},"oq.5b":{"pass":true,"measured":true,"status":"pass","evidence":"جملة بأي عملية بناتج=True"},"oq.6":{"pass":true,"measured":true,"status":"pass","evidence":"روابط ميتة (داخلي+خارجي)=لا"},"oq.7":{"pass":true,"measured":true,"status":"pass","evidence":"روابط داخلة=2"},"oq.8":{"pass":true,"measured":true,"status":"pass","evidence":"تكرار العنوان=1"},"oq.9":{"pass":true,"measured":true,"status":"pass","evidence":"canonical=https://sekainosetsumei.blogspot.com/2026/12/blog-post_292.html"},"oq.10":{"pass":true,"measured":true,"status":"pass","evidence":"lang=ja dir=ltr"},"oq.11":{"pass":true,"measured":true,"status":"pass","evidence":"مصادر مميزة=7 · نطاقات فوق السقف 1=صفر"},"oq.12":{"pass":true,"measured":true,"status":"pass","evidence":"شكل واحد بـalt وصفي=True · صور=4 (المعلومة والترخيص مراجعة بشرية)"}},"calc_review":[{"sentence":"かく仕上がります。低温で長時間なら、水分が抜けて硬めの仕上がりになります。 数字で見る配合 粉の重量に対して水の割合を加水率と呼びます。粉250 gに水を75%加えるなら、250 × 0.75 = 187.5 gの水になります。加水率が高いほど柔らかい生地になり、扱いは難しくなります。 焼成時間と温度も計算できます。180℃で25分焼くなら、180 × 25","numbers":["250","75","250","0.75","187.5","180","25","180","25"],"units":["%"],"sign":"=","ops":["×"]},{"sentence":"com/channel/'+c[0]+'?sub_confirmation=1';})(); atOptions = { 'key' : 'e664ef10133244331714622b8a35ee81', 'for","numbers":["0","1","664","10133244331714622","8","35","81"],"units":[],"sign":"=","ops":["+"]}],"checks":{"oq.1":true,"oq.2":false,"oq.3":false,"oq.4":true,"oq.5":true,"oq.5b":true,"oq.6":true,"oq.7":true,"oq.8":true,"oq.9":true,"oq.10":true,"oq.11":true,"oq.12":true},"core":["oq.1","oq.2","oq.3","oq.4","oq.5","oq.6","oq.7","oq.8","oq.9","oq.10","oq.11","oq.12"]},{"url":"https://sekainosetsumei.blogspot.com/2026/12/blog-post_254.html","type":"article","type_label":"مقال","sitemap":"include_if_pass","status":200,"type_why":"قاعدة URL لبلوجر: ^/\\d{4}/\\d{2}/[^/]+\\.html$","eligible":false,"declared_type":null,"unclassified":false,"type_source":"url_rule","type_conflict":null,"passed_oq":10,"passed_oq_any":11,"body_words":3077,"excluded_words":{"lists":13,"tables":0,"captions":21,"headings":96,"cta":0,"sources":0,"other":212,"total":342},"words":3480,"words_independent":123,"count_mismatch":true,"title":"なぜ氷は水に浮くのか","reasons":[{"id":"oq.2","title":"5 مؤسسات مصادر","status":"fail","evidence":"مؤسسات=3 ['kyoto-u.ac.jp', 'wikimedia.org', 'wikipedia.org']"},{"id":"oq.3","title":"3 مصادر غير ويكيميديا","status":"fail","evidence":"غير ويكيميديا=1 ['kyoto-u.ac.jp']"}],"warnings":[],"oq":{"oq.1":{"pass":true,"measured":true,"status":"pass","evidence":"كلمات المتن التحريري=3077 (الحد 1200) · مستثنى: قوايم 13، كابشن 21، عناوين 96، أخرى 212 (إجمالي 342)"},"oq.2":{"pass":false,"measured":true,"status":"fail","evidence":"مؤسسات=3 ['kyoto-u.ac.jp', 'wikimedia.org', 'wikipedia.org']"},"oq.3":{"pass":false,"measured":true,"status":"fail","evidence":"غير ويكيميديا=1 ['kyoto-u.ac.jp']"},"oq.4":{"pass":true,"measured":true,"status":"pass","evidence":"روابط داخلية=6 · رابط الرئيسية=True"},"oq.5":{"pass":true,"measured":true,"status":"pass","evidence":"جملة × أو ÷ بناتج=True"},"oq.5b":{"pass":true,"measured":true,"status":"pass","evidence":"جملة بأي عملية بناتج=True"},"oq.6":{"pass":true,"measured":true,"status":"pass","evidence":"روابط ميتة (داخلي+خارجي)=لا"},"oq.7":{"pass":true,"measured":true,"status":"pass","evidence":"روابط داخلة=2"},"oq.8":{"pass":true,"measured":true,"status":"pass","evidence":"تكرار العنوان=1"},"oq.9":{"pass":true,"measured":true,"status":"pass","evidence":"canonical=https://sekainosetsumei.blogspot.com/2026/12/blog-post_254.html"},"oq.10":{"pass":true,"measured":true,"status":"pass","evidence":"lang=ja dir=ltr"},"oq.11":{"pass":true,"measured":true,"status":"pass","evidence":"مصادر مميزة=7 · نطاقات فوق السقف 1=صفر"},"oq.12":{"pass":true,"measured":true,"status":"pass","evidence":"شكل واحد بـalt وصفي=True · صور=4 (المعلومة والترخيص مراجعة بشرية)"}},"calc_review":[{"sentence":"な現象です。理由は密度にあります。氷の密度は水より小さく、同じ体積で比べると軽いのです。 数字を整理すると、氷の密度917 kg/m³、水の密度1000 kg/m³なので、917 ÷ 1000 = 0.917。この割合が、水中に入る体積の目安になります。 この記事では、なぜ氷だけがこうなるのかを水の分子の構造から説明し、浮く割合を数字で確かめ、湖や海での氷のふ","numbers":["917","1000","917","1000","0.917"],"units":[],"sign":"=","ops":["÷"]},{"sentence":"が小さい物は浮き、大きい物は沈みます。氷の密度は約917 kg/m³、水は約1,000 kg/m³です。氷のほうが軽いので、氷は浮きます。 どれくらい沈むかも計算できます。917 ÷ 1,000 = 0.917なので、氷の体積のおよそ92%が水中に入り、残りの約8%が水面から出ます。氷山の一角という言葉は、この割合から来ています。 つまり氷は「浮いている」とい","numbers":["917","1,000","917","1,000","0.917","92","8"],"units":["%"],"sign":"=","ops":["÷"]},{"sentence":"えるのが大切です。 特別な道具がなくても、観察と記録だけで多くのことが分かります。 まとめ 氷が浮くのは、水素結合による構造のすき間のため、密度が水より小さくなるからです。917 ÷ 1,000 = 0.917で、体積の約92%が水中に沈みます。 この性質があるからこそ、湖は表面から凍り、水中の生き物が冬を越せます。身近な氷の一つが、地球の仕組みとつながってい","numbers":["917","1,000","0.917","92"],"units":["%"],"sign":"=","ops":["÷"]},{"sentence":"com/channel/'+c[0]+'?sub_confirmation=1';})(); atOptions = { 'key' : 'e664ef10133244331714622b8a35ee81', 'for","numbers":["0","1","664","10133244331714622","8","35","81"],"units":[],"sign":"=","ops":["+"]}],"checks":{"oq.1":true,"oq.2":false,"oq.3":false,"oq.4":true,"oq.5":true,"oq.5b":true,"oq.6":true,"oq.7":true,"oq.8":true,"oq.9":true,"oq.10":true,"oq.11":true,"oq.12":true},"core":["oq.1","oq.2","oq.3","oq.4","oq.5","oq.6","oq.7","oq.8","oq.9","oq.10","oq.11","oq.12"]},{"url":"https://sekainosetsumei.blogspot.com/2026/12/blog-post_10.html","type":"article","type_label":"مقال","sitemap":"include_if_pass","status":200,"type_why":"قاعدة URL لبلوجر: ^/\\d{4}/\\d{2}/[^/]+\\.html$","eligible":false,"declared_type":null,"unclassified":false,"type_source":"url_rule","type_conflict":null,"passed_oq":10,"passed_oq_any":11,"body_words":3093,"excluded_words":{"lists":8,"tables":0,"captions":24,"headings":78,"cta":0,"sources":0,"other":212,"total":322},"words":3480,"words_independent":119,"count_mismatch":true,"title":"なぜ海の水は塩辛いのか","reasons":[{"id":"oq.2","title":"5 مؤسسات مصادر","status":"fail","evidence":"مؤسسات=2 ['wikimedia.org', 'wikipedia.org']"},{"id":"oq.3","title":"3 مصادر غير ويكيميديا","status":"fail","evidence":"غير ويكيميديا=0 []"}],"warnings":[],"oq":{"oq.1":{"pass":true,"measured":true,"status":"pass","evidence":"كلمات المتن التحريري=3093 (الحد 1200) · مستثنى: قوايم 8، كابشن 24، عناوين 78، أخرى 212 (إجمالي 322)"},"oq.2":{"pass":false,"measured":true,"status":"fail","evidence":"مؤسسات=2 ['wikimedia.org', 'wikipedia.org']"},"oq.3":{"pass":false,"measured":true,"status":"fail","evidence":"غير ويكيميديا=0 []"},"oq.4":{"pass":true,"measured":true,"status":"pass","evidence":"روابط داخلية=6 · رابط الرئيسية=True"},"oq.5":{"pass":true,"measured":true,"status":"pass","evidence":"جملة × أو ÷ بناتج=True"},"oq.5b":{"pass":true,"measured":true,"status":"pass","evidence":"جملة بأي عملية بناتج=True"},"oq.6":{"pass":true,"measured":true,"status":"pass","evidence":"روابط ميتة (داخلي+خارجي)=لا"},"oq.7":{"pass":true,"measured":true,"status":"pass","evidence":"روابط داخلة=3"},"oq.8":{"pass":true,"measured":true,"status":"pass","evidence":"تكرار العنوان=1"},"oq.9":{"pass":true,"measured":true,"status":"pass","evidence":"canonical=https://sekainosetsumei.blogspot.com/2026/12/blog-post_10.html"},"oq.10":{"pass":true,"measured":true,"status":"pass","evidence":"lang=ja dir=ltr"},"oq.11":{"pass":true,"measured":true,"status":"pass","evidence":"مصادر مميزة=6 · نطاقات فوق السقف 1=صفر"},"oq.12":{"pass":true,"measured":true,"status":"pass","evidence":"شكل واحد بـalt وصفي=True · صور=4 (المعلومة والترخيص مراجعة بشرية)"}},"calc_review":[{"sentence":"面に触れるとわずかな塩を溶かして運びます。その量はごく小さくても、数億年積み重なると、海全体を塩辛くするのに十分になります。 塩分を計算すると、1 kgあたり35 gなので、35 ÷ 1000 = 0.035。割合に直すと3.5%です。 この記事では、塩がどこから来てどこへ行くのか、海の塩分が場所によって違う理由、塩分が海の流れに与える影響、そして「なぜ今も濃","numbers":["1","35","35","1000","0.035","3.5"],"units":["%"],"sign":"=","ops":["÷"]},{"sentence":"い時間スケールでの収支で決まっているのです。 塩分は場所で違う 海の塩分は、どこでも同じではありません。1 kgの海水に含まれる塩の量を塩分と呼び、平均はおよそ35 gです。35 ÷ 1,000 = 0.035、つまり約3.5%になります。 蒸発が多い海域では塩分が高くなります。雨が多い海域や、大きな川が流れ込む海域では低くなります。地中海は蒸発が多く塩分がや","numbers":["1","35","35","1,000","0.035","3.5"],"units":["%"],"sign":"=","ops":["÷"]},{"sentence":"com/channel/'+c[0]+'?sub_confirmation=1';})(); atOptions = { 'key' : 'e664ef10133244331714622b8a35ee81', 'for","numbers":["0","1","664","10133244331714622","8","35","81"],"units":[],"sign":"=","ops":["+"]}],"checks":{"oq.1":true,"oq.2":false,"oq.3":false,"oq.4":true,"oq.5":true,"oq.5b":true,"oq.6":true,"oq.7":true,"oq.8":true,"oq.9":true,"oq.10":true,"oq.11":true,"oq.12":true},"core":["oq.1","oq.2","oq.3","oq.4","oq.5","oq.6","oq.7","oq.8","oq.9","oq.10","oq.11","oq.12"]},{"url":"https://sekainosetsumei.blogspot.com/2026/12/blog-post.html","type":"article","type_label":"مقال","sitemap":"include_if_pass","status":200,"type_why":"قاعدة URL لبلوجر: ^/\\d{4}/\\d{2}/[^/]+\\.html$","eligible":false,"declared_type":null,"unclassified":false,"type_source":"url_rule","type_conflict":null,"passed_oq":9,"passed_oq_any":10,"body_words":3054,"excluded_words":{"lists":11,"tables":0,"captions":22,"headings":94,"cta":0,"sources":0,"other":212,"total":339},"words":3452,"words_independent":117,"count_mismatch":true,"title":"なぜ空は青いのか","reasons":[{"id":"oq.2","title":"5 مؤسسات مصادر","status":"fail","evidence":"مؤسسات=2 ['wikimedia.org', 'wikipedia.org']"},{"id":"oq.3","title":"3 مصادر غير ويكيميديا","status":"fail","evidence":"غير ويكيميديا=0 []"},{"id":"oq.8","title":"عنوان فريد على مستوى الشبكة","status":"fail","evidence":"تكرار العنوان=2"}],"warnings":[],"oq":{"oq.1":{"pass":true,"measured":true,"status":"pass","evidence":"كلمات المتن التحريري=3054 (الحد 1200) · مستثنى: قوايم 11، كابشن 22، عناوين 94، أخرى 212 (إجمالي 339)"},"oq.2":{"pass":false,"measured":true,"status":"fail","evidence":"مؤسسات=2 ['wikimedia.org', 'wikipedia.org']"},"oq.3":{"pass":false,"measured":true,"status":"fail","evidence":"غير ويكيميديا=0 []"},"oq.4":{"pass":true,"measured":true,"status":"pass","evidence":"روابط داخلية=6 · رابط الرئيسية=True"},"oq.5":{"pass":true,"measured":true,"status":"pass","evidence":"جملة × أو ÷ بناتج=True"},"oq.5b":{"pass":true,"measured":true,"status":"pass","evidence":"جملة بأي عملية بناتج=True"},"oq.6":{"pass":true,"measured":true,"status":"pass","evidence":"روابط ميتة (داخلي+خارجي)=لا"},"oq.7":{"pass":true,"measured":true,"status":"pass","evidence":"روابط داخلة=2"},"oq.8":{"pass":false,"measured":true,"status":"fail","evidence":"تكرار العنوان=2"},"oq.9":{"pass":true,"measured":true,"status":"pass","evidence":"canonical=https://sekainosetsumei.blogspot.com/2026/12/blog-post.html"},"oq.10":{"pass":true,"measured":true,"status":"pass","evidence":"lang=ja dir=ltr"},"oq.11":{"pass":true,"measured":true,"status":"pass","evidence":"مصادر مميزة=6 · نطاقات فوق السقف 1=صفر"},"oq.12":{"pass":true,"measured":true,"status":"pass","evidence":"شكل واحد بـalt وصفي=True · صور=4 (المعلومة والترخيص مراجعة بشرية)"}},"calc_review":[{"sentence":"リー散乱と呼びます。レイリー散乱では、散乱の強さが波長の4乗に反比例します。 波長が半分になると、散らばりは16倍になります。青の450 nmと赤の700 nmで比べると、700 ÷ 450 = 1.56、その4乗はおよそ5.9です。つまり青い光は、赤い光の約6倍散らばります。 この差が、空の色の理由です。太陽の光が大気に入ると、青い光が四方に散らばり、私たち","numbers":["4","16","450","700","700","450","1.56","4","5.9","6"],"units":[],"sign":"=","ops":["÷"]},{"sentence":"ようになると、比較ができます。青の強さ、赤の強さ、その比。数字にすると、記憶より正確に伝えられます。 まとめ 空が青いのは、大気の分子が短い波長の光を強く散らばるからです。700 ÷ 450 = 1.56、その4乗でおよそ5.9倍。青は赤の約6倍散らばります。 夕方が赤いのは、光が長い距離を通るあいだに青が散らばってしまうからです。空の色は、大気の厚さと中身を","numbers":["700","450","1.56","4","5.9","6"],"units":[],"sign":"=","ops":["÷"]},{"sentence":"com/channel/'+c[0]+'?sub_confirmation=1';})(); atOptions = { 'key' : 'e664ef10133244331714622b8a35ee81', 'for","numbers":["0","1","664","10133244331714622","8","35","81"],"units":[],"sign":"=","ops":["+"]}],"checks":{"oq.1":true,"oq.2":false,"oq.3":false,"oq.4":true,"oq.5":true,"oq.5b":true,"oq.6":true,"oq.7":true,"oq.8":false,"oq.9":true,"oq.10":true,"oq.11":true,"oq.12":true},"core":["oq.1","oq.2","oq.3","oq.4","oq.5","oq.6","oq.7","oq.8","oq.9","oq.10","oq.11","oq.12"]}],"fingerprint":"96dd58ac5e311fcf:13","spec_hash":"f50ca47a07f6b7ff"}
+{
+ "url": "https://sekainosetsumei.blogspot.com",
+ "platform": "blogger",
+ "checked_at": "2026-12-21T10:54:35+0000",
+ "checker_version": "1.10.13",
+ "pages_checked": 13,
+ "pages_discovered": 14,
+ "crawl": {
+  "found": 2,
+  "cut": false,
+  "seconds": 3.2,
+  "budget_s": 90,
+  "depth": 3
+ },
+ "google": {
+  "pass": 34,
+  "fail": 16,
+  "not_measured": 5,
+  "na": 1,
+  "pct": 68.0,
+  "band": {
+   "min": 60,
+   "key": "needs_fixes",
+   "label": "محتاج إصلاحات"
+  },
+  "blockers": []
+ },
+ "overqualified": {
+  "pages": 13,
+  "scope": "مقالات بس (type=article)",
+  "pages_all12": 1,
+  "pct": 7.7,
+  "pages_all12_confirmed": 1,
+  "pages_all12_any_operator": 1,
+  "pct_any_operator": 7.7,
+  "note": "all12 = صفر بنود فاشلة بين البنود المقيسة؛ confirmed = ومفيش بند غير مقيس كمان."
+ },
+ "gate": {
+  "merged_number": "مفيش رقم مدمج بالقصد: النتيجة مفصولة بالنوع في by_type",
+  "articles": {
+   "pages": 13,
+   "eligible": 1,
+   "pct": 7.7
+  },
+  "index_pages": {
+   "pages": 0,
+   "eligible": 0,
+   "pct": null
+  },
+  "service_pages": 0,
+  "by_type": {
+   "article": {
+    "pages": 13,
+    "pass": 1,
+    "fail": 12,
+    "not_measured": 0,
+    "unclassified": 0,
+    "type_conflicts": 0,
+    "note": "pass + fail + not_measured = الصفحات المقيسة؛ not_measured مش pass: الرقم ناقص لحد المراجعة."
+   }
+  },
+  "blocked_pages": 0,
+  "not_yet_article": {
+   "count": 12,
+   "why": [
+    {
+     "url": "https://sekainosetsumei.blogspot.com/2026/12/blog-post_19.html",
+     "reasons": [
+      "oq.2",
+      "oq.3",
+      "oq.4",
+      "oq.8",
+      "oq.12",
+      "page.noindex"
+     ]
+    },
+    {
+     "url": "https://sekainosetsumei.blogspot.com/2026/12/blog-post_362.html",
+     "reasons": [
+      "oq.2",
+      "oq.3"
+     ]
+    },
+    {
+     "url": "https://sekainosetsumei.blogspot.com/2026/12/blog-post_923.html",
+     "reasons": [
+      "oq.2",
+      "oq.3"
+     ]
+    },
+    {
+     "url": "https://sekainosetsumei.blogspot.com/2026/12/blog-post_938.html",
+     "reasons": [
+      "oq.2",
+      "oq.3"
+     ]
+    },
+    {
+     "url": "https://sekainosetsumei.blogspot.com/2026/12/blog-post_681.html",
+     "reasons": [
+      "oq.2",
+      "oq.3"
+     ]
+    },
+    {
+     "url": "https://sekainosetsumei.blogspot.com/2026/12/blog-post_943.html",
+     "reasons": [
+      "oq.2",
+      "oq.3"
+     ]
+    },
+    {
+     "url": "https://sekainosetsumei.blogspot.com/2026/12/blog-post_11.html",
+     "reasons": [
+      "oq.2",
+      "oq.3"
+     ]
+    },
+    {
+     "url": "https://sekainosetsumei.blogspot.com/2026/12/blog-post_400.html",
+     "reasons": [
+      "oq.2",
+      "oq.3"
+     ]
+    },
+    {
+     "url": "https://sekainosetsumei.blogspot.com/2026/12/blog-post_292.html",
+     "reasons": [
+      "oq.2",
+      "oq.3"
+     ]
+    },
+    {
+     "url": "https://sekainosetsumei.blogspot.com/2026/12/blog-post_254.html",
+     "reasons": [
+      "oq.2",
+      "oq.3"
+     ]
+    },
+    {
+     "url": "https://sekainosetsumei.blogspot.com/2026/12/blog-post_10.html",
+     "reasons": [
+      "oq.2",
+      "oq.3"
+     ]
+    },
+    {
+     "url": "https://sekainosetsumei.blogspot.com/2026/12/blog-post.html",
+     "reasons": [
+      "oq.2",
+      "oq.3",
+      "oq.8"
+     ]
+    }
+   ]
+  },
+  "criteria": [
+   "oq.1",
+   "oq.2",
+   "oq.3",
+   "oq.4",
+   "oq.5b",
+   "oq.6",
+   "oq.7",
+   "oq.8",
+   "oq.9",
+   "oq.10",
+   "oq.11",
+   "oq.12"
+  ],
+  "site_blocker_fails": [],
+  "warnings_note": "أي بند غير مقيس بيظهر كتحذير ومش بيأهل الصفحة تلقائيًا — الأهلية بتتحسب على المقيس بس، والباقي بيظهر في الشاشة."
+ },
+ "items": [
+  {
+   "id": "1.1",
+   "stage": 1,
+   "title": "الموقع يعمل دون أخطاء",
+   "status": "pass",
+   "evidence": "الرئيسية 200 · الصفحات [200, 200, 200, 200, 200, 200, 200, 200, 200, 200, 200, 200, 200]",
+   "blocker": true,
+   "fix": "Blogger: الإعدادات ← الأساسي، وتأكد إن المدونة مش محذوفة ولا معلّقة، وافتح كل صفحة من قائمة الصفحات."
+  },
+  {
+   "id": "1.2",
+   "stage": 1,
+   "title": "HTTPS وشهادة SSL سليمة",
+   "status": "pass",
+   "evidence": "https status=200 error=none",
+   "blocker": true,
+   "fix": "Blogger: الإعدادات ← HTTPS ← متاح: مفعّل."
+  },
+  {
+   "id": "1.3",
+   "stage": 1,
+   "title": "إصدار أساسي موحد للدومين",
+   "status": "pass",
+   "evidence": "www.sekainosetsumei.blogspot.com status=0 final=https://www.sekainosetsumei.blogspot.com/",
+   "blocker": false,
+   "fix": "Blogger: عنوان المدونة في الإعدادات هو المصدر الوحيد؛ شيل أي دومين مخصص مكرر."
+  },
+  {
+   "id": "1.4",
+   "stage": 1,
+   "title": "روابط HTTP تحول إلى HTTPS",
+   "status": "pass",
+   "evidence": "http -> 200 https://sekainosetsumei.blogspot.com/",
+   "blocker": true,
+   "fix": "Blogger: الإعدادات ← HTTPS ← إعادة التوجيه: مفعّل."
+  },
+  {
+   "id": "1.5",
+   "stage": 1,
+   "title": "لا توجد حلقات تحويل",
+   "status": "pass",
+   "evidence": "سلسلة التحويل: [0]",
+   "blocker": false,
+   "fix": "Blogger: شيل الدومين المخصص المكرر أو إعداد HTTPS المتعارض."
+  },
+  {
+   "id": "1.6",
+   "stage": 1,
+   "title": "السيرفر مستقر بلا أخطاء 5xx",
+   "status": "pass",
+   "evidence": "5xx=0 من 14 طلب",
+   "blocker": false,
+   "fix": "Blogger: أخطاء 5xx من المنصة نفسها؛ أعد الفحص بعد ساعة وسجّل النتيجة."
+  },
+  {
+   "id": "1.7",
+   "stage": 1,
+   "title": "الصفحات المهمة تعيد 200",
+   "status": "pass",
+   "evidence": "الرئيسية 200 · الصفحات [200, 200, 200, 200, 200, 200, 200, 200, 200, 200, 200, 200, 200] · sitemap ok",
+   "blocker": true,
+   "fix": "Blogger: تأكد إن كل مقال منشور (مش مسودة) وإن sitemap.xml بيرجع 200."
+  },
+  {
+   "id": "1.8",
+   "stage": 1,
+   "title": "لا صفحات أساسية تتطلب تسجيل دخول",
+   "status": "pass",
+   "evidence": "401/403=[]",
+   "blocker": true,
+   "fix": "Blogger: الإعدادات ← الخصوصية ← «مرئي لمحركات البحث»: مفعّل، والمدونة مش خاصة."
+  },
+  {
+   "id": "2.1",
+   "stage": 2,
+   "title": "robots.txt موجود أو إعداداته صحيحة",
+   "status": "pass",
+   "evidence": "robots.txt 200 · 163 بايت",
+   "blocker": false,
+   "fix": "Blogger: robots.txt بيتولد تلقائيًا؛ إعدادات ← برامج الزحف: متحطش robots مخصص بيمنع."
+  },
+  {
+   "id": "2.2",
+   "stage": 2,
+   "title": "Robots.txt لا يمنع الصفحات المهمة",
+   "status": "pass",
+   "evidence": "Disallow=['Disallow: /search']",
+   "blocker": true,
+   "fix": "Blogger: إعدادات ← برامج الزحف والفهرسة ← robots.txt مخصص: شيل أي Disallow: /."
+  },
+  {
+   "id": "2.3",
+   "stage": 2,
+   "title": "لا يوجد Meta Noindex غير مقصود",
+   "status": "pass",
+   "evidence": "noindex على 1 صفحة مش مؤهلة من الأصل (مسموح) — مفيش صفحة مؤهلة عليها noindex",
+   "blocker": true,
+   "fix": "Blogger: إعدادات ← برامج الزحف ← رؤوس robots مخصصة: شيل noindex، وتأكد إن المدونة مش خاصة."
+  },
+  {
+   "id": "2.4",
+   "stage": 2,
+   "title": "لا يوجد X-Robots-Tag مانع",
+   "status": "pass",
+   "evidence": "X-Robots-Tag noindex=0",
+   "blocker": true,
+   "fix": "Blogger: مش بيتحكم فيه من المدونة؛ لو ظهر فاتصل بالدعم أو غيّر الدومين المخصص."
+  },
+  {
+   "id": "2.5",
+   "stage": 2,
+   "title": "Googlebot يصل إلى المحتوى الأساسي",
+   "status": "pass",
+   "evidence": "Googlebot status=200 bytes=138094 من 153855",
+   "blocker": true,
+   "fix": "Blogger: شيل أي حجب جغرافي أو تحقق قبل المحتوى، وتأكد إن التعليقات مش بتخفي النص."
+  },
+  {
+   "id": "2.6",
+   "stage": 2,
+   "title": "المحتوى الأساسي يظهر لمحرك البحث",
+   "status": "pass",
+   "evidence": "كلمات HTML الخام=21054 (لو الصفحة SPA يبقى محتاج تنفيذ JS)",
+   "blocker": true,
+   "fix": "Blogger: المحتوى في HTML أصلًا؛ لو الصفحة بتعتمد على جافاسكربت خارجي انقل النص للقالب."
+  },
+  {
+   "id": "2.7",
+   "stage": 2,
+   "title": "لا توجد أخطاء Canonical",
+   "status": "pass",
+   "evidence": "ناقص=لا · هوست مختلف=لا",
+   "blocker": true,
+   "fix": "Blogger: canonical بيتولد تلقائي؛ متحطش canonical يدوي على دومين تاني في القالب."
+  },
+  {
+   "id": "2.8",
+   "stage": 2,
+   "title": "كل صفحة أساسية تستخدم Canonical صحيح",
+   "status": "pass",
+   "evidence": "canonical مختلف: لا شيء",
+   "blocker": true,
+   "fix": "Blogger: لو canonical بيشاور على نسخة www والرابط بدونها، ظبط إعداد الدومين."
+  },
+  {
+   "id": "2.9",
+   "stage": 2,
+   "title": "لا صفحات مهمة محجوبة بإعدادات المنصة",
+   "status": "pass",
+   "evidence": "تركيب 2.3+2.4+robots+sitemap",
+   "blocker": true,
+   "fix": "Blogger: راجع الخصوصية وبرامج الزحف مع بعض؛ أي تعارض بينهم بيسد الفهرسة."
+  },
+  {
+   "id": "3.1",
+   "stage": 3,
+   "title": "يوجد Sitemap صحيح",
+   "status": "pass",
+   "evidence": "ملفات [200] · روابط 13",
+   "blocker": false,
+   "fix": "Blogger: sitemap.xml بيتولد تلقائي؛ اتأكد إنه بيرجع 200 وفيه المقالات."
+  },
+  {
+   "id": "3.2",
+   "stage": 3,
+   "title": "Sitemap يحتوي على الصفحات الأساسية فقط",
+   "status": "pass",
+   "evidence": "روابط غير محتوى=لا · مكرر=0",
+   "blocker": false,
+   "fix": "Blogger: استخدم /sitemap.xml الأساسي، وشيل خرائط الصفحات اليدوية الزايدة."
+  },
+  {
+   "id": "3.3",
+   "stage": 3,
+   "title": "الصفحات المهمة مرتبطة بروابط داخلية",
+   "status": "fail",
+   "evidence": "روابط داخلية لكل صفحة=[0, 6, 6, 6, 6, 6, 6, 6, 7, 6, 6, 6, 6]",
+   "blocker": false,
+   "fix": "Blogger: ضيف في كل مقال 3-5 روابط لمقالات تانية في نفس المدونة + رابط الرئيسية."
+  },
+  {
+   "id": "3.4",
+   "stage": 3,
+   "title": "لا توجد صفحات يتيمة مهمة",
+   "status": "pass",
+   "evidence": "10/10 من أحدث روابط الخريطة ليها رابط داخلي",
+   "blocker": false,
+   "fix": "Blogger: الصفحات الثابتة بتحتاج لينك في القائمة أو الفوتر."
+  },
+  {
+   "id": "3.5",
+   "stage": 3,
+   "title": "لا توجد روابط داخلية مكسورة",
+   "status": "pass",
+   "evidence": "فحص 14 داخلي + 33 خارجي · ميت=صفر · غير متحقق(حجب/رفض بوت)=11 · نطاقات بترفض البوتات=لا",
+   "blocker": false,
+   "fix": "Blogger: شيل الروابط المكسورة أو صحّح مسارها."
+  },
+  {
+   "id": "3.6",
+   "stage": 3,
+   "title": "لا توجد سلاسل تحويلات طويلة",
+   "status": "pass",
+   "evidence": "عدد القفزات=0",
+   "blocker": false,
+   "fix": "Blogger: اختار إعداد دومين واحد وHTTPS واحد بس."
+  },
+  {
+   "id": "3.7",
+   "stage": 3,
+   "title": "روابط URL واضحة وثابتة",
+   "status": "fail",
+   "evidence": "روابط مولّدة/باراميتر=['https://sekainosetsumei.blogspot.com/2026/12/blog-post_19.html', 'https://sekainosetsumei.blogspot.com/2026/12/blog-post_362.html', 'https://sekainosetsumei.blogspot.com/2026/12/blog-post_940.html']",
+   "blocker": false,
+   "fix": "للمدونات غير العربية: إعدادات المقال ← رابط مخصص، استخدم كلمة مفتاحية بدل الرقم. المدونة العربية التي عناوين مقالاتها بالعربية: لا يلزم تغيير الرابط المولّد."
+  },
+  {
+   "id": "3.8",
+   "stage": 3,
+   "title": "صفحات الفلاتر والبحث لا تنشئ تكرارًا",
+   "status": "pass",
+   "evidence": "/search محجوب=True",
+   "blocker": false,
+   "fix": "Blogger: robots الافتراضي بيحجب /search؛ متشيلهوش."
+  },
+  {
+   "id": "3.9",
+   "stage": 3,
+   "title": "التصنيفات والأقسام منظمة",
+   "status": "fail",
+   "evidence": "مفيش تصنيفات مربوطة من المقالات",
+   "blocker": false,
+   "fix": "Blogger: استخدم Labels وحط ليها روابط ظاهرة."
+  },
+  {
+   "id": "3.10",
+   "stage": 3,
+   "title": "توجد صفحة 404 مناسبة",
+   "status": "pass",
+   "evidence": "404 status=404 · صفحة بهوية الموقع=True",
+   "blocker": false,
+   "fix": "Blogger: الإعدادات ← الأخطاء والتحويلات ← صفحة 404 مخصصة."
+  },
+  {
+   "id": "4.1",
+   "stage": 4,
+   "title": "كل صفحة لها Title فريد",
+   "status": "fail",
+   "evidence": "13 عنوان مميز من 14",
+   "blocker": false,
+   "fix": "Blogger: عدّل عنوان كل مقال؛ متسيبش عنوان القالب الافتراضي."
+  },
+  {
+   "id": "4.2",
+   "stage": 4,
+   "title": "كل صفحة مهمة لها Meta Description مناسب",
+   "status": "fail",
+   "evidence": "وصف ناقص/قصير على: ['https://sekainosetsumei.blogspot.com/']",
+   "blocker": false,
+   "fix": "Blogger: الإعدادات ← ميتا الوسوم ← تفعيل وصف البحث، ووصف لكل مقال."
+  },
+  {
+   "id": "4.3",
+   "stage": 4,
+   "title": "يوجد H1 واضح",
+   "status": "pass",
+   "evidence": "صفحات مش فيها H1 واحد: لا شيء",
+   "blocker": false,
+   "fix": "Blogger: عنوان المقال H1، ومتشيلهوش من القالب."
+  },
+  {
+   "id": "4.4",
+   "stage": 4,
+   "title": "العناوين H2 وH3 منظمة",
+   "status": "fail",
+   "evidence": "H2/H3 لكل صفحة=[(0, 8), (14, 7), (15, 8), (15, 8), (15, 7), (15, 8), (17, 8), (12, 7), (13, 8), (12, 8), (12, 8), (11, 8), (12, 8)]",
+   "blocker": false,
+   "fix": "Blogger: استخدم H2 للأقسام وH3 للتفريعات."
+  },
+  {
+   "id": "4.5",
+   "stage": 4,
+   "title": "المحتوى أصلي ويقدم قيمة",
+   "status": "pass",
+   "evidence": "كلمات=[1456, 3038, 3150, 3029, 3088, 3032, 3119, 3400, 3449, 3457, 3480, 3480, 3452] · نصوص مكررة=0",
+   "blocker": false,
+   "fix": "Blogger: أعد كتابة أو استكمل المقال؛ مفيش لصق من مصدر."
+  },
+  {
+   "id": "4.6",
+   "stage": 4,
+   "title": "المحتوى يجيب عن نية البحث",
+   "status": "not measured",
+   "evidence": "نية البحث تحتاج مراجعة تحريرية؛ القياس الآلي مش دليل",
+   "blocker": false,
+   "fix": "Blogger: راجع المقال بعين السائل: إجابة مباشرة في أول فقرة."
+  },
+  {
+   "id": "4.7",
+   "stage": 4,
+   "title": "لا توجد صفحات فارغة",
+   "status": "pass",
+   "evidence": "صفحات تحت 300 كلمة=لا شيء",
+   "blocker": false,
+   "fix": "Blogger: احذف الصفحات الفارغة أو ادمجها."
+  },
+  {
+   "id": "4.8",
+   "stage": 4,
+   "title": "لا توجد مقالات منسوخة",
+   "status": "pass",
+   "evidence": "نصوص متطابقة بين الصفحات=0",
+   "blocker": false,
+   "fix": "Blogger: اكتب محتوى مختلف لكل مقال، حتى لو نفس الموضوع."
+  },
+  {
+   "id": "4.9",
+   "stage": 4,
+   "title": "الصور محسنة ولها Alt وصفي",
+   "status": "fail",
+   "evidence": "صور بـalt وصفي=12/48",
+   "blocker": false,
+   "fix": "Blogger: في محرر المقال، اضغط الصورة ← خصائص ← نص بديل وصفي."
+  },
+  {
+   "id": "4.10",
+   "stage": 4,
+   "title": "توجد روابط داخلية ذات صلة",
+   "status": "fail",
+   "evidence": "روابط داخلية لكل مقال=[0, 6, 6, 6, 6, 6, 6, 6, 7, 6, 6, 6, 6]",
+   "blocker": false,
+   "fix": "Blogger: ضيف 3 روابط لمقالات مرتبطة في نفس الموضوع."
+  },
+  {
+   "id": "4.11",
+   "stage": 4,
+   "title": "معلومات الكاتب أو الجهة الناشرة",
+   "status": "fail",
+   "evidence": "اسم كاتب/جهة ناشرة في schema أو رابط عن الموقع",
+   "blocker": false,
+   "fix": "Blogger: أضف صفحة «من نحن» واربطها، واسم الكاتب في المقال."
+  },
+  {
+   "id": "4.12",
+   "stage": 4,
+   "title": "مصادر موثوقة للموضوعات",
+   "status": "fail",
+   "evidence": "روابط خارجية لكل مقال=[0, 8, 10, 8, 7, 8, 7, 7, 7, 7, 7, 6, 6]",
+   "blocker": false,
+   "fix": "Blogger: ضيف مصدر واحد على الأقل لكل مقال، ورابط لصفحة المصدر."
+  },
+  {
+   "id": "5.1",
+   "stage": 5,
+   "title": "الموقع متوافق مع الهواتف",
+   "status": "pass",
+   "evidence": "viewport='width=device-width, initial-scale=1'",
+   "blocker": false,
+   "fix": "Blogger: القالب لازم يكون فيه وسم viewport؛ اختار قالب متجاوب."
+  },
+  {
+   "id": "5.2",
+   "stage": 5,
+   "title": "المحتوى الأساسي متاح على نسخة الهاتف",
+   "status": "pass",
+   "evidence": "موبايل status=200 كلمات=25803 مقابل 927",
+   "blocker": false,
+   "fix": "Blogger: شيل أي بلوك «مش متاح على الموبايل» أو عناصر مخفية بالكامل."
+  },
+  {
+   "id": "5.3",
+   "stage": 5,
+   "title": "الصفحات سهلة الاستخدام والتنقل",
+   "status": "pass",
+   "evidence": "روابط تنقل=4 · روابط داخلية=5",
+   "blocker": false,
+   "fix": "Blogger: فعّل قائمة تنقل أو صفحات في الهيدر."
+  },
+  {
+   "id": "5.4",
+   "stage": 5,
+   "title": "الصور مضغوطة",
+   "status": "pass",
+   "evidence": "أحجام=[37, 34, 43, 107] كيلوبايت · أكبر من 250=0",
+   "blocker": false,
+   "fix": "Blogger: اضغط الصورة قبل الرفع (WebP أو JPEG بجودة 80)."
+  },
+  {
+   "id": "5.5",
+   "stage": 5,
+   "title": "لا توجد ملفات تعطل تحميل المحتوى",
+   "status": "pass",
+   "evidence": "سكربتات رأس=1 · ستايلات=1",
+   "blocker": false,
+   "fix": "Blogger: شيل الأدوات الزايدة من القالب، وخلي السكربتات defer."
+  },
+  {
+   "id": "5.6",
+   "stage": 5,
+   "title": "LCP لا يتجاوز 2.5 ثانية",
+   "status": "not measured",
+   "evidence": "PageSpeed Insights مش متاح في التشغيل ده — القياس محتاج مصدر بيانات حقيقي",
+   "blocker": false,
+   "fix": "Blogger: اضغط صورة الغلاف وامنع تحميل الخطوط الزايدة."
+  },
+  {
+   "id": "5.7",
+   "stage": 5,
+   "title": "INP لا يتجاوز 200 مللي ثانية",
+   "status": "not measured",
+   "evidence": "PageSpeed Insights مش متاح في التشغيل ده — القياس محتاج مصدر بيانات حقيقي",
+   "blocker": false,
+   "fix": "Blogger: قلل سكربتات الإعلانات في أول التحميل."
+  },
+  {
+   "id": "5.8",
+   "stage": 5,
+   "title": "CLS لا يتجاوز 0.1",
+   "status": "not measured",
+   "evidence": "PageSpeed Insights مش متاح في التشغيل ده — القياس محتاج مصدر بيانات حقيقي",
+   "blocker": false,
+   "fix": "Blogger: حدد أبعاد الصور والمساحات الثابتة للإعلانات."
+  },
+  {
+   "id": "5.9",
+   "stage": 5,
+   "title": "لا توجد إعلانات أو نوافذ تحجب المحتوى",
+   "status": "not measured",
+   "evidence": "توقيعات نصية في HTML الخام=['monetag', 'interstitial']؛ لا تنفيذ JavaScript ولا قياس لظهور إعلان أو حجبه للمحتوى",
+   "blocker": false,
+   "fix": "Blogger: شيل صيغ الإعلانات التداخلية (vignette / anchor / popunder) من AdSense."
+  },
+  {
+   "id": "6.1",
+   "stage": 6,
+   "title": "صفحة من نحن موجودة عند الحاجة",
+   "status": "fail",
+   "evidence": "صفحة من نحن: موجودة لكن غير مربوطة من الرئيسية ['https://sekainosetsumei.blogspot.com/p/blog-page_11.html']",
+   "blocker": false,
+   "fix": "Blogger: أنشئ صفحة /p/about.html واربطها في القائمة."
+  },
+  {
+   "id": "6.2",
+   "stage": 6,
+   "title": "صفحة اتصل بنا أو وسيلة تواصل",
+   "status": "fail",
+   "evidence": "صفحة تواصل: موجودة لكن غير مربوطة من الرئيسية، ولا يوجد رابط تواصل مباشر من الرئيسية ['https://sekainosetsumei.blogspot.com/p/blog-page_692.html']",
+   "blocker": false,
+   "fix": "Blogger: أنشئ صفحة /p/contact.html."
+  },
+  {
+   "id": "6.3",
+   "stage": 6,
+   "title": "سياسة الخصوصية موجودة عند الحاجة",
+   "status": "fail",
+   "evidence": "سياسة الخصوصية: موجودة لكن غير مربوطة من الرئيسية ['https://sekainosetsumei.blogspot.com/p/blog-page.html']",
+   "blocker": false,
+   "fix": "Blogger: أنشئ صفحة /p/privacy.html واربطها في الفوتر."
+  },
+  {
+   "id": "6.4",
+   "stage": 6,
+   "title": "الشروط وإخلاء المسؤولية",
+   "status": "fail",
+   "evidence": "شروط أو إخلاء مسؤولية: موجودة لكن غير مربوطة من الرئيسية ['https://sekainosetsumei.blogspot.com/p/blog-page_14.html']",
+   "blocker": false,
+   "fix": "Blogger: أنشئ صفحة /p/terms.html."
+  },
+  {
+   "id": "6.5",
+   "stage": 6,
+   "title": "بيانات المؤسسة أو الكاتب واضحة",
+   "status": "fail",
+   "evidence": "بيانات كاتب/ناشر",
+   "blocker": false,
+   "fix": "Blogger: اسم الكاتب في المقال وصفحة من نحن."
+  },
+  {
+   "id": "6.6",
+   "stage": 6,
+   "title": "Schema مناسبة لنوع الصفحة",
+   "status": "fail",
+   "evidence": "أنواع schema=مفيش",
+   "blocker": false,
+   "fix": "Blogger: ضيف JSON-LD نوعه BlogPosting في القالب."
+  },
+  {
+   "id": "6.7",
+   "stage": 6,
+   "title": "لا توجد بيانات منظمة مضللة",
+   "status": "pass",
+   "evidence": "تقييمات في schema=لا",
+   "blocker": false,
+   "fix": "Blogger: شيل أي AggregateRating مزود من قالب أو إضافة."
+  },
+  {
+   "id": "6.8",
+   "stage": 6,
+   "title": "المعلومات التجارية متسقة",
+   "status": "na",
+   "evidence": "محتوى تجاري=مفيش",
+   "blocker": false,
+   "fix": "Blogger: راجع أي سعر مكتوب في مقال وطابقه بمصدره."
+  }
+ ],
+ "pages": [
+  {
+   "url": "https://sekainosetsumei.blogspot.com/2026/12/blog-post_19.html",
+   "type": "article",
+   "type_label": "مقال",
+   "sitemap": "include_if_pass",
+   "status": 200,
+   "type_why": "قاعدة URL لبلوجر: ^/\\d{4}/\\d{2}/[^/]+\\.html$",
+   "eligible": false,
+   "declared_type": null,
+   "unclassified": false,
+   "type_source": "url_rule",
+   "type_conflict": null,
+   "passed_oq": 7,
+   "passed_oq_any": 8,
+   "body_words": 1365,
+   "excluded_words": {
+    "lists": 0,
+    "tables": 0,
+    "captions": 0,
+    "headings": 0,
+    "cta": 0,
+    "sources": 0,
+    "other": 42,
+    "total": 42
+   },
+   "words": 1456,
+   "words_independent": 15,
+   "count_mismatch": true,
+   "title": "なぜ空は青いのか",
+   "reasons": [
+    {
+     "id": "page.noindex",
+     "title": "صفحة محتوى عليها noindex",
+     "status": "fail",
+     "evidence": "meta robots"
+    },
+    {
+     "id": "oq.2",
+     "title": "5 مؤسسات مصادر",
+     "status": "fail",
+     "evidence": "مؤسسات=0 []"
+    },
+    {
+     "id": "oq.3",
+     "title": "3 مصادر غير ويكيميديا",
+     "status": "fail",
+     "evidence": "غير ويكيميديا=0 []"
+    },
+    {
+     "id": "oq.4",
+     "title": "5 روابط داخلية مع الرئيسية",
+     "status": "fail",
+     "evidence": "روابط داخلية=0 · رابط الرئيسية=False"
+    },
+    {
+     "id": "oq.12",
+     "title": "صورة واحدة على الأقل بـalt وصفي",
+     "status": "fail",
+     "evidence": "شكل واحد بـalt وصفي=False · صور=3 (المعلومة والترخيص مراجعة بشرية)"
+    }
+   ],
+   "warnings": [],
+   "oq": {
+    "oq.1": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "كلمات المتن التحريري=1365 (الحد 1200) · مستثنى: أخرى 42 (إجمالي 42)"
+    },
+    "oq.2": {
+     "pass": false,
+     "measured": true,
+     "status": "fail",
+     "evidence": "مؤسسات=0 []"
+    },
+    "oq.3": {
+     "pass": false,
+     "measured": true,
+     "status": "fail",
+     "evidence": "غير ويكيميديا=0 []"
+    },
+    "oq.4": {
+     "pass": false,
+     "measured": true,
+     "status": "fail",
+     "evidence": "روابط داخلية=0 · رابط الرئيسية=False"
+    },
+    "oq.5": {
+     "pass": false,
+     "measured": true,
+     "status": "fail",
+     "evidence": "مفيش جملة × أو ÷ بناتج (فيه جملة حساب بعملية تانية بس)"
+    },
+    "oq.5b": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "جملة بأي عملية بناتج=True"
+    },
+    "oq.6": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "روابط ميتة (داخلي+خارجي)=لا"
+    },
+    "oq.7": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "روابط داخلة=5"
+    },
+    "oq.8": {
+     "pass": true,
+     "evidence": "نفس العنوان على 1 موقع من 26 موقع متقاس"
+    },
+    "oq.9": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "canonical=https://sekainosetsumei.blogspot.com/2026/12/blog-post_19.html"
+    },
+    "oq.10": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "lang=ja dir=ltr"
+    },
+    "oq.11": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "مصادر مميزة=0 · نطاقات فوق السقف 1=صفر"
+    },
+    "oq.12": {
+     "pass": false,
+     "measured": true,
+     "status": "fail",
+     "evidence": "شكل واحد بـalt وصفي=False · صور=3 (المعلومة والترخيص مراجعة بشرية)"
+    }
+   },
+   "calc_review": [],
+   "checks": {
+    "oq.1": true,
+    "oq.2": false,
+    "oq.3": false,
+    "oq.4": false,
+    "oq.5": false,
+    "oq.5b": true,
+    "oq.6": true,
+    "oq.7": true,
+    "oq.8": true,
+    "oq.9": true,
+    "oq.10": true,
+    "oq.11": true,
+    "oq.12": false
+   },
+   "core": [
+    "oq.1",
+    "oq.2",
+    "oq.3",
+    "oq.4",
+    "oq.5",
+    "oq.6",
+    "oq.7",
+    "oq.8",
+    "oq.9",
+    "oq.10",
+    "oq.11",
+    "oq.12"
+   ]
+  },
+  {
+   "url": "https://sekainosetsumei.blogspot.com/2026/12/blog-post_362.html",
+   "type": "article",
+   "type_label": "مقال",
+   "sitemap": "include_if_pass",
+   "status": 200,
+   "type_why": "قاعدة URL لبلوجر: ^/\\d{4}/\\d{2}/[^/]+\\.html$",
+   "eligible": false,
+   "declared_type": null,
+   "unclassified": false,
+   "type_source": "url_rule",
+   "type_conflict": null,
+   "passed_oq": 10,
+   "passed_oq_any": 11,
+   "body_words": 2469,
+   "excluded_words": {
+    "lists": 115,
+    "tables": 0,
+    "captions": 24,
+    "headings": 138,
+    "cta": 0,
+    "sources": 0,
+    "other": 212,
+    "total": 489
+   },
+   "words": 3038,
+   "words_independent": 97,
+   "count_mismatch": true,
+   "title": "なぜコーヒーで目が覚めるのか？カフェインとアデノシンの仕組み",
+   "reasons": [
+    {
+     "id": "oq.2",
+     "title": "5 مؤسسات مصادر",
+     "status": "fail",
+     "evidence": "مؤسسات=4 ['jst.go.jp', 'u-tokyo.ac.jp', 'wikimedia.org', 'wikipedia.org']"
+    },
+    {
+     "id": "oq.3",
+     "title": "3 مصادر غير ويكيميديا",
+     "status": "fail",
+     "evidence": "غير ويكيميديا=2 ['jst.go.jp', 'u-tokyo.ac.jp']"
+    }
+   ],
+   "warnings": [],
+   "oq": {
+    "oq.1": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "كلمات المتن التحريري=2469 (الحد 1200) · مستثنى: قوايم 115، كابشن 24، عناوين 138، أخرى 212 (إجمالي 489)"
+    },
+    "oq.2": {
+     "pass": false,
+     "measured": true,
+     "status": "fail",
+     "evidence": "مؤسسات=4 ['jst.go.jp', 'u-tokyo.ac.jp', 'wikimedia.org', 'wikipedia.org']"
+    },
+    "oq.3": {
+     "pass": false,
+     "measured": true,
+     "status": "fail",
+     "evidence": "غير ويكيميديا=2 ['jst.go.jp', 'u-tokyo.ac.jp']"
+    },
+    "oq.4": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "روابط داخلية=6 · رابط الرئيسية=True"
+    },
+    "oq.5": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "جملة × أو ÷ بناتج=True"
+    },
+    "oq.5b": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "جملة بأي عملية بناتج=True"
+    },
+    "oq.6": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "روابط ميتة (داخلي+خارجي)=لا"
+    },
+    "oq.7": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "روابط داخلة=7"
+    },
+    "oq.8": {
+     "pass": true,
+     "evidence": "نفس العنوان على 1 موقع من 26 موقع متقاس"
+    },
+    "oq.9": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "canonical=https://sekainosetsumei.blogspot.com/2026/12/blog-post_362.html"
+    },
+    "oq.10": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "lang=ja dir=ltr"
+    },
+    "oq.11": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "مصادر مميزة=8 · نطاقات فوق السقف 1=صفر"
+    },
+    "oq.12": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "شكل واحد بـalt وصفي=True · صور=3 (المعلومة والترخيص مراجعة بشرية)"
+    }
+   },
+   "calc_review": [
+    {
+     "sentence": "gのカフェインをとったとします（コーヒー中杯1杯から2杯分）。23時までの8時間で、濃度は 0.5^(8/5) = 0.5^1.6 ≈ 0.33 倍になります。つまり 120mg × 0.33 ≈ 40mg が眠る時刻にも体内に残っている計算です。40mgはエスプレッソ1杯に近い量で、決して無視できる数ではありません。 同じ計算を22時にあてはめると、0.5^",
+     "numbers": [
+      "1",
+      "2",
+      "23",
+      "8",
+      "0.5",
+      "8",
+      "5",
+      "0.5",
+      "1.6",
+      "0.33",
+      "120",
+      "0.33",
+      "40",
+      "40",
+      "1",
+      "22",
+      "0.5"
+     ],
+     "units": [],
+     "sign": "≈",
+     "ops": [
+      "×"
+     ]
+    },
+    {
+     "sentence": "(7/5) = 0.5^1.4 ≈ 0.38 倍で、120mg × 0.38 ≈ 46mg。時間が1時間しか違わないのに、残る量は約6mg増えます。就寝の1時間前のコーヒーが効くのは、この積み重ねのためです。 1日の量を数字で見る コーヒー1杯あ",
+     "numbers": [
+      "7",
+      "5",
+      "0.5",
+      "1.4",
+      "0.38",
+      "120",
+      "0.38",
+      "46",
+      "1",
+      "6",
+      "1",
+      "1",
+      "1"
+     ],
+     "units": [],
+     "sign": "≈",
+     "ops": [
+      "×"
+     ]
+    },
+    {
+     "sentence": "com/channel/'+c[0]+'?sub_confirmation=1';})(); atOptions = { 'key' : 'e664ef10133244331714622b8a35ee81', 'for",
+     "numbers": [
+      "0",
+      "1",
+      "664",
+      "10133244331714622",
+      "8",
+      "35",
+      "81"
+     ],
+     "units": [],
+     "sign": "=",
+     "ops": [
+      "+"
+     ]
+    }
+   ],
+   "checks": {
+    "oq.1": true,
+    "oq.2": false,
+    "oq.3": false,
+    "oq.4": true,
+    "oq.5": true,
+    "oq.5b": true,
+    "oq.6": true,
+    "oq.7": true,
+    "oq.8": true,
+    "oq.9": true,
+    "oq.10": true,
+    "oq.11": true,
+    "oq.12": true
+   },
+   "core": [
+    "oq.1",
+    "oq.2",
+    "oq.3",
+    "oq.4",
+    "oq.5",
+    "oq.6",
+    "oq.7",
+    "oq.8",
+    "oq.9",
+    "oq.10",
+    "oq.11",
+    "oq.12"
+   ]
+  },
+  {
+   "url": "https://sekainosetsumei.blogspot.com/2026/12/blog-post_940.html",
+   "type": "article",
+   "type_label": "مقال",
+   "sitemap": "include_if_pass",
+   "status": 200,
+   "type_why": "قاعدة URL لبلوجر: ^/\\d{4}/\\d{2}/[^/]+\\.html$",
+   "eligible": true,
+   "declared_type": null,
+   "unclassified": false,
+   "type_source": "url_rule",
+   "type_conflict": null,
+   "passed_oq": 12,
+   "passed_oq_any": 13,
+   "body_words": 2595,
+   "excluded_words": {
+    "lists": 95,
+    "tables": 0,
+    "captions": 27,
+    "headings": 153,
+    "cta": 0,
+    "sources": 0,
+    "other": 212,
+    "total": 487
+   },
+   "words": 3150,
+   "words_independent": 95,
+   "count_mismatch": true,
+   "title": "なぜ雨の日に土の匂いが強くなるのか",
+   "reasons": [],
+   "warnings": [],
+   "oq": {
+    "oq.1": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "كلمات المتن التحريري=2595 (الحد 1200) · مستثنى: قوايم 95، كابشن 27، عناوين 153، أخرى 212 (إجمالي 487)"
+    },
+    "oq.2": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "مؤسسات=5 ['jma.go.jp', 'riken.jp', 'u-tokyo.ac.jp', 'wikimedia.org', 'wikipedia.org']"
+    },
+    "oq.3": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "غير ويكيميديا=3 ['jma.go.jp', 'riken.jp', 'u-tokyo.ac.jp']"
+    },
+    "oq.4": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "روابط داخلية=6 · رابط الرئيسية=True"
+    },
+    "oq.5": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "جملة × أو ÷ بناتج=True"
+    },
+    "oq.5b": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "جملة بأي عملية بناتج=True"
+    },
+    "oq.6": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "روابط ميتة (داخلي+خارجي)=لا"
+    },
+    "oq.7": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "روابط داخلة=7"
+    },
+    "oq.8": {
+     "pass": true,
+     "evidence": "نفس العنوان على 1 موقع من 26 موقع متقاس"
+    },
+    "oq.9": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "canonical=https://sekainosetsumei.blogspot.com/2026/12/blog-post_940.html"
+    },
+    "oq.10": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "lang=ja dir=ltr"
+    },
+    "oq.11": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "مصادر مميزة=10 · نطاقات فوق السقف 1=صفر"
+    },
+    "oq.12": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "شكل واحد بـalt وصفي=True · صور=4 (المعلومة والترخيص مراجعة بشرية)"
+    }
+   },
+   "calc_review": [
+    {
+     "sentence": "粒子が出るか 仮に、1平方メートルあたり毎秒1,000滴の雨粒が当たっているとします（強い雨に近い条件です）。1滴あたり100個のエアロゾルが出るとすると、1秒あたり 1,000 × 100 = 100,000個。10分間（600秒）では 100,000 × 600 = 60,000,000個、つまり6,000万個の粒子が1平方メートルから放出される計算になり",
+     "numbers": [
+      "1",
+      "1,000",
+      "1",
+      "100",
+      "1",
+      "1,000",
+      "100",
+      "100,000",
+      "10",
+      "600",
+      "100,000",
+      "600",
+      "60,000,000",
+      "6,000",
+      "1"
+     ],
+     "units": [],
+     "sign": "=",
+     "ops": [
+      "×"
+     ]
+    },
+    {
+     "sentence": "ます。 庭の面積を10平方メートルとすると、6,000万 × 10 = 6億個。これだけの粒子が、匂い物質を含んだ状態で空気中に放出されるわけです。匂いが「急に」強くなる理由は、この一気の放出にあります。 降水量と匂いの関係 気象庁の説明で",
+     "numbers": [
+      "10",
+      "6,000",
+      "10",
+      "6"
+     ],
+     "units": [],
+     "sign": "=",
+     "ops": [
+      "×"
+     ]
+    },
+    {
+     "sentence": "は、降水量1ミリは「1平方メートルに1リットルの水がたまる量」に相当します。10ミリの雨が10平方メートルの庭に降れば、10 × 10 = 100リットル、つまり100kgの水が土に染み込む計算です。この水量が土の隙間の空気を押し出し、匂い物質を表面へ運びます。 ただし、雨が強すぎると匂いは感じにくくなりま",
+     "numbers": [
+      "1",
+      "1",
+      "1",
+      "10",
+      "10",
+      "10",
+      "10",
+      "100",
+      "100"
+     ],
+     "units": [],
+     "sign": "=",
+     "ops": [
+      "×"
+     ]
+    },
+    {
+     "sentence": "究では、1リットルあたり数ナノグラムのレベルで感知できると報告されています。仮に5ナノグラム毎リットルとすると、1,000立方メートル（1,000,000リットル）の空間では 5 × 1,000,000 = 5,000,000ナノグラム、つまり5グラムに相当します。ごくわずかな量で、広い空間の匂いを成立させられるわけです。 この敏感さには進化的な説明が考えられ",
+     "numbers": [
+      "1",
+      "5",
+      "1,000",
+      "1,000,000",
+      "5",
+      "1,000,000",
+      "5,000,000",
+      "5"
+     ],
+     "units": [],
+     "sign": "=",
+     "ops": [
+      "×"
+     ]
+    },
+    {
+     "sentence": "com/channel/'+c[0]+'?sub_confirmation=1';})(); atOptions = { 'key' : 'e664ef10133244331714622b8a35ee81', 'for",
+     "numbers": [
+      "0",
+      "1",
+      "664",
+      "10133244331714622",
+      "8",
+      "35",
+      "81"
+     ],
+     "units": [],
+     "sign": "=",
+     "ops": [
+      "+"
+     ]
+    }
+   ],
+   "checks": {
+    "oq.1": true,
+    "oq.2": true,
+    "oq.3": true,
+    "oq.4": true,
+    "oq.5": true,
+    "oq.5b": true,
+    "oq.6": true,
+    "oq.7": true,
+    "oq.8": true,
+    "oq.9": true,
+    "oq.10": true,
+    "oq.11": true,
+    "oq.12": true
+   },
+   "core": [
+    "oq.1",
+    "oq.2",
+    "oq.3",
+    "oq.4",
+    "oq.5",
+    "oq.6",
+    "oq.7",
+    "oq.8",
+    "oq.9",
+    "oq.10",
+    "oq.11",
+    "oq.12"
+   ]
+  },
+  {
+   "url": "https://sekainosetsumei.blogspot.com/2026/12/blog-post_923.html",
+   "type": "article",
+   "type_label": "مقال",
+   "sitemap": "include_if_pass",
+   "status": 200,
+   "type_why": "قاعدة URL لبلوجر: ^/\\d{4}/\\d{2}/[^/]+\\.html$",
+   "eligible": false,
+   "declared_type": null,
+   "unclassified": false,
+   "type_source": "url_rule",
+   "type_conflict": null,
+   "passed_oq": 10,
+   "passed_oq_any": 11,
+   "body_words": 2510,
+   "excluded_words": {
+    "lists": 97,
+    "tables": 0,
+    "captions": 22,
+    "headings": 126,
+    "cta": 0,
+    "sources": 0,
+    "other": 212,
+    "total": 457
+   },
+   "words": 3029,
+   "words_independent": 109,
+   "count_mismatch": true,
+   "title": "なぜ山の上は涼しいのか",
+   "reasons": [
+    {
+     "id": "oq.2",
+     "title": "5 مؤسسات مصادر",
+     "status": "fail",
+     "evidence": "مؤسسات=4 ['riken.jp', 'u-tokyo.ac.jp', 'wikimedia.org', 'wikipedia.org']"
+    },
+    {
+     "id": "oq.3",
+     "title": "3 مصادر غير ويكيميديا",
+     "status": "fail",
+     "evidence": "غير ويكيميديا=2 ['riken.jp', 'u-tokyo.ac.jp']"
+    }
+   ],
+   "warnings": [],
+   "oq": {
+    "oq.1": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "كلمات المتن التحريري=2510 (الحد 1200) · مستثنى: قوايم 97، كابشن 22، عناوين 126، أخرى 212 (إجمالي 457)"
+    },
+    "oq.2": {
+     "pass": false,
+     "measured": true,
+     "status": "fail",
+     "evidence": "مؤسسات=4 ['riken.jp', 'u-tokyo.ac.jp', 'wikimedia.org', 'wikipedia.org']"
+    },
+    "oq.3": {
+     "pass": false,
+     "measured": true,
+     "status": "fail",
+     "evidence": "غير ويكيميديا=2 ['riken.jp', 'u-tokyo.ac.jp']"
+    },
+    "oq.4": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "روابط داخلية=6 · رابط الرئيسية=True"
+    },
+    "oq.5": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "جملة × أو ÷ بناتج=True"
+    },
+    "oq.5b": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "جملة بأي عملية بناتج=True"
+    },
+    "oq.6": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "روابط ميتة (داخلي+خارجي)=لا"
+    },
+    "oq.7": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "روابط داخلة=9"
+    },
+    "oq.8": {
+     "pass": true,
+     "evidence": "نفس العنوان على 1 موقع من 26 موقع متقاس"
+    },
+    "oq.9": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "canonical=https://sekainosetsumei.blogspot.com/2026/12/blog-post_923.html"
+    },
+    "oq.10": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "lang=ja dir=ltr"
+    },
+    "oq.11": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "مصادر مميزة=8 · نطاقات فوق السقف 1=صفر"
+    },
+    "oq.12": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "شكل واحد بـalt وصفي=True · صور=4 (المعلومة والترخيص مراجعة بشرية)"
+    }
+   },
+   "calc_review": [
+    {
+     "sentence": "キロメートルで約6.5度です。これは「気温減率」と呼ばれ、対流圏の平均的な性質として知られています。 したがって、標高0メートルの地点が25度のとき、1,000メートルでは 25 − 6.5 = 18.5度、2,000メートルでは 25 − 13 = 12度、3,000メートルでは 25 − 19.5 = 5.5度という計算になります。数字にすると、山の涼しさ",
+     "numbers": [
+      "6.5",
+      "0",
+      "25",
+      "1,000",
+      "25",
+      "6.5",
+      "18.5",
+      "2,000",
+      "25",
+      "13",
+      "12",
+      "3,000",
+      "25",
+      "19.5",
+      "5.5"
+     ],
+     "units": [],
+     "sign": "=",
+     "ops": [
+      "−"
+     ]
+    },
+    {
+     "sentence": "場所と時間によっては逆転するのです。 計算で確かめる 標高0メートルで気温25度、湿度が高くない日を考えます。気温減率6.5度/1,000メートルを使うと、500メートルで 25 − 6.5 × 0.5 = 21.75度、1,500メートルで 25 − 6.5 × 1.5 = 15.25度、3,000メートルで 25 − 6.5 × 3 = 5.5度です。 こ",
+     "numbers": [
+      "0",
+      "25",
+      "6.5",
+      "1,000",
+      "500",
+      "25",
+      "6.5",
+      "0.5",
+      "21.75",
+      "1,500",
+      "25",
+      "6.5",
+      "1.5",
+      "15.25",
+      "3,000",
+      "25",
+      "6.5",
+      "3",
+      "5.5"
+     ],
+     "units": [],
+     "sign": "=",
+     "ops": [
+      "×",
+      "−"
+     ]
+    },
+    {
+     "sentence": "com/channel/'+c[0]+'?sub_confirmation=1';})(); atOptions = { 'key' : 'e664ef10133244331714622b8a35ee81', 'for",
+     "numbers": [
+      "0",
+      "1",
+      "664",
+      "10133244331714622",
+      "8",
+      "35",
+      "81"
+     ],
+     "units": [],
+     "sign": "=",
+     "ops": [
+      "+"
+     ]
+    }
+   ],
+   "checks": {
+    "oq.1": true,
+    "oq.2": false,
+    "oq.3": false,
+    "oq.4": true,
+    "oq.5": true,
+    "oq.5b": true,
+    "oq.6": true,
+    "oq.7": true,
+    "oq.8": true,
+    "oq.9": true,
+    "oq.10": true,
+    "oq.11": true,
+    "oq.12": true
+   },
+   "core": [
+    "oq.1",
+    "oq.2",
+    "oq.3",
+    "oq.4",
+    "oq.5",
+    "oq.6",
+    "oq.7",
+    "oq.8",
+    "oq.9",
+    "oq.10",
+    "oq.11",
+    "oq.12"
+   ]
+  },
+  {
+   "url": "https://sekainosetsumei.blogspot.com/2026/12/blog-post_938.html",
+   "type": "article",
+   "type_label": "مقال",
+   "sitemap": "include_if_pass",
+   "status": 200,
+   "type_why": "قاعدة URL لبلوجر: ^/\\d{4}/\\d{2}/[^/]+\\.html$",
+   "eligible": false,
+   "declared_type": null,
+   "unclassified": false,
+   "type_source": "url_rule",
+   "type_conflict": null,
+   "passed_oq": 10,
+   "passed_oq_any": 11,
+   "body_words": 2550,
+   "excluded_words": {
+    "lists": 98,
+    "tables": 0,
+    "captions": 21,
+    "headings": 146,
+    "cta": 0,
+    "sources": 0,
+    "other": 212,
+    "total": 477
+   },
+   "words": 3088,
+   "words_independent": 79,
+   "count_mismatch": true,
+   "title": "なぜ夕焼けは赤いのか",
+   "reasons": [
+    {
+     "id": "oq.2",
+     "title": "5 مؤسسات مصادر",
+     "status": "fail",
+     "evidence": "مؤسسات=3 ['u-tokyo.ac.jp', 'wikimedia.org', 'wikipedia.org']"
+    },
+    {
+     "id": "oq.3",
+     "title": "3 مصادر غير ويكيميديا",
+     "status": "fail",
+     "evidence": "غير ويكيميديا=1 ['u-tokyo.ac.jp']"
+    }
+   ],
+   "warnings": [],
+   "oq": {
+    "oq.1": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "كلمات المتن التحريري=2550 (الحد 1200) · مستثنى: قوايم 98، كابشن 21، عناوين 146، أخرى 212 (إجمالي 477)"
+    },
+    "oq.2": {
+     "pass": false,
+     "measured": true,
+     "status": "fail",
+     "evidence": "مؤسسات=3 ['u-tokyo.ac.jp', 'wikimedia.org', 'wikipedia.org']"
+    },
+    "oq.3": {
+     "pass": false,
+     "measured": true,
+     "status": "fail",
+     "evidence": "غير ويكيميديا=1 ['u-tokyo.ac.jp']"
+    },
+    "oq.4": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "روابط داخلية=6 · رابط الرئيسية=True"
+    },
+    "oq.5": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "جملة × أو ÷ بناتج=True"
+    },
+    "oq.5b": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "جملة بأي عملية بناتج=True"
+    },
+    "oq.6": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "روابط ميتة (داخلي+خارجي)=لا"
+    },
+    "oq.7": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "روابط داخلة=7"
+    },
+    "oq.8": {
+     "pass": true,
+     "evidence": "نفس العنوان على 1 موقع من 26 موقع متقاس"
+    },
+    "oq.9": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "canonical=https://sekainosetsumei.blogspot.com/2026/12/blog-post_938.html"
+    },
+    "oq.10": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "lang=ja dir=ltr"
+    },
+    "oq.11": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "مصادر مميزة=7 · نطاقات فوق السقف 1=صفر"
+    },
+    "oq.12": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "شكل واحد بـalt وصفي=True · صور=3 (المعلومة والترخيص مراجعة بشرية)"
+    }
+   },
+   "calc_review": [
+    {
+     "sentence": "。 レイリー散乱の強さを計算する レイリー散乱の強さは、波長の4乗に反比例します。青い光の波長を450ナノメートル、赤い光を700ナノメートルとすると、散乱の強さの比は (700 ÷ 450)^4 で計算できます。700 ÷ 450 ≈ 1.556、これを4乗すると約5.87です。つまり青い光は、赤い光のおよそ5.9倍散乱されやすいということになります。 この",
+     "numbers": [
+      "4",
+      "450",
+      "700",
+      "700",
+      "450",
+      "4",
+      "700",
+      "450",
+      "1.556",
+      "4",
+      "5.87",
+      "5.9"
+     ],
+     "units": [],
+     "sign": "≈",
+     "ops": [
+      "÷"
+     ]
+    },
+    {
+     "sentence": "com/channel/'+c[0]+'?sub_confirmation=1';})(); atOptions = { 'key' : 'e664ef10133244331714622b8a35ee81', 'for",
+     "numbers": [
+      "0",
+      "1",
+      "664",
+      "10133244331714622",
+      "8",
+      "35",
+      "81"
+     ],
+     "units": [],
+     "sign": "=",
+     "ops": [
+      "+"
+     ]
+    }
+   ],
+   "checks": {
+    "oq.1": true,
+    "oq.2": false,
+    "oq.3": false,
+    "oq.4": true,
+    "oq.5": true,
+    "oq.5b": true,
+    "oq.6": true,
+    "oq.7": true,
+    "oq.8": true,
+    "oq.9": true,
+    "oq.10": true,
+    "oq.11": true,
+    "oq.12": true
+   },
+   "core": [
+    "oq.1",
+    "oq.2",
+    "oq.3",
+    "oq.4",
+    "oq.5",
+    "oq.6",
+    "oq.7",
+    "oq.8",
+    "oq.9",
+    "oq.10",
+    "oq.11",
+    "oq.12"
+   ]
+  },
+  {
+   "url": "https://sekainosetsumei.blogspot.com/2026/12/blog-post_681.html",
+   "type": "article",
+   "type_label": "مقال",
+   "sitemap": "include_if_pass",
+   "status": 200,
+   "type_why": "قاعدة URL لبلوجر: ^/\\d{4}/\\d{2}/[^/]+\\.html$",
+   "eligible": false,
+   "declared_type": null,
+   "unclassified": false,
+   "type_source": "url_rule",
+   "type_conflict": null,
+   "passed_oq": 10,
+   "passed_oq_any": 11,
+   "body_words": 2502,
+   "excluded_words": {
+    "lists": 93,
+    "tables": 0,
+    "captions": 21,
+    "headings": 140,
+    "cta": 0,
+    "sources": 0,
+    "other": 212,
+    "total": 466
+   },
+   "words": 3032,
+   "words_independent": 95,
+   "count_mismatch": true,
+   "title": "なぜ冬は空気が乾燥するのか",
+   "reasons": [
+    {
+     "id": "oq.2",
+     "title": "5 مؤسسات مصادر",
+     "status": "fail",
+     "evidence": "مؤسسات=4 ['riken.jp', 'u-tokyo.ac.jp', 'wikimedia.org', 'wikipedia.org']"
+    },
+    {
+     "id": "oq.3",
+     "title": "3 مصادر غير ويكيميديا",
+     "status": "fail",
+     "evidence": "غير ويكيميديا=2 ['riken.jp', 'u-tokyo.ac.jp']"
+    }
+   ],
+   "warnings": [],
+   "oq": {
+    "oq.1": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "كلمات المتن التحريري=2502 (الحد 1200) · مستثنى: قوايم 93، كابشن 21، عناوين 140، أخرى 212 (إجمالي 466)"
+    },
+    "oq.2": {
+     "pass": false,
+     "measured": true,
+     "status": "fail",
+     "evidence": "مؤسسات=4 ['riken.jp', 'u-tokyo.ac.jp', 'wikimedia.org', 'wikipedia.org']"
+    },
+    "oq.3": {
+     "pass": false,
+     "measured": true,
+     "status": "fail",
+     "evidence": "غير ويكيميديا=2 ['riken.jp', 'u-tokyo.ac.jp']"
+    },
+    "oq.4": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "روابط داخلية=6 · رابط الرئيسية=True"
+    },
+    "oq.5": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "جملة × أو ÷ بناتج=True"
+    },
+    "oq.5b": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "جملة بأي عملية بناتج=True"
+    },
+    "oq.6": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "روابط ميتة (داخلي+خارجي)=لا"
+    },
+    "oq.7": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "روابط داخلة=11"
+    },
+    "oq.8": {
+     "pass": true,
+     "evidence": "نفس العنوان على 1 موقع من 26 موقع متقاس"
+    },
+    "oq.9": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "canonical=https://sekainosetsumei.blogspot.com/2026/12/blog-post_681.html"
+    },
+    "oq.10": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "lang=ja dir=ltr"
+    },
+    "oq.11": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "مصادر مميزة=8 · نطاقات فوق السقف 1=صفر"
+    },
+    "oq.12": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "شكل واحد بـalt وصفي=True · صور=4 (المعلومة والترخيص مراجعة بشرية)"
+    }
+   },
+   "calc_review": [
+    {
+     "sentence": ".8グラムの水蒸気を含んでいます。これを20度まで温めても、水蒸気の量は4.8グラムのまま変わりません。ところが20度の空気は17.3グラムまで抱えられるので、相対湿度は 4.8 ÷ 17.3 ≈ 0.28、つまり28%になります。 暖房は水蒸気を減らしていません。温度を上げることで「空気の容量」を増やし、結果として相対湿度を下げているのです。28%は、多くの",
+     "numbers": [
+      "8",
+      "20",
+      "4.8",
+      "20",
+      "17.3",
+      "4.8",
+      "17.3",
+      "0.28",
+      "28",
+      "28"
+     ],
+     "units": [
+      "%"
+     ],
+     "sign": "≈",
+     "ops": [
+      "÷"
+     ]
+    },
+    {
+     "sentence": "ら少なすぎるサインです。体と建物の両方を見ながら調整するのが現実的です。 具体的な対策を数字で 20度の部屋で相対湿度を28%から50%に上げたい場合、必要な水蒸気量は 17.3 × 0.50 = 8.65グラム毎立方メートルです。現在が4.8グラムなので、差は 8.65 − 4.8 = 3.85グラム。部屋の容積が30立方メートルなら、3.85 × 30 =",
+     "numbers": [
+      "20",
+      "28",
+      "50",
+      "17.3",
+      "0.50",
+      "8.65",
+      "4.8",
+      "8.65",
+      "4.8",
+      "3.85",
+      "30",
+      "3.85",
+      "30"
+     ],
+     "units": [
+      "%"
+     ],
+     "sign": "=",
+     "ops": [
+      "×",
+      "−"
+     ]
+    },
+    {
+     "sentence": "com/channel/'+c[0]+'?sub_confirmation=1';})(); atOptions = { 'key' : 'e664ef10133244331714622b8a35ee81', 'for",
+     "numbers": [
+      "0",
+      "1",
+      "664",
+      "10133244331714622",
+      "8",
+      "35",
+      "81"
+     ],
+     "units": [],
+     "sign": "=",
+     "ops": [
+      "+"
+     ]
+    }
+   ],
+   "checks": {
+    "oq.1": true,
+    "oq.2": false,
+    "oq.3": false,
+    "oq.4": true,
+    "oq.5": true,
+    "oq.5b": true,
+    "oq.6": true,
+    "oq.7": true,
+    "oq.8": true,
+    "oq.9": true,
+    "oq.10": true,
+    "oq.11": true,
+    "oq.12": true
+   },
+   "core": [
+    "oq.1",
+    "oq.2",
+    "oq.3",
+    "oq.4",
+    "oq.5",
+    "oq.6",
+    "oq.7",
+    "oq.8",
+    "oq.9",
+    "oq.10",
+    "oq.11",
+    "oq.12"
+   ]
+  },
+  {
+   "url": "https://sekainosetsumei.blogspot.com/2026/12/blog-post_943.html",
+   "type": "article",
+   "type_label": "مقال",
+   "sitemap": "include_if_pass",
+   "status": 200,
+   "type_why": "قاعدة URL لبلوجر: ^/\\d{4}/\\d{2}/[^/]+\\.html$",
+   "eligible": false,
+   "declared_type": null,
+   "unclassified": false,
+   "type_source": "url_rule",
+   "type_conflict": null,
+   "passed_oq": 10,
+   "passed_oq_any": 11,
+   "body_words": 2581,
+   "excluded_words": {
+    "lists": 94,
+    "tables": 0,
+    "captions": 25,
+    "headings": 145,
+    "cta": 0,
+    "sources": 0,
+    "other": 212,
+    "total": 476
+   },
+   "words": 3119,
+   "words_independent": 101,
+   "count_mismatch": true,
+   "title": "なぜ海は青く見えるのか",
+   "reasons": [
+    {
+     "id": "oq.2",
+     "title": "5 مؤسسات مصادر",
+     "status": "fail",
+     "evidence": "مؤسسات=3 ['u-tokyo.ac.jp', 'wikimedia.org', 'wikipedia.org']"
+    },
+    {
+     "id": "oq.3",
+     "title": "3 مصادر غير ويكيميديا",
+     "status": "fail",
+     "evidence": "غير ويكيميديا=1 ['u-tokyo.ac.jp']"
+    }
+   ],
+   "warnings": [],
+   "oq": {
+    "oq.1": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "كلمات المتن التحريري=2581 (الحد 1200) · مستثنى: قوايم 94، كابشن 25، عناوين 145، أخرى 212 (إجمالي 476)"
+    },
+    "oq.2": {
+     "pass": false,
+     "measured": true,
+     "status": "fail",
+     "evidence": "مؤسسات=3 ['u-tokyo.ac.jp', 'wikimedia.org', 'wikipedia.org']"
+    },
+    "oq.3": {
+     "pass": false,
+     "measured": true,
+     "status": "fail",
+     "evidence": "غير ويكيميديا=1 ['u-tokyo.ac.jp']"
+    },
+    "oq.4": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "روابط داخلية=6 · رابط الرئيسية=True"
+    },
+    "oq.5": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "جملة × أو ÷ بناتج=True"
+    },
+    "oq.5b": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "جملة بأي عملية بناتج=True"
+    },
+    "oq.6": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "روابط ميتة (داخلي+خارجي)=لا"
+    },
+    "oq.7": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "روابط داخلة=8"
+    },
+    "oq.8": {
+     "pass": true,
+     "evidence": "نفس العنوان على 1 موقع من 26 موقع متقاس"
+    },
+    "oq.9": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "canonical=https://sekainosetsumei.blogspot.com/2026/12/blog-post_943.html"
+    },
+    "oq.10": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "lang=ja dir=ltr"
+    },
+    "oq.11": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "مصادر مميزة=7 · نطاقات فوق السقف 1=صفر"
+    },
+    "oq.12": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "شكل واحد بـalt وصفي=True · صور=4 (المعلومة والترخيص مراجعة بشرية)"
+    }
+   },
+   "calc_review": [
+    {
+     "sentence": "には「水の吸収スペクトル」として測定されています。 吸収を数字で計算する 光の吸収は、指数関数的に減衰します。ある波長の吸収係数をaとすると、深さdを進んだあとの光の強さは e^(-a×d) になります。赤い光（650ナノメートル付近）の吸収係数をおよそ0.35毎メートルとすると、10メートルでは e^(-3.5) ≈ 0.03、つまり光の約3%しか残りません",
+     "numbers": [
+      "650",
+      "0.35",
+      "10",
+      "3.5",
+      "0.03",
+      "3"
+     ],
+     "units": [
+      "%"
+     ],
+     "sign": "≈",
+     "ops": [
+      "×"
+     ]
+    },
+    {
+     "sentence": "。 計算：0.35 ÷ 0.02 = 17.5倍、赤い光は青い光より17.5倍速く吸収されます。 一方、青い光（450ナノメートル付近）の吸収係数を0.02毎メートルとすると、10メートルでは e^(-",
+     "numbers": [
+      "0.35",
+      "0.02",
+      "17.5",
+      "17.5",
+      "450",
+      "0.02",
+      "10"
+     ],
+     "units": [],
+     "sign": "=",
+     "ops": [
+      "÷"
+     ]
+    },
+    {
+     "sentence": "0.2) ≈ 0.82、つまり約82%が残ります。同じ10メートルでも、残る光の量は3%と82%。この差が、海の色を決める最大の要因です。 深さを20メートルにすると、赤は e^(-7) ≈ 0.001（0.1%）、青は e^(-0.4) ≈ 0.67（67%）。深くなるほど差は開きます。だから深い海ほど青が濃く見えるのです。 空の反射はどのくらい効くか 海面",
+     "numbers": [
+      "0.2",
+      "0.82",
+      "82",
+      "10",
+      "3",
+      "82",
+      "20",
+      "7",
+      "0.001",
+      "0.1",
+      "0.4",
+      "0.67",
+      "67"
+     ],
+     "units": [
+      "%"
+     ],
+     "sign": "≈",
+     "ops": []
+    },
+    {
+     "sentence": "com/channel/'+c[0]+'?sub_confirmation=1';})(); atOptions = { 'key' : 'e664ef10133244331714622b8a35ee81', 'for",
+     "numbers": [
+      "0",
+      "1",
+      "664",
+      "10133244331714622",
+      "8",
+      "35",
+      "81"
+     ],
+     "units": [],
+     "sign": "=",
+     "ops": [
+      "+"
+     ]
+    }
+   ],
+   "checks": {
+    "oq.1": true,
+    "oq.2": false,
+    "oq.3": false,
+    "oq.4": true,
+    "oq.5": true,
+    "oq.5b": true,
+    "oq.6": true,
+    "oq.7": true,
+    "oq.8": true,
+    "oq.9": true,
+    "oq.10": true,
+    "oq.11": true,
+    "oq.12": true
+   },
+   "core": [
+    "oq.1",
+    "oq.2",
+    "oq.3",
+    "oq.4",
+    "oq.5",
+    "oq.6",
+    "oq.7",
+    "oq.8",
+    "oq.9",
+    "oq.10",
+    "oq.11",
+    "oq.12"
+   ]
+  },
+  {
+   "url": "https://sekainosetsumei.blogspot.com/2026/12/blog-post_11.html",
+   "type": "article",
+   "type_label": "مقال",
+   "sitemap": "include_if_pass",
+   "status": 200,
+   "type_why": "قاعدة URL لبلوجر: ^/\\d{4}/\\d{2}/[^/]+\\.html$",
+   "eligible": false,
+   "declared_type": null,
+   "unclassified": false,
+   "type_source": "url_rule",
+   "type_conflict": null,
+   "passed_oq": 10,
+   "passed_oq_any": 11,
+   "body_words": 3005,
+   "excluded_words": {
+    "lists": 17,
+    "tables": 0,
+    "captions": 20,
+    "headings": 87,
+    "cta": 0,
+    "sources": 0,
+    "other": 212,
+    "total": 336
+   },
+   "words": 3400,
+   "words_independent": 93,
+   "count_mismatch": true,
+   "title": "なぜ雷は鳴るのか",
+   "reasons": [
+    {
+     "id": "oq.2",
+     "title": "5 مؤسسات مصادر",
+     "status": "fail",
+     "evidence": "مؤسسات=3 ['kyoto-u.ac.jp', 'wikimedia.org', 'wikipedia.org']"
+    },
+    {
+     "id": "oq.3",
+     "title": "3 مصادر غير ويكيميديا",
+     "status": "fail",
+     "evidence": "غير ويكيميديا=1 ['kyoto-u.ac.jp']"
+    }
+   ],
+   "warnings": [],
+   "oq": {
+    "oq.1": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "كلمات المتن التحريري=3005 (الحد 1200) · مستثنى: قوايم 17، كابشن 20، عناوين 87، أخرى 212 (إجمالي 336)"
+    },
+    "oq.2": {
+     "pass": false,
+     "measured": true,
+     "status": "fail",
+     "evidence": "مؤسسات=3 ['kyoto-u.ac.jp', 'wikimedia.org', 'wikipedia.org']"
+    },
+    "oq.3": {
+     "pass": false,
+     "measured": true,
+     "status": "fail",
+     "evidence": "غير ويكيميديا=1 ['kyoto-u.ac.jp']"
+    },
+    "oq.4": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "روابط داخلية=6 · رابط الرئيسية=True"
+    },
+    "oq.5": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "جملة × أو ÷ بناتج=True"
+    },
+    "oq.5b": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "جملة بأي عملية بناتج=True"
+    },
+    "oq.6": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "روابط ميتة (داخلي+خارجي)=لا"
+    },
+    "oq.7": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "روابط داخلة=2"
+    },
+    "oq.8": {
+     "pass": true,
+     "evidence": "نفس العنوان على 1 موقع من 26 موقع متقاس"
+    },
+    "oq.9": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "canonical=https://sekainosetsumei.blogspot.com/2026/12/blog-post_11.html"
+    },
+    "oq.10": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "lang=ja dir=ltr"
+    },
+    "oq.11": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "مصادر مميزة=7 · نطاقات فوق السقف 1=صفر"
+    },
+    "oq.12": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "شكل واحد بـalt وصفي=True · صور=3 (المعلومة والترخيص مراجعة بشرية)"
+    }
+   },
+   "calc_review": [
+    {
+     "sentence": "です。光の速さは音の約88万倍なので、光はほぼ同時に届き、音だけが遅れます。 この差を使うと距離が計算できます。稲妻が見えてから雷鳴が聞こえるまで3秒なら、音が進んだ距離は340 × 3 = 1,020 m、およそ1 kmです。10秒なら340 × 10 = 3,400 m、約3.4 kmになります。この計算は、雷が遠ざかっているのか近づいているのかを判断する",
+     "numbers": [
+      "88",
+      "3",
+      "340",
+      "3",
+      "1,020",
+      "1",
+      "10",
+      "340",
+      "10",
+      "3,400",
+      "3.4"
+     ],
+     "units": [],
+     "sign": "=",
+     "ops": [
+      "×"
+     ]
+    },
+    {
+     "sentence": "com/channel/'+c[0]+'?sub_confirmation=1';})(); atOptions = { 'key' : 'e664ef10133244331714622b8a35ee81', 'for",
+     "numbers": [
+      "0",
+      "1",
+      "664",
+      "10133244331714622",
+      "8",
+      "35",
+      "81"
+     ],
+     "units": [],
+     "sign": "=",
+     "ops": [
+      "+"
+     ]
+    }
+   ],
+   "checks": {
+    "oq.1": true,
+    "oq.2": false,
+    "oq.3": false,
+    "oq.4": true,
+    "oq.5": true,
+    "oq.5b": true,
+    "oq.6": true,
+    "oq.7": true,
+    "oq.8": true,
+    "oq.9": true,
+    "oq.10": true,
+    "oq.11": true,
+    "oq.12": true
+   },
+   "core": [
+    "oq.1",
+    "oq.2",
+    "oq.3",
+    "oq.4",
+    "oq.5",
+    "oq.6",
+    "oq.7",
+    "oq.8",
+    "oq.9",
+    "oq.10",
+    "oq.11",
+    "oq.12"
+   ]
+  },
+  {
+   "url": "https://sekainosetsumei.blogspot.com/2026/12/blog-post_400.html",
+   "type": "article",
+   "type_label": "مقال",
+   "sitemap": "include_if_pass",
+   "status": 200,
+   "type_why": "قاعدة URL لبلوجر: ^/\\d{4}/\\d{2}/[^/]+\\.html$",
+   "eligible": false,
+   "declared_type": null,
+   "unclassified": false,
+   "type_source": "url_rule",
+   "type_conflict": null,
+   "passed_oq": 10,
+   "passed_oq_any": 11,
+   "body_words": 3003,
+   "excluded_words": {
+    "lists": 26,
+    "tables": 0,
+    "captions": 24,
+    "headings": 121,
+    "cta": 0,
+    "sources": 0,
+    "other": 212,
+    "total": 383
+   },
+   "words": 3449,
+   "words_independent": 101,
+   "count_mismatch": true,
+   "title": "なぜ夜中に目が覚めるのか",
+   "reasons": [
+    {
+     "id": "oq.2",
+     "title": "5 مؤسسات مصادر",
+     "status": "fail",
+     "evidence": "مؤسسات=3 ['kyoto-u.ac.jp', 'wikimedia.org', 'wikipedia.org']"
+    },
+    {
+     "id": "oq.3",
+     "title": "3 مصادر غير ويكيميديا",
+     "status": "fail",
+     "evidence": "غير ويكيميديا=1 ['kyoto-u.ac.jp']"
+    }
+   ],
+   "warnings": [],
+   "oq": {
+    "oq.1": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "كلمات المتن التحريري=3003 (الحد 1200) · مستثنى: قوايم 26، كابشن 24، عناوين 121، أخرى 212 (إجمالي 383)"
+    },
+    "oq.2": {
+     "pass": false,
+     "measured": true,
+     "status": "fail",
+     "evidence": "مؤسسات=3 ['kyoto-u.ac.jp', 'wikimedia.org', 'wikipedia.org']"
+    },
+    "oq.3": {
+     "pass": false,
+     "measured": true,
+     "status": "fail",
+     "evidence": "غير ويكيميديا=1 ['kyoto-u.ac.jp']"
+    },
+    "oq.4": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "روابط داخلية=7 · رابط الرئيسية=True"
+    },
+    "oq.5": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "جملة × أو ÷ بناتج=True"
+    },
+    "oq.5b": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "جملة بأي عملية بناتج=True"
+    },
+    "oq.6": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "روابط ميتة (داخلي+خارجي)=لا"
+    },
+    "oq.7": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "روابط داخلة=1"
+    },
+    "oq.8": {
+     "pass": true,
+     "evidence": "نفس العنوان على 1 موقع من 26 موقع متقاس"
+    },
+    "oq.9": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "canonical=https://sekainosetsumei.blogspot.com/2026/12/blog-post_400.html"
+    },
+    "oq.10": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "lang=ja dir=ltr"
+    },
+    "oq.11": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "مصادر مميزة=7 · نطاقات فوق السقف 1=صفر"
+    },
+    "oq.12": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "شكل واحد بـalt وصفي=True · صور=4 (المعلومة والترخيص مراجعة بشرية)"
+    }
+   },
+   "calc_review": [
+    {
+     "sentence": "す。朝に光を浴びると体内時計が整い、夜の眠気が来る時間が安定します。逆に夜遅くの強い光は、眠気の立ち上がりを遅らせます。 睡眠周期と必要な時間 睡眠周期が約90分だとすると、90 × 4 = 360分で6時間、90 × 5 = 450分で7時間30分になります。4周期で足りる人もいれば、5周期必要という人もいます。必要な睡眠時間は個人差が大きく、一律には決めら",
+     "numbers": [
+      "90",
+      "90",
+      "4",
+      "360",
+      "6",
+      "90",
+      "5",
+      "450",
+      "7",
+      "30",
+      "4",
+      "5"
+     ],
+     "units": [],
+     "sign": "=",
+     "ops": [
+      "×"
+     ]
+    },
+    {
+     "sentence": "com/channel/'+c[0]+'?sub_confirmation=1';})(); atOptions = { 'key' : 'e664ef10133244331714622b8a35ee81', 'for",
+     "numbers": [
+      "0",
+      "1",
+      "664",
+      "10133244331714622",
+      "8",
+      "35",
+      "81"
+     ],
+     "units": [],
+     "sign": "=",
+     "ops": [
+      "+"
+     ]
+    }
+   ],
+   "checks": {
+    "oq.1": true,
+    "oq.2": false,
+    "oq.3": false,
+    "oq.4": true,
+    "oq.5": true,
+    "oq.5b": true,
+    "oq.6": true,
+    "oq.7": true,
+    "oq.8": true,
+    "oq.9": true,
+    "oq.10": true,
+    "oq.11": true,
+    "oq.12": true
+   },
+   "core": [
+    "oq.1",
+    "oq.2",
+    "oq.3",
+    "oq.4",
+    "oq.5",
+    "oq.6",
+    "oq.7",
+    "oq.8",
+    "oq.9",
+    "oq.10",
+    "oq.11",
+    "oq.12"
+   ]
+  },
+  {
+   "url": "https://sekainosetsumei.blogspot.com/2026/12/blog-post_292.html",
+   "type": "article",
+   "type_label": "مقال",
+   "sitemap": "include_if_pass",
+   "status": 200,
+   "type_why": "قاعدة URL لبلوجر: ^/\\d{4}/\\d{2}/[^/]+\\.html$",
+   "eligible": false,
+   "declared_type": null,
+   "unclassified": false,
+   "type_source": "url_rule",
+   "type_conflict": null,
+   "passed_oq": 10,
+   "passed_oq_any": 11,
+   "body_words": 3054,
+   "excluded_words": {
+    "lists": 11,
+    "tables": 0,
+    "captions": 21,
+    "headings": 96,
+    "cta": 0,
+    "sources": 0,
+    "other": 212,
+    "total": 340
+   },
+   "words": 3457,
+   "words_independent": 107,
+   "count_mismatch": true,
+   "title": "なぜパンは焼くと膨らむのか",
+   "reasons": [
+    {
+     "id": "oq.2",
+     "title": "5 مؤسسات مصادر",
+     "status": "fail",
+     "evidence": "مؤسسات=3 ['kyoto-u.ac.jp', 'wikimedia.org', 'wikipedia.org']"
+    },
+    {
+     "id": "oq.3",
+     "title": "3 مصادر غير ويكيميديا",
+     "status": "fail",
+     "evidence": "غير ويكيميديا=1 ['kyoto-u.ac.jp']"
+    }
+   ],
+   "warnings": [],
+   "oq": {
+    "oq.1": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "كلمات المتن التحريري=3054 (الحد 1200) · مستثنى: قوايم 11، كابشن 21، عناوين 96، أخرى 212 (إجمالي 340)"
+    },
+    "oq.2": {
+     "pass": false,
+     "measured": true,
+     "status": "fail",
+     "evidence": "مؤسسات=3 ['kyoto-u.ac.jp', 'wikimedia.org', 'wikipedia.org']"
+    },
+    "oq.3": {
+     "pass": false,
+     "measured": true,
+     "status": "fail",
+     "evidence": "غير ويكيميديا=1 ['kyoto-u.ac.jp']"
+    },
+    "oq.4": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "روابط داخلية=6 · رابط الرئيسية=True"
+    },
+    "oq.5": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "جملة × أو ÷ بناتج=True"
+    },
+    "oq.5b": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "جملة بأي عملية بناتج=True"
+    },
+    "oq.6": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "روابط ميتة (داخلي+خارجي)=لا"
+    },
+    "oq.7": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "روابط داخلة=2"
+    },
+    "oq.8": {
+     "pass": true,
+     "evidence": "نفس العنوان على 1 موقع من 26 موقع متقاس"
+    },
+    "oq.9": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "canonical=https://sekainosetsumei.blogspot.com/2026/12/blog-post_292.html"
+    },
+    "oq.10": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "lang=ja dir=ltr"
+    },
+    "oq.11": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "مصادر مميزة=7 · نطاقات فوق السقف 1=صفر"
+    },
+    "oq.12": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "شكل واحد بـalt وصفي=True · صور=4 (المعلومة والترخيص مراجعة بشرية)"
+    }
+   },
+   "calc_review": [
+    {
+     "sentence": "かく仕上がります。低温で長時間なら、水分が抜けて硬めの仕上がりになります。 数字で見る配合 粉の重量に対して水の割合を加水率と呼びます。粉250 gに水を75%加えるなら、250 × 0.75 = 187.5 gの水になります。加水率が高いほど柔らかい生地になり、扱いは難しくなります。 焼成時間と温度も計算できます。180℃で25分焼くなら、180 × 25",
+     "numbers": [
+      "250",
+      "75",
+      "250",
+      "0.75",
+      "187.5",
+      "180",
+      "25",
+      "180",
+      "25"
+     ],
+     "units": [
+      "%"
+     ],
+     "sign": "=",
+     "ops": [
+      "×"
+     ]
+    },
+    {
+     "sentence": "com/channel/'+c[0]+'?sub_confirmation=1';})(); atOptions = { 'key' : 'e664ef10133244331714622b8a35ee81', 'for",
+     "numbers": [
+      "0",
+      "1",
+      "664",
+      "10133244331714622",
+      "8",
+      "35",
+      "81"
+     ],
+     "units": [],
+     "sign": "=",
+     "ops": [
+      "+"
+     ]
+    }
+   ],
+   "checks": {
+    "oq.1": true,
+    "oq.2": false,
+    "oq.3": false,
+    "oq.4": true,
+    "oq.5": true,
+    "oq.5b": true,
+    "oq.6": true,
+    "oq.7": true,
+    "oq.8": true,
+    "oq.9": true,
+    "oq.10": true,
+    "oq.11": true,
+    "oq.12": true
+   },
+   "core": [
+    "oq.1",
+    "oq.2",
+    "oq.3",
+    "oq.4",
+    "oq.5",
+    "oq.6",
+    "oq.7",
+    "oq.8",
+    "oq.9",
+    "oq.10",
+    "oq.11",
+    "oq.12"
+   ]
+  },
+  {
+   "url": "https://sekainosetsumei.blogspot.com/2026/12/blog-post_254.html",
+   "type": "article",
+   "type_label": "مقال",
+   "sitemap": "include_if_pass",
+   "status": 200,
+   "type_why": "قاعدة URL لبلوجر: ^/\\d{4}/\\d{2}/[^/]+\\.html$",
+   "eligible": false,
+   "declared_type": null,
+   "unclassified": false,
+   "type_source": "url_rule",
+   "type_conflict": null,
+   "passed_oq": 10,
+   "passed_oq_any": 11,
+   "body_words": 3077,
+   "excluded_words": {
+    "lists": 13,
+    "tables": 0,
+    "captions": 21,
+    "headings": 96,
+    "cta": 0,
+    "sources": 0,
+    "other": 212,
+    "total": 342
+   },
+   "words": 3480,
+   "words_independent": 123,
+   "count_mismatch": true,
+   "title": "なぜ氷は水に浮くのか",
+   "reasons": [
+    {
+     "id": "oq.2",
+     "title": "5 مؤسسات مصادر",
+     "status": "fail",
+     "evidence": "مؤسسات=3 ['kyoto-u.ac.jp', 'wikimedia.org', 'wikipedia.org']"
+    },
+    {
+     "id": "oq.3",
+     "title": "3 مصادر غير ويكيميديا",
+     "status": "fail",
+     "evidence": "غير ويكيميديا=1 ['kyoto-u.ac.jp']"
+    }
+   ],
+   "warnings": [],
+   "oq": {
+    "oq.1": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "كلمات المتن التحريري=3077 (الحد 1200) · مستثنى: قوايم 13، كابشن 21، عناوين 96، أخرى 212 (إجمالي 342)"
+    },
+    "oq.2": {
+     "pass": false,
+     "measured": true,
+     "status": "fail",
+     "evidence": "مؤسسات=3 ['kyoto-u.ac.jp', 'wikimedia.org', 'wikipedia.org']"
+    },
+    "oq.3": {
+     "pass": false,
+     "measured": true,
+     "status": "fail",
+     "evidence": "غير ويكيميديا=1 ['kyoto-u.ac.jp']"
+    },
+    "oq.4": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "روابط داخلية=6 · رابط الرئيسية=True"
+    },
+    "oq.5": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "جملة × أو ÷ بناتج=True"
+    },
+    "oq.5b": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "جملة بأي عملية بناتج=True"
+    },
+    "oq.6": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "روابط ميتة (داخلي+خارجي)=لا"
+    },
+    "oq.7": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "روابط داخلة=2"
+    },
+    "oq.8": {
+     "pass": true,
+     "evidence": "نفس العنوان على 1 موقع من 26 موقع متقاس"
+    },
+    "oq.9": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "canonical=https://sekainosetsumei.blogspot.com/2026/12/blog-post_254.html"
+    },
+    "oq.10": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "lang=ja dir=ltr"
+    },
+    "oq.11": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "مصادر مميزة=7 · نطاقات فوق السقف 1=صفر"
+    },
+    "oq.12": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "شكل واحد بـalt وصفي=True · صور=4 (المعلومة والترخيص مراجعة بشرية)"
+    }
+   },
+   "calc_review": [
+    {
+     "sentence": "な現象です。理由は密度にあります。氷の密度は水より小さく、同じ体積で比べると軽いのです。 数字を整理すると、氷の密度917 kg/m³、水の密度1000 kg/m³なので、917 ÷ 1000 = 0.917。この割合が、水中に入る体積の目安になります。 この記事では、なぜ氷だけがこうなるのかを水の分子の構造から説明し、浮く割合を数字で確かめ、湖や海での氷のふ",
+     "numbers": [
+      "917",
+      "1000",
+      "917",
+      "1000",
+      "0.917"
+     ],
+     "units": [],
+     "sign": "=",
+     "ops": [
+      "÷"
+     ]
+    },
+    {
+     "sentence": "が小さい物は浮き、大きい物は沈みます。氷の密度は約917 kg/m³、水は約1,000 kg/m³です。氷のほうが軽いので、氷は浮きます。 どれくらい沈むかも計算できます。917 ÷ 1,000 = 0.917なので、氷の体積のおよそ92%が水中に入り、残りの約8%が水面から出ます。氷山の一角という言葉は、この割合から来ています。 つまり氷は「浮いている」とい",
+     "numbers": [
+      "917",
+      "1,000",
+      "917",
+      "1,000",
+      "0.917",
+      "92",
+      "8"
+     ],
+     "units": [
+      "%"
+     ],
+     "sign": "=",
+     "ops": [
+      "÷"
+     ]
+    },
+    {
+     "sentence": "えるのが大切です。 特別な道具がなくても、観察と記録だけで多くのことが分かります。 まとめ 氷が浮くのは、水素結合による構造のすき間のため、密度が水より小さくなるからです。917 ÷ 1,000 = 0.917で、体積の約92%が水中に沈みます。 この性質があるからこそ、湖は表面から凍り、水中の生き物が冬を越せます。身近な氷の一つが、地球の仕組みとつながってい",
+     "numbers": [
+      "917",
+      "1,000",
+      "0.917",
+      "92"
+     ],
+     "units": [
+      "%"
+     ],
+     "sign": "=",
+     "ops": [
+      "÷"
+     ]
+    },
+    {
+     "sentence": "com/channel/'+c[0]+'?sub_confirmation=1';})(); atOptions = { 'key' : 'e664ef10133244331714622b8a35ee81', 'for",
+     "numbers": [
+      "0",
+      "1",
+      "664",
+      "10133244331714622",
+      "8",
+      "35",
+      "81"
+     ],
+     "units": [],
+     "sign": "=",
+     "ops": [
+      "+"
+     ]
+    }
+   ],
+   "checks": {
+    "oq.1": true,
+    "oq.2": false,
+    "oq.3": false,
+    "oq.4": true,
+    "oq.5": true,
+    "oq.5b": true,
+    "oq.6": true,
+    "oq.7": true,
+    "oq.8": true,
+    "oq.9": true,
+    "oq.10": true,
+    "oq.11": true,
+    "oq.12": true
+   },
+   "core": [
+    "oq.1",
+    "oq.2",
+    "oq.3",
+    "oq.4",
+    "oq.5",
+    "oq.6",
+    "oq.7",
+    "oq.8",
+    "oq.9",
+    "oq.10",
+    "oq.11",
+    "oq.12"
+   ]
+  },
+  {
+   "url": "https://sekainosetsumei.blogspot.com/2026/12/blog-post_10.html",
+   "type": "article",
+   "type_label": "مقال",
+   "sitemap": "include_if_pass",
+   "status": 200,
+   "type_why": "قاعدة URL لبلوجر: ^/\\d{4}/\\d{2}/[^/]+\\.html$",
+   "eligible": false,
+   "declared_type": null,
+   "unclassified": false,
+   "type_source": "url_rule",
+   "type_conflict": null,
+   "passed_oq": 10,
+   "passed_oq_any": 11,
+   "body_words": 3093,
+   "excluded_words": {
+    "lists": 8,
+    "tables": 0,
+    "captions": 24,
+    "headings": 78,
+    "cta": 0,
+    "sources": 0,
+    "other": 212,
+    "total": 322
+   },
+   "words": 3480,
+   "words_independent": 119,
+   "count_mismatch": true,
+   "title": "なぜ海の水は塩辛いのか",
+   "reasons": [
+    {
+     "id": "oq.2",
+     "title": "5 مؤسسات مصادر",
+     "status": "fail",
+     "evidence": "مؤسسات=2 ['wikimedia.org', 'wikipedia.org']"
+    },
+    {
+     "id": "oq.3",
+     "title": "3 مصادر غير ويكيميديا",
+     "status": "fail",
+     "evidence": "غير ويكيميديا=0 []"
+    }
+   ],
+   "warnings": [],
+   "oq": {
+    "oq.1": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "كلمات المتن التحريري=3093 (الحد 1200) · مستثنى: قوايم 8، كابشن 24، عناوين 78، أخرى 212 (إجمالي 322)"
+    },
+    "oq.2": {
+     "pass": false,
+     "measured": true,
+     "status": "fail",
+     "evidence": "مؤسسات=2 ['wikimedia.org', 'wikipedia.org']"
+    },
+    "oq.3": {
+     "pass": false,
+     "measured": true,
+     "status": "fail",
+     "evidence": "غير ويكيميديا=0 []"
+    },
+    "oq.4": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "روابط داخلية=6 · رابط الرئيسية=True"
+    },
+    "oq.5": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "جملة × أو ÷ بناتج=True"
+    },
+    "oq.5b": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "جملة بأي عملية بناتج=True"
+    },
+    "oq.6": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "روابط ميتة (داخلي+خارجي)=لا"
+    },
+    "oq.7": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "روابط داخلة=3"
+    },
+    "oq.8": {
+     "pass": true,
+     "evidence": "نفس العنوان على 1 موقع من 26 موقع متقاس"
+    },
+    "oq.9": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "canonical=https://sekainosetsumei.blogspot.com/2026/12/blog-post_10.html"
+    },
+    "oq.10": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "lang=ja dir=ltr"
+    },
+    "oq.11": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "مصادر مميزة=6 · نطاقات فوق السقف 1=صفر"
+    },
+    "oq.12": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "شكل واحد بـalt وصفي=True · صور=4 (المعلومة والترخيص مراجعة بشرية)"
+    }
+   },
+   "calc_review": [
+    {
+     "sentence": "面に触れるとわずかな塩を溶かして運びます。その量はごく小さくても、数億年積み重なると、海全体を塩辛くするのに十分になります。 塩分を計算すると、1 kgあたり35 gなので、35 ÷ 1000 = 0.035。割合に直すと3.5%です。 この記事では、塩がどこから来てどこへ行くのか、海の塩分が場所によって違う理由、塩分が海の流れに与える影響、そして「なぜ今も濃",
+     "numbers": [
+      "1",
+      "35",
+      "35",
+      "1000",
+      "0.035",
+      "3.5"
+     ],
+     "units": [
+      "%"
+     ],
+     "sign": "=",
+     "ops": [
+      "÷"
+     ]
+    },
+    {
+     "sentence": "い時間スケールでの収支で決まっているのです。 塩分は場所で違う 海の塩分は、どこでも同じではありません。1 kgの海水に含まれる塩の量を塩分と呼び、平均はおよそ35 gです。35 ÷ 1,000 = 0.035、つまり約3.5%になります。 蒸発が多い海域では塩分が高くなります。雨が多い海域や、大きな川が流れ込む海域では低くなります。地中海は蒸発が多く塩分がや",
+     "numbers": [
+      "1",
+      "35",
+      "35",
+      "1,000",
+      "0.035",
+      "3.5"
+     ],
+     "units": [
+      "%"
+     ],
+     "sign": "=",
+     "ops": [
+      "÷"
+     ]
+    },
+    {
+     "sentence": "com/channel/'+c[0]+'?sub_confirmation=1';})(); atOptions = { 'key' : 'e664ef10133244331714622b8a35ee81', 'for",
+     "numbers": [
+      "0",
+      "1",
+      "664",
+      "10133244331714622",
+      "8",
+      "35",
+      "81"
+     ],
+     "units": [],
+     "sign": "=",
+     "ops": [
+      "+"
+     ]
+    }
+   ],
+   "checks": {
+    "oq.1": true,
+    "oq.2": false,
+    "oq.3": false,
+    "oq.4": true,
+    "oq.5": true,
+    "oq.5b": true,
+    "oq.6": true,
+    "oq.7": true,
+    "oq.8": true,
+    "oq.9": true,
+    "oq.10": true,
+    "oq.11": true,
+    "oq.12": true
+   },
+   "core": [
+    "oq.1",
+    "oq.2",
+    "oq.3",
+    "oq.4",
+    "oq.5",
+    "oq.6",
+    "oq.7",
+    "oq.8",
+    "oq.9",
+    "oq.10",
+    "oq.11",
+    "oq.12"
+   ]
+  },
+  {
+   "url": "https://sekainosetsumei.blogspot.com/2026/12/blog-post.html",
+   "type": "article",
+   "type_label": "مقال",
+   "sitemap": "include_if_pass",
+   "status": 200,
+   "type_why": "قاعدة URL لبلوجر: ^/\\d{4}/\\d{2}/[^/]+\\.html$",
+   "eligible": false,
+   "declared_type": null,
+   "unclassified": false,
+   "type_source": "url_rule",
+   "type_conflict": null,
+   "passed_oq": 10,
+   "passed_oq_any": 11,
+   "body_words": 3054,
+   "excluded_words": {
+    "lists": 11,
+    "tables": 0,
+    "captions": 22,
+    "headings": 94,
+    "cta": 0,
+    "sources": 0,
+    "other": 212,
+    "total": 339
+   },
+   "words": 3452,
+   "words_independent": 117,
+   "count_mismatch": true,
+   "title": "なぜ空は青いのか",
+   "reasons": [
+    {
+     "id": "oq.2",
+     "title": "5 مؤسسات مصادر",
+     "status": "fail",
+     "evidence": "مؤسسات=2 ['wikimedia.org', 'wikipedia.org']"
+    },
+    {
+     "id": "oq.3",
+     "title": "3 مصادر غير ويكيميديا",
+     "status": "fail",
+     "evidence": "غير ويكيميديا=0 []"
+    }
+   ],
+   "warnings": [],
+   "oq": {
+    "oq.1": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "كلمات المتن التحريري=3054 (الحد 1200) · مستثنى: قوايم 11، كابشن 22، عناوين 94، أخرى 212 (إجمالي 339)"
+    },
+    "oq.2": {
+     "pass": false,
+     "measured": true,
+     "status": "fail",
+     "evidence": "مؤسسات=2 ['wikimedia.org', 'wikipedia.org']"
+    },
+    "oq.3": {
+     "pass": false,
+     "measured": true,
+     "status": "fail",
+     "evidence": "غير ويكيميديا=0 []"
+    },
+    "oq.4": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "روابط داخلية=6 · رابط الرئيسية=True"
+    },
+    "oq.5": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "جملة × أو ÷ بناتج=True"
+    },
+    "oq.5b": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "جملة بأي عملية بناتج=True"
+    },
+    "oq.6": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "روابط ميتة (داخلي+خارجي)=لا"
+    },
+    "oq.7": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "روابط داخلة=2"
+    },
+    "oq.8": {
+     "pass": true,
+     "evidence": "نفس العنوان على 1 موقع من 26 موقع متقاس"
+    },
+    "oq.9": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "canonical=https://sekainosetsumei.blogspot.com/2026/12/blog-post.html"
+    },
+    "oq.10": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "lang=ja dir=ltr"
+    },
+    "oq.11": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "مصادر مميزة=6 · نطاقات فوق السقف 1=صفر"
+    },
+    "oq.12": {
+     "pass": true,
+     "measured": true,
+     "status": "pass",
+     "evidence": "شكل واحد بـalt وصفي=True · صور=4 (المعلومة والترخيص مراجعة بشرية)"
+    }
+   },
+   "calc_review": [
+    {
+     "sentence": "リー散乱と呼びます。レイリー散乱では、散乱の強さが波長の4乗に反比例します。 波長が半分になると、散らばりは16倍になります。青の450 nmと赤の700 nmで比べると、700 ÷ 450 = 1.56、その4乗はおよそ5.9です。つまり青い光は、赤い光の約6倍散らばります。 この差が、空の色の理由です。太陽の光が大気に入ると、青い光が四方に散らばり、私たち",
+     "numbers": [
+      "4",
+      "16",
+      "450",
+      "700",
+      "700",
+      "450",
+      "1.56",
+      "4",
+      "5.9",
+      "6"
+     ],
+     "units": [],
+     "sign": "=",
+     "ops": [
+      "÷"
+     ]
+    },
+    {
+     "sentence": "ようになると、比較ができます。青の強さ、赤の強さ、その比。数字にすると、記憶より正確に伝えられます。 まとめ 空が青いのは、大気の分子が短い波長の光を強く散らばるからです。700 ÷ 450 = 1.56、その4乗でおよそ5.9倍。青は赤の約6倍散らばります。 夕方が赤いのは、光が長い距離を通るあいだに青が散らばってしまうからです。空の色は、大気の厚さと中身を",
+     "numbers": [
+      "700",
+      "450",
+      "1.56",
+      "4",
+      "5.9",
+      "6"
+     ],
+     "units": [],
+     "sign": "=",
+     "ops": [
+      "÷"
+     ]
+    },
+    {
+     "sentence": "com/channel/'+c[0]+'?sub_confirmation=1';})(); atOptions = { 'key' : 'e664ef10133244331714622b8a35ee81', 'for",
+     "numbers": [
+      "0",
+      "1",
+      "664",
+      "10133244331714622",
+      "8",
+      "35",
+      "81"
+     ],
+     "units": [],
+     "sign": "=",
+     "ops": [
+      "+"
+     ]
+    }
+   ],
+   "checks": {
+    "oq.1": true,
+    "oq.2": false,
+    "oq.3": false,
+    "oq.4": true,
+    "oq.5": true,
+    "oq.5b": true,
+    "oq.6": true,
+    "oq.7": true,
+    "oq.8": true,
+    "oq.9": true,
+    "oq.10": true,
+    "oq.11": true,
+    "oq.12": true
+   },
+   "core": [
+    "oq.1",
+    "oq.2",
+    "oq.3",
+    "oq.4",
+    "oq.5",
+    "oq.6",
+    "oq.7",
+    "oq.8",
+    "oq.9",
+    "oq.10",
+    "oq.11",
+    "oq.12"
+   ]
+  }
+ ],
+ "fingerprint": "96dd58ac5e311fcf:13",
+ "spec_hash": "f50ca47a07f6b7ff"
+}
