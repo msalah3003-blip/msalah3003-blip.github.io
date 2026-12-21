@@ -2,9 +2,14 @@ name: indexnow
 
 # Condition five of the publishing rule: a page that goes live is submitted to
 # IndexNow (Bing, Yandex, Seznam, Naver, Yep) in the same push that publishes it.
-# No manual step. Runs on every push to main, picks the .html files that changed
-# in that push, and posts them to api.indexnow.org with the key file already at
-# the repo root. Nothing is committed back.
+# No manual step. Nothing is committed back.
+#
+# What may be submitted is decided by this site's own sitemaps, never by a file
+# glob. The hub publishes sitemap.xml plus sitemap_index.xml, which points at the
+# section sitemaps under sitemaps/. The allowlist is the union of all of them, so
+# a page counts as submittable when any sitemap lists it. Submitting outside that
+# set asks a crawler to fetch pages the site keeps out of its sitemaps; and a page
+# that is real but in no sitemap is a sitemap bug to fix, not to paper over here.
 
 on:
   push:
@@ -26,10 +31,13 @@ jobs:
         with:
           fetch-depth: 2
 
-      - name: Collect the pages that changed in this push
+      - name: Find the key and the sitemap allowlist
         id: pages
         run: |
           set -euo pipefail
+          HOST="msalah3003-blip.github.io"
+          BASE="https://$HOST/"
+
           KEY=""
           for f in [0-9a-f]*.txt; do
             b="${f%.txt}"
@@ -37,33 +45,82 @@ jobs:
           done
           if [ -z "$KEY" ]; then echo "::error::no IndexNow key file at the repo root"; exit 1; fi
           echo "key=$KEY" >> "$GITHUB_OUTPUT"
-          if [ "$GITHUB_EVENT_NAME" = "push" ] && git cat-file -e "${{ github.event.before }}^{commit}" 2>/dev/null; then
-            git diff --name-only "${{ github.event.before }}" "${{ github.sha }}" > /tmp/changed.txt
-          else
-            git show --name-only --pretty=format: HEAD > /tmp/changed.txt
+
+          # 1. Allowlist: every URL the site's sitemaps list.
+          fetch() { curl -sfL --retry 3 --retry-delay 5 "$1" || true; }
+          locs() { grep -oE '<loc>[^<]+</loc>' | sed -E 's#</?loc>##g'; }
+
+          ROOT=$(fetch "$BASE/sitemap.xml")
+          INDEX=$(fetch "$BASE/sitemap_index.xml")
+          if [ -z "$ROOT" ] && [ -z "$INDEX" ]; then
+            echo "::error::could not read either sitemap.xml or sitemap_index.xml"; exit 1
           fi
-          grep -E '\.html$' /tmp/changed.txt | sed 's|^|https://msalah3003-blip.github.io/|' | sort -u > /tmp/urls.txt || true
+          ALLOWED=$(printf '%s\n%s\n' "$(printf '%s' "$ROOT" | locs)" "$(printf '%s' "$INDEX" | locs)")
+          # follow one level of sitemap index children (sitemaps/main.xml, section sitemaps)
+          for child in $(printf '%s' "$INDEX" | locs | head -n 40); do
+            ALLOWED="$ALLOWED"$'\n'"$(fetch "$child" | locs)"
+          done
+          ALLOWED=$(printf '%s\n' "$ALLOWED" | tr -d '\r' | sed 's/[[:space:]]*$//' | grep -v '^$' | grep -v '\.xml$' | sort -u || true)
+          if [ -z "$ALLOWED" ]; then echo "::error::the sitemaps listed no URLs"; exit 1; fi
+          echo "sitemaps list $(printf '%s\n' "$ALLOWED" | grep -c . || true) URLs"
+
+          # 2. Candidates: the .html pages that changed in this push.
+          if [ "$GITHUB_EVENT_NAME" = "push" ] && git cat-file -e "${{ github.event.before }}^{commit}" 2>/dev/null; then
+            CHANGED=$(git diff --name-only --diff-filter=d "${{ github.event.before }}" "${{ github.sha }}" -- '*.html' || true)
+          else
+            CHANGED=$(git ls-files '*.html' || true)
+          fi
+
+          # 3. Keep only what a sitemap lists.
+          URLS=""
+          SKIPPED=""
+          for f in $CHANGED; do
+            case "$f" in
+              index.html) p="" ;;
+              */index.html) p="$(dirname "$f")/" ;;
+              *) p="$f" ;;
+            esac
+            u="$BASE$p"
+            if printf '%s\n' "$ALLOWED" | grep -qxF "$u"; then
+              URLS="$URLS$u"$'\n'
+            else
+              SKIPPED="$SKIPPED$f "
+            fi
+          done
+          if [ -n "$SKIPPED" ]; then
+            echo "::warning::not in any sitemap, not submitted: $SKIPPED"
+          fi
+          if [ "$GITHUB_EVENT_NAME" != "push" ]; then
+            URLS="$ALLOWED"$'\n'
+          fi
+          printf '%s' "$URLS" | grep -v '^$' | sort -u > /tmp/urls.txt || true
           echo "count=$(wc -l < /tmp/urls.txt)" >> "$GITHUB_OUTPUT"
-          head -20 /tmp/urls.txt
+          head -5 /tmp/urls.txt
 
       - name: Post them to IndexNow
         if: steps.pages.outputs.count != '0'
         run: |
           set -euo pipefail
+          HOST="msalah3003-blip.github.io"
           KEY="${{ steps.pages.outputs.key }}"
-          split -l 10000 /tmp/urls.txt /tmp/chunk-
+          LIMIT=100
+          rm -f /tmp/chunk-*
+          split -l "$LIMIT" /tmp/urls.txt /tmp/chunk-
+          n=0
           for f in /tmp/chunk-*; do
-            python3 -c 'import json,sys;u=[l.strip() for l in open(sys.argv[2]) if l.strip()];print(json.dumps({"host":"msalah3003-blip.github.io","key":sys.argv[1],"keyLocation":"https://msalah3003-blip.github.io/%s.txt"%sys.argv[1],"urlList":u}))' "$KEY" "$f" > /tmp/payload.json
+            n=$((n+1))
+            [ "$n" -gt 1 ] && sleep 15
+            python3 -c 'import json,sys;u=[l.strip() for l in open(sys.argv[2]) if l.strip()];print(json.dumps({"host":sys.argv[3],"key":sys.argv[1],"keyLocation":"https://%s/%s.txt"%(sys.argv[3],sys.argv[1]),"urlList":u}))' "$KEY" "$f" "$HOST" > /tmp/payload.json
             code=$(curl -sS -o /tmp/resp.txt -w '%{http_code}' -X POST 'https://api.indexnow.org/indexnow' -H 'Content-Type: application/json; charset=utf-8' --data-binary @/tmp/payload.json)
-            echo "IndexNow HTTP $code for $(wc -l < "$f") url(s)"
-            head -c 400 /tmp/resp.txt || true
+            echo "batch $n: IndexNow HTTP $code for $(wc -l < "$f") url(s)"
+            head -c 300 /tmp/resp.txt || true
             echo
             case "$code" in
               200|202) ;;
-              *) echo "::error::IndexNow refused the batch: HTTP $code"; exit 1 ;;
+              *) echo "::error::IndexNow refused batch $n: HTTP $code"; exit 1 ;;
             esac
           done
 
       - name: Nothing to submit
         if: steps.pages.outputs.count == '0'
-        run: echo "this push changed no .html page, so nothing was submitted"
+        run: echo "this push changed no sitemap-listed .html page, so nothing was submitted"
