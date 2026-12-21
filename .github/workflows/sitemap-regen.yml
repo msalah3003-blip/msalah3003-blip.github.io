@@ -1,0 +1,41 @@
+name: sitemap regen
+
+# Keeps sitemap.xml honest: every push that changes a page regenerates the root
+# sitemap from the files on disk and commits it back when it differs.
+# Loop guard: this workflow only triggers on **.html changes and only ever
+# commits sitemap.xml, so its own commit cannot retrigger it.
+on:
+  push:
+    branches: [main]
+    paths:
+      - '**.html'
+
+permissions:
+  contents: write
+
+concurrency:
+  group: sitemap-regen
+  cancel-in-progress: true
+
+jobs:
+  regen:
+    if: github.actor != 'github-actions[bot]'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Regenerate root sitemap
+        run: python3 .github/gen_sitemap.py
+      - name: Commit when it changed
+        run: |
+          if git diff --quiet -- sitemap.xml; then
+            echo "sitemap.xml unchanged"
+            exit 0
+          fi
+          echo "sitemap URLs: $(grep -c '<loc>' sitemap.xml)"
+          git config user.name "sitemap-bot"
+          git config user.email "sitemap-bot@users.noreply.github.com"
+          git add sitemap.xml
+          git commit -m "sitemap: regenerate root sitemap from the pages on disk"
+          git push
