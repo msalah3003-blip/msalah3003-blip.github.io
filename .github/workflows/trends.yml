@@ -127,11 +127,38 @@ jobs:
     # doubles the runs and the deploys for a feed nobody reads more often than this. Measured 2026-12-13:
     # three consecutive pushes at 12.2, 19.2 and 19.8 minutes were all held back, and the feed advanced
     # once, on the run that had waited for the lock.
+    # 2026-12-21, two narrowings on the workflow_run trigger added earlier today. Publishing pushed
+    # seven times in twenty minutes and each push created a gate run; the gate is cheap, but GitHub keeps
+    # one pending run per group and a new trigger replaces the pending one, so a 19-minute build sitting
+    # pending could be dropped rather than delayed.
+    #   (a) only a SUCCESSFUL publishing run counts: a failed one says nothing about whether the feed is
+    #       stale. (workflow_run accepts no paths filter, so the path narrowing is the step below, which
+    #       reads the triggering commit rather than being declared in the trigger.)
+    #   (b) the triggering commit must have touched something the feed is actually built from: data/** or
+    #       akhbar/content/news.json. A publish that only edits a page or a sitemap has no bearing on it.
+    if: github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success'
     runs-on: ubuntu-latest
     timeout-minutes: 5
     outputs:
-      go: ${{ steps.age.outputs.go }}
+      go: ${{ steps.decide.outputs.go }}
     steps:
+      - name: Did the triggering run touch anything the feed reads?
+        id: scope
+        if: github.event_name == 'workflow_run'
+        run: |
+          set -euo pipefail
+          sha="${{ github.event.workflow_run.head_sha }}"
+          git init -q repo && cd repo
+          git remote add origin "$GITHUB_SERVER_URL/$GITHUB_REPOSITORY"
+          git fetch -q --depth 2 origin "$sha"
+          git diff --name-only FETCH_HEAD^ FETCH_HEAD > /tmp/changed.txt || true
+          if grep -qE '^(data/|akhbar/content/news\.json)' /tmp/changed.txt; then
+            echo "in_scope=true" >> "$GITHUB_OUTPUT"
+            echo "triggering commit touched the feed's inputs"
+          else
+            echo "in_scope=false" >> "$GITHUB_OUTPUT"
+            echo "::notice title=Trends woken by a publish with no feed inputs::the publishing run changed nothing under data/ or akhbar/content/news.json, so this wake-up is ignored. This is the designed behaviour."
+          fi
       - name: Is the published feed older than the freshness window?
         id: age
         run: |
@@ -197,6 +224,15 @@ jobs:
           with open(os.environ["GITHUB_OUTPUT"], "a") as f:
               f.write("go=%s\n" % go)
           PY
+      - name: Combine freshness with the trigger's scope
+        id: decide
+        run: |
+          set -euo pipefail
+          go="${{ steps.age.outputs.go }}"
+          scope="${{ steps.scope.outputs.in_scope }}"
+          if [ "$scope" = "false" ]; then go=false; fi
+          echo "go=$go" >> "$GITHUB_OUTPUT"
+          echo "gate: freshness=${{ steps.age.outputs.go }} scope=${scope:-n/a} -> go=$go"
 
   run:
     needs: [gate]
