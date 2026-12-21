@@ -118,6 +118,11 @@ def story_body(n, checked, first=False):
     out.append("<ol>%s</ol>" % "".join("<li>%s</li>" % esc(l) for l in n["lines"]))
     out.append('<p class="src">المصدر: <a href="%s" rel="noopener nofollow">%s</a> <span class="checked">قُرئ ونُشر %s · %s</span></p>' % (
         html.escape(n["url"], quote=True), esc(n["source"]), esc(checked), esc(n.get("time") or "")))
+    # an item may carry an expanded body under the five lines (sport does: match data and a
+    # no-prediction section). It is written as HTML by whoever filed the story and is passed
+    # through as-is, so it must be authored, never scraped.
+    if n.get("body"):
+        out.append(n["body"])
     out.append("</article>")
     return "".join(out)
 
