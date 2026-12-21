@@ -72,7 +72,19 @@ jobs:
                    len([s for s in d["all"] if s.get("status") == "fading"])))
           PY
 
+      - name: 'Throttle: at most one snapshot commit every four hours'
+        id: throttle
+        run: |
+          last=$(git log -1 --format=%ct -- data/radar/latest.json || echo 0)
+          now=$(date +%s)
+          if [ $((now - last)) -lt 14400 ]; then
+            echo "snapshot committed $((now - last))s ago, holding this one"
+            echo "skip=1" >> "$GITHUB_OUTPUT"
+          else
+            echo "skip=0" >> "$GITHUB_OUTPUT"
+          fi
       - name: Commit and push
+        if: steps.throttle.outputs.skip != '1'
         run: |
           git config user.name "one-world publisher"
           git config user.email "publisher@users.noreply.github.com"
