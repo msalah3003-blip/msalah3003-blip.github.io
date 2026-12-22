@@ -55,11 +55,26 @@ jobs:
           if [ -z "$ROOT" ] && [ -z "$INDEX" ]; then
             echo "::error::could not read either sitemap.xml or sitemap_index.xml"; exit 1
           fi
-          ALLOWED=$(printf '%s\n%s\n' "$(printf '%s' "$ROOT" | locs)" "$(printf '%s' "$INDEX" | locs)")
-          # follow one level of sitemap index children (sitemaps/main.xml, section sitemaps)
-          for child in $(printf '%s' "$INDEX" | locs | head -n 40); do
-            ALLOWED="$ALLOWED"$'\n'"$(fetch "$child" | locs)"
+          ALLOWED=$(printf '%s\n%s\n' "$(printf '%s' "$ROOT" | locs || true)" "$(printf '%s' "$INDEX" | locs || true)")
+          # Follow every child sitemap in the index. A child that 404s or lists
+          # nothing is a sitemap bug to report, never a reason to abandon the run:
+          # on 22 Dec one dead entry (empire-app, no such file) made `locs` exit
+          # non-zero, `set -e` killed this step before anything was posted, and
+          # four hours of published pages went unsubmitted.
+          DEAD_CHILDREN=""
+          for child in $(printf '%s' "$INDEX" | locs | head -n 200 || true); do
+            body=$(fetch "$child")
+            # no `grep -q` here: it exits on the first match, printf takes SIGPIPE,
+            # and with pipefail that reads as "this sitemap is empty".
+            case "$body" in
+              *'<loc>'*) ;;
+              *) DEAD_CHILDREN="$DEAD_CHILDREN $child"; continue ;;
+            esac
+            ALLOWED="$ALLOWED"$'\n'"$(printf '%s' "$body" | locs || true)"
           done
+          if [ -n "$DEAD_CHILDREN" ]; then
+            echo "::warning::sitemap in the index did not load or listed nothing:$DEAD_CHILDREN"
+          fi
           ALLOWED=$(printf '%s\n' "$ALLOWED" | tr -d '\r' | sed 's/[[:space:]]*$//' | grep -v '^$' | grep -v '\.xml$' | sort -u || true)
           if [ -z "$ALLOWED" ]; then echo "::error::the sitemaps listed no URLs"; exit 1; fi
           echo "sitemaps list $(printf '%s\n' "$ALLOWED" | grep -c . || true) URLs"
