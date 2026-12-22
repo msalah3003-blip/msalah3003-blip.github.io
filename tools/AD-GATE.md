@@ -50,3 +50,21 @@ So, for anyone editing a page:
 - The 1,199 pages carrying that stale comment were left alone on purpose: a thousand edits to
   change a comment is a thousand chances to break a page. The correction lives here, and the
   comment gets fixed in any file that is touched for another reason.
+
+## adsense.js does more than its name says
+
+`assets/adsense.js` is not only AdSense. Until 22 Dec 2026 it also loaded the Adcash library,
+called `runPop` on zone 12579022 on every page load, and wrote `runBanner` 12579038 and
+`runInPagePush` 12579030 into the first two slots at runtime. That is why those zones appear in
+no page's HTML: searching the templates for them finds nothing, and they are still running.
+
+That block is gone. Adcash rejected this site on 21 Dec 2026, so nothing in it could earn, every
+call was wrapped in a try/catch that swallowed the failure, and the pop-under was the most
+intrusive thing on the page for no return. Do not re-add it without a live, approved zone.
+
+What the file still does, and must keep doing: fills empty `.ad-slot` containers with AdSense as
+a fallback, leaves third-party slots (Adsterra) alone, and relocates Monetag's in-page cards.
+Adsterra and Monetag serve and are the only things that do.
+
+Lesson for the next file: read the whole file before trusting its name, and search for what a
+script injects at runtime, not only for what a template contains.
