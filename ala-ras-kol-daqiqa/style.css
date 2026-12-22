@@ -1,0 +1,65 @@
+:root{
+  --ink:#15181d; --dim:#5d6470; --line:#e3ded4; --bg:#fbfaf6; --card:#ffffff;
+  --accent:#0e6b5b; --accent-soft:#eaf4f1; --amber:#b4631a;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{
+  margin:0; background:var(--bg); color:var(--ink);
+  font-family:"Segoe UI","Noto Sans Arabic","Helvetica Neue",Tahoma,Arial,sans-serif;
+  font-size:18px; line-height:1.85;
+}
+a{color:var(--accent); text-decoration:none}
+a:hover{text-decoration:underline}
+.wrap{max-width:900px; margin:0 auto; padding:0 20px}
+.top{border-bottom:1px solid var(--line); background:var(--card)}
+.top .wrap{display:flex; align-items:baseline; justify-content:space-between; gap:16px; padding:14px 20px; flex-wrap:wrap}
+.brand{font-size:22px; font-weight:800; letter-spacing:0; color:var(--ink)}
+.brand:before{content:"⏱"; margin-inline-end:8px; font-size:18px}
+.stamp{color:var(--dim); font-size:13px}
+.intro{color:var(--dim); font-size:16px; line-height:1.8; margin:26px 0 8px}
+.gatestats{color:var(--dim); font-size:13px; margin:0 0 18px; padding-bottom:14px; border-bottom:1px solid var(--line)}
+h2.day{font-size:14px; color:var(--dim); font-weight:600; letter-spacing:.04em; margin:26px 0 10px; padding-bottom:6px; border-bottom:1px solid var(--line)}
+.card{background:var(--card); border:1px solid var(--line); border-radius:10px; padding:16px 18px; margin:0 0 12px}
+.card h3{margin:0 0 6px; font-size:21px; line-height:1.5; font-weight:700}
+.card h3 a{color:var(--ink)}
+.card .sum{margin:0 0 8px; color:var(--dim); font-size:15.5px; line-height:1.75}
+.meta{color:var(--dim); font-size:13px; margin:0}
+.meta .field{color:var(--amber)}
+.srccount{color:var(--accent); font-weight:600}
+
+.article{max-width:720px; padding-top:26px; padding-bottom:40px}
+.article h1{font-size:32px; line-height:1.45; margin:8px 0 10px; font-weight:800}
+.article .dek{font-size:19px; color:var(--dim); line-height:1.8; margin:0 0 10px}
+.article p{margin:0 0 18px}
+.article h2{font-size:19px; margin:30px 0 10px}
+.video{margin:0 0 22px}
+.video iframe{width:100%; aspect-ratio:16/9; border:0; border-radius:10px; display:block; background:#000}
+.video figcaption{font-size:13px; color:var(--dim); margin-top:6px}
+.numbers{border:1px solid var(--line); border-radius:10px; padding:6px 16px 12px; margin:0 0 22px; background:var(--card)}
+.numbers h2{font-size:15px; color:var(--dim); margin:12px 0 6px}
+.numbers table{width:100%; border-collapse:collapse; font-size:16px}
+.numbers th{text-align:start; font-weight:500; color:var(--dim); padding:7px 0; border-bottom:1px solid var(--line); width:58%}
+.numbers td{text-align:end; font-weight:700; padding:7px 0; border-bottom:1px solid var(--line)}
+.numbers tr:last-child th,.numbers tr:last-child td{border-bottom:0}
+blockquote.quote{margin:0 0 24px; padding:12px 18px; border-inline-start:4px solid var(--accent); background:var(--card); border-radius:0 10px 10px 0}
+blockquote.quote p{margin:0 0 6px; font-size:19px; line-height:1.8}
+blockquote.quote footer{font-size:13.5px; color:var(--dim)}
+.angle{background:var(--accent-soft); border:1px solid #cfe4de; border-radius:10px; padding:6px 18px 12px; margin:0 0 24px}
+.angle h2{color:var(--accent); font-size:16px; margin:12px 0 6px}
+.angle p{margin:0}
+.context{border-top:1px solid var(--line); padding-top:6px}
+.photo{margin:0 0 24px}
+.photo img{width:100%; border-radius:10px; display:block}
+.photo figcaption{font-size:12.5px; color:var(--dim); margin-top:6px; line-height:1.6}
+.sources ul{padding-inline-start:18px; margin:0 0 24px}
+.sources li{margin:0 0 8px; font-size:15.5px; line-height:1.7}
+.dim{color:var(--dim); font-size:13px}
+.langs{font-size:14px; color:var(--dim); border-top:1px solid var(--line); padding-top:14px}
+.bottom{border-top:1px solid var(--line); margin-top:30px; background:var(--card)}
+.bottom p{font-size:13.5px; color:var(--dim); margin:14px 0}
+@media(max-width:640px){
+  body{font-size:17px}
+  .article h1{font-size:25px}
+  .card h3{font-size:19px}
+}

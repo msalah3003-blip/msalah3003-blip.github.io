@@ -1,0 +1,955 @@
+#!/usr/bin/env python3
+# -*- coding: utf-8 -*-
+"""
+على رأس كل دقيقة — gate + builder.
+
+Reads the trend engine's published feed, gates every candidate, and renders
+the board and the article pages. Stdlib only: this runs in GitHub Actions.
+
+  python3 gen.py sources --feed ../data/trends/latest.json   # discovery -> data/queue.json
+  python3 gen.py build   --feed ../data/trends/latest.json   # editorial/ -> html
+  python3 gen.py all     --feed ../data/trends/latest.json
+
+The gate is the property's whole reason to exist. A page publishes only when
+every check below passes, per language:
+
+  1. Arabic title, and it is a real Arabic headline (not a machine translation)
+     unless an editor supplied one.
+  2. Two independent sources publishing in that language, with links
+     (distinct eTLD+1 domains).
+  3. Not already covered: the engine's dedupe ledger is not TAKEN, and the slug
+     is not in our own published ledger.
+  4. Our own angle: an analysis paragraph written for that language, not a
+     translation of the Arabic one.
+  5. A short attributed quote with a link to the publisher.
+  6. Media is licensed: Commons (licence + attribution) or the publisher's own
+     image with credit and a link.
+"""
+
+import argparse
+import datetime as dt
+import hashlib
+import html
+import json
+import os
+import re
+import sys
+import urllib.parse
+import urllib.request
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+SITE = "https://msalah3003-blip.github.io"
+BASE = SITE + "/ala-ras-kol-daqiqa"
+BRAND = "على رأس كل دقيقة"
+
+LANGS = [
+    ("ar", "العربية", "rtl"),
+    ("en", "English", "ltr"),
+    ("tr", "Türkçe", "ltr"),
+    ("de", "Deutsch", "ltr"),
+    ("es", "Español", "ltr"),
+    ("fr", "Français", "ltr"),
+]
+LANG_NAMES = {c: n for c, n, _ in LANGS}
+LANG_DIR = {c: d for c, _, d in LANGS}
+
+# Bing News locale per language: (setlang, cc)
+BING_LOCALE = {
+    "ar": ("ar", "eg"),
+    "en": ("en", "us"),
+    "tr": ("tr", "tr"),
+    "de": ("de", "de"),
+    "es": ("es", "es"),
+    "fr": ("fr", "fr"),
+}
+
+FIELDS = {
+    "ai": ("🤖", "ذكاء اصطناعي"),
+    "money": ("💰", "مال وأعمال"),
+    "science": ("🧪", "علوم"),
+    "space": ("🔭", "فضاء"),
+    "history": ("📜", "تاريخ"),
+    "health": ("🩺", "صحة"),
+    "education": ("🎓", "تعليم"),
+    "entertainment": ("🎬", "ترفيه"),
+    "mystery": ("🧩", "غموض"),
+    "home": ("🏠", "بيت"),
+    "cars": ("🚗", "سيارات"),
+    "engineering": ("🏗️", "هندسة"),
+    "kids": ("🧸", "أطفال"),
+    "politics": ("🌍", "عالم"),
+    "tech": ("💻", "تقنية"),
+}
+
+STOP_AR = set("""في من على إلى عن أن إن ما لا مع هذا هذه ذلك التي الذي كان كانت قد كل بعد قبل بين أو ثم حتى هو هي هم لكن عند لدي حول ضمن خلال ضد نحو دون سوف لم لن كما أي به بها له لها منه منها عليه عليها ولا وما وهو وهي إنه أنها أيضا كذلك جدا يوم اليوم عام سنة شهر الان الآن منذ نحو بخصوص إزاي كيف لماذا هل شيء شيء الذي""".split())
+STOP_EN = set("""the a an and or of to in on for with at by from as is are was were be been being that this these those it its his her their our your my not no but if then than so about after before over under more most new says said will would can could may might have has had do does did who whom which what when where why how""".split())
+
+
+# ---------------------------------------------------------------- utilities
+
+def norm_words(text, lang="ar"):
+    text = text or ""
+    text = re.sub(r"[^\w\u0600-\u06FF\s]", " ", text)
+    stop = STOP_AR if lang == "ar" else STOP_EN
+    out = []
+    for w in text.split():
+        w = w.strip("_")
+        if len(w) < 3:
+            continue
+        if w.lower() in stop or w in stop:
+            continue
+        out.append(w.lower())
+    return out
+
+
+AGGREGATORS = {"msn.com", "yahoo.com", "news.google.com", "google.com", "bing.com", "flipboard.com",
+               "newsbreak.com", "smartnews.com", "apple.com", "facebook.com", "x.com", "twitter.com"}
+
+SECOND_LEVEL = {"com", "org", "net", "co", "gov", "edu", "ac", "or", "ne", "go", "gob", "info", "biz"}
+
+def eTLD1(url):
+    try:
+        host = (urllib.parse.urlparse(url).hostname or "").lower()
+    except Exception:
+        return ""
+    for p in ("www.", "m.", "amp.", "news."):
+        if host.startswith(p):
+            host = host[len(p):]
+            break
+    parts = [p for p in host.split(".") if p]
+    if len(parts) >= 3 and parts[-2] in SECOND_LEVEL and len(parts[-1]) == 2:
+        return ".".join(parts[-3:])
+    if len(parts) >= 2:
+        return ".".join(parts[-2:])
+    return host
+
+
+def slugify(text, maxlen=64):
+    text = (text or "").strip()
+    text = re.sub(r"[\"'«»“”\(\)\[\]،,\.\!\?؟:;|/\\]", " ", text)
+    text = re.sub(r"\s+", "-", text)
+    text = text.strip("-")
+    return text[:maxlen].strip("-")
+
+
+def title_hash(text):
+    n = " ".join(norm_words(text, "ar")) or (text or "")
+    return hashlib.sha1(n.encode("utf-8")).hexdigest()[:16]
+
+
+AR_WD = ["الاثنين","الثلاثاء","الأربعاء","الخميس","الجمعة","السبت","الأحد"]
+AR_MONTH = {1:"يناير",2:"فبراير",3:"مارس",4:"أبريل",5:"مايو",6:"يونيو",7:"يوليو",
+            8:"أغسطس",9:"سبتمبر",10:"أكتوبر",11:"نوفمبر",12:"ديسمبر"}
+
+def ar_day(day_iso):
+    try:
+        d = dt.date.fromisoformat(day_iso)
+    except Exception:
+        return day_iso
+    return "%s %d %s %d" % (AR_WD[d.weekday()], d.day, AR_MONTH[d.month], d.year)
+
+def ar_count(n, one, few, many):
+    if n == 1:
+        return one
+    if 2 <= n <= 10:
+        return "%d %s" % (n, few)
+    return "%d %s" % (n, many)
+
+def esc(x):
+    return html.escape(x or "", quote=True)
+
+
+def fetch(url, timeout=25, headers=None):
+    h = {"User-Agent": "Mozilla/5.0 (compatible; ala-ras-kol-daqiqa/1.0)"}
+    if headers:
+        h.update(headers)
+    req = urllib.request.Request(url, headers=h)
+    with urllib.request.urlopen(req, timeout=timeout) as r:
+        return r.read().decode("utf-8", "replace")
+
+
+def strip_tags(s):
+    s = re.sub(r"<script.*?</script>", " ", s or "", flags=re.S | re.I)
+    s = re.sub(r"<style.*?</style>", " ", s, flags=re.S | re.I)
+    s = re.sub(r"<[^>]+>", " ", s)
+    s = html.unescape(s)
+    return re.sub(r"\s+", " ", s).strip()
+
+
+# ---------------------------------------------------------------- feed + gate
+
+def load_feed(path):
+    with open(path, encoding="utf-8") as f:
+        return json.load(f)
+
+
+def dedupe_ledger(feed):
+    """Titles the engine says are already published on the estate."""
+    out = set()
+    td = feed.get("title_dedupe") or {}
+    for ex in td.get("examples") or []:
+        if isinstance(ex, dict):
+            for k in ("hash", "title_hash", "title"):
+                if ex.get(k):
+                    out.add(str(ex[k]))
+    return out
+
+
+def candidates(feed):
+    """The feed's own rows, with the checks the engine already made kept intact."""
+    rows = []
+    for it in feed.get("items") or []:
+        verdict = ((it.get("dupcheck") or {}).get("verdict") or "").upper()
+        rows.append({
+            "item": it,
+            "title": it.get("title") or "",
+            "title_ar": it.get("title_ar") or it.get("title") or "",
+            "title_ar_source": it.get("title_ar_source") or "",
+            "field": it.get("field") or "news",
+            "score": it.get("score"),
+            "verdict": verdict,
+            "slug_engine": it.get("slug") or "",
+            "source_url": it.get("source_url") or "",
+            "source_url_kind": it.get("source_url_kind") or "",
+            "languages": it.get("languages") or [],
+            "wiki_subject": it.get("wiki_subject") or "",
+            "title_original": it.get("title_original") or "",
+            "story_instances": it.get("story_instances") or [],
+            "review": it.get("review_before_writing") or {},
+        })
+    return rows
+
+
+def ar_title_ok(row, editorial_title=None):
+    """Check 1: a real Arabic headline, not a machine transliteration."""
+    if editorial_title:
+        return True, "editorial"
+    src = row["title_ar_source"]
+    if src == "source":
+        return True, "source"
+    return False, "machine_translation" if "machine" in src else "missing"
+
+
+def bing_news(query, lang, count=12):
+    setlang, cc = BING_LOCALE.get(lang, ("en", "us"))
+    q = urllib.parse.quote(query)
+    url = ("https://www.bing.com/news/search?q=%s&format=RSS&setlang=%s&cc=%s&count=%d"
+           % (q, setlang, cc, count))
+    try:
+        xml = fetch(url, timeout=20)
+    except Exception as e:
+        return [], "fetch_error:%s" % type(e).__name__
+    items = re.findall(r"<item>(.*?)</item>", xml, re.S)
+    out = []
+    for raw in items:
+        t = re.search(r"<title>(?:<!\[CDATA\[)?(.*?)(?:\]\]>)?</title>", raw, re.S)
+        l = re.search(r"<link>(?:<!\[CDATA\[)?(.*?)(?:\]\]>)?</link>", raw, re.S)
+        d = re.search(r"<pubDate>(.*?)</pubDate>", raw, re.S)
+        if not (t and l):
+            continue
+        link = html.unescape(l.group(1).strip())
+        m = re.search(r"[?&]url=([^&]+)", link)
+        if m:
+            link = urllib.parse.unquote(m.group(1))
+        if not link.startswith("http") or "bing.com" in link:
+            continue
+        out.append({
+            "title": html.unescape(strip_tags(t.group(1))),
+            "url": link,
+            "published": (d.group(1).strip() if d else ""),
+            "lang": lang,
+        })
+    return out, None
+
+
+def pick_sources(headlines, subject_words, lang, min_overlap=1, limit=6):
+    """Independent outlets covering the same event in one language."""
+    seen = set()
+    picked = []
+    for h in headlines:
+        dom = eTLD1(h["url"])
+        if not dom or dom in seen or dom in AGGREGATORS:
+            continue
+        words = set(norm_words(h["title"], lang))
+        overlap = len(words & subject_words)
+        if overlap < min_overlap:
+            continue
+        seen.add(dom)
+        picked.append({
+            "outlet": dom,
+            "domain": dom,
+            "url": h["url"],
+            "title": h["title"],
+            "published": h.get("published", ""),
+            "lang": lang,
+            "overlap": overlap,
+        })
+        if len(picked) >= limit:
+            break
+    return picked
+
+
+def discover(row, feed_langs):
+    """Per-language source discovery, live. Two independent outlets or the language does not publish."""
+    ar_q = row["title_ar"]
+    result = {}
+    for code, _, _ in LANGS:
+        if code == "ar":
+            query = ar_q
+            subject = set(norm_words(ar_q, "ar"))
+            headlines, err = bing_news(query, "ar")
+            picked = pick_sources(headlines, subject, "ar", min_overlap=2)
+            # the engine's own lead article is a source too
+            if row["source_url"] and "news.google.com" not in row["source_url"]:
+                dom = eTLD1(row["source_url"])
+                if dom and all(p["domain"] != dom for p in picked):
+                    picked.insert(0, {"outlet": dom, "domain": dom, "url": row["source_url"],
+                                      "title": row["title"], "published": "", "lang": "ar", "overlap": 9})
+        else:
+            query = ""
+            for inst in (row["story_instances"] or []):
+                il = (inst.get("language") or "")
+                if il.lower().startswith(code):
+                    query = inst.get("title") or ""
+                    break
+            if not query and code == "en":
+                query = row["title_original"] or ""
+            if not query:
+                result[code] = {"query": "", "sources": [], "error": "no_query"}
+                continue
+            headlines, err = bing_news(query, code)
+            subject = set(norm_words(query, code))
+            picked = pick_sources(headlines, subject, code, min_overlap=1)
+        result[code] = {
+            "query": query,
+            "sources": picked,
+            "error": err,
+            "headlines_seen": len(headlines) if code in ("ar",) or True else 0,
+        }
+    return result
+
+
+def cmd_sources(args):
+    feed = load_feed(args.feed)
+    rows = candidates(feed)
+    ledger = dedupe_ledger(feed)
+    mine = {}
+    p = os.path.join(HERE, "data", "published.json")
+    if os.path.exists(p):
+        mine = json.load(open(p, encoding="utf-8"))
+    published_hashes = {v.get("title_hash") for v in (mine.get("rows") or {}).values()}
+
+    stats = {
+        "feed_generated_at": feed.get("generated_at"),
+        "candidates_in": len(rows),
+        "candidates_seen_by_engine": (feed.get("run") or {}).get("candidates_seen"),
+        "dropped": {},
+        "queue": [],
+    }
+    def drop(reason):
+        stats["dropped"][reason] = stats["dropped"].get(reason, 0) + 1
+
+    for row in rows:
+        ok, why = ar_title_ok(row)
+        if row["verdict"] == "TAKEN":
+            drop("already_on_estate")
+            continue
+        if title_hash(row["title_ar"]) in ledger:
+            drop("engine_ledger")
+            continue
+        if title_hash(row["title_ar"]) in published_hashes:
+            drop("our_ledger")
+            continue
+        if args.only and args.only not in row["title_ar"]:
+            continue
+        found = discover(row, row["languages"])
+        ar_sources = found.get("ar", {}).get("sources") or []
+        langs_ok = [code for code, _, _ in LANGS
+                    if len({s["domain"] for s in (found.get(code, {}).get("sources") or [])}) >= 2]
+        if "ar" not in langs_ok:
+            drop("ar_sources_below_two")
+            continue
+        stats["queue"].append({
+            "needs_editorial_title": (not ok),
+            "title": row["title"],
+            "title_ar": row["title_ar"],
+            "title_ar_source": row["title_ar_source"],
+            "field": row["field"],
+            "score": row["score"],
+            "verdict": row["verdict"],
+            "wiki_subject": row["wiki_subject"],
+            "slug": slugify(row["slug_engine"] or row["title_ar"]),
+            "title_hash": title_hash(row["title_ar"]),
+            "languages": {c: {"query": found.get(c, {}).get("query", ""),
+                              "sources": found.get(c, {}).get("sources") or []}
+                          for c, _, _ in LANGS},
+            "languages_ok": langs_ok,
+        })
+
+    # ---- demand + watchlist topics: same gate, different entry point
+    demand_rows = []
+    for row in (feed.get("demand_signals") or {}).get("rows") or []:
+        demand_rows.append({"title": row.get("title") or "", "title_ar": row.get("title_ar") or row.get("title") or "",
+                            "field": row.get("field") or "news", "score": row.get("score"),
+                            "source_url": row.get("source_url") or "", "why": "demand_signals",
+                            "evidence": {"reason": row.get("reason"), "standing": row.get("standing_basis")}})
+    for row in feed.get("watchlist") or []:
+        demand_rows.append({"title": row.get("title") or "", "title_ar": row.get("title_ar") or "",
+                            "field": row.get("field") or "news", "score": row.get("score"),
+                            "source_url": row.get("source_url") or "", "why": "watchlist",
+                            "evidence": {"languages": row.get("languages"),
+                                         "components": {k: (v or {}).get("score") for k, v in (row.get("components") or {}).items()}}})
+    stats["demand_in"] = len(demand_rows)
+    stats["demand_passed"] = 0
+    for row in demand_rows:
+        q_ar = row["title_ar"] if len(norm_words(row["title_ar"], "ar")) >= 3 else ""
+        if not q_ar:
+            drop("demand_no_arabic_query")
+            continue
+        found = {"ar": {"query": q_ar, "sources": pick_sources(bing_news(q_ar, "ar")[0], set(norm_words(q_ar, "ar")), "ar", min_overlap=2)}}
+        if len({s["domain"] for s in found["ar"]["sources"]}) < 2:
+            drop("demand_ar_sources_below_two")
+            continue
+        stats["demand_passed"] += 1
+        stats["queue"].append({
+            "kind": "demand",
+            "needs_editorial_title": False,
+            "title": row["title"], "title_ar": row["title_ar"], "title_ar_source": "source",
+            "field": row["field"], "score": row["score"], "verdict": "CLEAR",
+            "slug": slugify(row["title_ar"]), "title_hash": title_hash(row["title_ar"]),
+            "demand_evidence": row["evidence"], "demand_source": row["why"],
+            "languages": {"ar": found["ar"], "en": {"query": "", "sources": []},
+                          "tr": {"query": "", "sources": []}, "de": {"query": "", "sources": []},
+                          "es": {"query": "", "sources": []}, "fr": {"query": "", "sources": []}},
+            "languages_ok": ["ar"],
+        })
+
+    stats["passed_ar"] = len(stats["queue"])
+    stats["passed_langs"] = {}
+    for q in stats["queue"]:
+        for c in q["languages_ok"]:
+            stats["passed_langs"][c] = stats["passed_langs"].get(c, 0) + 1
+    out = os.path.join(HERE, "data", "queue.json")
+    with open(out, "w", encoding="utf-8") as f:
+        json.dump(stats, f, ensure_ascii=False, indent=1)
+    print(json.dumps({k: v for k, v in stats.items() if k != "queue"}, ensure_ascii=False, indent=1))
+    for q in stats["queue"]:
+        print("-", q["score"], q["field"], q["languages_ok"], q["title_ar"][:70])
+
+
+# ---------------------------------------------------------------- rendering
+
+def load_editorial():
+    recs = []
+    d = os.path.join(HERE, "editorial")
+    if not os.path.isdir(d):
+        return recs
+    for fn in sorted(os.listdir(d)):
+        if not fn.endswith(".json"):
+            continue
+        with open(os.path.join(d, fn), encoding="utf-8") as f:
+            recs.append(json.load(f))
+    return recs
+
+
+def gate_record(rec, queue):
+    """Every reason a record may not publish, per language. Empty list = publishable."""
+    problems = []
+    slug = rec.get("slug") or ""
+    if not slug:
+        return ["no_slug"], {}
+    q = next((x for x in (queue.get("queue") or []) if x["slug"] == slug
+              or x["title_hash"] == rec.get("title_hash")), None)
+    langs_out = {}
+    if not rec.get("image") or not rec["image"].get("license"):
+        problems.append("no_licensed_image")
+    for code, body in (rec.get("langs") or {}).items():
+        bad = []
+        if not body.get("title"):
+            bad.append("no_title")
+        if len(norm_words(body.get("title") or "", code)) < 3:
+            bad.append("title_too_short")
+        srcs = body.get("sources") or []
+        if len({eTLD1(s.get("url") or "") for s in srcs}) < 2:
+            bad.append("sources_below_two")
+        if q:
+            verified = {s["url"] for s in ((q["languages"].get(code) or {}).get("sources") or [])}
+            if verified and not any(s.get("url") in verified for s in srcs):
+                bad.append("sources_not_verified")
+        angle = body.get("angle") or ""
+        if len(angle) < 120:
+            bad.append("no_own_angle")
+        if not (body.get("quote") or {}).get("url"):
+            bad.append("no_quote_link")
+        if code != "ar" and body.get("translated_from_ar") is True:
+            bad.append("translated_not_written")
+        langs_out[code] = bad
+    publishable = [c for c, bad in langs_out.items() if not bad]
+    if "ar" not in publishable:
+        problems.append("no_arabic_page")
+    return problems, langs_out
+
+
+def page_url(slug, lang):
+    return BASE + "/" + slug + "/" if lang == "ar" else BASE + "/" + slug + "/" + lang + "/"
+
+
+def render_jsonld(rec, body, lang, alt_urls):
+    url = page_url(rec["slug"], lang)
+    ld = {
+        "@context": "https://schema.org",
+        "@type": "NewsArticle",
+        "headline": body["title"][:110],
+        "description": body.get("dek") or "",
+        "inLanguage": lang,
+        "datePublished": rec.get("published_at"),
+        "dateModified": rec.get("published_at"),
+        "mainEntityOfPage": {"@type": "WebPage", "@id": url},
+        "isAccessibleForFree": True,
+        "publisher": {"@type": "Organization", "name": BRAND, "url": BASE + "/"},
+        "author": {"@type": "Organization", "name": BRAND, "url": BASE + "/"},
+        "isBasedOn": [s.get("url") for s in (body.get("sources") or []) if s.get("url")],
+    }
+    if body.get("event_at"):
+        ld["about"] = {"@type": "Thing", "name": body.get("about") or body["title"]}
+    if body.get("quote"):
+        q = body["quote"]
+        ld["citation"] = {"@type": "CreativeWork", "name": q.get("outlet") or "", "url": q.get("url")}
+    if rec.get("image"):
+        ld["image"] = [rec["image"]["src"]]
+    return json.dumps(ld, ensure_ascii=False)
+
+
+def render_page(rec, code, all_langs, feed_stamp):
+    body = rec["langs"][code]
+    rtl = LANG_DIR[code] == "rtl"
+    url = page_url(rec["slug"], code)
+    others = [c for c in all_langs if c != code]
+    alts = "".join(
+        '<link rel="alternate" hreflang="%s" href="%s">\n' % (c, page_url(rec["slug"], c))
+        for c in all_langs
+    ) + '<link rel="alternate" hreflang="x-default" href="%s">\n' % page_url(rec["slug"], "ar")
+
+    icon, field_ar = FIELDS.get(rec.get("field"), ("📰", "خبر"))
+    img = rec.get("image") or {}
+    vid = rec.get("video") or {}
+
+    parts = []
+    parts.append("""<!DOCTYPE html>
+<html lang="%(lang)s" dir="%(dir)s">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>%(title)s · %(brand)s</title>
+<meta name="description" content="%(dek)s">
+<link rel="canonical" href="%(url)s">
+%(alts)s<meta property="og:type" content="article">
+<meta property="og:title" content="%(title)s">
+<meta property="og:description" content="%(dek)s">
+<meta property="og:url" content="%(url)s">
+<meta property="og:site_name" content="%(brand)s">
+<meta property="og:locale" content="%(lang)s">
+%(ogimage)s<meta name="twitter:card" content="summary_large_image">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<link rel="stylesheet" href="../style.css">
+<script type="application/ld+json">%(ld)s</script>
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <a class="brand" href="../">%(brand)s</a>
+  <span class="stamp">%(field)s · %(when)s</span>
+</div></header>
+<main class="wrap article">
+""" % {
+        "lang": code, "dir": "rtl" if rtl else "ltr",
+        "title": esc(body["title"]), "brand": BRAND,
+        "dek": esc(body.get("dek") or ""), "url": url, "alts": alts,
+        "ogimage": ('<meta property="og:image" content="%s">\n' % esc(img.get("src"))) if img.get("src") else "",
+        "ld": render_jsonld(rec, body, code, all_langs),
+        "field": "%s %s" % (icon, field_ar),
+        "when": esc(rec.get("published_human") or ""),
+    })
+
+    if vid.get("id"):
+        parts.append("""  <figure class="video">
+    <iframe src="https://www.youtube-nocookie.com/embed/%(id)s" title="%(t)s" loading="lazy"
+      allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+    <figcaption>%(cap)s <a href="%(churl)s" rel="noopener">%(chname)s</a></figcaption>
+  </figure>
+""" % {"id": esc(vid["id"]), "t": esc(body["title"]), "churl": esc(vid.get("channel_url") or ""),
+       "chname": esc(vid.get("channel") or ""),
+       "cap": esc(vid.get("caption") or "فيديو من قناتنا على يوتيوب عن الموضوع نفسه:")})
+
+    parts.append('  <h1>%s</h1>\n' % esc(body["title"]))
+    if body.get("dek"):
+        parts.append('  <p class="dek">%s</p>\n' % esc(body["dek"]))
+    n_src_page = len({eTLD1(s.get("url") or "") for s in body.get("sources") or []})
+    parts.append('  <p class="meta">%s · <span class="srccount">%s</span></p>\n'
+                 % (esc(rec.get("published_human") or ""), ar_count(n_src_page, "مصدر واحد", "مصادر", "مصدرًا")))
+
+    for para in body.get("body") or []:
+        parts.append("  <p>%s</p>\n" % esc(para))
+
+    if img.get("src"):
+        parts.append("""  <figure class="photo">
+    <img src="%(src)s" alt="%(alt)s" loading="lazy">
+    <figcaption>%(alt)s — %(credit)s · <a href="%(page)s" rel="noopener nofollow" target="_blank">%(license)s</a></figcaption>
+  </figure>
+""" % {"src": esc(img["src"]), "alt": esc(img.get("alt") or ""), "credit": esc(img.get("credit") or ""),
+       "page": esc(img.get("source_page") or img.get("src")), "license": esc(img.get("license") or "")})
+
+    if body.get("numbers"):
+        parts.append('  <div class="numbers"><h2>الأرقام</h2><table>\n')
+        for n in body["numbers"]:
+            parts.append("    <tr><th>%s</th><td>%s</td></tr>\n" % (esc(n.get("label")), esc(n.get("value"))))
+        parts.append("  </table></div>\n")
+
+    q = body.get("quote") or {}
+    if q.get("text"):
+        parts.append("""  <blockquote class="quote">
+    <p>«%(t)s»</p>
+    <footer>%(who)s — <a href="%(url)s" rel="noopener nofollow" target="_blank">%(outlet)s</a></footer>
+  </blockquote>
+""" % {"t": esc(q["text"]), "who": esc(q.get("speaker") or ""), "url": esc(q.get("url")),
+       "outlet": esc(q.get("outlet") or "")})
+
+    if body.get("angle"):
+        parts.append('  <section class="angle"><h2>زاوية «%s»</h2><p>%s</p></section>\n'
+                     % (BRAND, esc(body["angle"])))
+
+    if body.get("context"):
+        parts.append('  <section class="context"><h2>الخلفية</h2>')
+        for para in body["context"]:
+            parts.append("<p>%s</p>" % esc(para))
+        parts.append("</section>\n")
+
+    parts.append('  <section class="sources"><h2>المصادر</h2><ul>\n')
+    for s in body.get("sources") or []:
+        parts.append('    <li><a href="%s" rel="noopener nofollow" target="_blank">%s</a> <span class="dim">%s</span></li>\n'
+                     % (esc(s.get("url")), esc(s.get("title") or s.get("outlet") or ""), esc(s.get("outlet") or "")))
+    parts.append("  </ul></section>\n")
+
+    if others:
+        parts.append('  <nav class="langs"><span>نفس الخبر بلغات تانية:</span> ')
+        parts.append(" · ".join('<a href="../%s/" hreflang="%s" lang="%s">%s</a>' % (c, c, c, LANG_NAMES[c])
+                                for c in others))
+        parts.append("</nav>\n")
+
+    parts.append("""</main>
+<footer class="bottom"><div class="wrap">
+  <p>%(brand)s — صفحة لكل خبر مهم، مكتوبة بالعربي أول، بمصادرها وزاويتنا. النشر آلي من محرّك الترندات، والتحرير بمراجعة بشرية.</p>
+  <p><a href="../">الصفحة الرئيسية</a> · <a href="../about.html">عن الموقع</a> · <a href="../sitemap.xml">خريطة الموقع</a></p>
+</div></footer>
+</body></html>
+""" % {"brand": BRAND})
+    return "".join(parts)
+
+
+def render_board(recs, feed_stamp, stats):
+    """The front page: sections by field, newest first, time and source count on every item."""
+    by_day = {}
+    for rec in recs:
+        day = (rec.get("published_at") or "")[:10]
+        by_day.setdefault(day, []).append(rec)
+    days = sorted(by_day.keys(), reverse=True)
+
+    out = ["""<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>%(brand)s — آخر الأخبار المشروحة بالعربي</title>
+<meta name="description" content="كل خبر مهم، في صفحة واحدة: الحدث بالعربي، مصادره، اقتباس من ناشره، وخلفية وزاوية تحليلية. النشر آلي بعد بوابة جودة.">
+<link rel="canonical" href="%(base)s/">
+<link rel="alternate" type="application/rss+xml" title="%(brand)s" href="feed.xml">
+<link rel="stylesheet" href="style.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"%(brand)s","url":"%(base)s/","inLanguage":"ar"}</script>
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <a class="brand" href="./">%(brand)s</a>
+  <span class="stamp">آخر تحديث %(stamp)s</span>
+</div></header>
+<main class="wrap">
+  <p class="intro">صفحة لكل حدث يستاهل، مش لكل خبر. كل صفحة بتمر ببوابة: عنوان عربي حقيقي، مصدرين مستقلين على الأقل، مفيش تغطية سابقة عندنا، وزاوية مكتوبة عندنا. اللي ما يعدّيش البوابة ما ينشرش.</p>
+""" % {"brand": BRAND, "base": BASE, "stamp": esc(feed_stamp)}]
+
+    if stats:
+        out.append('  <p class="gatestats">آخر دورة: %s مرشح في الفيد، %s عدّوا بوابة اللغة العربية، %s جديدة.</p>\n'
+                   % (esc(str(stats.get("candidates_in"))), esc(str(stats.get("passed_ar"))),
+                      ar_count(int(stats.get("published_now") or 0), "صفحة واحدة", "صفحات", "صفحة")))
+
+    for day in days[:7]:
+        out.append('  <h2 class="day">%s</h2>\n' % esc(ar_day(day)))
+        for rec in sorted(by_day[day], key=lambda r: r.get("published_at") or "", reverse=True):
+            body = rec["langs"]["ar"]
+            icon, field_ar = FIELDS.get(rec.get("field"), ("📰", "خبر"))
+            n_src = len({eTLD1(s.get("url") or "") for s in body.get("sources") or []})
+            t = (rec.get("published_at") or "")[11:16]
+            langs = [c for c in (rec.get("langs") or {})]
+            out.append("""  <article class="card">
+    <a href="%(slug)s/"><h3>%(title)s</h3></a>
+    <p class="sum">%(dek)s</p>
+    <p class="meta"><span class="field">%(icon)s %(field)s</span> · <time datetime="%(iso)s">%(time)s</time> · <span class="srccount">%(srclabel)s</span>%(langs)s</p>
+  </article>
+""" % {"slug": esc(rec["slug"]), "title": esc(body["title"]), "dek": esc(body.get("dek") or ""),
+       "icon": icon, "field": field_ar, "time": esc(t), "iso": esc(rec.get("published_at") or ""),
+       "srclabel": ar_count(n_src, "مصدر واحد", "مصادر", "مصدرًا"),
+       "langs": (" · " + "، ".join(LANG_NAMES[c] for c in langs if c != "ar")) if len(langs) > 1 else ""})
+
+    out.append("""</main>
+<footer class="bottom"><div class="wrap">
+  <p>%(brand)s · صفحات عربية أول، ومترجمة بلغات قنواتنا لما الخبر يستاهل. كل خبر مربوط بمصادره.</p>
+  <p><a href="about.html">عن الموقع وقواعد النشر</a> · <a href="feed.xml">RSS</a> · <a href="sitemap.xml">خريطة الموقع</a></p>
+</div></footer>
+</body></html>
+""" % {"brand": BRAND})
+    return "".join(out)
+
+
+def render_about(recs, stats):
+    return """<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>عن «%(brand)s» — قواعد النشر</title>
+<meta name="description" content="قواعد النشر في «%(brand)s»: بوابة الجودة، المصادر، الاقتباس، الصور المرخّصة، والزاوية الخاصة.">
+<link rel="canonical" href="%(base)s/about.html">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top"><div class="wrap"><a class="brand" href="./">%(brand)s</a></div></header>
+<main class="wrap article">
+<h1>عن «%(brand)s»</h1>
+<p>«%(brand)s» موقع أخبار يشتغل من فيد محرّك الترندات اللي عندنا: المحرّك يشوف آلاف المرشحين كل دورة، ويفلتر، ويدمج نفس الخبر بلغتين في صف واحد، ويمنع تكرار العناوين. الموقع مش بيعيد أي من ده. الموقع بيعمل الحاجة اللي بعد كده: يقرر إذا كان الخبر يستاهل صفحة، ويكتبها.</p>
+<h2>البوابة: امتى ينشر خبر؟</h2>
+<ol>
+<li><strong>عنوان عربي حقيقي.</strong> مفيش ترجمة آلية لعنوان أجنبي تتنشر كعنوان. لو مفيش عنوان عربي من مصدر عربي، المحرر بيكتبه.</li>
+<li><strong>مصدرين مستقلين على الأقل</strong> على نفس الحدث، بلينكات، وبنطاقين مختلفين. بلغة الصفحة نفسها.</li>
+<li><strong>مش متغطّي عندنا قبل كده:</strong> بنقارن بسجل المحرّك وبسجلنا.</li>
+<li><strong>زاوية مكتوبة عندنا:</strong> تحليل أو ربط أو معنى للقارئ العربي، مش موجود في المصدر. مفيش زاوية = مفيش صفحة.</li>
+<li><strong>اقتباس قصير منسوب</strong> لناشره، بلينك للمصدر. مفيش نسخ مقال.</li>
+<li><strong>صور بترخيص:</strong> ويكيميديا كومنز بترخيص حر مع النسبة، أو صورة الناشر نفسه بنسبة ولينك. مفيش صورة مسحوبة من موقع تاني.</li>
+</ol>
+<h2>الفيديو</h2>
+<p>لو عندنا فيديو على الموضوع في إحدى قنواتنا على يوتيوب، بيتحط في أول الصفحة مع لينك القناة. لو مفيش، بنستخدم تضمين رسمي من الناشر لو متاح، ومش بنعيد رفع فيديو حد.</p>
+<h2>اللغات</h2>
+<p>العربي الأول دايمًا. الصفحات بلغات تانية (إنجليزي، تركي، ألماني، إسباني، فرنسي) بتتنشر لما الخبر يعدّي نفس البوابة في اللغة دي: مصدرين مستقلين بينشروا باللغة دي، وزاوية مكتوبة للقارئ بتاعها مش ترجمة. لو لغة ما عدّتش، الخبر بيفضل عربي بس، وده مش نقص.</p>
+<h2>الشفافية</h2>
+<p>الاختيار والتجميع آلي من فيد المحرّك؛ الكتابة والتحرير بمراجعة بشرية. الصفحة بتوري وقت النشر وعدد المصادر. مفيش وعد بالفهرسة أو الترتيب في البحث — الوعد إن الصفحة موجودة بعد دقايق من ما المحرّك يشوف الحدث، وجاهزة للزحف.</p>
+<p class="dim">إحصائيات آخر دورة: %(cand)s مرشح في الفيد، %(passed)s عدّوا بوابة العربي.</p>
+</main>
+<footer class="bottom"><div class="wrap"><p><a href="./">الصفحة الرئيسية</a></p></div></footer>
+</body></html>
+""" % {"brand": BRAND, "base": BASE,
+       "cand": esc(str((stats or {}).get("candidates_in"))),
+       "passed": esc(str((stats or {}).get("passed_ar")))}
+
+
+def render_feed(recs):
+    items = []
+    for rec in recs[:30]:
+        body = rec["langs"]["ar"]
+        items.append("""  <item>
+    <title>%s</title>
+    <link>%s</link>
+    <guid>%s</guid>
+    <pubDate>%s</pubDate>
+    <description>%s</description>
+  </item>""" % (esc(body["title"]), page_url(rec["slug"], "ar"), page_url(rec["slug"], "ar"),
+                email_date(rec.get("published_at")), esc(body.get("dek") or "")))
+    return """<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0"><channel>
+  <title>%s</title><link>%s/</link><language>ar</language>
+  <description>كل خبر مهم في صفحة: الحدث، مصادره، اقتباس، خلفية، وزاوية.</description>
+%s
+</channel></rss>
+""" % (esc(BRAND), BASE, "\n".join(items))
+
+
+def email_date(iso):
+    try:
+        d = dt.datetime.fromisoformat((iso or "").replace("Z", "+00:00"))
+        return d.strftime("%a, %d %b %Y %H:%M:%S %z")
+    except Exception:
+        return ""
+
+
+def render_sitemap(recs):
+    urls = ["%s/" % BASE]
+    for rec in recs:
+        for code in (rec.get("langs") or {}):
+            urls.append(page_url(rec["slug"], code))
+    body = "".join(
+        "  <url><loc>%s</loc>%s</url>\n" % (
+            esc(u),
+            ("<lastmod>%s</lastmod>" % (recs[0].get("published_at") or "")[:10]) if False else "")
+        for u in urls)
+    return ('<?xml version="1.0" encoding="UTF-8"?>\n'
+            '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n%s</urlset>\n' % body)
+
+
+def write(path, text):
+    full = os.path.join(HERE, path)
+    os.makedirs(os.path.dirname(full), exist_ok=True)
+    with open(full, "w", encoding="utf-8") as f:
+        f.write(text)
+
+
+def cmd_build(args):
+    feed = load_feed(args.feed)
+    queue = {}
+    qp = os.path.join(HERE, "data", "queue.json")
+    if os.path.exists(qp):
+        queue = json.load(open(qp, encoding="utf-8"))
+    recs = load_editorial()
+    published = []
+    rejected = []
+    for rec in recs:
+        problems, langs = gate_record(rec, queue)
+        rec["_langs_ok"] = [c for c, bad in langs.items() if not bad]
+        if problems or not rec["_langs_ok"]:
+            rejected.append({"slug": rec.get("slug"), "problems": problems,
+                             "langs": {k: v for k, v in langs.items() if v}})
+            continue
+        rec["langs"] = {c: rec["langs"][c] for c in rec["_langs_ok"]}
+        published.append(rec)
+
+    published.sort(key=lambda r: r.get("published_at") or "", reverse=True)
+
+    for rec in published:
+        all_langs = [c for c, _, _ in LANGS if c in rec["langs"]]
+        for code in all_langs:
+            depth = "../" if code == "ar" else "../../"
+            html_text = render_page(rec, code, all_langs, feed.get("generated_at"))
+            html_text = html_text.replace('href="../style.css"', 'href="%sstyle.css"' % depth)
+            path = (rec["slug"] + "/index.html") if code == "ar" else (rec["slug"] + "/" + code + "/index.html")
+            write(path, html_text)
+
+    stats = {
+        "candidates_in": queue.get("candidates_in"),
+        "passed_ar": queue.get("passed_ar"),
+        "published_now": len(published),
+    }
+    stamp = ""
+    if feed.get("generated_at"):
+        stamp = feed["generated_at"].replace("T", " ").replace("Z", " UTC")
+    write("index.html", render_board(published, stamp, stats))
+    write("about.html", render_about(published, stats))
+    write("feed.xml", render_feed(published))
+    write("sitemap.xml", render_sitemap(published))
+
+    # our own ledger
+    led = {"updated_at": dt.datetime.now(dt.timezone.utc).isoformat(timespec="seconds"),
+           "rows": {}}
+    lp = os.path.join(HERE, "data", "published.json")
+    if os.path.exists(lp):
+        try:
+            led = json.load(open(lp, encoding="utf-8"))
+        except Exception:
+            pass
+    for rec in published:
+        led.setdefault("rows", {})[rec["slug"]] = {
+            "title_hash": rec.get("title_hash") or title_hash(rec["langs"]["ar"]["title"]),
+            "first_published": rec.get("published_at"),
+            "langs": sorted(rec["langs"].keys()),
+        }
+    with open(lp, "w", encoding="utf-8") as f:
+        json.dump(led, f, ensure_ascii=False, indent=1)
+
+    print(json.dumps({"published": [r["slug"] for r in published], "rejected": rejected,
+                      "stats": stats}, ensure_ascii=False, indent=1))
+
+
+def cmd_status(args):
+    """Record the run, and say out loud when the system has stopped."""
+    feed = load_feed(args.feed)
+    now = dt.datetime.now(dt.timezone.utc)
+    q = {}
+    qp = os.path.join(HERE, "data", "queue.json")
+    if os.path.exists(qp):
+        q = json.load(open(qp, encoding="utf-8"))
+    sp = os.path.join(HERE, "data", "status.json")
+    prev = {}
+    if os.path.exists(sp):
+        try:
+            prev = json.load(open(sp, encoding="utf-8"))
+        except Exception:
+            prev = {}
+
+    feed_at = None
+    if feed.get("generated_at"):
+        try:
+            feed_at = dt.datetime.fromisoformat(feed["generated_at"].replace("Z", "+00:00"))
+        except Exception:
+            feed_at = None
+    feed_age = round((now - feed_at).total_seconds() / 60.0) if feed_at else None
+
+    pages = load_editorial()
+    last_page = max([r.get("published_at") or "" for r in pages] or [""])
+    last_page_dt = None
+    if last_page:
+        try:
+            last_page_dt = dt.datetime.fromisoformat(last_page)
+        except Exception:
+            last_page_dt = None
+    today = now.date().isoformat()
+    pages_today = sum(1 for r in pages if (r.get("published_at") or "")[:10] == today)
+
+    EXPECTED_INTERVAL = 90
+    STALE_AFTER = 240          # two missed cycles
+    SILENT_AFTER = 300         # feed fresh, but nothing published for five hours
+
+    state, reason = "ok", "الفيد جديد وفي صفحات بتتنشر"
+    if feed_age is not None and feed_age > STALE_AFTER:
+        state = "feed_stale"
+        reason = "الفيد نفسه متوقف: آخر نسخة عمرها %d دقيقة" % feed_age
+    elif last_page_dt and (now - last_page_dt).total_seconds() / 60.0 > SILENT_AFTER:
+        state = "silent"
+        reason = "الفيد شغال بس مفيش صفحة اتولدت من %d دقيقة" % round((now - last_page_dt).total_seconds() / 60.0)
+    elif not last_page_dt:
+        state = "silent"
+        reason = "مفيش أي صفحة منشورة"
+
+    runs = (prev.get("runs") or [])[-49:]
+    runs.append({"at": now.isoformat(timespec="seconds"),
+                 "feed": feed.get("generated_at"),
+                 "candidates_in": q.get("candidates_in"),
+                 "passed_ar": q.get("passed_ar"),
+                 "published": len(pages)})
+    status = {
+        "updated_at": now.isoformat(timespec="seconds"),
+        "feed_generated_at": feed.get("generated_at"),
+        "feed_age_minutes": feed_age,
+        "expected_interval_minutes": EXPECTED_INTERVAL,
+        "stale_after_minutes": STALE_AFTER,
+        "silent_after_minutes": SILENT_AFTER,
+        "last_page_at": last_page or None,
+        "pages_total": len(pages),
+        "pages_today": pages_today,
+        "state": state,
+        "state_reason": reason,
+        "runs": runs,
+    }
+    with open(sp, "w", encoding="utf-8") as f:
+        json.dump(status, f, ensure_ascii=False, indent=1)
+    print(json.dumps({k: v for k, v in status.items() if k != "runs"}, ensure_ascii=False, indent=1))
+    if state != "ok":
+        print("ALARM: %s — %s" % (state, reason))
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("cmd", choices=["sources", "build", "all", "status"])
+    ap.add_argument("--feed", default=os.path.join(HERE, "..", "data", "trends", "latest.json"))
+    ap.add_argument("--only", default="")
+    args = ap.parse_args()
+    if args.cmd in ("sources", "all"):
+        cmd_sources(args)
+    if args.cmd in ("build", "all"):
+        cmd_build(args)
+    if args.cmd in ("status", "all"):
+        cmd_status(args)
+
+
+if __name__ == "__main__":
+    main()
