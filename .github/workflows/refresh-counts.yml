@@ -137,6 +137,14 @@ jobs:
       # (checked against Dar al-Ifta for 22 Dec 2026: every time within a minute). The page's own
       # script still recomputes and replaces it, so the live view is unchanged; the check fails
       # the run if the page has drifted from today's date.
+      # 2026-12-22: the ashum page advertised ٥٧ صفحة, which was the PDF's page count, not the
+      # site's. The number now comes from ashum/sitemap.xml on every run, so it cannot drift again.
+      - name: Recount the ashum pages from its sitemap
+        if: steps.gate.outputs.run == 'yes'
+        run: |
+          python3 tools/ashum_page_count.py
+          python3 tools/ashum_page_count.py --check
+
       - name: Put today's prayer times in the page
         if: steps.gate.outputs.run == 'yes'
         run: |
@@ -153,7 +161,7 @@ jobs:
       - name: Commit the figures and the run time
         if: steps.gate.outputs.run == 'yes'
         run: |
-          git add index.html en/index.html portfolio/index.html portfolio/en/index.html .github/counts/last-run.txt prayer-times/index.html
+          git add index.html en/index.html portfolio/index.html portfolio/en/index.html .github/counts/last-run.txt prayer-times/index.html ashum/index.html
           if git diff --cached --quiet; then
             echo "no change"
             exit 0
