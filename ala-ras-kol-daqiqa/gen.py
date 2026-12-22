@@ -540,6 +540,21 @@ def load_editorial():
 
 QUOTE_AUDIT = {}
 
+# Two domains, one newsroom: these count as a single source, not two.
+PUBLISHER = {
+    "ajnet.me": "aljazeera.net",
+    "aljazeera.com": "aljazeera.net",
+    "bbc.co.uk": "bbc.com",
+    "english.ahram.org.eg": "ahram.org.eg",
+    "gate.ahram.org.eg": "ahram.org.eg",
+    "pulse.mubasher.info": "mubasher.info",
+}
+
+
+def publisher(url):
+    d = eTLD1(url or "")
+    return PUBLISHER.get(d, d)
+
 
 def load_quote_audit(run=False):
     """Verbatim-quote audit: {slug,lang -> status}. Run the checker when asked."""
@@ -578,7 +593,7 @@ def gate_record(rec, queue):
         if len(norm_words(body.get("title") or "", code)) < 3:
             bad.append("title_too_short")
         srcs = body.get("sources") or []
-        if len({eTLD1(s.get("url") or "") for s in srcs}) < 2:
+        if len({publisher(s.get("url")) for s in srcs}) < 2:
             bad.append("sources_below_two")
         if q:
             def _u(u):
