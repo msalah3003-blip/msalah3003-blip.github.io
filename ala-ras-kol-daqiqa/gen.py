@@ -79,6 +79,8 @@ FIELDS = {
     "kids": ("🧸", "أطفال"),
     "politics": ("🌍", "عالم"),
     "tech": ("💻", "تقنية"),
+    "sport": ("⚽", "رياضة"),
+    "culture": ("🎭", "ثقافة"),
 }
 
 STOP_AR = set("""في من على إلى عن أن إن ما لا مع هذا هذه ذلك التي الذي كان كانت قد كل بعد قبل بين أو ثم حتى هو هي هم لكن عند لدي حول ضمن خلال ضد نحو دون سوف لم لن كما أي به بها له لها منه منها عليه عليها ولا وما وهو وهي إنه أنها أيضا كذلك جدا يوم اليوم عام سنة شهر الان الآن منذ نحو بخصوص إزاي كيف لماذا هل شيء شيء الذي""".split())
@@ -179,7 +181,7 @@ UI = {
 FIELD_EN = {"ai": "AI", "money": "Business", "science": "Science", "space": "Space", "history": "History",
             "health": "Health", "education": "Education", "entertainment": "Entertainment", "mystery": "Mystery",
             "home": "Home", "cars": "Cars", "engineering": "Engineering", "kids": "Kids",
-            "politics": "World", "tech": "Tech"}
+            "politics": "World", "tech": "Tech", "sport": "Sport", "culture": "Culture"}
 
 MONTHS = {
     "en": ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"],
@@ -557,8 +559,10 @@ def gate_record(rec, queue):
         if len({eTLD1(s.get("url") or "") for s in srcs}) < 2:
             bad.append("sources_below_two")
         if q:
-            verified = {s["url"] for s in ((q["languages"].get(code) or {}).get("sources") or [])}
-            if verified and not any(s.get("url") in verified for s in srcs):
+            def _u(u):
+                return urllib.parse.unquote((u or "").split("?")[0]).rstrip("/")
+            verified = {_u(s.get("url")) for s in ((q["languages"].get(code) or {}).get("sources") or [])}
+            if verified and not any(_u(s.get("url")) in verified for s in srcs):
                 bad.append("sources_not_verified")
         angle = body.get("angle") or ""
         if len(angle) < 120:
