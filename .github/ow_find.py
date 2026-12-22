@@ -20,7 +20,7 @@ PAGES = {
 
 MARK = 'id="ow-q"'
 
-BLOCK = """<div class="ow-find" data-ow-scope="{scope}" role="search">
+BLOCK = """<div class="ow-find" role="search">
 <style>
 .ow-find{{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin:18px 0 10px}}
 .ow-find input{{flex:1 1 240px;min-width:0;padding:10px 12px;border:1px solid #c9d3d0;border-radius:10px;
@@ -29,18 +29,19 @@ BLOCK = """<div class="ow-find" data-ow-scope="{scope}" role="search">
 .ow-find .ow-n{{font:inherit;font-size:.92rem;color:#3c4a46;white-space:nowrap}}
 .ow-hide{{display:none !important}}
 </style>
-<input id="ow-q" type="search" autocomplete="off" placeholder="ابحث في هذه الصفحة" aria-label="ابحث في هذه الصفحة">
+<input id="ow-q" type="search" autocomplete="off" data-ow-scope="{scope}" placeholder="ابحث في هذه الصفحة" aria-label="ابحث في هذه الصفحة">
 <span class="ow-n" id="ow-n" aria-live="polite"></span>
 </div>
 <script>
 (function(){{
-  var bar=document.currentScript.previousElementSibling;
-  var scope=bar.getAttribute('data-ow-scope');
-  var box=bar.querySelector('#ow-q'), out=bar.querySelector('#ow-n');
-  var items=[];
+  var box=document.getElementById('ow-q'), out=document.getElementById('ow-n');
+  if(!box||!out) return;
+  var scope=box.getAttribute('data-ow-scope')||'';
+  var items=[], seen=[];
   scope.split(',').forEach(function(sel){{
     var c=document.querySelector(sel.trim());
-    if(!c) return;
+    if(!c||seen.indexOf(c)>=0) return;
+    seen.push(c);
     var lis=[].slice.call(c.querySelectorAll('li'));
     var units=lis.length?lis:[].slice.call(c.querySelectorAll('article,.card'));
     items=items.concat(units);
@@ -81,7 +82,7 @@ def main():
             continue
         s = open(p, encoding="utf-8").read()
         if MARK in s:
-            continue
+            s = re.sub(r'<div class="ow-find".*?</script>\n?', '', s, count=1, flags=re.S)
         m = re.search(r"<(ul|ol)[^>]*>", s)
         anchor = None
         for sel in scope.split(","):
