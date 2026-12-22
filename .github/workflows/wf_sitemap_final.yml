@@ -1,0 +1,122 @@
+name: "sitemaps: stubs, dead entries and duplicates in one pass"
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  clean:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - name: Drop stub, dead and duplicate sitemap entries
+        run: |
+          python3 - <<'PYEOF'
+          import glob, re, time, urllib.request, concurrent.futures
+
+          HOST = 'https://msalah3003-blip.github.io'
+
+          def norm(u):
+              u = u.strip()
+              u = re.sub(r'^https?://msalah3003-blip\.github\.io', '', u)
+              if u.endswith('/index.html'):
+                  u = u[:-len('index.html')]
+              return u
+
+          paths = sorted(set(glob.glob('**/sitemap*.xml', recursive=True)) | set(glob.glob('sitemap*.xml')))
+          paths = [p for p in paths if not p.endswith('sitemap_index.xml')]
+
+          blocks_by_file = {}
+          locs = {}
+          for p in paths:
+              s = open(p, encoding='utf-8').read()
+              if '<sitemapindex' in s:
+                  print('skip index file:', p)
+                  continue
+              blocks = re.findall(r'\s*<url>.*?</url>', s, re.S)
+              if not blocks:
+                  continue
+              blocks_by_file[p] = (s, blocks)
+              for b in blocks:
+                  m = re.search(r'<loc>\s*([^<\s]+)\s*</loc>', b)
+                  if m:
+                      locs[m.group(1)] = None
+
+          def probe(u):
+              status, body = None, ''
+              for attempt in range(3):
+                  try:
+                      req = urllib.request.Request(u, headers={'User-Agent': 'estate-audit/1.0'})
+                      with urllib.request.urlopen(req, timeout=25) as r:
+                          status = r.status
+                          body = r.read().decode('utf-8', 'ignore') if status == 200 else ''
+                      break
+                  except Exception as e:
+                      status = getattr(e, 'code', None) or 'ERR'
+                      time.sleep(2)
+              if status != 200:
+                  return (status, False, None)
+              stub = bool(re.search(r'http-equiv=["\']?refresh', body, re.I)) or 'location.replace(' in body
+              m = re.search(r'<link[^>]+rel=["\']?canonical["\']?[^>]*href=["\']([^"\']+)["\']', body, re.I)
+              return (status, stub, m.group(1) if m else None)
+
+          targets = list(locs.keys())
+          print('sitemap entries before:', len(targets))
+          with concurrent.futures.ThreadPoolExecutor(max_workers=16) as ex:
+              results = list(ex.map(probe, targets))
+
+          drop = {}
+          for u, (status, stub, canon) in zip(targets, results):
+              if status != 200:
+                  drop[u] = 'not ' + str(status)
+              elif stub:
+                  drop[u] = 'redirect stub'
+              elif canon and norm(canon) != norm(u) and (canon.startswith(HOST) or canon.startswith('/')):
+                  drop[u] = 'canonical points to ' + norm(canon)
+
+          print('dropping:', len(drop))
+          for u, why in list(drop.items())[:15]:
+              print('  ', u, '->', why)
+
+          removed_total = 0
+          for p, (s, blocks) in blocks_by_file.items():
+              keep = []
+              removed = 0
+              seen = set()
+              for b in blocks:
+                  m = re.search(r'<loc>\s*([^<\s]+)\s*</loc>', b)
+                  u = m.group(1) if m else None
+                  if u and u in drop:
+                      removed += 1
+                      continue
+                  if u:
+                      if norm(u) in seen:
+                          removed += 1
+                          continue
+                      seen.add(norm(u))
+                  keep.append(b)
+              if removed:
+                  head_s = s[:s.find(blocks[0])]
+                  tail_s = s[s.rfind(blocks[-1]) + len(blocks[-1]):]
+                  open(p, 'w', encoding='utf-8').write(head_s + ''.join(keep) + tail_s)
+                  removed_total += removed
+                  print(p, 'removed', removed)
+
+          print('files changed, entries removed:', removed_total)
+          print('sitemap entries after:', len(targets) - removed_total)
+
+          PYEOF
+      - name: Commit and push
+        run: |
+          git config user.name "estate-audit"
+          git config user.email "estate-audit@users.noreply.github.com"
+          git add -A
+          if git diff --cached --quiet; then
+            echo "no changes"
+          else
+            git commit -m "sitemaps: drop stub, dead and duplicate entries in one pass"
+            git push
+          fi
