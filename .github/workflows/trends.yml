@@ -69,6 +69,7 @@ on:
       - "empire-app/tools/trend-app.py"
       - "empire-app/tools/trends-build.sh"
       - "empire-app/tools/trends-publish.py"
+      - "empire-app/tools/prerender_trends.py"
       - "empire-app/tools/desks.json"
       - "empire-app/tools/properties.json"
       - "empire-app/tools/blocked_topics.json"
@@ -361,6 +362,17 @@ jobs:
       - name: Build the trend artifacts
         run: bash empire-app/tools/trends-build.sh
 
+      # 2026-12-22: the list is in the HTML, not only in the browser. The page fetched
+      # data/trends/latest.json and built every row in JavaScript, so a crawler that runs no
+      # JavaScript saw 334 words on the estate's trend page. This writes the same rows into
+      # trends/index.html from the feed that was just published; the page's own script still
+      # rebuilds them on load, so the live view is unchanged. It is checked against the feed,
+      # so a page that drifted from its data fails here rather than serving quietly.
+      - name: Put the trend list in the page itself
+        run: |
+          python3 empire-app/tools/prerender_trends.py
+          python3 empire-app/tools/prerender_trends.py --check
+
       - name: Commit and push
         run: |
           set -x
@@ -374,7 +386,7 @@ jobs:
           export ATTEMPT=0
           unset LAST_ERROR
             python3 -c 'import json,os,pathlib;p=pathlib.Path("empire-app/data/trends-status.json");d=json.loads(p.read_text()) if p.exists() else {};d.update({"schema":"empire.trends-status/1","what_ar":"حالة بناء التريندات لتُقرأ من بره الCI: آخر بناء، آخر دفع مؤكد، وآخر خطأ.","built_at":os.environ["BUILD_AT"],"built_stamp":os.environ["BUILD_STAMP"],"build_attempt":int(os.environ["ATTEMPT"])});d.setdefault("last_push_ok_at",None);d.setdefault("last_push_attempts",None);d["last_error"]=os.environ.get("LAST_ERROR") or None;p.write_text(json.dumps(d,ensure_ascii=False,indent=1),encoding="utf-8")'
-          git add data/trends empire-app/data || { echo "::error::git add failed: $(git status --porcelain | head -5)"; exit 1; }
+          git add data/trends empire-app/data trends/index.html || { echo "::error::git add failed: $(git status --porcelain | head -5)"; exit 1; }
           if git diff --cached --quiet; then echo "nothing to publish"; exit 0; fi
           git commit -m "trends: publish $(date -u +%Y-%m-%dT%H:%MZ)" || { echo "::error::git commit failed: $(git status --porcelain | head -5)"; exit 1; }
           # a push that reports success while leaving HEAD behind is undetectable without this check,
@@ -424,7 +436,7 @@ jobs:
             export ATTEMPT="$attempt"
             unset LAST_ERROR
             python3 -c 'import json,os,pathlib;p=pathlib.Path("empire-app/data/trends-status.json");d=json.loads(p.read_text()) if p.exists() else {};d.update({"schema":"empire.trends-status/1","what_ar":"حالة بناء التريندات لتُقرأ من بره الCI: آخر بناء، آخر دفع مؤكد، وآخر خطأ.","built_at":os.environ["BUILD_AT"],"built_stamp":os.environ["BUILD_STAMP"],"build_attempt":int(os.environ["ATTEMPT"])});d.setdefault("last_push_ok_at",None);d.setdefault("last_push_attempts",None);d["last_error"]=os.environ.get("LAST_ERROR") or None;p.write_text(json.dumps(d,ensure_ascii=False,indent=1),encoding="utf-8")'
-            git add data/trends empire-app/data || { echo "::error::git add failed after rebuild"; exit 1; }
+            git add data/trends empire-app/data trends/index.html || { echo "::error::git add failed after rebuild"; exit 1; }
             if git diff --cached --quiet; then echo "nothing to publish after rebuild"; exit 0; fi
             git commit -m "trends: publish $(date -u +%Y-%m-%dT%H:%MZ) (rebuilt against head, attempt $attempt)" || exit 1
             if push_out=$(git push 2>&1); then
