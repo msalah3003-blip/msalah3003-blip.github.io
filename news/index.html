@@ -40,7 +40,7 @@
 <p class="lede">تحليل عربي مبني على أرقام منشورة: الطاقة، والمدن، والصحة، والتعليم. كل رقم منسوب إلى مصدره.</p>
 <section data-ow-sub="intro" class="ow-subscribe" dir="rtl" style="margin:44px 0;padding:38px 26px 34px;background:#14161A;border:1px solid rgba(255,255,255,.16);border-radius:20px;text-align:center;box-shadow:0 12px 34px rgba(0,0,0,.28)"><p style="margin:0 0 12px;font-size:15px;font-weight:800;letter-spacing:1px;color:#F5C451">قناة على يوتيوب</p><p style="margin:0 0 14px;font-size:34px;line-height:1.25;font-weight:900;color:#fff" data-ow-sub-name>علوم بسيطة</p><p style="margin:0 0 26px;font-size:19px;line-height:1.75;color:#E8EEF2">قناة من قنواتنا على يوتيوب، بتتغير كل زيارة.</p><p style="margin:0"><a data-ow-sub-rand href="https://www.youtube.com/channel/UCGavIILx-JwoBVChQlQ4MtA?sub_confirmation=1" target="_blank" rel="noopener" style="display:block;max-width:620px;margin:0 auto;background:#E02B20;color:#fff;font-size:21px;font-weight:900;padding:20px 26px;border-radius:14px;text-decoration:none;box-shadow:0 6px 18px rgba(224,43,32,.45)">اشترك في القناة على يوتيوب</a></p></section>
 
-<div class="ow-find" data-ow-scope=".grid, ul.article-list" role="search">
+<div class="ow-find" role="search">
 <style>
 .ow-find{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin:18px 0 10px}
 .ow-find input{flex:1 1 240px;min-width:0;padding:10px 12px;border:1px solid #c9d3d0;border-radius:10px;
@@ -49,18 +49,19 @@
 .ow-find .ow-n{font:inherit;font-size:.92rem;color:#3c4a46;white-space:nowrap}
 .ow-hide{display:none !important}
 </style>
-<input id="ow-q" type="search" autocomplete="off" placeholder="ابحث في هذه الصفحة" aria-label="ابحث في هذه الصفحة">
+<input id="ow-q" type="search" autocomplete="off" data-ow-scope=".grid, ul.article-list" placeholder="ابحث في هذه الصفحة" aria-label="ابحث في هذه الصفحة">
 <span class="ow-n" id="ow-n" aria-live="polite"></span>
 </div>
 <script>
 (function(){
-  var bar=document.currentScript.previousElementSibling;
-  var scope=bar.getAttribute('data-ow-scope');
-  var box=bar.querySelector('#ow-q'), out=bar.querySelector('#ow-n');
-  var items=[];
+  var box=document.getElementById('ow-q'), out=document.getElementById('ow-n');
+  if(!box||!out) return;
+  var scope=box.getAttribute('data-ow-scope')||'';
+  var items=[], seen=[];
   scope.split(',').forEach(function(sel){
     var c=document.querySelector(sel.trim());
-    if(!c) return;
+    if(!c||seen.indexOf(c)>=0) return;
+    seen.push(c);
     var lis=[].slice.call(c.querySelectorAll('li'));
     var units=lis.length?lis:[].slice.call(c.querySelectorAll('article,.card'));
     items=items.concat(units);
