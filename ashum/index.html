@@ -379,6 +379,7 @@ footer a{color:var(--ink)}
 </div>
 <script>
 (function(){
+  function init(){
   var box=document.getElementById('ow-q'), out=document.getElementById('ow-n');
   if(!box||!out) return;
   var scope=box.getAttribute('data-ow-scope')||'';
@@ -412,6 +413,11 @@ footer a{color:var(--ink)}
   }
   box.addEventListener('input',apply);
   out.textContent=total+' عنصر';
+  }
+  // The bar sits above the list it filters, so the list is not parsed yet when
+  // this runs. Wait for the document, then wire it up.
+  if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',init);
+  else init();
 })();
 </script>
 <ul style="line-height:1.9;padding-inline-start:22px"><li><a href="https://msalah3003-blip.github.io/ashum/about.html">عن الموقع · دليل الأسهم</a></li><li><a href="https://msalah3003-blip.github.io/ashum/broker-check/en/">Before you open an account: how to check the broker is really licensed · The shares guide</a></li><li><a href="https://msalah3003-blip.github.io/ashum/disclaimer.html">تنبيه · دليل الأسهم</a></li><li><a href="https://msalah3003-blip.github.io/ashum/diversification/en/">How many shares are enough to be diversified? The answer is not a number · The shares guide</a></li><li><a href="https://msalah3003-blip.github.io/ashum/egx-33bn-session/en/">Egypt&#x27;s stock market lost EGP 33bn in one session: what that number actually means · دليل الأسهم</a></li><li><a href="https://msalah3003-blip.github.io/ashum/en/about.html">About the site · The shares guide</a></li><li><a href="https://msalah3003-blip.github.io/ashum/en/disclaimer.html">Note · The shares guide</a></li><li><a href="https://msalah3003-blip.github.io/ashum/en/privacy.html">Privacy · The shares guide</a></li><li><a href="https://msalah3003-blip.github.io/ashum/first-account/en/">How to buy a share for the first time: from opening the account to your first order · The shares guide</a></li><li><a href="https://msalah3003-blip.github.io/ashum/five-questions/en/">Five questions before your first purchase; if you have no answer to them, the decision is early · The shares guide</a></li><li><a href="https://msalah3003-blip.github.io/ashum/guaranteed-profit/en/">Guaranteed returns: five investment offers that repeat across the region, and why they all fall apart · The shares guide</a></li><li><a href="https://msalah3003-blip.github.io/ashum/index-fund-or-stock/en/">Index fund or a single share: the decision that sets most of your result · The shares guide</a></li><li><a href="https://msalah3003-blip.github.io/ashum/order-types/">أمر السوق وأمر الحد: إزاي نوع الأمر بيحدد السعر اللي هتدفعه · دليل الأسهم</a></li><li><a href="https://msalah3003-blip.github.io/ashum/privacy.html">الخصوصية · دليل الأسهم</a></li><li><a href="https://msalah3003-blip.github.io/ashum/read-report/en/">How to read a company&#x27;s annual report before you buy its share · The shares guide</a></li><li><a href="https://msalah3003-blip.github.io/ashum/real-cost/en/">The commission is not the only thing: how to work out the real cost of a purchase · The shares guide</a></li><li><a href="https://msalah3003-blip.github.io/ashum/wsj-23-hour-trading/">التداول 23 ساعة في وول ستريت: إيه اللي يتغير لمستثمر مصري؟</a></li></ul><p style="font-size:13px;opacity:.75;margin-top:12px"><a href="/all-pages.html">كل صفحات عالم واحد</a></p></section>
