@@ -131,6 +131,18 @@ jobs:
         if: steps.gate.outputs.run == 'yes'
         run: python3 .github/counts/refresh_counts.py
 
+      # 2026-12-22: the prayer times page computed everything in the browser, so the served HTML
+      # carried an empty table and about 198 words. This writes today's times and the current
+      # month into the page from tools/prayer_times.py, which is a port of the page's own method
+      # (checked against Dar al-Ifta for 22 Dec 2026: every time within a minute). The page's own
+      # script still recomputes and replaces it, so the live view is unchanged; the check fails
+      # the run if the page has drifted from today's date.
+      - name: Put today's prayer times in the page
+        if: steps.gate.outputs.run == 'yes'
+        run: |
+          python3 tools/prerender_prayer.py
+          python3 tools/prerender_prayer.py --check
+
       - name: Mark when the figures were recomputed
         if: steps.gate.outputs.run == 'yes'
         run: |
@@ -141,7 +153,7 @@ jobs:
       - name: Commit the figures and the run time
         if: steps.gate.outputs.run == 'yes'
         run: |
-          git add index.html en/index.html portfolio/index.html portfolio/en/index.html .github/counts/last-run.txt
+          git add index.html en/index.html portfolio/index.html portfolio/en/index.html .github/counts/last-run.txt prayer-times/index.html
           if git diff --cached --quiet; then
             echo "no change"
             exit 0
