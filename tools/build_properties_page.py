@@ -56,11 +56,16 @@ def esc(t):
 
 
 def card(p):
-    name, url, subj = p.get("name") or p.get("slug"), p.get("url") or "", p.get("subject") or ""
+    name, url = p.get("name") or p.get("slug"), p.get("url") or ""
+    # The page is Arabic. A property whose subject was written in English gets its Arabic
+    # subject from its own page's description (subject_ar); where the site has no Arabic
+    # description of its own, the English line stands rather than an invented translation.
+    subj = p.get("subject_ar") or p.get("subject") or ""
     lang = p.get("language") or "العربية"
     rows = topics.get(p.get("slug"), [])
     n = len(rows)
-    meta = "%s · %d موضوع اليوم" % (esc(lang), n)
+    # A row of zeros tells a reader the estate is idle. Show the count only when there is one.
+    meta = lang if not n else "%s · %d موضوع اليوم" % (lang, n)
     details = ""
     if rows:
         details = ('<details><summary>%d موضوعًا في آخر قراءة</summary><ul>%s</ul></details>'
@@ -71,9 +76,10 @@ def card(p):
     # which is what it does today, so this is a placeholder and not a guess dressed as an answer.
     slot = ("<div dir=\"ltr\" style=\"text-align:center;margin:16px auto 18px;max-width:728px;\">"
             "<div id=\"container-%s\"></div></div>" % hashlib.md5((p.get("slug") or "").encode()).hexdigest())
+    bdi = 'dir="ltr"' if not any("\u0600" <= c <= "\u06ff" for c in subj) else 'dir="rtl"'
     return ('<article class="pcard"><h3><a href="%s"><bdi dir="ltr">%s</bdi></a></h3>'
-            '<p class="subj"><bdi dir="ltr">%s</bdi></p><p class="meta">%s</p>%s%s</article>'
-            % (esc(url), esc(name), esc(subj), meta, details, slot))
+            '<p class="subj"><bdi %s>%s</bdi></p><p class="meta">%s</p>%s%s</article>'
+            % (esc(url), esc(name), bdi, esc(subj), meta, details, slot))
 
 
 body = []
@@ -97,10 +103,22 @@ stamp = datetime.now(timezone.utc).replace(microsecond=0).isoformat().replace("+
 # the generated page shipped with no h1 at all. The counts are read off the rows that are about to be
 # written, so the number on the page and the number of cards can never disagree.
 counts = dict((kind, sum(1 for p in props if (p.get("kind") or "site") == kind)) for kind, _ in SECTIONS)
-note = ('<h1 style="font-size:1.7rem;margin:0 0 10px">فهرس المواقع</h1>'
+COMPACT = ('<style>'
+           '.pcard{padding:12px 16px;margin:0 0 10px}'
+           '.pcard h3{margin:0 0 4px;font-size:1.02rem;line-height:1.4}'
+           '.pcard .subj{margin:0 0 6px;font-size:.92rem;line-height:1.5;opacity:.9}'
+           '.pcard .meta{margin:0;font-size:.8rem;opacity:.7}'
+           '.pcard details{margin-top:6px;font-size:.85rem}'
+           '</style>')
+note = (COMPACT + '<h1 style="font-size:1.7rem;margin:0 0 10px">فهرس المواقع</h1>' 
         '<p class="meta">%s · إجمالي الفهرس: <b>%d</b> · آخر توليد: <bdi dir="ltr">%s</bdi></p>'
         % (" · ".join("%s: <b>%d</b>" % (label, counts.get(kind, 0)) for kind, label in SECTIONS),
            len(props), stamp))
+# One language control, not two. The template carries a static <nav class="ow-lang"> and
+# i18n.js injects its own bar; together they rendered as "English,وبالعربيةEnglish · العربية"
+# on the live page. The static one goes; i18n.js keeps working the switcher.
+head = re.sub(r'<nav class="ow-lang".*?</nav>', '', head, flags=re.S)
+tail = re.sub(r'<nav class="ow-lang".*?</nav>', '', tail, flags=re.S)
 page = head + note + "\n".join(body) + tail
 open(out_path, "w", encoding="utf-8").write(page)
 print("wrote %s: %d cards from %d properties (topics known for %d)"
