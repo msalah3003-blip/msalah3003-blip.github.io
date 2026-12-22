@@ -50,12 +50,21 @@ jobs:
           fetch() { curl -sfL --retry 3 --retry-delay 5 "$1" || true; }
           locs() { grep -oE '<loc>[^<]+</loc>' | sed -E 's#</?loc>##g'; }
 
+          # 1a. The sitemaps this commit carries. These are the truth for a page
+          # that goes live in the same push: the host only serves the new sitemap
+          # after the build, so a live-only allowlist skipped the page as "not in
+          # any sitemap" and the run still went green. A green run that posted
+          # nothing is a false all-clear, so the commit comes first.
+          REPO_MAPS=$(git ls-files '*sitemap*.xml' | grep -v 'sitemap_index.xml$' || true)
+          REPO_ALLOWED=""
+          for f in $REPO_MAPS; do
+            REPO_ALLOWED="$REPO_ALLOWED"$'\n'"$(locs < "$f" || true)"
+          done
+
+          # 1b. The live host: fallback for any map that is not in this repo.
           ROOT=$(fetch "$BASE/sitemap.xml")
           INDEX=$(fetch "$BASE/sitemap_index.xml")
-          if [ -z "$ROOT" ] && [ -z "$INDEX" ]; then
-            echo "::error::could not read either sitemap.xml or sitemap_index.xml"; exit 1
-          fi
-          ALLOWED=$(printf '%s\n%s\n' "$(printf '%s' "$ROOT" | locs || true)" "$(printf '%s' "$INDEX" | locs || true)")
+          LIVE_ALLOWED="$(printf '%s' "$ROOT" | locs || true)"$'\n'"$(printf '%s' "$INDEX" | locs || true)"
           # Follow every child sitemap in the index. A child that 404s or lists
           # nothing is a sitemap bug to report, never a reason to abandon the run:
           # on 22 Dec one dead entry (empire-app, no such file) made `locs` exit
@@ -70,13 +79,15 @@ jobs:
               *'<loc>'*) ;;
               *) DEAD_CHILDREN="$DEAD_CHILDREN $child"; continue ;;
             esac
-            ALLOWED="$ALLOWED"$'\n'"$(printf '%s' "$body" | locs || true)"
+            LIVE_ALLOWED="$LIVE_ALLOWED"$'\n'"$(printf '%s' "$body" | locs || true)"
           done
           if [ -n "$DEAD_CHILDREN" ]; then
             echo "::warning::sitemap in the index did not load or listed nothing:$DEAD_CHILDREN"
           fi
-          ALLOWED=$(printf '%s\n' "$ALLOWED" | tr -d '\r' | sed 's/[[:space:]]*$//' | grep -v '^$' | grep -v '\.xml$' | sort -u || true)
-          if [ -z "$ALLOWED" ]; then echo "::error::the sitemaps listed no URLs"; exit 1; fi
+
+          ALLOWED=$(printf '%s\n%s\n' "$REPO_ALLOWED" "$LIVE_ALLOWED" | tr -d '\r' | sed 's/[[:space:]]*$//' | grep -v '^$' | grep -v '\.xml$' | sort -u || true)
+          if [ -z "$ALLOWED" ]; then echo "::error::no sitemap in this commit, and neither sitemap.xml nor sitemap_index.xml listed a URL live"; exit 1; fi
+          echo "allowlist: $(printf '%s\n' "$REPO_ALLOWED" | grep -v '^$' | grep -v '\.xml$' | sort -u | grep -c . || true) from this commit, $(printf '%s\n' "$LIVE_ALLOWED" | grep -v '^$' | grep -v '\.xml$' | sort -u | grep -c . || true) from the live host"
           echo "sitemaps list $(printf '%s\n' "$ALLOWED" | grep -c . || true) URLs"
 
           # 2. Candidates: the .html pages that changed in this push.
