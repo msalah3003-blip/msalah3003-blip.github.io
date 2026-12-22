@@ -90,9 +90,17 @@ jobs:
           echo "allowlist: $(printf '%s\n' "$REPO_ALLOWED" | grep -v '^$' | grep -v '\.xml$' | sort -u | grep -c . || true) from this commit, $(printf '%s\n' "$LIVE_ALLOWED" | grep -v '^$' | grep -v '\.xml$' | sort -u | grep -c . || true) from the live host"
           echo "sitemaps list $(printf '%s\n' "$ALLOWED" | grep -c . || true) URLs"
 
-          # 2. Candidates: the .html pages that changed in this push.
+          # 2. Candidates: the .html pages that changed in this push, plus every
+          # URL that just entered sitemap.xml. The second half matters: a section
+          # that publishes a page without updating its own sitemap is skipped at
+          # the page's push, and by the time the sitemap regen adds it, the page
+          # is no longer in any diff. Reading the regen commit closes that hole
+          # for good, whichever agent published the page.
+          NEW_LOCS=""
           if [ "$GITHUB_EVENT_NAME" = "push" ] && git cat-file -e "${{ github.event.before }}^{commit}" 2>/dev/null; then
             CHANGED=$(git diff --name-only --diff-filter=d "${{ github.event.before }}" "${{ github.sha }}" -- '*.html' || true)
+            NEW_LOCS=$(git diff -U0 "${{ github.event.before }}" "${{ github.sha }}" -- sitemap.xml 2>/dev/null \
+              | grep -E '^\+' | grep -o '<loc>[^<]*</loc>' | sed -E 's#</?loc>##g' || true)
           else
             CHANGED=$(git ls-files '*.html' || true)
           fi
@@ -115,6 +123,14 @@ jobs:
           done
           if [ -n "$SKIPPED" ]; then
             echo "::warning::not in any sitemap, not submitted: $SKIPPED"
+          fi
+          for u in $NEW_LOCS; do
+            if printf '%s\n' "$ALLOWED" | grep -qxF "$u"; then
+              URLS="$URLS$u"$'\n'
+            fi
+          done
+          if [ -n "$NEW_LOCS" ]; then
+            echo "new sitemap entries in this push: $(printf '%s\n' "$NEW_LOCS" | grep -c . || true)"
           fi
           if [ "$GITHUB_EVENT_NAME" != "push" ]; then
             URLS="$ALLOWED"$'\n'
