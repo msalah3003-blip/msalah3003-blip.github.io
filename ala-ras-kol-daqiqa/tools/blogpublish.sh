@@ -1,0 +1,129 @@
+#!/usr/bin/env bash
+# blogpublish.sh — publish ONE post to the Blogger blog and prove it published.
+# Runs in the tools box (needs the `tools` CLI and a live cloud-browser lease).
+# Fails loudly. Never retries a publish: Blogger has no delete, so a blind retry
+# can leave a duplicate post on the blog.
+set -uo pipefail
+
+BLOG_ID="${BLOGPUB_BLOG_ID:-3042302932761023030}"
+LOG="${BLOGPUB_LOG:-/tmp/blogpublish.log}"
+LEASE=""; TITLE_FILE=""; HTML_FILE=""; EXPECT_DATE=""; DRY=0
+
+while [ $# -gt 0 ]; do
+  case "$1" in
+    --lease) LEASE="$2"; shift 2;;
+    --title-file) TITLE_FILE="$2"; shift 2;;
+    --html-file) HTML_FILE="$2"; shift 2;;
+    --expect-date) EXPECT_DATE="$2"; shift 2;;   # e.g. "23 ديسمبر"; default = today in Cairo
+    --dry-run) DRY=1; shift;;
+    *) echo "unknown arg: $1" >&2; exit 64;;
+  esac
+done
+
+log() { printf '{"ts":"%s","result":"%s","title":"%s","reason":"%s"}\n' \
+        "$(TZ=Africa/Cairo date -Is)" "$1" "${TITLE_SHORT:-}" "$2" >> "$LOG"; }
+
+die() { echo "BLOGPUB FAIL: $*" >&2; log fail "$*"; exit 2; }
+
+[ -n "$LEASE" ] || die "no --lease"
+[ -f "$TITLE_FILE" ] || die "title file not found: $TITLE_FILE"
+[ -f "$HTML_FILE" ] || die "html file not found: $HTML_FILE"
+TITLE="$(cat "$TITLE_FILE")"
+TITLE_SHORT="${TITLE:0:40}"
+[ -n "$TITLE" ] || die "empty title"
+
+# Cairo date, Arabic month name, e.g. "23 ديسمبر"
+MONTHS=(يناير فبراير مارس أبريل مايو يونيو يوليو أغسطس سبتمبر أكتوبر نوفمبر ديسمبر)
+if [ -z "$EXPECT_DATE" ]; then
+  D=$(TZ=Africa/Cairo date +%-d); M=$(TZ=Africa/Cairo date +%-m)
+  EXPECT_DATE="$D ${MONTHS[$((M-1))]}"
+fi
+
+page_text() { tools cloud_browser read-page --lease-id="$LEASE" --tab-id="${TAB:-1}" --format=text 2>&1; }
+page_ax()   { tools cloud_browser read-page --lease-id="$LEASE" --tab-id="${TAB:-1}" 2>&1; }
+ref_of()    { grep -oE "$1 \[ref=n[0-9]+\]" | grep -oE 'n[0-9]+' | head -1; }
+published_count() { page_text | grep -oE 'المشاركات المنشورة \(([0-9]+)\)' | grep -oE '[0-9]+' | head -1; }
+
+# 1. Posts list: duplicate guard + baseline count
+tools cloud_browser navigate --lease-id="$LEASE" --tab-id="${TAB:-1}" \
+  --url "https://www.blogger.com/blog/posts/$BLOG_ID" --wait-until=load >/dev/null 2>&1
+sleep 5
+LIST="$(page_text)"
+echo "$LIST" | grep -q "المشاركات المنشورة" || die "posts list did not load (no published-count text)"
+if printf '%s' "$LIST" | grep -Fq "$TITLE"; then
+  die "a post with this exact title already exists - not creating a second one"
+fi
+BEFORE="$(published_count)"
+[ -n "$BEFORE" ] || die "could not read the published count before publishing"
+
+if [ "$DRY" = "1" ]; then
+  echo "BLOGPUB DRY: list ok, no duplicate, published=$BEFORE, expect date '$EXPECT_DATE'"
+  log dry "list ok, published=$BEFORE"
+  exit 0
+fi
+
+# 2. New post
+REF="$(page_ax | ref_of 'button "إنشاء مشاركة جديدة"')"
+[ -n "$REF" ] || die "no 'new post' button on the posts list"
+tools cloud_browser click --lease-id="$LEASE" --ref="$REF" --json >/dev/null 2>&1
+sleep 6
+
+# 3. Title by real keystrokes (Blogger ignores synthetic value sets)
+AX="$(page_ax)"
+TREF="$(printf '%s' "$AX" | ref_of 'textbox "العنوان"')"
+[ -n "$TREF" ] || die "editor did not open (no title textbox)"
+tools cloud_browser click --lease-id="$LEASE" --ref="$TREF" --json >/dev/null 2>&1
+sleep 1
+tools cloud_browser form-input --lease-id="$LEASE" --tab-id="${TAB:-1}" --mode=keystrokes \
+  --value-file "$TITLE_FILE" --json >/dev/null 2>&1
+
+# 4. Body: the compose editor is CodeMirror in HTML mode
+CM_JS="$(mktemp)"
+python3 - "$HTML_FILE" > "$CM_JS" <<'PY'
+import json, sys
+doc = open(sys.argv[1], encoding='utf-8').read()
+print("""
+(function(){
+  var w=document.querySelector('.CodeMirror');
+  if(!w||!w.CodeMirror) return {ok:false, err:'no CodeMirror'};
+  w.CodeMirror.setValue(%s);
+  return {ok:true, len:w.CodeMirror.getValue().length};
+})()
+""" % json.dumps(doc, ensure_ascii=False))
+PY
+tools cloud_browser execute-js --lease-id="$LEASE" --tab-id="${TAB:-1}" --script-file "$CM_JS" --json 2>&1 \
+  | grep -q '"ok":true' || die "could not set the body (CodeMirror missing?)"
+rm -f "$CM_JS"
+sleep 1
+BODY_LEN="$(tools cloud_browser execute-js --lease-id="$LEASE" --tab-id="${TAB:-1}" \
+  --script 'const w=document.querySelector(".CodeMirror"); return w&&w.CodeMirror?w.CodeMirror.getValue().length:0;' --json 2>&1 \
+  | grep -oE '[0-9]+' | tail -1)"
+[ "${BODY_LEN:-0}" -gt 500 ] || die "body is empty or too short after insert (len=${BODY_LEN:-0})"
+
+# 5. Publish, then the confirm dialog (without it the post stays a draft)
+AX="$(page_ax)"
+PREF="$(printf '%s' "$AX" | ref_of 'button "نشر"')"
+[ -n "$PREF" ] || die "no publish button"
+tools cloud_browser click --lease-id="$LEASE" --ref="$PREF" --json >/dev/null 2>&1
+sleep 4
+AX="$(page_ax)"
+CREF="$(printf '%s' "$AX" | ref_of 'button "تأكيد"')"
+[ -n "$CREF" ] || die "confirm dialog missing after publish - NOT retrying; check the post by hand"
+tools cloud_browser click --lease-id="$LEASE" --ref="$CREF" --json >/dev/null 2>&1
+sleep 7
+
+# 6. Prove it: posts list must show one more published post, this title, not مسودة, right date
+tools cloud_browser navigate --lease-id="$LEASE" --tab-id="${TAB:-1}" \
+  --url "https://www.blogger.com/blog/posts/$BLOG_ID" --wait-until=load >/dev/null 2>&1
+sleep 5
+LIST="$(page_text)"
+AFTER="$(published_count)"
+[ -n "$AFTER" ] || die "could not read the published count after publishing"
+[ "$AFTER" -gt "$BEFORE" ] || die "published count did not increase ($BEFORE -> $AFTER): post is still a draft"
+
+BLOCK="$(printf '%s\n' "$LIST" | grep -A6 -F "$TITLE" | head -8)"
+printf '%s' "$BLOCK" | grep -q "تم نشرها" || die "post row does not read 'تم نشرها' - treat as draft"
+printf '%s' "$BLOCK" | grep -q "$EXPECT_DATE" || die "post date is not '$EXPECT_DATE' (blog timezone drift?)"
+
+echo "BLOGPUB OK: published=$BEFORE->$AFTER date='$EXPECT_DATE' title='$TITLE_SHORT'"
+log ok "published=$BEFORE->$AFTER date='$EXPECT_DATE'"
