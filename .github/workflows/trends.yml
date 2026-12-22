@@ -133,33 +133,28 @@ jobs:
     # one pending run per group and a new trigger replaces the pending one, so a 19-minute build sitting
     # pending could be dropped rather than delayed.
     #   (a) only a SUCCESSFUL publishing run counts: a failed one says nothing about whether the feed is
-    #       stale. (workflow_run accepts no paths filter, so the path narrowing is the step below, which
-    #       reads the triggering commit rather than being declared in the trigger.)
-    #   (b) the triggering commit must have touched something the feed is actually built from: data/** or
-    #       akhbar/content/news.json. A publish that only edits a page or a sitemap has no bearing on it.
+    #       stale. This is still in the `if:` below.
+    #   (b) REMOVED 2026-12-22: the triggering commit had to touch data/** or akhbar/content/news.json.
+    #       It rejected every publishing run in a full day of measurement (see the note on the first
+    #       step), because a publishing commit is a page, not a feed input.
     if: github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success'
     runs-on: ubuntu-latest
     timeout-minutes: 5
     outputs:
       go: ${{ steps.decide.outputs.go }}
     steps:
-      - name: Did the triggering run touch anything the feed reads?
-        id: scope
-        if: github.event_name == 'workflow_run'
-        run: |
-          set -euo pipefail
-          sha="${{ github.event.workflow_run.head_sha }}"
-          git init -q repo && cd repo
-          git remote add origin "$GITHUB_SERVER_URL/$GITHUB_REPOSITORY"
-          git fetch -q --depth 2 origin "$sha"
-          git diff --name-only FETCH_HEAD^ FETCH_HEAD > /tmp/changed.txt || true
-          if grep -qE '^(data/|akhbar/content/news\.json)' /tmp/changed.txt; then
-            echo "in_scope=true" >> "$GITHUB_OUTPUT"
-            echo "triggering commit touched the feed's inputs"
-          else
-            echo "in_scope=false" >> "$GITHUB_OUTPUT"
-            echo "::notice title=Trends woken by a publish with no feed inputs::the publishing run changed nothing under data/ or akhbar/content/news.json, so this wake-up is ignored. This is the designed behaviour."
-          fi
+      # 2026-12-22: the scope filter is gone, and it is a measurement rather than a preference.
+      # It required the commit behind a publishing run to touch data/** or akhbar/content/news.json
+      # before a build was allowed, on the reasoning that a page edit has no bearing on the feed. But
+      # the feed is built from 180 fetched sources, not from the repository: no commit is an input, and
+      # the trigger is only a clock. Measured today: 33 publishing runs woke this workflow, the gate
+      # ran and said "not in scope" every time, and the run job was skipped 33 times - 8 of 8 sampled
+      # publishing head commits touched only pages, tools or workflow files. What was left was a cron
+      # that fires about a quarter of its hours and a push trigger on five engine paths, so the feed
+      # fell to 4-5 builds a day with gaps of six to nine hours (data/trends/history.json: 25-30 runs a
+      # day on 13-16 December, 4-5 from 19 December). Freshness is the only question a wake-up has to
+      # answer, and the 30-minute window below already answers it. A push is already narrowed by the paths
+      # list in the trigger itself, so it cannot be woken by this workflow's own publish.
       - name: Is the published feed older than the freshness window?
         id: age
         run: |
@@ -225,15 +220,13 @@ jobs:
           with open(os.environ["GITHUB_OUTPUT"], "a") as f:
               f.write("go=%s\n" % go)
           PY
-      - name: Combine freshness with the trigger's scope
+      - name: Decide on freshness alone
         id: decide
         run: |
           set -euo pipefail
           go="${{ steps.age.outputs.go }}"
-          scope="${{ steps.scope.outputs.in_scope }}"
-          if [ "$scope" = "false" ]; then go=false; fi
           echo "go=$go" >> "$GITHUB_OUTPUT"
-          echo "gate: freshness=${{ steps.age.outputs.go }} scope=${scope:-n/a} -> go=$go"
+          echo "gate: freshness=${{ steps.age.outputs.go }} -> go=$go"
 
   run:
     needs: [gate]
@@ -335,7 +328,11 @@ jobs:
         env:
           # Reuse a fetch made by the previous hourly run (60 minutes old) instead of refetching the
           # whole source list; anything older than 90 minutes is fetched again.
-          TREND_ENGINE_CACHE_TTL: "5400"
+          # 2026-12-22: 90 minutes was longer than the cadence it fed: a build every 30-50 minutes
+          # reused fetches up to 90 minutes old, so the feed advanced while its evidence did not. An
+          # hour is the ceiling now - at most one fetch per source per hour, which is the rate the
+          # hourly design always had, and no more 429 exposure than that.
+          TREND_ENGINE_CACHE_TTL: "3600"
           # CPU seconds. A healthy pass spends 90-150; this is a ceiling, not a target.
           TREND_PASS_DEADLINE: "900"
         run: |
