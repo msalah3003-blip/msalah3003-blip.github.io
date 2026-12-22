@@ -51,7 +51,30 @@ def render(items):
     out.append("</sitemapindex>")
     return "\n".join(out) + "\n"
 
+def sections_without_a_map():
+    """Top-level sections that publish pages but have no sitemap.xml.
+
+    The index is built from section sitemaps, so a section without one is in the
+    root sitemap but invisible here. On 22 Dec a generated section was about to
+    land with a thousand pages and no entry; this makes that state loud instead
+    of silent.
+    """
+    missing = []
+    for name in sorted(os.listdir(ROOT)):
+        d = os.path.join(ROOT, name)
+        if not os.path.isdir(d) or name.startswith(".") or name in ("node_modules", "_site", "sitemaps"):
+            continue
+        if os.path.exists(os.path.join(d, "sitemap.xml")):
+            continue
+        pages = sum(1 for _dp, _dn, fn in os.walk(d) for f in fn if f.endswith(".html"))
+        if pages >= 10:  # a real section, not a utility directory with one page
+            missing.append((name, pages))
+    return missing
+
+
 def main():
+    for name, pages in sections_without_a_map():
+        print("::warning::/%s/ publishes %d pages but has no sitemap.xml, so the index cannot list it" % (name, pages))
     items = children()
     have = {loc for loc, _ in items}
     kept = []
