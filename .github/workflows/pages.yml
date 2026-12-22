@@ -29,6 +29,9 @@ on:
       - "search-engines"
       - "standards-check"
       - "search index"
+      # 2026-12-22: the ala-ras-kol-daqiqa pipeline publishes the «على رأس كل دقيقة» property,
+      # and its commits were not deploying because its name was missing here.
+      - "ala-ras-kol-daqiqa"
     types: [completed]
 
 permissions:
