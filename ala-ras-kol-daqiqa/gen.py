@@ -894,7 +894,7 @@ def render_board(recs, feed_stamp, stats):
     out.append("""</main>
 <footer class="bottom"><div class="wrap">
   <p>%(brand)s · صفحات عربية أول، ومترجمة بلغات قنواتنا لما الخبر يستاهل. كل خبر مربوط بمصادره.</p>
-  <p><a href="about.html">عن الموقع وقواعد النشر</a> · <a href="feed.xml">RSS</a> · <a href="sitemap.xml">خريطة الموقع</a></p>
+  <p><a href="about.html">عن الموقع وقواعد النشر</a> · <a href="feed.xml">RSS</a> · <a href="sitemap.xml">خريطة الموقع</a> · <a href="https://ala-ras-kol-daqiqa.blogspot.com/" rel="noopener">المدونة</a></p>
 </div></footer>
 </body></html>
 """ % {"brand": BRAND})
