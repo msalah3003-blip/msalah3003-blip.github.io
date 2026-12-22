@@ -98,6 +98,10 @@ def site_articles(slug):
 
 
 YOUTUBE_FEED = "https://www.youtube.com/feeds/videos.xml?channel_id=%s"
+UPLOADS_FEED = "https://www.youtube.com/feeds/videos.xml?playlist_id=%s"
+# The RSS feed lists at most this many entries. At the cap the list is truncated
+# and the total is unknown, so a capped answer is never used as a count.
+FEED_CAP = 15
 
 
 def channel_has_videos(channel_id):
@@ -140,6 +144,53 @@ def channel_has_videos(channel_id):
     return None
 
 
+def channel_video_count(channel_id):
+    """Count a channel's uploads from the keyless uploads-playlist RSS.
+
+    The uploads playlist of channel UCxxxxxxxx is UUxxxxxxxx. The feed lists its
+    entries newest first, so the count is exact while it is below FEED_CAP and
+    unknown at the cap. Returns None when the feed does not answer or the list is
+    truncated, so the caller still refuses to guess.
+    """
+    if not channel_id or not channel_id.startswith("UC"):
+        return None
+    playlist = "UU" + channel_id[2:]
+    # Two keyless feeds list the same uploads. On 2026-12-22 the playlist feed
+    # answered 503 four times in a row from the runner's network while the
+    # channel feed answered 200, so either one is tried before giving up. They
+    # are asked in turn and the first usable answer wins; a truncated answer is
+    # not usable, and neither is a disagreement between the two.
+    answers = []
+    for label, url in (("uploads playlist " + playlist, UPLOADS_FEED % playlist),
+                       ("channel " + channel_id, YOUTUBE_FEED % channel_id)):
+        xml = None
+        for attempt in (1, 2, 3):
+            try:
+                xml = get(url)
+                break
+            except Exception as exc:
+                print("%s: attempt %d did not answer (%s: %s)"
+                      % (label, attempt, type(exc).__name__, exc))
+                if attempt < 3:
+                    time.sleep(3 * attempt)
+        if not xml:
+            continue
+        n = xml.count("<entry")
+        if n >= FEED_CAP:
+            print("%s: lists %d entries, at the %d-entry cap, so the total is unknown"
+                  % (label, n, FEED_CAP))
+            answers.append(None)
+            continue
+        answers.append(n)
+    usable = [a for a in answers if a is not None]
+    if not usable:
+        return None
+    if len(set(usable)) > 1:
+        print("the two keyless feeds disagree on the count (%s), so neither is used" % usable)
+        return None
+    return usable[0]
+
+
 def channel_reads():
     """The channel figures come from the app's own read of every channel.
 
@@ -163,6 +214,22 @@ def channel_reads():
                   % (r.get("name", "?"), r.get("id")))
             r["videos"] = 0
             continue
+        # 2026-12-22: the second source can now also settle the count, not only
+        # say that videos exist. Before this, a channel whose API read did not
+        # land held every refresh-counts run red for as long as the stale flag
+        # lived (16 Dec to 22 Dec, one channel, six days). The count below comes
+        # from the same keyless feed family, is exact below the cap, and is only
+        # used when the feed answers and is not truncated.
+        if has is True:
+            n = channel_video_count(r.get("id"))
+            if n is not None:
+                print("channel %s (%s): the API read did not land, the uploads playlist lists %d "
+                      "video(s) below the %d-entry cap, so that count is used."
+                      % (r.get("name", "?"), r.get("id"), n, FEED_CAP))
+                r["videos"] = n
+                r["videos_in_uploads_playlist"] = n
+                r["videos_read_ok"] = True
+                continue
         unresolved.append("%s (%s)" % (r.get("name", "?"), "the second source did not answer"
                                        if has is None else "the public feed lists videos"))
     if unresolved:
