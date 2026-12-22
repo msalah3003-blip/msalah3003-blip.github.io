@@ -1,0 +1,62 @@
+name: ala-ras-kol-daqiqa
+
+# على رأس كل دقيقة — البوابة والبناء والنشر.
+#
+# الساعة هنا هي الدفعة: المحرّك بينشر data/trends/latest.json، والدفعة دي بتشغّل
+# الشغل. مفيش cron، لأن الـcron في الريبو ده اتقاس: 4% من المواعيد بس بتوصل.
+# الشغل بيقفل على مجلده بس (ala-ras-kol-daqiqa/) وبيحترم PUBLISH-RULE.md:
+# مفيش reset، ولا clean للشجرة، وبس الملفات اللي بيكتبها بتترجع.
+
+on:
+  push:
+    paths:
+      - 'data/trends/latest.json'
+  workflow_dispatch:
+
+concurrency:
+  group: ala-ras-kol-daqiqa
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+
+jobs:
+  gate-build-publish:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Gate every candidate, then build what passes
+        run: |
+          python3 ala-ras-kol-daqiqa/gen.py all --feed data/trends/latest.json
+
+      - name: Commit only this property's directory
+        run: |
+          set -e
+          git config user.name "ala-ras-kol-daqiqa"
+          git config user.email "actions@users.noreply.github.com"
+          git add ala-ras-kol-daqiqa
+          if git diff --cached --quiet; then
+            echo "nothing to commit"
+          else
+            git commit -m "ala-ras-kol-daqiqa: publish $(date -u +%FT%TZ)"
+            for i in 1 2 3; do
+              if git fetch origin main && git rebase origin/main && git push origin HEAD:main; then
+                break
+              fi
+              sleep 5
+            done
+          fi
+
+      - name: Watchdog — say it out loud when the system stops
+        run: |
+          python3 ala-ras-kol-daqiqa/gen.py status --feed data/trends/latest.json
+          STATE=$(python3 -c "import json;print(json.load(open('ala-ras-kol-daqiqa/data/status.json'))['state'])")
+          REASON=$(python3 -c "import json;print(json.load(open('ala-ras-kol-daqiqa/data/status.json'))['state_reason'])")
+          if [ "$STATE" != "ok" ]; then
+            echo "::error title=ala-ras-kol-daqiqa $STATE::$REASON"
+            exit 1
+          fi
