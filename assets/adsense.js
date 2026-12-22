@@ -1,6 +1,7 @@
-/* Fills every .ad-slot with a responsive AdSense unit, and adds a few
- * in-content units on long pages so ad density stays around one per screen.
- * Units stay empty until AdSense approves the site; the pop-up is not touched.
+/* Fills .ad-slot with a responsive AdSense unit, and adds a few in-content units on long
+ * pages so ad density stays around one per screen. A slot that already carries a third-party
+ * unit (Adsterra) is left alone: AdSense is the fallback for slots that hold nothing of their
+ * own, and it fills the day the account is approved. The pop-up is not touched.
  * To pin a specific unit later, set SLOT to its data-ad-slot value. */
 (function () {
   var CLIENT = 'ca-pub-3196295792867801';
@@ -73,11 +74,30 @@
   }
   loadClient();
 
+  // A slot that already carries a third-party unit (Adsterra today) is not ours to fill.
+  // Before this check the loop treated every .ad-slot as empty, put an AdSense unit inside the
+  // Adsterra one, and then collapsed the whole host when AdSense came back unfilled, which it
+  // always does while the account is unapproved. That hid four live units on the front door.
+  // AdSense stays the fallback for slots that hold nothing of their own.
+  function holdsThirdPartyAd(slot) {
+    if (slot.querySelector('iframe')) return true;
+    var scripts = slot.querySelectorAll('script[src]');
+    for (var i = 0; i < scripts.length; i++) {
+      var src = scripts[i].getAttribute('src') || '';
+      if (/bauval\.org|adsterra|highperformanceformat|profitablecpmgate|monetag/i.test(src)) return true;
+    }
+    return false;
+  }
+
   var slots = [].slice.call(document.querySelectorAll('.ad-slot'));
   var count = 0;
   slots.forEach(function (slot) {
     var existing = slot.querySelector('ins.adsbygoogle');
     if (existing) { watch(slot, existing); count += 1; return; }
+    if (holdsThirdPartyAd(slot)) {
+      slot.setAttribute('data-ow-third-party', '1');
+      return;
+    }
     if (count >= MAX_UNITS) return;
     watch(slot, makeUnit(slot));
     count += 1;
