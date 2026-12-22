@@ -34,6 +34,7 @@ BLOCK = """<div class="ow-find" role="search">
 </div>
 <script>
 (function(){{
+  function init(){{
   var box=document.getElementById('ow-q'), out=document.getElementById('ow-n');
   if(!box||!out) return;
   var scope=box.getAttribute('data-ow-scope')||'';
@@ -67,6 +68,11 @@ BLOCK = """<div class="ow-find" role="search">
   }}
   box.addEventListener('input',apply);
   out.textContent=total+' عنصر';
+  }}
+  // The bar sits above the list it filters, so the list is not parsed yet when
+  // this runs. Wait for the document, then wire it up.
+  if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',init);
+  else init();
 }})();
 </script>
 """
