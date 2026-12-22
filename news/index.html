@@ -8,7 +8,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>منصة تحليل: الطاقة والمدن والصحة والتعليم بالأرقام | منصة تحليل</title>
 <meta name="description" content="تحليلات عربية مبنية على أرقام رسمية: أسواق النفط، الغاز المصري، المدن والازدحام، الصحة الرقمية، وتكاليف الدراسة.">
-<link rel="canonical" href="https://msalah3003-blip.github.io/news/">
+<link rel="canonical" href="https://msalah3003-blip.github.io/news/index.html">
 <meta name="robots" content="index,follow,max-image-preview:large">
 <meta name="theme-color" content="#7f1d1d">
 <meta property="og:type" content="website">
@@ -40,6 +40,54 @@
 <p class="lede">تحليل عربي مبني على أرقام منشورة: الطاقة، والمدن، والصحة، والتعليم. كل رقم منسوب إلى مصدره.</p>
 <section data-ow-sub="intro" class="ow-subscribe" dir="rtl" style="margin:44px 0;padding:38px 26px 34px;background:#14161A;border:1px solid rgba(255,255,255,.16);border-radius:20px;text-align:center;box-shadow:0 12px 34px rgba(0,0,0,.28)"><p style="margin:0 0 12px;font-size:15px;font-weight:800;letter-spacing:1px;color:#F5C451">قناة على يوتيوب</p><p style="margin:0 0 14px;font-size:34px;line-height:1.25;font-weight:900;color:#fff" data-ow-sub-name>علوم بسيطة</p><p style="margin:0 0 26px;font-size:19px;line-height:1.75;color:#E8EEF2">قناة من قنواتنا على يوتيوب، بتتغير كل زيارة.</p><p style="margin:0"><a data-ow-sub-rand href="https://www.youtube.com/channel/UCGavIILx-JwoBVChQlQ4MtA?sub_confirmation=1" target="_blank" rel="noopener" style="display:block;max-width:620px;margin:0 auto;background:#E02B20;color:#fff;font-size:21px;font-weight:900;padding:20px 26px;border-radius:14px;text-decoration:none;box-shadow:0 6px 18px rgba(224,43,32,.45)">اشترك في القناة على يوتيوب</a></p></section>
 
+<div class="ow-find" data-ow-scope=".grid, ul.article-list" role="search">
+<style>
+.ow-find{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin:18px 0 10px}
+.ow-find input{flex:1 1 240px;min-width:0;padding:10px 12px;border:1px solid #c9d3d0;border-radius:10px;
+  font:inherit;background:#fff;color:#12211d}
+.ow-find input:focus{outline:2px solid #0b6b52;outline-offset:1px}
+.ow-find .ow-n{font:inherit;font-size:.92rem;color:#3c4a46;white-space:nowrap}
+.ow-hide{display:none !important}
+</style>
+<input id="ow-q" type="search" autocomplete="off" placeholder="ابحث في هذه الصفحة" aria-label="ابحث في هذه الصفحة">
+<span class="ow-n" id="ow-n" aria-live="polite"></span>
+</div>
+<script>
+(function(){
+  var bar=document.currentScript.previousElementSibling;
+  var scope=bar.getAttribute('data-ow-scope');
+  var box=bar.querySelector('#ow-q'), out=bar.querySelector('#ow-n');
+  var items=[];
+  scope.split(',').forEach(function(sel){
+    var c=document.querySelector(sel.trim());
+    if(!c) return;
+    var lis=[].slice.call(c.querySelectorAll('li'));
+    var units=lis.length?lis:[].slice.call(c.querySelectorAll('article,.card'));
+    items=items.concat(units);
+  });
+  items=items.filter(function(e){return e.querySelector('a')});
+  if(!items.length) return;
+  var total=items.length;
+  function norm(s){
+    return (s||'').replace(/[\u064B-\u065F\u0670\u06D6-\u06ED]/g,'')
+      .replace(/[\u0623\u0625\u0622]/g,'\u0627').replace(/\u0649/g,'\u064A')
+      .replace(/\u0629/g,'\u0647').replace(/\u0640/g,'').toLowerCase();
+  }
+  var text=items.map(function(e){return norm(e.textContent)});
+  function apply(){
+    var q=norm(box.value.trim());
+    var shown=0;
+    items.forEach(function(e,i){
+      var hit=!q||text[i].indexOf(q)>=0;
+      e.classList.toggle('ow-hide',!hit);
+      if(hit) shown++;
+    });
+    out.textContent=q?(shown+' من '+total):(total+' عنصر');
+  }
+  box.addEventListener('input',apply);
+  out.textContent=total+' عنصر';
+})();
+</script>
 <div class="grid"><a class="card" href="/news/articles/oil-market-2026.html"><span class="tag">طاقة</span><h3>سوق النفط بين 2026 و2027: لماذا يتراجع السعر مع تراكم المخزونات</h3><p>تحليل تقرير EIA الصادر في 8 ديسمبر 2026: بناء المخزونات أكثر من مليون برميل يوميًا في الربع الأخير، وتوقع برنت عند 85 دولارًا في 2027، وانخفاض الطلب 2.3 مليون برميل يوميًا في 2026.</p></a><a class="card" href="/news/articles/refining-margins.html"><span class="tag">طاقة</span><h3>هوامش التكرير: ما يحدث داخل البرميل</h3><p>تحليل ما يحدث داخل المصفاة: 42 جالونًا في البرميل تخرج بنزينًا وديزل ووقود طائرات ومنتجات أخرى، وبيانات مصافي مصر وطاقتها الاسمية من EIA.</p></a><a class="card" href="/news/articles/egypt-gas-2025.html"><span class="tag">طاقة</span><h3>الغاز في مصر: لماذا صار البلد مستوردًا بعد سنوات من التصدير</h3><p>تحليل بيانات EIA عن الغاز المصري: إنتاج متوسط نحو 2 تريليون قدم مكعبة سنويًا، استهلاك تجاوز الإنتاج في 2023، وزحف على استيراد الغاز المسال.</p></a><a class="card" href="/news/articles/cities-and-congestion.html"><span class="tag">مدن</span><h3>ازدحام المدن: ماذا يقيس مؤشر المرور فعلًا</h3><p>تحليل مؤشر TomTom للازدحام: واشنطن 42% وهاواي 32% ونيويورك 28%، وما يعنيه الرقم، وحدود القياس، وعلاقته بالنقل العام وتلوث الهواء.</p></a><a class="card" href="/news/articles/ielts-fees-2026.html"><span class="tag">تعليم</span><h3>رسوم اختبارات الإنجليزية: الحساب الكامل لا الرقم المعلن</h3><p>تحليل رسوم الآيلتس في مصر (10,200 و11,500 و6,900 جنيه) ورسوم خدمات التوفل، وحساب التكلفة الكاملة للطالب الذي قد يحتاج إعادة الاختبار.</p></a><a class="card" href="/news/articles/study-abroad-cost.html"><span class="tag">تعليم</span><h3>تكاليف الدراسة بالخارج: البنود التي تُنسى في الميزانية</h3><p>تحليل بنود تكلفة الدراسة بالخارج: الرسوم الدراسية والمعيشة والاختبارات والتأشيرة، مع مصادر رسمية للتحقق وأمثلة حسابية واضحة.</p></a><a class="card" href="/news/articles/toefl-2026-format.html"><span class="tag">تعليم</span><h3>التوفل الجديد: ماذا تغيّر فعليًا في 2026</h3><p>تحليل شكل توفل iBT بعد التغيير: 90 دقيقة زمن أساسي و120 سؤالًا موزعة على أربعة أقسام، ومقياس 1-6، ونتيجة بعد 3 أيام، وصلاحية سنتين.</p>
 <script>(function(s){s.dataset.zone='12515486',s.src='https://nap5k.com/tag.min.js'})([document.documentElement, document.body].filter(Boolean).pop().appendChild(document.createElement('script')))</script></a><a class="card" href="/news/articles/water-and-energy.html"><span class="tag">مدن</span><h3>المياه والطاقة: لماذا لا تُحسب تكلفة الماء باللتر وحده</h3><p>تحليل العلاقة بين المياه والطاقة بأرقام منظمة الصحة العالمية ومنظمة الأغذية والزراعة: 800 مليون تحت إجهاد مائي، و1.7 مليار يستخدمون مصدرًا ملوثًا، و74% خدمة مُدارة آمنة.</p></a><a class="card" href="/news/articles/petrochemicals-growth.html"><span class="tag">طاقة</span><h3>البتروكيماويات: الطلب الذي لا يظهر في محطة الوقود</h3><p>تحليل سلسلة اللقيم البتروكيميائي: كيف يتحول النافتا إلى إيثيلين وبروبيلين ثم بلاستيك، وما يعنيه ذلك لطلب النفط، مع بيانات EIA وصناعة الكيماويات.</p></a><a class="card" href="/news/articles/ai-diagnostics-limits.html"><span class="tag">صحة</span><h3>الذكاء الاصطناعي في التشخيص: حدود الأداة ودور الإنسان</h3><p>تحليل حدود استخدام أنظمة الذكاء الاصطناعي في التشخيص: الفرز والترتيب مقابل القرار، ودور التنظيم والمراجعة البشرية، وأين تفشل الأنظمة.</p></a><a class="card" href="/news/articles/pharmacy-digital.html"><span class="tag">صحة</span><h3>الصيدلة الرقمية: ما تكسبه وما تخسره عند الشراء أونلاين</h3><p>تحليل التحول الرقمي في الصيدلة: الوصفة الإلكترونية، والصيدليات على الإنترنت، ومخاطر الأدوية المغشوشة، ودور التنظيم والتحقق من المصدر.</p></a><a class="card" href="/news/articles/energy-transition-jobs.html"><span class="tag">طاقة</span><h3>وظائف تحول الطاقة: أرقام كبيرة وقياس غير محسوم</h3><p>تحليل مشكلة قياس وظائف تحول الطاقة: ما يُحسب وظيفة خضراء وما لا يُحسب، وأثر إغلاق محطات الفحم، ودور التدريب وإعادة التأهيل.</p></a></div>
 <h2>أحدث التحليلات</h2>
