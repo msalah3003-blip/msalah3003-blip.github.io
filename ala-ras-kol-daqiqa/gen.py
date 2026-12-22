@@ -155,6 +155,58 @@ def ar_count(n, one, few, many):
         return "%d %s" % (n, few)
     return "%d %s" % (n, many)
 
+UI = {
+    "ar": {"numbers": "الأرقام", "angle": "زاوية «%s»", "context": "الخلفية", "sources": "المصادر",
+           "langs_nav": "نفس الخبر بلغات تانية:", "sources_one": "مصدر واحد", "sources_few": "مصادر",
+           "sources_many": "مصدرًا", "byline": "بتوقيت القاهرة"},
+    "en": {"numbers": "The numbers", "angle": "Our angle", "context": "Background", "sources": "Sources",
+           "langs_nav": "This story in other languages:", "sources_one": "1 source", "sources_few": "sources",
+           "sources_many": "sources", "byline": "Cairo time"},
+    "tr": {"numbers": "Rakamlar", "angle": "Bizim açımız", "context": "Arka plan", "sources": "Kaynaklar",
+           "langs_nav": "Bu haber diğer dillerde:", "sources_one": "1 kaynak", "sources_few": "kaynak",
+           "sources_many": "kaynak", "byline": "Kahire saati"},
+    "de": {"numbers": "Die Zahlen", "angle": "Unser Blickwinkel", "context": "Hintergrund", "sources": "Quellen",
+           "langs_nav": "Diese Geschichte in anderen Sprachen:", "sources_one": "1 Quelle", "sources_few": "Quellen",
+           "sources_many": "Quellen", "byline": "Kairoer Zeit"},
+    "es": {"numbers": "Los datos", "angle": "Nuestro ángulo", "context": "Contexto", "sources": "Fuentes",
+           "langs_nav": "Esta historia en otros idiomas:", "sources_one": "1 fuente", "sources_few": "fuentes",
+           "sources_many": "fuentes", "byline": "hora de El Cairo"},
+    "fr": {"numbers": "Les chiffres", "angle": "Notre angle", "context": "Contexte", "sources": "Sources",
+           "langs_nav": "Cette histoire dans d'autres langues :", "sources_one": "1 source", "sources_few": "sources",
+           "sources_many": "sources", "byline": "heure du Caire"},
+}
+
+FIELD_EN = {"ai": "AI", "money": "Business", "science": "Science", "space": "Space", "history": "History",
+            "health": "Health", "education": "Education", "entertainment": "Entertainment", "mystery": "Mystery",
+            "home": "Home", "cars": "Cars", "engineering": "Engineering", "kids": "Kids",
+            "politics": "World", "tech": "Tech"}
+
+MONTHS = {
+    "en": ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"],
+    "tr": ["Oca", "Şub", "Mar", "Nis", "May", "Haz", "Tem", "Ağu", "Eyl", "Eki", "Kas", "Ara"],
+    "de": ["Jan", "Feb", "Mär", "Apr", "Mai", "Jun", "Jul", "Aug", "Sep", "Okt", "Nov", "Dez"],
+    "es": ["ene", "feb", "mar", "abr", "may", "jun", "jul", "ago", "sep", "oct", "nov", "dic"],
+    "fr": ["janv", "févr", "mars", "avr", "mai", "juin", "juil", "août", "sept", "oct", "nov", "déc"],
+}
+
+
+def local_date(iso, code):
+    try:
+        d = dt.datetime.fromisoformat((iso or "").replace("Z", "+00:00"))
+    except Exception:
+        return iso or ""
+    if code == "ar":
+        return "%d %s %d" % (d.day, AR_MONTH[d.month], d.year)
+    return "%d %s %d" % (d.day, MONTHS.get(code, MONTHS["en"])[d.month - 1], d.year)
+
+
+def local_time(iso):
+    try:
+        return dt.datetime.fromisoformat((iso or "").replace("Z", "+00:00")).strftime("%H:%M")
+    except Exception:
+        return ""
+
+
 def esc(x):
     return html.escape(x or "", quote=True)
 
@@ -563,6 +615,10 @@ def render_page(rec, code, all_langs, feed_stamp):
     ) + '<link rel="alternate" hreflang="x-default" href="%s">\n' % page_url(rec["slug"], "ar")
 
     icon, field_ar = FIELDS.get(rec.get("field"), ("📰", "خبر"))
+    ui = UI.get(code, UI["en"])
+    field_label = field_ar if code == "ar" else FIELD_EN.get(rec.get("field"), "News")
+    when = "%s · %s %s" % (local_date(rec.get("published_at"), code),
+                            local_time(rec.get("published_at")), ui["byline"])
     img = rec.get("image") or {}
     vid = rec.get("video") or {}
 
@@ -598,8 +654,8 @@ def render_page(rec, code, all_langs, feed_stamp):
         "dek": esc(body.get("dek") or ""), "url": url, "alts": alts,
         "ogimage": ('<meta property="og:image" content="%s">\n' % esc(img.get("src"))) if img.get("src") else "",
         "ld": render_jsonld(rec, body, code, all_langs),
-        "field": "%s %s" % (icon, field_ar),
-        "when": esc(rec.get("published_human") or ""),
+        "field": "%s %s" % (icon, field_label),
+        "when": esc(when),
     })
 
     if vid.get("id"):
@@ -616,22 +672,28 @@ def render_page(rec, code, all_langs, feed_stamp):
     if body.get("dek"):
         parts.append('  <p class="dek">%s</p>\n' % esc(body["dek"]))
     n_src_page = len({eTLD1(s.get("url") or "") for s in body.get("sources") or []})
+    if code == "ar":
+        src_label = ar_count(n_src_page, ui["sources_one"], ui["sources_few"], ui["sources_many"])
+    else:
+        src_label = ui["sources_one"] if n_src_page == 1 else ("%d %s" % (n_src_page, ui["sources_many"]))
     parts.append('  <p class="meta">%s · <span class="srccount">%s</span></p>\n'
-                 % (esc(rec.get("published_human") or ""), ar_count(n_src_page, "مصدر واحد", "مصادر", "مصدرًا")))
+                 % (esc(when), esc(src_label)))
 
     for para in body.get("body") or []:
         parts.append("  <p>%s</p>\n" % esc(para))
 
     if img.get("src"):
+        img_alt = (img.get("alt_i18n") or {}).get(code) or img.get("alt") or ""
+        img_credit = (img.get("credit_i18n") or {}).get(code) or img.get("credit") or ""
         parts.append("""  <figure class="photo">
     <img src="%(src)s" alt="%(alt)s" loading="lazy">
     <figcaption>%(alt)s — %(credit)s · <a href="%(page)s" rel="noopener nofollow" target="_blank">%(license)s</a></figcaption>
   </figure>
-""" % {"src": esc(img["src"]), "alt": esc(img.get("alt") or ""), "credit": esc(img.get("credit") or ""),
+""" % {"src": esc(img["src"]), "alt": esc(img_alt), "credit": esc(img_credit),
        "page": esc(img.get("source_page") or img.get("src")), "license": esc(img.get("license") or "")})
 
     if body.get("numbers"):
-        parts.append('  <div class="numbers"><h2>الأرقام</h2><table>\n')
+        parts.append('  <div class="numbers"><h2>%s</h2><table>\n' % esc(ui["numbers"]))
         for n in body["numbers"]:
             parts.append("    <tr><th>%s</th><td>%s</td></tr>\n" % (esc(n.get("label")), esc(n.get("value"))))
         parts.append("  </table></div>\n")
@@ -646,34 +708,43 @@ def render_page(rec, code, all_langs, feed_stamp):
        "outlet": esc(q.get("outlet") or "")})
 
     if body.get("angle"):
-        parts.append('  <section class="angle"><h2>زاوية «%s»</h2><p>%s</p></section>\n'
-                     % (BRAND, esc(body["angle"])))
+        angle_head = (ui["angle"] % BRAND) if code == "ar" else ui["angle"]
+        parts.append('  <section class="angle"><h2>%s</h2><p>%s</p></section>\n'
+                     % (esc(angle_head), esc(body["angle"])))
 
     if body.get("context"):
-        parts.append('  <section class="context"><h2>الخلفية</h2>')
+        parts.append('  <section class="context"><h2>%s</h2>' % esc(ui["context"]))
         for para in body["context"]:
             parts.append("<p>%s</p>" % esc(para))
         parts.append("</section>\n")
 
-    parts.append('  <section class="sources"><h2>المصادر</h2><ul>\n')
+    parts.append('  <section class="sources"><h2>%s</h2><ul>\n' % esc(ui["sources"]))
     for s in body.get("sources") or []:
         parts.append('    <li><a href="%s" rel="noopener nofollow" target="_blank">%s</a> <span class="dim">%s</span></li>\n'
                      % (esc(s.get("url")), esc(s.get("title") or s.get("outlet") or ""), esc(s.get("outlet") or "")))
     parts.append("  </ul></section>\n")
 
     if others:
-        parts.append('  <nav class="langs"><span>نفس الخبر بلغات تانية:</span> ')
-        parts.append(" · ".join('<a href="../%s/" hreflang="%s" lang="%s">%s</a>' % (c, c, c, LANG_NAMES[c])
-                                for c in others))
+        parts.append('  <nav class="langs"><span>%s</span> ' % esc(ui["langs_nav"]))
+        def _alt_href(c):
+            return "../" if c == "ar" else "../%s/" % c
+        parts.append(" · ".join('<a href="%s" hreflang="%s" lang="%s">%s</a>'
+                                % (_alt_href(c), c, c, LANG_NAMES[c]) for c in others))
         parts.append("</nav>\n")
 
     parts.append("""</main>
 <footer class="bottom"><div class="wrap">
-  <p>%(brand)s — صفحة لكل خبر مهم، مكتوبة بالعربي أول، بمصادرها وزاويتنا. النشر آلي من محرّك الترندات، والتحرير بمراجعة بشرية.</p>
-  <p><a href="../">الصفحة الرئيسية</a> · <a href="../about.html">عن الموقع</a> · <a href="../sitemap.xml">خريطة الموقع</a></p>
+  <p>%(foot)s</p>
+  <p><a href="%(home)s">%(home_label)s</a> · <a href="%(about)s">%(about_label)s</a></p>
 </div></footer>
 </body></html>
-""" % {"brand": BRAND})
+""" % {"brand": BRAND,
+       "foot": ("صفحة لكل خبر مهم، مكتوبة بالعربي أول، بمصادرها وزاويتنا." if code == "ar" else
+                "Every story gets a page: Arabic first, then the languages that clear the same gate."),
+       "home": "../" if code == "ar" else "../../",
+       "home_label": "الصفحة الرئيسية" if code == "ar" else "Front page",
+       "about": "../about.html" if code == "ar" else "../../about.html",
+       "about_label": "عن الموقع" if code == "ar" else "About"})
     return "".join(parts)
 
 
@@ -700,7 +771,7 @@ def render_board(recs, feed_stamp, stats):
 <body>
 <header class="top"><div class="wrap">
   <a class="brand" href="./">%(brand)s</a>
-  <span class="stamp">آخر تحديث %(stamp)s</span>
+  <span class="stamp">آخر فيد من المحرّك %(stamp)s</span>
 </div></header>
 <main class="wrap">
   <p class="intro">صفحة لكل حدث يستاهل، مش لكل خبر. كل صفحة بتمر ببوابة: عنوان عربي حقيقي، مصدرين مستقلين على الأقل، مفيش تغطية سابقة عندنا، وزاوية مكتوبة عندنا. اللي ما يعدّيش البوابة ما ينشرش.</p>
@@ -864,7 +935,12 @@ def cmd_build(args):
     }
     stamp = ""
     if feed.get("generated_at"):
-        stamp = feed["generated_at"].replace("T", " ").replace("Z", " UTC")
+        try:
+            utc = dt.datetime.fromisoformat(feed["generated_at"].replace("Z", "+00:00"))
+            cairo = utc.astimezone(dt.timezone(dt.timedelta(hours=2)))
+            stamp = "%s · %s" % (local_date(cairo.isoformat(), "ar"), cairo.strftime("%H:%M"))
+        except Exception:
+            stamp = feed["generated_at"].replace("T", " ").replace("Z", " UTC")
     write("index.html", render_board(published, stamp, stats))
     write("about.html", render_about(published, stats))
     write("feed.xml", render_feed(published))
