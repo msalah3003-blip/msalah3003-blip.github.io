@@ -540,6 +540,32 @@ def load_editorial():
 
 QUOTE_AUDIT = {}
 
+PUBLISHED_TITLES = []  # (slug, published_at, token set) of records already out
+
+
+def _toks(t):
+    t = re.sub(r"[«»\"'’‘“”\[\](){}<>.,،؛;:!?؟…ـ\-–—/\\|*_]+", " ", t or "")
+    return {w for w in t.split() if len(w) > 2}
+
+
+def duplicate_of(rec, title):
+    """Slug of an earlier-published page whose Arabic title is the same story."""
+    mine = _toks(title)
+    if not mine:
+        return None
+    for slug, when, toks in PUBLISHED_TITLES:
+        if slug == rec.get("slug"):
+            continue
+        if (rec.get("published_at") or "") <= (when or ""):
+            continue
+        inter = mine & toks
+        if not inter:
+            continue
+        j = len(inter) / len(mine | toks)
+        if j >= 0.6:
+            return slug
+    return None
+
 # Two domains, one newsroom: these count as a single source, not two.
 PUBLISHER = {
     "ajnet.me": "aljazeera.net",
@@ -606,6 +632,10 @@ def gate_record(rec, queue):
             bad.append("no_own_angle")
         if not (body.get("quote") or {}).get("url"):
             bad.append("no_quote_link")
+        if code == "ar":
+            dup = duplicate_of(rec, body.get("title") or "")
+            if dup:
+                bad.append("duplicate_of_published:" + dup)
         if QUOTE_AUDIT.get((slug, code, "quote")) in ("NOT_FOUND", "unverified_fetch"):
             bad.append("quote_not_verbatim")
         if QUOTE_AUDIT.get((slug, code, "body")) == "BODY_OVERLAP":
@@ -850,9 +880,11 @@ def render_board(recs, feed_stamp, stats):
             t = (rec.get("published_at") or "")[11:16]
             langs = [c for c in (rec.get("langs") or {})]
             out.append("""  <article class="card">
-    <a href="%(slug)s/"><h3>%(title)s</h3></a>
+    <a class="cardlink" href="%(slug)s/">
+    <h3>%(title)s</h3>
     <p class="sum">%(dek)s</p>
     <p class="meta"><span class="field">%(icon)s %(field)s</span> · <time datetime="%(iso)s">%(time)s</time> · <span class="srccount">%(srclabel)s</span>%(langs)s</p>
+    </a>
   </article>
 """ % {"slug": esc(rec["slug"]), "title": esc(body["title"]), "dek": esc(body.get("dek") or ""),
        "icon": icon, "field": field_ar, "time": esc(t), "iso": esc(rec.get("published_at") or ""),
@@ -972,6 +1004,9 @@ def cmd_build(args):
     if os.path.exists(qp):
         queue = json.load(open(qp, encoding="utf-8"))
     recs = load_editorial()
+    PUBLISHED_TITLES[:] = [(r.get("slug"), r.get("published_at"),
+                            _toks((r.get("langs", {}).get("ar") or {}).get("title") or ""))
+                           for r in recs]
     published = []
     rejected = []
     for rec in recs:
