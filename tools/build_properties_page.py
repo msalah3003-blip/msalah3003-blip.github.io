@@ -89,7 +89,9 @@ for kind, label in SECTIONS:
     if not rows:
         continue
     body.append('<h2>%s <span class="count">%d</span></h2>' % (label, len(rows)))
-    body.append("".join(card(p) for p in rows))
+    # Two columns from 1000px: a directory of this many entries exists to be scanned, and one
+    # column of tall cards showed three per screen.
+    body.append('<div class="pgrid">' + "".join(card(p) for p in rows) + '</div>')
     sections_written += 1
     # slot a sat between the sites and the blogs on the hand-built page
     if kind == "site":
@@ -104,7 +106,7 @@ stamp = datetime.now(timezone.utc).replace(microsecond=0).isoformat().replace("+
 # written, so the number on the page and the number of cards can never disagree.
 counts = dict((kind, sum(1 for p in props if (p.get("kind") or "site") == kind)) for kind, _ in SECTIONS)
 COMPACT = ('<style>'
-           '.pcard{padding:12px 16px;margin:0 0 10px}'
+           '.pcard{padding:12px 16px;margin:0 0 10px}@media(min-width:1000px){.pgrid{display:grid;grid-template-columns:1fr 1fr;gap:10px;align-items:start}.pgrid .pcard{margin:0}}'
            '.pcard h3{margin:0 0 4px;font-size:1.02rem;line-height:1.4}'
            '.pcard .subj{margin:0 0 6px;font-size:.92rem;line-height:1.5;opacity:.9}'
            '.pcard .meta{margin:0;font-size:.8rem;opacity:.7}'
