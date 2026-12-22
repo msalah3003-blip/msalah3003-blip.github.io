@@ -20,6 +20,18 @@ ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
 SKIP_DIRS = {".git", "node_modules", "_site", "_src", "assets", "data", "go"}
 REFRESH = re.compile(r"<meta[^>]+http-equiv=[\"\']refresh[\"\']", re.I)
 NOINDEX = re.compile(r'<meta[^>]+name=["\']robots["\'][^>]*content=["\'][^"\']*noindex', re.I)
+# A page whose canonical points at a different URL is a duplicate of that page.
+# Listing both spends crawl budget on a URL the site itself says is not the one.
+CANON = re.compile(r'<link[^>]+rel=["\']canonical["\'][^>]*href=["\']([^"\']+)', re.I)
+
+
+def canon_url(u):
+    """Compare canonicals the way a crawler does: /x/ and /x/index.html are one URL."""
+    u = u.split("#")[0].split("?")[0].rstrip("/")
+    if u.endswith("/index.html"):
+        u = u[: -len("/index.html")]
+    return u
+
 
 
 def ensure_full_history():
@@ -76,6 +88,7 @@ def main():
     ensure_full_history()
     entries = []
     skipped_noindex = 0
+    skipped_dup = []
     for dirpath, dirnames, filenames in os.walk(ROOT):
         dirnames[:] = [d for d in dirnames if d not in SKIP_DIRS and not d.startswith(".git")]
         for name in filenames:
@@ -95,6 +108,14 @@ def main():
                 url = f"{BASE}/{url_path}/" if url_path else f"{BASE}/"
             else:
                 url = f"{BASE}/{rel}"
+            cm = CANON.search(head)
+            if cm:
+                target = cm.group(1).strip()
+                if target.startswith("/"):
+                    target = BASE + target
+                if target.startswith(BASE) and canon_url(target) != canon_url(url):
+                    skipped_dup.append(url)
+                    continue
             lastmod = git_date(rel)
             if not lastmod:
                 import datetime
@@ -115,7 +136,9 @@ def main():
     out = os.path.join(ROOT, "sitemap.xml")
     with open(out, "w", encoding="utf-8") as fh:
         fh.write("\n".join(lines) + "\n")
-    print(f"sitemap.xml written: {len(entries)} URLs ({skipped_noindex} noindex pages skipped)")
+    print(f"sitemap.xml written: {len(entries)} URLs ({skipped_noindex} noindex pages skipped, {len(skipped_dup)} duplicate-canonical pages skipped)")
+    for u in skipped_dup[:40]:
+        print("  dup-canonical:", u)
 
 
 if __name__ == "__main__":
