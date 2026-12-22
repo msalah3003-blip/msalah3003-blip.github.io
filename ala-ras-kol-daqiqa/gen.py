@@ -262,6 +262,25 @@ def bing_news(query, lang, count=12):
     return out, None
 
 
+DF = {}
+
+def load_df(feed_path):
+    """Document frequency over the engine's own headline pool: a word half the pool uses is not evidence."""
+    global DF
+    cand = os.path.join(os.path.dirname(os.path.abspath(feed_path)), "rss-latest.json")
+    if not os.path.exists(cand):
+        return
+    try:
+        rows = json.load(open(cand, encoding="utf-8"))
+    except Exception:
+        return
+    df = {}
+    for r in rows:
+        for w in set(norm_words(r.get("title") or "", r.get("lang") or "ar")):
+            df[w] = df.get(w, 0) + 1
+    DF = df
+
+
 def pick_sources(headlines, subject_words, lang, min_overlap=1, limit=6):
     """Independent outlets covering the same event in one language."""
     seen = set()
@@ -271,8 +290,12 @@ def pick_sources(headlines, subject_words, lang, min_overlap=1, limit=6):
         if not dom or dom in seen or dom in AGGREGATORS:
             continue
         words = set(norm_words(h["title"], lang))
-        overlap = len(words & subject_words)
+        shared = words & subject_words
+        overlap = len(shared)
         if overlap < min_overlap:
+            continue
+        distinctive = [w for w in shared if DF.get(w, 99) <= 5]
+        if DF and not distinctive:
             continue
         seen.add(dom)
         picked.append({
@@ -331,6 +354,7 @@ def discover(row, feed_langs):
 
 def cmd_sources(args):
     feed = load_feed(args.feed)
+    load_df(args.feed)
     rows = candidates(feed)
     ledger = dedupe_ledger(feed)
     mine = {}
@@ -349,6 +373,8 @@ def cmd_sources(args):
     def drop(reason):
         stats["dropped"][reason] = stats["dropped"].get(reason, 0) + 1
 
+    rows.sort(key=lambda r: (r.get("score") or 0), reverse=True)
+    rows = rows[:int(os.environ.get("RASDAQ_MAX_ITEMS", "14"))]
     for row in rows:
         ok, why = ar_title_ok(row)
         if row["verdict"] == "TAKEN":
@@ -401,16 +427,21 @@ def cmd_sources(args):
                                          "components": {k: (v or {}).get("score") for k, v in (row.get("components") or {}).items()}}})
     stats["demand_in"] = len(demand_rows)
     stats["demand_passed"] = 0
+    seen_hashes = {q["title_hash"] for q in stats["queue"]}
     for row in demand_rows:
         q_ar = row["title_ar"] if len(norm_words(row["title_ar"], "ar")) >= 3 else ""
         if not q_ar:
             drop("demand_no_arabic_query")
+            continue
+        if title_hash(q_ar) in seen_hashes:
+            drop("demand_duplicate_of_item")
             continue
         found = {"ar": {"query": q_ar, "sources": pick_sources(bing_news(q_ar, "ar")[0], set(norm_words(q_ar, "ar")), "ar", min_overlap=2)}}
         if len({s["domain"] for s in found["ar"]["sources"]}) < 2:
             drop("demand_ar_sources_below_two")
             continue
         stats["demand_passed"] += 1
+        seen_hashes.add(title_hash(q_ar))
         stats["queue"].append({
             "kind": "demand",
             "needs_editorial_title": False,
@@ -429,6 +460,7 @@ def cmd_sources(args):
     for q in stats["queue"]:
         for c in q["languages_ok"]:
             stats["passed_langs"][c] = stats["passed_langs"].get(c, 0) + 1
+    os.makedirs(os.path.join(HERE, "data"), exist_ok=True)
     out = os.path.join(HERE, "data", "queue.json")
     with open(out, "w", encoding="utf-8") as f:
         json.dump(stats, f, ensure_ascii=False, indent=1)
@@ -853,6 +885,7 @@ def cmd_build(args):
             "first_published": rec.get("published_at"),
             "langs": sorted(rec["langs"].keys()),
         }
+    os.makedirs(os.path.dirname(lp), exist_ok=True)
     with open(lp, "w", encoding="utf-8") as f:
         json.dump(led, f, ensure_ascii=False, indent=1)
 
@@ -930,6 +963,7 @@ def cmd_status(args):
         "state_reason": reason,
         "runs": runs,
     }
+    os.makedirs(os.path.dirname(sp), exist_ok=True)
     with open(sp, "w", encoding="utf-8") as f:
         json.dump(status, f, ensure_ascii=False, indent=1)
     print(json.dumps({k: v for k, v in status.items() if k != "runs"}, ensure_ascii=False, indent=1))
