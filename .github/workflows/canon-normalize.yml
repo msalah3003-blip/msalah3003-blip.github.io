@@ -1,0 +1,40 @@
+name: canon normalize
+
+# A page's canonical should name the page, not its file: /x/index.html and /x/
+# are one page, and the rest of the estate writes the directory form. This runs
+# the normaliser and commits what it changed. It triggers only on the normaliser
+# itself, so its own commit cannot re-trigger it.
+on:
+  push:
+    paths:
+      - '.github/normalize_canonicals.py'
+      - '.github/workflows/canon-normalize.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: canon-normalize
+  cancel-in-progress: false
+
+jobs:
+  normalize:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Rewrite self-canonical /index.html URLs to the directory form
+        run: python3 .github/normalize_canonicals.py
+
+      - name: Commit when it changed
+        run: |
+          if git diff --quiet; then
+            echo "nothing to normalize"
+            exit 0
+          fi
+          git config user.name "canon-bot"
+          git config user.email "canon-bot@users.noreply.github.com"
+          git add -A
+          git commit -m "canonical: name the page, not its file"
+          git push
