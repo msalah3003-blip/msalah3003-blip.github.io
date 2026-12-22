@@ -69,8 +69,14 @@ for kind, label in SECTIONS:
     body.append("".join(card(p) for p in rows))
 
 stamp = datetime.now(timezone.utc).replace(microsecond=0).isoformat().replace("+00:00", "Z")
-note = ('<p class="meta">آخر توليد: <bdi dir="ltr">%s</bdi> · عدد المواقع في الفهرس: %d</p>'
-        % (stamp, len(props)))
+# The page needs a heading of its own: the template's <main> content is not copied, so without this
+# the generated page shipped with no h1 at all. The counts are read off the rows that are about to be
+# written, so the number on the page and the number of cards can never disagree.
+counts = dict((kind, sum(1 for p in props if (p.get("kind") or "site") == kind)) for kind, _ in SECTIONS)
+note = ('<h1 style="font-size:1.7rem;margin:0 0 10px">فهرس المواقع</h1>'
+        '<p class="meta">%s · إجمالي الفهرس: <b>%d</b> · آخر توليد: <bdi dir="ltr">%s</bdi></p>'
+        % (" · ".join("%s: <b>%d</b>" % (label, counts.get(kind, 0)) for kind, label in SECTIONS),
+           len(props), stamp))
 page = head + note + "\n".join(body) + tail
 open(out_path, "w", encoding="utf-8").write(page)
 print("wrote %s: %d cards from %d properties (topics known for %d)"
