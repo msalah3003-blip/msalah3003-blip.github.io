@@ -36,7 +36,12 @@ jobs:
         # how a generated section ends up built and never announced.
         run: python3 .github/gen_sitemap_index.py --dry-run
       - name: Commit when it changed
+        # main moves under this job: several agents push pages in bursts, so a
+        # plain `git push` loses the race and the whole regen goes red while the
+        # sitemap it produced is never committed. On a rejected push, sync with
+        # main, regenerate against what main now holds, and try again.
         run: |
+          set -euo pipefail
           if git diff --quiet -- sitemap.xml sitemaps/main.xml; then
             echo "sitemaps unchanged"
             exit 0
@@ -47,4 +52,19 @@ jobs:
           git config user.email "sitemap-bot@users.noreply.github.com"
           git add sitemap.xml sitemaps/main.xml
           git commit -m "sitemap: regenerate root sitemap from the pages on disk"
-          git push
+          for attempt in 1 2 3; do
+            if git push; then
+              echo "pushed on attempt $attempt"
+              exit 0
+            fi
+            echo "::warning::push rejected on attempt $attempt; syncing with main and regenerating"
+            git fetch --quiet origin main
+            git rebase --autostash origin/main || { git rebase --abort || true; }
+            python3 .github/gen_sitemap.py
+            python3 .github/gen_main_sitemap.py
+            git add sitemap.xml sitemaps/main.xml
+            git commit -m "sitemap: regenerate root sitemap from the pages on disk" || true
+            sleep 10
+          done
+          echo "::error::could not push the regenerated sitemap after 3 attempts"
+          exit 1
