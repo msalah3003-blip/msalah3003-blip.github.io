@@ -88,6 +88,8 @@ def main():
             continue
         s = open(p, encoding="utf-8").read()
         if MARK in s:
+            if check:
+                continue  # already carries the bar
             s = re.sub(r'<div class="ow-find".*?</script>\n?', '', s, count=1, flags=re.S)
         m = re.search(r"<(ul|ol)[^>]*>", s)
         anchor = None
@@ -110,6 +112,23 @@ def main():
                     anchor = mm.start()
                     break
         if anchor is None:
+            missing.append(p)
+            continue
+        # Guard: the bar must sit on the page's main list, not on a side block
+        # that happens to match the selector. Two pages shipped with the bar on
+        # a three-item promo list before this check existed.
+        def anchored_lis(fragment):
+            return len([m for m in re.finditer(r"<li[^>]*>(.*?)</li>", fragment, re.S) if "<a " in m.group(1)])
+
+        lists = []
+        for mm in re.finditer(r"<(ul|ol)[^>]*>", s):
+            tail = s[mm.start():]
+            end = tail.find("</" + mm.group(1) + ">")
+            lists.append(anchored_lis(tail[: end if end > 0 else len(tail)]))
+        biggest = max(lists) if lists else 0
+        scoped = anchored_lis(s[anchor: s.find("</ul>", anchor) + 5]) if "</ul>" in s[anchor:] else 0
+        if biggest and scoped < biggest * 0.7:
+            print(f"refused {p}: the scoped list has {scoped} linked items, the page's biggest has {biggest}")
             missing.append(p)
             continue
         block = BLOCK.format(scope=scope)
