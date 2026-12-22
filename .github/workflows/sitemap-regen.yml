@@ -30,6 +30,11 @@ jobs:
         run: python3 .github/gen_sitemap.py
       - name: Merge every section sitemap into sitemaps/main.xml
         run: python3 .github/gen_main_sitemap.py
+      - name: Report sections the index cannot list
+        # The index is built from section sitemaps. A section that publishes
+        # pages without one is in the root sitemap but invisible here, which is
+        # how a generated section ends up built and never announced.
+        run: python3 .github/gen_sitemap_index.py --dry-run
       - name: Commit when it changed
         run: |
           if git diff --quiet -- sitemap.xml sitemaps/main.xml; then
