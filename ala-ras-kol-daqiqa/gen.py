@@ -538,6 +538,28 @@ def load_editorial():
     return recs
 
 
+QUOTE_AUDIT = {}
+
+
+def load_quote_audit(run=False):
+    """Verbatim-quote audit: {slug,lang -> status}. Run the checker when asked."""
+    global QUOTE_AUDIT
+    if run:
+        try:
+            import quotecheck
+            rows = quotecheck.check_all()
+        except Exception as e:
+            print("quotecheck unavailable: %s" % e)
+            rows = []
+    else:
+        rows = []
+        p = os.path.join(HERE, "data", "quote-audit.json")
+        if os.path.exists(p):
+            rows = json.load(open(p, encoding="utf-8"))
+    QUOTE_AUDIT = {(r["slug"], r["lang"]): r["status"] for r in rows}
+    return QUOTE_AUDIT
+
+
 def gate_record(rec, queue):
     """Every reason a record may not publish, per language. Empty list = publishable."""
     problems = []
@@ -569,6 +591,8 @@ def gate_record(rec, queue):
             bad.append("no_own_angle")
         if not (body.get("quote") or {}).get("url"):
             bad.append("no_quote_link")
+        if QUOTE_AUDIT.get((slug, code)) == "NOT_FOUND":
+            bad.append("quote_not_verbatim")
         if code != "ar" and body.get("translated_from_ar") is True:
             bad.append("translated_not_written")
         langs_out[code] = bad
@@ -903,6 +927,14 @@ def write(path, text):
 
 
 def cmd_build(args):
+    if not getattr(args, "no_quotecheck", False):
+        aud = load_quote_audit(run=True)
+        if aud:
+            bad = [k for k, v in aud.items() if v == "NOT_FOUND"]
+            print("quote audit: %d checked, %d not verbatim%s"
+                  % (len(aud), len(bad), (" -> " + ", ".join("%s/%s" % k for k in bad)) if bad else ""))
+    else:
+        load_quote_audit(run=False)
     feed = load_feed(args.feed)
     queue = {}
     qp = os.path.join(HERE, "data", "queue.json")
