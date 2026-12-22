@@ -58,6 +58,45 @@ def fetch_text(url):
     return text
 
 
+NGRAM = 10
+
+
+def _runs(body_words, src_words):
+    """Longest run of consecutive words our body shares with a source."""
+    if len(body_words) < NGRAM or len(src_words) < NGRAM:
+        return 0, ""
+    grams = {}
+    for i in range(len(src_words) - NGRAM + 1):
+        grams.setdefault(tuple(src_words[i:i + NGRAM]), i)
+    best, where = 0, ""
+    i = 0
+    while i <= len(body_words) - NGRAM:
+        g = tuple(body_words[i:i + NGRAM])
+        if g in grams:
+            j = grams[g]
+            n = NGRAM
+            while (i + n < len(body_words) and j + n < len(src_words)
+                   and body_words[i + n] == src_words[j + n]):
+                n += 1
+            if n > best:
+                best, where = n, " ".join(body_words[i:i + min(n, 14)])
+            i += max(1, n - NGRAM + 1)
+        else:
+            i += 1
+    return best, where
+
+
+def body_overlap(rec, body, texts):
+    """(longest shared run, snippet, url) across this page's sources."""
+    words = norm(" ".join(body.get("body") or [])).split()
+    best, snippet, url = 0, "", ""
+    for u, t in texts:
+        n, sn = _runs(words, norm(t).split())
+        if n > best:
+            best, snippet, url = n, sn, u
+    return best, snippet, url
+
+
 def check_all():
     rows = []
     for fn in sorted(glob.glob(os.path.join(HERE, "editorial", "*.json"))):
@@ -83,8 +122,11 @@ def check_all():
                 if nq and nq in norm(t):
                     found_in = u
                     break
+            manual = q.get("manual_verified") or None
             if found_in:
                 status = "verbatim"
+            elif not primary_ok and manual:
+                status = "verbatim_manual"
             elif not primary_ok:
                 status = "unverified_fetch"
             else:
@@ -92,6 +134,16 @@ def check_all():
             rows.append({"slug": rec["slug"], "lang": code, "status": status,
                          "quote": q.get("text")[:70], "speaker": q.get("speaker"),
                          "outlet": q.get("outlet"), "found_in": found_in})
+        for code, body in (rec.get("langs") or {}).items():
+            texts = []
+            for u in [s.get("url") for s in (body.get("sources") or []) if s.get("url")]:
+                t = fetch_text(u)
+                if len(t) >= 2500:
+                    texts.append((u, t))
+            n, snippet, url = body_overlap(rec, body, texts)
+            rows.append({"slug": rec["slug"], "lang": code, "kind": "body",
+                         "status": "BODY_OVERLAP" if n >= NGRAM else "body_clean",
+                         "longest_run": n, "snippet": snippet, "found_in": url})
     out = os.path.join(HERE, "data", "quote-audit.json")
     json.dump(rows, open(out, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
     return rows
@@ -100,10 +152,14 @@ def check_all():
 def main():
     strict = "--strict" in sys.argv
     rows = check_all()
-    bad = [r for r in rows if r["status"] == "NOT_FOUND"]
+    bad = [r for r in rows if r["status"] in ("NOT_FOUND", "unverified_fetch", "BODY_OVERLAP")]
     for r in rows:
-        print("%-9s %-42s %-3s %s" % (r["status"], r["slug"][:42], r["lang"], r["quote"][:60]))
-    unv = [r for r in rows if r["status"] == "unverified_fetch"]
+        if r.get("kind") == "body":
+            print("%-12s %-42s %-3s run=%-3s %s" % (r["status"], r["slug"][:42], r["lang"],
+                                                    r["longest_run"], r["snippet"][:50]))
+        else:
+            print("%-12s %-42s %-3s %s" % (r["status"], r["slug"][:42], r["lang"], r["quote"][:60]))
+    unv = [r for r in rows if r["status"] in ("unverified_fetch", "BODY_OVERLAP")]
     print("\n%d quotes checked, %d not found in their cited page, %d could not be fetched"
           % (len(rows), len(bad), len(unv)))
     if strict and bad:

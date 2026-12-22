@@ -556,7 +556,7 @@ def load_quote_audit(run=False):
         p = os.path.join(HERE, "data", "quote-audit.json")
         if os.path.exists(p):
             rows = json.load(open(p, encoding="utf-8"))
-    QUOTE_AUDIT = {(r["slug"], r["lang"]): r["status"] for r in rows}
+    QUOTE_AUDIT = {(r["slug"], r["lang"], r.get("kind") or "quote"): r["status"] for r in rows}
     return QUOTE_AUDIT
 
 
@@ -591,8 +591,15 @@ def gate_record(rec, queue):
             bad.append("no_own_angle")
         if not (body.get("quote") or {}).get("url"):
             bad.append("no_quote_link")
-        if QUOTE_AUDIT.get((slug, code)) == "NOT_FOUND":
+        if QUOTE_AUDIT.get((slug, code, "quote")) in ("NOT_FOUND", "unverified_fetch"):
             bad.append("quote_not_verbatim")
+        if QUOTE_AUDIT.get((slug, code, "body")) == "BODY_OVERLAP":
+            bad.append("body_copied_from_source")
+        tr = body.get("translation_of") or {}
+        if (body.get("quote") or {}).get("translated") and not tr.get("url"):
+            bad.append("translation_not_declared")
+        if tr.get("url") and tr["url"] not in {s.get("url") for s in srcs}:
+            bad.append("translation_source_not_cited")
         if code != "ar" and body.get("translated_from_ar") is True:
             bad.append("translated_not_written")
         langs_out[code] = bad
@@ -706,6 +713,15 @@ def render_page(rec, code, all_langs, feed_stamp):
         src_label = ui["sources_one"] if n_src_page == 1 else ("%d %s" % (n_src_page, ui["sources_many"]))
     parts.append('  <p class="meta">%s · <span class="srccount">%s</span></p>\n'
                  % (esc(when), esc(src_label)))
+
+    tr = body.get("translation_of") or {}
+    if tr.get("url"):
+        tr_txt = ("الصفحة دي مكتوبة بالعربي من تقرير %s بالإنجليزية — الأصل: "
+                  % esc(tr.get("outlet") or "")) if code == "ar" else \
+                 ("This page is written from the %s report in its original language — source: "
+                  % esc(tr.get("outlet") or ""))
+        parts.append('  <p class="meta transnote">%s<a href="%s" rel="nofollow noopener">%s</a></p>\n'
+                     % (tr_txt, esc(tr["url"]), esc(tr.get("outlet") or tr["url"])))
 
     for para in body.get("body") or []:
         parts.append("  <p>%s</p>\n" % esc(para))
