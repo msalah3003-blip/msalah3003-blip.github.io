@@ -230,67 +230,10 @@
 
 })();
 
-/* Extra ad networks: Adcash (pop / banner / in-page push, three separate zones)
- * and the HilltopAds popunder. Additions only: nothing above changes. */
-(function () {
-  try {
-    if (window.__owAdExtra) return;
-    window.__owAdExtra = 1;
-    var h = document.head || document.getElementsByTagName('head')[0];
-    if (!h) return;
-
-    var POP = '12579022';      /* one impression per visitor per day, 15s delay */
-    var BANNER = '12579038';
-    var PUSH = '12579030';
-    var placed = false;
-
-    function call(fn, opts) {
-      try {
-        if (window.aclib && typeof window.aclib[fn] === 'function') {
-          window.aclib[fn](opts);
-          return true;
-        }
-      } catch (e) {}
-      return false;
-    }
-
-    /* Banner and in-page push go in the ad-slot positions, called from a script
-     * element inside each slot so the network renders where the slot is. */
-    function placeSlots() {
-      if (placed) return;
-      var slots = [].slice.call(document.querySelectorAll('.ad-slot'));
-      if (!slots.length) return;
-      placed = true;
-      function inline(host, code) {
-        var s = document.createElement('script');
-        s.type = 'text/javascript';
-        s.text = code;
-        host.appendChild(s);
-      }
-      inline(slots[0], "try{aclib.runBanner({zoneId:'" + BANNER + "'})}catch(e){}");
-      inline(slots[1] || slots[0], "try{aclib.runInPagePush({zoneId:'" + PUSH + "',maxAds:1})}catch(e){}");
-    }
-
-    /* 1. Adcash library, once, in the head. */
-    var ac = document.createElement('script');
-    ac.id = 'aclib';
-    ac.type = 'text/javascript';
-    ac.src = '//acscdn.com/script/aclib.js';
-    ac.onload = function () {
-      call('runPop', { zoneId: POP });
-      placeSlots();
-    };
-    h.appendChild(ac);
-
-    /* 2. HilltopAds popunder and its referrer meta were removed on 20 Dec: it intercepted every
-     * click on the page, sending the reader to an ad before their destination. The Adcash pop
-     * (zone 12579022, once per visitor per day) stays and does not touch clicks. */
-
-    /* 4. If the page was already parsed when this runs, place the slots now. */
-    if (document.readyState === 'loading') {
-      document.addEventListener('DOMContentLoaded', placeSlots);
-    } else {
-      placeSlots();
-    }
-  } catch (e) {}
-})();
+/* Adcash was removed on 22 Dec 2026. This block loaded //acscdn.com/script/aclib.js, called
+ * runPop on zone 12579022 on every page load, and wrote runBanner 12579038 and runInPagePush
+ * 12579030 into the first two slots at runtime, which is why the zones never appeared in any
+ * page's HTML. Adcash rejected this site on 21 Dec 2026, so nothing in it could earn; the
+ * try/catch around every call swallowed each failure; and the pop-under was the most intrusive
+ * thing on the page for no return. Do not re-add it without a live, approved zone.
+ * Adsterra and Monetag are untouched: they serve and they are the only things that do. */
