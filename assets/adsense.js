@@ -185,10 +185,12 @@
         f.style.setProperty('inset', 'auto auto 12px auto', 'important');
         f.style.setProperty('top', 'auto', 'important');
         f.style.setProperty('right', 'auto', 'important');
-        f.style.setProperty('left', '50%', 'important');
+        // Docked at the bottom-left edge, not bottom-centre: centred, a card sat over the
+        // middle card of a row and covered its text and its link (22 Dec 2026).
+        f.style.setProperty('left', '12px', 'important');
         f.style.setProperty('bottom', '12px', 'important');
-        f.style.setProperty('transform', 'translateX(-50%) scale(0.5)', 'important');
-        f.style.setProperty('transform-origin', 'bottom center', 'important');
+        f.style.setProperty('transform', 'scale(0.45)', 'important');
+        f.style.setProperty('transform-origin', 'bottom left', 'important');
         // Keep the card one step below our close button so the button wins clicks.
         f.style.setProperty('z-index', '2147483646', 'important');
         f.setAttribute('data-ow-moved', '1');
@@ -209,7 +211,13 @@
   var main = document.querySelector('main') || document.querySelector('article');
   if (!main || count >= MAX_UNITS) return;
   var ps = [].slice.call(main.querySelectorAll('p')).filter(function (p) {
-    return (p.textContent || '').trim().length > 80;
+    if ((p.textContent || '').trim().length <= 80) return false;
+    // Never inside a card, a link, a list item or a nav. On /adawatik/ the fourth long
+    // paragraph on the page is inside a tool card, so the unit landed on top of the card's
+    // own text and its link (22 Dec 2026). An ad that covers the thing the reader came for
+    // is worse than no ad.
+    if (p.closest('a, .tool-card, .ccard, .pcard, li, nav, button, form')) return false;
+    return true;
   });
   if (ps.length < 8) return;
   if (main.getBoundingClientRect().height < 1600) return;
@@ -219,6 +227,7 @@
     if (!p || !p.parentNode || count >= MAX_UNITS) return;
     var y = p.getBoundingClientRect().bottom + window.pageYOffset;
     if (!farEnough(y, adTops())) return;
+    if (p.closest('a, .tool-card, .ccard, .pcard, li, nav, button, form')) return;
     var host = document.createElement('div');
     host.className = 'ow-inline-ad';
     host.style.margin = '22px auto';
