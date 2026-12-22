@@ -27,3 +27,26 @@ Mohamed, 17 Dec 2026 23:46: «ايوه املاهم مونيتاج حتي بان
 in-page push are allowed on our sites. The rule that still holds is Google's: a page carrying
 AdSense code must not carry a pop-under on the same page. `ad_gate.py adsense` lists any page
 that breaks it.
+
+## A filled .ad-slot is not an empty one
+
+The `.ad-slot` containers in the served pages carry **live Adsterra units** (728x90 and one
+300x250 on the front door). Their HTML comments still say they are empty until a zone id
+arrives. That text is stale, and on 22 Dec 2026 it cost a day of revenue: `assets/adsense.js`
+treated every `.ad-slot` as empty, put an AdSense unit inside the Adsterra one, and collapsed
+the host when AdSense reported unfilled, which it always does while the account is unapproved.
+Four live units were hidden by our own script until the guard below was added.
+
+`assets/adsense.js` now fills only slots that hold nothing of their own. A slot that already
+contains an iframe, or a script from `bauval.org`, `adsterra`, `highperformanceformat`,
+`profitablecpmgate` or `monetag`, is marked `data-ow-third-party="1"` and left entirely alone:
+no unit, no watch, no collapse. AdSense stays the fallback for empty slots and returns the day
+the account is approved.
+
+So, for anyone editing a page:
+
+- Never treat a `.ad-slot` as empty without looking inside it.
+- Never delete a slot because its comment says it is empty. Check the unit first.
+- The 1,199 pages carrying that stale comment were left alone on purpose: a thousand edits to
+  change a comment is a thousand chances to break a page. The correction lives here, and the
+  comment gets fixed in any file that is touched for another reason.
