@@ -30,6 +30,22 @@ for it in (feed.get("items") or []):
 
 tpl = open(tpl_path, encoding="utf-8").read()
 head = tpl[:tpl.index("<main>") + len("<main>")]
+
+# The template's <main> is not copied, so its ad slots would be lost with it. They carry real
+# Adsterra units, and a page regenerated without them loses four live ad positions - which is
+# exactly what happened on 22 Dec 2026. Pull them out of the template and put them back in the
+# generated body, in the places the hand-built page had them.
+def _slots(markup):
+    out = {}
+    for m in re.finditer(r'<div class="ad-slot ([^"]*)"[^>]*>.*?</div>', markup, re.S):
+        cls = m.group(1).split()[0]
+        out[cls] = m.group(0)
+    return out
+
+SLOTS = _slots(tpl)
+for _need in ("ad-slot-a", "ad-slot-in-article", "ad-slot-b"):
+    if _need not in SLOTS:
+        raise SystemExit("template lost its %s slot; refusing to write a page without it" % _need)
 tail = tpl[tpl.index("</main>"):]
 
 SECTIONS = [("site", "مواقع"), ("blog", "مدونات"), ("video", "قنوات فيديو")]
@@ -61,12 +77,20 @@ def card(p):
 
 
 body = []
+sections_written = 0
 for kind, label in SECTIONS:
     rows = [p for p in props if (p.get("kind") or "site") == kind]
     if not rows:
         continue
     body.append('<h2>%s <span class="count">%d</span></h2>' % (label, len(rows)))
     body.append("".join(card(p) for p in rows))
+    sections_written += 1
+    # slot a sat between the sites and the blogs on the hand-built page
+    if kind == "site":
+        body.append(SLOTS["ad-slot-a"])
+# in-article and b close the page, in that order, as they did before
+body.append(SLOTS["ad-slot-in-article"])
+body.append(SLOTS["ad-slot-b"])
 
 stamp = datetime.now(timezone.utc).replace(microsecond=0).isoformat().replace("+00:00", "Z")
 # The page needs a heading of its own: the template's <main> content is not copied, so without this
