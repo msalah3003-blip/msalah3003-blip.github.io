@@ -53,3 +53,27 @@ Blog: `https://ala-ras-kol-daqiqa.blogspot.com/` — blog id `304230293276102303
 - A failed run can leave a draft with the right title and an empty body. The
   script recognises that draft by title and fills it instead of creating a second
   post. Drafts count as "exists": never create blindly after a failure.
+
+## The confirm dialog is slower than 4 seconds (seen 23 Dec 2026)
+
+The publish click is accepted immediately, but the «هل تريد نشر المشاركة؟» dialog
+can take 8-12 seconds to appear. The script waits 4 seconds and then reports
+`confirm dialog missing after publish` — that failure does **not** mean the post
+published. It means the click landed and the dialog had not rendered yet.
+
+What to do when the script stops with that message:
+
+1. Open the posts list and read the post's state. «مسودة» means nothing published
+   and nothing is lost; «تم نشرها» means it is done.
+2. If it is «مسودة», open its edit link, click «نشر», then wait and read the page
+   again. Do not click «نشر» twice in a row.
+3. The dialog's buttons are **not** in the accessibility tree. Click «تأكيد» with JS:
+
+```js
+const sp = Array.from(document.querySelectorAll("span"))
+  .filter(e => e.innerText.trim() === "تأكيد" && e.getBoundingClientRect().width > 0);
+sp[0].closest("[role=button],button,div[jsaction]").click();
+```
+
+4. The posts list must then show one more published post, this title, «تم نشرها»,
+   and the Cairo date.
