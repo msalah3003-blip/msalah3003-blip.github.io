@@ -98,9 +98,14 @@ done
 [ "$READY" = "1" ] || die "editor never mounted a CodeMirror body (waited ~24s)"
 
 # 3. Title by real keystrokes (Blogger ignores synthetic value sets)
-AX="$(page_ax)"
-TREF="$(printf '%s' "$AX" | ref_of 'textbox "العنوان"')"
-[ -n "$TREF" ] || die "editor did not open (no title textbox)"
+TREF=""
+for i in 1 2 3 4 5 6 7 8; do
+  AX="$(page_ax)"
+  TREF="$(printf '%s' "$AX" | ref_of 'textbox "العنوان"')"
+  [ -n "$TREF" ] && break
+  sleep 3
+done
+[ -n "$TREF" ] || die "editor did not open (no title textbox after ~24s)"
 if [ -z "$DRAFT_URL" ]; then
 tools cloud_browser click --lease-id="$LEASE" --ref="$TREF" --json >/dev/null 2>&1
 sleep 1
