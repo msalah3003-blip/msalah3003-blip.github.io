@@ -22,6 +22,10 @@ EXTERNAL = [
     "molakhas/sitemap-pages.xml",
     "molakhas/sitemap-hubs.xml",
     "molakhas/sitemap-lessons.xml",
+    # 23 Dec: sites served from their own repositories, so the walk below cannot see them.
+    # Each is declared only when its sitemap answers live (live_elsewhere).
+    "brands/sitemap.xml",
+    "lisan/sitemap.xml",
 ]
 
 def children():
