@@ -300,6 +300,19 @@ def set_df(corpus_titles):
             _DF[w] = _DF.get(w, 0) + 1
 
 
+def dup_pair(a, b):
+    """Same story already published, said in different words. Two shared tokens
+    are enough when one of them is a rare name or number - OpenAI + wedding is
+    the OpenAI agent-wedding story however the headline is phrased."""
+    sh = (a or set()) & (b or set())
+    if len(sh) < 2:
+        return False
+    rare = [t for t in sh if _DF.get(t, 0) <= EVENT_DF_LIMIT]
+    if not rare:
+        return False
+    return any(re.match(r"^[A-Za-z][A-Za-z0-9\-\.]{2,}$", t) for t in rare) or len(sh) >= 3
+
+
 def cluster_sources_v2(sources):
     """Largest group of sources that describe one event. A pile of six sources
     that splits into three events is not six sources."""
@@ -773,7 +786,8 @@ def cmd_sources(args):
             drop("our_ledger")
             continue
         sig = entity_sig(row["title_ar"])
-        hit = next((s for s, ps in pub_sigs if same_event(sig, ps, df, n_titles)), None)
+        hit = next((s for s, ps in pub_sigs
+                    if same_event(sig, ps, df, n_titles) or dup_pair(sig, ps)), None)
         if hit:
             drop("duplicate_of_estate_event")
             stats["same_event_hits"].append({"slug": row.get("slug_engine"), "same_event_as": hit})
@@ -833,6 +847,17 @@ def cmd_sources(args):
         _it["event_ok"] = len({eTLD1(x.get("url")) for x in _keep}) >= 2
         _it["event_kept"] = len(_keep)
         _it["event_groups"] = _groups
+        _dup = None
+        for _s in _srcs:
+            _ss = entity_sig(_s.get("title") or "")
+            _dup = next((_sl for _sl, _ps in pub_sigs if dup_pair(_ss, _ps)), None)
+            if _dup:
+                break
+        if _dup:
+            stats["queue"].pop()
+            drop("duplicate_of_estate_event")
+            stats["same_event_hits"].append({"slug": _it.get("slug"), "same_event_as": _dup})
+            continue
 
     # ---- demand + watchlist topics: same gate, different entry point
     demand_rows = []
@@ -897,6 +922,18 @@ def cmd_sources(args):
         _it["event_ok"] = len({eTLD1(x.get("url")) for x in _keep}) >= 2
         _it["event_kept"] = len(_keep)
         _it["event_groups"] = _groups
+        _dup = None
+        for _s in _srcs:
+            _ss = entity_sig(_s.get("title") or "")
+            _dup = next((_sl for _sl, _ps in pub_sigs if dup_pair(_ss, _ps)), None)
+            if _dup:
+                break
+        if _dup:
+            stats["queue"].pop()
+            stats["demand_passed"] -= 1
+            drop("demand_duplicate_event")
+            stats["same_event_hits"].append({"slug": _it.get("slug"), "same_event_as": _dup})
+            continue
 
     stats["passed_ar"] = len(stats["queue"])
     stats["passed_langs"] = {}
