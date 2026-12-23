@@ -158,11 +158,26 @@ AX="$(page_ax)"
 PREF="$(printf '%s' "$AX" | ref_of 'button "نشر"')"
 [ -n "$PREF" ] || die "no publish button"
 tools cloud_browser click --lease-id="$LEASE" --ref="$PREF" --json >/dev/null 2>&1
-sleep 4
-AX="$(page_ax)"
-CREF="$(printf '%s' "$AX" | ref_of 'button "تأكيد"')"
-[ -n "$CREF" ] || die "confirm dialog missing after publish - NOT retrying; check the post by hand"
-tools cloud_browser click --lease-id="$LEASE" --ref="$CREF" --json >/dev/null 2>&1
+
+# The confirm dialog can take 8-12 seconds to render, and its buttons are not in
+# the accessibility tree (only a JS query sees them). Poll for it - 20 seconds is
+# a ceiling, not a sleep - and click it the moment it is there. If it never shows
+# up the post stays a draft: fail loudly, never retry the publish, never create a
+# second post.
+CONFIRM_JS='const sp=Array.from(document.querySelectorAll("span")).filter(function(e){return e.innerText.trim()==="تأكيد" && e.getBoundingClientRect().width>0;});
+if(!sp.length) return {ok:false};
+var b=sp[0].closest("[role=button],button,div[jsaction]")||sp[0];
+b.click();
+return {ok:true};'
+CONFIRMED=0
+for i in 1 2 3 4 5 6 7 8 9 10; do
+ if tools cloud_browser execute-js --lease-id="$LEASE" --tab-id="${TAB:-1}" \
+  --script "$CONFIRM_JS" --json 2>&1 | grep -q '"ok":true'; then
+  CONFIRMED=1; break
+ fi
+ sleep 2
+done
+[ "$CONFIRMED" = "1" ] || die "confirm dialog never appeared within 20s after publish - NOT retrying; the post is still a draft, finish it by hand"
 sleep 7
 
 # 6. Prove it: posts list must show one more published post, this title, not مسودة, right date
