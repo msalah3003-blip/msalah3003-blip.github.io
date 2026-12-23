@@ -59,6 +59,19 @@ def main():
         covered.add(u.replace(base, "").split("/")[0])
     covered.discard("")
 
+    # A sitemap index may only list sitemaps. Google refuses a nested index while Bing tolerates it,
+    # which is the quiet way this breaks: everything looks fine from a browser.
+    nested = []
+    for child in children:
+        st, body = get(child)
+        if st == 200 and "<sitemapindex" in (body or ""):
+            nested.append(child)
+    if nested:
+        print("\nFAILED: %d children are themselves sitemap indexes. Google does not follow an index inside an index:" % len(nested))
+        for c in nested:
+            print("   ", c)
+        return 1
+
     if bad:
         print("\nFAILED: %d declared sitemaps do not answer. A crawler following the index gets a 404." % bad)
         return 1
