@@ -1,6 +1,6 @@
 {
  "schema": "empire.trends.delivery-report/2",
- "generated_at": "2026-12-23T07:38:08Z",
+ "generated_at": "2026-12-23T08:41:39Z",
  "for": "خط الإنتاج (hourly production line)",
  "why": "كل صف اتسلّم ومش مقفول، وحالته مقروءة من فيد المدونة نفسها في نفس البناء. صف مقفول بـwritten أو written_unsure مالوش داعي يتكتب تاني؛ اللي محتاج قرار هو handed_over_not_written وunchecked_feed_error.",
  "states": {
@@ -11,9 +11,11 @@
  },
  "feed_read": {
   "ok": [
+   "9amazon",
    "al-amak",
    "alqahira",
    "animal-world",
+   "architecture-engineer",
    "ashum",
    "atlas-almaa",
    "atlas-water",
@@ -24,15 +26,12 @@
    "lemaza-nansa",
    "little-hearts-world-tv",
    "mostaqbal-alalam",
+   "simple-science-explained",
    "tarikh-hadarat",
    "ulum-basita-science",
    "why-we-forget"
   ],
-  "failed": {
-   "simple-science-explained": "HTTP Error 429: Too Many Requests",
-   "architecture-engineer": "HTTP Error 429: Too Many Requests",
-   "9amazon": "HTTP Error 429: Too Many Requests"
-  }
+  "failed": {}
  },
  "count": 45,
  "rows": [
@@ -502,15 +501,15 @@
    "site": "architecture-engineer",
    "offered_at": "2026-12-11T04:55:25Z",
    "offers": 1,
-   "state": "unchecked_feed_error",
+   "state": "handed_over_not_written",
    "matched_title": null,
    "matched_url": null,
    "matched_published_at": null,
    "match": null,
    "match_score": null,
-   "feed_posts_read": 0,
-   "feed_error": "HTTP Error 429: Too Many Requests",
-   "note": "the feed did not load, so this row is not called unwritten: it is unchecked"
+   "feed_posts_read": 52,
+   "feed_error": null,
+   "note": "the feed was read and does not carry this row: the line did not write it"
   },
   {
    "topic_id": "t-e389e091a55e",
