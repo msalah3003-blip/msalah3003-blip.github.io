@@ -666,6 +666,10 @@ def load_editorial():
 
 QUOTE_AUDIT = {}
 
+# A single-story page earns its own URL only if it carries real reporting.
+# Below this many characters of body text the story belongs in a daily roundup.
+DEPTH_FLOOR = 1000
+
 PUBLISHED_TITLES = []  # (slug, published_at, token set) of records already out
 
 
@@ -765,6 +769,9 @@ def gate_record(rec, queue):
         angle = body.get("angle") or ""
         if len(angle) < 120:
             bad.append("no_own_angle")
+        bchars = sum(len(x or "") for x in (body.get("body") or []))
+        if bchars < DEPTH_FLOOR:
+            bad.append("below_depth_floor:%d" % bchars)
         if not (body.get("quote") or {}).get("url"):
             bad.append("no_quote_link")
         _q = body.get("quote") or {}
@@ -1169,15 +1176,28 @@ def cmd_build(args):
         problems, langs = gate_record(rec, queue)
         rec["_langs_ok"] = [c for c, bad in langs.items() if not bad]
         if problems or not rec["_langs_ok"]:
-            # A live page keeps its URL. An image that rotted after publication is
-            # reported loudly, but unpublishing a live page is worse than a broken
-            # picture: the gate blocks NEW pages, it never retracts an old one.
-            img_bad = [x for x in problems if x.startswith("image_unreachable")]
-            if img_bad and rec.get("slug") in ledger:
-                image_warnings.append({"slug": rec.get("slug"),
-                                       "problem": img_bad[0],
-                                       "url": (rec.get("image") or {}).get("src") or ""})
-                problems = [x for x in problems if not x.startswith("image_unreachable")]
+            # A live page keeps its URL. A rotted image or a body shorter than the
+            # floor is reported loudly, but unpublishing a live page is worse than
+            # fixing it later: the gate blocks NEW pages, it never retracts an old
+            # one. Everything else still rejects.
+            KEEP_LIVE = ("image_unreachable", "below_depth_floor")
+            live_bad = ([x for x in problems if x.startswith(KEEP_LIVE)]
+                        + [x for bad in langs.values() for x in bad if x.startswith(KEEP_LIVE)])
+            if live_bad and rec.get("slug") in ledger:
+                seen = set()
+                for x in live_bad:
+                    tag = x.split(":")[0]
+                    if tag in seen:
+                        continue
+                    seen.add(tag)
+                    image_warnings.append({"slug": rec.get("slug"), "problem": x,
+                                           "url": (rec.get("image") or {}).get("src") or ""})
+                problems = [x for x in problems if not x.startswith(KEEP_LIVE)]
+                langs = {c: [x for x in bad if not x.startswith(KEEP_LIVE)]
+                         for c, bad in langs.items()}
+                rec["_langs_ok"] = [c for c, bad in langs.items() if not bad]
+                if "ar" in rec["_langs_ok"]:
+                    problems = [x for x in problems if x != "no_arabic_page"]
                 if not problems and rec["_langs_ok"]:
                     rec["langs"] = {c: rec["langs"][c] for c in rec["_langs_ok"]}
                     published.append(rec)
@@ -1306,6 +1326,8 @@ def depth_summary(rows, today):
     today_rows = [r for r in rows if (r.get("published_at") or "")[:10] == today]
     return {
         "pages": len(vals),
+        "depth_floor": DEPTH_FLOOR,
+        "below_floor": len([v for v in vals if v < DEPTH_FLOOR]),
         "median_body_chars": mid,
         "median_page_chars": sorted(r.get("page_chars") or 0 for r in rows)[len(rows)//2],
         "min_body_chars": vals[0],
