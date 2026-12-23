@@ -158,7 +158,7 @@ if dropped:
 else:
     blocked_note = ""
 body = f'''
-<p class="crumb"><a href="/">عالم واحد</a> / فهرس المواقع</p>
+<p class="crumb"><a href="/book/all-channels.html">عالم واحد</a> / فهرس المواقع</p>
 <h1>فهرس المواقع: كل موقع، وموضوعه، وقاعدة نسب الموضوع إليه</h1>
 <p class="lead">هذه هي صفحة الفهرس: كل موقع في الشبكة، رابطه، والموضوع الذي يغطيه بكلماته، وعدد المواضيع التي نسبت إليها المحرك في آخر قراءة. والأرقام من ملف الترند المنشور، لا تقدير من عندنا.</p>
 <p class="meta">آخر توليد للملف: <bdi dir="ltr">{e(gen)}</bdi> · قُرئ في {TODAY} · عدد المواقع في الفهرس: {total}</p>
@@ -204,7 +204,7 @@ page = f'''<!DOCTYPE html>
 </head>
 <body>
 <header class="mast"><div class="wrap">
-<a class="brand" href="/">عالم واحد</a>
+<a class="brand" href="/book/all-channels.html">عالم واحد</a>
 <a class="nav" href="/trends/">نبض الترند</a>
 <a class="nav" href="/shop/">المتجر</a>
 <a class="nav" href="/about/">من نحن</a>
