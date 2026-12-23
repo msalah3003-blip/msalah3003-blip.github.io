@@ -16,6 +16,13 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 BASE = "https://msalah3003-blip.github.io/"
 OUT = os.path.join(ROOT, "sitemap_index.xml")
 SKIP = {"sitemap.xml", "sitemap_index.xml"}
+# خرائط مواقع شقيقة بتتقدم من ريبوهات تانية على نفس الدومين (مش موجودة في الريبو ده).
+# molakhas عنده خرائطه التلاتة بنفسه؛ من غير السطور دي الـindex ما بيعرفوش خالص.
+EXTERNAL = [
+    "molakhas/sitemap-pages.xml",
+    "molakhas/sitemap-hubs.xml",
+    "molakhas/sitemap-lessons.xml",
+]
 
 def children():
     found = []
@@ -76,6 +83,10 @@ def main():
     for name, pages in sections_without_a_map():
         print("::warning::/%s/ publishes %d pages but has no sitemap.xml, so the index cannot list it" % (name, pages))
     items = children()
+    for rel in EXTERNAL:
+        loc = BASE + rel
+        if loc not in {l for l, _ in items} and live_elsewhere(loc):
+            items.append((loc, datetime.date.today().isoformat()))
     have = {loc for loc, _ in items}
     kept = []
     if os.path.exists(OUT):
