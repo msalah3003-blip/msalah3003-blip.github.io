@@ -7,13 +7,15 @@ set -uo pipefail
 
 BLOG_ID="${BLOGPUB_BLOG_ID:-3042302932761023030}"
 LOG="${BLOGPUB_LOG:-/tmp/blogpublish.log}"
-LEASE=""; TITLE_FILE=""; HTML_FILE=""; EXPECT_DATE=""; DRY=0
+LEASE=""; TITLE_FILE=""; HTML_FILE=""; CM_SCRIPT=""; TITLE_INLINE=""; EXPECT_DATE=""; DRY=0
 
 while [ $# -gt 0 ]; do
   case "$1" in
     --lease) LEASE="$2"; shift 2;;
     --title-file) TITLE_FILE="$2"; shift 2;;
     --html-file) HTML_FILE="$2"; shift 2;;
+    --cm-script) CM_SCRIPT="$2"; shift 2;;   # workspace path to a JS file that sets the body
+    --title) TITLE_INLINE="$2"; shift 2;;       # or pass the title inline
     --expect-date) EXPECT_DATE="$2"; shift 2;;   # e.g. "23 ديسمبر"; default = today in Cairo
     --dry-run) DRY=1; shift;;
     *) echo "unknown arg: $1" >&2; exit 64;;
@@ -26,9 +28,9 @@ log() { printf '{"ts":"%s","result":"%s","title":"%s","reason":"%s"}\n' \
 die() { echo "BLOGPUB FAIL: $*" >&2; log fail "$*"; exit 2; }
 
 [ -n "$LEASE" ] || die "no --lease"
-[ -f "$TITLE_FILE" ] || die "title file not found: $TITLE_FILE"
-[ -f "$HTML_FILE" ] || die "html file not found: $HTML_FILE"
-TITLE="$(cat "$TITLE_FILE")"
+if [ -n "$TITLE_INLINE" ]; then TITLE="$TITLE_INLINE"; else
+  [ -f "$TITLE_FILE" ] || die "title file not found: $TITLE_FILE"; TITLE="$(cat "$TITLE_FILE")"; fi
+{ [ -n "$CM_SCRIPT" ] || [ -f "$HTML_FILE" ]; } || die "need --cm-script or --html-file"
 TITLE_SHORT="${TITLE:0:40}"
 [ -n "$TITLE" ] || die "empty title"
 
@@ -74,10 +76,16 @@ TREF="$(printf '%s' "$AX" | ref_of 'textbox "العنوان"')"
 [ -n "$TREF" ] || die "editor did not open (no title textbox)"
 tools cloud_browser click --lease-id="$LEASE" --ref="$TREF" --json >/dev/null 2>&1
 sleep 1
-tools cloud_browser form-input --lease-id="$LEASE" --tab-id="${TAB:-1}" --mode=keystrokes \
-  --value-file "$TITLE_FILE" --json >/dev/null 2>&1
+if [ -n "$TITLE_FILE" ] && [ -f "$TITLE_FILE" ]; then
+  tools cloud_browser form-input --lease-id="$LEASE" --tab-id="${TAB:-1}" --mode=keystrokes \
+    --value-file "$TITLE_FILE" --json >/dev/null 2>&1
+else
+  tools cloud_browser form-input --lease-id="$LEASE" --tab-id="${TAB:-1}" --mode=keystrokes \
+    --value "$TITLE" --json >/dev/null 2>&1
+fi
 
 # 4. Body: the compose editor is CodeMirror in HTML mode
+if [ -n "$CM_SCRIPT" ]; then CM_JS="$CM_SCRIPT"; else
 CM_JS="$(mktemp)"
 python3 - "$HTML_FILE" > "$CM_JS" <<'PY'
 import json, sys
@@ -93,7 +101,8 @@ print("""
 PY
 tools cloud_browser execute-js --lease-id="$LEASE" --tab-id="${TAB:-1}" --script-file "$CM_JS" --json 2>&1 \
   | grep -q '"ok":true' || die "could not set the body (CodeMirror missing?)"
-rm -f "$CM_JS"
+fi
+[ -n "$CM_SCRIPT" ] || rm -f "$CM_JS"
 sleep 1
 BODY_LEN="$(tools cloud_browser execute-js --lease-id="$LEASE" --tab-id="${TAB:-1}" \
   --script 'const w=document.querySelector(".CodeMirror"); return w&&w.CodeMirror?w.CodeMirror.getValue().length:0;' --json 2>&1 \
