@@ -77,6 +77,10 @@ def sections_without_a_map():
             continue
         if os.path.exists(os.path.join(d, "sitemap.xml")):
             continue
+        # A section can keep its map under sitemaps/<name>/sitemap.xml instead of beside its pages;
+        # that is a declared site, not a missing one, and the warning must not cry wolf about it.
+        if os.path.exists(os.path.join(ROOT, "sitemaps", name, "sitemap.xml")):
+            continue
         pages = sum(1 for _dp, _dn, fn in os.walk(d) for f in fn if f.endswith(".html"))
         if pages >= 10:  # a real section, not a utility directory with one page
             missing.append((name, pages))
