@@ -28,6 +28,7 @@ every check below passes, per language:
 
 import argparse
 import datetime as dt
+import email.utils
 import hashlib
 import html
 import json
@@ -253,14 +254,84 @@ def cluster_sources(title, sources, df=None, n=0):
         return pair, len(groups)
     return [], len(groups)
 
+def _pub_ts(s):
+    """Publication time of a source, or None when the feed gave no usable date."""
+    p = (s.get("published") or "").strip()
+    if not p:
+        return None
+    try:
+        return email.utils.parsedate_to_datetime(p).timestamp()
+    except Exception:
+        return None
+
+
+EVENT_MAX_DAYS = 3      # one event's coverage lands within a few days
+EVENT_JACCARD = 0.10    # shared vocabulary floor for two outlets' headlines
+EVENT_DF_LIMIT = 4      # a shared token this rare is specific, not topic filler
+
+
+def same_event_pair(a, b):
+    """Two outlets, one event. Needs a shared token rare enough to be specific
+    (a name, a place, a number) AND a headline that overlaps beyond topic words,
+    AND coverage inside a few days. Articles months apart on the same topic share
+    the topic words and nothing else - that is the case this rejects."""
+    ta, tb = _pub_ts(a), _pub_ts(b)
+    if ta is not None and tb is not None and abs(ta - tb) > EVENT_MAX_DAYS * 86400:
+        return False
+    sa, sb = entity_sig(a.get("title") or ""), entity_sig(b.get("title") or "")
+    sh = sa & sb
+    if not sh:
+        return False
+    if not any(_DF.get(t, 0) <= EVENT_DF_LIMIT for t in sh):
+        return False
+    jac = len(sh) / max(1, len(sa | sb))
+    return jac >= EVENT_JACCARD or len(sh) >= 3
+
+
+_DF = {}
+
+
+def set_df(corpus_titles):
+    """Document frequency of headline tokens across everything we have seen."""
+    global _DF
+    _DF = {}
+    for t in corpus_titles or []:
+        for w in entity_sig(t or ""):
+            _DF[w] = _DF.get(w, 0) + 1
+
+
+def cluster_sources_v2(sources):
+    """Largest group of sources that describe one event. A pile of six sources
+    that splits into three events is not six sources."""
+    srcs = list(sources or [])
+    if len(srcs) < 2:
+        return srcs, len(srcs)
+    groups = []
+    for s in srcs:
+        for g in groups:
+            if any(same_event_pair(s, o) for o in g):
+                g.append(s)
+                break
+        else:
+            groups.append([s])
+
+    def doms(items):
+        return len({x.get("domain") or eTLD1(x.get("url")) for x in items})
+
+    best = max(groups, key=lambda g: (doms(g), len(g)))
+    if doms(best) >= 2 and len(best) >= 2:
+        return best, len(groups)
+    return [], len(groups)
+
+
 def same_event_ok(title, sources, n_expected=None):
-    """Gate helper: the sources must describe one event, not just exist.
-    Pages with two or three sources are read by a human anyway; the trap is the
-    pile, so only four or more sources are clustered."""
+    """Gate helper: the sources must describe ONE event, not just exist, at any
+    source count. Two outlets writing about the same topic a month apart are two
+    events and zero sources."""
     srcs = sources or []
-    if len(srcs) < 4:
-        return True
-    keep, _ = cluster_sources(title, srcs)
+    if len(srcs) < 2:
+        return False
+    keep, _ = cluster_sources_v2(srcs)
     return len({eTLD1(x.get("url")) for x in keep}) >= 2
 
 
@@ -683,6 +754,7 @@ def cmd_sources(args):
             pub_titles.append(t)
             pub_sigs.append((r.get("slug"), entity_sig(t)))
     df = df_map([r["title_ar"] for r in rows] + pub_titles)
+    set_df([r["title_ar"] for r in rows] + pub_titles)
     n_titles = len(rows) + len(pub_titles)
     queue_sigs = []
     stats["same_event_hits"] = []
@@ -755,6 +827,12 @@ def cmd_sources(args):
                           for c, _, _ in LANGS},
             "languages_ok": langs_ok,
         })
+        _it = stats["queue"][-1]
+        _srcs = ((_it.get("languages") or {}).get("ar") or {}).get("sources") or []
+        _keep, _groups = cluster_sources_v2(_srcs)
+        _it["event_ok"] = len({eTLD1(x.get("url")) for x in _keep}) >= 2
+        _it["event_kept"] = len(_keep)
+        _it["event_groups"] = _groups
 
     # ---- demand + watchlist topics: same gate, different entry point
     demand_rows = []
@@ -813,6 +891,12 @@ def cmd_sources(args):
                           "es": {"query": "", "sources": []}, "fr": {"query": "", "sources": []}},
             "languages_ok": ["ar"],
         })
+        _it = stats["queue"][-1]
+        _srcs = ((_it.get("languages") or {}).get("ar") or {}).get("sources") or []
+        _keep, _groups = cluster_sources_v2(_srcs)
+        _it["event_ok"] = len({eTLD1(x.get("url")) for x in _keep}) >= 2
+        _it["event_kept"] = len(_keep)
+        _it["event_groups"] = _groups
 
     stats["passed_ar"] = len(stats["queue"])
     stats["passed_langs"] = {}
@@ -1743,6 +1827,14 @@ def cmd_build(args):
     all_recs = load_editorial()
     roundups = [r for r in all_recs if r.get("kind") == ROUNDUP_KIND]
     recs = [r for r in all_recs if r.get("kind") != ROUNDUP_KIND]
+    _corpus = []
+    for _r in all_recs:
+        for _s in (((_r.get("langs") or {}).get("ar") or {}).get("sources") or []):
+            _corpus.append(_s.get("title") or "")
+    for _it in ((queue or {}).get("queue") or []):
+        for _s in (((_it.get("languages") or {}).get("ar") or {}).get("sources") or []):
+            _corpus.append(_s.get("title") or "")
+    set_df(_corpus)
     check_images([((r.get("image") or {}).get("src") or "") for r in all_recs])
     bad_img = [u for u, c in IMAGE_CHECK.items() if not c.get("ok")]
     print("image check: %d checked, %d failing%s"
