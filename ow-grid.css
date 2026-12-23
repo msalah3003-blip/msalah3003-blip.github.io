@@ -68,6 +68,9 @@
 
 /* /en/ cards are heavy (avatar + name + kind + description + two buttons).
    At 390 a 170px card wraps the name to three lines and stacks the buttons,
-   so that grid stays one column on phones. The hub and all-channels cards are
-   light and keep two. Same shared file, different card weight. */
-@media(max-width:559px){[class~="hubgrid"].hubgrid{grid-template-columns:1fr}}
+   so that grid goes one column on phones. The hub's hubgrid is light
+   (icon + name) and carries ow-layout, so it keeps two columns. Same shared
+   file; the column count follows the card weight. */
+@media(max-width:559px){
+  [class~="hubgrid"].hubgrid:not([class~="ow-layout"]){grid-template-columns:1fr}
+}
