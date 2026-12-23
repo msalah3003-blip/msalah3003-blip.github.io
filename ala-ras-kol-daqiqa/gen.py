@@ -1116,8 +1116,10 @@ def render_page(rec, code, all_langs, feed_stamp):
     if TEMPLATE == "new":
         parts.append(_photo_block())
 
-    for para in body.get("body") or []:
+    for _i, para in enumerate(body.get("body") or []):
         parts.append("  <p>%s</p>\n" % esc(para))
+        if _i == 1:
+            parts.append(article_ad())
     if TEMPLATE != "new":
         parts.append(_photo_block())
 
@@ -1151,6 +1153,7 @@ def render_page(rec, code, all_langs, feed_stamp):
             parts.append("<p>%s</p>" % esc(para))
         parts.append("</section>\n")
 
+    parts.append(ART_AD_SCRIPT)
     parts.append('  <section class="sources"><h2>%s</h2><ul>\n' % esc(ui["sources"]))
     for s in body.get("sources") or []:
         parts.append('    <li><a href="%s" rel="noopener nofollow" target="_blank">%s</a> <span class="dim">%s</span></li>\n'
@@ -1411,6 +1414,44 @@ def ad_slot():
             '      <span class="adlabel">\u0625\u0639\u0644\u0627\u0646</span>\n'
             '      <div class="adunit">%s</div>\n'
             '    </aside>\n' % body)
+
+
+ART_AD_KEY = "32725961"   # Adsterra 300x250, approved for this domain
+
+
+ART_AD_SCRIPT = """<script>
+(function(){
+  var box=document.querySelector('.ad-inline'); if(!box) return;
+  var unit=box.querySelector('.adunit');
+  function hide(){ if(box.parentNode) box.parentNode.removeChild(box); }
+  function check(){
+    if(!unit || unit.children.length===0 || unit.offsetHeight<40){ hide(); return; }
+    setTimeout(function(){ if(!unit || unit.offsetHeight<40) hide(); }, 3000);
+  }
+  if(document.readyState==='complete') setTimeout(check,1200);
+  else window.addEventListener('load',function(){ setTimeout(check,1200); });
+})();
+</script>
+"""
+
+
+def article_ad():
+    """One banner inside the article, after the second paragraph. Labelled, never
+    above the headline and never inside a paragraph, and it hides itself when the
+    unit does not render so the reader never sees an empty box."""
+    if DEMO_AD:
+        body = ('<div class="demo-ad demo-ad-box">\u0645\u0633\u0627\u062d\u0629 \u0625\u0639\u0644\u0627\u0646 300&#215;250'
+                '<br><small>\u0639\u0631\u0636 \u062a\u062c\u0631\u064a\u0628\u064a</small></div>')
+    else:
+        body = ("""<script type="text/javascript">
+    atOptions = {'key' : '%s', 'format' : 'iframe', 'height' : 250, 'width' : 300, 'params' : {}};
+  </script>
+  <script type="text/javascript" src="//www.highperformanceformat.com/%s/invoke.js"></script>"""
+                % (ART_AD_KEY, ART_AD_KEY))
+    return ('  <aside class="ad-inline" aria-label="\u0625\u0639\u0644\u0627\u0646">\n'
+            '    <span class="adlabel">\u0625\u0639\u0644\u0627\u0646</span>\n'
+            '    <div class="adunit">%s</div>\n'
+            '  </aside>\n' % body)
 
 
 def css_version():
