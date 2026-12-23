@@ -42,3 +42,14 @@ Blog: `https://ala-ras-kol-daqiqa.blogspot.com/` — blog id `304230293276102303
   Check the list before publishing again.
 - **Wrong date.** Blog timezone lives in Settings → «التنسيق» → «المنطقة الزمنية».
   It must be «(GMT+02:00) القاهرة».
+
+## Notes from the first automated runs (23 Dec 2026)
+
+- The accessibility tree prints the title field as
+  `textbox "العنوان" value="..." [ref=nNNN]` — the value sits between the label and
+  the ref. A regex that expects `label [ref=` will never match it.
+- Blogger re-renders the editor shortly after it mounts and can wipe a value that
+  was set too early. The script sets, reads back, and retries up to three times.
+- A failed run can leave a draft with the right title and an empty body. The
+  script recognises that draft by title and fills it instead of creating a second
+  post. Drafts count as "exists": never create blindly after a failure.
