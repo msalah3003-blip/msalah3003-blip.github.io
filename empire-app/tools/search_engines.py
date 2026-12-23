@@ -34,7 +34,11 @@ BING_UA = ('Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 '
 GOOGLE_UA = BING_UA
 
 ROOT = Path(__file__).resolve().parents[2]
-MAIN_SITE = {'id': 'main', 'name': 'الموقع الرئيسي (github.io)', 'url': 'https://msalah3003-blip.github.io/'}
+# 23 Dec: the app's site-list entry points at the public index (/book/all-channels.html), never at the
+# private root. The crawl audit still reads the host itself, so audit_root keeps robots/sitemap/verify working.
+MAIN_SITE = {'id': 'main', 'name': 'الموقع الرئيسي (github.io)',
+             'url': 'https://msalah3003-blip.github.io/book/all-channels.html',
+             'audit_root': 'https://msalah3003-blip.github.io'}
 
 # The bots whose refusal actually costs visibility. The first group is search, the second is the
 # answer engines: a site that refuses them is invisible in AI answers even when Google indexes it.
@@ -252,7 +256,7 @@ def indexnow_state():
     keys = indexnow_keys()
     rows = []
     for k in keys:
-        st, _, err = get('%s%s.txt' % (MAIN_SITE['url'], k), timeout=15)
+        st, _, err = get('%s%s.txt' % (MAIN_SITE.get('audit_root') or MAIN_SITE['url'], k), timeout=15)
         rows.append({'key': k, 'status': st, 'live': st == 200})
     live = [r for r in rows if r['live']]
     return {'keys': rows, 'keys_live': len(live), 'keys_total': len(rows), 'read_at': read_at}
@@ -295,7 +299,7 @@ def crawl_log():
 
 
 def one_site(site):
-    base = site['url'].rstrip('/')
+    base = (site.get('audit_root') or site['url']).rstrip('/')
     sm = read_sitemap(base)
     rb = read_robots(base)
     vf = read_verify(base)
@@ -351,7 +355,7 @@ def main():
     with ThreadPoolExecutor(max_workers=a.workers) as ex:
         rows = list(ex.map(one_site, sites))
 
-    main_host = re.sub(r'^https?://', '', MAIN_SITE['url']).split('/')[0]
+    main_host = re.sub(r'^https?://', '', MAIN_SITE.get('audit_root') or MAIN_SITE['url']).split('/')[0]
     google = google_count(main_host)
     bing = bing_count(main_host)
     inow = indexnow_state()
