@@ -28,7 +28,7 @@ jobs:
                   u = u[:-1]
               return u
 
-          paths = sorted(set(glob.glob('**/sitemap*.xml', recursive=True)) | set(glob.glob('sitemap*.xml')))
+          paths = sorted(set(glob.glob('**/sitemap*.xml', recursive=True)) | set(glob.glob('sitemap*.xml')) | set(glob.glob('sitemaps/*.xml')) | set(glob.glob('**/sitemaps/*.xml', recursive=True)))
           paths = [p for p in paths if not p.endswith('sitemap_index.xml')]
 
           blocks_by_file = {}
