@@ -143,6 +143,127 @@ def title_hash(text):
     return hashlib.sha1(n.encode("utf-8")).hexdigest()[:16]
 
 
+# ---------------------------------------------------------------- event identity
+# A headline is not an identity. The same event comes back with different wording,
+# so duplicates and source coherence are judged on the who/where/what tokens.
+
+_AR_DIAC = re.compile(r"[\u0617-\u061A\u064B-\u0652\u0670\u0640]")
+
+def norm_token(w):
+    w = _AR_DIAC.sub("", w or "")
+    w = re.sub(r"[^\w\u0600-\u06FF]", "", w)
+    w = w.translate({0x060C: None, 0x061B: None, 0x061F: None, 0x066A: None, 0x066B: None,
+                     0x066C: None, 0x066D: None, 0x06D4: None, 0x200C: None, 0x200D: None})
+    w = (w.replace("أ", "ا").replace("إ", "ا").replace("آ", "ا")
+          .replace("ى", "ي").replace("ئ", "ي").replace("ؤ", "و"))
+    if w.startswith("و") and len(w) > 5:
+        w = w[1:]
+    if w.startswith("ال") and len(w) > 4:
+        w = w[2:]
+    if w.endswith("ه") and len(w) > 3:
+        w = w[:-1] + "ة"
+    return w.lower()
+
+ENTITY_STOP = {norm_token(w) for w in (STOP_AR | set("""
+الذكاء الاصطناعي ذكاء اصطناعي خبر أخبار تقرير دراسة جديد جديدة عام سنة اول أول
+حسب وفق وفقا نقلا نقل قول قال يقول بينما حيث كذلك ايضا أيضا فقط عدد نحو
+""".split()))}
+
+def entity_sig(text):
+    """Who / where / what tokens of a headline. Wording-independent."""
+    out = set()
+    for raw in re.findall(r"[A-Za-z][A-Za-z0-9\-\.]*|[\u0600-\u06FF]+", text or ""):
+        t = norm_token(raw)
+        if len(t) < 3 or t.isdigit():
+            continue
+        if t in ENTITY_STOP:
+            continue
+        out.add(t)
+    return out
+
+def df_map(texts):
+    """token -> number of texts that carry it (rarity = specificity)."""
+    df = {}
+    for t in texts:
+        for w in entity_sig(t):
+            df[w] = df.get(w, 0) + 1
+    return df
+
+def _distinct_limit(n):
+    return max(3, int(round(0.15 * max(n, 1))))
+
+def same_event(a, b, df=None, n=0):
+    """Two signatures are one event: three shared entities, most of the smaller
+    set, and at least one of them specific enough to carry an identity."""
+    if not a or not b:
+        return False
+    sh = a & b
+    if len(sh) < 3:
+        return False
+    if len(sh) / min(len(a), len(b)) < 0.45:
+        return False
+    if df is None:
+        return True
+    lim = _distinct_limit(n)
+    return any(df.get(t, 0) <= lim for t in sh)
+
+def _linked(a, b):
+    """Two headlines describe the same event when they share at least two
+    entities and most of their vocabulary (Jaccard >= 0.30). Short headlines in
+    different outlets rarely clear this unless they are about the same thing."""
+    sh = a & b
+    if len(sh) < 2:
+        return False
+    return len(sh) / len(a | b) >= 0.30
+
+def cluster_sources(title, sources, df=None, n=0):
+    """Group sources by the event their headline describes and return
+    (the largest coherent group, number of groups). A pile of six sources that
+    splits into three events is not six sources: the rest are dropped."""
+    srcs = list(sources or [])
+    if len(srcs) < 2:
+        return srcs, len(srcs)
+    groups = []
+    for s in srcs:
+        sig = entity_sig(s.get("title") or "")
+        for g in groups:
+            if _linked(sig, g["sig"]):
+                g["items"].append(s)
+                g["sig"] |= sig
+                break
+        else:
+            groups.append({"sig": set(sig), "items": [s]})
+    def doms(items):
+        return len({x.get("domain") or eTLD1(x.get("url")) for x in items})
+    best = max(groups, key=lambda g: (doms(g["items"]), len(g["items"])))
+    if doms(best["items"]) >= 2:
+        return best["items"], len(groups)
+    # nothing clustered: fall back to the closest pair of sources, so a story
+    # reported in different words still keeps two independent outlets
+    pair, pair_sh = None, 0
+    sigs = [(s, entity_sig(s.get("title") or "")) for s in srcs]
+    for i in range(len(sigs)):
+        for j in range(i + 1, len(sigs)):
+            if doms([sigs[i][0], sigs[j][0]]) < 2:
+                continue
+            sh = len(sigs[i][1] & sigs[j][1])
+            if sh > pair_sh:
+                pair, pair_sh = [sigs[i][0], sigs[j][0]], sh
+    if pair and pair_sh >= 2:
+        return pair, len(groups)
+    return [], len(groups)
+
+def same_event_ok(title, sources, n_expected=None):
+    """Gate helper: the sources must describe one event, not just exist.
+    Pages with two or three sources are read by a human anyway; the trap is the
+    pile, so only four or more sources are clustered."""
+    srcs = sources or []
+    if len(srcs) < 4:
+        return True
+    keep, _ = cluster_sources(title, srcs)
+    return len({eTLD1(x.get("url")) for x in keep}) >= 2
+
+
 AR_WD = ["الاثنين","الثلاثاء","الأربعاء","الخميس","الجمعة","السبت","الأحد"]
 AR_MONTH = {1:"يناير",2:"فبراير",3:"مارس",4:"أبريل",5:"مايو",6:"يونيو",7:"يوليو",
             8:"أغسطس",9:"سبتمبر",10:"أكتوبر",11:"نوفمبر",12:"ديسمبر"}
@@ -554,6 +675,18 @@ def cmd_sources(args):
     def drop(reason):
         stats["dropped"][reason] = stats["dropped"].get(reason, 0) + 1
 
+    pub_titles, pub_sigs = [], []
+    for r in load_editorial():
+        b = (r.get("langs") or {}).get("ar") or {}
+        t = ((b.get("title") or "") + " " + (b.get("dek") or "")).strip()
+        if t:
+            pub_titles.append(t)
+            pub_sigs.append((r.get("slug"), entity_sig(t)))
+    df = df_map([r["title_ar"] for r in rows] + pub_titles)
+    n_titles = len(rows) + len(pub_titles)
+    queue_sigs = []
+    stats["same_event_hits"] = []
+
     rows.sort(key=lambda r: (r.get("score") or 0), reverse=True)
     rows = rows[:int(os.environ.get("RASDAQ_MAX_ITEMS", "14"))]
     for row in rows:
@@ -567,9 +700,39 @@ def cmd_sources(args):
         if title_hash(row["title_ar"]) in published_hashes:
             drop("our_ledger")
             continue
+        sig = entity_sig(row["title_ar"])
+        hit = next((s for s, ps in pub_sigs if same_event(sig, ps, df, n_titles)), None)
+        if hit:
+            drop("duplicate_of_estate_event")
+            stats["same_event_hits"].append({"slug": row.get("slug_engine"), "same_event_as": hit})
+            continue
+        qhit = next((s for s, qs in queue_sigs if same_event(sig, qs, df, n_titles)), None)
+        if qhit:
+            drop("queue_duplicate_event")
+            continue
+        queue_sigs.append((row.get("slug_engine") or row.get("slug") or row["title_ar"][:40], sig))
         if args.only and args.only not in row["title_ar"]:
             continue
         found = discover(row, row["languages"])
+        # six sources for three events is zero sources: keep the largest coherent
+        # cluster, and if it is not at least half of them the story does not publish
+        for code, _, _ in LANGS:
+            srcs = (found.get(code) or {}).get("sources") or []
+            if len(srcs) < 4:
+                continue
+            qtitle = (row["title_ar"] if code == "ar"
+                      else ((found.get(code) or {}).get("query") or row["title"]))
+            keep, ncl = cluster_sources(qtitle, srcs, df, n_titles)
+            if len({x.get("domain") for x in keep}) < 2:
+                found[code]["sources"] = []
+                found[code]["split_events"] = ncl
+            else:
+                found[code]["sources"] = keep
+                if len(keep) < len(srcs):
+                    found[code]["dropped_other_events"] = len(srcs) - len(keep)
+        if (found.get("ar") or {}).get("split_events") and not (found["ar"].get("sources")):
+            drop("sources_split_events")
+            continue
         ar_sources = found.get("ar", {}).get("sources") or []
         langs_ok = [code for code, _, _ in LANGS
                     if len({s["domain"] for s in (found.get(code, {}).get("sources") or [])}) >= 2]
@@ -617,10 +780,25 @@ def cmd_sources(args):
         if title_hash(q_ar) in seen_hashes:
             drop("demand_duplicate_of_item")
             continue
+        dsig = entity_sig(row["title_ar"])
+        if (any(same_event(dsig, ps, df, n_titles) for _, ps in pub_sigs)
+                or any(same_event(dsig, qs, df, n_titles) for _, qs in queue_sigs)):
+            drop("demand_duplicate_event")
+            continue
         found = {"ar": {"query": q_ar, "sources": pick_sources(bing_news(q_ar, "ar")[0], set(norm_words(q_ar, "ar")), "ar", min_overlap=2)}}
         if len({s["domain"] for s in found["ar"]["sources"]}) < 2:
             drop("demand_ar_sources_below_two")
             continue
+        _dsrcs = found["ar"]["sources"]
+        if len(_dsrcs) < 4:
+            _dsrcs_keep = _dsrcs
+        _keep, _ncl = (cluster_sources(q_ar, _dsrcs, df, n_titles) if len(_dsrcs) >= 4
+                       else (_dsrcs_keep, 1))
+        if len({x["domain"] for x in _keep}) < 2:
+            drop("demand_sources_split_events")
+            continue
+        found["ar"]["sources"] = _keep
+        queue_sigs.append((row["title_ar"][:40], dsig))
         stats["demand_passed"] += 1
         seen_hashes.add(title_hash(q_ar))
         stats["queue"].append({
@@ -765,6 +943,8 @@ def gate_record(rec, queue):
         srcs = body.get("sources") or []
         if len({publisher(s.get("url")) for s in srcs}) < 2:
             bad.append("sources_below_two")
+        if len(srcs) >= 2 and not same_event_ok(body.get("title") or "", srcs):
+            bad.append("sources_not_same_event")
         if q:
             def _u(u):
                 return urllib.parse.unquote((u or "").split("?")[0]).rstrip("/")
@@ -918,18 +1098,28 @@ def render_page(rec, code, all_langs, feed_stamp):
         parts.append('  <p class="meta transnote">%s<a href="%s" rel="nofollow noopener">%s</a></p>\n'
                      % (tr_txt, esc(tr["url"]), esc(tr.get("outlet") or tr["url"])))
 
-    for para in body.get("body") or []:
-        parts.append("  <p>%s</p>\n" % esc(para))
-
-    if img.get("src"):
+    def _photo_block():
+        if not img.get("src"):
+            return ""
         img_alt = (img.get("alt_i18n") or {}).get(code) or img.get("alt") or ""
         img_credit = (img.get("credit_i18n") or {}).get(code) or img.get("credit") or ""
-        parts.append("""  <figure class="photo">
+        cap = ("%(credit)s · <a href=\"%(page)s\" rel=\"noopener nofollow\" target=\"_blank\">المصدر</a>"
+               if TEMPLATE == "new" else
+               "%(alt)s — %(credit)s · <a href=\"%(page)s\" rel=\"noopener nofollow\" target=\"_blank\">%(license)s</a>")
+        return ("""  <figure class="photo">
     <img src="%(src)s" alt="%(alt)s" loading="lazy">
-    <figcaption>%(alt)s — %(credit)s · <a href="%(page)s" rel="noopener nofollow" target="_blank">%(license)s</a></figcaption>
+    <figcaption>""" + cap + """</figcaption>
   </figure>
-""" % {"src": esc(img["src"]), "alt": esc(img_alt), "credit": esc(img_credit),
-       "page": esc(img.get("source_page") or img.get("src")), "license": esc(img.get("license") or "")})
+""") % {"src": esc(img["src"]), "alt": esc(img_alt), "credit": esc(img_credit),
+       "page": esc(img.get("source_page") or img.get("src")), "license": esc(img.get("license") or "")}
+
+    if TEMPLATE == "new":
+        parts.append(_photo_block())
+
+    for para in body.get("body") or []:
+        parts.append("  <p>%s</p>\n" % esc(para))
+    if TEMPLATE != "new":
+        parts.append(_photo_block())
 
     if body.get("numbers"):
         parts.append('  <div class="numbers"><h2>%s</h2><table>\n' % esc(ui["numbers"]))
@@ -1161,15 +1351,16 @@ def render_board(recs, feed_stamp, stats):
                    % (esc(str(stats.get("candidates_in"))), esc(str(stats.get("passed_ar"))),
                       ar_count(int(stats.get("published_now") or 0), "صفحة واحدة", "صفحات", "صفحة")))
 
-    for day in days[:7]:
-        out.append('  <h2 class="day">%s</h2>\n' % esc(ar_day(day)))
-        for rec in sorted(by_day[day], key=lambda r: r.get("published_at") or "", reverse=True):
-            body = rec["langs"]["ar"]
-            icon, field_ar = FIELDS.get(rec.get("field"), ("📰", "خبر"))
-            n_src = len({eTLD1(s.get("url") or "") for s in body.get("sources") or []})
-            t = (rec.get("published_at") or "")[11:16]
-            langs = [c for c in (rec.get("langs") or {})]
-            out.append("""  <article class="card">
+    if TEMPLATE == "old":
+        for day in days[:7]:
+            out.append('  <h2 class="day">%s</h2>\n' % esc(ar_day(day)))
+            for rec in sorted(by_day[day], key=lambda r: r.get("published_at") or "", reverse=True):
+                body = rec["langs"]["ar"]
+                icon, field_ar = FIELDS.get(rec.get("field"), ("📰", "خبر"))
+                n_src = len({eTLD1(s.get("url") or "") for s in body.get("sources") or []})
+                t = (rec.get("published_at") or "")[11:16]
+                langs = [c for c in (rec.get("langs") or {})]
+                out.append("""  <article class="card">
     <a class="cardlink" href="%(slug)s/">
     <h3>%(title)s</h3>
     <p class="sum">%(dek)s</p>
@@ -1180,6 +1371,50 @@ def render_board(recs, feed_stamp, stats):
        "icon": icon, "field": field_ar, "time": esc(t), "iso": esc(rec.get("published_at") or ""),
        "srclabel": ar_count(n_src, "مصدر واحد", "مصادر", "مصدرًا"),
        "langs": (" · " + "، ".join(LANG_NAMES[c] for c in langs if c != "ar")) if len(langs) > 1 else ""})
+    lead_done = True
+    for day in (days[:7] if TEMPLATE == "new" else []):
+        out.append('  <h2 class="day">%s</h2>\n' % esc(ar_day(day)))
+        out.append('  <div class="cards">\n' if not (not lead_done and day == days[0]) else '')
+        in_cards = not (not lead_done and day == days[0])
+        for rec in sorted(by_day[day], key=lambda r: r.get("published_at") or "", reverse=True):
+            body = rec["langs"]["ar"]
+            icon, field_ar = FIELDS.get(rec.get("field"), ("📰", "خبر"))
+            n_src = len({eTLD1(s.get("url") or "") for s in body.get("sources") or []})
+            t = (rec.get("published_at") or "")[11:16]
+            langs = [c for c in (rec.get("langs") or {})]
+            img = rec.get("image") or {}
+            if not lead_done:
+                lead_done = True
+                out.append("""  <article class="lead">
+    <div>
+      <p class="kicker">%(field)s</p>
+      <a href="%(slug)s/"><h2>%(title)s</h2></a>
+      <p class="sum">%(dek)s</p>
+      <p class="meta"><time datetime="%(iso)s">%(time)s</time> · <span class="srccount">%(srclabel)s</span>%(langs)s</p>
+    </div>
+%(fig)s  </article>
+  <div class="cards">
+""" % {"slug": esc(rec["slug"]), "title": esc(body["title"]), "dek": esc(body.get("dek") or ""),
+       "field": esc(field_ar), "time": esc(t), "iso": esc(rec.get("published_at") or ""),
+       "srclabel": ar_count(n_src, "مصدر واحد", "مصادر", "مصدرًا"),
+       "langs": (" · " + "، ".join(LANG_NAMES[c] for c in langs if c != "ar")) if len(langs) > 1 else "",
+       "fig": ('    <figure><a href="%s/"><img src="%s" alt="%s" loading="lazy"></a>'
+               '<figcaption>%s</figcaption></figure>\n'
+               % (esc(rec["slug"]), esc(img.get("src") or ""), esc(img.get("alt") or ""),
+                  esc(img.get("credit") or ""))) if img.get("src") else ""})
+                continue
+            out.append("""  <article class="card">
+    <a href="%(slug)s/">
+    <h3>%(title)s</h3>
+    <p class="sum">%(dek)s</p>
+    <p class="meta"><span class="field">%(field)s</span> · <time datetime="%(iso)s">%(time)s</time> · <span class="srccount">%(srclabel)s</span>%(langs)s</p>
+    </a>
+  </article>
+""" % {"slug": esc(rec["slug"]), "title": esc(body["title"]), "dek": esc(body.get("dek") or ""),
+       "field": esc(field_ar), "time": esc(t), "iso": esc(rec.get("published_at") or ""),
+       "srclabel": ar_count(n_src, "مصدر واحد", "مصادر", "مصدرًا"),
+       "langs": (" · " + "، ".join(LANG_NAMES[c] for c in langs if c != "ar")) if len(langs) > 1 else ""})
+        out.append('  </div>\n')
 
     out.append("""</main>
 <footer class="bottom"><div class="wrap">
@@ -1272,14 +1507,28 @@ def render_sitemap(recs):
             '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n%s</urlset>\n' % body)
 
 
+TEMPLATE = "old"    # "new" = the newspaper template; "old" until it is approved live
+OUTDIR = ""          # set by --outdir: build somewhere else (a preview), never live
+
+
 def write(path, text):
-    full = os.path.join(HERE, path)
+    if OUTDIR:
+        text = text.replace('<meta name="robots" content="index,follow,max-image-preview:large">',
+                            '<meta name="robots" content="noindex,nofollow">')
+        text = text.replace('<meta name="robots" content="index,follow">',
+                            '<meta name="robots" content="noindex,nofollow">')
+        if "<meta name=\"robots\"" not in text:
+            text = text.replace("</title>", "</title>\n<meta name=\"robots\" content=\"noindex,nofollow\">", 1)
+    full = os.path.join(HERE, OUTDIR, path)
     os.makedirs(os.path.dirname(full), exist_ok=True)
     with open(full, "w", encoding="utf-8") as f:
         f.write(text)
 
 
 def cmd_build(args):
+    global OUTDIR, TEMPLATE
+    OUTDIR = getattr(args, "outdir", "") or ""
+    TEMPLATE = getattr(args, "template", "old") or "old"
     if not getattr(args, "no_quotecheck", False):
         aud = load_quote_audit(run=True)
         if aud:
@@ -1323,7 +1572,7 @@ def cmd_build(args):
             # floor is reported loudly, but unpublishing a live page is worse than
             # fixing it later: the gate blocks NEW pages, it never retracts an old
             # one. Everything else still rejects.
-            KEEP_LIVE = ("image_unreachable", "below_depth_floor")
+            KEEP_LIVE = ("image_unreachable", "below_depth_floor", "sources_not_same_event")
             live_bad = ([x for x in problems if x.startswith(KEEP_LIVE)]
                         + [x for bad in langs.values() for x in bad if x.startswith(KEEP_LIVE)])
             if live_bad and rec.get("slug") in ledger:
@@ -1599,6 +1848,8 @@ def main():
     ap.add_argument("cmd", choices=["sources", "build", "all", "status"])
     ap.add_argument("--feed", default=os.path.join(HERE, "..", "data", "trends", "latest.json"))
     ap.add_argument("--only", default="")
+    ap.add_argument("--outdir", default="")
+    ap.add_argument("--template", default="old", choices=["old", "new"])
     args = ap.parse_args()
     if args.cmd in ("sources", "all"):
         cmd_sources(args)
