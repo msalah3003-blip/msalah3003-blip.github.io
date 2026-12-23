@@ -43,7 +43,9 @@ fi
 
 page_text() { tools cloud_browser read-page --lease-id="$LEASE" --tab-id="${TAB:-1}" --format=text 2>&1; }
 page_ax()   { tools cloud_browser read-page --lease-id="$LEASE" --tab-id="${TAB:-1}" 2>&1; }
-ref_of()    { grep -oE "$1 \[ref=n[0-9]+\]" | grep -oE 'n[0-9]+' | head -1; }
+# ax lines look like:  textbox "العنوان" value="..." [ref=n123]
+# so allow anything between the label and the ref marker
+ref_of()    { grep -oE "$1[^]]*\[ref=n[0-9]+\]" | grep -oE 'n[0-9]+' | head -1; }
 published_count() { page_text | grep -oE 'المشاركات المنشورة \(([0-9]+)\)' | grep -oE '[0-9]+' | head -1; }
 
 # 1. Posts list: duplicate guard + baseline count
