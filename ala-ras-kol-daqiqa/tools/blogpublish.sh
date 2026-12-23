@@ -52,8 +52,20 @@ tools cloud_browser navigate --lease-id="$LEASE" --tab-id="${TAB:-1}" \
 sleep 5
 LIST="$(page_text)"
 echo "$LIST" | grep -q "المشاركات المنشورة" || die "posts list did not load (no published-count text)"
+DRAFT_URL=""
 if printf '%s' "$LIST" | grep -Fq "$TITLE"; then
-  die "a post with this exact title already exists - not creating a second one"
+  BLOCK="$(printf '%s\n' "$LIST" | grep -A6 -F "$TITLE" | head -8)"
+  if printf '%s' "$BLOCK" | grep -q "تم نشرها"; then
+    die "already published with this exact title - not creating a second one"
+  fi
+  if printf '%s' "$BLOCK" | grep -q "مسودة"; then
+    DRAFT_URL="$(page_ax | awk -v t="$TITLE" 'index($0,t){f=1} f && /post\/edit\/[0-9]+\/[0-9]+/ {print; exit}' \
+      | grep -oE 'https://www\.blogger\.com/blog/post/edit/[0-9]+/[0-9]+' | head -1)"
+    [ -n "$DRAFT_URL" ] || die "a draft with this title exists but its edit link was not found - finish it by hand"
+    echo "BLOGPUB: draft with this title exists - filling that draft, not creating a new post"
+  else
+    die "a post with this exact title already exists (state unclear) - not creating a second one"
+  fi
 fi
 BEFORE="$(published_count)"
 [ -n "$BEFORE" ] || die "could not read the published count before publishing"
@@ -65,15 +77,31 @@ if [ "$DRY" = "1" ]; then
 fi
 
 # 2. New post
-REF="$(page_ax | ref_of 'button "إنشاء مشاركة جديدة"')"
-[ -n "$REF" ] || die "no 'new post' button on the posts list"
-tools cloud_browser click --lease-id="$LEASE" --ref="$REF" --json >/dev/null 2>&1
-sleep 6
+if [ -n "$DRAFT_URL" ]; then
+  tools cloud_browser navigate --lease-id="$LEASE" --tab-id="${TAB:-1}" --url "$DRAFT_URL" --wait-until=load >/dev/null 2>&1
+  sleep 5
+else
+  REF="$(page_ax | ref_of 'button "إنشاء مشاركة جديدة"')"
+  [ -n "$REF" ] || die "no 'new post' button on the posts list"
+  tools cloud_browser click --lease-id="$LEASE" --ref="$REF" --json >/dev/null 2>&1
+  sleep 6
+fi
+
+# the editor takes a few seconds to mount its CodeMirror; wait for it, do not guess
+READY=0
+for i in 1 2 3 4 5 6 7 8; do
+  if tools cloud_browser execute-js --lease-id="$LEASE" --tab-id="${TAB:-1}" \
+      --script 'const w=document.querySelector(".CodeMirror"); return {cm:!!(w&&w.CodeMirror)};' --json 2>&1 \
+      | grep -q '"cm":true'; then READY=1; break; fi
+  sleep 3
+done
+[ "$READY" = "1" ] || die "editor never mounted a CodeMirror body (waited ~24s)"
 
 # 3. Title by real keystrokes (Blogger ignores synthetic value sets)
 AX="$(page_ax)"
 TREF="$(printf '%s' "$AX" | ref_of 'textbox "العنوان"')"
 [ -n "$TREF" ] || die "editor did not open (no title textbox)"
+if [ -z "$DRAFT_URL" ]; then
 tools cloud_browser click --lease-id="$LEASE" --ref="$TREF" --json >/dev/null 2>&1
 sleep 1
 if [ -n "$TITLE_FILE" ] && [ -f "$TITLE_FILE" ]; then
@@ -82,6 +110,7 @@ if [ -n "$TITLE_FILE" ] && [ -f "$TITLE_FILE" ]; then
 else
   tools cloud_browser form-input --lease-id="$LEASE" --tab-id="${TAB:-1}" --mode=keystrokes \
     --value "$TITLE" --json >/dev/null 2>&1
+fi
 fi
 
 # 4. Body: the compose editor is CodeMirror in HTML mode
