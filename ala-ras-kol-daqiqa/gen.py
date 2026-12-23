@@ -1393,7 +1393,7 @@ AD_SCRIPT = """<script>
 """
 
 
-AD_KEY = "32971039"        # Adsterra 160x600, approved for this domain
+AD_KEY = "d7aa045c160f6c2a4996fa26250de2c2"   # Adsterra 160x600 (unit 32971039) — the KEY, 32 hex
 AD_W, AD_H = 160, 600
 
 
@@ -1401,6 +1401,7 @@ def ad_slot():
     """One vertical unit beside the lead story on wide screens: Adsterra 160x600,
     labelled, banner (never a popup). It removes itself from the page when the
     unit does not render, so no empty box is left behind."""
+    _check_ad_key(AD_KEY, "board 160x600")
     if DEMO_AD:
         body = ('<div class="demo-ad">\u0645\u0633\u0627\u062d\u0629 \u0625\u0639\u0644\u0627\u0646 160&#215;600'
                 '<br><small>\u0639\u0631\u0636 \u062a\u062c\u0631\u064a\u0628\u064a</small></div>')
@@ -1416,7 +1417,7 @@ def ad_slot():
             '    </aside>\n' % body)
 
 
-ART_AD_KEY = "32725961"   # Adsterra 300x250, approved for this domain
+ART_AD_KEY = "8447dd9fe112fc63f9d6cfebd56a6566"   # Adsterra 300x250 (unit 32725961) — the KEY, 32 hex
 
 
 ART_AD_SCRIPT = """<script>
@@ -1433,6 +1434,14 @@ ART_AD_SCRIPT = """<script>
 })();
 </script>
 """
+
+
+def _check_ad_key(key, label):
+    """An Adsterra key is 32 hex characters. A short number is a unit id and
+    silently renders nothing, so refuse to build with one."""
+    if not re.fullmatch(r"[0-9a-f]{32}", key or ""):
+        raise SystemExit("AD KEY INVALID (%s): %r is not 32 hex chars - that is a unit id, not a key" % (label, key))
+    return key
 
 
 def article_ad():
