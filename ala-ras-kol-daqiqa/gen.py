@@ -300,17 +300,65 @@ def set_df(corpus_titles):
             _DF[w] = _DF.get(w, 0) + 1
 
 
-def dup_pair(a, b):
-    """Same story already published, said in different words. Two shared tokens
-    are enough when one of them is a rare name or number - OpenAI + wedding is
-    the OpenAI agent-wedding story however the headline is phrased."""
+def _ts_any(v):
+    """Timestamp from either an RFC822 feed date or an ISO editorial date."""
+    v = (v or "").strip()
+    if not v:
+        return None
+    try:
+        return email.utils.parsedate_to_datetime(v).timestamp()
+    except Exception:
+        pass
+    try:
+        return dt.datetime.fromisoformat(v.replace("Z", "+00:00")).timestamp()
+    except Exception:
+        return None
+
+
+EVENT_WORDS = set("""
+وفاة رحيل جنازة دفن تشييع حريق انفجار زلزال هجوم اشتباك مقتل مصرع اصابة
+اصابات اطلاق ايقاف الغاء تعليق استقالة تعيين انتخاب قرار حكم توقيع اتفاق
+اتفاقية صفقة استحواذ اندماج ارتفاع انخفاض تراجع هبوط قفزة تدشين
+افتتاح اغلاق تحقيق اعتقال محاكمة تسريب اختراق ثغرة تحديث اصدار
+تحذير ازمة احتجاج اضراب فيضان جفاف موجة اعصار سيول كشف اكتشاف رصد
+""".split())
+
+
+def dup_pair(a, b, da=None, db=None, days=EVENT_MAX_DAYS):
+    """Same story already published, said in different words - the strong case.
+    Four shared tokens (a name, an action, an object) inside a few days is the
+    same event. Two or three shared tokens are only a SIGNAL: the same person is
+    not the same event, so those get flagged, never dropped."""
     sh = (a or set()) & (b or set())
-    if len(sh) < 2:
+    if len(sh) < 3:
         return False
     rare = [t for t in sh if _DF.get(t, 0) <= EVENT_DF_LIMIT]
     if not rare:
         return False
-    return any(re.match(r"^[A-Za-z][A-Za-z0-9\-\.]{2,}$", t) for t in rare) or len(sh) >= 3
+    latin = any(re.match(r"^[A-Za-z][A-Za-z0-9\-\.]{2,}$", t) for t in rare)
+    if len(sh) < 4 and not latin:
+        return False
+    # the same person is not the same event: the shared set must carry an event
+    if not (sh & EVENT_WORDS):
+        return False
+    ta, tb = _ts_any(da), _ts_any(db)
+    if ta is not None and tb is not None and abs(ta - tb) > days * 86400:
+        return False
+    return True
+
+
+def dup_signal(a, b, da=None, db=None, days=EVENT_MAX_DAYS):
+    """Weaker evidence of a repeat: shown next to the candidate, never enough to
+    drop it on its own."""
+    sh = (a or set()) & (b or set())
+    if len(sh) < 2:
+        return None
+    if not any(_DF.get(t, 0) <= EVENT_DF_LIMIT for t in sh):
+        return None
+    ta, tb = _ts_any(da), _ts_any(db)
+    if ta is not None and tb is not None and abs(ta - tb) > days * 86400:
+        return None
+    return sorted(sh)
 
 
 def cluster_sources_v2(sources):
@@ -765,7 +813,7 @@ def cmd_sources(args):
         t = ((b.get("title") or "") + " " + (b.get("dek") or "")).strip()
         if t:
             pub_titles.append(t)
-            pub_sigs.append((r.get("slug"), entity_sig(t)))
+            pub_sigs.append((r.get("slug"), entity_sig(t), r.get("published_at")))
     df = df_map([r["title_ar"] for r in rows] + pub_titles)
     set_df([r["title_ar"] for r in rows] + pub_titles)
     n_titles = len(rows) + len(pub_titles)
@@ -786,8 +834,8 @@ def cmd_sources(args):
             drop("our_ledger")
             continue
         sig = entity_sig(row["title_ar"])
-        hit = next((s for s, ps in pub_sigs
-                    if same_event(sig, ps, df, n_titles) or dup_pair(sig, ps)), None)
+        hit = next((s for s, ps, pd in pub_sigs
+                    if dup_pair(sig, ps, row.get("published"), pd)), None)
         if hit:
             drop("duplicate_of_estate_event")
             stats["same_event_hits"].append({"slug": row.get("slug_engine"), "same_event_as": hit})
@@ -847,10 +895,20 @@ def cmd_sources(args):
         _it["event_ok"] = len({eTLD1(x.get("url")) for x in _keep}) >= 2
         _it["event_kept"] = len(_keep)
         _it["event_groups"] = _groups
-        _dup = None
+        _dup, _sig_hits = None, []
         for _s in _srcs:
             _ss = entity_sig(_s.get("title") or "")
-            _dup = next((_sl for _sl, _ps in pub_sigs if dup_pair(_ss, _ps)), None)
+            for _sl, _ps, _pd in pub_sigs:
+                _sh = _ss & _ps
+                _latin = [t for t in _sh if re.match(r"^[A-Za-z][A-Za-z0-9\-\.]{2,}$", t)]
+                _da, _db = _ts_any(_s.get("published")), _ts_any(_pd)
+                _close = not (_da and _db and abs(_da - _db) > EVENT_MAX_DAYS * 86400)
+                if _latin and len(_sh) >= 2 and _close:
+                    _dup = _sl
+                    break
+                _sig = dup_signal(_ss, _ps, _s.get("published"), _pd)
+                if _sig:
+                    _sig_hits.append({"same_as": _sl, "shared": _sig})
             if _dup:
                 break
         if _dup:
@@ -858,6 +916,8 @@ def cmd_sources(args):
             drop("duplicate_of_estate_event")
             stats["same_event_hits"].append({"slug": _it.get("slug"), "same_event_as": _dup})
             continue
+        if _sig_hits:
+            _it["possible_duplicate"] = _sig_hits[:2]
 
     # ---- demand + watchlist topics: same gate, different entry point
     demand_rows = []
@@ -884,7 +944,7 @@ def cmd_sources(args):
             drop("demand_duplicate_of_item")
             continue
         dsig = entity_sig(row["title_ar"])
-        if (any(same_event(dsig, ps, df, n_titles) for _, ps in pub_sigs)
+        if (any(same_event(dsig, ps, df, n_titles) for _, ps, _ in pub_sigs)
                 or any(same_event(dsig, qs, df, n_titles) for _, qs in queue_sigs)):
             drop("demand_duplicate_event")
             continue
@@ -922,12 +982,24 @@ def cmd_sources(args):
         _it["event_ok"] = len({eTLD1(x.get("url")) for x in _keep}) >= 2
         _it["event_kept"] = len(_keep)
         _it["event_groups"] = _groups
-        _dup = None
+        _dup, _sig_hits = None, []
         for _s in _srcs:
             _ss = entity_sig(_s.get("title") or "")
-            _dup = next((_sl for _sl, _ps in pub_sigs if dup_pair(_ss, _ps)), None)
+            for _sl, _ps, _pd in pub_sigs:
+                _sh = _ss & _ps
+                _latin = [t for t in _sh if re.match(r"^[A-Za-z][A-Za-z0-9\-\.]{2,}$", t)]
+                _da, _db = _ts_any(_s.get("published")), _ts_any(_pd)
+                _close = not (_da and _db and abs(_da - _db) > EVENT_MAX_DAYS * 86400)
+                if _latin and len(_sh) >= 2 and _close:
+                    _dup = _sl
+                    break
+                _sig = dup_signal(_ss, _ps, _s.get("published"), _pd)
+                if _sig:
+                    _sig_hits.append({"same_as": _sl, "shared": _sig})
             if _dup:
                 break
+        if _sig_hits:
+            _it["possible_duplicate"] = _sig_hits[:2]
         if _dup:
             stats["queue"].pop()
             stats["demand_passed"] -= 1
