@@ -1361,6 +1361,57 @@ def image_kind(url):
     return kind
 
 
+DEMO_AD = os.environ.get("RASDAQ_DEMO_AD") == "1"
+
+AD_SCRIPT = """<script>
+(function(){
+  var lead=document.querySelector('.lead'); if(!lead) return;
+  var slot=lead.querySelector('.adslot'); if(!slot) return;
+  var unit=slot.querySelector('.adunit');
+  var forced=/[?&]noad=1/.test(location.search);
+  function drop(){
+    if(slot.parentNode) slot.parentNode.removeChild(slot);
+    lead.classList.add('noad');
+  }
+  function hasFill(){ return unit && unit.children.length>0; }
+  function tallEnough(){ return unit && unit.offsetHeight>=60; }
+  function first(){
+    if(forced || !hasFill()){ drop(); return; }
+    setTimeout(second,2600);
+  }
+  function second(){
+    if(forced || !hasFill() || !tallEnough()) drop();
+  }
+  function start(){ setTimeout(first,900); }
+  if(document.readyState==='complete') start();
+  else window.addEventListener('load',start);
+})();
+</script>
+"""
+
+
+def ad_slot():
+    """One vertical unit beside the lead story on wide screens. It is labelled,
+    it is a banner (never a popup), and it takes itself out of the page when it
+    does not fill, so no empty box is left behind."""
+    body = ""
+    if DEMO_AD:
+        body = ('<div class="demo-ad">مساحة إعلان 300&#215;600<br><small>عرض تجريبي &#8212; '
+                'الوحدة الحقيقية تتحدد لما مفتاح Adsterra يوصل</small></div>')
+    return ('    <aside class="adslot" aria-label="\u0625\u0639\u0644\u0627\u0646">\n'
+            '      <span class="adlabel">\u0625\u0639\u0644\u0627\u0646</span>\n'
+            '      <div class="adunit">%s</div>\n'
+            '    </aside>\n' % body)
+
+
+def css_version():
+    try:
+        with open(os.path.join(HERE, "style.css"), "rb") as f:
+            return hashlib.sha1(f.read()).hexdigest()[:8]
+    except Exception:
+        return "1"
+
+
 def load_scores():
     """slug -> trend score recorded when the story was published."""
     p = os.path.join(HERE, "data", "scores.json")
@@ -1395,7 +1446,7 @@ def render_board(recs, feed_stamp, stats):
 <meta name="description" content="كل خبر مهم، في صفحة واحدة: الحدث بالعربي، مصادره، اقتباس من ناشره، وخلفية وزاوية تحليلية. النشر آلي بعد بوابة جودة.">
 <link rel="canonical" href="%(base)s/">
 <link rel="alternate" type="application/rss+xml" title="%(brand)s" href="feed.xml">
-<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="style.css?v=%(cssv)s">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"%(brand)s","url":"%(base)s/","inLanguage":"ar"}</script>
 </head>
 <body>
@@ -1405,7 +1456,7 @@ def render_board(recs, feed_stamp, stats):
 </div></header>
 <main class="wrap">
   <p class="intro">صفحة لكل حدث يستاهل، مش لكل خبر. كل صفحة بتمر ببوابة: عنوان عربي حقيقي، مصدرين مستقلين على الأقل، مفيش تغطية سابقة عندنا، وزاوية مكتوبة عندنا. اللي ما يعدّيش البوابة ما ينشرش.</p>
-""" % {"brand": BRAND, "base": BASE, "stamp": esc(feed_stamp)}]
+""" % {"brand": BRAND, "base": BASE, "stamp": esc(feed_stamp), "cssv": css_version()}]
 
     if stats:
         out.append('  <p class="gatestats">آخر دورة: %s مرشح في الفيد، %s عدّوا بوابة اللغة العربية، %s جديدة.</p>\n'
@@ -1466,9 +1517,10 @@ def render_board(recs, feed_stamp, stats):
       <p class="sum">%(dek)s</p>
       <p class="meta">%(meta)s</p>
     </div>
-%(fig)s  </article>
+%(ad)s%(fig)s  </article>
 """ % {"slug": esc(rec["slug"]), "title": esc(body["title"]), "dek": esc(body.get("dek") or ""),
        "field": esc(field_ar), "meta": meta,
+       "ad": ad_slot(),
        "fig": ('    <figure><a href="%s/"><img src="%s" alt="%s" loading="lazy"></a>'
                '<figcaption>%s</figcaption></figure>\n'
                % (esc(rec["slug"]), esc(img.get("src") or ""), esc(img.get("alt") or ""),
@@ -1501,6 +1553,7 @@ def render_board(recs, feed_stamp, stats):
                 continue
             out.append(_card(rec))
         out.append('  </div>\n')
+        out.append(AD_SCRIPT)
 
     out.append("""</main>
 <footer class="bottom"><div class="wrap">
