@@ -1377,12 +1377,12 @@ AD_SCRIPT = """<script>
   function tallEnough(){ return unit && unit.offsetHeight>=60; }
   function first(){
     if(forced || !hasFill()){ drop(); return; }
-    setTimeout(second,2600);
+    setTimeout(second,5200);
   }
   function second(){
     if(forced || !hasFill() || !tallEnough()) drop();
   }
-  function start(){ setTimeout(first,900); }
+  function start(){ setTimeout(first,1200); }
   if(document.readyState==='complete') start();
   else window.addEventListener('load',start);
 })();
@@ -1390,14 +1390,23 @@ AD_SCRIPT = """<script>
 """
 
 
+AD_KEY = "32971039"        # Adsterra 160x600, approved for this domain
+AD_W, AD_H = 160, 600
+
+
 def ad_slot():
-    """One vertical unit beside the lead story on wide screens. It is labelled,
-    it is a banner (never a popup), and it takes itself out of the page when it
-    does not fill, so no empty box is left behind."""
-    body = ""
+    """One vertical unit beside the lead story on wide screens: Adsterra 160x600,
+    labelled, banner (never a popup). It removes itself from the page when the
+    unit does not render, so no empty box is left behind."""
     if DEMO_AD:
-        body = ('<div class="demo-ad">مساحة إعلان 300&#215;600<br><small>عرض تجريبي &#8212; '
-                'الوحدة الحقيقية تتحدد لما مفتاح Adsterra يوصل</small></div>')
+        body = ('<div class="demo-ad">\u0645\u0633\u0627\u062d\u0629 \u0625\u0639\u0644\u0627\u0646 160&#215;600'
+                '<br><small>\u0639\u0631\u0636 \u062a\u062c\u0631\u064a\u0628\u064a</small></div>')
+    else:
+        body = ("""<script type="text/javascript">
+      atOptions = {'key' : '%s', 'format' : 'iframe', 'height' : %d, 'width' : %d, 'params' : {}};
+    </script>
+    <script type="text/javascript" src="//www.highperformanceformat.com/%s/invoke.js"></script>"""
+                % (AD_KEY, AD_H, AD_W, AD_KEY))
     return ('    <aside class="adslot" aria-label="\u0625\u0639\u0644\u0627\u0646">\n'
             '      <span class="adlabel">\u0625\u0639\u0644\u0627\u0646</span>\n'
             '      <div class="adunit">%s</div>\n'
