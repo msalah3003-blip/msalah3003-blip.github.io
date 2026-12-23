@@ -81,6 +81,7 @@ FIELDS = {
     "engineering": ("🏗️", "هندسة"),
     "kids": ("🧸", "أطفال"),
     "politics": ("🌍", "عالم"),
+    "roundup": ("🗂️", "راوند أب"),
     "tech": ("💻", "تقنية"),
     "sport": ("⚽", "رياضة"),
     "culture": ("🎭", "ثقافة"),
@@ -986,6 +987,134 @@ def render_page(rec, code, all_langs, feed_stamp):
     return "".join(parts)
 
 
+ROUNDUP_KIND = "roundup"
+
+
+def gate_roundup(rec, verified_urls):
+    """A daily roundup publishes only if every entry is sourced and the page holds up."""
+    problems = []
+    items = rec.get("items") or []
+    if not items:
+        problems.append("roundup_empty")
+    ar = (rec.get("langs") or {}).get("ar") or {}
+    if not ar.get("title") or len(norm_words(ar.get("title") or "")) < 3:
+        problems.append("no_title")
+    img = rec.get("image") or {}
+    if not img.get("license"):
+        problems.append("no_licensed_image")
+    else:
+        src = img.get("src") or ""
+        chk = IMAGE_CHECK.get(src) or check_image(src)
+        IMAGE_CHECK[src] = chk
+        if not chk.get("ok"):
+            problems.append("image_unreachable:%s:%s" % (chk.get("status") or 0,
+                                                         chk.get("why") or "?"))
+    pubs = set()
+    total = 0
+    for i, it in enumerate(items):
+        tag = it.get("slug") or ("item%d" % (i + 1))
+        if len(norm_words(it.get("title") or "")) < 3:
+            problems.append("item_title_too_short:" + tag)
+        line = it.get("line") or ""
+        total += len(line)
+        if len(line) < 80:
+            problems.append("item_line_too_short:" + tag)
+        u = urllib.parse.unquote((it.get("source_url") or "").split("?")[0]).rstrip("/")
+        if not u:
+            problems.append("item_no_source:" + tag)
+        elif verified_urls and u not in verified_urls:
+            problems.append("item_source_not_verified:" + tag)
+        pubs.add(publisher(it.get("source_url") or ""))
+    pubs.discard("")
+    if len(items) >= 2 and len(pubs) < 2:
+        problems.append("sources_below_two")
+    if total < 240:
+        problems.append("roundup_too_thin:%d" % total)
+    if duplicate_of(rec, ar.get("title") or ""):
+        problems.append("duplicate_of_published")
+    return problems
+
+
+def render_roundup(rec, feed_stamp):
+    """One page a day: short stories that did not earn a URL of their own."""
+    ar = rec["langs"]["ar"]
+    url = BASE + "/" + rec["slug"] + "/"
+    img = rec.get("image") or {}
+    q = ar.get("quote") or {}
+    items = rec.get("items") or []
+    out = ["""<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>%(title)s · %(brand)s</title>
+<meta name="description" content="%(dek)s">
+<link rel="canonical" href="%(url)s">
+<meta property="og:type" content="article">
+<meta property="og:title" content="%(title)s">
+<meta property="og:description" content="%(dek)s">
+<meta property="og:url" content="%(url)s">
+<meta property="og:site_name" content="%(brand)s">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <a class="brand" href="../">%(brand)s</a>
+  <span class="stamp">🗂️ راوند أب · %(when)s</span>
+</div></header>
+<main class="wrap article">
+  <h1>%(title)s</h1>
+  <p class="dek">%(dek)s</p>
+  <p class="meta">%(when)s · <span class="srccount">%(srclabel)s</span></p>
+""" % {"title": esc(ar.get("title") or ""), "brand": BRAND, "url": url,
+       "dek": esc(ar.get("dek") or ""), "when": esc(local_date(rec.get("published_at"), "ar")),
+       "srclabel": ar_count(len({publisher(i.get("source_url") or "") for i in items} - {""}),
+                            "مصدر واحد", "مصادر", "مصدرًا")}]
+
+    if img.get("src"):
+        out.append("""  <figure class="photo">
+    <img src="%(src)s" alt="%(alt)s" loading="lazy" width="880">
+    <figcaption>%(credit)s <a href="%(page)s" rel="noopener nofollow" target="_blank">%(outlet)s</a></figcaption>
+  </figure>
+""" % {"src": esc(img["src"]), "alt": esc(img.get("alt") or ""), "credit": esc(img.get("credit") or ""),
+       "page": esc(img.get("source_page") or ""), "outlet": esc(img.get("credit") or "")})
+
+    for it in items:
+        out.append("""  <section class="ritem">
+    <h2><a href="%(u)s" rel="noopener nofollow" target="_blank">%(t)s</a></h2>
+    <p>%(line)s</p>
+    <p class="rmsg"><span class="dim">المصدر:</span> <a href="%(u)s" rel="noopener nofollow" target="_blank">%(outlet)s</a></p>
+  </section>
+""" % {"u": esc(it.get("source_url") or ""), "t": esc(it.get("title") or ""),
+       "line": esc(it.get("line") or ""), "outlet": esc(it.get("outlet") or publisher(it.get("source_url") or ""))})
+
+    if q.get("text"):
+        out.append("""  <blockquote class="quote">
+    <p>%(text)s</p>
+    <footer>%(speaker)s — <a href="%(u)s" rel="noopener nofollow" target="_blank">%(outlet)s</a></footer>
+  </blockquote>
+  <p class="qlead">%(lead)s</p>
+  <p class="qmean">%(meaning)s</p>
+""" % {"text": esc(q.get("text") or ""), "speaker": esc(q.get("speaker") or ""),
+       "u": esc(q.get("url") or ""), "outlet": esc(q.get("outlet") or ""),
+       "lead": esc(q.get("lead") or ""), "meaning": esc(q.get("meaning") or "")})
+
+    out.append('  <section class="sources"><h2>المصادر</h2><ul>\n')
+    for src in (ar.get("sources") or []):
+        out.append('    <li><a href="%s" rel="noopener nofollow" target="_blank">%s</a> <span class="dim">%s</span></li>\n'
+                   % (esc(src.get("url") or ""), esc(src.get("title") or ""), esc(src.get("outlet") or "")))
+    out.append("""  </ul></section>
+  <p class="back"><a href="../">→ كل الصفحات</a></p>
+</main>
+<footer class="bottom"><div class="wrap">
+  <p>%(brand)s · راوند أب يومي: القصص اللي عدّت البوابة لكن مش كفاية لصفحة لوحدها.</p>
+</div></footer>
+</body></html>
+""" % {"brand": BRAND})
+    return "".join(out)
+
+
 def render_board(recs, feed_stamp, stats):
     """The front page: sections by field, newest first, time and source count on every item."""
     by_day = {}
@@ -1152,8 +1281,10 @@ def cmd_build(args):
     qp = os.path.join(HERE, "data", "queue.json")
     if os.path.exists(qp):
         queue = json.load(open(qp, encoding="utf-8"))
-    recs = load_editorial()
-    check_images([((r.get("image") or {}).get("src") or "") for r in recs])
+    all_recs = load_editorial()
+    roundups = [r for r in all_recs if r.get("kind") == ROUNDUP_KIND]
+    recs = [r for r in all_recs if r.get("kind") != ROUNDUP_KIND]
+    check_images([((r.get("image") or {}).get("src") or "") for r in all_recs])
     bad_img = [u for u, c in IMAGE_CHECK.items() if not c.get("ok")]
     print("image check: %d checked, %d failing%s"
           % (len(IMAGE_CHECK), len(bad_img),
@@ -1208,9 +1339,30 @@ def cmd_build(args):
         rec["langs"] = {c: rec["langs"][c] for c in rec["_langs_ok"]}
         published.append(rec)
 
+    # daily roundups: only the stories that cleared every other gate but were too
+    # thin for a page of their own
+    verified_urls = set()
+    for src_rows in [((q.get("languages") or {}).get("ar") or {}).get("sources") or []
+                     for q in (queue.get("queue") or [])]:
+        for srow in src_rows:
+            verified_urls.add(urllib.parse.unquote((srow.get("url") or "").split("?")[0]).rstrip("/"))
+    for r in all_recs:
+        for srow in (((r.get("langs") or {}).get("ar") or {}).get("sources") or []):
+            verified_urls.add(urllib.parse.unquote((srow.get("url") or "").split("?")[0]).rstrip("/"))
+    verified_urls.discard("")
+    for rec in roundups:
+        problems = gate_roundup(rec, verified_urls)
+        if problems:
+            rejected.append({"slug": rec.get("slug"), "problems": problems, "langs": {}})
+            continue
+        published.append(rec)
+
     published.sort(key=lambda r: r.get("published_at") or "", reverse=True)
 
     for rec in published:
+        if rec.get("kind") == ROUNDUP_KIND:
+            write(rec["slug"] + "/index.html", render_roundup(rec, feed.get("generated_at")))
+            continue
         all_langs = [c for c, _, _ in LANGS if c in rec["langs"]]
         for code in all_langs:
             depth = "../" if code == "ar" else "../../"
@@ -1312,6 +1464,8 @@ def depth_ledger(pages):
         if d.get("slug"):
             rows[d["slug"]] = d
     out = sorted(rows.values(), key=lambda r: r.get("published_at") or "")
+    # roundups are digests, not single-story pages: they stay out of the depth stats
+    out = [r for r in out if not str(r.get("slug") or "").startswith("roundup-")]
     with open(lp, "w", encoding="utf-8") as f:
         json.dump({"updated_at": dt.datetime.now(dt.timezone.utc).isoformat(timespec="seconds"),
                    "rows": out}, f, ensure_ascii=False, indent=1)
@@ -1396,10 +1550,18 @@ def cmd_status(args):
                  "candidates_in": q.get("candidates_in"),
                  "passed_ar": q.get("passed_ar"),
                  "published": len(pages)})
-    depth_rows = depth_ledger(pages)
+    story_pages = [r for r in pages if r.get("kind") != ROUNDUP_KIND]
+    roundup_pages = [r for r in pages if r.get("kind") == ROUNDUP_KIND]
+    depth_rows = depth_ledger(story_pages)
     status = {
         "updated_at": now.isoformat(timespec="seconds"),
         "depth": depth_summary(depth_rows, today),
+        "roundups": {
+            "pages": len(roundup_pages),
+            "items": sum(len(r.get("items") or []) for r in roundup_pages),
+            "latest": [{"slug": r.get("slug"), "items": len(r.get("items") or []),
+                        "at": r.get("published_at")} for r in roundup_pages[-1:]],
+        },
         "feed_generated_at": feed.get("generated_at"),
         "feed_age_minutes": feed_age,
         "expected_interval_minutes": EXPECTED_INTERVAL,
