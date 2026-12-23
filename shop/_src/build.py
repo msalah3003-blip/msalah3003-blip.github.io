@@ -134,7 +134,7 @@ def shell(title, desc, body, path, bodyclass="", ld=None, crumbs=None, head_extr
 </div></footer>
 <div class="ow-network">
 <div class="ow-name">ONE WORLD</div>
-<div class="ow-links"><a href="https://msalah3003-blip.github.io/">%s</a> · <a href="https://msalah3003-blip.github.io/about/">%s</a></div>
+<div class="ow-links"><a href="/book/all-channels.html">%s</a> · <a href="https://msalah3003-blip.github.io/about/">%s</a></div>
 </div>
 </body>
 </html>
