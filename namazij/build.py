@@ -80,15 +80,15 @@ HEAD = """<!DOCTYPE html>
 
 FOOT = """</main>
 <footer><div class="wrap">نماذج ووثائق · ملفات عامة من تصميمنا · آخر تحديث: {updated}</div>
-<div class="wrap">ONE WORLD · <a href="https://msalah3003-blip.github.io/">الرئيسية</a></div></footer>
+<div class="wrap">ONE WORLD · <a href="/book/all-channels.html">الرئيسية</a></div></footer>
 <nav class="estate" aria-label="روابط الموقع">
-<a href="/">الرئيسية</a><a href="/akhbar/">أخبار</a><a href="/awraq/">أوراق</a><a href="/videos.html">فيديو</a><a href="/portfolio/">أعمال</a><a href="/about/">من نحن</a><a href="/privacy.html">الخصوصية</a><a href="/terms.html">الشروط</a>
+<a href="/book/all-channels.html">الرئيسية</a><a href="/akhbar/">أخبار</a><a href="/awraq/">أوراق</a><a href="/videos.html">فيديو</a><a href="/portfolio/">أعمال</a><a href="/about/">من نحن</a><a href="/privacy.html">الخصوصية</a><a href="/terms.html">الشروط</a>
 </nav>
 
 <div id="ow-network">
 <div>عالم واحد</div>
 <div>ONE WORLD</div>
-<div><a href="https://msalah3003-blip.github.io/">كل المواقع</a> · <a href="https://msalah3003-blip.github.io/about/">من نحن</a> · <a href="https://msalah3003-blip.github.io/#channels">القنوات</a> · <a href="https://msalah3003-blip.github.io/#blogs">المدونات</a></div>
+<div><a href="/book/all-channels.html">كل المواقع</a> · <a href="https://msalah3003-blip.github.io/about/">من نحن</a> · <a href="https://msalah3003-blip.github.io/#channels">القنوات</a> · <a href="https://msalah3003-blip.github.io/#blogs">المدونات</a></div>
 <div>مواقع وقنوات تشرح العلوم والتاريخ والقصص واللغة والتقنية ببساطة، وكل رقم فيه مصدره.</div>
 </div>
 </body>
