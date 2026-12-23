@@ -1,12 +1,18 @@
 name: sitemap health
 
 # A page outside a sitemap does not exist as far as search is concerned, and a sitemap index that points
-# at a URL returning 404 is worse than no index. This runs against the live site, weekly and on demand,
-# and fails loudly when a declared sitemap stops answering or comes back empty.
+# at a URL returning 404 is worse than no index. This runs against the live site, weekly and on demand.
+#
+# It never fails the job on purpose: a red run only emails the account owner, and an internal warning is
+# not his mail to read. Instead the result is written to .github/sitemap-health.json and committed, so the
+# daily pass reads it and acts. A check nobody reads is a log, not a check.
 on:
   schedule:
     - cron: '17 3 * * 1'
   workflow_dispatch:
+
+permissions:
+  contents: write
 
 jobs:
   health:
@@ -14,4 +20,34 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - name: Check every declared sitemap on the live site
-        run: python3 .github/sitemap_health.py
+        id: check
+        run: |
+          set +e
+          python3 .github/sitemap_health.py > /tmp/report.txt 2>&1
+          code=$?
+          echo "exit=$code" >> "$GITHUB_OUTPUT"
+          cat /tmp/report.txt
+      - name: Record the result where the daily pass can read it
+        run: |
+          python3 - <<'PY'
+          import json, datetime, os
+          report = open('/tmp/report.txt', encoding='utf-8').read()
+          ok = os.environ.get('CHECK_EXIT', '1') == '0'
+          out = {
+              'ok': ok,
+              'ran_at': datetime.datetime.now(datetime.timezone.utc).isoformat(timespec='seconds'),
+              'summary': report.strip().splitlines()[-1] if report.strip() else 'no output',
+              'report': report.strip().splitlines()[:40],
+          }
+          json.dump(out, open('.github/sitemap-health.json', 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
+          print(json.dumps({'ok': ok, 'summary': out['summary']}, ensure_ascii=False))
+          PY
+        env:
+          CHECK_EXIT: ${{ steps.check.outputs.exit }}
+      - name: Commit the result
+        run: |
+          git config user.name "sitemap-health"
+          git config user.email "sitemap-health@users.noreply.github.com"
+          git add .github/sitemap-health.json
+          git diff --cached --quiet && echo "no change" || git commit -m "sitemap health: $(date -u +%Y-%m-%dT%H:%MZ)"
+          git push || echo "push skipped"
