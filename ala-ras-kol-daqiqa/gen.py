@@ -1019,6 +1019,13 @@ def gate_roundup(rec, verified_urls):
         total += len(line)
         if len(line) < 80:
             problems.append("item_line_too_short:" + tag)
+        # a story that already has its own page must not be repeated here: the
+        # roundup is the rescue bucket for stories with no page, not a second URL
+        # for the same story.
+        tt = _toks(it.get("title") or "")
+        if tt and any(slug != rec.get("slug") and toks == tt
+                      for (slug, _at, toks) in PUBLISHED_TITLES):
+            problems.append("item_already_published:" + tag)
         u = urllib.parse.unquote((it.get("source_url") or "").split("?")[0]).rstrip("/")
         if not u:
             problems.append("item_no_source:" + tag)
