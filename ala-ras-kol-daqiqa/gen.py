@@ -34,8 +34,11 @@ import json
 import os
 import re
 import sys
+import urllib.error
 import urllib.parse
 import urllib.request
+import concurrent.futures
+import time
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 SITE = "https://msalah3003-blip.github.io"
@@ -228,6 +231,129 @@ def strip_tags(s):
     s = re.sub(r"<[^>]+>", " ", s)
     s = html.unescape(s)
     return re.sub(r"\s+", " ", s).strip()
+
+
+# ------------------------------------------------------------- image gate
+
+IMAGE_CHECK = {}          # url -> {ok, status, ct, why, at}
+IMAGE_CACHE_PATH = os.path.join(HERE, "data", "image-cache.json")
+IMAGE_TTL_HOURS = 12
+
+IMG_MAGIC = [
+    (b"\xff\xd8\xff", "jpeg"),
+    (b"\x89PNG\r\n\x1a\n", "png"),
+    (b"GIF87a", "gif"),
+    (b"GIF89a", "gif"),
+    (b"BM", "bmp"),
+]
+
+
+def _image_kind(head, ctype):
+    """What the bytes actually are. A 200 that returns HTML is not an image."""
+    for magic, kind in IMG_MAGIC:
+        if head.startswith(magic):
+            return kind
+    if head[:4] == b"RIFF" and head[8:12] == b"WEBP":
+        return "webp"
+    if head[4:8] == b"ftyp" and b"avif" in head[8:20]:
+        return "avif"
+    if head[4:8] == b"ftyp" and (b"heic" in head[8:20] or b"heix" in head[8:20]):
+        return "heic"
+    if "svg" in (ctype or "") and (b"<svg" in head or b"<?xml" in head):
+        return "svg"
+    return None
+
+
+def check_image(url, timeout=8):
+    """One ranged GET: does this URL return a real image right now?"""
+    out = {"ok": False, "status": 0, "ct": "", "why": ""}
+    if not url:
+        out["why"] = "no_url"
+        return out
+    ua = ("ala-ras-kol-daqiqa-image-check/1.0 "
+          "(+https://msalah3003-blip.github.io/ala-ras-kol-daqiqa/)")
+    last = None
+    for attempt in (1, 2):
+        req = urllib.request.Request(url, headers={
+            "User-Agent": ua,
+            "Accept": "image/avif,image/webp,image/*,*/*;q=0.8",
+            "Range": "bytes=0-2047",
+        })
+        try:
+            with urllib.request.urlopen(req, timeout=timeout) as r:
+                out["status"] = r.status
+                out["ct"] = (r.headers.get("Content-Type") or "").split(";")[0].strip().lower()
+                head = r.read(2048)
+            last = None
+            break
+        except urllib.error.HTTPError as e:
+            out["status"] = e.code
+            out["ct"] = (e.headers.get("Content-Type") or "").split(";")[0].strip().lower() if e.headers else ""
+            out["why"] = "http_%s" % e.code
+            last = e
+            if e.code in (429, 500, 502, 503, 504) and attempt == 1:
+                time.sleep(3)          # rate limiting is not a dead image: ask once more
+                continue
+            return out
+        except Exception as e:
+            out["why"] = type(e).__name__
+            last = e
+            if attempt == 1:
+                time.sleep(2)
+                continue
+            return out
+    if last is not None:
+        return out
+    kind = _image_kind(head, out["ct"])
+    if not kind:
+        out["why"] = "not_an_image(%s)" % (out["ct"] or "no_content_type")
+        return out
+    if out["ct"] and not out["ct"].startswith("image/"):
+        out["why"] = "content_type_%s" % out["ct"]
+        return out
+    out["ok"] = True
+    out["why"] = kind
+    return out
+
+
+def check_images(urls, workers=4):
+    """Check every image URL once, honouring a short cache. Returns IMAGE_CHECK."""
+    now = time.time()
+    cache = {}
+    if os.path.exists(IMAGE_CACHE_PATH):
+        try:
+            cache = json.load(open(IMAGE_CACHE_PATH, encoding="utf-8"))
+        except Exception:
+            cache = {}
+    todo = []
+    for u in urls:
+        if not u:
+            continue
+        c = cache.get(u) or {}
+        fresh = (now - (c.get("at") or 0)) < IMAGE_TTL_HOURS * 3600
+        if c.get("ok") and fresh:
+            IMAGE_CHECK[u] = c
+        elif u not in todo:
+            todo.append(u)
+    if todo:
+        with concurrent.futures.ThreadPoolExecutor(max_workers=workers) as ex:
+            futs = {ex.submit(check_image, u): u for u in todo}
+            for f in concurrent.futures.as_completed(futs):
+                u = futs[f]
+                try:
+                    res = f.result()
+                except Exception as e:      # never let one bad URL kill the build
+                    res = {"ok": False, "status": 0, "ct": "", "why": type(e).__name__}
+                res["at"] = now
+                IMAGE_CHECK[u] = res
+                cache[u] = res
+    try:
+        os.makedirs(os.path.dirname(IMAGE_CACHE_PATH), exist_ok=True)
+        json.dump(cache, open(IMAGE_CACHE_PATH, "w", encoding="utf-8"),
+                  ensure_ascii=False, indent=1, sort_keys=True)
+    except Exception:
+        pass
+    return IMAGE_CHECK
 
 
 # ---------------------------------------------------------------- feed + gate
@@ -612,6 +738,15 @@ def gate_record(rec, queue):
     langs_out = {}
     if not rec.get("image") or not rec["image"].get("license"):
         problems.append("no_licensed_image")
+    else:
+        src = (rec["image"] or {}).get("src") or ""
+        chk = IMAGE_CHECK.get(src)
+        if chk is None:
+            chk = check_image(src)
+            IMAGE_CHECK[src] = chk
+        if not chk.get("ok"):
+            problems.append("image_unreachable:%s:%s" % (chk.get("status") or 0,
+                                                         chk.get("why") or "?"))
     for code, body in (rec.get("langs") or {}).items():
         bad = []
         if not body.get("title"):
@@ -632,6 +767,9 @@ def gate_record(rec, queue):
             bad.append("no_own_angle")
         if not (body.get("quote") or {}).get("url"):
             bad.append("no_quote_link")
+        _q = body.get("quote") or {}
+        if _q.get("text") and (not _q.get("lead") or not _q.get("meaning")):
+            bad.append("quote_no_context")
         if code == "ar":
             dup = duplicate_of(rec, body.get("title") or "")
             if dup:
@@ -789,12 +927,16 @@ def render_page(rec, code, all_langs, feed_stamp):
 
     q = body.get("quote") or {}
     if q.get("text"):
+        if q.get("lead"):
+            parts.append('  <p class="qlead">%s</p>\n' % esc(q["lead"]))
         parts.append("""  <blockquote class="quote">
     <p>«%(t)s»</p>
     <footer>%(who)s — <a href="%(url)s" rel="noopener nofollow" target="_blank">%(outlet)s</a></footer>
   </blockquote>
 """ % {"t": esc(q["text"]), "who": esc(q.get("speaker") or ""), "url": esc(q.get("url")),
        "outlet": esc(q.get("outlet") or "")})
+        if q.get("meaning"):
+            parts.append('  <p class="qmean">%s</p>\n' % esc(q["meaning"]))
 
     if body.get("angle"):
         angle_head = (ui["angle"] % BRAND) if code == "ar" else ui["angle"]
@@ -1004,15 +1146,42 @@ def cmd_build(args):
     if os.path.exists(qp):
         queue = json.load(open(qp, encoding="utf-8"))
     recs = load_editorial()
+    check_images([((r.get("image") or {}).get("src") or "") for r in recs])
+    bad_img = [u for u, c in IMAGE_CHECK.items() if not c.get("ok")]
+    print("image check: %d checked, %d failing%s"
+          % (len(IMAGE_CHECK), len(bad_img),
+             (" -> " + "; ".join("%s [%s %s]" % (u, IMAGE_CHECK[u].get("status"),
+                                                 IMAGE_CHECK[u].get("why"))
+                                 for u in bad_img)) if bad_img else ""))
     PUBLISHED_TITLES[:] = [(r.get("slug"), r.get("published_at"),
                             _toks((r.get("langs", {}).get("ar") or {}).get("title") or ""))
                            for r in recs]
+    ledger = {}
+    try:
+        ledger = (json.load(open(os.path.join(HERE, "data", "published.json"),
+                                 encoding="utf-8")) or {}).get("rows") or {}
+    except Exception:
+        ledger = {}
     published = []
     rejected = []
+    image_warnings = []
     for rec in recs:
         problems, langs = gate_record(rec, queue)
         rec["_langs_ok"] = [c for c, bad in langs.items() if not bad]
         if problems or not rec["_langs_ok"]:
+            # A live page keeps its URL. An image that rotted after publication is
+            # reported loudly, but unpublishing a live page is worse than a broken
+            # picture: the gate blocks NEW pages, it never retracts an old one.
+            img_bad = [x for x in problems if x.startswith("image_unreachable")]
+            if img_bad and rec.get("slug") in ledger:
+                image_warnings.append({"slug": rec.get("slug"),
+                                       "problem": img_bad[0],
+                                       "url": (rec.get("image") or {}).get("src") or ""})
+                problems = [x for x in problems if not x.startswith("image_unreachable")]
+                if not problems and rec["_langs_ok"]:
+                    rec["langs"] = {c: rec["langs"][c] for c in rec["_langs_ok"]}
+                    published.append(rec)
+                    continue
             rejected.append({"slug": rec.get("slug"), "problems": problems,
                              "langs": {k: v for k, v in langs.items() if v}})
             continue
@@ -1067,9 +1236,87 @@ def cmd_build(args):
     with open(lp, "w", encoding="utf-8") as f:
         json.dump(led, f, ensure_ascii=False, indent=1)
 
+    if image_warnings:
+        print("image warnings (live pages kept): %s"
+              % "; ".join("%s %s" % (w["slug"], w["problem"]) for w in image_warnings))
+        try:
+            json.dump(image_warnings, open(os.path.join(HERE, "data", "image-warnings.json"),
+                                           "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+        except Exception:
+            pass
     print(json.dumps({"published": [r["slug"] for r in published], "rejected": rejected,
                       "stats": stats}, ensure_ascii=False, indent=1))
 
+
+
+def page_depth(rec):
+    """How much page is actually there: body characters, quotes, sourced facts."""
+    ar = (rec.get("langs") or {}).get("ar") or {}
+    body = ar.get("body") or []
+    body_chars = sum(len(x or "") for x in body)
+    q = ar.get("quote") or {}
+    srcs = ar.get("sources") or []
+    outlets = {(x.get("outlet") or "").strip() for x in srcs if x.get("outlet")}
+    ctx_chars = sum(len(x or "") for x in (ar.get("context") or []))
+    num_chars = sum(len((n.get("label") or "")) + len((n.get("value") or ""))
+                    for n in (ar.get("numbers") or []))
+    page_chars = (body_chars + len(ar.get("dek") or "") + len(ar.get("angle") or "")
+                  + ctx_chars + num_chars + len(q.get("text") or ""))
+    return {
+        "slug": rec.get("slug"),
+        "published_at": rec.get("published_at"),
+        "body_chars": body_chars,
+        "page_chars": page_chars,
+        "paragraphs": len(body),
+        "dek_chars": len(ar.get("dek") or ""),
+        "angle_chars": len(ar.get("angle") or ""),
+        "quote_chars": len(q.get("text") or ""),
+        "quotes": 1 if q.get("text") else 0,
+        "sources": len(srcs),
+        "outlets": len(outlets),
+        "numbers": len(ar.get("numbers") or []),
+    }
+
+
+def depth_ledger(pages):
+    """Per-page depth rows kept across cycles, newest last, so drift is visible."""
+    lp = os.path.join(HERE, "data", "depth.json")
+    rows = {}
+    if os.path.exists(lp):
+        try:
+            rows = {r["slug"]: r for r in (json.load(open(lp, encoding="utf-8")).get("rows") or [])}
+        except Exception:
+            rows = {}
+    for rec in pages:
+        d = page_depth(rec)
+        if d.get("slug"):
+            rows[d["slug"]] = d
+    out = sorted(rows.values(), key=lambda r: r.get("published_at") or "")
+    with open(lp, "w", encoding="utf-8") as f:
+        json.dump({"updated_at": dt.datetime.now(dt.timezone.utc).isoformat(timespec="seconds"),
+                   "rows": out}, f, ensure_ascii=False, indent=1)
+    return out
+
+
+def depth_summary(rows, today):
+    vals = sorted(r["body_chars"] for r in rows if r.get("body_chars"))
+    if not vals:
+        return {"pages": 0}
+    mid = vals[len(vals) // 2] if len(vals) % 2 else (vals[len(vals)//2 - 1] + vals[len(vals)//2]) // 2
+    today_rows = [r for r in rows if (r.get("published_at") or "")[:10] == today]
+    return {
+        "pages": len(vals),
+        "median_body_chars": mid,
+        "median_page_chars": sorted(r.get("page_chars") or 0 for r in rows)[len(rows)//2],
+        "min_body_chars": vals[0],
+        "max_body_chars": vals[-1],
+        "mean_body_chars": round(sum(vals) / len(vals)),
+        "today": [{"slug": r["slug"], "body_chars": r["body_chars"],
+                   "quotes": r["quotes"], "outlets": r["outlets"], "numbers": r["numbers"]}
+                  for r in today_rows],
+        "last_5": [{"slug": r["slug"], "at": r.get("published_at"), "body_chars": r["body_chars"]}
+                   for r in rows[-5:]],
+    }
 
 def cmd_status(args):
     """Record the run, and say out loud when the system has stopped."""
@@ -1127,8 +1374,10 @@ def cmd_status(args):
                  "candidates_in": q.get("candidates_in"),
                  "passed_ar": q.get("passed_ar"),
                  "published": len(pages)})
+    depth_rows = depth_ledger(pages)
     status = {
         "updated_at": now.isoformat(timespec="seconds"),
+        "depth": depth_summary(depth_rows, today),
         "feed_generated_at": feed.get("generated_at"),
         "feed_age_minutes": feed_age,
         "expected_interval_minutes": EXPECTED_INTERVAL,
