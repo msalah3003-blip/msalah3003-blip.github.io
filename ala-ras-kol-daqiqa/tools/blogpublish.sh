@@ -128,15 +128,23 @@ print("""
 })()
 """ % json.dumps(doc, ensure_ascii=False))
 PY
-tools cloud_browser execute-js --lease-id="$LEASE" --tab-id="${TAB:-1}" --script-file "$CM_JS" --json 2>&1 \
-  | grep -q '"ok":true' || die "could not set the body (CodeMirror missing?)"
 fi
+# Blogger sometimes re-renders the editor just after it mounts and wipes what was
+# set. Set, read back, and try again before giving up. Never publish on a guess.
+BODY_LEN=0
+for attempt in 1 2 3; do
+  tools cloud_browser execute-js --lease-id="$LEASE" --tab-id="${TAB:-1}" --script-file "$CM_JS" --json 2>&1 \
+    | grep -q '"ok":true' || die "could not set the body (CodeMirror missing?)"
+  sleep 2
+  BODY_LEN="$(tools cloud_browser execute-js --lease-id="$LEASE" --tab-id="${TAB:-1}" \
+    --script 'const w=document.querySelector(".CodeMirror"); return w&&w.CodeMirror?w.CodeMirror.getValue().length:0;' --json 2>&1 \
+    | grep -oE '[0-9]+' | tail -1)"
+  if [ "${BODY_LEN:-0}" -gt 500 ]; then break; fi
+  echo "BLOGPUB: body read back as ${BODY_LEN:-0} (attempt $attempt) - setting it again"
+  sleep 3
+done
 [ -n "$CM_SCRIPT" ] || rm -f "$CM_JS"
-sleep 1
-BODY_LEN="$(tools cloud_browser execute-js --lease-id="$LEASE" --tab-id="${TAB:-1}" \
-  --script 'const w=document.querySelector(".CodeMirror"); return w&&w.CodeMirror?w.CodeMirror.getValue().length:0;' --json 2>&1 \
-  | grep -oE '[0-9]+' | tail -1)"
-[ "${BODY_LEN:-0}" -gt 500 ] || die "body is empty or too short after insert (len=${BODY_LEN:-0})"
+[ "${BODY_LEN:-0}" -gt 500 ] || die "body is empty or too short after 3 attempts (len=${BODY_LEN:-0})"
 
 # 5. Publish, then the confirm dialog (without it the post stays a draft)
 AX="$(page_ax)"
