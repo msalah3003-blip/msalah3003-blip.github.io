@@ -101,6 +101,8 @@ def check_all():
     rows = []
     for fn in sorted(glob.glob(os.path.join(HERE, "editorial", "*.json"))):
         rec = json.load(open(fn, encoding="utf-8"))
+        if str(rec.get("kind") or "").startswith("example"):
+            continue          # shape examples are documentation, not pages
         for code, body in (rec.get("langs") or {}).items():
             q = body.get("quote") or {}
             if not q.get("text") or not q.get("url"):
