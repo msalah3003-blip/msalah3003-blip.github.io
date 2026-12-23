@@ -1,0 +1,17 @@
+name: sitemap health
+
+# A page outside a sitemap does not exist as far as search is concerned, and a sitemap index that points
+# at a URL returning 404 is worse than no index. This runs against the live site, weekly and on demand,
+# and fails loudly when a declared sitemap stops answering or comes back empty.
+on:
+  schedule:
+    - cron: '17 3 * * 1'
+  workflow_dispatch:
+
+jobs:
+  health:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check every declared sitemap on the live site
+        run: python3 .github/sitemap_health.py
