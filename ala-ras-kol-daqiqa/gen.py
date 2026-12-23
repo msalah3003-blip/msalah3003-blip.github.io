@@ -661,7 +661,11 @@ def load_editorial():
         if not fn.endswith(".json"):
             continue
         with open(os.path.join(d, fn), encoding="utf-8") as f:
-            recs.append(json.load(f))
+            rec = json.load(f)
+        # files kept as shape examples for a human to copy are never built
+        if str(rec.get("kind") or "").startswith("example"):
+            continue
+        recs.append(rec)
     return recs
 
 
