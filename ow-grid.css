@@ -1,0 +1,67 @@
+/* ==========================================================================
+   ow-grid.css — the one shared grid for every page in the estate.
+   Two things live here, and nothing else:
+
+   1. .ow-grid / .ow-cell  — the icon grid component. Any page that renders a
+      list of channels, blogs or sites uses this markup:
+        <div class="ow-grid">
+          <a class="ow-cell" href="...">
+            <img class="ic" src="..." alt="">        (or <span class="ic mono">ع</span>)
+            <span class="tx"><span class="nm">name</span><span class="ds">desc</span></span>
+          </a>
+        </div>
+
+   2. .ow-layout — grid behaviour only, for pages that already have their own
+      card markup and only need the same columns / breakpoints / gaps /
+      equal heights. Add the class next to the page's own container class:
+        <div class="grid ow-layout">   <div class="hubgrid ow-layout">
+      The page keeps its own card design; only the grid changes.
+
+   Behaviour in both cases:
+     2 columns from 0 up · 3 columns from 1000px · even gaps · equal heights.
+   Below 480px the .ow-cell description is hidden visually but stays in the
+   DOM, so the text is still there for search engines and screen readers.
+   ========================================================================== */
+
+/* ---------- 1. the icon grid component ---------- */
+.ow-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:0 0 12px;align-items:stretch}
+.ow-cell{display:flex;gap:10px;align-items:flex-start;padding:10px 11px;min-height:74px;border:1px solid var(--line,rgba(8,40,31,.14));border-radius:14px;background:var(--card,#fffdf8);box-shadow:0 3px 10px rgba(8,40,31,.05);transition:transform .16s ease,box-shadow .16s ease,border-color .16s ease;color:inherit;text-decoration:none}
+.ow-cell:hover,.ow-cell:focus-visible{transform:translateY(-2px);box-shadow:0 12px 24px rgba(8,40,31,.13);border-color:rgba(200,137,42,.5)}
+.ow-cell .ic{width:42px;height:42px;border-radius:11px;object-fit:cover;flex:0 0 42px;background:var(--g,#08281f)}
+.ow-cell .ic.mono{display:grid;place-items:center;color:var(--gold2,#f0c979);font-weight:700;font-size:17px}
+.ow-cell .tx{min-width:0;display:flex;flex-direction:column;gap:2px}
+.ow-cell .nm{font-size:13.5px;font-weight:700;line-height:1.35;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.ow-cell .ds{font-size:11.5px;color:var(--muted,#7a7566);line-height:1.5;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+
+@media(min-width:1000px){.ow-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+
+/* compact phones: icon on top, name under it, short cell */
+@media(max-width:559px){
+  .ow-grid{gap:8px}
+  .ow-cell{flex-direction:column;align-items:flex-start;gap:5px;padding:8px;min-height:0;border-radius:12px}
+  .ow-cell .ic{width:30px;height:30px;flex:0 0 30px;border-radius:8px}
+  .ow-cell .nm{font-size:11.5px;line-height:1.25}
+  .ow-cell .ds{font-size:10.5px;line-height:1.4}
+}
+/* narrow phones: name only — the description stays in the DOM */
+@media(max-width:479px){
+  .ow-cell .ds{display:none}
+  .ow-cell .nm{font-size:11.5px}
+}
+
+/* ---------- 2. the grids that already exist on other pages ----------
+   These pages keep their own card markup and are sometimes rebuilt by their
+   own scripts, so the rule lives here and targets the container they already
+   have. Nothing in those pages changes except one <link> to this file.
+   Same behaviour as .ow-grid: 2 columns, 3 from 1000px, even gaps, equal
+   heights. Cards keep their own look. */
+[class~="hubgrid"].hubgrid,
+[class~="pgrid"].pgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;align-items:stretch;margin:0 0 12px}
+@media(min-width:1000px){
+  [class~="hubgrid"].hubgrid,
+  [class~="pgrid"].pgrid{grid-template-columns:repeat(3,minmax(0,1fr))}
+}
+
+/* opt-in for any other container: add class "ow-layout" */
+[class~="ow-layout"].ow-layout{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;align-items:stretch;margin:0 0 12px}
+@media(min-width:1000px){[class~="ow-layout"].ow-layout{grid-template-columns:repeat(3,minmax(0,1fr))}}
