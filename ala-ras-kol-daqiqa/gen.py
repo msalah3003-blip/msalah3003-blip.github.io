@@ -1075,10 +1075,11 @@ def render_roundup(rec, feed_stamp):
     if img.get("src"):
         out.append("""  <figure class="photo">
     <img src="%(src)s" alt="%(alt)s" loading="lazy" width="880">
-    <figcaption>%(credit)s <a href="%(page)s" rel="noopener nofollow" target="_blank">%(outlet)s</a></figcaption>
+    <figcaption><a href="%(page)s" rel="noopener nofollow" target="_blank">%(outlet)s</a> — صورة الناشر</figcaption>
   </figure>
-""" % {"src": esc(img["src"]), "alt": esc(img.get("alt") or ""), "credit": esc(img.get("credit") or ""),
-       "page": esc(img.get("source_page") or ""), "outlet": esc(img.get("credit") or "")})
+""" % {"src": esc(img["src"]), "alt": esc(img.get("alt") or ""),
+       "page": esc(img.get("source_page") or ""),
+       "outlet": esc((img.get("credit") or "").split("—")[0].strip())})
 
     for it in items:
         out.append("""  <section class="ritem">
