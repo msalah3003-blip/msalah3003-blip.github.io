@@ -1317,6 +1317,23 @@ def render_roundup(rec, feed_stamp):
     return "".join(out)
 
 
+def load_scores():
+    """slug -> trend score recorded when the story was published."""
+    p = os.path.join(HERE, "data", "scores.json")
+    try:
+        with open(p, encoding="utf-8") as f:
+            raw = json.load(f)
+    except Exception:
+        return {}
+    out = {}
+    for slug, v in (raw or {}).items():
+        if isinstance(v, dict) and v.get("score") is not None:
+            out[slug] = float(v["score"])
+        elif isinstance(v, (int, float)):
+            out[slug] = float(v)
+    return out
+
+
 def render_board(recs, feed_stamp, stats):
     """The front page: sections by field, newest first, time and source count on every item."""
     by_day = {}
@@ -1372,48 +1389,63 @@ def render_board(recs, feed_stamp, stats):
        "srclabel": ar_count(n_src, "مصدر واحد", "مصادر", "مصدرًا"),
        "langs": (" · " + "، ".join(LANG_NAMES[c] for c in langs if c != "ar")) if len(langs) > 1 else ""})
     lead_done = True
-    for day in (days[:7] if TEMPLATE == "new" else []):
-        out.append('  <h2 class="day">%s</h2>\n' % esc(ar_day(day)))
-        out.append('  <div class="cards">\n' if not (not lead_done and day == days[0]) else '')
-        in_cards = not (not lead_done and day == days[0])
-        for rec in sorted(by_day[day], key=lambda r: r.get("published_at") or "", reverse=True):
+    if TEMPLATE == "new":
+        # The front page is a trend board, not an archive: highest score first,
+        # whatever day it went out. Pages with no recorded score (older than the
+        # engine snapshots we can still read) fall in below, newest first.
+        scores = load_scores()
+        def _key(r):
+            sc = scores.get(r.get("slug"))
+            return (1 if sc is not None else 0, sc if sc is not None else 0,
+                    r.get("published_at") or "")
+        ordered = sorted(recs, key=_key, reverse=True)
+
+        def _card(rec, lead=False):
             body = rec["langs"]["ar"]
             icon, field_ar = FIELDS.get(rec.get("field"), ("📰", "خبر"))
             n_src = len({eTLD1(s.get("url") or "") for s in body.get("sources") or []})
             t = (rec.get("published_at") or "")[11:16]
             langs = [c for c in (rec.get("langs") or {})]
             img = rec.get("image") or {}
-            if not lead_done:
-                lead_done = True
-                out.append("""  <article class="lead">
+            sc = scores.get(rec.get("slug"))
+            trend = (' · <span class="trend">ترند %s</span>' % esc("%.1f" % sc)) if sc is not None else ""
+            meta = ('<time datetime="%s">%s</time> · <span class="srccount">%s</span>%s%s'
+                    % (esc(rec.get("published_at") or ""), esc(t),
+                       ar_count(n_src, "مصدر واحد", "مصادر", "مصدرًا"),
+                       (" · " + "، ".join(LANG_NAMES[c] for c in langs if c != "ar")) if len(langs) > 1 else "",
+                       trend))
+            if lead:
+                return """  <article class="lead">
     <div>
       <p class="kicker">%(field)s</p>
       <a href="%(slug)s/"><h2>%(title)s</h2></a>
       <p class="sum">%(dek)s</p>
-      <p class="meta"><time datetime="%(iso)s">%(time)s</time> · <span class="srccount">%(srclabel)s</span>%(langs)s</p>
+      <p class="meta">%(meta)s</p>
     </div>
 %(fig)s  </article>
-  <div class="cards">
 """ % {"slug": esc(rec["slug"]), "title": esc(body["title"]), "dek": esc(body.get("dek") or ""),
-       "field": esc(field_ar), "time": esc(t), "iso": esc(rec.get("published_at") or ""),
-       "srclabel": ar_count(n_src, "مصدر واحد", "مصادر", "مصدرًا"),
-       "langs": (" · " + "، ".join(LANG_NAMES[c] for c in langs if c != "ar")) if len(langs) > 1 else "",
+       "field": esc(field_ar), "meta": meta,
        "fig": ('    <figure><a href="%s/"><img src="%s" alt="%s" loading="lazy"></a>'
                '<figcaption>%s</figcaption></figure>\n'
                % (esc(rec["slug"]), esc(img.get("src") or ""), esc(img.get("alt") or ""),
-                  esc(img.get("credit") or ""))) if img.get("src") else ""})
-                continue
-            out.append("""  <article class="card">
+                  esc(img.get("credit") or ""))) if img.get("src") else ""}
+            return """  <article class="card">
     <a href="%(slug)s/">
-    <h3>%(title)s</h3>
+%(thumb)s    <h3>%(title)s</h3>
     <p class="sum">%(dek)s</p>
-    <p class="meta"><span class="field">%(field)s</span> · <time datetime="%(iso)s">%(time)s</time> · <span class="srccount">%(srclabel)s</span>%(langs)s</p>
+    <p class="meta"><span class="field">%(field)s</span> · %(meta)s</p>
     </a>
   </article>
 """ % {"slug": esc(rec["slug"]), "title": esc(body["title"]), "dek": esc(body.get("dek") or ""),
-       "field": esc(field_ar), "time": esc(t), "iso": esc(rec.get("published_at") or ""),
-       "srclabel": ar_count(n_src, "مصدر واحد", "مصادر", "مصدرًا"),
-       "langs": (" · " + "، ".join(LANG_NAMES[c] for c in langs if c != "ar")) if len(langs) > 1 else ""})
+       "field": esc(field_ar), "meta": meta,
+       "thumb": ('    <figure class="thumb"><img src="%s" alt="%s" loading="lazy"></figure>\n'
+                 % (esc(img.get("src") or ""), esc(img.get("alt") or ""))) if img.get("src") else ""}
+
+        if ordered:
+            out.append(_card(ordered[0], lead=True))
+        out.append('  <div class="cards">\n')
+        for rec in ordered[1:]:
+            out.append(_card(rec))
         out.append('  </div>\n')
 
     out.append("""</main>

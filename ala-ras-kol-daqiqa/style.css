@@ -1,69 +1,119 @@
+/* على رأس كل دقيقة — اتجاه «الجريدة»: ورقي وحبر ونبيتي، الترتيب والمقاس هو التصميم */
 :root{
-  --ink:#15181d; --dim:#5d6470; --line:#e3ded4; --bg:#fbfaf6; --card:#ffffff;
-  --accent:#0e6b5b; --accent-soft:#eaf4f1; --amber:#b4631a;
+  --ink:#12161f; --paper:#f7f3ea; --card:#fffdf7;
+  --rule:#d2c7b0; --hair:#e6ddc9; --accent:#8c1d18; --muted:#5f584a;
+  --serif:"Segoe UI",Tahoma,"Noto Naskh Arabic","Times New Roman",serif;
 }
 *{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%}
-body{
-  margin:0; background:var(--bg); color:var(--ink);
-  font-family:"Segoe UI","Noto Sans Arabic","Helvetica Neue",Tahoma,Arial,sans-serif;
-  font-size:18px; line-height:1.85;
-}
-a{color:var(--accent); text-decoration:none}
-a:hover{text-decoration:underline}
-.wrap{max-width:900px; margin:0 auto; padding:0 20px}
-.top{border-bottom:1px solid var(--line); background:var(--card)}
-.top .wrap{display:flex; align-items:baseline; justify-content:space-between; gap:16px; padding:14px 20px; flex-wrap:wrap}
-.brand{font-size:22px; font-weight:800; letter-spacing:0; color:var(--ink)}
-.brand:before{content:"⏱"; margin-inline-end:8px; font-size:18px}
-.stamp{color:var(--dim); font-size:13px}
-.intro{color:var(--dim); font-size:16px; line-height:1.8; margin:26px 0 8px}
-.gatestats{color:var(--dim); font-size:13px; margin:0 0 18px; padding-bottom:14px; border-bottom:1px solid var(--line)}
-h2.day{font-size:14px; color:var(--dim); font-weight:600; letter-spacing:.04em; margin:26px 0 10px; padding-bottom:6px; border-bottom:1px solid var(--line)}
-.card{background:var(--card); border:1px solid var(--line); border-radius:10px; padding:0; margin:0 0 12px}
-.cardlink{display:block; padding:16px 18px; color:inherit; text-decoration:none}
-.cardlink:hover h3, .cardlink:focus h3{text-decoration:underline}
-.card h3{margin:0 0 6px; font-size:21px; line-height:1.5; font-weight:700}
-.card h3 a{color:var(--ink)}
-.card .sum{margin:0 0 8px; color:var(--dim); font-size:15.5px; line-height:1.75}
-.meta{color:var(--dim); font-size:13px; margin:0}
-.meta .field{color:var(--amber)}
-.srccount{color:var(--accent); font-weight:600}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--serif);
+     font-size:17px;line-height:1.75}
+img{max-width:100%;height:auto;display:block}
+a{color:inherit}
+.wrap{max-width:1080px;margin:0 auto;padding:0 16px}
 
-.article{max-width:720px; padding-top:26px; padding-bottom:40px}
-.article h1{font-size:32px; line-height:1.45; margin:8px 0 10px; font-weight:800}
-.article .dek{font-size:19px; color:var(--dim); line-height:1.8; margin:0 0 10px}
-.article p{margin:0 0 18px}
-.article h2{font-size:19px; margin:30px 0 10px}
-.video{margin:0 0 22px}
-.video iframe{width:100%; aspect-ratio:16/9; border:0; border-radius:10px; display:block; background:#000}
-.video figcaption{font-size:13px; color:var(--dim); margin-top:6px}
-.numbers{border:1px solid var(--line); border-radius:10px; padding:6px 16px 12px; margin:0 0 22px; background:var(--card)}
-.numbers h2{font-size:15px; color:var(--dim); margin:12px 0 6px}
-.numbers table{width:100%; border-collapse:collapse; font-size:16px}
-.numbers th{text-align:start; font-weight:500; color:var(--dim); padding:7px 0; border-bottom:1px solid var(--line); width:58%}
-.numbers td{text-align:end; font-weight:700; padding:7px 0; border-bottom:1px solid var(--line)}
-.numbers tr:last-child th,.numbers tr:last-child td{border-bottom:0}
-blockquote.quote{margin:0 0 24px; padding:12px 18px; border-inline-start:4px solid var(--accent); background:var(--card); border-radius:0 10px 10px 0}
-blockquote.quote p{margin:0 0 6px; font-size:19px; line-height:1.8}
-blockquote.quote footer{font-size:13.5px; color:var(--dim)}
-.angle{background:var(--accent-soft); border:1px solid #cfe4de; border-radius:10px; padding:6px 18px 12px; margin:0 0 24px}
-.angle h2{color:var(--accent); font-size:16px; margin:12px 0 6px}
-.angle p{margin:0}
-.context{border-top:1px solid var(--line); padding-top:6px}
-.photo{margin:0 0 24px}
-.photo img{width:100%; border-radius:10px; display:block}
-.photo figcaption{font-size:12.5px; color:var(--dim); margin-top:6px; line-height:1.6}
-.sources ul{padding-inline-start:18px; margin:0 0 24px}
-.sources li{margin:0 0 8px; font-size:15.5px; line-height:1.7}
-.dim{color:var(--dim); font-size:13px}
-.langs{font-size:14px; color:var(--dim); border-top:1px solid var(--line); padding-top:14px}
-.bottom{border-top:1px solid var(--line); margin-top:30px; background:var(--card)}
-.bottom p{font-size:13.5px; color:var(--dim); margin:14px 0}
-@media(max-width:640px){
-  body{font-size:17px}
-  .article h1{font-size:25px}
-  .card h3{font-size:19px}
+/* ---------- رأس الصفحة ---------- */
+header.top{border-bottom:3px double var(--ink);padding:14px 0 8px;margin-bottom:0}
+header.top .wrap{display:flex;align-items:baseline;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.brand{font-size:clamp(23px,6vw,36px);font-weight:800;letter-spacing:-.7px;text-decoration:none;line-height:1.1}
+.stamp{font-size:12px;color:var(--muted);letter-spacing:.2px}
+
+/* ---------- الرئيسية ---------- */
+main{padding:0 0 8px}
+.gatestats{font-size:12.5px;color:var(--muted);border-bottom:1px solid var(--hair);
+           padding:8px 0 10px;margin:0 0 4px}
+.intro{display:none}
+
+.day{font-size:12.5px;font-weight:800;letter-spacing:2px;color:var(--accent);
+     border-bottom:1px solid var(--ink);padding:22px 0 6px;margin:0 0 18px;text-transform:none}
+
+.lead{display:grid;gap:16px;padding-bottom:22px;border-bottom:1px solid var(--rule);margin-bottom:22px}
+.lead a{text-decoration:none}
+.lead .kicker{font-size:11.5px;font-weight:800;letter-spacing:1.6px;color:var(--accent);margin:0 0 6px}
+.lead h2{font-size:clamp(27px,6.8vw,42px);line-height:1.16;letter-spacing:-.9px;margin:0 0 10px;font-weight:800}
+.lead .sum{font-size:17px;color:#3c382f;margin:0 0 10px;max-width:38em}
+.lead figure{margin:0}
+.lead img{width:100%;max-height:420px;object-fit:cover;border-top:2px solid var(--ink);border-bottom:1px solid var(--rule)}
+.lead figcaption{font-size:11.5px;color:var(--muted);padding-top:6px}
+
+.cards{display:grid;grid-template-columns:1fr;gap:0}
+.card{margin:0 0 18px;padding:0 0 14px;border-bottom:1px solid var(--hair)}
+.card a{text-decoration:none;display:block}
+.card h3{font-size:20px;line-height:1.32;margin:4px 0 6px;letter-spacing:-.2px}
+.card .sum{font-size:14.5px;color:#46413a;margin:0 0 8px}
+.meta{font-size:11.5px;color:var(--muted);margin:0}
+.card .field{color:var(--accent);font-weight:700}
+
+/* ---------- صفحة الخبر ---------- */
+.article{padding-top:6px}
+.article h1{font-size:clamp(28px,7.2vw,46px);line-height:1.14;letter-spacing:-1px;margin:16px 0 12px;font-weight:800}
+.article .dek{font-size:clamp(17px,4.4vw,20px);line-height:1.65;color:#3c382f;margin:0 0 12px;max-width:36em}
+.article .meta{border-top:1px solid var(--hair);border-bottom:1px solid var(--hair);
+               padding:7px 0;margin:0 0 16px;letter-spacing:.2px}
+.article p{font-size:17px;margin:0 0 14px;max-width:40em}
+.article figure.photo{margin:0 0 20px;padding:0}
+.article figure.photo img{width:100%;max-height:460px;object-fit:cover;border-top:2px solid var(--ink);border-bottom:1px solid var(--rule)}
+.article figure.photo figcaption{font-size:11.5px;color:var(--muted);padding:6px 0 0}
+.article .video{margin:0 0 18px}
+.article .video iframe{width:100%;aspect-ratio:16/9;border:0}
+
+/* شريط الأرقام */
+.numbers{margin:22px 0;border-top:2px solid var(--ink);border-bottom:1px solid var(--rule)}
+.numbers h2{font-size:11.5px;letter-spacing:2px;color:var(--accent);margin:0;padding:8px 0 0}
+.numbers table{width:100%;border-collapse:collapse}
+.numbers td{padding:10px 0;border-bottom:1px solid var(--hair);vertical-align:top;font-size:14px}
+.numbers tr:last-child td{border-bottom:0}
+.numbers td:first-child{color:var(--muted);font-size:12.5px;width:42%;padding-left:12px}
+.numbers td:last-child{font-weight:700;font-size:15px}
+
+/* الاقتباس */
+.qlead{font-size:13px;color:var(--muted);margin:0 0 10px;border-inline-start:2px solid var(--rule);padding-inline-start:10px}
+blockquote.quote{margin:0 0 10px;padding:0 0 0 14px;border-inline-start:3px solid var(--accent)}
+blockquote.quote p{font-size:clamp(19px,4.8vw,23px);line-height:1.55;color:var(--accent);font-weight:600;margin:0 0 8px;max-width:34em}
+blockquote.quote footer{font-size:12px;color:var(--muted)}
+.qmean{font-size:15.5px;color:#3c382f;margin:0 0 20px}
+
+.angle,.context{border-top:1px solid var(--rule);padding-top:12px;margin:0 0 18px}
+.angle h2,.context h2,.sources h2{font-size:11.5px;letter-spacing:2px;color:var(--accent);margin:0 0 8px}
+.angle p{font-size:16.5px;margin:0}
+.context ul{margin:0;padding-inline-start:18px}
+.context li{font-size:15px;margin-bottom:8px}
+.sources{border-top:2px solid var(--ink);padding-top:10px;margin:22px 0}
+.sources ul{list-style:none;margin:0;padding:0}
+.sources li{font-size:13.5px;padding:7px 0;border-bottom:1px solid var(--hair)}
+.dim{color:var(--muted)}
+.back{font-size:13px;margin:18px 0 0}
+
+/* ---------- الراوند أب ---------- */
+.ritem{border-top:1px solid var(--rule);padding-top:10px;margin:0 0 18px}
+.ritem h2{font-size:clamp(19px,4.6vw,24px);line-height:1.3;margin:0 0 6px;letter-spacing:-.3px}
+.ritem h2 a{text-decoration:none}
+.ritem p{font-size:16px;margin:0 0 6px}
+.rmsg{font-size:12px;color:var(--muted)}
+
+footer.bottom{border-top:3px double var(--ink);margin-top:26px;padding:14px 0 26px;font-size:12px;color:var(--muted)}
+footer.bottom a{color:var(--muted)}
+
+/* ---------- 720px+ ---------- */
+@media (min-width:720px){
+  .wrap{padding:0 22px}
+  .cards{grid-template-columns:1fr 1fr;column-gap:26px}
+  .lead{grid-template-columns:1.55fr .95fr;column-gap:26px;align-items:start}
+  .lead figure{grid-column:1/-1}
+  .numbers table{display:table}
+  .article p{font-size:18px}
 }
-p.qlead{margin:0 0 10px; font-size:15.5px; line-height:1.9; color:var(--dim)}
-p.qmean{margin:-8px 0 26px; font-size:16px; line-height:1.95; border-inline-start:4px solid transparent; padding-inline-start:18px}
+/* ---------- 1080px+ ---------- */
+@media (min-width:1080px){
+  .cards{grid-template-columns:repeat(3,1fr)}
+  .lead h2{font-size:44px}
+  .article h1{font-size:48px}
+  .lead{grid-template-columns:1.7fr 1fr;column-gap:34px}
+}
+
+/* every card carries its own picture: the board is a grid of stories, not text */
+.card .thumb{margin:0 0 10px}
+.card .thumb img{width:100%;aspect-ratio:16/10;object-fit:cover;display:block;
+  border-bottom:2px solid var(--ink)}
+.card .trend{color:var(--muted);font-variant-numeric:tabular-nums}
+.lead .trend{color:var(--muted)}
