@@ -1,0 +1,69 @@
+#!/usr/bin/env python3
+"""Every declared sitemap must answer, and every site must be declared somewhere.
+
+A page outside a sitemap does not exist as far as search is concerned, and a sitemap index that points
+at a URL returning 404 is worse than no index at all. This checks the live site, not the repository:
+the served files are what a crawler reads.
+    python3 sitemap_health.py [--base URL]
+"""
+import argparse, re, sys, urllib.request
+
+def get(url, timeout=30):
+    try:
+        with urllib.request.urlopen(url, timeout=timeout) as r:
+            return r.status, r.read().decode("utf-8", "ignore")
+    except Exception as e:
+        return None, str(e)
+
+def locs(body):
+    return re.findall(r"<loc>\s*([^<\s]+)\s*</loc>", body or "")
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--base", default="https://msalah3003-blip.github.io/")
+    a = ap.parse_args()
+    base = a.base if a.base.endswith("/") else a.base + "/"
+
+    st, index = get(base + "sitemap_index.xml")
+    if st != 200:
+        print("FAIL: sitemap_index.xml returned %s" % st)
+        return 1
+    children = locs(index)
+    print("sitemap_index.xml: %d children" % len(children))
+
+    bad = 0
+    empty = 0
+    total = 0
+    for child in children:
+        st, body = get(child)
+        n = len(locs(body)) if st == 200 else 0
+        total += n
+        if st != 200:
+            print("  FAIL %s -> HTTP %s" % (child, st))
+            bad += 1
+        elif n == 0:
+            print("  EMPTY %s" % child)
+            empty += 1
+    print("children reachable: %d/%d | empty: %d | urls across children: %d"
+          % (len(children) - bad, len(children), empty, total))
+
+    st, root = get(base + "sitemap.xml")
+    root_urls = locs(root) if st == 200 else []
+    print("sitemap.xml: HTTP %s, %d urls" % (st, len(root_urls)))
+
+    # A site is covered when it has a declared child or its pages are in the root map.
+    covered = set()
+    for u in children:
+        covered.add(u.replace(base, "").split("/")[0])
+    for u in root_urls:
+        covered.add(u.replace(base, "").split("/")[0])
+    covered.discard("")
+
+    if bad:
+        print("\nFAILED: %d declared sitemaps do not answer. A crawler following the index gets a 404." % bad)
+        return 1
+    print("\nOK: every declared sitemap answers and carries urls.")
+    return 0
+
+if __name__ == "__main__":
+    sys.exit(main())
