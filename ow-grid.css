@@ -65,3 +65,9 @@
 /* opt-in for any other container: add class "ow-layout" */
 [class~="ow-layout"].ow-layout{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;align-items:stretch;margin:0 0 12px}
 @media(min-width:1000px){[class~="ow-layout"].ow-layout{grid-template-columns:repeat(3,minmax(0,1fr))}}
+
+/* /en/ cards are heavy (avatar + name + kind + description + two buttons).
+   At 390 a 170px card wraps the name to three lines and stacks the buttons,
+   so that grid stays one column on phones. The hub and all-channels cards are
+   light and keep two. Same shared file, different card weight. */
+@media(max-width:559px){[class~="hubgrid"].hubgrid{grid-template-columns:1fr}}
