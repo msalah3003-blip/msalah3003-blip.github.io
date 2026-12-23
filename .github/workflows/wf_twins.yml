@@ -1,0 +1,116 @@
+name: "sitemaps: drop trailing-slash and index twins"
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  fix:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - name: Drop entries that are the same page as their own canonical
+        run: |
+          python3 - <<'PYEOF'
+          import glob, re, time, urllib.request, concurrent.futures
+
+          HOST = 'https://msalah3003-blip.github.io'
+
+          def norm(u):
+              u = u.strip()
+              u = re.sub(r'^https?://msalah3003-blip\.github\.io', '', u)
+              if u.endswith('/index.html'):
+                  u = u[:-len('index.html')]
+              if u.endswith('/') and len(u) > 1:
+                  u = u[:-1]
+              return u
+
+          paths = sorted(set(glob.glob('**/sitemap*.xml', recursive=True)) | set(glob.glob('sitemap*.xml')))
+          paths = [p for p in paths if not p.endswith('sitemap_index.xml')]
+
+          blocks_by_file = {}
+          locs = {}
+          for p in paths:
+              s = open(p, encoding='utf-8').read()
+              if '<sitemapindex' in s:
+                  continue
+              blocks = re.findall(r'\s*<url>.*?</url>', s, re.S)
+              if not blocks:
+                  continue
+              blocks_by_file[p] = (s, blocks)
+              for b in blocks:
+                  m = re.search(r'<loc>\s*([^<\s]+)\s*</loc>', b)
+                  if m:
+                      locs[m.group(1)] = None
+
+          def probe(u):
+              for attempt in range(3):
+                  try:
+                      req = urllib.request.Request(u, headers={'User-Agent': 'estate-audit/1.0'})
+                      with urllib.request.urlopen(req, timeout=25) as r:
+                          if r.status != 200:
+                              return None
+                          body = r.read().decode('utf-8', 'ignore')
+                      m = re.search(r'<link[^>]+rel=["\']?canonical["\']?[^>]*href=["\']([^"\']+)["\']', body, re.I)
+                      return m.group(1) if m else ''
+                  except Exception:
+                      time.sleep(2)
+              return None
+
+          targets = list(locs.keys())
+          print('sitemap entries before:', len(targets))
+          with concurrent.futures.ThreadPoolExecutor(max_workers=16) as ex:
+              canon = dict(zip(targets, ex.map(probe, targets)))
+
+          listed = set(targets)
+          drop = {}
+          for u in targets:
+              if '/../' in u:
+                  drop[u] = 'malformed path'
+                  continue
+              c = canon.get(u)
+              if not c:
+                  continue
+              cu = c if c.startswith('http') else (HOST + c if c.startswith('/') else HOST + '/' + c)
+              if norm(cu) == norm(u) and cu != u and cu in listed:
+                  drop[u] = 'same page as ' + cu
+
+          print('dropping:', len(drop))
+          for u, why in list(drop.items())[:8]:
+              print('  ', u, '->', why)
+
+          removed_total = 0
+          for p, (s, blocks) in blocks_by_file.items():
+              keep = []
+              removed = 0
+              for b in blocks:
+                  m = re.search(r'<loc>\s*([^<\s]+)\s*</loc>', b)
+                  u = m.group(1) if m else None
+                  if u and u in drop:
+                      removed += 1
+                      continue
+                  keep.append(b)
+              if removed:
+                  head_s = s[:s.find(blocks[0])]
+                  tail_s = s[s.rfind(blocks[-1]) + len(blocks[-1]):]
+                  open(p, 'w', encoding='utf-8').write(head_s + ''.join(keep) + tail_s)
+                  removed_total += removed
+                  print(p, 'removed', removed, 'of', len(blocks))
+
+          print('total removed:', removed_total)
+
+          PYEOF
+      - name: Commit and push
+        run: |
+          git config user.name "estate-audit"
+          git config user.email "estate-audit@users.noreply.github.com"
+          git add -A
+          if git diff --cached --quiet; then
+            echo "no changes"
+          else
+            git commit -m "sitemaps: one entry per page, matching each page's own canonical"
+            git push
+          fi
