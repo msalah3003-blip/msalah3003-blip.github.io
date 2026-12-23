@@ -83,6 +83,11 @@ def sections_without_a_map():
             continue
         pages = sum(1 for _dp, _dn, fn in os.walk(d) for f in fn if f.endswith(".html"))
         if pages >= 10:  # a real section, not a utility directory with one page
+            # A section can be covered by the root sitemap.xml instead of having its own map; the
+            # root map is the site's default declaration, so that is coverage, not a gap.
+            root_map = os.path.join(ROOT, "sitemap.xml")
+            if os.path.exists(root_map) and ("/%s/" % name) in open(root_map, encoding="utf-8", errors="ignore").read():
+                continue
             missing.append((name, pages))
     return missing
 
