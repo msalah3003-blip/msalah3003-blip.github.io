@@ -42,6 +42,21 @@ def children():
         if len(re.findall(r"<loc>", body)) == 0:
             continue
         mtime = datetime.date.fromtimestamp(os.path.getmtime(full)).isoformat()
+        # A sitemap index may only list sitemaps, never another index. Google refuses a nested index
+        # ("couldn't fetch" / unsupported format) while Bing tolerates it, which is why this stayed
+        # invisible for weeks. Flatten it: list its children instead of the index itself.
+        if "<sitemapindex" in body:
+            for child in re.findall(r"<loc>\s*([^<\s]+)\s*</loc>", body):
+                crel = child.replace(BASE, "")
+                cfull = os.path.join(ROOT, crel)
+                if not os.path.exists(cfull):
+                    continue
+                cbody = open(cfull, encoding="utf-8", errors="ignore").read()
+                if "<sitemapindex" in cbody or "<loc>" not in cbody:
+                    continue
+                cm = datetime.date.fromtimestamp(os.path.getmtime(cfull)).isoformat()
+                found.append((BASE + crel, cm))
+            continue
         found.append((BASE + rel, mtime))
     return sorted(found)
 
@@ -109,6 +124,21 @@ def main():
             if live_elsewhere(loc):
                 kept.append((loc, datetime.date.today().isoformat()))
     items = sorted(items + kept)
+    # Final guard: whatever route a loc arrived by, a sitemap index may not list another index.
+    def is_index(loc):
+        rel = loc.replace(BASE, "")
+        full = os.path.join(ROOT, rel)
+        if os.path.exists(full):
+            return "<sitemapindex" in open(full, encoding="utf-8", errors="ignore").read()
+        try:
+            with urllib.request.urlopen(loc, timeout=15) as r:
+                return "<sitemapindex" in r.read().decode("utf-8", "ignore")
+        except Exception:
+            return False
+    dropped = [loc for loc, _ in items if is_index(loc)]
+    for loc in dropped:
+        print("::warning::dropping nested sitemap index %s - Google does not follow an index inside an index" % loc)
+    items = [(loc, m) for loc, m in items if loc not in set(dropped)]
     body = render(items)
     if "--dry-run" in sys.argv:
         old = set()
