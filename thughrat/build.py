@@ -224,7 +224,7 @@ nav.estate a{margin-inline-end:12px;text-decoration:none;color:var(--mut)}
 """
 
 NAV = ('<nav class="estate" aria-label="روابط الموقع">\n'
-       '<a href="/">الرئيسية</a><a href="/akhbar/">أخبار</a><a href="/awraq/">أوراق</a>'
+       '<a href="/book/all-channels.html">الرئيسية</a><a href="/akhbar/">أخبار</a><a href="/awraq/">أوراق</a>'
        '<a href="/namazij/">نماذج</a><a href="/thikaa/">ذكاء</a><a href="/videos.html">فيديو</a>'
        '<a href="/portfolio/">أعمال</a><a href="/about/">من نحن</a>'
        '<a href="/privacy.html">الخصوصية</a><a href="/terms.html">الشروط</a>\n</nav>\n')
@@ -270,7 +270,7 @@ def put(name, new_html):
 
 
 OW = ('<div id="ow-network">\n<div>عالم واحد</div>\n<div>ONE WORLD</div>\n'
-      '<div><a href="https://msalah3003-blip.github.io/">كل المواقع</a> · '
+      '<div><a href="/book/all-channels.html">كل المواقع</a> · '
       '<a href="https://msalah3003-blip.github.io/about/">من نحن</a> · '
       '<a href="https://msalah3003-blip.github.io/#channels">القنوات</a> · '
       '<a href="https://msalah3003-blip.github.io/#blogs">المدونات</a></div>\n'
@@ -294,7 +294,7 @@ def head(title, desc, canon, kind="website", ld=None):
 
 FOOT = ('<footer><div class="wrap">ثغرات · أمن الذكاء الاصطناعي · كل خبر مقروء بالكامل من مصدره · '
         f'آخر تحديث: {READ_ON}</div>\n<div class="wrap">ONE WORLD · '
-        '<a href="https://msalah3003-blip.github.io/">الرئيسية</a></div></footer>\n')
+        '<a href="/book/all-channels.html">الرئيسية</a></div></footer>\n')
 
 def story_page(s):
     body = [f'<main class="wrap">', f'<p class="meta">{E(s["date"])}</p>', f'<h1>{E(s["title"])}</h1>',
