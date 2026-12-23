@@ -1317,6 +1317,50 @@ def render_roundup(rec, feed_stamp):
     return "".join(out)
 
 
+def image_kind(url):
+    """photo or graphic? A company logo on a flat background is a weak lead image:
+    it has almost no edges and very few colours. Cached in data/image-kinds.json."""
+    if not url:
+        return None
+    p = os.path.join(HERE, "data", "image-kinds.json")
+    try:
+        cache = json.load(open(p, encoding="utf-8"))
+    except Exception:
+        cache = {}
+    if url in cache:
+        return cache[url]
+    kind = None
+    try:
+        from PIL import Image
+        import io
+        req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0 (compatible; ala-ras-kol-daqiqa/1.0)"})
+        with urllib.request.urlopen(req, timeout=20) as r:
+            raw = r.read()
+        im = Image.open(io.BytesIO(raw)).convert("RGB")
+        im.thumbnail((200, 200))
+        w, h = im.size
+        px = list(im.getdata())
+        n = float(len(px) or 1)
+        uniq = len({(a // 24, b // 24, c // 24) for a, b, c in px})
+        g = list(im.convert("L").getdata())
+        edges = 0
+        for y in range(1, h - 1):
+            for x in range(1, w - 1):
+                i = y * w + x
+                if abs(g[i] - g[i - 1]) > 28 or abs(g[i] - g[i - w]) > 28:
+                    edges += 1
+        kind = "photo" if (edges / n >= 0.06 and uniq >= 60) else "graphic"
+    except Exception:
+        kind = None
+    if kind:
+        cache[url] = kind
+        try:
+            json.dump(cache, open(p, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+        except Exception:
+            pass
+    return kind
+
+
 def load_scores():
     """slug -> trend score recorded when the story was published."""
     p = os.path.join(HERE, "data", "scores.json")
@@ -1441,10 +1485,20 @@ def render_board(recs, feed_stamp, stats):
        "thumb": ('    <figure class="thumb"><img src="%s" alt="%s" loading="lazy"></figure>\n'
                  % (esc(img.get("src") or ""), esc(img.get("alt") or ""))) if img.get("src") else ""}
 
-        if ordered:
-            out.append(_card(ordered[0], lead=True))
+        # a trend board only shows stories whose trend number we actually have;
+        # pages published before the engine kept a snapshot have no score and do
+        # not belong in a list that claims to be ordered by trend
+        scored = [r for r in ordered if scores.get(r.get("slug")) is not None]
+        lead = next((r for r in scored
+                     if image_kind((r.get("image") or {}).get("src")) == "photo"), None)
+        if lead is None and scored:
+            lead = scored[0]
+        if lead is not None:
+            out.append(_card(lead, lead=True))
         out.append('  <div class="cards">\n')
-        for rec in ordered[1:]:
+        for rec in scored:
+            if rec is lead:
+                continue
             out.append(_card(rec))
         out.append('  </div>\n')
 
