@@ -7,7 +7,7 @@
 **المصدر الصحيح:** فيد المدونة `?alt=json&max-results=200` (بيرجّع النص الكامل)، أو قائمة المشاركات في لوحة التحكم (بتعرض snippet من نص كل مقال).
 
 ## 2. تأكد من هوية المدونة قبل أي تعديل
-- الحساب: m.salah3003@gmail.com.
+- الحساب: صفحة التواصل.
 - `simple-science.blogspot.com` **مش بتاعة محمد** (مدونته `simple-science-explained.blogspot.com`).
 - المحرر بيفتح افتراضيًا على `englizy-kol-yom.blogspot.com` — دي مدونة تانية غير `english-bel-arabiyy`.
 - الـslug «english» في ملفات الدفعات = `english-bel-arabiyy`.

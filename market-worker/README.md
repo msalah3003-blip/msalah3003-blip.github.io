@@ -5,7 +5,7 @@ Cloudflare account on **2026-12-16** because the source existed only on Cloudfla
 
 - Script name: `one-world`
 - Account: `M.salah3003@gmail.com's Account` (`946d55ea3a94dc25b0a56326679e850b`)
-- Deployed version: **108** (`bbaff2e0-7fc0-46d0-b43d-bb9e434bad7b`), uploaded 2026-12-13T11:33:39Z by `m.salah3003@gmail.com`
+- Deployed version: **108** (`bbaff2e0-7fc0-46d0-b43d-bb9e434bad7b`), uploaded 2026-12-13T11:33:39Z by `صفحة التواصل`
 - `worker.js` is the deployed bundle exactly as Cloudflare served it (esbuild output, 308 KB). It is **not** the original source tree: it has been bundled and the original file layout and comments are gone.
 
 ## What is here
