@@ -51,7 +51,9 @@ NATIVE_ID = "container-e56e6994556221e1fc2ed70e67644e53"
 POPUNDER_JS = (
     '<script>(function(){try{'
     'var p=location.pathname;'
-    'if(/\\/(about|privacy|terms|contact|credits|disclaimer|data|share-cards)\\.html$/.test(p))return;'
+    'var bad=["about.html","privacy.html","terms.html","contact.html","credits.html",'
+    '"disclaimer.html","data.html","share-cards.html"];'
+    'for(var i=0;i<bad.length;i++){if(p.indexOf(bad[i])>-1)return;}'
     'var t=new Date().toISOString().slice(0,10);'
     'if(localStorage.getItem("pu_day")===t)return;'
     'setTimeout(function(){try{'
