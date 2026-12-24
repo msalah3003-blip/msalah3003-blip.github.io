@@ -1,0 +1,243 @@
+#!/usr/bin/env python3
+# -*- coding: utf-8 -*-
+"""push_tree.py — commit many files to the repo as ONE commit, through the git trees API.
+
+The contents API commits one file at a time; the loop needs a single commit per cycle.
+Token is read from the file named by ALA_TOKEN_FILE, never printed, and shredded by the caller.
+
+    ALA_TOKEN_FILE=... python3 tools/push_tree.py --message "..." --map local=repo [--map ...]
+"""
+import argparse
+import base64
+import hashlib
+import json
+import os
+import time
+import urllib.error
+import urllib.request
+from concurrent.futures import ThreadPoolExecutor
+
+AUTHOR = {"name": "عالم واحد", "email": "349231611+msalah3003-blip@users.noreply.github.com"}
+OWNER = "msalah3003-blip"
+REPO = "msalah3003-blip.github.io"
+BRANCH = "main"
+API = "https://api.github.com/repos/%s/%s" % (OWNER, REPO)
+
+
+def call(method, path, token, body=None, absolute=False):
+    url = path if absolute else API + path
+    data = json.dumps(body).encode() if body is not None else None
+    req = urllib.request.Request(url, data=data, method=method, headers={
+        "Authorization": "Bearer " + token,
+        "Accept": "application/vnd.github+json",
+        "User-Agent": "ala-ras-push/1.0",
+        "Content-Type": "application/json",
+    })
+    try:
+        with urllib.request.urlopen(req, timeout=90) as r:
+            raw = r.read().decode("utf-8", "replace").strip()
+            # 204 No Content (the dispatch endpoint) has no body to parse
+            return r.status, (json.loads(raw) if raw else {})
+    except urllib.error.HTTPError as e:
+        return e.code, json.loads(e.read().decode("utf-8", "replace") or "{}")
+
+
+# ---------------------------------------------------------------------------------------------
+# البوّابة: الشجرة المخدومة بتستقبل بس اللي القارئ بيحتاجه.
+# كانت blocklist، والـblocklist بتفشل لما حد يضيف ملف جديد. دي allowlist: أي حاجة مش معروفة
+# إنها بتتخدم على المتصفح بتترفض، حتى لو حد نسي يحدّث القايمة.
+# ---------------------------------------------------------------------------------------------
+SERVED = "ala-ras-kol-daqiqa/"
+SERVE_EXT = {".html", ".css", ".js", ".xml", ".txt", ".png", ".jpg", ".jpeg", ".webp", ".svg",
+             ".ico", ".gif", ".avif", ".woff", ".woff2", ".ttf", ".mp3", ".m4a", ".mp4"}
+# استثناءات مشروحة: ملفات بيانات بيقراها البناء من جوه الشجرة المخدومة (مش بيطلبها المتصفح،
+# بس نقلها بيكسر البناء، فبتفضل هنا ومفيش غيرها).
+SERVE_EXCEPTIONS = {"ala-ras-kol-daqiqa/img/credits.json", "ala-ras-kol-daqiqa/share/index.json"}
+
+
+def served_ok(path):
+    """True لو المسار ده مسموح يتحط في المجلد المخدوم."""
+    if not path.startswith(SERVED):
+        return True                     # شجرة المصدر برّه المجلد المخدوم مسموحة
+    if path in SERVE_EXCEPTIONS:
+        return True
+    return os.path.splitext(path)[1].lower() in SERVE_EXT
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--message")
+    ap.add_argument("--map", action="append", default=[], help="localpath=repopath")
+    ap.add_argument("--map-file", default=None, help="one localpath=repopath per line")
+    ap.add_argument("--delete", action="append", default=[], help="repo path to delete")
+    ap.add_argument("--drift", action="store_true", help="list files the other agent changed")
+    args = ap.parse_args()
+    if args.drift:
+        return drift()
+    pairs = list(args.map)
+    if args.map_file:
+        pairs += [ln.strip() for ln in open(args.map_file, encoding="utf-8") if ln.strip()]
+    token = open(os.environ["ALA_TOKEN_FILE"], encoding="utf-8").read().strip()
+
+    st, ref = call("GET", "/git/ref/heads/" + BRANCH, token)
+    if st != 200:
+        print("ref read failed", st, ref.get("message"))
+        return 1
+    base_commit = ref["object"]["sha"]
+    st, commit = call("GET", "/git/commits/" + base_commit, token)
+    base_tree = commit["tree"]["sha"]
+
+    # الشجرة البعيدة مرة واحدة: كل ملف ليه بصمة git معروفة، فالملفات اللي مش اتغيرت
+    # مش محتاجة تترفع تاني. الدفعة الكاملة (300 ملف وصور) كانت بتعدّي دقيقتين وتفشل.
+    st, rt = call("GET", "/git/trees/%s?recursive=1" % base_tree, token)
+    remote_sha = {}
+    if st == 200:
+        for e in rt.get("tree") or []:
+            if e.get("type") == "blob":
+                remote_sha[e["path"]] = e["sha"]
+
+    def git_blob_sha(data):
+        h = hashlib.sha1()
+        h.update(b"blob %d\0" % len(data))
+        h.update(data)
+        return h.hexdigest()
+
+    entries, todo = [], []
+    for pair in pairs:
+        local, remote = pair.split("=", 1)
+        blob = open(local, "rb").read()
+        sha = git_blob_sha(blob)
+        if remote_sha.get(remote) == sha:
+            continue                      # نفس المحتوى على الشجرة: مفيش رفع
+        todo.append((remote, blob, sha))
+
+    def upload(item):
+        remote, blob, sha = item
+        st, b = call("POST", "/git/blobs", token,
+                     {"content": base64.b64encode(blob).decode(), "encoding": "base64"})
+        return (remote, st, b)
+
+    if todo:
+        with ThreadPoolExecutor(max_workers=8) as pool:
+            for remote, st, b in pool.map(upload, todo):
+                if st != 201:
+                    print("blob failed", remote, st, b.get("message"))
+                    return 1
+                entries.append({"path": remote, "mode": "100644", "type": "blob", "sha": b["sha"]})
+    print("unchanged=%d uploaded=%d" % (len(pairs) - len(todo), len(todo)))
+    refused = [e["path"] for e in entries if not served_ok(e["path"])]
+    if refused:
+        print("REFUSED: %d ملف مش من حق القارئ اتحاول يتدفع للمجلد المخدوم:" % len(refused))
+        for r in refused[:20]:
+            print("   ", r)
+        print("   (الملفات دي مكانها شجرة المصدر، مش الشجرة المخدومة)")
+        return 1
+    if not entries and not args.delete:
+        print("files=0 commit=none ref=ok (مفيش تغيير يستاهل كوميت)")
+        return 0
+    for path in args.delete:
+        entries.append({"path": path, "mode": "100644", "type": "blob", "sha": None})
+
+    # النشر تعاوني: وكيل تاني بيكتب على نفس الفرع. مفيش force، ولو الفرع اتحرك بين قراءتنا
+    # وبين الدفع، بنقرا الـref من جديد ونبني الشجرة فوق اللي وصل (بدون ما نكتب فوق حد).
+    st = upd = None
+    for attempt in range(4):
+        st, tree = call("POST", "/git/trees", token, {"base_tree": base_tree, "tree": entries})
+        if st != 201:
+            print("tree failed", st, tree.get("message"))
+            return 1
+        # الهوية: الاسم زي ما هو، والبريد noreply بتاع GitHub — عنوانه الشخصي ما يبقاش مؤلف
+        # كوميتات في مستودع عام.
+        st, new = call("POST", "/git/commits", token,
+                       {"message": args.message, "tree": tree["sha"], "parents": [base_commit],
+                        "author": AUTHOR, "committer": AUTHOR})
+        if st != 201:
+            print("commit failed", st, new.get("message"))
+            return 1
+        st, upd = call("PATCH", "/git/refs/heads/" + BRANCH, token, {"sha": new["sha"]})
+        if st in (200, 201):
+            break
+        print("ref moved under us (attempt %d): re-reading and rebuilding on top" % (attempt + 1))
+        st2, ref = call("GET", "/git/ref/heads/" + BRANCH, token)
+        if st2 != 200:
+            print("ref read failed", st2, ref.get("message"))
+            return 1
+        base_commit = ref["object"]["sha"]
+        st2, commit = call("GET", "/git/commits/" + base_commit, token)
+        if st2 != 200:
+            print("commit read failed", st2, commit.get("message"))
+            return 1
+        base_tree = commit["tree"]["sha"]
+        time.sleep(2)
+    print("files=%d commit=%s ref=%s" % (len(entries), new["sha"][:10],
+                                         "ok" if st in (200, 201) else "FAILED %s" % st))
+    # سجل البصمات: كل ملف كتبناه وبصمة الـblob اللي حطيناها. الدورة الجاية بتقارن بيه عشان
+    # تعرف الملفات اللي وكيله غيّرها، وتسيبها في حالها.
+    if st in (200, 201):
+        state_path = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))),
+                                  "data", "push-state.json")
+        state = {}
+        if os.path.exists(state_path):
+            try:
+                state = json.load(open(state_path, encoding="utf-8"))
+            except Exception:  # noqa: BLE001
+                state = {}
+        files = state.setdefault("files", {})
+        for e in entries:
+            if e["sha"]:
+                files[e["path"]] = e["sha"]
+        # الملفات اللي كانت مطابقة على الفرع: بنسجّل بصمتها البعيدة برضه، عشان الـdrift ما يعدّهاش
+        # «شغل حد تاني» وهي أصلًا بتاعتنا وما اتغيرتش.
+        for pair in pairs:
+            remote = pair.split("=", 1)[1]
+            if remote not in files and remote in remote_sha:
+                files[remote] = remote_sha[remote]
+        state["last_commit"] = new["sha"]
+        state["updated_at"] = time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())
+        os.makedirs(os.path.dirname(state_path), exist_ok=True)
+        json.dump(state, open(state_path, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+    # The workflow only builds on data/trends/latest.json and editorial/**. Anything else —
+    # tools/, img/, share/, style.css — lands and is never rendered, so dispatch explicitly.
+    outside = [e["path"] for e in entries
+               if not e["path"].startswith("ala-ras-kol-daqiqa/editorial/")]
+    if outside and st in (200, 201):
+        dst, _ = call("POST", "/actions/workflows/ala-ras-kol-daqiqa.yml/dispatches", token,
+                      {"ref": BRANCH})
+        print("dispatch: %s (paths outside editorial/)" % ("ok" if dst == 204 else "FAILED %s" % dst))
+    return 0 if st in (200, 201) else 1
+
+
+
+def drift():
+    """اللي اتغيّر على الفرع ومش إحنا اللي غيّرناه.
+
+    البصمات اللي سجلناها في data/push-state.json بتتقارن بالشجرة البعيدة. أي ملف بصمته اتغيرت
+    ومش من كتابتنا = شغل الوكيل التاني: بنسيبه في حاله، ومش بنعيد كتابته.
+    """
+    token = open(os.environ["ALA_TOKEN_FILE"], encoding="utf-8").read().strip()
+    state_path = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))),
+                              "data", "push-state.json")
+    state = json.load(open(state_path, encoding="utf-8")) if os.path.exists(state_path) else {}
+    mine = state.get("files") or {}
+    st, ref = call("GET", "/git/ref/heads/" + BRANCH, token)
+    if st != 200:
+        print("ref read failed", st, ref.get("message"))
+        return 1
+    st, commit = call("GET", "/git/commits/" + ref["object"]["sha"], token)
+    st, tree = call("GET", "/git/trees/%s?recursive=1" % commit["tree"]["sha"], token)
+    if st != 200:
+        print("tree read failed", st, tree.get("message"))
+        return 1
+    remote = {e["path"]: e["sha"] for e in tree.get("tree") or [] if e.get("type") == "blob"}
+    theirs = [p for p, sha in mine.items() if p in remote and remote[p] != sha]
+    gone = [p for p in mine if p not in remote]
+    print("their_edits=%d ours_missing=%d" % (len(theirs), len(gone)))
+    for p in sorted(theirs):
+        print("  theirs %s" % p)
+    for p in sorted(gone):
+        print("  gone   %s" % p)
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())
