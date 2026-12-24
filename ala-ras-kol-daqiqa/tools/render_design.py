@@ -573,6 +573,40 @@ def doc_page(page, site=None, present=None):
             + footer(prefix, present))
 
 
+def _audit_json(rel):
+    for base in (os.path.dirname(HERE), os.path.join(os.path.dirname(HERE), "site")):
+        pass
+    p = os.path.join(os.path.dirname(HERE), "data", rel)
+    if os.path.exists(p):
+        try:
+            return json.load(open(p, encoding="utf-8"))
+        except Exception:
+            return None
+    return None
+
+
+def gate_figs():
+    """أرقام البوّابات على صفحة عامة: القارئ (والمراجع) يشوف 60 فحص من «مفيش فحص»."""
+    q = _audit_json("quote-audit.json") or []
+    a = _audit_json(os.path.join("audit", "latest.json")) or {}
+    qs = [r for r in q if r.get("kind") != "body"]
+    bs = [r for r in q if r.get("kind") == "body"]
+    ok = len([r for r in qs if r.get("status") in ("verbatim", "verbatim_evidence", "translated_skip")])
+    body_ok = len([r for r in bs if r.get("status") == "body_clean"])
+    bad = len([r for r in q if r.get("status") in ("NOT_FOUND", "unverified_fetch", "BODY_OVERLAP")])
+    probs = len(a.get("problems") or [])
+    return ''.join('<div class="fig"><b>%s</b><span>%s</span></div>' % (v, k) for v, k in (
+        (len(qs), 'اقتباس مفحوص'), (ok, 'اقتباس متحقّق'), (body_ok, 'متن مفحوص'),
+        (bad, 'إخفاق في الفحص'), (probs, 'ملاحظة في الفحص اليومي')))
+
+
+def gate_note():
+    a = _audit_json(os.path.join("audit", "latest.json")) or {}
+    n = a.get("pages")
+    return ('الفحص بيشتغل مع كل بناء، ونتيجته بتتنشر هنا: %s صفحة في آخر فحص يومي. '
+            'لو الأرقام دي اختفت، يبقى الفحص ما اشتغلش — مش إن كل حاجة تمام.' % (n if n else '—'))
+
+
 def data_page(stories, site=None):
     """أرقام التحرير — كل رقم محسوب من الصفحات المنشورة، مش رقم مكتوب بالإيد."""
     prefix = ''
@@ -650,6 +684,10 @@ def data_page(stories, site=None):
               f'<span class="sb-v">{sens}</span></div></div>'
               f'<p class="dnote">الصورة المولّدة بتتكتب تحتها إنها مولّدة وليست صورة للحدث، في نفس '
               f'مكان كريدت الصورة.</p></div></div></section>'
+            f'<section class="band dplate"><div class="wrap">'
+            + sechead('فحص الاقتباس والفحص اليومي')
+            + f'<div class="figrow">{gate_figs()}</div>'
+              f'<p class="dnote">{gate_note()}</p></div></section>'
             f'<section class="band dmethod"><div class="wrap">'
             + sechead('الطريقة') + '<div class="mrow">'
               f'<p><b>منين الأرقام</b>من سجلات النشر نفسها اللي الصفحات بتتبني منها: كل صفحة ليها '

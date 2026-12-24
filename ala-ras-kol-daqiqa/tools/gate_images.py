@@ -28,6 +28,13 @@ def main():
         img = rec.get("image") or {}
         if img.get("fallback") or not img.get("src"):
             continue
+        # الملف نفسه لازم يكون موجود: الفحص كان بيتأكد من الميتاداتا والترخيص، وسايب ملف ناقص
+        # يعدّي لحد ما الفحص اليومي يلاقيه.
+        for w in (400, 800, 1200):
+            local = os.path.join(ROOT, "site", "img", "%s-%d.webp" % (rec["slug"], w))
+            if not os.path.exists(local):
+                rows.append((rec["slug"], "missing_file", os.path.basename(local)))
+                break
         must = [m.lower() for m in (rec.get("img_subject_must") or [])]
         page = (img.get("source_page") or "").strip()
         if img.get("generated"):
