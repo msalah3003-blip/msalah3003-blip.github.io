@@ -21,6 +21,49 @@ from caption_audit import commons_meta  # noqa: E402
 import genimage  # noqa: E402  (قايمة الرفض للصور المولّدة)
 
 
+PHOTO_WORDS = ("CC BY", "CC0", "Public domain", "Wikimedia", "Commons", "Pexels", "Unsplash",
+               "Pixabay", "صورة توضيحية", "صورة لمبنى", "صورة لـ")
+
+
+def credit_without_picture():
+    """كريدت بيقول «صورة» والصورة اللي وراه لوحة مصممة: ده تسبيب كاذب لشخص باسمه، مش شكل.
+
+    اللي حصل: كوميت خارجي كتب كريدت «صورة توضيحية — Harrison Keely / Wikimedia Commons» والـalt
+    بيوصف مبنى، والملف على المسار كان اللوحة بتاعتي. الصفحة نسبت صورة لشخص ما أخدهاش.
+    """
+    site = os.path.join(ROOT, "site")
+    cp = os.path.join(site, "img", "credits.json")
+    credits = json.load(open(cp, encoding="utf-8")) if os.path.exists(cp) else {}
+    bad = []
+    for page in sorted(glob.glob(os.path.join(site, "*", "index.html"))):
+        slug = os.path.basename(os.path.dirname(page))
+        if slug in ("qism", "author"):
+            continue
+        try:
+            html = open(page, encoding="utf-8").read()
+        except OSError:
+            continue
+        cap = ""
+        i = html.find("<figcaption")
+        if i != -1:
+            j = html.find("</figcaption>", i)
+            cap = html[i:j] if j != -1 else html[i:i + 400]
+        alt = ""
+        m = __import__("re").search(r'<img[^>]+alt="([^"]*)"', html)
+        if m:
+            alt = m.group(1)
+        claims_photo = any(w in cap for w in PHOTO_WORDS)
+        lic = (credits.get(slug) or {}).get("license") or ""
+        is_plate = ("لوحة" in lic) or ("بطاقة" in lic)
+        if claims_photo and is_plate:
+            bad.append((slug, "الكريدت بيقول صورة والملف لوحة", cap[:90]))
+        elif claims_photo and any(w in alt for w in ("مبنى", "صورة", "المفوضية", "building")):
+            f = (credits.get(slug) or {}).get("files") or {}
+            if not f:
+                bad.append((slug, "كريدت صورة بلا ملف صورة", cap[:90]))
+    return bad
+
+
 def main():
     rows = []
     for p in sorted(glob.glob(os.path.join(ROOT, "src", "editorial", "*.json"))):
@@ -74,6 +117,10 @@ def main():
             rows.append((rec["slug"], "subject_mismatch", (meta.get("title") or "")[:60]))
     for slug, why, extra in rows:
         print("  ✗ %-18s %-46s %s" % (why, slug[:46], extra))
+    # كريدت بيقول صورة والملف لوحة: تسبيب كاذب لشخص باسمه. الفحص ده على الصفحات المخدومة،
+    # مش على السجل، عشان يلقط أي حد كتب فوق الصفحة بعدنا.
+    for slug, why, extra in credit_without_picture():
+        rows.append((slug, why, extra))
     print("  · %d صورة مفحوصة · %d مشكلة" % (len(glob.glob(os.path.join(ROOT, "src", "editorial", "*.json"))) - len(rows), len(rows)))
     return 1 if rows else 0
 
