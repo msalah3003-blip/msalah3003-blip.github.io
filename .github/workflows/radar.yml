@@ -12,13 +12,30 @@ name: radar
 # ten of them exit in about a second, before any fetch.
 #
 # The cron line is kept as a lottery ticket, not as the schedule. It costs nothing when it does
-# not fire and it is not what makes the radar work.
+# not fire and it is not what makes the radar work. Since 24 Dec the clock is radar-loop.yml and
+# this file is the fallback; the push trigger that used to carry the clock is removed below.
 
 on:
-  push:
-    branches: [main]
+  # 24 Dec: push is GONE, and this is the owner's decision, not a tidy-up.
+  #
+  # While every push started this workflow, any commit by any line became a radar pass: on 24 Dec
+  # six snapshots landed in 23 minutes because the site line was publishing and the engine line was
+  # committing. A floor cannot fix that - whatever number it takes, a commit storm becomes a
+  # snapshot storm, and the floor was raised to 240 MINUTES (four hours) trying to, which turned the
+  # radar off instead.
+  #
+  # The clock is radar-loop.yml now: one long run, a pass every 14 minutes, and a self-dispatch that
+  # keeps the chain alive. This file is the FALLBACK: a cron lottery ticket and a manual dispatch
+  # for when the chain dies. It no longer answers to other lines' commits.
+  #
+  # If something ever needs a radar pass right after a specific commit, it should dispatch this
+  # workflow on purpose rather than rely on a side effect of pushing.
+  #
+  # 24 Dec: every 30 minutes, not every 10. Two clocks at the same interval is two sources racing
+  # for one state file; the loop ticks every 14, so a 10-minute cron would land between ticks and
+  # turn a 14-minute cadence into a 5-9 minute one for no gain. 30 makes this a genuine fallback.
   schedule:
-    - cron: "*/10 * * * *"
+    - cron: "*/30 * * * *"
   workflow_dispatch: {}
 
 permissions:
@@ -70,7 +87,14 @@ jobs:
           git show FETCH_HEAD:data/radar/state.json > /tmp/prev-state.json 2>/dev/null || rm -f /tmp/prev-state.json
           prev=""
           [ -s /tmp/prev-state.json ] && prev="--prev-state /tmp/prev-state.json"
-          python3 .radar/radar.py --out data/radar --min-interval "$MIN_INTERVAL" $prev
+          # 24 Dec: this file is the fallback, so a scheduled run must not race the loop for the
+          # same state. The loop leaves a snapshot every 14 minutes; a cron pass only earns a pass
+          # when the published snapshot is older than 25 minutes, which means the loop has missed
+          # more than one tick. A manual dispatch is a person asking now, so it uses the plain floor.
+          floor="$MIN_INTERVAL"
+          if [ "${GITHUB_EVENT_NAME:-}" = "schedule" ]; then floor=25; fi
+          echo "floor ${floor} min (event ${GITHUB_EVENT_NAME:-manual})"
+          python3 .radar/radar.py --out data/radar --min-interval "$floor" $prev
 
       # A pass that produced nothing is a failure above, so this step only ever sees a snapshot.
       # It still checks the file it is about to commit, because a green run that commits nothing
