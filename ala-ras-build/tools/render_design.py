@@ -28,6 +28,9 @@ dt, date_ar, day_ar, time_ar = R.dt, R.date_ar, R.day_ar, R.time_ar
 n_src, read_time, srcset = R.n_src, R.read_time, R.srcset
 has_image, img_tag, wmask = R.has_image, R.img_tag, R.wmask
 SECTIONS, SECKEY, SECINTRO = R.SECTIONS, R.SECKEY, R.SECINTRO
+
+# مفتاح Adsterra 300x250 — نفس مفتاح gen.py:1819 (article_ad).
+AD_KEY = "8447dd9fe112fc63f9d6cfebd56a6566"
 SITE_NAME, TAGLINE, BASE, CAIRO = R.SITE_NAME, R.TAGLINE, R.BASE, R.CAIRO
 
 GEN_LABEL = 'صورة مولّدة بالذكاء الاصطناعي — ليست صورة للحدث'
@@ -397,8 +400,14 @@ def article_page(site, a, stories):
             if a.get('sensitive'):
                 prose.append('<!-- إعلانات موقوفة: صفحة حساسة (article-sensitivity) -->')
             else:
-                prose.append('<aside aria-label="إعلان" class="ad"><span class="lab">إعلان</span>'
-                             '<div class="slot" aria-hidden="true"></div></aside>')
+                prose.append(
+                    '<aside aria-label="إعلان" class="ad"><span class="lab">إعلان</span>'
+                    '<div class="slot">'
+                    '<script type="text/javascript">'
+                    "atOptions = {'key' : '%s', 'format' : 'iframe', 'height' : 250, 'width' : 300, 'params' : {}};"
+                    '</script>'
+                    '<script type="text/javascript" src="//www.highperformanceformat.com/%s/invoke.js"></script>'
+                    '</div></aside>' % (AD_KEY, AD_KEY))
 
     pull = ''
     q = a.get('quote') or {}
