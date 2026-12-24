@@ -30,6 +30,16 @@ fi
 
 commit="$(echo "$out" | sed -n 's/.*commit=\([0-9a-f]*\).*/\1/p' | head -1)"
 echo "pushed $commit"
+# سجل الدفعات: الفحص اليومي بيقارن بيه كوميتات الموقع عشان يعرف مين عدّل بعدنا.
+if [ -n "$commit" ] && [ "$commit" != "none" ]; then
+  mkdir -p data
+  python3 - "$commit" <<'PYEOF' >> data/push-log.jsonl
+import json, sys
+from datetime import datetime, timezone
+print(json.dumps({"commit": sys.argv[1], "at": datetime.now(timezone.utc).isoformat(timespec="seconds")},
+                 ensure_ascii=False))
+PYEOF
+fi
 
 # The wake is created from the tools box (this script runs where the tools CLI is not): the prompt
 # lands in /downloads/push-verify.txt, and the next command is
@@ -41,6 +51,13 @@ and quote what each actually contains. Check the served HTML for what was suppos
 snippet, app.js and motion.js, data-reveal, class="w" masks, view-transition-name, the design classes
 (cover, coverlines, log, plate), data.html, and the generated-image label on the records that carry
 one. If the live and raw copies disagree, the build or the cache is the suspect, not the push.
-Report to main what the pages say, and say plainly if the push did not reach the page.
+Then classify what you are looking at, because three different things look the same from outside:
+  - live ≠ raw main, and raw main = what we built  → the CDN cache, not a failure; say when it expires.
+  - raw main ≠ what we built, and a commit of ours explains the difference → our push landed, then
+    the build rewrote it; quote both hashes.
+  - raw main ≠ what we built, and NO commit of ours explains it → somebody else edited the page
+    after we published. Quote the commit sha, its message, and the file it touched. Do not report
+    that as a failed push and do not silently rebuild over it: say whose commit it was.
+Report to main what the pages say, and say plainly which of the three it is.
 EOF
 echo "wake prompt: /downloads/push-verify.txt"
