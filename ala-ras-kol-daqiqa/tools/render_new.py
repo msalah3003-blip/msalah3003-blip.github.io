@@ -48,6 +48,9 @@ def to_story(rec):
         "angle": ar.get("angle", ""),
         "context": ar.get("context") or [],
         "sources": ar.get("sources") or [],
+        "n_sources": len({(u.split("//")[-1].split("/")[0].replace("www.", "")) for u in
+                          [x.get("url") or "" for x in (ar.get("sources") or [])] if u}),
+        "independence": rec.get("source_independence") or {},
         "sensitive": bool(rec.get("sensitive")),
         "plate": bool(img.get("fallback")),
         "generated": bool(img.get("generated")),

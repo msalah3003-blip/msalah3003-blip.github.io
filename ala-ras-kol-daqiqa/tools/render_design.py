@@ -178,6 +178,18 @@ def genline(a):
 
 # ------------------------------------------------------------------ cards & lists
 
+def n_src_num(a):
+    return a.get("n_sources") or len(a.get("sources") or [])
+
+
+def src_label(a):
+    """الليبل اللي بيقول القارئ إيه: تغطية مستقلة ولا بيان واحد منقول في موقعين."""
+    ind = (a.get("independence") or {})
+    if ind.get("verdict") == "same_copy":
+        return "بيان منقول في موقعين"
+    return "%d مصادر" % n_src_num(a)
+
+
 def card(a, prefix, site, i=0):
     return (f'<article class="card" data-reveal="img" style="--i:{i}">'
             f'<a class="shotlink" href="{prefix}{a["slug"]}/index.html" tabindex="-1" aria-hidden="true">'
@@ -187,7 +199,7 @@ def card(a, prefix, site, i=0):
             f'style="view-transition-name:vtt-{a["slug"]}">{esc(a["title"])}</a></h3>'
             f'<p class="dek">{esc(a["dek"])}</p>'
             f'<div class="meta"><time datetime="{attr(a["published"])}">{date_ar(dt(a))}</time>'
-            f'<span class="sep">·</span><span class="src">{n_src(a)} مصادر</span></div>'
+            f'<span class="sep">·</span><span class="src">{src_label(a)}</span></div>'
             f'{genline(a)}</article>')
 
 
@@ -219,7 +231,7 @@ def cover(a, prefix, site):
             f'<p class="dek">{esc(a["dek"])}</p>'
             f'<div class="meta"><time datetime="{attr(a["published"])}">'
             f'{day_ar(dt(a))} · {time_ar(dt(a))}</time>'
-            f'<span class="sep">·</span><span class="src">{n_src(a)} مصادر</span>'
+            f'<span class="sep">·</span><span class="src">{src_label(a)}</span>'
             f'<span class="sep">·</span><span>{read_time(a)} دقايق قراءة</span></div>'
             + (f'<div class="meta"><span class="gen">{esc(GEN_LABEL)}</span></div>'
                if a.get('generated') else '')
@@ -231,7 +243,7 @@ def coverlines(stories, prefix):
     """أربع سطور تحت الغلاف — .coverlines، أربع أعمدة على الديسكتوب واتنين على الموبايل."""
     rows = ''.join(
         f'<a href="{prefix}{a["slug"]}/index.html"><span class="t">{esc(a["title"])}</span>'
-        f'<span class="s"><b>{esc(a["section"])}</b> · {n_src(a)} مصادر</span></a>'
+        f'<span class="s"><b>{esc(a["section"])}</b> · {src_label(a)}</span></a>'
         for a in stories[:4])
     return f'<div class="coverlines">{rows}</div>'
 
@@ -257,12 +269,12 @@ def log_block(stories, prefix):
         for a in col:
             d = dt(a).date()
             if d != last_day:
-                items.append(f'<li class="daylab">{day_ar(datetime(d.year, d.month, d.day, tzinfo=CAIRO))}'
-                             f' · {date_ar(datetime(d.year, d.month, d.day, tzinfo=CAIRO))}</li>')
+                # التاريخ كان بيتكتب مرتين في نفس الليبل (يوم الأسبوع + التاريخ، وبعده التاريخ تاني).
+                items.append(f'<li class="daylab">{day_ar(datetime(d.year, d.month, d.day, tzinfo=CAIRO))}</li>')
                 last_day = d
             items.append(f'<li><time>{time_ar(dt(a))}</time><div>'
                          f'<a href="{prefix}{a["slug"]}/index.html">{esc(a["title"])}</a>'
-                         f'<span class="s">{esc(a["section"])} · {n_src(a)} مصادر</span></div></li>')
+                         f'<span class="s">{esc(a["section"])} · {src_label(a)}</span></div></li>')
         html.append(f'<div class="logcol"><ul>{"".join(items)}</ul></div>')
     return ('<section class="log"><div class="wrap">'
             + sechead('السجل — كل ما نشرناه', f'{prefix}search.html', 'بحث في الصفحات')
@@ -408,7 +420,7 @@ def article_page(site, a, stories):
         f'<li><div><div class="t"><a href="{attr(s["url"])}" rel="noopener nofollow" target="_blank">'
         f'{esc(s["title"])}</a></div><div class="o">{esc(s.get("outlet") or "")}</div></div></li>'
         for s in a.get('sources') or [])
-    sources = (f'<div class="srcs"><h4>المصادر <span>{n_src(a)} مصادر مستقلة</span></h4>'
+    sources = (f'<div class="srcs"><h4>المصادر <span>{src_label(a)}</span></h4>'
                f'<ol>{srcs}</ol></div>')
 
     figures = ''
@@ -469,7 +481,7 @@ def article_page(site, a, stories):
               f'<div class="stand"><p class="dek">{esc(a["dek"])}</p></div>'
               f'<div class="meta"><time datetime="{attr(a["published"])}">{day_ar(d)} · {time_ar(d)} '
               f'بتوقيت القاهرة</time><span class="sep">·</span><span>{read_time(a)} دقايق قراءة</span>'
-              f'<span class="sep">·</span><span class="src">{n_src(a)} مصادر</span></div></header></div>'
+              f'<span class="sep">·</span><span class="src">{src_label(a)}</span></div></header></div>'
             + hero + sens
             + f'<div class="wrap"><div class="abody"><div>'
               f'<div class="prose">{"".join(prose)}</div>{pull}{context}{sources}{share}{pubbox}</div>'
@@ -492,7 +504,7 @@ def qism_page(site, name, key, stories):
         f'<span class="shot">{img_tag(site, a, "96px", prefix, "lazy")}</span>'
         f'<div><h3>{esc(a["title"])}</h3><p class="d">{esc(a["dek"])}</p>'
         f'<div class="meta"><time datetime="{attr(a["published"])}">{date_ar(dt(a))}</time>'
-        f'<span class="sep">·</span><span class="src">{n_src(a)} مصادر</span></div></div></a></li>'
+        f'<span class="sep">·</span><span class="src">{src_label(a)}</span></div></div></a></li>'
         for a in rest)
     title = f'{name} · {SITE_NAME}'
     return (head(prefix, title, SECINTRO.get(name, '')) + '</head>\n<body>\n'

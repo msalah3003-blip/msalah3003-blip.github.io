@@ -2303,6 +2303,8 @@ def cmd_build(args):
         # مش بتسيب صفحة حيّة بقوالب قديمة. اللي فشل بيتسجّل تحذير وبيفضل في قايمة الشغل.
         if (problems or not rec["_langs_ok"]) and os.path.isdir(
                 os.path.join(HERE, OUTDIR, rec.get("slug") or "")):
+            # الصفحة الحيّة اللي فشلت في بوّابة بتتسجل «فاشلة» مش «تحذير»، وبتظهر في
+            # data/gate-failures.json — عشان الجملة اللي في about.html تبقى صحيحة.
             image_warnings.append({"slug": rec.get("slug"),
                                    "problem": "live_page_below_gate:" + ",".join(
                                        [x.split(":")[0] for x in problems]
@@ -2470,6 +2472,13 @@ def cmd_build(args):
         try:
             json.dump(image_warnings, open(os.path.join(HERE, "data", "image-warnings.json"),
                                            "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+            # فشل بوّابة على صفحة حيّة: ملف منفصل بيتقرا في الفحص اليومي، عشان الصفحة الفاشلة
+            # ما تفضلش مخدومة كأنها عدّت.
+            fails = [w for w in image_warnings if str(w.get("problem", "")).startswith("live_page_below_gate")]
+            json.dump({"at": dt.datetime.now(dt.timezone.utc).isoformat(timespec="seconds"),
+                       "failing_live_pages": fails},
+                      open(os.path.join(HERE, "data", "gate-failures.json"), "w", encoding="utf-8"),
+                      ensure_ascii=False, indent=1)
         except Exception:
             pass
     print(json.dumps({"published": [r["slug"] for r in published], "rejected": rejected,
@@ -2608,7 +2617,9 @@ def cmd_status(args):
                  "feed": feed.get("generated_at"),
                  "candidates_in": q.get("candidates_in"),
                  "passed_ar": q.get("passed_ar"),
-                 "published": len(pages)})
+                 # عدد الصفحات اللي ما كانتش موجودة قبل الجولة، مش حجم المتن كله.
+                 "published": len([r for r in pages
+                                   if (r.get("published_at") or "")[:10] == today])})
     story_pages = [r for r in pages if r.get("kind") != ROUNDUP_KIND]
     roundup_pages = [r for r in pages if r.get("kind") == ROUNDUP_KIND]
     depth_rows = depth_ledger(story_pages)

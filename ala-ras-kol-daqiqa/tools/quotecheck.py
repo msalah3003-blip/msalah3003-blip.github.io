@@ -167,8 +167,12 @@ def check_all():
                 status = "unverified_fetch"
             else:
                 status = "NOT_FOUND"
+            # الحكم مربوط بنص الاقتباس نفسه: لو النص اتغير بعد التحقق، البصمة بتتغير والحكم
+            # القديم ما ينفعش يفضل معلّق عليه.
+            qhash = hashlib.sha1(norm(q.get("text", "")).encode()).hexdigest()[:16]
             rows.append({"slug": rec["slug"], "lang": code, "status": status,
-                         "quote": q.get("text")[:70], "speaker": q.get("speaker"),
+                         "quote": q.get("text")[:70], "quote_hash": qhash,
+                         "speaker": q.get("speaker"),
                          "outlet": q.get("outlet"), "found_in": found_in})
         for code, body in (rec.get("langs") or {}).items():
             texts = []
