@@ -593,11 +593,13 @@ def gate_figs():
     bs = [r for r in q if r.get("kind") == "body"]
     ok = len([r for r in qs if r.get("status") in ("verbatim", "verbatim_evidence", "translated_skip")])
     body_ok = len([r for r in bs if r.get("status") == "body_clean"])
-    bad = len([r for r in q if r.get("status") in ("NOT_FOUND", "unverified_fetch", "BODY_OVERLAP")])
+    bad = len([r for r in q if r.get("status") in ("NOT_FOUND", "BODY_OVERLAP")])
+    # «مش قادر أفتح الصفحة» مش إخفاق، بس مش نجاح برضه: بيتقال باسمه عشان القارئ يفرّق.
+    unchecked = len([r for r in q if r.get("status") == "unverified_fetch"])
     probs = len(a.get("problems") or [])
     return ''.join('<div class="fig"><b>%s</b><span>%s</span></div>' % (v, k) for v, k in (
         (len(qs), 'اقتباس مفحوص'), (ok, 'اقتباس متحقّق'), (body_ok, 'متن مفحوص'),
-        (bad, 'إخفاق في الفحص'), (probs, 'ملاحظة في الفحص اليومي')))
+        (bad, 'إخفاق في الفحص'), (unchecked, 'مش قادر يتفتح'), (probs, 'ملاحظة في الفحص اليومي')))
 
 
 def gate_note():
