@@ -22,6 +22,24 @@ ROOT = os.path.dirname(HERE)
 CACHE = os.environ.get("QUOTE_CACHE", "/tmp/ala-quote-cache")
 
 
+def evidence_text(slug, url):
+    """نص الصفحة اللي اتقارن بيه بالإيد، لو متخزّن مع السجل."""
+    dirs = [os.path.join(ROOT, "src", "editorial", "evidence"),
+            os.path.join(ROOT, "editorial", "evidence")]
+    host = ""
+    try:
+        host = url.split("//", 1)[1].split("/", 1)[0].replace("www.", "").split(".")[0]
+    except Exception:
+        host = ""
+    for d in dirs:
+        if not os.path.isdir(d):
+            continue
+        for fn in os.listdir(d):
+            if fn.startswith(slug) and fn.endswith(".txt") and (not host or host in fn):
+                return open(os.path.join(d, fn), encoding="utf-8").read()
+    return ""
+
+
 def norm(t):
     """توحيد النص قبل المقارنة: من غير تشكيل ولا تطويل، علامات الترقيم بمسافة، والمسافات واحدة."""
     t = re.sub(r"[\u064B-\u0652\u0640]", "", t or "")
@@ -127,7 +145,15 @@ def check_all():
                     found_in = u
                     break
             manual = q.get("manual_verified") or None
-            if found_in:
+            # الدليل لازم يكون متخزّن مع السجل، ويتفحص في كل جولة — مش إعفاء في رسالة.
+            if manual:
+                ev = evidence_text(rec["slug"], q.get("url") or "")
+                if ev and nq and nq in norm(ev):
+                    found_in = (q.get("url") or "") + " (evidence)"
+                    manual = manual
+            if found_in and found_in.endswith("(evidence)"):
+                status = "verbatim_evidence"
+            elif found_in:
                 status = "verbatim"
             elif not primary_ok and manual:
                 status = "verbatim_manual"

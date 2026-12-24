@@ -2612,6 +2612,16 @@ def cmd_status(args):
     os.makedirs(os.path.dirname(sp), exist_ok=True)
     with open(sp, "w", encoding="utf-8") as f:
         json.dump(status, f, ensure_ascii=False, indent=1)
+    # نفس الملف بيتكتب كمان في جذر الموقع: ده اللي بيخدم للقارئ على /status.json.
+    # قبل كده كان بيفضل نسخة قديمة من يوم 22 ديسمبر، والملف اللي بيقول «ok» عن يوم قديم
+    # أسوأ من مفيش ملف — دي الحاجة الوحيدة اللي قارئ مراقب بيثق فيها.
+    pub = os.path.join(HERE, OUTDIR, "status.json")
+    try:
+        os.makedirs(os.path.dirname(pub), exist_ok=True)
+        with open(pub, "w", encoding="utf-8") as f:
+            json.dump(status, f, ensure_ascii=False, indent=1)
+    except Exception as e:
+        print("published status.json not written:", e)
     print(json.dumps({k: v for k, v in status.items() if k != "runs"}, ensure_ascii=False, indent=1))
     if state != "ok":
         print("ALARM: %s — %s" % (state, reason))
