@@ -117,6 +117,22 @@ def shot_date(cand):
     return None
 
 
+def caption_from(cand):
+    """التعليق من موضوع الصورة نفسها. لو الموضوع مش معروف، مفيش تعليق — مش وسم الخبر."""
+    title = (cand.get("title") or "")
+    name = re.sub(r"^File:", "", title)
+    name = re.sub(r"\.(jpe?g|png|webp|tiff?|gif)$", "", name, flags=re.I).replace("_", " ").strip()
+    who = (cand.get("artist") or "").strip()
+    if not name and not who:
+        return "", ""
+    when = date_human(shot_date(cand)) if name else ""
+    head = ("صورة: " + name + (("، " + when) if when else "")) if name else ""
+    tail = " — ".join([p for p in (who, cand.get("license") or "") if p])
+    cap = (head + (" — " + tail if tail else "")).strip(" ،—")
+    alt = ("صورة: " + name) if name else ""
+    return cap, alt
+
+
 def date_human(d):
     if not d:
         return ""
@@ -480,16 +496,9 @@ def build(story, site, chars=0):
     json.dump(credits, open(cred_path, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
 
     who = picked["artist"] or picked["credit"] or "ويكيميديا كومنز"
-    if tier == "place":
-        when = date_human(shot_date(picked))
-        where = place_name or story.get("img_caption_prefix") or "المكان"
-        cap = story.get("caption") or (
-            f"صورة توضيحية لـ{where}" + (f"، التُقطت في {when}" if when else "") +
-            f" — {who} ({picked['license']})")
-        default_alt = f"صورة توضيحية لـ{where}" + (f"، {when}" if when else "")
-    else:
-        cap = story.get("caption") or f"{story.get('img_caption_prefix','صورة من الحدث')} — {who} ({picked['license']})"
-        default_alt = f"صورة من الحدث: {story['title'][:80]}"
+    cap_from_image, alt_from_image = caption_from(picked)
+    cap = story.get("caption") or cap_from_image
+    default_alt = alt_from_image
     alt = story.get("alt") or story.get("img_alt") or default_alt
     if "langs" in story:
         story["image"] = {"src": f"img/{slug}-1200.webp", "alt": alt, "credit": cap,

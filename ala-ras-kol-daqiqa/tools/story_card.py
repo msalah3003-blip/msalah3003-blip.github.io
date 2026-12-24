@@ -1,13 +1,14 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""story_card.py — بطاقة طباعية لكل خبر، بدل لوحة البديل العامة.
+"""story_card.py — لوحة «بدون صورة» للخبر اللي مفيش له صورة مرخّصة.
 
     python3 tools/story_card.py --story src/editorial/<slug>.json --site site
-    python3 tools/story_card.py --all-panels --site site      # كل اللي على لوحة البديل
+    python3 tools/story_card.py --all-panels --site site
+    python3 tools/story_card.py --slugs a,b --site site
 
-بتولّد img/<slug>-1200/800/400.webp بنفس أسماء الملفات اللي القالب بيطلبها، فالكروت
-وصور المشاركة والـog بتاخدها تلقائي. البطاقة: القسم، العنوان بخط الموقع، التاريخ،
-علامة «ع»، وسطر صغير بيقول إنها بطاقة مصممة لأن مفيش صورة مرخّصة.
+اللوحة مقفولة على نفسها: إطار مزدوج، هاتش بيملا المساحة، علامة «ع» كبيرة في النص،
+القسم والتاريخ. مفيش أي كلام من الخبر — العنوان مطبوع في الصفحة أصلاً، ولو اتكتب
+هنا بيتكرر وبيبقى مش مقروء في الكروت الصغيرة.
 """
 import argparse
 import json
@@ -31,43 +32,30 @@ HTML = """<!doctype html><html dir="rtl" lang="ar"><head><meta charset="utf-8">
 @font-face{{font-family:'PlexAr';src:url('file://{fonts}/plex-ar-400.woff2') format('woff2');font-weight:400}}
 @font-face{{font-family:'Naskh';src:url('file://{fonts}/naskh-ar-400.woff2') format('woff2')}}
 *{{margin:0;padding:0;box-sizing:border-box}}
-body{{width:1200px;height:800px;background:#faf7f0;color:#1c1c18;font-family:'PlexAr',sans-serif}}
-.card{{width:1200px;height:800px;padding:64px 72px;display:flex;flex-direction:column;
-  justify-content:space-between;position:relative;overflow:hidden}}
-.mark{{position:absolute;left:-40px;bottom:-150px;font-family:'Naskh',serif;font-size:520px;
-  color:#8a1c1c;opacity:.07;line-height:1}}
-.top{{display:flex;justify-content:space-between;align-items:center;
-  border-bottom:2px solid #1c1c18;padding-bottom:18px}}
-.brand{{font-weight:700;font-size:26px}}
-.kicker{{font-weight:700;font-size:22px;color:#8a1c1c;letter-spacing:.5px}}
-h1{{font-weight:700;font-size:{size}px;line-height:1.28;letter-spacing:-.5px;max-width:1040px}}
-.dek{{font-weight:400;font-size:24px;line-height:1.7;color:#4a4a42;max-width:960px;margin-top:18px}}
-.bottom{{display:flex;justify-content:space-between;align-items:flex-end;
-  border-top:2px solid #1c1c18;padding-top:16px}}
-.date{{font-weight:400;font-size:20px;color:#5a5a52}}
-.note{{font-weight:400;font-size:16px;color:#8a8a80;max-width:620px;text-align:left;direction:rtl}}
-</style></head><body><div class="card">
+body{{width:1200px;height:800px;background:#f5efe1}}
+.plate{{position:relative;width:1200px;height:800px;background:#f5efe1;overflow:hidden}}
+.fill{{position:absolute;inset:0;background:
+  repeating-linear-gradient(-45deg, rgba(28,28,24,.075) 0 1px, rgba(0,0,0,0) 1px 13px),
+  radial-gradient(120% 90% at 50% 42%, #fbf7ec 0%, #efe6d2 100%)}}
+.frame{{position:absolute;inset:44px;border:3px solid #1c1c18}}
+.frame2{{position:absolute;inset:58px;border:1px solid #1c1c18;opacity:.55}}
+.mark{{position:absolute;inset:0;display:grid;place-items:center;
+  font-family:'Naskh',serif;font-size:430px;line-height:.9;color:#8a1c1c;opacity:.30}}
+.top{{position:absolute;top:76px;inset-inline:86px;display:flex;justify-content:space-between;
+  align-items:baseline;font-family:'PlexAr',sans-serif}}
+.brand{{font-weight:700;font-size:27px;color:#1c1c18}}
+.kicker{{font-weight:700;font-size:25px;color:#8a1c1c;letter-spacing:1px}}
+.bottom{{position:absolute;bottom:74px;inset-inline:86px;display:flex;justify-content:space-between;
+  align-items:baseline;font-family:'PlexAr',sans-serif;border-top:1px solid #1c1c18;padding-top:14px}}
+.date{{font-weight:400;font-size:22px;color:#4a4a42}}
+.note{{font-weight:400;font-size:18px;color:#6f6a60}}
+</style></head><body><div class="plate">
+<div class="fill"></div>
 <div class="mark">ع</div>
+<div class="frame"></div><div class="frame2"></div>
 <div class="top"><span class="kicker">{kicker}</span><span class="brand">على رأس كل دقيقة</span></div>
-<div><h1>{title}</h1><p class="dek">{dek}</p></div>
-<div class="bottom"><span class="date">{date}</span>
-<span class="note">بطاقة مصممة: مفيش صورة مرخّصة متاحة لهذا الخبر</span></div>
+<div class="bottom"><span class="date">{date}</span><span class="note">لوحة مصممة — بدون صورة مرخّصة</span></div>
 </div></body></html>"""
-
-
-def esc(s):
-    return (s or "").replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;")
-
-
-def size_for(title):
-    n = len(title or "")
-    if n <= 58:
-        return 68
-    if n <= 80:
-        return 58
-    if n <= 105:
-        return 50
-    return 44
 
 
 def human(iso):
@@ -88,17 +76,16 @@ def chrome():
 
 
 def build(rec, site, binary):
-    ar = (rec.get("langs") or {}).get("ar") or {}
+    """يرسم اللوحة ويحدّث سجل الخبر. نفس توقيع images.py القديم."""
     slug = rec["slug"]
     imgdir = os.path.join(site, "img")
     fonts = os.path.join(site, "fonts")
-    html = HTML.format(fonts=fonts, kicker=esc(AR.get(rec.get("field"), "عالم")),
-                       title=esc(ar.get("title", "")), dek=esc(ar.get("dek", "")),
-                       date=esc(human(rec.get("published_at"))), size=size_for(ar.get("title", "")))
+    html = HTML.format(fonts=fonts, kicker=AR.get(rec.get("field"), "عالم"),
+                       date=human(rec.get("published_at")))
     tmp = tempfile.mkdtemp()
-    hp = os.path.join(tmp, "card.html")
+    hp = os.path.join(tmp, "plate.html")
     open(hp, "w", encoding="utf-8").write(html)
-    png = os.path.join(tmp, "card.png")
+    png = os.path.join(tmp, "plate.png")
     subprocess.run([binary, "--headless=new", "--disable-gpu", "--no-sandbox", "--hide-scrollbars",
                     "--force-device-scale-factor=1", "--window-size=1200,800",
                     f"--screenshot={png}", f"file://{hp}"], capture_output=True, timeout=120)
@@ -113,17 +100,17 @@ def build(rec, site, binary):
         files[str(w)] = name
     credits_path = os.path.join(imgdir, "credits.json")
     credits = json.load(open(credits_path, encoding="utf-8")) if os.path.exists(credits_path) else {}
-    credits[slug] = {"license": "بطاقة مصممة من الموقع", "page": "",
+    credits[slug] = {"license": "لوحة مصممة من الموقع", "page": "",
                      "artist": "على رأس كل دقيقة",
-                     "credit": "بطاقة مصممة: مفيش صورة مرخّصة متاحة لهذا الخبر",
+                     "credit": "لوحة مصممة — بدون صورة مرخّصة",
                      "widths": [1200, 800, 400], "files": files, "designed": True}
     json.dump(credits, open(credits_path, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
 
     img = rec.get("image") or {}
     img.update({"src": f"img/{slug}-1200.webp",
-                "alt": f"بطاقة مصممة بعنوان الخبر: {ar.get('title','')[:90]}",
-                "credit": "بطاقة مصممة: مفيش صورة مرخّصة متاحة لهذا الخبر",
-                "license": "بطاقة مصممة من الموقع", "source_page": "", "fallback": True})
+                "alt": f"لوحة مصممة للقسم: {AR.get(rec.get('field'), 'عالم')}",
+                "credit": "لوحة مصممة — بدون صورة مرخّصة",
+                "license": "لوحة مصممة من الموقع", "source_page": "", "fallback": True})
     rec["image"] = img
     return True
 
@@ -132,18 +119,24 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--story", default=None)
     ap.add_argument("--all-panels", action="store_true")
+    ap.add_argument("--slugs", default=None, help="comma separated")
     ap.add_argument("--site", default=os.path.join(ROOT, "site"))
     args = ap.parse_args()
     site = os.path.abspath(args.site)
     binary = chrome()
     if not binary:
-        print("  ! مفيش Chrome — مش هينفع أرسم البطاقات")
+        print("  ! مفيش Chrome — مش هينفع أرسم اللوحات")
         return 1
 
-    paths = []
     ed = os.path.join(ROOT, "src", "editorial")
+    paths = []
     if args.story:
         paths = [args.story]
+    elif args.slugs:
+        want = [x.strip() for x in args.slugs.split(",")]
+        for fn in sorted(os.listdir(ed)):
+            if fn.endswith(".json") and json.load(open(os.path.join(ed, fn), encoding="utf-8")).get("slug") in want:
+                paths.append(os.path.join(ed, fn))
     elif args.all_panels:
         for fn in sorted(os.listdir(ed)):
             if not fn.endswith(".json"):
@@ -164,7 +157,7 @@ def main():
             print(f"  ✓ {rec['slug']}")
         else:
             print(f"  ✗ {rec['slug']}: الرسم فشل")
-    print(f"بطاقات مصممة: {done}/{len(paths)}")
+    print(f"لوحات مرسومة: {done}/{len(paths)}")
     return 0
 
 

@@ -39,6 +39,15 @@ TAGLINE = 'كل حدث يستاهل صفحة: الخبر بالعربي، بمص
 
 # ------------------------------------------------------------------ helpers
 
+def wmask(text):
+    """كل كلمة في ماسك: .w > .wi — الدخول كلمة كلمة. من غير JS بتفضل نص عادي."""
+    out = []
+    for n, word in enumerate((text or "").split()):
+        out.append('<span class="w" style="--w:%d"><span class="wi">%s</span></span>'
+                   % (n, esc(word)))
+    return " ".join(out)
+
+
 def esc(s):
     return (s or '').replace('&', '&amp;').replace('<', '&lt;').replace('>', '&gt;')
 
@@ -148,6 +157,8 @@ def footer(prefix):
 <p class="note">© {datetime.now(CAIRO).year} {SITE_NAME}. الصفحات مكتوبة بمراجعة تحريرية، والمصادر مربوطة في كل صفحة.
 الصور منسوبة لأصحابها. الموقع لا يستخدم أدوات تتبّع، ويعتمد على إعلانات جوجل أدسنس لعرض الإعلانات.</p>
 </div></footer>
+<script src="{prefix}app.js" defer></script>
+<script src="{prefix}motion.js" defer></script>
 </body></html>
 '''
 
@@ -164,6 +175,7 @@ def head(prefix, title, desc, ld=None, extra=''):
 <title>{esc(title)}</title>
 <meta content="{attr(desc)}" name="description"/>
 <link as="font" crossorigin="" href="{prefix}fonts/plex-ar-700.woff2" rel="preload" type="font/woff2"/>
+<script>try{{var t=localStorage.getItem('ard.theme');if(t)document.documentElement.dataset.theme=t;else if(matchMedia('(prefers-color-scheme:dark)').matches)document.documentElement.dataset.theme='dark';if(!matchMedia('(prefers-reduced-motion:reduce)').matches)document.documentElement.classList.add('mo');setTimeout(function(){{var r=document.querySelectorAll('[data-reveal]:not(.in)');for(var i=0;i<r.length;i++)r[i].classList.add('in')}},1600)}}catch(e){{}}</script>
 <link href="{prefix}style.css" rel="stylesheet"/>
 <link href="{prefix}feed.xml" rel="alternate" title="{SITE_NAME}" type="application/rss+xml"/>
 {ldblock}{extra}'''
@@ -172,7 +184,7 @@ def head(prefix, title, desc, ld=None, extra=''):
 # ------------------------------------------------------------------ cards
 
 def card(a, prefix, site=None):
-    return f'''<div class="card">
+    return f'''<div class="card" data-reveal="img">
 <a href="{prefix}{a['slug']}/index.html">{img_tag(site, a, '(max-width:720px) 100vw, 380px', prefix, 'lazy')}</a>
 <span class="kicker">{esc(a['section'])}</span>
 <h3><a href="{prefix}{a['slug']}/index.html">{esc(a['title'])}</a></h3>
@@ -212,10 +224,18 @@ def article_page(site, a, stories):
     rt = read_time(a)
     body = []
 
-    fig_cap_url = a.get('caption_url') or (a['sources'][0]['url'] if a.get('sources') else '')
-    fig = (f'<figure class="hero">{img_tag(site, a, "(max-width:760px) 100vw, 720px", prefix)}\n'
-           f'<figcaption>{esc(a.get("caption") or a["title"])}\n'
-           f'        · <a href="{attr(fig_cap_url)}" rel="noopener nofollow" target="_blank">صفحة المصدر</a></figcaption></figure>')
+    fig_cap_url = a.get('caption_url') or ''
+    fig_cap = (a.get('caption') or '').strip()
+    if fig_cap:
+        fig_cap_html = (f'<figcaption>{esc(fig_cap)}\n'
+                        + (f'        · <a href="{attr(fig_cap_url)}" rel="noopener nofollow" target="_blank">صفحة المصدر</a>' if fig_cap_url else '')
+                        + '</figcaption>')
+    else:
+        fig_cap_html = ''
+    hero_img = img_tag(site, a, "(max-width:760px) 100vw, 720px", prefix)
+    hero_img = hero_img.replace('<img ', '<img style="view-transition-name:vt-%s" ' % a['slug'], 1)
+    fig = (f'<figure class="hero" data-reveal="plate">{hero_img}\n'
+           f'{fig_cap_html}</figure>')
 
     # المتن + مساحة الإعلان بعد الفقرة التانية (وبتتشال في الصفحات الحساسة)
     prose = []
@@ -281,7 +301,7 @@ def article_page(site, a, stories):
 <article class="post">
 <p class="crumbs"><a href="{prefix}index.html">الرئيسية</a><span>›</span><a href="{prefix}qism/{SECKEY.get(a['section'],'world')}/index.html">{esc(a['section'])}</a></p>
 <span class="kicker">{esc(a['section'])}</span>
-<h1>{esc(a['title'])}</h1>
+<h1 style="view-transition-name:vtt-{a['slug']}">{wmask(a['title'])}</h1>
 <p class="dek">{esc(a['dek'])}</p>
 <div class="postmeta">
 <span class="mi">{day_ar(d)} · {time_ar(d)} بتوقيت القاهرة</span>
