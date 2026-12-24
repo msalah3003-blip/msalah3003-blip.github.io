@@ -125,10 +125,10 @@ def footer(prefix, present=None):
             f'<li><a href="{prefix}feed.xml">خلاصة RSS</a></li></ul></div>'
             f'<div><h4>التحرير</h4><ul>'
             f'<li>تصحيحات: <a href="{prefix}contact.html">صفحة التواصل</a></li>'
-            f'<li>الصور منسوبة لناشريها في كل صفحة</li>'
+            f'<li>الصور بترخيص حر أو مولّدة ومكتوب عليها</li>'
             f'<li>مفيش أدوات تتبّع للزوار</li></ul></div></div>'
             f'<div class="fbottom"><span>© {datetime.now(CAIRO).year} {SITE_NAME} — كل الحقوق محفوظة</span>'
-            f'<span>الصفحات ثابتة، مفيش تسجيل دخول، ومفيش جمع لبيانات شخصية</span>'
+            f'<span>الصفحات ثابتة، مفيش تسجيل دخول، ومفيش تتبّع للزوار</span>'
             f'<span class="mail"><a href="{prefix}contact.html">تواصل مع التحرير</a></span>'
             f'</div></div></footer>'
             f'<div class="toast" id="toast" role="status" aria-live="polite"></div>'
@@ -263,9 +263,11 @@ def log_block(stories, prefix):
     per = (n + 2) // 3 if n else 0
     cols = [stories[i * per:(i + 1) * per] for i in range(3)] if per else [[], [], []]
     html = []
+    # last_day برّه حلقة الأعمدة: السجل مقطوع لثلاث أعمدة بس هو قائمة واحدة،
+    # فكان كل عمود بيفتح بيوم جديد ويكتب «الخميس» تاني لنفس اليوم.
+    last_day = None
     for col in cols:
         items = []
-        last_day = None
         for a in col:
             d = dt(a).date()
             if d != last_day:
