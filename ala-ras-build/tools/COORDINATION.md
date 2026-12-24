@@ -135,3 +135,19 @@ read from there, so serving it adds nothing. It must not come back into the serv
 لازم يمر على كل `if` بيقراه، ويتكتب هنا في نفس اليوم.
 *When a flag's meaning changes, every guard keyed to the old meaning becomes a silent defect.
 `--preview` now owns noindex; `--outdir` has no hidden guard.*
+
+
+## ١٠) بند للتحسين بكرة · Improvement item for 2026-12-25: the caption tail (2026-12-24)
+
+سطر الحقوق تحت الصورة بينتهي بعلامة «·» وبعدها لينك اسمه «صفحة المصدر». في السكرين شوت بيتقرا كأنه
+اسم حقل اتسرّب للسطر («صحة المصدر»)، واللي بيقرا السطر بسرعة مش هيفهم إنه لينك. ده مش عيب بيانات —
+اللينك موجود في الـHTML بنصه الكامل — لكنه عيب عرض: **جملة الحقوق لازم تتقرا كجملة، واللينك يبان لينك**
+(تحته خط أو سهم، أو كلمة «المصدر» في سطر تاني). البند: غيّر شكل اللينك ده في القالب، وتأكد إنه بيتقرا
+صح على 390 و1440، وقِس قبل/بعد بصورة.
+
+*The caption tail reads like a record field rather than a sentence; make the source link look like a
+link (or move it to its own line), verify at 390 and 1440 with before/after screenshots.*
+
+النقطتين التانيين اللي اتقالوا معاه مش عيوب، والرد عليهم في تقرير 2026-12-24:
+التاجلاين موجود في الـHTML وظاهر افتراضيًا (الأنيميشن هو اللي بيأخّره 0.68 ثانية)، والـnav فيه 9 لينكات
+(الرئيسية + 8 أقسام) وبيتعرض على 390.
