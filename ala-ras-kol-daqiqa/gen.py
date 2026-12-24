@@ -2097,7 +2097,9 @@ def cmd_build(args):
         if aud:
             bad = [k for k, v in aud.items() if v == "NOT_FOUND"]
             print("quote audit: %d checked, %d not verbatim%s"
-                  % (len(aud), len(bad), (" -> " + ", ".join("%s/%s" % k for k in bad)) if bad else ""))
+                  % (len(aud), len(bad), (" -> " + ", ".join(
+                      "/".join(map(str, k)) if isinstance(k, (tuple, list)) else str(k)
+                      for k in bad)) if bad else ""))
     else:
         load_quote_audit(run=False)
     feed = load_feed(args.feed)
