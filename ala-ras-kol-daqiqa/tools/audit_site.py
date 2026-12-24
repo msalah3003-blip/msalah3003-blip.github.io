@@ -9,6 +9,8 @@
   4. الصورة: كل خبر له نتيجة صورة، والمولّدة ليها ليبلها في الصفحة نفسها.
   5. القسم: كل سجل في القسم اللي بيقولته الصفحة، والقسم موجود.
   6. الاتفاق: العداد في الترويسة = عدد صفحات المقالات = عددهم في الخريطة.
+  7. الملكية: كل كوميت لمس مجلد الموقع في آخر 24 ساعة لازم يكون من دفعة عندنا (data/push-log.jsonl).
+     أي كوميت تاني معناه أتمتة تانية بتعدّل صفحات منشورة بعد ما ندفعها.
 
 بيصلّح اللي يقدر: صفحة بقوالب قديمة بيترسم تاني، والخريطة وصفحة الأرقام بيتبنوا تاني.
 اللي مش بيقدر (سجل قصير = إعادة كتابة) بيتحط في قايمة الشغل، وبيتبلّغ عنه.
@@ -136,7 +138,57 @@ def audit():
         problems.append(("counter_mismatch", "index.html", "%d في العداد · %d صفحة" % (counter, len(arts))))
     if sm != len(arts):
         problems.append(("sitemap_mismatch", "sitemap.xml", "%d في الخريطة · %d صفحة" % (sm, len(arts))))
+    # 7. مين لمس الموقع بعدنا
+    problems.extend(foreign_edits())
+    # 8. صورة بتناقض زمن الخبر: الخبر عن واقعة قديمة والصورة شكلها حديث (أو العكس) مش بتتلقط
+    # بالـregex — اللي بيتلقط هو الحاجة اللي تستاهل عين: خبر عن واقعة قبل 2000 وصورته مش أرشيفية.
+    import re as _re
+    for p in sorted(glob.glob(os.path.join(ROOT, "src", "editorial", "*.json"))):
+        rec = json.load(open(p, encoding="utf-8"))
+        ar = (rec.get("langs") or {}).get("ar") or {}
+        years = [int(y) for y in _re.findall(r"\b(1[89]\d\d|20[0-2]\d)\b",
+                                            (ar.get("title") or "") + " " + (ar.get("dek") or ""))]
+        if not years or min(years) >= 2000:
+            continue
+        img = rec.get("image") or {}
+        if img.get("generated"):
+            problems.append(("period_review", rec["slug"],
+                             "خبر عن %d وصورته مولّدة — تتشاف بالعين" % min(years)))
     return rows, problems, fixable, stale
+
+
+def foreign_edits(hours=24):
+    """كوميتات لمست صفحات الموقع ومش من دفعة عندنا: الأتمتة التانية بتحرّر فوقنا."""
+    log = os.path.join(ROOT, "data", "push-log.jsonl")
+    mine = set()
+    if os.path.exists(log):
+        for ln in open(log, encoding="utf-8"):
+            try:
+                mine.add(json.loads(ln).get("commit", "")[:10])
+            except Exception:  # noqa: BLE001
+                pass
+    url = ("https://api.github.com/repos/msalah3003-blip/msalah3003-blip.github.io/commits"
+           "?path=ala-ras-kol-daqiqa&per_page=60")
+    try:
+        import urllib.request
+        req = urllib.request.Request(url, headers={"User-Agent": "ala-audit/1.0",
+                                                   "Accept": "application/vnd.github+json"})
+        data = json.load(urllib.request.urlopen(req, timeout=30))
+    except Exception as e:  # noqa: BLE001
+        return [("foreign_edit_unchecked", "-", "مش قادر أقرا الكوميتات: %s" % str(e)[:60])]
+    from datetime import datetime, timedelta, timezone
+    cut = datetime.now(timezone.utc) - timedelta(hours=hours)
+    out = []
+    for c in data:
+        sha = c["sha"][:10]
+        when = datetime.strptime(c["commit"]["committer"]["date"], "%Y-%m-%dT%H:%M:%SZ").replace(
+            tzinfo=timezone.utc)
+        msg = c["commit"]["message"].splitlines()[0]
+        # كوميت البناء بتاعنا (الـworkflow بيبني ويكتب) مش تعديل خارجي
+        if when < cut or sha in mine or msg.startswith("ala-ras-kol-daqiqa: publish"):
+            continue
+        out.append(("foreign_edit", sha, msg[:70]))
+    return out
 
 
 def fix(stale):
