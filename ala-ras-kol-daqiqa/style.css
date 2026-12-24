@@ -196,14 +196,326 @@ footer.site .note{font-size:12px;color:var(--muted);line-height:1.8;margin:18px 
   .card h3{font-size:18px}
 }
 @media (prefers-reduced-motion:reduce){*{scroll-behavior:auto}}
+:root{
+  --navbg:rgba(248,245,238,.94);
+  --paper:#f8f5ee;
+  --paper-2:#f1ece1;
+  --paper-3:#e9e2d3;
+  --ink:#12100c;
+  --ink-2:#3a332a;
+  --muted:#7b7266;
+  --rule:#ded5c4;
+  --rule-2:#c9bea9;
+  --accent:#9c1d15;
+  --accent-2:#7a1610;
+  --accent-wash:#f4e7e3;
+  --dark:#14110c;
+  --dark-2:#1e1a14;
 
-/* ---------- picture desk: designed fallback when no licensed photo exists ---------- */
-.hero-ph{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;
-  aspect-ratio:3/2;background:linear-gradient(160deg,#f5efe3 0%,#ece2cf 100%);
-  border:1px solid var(--rule);border-radius:2px;text-align:center;padding:28px;margin:0 0 18px}
-.hero-ph .ph-mark{font-size:clamp(44px,10vw,72px);font-weight:700;color:var(--accent);opacity:.5;line-height:1}
-.hero-ph .ph-text{font-size:14px;max-width:36ch;line-height:1.7;color:var(--muted)}
-.card .hero-ph{aspect-ratio:3/2;padding:12px;margin:0}
-.card .hero-ph .ph-mark{font-size:26px}
-.card .hero-ph .ph-text{font-size:11px;max-width:22ch}
-body.sensitive .ad,body[data-sensitive="true"] .ad{display:none}
+  --display:'Amiri','Noto Naskh Arabic',serif;
+  --body:'Noto Naskh Arabic','Amiri',serif;
+  --ui:'IBM Plex Sans Arabic',system-ui,-apple-system,'Segoe UI',sans-serif;
+
+  --max:1240px;
+  --gut:clamp(16px,3vw,32px);
+  --ease:cubic-bezier(.22,.61,.36,1);
+  /* سلّم الحركة: L1 حالة، L2 عنصر، L3 مشهد */
+  --t1:180ms;--t2:340ms;--t3:560ms;--t4:900ms;
+  --e1:cubic-bezier(.22,.61,.36,1);
+  --e2:cubic-bezier(.16,.84,.24,1);
+  --e3:cubic-bezier(.76,0,.24,1);
+}
+/* ---------- 19. الحركة ---------- */
+@media (prefers-reduced-motion:no-preference){
+  [data-reveal]{opacity:0;transform:translate3d(0,16px,0);
+    transition:opacity .7s var(--ease),transform .7s var(--ease);
+    transition-delay:calc(var(--i,0) * 70ms)}
+  [data-reveal].in{opacity:1;transform:none}
+  [data-reveal="img"]{opacity:1;transform:none;clip-path:inset(0 0 14% 0);
+    transition:clip-path .9s var(--ease);transition-delay:calc(var(--i,0) * 70ms)}
+  [data-reveal="img"].in{clip-path:inset(0 0 0 0)}
+  [data-reveal="img"] img{transform:scale(1.06);transition:transform 1.1s var(--ease)}
+  [data-reveal="img"].in img{transform:scale(1)}
+  [data-reveal="rule"]{opacity:1;transform:none;transform-origin:right center;transform:scaleX(.2);
+    transition:transform .8s var(--ease)}
+  [data-reveal="rule"].in{transform:scaleX(1)}
+  [data-reveal="plate"]{opacity:1;transform:none}
+  [data-reveal="plate"] .pnum{clip-path:inset(0 100% 0 0);transition:clip-path 1s var(--ease)}
+  [data-reveal="plate"].in .pnum{clip-path:inset(0 0 0 0)}
+  .cover h2,.cover .dek,.cover .meta,.cover .kick{will-change:transform,opacity}
+  .nav .wrap{transition:min-height .3s var(--ease)}
+  .nav.small .wrap{min-height:42px}
+}
+@view-transition{navigation:auto}
+::view-transition-old(root){animation:vout .28s var(--ease) both}
+::view-transition-new(root){animation:vin .38s var(--ease) both}
+@keyframes vout{to{opacity:0;transform:translateY(-6px)}}
+@keyframes vin{from{opacity:0;transform:translateY(8px)}}
+
+/* ---------- 22. المدخل: أول ثانيتين ---------- */
+.cover .tick{position:absolute;inset-inline-end:clamp(14px,3vw,34px);top:0;width:1px;height:100%;
+  background:linear-gradient(to bottom,rgba(226,104,91,0),rgba(226,104,91,.85));
+  transform-origin:top;z-index:3;pointer-events:none}
+.cover-shade{position:absolute;inset:0;z-index:2;background:#070605;opacity:0;pointer-events:none}
+.cover-light{position:absolute;top:50%;left:50%;width:640px;height:640px;margin:-320px 0 0 -320px;
+  border-radius:50%;pointer-events:none;z-index:2;opacity:0;will-change:transform;
+  background:radial-gradient(closest-side,rgba(255,232,196,.28),rgba(255,232,196,0) 72%);
+  transition:opacity .5s var(--ease)}
+/* الكلمة المقنّعة: الحركة بالموقع مش بالمسافات */
+.cover h2,.ahead h1,.sec-lead h2{text-align:start}
+.w{display:inline-block;overflow:hidden;vertical-align:bottom;
+  padding-bottom:.24em;margin-bottom:-.24em}
+.w>.wi{display:inline-block;will-change:transform}
+.mast .brand .w{--d:.26s}
+.cover h2 .w{--d:.82s}
+.ahead h1 .w,.sec-lead h2 .w{--d:.08s}
+html.mo .mast .wi,html.mo .cover h2 .wi,html.mo .ahead h1 .wi,html.mo .sec-lead h2 .wi{
+  animation:wRise .95s cubic-bezier(.19,.9,.24,1) both;
+  animation-delay:calc(var(--d,0s) + var(--w,0) * 62ms)}
+@keyframes wRise{from{transform:translate3d(0,112%,0)}to{transform:translate3d(0,0,0)}}
+
+html.mo .top{animation:fadeDown .55s var(--ease) both .04s}
+html.mo .mast .side{animation:fadeIn .8s var(--ease) both .2s}
+html.mo .brand .mark .arc{stroke-dasharray:1;stroke-dashoffset:1;
+  animation:drawIn .95s var(--ease) both .1s}
+html.mo .brand .mark .stem{stroke-dasharray:1;stroke-dashoffset:1;
+  animation:drawIn .5s var(--ease) both .62s}
+html.mo .brand .mark .cap{transform-origin:12px 4.55px;animation:capIn .45s var(--ease) both .8s}
+html.mo .mast .rule2{transform-origin:right center;animation:ruleIn 1s var(--ease) both .34s}
+html.mo .mast .tag{animation:fadeUp .7s var(--ease) both .68s}
+html.mo .edition{animation:fadeUp .7s var(--ease) both .78s}
+html.mo .nav a.s{animation:fadeUp .55s var(--ease) both;
+  animation-delay:calc(.62s + var(--i,0) * 36ms)}
+html.mo .nav .grow{animation:fadeIn .6s var(--ease) both .98s}
+
+/* الستارة: الغلاف بيتفتح */
+html.mo .cover::before{content:"";position:absolute;inset:0;z-index:6;background:#0b0906;
+  animation:curtain .9s cubic-bezier(.76,0,.24,1) both .5s}
+@keyframes curtain{to{transform:translate3d(0,-101%,0)}}
+html.mo .cover-media img{animation:coverScale 2.8s cubic-bezier(.16,.84,.24,1) both .62s}
+html.mo .cover .top-line{animation:fadeIn .7s var(--ease) both .74s}
+html.mo .cover .kick{animation:fadeUp .8s var(--ease) both .7s}
+html.mo .cover .dek{animation:fadeUp .85s var(--ease) both 1.16s}
+html.mo .cover .meta{animation:fadeUp .85s var(--ease) both 1.24s}
+html.mo .cover .cue{animation:fadeUp .85s var(--ease) both 1.3s}
+html.mo .cover .tick{animation:tickDown 1.6s var(--ease) both .3s}
+html.mo .cover::after{animation:fadeIn .9s ease both .1s}
+
+@keyframes ruleIn{from{transform:scaleX(.06)}to{transform:scaleX(1)}}
+@keyframes drawIn{to{stroke-dashoffset:0}}
+@keyframes capIn{from{opacity:0;transform:scale(.15)}to{opacity:1;transform:scale(1)}}
+@keyframes fadeIn{from{opacity:0}to{opacity:1}}
+@keyframes fadeUp{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+@keyframes fadeDown{from{opacity:0;transform:translateY(-8px)}to{opacity:1;transform:none}}
+@keyframes coverScale{from{transform:scale(1.17)}to{transform:scale(1.03)}}
+@keyframes tickDown{from{transform:scaleY(0);opacity:.15}to{transform:scaleY(1);opacity:1}}
+
+/* ---------- 23. سطور الغلاف ---------- */
+.coverlines{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;
+  border-bottom:1px solid var(--ink);background:var(--paper)}
+.coverlines a{display:block;padding:clamp(14px,1.8vw,20px) clamp(12px,1.6vw,20px);
+  border-inline-start:1px solid var(--rule);transition:background .3s var(--ease)}
+.coverlines a:first-child{border-inline-start:0}
+.coverlines a:hover{background:var(--paper-2)}
+.coverlines .t{font-family:var(--display);font-size:17px;font-weight:700;line-height:1.45;
+  display:block;transition:color .25s var(--ease)}
+.coverlines a:hover .t{color:var(--accent)}
+.coverlines .s{font-family:var(--ui);font-size:10px;color:var(--muted);margin-top:6px;
+  display:flex;align-items:center;gap:7px}
+@media (max-width:820px){
+  .coverlines{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .coverlines a:nth-child(odd){border-inline-start:0}
+  .coverlines a:nth-child(-n+2){border-bottom:1px solid var(--rule)}
+}
+
+/* ---------- 24. لغة الصور لكل قسم ---------- */
+[data-sec="tech"] .card .shot img,[data-sec="tech"] .secblk .shot img,[data-sec="tech"] .sec-list img{filter:grayscale(1) contrast(1.07)}
+[data-sec="money"] .card .shot img,[data-sec="money"] .secblk .shot img,[data-sec="money"] .sec-list img{filter:grayscale(1) contrast(1.02)}
+[data-sec="science"] .card .shot img,[data-sec="science"] .secblk .shot img,[data-sec="science"] .sec-list img{filter:grayscale(.95) contrast(1.06)}
+[data-sec="world"] .card .shot img,[data-sec="world"] .secblk .shot img,[data-sec="world"] .sec-list img{filter:grayscale(1) contrast(1.04)}
+[data-sec="egypt"] .card .shot img,[data-sec="egypt"] .secblk .shot img,[data-sec="egypt"] .sec-list img{filter:sepia(.14) grayscale(.72) contrast(1.03)}
+[data-sec="culture"] .card .shot img,[data-sec="culture"] .secblk .shot img,[data-sec="culture"] .sec-list img{filter:sepia(.2) saturate(1.06) contrast(1.02)}
+[data-sec="sport"] .card .shot img,[data-sec="sport"] .secblk .shot img,[data-sec="sport"] .sec-list img{filter:grayscale(1) contrast(1.13)}
+[data-sec] .card .shot:hover img,[data-sec] .sec-list a:hover img,[data-sec] .secblk .top:hover .shot img{filter:none}
+[data-sec="culture"] .sec-lead .shot img{aspect-ratio:4/5}
+[data-sec="tech"] .sec-lead .shot img,[data-sec="science"] .sec-lead .shot img{aspect-ratio:16/9}
+[data-sec="money"] .sec-lead .shot img{aspect-ratio:4/3}
+[data-sec="egypt"] .sec-lead .shot img{aspect-ratio:1/1}
+[data-sec="world"] .sec-lead .shot img,[data-sec="sport"] .sec-lead .shot img{aspect-ratio:3/2}
+[data-sec] .sec-list .shot{aspect-ratio:1/1}
+
+/* ---------- 25. التثبيت: الغلاف بيحكم أول شاشتين ---------- */
+.cover-scene.pin{height:168vh}
+.cover-scene.pin .cover{position:sticky;top:0;height:100vh;padding-top:50px}
+.cover-scene.pin .cover-in{padding-top:clamp(16px,2.4vw,26px)}
+.cover-scene.pin + .coverlines{margin-top:-16vh;position:relative;z-index:5;
+  box-shadow:0 -1px 0 var(--ink),0 -34px 60px -20px rgba(0,0,0,.55)}
+
+/* ---------- 26. الشريط المتحرك ---------- */
+.tape{overflow:hidden;background:var(--ink);color:var(--paper);
+  border-block:1px solid var(--ink);contain:paint}
+.tape-shift{will-change:transform}
+.tape-in{display:flex;align-items:center;direction:ltr;width:max-content;
+  will-change:transform;transform:translate3d(0,0,0)}
+.tape.run .tape-in{animation:tape 54s linear infinite}
+.tape span{display:inline-flex;align-items:baseline;gap:10px;font-family:var(--display);
+  font-size:clamp(19px,2.6vw,30px);line-height:1;padding:13px 20px;white-space:nowrap}
+.tape span b{font-family:var(--ui);font-size:10.5px;font-weight:600;color:var(--paper);
+  border:1px solid rgba(248,245,238,.26);padding:3px 6px 2px;line-height:1}
+.tape i{font-style:normal;color:rgba(248,245,238,.32);font-size:16px;padding:0 2px}
+@keyframes tape{from{transform:translate3d(0,0,0)}to{transform:translate3d(-50%,0,0)}}
+
+/* ---------- 27. قواعد بتترسم مع التمرير ---------- */
+.sechead{position:relative;border-bottom:0}
+.sechead::after{content:"";position:absolute;inset-inline:0;bottom:0;height:1px;
+  background:var(--ink);transform:scaleX(var(--sx,1));transform-origin:right center}
+html.mo .sechead[data-reveal="rule"]{opacity:1;transform:none}
+html.mo .sechead[data-reveal="rule"]::after{transform:scaleX(var(--sx,1))}
+.log .sechead::after{background:rgba(239,232,219,.28)}
+
+/* ---------- 28. الصور: انزياح داخلي، ومتابعة للمؤشر ---------- */
+.hero .shot img{transform:translate3d(0,var(--py,0px),0) scale(1.09);
+  transition:filter .8s var(--ease)}
+html.fine .shot img{transform:translate3d(var(--hx,0px),var(--hy,0px),0) scale(1.001);
+  transition:transform .38s var(--ease),filter .8s var(--ease)}
+html.fine .shot:hover img{transform:translate3d(var(--hx,0px),var(--hy,0px),0) scale(1.055)}
+html.fine .hero .shot img{transform:translate3d(0,var(--py,0px),0) scale(1.09)}
+
+/* ---------- 29. المقالة: شريط تقدّم جانبي وعنوان في الترويسة ---------- */
+.edge-prog{position:fixed;inset-inline-start:0;top:0;bottom:0;width:2px;background:var(--accent);
+  transform:scaleY(0);transform-origin:top;z-index:29;opacity:.85}
+.nav-title{font-family:var(--ui);font-size:12px;font-weight:600;color:var(--ink-2);
+  margin-inline-start:auto;max-width:44ch;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;
+  opacity:0;transform:translateY(6px);transition:opacity .35s var(--ease),transform .35s var(--ease);
+  pointer-events:none}
+.nav.deep .nav-title{opacity:1;transform:none}
+.nav.deep a.s{color:var(--muted)}
+.nav.deep a.s[aria-current]{color:var(--ink)}
+html.mo .nav a.s{transition:color .2s var(--ease),border-color .2s var(--ease),transform .2s var(--ease)}
+
+/* ---------- 30. الانتقال بين الصفحات: عنصر واحد بيكمّل المشوار ---------- */
+::view-transition-group(*){animation-duration:.52s;animation-timing-function:cubic-bezier(.22,.61,.36,1)}
+::view-transition-old(root){animation:vout .34s var(--ease) both}
+::view-transition-new(root){animation:vin .46s var(--ease) both}
+@keyframes vout{to{opacity:0;transform:translateY(-8px) scale(.995)}}
+@keyframes vin{from{opacity:0;transform:translateY(10px) scale(1.004)}}
+
+/* ---------- 31. تقليل الحركة والطباعة ---------- */
+@media (prefers-reduced-motion:reduce){
+  html.mo .w>.wi,html.mo .top,html.mo .mast *,html.mo .nav a.s,html.mo .nav .grow,
+  html.mo .cover *,html.mo .cover::before{animation:none !important}
+  html.mo .cover::before{display:none}
+  .tape.run .tape-in{animation:none}
+  .cover-scene.pin{height:auto}
+  .cover-scene.pin .cover{position:relative;height:auto;padding-top:0}
+}
+@media print{
+  .tape,.edge-prog,.nav-title,.cover-light,.cover-shade,.cover .tick{display:none !important}
+  .cover-scene.pin{height:auto !important}
+  .cover-scene.pin .cover{position:relative !important;height:auto !important;padding-top:0 !important}
+  .w{overflow:visible !important;padding:0 !important;margin:0 !important}
+  .w>.wi{transform:none !important}
+  .cover-scene,.cover{height:auto !important;min-height:0 !important}
+}
+
+/* ---------- 32. أرقام التحرير ---------- */
+.datahead{padding:clamp(24px,3.2vw,40px) 0 clamp(8px,1.4vw,16px);max-width:36em}
+.datahead h1{font-size:clamp(30px,4.4vw,52px);line-height:1.18;margin:8px 0 12px}
+.datahead .stand{font-size:clamp(16px,1.5vw,19px);color:var(--ink-2);line-height:1.85}
+.figrow{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:1px solid var(--ink)}
+.fig{display:block;padding:clamp(14px,2vw,22px) clamp(10px,1.6vw,18px);
+  border-inline-start:1px solid var(--rule)}
+.fig:first-child{border-inline-start:0}
+.fig b{display:block;font-family:var(--display);font-weight:700;
+  font-size:clamp(32px,4.4vw,58px);line-height:.95;letter-spacing:0;font-variant-numeric:tabular-nums}
+.fig span{display:block;font-family:var(--ui);font-size:11.5px;color:var(--muted);margin-top:9px;line-height:1.5}
+.figrow.small .fig b{font-size:clamp(26px,3vw,40px)}
+.figrow.small{border-top:0;border-bottom:1px solid var(--rule)}
+a.fig:hover b{color:var(--accent)}
+
+.tl{margin-top:10px}
+.tl-head,.tl-row{display:grid;grid-template-columns:104px minmax(0,1fr) 30px;
+  align-items:center;gap:12px}
+.tl-axis{display:flex;justify-content:space-between;direction:ltr;
+  font-family:var(--ui);font-size:10px;color:var(--muted)}
+.tl-row{padding:10px 0;border-top:1px solid var(--rule)}
+.tl-day{font-family:var(--ui);font-size:11.5px;color:var(--ink-2);white-space:nowrap}
+.tl-track{position:relative;height:20px;direction:ltr;
+  background:repeating-linear-gradient(to right,transparent 0,transparent calc(25% - 1px),
+    var(--rule) calc(25% - 1px),var(--rule) 25%)}
+.tl-track .dot{position:absolute;top:50%;width:9px;height:9px;margin:-4.5px 0 0 -4.5px;
+  border-radius:50%;background:var(--accent);box-shadow:0 0 0 3px var(--paper)}
+.tl-n{font-family:var(--ui);font-size:11px;color:var(--muted);text-align:center;
+  font-variant-numeric:tabular-nums}
+
+.hbars{display:grid;grid-template-columns:repeat(24,minmax(0,1fr));gap:2px;direction:ltr;
+  align-items:end;height:190px;margin-top:14px}
+.hb{position:relative;height:100%;display:flex;flex-direction:column;
+  justify-content:flex-end;align-items:center}
+.hb-b{display:block;width:100%;background:var(--ink-2)}
+.hb.peak .hb-b{background:var(--accent)}
+.hb.zero .hb-b{background:var(--rule)}
+.hb-n{font-family:var(--ui);font-size:10px;color:var(--ink-2);margin-bottom:4px;height:12px;
+  font-variant-numeric:tabular-nums}
+.hb-h{font-family:var(--ui);font-size:9px;color:var(--muted);margin-top:6px;
+  font-variant-numeric:tabular-nums}
+
+.sbars{display:grid;gap:11px;margin-top:12px}
+.sb{display:grid;grid-template-columns:104px minmax(0,1fr) 30px;gap:12px;align-items:center}
+.sb-k{font-family:var(--ui);font-size:12px;color:var(--ink-2)}
+.sb-t{position:relative;height:10px;background:var(--paper-3);display:block}
+.sb-t i{position:absolute;inset-inline-start:0;top:0;bottom:0;background:var(--ink);display:block}
+.sb-v{font-family:var(--ui);font-size:12px;color:var(--ink);text-align:center;
+  font-variant-numeric:tabular-nums}
+
+.gaprow{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));
+  border-top:1px solid var(--ink);margin-top:12px}
+.gap{padding:18px 16px;border-inline-start:1px solid var(--rule)}
+.gap:first-child{border-inline-start:0}
+.gap b small{font-family:var(--ui);font-size:11px;font-weight:600;color:var(--muted);margin-inline-start:6px}
+.gap b{display:block;font-family:var(--display);font-weight:700;
+  font-size:clamp(28px,3.4vw,44px);line-height:1;font-variant-numeric:tabular-nums}
+.gap span{display:block;font-family:var(--ui);font-size:11.5px;color:var(--muted);
+  margin-top:9px;line-height:1.5}
+
+.dnote{font-family:var(--ui);font-size:11.5px;color:var(--muted);line-height:1.85;
+  margin-top:16px;max-width:64em}
+.dgrid{display:grid;grid-template-columns:1fr 1fr;gap:clamp(24px,4vw,56px)}
+.dmethod{background:var(--paper-2);border-top:1px solid var(--ink);
+  padding:clamp(22px,3vw,36px) 0 clamp(26px,3.4vw,40px)}
+.mrow{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(18px,3vw,40px);margin-top:10px}
+.mrow p{font-size:15px;line-height:1.9;color:var(--ink-2)}
+.mrow b{display:block;font-family:var(--ui);font-size:11px;font-weight:700;color:var(--accent);margin-bottom:7px}
+.dstrip{border-top:1px solid var(--rule)}
+@media (max-width:820px){
+  .dgrid,.mrow{grid-template-columns:minmax(0,1fr);gap:26px}
+  .figrow{grid-template-columns:1fr 1fr}
+  .fig:nth-child(odd){border-inline-start:0}
+  .gaprow{grid-template-columns:minmax(0,1fr)}
+  .gap{border-inline-start:0;border-top:1px solid var(--rule)}
+  .gap:first-child{border-top:0}
+  .tl-head,.tl-row{grid-template-columns:76px minmax(0,1fr) 24px;gap:8px}
+  .hbars{height:150px}
+  .hb-h:nth-child(odd){visibility:hidden}
+}
+@media print{
+  .dplate,.dmethod{break-inside:avoid}
+  .tl-track .dot{box-shadow:none}
+}
+
+/* ---------- 33. سلوك العلامة: العقرب بيتحرك ---------- */
+.brand .hand{transform-origin:12px 12.4px;transition:transform var(--t3) var(--e2)}
+.brand:hover .hand,.brand:focus-visible .hand{transform:rotate(-38deg)}
+.fbrand:hover .mark .hand{transform:rotate(-38deg)}
+.fbrand .mark .hand{transform-origin:12px 12.4px;transition:transform var(--t3) var(--e2)}
+html.mo .nav a.s,html.mo .themebtn,html.mo .nav .icon{transition:color var(--t1) var(--e1),
+  border-color var(--t1) var(--e1),transform var(--t1) var(--e1),background var(--t1) var(--e1)}
+html.mo .shot img,html.mo .card h3 a{transition-duration:var(--t2)}
+@media (prefers-reduced-motion:reduce){.brand .hand,.fbrand .mark .hand{transition:none}}
+
+/* ===== motion layer appended 2026-12-24 ===== */
+/* ===== our markup: the same word-rise, on the selectors this site actually uses ===== */
+.post h1 .w,.lead h1 .w,.secblk h2 .w{--d:.08s}
+html.mo .post h1 .wi,html.mo .lead h1 .wi,html.mo .secblk h2 .wi{
+  animation:wRise .95s cubic-bezier(.19,.9,.24,1) both;
+  animation-delay:calc(var(--d,0s) + var(--w,0) * 62ms)}

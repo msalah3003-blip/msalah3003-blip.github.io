@@ -1392,6 +1392,15 @@ def render_jsonld(rec, body, lang, alt_urls):
     return json.dumps(ld, ensure_ascii=False)
 
 
+def _wmask(text):
+    """كل كلمة في ماسك .w>.wi — نفس حركة العناوين في style.css."""
+    out = []
+    for n, word in enumerate((text or "").split()):
+        out.append('<span class="w" style="--w:%d"><span class="wi">%s</span></span>'
+                   % (n, esc(word)))
+    return " ".join(out)
+
+
 def render_page(rec, code, all_langs, feed_stamp):
     body = rec["langs"][code]
     rtl = LANG_DIR[code] == "rtl"
@@ -1456,7 +1465,8 @@ def render_page(rec, code, all_langs, feed_stamp):
        "chname": esc(vid.get("channel") or ""),
        "cap": esc(vid.get("caption") or "فيديو من قناتنا على يوتيوب عن الموضوع نفسه:")})
 
-    parts.append('  <h1>%s</h1>\n' % esc(body["title"]))
+    parts.append('  <h1 style="view-transition-name:vtt-%s">%s</h1>\n'
+                 % (esc(rec["slug"]), _wmask(body["title"])))
     if body.get("dek"):
         parts.append('  <p class="dek">%s</p>\n' % esc(body["dek"]))
     n_src_page = len({eTLD1(s.get("url") or "") for s in body.get("sources") or []})
@@ -1484,12 +1494,13 @@ def render_page(rec, code, all_langs, feed_stamp):
         cap = ("%(credit)s · <a href=\"%(page)s\" rel=\"noopener nofollow\" target=\"_blank\">المصدر</a>"
                if TEMPLATE == "new" else
                "%(alt)s — %(credit)s · <a href=\"%(page)s\" rel=\"noopener nofollow\" target=\"_blank\">%(license)s</a>")
-        return ("""  <figure class="photo">
-    <img src="%(src)s" alt="%(alt)s" loading="lazy">
+        return ("""  <figure class="photo" data-reveal="plate">
+    <img style="view-transition-name:vt-%(slug)s" src="%(src)s" alt="%(alt)s" loading="lazy">
     <figcaption>""" + cap + """</figcaption>
   </figure>
 """) % {"src": esc(img["src"]), "alt": esc(img_alt), "credit": esc(img_credit),
-       "page": esc(img.get("source_page") or img.get("src")), "license": esc(img.get("license") or "")}
+       "page": esc(img.get("source_page") or img.get("src")), "license": esc(img.get("license") or ""),
+       "slug": esc(rec.get("slug") or "")}
 
     if TEMPLATE == "new":
         parts.append(_photo_block())
@@ -1551,6 +1562,8 @@ def render_page(rec, code, all_langs, feed_stamp):
   <p>%(foot)s</p>
   <p><a href="%(home)s">%(home_label)s</a> · <a href="%(about)s">%(about_label)s</a></p>
 </div></footer>
+<script src="app.js" defer></script>
+<script src="motion.js" defer></script>
 </body></html>
 """ % {"brand": BRAND,
        "foot": ("صفحة لكل خبر مهم، مكتوبة بالعربي أول، بمصادرها وزاويتنا." if code == "ar" else
@@ -1693,6 +1706,8 @@ def render_roundup(rec, feed_stamp):
 <footer class="bottom"><div class="wrap">
   <p>%(brand)s · راوند أب يومي: القصص اللي عدّت البوابة لكن مش كفاية لصفحة لوحدها.</p>
 </div></footer>
+<script src="app.js" defer></script>
+<script src="motion.js" defer></script>
 </body></html>
 """ % {"brand": BRAND})
     return "".join(out)
@@ -1883,6 +1898,7 @@ def render_board(recs, feed_stamp, stats):
 <meta name="description" content="كل خبر مهم، في صفحة واحدة: الحدث بالعربي، مصادره، اقتباس من ناشره، وخلفية وزاوية تحليلية. النشر آلي بعد بوابة جودة.">
 <link rel="canonical" href="%(base)s/">
 <link rel="alternate" type="application/rss+xml" title="%(brand)s" href="feed.xml">
+<script>try{var t=localStorage.getItem('ard.theme');if(t)document.documentElement.dataset.theme=t;else if(matchMedia('(prefers-color-scheme:dark)').matches)document.documentElement.dataset.theme='dark';if(!matchMedia('(prefers-reduced-motion:reduce)').matches)document.documentElement.classList.add('mo');setTimeout(function(){var r=document.querySelectorAll('[data-reveal]:not(.in)');for(var i=0;i<r.length;i++)r[i].classList.add('in')},1600)}catch(e){}</script>
 <link rel="stylesheet" href="style.css?v=%(cssv)s">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"%(brand)s","url":"%(base)s/","inLanguage":"ar"}</script>
 </head>
@@ -1909,7 +1925,7 @@ def render_board(recs, feed_stamp, stats):
                 n_src = len({eTLD1(s.get("url") or "") for s in body.get("sources") or []})
                 t = (rec.get("published_at") or "")[11:16]
                 langs = [c for c in (rec.get("langs") or {})]
-                out.append("""  <article class="card">
+                out.append("""  <article class="card" data-reveal="img">
     <a class="cardlink" href="%(slug)s/">
     <h3>%(title)s</h3>
     <p class="sum">%(dek)s</p>
@@ -1962,7 +1978,7 @@ def render_board(recs, feed_stamp, stats):
                '<figcaption>%s</figcaption></figure>\n'
                % (esc(rec["slug"]), esc(img.get("src") or ""), esc(img.get("alt") or ""),
                   esc(img.get("credit") or ""))) if img.get("src") else ""}
-            return """  <article class="card">
+            return """  <article class="card" data-reveal="img">
     <a href="%(slug)s/">
 %(thumb)s    <h3>%(title)s</h3>
     <p class="sum">%(dek)s</p>
@@ -1997,6 +2013,8 @@ def render_board(recs, feed_stamp, stats):
   <p>%(brand)s · صفحات عربية أول، ومترجمة بلغات قنواتنا لما الخبر يستاهل. كل خبر مربوط بمصادره.</p>
   <p><a href="about.html">عن الموقع وقواعد النشر</a> · <a href="feed.xml">RSS</a> · <a href="sitemap.xml">خريطة الموقع</a> · <a href="https://ala-ras-kol-daqiqa.blogspot.com/" rel="noopener">المدونة</a></p>
 </div></footer>
+<script src="app.js" defer></script>
+<script src="motion.js" defer></script>
 </body></html>
 """ % {"brand": BRAND})
     return "".join(out)
@@ -2034,6 +2052,8 @@ def render_about(recs, stats):
 <p class="dim">إحصائيات آخر دورة: %(cand)s مرشح في الفيد، %(passed)s عدّوا بوابة العربي.</p>
 </main>
 <footer class="bottom"><div class="wrap"><p><a href="./">الصفحة الرئيسية</a></p></div></footer>
+<script src="app.js" defer></script>
+<script src="motion.js" defer></script>
 </body></html>
 """ % {"brand": BRAND, "base": BASE,
        "cand": esc(str((stats or {}).get("candidates_in"))),
