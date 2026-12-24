@@ -39,6 +39,27 @@ AD_KEY = "8447dd9fe112fc63f9d6cfebd56a6566"
 ADS_ON = True
 AD_SLOTS = 0
 
+# 2026-12-24: أدستيرا مفيش عندها إعداد تكرار ولا تأخير ولا استثناء مسارات — الوحدة زرين بس.
+# فالقاعدة بتتكتب هنا: مرة واحدة في اليوم لكل زائر، بعد ١٥ ثانية، ومش على الصفحات
+# الثابتة ولا على المقالات الحساسة. لو localStorage مش متاح (وضع خاص) منحقنش خالص:
+# الأفضل نضيّع ظهور على إننا نزعج زائر.
+POPUNDER_OK = True
+POPUNDER_SRC = "https://abscloud.org/1/c02903717a2029c30d5aa407944c25d0"
+NATIVE_SRC = "https://bauval.org/21/e56e6994556221e1fc2ed70e67644e53"
+NATIVE_ID = "container-e56e6994556221e1fc2ed70e67644e53"
+
+POPUNDER_JS = (
+    '<script>(function(){try{'
+    'var t=new Date().toISOString().slice(0,10);'
+    'if(localStorage.getItem("pu_day")===t)return;'
+    'setTimeout(function(){try{'
+    'if(localStorage.getItem("pu_day")===t)return;'
+    'localStorage.setItem("pu_day",t);'
+    'var s=document.createElement("script");s.async=true;s.setAttribute("data-cfasync","false");'
+    's.src="%s";document.head.appendChild(s);'
+    '}catch(e){}},15000);'
+    '}catch(e){}})();</script>' % POPUNDER_SRC)
+
 
 def ad_slots():
     return AD_SLOTS
@@ -62,6 +83,15 @@ def ad_aside():
             '</script>'
             '<script type="text/javascript" src="//www.highperformanceformat.com/%s/invoke.js"></script>'
             '</div></aside>' % (AD_KEY, AD_KEY))
+
+
+def native_aside():
+    """Native Banner — نفس ستايل الإعلان، حاوية واحدة بس في الصفحة."""
+    if not ADS_ON:
+        return ''
+    return ('<aside aria-label="إعلان" class="ad native"><span class="lab">إعلان</span>'
+            '<div class="slot"><script async fetchpriority="high" data-cfasync="false" '
+            'src="%s"></script><div id="%s"></div></div></aside>' % (NATIVE_SRC, NATIVE_ID))
 SITE_NAME, TAGLINE, BASE, CAIRO = R.SITE_NAME, R.TAGLINE, R.BASE, R.CAIRO
 
 GEN_LABEL = 'صورة مولّدة بالذكاء الاصطناعي — ليست صورة للحدث'
@@ -168,7 +198,8 @@ def footer(prefix, present=None):
             f'<div class="toast" id="toast" role="status" aria-live="polite"></div>'
             f'<script src="{prefix}app.js" defer></script>'
             f'<script src="{prefix}motion.js" defer></script>'
-            f'<script data-goatcounter="https://alasrkol-daqiqa.goatcounter.com/count"'
+            + (POPUNDER_JS if POPUNDER_OK else '')
+            + f'<script data-goatcounter="https://alasrkol-daqiqa.goatcounter.com/count"'
             f' async src="//gc.zgo.at/count.js"></script></body></html>')
 
 
@@ -373,6 +404,8 @@ def river(stories, prefix, site):
 # ------------------------------------------------------------------ pages
 
 def home_page(site, stories):
+    global POPUNDER_OK
+    POPUNDER_OK = True
     prefix = ''
     present = {a['section'] for a in stories}
     lead = next((a for a in stories if not is_plate(a) and not a.get('generated')), stories[0])
@@ -404,6 +437,10 @@ def home_page(site, stories):
 
 
 def article_page(site, a, stories):
+    global POPUNDER_OK
+    POPUNDER_OK = True
+    if a.get('sensitive'):
+        POPUNDER_OK = False   # مقال حساس: لا بوبندر ولا native
     prefix = '../'
     present = {x['section'] for x in stories}
     d = dt(a)
@@ -446,6 +483,7 @@ def article_page(site, a, stories):
                     '</script>'
                     '<script type="text/javascript" src="//www.highperformanceformat.com/%s/invoke.js"></script>'
                     '</div></aside>' % (AD_KEY, AD_KEY))
+                prose.append(native_aside())
 
     pull = ''
     q = a.get('quote') or {}
@@ -541,6 +579,8 @@ def article_page(site, a, stories):
 
 
 def qism_page(site, name, key, stories):
+    global POPUNDER_OK
+    POPUNDER_OK = True
     prefix = '../../'
     present = {a['section'] for a in stories}
     sec = [a for a in stories if a['section'] == name]
@@ -577,6 +617,8 @@ def qism_page(site, name, key, stories):
 
 
 def search_page(stories, present=None, site=None):
+    global POPUNDER_OK
+    POPUNDER_OK = True
     prefix = ''
     present = present or {a['section'] for a in stories}
     rows = ''.join(
@@ -604,6 +646,8 @@ def search_page(stories, present=None, site=None):
 
 
 def notfound_page(present=None, site=None):
+    global POPUNDER_OK
+    POPUNDER_OK = True
     prefix = ''
     return (head(prefix, f'الصفحة مش موجودة · {SITE_NAME}', 'الصفحة اللي طلبتها مش موجودة') + '</head>\n<body>\n'
             + f'<a class="skip" href="#main">تخطى إلى المحتوى</a>'
@@ -620,6 +664,8 @@ def notfound_page(present=None, site=None):
 
 def doc_page(page, site=None, present=None):
     """صفحة نصية (الخصوصية وغيرها) على تصميم الموقع: .doc و .head، مش قالب قديم لوحده."""
+    global POPUNDER_OK
+    POPUNDER_OK = False   # الصفحات الثابتة (عن الموقع، الخصوصية، الشروط…) بدون بوبندر
     prefix = ''
     stories = []
     body = []
