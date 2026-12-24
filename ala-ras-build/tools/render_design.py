@@ -31,6 +31,17 @@ SECTIONS, SECKEY, SECINTRO = R.SECTIONS, R.SECKEY, R.SECINTRO
 
 # مفتاح Adsterra 300x250 — نفس مفتاح gen.py:1819 (article_ad).
 AD_KEY = "8447dd9fe112fc63f9d6cfebd56a6566"
+
+# الإعلانات مقفولة افتراضيًا: المفتاح موجود في الكود، بس مفيش إعلان بيتملّى، فالصفحة كانت بتطلع
+# صندوق رمادي فاضي مكتوب عليه «إعلان» في كل مقال — وده أوضح حاجة غلط في الموقع.
+# لما إعلان يشتغل فعلاً: ADS_ON = True. ساعتها البناء بيطبع عدد المساحات كتحذير معدود،
+# والـCSS في ala-extra.css بيخفي أي مساحة ما اتملّتش بدل ما تسيب صندوق فاضي.
+ADS_ON = False
+AD_SLOTS = 0
+
+
+def ad_slots():
+    return AD_SLOTS
 SITE_NAME, TAGLINE, BASE, CAIRO = R.SITE_NAME, R.TAGLINE, R.BASE, R.CAIRO
 
 GEN_LABEL = 'صورة مولّدة بالذكاء الاصطناعي — ليست صورة للحدث'
@@ -399,7 +410,9 @@ def article_page(site, a, stories):
         if i == 1:
             if a.get('sensitive'):
                 prose.append('<!-- إعلانات موقوفة: صفحة حساسة (article-sensitivity) -->')
-            else:
+            elif ADS_ON and AD_KEY:
+                global AD_SLOTS
+                AD_SLOTS += 1
                 prose.append(
                     '<aside aria-label="إعلان" class="ad"><span class="lab">إعلان</span>'
                     '<div class="slot">'

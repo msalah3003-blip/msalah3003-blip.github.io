@@ -2458,6 +2458,12 @@ def cmd_build(args):
                                             {r.get("section") for r in published}))
             _npages += 1
     print("doc pages: %d صفحة" % _npages)
+    try:
+        import render_design as _RDa
+        print("ads: %d مساحة إعلان مرسومة (ADS_ON=%s)"
+              % (_RDa.ad_slots(), "on" if _RDa.ADS_ON else "off"))
+    except Exception as _e:
+        print("ads: تعذّر عدّ مساحات الإعلان:", _e)
     write("feed.xml", render_feed(published))
     write("sitemap.xml", render_sitemap(published))
     # الطبقات (براند/كارت/سيو/فحص/بصمة) كانت بتشتغل بس لما --outdir ما يتحددش.
