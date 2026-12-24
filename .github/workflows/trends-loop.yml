@@ -1,0 +1,183 @@
+name: trends-loop
+
+# The trends clock as a loop, for the same reason radar-loop.yml exists: a cron in this repository
+# is a lottery, not a clock.
+#
+# Measured on 24 Dec: trends.yml declares its own cron and a push trigger, and between 15:38Z and
+# 16:11Z it produced no run at all while the feed aged past 150 minutes. A workflow that is never
+# woken cannot fail, so the outage had nothing to point at. The one trigger that did work was
+# workflow_run, and the owner removed it that evening to stop a run storm - which left the engine
+# with no reliable wake-up at all.
+#
+# So one run does the work of many. This job stays alive for about 110 minutes and ticks every 15.
+# Each tick reads the published feed and dispatches trends.yml when the feed is old enough, then
+# gets out of the way: the build itself still runs in trends.yml, so there is one writer and one
+# build definition, and a change to the build is a change in one place.
+#
+# Why a dispatch and not the build inline: trends.yml is the engine, the publisher, the artifact
+# build and the commit. Copying that into a loop would be two definitions of the same thing, and the
+# second copy is the one nobody updates. The loop only decides WHEN.
+#
+# Five minutes before the end it dispatches itself, so the chain continues with no token outside the
+# repository. The chain is capped at 24 hops (about 44 hours); trends.yml keeps its cron and its
+# manual dispatch as the fallback that restarts a broken chain.
+#
+# THE CEILING THIS CANNOT BEAT: one build takes 20-22 minutes (the engine step alone is 18-19). A
+# 15-minute tick therefore finds a build already running on most ticks and skips, and the published
+# feed's age settles at the build's duration, not at the tick. 15 is the floor of the trigger, not
+# the cadence. That is why the alarm below is 45 minutes and not 20.
+
+on:
+  workflow_dispatch:
+    inputs:
+      hop:
+        description: "position in the chain; 0 starts a new one"
+        required: false
+        default: "0"
+  # A lottery ticket, kept because it costs nothing when it does not fire. The loop is the clock.
+  schedule:
+    - cron: "*/45 * * * *"
+
+permissions:
+  contents: read
+  actions: write
+
+# Its own group: a loop run can never cancel a build, and a build can never cancel the loop.
+concurrency:
+  group: trends-loop
+  cancel-in-progress: false
+
+jobs:
+  loop:
+    runs-on: ubuntu-latest
+    timeout-minutes: 130
+    env:
+      TICK_SECONDS: "900"
+      RUN_MINUTES: "110"
+      MAX_HOP: "24"
+      # A build is only worth a slot once the feed is older than this. The build takes 20-22 minutes,
+      # so a tick that fires during one is skipped by the busy check rather than queued.
+      MIN_AGE_MINUTES: "15"
+      ALARM_MINUTES: "45"
+    steps:
+      - name: Tick, dispatch, repeat
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          HOP: ${{ inputs.hop || '0' }}
+        run: |
+          set -uo pipefail
+          cat > /tmp/tick.py <<'PY'
+          import datetime, json, os, urllib.request
+
+          token = os.environ.get("GH_TOKEN") or ""
+          repo = os.environ.get("GITHUB_REPOSITORY") or ""
+          min_age = float(os.environ.get("MIN_AGE_MINUTES") or 15)
+
+
+          def call(path, accept="application/vnd.github+json"):
+              req = urllib.request.Request(
+                  "https://api.github.com/repos/%s%s" % (repo, path),
+                  headers={"Authorization": "Bearer %s" % token, "Accept": accept})
+              return urllib.request.urlopen(req, timeout=25)
+
+
+          stamp, age, note = None, None, ""
+          try:
+              body = call("/contents/data/trends/latest.json?ref=main",
+                          "application/vnd.github.raw").read()
+              stamp = json.loads(body).get("generated_at")
+              t = datetime.datetime.fromisoformat(str(stamp).replace("Z", "+00:00"))
+              if t.tzinfo is None:
+                  t = t.replace(tzinfo=datetime.timezone.utc)
+              age = (datetime.datetime.now(datetime.timezone.utc) - t).total_seconds() / 60.0
+          except Exception as exc:  # noqa: BLE001
+              note = "cannot read the feed (%s)" % type(exc).__name__
+
+          # A build already running or waiting means this tick has nothing to add. Without this the
+          # loop would collect dispatches that GitHub keeps one pending run for, and each new one
+          # would drop the last.
+          busy = False
+          try:
+              runs = json.load(call("/actions/workflows/trends.yml/runs?per_page=5"))
+              for r in runs.get("workflow_runs") or []:
+                  if r.get("status") in ("in_progress", "queued", "pending", "waiting", "requested"):
+                      busy = True
+                      note = (note + " " if note else "") + "a trends run is already %s" % r.get("status")
+                      break
+          except Exception as exc:  # noqa: BLE001
+              note = (note + " " if note else "") + "cannot read the runs list (%s)" % type(exc).__name__
+
+          go = (age is None or age >= min_age) and not busy
+          print("feed %s age %s min, min %.0f, busy %s -> %s%s"
+                % (stamp, ("%.1f" % age) if age is not None else "unknown", min_age, busy,
+                   "GO" if go else "SKIP", (" (" + note + ")") if note else ""))
+          if go:
+              req = urllib.request.Request(
+                  "https://api.github.com/repos/%s/actions/workflows/trends.yml/dispatches" % repo,
+                  data=json.dumps({"ref": "main"}).encode(),
+                  headers={"Authorization": "Bearer %s" % token,
+                           "Accept": "application/vnd.github+json",
+                           "Content-Type": "application/json"},
+                  method="POST")
+              with urllib.request.urlopen(req, timeout=25) as r:
+                  print("dispatched trends.yml, http %s" % r.status)
+          PY
+          start=$(date +%s)
+          end=$(( start + RUN_MINUTES * 60 ))
+          dispatch_at=$(( end - 300 ))
+          dispatched=0
+          n=0
+          echo "hop $HOP: ticking until $(date -u -d @$end +%FT%TZ), self-dispatch after $(date -u -d @$dispatch_at +%FT%TZ)"
+          while :; do
+            n=$(( n + 1 ))
+            echo "--- tick $n at $(date -u +%FT%TZ)"
+            python3 /tmp/tick.py || echo "::warning::tick $n failed"
+            now=$(date +%s)
+            if [ "$dispatched" = 0 ] && [ "$now" -ge "$dispatch_at" ]; then
+              if [ "$HOP" -lt "$MAX_HOP" ]; then
+                code=$(curl -sS -o /tmp/dispatch.out -w '%{http_code}' -X POST \
+                  -H "Authorization: Bearer $GH_TOKEN" \
+                  -H "Accept: application/vnd.github+json" \
+                  "$GITHUB_API_URL/repos/$GITHUB_REPOSITORY/actions/workflows/trends-loop.yml/dispatches" \
+                  -d "{\"ref\":\"main\",\"inputs\":{\"hop\":\"$(( HOP + 1 ))\"}}")
+                echo "self-dispatch hop $(( HOP + 1 )) answered $code"
+                cat /tmp/dispatch.out 2>/dev/null || true
+                if [ "$code" != "204" ]; then
+                  echo "::error title=Trends chain broke::the self-dispatch answered $code; the chain ends with this run and trends.yml's own cron is the fallback"
+                fi
+              else
+                echo "::notice title=Trends chain capped::hop $HOP reached MAX_HOP $MAX_HOP; this run ends the chain"
+              fi
+              dispatched=1
+            fi
+            now=$(date +%s)
+            if [ "$now" -ge "$end" ]; then break; fi
+            sleep_for=$(( start + n * TICK_SECONDS - now ))
+            if [ "$sleep_for" -lt 30 ]; then sleep_for=30; fi
+            if [ $(( now + sleep_for )) -gt "$end" ]; then sleep_for=$(( end - now )); fi
+            echo "tick $n done; sleeping ${sleep_for}s"
+            sleep "$sleep_for"
+          done
+          echo "hop $HOP done after $n ticks"
+
+      - name: 'Say it out loud when the feed is stale'
+        if: always()
+        run: |
+          python3 - <<'PY'
+          import datetime, json, os, urllib.request
+          token = os.environ.get("GITHUB_TOKEN") or ""
+          repo = os.environ.get("GITHUB_REPOSITORY") or ""
+          alarm = float(os.environ.get("ALARM_MINUTES") or 45)
+          req = urllib.request.Request(
+              "https://api.github.com/repos/%s/contents/data/trends/latest.json?ref=main" % repo,
+              headers={"Authorization": "Bearer %s" % token, "Accept": "application/vnd.github.raw"})
+          d = json.loads(urllib.request.urlopen(req, timeout=25).read())
+          t = datetime.datetime.fromisoformat(str(d.get("generated_at")).replace("Z", "+00:00"))
+          if t.tzinfo is None:
+              t = t.replace(tzinfo=datetime.timezone.utc)
+          age = (datetime.datetime.now(datetime.timezone.utc) - t).total_seconds() / 60.0
+          print("published feed %s, %.1f min old, %d items" % (d.get("generated_at"), age, len(d.get("items") or [])))
+          if age > alarm:
+              print("::error title=Trends stale::the published feed is %.0f min old (alarm %.0f): the loop is ticking but builds are not landing" % (age, alarm))
+              raise SystemExit(1)
+          PY
