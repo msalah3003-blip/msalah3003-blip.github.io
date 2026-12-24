@@ -746,6 +746,16 @@ mark{background:var(--accent-wash);color:var(--accent);padding:0 2px}
 .w{display:inline-block;overflow:hidden;vertical-align:bottom;
   padding-bottom:.24em;margin-bottom:-.24em}
 .w>.wi{display:inline-block;will-change:transform}
+/* تحت 820 بكسل الماسك بيتشال بالكامل. الكلمة جوه الماسك inline-block، فالكلمة الطويلة
+   مش بتتكسّر ولا بتصغر: على شاشة ضيقة السطر التاني من العنوان كان بيتقص ويطلع حرف واحد.
+   القاعدة هنا مش في صفحة: العنوان على الموبايل نص عادي، بيلف عادي، وبيتقرا قبل ما أي
+   أنيميشن يشتغل. */
+@media (max-width:820px){
+  .w{display:inline!important;overflow:visible!important;padding:0!important;
+    margin:0!important;vertical-align:baseline!important}
+  .w>.wi{display:inline!important;transform:none!important;animation:none!important;
+    will-change:auto!important}
+}
 .mast .brand .w{--d:.26s}
 .cover h2 .w{--d:.82s}
 .ahead h1 .w,.sec-lead h2 .w{--d:.08s}
