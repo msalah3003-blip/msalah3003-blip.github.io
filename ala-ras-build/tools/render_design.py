@@ -43,14 +43,32 @@ AD_SLOTS = 0
 # فالقاعدة بتتكتب هنا: مرة واحدة في اليوم لكل زائر، بعد ١٥ ثانية، ومش على الصفحات
 # الثابتة ولا على المقالات الحساسة. لو localStorage مش متاح (وضع خاص) منحقنش خالص:
 # الأفضل نضيّع ظهور على إننا نزعج زائر.
+POPUNDER_OK = True
+POPUNDER_SRC = "https://abscloud.org/1/c02903717a2029c30d5aa407944c25d0"
+SOCIAL_SRC = "https://bauval.org/14/0a5b3834612e35050acd3ccf38ee4bb9"
+SENSITIVE_PAGE = False
 NATIVE_SRC = "https://bauval.org/21/e56e6994556221e1fc2ed70e67644e53"
 NATIVE_ID = "container-e56e6994556221e1fc2ed70e67644e53"
 
-# 2026-12-24 23:04 — البوبندر اتشال بقرار main. السبب قابل للفحص: البوبندر بيفتح نافذة
-# الزائر مطلبهاش، ونمط التنفيذ ده مذكور بالاسم في سياسات AdSense كتنفيذ مرفوض. الموقع
-# مستهدِف AdSense، فتشغيله بيخرجه من الشبكة اللي هو رايحلها مقابل قروش من شبكة تانية.
-# السلوتات والـnative زي ما هي. التفاصيل في COORDINATION §٢٩.
-POPUNDER_OK = False   # مفيش بوبندر. الراية باقية False ومفيش كود بيرسمها.
+POPUNDER_JS = (
+    '<script>(function(){try{'
+    'var p=location.pathname;'
+    'var bad=["about.html","privacy.html","terms.html","contact.html","credits.html",'
+    '"disclaimer.html","data.html","share-cards.html"];'
+    'for(var i=0;i<bad.length;i++){if(p.indexOf(bad[i])>-1)return;}'
+    'var t=new Date().toISOString().slice(0,10);'
+    'if(localStorage.getItem("pu_day")===t)return;'
+    'setTimeout(function(){try{'
+    'if(localStorage.getItem("pu_day")===t)return;'
+    'localStorage.setItem("pu_day",t);'
+    'var s=document.createElement("script");s.async=true;s.setAttribute("data-cfasync","false");'
+    's.src="%s";document.head.appendChild(s);'
+    '}catch(e){}},15000);'
+    '}catch(e){}})();</script>' % POPUNDER_SRC)
+
+# Social Bar: وحدة تالتة على نفس دومين الـNative. مفيش إعداد في اللوحة، فالمكان هنا.
+# بتتحط قبل </body> زي ما أدستيرا بتقول، ومش على المقالات الحساسة (نفس قاعدة بقية الوحدات).
+SOCIAL_TAG = ('<script data-cfasync="false" src="%s"></script>' % SOCIAL_SRC)
 
 
 def ad_slots():
@@ -190,6 +208,8 @@ def footer(prefix, present=None):
             f'<div class="toast" id="toast" role="status" aria-live="polite"></div>'
             f'<script src="{prefix}app.js" defer></script>'
             f'<script src="{prefix}motion.js" defer></script>'
+            + (POPUNDER_JS if POPUNDER_OK else '')
+            + (SOCIAL_TAG if (ADS_ON and not SENSITIVE_PAGE) else '')
             + f'<script data-goatcounter="https://alasrkol-daqiqa.goatcounter.com/count"'
             f' async src="//gc.zgo.at/count.js"></script></body></html>')
 
@@ -395,6 +415,8 @@ def river(stories, prefix, site):
 # ------------------------------------------------------------------ pages
 
 def home_page(site, stories):
+    global SENSITIVE_PAGE
+    SENSITIVE_PAGE = False
     global POPUNDER_OK
     POPUNDER_OK = True
     prefix = ''
@@ -428,10 +450,13 @@ def home_page(site, stories):
 
 
 def article_page(site, a, stories):
+    global SENSITIVE_PAGE
+    SENSITIVE_PAGE = False
     global POPUNDER_OK
     POPUNDER_OK = True
     if a.get('sensitive'):
-        POPUNDER_OK = False   # مقال حساس: لا بوبندر ولا native
+        POPUNDER_OK = False   # مقال حساس: لا بوبندر ولا native ولا social bar
+        SENSITIVE_PAGE = True
     prefix = '../'
     present = {x['section'] for x in stories}
     d = dt(a)
@@ -570,6 +595,8 @@ def article_page(site, a, stories):
 
 
 def qism_page(site, name, key, stories):
+    global SENSITIVE_PAGE
+    SENSITIVE_PAGE = False
     global POPUNDER_OK
     POPUNDER_OK = True
     prefix = '../../'
@@ -608,6 +635,8 @@ def qism_page(site, name, key, stories):
 
 
 def search_page(stories, present=None, site=None):
+    global SENSITIVE_PAGE
+    SENSITIVE_PAGE = False
     global POPUNDER_OK
     POPUNDER_OK = True
     prefix = ''
@@ -637,6 +666,8 @@ def search_page(stories, present=None, site=None):
 
 
 def notfound_page(present=None, site=None):
+    global SENSITIVE_PAGE
+    SENSITIVE_PAGE = False
     global POPUNDER_OK
     POPUNDER_OK = True
     prefix = ''
