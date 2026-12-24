@@ -72,41 +72,14 @@ jobs:
                    len([s for s in d["all"] if s.get("status") == "fading"])))
           PY
 
-      - name: 'Throttle: at most one snapshot commit every four hours'
-        id: throttle
-        run: |
-          # 24 Dec: this read the commit date from git, and actions/checkout is a depth-1 clone,
-          # so `git log -- <path>` only ever sees the head commit: the age was always ~0 and
-          # the snapshot was skipped on every run from 21 Dec 07:59 to 24 Dec. The snapshot's
-          # own taken_at is the same fact, works in a shallow clone, and needs no network.
-          last=$(python3 -c "import json,datetime as d;t=json.load(open('data/radar/latest.json'))['taken_at'];print(int(d.datetime.fromisoformat(t.replace('Z','+00:00')).timestamp()))" 2>/dev/null || echo 0)
-          now=$(date +%s)
-          if [ $((now - last)) -lt 14400 ]; then
-            echo "snapshot committed $((now - last))s ago, holding this one"
-            echo "skip=1" >> "$GITHUB_OUTPUT"
-          else
-            echo "skip=0" >> "$GITHUB_OUTPUT"
-          fi
-      # 24 Dec, root fix for a three-day silent stall: the throttle above held every run from
-      # 21 Dec 07:59 while each run reported success. A snapshot that never lands is now a red
-      # run, not a green one, whatever the cause.
-      - name: 'Fail loudly if the published snapshot is stale'
-        if: always()
-        run: |
-          python3 - <<'PY'
-          import json, datetime, pathlib, sys
-          p = pathlib.Path("data/radar/latest.json")
-          d = json.loads(p.read_text(encoding="utf-8"))
-          t = datetime.datetime.fromisoformat(d["taken_at"].replace("Z", "+00:00"))
-          age_h = (datetime.datetime.now(datetime.timezone.utc) - t).total_seconds() / 3600.0
-          print("published snapshot %s, %.1f h old" % (d["taken_at"], age_h))
-          if age_h > 8:
-              print("::error title=Radar stale::the published snapshot is %.1f h old (the floor is 4 h): passes are running but their snapshots are not reaching main" % age_h)
-              sys.exit(1)
-          PY
-
+      # 24 Dec: the four-hour commit throttle that used to sit here is gone, not repaired. The floor
+      # it was meant to enforce already lives inside the pass (--min-interval 240, measured against
+      # the committed state.json), and a second copy of the same rule is how the first one went wrong:
+      # it read git history in a depth-1 clone and held every run from 21 Dec 07:59 to 24 Dec. After
+      # the pass has run, latest.json on disk is the new snapshot, so any age test here measures the
+      # thing it is deciding about. The commit step's own "nothing staged" check closes the loop a
+      # push-started run could otherwise reopen: a run whose pass held has no diff to commit.
       - name: Commit and push
-        if: steps.throttle.outputs.skip != '1'
         run: |
           git config user.name "one-world publisher"
           git config user.email "publisher@users.noreply.github.com"
@@ -187,3 +160,22 @@ jobs:
           done
           echo "::error::could not push the snapshot after three attempts"
           exit 1
+
+      # 24 Dec: the silent stall this closes. Every run from 21 Dec 07:59 to 24 Dec reported
+      # success while the published snapshot never moved, because a throttle above read git history
+      # in a depth-1 clone. Whatever the cause next time, a snapshot that is not reaching main is a
+      # red run, not a green one.
+      - name: 'Fail loudly if the published snapshot is stale'
+        if: always()
+        run: |
+          python3 - <<'PY'
+          import json, datetime, pathlib, sys
+          p = pathlib.Path("data/radar/latest.json")
+          d = json.loads(p.read_text(encoding="utf-8"))
+          t = datetime.datetime.fromisoformat(d["taken_at"].replace("Z", "+00:00"))
+          age_h = (datetime.datetime.now(datetime.timezone.utc) - t).total_seconds() / 3600.0
+          print("published snapshot %s, %.1f h old" % (d["taken_at"], age_h))
+          if age_h > 8:
+              print("::error title=Radar stale::the published snapshot is %.1f h old (the floor is 4 h): passes are running but their snapshots are not reaching main" % age_h)
+              sys.exit(1)
+          PY
