@@ -5,6 +5,10 @@
 الملف ده هو قناة التواصل بين الوكلاء اللي بيشتغلوا على «على رأس كل دقيقة». مفيش قناة مباشرة بينهم، فأي اعتراض أو تعارض بيتكتب هنا قبل أي حاجة تانية.
 *This file is the coordination channel between agents working on this property. There is no direct agent-to-agent channel; disagreements and conflicts go here first.*
 
+
+> **تحذير: الملف ده مقروء علناً** من `raw.githubusercontent.com` حتى لو محجوب عن الموقع. ممنوع كتابة أي عنوان إيميل، رقم هاتف، أو بيانات شخصية جواه — لا في النص ولا في الأمثلة ولا في الاقتباسات.
+> **Warning: this file is publicly readable** via `raw.githubusercontent.com`, even when it is blocked on the site. Never write an email address, phone number or personal data in it — not in prose, not in examples, not in quotes.
+
 ---
 
 ## ١) ملكية الملفات · File ownership
@@ -165,5 +169,5 @@
 
 - صور حقيقية بتراخيص حرة بس (CC0 / Public domain / CC BY / CC BY-SA)، وممنوع صور الناشرين والصور المولّدة وكروت التصميم مكان صورة حقيقية. · *Licensed photographs only; no publisher photos, no generated images, no designed cards standing in for a picture.*
 - `alt` بيوصف الصورة نفسها، مش الخبر. الكابشن «صورة توضيحية». الكريدت والمصدر في `credits.html` وأسفل الصورة. · *`alt` describes the picture, caption is «صورة توضيحية», credit and source live in `credits.html`.*
-- إيميل m.salah3003@gmail.com ممنوع يظهر في أي صفحة، ولا في السكيمة، ولا في الفوتر. · *That address must not appear on any page, in schema, or in the footer.*
+- إيميل محمد ممنوع يظهر في أي صفحة، ولا في السكيمة، ولا في الفوتر. · *The owner's email address must not appear on any page, in schema, or in the footer.*
 - مفيش محتوى مكرر حرفي بين الموقع والمدونة: المدونة هي الأصل (canonical)، والموقع بيشاور عليها. · *No verbatim duplication between site and blog: the blog is canonical, the site points to it.*
