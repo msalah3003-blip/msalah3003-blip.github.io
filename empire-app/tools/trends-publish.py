@@ -97,6 +97,204 @@ if old and old >= new:
                     "%.2f h old, inside the %.0f-hour limit. The same skip with a payload older than "
                     "%.0f h is red here.\n" % (line, age, MAX_HOURS, MAX_HOURS))
     raise SystemExit(78)
+# --- topic identity, source publication date, and a ledger that outlives the 46 -------------------
+# Added 2026-12-24 for the site line. The feed carried history.first_seen, which is when THIS engine
+# first saw a story, and nothing that said when the world published it: a source page can be an hour
+# old while the story is a week old, and a reader that treats the first as the second calls a
+# four-day-old story new. Both facts are written now, plus a stable id so one topic can be followed
+# across runs and matched to the radar.
+import hashlib, re, urllib.request, email.utils
+from concurrent.futures import ThreadPoolExecutor
+
+NOW = datetime.datetime.now(datetime.timezone.utc)
+FRESH_HOURS = float(os.environ.get("FEED_FRESH_HOURS") or 24)
+DATE_RX = [
+    re.compile(r'"datePublished"\s*:\s*"([^"]{6,40})"'),
+    re.compile(r'property=["\']article:published_time["\'][^>]*content=["\']([^"\']{6,40})["\']'),
+    re.compile(r'content=["\']([^"\']{6,40})["\'][^>]*property=["\']article:published_time["\']'),
+    re.compile(r'<time[^>]+datetime=["\']([^"\']{6,40})["\']'),
+]
+URL_DATE_RX = re.compile(r'/(20\d\d)/(\d{1,2})/(\d{1,2})(?:[/?#]|$)')
+
+
+def canon_url(u):
+    u = str(u or "").strip()
+    u = re.sub(r"^https?://", "", u, flags=re.I)
+    u = re.sub(r"^www\.", "", u, flags=re.I)
+    return u.split("#")[0].split("?")[0].rstrip("/").lower()
+
+
+def topic_key(item):
+    u = canon_url(item.get("source_url"))
+    if u:
+        return hashlib.sha1(u.encode("utf-8")).hexdigest()[:12]
+    s = str(item.get("slug") or item.get("title") or "")
+    return ("s" + hashlib.sha1(s.encode("utf-8")).hexdigest()[:11]) if s else None
+
+
+def parse_dt(s):
+    s = str(s or "").strip()
+    if not s:
+        return None
+    try:
+        t = datetime.datetime.fromisoformat(s.replace("Z", "+00:00"))
+        return t if t.tzinfo else t.replace(tzinfo=datetime.timezone.utc)
+    except Exception:
+        pass
+    try:
+        t = email.utils.parsedate_to_datetime(s)
+        return t if t.tzinfo else t.replace(tzinfo=datetime.timezone.utc)
+    except Exception:
+        return None
+
+
+def iso(t):
+    return t.astimezone(datetime.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ") if t else None
+
+
+def page_date(url):
+    """The source's own publication date, in the order the site line asked for."""
+    try:
+        req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0 (trends-publish)"})
+        with urllib.request.urlopen(req, timeout=8) as r:
+            html = r.read(400000).decode("utf-8", "replace")
+    except Exception:
+        html = ""
+    for rx in DATE_RX:
+        m = rx.search(html)
+        if m:
+            t = parse_dt(m.group(1))
+            if t:
+                return t, "page"
+    m = URL_DATE_RX.search(url or "")
+    if m:
+        try:
+            return datetime.datetime(int(m.group(1)), int(m.group(2)), int(m.group(3)),
+                                     tzinfo=datetime.timezone.utc), "url"
+        except Exception:
+            pass
+    return None, None
+
+
+def radar_first_seen():
+    """URL -> first_seen, from the radar's published snapshot. Never its registry: that is not ours."""
+    m = {}
+    try:
+        snap = json.load(open("data/radar/latest.json", encoding="utf-8"))
+    except Exception:
+        return m
+    for r in snap.get("all") or []:
+        u, fs = canon_url(r.get("first_url")), r.get("first_seen")
+        if u and fs and u not in m:
+            m[u] = fs
+    return m
+
+
+def enrich(payload):
+    items = payload.get("items") or []
+    rmap = radar_first_seen()
+    ledger_p = os.path.join(pub, "topics.json")
+    try:
+        ledger = json.load(open(ledger_p, encoding="utf-8")).get("topics") or {}
+    except Exception:
+        ledger = {}
+    hdir = os.path.join(pub, "history")
+    if not ledger and os.path.isdir(hdir):
+        # Seed from the snapshots still on the tree, so the ledger does not start empty and a
+        # measurement can reach a topic the feed carried before the ledger existed.
+        for fn in sorted(f for f in os.listdir(hdir) if f.endswith(".json")):
+            try:
+                old = json.load(open(os.path.join(hdir, fn), encoding="utf-8"))
+            except Exception:
+                continue
+            for it in old.get("items") or []:
+                k = topic_key(it)
+                if k and k not in ledger:
+                    ledger[k] = {"first_seen": old.get("generated_at"), "runs": 0}
+
+    missing = []
+    for it in items:
+        it["topic_id"] = topic_key(it)
+        dates = []
+        for d in it.get("discovery") or []:
+            sig = d.get("signal") or {}
+            t = parse_dt(sig.get("published_at") or sig.get("pub_date"))
+            if t:
+                dates.append(t)
+        it["published_at"] = iso(min(dates)) if dates else None
+        it["published_at_source"] = "discovery" if dates else None
+        if not dates and it.get("source_url"):
+            missing.append(it)
+    if missing:
+        with ThreadPoolExecutor(max_workers=6) as ex:
+            got = list(ex.map(lambda x: page_date(x.get("source_url")), missing[:60]))
+        for it, (t, how) in zip(missing, got):
+            it["published_at"] = iso(t)
+            it["published_at_source"] = how
+
+    counts = {"fresh": 0, "stale": 0, "no_date": 0}
+    for it in items:
+        u = canon_url(it.get("source_url"))
+        fs = rmap.get(u) if u else None
+        how = "radar" if fs else None
+        if not fs and it.get("topic_id") in ledger:
+            fs, how = ledger[it["topic_id"]].get("first_seen"), "feed_ledger"
+        if not fs:
+            fs = (it.get("history") or {}).get("first_seen")
+            how = "engine" if fs else None
+        it["story_first_seen"] = fs
+        it["story_first_seen_source"] = how
+        cands = [t for t in (parse_dt(it.get("published_at")), parse_dt(fs)) if t]
+        first = min(cands) if cands else None
+        it["first_public_at"] = iso(first)
+        it["story_age_hours"] = round((NOW - first).total_seconds() / 3600.0, 1) if first else None
+        if not it.get("published_at") and not fs:
+            it["status"] = "no_date"
+        elif it["story_age_hours"] is not None and it["story_age_hours"] <= FRESH_HOURS:
+            it["status"] = "fresh"
+        else:
+            it["status"] = "stale"
+        counts[it["status"]] += 1
+
+    for it in items:
+        k = it.get("topic_id")
+        if not k:
+            continue
+        e = ledger.get(k) or {"first_seen": new, "runs": 0}
+        e["last_seen"] = new
+        e["runs"] = int(e.get("runs", 0)) + 1
+        for f in ("title", "title_ar", "field", "source_url"):
+            if it.get(f):
+                e[f] = it[f]
+        e["published_at"] = it.get("published_at") or e.get("published_at")
+        e["story_first_seen"] = it.get("story_first_seen") or e.get("story_first_seen")
+        e["status"] = it.get("status")
+        e["best_score"] = max(float(e.get("best_score") or 0), float(it.get("score") or 0))
+        ledger[k] = e
+    if len(ledger) > 20000:
+        ledger = dict(sorted(ledger.items(), key=lambda kv: kv[1].get("last_seen") or "")[-20000:])
+    with open(ledger_p + ".tmp", "w", encoding="utf-8") as f:
+        json.dump({"schema": "trends.topics/1", "updated_at": new, "count": len(ledger),
+                   "topics": ledger}, f, ensure_ascii=False, indent=0)
+    os.replace(ledger_p + ".tmp", ledger_p)
+
+    summary = {
+        "schema": "trends.feed-enrichment/1",
+        "at": iso(NOW),
+        "fresh_hours": FRESH_HOURS,
+        "items": len(items),
+        "with_published_at": sum(1 for i in items if i.get("published_at")),
+        "with_story_first_seen": sum(1 for i in items if i.get("story_first_seen")),
+        "from_radar": sum(1 for i in items if i.get("story_first_seen_source") == "radar"),
+        "status_counts": counts,
+        "ledger_topics": len(ledger),
+    }
+    payload["feed_enrichment"] = summary
+    print("enriched %(items)d items: published_at %(with_published_at)d, story_first_seen "
+          "%(with_story_first_seen)d (radar %(from_radar)d), %(status_counts)s, ledger %(ledger_topics)d"
+          % summary)
+    return payload
+
 if not payload.get("items"):
     raise SystemExit("payload has no items, refusing to publish")
 # The two state artifacts used to be copied only if the engine left a file behind, so a missing one left
@@ -109,9 +307,13 @@ if missing:
         print("::error::engine state file missing: %s. Refusing to publish: the previous %s would ride "
               "along under a green publish." % (p, os.path.basename(p)))
     sys.exit(1)
-shutil.copyfile(src, os.path.join(pub, "latest.json"))
+payload = enrich(payload)
+TMP = os.path.join(pub, "latest.json.tmp")
+with open(TMP, "w", encoding="utf-8") as f:
+    json.dump(payload, f, ensure_ascii=False)
+os.replace(TMP, os.path.join(pub, "latest.json"))
 stamp = new.replace("-", "").replace(":", "")
-shutil.copyfile(src, os.path.join(pub, "history", stamp + ".json"))
+shutil.copyfile(os.path.join(pub, "latest.json"), os.path.join(pub, "history", stamp + ".json"))
 hdir = os.path.join(pub, "history")
 for f in sorted(f for f in os.listdir(hdir) if f.endswith(".json"))[:-24]:
     os.remove(os.path.join(hdir, f))
