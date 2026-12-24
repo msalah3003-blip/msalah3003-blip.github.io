@@ -2105,11 +2105,16 @@ def render_sitemap(recs):
 
 
 TEMPLATE = "old"    # "new" = the newspaper template; "old" until it is approved live
-OUTDIR = ""          # set by --outdir: build somewhere else (a preview), never live
+OUTDIR = ""          # set by --outdir: where the built pages go (the served tree)
+PREVIEW = False      # set by --preview: noindex every page (staging only, never live)
 
 
 def write(path, text):
-    if OUTDIR:
+    # كان هنا حارس «preview»: أي بناء بـ--outdir بيحوّل كل صفحة لـnoindex,nofollow.
+    # الحارس ده اتحط لما --outdir كان معناه «معاينة». لما البناء بقى بيكتب في الشجرة
+    # المخدومة بـ--outdir، الحارس بقى بيطفي الموقع كله من جوجل: 53 صفحة noindex.
+    # اتشال. الـnoindex بقى بيتحط بس لما حد يطلبه بالاسم: --preview.
+    if PREVIEW:
         text = text.replace('<meta name="robots" content="index,follow,max-image-preview:large">',
                             '<meta name="robots" content="noindex,nofollow">')
         text = text.replace('<meta name="robots" content="index,follow">',
@@ -2241,8 +2246,9 @@ def run_layers(site_dir):
 
 
 def cmd_build(args):
-    global OUTDIR, TEMPLATE
+    global OUTDIR, TEMPLATE, PREVIEW
     OUTDIR = getattr(args, "outdir", "") or ""
+    PREVIEW = bool(getattr(args, "preview", False))
     TEMPLATE = getattr(args, "template", "old") or "old"
     if not getattr(args, "no_quotecheck", False):
         aud = load_quote_audit(run=True)
@@ -2674,6 +2680,8 @@ def main():
     ap.add_argument("--feed", default=os.path.join(HERE, "..", "data", "trends", "latest.json"))
     ap.add_argument("--only", default="")
     ap.add_argument("--outdir", default="")
+    ap.add_argument("--preview", action="store_true",
+                    help="noindex كل صفحة — للمعاينة بس، ممنوع على الموقع الحقيقي")
     ap.add_argument("--template", default="old", choices=["old", "new"])
     args = ap.parse_args()
     if args.cmd in ("sources", "all"):
