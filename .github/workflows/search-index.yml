@@ -33,8 +33,8 @@ jobs:
         run: |
           git config user.name "search-index bot"
           git config user.email "actions@users.noreply.github.com"
-          git add -A search-index.json
-          git add -A '*.html'
+          git add -A search-index.json ':(exclude)ala-ras-kol-daqiqa'
+          git add -A '*.html' ':(exclude)ala-ras-kol-daqiqa'
           if git diff --cached --quiet; then
             echo "nothing to commit"
           else
