@@ -39,9 +39,12 @@ import urllib.error
 import urllib.parse
 import urllib.request
 import concurrent.futures
+import subprocess
 import time
 
 HERE = os.path.dirname(os.path.abspath(__file__))
+if os.path.join(HERE, "tools") not in sys.path:
+    sys.path.insert(0, os.path.join(HERE, "tools"))
 SITE = "https://msalah3003-blip.github.io"
 BASE = SITE + "/ala-ras-kol-daqiqa"
 BRAND = "على رأس كل دقيقة"
@@ -524,6 +527,16 @@ def check_image(url, timeout=8):
     if not url:
         out["why"] = "no_url"
         return out
+    # NEW: صورة محلية جوّا الموقع (img/<slug>-1200.webp) — بنفحص الملف نفسه
+    if "://" not in url:
+        p = os.path.join(HERE, OUTDIR, url.lstrip("/"))
+        if not os.path.exists(p):
+            return {"ok": False, "status": 404, "ct": "", "why": "missing_file"}
+        head = open(p, "rb").read(32)
+        kind = _image_kind(head, "")
+        if kind:
+            return {"ok": True, "status": 200, "ct": kind, "why": ""}
+        return {"ok": False, "status": 200, "ct": "", "why": "not_an_image"}
     ua = ("ala-ras-kol-daqiqa-image-check/1.0 "
           "(+https://msalah3003-blip.github.io/ala-ras-kol-daqiqa/)")
     last = None
@@ -2088,6 +2101,37 @@ def write(path, text):
         f.write(text)
 
 
+def run_layers(site_dir):
+    """طبقات المشاركة والسيو والفحص والبصمة — جوّا نفس الأمر.
+
+    ليه هنا مش في الـworkflow: الأكشن بيعمل كوميت لكل اللي gen.py بيكتبه. لو الطبقات
+    اشتغلت بعده في خطوة تانية، أو ما اشتغلتش، الكوميت بيطلع صفحات من غير share
+    ومن غير head السيو. فبتشتغل هنا، وأي فشل فيها بيوقّف الأمر بكود خطأ.
+    """
+    tools = os.path.join(HERE, "tools")
+    py = sys.executable
+    base = BASE + "/"
+    stamp = os.path.join(HERE, ".seo-stamp.json")
+    steps = [
+        ("brand", ["bash", os.path.join(tools, "make_brand.sh"), site_dir]),
+        ("panel", [py, os.path.join(tools, "make_fallback.py"), "--site", site_dir]),
+        ("share", [py, os.path.join(tools, "build_share.py"), "--site", site_dir, "--site-url", base]),
+        ("seo", [py, os.path.join(tools, "build_seo.py"), "--site", site_dir, "--base-url", base,
+                 "--compose", "--strict", "--stamp", stamp]),
+        ("check", [py, os.path.join(tools, "check_seo.py"), "--site", site_dir, "--base-url", base]),
+        ("stamp", [py, os.path.join(tools, "verify_stamp.py"), "--site", site_dir, "--stamp", stamp]),
+    ]
+    for name, cmd in steps:
+        if not os.path.exists(cmd[1]):
+            print("[layers:%s] skipped — %s not present" % (name, cmd[1]))
+            continue
+        r = subprocess.run(cmd, cwd=HERE, capture_output=True, text=True)
+        tail = "\n".join((r.stdout or "").strip().splitlines()[-8:])
+        print("[layers:%s] %s\n%s" % (name, "ok" if r.returncode == 0 else "FAILED", tail))
+        if r.returncode != 0:
+            sys.exit("layer %s failed — not publishing" % name)
+
+
 def cmd_build(args):
     global OUTDIR, TEMPLATE
     OUTDIR = getattr(args, "outdir", "") or ""
@@ -2193,17 +2237,42 @@ def cmd_build(args):
 
     published.sort(key=lambda r: r.get("published_at") or "", reverse=True)
 
-    for rec in published:
-        if rec.get("kind") == ROUNDUP_KIND:
-            write(rec["slug"] + "/index.html", render_roundup(rec, feed.get("generated_at")))
-            continue
-        all_langs = [c for c, _, _ in LANGS if c in rec["langs"]]
-        for code in all_langs:
-            depth = "../" if code == "ar" else "../../"
-            html_text = render_page(rec, code, all_langs, feed.get("generated_at"))
-            html_text = html_text.replace('href="../style.css"', 'href="%sstyle.css"' % depth)
-            path = (rec["slug"] + "/index.html") if code == "ar" else (rec["slug"] + "/" + code + "/index.html")
-            write(path, html_text)
+    # ------------------------------------------------------------------
+    # الرسم: المحرك الجديد بيرسم المقال والرئيسية والأقسام والبحث والـfeed.
+    # اللغات غير العربية بتفضل على الرسّام القديم لحد ما تتنقل.
+    site_dir = os.path.join(HERE, OUTDIR)
+    try:
+        import render_new
+    except Exception as e:  # noqa: BLE001
+        print("render_new unavailable (%s) — falling back to the old renderer" % e)
+        render_new = None
+
+    if render_new is not None:
+        render_new.write_pages(
+            published, site_dir, write,
+            roundup_writer=lambda rec: write(
+                rec["slug"] + "/index.html", render_roundup(rec, feed.get("generated_at"))),
+        )
+        for rec in published:
+            if rec.get("kind") == ROUNDUP_KIND:
+                continue
+            for code in [c for c, _, _ in LANGS if c in rec["langs"] and c != "ar"]:
+                html_text = render_page(rec, code, [c for c, _, _ in LANGS if c in rec["langs"]],
+                                        feed.get("generated_at"))
+                html_text = html_text.replace('href="../style.css"', 'href="../../style.css"')
+                write(rec["slug"] + "/" + code + "/index.html", html_text)
+    else:
+        for rec in published:
+            if rec.get("kind") == ROUNDUP_KIND:
+                write(rec["slug"] + "/index.html", render_roundup(rec, feed.get("generated_at")))
+                continue
+            all_langs = [c for c, _, _ in LANGS if c in rec["langs"]]
+            for code in all_langs:
+                depth = "../" if code == "ar" else "../../"
+                html_text = render_page(rec, code, all_langs, feed.get("generated_at"))
+                html_text = html_text.replace('href="../style.css"', 'href="%sstyle.css"' % depth)
+                path = (rec["slug"] + "/index.html") if code == "ar" else (rec["slug"] + "/" + code + "/index.html")
+                write(path, html_text)
 
     stats = {
         "candidates_in": queue.get("candidates_in"),
@@ -2218,10 +2287,13 @@ def cmd_build(args):
             stamp = "%s · %s" % (local_date(cairo.isoformat(), "ar"), cairo.strftime("%H:%M"))
         except Exception:
             stamp = feed["generated_at"].replace("T", " ").replace("Z", " UTC")
-    write("index.html", render_board(published, stamp, stats))
+    write("index.html", (render_new.home_html(published, site_dir, stamp)
+                          if render_new is not None else render_board(published, stamp, stats)))
     write("about.html", render_about(published, stats))
     write("feed.xml", render_feed(published))
     write("sitemap.xml", render_sitemap(published))
+    if not OUTDIR:
+        run_layers(os.path.join(HERE, OUTDIR))
 
     # our own ledger
     led = {"updated_at": dt.datetime.now(dt.timezone.utc).isoformat(timespec="seconds"),

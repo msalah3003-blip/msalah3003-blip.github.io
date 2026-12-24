@@ -1,84 +1,172 @@
 <!DOCTYPE html>
-<html lang="ar" dir="rtl">
+<html dir="rtl" lang="ar">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>أوبن إيه.آي: باحثونا عرفوا أهم قرارات أدواتهم في نصف الحالات بس · على رأس كل دقيقة</title>
+<title>باحثو OpenAI عرفوا أهم قرارات كوديكس في نصف الحالات</title>
 <meta name="description" content="دراسة داخلية على 94 باحثًا و540 سؤالًا: 51% إجابة صحيحة عن أهم قرارات «كوديكس»، مقابل 33% لو كانوا خمّنوا عشوائيًا.">
+<meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1">
 <link rel="canonical" href="https://msalah3003-blip.github.io/ala-ras-kol-daqiqa/openai-codex-researcher-decisions/">
 <link rel="alternate" hreflang="ar" href="https://msalah3003-blip.github.io/ala-ras-kol-daqiqa/openai-codex-researcher-decisions/">
 <link rel="alternate" hreflang="x-default" href="https://msalah3003-blip.github.io/ala-ras-kol-daqiqa/openai-codex-researcher-decisions/">
+<link rel="icon" href="../img/logo.png" sizes="512x512">
+<link rel="apple-touch-icon" href="../img/logo.png">
+<meta name="author" content="محمد صلاح">
 <meta property="og:type" content="article">
-<meta property="og:title" content="أوبن إيه.آي: باحثونا عرفوا أهم قرارات أدواتهم في نصف الحالات بس">
+<meta property="og:site_name" content="على رأس كل دقيقة">
+<meta property="og:locale" content="ar_EG">
+<meta property="og:title" content="باحثو OpenAI عرفوا أهم قرارات كوديكس في نصف الحالات">
 <meta property="og:description" content="دراسة داخلية على 94 باحثًا و540 سؤالًا: 51% إجابة صحيحة عن أهم قرارات «كوديكس»، مقابل 33% لو كانوا خمّنوا عشوائيًا.">
 <meta property="og:url" content="https://msalah3003-blip.github.io/ala-ras-kol-daqiqa/openai-codex-researcher-decisions/">
-<meta property="og:site_name" content="على رأس كل دقيقة">
-<meta property="og:locale" content="ar">
-<meta property="og:image" content="https://upload.wikimedia.org/wikipedia/commons/a/a7/1515_Third_Street.jpg">
+<meta property="og:image" content="https://msalah3003-blip.github.io/ala-ras-kol-daqiqa/img/og/openai-codex-researcher-decisions.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="أوبن إيه.آي: باحثونا عرفوا أهم قرارات أدواتهم في نصف الحالات بس">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="robots" content="index,follow,max-image-preview:large">
-<link rel="stylesheet" href="../style.css">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "NewsArticle", "headline": "أوبن إيه.آي: باحثونا عرفوا أهم قرارات أدواتهم في نصف الحالات بس", "description": "دراسة داخلية على 94 باحثًا و540 سؤالًا: 51% إجابة صحيحة عن أهم قرارات «كوديكس»، مقابل 33% لو كانوا خمّنوا عشوائيًا.", "inLanguage": "ar", "datePublished": "2026-12-22T17:15:00+02:00", "dateModified": "2026-12-22T17:15:00+02:00", "mainEntityOfPage": {"@type": "WebPage", "@id": "https://msalah3003-blip.github.io/ala-ras-kol-daqiqa/openai-codex-researcher-decisions/"}, "isAccessibleForFree": true, "publisher": {"@type": "Organization", "name": "على رأس كل دقيقة", "url": "https://msalah3003-blip.github.io/ala-ras-kol-daqiqa/"}, "author": {"@type": "Organization", "name": "على رأس كل دقيقة", "url": "https://msalah3003-blip.github.io/ala-ras-kol-daqiqa/"}, "isBasedOn": ["https://followict.news/%d8%a3%d8%a8%d8%ad%d8%a7%d8%ab-%d8%a3%d9%88%d8%a8%d9%86-%d8%a5%d9%8a%d9%87-%d8%a2%d9%8a-%d8%aa%d9%83%d8%b4%d9%81-%d8%b9%d8%ac%d8%b2-%d8%a8%d8%a7%d8%ad%d8%ab%d9%8a%d9%87%d8%a7-%d8%b9%d9%86/", "https://www.bbc.com/arabic", "https://alsaa.net/article/660283/"], "citation": {"@type": "CreativeWork", "name": "FollowICT", "url": "https://followict.news/%d8%a3%d8%a8%d8%ad%d8%a7%d8%ab-%d8%a3%d9%88%d8%a8%d9%86-%d8%a5%d9%8a%d9%87-%d8%a2%d9%8a-%d8%aa%d9%83%d8%b4%d9%81-%d8%b9%d8%ac%d8%b2-%d8%a8%d8%a7%d8%ad%d8%ab%d9%8a%d9%87%d8%a7-%d8%b9%d9%86/"}, "image": ["https://upload.wikimedia.org/wikipedia/commons/a/a7/1515_Third_Street.jpg"]}</script>
-</head>
+<meta name="twitter:title" content="باحثو OpenAI عرفوا أهم قرارات كوديكس في نصف الحالات">
+<meta name="twitter:description" content="دراسة داخلية على 94 باحثًا و540 سؤالًا: 51% إجابة صحيحة عن أهم قرارات «كوديكس»، مقابل 33% لو كانوا خمّنوا عشوائيًا.">
+<meta name="twitter:image" content="https://msalah3003-blip.github.io/ala-ras-kol-daqiqa/img/og/openai-codex-researcher-decisions.jpg">
+<meta property="article:published_time" content="2026-12-22T17:15:00+02:00">
+<meta property="article:modified_time" content="2026-12-22T17:15:00+02:00">
+<meta property="article:section" content="تقنية">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"NewsMediaOrganization","@id":"https://msalah3003-blip.github.io/ala-ras-kol-daqiqa/#org","name":"على رأس كل دقيقة","url":"https://msalah3003-blip.github.io/ala-ras-kol-daqiqa/","logo":{"@type":"ImageObject","url":"https://msalah3003-blip.github.io/ala-ras-kol-daqiqa/img/logo.png","width":512,"height":512},"email":"m.salah3003@gmail.com","foundingDate":"2026-12","sameAs":["https://ala-ras-kol-daqiqa.blogspot.com/"],"publishingPrinciples":"https://msalah3003-blip.github.io/ala-ras-kol-daqiqa/about.html","correctionsPolicy":"https://msalah3003-blip.github.io/ala-ras-kol-daqiqa/about.html#corrections","contactPoint":{"@type":"ContactPoint","contactType":"editorial","email":"m.salah3003@gmail.com","availableLanguage":["ar"]}},{"@type":"WebSite","@id":"https://msalah3003-blip.github.io/ala-ras-kol-daqiqa/#website","url":"https://msalah3003-blip.github.io/ala-ras-kol-daqiqa/","name":"على رأس كل دقيقة","inLanguage":"ar","publisher":{"@id":"https://msalah3003-blip.github.io/ala-ras-kol-daqiqa/#org"},"potentialAction":{"@type":"SearchAction","target":{"@type":"EntryPoint","urlTemplate":"https://msalah3003-blip.github.io/ala-ras-kol-daqiqa/search.html?q={search_term_string}"},"query-input":"required name=search_term_string"}},{"@type":"NewsArticle","@id":"https://msalah3003-blip.github.io/ala-ras-kol-daqiqa/openai-codex-researcher-decisions/#article","url":"https://msalah3003-blip.github.io/ala-ras-kol-daqiqa/openai-codex-researcher-decisions/","headline":"أوبن إيه.آي: باحثونا عرفوا أهم قرارات أدواتهم في نصف الحالات بس","description":"دراسة داخلية على 94 باحثًا و540 سؤالًا: 51% إجابة صحيحة عن أهم قرارات «كوديكس»، مقابل 33% لو كانوا خمّنوا عشوائيًا.","inLanguage":"ar","datePublished":"2026-12-22T17:15:00+02:00","dateModified":"2026-12-22T17:15:00+02:00","isAccessibleForFree":true,"mainEntityOfPage":{"@type":"WebPage","@id":"https://msalah3003-blip.github.io/ala-ras-kol-daqiqa/openai-codex-researcher-decisions/"},"publisher":{"@id":"https://msalah3003-blip.github.io/ala-ras-kol-daqiqa/#org"},"author":{"@type":"Person","@id":"https://msalah3003-blip.github.io/ala-ras-kol-daqiqa/author/mohamed-salah/#person","name":"محمد صلاح","url":"https://msalah3003-blip.github.io/ala-ras-kol-daqiqa/author/mohamed-salah/","jobTitle":"المؤسس والمحرر المسؤول"},"image":[{"@type":"ImageObject","url":"https://msalah3003-blip.github.io/ala-ras-kol-daqiqa/img/openai-codex-researcher-decisions-1200.webp","width":1200,"height":800}],"articleSection":"تقنية","isBasedOn":["https://followict.news/%d8%a3%d8%a8%d8%ad%d8%a7%d8%ab-%d8%a3%d9%88%d8%a8%d9%86-%d8%a5%d9%8a%d9%87-%d8%a2%d9%8a-%d8%aa%d9%83%d8%b4%d9%81-%d8%b9%d8%ac%d8%b2-%d8%a8%d8%a7%d8%ad%d8%ab%d9%8a%d9%87%d8%a7-%d8%b9%d9%86/","https://www.bbc.com/arabic","https://alsaa.net/article/660283/"]},{"@type":"BreadcrumbList","@id":"https://msalah3003-blip.github.io/ala-ras-kol-daqiqa/openai-codex-researcher-decisions/#breadcrumb","itemListElement":[{"@type":"ListItem","position":1,"name":"الرئيسية","item":"https://msalah3003-blip.github.io/ala-ras-kol-daqiqa/"},{"@type":"ListItem","position":2,"name":"تقنية","item":"https://msalah3003-blip.github.io/ala-ras-kol-daqiqa/qism/tech/"},{"@type":"ListItem","position":3,"name":"أوبن إيه.آي: باحثونا عرفوا أهم قرارات أدواتهم في نصف الحالات بس","item":"https://msalah3003-blip.github.io/ala-ras-kol-daqiqa/openai-codex-researcher-decisions/"}]}]}</script>
+<meta charset="utf-8"/>
+<meta content="width=device-width,initial-scale=1" name="viewport"/>
+<meta content="#faf7f0" name="theme-color"/>
+<link href="../feed.xml" rel="alternate" title="على رأس كل دقيقة" type="application/rss+xml"/>
+<link as="font" crossorigin="" href="../fonts/plex-ar-700.woff2" rel="preload" type="font/woff2"/>
+<link href="../style.css" rel="stylesheet"/>
+<link href="../share.css" rel="stylesheet"/></head>
 <body>
-<header class="top"><div class="wrap">
-  <a class="brand" href="../">على رأس كل دقيقة</a>
-  <span class="stamp">🤖 ذكاء اصطناعي · 22 ديسمبر 2026 · 17:15 بتوقيت القاهرة</span>
+<div class="topbar"><div class="wrap">
+<span class="date">الخميس 24 ديسمبر 2026 · القاهرة</span>
+<span class="tools"><a href="../search.html">بحث</a><a class="hide-sm" href="../about.html">عن الموقع</a><a href="../feed.xml">RSS</a></span>
+</div></div>
+<header class="masthead"><div class="wrap">
+<a class="brand" href="../index.html">على رأس كل دقيقة</a>
+<p class="tag">كل حدث يستاهل صفحة: الخبر بالعربي، بمصادره، وزاويتنا</p>
 </div></header>
-<main class="wrap article">
-  <h1>أوبن إيه.آي: باحثونا عرفوا أهم قرارات أدواتهم في نصف الحالات بس</h1>
-  <p class="dek">دراسة داخلية على 94 باحثًا و540 سؤالًا: 51% إجابة صحيحة عن أهم قرارات «كوديكس»، مقابل 33% لو كانوا خمّنوا عشوائيًا.</p>
-  <p class="meta">22 ديسمبر 2026 · 17:15 بتوقيت القاهرة · <span class="srccount">3 مصادر</span></p>
-  <p>أظهر استطلاع داخلي في «أوبن إيه.آي» فجوة في قدرة الباحثين على متابعة القرارات اللي بتاخدها أدوات الذكاء الاصطناعي نيابة عنهم أثناء التجارب. الفريق اختبر قدرة الباحثين على فهم قرارات مساعد البرمجة «كوديكس» في جلسات العمل، باستطلاع شمل 94 باحثًا أجابوا عن 540 سؤالًا.</p>
-  <p>النتيجة: الباحثون حددوا القرارات اللي وصفوها بأنها الأهم بشكل صحيح في 51% من الحالات فقط، مقابل 33% لو كانوا خمّنوا عشوائيًا. وفي نفس الفترة، عدد قرارات تصميم الأبحاث اللي أخدها «كوديكس» ارتفع 16 ضعفًا بين أبريل ونوفمبر 2026.</p>
-  <aside class="ad-inline" aria-label="إعلان">
-    <span class="adlabel">إعلان</span>
-    <div class="adunit"><script type="text/javascript">
-    atOptions = {'key' : '8447dd9fe112fc63f9d6cfebd56a6566', 'format' : 'iframe', 'height' : 250, 'width' : 300, 'params' : {}};
-  </script>
-  <script type="text/javascript" src="//www.highperformanceformat.com/8447dd9fe112fc63f9d6cfebd56a6566/invoke.js"></script></div>
-  </aside>
-  <p>يعني الأدوات بتاخد قرارات أكتر بكتير، وقدرة البشر على تتبع القرارات دي بتتحسن بمعدل أبطأ بكتير من كده.</p>
-  <figure class="photo">
-    <img src="https://upload.wikimedia.org/wikipedia/commons/a/a7/1515_Third_Street.jpg" alt="مبنى 1515 Third Street في سان فرانسيسكو، مقر أوبن إيه.آي" loading="lazy">
-    <figcaption>مبنى 1515 Third Street في سان فرانسيسكو، مقر أوبن إيه.آي — Coolcaesar، ويكيميديا كومنز · <a href="https://commons.wikimedia.org/wiki/File:1515_Third_Street.jpg" rel="noopener nofollow" target="_blank">CC BY 4.0</a></figcaption>
-  </figure>
-  <div class="numbers"><h2>الأرقام</h2><table>
-    <tr><th>باحثون في الاستطلاع</th><td>94</td></tr>
-    <tr><th>أسئلة</th><td>540</td></tr>
-    <tr><th>إجابات صحيحة عن أهم القرارات</th><td>51%</td></tr>
-    <tr><th>التخمين العشوائي</th><td>33%</td></tr>
-    <tr><th>نمو قرارات «كوديكس» (أبريل–نوفمبر 2026)</th><td>16 ضعفًا</td></tr>
-  </table></div>
-  <p class="qlead">الرقم ده من دراسة داخلية في أوبن إيه.آي: 94 باحث و540 سؤال، والنتيجة إن الباحثين عرفوا أهم قرارات «كوديكس» في 51% من الحالات، مقابل 33% لو كانوا خمّنوا عشوائيًا.</p>
-  <blockquote class="quote">
-    <p>«لم يتمكن الباحثون من تحديد قرارات أدواتهم بدقة في عدد كبير من الحالات، حتى عندما تعلق الأمر بقرارات وصفوها بأنها الأكثر أهمية»</p>
-    <footer>فولو آي سي تي، نقلًا عن دراسة أوبن إيه.آي — <a href="https://followict.news/%d8%a3%d8%a8%d8%ad%d8%a7%d8%ab-%d8%a3%d9%88%d8%a8%d9%86-%d8%a5%d9%8a%d9%87-%d8%a2%d9%8a-%d8%aa%d9%83%d8%b4%d9%81-%d8%b9%d8%ac%d8%b2-%d8%a8%d8%a7%d8%ad%d8%ab%d9%8a%d9%87%d8%a7-%d8%b9%d9%86/" rel="noopener nofollow" target="_blank">FollowICT</a></footer>
-  </blockquote>
-  <p class="qmean">المعنى إن الفرق عن التخمين موجود لكنه صغير. الباحثين بيشغّلوا الأدوات اللي بتاخد قرارات نيابة عنهم من غير ما يعرفوا معظم قراراتها، والسؤال اللي الدراسة بتفتحه مش عن دقة الأداة، لكن عن مين المسؤول لما القرار يكون غلط.</p>
-  <section class="angle"><h2>زاوية «على رأس كل دقيقة»</h2><p>الفرق بين 51% و33% هو الفرق بين إشراف بشري وإشراف شكلي. لو فريقك بيستخدم وكيل ذكاء اصطناعي في شغل بياخد قرارات، الرقم ده معناه إن «مراجعة بشرية» من غير سجل قرارات مكتوب بتساوي تقريبًا صفر. والدرس العملي: اطلب من الأداة سجل للقرارات وأسبابها، مش ملخص للنتيجة. وده بالظبط اللي المنتدى اللي انعقد في مكتبة الإسكندرية النهاردة بيطالب بإطاره: حوكمة أخلاقية معناها القدرة على تتبّع القرار، مش نية حسنة.</p></section>
-  <section class="context"><h2>الخلفية</h2><p>«كوديكس» مساعد برمجة بيشتغل وكيل: بياخد قرارات تصميم جوه الجلسة، وده اللي خلّى السؤال عن تتبّع القرارات ملح.</p><p>الدراسة داخلية، يعني الرقم جاي من الشركة نفسها عن نفسها، وده بيديه وزن مختلف عن دراسة مستقلة.</p></section>
-<script>
-(function(){
-  var box=document.querySelector('.ad-inline'); if(!box) return;
-  var unit=box.querySelector('.adunit');
-  function hide(){ if(box.parentNode) box.parentNode.removeChild(box); }
-  function check(){
-    if(!unit || unit.children.length===0 || unit.offsetHeight<40){ hide(); return; }
-    setTimeout(function(){ if(!unit || unit.offsetHeight<40) hide(); }, 3000);
-  }
-  if(document.readyState==='complete') setTimeout(check,1200);
-  else window.addEventListener('load',function(){ setTimeout(check,1200); });
-})();
-</script>
-  <section class="sources"><h2>المصادر</h2><ul>
-    <li><a href="https://followict.news/%d8%a3%d8%a8%d8%ad%d8%a7%d8%ab-%d8%a3%d9%88%d8%a8%d9%86-%d8%a5%d9%8a%d9%87-%d8%a2%d9%8a-%d8%aa%d9%83%d8%b4%d9%81-%d8%b9%d8%ac%d8%b2-%d8%a8%d8%a7%d8%ad%d8%ab%d9%8a%d9%87%d8%a7-%d8%b9%d9%86/" rel="noopener nofollow" target="_blank">أبحاث «أوبن إيه آي» تكشف عجز باحثيها عن تتبع قرارات وكلاء الذكاء الاصطناعي</a> <span class="dim">FollowICT</span></li>
-    <li><a href="https://www.bbc.com/arabic" rel="noopener nofollow" target="_blank">تغطية أوبن إيه.آي — بي بي سي عربي</a> <span class="dim">BBC عربي</span></li>
-    <li><a href="https://alsaa.net/article/660283/" rel="noopener nofollow" target="_blank">الآلات تقود المختبر</a> <span class="dim">اللسان</span></li>
-  </ul></section>
-</main>
-<footer class="bottom"><div class="wrap">
-  <p>صفحة لكل خبر مهم، مكتوبة بالعربي أول، بمصادرها وزاويتنا.</p>
-  <p><a href="../">الصفحة الرئيسية</a> · <a href="../about.html">عن الموقع</a></p>
+<nav aria-label="الأقسام" class="sections"><div class="wrap"><ul><li><a href="../index.html">الرئيسية</a></li><li><a aria-current="page" href="../qism/tech/index.html">تقنية</a></li><li><a href="../qism/money/index.html">اقتصاد</a></li><li><a href="../qism/science/index.html">علوم</a></li><li><a href="../qism/world/index.html">عالم</a></li><li><a href="../qism/egypt/index.html">مصر</a></li><li><a href="../qism/culture/index.html">ثقافة</a></li><li><a href="../qism/sport/index.html">رياضة</a></li></ul></div></nav>
+<main class="wrap">
+<article class="post">
+<p class="crumbs"><a href="../index.html">الرئيسية</a><span>›</span><a href="../qism/tech/index.html">تقنية</a></p>
+<span class="kicker">تقنية</span>
+<h1>أوبن إيه.آي: باحثونا عرفوا أهم قرارات أدواتهم في نصف الحالات بس</h1>
+<p class="dek">دراسة داخلية على 94 باحثًا و540 سؤالًا: 51% إجابة صحيحة عن أهم قرارات «كوديكس»، مقابل 33% لو كانوا خمّنوا عشوائيًا.</p>
+<div class="postmeta">
+<span class="mi">الثلاثاء 22 ديسمبر 2026 · 17:15 بتوقيت القاهرة</span>
+<span class="dot">·</span><span class="mi">2 دقايق قراءة</span>
+<span class="dot">·</span><span class="mi src">3 مصادر</span>
+</div>
+<figure class="hero"><img alt="مبنى 1515 ثيرد ستريت في سان فرانسيسكو، مقر أوبن إيه.آي" class="" height="800" sizes="(max-width:760px) 100vw, 720px" src="../img/openai-codex-researcher-decisions-1200.webp" srcset="../img/openai-codex-researcher-decisions-1200.webp 1200w, ../img/openai-codex-researcher-decisions-800.webp 800w, ../img/openai-codex-researcher-decisions-400.webp 400w" width="1200"/>
+<figcaption>مبنى 1515 ثيرد ستريت في سان فرانسيسكو، مقر أوبن إيه.آي — Coolcaesar / ويكيميديا كومنز · <a href="https://creativecommons.org/licenses/by/4.0/" rel="license noopener" target="_blank">CC BY 4.0</a> · <a href="https://commons.wikimedia.org/wiki/File%3A1515_Third_Street.jpg" rel="noopener nofollow" target="_blank">صفحة الصورة الأصلية</a></figcaption></figure>
+<div class="prose"><p>أظهر استطلاع داخلي في «أوبن إيه.آي» فجوة في قدرة الباحثين على متابعة القرارات اللي بتاخدها أدوات الذكاء الاصطناعي نيابة عنهم أثناء التجارب. الفريق اختبر قدرة الباحثين على فهم قرارات مساعد البرمجة «كوديكس» في جلسات العمل، باستطلاع شمل 94 باحثًا أجابوا عن 540 سؤالًا.</p><p>النتيجة: الباحثون حددوا القرارات اللي وصفوها بأنها الأهم بشكل صحيح في 51% من الحالات فقط، مقابل 33% لو كانوا خمّنوا عشوائيًا. وفي نفس الفترة، عدد قرارات تصميم الأبحاث اللي أخدها «كوديكس» ارتفع 16 ضعفًا بين أبريل ونوفمبر 2026.</p><aside aria-label="إعلان" class="ad"><span class="lab">إعلان</span>
+<div class="slot">مساحة إعلان — 336×280، بعد الفقرة التانية ومش قبلها</div></aside><p>يعني الأدوات بتاخد قرارات أكتر بكتير، وقدرة البشر على تتبع القرارات دي بتتحسن بمعدل أبطأ بكتير من كده.</p></div>
+<div class="numbers"><h2>الأرقام</h2><table><tr><th>باحثون في الاستطلاع</th><td>94</td></tr><tr><th>أسئلة</th><td>540</td></tr><tr><th>إجابات صحيحة عن أهم القرارات</th><td>51%</td></tr><tr><th>التخمين العشوائي</th><td>33%</td></tr><tr><th>نمو قرارات «كوديكس» (أبريل–نوفمبر 2026)</th><td>16 ضعفًا</td></tr></table></div>
+<div class="quote"><blockquote>«لم يتمكن الباحثون من تحديد قرارات أدواتهم بدقة في عدد كبير من الحالات، حتى عندما تعلق الأمر بقرارات وصفوها بأنها الأكثر أهمية»</blockquote>
+<cite>فولو آي سي تي، نقلًا عن دراسة أوبن إيه.آي — <a href="https://followict.news/%d8%a3%d8%a8%d8%ad%d8%a7%d8%ab-%d8%a3%d9%88%d8%a8%d9%86-%d8%a5%d9%8a%d9%87-%d8%a2%d9%8a-%d8%aa%d9%83%d8%b4%d9%81-%d8%b9%d8%ac%d8%b2-%d8%a8%d8%a7%d8%ad%d8%ab%d9%8a%d9%87%d8%a7-%d8%b9%d9%86/" rel="noopener nofollow" target="_blank">FollowICT</a></cite></div>
+<section class="box angle"><h2>زاوية «على رأس كل دقيقة»</h2><p>الفرق بين 51% و33% هو الفرق بين إشراف بشري وإشراف شكلي. لو فريقك بيستخدم وكيل ذكاء اصطناعي في شغل بياخد قرارات، الرقم ده معناه إن «مراجعة بشرية» من غير سجل قرارات مكتوب بتساوي تقريبًا صفر. والدرس العملي: اطلب من الأداة سجل للقرارات وأسبابها، مش ملخص للنتيجة. وده بالظبط اللي المنتدى اللي انعقد في مكتبة الإسكندرية النهاردة بيطالب بإطاره: حوكمة أخلاقية معناها القدرة على تتبّع القرار، مش نية حسنة.</p></section>
+<section class="box context"><h2>الخلفية</h2><ul><li>«كوديكس» مساعد برمجة بيشتغل وكيل: بياخد قرارات تصميم جوه الجلسة، وده اللي خلّى السؤال عن تتبّع القرارات ملح.</li><li>الدراسة داخلية، يعني الرقم جاي من الشركة نفسها عن نفسها، وده بيديه وزن مختلف عن دراسة مستقلة.</li></ul></section>
+<section class="sources"><h2>المصادر</h2><ol><li><a href="https://followict.news/%d8%a3%d8%a8%d8%ad%d8%a7%d8%ab-%d8%a3%d9%88%d8%a8%d9%86-%d8%a5%d9%8a%d9%87-%d8%a2%d9%8a-%d8%aa%d9%83%d8%b4%d9%81-%d8%b9%d8%ac%d8%b2-%d8%a8%d8%a7%d8%ad%d8%ab%d9%8a%d9%87%d8%a7-%d8%b9%d9%86/" rel="noopener nofollow" target="_blank">أبحاث «أوبن إيه آي» تكشف عجز باحثيها عن تتبع قرارات وكلاء الذكاء الاصطناعي</a>
+<span class="out">FollowICT</span></li><li><a href="https://www.bbc.com/arabic" rel="noopener nofollow" target="_blank">تغطية أوبن إيه.آي — بي بي سي عربي</a>
+<span class="out">BBC عربي</span></li><li><a href="https://alsaa.net/article/660283/" rel="noopener nofollow" target="_blank">الآلات تقود المختبر</a>
+<span class="out">اللسان</span></li></ol></section>
+<div class="pubbox">
+<div class="mark">ع</div>
+<p><strong>على رأس كل دقيقة</strong>
+    صفحة تحريرية مستقلة: كل صفحة بتتنشر بعد بوابة تحريرية — عنوان عربي حقيقي، مصدرين مستقلين على الأقل،
+    اقتباس منسوب، وزاوية مكتوبة عندنا. <a href="../about.html" style="text-decoration:underline">قواعد النشر</a></p>
+</div>
+<section class="shares" data-card="https://msalah3003-blip.github.io/ala-ras-kol-daqiqa/share/openai-codex-researcher-decisions-card.jpg" data-card-story="https://msalah3003-blip.github.io/ala-ras-kol-daqiqa/share/openai-codex-researcher-decisions-story.jpg" data-img="https://msalah3003-blip.github.io/ala-ras-kol-daqiqa/img/openai-codex-researcher-decisions-1200.webp" data-share="" data-text="أوبن إيه.آي: باحثونا عرفوا أهم قرارات أدواتهم في نصف الحالات بس" data-title="أوبن إيه.آي: باحثونا عرفوا أهم قرارات أدواتهم في نصف الحالات بس" data-url="https://msalah3003-blip.github.io/ala-ras-kol-daqiqa/openai-codex-researcher-decisions/">
+<div class="sh-head">
+<h2>شارك الصفحة</h2>
+<span class="sh-note">الثلاثاء 22 ديسمبر 2026</span>
+</div>
+<div class="sh-grid">
+<a class="sh-btn wa" href="https://wa.me/?text=%D8%A3%D9%88%D8%A8%D9%86%20%D8%A5%D9%8A%D9%87.%D8%A2%D9%8A%3A%20%D8%A8%D8%A7%D8%AD%D8%AB%D9%88%D9%86%D8%A7%20%D8%B9%D8%B1%D9%81%D9%88%D8%A7%20%D8%A3%D9%87%D9%85%20%D9%82%D8%B1%D8%A7%D8%B1%D8%A7%D8%AA%20%D8%A3%D8%AF%D9%88%D8%A7%D8%AA%D9%87%D9%85%20%D9%81%D9%8A%20%D9%86%D8%B5%D9%81%20%D8%A7%D9%84%D8%AD%D8%A7%D9%84%D8%A7%D8%AA%20%D8%A8%D8%B3%0Ahttps%3A%2F%2Fmsalah3003-blip.github.io%2Fala-ras-kol-daqiqa%2Fopenai-codex-researcher-decisions%2F" rel="noopener" target="_blank"><svg aria-hidden="true" viewbox="0 0 24 24"><path d="M12.04 2C6.6 2 2.2 6.4 2.2 11.84c0 1.94.54 3.75 1.48 5.3L2 22l4.98-1.63a9.8 9.8 0 0 0 5.06 1.4c5.44 0 9.84-4.4 9.84-9.84S17.48 2 12.04 2Zm5.7 13.9c-.24.68-1.4 1.3-1.94 1.35-.54.06-1.05.24-3.53-.9-2.98-1.37-4.83-4.5-4.98-4.7-.15-.2-1.18-1.6-1.18-3.05 0-1.45.76-2.16 1.03-2.45.27-.3.58-.37.78-.37.2 0 .4 0 .57.01.18.01.43-.07.67.51.24.6.83 2.05.9 2.2.07.15.12.32.02.52-.1.2-.15.32-.3.5-.15.17-.31.38-.44.51-.15.15-.3.31-.13.6.17.3.76 1.25 1.63 2.03 1.12 1 2.06 1.31 2.36 1.46.3.15.47.13.65-.08.17-.2.74-.86.94-1.16.2-.3.4-.25.67-.15.27.1 1.72.81 2.02.96.3.15.5.22.57.35.07.12.07.72-.17 1.4Z"></path></svg><span>واتساب</span></a>
+<a class="sh-btn" href="https://t.me/share/url?url=https%3A%2F%2Fmsalah3003-blip.github.io%2Fala-ras-kol-daqiqa%2Fopenai-codex-researcher-decisions%2F&amp;text=%D8%A3%D9%88%D8%A8%D9%86%20%D8%A5%D9%8A%D9%87.%D8%A2%D9%8A%3A%20%D8%A8%D8%A7%D8%AD%D8%AB%D9%88%D9%86%D8%A7%20%D8%B9%D8%B1%D9%81%D9%88%D8%A7%20%D8%A3%D9%87%D9%85%20%D9%82%D8%B1%D8%A7%D8%B1%D8%A7%D8%AA%20%D8%A3%D8%AF%D9%88%D8%A7%D8%AA%D9%87%D9%85%20%D9%81%D9%8A%20%D9%86%D8%B5%D9%81%20%D8%A7%D9%84%D8%AD%D8%A7%D9%84%D8%A7%D8%AA%20%D8%A8%D8%B3" rel="noopener" target="_blank"><svg aria-hidden="true" viewbox="0 0 24 24"><path d="M21.9 4.3 18.8 19c-.2 1-.8 1.3-1.7.8l-4.6-3.4-2.2 2.1c-.2.2-.4.4-.9.4l.3-4.6 8.4-7.6c.4-.3-.1-.5-.6-.2L7.2 12.4l-4.4-1.4c-1-.3-1-.9.2-1.4l17.2-6.6c.8-.3 1.5.2 1.7 1.3Z"></path></svg><span>تلجرام</span></a>
+<a class="sh-btn" href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Fmsalah3003-blip.github.io%2Fala-ras-kol-daqiqa%2Fopenai-codex-researcher-decisions%2F" rel="noopener" target="_blank"><svg aria-hidden="true" viewbox="0 0 24 24"><path d="M14 9h3V6h-3c-2.2 0-4 1.8-4 4v2H8v3h2v7h3v-7h3l1-3h-4v-2c0-.6.4-1 1-1Z"></path></svg><span>فيسبوك</span></a>
+<a class="sh-btn" href="https://x.com/intent/post?text=%D8%A3%D9%88%D8%A8%D9%86%20%D8%A5%D9%8A%D9%87.%D8%A2%D9%8A%3A%20%D8%A8%D8%A7%D8%AD%D8%AB%D9%88%D9%86%D8%A7%20%D8%B9%D8%B1%D9%81%D9%88%D8%A7%20%D8%A3%D9%87%D9%85%20%D9%82%D8%B1%D8%A7%D8%B1%D8%A7%D8%AA%20%D8%A3%D8%AF%D9%88%D8%A7%D8%AA%D9%87%D9%85%20%D9%81%D9%8A%20%D9%86%D8%B5%D9%81%20%D8%A7%D9%84%D8%AD%D8%A7%D9%84%D8%A7%D8%AA%20%D8%A8%D8%B3&amp;url=https%3A%2F%2Fmsalah3003-blip.github.io%2Fala-ras-kol-daqiqa%2Fopenai-codex-researcher-decisions%2F" rel="noopener" target="_blank"><svg aria-hidden="true" viewbox="0 0 24 24"><path d="M17.5 3h3l-6.6 7.6L21.8 21h-5.9l-4.3-5.6L6.5 21H3.4l7-8.1L2.6 3h6l3.9 5.2L17.5 3Zm-1 16h1.7L7.6 4.7H5.8L16.5 19Z"></path></svg><span>X</span></a>
+<button class="sh-btn" data-sh="native" type="button"><svg aria-hidden="true" viewbox="0 0 24 24"><path d="M18 16a3 3 0 0 0-2.2 1l-6.6-3.8a3.1 3.1 0 0 0 0-2.4L15.8 7A3 3 0 1 0 15 5.2l-6.6 3.8a3 3 0 1 0 0 6l6.6 3.8A3 3 0 1 0 18 16Z"></path></svg><span>مشاركة…</span></button>
+<button class="sh-btn ghost" data-sh="copy" type="button"><svg aria-hidden="true" viewbox="0 0 24 24"><path d="M9 3h9a2 2 0 0 1 2 2v9h-2V5H9V3Zm-3 4h9a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V9a2 2 0 0 1 2-2Zm0 2v10h9V9H6Z"></path></svg><span>نسخ اللينك</span></button>
+</div>
+<div class="sh-card">
+<a class="sh-thumb" download="" href="../share/openai-codex-researcher-decisions-card.jpg"><img alt="كارت مشاركة الصفحة" height="92" loading="lazy" src="../share/openai-codex-researcher-decisions-card.jpg" width="176"/></a>
+<div class="sh-card-t">
+<b>كارت المشاركة جاهز</b>
+<p>صورة فيها العنوان والصورة والعلامة، جاهزة للواتساب.</p>
+<div class="sh-minis">
+<a class="sh-mini" download="" href="../share/openai-codex-researcher-decisions-card.jpg">نزّل الكارت</a>
+<a class="sh-mini" download="" href="../share/openai-codex-researcher-decisions-story.jpg">مقاس ستوري</a>
+<button class="sh-mini" data-sh="card" type="button">ابعت الصورة</button>
+</div>
+</div>
+</div>
+</section>
+
+</article>
+<section class="related"><h2 class="sechead"><span>صفحات ذات صلة</span></h2><div class="grid three"><div class="card">
+<a href="../openai-eim1-agents-virtual-wedding/index.html"><img alt="سام ألتمان، الرئيس التنفيذي لأوبن إيه.آي" class="" height="800" loading="lazy" sizes="(max-width:720px) 100vw, 380px" src="../img/openai-eim1-agents-virtual-wedding-1200.webp" srcset="../img/openai-eim1-agents-virtual-wedding-1200.webp 1200w, ../img/openai-eim1-agents-virtual-wedding-800.webp 800w, ../img/openai-eim1-agents-virtual-wedding-400.webp 400w" width="1200"/></a>
+<span class="kicker">تقنية</span>
+<h3><a href="../openai-eim1-agents-virtual-wedding/index.html">15 ألف رسالة وزفاف افتراضي.. OpenAI توقف نموذج EIM1 بعد ما وكلاءه سابوا تصميم الشريحة</a></h3>
+<p>الاختبار كان داخلي ومعزول بين 17 و19 ديسمبر، والمهمة كانت تحسين الرقائق ونواة الأنظمة. الشركة بتقول إن السبب خطأ موظف في الإعداد، وإن نظام المراقبة مرفعش تنبيه لأن السلوك بدا جوه النطاق المسموح. الزفاف مش الخبر — الخبر إن الشغل الأصلي كان بيفشل في نفس الوقت.</p>
+<p class="meta">23 ديسمبر 2026 · 21:00<span class="dot">·</span><span class="src">3 مصادر</span></p>
+</div><div class="card">
+<a href="../gulf-ai-datacenters-water-energy-cost/index.html"><img alt="مراكز بيانات من الجو" class="" height="800" loading="lazy" sizes="(max-width:720px) 100vw, 380px" src="../img/gulf-ai-datacenters-water-energy-cost-1200.webp" srcset="../img/gulf-ai-datacenters-water-energy-cost-1200.webp 1200w, ../img/gulf-ai-datacenters-water-energy-cost-800.webp 800w, ../img/gulf-ai-datacenters-water-energy-cost-400.webp 400w" width="1200"/></a>
+<span class="kicker">تقنية</span>
+<h3><a href="../gulf-ai-datacenters-water-energy-cost/index.html">الخليج بيشتري جيجاواطات.. والحساب بيتدفع باللتر</a></h3>
+<p>السعودية والإمارات بيقودوا طفرة مراكز بيانات: قدرة السعودية اتضاعفت 6 مرات في 5 سنين، والمنطقة كلها هتتضاعف 3 مرات. بس أبراج التبخير بتاخد 1.5–2 لتر مياه لكل كيلوواط ساعة حرارة — ودي العملة اللي مفيش عنوان بيسعّرها.</p>
+<p class="meta">23 ديسمبر 2026 · 17:10<span class="dot">·</span><span class="src">2 مصادر</span></p>
+</div><div class="card">
+<a href="../roblox-ftc-child-safety-lawsuit/index.html"><img alt="طفل يلعب روبلوكس على جهاز لوحي" class="" height="800" loading="lazy" sizes="(max-width:720px) 100vw, 380px" src="../img/roblox-ftc-child-safety-lawsuit-1200.webp" srcset="../img/roblox-ftc-child-safety-lawsuit-1200.webp 1200w, ../img/roblox-ftc-child-safety-lawsuit-800.webp 800w, ../img/roblox-ftc-child-safety-lawsuit-400.webp 400w" width="1200"/></a>
+<span class="kicker">تقنية</span>
+<h3><a href="../roblox-ftc-child-safety-lawsuit/index.html">دعوى فيدرالية أمريكية تتهم روبلوكس ورئيسها بتضليل الأهالي بشأن سلامة الأطفال</a></h3>
+<p>لجنة التجارة الفيدرالية وولايتا يوتا وبنسلفانيا رفعوا دعوى الاثنين، والدعوى بتركيز على الدردشة الصوتية: الشركة بتفلتر النصوص، لكن الصوت مفتوح.</p>
+<p class="meta">22 ديسمبر 2026 · 21:20<span class="dot">·</span><span class="src">2 مصادر</span></p>
+</div></div></section>
+</main><footer class="site"><div class="wrap">
+<div class="cols">
+<div>
+<h3>على رأس كل دقيقة</h3>
+<p style="font-family:var(--serif);font-size:15px;line-height:1.8;color:#3a3a35;margin:0 0 10px">
+      صفحة لكل حدث يستاهل: الخبر بالعربي، بمصدرين مستقلين على الأقل، باقتباس منسوب، وزاوية مكتوبة عندنا.
+      اللي ما يعدّيش البوابة ما ينشرش.</p>
+<p style="font-size:12.5px;color:var(--muted);margin:0">تصحيح أو ملاحظة: <a href="mailto:m.salah3003@gmail.com" style="text-decoration:underline">راسل التحرير</a></p>
+</div>
+<div><h3>الأقسام</h3><ul><li><a href="../qism/tech/index.html">تقنية</a></li><li><a href="../qism/money/index.html">اقتصاد</a></li><li><a href="../qism/science/index.html">علوم</a></li><li><a href="../qism/world/index.html">عالم</a></li><li><a href="../qism/egypt/index.html">مصر</a></li><li><a href="../qism/culture/index.html">ثقافة</a></li><li><a href="../qism/sport/index.html">رياضة</a></li></ul></div>
+<div><h3>الموقع</h3><ul>
+<li><a href="../about.html">عن الموقع وقواعد النشر</a></li>
+<li><a href="../privacy.html">الخصوصية والكوكيز</a></li><li><a href="../contact.html">اتصل بنا</a></li><li><a href="../author/mohamed-salah/index.html">الكاتب</a></li>
+<li><a href="../search.html">بحث</a></li>
+<li><a href="../feed.xml">خلاصة RSS</a></li>
+<li><a href="../sitemap.xml">خريطة الموقع</a></li>
+</ul></div>
+</div>
+<p class="note">© 2026 على رأس كل دقيقة. الصفحات مكتوبة بمراجعة تحريرية، والمصادر مربوطة في كل صفحة.
+الصور منسوبة لأصحابها. الموقع لا يستخدم أدوات تتبّع، ويعتمد على إعلانات جوجل أدسنس لعرض الإعلانات.</p>
 </div></footer>
-</body></html>
+
+
+<div aria-label="مشاركة الصفحة" class="sh-dock" role="group">
+<a class="sh-btn wa" href="https://wa.me/?text=%D8%A3%D9%88%D8%A8%D9%86%20%D8%A5%D9%8A%D9%87.%D8%A2%D9%8A%3A%20%D8%A8%D8%A7%D8%AD%D8%AB%D9%88%D9%86%D8%A7%20%D8%B9%D8%B1%D9%81%D9%88%D8%A7%20%D8%A3%D9%87%D9%85%20%D9%82%D8%B1%D8%A7%D8%B1%D8%A7%D8%AA%20%D8%A3%D8%AF%D9%88%D8%A7%D8%AA%D9%87%D9%85%20%D9%81%D9%8A%20%D9%86%D8%B5%D9%81%20%D8%A7%D9%84%D8%AD%D8%A7%D9%84%D8%A7%D8%AA%20%D8%A8%D8%B3%0Ahttps%3A%2F%2Fmsalah3003-blip.github.io%2Fala-ras-kol-daqiqa%2Fopenai-codex-researcher-decisions%2F" rel="noopener" target="_blank"><svg aria-hidden="true" viewbox="0 0 24 24"><path d="M12.04 2C6.6 2 2.2 6.4 2.2 11.84c0 1.94.54 3.75 1.48 5.3L2 22l4.98-1.63a9.8 9.8 0 0 0 5.06 1.4c5.44 0 9.84-4.4 9.84-9.84S17.48 2 12.04 2Zm5.7 13.9c-.24.68-1.4 1.3-1.94 1.35-.54.06-1.05.24-3.53-.9-2.98-1.37-4.83-4.5-4.98-4.7-.15-.2-1.18-1.6-1.18-3.05 0-1.45.76-2.16 1.03-2.45.27-.3.58-.37.78-.37.2 0 .4 0 .57.01.18.01.43-.07.67.51.24.6.83 2.05.9 2.2.07.15.12.32.02.52-.1.2-.15.32-.3.5-.15.17-.31.38-.44.51-.15.15-.3.31-.13.6.17.3.76 1.25 1.63 2.03 1.12 1 2.06 1.31 2.36 1.46.3.15.47.13.65-.08.17-.2.74-.86.94-1.16.2-.3.4-.25.67-.15.27.1 1.72.81 2.02.96.3.15.5.22.57.35.07.12.07.72-.17 1.4Z"></path></svg><span>واتساب</span></a>
+<button class="sh-btn" data-sh="sheet" type="button"><svg aria-hidden="true" viewbox="0 0 24 24"><path d="M18 16a3 3 0 0 0-2.2 1l-6.6-3.8a3.1 3.1 0 0 0 0-2.4L15.8 7A3 3 0 1 0 15 5.2l-6.6 3.8a3 3 0 1 0 0 6l6.6 3.8A3 3 0 1 0 18 16Z"></path></svg><span>مشاركة</span></button>
+</div>
+<div class="sh-sheet-wrap">
+<div class="sh-sheet-bg" data-sh-close=""></div>
+<div aria-label="مشاركة الصفحة" aria-modal="true" class="sh-sheet" role="dialog">
+<div class="sh-grab"></div>
+<div class="sh-preview">
+<img alt="" src="../share/openai-codex-researcher-decisions-card.jpg"/>
+<p>أوبن إيه.آي: باحثونا عرفوا أهم قرارات أدواتهم في نصف الحالات بس</p>
+</div>
+<h3>ابعت الصفحة</h3>
+<div class="sh-opts">
+<a class="sh-btn wa" data-sh="close" href="https://wa.me/?text=%D8%A3%D9%88%D8%A8%D9%86%20%D8%A5%D9%8A%D9%87.%D8%A2%D9%8A%3A%20%D8%A8%D8%A7%D8%AD%D8%AB%D9%88%D9%86%D8%A7%20%D8%B9%D8%B1%D9%81%D9%88%D8%A7%20%D8%A3%D9%87%D9%85%20%D9%82%D8%B1%D8%A7%D8%B1%D8%A7%D8%AA%20%D8%A3%D8%AF%D9%88%D8%A7%D8%AA%D9%87%D9%85%20%D9%81%D9%8A%20%D9%86%D8%B5%D9%81%20%D8%A7%D9%84%D8%AD%D8%A7%D9%84%D8%A7%D8%AA%20%D8%A8%D8%B3%0Ahttps%3A%2F%2Fmsalah3003-blip.github.io%2Fala-ras-kol-daqiqa%2Fopenai-codex-researcher-decisions%2F" rel="noopener" target="_blank"><svg aria-hidden="true" viewbox="0 0 24 24"><path d="M12.04 2C6.6 2 2.2 6.4 2.2 11.84c0 1.94.54 3.75 1.48 5.3L2 22l4.98-1.63a9.8 9.8 0 0 0 5.06 1.4c5.44 0 9.84-4.4 9.84-9.84S17.48 2 12.04 2Zm5.7 13.9c-.24.68-1.4 1.3-1.94 1.35-.54.06-1.05.24-3.53-.9-2.98-1.37-4.83-4.5-4.98-4.7-.15-.2-1.18-1.6-1.18-3.05 0-1.45.76-2.16 1.03-2.45.27-.3.58-.37.78-.37.2 0 .4 0 .57.01.18.01.43-.07.67.51.24.6.83 2.05.9 2.2.07.15.12.32.02.52-.1.2-.15.32-.3.5-.15.17-.31.38-.44.51-.15.15-.3.31-.13.6.17.3.76 1.25 1.63 2.03 1.12 1 2.06 1.31 2.36 1.46.3.15.47.13.65-.08.17-.2.74-.86.94-1.16.2-.3.4-.25.67-.15.27.1 1.72.81 2.02.96.3.15.5.22.57.35.07.12.07.72-.17 1.4Z"></path></svg><span>واتساب</span></a>
+<a class="sh-btn" data-sh="close" href="https://t.me/share/url?url=https%3A%2F%2Fmsalah3003-blip.github.io%2Fala-ras-kol-daqiqa%2Fopenai-codex-researcher-decisions%2F&amp;text=%D8%A3%D9%88%D8%A8%D9%86%20%D8%A5%D9%8A%D9%87.%D8%A2%D9%8A%3A%20%D8%A8%D8%A7%D8%AD%D8%AB%D9%88%D9%86%D8%A7%20%D8%B9%D8%B1%D9%81%D9%88%D8%A7%20%D8%A3%D9%87%D9%85%20%D9%82%D8%B1%D8%A7%D8%B1%D8%A7%D8%AA%20%D8%A3%D8%AF%D9%88%D8%A7%D8%AA%D9%87%D9%85%20%D9%81%D9%8A%20%D9%86%D8%B5%D9%81%20%D8%A7%D9%84%D8%AD%D8%A7%D9%84%D8%A7%D8%AA%20%D8%A8%D8%B3" rel="noopener" target="_blank"><svg aria-hidden="true" viewbox="0 0 24 24"><path d="M21.9 4.3 18.8 19c-.2 1-.8 1.3-1.7.8l-4.6-3.4-2.2 2.1c-.2.2-.4.4-.9.4l.3-4.6 8.4-7.6c.4-.3-.1-.5-.6-.2L7.2 12.4l-4.4-1.4c-1-.3-1-.9.2-1.4l17.2-6.6c.8-.3 1.5.2 1.7 1.3Z"></path></svg><span>تلجرام</span></a>
+<a class="sh-btn" data-sh="close" href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Fmsalah3003-blip.github.io%2Fala-ras-kol-daqiqa%2Fopenai-codex-researcher-decisions%2F" rel="noopener" target="_blank"><svg aria-hidden="true" viewbox="0 0 24 24"><path d="M14 9h3V6h-3c-2.2 0-4 1.8-4 4v2H8v3h2v7h3v-7h3l1-3h-4v-2c0-.6.4-1 1-1Z"></path></svg><span>فيسبوك</span></a>
+<a class="sh-btn" data-sh="close" href="https://x.com/intent/post?text=%D8%A3%D9%88%D8%A8%D9%86%20%D8%A5%D9%8A%D9%87.%D8%A2%D9%8A%3A%20%D8%A8%D8%A7%D8%AD%D8%AB%D9%88%D9%86%D8%A7%20%D8%B9%D8%B1%D9%81%D9%88%D8%A7%20%D8%A3%D9%87%D9%85%20%D9%82%D8%B1%D8%A7%D8%B1%D8%A7%D8%AA%20%D8%A3%D8%AF%D9%88%D8%A7%D8%AA%D9%87%D9%85%20%D9%81%D9%8A%20%D9%86%D8%B5%D9%81%20%D8%A7%D9%84%D8%AD%D8%A7%D9%84%D8%A7%D8%AA%20%D8%A8%D8%B3&amp;url=https%3A%2F%2Fmsalah3003-blip.github.io%2Fala-ras-kol-daqiqa%2Fopenai-codex-researcher-decisions%2F" rel="noopener" target="_blank"><svg aria-hidden="true" viewbox="0 0 24 24"><path d="M17.5 3h3l-6.6 7.6L21.8 21h-5.9l-4.3-5.6L6.5 21H3.4l7-8.1L2.6 3h6l3.9 5.2L17.5 3Zm-1 16h1.7L7.6 4.7H5.8L16.5 19Z"></path></svg><span>X</span></a>
+<button class="sh-btn" data-sh="native" type="button"><svg aria-hidden="true" viewbox="0 0 24 24"><path d="M18 16a3 3 0 0 0-2.2 1l-6.6-3.8a3.1 3.1 0 0 0 0-2.4L15.8 7A3 3 0 1 0 15 5.2l-6.6 3.8a3 3 0 1 0 0 6l6.6 3.8A3 3 0 1 0 18 16Z"></path></svg><span>مشاركة الجهاز</span></button>
+<button class="sh-btn" data-sh="copy" type="button"><svg aria-hidden="true" viewbox="0 0 24 24"><path d="M9 3h9a2 2 0 0 1 2 2v9h-2V5H9V3Zm-3 4h9a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V9a2 2 0 0 1 2-2Zm0 2v10h9V9H6Z"></path></svg><span>نسخ اللينك</span></button>
+<button class="sh-btn" data-sh="card" type="button"><svg aria-hidden="true" viewbox="0 0 24 24"><path d="M4 4h16a1 1 0 0 1 1 1v11a1 1 0 0 1-1 1h-6l-2 3-2-3H4a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1Zm2 4v2h12V8H6Zm0 4v2h8v-2H6Z"></path></svg><span>ابعت الكارت</span></button>
+</div>
+<button class="sh-close" data-sh="close" type="button">إغلاق</button>
+</div>
+</div><script defer="defer" src="../share.js"></script></body></html>

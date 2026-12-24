@@ -1,0 +1,74 @@
+{
+  "site": "ala-ras",
+  "base_url": "https://msalah3003-blip.github.io/ala-ras-kol-daqiqa/",
+  "stamp": ".seo-stamp.json",
+  "end_to_end": false,
+  "notes": "السلسلة مش أوتوماتيك كاملة: خطوة المحتوى (src/content.json) لسه يدوية، ومفيش سكريبت للجلب والتحليل. build.py بيرسم كل الصفحات من المحتوى ده، وبيعيد كتابة فولدر المخرجات من الأول كل مرة.",
+  "steps": [
+    {
+      "name": "المحتوى",
+      "manual": true,
+      "note": "src/content.json — بيتكتب بيد أو بوكيل. مفيش سكريبت ليه، والقرار بتاع المصادر والجلب لسه عند صاحب الموقع."
+    },
+    {
+      "name": "توليد الصفحات",
+      "cmd": "python3 build.py",
+      "required": true,
+      "note": "بيرسم المقالات والأقسام والرئيسية والبحث و404 وصفحة البيانات وfeed.xml، وبيمسح فولدر المخرجات ويعيد كتابته."
+    },
+    {
+      "name": "أصول العلامة",
+      "cmd": "bash tools/make_brand.sh ala-ras",
+      "required": false,
+      "note": "اللوجو وكارت المشاركة الافتراضي — بيتولّدوا تاني لو الفولدر اتمسح."
+    },
+    {
+      "name": "مرشحي الصور",
+      "cmd": "python3 tools/pictures/wiki_candidates.py leads_spec.json cand/wiki.json",
+      "required": false,
+      "skip": true,
+      "note": "أو search_commons.py plan.json cand/ — بيرشّح صور حرة الترخيص بس."
+    },
+    {
+      "name": "اختيار الصور",
+      "manual": true,
+      "note": "ألواح المعاينة (sheets.py) + picks.json — اختيار بصري بشري."
+    },
+    {
+      "name": "بناء الصور",
+      "cmd": "python3 tools/pictures/build_images.py picks.json ala-ras/img",
+      "required": false,
+      "skip": true,
+      "note": "بينزّل ويقص 3:2 ويطلع 1200/800/400 WebP + credits.json."
+    },
+    {
+      "name": "كتابة الصور في الصفحات",
+      "cmd": "python3 tools/pictures/rewrite_pages.py ala-ras",
+      "required": false,
+      "skip": true,
+      "note": "لازم قبل طبقة السيو: بيغيّر الـfigure وسطر الحقوق. بعده البيانات المنظّمة بتاخد الصورة الصح."
+    },
+    {
+      "name": "طبقة السيو",
+      "cmd": "python3 tools/build_seo.py --site ala-ras --base-url {base_url} --compose --strict --stamp {stamp}",
+      "required": true,
+      "note": "--compose بيرجّع صفحات من نحن واتصل بنا والكاتب اللي build.py بيمسحها، على القالب الجديد."
+    },
+    {
+      "name": "الفحص",
+      "cmd": "python3 tools/check_seo.py --site ala-ras --base-url {base_url}",
+      "required": true
+    },
+    {
+      "name": "بوّابة النشر",
+      "cmd": "python3 tools/verify_stamp.py --site ala-ras --stamp {stamp}",
+      "required": true,
+      "note": "بتمنع النشر لو أي صفحة اتغيّرت بعد السيو."
+    }
+  ],
+  "deploy": {
+    "enabled": false,
+    "cmd": "git add -A && git commit -m 'publish' && git push",
+    "note": "مقفول. النشر بيحصل بموافقة صريحة، ومش شغل السكريبت ده لوحده."
+  }
+}

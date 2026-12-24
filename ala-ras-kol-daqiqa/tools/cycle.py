@@ -1,0 +1,164 @@
+#!/usr/bin/env python3
+# -*- coding: utf-8 -*-
+"""cycle.py — جولة النشر كاملة، من السجل المنشور لحد البوّابة الأخيرة.
+
+    python3 tools/cycle.py                # رسم + طبقات + بوّابات (من غير نشر)
+    python3 tools/cycle.py --deploy       # + النشر (لما يتفتح)
+    python3 tools/cycle.py --verify-only  # الفحص المحلي بس
+
+الترتيب مفروض من طبيعة الطبقات:
+  render → (لوجو/كارت افتراضي لو ناقص) → build_share → build_seo --compose --strict
+  → check_seo → verify_stamp → فحص محلي إن الصفحة بتتخدم فعلًا.
+build_share قبل build_seo لأن build_seo بيعيد كتابة الـhead كله، والبصمة لازم تتحسب بعده.
+أي خطوة إجبارية بتفشل = مفيش نشر، والجولة بتخرج بكود خطأ.
+"""
+import argparse
+import json
+import os
+import re
+import subprocess
+import sys
+import time
+import urllib.request
+from datetime import datetime, timedelta, timezone
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+ROOT = os.path.dirname(HERE)
+CAIRO = timezone(timedelta(hours=2))
+BASE = "https://msalah3003-blip.github.io/ala-ras-kol-daqiqa/"
+SITE = os.path.join(ROOT, "site")
+PY = sys.executable
+
+
+def run(cmd, cwd=ROOT, timeout=900):
+    t0 = time.time()
+    res = subprocess.run(cmd, shell=True, cwd=cwd, capture_output=True, text=True, timeout=timeout)
+    return res.returncode, (res.stdout or "") + (res.stderr or ""), time.time() - t0
+
+
+def local_check(slugs, port=8765):
+    """بيخدم الموقع محليًا وبيتأكد إن الصفحة بترجع 200 وفيها العنوان والمتن."""
+    import threading
+    from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
+
+    class Q(SimpleHTTPRequestHandler):
+        def __init__(self, *a, **k):
+            super().__init__(*a, directory=SITE, **k)
+
+        def log_message(self, *a):
+            pass
+
+    srv = ThreadingHTTPServer(("127.0.0.1", port), Q)
+    th = threading.Thread(target=srv.serve_forever, daemon=True)
+    th.start()
+    problems, checked = [], []
+    try:
+        paths = ["", "sitemap.xml", "feed.xml"] + [f"{s}/" for s in slugs]
+        for p in paths:
+            url = f"http://127.0.0.1:{port}/{p}"
+            try:
+                with urllib.request.urlopen(url, timeout=10) as r:
+                    body = r.read().decode("utf-8", "replace")
+                    code = r.status
+            except Exception as e:  # noqa: BLE001
+                problems.append(f"{p or '/'}: {e}")
+                continue
+            checked.append(f"{p or '/'} → {code} ({len(body)} بايت)")
+            if p.endswith("/") and p:
+                slug = p.strip("/")
+                st = next((x for x in slugs_data if x["slug"] == slug), None)
+                if st:
+                    if st["title"][:30] not in body:
+                        problems.append(f"{slug}: العنوان مش ظاهر في الصفحة")
+                    if st["paras"][0][:40] not in body:
+                        problems.append(f"{slug}: متن الخبر مش ظاهر")
+                    if 'class="hero"' not in body and 'hero-ph' not in body:
+                        problems.append(f"{slug}: مفيش صورة ولا بديل")
+                    if "<h1" not in body:
+                        problems.append(f"{slug}: مفيش h1")
+    finally:
+        srv.shutdown()
+    return problems, checked
+
+
+slugs_data = []
+
+
+def main():
+    global slugs_data
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--deploy", action="store_true")
+    ap.add_argument("--verify-only", action="store_true")
+    ap.add_argument("--skip-render", action="store_true")
+    args = ap.parse_args()
+
+    now = datetime.now(CAIRO)
+    report = {"at": now.isoformat(timespec="seconds"), "steps": [], "ok": False}
+    fails = []
+
+    def step(name, cmd, required=True, timeout=900):
+        code, out, took = run(cmd, timeout=timeout)
+        report["steps"].append({"name": name, "cmd": cmd, "code": code, "secs": round(took, 1),
+                                "tail": "\n".join(out.strip().splitlines()[-14:])})
+        state = "✓" if code == 0 else "✗"
+        print(f"{state} {name} ({took:.1f}ث)")
+        for line in out.strip().splitlines()[-6:]:
+            print("    " + line)
+        if code != 0:
+            fails.append(name)
+            if required:
+                print(f"\n✗ الجولة وقفت عند «{name}» — مفيش نشر.")
+                save(report, now, fails)
+                raise SystemExit(1)
+        return code
+
+    if not args.verify_only:
+        if not args.skip_render:
+            step("رسم الصفحات", f"{PY} tools/render.py --site site --content src/content.json")
+        step("اللوجو والكارت الافتراضي", f"bash tools/make_brand.sh site")
+        step("لوحة الصورة البديلة", f"{PY} tools/make_fallback.py --site site")
+        step("طبقة المشاركة", f"{PY} tools/build_share.py --site site --site-url {BASE}")
+        step("طبقة السيو", f"{PY} tools/build_seo.py --site site --base-url {BASE} "
+                          f"--compose --strict --stamp .seo-stamp.json")
+        step("فحص السيو", f"{PY} tools/check_seo.py --site site --base-url {BASE}")
+        step("بوّابة البصمة", f"{PY} tools/verify_stamp.py --site site --stamp .seo-stamp.json")
+
+    slugs_data = json.load(open(os.path.join(ROOT, "src", "content.json"), encoding="utf-8"))
+    new_slugs = [a["slug"] for a in sorted(slugs_data, key=lambda x: x["published"], reverse=True)[:3]]
+    problems, checked = local_check(new_slugs)
+    print(f"{'✓' if not problems else '✗'} فحص محلي: {len(checked)} مسار")
+    for c in checked:
+        print("    " + c)
+    for p in problems:
+        print("    ✗ " + p)
+    report["steps"].append({"name": "فحص محلي", "problems": problems, "checked": checked})
+    if problems:
+        fails.append("فحص محلي")
+
+    if args.deploy and not fails:
+        if not os.path.exists(os.path.join(ROOT, "tools", "deploy.sh")):
+            print("✗ مفيش tools/deploy.sh")
+            fails.append("النشر")
+        else:
+            step("النشر", "bash tools/deploy.sh")
+
+    report["ok"] = not fails
+    report["fails"] = fails
+    save(report, now, fails)
+    if fails:
+        print(f"\n✗ فشل: {', '.join(fails)}")
+        return 1
+    print("\n✓ الجولة خلصت: 0 مشاكل، البصمة مطابقة، الصفحات بتتخدم.")
+    return 0
+
+
+def save(report, now, fails):
+    d = os.path.join(ROOT, "out", "cycles")
+    os.makedirs(d, exist_ok=True)
+    path = os.path.join(d, now.strftime("%Y-%m-%dT%H%M") + ".json")
+    json.dump(report, open(path, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+    print(f"  تقرير: {path}")
+
+
+if __name__ == "__main__":
+    sys.exit(main())

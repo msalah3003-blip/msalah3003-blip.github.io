@@ -1,0 +1,94 @@
+#!/usr/bin/env python3
+# -*- coding: utf-8 -*-
+"""render_new.py — المحرك الجديد للصفحات، بيتنادى من gen.py مكان render_page/render_board.
+
+    import render_new
+    render_new.write_pages(published, site_dir, write)     # مقال + رئيسية + أقسام + بحث
+
+بياخد نفس سجل التحرير اللي البوّابة بتقبله (slug, field, published_at, image, langs.ar)
+وبيرسم نفس ماركب البناء المدمج بالظبط، عشان build_share.py وbuild_seo.py يشتغلوا فوقه زي ما هما.
+"""
+import os
+import sys
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+if HERE not in sys.path:
+    sys.path.insert(0, HERE)
+
+import render as R  # noqa: E402  (محرك القوالب)
+
+AR = {"tech": "تقنية", "money": "اقتصاد", "science": "علوم", "world": "عالم",
+      "egypt": "مصر", "culture": "ثقافة", "sport": "رياضة"}
+
+
+def to_story(rec):
+    ar = (rec.get("langs") or {}).get("ar") or {}
+    img = rec.get("image") or {}
+    q = ar.get("quote") or {}
+    return {
+        "slug": rec["slug"],
+        "section": AR.get(rec.get("field"), "عالم"),
+        "title": ar.get("title", ""),
+        "dek": ar.get("dek", ""),
+        "published": rec.get("published_at"),
+        "meta": [],
+        "hero": False,
+        "caption": img.get("credit", ""),
+        "caption_url": img.get("source_page", ""),
+        "license": img.get("license", ""),
+        "alt": img.get("alt", ""),
+        "paras": ar.get("body") or [],
+        "numbers": [[n.get("label", ""), n.get("value", "")] for n in (ar.get("numbers") or [])],
+        "quote": ({"qlead": q.get("lead", ""), "text": q.get("text", ""),
+                   "cite_text": q.get("speaker", ""), "cite_outlet": q.get("outlet", ""),
+                   "cite_url": q.get("url", ""), "qmean": q.get("meaning", "")}
+                  if q.get("text") else None),
+        "angle": ar.get("angle", ""),
+        "context": ar.get("context") or [],
+        "sources": ar.get("sources") or [],
+        "sensitive": bool(rec.get("sensitive")),
+    }
+
+
+def stories_of(recs):
+    out = [to_story(r) for r in recs if r.get("kind") != "roundup" and (r.get("langs") or {}).get("ar")]
+    out.sort(key=lambda a: a.get("published") or "", reverse=True)
+    return out
+
+
+def article_html(rec, site_dir, all_recs=None):
+    stories = stories_of(all_recs) if all_recs else [to_story(rec)]
+    return R.article_page(site_dir, to_story(rec), stories)
+
+
+def home_html(recs, site_dir, stamp=""):
+    return R.home_page(site_dir, stories_of(recs))
+
+
+def section_html(recs, site_dir, name, key):
+    return R.qism_page(site_dir, name, key, stories_of(recs))
+
+
+def search_html(recs):
+    return R.search_page(stories_of(recs))
+
+
+def write_pages(published, site_dir, write, all_recs=None, roundup_writer=None):
+    """بيرسم كل الصفحات من السجلات المقبولة. write(path, text) هي كتابة gen.py نفسها."""
+    recs = [r for r in published if r.get("kind") != "roundup"]
+    stories = stories_of(recs)
+    for rec in recs:
+        ar = (rec.get("langs") or {}).get("ar")
+        if not ar:
+            continue
+        write(rec["slug"] + "/index.html", R.article_page(site_dir, to_story(rec), stories))
+    write("index.html", R.home_page(site_dir, stories))
+    for name, key in R.SECTIONS:
+        write(f"qism/{key}/index.html", R.qism_page(site_dir, name, key, stories))
+    write("search.html", R.search_page(stories))
+    write("feed.xml", R.feed(stories))
+    if roundup_writer:
+        for rec in published:
+            if rec.get("kind") == "roundup":
+                roundup_writer(rec)
+    return len(recs)
