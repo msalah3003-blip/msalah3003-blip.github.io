@@ -32,7 +32,14 @@ on:
   # disabled_inactivity), then whether the file with the cron is on the default branch. The cron is the
   # last thing to suspect, not the first.
   schedule:
-    - cron: "17 * * * *"
+    # 2026-12-24: hourly at :17, and the feed was 112 minutes old when it was measured. The owner's
+    # requirement is that a story reaches the site inside 60 minutes of appearing, which an hourly
+    # clock cannot meet even when every fire lands: one build takes about seven minutes, so an hourly
+    # build leaves the feed 7-67 minutes old. Every 20 minutes puts the steady state at 20-27 minutes.
+    # GitHub's scheduler is imprecise (a fire can arrive minutes late) and this repository has
+    # measured schedule delivery failing for whole hours, which is why the workflow_run and push
+    # triggers stay: they are what carries the clock when a cron fire is missed.
+    - cron: "*/20 * * * *"
 
   # --- the reasoning that removed the cron, kept because it was a real measurement and may hold again ---
   # There is no cron here, and that is a measurement rather than a preference. Between 2026-12-13T01:18Z
@@ -140,6 +147,13 @@ jobs:
     if: github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success'
     runs-on: ubuntu-latest
     timeout-minutes: 5
+    # 2026-12-24: the window is the cadence, not a separate number. At 30 minutes a push or a
+    # workflow_run could not start a build until the feed was half an hour old, so the 20-minute cron
+    # was the only trigger that could hold a 20-minute cadence and any missed fire left a 40-minute
+    # gap. At 15 minutes a trigger that arrives early is still skipped, but a trigger that arrives
+    # late is not thrown away on top of the delay.
+    env:
+      FRESH_MINUTES: "15"
     outputs:
       go: ${{ steps.decide.outputs.go }}
     steps:
