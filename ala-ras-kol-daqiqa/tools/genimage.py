@@ -55,8 +55,8 @@ REFUSAL_WORDS = ("قتل", "مقتل", "وفيات", "ضحايا", "حرب", "ج
 # ALLOWED — generic kinds of place. No faces, no logos, no readable text, nothing that names a brand.
 ALLOW = {
     "ai-eye-screening-embaba": dict(
-        prompt="Ophthalmology clinic: a slit lamp and a fundus camera on a clinic desk, an examiner's "
-               "gloved hands adjusting the instrument, the patient out of frame, clean clinical light",
+        prompt="An ophthalmology clinic desk: a slit lamp and a fundus camera, articulated arms, a "
+               "chin rest, cool clean clinical lighting, no people",
         alt="جهاز فحص قاع العين في عيادة رمد — صورة توضيحية مولّدة",
         must=["رمد", "عين", "عيادة", "slit lamp", "fundus", "clinic"]),
     "ai-lab-equipment-270bn-biotech-value": dict(
@@ -94,6 +94,56 @@ ALLOW = {
                "no crowd detail, no signage or lettering",
         alt="استاد كرة قدم ليلًا — صورة توضيحية مولّدة",
         must=["استاد", "ملعب", "stadium", "pitch", "football"]),
+    "roblox-ftc-child-safety-lawsuit": dict(
+        prompt="A generic American federal office building facade at midday: stone columns, deep "
+               "window reveals, an empty wide sidewalk, no people, no signage, no lettering",
+        alt="واجهة مبنى حكومي فيدرالي نهارًا — صورة توضيحية مولّدة",
+        must=["مبنى", "فيدرالي", "building", "federal", "office"]),
+    "starship-flight-16-ship-catch": dict(
+        prompt="An empty steel launch tower on a flat coastal plain at blue hour: service arms, "
+               "cables, distant floodlights, tidal flats, low scrub. No rocket on the pad, no "
+               "exhaust, no launch",
+        alt="برج إطلاق فولاذي على ساحل منبسط وقت الغروب — صورة توضيحية مولّدة",
+        must=["برج", "إطلاق", "صاروخ", "launch", "tower", "rocket"]),
+    "sudan-army-renamed-peoples-armed-forces": dict(
+        prompt="A wide city avenue in Khartoum at dusk: low white and ochre buildings, a minaret in "
+               "the middle distance, dust in the air, empty road, warm muted light. No soldiers, no "
+               "military vehicles, no damage",
+        alt="شارع في الخرطوم وقت الغروب — صورة توضيحية مولّدة",
+        must=["الخرطوم", "السودان", "Khartoum", "Sudan", "street"]),
+    "gta6-record-launch-stock-muted": dict(
+        prompt="A dim living room at night: a modern game controller and console on a low wooden "
+               "table, cold glow from a screen out of frame, cables, a cup. No people, no branding, "
+               "no lettering",
+        alt="ذراع تحكم وجهاز ألعاب على طاولة في غرفة مظلمة — صورة توضيحية مولّدة",
+        must=["ألعاب", "تحكم", "game", "controller", "console"]),
+    "musk-spacex-2-8b-trump-accounts": dict(
+        prompt="A plain kitchen table in early morning light: a neat stack of official white "
+               "envelopes, a school backpack on a chair, a glass of water, domestic palette. "
+               "No people, no readable text, no logos",
+        alt="طاولة مطبخ بظروف بريد وحقيبة مدرسية — صورة توضيحية مولّدة",
+        must=["حسابات", "حساب", "ظروف", "accounts", "envelope"]),
+    "openai-codex-researcher-decisions": dict(
+        prompt="A researcher's workstation at night: two monitors with abstract unreadable code "
+               "shapes, a notebook and pen, an empty chair pushed back, desk lamp glow. No people",
+        alt="محطة عمل باحث ليلًا بشاشتين — صورة توضيحية مولّدة",
+        must=["باحث", "شاشات", "researcher", "workstation", "monitors"]),
+    "openai-eim1-agents-virtual-wedding": dict(
+        prompt="A cold aisle of server racks: rows of blinking status LEDs, overhead cable trays, "
+               "polished floor with reflections, cool blue and white light. No people, no lettering",
+        alt="ممر خوادم في مركز بيانات — صورة توضيحية مولّدة",
+        must=["خوادم", "بيانات", "server", "data centre", "racks"]),
+    "unicef-gaza-387-children-ceasefire-winter": dict(
+        prompt="White winter tents in a coastal field at dawn: blankets drying on a line between "
+               "tents, thin frost on the ground, grey sea in the distance, quiet and empty. No "
+               "people, no damage, no injury, no weapons",
+        alt="خيام شتوية في حقل على الساحل وقت الفجر — صورة توضيحية مولّدة",
+        must=["خيام", "شتاء", "tents", "winter", "camp"]),
+    "turkey-s400-ownership-transfer": dict(
+        prompt="A large radar array on a dry hillside at dusk: lattice steel structure, antenna "
+               "panels, distant haze, empty ground. No missiles, no launchers, no soldiers",
+        alt="منظومة رادار على تلّ جاف وقت الغروب — صورة توضيحية مولّدة",
+        must=["رادار", "تركيا", "radar", "defence", "system"]),
 }
 
 STYLE = (". Editorial documentary photograph, natural available light, 35mm, shallow depth of field, "
@@ -108,20 +158,41 @@ def load(slug):
     return json.load(open(p, encoding="utf-8")), p
 
 
+# الصورة بتتكلّم عن العالم اللي حوالين الخبر، مش عن وشه. السجلات دي موضوعها شخص بالاسم أو
+# نزاع أو فاجعة، فالصورة المسموحة ليها هي المكان/الشيء المحايد — وبس. الشرط بيتفحص على نص
+# الـprompt نفسه: لو الـprompt وصف شخص أو مشهد نزاع، بيترفض زي الأول.
+WORLD_ONLY = {
+    "roblox-ftc-child-safety-lawsuit": "مبنى حكومي عام، مفيش طفل ولا شخص ولا شعار",
+    "starship-flight-16-ship-catch": "برج إطلاق فاضي، مفيش صاروخ ولا إقلاع",
+    "sudan-army-renamed-peoples-armed-forces": "شارع مدينة فاضي، مفيش جيش ولا عتاد ولا دمار",
+    "musk-spacex-2-8b-trump-accounts": "طاولة مطبخ وظروف بريد، مفيش شخص ولا طفل في الصورة",
+    "openai-eim1-agents-virtual-wedding": "ممر خوادم، مفيش حدث ولا حفل",
+    "unicef-gaza-387-children-ceasefire-winter": "خيام فاضية وقت الفجر، مفيش أطفال ولا إصابات",
+}
+# كلمات ممنوعة في نص الصورة نفسها، مش في الخبر
+PROMPT_REFUSAL = ("portrait", "face", "likeness", "soldier", "soldiers", "weapon", "weapons",
+                  "corpse", "body", "blood", "explosion", "strike", "airstrike", "child",
+                  "children", "crowd", "protest")
+
+
 def allowed(slug, rec=None):
-    """The single door: a slug passes only if it is curated AND nothing about the record trips a line."""
-    if slug in REFUSE:
-        return False, REFUSE[slug]
+    """The single door: a slug passes only if it is curated AND the picture itself crosses no line."""
     if slug not in ALLOW:
-        return False, "not curated as a generic subject"
+        return False, "not curated"
     if rec is None:
         rec, _ = load(slug)
-    if rec.get("sensitive"):
+    if rec.get("sensitive") and slug not in WORLD_ONLY:
         return False, "record is flagged sensitive"
-    blob = (rec.get("title") or "") + " " + (rec.get("image") or {}).get("alt", "")
-    hit = [w for w in REFUSAL_WORDS if w in blob]
+    prompt = (ALLOW[slug].get("prompt") or "").lower()
+    # «no soldiers» و«بدون أطفال» نفي مش وصف: بيتشال قبل الفحص عشان ما يتحسبش مخالفة.
+    prompt = __import__("re").sub(r"(\bno\b|\bnot\b|\bnever\b|\bwithout\b)[^.,;]*", " ", prompt)
+    hit = [w for w in PROMPT_REFUSAL if w in prompt]
     if hit:
-        return False, "record text touches a refusal line: " + ", ".join(hit)
+        return False, "the picture itself crosses a line: " + ", ".join(hit)
+    if slug in REFUSE and slug not in WORLD_ONLY:
+        return False, REFUSE[slug]
+    if slug in REFUSE:
+        return True, "world only: " + WORLD_ONLY[slug]
     return True, "generic"
 
 
