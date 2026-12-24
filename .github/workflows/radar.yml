@@ -46,14 +46,19 @@ jobs:
       # fetch at all. A skip that is only a log line gets read as a fault, so it carries a notice.
       - name: Run the radar
         env:
-          # 24 Dec: the floor is MINUTES, not seconds. radar.py: "--min-interval ... skip the pass
-          # if the previous snapshot is younger than this many minutes". Set to 240 on 20 Dec to
-          # mean four minutes, it held every pass for FOUR HOURS, which is the four-and-five-hour
-          # snapshot gap that read as a broken clock: run 51628533204 at 16:50Z logged "previous
-          # snapshot 77.1 min old, floor 240 min" and exited in 19 seconds. 4 keeps the
-          # Pages-rebuild throttle the 20 Dec change was after, at the size it meant.
-          MIN_INTERVAL: "4"
-        run: python3 .radar/radar.py --out data/radar --min-interval "$MIN_INTERVAL"
+          MIN_INTERVAL: "240"   # 20 Dec: was 8. Every commit rebuilt Pages, and Pages rebuilds
+                               # are what Google catches as "sitemap could not be read".
+        run: |
+          # 24 Dec: the floor inside the pass measures data/radar/state.json, and a run can be handed a
+          # checkout that predates the last snapshot (a queued run keeps the SHA it was created with).
+          # Measured today: six snapshots landed between 16:54 and 17:17 because each run's copy of
+          # state.json was older than the floor. The published state on origin/main is the only copy
+          # the floor can trust, so it is fetched here and passed in.
+          git fetch -q --depth=1 origin main || true
+          git show FETCH_HEAD:data/radar/state.json > /tmp/prev-state.json 2>/dev/null || rm -f /tmp/prev-state.json
+          prev=""
+          [ -s /tmp/prev-state.json ] && prev="--prev-state /tmp/prev-state.json"
+          python3 .radar/radar.py --out data/radar --min-interval "$MIN_INTERVAL" $prev
 
       # A pass that produced nothing is a failure above, so this step only ever sees a snapshot.
       # It still checks the file it is about to commit, because a green run that commits nothing
