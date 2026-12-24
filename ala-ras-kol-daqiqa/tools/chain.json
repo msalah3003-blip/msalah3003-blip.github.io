@@ -2,22 +2,25 @@
   "site": "ala-ras",
   "base_url": "https://msalah3003-blip.github.io/ala-ras-kol-daqiqa/",
   "stamp": ".seo-stamp.json",
-  "src": "src/ala-ras",
-  "src_img": "src/ala-ras/img",
   "end_to_end": false,
-  "notes": "build.py بيمسح فولدر المخرجات كله ويعيد بناءه من شجرة المصدر (بينقل img/ وبيعيد توليد fonts/). يعني: أي خطوة بتكتب أصول (صور، لوجو) لازم تكتب في شجرة المصدر، وbuild.py بينقلها. وأي خطوة بتكتب في المخرجات (الصور في الصفحات، طبقة السيو) لازم تيجي بعده.",
+  "notes": "السلسلة مش أوتوماتيك كاملة: خطوة المحتوى (src/content.json) لسه يدوية، ومفيش سكريبت للجلب والتحليل. build.py بيرسم كل الصفحات من المحتوى ده، وبيعيد كتابة فولدر المخرجات من الأول كل مرة. [2026-12-24] tools/pictures retired: the keyword picture desk is out of the publishing path; the image gate in tools/gate_images.py is the only door for a photograph.",
   "steps": [
     {
       "name": "المحتوى",
       "manual": true,
-      "note": "src/content.json — بيتكتب بيد أو بوكيل. مفيش سكريبت للجلب والتحليل، والقرار بتاع المصادر لسه عند صاحب الموقع."
+      "note": "src/content.json — بيتكتب بيد أو بوكيل. مفيش سكريبت ليه، والقرار بتاع المصادر والجلب لسه عند صاحب الموقع."
     },
     {
-      "name": "مرشحي الصور",
-      "cmd": "python3 tools/pictures/wiki_candidates.py leads_spec.json cand/wiki.json",
+      "name": "توليد الصفحات",
+      "cmd": "python3 build.py",
+      "required": true,
+      "note": "بيرسم المقالات والأقسام والرئيسية والبحث و404 وصفحة البيانات وfeed.xml، وبيمسح فولدر المخرجات ويعيد كتابته."
+    },
+    {
+      "name": "أصول العلامة",
+      "cmd": "bash tools/make_brand.sh ala-ras",
       "required": false,
-      "skip": true,
-      "note": "أو search_commons.py plan.json cand/ — بيرشّح صور حرة الترخيص بس."
+      "note": "اللوجو وكارت المشاركة الافتراضي — بيتولّدوا تاني لو الفولدر اتمسح."
     },
     {
       "name": "اختيار الصور",
@@ -25,45 +28,19 @@
       "note": "ألواح المعاينة (sheets.py) + picks.json — اختيار بصري بشري."
     },
     {
-      "name": "بناء الصور في شجرة المصدر",
-      "cmd": "python3 tools/pictures/build_images.py picks.json {src_img}",
-      "required": false,
-      "skip": true,
-      "note": "لازم يكتب في {src_img} مش في المخرجات، عشان build.py ينقلها. الأسماء لازم تفضل <slug>-400/800/1200.webp و3:2."
-    },
-    {
-      "name": "اللوجو وكارت المشاركة في شجرة المصدر",
-      "cmd": "bash tools/make_brand.sh {src_img}",
-      "required": false,
-      "note": "لو مش موجودين، بيتولّدوا في شجرة المصدر وbuild.py بينقلهم مع img/."
-    },
-    {
-      "name": "توليد الصفحات",
-      "cmd": "python3 build.py",
-      "required": true,
-      "note": "بيمسح فولدر المخرجات ويعيد بناءه من المصدر: كل الصفحات + feed + sitemap + fonts + img. أي حاجة اتكتبت في المخرجات قبله بتضيع."
-    },
-    {
-      "name": "كتابة الصور في الصفحات",
-      "cmd": "python3 tools/pictures/rewrite_pages.py {site}",
-      "required": false,
-      "skip": true,
-      "note": "بعد build.py لأنه بيعدّل HTML المرسوم (figure + سطر الحقوق). قبل طبقة السيو عشان البيانات المنظّمة تاخد الصورة الصح."
-    },
-    {
       "name": "طبقة السيو",
-      "cmd": "python3 tools/build_seo.py --site {site} --base-url {base_url} --compose --strict --stamp {stamp}",
+      "cmd": "python3 tools/build_seo.py --site ala-ras --base-url {base_url} --compose --strict --stamp {stamp}",
       "required": true,
-      "note": "بعد build.py، لأنه بيعدّل الـhead المرسوم ويرجّع صفحات من نحن/اتصل بنا/الكاتب اللي build.py بيمسحها."
+      "note": "--compose بيرجّع صفحات من نحن واتصل بنا والكاتب اللي build.py بيمسحها، على القالب الجديد."
     },
     {
       "name": "الفحص",
-      "cmd": "python3 tools/check_seo.py --site {site} --base-url {base_url}",
+      "cmd": "python3 tools/check_seo.py --site ala-ras --base-url {base_url}",
       "required": true
     },
     {
       "name": "بوّابة النشر",
-      "cmd": "python3 tools/verify_stamp.py --site {site} --stamp {stamp}",
+      "cmd": "python3 tools/verify_stamp.py --site ala-ras --stamp {stamp}",
       "required": true,
       "note": "بتمنع النشر لو أي صفحة اتغيّرت بعد السيو."
     }
