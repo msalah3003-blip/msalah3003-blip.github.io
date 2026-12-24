@@ -221,6 +221,21 @@ def check_all():
                     r["status"] = "verbatim_stored" if (r.get("kind") != "body") else "body_clean_stored"
                     r["stored_from"] = old_row.get("status")
                     r["note"] = "الحكم المتحقّق محفوظ من فحص سابق قدر يفتح المصدر؛ الفحص ده ما قدرش"
+    # الحكم الأفضل ما بيتكتبش عليه حكم أضعف: لو الفحص ده ما قدرش يفتح أي مصدر
+    # (صفر حكم متحقّق) والملف المخزّن فيه أحكام متحقّقة، الملف بيفضل زي ما هو.
+    _stored_good = 0
+    try:
+        _prev = json.load(open(out, encoding="utf-8"))
+        _stored_good = sum(1 for r in _prev if r.get("status") in
+                           ("verbatim", "verbatim_evidence", "body_clean", "translated_skip"))
+    except Exception:
+        _stored_good = 0
+    _new_good = sum(1 for r in rows if r.get("status") in
+                    ("verbatim", "verbatim_evidence", "body_clean", "translated_skip"))
+    if _stored_good and not _new_good:
+        print("ALARM: الفحص ما قدرش يفتح أي مصدر (%d صف) والملف المخزّن فيه %d حكم متحقّق — مش بيكتب فوقه"
+              % (len(rows), _stored_good))
+        return rows
     if not rows:
         # صفر أحكام والسجلات موجودة = الفاحص ما شافش السجلات، مش إن مفيش اقتباسات.
         # منكتبش ملف فاضي فوق ملف سليم، ونقولها بصوت عالي.
