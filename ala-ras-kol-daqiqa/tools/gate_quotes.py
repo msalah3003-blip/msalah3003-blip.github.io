@@ -1,0 +1,43 @@
+#!/usr/bin/env python3
+# -*- coding: utf-8 -*-
+"""gate_quotes.py — same gate the repo runs: a quote that is not in its cited page blocks publishing.
+
+Runs tools/quotecheck.py (the repo's own checker, paths adapted) and exits 1 when any record is
+NOT_FOUND, unverified_fetch or BODY_OVERLAP. gen.py does exactly this inside the repo, so the
+local cycle now measures with the same ruler instead of a weaker one.
+
+    python3 tools/gate_quotes.py
+"""
+import json
+import os
+import subprocess
+import sys
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+ROOT = os.path.dirname(HERE)
+BAD = ("NOT_FOUND", "unverified_fetch", "BODY_OVERLAP")
+
+
+def main():
+    r = subprocess.run([sys.executable, os.path.join(HERE, "quotecheck.py")],
+                       capture_output=True, text=True, timeout=900)
+    # فاحص بيقع مش فاحص ناجح: لو الملف مش اتكتب من جديد، البوّابة بتقف بدل ما تقرا حكم قديم
+    if r.returncode not in (0, 1):
+        print("  ✗ فاحص الاقتباس وقع: " + (r.stderr or r.stdout or "")[-300:])
+        return 1
+    audit = os.path.join(ROOT, "data", "quote-audit.json")
+    if not os.path.exists(audit):
+        print("  ! مفيش data/quote-audit.json — الفحص ما اشتغلش")
+        return 1
+    rows = json.load(open(audit, encoding="utf-8"))
+    bad = [x for x in rows if x.get("status") in BAD]
+    for x in bad:
+        kind = x.get("kind") or "quote"
+        extra = (" run=%s" % x["longest_run"]) if kind == "body" else ""
+        print("  ✗ %-14s %-46s %-2s %s%s" % (x["status"], x["slug"][:46], x["lang"], kind, extra))
+    print("  · %d فحص · %d مشكلة" % (len(rows), len(bad)))
+    return 1 if bad else 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())
