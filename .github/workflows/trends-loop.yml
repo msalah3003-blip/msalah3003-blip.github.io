@@ -174,10 +174,28 @@ jobs:
           token = os.environ.get("GITHUB_TOKEN") or ""
           repo = os.environ.get("GITHUB_REPOSITORY") or ""
           alarm = float(os.environ.get("ALARM_MINUTES") or 45)
-          req = urllib.request.Request(
-              "https://api.github.com/repos/%s/contents/data/trends/latest.json?ref=main" % repo,
-              headers={"Authorization": "Bearer %s" % token, "Accept": "application/vnd.github.raw"})
-          d = json.loads(urllib.request.urlopen(req, timeout=25).read())
+
+          # 24 Dec: this read used the contents API and crashed the whole run when it answered with
+          # anything but a body - run 2's watchdog died at urlopen with a Traceback, so the one step
+          # that exists to say "the feed is stale" said nothing and turned a healthy run red. The
+          # raw file needs no token and no quota, so it is tried first; the API is the fallback; and
+          # if neither answers, that is a warning about the check, not a verdict about the feed.
+          body = None
+          for url, hdr in (("https://raw.githubusercontent.com/%s/main/data/trends/latest.json" % repo, {}),
+                           ("https://api.github.com/repos/%s/contents/data/trends/latest.json?ref=main" % repo,
+                            {"Authorization": "Bearer %s" % token,
+                             "Accept": "application/vnd.github.raw"})):
+              try:
+                  req = urllib.request.Request(url, headers=hdr)
+                  body = urllib.request.urlopen(req, timeout=25).read()
+                  break
+              except Exception as exc:  # noqa: BLE001
+                  print("could not read the feed from %s: %s" % (url.split("/")[2], type(exc).__name__))
+          if body is None:
+              print("::warning title=Watchdog blind::the feed could not be read for the age check, so nothing is claimed about its age")
+              raise SystemExit(0)
+
+          d = json.loads(body)
           t = datetime.datetime.fromisoformat(str(d.get("generated_at")).replace("Z", "+00:00"))
           if t.tzinfo is None:
               t = t.replace(tzinfo=datetime.timezone.utc)
