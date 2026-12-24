@@ -232,3 +232,20 @@ deployed at 21:13Z. Removed again, and now `gen.py` fails the build if `abscloud
 `.html`/`.js` — proven by injecting one and watching the build refuse (1 of 63, exit 1), then clean (0 of 62).
 Social Bar, native, slots and the counter are untouched.*
 
+## ١٤) درس قائم · Standing lesson: a rule in the same file that injects the thing is not a check
+
+اللي اتقال بالقياس الليلة، ومش رأي: البوبندر كان له «guard» مكتوب — تأخير ١٥ ثانية، قايمة مسارات مستثناة،
+`localStorage` بمفتاح يومي — كله في **نفس الملف** اللي بيحقن السكريبت. النتيجة إن الصفحة المخدومة كانت
+بتحمّل `abscloud.org` على الرئيسية ومقال وصفحة «عن الموقع»، والـguard بيقول إنه شغال.
+
+**القاعدة:** الحارس اللي بيحمي من حاجة، لازم يقرا **المخرَج** ويقع لو لقى الحاجة، ويفضل برّه الملف اللي
+بيرسمها. حارس جوه نفس الملف بيتكتب مرة، وبعدها بيتعدّى في أول كوميت من نسخة قديمة — لأن محدش بيقيسه.
+
+**الشكل اللي بيشتغل:** عدّاد على المخرَج بعد البناء + كود خطأ لو العدّاد مش صفر + إثبات إنه بيقع فعلًا
+(حقن واحد → وقع؛ شيله → عدّى). الحارس اللي عمره ما وقع في اختبار هو زينة، مش حارس.
+
+*Measured, not argued: the popunder had a guard — delay, path list, daily key — written in the same file that
+injected it, and the served site still carried it on three pages. A guard must read the output and fail on it,
+and live outside the file that draws the thing. Prove it fires: inject one, watch it fail, remove it, watch it
+pass.*
+
