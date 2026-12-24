@@ -73,7 +73,7 @@ jobs:
         run: |
           set -e
           git config user.name "عالم واحد"
-          git config user.email "m.salah3003@gmail.com"
+          git config user.email "صفحة التواصل"
           git add android/app/src/main/assets/index.html
           if git diff --cached --quiet; then echo "nothing to commit"; exit 0; fi
           git commit -m "One queue screen with per-platform copy rows, and eight screens wired in المزيد"
