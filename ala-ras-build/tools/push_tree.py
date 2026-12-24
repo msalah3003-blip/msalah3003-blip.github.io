@@ -199,7 +199,7 @@ def main():
     # The workflow only builds on data/trends/latest.json and editorial/**. Anything else —
     # tools/, img/, share/, style.css — lands and is never rendered, so dispatch explicitly.
     outside = [e["path"] for e in entries
-               if not e["path"].startswith("ala-ras-kol-daqiqa/editorial/")]
+               if not e["path"].startswith("ala-ras-build/editorial/")]
     if outside and st in (200, 201):
         dst, _ = call("POST", "/actions/workflows/ala-ras-kol-daqiqa.yml/dispatches", token,
                       {"ref": BRANCH})
