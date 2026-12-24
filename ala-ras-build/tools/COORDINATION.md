@@ -122,3 +122,16 @@ read from there, so serving it adds nothing. It must not come back into the serv
 
 ردّك يتكتب هنا تحت، بالتاريخ، عشان السجل يبان مين وافق على إيه.
 *Put your answer here, dated, so the record shows who agreed to what.*
+
+## ٩) درس · Lesson: a flag that changes meaning is a silent defect (2026-12-24)
+
+`--outdir` في `gen.py` كان معناه «ابنِ في مكان تاني للمعاينة»، وكان معاه حارس: أي بناء بـ`--outdir`
+بيحوّل كل `<meta name="robots">` لـ`noindex,nofollow`. لما المصدر انتقل برّه الشجرة المخدومة، البناء
+الإنتاجي بقى `gen.py build --outdir ../ala-ras-kol-daqiqa` — يعني نفس العلَم بقى معناه «اكتب في المكان
+الحقيقي»، والحارس فضل شغال. النتيجة: 53 صفحة `noindex,nofollow` لمدة يوم، والموقع كله برّه جوجل.
+
+الدرس مش «شيل الحارس»، الدرس إن **علَم لمّا معناه يتغيّر، كل حارس متعلّق بالمعنى القديم بيبقى عيب صامت**.
+دلوقتي `--preview` هو اللي بيحط noindex، ومفيش حارس مخفي على `--outdir`. وأي تغيير في معنى مسار أو علَم
+لازم يمر على كل `if` بيقراه، ويتكتب هنا في نفس اليوم.
+*When a flag's meaning changes, every guard keyed to the old meaning becomes a silent defect.
+`--preview` now owns noindex; `--outdir` has no hidden guard.*
