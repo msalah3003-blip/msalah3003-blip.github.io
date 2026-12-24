@@ -2250,8 +2250,11 @@ def cmd_build(args):
     OUTDIR = getattr(args, "outdir", "") or ""
     PREVIEW = bool(getattr(args, "preview", False))
     TEMPLATE = getattr(args, "template", "old") or "old"
+    # فحص الاقتباس ما بيتشغّلش جوه البناء: البناء بيقرا الملف اللي الدورة كتبته في بيئة
+    # بتعرف تفتح المصادر. تشغيله هنا كان بيمسح الأحكام المتحقّقة ويكتب مكانها
+    # unverified_fetch، لأن الـrunner بياخد 403 من مواقع كتير.
     if not getattr(args, "no_quotecheck", False):
-        aud = load_quote_audit(run=True)
+        aud = load_quote_audit(run=bool(getattr(args, "quotecheck", False)))
         if aud:
             bad = [k for k, v in aud.items() if v == "NOT_FOUND"]
             print("quote audit: %d checked, %d not verbatim%s"
@@ -2680,6 +2683,8 @@ def main():
     ap.add_argument("--feed", default=os.path.join(HERE, "..", "data", "trends", "latest.json"))
     ap.add_argument("--only", default="")
     ap.add_argument("--outdir", default="")
+    ap.add_argument("--quotecheck", action="store_true",
+                    help="شغّل فحص الاقتباس جوه البناء (الافتراضي: البناء بيقرا ملف الدورة)")
     ap.add_argument("--preview", action="store_true",
                     help="noindex كل صفحة — للمعاينة بس، ممنوع على الموقع الحقيقي")
     ap.add_argument("--template", default="old", choices=["old", "new"])
