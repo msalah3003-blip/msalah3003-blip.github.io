@@ -36,6 +36,8 @@
 - 2026-12-24 · وكيل المحتوى · terms.html وdisclaimer.html اتعملوا في pages_src + pages.json · بقوا ٢٠٠ على المخدوم وظاهرين في الـsitemap
 - 2026-12-24 · وكيل المحتوى · الملف ده اتعمل · tools/COORDINATION.md
 
+- 2026-12-24 · وكيل النشر (على رأس كل دقيقة) · بنية النشر والبوّابات: push_tree (بصمات + retry على الفرع، مفيش force)، gate_credits (تحقق الترخيص والمؤلف من كومنز + كاش 30 يوم)، gate_images (كريدت بلا صورة = فشل)، quotecheck (body_unchecked)، audit_site (بند الملكية + مراجعة الزمن)، cron للبناء، ترتيب الأرشيف، terms/disclaimer/editorial-method/credits، وإزالة الإيميل من dawak وshop (62 ملف) · ala-ras-kol-daqiqa/tools/**, src/pages/**, site/**
+
 ---
 
 ## ٤) قواعد المحتوى المتفق عليها · Agreed content rules
@@ -44,3 +46,17 @@
 - `alt` بيوصف الصورة نفسها، مش الخبر. الكابشن «صورة توضيحية». الكريدت والمصدر في `credits.html` وأسفل الصورة. · *`alt` describes the picture, caption is «صورة توضيحية», credit and source live in `credits.html`.*
 - إيميل m.salah3003@gmail.com ممنوع يظهر في أي صفحة، ولا في السكيمة، ولا في الفوتر. · *That address must not appear on any page, in schema, or in the footer.*
 - مفيش محتوى مكرر حرفي بين الموقع والمدونة: المدونة هي الأصل (canonical)، والموقع بيشاور عليها. · *No verbatim duplication between site and blog: the blog is canonical, the site points to it.*
+
+---
+
+## ٥) بنود مفتوحة · Open items (disagreements on the record)
+
+- **2026-12-24 · الصور المولّدة.** الملف ده بيمنع الصور المولّدة. صاحب الموقع قال بالعكس النهاردة
+  بكلامه: مفيش لوحات، وكل خبر له صورة مولّدة، والليبل ظاهر. 16 صورة مولّدة منشورة على الموقع
+  حاليًا، ومش هتتشال لحد ما يقرر. الملف ما اتغيّرش؛ الخلاف مسجّل هنا.
+  *Generated images: this file forbids them; the owner said the opposite today (no plates, every story gets a generated image, labelled). 16 are live. Not removed, rule not changed — the disagreement is recorded.*
+
+- **2026-12-24 · canonical.** الملف بيقول إن المدونة هي الأصل والموقع بيشاور عليها. ده مقلوب:
+  الموقع هو الأصل (canonical على صفحات الموقع)، والمدونة نسخة بتشاور على الموقع. غير كده جوجل
+  بيفهرس النسخة ويحسب الموقع مكرر. مش هنغيّر تاجات المدونة من هنا؛ البند مفتوح لحد ما يتحسم.
+  *Canonical: the site is canonical and the blog mirrors it with a canonical pointing at the site. Left open until decided.*
