@@ -362,3 +362,48 @@ Sitemap: https://msalah3003-blip.github.io/ala-ras-kol-daqiqa/sitemap.xml
 من غير ده، أي حد بيقرا `status.json` هيشوف ٤٩ وهو فاكر إن الطابور واقف — وده اللي حصل فعلاً وضيّع وقت.
 
 **والسؤال الحقيقي اللي بيفضل مفتوح:** ١٧٢ مرشح في الطابور مقابل ٨ سجلات في اليوم. **١٦٤ مرشح راحوا فين؟** ده اللي `dropped` هيجاوبه، مش أي حاجة تانية.
+
+### ١٢. أعلى أولوية على الموقع: مكان الإعلان فاضي (20:22)
+
+**المقاس على المخدوم:** `/ala-ras-kol-daqiqa/` · الرئيسية · ٣ صفحات أخبار · ٣٢ صفحة فيها `<div class="slot">` — **صفر وسم إعلاني في كلهم**. المدونة فيها AdSense شغال (`ca-pub-3196295792867801`). يعني الموقع بياخد زيارات وصفر عائد.
+
+**السبب — `ala-ras-build/tools/render_design.py` سطر 401:**
+```python
+prose.append('<aside aria-label="إعلان" class="ad"><span class="lab">إعلان</span>'
+             '<div class="slot" aria-hidden="true"></div></aside>')
+```
+المكان موجود، فاضي، ومخفي بـ`aria-hidden`. كود Adsterra الحقيقي موجود في `gen.py` (`article_ad()`، سطر 1846، المفتاح `8447dd9fe112fc63f9d6cfebd56a6566`) — بس الريندرر اللي بيبني الصفحات فعلاً هو `render_design.py`، ومش بينده عليه.
+
+**المطلوب:**
+```python
+AD_KEY = "8447dd9fe112fc63f9d6cfebd56a6566"   # نفس مفتاح gen.py:1819 — Adsterra 300x250
+...
+            else:
+                prose.append(
+                    '<aside aria-label="إعلان" class="ad"><span class="lab">إعلان</span>'
+                    '<div class="slot">'
+                    '<script type="text/javascript">'
+                    "atOptions = {'key' : '%s', 'format' : 'iframe', 'height' : 250, 'width' : 300, 'params' : {}};"
+                    '</script>'
+                    '<script type="text/javascript" src="//www.highperformanceformat.com/%s/invoke.js"></script>'
+                    '</div></aside>' % (AD_KEY, AD_KEY))
+```
+- **شيل `aria-hidden="true"`** — إعلان حقيقي مش محتوى مخفي.
+- **سيب** حارس الصفحات الحساسة (`a.get('sensitive')`) زي ما هو — ده صح.
+- **الرئيسية مفيهاش `slot` خالص** — محتاجة واحد فوق الطية.
+- **التحقق:** بعد النشر، الصفحة المخدومة لازم تحتوي `atOptions` والمفتاح. مش قبل كده.
+
+### ١٣. `al-aqeedah`: ٤ بلوكات مش بتتقرا — و`ad tag guard` أحمر على كل push
+
+`al-aqeedah/index.html` سطور **41 · 113 · 138 · 167**:
+```js
+atOptions = {{ 'key' : '8ea432186d9eb9fa57b73ae557cb0fe2', 'format' : 'iframe', 'height' : 90, 'width' : 728, 'params' : {{}} }};
+```
+أقواس مضاعفة — `.format()` سابها في الـHTML. الصح `{` و`{}`.
+
+**الملف ده وحده من ١٣٣٠ ملف HTML** فيه الغلطة: شغّلت `tools/check_script_tags.py` على شجرة main كاملة → ١٣٣٠ ملف، **٤ مشاكل، كلهم في الملف ده**. النتيجة: ٤ مساحات إعلانية ميتة، والحارس بيفشل على **كل** push في الريبو كله.
+
+### ١٤. قاعدتين دائميتين
+
+1. **الإعلان جزء من فحص الصحة.** أي صفحة بترجع ٢٠٠ ومفيهاش وسم إعلاني = عيب يتسجل، مش اختيار. بدأت أقيسه في الفحص اليومي وهيتسجل في التقرير.
+2. **إنذار بيضرب كل مرة = إنذار ميت.** `ad tag guard` فشل على كل push بسبب ملف واحد في خاصية تانية. الفشل لازم يبان في مكانه، مش يلوّن كل الـruns أحمر — وإلا الفشل الحقيقي مش هيبان.
