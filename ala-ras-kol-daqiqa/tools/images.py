@@ -24,7 +24,7 @@ from PIL import Image, ImageFilter, ImageOps
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
 API = "https://commons.wikimedia.org/w/api.php"
-UA = "AlaRasPictureDesk/1.0 (https://msalah3003-blip.github.io/ala-ras-kol-daqiqa/; m.salah3003@gmail.com)"
+UA = "AlaRasPictureDesk/1.0 (https://msalah3003-blip.github.io/ala-ras-kol-daqiqa/)"
 WIDTHS = (1200, 800, 400)
 RATIO = 3 / 2
 
