@@ -2617,9 +2617,12 @@ def cmd_status(args):
                  "feed": feed.get("generated_at"),
                  "candidates_in": q.get("candidates_in"),
                  "passed_ar": q.get("passed_ar"),
-                 # عدد الصفحات اللي ما كانتش موجودة قبل الجولة، مش حجم المتن كله.
-                 "published": len([r for r in pages
-                                   if (r.get("published_at") or "")[:10] == today])})
+                 # العدد ده مش "اللي اتنشر في الجولة" ومش "اللي ما كانش موجود قبلها":
+                 # هو مجموع الصفحات المنشورة النهاردة كلها، بيتحسب من السجلات في كل بناء،
+                 # فبيفضل زي ما هو لو الجولة ما ضافتش حاجة. الاسم بيقول كده.
+                 "published_today": len([r for r in pages
+                                         if (r.get("published_at") or "")[:10] == today]),
+                 "pages_total": len(pages)})
     story_pages = [r for r in pages if r.get("kind") != ROUNDUP_KIND]
     roundup_pages = [r for r in pages if r.get("kind") == ROUNDUP_KIND]
     depth_rows = depth_ledger(story_pages)
