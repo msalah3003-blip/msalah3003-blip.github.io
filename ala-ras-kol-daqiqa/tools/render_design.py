@@ -551,6 +551,28 @@ def notfound_page(present=None, site=None):
             + footer(prefix, present))
 
 
+def doc_page(page, site=None, present=None):
+    """صفحة نصية (الخصوصية وغيرها) على تصميم الموقع: .doc و .head، مش قالب قديم لوحده."""
+    prefix = ''
+    stories = []
+    body = []
+    for sec in page.get("sections") or []:
+        body.append(f'<h2>{esc(sec.get("h") or "")}</h2>')
+        for para in sec.get("p") or []:
+            body.append(f'<p>{esc(para)}</p>')
+    return (head(prefix, f'{page["title"]} · {SITE_NAME}', page.get("lead") or page["title"])
+            + '</head>\n<body>\n' + f'<a class="skip" href="#main">تخطى إلى المحتوى</a>'
+            + top(prefix, datetime.now(CAIRO))
+            + mast(prefix, datetime.now(CAIRO), live_pages(site), small=True)
+            + nav(prefix, '', present)
+            + f'<main id="main"><div class="wrap"><div class="doc"><div class="head">'
+              f'<span class="kick">{esc(page.get("kicker") or "عن الموقع")}</span>'
+              f'<h1>{esc(page["title"])}</h1>'
+              f'<p class="dek">{esc(page.get("lead") or "")}</p></div>'
+              f'<div class="prose">{"".join(body)}</div></div></div>'
+            + footer(prefix, present))
+
+
 def data_page(stories, site=None):
     """أرقام التحرير — كل رقم محسوب من الصفحات المنشورة، مش رقم مكتوب بالإيد."""
     prefix = ''

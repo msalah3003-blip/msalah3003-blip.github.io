@@ -2278,6 +2278,19 @@ def cmd_build(args):
     for rec in recs:
         problems, langs = gate_record(rec, queue)
         rec["_langs_ok"] = [c for c, bad in langs.items() if not bad]
+        # صفحة موجودة على الشجرة = صفحة بتتخدم للقارئ. البوّابة بتحكم الصفحات الجديدة،
+        # مش بتسيب صفحة حيّة بقوالب قديمة. اللي فشل بيتسجّل تحذير وبيفضل في قايمة الشغل.
+        if (problems or not rec["_langs_ok"]) and os.path.isdir(
+                os.path.join(HERE, OUTDIR, rec.get("slug") or "")):
+            image_warnings.append({"slug": rec.get("slug"),
+                                   "problem": "live_page_below_gate:" + ",".join(
+                                       [x.split(":")[0] for x in problems]
+                                       + [x.split(":")[0] for bad in langs.values() for x in bad]),
+                                   "url": (rec.get("image") or {}).get("src") or ""})
+            if "ar" in (rec.get("langs") or {}):
+                rec["_langs_ok"] = ["ar"]
+                published.append(rec)
+                continue
         if problems or not rec["_langs_ok"]:
             # A live page keeps its URL. A rotted image or a body shorter than the
             # floor is reported loudly, but unpublishing a live page is worse than
@@ -2394,6 +2407,18 @@ def cmd_build(args):
     write("index.html", (render_new.home_html(published, site_dir, stamp)
                           if render_new is not None else render_board(published, stamp, stats)))
     write("about.html", render_about(published, stats))
+    # الصفحات النصية (الخصوصية وغيرها) بتترسم على تصميم الموقع، من src/pages/*.json
+    try:
+        import render_design as _RD
+        _pdir = os.path.join(HERE, "..", "src", "pages")
+        if os.path.isdir(_pdir):
+            for _fn in sorted(os.listdir(_pdir)):
+                if _fn.endswith(".json"):
+                    _pg = json.load(open(os.path.join(_pdir, _fn), encoding="utf-8"))
+                    write(_pg["slug"], _RD.doc_page(_pg, site_dir,
+                                                    {r.get("section") for r in published}))
+    except Exception as _e:
+        print("doc pages skipped:", _e)
     write("feed.xml", render_feed(published))
     write("sitemap.xml", render_sitemap(published))
     if not OUTDIR:

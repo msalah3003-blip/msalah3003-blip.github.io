@@ -1,0 +1,182 @@
+#!/usr/bin/env python3
+# -*- coding: utf-8 -*-
+"""audit_site.py — فحص يومي للموقع المخدوم، مش للبناء اللي كان نفسه ناجح.
+
+الفحص ستة بنود ثابتة على كل صفحة بتتخدم للقارئ:
+  1. التصميم: الصفحة بتحمل ماركب وستايل النهاردة (مقيس من الملف اللي بيتخدم، مش من نيّة البناء).
+  2. الطول: كل سجل بيعدّي حد الباني (1000 حرف).
+  3. اللينكات والصور: كل لينك داخلي بيرجّع ملف موجود، وكل صورة موجودة.
+  4. الصورة: كل خبر له نتيجة صورة، والمولّدة ليها ليبلها في الصفحة نفسها.
+  5. القسم: كل سجل في القسم اللي بيقولته الصفحة، والقسم موجود.
+  6. الاتفاق: العداد في الترويسة = عدد صفحات المقالات = عددهم في الخريطة.
+
+بيصلّح اللي يقدر: صفحة بقوالب قديمة بيترسم تاني، والخريطة وصفحة الأرقام بيتبنوا تاني.
+اللي مش بيقدر (سجل قصير = إعادة كتابة) بيتحط في قايمة الشغل، وبيتبلّغ عنه.
+
+    python3 tools/audit_site.py            # فحص + إصلاح اللي يتصلّح
+    python3 tools/audit_site.py --check    # فحص بس
+"""
+import argparse
+import glob
+import json
+import os
+import re
+import subprocess
+import sys
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+ROOT = os.path.dirname(HERE)
+SITE = os.path.join(ROOT, "site")
+FLOOR = 1000
+KEEP = {"qism", "author", "img", "fonts", "share", "tools", "data", "editorial", "docs",
+        "assets", "screenshots", "preview"}
+
+# كل نوع صفحة له ماركبه: المقالة .ahead/.abody، القسم .sechero، والصفحات الثابتة هيكل الترويسة.
+DESIGN_MARKS = {
+    "home": ('ala-extra.css', 'class="cover', 'class="coverlines', 'class="log', 'motion.js'),
+    "article": ('ala-extra.css', 'class="ahead', 'class="abody', 'motion.js'),
+    "section": ('ala-extra.css', 'class="sechero', 'motion.js'),
+    "static": ('ala-extra.css', 'class="mast', 'motion.js'),
+}
+
+
+def pages():
+    """(rel, path, kind) لكل صفحة بتتخدم."""
+    out = []
+    if os.path.exists(os.path.join(SITE, "index.html")):
+        out.append(("index.html", os.path.join(SITE, "index.html"), "home"))
+    for name in sorted(os.listdir(SITE)):
+        full = os.path.join(SITE, name)
+        if os.path.isdir(full) and name not in KEEP and not name.startswith("."):
+            idx = os.path.join(full, "index.html")
+            if os.path.exists(idx):
+                out.append((name + "/index.html", idx, "article"))
+        elif os.path.isfile(full) and name.endswith(".html") and name != "index.html":
+            out.append((name, full, "static"))
+    for name in sorted(os.listdir(os.path.join(SITE, "qism"))) if os.path.isdir(os.path.join(SITE, "qism")) else []:
+        idx = os.path.join(SITE, "qism", name, "index.html")
+        if os.path.exists(idx):
+            out.append(("qism/%s/index.html" % name, idx, "section"))
+    return out
+
+
+def read(p):
+    return open(p, encoding="utf-8").read()
+
+
+def audit():
+    problems = []   # (code, rel, detail) — مايتصلّحش لوحده
+    fixable = []    # (code, rel, detail) — يتصلّح بإعادة رسم
+    rows = pages()
+    # 1. design
+    stale = []
+    for rel, path, kind in rows:
+        html = read(path)
+        marks = DESIGN_MARKS.get(kind, DESIGN_MARKS["article"])
+        miss = [m for m in marks if m not in html]
+        if miss:
+            stale.append(rel)
+            fixable.append(("stale_design", rel, "ناقص: " + ", ".join(miss)))
+    # 2. depth + 5. section
+    secmap = {}
+    for p in sorted(glob.glob(os.path.join(ROOT, "src", "editorial", "*.json"))):
+        rec = json.load(open(p, encoding="utf-8"))
+        ar = (rec.get("langs") or {}).get("ar") or {}
+        n = sum(len(x or "") for x in (ar.get("body") or []))
+        secmap[rec["slug"]] = rec.get("field")
+        if n < FLOOR:
+            problems.append(("depth_floor", rec["slug"], "%d/%d حرف — إعادة كتابة" % (n, FLOOR)))
+    # 3. links + images on every page
+    for rel, path, kind in rows:
+        html = read(path)
+        base = os.path.dirname(path)
+        for href in set(re.findall(r'href="([^"#:]+\.(?:html|xml)|[^"#:]+/)"', html)):
+            if href.startswith(("http", "mailto", "//")):
+                continue
+            tgt = os.path.normpath(os.path.join(base, href))
+            if not os.path.exists(tgt):
+                problems.append(("broken_link", rel, href))
+        for src in set(re.findall(r'src="([^":]+\.(?:webp|png|jpg|svg))"', html)):
+            if src.startswith("http"):
+                continue
+            tgt = os.path.normpath(os.path.join(base, src))
+            if not os.path.exists(tgt):
+                problems.append(("broken_image", rel, src))
+    # 4. picture outcome + label
+    for rel, path, kind in rows:
+        if kind != "article":
+            continue
+        slug = rel.split("/")[0]
+        rec_p = os.path.join(ROOT, "src", "editorial", slug + ".json")
+        if not os.path.exists(rec_p):
+            continue
+        rec = json.load(open(rec_p, encoding="utf-8"))
+        img = rec.get("image") or {}
+        if not img.get("src"):
+            problems.append(("no_picture", slug, "مفيش صورة ولا لوحة"))
+            continue
+        if img.get("generated"):
+            html = read(path)
+            if "صورة مولّدة بالذكاء الاصطناعي" not in html:
+                problems.append(("missing_gen_label", slug, "الصورة مولّدة والليبل مش في الصفحة"))
+    # 6. agreement
+    home = read(os.path.join(SITE, "index.html"))
+    m = re.search(r"(\d+) صفحة</b> في هذا العدد", home)
+    counter = int(m.group(1)) if m else -1
+    arts = [r for r, p, k in rows if k == "article"]
+    sm_path = os.path.join(SITE, "sitemap.xml")
+    sm = 0
+    if os.path.exists(sm_path):
+        locs = re.findall(r"<loc>([^<]+)</loc>", read(sm_path))
+        # الجذر نفسه صفحة رئيسية مش مقال، وبيتشال من العدّ
+        sm = len([u for u in locs if re.search(r"/[^/]+/$", u)
+                  and "/qism/" not in u and "/author/" not in u
+                  and u.rstrip("/").split("/")[-1] != "ala-ras-kol-daqiqa"])
+    if counter != len(arts):
+        problems.append(("counter_mismatch", "index.html", "%d في العداد · %d صفحة" % (counter, len(arts))))
+    if sm != len(arts):
+        problems.append(("sitemap_mismatch", "sitemap.xml", "%d في الخريطة · %d صفحة" % (sm, len(arts))))
+    return rows, problems, fixable, stale
+
+
+def fix(stale):
+    if not stale:
+        return False
+    print("  · إعادة رسم %d صفحة بقوالب قديمة" % len(stale))
+    subprocess.run([sys.executable, os.path.join(HERE, "from_editorial.py")], cwd=ROOT,
+                   capture_output=True)
+    r = subprocess.run([sys.executable, os.path.join(HERE, "render.py"), "--site", SITE,
+                        "--content", os.path.join(ROOT, "src", "content.json"), "--force"],
+                       cwd=ROOT, capture_output=True, text=True)
+    if r.returncode != 0:
+        print("  ✗ إعادة الرسم فشلت: " + (r.stderr or "")[-200:])
+        return False
+    return True
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--check", action="store_true")
+    a = ap.parse_args()
+    rows, problems, fixable, stale = audit()
+    if fixable and not a.check and fix(stale):
+        rows, problems, fixable, stale = audit()
+    print("  · %d صفحة مفحوصة · %d مشكلة · %d صفحة قديمة التصميم"
+          % (len(rows), len(problems), len(stale)))
+    by_code = {}
+    for code, rel, detail in problems:
+        by_code.setdefault(code, []).append((rel, detail))
+    for code in sorted(by_code):
+        items = by_code[code]
+        print("  ✗ %-20s %d — %s" % (code, len(items),
+                                     "; ".join("%s (%s)" % (r, d) for r, d in items[:4])))
+    out = os.path.join(ROOT, "data", "audit")
+    os.makedirs(out, exist_ok=True)
+    json.dump({"pages": len(rows), "problems": problems, "stale": stale},
+              open(os.path.join(out, "latest.json"), "w", encoding="utf-8"),
+              ensure_ascii=False, indent=1)
+    return 1 if problems else 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

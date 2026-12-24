@@ -546,6 +546,12 @@ def main():
     open(os.path.join(site, 'search.html'), 'w', encoding='utf-8').write(D.search_page(stories, present, site))
     open(os.path.join(site, '404.html'), 'w', encoding='utf-8').write(D.notfound_page(present, site))
     open(os.path.join(site, 'data.html'), 'w', encoding='utf-8').write(D.data_page(stories, site))
+    pagesdir = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), 'src', 'pages')
+    if os.path.isdir(pagesdir):
+        for fn in sorted(os.listdir(pagesdir)):
+            if fn.endswith('.json'):
+                page = json.load(open(os.path.join(pagesdir, fn), encoding='utf-8'))
+                open(os.path.join(site, page['slug']), 'w', encoding='utf-8').write(D.doc_page(page, site, {a['section'] for a in stories}))
     open(os.path.join(site, 'feed.xml'), 'w', encoding='utf-8').write(feed(stories))
 
     json.dump(state, open(args.state, 'w', encoding='utf-8'), ensure_ascii=False, indent=1)

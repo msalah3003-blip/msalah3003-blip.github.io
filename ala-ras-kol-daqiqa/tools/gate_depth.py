@@ -28,7 +28,6 @@ MIGRATION = {
     "ramp-3b-round-78b-valuation", "roblox-ftc-child-safety-lawsuit",
     "sisi-end-evening-school-shifts-2029", "starship-flight-16-ship-catch",
     "waraq-ai-safety-videos-egypt", "wfp-yemen-malnutrition-generation",
-    "mohamed-mounir-death-aswan", "nadella-ai-lowers-cyberattack-barrier",
 }
 
 
