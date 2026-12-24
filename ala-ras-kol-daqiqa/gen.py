@@ -1277,12 +1277,33 @@ def load_quote_audit(run=False):
     """Verbatim-quote audit: {slug,lang -> status}. Run the checker when asked."""
     global QUOTE_AUDIT
     if run:
+        # الفحص اللي بيجري في بيئة مش بتعرف تفتح الصفحات بيرجّع unverified_fetch لكل حاجة،
+        # وكان بيكتب فوق فحص متحقّق وينشر «28 إخفاق» في صفحة الأرقام. الحكم المتحقّق اللي
+        # اتخزن قبل كده بيفضل، والإخفاق الحقيقي بس هو اللي بيغلب.
         try:
             import quotecheck
             rows = quotecheck.check_all()
         except Exception as e:
             print("quotecheck unavailable: %s" % e)
             rows = []
+        prev = {}
+        pp = os.path.join(HERE, "data", "quote-audit.json")
+        if os.path.exists(pp):
+            try:
+                for r in json.load(open(pp, encoding="utf-8")):
+                    prev[(r.get("slug"), r.get("lang"), r.get("kind") or "quote")] = r.get("status")
+            except Exception:  # noqa: BLE001
+                prev = {}
+        kept = 0
+        for r in rows:
+            k = (r.get("slug"), r.get("lang"), r.get("kind") or "quote")
+            if prev.get(k) in ("verbatim", "verbatim_evidence", "verbatim_manual", "translated_skip") \
+                    and r.get("status") == "unverified_fetch":
+                r["status"] = prev[k]
+                r["kept_from_previous_run"] = True
+                kept += 1
+        if kept:
+            print("quote audit: %d حكم متحقّق محفوظ من تشغيل سابق (البيئة دي مش بتفتح الصفحات)" % kept)
     else:
         rows = []
         p = os.path.join(HERE, "data", "quote-audit.json")
@@ -2507,7 +2528,10 @@ def depth_ledger(pages):
     return out
 
 
-def depth_summary(rows, today):
+def depth_summary(rows, today, live=None):
+    # السجل بيحتفظ بسجلات صفحات اتشالت من الموقع، والعدد اللي بيتنشر لازم يطابق اللي بيتخدم.
+    if live is not None:
+        rows = [r for r in rows if r.get("slug") in live]
     vals = sorted(r["body_chars"] for r in rows if r.get("body_chars"))
     if not vals:
         return {"pages": 0}
@@ -2588,9 +2612,10 @@ def cmd_status(args):
     story_pages = [r for r in pages if r.get("kind") != ROUNDUP_KIND]
     roundup_pages = [r for r in pages if r.get("kind") == ROUNDUP_KIND]
     depth_rows = depth_ledger(story_pages)
+    live_slugs = {r.get("slug") for r in story_pages if r.get("slug")}
     status = {
         "updated_at": now.isoformat(timespec="seconds"),
-        "depth": depth_summary(depth_rows, today),
+        "depth": depth_summary(depth_rows, today, live=live_slugs),
         "roundups": {
             "pages": len(roundup_pages),
             "items": sum(len(r.get("items") or []) for r in roundup_pages),
