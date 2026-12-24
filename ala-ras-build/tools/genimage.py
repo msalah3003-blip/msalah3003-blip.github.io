@@ -65,6 +65,18 @@ ALLOW = {
                "cool white lab lighting, no people",
         alt="طاولة معمل بأجهزة تحليل — صورة توضيحية مولّدة",
         must=["معمل", "مختبر", "laboratory", "lab", "bench"]),
+    "egypt-national-transformation-program-2027-2030": dict(
+        prompt="An offshore natural gas production platform at dusk: steel lattice jacket standing "
+               "in a calm dark sea, unlit flare boom, pipework and valves in silhouette, warm amber "
+               "horizon fading to deep blue, no people, no text, no logos",
+        alt="منصة غاز بحرية عند الغروب — صورة توضيحية مولّدة",
+        must=["غاز", "منصة", "platform", "offshore", "gas"]),
+    "meta-glasses-netherlands-sales-ban": dict(
+        prompt="An unbranded pair of dark-framed spectacles on a plain matte table beside a folded "
+               "newspaper, a small round camera lens at the outer corner of the frame, soft window "
+               "light, no people, no text, no logos",
+        alt="نظارة بإطار أسود وبكاميرا صغيرة عند طرف الإطار — صورة توضيحية مولّدة",
+        must=["نظارة", "كاميرا", "glasses", "camera"]),
     "egx30-record-turnover-quarter-august": dict(
         prompt="A trading floor: rows of monitors showing abstract charts, screens deliberately "
                "blurred and unreadable, no people, warm office light",
@@ -93,7 +105,7 @@ ALLOW = {
     "ahli-nassr-super-cup-final-1976-record": dict(
         prompt="An empty football stadium at night under floodlights: green pitch, tiered stands, "
                "no crowd detail, no signage or lettering",
-        alt="كرة جلد قديمة على عشب مبلول في الغروب — صورة توضيحية مولّدة",
+        alt="كرة جلد قديمة على عشب ملعب مبلول وقت الغروب — صورة توضيحية مولّدة",
         must=["استاد", "ملعب", "stadium", "pitch", "football"]),
     "roblox-ftc-child-safety-lawsuit": dict(
         prompt="A generic American federal office building facade at midday: stone columns, deep "
