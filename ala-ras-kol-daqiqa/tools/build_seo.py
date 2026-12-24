@@ -272,7 +272,7 @@ class Page:
 def build_head(page, cfg, base):
     site = cfg["site"]
     name = site["name"]
-    email = site.get("email") or ""
+    email = site["email"]
     author = site["author"]
     author_url = base + author["path"]
     logo_url = base + site["logo"]
@@ -296,7 +296,7 @@ def build_head(page, cfg, base):
             "width": 512,
             "height": 512,
         },
-        **({"email": email} if email else {}),
+        "email": email,
         "foundingDate": site["founding"],
         "sameAs": [site["blogger_url"]],
         "publishingPrinciples": base + "about.html",
@@ -304,8 +304,7 @@ def build_head(page, cfg, base):
         "contactPoint": {
             "@type": "ContactPoint",
             "contactType": "editorial",
-            **({"email": email} if email else {}),
-            "url": base + "contact.html",
+            "email": email,
             "availableLanguage": ["ar"],
         },
     }
@@ -415,8 +414,7 @@ def build_head(page, cfg, base):
                 "url": author_url,
                 "jobTitle": author["job_title"],
                 "worksFor": {"@id": org_id},
-                "url": author_url,
-                **({"email": email} if email else {}),
+                "email": email,
             }
         graph.append(node)
 
