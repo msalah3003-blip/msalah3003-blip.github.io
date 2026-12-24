@@ -13,13 +13,19 @@
 | card-3cea4660.webp | [Riyadh_International_Book_Fair_(16).jpg](https://commons.wikimedia.org/wiki/File:Riyadh_International_Book_Fair_(16).jpg) | Ahmed | CC BY 4.0 |
 | card-c9f5fd26.webp | [White_smartphone_(photo)_on_a_hand_adult.jpg](https://commons.wikimedia.org/wiki/File:White_smartphone_(photo)_on_a_hand_adult.jpg) | MerveillePédia | CC BY-SA 3.0 |
 
-## صور أخرى على كروت الصفحة
+## صور أخرى على كروت الصفحة (مستضافة في `oneworld-explained/`)
 
-ثلاث صور مستضافة في `oneworld-explained/` وهي جزء من محتوى المدونة الأصلي (مصدرها غير موثّق في الريبو):
-`mostaqbal-alalam-202612-blog-post_307.jpg`، `mostaqbal-alalam-202612-doordash.jpg`، `mostaqbal-alalam-202612-16.jpg`.
+ثلاث صور موجودة في الريبو من قبل، وكل واحدة في متن بوستها سطر كريدت مكتوب. المصدر كما هو مذكور في البوست:
+
+| الملف | الصورة | المؤلف | الترخيص | المصدر |
+|---|---|---|---|---|
+| `mostaqbal-alalam-202612-16.jpg` | يد تمسك هاتفًا ذكيًا بقائمة تطبيقات | Océanos y dados | CC0 | [File:Smartphone_Use.jpg](https://commons.wikimedia.org/wiki/File:Smartphone_Use.jpg) — متحقَّق من صفحة الملف |
+| `mostaqbal-alalam-202612-blog-post_307.jpg` | غرفة تصوير مقطعي وشاشة تعرض شرائح | Goleisureintl | CC BY 4.0 | مذكور في كريدت البوست؛ صفحة الملف نفسها لم تُحدَّد |
+| `mostaqbal-alalam-202612-doordash.jpg` | رجل يحمل أكياس طلبات توصيل | Meanwell Packaging | CC BY 2.0 | مذكور في كريدت البوست؛ صفحة الملف نفسها لم تُحدَّد |
 
 ## ملاحظات
 
 - كل الصور أُعيد تحجيمها إلى عرض 640 بكسل وتحويلها إلى WebP، وهذا تعديل على العمل الأصلي (مسموح في كل التراخيص المذكورة).
 - CC BY و CC BY-SA تتطلبان ذكر المؤلف والترخيص، وهذا منفّذ في كتلة «مصادر صور الكروت وتراخيصها» أسفل الكروت في قالب المدونة.
 - CC0 والملكية العامة لا تتطلبان ذكرًا، وأُدرجتا مع ذلك للتوضيح.
+- الصور الثلاث في قسم «صور أخرى» مصدرها مذكور في متن البوستات نفسها، وواحدة منها متحقَّق منها على كومنز بالاسم والترخيص؛ الاثنتان الأخريان مذكور لهما المؤلف والترخيص في البوست بدون رابط صفحة ملف.
