@@ -1,22 +1,22 @@
 {
  "url": "https://9amazon.blogspot.com",
- "checked_at": "2026-12-18T11:15:07+0000",
- "measured_at": "2026-12-18T11:15:07+0000",
+ "checked_at": "2026-12-24T11:17:31+0000",
+ "measured_at": "2026-12-24T11:17:31+0000",
  "checker_version": "1.10.13",
- "confirmed_unchanged_at": "2026-12-23T09:42:40+0000",
- "unchanged_runs": 5,
- "pages_checked": 14,
- "pages_discovered": 15,
+ "confirmed_unchanged_at": null,
+ "unchanged_runs": null,
+ "pages_checked": 15,
+ "pages_discovered": 16,
  "crawl": {
-  "found": 12,
+  "found": 13,
   "cut": true,
-  "seconds": 96.8,
+  "seconds": 94.5,
   "budget_s": 90,
   "depth": 3
  },
  "gate": {
   "articles": {
-   "pages": 13,
+   "pages": 14,
    "eligible": 0,
    "pct": 0.0
   },
@@ -27,9 +27,9 @@
   },
   "by_type": {
    "article": {
-    "pages": 13,
+    "pages": 14,
     "pass": 0,
-    "fail": 13,
+    "fail": 14,
     "not_measured": 0,
     "unclassified": 0,
     "type_conflicts": 0,
@@ -49,7 +49,7 @@
   "blocked_pages": 1
  },
  "overqualified": {
-  "pages": 13,
+  "pages": 14,
   "scope": "مقالات بس (type=article)",
   "pages_all12": 0,
   "pct": 0.0,
@@ -63,7 +63,7 @@
    "id": "1.1",
    "title": "الموقع يعمل دون أخطاء",
    "status": "not measured",
-   "evidence": "الرئيسية 200 · الصفحات [200, 200, 200, 200, 200, 200, 200, 429, 200, 200, 200, 200, 200, 200] · 1 صفحة محجوبة 429 من جوجل: مش متقاسة مش فاشلة"
+   "evidence": "الرئيسية 200 · الصفحات [200, 429, 200, 200, 200, 200, 200, 200, 200, 200, 200, 200, 200, 200, 200] · 1 صفحة محجوبة 429 من جوجل: مش متقاسة مش فاشلة"
   },
   {
    "id": "1.2",
@@ -74,14 +74,14 @@
   {
    "id": "1.4",
    "title": "روابط HTTP تحول إلى HTTPS",
-   "status": "not measured",
-   "evidence": "http -> 429 https://www.google.com/sorry/index?continue=https://9amazon.blogspot.com/&q=EgQUMQ_ZGN-olNkGIi0JCo4zmNsJ46B-cdqP4Qi1vKsZstdybrfkoe8ro4ybWkrbUxOKRukkmUE_ev8yAnJSWgFDYLHmj8zH9eKnAw"
+   "status": "pass",
+   "evidence": "http -> 200 https://9amazon.blogspot.com/"
   },
   {
    "id": "1.7",
    "title": "الصفحات المهمة تعيد 200",
    "status": "not measured",
-   "evidence": "الرئيسية 200 · الصفحات [200, 200, 200, 200, 200, 200, 200, 429, 200, 200, 200, 200, 200, 200] · sitemap ok"
+   "evidence": "الرئيسية 200 · الصفحات [200, 429, 200, 200, 200, 200, 200, 200, 200, 200, 200, 200, 200, 200, 200] · sitemap ok"
   },
   {
    "id": "1.8",
@@ -93,7 +93,7 @@
    "id": "2.2",
    "title": "Robots.txt لا يمنع الصفحات المهمة",
    "status": "pass",
-   "evidence": "Disallow=لا شيء"
+   "evidence": "Disallow=['Disallow: /search']"
   },
   {
    "id": "2.4",
@@ -105,23 +105,23 @@
    "id": "2.5",
    "title": "Googlebot يصل إلى المحتوى الأساسي",
    "status": "pass",
-   "evidence": "Googlebot status=200 bytes=116114 من 116114"
+   "evidence": "Googlebot status=200 bytes=141343 من 141343"
   },
   {
    "id": "2.6",
    "title": "المحتوى الأساسي يظهر لمحرك البحث",
    "status": "pass",
-   "evidence": "كلمات HTML الخام=11597 (لو الصفحة SPA يبقى محتاج تنفيذ JS)"
+   "evidence": "كلمات HTML الخام=15039 (لو الصفحة SPA يبقى محتاج تنفيذ JS)"
   }
  ],
  "top_failing": [
   {
    "id": "oq.1",
-   "articles": 13
+   "articles": 14
   },
   {
    "id": "oq.6",
-   "articles": 3
+   "articles": 2
   }
  ],
  "no_failing_item_pages": [],
