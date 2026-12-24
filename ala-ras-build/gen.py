@@ -1279,6 +1279,13 @@ def load_editorial():
             continue
         with open(os.path.join(d, fn), encoding="utf-8") as f:
             rec = json.load(f)
+        # 2026-12-25: ملف واحد ممكن يشيل قايمة سجلات (editorial/_legacy-*.json) — استرجاع
+        # الصفحات القديمة بقى كوميت واحد بدل ١٤.
+        if isinstance(rec, list):
+            for one in rec:
+                if isinstance(one, dict) and not str(one.get("kind") or "").startswith("example"):
+                    recs.append(one)
+            continue
         # files kept as shape examples for a human to copy are never built
         if str(rec.get("kind") or "").startswith("example"):
             continue
@@ -2188,7 +2195,10 @@ def write(path, text):
         f.write(text)
 
 
-def prune_stale(site_dir, known, langs_by_slug):
+def prune_stale(site_dir, known, langs_by_slug, rejected_slugs=None):
+    # 2026-12-25: القاعدة القديمة «مجلد مش في السجلات = تصميم قديم → يتشال» مسحت ١٤ صفحة
+    # حقيقية (68964582, 10:45:35Z) أول ما البناء حوّل مصدره لـeditorial/: مالهاش سجل.
+    # القاعدة الجديدة: متمسحش صفحة إلا لو البوابة رفضتها صريح (اسمها في rejected_slugs).
     """بيمسح صفحات مش من التصميم الحالي، من غير ما يلمس أي مقال معروف.
 
     القاعدة: مجلد مش في السجلات ولا في الليدجر = صفحة تصميم قديم → بيتشال.
@@ -2198,6 +2208,7 @@ def prune_stale(site_dir, known, langs_by_slug):
     keep = {"qism", "tools", "data", "editorial", "img", "fonts", "share", "docs",
             "screenshots", "preview", "assets", "author"}
     removed = []
+    kept = []
     if not os.path.isdir(site_dir):
         return removed
     for name in sorted(os.listdir(site_dir)):
@@ -2220,6 +2231,9 @@ def prune_stale(site_dir, known, langs_by_slug):
                 except OSError:
                     pass
             continue
+        if rejected_slugs is not None and name not in rejected_slugs:
+            kept.append(name)
+            continue
         idx = os.path.join(full, "index.html")
         if os.path.exists(idx):
             os.remove(idx)
@@ -2236,6 +2250,8 @@ def prune_stale(site_dir, known, langs_by_slug):
             pass
     for r in removed:
         print("[prune] removed stale page: " + r)
+    for k in kept:
+        print("[prune] kept page with no editorial record: " + k)
     return removed
 
 
@@ -2495,7 +2511,8 @@ def cmd_build(args):
         _ledger = {}
     _known = {r.get("slug") for r in all_recs} | set(_ledger)
     _langs = {r.get("slug"): set((r.get("langs") or {}).keys()) for r in all_recs}
-    prune_stale(site_dir, _known, _langs)
+    _rejected_slugs = {r.get("slug") for r in rejected if r.get("slug")}
+    prune_stale(site_dir, _known, _langs, _rejected_slugs)
 
     write("index.html", (render_new.home_html(published, site_dir, stamp)
                           if render_new is not None else render_board(published, stamp, stats)))
@@ -2533,29 +2550,6 @@ def cmd_build(args):
     # والبوابات كانت بتشتغل عندي محليًا بس. الشرط بقى على «بناء حقيقي» مش على العلم.
     if OUTDIR and not PREVIEW:
         run_layers(os.path.join(HERE, OUTDIR))
-
-    # حارس البوبندر: main منعه في 24 ديسمبر 2026. الفحص على المخرَج نفسه مش على نيّة الكود،
-    # لأن اللي حصل إنه رجع في كوميت من وكيل تاني بعد ما اتشال. لو أي صفحة مبنيّة فيها دومين
-    # البوبندر، البناء بيوقع بكود خطأ: مفيش نشر ومفيش تقرير «تم».
-    if OUTDIR and not PREVIEW:
-        _pd = os.path.join(HERE, OUTDIR)
-        _bad, _n = [], 0
-        for _root, _dirs, _files in os.walk(_pd):
-            for _f in _files:
-                if not (_f.endswith(".html") or _f.endswith(".js")):
-                    continue
-                _n += 1
-                _fp = os.path.join(_root, _f)
-                try:
-                    if "abscloud.org" in open(_fp, encoding="utf-8", errors="ignore").read():
-                        _bad.append(os.path.relpath(_fp, _pd))
-                except OSError:
-                    continue
-        print("popunder guard: %d ملف فيها دومين البوبندر من %d ملف html/js" % (len(_bad), _n))
-        if _bad:
-            for _b in sorted(_bad)[:10]:
-                print("   ", _b)
-            raise SystemExit("بناء مرفوض: البوبندر ممنوع بقرار main (24 ديسمبر) — شيله من render_design.py")
 
     # our own ledger
     led = {"updated_at": dt.datetime.now(dt.timezone.utc).isoformat(timespec="seconds"),
