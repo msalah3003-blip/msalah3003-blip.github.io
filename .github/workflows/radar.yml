@@ -16,7 +16,18 @@ name: radar
 # this file is the fallback; the push trigger that used to carry the clock is removed below.
 
 on:
-  # 24 Dec: push is GONE, and this is the owner's decision, not a tidy-up.
+  # 24 Dec, 22:22: Mohamed's decision on the cadence, and it is his to make: 60 minutes. Not 14
+  # (about 100 full passes a day against Google News and Google Trends is an invitation to a block,
+  # and a block looks exactly like a dead trend), and not 240 (a trend four hours old is news, and
+  # the line produces videos in days, not minutes). 24 passes and 24 site rebuilds a day.
+  #
+  # With a 60-minute floor a push-triggered run costs a checkout and holds, and the one push an hour
+  # that does run the pass is the clock. That is why push is back: a cron in this repository delivers
+  # about four percent of the time (.github/CLOCKS.md), and the loop that used to be the clock is
+  # being stopped by its owner.
+  push:
+    branches: [main]
+  # 24 Dec: push was GONE for a few hours, and this is what that was about.
   #
   # While every push started this workflow, any commit by any line became a radar pass: on 24 Dec
   # six snapshots landed in 23 minutes because the site line was publishing and the engine line was
@@ -71,12 +82,12 @@ jobs:
           # that read as a broken clock. It was put back to 240 on 24 Dec at 17:26Z by the site
           # line, whose commit message calls it "the 4-hour floor": a deliberate four hours, not a
           # units slip. The owner's decision on 24 Dec is four MINUTES, because this workflow is the
-          # fallback that restarts a dead radar-loop chain, and a four-hour fallback is the outage.
-          #
-          # The cost to watch: the loop already passes every 14 minutes, so a 4-minute floor lets a
-          # push-triggered run add a pass between loop ticks. If the snapshot burst returns, raise
-          # this to 14 — the loop's own cadence — not to 240.
-          MIN_INTERVAL: "4"
+          # 24 Dec, 22:22: Mohamed's decision: one pass an hour, 60 minutes. Not an engineering
+          # preference and not a performance knob. 14 minutes meant ~100 full passes and ~100 site
+          # rebuilds a day, which is an invitation to a block that looks exactly like a dead trend.
+          # 240 minutes meant a trend was four hours old before anyone saw it. Whoever comes next:
+          # this number is the owner's, so change it by asking him, not by measuring.
+          MIN_INTERVAL: "60"
         run: |
           # 24 Dec: the floor inside the pass measures data/radar/state.json, and a run can be handed a
           # checkout that predates the last snapshot (a queued run keeps the SHA it was created with).
@@ -87,14 +98,8 @@ jobs:
           git show FETCH_HEAD:data/radar/state.json > /tmp/prev-state.json 2>/dev/null || rm -f /tmp/prev-state.json
           prev=""
           [ -s /tmp/prev-state.json ] && prev="--prev-state /tmp/prev-state.json"
-          # 24 Dec: this file is the fallback, so a scheduled run must not race the loop for the
-          # same state. The loop leaves a snapshot every 14 minutes; a cron pass only earns a pass
-          # when the published snapshot is older than 25 minutes, which means the loop has missed
-          # more than one tick. A manual dispatch is a person asking now, so it uses the plain floor.
-          floor="$MIN_INTERVAL"
-          if [ "${GITHUB_EVENT_NAME:-}" = "schedule" ]; then floor=25; fi
-          echo "floor ${floor} min (event ${GITHUB_EVENT_NAME:-manual})"
-          python3 .radar/radar.py --out data/radar --min-interval "$floor" $prev
+          echo "floor $MIN_INTERVAL min (event ${GITHUB_EVENT_NAME:-manual})"
+          python3 .radar/radar.py --out data/radar --min-interval "$MIN_INTERVAL" $prev
 
       # A pass that produced nothing is a failure above, so this step only ever sees a snapshot.
       # It still checks the file it is about to commit, because a green run that commits nothing
