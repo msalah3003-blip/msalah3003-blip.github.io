@@ -2461,11 +2461,53 @@ def cmd_build(args):
     # كله. الحارس بيعزل الصفحة المخالفة ويكمّل، مش يوقف النشر. اتقاس: ١٢ سجل مسترجع
     # وقّفوا البناء تمامًا (24c2b9c9) لحد ما اتشالوا.
     _imgdir = os.path.join(site_dir, "img")
+
+    def _localize_image(rec):
+        """2026-12-25: صورة الخبر تتنزّل على سيرفرنا قبل النشر.
+
+        السبب مش تجميلي: og بيتولد من img/<slug>-1200.webp المحلية، وصورة على سيرفر
+        حد تاني بتتكسر وبتغيّر تحت رجلينا وبتأخّر الصفحة. اللي مش قابل للتنزيل
+        بيرجع False، والصفحة بتتعزل في السطر اللي بعديه بدل ما توقف النشر كله.
+        """
+        slug = rec.get("slug") or ""
+        if any(os.path.exists(os.path.join(_imgdir, "%s-%s.webp" % (slug, w)))
+               for w in (1200, 800, 400)):
+            return True
+        src = ((rec.get("image") or {}).get("src") or "").replace("&amp;", "&")
+        if not src.startswith("http"):
+            return False
+        try:
+            req = urllib.request.Request(src, headers={
+                "User-Agent": ("Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 "
+                               "(KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36"),
+                "Referer": BASE + "/"})
+            raw = urllib.request.urlopen(req, timeout=25).read()
+        except Exception as e:  # noqa: BLE001
+            print("[image] download failed for %s: %s" % (slug, str(e)[:80]))
+            return False
+        if len(raw) < 5000:
+            print("[image] too small for %s: %d bytes" % (slug, len(raw)))
+            return False
+        dst = os.path.join(_imgdir, slug + "-1200.webp")
+        try:
+            from PIL import Image
+            import io
+            im = Image.open(io.BytesIO(raw)).convert("RGB")
+            if im.size[0] > 1200:
+                im = im.resize((1200, int(im.size[1] * 1200 / im.size[0])), Image.LANCZOS)
+            im.save(dst, "WEBP", quality=82, method=4)
+        except Exception:
+            with open(dst, "wb") as f:
+                f.write(raw)
+        rec.setdefault("image", {})
+        rec["image"]["src"] = "img/" + slug + "-1200.webp"
+        print("[image] localized %s (%d bytes)" % (slug, len(raw)))
+        return True
+
     _kept_pub = []
     for _r in published:
         _s = _r.get("slug") or ""
-        _has = any(os.path.exists(os.path.join(_imgdir, "%s-%s.webp" % (_s, _w)))
-                   for _w in (1200, 800, 400))
+        _has = _localize_image(_r)
         if _has:
             _kept_pub.append(_r)
         else:
