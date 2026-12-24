@@ -8,6 +8,14 @@ name: Deploy to GitHub Pages
 on:
   push:
     branches: [main]
+    # 2026-12-24: measured 57 pages.yml runs in one hour (44 workflow_run + 13 push). The radar
+    # writes a snapshot every few minutes and every one of those commits deployed the whole site
+    # again. These paths change nothing a visitor reads, so they stop starting a deploy. The feed
+    # (data/trends) is not here: it is a published file and must keep deploying.
+    paths-ignore:
+      - 'data/radar/**'
+      - 'empire-app/tools/state.json'
+      - 'empire-app/tools/last-report.json'
   workflow_dispatch:
   # A push made with GITHUB_TOKEN does not start other workflows, so the trends workflow's own commits
   # never reached this one: measured 2026-12-13, commits at 23:45:56Z and 23:46:46Z produced no Pages run
@@ -26,7 +34,10 @@ on:
       - "trends"
       - "publishing"
       - "refresh published counts"
-      - "search-engines"
+      # 2026-12-24: search-engines removed. Its two jobs already throttle their commits to one every
+      # three hours, but the workflow itself completes about twelve times an hour and each completion
+      # started a full build here (measured: 12 runs/hour, deploy skipped every time, because
+      # empire-app/data is excluded from the artifact). It publishes nothing a visitor reads.
       - "standards-check"
       - "search index"
       # 2026-12-22: the ala-ras-kol-daqiqa pipeline publishes the «على رأس كل دقيقة» property,
