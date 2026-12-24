@@ -916,6 +916,79 @@ def freshness(srcs, seen):
     return is_new, src_fresh, oldest
 
 
+def story_age_hours(r):
+    """Age of the story in hours, from the source's own date first.
+
+    24 Dec: this used to read only standing/history first_seen_age_hours, and a null there meant
+    "not fresh" - which penalised the newest story in the feed. The feed now carries published_at
+    (the outlet's own date) and story_first_seen (first sighting anywhere), so the age is a fact
+    about the story rather than about our bookkeeping. None still means the newest thing we have,
+    never the stalest.
+    """
+    it = r.get("item") or {}
+    now = _now_local()
+    for k in ("published_at", "first_public_at", "story_first_seen"):
+        v = it.get(k)
+        if not v:
+            continue
+        try:
+            t = dt.datetime.fromisoformat(str(v).replace("Z", "+00:00"))
+            if t.tzinfo is None:
+                t = t.replace(tzinfo=dt.timezone.utc)
+            return max(0.0, (now - t).total_seconds() / 3600.0)
+        except Exception:
+            pass
+    st = it.get("standing") or {}
+    a = st.get("first_seen_age_hours")
+    if a is None:
+        a = (it.get("history") or {}).get("first_seen_age_hours")
+    return a
+
+
+def select_rows(candidates, cap):
+    """One ordering for the whole feed: score, freshness, reach and rank together.
+
+    24 Dec, the third time this bit: the queue was built by putting every row whose first_seen age
+    was inside FRESH_HOURS in front of everything else, then filling what was left by score. With
+    twelve such rows the fourteen slots were gone before a single old-but-strong story was looked
+    at: a rank-4 story with five outlets lost to a rank-45 story with one, and the same happened
+    twice in one evening (the chips/China bill at rank 4 with five outlets, the Bank of Japan story
+    at rank 18 with twenty-four, the cyber warning at rank 2 with thirteen).
+
+    A flag that splits the feed in two is not a ranking. This is one number that carries the facts
+    the split was trying to protect, with the weights named so they can be argued with: score is
+    the spine (0-100), freshness adds at most 18, reach at most 10, rank at most 6. Nothing here
+    drops a story; it only decides the order.
+    """
+    def key(r):
+        it = r.get("item") or {}
+        score = float(r.get("score") or 0)
+        age = story_age_hours(r)
+        if age is None:
+            fresh = 1.0                       # never seen before: the newest thing we have
+        elif age <= FRESH_HOURS:
+            fresh = 1.0 - (age / float(FRESH_HOURS)) * 0.5    # 1.00 .. 0.50
+        elif age <= 24:
+            fresh = 0.35
+        elif age <= 72:
+            fresh = 0.15
+        else:
+            fresh = 0.0
+        outlets = it.get("outlet_count")
+        if outlets is None:
+            outlets = len(it.get("outlets") or [])
+        reach = min(int(outlets or 0), 8) / 8.0
+        rank = it.get("rank")
+        try:
+            rank_bonus = max(0.0, (25.0 - float(rank)) / 25.0) if rank else 0.0
+        except Exception:
+            rank_bonus = 0.0
+        composite = score + 18.0 * fresh + 10.0 * reach + 6.0 * rank_bonus
+        return (composite, score)
+
+    return sorted(candidates, key=key, reverse=True)[:cap]
+
+
 def cmd_sources(args):
     feed = load_feed(args.feed)
     load_df(args.feed)
@@ -952,25 +1025,13 @@ def cmd_sources(args):
     queue_sigs = []
     stats["same_event_hits"] = []
 
-    rows.sort(key=lambda r: (r.get("score") or 0), reverse=True)
     _cap = int(os.environ.get("RASDAQ_MAX_ITEMS", "14"))
-
-    def _age_h(r):
-        st = (r.get("item") or {}).get("standing") or {}
-        a = st.get("first_seen_age_hours")
-        if a is None:
-            a = ((r.get("item") or {}).get("history") or {}).get("first_seen_age_hours")
-        return a
-
-    # keep a place for what is actually new, then fill the rest by score
-    fresh_rows = [r for r in rows
-                  if _age_h(r) is not None and _age_h(r) <= FRESH_HOURS
-                  and (r.get("score") or 0) >= FRESH_MIN_SCORE]
-    fresh_ids = {id(r) for r in fresh_rows}
-    rest = [r for r in rows if id(r) not in fresh_ids]
-    rows = (fresh_rows + rest)[:_cap]
-    stats["fresh_candidates"] = len(fresh_rows)
-    stats["fresh_in_queue"] = len([r for r in rows if id(r) in fresh_ids])
+    rows = select_rows(rows, _cap)
+    _fresh_now = len([r for r in rows if story_age_hours(r) is not None
+                      and story_age_hours(r) <= FRESH_HOURS])
+    stats["fresh_candidates"] = _fresh_now
+    stats["fresh_in_queue"] = _fresh_now
+    stats["selection"] = "composite: score + 18*fresh + 10*reach + 6*rank"
     for row in rows:
         ok, why = ar_title_ok(row)
         if row["verdict"] == "TAKEN":
