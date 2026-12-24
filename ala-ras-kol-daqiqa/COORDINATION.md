@@ -171,3 +171,15 @@
 - `alt` بيوصف الصورة نفسها، مش الخبر. الكابشن «صورة توضيحية». الكريدت والمصدر في `credits.html` وأسفل الصورة. · *`alt` describes the picture, caption is «صورة توضيحية», credit and source live in `credits.html`.*
 - إيميل محمد ممنوع يظهر في أي صفحة، ولا في السكيمة، ولا في الفوتر. · *The owner's email address must not appear on any page, in schema, or in the footer.*
 - مفيش محتوى مكرر حرفي بين الموقع والمدونة: المدونة هي الأصل (canonical)، والموقع بيشاور عليها. · *No verbatim duplication between site and blog: the blog is canonical, the site points to it.*
+
+## 2026-12-24 17:09Z — تغيير على ملف مشترك: `.github/workflows/pages.yml`
+
+**اللي اتغير:** (١) `paths-ignore` على الـ`push` لـ`data/radar/**` و`empire-app/tools/state.json` و`empire-app/tools/last-report.json`. (٢) شيل `search-engines` من قائمة `workflow_run`.
+
+**ليه (بالأرقام، 16:06–17:06Z):** ٥٧ run لـ`pages.yml` في ساعة (٤٤ `workflow_run` + ١٣ `push`)، و٥٤٧ في ٣ ساعات. كل runs الـ`workflow_run` اللي اتفحصت خلصت `deploy: skipped` — يعني التكلفة كانت **البناء** مش النشر. الرادار بيكتب snapshot كل شوية وكل كوميت كان بينشر الموقع كله من جديد؛ و`search-engines` بيكمل ~١٢ مرة في الساعة وبينشر صفر ملفات مقروءة (`empire-app/data` مستثنى من الـartifact).
+
+**اللي مالمستهوش:** منطق الإرسال في `search-engines.yml`، ولا الـthrottle، ولا أي ملف محتوى أو قالب.
+
+**لو حصلت مشكلة:** الكوميت `5ee98961` على `main`. الرجوع = revert ليه بس.
+
+*Shared-file change made by the verification agent with the owner's go-ahead. Revert commit `5ee98961` if it misbehaves.*
