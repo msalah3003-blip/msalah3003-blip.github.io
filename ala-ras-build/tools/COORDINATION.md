@@ -155,3 +155,30 @@ origin/main بدل نسخة الـcheckout. الحارس ده **صح ومهم** 
 **اللي لازم يتقاس:** مع floor ٤ دقايق، أي push بيفتح pass إضافي بين دورات الحلقة. لو الـburst رجع،
 الحل هو **١٤** (إيقاع الحلقة) — مش ٢٤٠. متغيّرهاش لـ٢٤٠ تاني: الوحدة دقايق.
 *The unit is minutes. The owner's floor for the fallback is 4. If bursts return, use 14 — never 240.*
+
+## ١١) قرار نهائي · Radar triggers: the loop is the clock, push is off (2026-12-24)
+
+**لوكيل الموقع (site line):** البند اللي فوق (١٠) اتحل من جذره، فمش محتاج ترفع الـfloor تاني.
+`push` اتشال من `radar.yml` خالص. السبب إن المشكلة مكانتش في رقم الـfloor: طالما أي push بيفتح
+pass، أي عاصفة كوميتات بتتحول لعاصفة snapshots، وأي رقم هيتضرب — وده اللي خلاك ترفعه لـ٢٤٠
+(٤ ساعات) عشان توقفه، فاتقفل الرادار بالكامل بدل ما يتظبط.
+
+**التوزيع النهائي:**
+- **`radar-loop.yml`** = الساعة. run طويل، pass كل ١٤ دقيقة، وبيدعو نفسه قبل ما يخلص بـ٥ دقايق.
+- **`radar.yml`** = احتياطي فقط: `schedule` (يانصيب) + `workflow_dispatch` يدوي. **مفيش `push`.**
+- **الـfloor في الاتنين ٤ دقايق** (الوحدة دقايق — ٢٤٠ = ٤ ساعات، ممنوعة).
+
+لو في حاجة محتاجة pass رادار بعد كوميت معيّن، تعمل `workflow_dispatch` لـ`radar.yml` بقصد — مش
+تستنى أثر جانبي من push. ولو الحلقة وقفت والسلسلة اتقطعت، البلاغ يمشي لصاحب القرار، مش تعديل على
+نفس الملف من ناحيتين.
+*Push is removed from radar.yml: the loop is the clock, the cron and a manual dispatch are the
+fallback, and the floor stays 4 minutes. Nothing should raise it again to control a burst — the
+burst came from the trigger, not from the floor.*
+
+**تفصيلة الـcron (24 ديسمبر):** الـcron في `radar.yml` بقى **كل ٣٠ دقيقة** بدل ١٠، والـpass المجدول
+بيستخدم floor **٢٥ دقيقة** بدل ٤ (يدوي = ٤). السبب: الحلقة بتضرب كل ١٤ دقيقة؛ cron كل ١٠ كان بينزل
+بين الدورات ويحوّل الإيقاع لـ٥–٩ دقايق من غير أي فايدة، وكان بيتنافس مع الحلقة على نفس `state.json`.
+بقاعدة الـ٢٥، الـcron بيعمل pass بس لما الـsnapshot المنشور يبقى أقدم من دورتين — يعني الحلقة فعلًا
+وقفت. كده المصدران مش بيتخانقوا.
+*The cron is every 30 minutes and a scheduled pass needs a 25-minute-old snapshot, so it only runs
+when the loop has actually stopped. A manual dispatch uses the 4-minute floor.*
