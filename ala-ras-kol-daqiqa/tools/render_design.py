@@ -477,7 +477,7 @@ def qism_page(site, name, key, stories):
             + mast(prefix, datetime.now(CAIRO), len(stories), small=True)
             + nav(prefix, name, present)
             + f'<main id="main"><div class="wrap"><header class="sechero">'
-              f'<span class="kick">قسم</span><h1>{name}</h1>'
+              f'<h1>{name}</h1>'
               f'<p class="sub"><span>{SECINTRO.get(name, "")}</span>'
               f'<span>·</span><b>{R.count_ar(len(sec))}</b></p></header>'
               f'<div class="sec-lead"><div><h2><a href="{prefix}{lead["slug"]}/index.html">'
