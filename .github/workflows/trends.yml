@@ -346,7 +346,14 @@ jobs:
           # reused fetches up to 90 minutes old, so the feed advanced while its evidence did not. An
           # hour is the ceiling now - at most one fetch per source per hour, which is the rate the
           # hourly design always had, and no more 429 exposure than that.
-          TREND_ENGINE_CACHE_TTL: "3600"
+          # 2026-12-24: 3600 was longer than the cadence it feeds. At a build every 20 minutes a
+          # one-hour cache means two builds in three read a fetch that is already up to an hour old,
+          # so the feed's clock advances faster than its sources and a story ten minutes old waits
+          # an hour to appear. 1800 leaves half the hour for the gate and the publish, which is the
+          # budget the 60-minute target gives. 1200 was measured as too aggressive: it triples the
+          # request count and the estate already answers 429. If a 429 appears in the source list,
+          # this goes back to 3600 - a rate limit costs more than the minutes it buys.
+          TREND_ENGINE_CACHE_TTL: "1800"
           # CPU seconds. A healthy pass spends 90-150; this is a ceiling, not a target.
           TREND_PASS_DEADLINE: "900"
         run: |
