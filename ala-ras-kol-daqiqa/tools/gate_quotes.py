@@ -30,6 +30,13 @@ def main():
         print("  ! مفيش data/quote-audit.json — الفحص ما اشتغلش")
         return 1
     rows = json.load(open(audit, encoding="utf-8"))
+    # ملف فحص فاضي مش «كل حاجة تمام»: معناه الفاحص ما شافش السجلات.
+    import glob as _g
+    recs = (_g.glob(os.path.join(ROOT, "src", "editorial", "*.json"))
+            + _g.glob(os.path.join(ROOT, "editorial", "*.json")))
+    if not rows and recs:
+        print("  ✗ ملف فحص الاقتباس فاضي و%d سجل موجود — البوّابة مش بتقرا حاجة" % len(recs))
+        return 1
     bad = [x for x in rows if x.get("status") in BAD]
     for x in bad:
         kind = x.get("kind") or "quote"

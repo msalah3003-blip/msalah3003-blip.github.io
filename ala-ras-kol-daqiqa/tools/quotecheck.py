@@ -119,7 +119,13 @@ def body_overlap(rec, body, texts):
 
 def check_all():
     rows = []
-    for fn in sorted(glob.glob(os.path.join(ROOT, "src", "editorial", "*.json"))):
+    # السجلات في مكانين حسب اللي بيشغّل: src/editorial محليًا، و editorial/ جوه الريبو.
+    # قبل كده الريبو كان بيدوّر في src/editorial، يلاقي صفر، ويكتب ملف فحص فاضي — والبوّابة
+    # كانت بتعدّي كل حاجة لأن مفيش أحكام أصلاً.
+    rec_paths = []
+    for d in (os.path.join(ROOT, "src", "editorial"), os.path.join(ROOT, "editorial")):
+        rec_paths += sorted(glob.glob(os.path.join(d, "*.json")))
+    for fn in rec_paths:
         rec = json.load(open(fn, encoding="utf-8"))
         if str(rec.get("kind") or "").startswith("example"):
             continue          # shape examples are documentation, not pages
@@ -175,6 +181,11 @@ def check_all():
                          "status": "BODY_OVERLAP" if n >= NGRAM else "body_clean",
                          "longest_run": n, "snippet": snippet, "found_in": url})
     out = os.path.join(ROOT, "data", "quote-audit.json")
+    if not rows:
+        # صفر أحكام والسجلات موجودة = الفاحص ما شافش السجلات، مش إن مفيش اقتباسات.
+        # منكتبش ملف فاضي فوق ملف سليم، ونقولها بصوت عالي.
+        print("ALARM: quotecheck found 0 records — refusing to overwrite the audit file")
+        return rows
     json.dump(rows, open(out, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
     return rows
 
