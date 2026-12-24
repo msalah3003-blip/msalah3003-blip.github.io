@@ -155,6 +155,8 @@ def main():
         step("فحص الاقتباس", f"{PY} tools/quotecheck.py")
         step("بوّابة الاقتباس", f"{PY} tools/gate_quotes.py")
         step("بوّابة الصور", f"{PY} tools/gate_images.py")
+        # الترخيص والمؤلف في سطر الحقوق لازم يطابقوا صفحة الملف على كومنز — بيتعاد كل 30 يوم.
+        step("بوّابة الحقوق", f"{PY} tools/gate_credits.py")
         step("بوّابة الطول", f"{PY} tools/gate_depth.py")
         if not args.skip_render:
             step("رسم الصفحات", f"{PY} tools/render.py --site site --content src/content.json")

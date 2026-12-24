@@ -177,9 +177,16 @@ def check_all():
                 if len(t) >= 2500:
                     texts.append((u, t))
             n, snippet, url = body_overlap(rec, body, texts)
+            # مفيش نص مصدر اتفتح = مفيش مقارنة. «صفر تداخل» هنا معناه إننا ما قارنّاش،
+            # مش إن المتن نظيف. الحالة بتتقال باسمها وما بتتحسبش نجاح.
+            if not texts:
+                status = "body_unchecked"
+            else:
+                status = "BODY_OVERLAP" if n >= NGRAM else "body_clean"
             rows.append({"slug": rec["slug"], "lang": code, "kind": "body",
-                         "status": "BODY_OVERLAP" if n >= NGRAM else "body_clean",
-                         "longest_run": n, "snippet": snippet, "found_in": url})
+                         "status": status,
+                         "longest_run": n, "snippet": snippet, "found_in": url,
+                         "sources_fetched": len(texts)})
     out = os.path.join(ROOT, "data", "quote-audit.json")
     if not rows:
         # صفر أحكام والسجلات موجودة = الفاحص ما شافش السجلات، مش إن مفيش اقتباسات.

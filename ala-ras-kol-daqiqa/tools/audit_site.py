@@ -138,8 +138,9 @@ def audit():
         problems.append(("counter_mismatch", "index.html", "%d في العداد · %d صفحة" % (counter, len(arts))))
     if sm != len(arts):
         problems.append(("sitemap_mismatch", "sitemap.xml", "%d في الخريطة · %d صفحة" % (sm, len(arts))))
-    # 7. مين لمس الموقع بعدنا
-    problems.extend(foreign_edits())
+    # 7. مين لمس الموقع بعدنا — ده مش عيب في الموقع، ده سجل ملكية: بيتطبع لوحده وبيتسمّى،
+    # مش بيتحسب «مشكلة» عشان ما يدفنش المشاكل الحقيقية.
+    foreign = foreign_edits()
     # 8. صورة بتناقض زمن الخبر: الخبر عن واقعة قديمة والصورة شكلها حديث (أو العكس) مش بتتلقط
     # بالـregex — اللي بيتلقط هو الحاجة اللي تستاهل عين: خبر عن واقعة قبل 2000 وصورته مش أرشيفية.
     import re as _re
@@ -151,10 +152,12 @@ def audit():
         if not years or min(years) >= 2000:
             continue
         img = rec.get("image") or {}
+        if rec.get("img_period_reviewed"):
+            continue          # اتراجعت بالعين واتسجلت — ما تفضلش تتحسب كل يوم
         if img.get("generated"):
             problems.append(("period_review", rec["slug"],
                              "خبر عن %d وصورته مولّدة — تتشاف بالعين" % min(years)))
-    return rows, problems, fixable, stale
+    return rows, problems, fixable, stale, foreign
 
 
 def foreign_edits(hours=24):
@@ -171,8 +174,13 @@ def foreign_edits(hours=24):
            "?path=ala-ras-kol-daqiqa&per_page=60")
     try:
         import urllib.request
-        req = urllib.request.Request(url, headers={"User-Agent": "ala-audit/1.0",
-                                                   "Accept": "application/vnd.github+json"})
+        hdrs = {"User-Agent": "ala-audit/1.0", "Accept": "application/vnd.github+json"}
+        # التوكن لو موجود: من غيره الحد 60 طلب في الساعة، والفحص بيرجع «مش قادر أقرا» — وده فشل
+        # فحص مش ملاحظة.
+        tf = os.environ.get("ALA_TOKEN_FILE")
+        if tf and os.path.exists(tf):
+            hdrs["Authorization"] = "Bearer " + open(tf, encoding="utf-8").read().strip()
+        req = urllib.request.Request(url, headers=hdrs)
         data = json.load(urllib.request.urlopen(req, timeout=30))
     except Exception as e:  # noqa: BLE001
         return [("foreign_edit_unchecked", "-", "مش قادر أقرا الكوميتات: %s" % str(e)[:60])]
@@ -210,9 +218,9 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--check", action="store_true")
     a = ap.parse_args()
-    rows, problems, fixable, stale = audit()
+    rows, problems, fixable, stale, foreign = audit()
     if fixable and not a.check and fix(stale):
-        rows, problems, fixable, stale = audit()
+        rows, problems, fixable, stale, foreign = audit()
     print("  · %d صفحة مفحوصة · %d مشكلة · %d صفحة قديمة التصميم"
           % (len(rows), len(problems), len(stale)))
     by_code = {}
@@ -222,9 +230,13 @@ def main():
         items = by_code[code]
         print("  ✗ %-20s %d — %s" % (code, len(items),
                                      "; ".join("%s (%s)" % (r, d) for r, d in items[:4])))
+    if foreign:
+        print("  · ملكية: %d كوميت لمس الموقع ومش من دفعة عندنا — %s"
+              % (len(foreign), "; ".join("%s (%s)" % (r, d) for _, r, d in foreign[:3])))
     out = os.path.join(ROOT, "data", "audit")
     os.makedirs(out, exist_ok=True)
-    json.dump({"pages": len(rows), "problems": problems, "stale": stale},
+    json.dump({"pages": len(rows), "problems": problems, "stale": stale,
+               "other_writers": [{"commit": r, "message": d} for _, r, d in foreign]},
               open(os.path.join(out, "latest.json"), "w", encoding="utf-8"),
               ensure_ascii=False, indent=1)
     return 1 if problems else 0
