@@ -146,7 +146,7 @@ def footer(prefix):
 <p style="font-family:var(--serif);font-size:15px;line-height:1.8;color:#3a3a35;margin:0 0 10px">
       صفحة لكل حدث يستاهل: الخبر بالعربي، بمصدرين مستقلين على الأقل، باقتباس منسوب، وزاوية مكتوبة عندنا.
       اللي ما يعدّيش البوابة ما ينشرش.</p>
-<p style="font-size:12.5px;color:var(--muted);margin:0">تصحيح أو ملاحظة: <a href="mailto:m.salah3003@gmail.com" style="text-decoration:underline">راسل التحرير</a></p>
+<p style="font-size:12.5px;color:var(--muted);margin:0">تصحيح أو ملاحظة: <a href="{prefix}contact.html" style="text-decoration:underline">راسل التحرير</a></p>
 </div>
 <div><h3>الأقسام</h3><ul>{secs}</ul></div>
 <div><h3>الموقع</h3><ul>
