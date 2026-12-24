@@ -11,6 +11,8 @@ on:
   push:
     paths:
       - 'data/trends/latest.json'
+      # شبكة أمان: أي دفعة محتوى جديدة بتبني، حتى لو الـdispatch ما وصلش
+      - 'ala-ras-kol-daqiqa/editorial/**'
   workflow_dispatch:
 
 concurrency:
