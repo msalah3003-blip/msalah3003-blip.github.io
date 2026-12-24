@@ -1,0 +1,138 @@
+name: radar-loop
+
+# The radar's clock as a loop, because a cron in this repository is not a clock.
+#
+# Scheduled delivery here is measured at about four percent (see .github/CLOCKS.md), so the radar
+# was woken by ordinary pushes and by a ten-minute cron that mostly did not fire: on 2026-12-24 the
+# published snapshot was 72.5 minutes old, and the gaps between its commits ran to four and five
+# hours. The four-hour gaps had a second cause, fixed in radar.yml the same day: --min-interval is
+# MINUTES, and it was set to 240 to mean four minutes, so every pass was held for four hours.
+#
+# So one run does the work of many. The job stays alive for about 110 minutes and runs a pass every
+# 14 minutes, committing each snapshot as it lands. Five minutes before the end it dispatches
+# itself, so the chain continues with no token outside the repository: a workflow may dispatch
+# itself with GITHUB_TOKEN and permissions: actions: write.
+#
+# The chain is capped at 24 hops (about 44 hours) so a fault cannot bill runners forever.
+# radar.yml keeps the push trigger and its cron as the fallback that restarts a broken chain.
+
+on:
+  workflow_dispatch:
+    inputs:
+      hop:
+        description: "position in the chain; 0 starts a new one"
+        required: false
+        default: "0"
+
+permissions:
+  contents: write
+  actions: write
+
+concurrency:
+  group: radar-loop
+  cancel-in-progress: false
+
+jobs:
+  loop:
+    runs-on: ubuntu-latest
+    timeout-minutes: 130
+    env:
+      # 14 minutes, not 15: the pass itself takes 20-40 seconds, and the tick is measured from the
+      # start of the run, so the snapshot spacing equals this number. 15 would put the published
+      # snapshot just over the fifteen-minute mark the site line asked for.
+      INTERVAL_SECONDS: "840"
+      RUN_MINUTES: "110"
+      MAX_HOP: "24"
+    steps:
+      - name: Checkout the hub
+        uses: actions/checkout@v4
+
+      - name: Checkout the radar
+        uses: actions/checkout@v4
+        with:
+          repository: msalah3003-blip/trend-engine
+          path: .radar
+
+      - name: Pass, commit, repeat
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          HOP: ${{ inputs.hop || '0' }}
+        run: |
+          set -uo pipefail
+          git config user.name "one-world publisher"
+          git config user.email "publisher@users.noreply.github.com"
+          start=$(date +%s)
+          end=$(( start + RUN_MINUTES * 60 ))
+          dispatch_at=$(( end - 300 ))
+          dispatched=0
+          n=0
+          echo "hop $HOP: looping until $(date -u -d @$end +%FT%TZ), self-dispatch after $(date -u -d @$dispatch_at +%FT%TZ)"
+          while :; do
+            n=$(( n + 1 ))
+            t0=$(date +%s)
+            # 4 minutes is the floor the 20 Dec Pages-rebuild throttle was after, in the unit the
+            # flag actually takes. The loop's own 14-minute spacing is the real cadence.
+            python3 .radar/radar.py --out data/radar --min-interval 4 \
+              || echo "::warning::pass $n failed; the snapshot on disk is the previous one"
+            git add data/radar data/briefs-pubitems.json briefs 2>/dev/null
+            if git diff --cached --quiet; then
+              echo "pass $n: the pass held, nothing to commit"
+            else
+              git commit -q -m "radar: snapshot $(python3 -c 'import json;print(json.load(open("data/radar/latest.json"))["taken_at"])')"
+              pushed=0
+              for attempt in 1 2 3; do
+                if git push -q 2>/dev/null; then pushed=1; break; fi
+                echo "pass $n: push rejected on attempt $attempt; rebasing onto the new head"
+                git fetch -q origin main
+                if git rebase -q -X theirs origin/main 2>/dev/null; then continue; fi
+                git rebase --abort 2>/dev/null || true
+                git reset -q --hard origin/main
+                echo "::warning::pass $n: the rebase conflicted, so this snapshot is dropped and the next pass writes a fresh one"
+                break
+              done
+              if [ "$pushed" = 1 ]; then echo "pass $n: pushed"; else echo "::warning::pass $n: snapshot not pushed"; fi
+            fi
+            now=$(date +%s)
+            if [ "$dispatched" = 0 ] && [ "$now" -ge "$dispatch_at" ]; then
+              if [ "$HOP" -lt "$MAX_HOP" ]; then
+                code=$(curl -sS -o /tmp/dispatch.out -w '%{http_code}' -X POST \
+                  -H "Authorization: Bearer $GH_TOKEN" \
+                  -H "Accept: application/vnd.github+json" \
+                  "$GITHUB_API_URL/repos/$GITHUB_REPOSITORY/actions/workflows/radar-loop.yml/dispatches" \
+                  -d "{\"ref\":\"main\",\"inputs\":{\"hop\":\"$(( HOP + 1 ))\"}}")
+                echo "self-dispatch hop $(( HOP + 1 )) answered $code"
+                cat /tmp/dispatch.out 2>/dev/null || true
+                if [ "$code" != "204" ]; then
+                  echo "::error title=Radar chain broke::the self-dispatch answered $code; the chain ends with this run and radar.yml's push trigger restarts it"
+                fi
+              else
+                echo "::notice title=Radar chain capped::hop $HOP reached MAX_HOP $MAX_HOP; this run ends the chain and radar.yml's push trigger restarts it"
+              fi
+              dispatched=1
+            fi
+            now=$(date +%s)
+            if [ "$now" -ge "$end" ]; then break; fi
+            sleep_for=$(( start + n * INTERVAL_SECONDS - now ))
+            if [ "$sleep_for" -lt 30 ]; then sleep_for=30; fi
+            if [ $(( now + sleep_for )) -gt "$end" ]; then sleep_for=$(( end - now )); fi
+            echo "pass $n took $(( now - t0 ))s; sleeping ${sleep_for}s"
+            sleep "$sleep_for"
+          done
+          echo "hop $HOP done after $n passes"
+
+      - name: 'Say it out loud when the published snapshot is stale'
+        if: always()
+        run: |
+          python3 - <<'PY'
+          import json, datetime, pathlib, sys
+          p = pathlib.Path("data/radar/latest.json")
+          if not p.exists():
+              print("::error title=Radar missing::no snapshot on the tree"); sys.exit(1)
+          d = json.loads(p.read_text(encoding="utf-8"))
+          t = datetime.datetime.fromisoformat(d["taken_at"].replace("Z", "+00:00"))
+          age_m = (datetime.datetime.now(datetime.timezone.utc) - t).total_seconds() / 60.0
+          print("published snapshot %s, %.1f min old, %d stories" % (d["taken_at"], age_m, d.get("stories") or 0))
+          if age_m > 45:
+              print("::error title=Radar stale::the published snapshot is %.0f min old (the loop aims for 15): passes are running but their snapshots are not reaching main" % age_m)
+              sys.exit(1)
+          PY
