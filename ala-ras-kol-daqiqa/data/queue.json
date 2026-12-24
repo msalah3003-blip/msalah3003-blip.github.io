@@ -7,7 +7,8 @@
   "demand_duplicate_of_item": 1,
   "demand_ar_sources_below_two": 9,
   "demand_duplicate_event": 1,
-  "demand_no_arabic_query": 4
+  "demand_no_arabic_query": 4,
+  "demand_sources_split_events": 1
  },
  "queue": [
   {
@@ -89,7 +90,9 @@
       "قيود"
      ]
     }
-   ]
+   ],
+   "fresh": false,
+   "first_seen_hours": 0.0
   },
   {
    "needs_editorial_title": false,
@@ -132,15 +135,6 @@
        "published": "Mon, 21 Dec 2026 01:57:00 GMT",
        "lang": "ar",
        "overlap": 2
-      },
-      {
-       "outlet": "nafeza2world.com",
-       "domain": "nafeza2world.com",
-       "url": "https://www.nafeza2world.com/Akhbar-Al-Alm/2885015",
-       "title": "أخبار عربية : اختفاء 12 تلميذا تونسيا في لندن خلال رحلة مدرسية والعثور على 4 فقط..ما القصة؟",
-       "published": "Sat, 19 Dec 2026 04:30:00 GMT",
-       "lang": "ar",
-       "overlap": 3
       }
      ]
     },
@@ -169,7 +163,7 @@
     "ar"
    ],
    "event_ok": true,
-   "event_kept": 4,
+   "event_kept": 3,
    "event_groups": 1,
    "possible_duplicate": [
     {
@@ -189,7 +183,9 @@
       "لندن"
      ]
     }
-   ]
+   ],
+   "fresh": false,
+   "first_seen_hours": 0.0
   },
   {
    "needs_editorial_title": false,
@@ -286,7 +282,9 @@
       "رييس"
      ]
     }
-   ]
+   ],
+   "fresh": false,
+   "first_seen_hours": 0.0
   },
   {
    "needs_editorial_title": false,
@@ -349,7 +347,9 @@
    ],
    "event_ok": false,
    "event_kept": 0,
-   "event_groups": 2
+   "event_groups": 2,
+   "fresh": false,
+   "first_seen_hours": 0.0
   },
   {
    "needs_editorial_title": false,
@@ -412,7 +412,9 @@
    ],
    "event_ok": false,
    "event_kept": 0,
-   "event_groups": 2
+   "event_groups": 2,
+   "fresh": false,
+   "first_seen_hours": 0.0
   },
   {
    "needs_editorial_title": false,
@@ -430,24 +432,6 @@
      "query": "«آبل» تحذر: قراصنة ربما استغلوا ثغرة أمنية في هواتف «آيفون» لتنفيذ هجمات متطورة",
      "sources": [
       {
-       "outlet": "elwatannews.com",
-       "domain": "elwatannews.com",
-       "url": "https://www.elwatannews.com/news/details/8422834",
-       "title": "تحذير لمستخدمي آيفون.. ثغرة أمنية تسمح للمتسللين بالتجسس عليك",
-       "published": "Wed, 23 Dec 2026 03:09:00 GMT",
-       "lang": "ar",
-       "overlap": 3
-      },
-      {
-       "outlet": "estsmararabe.com",
-       "domain": "estsmararabe.com",
-       "url": "https://estsmararabe.com/%d8%a3%d8%a8%d9%84-%d8%aa%d8%ad%d8%b0%d8%b1-%d9%85%d9%86-%d8%ab%d8%ba%d8%b1%d8%a9-%d8%a3%d9%85%d9%86%d9%8a%d8%a9-%d8%ae%d8%b7%d9%8a%d8%b1%d8%a9-%d8%a7%d8%b3%d8%aa%d9%8f%d8%ba%d9%84%d8%aa/",
-       "title": "«أبل» تحذر من ثغرة أمنية خطيرة استُغلت في هجمات معقدة على مستخدمين محددين",
-       "published": "Mon, 21 Dec 2026 16:00:00 GMT",
-       "lang": "ar",
-       "overlap": 4
-      },
-      {
        "outlet": "followict.news",
        "domain": "followict.news",
        "url": "https://followict.news/%d8%a2%d8%a8%d9%84-%d8%aa%d8%ad%d8%b0%d8%b1-%d9%85%d9%86-%d9%87%d8%ac%d9%85%d8%a7%d8%aa-%d8%aa%d8%b3%d8%aa%d9%87%d8%af%d9%81-%d9%85%d8%b3%d8%aa%d8%ae%d8%af%d9%85%d9%8a-%d8%a2%d9%8a%d9%81/",
@@ -455,6 +439,15 @@
        "published": "Wed, 23 Dec 2026 02:12:00 GMT",
        "lang": "ar",
        "overlap": 4
+      },
+      {
+       "outlet": "alarabiya.net",
+       "domain": "alarabiya.net",
+       "url": "https://www.alarabiya.net/aswaq/special-stories/2026/10/30/%D8%A7%D8%A8%D9%84-%D8%AA%D8%AD%D8%B0%D8%B1-%D9%85%D8%B3%D8%AA%D8%AE%D8%AF%D9%85%D9%8A-%D8%A7%D9%8A%D9%81%D9%88%D9%86-%D9%85%D9%86-%D9%87%D8%AC%D9%88%D9%85-%D9%85%D8%AA%D8%B7%D9%88%D8%B1-%D9%84%D9%84%D8%BA%D8%A7%D9%8A%D8%A9-%D9%88%D8%AA%D8%B7%D9%84%D8%A8-%D8%AA%D8%AD%D8%AF%D9%8A%D8%AB-%D8%A7%D9%84%D9%87%D9%88%D8%A7%D8%AA%D9%81",
+       "title": "\"أبل\" تحذر مستخدمي \"آيفون\" من \"هجوم متطور للغاية\".. وتطلب تحديث الهواتف",
+       "published": "Fri, 30 Oct 2026 09:46:00 GMT",
+       "lang": "ar",
+       "overlap": 2
       }
      ]
     },
@@ -482,26 +475,11 @@
    "languages_ok": [
     "ar"
    ],
-   "event_ok": true,
-   "event_kept": 3,
-   "event_groups": 1,
-   "possible_duplicate": [
-    {
-     "same_as": "apple-ios-27-3-1-mobilebackup-flaw",
-     "shared": [
-      "تسمح",
-      "ثغرة"
-     ]
-    },
-    {
-     "same_as": "apple-ios-27-3-1-mobilebackup-flaw",
-     "shared": [
-      "ابل",
-      "استغلت",
-      "ثغرة"
-     ]
-    }
-   ]
+   "event_ok": false,
+   "event_kept": 0,
+   "event_groups": 2,
+   "fresh": false,
+   "first_seen_hours": 0.0
   },
   {
    "needs_editorial_title": false,
@@ -590,7 +568,9 @@
       "منير"
      ]
     }
-   ]
+   ],
+   "fresh": false,
+   "first_seen_hours": 0.0
   },
   {
    "kind": "demand",
@@ -629,6 +609,15 @@
        "published": "Wed, 23 Dec 2026 06:19:00 GMT",
        "lang": "ar",
        "overlap": 6
+      },
+      {
+       "outlet": "sana.sy",
+       "domain": "sana.sy",
+       "url": "https://sana.sy/miscellaneous/2566734/",
+       "title": "تقنية روسية توظف الذكاء الاصطناعي لرصد أمراض متعددة من صور العين",
+       "published": "Sat, 29 Aug 2026 20:34:00 GMT",
+       "lang": "ar",
+       "overlap": 3
       }
      ]
     },
@@ -658,7 +647,7 @@
    ],
    "event_ok": true,
    "event_kept": 2,
-   "event_groups": 1,
+   "event_groups": 2,
    "possible_duplicate": [
     {
      "same_as": "ai-eye-screening-embaba",
@@ -677,7 +666,9 @@
       "صحة"
      ]
     }
-   ]
+   ],
+   "fresh": false,
+   "first_seen_hours": 0.0
   },
   {
    "kind": "demand",
@@ -745,7 +736,9 @@
    ],
    "event_ok": true,
    "event_kept": 2,
-   "event_groups": 1
+   "event_groups": 1,
+   "fresh": false,
+   "first_seen_hours": 0.0
   },
   {
    "kind": "demand",
@@ -813,7 +806,9 @@
    ],
    "event_ok": true,
    "event_kept": 2,
-   "event_groups": 1
+   "event_groups": 1,
+   "fresh": false,
+   "first_seen_hours": 0.0
   },
   {
    "kind": "demand",
@@ -899,7 +894,9 @@
    ],
    "event_ok": true,
    "event_kept": 4,
-   "event_groups": 1
+   "event_groups": 1,
+   "fresh": false,
+   "first_seen_hours": 0.0
   },
   {
    "kind": "demand",
@@ -978,7 +975,9 @@
    ],
    "event_ok": false,
    "event_kept": 0,
-   "event_groups": 2
+   "event_groups": 2,
+   "fresh": false,
+   "first_seen_hours": 0.0
   },
   {
    "kind": "demand",
@@ -1057,7 +1056,9 @@
    ],
    "event_ok": false,
    "event_kept": 0,
-   "event_groups": 2
+   "event_groups": 2,
+   "fresh": false,
+   "first_seen_hours": 0.0
   },
   {
    "kind": "demand",
@@ -1136,7 +1137,9 @@
    ],
    "event_ok": true,
    "event_kept": 2,
-   "event_groups": 1
+   "event_groups": 1,
+   "fresh": false,
+   "first_seen_hours": 0.0
   },
   {
    "kind": "demand",
@@ -1224,7 +1227,9 @@
    ],
    "event_ok": true,
    "event_kept": 2,
-   "event_groups": 2
+   "event_groups": 2,
+   "fresh": false,
+   "first_seen_hours": 0.0
   },
   {
    "kind": "demand",
@@ -1267,22 +1272,13 @@
        "overlap": 11
       },
       {
-       "outlet": "alaraby.co.uk",
-       "domain": "alaraby.co.uk",
-       "url": "https://www.alaraby.co.uk/economy/%D8%AE%D8%B3%D8%A7%D8%A6%D8%B1-%D8%B4%D9%87%D8%B1%D9%8A%D8%A9-%D8%AD%D8%A7%D8%AF%D8%A9-%D9%81%D9%8A-%D8%A8%D9%88%D8%B1%D8%B5%D8%A9-%D9%88%D9%88%D9%84-%D8%B3%D8%AA%D8%B1%D9%8A%D8%AA-%D8%B1%D8%BA%D9%85-%D8%A7%D9%86%D8%AA%D8%B9%D8%A7%D8%B4-%D8%A3%D8%B3%D9%87%D9%85-%D8%A7%D9%84%D8%B0%D9%83%D8%A7%D8%A1-%D8%A7%D9%84%D8%A7%D8%B5%D8%B7%D9%86%D8%A7%D8%B9%D9%8A",
-       "title": "خسائر شهرية حادة في بورصة وول ستريت رغم انتعاش أسهم الذكاء الاصطناعي",
-       "published": "Mon, 30 Nov 2026 12:28:00 GMT",
+       "outlet": "sana.sy",
+       "domain": "sana.sy",
+       "url": "https://sana.sy/economy/2649940/",
+       "title": "ارتفاع وول ستريت في نهاية التعاملات بفضل تعافي أسهم الذكاء الاصطناعي",
+       "published": "Mon, 30 Nov 2026 17:28:00 GMT",
        "lang": "ar",
        "overlap": 4
-      },
-      {
-       "outlet": "ajnet.me",
-       "domain": "ajnet.me",
-       "url": "https://www.ajnet.me/tech/2026/12/22/%d8%a7%d9%84%d8%a7%d8%ad%d8%aa%d9%8a%d8%a7%d9%84-%d8%a7%d9%84%d8%b1%d9%82%d9%85%d9%8a-%d9%81%d9%8a-2027-%d8%a7%d9%84%d8%b0%d9%83%d8%a7%d8%a1-%d8%a7%d9%84%d8%a7%d8%b5%d8%b7%d9%86%d8%a7%d8%b9%d9%8a",
-       "title": "الاحتيال الرقمي في 2027.. الذكاء الاصطناعي يغير قواعد الخداع",
-       "published": "Tue, 22 Dec 2026 05:00:00 GMT",
-       "lang": "ar",
-       "overlap": 2
       }
      ]
     },
@@ -1312,7 +1308,9 @@
    ],
    "event_ok": false,
    "event_kept": 0,
-   "event_groups": 3
+   "event_groups": 2,
+   "fresh": false,
+   "first_seen_hours": 0.0
   },
   {
    "kind": "demand",
@@ -1400,7 +1398,9 @@
       "نموذج"
      ]
     }
-   ]
+   ],
+   "fresh": false,
+   "first_seen_hours": 0.0
   },
   {
    "kind": "demand",
@@ -1479,7 +1479,9 @@
    ],
    "event_ok": true,
    "event_kept": 2,
-   "event_groups": 1
+   "event_groups": 1,
+   "fresh": false,
+   "first_seen_hours": 0.0
   },
   {
    "kind": "demand",
@@ -1558,7 +1560,9 @@
    ],
    "event_ok": true,
    "event_kept": 2,
-   "event_groups": 1
+   "event_groups": 1,
+   "fresh": false,
+   "first_seen_hours": 0.0
   },
   {
    "kind": "demand",
@@ -1646,7 +1650,9 @@
    ],
    "event_ok": false,
    "event_kept": 0,
-   "event_groups": 3
+   "event_groups": 3,
+   "fresh": false,
+   "first_seen_hours": 0.0
   },
   {
    "kind": "demand",
@@ -1734,7 +1740,9 @@
    ],
    "event_ok": false,
    "event_kept": 0,
-   "event_groups": 3
+   "event_groups": 3,
+   "fresh": false,
+   "first_seen_hours": 0.0
   },
   {
    "kind": "demand",
@@ -1813,7 +1821,9 @@
    ],
    "event_ok": false,
    "event_kept": 0,
-   "event_groups": 2
+   "event_groups": 2,
+   "fresh": false,
+   "first_seen_hours": 0.0
   },
   {
    "kind": "demand",
@@ -1908,7 +1918,9 @@
       "مراكز"
      ]
     }
-   ]
+   ],
+   "fresh": false,
+   "first_seen_hours": 0.0
   },
   {
    "kind": "demand",
@@ -1996,7 +2008,9 @@
    ],
    "event_ok": true,
    "event_kept": 2,
-   "event_groups": 2
+   "event_groups": 2,
+   "fresh": false,
+   "first_seen_hours": 0.0
   },
   {
    "kind": "demand",
@@ -2075,86 +2089,9 @@
    ],
    "event_ok": false,
    "event_kept": 0,
-   "event_groups": 2
-  },
-  {
-   "kind": "demand",
-   "needs_editorial_title": false,
-   "title": "أخطاء بسيطة تدفع وكلاء الذكاء الاصطناعي إلى سلوكيات خطيرة.. كيف يحدث ذلك؟",
-   "title_ar": "أخطاء بسيطة تدفع وكلاء الذكاء الاصطناعي إلى سلوكيات خطيرة.. كيف يحدث ذلك؟",
-   "title_ar_source": "source",
-   "field": "ai",
-   "score": 33.4,
-   "verdict": "CLEAR",
-   "slug": "أخطاء-بسيطة-تدفع-وكلاء-الذكاء-الاصطناعي-إلى-سلوكيات-خطيرة-كيف-يح",
-   "title_hash": "b5ca8de6d9b5c465",
-   "demand_evidence": {
-    "languages": [
-     "ar"
-    ],
-    "components": {
-     "reach": 0.0,
-     "velocity": 52.4,
-     "volume": 0.0,
-     "competition": 50.0,
-     "angle": null,
-     "fit": 90.0,
-     "language": 100.0,
-     "sustained": 45.0
-    }
-   },
-   "demand_source": "watchlist",
-   "languages": {
-    "ar": {
-     "query": "أخطاء بسيطة تدفع وكلاء الذكاء الاصطناعي إلى سلوكيات خطيرة.. كيف يحدث ذلك؟",
-     "sources": [
-      {
-       "outlet": "masrawy.com",
-       "domain": "masrawy.com",
-       "url": "https://www.masrawy.com/news/news_economy/details/2026/12/20/3096717/%D9%85%D9%87%D9%86%D8%AF%D8%B3-%D9%8A%D8%B3%D8%AA%D9%82%D9%8A%D9%84-%D9%85%D9%86-%D8%AC%D9%88%D8%AC%D9%84-%D9%88%D9%8A%D8%AD%D8%B0%D8%B1-%D9%85%D9%86-%D8%AE%D8%B1%D9%88%D8%AC-%D8%A7%D9%84%D8%B0%D9%83%D8%A7%D8%A1-%D8%A7%D9%84%D8%A7%D8%B5%D8%B7%D9%86%D8%A7%D8%B9%D9%8A-%D8%B9%D9%86-%D8%A7%D9%84%D8%B3%D9%8A%D8%B7%D8%B1%D8%A9",
-       "title": "مهندس يستقيل من جوجل ويحذر من خروج الذكاء الاصطناعي عن السيطرة",
-       "published": "Sun, 20 Dec 2026 03:48:00 GMT",
-       "lang": "ar",
-       "overlap": 2
-      },
-      {
-       "outlet": "alarabiya.net",
-       "domain": "alarabiya.net",
-       "url": "https://www.alarabiya.net/technology/ai/2026/08/20/%D8%A8%D8%A7%D8%AD%D8%AB%D9%88%D9%86-%D9%8A%D9%83%D8%B4%D9%81%D9%88%D9%86-%D8%AD%D9%8A%D9%84%D8%A9-%D8%A8%D8%B3%D9%8A%D8%B7%D8%A9-%D8%AA%D8%AF%D9%81%D8%B9-%D8%B1%D9%88%D8%A8%D9%88%D8%AA%D8%A7%D8%AA-%D8%A7%D9%84%D8%B0%D9%83%D8%A7%D8%A1-%D8%A7%D9%84%D8%A7%D8%B5%D8%B7%D9%86%D8%A7%D8%B9%D9%8A-%D8%A7%D9%84%D9%89-%D8%AA%D8%AC%D8%A7%D9%88%D8%B2-%D8%A7%D8%AC%D8%B1%D8%A7%D8%A1%D8%A7%D8%AA-%D8%A7%D9%84%D8%A7%D9%85%D8%A7%D9%86",
-       "title": "باحثون يكشفون حيلة بسيطة تدفع روبوتات الذكاء الاصطناعي إلى تجاوز إجراءات الأمان",
-       "published": "Thu, 20 Aug 2026 05:43:00 GMT",
-       "lang": "ar",
-       "overlap": 4
-      }
-     ]
-    },
-    "en": {
-     "query": "",
-     "sources": []
-    },
-    "tr": {
-     "query": "",
-     "sources": []
-    },
-    "de": {
-     "query": "",
-     "sources": []
-    },
-    "es": {
-     "query": "",
-     "sources": []
-    },
-    "fr": {
-     "query": "",
-     "sources": []
-    }
-   },
-   "languages_ok": [
-    "ar"
-   ],
-   "event_ok": false,
-   "event_kept": 0,
-   "event_groups": 2
+   "event_groups": 2,
+   "fresh": false,
+   "first_seen_hours": 0.0
   }
  ],
  "same_event_hits": [
@@ -2164,9 +2101,9 @@
   }
  ],
  "demand_in": 34,
- "demand_passed": 19,
- "passed_ar": 26,
+ "demand_passed": 18,
+ "passed_ar": 25,
  "passed_langs": {
-  "ar": 26
+  "ar": 25
  }
 }
