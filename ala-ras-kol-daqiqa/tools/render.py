@@ -543,9 +543,9 @@ def main():
             continue
         os.makedirs(d, exist_ok=True)
         open(os.path.join(d, 'index.html'), 'w', encoding='utf-8').write(page)
-    open(os.path.join(site, 'search.html'), 'w', encoding='utf-8').write(D.search_page(stories, present))
-    open(os.path.join(site, '404.html'), 'w', encoding='utf-8').write(D.notfound_page(present))
-    open(os.path.join(site, 'data.html'), 'w', encoding='utf-8').write(D.data_page(stories))
+    open(os.path.join(site, 'search.html'), 'w', encoding='utf-8').write(D.search_page(stories, present, site))
+    open(os.path.join(site, '404.html'), 'w', encoding='utf-8').write(D.notfound_page(present, site))
+    open(os.path.join(site, 'data.html'), 'w', encoding='utf-8').write(D.data_page(stories, site))
     open(os.path.join(site, 'feed.xml'), 'w', encoding='utf-8').write(feed(stories))
 
     json.dump(state, open(args.state, 'w', encoding='utf-8'), ensure_ascii=False, indent=1)

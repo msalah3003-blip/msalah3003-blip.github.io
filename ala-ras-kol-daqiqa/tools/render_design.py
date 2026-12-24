@@ -135,6 +135,25 @@ def footer(prefix, present=None):
 
 # ------------------------------------------------------------------ pictures
 
+def live_pages(site):
+    """عدد الصفحات الحيّة على الشجرة — نفس اللي الخريطة بتعدّه، مش عدد اللي اترسم في الجولة دي.
+    صفحة موجودة ومخدّمة للقارئ بتتحسب، حتى لو سجلها لسه محتاج شغل."""
+    keep = {'qism', 'author', 'img', 'fonts', 'share', 'tools', 'data', 'editorial', 'docs',
+            'assets', 'screenshots', 'preview'}
+    site = site or '.'
+    n = 0
+    try:
+        for name in os.listdir(site):
+            full = os.path.join(site, name)
+            if not os.path.isdir(full) or name in keep or name.startswith('.'):
+                continue
+            if os.path.exists(os.path.join(full, 'index.html')):
+                n += 1
+    except OSError:
+        pass
+    return n or len([])
+
+
 def is_plate(a):
     """لوحة مصممة؟ السجل بيقولها في الترخيص، ومحرك السجلات بيقولها في plate."""
     return bool(a.get('plate')) or 'لوحة مصممة' in (a.get('license') or '')
@@ -321,7 +340,7 @@ def home_page(site, stories):
     return (head(prefix, title, TAGLINE) + '</head>\n<body>\n'
             + f'<a class="skip" href="#main">تخطى إلى المحتوى</a>'
             + top(prefix, datetime.now(CAIRO))
-            + mast(prefix, datetime.now(CAIRO), len(stories))
+            + mast(prefix, datetime.now(CAIRO), live_pages(site) or len(stories))
             + nav(prefix, '', present)
             + '<main id="main">' + ''.join(body) + footer(prefix, present))
 
@@ -434,7 +453,7 @@ def article_page(site, a, stories):
     return (head(prefix, title, a['dek'], head_ld, sensitive_meta) + '</head>\n' + body_open
             + f'<a class="skip" href="#main">تخطى إلى المحتوى</a>'
             + top(prefix, datetime.now(CAIRO))
-            + mast(prefix, datetime.now(CAIRO), len(stories), small=True)
+            + mast(prefix, datetime.now(CAIRO), live_pages(site) or len(stories), small=True)
             + nav(prefix, a['section'], present)
             + f'<main id="main"><div class="wrap"><p class="crumbs">'
               f'<a href="{prefix}index.html">الرئيسية</a><span class="sl">›</span>'
@@ -474,7 +493,7 @@ def qism_page(site, name, key, stories):
     return (head(prefix, title, SECINTRO.get(name, '')) + '</head>\n<body>\n'
             + f'<a class="skip" href="#main">تخطى إلى المحتوى</a>'
             + top(prefix, datetime.now(CAIRO))
-            + mast(prefix, datetime.now(CAIRO), len(stories), small=True)
+            + mast(prefix, datetime.now(CAIRO), live_pages(site) or len(stories), small=True)
             + nav(prefix, name, present)
             + f'<main id="main"><div class="wrap"><header class="sechero">'
               f'<h1>{name}</h1>'
@@ -490,7 +509,7 @@ def qism_page(site, name, key, stories):
             + footer(prefix, present))
 
 
-def search_page(stories, present=None):
+def search_page(stories, present=None, site=None):
     prefix = ''
     present = present or {a['section'] for a in stories}
     rows = ''.join(
@@ -501,7 +520,7 @@ def search_page(stories, present=None):
     return (head(prefix, f'بحث · {SITE_NAME}', 'بحث في كل صفحات الموقع') + '</head>\n<body>\n'
             + f'<a class="skip" href="#main">تخطى إلى المحتوى</a>'
             + top(prefix, datetime.now(CAIRO))
-            + mast(prefix, datetime.now(CAIRO), len(stories), small=True)
+            + mast(prefix, datetime.now(CAIRO), live_pages(site) or len(stories), small=True)
             + nav(prefix, '', present)
             + f'<main id="main"><div class="wrap"><div class="searchwrap">'
               f'<h1>بحث في الصفحات</h1>'
@@ -517,7 +536,7 @@ def search_page(stories, present=None):
             + footer(prefix, present))
 
 
-def notfound_page(present=None):
+def notfound_page(present=None, site=None):
     prefix = ''
     return (head(prefix, f'الصفحة مش موجودة · {SITE_NAME}', 'الصفحة اللي طلبتها مش موجودة') + '</head>\n<body>\n'
             + f'<a class="skip" href="#main">تخطى إلى المحتوى</a>'
@@ -532,7 +551,7 @@ def notfound_page(present=None):
             + footer(prefix, present))
 
 
-def data_page(stories):
+def data_page(stories, site=None):
     """أرقام التحرير — كل رقم محسوب من الصفحات المنشورة، مش رقم مكتوب بالإيد."""
     prefix = ''
     present = {a['section'] for a in stories}
@@ -554,8 +573,9 @@ def data_page(stories):
         gaps.append((dt(y) - dt(x)).total_seconds() / 3600.0)
     med = sorted(gaps)[len(gaps) // 2] if gaps else 0
 
+    nlive = live_pages(site) or n
     figs = ''.join(f'<div class="fig"><b>{v}</b><span>{k}</span></div>' for v, k in (
-        (n, 'صفحة منشورة'), (srcs, 'مصدر مربوط'), (len(days), 'يوم نشر'), (f'{med:.1f}', 'ساعة، الوسيط بين صفحتين')))
+        (nlive, 'صفحة منشورة'), (srcs, 'مصدر مربوط'), (len(days), 'يوم نشر'), (f'{med:.1f}', 'ساعة، الوسيط بين صفحتين')))
     hb = ''.join(
         f'<div class="hb{" zero" if c == 0 else ""}{" peak" if c == peak and c else ""}">'
         f'<span class="hb-n">{c}</span><span class="hb-b" style="height:{int(100 * c / peak)}%"></span>'

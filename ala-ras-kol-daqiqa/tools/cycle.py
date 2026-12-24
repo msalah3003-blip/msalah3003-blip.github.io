@@ -154,6 +154,7 @@ def main():
         step("تجميع السجلات", f"{PY} tools/from_editorial.py")
         step("بوّابة الاقتباس", f"{PY} tools/gate_quotes.py")
         step("بوّابة الصور", f"{PY} tools/gate_images.py")
+        step("بوّابة الطول", f"{PY} tools/gate_depth.py")
         if not args.skip_render:
             step("رسم الصفحات", f"{PY} tools/render.py --site site --content src/content.json")
         step("اللوجو والكارت الافتراضي", f"bash tools/make_brand.sh site")

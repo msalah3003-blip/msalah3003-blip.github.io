@@ -92,8 +92,8 @@ def write_pages(published, site_dir, write, all_recs=None, roundup_writer=None):
         if page is None:
             continue  # قسم من غير صفحات: مفيش صفحة، ومفيش لينك
         write(f"qism/{key}/index.html", page)
-    write("search.html", RD.search_page(stories))
-    write("data.html", RD.data_page(stories))
+    write("search.html", RD.search_page(stories, None, site_dir))
+    write("data.html", RD.data_page(stories, site_dir))
     write("feed.xml", R.feed(stories))
     if roundup_writer:
         for rec in published:
