@@ -14,6 +14,10 @@ on:
       # شبكة أمان: أي دفعة محتوى جديدة بتبني، حتى لو الـdispatch ما وصلش
       - 'ala-ras-kol-daqiqa/editorial/**'
   workflow_dispatch:
+  schedule:
+    # شبكة أمان أخيرة: البناء بيدور كل ساعة لوحده حتى لو مفيش دفعة ولا dispatch.
+    # الدورة التحريرية بتدفع، والبناء بيقرا؛ الجدولة دي بتضمن إن الصفحة ما تقعدش على نسخة قديمة.
+    - cron: '25 * * * *'
 
 concurrency:
   group: ala-ras-kol-daqiqa
