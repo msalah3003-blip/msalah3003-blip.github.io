@@ -73,7 +73,12 @@ jobs:
       # 100 commits covered about ten minutes on a repo taking 10-20 commits a minute, so a real
       # feed commit could fall outside the window and the answer came back "cannot tell" - which
       # published anyway. Measured that day: 19 redundant workflow_run deploys in 5 minutes.
-      - name: Does this run carry a feed commit?
+      # 2026-12-24: a build that a dispatch started commits ala-ras-kol-daqiqa/ and nothing under
+      # data/trends, so this check answered "no feed commit" and the deploy job was skipped while
+      # the run still showed success. Measured tonight: run 51662771980 carried the ad markup in
+      # commit 5ba4d1cf and never reached a reader. The question is whether the run published
+      # anything a visitor reads, so both paths count now.
+      - name: Does this run carry a published commit?
         id: carries
         if: github.event_name == 'workflow_run'
         env:
@@ -82,23 +87,28 @@ jobs:
           SINCE: ${{ github.event.workflow_run.run_started_at }}
         run: |
           # An unreadable answer publishes rather than risks losing an article; only a clear
-          # "no commit on data/trends since this run started" stops the deploy here.
+          # "nothing published since this run started" stops the deploy here.
           if [ -z "$SINCE" ]; then
             echo "carries=true" >> "$GITHUB_OUTPUT"
-            echo "::notice::no run start time; publishing rather than risking a lost feed commit"
+            echo "::notice::no run start time; publishing rather than risking a lost commit"
             exit 0
           fi
-          if ! n=$(gh api "repos/$REPO/commits?path=data/trends&since=$SINCE&per_page=1" --jq 'length' 2>/dev/null); then
-            echo "carries=true" >> "$GITHUB_OUTPUT"
-            echo "::notice::could not read the feed commit list; publishing rather than risking a lost feed commit"
-            exit 0
-          fi
-          if [ "$n" = "0" ]; then
+          total=0
+          for path in data/trends ala-ras-kol-daqiqa; do
+            if c=$(gh api "repos/$REPO/commits?path=$path&since=$SINCE&per_page=1" --jq 'length' 2>/dev/null); then
+              total=$((total + c))
+            else
+              echo "carries=true" >> "$GITHUB_OUTPUT"
+              echo "::notice::could not read the commit list for $path; publishing rather than risking a lost commit"
+              exit 0
+            fi
+          done
+          if [ "$total" = "0" ]; then
             echo "carries=false" >> "$GITHUB_OUTPUT"
-            echo "::notice::no feed commit after this run started; nothing new to publish"
+            echo "::notice::nothing published after this run started; nothing new to publish"
           else
             echo "carries=true" >> "$GITHUB_OUTPUT"
-            echo "::notice::$n feed commit(s) since this run started; publishing"
+            echo "::notice::$total published commit(s) since this run started; publishing"
           fi
 
       # The landscape project data used to be published, and this step refused to publish a site
