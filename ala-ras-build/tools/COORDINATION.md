@@ -136,18 +136,22 @@ read from there, so serving it adds nothing. It must not come back into the serv
 *When a flag's meaning changes, every guard keyed to the old meaning becomes a silent defect.
 `--preview` now owns noindex; `--outdir` has no hidden guard.*
 
+## ١٠) الرادار · The radar floor is minutes, and the owner set it to 4 (2026-12-24)
 
-## ١٠) بند للتحسين بكرة · Improvement item for 2026-12-25: the caption tail (2026-12-24)
+`--min-interval` في `radar.py` وحدته **دقايق** مش ثواني. في ٢٠ ديسمبر اتحط `MIN_INTERVAL: "240"`
+ومعناه المفروض كان ٤ دقايق، فالنتيجة إن كل pass اتقفل **٤ ساعات**. ده سبب الفجوات ٤–٥ ساعات في
+snapshots الرادار: run 51628533204 الساعة 16:50Z سجّل `previous snapshot 77.1 min old, floor 240 min`
+وخلص في ١٩ ثانية من غير أي fetch.
 
-سطر الحقوق تحت الصورة بينتهي بعلامة «·» وبعدها لينك اسمه «صفحة المصدر». في السكرين شوت بيتقرا كأنه
-اسم حقل اتسرّب للسطر («صحة المصدر»)، واللي بيقرا السطر بسرعة مش هيفهم إنه لينك. ده مش عيب بيانات —
-اللينك موجود في الـHTML بنصه الكامل — لكنه عيب عرض: **جملة الحقوق لازم تتقرا كجملة، واللينك يبان لينك**
-(تحته خط أو سهم، أو كلمة «المصدر» في سطر تاني). البند: غيّر شكل اللينك ده في القالب، وتأكد إنه بيتقرا
-صح على 390 و1440، وقِس قبل/بعد بصورة.
+**اللي حصل بعدها:** الساعة 17:26Z (كوميت `6ae89b85`) رجّع `MIN_INTERVAL` لـ"240" عن قصد — رسالة
+الكوميت بتسميه «the 4-hour floor» — وضاف حارس `--prev-state` بيقرا `data/radar/state.json` من
+origin/main بدل نسخة الـcheckout. الحارس ده **صح ومهم** واتساب في مكانه: ست snapshots نزلت في ٢٣
+دقيقة لأن كل run كان شايف state قديم.
 
-*The caption tail reads like a record field rather than a sentence; make the source link look like a
-link (or move it to its own line), verify at 390 and 1440 with before/after screenshots.*
+**قرار صاحب الموقع في 24 ديسمبر:** الـfloor في `radar.yml` = **٤ دقايق**. السبب إن `radar-loop.yml`
+هو الإيقاع الأساسي (pass كل ١٤ دقيقة، وحلقة بتعيد تشغيل نفسها)، و`radar.yml` هو **الاحتياطي** اللي
+يعيد تشغيل السلسلة لو الحلقة وقعت. احتياطي مقفول ٤ ساعات = نفس العطل القديم بالظبط.
 
-النقطتين التانيين اللي اتقالوا معاه مش عيوب، والرد عليهم في تقرير 2026-12-24:
-التاجلاين موجود في الـHTML وظاهر افتراضيًا (الأنيميشن هو اللي بيأخّره 0.68 ثانية)، والـnav فيه 9 لينكات
-(الرئيسية + 8 أقسام) وبيتعرض على 390.
+**اللي لازم يتقاس:** مع floor ٤ دقايق، أي push بيفتح pass إضافي بين دورات الحلقة. لو الـburst رجع،
+الحل هو **١٤** (إيقاع الحلقة) — مش ٢٤٠. متغيّرهاش لـ٢٤٠ تاني: الوحدة دقايق.
+*The unit is minutes. The owner's floor for the fallback is 4. If bursts return, use 14 — never 240.*
