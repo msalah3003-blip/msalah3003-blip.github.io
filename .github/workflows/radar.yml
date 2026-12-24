@@ -46,8 +46,20 @@ jobs:
       # fetch at all. A skip that is only a log line gets read as a fault, so it carries a notice.
       - name: Run the radar
         env:
-          MIN_INTERVAL: "240"   # 20 Dec: was 8. Every commit rebuilt Pages, and Pages rebuilds
-                               # are what Google catches as "sitemap could not be read".
+          # unit is MINUTES. 4 = four minutes. 240 would be four hours — do not raise this.
+          #
+          # History, so nobody has to rediscover it: set to 240 on 20 Dec meaning four minutes, it
+          # held every pass for FOUR HOURS (run 51628533204 logged "previous snapshot 77.1 min old,
+          # floor 240 min" and exited in 19 seconds). That is the four-and-five-hour snapshot gap
+          # that read as a broken clock. It was put back to 240 on 24 Dec at 17:26Z by the site
+          # line, whose commit message calls it "the 4-hour floor": a deliberate four hours, not a
+          # units slip. The owner's decision on 24 Dec is four MINUTES, because this workflow is the
+          # fallback that restarts a dead radar-loop chain, and a four-hour fallback is the outage.
+          #
+          # The cost to watch: the loop already passes every 14 minutes, so a 4-minute floor lets a
+          # push-triggered run add a pass between loop ticks. If the snapshot burst returns, raise
+          # this to 14 — the loop's own cadence — not to 240.
+          MIN_INTERVAL: "4"
         run: |
           # 24 Dec: the floor inside the pass measures data/radar/state.json, and a run can be handed a
           # checkout that predates the last snapshot (a queued run keeps the SHA it was created with).
