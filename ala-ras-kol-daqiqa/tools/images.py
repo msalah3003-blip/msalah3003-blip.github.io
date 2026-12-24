@@ -467,7 +467,8 @@ def build(story, site, chars=0):
     im = Image.open(raw)
     im = ImageOps.exif_transpose(im)
     im = im.convert("RGB")
-    im = crop_3x2(im, story.get("img_focus", 0.5))
+    import treat as _treat
+    im = _treat.treat(im, picked["license"], story.get("img_focus", 0.5))
 
     files = {}
     for w in WIDTHS:

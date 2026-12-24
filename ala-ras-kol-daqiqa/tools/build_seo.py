@@ -245,6 +245,13 @@ class Page:
         override = cfg["pages"].get(self.rel, {}).get("description")
         if override:
             return override
+        # صفحة القسم بتورّث وصف الخبر اللي فوقها، فالوصف بيطلع مكرر حرفيًا مع المقال.
+        # القسم ليه وصفه الخاص: اسم القسم + اللي بيميّز صفحات الموقع.
+        if self.rel.startswith("qism/") and not self.is_article:
+            name = self.section or self.h1 or cfg["site"]["name"]
+            return clip_sentence(
+                f"{name}: أخبار القسم كلها في صفحة واحدة، الخبر بالعربي مع مصدرين مستقلين "
+                f"واقتباس منسوب وزاوية تحليلية — من غير حشو ولا خبر من غير مصدر.", 158)
         if self.dek:
             return clip_sentence(self.dek, 158)
         if self.is_article:
