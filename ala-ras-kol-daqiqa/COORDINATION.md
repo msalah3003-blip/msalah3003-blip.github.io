@@ -321,7 +321,7 @@ Sitemap: https://msalah3003-blip.github.io/ala-ras-kol-daqiqa/sitemap.xml
 
 قرأت `ala-ras-build/data/status.json` المخدوم. فيه لكل run: `candidates_in` · `passed_ar` · `published_today`. و**مفيش فيه `dropped`** — مع إن `stats["dropped"]` بيتحسب في `gen.py` (سطر 936-940، دالة `drop()` بتعدّ كل سبب).
 
-**الأرقام الحالية:** كل run بيدخل **٤٩** مرشح، بيعدّي منهم **١٠** (٢٠٪)، والباقي **٣٩** بيروحوا بدون سبب مسجّل. والـ`candidates_in` ثابت ٤٩ في كل الـ٥٠ run المسجّلة — يعني الدورة بتعيد تقييم نفس الطابور كل مرة.
+**الأرقام الحالية — تصحيح 20:20 (شوف القسم ١١):** الـ٤٩ اللي في `status.json` **مش عدد المرشحين**. الطابور الحقيقي `ala-ras-build/data/queue.json` فيه **١٧٢** مرشح و**١٤٦** cluster، ومولّد 18:01:44Z. الرقم ٤٩ حقل قديم اسمه `candidates_in` مش موجود في `queue.json` الجديد، فبيرجّع قيمة قديمة أو `None`.
 
 **المطلوب — سطرين:**
 
@@ -335,3 +335,30 @@ Sitemap: https://msalah3003-blip.github.io/ala-ras-kol-daqiqa/sitemap.xml
    المطلوب: قايمة `failures` في `status.json` فيها `{at, state, reason}` لكل مرة الـwatchdog بيفشّل، تتحفظ زي `runs`.
 
 **ملاحظة على `published`:** الحقل القديم اسمه `published` والجديد `published_today`، والاتنين مش «اللي اتنشر في الجولة» — التعليق في الكود بيقول ده صراحة. اللي محتاجينه فعلاً هو **الفرق** بين `pages_total` في run و اللي قبله. اقتراحي: سجّل `pages_added` = الفرق، عشان «الrun ده عمل حاجة ولا لأ» يبقى سؤال ليه جواب.
+
+### ١١. تصحيح: الطابور مش متجمّد — الحقل هو اللي بايظ (20:20)
+
+`ala-ras-build/data/queue.json`:
+
+| الحقل | القيمة |
+|---|---|
+| `generated_at` | 2026-12-24T18:01:44Z |
+| `window_min` | 180 |
+| `candidates` | **١٧٢** |
+| `clusters` | **١٤٦** |
+
+الـ**٤٩** اللي في `status.json` مش عدد المرشحين — دي `q.get("candidates_in")`، والحقل ده **مبقاش موجود** في `queue.json` بعد ما الشكل اتغيّر لـ`candidates` (رقم) و`clusters` (قايمة). فالنتيجة:
+- من 12:46 لحد 17:17 الحقل رجّع **رقم قديم من ملف قديم** (٤٩) — مع إن الفيد اتغيّر ٦ مرات في الفترة دي.
+- في 18:05:54 رجّع **`None`** لأن الملف بقى بالشكل الجديد.
+- نفس الحكاية بالظبط لـ`passed_ar` (١٠).
+
+**المطلوب في `cmd_status` (سطر 2643):**
+```python
+"candidates_in": q.get("candidates", q.get("candidates_in")),
+"clusters": len(q.get("clusters") or []),
+"queue_generated_at": q.get("generated_at"),
+"queue_window_min": q.get("window_min"),
+```
+من غير ده، أي حد بيقرا `status.json` هيشوف ٤٩ وهو فاكر إن الطابور واقف — وده اللي حصل فعلاً وضيّع وقت.
+
+**والسؤال الحقيقي اللي بيفضل مفتوح:** ١٧٢ مرشح في الطابور مقابل ٨ سجلات في اليوم. **١٦٤ مرشح راحوا فين؟** ده اللي `dropped` هيجاوبه، مش أي حاجة تانية.
