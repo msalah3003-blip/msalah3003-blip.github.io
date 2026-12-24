@@ -746,6 +746,64 @@ def pick_sources(headlines, subject_words, lang, min_overlap=1, limit=6):
     return picked
 
 
+
+# Original Arabic outlets with working RSS, measured 24 Dec 2026
+# (data/publishers.md). They widen the pool beyond Bing News, which misses
+# outlets that do not index well and cannot see their freshest items.
+RSS_FEEDS = [
+    "https://madamasr.com/feed",
+    "https://almodon.com/rss",
+    "https://raseef22.net/feed",
+    "https://attaqa.net/feed",
+    "https://manshoor.com/feed",
+]
+RSS_POOL_TTL_MIN = 30
+
+
+def rss_pool(lang="ar"):
+    """Headlines from the RSS feeds, cached for half an hour. Same shape as
+    bing_news() so pick_sources() can mix them without knowing the difference."""
+    fp = os.path.join(HERE, "data", "rss-pool.json")
+    now = _now_local()
+    cached = None
+    if os.path.exists(fp):
+        try:
+            cached = json.load(open(fp, encoding="utf-8"))
+        except Exception:
+            cached = None
+    if cached:
+        try:
+            age = (now - dt.datetime.fromisoformat(cached["at"])).total_seconds() / 60.0
+            if age <= RSS_POOL_TTL_MIN:
+                return cached.get("items") or []
+        except Exception:
+            pass
+    items = []
+    for u in RSS_FEEDS:
+        try:
+            xml = fetch(u, timeout=20)
+        except Exception:
+            continue
+        for raw in re.findall(r"<item[ >](.*?)</item>", xml, re.S):
+            t = re.search(r"<title>(?:<!\[CDATA\[)?(.*?)(?:\]\]>)?</title>", raw, re.S)
+            l = re.search(r"<link>(?:<!\[CDATA\[)?(.*?)(?:\]\]>)?</link>", raw, re.S)
+            d = re.search(r"<pubDate>(.*?)</pubDate>", raw, re.S)
+            if not (t and l):
+                continue
+            items.append({
+                "title": html.unescape(strip_tags(t.group(1))),
+                "url": html.unescape(l.group(1).strip()),
+                "published": (d.group(1).strip() if d else ""),
+                "lang": lang,
+            })
+    try:
+        json.dump({"at": now.isoformat(timespec="seconds"), "items": items},
+                  open(fp, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+    except Exception:
+        pass
+    return items
+
+
 def discover(row, feed_langs):
     """Per-language source discovery, live. Two independent outlets or the language does not publish."""
     ar_q = row["title_ar"]
@@ -755,7 +813,8 @@ def discover(row, feed_langs):
             query = ar_q
             subject = set(norm_words(ar_q, "ar"))
             headlines, err = bing_news(query, "ar")
-            picked = pick_sources(headlines, subject, "ar", min_overlap=2)
+            # the feed pool is fresher than the search index for some outlets
+            picked = pick_sources((headlines or []) + rss_pool("ar"), subject, "ar", min_overlap=2)
             # the engine's own lead article is a source too
             if row["source_url"] and "news.google.com" not in row["source_url"]:
                 dom = eTLD1(row["source_url"])
@@ -787,6 +846,7 @@ def discover(row, feed_langs):
 
 
 FRESH_HOURS = 6
+FRESH_MIN_SCORE = 30   # fresh but weak is still not publishable
 
 
 def load_seen():
@@ -880,7 +940,24 @@ def cmd_sources(args):
     stats["same_event_hits"] = []
 
     rows.sort(key=lambda r: (r.get("score") or 0), reverse=True)
-    rows = rows[:int(os.environ.get("RASDAQ_MAX_ITEMS", "14"))]
+    _cap = int(os.environ.get("RASDAQ_MAX_ITEMS", "14"))
+
+    def _age_h(r):
+        st = (r.get("item") or {}).get("standing") or {}
+        a = st.get("first_seen_age_hours")
+        if a is None:
+            a = ((r.get("item") or {}).get("history") or {}).get("first_seen_age_hours")
+        return a
+
+    # keep a place for what is actually new, then fill the rest by score
+    fresh_rows = [r for r in rows
+                  if _age_h(r) is not None and _age_h(r) <= FRESH_HOURS
+                  and (r.get("score") or 0) >= FRESH_MIN_SCORE]
+    fresh_ids = {id(r) for r in fresh_rows}
+    rest = [r for r in rows if id(r) not in fresh_ids]
+    rows = (fresh_rows + rest)[:_cap]
+    stats["fresh_candidates"] = len(fresh_rows)
+    stats["fresh_in_queue"] = len([r for r in rows if id(r) in fresh_ids])
     for row in rows:
         ok, why = ar_title_ok(row)
         if row["verdict"] == "TAKEN":
