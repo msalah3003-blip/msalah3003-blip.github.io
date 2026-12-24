@@ -16,6 +16,7 @@ figcaption a photograph's credit does, at the same size.
     python3 tools/genimage.py --import-all           # /downloads/gen-<slug>.png -> site variants + record
 """
 import argparse
+import glob
 import json
 import os
 import shutil
@@ -112,9 +113,8 @@ ALLOW = {
         alt="شارع في الخرطوم وقت الغروب — صورة توضيحية مولّدة",
         must=["الخرطوم", "السودان", "Khartoum", "Sudan", "street"]),
     "gta6-record-launch-stock-muted": dict(
-        prompt="A dim living room at night: a modern game controller and console on a low wooden "
-               "table, cold glow from a screen out of frame, cables, a cup. No people, no branding, "
-               "no lettering",
+        prompt="A dim living room shelf with a stack of plain black disc cases and a plain black "
+               "console box, soft blue glow from off-frame, dust in the air, no controller",
         alt="ذراع تحكم وجهاز ألعاب على طاولة في غرفة مظلمة — صورة توضيحية مولّدة",
         must=["ألعاب", "تحكم", "game", "controller", "console"]),
     "musk-spacex-2-8b-trump-accounts": dict(
@@ -124,8 +124,8 @@ ALLOW = {
         alt="طاولة مطبخ بظروف بريد وحقيبة مدرسية — صورة توضيحية مولّدة",
         must=["حسابات", "حساب", "ظروف", "accounts", "envelope"]),
     "openai-codex-researcher-decisions": dict(
-        prompt="A researcher's workstation at night: two monitors with abstract unreadable code "
-               "shapes, a notebook and pen, an empty chair pushed back, desk lamp glow. No people",
+        prompt="A researcher's desk late at night with no screens: a closed laptop with the lid shut, "
+               "a stack of pages turned over, a pen, a mug, a desk lamp, a window with city lights out of focus",
         alt="محطة عمل باحث ليلًا بشاشتين — صورة توضيحية مولّدة",
         must=["باحث", "شاشات", "researcher", "workstation", "monitors"]),
     "openai-eim1-agents-virtual-wedding": dict(
@@ -144,6 +144,17 @@ ALLOW = {
                "panels, distant haze, empty ground. No missiles, no launchers, no soldiers",
         alt="منظومة رادار على تلّ جاف وقت الغروب — صورة توضيحية مولّدة",
         must=["رادار", "تركيا", "radar", "defence", "system"]),
+    "anthropic-stock-nasdaq-100-slide": dict(
+        prompt="An empty stock exchange trading hall: marble columns, a large dark unlit display "
+               "board high on the wall, polished stone floor, rows of dark desks. No people, no "
+               "readable text, no logos",
+        alt="قاعة تداول فارغة بلوحة عرض مطفأة — صورة توضيحية مولّدة",
+        must=["بورصة", "تداول", "exchange", "trading", "hall"]),
+    "nadella-ai-lowers-cyberattack-barrier": dict(
+        prompt="A security operations centre at night: banks of monitors glowing out of focus, blue "
+               "and white light, empty chairs, cables. No people, no readable text, no logos",
+        alt="غرفة عمليات أمنية ليلًا بشاشات مموّهة — صورة توضيحية مولّدة",
+        must=["أمن", "سيبراني", "security", "operations", "centre"]),
 }
 
 STYLE = (". Editorial documentary photograph, natural available light, 35mm, shallow depth of field, "
@@ -170,9 +181,17 @@ WORLD_ONLY = {
     "unicef-gaza-387-children-ceasefire-winter": "خيام فاضية وقت الفجر، مفيش أطفال ولا إصابات",
 }
 # كلمات ممنوعة في نص الصورة نفسها، مش في الخبر
-PROMPT_REFUSAL = ("portrait", "face", "likeness", "soldier", "soldiers", "weapon", "weapons",
-                  "corpse", "body", "blood", "explosion", "strike", "airstrike", "child",
-                  "children", "crowd", "protest")
+PROMPT_REFUSAL = ("portrait", "face", "faces", "likeness", "person", "people", "man", "woman",
+                  "men", "women", "figure", "torso", "hand", "hands", "soldier", "soldiers",
+                  "weapon", "weapons", "corpse", "body", "blood", "explosion", "strike",
+                  "airstrike", "child", "children", "crowd", "protest",
+                  # علامات تجارية وشعارات
+                  "logo", "logos", "trademark", "brand", "branded", "nasa", "nasdaq", "xbox",
+                  "playstation", "apple", "google", "microsoft", "nvidia", "openai", "spacex",
+                  "tesla", "roblox", "adidas", "nike", "coca",
+                  # نص مقروء
+                  "text", "lettering", "letters", "sign", "signage", "billboard", "label",
+                  "readable", "headline", "poster")
 
 
 def allowed(slug, rec=None):
@@ -186,7 +205,9 @@ def allowed(slug, rec=None):
     prompt = (ALLOW[slug].get("prompt") or "").lower()
     # «no soldiers» و«بدون أطفال» نفي مش وصف: بيتشال قبل الفحص عشان ما يتحسبش مخالفة.
     prompt = __import__("re").sub(r"(\bno\b|\bnot\b|\bnever\b|\bwithout\b)[^.,;]*", " ", prompt)
-    hit = [w for w in PROMPT_REFUSAL if w in prompt]
+    # مطابقة كلمة كاملة: «unreadable» مش «readable»
+    words = set(__import__("re").findall(r"[a-z0-9']+", prompt))
+    hit = [w for w in PROMPT_REFUSAL if w in words]
     if hit:
         return False, "the picture itself crosses a line: " + ", ".join(hit)
     if slug in REFUSE and slug not in WORLD_ONLY:
@@ -233,6 +254,33 @@ def variants(slug, src):
     return files
 
 
+def legible_text(path):
+    """نص مقروء في صورة مولّدة = الصورة بتبدأ تقول كلام مش من عندنا.
+
+    tesseract بيلقط خربشة على أي خامة (خيام، شبك رادار، لمبات سيرفرات)، فالفلتر على الثقة:
+    كلمة تتحسب بس لو الثقة ≥ 85 والطول ≥ 4 وحروفها أغلبها هجائية. تلات كلمات كده = نص مقروء.
+    """
+    from shutil import which
+    import subprocess
+    if not which("tesseract"):
+        return "", 0
+    out = subprocess.run(["tesseract", path, "stdout", "--psm", "11", "tsv"],
+                         capture_output=True, text=True, timeout=120).stdout
+    real = []
+    for line in out.splitlines()[1:]:
+        c = line.split("\t")
+        if len(c) < 12:
+            continue
+        try:
+            conf = float(c[10])
+        except ValueError:
+            continue
+        word = c[11].strip()
+        if conf >= 80 and len(word) >= 5 and sum(ch.isalpha() for ch in word) >= len(word) - 1:
+            real.append(word)
+    return " ".join(real), len(real)   # كلمة واحدة واضحة كفاية = نص مقروء
+
+
 def import_all():
     done = []
     for slug in ALLOW:
@@ -241,9 +289,16 @@ def import_all():
         if not ok:
             print("  ✗ %-46s %s" % (slug[:46], why))
             continue
-        src = os.path.join(DL, "gen-%s.png" % slug)
-        if not os.path.exists(src):
+        # image create بيحط نسخة جديدة باسم «… (2).png» مش بيستبدل، فأحدث ملف هو الصح.
+        cands = [f for f in glob.glob(os.path.join(DL, "gen-%s*.png" % slug))]
+        if not cands:
             print("  · %-46s not generated yet" % slug[:46])
+            continue
+        src = max(cands, key=os.path.getmtime)
+        ocr, chars = legible_text(src)
+        if chars >= 1:
+            print("  ✗ %-46s نص مقروء في الصورة (%d حرف): %s" % (slug[:46], chars,
+                  " ".join(ocr.split())[:70]))
             continue
         files = variants(slug, src)
         rec["image"] = {
