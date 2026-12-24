@@ -2457,6 +2457,21 @@ def cmd_build(args):
     # الرسم: المحرك الجديد بيرسم المقال والرئيسية والأقسام والبحث والـfeed.
     # اللغات غير العربية بتفضل على الرسّام القديم لحد ما تتنقل.
     site_dir = os.path.join(HERE, OUTDIR)
+    # 2026-12-25: صفحة من غير صورة محلية = مفيش img/og = طبقة seo بتفشل وبتوقف نشر الموقع
+    # كله. الحارس بيعزل الصفحة المخالفة ويكمّل، مش يوقف النشر. اتقاس: ١٢ سجل مسترجع
+    # وقّفوا البناء تمامًا (24c2b9c9) لحد ما اتشالوا.
+    _imgdir = os.path.join(site_dir, "img")
+    _kept_pub = []
+    for _r in published:
+        _s = _r.get("slug") or ""
+        _has = any(os.path.exists(os.path.join(_imgdir, "%s-%s.webp" % (_s, _w)))
+                   for _w in (1200, 800, 400))
+        if _has:
+            _kept_pub.append(_r)
+        else:
+            print("[isolate] no local share image, page not published: " + _s)
+            rejected.append({"slug": _s, "problems": ["no_local_share_image"], "langs": {}})
+    published = _kept_pub
     try:
         import render_new
     except Exception as e:  # noqa: BLE001
