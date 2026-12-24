@@ -382,7 +382,7 @@ def article_page(site, a, stories):
                 prose.append('<!-- إعلانات موقوفة: صفحة حساسة (article-sensitivity) -->')
             else:
                 prose.append('<aside aria-label="إعلان" class="ad"><span class="lab">إعلان</span>'
-                             '<div class="slot">مساحة إعلان — 336×280، بعد الفقرة التانية ومش قبلها</div></aside>')
+                             '<div class="slot" aria-hidden="true"></div></aside>')
 
     pull = ''
     q = a.get('quote') or {}

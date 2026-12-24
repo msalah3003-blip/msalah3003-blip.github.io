@@ -93,7 +93,7 @@ ALLOW = {
     "ahli-nassr-super-cup-final-1976-record": dict(
         prompt="An empty football stadium at night under floodlights: green pitch, tiered stands, "
                "no crowd detail, no signage or lettering",
-        alt="استاد كرة قدم ليلًا — صورة توضيحية مولّدة",
+        alt="كرة جلد قديمة على عشب مبلول في الغروب — صورة توضيحية مولّدة",
         must=["استاد", "ملعب", "stadium", "pitch", "football"]),
     "roblox-ftc-child-safety-lawsuit": dict(
         prompt="A generic American federal office building facade at midday: stone columns, deep "
