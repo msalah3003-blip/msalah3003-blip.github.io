@@ -1,0 +1,203 @@
+#!/usr/bin/env python3
+# -*- coding: utf-8 -*-
+"""verify_site.py — فحص الموقع كله قبل ما الجولة تتحسب ناجحة.
+
+    python3 tools/verify_site.py --site site                      # البناء المحلي
+    python3 tools/verify_site.py --site site --live               # + جيت هاب المنشور
+    python3 tools/verify_site.py --blogger                        # + نسخة بلوجر
+
+بيتحقق من: كل صفحة ليها title وh1 ومتن، مفيش ميتا مكررة، كل لينك داخلي بيوصل لملف،
+كل صورة موجودة، وكل صفحة في السايتماب بترجع 200 وفيها عنوانها.
+بيطبع كل حاجة ناقصة بدل ما يعدّيها، وبيرجع كود 1 لو فيه فشل.
+"""
+import argparse
+import json
+import os
+import re
+import sys
+import time
+import urllib.error
+import urllib.request
+
+from bs4 import BeautifulSoup
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+ROOT = os.path.dirname(HERE)
+UA = "Mozilla/5.0 (compatible; AlaRasNewsdesk/1.0; +https://msalah3003-blip.github.io/ala-ras-kol-daqiqa/)"
+BASE = "https://msalah3003-blip.github.io/ala-ras-kol-daqiqa/"
+BLOGGER = "https://ala-ras-kol-daqiqa.blogspot.com/"
+
+
+def pages_of(site):
+    out = []
+    for root, dirs, files in os.walk(site):
+        dirs[:] = [d for d in dirs if d not in ("img", "fonts", "tools", "docs", "share", ".git")]
+        for f in files:
+            if f.endswith(".html"):
+                out.append(os.path.relpath(os.path.join(root, f), site).replace(os.sep, "/"))
+    return sorted(out)
+
+
+def check_local(site):
+    problems, warnings = [], []
+    pages = pages_of(site)
+    for rel in pages:
+        path = os.path.join(site, rel)
+        html = open(path, encoding="utf-8").read()
+        soup = BeautifulSoup(html, "html.parser")
+        if not soup.title or not soup.title.get_text(strip=True):
+            problems.append(f"{rel}: مفيش title")
+        if len(soup.find_all("h1")) != 1:
+            problems.append(f"{rel}: عدد h1 = {len(soup.find_all('h1'))}")
+        body_text = " ".join(soup.get_text(" ", strip=True).split())
+        if len(body_text) < 300:
+            problems.append(f"{rel}: متن الصفحة قصير ({len(body_text)} حرف)")
+        for name in ("description", "robots"):
+            n = len(soup.find_all("meta", attrs={"name": name}))
+            if n > 1:
+                problems.append(f"{rel}: ميتا {name} مكررة ({n})")
+        for prop in ("og:title", "og:image", "og:url"):
+            n = len(soup.find_all("meta", attrs={"property": prop}))
+            if n > 1:
+                problems.append(f"{rel}: {prop} مكرر ({n})")
+        if not soup.find("link", rel="canonical"):
+            problems.append(f"{rel}: مفيش canonical")
+        for img in soup.find_all("img"):
+            src = img.get("src") or ""
+            if src.startswith(("http", "data:")):
+                continue
+            local = os.path.normpath(os.path.join(os.path.dirname(path), src))
+            if not os.path.exists(local):
+                problems.append(f"{rel}: صورة مش موجودة ({src})")
+        for a in soup.find_all("a", href=True):
+            href = a["href"]
+            if href.startswith(("http", "#", "mailto:", "tel:", "javascript:", "data:")):
+                continue
+            target = os.path.normpath(os.path.join(os.path.dirname(path), href.split("#")[0].split("?")[0]))
+            if os.path.isdir(target):
+                target = os.path.join(target, "index.html")
+            if not os.path.exists(target):
+                problems.append(f"{rel}: لينك داخلي مكسور ({href})")
+    return problems, warnings, pages
+
+
+def get(url, timeout=25):
+    req = urllib.request.Request(url, headers={"User-Agent": UA, "Accept-Language": "ar,en;q=0.4"})
+    with urllib.request.urlopen(req, timeout=timeout) as r:
+        return r.status, r.read().decode("utf-8", "replace")
+
+
+def check_remote(base, limit=200):
+    """كل صفحة في السايتماب: 200 + عنوانها موجود في HTML."""
+    problems, checked = [], 0
+    try:
+        _, sm = get(base.rstrip("/") + "/sitemap.xml")
+    except Exception as e:  # noqa: BLE001
+        return [f"sitemap.xml مش بيتجاب: {str(e)[:80]}"], 0
+    locs = re.findall(r"<loc>(.*?)</loc>", sm)[:limit]
+    for loc in locs:
+        try:
+            status, html = get(loc)
+        except urllib.error.HTTPError as e:
+            problems.append(f"{loc}: HTTP {e.code}")
+            continue
+        except Exception as e:  # noqa: BLE001
+            problems.append(f"{loc}: {str(e)[:60]}")
+            continue
+        checked += 1
+        if status != 200:
+            problems.append(f"{loc}: HTTP {status}")
+            continue
+        t = re.search(r"<h1[^>]*>(.*?)</h1>", html, re.S)
+        title = re.sub(r"<[^>]+>", "", t.group(1)).strip() if t else ""
+        if not title:
+            problems.append(f"{loc}: مفيش h1")
+        elif title[:25] not in html:
+            problems.append(f"{loc}: العنوان مش ظاهر")
+    return problems, checked
+
+
+def check_blogger(limit=60):
+    """نسخة بلوجر: كل بوست في الخلاصة لازم يرجّع 200 وفيه عنوانه.
+
+    429 معناها إن بلوجر بيحدّ الطلبات — بتتسجل كتحذير مش كفشل، وبنقف بدل ما نعيد المحاولة.
+    """
+    problems, warnings, checked = [], [], 0
+    try:
+        _, feed = get(BLOGGER + "feeds/posts/default?alt=json&max-results=" + str(limit))
+        entries = json.loads(feed)["feed"].get("entry", [])
+    except Exception as e:  # noqa: BLE001
+        return [f"خلاصة بلوجر مش بتتجاب: {str(e)[:80]}"], [], 0
+    for e in entries:
+        title = (e.get("title") or {}).get("$t", "")
+        url = next((l["href"] for l in e.get("link", []) if l.get("rel") == "alternate"), "")
+        if not url:
+            problems.append(f"بوست من غير لينك: {title[:40]}")
+            continue
+        try:
+            status, html = get(url)
+        except urllib.error.HTTPError as ex:
+            if ex.code == 429:
+                warnings.append(f"بلوجر حدّ الطلبات (429) عند {url} — وقفت الفحص هنا")
+                break
+            problems.append(f"{url}: HTTP {ex.code}")
+            continue
+        except Exception as ex:  # noqa: BLE001
+            problems.append(f"{url}: {str(ex)[:60]}")
+            continue
+        checked += 1
+        if status != 200:
+            problems.append(f"{url}: HTTP {status}")
+        elif title and title[:20] not in html:
+            problems.append(f"{url}: العنوان مش ظاهر")
+        time.sleep(0.3)
+    return problems, warnings, checked
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--site", default=os.path.join(ROOT, "site"))
+    ap.add_argument("--live", action="store_true", help="افحص الموقع المنشور كمان")
+    ap.add_argument("--blogger", action="store_true", help="افحص نسخة بلوجر كمان")
+    ap.add_argument("--json", action="store_true")
+    args = ap.parse_args()
+
+    report = {"local": {}, "remote": {}, "blogger": {}}
+    fails = []
+
+    problems, warnings, pages = check_local(os.path.abspath(args.site))
+    report["local"] = {"pages": len(pages), "problems": problems, "warnings": warnings}
+    print(f"· محلي: {len(pages)} صفحة · {len(problems)} مشكلة")
+    for p in problems[:20]:
+        print("   ✗ " + p)
+    fails += problems
+
+    if args.live:
+        problems, checked = check_remote(BASE)
+        report["remote"] = {"checked": checked, "problems": problems}
+        print(f"· جيت هاب: {checked} صفحة · {len(problems)} مشكلة")
+        for p in problems[:20]:
+            print("   ✗ " + p)
+        fails += problems
+
+    if args.blogger:
+        problems, warnings, checked = check_blogger()
+        report["blogger"] = {"checked": checked, "problems": problems, "warnings": warnings}
+        print(f"· بلوجر: {checked} بوست · {len(problems)} مشكلة · {len(warnings)} تحذير")
+        for p in problems[:20]:
+            print("   ✗ " + p)
+        for w in warnings:
+            print("   · " + w)
+        fails += problems
+
+    out = os.path.join(ROOT, "out", "verify.json")
+    os.makedirs(os.path.dirname(out), exist_ok=True)
+    json.dump(report, open(out, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+    if args.json:
+        print(json.dumps(report, ensure_ascii=False, indent=1))
+    print(f"  تقرير: {out}")
+    return 1 if fails else 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

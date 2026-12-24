@@ -207,6 +207,85 @@ def overlay_pixels(im):
     return "; ".join(reasons) if reasons else None
 
 
+def _ocr_full(path):
+    """OCR على الصورة كلها: بيرجّع (عدد الكلمات، نسبة مساحة النص)."""
+    try:
+        out = subprocess.run(["tesseract", path, "stdout", "-l", "eng", "--psm", "3", "tsv"],
+                             capture_output=True, text=True, timeout=40).stdout
+    except Exception:  # noqa: BLE001
+        return 0, 0.0
+    words, area = 0, 0
+    for row in out.strip().splitlines()[1:]:
+        r = row.split("\t")
+        if len(r) < 12 or not r[11].strip():
+            continue
+        try:
+            conf = float(r[10])
+            w, h = int(r[8]), int(r[9])
+        except ValueError:
+            continue
+        if conf > 60:
+            words += 1
+            area += w * h
+    return words, area
+
+
+def poster_signals(im):
+    """إشارات إن الصورة تصميم/بوستر مش صورة فوتوغرافية.
+
+    القاعدة: إشارتين مع بعض = رفض، أو بلوك نص كبير لوحده = رفض.
+    """
+    signals = []
+    w, h = im.size
+    total = float(w * h)
+
+    # 1) مساحات لون مسطحة كبيرة (جرافيك مصمم)
+    small = im.convert("RGB").resize((160, 160))
+    q = small.quantize(colors=8)
+    palette = q.getpalette() or []
+    counts = sorted(q.getcolors() or [], reverse=True)
+    if counts:
+        top_share = counts[0][0] / 25600.0
+        if top_share > 0.38:
+            signals.append(f"flat_regions:{top_share:.2f}")
+
+    # 2) نص على مستوى الصورة (عنوان كبير في أي مكان، مش في الركن بس)
+    tmp = "/tmp/poster_ocr.png"
+    im.convert("L").save(tmp)
+    words, area = _ocr_full(tmp)
+    text_ratio = area / total
+    if words >= 8 and text_ratio > 0.015:
+        signals.append(f"text_block:{words}w/{text_ratio:.3f}")
+    elif words >= 14:
+        signals.append(f"text_heavy:{words}w")
+
+    # 3) تشبّع عالي مع مساحات مسطحة = بوستر
+    hsv = im.convert("HSV").resize((120, 120))
+    px = list(hsv.getdata())
+    mean_s = sum(p[1] for p in px) / max(1, len(px))
+    if mean_s > 115 and any(x.startswith("flat_regions") for x in signals):
+        signals.append(f"saturation:{mean_s:.0f}")
+
+    # 4) مقاسات كروت السوشيال
+    ratio = w / float(h)
+    social = {(1200, 630), (1080, 1080), (1080, 1920), (1200, 1200), (1280, 720), (1920, 1080)}
+    if (w, h) in social or abs(ratio - 1200 / 630.0) < 0.02:
+        signals.append(f"social_dims:{w}x{h}")
+
+    return signals
+
+
+def is_photograph(im):
+    """بترجّع سبب الرفض لو الصورة مش فوتوغرافية، وإلا None."""
+    sig = poster_signals(im)
+    if not sig:
+        return None
+    hard = [x for x in sig if x.startswith(("text_block", "text_heavy"))]
+    if hard or len(sig) >= 2:
+        return "not_a_photograph:" + ";".join(sig)
+    return None
+
+
 def crop_3x2(im, focus=0.5):
     w, h = im.size
     if w / h > RATIO:
@@ -229,21 +308,32 @@ def build(story, site, chars=0):
     cred_path = os.path.join(imgdir, "credits.json")
     credits = json.load(open(cred_path, encoding="utf-8")) if os.path.exists(cred_path) else {}
 
-    queries = story.get("img_queries") or []
-    place_queries = story.get("img_place_queries") or []
+    if story.get("_force_fallback"):
+        queries, place_queries = [], []
+    else:
+        queries = story.get("img_queries") or []
+        place_queries = story.get("img_place_queries") or []
     place_name = story.get("img_place") or ""
-    if not queries:
+    if not queries and not story.get("_force_fallback"):
         queries = [story["title"]]
     try:
         pub = __import__("datetime").date.fromisoformat((story.get("published_at") or "")[:10])
     except ValueError:
         pub = __import__("datetime").date.today()
     same_event_days = int(story.get("img_same_event_days", 21))
+    lum_floor = float(story.get("img_lum_floor", 70))
 
     rejected_path = os.path.join(ROOT, "data", "image-rejections.jsonl")
     picked, rejected, tier = None, [], None
 
-    def try_query(q):
+    def luminance(im):
+        g = im.convert("L").resize((64, 64))
+        px = list(g.getdata())
+        return sum(px) / max(1, len(px))
+
+    def try_query(q, want=3):
+        """بيرجّع مرشحين نضيفين (علامة + نص) ومعاهم سطوع الصورة."""
+        clean = []
         for cand in search(q):
             cand["categories"] = categories_of(cand["title"])
             why = overlay_meta(cand)
@@ -254,34 +344,61 @@ def build(story, site, chars=0):
                 req = urllib.request.Request(cand["url"], headers={"User-Agent": UA})
                 probe = f"/tmp/probe_{slug}.jpg"
                 open(probe, "wb").write(urllib.request.urlopen(req, timeout=60).read())
-                why = overlay_pixels(Image.open(probe).convert("RGB"))
+                im = Image.open(probe).convert("RGB")
+                why = overlay_pixels(im) or is_photograph(im)
+                lum = luminance(im)
             except Exception as e:  # noqa: BLE001
-                why = f"probe_failed:{str(e)[:40]}"
+                why, lum = f"probe_failed:{str(e)[:40]}", 0
             if why:
                 rejected.append({"slug": slug, "title": cand["title"], "why": why})
                 continue
-            return cand
-        return None
+            cand["lum"] = round(lum, 1)
+            clean.append(cand)
+            if len(clean) >= want:
+                break
+        return clean
+
+    def pick_best(cands):
+        """أرضية سطوع: صورة نضيفة ومضيئة بتغلب صورة نضيفة ومظلمة."""
+        if not cands:
+            return None
+        bright = [c for c in cands if c.get("lum", 0) >= lum_floor]
+        pool = bright or cands
+        pool.sort(key=lambda c: (c.get("lum", 0), c.get("width", 0)), reverse=True)
+        if not bright:
+            rejected.append({"slug": slug, "title": pool[0]["title"],
+                             "why": f"below_brightness_floor:{pool[0].get('lum')} < {lum_floor} (used as last resort)"})
+        return pool[0]
 
     # 1) صورة نظيفة لنفس الحدث، في نفس الأسبوع
     for q in queries:
-        cand = try_query(q)
-        if not cand:
-            continue
-        d = shot_date(cand)
-        if d and abs((d - pub).days) <= same_event_days:
-            picked, tier = cand, "same_event"
+        for cand in try_query(q):
+            d = shot_date(cand)
+            if d and abs((d - pub).days) <= same_event_days:
+                picked, tier = cand, "same_event"
+                break
+            rejected.append({"slug": slug, "title": cand["title"],
+                             "why": f"not_same_event:{d or 'undated'} vs {pub}"})
+        if picked:
             break
-        rejected.append({"slug": slug, "title": cand["title"],
-                         "why": f"not_same_event:{d or 'undated'} vs {pub}"})
 
-    # 2) إطار محايد للمكان/المؤسسة، والحقوق بتقول صريح إنه توضيحي وتاريخه
+    # 2) إطار محايد للمكان/المؤسسة — بشرط إنه يخص المكان فعلاً
+    def relevant(cand, q):
+        words = [w for w in re.split(r"\W+", q.lower()) if len(w) > 3]
+        blob = (cand.get("title", "") + " " + " ".join(cand.get("categories") or [])).lower()
+        return any(w in blob for w in words)
+
     if not picked:
         for q in place_queries:
-            cand = try_query(q)
-            if cand:
-                picked, tier = cand, "place"
-                break
+            cand = pick_best(try_query(q))
+            if not cand:
+                continue
+            if not relevant(cand, q):
+                rejected.append({"slug": slug, "title": cand["title"],
+                                 "why": f"off_topic_place_frame:{q}"})
+                continue
+            picked, tier = cand, "place"
+            break
 
     if rejected:
         os.makedirs(os.path.dirname(rejected_path), exist_ok=True)
@@ -292,7 +409,15 @@ def build(story, site, chars=0):
         print(f"  · {slug}: رفضت {len(rejected)} صورة — مسجّلة في data/image-rejections.jsonl")
 
     if not picked:
-        # مفيش صورة نضيفة: لوحة البديل المصممة، بنفس أسماء ملفات الخبر
+        # مفيش صورة نضيفة: بطاقة طباعية خاصة بالخبر (وأحسن من لوحة عامة)
+        try:
+            import story_card
+            _bin = story_card.chrome()
+            if _bin and story_card.build(story, site, _bin):
+                print(f"  ✓ {slug}: بطاقة مصممة بعنوان الخبر")
+                return story
+        except Exception as e:  # noqa: BLE001
+            print(f"  · {slug}: تعذّر رسم البطاقة ({str(e)[:40]}) — اللوحة العامة")
         panel = os.path.join(imgdir, "fallback-panel-1200.webp")
         if not os.path.exists(panel):
             print(f"  ! {slug}: لوحة البديل مش موجودة — شغّل tools/make_fallback.py")
@@ -381,8 +506,13 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--story", required=True)
     ap.add_argument("--site", default=os.path.join(ROOT, "site"))
+    ap.add_argument("--force-fallback", action="store_true", help="استخدم اللوحة المصممة من غير بحث")
     args = ap.parse_args()
     story = json.load(open(args.story, encoding="utf-8"))
+    if args.force_fallback:
+        story["img_queries"] = []
+        story["img_place_queries"] = []
+        story["_force_fallback"] = True
     story = build(story, args.site)
     json.dump(story, open(args.story, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
     return 0
