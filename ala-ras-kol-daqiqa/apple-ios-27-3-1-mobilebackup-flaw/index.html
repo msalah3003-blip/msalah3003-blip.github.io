@@ -31,6 +31,13 @@
   <p class="meta">23 ديسمبر 2026 · 08:03 بتوقيت القاهرة · <span class="srccount">3 مصادر</span></p>
   <p>أصدرت آبل تحديثي iOS 27.3.1 وiPadOS 27.3.1 في 21 ديسمبر. المشكلة الأساسية في MobileBackup، المكوّن اللي بيتولى النسخ الاحتياطي: ملف قاعدة بيانات SQLite متعمل بشكل ضار كان ممكن يخلّي النظام ينفّذ كود مش بتاعه وقت المعالجة.</p>
   <p>الإصلاح نفسه بسيط في وصفه: آبل قيّدت المجلدات اللي يُسمح بمعالجة قواعد بيانات SQLite منها أثناء النسخ الاحتياطي، يعني ضيّقت المسار اللي كان بيوصل للثغرة بدل ما تعيد بناء المكوّن كله.</p>
+  <aside class="ad-inline" aria-label="إعلان">
+    <span class="adlabel">إعلان</span>
+    <div class="adunit"><script type="text/javascript">
+    atOptions = {'key' : '8447dd9fe112fc63f9d6cfebd56a6566', 'format' : 'iframe', 'height' : 250, 'width' : 300, 'params' : {}};
+  </script>
+  <script type="text/javascript" src="//www.highperformanceformat.com/8447dd9fe112fc63f9d6cfebd56a6566/invoke.js"></script></div>
+  </aside>
   <p>آبل قالت في بيانها الأمني إن البلاغ اللي وصلها بيقول إن الثغرة ممكن تكون استُخدمت في هجمات متقدمة، وإن اللي استُهدف أشخاص محددين على أجهزة بإصدارات أقدم من iOS 27.3. الشركة ما ذكرتش مين المهاجم ولا إيه اللي حصل بالظبط. والبلاغ جه من مادي ستون (أوبن إيه.آي) وبيل مارزاك (The Citizen Lab في جامعة تورونتو).</p>
   <p>والتحديث مش للثغرة دي بس: فيه إصلاح لمكتبة BoringSSL كان ممكن يسمح لمهاجم ماسك موقع متقدم على الشبكة يعترض حركة البيانات، وإصلاح تاني في WebKit كان بيسمح لموقع يكشف عنوان IP المستخدم حتى مع تفعيل «الترحيل الخاص» Private Relay.</p>
   <p>ونفس التحديثات الأمنية صدرت لأنظمة تانية عند آبل: macOS وwatchOS وtvOS وvisionOS، وده معناه إن الثغرة مش مربوطة بالآيفون لوحده. واللي لافت إن الثغرة اللي بتتكلم عنها الشركة كـ«هجوم متطور» اتلاقت بجهد باحثين من برّه الشركة، واحد منهم شغال في مختبر أمان تابع لأوبن إيه.آي.</p>
@@ -52,6 +59,19 @@
   <p class="qmean">المعنى إن «هجوم متطور» عند آبل لغة محددة: استهداف أشخاص بعينهم مش هجوم عشوائي على كل المستخدمين. وده اللي يفسّر إن الشركة ما نشرتش تفاصيل عن المهاجمين — النوع ده من الثغرات بيتكشف في الغالب بعد ما يكون استُخدم فعلاً، مش قبلها.</p>
   <section class="angle"><h2>زاوية «على رأس كل دقيقة»</h2><p>الخبر مش «حدّث الآيفون». التفاصيل المهمة إن الثغرة في النسخ الاحتياطي — يعني في المسار اللي المفروض يكون أمان ونسخة احتياطية، مش في متصفح أو رسالة — وإن اللي كشفها باحثون من برّه، واحد منهم من مختبر أمان في أوبن إيه.آي. الشركة اللي بتبيع نماذج بتلاقي الثغرات بسرعة أكبر هي نفسها اللي باحثيها بيبلّغوا آبل. وده اللي بيخلي سؤال «مين بيلاقي الثغرات الأول» أهم من سؤال «إمتى هنحدّث».</p></section>
   <section class="context"><h2>الخلفية</h2><p>التحديث صدر في 21 ديسمبر، والتغطية العربية طلعت في 22 و23 ديسمبر، وكلها بتشير لنفس البيان الأمني وإلى تقرير MacRumors في التفاصيل التقنية.</p><p>الإصلاحات التانية في نفس التحديث بتغطي مسارات مختلفة: اعتراض اتصال مشفّر (BoringSSL)، وكشف عنوان IP رغم إخفاء الشبكة (WebKit)، وده بيقول إن آبل جمعت كذا إصلاح أمني في إصدار واحد.</p></section>
+<script>
+(function(){
+  var box=document.querySelector('.ad-inline'); if(!box) return;
+  var unit=box.querySelector('.adunit');
+  function hide(){ if(box.parentNode) box.parentNode.removeChild(box); }
+  function check(){
+    if(!unit || unit.children.length===0 || unit.offsetHeight<40){ hide(); return; }
+    setTimeout(function(){ if(!unit || unit.offsetHeight<40) hide(); }, 3000);
+  }
+  if(document.readyState==='complete') setTimeout(check,1200);
+  else window.addEventListener('load',function(){ setTimeout(check,1200); });
+})();
+</script>
   <section class="sources"><h2>المصادر</h2><ul>
     <li><a href="https://www.arageek.com/tech/ios-27-3-1-%D9%8A%D8%B5%D9%84-%D8%A8%D8%A5%D8%B5%D9%84%D8%A7%D8%AD-%D8%AB%D8%BA%D8%B1%D8%A9-%D8%B1%D8%A8%D9%85%D8%A7-%D8%A7%D8%B3%D8%AA%D9%8F%D8%BA%D9%84%D8%AA-%D9%81%D9%8A-%D9%87%D8%AC%D9%88%D9%85" rel="noopener nofollow" target="_blank">iOS 27.3.1 يصل بإصلاح ثغرة ربما استُغلت في هجوم متطور على مستخدمي iPhone</a> <span class="dim">أراجيك</span></li>
     <li><a href="https://www.almashhad.news/news/514147" rel="noopener nofollow" target="_blank">أبل تحذر من ثغرة استُخدمت في هجمات متطورة.. وتدعو مستخدمي آيفون للتحديث</a> <span class="dim">المشهد</span></li>
@@ -62,6 +82,4 @@
   <p>صفحة لكل خبر مهم، مكتوبة بالعربي أول، بمصادرها وزاويتنا.</p>
   <p><a href="../">الصفحة الرئيسية</a> · <a href="../about.html">عن الموقع</a></p>
 </div></footer>
-<script src="/assets/search.js" defer></script>
-<script src="/assets/adsense.js" defer></script>
 </body></html>
