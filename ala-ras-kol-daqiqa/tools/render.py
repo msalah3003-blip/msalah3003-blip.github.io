@@ -102,9 +102,11 @@ def img_tag(site, a, sizes, root='', loading='', cls=''):
 
 # ------------------------------------------------------------------ chrome
 
-def nav(prefix, active=''):
+def nav(prefix, active='', present=None):
     items = [f'<li><a href="{prefix}index.html">الرئيسية</a></li>']
     for name, key in SECTIONS:
+        if present is not None and name not in present:
+            continue
         cur = ' aria-current="page"' if name == active else ''
         items.append(f'<li><a{cur} href="{prefix}qism/{key}/index.html">{name}</a></li>')
     return ('<nav aria-label="الأقسام" class="sections"><div class="wrap"><ul>'
@@ -169,9 +171,9 @@ def head(prefix, title, desc, ld=None, extra=''):
 
 # ------------------------------------------------------------------ cards
 
-def card(a, prefix):
+def card(a, prefix, site=None):
     return f'''<div class="card">
-<a href="{prefix}{a['slug']}/index.html">{img_tag(None, a, '(max-width:720px) 100vw, 380px', prefix, 'lazy')}</a>
+<a href="{prefix}{a['slug']}/index.html">{img_tag(site, a, '(max-width:720px) 100vw, 380px', prefix, 'lazy')}</a>
 <span class="kicker">{esc(a['section'])}</span>
 <h3><a href="{prefix}{a['slug']}/index.html">{esc(a['title'])}</a></h3>
 <p>{esc(a['dek'])}</p>
@@ -179,8 +181,8 @@ def card(a, prefix):
 </div>'''
 
 
-def card_grid(stories, prefix):
-    return '<div class="grid three">' + ''.join(card(a, prefix) for a in stories) + '</div>'
+def card_grid(stories, prefix, site=None):
+    return '<div class="grid three">' + ''.join(card(a, prefix, site) for a in stories) + '</div>'
 
 
 # ------------------------------------------------------------------ article
@@ -205,6 +207,7 @@ def article_ld(a, prefix, has_img=True):
 
 def article_page(site, a, stories):
     prefix = '../'
+    present = {x['section'] for x in stories}
     d = dt(a)
     rt = read_time(a)
     body = []
@@ -273,7 +276,7 @@ def article_page(site, a, stories):
     return (head(prefix, title, desc, head_ld, sensitive_meta)
             + '</head>\n' + body_open + '\n'
             + topbar(prefix, datetime.now(CAIRO))
-            + nav(prefix, a['section'])
+            + nav(prefix, a['section'], present)
             + f'''<main class="wrap">
 <article class="post">
 <p class="crumbs"><a href="{prefix}index.html">الرئيسية</a><span>›</span><a href="{prefix}qism/{SECKEY.get(a['section'],'world')}/index.html">{esc(a['section'])}</a></p>
@@ -299,13 +302,13 @@ def article_page(site, a, stories):
     اقتباس منسوب، وزاوية مكتوبة عندنا. <a href="{prefix}about.html" style="text-decoration:underline">قواعد النشر</a></p>
 </div>
 </article>
-<section class="related"><h2 class="sechead"><span>صفحات ذات صلة</span></h2>{card_grid(related, prefix)}</section>
+<section class="related"><h2 class="sechead"><span>صفحات ذات صلة</span></h2>{card_grid(related, prefix, site)}</section>
 ''' + footer(prefix))
 
 
 # ------------------------------------------------------------------ home
 
-def lead_block(a, prefix, sizes='(max-width:760px) 100vw, 620px'):
+def lead_block(a, prefix, site=None, sizes='(max-width:760px) 100vw, 620px'):
     return f'''<section class="lead">
 <div>
 <span class="kicker">{esc(a['section'])}</span>
@@ -314,18 +317,19 @@ def lead_block(a, prefix, sizes='(max-width:760px) 100vw, 620px'):
 <p class="meta"><span class="mi">{date_ar(dt(a))} · {time_ar(dt(a))}</span><span class="dot">·</span>
 <span class="mi src">{n_src(a)} مصادر</span><span class="dot">·</span><span class="mi">{read_time(a)} دقايق قراءة</span></p>
 </div>
-<div class="pic"><a href="{prefix}{a['slug']}/index.html">{img_tag(None, a, sizes, prefix)}</a></div>
+<div class="pic"><a href="{prefix}{a['slug']}/index.html">{img_tag(site, a, sizes, prefix)}</a></div>
 </section>'''
 
 
 def home_page(site, stories):
     prefix = ''
+    present = {a['section'] for a in stories}
     lead = stories[0]
     latest = stories[1:4]
 
-    blocks = [f'<main class="wrap">\n{lead_block(lead, prefix)}']
+    blocks = [f'<main class="wrap">\n{lead_block(lead, prefix, site)}']
     blocks.append('<section class="section-block"><h2 class="sechead"><span>أحدث الصفحات</span>'
-                  f'<a href="search.html">بحث في الموقع ←</a></h2>{card_grid(latest, prefix)}</section>')
+                  f'<a href="search.html">بحث في الموقع ←</a></h2>{card_grid(latest, prefix, site)}</section>')
 
     # السجل — بالوقت
     log = ['<section class="section-block"><h2 class="sechead"><span>السجل — بالوقت</span></h2>']
@@ -349,11 +353,11 @@ def home_page(site, stories):
         if not sec:
             continue
         blocks.append(f'<section class="section-block"><h2 class="sechead"><span>{name}</span>'
-                      f'<a href="qism/{key}/index.html">كل {name} ←</a></h2>{card_grid(sec, prefix)}</section>')
+                      f'<a href="qism/{key}/index.html">كل {name} ←</a></h2>{card_grid(sec, prefix, site)}</section>')
 
     title = f'{SITE_NAME} — آخر الأخبار المشروحة بالعربي'
     return (head(prefix, title, TAGLINE)
-            + '</head>\n<body>\n' + topbar(prefix, datetime.now(CAIRO)) + nav(prefix)
+            + '</head>\n<body>\n' + topbar(prefix, datetime.now(CAIRO)) + nav(prefix, '', present)
             + ''.join(blocks) + footer(prefix))
 
 
@@ -371,24 +375,40 @@ def count_ar(n):
 
 def qism_page(site, name, key, stories):
     prefix = '../../'
+    present = {a['section'] for a in stories}
     sec = [a for a in stories if a['section'] == name]
     title = f'{name} · {SITE_NAME}'
     intro = f'<p style="font-family:var(--serif);font-size:15px;color:var(--muted);margin:16px 0 0">{SECINTRO.get(name,"")} — {count_ar(len(sec))}</p>'
     if not sec:
-        return (head(prefix, title, f'صفحة قسم {name} في {SITE_NAME}')
-                + '</head>\n<body>\n' + topbar(prefix, datetime.now(CAIRO)) + nav(prefix, name)
-                + f'<main class="wrap">\n<div class="lead"><h1>{name}</h1></div>\n{intro}<p class="dek">مفيش صفحات في القسم ده لسه.</p>\n' + footer(prefix))
-    body = [f'<main class="wrap">\n{intro}\n{lead_block(sec[0], prefix)}',
+        return None  # قسم من غير صفحات ما بيتنشرش أصلاً
+    body = [f'<main class="wrap">\n{intro}\n{lead_block(sec[0], prefix, site)}',
             f'<section class="section-block"><h2 class="sechead"><span>كل صفحات {name}</span></h2>'
-            f'{card_grid(sec[1:] or sec[:1], prefix)}</section>']
+            f'{card_grid(sec[1:] or sec[:1], prefix, site)}</section>']
     return (head(prefix, title, f'{SECINTRO.get(name,"")} — كل صفحات {name} في {SITE_NAME}')
-            + '</head>\n<body>\n' + topbar(prefix, datetime.now(CAIRO)) + nav(prefix, name)
+            + '</head>\n<body>\n' + topbar(prefix, datetime.now(CAIRO)) + nav(prefix, name, present)
             + ''.join(body) + footer(prefix))
+
+
+# ------------------------------------------------------------------ 404
+
+def notfound_page(present):
+    prefix = ''
+    body = f'''<main class="wrap">
+<div class="post" style="padding:60px 0 40px;max-width:760px;margin:0 auto;text-align:center">
+<span class="kicker">خطأ 404</span>
+<h1 style="font-size:clamp(26px,5vw,40px);margin:0 0 14px">الصفحة دي مش موجودة</h1>
+<p class="dek">يمكن اللينك قديم، أو الصفحة اتشالت، أو الرابط فيه غلطة. اللي بتدور عليه غالباً لسه على الموقع، وده أسرع طريق توصله.</p>
+<p><a href="index.html" style="display:inline-block;background:#8a1c1c;color:#faf7f0;padding:12px 22px;border-radius:6px;text-decoration:none;font-weight:700">الرئيسية</a>
+<a href="search.html" style="display:inline-block;margin-right:10px;padding:12px 22px;border:1px solid #8a1c1c;color:#8a1c1c;border-radius:6px;text-decoration:none;font-weight:700">ابحث في الموقع</a></p>
+</div>'''
+    return (head(prefix, f'الصفحة مش موجودة · {SITE_NAME}', 'خطأ 404: الصفحة المطلوبة مش موجودة على «على رأس كل دقيقة». جرّب البحث في الموقع أو ارجع للرئيسية.')
+            + '</head>\n<body>\n' + topbar(prefix, datetime.now(CAIRO)) + nav(prefix, '', present)
+            + body + footer(prefix))
 
 
 # ------------------------------------------------------------------ search
 
-def search_page(stories):
+def search_page(stories, present=None):
     idx = [{"t": a['title'], "d": a['dek'], "u": f"{a['slug']}/index.html",
             "s": a['section'], "dt": date_ar(dt(a))} for a in stories]
     js = '''<script>
@@ -420,7 +440,7 @@ if(m){ q.value = decodeURIComponent(m[1].replace(/\\+/g,' ')); render(q.value); 
 <div id="hits"><p class="empty">اكتب كلمة للبحث في {len(idx)} صفحة.</p></div>
 </div>'''
     return (head('', f'بحث في الموقع · {SITE_NAME}', f'ابحث في {len(idx)} صفحة من {SITE_NAME}')
-            + '</head>\n<body>\n' + topbar('', datetime.now(CAIRO)) + nav('')
+            + '</head>\n<body>\n' + topbar('', datetime.now(CAIRO)) + nav('', '', present)
             + body + footer('').replace('</main>', '') .replace('</body></html>', '') + js + '</body></html>')
 
 
@@ -486,11 +506,20 @@ def main():
         written.append(a['slug'])
 
     open(os.path.join(site, 'index.html'), 'w', encoding='utf-8').write(home_page(site, stories))
+    present = {a['section'] for a in stories}
     for name, key in SECTIONS:
         d = os.path.join(site, 'qism', key)
+        page = qism_page(site, name, key, stories)
+        if page is None:
+            stale = os.path.join(d, 'index.html')
+            if os.path.exists(stale):
+                os.remove(stale)
+                print(f'  - قسم فاضي اتشال: {key}')
+            continue
         os.makedirs(d, exist_ok=True)
-        open(os.path.join(d, 'index.html'), 'w', encoding='utf-8').write(qism_page(site, name, key, stories))
-    open(os.path.join(site, 'search.html'), 'w', encoding='utf-8').write(search_page(stories))
+        open(os.path.join(d, 'index.html'), 'w', encoding='utf-8').write(page)
+    open(os.path.join(site, 'search.html'), 'w', encoding='utf-8').write(search_page(stories, present))
+    open(os.path.join(site, '404.html'), 'w', encoding='utf-8').write(notfound_page(present))
     open(os.path.join(site, 'feed.xml'), 'w', encoding='utf-8').write(feed(stories))
 
     json.dump(state, open(args.state, 'w', encoding='utf-8'), ensure_ascii=False, indent=1)

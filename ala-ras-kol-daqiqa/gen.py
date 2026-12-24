@@ -2101,37 +2101,121 @@ def write(path, text):
         f.write(text)
 
 
+def prune_stale(site_dir, known, langs_by_slug):
+    """بيمسح صفحات مش من التصميم الحالي، من غير ما يلمس أي مقال معروف.
+
+    القاعدة: مجلد مش في السجلات ولا في الليدجر = صفحة تصميم قديم → بيتشال.
+    ومجلد مقال معروف: بيتشال منه أي مجلد لغة مش موجود في langs بتاعته
+    (زي <slug>/en/ اللي بيفضل من البناء القديم).
+    """
+    keep = {"qism", "tools", "data", "editorial", "img", "fonts", "share", "docs",
+            "screenshots", "preview", "assets", "author"}
+    removed = []
+    if not os.path.isdir(site_dir):
+        return removed
+    for name in sorted(os.listdir(site_dir)):
+        full = os.path.join(site_dir, name)
+        if not os.path.isdir(full) or name in keep or name.startswith("."):
+            continue
+        if name in known:
+            langs = langs_by_slug.get(name, {"ar"})
+            for sub in sorted(os.listdir(full)):
+                sp = os.path.join(full, sub)
+                if sub in langs or not os.path.isdir(sp):
+                    continue
+                idx = os.path.join(sp, "index.html")
+                if os.path.exists(idx):
+                    os.remove(idx)
+                    removed.append(f"{name}/{sub}/index.html")
+                try:
+                    if not os.listdir(sp):
+                        os.rmdir(sp)
+                except OSError:
+                    pass
+            continue
+        idx = os.path.join(full, "index.html")
+        if os.path.exists(idx):
+            os.remove(idx)
+            removed.append(name + "/index.html")
+        for sub in sorted(os.listdir(full)):
+            sp = os.path.join(full, sub)
+            if os.path.isdir(sp) and os.path.exists(os.path.join(sp, "index.html")):
+                os.remove(os.path.join(sp, "index.html"))
+                removed.append(f"{name}/{sub}/index.html")
+        try:
+            if not os.listdir(full):
+                os.rmdir(full)
+        except OSError:
+            pass
+    for r in removed:
+        print("[prune] removed stale page: " + r)
+    return removed
+
+
+def _have(mod):
+    try:
+        __import__(mod)
+        return True
+    except Exception:  # noqa: BLE001
+        return False
+
+
+def _ensure_deps():
+    """الحاجات الاختيارية اللي الطبقات محتاجاها. بنحاول نركّبها، ولو فشلنا بنكمّل من غيرها."""
+    need = []
+    if not _have("bs4"):
+        need.append("beautifulsoup4")
+    if not _have("PIL"):
+        need.append("pillow")
+    if not need:
+        return True
+    for args in (["--break-system-packages"], []):
+        cmd = [sys.executable, "-m", "pip", "install", "--quiet"] + args + need
+        r = subprocess.run(cmd, capture_output=True, text=True)
+        if r.returncode == 0:
+            print("[layers] installed: %s" % ", ".join(need))
+            return True
+    print("[layers] ! could not install %s — layers that need them will be skipped"
+          % ", ".join(need))
+    return False
+
+
 def run_layers(site_dir):
     """طبقات المشاركة والسيو والفحص والبصمة — جوّا نفس الأمر.
 
     ليه هنا مش في الـworkflow: الأكشن بيعمل كوميت لكل اللي gen.py بيكتبه. لو الطبقات
     اشتغلت بعده في خطوة تانية، أو ما اشتغلتش، الكوميت بيطلع صفحات من غير share
     ومن غير head السيو. فبتشتغل هنا، وأي فشل فيها بيوقّف الأمر بكود خطأ.
+
+    الحاجات الاختيارية (beautifulsoup4 للكروت، pillow للصور): بنحاول نركّبها، ولو
+    مش موجودة الطبقة اللي محتاجاها بتتخطى بتحذير واضح بدل ما توقف النشر كله.
     """
+    _ensure_deps()
     tools = os.path.join(HERE, "tools")
     py = sys.executable
     base = BASE + "/"
     stamp = os.path.join(HERE, ".seo-stamp.json")
     steps = [
-        ("brand", ["bash", os.path.join(tools, "make_brand.sh"), site_dir]),
-        ("panel", [py, os.path.join(tools, "make_fallback.py"), "--site", site_dir]),
-        ("share", [py, os.path.join(tools, "build_share.py"), "--site", site_dir, "--site-url", base]),
+        ("brand", ["bash", os.path.join(tools, "make_brand.sh"), site_dir], None),
+        ("panel", [py, os.path.join(tools, "make_fallback.py"), "--site", site_dir], "PIL"),
+        ("share", [py, os.path.join(tools, "build_share.py"), "--site", site_dir,
+                   "--site-url", base], "bs4"),
         ("seo", [py, os.path.join(tools, "build_seo.py"), "--site", site_dir, "--base-url", base,
-                 "--compose", "--strict", "--stamp", stamp]),
-        ("check", [py, os.path.join(tools, "check_seo.py"), "--site", site_dir, "--base-url", base]),
-        ("stamp", [py, os.path.join(tools, "verify_stamp.py"), "--site", site_dir, "--stamp", stamp]),
+                 "--compose", "--strict", "--stamp", stamp], None),
+        ("check", [py, os.path.join(tools, "check_seo.py"), "--site", site_dir, "--base-url", base], None),
+        ("stamp", [py, os.path.join(tools, "verify_stamp.py"), "--site", site_dir, "--stamp", stamp], None),
     ]
-    for name, cmd in steps:
+    for name, cmd, needs in steps:
         if not os.path.exists(cmd[1]):
             print("[layers:%s] skipped — %s not present" % (name, cmd[1]))
+            continue
+        if needs and not _have(needs):
+            print("[layers:%s] skipped — %s not available on this runner" % (name, needs))
             continue
         r = subprocess.run(cmd, cwd=HERE, capture_output=True, text=True)
         tail = "\n".join((r.stdout or "").strip().splitlines()[-8:])
         print("[layers:%s] %s\n%s" % (name, "ok" if r.returncode == 0 else "FAILED", tail))
         if r.returncode != 0:
-            err = "\n".join((r.stderr or "").strip().splitlines()[-12:])
-            if err:
-                print("[layers:%s] stderr:\n%s" % (name, err))
             sys.exit("layer %s failed — not publishing" % name)
 
 
@@ -2290,6 +2374,16 @@ def cmd_build(args):
             stamp = "%s · %s" % (local_date(cairo.isoformat(), "ar"), cairo.strftime("%H:%M"))
         except Exception:
             stamp = feed["generated_at"].replace("T", " ").replace("Z", " UTC")
+    _ledger = {}
+    try:
+        _ledger = (json.load(open(os.path.join(HERE, "data", "published.json"),
+                                  encoding="utf-8")) or {}).get("rows") or {}
+    except Exception:
+        _ledger = {}
+    _known = {r.get("slug") for r in all_recs} | set(_ledger)
+    _langs = {r.get("slug"): set((r.get("langs") or {}).keys()) for r in all_recs}
+    prune_stale(site_dir, _known, _langs)
+
     write("index.html", (render_new.home_html(published, site_dir, stamp)
                           if render_new is not None else render_board(published, stamp, stats)))
     write("about.html", render_about(published, stats))

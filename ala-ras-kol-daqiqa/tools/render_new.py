@@ -84,7 +84,9 @@ def write_pages(published, site_dir, write, all_recs=None, roundup_writer=None):
         write(rec["slug"] + "/index.html", R.article_page(site_dir, to_story(rec), stories))
     write("index.html", R.home_page(site_dir, stories))
     for name, key in R.SECTIONS:
-        write(f"qism/{key}/index.html", R.qism_page(site_dir, name, key, stories))
+        page = R.qism_page(site_dir, name, key, stories)
+        if page:  # قسم فاضي مش بينشر — qism_page بترجع None
+            write(f"qism/{key}/index.html", page)
     write("search.html", R.search_page(stories))
     write("feed.xml", R.feed(stories))
     if roundup_writer:

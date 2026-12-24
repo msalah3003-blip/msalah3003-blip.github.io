@@ -137,7 +137,12 @@ def main():
             locs = [e.text for e in tree.iter("{http://www.sitemaps.org/schemas/sitemap/0.9}loc")]
             if not all(l.startswith(base) for l in locs):
                 problems.append("sitemap.xml: فيه روابط على أساس تاني")
-            missing = [r for r in pages if r not in ("search.html",) and
+            noindex_pages = set()
+            for _r in pages:
+                _h = read(os.path.join(site, _r)).split("</head>")[0]
+                if 'name="robots" content="noindex' in _h:
+                    noindex_pages.add(_r)
+            missing = [r for r in pages if r not in ("search.html",) and r not in noindex_pages and
                        (base if r == "index.html" else (base + r[: -len("index.html")] if r.endswith("/index.html") else base + r)) not in locs]
             if missing:
                 problems.append("sitemap.xml: ناقص صفحات: " + ", ".join(missing[:5]))
