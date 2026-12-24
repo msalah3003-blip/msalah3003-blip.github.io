@@ -88,7 +88,10 @@ def write_pages(published, site_dir, write, all_recs=None, roundup_writer=None):
         write(rec["slug"] + "/index.html", RD.article_page(site_dir, to_story(rec), stories))
     write("index.html", RD.home_page(site_dir, stories))
     for name, key in R.SECTIONS:
-        write(f"qism/{key}/index.html", RD.qism_page(site_dir, name, key, stories))
+        page = RD.qism_page(site_dir, name, key, stories)
+        if page is None:
+            continue  # قسم من غير صفحات: مفيش صفحة، ومفيش لينك
+        write(f"qism/{key}/index.html", page)
     write("search.html", RD.search_page(stories))
     write("data.html", RD.data_page(stories))
     write("feed.xml", R.feed(stories))

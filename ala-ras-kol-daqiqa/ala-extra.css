@@ -37,3 +37,6 @@ img{max-width:100%;height:auto}
 /* عنوان القسم بخط العرض العربي: line-height 1.08 في التصميم بيخلّي الحروف تلمس اللي فوقها.
    القسم بقى من غير kicker أصلاً (العنوان هو القسم)، وده هامش أمان لو العنوان طويل. */
 .sechero h1{line-height:1.18}
+/* شريط الأقسام على الموبايل بيتمرّر أفقيًا؛ الحدّ المتدرّج بيقول للقارئ إن وراه قسم كمان */
+.nav .wrap{-webkit-mask-image:linear-gradient(to right,transparent 0,#000 22px,#000 calc(100% - 22px),transparent 100%);
+  mask-image:linear-gradient(to right,transparent 0,#000 22px,#000 calc(100% - 22px),transparent 100%)}

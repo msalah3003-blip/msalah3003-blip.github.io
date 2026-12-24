@@ -36,9 +36,13 @@ jobs:
         # صورة الـrunner مفيهاش الاتنين، والخطوة دي بتسيب gen.py وعقده زي ما هو.
         run: python3 -m pip install --quiet --disable-pip-version-check beautifulsoup4 pillow
 
-      - name: Gate every candidate, then build what passes
+      - name: Build from the editorial set the cycle wrote
+        # «all» كان بيشغّل sources الأول، فالمصنّف بيعيد بناء قايمة المرشحين من الفيد ويبني منها،
+        # وبيسيب صفحات قديمة على الشجرة. دلوقتي البناء بيقرا editorial/ — اللي الدورة كتبته —
+        # وبس. كاتب واحد، وباني واحد.
         run: |
-          python3 ala-ras-kol-daqiqa/gen.py all --feed data/trends/latest.json
+          python3 ala-ras-kol-daqiqa/gen.py build --feed data/trends/latest.json
+          python3 ala-ras-kol-daqiqa/gen.py status --feed data/trends/latest.json
 
       - name: Commit only this property's directory
         run: |
@@ -59,8 +63,8 @@ jobs:
           fi
 
       - name: Watchdog — say it out loud when the system stops
+        # status.json بقى بيتكتب قبل الكوميت (خطوة البناء)، فالملف اللي بينشر مش صورة من يوم قديم.
         run: |
-          python3 ala-ras-kol-daqiqa/gen.py status --feed data/trends/latest.json
           STATE=$(python3 -c "import json;print(json.load(open('ala-ras-kol-daqiqa/data/status.json'))['state'])")
           REASON=$(python3 -c "import json;print(json.load(open('ala-ras-kol-daqiqa/data/status.json'))['state_reason'])")
           if [ "$STATE" != "ok" ]; then
