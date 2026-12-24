@@ -176,22 +176,51 @@ def check_all():
                          "outlet": q.get("outlet"), "found_in": found_in})
         for code, body in (rec.get("langs") or {}).items():
             texts = []
-            for u in [s.get("url") for s in (body.get("sources") or []) if s.get("url")]:
+            declared = [s.get("url") for s in (body.get("sources") or []) if s.get("url")]
+            for u in declared:
                 t = fetch_text(u)
                 if len(t) >= 2500:
                     texts.append((u, t))
             n, snippet, url = body_overlap(rec, body, texts)
             # مفيش نص مصدر اتفتح = مفيش مقارنة. «صفر تداخل» هنا معناه إننا ما قارنّاش،
             # مش إن المتن نظيف. الحالة بتتقال باسمها وما بتتحسبش نجاح.
+            # ونص المقارنة = مقارنة ناقصة كمان: ست صفحات كانت بتقرأ «نظيف» وهي
+            # اتقارنت بمصدر واحد من تلاتة. الجزئي بيتسمّى جزئي وما بيتحسبش نجاح.
             if not texts:
                 status = "body_unchecked"
+            elif len(texts) < len(declared):
+                status = "body_partial"
             else:
                 status = "BODY_OVERLAP" if n >= NGRAM else "body_clean"
             rows.append({"slug": rec["slug"], "lang": code, "kind": "body",
                          "status": status,
                          "longest_run": n, "snippet": snippet, "found_in": url,
-                         "sources_fetched": len(texts)})
+                         "sources_fetched": len(texts),
+                         "sources_declared": len(declared)})
     out = os.path.join(ROOT, "data", "quote-audit.json")
+    # الحكم المتحقّق ما بيتكتبش عليه بحكم «مش قادر أفتح الصفحة» من بيئة تانية.
+    # الـrunner بتاع جيت هاب بياخد 403 من مواقع كتير، فكان بيحوّل 28 اقتباس متحقّق
+    # لـunverified_fetch ويمسح 32 متن مقارن، والموقع ينشر الأرقام الضعيفة دي.
+    # القاعدة: لو الصف الجديد «مش قادر أفتح» والصف المخزّن متحقّق بنفس نص الاقتباس
+    # (نفس quote_hash)، بنحتفظ بالمتحقّق ونقول من فين جاله.
+    try:
+        prev = json.load(open(out, encoding="utf-8"))
+    except Exception:
+        prev = []
+    if prev:
+        def key(r):
+            return (r.get("slug"), r.get("lang"), r.get("kind") or "quote",
+                    r.get("quote_hash") or (r.get("quote") or "")[:70])
+        GOOD = ("verbatim", "verbatim_evidence", "body_clean")
+        WEAK = ("unverified_fetch", "body_unchecked")
+        stored = {key(r): r for r in prev if r.get("status") in GOOD}
+        for r in rows:
+            if r.get("status") in WEAK:
+                old_row = stored.get(key(r))
+                if old_row:
+                    r["status"] = "verbatim_stored" if (r.get("kind") != "body") else "body_clean_stored"
+                    r["stored_from"] = old_row.get("status")
+                    r["note"] = "الحكم المتحقّق محفوظ من فحص سابق قدر يفتح المصدر؛ الفحص ده ما قدرش"
     if not rows:
         # صفر أحكام والسجلات موجودة = الفاحص ما شافش السجلات، مش إن مفيش اقتباسات.
         # منكتبش ملف فاضي فوق ملف سليم، ونقولها بصوت عالي.

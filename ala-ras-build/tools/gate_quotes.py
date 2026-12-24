@@ -38,6 +38,11 @@ def main():
         print("  ✗ ملف فحص الاقتباس فاضي و%d سجل موجود — البوّابة مش بتقرا حاجة" % len(recs))
         return 1
     bad = [x for x in rows if x.get("status") in BAD]
+    # المقارنة الناقصة مش إخفاق ومش نجاح: بتتطبع كل جولة باسمها لحد ما تتقارن بكل مصادرها.
+    partial = [x for x in rows if x.get("status") == "body_partial"]
+    for x in partial:
+        print("  ~ متن مقارن جزئياً %-40s %-2s %s/%s مصادر"
+              % (x["slug"][:40], x["lang"], x.get("sources_fetched"), x.get("sources_declared")))
     for x in bad:
         kind = x.get("kind") or "quote"
         extra = (" run=%s" % x["longest_run"]) if kind == "body" else ""
