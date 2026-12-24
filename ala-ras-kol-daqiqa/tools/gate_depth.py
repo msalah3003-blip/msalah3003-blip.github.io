@@ -22,7 +22,7 @@ FLOOR = 1000  # نفس رقم الباني (DEPTH_FLOOR في gen.py) — رقم 
 
 # اللي اتكتب قبل ما القاعدة تتحوّل لبوّابة. كل واحد بيتشال من هنا لما يتوسّع.
 MIGRATION = {
-    "alexandria-ai-heritage-forum", "anthropic-stock-nasdaq-100-slide",
+    "anthropic-stock-nasdaq-100-slide",
     "giza-zoo-orman-tourism-plan", "google-ftc-schools-ai-toggle",
     "musk-spacex-2-8b-trump-accounts", "openai-codex-researcher-decisions",
     "ramp-3b-round-78b-valuation", "roblox-ftc-child-safety-lawsuit",
