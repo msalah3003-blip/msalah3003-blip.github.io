@@ -42,6 +42,26 @@ AD_SLOTS = 0
 
 def ad_slots():
     return AD_SLOTS
+
+
+def ad_aside():
+    """وحدة الإعلان في أي مكان في الصفحة — نفس الوحدة ونفس الوسم.
+
+    2026-12-24: الرئيسية وصفحات الأقسام كانت بتخرج بصفر إعلان، وهي أعلى صفحات الزيارة.
+    الصندوق مخفي بالـCSS لحد ما الشبكة ترد بإطار فعلي (.ad:has(iframe))، فلو الإعلان
+    ما اتملاش مفيش مساحة رمادية فاضية.
+    """
+    global AD_SLOTS
+    if not (ADS_ON and AD_KEY):
+        return ''
+    AD_SLOTS += 1
+    return ('<aside aria-label="إعلان" class="ad"><span class="lab">إعلان</span>'
+            '<div class="slot">'
+            '<script type="text/javascript">'
+            "atOptions = {'key' : '%s', 'format' : 'iframe', 'height' : 250, 'width' : 300, 'params' : {}};"
+            '</script>'
+            '<script type="text/javascript" src="//www.highperformanceformat.com/%s/invoke.js"></script>'
+            '</div></aside>' % (AD_KEY, AD_KEY))
 SITE_NAME, TAGLINE, BASE, CAIRO = R.SITE_NAME, R.TAGLINE, R.BASE, R.CAIRO
 
 GEN_LABEL = 'صورة مولّدة بالذكاء الاصطناعي — ليست صورة للحدث'
@@ -362,6 +382,9 @@ def home_page(site, stories):
     body.append('<section class="band tight"><div class="wrap">'
                 + sechead('أحدث الصفحات', 'search.html', 'بحث في الموقع')
                 + card_grid(latest, prefix, site) + '</div></section>')
+    _ad = ad_aside()
+    if _ad:
+        body.append('<section class="band tight"><div class="wrap">' + _ad + '</div></section>')
     body.append(log_block(stories[:15], prefix))
     body.append(tape(stories, prefix))
     body.append(plate(stories, prefix))
@@ -530,6 +553,7 @@ def qism_page(site, name, key, stories):
         f'<div class="meta"><time datetime="{attr(a["published"])}">{date_ar(dt(a))}</time>'
         f'<span class="sep">·</span><span class="src">{src_label(a)}</span></div></div></a></li>'
         for a in rest)
+    _ad = ad_aside()
     title = f'{name} · {SITE_NAME}'
     return (head(prefix, title, SECINTRO.get(name, '')) + '</head>\n<body>\n'
             + f'<a class="skip" href="#main">تخطى إلى المحتوى</a>'
@@ -546,7 +570,7 @@ def qism_page(site, name, key, stories):
               f'<span class="sep">·</span><span class="src">{n_src(lead)} مصادر</span></div></div>'
               f'<a class="shotlink" href="{prefix}{lead["slug"]}/index.html">'
               f'{shot(lead, prefix, site, "r32", "(max-width:760px) 100vw, 560px")}</a></div>'
-              f'<ul class="sec-list">{rows}</ul></div>'
+              f'{_ad}<ul class="sec-list">{rows}</ul></div>'
             + footer(prefix, present))
 
 
