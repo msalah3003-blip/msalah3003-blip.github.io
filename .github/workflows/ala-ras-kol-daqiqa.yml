@@ -4,7 +4,8 @@ name: ala-ras-kol-daqiqa
 #
 # الساعة هنا هي الدفعة: المحرّك بينشر data/trends/latest.json، والدفعة دي بتشغّل
 # الشغل. مفيش cron، لأن الـcron في الريبو ده اتقاس: 4% من المواعيد بس بتوصل.
-# الشغل بيقفل على مجلده بس (ala-ras-kol-daqiqa/) وبيحترم PUBLISH-RULE.md:
+# المصدر (gen.py والأدوات والبيانات) في ala-ras-build/ — برّه جذر الخدمة. البناء بيكتب
+# المخرج في ala-ras-kol-daqiqa/ وده اللي بيتنشر. الشغل بيحترم PUBLISH-RULE.md:
 # مفيش reset، ولا clean للشجرة، وبس الملفات اللي بيكتبها بتترجع.
 
 on:
@@ -12,12 +13,8 @@ on:
     paths:
       - 'data/trends/latest.json'
       # شبكة أمان: أي دفعة محتوى جديدة بتبني، حتى لو الـdispatch ما وصلش
-      - 'ala-ras-kol-daqiqa/editorial/**'
+      - 'ala-ras-build/editorial/**'
   workflow_dispatch:
-  schedule:
-    # شبكة أمان أخيرة: البناء بيدور كل ساعة لوحده حتى لو مفيش دفعة ولا dispatch.
-    # الدورة التحريرية بتدفع، والبناء بيقرا؛ الجدولة دي بتضمن إن الصفحة ما تقعدش على نسخة قديمة.
-    - cron: '25 * * * *'
 
 concurrency:
   group: ala-ras-kol-daqiqa
@@ -45,39 +42,32 @@ jobs:
         # وبيسيب صفحات قديمة على الشجرة. دلوقتي البناء بيقرا editorial/ — اللي الدورة كتبته —
         # وبس. كاتب واحد، وباني واحد.
         run: |
-          python3 ala-ras-kol-daqiqa/gen.py build --feed data/trends/latest.json
-          python3 ala-ras-kol-daqiqa/gen.py status --feed data/trends/latest.json
+          python3 ala-ras-build/gen.py build --feed data/trends/latest.json --outdir ../ala-ras-kol-daqiqa
+          python3 ala-ras-build/gen.py status --feed data/trends/latest.json --outdir ../ala-ras-kol-daqiqa
 
       - name: Commit only this property's directory
         run: |
           set -e
           git config user.name "ala-ras-kol-daqiqa"
           git config user.email "actions@users.noreply.github.com"
-          git add ala-ras-kol-daqiqa
+          git add ala-ras-kol-daqiqa ala-ras-build
           if git diff --cached --quiet; then
             echo "nothing to commit"
           else
             git commit -m "ala-ras-kol-daqiqa: publish $(date -u +%FT%TZ)"
-            # وكيل تاني بيكتب على نفس الفرع كل دقيقة تقريبًا. rebase عادي كان بيفشل أحمر عشرين مرة
-            # في اليوم، وبيسيب status.json في نص دمج. autostash + محاولات + خروج بتحذير بدل فشل.
-            pushed=0
-            for i in 1 2 3 4 5; do
-              if git pull --rebase --autostash origin main && git push origin HEAD:main; then
-                pushed=1; break
+            for i in 1 2 3; do
+              if git fetch origin main && git rebase origin/main && git push origin HEAD:main; then
+                break
               fi
-              git rebase --abort 2>/dev/null || true
-              sleep 6
+              sleep 5
             done
-            if [ "$pushed" != "1" ]; then
-              echo "::warning title=ala-ras publish::الدفعة ما وصلتش بعد 5 محاولات — الصفحة المخدومة مش متأثرة، والبناء الجاي هيعيدها"
-            fi
           fi
 
       - name: Watchdog — say it out loud when the system stops
         # status.json بقى بيتكتب قبل الكوميت (خطوة البناء)، فالملف اللي بينشر مش صورة من يوم قديم.
         run: |
-          STATE=$(python3 -c "import json;print(json.load(open('ala-ras-kol-daqiqa/data/status.json'))['state'])")
-          REASON=$(python3 -c "import json;print(json.load(open('ala-ras-kol-daqiqa/data/status.json'))['state_reason'])")
+          STATE=$(python3 -c "import json;print(json.load(open('ala-ras-build/data/status.json'))['state'])")
+          REASON=$(python3 -c "import json;print(json.load(open('ala-ras-build/data/status.json'))['state_reason'])")
           if [ "$STATE" != "ok" ]; then
             echo "::error title=ala-ras-kol-daqiqa $STATE::$REASON"
             exit 1
