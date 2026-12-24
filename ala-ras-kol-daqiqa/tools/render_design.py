@@ -245,9 +245,11 @@ def leadside(stories, prefix):
 
 
 def log_block(stories, prefix):
-    cols = [[], [], []]
-    for i, a in enumerate(stories):
-        cols[i % 3].append(a)
+    # تقسيم بالتتابع مش بالتناوب: التناوب كان بيحط الأحدث في العمود الأول والتاني بالتبادل،
+    # فالأرشيف كان بيقرا 24 ديسمبر ثم 23 ثم 24 تاني. كل عمود دلوقتي مقطع متصل من الأحدث للأقدم.
+    n = len(stories)
+    per = (n + 2) // 3 if n else 0
+    cols = [stories[i * per:(i + 1) * per] for i in range(3)] if per else [[], [], []]
     html = []
     for col in cols:
         items = []
