@@ -1,740 +1,880 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""render_design.py — الصفحات على نظام التصميم الكامل، مش على قوالبه القديمة.
-
-الحقيقة اللي الملف ده موجود عشانها: الستايل شيت بتاع التصميم هو التخطيط، مش سكين فوق ماركب تاني.
-كل كلاس بيطلع من هنا موجود في style.css بتاع التصميم (wrap, mast, nav, cover, card, sechead, log,
-plate, ahead, abody, prose, pull, aside, srcs, seclist, sres ...)، والقوالب القديمة (render.py)
-تفضل موجودة للرجوع وللـfeed، ومش بتتنادى على صفحات.
-
-اللي بنضيفه فوق التصميم — ومفيش غيره — في ala-extra.css: مساحة الإعلان، تنبيه الصفحة الحساسة،
-وسطر «صورة مولّدة» تحت الصورة المولّدة. تلات حاجات، مش تخطيط.
-
-    python3 tools/render_design.py --check      # كل كلاس في المخرَج موجود في الستايل شيت؟
 """
+build_seo.py — طبقة السيو لموقع «على رأس كل دقيقة».
+
+بيشتغل بعد ما الموقع يتولّد (daily.py) وبيعدّل الـhead في كل صفحة:
+عنوان ووصف خاصين بكل صفحة، canonical، hreflang، Open Graph/Twitter،
+NewsArticle JSON-LD، وسايت ماب وrobots.txt.
+
+الاستخدام:
+    python3 build_seo.py --site ../ala-ras --base-url https://msalah3003-blip.github.io/ala-ras-kol-daqiqa/
+    python3 build_seo.py --site ../ala-ras --base-url https://ala-ras-kol-daqiqa.com/ --compose
+
+--compose بيبني صفحات من نحن / اتصل بنا / صفحة الكاتب من tools/pages_src
+على نفس قالب الموقع الحالي (بياخد الهيدر والفوتر من index.html وصفحة مقال).
+"""
+
+import argparse
 import json
 import os
+import re
 import sys
 from datetime import datetime
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-if HERE not in sys.path:
-    sys.path.insert(0, HERE)
 
-import render as R  # noqa: E402  (helpers: esc, attr, dt, date_ar, ...)
+SECTION_BY_QISM = {
+    "tech": "تقنية",
+    "money": "اقتصاد",
+    "science": "علوم",
+    "world": "عالم",
+    "egypt": "مصر",
+    "culture": "ثقافة",
+    "sport": "رياضة",
+}
 
-esc, attr = R.esc, R.attr
-dt, date_ar, day_ar, time_ar = R.dt, R.date_ar, R.day_ar, R.time_ar
-n_src, read_time, srcset = R.n_src, R.read_time, R.srcset
-has_image, img_tag, wmask = R.has_image, R.img_tag, R.wmask
-SECTIONS, SECKEY, SECINTRO = R.SECTIONS, R.SECKEY, R.SECINTRO
-SITE_NAME, TAGLINE, BASE, CAIRO = R.SITE_NAME, R.TAGLINE, R.BASE, R.CAIRO
-
-GEN_LABEL = 'صورة مولّدة بالذكاء الاصطناعي — ليست صورة للحدث'
-
-MARK = ('<svg class="mark" viewBox="0 0 24 24" aria-hidden="true" focusable="false">'
-        '<path class="arc" pathLength="1" d="M14.91 4.01A8.5 8.5 0 1 1 9.09 4.01" fill="none" '
-        'stroke="currentColor" stroke-width="1.35" stroke-linecap="round"/>'
-        '<g class="hand"><path class="stem" pathLength="1" d="M12 12.4V7.2" fill="none" '
-        'stroke="currentColor" stroke-width="1.35" stroke-linecap="round"/>'
-        '<circle class="cap" cx="12" cy="4.55" r="1.95" fill="currentColor"/></g></svg>')
-
-THEME_BTN = ('<button class="themebtn" type="button" id="themebtn" aria-label="تبديل الوضع الليلي" '
-             'aria-pressed="false">'
-             '<svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" '
-             'aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.6v2.2M12 19.2v2.2'
-             'M2.6 12h2.2M19.2 12h2.2M5.4 5.4l1.6 1.6M17 17l1.6 1.6M18.6 5.4L17 7M7 17l-1.6 1.6" '
-             'stroke-linecap="round"/></svg>'
-             '<svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" '
-             'aria-hidden="true"><path d="M20 14.5A8.2 8.2 0 019.5 4a8.5 8.5 0 1010.5 10.5z" '
-             'stroke-linejoin="round"/></svg></button>')
-
-SEARCH_ICON = ('<a class="icon" href="{p}search.html" aria-label="بحث في الموقع">'
-               '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" '
-               'stroke-width="1.8"><circle cx="11" cy="11" r="7"/>'
-               '<path d="M20 20l-4.3-4.3" stroke-linecap="round"/></svg></a>')
+MANAGED = [
+    r'<title>.*?</title>',
+    r'<meta[^>]*\bname="description"[^>]*>',
+    r'<meta[^>]*\bname="robots"[^>]*>',
+    r'<meta[^>]*\bname="author"[^>]*>',
+    r'<link[^>]*\brel="canonical"[^>]*>',
+    r'<link[^>]*\bhreflang="[^"]*"[^>]*>',
+    r'<link[^>]*\brel="icon"[^>]*>',
+    r'<link[^>]*\brel="apple-touch-icon"[^>]*>',
+    r'<meta[^>]*\bproperty="og:[^"]*"[^>]*>',
+    r'<meta[^>]*\bproperty="article:[^"]*"[^>]*>',
+    r'<meta[^>]*\bname="twitter:[^"]*"[^>]*>',
+    r'<script type="application/ld\+json">.*?</script>',
+]
 
 
-# ------------------------------------------------------------------ chrome
+# ---------------------------------------------------------------- helpers
 
-def head(prefix, title, desc, ld=None, extra=''):
-    add = ('<meta content="#f8f5ee" name="theme-color"/>'
-           f'<link as="font" crossorigin="" href="{prefix}fonts/naskh-ar-400.woff2" rel="preload" type="font/woff2"/>'
-           f'<link href="{prefix}ala-extra.css" rel="stylesheet"/>' + extra)
-    return R.head(prefix, title, desc, ld, add)
+def read(path):
+    with open(path, encoding="utf-8") as f:
+        return f.read()
 
 
-def top(prefix, today):
-    return (f'<div class="top"><div class="wrap">'
-            f'<span class="date"><b>{day_ar(today)}</b>'
-            f'<span class="dot"></span>القاهرة</span>'
-            f'<nav class="nav-mini" aria-label="روابط الموقع">'
-            f'<a href="{prefix}search.html">بحث</a>'
-            f'<a class="hidesm" href="{prefix}about.html">عن الموقع</a>'
-            f'<a class="hidesm" href="{prefix}data.html">أرقام التحرير</a>'
-            f'<a href="{prefix}feed.xml">RSS</a></nav></div></div>')
+def write(path, text):
+    os.makedirs(os.path.dirname(path) or ".", exist_ok=True)
+    with open(path, "w", encoding="utf-8") as f:
+        f.write(text)
 
 
-def mast(prefix, today, count, small=False):
-    words = ''.join(
-        f'<span class="w" style="--w:{i}"><span class="wi">{w}</span></span>' + (' ' if i < 3 else '')
-        for i, w in enumerate(SITE_NAME.split()))
-    cls = 'mast small' if small else 'mast'
-    return (f'<header class="{cls}"><div class="wrap"><div class="inner">'
-            f'<div class="side r"><b>صحيفة مستقلة</b>الخبر بمصادره<br>والزاوية عندنا</div>'
-            f'<a aria-label="{SITE_NAME} — الصفحة الرئيسية" class="brand" href="{prefix}index.html">'
-            f'{MARK}<span class="word">{words}<span aria-hidden="true" class="dot"></span></span></a>'
-            f'<div class="side l"><b>عدد {day_ar(today).split()[0]}</b>'
-            f'آخر تحديث {time_ar(datetime.now(CAIRO))}</div>'
-            f'<p class="tag">كل حدث يستاهل صفحة: الخبر بالعربي، بمصادره، وزاويتنا</p>'
-            f'<p class="edition">{MARK}<span><b>{count} صفحة</b> في هذا العدد</span>'
-            f'<span>القاهرة</span><span>يوميّاً</span></p>'
-            f'<div class="rule2"></div></div></div></header>')
+def split_head(html):
+    """بيرجّع (head, rest) — head شامل </head>."""
+    i = html.find("</head>")
+    if i == -1:
+        raise ValueError("no </head>")
+    return html[: i + len("</head>")], html[i + len("</head>"):]
 
 
-def nav(prefix, active='', present=None):
-    links = [f'<a class="s" href="{prefix}index.html" style="--i:0">الرئيسية</a>']
-    for i, (name, key) in enumerate(SECTIONS, 1):
-        if present is not None and name not in present:
-            continue
-        cur = ' aria-current="page"' if name == active else ''
-        links.append(f'<a class="s"{cur} href="{prefix}qism/{key}/index.html" style="--i:{i}">{name}</a>')
-    return (f'<nav aria-label="الأقسام" class="nav"><div class="wrap">' + ''.join(links)
-            + f'<span class="grow">{THEME_BTN}{SEARCH_ICON.format(p=prefix)}</span></div></nav>')
+def first(pattern, text, flags=re.S):
+    m = re.search(pattern, text, flags)
+    return m.group(1).strip() if m else None
 
 
-def footer(prefix, present=None):
-    # قسم من غير ولا صفحة مش بيتحط في التذييل: اللينك المكسور أسوأ من غياب القسم
-    secs = ''.join(f'<li><a href="{prefix}qism/{k}/index.html">{n}</a></li>'
-                   for n, k in SECTIONS if present is None or n in present)
-    return (f'</main><footer><div class="wrap"><div class="fgrid">'
-            f'<div><a class="fbrand" href="{prefix}index.html">{SITE_NAME}'
-            f'<span aria-hidden="true" class="dot"></span></a>'
-            f'<p>صفحة لكل حدث يستاهل، مش لكل خبر. كل صفحة بتتنشر بعد بوابة تحريرية: عنوان عربي، '
-            f'مصدرين مستقلين، اقتباس منسوب، وزاوية مكتوبة عندنا. مفيش زاوية = مفيش صفحة.</p></div>'
-            f'<div><h4>الأقسام</h4><ul>{secs}</ul></div>'
-            f'<div><h4>الموقع</h4><ul>'
-            f'<li><a href="{prefix}about.html">عن الموقع وقواعد النشر</a></li>'
-            f'<li><a href="{prefix}privacy.html">الخصوصية والكوكيز</a></li>'
-            f'<li><a href="{prefix}search.html">بحث في الصفحات</a></li>'
-            f'<li><a class="hidesm" href="{prefix}data.html">أرقام التحرير</a></li>'
-            f'<li><a href="{prefix}sitemap.xml">خريطة الموقع</a></li>'
-            f'<li><a href="{prefix}feed.xml">خلاصة RSS</a></li></ul></div>'
-            f'<div><h4>التحرير</h4><ul>'
-            f'<li>تصحيحات: <a href="mailto:m.salah3003@gmail.com">m.salah3003@gmail.com</a></li>'
-            f'<li>الصور منسوبة لناشريها في كل صفحة</li>'
-            f'<li>مفيش أدوات تتبّع للزوار</li></ul></div></div>'
-            f'<div class="fbottom"><span>© {datetime.now(CAIRO).year} {SITE_NAME} — كل الحقوق محفوظة</span>'
-            f'<span>الصفحات ثابتة، مفيش تسجيل دخول، ومفيش جمع لبيانات شخصية</span>'
-            f'<span class="mail"><a href="mailto:m.salah3003@gmail.com">m.salah3003@gmail.com</a></span>'
-            f'</div></div></footer>'
-            f'<div class="toast" id="toast" role="status" aria-live="polite"></div>'
-            f'<script src="{prefix}app.js" defer></script>'
-            f'<script src="{prefix}motion.js" defer></script></body></html>')
+def trim_words(text, limit):
+    """قص عند آخر مسافة قبل الحد، من غير ما يخلّي كلمة مقطوعة."""
+    text = re.sub(r"\s+", " ", text).strip()
+    if len(text) <= limit:
+        return text
+    cut = text[:limit]
+    if " " in cut:
+        cut = cut[: cut.rfind(" ")]
+    return cut.rstrip("،,.؛: ")
 
 
-# ------------------------------------------------------------------ pictures
-
-def live_pages(site):
-    """عدد الصفحات الحيّة على الشجرة — نفس اللي الخريطة بتعدّه، مش عدد اللي اترسم في الجولة دي.
-    صفحة موجودة ومخدّمة للقارئ بتتحسب، حتى لو سجلها لسه محتاج شغل."""
-    keep = {'qism', 'author', 'img', 'fonts', 'share', 'tools', 'data', 'editorial', 'docs',
-            'assets', 'screenshots', 'preview'}
-    site = site or '.'
-    n = 0
-    try:
-        for name in os.listdir(site):
-            full = os.path.join(site, name)
-            if not os.path.isdir(full) or name in keep or name.startswith('.'):
-                continue
-            if os.path.exists(os.path.join(full, 'index.html')):
-                n += 1
-    except OSError:
-        pass
-    return n or len([])
+def clip_sentence(text, limit):
+    """بيقصّ عند نهاية جملة لو ممكن، وإلا عند كلمة."""
+    text = re.sub(r"\s+", " ", text).strip()
+    if len(text) <= limit:
+        return text
+    window = text[:limit]
+    for sep in ("۔", "؟", "!", "؛", "."):
+        j = window.rfind(sep)
+        if j >= limit * 0.55:
+            return window[: j + 1].strip()
+    return trim_words(text, limit)
 
 
-def is_plate(a):
-    """لوحة مصممة؟ السجل بيقولها في الترخيص، ومحرك السجلات بيقولها في plate."""
-    return bool(a.get('plate')) or 'لوحة مصممة' in (a.get('license') or '')
+def jsonld(obj):
+    return json.dumps(obj, ensure_ascii=False, separators=(",", ":"))
 
 
-def shot(a, prefix, site, ratio='r32', sizes='(max-width:760px) 100vw, 620px', loading=''):
-    """الصورة في إطار التصميم. المولّدة بتاخد سطرها تحت الصورة في نفس مكان الكريدت."""
-    inner = img_tag(site, a, sizes, prefix, loading)
-    if not has_image(site, a):
-        return ('<div class="shot r32"><div class="genplate" role="img" '
-                'aria-label="لا توجد صورة مرخّصة لهذا الخبر">'
-                '<span class="gmark">ع</span></div></div>')
-    return f'<div class="shot {ratio}">{inner}</div>'
+OLD_HOSTS = (
+    "https://ala-ras-kol-daqiqa.com/",
+    "http://ala-ras-kol-daqiqa.com/",
+    "https://www.ala-ras-kol-daqiqa.com/",
+    "https://msalah3003-blip.github.io/ala-ras-kol-daqiqa/",
+)
 
 
-def genline(a):
-    return f'<span class="cap gen">{esc(GEN_LABEL)}</span>' if a.get('generated') else ''
+def rebase(url, base):
+    """بيحوّل أي لينك داخلي قديم (دومين مش موجود أو github.io) للأساس الحالي."""
+    if not isinstance(url, str):
+        return url
+    for host in OLD_HOSTS:
+        if url.startswith(host):
+            return base + url[len(host):]
+    return url
 
 
-# ------------------------------------------------------------------ cards & lists
-
-def card(a, prefix, site, i=0):
-    return (f'<article class="card" data-reveal="img" style="--i:{i}">'
-            f'<a class="shotlink" href="{prefix}{a["slug"]}/index.html" tabindex="-1" aria-hidden="true">'
-            f'{shot(a, prefix, site, "r32", "(max-width:720px) 100vw, 380px", "lazy")}</a>'
-            f'<span class="kick">{esc(a["section"])}</span>'
-            f'<h3><a href="{prefix}{a["slug"]}/index.html" '
-            f'style="view-transition-name:vtt-{a["slug"]}">{esc(a["title"])}</a></h3>'
-            f'<p class="dek">{esc(a["dek"])}</p>'
-            f'<div class="meta"><time datetime="{attr(a["published"])}">{date_ar(dt(a))}</time>'
-            f'<span class="sep">·</span><span class="src">{n_src(a)} مصادر</span></div>'
-            f'{genline(a)}</article>')
+def url_of(value):
+    """بيستخرج لينك من نص أو من ImageObject، ولو متداخل بينزل لحد ما يلاقيه."""
+    seen = 0
+    while isinstance(value, dict) and seen < 5:
+        value = value.get("url") or value.get("@id") or ""
+        seen += 1
+    return value if isinstance(value, str) else ""
 
 
-def card_grid(stories, prefix, site, cols=3):
-    return (f'<div class="grid{cols}">'
-            + ''.join(card(a, prefix, site, i) for i, a in enumerate(stories)) + '</div>')
-
-
-def sechead(title, more_href='', more_text=''):
-    more = (f'<a class="more" href="{more_href}">{more_text} <i>←</i></a>' if more_href else '')
-    return (f'<div class="sechead" data-reveal="rule"><h2>{title}</h2>{more}</div>')
-
-
-def cover(a, prefix, site):
-    """الغلاف: نفس الهوكس اللي motion.js بيدوّر عليها — cover-scene/data-scene، cover-media،
-    cover-shade، cover-txt. من غير .cover-txt الطبقات مبتتحركش والنص بيفضل مخفي في الوضع المتحرك."""
-    img = img_tag(site, a, '100vw', prefix)
-    img = img.replace('<img ', f'<img style="view-transition-name:vt-{a["slug"]}" ', 1)
-    return (f'<section class="cover-scene" data-scene="cover">'
-            f'<div class="cover"><div class="cover-media">{img}</div>'
-            f'<div class="cover-shade"></div>'
-            f'<div class="cover-in"><div class="top-line">'
-            f'<div class="edition-rail"><span>العدد اليومي</span>'
-            f'<b>{date_ar(datetime.now(CAIRO))}</b></div>'
-            f'<div class="folio-c"><b>ع</b><span>على رأس كل دقيقة</span></div></div>'
-            f'<div class="cover-txt"><span class="kick">{esc(a["section"])}</span>'
-            f'<h1><a href="{a["slug"]}/index.html" style="view-transition-name:vtt-{a["slug"]}">'
-            f'{wmask(a["title"])}</a></h1>'
-            f'<p class="dek">{esc(a["dek"])}</p>'
-            f'<div class="meta"><time datetime="{attr(a["published"])}">'
-            f'{day_ar(dt(a))} · {time_ar(dt(a))}</time>'
-            f'<span class="sep">·</span><span class="src">{n_src(a)} مصادر</span>'
-            f'<span class="sep">·</span><span>{read_time(a)} دقايق قراءة</span></div>'
-            + (f'<div class="meta"><span class="gen">{esc(GEN_LABEL)}</span></div>'
-               if a.get('generated') else '')
-            + f'<a class="cue" href="{a["slug"]}/index.html">اقرأ الصفحة <i>←</i></a></div>'
-            f'</div></div></section>')
-
-
-def coverlines(stories, prefix):
-    """أربع سطور تحت الغلاف — .coverlines، أربع أعمدة على الديسكتوب واتنين على الموبايل."""
-    rows = ''.join(
-        f'<a href="{prefix}{a["slug"]}/index.html"><span class="t">{esc(a["title"])}</span>'
-        f'<span class="s"><b>{esc(a["section"])}</b> · {n_src(a)} مصادر</span></a>'
-        for a in stories[:4])
-    return f'<div class="coverlines">{rows}</div>'
-
-
-def leadside(stories, prefix):
-    rows = ''.join(
-        f'<a href="{prefix}{a["slug"]}/index.html">'
-        f'<span class="s">{esc(a["section"])}</span>'
-        f'<span class="t">{esc(a["title"])}</span></a>' for a in stories)
-    return f'<div class="leadside">{rows}</div>'
-
-
-def log_block(stories, prefix):
-    cols = [[], [], []]
-    for i, a in enumerate(stories):
-        cols[i % 3].append(a)
-    html = []
-    for col in cols:
-        items = []
-        last_day = None
-        for a in col:
-            d = dt(a).date()
-            if d != last_day:
-                items.append(f'<li class="daylab">{day_ar(datetime(d.year, d.month, d.day, tzinfo=CAIRO))}'
-                             f' · {date_ar(datetime(d.year, d.month, d.day, tzinfo=CAIRO))}</li>')
-                last_day = d
-            items.append(f'<li><time>{time_ar(dt(a))}</time><div>'
-                         f'<a href="{prefix}{a["slug"]}/index.html">{esc(a["title"])}</a>'
-                         f'<span class="s">{esc(a["section"])} · {n_src(a)} مصادر</span></div></li>')
-        html.append(f'<div class="logcol"><ul>{"".join(items)}</ul></div>')
-    return ('<section class="log"><div class="wrap">'
-            + sechead('السجل — كل ما نشرناه', f'{prefix}search.html', 'بحث في الصفحات')
-            + f'<div class="stamp"><span class="pulse"></span>آخر تحديث {time_ar(datetime.now(CAIRO))} '
-              f'بتوقيت القاهرة · الصفحة بتتحدّث كل ساعة</div>'
-            + f'<div class="loggrid">{"".join(html)}</div></div></section>')
-
-
-def plate(stories, prefix):
-    """لوحة الرقم: رقم محسوب من الصفحات نفسها، مش رقم تصميم. الرابط لصفحة الأرقام."""
-    srcs = sum(n_src(a) for a in stories)
-    n = len(stories)
-    return (f'<section class="plate" data-reveal="plate"><div class="wrap"><div class="plate-in">'
-            f'<div class="plab">{MARK}<span>رقم العدد</span></div>'
-            f'<div><div class="pnum">{srcs}<small>مصدر</small></div>'
-            f'<p class="pcap">مجموع المصادر المربوطة في {n} صفحة منشورة. كل مصدر مربوط بموضعه في '
-            f'الصفحة، ومفيش صفحة بتنشر بمصدر واحد.</p>'
-            f'<div class="psrc">الأرقام محسوبة من الموقع نفسه'
-            f'<a href="{prefix}data.html">صفحة أرقام التحرير</a></div></div>'
-            f'<a class="pgo" href="{prefix}data.html">شوف الأرقام</a>'
-            f'</div></div></section>')
-
-
-def tape(stories, prefix):
-    items = ''.join(f'<a href="{prefix}{a["slug"]}/index.html">{esc(a["title"])}</a>'
-                    f'<span class="dash">·</span>' for a in stories[:12])
-    return (f'<div class="tape" aria-hidden="true"><div class="tape-shift">'
-            f'<div class="tape-in">{items}</div><div class="tape-in">{items}</div></div></div>')
-
-
-def angle_strip(a, prefix):
-    return (f'<section class="angle-strip"><div class="wrap"><div class="in">'
-            f'<div class="lab">زاوية «{SITE_NAME}»<span>الزاوية اللي مكتوبة عندنا</span></div>'
-            f'<p>{esc(a["angle"])}</p>'
-            f'<a class="go" href="{prefix}{a["slug"]}/index.html">اقرأ الصفحة</a>'
-            f'</div></div></section>')
-
-
-def river(stories, prefix, site):
+def parse_ld(head):
+    """بيرجّع dicts الـJSON-LD اللي في الهيد."""
     out = []
-    for name, key in SECTIONS:
-        sec = [a for a in stories if a['section'] == name][:3]
-        if not sec:
-            continue
-        top = sec[0]
-        rest = ''.join(f'<li><a href="{prefix}{a["slug"]}/index.html"><span class="t">'
-                       f'{esc(a["title"])}</span><span class="s">{time_ar(dt(a))}</span></a></li>'
-                       for a in sec[1:])
-        out.append(f'<div class="secblk"><h3><a href="{prefix}qism/{key}/index.html">{name}</a>'
-                   f'<a class="m" href="{prefix}qism/{key}/index.html">كل {name} ←</a></h3>'
-                   f'<div class="top"><div><h4><a href="{prefix}{top["slug"]}/index.html">'
-                   f'{esc(top["title"])}</a></h4><p>{esc(top["dek"])}</p></div>'
-                   f'<a class="shotlink" href="{prefix}{top["slug"]}/index.html">{shot(top, prefix, site, "r43", "150px")}</a>'
-                   f'</div><ul>{rest}</ul></div>')
-    return f'<div class="river">{"".join(out)}</div>'
-
-
-# ------------------------------------------------------------------ pages
-
-def home_page(site, stories):
-    prefix = ''
-    present = {a['section'] for a in stories}
-    lead = next((a for a in stories if not is_plate(a) and not a.get('generated')), stories[0])
-    rest = [a for a in stories if a['slug'] != lead['slug']]
-    side = rest[:4]
-    latest = rest[:3]
-    with_angle = next((a for a in stories if a.get('angle')), None)
-    body = [cover(lead, prefix, site), coverlines(side, prefix)]
-    body.append('<section class="band tight"><div class="wrap">'
-                + sechead('أحدث الصفحات', 'search.html', 'بحث في الموقع')
-                + card_grid(latest, prefix, site) + '</div></section>')
-    body.append(log_block(stories[:15], prefix))
-    body.append(tape(stories, prefix))
-    body.append(plate(stories, prefix))
-    if with_angle:
-        body.append(angle_strip(with_angle, prefix))
-    body.append('<section class="band"><div class="wrap">'
-                + sechead('الأقسام', '', '') + river(stories, prefix, site) + '</div></section>')
-    title = f'{SITE_NAME} — آخر الأخبار المشروحة بالعربي'
-    return (head(prefix, title, TAGLINE) + '</head>\n<body>\n'
-            + f'<a class="skip" href="#main">تخطى إلى المحتوى</a>'
-            + top(prefix, datetime.now(CAIRO))
-            + mast(prefix, datetime.now(CAIRO), live_pages(site) or len(stories))
-            + nav(prefix, '', present)
-            + '<main id="main">' + ''.join(body) + footer(prefix, present))
-
-
-def article_page(site, a, stories):
-    prefix = '../'
-    present = {x['section'] for x in stories}
-    d = dt(a)
-    cap = (a.get('caption') or '').strip()
-    cap_url = (a.get('caption_url') or '').strip()
-    credit_html = (f'<span class="credit">{esc(cap)}'
-                   + (f' · <a href="{attr(cap_url)}" rel="noopener nofollow" target="_blank">صفحة المصدر</a>'
-                      if cap_url else '') + '</span>')
-    if a.get('generated'):
-        credit_html = f'<span class="credit gen">{esc(GEN_LABEL)}</span>'
-    hero_img = img_tag(site, a, '(max-width:760px) 100vw, 720px', prefix)
-    hero_img = hero_img.replace('<img ', f'<img style="view-transition-name:vt-{a["slug"]}" ', 1)
-    once = (not cap) or cap == (a.get('credit_text') or cap) or (cap in credit_html and len(cap) > 40)
-    cap_span = '' if once else f'<span class="cap">{esc(cap)}</span>'
-    hero = (f'<div class="hero"><figure>{shot(a, prefix, site, "r219", "(max-width:900px) 100vw, 1100px")}'
-            f'<figcaption>{cap_span}{credit_html}</figcaption>'
-            f'</figure></div>') if has_image(site, a) else ''
-    if not has_image(site, a):
-        hero = (f'<div class="hero"><figure><div class="shot r219"><div class="genplate">'
-                f'<span class="gmark">ع</span></div></div>'
-                f'<figcaption><span class="cap">لا توجد صورة مرخّصة لهذا الخبر</span>'
-                f'<span class="credit">اللوحة من تصميم الموقع</span></figcaption></figure></div>')
-
-    prose = []
-    paras = a.get('paras') or []
-    for i, p in enumerate(paras):
-        cls = ' class="lede"' if i == 0 else ''
-        prose.append(f'<p{cls}>{esc(p)}</p>')
-        if i == 1:
-            if a.get('sensitive'):
-                prose.append('<!-- إعلانات موقوفة: صفحة حساسة (article-sensitivity) -->')
-            else:
-                prose.append('<aside aria-label="إعلان" class="ad"><span class="lab">إعلان</span>'
-                             '<div class="slot">مساحة إعلان — 336×280، بعد الفقرة التانية ومش قبلها</div></aside>')
-
-    pull = ''
-    q = a.get('quote') or {}
-    if q.get('text'):
-        cite = esc(q.get('cite_text') or '')
-        if q.get('cite_url'):
-            cite += (f' — <a href="{attr(q["cite_url"])}" rel="noopener nofollow" target="_blank">'
-                     f'{esc(q.get("cite_outlet") or "")}</a>')
-        pull = (f'<div class="pull"><span class="qmark">”</span>'
-                f'<blockquote>{esc(q["text"])}</blockquote>'
-                f'<cite>{cite}</cite>'
-                + (f'<p class="mean"><b>يعني إيه</b>{esc(q.get("qmean") or "")}</p>'
-                   if q.get('qmean') else '') + '</div>')
-
-    context = ''
-    if a.get('context'):
-        items = ''.join(f'<li>{esc(c)}</li>' for c in a['context'])
-        context = f'<div class="context"><h4>الخلفية</h4><ul>{items}</ul></div>'
-
-    srcs = ''.join(
-        f'<li><div><div class="t"><a href="{attr(s["url"])}" rel="noopener nofollow" target="_blank">'
-        f'{esc(s["title"])}</a></div><div class="o">{esc(s.get("outlet") or "")}</div></div></li>'
-        for s in a.get('sources') or [])
-    sources = (f'<div class="srcs"><h4>المصادر <span>{n_src(a)} مصادر مستقلة</span></h4>'
-               f'<ol>{srcs}</ol></div>')
-
-    figures = ''
-    if a.get('numbers'):
-        rows = ''.join(f'<div class="row"><span class="k">{esc(k)}</span>'
-                       f'<span class="v">{esc(v)}</span></div>' for k, v in a['numbers'])
-        figures = f'<div class="figures">{rows}</div>'
-
-    ang = (f'<div class="ang"><span class="lab">زاوية «{SITE_NAME}»</span>'
-           f'<p>{esc(a["angle"])}</p></div>') if a.get('angle') else ''
-
-    others = [x for x in stories if x['slug'] != a['slug']]
-    same = [x for x in others if x['section'] == a['section']]
-    related = (same + [x for x in others if x['section'] != a['section']])[:3]
-    more = ''.join(f'<li><a href="{prefix}{x["slug"]}/index.html">{esc(x["title"])}'
-                   f'<span class="s">{esc(x["section"])}</span></a></li>' for x in related)
-
-    aside = ('<aside class="aside"><div class="sticky">'
-             + (f'<div class="blk">{figures}</div>' if figures else '')
-             + (f'<div class="blk">{ang}</div>' if ang else '')
-             + f'<div class="blk"><h3>صفحات قريبة</h3><ul class="more">{more}</ul></div>'
-             + '</div></aside>')
-
-    share = (f'<div class="sharebar"><span class="lab">شارك</span>'
-             f'<button class="sbtn" type="button" data-share="wa" aria-pressed="false">واتساب</button>'
-             f'<button class="sbtn" type="button" data-share="x" aria-pressed="false">إكس</button>'
-             f'<button class="sbtn" type="button" data-share="fb" aria-pressed="false">فيسبوك</button>'
-             f'<button class="sbtn" type="button" data-share="copy" aria-pressed="false">نسخ الرابط</button>'
-             f'<button class="sbtn" type="button" data-share="save" aria-pressed="false">حفظ</button></div>')
-
-    pubbox = (f'<div class="pubbox"><div class="mark">ع</div><p><strong>{SITE_NAME}</strong> — '
-              f'صفحة تحريرية مستقلة: كل صفحة بتتنشر بعد بوابة تحريرية — عنوان عربي حقيقي، مصدرين '
-              f'مستقلين على الأقل، اقتباس منسوب، وزاوية مكتوبة عندنا. '
-              f'<a href="{prefix}about.html">قواعد النشر</a></p></div>')
-
-    sens = ''
-    if a.get('sensitive'):
-        sens = ('<div class="sens-note">صفحة حساسة: الإعلانات موقوفة عليها، والمحتوى بيتعامل بحسب '
-                'قواعد النشر للحالات الإنسانية.</div>')
-
-    head_ld = R.article_ld(a, prefix, has_image(site, a))
-    sensitive_meta = ('<meta content="sensitive" name="article-sensitivity"/>\n'
-                      '<meta content="off" name="page-ads"/>\n') if a.get('sensitive') else ''
-    body_open = '<body data-sensitive="true" class="sensitive">' if a.get('sensitive') else '<body>'
-    title = f"{a['title']} · {SITE_NAME}"
-
-    return (head(prefix, title, a['dek'], head_ld, sensitive_meta) + '</head>\n' + body_open
-            + f'<a class="skip" href="#main">تخطى إلى المحتوى</a>'
-            + top(prefix, datetime.now(CAIRO))
-            + mast(prefix, datetime.now(CAIRO), live_pages(site) or len(stories), small=True)
-            + nav(prefix, a['section'], present)
-            + f'<main id="main"><div class="wrap"><p class="crumbs">'
-              f'<a href="{prefix}index.html">الرئيسية</a><span class="sl">›</span>'
-              f'<a href="{prefix}qism/{SECKEY.get(a["section"], "world")}/index.html">{esc(a["section"])}</a>'
-              f'<span class="sl">›</span><span>{esc(a["title"][:48])}</span></p>'
-              f'<header class="ahead"><span class="kick">{esc(a["section"])}</span>'
-              f'<h1 style="view-transition-name:vtt-{a["slug"]}">{wmask(a["title"])}</h1>'
-              f'<div class="stand"><p class="dek">{esc(a["dek"])}</p></div>'
-              f'<div class="meta"><time datetime="{attr(a["published"])}">{day_ar(d)} · {time_ar(d)} '
-              f'بتوقيت القاهرة</time><span class="sep">·</span><span>{read_time(a)} دقايق قراءة</span>'
-              f'<span class="sep">·</span><span class="src">{n_src(a)} مصادر</span></div></header></div>'
-            + hero + sens
-            + f'<div class="wrap"><div class="abody"><div>'
-              f'<div class="prose">{"".join(prose)}</div>{pull}{context}{sources}{share}{pubbox}</div>'
-              + aside + '</div></div>'
-            + f'<section class="band"><div class="wrap">' + sechead('صفحات ذات صلة', '', '')
-            + card_grid(related, prefix, site) + '</div></section>'
-            + footer(prefix, present))
-
-
-def qism_page(site, name, key, stories):
-    prefix = '../../'
-    present = {a['section'] for a in stories}
-    sec = [a for a in stories if a['section'] == name]
-    if not sec:
-        return None  # قسم فاضي: مفيش صفحة، والمحرّك بيشيل المجلد القديم
-    lead = sec[0]
-    rest = sec[1:]
-    rows = ''.join(
-        f'<li><a href="{prefix}{a["slug"]}/index.html">'
-        f'<span class="shot">{img_tag(site, a, "96px", prefix, "lazy")}</span>'
-        f'<div><h3>{esc(a["title"])}</h3><p class="d">{esc(a["dek"])}</p>'
-        f'<div class="meta"><time datetime="{attr(a["published"])}">{date_ar(dt(a))}</time>'
-        f'<span class="sep">·</span><span class="src">{n_src(a)} مصادر</span></div></div></a></li>'
-        for a in rest)
-    title = f'{name} · {SITE_NAME}'
-    return (head(prefix, title, SECINTRO.get(name, '')) + '</head>\n<body>\n'
-            + f'<a class="skip" href="#main">تخطى إلى المحتوى</a>'
-            + top(prefix, datetime.now(CAIRO))
-            + mast(prefix, datetime.now(CAIRO), live_pages(site) or len(stories), small=True)
-            + nav(prefix, name, present)
-            + f'<main id="main"><div class="wrap"><header class="sechero">'
-              f'<h1>{name}</h1>'
-              f'<p class="sub"><span>{SECINTRO.get(name, "")}</span>'
-              f'<span>·</span><b>{R.count_ar(len(sec))}</b></p></header>'
-              f'<div class="sec-lead"><div><h2><a href="{prefix}{lead["slug"]}/index.html">'
-              f'{esc(lead["title"])}</a></h2><p class="dek">{esc(lead["dek"])}</p>'
-              f'<div class="meta"><time datetime="{attr(lead["published"])}">{date_ar(dt(lead))}</time>'
-              f'<span class="sep">·</span><span class="src">{n_src(lead)} مصادر</span></div></div>'
-              f'<a class="shotlink" href="{prefix}{lead["slug"]}/index.html">'
-              f'{shot(lead, prefix, site, "r32", "(max-width:760px) 100vw, 560px")}</a></div>'
-              f'<ul class="sec-list">{rows}</ul></div>'
-            + footer(prefix, present))
-
-
-def search_page(stories, present=None, site=None):
-    prefix = ''
-    present = present or {a['section'] for a in stories}
-    rows = ''.join(
-        f'<li><a href="{a["slug"]}/index.html"><div><span class="kick">{esc(a["section"])}</span>'
-        f'<h3>{esc(a["title"])}</h3><p class="d">{esc(a["dek"])}</p></div>'
-        f'<div class="m"><b>{esc(a["section"])}</b>{date_ar(dt(a))}</div></a></li>'
-        for a in stories)
-    return (head(prefix, f'بحث · {SITE_NAME}', 'بحث في كل صفحات الموقع') + '</head>\n<body>\n'
-            + f'<a class="skip" href="#main">تخطى إلى المحتوى</a>'
-            + top(prefix, datetime.now(CAIRO))
-            + mast(prefix, datetime.now(CAIRO), live_pages(site) or len(stories), small=True)
-            + nav(prefix, '', present)
-            + f'<main id="main"><div class="wrap"><div class="searchwrap">'
-              f'<h1>بحث في الصفحات</h1>'
-              f'<p class="hint">اكتب كلمة من العنوان أو الوصف. البحث بيشتغل على الصفحات نفسها، '
-              f'من غير سيرفر.</p>'
-              f'<form class="searchform" role="search" action="search.html">'
-              f'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">'
-              f'<circle cx="11" cy="11" r="7"/><path d="M20 20l-4.3-4.3" stroke-linecap="round"/></svg>'
-              f'<input id="q" name="q" type="search" placeholder="اكتب هنا…" autocomplete="off"/>'
-              f'<button class="clear" type="button" id="clearq">مسح</button></form></div>'
-              f'<div class="sres"><div class="count" id="count">{R.count_ar(len(stories))}</div>'
-              f'<ol id="results">{rows}</ol></div></div>'
-            + footer(prefix, present))
-
-
-def notfound_page(present=None, site=None):
-    prefix = ''
-    return (head(prefix, f'الصفحة مش موجودة · {SITE_NAME}', 'الصفحة اللي طلبتها مش موجودة') + '</head>\n<body>\n'
-            + f'<a class="skip" href="#main">تخطى إلى المحتوى</a>'
-            + top(prefix, datetime.now(CAIRO))
-            + mast(prefix, datetime.now(CAIRO), 0, small=True)
-            + nav(prefix, '', present)
-            + f'<main id="main"><div class="wrap"><div class="empty">'
-              f'<div class="glyph">٤٠٤</div><h1>الصفحة دي مش موجودة</h1>'
-              f'<p>يمكن الرابط قديم، أو الصفحة اتغيّر عنوانها. جرّب من الرئيسية أو من البحث.</p>'
-              f'<div class="chips"><a class="chip" href="{prefix}index.html">الرئيسية</a>'
-              f'<a class="chip" href="{prefix}search.html">بحث</a></div></div></div>'
-            + footer(prefix, present))
-
-
-def doc_page(page, site=None, present=None):
-    """صفحة نصية (الخصوصية وغيرها) على تصميم الموقع: .doc و .head، مش قالب قديم لوحده."""
-    prefix = ''
-    stories = []
-    body = []
-    for sec in page.get("sections") or []:
-        body.append(f'<h2>{esc(sec.get("h") or "")}</h2>')
-        for para in sec.get("p") or []:
-            body.append(f'<p>{esc(para)}</p>')
-    return (head(prefix, f'{page["title"]} · {SITE_NAME}', page.get("lead") or page["title"])
-            + '</head>\n<body>\n' + f'<a class="skip" href="#main">تخطى إلى المحتوى</a>'
-            + top(prefix, datetime.now(CAIRO))
-            + mast(prefix, datetime.now(CAIRO), live_pages(site), small=True)
-            + nav(prefix, '', present)
-            + f'<main id="main"><div class="wrap"><div class="doc"><div class="head">'
-              f'<span class="kick">{esc(page.get("kicker") or "عن الموقع")}</span>'
-              f'<h1>{esc(page["title"])}</h1>'
-              f'<p class="dek">{esc(page.get("lead") or "")}</p></div>'
-              f'<div class="prose">{"".join(body)}</div></div></div>'
-            + footer(prefix, present))
-
-
-def _audit_json(rel):
-    for base in (os.path.dirname(HERE), os.path.join(os.path.dirname(HERE), "site")):
-        pass
-    p = os.path.join(os.path.dirname(HERE), "data", rel)
-    if os.path.exists(p):
+    for block in re.findall(r'<script type="application/ld\+json">(.*?)</script>', head, re.S):
         try:
-            return json.load(open(p, encoding="utf-8"))
-        except Exception:
-            return None
+            out.append(json.loads(block))
+        except json.JSONDecodeError:
+            pass
+    return out
+
+
+def ld_type(obj, wanted):
+    """بيدوّر على @type جوّه الـJSON-LD، سواء مسطّح أو @graph."""
+    nodes = obj.get("@graph", [obj]) if isinstance(obj, dict) else obj
+    for n in nodes:
+        t = n.get("@type")
+        if t == wanted or (isinstance(t, list) and wanted in t):
+            return n
     return None
 
 
-def gate_figs():
-    """أرقام البوّابات على صفحة عامة: القارئ (والمراجع) يشوف 60 فحص من «مفيش فحص»."""
-    q = _audit_json("quote-audit.json") or []
-    a = _audit_json(os.path.join("audit", "latest.json")) or {}
-    qs = [r for r in q if r.get("kind") != "body"]
-    bs = [r for r in q if r.get("kind") == "body"]
-    ok = len([r for r in qs if r.get("status") in ("verbatim", "verbatim_evidence", "translated_skip")])
-    body_ok = len([r for r in bs if r.get("status") == "body_clean"])
-    bad = len([r for r in q if r.get("status") in ("NOT_FOUND", "BODY_OVERLAP")])
-    # «مش قادر أفتح الصفحة» مش إخفاق، بس مش نجاح برضه: بيتقال باسمه عشان القارئ يفرّق.
-    unchecked = len([r for r in q if r.get("status") == "unverified_fetch"])
-    probs = len(a.get("problems") or [])
-    return ''.join('<div class="fig"><b>%s</b><span>%s</span></div>' % (v, k) for v, k in (
-        (len(qs), 'اقتباس مفحوص'), (ok, 'اقتباس متحقّق'), (body_ok, 'متن مفحوص'),
-        (bad, 'إخفاق في الفحص'), (unchecked, 'مش قادر يتفتح'), (probs, 'ملاحظة في الفحص اليومي')))
+# ---------------------------------------------------------------- page model
+
+class Page:
+    def __init__(self, site, rel, base):
+        self.rel = rel
+        self.path = os.path.join(site, rel)
+        self.html = read(self.path)
+        self.head, self.body = split_head(self.html)
+        self.depth = rel.count("/")
+        self.is_article = '"NewsArticle"' in self.head
+        self.url = base if rel == "index.html" else base + rel[: -len("index.html")] if rel.endswith("/index.html") else base + rel
+        self.slug = rel.split("/")[0] if self.depth else None
+
+        self.h1 = first(r'<h1[^>]*>(.*?)</h1>', self.body) or ""
+        self.h1 = re.sub(r"<[^>]+>", "", self.h1).strip()
+        self.dek = first(r'<p class="dek">(.*?)</p>', self.body) or ""
+        self.dek = re.sub(r"<[^>]+>", "", self.dek).strip()
+
+        self.ld = parse_ld(self.head)
+        self.article = None
+        for obj in self.ld:
+            a = ld_type(obj, "NewsArticle")
+            if a:
+                self.article = a
+                break
+
+        if self.article:
+            self.headline = (self.article.get("headline") or self.h1).strip()
+            self.date_published = self.article.get("datePublished")
+            self.date_modified = self.article.get("dateModified") or self.date_published
+            self.section = self.article.get("articleSection") or ""
+            self.sources = self.article.get("isBasedOn") or []
+            imgs = self.article.get("image")
+            if isinstance(imgs, str):
+                imgs = [imgs]
+            # الصور ممكن تكون نص أو ImageObject (لو الصفحة اتبنت قبل كده بالسكريبت ده)
+            self.images = [url_of(i) for i in (imgs or [])]
+            self.images = [rebase(i, base) for i in self.images if i]
+        else:
+            self.headline = self.h1
+            self.date_published = None
+            self.date_modified = None
+            self.section = SECTION_BY_QISM.get((self.slug or ""), "") if rel.startswith("qism/") else ""
+            self.sources = []
+            self.images = []
+
+        # الحقيقة في المتن: مسار الصور (rewrite_pages) ممكن يغيّر الصورة أو يشيلها،
+        # فبناخد الـsrc من الـfigure نفسها ونخلي البيانات المنظّمة تطابقها.
+        self.hero_src = None
+        self.image_w = 1200
+        fig = re.search(r'<figure[^>]*class="hero"[^>]*>(.*?)</figure>', self.body, re.S) or \
+            re.search(r'<figure[^>]*>(.*?)</figure>', self.body, re.S)
+        if fig:
+            src = re.search(r'<img[^>]+src="([^"]+)"', fig.group(1))
+            if src:
+                self.hero_src = src.group(1)
+        if self.hero_src:
+            local = self.hero_src
+            while local.startswith(("./", "../")):
+                local = local[3:] if local.startswith("../") else local[2:]
+            # بنختار أكبر نسخة موجودة على القرص (مسار الصور ممكن يطلع 800 بس لو المصدر صغير)
+            m = re.fullmatch(r"(.+)-(1200|800|400)\.webp", local)
+            if m:
+                stem = m.group(1)
+                have = [w for w in (1200, 800, 400) if os.path.exists(os.path.join(site, f"{stem}-{w}.webp"))]
+                if have:
+                    self.image_w = max(have)
+                    local = f"{stem}-{self.image_w}.webp"
+            self.images = [base + local]
+
+    # -- العناوين والأوصاف
+
+    def seo_title(self, cfg):
+        override = cfg["pages"].get(self.rel, {}).get("title")
+        if override:
+            return override
+        if not self.is_article:
+            base = self.h1 or cfg["site"]["name"]
+            return f"{base} · {cfg['site']['name']}"
+        # عنوان المقال: أول جملة من العنوان لو طلعت معقولة، وإلا قص عند كلمة
+        head = self.headline
+        if len(head) <= 62:
+            return head
+        for sep in ("..", "…"):
+            j = head.find(sep)
+            if 25 <= j <= 62:
+                return head[:j].strip()
+        return trim_words(head, 60)
+
+    def seo_description(self, cfg):
+        override = cfg["pages"].get(self.rel, {}).get("description")
+        if override:
+            return override
+        # صفحة القسم بتورّث وصف الخبر اللي فوقها، فالوصف بيطلع مكرر حرفيًا مع المقال.
+        # القسم ليه وصفه الخاص: اسم القسم + اللي بيميّز صفحات الموقع.
+        if self.rel.startswith("qism/") and not self.is_article:
+            name = self.section or self.h1 or cfg["site"]["name"]
+            return clip_sentence(
+                f"{name}: أخبار القسم كلها في صفحة واحدة، الخبر بالعربي مع مصدرين مستقلين "
+                f"واقتباس منسوب وزاوية تحليلية — من غير حشو ولا خبر من غير مصدر.", 158)
+        if self.dek:
+            return clip_sentence(self.dek, 158)
+        if self.is_article:
+            return clip_sentence(self.headline, 158)
+        return cfg["site"]["tagline"]
+
+    def og_image(self, cfg):
+        override = cfg["pages"].get(self.rel, {}).get("og_image")
+        if override:
+            return override
+        if self.is_article:
+            return f"img/og/{self.slug}.jpg"
+        return cfg["site"]["default_og"]
 
 
-def gate_note():
-    a = _audit_json(os.path.join("audit", "latest.json")) or {}
-    n = a.get("pages")
-    return ('الفحص بيشتغل مع كل بناء، ونتيجته بتتنشر هنا: %s صفحة في آخر فحص يومي. '
-            'لو الأرقام دي اختفت، يبقى الفحص ما اشتغلش — مش إن كل حاجة تمام.' % (n if n else '—'))
+# ---------------------------------------------------------------- head build
+
+def build_head(page, cfg, base):
+    site = cfg["site"]
+    name = site["name"]
+    email = site.get("email") or ""
+    author = site["author"]
+    author_url = base + author["path"]
+    logo_url = base + site["logo"]
+    org_id = base + "#org"
+    site_id = base + "#website"
+
+    title = page.seo_title(cfg)
+    desc = page.seo_description(cfg)
+    og = base + page.og_image(cfg)
+    rel_prefix = "../" * page.depth
+    robots = cfg["pages"].get(page.rel, {}).get("robots", "index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1")
+
+    org = {
+        "@type": "NewsMediaOrganization",
+        "@id": org_id,
+        "name": name,
+        "url": base,
+        "logo": {
+            "@type": "ImageObject",
+            "url": logo_url,
+            "width": 512,
+            "height": 512,
+        },
+        **({"email": email} if email else {}),
+        "foundingDate": site["founding"],
+        "sameAs": [site["blogger_url"]],
+        "publishingPrinciples": base + "about.html",
+        "correctionsPolicy": base + "about.html#corrections",
+        "contactPoint": {
+            "@type": "ContactPoint",
+            "contactType": "editorial",
+            **({"email": email} if email else {}),
+            "url": base + "contact.html",
+            "availableLanguage": ["ar"],
+        },
+    }
+
+    website = {
+        "@type": "WebSite",
+        "@id": site_id,
+        "url": base,
+        "name": name,
+        "inLanguage": "ar",
+        "publisher": {"@id": org_id},
+        "potentialAction": {
+            "@type": "SearchAction",
+            "target": {
+                "@type": "EntryPoint",
+                "urlTemplate": base + "search.html?q={search_term_string}",
+            },
+            "query-input": "required name=search_term_string",
+        },
+    }
+
+    graph = [org, website]
+
+    if page.is_article:
+        article = {
+            "@type": "NewsArticle",
+            "@id": page.url + "#article",
+            "url": page.url,
+            "headline": page.headline[:110],
+            "description": desc,
+            "inLanguage": "ar",
+            "datePublished": page.date_published,
+            "dateModified": page.date_modified,
+            "isAccessibleForFree": True,
+            "mainEntityOfPage": {"@type": "WebPage", "@id": page.url},
+            "publisher": {"@id": org_id},
+            "author": {
+                "@type": "Person",
+                "@id": author_url + "#person",
+                "name": author["name"],
+                "url": author_url,
+                "jobTitle": author["job_title"],
+            },
+            "image": [
+                {
+                    "@type": "ImageObject",
+                    "url": page.images[0] if page.images else og,
+                    "width": getattr(page, "image_w", 1200),
+                    "height": int(round(getattr(page, "image_w", 1200) * 2 / 3)),
+                }
+            ],
+        }
+        if page.section:
+            article["articleSection"] = page.section
+        if page.sources:
+            article["isBasedOn"] = page.sources
+        graph.append(article)
+        if page.section:
+            qism = {v: k for k, v in SECTION_BY_QISM.items()}.get(page.section)
+            if qism:
+                graph.append(
+                    {
+                        "@type": "BreadcrumbList",
+                        "@id": page.url + "#breadcrumb",
+                        "itemListElement": [
+                            {"@type": "ListItem", "position": 1, "name": "الرئيسية", "item": base},
+                            {
+                                "@type": "ListItem",
+                                "position": 2,
+                                "name": page.section,
+                                "item": base + f"qism/{qism}/",
+                            },
+                            {
+                                "@type": "ListItem",
+                                "position": 3,
+                                "name": page.headline,
+                                "item": page.url,
+                            },
+                        ],
+                    }
+                )
+    else:
+        page_type = "WebPage"
+        if page.rel.startswith("about"):
+            page_type = "AboutPage"
+        elif page.rel.startswith("contact"):
+            page_type = "ContactPage"
+        elif page.rel.startswith("author/"):
+            page_type = "ProfilePage"
+        elif page.rel.startswith("qism/"):
+            page_type = "CollectionPage"
+        node = {
+            "@type": page_type,
+            "@id": page.url + "#webpage",
+            "url": page.url,
+            "name": title,
+            "description": desc,
+            "inLanguage": "ar",
+            "isPartOf": {"@id": site_id},
+            "publisher": {"@id": org_id},
+        }
+        if page.rel.startswith("author/"):
+            node["mainEntity"] = {
+                "@type": "Person",
+                "@id": author_url + "#person",
+                "name": author["name"],
+                "url": author_url,
+                "jobTitle": author["job_title"],
+                "worksFor": {"@id": org_id},
+                "url": author_url,
+                **({"email": email} if email else {}),
+            }
+        graph.append(node)
+
+    lines = [
+        f"<title>{title}</title>",
+        f'<meta name="description" content="{desc}">',
+        f'<meta name="robots" content="{robots}">',
+        f'<link rel="canonical" href="{page.url}">',
+        f'<link rel="alternate" hreflang="ar" href="{page.url}">',
+        f'<link rel="alternate" hreflang="x-default" href="{page.url}">',
+        f'<link rel="icon" href="{rel_prefix}{site["logo"]}" sizes="512x512">',
+        f'<link rel="apple-touch-icon" href="{rel_prefix}{site["logo"]}">',
+        f'<meta name="author" content="{author["name"]}">',
+        f'<meta property="og:type" content="{"article" if page.is_article else "website"}">',
+        f'<meta property="og:site_name" content="{name}">',
+        f'<meta property="og:locale" content="{site["locale"]}">',
+        f'<meta property="og:title" content="{title}">',
+        f'<meta property="og:description" content="{desc}">',
+        f'<meta property="og:url" content="{page.url}">',
+        f'<meta property="og:image" content="{og}">',
+        '<meta property="og:image:width" content="1200">',
+        '<meta property="og:image:height" content="630">',
+        f'<meta property="og:image:alt" content="{page.headline or name}">',
+        '<meta name="twitter:card" content="summary_large_image">',
+        f'<meta name="twitter:title" content="{title}">',
+        f'<meta name="twitter:description" content="{desc}">',
+        f'<meta name="twitter:image" content="{og}">',
+    ]
+    if page.is_article:
+        lines += [
+            f'<meta property="article:published_time" content="{page.date_published}">',
+            f'<meta property="article:modified_time" content="{page.date_modified}">',
+            f'<meta property="article:section" content="{page.section}">',
+        ]
+    lines.append(
+        '<script type="application/ld+json">'
+        + jsonld({"@context": "https://schema.org", "@graph": graph})
+        + "</script>"
+    )
+    return "\n".join(lines)
 
 
-def data_page(stories, site=None):
-    """أرقام التحرير — كل رقم محسوب من الصفحات المنشورة، مش رقم مكتوب بالإيد."""
-    prefix = ''
-    present = {a['section'] for a in stories}
-    n = len(stories)
-    srcs = sum(n_src(a) for a in stories)
-    days = sorted({dt(a).date() for a in stories})
-    hours = [0] * 24
-    for a in stories:
-        hours[dt(a).hour] += 1
-    peak = max(hours) or 1
-    sec_counts = [(name, len([a for a in stories if a['section'] == name])) for name, _ in SECTIONS]
-    topmax = max(sec_counts, key=lambda x: x[1])[1] or 1
-    with_img = sum(1 for a in stories if has_image(None, a))
-    gen = sum(1 for a in stories if a.get('generated'))
-    sens = sum(1 for a in stories if a.get('sensitive'))
-    gaps = []
-    ordered = sorted(stories, key=lambda a: a['published'])
-    for x, y in zip(ordered, ordered[1:]):
-        gaps.append((dt(y) - dt(x)).total_seconds() / 3600.0)
-    med = sorted(gaps)[len(gaps) // 2] if gaps else 0
-
-    nlive = live_pages(site) or n
-    figs = ''.join(f'<div class="fig"><b>{v}</b><span>{k}</span></div>' for v, k in (
-        (nlive, 'صفحة منشورة'), (srcs, 'مصدر مربوط'), (len(days), 'يوم نشر'), (f'{med:.1f}', 'ساعة، الوسيط بين صفحتين')))
-    hb = ''.join(
-        f'<div class="hb{" zero" if c == 0 else ""}{" peak" if c == peak and c else ""}">'
-        f'<span class="hb-n">{c}</span><span class="hb-b" style="height:{int(100 * c / peak)}%"></span>'
-        f'<span class="hb-h">{h}</span></div>' for h, c in enumerate(hours))
-    sbs = ''.join(f'<div class="sb"><span class="sb-k">{name}</span>'
-                  f'<span class="sb-t"><i style="width:{int(100 * c / topmax)}%"></i></span>'
-                  f'<span class="sb-v">{c}</span></div>' for name, c in sec_counts)
-    tl = ''.join(
-        f'<div class="tl-row"><span class="tl-day">{date_ar(datetime(d.year, d.month, d.day, tzinfo=CAIRO))}</span>'
-        f'<span class="tl-track">' + ''.join(
-            f'<span class="dot" style="left:{int(100 * dt(a).hour / 24)}%"></span>'
-            for a in stories if dt(a).date() == d) + '</span>'
-        f'<span class="tl-n">{len([a for a in stories if dt(a).date() == d])}</span></div>'
-        for d in days)
-    return (head(prefix, f'أرقام التحرير · {SITE_NAME}',
-                 'كل رقم في الصفحة دي محسوب من صفحات الموقع نفسه: مواعيد النشر، الأقسام، والمصادر.')
-            + '</head>\n<body>\n' + f'<a class="skip" href="#main">تخطى إلى المحتوى</a>'
-            + top(prefix, datetime.now(CAIRO))
-            + mast(prefix, datetime.now(CAIRO), n, small=True)
-            + nav(prefix, '', present)
-            + f'<main id="main"><div class="wrap"><header class="datahead">'
-              f'<span class="kick">أرقام التحرير</span><h1>الصفحة دي بتتحسب من الموقع نفسه</h1>'
-              f'<p class="stand">مفيش رقم هنا مكتوب بالإيد: العدد والمصادر والساعات كلها مقروءة من '
-              f'سجلات النشر وقت بناء الصفحة.</p></header></div>'
-            f'<section class="band"><div class="wrap"><div class="sechead" data-reveal="rule">'
-            f'<h2>العدد</h2></div><div class="figrow">{figs}</div></div></section>'
-            f'<section class="band dplate"><div class="wrap">'
-            + sechead('مواعيد النشر على اليوم') + f'<div class="tl"><div class="tl-head">'
-              f'<span></span><div class="tl-axis"><span>00</span><span>06</span><span>12</span>'
-              f'<span>18</span><span>24</span></div><span></span></div>{tl}</div>'
-              f'<p class="dnote">كل نقطة صفحة منشورة، على محور الساعة بتوقيت القاهرة.</p>'
-              f'</div></section>'
-            f'<section class="band dplate"><div class="wrap">'
-            + sechead('الصفحات على مدار الساعة') + f'<div class="hbars">{hb}</div>'
-              f'<p class="dnote">عدد الصفحات المنشورة في كل ساعة من اليوم. الساعات الفاضية بتفضل '
-              f'فاضية: مفيش نشر عشان نكمّل عدد.</p></div></section>'
-            f'<section class="band dplate"><div class="wrap dgrid"><div>'
-            + sechead('الأقسام') + f'<div class="sbars">{sbs}</div>'
-              f'<p class="dnote">التوزيع على الأقسام السبعة.</p></div><div>'
-            + sechead('الصور والتنبيهات')
-            + f'<div class="sbars">'
-              f'<div class="sb"><span class="sb-k">صور مرخّصة</span><span class="sb-t">'
-              f'<i style="width:{int(100 * (with_img - gen) / max(with_img, 1))}%"></i></span>'
-              f'<span class="sb-v">{with_img - gen}</span></div>'
-              f'<div class="sb"><span class="sb-k">صور مولّدة</span><span class="sb-t">'
-              f'<i style="width:{int(100 * gen / max(with_img, 1))}%"></i></span>'
-              f'<span class="sb-v">{gen}</span></div>'
-              f'<div class="sb"><span class="sb-k">صفحات حساسة</span><span class="sb-t">'
-              f'<i style="width:{int(100 * sens / max(n, 1))}%"></i></span>'
-              f'<span class="sb-v">{sens}</span></div></div>'
-              f'<p class="dnote">الصورة المولّدة بتتكتب تحتها إنها مولّدة وليست صورة للحدث، في نفس '
-              f'مكان كريدت الصورة.</p></div></div></section>'
-            f'<section class="band dplate"><div class="wrap">'
-            + sechead('فحص الاقتباس والفحص اليومي')
-            + f'<div class="figrow">{gate_figs()}</div>'
-              f'<p class="dnote">{gate_note()}</p></div></section>'
-            f'<section class="band dmethod"><div class="wrap">'
-            + sechead('الطريقة') + '<div class="mrow">'
-              f'<p><b>منين الأرقام</b>من سجلات النشر نفسها اللي الصفحات بتتبني منها: كل صفحة ليها '
-              f'وقت نشر، وقسم، وقائمة مصادر.</p>'
-              f'<p><b>إيه اللي مش هنا</b>مفيش زوار، ولا مشاهدات، ولا تحليلات: الموقع مش بيحط '
-              f'كوكيز تتبّع، فالأرقام عن التحرير بس.</p>'
-              f'<p><b>امتى بتتحدّث</b>كل مرة الموقع بيتبني — يعني مع كل دورة نشر، مش على جدول '
-              f'منفصل.</p></div></div></section>'
-            + footer(prefix, present))
+def add_footer_links(html, prefix, cfg):
+    """بيضيف اتصل بنا وصفحة الكاتب للفوتر — عشان كل صفحة توصلهم."""
+    if 'href="' + prefix + 'contact.html"' in html:
+        return html
+    extra = (
+        f'<li><a href="{prefix}contact.html">اتصل بنا</a></li>'
+        f'<li><a href="{prefix}{cfg["site"]["author"]["path"]}index.html">الكاتب</a></li>'
+    )
+    m = re.search(r'<li><a href="[^"]*privacy\.html">[^<]*</a></li>', html)
+    if not m:
+        return html
+    return html[: m.end()] + extra + html[m.end():]
 
 
-# ------------------------------------------------------------------ feed
+def patch_page(page, cfg, base):
+    head = page.head
+    for pat in MANAGED:
+        head = re.sub(pat, "", head, flags=re.S)
+    # بننضّف السطور الفاضية اللي سابتها الوسوم المشالة، عشان البناء يبقى ثابت
+    head = re.sub(r"\n[ \t]*\n+", "\n", head)
+    block = build_head(page, cfg, base)
+    anchor = re.search(r'<meta name="viewport"[^>]*>', head)
+    if anchor:
+        head = head[: anchor.end()] + "\n" + block + head[anchor.end():]
+    else:
+        head = head.replace("<head>", "<head>\n" + block, 1)
+    new = head + page.body
+    # أي لينك داخلي قديم في المتن (زرار الشير مثلًا) بيحوّل على الأساس الحالي.
+    # بنستبدل الهوست نفسه، عشان يمسك اللينكات المشفّرة (%3A//...) كمان.
+    bare_new = base.split("://", 1)[1].rstrip("/")
+    for bare_old in ("ala-ras-kol-daqiqa.com", "msalah3003-blip.github.io/ala-ras-kol-daqiqa"):
+        if bare_old != bare_new:
+            new = new.replace(bare_old, bare_new)
+    new = add_footer_links(new, "../" * page.depth, cfg)
+    if new != page.html:
+        write(page.path, new)
+        return True
+    return False
 
-def feed(stories):
-    return R.feed(stories)
 
+# ---------------------------------------------------------------- extra pages
+
+def rebase_rel(html, src_depth, tgt_depth):
+    """بيعيد كتابة اللينكات النسبية من عمق القالب لعمق الصفحة الهدف."""
+    if src_depth == tgt_depth:
+        return html
+
+    def fix(m):
+        attr, value = m.group(1), m.group(2)
+        if value.startswith(("http", "//", "#", "mailto:", "tel:", "data:", "javascript:")):
+            return m.group(0)
+        v = value
+        for _ in range(src_depth):
+            if v.startswith("../"):
+                v = v[3:]
+        return f'{attr}="{"../" * tgt_depth}{v}"'
+
+    return re.sub(r'(href|src)="([^"]+)"', fix, html)
+
+
+def compose_pages(site, cfg):
+    """بيبني about / contact / author من pages_src على قالب الموقع نفسه."""
+    src_dir = os.path.join(HERE, "pages_src")
+    manifest_path = os.path.join(src_dir, "pages.json")
+    if not os.path.exists(manifest_path):
+        return []
+    manifest = json.loads(read(manifest_path))
+    chrome_cache = {}
+    written = []
+
+    for item in manifest:
+        src = os.path.join(src_dir, item["body"])
+        if not os.path.exists(src):
+            continue
+        chrome_rel = item["chrome"]
+        if chrome_rel not in chrome_cache:
+            chrome_cache[chrome_rel] = read(os.path.join(site, chrome_rel))
+        chrome = chrome_cache[chrome_rel]
+        body = read(src).strip()
+
+        m = re.search(r"<main[^>]*>.*</main>", chrome, re.S)
+        if not m:
+            print(f"  ! قالب {chrome_rel} مافيهوش main", file=sys.stderr)
+            continue
+        new_html = chrome[: m.start()] + body + chrome[m.end():]
+
+        src_depth = chrome_rel.count("/")
+        tgt_depth = item["path"].count("/")
+        new_html = rebase_rel(new_html, src_depth, tgt_depth)
+        # مفيش قسم مفعّل في صفحة ثابتة
+        new_html = new_html.replace(' aria-current="page"', "")
+
+        # القالب (لو جاي من صفحة مقال) بياخد معاه JSON-LD وعنوان المقال —
+        # بنشيلهم هنا عشان الصفحة الجديدة تتعامل كصفحة ثابتة، وpatch_page
+        # هي اللي تكتب الـhead بتاعها من أول وجديد.
+        head, rest = split_head(new_html)
+        for pat in MANAGED:
+            head = re.sub(pat, "", head, flags=re.S)
+        new_html = head + rest
+
+        # الشعار والروابط النسبية في الهيد بتتصلح في patch_page
+        target = os.path.join(site, item["path"])
+        write(target, new_html)
+        written.append(item["path"])
+        print(f"  + {item['path']}")
+    return written
+
+
+def fill_author_list(site, cfg, base):
+    """بيملا ليستة صفحات الكاتب في صفحة الكاتب."""
+    rel = cfg["site"]["author"]["path"] + "index.html"
+    path = os.path.join(site, rel)
+    if not os.path.exists(path):
+        return
+    html = read(path)
+    pages = [Page(site, p, base) for p in discover(site)]
+    arts = [p for p in pages if p.is_article]
+    arts.sort(key=lambda p: p.date_published or "", reverse=True)
+    items = []
+    up = "../" * rel.count("/")
+    for p in arts:
+        day = (p.date_published or "")[:10]
+        try:
+            d = datetime.strptime(day, "%Y-%m-%d")
+            day_txt = f"{d.day} {['يناير','فبراير','مارس','أبريل','مايو','يونيو','يوليو','أغسطس','سبتمبر','أكتوبر','نوفمبر','ديسمبر'][d.month-1]} {d.year}"
+        except ValueError:
+            day_txt = day
+        href = up + p.rel
+        items.append(
+            f'<li><a href="{href}">{p.headline}</a>'
+            f' <span class="out">{p.section} · {day_txt}</span></li>'
+        )
+    block = "\n      ".join(items)
+    new = re.sub(
+        r"(<!--ARTICLES:START-->).*?(<!--ARTICLES:END-->)",
+        lambda m: m.group(1) + "\n      " + block + "\n      " + m.group(2),
+        html,
+        flags=re.S,
+    )
+    if new != html:
+        write(path, new)
+        print(f"  · ليستة الكاتب: {len(arts)} صفحة")
+
+
+# ---------------------------------------------------------------- sitemap / robots
+
+def discover(site):
+    rels = []
+    for root, dirs, files in os.walk(site):
+        dirs[:] = [d for d in dirs if d not in ("img", "fonts", "tools", "docs", ".git", "audio")]
+        for f in files:
+            if f.endswith(".html"):
+                rel = os.path.relpath(os.path.join(root, f), site).replace(os.sep, "/")
+                rels.append(rel)
+    rels.sort()
+    return rels
+
+
+def write_sitemaps(site, cfg, base, pages):
+    indexable = [
+        p for p in pages
+        if not cfg["pages"].get(p.rel, {}).get("robots", "").startswith("noindex")
+    ]
+    dates = [p.date_published[:10] for p in pages if p.date_published]
+    newest = max(dates) if dates else datetime.now().strftime("%Y-%m-%d")
+
+    rows = []
+    for p in sorted(indexable, key=lambda x: x.url):
+        lastmod = (p.date_published or newest)[:10]
+        img = ""
+        if p.is_article and p.images:
+            img = (
+                "<image:image><image:loc>"
+                + p.images[0]
+                + "</image:loc><image:title>"
+                + escape(p.headline)
+                + "</image:title></image:image>"
+            )
+        rows.append(
+            f"  <url><loc>{p.url}</loc><lastmod>{lastmod}</lastmod>{img}</url>"
+        )
+    sm = (
+        '<?xml version="1.0" encoding="UTF-8"?>\n'
+        '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"\n'
+        '        xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">\n'
+        + "\n".join(rows)
+        + "\n</urlset>\n"
+    )
+    write(os.path.join(site, "sitemap.xml"), sm)
+
+    # خريطة أخبار: آخر 48 ساعة من أحدث نشر
+    from datetime import timedelta
+    try:
+        cutoff = datetime.strptime(newest, "%Y-%m-%d") - timedelta(days=2)
+    except ValueError:
+        cutoff = None
+    news_rows = []
+    for p in pages:
+        if not p.is_article or not p.date_published:
+            continue
+        try:
+            d = datetime.strptime(p.date_published[:10], "%Y-%m-%d")
+        except ValueError:
+            continue
+        if cutoff and d < cutoff:
+            continue
+        news_rows.append(
+            "  <url><loc>{loc}</loc><news:news><news:publication>"
+            "<news:name>{name}</news:name><news:language>ar</news:language>"
+            "</news:publication><news:publication_date>{date}</news:publication_date>"
+            "<news:title>{title}</news:title></news:news></url>".format(
+                loc=p.url,
+                name=escape(cfg["site"]["name"]),
+                date=p.date_published,
+                title=escape(p.headline),
+            )
+        )
+    if news_rows:
+        write(
+            os.path.join(site, "news-sitemap.xml"),
+            '<?xml version="1.0" encoding="UTF-8"?>\n'
+            '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"\n'
+            '        xmlns:news="http://www.google.com/schemas/sitemap-news/0.9">\n'
+            + "\n".join(news_rows)
+            + "\n</urlset>\n",
+        )
+
+    robots = (
+        "User-agent: *\n"
+        "Allow: /\n"
+        "Disallow: /search.html\n"
+        "\n"
+        f"Sitemap: {base}sitemap.xml\n"
+        + (f"Sitemap: {base}news-sitemap.xml\n" if news_rows else "")
+    )
+    write(os.path.join(site, "robots.txt"), robots)
+    print(f"  · sitemap: {len(rows)} صفحة · news: {len(news_rows)} · robots.txt")
+    return newest
+
+
+def escape(text):
+    return (
+        (text or "")
+        .replace("&", "&amp;")
+        .replace("<", "&lt;")
+        .replace(">", "&gt;")
+        .replace('"', "&quot;")
+    )
+
+
+def rebase_feed(site, base):
+    """الـRSS لسه بيشاور على الدومين القديم — بنصلحه بنفس الأساس."""
+    path = os.path.join(site, "feed.xml")
+    if not os.path.exists(path):
+        return False
+    xml = read(path)
+    new = xml
+    bare_new = base.split("://", 1)[1].rstrip("/")
+    for bare_old in ("ala-ras-kol-daqiqa.com", "msalah3003-blip.github.io/ala-ras-kol-daqiqa"):
+        if bare_old != bare_new:
+            new = new.replace(bare_old, bare_new)
+    if new != xml:
+        write(path, new)
+        print("  · feed.xml اتصحّح على الأساس الحالي")
+        return True
+    return False
+
+
+def strict_report(pages, cfg, base, site):
+    """فحص كل مقال: (مشاكل توقف النشر، تحذيرات)."""
+    problems = []
+    warnings = []
+    for p in pages:
+        if not p.is_article:
+            continue
+        slug = p.rel.split("/")[0]
+        if not re.fullmatch(r"[a-z0-9-]+", slug):
+            problems.append(f"{p.rel}: اسم المجلد مش نضيف (حروف إنجليزي صغيرة وأرقام وشرطات بس)")
+        if not p.dek:
+            problems.append(f"{p.rel}: مفيش مقدمة (p.dek) — منها بيتكتب الوصف")
+        if not p.date_published:
+            problems.append(f"{p.rel}: مفيش datePublished في البيانات المنظّمة")
+        if not p.section:
+            problems.append(f"{p.rel}: مفيش قسم (kicker)")
+        if len(p.sources) < 2:
+            problems.append(f"{p.rel}: مصادر أقل من اتنين ({len(p.sources)})")
+        if not p.images:
+            warnings.append(f"{p.rel}: مفيش صورة — مسموح، بس أقل قوة في نتائج البحث")
+        else:
+            local = p.images[0][len(base):] if p.images[0].startswith(base) else p.images[0].lstrip("/")
+            if not os.path.exists(os.path.join(site, local)):
+                problems.append(f"{p.rel}: الصورة المشار إليها مش موجودة على القرص ({local})")
+        og = p.og_image(cfg)
+        if not os.path.exists(os.path.join(site, og)):
+            problems.append(f"{p.rel}: صورة المشاركة مش موجودة ({og})")
+        t, d = p.seo_title(cfg), p.seo_description(cfg)
+        if len(t) > 70:
+            problems.append(f"{p.rel}: العنوان {len(t)} حرف (الحد 70)")
+        if len(d) < 80:
+            problems.append(f"{p.rel}: الوصف {len(d)} حرف — قصير")
+    return problems, warnings
+
+
+def write_stamp(site, base, pages, path):
+    import hashlib
+
+    newest = max([p.date_published[:10] for p in pages if p.date_published] or [""])
+    stamp = {"built_at": newest or "static", "base_url": base, "pages": {}}
+    for p in pages:
+        with open(p.path, "rb") as f:
+            stamp["pages"][p.rel] = hashlib.sha256(f.read()).hexdigest()
+    with open(path, "w", encoding="utf-8") as f:
+        json.dump(stamp, f, ensure_ascii=False, indent=1)
+    print(f"  · بصمة البناء: {len(stamp['pages'])} صفحة → {os.path.basename(path)}")
+
+
+def ensure_og_images(site):
+    try:
+        from PIL import Image
+    except ImportError:
+        print("  ! PIL مش موجود — ما قدرتش أبني صور og", file=sys.stderr)
+        return 0
+    out = os.path.join(site, "img", "og")
+    os.makedirs(out, exist_ok=True)
+    made = 0
+    # بنجمّع المتاح لكل slug وناخد أكبر عرض موجود — مصدر أصغر من 1200 مش هيمنع صورة المشاركة
+    best = {}
+    for f in sorted(os.listdir(os.path.join(site, "img"))):
+        m = re.fullmatch(r"(.+)-(1200|800|400)\.webp", f)
+        if not m:
+            continue
+        slug, w = m.group(1), int(m.group(2))
+        if slug not in best or w > best[slug][0]:
+            best[slug] = (w, f)
+    for slug, (w, f) in sorted(best.items()):
+        src = os.path.join(site, "img", f)
+        dst = os.path.join(out, slug + ".jpg")
+        if os.path.exists(dst) and os.path.getmtime(dst) >= os.path.getmtime(src):
+            continue
+        im = Image.open(src).convert("RGB")
+        w, h = im.size
+        target_ratio = 1200 / 630
+        if w / h > target_ratio:
+            new_w = int(h * target_ratio)
+            left = (w - new_w) // 2
+            im = im.crop((left, 0, left + new_w, h))
+        else:
+            new_h = int(w / target_ratio)
+            top = int((h - new_h) * 0.35)
+            im = im.crop((0, top, w, top + new_h))
+        im = im.resize((1200, 630), Image.LANCZOS)
+        im.save(dst, "JPEG", quality=82, optimize=True, progressive=True)
+        made += 1
+    if made:
+        print(f"  · صور og اتبنت: {made}")
+    return made
+
+
+# ---------------------------------------------------------------- main
 
 def main():
-    ap_check = '--check' in sys.argv
-    if not ap_check:
-        print(__doc__)
-        return 0
-    import glob
-    import re
-    css = open(os.path.join(R.__dict__.get('SITE', '.') if False else
-                            os.path.join(os.path.dirname(HERE), 'src', 'design', 'style.css')),
-               encoding='utf-8').read() if os.path.exists(
-        os.path.join(os.path.dirname(HERE), 'src', 'design', 'style.css')) else ''
-    if not css:
-        print('no src/design/style.css to check against')
-        return 2
-    design = set(re.findall(r'\.([a-zA-Z][\w-]*)', css))
-    extra = os.path.join(os.path.dirname(HERE), 'src', 'design', 'ala-extra.css')
-    if os.path.exists(extra):
-        design |= set(re.findall(r'\.([a-zA-Z][\w-]*)', open(extra, encoding='utf-8').read()))
-    used = set()
-    for f in glob.glob(os.path.join(os.path.dirname(HERE), 'site', '**', '*.html'), recursive=True):
-        for m in re.findall(r'class="([^"]+)"', open(f, encoding='utf-8').read()):
-            used |= set(m.split())
-    miss = sorted(used - design)
-    print('classes used: %d · missing from stylesheet: %d' % (len(used), len(miss)))
-    for c in miss:
-        print('  ✗ .%s' % c)
-    return 1 if miss else 0
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--site", required=True)
+    ap.add_argument("--base-url", required=True)
+    ap.add_argument("--config", default=os.path.join(HERE, "seo.json"))
+    ap.add_argument("--compose", action="store_true")
+    ap.add_argument("--no-og", action="store_true")
+    ap.add_argument("--strict", action="store_true", help="يفشل لو مقال ناقصه حاجة أساسية")
+    ap.add_argument("--stamp", default=None, help="مكان ملف بصمة البناء (افتراضي: جنب فولدر الموقع)")
+    args = ap.parse_args()
+
+    site = os.path.abspath(args.site)
+    base = args.base_url.rstrip("/") + "/"
+    cfg = json.loads(read(args.config))
+
+    if args.compose:
+        print("· بناء صفحات ثابتة:")
+        compose_pages(site, cfg)
+
+    pages = [Page(site, rel, base) for rel in discover(site)]
+    print(f"· {len(pages)} صفحة، الأساس: {base}")
+
+    changed = sum(1 for p in pages if patch_page(p, cfg, base))
+    print(f"  · اتعدّل الـhead في {changed} صفحة")
+
+    fill_author_list(site, cfg, base)
+    newest = write_sitemaps(site, cfg, base, pages)
+    rebase_feed(site, base)
+    if not args.no_og:
+        ensure_og_images(site)
+
+    if not os.path.exists(os.path.join(site, cfg["site"]["logo"])):
+        print(f"  ! {cfg['site']['logo']} مش موجود — شغّل make_brand_assets.sh", file=sys.stderr)
+
+    stamp_path = args.stamp or os.path.join(os.path.dirname(site), ".seo-stamp.json")
+    write_stamp(site, base, pages, stamp_path)
+
+    if args.strict:
+        problems, warnings = strict_report(pages, cfg, base, site)
+        if warnings:
+            print("\n· تحذيرات (مش بتوقف النشر):")
+            for w in warnings:
+                print("   - " + w)
+        if problems:
+            print("\n✗ المقالات دي مش جاهزة للنشر:")
+            for pr in problems:
+                print("   - " + pr)
+            sys.exit(1)
+        print("  ✓ كل المقالات عدّت الفحص الصارم")
+
+    # تقرير سريع
+    print("\n· عيّنة:")
+    for p in pages[:3]:
+        print(f"  {p.rel} | {len(p.seo_title(cfg))} حرف عنوان | {len(p.seo_description(cfg))} وصف")
+    print(f"\n· أحدث نشر: {newest}")
 
 
-if __name__ == '__main__':
-    raise SystemExit(main())
+if __name__ == "__main__":
+    main()
