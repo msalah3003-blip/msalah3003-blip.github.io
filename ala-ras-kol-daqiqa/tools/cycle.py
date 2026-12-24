@@ -152,6 +152,7 @@ def main():
 
     if not args.verify_only:
         step("تجميع السجلات", f"{PY} tools/from_editorial.py")
+        step("فحص الاقتباس", f"{PY} tools/quotecheck.py")
         step("بوّابة الاقتباس", f"{PY} tools/gate_quotes.py")
         step("بوّابة الصور", f"{PY} tools/gate_images.py")
         step("بوّابة الطول", f"{PY} tools/gate_depth.py")

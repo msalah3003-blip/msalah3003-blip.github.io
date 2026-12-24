@@ -10,6 +10,16 @@
 set -u
 cd "$(dirname "$0")/.." || exit 1
 
+mapf=""
+prev=""
+for a in "$@"; do
+  if [ "$prev" = "--map-file" ]; then mapf="$a"; fi
+  prev="$a"
+done
+# ملف حكم الاقتباس بيتدفع مع كل دفعة: الحكم القديم على سجل اتصلّح هو اللي حبس خبر طول اليوم
+if [ -n "$mapf" ] && [ -f data/quote-audit.json ] && ! grep -q "quote-audit.json" "$mapf"; then
+  echo "data/quote-audit.json=ala-ras-kol-daqiqa/data/quote-audit.json" >> "$mapf"
+fi
 out="$(python3 tools/push_tree.py "$@")"
 echo "$out"
 
