@@ -17,6 +17,7 @@ import urllib.error
 import urllib.request
 from concurrent.futures import ThreadPoolExecutor
 
+AUTHOR = {"name": "عالم واحد", "email": "349231611+msalah3003-blip@users.noreply.github.com"}
 OWNER = "msalah3003-blip"
 REPO = "msalah3003-blip.github.io"
 BRANCH = "main"
@@ -116,8 +117,11 @@ def main():
         if st != 201:
             print("tree failed", st, tree.get("message"))
             return 1
+        # الهوية: الاسم زي ما هو، والبريد noreply بتاع GitHub — عنوانه الشخصي ما يبقاش مؤلف
+        # كوميتات في مستودع عام.
         st, new = call("POST", "/git/commits", token,
-                       {"message": args.message, "tree": tree["sha"], "parents": [base_commit]})
+                       {"message": args.message, "tree": tree["sha"], "parents": [base_commit],
+                        "author": AUTHOR, "committer": AUTHOR})
         if st != 201:
             print("commit failed", st, new.get("message"))
             return 1
