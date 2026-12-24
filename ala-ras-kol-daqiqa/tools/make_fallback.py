@@ -13,7 +13,9 @@ import os
 import subprocess
 import tempfile
 
-from PIL import Image
+# Pillow is only needed when the panel actually has to be drawn. The Action runs
+# on a bare python3, so importing it here would fail the whole build even when
+# the panel files are already committed. Imported lazily inside main().
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
@@ -78,6 +80,11 @@ def main():
                    capture_output=True, timeout=120)
     if not os.path.exists(png):
         print("  ! فشل رسم اللوحة")
+        return 1
+    try:
+        from PIL import Image
+    except ImportError:
+        print("  ! مفيش Pillow — مش هينفع أولّد اللوحة")
         return 1
     im = Image.open(png).convert("RGB")
     for w in (1200, 800, 400):

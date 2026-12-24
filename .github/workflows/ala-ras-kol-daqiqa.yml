@@ -29,6 +29,11 @@ jobs:
         with:
           fetch-depth: 0
 
+      - name: Layer dependencies
+        # الطبقات (كروت المشاركة + إعادة كتابة الـhead) محتاجة bs4 وPillow.
+        # صورة الـrunner مفيهاش الاتنين، والخطوة دي بتسيب gen.py وعقده زي ما هو.
+        run: python3 -m pip install --quiet --disable-pip-version-check beautifulsoup4 pillow
+
       - name: Gate every candidate, then build what passes
         run: |
           python3 ala-ras-kol-daqiqa/gen.py all --feed data/trends/latest.json

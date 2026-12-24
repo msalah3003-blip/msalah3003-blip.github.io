@@ -2129,6 +2129,9 @@ def run_layers(site_dir):
         tail = "\n".join((r.stdout or "").strip().splitlines()[-8:])
         print("[layers:%s] %s\n%s" % (name, "ok" if r.returncode == 0 else "FAILED", tail))
         if r.returncode != 0:
+            err = "\n".join((r.stderr or "").strip().splitlines()[-12:])
+            if err:
+                print("[layers:%s] stderr:\n%s" % (name, err))
             sys.exit("layer %s failed — not publishing" % name)
 
 
