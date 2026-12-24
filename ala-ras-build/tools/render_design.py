@@ -160,14 +160,16 @@ def footer(prefix, present=None):
             f'<div><h4>التحرير</h4><ul>'
             f'<li>تصحيحات: <a href="{prefix}contact.html">صفحة التواصل</a></li>'
             f'<li>الصور بترخيص حر أو مولّدة ومكتوب عليها</li>'
-            f'<li>مفيش أدوات تتبّع للزوار</li></ul></div></div>'
+            f'<li>عدّاد زيارات مجمّع بدون كوكيز (GoatCounter)</li></ul></div></div>'
             f'<div class="fbottom"><span>© {datetime.now(CAIRO).year} {SITE_NAME} — كل الحقوق محفوظة</span>'
-            f'<span>الصفحات ثابتة، مفيش تسجيل دخول، ومفيش تتبّع للزوار</span>'
+            f'<span>الصفحات ثابتة، مفيش تسجيل دخول، والعدّاد بدون كوكيز أو تعريف شخصي</span>'
             f'<span class="mail"><a href="{prefix}contact.html">تواصل مع التحرير</a></span>'
             f'</div></div></footer>'
             f'<div class="toast" id="toast" role="status" aria-live="polite"></div>'
             f'<script src="{prefix}app.js" defer></script>'
-            f'<script src="{prefix}motion.js" defer></script></body></html>')
+            f'<script src="{prefix}motion.js" defer></script>'
+            f'<script data-goatcounter="https://alasrkol-daqiqa.goatcounter.com/count"'
+            f' async src="//gc.zgo.at/count.js"></script></body></html>')
 
 
 # ------------------------------------------------------------------ pictures
