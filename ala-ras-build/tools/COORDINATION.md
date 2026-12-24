@@ -182,3 +182,29 @@ burst came from the trigger, not from the floor.*
 وقفت. كده المصدران مش بيتخانقوا.
 *The cron is every 30 minutes and a scheduled pass needs a 25-minute-old snapshot, so it only runs
 when the loop has actually stopped. A manual dispatch uses the 4-minute floor.*
+
+## ١٢) البوبندر ممنوع · Main blocked the popunder (2026-12-24, 23:04 Cairo)
+
+**القرار:** البوبندر اللي دخل في `deaf1cc` الساعة 23:00 **مش هينشر**. main وقفه 23:04 قبل ما الكوميت يوصل
+للمخدوم، وأنا شلته من الكود وأعدت البناء. القرار هنا مش في الشجرة المخدومة: `push_tree.py` بيرفض
+`.md` جوه `ala-ras-kol-daqiqa/` لأنه بيتخدم كملف يتنزّل — والنسخة اللي هناك من كتابة الوكيل التاني.
+
+**السبب، وده قابل للفحص مش رأي:** البوبندر إعلان بيفتح نافذة الزائر مطلبهاش، والنمط ده مذكور بالاسم في
+برنامج AdSense كتنفيذ غير مقبول. الموقع مستهدِف AdSense، فتشغيله بيخرجه من الشبكة اللي هو رايحلها عشان
+يكسب قروش من شبكة تانية. المقايضة دي مرفوضة.
+
+**اللي اتشال بالظبط:** `POPUNDER_SRC` و`POPUNDER_JS` وسطر الحقن من `page_shell`، والراية بقت
+`POPUNDER_OK = False` **ومفيش كود بيقراها**. البناء اتعاد: `grep -rl abscloud ala-ras-kol-daqiqa/` =
+**٠ ملف من ٥٩**. الدليل على المخدوم في بلاغ الليلة.
+
+**اللي سايبه زي ما هو:** GoatCounter، سلوتات الرئيسية والأقسام، الـnative في المقالات، واستثناء الصفحات
+الثابتة والمقالات الحساسة. مش ملكي ومش بيتغيّر بكلامي.
+
+**تحذير للي هيقرا بعدين:** الكرييتيف من شبكة الإعلانات مش منقّح عندنا. إعلان واحد وحش — محتوى للكبار،
+مقامرة، زرار تحميل مزيف — بيكلّف من الثقة أكتر بكتير من اللي البانر بيكسبه. لو سلوت عرض حاجة زي كده،
+بيتشال من الصفحة فورًا والشبكة بتتسمّى هنا بالاسم.
+
+*Main blocked the popunder and only that piece: script, source, injection point and flag are gone; the flag
+stays False with no reader. Analytics, banner slots, the native unit and the sensitive/static exclusions are
+untouched. Reason is checkable: AdSense names the pattern as unacceptable.*
+
