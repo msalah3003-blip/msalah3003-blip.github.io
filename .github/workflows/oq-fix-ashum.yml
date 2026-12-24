@@ -38,8 +38,8 @@ jobs:
           for f in $(ls data/oq2/inbox/*.json | sort); do
             python3 .github/patches/oq_apply2.py "$f" || { echo "::warning::spec $f failed"; continue; }
             if [ -z "$(git status --porcelain)" ]; then echo "nothing changed for $f"; continue; fi
-            git add -A
-            git commit -m "articles: $(basename "$f" .json) - standards fixes"
+            git add -A -- . ':(exclude)ala-ras-kol-daqiqa'
+            git diff --cached --quiet || git commit -m "articles: $(basename "$f" .json) - standards fixes"
             pushed=0
             for i in 1 2 3 4; do
               git pull --rebase --autostash origin main >/dev/null 2>&1 || true

@@ -57,7 +57,7 @@ jobs:
           # push never touches a workflow file (GITHUB_TOKEN may not do that). Rebase first: the publishing
           # line commits to main while this runs, and a force push would drop its records.
           git checkout -B main
-          git add -A
-          git commit -m "money screen: compact header, shorter tab labels, drop dead mbCard"
+          git add -A -- . ':(exclude)ala-ras-kol-daqiqa'
+          git diff --cached --quiet || git commit -m "money screen: compact header, shorter tab labels, drop dead mbCard"
           git pull --rebase origin main || true
           git push origin main

@@ -80,7 +80,7 @@ jobs:
           git config user.name "money-page ci"
           git config user.email "ci@users.noreply.github.com"
           git checkout -B main
-          git add -A
-          git commit -m "money screen: no hardcoded verification date, every source visible, stateText shown"
+          git add -A -- . ':(exclude)ala-ras-kol-daqiqa'
+          git diff --cached --quiet || git commit -m "money screen: no hardcoded verification date, every source visible, stateText shown"
           git pull --rebase origin main || true
           git push origin main

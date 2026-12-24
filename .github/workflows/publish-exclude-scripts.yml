@@ -49,8 +49,8 @@ jobs:
           set -e
           git config user.name "construction ci"
           git config user.email "ci@users.noreply.github.com"
-          git add -A
-          git commit -m "publish: keep the package generators out of the artifact"
+          git add -A -- . ':(exclude)ala-ras-kol-daqiqa'
+          git diff --cached --quiet || git commit -m "publish: keep the package generators out of the artifact"
           for i in 1 2 3 4 5; do
             git pull --rebase origin main || true
             if git push origin HEAD:main; then echo "pushed on attempt $i"; break; fi

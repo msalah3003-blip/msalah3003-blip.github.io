@@ -86,8 +86,8 @@ jobs:
           set -e
           git config user.name "vault ci"
           git config user.email "ci@users.noreply.github.com"
-          git add -A
-          git commit -m "accounts screen: the vault file's numbers, and «مش معروف» for what it does not know"
+          git add -A -- . ':(exclude)ala-ras-kol-daqiqa'
+          git diff --cached --quiet || git commit -m "accounts screen: the vault file's numbers, and «مش معروف» for what it does not know"
           for i in 1 2 3 4 5; do
             git pull --rebase origin main || true
             if git push origin HEAD:main; then echo "pushed on attempt $i"; break; fi

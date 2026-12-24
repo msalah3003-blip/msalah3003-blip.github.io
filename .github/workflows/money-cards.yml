@@ -55,9 +55,9 @@ jobs:
           git config user.name "money-cards ci"
           git config user.email "ci@users.noreply.github.com"
           git checkout -B money-cards
-          git add -A
+          git add -A -- . ':(exclude)ala-ras-kol-daqiqa'
           git status --short
-          git commit -m "money tab: four fields per card, Arabic state, no raw provider reply"
+          git diff --cached --quiet || git commit -m "money tab: four fields per card, Arabic state, no raw provider reply"
           git push -f origin money-cards
           BODY=$(cat <<'EOF'
           Money tab: what a card carries, and in what language.

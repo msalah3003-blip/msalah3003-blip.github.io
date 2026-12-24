@@ -35,6 +35,6 @@ jobs:
           fi
           git config user.name "canon-bot"
           git config user.email "canon-bot@users.noreply.github.com"
-          git add -A
-          git commit -m "canonical: name the page, not its file"
+          git add -A -- . ':(exclude)ala-ras-kol-daqiqa'
+          git diff --cached --quiet || git commit -m "canonical: name the page, not its file"
           git push

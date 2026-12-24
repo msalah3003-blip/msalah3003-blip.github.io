@@ -45,9 +45,9 @@ jobs:
           git config user.name "point22 ci"
           git config user.email "ci@users.noreply.github.com"
           git checkout -B point22
-          git add -A
+          git add -A -- . ':(exclude)ala-ras-kol-daqiqa'
           git status --short
-          git commit -m "point 22: one persistent site WebView, no automatic hand-off, the session kept"
+          git diff --cached --quiet || git commit -m "point 22: one persistent site WebView, no automatic hand-off, the session kept"
           git push -f origin point22
           BODY=$(cat <<'EOF'
           Point 22: his sites open inside the app, signed in, and the session is still there next time.
