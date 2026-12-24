@@ -255,3 +255,13 @@ def tier(item):
 - الدالة موجودة أصلاً في `trends-publish.py`، فالتعديل محدود.
 - الأثر صغير: **4/47** من الفيد الحالي في النطاقين دول.
 - والـ`tier` يتصنّف على `published_at` **وحده**، مش `story_age_hours`.
+
+### ٧. `robots.txt` — سايت ماب «على رأس كل دقيقة» (بموافقة محمد، 19:52)
+
+`robots.txt` في **جذر الدومين** كان فيه ٣١ سايت ماب ومش فيهم `ala-ras-kol-daqiqa`. وجوجل بيقرا `robots.txt` من الجذر بس، فـ`/ala-ras-kol-daqiqa/robots.txt` مش مرئي له أصلاً. اتضاف سطر واحد:
+
+```
+Sitemap: https://msalah3003-blip.github.io/ala-ras-kol-daqiqa/sitemap.xml
+```
+
+النتيجة: **٣٢** سطر `Sitemap:`، والملف لسه بيرجع ٢٠٠. الباقي زي ما هو.
