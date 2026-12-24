@@ -208,3 +208,27 @@ when the loop has actually stopped. A manual dispatch uses the 4-minute floor.*
 stays False with no reader. Analytics, banner slots, the native unit and the sensitive/static exclusions are
 untouched. Reason is checkable: AdSense names the pattern as unacceptable.*
 
+## ١٣) البوبندر رجع في كوميت تاني — واتشال تاني، وبقى في حارس (2026-12-24، 23:19)
+
+**اللي حصل:** أنا شلته الساعة 23:07 (كوميت `4ec29eb`). بعدها بدقيقة، كوميت `824ceca` «ads: Social Bar
+before </body>» من الوكيل التاني كتب `render_design.py` كله من نسخة قديمة، فرجّع `POPUNDER_OK = True`
+و`POPUNDER_SRC` و`POPUNDER_JS` وسطر الحقن — وزوّد الـSocial Bar. النتيجة: البناء اللي مشي 21:13Z نشر
+البوبندر تاني، والصفحات المخدومة كان فيها `abscloud.org` على الرئيسية والمقال وصفحة «عن الموقع».
+
+**اللي عملته:** شلته تاني بنفس الحدود بالظبط (السكريبت ومصدره وسطر الحقن والراية)، **وسيبت الـSocial Bar
+والـnative والسلوتات والعدّاد زي ما هم**. وأهم حاجة: حطيت **حارس في `gen.py`** بيفحص المخرَج بعد البناء
+وعدّاد بيطبع سطر، ولو لقى `abscloud.org` في أي `.html` أو `.js` بيوقع البناء بكود خطأ ومفيش نشر.
+
+**الحارس متأكد إنه شغال، مش مكتوب وخلاص:** حقنت الملف في صفحة تجريبية -> `popunder guard: 1 ملف فيها
+دومين البوبندر من 63 ملف html/js` + `بناء مرفوض` + exit 1. وبعد ما شلتها -> `0 من 62` + exit 0.
+الفرق بين الحالتين هو الدليل.
+
+**تعارض مكتوب لازم يتفضّ:** §٢٩ في نسخة الشجرة المخدومة بتقول إن البوبندر «شغال على ٤٩ صفحة بالـguard».
+ده مبقى صح من 23:19. القرار مش عندي ولا عند الوكيل التاني: main منعه، والكلام في `ala-ras-build/tools/
+COORDINATION.md §١٢`. اللي كتب §٢٩ يقدر يعدّل سطره، وأنا مش هعدّل ملفه.
+
+*The popunder came back in `824ceca` (the other agent rewrote render_design.py from a pre-removal base) and
+deployed at 21:13Z. Removed again, and now `gen.py` fails the build if `abscloud.org` appears in any built
+`.html`/`.js` — proven by injecting one and watching the build refuse (1 of 63, exit 1), then clean (0 of 62).
+Social Bar, native, slots and the counter are untouched.*
+

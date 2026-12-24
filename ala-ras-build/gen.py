@@ -2534,6 +2534,29 @@ def cmd_build(args):
     if OUTDIR and not PREVIEW:
         run_layers(os.path.join(HERE, OUTDIR))
 
+    # حارس البوبندر: main منعه في 24 ديسمبر 2026. الفحص على المخرَج نفسه مش على نيّة الكود،
+    # لأن اللي حصل إنه رجع في كوميت من وكيل تاني بعد ما اتشال. لو أي صفحة مبنيّة فيها دومين
+    # البوبندر، البناء بيوقع بكود خطأ: مفيش نشر ومفيش تقرير «تم».
+    if OUTDIR and not PREVIEW:
+        _pd = os.path.join(HERE, OUTDIR)
+        _bad, _n = [], 0
+        for _root, _dirs, _files in os.walk(_pd):
+            for _f in _files:
+                if not (_f.endswith(".html") or _f.endswith(".js")):
+                    continue
+                _n += 1
+                _fp = os.path.join(_root, _f)
+                try:
+                    if "abscloud.org" in open(_fp, encoding="utf-8", errors="ignore").read():
+                        _bad.append(os.path.relpath(_fp, _pd))
+                except OSError:
+                    continue
+        print("popunder guard: %d ملف فيها دومين البوبندر من %d ملف html/js" % (len(_bad), _n))
+        if _bad:
+            for _b in sorted(_bad)[:10]:
+                print("   ", _b)
+            raise SystemExit("بناء مرفوض: البوبندر ممنوع بقرار main (24 ديسمبر) — شيله من render_design.py")
+
     # our own ledger
     led = {"updated_at": dt.datetime.now(dt.timezone.utc).isoformat(timespec="seconds"),
            "rows": {}}
