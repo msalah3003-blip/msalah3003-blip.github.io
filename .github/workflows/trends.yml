@@ -104,9 +104,16 @@ on:
   # 2026-12-21T08:05Z): publishing produced 7 runs in 9.5 hours, about one every eighty minutes, so the
   # trigger is back on publishing alone. The gate job still decides whether a wake-up earns a build, so
   # this changes when the line is asked, not how often it builds.
-  workflow_run:
-    workflows: ["publishing"]
-    types: [completed]
+  # REMOVED 2026-12-24: workflow_run on publishing. Measured on that evening: four trigger sources
+  # (this workflow's own cron, push, workflow_run on publishing, and the new trends-clock dispatch)
+  # were all asking one concurrency group for a build, and GitHub keeps one running and one PENDING
+  # run per group - so every new ask cancelled the pending one. Between 16:00Z and 16:16Z eleven runs
+  # were created and eight of them were cancelled, including a dispatch from the clock that was the
+  # one ask that had actually checked the feed's age first. The clock is the clock now: it reads the
+  # published feed, checks that no build is running, and dispatches only when the feed is worth a
+  # build. The push trigger stays as the safety net. The `if:` conditions below still name
+  # workflow_run; they can never be true now, and they are left in place so the reasoning stays
+  # readable rather than being rewritten into a shape nobody can follow.
   workflow_dispatch: {}
 
 permissions:
