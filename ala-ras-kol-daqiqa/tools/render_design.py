@@ -1,0 +1,655 @@
+#!/usr/bin/env python3
+# -*- coding: utf-8 -*-
+"""render_design.py — الصفحات على نظام التصميم الكامل، مش على قوالبه القديمة.
+
+الحقيقة اللي الملف ده موجود عشانها: الستايل شيت بتاع التصميم هو التخطيط، مش سكين فوق ماركب تاني.
+كل كلاس بيطلع من هنا موجود في style.css بتاع التصميم (wrap, mast, nav, cover, card, sechead, log,
+plate, ahead, abody, prose, pull, aside, srcs, seclist, sres ...)، والقوالب القديمة (render.py)
+تفضل موجودة للرجوع وللـfeed، ومش بتتنادى على صفحات.
+
+اللي بنضيفه فوق التصميم — ومفيش غيره — في ala-extra.css: مساحة الإعلان، تنبيه الصفحة الحساسة،
+وسطر «صورة مولّدة» تحت الصورة المولّدة. تلات حاجات، مش تخطيط.
+
+    python3 tools/render_design.py --check      # كل كلاس في المخرَج موجود في الستايل شيت؟
+"""
+import json
+import os
+import sys
+from datetime import datetime
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+if HERE not in sys.path:
+    sys.path.insert(0, HERE)
+
+import render as R  # noqa: E402  (helpers: esc, attr, dt, date_ar, ...)
+
+esc, attr = R.esc, R.attr
+dt, date_ar, day_ar, time_ar = R.dt, R.date_ar, R.day_ar, R.time_ar
+n_src, read_time, srcset = R.n_src, R.read_time, R.srcset
+has_image, img_tag, wmask = R.has_image, R.img_tag, R.wmask
+SECTIONS, SECKEY, SECINTRO = R.SECTIONS, R.SECKEY, R.SECINTRO
+SITE_NAME, TAGLINE, BASE, CAIRO = R.SITE_NAME, R.TAGLINE, R.BASE, R.CAIRO
+
+GEN_LABEL = 'صورة مولّدة بالذكاء الاصطناعي — ليست صورة للحدث'
+
+MARK = ('<svg class="mark" viewBox="0 0 24 24" aria-hidden="true" focusable="false">'
+        '<path class="arc" pathLength="1" d="M14.91 4.01A8.5 8.5 0 1 1 9.09 4.01" fill="none" '
+        'stroke="currentColor" stroke-width="1.35" stroke-linecap="round"/>'
+        '<g class="hand"><path class="stem" pathLength="1" d="M12 12.4V7.2" fill="none" '
+        'stroke="currentColor" stroke-width="1.35" stroke-linecap="round"/>'
+        '<circle class="cap" cx="12" cy="4.55" r="1.95" fill="currentColor"/></g></svg>')
+
+THEME_BTN = ('<button class="themebtn" type="button" id="themebtn" aria-label="تبديل الوضع الليلي" '
+             'aria-pressed="false">'
+             '<svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" '
+             'aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.6v2.2M12 19.2v2.2'
+             'M2.6 12h2.2M19.2 12h2.2M5.4 5.4l1.6 1.6M17 17l1.6 1.6M18.6 5.4L17 7M7 17l-1.6 1.6" '
+             'stroke-linecap="round"/></svg>'
+             '<svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" '
+             'aria-hidden="true"><path d="M20 14.5A8.2 8.2 0 019.5 4a8.5 8.5 0 1010.5 10.5z" '
+             'stroke-linejoin="round"/></svg></button>')
+
+SEARCH_ICON = ('<a class="icon" href="{p}search.html" aria-label="بحث في الموقع">'
+               '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" '
+               'stroke-width="1.8"><circle cx="11" cy="11" r="7"/>'
+               '<path d="M20 20l-4.3-4.3" stroke-linecap="round"/></svg></a>')
+
+
+# ------------------------------------------------------------------ chrome
+
+def head(prefix, title, desc, ld=None, extra=''):
+    add = ('<meta content="#f8f5ee" name="theme-color"/>'
+           f'<link as="font" crossorigin="" href="{prefix}fonts/naskh-ar-400.woff2" rel="preload" type="font/woff2"/>'
+           f'<link href="{prefix}ala-extra.css" rel="stylesheet"/>' + extra)
+    return R.head(prefix, title, desc, ld, add)
+
+
+def top(prefix, today):
+    return (f'<div class="top"><div class="wrap">'
+            f'<span class="date"><b>{day_ar(today)}</b>'
+            f'<span class="dot"></span>القاهرة</span>'
+            f'<nav class="nav-mini" aria-label="روابط الموقع">'
+            f'<a href="{prefix}search.html">بحث</a>'
+            f'<a class="hidesm" href="{prefix}about.html">عن الموقع</a>'
+            f'<a class="hidesm" href="{prefix}data.html">أرقام التحرير</a>'
+            f'<a href="{prefix}feed.xml">RSS</a></nav></div></div>')
+
+
+def mast(prefix, today, count, small=False):
+    words = ''.join(
+        f'<span class="w" style="--w:{i}"><span class="wi">{w}</span></span>' + (' ' if i < 3 else '')
+        for i, w in enumerate(SITE_NAME.split()))
+    cls = 'mast small' if small else 'mast'
+    return (f'<header class="{cls}"><div class="wrap"><div class="inner">'
+            f'<div class="side r"><b>صحيفة مستقلة</b>الخبر بمصادره<br>والزاوية عندنا</div>'
+            f'<a aria-label="{SITE_NAME} — الصفحة الرئيسية" class="brand" href="{prefix}index.html">'
+            f'{MARK}<span class="word">{words}<span aria-hidden="true" class="dot"></span></span></a>'
+            f'<div class="side l"><b>عدد {day_ar(today).split()[0]}</b>'
+            f'آخر تحديث {time_ar(datetime.now(CAIRO))}</div>'
+            f'<p class="tag">كل حدث يستاهل صفحة: الخبر بالعربي، بمصادره، وزاويتنا</p>'
+            f'<p class="edition">{MARK}<span><b>{count} صفحة</b> في هذا العدد</span>'
+            f'<span>القاهرة</span><span>يوميّاً</span></p>'
+            f'<div class="rule2"></div></div></div></header>')
+
+
+def nav(prefix, active='', present=None):
+    links = [f'<a class="s" href="{prefix}index.html" style="--i:0">الرئيسية</a>']
+    for i, (name, key) in enumerate(SECTIONS, 1):
+        if present is not None and name not in present:
+            continue
+        cur = ' aria-current="page"' if name == active else ''
+        links.append(f'<a class="s"{cur} href="{prefix}qism/{key}/index.html" style="--i:{i}">{name}</a>')
+    return (f'<nav aria-label="الأقسام" class="nav"><div class="wrap">' + ''.join(links)
+            + f'<span class="grow">{THEME_BTN}{SEARCH_ICON.format(p=prefix)}</span></div></nav>')
+
+
+def footer(prefix):
+    secs = ''.join(f'<li><a href="{prefix}qism/{k}/index.html">{n}</a></li>' for n, k in SECTIONS)
+    return (f'</main><footer><div class="wrap"><div class="fgrid">'
+            f'<div><a class="fbrand" href="{prefix}index.html">{SITE_NAME}'
+            f'<span aria-hidden="true" class="dot"></span></a>'
+            f'<p>صفحة لكل حدث يستاهل، مش لكل خبر. كل صفحة بتتنشر بعد بوابة تحريرية: عنوان عربي، '
+            f'مصدرين مستقلين، اقتباس منسوب، وزاوية مكتوبة عندنا. مفيش زاوية = مفيش صفحة.</p></div>'
+            f'<div><h4>الأقسام</h4><ul>{secs}</ul></div>'
+            f'<div><h4>الموقع</h4><ul>'
+            f'<li><a href="{prefix}about.html">عن الموقع وقواعد النشر</a></li>'
+            f'<li><a href="{prefix}privacy.html">الخصوصية والكوكيز</a></li>'
+            f'<li><a href="{prefix}search.html">بحث في الصفحات</a></li>'
+            f'<li><a class="hidesm" href="{prefix}data.html">أرقام التحرير</a></li>'
+            f'<li><a href="{prefix}sitemap.xml">خريطة الموقع</a></li>'
+            f'<li><a href="{prefix}feed.xml">خلاصة RSS</a></li></ul></div>'
+            f'<div><h4>التحرير</h4><ul>'
+            f'<li>تصحيحات: <a href="mailto:m.salah3003@gmail.com">m.salah3003@gmail.com</a></li>'
+            f'<li>الصور منسوبة لناشريها في كل صفحة</li>'
+            f'<li>مفيش أدوات تتبّع للزوار</li></ul></div></div>'
+            f'<div class="fbottom"><span>© {datetime.now(CAIRO).year} {SITE_NAME} — كل الحقوق محفوظة</span>'
+            f'<span>الصفحات ثابتة، مفيش تسجيل دخول، ومفيش جمع لبيانات شخصية</span>'
+            f'<span class="mail"><a href="mailto:m.salah3003@gmail.com">m.salah3003@gmail.com</a></span>'
+            f'</div></div></footer>'
+            f'<div class="toast" id="toast" role="status" aria-live="polite"></div>'
+            f'<script src="{prefix}app.js" defer></script>'
+            f'<script src="{prefix}motion.js" defer></script></body></html>')
+
+
+# ------------------------------------------------------------------ pictures
+
+def is_plate(a):
+    """لوحة مصممة؟ السجل بيقولها في الترخيص، ومحرك السجلات بيقولها في plate."""
+    return bool(a.get('plate')) or 'لوحة مصممة' in (a.get('license') or '')
+
+
+def shot(a, prefix, site, ratio='r32', sizes='(max-width:760px) 100vw, 620px', loading=''):
+    """الصورة في إطار التصميم. المولّدة بتاخد سطرها تحت الصورة في نفس مكان الكريدت."""
+    inner = img_tag(site, a, sizes, prefix, loading)
+    if not has_image(site, a):
+        return ('<div class="shot r32"><div class="genplate" role="img" '
+                'aria-label="لا توجد صورة مرخّصة لهذا الخبر">'
+                '<span class="gmark">ع</span></div></div>')
+    return f'<div class="shot {ratio}">{inner}</div>'
+
+
+def genline(a):
+    return f'<span class="cap gen">{esc(GEN_LABEL)}</span>' if a.get('generated') else ''
+
+
+# ------------------------------------------------------------------ cards & lists
+
+def card(a, prefix, site, i=0):
+    return (f'<article class="card" data-reveal="img" style="--i:{i}">'
+            f'<a class="shotlink" href="{prefix}{a["slug"]}/index.html" tabindex="-1" aria-hidden="true">'
+            f'{shot(a, prefix, site, "r32", "(max-width:720px) 100vw, 380px", "lazy")}</a>'
+            f'<span class="kick">{esc(a["section"])}</span>'
+            f'<h3><a href="{prefix}{a["slug"]}/index.html" '
+            f'style="view-transition-name:vtt-{a["slug"]}">{esc(a["title"])}</a></h3>'
+            f'<p class="dek">{esc(a["dek"])}</p>'
+            f'<div class="meta"><time datetime="{attr(a["published"])}">{date_ar(dt(a))}</time>'
+            f'<span class="sep">·</span><span class="src">{n_src(a)} مصادر</span></div>'
+            f'{genline(a)}</article>')
+
+
+def card_grid(stories, prefix, site, cols=3):
+    return (f'<div class="grid{cols}">'
+            + ''.join(card(a, prefix, site, i) for i, a in enumerate(stories)) + '</div>')
+
+
+def sechead(title, more_href='', more_text=''):
+    more = (f'<a class="more" href="{more_href}">{more_text} <i>←</i></a>' if more_href else '')
+    return (f'<div class="sechead" data-reveal="rule"><h2>{title}</h2>{more}</div>')
+
+
+def cover(a, prefix, site):
+    """الغلاف: نفس الهوكس اللي motion.js بيدوّر عليها — cover-scene/data-scene، cover-media،
+    cover-shade، cover-txt. من غير .cover-txt الطبقات مبتتحركش والنص بيفضل مخفي في الوضع المتحرك."""
+    img = img_tag(site, a, '100vw', prefix)
+    img = img.replace('<img ', f'<img style="view-transition-name:vt-{a["slug"]}" ', 1)
+    return (f'<section class="cover-scene" data-scene="cover">'
+            f'<div class="cover"><div class="cover-media">{img}</div>'
+            f'<div class="cover-shade"></div>'
+            f'<div class="cover-in"><div class="top-line">'
+            f'<div class="edition-rail"><span>العدد اليومي</span>'
+            f'<b>{date_ar(datetime.now(CAIRO))}</b></div>'
+            f'<div class="folio-c"><b>ع</b><span>على رأس كل دقيقة</span></div></div>'
+            f'<div class="cover-txt"><span class="kick">{esc(a["section"])}</span>'
+            f'<h1><a href="{a["slug"]}/index.html" style="view-transition-name:vtt-{a["slug"]}">'
+            f'{wmask(a["title"])}</a></h1>'
+            f'<p class="dek">{esc(a["dek"])}</p>'
+            f'<div class="meta"><time datetime="{attr(a["published"])}">'
+            f'{day_ar(dt(a))} · {time_ar(dt(a))}</time>'
+            f'<span class="sep">·</span><span class="src">{n_src(a)} مصادر</span>'
+            f'<span class="sep">·</span><span>{read_time(a)} دقايق قراءة</span></div>'
+            + (f'<div class="meta"><span class="gen">{esc(GEN_LABEL)}</span></div>'
+               if a.get('generated') else '')
+            + f'<a class="cue" href="{a["slug"]}/index.html">اقرأ الصفحة <i>←</i></a></div>'
+            f'</div></div></section>')
+
+
+def coverlines(stories, prefix):
+    """أربع سطور تحت الغلاف — .coverlines، أربع أعمدة على الديسكتوب واتنين على الموبايل."""
+    rows = ''.join(
+        f'<a href="{prefix}{a["slug"]}/index.html"><span class="t">{esc(a["title"])}</span>'
+        f'<span class="s"><b>{esc(a["section"])}</b> · {n_src(a)} مصادر</span></a>'
+        for a in stories[:4])
+    return f'<div class="coverlines">{rows}</div>'
+
+
+def leadside(stories, prefix):
+    rows = ''.join(
+        f'<a href="{prefix}{a["slug"]}/index.html">'
+        f'<span class="s">{esc(a["section"])}</span>'
+        f'<span class="t">{esc(a["title"])}</span></a>' for a in stories)
+    return f'<div class="leadside">{rows}</div>'
+
+
+def log_block(stories, prefix):
+    cols = [[], [], []]
+    for i, a in enumerate(stories):
+        cols[i % 3].append(a)
+    html = []
+    for col in cols:
+        items = []
+        last_day = None
+        for a in col:
+            d = dt(a).date()
+            if d != last_day:
+                items.append(f'<li class="daylab">{day_ar(datetime(d.year, d.month, d.day, tzinfo=CAIRO))}'
+                             f' · {date_ar(datetime(d.year, d.month, d.day, tzinfo=CAIRO))}</li>')
+                last_day = d
+            items.append(f'<li><time>{time_ar(dt(a))}</time><div>'
+                         f'<a href="{prefix}{a["slug"]}/index.html">{esc(a["title"])}</a>'
+                         f'<span class="s">{esc(a["section"])} · {n_src(a)} مصادر</span></div></li>')
+        html.append(f'<div class="logcol"><ul>{"".join(items)}</ul></div>')
+    return ('<section class="log"><div class="wrap">'
+            + sechead('السجل — كل ما نشرناه', f'{prefix}search.html', 'بحث في الصفحات')
+            + f'<div class="stamp"><span class="pulse"></span>آخر تحديث {time_ar(datetime.now(CAIRO))} '
+              f'بتوقيت القاهرة · الصفحة بتتحدّث كل ساعة</div>'
+            + f'<div class="loggrid">{"".join(html)}</div></div></section>')
+
+
+def plate(stories, prefix):
+    """لوحة الرقم: رقم محسوب من الصفحات نفسها، مش رقم تصميم. الرابط لصفحة الأرقام."""
+    srcs = sum(n_src(a) for a in stories)
+    n = len(stories)
+    return (f'<section class="plate" data-reveal="plate"><div class="wrap"><div class="plate-in">'
+            f'<div class="plab">{MARK}<span>رقم العدد</span></div>'
+            f'<div><div class="pnum">{srcs}<small>مصدر</small></div>'
+            f'<p class="pcap">مجموع المصادر المربوطة في {n} صفحة منشورة. كل مصدر مربوط بموضعه في '
+            f'الصفحة، ومفيش صفحة بتنشر بمصدر واحد.</p>'
+            f'<div class="psrc">الأرقام محسوبة من الموقع نفسه'
+            f'<a href="{prefix}data.html">صفحة أرقام التحرير</a></div></div>'
+            f'<a class="pgo" href="{prefix}data.html">شوف الأرقام</a>'
+            f'</div></div></section>')
+
+
+def tape(stories, prefix):
+    items = ''.join(f'<a href="{prefix}{a["slug"]}/index.html">{esc(a["title"])}</a>'
+                    f'<span class="dash">·</span>' for a in stories[:12])
+    return (f'<div class="tape" aria-hidden="true"><div class="tape-shift">'
+            f'<div class="tape-in">{items}</div><div class="tape-in">{items}</div></div></div>')
+
+
+def angle_strip(a, prefix):
+    return (f'<section class="angle-strip"><div class="wrap"><div class="in">'
+            f'<div class="lab">زاوية «{SITE_NAME}»<span>الزاوية اللي مكتوبة عندنا</span></div>'
+            f'<p>{esc(a["angle"])}</p>'
+            f'<a class="go" href="{prefix}{a["slug"]}/index.html">اقرأ الصفحة</a>'
+            f'</div></div></section>')
+
+
+def river(stories, prefix, site):
+    out = []
+    for name, key in SECTIONS:
+        sec = [a for a in stories if a['section'] == name][:3]
+        if not sec:
+            continue
+        top = sec[0]
+        rest = ''.join(f'<li><a href="{prefix}{a["slug"]}/index.html"><span class="t">'
+                       f'{esc(a["title"])}</span><span class="s">{time_ar(dt(a))}</span></a></li>'
+                       for a in sec[1:])
+        out.append(f'<div class="secblk"><h3><a href="{prefix}qism/{key}/index.html">{name}</a>'
+                   f'<a class="m" href="{prefix}qism/{key}/index.html">كل {name} ←</a></h3>'
+                   f'<div class="top"><div><h4><a href="{prefix}{top["slug"]}/index.html">'
+                   f'{esc(top["title"])}</a></h4><p>{esc(top["dek"])}</p></div>'
+                   f'<a class="shotlink" href="{prefix}{top["slug"]}/index.html">{shot(top, prefix, site, "r43", "150px")}</a>'
+                   f'</div><ul>{rest}</ul></div>')
+    return f'<div class="river">{"".join(out)}</div>'
+
+
+# ------------------------------------------------------------------ pages
+
+def home_page(site, stories):
+    prefix = ''
+    present = {a['section'] for a in stories}
+    lead = next((a for a in stories if not is_plate(a) and not a.get('generated')), stories[0])
+    rest = [a for a in stories if a['slug'] != lead['slug']]
+    side = rest[:4]
+    latest = rest[:3]
+    with_angle = next((a for a in stories if a.get('angle')), None)
+    body = [cover(lead, prefix, site), coverlines(side, prefix)]
+    body.append('<section class="band tight"><div class="wrap">'
+                + sechead('أحدث الصفحات', 'search.html', 'بحث في الموقع')
+                + card_grid(latest, prefix, site) + '</div></section>')
+    body.append(log_block(stories[:15], prefix))
+    body.append(tape(stories, prefix))
+    body.append(plate(stories, prefix))
+    if with_angle:
+        body.append(angle_strip(with_angle, prefix))
+    body.append('<section class="band"><div class="wrap">'
+                + sechead('الأقسام', '', '') + river(stories, prefix, site) + '</div></section>')
+    title = f'{SITE_NAME} — آخر الأخبار المشروحة بالعربي'
+    return (head(prefix, title, TAGLINE) + '</head>\n<body>\n'
+            + f'<a class="skip" href="#main">تخطى إلى المحتوى</a>'
+            + top(prefix, datetime.now(CAIRO))
+            + mast(prefix, datetime.now(CAIRO), len(stories))
+            + nav(prefix, '', present)
+            + '<main id="main">' + ''.join(body) + footer(prefix))
+
+
+def article_page(site, a, stories):
+    prefix = '../'
+    present = {x['section'] for x in stories}
+    d = dt(a)
+    cap = (a.get('caption') or '').strip()
+    cap_url = (a.get('caption_url') or '').strip()
+    credit_html = (f'<span class="credit">{esc(cap)}'
+                   + (f' · <a href="{attr(cap_url)}" rel="noopener nofollow" target="_blank">صفحة المصدر</a>'
+                      if cap_url else '') + '</span>')
+    if a.get('generated'):
+        credit_html = f'<span class="credit gen">{esc(GEN_LABEL)}</span>'
+    hero_img = img_tag(site, a, '(max-width:760px) 100vw, 720px', prefix)
+    hero_img = hero_img.replace('<img ', f'<img style="view-transition-name:vt-{a["slug"]}" ', 1)
+    once = (not cap) or cap == (a.get('credit_text') or cap) or (cap in credit_html and len(cap) > 40)
+    cap_span = '' if once else f'<span class="cap">{esc(cap)}</span>'
+    hero = (f'<div class="hero"><figure>{shot(a, prefix, site, "r219", "(max-width:900px) 100vw, 1100px")}'
+            f'<figcaption>{cap_span}{credit_html}</figcaption>'
+            f'</figure></div>') if has_image(site, a) else ''
+    if not has_image(site, a):
+        hero = (f'<div class="hero"><figure><div class="shot r219"><div class="genplate">'
+                f'<span class="gmark">ع</span></div></div>'
+                f'<figcaption><span class="cap">لا توجد صورة مرخّصة لهذا الخبر</span>'
+                f'<span class="credit">اللوحة من تصميم الموقع</span></figcaption></figure></div>')
+
+    prose = []
+    paras = a.get('paras') or []
+    for i, p in enumerate(paras):
+        cls = ' class="lede"' if i == 0 else ''
+        prose.append(f'<p{cls}>{esc(p)}</p>')
+        if i == 1:
+            if a.get('sensitive'):
+                prose.append('<!-- إعلانات موقوفة: صفحة حساسة (article-sensitivity) -->')
+            else:
+                prose.append('<aside aria-label="إعلان" class="ad"><span class="lab">إعلان</span>'
+                             '<div class="slot">مساحة إعلان — 336×280، بعد الفقرة التانية ومش قبلها</div></aside>')
+
+    pull = ''
+    q = a.get('quote') or {}
+    if q.get('text'):
+        cite = esc(q.get('cite_text') or '')
+        if q.get('cite_url'):
+            cite += (f' — <a href="{attr(q["cite_url"])}" rel="noopener nofollow" target="_blank">'
+                     f'{esc(q.get("cite_outlet") or "")}</a>')
+        pull = (f'<div class="pull"><span class="qmark">”</span>'
+                f'<blockquote>{esc(q["text"])}</blockquote>'
+                f'<cite>{cite}</cite>'
+                + (f'<p class="mean"><b>يعني إيه</b>{esc(q.get("qmean") or "")}</p>'
+                   if q.get('qmean') else '') + '</div>')
+
+    context = ''
+    if a.get('context'):
+        items = ''.join(f'<li>{esc(c)}</li>' for c in a['context'])
+        context = f'<div class="context"><h4>الخلفية</h4><ul>{items}</ul></div>'
+
+    srcs = ''.join(
+        f'<li><div><div class="t"><a href="{attr(s["url"])}" rel="noopener nofollow" target="_blank">'
+        f'{esc(s["title"])}</a></div><div class="o">{esc(s.get("outlet") or "")}</div></div></li>'
+        for s in a.get('sources') or [])
+    sources = (f'<div class="srcs"><h4>المصادر <span>{n_src(a)} مصادر مستقلة</span></h4>'
+               f'<ol>{srcs}</ol></div>')
+
+    figures = ''
+    if a.get('numbers'):
+        rows = ''.join(f'<div class="row"><span class="k">{esc(k)}</span>'
+                       f'<span class="v">{esc(v)}</span></div>' for k, v in a['numbers'])
+        figures = f'<div class="figures">{rows}</div>'
+
+    ang = (f'<div class="ang"><span class="lab">زاوية «{SITE_NAME}»</span>'
+           f'<p>{esc(a["angle"])}</p></div>') if a.get('angle') else ''
+
+    others = [x for x in stories if x['slug'] != a['slug']]
+    same = [x for x in others if x['section'] == a['section']]
+    related = (same + [x for x in others if x['section'] != a['section']])[:3]
+    more = ''.join(f'<li><a href="{prefix}{x["slug"]}/index.html">{esc(x["title"])}'
+                   f'<span class="s">{esc(x["section"])}</span></a></li>' for x in related)
+
+    aside = ('<aside class="aside"><div class="sticky">'
+             + (f'<div class="blk">{figures}</div>' if figures else '')
+             + (f'<div class="blk">{ang}</div>' if ang else '')
+             + f'<div class="blk"><h3>صفحات قريبة</h3><ul class="more">{more}</ul></div>'
+             + '</div></aside>')
+
+    share = (f'<div class="sharebar"><span class="lab">شارك</span>'
+             f'<button class="sbtn" type="button" data-share="wa" aria-pressed="false">واتساب</button>'
+             f'<button class="sbtn" type="button" data-share="x" aria-pressed="false">إكس</button>'
+             f'<button class="sbtn" type="button" data-share="fb" aria-pressed="false">فيسبوك</button>'
+             f'<button class="sbtn" type="button" data-share="copy" aria-pressed="false">نسخ الرابط</button>'
+             f'<button class="sbtn" type="button" data-share="save" aria-pressed="false">حفظ</button></div>')
+
+    pubbox = (f'<div class="pubbox"><div class="mark">ع</div><p><strong>{SITE_NAME}</strong> — '
+              f'صفحة تحريرية مستقلة: كل صفحة بتتنشر بعد بوابة تحريرية — عنوان عربي حقيقي، مصدرين '
+              f'مستقلين على الأقل، اقتباس منسوب، وزاوية مكتوبة عندنا. '
+              f'<a href="{prefix}about.html">قواعد النشر</a></p></div>')
+
+    sens = ''
+    if a.get('sensitive'):
+        sens = ('<div class="sens-note">صفحة حساسة: الإعلانات موقوفة عليها، والمحتوى بيتعامل بحسب '
+                'قواعد النشر للحالات الإنسانية.</div>')
+
+    head_ld = R.article_ld(a, prefix, has_image(site, a))
+    sensitive_meta = ('<meta content="sensitive" name="article-sensitivity"/>\n'
+                      '<meta content="off" name="page-ads"/>\n') if a.get('sensitive') else ''
+    body_open = '<body data-sensitive="true" class="sensitive">' if a.get('sensitive') else '<body>'
+    title = f"{a['title']} · {SITE_NAME}"
+
+    return (head(prefix, title, a['dek'], head_ld, sensitive_meta) + '</head>\n' + body_open
+            + f'<a class="skip" href="#main">تخطى إلى المحتوى</a>'
+            + top(prefix, datetime.now(CAIRO))
+            + mast(prefix, datetime.now(CAIRO), len(stories), small=True)
+            + nav(prefix, a['section'], present)
+            + f'<main id="main"><div class="wrap"><p class="crumbs">'
+              f'<a href="{prefix}index.html">الرئيسية</a><span class="sl">›</span>'
+              f'<a href="{prefix}qism/{SECKEY.get(a["section"], "world")}/index.html">{esc(a["section"])}</a>'
+              f'<span class="sl">›</span><span>{esc(a["title"][:48])}</span></p>'
+              f'<header class="ahead"><span class="kick">{esc(a["section"])}</span>'
+              f'<h1 style="view-transition-name:vtt-{a["slug"]}">{wmask(a["title"])}</h1>'
+              f'<div class="stand"><p class="dek">{esc(a["dek"])}</p></div>'
+              f'<div class="meta"><time datetime="{attr(a["published"])}">{day_ar(d)} · {time_ar(d)} '
+              f'بتوقيت القاهرة</time><span class="sep">·</span><span>{read_time(a)} دقايق قراءة</span>'
+              f'<span class="sep">·</span><span class="src">{n_src(a)} مصادر</span></div></header></div>'
+            + hero + sens
+            + f'<div class="wrap"><div class="abody"><div>'
+              f'<div class="prose">{"".join(prose)}</div>{pull}{context}{sources}{share}{pubbox}</div>'
+              + aside + '</div></div>'
+            + f'<section class="band"><div class="wrap">' + sechead('صفحات ذات صلة', '', '')
+            + card_grid(related, prefix, site) + '</div></section>'
+            + footer(prefix))
+
+
+def qism_page(site, name, key, stories):
+    prefix = '../../'
+    present = {a['section'] for a in stories}
+    sec = [a for a in stories if a['section'] == name]
+    if not sec:
+        return notfound_page(present)
+    lead = sec[0]
+    rest = sec[1:]
+    rows = ''.join(
+        f'<li><a href="{prefix}{a["slug"]}/index.html">'
+        f'<span class="shot">{img_tag(site, a, "96px", prefix, "lazy")}</span>'
+        f'<div><h3>{esc(a["title"])}</h3><p class="d">{esc(a["dek"])}</p>'
+        f'<div class="meta"><time datetime="{attr(a["published"])}">{date_ar(dt(a))}</time>'
+        f'<span class="sep">·</span><span class="src">{n_src(a)} مصادر</span></div></div></a></li>'
+        for a in rest)
+    title = f'{name} · {SITE_NAME}'
+    return (head(prefix, title, SECINTRO.get(name, '')) + '</head>\n<body>\n'
+            + f'<a class="skip" href="#main">تخطى إلى المحتوى</a>'
+            + top(prefix, datetime.now(CAIRO))
+            + mast(prefix, datetime.now(CAIRO), len(stories), small=True)
+            + nav(prefix, name, present)
+            + f'<main id="main"><div class="wrap"><header class="sechero">'
+              f'<span class="kick">قسم</span><h1>{name}</h1>'
+              f'<p class="sub"><span>{SECINTRO.get(name, "")}</span>'
+              f'<span>·</span><b>{R.count_ar(len(sec))}</b></p></header>'
+              f'<div class="sec-lead"><div><h2><a href="{prefix}{lead["slug"]}/index.html">'
+              f'{esc(lead["title"])}</a></h2><p class="dek">{esc(lead["dek"])}</p>'
+              f'<div class="meta"><time datetime="{attr(lead["published"])}">{date_ar(dt(lead))}</time>'
+              f'<span class="sep">·</span><span class="src">{n_src(lead)} مصادر</span></div></div>'
+              f'<a class="shotlink" href="{prefix}{lead["slug"]}/index.html">'
+              f'{shot(lead, prefix, site, "r32", "(max-width:760px) 100vw, 560px")}</a></div>'
+              f'<ul class="sec-list">{rows}</ul></div>'
+            + footer(prefix))
+
+
+def search_page(stories, present=None):
+    prefix = ''
+    present = present or {a['section'] for a in stories}
+    rows = ''.join(
+        f'<li><a href="{a["slug"]}/index.html"><div><span class="kick">{esc(a["section"])}</span>'
+        f'<h3>{esc(a["title"])}</h3><p class="d">{esc(a["dek"])}</p></div>'
+        f'<div class="m"><b>{esc(a["section"])}</b>{date_ar(dt(a))}</div></a></li>'
+        for a in stories)
+    return (head(prefix, f'بحث · {SITE_NAME}', 'بحث في كل صفحات الموقع') + '</head>\n<body>\n'
+            + f'<a class="skip" href="#main">تخطى إلى المحتوى</a>'
+            + top(prefix, datetime.now(CAIRO))
+            + mast(prefix, datetime.now(CAIRO), len(stories), small=True)
+            + nav(prefix, '', present)
+            + f'<main id="main"><div class="wrap"><div class="searchwrap">'
+              f'<h1>بحث في الصفحات</h1>'
+              f'<p class="hint">اكتب كلمة من العنوان أو الوصف. البحث بيشتغل على الصفحات نفسها، '
+              f'من غير سيرفر.</p>'
+              f'<form class="searchform" role="search" action="search.html">'
+              f'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">'
+              f'<circle cx="11" cy="11" r="7"/><path d="M20 20l-4.3-4.3" stroke-linecap="round"/></svg>'
+              f'<input id="q" name="q" type="search" placeholder="اكتب هنا…" autocomplete="off"/>'
+              f'<button class="clear" type="button" id="clearq">مسح</button></form></div>'
+              f'<div class="sres"><div class="count" id="count">{R.count_ar(len(stories))}</div>'
+              f'<ol id="results">{rows}</ol></div></div>'
+            + footer(prefix))
+
+
+def notfound_page(present=None):
+    prefix = ''
+    return (head(prefix, f'الصفحة مش موجودة · {SITE_NAME}', 'الصفحة اللي طلبتها مش موجودة') + '</head>\n<body>\n'
+            + f'<a class="skip" href="#main">تخطى إلى المحتوى</a>'
+            + top(prefix, datetime.now(CAIRO))
+            + mast(prefix, datetime.now(CAIRO), 0, small=True)
+            + nav(prefix, '', present)
+            + f'<main id="main"><div class="wrap"><div class="empty">'
+              f'<div class="glyph">٤٠٤</div><h1>الصفحة دي مش موجودة</h1>'
+              f'<p>يمكن الرابط قديم، أو الصفحة اتغيّر عنوانها. جرّب من الرئيسية أو من البحث.</p>'
+              f'<div class="chips"><a class="chip" href="{prefix}index.html">الرئيسية</a>'
+              f'<a class="chip" href="{prefix}search.html">بحث</a></div></div></div>'
+            + footer(prefix))
+
+
+def data_page(stories):
+    """أرقام التحرير — كل رقم محسوب من الصفحات المنشورة، مش رقم مكتوب بالإيد."""
+    prefix = ''
+    n = len(stories)
+    srcs = sum(n_src(a) for a in stories)
+    days = sorted({dt(a).date() for a in stories})
+    hours = [0] * 24
+    for a in stories:
+        hours[dt(a).hour] += 1
+    peak = max(hours) or 1
+    sec_counts = [(name, len([a for a in stories if a['section'] == name])) for name, _ in SECTIONS]
+    topmax = max(sec_counts, key=lambda x: x[1])[1] or 1
+    with_img = sum(1 for a in stories if has_image(None, a))
+    gen = sum(1 for a in stories if a.get('generated'))
+    sens = sum(1 for a in stories if a.get('sensitive'))
+    gaps = []
+    ordered = sorted(stories, key=lambda a: a['published'])
+    for x, y in zip(ordered, ordered[1:]):
+        gaps.append((dt(y) - dt(x)).total_seconds() / 3600.0)
+    med = sorted(gaps)[len(gaps) // 2] if gaps else 0
+
+    figs = ''.join(f'<div class="fig"><b>{v}</b><span>{k}</span></div>' for v, k in (
+        (n, 'صفحة منشورة'), (srcs, 'مصدر مربوط'), (len(days), 'يوم نشر'), (f'{med:.1f}', 'ساعة، الوسيط بين صفحتين')))
+    hb = ''.join(
+        f'<div class="hb{" zero" if c == 0 else ""}{" peak" if c == peak and c else ""}">'
+        f'<span class="hb-n">{c}</span><span class="hb-b" style="height:{int(100 * c / peak)}%"></span>'
+        f'<span class="hb-h">{h}</span></div>' for h, c in enumerate(hours))
+    sbs = ''.join(f'<div class="sb"><span class="sb-k">{name}</span>'
+                  f'<span class="sb-t"><i style="width:{int(100 * c / topmax)}%"></i></span>'
+                  f'<span class="sb-v">{c}</span></div>' for name, c in sec_counts)
+    tl = ''.join(
+        f'<div class="tl-row"><span class="tl-day">{date_ar(datetime(d.year, d.month, d.day, tzinfo=CAIRO))}</span>'
+        f'<span class="tl-track">' + ''.join(
+            f'<span class="dot" style="left:{int(100 * dt(a).hour / 24)}%"></span>'
+            for a in stories if dt(a).date() == d) + '</span>'
+        f'<span class="tl-n">{len([a for a in stories if dt(a).date() == d])}</span></div>'
+        for d in days)
+    return (head(prefix, f'أرقام التحرير · {SITE_NAME}',
+                 'كل رقم في الصفحة دي محسوب من صفحات الموقع نفسه: مواعيد النشر، الأقسام، والمصادر.')
+            + '</head>\n<body>\n' + f'<a class="skip" href="#main">تخطى إلى المحتوى</a>'
+            + top(prefix, datetime.now(CAIRO))
+            + mast(prefix, datetime.now(CAIRO), n, small=True)
+            + nav(prefix, '', None)
+            + f'<main id="main"><div class="wrap"><header class="datahead">'
+              f'<span class="kick">أرقام التحرير</span><h1>الصفحة دي بتتحسب من الموقع نفسه</h1>'
+              f'<p class="stand">مفيش رقم هنا مكتوب بالإيد: العدد والمصادر والساعات كلها مقروءة من '
+              f'سجلات النشر وقت بناء الصفحة.</p></header></div>'
+            f'<section class="band"><div class="wrap"><div class="sechead" data-reveal="rule">'
+            f'<h2>العدد</h2></div><div class="figrow">{figs}</div></div></section>'
+            f'<section class="band dplate"><div class="wrap">'
+            + sechead('مواعيد النشر على اليوم') + f'<div class="tl"><div class="tl-head">'
+              f'<span></span><div class="tl-axis"><span>00</span><span>06</span><span>12</span>'
+              f'<span>18</span><span>24</span></div><span></span></div>{tl}</div>'
+              f'<p class="dnote">كل نقطة صفحة منشورة، على محور الساعة بتوقيت القاهرة.</p>'
+              f'</div></section>'
+            f'<section class="band dplate"><div class="wrap">'
+            + sechead('الصفحات على مدار الساعة') + f'<div class="hbars">{hb}</div>'
+              f'<p class="dnote">عدد الصفحات المنشورة في كل ساعة من اليوم. الساعات الفاضية بتفضل '
+              f'فاضية: مفيش نشر عشان نكمّل عدد.</p></div></section>'
+            f'<section class="band dplate"><div class="wrap dgrid"><div>'
+            + sechead('الأقسام') + f'<div class="sbars">{sbs}</div>'
+              f'<p class="dnote">التوزيع على الأقسام السبعة.</p></div><div>'
+            + sechead('الصور والتنبيهات')
+            + f'<div class="sbars">'
+              f'<div class="sb"><span class="sb-k">صور مرخّصة</span><span class="sb-t">'
+              f'<i style="width:{int(100 * (with_img - gen) / max(with_img, 1))}%"></i></span>'
+              f'<span class="sb-v">{with_img - gen}</span></div>'
+              f'<div class="sb"><span class="sb-k">صور مولّدة</span><span class="sb-t">'
+              f'<i style="width:{int(100 * gen / max(with_img, 1))}%"></i></span>'
+              f'<span class="sb-v">{gen}</span></div>'
+              f'<div class="sb"><span class="sb-k">صفحات حساسة</span><span class="sb-t">'
+              f'<i style="width:{int(100 * sens / max(n, 1))}%"></i></span>'
+              f'<span class="sb-v">{sens}</span></div></div>'
+              f'<p class="dnote">الصورة المولّدة بتتكتب تحتها إنها مولّدة وليست صورة للحدث، في نفس '
+              f'مكان كريدت الصورة.</p></div></div></section>'
+            f'<section class="band dmethod"><div class="wrap">'
+            + sechead('الطريقة') + '<div class="mrow">'
+              f'<p><b>منين الأرقام</b>من سجلات النشر نفسها اللي الصفحات بتتبني منها: كل صفحة ليها '
+              f'وقت نشر، وقسم، وقائمة مصادر.</p>'
+              f'<p><b>إيه اللي مش هنا</b>مفيش زوار، ولا مشاهدات، ولا تحليلات: الموقع مش بيحط '
+              f'كوكيز تتبّع، فالأرقام عن التحرير بس.</p>'
+              f'<p><b>امتى بتتحدّث</b>كل مرة الموقع بيتبني — يعني مع كل دورة نشر، مش على جدول '
+              f'منفصل.</p></div></div></section>'
+            + footer(prefix))
+
+
+# ------------------------------------------------------------------ feed
+
+def feed(stories):
+    return R.feed(stories)
+
+
+def main():
+    ap_check = '--check' in sys.argv
+    if not ap_check:
+        print(__doc__)
+        return 0
+    import glob
+    import re
+    css = open(os.path.join(R.__dict__.get('SITE', '.') if False else
+                            os.path.join(os.path.dirname(HERE), 'src', 'design', 'style.css')),
+               encoding='utf-8').read() if os.path.exists(
+        os.path.join(os.path.dirname(HERE), 'src', 'design', 'style.css')) else ''
+    if not css:
+        print('no src/design/style.css to check against')
+        return 2
+    design = set(re.findall(r'\.([a-zA-Z][\w-]*)', css))
+    extra = os.path.join(os.path.dirname(HERE), 'src', 'design', 'ala-extra.css')
+    if os.path.exists(extra):
+        design |= set(re.findall(r'\.([a-zA-Z][\w-]*)', open(extra, encoding='utf-8').read()))
+    used = set()
+    for f in glob.glob(os.path.join(os.path.dirname(HERE), 'site', '**', '*.html'), recursive=True):
+        for m in re.findall(r'class="([^"]+)"', open(f, encoding='utf-8').read()):
+            used |= set(m.split())
+    miss = sorted(used - design)
+    print('classes used: %d · missing from stylesheet: %d' % (len(used), len(miss)))
+    for c in miss:
+        print('  ✗ .%s' % c)
+    return 1 if miss else 0
+
+
+if __name__ == '__main__':
+    raise SystemExit(main())

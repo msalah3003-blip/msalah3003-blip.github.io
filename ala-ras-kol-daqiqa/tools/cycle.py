@@ -84,12 +84,50 @@ def local_check(slugs, port=8765):
 slugs_data = []
 
 
+def publish_blogger():
+    """بينشر على بلوجر أي سجل تحريري لسه ما اتنشرش هناك، ويسجل النتيجة.
+
+    من غير مفاتيح Blogger، البوست بيتبني في out/blogger/ وبيتسجل «مستني» — والجولة
+    بتكمّل، لأن تعطيل النشر كله عشان بلوجر مش في مصلحة حد. البلوكر بيتطبع ويتسجل.
+    """
+    import subprocess
+    ed = os.path.join(ROOT, "src", "editorial")
+    ledger_path = os.path.join(ROOT, "data", "blogger.json")
+    ledger = json.load(open(ledger_path, encoding="utf-8")) if os.path.exists(ledger_path) else {}
+    recs = []
+    for fn in sorted(os.listdir(ed)):
+        if fn.endswith(".json"):
+            recs.append((os.path.getmtime(os.path.join(ed, fn)), os.path.join(ed, fn)))
+    recs.sort(reverse=True)
+    pending = []
+    for _, path in recs:
+        slug = os.path.basename(path)[:-5]
+        payload_path = os.path.join(ROOT, "out", "blogger", slug + ".json")
+        if slug in ledger and os.path.exists(payload_path):
+            continue
+        r = subprocess.run([PY, "tools/blogger.py", "--story", path, "--publish"],
+                           cwd=ROOT, capture_output=True, text=True)
+        out = (r.stdout or "").strip().splitlines()
+        print("  " + (out[-1] if out else f"blogger: exit {r.returncode}"))
+        if r.returncode == 0:
+            ledger = json.load(open(ledger_path, encoding="utf-8")) if os.path.exists(ledger_path) else ledger
+        elif r.returncode == 3:
+            pending.append(slug)
+            if len(pending) == 1:
+                print("  ! بلوجر: مفيش مفاتيح نشر — باقي البوستات هتتبني وتستنى")
+            continue
+    if pending:
+        print(f"  ! بلوجر: {len(pending)} بوست جاهز ومستني مفاتيح النشر ({', '.join(pending[:3])}…)")
+
+
 def main():
     global slugs_data
     ap = argparse.ArgumentParser()
     ap.add_argument("--deploy", action="store_true")
     ap.add_argument("--verify-only", action="store_true")
     ap.add_argument("--skip-render", action="store_true")
+    ap.add_argument("--live", action="store_true", help="افحص الموقع المنشور كمان")
+    ap.add_argument("--blogger", action="store_true", help="افحص نسخة بلوجر كمان")
     args = ap.parse_args()
 
     now = datetime.now(CAIRO)
@@ -113,6 +151,9 @@ def main():
         return code
 
     if not args.verify_only:
+        step("تجميع السجلات", f"{PY} tools/from_editorial.py")
+        step("بوّابة الاقتباس", f"{PY} tools/gate_quotes.py")
+        step("بوّابة الصور", f"{PY} tools/gate_images.py")
         if not args.skip_render:
             step("رسم الصفحات", f"{PY} tools/render.py --site site --content src/content.json")
         step("اللوجو والكارت الافتراضي", f"bash tools/make_brand.sh site")
@@ -122,6 +163,12 @@ def main():
                           f"--compose --strict --stamp .seo-stamp.json")
         step("فحص السيو", f"{PY} tools/check_seo.py --site site --base-url {BASE}")
         step("بوّابة البصمة", f"{PY} tools/verify_stamp.py --site site --stamp .seo-stamp.json")
+        extra = (" --live" if args.live else "") + (" --blogger" if args.blogger else "")
+        step("فحص الموقع كله", f"{PY} tools/verify_site.py --site site{extra}")
+
+    # بلوجر: نفس الخبر في نفس الساعة. من غير مفاتيح، البوست بيتبني ويتسجل كـ«مستني»
+    if args.blogger and not args.verify_only:
+        publish_blogger()
 
     slugs_data = json.load(open(os.path.join(ROOT, "src", "content.json"), encoding="utf-8"))
     new_slugs = [a["slug"] for a in sorted(slugs_data, key=lambda x: x["published"], reverse=True)[:3]]

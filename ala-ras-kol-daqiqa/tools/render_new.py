@@ -15,7 +15,8 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 if HERE not in sys.path:
     sys.path.insert(0, HERE)
 
-import render as R  # noqa: E402  (محرك القوالب)
+import render as R  # noqa: E402  (helpers)
+import render_design as RD  # noqa: E402  (الصفحات على نظام التصميم)
 
 AR = {"tech": "تقنية", "money": "اقتصاد", "science": "علوم", "world": "عالم",
       "egypt": "مصر", "culture": "ثقافة", "sport": "رياضة"}
@@ -47,6 +48,8 @@ def to_story(rec):
         "context": ar.get("context") or [],
         "sources": ar.get("sources") or [],
         "sensitive": bool(rec.get("sensitive")),
+        "plate": bool(img.get("fallback")),
+        "generated": bool(img.get("generated")),
     }
 
 
@@ -58,19 +61,19 @@ def stories_of(recs):
 
 def article_html(rec, site_dir, all_recs=None):
     stories = stories_of(all_recs) if all_recs else [to_story(rec)]
-    return R.article_page(site_dir, to_story(rec), stories)
+    return RD.article_page(site_dir, to_story(rec), stories)
 
 
 def home_html(recs, site_dir, stamp=""):
-    return R.home_page(site_dir, stories_of(recs))
+    return RD.home_page(site_dir, stories_of(recs))
 
 
 def section_html(recs, site_dir, name, key):
-    return R.qism_page(site_dir, name, key, stories_of(recs))
+    return RD.qism_page(site_dir, name, key, stories_of(recs))
 
 
 def search_html(recs):
-    return R.search_page(stories_of(recs))
+    return RD.search_page(stories_of(recs))
 
 
 def write_pages(published, site_dir, write, all_recs=None, roundup_writer=None):
@@ -81,13 +84,12 @@ def write_pages(published, site_dir, write, all_recs=None, roundup_writer=None):
         ar = (rec.get("langs") or {}).get("ar")
         if not ar:
             continue
-        write(rec["slug"] + "/index.html", R.article_page(site_dir, to_story(rec), stories))
-    write("index.html", R.home_page(site_dir, stories))
+        write(rec["slug"] + "/index.html", RD.article_page(site_dir, to_story(rec), stories))
+    write("index.html", RD.home_page(site_dir, stories))
     for name, key in R.SECTIONS:
-        page = R.qism_page(site_dir, name, key, stories)
-        if page:  # قسم فاضي مش بينشر — qism_page بترجع None
-            write(f"qism/{key}/index.html", page)
-    write("search.html", R.search_page(stories))
+        write(f"qism/{key}/index.html", RD.qism_page(site_dir, name, key, stories))
+    write("search.html", RD.search_page(stories))
+    write("data.html", RD.data_page(stories))
     write("feed.xml", R.feed(stories))
     if roundup_writer:
         for rec in published:

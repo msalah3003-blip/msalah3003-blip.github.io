@@ -1,0 +1,36 @@
+/* ala-extra.css — الطبقة الرفيعة فوق نظام التصميم.
+   مش تخطيط: بس الحاجات اللي البناء بيطلّعها والتصميم مش عنده — مساحة الإعلان، تنبيه الصفحة
+   الحساسة، سطر «صورة مولّدة» تحت الصورة المولّدة، والبديل لو مفيش صورة مرخّصة. */
+.skip{position:absolute;inset-inline-start:-9999px;top:0;background:var(--ink);color:var(--paper);
+  padding:10px 16px;font-family:var(--ui);font-size:12px;z-index:100}
+.skip:focus{inset-inline-start:8px;top:8px}
+.shotlink{display:block}
+.shot.r43 img{aspect-ratio:4/3;object-fit:cover}
+.shot.r219 img{aspect-ratio:21/9;object-fit:cover}
+.gen,.cap.gen{color:var(--accent);font-family:var(--ui);font-size:11px;display:block;
+  margin-top:8px;line-height:1.6}
+.hero .credit.gen{color:var(--accent);white-space:normal}
+.cover .meta .gen{color:#f2b3aa}
+.genplate{display:grid;place-items:center;aspect-ratio:3/2;background:var(--paper-3);width:100%}
+.genplate .gmark{font-family:var(--display);font-size:clamp(40px,8vw,90px);color:var(--rule-2)}
+.shot.r219 .genplate{aspect-ratio:21/9}
+.sens-note{max-width:var(--max);margin:0 auto;padding:12px var(--gut);font-family:var(--ui);
+  font-size:12px;color:var(--accent);border-bottom:1px solid var(--rule);background:var(--accent-wash)}
+.ad{margin:26px 0;border:1px solid var(--rule);background:var(--paper-2);padding:10px 12px;text-align:center}
+.ad .lab{font-family:var(--ui);font-size:10px;color:var(--muted);display:block;margin-bottom:6px}
+.ad .slot{font-family:var(--ui);font-size:12px;color:var(--muted);padding:34px 8px}
+.tape .dash{color:rgba(248,245,238,.32);padding:0 14px}
+/* الكريدت في المقالة طويل (وصف الصورة + الترخيص): التصميم بيحطه nowrap، وده بيفتح عرض الصفحة
+   على الموبايل وبيقصّ المتن. هنا بس بيتلفّ — نفس المكان، نفس الحجم. */
+.hero .credit{white-space:normal}
+.hero figcaption{flex-wrap:wrap;gap:6px 12px}
+img{max-width:100%;height:auto}
+.top .nav-mini a{white-space:nowrap}
+/* الغلاف بيحمل h1 (الصفحة لازم يكون فيها عنوان رئيسي واحد) بنفس مقاس h2 في التصميم */
+.cover h1{font-size:clamp(30px,5vw,72px);line-height:1.14;color:#fbf7ee;max-width:19em;
+  text-wrap:balance;letter-spacing:0}
+.cover h1 a{background-image:linear-gradient(#ef7a6c,#ef7a6c);background-size:0 3px;
+  background-repeat:no-repeat;background-position:100% 100%;transition:background-size .6s var(--ease)}
+.cover h1 a:hover{background-size:100% 3px}
+.ahead .stand p{margin:0}
+.empty h1{font-size:clamp(20px,2.2vw,26px);line-height:1.4;margin-bottom:10px}

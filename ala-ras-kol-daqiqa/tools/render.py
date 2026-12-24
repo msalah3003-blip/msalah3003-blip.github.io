@@ -502,6 +502,8 @@ def main():
     ap.add_argument('--force', action='store_true')
     args = ap.parse_args()
 
+    import render_design as D  # noqa: E402  الصفحات على نظام التصميم
+
     global _SITE
     site = os.path.abspath(args.site)
     _SITE = site
@@ -514,7 +516,7 @@ def main():
 
     written, skipped = [], []
     for a in stories:
-        html = article_page(site, a, stories)
+        html = D.article_page(site, a, stories)
         h = hashlib.sha256(html.encode()).hexdigest()
         path = os.path.join(site, a['slug'], 'index.html')
         if not args.force and state.get(a['slug']) == h and os.path.exists(path):
@@ -525,11 +527,11 @@ def main():
         state[a['slug']] = h
         written.append(a['slug'])
 
-    open(os.path.join(site, 'index.html'), 'w', encoding='utf-8').write(home_page(site, stories))
+    open(os.path.join(site, 'index.html'), 'w', encoding='utf-8').write(D.home_page(site, stories))
     present = {a['section'] for a in stories}
     for name, key in SECTIONS:
         d = os.path.join(site, 'qism', key)
-        page = qism_page(site, name, key, stories)
+        page = D.qism_page(site, name, key, stories)
         if page is None:
             stale = os.path.join(d, 'index.html')
             if os.path.exists(stale):
@@ -538,8 +540,9 @@ def main():
             continue
         os.makedirs(d, exist_ok=True)
         open(os.path.join(d, 'index.html'), 'w', encoding='utf-8').write(page)
-    open(os.path.join(site, 'search.html'), 'w', encoding='utf-8').write(search_page(stories, present))
-    open(os.path.join(site, '404.html'), 'w', encoding='utf-8').write(notfound_page(present))
+    open(os.path.join(site, 'search.html'), 'w', encoding='utf-8').write(D.search_page(stories, present))
+    open(os.path.join(site, '404.html'), 'w', encoding='utf-8').write(D.notfound_page(present))
+    open(os.path.join(site, 'data.html'), 'w', encoding='utf-8').write(D.data_page(stories))
     open(os.path.join(site, 'feed.xml'), 'w', encoding='utf-8').write(feed(stories))
 
     json.dump(state, open(args.state, 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
