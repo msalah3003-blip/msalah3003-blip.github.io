@@ -786,9 +786,68 @@ def discover(row, feed_langs):
     return result
 
 
+FRESH_HOURS = 6
+
+
+def load_seen():
+    fp = os.path.join(HERE, "data", "seen.json")
+    if os.path.exists(fp):
+        try:
+            return json.load(open(fp, encoding="utf-8"))
+        except Exception:
+            pass
+    return {"urls": {}}
+
+
+def save_seen(d):
+    fp = os.path.join(HERE, "data", "seen.json")
+    os.makedirs(os.path.dirname(fp), exist_ok=True)
+    json.dump(d, open(fp, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+
+
+def _now_local():
+    return dt.datetime.now(dt.timezone(dt.timedelta(hours=2)))
+
+
+def freshness(srcs, seen):
+    """(is_new, source_is_fresh, oldest_hours).
+
+    is_new: a cited URL we had never seen, or first saw inside FRESH_HOURS.
+    source_is_fresh: a cited page was PUBLISHED inside FRESH_HOURS - the outlet
+    itself says the story is current, not merely hot.
+    """
+    now = _now_local()
+    oldest = None
+    is_new = False
+    src_fresh = False
+    for s in srcs:
+        u = s.get("url") or ""
+        if not u:
+            continue
+        first = seen["urls"].get(u)
+        if first is None:
+            seen["urls"][u] = now.isoformat(timespec="seconds")
+            is_new = True
+            age = 0.0
+        else:
+            try:
+                age = (now - dt.datetime.fromisoformat(first)).total_seconds() / 3600.0
+            except Exception:
+                age = 0.0
+            if age <= FRESH_HOURS:
+                is_new = True
+        oldest = age if oldest is None else max(oldest, age)
+        ts = _ts_any(s.get("published"))
+        if ts is not None and (now.timestamp() - ts) <= FRESH_HOURS * 3600:
+            src_fresh = True
+    return is_new, src_fresh, oldest
+
+
 def cmd_sources(args):
     feed = load_feed(args.feed)
     load_df(args.feed)
+    seen = load_seen()
+    stats_novelty = {"fresh": 0}
     rows = candidates(feed)
     ledger = dedupe_ledger(feed)
     mine = {}
@@ -918,6 +977,15 @@ def cmd_sources(args):
             continue
         if _sig_hits:
             _it["possible_duplicate"] = _sig_hits[:2]
+        _is_new, _src_fresh, _oldest = freshness(_srcs, seen)
+        _it["fresh"] = bool(_src_fresh)
+        _it["first_seen_hours"] = None if _oldest is None else round(_oldest, 1)
+        if not _is_new and not _src_fresh:
+            stats["queue"].pop()
+            drop("stale_repeat")
+            continue
+        if _src_fresh:
+            stats_novelty["fresh"] += 1
 
     # ---- demand + watchlist topics: same gate, different entry point
     demand_rows = []
@@ -1000,6 +1068,16 @@ def cmd_sources(args):
                 break
         if _sig_hits:
             _it["possible_duplicate"] = _sig_hits[:2]
+        _is_new, _src_fresh, _oldest = freshness(_srcs, seen)
+        _it["fresh"] = bool(_src_fresh)
+        _it["first_seen_hours"] = None if _oldest is None else round(_oldest, 1)
+        if not _is_new and not _src_fresh:
+            stats["queue"].pop()
+            stats["demand_passed"] -= 1
+            drop("demand_stale_repeat")
+            continue
+        if _src_fresh:
+            stats_novelty["fresh"] += 1
         if _dup:
             stats["queue"].pop()
             stats["demand_passed"] -= 1
@@ -1012,6 +1090,23 @@ def cmd_sources(args):
     for q in stats["queue"]:
         for c in q["languages_ok"]:
             stats["passed_langs"][c] = stats["passed_langs"].get(c, 0) + 1
+    save_seen(seen)
+    nov_path = os.path.join(HERE, "data", "novelty.json")
+    nov = {"cycles": []}
+    if os.path.exists(nov_path):
+        try:
+            nov = json.load(open(nov_path, encoding="utf-8"))
+        except Exception:
+            pass
+    nov.setdefault("cycles", []).append({
+        "at": _now_local().isoformat(timespec="seconds"),
+        "feed_generated_at": stats.get("feed_generated_at"),
+        "queue": len(stats["queue"]),
+        "fresh_items": stats_novelty["fresh"],
+        "seen_urls_total": len(seen["urls"]),
+    })
+    nov["cycles"] = nov["cycles"][-500:]
+    json.dump(nov, open(nov_path, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
     os.makedirs(os.path.join(HERE, "data"), exist_ok=True)
     out = os.path.join(HERE, "data", "queue.json")
     with open(out, "w", encoding="utf-8") as f:
