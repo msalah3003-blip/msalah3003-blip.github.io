@@ -337,6 +337,21 @@ jobs:
             if [ -f "data/trends/state/$f" ]; then cp "data/trends/state/$f" ".engine/data/$f"; fi
           done
 
+      # The engine ships its own copy of the estate registry and it had drifted: 68 rows against the
+      # 116 this repository maintains. 47 properties - six of them seeded editorial blogs - could never
+      # be routed to, and the dashboard's routing table showed the short list because it reads the
+      # properties block the run writes. One registry, read by the run and shown by the page.
+      - name: Point the run at the estate registry this repository maintains
+        run: |
+          cp empire-app/tools/properties.json .engine/data/properties.json
+          python3 - <<'PY'
+          import json
+          hub = json.load(open("empire-app/tools/properties.json"))["properties"]
+          eng = json.load(open(".engine/data/properties.json"))["properties"]
+          assert len(hub) == len(eng), (len(hub), len(eng))
+          print("registry: %d properties, copied from the hub" % len(eng))
+          PY
+
       - name: Restore the fetch cache
         uses: actions/cache@v4
         with:
@@ -344,6 +359,17 @@ jobs:
           key: trend-cache-${{ github.run_id }}
           restore-keys: |
             trend-cache-
+
+      # Two seconds instead of twenty minutes. On 2026-12-24 a hand edit removed the block that defined
+      # ROOT, DATA and DOCS; trends.py still imported, because those names are only read inside
+      # functions, so every pass ran its full twenty minutes and died at its last write with
+      # "NameError: name 'DOCS' is not defined". This step reads the names and scans the modules for a
+      # name nothing binds, so that fault fails here with the name in the log.
+      - name: Load the engine modules before spending twenty minutes in them
+        run: |
+          cd .engine
+          python3 -c "import trends, build_dashboard; print('module paths:', trends.ROOT, trends.DATA, trends.DOCS)"
+          python3 undef_check.py trends.py build_dashboard.py arabic_run.py consume.py dupcheck.py
 
       - name: Run the engine
         env:
