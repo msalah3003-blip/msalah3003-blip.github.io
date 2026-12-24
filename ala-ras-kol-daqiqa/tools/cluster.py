@@ -120,6 +120,32 @@ def load_published(path):
     return {"slugs": slugs, "titles": titles, "links": links}
 
 
+# الأقسام الجديدة بتتوجّه بالكلمات، لأن أغلب الخلاصات بتحط كل حاجة تحت «عالم».
+# أديان: المؤسسة والطقس والنص. تقنية البناء: العالم المشيّد — مش أسعار عقارات ولا تقنية عامة.
+SECTION_RULES = [
+    ("أديان", ["كنيسة", "بطريرك", "البابا", "قداس", "مطران", "رهبان", "دير", "أديرة", "الأزهر",
+               "شيخ الأزهر", "مفتي", "فتوى", "مسجد", "جامع", "صلاة", "خطبة", "حج", "عمرة",
+               "عيد الميلاد", "المهد", "مسيحي", "مسيحيو", "إسلامي", "إسلام", "يهود", "يهودي",
+               "ديانة", "ديانات", "مذهب", "طائفة", "القرآن", "الكتاب المقدس", "إنجيل", "تلمود",
+               "واعظ", "كنسي", "حاخام", "الفاتيكان", "كنيسة القيامة"]),
+    ("تقنية البناء", ["إنشاءات", "أعمال البناء", "تشييد", "مشروع قومي", "مشروعات قومية", "جسر",
+                      "كوبري", "أنفاق", "مترو", "السد العالي", "سد ", "محطة كهرباء", "محطة تحلية",
+                      "شبكة الكهرباء", "خط نقل", "توسعة مطار", "ميناء", "أرصفة", "أبراج", "مواد بناء",
+                      "أسمنت", "حديد التسليح", "خرسانة", "رافعة", "هندسة مدنية", "بنية تحتية",
+                      "البنية التحتية", "ميجا", "مدينة جديدة", "إسكان", "ترميم", "صيانة الطرق",
+                      "كبارى", "الطرق والكباري", "مشروع إسكان", "تطوير عشوائيات"]),
+]
+
+
+def route_section(title):
+    t = (title or "")
+    for name, words in SECTION_RULES:
+        for w in words:
+            if w in t:
+                return name
+    return None
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--items", default=os.path.join(ROOT, "data", "items.json"))
@@ -183,9 +209,10 @@ def main():
         last15 = [x for x in its if x["_age"] <= 15]
         newest = its[0]
         sections = {}
+        routed = route_section(c.get("title") or "")
         for x in its:
             sections[x.get("section", "")] = sections.get(x.get("section", ""), 0) + 1
-        section = max(sections, key=sections.get) if sections else ""
+        section = routed or (max(sections, key=sections.get) if sections else "")
         score = 4 * len(domains) + 2 * len(last60) + 1 * len(last15) + max(0, 3 - newest["_age"] / 60)
         breakout = ((len(domains) >= BREAKOUT_DOMAINS and len(last60) >= BREAKOUT_LAST_HOUR) or
                     (len(domains) >= BREAKOUT_DOMAINS_ALT and len(last60) >= BREAKOUT_LAST_HOUR_ALT))

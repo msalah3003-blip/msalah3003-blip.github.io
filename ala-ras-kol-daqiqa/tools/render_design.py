@@ -103,8 +103,10 @@ def nav(prefix, active='', present=None):
             + f'<span class="grow">{THEME_BTN}{SEARCH_ICON.format(p=prefix)}</span></div></nav>')
 
 
-def footer(prefix):
-    secs = ''.join(f'<li><a href="{prefix}qism/{k}/index.html">{n}</a></li>' for n, k in SECTIONS)
+def footer(prefix, present=None):
+    # قسم من غير ولا صفحة مش بيتحط في التذييل: اللينك المكسور أسوأ من غياب القسم
+    secs = ''.join(f'<li><a href="{prefix}qism/{k}/index.html">{n}</a></li>'
+                   for n, k in SECTIONS if present is None or n in present)
     return (f'</main><footer><div class="wrap"><div class="fgrid">'
             f'<div><a class="fbrand" href="{prefix}index.html">{SITE_NAME}'
             f'<span aria-hidden="true" class="dot"></span></a>'
@@ -321,7 +323,7 @@ def home_page(site, stories):
             + top(prefix, datetime.now(CAIRO))
             + mast(prefix, datetime.now(CAIRO), len(stories))
             + nav(prefix, '', present)
-            + '<main id="main">' + ''.join(body) + footer(prefix))
+            + '<main id="main">' + ''.join(body) + footer(prefix, present))
 
 
 def article_page(site, a, stories):
@@ -450,7 +452,7 @@ def article_page(site, a, stories):
               + aside + '</div></div>'
             + f'<section class="band"><div class="wrap">' + sechead('صفحات ذات صلة', '', '')
             + card_grid(related, prefix, site) + '</div></section>'
-            + footer(prefix))
+            + footer(prefix, present))
 
 
 def qism_page(site, name, key, stories):
@@ -458,7 +460,7 @@ def qism_page(site, name, key, stories):
     present = {a['section'] for a in stories}
     sec = [a for a in stories if a['section'] == name]
     if not sec:
-        return notfound_page(present)
+        return None  # قسم فاضي: مفيش صفحة، والمحرّك بيشيل المجلد القديم
     lead = sec[0]
     rest = sec[1:]
     rows = ''.join(
@@ -485,7 +487,7 @@ def qism_page(site, name, key, stories):
               f'<a class="shotlink" href="{prefix}{lead["slug"]}/index.html">'
               f'{shot(lead, prefix, site, "r32", "(max-width:760px) 100vw, 560px")}</a></div>'
               f'<ul class="sec-list">{rows}</ul></div>'
-            + footer(prefix))
+            + footer(prefix, present))
 
 
 def search_page(stories, present=None):
@@ -512,7 +514,7 @@ def search_page(stories, present=None):
               f'<button class="clear" type="button" id="clearq">مسح</button></form></div>'
               f'<div class="sres"><div class="count" id="count">{R.count_ar(len(stories))}</div>'
               f'<ol id="results">{rows}</ol></div></div>'
-            + footer(prefix))
+            + footer(prefix, present))
 
 
 def notfound_page(present=None):
@@ -527,12 +529,13 @@ def notfound_page(present=None):
               f'<p>يمكن الرابط قديم، أو الصفحة اتغيّر عنوانها. جرّب من الرئيسية أو من البحث.</p>'
               f'<div class="chips"><a class="chip" href="{prefix}index.html">الرئيسية</a>'
               f'<a class="chip" href="{prefix}search.html">بحث</a></div></div></div>'
-            + footer(prefix))
+            + footer(prefix, present))
 
 
 def data_page(stories):
     """أرقام التحرير — كل رقم محسوب من الصفحات المنشورة، مش رقم مكتوب بالإيد."""
     prefix = ''
+    present = {a['section'] for a in stories}
     n = len(stories)
     srcs = sum(n_src(a) for a in stories)
     days = sorted({dt(a).date() for a in stories})
@@ -572,7 +575,7 @@ def data_page(stories):
             + '</head>\n<body>\n' + f'<a class="skip" href="#main">تخطى إلى المحتوى</a>'
             + top(prefix, datetime.now(CAIRO))
             + mast(prefix, datetime.now(CAIRO), n, small=True)
-            + nav(prefix, '', None)
+            + nav(prefix, '', present)
             + f'<main id="main"><div class="wrap"><header class="datahead">'
               f'<span class="kick">أرقام التحرير</span><h1>الصفحة دي بتتحسب من الموقع نفسه</h1>'
               f'<p class="stand">مفيش رقم هنا مكتوب بالإيد: العدد والمصادر والساعات كلها مقروءة من '
@@ -613,7 +616,7 @@ def data_page(stories):
               f'كوكيز تتبّع، فالأرقام عن التحرير بس.</p>'
               f'<p><b>امتى بتتحدّث</b>كل مرة الموقع بيتبني — يعني مع كل دورة نشر، مش على جدول '
               f'منفصل.</p></div></div></section>'
-            + footer(prefix))
+            + footer(prefix, present))
 
 
 # ------------------------------------------------------------------ feed

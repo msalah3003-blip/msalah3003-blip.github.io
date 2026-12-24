@@ -19,7 +19,8 @@ import render as R  # noqa: E402  (helpers)
 import render_design as RD  # noqa: E402  (الصفحات على نظام التصميم)
 
 AR = {"tech": "تقنية", "money": "اقتصاد", "science": "علوم", "world": "عالم",
-      "egypt": "مصر", "culture": "ثقافة", "sport": "رياضة"}
+      "egypt": "مصر", "culture": "ثقافة", "sport": "رياضة",
+      "faith": "أديان", "build": "تقنية البناء"}
 
 
 def to_story(rec):

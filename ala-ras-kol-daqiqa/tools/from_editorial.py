@@ -12,7 +12,8 @@ import os
 import sys
 
 AR = {"tech": "تقنية", "money": "اقتصاد", "science": "علوم", "world": "عالم",
-      "egypt": "مصر", "culture": "ثقافة", "sport": "رياضة"}
+      "egypt": "مصر", "culture": "ثقافة", "sport": "رياضة",
+      "faith": "أديان", "build": "تقنية البناء"}
 
 
 def main():
