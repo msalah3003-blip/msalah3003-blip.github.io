@@ -14,6 +14,11 @@ on:
       - 'data/trends/latest.json'
       # شبكة أمان: أي دفعة محتوى جديدة بتبني، حتى لو الـdispatch ما وصلش
       - 'ala-ras-build/editorial/**'
+      # 2026-12-24: تغيير في كود البناء نفسه (راية زي ADS_ON، أو قالب) ما كانش بيشغّل بناء،
+      # فالصفحات بتفضل بالنسخة القديمة والكوميت بيفضل في الريبو من غير ما حد يشوفه.
+      # القايمة دي بتخلي تعديل الكود يبني من غير dispatch بالإيد.
+      - 'ala-ras-build/gen.py'
+      - 'ala-ras-build/tools/**'
   workflow_dispatch:
 
 concurrency:
