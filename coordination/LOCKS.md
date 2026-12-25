@@ -25,3 +25,4 @@
 | L-005 | — | agent-01MAF4N09QRP0YYR0RX94ECTFT | — | انتهى | الرفع خلص واتأكد بـgit show |
 | L-006 | coordination/DECISIONS.md · PROBLEMS.md | agent-01MAF4N09QRP0YYR0RX94ECTFT | 2026-12-25 14:13 | 2026-12-25 14:20 | ١٧ سطر قرارات ملكية + P-009 بأمر main |
 | L-006 | — | agent-01MAF4N09QRP0YYR0RX94ECTFT | — | انتهى | الرفع خلص واتأكد بـgit show |
+| L-004 | YT-01 · YT-07 · YT-16 | agent-01MAP51EY48N61DF7RB7W1BGC4 | 2026-12-25 14:10 | 2026-12-25 16:00 | تعديل ميتاداتا: شاشات نهاية على فيديوهات التلات قنوات |
