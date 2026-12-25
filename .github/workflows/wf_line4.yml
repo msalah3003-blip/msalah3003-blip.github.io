@@ -1,0 +1,134 @@
+# Hand-run tool: the Line 4 numbers block (42 vs 101 km) on cairo-on-line/hBkjO5VbjsU.html.
+name: line4 numbers block
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+  actions: write
+concurrency:
+  group: repo-writes-${{ github.workflow }}
+  cancel-in-progress: false
+jobs:
+  fix:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Write the fix script and run it
+        run: |
+          set -euo pipefail
+          cat > .github/fix_line4.py <<'PY_EOF'
+          #!/usr/bin/env python3
+          # -*- coding: utf-8 -*-
+          """cairo-on-line/hBkjO5VbjsU.html — بلوك الأرقام اللي بتختلف (42 كم ولا 101 كم) + المصادر بتاريخ تحقق.
+
+          أربع تعديلات بأمر main:
+            1) قسم جديد «10. الأرقام اللي بتختلف» قبل «10. الخلاصة»، والخلاصة تبقى 11.
+            2) في القسم 2: ملاحظة الفرق بعد «23 كم وفيها 22 محطة».
+            3) في الخلاصة: جملة الأربع مراحل بعد «42 كم و39 محطة على مرحلتين».
+            4) المصادر وتاريخ التحقق في آخر المقالة قبل بلوك الاشتراك.
+          """
+          import sys
+
+          P = 'cairo-on-line/hBkjO5VbjsU.html'
+          PART_A = """<h2>10. الأرقام اللي بتختلف: ٤٢ كم ولا ١٠١ كم؟</h2>
+
+          <p>لو دوّرت على طول الخط الرابع هتلاقي رقمين، والاتنين من جهات حكومية: ٤٢ كم و١٠١ كم. الفرق بينهم مش خطأ في واحد منهم، الفرق إن كل رقم بيتكلم عن حاجة تانية. ٤٢ كم هو طول المرحلتين الأولى والتانية، و١٠١ كم هو طول الخط بأربع مراحل.</p>
+
+          <table border="1" cellpadding="6" cellspacing="0">
+          <thead><tr><th>المصدر</th><th>بيتكلم عن إيه</th><th>الرقم</th></tr></thead>
+          <tbody>
+          <tr><td>بوابة محافظة القاهرة</td><td>الخط على مرحلتين: من ٦ أكتوبر للفسطاط، ومن الفسطاط للقاهرة الجديدة</td><td>٤٢ كم، ٣٩ محطة (٣٧ نفقية و٢ سطحية)</td></tr>
+          <tr><td>الهيئة القومية للأنفاق</td><td>المرحلة التانية لوحدها (الفسطاط – القاهرة الجديدة)</td><td>٢٦٫٩ كم، ٢١ محطة (٦ علوية و١٥ نفقية)</td></tr>
+          <tr><td>الهيئة القومية للأنفاق</td><td>المرحلة التالتة (حدائق الأشجار – الحصري) والرابعة (القاهرة الجديدة – مطار العاصمة)</td><td>١٦٫٣ كم و١٠ محطات، ثم ٣٨٫٧ كم و٨ محطات</td></tr>
+          <tr><td>تصريح رئيس الهيئة القومية للأنفاق في «الوطن»، ٢ ديسمبر ٢٠٢٦</td><td>الخط كله بأربع مراحل</td><td>نحو ١٠١ كم، ٥٧ محطة، ومليوني راكب يوميًا بعد اكتماله</td></tr>
+          </tbody>
+          </table>
+
+          <p><b>وحسابنا:</b> ١٩ + ٢٦٫٩ + ١٦٫٣ + ٣٨٫٧ = ١٠٠٫٩ كم، يعني «نحو ١٠١ كم» زي ما التصريح بيقول. والمحطات: ١٧ + ٢١ + ١٠ + ٨ = ٥٦ محطة، والتصريح بيقول ٥٧، فالفرق محطة واحدة بس، ومش هنلفّق لها تفسير.</p>
+
+          <p><b>وأما المرحلة التانية، الجهتين الرسميتين مش متفقين:</b> بوابة المحافظة بتقول ٢٣ كم و٢٢ محطة، والهيئة القومية للأنفاق بتقول ٢٦٫٩ كم و٢١ محطة. الاتنين منشورين على النت، ومحدش فيهم مكتوب جنبه إنه تقدير أو رقم مبدئي. فالصح إنك تعرف الرقمين، وتعرف إن الفرق ٣٫٩ كم ومحطة واحدة، بدل ما تاخد واحد منهم وتسيب التاني من غير ما تقول.</p>
+
+          <p>والحاجة اللي الجهتين متفقين عليها: الخط بيمشي شرق–غرب من ٦ أكتوبر للقاهرة الجديدة، وبيتبادل الخدمة مع الخط التاني في الجيزة، والخط الأول في الملك الصالح، ومونوريل شرق النيل في الطيران، ومونوريل غرب النيل في الحصري، والقطار الكهربائي الخفيف في مطار العاصمة. والمرحلة الأولى (١٩ كم و١٧ محطة) هي اللي بيتكلم عنها الوزير في جولاته دلوقتي.</p>"""
+          PART_B = """<h2>المصادر وتاريخ التحقق</h2>
+
+          <p>كل رقم في الجدول فوق اتأكدت منه يوم ٢٥ ديسمبر ٢٠٢٦:</p>
+
+          <p>١) <a href="https://www.cairo.gov.eg/ar/governorate-services/transportation-services/metro/">بوابة محافظة القاهرة — مترو الأنفاق</a>: ٤٢ كم، ٣٩ محطة، المرحلة الأولى ١٩ كم و١٧ محطة، والتانية ٢٣ كم و٢٢ محطة.</p>
+
+          <p>٢) <a href="http://www.nat.gov.eg/LocationActivityAr.aspx?id=2158">الهيئة القومية للأنفاق — المراحل الثانية والثالثة والرابعة من الخط الرابع</a>: المرحلة التانية ٢٦٫٩ كم و٢١ محطة، والتالتة ١٦٫٣ كم و١٠ محطات، والرابعة ٣٨٫٧ كم و٨ محطات.</p>
+
+          <p>٣) <a href="https://www.elwatannews.com/news/details/8408448">الوطن — تصريح رئيس الهيئة القومية للأنفاق</a>، ٢ ديسمبر ٢٠٢٦: نحو ١٠١ كم و٥٧ محطة، والمرحلة الأولى ١٩ كم و١٧ محطة (١٦ نفقية ومحطة سطحية).</p>
+
+          <p>ولو عايز تشوف باقي شغلنا على المواقع والقنوات، ده <a href="https://msalah3003-blip.github.io/ala-ras-kol-daqiqa/">الموقع الرئيسي</a>.</p>"""
+
+          s = open(P, encoding='utf-8').read()
+          before = len(s.encode('utf-8'))
+          if 'الأرقام اللي بتختلف' in s:
+              print('already inserted')
+              sys.exit(0)
+
+
+          def once(needle, what):
+              n = s.count(needle)
+              if n != 1:
+                  print('::error::%s: %d occurrences' % (what, n))
+                  sys.exit(1)
+
+
+          # 1) القسم الجديد قبل الخلاصة، والخلاصة تبقى 11
+          once('<h2>10. الخلاصة</h2>', 'conclusion heading')
+          s = s.replace('<h2>10. الخلاصة</h2>', PART_A + '\n\n<h2>11. الخلاصة</h2>', 1)
+
+          # 2) ملاحظة الفرق في القسم 2
+          anchor2 = 'المرحلة التانية طولها 23 كم وفيها 22 محطة'
+          once(anchor2, 'section 2 length')
+          s = s.replace(anchor2, anchor2 + ' (والهيئة القومية للأنفاق بتقول 26.9 كم و21 محطة — التفصيل في القسم 10)', 1)
+
+          # 3) جملة الأربع مراحل في الخلاصة
+          anchor3 = 'طوله 42 كم و39 محطة على مرحلتين'
+          once(anchor3, 'conclusion length')
+          s = s.replace(anchor3, anchor3 + '، وبأربع مراحل بيوصل نحو 101 كم و57 محطة، والفرق بين الرقمين إن كل واحد بيتكلم عن مراحل مختلفة', 1)
+
+          # 4) المصادر في آخر المقالة قبل بلوك الاشتراك
+          anchor4 = '<div data-ow-sub="end"'
+          once(anchor4, 'subscribe block')
+          s = s.replace(anchor4, PART_B + '\n\n' + anchor4, 1)
+
+          open(P, 'w', encoding='utf-8').write(s)
+          after = len(s.encode('utf-8'))
+          print('bytes: %d -> %d (+%d)' % (before, after, after - before))
+          for probe in ['الأرقام اللي بتختلف', '10. الأرقام', '11. الخلاصة', 'المصادر وتاريخ التحقق',
+                        '٢٥ ديسمبر ٢٠٢٦', 'nat.gov.eg', '101 كم', '26.9 كم و21 محطة', 'ala-ras-kol-daqiqa']:
+              print('  %s = %d' % (probe, s.count(probe)))
+          PY_EOF
+          python3 .github/fix_line4.py
+      - name: Commit and push
+        run: |
+          set -uo pipefail
+          git config user.name "news-property"
+          git config user.email "actions@users.noreply.github.com"
+          git add cairo-on-line/hBkjO5VbjsU.html .github/fix_line4.py
+          if git diff --cached --quiet; then echo "nothing staged"; exit 0; fi
+          git commit -m "[agent-01MAF4N09QRP0YYR0RX94ECTFT][web] cairo-on-line: the 42 vs 101 km section, the two inline notes, sources with a verification date"
+          for i in $(seq 1 10); do
+            git fetch -q origin main
+            if git rebase origin/main >/dev/null 2>&1; then
+              if git push origin HEAD:main; then echo "pushed on attempt $i"; git log -1 --format='%H %s'; exit 0; fi
+            else
+              git rebase --abort >/dev/null 2>&1 || true
+            fi
+            sleep 8
+          done
+          echo "::error::push failed"; exit 1
+      - name: Dispatch the builder
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          sleep 5
+          for wf in ala-ras-kol-daqiqa.yml pages.yml; do
+            curl -sS -X POST -H "Authorization: Bearer $GH_TOKEN" -H "Accept: application/vnd.github+json" \
+              "https://api.github.com/repos/${{ github.repository }}/actions/workflows/$wf/dispatches" \
+              -d '{"ref":"main"}' -w "\n$wf %{http_code}\n" || true
+          done
