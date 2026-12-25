@@ -1,0 +1,105 @@
+# Hand-run tool: restore R-51..R-56 from 59f7f062c, add R-57 and R-58 (counter 58), add P-024.
+# Fires on a push that touches ci/trigger-restore-58 (the manual dispatch dialog was not registering).
+name: restore rules 51 to 58
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - 'ci/trigger-restore-58'
+permissions:
+  contents: write
+  actions: write
+concurrency:
+  group: repo-writes-rules58
+  cancel-in-progress: false
+jobs:
+  rules:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Restore and add
+        run: |
+          set -euo pipefail
+          cat > /tmp/restore58.py <<'PY_EOF'
+          import re, subprocess
+
+          # 1) استرجاع النسخة الصح من الكوميت اللي كان فيه ٥٦ قاعدة (main اتكتب عليها بنسخة قديمة بعدها)
+          src = subprocess.run(["git", "show", "59f7f062c:coordination/RULES.md"], capture_output=True, text=True, check=True).stdout
+          p = "coordination/RULES.md"
+          cur = open(p, encoding="utf-8").read()
+          print("current rules:", len(set(re.findall(r"\*\*R-\d+\*\*", cur))), "bytes", len(cur.encode()))
+
+          R57 = """**R-57** — **مفيش وكيل يقف.** لما تخلص شغلك الأساسي، متقفش — حوّل لتحليل المنافسين وطلّع نواتج. مين أقوى في مجالك · إيه اللي بيعمله ومش بتعمله · إيه الفرق · وإيه أول ٣ حاجات تنفّذها. **الناتج مطلوب، مش التحليل.** كل وكيل شغال على مسارين: مساره الأساسي + مسار المنافسين، مع بعض مش واحد بعد التاني. مفيش وكيل يستنى أمر عشان يشتغل، ومفيش وكيل يقف على سؤال مستني رد — يكمّل في اللي مش محتاج رد ويرجع للسؤال لما ييجي. القاعدة دي فوق R-53 وR-54 ومكمّلة ليهم.
+          _2026-12-25 · المستخدم_"""
+
+          R58 = """**R-58** — **اللوحة مبتوقعش.** أي تغيير في مسار النشر لازم يتأكد إن `/coordination/` رجعت ٢٠٠ قبل ما يتحسب خلص. والقاعدة الأوسع من محمد: **منشورة للوصول، مش للاكتشاف** — الصفحة تفضل متاحة باللينك لأي حد، بس ممنوع تتلينك من أي صفحة أو تتكتب في أي sitemap، وممنوع إرسال رابطها لأي فحص فهرسة أو IndexNow أو Search Console. الحارس في `.github/guard_site.py` وبيتنفّذ في `pages.yml` قبل النشر وبعده.
+          _2026-12-25 · main_"""
+
+          s = src
+          for key, block in (("**R-57**", R57), ("**R-58**", R58)):
+              if key in s:
+                  print(key, "already present")
+              else:
+                  s = s.rstrip("\n") + "\n\n" + block + "\n"
+                  print(key, "added")
+          n = len(set(re.findall(r"\*\*R-\d+\*\*", s)))
+          s, k = re.subn(r"العدد: \d+\.", "العدد: %d." % n, s, count=1)
+          if not k:
+              print("::warning::counter line not found")
+          open(p, "w", encoding="utf-8").write(s)
+          print("RULES.md: rules=%d bytes=%d" % (n, len(s.encode())))
+          missing = [i for i in range(1, n + 1) if "**R-%02d**" % i not in s]
+          print("missing rule numbers:", missing if missing else "none")
+
+          # 2) P-024 — الحارس ضد التكرار
+          q = "coordination/PROBLEMS.md"
+          d = open(q, encoding="utf-8").read()
+          KEY = "P-024"
+          if KEY in d:
+              print("P-024 already present")
+          else:
+              row = ("| P-024 | open | agent-01MAF4N09QRP0YYR0RX94ECTFT | "
+                     "**ملف لوحة اتكتب من نسخة محلية قديمة فرجع لورا:** `d986b3f6a` (٢١:٣٠) كتب `coordination/RULES.md` "
+                     "بنسخة فيها ٥٠ قاعدة، فشال R-51…R-56 اللي محمد قالها بنفسه، بعد ما `59f7f062c` كان صحّح العدّاد لـ٥٦. "
+                     "السبب الجذري: الكتابة من نسخة محلية مش من origin/main. **الحل:** `.github/board_guard.py` + "
+                     "`.github/workflows/board-guard.yml` بيقارنوا عدّاد كل ملف لوحة (RULES · PROBLEMS · DECISIONS · PROPOSALS · MESSAGES) "
+                     "بالكوميت اللي قبله على كل push، وأي نقص بيفشل البيلد بالاسم والرقم قبل/بعد. "
+                     "واترجعت القواعد الست من `59f7f062c` في نفس الليلة. | "
+                     "أي وكيل بيكتب في coordination/ | main | 2026-12-25 |")
+              d = d.rstrip("\n") + "\n" + row + "\n"
+              open(q, "w", encoding="utf-8").write(d)
+              print("PROBLEMS.md: P-024 added, bytes=%d" % len(d.encode()))
+          PY_EOF
+          python3 /tmp/restore58.py
+          sed -n '3p' coordination/RULES.md | cut -c1-30
+          grep -c '^\*\*R-57\*\*' coordination/RULES.md
+          grep -c '^\*\*R-58\*\*' coordination/RULES.md
+          grep -c 'P-024' coordination/PROBLEMS.md
+      - name: Commit and push
+        run: |
+          set -uo pipefail
+          git config user.name "news-property"
+          git config user.email "actions@users.noreply.github.com"
+          git add -A coordination
+          if git diff --cached --quiet; then echo "nothing staged"; exit 0; fi
+          git commit -m "[agent-01MAF4N09QRP0YYR0RX94ECTFT][board] رجوع R-51…R-56 + R-57 و R-58 (٥٨ قاعدة) + P-024"
+          for i in $(seq 1 10); do
+            git fetch -q origin main
+            if git rebase origin/main >/dev/null 2>&1; then
+              if git push origin HEAD:main; then echo "pushed on attempt $i"; git log -1 --format='%H %s'; break; fi
+            else
+              git rebase --abort >/dev/null 2>&1 || true
+            fi
+            sleep 8
+          done
+          git fetch -q origin main && [ "$(git rev-parse HEAD)" = "$(git rev-parse origin/main)" ] || { echo "::error::push failed"; exit 1; }
+      - name: Deploy Pages (P-022)
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          sleep 5
+          curl -sS -X POST -H "Authorization: Bearer $GH_TOKEN" -H "Accept: application/vnd.github+json" \
+            "https://api.github.com/repos/${{ github.repository }}/actions/workflows/pages.yml/dispatches" \
+            -d '{"ref":"main"}' -w "\npages dispatch %{http_code}\n" || true
