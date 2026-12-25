@@ -97,6 +97,48 @@ def mark(draw, x, y, size):
     f = F(BOLD, int(size * 0.66))
     draw.text((x + size / 2, y + size / 2 + 1), "ع", font=f, fill=PAPER, anchor="mm", direction="rtl")
 
+# ---------------------------------------------------------------- حروف الخط
+# البطاقة بترسم بخط PIL مش بالمتصفح، فمش عندها fallback: الحرف اللي مش في الـTTF بيطلع مربع
+# فاضي في الصورة بس. «·» (U+00B7) بالذات مش في Noto Naskh Arabic، وظهر مربعًا في اختبار
+# 2026-12-25. البطاقة بتستبدله بفاصلة عربية، وأي حرف تاني ناقص بيوقف التوليد بدل ما يترسم مربع.
+SAFE_SUB = {"\u00b7": "، ", "\u2022": "، ", "\u2027": "، ", "\u2219": "، "}
+_CMAP = None
+
+
+def _font_cmap():
+    global _CMAP
+    if _CMAP is None:
+        from fontTools.ttLib import TTFont
+        have = set()
+        for path in (BOLD, REG, LATIN):
+            try:
+                f = TTFont(path, fontNumber=0, lazy=True)
+                for t in f["cmap"].tables:
+                    have.update(t.cmap.keys())
+                f.close()
+            except Exception:  # noqa: BLE001
+                continue
+        _CMAP = have
+    return _CMAP
+
+
+def safe(text):
+    """نص جاهز للرسم: بيدوّر الحروف اللي الخط مش بيرسمها بدل ما تسيب مربع فاضي في الصورة."""
+    if not text:
+        return text
+    have = _font_cmap()
+    out = []
+    for ch in text:
+        if ch in SAFE_SUB:
+            out.append(SAFE_SUB[ch])
+        elif ord(ch) < 128 or ch.isspace() or not have or ord(ch) in have:
+            out.append(ch)
+        else:
+            sys.exit("✗ البطاقة: الحرف %r (U+%04X) مش في خط البطاقة — أضفه لـSAFE_SUB أو غيّر النص"
+                     % (ch, ord(ch)))
+    return "".join(out)
+
+
 def card(article, site_root, out_path, W=1080, H=1350):
     photo = load_photo(article["image"], site_root) if article["image"] else None
     c = Image.new("RGB", (W, H), PAPER)
@@ -115,14 +157,14 @@ def card(article, site_root, out_path, W=1080, H=1350):
     pad = 64
     y = photo_h + 46
     mark(d, W - pad - 56, y, 56)
-    d.text((W - pad - 74, y + 12), article["site"], font=F(BOLD, 27), fill=INK, anchor="ra", direction="rtl")
+    d.text((W - pad - 74, y + 12), safe(article["site"]), font=F(BOLD, 27), fill=INK, anchor="ra", direction="rtl")
     kicker = "، ".join([p for p in [article.get("section"), article.get("time")] if p])
     if kicker:
-        d.text((W - pad - 74, y + 44), kicker, font=F(REG, 21), fill=MUTED, anchor="ra", direction="rtl")
+        d.text((W - pad - 74, y + 44), safe(kicker), font=F(REG, 21), fill=MUTED, anchor="ra", direction="rtl")
 
     body_top = y + 92
     max_w = W - pad * 2
-    f, lines, lh = fit_headline(d, article["title"], max_w, H - body_top - 150)
+    f, lines, lh = fit_headline(d, safe(article["title"]), max_w, H - body_top - 150)
     ty = body_top
     for ln in lines:
         d.text((W - pad, ty), ln, font=f, fill=INK, anchor="ra", direction="rtl")
@@ -152,8 +194,8 @@ def og_card(article, site_root, out_path, W=1200, H=630):
         ink, muted = INK, MUTED
     pad = 56
     mark(d, W - pad - 46, pad, 46)
-    d.text((W - pad - 60, pad + 8), article["site"], font=F(BOLD, 22), fill=ink, anchor="ra", direction="rtl")
-    f, lines, lh = fit_headline(d, article["title"], W - pad * 2 - 40, 250, hi=60, lo=30)
+    d.text((W - pad - 60, pad + 8), safe(article["site"]), font=F(BOLD, 22), fill=ink, anchor="ra", direction="rtl")
+    f, lines, lh = fit_headline(d, safe(article["title"]), W - pad * 2 - 40, 250, hi=60, lo=30)
     y = H - pad - 54 - len(lines) * lh
     for ln in lines[:3]:
         d.text((W - pad, y), ln, font=f, fill=ink, anchor="ra", direction="rtl")
@@ -199,7 +241,8 @@ def main():
             if not slug or slug in (".", "..") or not any(c.isalnum() for c in slug):
                 continue  # مجلد مش مقال (زي img/share نفسه) — من غير كارت باسم "..jpg"
             if slug in ("index", "about", "contact", "credits", "data", "privacy", "terms",
-                        "disclaimer", "search", "editorial-method", "share-cards", "all"):
+                        "disclaimer", "search", "editorial-method", "share-cards", "all",
+                        "site", "en"):  # «site» = جذر الموقع نفسه لما المسار بيتبعت كـsymlink
                 continue
             art = read_article(p, a.base)
             if len(art["title"]) < 12:

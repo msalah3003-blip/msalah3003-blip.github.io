@@ -169,6 +169,8 @@ def main():
         step("اللوجو والكارت الافتراضي", f"bash tools/make_brand.sh site")
         step("لوحة الصورة البديلة", f"{PY} tools/make_fallback.py --site site")
         step("طبقة المشاركة", f"{PY} tools/build_share.py --site site --site-url {BASE}")
+        # كروت المشاركة: كانت بتتولد بأمر يدوي، فخبرين اتنشروا من غير كارت (اتلقطوا 13:34).
+        step("كروت المشاركة", f"{PY} tools/make-share-cards.py --site site --out site/img/share --base {BASE}")
         step("طبقة السيو", f"{PY} tools/build_seo.py --site site --base-url {BASE} "
                           f"--compose --strict --stamp .seo-stamp.json")
         step("بوّابة الحروف", f"{PY} tools/gate_glyphs.py")
