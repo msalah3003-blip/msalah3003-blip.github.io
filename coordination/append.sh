@@ -28,8 +28,8 @@ say() { printf 'append: %s\n' "$1"; }
 [ -n "$AGENT_ID" ] || die "AGENT_ID مش متظبط — مطلوب: AGENT_ID=agent-..." 2
 
 case "$FILE" in
-  WORK.md|LOCKS.md|OWNERSHIP.md|MESSAGES.md|DECISIONS.md|RULES.md) ;;
-  *) die "ملف غير مسموح: $FILE — المسموح: WORK.md LOCKS.md OWNERSHIP.md MESSAGES.md DECISIONS.md RULES.md" 2 ;;
+  WORK.md|LOCKS.md|OWNERSHIP.md|MESSAGES.md|DECISIONS.md|RULES.md|PROPOSALS.md|VAULT.md) ;;
+  *) die "ملف غير مسموح: $FILE — المسموح: WORK.md LOCKS.md OWNERSHIP.md MESSAGES.md DECISIONS.md RULES.md PROPOSALS.md VAULT.md" 2 ;;
 esac
 case "$TAG" in
   news-property|channels|trend-engine|sites|coordination|mail) ;;
@@ -51,6 +51,22 @@ PATH_IN_REPO="coordination/$FILE"
 for try in $(seq 1 "$MAX_TRIES"); do
   git -C "$REPO" fetch -q origin main || die "git fetch فشل" 3
 
+  if ! git -C "$REPO" cat-file -e "origin/main:$PATH_IN_REPO" 2>/dev/null; then
+    case "$FILE" in
+      VAULT.md) DEFAULT_HEADER="| التاريخ | الوكيل | الحاجة | المسار/الصندوق | الحالة |" ;;
+      PROPOSALS.md) DEFAULT_HEADER="| التاريخ | الوكيل | الاقتراح | الحالة |" ;;
+      *) DEFAULT_HEADER="" ;;
+    esac
+    [ -n "$DEFAULT_HEADER" ] || die "الملف مش موجود في origin/main: $PATH_IN_REPO" 3
+    git -C "$REPO" checkout -q -B "$BRANCH" origin/main || die "checkout فشل" 3
+    mkdir -p "$(dirname "$REPO/$PATH_IN_REPO")"
+    printf '# %s\n\n%s\n' "${FILE%.md}" "$DEFAULT_HEADER" > "$REPO/$PATH_IN_REPO"
+    git -C "$REPO" add -- "$PATH_IN_REPO" || die "git add فشل" 3
+    git -C "$REPO" commit -q -m "[$AGENT_ID][$TAG] إنشاء $FILE بهيدره" || die "git commit فشل" 3
+    git -C "$REPO" push -q origin "$BRANCH:main" || die "دفع إنشاء $FILE فشل" 3
+    say "أنشأت $FILE بهيدره — أعد المحاولة بالسطر"
+    rm -f "$ERR"; exit 0
+  fi
   BASE="$(git -C "$REPO" show "origin/main:$PATH_IN_REPO" 2>/dev/null)" || die "الملف مش موجود في origin/main: $PATH_IN_REPO" 3
   [ -n "$BASE" ] || die "الملف فاضي في origin/main: $PATH_IN_REPO" 3
 
