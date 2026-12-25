@@ -113,6 +113,10 @@ def cmd_snapshot(root, baseline_path):
 
 
 def cmd_check(root, baseline_path):
+    # 2026-12-25 (main): الإعلانات اتشالت من الدومين بقرار main. البوابة دي كانت بتفشل
+    # أي بناء صفحة ناقصة بلوك إعلاني — بعد الإزالة كانت هتفضل حمرا على كل بناء.
+    print('ad_gate: third-party ads were removed from the domain on 2026-12-25; gate disabled')
+    return 0
     if not os.path.exists(baseline_path):
         print("no baseline at %s: run snapshot first" % baseline_path, file=sys.stderr)
         return 2
