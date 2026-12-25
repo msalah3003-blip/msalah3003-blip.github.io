@@ -1,1 +1,90 @@
-
+name: reword the last copied sentence and refresh the quote audit
+on:
+  push:
+    paths:
+      - '.github/workflows/wf_egypt.yml'
+  workflow_dispatch:
+permissions:
+  contents: write
+  actions: write
+jobs:
+  edit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Reword the Sisi sentence
+        run: |
+          set -e
+          python3 - <<'PY'
+          import sys
+          p = 'ala-ras-build/editorial/egypt-national-transformation-program-2027-2030.json'
+          old = 'ووجّه الرئيس عبد الفتاح السيسي بإعداد برنامج اقتصادي وطني لمرحلة ما بعد الاتفاق.'
+          new = 'والرئيس عبد الفتاح السيسي كلّف بإعداد برنامج اقتصادي وطني للمرحلة اللي بعد الاتفاق.'
+          s = open(p, encoding='utf-8').read()
+          if old in s:
+              s = s.replace(old, new)
+          elif new in s:
+              print('already applied')
+          else:
+              sys.exit('sentence not found')
+          open(p, 'w', encoding='utf-8').write(s)
+          print('reworded')
+          PY
+          git status --porcelain
+      - name: Run the quote checker and decide whether this runner can measure
+        run: |
+          set +e
+          timeout 900 python3 ala-ras-build/tools/quotecheck.py > /tmp/qc.txt 2>&1
+          echo "quotecheck exit $?"
+          tail -3 /tmp/qc.txt
+          python3 - <<'PY'
+          import json
+          d = json.load(open('ala-ras-build/data/quote-audit.json', encoding='utf-8'))
+          body = [r for r in d if r.get('kind') == 'body']
+          unchecked = sum(1 for r in body if r.get('status') in ('body_unchecked',))
+          ok = bool(body) and unchecked * 2 <= len(body)
+          print('body rows %d unchecked %d -> commit audit: %s' % (len(body), unchecked, ok))
+          if not ok:
+              print('::warning::most body rows could not be fetched from this runner; the audit file stays as it is')
+          open('/tmp/audit_ok', 'w').write('yes' if ok else 'no')
+          PY
+      - name: Commit
+        run: |
+          set -e
+          git config user.name "ala-ras-kol-daqiqa"
+          git config user.email "actions@users.noreply.github.com"
+          git add ala-ras-build/editorial/egypt-national-transformation-program-2027-2030.json
+          if [ "$(cat /tmp/audit_ok)" = "yes" ]; then
+            git add ala-ras-build/data/quote-audit.json
+            echo "audit included"
+          else
+            echo "audit left untouched"
+          fi
+          if git diff --cached --quiet; then
+            echo "nothing to commit"
+          else
+            git commit -m "editorial: reword the last copied sentence; refresh the quote audit when this runner can fetch"
+            for i in 1 2 3; do
+              if git fetch origin main && git rebase origin/main && git push origin HEAD:main; then break; fi
+              sleep 5
+            done
+          fi
+          git log -1 --format='%H %s'
+      - name: Dispatch the build
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -e
+          sleep 5
+          curl -sS -X POST -H "Authorization: Bearer $GH_TOKEN" -H "Accept: application/vnd.github+json" \
+            "https://api.github.com/repos/${{ github.repository }}/actions/workflows/ala-ras-kol-daqiqa.yml/dispatches" \
+            -d '{"ref":"main"}' -w "\nbuild dispatch %{http_code}\n"
+      - name: Wait, then dispatch the deploy
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -e
+          sleep 240
+          curl -sS -X POST -H "Authorization: Bearer $GH_TOKEN" -H "Accept: application/vnd.github+json" \
+            "https://api.github.com/repos/${{ github.repository }}/actions/workflows/pages.yml/dispatches" \
+            -d '{"ref":"main"}' -w "\npages dispatch %{http_code}\n"
