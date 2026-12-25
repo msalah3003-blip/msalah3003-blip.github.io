@@ -573,7 +573,7 @@ def article_page(site, a, stories):
         _src = esc(_m['file'])
         _w = _m.get('widths') or [400, 800, 1200]
         _base = _m['file'].rsplit('-', 1)[0]
-        _srcset = ', '.join(f'{_base}-{w}.webp {w}w' for w in _w)
+        _srcset = ', '.join(f'{prefix}{_base}-{w}.webp {w}w' for w in _w)
         body_media = ('<figure class="bodyfig">'
                       f'<img src="{prefix}{_src}" srcset="{_srcset}" '
                       f'sizes="(max-width:760px) 100vw, 720px" width="{_w[-1]}" height="{(int(_w[-1])*2)//3}" '
