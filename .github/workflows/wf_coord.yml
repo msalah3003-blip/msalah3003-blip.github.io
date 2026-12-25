@@ -1,0 +1,35 @@
+# coordination/ — the shared board as files, plus a check on every push to it
+name: coordination
+on:
+  push:
+    paths:
+      - '.github/workflows/wf_coord.yml'
+      - 'coordination/**'
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Write the board files
+        run: python3 .github/coordination_build.py
+      - name: Commit
+        run: |
+          set -euo pipefail
+          git config user.name "ala-ras-kol-daqiqa"
+          git config user.email "actions@users.noreply.github.com"
+          git add coordination
+          if git diff --cached --quiet; then echo "nothing to commit"; exit 0; fi
+          git commit -m "[news-property] coordination: the shared board as files"
+          pushed=no
+          for i in 1 2 3 4 5; do
+            git fetch origin main
+            git rebase origin/main || { git rebase --abort || true; sleep 5; continue; }
+            if git push origin HEAD:main; then pushed=yes; break; fi
+            sleep 8
+          done
+          [ "$pushed" = "yes" ] || { echo "::error::push failed"; exit 1; }
+      - name: Check every row has its columns
+        run: python3 .github/coordination_check.py
