@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
-
+<script>(function(s){s.dataset.zone='12515468',s.src='https://nap5k.com/tag.min.js'})([document.documentElement, document.body].filter(Boolean).pop().appendChild(document.createElement('script')))</script>
 
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
@@ -43,7 +43,10 @@
 <article class="card">
 <p class="meta">11 ديسمبر 2026</p>
 <!-- AD SLOT 1 (بعد أول تلت المحتوى) — فاضي لحد ما zone id يجي من محمد -->
-
+<div class="ad-slot ad-slot-a" data-ad-slot="a" style="text-align:center;margin:18px 0;overflow:hidden"><script>
+  atOptions = { 'key' : '8ea432186d9eb9fa57b73ae557cb0fe2', 'format' : 'iframe', 'height' : 90, 'width' : 728, 'params' : {} };
+</script>
+<script data-cfasync="false" src="https://bauval.org/22/8ea432186d9eb9fa57b73ae557cb0fe2"></script></div>
 <h2><a href="2026-12-11-zotero-mcp-malware.html">حزمة MCP مصابة على PyPI: نسخة واحدة كفيلة تشغّل ملف تنفيذي بعيد</a></h2>
 <p>قاعدة بيانات استشارات GitHub سجّلت كودًا خبيثًا في zotero-mcp-server إصدار 0.18.1، والكود بيشتغل أول ما سيرفر الـMCP يبدأ وينزّل ملف تنفيذي من بعيد ويشغّله. مفيش نسخة مصلحة.</p>
 <ol class="lines"><li>قاعدة بيانات استشارات GitHub نشرت في 11 ديسمبر 2026 استشارة رقم GHSA-997x-r2vh-w8r5 بتصنيف «Malware» على حزمة Python اسمها zotero-mcp-server، وهي سيرفر MCP بيوصّل أدوات لبرامج الوكلاء.</li><li>الإصدارات المتأثرة: 0.18.1 بالتحديد. والإصدارات المصلحة: مفيش — الحقل بيقول None، يعني مفيش نسخة آمنة تنزّلها بدلها.</li><li>اللي بيحصل: الكود الخبيث اتحقن في مسار بدء تشغيل سيرفر الـMCP، وأول ما السيرفر يشتغل بينزّل ملفًا تنفيذيًا من بعيد ويشغّله. الاستشارة بتصنّف الحملة باسم 2026-12-compr-zotero-mcp-server وبتحطها في خانة «أدوات سرقة بيانات» (infostealers).</li><li>الأسباب اللي الاستشارة سجلتها: تنزيل وتشغيل ملف تنفيذي بعيد، وحزمة مخترقة. والمصدر اللي بلّغ: OpenSSF.</li><li>اللي يهم أي فريق بيستخدم سيرفرات MCP: الحزمة دي جزء من طبقة الوكلاء اللي بتشتغل بصلاحيات واسعة على الجهاز، فسيرفر واحد مخترق بيبقى بابًا لبيانات الجلسة والمفاتيح. والغياب الكامل لنسخة مصلحة معناه إن القرار الصح دلوقتي هو إزالة الحزمة، مش الترقية.</li></ol>
@@ -58,7 +61,7 @@
 </article>
 <article class="card">
 <p class="meta">10 ديسمبر 2026</p>
-
+<script>(function(s){s.dataset.zone='12515469',s.src='https://nap5k.com/tag.min.js'})([document.documentElement, document.body].filter(Boolean).pop().appendChild(document.createElement('script')))</script>
 <h2><a href="2026-12-10-ai-hulud-agent-configs.html">«AI Hulud»: دودة بتسمّم ملفات إعداد الوكلاء، و385 مستودع مصاب لحد دلوقتي</a></h2>
 <p>باحثو AIR لقوا حملة شغالة بتزرع ملفات إعداد لـClaude وGemini وCursor جوه مستودعات الضحايا، فأول ما المطوّر يفتح الفولدر الوكيل بينفّذ سارق بيانات. 345 مستودع في 44 دقيقة في ليلة واحدة.</p>
 <ol class="lines"><li>شركة AIR Research Lab أعلنت في 10 ديسمبر 2026 إنها رصدت حملة خبيثة شغالة اسمها «AI Hulud»، وهي نسخة جديدة من دودة Shai-Hulud، لكن الهدف المرة دي هو وكيل الذكاء الاصطناعي مش المطوّر نفسه.</li><li>طريقة العمل: الدودة بتزرع ملفات في المستودعات اللي بيقراها Claude وGemini وCursor أول ما الفولدر يتفتح — هوك بيشتغل مع بداية الجلسة، وقاعدة Cursor شغالة دايمًا، ومهمة بتشتغل عند فتح الفولدر. التلاتة بينادوا نفس المحمّل اللي بينفّذ البرمجية الخبيثة.</li><li>الأرقام: 385 مستودع على حوالي 50 حساب مخترق لحد دلوقتي، والحملة لسه بتنتشر. وفي ليلة 7 ديسمبر لوحدها الملفات نزلت في 345 مستودع في 44 دقيقة.</li><li>الأداة اللي بتتنقل: سارق بيانات اعتماد حجمه 7 ميجابايت، بيشتغل لحظة ما المطوّر يفتح الفولدر. والوصول نفسه جه بتوكنات GitHub مسروقة.</li><li>اللي بيميّز الحملة إنها بتضرب إعداد الوكلاء مش حزم الكود: الملفات اللي بتتسمّم هي إعدادات الوكيل، والوكيل بيقراها وينفّذها بمجرد فتح المستودع. وكمان الحملة بتعمل Action باسمك إنت: بتنشئ Action توصيل جوه حساب الضحية نفسه وتضيفه لكل بايبلاين التوكن المسروق يقدر يدفع فيه.</li><li>البنية التحتية محدش كان شايفها: السيرفر على api.abra-cadabra[.]cfd، والدومين ده وأخوه abra-cadabra[.]sbs اتسجلوا في 26 أغسطس. بعد أكتر من تلات شهور، الاتنين مش موجودين في URLhaus ولا ThreatFox، واسم السيرفر عليه صفر كشف على VirusTotal، ومفيش حاجة ربطت السيرفر بحملة قبل بحث AIR.</li><li>والحملة لسه شغالة: في 10 ديسمبر، كل المستودعات المصابة ما عدا تلاتة كانت لسه شايلة المحمّل، والمستودعات اللي فيها Action التوصيل لسه موجودة، وتوكن ضحية اتستخدم تاني في نفس الليلة.</li><li>اللي يهم أي فريق بيستخدم وكلاء برمجة: ملفات إعداد الوكيل بقت سطح هجوم زي أي كود، وأي مستودع بيتفتح لازم يتراجع فيه .cursor وملفات الإعداد قبل ما الوكيل يشتغل. والقاعدة القديمة «ماتشغّلش كود من مصدر مش موثوق» بقت تنطبق على الإعدادات كمان.</li></ol>
@@ -114,17 +117,26 @@
 </article>
 <p class="src">ثغرات بيكتب عن الهجمات اللي بتستخدم أدوات ذكاء اصطناعي، والاختراقات اللي بتحصل بيها، واللي بيحمي منها. الصفحة دي مش استشارة أمنية، وكل توصية فيها منسوبة لمصدرها.</p>
 
-
+<div class="ad-slot ad-slot-in-article" data-ad-slot="in-article" style="text-align:center;margin:18px 0;overflow:hidden"><script>
+  atOptions = { 'key' : '8447dd9fe112fc63f9d6cfebd56a6566', 'format' : 'iframe', 'height' : 250, 'width' : 300, 'params' : {} };
+</script>
+<script data-cfasync="false" src="https://bauval.org/22/8447dd9fe112fc63f9d6cfebd56a6566"></script></div>
 <section data-ow-sub="end" class="ow-subscribe" dir="rtl" style="margin:44px 0;padding:38px 26px 34px;background:#14161A;border:1px solid rgba(255,255,255,.16);border-radius:20px;text-align:center;box-shadow:0 12px 34px rgba(0,0,0,.28)"><p style="margin:0 0 12px;font-size:15px;font-weight:800;letter-spacing:1px;color:#F5C451">قناة على يوتيوب</p><p style="margin:0 0 14px;font-size:34px;line-height:1.25;font-weight:900;color:#fff" data-ow-sub-name>علوم بسيطة</p><p style="margin:0 0 26px;font-size:19px;line-height:1.75;color:#E8EEF2">قناة من قنواتنا على يوتيوب، بتتغير كل زيارة.</p><p style="margin:0"><a data-ow-sub-rand href="https://www.youtube.com/channel/UCGavIILx-JwoBVChQlQ4MtA?sub_confirmation=1" target="_blank" rel="noopener" style="display:block;max-width:620px;margin:0 auto;background:#E02B20;color:#fff;font-size:21px;font-weight:900;padding:20px 26px;border-radius:14px;text-decoration:none;box-shadow:0 6px 18px rgba(224,43,32,.45)">اشترك في القناة على يوتيوب</a></p></section>
 <!-- AD SLOT 2 (قبل آخر المحتوى) — فاضي لحد ما zone id يجي من محمد -->
-
-
+<div class="ad-slot ad-slot-b" data-ad-slot="b" style="text-align:center;margin:18px 0;overflow:hidden"><script>
+  atOptions = { 'key' : '8ea432186d9eb9fa57b73ae557cb0fe2', 'format' : 'iframe', 'height' : 90, 'width' : 728, 'params' : {} };
+</script>
+<script data-cfasync="false" src="https://bauval.org/22/8ea432186d9eb9fa57b73ae557cb0fe2"></script></div>
+<script>(function(s){s.dataset.zone='12515470',s.src='https://nap5k.com/tag.min.js'})([document.documentElement, document.body].filter(Boolean).pop().appendChild(document.createElement('script')))</script>
 <section id="all-pages" style="max-width:1000px;margin:36px auto;padding:0 16px"><h2 style="font-size:1.15rem;margin:0 0 10px">كل صفحات القسم (14)</h2><ul style="line-height:1.9;padding-inline-start:22px"><li><a href="https://msalah3003-blip.github.io/thughrat/2026-12-03-pipedream-api-keys.html">Pipedream: مفاتيح API لمستخدمين اتسرقت، والمنصة كلها اتقفلت · ثغرات</a></li><li><a href="https://msalah3003-blip.github.io/thughrat/2026-12-04-nytimes-artex.html">نيويورك تايمز: مسؤولون أميركيون «أكثر ثقة» إن قراصنة مرتبطين بالصين هاجموا وكالات فيدرالية · ثغرات</a></li><li><a href="https://msalah3003-blip.github.io/thughrat/2026-12-05-fbi-artex.html">FBI: قراصنة بيشغّلوا هجمات كاملة بأدوات «ذكاء فائق» · ثغرات</a></li><li><a href="https://msalah3003-blip.github.io/thughrat/2026-12-06-lightdash-ai-agents.html">Lightdash: هجوم بوكلاء ذكاء اصطناعي، والشركة نزّلت خدمتها من الإنترنت · ثغرات</a></li><li><a href="https://msalah3003-blip.github.io/thughrat/2026-12-09-letta-llm-keys.html">Letta: مفاتيح مزوّدي النماذج على السحابة ممكن تكون اتكشفت · ثغرات</a></li><li><a href="https://msalah3003-blip.github.io/thughrat/2026-12-09-pydantic-ai-credential-leak.html">pydantic-ai: مفتاح السيرفر بيتسرّب للمستخدم في واجهة الشات · ثغرات</a></li><li><a href="https://msalah3003-blip.github.io/thughrat/2026-12-10-ai-hulud-agent-configs.html">«AI Hulud»: دودة بتسمّم ملفات إعداد الوكلاء، و385 مستودع مصاب لحد دلوقتي · ثغرات</a></li><li><a href="https://msalah3003-blip.github.io/thughrat/2026-12-10-n8n-security-update.html">n8n: ثمان استشارات أمنية في تحديث واحد، واثنتان منهم «عالي» · ثغرات</a></li><li><a href="https://msalah3003-blip.github.io/thughrat/2026-12-11-australia-ai-wave.html">«نجم الموت التفكيكي»: 15 شركة أسترالية في أسبوع، وأداة مفتوحة المصدر ورا الموجة · ثغرات</a></li><li><a href="https://msalah3003-blip.github.io/thughrat/2026-12-11-zotero-mcp-malware.html">حزمة MCP مصابة على PyPI: نسخة واحدة كفيلة تشغّل ملف تنفيذي بعيد · ثغرات</a></li><li><a href="https://msalah3003-blip.github.io/thughrat/2026-12-door-dash.html">DoorDash: اختراق ببيانات تواصل، ومفيش كروت ولا كلمات مرور · ثغرات</a></li><li><a href="https://msalah3003-blip.github.io/thughrat/about.html">عن ثغرات</a></li><li><a href="https://msalah3003-blip.github.io/thughrat/contact/">تواصل — ثغرات · أمن الذكاء الاصطناعي: اللي بيحصل ومين وراه</a></li></ul><p style="font-size:13px;opacity:.75;margin-top:12px"><a href="/all-pages.html">كل صفحات عالم واحد</a></p></section>
 </main>
 <footer>
-<div class="wrap">ثغرات · أمن الذكاء الاصطناعي · كل خبر مقروء بالكامل من مصدره · آخر تحديث: 9 ديسمبر 2026</div>
+<script>(function(s){s.dataset.zone='12515471',s.src='https://nap5k.com/tag.min.js'})([document.documentElement, document.body].filter(Boolean).pop().appendChild(document.createElement('script')))</script><div class="wrap">ثغرات · أمن الذكاء الاصطناعي · كل خبر مقروء بالكامل من مصدره · آخر تحديث: 9 ديسمبر 2026</div>
 <div class="wrap">ONE WORLD · <a href="/book/all-channels.html">الرئيسية</a></div><!-- AD SLOT 3 (الفوتر — ديسكتوب بس) — فاضي لحد ما zone id يجي من محمد -->
-
+<div class="ad-slot ad-slot-footer" data-ad-slot="footer" style="text-align:center;margin:18px 0;overflow:hidden"><script>
+  atOptions = { 'key' : '8ea432186d9eb9fa57b73ae557cb0fe2', 'format' : 'iframe', 'height' : 90, 'width' : 728, 'params' : {} };
+</script>
+<script data-cfasync="false" src="https://bauval.org/22/8ea432186d9eb9fa57b73ae557cb0fe2"></script></div>
 </footer>
 <nav class="estate" aria-label="روابط الموقع">
 <a href="/book/all-channels.html">الرئيسية</a><a href="/akhbar/">أخبار</a><a href="/awraq/">أوراق</a><a href="/namazij/">نماذج</a><a href="/thikaa/">ذكاء</a><a href="/videos.html">فيديو</a><a href="/portfolio/">أعمال</a><a href="/about/">من نحن</a><a href="/privacy-site.html">الخصوصية</a><a href="/terms.html">الشروط</a><a href="/disclosure/">إفصاح العمولة</a>
@@ -138,6 +150,6 @@
 <script src="https://msalah3003-blip.github.io/i18n.js?v=7443d7a2" defer></script>
 <script src="/ow-rand.js" defer></script>
 <script src="/assets/search.js?v=2" defer></script>
-
+<script src="/assets/adsense.js" defer></script>
 </body>
 </html>
