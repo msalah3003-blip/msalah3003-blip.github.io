@@ -509,8 +509,11 @@ THIN_ITEM_DROP = (
     "new_site_reason", "foreign_note", "property", "story_rule", "seed_guard",
     "title_content_words", "title_complete", "title_ar_coverage",
 )
+# properties: 109 KB of site, blog and channel rows that /properties/ is generated from. It was
+# moved out with the rest of the heavy blocks on 25 Dec and put back the same day: the generator reads
+# it from the served feed, and a feed that cannot generate its own index is not thin, it is broken.
 THIN_TOP = ("generated_at", "window_hours", "engine", "run", "feed_health", "feed_enrichment",
-            "title_dedupe", "demand_signals")
+            "title_dedupe", "demand_signals", "properties")
 
 
 def thin_item(it):
