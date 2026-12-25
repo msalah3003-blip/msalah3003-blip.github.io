@@ -87,7 +87,7 @@ def head(title, desc, canonical, jsonld, extra_css=""):
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Reem+Kufi:wght@400;500;600;700&family=IBM+Plex+Sans+Arabic:wght@300;400;500;600&family=Amiri:wght@400;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/design.css?v=7">
+<link rel="stylesheet" href="assets/design.css?v=8">
 <link rel="icon" href="/assets/brand/favicon-32.png" sizes="32x32" type="image/png">
 <link rel="apple-touch-icon" href="/assets/brand/favicon-180.png">
 {MONETAG_HEAD}
@@ -152,7 +152,7 @@ def footer(links_html=""):
  <p class="fine">الصور في الموقع من ويكيميديا كومنز برخص حرة، ومنسوخة على السيرفر — مفيش ربط مباشر بموقع تاني. مصدر كل صورة ورخصتها في صفحة «مصادر الصور». المحتوى الشرعي مبني على الآيات والأحاديث الصحيحة، وكل مسألة مذكورة بمصدرها؛ ولا نُصدر فتاوى من عندنا.</p>
 </div></footer>
 {MONETAG_END}
-<script src="assets/design.js" defer></script>
+<script src="assets/design.js?v=8" defer></script>
 
 <script src="/assets/adsense.js" defer></script>
 </body>
