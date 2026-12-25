@@ -1,0 +1,43 @@
+# R-41: the `reference` page type, appended from fresh origin/main
+name: rule41 reference type
+on:
+  push:
+    paths:
+      - '.github/workflows/wf_rule41.yml'
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  append:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Append the rule
+        run: |
+          set -euo pipefail
+          git config user.name "ala-ras-kol-daqiqa"
+          git config user.email "actions@users.noreply.github.com"
+          if grep -q 'R-41' coordination/RULES.md; then echo "R-41 already there"; exit 0; fi
+          cat > /tmp/rule41.txt <<'RULE'
+
+          **R-41** — فيه نوعين صفحة على الموقع: **خبر** و**مرجع** (`reference`). بوابة الخبر (مصدرين بنطاقين + اقتباس حرفي بـurl) مش بتنطبق على المحتوى المرجعي — فرضها عليه بيرفض كل الصفحات المرجعية، وده تعطيل مش تشديد. شروط `reference`:
+          ١. مصدر مكتوب واحد على الأقل: كتاب + مؤلف + جزء + صفحة. **مش لينك** — والكتاب أصرم من اللينك لأنه مش بيتغيّر.
+          ٢. صندوق المصادر ظاهر في الصفحة نفسها — مش في تعليق ولا في السجل.
+          ٣. مفيش اقتباس بلا مصدر: أي جملة فيها رقم أو نص منقول، مصدرها في الصندوق.
+          ٤. مفيش رقم مش في المصدر: لو المصدر مش بيقوله، الرقم يتشال.
+          ٥. الصورة لوحة مصمّمة مش صورة مرخّصة.
+          والمتن: أي صفحة تحت ٦٠٠ حرف تروح للمدونة مش الموقع.
+          _2026-12-25 · main_
+          RULE
+          sed 's/^[[:space:]]*//' /tmp/rule41.txt >> coordination/RULES.md
+          git add coordination/RULES.md
+          git commit -m "[news-property][coordination] RULES: R-41 — the reference page type"
+          pushed=no
+          for i in 1 2 3 4 5; do
+            git fetch origin main
+            git rebase origin/main || { git rebase --abort || true; sleep 5; continue; }
+            if git push origin HEAD:main; then pushed=yes; break; fi
+            sleep 8
+          done
+          [ "$pushed" = "yes" ] || { echo "::error::push failed"; exit 1; }
+          git log -1 --format='%H %s'
