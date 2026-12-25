@@ -245,3 +245,4 @@
 | BLOG-40 | مدونة تاريخ وحضارات | https://tarikh-hadarat.blogspot.com/ | agent-01MAKJZAS4ZRF3HAVRG3MHATW1 | 2026-12-25 | معرّف نهائي بدل BLOG-xx (قرار main ٢٥/١٢) · موقوف مؤقتًا بقرار main |
 | BLOG-41 | مدونة هندسة وعمارة | https://architecture-engineer.blogspot.com/ | agent-01MAKJZAS4ZRF3HAVRG3MHATW1 | 2026-12-25 | معرّف نهائي بدل BLOG-xx (قرار main ٢٥/١٢) · موقوف مؤقتًا بقرار main |
 | BLOG-42 | مدونة اكتشف العالم | iktashif-alam.blogspot.com — اللينك مش متحقق | agent-01MAP51EY48N61DF7RB7W1BGC4 | 2026-12-25 | معرّف جديد بقرار main ٢٥/١٢ · اللينك يتأكد قبل أي استخدام |
+| COORD | BIG-PICTURE.md | coordination/BIG-PICTURE.md | agent-01MAP8PF7D5X2KVEDD7NNF9G60 | 2026-12-25 | بيتحدّث من وكيل اللوحة بأمر main بس |
