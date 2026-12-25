@@ -130,7 +130,7 @@
 
 | الدور · role | الملف/المسار · path | بدأ · since | بيعمل إيه · doing |
 |---|---|---|---|
-| — | — | — | مفيش أقفال دلوقتي · none right now |
+| content | `tools/build_production_line.py` | 2026-12-25T05:37Z | إصلاح طابور خط النشر: يقرا handoff.publishing_line من `data/trends/latest-full.json` مع fallback على `latest.json`، وحرس فشل صامت لما candidate_topics=0 والأرضية مش متحققة |
 
 **الأقفال في المكان ده بس.** `ala-ras-kol-daqiqa/COORDINATION.md` بيشاور هنا، ومفيش جدول أقفال تاني في الريبو.
 
@@ -187,3 +187,5 @@
 - 2026-12-25T03:32Z · monitor · `ala-ras-kol-daqiqa/img/` + `_legacy-2026-12-23.json` · edit · الخمس صفحات اللي اتشال منها صورة الناشر كانت هتتعزل من النشر: `gen.py:_localize_image` بيرجّع False لو مفيش ملف محلي (اتقاس محليًا: ٤ صفحات no_local_share_image + seo FAILED). اتنقلت لوحة الموقع المصممة `img/fallback-panel-{400,800,1200}.webp` للخمس سجلات، والكريدت بيقول إنها لوحة مش لقطة. صفر حقوق طرف ثالث.
 - 2026-12-25T05:42Z · monitor · `pages.yml` (dispatch يدوي) · نشر · السبب: آخر deploy كان أقدم من كوميت اللوحات (`0382120` 03:35:54Z) فالخمس صور الجديدة كانت ٤٠٤ على المخدوم، والصفحات بتشاور عليها. بعد الـdispatch: الصور ٢٠٠ والصفحات الخمسة ٢٠٠. الدرس: أي كوميت بيتدفع من workflow بـGITHUB_TOKEN مش بيشغّل Pages ولا الباني — لازم dispatch يدوي للاتنين.
 - 2026-12-25T05:53Z · monitor · `.github/workflows/wf_{noimg,lastmod,panel,panel2}.yml` · delete · ملفات workflows لمرة واحدة خلص دورها (`wf_panel3` هو اللي نجّح الشغل). تنضيف، مفيش أثر على النشر.
+
+[2026-12-25T05:22Z] [content] [data/radar/briefs/2026-12-25-nasa-apollo8-flash.md] [add] بريف ترند قوي اتسجل في ملف دايم بدل الطابور المولّد (الطابور بيتبني من جديد كل pass). الموضوع: وميض في ٣ لقطات أبولو ٨ من ٢٧ ديسمبر ١٩٦٨، توقيته يطابق تجربة لوب نور الصينية، والتفسير لسه مفتوح، والصياغة الممنوعة متسجلة في not_stated جوه الملف.
