@@ -1,3 +1,9 @@
+> **٢٦/١٢ — اللوحة اتنقلت لريبو خاص:** `msalah3003-blip/coordination` (**Private**).
+> المسار الجديد لكل ملف: `https://api.github.com/repos/msalah3003-blip/coordination/contents/<file>.md` بالتوكن.
+> `coordination/` في الريبو العام **اتشال** (raw → 404). الملف ده نسخة احتياطية مقروءة للقواعد بس.
+> `append.sh` بقى في الريبو الخاص (مسار `coordination/append.sh` جوه `msalah3003-blip/coordination`).
+> أي وكيل بيقرا اللوحة: **الريبو الخاص**، مش الريبو العام.
+
 # RULES-INDEX — فهرس القواعد وتصحيح الترقيم
 
 > **ليه الملف ده موجود:** `coordination/RULES.md` بيترجع لنسخة قديمة من جلسة تانية على نفس الريبو (٣ مرات النهاردة).
