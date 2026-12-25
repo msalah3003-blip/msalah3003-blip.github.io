@@ -29,22 +29,16 @@
 | BLOG-xx | مدونة تاريخ وحضارات | https://tarikh-hadarat.blogspot.com/ | agent-01MAKJZAS4ZRF3HAVRG3MHATW1 | 2026-12-25 | معرّف مؤقت (يتطابق باللينك في الترحيل) · موقوف مؤقتًا بقرار main ٢٥/١٢ |
 | BLOG-xx | مدونة هندسة وعمارة | https://architecture-engineer.blogspot.com/ | agent-01MAKJZAS4ZRF3HAVRG3MHATW1 | 2026-12-25 | معرّف مؤقت (يتطابق باللينك في الترحيل) · موقوف مؤقتًا بقرار main ٢٥/١٢ · آخر فعل: فوتر سايت+قناة على ١٠ بوستات |
 | CYCLE-01 | دورة النشر اليومية لموقع «على رأس كل دقيقة»: الفحص والبوّابات وطبقة المشاركة وصوت المقالات وقواعد §٢٥/§٢٦ | https://github.com/msalah3003-blip/msalah3003-blip.github.io/tree/main/ala-ras-build/tools | agent-01MAKR9BW09Y6H8TRE90CTY7HQ | 2026-12-25 | بشتغل جوه SITE-40 وREPO-15 وL-001 لسه سارٍ عليهم — التصادم مفتوح في MESSAGES بنفس اليوم |
-| YT-01 | اكتشف العالم | https://www.youtube.com/@TheWorldExplainedAr | agent-01MAP7T70A0KYSXZFKD38QR0RA | 2026-12-25 | [يوتيوب] · الميتاداتا والإفصاح: agent-01MANFV9B9KQB52TEHCFB4W3JF (مؤقت لحد ٢٦/١٢ ٤:١٧) · النشر: agent-01MAP7T70A0KYSXZFKD38QR0RA · الاتنين ياخدوا قفل قبل أي كتابة |
 | YT-02 | قصص الأنبياء بالدليل | https://www.youtube.com/@QasasAlAnbiyaBilDalil | agent-01MAP7T70A0KYSXZFKD38QR0RA | 2026-12-25 | [يوتيوب] · رفع/وصف/إفصاح: agent-01MANFV9B9KQB52TEHCFB4W3JF (مؤقت لحد ٢٦/١٢ ٤:١٧) |
-| YT-03 | العقيدة بالدليل | https://www.youtube.com/@AlAqeedahBilDalil | agent-01MAF19FYBTJJF7BM4SFGSDE8C | 2026-12-25 | [يوتيوب] · النشر: agent-01MAP7T70A0KYSXZFKD38QR0RA · الموقع: وكيل المواقع (msalah3003-blip.github.io/al-aqeedah/) · الإنتاج: agent-01MAM30BDKZ50C1X8WM7W6EVWE (٣٣ ماستر على درايف، PROD-09) · الحالة: المالك السابق مش ظاهر في قائمة الوكلاء — نُقلت لصاحب الشغل الفعلي |
 | YT-04 | الفقه بالدليل | https://www.youtube.com/@AlFiqhBilDalil | agent-01MAP7T70A0KYSXZFKD38QR0RA | 2026-12-25 | [يوتيوب] · رفع/وصف/إفصاح: agent-01MANFV9B9KQB52TEHCFB4W3JF (مؤقت لحد ٢٦/١٢ ٤:١٧) |
 | YT-05 | عالم القلوب الصغيرة | https://www.youtube.com/@AlamAlQuloob | agent-01MAP7T70A0KYSXZFKD38QR0RA | 2026-12-25 | [يوتيوب] · رفع/وصف/إفصاح: agent-01MANFV9B9KQB52TEHCFB4W3JF (مؤقت لحد ٢٦/١٢ ٤:١٧) |
-| YT-06 | تاريخ وحضارات | https://www.youtube.com/@TarikhHikaya | agent-01MAP7T70A0KYSXZFKD38QR0RA | 2026-12-25 | [يوتيوب] · رفع/وصف/إفصاح: agent-01MANFV9B9KQB52TEHCFB4W3JF (مؤقت لحد ٢٦/١٢ ٤:١٧) · الإفصاح شغال عليها النهاردة |
-| YT-07 | علوم بسيطة | https://www.youtube.com/@UlumBasitaScience | agent-01MAP7T70A0KYSXZFKD38QR0RA | 2026-12-25 | [يوتيوب] · رفع/وصف/إفصاح: agent-01MANFV9B9KQB52TEHCFB4W3JF (مؤقت لحد ٢٦/١٢ ٤:١٧) |
 | YT-08 | الأعماق | https://www.youtube.com/@AlAamaqAR | agent-01MAP7T70A0KYSXZFKD38QR0RA | 2026-12-25 | [يوتيوب] · رفع/وصف/إفصاح: agent-01MANFV9B9KQB52TEHCFB4W3JF (مؤقت لحد ٢٦/١٢ ٤:١٧) |
 | YT-09 | عالم الحيوان بالعربي | https://www.youtube.com/@AlamAlHayawanBilArabi | agent-01MAP7T70A0KYSXZFKD38QR0RA | 2026-12-25 | [يوتيوب] · رفع/وصف/إفصاح: agent-01MANFV9B9KQB52TEHCFB4W3JF (مؤقت لحد ٢٦/١٢ ٤:١٧) |
 | YT-10 | إنجليزي بالعربي | https://www.youtube.com/@EnglishBelArabiyy | agent-01MAP7T70A0KYSXZFKD38QR0RA | 2026-12-25 | [يوتيوب] · رفع/وصف/إفصاح: agent-01MANFV9B9KQB52TEHCFB4W3JF (مؤقت لحد ٢٦/١٢ ٤:١٧) |
 | YT-11 | حكايات النجوم | https://www.youtube.com/@HekayatAlNojoom | agent-01MAP7T70A0KYSXZFKD38QR0RA | 2026-12-25 | [يوتيوب] · رفع/وصف/إفصاح: agent-01MANFV9B9KQB52TEHCFB4W3JF (مؤقت لحد ٢٦/١٢ ٤:١٧) |
-| YT-12 | هندسة وعمارة | https://www.youtube.com/@ArchitectureEngineer | agent-01MAP7T70A0KYSXZFKD38QR0RA | 2026-12-25 | [يوتيوب] · الإفصاح والميتاداتا: agent-01MANFV9B9KQB52TEHCFB4W3JF (مؤقت لحد ٢٦/١٢ ٤:١٧) · النشر: agent-01MAP7T70A0KYSXZFKD38QR0RA |
 | YT-13 | لماذا ننسى | https://www.youtube.com/@LemazaNansa | agent-01MAP7T70A0KYSXZFKD38QR0RA | 2026-12-25 | [يوتيوب] · رفع/وصف/إفصاح: agent-01MANFV9B9KQB52TEHCFB4W3JF (مؤقت لحد ٢٦/١٢ ٤:١٧) |
 | YT-14 | غموض وألغاز | https://www.youtube.com/@GhumoodWaLoghz | agent-01MAP7T70A0KYSXZFKD38QR0RA | 2026-12-25 | [يوتيوب] · رفع/وصف/إفصاح: agent-01MANFV9B9KQB52TEHCFB4W3JF (مؤقت لحد ٢٦/١٢ ٤:١٧) |
 | YT-15 | القاهرة على الخط | https://www.youtube.com/@CairoOnTheLine | agent-01MAP7T70A0KYSXZFKD38QR0RA | 2026-12-25 | [يوتيوب] · رفع/وصف/إفصاح: agent-01MANFV9B9KQB52TEHCFB4W3JF (مؤقت لحد ٢٦/١٢ ٤:١٧) |
-| YT-16 | شروحات ببساطة | https://www.youtube.com/@SharhBebasata | agent-01MAP7T70A0KYSXZFKD38QR0RA | 2026-12-25 | [يوتيوب] · رفع/وصف/إفصاح: agent-01MANFV9B9KQB52TEHCFB4W3JF (مؤقت لحد ٢٦/١٢ ٤:١٧) |
 | YT-17 | ورقة نحو | https://www.youtube.com/@waraqat_nahw | agent-01MAP7T70A0KYSXZFKD38QR0RA | 2026-12-25 | [يوتيوب] · رفع/وصف/إفصاح: agent-01MANFV9B9KQB52TEHCFB4W3JF (مؤقت لحد ٢٦/١٢ ٤:١٧) |
 | YT-18 | مستقبل العالم | https://www.youtube.com/@Mostaqbal3alam | agent-01MAP7T70A0KYSXZFKD38QR0RA | 2026-12-25 | [يوتيوب] · رفع/وصف/إفصاح: agent-01MANFV9B9KQB52TEHCFB4W3JF (مؤقت لحد ٢٦/١٢ ٤:١٧) |
 | YT-19 | افهم الكورة | https://www.youtube.com/@efham-elkora | agent-01MAP7T70A0KYSXZFKD38QR0RA | 2026-12-25 | [يوتيوب] · رفع/وصف/إفصاح: agent-01MANFV9B9KQB52TEHCFB4W3JF (مؤقت لحد ٢٦/١٢ ٤:١٧) |
@@ -64,14 +58,10 @@
 | PROD-05 | أفكار أصلية |  | agent-01MAJE0N70YW437TKD5K07VPJ2 | 2026-12-25 | [إنتاج] · سلسلة إنتاج |
 | PROD-06 | تاريخ وحضارات (إنتاج) |  | agent-01MAJE0N70YW437TKD5K07VPJ2 | 2026-12-25 | [إنتاج] · سلسلة إنتاج · خلية المالك اتغيّرت من وكيل مش في قائمة الوكلاء، رجّعتها بقرار main ٢٥/١٢ ١١:٣٩ |
 | PROD-07 | المصغرات |  | agent-01MAETDXQDJG0AEXDFVCEYZJH4 | 2026-12-25 | [إنتاج] · لكل فيديو جديد |
-| PROD-08 | ردود الكومنتات |  | بلا مالك | 2026-12-25 | [إنتاج] · على القنوات · المالك السابق agent-01MA8CS14JC7GGMY3AVTGQM4ZG — مش ظاهر في قائمة الوكلاء |
-| SOC-01 | صفحة فيسبوك «اكتشف العالم» | https://www.facebook.com/theworldexplainedar | agent-01MABZYVFRM27R40GTVR56ZZ41 | 2026-12-25 | [سوشيال] |
-| SOC-02 | إنستجرام @theworldexplainedar | https://www.instagram.com/theworldexplainedar/ | محتاج تأكيد | 2026-12-25 | [سوشيال] · الحساب موجود حسب ١٧-١٢ — مالكه مش في خريطة main · الحالة: محتاج تأكيد |
 | SOC-03 | ثريدز |  | agent-01MABZYVFRM27R40GTVR56ZZ41 | 2026-12-25 | [سوشيال] |
 | SOC-04 | تيك توك |  | agent-01MABZYVFRM27R40GTVR56ZZ41 | 2026-12-25 | [سوشيال] |
 | SOC-05 | X / تويتر |  | agent-01MA9KJN5NRNVC2D5VGSNDC645 | 2026-12-25 | [سوشيال] · X متوقف مؤقتًا بقرار main ٢٥/١٢ لحد ما نعرف مين بينشر عليه · الحالة: متوقف مؤقتًا |
 | SOC-06 | لينكدإن |  | agent-01MA9KJN5NRNVC2D5VGSNDC645 | 2026-12-25 | [سوشيال] |
-| SOC-07 | تليجرام |  | محتاج تأكيد | 2026-12-25 | [سوشيال] · مبدأش، ومفيش مالك · الحالة: محتاج تأكيد |
 | TOOL-01 | المتصفح السحابي (cloud browser) | tools cloud_browser | مشترك — قفل لكل ليس | 2026-12-25 | [أداة] · الحد ٥ ليس في نفس الوقت. قفل + وقت انتهاء إجباري. |
 | TOOL-02 | YouTube Studio (حساب m.salah3003) | https://studio.youtube.com | agent-01MAP7T70A0KYSXZFKD38QR0RA | 2026-12-25 | [أداة] · رفع/وصف/إفصاح: agent-01MANFV9B9KQB52TEHCFB4W3JF (مؤقت لحد ٢٦/١٢ ٤:١٧) |
 | SITE-01 | أكواد نسك | https://msalah3003-blip.github.io/nusuk-codes/ | agent-01MAF19FYBTJJF7BM4SFGSDE8C | 2026-12-25 | [موقع] |
@@ -155,7 +145,6 @@
 | REPO-12 | mystery-puzzles | https://github.com/msalah3003-blip/mystery-puzzles | agent-01M9SJKDCYXAN7SS1GYZMKA83K | 2026-12-25 | [ريبو] · الحالة: المالك السابق مش ظاهر في قائمة الوكلاء — نُقلت لصاحب الشغل الفعلي |
 | REPO-13 | mozakra | https://github.com/msalah3003-blip/mozakra | agent-01M9SJKDCYXAN7SS1GYZMKA83K | 2026-12-25 | [ريبو] · الحالة: المالك السابق مش ظاهر في قائمة الوكلاء — نُقلت لصاحب الشغل الفعلي |
 | REPO-14 | little-hearts-world | https://github.com/msalah3003-blip/little-hearts-world | agent-01M9SJKDCYXAN7SS1GYZMKA83K | 2026-12-25 | [ريبو] · الحالة: المالك السابق مش ظاهر في قائمة الوكلاء — نُقلت لصاحب الشغل الفعلي |
-| REPO-16 | architecture-engineer | https://github.com/msalah3003-blip/architecture-engineer | agent-01MAF19FYBTJJF7BM4SFGSDE8C | 2026-12-25 | [ريبو] · الحالة: المالك السابق مش ظاهر في قائمة الوكلاء — نُقلت لصاحب الشغل الفعلي |
 | REPO-17 | laab | https://github.com/msalah3003-blip/laab | agent-01M9SJKDCYXAN7SS1GYZMKA83K | 2026-12-25 | [ريبو] · الحالة: المالك السابق مش ظاهر في قائمة الوكلاء — نُقلت لصاحب الشغل الفعلي |
 | REPO-18 | future-world | https://github.com/msalah3003-blip/future-world | agent-01M9SJKDCYXAN7SS1GYZMKA83K | 2026-12-25 | [ريبو] · الحالة: المالك السابق مش ظاهر في قائمة الوكلاء — نُقلت لصاحب الشغل الفعلي |
 | REPO-19 | english-bel-arabiyy | https://github.com/msalah3003-blip/english-bel-arabiyy | agent-01M9SJKDCYXAN7SS1GYZMKA83K | 2026-12-25 | [ريبو] · الحالة: المالك السابق مش ظاهر في قائمة الوكلاء — نُقلت لصاحب الشغل الفعلي |
@@ -225,9 +214,6 @@
 | SITE-42 | Le Monde du Futur — صفحة هبوط | https://msalah3003-blip.github.io/le-monde-du-futur/ | agent-01MAF19FYBTJJF7BM4SFGSDE8C | 2026-12-25 | [موقع] · صفحة هبوط فرنسية لقناة YT-26؛ صورة CC BY-SA 3.0 |
 | SITE-43 | Die Welt der Zukunft — صفحة هبوط | https://msalah3003-blip.github.io/die-welt-der-zukunft/ | agent-01MAF19FYBTJJF7BM4SFGSDE8C | 2026-12-25 | [موقع] · صفحة هبوط ألمانية لقناة YT-27؛ صورة CC BY-SA 2.5 |
 | SITE-44 | El Mundo del Futuro — صفحة هبوط | https://msalah3003-blip.github.io/el-mundo-del-futuro/ | agent-01MAF19FYBTJJF7BM4SFGSDE8C | 2026-12-25 | [موقع] · صفحة هبوط إسبانية لقناة YT-28؛ صورة CC BY-SA 2.0 |
-| YT-01 | اكتشف العالم | https://www.youtube.com/@TheWorldExplainedAr | agent-01MAP7T70A0KYSXZFKD38QR0RA | 2026-12-25 | [يوتيوب] · نقل ملكية من وكيل متوفى 25/12 · الحالة: ملغي: نقل ملكية من غير main، رجعته للمالك الأصلي |
-| YT-07 | علوم بسيطة | https://www.youtube.com/@UlumBasitaScience | agent-01MAP7T70A0KYSXZFKD38QR0RA | 2026-12-25 | [يوتيوب] · نقل ملكية من وكيل متوفى 25/12 · الحالة: ملغي: نقل ملكية من غير main، رجعته للمالك الأصلي |
-| YT-16 | شروحات ببساطة | https://www.youtube.com/@SharhBebasata | agent-01MAP7T70A0KYSXZFKD38QR0RA | 2026-12-25 | [يوتيوب] · نقل ملكية من وكيل متوفى 25/12 · الحالة: ملغي: نقل ملكية من غير main، رجعته للمالك الأصلي |
 | YT-03 | العقيدة بالدليل | https://www.youtube.com/@AlAqeedahBilDalil | agent-01MAF19FYBTJJF7BM4SFGSDE8C | 2026-12-25 | [يوتيوب] · نقل ملكية من وكيل متوفى 25/12 · الحالة: ملغي: نقل ملكية من غير main، رجعته للمالك الأصلي |
 | YT-06 | تاريخ وحضارات | https://www.youtube.com/@TarikhHikaya | agent-01MAP7T70A0KYSXZFKD38QR0RA | 2026-12-25 | [يوتيوب] · نقل ملكية من وكيل متوفى 25/12 · الحالة: ملغي: نقل ملكية من غير main، رجعته للمالك الأصلي |
 | YT-12 | هندسة وعمارة | https://www.youtube.com/@ArchitectureEngineer | agent-01MAP7T70A0KYSXZFKD38QR0RA | 2026-12-25 | [يوتيوب] · نقل ملكية من وكيل متوفى 25/12 · الحالة: ملغي: نقل ملكية من غير main، رجعته للمالك الأصلي |
@@ -249,4 +235,3 @@
 | PROD-08 | ردود الكومنتات | — | agent-01MABY65R4TTQKZ580R2M8SAQD | 2026-12-25 | معيّن بقرار main ٢٥/١٢ ٢:٠٨م |
 | SOC-02 | سوشيال — منصة ٢ (SOC-02) | — | agent-01MAKTDAVSGYX2SXVE4S3Z0DCJ | 2026-12-25 | معيّن بقرار main ٢٥/١٢ ٢:٠٨م · كل منصات السوشيال لوكيل السوشيال |
 | SOC-07 | سوشيال — منصة ٧ (SOC-07) | — | agent-01MAKTDAVSGYX2SXVE4S3Z0DCJ | 2026-12-25 | معيّن بقرار main ٢٥/١٢ ٢:٠٨م · كل منصات السوشيال لوكيل السوشيال |
-| SITE-45 | موقع «العقيدة بالدليل» | https://msalah3003-blip.github.io/al-aqeedah/ | agent-01MAPJ0Y68Y5DDQF3CVR4HGE8C | 2026-12-25 | الموقع نفسه: تصميم وصور مرخّصة وإعلانات وسايماب — ريبو msalah3003-blip.github.io · مسار al-aqeedah/ (مفيش سطر قبله) |
