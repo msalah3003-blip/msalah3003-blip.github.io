@@ -443,8 +443,16 @@ def enrich(payload):
             e["page_slug"] = it.get("page_slug")
             fp = parse_dt(it.get("first_published"))
             e["write_latency_hours"] = round((NOW - fp).total_seconds() / 3600.0, 1) if fp else None
+            # A stamp only measures the writing stage when the page appeared while we were watching.
+            # If the page was already there the first time this topic was seen, the number is an upper
+            # bound and must never enter an average: 78.9 hours read as a measurement once and it was
+            # only the age of a page nobody had timed.
+            e["write_latency_kind"] = "measured" if e.get("page_seen_missing_at") else "upper-bound"
+        if not it.get("page_exists") and not e.get("page_seen_missing_at"):
+            e["page_seen_missing_at"] = new
         it["page_published_at"] = e.get("page_published_at")
         it["write_latency_hours"] = e.get("write_latency_hours")
+        it["write_latency_kind"] = e.get("write_latency_kind")
         ledger[k] = e
     if len(ledger) > 20000:
         ledger = dict(sorted(ledger.items(), key=lambda kv: kv[1].get("last_seen") or "")[-20000:])
@@ -469,7 +477,10 @@ def enrich(payload):
         "freshness": freshness_counts,
         "writing": {
             "pages_stamped": sum(1 for i in items if i.get("page_published_at")),
-            "latency_hours": [i.get("write_latency_hours") for i in items if i.get("write_latency_hours") is not None],
+            "measured_hours": [i.get("write_latency_hours") for i in items
+                               if i.get("write_latency_hours") is not None and i.get("write_latency_kind") == "measured"],
+            "upper_bound_hours": [i.get("write_latency_hours") for i in items
+                                  if i.get("write_latency_hours") is not None and i.get("write_latency_kind") != "measured"],
         },
     }
     payload["feed_enrichment"] = summary
@@ -528,8 +539,28 @@ def thin_item(it):
     return o
 
 
+def thin_properties(p):
+    """/properties/ reads the note, the slug, the count and the topic titles - nothing else.
+
+    The rows themselves come from empire-app/tools/properties.json; the feed only supplies the topics
+    matched to each slug. Carrying name, url, subject and language here as well made a second source
+    of truth for data this repository already holds, and 110 KB of it.
+    """
+    if not isinstance(p, dict):
+        return p
+    rows = []
+    for r in (p.get("rows") or []):
+        rows.append({"slug": r.get("slug"),
+                     "topic_count": r.get("topic_count"),
+                     "topics": [{"title": (t or {}).get("title") or (t or {}).get("topic")}
+                                for t in (r.get("topics") or []) if isinstance(t, dict)]})
+    return {"note": p.get("note"), "rows": rows}
+
+
 def thin_payload(full):
     thin = {k: full[k] for k in THIN_TOP if k in full}
+    if "properties" in thin:
+        thin["properties"] = thin_properties(thin["properties"])
     h = full.get("handoff") or {}
     thin["handoff"] = {"new_sites_line": h.get("new_sites_line") or []}
     thin["watchlist"] = [{"slug": w.get("slug"), "title": w.get("title"),
