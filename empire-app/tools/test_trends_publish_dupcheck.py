@@ -22,9 +22,11 @@ import sys
 HERE = os.path.dirname(os.path.abspath(__file__))
 PUBLISHER = os.path.join(HERE, "trends-publish.py")
 WANTED = ("title_tokens", "title_overlap", "published_corpus", "published_duplicate",
-          "dup_overlap", "dup_blocking", "dup_note")
+          "dup_overlap", "dup_blocking", "dup_note", "numbers_in", "material_new_fact",
+          "update_verdict", "_same_figure", "_as_number")
 CONSTANTS = ("DUP_BLOCK_OVERLAP", "DUP_WINDOW_DAYS", "DUP_NOTE_OVERLAP",
-             "_AR_DIACRITICS", "_AR_FOLD", "_AR_STOP")
+             "_AR_DIACRITICS", "_AR_FOLD", "_AR_STOP", "_AR_DIGITS", "_NEW_PARTY",
+             "MAX_UPDATES_PER_PAGE")
 
 
 def load(path=PUBLISHER):
@@ -46,7 +48,7 @@ def load(path=PUBLISHER):
     for name in CONSTANTS:
         if name not in body:
             raise SystemExit("publisher no longer defines %s" % name)
-    ns = {"os": os}
+    ns = {"os": os, "re": __import__("re")}
     exec(body, ns)
     return ns
 
@@ -125,6 +127,51 @@ def main():
         print("%s %s" % ("ok  " if ok else "FAIL", label))
         if not ok:
             failures.append(label)
+    # --- a follow-up may stand beside its original only when it brings something new -------------
+    kuwait_old = {
+        "slug": "kuwait-blames-iraq-groups-drone-attacks-article-51",
+        "title": "الكويت تحمّل «فصائل من العراق» مسيّرات الخميس وتتمسك بالمادة 51",
+        "text": "وزارة الخارجية الكويتية أدانت الجمعة هجمات بطائرات مسيّرة قالت إن «فصائل وميليشيات "
+                "وجماعات مسلحة» شنتها من الأراضي العراقية مساء الخميس، ووصفتها بأنها انتهاك لسيادة "
+                "الكويت، مع الإشارة لحق الدفاع عن النفس وفق المادة 51",
+        "update_of": None,
+    }
+    kuwait_new = ("كتائب حزب الله تتبنى مسيّرات الكويت: استهدفنا قاعدة أميركية والسعودية تدين "
+                  "الكويت تحمّل فصائل من العراق مسيّرات الخميس وتتمسك بالمادة 51")
+    japan_old = {
+        "slug": "japan-fy2027-record-budget-defense-debt",
+        "title": "اليابان تقر موازنة ٢٠٢٧ بـ١٥١٫٦ تريليون ين — الدفاع ١٣٫٤ تريليون ين و٨٢٫٨ مليار دولار",
+        "text": "أقرت اليابان موازنة ٢٠٢٧ بـ١٥١٫٦ تريليون ين، الدفاع ١٣٫٤ تريليون ين و٨٢٫٨ مليار دولار",
+        "update_of": None,
+    }
+    japan_new = "اليابان تقر موازنة ٢٠٢٧ بـ١٥١٫٦ تريليون ين — الدفاع ١٣٫٤ تريليون ين و٨٢٫٨ مليار دولار"
+    corpus_u = [kuwait_old, japan_old]
+    v_claim = ns["update_verdict"](kuwait_new, kuwait_old, corpus_u)
+    v_repeat = ns["update_verdict"](japan_new, japan_old, corpus_u)
+    capped = dict(kuwait_old, slug="already-updated")
+    v_capped = ns["update_verdict"](
+        kuwait_new, capped, corpus_u + [{"slug": "follow-up-1", "update_of": "already-updated",
+                                         "title": "متابعة أولى", "text": "متابعة أولى"}] +
+        [{"slug": "follow-up-2", "update_of": "already-updated", "title": "متابعة تانية",
+          "text": "متابعة تانية"}])
+    extra = [
+        ("update: a claim that was not in the original makes it update_of",
+         v_claim.get("verdict") == "update_of"),
+        ("update: the same numbers with nothing new stays blocked", v_repeat.get("verdict") == "block"),
+        ("update: 83 against a published 82.8 is the same figure, not a new fact",
+         ns["_same_figure"]("83", "82.8") and not ns["material_new_fact"]("بنحو 83 مليار", "٨٢٫٨ مليار")),
+        ("update: 5 dead against a published 3 is a new fact",
+         bool(ns["material_new_fact"]("مقتل 5", "مقتل 3"))),
+        ("update: the second follow-up is an edit of the original page",
+         v_capped.get("verdict") == "edit_original"),
+        ("update: an unrelated story is neither", ns["update_verdict"](
+            "زامبيا: أربع شركات للمياه تعزز إمدادات المياه", kuwait_old, corpus_u).get("verdict") == "new"),
+    ]
+    for label, ok in extra:
+        print("%s %s" % ("ok  " if ok else "FAIL", label))
+        if not ok:
+            failures.append(label)
+    checks = checks + extra
     total = len(out) + len(checks)
     print("\n%d/%d passed" % (total - len(failures), total))
     if failures:

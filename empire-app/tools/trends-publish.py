@@ -321,10 +321,15 @@ def published_corpus(root="ala-ras-build/editorial", days=None, now=None):
             if when is not None and when < cutoff:
                 continue
             for lang, body in (r.get("langs") or {}).items():
-                title = (body or {}).get("title")
-                if title:
-                    rows.append({"title": title, "lang": lang, "slug": r.get("slug"),
-                                 "published_at": stamp})
+                body = body or {}
+                title = body.get("title")
+                if not title:
+                    continue
+                text = " ".join([title, body.get("dek") or ""] +
+                                [str(x) for x in (body.get("body") or [])])
+                rows.append({"title": title, "lang": lang, "slug": r.get("slug"),
+                             "published_at": stamp, "text": text,
+                             "update_of": r.get("update_of")})
     return rows
 
 
@@ -340,6 +345,86 @@ def published_duplicate(title, corpus, threshold=None):
         return {"overlap": round(best, 3), "title": hit.get("title"), "slug": hit.get("slug"),
                 "published_at": hit.get("published_at")}
     return None
+
+
+_AR_DIGITS = {ord(a): ord(b) for a, b in zip(u"\u0660\u0661\u0662\u0663\u0664\u0665\u0666\u0667\u0668\u0669",
+                                                 u"0123456789")}
+
+
+def numbers_in(text):
+    """The numbers a text states, normalised so an Arabic numeral and a western one compare equal."""
+    t = (text or "").translate(_AR_DIGITS).replace(u"\u066b", ".").replace(u"\u066c", ",")
+    out = set()
+    for m in re.finditer(r"\d[\d.,]*", t):
+        v = m.group(0).strip(".,")
+        if v:
+            out.add(v)
+    return out
+
+
+# A follow-up is allowed to exist beside its original only when it brings something the original did
+# not have. main, 26 Dec: a new number, a new party claiming or announcing, or a new official decision
+# or statement - not a different wording, not extra detail, not the same numbers in another order.
+_NEW_PARTY = (u"تبنى", u"تبنت", u"يتبنى", u"أعلنت مسؤوليتها", u"اعلنت مسؤوليتها", u"أعلن مسؤوليته",
+              u"أعلنت", u"أعلن", u"قرار", u"قضت", u"حكمت", u"أقرت", u"أقر", u"صادق", u"وقعت",
+              u"استقال", u"أقال", u"عيّن", u"عين")
+MAX_UPDATES_PER_PAGE = int(os.environ.get("FEED_MAX_UPDATES_PER_PAGE") or 1)
+
+
+def _as_number(tok):
+    try:
+        return float(tok.replace(",", ""))
+    except Exception:
+        return None
+
+
+def _same_figure(a, b):
+    """Whether two figures are the same fact written to a different precision: 83 and 82.8 are."""
+    na, nb = _as_number(a), _as_number(b)
+    if na is None or nb is None:
+        return a == b
+    if na == nb:
+        return True
+    return abs(na - nb) <= max(0.5, 0.05 * max(abs(na), abs(nb)))
+
+
+def material_new_fact(new_text, old_text):
+    """What the follow-up brings that the original did not: (kind, the fact) or None."""
+    old_numbers = numbers_in(old_text)
+    fresh = set()
+    for n in numbers_in(new_text):
+        if any(_same_figure(n, o) for o in old_numbers):
+            continue
+        fresh.add(n)
+    if fresh:
+        return ("new_number", ", ".join(sorted(fresh)[:4]))
+    old_tokens = title_tokens(old_text)
+    for word in _NEW_PARTY:
+        if word in (new_text or "") and word not in old_tokens and word not in (old_text or ""):
+            return ("new_party_or_decision", word)
+    return None
+
+
+def update_verdict(new_text, original, corpus, threshold=None):
+    """Whether a story that repeats a published page may stand as a follow-up, or must stop.
+
+    Returns {"verdict": "new" | "update_of" | "block", ...}. A repeat with nothing new is a repeat and
+    stops. A repeat with a material new fact becomes update_of, and only while the original carries
+    fewer than MAX_UPDATES_PER_PAGE follow-ups: the third one belongs inside the original page.
+    """
+    rep = published_duplicate(new_text, [original], threshold)
+    if not rep:
+        return {"verdict": "new"}
+    fact = material_new_fact(new_text, original.get("text") or original.get("title") or "")
+    if not fact:
+        return {"verdict": "block", "overlap": rep["overlap"], "title": rep["title"],
+                "reason": "repeats a published page and brings nothing new"}
+    existing = [r for r in corpus if r.get("update_of") == original.get("slug")]
+    if len(existing) >= MAX_UPDATES_PER_PAGE:
+        return {"verdict": "edit_original", "overlap": rep["overlap"], "title": rep["title"],
+                "fact": fact, "reason": "the original already carries %d follow-up(s)" % len(existing)}
+    return {"verdict": "update_of", "overlap": rep["overlap"], "title": rep["title"],
+            "slug": original.get("slug"), "fact": fact}
 
 
 def dup_overlap(it):
@@ -360,6 +445,14 @@ def dup_blocking(it):
 
 def dup_note(it):
     """The fact behind the verdict, so a reader sees the reason and not only the label."""
+    upd = it.get("update_of")
+    if upd:
+        return 'update_of: %s - repeats a published page but brings a new fact (%s: %s)' % (
+            upd.get("slug"), upd.get("fact_kind"), (upd.get("new_fact") or "")[:80])
+    inside = it.get("belongs_inside_published")
+    if inside:
+        return 'belongs inside the published page %s: it already carries its follow-up, so this is an edit of that page (%s), not a new page' % (
+            inside.get("slug"), (inside.get("new_fact") or "")[:80])
     rep = it.get("duplicate_of_published")
     if rep:
         return 'duplicate of a published page: titles overlap %.2f with "%s" (%s)' % (
@@ -534,7 +627,19 @@ def enrich(payload):
         title = it.get("title_ar") or it.get("title")
         rep = published_duplicate(title, corpus) if title else None
         if rep:
-            it["duplicate_of_published"] = rep
+            original = next((r for r in corpus if r.get("slug") == rep.get("slug")), None)
+            verdict = update_verdict(title, original or {}, corpus) if original else {"verdict": "block"}
+            if verdict.get("verdict") == "update_of":
+                it["update_of"] = {"slug": verdict.get("slug"), "overlap": verdict.get("overlap"),
+                                   "fact_kind": (verdict.get("fact") or ("", ""))[0],
+                                   "new_fact": (verdict.get("fact") or ("", ""))[1]}
+            elif verdict.get("verdict") == "edit_original":
+                it["belongs_inside_published"] = {"slug": (original or {}).get("slug"),
+                                                  "overlap": verdict.get("overlap"),
+                                                  "new_fact": (verdict.get("fact") or ("", ""))[1]}
+                it["duplicate_of_published"] = rep
+            else:
+                it["duplicate_of_published"] = rep
         else:
             best = 0.0
             near = None
@@ -718,6 +823,9 @@ def enrich(payload):
             "threshold": DUP_BLOCK_OVERLAP,
             "corpus_rows": len(corpus),
             "blocked": sum(1 for i in items if i.get("duplicate_of_published")),
+            "updates": sum(1 for i in items if i.get("update_of")),
+            "belongs_inside": sum(1 for i in items if i.get("belongs_inside_published")),
+            "max_updates_per_page": MAX_UPDATES_PER_PAGE,
             "near_misses": sum(1 for i in items if i.get("near_published")),
             "note": ("blocked counts stories that repeat a page published inside the window; near_misses "
                      "counts stories within %.1f of the threshold and are recorded, not stopped"
