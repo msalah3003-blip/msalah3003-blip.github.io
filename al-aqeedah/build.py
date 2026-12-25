@@ -141,7 +141,7 @@ def footer(links_html=""):
 </div></footer>
 {MONETAG_END}
 <script src="assets/design.js" defer></script>
-<script src="/assets/search.js" defer></script>
+
 <script src="/assets/adsense.js" defer></script>
 </body>
 </html>"""
