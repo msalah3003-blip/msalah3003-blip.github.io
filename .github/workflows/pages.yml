@@ -181,6 +181,8 @@ jobs:
             --exclude='node_modules' \
             --exclude='*.md' \
             --exclude='ala-ras-build/**' \
+            --exclude='_src/**' \
+            --exclude='sites*.txt' \
             --include='empire-app/' \
             --include='empire-app/latest.json' \
             --include='empire-app/index.html' \
@@ -326,6 +328,19 @@ jobs:
       # عن مواقع محمد وتحذيرات أدسنس، وأي حد يقراها من الموقع. بتفضل في الريبو (الوكلاء
       # بيقروا منها بالـAPI)، وبتتشال من الـartifact قبل الرفع. الحارس القديم كان بيتطلب
       # وجودها — اتحول لعكسه: النشر بيفشل لو رجعت للـartifact.
+      # 2026-12-26 (main): ملفين داخليين كانوا منشورين في الجذر — `sites.txt` و
+      # `sites-github-paused.txt` — واحد منهم فيه قرار محمد الداخلي. اتنقلوا لـ`_src/`
+      # (مستثنى من الـartifact)، والحارس ده بيمنع رجوعهم.
+      - name: "Guard: no internal notes at the site root"
+        run: |
+          set -e
+          bad=$(ls _site/sites*.txt 2>/dev/null || true)
+          if [ -n "$bad" ]; then
+            echo "::error title=pages::ملف داخلي هيطلع على الموقع: $bad"
+            exit 1
+          fi
+          echo "مفيش ملف داخلي في جذر _site"
+
       - name: "Guard: the board is NOT published (served 404, repo 200)"
         run: |
           set -e
