@@ -1133,3 +1133,4 @@ generation path are theirs to take; what is not on the table is a second player.
 | ٦١ | 21:08 | خلص | بناء | دفعة: [agent-01MAKR9BW09Y6H8TRE90CTY7HQ][news-property] CYC18: صفحات وطبقات البناء بعد الخبر (2/2) | ala-ras-kol-daqiqa/ · ala-ras-build/ | be979a4f55 · ref=ok |
 | ٦٢ | 22:06 | يبدأ | بناء | جولة نشر: تجميع · بوّابات · رسم · طبقات · فحص | editorial/ · site/ | منتظر التحقق |
 | ٦٣ | 22:07 | خلص | بناء | دفعة: [agent-01MAKR9BW09Y6H8TRE90CTY7HQ][news-property] CYC19: الأمن السوري يوقف طلال طلاس ونجله — البيان نشر سيرتهما العسكرية (1/2) | ala-ras-kol-daqiqa/ · ala-ras-build/ | 8faee00099 · ref=ok |
+| ٦٤ | 22:07 | خلص | بناء | دفعة: [agent-01MAKR9BW09Y6H8TRE90CTY7HQ][news-property] CYC19: صفحات وطبقات البناء بعد الخبر (2/2) | ala-ras-kol-daqiqa/ · ala-ras-build/ | 018152e1ca · ref=ok |
