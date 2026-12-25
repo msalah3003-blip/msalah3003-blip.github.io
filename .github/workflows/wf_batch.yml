@@ -1,0 +1,48 @@
+# Hand-run tool: runs ala-ras-build/tools/batch_fix.py — the two descriptions that clear the
+# 80-char gate (the added sentence is verbatim from the article body), the page counter on the
+# news site, three more /go/sub pages, and P-017/P-018 in PROBLEMS.md.
+name: descriptions, counter, go sub
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+  actions: write
+jobs:
+  batch:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Apply
+        run: |
+          set -euo pipefail
+          python3 ala-ras-build/tools/batch_fix.py
+          python3 -m py_compile ala-ras-build/tools/batch_fix.py
+          echo "go/sub pages: $(find go/sub -name index.html | wc -l)"
+      - name: Commit and push
+        run: |
+          set -uo pipefail
+          git config user.name "news-property"
+          git config user.email "actions@users.noreply.github.com"
+          git add -A
+          if git diff --cached --quiet; then echo "nothing staged"; exit 0; fi
+          git commit -m "[agent-01MAF4N09QRP0YYR0RX94ECTFT][web] two descriptions over the 80-char gate, the news page counter, three more go/sub pages, P-017 and P-018"
+          for i in $(seq 1 10); do
+            git fetch -q origin main
+            if git rebase origin/main >/dev/null 2>&1; then
+              if git push origin HEAD:main; then echo "pushed on attempt $i"; git log -1 --format='%H %s'; exit 0; fi
+            else
+              git rebase --abort >/dev/null 2>&1 || true
+            fi
+            sleep 8
+          done
+          echo "::error::push failed"; exit 1
+      - name: Dispatch the builder and the deploy
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          sleep 5
+          for wf in ala-ras-kol-daqiqa.yml pages.yml; do
+            curl -sS -X POST -H "Authorization: Bearer $GH_TOKEN" -H "Accept: application/vnd.github+json" \
+              "https://api.github.com/repos/${{ github.repository }}/actions/workflows/$wf/dispatches" \
+              -d '{"ref":"main"}' -w "\n$wf dispatch %{http_code}\n" || true
+          done
