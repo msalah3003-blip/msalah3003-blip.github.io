@@ -16,10 +16,9 @@ name: radar
 # this file is the fallback; the push trigger that used to carry the clock is removed below.
 
 on:
-  workflow_run:
-    workflows: ["publishing"]
-    types: [completed]
-  workflow_dispatch:
+  schedule:
+    - cron: '*/30 * * * *'
+  workflow_dispatch: {}
 permissions:
   contents: write
 
