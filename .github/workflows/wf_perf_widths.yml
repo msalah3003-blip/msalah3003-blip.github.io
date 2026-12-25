@@ -1,0 +1,96 @@
+name: perf image widths
+
+# One-off patch line. A 150px card thumbnail was fetching 800w (135 KB) because a
+# high-DPR phone asks for 150x3=450 CSS px; the hero took 1200w. Cards now offer
+# 400w only, the hero and the lead offer 400/800.
+# Dispatch only. It patches, compiles, and commits. A missing anchor fails the run
+# instead of writing half a patch, so it is safe to re-run.
+
+on:
+  push:
+    paths:
+      - '.github/workflows/wf_perf_widths.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: repo-writes-perf-widths
+  cancel-in-progress: false
+
+jobs:
+  patch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+
+      - name: Patch the renderers
+        run: |
+          python3 - <<'PY'
+          import os, sys
+          R = os.path.join('ala-ras-build', 'tools', 'render.py')
+          D = os.path.join('ala-ras-build', 'tools', 'render_design.py')
+
+          r = open(R, encoding='utf-8').read()
+          pairs_r = [
+           ("def srcset(slug, root=''):\n    return ', '.join(f'{root}img/{slug}-{w}.webp {w}w' for w in (400, 800, 1200))\n",
+            "def srcset(slug, root='', widths=(400, 800, 1200)):\n    return ', '.join(f'{root}img/{slug}-{w}.webp {w}w' for w in widths)\n"),
+           ("def img_tag(site, a, sizes, root='', loading='', cls=''):",
+            "def img_tag(site, a, sizes, root='', loading='', cls='', widths=(400, 800, 1200)):"),
+           ("    return (f'<img alt=\"{attr(a.get(\"alt\") or a[\"title\"])}\" class=\"{cls}\" height=\"500\"{ld} '\n"
+            "            f'sizes=\"{sizes}\" src=\"{root}img/{a[\"slug\"]}-800.webp\" '\n"
+            "            f'srcset=\"{srcset(a[\"slug\"], root)}\" width=\"800\"/>')\n",
+            "    _w = max(widths)\n"
+            "    return (f'<img alt=\"{attr(a.get(\"alt\") or a[\"title\"])}\" class=\"{cls}\" height=\"500\"{ld} '\n"
+            "            f'sizes=\"{sizes}\" src=\"{root}img/{a[\"slug\"]}-{_w}.webp\" '\n"
+            "            f'srcset=\"{srcset(a[\"slug\"], root, widths)}\" width=\"{_w}\"/>')\n"),
+          ]
+          for old, new in pairs_r:
+              if r.count(old) != 1:
+                  sys.exit('render.py anchor count %d: %r' % (r.count(old), old[:60]))
+              r = r.replace(old, new, 1)
+          open(R, 'w', encoding='utf-8').write(r)
+
+          d = open(D, encoding='utf-8').read()
+          pairs_d = [
+           ("def shot(a, prefix, site, ratio='r32', sizes='(max-width:760px) 100vw, 620px', loading=''):",
+            "def shot(a, prefix, site, ratio='r32', sizes='(max-width:760px) 100vw, 620px', loading='', widths=(400, 800, 1200)):"),
+           ("    inner = img_tag(site, a, sizes, prefix, loading)\n",
+            "    inner = img_tag(site, a, sizes, prefix, loading, widths=widths)\n"),
+           ("shot(top, prefix, site, \"r43\", \"150px\")", "shot(top, prefix, site, \"r43\", \"150px\", widths=(400,))"),
+           ("shot(a, prefix, site, \"r32\", \"(max-width:720px) 100vw, 380px\", \"lazy\")", "shot(a, prefix, site, \"r32\", \"(max-width:720px) 100vw, 380px\", \"lazy\", widths=(400,))"),
+           ("shot(a, prefix, site, \"r219\", \"(max-width:900px) 100vw, 1100px\")", "shot(a, prefix, site, \"r219\", \"(max-width:900px) 100vw, 1100px\", widths=(400, 800))"),
+           ("img_tag(site, a, '100vw', prefix)", "img_tag(site, a, '100vw', prefix, widths=(400, 800))"),
+           ("hero_img = img_tag(site, a, '(max-width:760px) 100vw, 720px', prefix)", "hero_img = img_tag(site, a, '(max-width:760px) 100vw, 720px', prefix, widths=(400, 800))"),
+           ('img_tag(site, a, "96px", prefix, "lazy")', 'img_tag(site, a, "96px", prefix, "lazy", widths=(400,))'),
+           ('shot(lead, prefix, site, "r32", "(max-width:760px) 100vw, 560px")', 'shot(lead, prefix, site, "r32", "(max-width:760px) 100vw, 560px", widths=(400, 800))'),
+          ]
+          for old, new in pairs_d:
+              if d.count(old) != 1:
+                  sys.exit('render_design.py anchor count %d: %r' % (d.count(old), old[:60]))
+              d = d.replace(old, new, 1)
+          open(D, 'w', encoding='utf-8').write(d)
+          print('patched ok')
+          PY
+
+      - name: Compile and commit
+        run: |
+          set -e
+          python3 -m py_compile ala-ras-build/tools/render.py ala-ras-build/tools/render_design.py
+          git config user.name "one-world publisher"
+          git config user.email "publisher@users.noreply.github.com"
+          git add ala-ras-build/tools/render.py ala-ras-build/tools/render_design.py
+          if git diff --cached --quiet; then echo "nothing to commit: already patched"; exit 0; fi
+          git commit -m "perf: cards take 400w, hero caps at 800w (was 1200 on high-DPR phones)"
+          for i in 1 2 3 4 5; do
+            if git push; then echo "pushed on attempt $i"; exit 0; fi
+            echo "::warning::push rejected on attempt $i; rebasing"
+            git pull --rebase --autostash
+            python3 -m py_compile ala-ras-build/tools/render.py ala-ras-build/tools/render_design.py
+            sleep 8
+          done
+          echo "::error::push rejected five times"; exit 1
