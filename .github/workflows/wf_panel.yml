@@ -1,0 +1,110 @@
+name: panel instead of publisher photo
+
+# The five pages whose publisher photo came out need a local image or gen.py refuses
+# to publish them (gen.py:_localize_image). The site's own designed panel is copied to
+# those slugs and the records point at it, with a credit that says it is a panel and
+# not a picture of the event. The last step dispatches the builder, because a commit
+# pushed with GITHUB_TOKEN never starts another workflow.
+
+on:
+  push:
+    paths:
+      - '.github/workflows/wf_panel.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  actions: write
+
+concurrency:
+  group: repo-writes-panel
+  cancel-in-progress: false
+
+jobs:
+  panel:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+
+      - name: Log first
+        run: |
+          set -e
+          cat >> COORDINATION.md <<'LOG'
+          - 2026-12-25T03:30Z · monitor · `ala-ras-kol-daqiqa/img/` + `ala-ras-build/editorial/_legacy-2026-12-23.json` · edit · الخمس صفحات اللي اتشال منها صورة الناشر كانت هتتعزل من النشر: `gen.py:_localize_image` بيرجّع False لو مفيش ملف محلي، فالصفحة متتنشرش والبناء يقع (اتقاس محليًا: ٤ صفحات «no local share image» + seo FAILED). الحل: لوحة الموقع المصممة نفسها (`img/fallback-panel-{400,800,1200}.webp`) اتنقلت للخمس سجلات، والكريدت بيقول إنها لوحة مش لقطة. مفيش حقوق طرف ثالث.          LOG
+          git config user.name "one-world publisher"
+          git config user.email "publisher@users.noreply.github.com"
+          git add COORDINATION.md
+          git commit -m "log: the five pages get the designed panel"
+          for i in 1 2 3; do
+            if git push; then break; fi
+            git pull --rebase --autostash
+            sleep 6
+          done
+
+      - name: Point the five records at the panel
+        run: |
+          set -e
+          python3 - <<'PY'
+          import json, os, shutil
+          IMG = os.path.join('ala-ras-kol-daqiqa', 'img')
+          SLUGS = [
+              'ahly-57357-visit-khatib-message',
+              'anthropic-ipo-month-outperformance',
+              'inter-lazio-super-cup-2026',
+              'supermoon-december-2026-closest-since-2018',
+              'trump-ai-chip-export-bill-congress-331-0',
+          ]
+          CREDIT = 'لوحة مصمّمة داخل التحرير — ليست لقطة للحدث'
+          copied = 0
+          for s in SLUGS:
+              for w in (400, 800, 1200):
+                  src = os.path.join(IMG, 'fallback-panel-%d.webp' % w)
+                  dst = os.path.join(IMG, '%s-%d.webp' % (s, w))
+                  if not os.path.exists(src):
+                      raise SystemExit('missing source panel: ' + src)
+                  shutil.copyfile(src, dst)
+                  copied += 1
+          print('panel files written:', copied)
+
+          J = os.path.join('ala-ras-build', 'editorial', '_legacy-2026-12-23.json')
+          recs = json.load(open(J, encoding='utf-8'))
+          n = 0
+          for r in recs:
+              if r.get('slug') in SLUGS:
+                  r['image'] = {
+                      'src': 'img/%s-1200.webp' % r['slug'],
+                      'alt': r.get('title') or '',
+                      'credit': CREDIT,
+                      'license': 'تصميم داخلي — لا حقوق طرف ثالث',
+                      'generated': False,
+                      'fallback': True,
+                  }
+                  n += 1
+          if n != len(SLUGS):
+              raise SystemExit('records found %d, expected %d' % (n, len(SLUGS)))
+          open(J, 'w', encoding='utf-8').write(json.dumps(recs, ensure_ascii=False, indent=1) + '\n')
+          print('records re-pointed at the panel:', n)
+          PY
+          git add ala-ras-kol-daqiqa/img ala-ras-build/editorial/_legacy-2026-12-23.json
+          if git diff --cached --quiet; then echo "nothing staged"; exit 0; fi
+          git commit -m "images: the five pages use the designed panel instead of a publisher photo"
+          for i in 1 2 3 4 5; do
+            if git push; then echo "pushed on attempt $i"; break; fi
+            git pull --rebase --autostash
+            sleep 8
+          done
+
+      - name: Dispatch the builder
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -e
+          curl -sS -f -X POST \
+            -H "Authorization: Bearer $GH_TOKEN" \
+            -H "Accept: application/vnd.github+json" \
+            "$GITHUB_API_URL/repos/$GITHUB_REPOSITORY/actions/workflows/ala-ras-kol-daqiqa.yml/dispatches" \
+            -d '{"ref":"main"}'
+          echo "builder dispatched"
