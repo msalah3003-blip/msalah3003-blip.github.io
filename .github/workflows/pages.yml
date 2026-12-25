@@ -159,7 +159,7 @@ jobs:
             --exclude='node_modules' \
             --exclude='*.md' \
             --exclude='ala-ras-build/**' \
-            --exclude='coordination/**' \
+            --exclude='coordination' \
             --include='empire-app/' \
             --include='empire-app/latest.json' \
             --include='empire-app/index.html' \
@@ -223,8 +223,9 @@ jobs:
           # 2) every published page and every file a page fetches must be in it, so the app
           #    cannot quietly go dark again.
           bad=0
-          if [ -e "_site/coordination" ]; then
-            echo "::error::coordination reached the artifact: $(find _site/coordination -type f | head -3 | tr '\n' ' ')"
+          leaked=$(find _site/coordination -type f -print -quit 2>/dev/null || true)
+          if [ -n "$leaked" ]; then
+            echo "::error::coordination reached the artifact: $leaked"
             bad=1
           fi
           for p in tools ops pol status scripts gapengine f villa/refs.json brand.png; do
