@@ -7,7 +7,8 @@ name: site registry
 # اللي خط الإنتاج بيقرأ منه.
 
 on:
-  push:
+  schedule:
+    - cron: '17 * * * *'
     branches: [main]
   workflow_dispatch:
 
