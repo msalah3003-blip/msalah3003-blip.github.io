@@ -1,0 +1,104 @@
+# Hand-run tool: /go/sub/<channel>/ — one static page per channel that counts the tap and sends
+# the visitor to YouTube with ?sub_confirmation=1. No backend, no email provider, works on Pages.
+name: go sub pages per channel
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+  actions: write
+jobs:
+  go:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Write the pages
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          import json
+          import os
+          import re
+          
+          PJ = 'empire-app/tools/properties.json'
+          OUT = 'go/sub'
+          COUNTER = 'https://abacus.jasoncameron.dev/hit/oneworld-evo/sub-'
+          
+          TARGETS = []  # (path_name, arabic_name, youtube_url)
+          for r in json.load(open(PJ, encoding='utf-8'))['properties']:
+              if r.get('kind') != 'video':
+                  continue
+              u = r.get('url') or ''
+              m = re.match(r'https://www\.youtube\.com/(@[A-Za-z0-9_.-]+)/?$', u)
+              if m:
+                  TARGETS.append((m.group(1)[1:].lower(), r.get('name') or '', 'https://www.youtube.com/%s?sub_confirmation=1' % m.group(1)))
+                  continue
+              m = re.match(r'https://www\.youtube\.com/channel/(UC[A-Za-z0-9_-]+)/?$', u)
+              if m:
+                  TARGETS.append((r['slug'], r.get('name') or '', 'https://www.youtube.com/channel/%s?sub_confirmation=1' % m.group(1)))
+          
+          TPL = '''<!doctype html>
+          <html lang="ar" dir="rtl">
+          <head>
+          <meta charset="utf-8">
+          <meta name="robots" content="noindex,nofollow">
+          <meta name="viewport" content="width=device-width, initial-scale=1">
+          <title>\u0627\u0634\u062a\u0631\u0643 \u2014 %(name)s</title>
+          <link rel="canonical" href="https://msalah3003-blip.github.io/go/sub/%(path)s/">
+          <!-- \u0635\u0641\u062d\u0629 \u062a\u062d\u0648\u064a\u0644: \u0628\u062a\u0639\u062f\u0651 \u0627\u0644\u0636\u063a\u0637\u0629 \u0648\u062a\u0648\u062f\u064a \u0644\u0635\u0641\u062d\u0629 \u0627\u0644\u0627\u0634\u062a\u0631\u0627\u0643 \u0645\u0628\u0627\u0634\u0631\u0629 -->
+          </head>
+          <body style="margin:0;padding:44px 20px;background:#14161A;color:#fff;font:17px/1.7 system-ui,Tahoma,Arial,sans-serif;text-align:center">
+          <p style="margin:0 0 10px;color:#F5C451;font-weight:800;letter-spacing:1px">\u0642\u0646\u0627\u0629 \u0639\u0644\u0649 \u064a\u0648\u062a\u064a\u0648\u0628</p>
+          <p style="margin:0 0 8px;font-size:28px;font-weight:900">%(name)s</p>
+          <p style="margin:0 0 26px;color:#C9D3DA">\u0628\u0646\u0648\u062f\u064a\u0643 \u0639\u0644\u0649 \u0635\u0641\u062d\u0629 \u0627\u0644\u0627\u0634\u062a\u0631\u0627\u0643 \u0641\u064a \u0627\u0644\u0642\u0646\u0627\u0629 \u062f\u0644\u0648\u0642\u062a\u064a.</p>
+          <p style="margin:0"><a href="%(url)s" target="_blank" rel="noopener" style="display:inline-block;background:#E02B20;color:#fff;font-size:19px;font-weight:900;padding:18px 30px;border-radius:14px;text-decoration:none">\u0627\u0634\u062a\u0631\u0643 \u0641\u064a \u0627\u0644\u0642\u0646\u0627\u0629 \u0639\u0644\u0649 \u064a\u0648\u062a\u064a\u0648\u0628</a></p>
+          <p style="margin:26px 0 0"><a href="https://msalah3003-blip.github.io/ala-ras-kol-daqiqa/" style="color:#9FB3C0">\u0639\u0644\u0649 \u0631\u0623\u0633 \u0643\u0644 \u062f\u0642\u064a\u0642\u0629 \u2014 \u0622\u062e\u0631 \u0627\u0644\u0623\u062e\u0628\u0627\u0631 \u0645\u0634\u0631\u0648\u062d\u0629 \u0628\u0627\u0644\u0639\u0631\u0628\u064a</a></p>
+          <script>
+          try {
+            fetch('%(counter)s%(path)s', {mode: 'no-cors', keepalive: true}).catch(function () {});
+          } catch (e) {}
+          location.replace('%(url)s');
+          </script>
+          </body>
+          </html>
+          '''
+          
+          os.makedirs(OUT, exist_ok=True)
+          written = []
+          for path, name, url in TARGETS:
+              d = os.path.join(OUT, path)
+              os.makedirs(d, exist_ok=True)
+              p = os.path.join(d, 'index.html')
+              open(p, 'w', encoding='utf-8').write(TPL % {'name': name, 'path': path, 'url': url, 'counter': COUNTER})
+              written.append((path, name, url))
+          print('wrote %d pages under %s/' % (len(written), OUT))
+          for w in written:
+              print('  /go/sub/%s/ -> %s' % (w[0], w[2]))
+          PY
+          test "$(find go/sub -name index.html | wc -l)" -ge 11
+          echo "pages: $(find go/sub -name index.html | wc -l)"
+      - name: Commit and push
+        run: |
+          set -uo pipefail
+          git config user.name "news-property"
+          git config user.email "actions@users.noreply.github.com"
+          git add -A go/sub
+          if git diff --cached --quiet; then echo "nothing staged"; exit 0; fi
+          git commit -m "[agent-01MAF4N09QRP0YYR0RX94ECTFT][web] go/sub: one counter-and-redirect page per channel, straight to ?sub_confirmation=1"
+          for i in $(seq 1 10); do
+            git fetch -q origin main
+            if git rebase origin/main >/dev/null 2>&1; then
+              if git push origin HEAD:main; then echo "pushed on attempt $i"; git log -1 --format='%H %s'; exit 0; fi
+            else
+              git rebase --abort >/dev/null 2>&1 || true
+            fi
+            sleep 8
+          done
+          echo "::error::push failed"; exit 1
+      - name: Dispatch the deploy
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          sleep 5
+          curl -sS -X POST -H "Authorization: Bearer $GH_TOKEN" -H "Accept: application/vnd.github+json" \
+            "https://api.github.com/repos/${{ github.repository }}/actions/workflows/pages.yml/dispatches" \
+            -d '{"ref":"main"}' -w "\ndeploy dispatch %{http_code}\n" || true
