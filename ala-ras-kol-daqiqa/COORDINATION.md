@@ -1139,3 +1139,6 @@ generation path are theirs to take; what is not on the table is a second player.
 | ٦٧ | 23:06 | خلص | بناء | دفعة: [agent-01MAKR9BW09Y6H8TRE90CTY7HQ][news-property] CYC20: كتائب حزب الله تتبنى مسيّرات الكويت والسعودية تدين (1/4) | ala-ras-kol-daqiqa/ · ala-ras-build/ | 4ada93d439 · ref=ok |
 | ٦٨ | 23:06 | خلص | بناء | دفعة: [agent-01MAKR9BW09Y6H8TRE90CTY7HQ][news-property] CYC20: صفحات وطبقات البناء (2/4) | ala-ras-kol-daqiqa/ · ala-ras-build/ | 427ca23b0d · ref=ok |
 | ٦٩ | 23:09 | خلص | بناء | دفعة: [agent-01MAKR9BW09Y6H8TRE90CTY7HQ][news-property] CYC20: صفحة الخبر اللي السايتماب بيشاور عليها (كانت في الشريحة اللي وقعت على rate limit) | ala-ras-kol-daqiqa/ · ala-ras-build/ | 17a8b3f25a · ref=ok |
+| ٧٠ | 23:09 | يبدأ | بناء | نشر CYC20: كتائب حزب الله تتبنى مسيّرات الكويت والسعودية تدين | — | منتظر التحقق |
+| ٧١ | 23:11 | يبدأ | بناء | جولة نشر: تجميع · بوّابات · رسم · طبقات · فحص | editorial/ · site/ | منتظر التحقق |
+| ٧٢ | 23:13 | خلص | بناء | دفعة: [agent-01MAKR9BW09Y6H8TRE90CTY7HQ][news-property] البوّابة بتحبس السجل مش الجولة + السايتماب آخر حاجة + كروت بتتولد للمتغير بس | ala-ras-kol-daqiqa/ · ala-ras-build/ | beaffdec3d · ref=ok |
