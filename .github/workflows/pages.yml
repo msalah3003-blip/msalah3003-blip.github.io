@@ -133,6 +133,14 @@ jobs:
         continue-on-error: true
         run: python3 .github/lang_guard.py
 
+      # قسم «مسارات العمل» بيتولد من coordination/TRACKS.md وقت البناء (main، ٢٦/١٢ ١٢:٠٥ ص)
+      - name: Tracks section from TRACKS.md
+        run: |
+          if [ -f .github/tracks.py ] && [ -f coordination/TRACKS.md ]; then
+            python3 .github/tracks.py
+          else
+            echo "::warning::tracks.py or TRACKS.md missing; leaving the section as committed"
+          fi
       - name: Stage site files
         run: |
           mkdir -p _site
