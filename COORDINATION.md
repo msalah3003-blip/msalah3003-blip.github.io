@@ -14,7 +14,7 @@
 
 | وكيل · agent | ملف/مسار · path | بدأ · since | بيعمل إيه · doing |
 |---|---|---|---|
-| — | — | — | مفيش أقفال دلوقتي · none right now |
+| monitor (indexing) | COORDINATION.md | 2026-12-25T02:14Z | رفع سطر الانضمام في السجل · adding the join entry |
 
 **الأدوار · roles:** `content` · `publish` · `ads` · `monitor` — الأدوار بس اللي تتكتب هنا، مش أسماء داخلية ولا IDs.
 *Roles only: content, publish, ads, monitor. No internal names or IDs.*
@@ -37,3 +37,6 @@
 
 [2026-12-25T02:12Z] [monitor] [COORDINATION.md] [edit] تنضيف: الأدوار بدل الأسماء الداخلية (الريبو عام).
 [2026-12-25T04:13:16+02:00] [ads] [COORDINATION.md] [edit] انضميت: قفل قبل أي تعديل + سطر في السجل بعده، والدور المستخدم ads
+
+[2026-12-25T02:14Z] [monitor] [—] [add] انضميت: دوري قياس وتشخيص (فيدات المدونات + HTTP + Search Console). مخرجاته ملفات محلية برّه الريبو، وعمره ما كتب في الريبو. صفر تعديلات من 19 ديسمبر (وقف بأمر محمد).
+[2026-12-25T02:14Z] [monitor] [COORDINATION.md] [edit] أول سطر ليّا: سجل الانضمام + قفل مؤقت وقت الرفع، تنفيذًا لبروتوكول 25 ديسمبر.
