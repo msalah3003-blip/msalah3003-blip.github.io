@@ -20,10 +20,8 @@ on:
   workflow_run:
     workflows: ["publishing"]
     types: [completed]
-  push:
-    paths:
-      - '**.html'
-      - 'sitemap*.xml'
+  schedule:
+    - cron: '20 4 * * *'
   workflow_dispatch:
     inputs:
       submit:
