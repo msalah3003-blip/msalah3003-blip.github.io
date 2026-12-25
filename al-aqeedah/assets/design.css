@@ -344,9 +344,11 @@ table.ev td:last-child{font-family:var(--f-quran);font-size:17px;color:var(--txt
 
 /* ads */
 .ad{display:flex;justify-content:center;align-items:center;margin:26px auto;overflow:hidden;
-  min-height:96px;width:100%;max-width:100%}
+  min-height:96px;width:100%;max-width:100%;transition:min-height .35s ease,margin .35s ease}
 .ad.tall{min-height:256px}
 .ad iframe{max-width:100%}
+/* سلوت فاضي (adblock أو الشبكة رفضت) بينهار بدل ما يسيب فراغ */
+.ad[data-empty="1"]{min-height:0;margin:10px auto}
 
 /* footer */
 footer.site{margin-top:clamp(40px,6vw,80px);border-top:1px solid var(--line);
@@ -402,6 +404,7 @@ footer.site .about p{color:var(--txt-dim);font-size:14.4px;line-height:1.9;margi
   .table-wrap{border-radius:var(--r-sm)}
   .ad{min-height:90px}
   .ad.tall{min-height:250px}
+  .ad[data-empty="1"]{min-height:0;margin:8px auto}
 }
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{animation:none!important;transition:none!important}

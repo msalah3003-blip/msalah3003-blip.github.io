@@ -66,6 +66,28 @@
     counters.forEach(function (c) { co.observe(c); });
   }
 
+  /* سلوت إعلان ما اتملاش: ينهار بدل ما يسيب فراغ كبير */
+  var ads = document.querySelectorAll('.ad');
+  function checkAds() {
+    ads.forEach(function (el) {
+      var filled = el.querySelector('iframe, ins, img, video, canvas');
+      if (!filled || filled.offsetHeight < 12) {
+        el.setAttribute('data-empty', '1');
+        el.style.minHeight = '0px';
+        el.style.margin = '8px auto';
+      } else {
+        el.removeAttribute('data-empty');
+        el.style.minHeight = '';
+        el.style.margin = '';
+      }
+    });
+  }
+  if (ads.length) {
+    window.addEventListener('load', function () { setTimeout(checkAds, 1200); });
+    setTimeout(checkAds, 4000);
+    setTimeout(checkAds, 9000);
+  }
+
   /* toc highlight */
   var tocLinks = [].slice.call(document.querySelectorAll('.toc a'));
   if (tocLinks.length && 'IntersectionObserver' in window) {
