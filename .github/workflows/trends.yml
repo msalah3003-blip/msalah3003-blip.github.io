@@ -118,6 +118,9 @@ on:
 
 permissions:
   contents: write
+  # 25 Dec: this file dispatches the Pages deploy itself (see the last step), because a commit made
+  # with GITHUB_TOKEN starts no workflow and the feed commit was waking nothing.
+  actions: write
 
 concurrency:
   # One queue per workflow, never one shared queue. GitHub keeps one running and one pending run per
@@ -450,6 +453,7 @@ jobs:
               exit 1
             fi
             echo "pushed and verified"
+            touch "$RUNNER_TEMP/feed-published"
             python3 -c 'import json,pathlib,datetime;p=pathlib.Path("empire-app/data/trends-status.json");d=json.loads(p.read_text());d["last_push_ok_at"]=datetime.datetime.now(datetime.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ");d["last_push_attempts"]=0;p.write_text(json.dumps(d,ensure_ascii=False,indent=1),encoding="utf-8");print("status: push ok at",d["last_push_ok_at"])'
             git add empire-app/data/trends-status.json
             git commit -q -m "trends: status $(date -u +%Y-%m-%dT%H:%MZ), first attempt" || exit 0
@@ -498,6 +502,7 @@ jobs:
                 continue
               fi
               echo "pushed and verified after rebuild on attempt $attempt"
+              touch "$RUNNER_TEMP/feed-published"
               python3 -c 'import json,pathlib,datetime;p=pathlib.Path("empire-app/data/trends-status.json");d=json.loads(p.read_text());d["last_push_ok_at"]=datetime.datetime.now(datetime.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ");d["last_push_attempts"]=int(d["build_attempt"]);p.write_text(json.dumps(d,ensure_ascii=False,indent=1),encoding="utf-8");print("status: push ok at",d["last_push_ok_at"])'
               git add empire-app/data/trends-status.json
               git commit -m "trends: status $(date -u +%Y-%m-%dT%H:%MZ), pushed on attempt $attempt" || exit 0
@@ -514,3 +519,35 @@ jobs:
           done
           echo "::error::push rejected after 5 rebuild attempts; artifacts built but not committed. Run is red on purpose."
           exit 1
+
+      # 25 Dec: the feed commit was waking nothing. A push made with GITHUB_TOKEN does not start
+      # another workflow, and this job commits with GITHUB_TOKEN, so "Deploy to GitHub Pages" was
+      # never triggered by it. Measured tonight: three feed commits (23:52:58Z, 00:18:02Z,
+      # 00:40:58Z) and zero deploys, so the served feed ran up to 66 minutes behind a repository
+      # that was current. A visitor was reading yesterday's news on a feed that had already moved.
+      #
+      # So the deploy is dispatched here, on purpose, and only when this run actually pushed a feed:
+      # a run that found nothing to publish must not spend a Pages build (the repository spent hours
+      # tonight learning that lesson the other way round).
+      - name: Deploy the pages that carry this feed
+        if: always()
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -uo pipefail
+          if [ ! -f "$RUNNER_TEMP/feed-published" ]; then
+            echo "no feed commit from this run; no deploy dispatched"
+            exit 0
+          fi
+          code=$(curl -sS -o /tmp/deploy.out -w '%{http_code}' -X POST \
+            -H "Authorization: Bearer $GH_TOKEN" \
+            -H "Accept: application/vnd.github+json" \
+            "$GITHUB_API_URL/repos/$GITHUB_REPOSITORY/actions/workflows/pages.yml/dispatches" \
+            -d '{"ref":"main"}')
+          echo "pages dispatch answered $code"
+          if [ "$code" != "204" ]; then
+            cat /tmp/deploy.out 2>/dev/null || true
+            echo "::error title=Deploy not dispatched::the feed was published but the Pages deploy answered $code, so the served feed will lag the repository"
+            exit 1
+          fi
+          echo "deploy dispatched for the feed published in this run"
