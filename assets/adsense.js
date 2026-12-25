@@ -6,7 +6,7 @@
 (function () {
   var CLIENT = 'ca-pub-3196295792867801';
   var SLOT = '';
-  var MAX_UNITS = 5;
+  var MAX_UNITS = 8;
   var MIN_GAP = 850;
 
   function loadClient() {
