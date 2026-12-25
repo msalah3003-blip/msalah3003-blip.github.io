@@ -31,6 +31,12 @@ jobs:
           ACTOR: ${{ github.actor }}
         run: |
           set -uo pipefail
+          # 2026-12-26 (main, security): اللوحة اتنقلت لريبو خاص. الحارس ده كان بيرجّع
+          # RULES.md وOWNERSHIP.md كل ١٠ دقايق بعد أي مسح، فمنع الشيل.
+          if [ ! -e coordination/RULES.md ] && [ ! -e coordination/OWNERSHIP.md ]; then
+            echo "board moved to the private repo — nothing to guard"
+            exit 0
+          fi
           if [ -z "${SHA:-}" ]; then
             git fetch origin main --quiet
             SHA=$(git log -1 --format=%H origin/main -- coordination/RULES.md coordination/OWNERSHIP.md)
