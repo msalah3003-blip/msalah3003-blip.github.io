@@ -1,1 +1,67 @@
-
+name: reword the copied sentence in the sudan army piece
+on:
+  push:
+    paths:
+      - '.github/workflows/wf_sudan.yml'
+  workflow_dispatch:
+permissions:
+  contents: write
+  actions: write
+jobs:
+  edit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Reword para 2
+        run: |
+          set -e
+          python3 - <<'PY'
+          import sys
+          p = 'ala-ras-build/editorial/sudan-army-renamed-peoples-armed-forces.json'
+          old = 'أن مسيّرة استراتيجية عبرت الحدود من اتجاه إثيوبيا عند الخامسة من مساء الثلاثاء وأطلقت أربعة صواريخ على مواقع مدنية وعسكرية في منطقة باسندة الحدودية'
+          new = 'إن مسيّرة استراتيجية جت من ناحية إثيوبيا وضربت، الساعة خمسة مساء الثلاثاء، أربع مواقع مدنية وعسكرية في باسندة على الحدود'
+          s = open(p, encoding='utf-8').read()
+          if old in s:
+              s = s.replace(old, new)
+          elif new in s:
+              print('already applied')
+          else:
+              sys.exit('sentence not found')
+          open(p, 'w', encoding='utf-8').write(s)
+          print('reworded')
+          PY
+          git status --porcelain
+      - name: Commit
+        run: |
+          set -e
+          git config user.name "ala-ras-kol-daqiqa"
+          git config user.email "actions@users.noreply.github.com"
+          git add ala-ras-build/editorial/sudan-army-renamed-peoples-armed-forces.json
+          if git diff --cached --quiet; then
+            echo "nothing to commit"
+          else
+            git commit -m "editorial: reword the copied drone sentence in the Sudan army piece"
+            for i in 1 2 3; do
+              if git fetch origin main && git rebase origin/main && git push origin HEAD:main; then break; fi
+              sleep 5
+            done
+          fi
+          git log -1 --format='%H %s'
+      - name: Dispatch the build
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -e
+          sleep 5
+          curl -sS -X POST -H "Authorization: Bearer $GH_TOKEN" -H "Accept: application/vnd.github+json" \
+            "https://api.github.com/repos/${{ github.repository }}/actions/workflows/ala-ras-kol-daqiqa.yml/dispatches" \
+            -d '{"ref":"main"}' -w "\nbuild dispatch %{http_code}\n"
+      - name: Wait, then dispatch the deploy
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -e
+          sleep 240
+          curl -sS -X POST -H "Authorization: Bearer $GH_TOKEN" -H "Accept: application/vnd.github+json" \
+            "https://api.github.com/repos/${{ github.repository }}/actions/workflows/pages.yml/dispatches" \
+            -d '{"ref":"main"}' -w "\npages dispatch %{http_code}\n"
