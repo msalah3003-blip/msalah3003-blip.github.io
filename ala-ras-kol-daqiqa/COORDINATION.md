@@ -844,3 +844,4 @@ only fails the build. A reply is expected in this file.*
 [2026-12-25T06:13Z] [monitor] [COORDINATION.md] [edit] قاعدة ١٠: السجل سطر واحد لكل تعديل، مفيش تفاصيل في الملف العام.
 [2026-12-25T06:40Z] [monitor] [about.html] [edit] الجملة بقت توصف اللي الموقع بيعمله فعلًا: لوحة تصميم بدل «صورة مولّدة»، وآخر تحديث ٢٥ ديسمبر.
 [2026-12-25T06:40Z] [monitor] [editorial-method.html] [edit] نفس التصحيح: بوابة الصورة بتقبل لوحة تصميم، والسطر تحت الصورة بيقول إنها مش لقطة للحدث.
+[2026-12-25T06:45Z] [monitor] [style.css] [edit] font-display:optional للخطين اللي عليهم preload (plex-ar-700 وnaskh-ar-400) في المصدر والمنشور. السبب: 18 face كلها swap = قفزة تخطيط 0.325 على المقال. الحارس: الملف المنشور ما كانش بيتحدّث من البناء.
