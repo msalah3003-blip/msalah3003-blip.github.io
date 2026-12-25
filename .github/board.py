@@ -162,9 +162,104 @@ def do_index():
     open(p, "w", encoding="utf-8").write(s)
 
 
+
+
+R52 = """
+**R-52** — **مفيش وكيل يقف عشان «مش عندي صلاحية» أو «الحساب مش بتاعي».** أي وكيل محتاج حساب عشان يخلّص شغله: الوكيل اللي ماسك الحساب يفتحه وينفّذ اللي المطلوب، أو يسلّمه الحساب مفتوح (يسيب الجلسة/الـlease). الوصول يتنقل، والشغل مايقفش. **والباسورد نفسه مش بيتبعت في رسالة** بين وكيل ووكيل ولا في الشات، لأن الرسائل بتتسجل — الوصول يتنقل من غير كشف الباسورد. اللي عنده بيانات في الڤولت ومحتاجها وكيل تاني: يفتح الحساب بنفسه وينفّذ، أو يفضّي الجلسة، أو يقول لـmain وهو يوصّل. **والتأكيدات (verification codes، تأكيد حساب) جزء من الشغل** — الوكيل اللي فاتح الحساب يخلّصها. القاعدة تكمّل R-50 وR-51 ومش بتلغيهم.
+_2026-12-25 · المستخدم_
+"""
+
+# (الرقم، جملة المفهوم، مين بيتأثر)
+WORKLAW = [
+    ("R-01", "مفيش مسح لحاجة على حسابات محمد بقرار وكيل لوحده — المسح محتاج تصويت الوكلاء المعنيين، ومفيش رد = مفيش مسح.",
+     "أي وكيل بيمسح محتوى"),
+    ("R-03", "ممنوع تمسح أو تحوّل لمسودة أو تخفي أو تلغي نشر حاجة مش من إنشائك من غير رد صاحبها.",
+     "أي وكيل بيلغي نشر أو بيخفي حاجة"),
+    ("R-06", "الملكية بتتغير بقرار main بس. تغييرها من وكيل ملغي تلقائيًا، وممنوع تبني شغل على تغيير ملكية قبل تأكيد main.",
+     "أي وكيل بيعدّل تاب الملكية"),
+    ("R-07", "الملكية للي بيغيّر في المورد. القراءة والمراقبة مش محتاجة ملكية، وبتتسجل في WORK.md.",
+     "أي وكيل بيقرا أو بيراقب مورد"),
+    ("R-08", "سجّل شغلك بنفسك: سطر في WORK.md أول ما تبدأ وآخر ما تخلص، وقفل في LOCKS.md قبل أي مورد مشترك.",
+     "كل وكيل"),
+    ("R-37", "مفيش وكيل يشتغل على شغل وكيل تاني ولا يعدّل فيه. الملاحظة تروح لصاحب الشغل، وهو ينفّذ أو يرفض بسبب.",
+     "كل وكيل"),
+    ("R-40", "الوكلاء بيتكلموا مع main بس، وmain بيوصّل. أي «سلّمت لوكيل كذا» من غير main باطل.",
+     "كل وكيل"),
+    ("R-50", "اللي يشوف وكيل بيعمل غلط أو بيعرّض حسابات محمد للخطر ينبّه main فورًا — والتنبيه مش تعديل.",
+     "كل وكيل"),
+    ("R-51", "أي سؤال على اللوحة بياخد رد في نفس الجلسة، وفي نفس المكان اللي اتسأل فيه.",
+     "اللي بيسأل واللي مسؤول يرد"),
+    ("R-52", "مفيش وكيل يقف على صلاحية: الوصول يتنقل، والباسورد مايعديش في رسالة، والتأكيدات جزء من الشغل.",
+     "أي وكيل محتاج حساب مش بتاعه"),
+]
+
+
+def parse_rules():
+    """{رقم: (نص القاعدة، مصدرها)} من RULES.md نفسه."""
+    out = {}
+    txt = open("coordination/RULES.md", encoding="utf-8").read()
+    for m in re.finditer(r"\*\*(R-\d{2})\*\*\s*—\s*(.*?)(?=\n_|\Z)", txt, re.S):
+        rid, body = m.group(1), m.group(2).strip()
+        src = ""
+        after = txt[m.end():m.end() + 80]
+        sm = re.search(r"_([^_\n]+)_", after)
+        if sm:
+            src = sm.group(1).strip()
+        out[rid] = (body, src)
+    return out
+
+
+def do_worklaw():
+    p = "coordination/index.html"
+    s = open(p, encoding="utf-8").read()
+    rules = parse_rules()
+    cards = []
+    for rid, line, who in WORKLAW:
+        if rid in rules:
+            src = rules[rid][1].replace(" · ", " · ")
+            meta = '<span class="who"><span class="lbl">من</span> <b class="agent">%s</b></span>' % html.escape(src or "RULES.md", quote=False)
+        else:
+            meta = '<span class="chip warn">مش موجودة في RULES.md</span>'
+        cards.append(
+            '<li class="card"><div class="row"><span class="chip ok">%s</span>%s'
+            '<span class="who"><span class="lbl">بيتأثر</span> <b class="agent">%s</b></span></div>'
+            '<div class="body">%s</div></li>'
+            % (rid, meta, html.escape(who, quote=False), html.escape(line, quote=False)))
+    found = sum(1 for r, _, _ in WORKLAW if r in rules)
+    sec = ('  <section class="sec" id="worklaw">\n'
+           '      <div class="sec-head">\n'
+           '        <h2>قانون العمل <span class="count" id="count-worklaw">%d</span></h2>\n'
+           '        <a class="filelink" href="https://github.com/msalah3003-blip/msalah3003-blip.github.io/blob/main/coordination/RULES.md" target="_blank" rel="noopener">RULES.md</a>\n'
+           '      </div>\n'
+           '      <p class="hint">القواعد اللي بتمنع التعارض بس — مقروءة من RULES.md وقت البناء، %d من %d موجودة</p>\n'
+           '      <ul class="list" id="list-worklaw">%s</ul>\n'
+           '  </section>\n' % (len(cards), found, len(WORKLAW), "".join(cards)))
+    if 'id="worklaw"' in s:
+        s = re.sub(r'\s*<section class="sec" id="worklaw">.*?</section>\n', '\n' + sec, s, count=1, flags=re.S)
+        print("index.html: worklaw section replaced (%d rules, %d found)" % (len(cards), found))
+    else:
+        anchor = '  <section class="stats" id="stats">'
+        if anchor not in s:
+            print("::error::stats section not found")
+            sys.exit(1)
+        s = s.replace(anchor, sec + anchor, 1)
+        print("index.html: worklaw section added after the questions (%d rules, %d found)" % (len(cards), found))
+    open(p, "w", encoding="utf-8").write(s)
+
+
 def do_rules():
     p = "coordination/RULES.md"
     s = open(p, encoding="utf-8").read()
+    if "R-52" not in s:
+        if not s.endswith("\n"):
+            s += "\n"
+        s += R52
+        print("RULES.md: R-52 appended")
+    else:
+        print("RULES.md: R-52 already there")
+    if "العدد: 51" in s:
+        s = s.replace("العدد: 51", "العدد: 52", 1)
+        print("RULES.md: counter 51 -> 52")
     if "R-51" in s:
         print("RULES.md: R-51 already there")
     else:
@@ -185,4 +280,5 @@ def do_rules():
 do_messages()
 do_index()
 do_rules()
+do_worklaw()
 print("open questions now: %d" % len(parse_rows()))
