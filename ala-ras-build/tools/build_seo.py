@@ -612,6 +612,54 @@ def discover(site):
     return rels
 
 
+# --- آخر تعديل حقيقي لكل صفحة ------------------------------------------------
+# 2026-12-25: `lastmod` للصفحات اللي مالها تاريخ نشر كان `newest` — يعني كل ما خبر
+# ينشر النهاردة، تسع صفحات ثقة قديمة بتقول إنها اتعدلت النهاردة. الخريطة بتفقد الثقة
+# كده. الدفتر ده بيسجّل بصمة كل صفحة ثابتة وتاريخها: التاريخ بيتحرك بس لما البايتات
+# تتغير فعلًا. أول تشغيل بيسجّل النهاردة، وبعدها بيقف.
+STAMP_LEDGER = os.path.join(os.path.dirname(HERE), 'data', 'lastmod.json')
+
+
+def _stamp_load():
+    try:
+        with open(STAMP_LEDGER, encoding='utf-8') as f:
+            d = json.load(f)
+        return d if isinstance(d, dict) else {}
+    except (OSError, ValueError):
+        return {}
+
+
+def _stamp_save(led):
+    try:
+        os.makedirs(os.path.dirname(STAMP_LEDGER), exist_ok=True)
+        with open(STAMP_LEDGER, 'w', encoding='utf-8') as f:
+            json.dump(led, f, ensure_ascii=False, indent=1, sort_keys=True)
+            f.write('\n')
+    except OSError:
+        pass
+
+
+def _lastmod_for(p, site, newest, ledger):
+    """تاريخ آخر تعديل فعلي. فاضي يعني مانكتبش lastmod خالص — أحسن من تاريخ كدّاب."""
+    if p.date_published:
+        return p.date_published[:10]
+    rel = p.rel
+    if rel == 'index.html' or rel.startswith('qism/') or rel.startswith('author/'):
+        return newest
+    import hashlib
+    try:
+        with open(os.path.join(site, rel), 'rb') as f:
+            h = hashlib.sha1(f.read()).hexdigest()[:16]
+    except OSError:
+        return ''
+    today = datetime.now().strftime('%Y-%m-%d')
+    rec = ledger.get(p.url)
+    if isinstance(rec, dict) and rec.get('h') == h and rec.get('d'):
+        return rec['d']
+    ledger[p.url] = {'h': h, 'd': today}
+    return today
+
+
 def write_sitemaps(site, cfg, base, pages):
     indexable = [
         p for p in pages
@@ -621,8 +669,10 @@ def write_sitemaps(site, cfg, base, pages):
     newest = max(dates) if dates else datetime.now().strftime("%Y-%m-%d")
 
     rows = []
+    ledger = _stamp_load()
     for p in sorted(indexable, key=lambda x: x.url):
-        lastmod = (p.date_published or newest)[:10]
+        lastmod = _lastmod_for(p, site, newest, ledger)
+        lm = ("<lastmod>%s</lastmod>" % lastmod) if lastmod else ""
         img = ""
         if p.is_article and p.images:
             img = (
@@ -633,7 +683,7 @@ def write_sitemaps(site, cfg, base, pages):
                 + "</image:title></image:image>"
             )
         rows.append(
-            f"  <url><loc>{p.url}</loc><lastmod>{lastmod}</lastmod>{img}</url>"
+            f"  <url><loc>{p.url}</loc>{lm}{img}</url>"
         )
     sm = (
         '<?xml version="1.0" encoding="UTF-8"?>\n'
@@ -643,6 +693,7 @@ def write_sitemaps(site, cfg, base, pages):
         + "\n</urlset>\n"
     )
     write(os.path.join(site, "sitemap.xml"), sm)
+    _stamp_save(ledger)
 
     # خريطة أخبار: آخر 48 ساعة من أحدث نشر
     from datetime import timedelta
