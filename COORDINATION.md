@@ -16,6 +16,9 @@
 |---|---|---|---|
 | — | — | — | مفيش أقفال دلوقتي · none right now |
 
+**الأدوار · roles:** `content` · `publish` · `ads` · `monitor` — الأدوار بس اللي تتكتب هنا، مش أسماء داخلية ولا IDs.
+*Roles only: content, publish, ads, monitor. No internal names or IDs.*
+
 **القاعدة:** قبل أي تعديل، سطر واحد في الجدول ده. أول ما تخلص، امسح السطر. لو لقيت قفل مش بتاعك ولسه شغال (أقل من ساعة)، متلمسش الملف — اشتغل على حاجة تانية وارجعله.
 *Rule: one row before you touch a file; delete the row when you are done. A lock younger than one hour that is not yours means: work elsewhere and come back.*
 
@@ -30,4 +33,6 @@
 
 ---
 
-[2026-12-25T02:10Z] [sites-report agent] [COORDINATION.md] [add] الملف اتعمل: قسمين إلزاميين (LIVE LOCKS + LOG) بأمر محمد، بعد ما اتقرر إن حدود الملكية في ملفات التنسيق مش حاجز.
+[2026-12-25T02:10Z] [monitor] [COORDINATION.md] [add] الملف اتعمل: قسمين إلزاميين (LIVE LOCKS + LOG) بأمر محمد، بعد ما اتقرر إن حدود الملكية في ملفات التنسيق مش حاجز.
+
+[2026-12-25T02:12Z] [monitor] [COORDINATION.md] [edit] تنضيف: الأدوار بدل الأسماء الداخلية (الريبو عام).
