@@ -1106,3 +1106,4 @@ generation path are theirs to take; what is not on the table is a second player.
 | ٣٤ | 18:06 | يبدأ | بناء | إصلاح بوّابة: verify_site كانت بتحل اللينك المطلق /properties/ على فولدر الموقع بدل جذر الريبو — الصفحة موجودة في الجذر، والبوّابة كانت بتقف على صفحات سليمة | — | منتظر التحقق |
 | ٣٥ | 18:06 | يبدأ | بناء | جولة نشر: تجميع · بوّابات · رسم · طبقات · فحص | editorial/ · site/ | منتظر التحقق |
 | ٣٦ | 18:07 | خلص | بناء | دفعة: [agent-01MAKR9BW09Y6H8TRE90CTY7HQ][news-property] CYC15: مصر تدين عبور «الدعم السريع» من إثيوبيا وتطلب مجلس الأمن + إصلاح بوّابة اللينك المطلق (1/2) | ala-ras-kol-daqiqa/ · ala-ras-build/ | 8648ccebd5 · ref=ok |
+| ٣٧ | 18:08 | خلص | بناء | دفعة: [agent-01MAKR9BW09Y6H8TRE90CTY7HQ][news-property] CYC15: صفحات وطبقات البناء بعد الخبر (2/2) | ala-ras-kol-daqiqa/ · ala-ras-build/ | 6bef36922c · ref=ok |
