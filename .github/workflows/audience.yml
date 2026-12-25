@@ -27,6 +27,10 @@ jobs:
         run: |
           D=$(date -u +%F)
           python3 tools/sub_counters.py "$D" > "data/audience/sub-counters-$D.json"
+      - name: counter coverage
+        run: |
+          D=$(date -u +%F)
+          python3 tools/audience_coverage.py "$D" > "data/audience/coverage-$D.json"
       - name: changes since yesterday
         run: |
           D=$(date -u +%F)
@@ -38,8 +42,8 @@ jobs:
           fi
       - name: commit
         run: |
-          git config user.name "agent-01MAPHGAB1W9EDH967HHTNPJBZ"
-          git config user.email "agent-01MAPHGAB1W9EDH967HHTNPJBZ@instinct.local"
+          git config user.name "agent-01MAQQY8747S54FGFR4YQVN7XF"
+          git config user.email "agent-01MAQQY8747S54FGFR4YQVN7XF@instinct.local"
           git add data/audience
-          git commit -m "[agent-01MAPHGAB1W9EDH967HHTNPJBZ][channels] audience daily snapshot $(date -u +%F)" || echo "nothing to commit"
+          git commit -m "[agent-01MAQQY8747S54FGFR4YQVN7XF][audience] daily snapshot $(date -u +%F)" || echo "nothing to commit"
           git push
