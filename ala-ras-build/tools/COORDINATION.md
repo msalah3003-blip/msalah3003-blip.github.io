@@ -373,11 +373,12 @@ no ad key was touched.*
 **٣. إعادة توليد ٣ صور مش بتوصف الموضوع** (`openai-codex-researcher-decisions`،
 `unicef-gaza-387-children-ceasefire-winter`، `musk-spacex-2-8b-trump-accounts`). الكريدت اتصلح في الفحص
 اليومي، بس الصورة نفسها لسه مش الموضوع — والحل توليد جديد، مش توسيع `img_subject_must`.
-**٤. الفهرسة:** Search Console + لينكات داخلية بين الأقسام. الموقع مش مفهرس على مساره، وأي شغل تحريري قبل ده
+**٤. بوابتان على الوقت:** (أ) البناء يرفض `published_at` في المستقبل (§٢٢)، (ب) «آخر تحديث» في الهيدر يبقى وقت تغيّر المحتوى مش وقت البناء — أو يتسمى «آخر بناء» صريح.
+**٥. الفهرسة:** Search Console + لينكات داخلية بين الأقسام. الموقع مش مفهرس على مساره، وأي شغل تحريري قبل ده
 مش بيتقرا.
-**٥. الأقسام الرقيقة:** سبورت خبر واحد، وثقافة ومصر ٣ لكل واحدة. القاعدة القائمة (جودة مش عدد) مش هتتغير —
+**٦. الأقسام الرقيقة:** سبورت خبر واحد، وثقافة ومصر ٣ لكل واحدة. القاعدة القائمة (جودة مش عدد) مش هتتغير —
 يعني الحل إن القسم مايظهرش في الناف بار لحد ما يوصل حد معقول، مش إننا نكتب حشو.
-**٦. الصفحة المرجعية (§٢٠)** — لسه محتاجة قرار صاحب الموقع على المصادر.
+**٧. الصفحة المرجعية (§٢٠)** — لسه محتاجة قرار صاحب الموقع على المصادر.
 
 *The ranked improvement list the daily pass draws from. Item 1 is the AdSense readiness checklist with the
 measured evidence per row: the site sits on a path under a host whose root is a different product and whose
@@ -422,3 +423,37 @@ unchanged page: the served page's `<h2>` list has seven headings that do not exi
 verified). The served terms page never claimed ads were running, so nothing false reached a reader. The fix
 is one source per page plus a gate comparing the served page's heading set to its source; not executed here
 because it changes how the build resolves sources mid-cycle.*
+
+## ٢٢) وقت النشر كان سلوت مستقبلي، وساعة البناء بتتحرك على كل صفحة (2026-12-25، 07:25)
+
+**اتلقط وأنا بتحقق من نشر خبر الكونجرس (`a5e093fbdb`).**
+
+**الأول — وقت نشر في المستقبل:** الخبر نزل الساعة **07:03**، والسجل اللي كتبته حطّ
+`published_at: 2026-12-25T07:20:00+02:00`. يعني الصفحة والخريطة الإخبارية (`news:publication_date`) قالوا
+للقارئ ولجوجل إن الخبر اتنشر **07:20** وهو لسه ما كانش موجود أصلًا. الرقم ده مش قياس، ده سلوت. والدليل إنه
+مش حالة فردية: توزيع الدقايق في ٤٦ سجل هو `:20` في ١٤ سجل، `:05` في ٩، `:15` في ٦، `:00` في ٣ — أرقام
+مستديرة بتتكرر، مش دقايق نشر مقاسة.
+
+**الإصلاح اللي هعمله من دلوقتي:** كل سجل جديد بياخد **وقت النشر الفعلي** (الساعة اللي الدفعة نزلت فيها)، مش
+سلوت. والأفضل من كده بوابة: البناء يرفض أي `published_at` في المستقبل. **مش اتنفذت** لأنها تغيير في البناء
+وسط الدورة — مسجّلة كبند في §١٩.
+
+**التاني — ساعة البناء على كل صفحة:** الهيدر فيه «آخر تحديث HH:MM» وهو **وقت البناء** مش وقت تعديل المحتوى.
+النتيجة المقاسة: كل بناء بيعيد كتابة كل صفحة، فالدفعة الواحدة بقت ٨٥ ملف، ومقارنة المخدوم بالريبو لازم
+تتجاهل الحقل ده. مثال محقق: صفحة `unicef-gaza-387-children-ceasefire-winter` المخدومة والريبو متطابقتين في
+كل حاجة **إلا** «07:16» عندنا و«07:21» في الريبو، ونفس المقاس ٢٤٧٩٧ حرف. التصنيف: كاش CDN بيخدم بناء أقدم،
+والفرق ساعة، مش محتوى.
+
+**السؤال الحقيقي اللي الحقل ده بيفتحه:** «آخر تحديث» على صفحة خبر المفروض يقول آخر مرة المحتوى اتغيّر، مش آخر
+مرة البناء اشتغل. القارئ بيقراها كده.
+
+*Caught while verifying the Congress push. First: the record I wrote carried `published_at` 07:20 while the
+story went live at 07:03, so the page and the news sitemap claimed a publication time seventeen minutes in the
+future. The minute distribution across 46 records (`:20` x14, `:05` x9, `:15` x6, `:00` x3) shows these are
+slot times, not measured publish times. From now on records carry the actual publish time; a build gate that
+refuses a future `published_at` is recorded as a ranked item, not executed mid-cycle. Second: the header's
+«آخر تحديث HH:MM» is the build clock, so every rebuild rewrites every page (85 files per push) and any
+live-vs-raw comparison must ignore that field — the generated-image page differed between live and raw main in
+that field only (07:16 vs 07:21, both 24797 characters), which is the CDN serving an older build, not a
+failure. The open question is that «last updated» on a news page should mean the content changed, not that the
+build ran.*
