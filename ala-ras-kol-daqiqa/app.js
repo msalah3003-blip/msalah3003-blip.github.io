@@ -246,3 +246,13 @@
     paint();
   });
 })();
+
+/* عدّاد الصفحات — نفس مفتاح /i18n.js: pv-<slug> على abacus.jasoncameron.dev */
+(function () {
+  try {
+    var seg = location.pathname.split('/').filter(Boolean)[0] || 'home';
+    var key = 'pv-' + seg.replace(/[^a-z0-9_-]/gi, '').toLowerCase();
+    fetch('https://abacus.jasoncameron.dev/hit/oneworld-evo/' + key + '?t=' + Date.now(),
+          {mode: 'no-cors', keepalive: true}).catch(function () {});
+  } catch (e) {}
+})();
