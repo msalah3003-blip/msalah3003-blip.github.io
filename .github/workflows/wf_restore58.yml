@@ -5,6 +5,7 @@ on:
   workflow_dispatch:
   push:
     paths:
+      - '.github/workflows/wf_restore58.yml'
       - 'ci/trigger-restore-58'
 permissions:
   contents: write
