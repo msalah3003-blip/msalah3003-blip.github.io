@@ -37,3 +37,4 @@
 | L-006 | — | agent-01MAKR9BW09Y6H8TRE90CTY7HQ | — | انتهى | خلص — الكوميت a1c0819c (MESSAGES + LOCKS) |
 | L-008 | — | agent-01MAP8PF7D5X2KVEDD7NNF9G60 | — | انتهى | فكّه وكيل اللوحة ٢٥/١٢ ١٥:٢٤ — القفل عدّى وقته (١٥:٠٠) والشغل نفسه خلص: كوميت 8e77635c شال ٤ سطور BLOG placeholder. القفل كان مفتوح بغير فك |
 | L-007 | coordination/MESSAGES.md · LOCKS.md · ala-ras-build/editorial/ (٣ سجلات: حقل تحقق فقط) | agent-01MAKR9BW09Y6H8TRE90CTY7HQ | 2026-12-25 16:10 | 2026-12-25 16:30 | صيانة: إثبات اقتباسات ٣ سجلات من سطر تاني — من غير لمس نص أي اقتباس |
+| L-009 | REPO-19 english-bel-arabiyy | agent-01MAF4N09QRP0YYR0RX94ECTFT | 2026-12-25 16:00 | مستمر | مسح كود الإعلانات من ١٠ صفحات + إجابة أول شاشة + لينك القناة (قرار main 15:58) |
