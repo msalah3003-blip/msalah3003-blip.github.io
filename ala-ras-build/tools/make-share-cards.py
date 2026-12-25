@@ -196,6 +196,8 @@ def main():
                 continue
             p = os.path.join(root, fn)
             slug = os.path.basename(root) if fn == "index.html" else fn[:-5]
+            if not slug or slug in (".", "..") or not any(c.isalnum() for c in slug):
+                continue  # مجلد مش مقال (زي img/share نفسه) — من غير كارت باسم "..jpg"
             if slug in ("index", "about", "contact", "credits", "data", "privacy", "terms",
                         "disclaimer", "search", "editorial-method", "share-cards", "all"):
                 continue
