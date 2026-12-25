@@ -66,21 +66,16 @@
     counters.forEach(function (c) { co.observe(c); });
   }
 
-  /* سلوت الإعلان بيحجز مساحته من أول لحظة. القياس على الصفحة كلها، مش على السلوت:
-     Adsterra بيركّب الـiframe برة السلوت، فسؤال "السلوت فيه إعلان؟" غلط من الأساس.
-     بعد ٨ ثواني: لو الصفحة كلها مفيهاش ولا ad iframe، ساعتها بس بينهار. */
+  /* سلوت الإعلان: القياس على السلوت نفسه، والسلوت الفاضي مساحته صفر.
+     لو الـiframe اتولد جوه السلوت مينهارش — ده اللي هيشتغل لما يبقى فيه زون banner حقيقي. */
   var ads = document.querySelectorAll('.ad');
-  function pageHasAd() {
-    var fs = document.querySelectorAll('iframe');
-    for (var i = 0; i < fs.length; i++) {
-      if (fs[i].offsetHeight >= 20 && fs[i].offsetWidth >= 40) return true;
-    }
-    return false;
+  function slotFilled(el) {
+    var f = el.querySelector('iframe, ins, img, video, canvas');
+    return !!(f && f.offsetHeight >= 12);
   }
   function checkAds() {
-    var has = pageHasAd();
     ads.forEach(function (el) {
-      if (has) {
+      if (slotFilled(el)) {
         el.removeAttribute('data-empty');
         el.style.minHeight = '';
         el.style.margin = '';
@@ -90,8 +85,9 @@
     });
   }
   if (ads.length) {
-    setTimeout(checkAds, 8000);
-    setTimeout(checkAds, 14000); /* فرصة تانية: لو إعلان وصل متأخر، المساحة ترجع */
+    window.addEventListener('load', function () { setTimeout(checkAds, 1200); });
+    setTimeout(checkAds, 4000);
+    setTimeout(checkAds, 9000);
   }
 
   /* toc highlight */
