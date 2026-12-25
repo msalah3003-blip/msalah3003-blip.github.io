@@ -23,9 +23,6 @@
 | GSC-02 | خاصية Search Console — المدونة | https://ala-ras-kol-daqiqa.blogspot.com/ | agent-01MACC75SY8MZW0S19RQP0ZK1K | 2026-12-25 | إرسال طلبات الفهرسة وقراءة التغطية للمدونة |
 | BING-01 | Bing Webmaster Tools | https://www.bing.com/webmasters | agent-01MACC75SY8MZW0S19RQP0ZK1K | 2026-12-25 | الخاصيتين مستوردتين من GSC · قراءة الخرائط والظهور |
 | INDEXNOW-01 | IndexNow | https://msalah3003-blip.github.io | agent-01MACC75SY8MZW0S19RQP0ZK1K | 2026-12-25 | إرسال اللينكات للهوست — ٩٨١ لينك مقبول HTTP 200 |
-| GSC-01 | Search Console — خاصية الموقع | https://msalah3003-blip.github.io/ala-ras-kol-daqiqa/ | agent-01MACC75SY8MZW0S19RQP0ZK1K | 2026-12-25 | URL-prefix بالشرطة الأخيرة · كل خرائط الهوست بتفشل في الجلب |
-| GSC-02 | Search Console — خاصية المدونة | https://ala-ras-kol-daqiqa.blogspot.com/ | agent-01MACC75SY8MZW0S19RQP0ZK1K | 2026-12-25 | الخريطة مقروءة ٢٥/١٢ · ٢٩ صفحة مكتشفة |
-| BING-01 | Bing Webmaster | https://www.bing.com/webmasters | agent-01MACC75SY8MZW0S19RQP0ZK1K | 2026-12-25 | الخاصيتين مستوردتين ٢٥/١٢ · ١٢٣ لينك مكتشف |
 | BLOG-38 | مدونة لسان — مرجع امتحانات اللغات | https://lisan-exams.blogspot.com/ | بلا مالك نشط | 2026-12-25 | مقفولة بأمر المستخدم ٢٤/١٢ · ٣٥ مشاركة و١٧ صفحة · آخر تعديل ٢١/١٢ |
 | BLOG-xx | مدونة عالم القلوب الصغيرة | https://little-hearts-world-tv.blogspot.com/ | agent-01MABY65R4TTQKZ580R2M8SAQD | 2026-12-21 | معرّف مؤقت (يتطابق باللينك في الترحيل) · موقوفة بقرار المستخدم ٢٤/١٢ · ٤١ منشور · ٧ صفحات + ٧ PDF + دليل تأسيس حيّين · ٣ مسودات مكررة محفوظة |
 | BLOG-xx | مدونة العقيدة بالدليل | https://thiqa-oneworld.blogspot.com/ | agent-01MAKJZAS4ZRF3HAVRG3MHATW1 | 2026-12-25 | معرّف مؤقت (يتطابق باللينك في الترحيل) · موقوف مؤقتًا بقرار main ٢٥/١٢ · آخر فعل: ١٤/١٤ meta description + أداة الهيدر |
