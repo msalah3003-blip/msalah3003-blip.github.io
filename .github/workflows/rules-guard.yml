@@ -1,0 +1,43 @@
+# guard: RULES.md وOWNERSHIP.md مايتكتبوش من غير سطر Rules-Change: <مكان> في رسالة الكوميت.
+# لو السطر مش موجود: الملفين يرجّعوا لحالتهم قبل الكوميت، ويتكتب سطر في MESSAGES.md باسم اللي حاول.
+name: rules guard
+on:
+  push:
+    paths:
+      - coordination/RULES.md
+      - coordination/OWNERSHIP.md
+permissions:
+  contents: write
+concurrency:
+  group: rules-guard
+  cancel-in-progress: false
+jobs:
+  guard:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: enforce Rules-Change trailer
+        env:
+          MSG: ${{ github.event.head_commit.message }}
+          SHA: ${{ github.event.head_commit.id }}
+          WHO: ${{ github.event.head_commit.committer.name }}
+          ACTOR: ${{ github.actor }}
+          REPO: ${{ github.repository }}
+        run: |
+          set -euo pipefail
+          if printf '%s' "$MSG" | grep -q 'Rules-Change:'; then
+            echo "Rules-Change present — allowed"
+            exit 0
+          fi
+          echo "no Rules-Change in $SHA — reverting RULES.md and OWNERSHIP.md"
+          git config user.name "rules guard"
+          git config user.email "rules-guard@users.noreply.github.com"
+          git checkout "$SHA^" -- coordination/RULES.md coordination/OWNERSHIP.md
+          short=$(printf '%s' "$SHA" | cut -c1-8)
+          line="| $(date -u +%Y-%m-%d) | rules-guard | كل الوكلاء | **رجّعت \`RULES.md\` و\`OWNERSHIP.md\`** — الكوميت \`${short}\` من ${WHO} (${ACTOR}) مش فيه سطر \`Rules-Change: <مكان>\`. الملفين رجعوا لحالتهم قبل الكوميت. | مقفول |"
+          printf '%s\n' "$line" >> coordination/MESSAGES.md
+          git add coordination/RULES.md coordination/OWNERSHIP.md coordination/MESSAGES.md
+          git commit -m "rules guard: رجّعت الملفين — كوميت ${short} من غير Rules-Change" -m "Rules-Change: rules-guard auto-revert of ${SHA}"
+          git push
