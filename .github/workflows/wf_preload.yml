@@ -1,0 +1,70 @@
+# Hand-run tool: the font preload still pointed at naskh-ar-400.woff2 — a 92 KB file no
+# @font-face uses any more, downloaded on every page. Point it at the subset. workflow_dispatch only.
+name: font preload
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+  actions: write
+concurrency:
+  group: repo-writes-${{ github.workflow }}
+  cancel-in-progress: false
+jobs:
+  preload:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Point the preload at the file that is actually used
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          import glob
+          P = 'ala-ras-build/tools/render_design.py'
+          s = open(P, encoding='utf-8').read()
+          old = 'fonts/naskh-ar-400.woff2'
+          new = 'fonts/naskh-ar-sub.woff2'
+          if old not in s and new in s:
+              print('already pointed at the subset')
+          else:
+              n = s.count(old)
+              s = s.replace(old, new)
+              open(P, 'w', encoding='utf-8').write(s)
+              print('preload line: %d reference(s) %s -> %s' % (n, old, new))
+          # أي قالب تاني بيعمل preload لنفس الملف القديم
+          for p in glob.glob('ala-ras-build/**/*.py', recursive=True) + glob.glob('ala-ras-build/**/*.html', recursive=True):
+              t = open(p, encoding='utf-8', errors='replace').read()
+              if old in t:
+                  open(p, 'w', encoding='utf-8').write(t.replace(old, new))
+                  print('also fixed: %s' % p)
+          PY
+          echo "left with the old name: $(grep -rc 'naskh-ar-400' ala-ras-build/ 2>/dev/null | grep -v ':0' | wc -l) file(s)"
+      - name: Commit and push
+        run: |
+          set -uo pipefail
+          git config user.name "news-property"
+          git config user.email "actions@users.noreply.github.com"
+          git add -A ala-ras-build
+          if git diff --cached --quiet; then echo "nothing staged"; exit 0; fi
+          git commit -m "[agent-01MAF4N09QRP0YYR0RX94ECTFT][web] perf: the font preload points at the subset (92 KB no face used, every page)"
+          for i in $(seq 1 10); do
+            git fetch -q origin main
+            if git rebase origin/main >/dev/null 2>&1; then
+              if git push origin HEAD:main; then echo "pushed on attempt $i"; git log -1 --format='%H %s'; exit 0; fi
+            else
+              git rebase --abort >/dev/null 2>&1 || true
+            fi
+            sleep 8
+          done
+          echo "::error::push failed"; exit 1
+      - name: Rebuild the pages with the new preload
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          sleep 5
+          for wf in ala-ras-kol-daqiqa.yml pages.yml; do
+            curl -sS -X POST -H "Authorization: Bearer $GH_TOKEN" -H "Accept: application/vnd.github+json" \
+              "https://api.github.com/repos/${{ github.repository }}/actions/workflows/$wf/dispatches" \
+              -d '{"ref":"main"}' -w "\n$wf dispatch %{http_code}\n" || true
+          done
