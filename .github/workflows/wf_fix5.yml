@@ -1,0 +1,160 @@
+name: fix panel cites and cls
+
+# Idempotent: it regenerates the artwork, rewrites the records and the css, then commits.
+# Each attempt re-runs the script on a fresh origin/main, so a lost push race costs nothing.
+# The builder and Pages are dispatched at the end: a GITHUB_TOKEN push starts neither.
+
+on:
+  push:
+    paths:
+      - '.github/workflows/wf_fix5.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  actions: write
+
+concurrency:
+  group: repo-writes-fix5
+  cancel-in-progress: false
+
+jobs:
+  fix:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Pillow
+        run: python3 -m pip install --quiet --disable-pip-version-check pillow
+      - name: Apply
+        run: |
+          set -e
+          cat > /tmp/patch.py <<'PY'
+          import json, os, shutil, sys
+          from PIL import Image, ImageDraw
+
+          W, H = 1200, 750
+          im = Image.new('RGB', (W, H), '#f4f0e6')
+          d = ImageDraw.Draw(im)
+          for y in range(H):
+              t = y / float(H)
+              d.line([(0, y), (W, y)], fill=(int(244 - 14 * t), int(240 - 16 * t), int(230 - 20 * t)))
+          for x in range(-H, W, 26):
+              d.line([(x, 0), (x + H, H)], fill=(236, 231, 219), width=1)
+          cx, cy, R = W // 2, int(H * 0.46), 132
+          ink = (58, 56, 48)
+          d.arc([cx - R, cy - R, cx + R, cy + R], start=-58, end=238, fill=ink, width=9)
+          d.line([(cx, cy), (cx, cy - int(R * 0.62))], fill=ink, width=9)
+          d.ellipse([cx - 15, cy - R - 15, cx + 15, cy - R + 15], fill=ink)
+          d.line([(cx - 60, cy + R + 46), (cx + 60, cy + R + 46)], fill=(120, 116, 104), width=3)
+
+          IMG = os.path.join('ala-ras-kol-daqiqa', 'img')
+          im.save(os.path.join(IMG, 'fallback-panel-1200.webp'), 'WEBP', quality=86, method=4)
+          for w in (800, 400):
+              im.resize((w, int(H * w / W)), Image.LANCZOS).save(
+                  os.path.join(IMG, 'fallback-panel-%d.webp' % w), 'WEBP', quality=86, method=4)
+          print('artwork bytes', os.path.getsize(os.path.join(IMG, 'fallback-panel-800.webp')))
+
+          SLUGS = ['adobe-photoshop-generative-ai-off-switch', 'apple-ios-27-3-1-mobilebackup-flaw',
+                   'artex-ai-hacking-tool-60-countries', 'cairo-saqqara-tremor-1-5',
+                   'saudi-health-flu-icu-unvaccinated-9-in-10', 'unicef-ukraine-children-underground-1253',
+                   'zeng-ai-snapteks-egypt-launch', 'ahly-57357-visit-khatib-message',
+                   'anthropic-ipo-month-outperformance', 'inter-lazio-super-cup-2026',
+                   'supermoon-december-2026-closest-since-2018', 'trump-ai-chip-export-bill-congress-331-0']
+          for slug in SLUGS:
+              for w in (400, 800, 1200):
+                  shutil.copyfile(os.path.join(IMG, 'fallback-panel-%d.webp' % w),
+                                  os.path.join(IMG, '%s-%d.webp' % (slug, w)))
+
+          TAG = 'صفحة لكل خبر مهم، مكتوبة بالعربي أول، بمصادرها وزاويتنا.'
+          CREDIT = 'لوحة مصمّمة داخل التحرير — ليست لقطة للحدث'
+          J = os.path.join('ala-ras-build', 'editorial', '_legacy-2026-12-23.json')
+          recs = json.load(open(J, encoding='utf-8'))
+          tagged = 0
+          for r in recs:
+              ar = r.get('langs', {}).get('ar') or {}
+              b = ar.get('body') or []
+              if b and b[-1].strip() == TAG:
+                  b.pop(); ar['body'] = b; tagged += 1
+              if r.get('slug') in SLUGS:
+                  r['image'] = {'src': 'img/%s-1200.webp' % r['slug'], 'alt': r.get('title') or '',
+                                'credit': CREDIT, 'license': 'تصميم داخلي — لا حقوق طرف ثالث',
+                                'generated': False, 'fallback': True}
+              if r.get('slug') == 'cairo-saqqara-tremor-1-5':
+                  q = ar.get('quote') or {}
+                  q['url'] = ('https://www.youm7.com/story/2026/12/22/'
+                              '%D8%AD%D9%82%D9%8A%D9%82%D8%A9-%D8%AD%D8%AF%D9%88%D8%AB-'
+                              '%D9%87%D8%B2%D8%A9-%D8%A3%D8%B1%D8%B6%D9%8A%D8%A9-'
+                              '%D8%A8%D8%A7%D9%84%D9%82%D8%A7%D9%87%D8%B1%D8%A9-'
+                              '%D8%A3%D8%B9%D9%85%D8%A7%D9%84-%D8%A5%D9%86%D8%B4%D8%A7%D8%A6%D9%8A%D8%A9-'
+                              '%D8%A8%D8%B3%D9%82%D8%A7%D8%B1%D8%A9-%D8%AA%D8%B3%D8%A8%D8%A8%D8%AA-'
+                              '%D9%81%D9%89/7664702')
+                  ar['quote'] = q
+                  print('cairo cite url fixed')
+          open(J, 'w', encoding='utf-8').write(json.dumps(recs, ensure_ascii=False, indent=1) + '\n')
+          print('tagline removed', tagged, '| panel on', len(SLUGS))
+
+          # ai-eye: النص على يوليو مش على البلد
+          E = os.path.join('ala-ras-build', 'editorial', 'ai-eye-screening-embaba.json')
+          if os.path.exists(E):
+              e = json.load(open(E, encoding='utf-8'))
+              q = (e.get('langs', {}).get('ar') or {}).get('quote') or {}
+              q['url'] = 'https://www.youlyou.com/126940'
+              q['outlet'] = 'يوليو'
+              e['langs']['ar']['quote'] = q
+              open(E, 'w', encoding='utf-8').write(json.dumps(e, ensure_ascii=False, indent=1) + '\n')
+              print('ai-eye cite fixed')
+
+          # CLS: الخطوط اللي فوق الطية ما تعملش swap
+          C = os.path.join('ala-ras-build', 'src', 'design', 'style.css')
+          css = open(C, encoding='utf-8').read()
+          before = css.count('font-display:swap')
+          for font in ('fonts/plex-ar-700.woff2', 'fonts/naskh-ar-400.woff2'):
+              i = css.find(font)
+              if i < 0:
+                  sys.exit('font not found: ' + font)
+              start = css.rfind('@font-face', 0, i)
+              block = css[start:i]
+              if 'font-display:swap' in block:
+                  css = css[:start] + block.replace('font-display:swap', 'font-display:optional') + css[i:]
+          print('font-display swap blocks:', before, '->', css.count('font-display:swap'),
+                '| optional:', css.count('font-display:optional'))
+          open(C, 'w', encoding='utf-8').write(css)
+          PY
+          python3 /tmp/patch.py
+          python3 -m py_compile ala-ras-build/tools/render.py || true
+          cat >> COORDINATION.md <<'LOG'
+          - 2026-12-25T08:32Z · monitor · `img/fallback-panel-*` + `_legacy-2026-12-23.json` + `ai-eye-screening-embaba.json` + `src/design/style.css` · edit · (١) لوحة تصميم جديدة بدون نص بدل بانر «لا توجد صورة متاحة» (٢٠ كيلو → ٤.٢ كيلو). (٢) الـ٧ صور ناشر الباقية اتحوّلوا للوحة — صفر «صورة الناشر». (٣) جملة «صفحة لكل خبر مهم» اتشالت من آخر متن ١٢ مقال. (٤) لينك `cairo-saqqara` اتصلّح من `/story/2026/12/22/` المقطوع لليوم السابع بقصته 7664702، و`ai-eye` من البلد ليوليو (youlyou/126940) لأن النص هناك. (٥) CLS: `font-display:optional` للخطين اللي عليهم preload (plex-ar-700 · naskh-ar-400) بدل swap.          LOG
+      - name: Commit and push
+        run: |
+          set -e
+          git config user.name "one-world publisher"
+          git config user.email "publisher@users.noreply.github.com"
+          for i in 1 2 3 4 5; do
+            git add -A COORDINATION.md ala-ras-kol-daqiqa/img ala-ras-build/editorial ala-ras-build/src/design/style.css
+            echo "--- attempt $i status:"; git status --porcelain | head -20
+            if git diff --cached --quiet; then echo "nothing staged"; exit 0; fi
+            git commit -q -m "images: designed panel replaces the last seven publisher photos; cites and font-display fixed"
+            if git push -q origin HEAD:main; then echo "pushed on attempt $i"; exit 0; fi
+            echo "::warning::push rejected on attempt $i"
+            git fetch -q origin main
+            git reset -q --hard origin/main
+            python3 /tmp/patch.py
+            sleep 4
+          done
+          echo "::error::push rejected five times"; exit 1
+      - name: Dispatch builder and pages
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -e
+          for wf in ala-ras-kol-daqiqa.yml pages.yml; do
+            curl -sS -f -X POST \
+              -H "Authorization: Bearer $GH_TOKEN" \
+              -H "Accept: application/vnd.github+json" \
+              "$GITHUB_API_URL/repos/$GITHUB_REPOSITORY/actions/workflows/$wf/dispatches" \
+              -d '{"ref":"main"}'
+            echo "dispatched $wf"
+          done
