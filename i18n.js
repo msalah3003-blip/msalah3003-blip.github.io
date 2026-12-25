@@ -361,7 +361,10 @@ fetch("https://one-world.m-salah3003.workers.dev/pv?s="+s+"&p="+encodeURICompone
         if (h && h !== location.hostname) ref = h.replace(/[^A-Za-z0-9]+/g, '-').slice(0, 40);
       }
       var rurl = 'https://abacus.jasoncameron.dev/hit/oneworld-evo/' + key + '--ref-' + ref + '?t=' + Date.now();
-      new Image().src = rurl;
+      /* 26 Dec: `new Image()` مش keepalive — الطلب التاني (المصدر) كان بيتقطع لما
+       الصفحة تتقفل أو الزائر يتنقل، فالعدّ الأساسي بيلحق والمصدر لأ. fetch بـkeepalive
+       هو نفس اللي صفحات /go/sub/ بتستخدمه ومفاتيحها بتتخلق عادي. */
+    fetch(rurl, {mode: 'no-cors', keepalive: true}).catch(function () {});
     } catch (e) {}
   } catch (e) {}
 })();
