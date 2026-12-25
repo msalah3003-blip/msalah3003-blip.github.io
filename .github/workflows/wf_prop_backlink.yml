@@ -1,0 +1,116 @@
+# Hand-run tool: one line in the property's footer linking to /properties/, plus P-015 in
+# coordination/PROBLEMS.md. Source edits: gen.py (article footer) and render_design.py (the
+# fgrid footer the homepage uses). Published pages get the same markup the generator emits.
+name: property backlink to the properties index
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+  actions: write
+jobs:
+  backlink:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Add the footer link and record P-015
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          import sys
+          
+          ART_OLD = 'عن الموقع</a></p>'
+          ART_NEW = 'عن الموقع</a> · <a href="/properties/">فهرس المواقع</a></p>'
+          NAV_OLD = 'عن الموقع وقواعد النشر</a></li>'
+          NAV_NEW = 'عن الموقع وقواعد النشر</a></li><li><a href="/properties/">فهرس المواقع</a></li>'
+          
+          # 1) المصدر
+          g = 'ala-ras-build/gen.py'
+          s = open(g, encoding='utf-8').read()
+          if '/properties/' in s:
+              print('gen.py: already carries the link')
+          else:
+              tpl_old = '  <p><a href="%(home)s">%(home_label)s</a> · <a href="%(about)s">%(about_label)s</a></p>'
+              tpl_new = '  <p><a href="%(home)s">%(home_label)s</a> · <a href="%(about)s">%(about_label)s</a> · <a href="/properties/">فهرس المواقع</a></p>'
+              if tpl_old not in s:
+                  print('::error::gen.py footer template not found')
+                  sys.exit(1)
+              open(g, 'w', encoding='utf-8').write(s.replace(tpl_old, tpl_new, 1))
+              print('gen.py: footer template updated')
+          
+          rd = 'ala-ras-build/tools/render_design.py'
+          t = open(rd, encoding='utf-8').read()
+          if '/properties/' in t:
+              print('render_design.py: already carries the link')
+          else:
+              item = """            f'<li><a href="{prefix}about.html">عن الموقع وقواعد النشر</a></li>'"""
+              add = item + """
+                      f'<li><a href="/properties/">فهرس المواقع</a></li>'"""
+              n = t.count(item)
+              if n == 0:
+                  print('::error::render_design.py footer item not found')
+                  sys.exit(1)
+              open(rd, 'w', encoding='utf-8').write(t.replace(item, add))
+              print('render_design.py: footer item added in %d place(s)' % n)
+          
+          # 2) الصفحات المنشورة
+          pages = sorted(glob.glob('ala-ras-kol-daqiqa/**/*.html', recursive=True))
+          n = skip = 0
+          missing = []
+          for p in pages:
+              s = open(p, encoding='utf-8').read()
+              if '/properties/' in s:
+                  skip += 1
+                  continue
+              if ART_OLD in s:
+                  s2 = s.replace(ART_OLD, ART_NEW, 1)
+              elif NAV_OLD in s:
+                  s2 = s.replace(NAV_OLD, NAV_NEW, 1)
+              else:
+                  missing.append(p)
+                  continue
+              open(p, 'w', encoding='utf-8').write(s2)
+              n += 1
+          print('published pages=%d linked=%d already=%d no_footer_anchor=%d' % (len(pages), n, skip, len(missing)))
+          for m in missing:
+              print('  no anchor:', m)
+          p = 'coordination/PROBLEMS.md'
+          row = ('| P-015 | open | agent-01MAF4N09QRP0YYR0RX94ECTFT | '
+                 '`GITHUB_TOKEN` مش مسموح له يعدّل ملفات تحت `.github/workflows/`، فأي workflow بيحاول يدفع تعديل على ملف workflow بيترفض ويفشل | '
+                 'رن `dimagh-ala footer link and dispatch-only workflows`: خطوة `Apply` نجحت وخطوة `Commit and push` فشلت، وصفر كوميت اتحفظ · التعديلات اتعملت من محرر الويب | '
+                 'غير محدد | 2026-12-25 17:00 |\n')
+          s = open(p, encoding='utf-8').read()
+          if 'P-015' in s:
+              print('P-015 already recorded')
+          else:
+              open(p, 'a', encoding='utf-8').write(row)
+              print('P-015 appended')
+          PY
+          python3 -m py_compile ala-ras-build/gen.py ala-ras-build/tools/render_design.py
+          echo "py_compile ok"
+          grep -c 'properties/' ala-ras-kol-daqiqa/index.html
+      - name: Commit and push
+        run: |
+          set -uo pipefail
+          git config user.name "news-property"
+          git config user.email "actions@users.noreply.github.com"
+          git add -A
+          if git diff --cached --quiet; then echo "nothing staged"; exit 0; fi
+          git commit -m "[agent-01MAF4N09QRP0YYR0RX94ECTFT][web] property: one footer line linking to /properties/, and P-015 in PROBLEMS.md"
+          for i in $(seq 1 10); do
+            git fetch -q origin main
+            if git rebase origin/main >/dev/null 2>&1; then
+              if git push origin HEAD:main; then echo "pushed on attempt $i"; git log -1 --format='%H %s'; exit 0; fi
+            else
+              git rebase --abort >/dev/null 2>&1 || true
+            fi
+            sleep 8
+          done
+          echo "::error::push failed"; exit 1
+      - name: Dispatch the deploy
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          sleep 5
+          curl -sS -X POST -H "Authorization: Bearer $GH_TOKEN" -H "Accept: application/vnd.github+json" \
+            "https://api.github.com/repos/${{ github.repository }}/actions/workflows/pages.yml/dispatches" \
+            -d '{"ref":"main"}' -w "\ndeploy dispatch %{http_code}\n" || true
