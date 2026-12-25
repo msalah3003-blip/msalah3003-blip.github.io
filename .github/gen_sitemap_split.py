@@ -24,6 +24,11 @@ import re
 import sys
 
 MAX_URLS = 200
+
+# Parts that are not produced by the split itself (hand-added landing pages).
+# The index is rewritten from scratch on every regen, so anything listed only in the
+# generated index disappears; these are re-declared on every run while the file exists.
+EXTRA_PARTS = ["sitemap-6.xml"]
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
 BLOCK = re.compile(r"<url>\s*(.*?)\s*</url>", re.S)
 LOC = re.compile(r"<loc>\s*([^<\s]+)\s*</loc>")
@@ -67,8 +72,15 @@ def split_file(path, dry_run=False):
     prefix = "" if rel_dir == "." else rel_dir + "/"
     name = os.path.basename(stem)
     idx = [HEAD, '<sitemapindex xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">']
+    listed = set(os.path.basename(out) for out, _ in made)
     for out, _ in made:
         idx.append("  <sitemap><loc>%s%s%s</loc></sitemap>" % (base, prefix, os.path.basename(out)))
+    for extra in EXTRA_PARTS:
+        if extra in listed:
+            continue
+        if not os.path.exists(os.path.join(ROOT, prefix + extra)):
+            continue
+        idx.append("  <sitemap><loc>%s%s%s</loc></sitemap>" % (base, prefix, extra))
     idx.append("</sitemapindex>")
     if not dry_run:
         write(path, "\n".join(idx) + "\n")
