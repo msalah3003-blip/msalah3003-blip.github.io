@@ -48,3 +48,16 @@ img{max-width:100%;height:auto}
 .adslot{display:block;margin:28px 0;min-height:300px;contain:layout}
 .adslot .adlab{display:block;font-family:var(--ui);font-size:10px;color:var(--muted);margin-bottom:6px;text-align:center}
 @media (max-width:760px){.adslot{min-height:280px}}
+
+/* الاقتباس التفاعلي: النص ظاهر دايمًا، والسياق والمعنى بيتفتحوا بالضغط. */
+.pull details.qmore{margin-top:14px;border-top:1px solid var(--rule-2, #e6e1d6);padding-top:10px}
+.pull details.qmore summary{font-family:var(--ui);font-size:12px;font-weight:700;color:var(--accent);
+  cursor:pointer;list-style:none;display:flex;align-items:center;gap:7px;min-height:44px}
+.pull details.qmore summary::-webkit-details-marker{display:none}
+.pull details.qmore summary::after{content:"+";font-size:15px;line-height:1;color:var(--accent);
+  margin-inline-start:auto;transition:transform .15s ease}
+.pull details.qmore[open] summary::after{content:"\2212"}
+.pull details.qmore summary:hover{text-decoration:underline;text-decoration-color:var(--rule-2, #e6e1d6)}
+.pull details.qmore .qlead{font-family:var(--body);font-size:16.5px;line-height:1.85;color:var(--ink);
+  margin:2px 0 10px}
+.pull details.qmore .mean{margin:0}

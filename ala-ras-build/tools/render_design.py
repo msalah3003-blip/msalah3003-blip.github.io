@@ -541,11 +541,18 @@ def article_page(site, a, stories):
         if q.get('cite_url'):
             cite += (f' — <a href="{attr(q["cite_url"])}" rel="noopener nofollow" target="_blank">'
                      f'{esc(q.get("cite_outlet") or "")}</a>')
+        _lead = esc(q.get('qlead') or '')
+        _mean = esc(q.get('qmean') or '')
+        _fold = ''
+        if _lead or _mean:
+            _fold = ('<details class="qmore"><summary>'
+                     'اقرأ السياق والمعنى</summary>'
+                     + (f'<p class="qlead">{_lead}</p>' if _lead else '')
+                     + (f'<p class="mean"><b>يعني إيه</b>{_mean}</p>' if _mean else '')
+                     + '</details>')
         pull = (f'<div class="pull"><span class="qmark">”</span>'
                 f'<blockquote>{esc(q["text"])}</blockquote>'
-                f'<cite>{cite}</cite>'
-                + (f'<p class="mean"><b>يعني إيه</b>{esc(q.get("qmean") or "")}</p>'
-                   if q.get('qmean') else '') + '</div>')
+                f'<cite>{cite}</cite>' + _fold + '</div>')
 
     context = ''
     if a.get('context'):
