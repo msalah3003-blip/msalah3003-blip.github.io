@@ -13,9 +13,14 @@
     var ch = (d && d.channels) || [];
     return ch.filter(function (c) { return c && c.name && (c.url || c.id || c.handle); });
   }
+  /* 26 Dec: الضغطة كانت بتضيع — اللينك كان رايح يوتيوب مباشرة من غير ما تتعدّ.
+     القناة اللي ليها صفحة /go/sub/<slug>/ بتتحوّل عليها (بتعدّ الضغطة وتودّي يوتيوب
+     في نفس اللحظة)؛ اللي ملهاش صفحة بيفضل على اللينك المباشر. */
+  var SUB_SLUG = {"UCGavIILx-JwoBVChQlQ4MtA":"ulumbasitascience","UCg4XKiWq6ejDjoOROp4GXEA":"el-mundo-del-futuro","UCKvRK5kjgwOeOmotrvCTLWg":"le-monde-du-futur","UC8IczfO4iR8ExdMYZdBfz2A":"die-welt-der-zukunft","UCho-X62KTMBjgv2keEHR2yg":"gelecegin-dunyasi","UCLhKW7lh5FMIum6b0m42J3g":"cairo-online","UC9N-Y8PuoMHx-WWiqXTM_OQ":"alaamaqar","UCDGHOxXXxwI5JV9GCOWjd4Q":"atlaswaterar","UCAyeLRExaX0own-DoW4llLw":"lemazanansa","UC-IX8wHjWiMW32Fi5Qklj7Q":"sharhbebasata"};
   function apply(c) {
     var u = c.url || ('https://www.youtube.com/channel/' + c.id);
-    var href = u + (u.indexOf('?') >= 0 ? '&' : '?') + 'sub_confirmation=1';
+    var slug = SUB_SLUG[c.id];
+    var href = slug ? ('/go/sub/' + slug + '/') : (u + (u.indexOf('?') >= 0 ? '&' : '?') + 'sub_confirmation=1');
     Array.prototype.forEach.call(document.querySelectorAll('a[data-ow-sub-rand]'), function (a) { a.href = href; });
     Array.prototype.forEach.call(document.querySelectorAll('[data-ow-sub-name]'), function (e) { e.textContent = c.name; });
   }
