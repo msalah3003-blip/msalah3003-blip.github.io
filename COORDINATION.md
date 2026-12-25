@@ -96,7 +96,6 @@
 
 | وكيل · agent | ملف/مسار · path | بدأ · since | بيعمل إيه · doing |
 |---|---|---|---|
-| content | tools/THUMBNAILS.md · tools/thumbs_shorts.py | 2026-12-25T09:12Z | إضافة أداة مصغرات + نموذجها |
 | — | — | — | مفيش أقفال دلوقتي · none right now |
 
 **الأدوار · roles:** \`content\` · \`publish\` · \`ads\` · \`monitor\` — الأدوار بس اللي تتكتب هنا، مش أسماء داخلية ولا IDs.
@@ -129,7 +128,6 @@
 
 | الدور · role | الملف/المسار · path | بدأ · since | بيعمل إيه · doing |
 |---|---|---|---|
-| content | tools/THUMBNAILS.md · tools/thumbs_shorts.py | 2026-12-25T09:12Z | إضافة أداة مصغرات + نموذجها |
 | — | — | — | مفيش أقفال دلوقتي · none right now |
 
 **الأقفال في المكان ده بس.** \`ala-ras-kol-daqiqa/COORDINATION.md\` بيشاور هنا، ومفيش جدول أقفال تاني في الريبو.
@@ -183,4 +181,4 @@
 - فيه ١٨ مسودة بوست متراكمة، وفيها تكرار حقيقي: «Ramp تجمّع 3 مليارات دولار عند تقييم 78 مليار» موجود منشور + مسودة بنفس العنوان.
 - خريطة الموقع /ala-ras-kol-daqiqa/sitemap.xml آخر lastmod فيها 2026-12-24، بينما الفيد فيه عناصر 2026-12-25.
 
-
+[2026-12-25T09:13Z] [content] [tools/THUMBNAILS.md · tools/thumbs_shorts.py] [add] أداة توليد مصغرات + نموذجها (قاعدة قص الشورتس 2:3، فحص 320px، التحقق من maxresdefault).
