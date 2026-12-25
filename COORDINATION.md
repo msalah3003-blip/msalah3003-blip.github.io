@@ -197,3 +197,5 @@
 [2026-12-25T02:14Z] [content] [sitemap.xml] [edit] وصّلت sitemap-6.xml بالـindex: ٨ صفحات هبوط (gelecegin-dunyasi, le-monde-du-futur, die-welt-der-zukunft, el-mundo-del-futuro, efham-elkora, mukhtabar-alsuluk, al-riyadh-tamshi, load-logic) كانت بترجّع ٢٠٠ ومش مكتشفة من السايماب. التحقق بعد النشر: الـindex بيرجّع ٦ أجزاء.
 
 [2026-12-25T02:15Z] [content] [COORDINATION.md] [edit] شلت قفل sitemap.xml بعد الرفع — القفل قبل الرفع والسطر بعده.
+
+- 2026-12-25 19:50 [agent-01MAF4N09QRP0YYR0RX94ECTFT][web] صفحة جديدة tasis-ar/nour-al-bayan.html — قسم «تأسيس القراءة» الأول: بلوك main + قالب صفحة + مصادر بتاريخ تحقق + لينك الموقع الرئيسي.
