@@ -45,6 +45,13 @@ on:
       - "ala-ras-kol-daqiqa"
     types: [completed]
 
+concurrency:
+  # 2026-12-26 (main): ١٦٣ workflow · ١٠٣ منهم من غير concurrency، و٥٢ تشغيل في الطابور
+  # على كل push. النشر أكبر مصدر: كل push + كل workflow_run بيفتحوا run جديد.
+  # واحد في المرة، والجديد يلغي القديم — الـartifact دايمًا من آخر كوميت.
+  group: ${{ github.workflow }}
+  cancel-in-progress: true
+
 permissions:
   contents: read
   pages: write
