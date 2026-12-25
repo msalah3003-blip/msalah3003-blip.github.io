@@ -16,6 +16,7 @@ Run from the repository root:  python3 .github/retract_jurf.py
 """
 import json
 import os
+import re
 import shutil
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
@@ -62,17 +63,35 @@ def strip_sitemap():
         xml = f.read()
     if SLUG not in xml:
         print("sitemap: the retracted URL is already out")
+        removed = 0
+        out = None
+    else:
+        removed = 0
+        out = []
+    if out is not None:
+        for block in xml.split("<url>"):
+            if SLUG in block:
+                removed += 1
+                continue
+            out.append(block)
+        xml = "<url>".join(out)
+        with open(SITEMAP, "w", encoding="utf-8") as f:
+            f.write(xml)
+        print("sitemap: removed %d block(s); %d URLs left" % (removed, xml.count("<url>")))
+    # the SEO step rewrites the robots meta on every page it sees, including this one
+    page = os.path.join(ROOT, "ala-ras-kol-daqiqa", SLUG, "index.html")
+    with open(page, encoding="utf-8") as f:
+        html = f.read()
+    if 'content="noindex,nofollow"' in html:
+        print("page: robots already noindex")
         return
-    out, removed = [], 0
-    for block in xml.split("<url>"):
-        if SLUG in block:
-            removed += 1
-            continue
-        out.append(block)
-    xml = "<url>".join(out)
-    with open(SITEMAP, "w", encoding="utf-8") as f:
-        f.write(xml)
-    print("sitemap: removed %d block(s); %d URLs left" % (removed, xml.count("<url>")))
+    new, n = re.subn(r'<meta name="robots" content="[^"]*">',
+                     '<meta name="robots" content="noindex,nofollow">', html, count=1)
+    if n == 0:
+        raise SystemExit("::error::no robots meta on the retraction page")
+    with open(page, "w", encoding="utf-8") as f:
+        f.write(new)
+    print("page: robots set back to noindex,nofollow")
 
 
 def main():
