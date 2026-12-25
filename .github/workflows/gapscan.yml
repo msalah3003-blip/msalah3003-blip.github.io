@@ -17,9 +17,8 @@ name: gap scan
 #   2. a throttle measured against the last recorded run, not assumed.
 #   3. concurrency: one scan at a time.
 on:
-  workflow_run:
-    workflows: ["publishing"]
-    types: [completed]
+  schedule:
+    - cron: '7 */3 * * *'
   workflow_dispatch:
 permissions:
   contents: write
