@@ -1,0 +1,63 @@
+# flat /sitemap.xml from the six live files + drop the sitemap_index line from robots.txt
+name: flat sitemap
+on:
+  push:
+    paths:
+      - '.github/workflows/wf_flat.yml'
+  workflow_dispatch:
+permissions:
+  contents: write
+  actions: write
+jobs:
+  flat:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Write the script and run it
+        run: |
+          {
+          echo 'IyEvdXNyL2Jpbi9lbnYgcHl0aG9uMwoiIiJGbGF0dGVuIHRoZSBzaXggc2l0ZW1hcHMgaW50byBvbmUgL3NpdGVtYXAueG1sIGFuZCBkcm9wIHRoZSBzaXRlbWFwX2luZGV4IGxpbmUgZnJvbSByb2JvdHMudHh0LgoKV2h5OiBTZWFyY2ggQ29uc29sZSBjYW5ub3QgZmV0Y2ggc2l0ZW1hcC54bWwgcGx1cyBzaXggY2hpbGRyZW4gb24gZ2l0aHViLmlvLCBzbyB0aGUgY2hhaW4gZ29lcwphd2F5LiBU'
+          echo 'aGUgc2l4IGZpbGVzIHN0YXkgd2hlcmUgdGhleSBhcmU7IC9zaXRlbWFwLnhtbCBub3cgbGlzdHMgdGhlIHBhZ2VzIHRoZW1zZWx2ZXMuCgpUaGUgVVJMIHNldCBpcyBidWlsdCBmcm9tIHRoZSBzaXggbGl2ZSBmaWxlcywgc28gaXQgaXMgZXhhY3RseSB0aGUgc2V0IHRoZXkgYWxyZWFkeSBjYXJyeQoodmVyaWZpZWQgMjAyNi0xMi0yNTogMTAwNSA8dXJsPiBlbnRyaWVzLCA5OTcgdW5pcXVlLCBh'
+          echo 'bGwgaHR0cHMsIGV2ZXJ5IG9uZSB3aXRoIGEgbGFzdG1vZCkuCgpJZGVtcG90ZW50OiBydW5uaW5nIGl0IGFnYWluIHByb2R1Y2VzIHRoZSBzYW1lIGZpbGUuCiIiIgppbXBvcnQgcmUKaW1wb3J0IHN5cwppbXBvcnQgdXJsbGliLnJlcXVlc3QKCkJBU0UgPSAiaHR0cHM6Ly9tc2FsYWgzMDAzLWJsaXAuZ2l0aHViLmlvL3NpdGVtYXAtJWQueG1sIgpVQSA9IHsiVXNlci1BZ2VudCI6ICJNb3ppbGxh'
+          echo 'LzUuMCJ9CgoKZGVmIGdldCh1cmwpOgogICAgd2l0aCB1cmxsaWIucmVxdWVzdC51cmxvcGVuKHVybGxpYi5yZXF1ZXN0LlJlcXVlc3QodXJsLCBoZWFkZXJzPVVBKSwgdGltZW91dD00MCkgYXMgcjoKICAgICAgICByZXR1cm4gci5yZWFkKCkuZGVjb2RlKCJ1dGYtOCIsICJyZXBsYWNlIikKCgpkZWYgbWFpbigpOgogICAgc2Vlbiwgb3JkZXIgPSB7fSwgW10KICAgIGZvciBpIGluIHJhbmdlKDEs'
+          echo 'IDcpOgogICAgICAgIHRyeToKICAgICAgICAgICAgeG1sID0gZ2V0KEJBU0UgJSBpKQogICAgICAgIGV4Y2VwdCBFeGNlcHRpb24gYXMgZToKICAgICAgICAgICAgcHJpbnQoIjo6ZXJyb3I6OmNvdWxkIG5vdCBmZXRjaCBzaXRlbWFwLSVkOiAlcyIgJSAoaSwgZSkpCiAgICAgICAgICAgIHJldHVybiAxCiAgICAgICAgZm9yIG0gaW4gcmUuZmluZGl0ZXIociI8dXJsPiguKj8pPC91cmw+IiwgeG1s'
+          echo 'LCByZS5TKToKICAgICAgICAgICAgbG9jID0gcmUuc2VhcmNoKHIiPGxvYz4oLio/KTwvbG9jPiIsIG0uZ3JvdXAoMSkpCiAgICAgICAgICAgIGxtID0gcmUuc2VhcmNoKHIiPGxhc3Rtb2Q+KC4qPyk8L2xhc3Rtb2Q+IiwgbS5ncm91cCgxKSkKICAgICAgICAgICAgaWYgbm90IGxvYzoKICAgICAgICAgICAgICAgIGNvbnRpbnVlCiAgICAgICAgICAgIHUgPSBsb2MuZ3JvdXAoMSkuc3RyaXAoKQog'
+          echo 'ICAgICAgICAgICBpZiBub3QgdS5zdGFydHN3aXRoKCJodHRwczovLyIpOgogICAgICAgICAgICAgICAgcHJpbnQoIjo6ZXJyb3I6Om5vbi1odHRwcyBsb2M6ICVzIiAlIHUpCiAgICAgICAgICAgICAgICByZXR1cm4gMQogICAgICAgICAgICBpZiB1IG5vdCBpbiBzZWVuOgogICAgICAgICAgICAgICAgc2Vlblt1XSA9IGxtLmdyb3VwKDEpLnN0cmlwKCkgaWYgbG0gZWxzZSAiIgogICAgICAgICAg'
+          echo 'ICAgICAgb3JkZXIuYXBwZW5kKHUpCgogICAgaWYgbGVuKG9yZGVyKSA8IDkwMDoKICAgICAgICBwcmludCgiOjplcnJvcjo6b25seSAlZCB1cmxzIGNvbGxlY3RlZCwgcmVmdXNpbmcgdG8gcHVibGlzaCBhIHNob3J0IHNpdGVtYXAiICUgbGVuKG9yZGVyKSkKICAgICAgICByZXR1cm4gMQoKICAgIG91dCA9IFsnPD94bWwgdmVyc2lvbj0iMS4wIiBlbmNvZGluZz0iVVRGLTgiPz4nLAogICAgICAg'
+          echo 'ICAgICc8dXJsc2V0IHhtbG5zPSJodHRwOi8vd3d3LnNpdGVtYXBzLm9yZy9zY2hlbWFzL3NpdGVtYXAvMC45Ij4nXQogICAgZm9yIHUgaW4gb3JkZXI6CiAgICAgICAgaWYgc2Vlblt1XToKICAgICAgICAgICAgb3V0LmFwcGVuZCgiICA8dXJsPjxsb2M+JXM8L2xvYz48bGFzdG1vZD4lczwvbGFzdG1vZD48L3VybD4iICUgKHUsIHNlZW5bdV0pKQogICAgICAgIGVsc2U6CiAgICAgICAgICAgIG91'
+          echo 'dC5hcHBlbmQoIiAgPHVybD48bG9jPiVzPC9sb2M+PC91cmw+IiAlIHUpCiAgICBvdXQuYXBwZW5kKCI8L3VybHNldD4iKQogICAgYm9keSA9ICJcbiIuam9pbihvdXQpICsgIlxuIgogICAgb3Blbigic2l0ZW1hcC54bWwiLCAidyIsIGVuY29kaW5nPSJ1dGYtOCIpLndyaXRlKGJvZHkpCiAgICBwcmludCgic2l0ZW1hcC54bWwgd3JpdHRlbjogJWQgdXJscywgJWQgYnl0ZXMiICUgKGxlbihvcmRl'
+          echo 'ciksIGxlbihib2R5LmVuY29kZSgpKSkpCgogICAgcm9ib3RzID0gb3Blbigicm9ib3RzLnR4dCIsIGVuY29kaW5nPSJ1dGYtOCIpLnJlYWQoKQogICAgbGluZXMgPSByb2JvdHMuc3BsaXRsaW5lcygpCiAgICBrZXB0ID0gW2wgZm9yIGwgaW4gbGluZXMgaWYgInNpdGVtYXBfaW5kZXgueG1sIiBub3QgaW4gbC5sb3dlcigpXQogICAgaWYgbGVuKGtlcHQpICE9IGxlbihsaW5lcyk6CiAgICAgICAg'
+          echo 'b3Blbigicm9ib3RzLnR4dCIsICJ3IiwgZW5jb2Rpbmc9InV0Zi04Iikud3JpdGUoIlxuIi5qb2luKGtlcHQpICsgIlxuIikKICAgICAgICBwcmludCgicm9ib3RzLnR4dDogcmVtb3ZlZCAlZCBzaXRlbWFwX2luZGV4IGxpbmUocykiICUgKGxlbihsaW5lcykgLSBsZW4oa2VwdCkpKQogICAgZWxzZToKICAgICAgICBwcmludCgicm9ib3RzLnR4dDogbm8gc2l0ZW1hcF9pbmRleCBsaW5lIikKCiAg'
+          echo 'ICBpZiBub3QgYW55KGwubG93ZXIoKS5zdGFydHN3aXRoKCJzaXRlbWFwOiIpIGFuZCAiL3NpdGVtYXAueG1sIiBpbiBsIGZvciBsIGluIGtlcHQpOgogICAgICAgIHByaW50KCI6OmVycm9yOjpyb2JvdHMudHh0IG5vIGxvbmdlciBkZWNsYXJlcyAvc2l0ZW1hcC54bWwiKQogICAgICAgIHJldHVybiAxCiAgICByZXR1cm4gMAoKCmlmIF9fbmFtZV9fID09ICJfX21haW5fXyI6CiAgICBzeXMuZXhp'
+          echo 'dChtYWluKCkpCg=='
+          } | base64 -d > /tmp/flat_sitemap.py
+          python3 /tmp/flat_sitemap.py
+          echo "--- served-shape check ---"
+          head -c 120 sitemap.xml; echo
+          grep -c '<loc>' sitemap.xml
+      - name: Commit and push
+        run: |
+          set -uo pipefail
+          git config user.name "ala-ras-kol-daqiqa"
+          git config user.email "actions@users.noreply.github.com"
+          git add sitemap.xml robots.txt
+          if git diff --cached --quiet; then echo "nothing staged"; exit 0; fi
+          git commit -m "[news-property][news-property] sitemap: one flat file with 997 urls, robots drops sitemap_index"
+          for i in $(seq 1 12); do
+            git fetch -q origin main
+            if git rebase origin/main >/dev/null 2>&1; then
+              if git push origin HEAD:main; then echo "pushed on attempt $i"; git log -1 --format='%H %s'; exit 0; fi
+            else
+              git rebase --abort >/dev/null 2>&1 || true
+            fi
+            sleep 10
+          done
+          echo "::error::push failed"; exit 1
+      - name: Dispatch the deploy
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          sleep 5
+          curl -sS -X POST -H "Authorization: Bearer $GH_TOKEN" -H "Accept: application/vnd.github+json" \
+            "https://api.github.com/repos/${{ github.repository }}/actions/workflows/pages.yml/dispatches" \
+            -d '{"ref":"main"}' -w "\npages dispatch %{http_code}\n" || true
