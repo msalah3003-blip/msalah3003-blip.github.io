@@ -330,7 +330,10 @@ def cover(a, prefix, site):
     """الغلاف: نفس الهوكس اللي motion.js بيدوّر عليها — cover-scene/data-scene، cover-media،
     cover-shade، cover-txt. من غير .cover-txt الطبقات مبتتحركش والنص بيفضل مخفي في الوضع المتحرك."""
     img = img_tag(site, a, '100vw', prefix, widths=(400, 800))
-    img = img.replace('<img ', f'<img style="view-transition-name:vt-{a["slug"]}" ', 1)
+    # LCP: the hero is the largest element on the homepage and it was loading after
+    # the fonts. Priority is set here, once, for every page that renders a cover.
+    img = img.replace('<img ', f'<img fetchpriority="high" loading="eager" '
+                               f'style="view-transition-name:vt-{a["slug"]}" ', 1)
     return (f'<section class="cover-scene" data-scene="cover">'
             f'<div class="cover"><div class="cover-media">{img}</div>'
             f'<div class="cover-shade"></div>'
