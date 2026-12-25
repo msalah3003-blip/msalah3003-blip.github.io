@@ -1,0 +1,58 @@
+# 1) take a lock for REPO-19 (english-bel-arabiyy) - one appended line, nothing rewritten
+# 2) remove the shadowed english-bel-arabiyy copy from this repo (the project site owns that path)
+name: lock repo19 and remove shadowed copy
+on:
+  push:
+    paths:
+      - '.github/workflows/wf_lock_rm.yml'
+  workflow_dispatch:
+permissions:
+  contents: write
+  actions: write
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Append the lock line
+        run: |
+          set -euo pipefail
+          line='| L-009 | REPO-19 english-bel-arabiyy | agent-01MAF4N09QRP0YYR0RX94ECTFT | 2026-12-25 16:00 | مستمر | مسح كود الإعلانات من ١٠ صفحات + إجابة أول شاشة + لينك القناة (قرار main 15:58) |'
+          if grep -q 'L-009' coordination/LOCKS.md; then echo "lock line already there"; exit 0; fi
+          printf '%s\n' "$line" >> coordination/LOCKS.md
+          tail -2 coordination/LOCKS.md
+      - name: Remove the shadowed tree
+        run: |
+          set -euo pipefail
+          if [ -d english-bel-arabiyy ]; then
+            echo "files before: $(find english-bel-arabiyy -type f | wc -l)"
+            git rm -r --quiet english-bel-arabiyy
+          else
+            echo "english-bel-arabiyy already gone"
+          fi
+      - name: Commit
+        run: |
+          set -euo pipefail
+          git config user.name "ala-ras-kol-daqiqa"
+          git config user.email "actions@users.noreply.github.com"
+          git add -A coordination/LOCKS.md english-bel-arabiyy 2>/dev/null || true
+          if git diff --cached --quiet; then echo "nothing staged"; exit 0; fi
+          git commit -m "[news-property][coordination] L-009 on REPO-19 + remove the shadowed english copy"
+          pushed=no
+          for i in 1 2 3 4 5; do
+            git fetch origin main
+            git rebase origin/main || { git rebase --abort || true; sleep 5; continue; }
+            if git push origin HEAD:main; then pushed=yes; break; fi
+            sleep 8
+          done
+          [ "$pushed" = "yes" ] || { echo "::error::push failed"; exit 1; }
+          git log -1 --format='%H %s'
+      - name: Dispatch the deploy
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -e
+          sleep 5
+          curl -sS -X POST -H "Authorization: Bearer $GH_TOKEN" -H "Accept: application/vnd.github+json" \
+            "https://api.github.com/repos/${{ github.repository }}/actions/workflows/pages.yml/dispatches" \
+            -d '{"ref":"main"}' -w "\npages dispatch %{http_code}\n"
