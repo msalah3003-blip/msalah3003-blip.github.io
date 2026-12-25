@@ -994,3 +994,12 @@ html.mo .nav a.s,html.mo .themebtn,html.mo .nav .icon{transition:color var(--t1)
   border-color var(--t1) var(--e1),transform var(--t1) var(--e1),background var(--t1) var(--e1)}
 html.mo .shot img,html.mo .card h3 a{transition-duration:var(--t2)}
 @media (prefers-reduced-motion:reduce){.brand .hand,.fbrand .mark .hand{transition:none}}
+
+/* CLS 2026-12-25: the webfont lays out a tighter line box than the fallback, so the
+   standfirst and the meta line each lose a line and pull the page up. Reserve the
+   fallback's height at the width it was measured (390px, control test with the fonts
+   blocked: .stand 119->89, .meta 82->51). Scoped to mobile so desktop keeps its spacing. */
+@media (max-width:620px){
+  .stand{min-height:119px}
+  .meta{min-height:82px}
+}
