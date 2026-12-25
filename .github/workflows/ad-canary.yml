@@ -1,8 +1,10 @@
 # canary: the big sites must keep their ad tags. A push that strips them fails here in minutes.
 name: ad canary
 on:
-  schedule:
-    - cron: '52 */6 * * *'
+  push:
+    paths:
+      - '**.html'
+      - '**.js'
   workflow_dispatch:
 concurrency:
   group: ${{ github.workflow }}
