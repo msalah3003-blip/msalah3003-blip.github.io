@@ -77,9 +77,22 @@ def append_rows(name, rows):
     added = []
     for row in rows:
         c = cells(row)
-        key = c[1].strip() if name == "OWNERSHIP.md" and len(c) > 1 else (c[2].strip() if len(c) > 2 else "")
-        if key and ("| " + key + " |") in text:
-            print("%s: row exists (%s), skipped" % (name, key[:40]))
+        if name == "OWNERSHIP.md":
+            # an ID or a URL that is already on the board means the row exists,
+            # even if the other agent worded the name differently
+            keys = [c[0].strip(), c[2].strip()] if len(c) > 2 else [c[0].strip()]
+            keys = [k for k in keys if k and k != "BLOG-xx"]
+            key = keys[0] if keys else ""
+        else:
+            key = c[2].strip() if len(c) > 2 else ""
+        cand = []
+        if name == "OWNERSHIP.md" and len(c) > 2:
+            cand = [c[0].strip(), c[2].strip()]
+        elif len(c) > 2:
+            cand = [c[2].strip()]
+        hit = [k for k in cand if k and k != "BLOG-xx" and ("| " + k + " |") in text]
+        if hit:
+            print("%s: row exists (%s), skipped" % (name, hit[0][:40]))
             continue
         if row.strip() in text:
             print("%s: row exists, skipped" % name)
