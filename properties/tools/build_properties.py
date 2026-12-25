@@ -109,9 +109,13 @@ code{background:#eef2ef;padding:1px 5px;border-radius:4px;font-size:.85em}
 """
 
 
+MAIN_PROPERTY = 'ala-ras-kol-daqiqa'  # الموقع الرئيسي: قسم المواقع وأول كارت فيه
+
 def kind(r):
     u = r.get('url', '')
     lang = (r.get('language') or '')
+    if r.get('slug') == MAIN_PROPERTY:
+        return 'sites'
     if 'blogspot.com' in u:
         return 'blogs'
     if 'فيديو' in lang or 'video' in lang:
@@ -144,7 +148,7 @@ def card(r):
 
 
 def section(key):
-    rs = sorted(groups[key], key=lambda r: -(r.get('topic_count') or 0))
+    rs = sorted(groups[key], key=lambda r: (0 if r.get('slug') == MAIN_PROPERTY else 1, -(r.get('topic_count') or 0)))
     if not rs:
         return ''
     return '<h2>%s <span class="count">%d</span></h2>\n<div class="pgrid">%s</div>\n' % (
