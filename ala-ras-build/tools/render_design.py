@@ -1065,8 +1065,18 @@ def gate_figs():
 def gate_note():
     a = _audit_json(os.path.join("audit", "latest.json")) or {}
     n = a.get("pages")
+    q = _audit_json("quote-audit.json") or []
+    bs = [r for r in q if r.get("kind") == "body"]
+    b_ok = len([r for r in bs if r.get("status") in ("body_clean", "body_clean_stored")])
+    b_part = len([r for r in bs if r.get("status") == "body_partial"])
+    b_un = len([r for r in bs if r.get("status") == "body_unchecked"])
+    tr = len([r for r in q if r.get("status") == "translated_skip"])
     return ('الفحص بيشتغل مع كل بناء، ونتيجته بتتنشر هنا: %s صفحة في آخر فحص يومي. '
-            'لو الأرقام دي اختفت، يبقى الفحص ما اشتغلش — مش إن كل حاجة تمام.' % (n if n else '—'))
+            'لو الأرقام دي اختفت، يبقى الفحص ما اشتغلش — مش إن كل حاجة تمام. '
+            'وفي فحص المتن: %d فحص، منهم %d اتقابل بالكامل و%d جزئي و%d لسه من غير فحص — '
+            'فالرقم فوق بيقول اللي اتقارن، مش إن كل حاجة اتقابلت. '
+            'والاقتباس «متحقّق» بيضم %d اقتباس مترجم، اتحقّق من معناه مش من لفظه.'
+            % (n if n else '—', len(bs), b_ok, b_part, b_un, tr))
 
 
 def data_page(stories, site=None):
