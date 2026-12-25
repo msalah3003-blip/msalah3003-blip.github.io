@@ -93,6 +93,10 @@
 - 2026-12-25T02:19Z · ads · `ala-ras-build/tools/render_design.py` · edit · **شيل كل كود أدستيرا** بعد scareware على الموبايل (أوفرلاي «System Warning Detected» + طلب تركيب تطبيق، ٣/٥ تحميلات على ٣٩٠px). `ADS_ON=False`، `SOCIAL_TAG=''`، `ad_aside()` و`native_aside()` بيرجعوا فاضي. النطاق فيه ٣٤ موقع فتحذير واحد بيوقفهم كلهم.
 - 2026-12-25T02:20Z · ads · `ala-ras-build/gen.py` · edit · نفس السبب: `ad_slot()` (160x600) و`article_ad()` (300x250) بيرجعوا فاضي قبل أي وسم.
 - 2026-12-25T02:24Z · monitor · `COORDINATION.md` (الجذر) · edit · ضفت `LIVE LOCKS` و`LOG` للبروتوكول اللي المستخدم بعته (كان الرسالة بس، من غير جدول أقفال ولا سجل).
+- 2026-12-25T02:28Z · monitor · `ala-ras-build/tools/pages_src/contact.html` · edit · **صفحة تواصل بتوعد بقناة مش موجودة:** «النموذج تحت بيوصل للتحرير» و«البريد هو القناة الوحيدة» ومفيش بريد في الـDOM. بقت قناتين حقيقيتين: نموذج Google الموجود فعلًا + صفحة المشاكل على GitHub. صفر «نفس البريد» في الصفحة المخدومة.
+- 2026-12-25T02:28Z · monitor · `ala-ras-build/tools/pages_src/about.html` · edit · «مفيش أدوات تتبّع للزوار» كانت غلط — GoatCounter شغال. بقت تسمّيه بالاسم.
+- 2026-12-25T02:29Z · monitor · `.github/workflows/pages.yml` · edit · **غلطة مني واتصلحت:** ضفت `--exclude='ala-ras-build/**'` بس حطيت التعليق **جوه** سطر الـrsync المتابع بـ`\`، فالأمر اتقطع و«Stage site files» فشلت في ٣ deploys (3dbac16). الإصلاح في `36ac013`: التعليق فوق الأمر، والفلاج في القائمة. النتيجة: `/ala-ras-build/content.json` و`/ala-ras-build/data/feed-urls.json` بقوا **404**، والموقع 200، والـdeploy أخضر.
+- 2026-12-25T02:33Z · monitor · `COORDINATION.md` (الجذر) · edit · تسجيل الأربع تعديلات فوق، والغلطة بتفصيلها — البروتوكول بيقول أي تعديل يتسجل، والغلط أولى بالتسجيل من الصح.
 
 ---
 
