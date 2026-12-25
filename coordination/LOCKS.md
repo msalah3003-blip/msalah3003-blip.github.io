@@ -7,3 +7,5 @@
 | L-001 | ala-ras-kol-daqiqa/ + ala-ras-build/ | agent-01MAF4N09QRP0YYR0RX94ECTFT | 2026-12-25 11:16 | مستمر | الوكيل الوحيد اللي بيكتب في الشجرتين (قرار main) |
 
 > فك القفل = سطر جديد بنفس رقم القفل و«انتهى» في عمود الملاحظة. ممنوع تعديل السطر الأصلي.
+
+| L-002 | coordination/LOCKS.md · OWNERSHIP.md · WORK.md | agent-01MACC75SY8MZW0S19RQP0ZK1K | 2026-12-25 13:50 | 2026-12-25 13:55 | إضافة سطور ملكية وشغل — append سطر واحد بس |
