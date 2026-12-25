@@ -1117,3 +1117,4 @@ generation path are theirs to take; what is not on the table is a second player.
 | ٤٥ | 19:06 | خلص | بناء | نشر CYC16: مقذوف مجهول يصيب ناقلة غاز مسال على 66 ميلاً من الجبيل | editorial/lpg-…json · 3 صور · صفحة · كارت · سايتمابات | 151acf9010 · curl صفحة الخبر 200 · 35160 بايت · العنوان على الصفحة · sitemap 98 loc · news-sitemap 61 url · og 200 · صورة 1200 200/87898 |
 | ٤٦ | 20:04 | يبدأ | بناء | جولة نشر: تجميع · بوّابات · رسم · طبقات · فحص | editorial/ · site/ | منتظر التحقق |
 | ٤٧ | 20:04 | يبدأ | بناء | جولة نشر: تجميع · بوّابات · رسم · طبقات · فحص | editorial/ · site/ | منتظر التحقق |
+| ٤٨ | 20:05 | خلص | بناء | دفعة: [agent-01MAKR9BW09Y6H8TRE90CTY7HQ][news-property] CYC17: الكويت تحمّل فصائل من العراق مسيّرات الخميس وتتمسك بالمادة 51 (1/2) | ala-ras-kol-daqiqa/ · ala-ras-build/ | 3a7bb5c13d · ref=ok |
