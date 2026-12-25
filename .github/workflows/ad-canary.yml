@@ -3,6 +3,10 @@ name: ad canary
 on:
   push:
   workflow_dispatch:
+concurrency:
+  group: ${{ github.workflow }}
+  cancel-in-progress: true
+
 permissions:
   contents: read
 jobs:
