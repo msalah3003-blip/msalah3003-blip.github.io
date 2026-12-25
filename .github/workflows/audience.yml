@@ -27,6 +27,15 @@ jobs:
         run: |
           D=$(date -u +%F)
           python3 tools/sub_counters.py "$D" > "data/audience/sub-counters-$D.json"
+      - name: changes since yesterday
+        run: |
+          D=$(date -u +%F)
+          Y=$(date -u -d yesterday +%F)
+          if [ -f "data/audience/channels-$Y.json" ]; then
+            python3 tools/audience_diff.py "data/audience/channels-$Y.json" "data/audience/channels-$D.json" > "data/audience/changes-$D.json" || echo "::warning::taghayyur yahtag muraja3a - shuf changes-$D.json"
+          else
+            echo "no snapshot for yesterday - first day"
+          fi
       - name: commit
         run: |
           git config user.name "audience-bot"
