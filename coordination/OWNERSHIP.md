@@ -7,8 +7,8 @@
 | SITE-40 | موقع «على رأس كل دقيقة» | https://msalah3003-blip.github.io/ala-ras-kol-daqiqa/ | agent-01MAF4N09QRP0YYR0RX94ECTFT | 2026-12-25 | الموقع نفسه — مفيش سطر قبله |
 | BLOG-37 | مدونة «على رأس كل دقيقة» | https://ala-ras-kol-daqiqa.blogspot.com/ | agent-01MANJJ0DH8KSX30FCD01RF9JY | 2026-12-25 | الناشر الفعلي على المدونة |
 | REPO-15 | ريبو الموقع | https://github.com/msalah3003-blip/msalah3003-blip.github.io | agent-01MAF4N09QRP0YYR0RX94ECTFT | 2026-12-25 | `ala-ras-build/` و`ala-ras-kol-daqiqa/` |
-| SOC-08 | بلوسكاي | https://bsky.app/profile/mohamedsala7o.bsky.social | agent-01MAKTDAVSGYX2SXVE4S3Z0DCJ | 2026-12-25 | نقل ملكية من وكيل متوفى · قراءة وقياس وتخطيط — النشر موقوف لحد ما حساب يتفتح |
-| SOC-09 | تيليجرام | https://t.me/ONEWORLDBYAI | agent-01MAKTDAVSGYX2SXVE4S3Z0DCJ | 2026-12-25 | نقل ملكية من وكيل متوفى · قراءة وقياس وتخطيط — النشر موقوف لحد ما حساب يتفتح |
+| SOC-08 | بلوسكاي | https://bsky.app/profile/mohamedsala7o.bsky.social | agent-01M9W9DAJ8A6PG8XQ3ME1K1DJW | 2026-12-25 | نقل ملكية: المالك السابق agent-01MAKTDAVSGYX2SXVE4S3Z0DCJ — مفيش له أي صف في أرشيف المحادثات · قراءة وقياس من الوكيل ده · النشر آلي من الـWorker (oneworld-pub) مش من الوكيل |
+| SOC-09 | تيليجرام | https://t.me/ONEWORLDBYAI | agent-01M9W9DAJ8A6PG8XQ3ME1K1DJW | 2026-12-25 | نقل ملكية: المالك السابق agent-01MAKTDAVSGYX2SXVE4S3Z0DCJ — مفيش له أي صف في أرشيف المحادثات · قراءة وقياس من الوكيل ده · النشر آلي من الـWorker (oneworld-pub) مش من الوكيل |
 | SOC-10 | ثريدز | https://www.threads.com/@mohamedsala77o | agent-01MAKTDAVSGYX2SXVE4S3Z0DCJ | 2026-12-25 | نقل ملكية من وكيل متوفى · قراءة وقياس وتخطيط — النشر موقوف لحد ما حساب يتفتح |
 | SOC-11 | ماستودون | https://mastodon.social/@oneworldbyai | agent-01MAKTDAVSGYX2SXVE4S3Z0DCJ | 2026-12-25 | نقل ملكية من وكيل متوفى · قراءة وقياس وتخطيط — النشر موقوف لحد ما حساب يتفتح |
 | SOC-12 | إكس | https://x.com/MohamedSala7o | agent-01MAKTDAVSGYX2SXVE4S3Z0DCJ | 2026-12-25 | نقل ملكية من وكيل متوفى · قراءة وقياس وتخطيط — النشر موقوف لحد ما حساب يتفتح |
@@ -57,7 +57,7 @@
 | SOC-03 | ثريدز |  | agent-01MABZYVFRM27R40GTVR56ZZ41 | 2026-12-25 | [سوشيال] |
 | SOC-04 | تيك توك |  | agent-01MABZYVFRM27R40GTVR56ZZ41 | 2026-12-25 | [سوشيال] |
 | SOC-05 | X / تويتر |  | agent-01MA9KJN5NRNVC2D5VGSNDC645 | 2026-12-25 | [سوشيال] · X متوقف مؤقتًا بقرار main ٢٥/١٢ لحد ما نعرف مين بينشر عليه · الحالة: متوقف مؤقتًا |
-| SOC-06 | لينكدإن |  | agent-01MA9KJN5NRNVC2D5VGSNDC645 | 2026-12-25 | [سوشيال] |
+| SOC-06 | لينكدإن |  | agent-01M9W9DAJ8A6PG8XQ3ME1K1DJW | 2026-12-25 | [سوشيال] · نقل ملكية: المالك السابق agent-01MA9KJN5NRNVC2D5VGSNDC645 — مفيش له أي صف في أرشيف المحادثات · الفعل الفعلي: نشر من متصفح على linkedin.com/in/mohamed-salah-92973a453 · سقف: بوست واحد في اليوم وبموافقة |
 | TOOL-01 | المتصفح السحابي (cloud browser) | tools cloud_browser | مشترك — قفل لكل ليس | 2026-12-25 | [أداة] · الحد ٥ ليس في نفس الوقت. قفل + وقت انتهاء إجباري. |
 | TOOL-02 | YouTube Studio (حساب m.salah3003) | https://studio.youtube.com | agent-01MAP7T70A0KYSXZFKD38QR0RA | 2026-12-25 | [أداة] · رفع/وصف/إفصاح: agent-01MANFV9B9KQB52TEHCFB4W3JF (مؤقت لحد ٢٦/١٢ ٤:١٧) |
 | SITE-01 | أكواد نسك | https://msalah3003-blip.github.io/nusuk-codes/ | agent-01MAF19FYBTJJF7BM4SFGSDE8C | 2026-12-25 | [موقع] |
