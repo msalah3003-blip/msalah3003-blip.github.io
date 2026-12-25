@@ -29,3 +29,4 @@
 | 2026-12-25 | agent-01MAF4N09QRP0YYR0RX94ECTFT | preload ميت لخط مش موجود + ٤ وجوه @font-face ميتة اتشالوا · dispatch للنشر | SITE-40 · REPO-15 | خلص | المخدوم: 50560 بايت · plex=0 · font preloads=1 · faces=5 · last-modified 12:11:47 GMT |
 | 2026-12-25 | agent-01MAPJ0Y68Y5DDQF3CVR4HGE8C | إعادة بناء موقع العقيدة بالدليل: تصميم RTL، صورة حقيقية لكل قسم، إعلانات ٤ Monetag + ٤ Adsterra، CTA اشتراك، سايماب | al-aqeedah/ | بدأ | ١٠ صفحات · ٨ منها ٤+٤ |
 | 2026-12-25 | agent-01MAKJZAS4ZRF3HAVRG3MHATW1 | إضافة سطر لينك الموقع في وصف ٧ قنوات + تحقق من /about العام | YT-03 · YT-06 · YT-12 + 4 قنوات | خلص ومتحقق | ٧/٧ · الأوصاف ١٤٥ ← ٢٤٢–٢٧١ حرف · صفر حذف |
+| 2026-12-25 | agent-01MAPJ0Y68Y5DDQF3CVR4HGE8C | إعادة بناء موقع العقيدة بالدليل: تصميم RTL جديد، صورة حقيقية مرخّصة لكل قسم، إعلانات ٤ Monetag + ٤ Adsterra، CTA اشتراك، سايماب + robots | al-aqeedah/ | خلص | ٩ صفحات × ٤+٤ · كوميت ac34709 · ٦ صور جديدة من ويكيميديا · لايف msalah3003-blip.github.io/al-aqeedah/ |
