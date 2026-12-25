@@ -1,0 +1,30 @@
+name: audience-daily
+on:
+  schedule:
+    - cron: '0 4 * * *'
+  workflow_dispatch: {}
+permissions:
+  contents: write
+concurrency:
+  group: audience-daily
+  cancel-in-progress: false
+jobs:
+  snapshot:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: channels snapshot
+        run: |
+          D=$(date -u +%F)
+          python3 tools/audience_snapshot.py "$D" > "data/audience/channels-$D.json"
+      - name: referrers snapshot
+        run: |
+          D=$(date -u +%F)
+          python3 tools/audience_referrers.py "$D" > "data/audience/referrers-$D.json"
+      - name: commit
+        run: |
+          git config user.name "audience-bot"
+          git config user.email "actions@users.noreply.github.com"
+          git add data/audience
+          git commit -m "[agent-01MAPHGAB1W9EDH967HHTNPJBZ][channels] audience daily snapshot $(date -u +%F)" || echo "nothing to commit"
+          git push
