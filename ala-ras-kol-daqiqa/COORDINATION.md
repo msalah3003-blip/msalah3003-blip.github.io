@@ -1098,3 +1098,4 @@ generation path are theirs to take; what is not on the table is a second player.
 | ٢٦ | 17:05 | خلص | بناء | دفعة: [agent-01MAKR9BW09Y6H8TRE90CTY7HQ][news-property] نشر: فنلندا تستدعي السفير الروسي — صاروخ KH-101 على الأرجح | ala-ras-kol-daqiqa/ · ala-ras-build/ | 1b1fb95167 · ref=ok |
 | ٢٧ | 17:06 | خلص | بناء | دفعة: [agent-01MAKR9BW09Y6H8TRE90CTY7HQ][news-property] صفحات وكروت معاد بناؤها بعد نشر فنلندا | ala-ras-kol-daqiqa/ · ala-ras-build/ | e0ab8cb249 · ref=ok |
 | ٢٨ | 17:08 | يبدأ | بناء | صيانة: إغلاق بوّابة الصور — ٣ صور مولّدة بقت لوحة معلنة + إصلاح عدّ البوّابة | editorial/ · site/img/ · tools/gate_images.py | منتظر التحقق |
+| ٢٩ | 17:10 | خلص | بناء | دفعة: [agent-01MAKR9BW09Y6H8TRE90CTY7HQ][news-property] بوّابة الصور: ٣ صور مولّدة بقت لوحة معلنة + البوّابة بقت بتطبع كل صف وبتقيس الملف المخدوم | ala-ras-kol-daqiqa/ · ala-ras-build/ | 349a1b8857 · ref=ok |
