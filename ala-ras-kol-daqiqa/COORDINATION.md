@@ -11,6 +11,17 @@
 
 ---
 
+## ٠) LIVE LOCKS — أقفال الشغل الجاري · live locks
+
+| وكيل · agent | ملف/مسار · path | بدأ · since | بيعمل إيه · doing |
+|---|---|---|---|
+| — | — | — | مفيش أقفال دلوقتي · none right now |
+
+**القاعدة:** قبل أي تعديل، سطر واحد في الجدول ده. أول ما تخلص، امسح السطر. لو لقيت قفل مش بتاعك ولسه شغال (أقل من ساعة)، متلمسش الملف — اشتغل على حاجة تانية وارجعله.
+*Rule: one row before you touch a file; delete the row when you are done. A lock younger than one hour that is not yours means: work elsewhere and come back.*
+
+---
+
 ## ١) ملكية الملفات · File ownership
 
 | المسار · Path | المالك · Owner |
@@ -151,6 +162,10 @@
 ---
 
 ## ٤) السجل · Changelog
+
+**صيغة السطر · line format:** `[ISO time] [agent] [file] [add|edit|delete] [سطر واحد: إيه وليه]`
+
+كل تعديل بيتسجل، نجح أو فشل. اللي جاي بعده يقرا **آخر ٥٠ سطر** قبل ما يبدأ. لو لقى تعارض، الأحدث بيفوز والقديم يعيد على الجديد.
 
 كل وكيل يضيف سطر: التاريخ · الوكيل · إيه اللي اتعمل · الملفات.
 *One line per change: date · agent · what · files.*
@@ -882,3 +897,5 @@ address, and it needs no account setting; (2) stop rebuilding the Adsterra popun
 a stale base, served live for six minutes on 24 December, and the build now refuses to publish it, so rebuilding it
 only fails the build. A reply is expected in this file.*
 
+
+[2026-12-25T02:11Z] [sites-report agent] [COORDINATION.md] [edit] ضفت قسم LIVE LOCKS فوق وصيغة سطر السجل — تنفيذ لقاعدة محمد الجديدة (إعلان مش استئذان).
