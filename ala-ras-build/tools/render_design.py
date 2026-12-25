@@ -556,6 +556,50 @@ def article_page(site, a, stories):
                     '</div></aside>' % (AD_KEY, AD_KEY))
                 prose.append(native_aside())
 
+    # صورة تانية أو فيديو مدمج في المتن: بتتحط بعد الفقرة التالتة، أو في الآخر لو النص قصير.
+    # الفيديو بمربع 16:9 محجوز قبل التحميل عشان مايحصلش إزاحة، وlazy عشان مايتحملش غير لما يقرب من الشاشة.
+    body_media = ''
+    _m = a.get('media') or {}
+    if _m.get('video'):
+        body_media = ('<figure class="bodyvid"><div class="vbox">'
+                      f'<iframe src="{attr(_m["video"])}" title="{attr(_m.get("caption") or "\u0641\u064a\u062f\u064a\u0648")}" '
+                      'loading="lazy" frameborder="0" allow="accelerometer; clipboard-write; encrypted-media; '
+                      'gyroscope; picture-in-picture" allowfullscreen></iframe></div>'
+                      f'<figcaption>{esc(_m.get("caption") or "")}'
+                      + (f' · <span class="credit">{esc(_m.get("credit"))}</span>' if _m.get('credit') else '')
+                      + '</figcaption></figure>')
+    elif _m.get('file'):
+        _src = esc(_m['file'])
+        _w = _m.get('widths') or [400, 800, 1200]
+        _base = _m['file'].rsplit('-', 1)[0]
+        _srcset = ', '.join(f'{_base}-{w}.webp {w}w' for w in _w)
+        body_media = ('<figure class="bodyfig">'
+                      f'<img src="{prefix}{_src}" srcset="{_srcset}" '
+                      f'sizes="(max-width:760px) 100vw, 720px" width="{_w[-1]}" height="{(int(_w[-1])*2)//3}" '
+                      f'alt="{attr(_m.get("alt") or _m.get("caption") or "")}" loading="lazy" decoding="async"/>'
+                      f'<figcaption>{esc(_m.get("caption") or "")}'
+                      + (f' · <span class="credit">{esc(_m.get("credit"))}</span>' if _m.get('credit') else '')
+                      + (f' · <a href="{attr(_m["source_page"])}" rel="noopener nofollow" target="_blank">صفحة المصدر</a>'
+                         if _m.get('source_page') else '')
+                      + '</figcaption></figure>')
+    if body_media:
+        _at = 3 if len(paras) > 4 else len(paras)
+        _parts = []
+        for _i, _p in enumerate(prose):
+            _parts.append(_p)
+        # بنحسب موضع الإدخال بعد عدد فقرات مش بعد عدد عناصر، لأن في عناصير إعلان واقتباس متداخلة.
+        _seen = 0
+        _ins = None
+        for _i, _p in enumerate(prose):
+            if _p.startswith('<p'):
+                _seen += 1
+                if _seen == _at:
+                    _ins = _i + 1
+                    break
+        if _ins is None:
+            _ins = len(prose)
+        prose.insert(_ins, body_media)
+
     if not a.get('sensitive'):
         prose.append(adsense_unit(lazy=True))
     pull = ''

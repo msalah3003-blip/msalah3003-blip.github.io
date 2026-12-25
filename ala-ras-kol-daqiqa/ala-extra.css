@@ -97,3 +97,14 @@ img{max-width:100%;height:auto}
 .bulletin details.btrans[open] summary::after{content:"\2212"}
 .bulletin details.btrans p{font-family:var(--body);font-size:15.5px;line-height:1.85;color:var(--ink-2);margin:0 0 9px}
 @media(max-width:560px){.bulletin .bmeta{margin-inline-start:0}}
+
+/* صورة تانية أو فيديو داخل المتن — بعرض النص نفسه، وبكابشن فيه credit ومصدر. */
+.prose .bodyfig,.prose .bodyvid{margin:clamp(22px,2.6vw,32px) 0}
+.prose .bodyfig img{width:100%;height:auto;border-radius:2px;display:block}
+.prose .bodyfig figcaption,.prose .bodyvid figcaption{margin-top:9px;font-family:var(--ui);
+  font-size:12px;line-height:1.7;color:var(--muted)}
+.prose .bodyfig figcaption .credit,.prose .bodyvid figcaption .credit{color:var(--ink-2)}
+.prose .bodyfig figcaption a{color:var(--ink-2);text-decoration:underline;
+  text-decoration-color:var(--rule-2, #e6e1d6)}
+.prose .bodyvid .vbox{position:relative;padding-top:56.25%;background:#0d0d0d;border-radius:2px;overflow:hidden}
+.prose .bodyvid .vbox iframe{position:absolute;inset:0;width:100%;height:100%;border:0}

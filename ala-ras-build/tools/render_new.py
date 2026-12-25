@@ -45,6 +45,7 @@ def to_story(rec):
                    "cite_text": q.get("speaker", ""), "cite_outlet": q.get("outlet", ""),
                    "cite_url": q.get("url", ""), "qmean": q.get("meaning", "")}
                   if q.get("text") else None),
+        "media": ar.get("media") or None,
         "angle": ar.get("angle", ""),
         "context": ar.get("context") or [],
         "sources": ar.get("sources") or [],
