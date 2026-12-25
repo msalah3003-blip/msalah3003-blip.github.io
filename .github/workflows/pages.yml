@@ -292,6 +292,13 @@ jobs:
           [ "$bad" = 0 ] || exit 1
           echo "empire-app: the app interface is in the artifact; internal material is out"
 
+      # R-58 (main, 25 Dec 22:59): the board is published for access, not for discovery.
+      # One guard, and it runs in the direction that protects the page: it fails the build
+      # if coordination/index.html is missing or smaller than the repo copy, if its noindex
+      # went away, if any sitemap lists it, or if any page links to it.
+      - name: "Guard: the board ships and stays unlisted (R-58)"
+        run: python3 .github/guard_site.py --site _site
+
       - name: Configure Pages
         uses: actions/configure-pages@v5
 
@@ -349,3 +356,32 @@ jobs:
         run: |
           echo "::error::both deploy attempts failed"
           exit 1
+
+      # R-58: a green deploy is not proof the page is up. Ask the published site, and if it
+      # answers anything but 200 (or comes back too small) fail loudly and ask for one fresh
+      # deploy instead of leaving a 404 behind.
+      - name: "Guard: the board answers 200 after deploy (R-58)"
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -uo pipefail
+          fail=0
+          for pair in "coordination/:130000" "/:40000"; do
+            path="${pair%%:*}"
+            min="${pair##*:}"
+            out=$(curl -sS -o /dev/null -m 30 -w '%{http_code} %{size_download}' "https://msalah3003-blip.github.io/$path?r58=$GITHUB_RUN_ID" || echo "000 0")
+            code="${out%% *}"
+            bytes="${out##* }"
+            echo "/$path -> $code $bytes bytes (needs 200 and >= $min)"
+            if [ "$code" != "200" ] || [ "${bytes:-0}" -lt "$min" ]; then
+              echo "::error::R-58: /$path answered $code with $bytes bytes"
+              fail=1
+            fi
+          done
+          if [ "$fail" = "1" ]; then
+            echo "::warning::asking for one fresh deploy"
+            curl -sS -X POST -H "Authorization: Bearer $GH_TOKEN" -H "Accept: application/vnd.github+json" \
+              "https://api.github.com/repos/${{ github.repository }}/actions/workflows/pages.yml/dispatches" \
+              -d '{"ref":"main"}' -w "\npages re-dispatch %{http_code}\n" || true
+            exit 1
+          fi
