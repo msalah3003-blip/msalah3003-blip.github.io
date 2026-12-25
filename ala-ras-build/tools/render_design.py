@@ -159,7 +159,7 @@ def head(prefix, title, desc, ld=None, extra=''):
             if adsense_live() else '')
     add = ('<meta content="#f8f5ee" name="theme-color"/>'
            f'<link href="{prefix}ala-share.css" rel="stylesheet"/>' + _ldr
-           + f'<link as="font" crossorigin="" href="{prefix}fonts/naskh-ar-400.woff2" rel="preload" type="font/woff2"/>'
+           + f'<link as="font" crossorigin="" href="{prefix}fonts/naskh-ar-sub.woff2" rel="preload" type="font/woff2"/>'
            f'<link href="{prefix}ala-extra.css" rel="stylesheet"/>' + extra)
     return R.head(prefix, title, desc, ld, add)
 
