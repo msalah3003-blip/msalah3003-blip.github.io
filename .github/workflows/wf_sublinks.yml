@@ -1,0 +1,149 @@
+# Hand-run tool (main, 26 Dec 00:16): the three /go/sub/ pages point at the wrong channel.
+# Fix the pages, fix the generator that made them, add the check that would have caught it.
+name: sub links fix
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - '.github/workflows/wf_sublinks.yml'
+permissions:
+  contents: write
+  actions: write
+concurrency:
+  group: repo-writes-sublinks
+  cancel-in-progress: false
+jobs:
+  fix:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Fix the pages and the generator
+        run: |
+          set -euo pipefail
+          git fetch -q origin main
+          git rebase origin/main >/dev/null 2>&1 || git reset --hard origin/main
+          mkdir -p .github
+          cat > .github/sub_links.py <<'CHK_EOF'
+          #!/usr/bin/env python3
+          # -*- coding: utf-8 -*-
+          """sub_links.py — كل صفحة go/sub/<handle>/ لازم يكون فيها لينك youtube.com/@<handle>
+          بنفس الـhandle (مقارنة غير حساسة لحالة الحرف)، والـhandle لازم يطابق اسم الفولدر.
+
+            python3 .github/sub_links.py     # exit 1 لو فيه صفحة غلط
+          """
+          import os, re, sys
+
+          base = os.path.join("go", "sub")
+          bad = 0
+          if not os.path.isdir(base):
+              print("::warning::go/sub missing")
+              sys.exit(0)
+          for d in sorted(os.listdir(base)):
+              p = os.path.join(base, d, "index.html")
+              if not os.path.isfile(p):
+                  continue
+              t = open(p, encoding="utf-8").read()
+              links = set(m.group(1) for m in re.finditer(r"youtube\.com/@([A-Za-z0-9_]+)", t))
+              if not links:
+                  if "-" in d:
+                      print("skip go/sub/%s (صفحة خاصية مش قناة، مفيهاش لينك يوتيوب)" % d)
+                  else:
+                      print("::error::go/sub/%s: مفيش لينك youtube.com/@<handle>" % d)
+                      bad = 1
+                  continue
+              wrong = [l for l in links if l.lower() != d.lower()]
+              if wrong:
+                  print("::error::go/sub/%s: بيحوّل على @%s — المفروض @%s" % (d, ", @".join(sorted(wrong)), d))
+                  bad = 1
+              else:
+                  print("ok go/sub/%s -> @%s" % (d, sorted(links)[0]))
+          sys.exit(1 if bad else 0)
+          CHK_EOF
+          cat > /tmp/fix.py <<'FIX_EOF'
+          import os, re, subprocess, sys
+
+          FIX = {"sharhbebasata": "SharhBebasata",
+                 "theworldexplainedar": "TheWorldExplainedAr",
+                 "ulumbasitascience": "UlumBasitaScience"}
+          NAMES = {"theworldexplainedar": "اكتشف العالم"}
+
+          for d, handle in FIX.items():
+              p = os.path.join("go", "sub", d, "index.html")
+              if not os.path.exists(p):
+                  print("::warning::missing " + p)
+                  continue
+              t = open(p, encoding="utf-8").read()
+              before = t
+              t = re.sub(r"youtube\.com/@[A-Za-z0-9_]+", "youtube.com/@" + handle, t)
+              if d in NAMES:
+                  t = t.replace("عالم واحد — الشرح بالعربي", NAMES[d])
+              if t != before:
+                  open(p, "w", encoding="utf-8").write(t)
+                  print(p + ": fixed -> @" + handle)
+              else:
+                  print(p + ": already correct")
+
+          b = "ala-ras-build/tools/batch_fix.py"
+          if os.path.exists(b):
+              s = open(b, encoding="utf-8").read()
+              if "IGNORECASE" not in s and "youtube\\\\.com/@[A-Za-z0-9_]+" not in s:
+                  old_tpl = ("    url = 'https://www.youtube.com/@%s?sub_confirmation=1' % path\n"
+                             "    html = (TPL.replace('alaamaqar', path)\n"
+                             "               .replace('https://www.youtube.com/@alaamaqar?sub_confirmation=1', url)\n"
+                             "               .replace('الأعماق', name))")
+                  new_tpl = ("    url = 'https://www.youtube.com/@%s?sub_confirmation=1' % handle\n"
+                             "    # المطابقة غير حساسة لحالة الحرف: القالب مكتوب فيه @AlAamaqAR\n"
+                             "    html = re.sub(r'youtube\\.com/@[A-Za-z0-9_]+', 'youtube.com/@' + handle, TPL)\n"
+                             "    html = html.replace('الأعماق', name)")
+                  if old_tpl in s:
+                      s = s.replace(old_tpl, new_tpl, 1)
+                      s = s.replace("EXTRA = [('theworldexplainedar', 'عالم واحد — الشرح بالعربي'),",
+                                    "EXTRA = [('theworldexplainedar', 'اكتشف العالم'),", 1)
+                      s = s.replace("EXTRA = [('theworldexplainedar', 'عالم واحد — الشرح بالعربي')",
+                                    "EXTRA = [('theworldexplainedar', 'اكتشف العالم')", 1)
+                      if not s.lstrip().startswith("import re"):
+                          s = "import re\n" + s
+                      open(b, "w", encoding="utf-8").write(s)
+                      print("batch_fix.py: case-insensitive match + name fixed")
+                  else:
+                      print("::warning::batch_fix.py template block not found verbatim")
+              else:
+                  print("batch_fix.py: already fixed")
+          else:
+              print("::warning::batch_fix.py missing")
+
+          sys.exit(subprocess.call([sys.executable, ".github/sub_links.py"]))
+          FIX_EOF
+          python3 /tmp/fix.py || true
+          echo "== checker on its own:"
+          python3 .github/sub_links.py
+      - name: Commit and push
+        run: |
+          set -uo pipefail
+          git config user.name "news-property"
+          git config user.email "actions@users.noreply.github.com"
+          git add -A go ala-ras-build .github/sub_links.py
+          if git diff --cached --quiet; then echo "nothing staged"; exit 0; fi
+          git commit -m "[agent-01MAF4N09QRP0YYR0RX94ECTFT][web] go/sub: تلات صفحات على القناة الصح + فحص آلي للينك الاشتراك"
+          for i in $(seq 1 10); do
+            git fetch -q origin main
+            if git rebase origin/main >/dev/null 2>&1; then
+              if git push origin HEAD:main; then echo "pushed on attempt $i"; git log -1 --format='%H %s'; break; fi
+            else
+              git rebase --abort >/dev/null 2>&1 || true
+            fi
+            sleep 8
+          done
+          git fetch -q origin main && [ "$(git rev-parse HEAD)" = "$(git rev-parse origin/main)" ] || { echo "::error::push failed"; exit 1; }
+      - name: Check every subscription page (fails the build if a link is wrong)
+        run: python3 .github/sub_links.py
+      - name: Deploy Pages (P-022)
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          sleep 5
+          curl -sS -X POST -H "Authorization: Bearer $GH_TOKEN" -H "Accept: application/vnd.github+json" \
+            "https://api.github.com/repos/${{ github.repository }}/actions/workflows/pages.yml/dispatches" \
+            -d '{"ref":"main"}' -w "\npages dispatch %{http_code}\n" || true
