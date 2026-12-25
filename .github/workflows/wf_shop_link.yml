@@ -2,9 +2,6 @@
 # plus the same line inside the generator template (shop/_src/build.py) so the next build keeps it.
 name: shop footer link to the property
 on:
-  push:
-    paths:
-      - '.github/workflows/wf_shop_link.yml'
   workflow_dispatch:
 permissions:
   contents: write
