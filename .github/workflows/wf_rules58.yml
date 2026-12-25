@@ -2,6 +2,9 @@
 name: rules 57 58 and the board decision
 on:
   workflow_dispatch:
+  push:
+    paths:
+      - '.github/workflows/wf_rules58.yml'
 permissions:
   contents: write
   actions: write
