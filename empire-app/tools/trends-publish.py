@@ -434,6 +434,17 @@ def enrich(payload):
         e["story_first_seen"] = it.get("story_first_seen") or e.get("story_first_seen")
         e["status"] = it.get("status")
         e["best_score"] = max(float(e.get("best_score") or 0), float(it.get("score") or 0))
+        # 25 Dec: the writing stage had no number because the page carries no link back to the story.
+        # The first publish that finds a page for this topic stamps it here, so the wait from the
+        # story's own publication date to the page existing becomes a measured number in the feed
+        # itself - the same number the site line is asked to keep under an hour.
+        if it.get("page_exists") and not e.get("page_published_at"):
+            e["page_published_at"] = new
+            e["page_slug"] = it.get("page_slug")
+            fp = parse_dt(it.get("first_published"))
+            e["write_latency_hours"] = round((NOW - fp).total_seconds() / 3600.0, 1) if fp else None
+        it["page_published_at"] = e.get("page_published_at")
+        it["write_latency_hours"] = e.get("write_latency_hours")
         ledger[k] = e
     if len(ledger) > 20000:
         ledger = dict(sorted(ledger.items(), key=lambda kv: kv[1].get("last_seen") or "")[-20000:])
@@ -456,6 +467,10 @@ def enrich(payload):
         "candidates": {"ready": why_counts.get("ready", 0), "open": len(open_candidates),
                        "why_not": why_counts},
         "freshness": freshness_counts,
+        "writing": {
+            "pages_stamped": sum(1 for i in items if i.get("page_published_at")),
+            "latency_hours": [i.get("write_latency_hours") for i in items if i.get("write_latency_hours") is not None],
+        },
     }
     payload["feed_enrichment"] = summary
     print("enriched %(items)d items: published_at %(with_published_at)d, story_first_seen "
