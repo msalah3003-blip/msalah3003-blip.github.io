@@ -477,7 +477,9 @@ def build(story, site, chars=0):
         h = int(round(w / RATIO))
         r = im.resize((w, h), Image.LANCZOS) if im.width != w else im.resize((w, h), Image.LANCZOS)
         name = f"{slug}-{w}.webp"
-        r.save(os.path.join(imgdir, name), "WEBP", quality=82, method=5)
+        # 800 هو اللي المتصفح بيختاره على موبايل DPR 2، وهو عنصر الـLCP: ترميز أخف ليه
+        _q = 82 if w <= 400 else (50 if w == 800 else 82)
+        r.save(os.path.join(imgdir, name), "WEBP", quality=_q, method=6)
         files[str(w)] = name
     # ضمان وجود 1200 حتى لو المصدر أصغر (بس من غير ما نكبّر أكتر من اللازم)
     if "1200" not in files:
