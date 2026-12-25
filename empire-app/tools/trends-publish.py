@@ -440,6 +440,53 @@ def enrich(payload):
     for it in items:
         why_counts[it["why_not"]] = why_counts.get(it["why_not"], 0) + 1
 
+    # --- the shortlist: the few rows worth building today ---------------------------------------------
+    # R-54 (25 Dec, the owner): quality over quantity, the trend filters more and carries fewer rows.
+    # The feed keeps every story it found - that is its job as the engine's record - but the served
+    # list now names the handful that earned a place and the fact that earned it. Measured on the
+    # 17:44Z feed: 44 rows and 7 ready; the other 37 were duplicate checks, single-source, stale or
+    # without a property. A reader should not have to run that filter in their head.
+    SHORTLIST_MAX = int(os.environ.get("FEED_SHORTLIST_MAX") or 5)
+    shortlist = []
+    eligible = []
+    for it in open_candidates:
+        if it.get("why_not") != "ready" or it.get("freshness") != "new":
+            continue
+        if not (it.get("title_ar") or "").strip():
+            continue
+        age = it.get("story_age_hours")
+        # 48 hours is where the feed calls a story stale, but a row worth building today is younger
+        # than that: a 31.7-hour-old item topped the first shortlist run, and R-54 is about quality.
+        if isinstance(age, (int, float)) and age > FRESH_HOURS:
+            continue
+        fit = it.get("fit") or {}
+        eligible.append({
+            "topic_id": it.get("topic_id"),
+            "title_ar": it.get("title_ar"),
+            "field": it.get("field"),
+            "property": it.get("route_to"),
+            "focus": bool(it.get("focus")),
+            "score": it.get("score"),
+            "fit_score": fit.get("score"),
+            "fit_basis": fit.get("basis"),
+            "fit_ar": it.get("fit_ar"),
+            "outlet_count": it.get("outlet_count"),
+            "published_at": it.get("first_published"),
+            "story_age_hours": age,
+            "why": "%s outlets, %s old, property %s, fit %s" % (
+                it.get("outlet_count"),
+                ("%.1f h" % age) if isinstance(age, (int, float)) else "date unknown",
+                it.get("route_to"), fit.get("score")),
+        })
+    # The fit score is the engine's own measure of how well the story matches the property it routes
+    # to, and it is the difference between a strong row and a weak one: on the fixture the crime blotter
+    # that routes to a car-maintenance blog scores 70 while the AI and ocean rows score 90 and 85. So the
+    # shortlist is ordered by fit, not by the engine score, and the weakest matches fall out of the five
+    # slots instead of a hand-set threshold deciding it.
+    eligible.sort(key=lambda r: (-(r.get("fit_score") or 0), -(float(r.get("score") or 0))))
+    shortlist = eligible[:SHORTLIST_MAX]
+    payload["shortlist"] = shortlist
+
     page_counts = {
         "on_site": sum(1 for i in items if i.get("page_exists")),
         "candidates": sum(1 for i in items if not i.get("page_exists")),
@@ -501,6 +548,15 @@ def enrich(payload):
         "candidates": {"ready": why_counts.get("ready", 0), "open": len(open_candidates),
                        "why_not": why_counts},
         "freshness": freshness_counts,
+        "shortlist": {"max": SHORTLIST_MAX, "count": len(shortlist), "eligible": len(eligible),
+                      "of_items": len(items),
+                      # main, 25 Dec: log the spread of the five across the properties every cycle. A
+                      # single property taking the majority for five cycles running is not a taste
+                      # question, it is a routing skew, and it should be visible as a number.
+                      "by_property": {k: sum(1 for r in shortlist if r.get("property") == k)
+                                      for k in sorted({r.get("property") for r in shortlist if r.get("property")})},
+                      "bar": ("ready, under %.0f hours old and carrying an Arabic title: not a duplicate "
+                              "check, not single-source, not stale, not without a property" % FRESH_HOURS)},
         "ranking": {
             "focus_first": True,
             "focus_fields": sorted(FOCUS_FIELDS),
@@ -561,7 +617,7 @@ THIN_ITEM_DROP = (
 # moved out with the rest of the heavy blocks on 25 Dec and put back the same day: the generator reads
 # it from the served feed, and a feed that cannot generate its own index is not thin, it is broken.
 THIN_TOP = ("generated_at", "window_hours", "engine", "run", "feed_health", "feed_enrichment",
-            "title_dedupe", "demand_signals", "properties")
+            "title_dedupe", "demand_signals", "properties", "shortlist")
 
 
 def thin_item(it):
