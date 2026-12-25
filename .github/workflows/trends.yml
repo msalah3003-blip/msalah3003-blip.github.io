@@ -407,8 +407,16 @@ jobs:
       # 2026-12-14: القياس بيتجدد من نفسه. بوابة البناء بترفض backlog أقدم من 48 ساعة، وكان
       # مفيش حاجة بتحدّث تاريخه، فالساعة كانت بتقدم لوحدها والببناء يقف. الخطوة دي بتقيس
       # نشاط القنوات من RSS وتكتب generated_at = وقت القياس الفعلي.
+      # 2026-12-25: YouTube answered 503 for every channel and this measurement killed the run before
+      # the commit, so a feed that had already been built never reached the hub and sat at 57 minutes
+      # old while the runs stayed red. A measurement is not allowed to stop a publication: the build
+      # gate still refuses a backlog older than 48 hours and says so by name, so a real staleness
+      # still stops the build at the next step with a reason instead of a silent 503.
       - name: Refresh the channel backlog measurement
-        run: python3 empire-app/tools/channel-backlog-measure.py .engine/data/channel_backlog.json
+        continue-on-error: true
+        run: |
+          python3 empire-app/tools/channel-backlog-measure.py .engine/data/channel_backlog.json || \
+            echo "::warning::channel backlog not refreshed this run (the measurement failed); the build gate decides on the backlog's own age"
 
       # 2026-12-13: the builder step. It assembles its own input directory and refuses to run on a
       # stale payload, a stale desk list, or an unreadable ledger. Everything it reads is named in the
