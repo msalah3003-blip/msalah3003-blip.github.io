@@ -60,22 +60,17 @@ for path, name, handle in EXTRA:
     made.append(path)
 print('go/sub: %d pages written (%s)' % (len(made), ', '.join(made)))
 
-# 4) صفين في PROBLEMS.md
-P = 'coordination/PROBLEMS.md'
-txt = open(P, encoding='utf-8').read()
+# 4) صفوف PROBLEMS.md — على stdout بس. اللوحة لكاتب واحد.
 rows = []
-if 'P-017' not in txt:
-    rows.append('| P-017 | open | agent-01MAF4N09QRP0YYR0RX94ECTFT | '
+rows.append('| P-017 | open | agent-01MAF4N09QRP0YYR0RX94ECTFT | '
                 '**حد الوصف في موقع الأخبار ٨٠ حرف** (`ala-ras-build/tools/build_seo.py:819`)، والبوابة بترفض البناء كله لو وصف واحد أقصر | '
                 'رن كامل ضاع على وصفين أقصر من الحد بـ٢ و٥ حروف (`japan` ٧٥ · `nature` ٧٨) — أي وكيل بيكتب `dek` جديد لازم يعدّي ٨٠ من الأول | '
                 'كل الوكلاء اللي بيكتبوا سجلات | 2026-12-25 17:25 |\n')
-if 'P-018' not in txt:
-    rows.append('| P-018 | open | agent-01MAF4N09QRP0YYR0RX94ECTFT | '
+rows.append('| P-018 | open | agent-01MAF4N09QRP0YYR0RX94ECTFT | '
                 '**موقع الأخبار عنده GoatCounter (`alasrkol-daqiqa.goatcounter.com`) ومحدش قادر يقراه:** الـAPI بيرفض بلا توكن، ومفيش توكن في الريبو | '
                 'كل قياس الزيارات على أهم أصل في الشبكة أعمى · عدّاد `abacus` بيتحسب من غير توكن، بس أرقام GoatCounter (المصادر والصفحات) مش متاحة | '
                 'محمد (توكن) | 2026-12-25 17:26 |\n')
-if rows:
-    open(P, 'a', encoding='utf-8').write(''.join(rows))
-    print('PROBLEMS.md: %d row(s) appended' % len(rows))
-else:
-    print('PROBLEMS.md: rows already there')
+print('--- صفوف PROBLEMS.md (انسخهم لـmain — السكربت مش بيكتب في اللوحة) ---')
+for r in rows:
+    print(r.rstrip())
+print('--- آخر الصفوف ---')
