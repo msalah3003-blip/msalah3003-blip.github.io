@@ -1,0 +1,192 @@
+# Hand-run tool (main, 26 Dec 00:05): track 13, POLICIES.md, the R-54 publishing rule,
+# and the tracks section generated from TRACKS.md instead of hand-written HTML.
+name: track 13 and generated tracks
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - '.github/workflows/wf_track13.yml'
+permissions:
+  contents: write
+  actions: write
+concurrency:
+  group: repo-writes-tracks
+  cancel-in-progress: false
+jobs:
+  tracks:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Write the generator, the row and the policy reference
+        run: |
+          set -euo pipefail
+          git fetch -q origin main
+          git rebase origin/main >/dev/null 2>&1 || git reset --hard origin/main
+          cat > .github/tracks.py <<'PY_EOF'
+          #!/usr/bin/env python3
+          # -*- coding: utf-8 -*-
+          """tracks.py — يبني قسم «مسارات العمل» في coordination/index.html من coordination/TRACKS.md.
+
+          بيتقرا وقت البناء (من pages.yml) وبيتشغّل يدوي كمان. مفيش مسار مكتوب بالإيد في HTML:
+          كل مسار جديد يتضاف في TRACKS.md وبس.
+
+            python3 .github/tracks.py            # من جذر الريبو
+          """
+          import html
+          import os
+          import re
+          import sys
+
+          SRC = os.path.join("coordination", "TRACKS.md")
+          IDX = os.path.join("coordination", "index.html")
+
+
+          def rows():
+              if not os.path.exists(SRC):
+                  print("::warning::TRACKS.md not found; leaving the section alone")
+                  return None
+              out = []
+              for line in open(SRC, encoding="utf-8").read().split("\n"):
+                  s = line.strip()
+                  if not s.startswith("|"):
+                      continue
+                  c = [x.strip() for x in s.strip("|").split("|")]
+                  if len(c) < 4 or c[0] in ("#", "---") or set(c[0]) <= set("-: "):
+                      continue
+                  out.append(c)
+              return out
+
+
+          def card(r):
+              e = lambda x: html.escape(x.replace("`", ""), quote=False)
+              no_owner = "مش متحدد" in r[2]
+              chip = '<span class="chip warn">من غير صاحب</span>' if no_owner else ""
+              return ('<li class="card"><div class="row"><span class="chip id">' + e(r[0]) + "</span>" + chip +
+                      '<span class="date">' + e(r[3]) + "</span></div>" +
+                      '<div class="body"><b>' + e(r[1]) + "</b></div>" +
+                      '<div class="row small"><span class="who"><span class="lbl">صاحبه</span> <b class="agent">' +
+                      e(r[2]) + "</b></span></div></li>")
+
+
+          def main():
+              rs = rows()
+              if rs is None:
+                  return 0
+              if not os.path.exists(IDX):
+                  print("::warning::index.html not found")
+                  return 0
+              idx = open(IDX, encoding="utf-8").read()
+              parent = ""
+              m = re.search(r"\*\*(١٢[^\n*]*)\*\*", open(SRC, encoding="utf-8").read())
+              if m:
+                  parent = m.group(1).strip()
+              no_owner = sum(1 for r in rs if "مش متحدد" in r[2])
+              sec = ('  <section class="sec" id="tracks">\n'
+                     '      <div class="sec-head">\n'
+                     '        <h2>مسارات العمل <span class="count" id="count-tracks">' + str(len(rs)) + '</span></h2>\n'
+                     '        <a class="filelink" href="https://github.com/msalah3003-blip/msalah3003-blip.github.io/blob/main/coordination/TRACKS.md" target="_blank" rel="noopener">TRACKS.md</a>\n'
+                     '      </div>\n'
+                     '      <p class="hint">' + (html.escape(parent, quote=False) + " — فوق كل المسارات · " if parent else "") +
+                     'مسارات من غير صاحب: ' + str(no_owner) + ' · الأنظمة الخمسة جزء من المسارات دي</p>\n'
+                     '      <ul class="list" id="list-tracks">' + "".join(card(r) for r in rs) + '</ul>\n'
+                     '  </section>\n')
+              if 'id="tracks"' in idx:
+                  idx2 = re.sub(r'\s*<section class="sec" id="tracks">.*?</section>\n', "\n" + sec, idx, count=1, flags=re.S)
+                  action = "replaced"
+              else:
+                  i = idx.find('<section class="sec" id="systems"')
+                  if i < 0:
+                      print("::warning::systems section not found; cannot place the tracks section")
+                      return 0
+                  idx2 = idx[:i] + sec + "  " + idx[i:]
+                  action = "inserted"
+              if idx2 == idx:
+                  print("tracks: unchanged (%d rows)" % len(rs))
+                  return 0
+              open(IDX, "w", encoding="utf-8").write(idx2)
+              print("tracks: %s · %d rows · %d without an owner · index.html %d -> %d bytes"
+                    % (action, len(rs), no_owner, len(idx.encode()), len(idx2.encode())))
+              return 0
+
+
+          if __name__ == "__main__":
+              sys.exit(main())
+          PY_EOF
+          cat > /tmp/track13.py <<'PY_EOF'
+          import re
+
+          # 1) المسار ١٣ في TRACKS.md
+          p = "coordination/TRACKS.md"
+          t = open(p, encoding="utf-8").read()
+          ROW13 = "| ١٣ | سياسات المنصات ونصائح النمو | agent-01MAQKT0M4720QNMVTE1GWGZRZ | بدأ دلوقتي |"
+          if "١٣ | سياسات المنصات" not in t:
+              lines = t.rstrip("\n").split("\n")
+              last = max(i for i, l in enumerate(lines) if l.startswith("| ١١ |"))
+              lines.insert(last + 1, ROW13)
+              t = "\n".join(lines) + "\n"
+              open(p, "w", encoding="utf-8").write(t)
+              print("TRACKS.md: row 13 added")
+          else:
+              print("TRACKS.md: row 13 already there")
+          rows = sum(1 for l in open(p, encoding="utf-8").read().split("\n") if l.startswith("| ") and not l.startswith("| #") and "---" not in l)
+          print("TRACKS.md: rows=" + str(rows) + " bytes=" + str(len(open(p, encoding="utf-8").read().encode())))
+
+          # 2) POLICIES.md — المرجع اللي المسار ١٣ بيملاه
+          pol = "coordination/POLICIES.md"
+          if not __import__("os").path.exists(pol):
+              open(pol, "w", encoding="utf-8").write(
+                  "# POLICIES — سياسات المنصات (مرجع المسار ١٣)\n\n"
+                  "`المنصة | السياسة | المصدر الرسمي | تاريخ التحقق | الحالة`\n\n"
+                  "**قاعدة R-54:** أي وكيل بينشر على منصة يقرا قسمها هنا قبل النشر. سياسة مش متحققة = مفيش نشر.\n"
+                  "المصدر لازم يكون رابط رسمي من المنصة نفسها، والتاريخ هو تاريخ آخر تحقق فعلي — مش تاريخ الكتابة.\n\n"
+                  "| المنصة | السياسة | المصدر الرسمي | تاريخ التحقق | الحالة |\n"
+                  "|---|---|---|---|---|\n")
+              print("POLICIES.md: created")
+          else:
+              print("POLICIES.md: already there")
+
+          # 3) جملة تحت R-54
+          rp = "coordination/RULES.md"
+          r = open(rp, encoding="utf-8").read()
+          ADD = "أي وكيل بينشر على منصة يقرا قسمها في `coordination/POLICIES.md` قبل النشر. سياسة مش متحققة = مفيش نشر."
+          if ADD not in r:
+              m = re.search(r"(\*\*R-54\*\*.*?)(?=\n\n\*\*R-|\Z)", r, re.S)
+              if m:
+                  r = r[:m.start(1)] + m.group(1).rstrip("\n") + "\n" + ADD + "\n" + r[m.end(1):]
+                  open(rp, "w", encoding="utf-8").write(r)
+                  print("RULES: R-54 sentence added, bytes=" + str(len(r.encode())))
+              else:
+                  print("::warning::R-54 not found")
+          else:
+              print("RULES: R-54 sentence already there")
+          PY_EOF
+          python3 /tmp/track13.py
+          python3 .github/tracks.py
+      - name: Commit and push
+        run: |
+          set -uo pipefail
+          git config user.name "news-property"
+          git config user.email "actions@users.noreply.github.com"
+          git add -A coordination .github/tracks.py
+          if git diff --cached --quiet; then echo "nothing staged"; exit 0; fi
+          git commit -m "[agent-01MAF4N09QRP0YYR0RX94ECTFT][board] مسار ١٣ + POLICIES.md + قسم المسارات بيتولد من TRACKS.md + قاعدة النشر في R-54"
+          for i in $(seq 1 10); do
+            git fetch -q origin main
+            if git rebase origin/main >/dev/null 2>&1; then
+              if git push origin HEAD:main; then echo "pushed on attempt $i"; git log -1 --format='%H %s'; break; fi
+            else
+              git rebase --abort >/dev/null 2>&1 || true
+            fi
+            sleep 8
+          done
+          git fetch -q origin main && [ "$(git rev-parse HEAD)" = "$(git rev-parse origin/main)" ] || { echo "::error::push failed"; exit 1; }
+      - name: Deploy Pages (P-022)
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          sleep 5
+          curl -sS -X POST -H "Authorization: Bearer $GH_TOKEN" -H "Accept: application/vnd.github+json" \
+            "https://api.github.com/repos/${{ github.repository }}/actions/workflows/pages.yml/dispatches" \
+            -d '{"ref":"main"}' -w "\npages dispatch %{http_code}\n" || true
