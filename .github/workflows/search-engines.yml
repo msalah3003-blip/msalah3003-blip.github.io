@@ -20,15 +20,16 @@ on:
   workflow_run:
     workflows: ["publishing"]
     types: [completed]
+  push:
+    paths:
+      - '**.html'
+      - 'sitemap*.xml'
   workflow_dispatch:
     inputs:
       submit:
         description: 'شغّل الطابور كمان بعد القراءة (submit)'
         type: boolean
         default: false
-  schedule:
-    - cron: '20 4 * * *'
-
 permissions:
   contents: write
 
