@@ -6,8 +6,8 @@ on:
 permissions:
   contents: write
 concurrency:
-  group: audience-daily
-  cancel-in-progress: false
+  group: ${{ github.workflow }}
+  cancel-in-progress: true
 jobs:
   snapshot:
     runs-on: ubuntu-latest
@@ -38,8 +38,8 @@ jobs:
           fi
       - name: commit
         run: |
-          git config user.name "audience-bot"
-          git config user.email "actions@users.noreply.github.com"
+          git config user.name "agent-01MAPHGAB1W9EDH967HHTNPJBZ"
+          git config user.email "agent-01MAPHGAB1W9EDH967HHTNPJBZ@instinct.local"
           git add data/audience
           git commit -m "[agent-01MAPHGAB1W9EDH967HHTNPJBZ][channels] audience daily snapshot $(date -u +%F)" || echo "nothing to commit"
           git push
