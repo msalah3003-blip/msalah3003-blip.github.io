@@ -44,3 +44,55 @@ sh=Image.new("RGB",(213*6,320),"white")
 for k,n in enumerate(["t_file","t_heat","t_wifi","t_canva","t_date","t_therm"]):
     sh.paste(Image.open(f"/tmp/v2/{n}_crop.png"),(k*213,0))
 sh.save("/tmp/v2/sheet_crop.png"); print("ok")
+
+# ---------------------------------------------------------------- نصّ آمن
+# خط نوتو العربي بيرسم بعض الرموز مربع فاضي. الدالة دي بترصدهم قبل النشر.
+SUGGEST = {
+    "\u066a": "في المية", "%": "في المية", "\u066b": "فاصلة", "\u00b0": "درجة",
+    "=": "يساوي", "+": "زائد", "&": "و", "#": "(ممنوع: هاشتاج)",
+    "~": "شيله", "`": "شيله", "^": "شيله", "|": "شيله", "\\": "شيله",
+}
+# ترقيم عادي بيترسم صح مع العربي
+SAFE_PUNCT = set(".,:;!?()[]{}-\u2014\u2013'\"\u00ab\u00bb/\n ")
+
+def _is_arabic(o):
+    return (0x0600 <= o <= 0x06FF or 0x0750 <= o <= 0x077F
+            or 0xFB50 <= o <= 0xFDFF or 0xFE70 <= o <= 0xFEFF)
+
+def _is_digit(o):
+    return 0x0660 <= o <= 0x0669 or 0x06F0 <= o <= 0x06F9 or 0x0030 <= o <= 0x0039
+
+def check_text(text):
+    """يرجّع list من (المحرف, السبب/الاقتراح). فاضية = النص سليم."""
+    bad = []
+    for i, ch in enumerate(text):
+        o = ord(ch)
+        if ch.isspace() or _is_digit(o) or _is_arabic(o) or ch in SAFE_PUNCT:
+            continue
+        if ch.isascii() and ch.isalpha():
+            prev = text[i-1] if i else ""
+            nxt = text[i+1] if i+1 < len(text) else ""
+            if (prev and _is_arabic(ord(prev))) or (nxt and _is_arabic(ord(nxt))):
+                bad.append((ch, "لاتيني ملزوق في عربي — اكتبه عربي: «الذكاء الاصطناعي»"))
+            continue
+        bad.append((ch, SUGGEST.get(ch, "مش في الخط — شيله أو اكتبه كلام")))
+    if "#" in text:
+        bad.append(("#", "ممنوع هاشتاج في أي كابشن"))
+    if "حلقة جديدة" in text:
+        bad.append(("حلقة جديدة", "العنوان = كلام المشاهد نفسه"))
+    return bad
+
+def assert_clean(text, label=""):
+    bad = check_text(text)
+    if bad:
+        raise ValueError(label + ": " + "، ".join(f"«{c}» → {s}" for c, s in bad))
+    return True
+
+if __name__ == "__main__":
+    import sys
+    if len(sys.argv) > 1 and sys.argv[1] == "--check":
+        bad = check_text(" ".join(sys.argv[2:]))
+        for c, s in bad:
+            print(f"«{c}» → {s}")
+        print("سليم" if not bad else "فيه مشاكل")
+        sys.exit(1 if bad else 0)
