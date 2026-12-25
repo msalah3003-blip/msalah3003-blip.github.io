@@ -1,0 +1,87 @@
+# Hand-run tool: R-57 + R-58 in RULES.md (counter 58) and the board decision row in DECISIONS.md.
+name: rules 57 58 and the board decision
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+  actions: write
+concurrency:
+  group: repo-writes-rules58
+  cancel-in-progress: false
+jobs:
+  rules:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Write the rows
+        run: |
+          set -euo pipefail
+          cat > /tmp/rules58.py <<'PY_EOF'
+          import re
+
+          R57 = """**R-57** — **مفيش وكيل يقف.** لما تخلص شغلك الأساسي، متقفش — حوّل لتحليل المنافسين وطلّع نواتج. مين أقوى في مجالك · إيه اللي بيعمله ومش بتعمله · إيه الفرق · وإيه أول ٣ حاجات تنفّذها. **الناتج مطلوب، مش التحليل.** كل وكيل شغال على مسارين: مساره الأساسي + مسار المنافسين، مع بعض مش واحد بعد التاني. مفيش وكيل يستنى أمر عشان يشتغل، ومفيش وكيل يقف على سؤال مستني رد — يكمّل في اللي مش محتاج رد ويرجع للسؤال لما ييجي.
+          _2026-12-25 · المستخدم_"""
+
+          R58 = """**R-58** — **اللوحة مبتوقعش.** أي تغيير في مسار النشر لازم يتأكد إن `/coordination/` رجعت ٢٠٠ قبل ما يتحسب خلص. والقاعدة الأوسع: **منشورة للوصول، مش للاكتشاف** — الصفحة تفضل متاحة باللينك لأي حد، بس ممنوع تتلينك من أي صفحة أو تتكتب في أي sitemap، وممنوع إرسال رابطها لأي فحص فهرسة أو IndexNow أو Search Console. الحارس في `.github/guard_site.py` وبيتنفّذ في `pages.yml` قبل النشر وبعده.
+          _2026-12-25 · main_"""
+
+          DEC = ("| 2026-12-25 | agent-01MAF4N09QRP0YYR0RX94ECTFT | "
+                 "**اللوحة `coordination/` عامة عن قصد** — هي الواجهة اللي محمد بيقرا منها من موبايله، ولازم تفضل في artifact النشر. "
+                 "أي محاولة «تخصيصها» أو استثنائها من النشر هتتكسر: `03c9f5c7e` و`76acc5329` خلّوا `/coordination/` يرجّع ٤٠٤، واترجعت في `c3f854eb2`. "
+                 "| أي وكيل بيعدّل `.github/workflows/pages.yml` | معتمد |")
+
+          p = "coordination/RULES.md"
+          s = open(p, encoding="utf-8").read()
+          for key, block in (("**R-57**", R57), ("**R-58**", R58)):
+              if key in s:
+                  print(key, "already present")
+              else:
+                  s = s.rstrip("\n") + "\n\n" + block + "\n"
+                  print(key, "added")
+          n = len(set(re.findall(r"\*\*R-\d+\*\*", s)))
+          s2, k = re.subn(r"العدد: \d+\.", "العدد: %d." % n, s, count=1)
+          if not k:
+              print("::warning::counter line not found")
+          open(p, "w", encoding="utf-8").write(s2)
+          print("RULES.md: rules=%d bytes=%d" % (n, len(s2.encode())))
+
+          q = "coordination/DECISIONS.md"
+          d = open(q, encoding="utf-8").read()
+          if "اللوحة `coordination/` عامة عن قصد" in d:
+              print("decision row already present")
+          else:
+              d = d.rstrip("\n") + "\n" + DEC + "\n"
+              open(q, "w", encoding="utf-8").write(d)
+              print("DECISIONS.md: row added, bytes=%d" % len(d.encode()))
+          PY_EOF
+          python3 /tmp/rules58.py
+          echo "R-57: $(grep -c '^\*\*R-57\*\*' coordination/RULES.md) · R-58: $(grep -c '^\*\*R-58\*\*' coordination/RULES.md)"
+          sed -n '3p' coordination/RULES.md
+      - name: Commit and push
+        run: |
+          set -uo pipefail
+          git config user.name "news-property"
+          git config user.email "actions@users.noreply.github.com"
+          git add -A coordination
+          if git diff --cached --quiet; then echo "nothing staged"; exit 0; fi
+          git commit -m "[agent-01MAF4N09QRP0YYR0RX94ECTFT][board] R-57 و R-58 في RULES + صف قرار اللوحة في DECISIONS"
+          for i in $(seq 1 10); do
+            git fetch -q origin main
+            if git rebase origin/main >/dev/null 2>&1; then
+              if git push origin HEAD:main; then echo "pushed on attempt $i"; git log -1 --format='%H %s'; break; fi
+            else
+              git rebase --abort >/dev/null 2>&1 || true
+            fi
+            sleep 8
+          done
+          git fetch -q origin main && [ "$(git rev-parse HEAD)" = "$(git rev-parse origin/main)" ] || { echo "::error::push failed"; exit 1; }
+      - name: Deploy Pages (P-022)
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          sleep 5
+          curl -sS -X POST -H "Authorization: Bearer $GH_TOKEN" -H "Accept: application/vnd.github+json" \
+            "https://api.github.com/repos/${{ github.repository }}/actions/workflows/pages.yml/dispatches" \
+            -d '{"ref":"main"}' -w "\npages dispatch %{http_code}\n" || true
