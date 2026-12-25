@@ -1079,3 +1079,4 @@ generation path are theirs to take; what is not on the table is a second player.
 | ٧ | 13:30 | يبدأ | بناء | §٢٦ + `tools/announce.py` + ربطه بالجولة والدفع | `tools/` · `COORDINATION.md` | منتظر التحقق |
 | ٨ | 13:28 | خلص | بناء | §٢٦ + tools/announce.py + ربطه بالجولة والدفع | tools/ · COORDINATION.md | منتظر الدفعة |
 | ٩ | 13:28 | يبدأ | بناء | دفعة: §٢٦ + tools/announce.py + ربط الجولة والدفع | tools/announce.py · tools/cycle.py · tools/push_and_verify.sh · COORDINATION.md | منتظر التحقق |
+| ١٠ | 13:28 | خلص | بناء | دفعة: §٢٦ سجل الإعلان: سطر قبل كل عمل وسطر بعده — tools/announce.py + ربطه بالجولة والدفع | ala-ras-kol-daqiqa/ · ala-ras-build/ | 96dd1c4f0b · ref=ok |
