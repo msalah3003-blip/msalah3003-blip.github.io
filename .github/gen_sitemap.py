@@ -17,7 +17,7 @@ import sys
 
 BASE = "https://msalah3003-blip.github.io"
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
-SKIP_DIRS = {".git", "node_modules", "_site", "_src", "assets", "data", "go"}
+SKIP_DIRS = {".git", "node_modules", "_site", "_src", "assets", "data", "go", "ala-ras-build", ".github"}
 REFRESH = re.compile(r"<meta[^>]+http-equiv=[\"\']refresh[\"\']", re.I)
 NOINDEX = re.compile(r'<meta[^>]+name=["\']robots["\'][^>]*content=["\'][^"\']*noindex', re.I)
 # A page whose canonical points at a different URL is a duplicate of that page.

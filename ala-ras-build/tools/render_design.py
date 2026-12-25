@@ -140,6 +140,7 @@ def adsense_unit(lazy=False):
 
 def head(prefix, title, desc, ld=None, extra=''):
     add = ('<meta content="#f8f5ee" name="theme-color"/>'
+           '<script async crossorigin="anonymous" ''src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3196295792867801"></script>'
            f'<link as="font" crossorigin="" href="{prefix}fonts/naskh-ar-400.woff2" rel="preload" type="font/woff2"/>'
            f'<link href="{prefix}ala-extra.css" rel="stylesheet"/>' + extra)
     return R.head(prefix, title, desc, ld, add)
