@@ -497,6 +497,19 @@ def do_stats():
            '        <div class="hint">من %d قفل مسجّل في LOCKS.md</div>\n      </div>\n'
            '  </section>\n' % (c["messages"], c["answered"],
                                c["work"], c["done"], c["problems_open"], c["problems_all"], c["locks_open"], c["locks_all"]))
+    # الشرائح فوق + عدّادات العناوين: من الملفات برضه
+    nav = ('  <nav class="wrap nav"><a href="#messages">رسايل بين الوكلاء <span>%d</span></a>'
+           '<a href="#work">الشغل <span>%d</span></a>'
+           '<a href="#problems">المشاكل المفتوحة <span>%d</span></a>'
+           '<a href="#locks">الأقفال الحالية <span>%d</span></a></nav>'
+           % (c["messages"], c["work"], c["problems_open"], c["locks_open"]))
+    s2 = re.sub(r'\s*<nav class="wrap nav">.*?</nav>', '\n' + nav, s, count=1, flags=re.S)
+    if s2 != s:
+        print("index.html: header chips recomputed")
+    s = s2
+    for cid, val in (("count-messages", c["messages"]), ("count-work", c["work"]),
+                     ("count-problems", c["problems_open"]), ("count-locks", c["locks_open"])):
+        s = re.sub(r'(id="%s">)\d+' % cid, r'\g<1>%d' % val, s, count=1)
     if 'id="stats"' in s:
         s = re.sub(r'\s*<section class="stats" id="stats">.*?</section>\n', '\n' + sec, s, count=1, flags=re.S)
         print("index.html: stats recomputed from the files: %s" % c)
