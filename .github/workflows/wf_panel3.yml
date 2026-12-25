@@ -1,0 +1,143 @@
+name: panel and lastmod together
+
+# Two changes in one run, because both need the builder to run afterwards and a
+# commit pushed with GITHUB_TOKEN never starts another workflow.
+#   1. sitemap lastmod: a stamp ledger, so a page's date moves only when its bytes do.
+#   2. the five pages whose publisher photo came out get the site's own designed
+#      panel, or gen.py refuses to publish them (no local share image).
+# The commit is rebuilt against a fresh origin/main on every push attempt: this repo
+# takes a commit every few seconds, so a plain rebase loses the race.
+
+on:
+  push:
+    paths:
+      - '.github/workflows/wf_panel3.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  actions: write
+
+concurrency:
+  group: repo-writes-panel3
+  cancel-in-progress: false
+
+jobs:
+  fix:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Apply both changes
+        run: |
+          set -e
+          python3 - <<'PY'
+          import json, os, shutil, sys
+
+          # ---- 1) sitemap lastmod: تاريخ حقيقي لكل صفحة ---------------------------------
+          P = os.path.join('ala-ras-build', 'tools', 'build_seo.py')
+          s = open(P, encoding='utf-8').read()
+          if '_lastmod_for' not in s:
+              HELPER = '# --- آخر تعديل حقيقي لكل صفحة ------------------------------------------------\n# 2026-12-25: `lastmod` للصفحات اللي مالها تاريخ نشر كان `newest` — يعني كل ما خبر\n# ينشر النهاردة، تسع صفحات ثقة قديمة بتقول إنها اتعدلت النهاردة. الخريطة بتفقد الثقة\n# كده. الدفتر ده بيسجّل بصمة كل صفحة ثابتة وتاريخها: التاريخ بيتحرك بس لما البايتات\n# تتغير فعلًا. أول تشغيل بيسجّل النهاردة، وبعدها بيقف.\nSTAMP_LEDGER = os.path.join(os.path.dirname(HERE), \'data\', \'lastmod.json\')\n\n\ndef _stamp_load():\n    try:\n        with open(STAMP_LEDGER, encoding=\'utf-8\') as f:\n            d = json.load(f)\n        return d if isinstance(d, dict) else {}\n    except (OSError, ValueError):\n        return {}\n\n\ndef _stamp_save(led):\n    try:\n        os.makedirs(os.path.dirname(STAMP_LEDGER), exist_ok=True)\n        with open(STAMP_LEDGER, \'w\', encoding=\'utf-8\') as f:\n            json.dump(led, f, ensure_ascii=False, indent=1, sort_keys=True)\n            f.write(\'\\n\')\n    except OSError:\n        pass\n\n\ndef _lastmod_for(p, site, newest, ledger):\n    """تاريخ آخر تعديل فعلي. فاضي يعني مانكتبش lastmod خالص — أحسن من تاريخ كدّاب."""\n    if p.date_published:\n        return p.date_published[:10]\n    rel = p.rel\n    if rel == \'index.html\' or rel.startswith(\'qism/\') or rel.startswith(\'author/\'):\n        return newest\n    import hashlib\n    try:\n        with open(os.path.join(site, rel), \'rb\') as f:\n            h = hashlib.sha1(f.read()).hexdigest()[:16]\n    except OSError:\n        return \'\'\n    today = datetime.now().strftime(\'%Y-%m-%d\')\n    rec = ledger.get(p.url)\n    if isinstance(rec, dict) and rec.get(\'h\') == h and rec.get(\'d\'):\n        return rec[\'d\']\n    ledger[p.url] = {\'h\': h, \'d\': today}\n    return today\n\n\n'
+              ANCHOR = 'def write_sitemaps(site, cfg, base, pages):'
+              if s.count(ANCHOR) != 1:
+                  sys.exit('anchor write_sitemaps missing')
+              s = s.replace(ANCHOR, HELPER + ANCHOR, 1)
+              OLD_LOOP = '    rows = []\n    for p in sorted(indexable, key=lambda x: x.url):\n        lastmod = (p.date_published or newest)[:10]\n'
+              NEW_LOOP = '    rows = []\n    ledger = _stamp_load()\n    for p in sorted(indexable, key=lambda x: x.url):\n        lastmod = _lastmod_for(p, site, newest, ledger)\n        lm = ("<lastmod>%s</lastmod>" % lastmod) if lastmod else ""\n'
+              if s.count(OLD_LOOP) != 1:
+                  sys.exit('loop anchor missing')
+              s = s.replace(OLD_LOOP, NEW_LOOP, 1)
+              OLD_ROW = '            f"  <url><loc>{p.url}</loc><lastmod>{lastmod}</lastmod>{img}</url>"\n'
+              NEW_ROW = '            f"  <url><loc>{p.url}</loc>{lm}{img}</url>"\n'
+              if s.count(OLD_ROW) != 1:
+                  sys.exit('row anchor missing')
+              s = s.replace(OLD_ROW, NEW_ROW, 1)
+              OLD_W = '    write(os.path.join(site, "sitemap.xml"), sm)\n'
+              if s.count(OLD_W) != 1:
+                  sys.exit('write anchor missing')
+              s = s.replace(OLD_W, OLD_W + '    _stamp_save(ledger)\n', 1)
+              open(P, 'w', encoding='utf-8').write(s)
+              print('build_seo.py patched')
+          else:
+              print('build_seo.py already patched')
+
+          # ---- 2) الخمس صفحات: لوحة الموقع بدل صورة الناشر ------------------------------
+          IMG = os.path.join('ala-ras-kol-daqiqa', 'img')
+          SLUGS = [
+              'ahly-57357-visit-khatib-message',
+              'anthropic-ipo-month-outperformance',
+              'inter-lazio-super-cup-2026',
+              'supermoon-december-2026-closest-since-2018',
+              'trump-ai-chip-export-bill-congress-331-0',
+          ]
+          CREDIT = 'لوحة مصمّمة داخل التحرير — ليست لقطة للحدث'
+          for slug in SLUGS:
+              for w in (400, 800, 1200):
+                  src = os.path.join(IMG, 'fallback-panel-%d.webp' % w)
+                  dst = os.path.join(IMG, '%s-%d.webp' % (slug, w))
+                  if not os.path.exists(src):
+                      sys.exit('missing panel source: ' + src)
+                  shutil.copyfile(src, dst)
+
+          J = os.path.join('ala-ras-build', 'editorial', '_legacy-2026-12-23.json')
+          recs = json.load(open(J, encoding='utf-8'))
+          n = 0
+          for r in recs:
+              if r.get('slug') in SLUGS:
+                  r['image'] = {'src': 'img/%s-1200.webp' % r['slug'],
+                                'alt': r.get('title') or '',
+                                'credit': CREDIT,
+                                'license': 'تصميم داخلي — لا حقوق طرف ثالث',
+                                'generated': False, 'fallback': True}
+                  n += 1
+          if n != len(SLUGS):
+              sys.exit('records found %d of %d' % (n, len(SLUGS)))
+          open(J, 'w', encoding='utf-8').write(json.dumps(recs, ensure_ascii=False, indent=1) + '\n')
+          print('panel + records done:', n)
+
+          # ---- 3) السجل ----------------------------------------------------------------
+          LOG = '- 2026-12-25T03:32Z · monitor · `ala-ras-build/tools/build_seo.py` · edit · `lastmod`: الصفحات اللي مالها تاريخ نشر كانت بتاخد `newest`، فكل خبر ينشر النهاردة كان بيخلّي تسع صفحات ثقة تقول إنها اتعدلت النهاردة. بقى دفتر بصمات `ala-ras-build/data/lastmod.json`: التاريخ بيتحرك لما بايتات الصفحة تتغير بس، واللي ملفها مش موجود بقت من غير lastmod.\n- 2026-12-25T03:32Z · monitor · `ala-ras-kol-daqiqa/img/` + `_legacy-2026-12-23.json` · edit · الخمس صفحات اللي اتشال منها صورة الناشر كانت هتتعزل من النشر: `gen.py:_localize_image` بيرجّع False لو مفيش ملف محلي (اتقاس محليًا: ٤ صفحات no_local_share_image + seo FAILED). اتنقلت لوحة الموقع المصممة `img/fallback-panel-{400,800,1200}.webp` للخمس سجلات، والكريدت بيقول إنها لوحة مش لقطة. صفر حقوق طرف ثالث.\n'
+          with open('COORDINATION.md', 'a', encoding='utf-8') as f:
+              if 'لوحة مصمّمة داخل التحرير' not in open('COORDINATION.md', encoding='utf-8').read():
+                  f.write(LOG)
+          print('log appended')
+          PY
+          python3 -m py_compile ala-ras-build/tools/build_seo.py
+
+      - name: Commit and push against a fresh head
+        run: |
+          git config user.name "one-world publisher"
+          git config user.email "publisher@users.noreply.github.com"
+          git add -A COORDINATION.md ala-ras-build/tools/build_seo.py ala-ras-build/editorial/_legacy-2026-12-23.json ala-ras-kol-daqiqa/img
+          if git diff --cached --quiet; then echo "nothing staged"; exit 0; fi
+          git diff --cached --binary > /tmp/change.patch
+          wc -c /tmp/change.patch
+          for i in 1 2 3 4 5 6; do
+            git fetch -q origin main
+            git reset -q --hard origin/main
+            if ! git apply --whitespace=nowarn /tmp/change.patch; then
+              echo "::error::patch no longer applies to origin/main"; exit 1
+            fi
+            git add -A COORDINATION.md ala-ras-build/tools/build_seo.py ala-ras-build/editorial/_legacy-2026-12-23.json ala-ras-kol-daqiqa/img
+            git commit -q -m "sitemap: real lastmod per page; images: the five pages use the designed panel"
+            if git push -q origin HEAD:main; then echo "pushed on attempt $i"; exit 0; fi
+            echo "::warning::push rejected on attempt $i"
+            sleep 5
+          done
+          echo "::error::push rejected six times"; exit 1
+
+      - name: Dispatch the builder
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -e
+          curl -sS -f -X POST \
+            -H "Authorization: Bearer $GH_TOKEN" \
+            -H "Accept: application/vnd.github+json" \
+            "$GITHUB_API_URL/repos/$GITHUB_REPOSITORY/actions/workflows/ala-ras-kol-daqiqa.yml/dispatches" \
+            -d '{"ref":"main"}'
+          echo "builder dispatched"
