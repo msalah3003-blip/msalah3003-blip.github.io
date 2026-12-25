@@ -53,7 +53,7 @@ SUGGEST = {
     "~": "شيله", "`": "شيله", "^": "شيله", "|": "شيله", "\\": "شيله",
 }
 # ترقيم عادي بيترسم صح مع العربي
-SAFE_PUNCT = set(".,:;!?()[]{}-\u2014\u2013'\"\u00ab\u00bb/\n ")
+SAFE_PUNCT = set(".,:;!?()[]{}-\u2014\u2013'\"\u00ab\u00bb/\n @_")
 
 def _is_arabic(o):
     return (0x0600 <= o <= 0x06FF or 0x0750 <= o <= 0x077F
@@ -67,6 +67,9 @@ def check_text(text):
     bad = []
     for i, ch in enumerate(text):
         o = ord(ch)
+        if o in (0x066A, 0x066B, 0x066C, 0x066D):  # ٪ ٫ ٬ ٭ عربية بس مش في الخط
+            bad.append((ch, SUGGEST.get(ch, "اكتبها كلام: بالمية / فاصلة / فاصل آلاف")))
+            continue
         if ch.isspace() or _is_digit(o) or _is_arabic(o) or ch in SAFE_PUNCT:
             continue
         if ch.isascii() and ch.isalpha():
