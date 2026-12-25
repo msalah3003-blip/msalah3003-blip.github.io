@@ -1,0 +1,95 @@
+name: trust pages wording (about + editorial method)
+on:
+  push:
+    paths:
+      - '.github/workflows/wf_about.yml'
+  workflow_dispatch:
+permissions:
+  contents: write
+  actions: write
+jobs:
+  edit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Rewrite the image wording so it matches what the site does
+        run: |
+          set -e
+          python3 - <<'PY'
+          import sys
+          A = 'ala-ras-build/tools/pages_src/about.html'
+          E = 'ala-ras-build/src/pages/editorial-method.html.json'
+          C = 'ala-ras-kol-daqiqa/COORDINATION.md'
+
+          def patch(path, pairs):
+              s = open(path, encoding='utf-8').read()
+              for old, new in pairs:
+                  if old in s:
+                      s = s.replace(old, new)
+                  elif new in s:
+                      print('already applied:', old[:35])
+                  else:
+                      sys.exit('MISSING in %s: %s' % (path, old[:60]))
+              open(path, 'w', encoding='utf-8').write(s)
+
+          patch(A, [
+            ('آخر تحديث: 24 ديسمبر 2026', 'آخر تحديث: 25 ديسمبر 2026'),
+            ('صورة بترخيص حر بنسبة وترخيص، أو صورة مولّدة مكتوب عليها إنها مولّدة. صور الناشرين ما بتستخدمش.',
+             'صورة بترخيص حر بنسبة وترخيص. لو مفيش صورة مرخّصة للحدث، بنحط لوحة تصميم من عندنا مكتوب تحتها إنها لوحة وليست لقطة للحدث. صور الناشرين ما بتستخدمش.'),
+            ('والصورة لازم تكون بترخيص حر أو مولّدة ومكتوب عليها',
+             'والصورة لازم تكون بترخيص حر، أو لوحة تصميم من عندنا مكتوب تحتها إنها لوحة وليست لقطة للحدث'),
+            ('لو مفيش صورة مرخّصة للحدث، بنولّد صورة ونكتب عليها إنها مولّدة وليست صورة الحدث.',
+             'لو مفيش صورة مرخّصة للحدث، بنحط لوحة تصميم من عندنا، والسطر تحتها بيقول إنها لوحة مصمّمة داخل التحرير وليست لقطة للحدث.'),
+          ])
+
+          patch(E, [
+            ('الصور المرخّصة بتتنسب لصاحبها في سطر الحقوق مع الترخيص. صور الناشرين ما بتستخدمش.',
+             'الصور المرخّصة بتتنسب لصاحبها في سطر الحقوق مع الترخيص. صور الناشرين ما بتستخدمش. لو مفيش صورة مرخّصة للحدث، بنحط لوحة تصميم من عندنا، وتحتها سطر بيقول إنها لوحة مصمّمة داخل التحرير وليست لقطة للحدث.'),
+            ('فحص الصورة (ترخيص حر أو مولّدة ومكتوب عليها)',
+             'فحص الصورة (ترخيص حر، أو لوحة تصميم من عندنا مكتوب تحتها إنها ليست لقطة للحدث)'),
+          ])
+
+          line1 = '[2026-12-25T06:40Z] [monitor] [about.html] [edit] الجملة بقت توصف اللي الموقع بيعمله فعلًا: لوحة تصميم بدل «صورة مولّدة»، وآخر تحديث ٢٥ ديسمبر.\n'
+          line2 = '[2026-12-25T06:40Z] [monitor] [editorial-method.html] [edit] نفس التصحيح: بوابة الصورة بتقبل لوحة تصميم، والسطر تحت الصورة بيقول إنها مش لقطة للحدث.\n'
+          s = open(C, encoding='utf-8').read()
+          if 'about.html] [edit] الجملة بقت' not in s:
+              open(C, 'a', encoding='utf-8').write(line1 + line2)
+          print('done')
+          PY
+          git status --porcelain
+      - name: Commit
+        run: |
+          set -e
+          git config user.name "ala-ras-kol-daqiqa"
+          git config user.email "actions@users.noreply.github.com"
+          git add ala-ras-build/tools/pages_src/about.html ala-ras-build/src/pages/editorial-method.html.json ala-ras-kol-daqiqa/COORDINATION.md
+          if git diff --cached --quiet; then
+            echo "nothing to commit"
+          else
+            git commit -m "trust pages: describe the designed panel, about updated 25 Dec"
+            for i in 1 2 3; do
+              if git fetch origin main && git rebase origin/main && git push origin HEAD:main; then break; fi
+              sleep 5
+            done
+          fi
+          git log -1 --format='%H %s'
+      - name: Dispatch the build
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -e
+          sleep 5
+          curl -sS -X POST -H "Authorization: Bearer $GH_TOKEN" -H "Accept: application/vnd.github+json" \
+            "https://api.github.com/repos/${{ github.repository }}/actions/workflows/ala-ras-kol-daqiqa.yml/dispatches" \
+            -d '{"ref":"main"}' -w "\nbuild dispatch %{http_code}\n"
+      - name: Wait for the publish commit, then dispatch the deploy
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -e
+          sleep 240
+          curl -sS -X POST -H "Authorization: Bearer $GH_TOKEN" -H "Accept: application/vnd.github+json" \
+            "https://api.github.com/repos/${{ github.repository }}/actions/workflows/pages.yml/dispatches" \
+            -d '{"ref":"main"}' -w "\npages dispatch %{http_code}\n"
+          git fetch -q origin main
+          git log origin/main -3 --format='%h %s'
