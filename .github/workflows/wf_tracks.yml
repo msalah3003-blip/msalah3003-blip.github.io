@@ -1,0 +1,175 @@
+# Hand-run tool (main, 26 Dec 00:02): the work tracks — TRACKS.md, a section above the systems,
+# and P-027/P-028 for the two tracks with no owner.
+name: work tracks
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - '.github/workflows/wf_tracks.yml'
+permissions:
+  contents: write
+  actions: write
+concurrency:
+  group: repo-writes-tracks
+  cancel-in-progress: false
+jobs:
+  tracks:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Write TRACKS.md and the section
+        working-directory: coordination
+        run: |
+          set -euo pipefail
+          git fetch -q origin main
+          git rebase origin/main >/dev/null 2>&1 || git reset --hard origin/main
+          cat > /tmp/tracks.py <<'PY_EOF'
+          # -*- coding: utf-8 -*-
+          import html, re, sys
+
+          ROWS = [
+           ("١","التريند","agent-01MAF4BZ249HSNGQPZ2SN4M6TY","شغال"),
+           ("٢","تحليل المنافسين","agent-01MABY0ABQ1DRFRSAX1APDSDPD + agent-01MAKKWE37YXFKWCNDM87G93WX","شغال"),
+           ("٣","تحليل مواقعنا والبلوجرز والصفحات والمنصات واليوتيوب","agent-01MAKJZAS4ZRF3HAVRG3MHATW1 + وكلاء الموقع","شغال جزئيًا — البلوجرز والمنصات ناقصة"),
+           ("٤","ردود العملاء","مش متحدد","مش بدأ"),
+           ("٥","أفكار main","main","شغال"),
+           ("٦","المشاكل اللي بتظهر في الشغل","كل الوكلاء — `PROBLEMS.md`","شغال"),
+           ("٧","حسابات جميع المنصات والمواقع","agent-01MAQKM1J2M9MM7CTJQXPRMXZ7","بدأ دلوقتي"),
+           ("٨","حلول جذب الجمهور","agent-01MAPHGAB1W9EDH967HHTNPJBZ","شغال"),
+           ("٩","تطوير وتكبير النظام باستمرار","كل الوكلاء","شغال"),
+           ("١٠","ليه الناس مش بتنجذب — تشخيص","مش متحدد","هيبدأ بعد جرد ٧ و١١"),
+           ("١١","تاريخنا — فيديوهات في كل المواقع والمنصات","agent-01MAQKM1J2M9MM7CTJQXPRMXZ7","بدأ دلوقتي"),
+          ]
+          PARENT = "١٢ · الشهرة وجذب الجمهور وكسب المال — التارجت الأب، فوق كل المسارات"
+
+          def tracks_md():
+              out = ["# TRACKS — مسارات العمل (قايمة محمد بالنص، ٢٦/١٢ ١٢:٠٢ ص)", "",
+                     "**" + PARENT + "**", "",
+                     "| # | المسار | صاحبه | الحالة |", "|---|---|---|---|"]
+              out += ["| " + " | ".join(r) + " |" for r in ROWS]
+              out += ["", "المسارات من غير صاحب: **٢** (٤ ردود العملاء · ١٠ ليه الناس مش بتنجذب) — مسجّلين `P-027` و`P-028`.",
+                      "الملف ده بيتحدّث مع أي تغيير في الصلاحيات، واللوحة بتقرا منه. مفيش صاحب مسار بيتغير من غير أمر main."]
+              return "\n".join(out) + "\n"
+
+          def card(r):
+              e = lambda s: html.escape(s.replace("`", ""), quote=False)
+              no_owner = "مش متحدد" in r[2]
+              chip = '<span class="chip warn">من غير صاحب</span>' if no_owner else ""
+              return ('<li class="card"><div class="row"><span class="chip id">' + e(r[0]) + "</span>" + chip +
+                      '<span class="date">' + e(r[3]) + "</span></div>" +
+                      '<div class="body"><b>' + e(r[1]) + "</b></div>" +
+                      '<div class="row small"><span class="who"><span class="lbl">صاحبه</span> <b class="agent">' + e(r[2]) + "</b></span></div></li>")
+
+          def main():
+              md = tracks_md()
+              open("TRACKS.md", "w", encoding="utf-8").write(md)
+              print("TRACKS.md: " + str(len(md.encode())) + " bytes, rows=" + str(len(ROWS)))
+
+              no_owner = sum(1 for r in ROWS if "مش متحدد" in r[2])
+              cards = "".join(card(r) for r in ROWS)
+              sec = ('  <section class="sec" id="tracks">\n'
+                     '      <div class="sec-head">\n'
+                     '        <h2>مسارات العمل <span class="count" id="count-tracks">' + str(len(ROWS)) + '</span></h2>\n'
+                     '        <a class="filelink" href="https://github.com/msalah3003-blip/msalah3003-blip.github.io/blob/main/coordination/TRACKS.md" target="_blank" rel="noopener">TRACKS.md</a>\n'
+                     '      </div>\n'
+                     '      <p class="hint">التارجت الأب (١٢): الشهرة وجذب الجمهور وكسب المال — فوق كل المسارات · '
+                     'مسارات من غير صاحب: ' + str(no_owner) + ' · الأنظمة الخمسة جزء من المسارات دي</p>\n'
+                     '      <ul class="list" id="list-tracks">' + cards + '</ul>\n'
+                     '  </section>\n')
+              idx = open("index.html", encoding="utf-8").read()
+              if 'id="tracks"' in idx:
+                  idx = re.sub(r'\s*<section class="sec" id="tracks">.*?</section>\n', "\n" + sec, idx, count=1, flags=re.S)
+                  print("index.html: tracks section replaced")
+              else:
+                  i = idx.find('<section class="sec" id="systems"')
+                  if i < 0:
+                      print("::error::systems section not found")
+                      sys.exit(1)
+                  idx = idx[:i] + sec + "  " + idx[i:]
+                  print("index.html: tracks section inserted before systems")
+              open("index.html", "w", encoding="utf-8").write(idx)
+              print("index.html: " + str(len(idx.encode())) + " bytes")
+
+              p = "PROBLEMS.md"
+              t = open(p, encoding="utf-8").read()
+              add = []
+              if "P-027" not in t:
+                  add.append(("P-027", "**مسار «ردود العملاء» من غير صاحب.** المسار رقم ٤ في `TRACKS.md`: حد يرد على العملاء على كل المنصات، ومحدش متعيّن له.",
+                              "الردود بتتأخر أو مش بتحصل، والعميل مش لاقي حد يرد عليه", "محتاج وكيل"))
+              if "P-028" not in t:
+                  add.append(("P-028", "**مسار «ليه الناس مش بتنجذب — تشخيص» من غير صاحب.** المسار رقم ١٠ في `TRACKS.md`: تشخيص سبب قلة الجذب، وهيبدأ بعد جرد ٧ و١١.",
+                              "من غير تشخيص مفيش علاج — الأرقام هتفضل منخفضة من غير سبب معروف", "محتاج وكيل"))
+              if add:
+                  rows = ""
+                  for pid, desc, impact, owner in add:
+                      rows += "| " + pid + " | open | agent-01MAF4N09QRP0YYR0RX94ECTFT | " + desc + " | " + impact + " | " + owner + " | 2026-12-26 |\n"
+                  m = re.search(r"\n## بلوك الردود\n", t)
+                  if m:
+                      t = t[:m.start()] + "\n" + rows + t[m.start():]
+                  else:
+                      t = t.rstrip("\n") + "\n" + rows
+                  blocks = ""
+                  for pid, desc, impact, owner in add:
+                      blocks += ("### " + pid + " — " + re.sub(r"[*`]", "", desc)[:90] + "\n"
+                                 "- **محتاج:** وكيل يتعيّن للمسار\n- **مين عنده:** مش محدد\n"
+                                 "#### الردود\n- (لسه مفيش رد)\n#### رد محمد\n- (لسه مفيش)\n\n")
+                  t = t.rstrip("\n") + "\n\n" + blocks
+                  open(p, "w", encoding="utf-8").write(t)
+                  print("PROBLEMS.md: " + str(len(add)) + " rows + blocks, bytes=" + str(len(t.encode())))
+              else:
+                  print("PROBLEMS.md: P-027/P-028 already present")
+
+
+              # كروت المشكلتين الجديدتين + العدّاد
+              idx2 = open("index.html", encoding="utf-8").read()
+              if 'P-027' not in idx2:
+                  newcards = ""
+                  for pid, desc, impact, owner in add:
+                      e = lambda x: html.escape(x, quote=False)
+                      newcards += ('<li class="card"><div class="row"><span class="chip id">' + pid +
+                                   '</span><span class="chip warn">open</span><span class="chip mute">مستنية رد</span>'
+                                   '<span class="chip warn">مستنية حد</span><span class="date">2026-12-26</span></div>'
+                                   '<div class="body">' + e(re.sub(r"[*`]", "", desc)) + '</div>'
+                                   '<div class="facts"><span class="lbl">محتاج</span> وكيل يتعيّن للمسار</div>'
+                                   '<div class="facts"><span class="lbl">مين عنده</span> مش محدد</div></li>')
+                  idx2 = idx2.replace('</ul>\n  </section>\n  <section class="sec" id="locks"',
+                                      newcards + '</ul>\n  </section>\n  <section class="sec" id="locks"', 1)
+                  if newcards not in idx2:
+                      idx2 = idx2.replace('</ul>', newcards + '</ul>', 1) if 'id="list-problems"' in idx2 else idx2
+                  m2 = re.search(r'id="count-problems">(\d+)<', idx2)
+                  if m2:
+                      idx2 = idx2.replace('id="count-problems">' + m2.group(1) + '<', 'id="count-problems">' + str(int(m2.group(1)) + len(add)) + '<', 1)
+                  open("index.html", "w", encoding="utf-8").write(idx2)
+                  print("index.html: " + str(len(add)) + " problem cards added, bytes=" + str(len(idx2.encode())))
+
+          main()
+          PY_EOF
+          python3 /tmp/tracks.py
+      - name: Commit and push
+        run: |
+          set -uo pipefail
+          git config user.name "news-property"
+          git config user.email "actions@users.noreply.github.com"
+          git add -A coordination
+          if git diff --cached --quiet; then echo "nothing staged"; exit 0; fi
+          git commit -m "[agent-01MAF4N09QRP0YYR0RX94ECTFT][board] مسارات العمل (TRACKS.md) + قسم فوق الأنظمة + P-027 و P-028"
+          for i in $(seq 1 10); do
+            git fetch -q origin main
+            if git rebase origin/main >/dev/null 2>&1; then
+              if git push origin HEAD:main; then echo "pushed on attempt $i"; git log -1 --format='%H %s'; break; fi
+            else
+              git rebase --abort >/dev/null 2>&1 || true
+            fi
+            sleep 8
+          done
+          git fetch -q origin main && [ "$(git rev-parse HEAD)" = "$(git rev-parse origin/main)" ] || { echo "::error::push failed"; exit 1; }
+      - name: Deploy Pages (P-022)
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          sleep 5
+          curl -sS -X POST -H "Authorization: Bearer $GH_TOKEN" -H "Accept: application/vnd.github+json" \
+            "https://api.github.com/repos/${{ github.repository }}/actions/workflows/pages.yml/dispatches" \
+            -d '{"ref":"main"}' -w "\npages dispatch %{http_code}\n" || true
