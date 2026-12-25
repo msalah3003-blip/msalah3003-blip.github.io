@@ -1,0 +1,82 @@
+# english-bel-arabiyy: make the cached-only channel page a real page in the repo
+name: english page
+on:
+  push:
+    paths:
+      - '.github/workflows/wf_eb.yml'
+  workflow_dispatch:
+permissions:
+  contents: write
+  actions: write
+jobs:
+  make:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Write the builder and run it
+        run: |
+          {
+          echo 'IyEvdXNyL2Jpbi9lbnYgcHl0aG9uMwoiIiJSZWJ1aWxkIGVuZ2xpc2gtYmVsLWFyYWJpeXkvIGFzIHJlYWwgZmlsZXMgaW4gdGhlIHJlcG8uCgpXaHk6IGV2ZXJ5IHBhZ2UgdW5kZXIgL2VuZ2xpc2gtYmVsLWFyYWJpeXkvIGlzIHNlcnZlZCBmcm9tIHRoZSBHaXRIdWIgUGFnZXMgY2FjaGUgYnV0Cm5vbmUgb2YgdGhlbSBleGlzdCBpbiB0aGUgcmVwb3NpdG9yeSAoY2hlY2tlZCAyMDI2LTEyLTI1'
+          echo 'OiBnaXQgbHMtdHJlZSwgdGhlIGNvbnRlbnRzCkFQSSwgYW5kIHRoZSBmdWxsIGhpc3RvcnkgYWxsIGNvbWUgYmFjayBlbXB0eSBmb3IgdGhhdCBwYXRoKS4gV2hlbiB0aGUgY2FjaGUgcHVyZ2VzLAp0aGUgbGluayBpbiB0aGUgY2hhbm5lbCBkZXNjcmlwdGlvbiBicmVha3MuCgpUaGlzIHNjcmlwdCBjb3BpZXMgZWFjaCBwYWdlIGZyb20gdGhlIHN0aWxsLWxpdmUgVVJMLCBzdHJpcHMgdGhlIGFk'
+          echo 'IGNvZGUgdGhlIGdob3N0CnBhZ2VzIGNhcnJ5ICg0IG5hcDVrIHRhZ3MgcGVyIHBhZ2UgcGx1cyBBZHN0ZXJyYSBhdE9wdGlvbnMvYmF1dmFsLm9yZyBvbiB0aGUgZXBpc29kZQpwYWdlcyksIGluc2VydHMgdGhlIGZpcnN0LXNjcmVlbiBhbnN3ZXIgaW50byB0aGUgaW5kZXgsIGFuZCB3cml0ZXMgdGhlIHRyZWUgc28gdGhlCm5leHQgY29tbWl0IG1ha2VzIGl0IHJlYWwuCgpFdmVyeSBmZXRjaCBp'
+          echo 'cyBhc3NlcnRlZDogYSBzaG9ydCBib2R5IG9yIGEgbm9uLXBhZ2Ugc3RvcHMgdGhlIHJ1biBpbnN0ZWFkIG9mCmNvbW1pdHRpbmcgYSBoYWxmLXRyZWUuCiIiIgppbXBvcnQgYmFzZTY0CmltcG9ydCBvcwppbXBvcnQgcmUKaW1wb3J0IHN5cwppbXBvcnQgdXJsbGliLnJlcXVlc3QKCkJBU0UgPSAiaHR0cHM6Ly9tc2FsYWgzMDAzLWJsaXAuZ2l0aHViLmlvL2VuZ2xpc2gtYmVsLWFyYWJpeXkvIgpP'
+          echo 'VVQgPSAiZW5nbGlzaC1iZWwtYXJhYml5eSIKClBBR0VTID0gWwogICAgImluZGV4Lmh0bWwiLAogICAgImF0LW9uLWluLXRpbWUuaHRtbCIsCiAgICAic29tZS12cy1hbnkuaHRtbCIsCiAgICAiUjRjTlVZZU5HR3MuaHRtbCIsCiAgICAiU3VfaHUwbXo4UDAuaHRtbCIsCiAgICAiODVTYWdfOFlGb0kuaHRtbCIsCiAgICAiODczZWhZT1BXZFUuaHRtbCIsCiAgICAiOUwySW0tOWhhZDQuaHRtbCIs'
+          echo 'CiAgICAiSmJUMXRIRWo4eWsuaHRtbCIsCiAgICAiSmVXcjRERUZucXMuaHRtbCIsCl0KQVNTRVRTID0gWwogICAgImFzc2V0cy9maWdzL2JvcnJvdy12cy1sZW5kLnN2ZyIsCiAgICAiYXNzZXRzL2ZpZ3MvYnJpbmctdnMtdGFrZS5zdmciLAogICAgImFzc2V0cy9maWdzL2RvLXZzLW1ha2Uuc3ZnIiwKICAgICJhc3NldHMvZmlncy9ob3BlLXZzLXdpc2guc3ZnIiwKICAgICJhc3NldHMvZmlncy9z'
+          echo 'aGFkb3dpbmctc3RlcHMuc3ZnIiwKICAgICJhc3NldHMvZmlncy9zb21lLXZzLWFueS5zdmciLAogICAgImFzc2V0cy9icmFuZC9mYXZpY29uLTMyLnBuZyIsCl0KQURTID0gKCJuYXA1ayIsICJhdE9wdGlvbnMiLCAiaGlnaHBlcmZvcm1hbmNlZm9ybWF0IiwgImJhdXZhbC5vcmciLCAiYWJzY2xvdWQub3JnIikKQU5TV0VSID0gYmFzZTY0LmI2NGRlY29kZSgiUEdneVB0aWwyTExZcDltS0lOaXEy'
+          echo 'S2pZcjlpaklOaXEyS3JZdWRtRTJZVWcyS1haaHRpczJZVFppdGl5MllvZzJZallwOW1HMktvZzJMbllzZGlvMllyWW56d3ZhREkrQ2dvOGNEN1lwOW1FMktyWXNkaXEyWXJZcUNEWXA5bUUyWVRaaWlEWXFObUsyWWJaZ2RpNUlOaW4yWVRaaGRpbzJLcllyOWltSU5tRjJMUWcyWWZaaUNEWXF0aXgyS3JaaXRpb0lOaW4yWVRaaGRpdjJMSFlzOWlwTGlEWXA5aW8ySy9Zb3lEWXFOaW4yWVRZbzlpMTJZ'
+          echo 'allwOWlxSU5pbjJZVFpoTm1LSU5tRjJMUWcyWVhaaU5pczJZallyOWlwSU5tQjJZb2cyS2ZaaE5pNTJMSFlxTm1LT2lCUUlObUlJRllnMllnZ2RHallqQ0RaaE5pajJZYlpoOWluSU5tSDJZb2cyS2ZaaE5tRTJZb2cyS2pZcXRtQjJMSFprZG1DSU5pbzJZclpoaURaZzltRTJLZlpoU0RaaGRtQjJZZlppTm1GSU5tSTJZUFpoTmluMllVZzJZWFl0Q0RaaGRtQjJZZlppTm1GTGlEWXFOaTUySy9aaDlp'
+          echo 'bklOaW4ySzNaZ2RpNElOaW4yWVRaZzltRTJZWFlwOWlxSU5pczJZalpoeURZck5tRjJZUWcyS3pZcDltSDJMTFlxZGlNSU5tRjJMUWcyWUhaaWlEWmd0bUkyS2ZaaXRtRk9pRENxMGtnZDJGdWRPS0Fwc0s3SU5tSXdxdERZVzRnU2VLQXBzSzdJTmlqMlliWmdkaTVJTm1GMllZZzJLN1poZGl6MllyWmhpRFpnOW1FMllYWXFTRFpoTm1JMkszWXI5bUgyS2N1SU5pbzJMbllyOW1IMktjZzJLZllzOW1G'
+          echo 'MkxrZzJZUFlxdG1LMkxFZzJZTFlxTm1FSU5tRjJLY2cyS3JZcXRtRDJZVFpoZGlNSU5tSTJLZlpoTm1DMkxIWXA5aWgyS2tnMllqWXA5bUUyWVBZcXRpbjJLallxU0RZcU5pNTJLL1ppdG1IMllVdUlObUkyS2ZaaE5tQzJZallwOWk1Mks4ZzJLclppdGlzMllvZzJZSFppaURZcDltRTJLTFlydGl4Mkl3ZzJZallxdGluMks3WXJ5RFpoZG1HMllmWXB5RFlwOW1FMllUWmlpRFlxTm1LMllYWmh0aTUy'
+          echo 'WU1nMktyWmdkbUgyWVVnMktQWmlDRFlxdG1CMllmWmtkbUZJTmlvMkxNdVBDOXdQZ29LUEhBKzJLUFpnOWlxMkxFZzJLM1lwOWlzMktrZzJLallxdG1JMllMWmtkbUJJTmluMllUWmh0aW4yTE1nMktQWXNkaW8yTGs2SU5pbjJZVFlxTml2MktmWml0aXBJTmlvMktmWmhObUMyWWpZcDlpNTJLL1lqQ0RaaU5pdDJZSFl1Q0RaZzltRTJZWFlwOWlxSU5tRjJZWWcyTHJaaXRpeElOaXMyWVhaaE5pcDJJ'
+          echo 'd2cyWWpZcXRpeDJLelpoZGlwSU5pbjJZVFpnOW1FMktmWmhTRFpnOW1FMllYWXFTRFlxTm1EMllUWmhkaXBJTm1GMllZZzJLZlpoTmk1MkxIWXFObUsySXdnMllqWXA5aXoyS3JaaHRtUjJZa2cyWVRZcmRpdklObUYyS2NnMllyWXFObUMyWWtnd3F2WXJOaW4yWWZZc3NLN0lOaTUyTFRZcDltR0lObUsyS3JaZzltRTJZVXVQQzl3UGdvS1BIQSsyWWpaZ3RpbjJMbllyOWlwSU5pbjJZVFppTm1DMktv'
+          echo 'NklOaTUyTFRZc1NEWXI5bUMyS2ZaaXRtQ0lObUQyWVFnMllyWmlObUZJTmlqMkszWXM5bUdJTm1GMllZZzJMUFlwOWk1MktyWml0bUdJTm1GMkxIWXFTRFpnZG1LSU5pbjJZVFlvOWl6MktqWmlOaTUySXdnMllUWW85bUdJTmluMllUWmhOaTYyS2tnMktqWXF0aXIyS2pZcWlEWXFOaW4yWVRZcXRtRDJMSFlwOWl4SU5tRjJMUWcyS2pZcDltRTJZWFlzTmluMllQWXNkaXBJTmluMllUWXQ5bUkyWXJa'
+          echo 'aE5pcExqd3ZjRDRLQ2p4d1B0aW4yS2pZcjlpaklObUYyWVlnMllYWXM5aXEyWWpaaVNCQk1TRFpoZGkwSU5tRjJZWWcyS2ZaaE5tRzJMWFlqQ0RaaU5pbjJMbllzZG1CSU5tRjJMUFlxdG1JMktmWmd5RFlwOW1FMktQWmlObUVMaURaaGRpMTJLL1lzU0RaaU5pbjJLM1lyeURaaGRpNTJLclpoZGl2SU5tSzJZUFpnZG1LT2lBOFlTQm9jbVZtUFNKb2RIUndjem92TDJ4bFlYSnVaVzVuYkdsemFDNWlj'
+          echo 'bWwwYVhOb1kyOTFibU5wYkM1dmNtY3ZJajVDY21sMGFYTm9JRU52ZFc1amFXd2dUR1ZoY201RmJtZHNhWE5vUEM5aFB0aU1JTm1GMllqWXA5aXZJTm1GMkt6WXA5bUcyWXJZcVNEWmhkaXgyS3JZcU5pcElOaTUyWVRaaVNEWmhkaXoyS3JaaU5tSzJLZllxaUJEUlVaU0lObUkyWVhZdWRpbjJZZllweURZcDltRjJLcllyZGluMllZZzJZWFlzOWlxMllqWmlTRFpoZGlzMktmWmh0bUsySXdnMllnOFlT'
+          echo 'Qm9jbVZtUFNKb2RIUndjem92TDNkM2R5NWpZVzFpY21sa1oyVmxibWRzYVhOb0xtOXlaeTlzWldGeWJtbHVaeTFsYm1kc2FYTm9MeUkrMktmWmhkaXEySzNZcDltR0lObUQyS2ZaaGRpbzJMSFppdGl2Mkt3ZzJLZlpoTml6MkxIWml0aTVQQzloUGlEWXA5bUUyWVRaaWlEWXFObUsyWUxaaU5tRTJZTWcyS3JZcU5pdjJLTWcyWVhaaGlEWW85bUcyWWZaaWlEWmhkaXoyS3JaaU5tSkxpRFlwOW1FMktm'
+          echo 'WXF0bUcyWXJaaGlEWmhkaXMyS2ZaaHRtSzJZclpodGlNSU5tSTJLZlpoTmluMktyWmh0bUsyWVlnMllYWXBOaXoyTFBZcDlpcUlOaW8yS3JZdWRtRTJaSFpoU0RZcGRtRzJLelpoTm1LMkxMWmlpRFppTmlvMktyWXJ0aXEyS2pZc2RtSExqd3ZjRDQ9IikuZGVjb2RlKCJ1dGYtOCIpCkxPR08gPSAiaHR0cHM6Ly9tc2FsYWgzMDAzLWJsaXAuZ2l0aHViLmlvL2Fzc2V0cy9icmFuZC9sb2dvLW1hcmst'
+          echo 'NTEyLnBuZyIKCgpkZWYgZ2V0KHVybCk6CiAgICByZXEgPSB1cmxsaWIucmVxdWVzdC5SZXF1ZXN0KHVybCwgaGVhZGVycz17IlVzZXItQWdlbnQiOiAiTW96aWxsYS81LjAifSkKICAgIHdpdGggdXJsbGliLnJlcXVlc3QudXJsb3BlbihyZXEsIHRpbWVvdXQ9NDApIGFzIHI6CiAgICAgICAgcmV0dXJuIHIucmVhZCgpCgoKZGVmIHN0cmlwX3NjcmlwdHMoaHRtbCk6CiAgICByZXR1cm4gcmUuc3Vi'
+          echo 'KHIiPHNjcmlwdFxiLio/PC9zY3JpcHQ+IiwgIiIsIGh0bWwsIGZsYWdzPXJlLlMgfCByZS5JKQoKCmRlZiBkcm9wX2Jsb2NrKGh0bWwsIHBhdHRlcm4pOgogICAgb3V0LCBpID0gW10sIDAKICAgIHdoaWxlIFRydWU6CiAgICAgICAgbSA9IHJlLnNlYXJjaChwYXR0ZXJuLCBodG1sW2k6XSwgcmUuSSkKICAgICAgICBpZiBub3QgbToKICAgICAgICAgICAgb3V0LmFwcGVuZChodG1sW2k6XSkKICAg'
+          echo 'ICAgICAgICAgYnJlYWsKICAgICAgICBvdXQuYXBwZW5kKGh0bWxbaTppICsgbS5zdGFydCgpXSkKICAgICAgICB0YWcgPSBtLmdyb3VwKDEpLmxvd2VyKCkKICAgICAgICBkZXB0aCwgaiwgY2xvc2VkID0gMSwgaSArIG0uZW5kKCksIEZhbHNlCiAgICAgICAgZm9yIHQgaW4gcmUuY29tcGlsZShyIjwvPyVzXGJbXj5dKj4iICUgdGFnLCByZS5JKS5maW5kaXRlcihodG1sLCBqKToKICAgICAgICAg'
+          echo 'ICAgaWYgdC5ncm91cCgwKS5zdGFydHN3aXRoKCI8LyIpOgogICAgICAgICAgICAgICAgZGVwdGggLT0gMQogICAgICAgICAgICAgICAgaWYgZGVwdGggPT0gMDoKICAgICAgICAgICAgICAgICAgICBqLCBjbG9zZWQgPSB0LmVuZCgpLCBUcnVlCiAgICAgICAgICAgICAgICAgICAgYnJlYWsKICAgICAgICAgICAgZWxzZToKICAgICAgICAgICAgICAgIGRlcHRoICs9IDEKICAgICAgICBpID0gaiBp'
+          echo 'ZiBjbG9zZWQgZWxzZSBsZW4oaHRtbCkKICAgIHJldHVybiAiIi5qb2luKG91dCkKCgpkZWYgY2xlYW4oaHRtbCk6CiAgICBodG1sID0gc3RyaXBfc2NyaXB0cyhodG1sKQogICAgaHRtbCA9IGRyb3BfYmxvY2soaHRtbCwgcic8KGRpdnxpbnMpXGJbXj5dKmNsYXNzPSJhZC1zbG90W14iXSoiW14+XSo+JykKICAgIGh0bWwgPSByZS5zdWIociI8IS0tLio/LS0+IiwgIiIsIGh0bWwsIGZsYWdzPXJl'
+          echo 'LlMpCiAgICByZXR1cm4gaHRtbAoKCmRlZiBtYWluKCk6CiAgICBvcy5tYWtlZGlycyhvcy5wYXRoLmpvaW4oT1VULCAiYXNzZXRzIiwgImZpZ3MiKSwgZXhpc3Rfb2s9VHJ1ZSkKICAgIG9zLm1ha2VkaXJzKG9zLnBhdGguam9pbihPVVQsICJhc3NldHMiLCAiYnJhbmQiKSwgZXhpc3Rfb2s9VHJ1ZSkKICAgIHdyaXR0ZW4gPSBbXQoKICAgIGZvciBwYWdlIGluIFBBR0VTOgogICAgICAgIHRyeToK'
+          echo 'ICAgICAgICAgICAgcmF3ID0gZ2V0KEJBU0UgKyBwYWdlKS5kZWNvZGUoInV0Zi04IikKICAgICAgICBleGNlcHQgRXhjZXB0aW9uIGFzIGU6CiAgICAgICAgICAgIHByaW50KCI6OmVycm9yOjpmZXRjaCBmYWlsZWQgJXM6ICVzIiAlIChwYWdlLCBlKSkKICAgICAgICAgICAgcmV0dXJuIDEKICAgICAgICBpZiBsZW4ocmF3KSA8IDUwMDAgb3IgIjxodG1sIiBub3QgaW4gcmF3Lmxvd2VyKCk6CiAg'
+          echo 'ICAgICAgICAgIHByaW50KCI6OmVycm9yOjolcyBjYW1lIGJhY2sgYXMgJWQgYnl0ZXMsIG5vdCBhIHBhZ2UiICUgKHBhZ2UsIGxlbihyYXcpKSkKICAgICAgICAgICAgcmV0dXJuIDEKICAgICAgICBodG1sID0gY2xlYW4ocmF3KQogICAgICAgIGlmIHBhZ2UgPT0gImluZGV4Lmh0bWwiOgogICAgICAgICAgICBtID0gcmUuc2VhcmNoKHIiPGgxXGJbXj5dKj4uKj88L2gxPiIsIGh0bWwsIHJlLlMp'
+          echo 'CiAgICAgICAgICAgIGlmIG5vdCBtOgogICAgICAgICAgICAgICAgcHJpbnQoIjo6ZXJyb3I6OmluZGV4IGhhcyBubyBoMSB0byBhbmNob3IgdGhlIGFuc3dlciB1bmRlciIpCiAgICAgICAgICAgICAgICByZXR1cm4gMQogICAgICAgICAgICBpZiAiZmlyc3RzY3JlZW4iIG5vdCBpbiBodG1sOgogICAgICAgICAgICAgICAgaHRtbCA9IGh0bWxbOm0uZW5kKCldICsgJ1xuPGRpdiBjbGFzcz0iZmly'
+          echo 'c3RzY3JlZW4iPlxuJyArIEFOU1dFUiArICJcbjwvZGl2PlxuIiArIGh0bWxbbS5lbmQoKTpdCiAgICAgICAgICAgICAgICBodG1sID0gaHRtbC5yZXBsYWNlKCI8L3N0eWxlPiIsICIuZmlyc3RzY3JlZW57bWFyZ2luOjI2cHggMDtwYWRkaW5nOjIycHggMjBweDtib3JkZXItcmFkaXVzOjE2cHg7IgogICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAiYmFja2dyb3VuZDpyZ2JhKDI1'
+          echo 'NSwyNTUsMjU1LC4wNSk7Ym9yZGVyOjFweCBzb2xpZCByZ2JhKDI1NSwyNTUsMjU1LC4xMil9IgogICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAiLmZpcnN0c2NyZWVuIGgye21hcmdpbi10b3A6MH08L3N0eWxlPiIsIDEpCiAgICAgICAgICAgIGh0bWwgPSBodG1sLnJlcGxhY2UoQkFTRSArICJhc3NldHMvYnJhbmQvaGVhZGVyLWRhcmstMTUwMC5wbmciLCBMT0dPKQogICAgICAg'
+          echo 'ICAgICBodG1sID0gaHRtbC5yZXBsYWNlKCJhc3NldHMvYnJhbmQvaGVhZGVyLWRhcmstMTUwMC5wbmciLCBMT0dPKQogICAgICAgIGZvciBiYWQgaW4gQURTOgogICAgICAgICAgICBpZiBiYWQgaW4gaHRtbDoKICAgICAgICAgICAgICAgIHByaW50KCI6OmVycm9yOjolcyBzdGlsbCBjYXJyaWVzICVzIiAlIChwYWdlLCBiYWQpKQogICAgICAgICAgICAgICAgcmV0dXJuIDEKICAgICAgICBwYXRo'
+          echo 'ID0gb3MucGF0aC5qb2luKE9VVCwgcGFnZSkKICAgICAgICBvcGVuKHBhdGgsICJ3IiwgZW5jb2Rpbmc9InV0Zi04Iikud3JpdGUoaHRtbCkKICAgICAgICB3cml0dGVuLmFwcGVuZChwYXRoKQogICAgICAgIHByaW50KCJwYWdlICVzICVkIGJ5dGVzIiAlIChwYWdlLCBsZW4oaHRtbC5lbmNvZGUoKSkpKQoKICAgIGZvciBhc3NldCBpbiBBU1NFVFM6CiAgICAgICAgdHJ5OgogICAgICAgICAgICBk'
+          echo 'YXRhID0gZ2V0KEJBU0UgKyBhc3NldCkKICAgICAgICBleGNlcHQgRXhjZXB0aW9uIGFzIGU6CiAgICAgICAgICAgIHByaW50KCI6OmVycm9yOjphc3NldCBmZXRjaCBmYWlsZWQgJXM6ICVzIiAlIChhc3NldCwgZSkpCiAgICAgICAgICAgIHJldHVybiAxCiAgICAgICAgaWYgbGVuKGRhdGEpIDwgMjAwOgogICAgICAgICAgICBwcmludCgiOjplcnJvcjo6JXMgY2FtZSBiYWNrIGFzICVkIGJ5dGVz'
+          echo 'IiAlIChhc3NldCwgbGVuKGRhdGEpKSkKICAgICAgICAgICAgcmV0dXJuIDEKICAgICAgICBwYXRoID0gb3MucGF0aC5qb2luKE9VVCwgYXNzZXQpCiAgICAgICAgb3MubWFrZWRpcnMob3MucGF0aC5kaXJuYW1lKHBhdGgpLCBleGlzdF9vaz1UcnVlKQogICAgICAgIG9wZW4ocGF0aCwgIndiIikud3JpdGUoZGF0YSkKICAgICAgICB3cml0dGVuLmFwcGVuZChwYXRoKQogICAgICAgIHByaW50KCJh'
+          echo 'c3NldCAlcyAlZCBieXRlcyIgJSAoYXNzZXQsIGxlbihkYXRhKSkpCgogICAgdXJscyA9IFtCQVNFICsgcCBmb3IgcCBpbiBQQUdFUyBpZiBwICE9ICJpbmRleC5odG1sIl0KICAgIHVybHMuaW5zZXJ0KDAsIEJBU0UpCiAgICBzbSA9IFsnPD94bWwgdmVyc2lvbj0iMS4wIiBlbmNvZGluZz0iVVRGLTgiPz4nLAogICAgICAgICAgJzx1cmxzZXQgeG1sbnM9Imh0dHA6Ly93d3cuc2l0ZW1hcHMub3Jn'
+          echo 'L3NjaGVtYXMvc2l0ZW1hcC8wLjkiPiddCiAgICBmb3IgdSBpbiB1cmxzOgogICAgICAgIHNtLmFwcGVuZCgiICA8dXJsPjxsb2M+JXM8L2xvYz48bGFzdG1vZD4yMDI2LTEyLTI1PC9sYXN0bW9kPjwvdXJsPiIgJSB1KQogICAgc20uYXBwZW5kKCI8L3VybHNldD4iKQogICAgcGF0aCA9IG9zLnBhdGguam9pbihPVVQsICJzaXRlbWFwLnhtbCIpCiAgICBvcGVuKHBhdGgsICJ3IiwgZW5jb2Rpbmc9'
+          echo 'InV0Zi04Iikud3JpdGUoIlxuIi5qb2luKHNtKSArICJcbiIpCiAgICB3cml0dGVuLmFwcGVuZChwYXRoKQogICAgcHJpbnQoInNpdGVtYXAgJWQgdXJscyIgJSBsZW4odXJscykpCgogICAgcHJpbnQoImZpbGVzOiIsIGxlbih3cml0dGVuKSkKICAgIHJldHVybiAwCgoKaWYgX19uYW1lX18gPT0gIl9fbWFpbl9fIjoKICAgIHN5cy5leGl0KG1haW4oKSkK'
+          } | base64 -d > .github/rebuild_eb.py
+          python3 .github/rebuild_eb.py
+      - name: Commit
+        run: |
+          set -euo pipefail
+          git config user.name "ala-ras-kol-daqiqa"
+          git config user.email "actions@users.noreply.github.com"
+          git add .github/rebuild_eb.py english-bel-arabiyy
+          if git diff --cached --quiet; then echo "nothing to commit"; exit 0; fi
+          git commit -m "[news-property][news-property] english-bel-arabiyy: real page in the repo, ads stripped, answer on top"
+          pushed=no
+          for i in 1 2 3 4 5; do
+            git fetch origin main
+            git rebase origin/main || { git rebase --abort || true; sleep 5; continue; }
+            if git push origin HEAD:main; then pushed=yes; break; fi
+            sleep 8
+          done
+          [ "$pushed" = "yes" ] || { echo "::error::push failed"; exit 1; }
+          git log -1 --format='%H %s'
+      - name: Dispatch the deploy
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -e
+          sleep 5
+          curl -sS -X POST -H "Authorization: Bearer $GH_TOKEN" -H "Accept: application/vnd.github+json" \
+            "https://api.github.com/repos/${{ github.repository }}/actions/workflows/pages.yml/dispatches" \
+            -d '{"ref":"main"}' -w "\npages dispatch %{http_code}\n"
