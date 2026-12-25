@@ -1,5 +1,7 @@
-# P-024 — حارس على كل كتابة في coordination/: أي عدّاد ينقص = البيلد أحمر.
-# الفاير بيحصل على أي push بيلمس coordination/ أو الملف ده نفسه.
+# P-024 + P-025 — حارس على coordination/:
+#   ١) أي عدّاد ينقص = أحمر.
+#   ٢) أي كوميت بيلمس RULES.md أو OWNERSHIP.md لازم يبقى من الـbot اللي بيشغّل ووركفلوهاتنا
+#      أو يوقّع بـ[agent-<id>] موجود في .github/board_roster.txt. غير كده أحمر.
 name: board guard
 on:
   push:
@@ -16,9 +18,9 @@ jobs:
       - uses: actions/checkout@v4
         with:
           fetch-depth: 0
-      - name: Write the guard and run the real regression case
+      - name: Write the guard
         run: |
-          set -uo pipefail
+          set -euo pipefail
           cat > /tmp/board_guard.py <<'PY_EOF'
           #!/usr/bin/env python3
           # -*- coding: utf-8 -*-
@@ -85,15 +87,42 @@ jobs:
           if __name__ == "__main__":
               main()
           PY_EOF
-          cp /tmp/board_guard.py .github/board_guard.py
+          echo written
+      - name: Prove the guard catches the real regression (d986b3f6a)
+        run: |
+          set -uo pipefail
           echo "== الحادثة الحقيقية: d986b3f6a شال R-51…R-56"
           if python3 /tmp/board_guard.py --pair d986b3f6a^ d986b3f6a; then
             echo "::error::الحارس ما كشفش الحادثة الحقيقية"
             exit 1
           else
-            echo "ok: الحارس كشف الحادثة الحقيقية وطلع أحمر زي المتوقع"
+            echo "ok: الحارس كشف الحادثة الحقيقية"
           fi
       - name: Check this push
         run: |
           set -uo pipefail
           python3 /tmp/board_guard.py --pair HEAD^ HEAD
+      - name: Who may write RULES.md and OWNERSHIP.md
+        run: |
+          set -uo pipefail
+          touched=$(git diff --name-only HEAD^ HEAD -- coordination/RULES.md coordination/OWNERSHIP.md || true)
+          if [ -z "$touched" ]; then echo "no protected board file in this push"; exit 0; fi
+          author=$(git log -1 --format='%ae' HEAD)
+          msg=$(git log -1 --format='%s%n%b' HEAD)
+          echo "protected: $touched"
+          echo "author: $author"
+          if [ "$author" = "actions@users.noreply.github.com" ]; then
+            echo "ok: written by our board workflow"
+            exit 0
+          fi
+          tag=$(printf '%s' "$msg" | grep -o 'agent-[0-9A-Z]\{26\}' | head -1 || true)
+          if [ -z "$tag" ]; then
+            echo "::error::P-025: $touched اتكتب من $author بدون توقيع وكيل — مرفوض"
+            exit 1
+          fi
+          if [ -f .github/board_roster.txt ] && grep -qx "$tag" .github/board_roster.txt; then
+            echo "ok: signed by $tag (on the roster)"
+            exit 0
+          fi
+          echo "::error::P-025: $touched اتكتب من $author بتوقيع $tag — مش في .github/board_roster.txt"
+          exit 1
