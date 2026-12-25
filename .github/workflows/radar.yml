@@ -16,35 +16,6 @@ name: radar
 # this file is the fallback; the push trigger that used to carry the clock is removed below.
 
 on:
-  # 24 Dec, 22:22: Mohamed's decision on the cadence, and it is his to make: 60 minutes. Not 14
-  # (about 100 full passes a day against Google News and Google Trends is an invitation to a block,
-  # and a block looks exactly like a dead trend), and not 240 (a trend four hours old is news, and
-  # the line produces videos in days, not minutes). 24 passes and 24 site rebuilds a day.
-  #
-  # With a 60-minute floor a push-triggered run costs a checkout and holds, and the one push an hour
-  # that does run the pass is the clock. That is why push is back: a cron in this repository delivers
-  # about four percent of the time (.github/CLOCKS.md), and the loop that used to be the clock is
-  # being stopped by its owner.
-  push:
-    branches: [main]
-  # 24 Dec: push was GONE for a few hours, and this is what that was about.
-  #
-  # While every push started this workflow, any commit by any line became a radar pass: on 24 Dec
-  # six snapshots landed in 23 minutes because the site line was publishing and the engine line was
-  # committing. A floor cannot fix that - whatever number it takes, a commit storm becomes a
-  # snapshot storm, and the floor was raised to 240 MINUTES (four hours) trying to, which turned the
-  # radar off instead.
-  #
-  # The clock is radar-loop.yml now: one long run, a pass every 14 minutes, and a self-dispatch that
-  # keeps the chain alive. This file is the FALLBACK: a cron lottery ticket and a manual dispatch
-  # for when the chain dies. It no longer answers to other lines' commits.
-  #
-  # If something ever needs a radar pass right after a specific commit, it should dispatch this
-  # workflow on purpose rather than rely on a side effect of pushing.
-  #
-  # 24 Dec: every 30 minutes, not every 10. Two clocks at the same interval is two sources racing
-  # for one state file; the loop ticks every 14, so a 10-minute cron would land between ticks and
-  # turn a 14-minute cadence into a 5-9 minute one for no gain. 30 makes this a genuine fallback.
   schedule:
     - cron: "*/30 * * * *"
   workflow_dispatch: {}
