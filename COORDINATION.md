@@ -198,3 +198,4 @@
 [2026-12-25T05:38Z] [content] [data/briefs-pubitems.json] [note] عيب متسجل ومش متصلح (بند لوحده): في 2 من 3 عناصر، facts[0] كروم الصفحة («Skip to main content» و«JOIN TODAY -->») مش المتن — كاتب بياخد facts[0] هيكتب من قائمة الموقع.
 
 [2026-12-25T06:13Z] [monitor] [COORDINATION.md] [edit] قاعدة ١٠: السجل سطر واحد لكل تعديل، مفيش تفاصيل في الملف العام.
+- 2026-12-25T08:32Z · monitor · `img/fallback-panel-*` + `_legacy-2026-12-23.json` + `ai-eye-screening-embaba.json` + `src/design/style.css` · edit · (١) لوحة تصميم جديدة بدون نص بدل بانر «لا توجد صورة متاحة» (٢٠ كيلو → ٤.٢ كيلو). (٢) الـ٧ صور ناشر الباقية اتحوّلوا للوحة — صفر «صورة الناشر». (٣) جملة «صفحة لكل خبر مهم» اتشالت من آخر متن ١٢ مقال. (٤) لينك `cairo-saqqara` اتصلّح من `/story/2026/12/22/` المقطوع لليوم السابع بقصته 7664702، و`ai-eye` من البلد ليوليو (youlyou/126940) لأن النص هناك. (٥) CLS: `font-display:optional` للخطين اللي عليهم preload (plex-ar-700 · naskh-ar-400) بدل swap.          LOG
