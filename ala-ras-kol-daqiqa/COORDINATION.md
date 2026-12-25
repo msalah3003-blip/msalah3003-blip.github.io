@@ -1137,3 +1137,4 @@ generation path are theirs to take; what is not on the table is a second player.
 | ٦٥ | 22:09 | يبدأ | بناء | نشر CYC19: الأمن السوري يوقف طلال طلاس ونجله — البيان نشر سيرتهما العسكرية | — | منتظر التحقق |
 | ٦٦ | 22:09 | خلص | بناء | نشر CYC19: الأمن السوري يوقف طلال طلاس ونجله — البيان نشر سيرتهما العسكرية | editorial/syria-…json · 3 صور · صفحة · كارت · سايتمابات | 8faee00099 · curl الصفحة 200 · 34400 بايت · العنوان على الصفحة · sitemap 101 loc · news-sitemap 63 url · og 200 · صورة 1200 200/170000 · أول ٧ محاولات رجعت 404 (تأخير نشر) وبعدها 200 |
 | ٦٧ | 23:06 | خلص | بناء | دفعة: [agent-01MAKR9BW09Y6H8TRE90CTY7HQ][news-property] CYC20: كتائب حزب الله تتبنى مسيّرات الكويت والسعودية تدين (1/4) | ala-ras-kol-daqiqa/ · ala-ras-build/ | 4ada93d439 · ref=ok |
+| ٦٨ | 23:06 | خلص | بناء | دفعة: [agent-01MAKR9BW09Y6H8TRE90CTY7HQ][news-property] CYC20: صفحات وطبقات البناء (2/4) | ala-ras-kol-daqiqa/ · ala-ras-build/ | 427ca23b0d · ref=ok |
