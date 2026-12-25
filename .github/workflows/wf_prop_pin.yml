@@ -3,9 +3,6 @@
 # rule into the page's generator. Counts are recounted from the cards on the page.
 name: properties index pin the main property
 on:
-  push:
-    paths:
-      - '.github/workflows/wf_prop_pin.yml'
   workflow_dispatch:
 permissions:
   contents: write
