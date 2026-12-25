@@ -1,0 +1,34 @@
+#!/usr/bin/env python3
+# -*- coding: utf-8 -*-
+"""sub_links.py — كل صفحة go/sub/<handle>/ لازم يكون فيها لينك youtube.com/@<handle>
+بنفس الـhandle (مقارنة غير حساسة لحالة الحرف)، والـhandle لازم يطابق اسم الفولدر.
+
+  python3 .github/sub_links.py     # exit 1 لو فيه صفحة غلط
+"""
+import os, re, sys
+
+base = os.path.join("go", "sub")
+bad = 0
+if not os.path.isdir(base):
+    print("::warning::go/sub missing")
+    sys.exit(0)
+for d in sorted(os.listdir(base)):
+    p = os.path.join(base, d, "index.html")
+    if not os.path.isfile(p):
+        continue
+    t = open(p, encoding="utf-8").read()
+    links = set(m.group(1) for m in re.finditer(r"youtube\.com/@([A-Za-z0-9_]+)", t))
+    if not links:
+        if "-" in d:
+            print("skip go/sub/%s (صفحة خاصية مش قناة، مفيهاش لينك يوتيوب)" % d)
+        else:
+            print("::error::go/sub/%s: مفيش لينك youtube.com/@<handle>" % d)
+            bad = 1
+        continue
+    wrong = [l for l in links if l.lower() != d.lower()]
+    if wrong:
+        print("::error::go/sub/%s: بيحوّل على @%s — المفروض @%s" % (d, ", @".join(sorted(wrong)), d))
+        bad = 1
+    else:
+        print("ok go/sub/%s -> @%s" % (d, sorted(links)[0]))
+sys.exit(1 if bad else 0)

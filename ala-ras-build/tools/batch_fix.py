@@ -1,3 +1,4 @@
+import re
 import json, os, re, sys
 
 # 1) الوصفين: الجملة المضافة موجودة في متن المقال بالحرف
@@ -40,7 +41,7 @@ else:
     print('app.js: counter appended')
 
 # 3) تلات صفحات اشتراك زيادة
-EXTRA = [('theworldexplainedar', 'عالم واحد — الشرح بالعربي'),
+EXTRA = [('theworldexplainedar', 'اكتشف العالم'),
          ('ulumbasitascience', 'علوم بسيطة'),
          ('sharhbebasata', 'شروحات ببساطة')]
 TPL = open('go/sub/alaamaqar/index.html', encoding='utf-8').read()
@@ -49,10 +50,10 @@ for path, name in EXTRA:
     d = os.path.join('go/sub', path)
     os.makedirs(d, exist_ok=True)
     p = os.path.join(d, 'index.html')
-    url = 'https://www.youtube.com/@%s?sub_confirmation=1' % path
-    html = (TPL.replace('alaamaqar', path)
-               .replace('https://www.youtube.com/@alaamaqar?sub_confirmation=1', url)
-               .replace('الأعماق', name))
+    url = 'https://www.youtube.com/@%s?sub_confirmation=1' % handle
+    # المطابقة غير حساسة لحالة الحرف: القالب مكتوب فيه @AlAamaqAR
+    html = re.sub(r'youtube\.com/@[A-Za-z0-9_]+', 'youtube.com/@' + handle, TPL)
+    html = html.replace('الأعماق', name)
     open(p, 'w', encoding='utf-8').write(html)
     made.append(path)
 print('go/sub: %d pages written (%s)' % (len(made), ', '.join(made)))
