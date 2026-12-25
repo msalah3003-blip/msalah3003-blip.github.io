@@ -1112,3 +1112,4 @@ generation path are theirs to take; what is not on the table is a second player.
 | ٤٠ | 19:04 | يبدأ | بناء | جولة نشر: تجميع · بوّابات · رسم · طبقات · فحص | editorial/ · site/ | منتظر التحقق |
 | ٤١ | 19:04 | يبدأ | بناء | جولة نشر: تجميع · بوّابات · رسم · طبقات · فحص | editorial/ · site/ | منتظر التحقق |
 | ٤٢ | 19:05 | خلص | بناء | دفعة: [agent-01MAKR9BW09Y6H8TRE90CTY7HQ][news-property] CYC16: مقذوف مجهول يصيب ناقلة غاز مسال على 66 ميلاً من الجبيل (1/2) | ala-ras-kol-daqiqa/ · ala-ras-build/ | 151acf9010 · ref=ok |
+| ٤٣ | 19:05 | خلص | بناء | دفعة: [agent-01MAKR9BW09Y6H8TRE90CTY7HQ][news-property] CYC16: صفحات وطبقات البناء بعد الخبر (2/2) | ala-ras-kol-daqiqa/ · ala-ras-build/ | bf26c4ca43 · ref=ok |
