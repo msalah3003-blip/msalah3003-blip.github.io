@@ -1111,3 +1111,4 @@ generation path are theirs to take; what is not on the table is a second player.
 | ٣٩ | 18:10 | خلص | بناء | إصلاح بوّابة: verify_site كانت بتحل اللينك المطلق /properties/ على فولدر الموقع بدل جذر الريبو | tools/verify_site.py | 8648ccebd5 · verify_site محلي: 100 صفحة · 0 مشكلة |
 | ٤٠ | 19:04 | يبدأ | بناء | جولة نشر: تجميع · بوّابات · رسم · طبقات · فحص | editorial/ · site/ | منتظر التحقق |
 | ٤١ | 19:04 | يبدأ | بناء | جولة نشر: تجميع · بوّابات · رسم · طبقات · فحص | editorial/ · site/ | منتظر التحقق |
+| ٤٢ | 19:05 | خلص | بناء | دفعة: [agent-01MAKR9BW09Y6H8TRE90CTY7HQ][news-property] CYC16: مقذوف مجهول يصيب ناقلة غاز مسال على 66 ميلاً من الجبيل (1/2) | ala-ras-kol-daqiqa/ · ala-ras-build/ | 151acf9010 · ref=ok |
