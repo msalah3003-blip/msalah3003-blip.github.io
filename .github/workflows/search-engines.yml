@@ -17,6 +17,9 @@ name: search-engines
 # in empire-app/tools/state.json and last-report.json.
 
 on:
+  workflow_run:
+    workflows: ["publishing"]
+    types: [completed]
   workflow_dispatch:
     inputs:
       submit:
@@ -25,8 +28,6 @@ on:
         default: false
   schedule:
     - cron: '20 4 * * *'
-    workflows: ["publishing"]
-    types: [completed]
 
 permissions:
   contents: write
