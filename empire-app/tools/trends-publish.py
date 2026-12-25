@@ -427,6 +427,48 @@ def update_verdict(new_text, original, corpus, threshold=None):
             "slug": original.get("slug"), "fact": fact}
 
 
+# --- is the property this story routes to still there? ---------------------------------------------
+# 26 Dec, from the indexing agent: four stories in the feed routed to oneworld-explained and the blog
+# answered 404. The registered address for that slug is a GitHub Pages site and it answers 200 - the
+# 404 was its blogspot twin, a URL the property never used - so the report was a wrong address rather
+# than a dead property. Both are cheap to tell apart, and neither should reach a writer as a live
+# target. This runs before the queue is built and can never stop a publication: a timeout is recorded
+# and the story keeps its place, because a network blip is not a dead property.
+DEAD_STATUS = (404, 410)
+PROPERTY_CHECK_TIMEOUT = float(os.environ.get("FEED_PROPERTY_TIMEOUT") or 6)
+
+
+def property_urls(path="empire-app/tools/properties.json"):
+    """slug -> the address the estate registry gives for it."""
+    try:
+        d = json.load(open(path, encoding="utf-8"))
+    except Exception:
+        return {}
+    out = {}
+    for p in (d.get("properties") or []):
+        if isinstance(p, dict) and p.get("slug") and p.get("url"):
+            out[p["slug"]] = p["url"]
+    return out
+
+
+def property_status(url, timeout=None):
+    """The HTTP status of a property's address, or 'unreachable' when the check itself failed."""
+    timeout = PROPERTY_CHECK_TIMEOUT if timeout is None else timeout
+    try:
+        req = urllib.request.Request(url, method="GET",
+                                     headers={"User-Agent": "Mozilla/5.0 (trend-engine liveness)"})
+        with urllib.request.urlopen(req, timeout=timeout) as r:
+            return r.status
+    except Exception as e:
+        code = getattr(e, "code", None)
+        return code if isinstance(code, int) else "unreachable"
+
+
+def property_is_dead(status):
+    """Only a named refusal counts as dead: a 404/410, or a 5xx the property itself returned."""
+    return isinstance(status, int) and (status in DEAD_STATUS or 500 <= status <= 599)
+
+
 def dup_overlap(it):
     """The measured title overlap behind the engine's duplicate verdict, or None when it carries none."""
     dc = it.get("dupcheck") or {}
@@ -610,6 +652,8 @@ def enrich(payload):
     def why_not(it):
         if dup_blocking(it):
             return "duplicate-check"
+        if it.get("property_dead"):
+            return "dead-property"
         if it.get("needs_new_site"):
             return "no-property"
         if it.get("freshness") == "unverified":
@@ -619,6 +663,24 @@ def enrich(payload):
         if int(it.get("outlet_count") or 0) <= 1:
             return "single-source"
         return "ready"
+
+    # Which of the properties this payload routes to still answer. One request per slug, six at a
+    # time, and nothing here can stop the publish: the result is a label on the item and a count.
+    urls = property_urls()
+    slugs = sorted({i.get("route_to") for i in items
+                    if i.get("route_to") and not i.get("needs_new_site") and i.get("route_to") in urls})
+    health = {}
+    if slugs:
+        with ThreadPoolExecutor(max_workers=6) as ex:
+            got = list(ex.map(lambda s_: property_status(urls[s_]), slugs[:40]))
+        health = dict(zip(slugs, got))
+    for it in items:
+        st = health.get(it.get("route_to"))
+        if st is not None:
+            it["property_status"] = st
+            if property_is_dead(st):
+                it["property_dead"] = {"slug": it.get("route_to"), "url": urls.get(it.get("route_to")),
+                                       "status": st}
 
     # The repeat check runs against what the site has actually published, which is the only definition
     # of a duplicate that protects the index and the reader. A near miss is recorded, a repeat blocks.
@@ -818,6 +880,13 @@ def enrich(payload):
         "candidates": {"ready": why_counts.get("ready", 0), "open": len(open_candidates),
                        "why_not": why_counts},
         "freshness": freshness_counts,
+        "properties": {
+            "checked": len(health),
+            "dead": sorted({i["property_dead"]["slug"] for i in items if i.get("property_dead")}),
+            "unreachable": sorted({s_ for s_, st in health.items() if st == "unreachable"}),
+            "note": ("dead means the property answered 404/410 or a 5xx; unreachable is a failed check "
+                     "and does not stop a story"),
+        },
         "duplicates": {
             "window_days": DUP_WINDOW_DAYS,
             "threshold": DUP_BLOCK_OVERLAP,

@@ -23,8 +23,9 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 PUBLISHER = os.path.join(HERE, "trends-publish.py")
 WANTED = ("title_tokens", "title_overlap", "published_corpus", "published_duplicate",
           "dup_overlap", "dup_blocking", "dup_note", "numbers_in", "material_new_fact",
-          "update_verdict", "_same_figure", "_as_number")
-CONSTANTS = ("DUP_BLOCK_OVERLAP", "DUP_WINDOW_DAYS", "DUP_NOTE_OVERLAP",
+          "update_verdict", "_same_figure", "_as_number", "property_is_dead", "property_urls")
+CONSTANTS = ("DEAD_STATUS", "PROPERTY_CHECK_TIMEOUT",
+             "DUP_BLOCK_OVERLAP", "DUP_WINDOW_DAYS", "DUP_NOTE_OVERLAP",
              "_AR_DIACRITICS", "_AR_FOLD", "_AR_STOP", "_AR_DIGITS", "_NEW_PARTY",
              "MAX_UPDATES_PER_PAGE")
 
@@ -167,6 +168,15 @@ def main():
         ("update: an unrelated story is neither", ns["update_verdict"](
             "زامبيا: أربع شركات للمياه تعزز إمدادات المياه", kuwait_old, corpus_u).get("verdict") == "new"),
     ]
+    dead_cases = [
+        ("a 404 is dead", ns["property_is_dead"](404) is True),
+        ("a 410 is dead", ns["property_is_dead"](410) is True),
+        ("a 503 is dead", ns["property_is_dead"](503) is True),
+        ("a 200 is alive", ns["property_is_dead"](200) is False),
+        ("a redirect status is alive", ns["property_is_dead"](301) is False),
+        ("a failed check is not a dead property", ns["property_is_dead"]("unreachable") is False),
+    ]
+    extra = extra + dead_cases
     for label, ok in extra:
         print("%s %s" % ("ok  " if ok else "FAIL", label))
         if not ok:
