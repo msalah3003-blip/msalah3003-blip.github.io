@@ -44,9 +44,11 @@ permissions:
   actions: write
 
 # Its own group: a loop run can never cancel a build, and a build can never cancel the loop.
+# 26 Dec: a newer loop run cancels the older one. A loop run only dispatches the next hop, so a
+# cancelled one costs nothing - the 45-minute cron and the 20-minute trends cron both re-arm it.
 concurrency:
-  group: trends-loop
-  cancel-in-progress: false
+  group: ${{ github.workflow }}
+  cancel-in-progress: true
 
 jobs:
   loop:
