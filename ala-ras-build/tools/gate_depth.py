@@ -21,14 +21,7 @@ ROOT = os.path.dirname(HERE)
 FLOOR = 1000  # نفس رقم الباني (DEPTH_FLOOR في gen.py) — رقم واحد في مكان واحد
 
 # اللي اتكتب قبل ما القاعدة تتحوّل لبوّابة. كل واحد بيتشال من هنا لما يتوسّع.
-MIGRATION = {
-    "anthropic-stock-nasdaq-100-slide",
-    "giza-zoo-orman-tourism-plan", "google-ftc-schools-ai-toggle",
-    "musk-spacex-2-8b-trump-accounts", "openai-codex-researcher-decisions",
-    "ramp-3b-round-78b-valuation", "roblox-ftc-child-safety-lawsuit",
-    "sisi-end-evening-school-shifts-2029", "starship-flight-16-ship-catch",
-    "waraq-ai-safety-videos-egypt", "wfp-yemen-malnutrition-generation",
-}
+MIGRATION = set()   # 2026-12-25: القايمة اتفرغت — كل اللي كان فيها عدّى 1000 حرف
 
 
 def body_len(rec):
@@ -41,8 +34,18 @@ def main():
     ap.add_argument("--list", action="store_true")
     a = ap.parse_args()
     rows, fails, pending = [], [], []
-    for p in sorted(glob.glob(os.path.join(ROOT, "src", "editorial", "*.json"))):
+    paths = (sorted(glob.glob(os.path.join(ROOT, "src", "editorial", "*.json")))
+             + sorted(glob.glob(os.path.join(ROOT, "editorial", "*.json"))))
+    # السجلات في مكانين حسب اللي بيشغّل. قبل كده البوّابة كانت بتقرا src/editorial بس،
+    # تلاقي صفر سجل، وتطبع «0 تحت الحد» — يعني بوابة بتقول أخضر وهي مش فاتحة حاجة.
+    for p in paths:
         rec = json.load(open(p, encoding="utf-8"))
+        if not isinstance(rec, dict):
+            continue
+        # مثال الشكل مش سجل منشور: الباني وفاحص الاقتباس بيتخطّوه بـkind، والبوّابة كانت
+        # بتعدّه «تحت الحد» وتفشل على ملف توثيق. نفس القاعدة في المكانين.
+        if str(rec.get("kind") or "").startswith("example"):
+            continue
         n = body_len(rec)
         rows.append((rec["slug"], n))
         if n >= FLOOR:

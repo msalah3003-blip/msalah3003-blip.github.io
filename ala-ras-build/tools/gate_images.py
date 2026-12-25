@@ -66,8 +66,22 @@ def credit_without_picture():
 
 def main():
     rows = []
-    for p in sorted(glob.glob(os.path.join(ROOT, "src", "editorial", "*.json"))):
+    # السجلات في مكانين حسب اللي بيشغّل. قبل كده البوّابة كانت بتقرا src/editorial بس، تلاقي
+    # صفر، وتطبع «0 صورة مفحوصة · 0 مشكلة» — أخضر كذاب. لو مفيش سجلات خالص، البوّابة بتقف.
+    paths = (sorted(glob.glob(os.path.join(ROOT, "src", "editorial", "*.json")))
+             + sorted(glob.glob(os.path.join(ROOT, "editorial", "*.json"))))
+    recs = []
+    for p in paths:
         rec = json.load(open(p, encoding="utf-8"))
+        if not isinstance(rec, dict):
+            continue
+        if str(rec.get("kind") or "").startswith("example"):
+            continue
+        recs.append(rec)
+    if not recs:
+        print("  ✗ مفيش سجلات اتقرأت — البوّابة مش بتفحص حاجة")
+        return 1
+    for rec in recs:
         img = rec.get("image") or {}
         if img.get("fallback") or not img.get("src"):
             continue
@@ -121,7 +135,7 @@ def main():
     # مش على السجل، عشان يلقط أي حد كتب فوق الصفحة بعدنا.
     for slug, why, extra in credit_without_picture():
         rows.append((slug, why, extra))
-    print("  · %d صورة مفحوصة · %d مشكلة" % (len(glob.glob(os.path.join(ROOT, "src", "editorial", "*.json"))) - len(rows), len(rows)))
+    print("  · %d صورة مفحوصة · %d مشكلة" % (len(recs) - len(rows), len(rows)))
     return 1 if rows else 0
 
 

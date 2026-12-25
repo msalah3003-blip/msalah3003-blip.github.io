@@ -285,3 +285,32 @@ that the served page carries no such domain. A guard that comes off when the arg
 stale-base rewrite — which already happened once, in `8657d3e`. The two requests to the radar agent are in the served
 coordination file §٣٠, dated.*
 
+## ١٧) الفحص اليومي: تلات بوابات كانت بتقول «أخضر» وهي مش فاتحة حاجة (2026-12-25، 05:50)
+
+**اللي اتلقط:** `gate_depth.py` و`gate_images.py` كانوا بيقروا `src/editorial/*.json` بس، والمجلد ده مش
+موجود في الشجرة الحالية (السجلات في `editorial/`). فالنتيجة كانت «0 سجل · 0 تحت الحد» و«0 صورة مفحوصة ·
+0 مشكلة» — يعني أخضر كذاب، نفس عيب `quotecheck` اللي اتصلح قبل كده. اتصلحوا: بيقروا المكانين، وبيتخطّوا
+سجلات `kind: example-*` زي الباني، و`gate_images` بيقف لو مفيش سجلات خالص. بعد الإصلاح: 44 سجل، 0 تحت
+الحد، و41 صورة مفحوصة.
+
+**قايمة MIGRATION اتفرغت:** الـ11 سجل اللي كانوا فيها عدّوا 1000 حرف، فالقايمة بقت `set()` فاضية. أي سجل
+جديد تحت الحد بيفشل البناء من غير استثناء.
+
+**لقيت 8 صفحات فيها صورة مولّدة وكريد بيسمّي مصوّر حقيقي** (Kim Kwan، Harrison Keely، U.S. Army photo…)
+ولينك كومنز لملف تاني خالص. ده تسبيب كاذب لشخص ما أخدش الصورة، وعكس القاعدة. اتصلح: الكريد بقى سطر
+«صورة مولّدة بالذكاء الاصطناعي — توضيحية وليست صورة للحدث»، والترخيص بقى مولّد، ولينك المصدر الوهمي اتشال.
+الصور نفسها ما اتلمستش (مش من حقي أعيد توليد صور حد).
+
+**اللي فاضل ومش هصلحه بالتعديل:** 3 سجلات صورها المولّدة **مش بتوصف الموضوع** اللي اتحادد في
+`img_subject_must` — `openai-codex-researcher-decisions` (الصورة رفوف خوادم والموضوع باحث وشاشات)،
+`unicef-gaza-387-children-ceasefire-winter` (شاحنات مساعدة والموضوع خيام وشتاء)،
+`musk-spacex-2-8b-trump-accounts`. الحل إعادة توليد بصورة بتوصف الموضوع، مش تعديل الشروط لتطابق الصورة —
+الأخير هيخلي البوابة تعدّي حاجة مش صح.
+
+*The daily audit found three gates printing green while reading nothing (same defect class as the quote
+checker): both now read `editorial/` as well as `src/editorial/`, skip `kind: example-*`, and refuse to
+report on zero records. MIGRATION is now empty — all 11 cleared 1,000 characters. Eight records carried a
+generated image with a credit naming a real photographer and a Commons link to a different file: credits
+replaced with the generated label, fake source pages removed, images untouched. Three generated images do
+not depict their curated subject; that needs regeneration, not looser terms, so they stay flagged.*
+
