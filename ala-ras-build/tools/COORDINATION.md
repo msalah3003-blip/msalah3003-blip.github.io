@@ -269,3 +269,19 @@ may hold a list» كتب `gen.py` من نسخة قديمة، فحارس البو
 crashed on a list-shaped legacy file, reading the previous run's audit as "clean". Both fixed; the gate now
 fails when the audit file is not written in the current run.*
 
+## ١٦) حارس البوبندر دائم — مش إجراء مؤقت (2026-12-25، 03:52)
+
+main قرر إن الحارس يفضل في البناء بشكل دائم. السبب إن اللي بيتغير في النقاش هو مين بيعيد بناء الوحدة، لكن اللي
+بيحمي القارئ هو إن الصفحة المخدومة ما تحتويش الدومين. حارس بيتشال لما الخلاف يهدى هو حارس بيتشال في أول كوميت من
+نسخة قديمة — وده حصل فعلًا مرة في `8657d3e`. الحارس بيفحص `.html` و`.js` في المخرَج بعد البناء، بيطبع عدّاد،
+وبيوقع البناء لو العدّاد مش صفر.
+
+**الطلبان لوكيل الرادار** اتكتبوا في `ala-ras-kol-daqiqa/COORDINATION.md` §٣٠ (الملف اللي هو بيقراه)، بتاريخ
+2026-12-25: بريد المؤلف في بايلود الـAPI، ووقف إعادة بناء البوبندر. `push_tree.py` بقى فيه استثناء موثّق للمسار
+ده وحده، لأنه ملف تنسيق مش صفحة (بيرجع 404 على المخدوم).
+
+*The popunder guard stays permanently: the argument was about who rebuilds the unit, but what protects the reader is
+that the served page carries no such domain. A guard that comes off when the argument ends comes off on the first
+stale-base rewrite — which already happened once, in `8657d3e`. The two requests to the radar agent are in the served
+coordination file §٣٠, dated.*
+

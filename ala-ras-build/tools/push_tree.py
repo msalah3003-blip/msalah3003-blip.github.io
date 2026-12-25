@@ -52,7 +52,10 @@ SERVE_EXT = {".html", ".css", ".js", ".xml", ".txt", ".png", ".jpg", ".jpeg", ".
              ".ico", ".gif", ".avif", ".woff", ".woff2", ".ttf", ".mp3", ".m4a", ".mp4"}
 # استثناءات مشروحة: ملفات بيانات بيقراها البناء من جوه الشجرة المخدومة (مش بيطلبها المتصفح،
 # بس نقلها بيكسر البناء، فبتفضل هنا ومفيش غيرها).
-SERVE_EXCEPTIONS = {"ala-ras-kol-daqiqa/img/credits.json", "ala-ras-kol-daqiqa/share/index.json"}
+SERVE_EXCEPTIONS = {"ala-ras-kol-daqiqa/img/credits.json", "ala-ras-kol-daqiqa/share/index.json",
+                    # ملف التنسيق المشترك: الوكيل التاني بيكتبه هناك، والطلبات لازم توصل له في نفس
+                    # الملف. مش متوصل من أي صفحة و بيرجع 404 على المخدوم، فمش بيتنزّل للقارئ.
+                    "ala-ras-kol-daqiqa/COORDINATION.md"}
 
 
 def served_ok(path):
