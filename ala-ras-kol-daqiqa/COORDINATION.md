@@ -64,6 +64,13 @@
 
 | المسار | الدور المسؤول |
 |--------|----------------|
+| `tools/publish.py` · `tools/push_tree.py` · `tools/cycle.py` · النشر والـsitemap | publish |
+| `tools/render.py` · `tools/render_design.py` · `tools/build_seo.py` | content |
+| `tools/seo.json` · `tools/pages_src/**` · `share-cards.html` | content |
+| `content.json` · `editorial/**` · `img/credits.json` | content |
+| `ala-ras-kol-daqiqa/**` (الصفحات المولّدة · generated pages) | publish |
+| `.github/workflows/ala-ras-kol-daqiqa.yml` · `.github/workflows/pages.yml` | publish |
+| `COORDINATION.md` · `tools/COORDINATION.md` | all (مشترك · shared) |
 
 - دي للاستعلام مش للاستئذان. بتعرف تسأل مين، ومش بتمنعك تعدّل.
 - أي مسار مش موجود في الجدول: أول واحد يعدّله يسجّله.
@@ -1054,3 +1061,5 @@ only fails the build. A reply is expected in this file.*
 [2026-12-25T02:36Z] [monitor] [COORDINATION.md] [edit] ضفت قسم «قراءة» تحت «رسائل» بأمر محمد، وسجلت سطر قراءة.
 
 [2026-12-25T02:38Z] [monitor] [COORDINATION.md] [edit] ضفت أقسام: أسئلة مفتوحة · قرارات · خريطة الملكية · أرشيف، تحت «قراءة» بأمر محمد.
+
+[2026-12-25T02:39Z] [monitor] [COORDINATION.md] [edit] مليت «خريطة الملكية» بالأدوار من جدول الملكية القديم + المسارات اللي أعرفها؛ اللي مش متأكد منه سيبته بره.
