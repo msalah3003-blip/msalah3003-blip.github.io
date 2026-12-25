@@ -397,8 +397,30 @@ def enrich(payload):
     for it in items:
         it["why_not"] = why_not(it)
 
+    # 25 Dec, main's decision: the three focus fields - aqeedah, history and civilisations, engineering
+    # and architecture - set the priority of the feed, they do not cut it. Every story the engine found
+    # stays in the feed and keeps its row; the ones that belong to a focus field come first, the rest
+    # follow at a lower weight. Publishing itself is decided elsewhere and still needs a word for
+    # anything outside the three.
+    FOCUS_FIELDS = {"engineering", "history", "religion", "islam", "aqeedah", "civilisations"}
+    FOCUS_PROPERTIES = {
+        "architecture-engineer", "architecture-engineer-video", "load-logic",
+        "tarikh-hadarat", "history-civilizations-video",
+        "alaamaq", "atlas-water", "lemaza-nansa", "map-evidence-files",
+    }
+    for it in items:
+        it["focus"] = bool((it.get("route_to") in FOCUS_PROPERTIES)
+                           or ((it.get("field") or "").strip().lower() in FOCUS_FIELDS))
+
+    # Readiness stays the gate and focus is the weight inside it: a story that is single-source, old or
+    # under a duplicate check cannot be written today whatever field it sits in, so ranking it first
+    # would only put an unbuildable row at the top of the work order. On the 18:00Z feed none of the 7
+    # focus candidates was ready and all 7 ready ones sat outside the three fields - with focus above
+    # readiness the first seven ranks would have been stories nobody can publish. This way the weight
+    # costs nothing now and takes over the moment a focus story becomes buildable.
     def rank_key(it):
         return (0 if it.get("why_not") == "ready" else 1,
+                0 if it.get("focus") else 1,
                 0 if it.get("freshness") == "new" else 1,
                 -(float(it.get("score") or 0)),
                 -(int(it.get("outlet_count") or 0)),
@@ -410,6 +432,10 @@ def enrich(payload):
     for it in items:
         if it.get("page_exists"):
             it["candidate_rank"] = None
+    # The order of the items array is what a reader sees first, so it follows the same key: pages
+    # already on the site first, then the candidates in their rank order. Nothing is dropped - the
+    # array keeps every story the engine found, the focus rows just come first.
+    items.sort(key=lambda i: (0 if i.get("page_exists") else 1, rank_key(i)))
     why_counts = {}
     for it in items:
         why_counts[it["why_not"]] = why_counts.get(it["why_not"], 0) + 1
@@ -475,6 +501,17 @@ def enrich(payload):
         "candidates": {"ready": why_counts.get("ready", 0), "open": len(open_candidates),
                        "why_not": why_counts},
         "freshness": freshness_counts,
+        "ranking": {
+            "focus_first": True,
+            "focus_fields": sorted(FOCUS_FIELDS),
+            "focus_properties": sorted(FOCUS_PROPERTIES),
+            "focus_items": sum(1 for i in items if i.get("focus")),
+            "other_items": sum(1 for i in items if not i.get("focus")),
+            "focus_ready": sum(1 for i in items if i.get("focus") and i.get("why_not") == "ready"),
+            "ready_items": sum(1 for i in items if i.get("why_not") == "ready"),
+            "note": ("the three focus fields set the order, not the contents: every story stays in the "
+                     "feed, and a focus story ranks first among the rows that can actually be built"),
+        },
         "writing": {
             "pages_stamped": sum(1 for i in items if i.get("page_published_at")),
             "measured_hours": [i.get("write_latency_hours") for i in items
