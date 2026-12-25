@@ -1092,3 +1092,4 @@ generation path are theirs to take; what is not on the table is a second player.
 | ٢٠ | 15:05 | خلص | بناء | دفعة: [agent-01MAKR9BW09Y6H8TRE90CTY7HQ][news-property] نشر: بيان الحرس الثوري — التحذير لن يقتصر على مضيق هرمز (صفحة + خريطة + رئيسية) | ala-ras-kol-daqiqa/ · ala-ras-build/ | b489ee08f2 · ref=ok |
 | ٢١ | 15:06 | خلص | بناء | دفعة: [agent-01MAKR9BW09Y6H8TRE90CTY7HQ][news-property] صفحات وكروت معاد بناؤها بعد نشر هرمز | ala-ras-kol-daqiqa/ · ala-ras-build/ | b658cb1d3e · ref=ok |
 | ٢٢ | 16:03 | يبدأ | بناء | جولة 16:01: نشر تسريب ماينابورتال (اليابان) | editorial/ · site/ | منتظر التحقق |
+| ٢٣ | 16:06 | خلص | بناء | دفعة: [agent-01MAKR9BW09Y6H8TRE90CTY7HQ][news-property] نشر: تسريب ماينابورتال — 300 ألف شخص و9 آلاف رقم هوية | ala-ras-kol-daqiqa/ · ala-ras-build/ | 0b1c03d7c1 · ref=ok |
