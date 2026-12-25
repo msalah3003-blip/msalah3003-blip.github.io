@@ -42,11 +42,12 @@ def main():
     with ThreadPoolExecutor(max_workers=3) as ex:
         vals=list(ex.map(lambda k: get(k[0]), keys))
     pages={s:{"pageviews":None,"by_referrer":{}} for s in slugs}
+    unread=0  # لازم قبل اللوب: unread += 1 جواه
     for (k,s,r),v in zip(keys,vals):
         if r is None: pages[s]["pageviews"]=v
         elif v == "unread": unread += 1
         elif v is not None: pages[s]["by_referrer"][r]=v
-    counted=uncounted=unread=0; yt=0; yt_seen=False
+    counted=uncounted=0; yt=0; yt_seen=False
     for s,p in pages.items():
         if p["pageviews"] is None and not p["by_referrer"]:
             p["status"]="not_counted"; uncounted+=1
