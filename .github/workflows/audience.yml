@@ -35,6 +35,10 @@ jobs:
         run: |
           D=$(date -u +%F)
           python3 tools/audience_blogs.py "$D" > "data/audience/blogs-$D.json"
+      - name: subscribe-link targets
+        run: |
+          D=$(date -u +%F)
+          python3 tools/audience_sub_links.py . "$D" > "data/audience/sub-link-targets-$D.json"
       - name: changes since yesterday
         run: |
           D=$(date -u +%F)
