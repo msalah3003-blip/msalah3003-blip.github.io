@@ -274,7 +274,7 @@
 - صور حقيقية بتراخيص حرة بس (CC0 / Public domain / CC BY / CC BY-SA)، وممنوع صور الناشرين والصور المولّدة وكروت التصميم مكان صورة حقيقية. · *Licensed photographs only; no publisher photos, no generated images, no designed cards standing in for a picture.*
 - `alt` بيوصف الصورة نفسها، مش الخبر. الكابشن «صورة توضيحية». الكريدت والمصدر في `credits.html` وأسفل الصورة. · *`alt` describes the picture, caption is «صورة توضيحية», credit and source live in `credits.html`.*
 - إيميل محمد ممنوع يظهر في أي صفحة، ولا في السكيمة، ولا في الفوتر. · *The owner's email address must not appear on any page, in schema, or in the footer.*
-- مفيش محتوى مكرر حرفي بين الموقع والمدونة: المدونة هي الأصل (canonical)، والموقع بيشاور عليها. · *No verbatim duplication between site and blog: the blog is canonical, the site points to it.*
+- **الموقع هو الأصل (canonical)، والمدونة بتشاور عليه** — قرار main، ٢٥ ديسمبر ٢٠٢٦. مفيش محتوى مكرر حرفي بين السطحين: المدونة بتاخد نسخة أقصر مع لينك «التفاصيل الكاملة» للموقع، و`<link rel="canonical">` في بوست المدونة بيشاور على صفحة الموقع. **السبب:** السطحين بيتنافسوا على نفس النص، والموقع هو اللي عليه الإعلانات والتصميم الكامل والـsitemap. اللي بيشتغل على المدونة يلتزم بالاتجاه ده. · *The site is canonical and the blog points to it (main, 2026-12-25): shorter blog copy + «full details» link to the site, canonical on the blog pointing at the site page — the two surfaces must not compete on the same text.*
 
 ## ٦) اتفاق التشغيل المشترك · Operating agreement
 
