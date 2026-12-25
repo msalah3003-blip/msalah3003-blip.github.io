@@ -136,6 +136,7 @@ def shell(title, desc, body, path, bodyclass="", ld=None, crumbs=None, head_extr
 <div class="ow-name">ONE WORLD</div>
 <div class="ow-links"><a href="/book/all-channels.html">%s</a> · <a href="https://msalah3003-blip.github.io/about/">%s</a></div>
 </div>
+<p class="ow-property" style="margin:14px 0;text-align:center"><a href="https://msalah3003-blip.github.io/ala-ras-kol-daqiqa/">على رأس كل دقيقة — آخر الأخبار مشروحة بالعربي</a></p>
 </body>
 </html>
 """ % (cfg["lang"], cfg["dir"], e(title), e(desc), head_extra, BASE, path, e(title), e(desc), ver(), ver(), ldj, bodyclass, e(cfg["name"]), nav, body,
