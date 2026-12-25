@@ -10,6 +10,15 @@ MONTHS = ["يناير", "فبراير", "مارس", "أبريل", "مايو", "�
 _now = datetime.datetime.now()
 TODAY = "%d %s %d" % (_now.day, MONTHS[_now.month - 1], _now.year)
 
+_DESC_PATH = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'descriptions-ar.json')
+try:
+    _D = json.load(open(_DESC_PATH, encoding='utf-8'))
+except OSError:
+    _D = {}
+DESC_AR = _D.get('slugs') or {}
+DESC_AR_URL = _D.get('urls') or {}
+
+
 def ltr(text):
     """يلف المقاطع اللاتينية في bdi عشان اتجاه السطر العربي ما يقلبهاش.
 
@@ -133,7 +142,7 @@ TITLES = {'sites': 'مواقع', 'blogs': 'مدونات', 'video': 'قنوات �
 def card(r):
     name = ltr(r.get('name') or r.get('slug'))
     url = e(r.get('url') or '')
-    subj = ltr(r.get('subject') or '') or 'لم يُكتب وصف بعد'
+    subj = ltr(DESC_AR.get(r.get('slug')) or DESC_AR_URL.get((r.get('url') or '').rstrip('/')) or r.get('subject') or '') or 'لم يُكتب وصف بعد'
     lang = e(r.get('language') or '')
     n = r.get('topic_count')
     topics = r.get('topics') or []
