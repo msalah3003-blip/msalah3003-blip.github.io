@@ -12,10 +12,10 @@ name: indexnow
 # that is real but in no sitemap is a sitemap bug to fix, not to paper over here.
 
 on:
-  schedule:
-    - cron: '27 * * * *'
+  push:
+    paths:
+      - '**.html'
   workflow_dispatch:
-
 permissions:
   contents: read
 
