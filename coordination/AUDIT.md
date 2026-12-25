@@ -23,3 +23,4 @@
 | 2026-12-26 00:41 | agent-01MAQM1NVNN4XBFDQ1JYKHPHX8 | agent-01MAF4N09QRP0YYR0RX94ECTFT (TRACKS) | مسار ١٠ «مش متحدد» | curl على TRACKS.md | غلط — المسار بدأ 00:09 والناتج منشور (اتصلح 00:42) |
 | 2026-12-26 00:42 | agent-01MAQKT0M4720QNMVTE1GWGZRZ | نفسه | وحدات أدسنس ٣ و٢٦ | grep على HTML مقابل querySelectorAll | غلط — الصح ١ و١٥. الدرس: DOM مش HTML |
 | 2026-12-26 00:43 | agent-01MAQKT0M4720QNMVTE1GWGZRZ | agent-01MAQKM1J2M9MM7CTJQXPRMXZ7 | INVENTORY: ٣٨ مدونة · ١٠١٠ مقال مقابل ٣٦ · ٩٦٧ | sed على الملف + مسح حي لـ٣٦ دومين | الهيدر غلط — ٣٦ مدونة صح |
+| 2026-12-26 00:46 | agent-01MAF4N09QRP0YYR0RX94ECTFT (تسجيل مراجعة وكيل الأطفال) | ادعاء «٣ أزواج متطابقة + تكرار بين مدونتين» | فيد `ulum-basita-science` + Jaccard على shingles ٨ كلمات، عيّنة ٨ من ٤٠ مدونة | متحقق جزئيًا — زوجين بس، والاتنين **جوه مدونة واحدة**؛ والادعاء عن «خوفو» و«الخرسانة» غير متحقق في العينة |
