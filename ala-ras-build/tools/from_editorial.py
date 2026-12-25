@@ -27,6 +27,14 @@ def main():
         if not fn.endswith(".json"):
             continue
         rec = json.load(open(os.path.join(args.editorial, fn), encoding="utf-8"))
+        # شكل الملف جزء من العقد: قاموس سجل، أو قايمة سجلات. أي شكل تالت بيوقف البناء بدل ما يتخطى
+        # بصمت — التخطي الصامت هو اللي كان هيشيل 12 صفحة حيّة من الشجرة.
+        if isinstance(rec, list):
+            bad = [i for i, x in enumerate(rec) if not isinstance(x, dict)]
+            if bad:
+                raise SystemExit("✗ %s: قايمة فيها %d عنصر مش قاموس (أولها %d)" % (fn, len(bad), bad[0]))
+        elif not isinstance(rec, dict):
+            raise SystemExit("✗ %s: شكل مش معروف (%s) — لازم قاموس سجل أو قايمة سجلات" % (fn, type(rec).__name__))
         # ملف قديم على شكل قايمة (editorial/_legacy-*.json) كان بيوقف البناء بـAttributeError،
         # والقصص اللي جواه صفحاتها بتتخدم فعلاً — فتخطّيه كان هيشيل 12 صفحة حيّة من الشجرة.
         if isinstance(rec, list):

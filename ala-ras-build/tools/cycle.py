@@ -151,13 +151,16 @@ def main():
         return code
 
     if not args.verify_only:
-        step("تجميع السجلات", f"{PY} tools/from_editorial.py")
+        step("تجميع السجلات", f"{PY} tools/from_editorial.py --editorial editorial --content src/content.json")
         step("فحص الاقتباس", f"{PY} tools/quotecheck.py")
         step("بوّابة الاقتباس", f"{PY} tools/gate_quotes.py")
         step("بوّابة الصور", f"{PY} tools/gate_images.py")
         # الترخيص والمؤلف في سطر الحقوق لازم يطابقوا صفحة الملف على كومنز — بيتعاد كل 30 يوم.
         step("بوّابة الحقوق", f"{PY} tools/gate_credits.py")
         step("بوّابة الطول", f"{PY} tools/gate_depth.py")
+        # الحروف اللي الخط المضمّن مش بيرسمها بتطلع مربع فاضي عند القارئ بس — بوّابة بعد الرسم
+        # لأنها بتقرا الصفحات المخدومة نفسها، فالخطوة دي بعد render مش قبله.
+
         if not args.skip_render:
             step("رسم الصفحات", f"{PY} tools/render.py --site site --content src/content.json")
         step("اللوجو والكارت الافتراضي", f"bash tools/make_brand.sh site")
@@ -165,6 +168,7 @@ def main():
         step("طبقة المشاركة", f"{PY} tools/build_share.py --site site --site-url {BASE}")
         step("طبقة السيو", f"{PY} tools/build_seo.py --site site --base-url {BASE} "
                           f"--compose --strict --stamp .seo-stamp.json")
+        step("بوّابة الحروف", f"{PY} tools/gate_glyphs.py")
         step("فحص السيو", f"{PY} tools/check_seo.py --site site --base-url {BASE}")
         step("بوّابة البصمة", f"{PY} tools/verify_stamp.py --site site --stamp .seo-stamp.json")
         extra = (" --live" if args.live else "") + (" --blogger" if args.blogger else "")

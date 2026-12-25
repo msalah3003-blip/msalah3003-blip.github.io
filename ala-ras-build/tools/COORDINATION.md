@@ -495,3 +495,5 @@ confirm my work, it found the second instance. Verified after the push from the 
 compared, 0 different. Separately, commit `1534ccd4` from the other line put a `\u` escape inside an f-string
 expression: legal on the CI's Python 3.12 and illegal on my local 3.10, which broke my local build only. Fixed
 by hoisting the value out of the f-string; behaviour and output unchanged.*
+
+> ملكية وأقفال وتصادمات الخطين: §٢٥ في `ala-ras-kol-daqiqa/COORDINATION.md` (2026-12-25).

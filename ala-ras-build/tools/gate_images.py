@@ -21,6 +21,9 @@ from caption_audit import commons_meta  # noqa: E402
 import genimage  # noqa: E402  (قايمة الرفض للصور المولّدة)
 
 
+PLATE_WORDS = __import__("re").compile(
+    r"(لوحة مصمم|لوحة تصميم|تصميم داخلي|لوحة مصمّمة|designed panel|house plate|editorial plate)")
+
 PHOTO_WORDS = ("CC BY", "CC0", "Public domain", "Wikimedia", "Commons", "Pexels", "Unsplash",
                "Pixabay", "صورة توضيحية", "صورة لمبنى", "صورة لـ")
 
@@ -83,8 +86,13 @@ def main():
         return 1
     for rec in recs:
         img = rec.get("image") or {}
-        if img.get("fallback") or not img.get("src"):
+        if not img.get("src"):
             continue
+        # لوحة التصميم بتتعرّف من إعلان السجل نفسه، مش من علم واحد بس: علم fallback، أو ترخيص/كريدت
+        # بيقول إنها لوحة مصمّمة. البوّابة كانت بتقرا العلم بس، فسجل صحّيح (لوحة معلنة) كان بيسقط
+        # بـno_source_page — وبوّابة بيسقطها سجل سليم بتعلّم الناس يتجاهلوها.
+        declared = " ".join([str(img.get("license") or ""), str(img.get("credit") or "")]).lower()
+        is_plate = bool(img.get("fallback")) or bool(PLATE_WORDS.search(declared))
         # الملف نفسه لازم يكون موجود: الفحص كان بيتأكد من الميتاداتا والترخيص، وسايب ملف ناقص
         # يعدّي لحد ما الفحص اليومي يلاقيه.
         for w in (400, 800, 1200):
@@ -92,6 +100,13 @@ def main():
             if not os.path.exists(local):
                 rows.append((rec["slug"], "missing_file", os.path.basename(local)))
                 break
+        if is_plate:
+            # اللوحة مسموحة دايمًا، بس بشرط إنها تقول إنها لوحة مش صورة: الكريدت لازم ينفي إنها لقطة،
+            # وإلا تبقى صورة مجهولة المصدر بتتسمّى لوحة.
+            credit_l = (img.get("credit") or "").lower()
+            if not any(w in credit_l for w in ("ليست", "مش صورة", "لوحة", "تصميم", "not a photo", "plate")):
+                rows.append((rec["slug"], "plate_unlabelled", "declared plate whose credit does not say it is not a photo"))
+            continue
         must = [m.lower() for m in (rec.get("img_subject_must") or [])]
         page = (img.get("source_page") or "").strip()
         if img.get("generated"):
