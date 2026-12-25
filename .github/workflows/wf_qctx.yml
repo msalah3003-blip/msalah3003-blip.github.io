@@ -1,0 +1,96 @@
+# quote context: fill lead + meaning on the twelve records that had a bare quote
+name: quote context
+on:
+  push:
+    paths:
+      - '.github/workflows/wf_qctx.yml'
+  workflow_dispatch:
+permissions:
+  contents: write
+  actions: write
+jobs:
+  make:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Write the script and run it
+        run: |
+          {
+          echo 'IyEvdXNyL2Jpbi9lbnYgcHl0aG9uMwoiIiJGaWxsIHF1b3RlLmxlYWQgYW5kIHF1b3RlLm1lYW5pbmcgZm9yIHRoZSByZWNvcmRzIHRoYXQgaGF2ZSBhIHF1b3RlIHdpdGhvdXQgdGhlbS4KClR3ZWx2ZSByZWNvcmRzIGNhcnJpZWQgYSBxdW90ZSB3aXRoIG5vIGNvbnRleHQgYW5kIG5vIHBsYWluLWxhbmd1YWdlIG1lYW5pbmcsIHNvIHRoZQpwYWdlIGhhZCBubyA8ZGV0YWlscz4gZm9sZCBhbmQg'
+          echo 'dGhlIHJlYWRlciBnb3QgYSBiYXJlIHNlbnRlbmNlLiBFdmVyeSBsZWFkIGJlbG93IHNheXMKd2hlcmUgdGhlIHNlbnRlbmNlIHNpdHMgaW4gaXRzIG93biBzb3VyY2U7IGV2ZXJ5IG1lYW5pbmcgc2F5cyB3aGF0IGl0IG1lYW5zIGluIHBsYWluCkFyYWJpYy4gTm90aGluZyBoZXJlIGFkZHMgYSBmYWN0IHRoZSByZWNvcmQgZGlkIG5vdCBhbHJlYWR5IGNhcnJ5LgoKSWRlbXBvdGVudDogYSByZWNv'
+          echo 'cmQgdGhhdCBhbHJlYWR5IGhhcyBib3RoIGlzIGxlZnQgYWxvbmUuCiIiIgppbXBvcnQganNvbgppbXBvcnQgb3MKaW1wb3J0IHN5cwoKRURJVCA9ICJhbGEtcmFzLWJ1aWxkL2VkaXRvcmlhbCIKCkZJTEwgPSB7CiAgICAid2ZwLXllbWVuLW1hbG51dHJpdGlvbi1nZW5lcmF0aW9uIjogKAogICAgICAgICLYp9mE2LHZgtmFINiv2Ycg2LnZhNmJINmE2LPYp9mGINiz2YXYp9mG2KrYpyDYqti02KfY'
+          echo 'qtix2KfYrNiMINmG2KfYptio2Kkg2YXYr9mK2LEg2KjYsdmG2KfZhdisINin2YTYo9i62LDZitipINin2YTYudin2YTZhdmKINmB2Yog2KfZhNmK2YXZhtiMINmB2Yog2YXYr9in2K7ZhNipINi52YTZiSDZgtmG2KfYqSAiCiAgICAgICAgItin2YTZgtin2YfYsdipINin2YTYpdiu2KjYp9ix2YrYqdiMINmI2KjYqtmI2LXZgSDYqNmK2Ycg2K3Yp9mE2Kkg2KfZhNmG2LPYp9ihINmI2KfZhNij2LfZ'
+          echo 'gdin2YQg2YHZiiDYp9mE2KjZhNivLiIsCiAgICAgICAgItmK2LnZhtmKINin2YTZhdi02YPZhNipINmF2LQg2YbZgti1INij2YPZhCDYqNi02YPZhCDYudin2YXYjCDZhNmD2YbZh9inINio2KrYttix2Kgg2KfZhNmB2KbYp9iqINin2YTYo9i22LnZgSDYqtit2K/Zitiv2YvYpzog2KfZhNij2YUg2YjYp9mE2LfZgdmELiDZiNiv2Ycg2KfZhNmE2Yog2KjZitiu2YTZkdmKICIKICAgICAgICAi2KPY'
+          echo 'q9ix2YfYpyDZhdmF2KrYryDZhNiz2YbZitmGINi52YTZiSDYp9mE2YbZhdmIINmI2KfZhNiq2K3YtdmK2YTYjCDZhdi0INij2LLZhdipINmF2YjYs9mFINio2YrZhdixLiIsCiAgICApLAogICAgImFudGhyb3BpYy1zdG9jay1uYXNkYXEtMTAwLXNsaWRlIjogKAogICAgICAgICLYp9mE2KrZgtiv2YrYsSDYr9mHINmF2YYg2KjZhtmDINis2YrZhyDYqNmKINmF2YjYsdis2KfZhiDZgtio2YQg2KrZ'
+          echo 'htmB2YrYsCDYp9mE2KXYr9ix2KfYrNiMINmI2KfYqtmG2YLZhCDZgdmKINiq2YLYp9ix2YrYsSDZgdmG2KrZitmDINis2YrYqiDZiNio2YbZg9ixINmG2YrZiNiy2Iwg2YjYqNmK2K3Ys9ioICIKICAgICAgICAi2K3YrNmFINin2YTYtNix2KfYoSDYp9mE2YTZiiDYqNiq2LnZhdmE2Ycg2KfZhNi12YbYp9iv2YrZgiDYp9mE2YTZiiDYqNiq2KrYqNi5INin2YTZhdik2LTYsS4iLAogICAgICAgICLZ'
+          echo 'iti52YbZiiDYrNiy2KEg2YPYqNmK2LEg2YXZhiDYp9mE2LfZhNioINi52YTZiSDYp9mE2LPZh9mFINmD2KfZhiDZhdi52LHZiNmBINmI2YXYrdiz2YjYqCDZgtio2YQg2KfZhNil2K/Ysdin2KzYjCDZgdmE2YXYpyDYp9mE2KXYr9ix2KfYrCDYp9iq2YbZgdiwINmF2KjZgtin2LQg2YHZiiDZhdmB2KfYrNij2KkgIgogICAgICAgICLYqtix2YHYuSDYp9mE2LPYudixIOKAlCDZiNin2YTZhNmKINit'
+          echo '2LXZhCDYpdmGINin2YTYs9mH2YUg2YbYstmEINio2LnYr9mH2KcuIiwKICAgICksCiAgICAicm9ibG94LWZ0Yy1jaGlsZC1zYWZldHktbGF3c3VpdCI6ICgKICAgICAgICAi2KfZhNis2YXZhNipINiv2Yog2YfZiiDZgtmE2Kgg2LTZg9mI2Ykg2YTYrNmG2Kkg2KfZhNiq2KzYp9ix2Kkg2KfZhNmB2YrYr9ix2KfZhNmK2Kkg2YHZiiDYp9mE2K/YudmI2Ykg2KfZhNmE2Yog2LHZgdi52KrZh9inINmF'
+          echo '2Lkg2YjZhNin2YrYqtmKINmK2YjYqtinINmI2KjZhtiz2YTZgdin2YbZitinINij2YXYp9mFICIKICAgICAgICAi2YXYrdmD2YXYqSDZgdmK2K/Ysdin2YTZitipINmB2Yog2YrZiNiq2KcuIiwKICAgICAgICAi2YrYudmG2Yog2KfZhNi02LHZg9ipINio2KrYrdmF2Yog2KzYstihINmF2YYg2KfZhNmF2YbYtdipIOKAlCDYp9mE2YbYtSDigJQg2YjYs9in2YrYqNipINin2YTYrNiy2KEg2KfZhNiq'
+          echo '2KfZhtmKINmF2YHYqtmI2K0uINmI2KfZhNiv2LnZiNmJINio2KrZgtmI2YQg2KXZhiDYp9mE2KzYstihINin2YTZhdmB2KrZiNitICIKICAgICAgICAi2YPZgdin2YrYqSDYpdmGINi32YHZhCDZiti02KfYsdmDINmF2LnZhNmI2YXYp9iq2Ycg2KfZhNi02K7YtdmK2Kkg2YXZhiDYutmK2LEg2LnZhNmFINij2YfZhNmH2Iwg2YjYr9mHINin2YTZhNmKINio2YrYqtit2KfYs9ioINi52YTZitmHINin'
+          echo '2YTYo9mH2YQuIiwKICAgICksCiAgICAic2lzaS1lbmQtZXZlbmluZy1zY2hvb2wtc2hpZnRzLTIwMjkiOiAoCiAgICAgICAgItin2YTYqtmI2KzZitmHINis2Ycg2YHZiiDYp9is2KrZhdin2Lkg2YXYuSDZiNiy2YrYsSDYp9mE2KrYsdio2YrYqSDZiNin2YTYqti52YTZitmFINmF2K3ZhdivINi52KjYryDYp9mE2YTYt9mK2YEg2YjZgtmK2KfYr9in2Kog2KfZhNiq2K7Yt9mK2Lcg2KfZhNi52YXY'
+          echo 'sdin2YbZiiDZiNin2YTZh9mK2KbYqSAiCiAgICAgICAgItin2YTZh9mG2K/Ys9mK2KnYjCDZiNmG2YLZhNiq2Ycg2YrZiNmE2YrZiCDZiNio2LHZhNmF2KfZhtmKINmI2KfZhNmG2YfYp9ixLiIsCiAgICAgICAgItmD2YTZhdipIMKr2KrYr9ix2YrYrNmK2YvYp8K7INmH2Yog2KfZhNmF2YfZhdipOiDZhdi0INmC2LHYp9ixINio2YrZiNmC2YEg2KfZhNmB2KrYsdin2Kog2KfZhNmF2LPYp9im2YrY'
+          echo 'qSDYqNmD2LHYqdiMINmE2YPZhiDYrNiv2YjZhCDYqNmK2YXYtNmKINmF2LHYrdmE2Kkg2YjYsdinINmF2LHYrdmE2Kkg2YTYrdivICIKICAgICAgICAiMjAyOS4g2YjYp9mE2KfYrtiq2KjYp9ixINin2YTYrdmC2YrZgtmKINmF2LQg2KfZhNiq2YjYrNmK2YfYjCDZh9mIINi52K/YryDYp9mE2YHYtdmI2YQg2KfZhNmE2Yog2YfYqtiq2KjZhtmKINi52LTYp9mGINin2YTZhdiv2LHYs9ipINiq2LPY'
+          echo 'qtmC2KjZhCDYt9mE2KfYqNmH2Kcg2YHZiiDZgdiq2LHYqSDZiNin2K3Yr9ipLiIsCiAgICApLAogICAgImdpemEtem9vLW9ybWFuLXRvdXJpc20tcGxhbiI6ICgKICAgICAgICAi2KfZhNis2YXZhNipINiv2Yog2YXZhiDYqNmK2KfZhiDYtNix2YPYqSDCq9it2K/Yp9im2YLCuyDYp9mE2YTZiiDYqNiq2KrZiNmE2Ykg2KrYt9mI2YrYsSDYp9mE2KzZhtmK2YbYqSDZiNil2K/Yp9ix2KrZh9inINmI'
+          echo '2KrYtNi62YrZhNmH2KfYjCDZiNin2KrZhtmC2YTYqiDZgdmKINmF2LXYsdin2YjZiiAiCiAgICAgICAgItmI2KfZhNmK2YjZhSDYp9mE2LPYp9io2LkuIiwKICAgICAgICAi2KfZhNiu2LfYqSDZhdi0INiq2LfZiNmK2LEg2KzZhtmK2YbYqSDZhNmE2LLZiNin2LEg2KfZhNmF2K3ZhNmK2YrZhtiMINmE2YPZhiDYpdiv2K7Yp9mE2YfYpyDZgdmKINmF2LPYp9ixINin2YTYs9in2KbYrSDYp9mE2KPY'
+          echo 'rNmG2KjZiiDYp9mE2YTZiiDYqNmK2LLZiNixINin2YTYo9mH2LHYp9mF2KfYqiAiCiAgICAgICAgItmI2KfZhNmF2KrYrdmBINin2YTZhdi12LHZiiDYp9mE2YPYqNmK2LEuINmI2K/ZhyDZhdi0INiq2LHZhdmK2YUg2KjYs9iMINiv2Ycg2YHZhtin2K/ZgiDZiNiu2K/Zhdin2Kog2YjYqNix2KfZhdisINiz2YrYp9it2YrYqS4iLAogICAgKSwKICAgICJ3YXJhcS1haS1zYWZldHktdmlkZW9zLWVn'
+          echo 'eXB0IjogKAogICAgICAgICLYp9mE2KrZgtmK2YrZhSDYr9mHINmF2YYg2K7YqNix2KfYoSDYqtit2K/Yq9mI2Kcg2YTYs9mD2KfZiiDZhtmK2YjYsiDYudix2KjZitipINi52YYg2K3Yp9iv2Ksg2KfZhNmI2LHYp9mCINmI2K3ZhdmE2KfYqiDYp9mE2KrZiNi52YrYqSDYp9mE2YTZiiDYp9iq2LnZhdmE2Kog2KjYudiv2Ycg2KjZgdmK2K/ZitmI2YfYp9iqICIKICAgICAgICAi2YXZiNmE2ZHYr9ip'
+          echo 'INio2KfZhNiw2YPYp9ihINin2YTYp9i12LfZhtin2LnZii4iLAogICAgICAgICLZiti52YbZiiDYp9mE2YHZitiv2YrZiCDYqNmK2LrZitmR2LEg2YjYudmKINin2YTYs9mI2KfZgtiMINmE2YPZhtmHINmF2LQg2KjZiti62YrZkdixINin2YTYt9ix2YrZgiDZhtmB2LPZhy4g2YTZiCDYp9mE2LfYsdmK2YIg2YHZitmHINi52YrYqCDZh9mG2K/Ys9mK2Iwg2KfZhNiq2YjYudmK2Kkg2KjYqtmC2YTZ'
+          echo 'hCAiCiAgICAgICAgItin2K3YqtmF2KfZhCDYp9mE2K3Yp9iv2Ksg2YjZhdi0INio2KrZhdmG2LnZhy4iLAogICAgKSwKICAgICJtdXNrLXNwYWNleC0yLThiLXRydW1wLWFjY291bnRzIjogKAogICAgICAgICLYp9mE2KzZhdmE2Kkg2K/ZiiDZhdmGINiq2LrYt9mK2Kkg2KXYsdmFINmG2YrZiNiyINmE2KjYr9in2YrYqSDYqtmG2YHZitiwINin2YTYqti52YfYr9iMINmI2KjYqtmI2LXZgSDZhdi1'
+          echo '2K/YsSDYp9mE2LPZh9mF2YrZhiDYp9mE2YTZiiDYqNmK2KrYrdi32YjYpyDZgdmKINmD2YQg2K3Ys9in2Kgg2YXYpNmH2YQuIiwKICAgICAgICAi2YrYudmG2Yog2KfZhNmB2YTZiNizINmF2LQg2YXZhiDZhdmK2LLYp9mG2YrYqSDYp9mE2K3Zg9mI2YXYqTog2LPZh9mFINmF2YYg2KfZhNi02LHZg9ipINmI2LPZh9mFINmF2YYg2YXYp9iz2YMg2LTYrti12YrZi9inLiDZiNiv2Ycg2KfZhNmE2Yog'
+          echo '2KjZitiu2YTZkdmKINmC2YrZhdipINin2YTYqti52YfYryAiCiAgICAgICAgItmF2LHYqtio2LfYqSDYqNiz2LnYsSDYs9mH2YUg2LPYqNmK2LMg2KXZg9iz2Iwg2KfZhNmE2Yog2KjZitiq2LrZitixLiIsCiAgICApLAogICAgImFsZXhhbmRyaWEtYWktaGVyaXRhZ2UtZm9ydW0iOiAoCiAgICAgICAgItin2YTYrNmF2YTYqSDYr9mKINmF2YYg2YPZhNmF2Kkg2YHZiiDZhdmG2KrYr9mJINin2YTY'
+          echo 'sNmD2KfYoSDYp9mE2KfYtdi32YbYp9i52Yog2YjYp9mE2KvZgtin2YHYqSDZiNin2YTYudmE2YjZhSDYqNmF2YPYqtio2Kkg2KfZhNil2LPZg9mG2K/YsdmK2KnYjCDYp9mE2YTZiiDZhti42ZHZhdmHINmC2LfYp9i5INin2YTYqNit2KsgIgogICAgICAgICLYp9mE2KPZg9in2K/ZitmF2Yog2KjYp9mE2LTYsdin2YPYqSDZhdi5INmF2KzZhNizINio2K3ZiNirINin2YTYq9mC2KfZgdipINmI2KfZ'
+          echo 'hNmF2LnYsdmB2KnYjCDZiNmG2YLZhNiq2YfYpyDZhdi12LHYp9mI2YouIiwKICAgICAgICAi2KfZhNmF2LnZhtmJINin2YTYudmF2YTZiiDYpdmGINiq2YjYtdmK2KfYqiDYp9mE2YXZhtiq2K/ZiSDigJQg2YXZitir2KfZgiDYpdi52YTYp9mF2Yog2YjYpdi32KfYsSDYo9iu2YTYp9mC2Yog2YjZhdmG2LXYqSDYqtit2YLZgiDigJQg2KjYqtmB2KrYsdi2INil2YYg2KfZhNij2K/Yp9ipINmF2YjY'
+          echo 'rNmI2K/YqSAiCiAgICAgICAgItmI2KfZhNmE2Yog2YbYp9mC2LUg2YfZiCDYp9mE2YLZiNin2LnYryDZiNin2YTZg9mI2KfYr9ixINin2YTZhNmKINio2KrYs9iq2K7Yr9mF2YfYpy4g2KfZhNmF2YbYqtiv2Ykg2LHZgdi5INin2YTYqtmI2LXZitin2KrYjCDZiNin2YTYqtmG2YHZitiwINmE2LPZhyDZhdi0INmI2KfYttitLiIsCiAgICApLAogICAgImdvb2dsZS1mdGMtc2Nob29scy1haS10b2dn'
+          echo 'bGUiOiAoCiAgICAgICAgItin2YTYrNmF2YTYqSDYr9mKINmF2YYg2KrZgdin2LXZitmEINin2YTYqtiz2YjZitipINin2YTZhdmC2KrYsdit2Kkg2YXYuSDZhNis2YbYqSDYp9mE2KrYrNin2LHYqSDYp9mE2YHZitiv2LHYp9mE2YrYqdiMINmI2KjYqtmI2LXZgSDYp9mE2KfZhNiq2LLYp9mFINin2YTZhNmKINio2YrYrti1INin2YTYqNit2KsgIgogICAgICAgICLZhtmB2LPZhyDZhdi0INit2LPY'
+          echo 'p9ioINin2YTZhdiv2LHYs9ipINio2LMuIiwKICAgICAgICAi2YrYudmG2Yog2KfZhNmF2K/Ysdiz2Kkg2KPZiCDZiNmE2Yog2KfZhNij2YXYsSDZh9mK2YLYr9ixINmK2LTZitmEINij2K/ZiNin2Kog2KfZhNiw2YPYp9ihINin2YTYp9i12LfZhtin2LnZiiDZhdmGINin2YTYqNit2KvYjCDZhdi0INio2LMg2YrZgtmB2YTZh9inINis2YjZhyDYp9mE2K3Ys9in2KguINmI2K/ZhyAiCiAgICAgICAg'
+          echo 'Itin2LnYqtix2KfZgSDYpdmGINin2YTZhNmKINmD2KfZhiDZhdmB2LHZiNi2INi52YTZiSDYp9mE2YXYr9in2LHYsyDZhdmGINi62YrYsSDYp9iu2KrZitin2LEg2KjZgtmJINin2K7YqtmK2KfYsdmKLiIsCiAgICApLAogICAgIm9wZW5haS1jb2RleC1yZXNlYXJjaGVyLWRlY2lzaW9ucyI6ICgKICAgICAgICAi2KfZhNmG2KrZitis2Kkg2K/ZiiDZhdmGINin2LPYqti32YTYp9i5INiv2KfYrtmE'
+          echo '2Yog2YHZiiDYo9mI2KjZhiDYpdmK2Ycu2KLZiiDYudmE2YkgOTQg2KjYp9it2KvZi9inINmINTQwINiz2KTYp9mE2YvYp9iMINmI2KjYqtmC2YrYsyDZgtiv2LHYqtmH2YUg2LnZhNmJINiq2K3Yr9mK2K8g2YLYsdin2LHYp9iqICIKICAgICAgICAiwqvZg9mI2K/ZitmD2LPCuyDYp9mE2YTZiiDZiNi12YHZiNmH2Kcg2KjYo9mG2YfYpyDYp9mE2KPZh9mFLiIsCiAgICAgICAgItmK2LnZhtmKIDUx'
+          echo 'JSDYpdis2KfYqNipINi12K3Zitit2Kkg2YXZgtin2KjZhCAzMyUg2YTZhNiq2K7ZhdmK2YYg2KfZhNi52LTZiNin2KbZijog2KPYrdiz2YYg2YXZhiDYp9mE2LXYr9mB2KnYjCDYqNizINmF2LQg2YPZgdin2YrYqSDZhNmF2Kcg2KfZhNmC2LHYp9ixINio2YrYrti1INiq2LXZhdmK2YUgIgogICAgICAgICLYqtis2LHYqNipLiDZiNin2YTYo9iu2LfYsSDYpdmGINi52K/YryDYp9mE2YLYsdin2LHY'
+          echo 'p9iqINin2YTZhNmKINio2KrYp9iu2K/Zh9inINin2YTYo9iv2KfYqSDYstin2K8gMTYg2LbYudmBINmB2Yog2YbZgdizINin2YTZgdiq2LHYqS4iLAogICAgKSwKICAgICJyYW1wLTNiLXJvdW5kLTc4Yi12YWx1YXRpb24iOiAoCiAgICAgICAgItin2YTYs9ik2KfZhCDYr9mHINmF2YYg2KrYrdmE2YrZhCBVbml0ZS5BSSDZhNmE2KzZiNmE2KnYjCDZiNio2YrYrti1INin2YTZgdix2YIg2KjZitmG'
+          echo 'INmD2YHYp9ih2Kkg2KfZhNiw2YPYp9ihINin2YTYp9i12LfZhtin2LnZiiDYrNmI2Ycg2KfZhNi02LHZg9ipINmI2YPZgdin2KHYqtmHINmE2YXYpyAiCiAgICAgICAgItiq2KrYqNin2Lkg2YTZhNi52YXZitmELiIsCiAgICAgICAgItmK2LnZhtmKINmF2YPYp9iz2Kgg2KfZhNmD2YHYp9ih2Kkg2KfZhNmE2YogUmFtcCDYrdmC2YLYqtmH2Kcg2YHZiiDYudmF2YTZitin2KrZh9inINin2YTYr9in'
+          echo '2K7ZhNmK2Kkg2YfZiiDYo9iz2KfYsyDYqtmC2YrZitmFIDc4INmF2YTZitin2LEuINmE2Ygg2KfZhNi52YXZhNin2KEg2YXYpyDYtNin2YHZiNi0ICIKICAgICAgICAi2YbZgdizINin2YTZhdmD2LPYqCDYudmG2K/Zh9mF2Iwg2KfZhNiz2LnYsSDZhdio2YbZiiDYudmE2Ykg2YjYudivINmF2LQg2LnZhNmJINmG2KrZitis2Kkg2YXYqtmD2LHYsdipLiIsCiAgICApLAogICAgInN0YXJzaGlwLWZs'
+          echo 'aWdodC0xNi1zaGlwLWNhdGNoIjogKAogICAgICAgICLYp9mE2KzZhdmE2Kkg2K/ZiiDZhdmGINiq2LrYt9mK2KkgU3BhY2UuY29tINmE2YTYsdit2YTYqSAxNtiMINmI2KjYqtmI2LXZgSDYp9iz2KrYudin2K/YqSDYp9mE2YXYudiy2LIg2YLYqNmEINmF2K3Yp9mI2YTYqSDYp9mE2KrZgtin2Lcg2KfZhNmF2LHZg9io2Kkg2KfZhNi52YTZitinLiIsCiAgICAgICAgItmK2LnZhtmKINin2YTZhti1'
+          echo 'INin2YTYo9mI2YQg2YXZhiDYp9mE2YXZh9mF2Kkg2YbYrNit2Iwg2YjYp9mE2YbYtSDYp9mE2KrYp9mG2Yog4oCUINin2LPYqti52KfYr9ipINin2YTZhdix2YPYqNipINmG2YHYs9mH2Kcg4oCUINmH2Ygg2KfZhNmE2Yog2KjZitit2K/YryDYpdmGINin2YTYtdin2LHZiNiuINio2YLZiSAiCiAgICAgICAgItmC2KfYqNmEINmE2KXYudin2K/YqSDYp9mE2KfYs9iq2K7Yr9in2YUg2KjYp9mE2YPY'
+          echo 'p9mF2YTYjCDZiNiv2Ycg2KfZhNmE2Yog2KjZiti62YrZkdixINiq2YPZhNmB2Kkg2KfZhNmD2YrZhNmIINmE2YTZhdiv2KfYsS4iLAogICAgKSwKfQoKCmRlZiBtYWluKCk6CiAgICBkb25lID0gc2tpcHBlZCA9IG1pc3NpbmcgPSAwCiAgICBmb3Igc2x1ZywgKGxlYWQsIG1lYW5pbmcpIGluIEZJTEwuaXRlbXMoKToKICAgICAgICBwYXRoID0gb3MucGF0aC5qb2luKEVESVQsIHNsdWcgKyAiLmpz'
+          echo 'b24iKQogICAgICAgIGlmIG5vdCBvcy5wYXRoLmV4aXN0cyhwYXRoKToKICAgICAgICAgICAgcHJpbnQoIjo6d2FybmluZzo6JXMgbm90IGZvdW5kIiAlIHBhdGgpCiAgICAgICAgICAgIG1pc3NpbmcgKz0gMQogICAgICAgICAgICBjb250aW51ZQogICAgICAgIGQgPSBqc29uLmxvYWQob3BlbihwYXRoLCBlbmNvZGluZz0idXRmLTgiKSkKICAgICAgICBpZiBpc2luc3RhbmNlKGQsIGxpc3QpOgog'
+          echo 'ICAgICAgICAgICBkID0gZFswXSBpZiBkIGVsc2Uge30KICAgICAgICBxID0gKChkLmdldCgibGFuZ3MiKSBvciB7fSkuZ2V0KCJhciIpIG9yIHt9KS5nZXQoInF1b3RlIikKICAgICAgICBpZiBub3QgcToKICAgICAgICAgICAgcHJpbnQoIjo6d2FybmluZzo6JXMgaGFzIG5vIHF1b3RlIiAlIHNsdWcpCiAgICAgICAgICAgIG1pc3NpbmcgKz0gMQogICAgICAgICAgICBjb250aW51ZQogICAgICAg'
+          echo 'IGlmIHEuZ2V0KCJsZWFkIikgYW5kIHEuZ2V0KCJtZWFuaW5nIik6CiAgICAgICAgICAgIHNraXBwZWQgKz0gMQogICAgICAgICAgICBjb250aW51ZQogICAgICAgIHFbImxlYWQiXSA9IGxlYWQKICAgICAgICBxWyJtZWFuaW5nIl0gPSBtZWFuaW5nCiAgICAgICAgd2l0aCBvcGVuKHBhdGgsICJ3IiwgZW5jb2Rpbmc9InV0Zi04IikgYXMgZjoKICAgICAgICAgICAganNvbi5kdW1wKGQsIGYsIGVu'
+          echo 'c3VyZV9hc2NpaT1GYWxzZSwgaW5kZW50PTIpCiAgICAgICAgICAgIGYud3JpdGUoIlxuIikKICAgICAgICBkb25lICs9IDEKICAgICAgICBwcmludCgiZmlsbGVkICVzIChsZWFkICVkIGNoYXJzLCBtZWFuaW5nICVkIGNoYXJzKSIgJSAoc2x1ZywgbGVuKGxlYWQpLCBsZW4obWVhbmluZykpKQogICAgcHJpbnQoImZpbGxlZD0lZCBza2lwcGVkPSVkIG1pc3Npbmc9JWQiICUgKGRvbmUsIHNraXBw'
+          echo 'ZWQsIG1pc3NpbmcpKQogICAgaWYgbWlzc2luZzoKICAgICAgICBwcmludCgiOjplcnJvcjo6JWQgcmVjb3JkcyBjb3VsZCBub3QgYmUgZmlsbGVkIiAlIG1pc3NpbmcpCiAgICAgICAgcmV0dXJuIDEKICAgIHJldHVybiAwCgoKaWYgX19uYW1lX18gPT0gIl9fbWFpbl9fIjoKICAgIHN5cy5leGl0KG1haW4oKSkK'
+          } | base64 -d > .github/fill_quote_context.py
+          python3 .github/fill_quote_context.py
+      - name: Commit
+        run: |
+          set -euo pipefail
+          git config user.name "ala-ras-kol-daqiqa"
+          git config user.email "actions@users.noreply.github.com"
+          git add .github/fill_quote_context.py ala-ras-build/editorial
+          if git diff --cached --quiet; then echo "nothing to commit"; exit 0; fi
+          git commit -m "[news-property][news-property] quotes: lead and meaning on the twelve bare quotes"
+          pushed=no
+          for i in 1 2 3 4 5; do
+            git fetch origin main
+            git rebase origin/main || { git rebase --abort || true; sleep 5; continue; }
+            if git push origin HEAD:main; then pushed=yes; break; fi
+            sleep 8
+          done
+          [ "$pushed" = "yes" ] || { echo "::error::push failed"; exit 1; }
+          git log -1 --format='%H %s'
+      - name: Dispatch the build
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -e
+          sleep 5
+          curl -sS -X POST -H "Authorization: Bearer $GH_TOKEN" -H "Accept: application/vnd.github+json" \
+            "https://api.github.com/repos/${{ github.repository }}/actions/workflows/ala-ras-kol-daqiqa.yml/dispatches" \
+            -d '{"ref":"main"}' -w "\nbuild dispatch %{http_code}\n"
+      - name: Wait, then dispatch the deploy
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -e
+          sleep 280
+          curl -sS -X POST -H "Authorization: Bearer $GH_TOKEN" -H "Accept: application/vnd.github+json" \
+            "https://api.github.com/repos/${{ github.repository }}/actions/workflows/pages.yml/dispatches" \
+            -d '{"ref":"main"}' -w "\npages dispatch %{http_code}\n"
