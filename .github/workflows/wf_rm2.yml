@@ -1,0 +1,58 @@
+# retry: remove the shadowed english-bel-arabiyy copy and append the L-009 lock line.
+# The first attempt (wf_lock_rm.yml) committed its own workflow file but never landed its commit;
+# this repo takes a commit every few seconds, so the push loop gets more attempts and longer waits.
+name: rm shadowed copy retry
+on:
+  push:
+    paths:
+      - '.github/workflows/wf_rm2.yml'
+  workflow_dispatch:
+permissions:
+  contents: write
+  actions: write
+jobs:
+  rm:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Remove the tree and append the lock line
+        run: |
+          set -uo pipefail
+          if grep -q 'L-009' coordination/LOCKS.md; then echo "lock line already there"; else
+            printf '%s\n' '| L-009 | REPO-19 english-bel-arabiyy | agent-01MAF4N09QRP0YYR0RX94ECTFT | 2026-12-25 16:00 | مستمر | مسح كود الإعلانات من ١٠ صفحات + إجابة أول شاشة + لينك القناة (قرار main 15:58) |' >> coordination/LOCKS.md
+          fi
+          if [ -d english-bel-arabiyy ]; then
+            echo "files: $(find english-bel-arabiyy -type f | wc -l)"
+            git rm -r --quiet english-bel-arabiyy
+          else
+            echo "already gone"
+          fi
+          git status --short | head -20
+      - name: Commit and push with a long retry
+        run: |
+          set -uo pipefail
+          git config user.name "ala-ras-kol-daqiqa"
+          git config user.email "actions@users.noreply.github.com"
+          git add -A
+          if git diff --cached --quiet; then echo "nothing staged"; exit 0; fi
+          git commit -m "[news-property][coordination] L-009 on REPO-19 + remove the shadowed english copy"
+          for i in $(seq 1 12); do
+            git fetch -q origin main
+            if git rebase origin/main >/dev/null 2>&1; then
+              if git push origin HEAD:main; then echo "pushed on attempt $i"; git log -1 --format='%H %s'; exit 0; fi
+            else
+              git rebase --abort >/dev/null 2>&1 || true
+            fi
+            sleep 10
+          done
+          echo "::error::push failed after 12 attempts"
+          exit 1
+      - name: Dispatch the deploy
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          curl -sS -X POST -H "Authorization: Bearer $GH_TOKEN" -H "Accept: application/vnd.github+json" \
+            "https://api.github.com/repos/${{ github.repository }}/actions/workflows/pages.yml/dispatches" \
+            -d '{"ref":"main"}' -w "\npages dispatch %{http_code}\n" || true
