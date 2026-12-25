@@ -101,7 +101,7 @@
 
 | وكيل · agent | ملف/مسار · path | بدأ · since | بيعمل إيه · doing |
 |---|---|---|---|
-| — | — | — | مفيش أقفال دلوقتي · none right now |
+| publish | Blogger theme + four post labels | 2026-12-25T06:40Z | backup verified; canonical test in progress |
 
 **الأدوار · roles:** `content` · `publish` · `ads` · `monitor` — الأدوار بس اللي تتكتب هنا، مش أسماء داخلية ولا IDs.
 *Roles only: content, publish, ads, monitor. No internal names or IDs.*
