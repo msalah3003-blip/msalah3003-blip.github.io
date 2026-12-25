@@ -356,6 +356,26 @@ def enrich(payload):
         it["page_exists"] = bool(page)
         it["page_slug"] = page
         it["page_url"] = ("https://msalah3003-blip.github.io/ala-ras-kol-daqiqa/%s/" % page) if page else None
+    # --- when the world first published it, and whether that is new ---------------------------------
+    # 25 Dec, P-003 from the competitor agent: the feed read as if a story were new because the engine
+    # had only just seen it. first_seen and runs say when WE met the story, never when the world did.
+    # first_published is the earliest publication date we can actually see (the outlet's own page date
+    # or the earliest feed pubDate), and freshness is decided from it alone: new under 48 hours, stale
+    # at or past it, and unverified when there is no date at all - an undated story is not new, and
+    # saying so is better than a number nobody can stand behind.
+    STALE_HOURS = float(os.environ.get("FEED_STALE_HOURS") or 48)
+    freshness_counts = {"new": 0, "stale": 0, "unverified": 0}
+    for it in items:
+        it["first_published"] = it.get("first_public_at")
+        age = it.get("story_age_hours")
+        if it.get("first_published") is None:
+            it["freshness"] = "unverified"
+        elif age is not None and age > STALE_HOURS:
+            it["freshness"] = "stale"
+        else:
+            it["freshness"] = "new"
+        freshness_counts[it["freshness"]] += 1
+
     # --- which candidates are ready to be built, and why the rest are not -----------------------------
     # 25 Dec: the feed carried 47 stories and one of them had a page. The site line asked for an order
     # to work in and a reason per row, so the reason is measured from facts the engine already holds -
@@ -366,8 +386,9 @@ def enrich(payload):
             return "duplicate-check"
         if it.get("needs_new_site"):
             return "no-property"
-        age = it.get("story_age_hours")
-        if age is not None and age > FRESH_HOURS:
+        if it.get("freshness") == "unverified":
+            return "unverified-date"
+        if it.get("freshness") == "stale":
             return "old"
         if int(it.get("outlet_count") or 0) <= 1:
             return "single-source"
@@ -378,6 +399,7 @@ def enrich(payload):
 
     def rank_key(it):
         return (0 if it.get("why_not") == "ready" else 1,
+                0 if it.get("freshness") == "new" else 1,
                 -(float(it.get("score") or 0)),
                 -(int(it.get("outlet_count") or 0)),
                 it.get("story_age_hours") if it.get("story_age_hours") is not None else 0.0)
@@ -433,6 +455,7 @@ def enrich(payload):
         "pages": page_counts,
         "candidates": {"ready": why_counts.get("ready", 0), "open": len(open_candidates),
                        "why_not": why_counts},
+        "freshness": freshness_counts,
     }
     payload["feed_enrichment"] = summary
     print("enriched %(items)d items: published_at %(with_published_at)d, story_first_seen "
