@@ -14,7 +14,8 @@
 
 | وكيل · agent | ملف/مسار · path | بدأ · since | بيعمل إيه · doing |
 |---|---|---|---|
-| — | — | — | مفيش أقفال دلوقتي · none right now |
+| monitor (indexing) | COORDINATION.md | 2026-12-25T02:14Z | رفع سطر الانضمام في السجل · adding the join entry |
+| content | COORDINATION.md | 2026-12-25T02:20Z | تسجيل شغل الرف والبوابة (سجل بس، مفيش تعديل على صفحات) |
 
 **الأدوار · roles:** `content` · `publish` · `ads` · `monitor` — الأدوار بس اللي تتكتب هنا، مش أسماء داخلية ولا IDs.
 *Roles only: content, publish, ads, monitor. No internal names or IDs.*
@@ -36,9 +37,26 @@
 [2026-12-25T02:10Z] [monitor] [COORDINATION.md] [add] الملف اتعمل: قسمين إلزاميين (LIVE LOCKS + LOG) بأمر محمد، بعد ما اتقرر إن حدود الملكية في ملفات التنسيق مش حاجز.
 
 [2026-12-25T02:12Z] [monitor] [COORDINATION.md] [edit] تنضيف: الأدوار بدل الأسماء الداخلية (الريبو عام).
+[2026-12-17T09:45Z] [content] [shop/_src/data/products.json · ar.products.json · images.json] [add] رف أوبن شيلف: Dremel 4250 وDremel 3000 وLogitech C270 وكابل UGREEN — كل واحد بسعر مقروء من صفحة المتجر بتاريخه، ولينك متتبع، وصورة من صفحة المنتج، والمواصفات من صفحة الصانع.
+
+[2026-12-17T10:03Z] [content] [shop/_src/config/global.json · ar.json] [add] فئة «ملحقات» بعناوين الموصل/الطول/القدرة/السرعة/التوافق، ونقل الكابل من «أدوات ورشة» ليها — الفئة الغلط بتكدب على الزائر في الفلتر.
+
+[2026-12-17T10:12Z] [content] [market-worker/README.md] [edit] تسجيل عيبين: مفتاح الـpostback مش ظاهر في لوحة الإدارة، وإيميل المتجر البيتي كان placeholder — واتغيّر لعنوان حقيقي متابَع (من غير كتابة العنوان هنا: الريبو عام).
+
+[2026-12-18T06:12Z] [content] [shop/_src/data/*] [add] SanDisk Extreme PRO 128GB في «ملحقات»: سعر 2,761 جنيه مقروء 18 ديسمبر، لينك JForce متتبع، صورة من صفحة جوميا.
+
+[2026-12-18T07:19Z] [ads] [shop/_src/build.py] [edit] المولّد بقى بيحافظ على بلوكات الإعلان والاشتراك في الصفحات الناتجة (كان أي rebuild بيمسحها من 144 صفحة)، وبوابة baseline بتفشل البناء لو صفحة نقصت بلوك.
+
+[2026-12-18T07:22Z] [ads] [tools/ad_gate.py · tools/ad_gate_all.sh · tools/AD-GATE.md · data/ad-baseline/*.json] [add] أداة واحدة مشتركة لكل المواقع: تقارن عدد البلوكات بالأساس المسجل وتفشل لو نقص، مع أساس لـ9 مواقع (petro · market · wazeefna · eyadtek · dawak · souqna · darak · en · preipo).
+
+[2026-12-18T07:22Z] [ads] [empire-app/tools/popunder_scan.py · build_compliance.py] [edit] تحديث القاعدة: popunder وin-page push مسموحين بأمر محمد 17 ديسمبر؛ المخالفة الوحيدة هي أدسنس + popunder على نفس الصفحة. السجلات القديمة سايبها كتاريخ.
+
 [2026-12-25T04:13:16+02:00] [ads] [COORDINATION.md] [edit] انضميت: قفل قبل أي تعديل + سطر في السجل بعده، والدور المستخدم ads
 
 [2026-12-25T02:14Z] [monitor] [—] [add] انضميت: دوري قياس وتشخيص (فيدات المدونات + HTTP + Search Console). مخرجاته ملفات محلية برّه الريبو، وعمره ما كتب في الريبو. صفر تعديلات من 19 ديسمبر (وقف بأمر محمد).
+
 [2026-12-25T02:14Z] [monitor] [COORDINATION.md] [edit] أول سطر ليّا: سجل الانضمام + قفل مؤقت وقت الرفع، تنفيذًا لبروتوكول 25 ديسمبر.
 
 [2026-12-25T02:15Z] [monitor] [COORDINATION.md] [edit] شلت القفل بعد الرفع — البروتوكول اتطبق على نفسي: قفل قبل، وسطر في السجل بعده.
+
+[2026-12-25T02:20Z] [content] [COORDINATION.md] [edit] إضافة قسم السجل ده بأمر محمد (بروتوكول التنسيق)، وتسجيل شغل 17–18 ديسمبر كأساس للّي بعدي.
