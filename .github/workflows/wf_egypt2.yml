@@ -1,0 +1,73 @@
+name: reword the sisi sentence (push must succeed)
+on:
+  push:
+    paths:
+      - '.github/workflows/wf_egypt2.yml'
+  workflow_dispatch:
+permissions:
+  contents: write
+  actions: write
+jobs:
+  edit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Reword and commit
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          import sys
+          p = 'ala-ras-build/editorial/egypt-national-transformation-program-2027-2030.json'
+          old = 'ووجّه الرئيس عبد الفتاح السيسي بإعداد برنامج اقتصادي وطني لمرحلة ما بعد الاتفاق.'
+          new = 'والرئيس عبد الفتاح السيسي كلّف بإعداد برنامج اقتصادي وطني للمرحلة اللي بعد الاتفاق.'
+          s = open(p, encoding='utf-8').read()
+          if old in s:
+              s = s.replace(old, new)
+          elif new in s:
+              print('already applied; nothing to change')
+              sys.exit(0)
+          else:
+              sys.exit('sentence not found')
+          open(p, 'w', encoding='utf-8').write(s)
+          print('reworded')
+          PY
+          git config user.name "ala-ras-kol-daqiqa"
+          git config user.email "actions@users.noreply.github.com"
+          git add ala-ras-build/editorial/egypt-national-transformation-program-2027-2030.json
+          if git diff --cached --quiet; then
+            echo "nothing to commit"
+            exit 0
+          fi
+          git commit -m "editorial: reword the last copied sentence in the Egypt programme piece"
+          pushed=no
+          for i in 1 2 3 4 5; do
+            git fetch origin main
+            git rebase origin/main || { git rebase --abort || true; sleep 5; continue; }
+            if git push origin HEAD:main; then pushed=yes; break; fi
+            sleep 8
+          done
+          if [ "$pushed" != "yes" ]; then
+            echo "::error::push failed after five attempts"
+            exit 1
+          fi
+          git log -1 --format='%H %s'
+      - name: Dispatch the build
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -e
+          sleep 5
+          curl -sS -X POST -H "Authorization: Bearer $GH_TOKEN" -H "Accept: application/vnd.github+json" \
+            "https://api.github.com/repos/${{ github.repository }}/actions/workflows/ala-ras-kol-daqiqa.yml/dispatches" \
+            -d '{"ref":"main"}' -w "\nbuild dispatch %{http_code}\n"
+      - name: Wait, then dispatch the deploy
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -e
+          sleep 240
+          curl -sS -X POST -H "Authorization: Bearer $GH_TOKEN" -H "Accept: application/vnd.github+json" \
+            "https://api.github.com/repos/${{ github.repository }}/actions/workflows/pages.yml/dispatches" \
+            -d '{"ref":"main"}' -w "\npages dispatch %{http_code}\n"
