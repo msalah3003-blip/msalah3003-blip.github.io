@@ -1082,3 +1082,4 @@ generation path are theirs to take; what is not on the table is a second player.
 | ١٠ | 13:28 | خلص | بناء | دفعة: §٢٦ سجل الإعلان: سطر قبل كل عمل وسطر بعده — tools/announce.py + ربطه بالجولة والدفع | ala-ras-kol-daqiqa/ · ala-ras-build/ | 96dd1c4f0b · ref=ok |
 | ١١ | 13:35 | يبدأ | بناء | دفعة: كروت مشاركة ناقصة (الصين · نيتشر · كوريا) + خطوة الكروت في الجولة | img/share/ · tools/cycle.py · tools/make-share-cards.py | منتظر التحقق |
 | ١٢ | 13:35 | خلص | بناء | دفعة: كروت المشاركة: خبران اتنشروا من غير كارت — الخطوة دخلت الجولة، والكروت الناقصة نزلت | ala-ras-kol-daqiqa/ · ala-ras-build/ | 518b954c5b · ref=ok |
+| ١٣ | 14:03 | يبدأ | بناء | جولة 14:01: نشر فيضانات كينشاسا (breakout) | editorial/ · site/ | منتظر التحقق |
