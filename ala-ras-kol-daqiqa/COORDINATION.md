@@ -1090,3 +1090,4 @@ generation path are theirs to take; what is not on the table is a second player.
 | ١٨ | 14:08 | خلص | بناء | دفعة: [agent-01MAKR9BW09Y6H8TRE90CTY7HQ][news-property] صفحات وكروت معاد بناؤها بعد نشر كينشاسا (جزء 3ب-2) | ala-ras-kol-daqiqa/ · ala-ras-build/ | f35fb699c5 · ref=ok |
 | ١٩ | 15:03 | يبدأ | بناء | جولة 15:01: نشر بيان الحرس الثوري عن نطاق هرمز | editorial/ · site/ | منتظر التحقق |
 | ٢٠ | 15:05 | خلص | بناء | دفعة: [agent-01MAKR9BW09Y6H8TRE90CTY7HQ][news-property] نشر: بيان الحرس الثوري — التحذير لن يقتصر على مضيق هرمز (صفحة + خريطة + رئيسية) | ala-ras-kol-daqiqa/ · ala-ras-build/ | b489ee08f2 · ref=ok |
+| ٢١ | 15:06 | خلص | بناء | دفعة: [agent-01MAKR9BW09Y6H8TRE90CTY7HQ][news-property] صفحات وكروت معاد بناؤها بعد نشر هرمز | ala-ras-kol-daqiqa/ · ala-ras-build/ | b658cb1d3e · ref=ok |
