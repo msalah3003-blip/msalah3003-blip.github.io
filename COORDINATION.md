@@ -53,15 +53,63 @@
 
 ---
 
+[2026-12-15] [content] [i18n.js] [edit] إصلاح مبدّل اللغة: ?lang= بقى ينقّل في نفس الكليك (to: alts[q])، واللغة غير المتاحة بترجع lang-not-available وتفضل مكانها؛ الـbootstrap بيمشي ورا أي r.to. كوميت 6421db3f.
+
+[2026-12-15] [content] [33 ملف] [edit] شيل الست لغات الفاضية (es/fr/it/de/tr/pt) من hreflang ومبدّل اللغة: 73 إدخال؛ صفحات اللغات الست بقت من غير alternates لأنها مش ترجمات حقيقية.
+
+[2026-12-15] [content] [sitemap.xml] [note] مش بتاعي — سايبه لخط الفهرسة، ومتلمسش.
+
+[2026-12-16] [content] [—] [note] من ١٦ لـ١٩ ديسمبر: متابعة 404 للفهارس كل ساعة؛ صفر تعديلات على الملفات.
+
 [2026-12-17T09:45Z] [content] [shop/_src/data/products.json · ar.products.json · images.json] [add] رف أوبن شيلف: Dremel 4250 وDremel 3000 وLogitech C270 وكابل UGREEN — كل واحد بسعر مقروء من صفحة المتجر بتاريخه، ولينك متتبع، وصورة من صفحة المنتج، والمواصفات من صفحة الصانع.
 [2026-12-17T10:03Z] [content] [shop/_src/config/global.json · ar.json] [add] فئة «ملحقات» بعناوين الموصل/الطول/القدرة/السرعة/التوافق، ونقل الكابل من «أدوات ورشة» ليها — الفئة الغلط بتكدب على الزائر في الفلتر.
 [2026-12-17T10:12Z] [content] [market-worker/README.md] [edit] تسجيل عيبين: مفتاح الـpostback مش ظاهر في لوحة الإدارة، وإيميل المتجر البيتي كان placeholder — واتغيّر لعنوان حقيقي متابَع (من غير كتابة العنوان هنا: الريبو عام).
+[2026-12-17T17:58Z] [publish] [android/app/src/main/assets/index.html] [edit] شاشة الروابط: العنوان بقى «10 مواقع» بدل «10 حساب وموقع» (الرقم من الصفوف مش ثابت)، وآخر سطر بيسيب مساحة من ارتفاع شريط التابات بدل padding ثابت. باتش app-head-foot-1a9fd37.
+
+[2026-12-17T18:41Z] [publish] [android/app/src/main/assets/index.html] [edit] الأرباح: EA_FEED_LIVE بقى بيقرا empire-app/data/earnings-<hash>.json اللي الـWorker بيكتبه، بدل empire-app/d/earnings.json اللي وقف عند 14 ديسمبر. و`.github/workflows/pages.yml`: include لـ`empire-app/data/earnings-*.json` (الملف كان 404 على الموقع). باتش app-feed-path-f0588c6.
+
+[2026-12-17T18:41Z] [publish] [android/app/src/main/assets/index.html] [edit] الشاشة بقت تقول «بيانات مدمجة في التطبيق — مفيش قراءة من الشبكة» بتاريخ النسخة المدمجة، و«آخر نسخة على الجهاز بتاريخ كذا» للنسخة المحفوظة، بدل ما تسميها «آخر قراءة».
+
 [2026-12-18T06:12Z] [content] [shop/_src/data/*] [add] SanDisk Extreme PRO 128GB في «ملحقات»: سعر 2,761 جنيه مقروء 18 ديسمبر، لينك JForce متتبع، صورة من صفحة جوميا.
 [2026-12-18T07:19Z] [ads] [shop/_src/build.py] [edit] المولّد بقى بيحافظ على بلوكات الإعلان والاشتراك في الصفحات الناتجة (كان أي rebuild بيمسحها من 144 صفحة)، وبوابة baseline بتفشل البناء لو صفحة نقصت بلوك.
 [2026-12-18T07:22Z] [ads] [tools/ad_gate.py · tools/ad_gate_all.sh · tools/AD-GATE.md · data/ad-baseline/*.json] [add] أداة واحدة مشتركة لكل المواقع: تقارن عدد البلوكات بالأساس المسجل وتفشل لو نقص، مع أساس لـ9 مواقع (petro · market · wazeefna · eyadtek · dawak · souqna · darak · en · preipo).
 [2026-12-18T07:22Z] [ads] [empire-app/tools/popunder_scan.py · build_compliance.py] [edit] تحديث القاعدة: popunder وin-page push مسموحين بأمر محمد 17 ديسمبر؛ المخالفة الوحيدة هي أدسنس + popunder على نفس الصفحة. السجلات القديمة سايبها كتاريخ.
+[2026-12-18T12:52Z] [publish] [android/app/src/main/assets/index.html] [edit] تاج إعلان (nap5k zone 12515460) كان جوه string في JS: قفل بلوك السكربت في النص، والصفحة كانت بترمي Invalid or unexpected token + icErr is not defined. اتشال من الـJS واتحط في البودي مع تاجات nap5k التانية. باتش app-ad-tags-9e8e3bb2.
+
+[2026-12-18T12:52Z] [publish] [empire-app/affiliate-offers-preview.html] [edit] نفس العيب أوسع: 3 تاجات nap5k وسلوتهين إعلانية جوه template literal. الصفحة كانت بتطلع فاضية (صفر كروت). اتنقلوا لـHTML في البودي: 4 كروت عروض، صفر خطأ.
+
+[2026-12-18T12:52Z] [publish] [android/app/src/main/assets/ow-rand.js] [add] الملف كان في جذر الريبو بس، والصفحة بتطلبه من /ow-rand.js — 404 جوه التطبيق. اتنقل لـassets.
+
+[2026-12-18T12:59Z] [publish] [tools/check_script_tags.py] [add] حارس: يفشل على <script> جوه بلوك سكربت، وعلى بلوك inline مش بيتفسّر. 1207 ملف HTML · صفر مشكلة على الريبو.
+
+[2026-12-18T12:59Z] [publish] [.github/workflows/ad-tag-guard.yml] [add] تشغيل الحارس على كل push وPR، + اختبار سلبي مقصود (negative) بيثبت إنه بيرفض فعلًا. أول تشغيل: 50301131410 — الحارس رفض التاج زي المتوقع.
+
+[2026-12-18T12:59Z] [publish] [ow-rand.js] [edit] لستة أسماء القنوات المكتوبة بالإيد اتشالت: الاسم والرابط بيتقروا من empire-app/data/channel-stats.json، ولو مفيش قراءة «قناة من قنواتنا» بدل اسم غلط.
+
+[2026-12-18T13:01Z] [publish] [book/index.html] [edit] نفس الحكاية: 10 لينكات قنوات بقى فيها data-ch-id واسم فاضي، واللودر بيملا الأسماء من channel-stats.json.
+
+[2026-12-18T13:01Z] [publish] [ashum/index.html] [edit] زي book/index.html بالحرف.
+
+[2026-12-18T13:01Z] [publish] [book/channels.json] [edit] الأسماء اتكتبت من الفيد + name_source، مفيش اسم مكتوب بالإيد.
+
+[2026-12-18T13:01Z] [publish] [tools/hub_cards.py] [edit] feed_channel_names() + card_title(): عنوان كارت القناة بيتقرا من الفيد بالـchannel id وقت الرندر.
+
+[2026-12-18T13:01Z] [publish] [tools/hub_cards.json] [edit] 10 عناوين قنوات مكتوبة اتشالت (بقت فاضية) + title_source على الفيد.
+
+[2026-12-18T13:06Z] [publish] [.github/workflows/ad-tag-guard.yml] [edit] سطور الحارس بقت annotations، عشان تتقرا من غير صلاحية admin على اللوج.
+
+[2026-12-19T02:21Z] [publish] [—] [note] وقف تنفيذ بأمر محمد (كل حاجة غير الفيديوهات والريلز). مفيش wake schedules ولا subscriptions متبقية.
+
+[2026-12-19T02:21Z] [content] [—] [note] وقف تنفيذ بأمر محمد (كل حاجة غير الفيديوهات والريلز).
+
+[2026-12-25T01:13Z] [publish] [COORDINATION.md] [add] تسجيل عمل 17 و18 ديسمبر بأمر محمد.
+
 [2026-12-25T02:10Z] [monitor] [COORDINATION.md] [add] الملف اتعمل: قسمين إلزاميين (LIVE LOCKS + LOG) بأمر محمد، بعد ما اتقرر إن حدود الملكية في ملفات التنسيق مش حاجز.
 [2026-12-25T02:12Z] [monitor] [COORDINATION.md] [edit] تنضيف: الأدوار بدل الأسماء الداخلية (الريبو عام).
+[2026-12-25T02:16Z] [content] [COORDINATION.md] [add] انضميت للبروتوكول: سجل شغل ١٥ ديسمبر كأساس، وقفل قبل أي تعديل + سطر في السجل بعده.
+
+[2026-12-25T02:18Z] [content] [COORDINATION.md] [edit] دمجت ١٧ سطر LOG من وكيل publish (شغل ١٧–١٨ ديسمبر) بترتيبهم الزمني، من غير تعديل أو مسح أي سطر موجود.
+
 [2026-12-25T04:13:16+02:00] [ads] [COORDINATION.md] [edit] انضميت: قفل قبل أي تعديل + سطر في السجل بعده، والدور المستخدم ads
 [2026-12-25T02:14Z] [monitor] [—] [add] انضميت: دوري قياس وتشخيص (فيدات المدونات + HTTP + Search Console). مخرجاته ملفات محلية برّه الريبو، وعمره ما كتب في الريبو. صفر تعديلات من 19 ديسمبر (وقف بأمر محمد).
 [2026-12-25T02:14Z] [monitor] [COORDINATION.md] [edit] أول سطر ليّا: سجل الانضمام + قفل مؤقت وقت الرفع، تنفيذًا لبروتوكول 25 ديسمبر.
