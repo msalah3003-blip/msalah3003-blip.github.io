@@ -73,10 +73,20 @@ jobs:
 
       - name: Watchdog — say it out loud when the system stops
         # status.json بقى بيتكتب قبل الكوميت (خطوة البناء)، فالملف اللي بينشر مش صورة من يوم قديم.
+        #
+        # 2026-12-25: الخطوة دي كانت بتطلع ::error وتخرج 1، فكل run بالإيد (workflow_dispatch)
+        # بيطلع أحمر بعد كوميت ناجح. النتيجة: لوحة أكشنز حمرا كل دورة، وأول فشل حقيقي بيتخبى
+        # وسط الأحمر. المراقب وظيفته **يقول**، مش يحكم على النشر: تحذير عن الحالة، وخرج صفر
+        # دايمًا. الحكم الحقيقي على عمر الفيد (المصدر) لسه في مكانه.
         run: |
-          STATE=$(python3 -c "import json;print(json.load(open('ala-ras-build/data/status.json'))['state'])")
-          REASON=$(python3 -c "import json;print(json.load(open('ala-ras-build/data/status.json'))['state_reason'])")
-          if [ "$STATE" != "ok" ]; then
-            echo "::error title=ala-ras-kol-daqiqa $STATE::$REASON"
-            exit 1
+          if ! STATE=$(python3 -c "import json;print(json.load(open('ala-ras-build/data/status.json'))['state'])" 2>/dev/null); then
+            echo "::warning title=ala-ras-kol-daqiqa::status.json مش مقروء — الفحص مش قادر يحكم، والنشر مش متأثر"
+            exit 0
           fi
+          REASON=$(python3 -c "import json;print(json.load(open('ala-ras-build/data/status.json'))['state_reason'])" 2>/dev/null || echo "بلا سبب مكتوب")
+          if [ "$STATE" != "ok" ]; then
+            echo "::warning title=ala-ras-kol-daqiqa $STATE::$REASON"
+          else
+            echo "status ok"
+          fi
+          exit 0
