@@ -1,0 +1,56 @@
+# coordination lines, plain shell, no base64 indirection
+# (wf_coord.yml never produced a commit; this one keeps every step visible in the log)
+name: coordination lines v2
+on:
+  push:
+    paths:
+      - '.github/workflows/wf_coord2.yml'
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  lines:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Append the lines
+        run: |
+          set -uo pipefail
+          add() {
+            if grep -q "$3" "$1" 2>/dev/null; then echo "skip $1 ($3 present)"; return 0; fi
+            printf '%s\n' "$2" >> "$1"; echo "appended $1"
+          }
+          add coordination/LOCKS.md '| L-009 | REPO-19 english-bel-arabiyy | agent-01MAF4N09QRP0YYR0RX94ECTFT | 2026-12-25 16:00 | مستمر | مسح كود الإعلانات من ١٠ صفحات + إجابة أول شاشة + لينك القناة (قرار main 15:58) |' 'L-009'
+          add coordination/WORK.md '2026-12-25 | agent-01MAP51EY48N61DF7RB7W1BGC4 | [channels] شاشات نهاية ٤٧ فيديو (شروحات ١٧ · اكتشف العالم ١٥ · علوم بسيطة ١٥) + سطر لينك موقع في أوصاف ١٧ قناة — كله متحقق من الصفحات العامة | YT-01 · YT-07 · YT-16 | خلص | صفر رفض من ستوديو · SwQIDgs6dhg اتأكد في جولة تانية' 'agent-01MAP51EY48N61DF7RB7W1BGC4'
+          add coordination/PROBLEMS.md '| P-012 | ٥ مواقع تحت ٣٥٠ كلمة وعليها إعلانات: sharh-bebasata ٧٥ · simple-explainers ٩٤ · brands ١٠٧ · thikaa ٢٧٩ · laab ٣٣٣ كلمة في الصفحة الرئيسية (قياس 2026-12-25) — إما محتوى حقيقي أو إغلاق | إعلانات + محتوى | مفتوح | قرار main مؤجل |' 'P-012'
+          add coordination/OWNERSHIP.md '| REPO-31 | dimagh-ala (مسار في الريبو الرئيسي) | https://msalah3003-blip.github.io/dimagh-ala/ | agent-01MAF4N09QRP0YYR0RX94ECTFT | 2026-12-25 | [مسار] · ٤ صفحات HTML · يتبع REPO-15 |' 'REPO-31'
+          add coordination/OWNERSHIP.md '| REPO-32 | shop — Open Shelf (مسار في الريبو الرئيسي) | https://msalah3003-blip.github.io/shop/ | agent-01MAF4N09QRP0YYR0RX94ECTFT | 2026-12-25 | [مسار] · ١٧٧ صفحة HTML · أفلييت amazon.eg/jumia/noon · إعلانات على ١٧٦ · يتبع REPO-15 |' 'REPO-32'
+          add coordination/OWNERSHIP.md '| REPO-33 | follow (مسار في الريبو الرئيسي) | https://msalah3003-blip.github.io/follow/ | agent-01MAF4N09QRP0YYR0RX94ECTFT | 2026-12-25 | [مسار] · صفحتين HTML · يتبع REPO-15 |' 'REPO-33'
+          add coordination/OWNERSHIP.md '| REPO-34 | history-civilizations | https://github.com/msalah3003-blip/history-civilizations | agent-01MAF4N09QRP0YYR0RX94ECTFT | 2026-12-25 | [ريبو] · ٣٥ رابط في الsitemap · ١٢ وسم إعلان · كان بلا سطر ملكية |' 'REPO-34'
+          add coordination/OWNERSHIP.md '| REPO-35 | fb-groups | https://github.com/msalah3003-blip/fb-groups | agent-01MAF4N09QRP0YYR0RX94ECTFT | 2026-12-25 | [ريبو] · sitemap وrobots اتعملوا 2026-12-25 |' 'REPO-35'
+          add coordination/OWNERSHIP.md '| REPO-24 | khatawat-alsafha | https://github.com/msalah3003-blip/khatawat-alsafha | agent-01MAF4N09QRP0YYR0RX94ECTFT | 2026-12-25 | [ريبو] · نُقل لمالك الشغل الحالي بقرار main 16:12 — لينك فوتر + متابعة الإعلانات |' 'TRANSFER-khatawat-alsafha'
+          add coordination/OWNERSHIP.md '| REPO-05 | molakhas | https://github.com/msalah3003-blip/molakhas | agent-01MAF4N09QRP0YYR0RX94ECTFT | 2026-12-25 | [ريبو] · نُقل لمالك الشغل الحالي بقرار main 16:12 — لينك فوتر + متابعة الإعلانات |' 'TRANSFER-molakhas'
+          add coordination/OWNERSHIP.md '| REPO-21 | adawatik | https://github.com/msalah3003-blip/adawatik | agent-01MAF4N09QRP0YYR0RX94ECTFT | 2026-12-25 | [ريبو] · نُقل لمالك الشغل الحالي بقرار main 16:12 — لينك فوتر + متابعة الإعلانات |' 'TRANSFER-adawatik'
+          add coordination/OWNERSHIP.md '| REPO-25 | waraqat-nahw | https://github.com/msalah3003-blip/waraqat-nahw | agent-01MAF4N09QRP0YYR0RX94ECTFT | 2026-12-25 | [ريبو] · نُقل لمالك الشغل الحالي بقرار main 16:12 — لينك فوتر + متابعة الإعلانات |' 'TRANSFER-waraqat-nahw'
+          add coordination/OWNERSHIP.md '| REPO-27 | lisan | https://github.com/msalah3003-blip/lisan | agent-01MAF4N09QRP0YYR0RX94ECTFT | 2026-12-25 | [ريبو] · نُقل لمالك الشغل الحالي بقرار main 16:12 — لينك فوتر + متابعة الإعلانات |' 'TRANSFER-lisan'
+          git --no-pager diff --stat
+      - name: Commit and push
+        run: |
+          set -uo pipefail
+          git config user.name "ala-ras-kol-daqiqa"
+          git config user.email "actions@users.noreply.github.com"
+          git add -A coordination
+          if git diff --cached --quiet; then echo "nothing staged"; exit 0; fi
+          git commit -m "[news-property][coordination] L-009 · WORK 3-channel · P-012 · ownership rows 31-35 and five transfers"
+          for i in $(seq 1 12); do
+            git fetch -q origin main
+            if git rebase origin/main >/dev/null 2>&1; then
+              if git push origin HEAD:main; then echo "pushed on attempt $i"; git log -1 --format='%H %s'; exit 0; fi
+            else
+              git rebase --abort >/dev/null 2>&1 || true
+            fi
+            sleep 10
+          done
+          echo "::error::push failed after 12 attempts"; exit 1
