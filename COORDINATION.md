@@ -96,7 +96,6 @@
 
 | وكيل · agent | ملف/مسار · path | بدأ · since | بيعمل إيه · doing |
 |---|---|---|---|
-| content | simple-science/index.html | 2026-12-25T09:18Z | صفحة القناة (كانت فاضية) |
 | — | — | — | مفيش أقفال دلوقتي · none right now |
 
 **الأدوار · roles:** \\\`content\\\` · \\\`publish\\\` · \\\`ads\\\` · \\\`monitor\\\` — الأدوار بس اللي تتكتب هنا، مش أسماء داخلية ولا IDs.
@@ -129,7 +128,6 @@
 
 | الدور · role | الملف/المسار · path | بدأ · since | بيعمل إيه · doing |
 |---|---|---|---|
-| content | simple-science/index.html | 2026-12-25T09:18Z | صفحة القناة (كانت فاضية) |
 | — | — | — | مفيش أقفال دلوقتي · none right now |
 
 **الأقفال في المكان ده بس.** \\\`ala-ras-kol-daqiqa/COORDINATION.md\\\` بيشاور هنا، ومفيش جدول أقفال تاني في الريبو.
@@ -185,3 +183,4 @@
 
 [2026-12-25T09:13Z] [content] [tools/THUMBNAILS.md · tools/thumbs_shorts.py] [add] أداة توليد مصغرات + نموذجها (قاعدة قص الشورتس 2:3، فحص 320px، التحقق من maxresdefault).
 
+[2026-12-25T09:20Z] [content] [simple-science/index.html] [add] صفحة القناة كانت فاضية (مفيش index.html، بس sitemap). الصفحة بتجمع عناوين الفيديوهات زي ما هي على القناة + رابط قائمة التشغيل + رابط القناة. بلا أرقام من عندنا.
