@@ -1083,3 +1083,4 @@ generation path are theirs to take; what is not on the table is a second player.
 | ١١ | 13:35 | يبدأ | بناء | دفعة: كروت مشاركة ناقصة (الصين · نيتشر · كوريا) + خطوة الكروت في الجولة | img/share/ · tools/cycle.py · tools/make-share-cards.py | منتظر التحقق |
 | ١٢ | 13:35 | خلص | بناء | دفعة: كروت المشاركة: خبران اتنشروا من غير كارت — الخطوة دخلت الجولة، والكروت الناقصة نزلت | ala-ras-kol-daqiqa/ · ala-ras-build/ | 518b954c5b · ref=ok |
 | ١٣ | 14:03 | يبدأ | بناء | جولة 14:01: نشر فيضانات كينشاسا (breakout) | editorial/ · site/ | منتظر التحقق |
+| ١٤ | 14:05 | خلص | بناء | دفعة: [agent-01MAKR9BW09Y6H8TRE90CTY7HQ][news-property] نشر: فيضانات كينشاسا — 115 قتيلاً في ليلتين وثلاثة أنهار (جزء 1/3) | ala-ras-kol-daqiqa/ · ala-ras-build/ | f21f53759e · ref=ok |
