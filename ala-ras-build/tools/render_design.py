@@ -561,8 +561,9 @@ def article_page(site, a, stories):
     body_media = ''
     _m = a.get('media') or {}
     if _m.get('video'):
+        _vtitle = attr(_m.get("caption") or "فيديو")
         body_media = ('<figure class="bodyvid"><div class="vbox">'
-                      f'<iframe src="{attr(_m["video"])}" title="{attr(_m.get("caption") or "\u0641\u064a\u062f\u064a\u0648")}" '
+                      f'<iframe src="{attr(_m["video"])}" title="{_vtitle}" '
                       'loading="lazy" frameborder="0" allow="accelerometer; clipboard-write; encrypted-media; '
                       'gyroscope; picture-in-picture" allowfullscreen></iframe></div>'
                       f'<figcaption>{esc(_m.get("caption") or "")}'

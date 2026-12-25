@@ -2639,6 +2639,62 @@ def cmd_build(args):
                 print("   ", _b)
             raise SystemExit("بناء مرفوض: البوبندر ممنوع بقرار main (24 ديسمبر) — شيله من render_design.py")
 
+    # بوابة «مصدر واحد لكل صفحة» (2026-12-25، التحسين اليومي): صفحة نصية ليها مصدرين = تعديل على
+    # واحد منهم بيعدّي أخضر وما بيوصلش للقارئ (حصل مع terms.html: src/pages/terms.html.json كان ميت
+    # وbuild_seo --compose بيغطي عليه في نفس البناء). البوابة بتقارن عناوين الصفحة المخدومة بعناوين
+    # مصدرها، وأي اختلاف بيوقف البناء.
+    _src_bad = []
+    _src_n = 0
+    _docdir = os.path.join(HERE, "src", "pages")
+    if os.path.isdir(_docdir):
+        for _fn in sorted(os.listdir(_docdir)):
+            if not _fn.endswith(".json"):
+                continue
+            try:
+                _pg = json.load(open(os.path.join(_docdir, _fn), encoding="utf-8"))
+            except Exception:
+                continue
+            _slug = _pg.get("slug") or ""
+            _heads = [x.get("h") for x in (_pg.get("sections") or []) if x.get("h")]
+            _fp = os.path.join(site_dir, _slug)
+            if not _slug or not _heads or not os.path.exists(_fp):
+                continue
+            _src_n += 1
+            _h = open(_fp, encoding="utf-8", errors="ignore").read()
+            _missing = [x for x in _heads if ("<h2>" + x + "</h2>") not in _h]
+            if _missing:
+                _src_bad.append("%s (مصدر %s): ناقص %d عنوان" % (_slug, _fn, len(_missing)))
+    _pjson = os.path.join(HERE, "tools", "pages_src", "pages.json")
+    if os.path.exists(_pjson):
+        try:
+            _pgs = json.load(open(_pjson, encoding="utf-8"))
+        except Exception:
+            _pgs = []
+        for _e in (_pgs if isinstance(_pgs, list) else []):
+            _body = _e.get("body") or ""
+            _path = _e.get("path") or ""
+            _bp = os.path.join(HERE, "tools", "pages_src", _body)
+            _fp = os.path.join(site_dir, _path)
+            if not _body or not os.path.exists(_bp) or not os.path.exists(_fp):
+                continue
+            _btxt = open(_bp, encoding="utf-8", errors="ignore").read()
+            _bheads = re.findall(r"<h2[^>]*>(.*?)</h2>", _btxt, re.S)
+            _bheads = [re.sub(r"<[^>]+>", "", x).strip() for x in _bheads]
+            _bheads = [x for x in _bheads if x]
+            if not _bheads:
+                continue
+            _src_n += 1
+            _h = open(_fp, encoding="utf-8", errors="ignore").read()
+            _missing = [x for x in _bheads if x not in _h]
+            if _missing:
+                _src_bad.append("%s (مصدر tools/pages_src/%s): ناقص %d عنوان" % (_path, _body, len(_missing)))
+    print("doc source guard: %d صفحة نصية مقارنة بمصدرها، %d مختلفة" % (_src_n, len(_src_bad)))
+    if _src_bad:
+        for _b in _src_bad[:10]:
+            print("   ", _b)
+        raise SystemExit("بناء مرفوض: صفحة نصية مخدومة مش مطابقة لمصدرها — يا إما المصدر اتعدل "
+                         "والصفحة بتتبني من مكان تاني، يا إما فيه مصدرين لنفس الصفحة.")
+
     # بوابة المساحات الإعلانية (2026-12-25، main): صفحة فيها adslot من غير لودر AdSense على نفس
     # الصفحة = صندوق فاضي مكتوب عليه «إعلان» للقارئ. البناء يرفض، مش ينشر ويكتب تحذير.
     _ad_bad = []

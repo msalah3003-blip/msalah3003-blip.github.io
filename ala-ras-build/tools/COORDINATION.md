@@ -457,3 +457,41 @@ live-vs-raw comparison must ignore that field — the generated-image page diffe
 that field only (07:16 vs 07:21, both 24797 characters), which is the CDN serving an older build, not a
 failure. The open question is that «last updated» on a news page should mean the content changed, not that the
 build ran.*
+
+## ٢٣) التحسين اليومي (2026-12-25): مصدر واحد لكل صفحة نصية — وبوابة بتقارن المخدوم بمصدره
+
+**البند اللي اتاخد:** رقم ٢ في القايمة (مصدر واحد لكل صفحة) — أعلى بند مفتوح قابل للإنهاء النهاردة.
+
+**قبل:** `src/pages/terms.html.json` و`src/pages/disclaimer.html.json` كانوا **مصدرين ميتين**: `gen.py`
+بيكتبهم، وبعدين `build_seo.py --compose` بيبني نفس الصفحتين من `tools/pages_src/` ويغطي عليهم في نفس
+البناء. أي تعديل في الملفين دول بيعدّي البناء أخضر، والنشرة بتنجح، والصفحة المخدومة ما بتتغيرش — حصل معايا
+النهاردة في `terms.html` (§٢١).
+
+**بعد:**
+- الملفين الميتين اتشالوا (`git rm`). `doc pages` بقت **٣** بدل ٥.
+- بوابة جديدة في `gen.py` اسمها `doc source guard`: بتقارن عناوين `<h2>` في كل صفحة نصية مخدومة بعناوين
+  مصدرها — من `src/pages/*.json` ومن `tools/pages_src/pages.json` — وأي عنوان ناقص **بيوقف البناء**.
+- أول تشغيل للبوابة لقط `disclaimer.html` كمان (٣ عناوين ناقصة)، فاتشال مصدره الميت هو كمان. يعني البوابة
+  ما صدّقتش الشغل الأول — لقطت العيب التاني في أول ثانية.
+
+**التحقق (بعد النشرة، من المخدوم):** `curl -o /dev/null -w '%{http_code}'` على
+`/terms.html` و`/disclaimer.html` — 200 للاتنين، وعناوين الصفحتين مطابقة لمصادرها في `tools/pages_src/`
+(٧ عناوين لشروط الاستخدام، ٥ لإخلاء المسؤولية). والبوابة في البناء الأخير: **٨ صفحات مقارنة، ٠ مختلفة**.
+
+**ملاحظة على البناء المحلي مش على الموقع:** كوميت `1534ccd4` (الخط التاني، «images: a licensed picture
+inside three article bodies») حطّ `\u0641...` جوه تعبير f-string. ده مسموح في Python 3.12 (اللي بيشغّل
+الـCI، والموقع بيتبني عادي)، ومش مسموح في 3.10 اللي عندي محليًا، فالبناء المحلي وقع بـSyntaxError.
+اتصلح بإخراج القيمة بره الـf-string (`_vtitle`)، والسلوك زي ما هو بالحرف — مفيش تغيير في المخرَج.
+
+*Today's improvement item: one source per page. `src/pages/terms.html.json` and `src/pages/disclaimer.html.json`
+were dead sources — `gen.py` wrote them and `build_seo --compose` overwrote the same pages from
+`tools/pages_src/` in the same build, so edits to the JSON passed green, published, and never reached a reader
+(it happened to me on `terms.html` this morning). Both files removed (`doc pages` 5 → 3), and `gen.py` gained
+`doc source guard`: it compares each served doc page's `<h2>` set against its source, from either
+`src/pages/*.json` or `tools/pages_src/pages.json`, and fails the build on any missing heading. On its first
+run it caught `disclaimer.html` as well (three headings), so that dead source went too — the gate did not
+confirm my work, it found the second instance. Verified after the push from the served pages: `terms.html` and
+`disclaimer.html` both 200 with headings matching their sources, and the gate's last run reads 8 pages
+compared, 0 different. Separately, commit `1534ccd4` from the other line put a `\u` escape inside an f-string
+expression: legal on the CI's Python 3.12 and illegal on my local 3.10, which broke my local build only. Fixed
+by hoisting the value out of the f-string; behaviour and output unchanged.*
