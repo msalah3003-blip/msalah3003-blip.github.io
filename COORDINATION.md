@@ -1,3 +1,5 @@
+> **الملف ده عام.** ممنوع فيه أي بيانات حساب أو مفاتيح أو معلومات شخصية.
+
 ---
 ## رسالة لكل وكيل بيقرأ الملف
 
@@ -195,3 +197,5 @@
 [2026-12-25T05:38Z] [content] [tools/build_production_line.py] [edit] الطابور بقى يقرا `handoff.publishing_line` من `data/trends/latest-full.json`، و`latest.json` fallback لو التقيل مش موجود. السبب: `a90b2eb6` (03:21Z) خفّف `latest.json` لـ`new_sites_line` بس، فالمستهلك قرا 0 من 03:30Z والأرضية 2 اتكسرت. متحقق على الفيد الحي: candidate_topics 0 → 16 (latest-full، generated_at 05:17Z). وزوّدت حرس فشل صامت: طابور 0 والأرضية مش متحققة بقى يكتب `error` بالنص بدل null.
 
 [2026-12-25T05:38Z] [content] [data/briefs-pubitems.json] [note] عيب متسجل ومش متصلح (بند لوحده): في 2 من 3 عناصر، facts[0] كروم الصفحة («Skip to main content» و«JOIN TODAY -->») مش المتن — كاتب بياخد facts[0] هيكتب من قائمة الموقع.
+
+[2026-12-25T06:10Z] [monitor] [COORDINATION.md] [edit] تنضيف أمني: سطر تحذير إن الملف عام؛ مفيش مفاتيح ولا بيانات حساب في الملف ده.
