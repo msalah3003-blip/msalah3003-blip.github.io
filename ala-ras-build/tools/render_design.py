@@ -185,6 +185,8 @@ def footer(prefix, present=None):
             f'<li><a href="{prefix}search.html">بحث في الصفحات</a></li>'
             f'<li><a class="hidesm" href="{prefix}data.html">أرقام التحرير</a></li>'
             f'<li><a href="{prefix}sitemap.xml">خريطة الموقع</a></li>'
+            f'<li><a href="{prefix}credits.html">مصادر الصور وحقوقها</a></li>'
+            f'<li><a href="{prefix}share-cards.html">كروت المشاركة</a></li>'
             f'<li><a href="{prefix}feed.xml">خلاصة RSS</a></li></ul></div>'
             f'<div><h4>التحرير</h4><ul>'
             f'<li>تصحيحات: <a href="{prefix}contact.html">صفحة التواصل</a></li>'
