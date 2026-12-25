@@ -1,6 +1,6 @@
 {
  "schema": "empire.trends.delivery-report/2",
- "generated_at": "2026-12-25T05:08:09Z",
+ "generated_at": "2026-12-25T05:31:49Z",
  "for": "خط الإنتاج (hourly production line)",
  "why": "كل صف اتسلّم ومش مقفول، وحالته مقروءة من فيد المدونة نفسها في نفس البناء. صف مقفول بـwritten أو written_unsure مالوش داعي يتكتب تاني؛ اللي محتاج قرار هو handed_over_not_written وunchecked_feed_error.",
  "states": {
@@ -21,6 +21,7 @@
    "atlas-almaa",
    "atlas-water",
    "dawak",
+   "english-bel-arabiyy",
    "ghumood-wa-alghaz",
    "hekayat-alnojoom",
    "little-hearts-world-tv",
@@ -32,9 +33,7 @@
    "water-drainage",
    "why-we-forget"
   ],
-  "failed": {
-   "english-bel-arabiyy": "HTTP Error 429: Too Many Requests"
-  }
+  "failed": {}
  },
  "count": 45,
  "rows": [
@@ -164,15 +163,15 @@
    "site": "english-bel-arabiyy",
    "offered_at": "2026-12-10T06:07:39Z",
    "offers": 1,
-   "state": "unchecked_feed_error",
+   "state": "handed_over_not_written",
    "matched_title": null,
    "matched_url": null,
    "matched_published_at": null,
    "match": null,
    "match_score": null,
-   "feed_posts_read": 0,
-   "feed_error": "HTTP Error 429: Too Many Requests",
-   "note": "the feed did not load, so this row is not called unwritten: it is unchecked"
+   "feed_posts_read": 44,
+   "feed_error": null,
+   "note": "the feed was read and does not carry this row: the line did not write it"
   },
   {
    "topic_id": "t-725ba38ca5b3",
