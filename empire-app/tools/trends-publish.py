@@ -152,6 +152,62 @@ def iso(t):
     return t.astimezone(datetime.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ") if t else None
 
 
+def norm_title(s):
+    """A title with its diacritics, tatweel and punctuation gone, for matching a page to a story."""
+    t = re.sub(r"[\u064B-\u0652\u0670\u0640]", "", str(s or ""))
+    t = re.sub(r"[^\w\u0600-\u06FF]+", " ", t)
+    return " ".join(t.split()).lower()
+
+
+def site_index():
+    """Which stories already have a page on the site, and what that page's address is.
+
+    The feed's own `slug` is the Arabic headline slugged and the site's pages are named in English
+    from the editorial record, so a consumer that builds a URL out of the feed slug gets a 404 - the
+    site line hit exactly that on 25 Dec. This maps a page back to the story by the sources the
+    record cites and by its title, so the feed can say whether a page exists and where it is.
+
+    page_exists describes the site as it stood when this payload was published. The site rebuilds
+    after the feed commits, so a story published this minute is a candidate here and a page on the
+    next pass. A consumer that needs certainty still asks the page itself.
+    """
+    root = "ala-ras-kol-daqiqa"
+    edir = os.path.join("ala-ras-build", "editorial")
+    have = set()
+    try:
+        for n in os.listdir(root):
+            if os.path.isfile(os.path.join(root, n, "index.html")):
+                have.add(n)
+    except Exception:
+        have = set()
+    by_url, by_title = {}, {}
+    try:
+        names = sorted(f for f in os.listdir(edir) if f.endswith(".json") and not f.startswith("_"))
+    except Exception:
+        names = []
+    for fn in names:
+        slug = fn[:-5]
+        if slug not in have:
+            continue
+        try:
+            rec = json.load(open(os.path.join(edir, fn), encoding="utf-8"))
+        except Exception:
+            continue
+        for lang in (rec.get("langs") or {}).values():
+            for s in ((lang or {}).get("sources") or []):
+                u = canon_url((s or {}).get("url"))
+                if u:
+                    by_url.setdefault(u, slug)
+            u = canon_url(((lang or {}).get("quote") or {}).get("url"))
+            if u:
+                by_url.setdefault(u, slug)
+        for t in (rec.get("title"), ((rec.get("langs") or {}).get("ar") or {}).get("title")):
+            k = norm_title(t)
+            if k:
+                by_title.setdefault(k, slug)
+    return have, by_url, by_title
+
+
 def page_date(url):
     """The source's own publication date, in the order the site line asked for."""
     try:
@@ -286,6 +342,26 @@ def enrich(payload):
             it["status"] = "stale"
         counts[it["status"]] += 1
 
+    have, by_url, by_title = site_index()
+    for it in items:
+        page = by_url.get(canon_url(it.get("source_url"))) if it.get("source_url") else None
+        if not page:
+            for inst in it.get("story_instances") or []:
+                u = canon_url(inst.get("url") if isinstance(inst, dict) else inst)
+                page = by_url.get(u) if u else None
+                if page:
+                    break
+        if not page:
+            page = by_title.get(norm_title(it.get("title_ar") or it.get("title")))
+        it["page_exists"] = bool(page)
+        it["page_slug"] = page
+        it["page_url"] = ("https://msalah3003-blip.github.io/ala-ras-kol-daqiqa/%s/" % page) if page else None
+    page_counts = {
+        "on_site": sum(1 for i in items if i.get("page_exists")),
+        "candidates": sum(1 for i in items if not i.get("page_exists")),
+        "site_pages": len(have),
+    }
+
     for it in items:
         k = it.get("topic_id")
         if not k:
@@ -318,6 +394,7 @@ def enrich(payload):
         "from_radar": sum(1 for i in items if i.get("story_first_seen_source") == "radar"),
         "status_counts": counts,
         "ledger_topics": len(ledger),
+        "pages": page_counts,
     }
     payload["feed_enrichment"] = summary
     print("enriched %(items)d items: published_at %(with_published_at)d, story_first_seen "
@@ -338,12 +415,67 @@ if missing:
               "along under a green publish." % (p, os.path.basename(p)))
     sys.exit(1)
 payload = enrich(payload)
-TMP = os.path.join(pub, "latest.json.tmp")
+
+# --- two files: what a consumer reads, and everything the engine produced -------------------------
+# 25 Dec: latest.json was 2.8 MB for 49 items and one key - handoff - was 1.08 MB of it. Nothing that
+# reads the feed needs that. The dashboard, the prerender, the site build, the watchdog and the
+# freshness gate read items, handoff.new_sites_line, run, demand_signals, title_dedupe, watchlist and
+# generated_at. The rest is the engine's own record of the pass: worth keeping, not worth serving to
+# every reader. It moves to latest-full.json, which the app build reads instead, and the history
+# snapshot stays whole.
+THIN_ITEM_DROP = (
+    "discovery", "explain", "reach", "lead", "lead_source", "classification", "fit", "fit_ar",
+    "sentiment", "weights", "weights_used", "niche", "niche_basis", "niche_reason", "platforms",
+    "frames", "headline_sources", "publishing_use", "signal_layer", "pattern", "source_families",
+    "discovery_sources", "unused_angle", "suggested_property", "route_confidence", "route_engine",
+    "geographies", "title_ar_coverage_kind", "title_ar_glossary", "title_ar_glossary_coverage",
+    "title_ar_note", "angle_ar_generic", "angle_ar_kind", "needs_new_site_engine",
+    "new_site_reason", "foreign_note", "property", "story_rule", "seed_guard",
+    "title_content_words", "title_complete", "title_ar_coverage",
+)
+THIN_TOP = ("generated_at", "window_hours", "engine", "run", "feed_health", "feed_enrichment",
+            "title_dedupe", "demand_signals")
+
+
+def thin_item(it):
+    o = {k: v for k, v in it.items() if k not in THIN_ITEM_DROP}
+    dc = o.get("dupcheck")
+    if dc:
+        o["dupcheck"] = {"verdict": (dc or {}).get("verdict")}
+    comp = o.get("components")
+    if comp:
+        o["components"] = {k: {"score": (v or {}).get("score") if isinstance(v, dict) else v}
+                           for k, v in comp.items()}
+    return o
+
+
+def thin_payload(full):
+    thin = {k: full[k] for k in THIN_TOP if k in full}
+    h = full.get("handoff") or {}
+    thin["handoff"] = {"new_sites_line": h.get("new_sites_line") or []}
+    thin["watchlist"] = [{"slug": w.get("slug"), "title": w.get("title"),
+                          "title_ar": w.get("title_ar"), "field": w.get("field"),
+                          "source_url": w.get("source_url"), "why": "watchlist"}
+                         for w in (full.get("watchlist") or []) if isinstance(w, dict)]
+    thin["items"] = [thin_item(it) for it in (full.get("items") or [])]
+    return thin
+
+
+FULL = os.path.join(pub, "latest-full.json")
+TMP = os.path.join(pub, "latest-full.json.tmp")
 with open(TMP, "w", encoding="utf-8") as f:
     json.dump(payload, f, ensure_ascii=False)
+os.replace(TMP, FULL)
+thin = thin_payload(payload)
+TMP = os.path.join(pub, "latest.json.tmp")
+with open(TMP, "w", encoding="utf-8") as f:
+    json.dump(thin, f, ensure_ascii=False)
 os.replace(TMP, os.path.join(pub, "latest.json"))
+print("feed: %d bytes served, %d bytes full, %d items, %d with a page"
+      % (os.path.getsize(os.path.join(pub, "latest.json")), os.path.getsize(FULL),
+         len(thin["items"]), sum(1 for i in thin["items"] if i.get("page_exists"))))
 stamp = new.replace("-", "").replace(":", "")
-shutil.copyfile(os.path.join(pub, "latest.json"), os.path.join(pub, "history", stamp + ".json"))
+shutil.copyfile(FULL, os.path.join(pub, "history", stamp + ".json"))
 hdir = os.path.join(pub, "history")
 for f in sorted(f for f in os.listdir(hdir) if f.endswith(".json"))[:-24]:
     os.remove(os.path.join(hdir, f))
