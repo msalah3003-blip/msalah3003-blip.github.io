@@ -130,7 +130,7 @@
 
 | الدور · role | الملف/المسار · path | بدأ · since | بيعمل إيه · doing |
 |---|---|---|---|
-| content | `tools/build_production_line.py` | 2026-12-25T05:37Z | إصلاح طابور خط النشر: يقرا handoff.publishing_line من `data/trends/latest-full.json` مع fallback على `latest.json`، وحرس فشل صامت لما candidate_topics=0 والأرضية مش متحققة |
+| — | — | — | مفيش أقفال دلوقتي · none right now |
 
 **الأقفال في المكان ده بس.** `ala-ras-kol-daqiqa/COORDINATION.md` بيشاور هنا، ومفيش جدول أقفال تاني في الريبو.
 
@@ -189,3 +189,7 @@
 - 2026-12-25T05:53Z · monitor · `.github/workflows/wf_{noimg,lastmod,panel,panel2}.yml` · delete · ملفات workflows لمرة واحدة خلص دورها (`wf_panel3` هو اللي نجّح الشغل). تنضيف، مفيش أثر على النشر.
 
 [2026-12-25T05:22Z] [content] [data/radar/briefs/2026-12-25-nasa-apollo8-flash.md] [add] بريف ترند قوي اتسجل في ملف دايم بدل الطابور المولّد (الطابور بيتبني من جديد كل pass). الموضوع: وميض في ٣ لقطات أبولو ٨ من ٢٧ ديسمبر ١٩٦٨، توقيته يطابق تجربة لوب نور الصينية، والتفسير لسه مفتوح، والصياغة الممنوعة متسجلة في not_stated جوه الملف.
+
+[2026-12-25T05:38Z] [content] [tools/build_production_line.py] [edit] الطابور بقى يقرا `handoff.publishing_line` من `data/trends/latest-full.json`، و`latest.json` fallback لو التقيل مش موجود. السبب: `a90b2eb6` (03:21Z) خفّف `latest.json` لـ`new_sites_line` بس، فالمستهلك قرا 0 من 03:30Z والأرضية 2 اتكسرت. متحقق على الفيد الحي: candidate_topics 0 → 16 (latest-full، generated_at 05:17Z). وزوّدت حرس فشل صامت: طابور 0 والأرضية مش متحققة بقى يكتب `error` بالنص بدل null.
+
+[2026-12-25T05:38Z] [content] [data/briefs-pubitems.json] [note] عيب متسجل ومش متصلح (بند لوحده): في 2 من 3 عناصر، facts[0] كروم الصفحة («Skip to main content» و«JOIN TODAY -->») مش المتن — كاتب بياخد facts[0] هيكتب من قائمة الموقع.
