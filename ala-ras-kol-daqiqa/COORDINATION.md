@@ -1080,3 +1080,5 @@ generation path are theirs to take; what is not on the table is a second player.
 | ٨ | 13:28 | خلص | بناء | §٢٦ + tools/announce.py + ربطه بالجولة والدفع | tools/ · COORDINATION.md | منتظر الدفعة |
 | ٩ | 13:28 | يبدأ | بناء | دفعة: §٢٦ + tools/announce.py + ربط الجولة والدفع | tools/announce.py · tools/cycle.py · tools/push_and_verify.sh · COORDINATION.md | منتظر التحقق |
 | ١٠ | 13:28 | خلص | بناء | دفعة: §٢٦ سجل الإعلان: سطر قبل كل عمل وسطر بعده — tools/announce.py + ربطه بالجولة والدفع | ala-ras-kol-daqiqa/ · ala-ras-build/ | 96dd1c4f0b · ref=ok |
+| ١١ | 13:35 | يبدأ | بناء | دفعة: كروت مشاركة ناقصة (الصين · نيتشر · كوريا) + خطوة الكروت في الجولة | img/share/ · tools/cycle.py · tools/make-share-cards.py | منتظر التحقق |
+| ١٢ | 13:35 | خلص | بناء | دفعة: كروت المشاركة: خبران اتنشروا من غير كارت — الخطوة دخلت الجولة، والكروت الناقصة نزلت | ala-ras-kol-daqiqa/ · ala-ras-build/ | 518b954c5b · ref=ok |
