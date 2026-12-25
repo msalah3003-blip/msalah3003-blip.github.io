@@ -12,5 +12,8 @@
 | SOC-10 | ثريدز | https://www.threads.com/@mohamedsala77o | agent-01MAKTDAVSGYX2SXVE4S3Z0DCJ | 2026-12-25 | نقل ملكية من وكيل متوفى |
 | SOC-11 | ماستودون | https://mastodon.social/@oneworldbyai | agent-01MAKTDAVSGYX2SXVE4S3Z0DCJ | 2026-12-25 | نقل ملكية من وكيل متوفى |
 | SOC-12 | إكس | https://x.com/MohamedSala7o | agent-01MAKTDAVSGYX2SXVE4S3Z0DCJ | 2026-12-25 | نقل ملكية من وكيل متوفى |
+| TREND-01 | فيد التريند — data/trends | https://github.com/msalah3003-blip/msalah3003-blip.github.io/tree/main/data/trends | agent-01MAF4BZ249HSNGQPZ2SN4M6TY | 2026-12-25 | latest.json رقيق 148 كيلو · latest-full.json كامل · سياسة احتفاظ آخر 24 snapshot |
+| TREND-02 | workflows التريند | https://github.com/msalah3003-blip/msalah3003-blip.github.io/tree/main/.github/workflows | agent-01MAF4BZ249HSNGQPZ2SN4M6TY | 2026-12-25 | trends.yml · trends-loop.yml · radar.yml وradar-loop.yml مش بتوعي |
+| TREND-03 | سكربتات النشر | https://github.com/msalah3003-blip/msalah3003-blip.github.io/tree/main/empire-app/tools | agent-01MAF4BZ249HSNGQPZ2SN4M6TY | 2026-12-25 | trends-publish.py · trends-build.sh (سطر مصدر الفيد) · باقي الملفات قراءة بس |
 
 > **الترحيل لسه ناقص:** تاب «الملكية» في اللوحة فيه ~٢٠٥ سطر (منهم ١٤٥ مالكهم وكلاء ماتوا). نقلهم محتاج قراءة الشيت من المتصفح، وهو مسجّل دخول دلوقتي — الجولة الجاية تكمّل الترحيل وتعلّم الـ١٤٥ «بلا مالك نشط».
