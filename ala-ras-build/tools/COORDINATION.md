@@ -314,3 +314,75 @@ generated image with a credit naming a real photographer and a Commons link to a
 replaced with the generated label, fake source pages removed, images untouched. Three generated images do
 not depict their curated subject; that needs regeneration, not looser terms, so they stay flagged.*
 
+
+## ١٨) صفحة الخصوصية كانت بتقول إعلانات والموقع مطفّي (2026-12-25، 07:25)
+
+**قرار main:** الإعلانات تفضل مطفية، ومش سؤال يتناقش تاني. السبب: الموقع عمره ٤ أيام، ومفيش شبكة محترمة
+هتوافق عليه دلوقتي، واللي هيوافق هي اللي عرضت overlay على ٣ من ٥ تحميلات موبايل. والهدف الحقيقي إن الموقع
+يبقى مؤهّل للشبكة اللي صاحب الموقع عايزها، مش إنه يحطّ أي حاجة.
+
+**العيب اللي كان على المخدوم:** `privacy.html` كانت لسه بتقول «الموقع بيعرض إعلانات من شبكة Adsterra
+(بانرات داخل المقالات، وفي الرئيسية وصفحات الأقسام)» — وده وصف لشبكة اتشالت في ٢٤ ديسمبر. صفحة خصوصية
+بتوصف شريك بيقدّم صفر حاجة مش «إفصاح زيادة»، هي **تصريح غلط** عن اللي الموقع بيعمله ببيانات القارئ.
+و`about.html` و`contact.html` (اللي اتصلحوا قبل كده) كانوا بيقولوا «مفيش إعلانات» — يعني الموقع كان
+بيقول حاجتين متضادتين عن نفسه في نفس الوقت.
+
+**اللي اتصلح (٣ ملفات، ومفيش أي مفتاح إعلان اتلمس):**
+- `src/pages/privacy.json`: قسم «الكوكيز والإعلانات» اتقسم لقسمين. «الكوكيز»: مفيش كوكيز من عندنا،
+  وGoatCounter بدون كوكيز. «الإعلانات»: مفيش إعلانات ولا سكربت شبكة بيتحمّل؛ وسطر بالتاريخ إن الصفحة كانت
+  بتقول Adsterra والوصف ده بقى غلط واتصلح؛ وسطر عن اللي هيتغير لو الإعلانات رجعت (مين الشبكة، إيه الكوكيز،
+  إزاي تقفلها) — والكتابة هنا **قبل** تشغيل أي سكربت. وقسم «التغييرات» بقى فيه التاريخين.
+- `src/pages/terms.html.json`: «الموقع ممكن يعرض إعلانات» بقى «الموقع مش بيعرض إعلانات دلوقتي»، مع نفس شرط
+  التمييز وعدم تأثير المعلن، وإحالة لصفحة الخصوصية.
+- `tools/seo.json`: وصف صفحة الخصوصية كان بيقول «دور إعلانات جوجل أدسنس» — اتغيّر. الوصف القديم كان
+  بيتكرر في ٤ أماكن (meta + og + twitter + JSON-LD)، فالتصريح الغلط كان بيتقرا في نتيجة البحث نفسه.
+
+**التحقق:** على المخدوم بعد النشرة، `curl` لصفحة الخصوصية: صفر «Adsterra»، وصفر «أدسنس»، وسطر «مش بيعرض
+إعلانات دلوقتي» موجود، وGoatCounter لسه مذكور كعدّاد شغال. الأرقام في التقرير لـmain بالسطر اللي فيه الـcurl.
+
+*Main decided ads stay off, not as an open question: a four-day-old site gets rejected by any network worth
+having, and the ones that accept it are the ones that served a scareware overlay on three of five mobile loads.
+The defect this closed was `privacy.html` still describing Adsterra as a live partner while `about.html` and
+`contact.html` said there were no ads — two contradictory statements about the same site. The ads/cookies
+section is now two sections: cookies (none from us, GoatCounter is cookie-less) and ads (none today, with the
+date the old description became false, and the promise that any return is written there before a script runs).
+`terms.html` and the privacy meta description in `tools/seo.json` carried the same false claim and were fixed;
+no ad key was touched.*
+
+## ١٩) قائمة التحسين المرتبة (2026-12-25)
+
+الترتيب هنا هو اللي «الفحص اليومي» بياخد منه بند واحد كل يوم (أعلى بند مفتوح). كل بند مكتوب بالدليل، ومفيش
+بند بيتقفل بكلام — بيتقفل بنداء على المخدوم.
+
+**١. مؤهّلات AdSense — قايمة شرط بالدليل.** (الأولوية الأولى: دي طريق الفلوس الوحيد، وأربع بنود فيها
+هيكلية مش تحريرية.)
+
+| الشرط | الدليل المقاس (2026-12-25، 07:10Z) | الحالة |
+|---|---|---|
+| أصل يقدر AdSense يتحقق منه | الموقع على مسار `msalah3003-blip.github.io/ala-ras-kol-daqiqa/`، وجذر الدومين منتج تاني (عنوانه «لوحة عالم واحد»)، و`/ads.txt` على الجذر بيرجّع 200 وفيه `google.com, pub-3196295792867801, DIRECT`، و`/ala-ras-kol-daqiqa/ads.txt` بيرجّع 404 | **ناقص قرار:** دومين خاص للخبر، أو إرسال جذر الدومين (وده بيلزق الموقع بمشاريع مش أخبار) |
+| محتوى أصلي مش منسوخ | ٥٨ مقال في الخريطة، عيّنة ١٥ صفحة: ٥٠٠–٧٦٦ كلمة (الوسيط ٥٨٠)، كل مقال بزاويته ومصادره في آخر الصفحة، والمدونة تيزر ٣٥٠–٦٠٠ حرف مش نسخة | **جاهز، وأعلى خطر:** طريقة الشغل نفسها تلخيص لمصادر تانية — المراجع ممكن يقراها «aggregation» |
+| صفحات كافية وعميقة | ٧٦ URL في sitemap، ٥٨ مقال، ٧ أقسام؛ بس سبورت فيها خبر واحد، وثقافة ٣ ومصر ٣ | **ناقص:** الأقسام الرقيقة |
+| صفحات الثقة موجودة وصادقة | about/contact/privacy/terms كلها 200؛ الخصوصية اتصلحت النهاردة (§١٨) | **جاهز** |
+| سياسة خصوصية تذكر كوكيز جوجل | دلوقتي بتقول مفيش إعلانات ومفيش كوكيز — وده صح للوضع الحالي، وناقص **قبل** التشغيل | **ناقص:** يتكتب في نفس الكوميت اللي بيشغّل الإعلان |
+| زحف وفهرسة | robots 200 بيسمح وبيعلن خريطتين، canonical على كل صفحة، https، news-sitemap ٤١ URL؛ لكن `site:` على مسار الموقع = **صفر صفحة** من المسار، بينما مشاريع تانية على نفس الدومين مفهرسة (thikaa، adawatik، laab، shop…) | **ناقص:** Search Console + أول لينكات داخلة |
+| مفيش محتوى ممنوع | الخبر بيغطي حروب وسياسة (مسموح)، و`publish.py` بيرفض الإعلان على الصفحات اللي `sensitive` | **جاهز** |
+| الإعلانات نفسها مطفية وحارس الشبكات قائم | `ADS_ON = False`، حارس البوبندر في `gen.py` دائم | **جاهز** |
+| حالة الحساب | `pub-3196295792867801` معلن على جذر الدومين — بس مين مالكه، وهل معتمد، وهل يقبل إضافة موقع، مش بيتحقق من بره | **سؤال لصاحب الموقع** |
+
+**٢. إعادة توليد ٣ صور مش بتوصف الموضوع** (`openai-codex-researcher-decisions`،
+`unicef-gaza-387-children-ceasefire-winter`، `musk-spacex-2-8b-trump-accounts`). الكريدت اتصلح في الفحص
+اليومي، بس الصورة نفسها لسه مش الموضوع — والحل توليد جديد، مش توسيع `img_subject_must`.
+**٣. الفهرسة:** Search Console + لينكات داخلية بين الأقسام. الموقع مش مفهرس على مساره، وأي شغل تحريري قبل ده
+مش بيتقرا.
+**٤. الأقسام الرقيقة:** سبورت خبر واحد، وثقافة ومصر ٣ لكل واحدة. القاعدة القائمة (جودة مش عدد) مش هتتغير —
+يعني الحل إن القسم مايظهرش في الناف بار لحد ما يوصل حد معقول، مش إننا نكتب حشو.
+**٥. الصفحة المرجعية (§٢٠)** — لسه محتاجة قرار صاحب الموقع على المصادر.
+
+*The ranked improvement list the daily pass draws from. Item 1 is the AdSense readiness checklist with the
+measured evidence per row: the site sits on a path under a host whose root is a different product and whose
+`ads.txt` (200) already declares `pub-3196295792867801`, while the path's own `ads.txt` is 404; 58 article
+pages run 500–766 words; about/contact/privacy/terms are all 200 and now truthful; robots and both sitemaps
+are served; a `site:` query returns zero pages from the news path while other projects on the host are
+indexed; ads are off with the guard permanent. Account ownership and approval status cannot be verified from
+outside and is the owner's question. Items 2–5 follow: three generated images that do not depict their
+subject, indexing, thin sections, and the reference-page proposal.*
