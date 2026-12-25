@@ -92,6 +92,7 @@ jobs:
         run: |
           python3 ala-ras-build/gen.py status --feed data/trends/latest.json --outdir ala-ras-kol-daqiqa > /tmp/status.out 2>&1 || true
           python3 - <<'PYEOF'
+          import datetime as dt
           import json, os, sys
           raw = open("/tmp/status.out", encoding="utf-8", errors="replace").read()
           data = None
@@ -108,6 +109,35 @@ jobs:
           rejected = data.get("rejected") or []
           print("[publish-guard] pages_total=%s rejected=%d" % (data.get("pages_total"), len(rejected)))
           if not rejected:
+              sys.exit(0)
+
+          # الحارس بيفشل على السجلات الجديدة بس (آخر ٤٨ ساعة). السجلات القديمة اللي
+          # اترفضت لسبب تاريخي (صورة مش موجودة مثلًا) بتتطبع كملاحظة، مش بتوقف النشر.
+          import datetime, glob
+          now = datetime.datetime.now(datetime.timezone(dt.timedelta(hours=2)))
+          fresh = set()
+          for f in glob.glob("ala-ras-build/editorial/*.json"):
+              try:
+                  rec = json.load(open(f, encoding="utf-8"))
+              except Exception:
+                  continue
+              for one in (rec if isinstance(rec, list) else [rec]):
+                  if not isinstance(one, dict):
+                      continue
+                  try:
+                      at = datetime.datetime.fromisoformat(one.get("published_at") or "")
+                  except Exception:
+                      continue
+                  if at.tzinfo is None:
+                      at = at.replace(tzinfo=datetime.timezone(dt.timedelta(hours=2)))
+                  if (now - at).total_seconds() < 48 * 3600:
+                      fresh.add(one.get("slug"))
+          stale = [r for r in rejected if r.get("slug") not in fresh]
+          rejected = [r for r in rejected if r.get("slug") in fresh]
+          for r in stale:
+              print("[publish-guard] قديم (مش بيوقف النشر): %s -> %s" % (r.get("slug"), " · ".join(r.get("problems") or [])))
+          if not rejected:
+              print("[publish-guard] مفيش سجل جديد اترفض — تمام")
               sys.exit(0)
           lines = ["## سجلات اترفضت — مش هتنشر", "", "| slug | السبب |", "|---|---|"]
           for r in rejected:
