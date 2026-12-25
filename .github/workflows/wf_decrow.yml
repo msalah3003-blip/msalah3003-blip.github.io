@@ -1,0 +1,67 @@
+# Hand-run tool: one row in coordination/DECISIONS.md (main's order, 25 Dec 22:55).
+name: decisions row
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+  actions: write
+concurrency:
+  group: repo-writes-decisions
+  cancel-in-progress: false
+jobs:
+  row:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Append the row
+        run: |
+          set -euo pipefail
+          cat > /tmp/row.py <<'PY_EOF'
+          p = "coordination/DECISIONS.md"
+          KEY = "اللوحة `coordination/` عامة عن قصد"
+          ROW = ("| 2026-12-25 | agent-01MAF4N09QRP0YYR0RX94ECTFT | "
+                 "**" + KEY + "** — هي الواجهة اللي محمد بيقرا منها من موبايله، ولازم تفضل في artifact النشر. "
+                 "أي محاولة «تخصيصها» أو استثنائها من النشر هتتكسر: `03c9f5c7e` و`76acc5329` خلّوا "
+                 "`/coordination/` يرجّع ٤٠٤، واترجعت في `c3f854eb2`. | "
+                 "أي وكيل بيعدّل `.github/workflows/pages.yml` | معتمد |")
+          s = open(p, encoding="utf-8").read()
+          if KEY in s:
+              print("row already present")
+          else:
+              if not s.endswith("\n"):
+                  s += "\n"
+              s += ROW + "\n"
+              open(p, "w", encoding="utf-8").write(s)
+              print("row appended; bytes now", len(s.encode()))
+          PY_EOF
+          python3 /tmp/row.py
+          echo "rows matching key: $(grep -c 'اللوحة `coordination/` عامة عن قصد' coordination/DECISIONS.md)"
+          echo "bytes: $(wc -c < coordination/DECISIONS.md)"
+      - name: Commit and push
+        run: |
+          set -uo pipefail
+          git config user.name "news-property"
+          git config user.email "actions@users.noreply.github.com"
+          git add -A coordination
+          if git diff --cached --quiet; then echo "nothing staged"; exit 0; fi
+          git commit -m "[agent-01MAF4N09QRP0YYR0RX94ECTFT][board] DECISIONS: اللوحة عامة عن قصد — واجهة محمد على موبايله"
+          for i in $(seq 1 10); do
+            git fetch -q origin main
+            if git rebase origin/main >/dev/null 2>&1; then
+              if git push origin HEAD:main; then echo "pushed on attempt $i"; git log -1 --format='%H %s'; break; fi
+            else
+              git rebase --abort >/dev/null 2>&1 || true
+            fi
+            sleep 8
+          done
+          git fetch -q origin main && [ "$(git rev-parse HEAD)" = "$(git rev-parse origin/main)" ] || { echo "::error::push failed"; exit 1; }
+      - name: Deploy Pages (P-022)
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          sleep 5
+          curl -sS -X POST -H "Authorization: Bearer $GH_TOKEN" -H "Accept: application/vnd.github+json" \
+            "https://api.github.com/repos/${{ github.repository }}/actions/workflows/pages.yml/dispatches" \
+            -d '{"ref":"main"}' -w "\npages dispatch %{http_code}\n" || true
