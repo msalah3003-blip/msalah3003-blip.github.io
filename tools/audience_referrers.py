@@ -57,6 +57,7 @@ def main():
     out={"schema":"audience/referrers/1","date":day,
          "source":"abacus.jasoncameron.dev/get/oneworld-evo (عدّاد /i18n.js)",
          "note":"null = المفتاح مش موجود: الصفحة مش محسوبة أو مفيش زيارات مسجّلة — مش صفر مؤكد",
+         "partial":unread>0,
          "totals":{"counted_pages":counted,"uncounted_pages":uncounted,"unread_keys":unread,"from_youtube":yt if yt_seen else None},
          "pages":pages}
     print(json.dumps(out, ensure_ascii=False, indent=1))
