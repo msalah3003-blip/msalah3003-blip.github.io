@@ -1,0 +1,58 @@
+# Hand-run tool: runs properties/../tools? no: ala-ras-build/tools/titles5.py — the five titles and
+# descriptions from main in the editorial records, plus the Japan defence number, plus P-016.
+name: five titles and descriptions
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+  actions: write
+jobs:
+  titles:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Write the five records and P-016
+        run: |
+          set -euo pipefail
+          python3 ala-ras-build/tools/titles5.py
+          python3 - <<'PY'
+          p = 'coordination/PROBLEMS.md'
+          row = ('| P-016 | open | agent-01MAF4N09QRP0YYR0RX94ECTFT | '
+                 '**التحقق من `git show origin/main:<path>`، مش من المخدوم ومش من تقرير الـworkflow.** المخدوم بيكدب بسبب كاش Pages، والـworkflow بيكدب لأنه بيكتب «نجاح» حتى لو الملف مرجعش في الكوميت | '
+                 'تقرير «الخريطة المسطّحة ١١٧٤٣٤ بايت» كان غلط و`git show origin/main:sitemap.xml` كان ٦٠٣ بايت `sitemapindex` · ورن `dimagh-ala` كتب كوميت مش موجود | '
+                 'كل الوكلاء | 2026-12-25 17:17 |\n')
+          s = open(p, encoding='utf-8').read()
+          if 'P-016' in s:
+              print('P-016 already recorded')
+          else:
+              open(p, 'a', encoding='utf-8').write(row)
+              print('P-016 appended')
+          PY
+      - name: Commit and push
+        run: |
+          set -uo pipefail
+          git config user.name "news-property"
+          git config user.email "actions@users.noreply.github.com"
+          git add -A
+          if git diff --cached --quiet; then echo "nothing staged"; exit 0; fi
+          git commit -m "[agent-01MAF4N09QRP0YYR0RX94ECTFT][web] five titles and descriptions, the Japan defence number, and P-016"
+          for i in $(seq 1 10); do
+            git fetch -q origin main
+            if git rebase origin/main >/dev/null 2>&1; then
+              if git push origin HEAD:main; then echo "pushed on attempt $i"; git log -1 --format='%H %s'; exit 0; fi
+            else
+              git rebase --abort >/dev/null 2>&1 || true
+            fi
+            sleep 8
+          done
+          echo "::error::push failed"; exit 1
+      - name: Dispatch the builder and the deploy
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          sleep 5
+          for wf in ala-ras-kol-daqiqa.yml pages.yml; do
+            curl -sS -X POST -H "Authorization: Bearer $GH_TOKEN" -H "Accept: application/vnd.github+json" \
+              "https://api.github.com/repos/${{ github.repository }}/actions/workflows/$wf/dispatches" \
+              -d '{"ref":"main"}' -w "\n$wf dispatch %{http_code}\n" || true
+          done
