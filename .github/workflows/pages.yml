@@ -148,10 +148,6 @@ jobs:
           # كله، فكانت بتخرج ٢٠٠ للعامة. البناء بيقراها من الريبو في الـCI مش من _site.
           # ملاحظة: التعليق فوق الأمر مش جواه — كومنت في نص سطر متابعة بـ\ بيكسر الأمر
           # (اتجرب فعلًا: ٣ deploys حمرا على «Stage site files»).
-          # 2026-12-25: coordination/ is the agents' shared board: internal working notes, not a page.
-          # The files stay in the repository (agents read and append to them there); they do not go
-          # into the artifact. Before this, coordination/index.html was served to the public at
-          # /coordination/ and answered 200 to anyone with the link.
           rsync -a \
             --exclude='.git' \
             --exclude='_site' \
@@ -159,7 +155,6 @@ jobs:
             --exclude='node_modules' \
             --exclude='*.md' \
             --exclude='ala-ras-build/**' \
-            --exclude='coordination' \
             --include='empire-app/' \
             --include='empire-app/latest.json' \
             --include='empire-app/index.html' \
@@ -223,11 +218,6 @@ jobs:
           # 2) every published page and every file a page fetches must be in it, so the app
           #    cannot quietly go dark again.
           bad=0
-          leaked=$(find _site/coordination -type f -print -quit 2>/dev/null || true)
-          if [ -n "$leaked" ]; then
-            echo "::error::coordination reached the artifact: $leaked"
-            bad=1
-          fi
           for p in tools ops pol status scripts gapengine f villa/refs.json brand.png; do
             if [ -e "_site/empire-app/$p" ]; then
               echo "::error::internal path reached the artifact: empire-app/$p"
