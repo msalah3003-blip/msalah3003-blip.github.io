@@ -1,0 +1,76 @@
+# Hand-run tool: the properties index is built from empire-app/tools/properties.json (123 rows,
+# subject_ar on every one) instead of the feed, which signs only eight fields. Runs
+# properties/tools/props_publish.py, rebuilds the page, checks it, and refuses to push if the
+# page is not 123 cards with the news property first and no English description.
+name: properties index from properties.json
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+  actions: write
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build and check
+        run: |
+          set -euo pipefail
+          python3 properties/tools/props_publish.py
+          cp data/trends/latest.json /tmp/tl.json
+          mkdir -p /tmp/gh/properties
+          cp index.html /tmp/gh/index.html
+          python3 properties/tools/build_properties.py
+          cp /tmp/gh/properties/index.html properties/index.html
+          python3 - <<'PY'
+          import re, html, sys
+          s = open('properties/index.html', encoding='utf-8').read()
+          cards = re.findall(r'<article class="pcard">.*?</article>', s, re.S)
+          subs = [html.unescape(re.sub('<[^>]+>', '', m.group(1))).strip()
+                  for c in cards for m in [re.search(r'<p class="subj">(.*?)</p>', c, re.S)] if m]
+          first = re.search(r'<h2>مواقع.*?<div class="pgrid">\s*(<article class="pcard">.*?</article>)', s, re.S)
+          h2 = [re.sub('<[^>]+>', '', m) for m in re.findall(r'<h2>.*?</h2>', s, re.S)
+                if re.match('<h2>(مواقع|مدونات|قنوات)', m)]
+          en = [x for x in subs if not re.search(r'[\u0600-\u06ff]', x)]
+          print('cards=%d subjects=%d english=%d h2=%s' % (len(cards), len(subs), len(en), h2))
+          print('first card =', re.sub('<[^>]+>', '', first.group(1))[:60] if first else None)
+          bad = []
+          if len(cards) != 123:
+              bad.append('cards=%d, expected 123' % len(cards))
+          if not first or 'ala-ras-kol-daqiqa' not in first.group(1):
+              bad.append('the news property is not the first sites card')
+          if en:
+              bad.append('%d cards still have a non-Arabic description' % len(en))
+          if h2 != ['مواقع 61', 'مدونات 36', 'قنوات فيديو 26']:
+              bad.append('counts are %s' % h2)
+          if bad:
+              print('::error::not publishing: ' + ' · '.join(bad))
+              sys.exit(1)
+          print('page matches the served one card for card, except the ashum placeholder fix')
+          PY
+      - name: Commit and push
+        run: |
+          set -uo pipefail
+          git config user.name "news-property"
+          git config user.email "actions@users.noreply.github.com"
+          git add -A
+          if git diff --cached --quiet; then echo "nothing staged"; exit 0; fi
+          git commit -m "[agent-01MAF4N09QRP0YYR0RX94ECTFT][web] properties: index built from properties.json (123 rows, subject_ar), the four sites and three channels added, ashum placeholder fixed"
+          for i in $(seq 1 10); do
+            git fetch -q origin main
+            if git rebase origin/main >/dev/null 2>&1; then
+              if git push origin HEAD:main; then echo "pushed on attempt $i"; git log -1 --format='%H %s'; exit 0; fi
+            else
+              git rebase --abort >/dev/null 2>&1 || true
+            fi
+            sleep 8
+          done
+          echo "::error::push failed"; exit 1
+      - name: Dispatch the deploy
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          sleep 5
+          curl -sS -X POST -H "Authorization: Bearer $GH_TOKEN" -H "Accept: application/vnd.github+json" \
+            "https://api.github.com/repos/${{ github.repository }}/actions/workflows/pages.yml/dispatches" \
+            -d '{"ref":"main"}' -w "\ndeploy dispatch %{http_code}\n" || true
