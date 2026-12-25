@@ -1638,7 +1638,7 @@ def render_page(rec, code, all_langs, feed_stamp):
     parts.append("""</main>
 <footer class="bottom"><div class="wrap">
   <p>%(foot)s</p>
-  <p><a href="%(home)s">%(home_label)s</a> · <a href="%(about)s">%(about_label)s</a></p>
+  <p><a href="%(home)s">%(home_label)s</a> · <a href="%(about)s">%(about_label)s</a> · <a href="/properties/">فهرس المواقع</a></p>
 </div></footer>
 </body></html>
 """ % {"brand": BRAND,
