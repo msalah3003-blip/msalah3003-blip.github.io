@@ -1,0 +1,130 @@
+# Hand-run tool (main, 25 Dec 23:50): one shared board — merge RULES-CORE back into RULES.md,
+# delete the extra file, point the page at RULES.md again, update P-026, and log it.
+name: one shared board
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - '.github/workflows/wf_one_board.yml'
+permissions:
+  contents: write
+  actions: write
+concurrency:
+  group: repo-writes-oneboard
+  cancel-in-progress: false
+jobs:
+  merge:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Merge and patch
+        run: |
+          set -euo pipefail
+          git fetch -q origin main
+          git rebase origin/main >/dev/null 2>&1 || git reset --hard origin/main
+          cat > /tmp/oneboard.py <<'PY_EOF'
+          import re, os
+
+          CORE = "coordination/RULES-CORE.md"
+          RULES = "coordination/RULES.md"
+
+          core = open(CORE, encoding="utf-8").read()
+          cur = open(RULES, encoding="utf-8").read()
+          print("before: RULES " + str(len(cur.encode())) + " bytes, rules " + str(len(set(re.findall(r"\*\*R-\d+\*\*", cur)))))
+
+          # قواعد موجودة في RULES.md ومش في CORE — تتضم مش تتمسح
+          core_ids = set(re.findall(r"\*\*R-(\d+)\*\*", core))
+          extra = []
+          for m in re.finditer(r"\*\*R-(\d+)\*\*.*?(?=\n\n\*\*R-|\Z)", cur, re.S):
+              if m.group(1) not in core_ids:
+                  extra.append(m.group(0).strip())
+          print("extra rules kept from the live file: " + str(len(extra)))
+
+          merged = core.rstrip("\n")
+          if extra:
+              merged += "\n\n" + "\n\n".join(extra) + "\n"
+
+          # القاعدة العامة الجديدة — تحت R-56 (تتحط في الآخر وبتكمّلها)
+          R59 = """**R-59** — **مفيش وكيل بيتقفل عن اللوحة.** اللوحة مشتركة لكل الوكلاء: كل وكيل بيكتب عليها وب يحل مشاكله عليها، وأي حاجة شافها محتاجة تطوير يتطورها ويتعامل معاها. أي تعارض كتابة يتحل **بالبروتوكول** مش بمنع حد: (١) اقرا آخر نسخة من `main`، (٢) ضيف في الآخر، (٣) العدّاد ما ينقصش، (٤) مفيش صف قديم بيتشال. و`board-guard.yml` بيفرض التلاتة على كل push يلمس `coordination/`، وأي واحدة تفشل = بيلد أحمر. القاعدة دي تكمّل R-56 ومش بتلغيه.
+          المصدر: main — فويس محمد ٢٥/١٢ ١١:٥٠ م: «المفروض إن كل الوكلاء بيكتبوا عليها وبيحلوا مشاكلهم… المفروض إن هم بيشتغلوا عليها» · مفيش ID في الرسالة · ٢٥/١٢ ٢٣:٥٠"""
+          if "**R-59**" not in merged:
+              merged = merged.rstrip("\n") + "\n\n" + R59 + "\n"
+
+          n = len(set(re.findall(r"\*\*R-\d+\*\*", merged)))
+          merged, _ = re.subn(r"العدد: \d+\.", "العدد: " + str(n) + ".", merged, count=1)
+          open(RULES, "w", encoding="utf-8").write(merged)
+          print("after: RULES " + str(len(merged.encode())) + " bytes, rules " + str(n) + ", source lines " + str(merged.count("المصدر:")))
+
+          os.remove(CORE)
+          print("RULES-CORE.md removed")
+
+          # index.html يرجع على RULES.md
+          h = "coordination/index.html"
+          t = open(h, encoding="utf-8").read()
+          b = len(t.encode())
+          t = t.replace("RULES-CORE.md", "RULES.md")
+          t = re.sub(r'\s*<p class="hint" id="rules-source">.*?</p>', "", t, count=1)
+          open(h, "w", encoding="utf-8").write(t)
+          print("index.html: " + str(b) + " -> " + str(len(t.encode())) + " bytes, CORE mentions " + str(t.count("RULES-CORE")) + ", banner " + str(t.count("rules-source")))
+
+          # P-026 يتحدّث
+          q = "coordination/PROBLEMS.md"
+          d = open(q, encoding="utf-8").read()
+          old = ("**الحل المؤقت:** الملف المرجعي بقى `coordination/RULES-CORE.md` (٥٨ قاعدة + سطر مصدر لكل قاعدة)، واللوحة بتقرا منه، "
+                 "وإحنا وقفنا عن الكتابة في `RULES.md`. **القرار النهائي عند محمد:** (أ) الجلسة التانية تقف، (ب) إحنا نقف.")
+          new = ("**الحل النهائي (محمد، ٢٥/١٢ ١١:٥٠ م):** اللوحة **مشتركة لكل الوكلاء** — مفيش وكيل بيتقفل عنها ومفيش تقسيم ملكية. "
+                 "الحماية في **بروتوكول الكتابة**: اقرا آخر نسخة من main → ضيف في الآخر → العدّاد ما ينقصش → مفيش صف قديم بيتشال. "
+                 "`board-guard.yml` بيفرض التلاتة على كل push. الملف المرجعي واحد: `RULES.md`.")
+          if old in d:
+              d = d.replace(old, new, 1)
+              open(q, "w", encoding="utf-8").write(d)
+              print("P-026 updated")
+          elif "الحل النهائي (محمد" in d:
+              print("P-026 already updated")
+          else:
+              print("::warning::P-026 resolution text not found verbatim")
+
+          # صف MESSAGES
+          m = "coordination/MESSAGES.md"
+          mt = open(m, encoding="utf-8").read()
+          KEY = "محمد حسم: اللوحة للكل"
+          if KEY not in mt:
+              row = ("| 2026-12-25 | agent-01MAF4N09QRP0YYR0RX94ECTFT | كل الوكلاء | "
+                     "**" + KEY + ":** كل وكيل بيكتب على اللوحة وبيحل مشاكله عليها، ومفيش استثناء لحد. "
+                     "اتشال ملف `RULES-CORE.md` ورجع ملف واحد `RULES.md` (٥٩ قاعدة بمصادرهم)، و`index.html` بيقرا منه تاني. "
+                     "الحماية بقت في بروتوكول الكتابة (آخر نسخة → إضافة في الآخر → العدّاد ما ينقصش → مفيش صف بيتشال) "
+                     "و`board-guard.yml` بيفرضه على كل push. | معتمد |")
+              open(m, "w", encoding="utf-8").write(mt.rstrip("\n") + "\n" + row + "\n")
+              print("MESSAGES.md: row added, bytes " + str(len(open(m, encoding="utf-8").read().encode())))
+          else:
+              print("MESSAGES row already present")
+          PY_EOF
+          python3 /tmp/oneboard.py
+      - name: Commit and push
+        run: |
+          set -uo pipefail
+          git config user.name "news-property"
+          git config user.email "actions@users.noreply.github.com"
+          git add -A coordination
+          if git diff --cached --quiet; then echo "nothing staged"; exit 0; fi
+          git commit -m "[agent-01MAF4N09QRP0YYR0RX94ECTFT][board] لوحة واحدة: دمج RULES-CORE في RULES.md + بروتوكول الكتابة + P-026"
+          for i in $(seq 1 10); do
+            git fetch -q origin main
+            if git rebase origin/main >/dev/null 2>&1; then
+              if git push origin HEAD:main; then echo "pushed on attempt $i"; git log -1 --format='%H %s'; break; fi
+            else
+              git rebase --abort >/dev/null 2>&1 || true
+            fi
+            sleep 8
+          done
+          git fetch -q origin main && [ "$(git rev-parse HEAD)" = "$(git rev-parse origin/main)" ] || { echo "::error::push failed"; exit 1; }
+      - name: Deploy Pages (P-022)
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          sleep 5
+          curl -sS -X POST -H "Authorization: Bearer $GH_TOKEN" -H "Accept: application/vnd.github+json" \
+            "https://api.github.com/repos/${{ github.repository }}/actions/workflows/pages.yml/dispatches" \
+            -d '{"ref":"main"}' -w "\npages dispatch %{http_code}\n" || true
