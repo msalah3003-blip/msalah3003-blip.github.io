@@ -41,19 +41,21 @@ else:
     print('app.js: counter appended')
 
 # 3) تلات صفحات اشتراك زيادة
-EXTRA = [('theworldexplainedar', 'اكتشف العالم'),
-         ('ulumbasitascience', 'علوم بسيطة'),
-         ('sharhbebasata', 'شروحات ببساطة')]
+EXTRA = [('theworldexplainedar', 'اكتشف العالم', 'TheWorldExplainedAr'),
+         ('ulumbasitascience', 'علوم بسيطة', 'UlumBasitaScience'),
+         ('sharhbebasata', 'شروحات ببساطة', 'SharhBebasata')]
 TPL = open('go/sub/alaamaqar/index.html', encoding='utf-8').read()
 made = []
-for path, name in EXTRA:
+for path, name, handle in EXTRA:
     d = os.path.join('go/sub', path)
     os.makedirs(d, exist_ok=True)
     p = os.path.join(d, 'index.html')
-    url = 'https://www.youtube.com/@%s?sub_confirmation=1' % handle
     # المطابقة غير حساسة لحالة الحرف: القالب مكتوب فيه @AlAamaqAR
     html = re.sub(r'youtube\.com/@[A-Za-z0-9_]+', 'youtube.com/@' + handle, TPL)
     html = html.replace('الأعماق', name)
+    # القالب بيحمل الـcanonical ومفتاح العدّاد بتاع alaamaqar — لازم يتغيروا للصفحة نفسها
+    html = html.replace('/go/sub/alaamaqar/', '/go/sub/%s/' % path)
+    html = html.replace('sub-alaamaqar', 'sub-%s' % path)
     open(p, 'w', encoding='utf-8').write(html)
     made.append(path)
 print('go/sub: %d pages written (%s)' % (len(made), ', '.join(made)))
