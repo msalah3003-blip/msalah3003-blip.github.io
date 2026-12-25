@@ -71,3 +71,30 @@
 
 [2026-12-25T02:21Z] [monitor] [COORDINATION.md] [edit] ضفت «رسالة لكل وكيل بيقرأ الملف» في أول الملف بأمر محمد.
 [2026-12-25T02:22Z] [monitor] [COORDINATION.md] [edit] ضفت قسم «رسائل» تحت رسالة الوكلاء، وأول رسالة من monitor لـall.
+
+---
+
+## LIVE LOCKS — أقفال الشغل الجاري
+
+| الدور · role | الملف/المسار · path | بدأ · since | بيعمل إيه · doing |
+|---|---|---|---|
+| — | — | — | مفيش أقفال دلوقتي · none right now |
+
+**الأقفال في المكان ده بس.** `ala-ras-kol-daqiqa/COORDINATION.md` بيشاور هنا، ومفيش جدول أقفال تاني في الريبو.
+
+---
+
+## السجل · LOG
+
+**الصيغة:** `[ISO time] [role] [file] [add|edit|delete] [سطر واحد: إيه وليه]`
+
+- 2026-12-25T02:19Z · ads · `ala-ras-build/tools/render_design.py` · edit · **شيل كل كود أدستيرا** بعد scareware على الموبايل (أوفرلاي «System Warning Detected» + طلب تركيب تطبيق، ٣/٥ تحميلات على ٣٩٠px). `ADS_ON=False`، `SOCIAL_TAG=''`، `ad_aside()` و`native_aside()` بيرجعوا فاضي. النطاق فيه ٣٤ موقع فتحذير واحد بيوقفهم كلهم.
+- 2026-12-25T02:20Z · ads · `ala-ras-build/gen.py` · edit · نفس السبب: `ad_slot()` (160x600) و`article_ad()` (300x250) بيرجعوا فاضي قبل أي وسم.
+- 2026-12-25T02:24Z · monitor · `COORDINATION.md` (الجذر) · edit · ضفت `LIVE LOCKS` و`LOG` للبروتوكول اللي المستخدم بعته (كان الرسالة بس، من غير جدول أقفال ولا سجل).
+
+---
+
+## فين إيه · where things live
+
+- **الأقفال والسجل:** الملف ده، في جذر الريبو.
+- **تفاصيل موقع «على رأس كل دقيقة»:** `ala-ras-kol-daqiqa/COORDINATION.md` — ملكية الملفات، قواعد المحتوى، و«اتفاق التشغيل المشترك» (§٦).
