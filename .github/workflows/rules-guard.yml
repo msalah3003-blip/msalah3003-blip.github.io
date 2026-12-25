@@ -7,6 +7,8 @@ on:
     paths:
       - coordination/RULES.md
       - coordination/OWNERSHIP.md
+  schedule:
+    - cron: '*/10 * * * *'
 permissions:
   contents: write
 concurrency:
@@ -28,6 +30,13 @@ jobs:
           ACTOR: ${{ github.actor }}
         run: |
           set -uo pipefail
+          if [ -z "${SHA:-}" ]; then
+            git fetch origin main --quiet
+            SHA=$(git log -1 --format=%H origin/main -- coordination/RULES.md coordination/OWNERSHIP.md)
+            MSG=$(git log -1 --format=%B "$SHA")
+            AUTHOR=$(git log -1 --format=%an "$SHA")
+            echo "scheduled check on $SHA"
+          fi
           trailer_ok=0
           name_ok=0
           if printf '%s' "$MSG" | grep -q 'Rules-Change:'; then trailer_ok=1; fi
