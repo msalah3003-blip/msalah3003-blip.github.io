@@ -15,7 +15,7 @@ jobs:
           set -euo pipefail
           fail=0
           for d in darak dawak ashum akhbar al-aqeedah; do
-            n=$(grep -rl --include='*.html' -e 'atOptions' -e 'dataset.zone' -e 'adsbygoogle' "$d" 2>/dev/null | wc -l)
+            n=$(grep -rl --include='*.html' -e 'atOptions' -e 'dataset.zone' -e 'adsbygoogle' -e 'adsense.js' "$d" 2>/dev/null | wc -l)
             echo "$d: $n files with an ad tag"
             if [ "$n" -eq 0 ]; then
               echo "::error::$d has no ad tag in any html file - the ad code was stripped"
