@@ -1142,3 +1142,4 @@ generation path are theirs to take; what is not on the table is a second player.
 | ٧٠ | 23:09 | يبدأ | بناء | نشر CYC20: كتائب حزب الله تتبنى مسيّرات الكويت والسعودية تدين | — | منتظر التحقق |
 | ٧١ | 23:11 | يبدأ | بناء | جولة نشر: تجميع · بوّابات · رسم · طبقات · فحص | editorial/ · site/ | منتظر التحقق |
 | ٧٢ | 23:13 | خلص | بناء | دفعة: [agent-01MAKR9BW09Y6H8TRE90CTY7HQ][news-property] البوّابة بتحبس السجل مش الجولة + السايتماب آخر حاجة + كروت بتتولد للمتغير بس | ala-ras-kol-daqiqa/ · ala-ras-build/ | beaffdec3d · ref=ok |
+| ٧٣ | 23:14 | خلص | بناء | دفعة: [agent-01MAKR9BW09Y6H8TRE90CTY7HQ][news-property] كروت المشاركة اللي وقعت على rate limit في CYC20 | ala-ras-kol-daqiqa/ · ala-ras-build/ | 67f1f7edd0 · ref=ok |
