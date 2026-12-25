@@ -45,6 +45,33 @@ jobs:
         # صورة الـrunner مفيهاش الاتنين، والخطوة دي بتسيب gen.py وعقده زي ما هو.
         run: python3 -m pip install --quiet --disable-pip-version-check beautifulsoup4 pillow
 
+      - name: Derive the 800 width the hero reads
+        # 2026-12-25: render.has_image بيقرا img/<slug>-800.webp، والـ800 بيكتبه tools/images.py
+        # اللي بيمشي على ستوريز البايبلاين بس. سجل مكتوب بالإيد في editorial/ بياخد 1200 من البناء
+        # ويفضل من غير 800، فالهيرو بيطلع لوحة «مفيش صورة مرخّصة» رغم إن الصورة موجودة ومرخّصة.
+        # اتقاس على telda-pay-android-offline-payments: 1200 موجود (230KB)، 800 مش موجود،
+        # والصفحة المنشورة فيها لوحة. الخطوة دي بتولّد أي 800 ناقص من الـ1200 قبل البناء.
+        run: |
+          python3 - <<'PY'
+          import glob, os
+          from PIL import Image
+          img = "ala-ras-kol-daqiqa/img"
+          made = 0
+          for p in sorted(glob.glob(os.path.join(img, "*-1200.webp"))):
+              slug = os.path.basename(p)[: -len("-1200.webp")]
+              dst = os.path.join(img, slug + "-800.webp")
+              if os.path.exists(dst):
+                  continue
+              try:
+                  im = Image.open(p).convert("RGB")
+                  im.resize((800, int(im.size[1] * 800 / im.size[0])), Image.LANCZOS).save(
+                      dst, "WEBP", quality=82, method=4)
+                  made += 1
+              except Exception as e:  # noqa: BLE001
+                  print("[widths] %s: %s" % (slug, str(e)[:60]))
+          print("[widths] derived %d x 800" % made)
+          PY
+
       - name: Build from the editorial set the cycle wrote
         # «all» كان بيشغّل sources الأول، فالمصنّف بيعيد بناء قايمة المرشحين من الفيد ويبني منها،
         # وبيسيب صفحات قديمة على الشجرة. دلوقتي البناء بيقرا editorial/ — اللي الدورة كتبته —
