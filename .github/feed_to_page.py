@@ -25,11 +25,15 @@ FEED = os.path.join(ROOT, "data", "trends", "latest.json")
 FIELD_MAP = {
     "ai": "tech", "tech": "tech", "cars": "tech",
     "money": "money", "business": "money",
-    "space": "science", "nature": "science", "weather": "science", "health": "science",
+    "space": "science", "nature": "science", "weather": "science", "health": "egypt",
     "world": "world", "egypt": "egypt", "sport": "sport",
     "culture": "culture", "travel": "culture", "faith": "faith",
 }
 SITE_FIELDS = {"world", "egypt", "tech", "sport", "money", "science", "culture", "faith"}
+
+# Crime blotter: a report of an arrest answers no question a reader has, so it earns no page.
+# main 2026-12-25: «الخبر اللي مش بيجاوب سؤال، مش بيجيب زائر»
+SKIP_TITLE_MARKERS = ("ضبط ", "ضبط مندوب", "إتاوة")
 
 
 def pick(items, limit=None):
@@ -48,6 +52,9 @@ def pick(items, limit=None):
         if field not in SITE_FIELDS:
             continue
         if not it.get("topic_id"):
+            continue
+        title = it.get("title_ar") or it.get("title") or ""
+        if any(mark in title for mark in SKIP_TITLE_MARKERS):
             continue
         out.append({
             "topic_id": it["topic_id"],
