@@ -449,6 +449,81 @@ def river(stories, prefix, site):
 
 # ------------------------------------------------------------------ pages
 
+EN_CHROME = {
+    'home': 'Home', 'all': 'All pages', 'sources': 'Sources', 'numbers': 'Key numbers',
+    'context': 'Background', 'angle': "Our angle", 'related': 'Related pages',
+    'read': 'min read', 'published': 'Published', 'meaning': 'What it means',
+    'menu': 'Sections', 'ar': '\u0627\u0642\u0631\u0623 \u0628\u0627\u0644\u0639\u0631\u0628\u064a',
+}
+
+
+def en_page(site, a, stories, prefix='../'):
+    """صفحة المقال بالإنجليزية: LTR، نفس الكلاسات، chrome إنجليزي قصير."""
+    global SENSITIVE_PAGE
+    SENSITIVE_PAGE = True   # مفيش إعلانات ولا وحدات على الصفحات الإنجليزية لحد ما تتراجع
+    d = dt(a)
+    paras = ''.join(('<p class="lede">%s</p>' % esc(p)) if i == 0 else ('<p>%s</p>' % esc(p))
+                    for i, p in enumerate(a.get('paras') or []))
+    nums = ''
+    if a.get('numbers'):
+        nums = ('<div class="figures">' + ''.join(
+            '<div class="row"><span class="k">%s</span><span class="v">%s</span></div>'
+            % (esc(k), esc(v)) for k, v in a['numbers']) + '</div>')
+    q = a.get('quote') or {}
+    quote = ''
+    if q.get('text'):
+        quote = ('<div class="pull"><span class="qmark">”</span><blockquote>%s</blockquote>'
+                 '<cite>%s%s</cite>%s</div>') % (
+            esc(q['text']), esc(q.get('speaker') or ''),
+            (f' · <a href="{attr(q["url"])}" rel="noopener nofollow" target="_blank">{esc(q.get("outlet") or "")}</a>'
+             if q.get('url') else ''),
+            (f'<p class="mean"><b>{EN_CHROME["meaning"]}</b>{esc(q.get("meaning"))}</p>'
+             if q.get('meaning') else ''))
+    srcs = ''.join(
+        '<li><div><div class="t"><a href="%s" rel="noopener nofollow" target="_blank">%s</a></div>'
+        '<div class="o">%s</div></div></li>' % (attr(s['url']), esc(s['title']), esc(s.get('outlet') or ''))
+        for s in (a.get('sources') or []))
+    sources = (f'<div class="srcs"><h4>{EN_CHROME["sources"]}</h4><ol>{srcs}</ol></div>') if srcs else ''
+    angle = (f'<div class="ang"><span class="lab">{EN_CHROME["angle"]}</span><p>{esc(a["angle"])}</p></div>'
+             if a.get('angle') else '')
+    ctx = ''
+    if a.get('context'):
+        ctx = ('<div class="context"><h4>%s</h4><ul>%s</ul></div>' % (
+            EN_CHROME['context'], ''.join('<li>%s</li>' % esc(c) for c in a['context'])))
+    hero = ('<div class="hero"><figure><div class="shot r219"><div class="genplate">'
+            '<span class="gmark">ع</span></div></div><figcaption>'
+            '<span class="credit">Design panel by the site — not a picture of the event</span>'
+            '</figcaption></figure></div>')
+    ar_href = (prefix + a["ar_slug"] + "/") if a.get('ar_slug') else prefix
+    body = (head(prefix, f'{a["title"]} · {SITE_NAME}', a.get('dek') or a['title'])
+            + '</head>\n<body class="sensitive">'
+            + f'<a class="skip" href="#main">Skip to content</a>'
+            + f'<div class="top"><div class="wrap"><div class="nav-mini">'
+              f'<a href="{prefix}">{EN_CHROME["home"]}</a>'
+              f'<a href="{prefix}all/">{EN_CHROME["all"]}</a>'
+              f'<a href="{ar_href}" hreflang="ar" lang="ar">{EN_CHROME["ar"]}</a></div></div></div>'
+            + mast(prefix, datetime.now(CAIRO), live_pages(site) or len(stories), small=True)
+            + f'<main id="main"><div class="wrap"><p class="crumbs">'
+              f'<a href="{prefix}">{EN_CHROME["home"]}</a><span class="sl">›</span>'
+              f'<span>{esc(a.get("section_en") or a.get("section") or "")}</span></p>'
+              f'<header class="ahead"><span class="kick">{esc(a.get("section_en") or "")}</span>'
+              f'<h1>{esc(a["title"])}</h1>'
+              f'<div class="stand"><p class="dek">{esc(a.get("dek") or "")}</p></div>'
+              f'<div class="meta"><time datetime="{attr(a["published"])}">{d.strftime("%d %B %Y")}</time>'
+              f'<span class="sep">·</span><span>{max(1, round(len(" ".join(a.get("paras") or [])) / 900))} {EN_CHROME["read"]}</span>'
+              f'</div></header></div>'
+            + hero
+            + f'<div class="wrap"><div class="abody"><div><div class="prose">{paras}</div>'
+              f'{quote}{ctx}{nums}{sources}{angle}</div></div></div>'
+            + f'<footer><div class="wrap"><div class="fbottom">'
+              f'<span>© {datetime.now(CAIRO).year} {SITE_NAME}</span>'
+              f'<span><a href="{ar_href}" hreflang="ar" lang="ar">{EN_CHROME["ar"]}</a></span>'
+              f'</div></div></footer></main></body></html>')
+    # head() بيكتب <html dir="rtl" lang="ar"> واحد للموقع كله؛ الصفحة دي LTR.
+    body = body.replace('<html dir="rtl" lang="ar">', '<html dir="ltr" lang="en">', 1)
+    return body
+
+
 def bulletin_block(prefix=''):
     """ملخص صوتي واحد في الرئيسية: مشغّل + النص المكتوب. البيانات من data/bulletins.json.
     الارتفاع محجوز في ala-extra.css قبل التحميل، فالمشغّل مايحصلش بيه إزاحة لما يوصل."""

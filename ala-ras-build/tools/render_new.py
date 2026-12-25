@@ -91,6 +91,18 @@ def write_pages(published, site_dir, write, all_recs=None, roundup_writer=None):
         if not ar:
             continue
         write(rec["slug"] + "/index.html", RD.article_page(site_dir, to_story(rec), stories))
+        # النسخة الإنجليزية: /<slug>/en/ — من نفس السجل، وبتتكتب بس لو فيه langs.en
+        # المحتوى الإنجليزي بره عن langs: أي مفتاح جوه langs بيشغّل القالب القديم في gen.py،
+        # وده مش التصميم اللي الموقع عليه دلوقتي.
+        en = rec.get("en_content") or (rec.get("langs") or {}).get("en")
+        if en:
+            a_en = to_story(rec)
+            a_en.update({"title": en.get("title", ""), "dek": en.get("dek", ""),
+                         "paras": en.get("body") or [], "numbers": [[n[0], n[1]] for n in (en.get("numbers") or [])],
+                         "quote": en.get("quote") or None, "angle": en.get("angle", ""),
+                         "context": en.get("context") or [], "sources": en.get("sources") or [],
+                         "ar_slug": rec["slug"], "published": rec.get("published_at")})
+            write("en/" + rec["slug"] + "/index.html", RD.en_page(site_dir, a_en, stories, "../../"))
     write("index.html", RD.home_page(site_dir, stories))
     for name, key in R.SECTIONS:
         page = RD.qism_page(site_dir, name, key, stories)

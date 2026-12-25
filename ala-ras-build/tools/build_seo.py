@@ -164,6 +164,9 @@ class Page:
         self.is_article = '"NewsArticle"' in self.head
         self.url = base if rel == "index.html" else base + rel[: -len("index.html")] if rel.endswith("/index.html") else base + rel
         self.slug = rel.split("/")[0] if self.depth else None
+        # هل فيه نسخة إنجليزية للصفحة دي على الشجرة؟ (en/<slug>/index.html)
+        self.has_en = (rel.endswith("/index.html")
+                       and os.path.exists(os.path.join(site, "en", rel)))
 
         self.h1 = first(r'<h1[^>]*>(.*?)</h1>', self.body) or ""
         self.h1 = re.sub(r"<[^>]+>", "", self.h1).strip()
@@ -415,13 +418,23 @@ def build_head(page, cfg, base):
             }
         graph.append(node)
 
+    # العربي في الجذر والإنجليزي تحت /en/، والربط متبادل من النسختين.
+    _self = page.url
+    if page.rel.startswith("en/"):
+        _ar_url = base + page.rel[3:].replace("index.html", "")
+        _en_url = _self
+    else:
+        _ar_url = _self
+        _en_url = (base + "en/" + page.rel.replace("index.html", "")) if getattr(page, "has_en", False) else None
+
     lines = [
         f"<title>{title}</title>",
         f'<meta name="description" content="{desc}">',
         f'<meta name="robots" content="{robots}">',
         f'<link rel="canonical" href="{page.url}">',
-        f'<link rel="alternate" hreflang="ar" href="{page.url}">',
-        f'<link rel="alternate" hreflang="x-default" href="{page.url}">',
+        f'<link rel="alternate" hreflang="ar" href="{_ar_url}">',
+        *([f'<link rel="alternate" hreflang="en" href="{_en_url}">'] if _en_url else []),
+        f'<link rel="alternate" hreflang="x-default" href="{_ar_url}">',
         f'<link rel="icon" href="{rel_prefix}{site["logo"]}" sizes="512x512">',
         f'<link rel="apple-touch-icon" href="{rel_prefix}{site["logo"]}">',
         f'<meta name="author" content="{author["name"]}">',
