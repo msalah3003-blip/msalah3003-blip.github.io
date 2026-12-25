@@ -23,6 +23,10 @@ jobs:
         run: |
           D=$(date -u +%F)
           python3 tools/audience_referrers.py "$D" > "data/audience/referrers-$D.json"
+      - name: sub counters
+        run: |
+          D=$(date -u +%F)
+          python3 tools/sub_counters.py "$D" > "data/audience/sub-counters-$D.json"
       - name: commit
         run: |
           git config user.name "audience-bot"
