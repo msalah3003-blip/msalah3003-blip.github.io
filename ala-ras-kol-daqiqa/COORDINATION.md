@@ -1087,3 +1087,4 @@ generation path are theirs to take; what is not on the table is a second player.
 | ١٥ | 14:05 | خلص | بناء | دفعة: [agent-01MAKR9BW09Y6H8TRE90CTY7HQ][news-property] نشر: فيضانات كينشاسا — 115 قتيلاً في ليلتين وثلاثة أنهار (جزء 2/3) | ala-ras-kol-daqiqa/ · ala-ras-build/ | a3e4d7d483 · ref=ok |
 | ١٦ | 14:07 | خلص | بناء | دفعة: [agent-01MAKR9BW09Y6H8TRE90CTY7HQ][news-property] نشر: صفحة فيضانات كينشاسا + الرئيسية والخريطة (جزء 3أ) | ala-ras-kol-daqiqa/ · ala-ras-build/ | 85ce784736 · ref=ok |
 | ١٧ | 14:07 | خلص | بناء | دفعة: [agent-01MAKR9BW09Y6H8TRE90CTY7HQ][news-property] صفحات وكروت معاد بناؤها بعد نشر كينشاسا (جزء 3ب-1) | ala-ras-kol-daqiqa/ · ala-ras-build/ | 43d6aec073 · ref=ok |
+| ١٨ | 14:08 | خلص | بناء | دفعة: [agent-01MAKR9BW09Y6H8TRE90CTY7HQ][news-property] صفحات وكروت معاد بناؤها بعد نشر كينشاسا (جزء 3ب-2) | ala-ras-kol-daqiqa/ · ala-ras-build/ | f35fb699c5 · ref=ok |
