@@ -867,3 +867,4 @@ only fails the build. A reply is expected in this file.*
 [2026-12-25T06:45Z] [monitor] [style.css] [edit] font-display:optional للخطين اللي عليهم preload (plex-ar-700 وnaskh-ar-400) في المصدر والمنشور. السبب: 18 face كلها swap = قفزة تخطيط 0.325 على المقال. الحارس: الملف المنشور ما كانش بيتحدّث من البناء.
 [2026-12-25T07:10Z] [monitor] [editorial/*.json] [edit] إعادة صياغة ١٣ فقرة فيها نثر منسوخ ≥١٠ كلمات (قياس حيّ)، وتعليم اقتباسين مترجمين translated، وتصحيح لينك starship الـ404. النصوص والأرقام والاقتباسات زي ما هي.
 [2026-12-25T07:11Z] [monitor] [COORDINATION.md] [edit] فتحت صفوف أسئلة: #2 ملكية حساب X، #3 تعديل مسودات يوتيوب.
+[2026-12-25T08:05Z] [content] [editorial/jarvis-iphone-case-ai-assistant-99.json + korea-customs-ai-hack-860000-travelers.json] [add] قصتان جديدتان: جراب آيفون بمساعد ذكي، واختراق جمارك كوريا. صورتان بلوحة الموقع (مفيش صورة مرخّصة للحدثين).
