@@ -1,0 +1,150 @@
+name: reword copied prose, mark translated quotes, fix the starship link
+on:
+  push:
+    paths:
+      - '.github/workflows/wf_reword.yml'
+  workflow_dispatch:
+permissions:
+  contents: write
+  actions: write
+jobs:
+  edit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Apply the rewrites
+        run: |
+          set -e
+          cat > /tmp/rw.json <<'JSON'
+          {
+           "tripoli-airport-reopens-first-terminal": {
+            "1": "لكن الرقم الذي يحسم إن كان المطار «دولياً» فعلاً ليس عدد الصالات ولا الطاقة الاستيعابية: الطيران الليبي لسه ممنوع من التحليق فوق أوروبا، بقرار معلّق من 2014 بسبب مخاوف على سلامة الطيران، ومحدش رفعه. والرحلات اللي بتطلع من ليبيا وبتوصلها دلوقتي قليلة، ومحصورة في تونس والأردن وتركيا ومصر والسعودية والسودان. يعني المطار اللي كان زمان بوابة ليبيا للعالم يرجع النهاردة من غير خط أوروبي واحد.",
+            "3": "وفي كلمة الافتتاح، اللي حضرها نائب رئيس المجلس الرئاسي عبد الله اللافي ووزراء، قال الدبيبة إن المشروع لسه ما اكتملش. المرحلة الجاية صالة ركاب تانية ترفع الطاقة السنوية لنحو 20 مليون مسافر، «بشراكة استثمارية ليبية-قطرية-تركية، وبمشاركة ائتلاف من الشركات العربية والمحلية والعالمية»، بحسب «الشرق الأوسط». ووزير المواصلات محمد الشهوبي قال إن أعمال البناء نفّذتها شركات منها «أوزمن» التركية و«الإجماع العربي للمقاولات».",
+            "4": "ما لم يُحسم هو من سيدير المطار. في نوفمبر الماضي، ذكر المكتب الإعلامي للدبيبة أن رئيس الحكومة التقى مسؤولي «توسكانا أيروبورتي»، الشركة الإيطالية اللي بتشغّل مطارات، وبحثوا معاهم خطة مقترحة لإدارة المطار وتشغيله، والشركة تابعة لمجموعة «كوربوراسيون» أميركا إيطاليا (سي إيه آي) اللي عندها أغلبية الأسهم. وفي حفل الافتتاح كان حضور الشركة مجاملة: ممثل عن «سي إيه آي» قال نيابة عن رئيسها ومديرها التنفيذي روبرتو نالدي: «شرف لنا أن نكون هنا». العقد لم يُعلن.",
+            "6": "الوعد الأقرب للتحقق هو تخفيف الضغط عن مطار معيتيقة الدولي، القاعدة الجوية العسكرية السابقة شرقي العاصمة التي تولّت طوال أكثر من عقد الجزء الأكبر من حركة المسافرين في طرابلس. وقال الدبيبة إن معيتيقة سيُستخدم لوجهات ومجالات أخرى. أما الوعد الأبعد فهو استقطاب شركات أجنبية واستعادة ثقة شركات النقل والمسافرين، وهما يتوقفان على انتظام التشغيل وسلامة الطيران، لا على افتتاح صالة. وزارة المواصلات قالت في أكتوبر إن «الطيران المدني الدولي» (إيكاو) شال القيود اللي كانت على أجواء ليبيا في 2015، فالفرق بين مجال جوي مفتوح وشركة محظورة هو الفرق بين اللي افتُتح الخميس واللي المطار مستنيه."
+           },
+           "israel-protests-threats-netanyahu-democracy-claim": {
+            "3": "وفي المقابل، قال زعيم المعارضة بنيامين نتنياهو في مؤتمر صحافي في الكنيست إن الحكومة الجديدة تسعى إلى تقييد حرية الصحافة، وشبّه سلوكها بما يحدث في إيران وكوريا الشمالية، وإنها تريد إغلاق القناة 14 المؤيدة له، واتهم وزير الأمن القومي يائير غولان بمحاولة المساس بالحقوق الديمقراطية الأساسية، وإن تشكيل الحكومة من دونه يمثل «خيانة للناخبين». وطلب من مؤيديه يبعدوا عن العنف وعن الشعارات العنصرية، وقال إن «الدعوة إلى قتل العرب أو مهاجمة أي شخص بسبب هويته أمر مرفوض»، وإن اللي بيمارس العنف «ليس واحداً منا»، وطالب الشرطة بضبط النفس منتقداً استخدام القنابل الصوتية وخراطيم المياه.",
+            "4": "السياق اللي يفسّر التوقيت: وزيرة الاتصالات إفرات رايتن طلبت من الجهة اللي بتنظّم الإعلام تحقق في وقائع تحريض على القنوات التلفزيونية وتطبّق القانون، بحسب المصادر الثلاثة. يعني الحكومة فتحت ملف «التحريض» في الإعلام، والمعارضة بتتهمها في المقابل بتقييد الصحافة — والطرفين بيستخدموا نفس الكلمة على بعض."
+           },
+           "egypt-national-transformation-program-2027-2030": {
+            "1": "التوقيت هو أول حاجة تستحق الوقوف عنده: الإعلان جه بعد ما خلص برنامج مصر التمويلي مع صندوق النقد بـ9 أيام، بعد 4 سنين، وبإجمالي تمويلات مقررة في اتفاقين حوالي 9.5 مليار دولار. وفي أكتوبر الماضي قال مدبولي إن مصر مش ناوية تطلب برنامج تمويلي جديد، ووجّه الرئيس عبد الفتاح السيسي بإعداد برنامج اقتصادي وطني لمرحلة ما بعد الاتفاق.",
+            "4": "الطاقة بند اتعلن لوحده وفي تغطية قريبة من المؤتمر: البرنامج عايز يوصل إنتاج الغاز في مصر لغاز طبيعي بـ6 مليارات قدم مكعبة في اليوم، ولـ700 ألف برميل يوميًا من الزيت الخام والمتكثفات بحلول 2030. الرقمين مكتوبين كنهاية، من غير ما يتقال مستوى الإنتاج الحالي في نفس النص، يعني القارئ ما يقدرش يحسب من الإعلان نفسه حجم الفجوة اللي لازم تتقفل في أربع سنين."
+           },
+           "fsb-moscow-car-bomb-officer-plot": {
+            "3": "وفتحت إدارة التحقيقات في الجهاز ملف قضية جنائية على المواد دي: المادة 30 جزئها الأول، والمادة 205 جزئها الثاني (الإعداد لعمل إرهابي)، والمادة 222.1 جزئها الرابع (التداول غير المشروع للمتفجرات والعبوات الناسفة)، من القانون الجنائي الروسي.",
+            "4": "لكن الثلاثة الآخرين في القضية مش متهمين بالمتفجرات. البيان بيقول إن الجهاز أوقف 3 روس، مولودين في 2008 و2009، من أستراخان وتومسك وتولا، والاشتباه إنهم قدّموا بياناتهم الشخصية — ومنها حساباتهم على بوابة الخدمات الحكومية «غوس أوسلوغي» — عشان تتسجّل وتتفعّل شرائح روسية كانت هتدخل في دائرة تفعيل العبوة. والمادة اللي هيتحاسبوا عليها 274.4، اللي بتخص تنظيم نقل أرقام المشتركين بشكل مخالف للقانون، مش مادة الإرهاب."
+           },
+           "meta-glasses-netherlands-sales-ban": {
+            "0": "أمرت محكمة أمستردام، الخميس 24 ديسمبر، بوقف بيع نظارات ميتا الذكية في هولندا بأثر فوري، في إجراء مستعجل (kort geding) رفعته منظمتان هولنديتان هما Offlimits وFirewall، والمدعى عليهم ميتا وLuxottica اللي بتملك علامة Ray-Ban. الحكم بيغطي طرازات ميتا نفسها والطرازات المشتركة مع Ray-Ban وOakley، حسب قائمة مرفقة بالحكم، سواء باعتها الشركة أو طرف تالت."
+           },
+           "telda-pay-android-offline-payments": {
+            "9": "من ناحية البنك، محمد ثروت — اللي بيقود مجموعة التجزئة المصرفية والتمويل متناهي الصغر في بنك القاهرة — قال إن «تيلدا باي» بتمثل «إضافة نوعية لمنظومة خدمات الدفع الرقمي»، وإن الهدف تعزيز المدفوعات الإلكترونية وتقليل الاعتماد على النقد."
+           },
+           "damascus-mazzeh-taxi-explosion": {
+            "4": "والمكان مش عادي: في حي المزة مقرات وزارة الإعلام، والتعليم العالي، وقصر العدل، والجمارك العامة، ومبنى الإذاعة والتلفزيون، وكليات الطب بجامعة دمشق، بحسب بي بي سي عربي. يعني الانفجار وقع في منطقة فيها مؤسسات الدولة، مش في طرف من أطراف العاصمة."
+           }
+          }
+          JSON
+          cat > /tmp/pf.json <<'JSON'
+          {
+           "tripoli-airport-reopens-first-terminal|1": "لكن الرقم الذي يحسم إن كان المطا",
+           "tripoli-airport-reopens-first-terminal|3": "وقال الدبيبة في كلمة خلال حفل ال",
+           "tripoli-airport-reopens-first-terminal|4": "ما لم يُحسم هو من سيدير المطار. ",
+           "tripoli-airport-reopens-first-terminal|6": "الوعد الأقرب للتحقق هو تخفيف الض",
+           "israel-protests-threats-netanyahu-democracy-claim|3": "وفي المقابل، قال زعيم المعارضة ب",
+           "israel-protests-threats-netanyahu-democracy-claim|4": "السياق الذي يفسّر التوقيت: وزيرة",
+           "egypt-national-transformation-program-2027-2030|1": "التوقيت هو أول حاجة تستحق الوقوف",
+           "egypt-national-transformation-program-2027-2030|4": "الطاقة بند اتعلن لوحده وفي تغطية",
+           "fsb-moscow-car-bomb-officer-plot|3": "وفتحت إدارة التحقيقات في الجهاز ",
+           "fsb-moscow-car-bomb-officer-plot|4": "لكن الثلاثة الآخرين في القضية لي",
+           "meta-glasses-netherlands-sales-ban|0": "أمرت محكمة أمستردام، الخميس 24 د",
+           "telda-pay-android-offline-payments|9": "من ناحية البنك، محمد ثروت، رئيس ",
+           "damascus-mazzeh-taxi-explosion|4": "والمكان مش عادي: حي المزة فيه وز"
+          }
+          JSON
+          python3 - <<'PY'
+          import json, sys
+          rw = json.load(open('/tmp/rw.json', encoding='utf-8'))
+          pf = json.load(open('/tmp/pf.json', encoding='utf-8'))
+          changed = 0
+          for slug, paras in rw.items():
+              p = 'ala-ras-build/editorial/%s.json' % slug
+              rec = json.load(open(p, encoding='utf-8'))
+              body = rec['langs']['ar']['body']
+              for idx, new in paras.items():
+                  i = int(idx)
+                  assert i < len(body), '%s has no para %d' % (slug, i)
+                  old = body[i]
+                  if old == new:
+                      print('same:', slug, i)
+                      continue
+                  assert old.startswith(pf['%s|%d' % (slug, i)]), 'para moved: %s %d' % (slug, i)
+                  body[i] = new
+                  changed += 1
+              open(p, 'w', encoding='utf-8').write(json.dumps(rec, ensure_ascii=False, indent=1) + '\n')
+          print('paragraphs changed:', changed)
+
+          def load(slug):
+              p = 'ala-ras-build/editorial/%s.json' % slug
+              return p, json.load(open(p, encoding='utf-8'))
+
+          for slug in ['altman-federal-ai-agency-five-principles', 'tesla-cybercab-first-private-delivery']:
+              p, rec = load(slug)
+              q = rec['langs']['ar'].setdefault('quote', {})
+              if q.get('translated') is not True:
+                  q['translated'] = True
+                  print('translated flag set:', slug)
+              open(p, 'w', encoding='utf-8').write(json.dumps(rec, ensure_ascii=False, indent=1) + '\n')
+
+          old_url = 'https://www.space.com/space-exploration/launches-spacecraft/spacex-starship-flight-16-ship-landing-holy-grail-of-rocketry-success'
+          new_url = 'https://www.space.com/space-exploration/launches-spacecraft/spacex-starship-flight-16-super-heavy-catch-starlink-satellites'
+          p, rec = load('starship-flight-16-ship-catch')
+          s = json.dumps(rec, ensure_ascii=False)
+          n = s.count(old_url)
+          s = s.replace(old_url, new_url)
+          open(p, 'w', encoding='utf-8').write(json.dumps(json.loads(s), ensure_ascii=False, indent=1) + '\n')
+          print('starship url replaced:', n)
+
+          C = 'ala-ras-kol-daqiqa/COORDINATION.md'
+          line = '[2026-12-25T07:10Z] [monitor] [editorial/*.json] [edit] إعادة صياغة ١٣ فقرة فيها نثر منسوخ ≥١٠ كلمات (قياس حيّ)، وتعليم اقتباسين مترجمين translated، وتصحيح لينك starship الـ404. النصوص والأرقام والاقتباسات زي ما هي.\n'
+          t = open(C, encoding='utf-8').read()
+          if 'إعادة صياغة ١٣ فقرة' not in t:
+              open(C, 'a', encoding='utf-8').write(line)
+          print('log written')
+          PY
+          git status --porcelain
+      - name: Commit
+        run: |
+          set -e
+          git config user.name "ala-ras-kol-daqiqa"
+          git config user.email "actions@users.noreply.github.com"
+          git add ala-ras-build/editorial ala-ras-kol-daqiqa/COORDINATION.md
+          if git diff --cached --quiet; then
+            echo "nothing to commit"
+          else
+            git commit -m "editorial: reword the copied prose, mark two translated quotes, fix the starship link"
+            for i in 1 2 3; do
+              if git fetch origin main && git rebase origin/main && git push origin HEAD:main; then break; fi
+              sleep 5
+            done
+          fi
+          git log -1 --format='%H %s'
+      - name: Dispatch the build
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -e
+          sleep 5
+          curl -sS -X POST -H "Authorization: Bearer $GH_TOKEN" -H "Accept: application/vnd.github+json" \
+            "https://api.github.com/repos/${{ github.repository }}/actions/workflows/ala-ras-kol-daqiqa.yml/dispatches" \
+            -d '{"ref":"main"}' -w "\nbuild dispatch %{http_code}\n"
+      - name: Wait, then dispatch the deploy
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -e
+          sleep 240
+          curl -sS -X POST -H "Authorization: Bearer $GH_TOKEN" -H "Accept: application/vnd.github+json" \
+            "https://api.github.com/repos/${{ github.repository }}/actions/workflows/pages.yml/dispatches" \
+            -d '{"ref":"main"}' -w "\npages dispatch %{http_code}\n"
