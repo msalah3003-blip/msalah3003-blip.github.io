@@ -307,6 +307,12 @@ jobs:
       - name: "Guard: the board ships and stays unlisted (R-58)"
         run: python3 .github/guard_site.py --site _site
 
+      # 2026-12-26: ٣ صفحات /go/sub/ كانت بتحوّل المشترك على قناة غلط (handle مش مطابق
+      # لاسم الفولدر). الفحص ده بيمنع الرجوع: كل صفحة لازم فيها لينك youtube.com/@<handle>
+      # بنفس اسم الفولدر، مقارنة غير حساسة لحالة الحرف.
+      - name: "Guard: /go/sub/ pages point at their own handle"
+        run: python3 .github/sub_links.py
+
       - name: Configure Pages
         uses: actions/configure-pages@v5
 

@@ -86,6 +86,43 @@ jobs:
           python3 ala-ras-build/gen.py build --feed data/trends/latest.json --outdir ../ala-ras-kol-daqiqa
           python3 ala-ras-build/gen.py status --feed data/trends/latest.json --outdir ../ala-ras-kol-daqiqa
 
+      - name: Fail when a record was rejected (success is not a publish)
+        # 2026-12-26: سجل دخل خط النشر، البناء طلع success، والصفحة طلعت 404.
+        # السبب كان في rejected: no_arabic_page / no_own_angle / no_quote_link.
+        run: |
+          python3 ala-ras-build/gen.py status --feed data/trends/latest.json --outdir ala-ras-kol-daqiqa > /tmp/status.out 2>&1 || true
+          python3 - <<'PYEOF'
+          import json, os, sys
+          raw = open("/tmp/status.out", encoding="utf-8", errors="replace").read()
+          data = None
+          dec = json.JSONDecoder()
+          for i, ch in enumerate(raw):
+              if ch == "{":
+                  try:
+                      data, _ = dec.raw_decode(raw[i:]); break
+                  except Exception:
+                      continue
+          if not isinstance(data, dict):
+              print("::warning title=ala-ras-kol-daqiqa::status JSON غير مقروء — الحارس مش قادر يحكم")
+              sys.exit(0)
+          rejected = data.get("rejected") or []
+          print("[publish-guard] pages_total=%s rejected=%d" % (data.get("pages_total"), len(rejected)))
+          if not rejected:
+              sys.exit(0)
+          lines = ["## سجلات اترفضت — مش هتنشر", "", "| slug | السبب |", "|---|---|"]
+          for r in rejected:
+              reasons = list(r.get("problems") or [])
+              for code, bad in (r.get("langs") or {}).items():
+                  for b in bad or []:
+                      reasons.append("%s:%s" % (code, b))
+              lines.append("| %s | %s |" % (r.get("slug"), " · ".join(reasons) or "بلا سبب"))
+              print("[rejected] %s -> %s" % (r.get("slug"), " · ".join(reasons)))
+          summary = os.environ.get("GITHUB_STEP_SUMMARY")
+          if summary:
+              open(summary, "a", encoding="utf-8").write("\n".join(lines) + "\n")
+          print("::error title=ala-ras-kol-daqiqa::%d سجل اترفض — البناء مش ناجح" % len(rejected))
+          sys.exit(1)
+          PYEOF
       - name: Commit only this property's directory
         run: |
           set -e
@@ -104,6 +141,28 @@ jobs:
             done
           fi
 
+      - name: Verify the served pages return 200 (proof, not a green run)
+        run: |
+          set -e
+          BASE="https://msalah3003-blip.github.io/ala-ras-kol-daqiqa"
+          slugs=$(git diff --name-only HEAD~1 HEAD -- ala-ras-build/editorial 2>/dev/null | sed -n 's#ala-ras-build/editorial/\(.*\)\.json#\1#p' | grep -v '^_' || true)
+          if [ -z "$slugs" ]; then echo "مفيش سجلات جديدة في الكوميت ده"; exit 0; fi
+          echo "هتأكد على: $slugs"
+          fail=0
+          for s in $slugs; do
+            code=000
+            for i in $(seq 1 16); do
+              code=$(curl -s -o /dev/null -w '%{http_code}' "$BASE/$s/" || echo 000)
+              [ "$code" = "200" ] && break
+              sleep 30
+            done
+            echo "$s -> $code"
+            if [ "$code" != "200" ]; then
+              echo "::error title=ala-ras-kol-daqiqa::/$s/ رجعت $code بعد ٨ دقايق — البناء مش منشور"
+              fail=1
+            fi
+          done
+          exit $fail
       - name: Watchdog — say it out loud when the system stops
         # status.json بقى بيتكتب قبل الكوميت (خطوة البناء)، فالملف اللي بينشر مش صورة من يوم قديم.
         #
