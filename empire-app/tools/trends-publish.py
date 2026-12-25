@@ -246,6 +246,54 @@ def radar_first_seen():
     return m
 
 
+# --- is a duplicate verdict actually blocking? ---------------------------------------------------
+# 26 Dec, measured on the 18:09:46Z feed: 17 of 44 rows sat under verdict CHECK with a mean title
+# overlap of 0.07 and a maximum of 0.5, comparing unrelated stories - a baby born in flight against a
+# report on BBC bomb-making instructions. CHECK means the checker was unsure, not that the story is a
+# duplicate, so it stops being a veto on its own: a CHECK blocks only when the titles really do overlap.
+# No number at all keeps the old behaviour, because a verdict we cannot read is not a verdict we clear.
+DUP_BLOCK_OVERLAP = float(os.environ.get("FEED_DUP_BLOCK_OVERLAP") or 0.5)
+
+
+def dup_overlap(it):
+    """The measured title overlap behind a duplicate verdict, or None when the verdict carries none."""
+    dc = it.get("dupcheck") or {}
+    if (dc.get("verdict") or "").upper() != "CHECK":
+        return None
+    ov = dc.get("title_overlap")
+    return ov if isinstance(ov, (int, float)) else None
+
+
+def dup_blocking(it):
+    """True when the duplicate verdict should keep the story out of the build queue."""
+    v = ((it.get("dupcheck") or {}).get("verdict") or "").upper()
+    if v in ("", "CLEAR"):
+        return False
+    if v == "TAKEN":
+        return True
+    ov = dup_overlap(it)
+    if ov is None:
+        return True
+    return ov >= DUP_BLOCK_OVERLAP
+
+
+def dup_note(it):
+    """The fact behind the verdict, so a reader sees the reason and not only the label."""
+    dc = it.get("dupcheck") or {}
+    v = (dc.get("verdict") or "").upper()
+    if v in ("", "CLEAR"):
+        return None
+    ov = dup_overlap(it)
+    m = dc.get("match")
+    matched = m.get("title") if isinstance(m, dict) else (m if isinstance(m, str) else None)
+    if v == "CHECK" and ov is not None:
+        if ov >= DUP_BLOCK_OVERLAP:
+            return "duplicate: titles overlap %.2f with %s" % (ov, (matched or "an earlier story")[:120])
+        return "check-first: titles overlap only %.2f with %s - cleared to build" % (
+            ov, (matched or "an earlier story")[:120])
+    return "%s: %s" % (v.lower(), (matched or "no matched title recorded")[:120])
+
+
 def enrich(payload):
     items = payload.get("items") or []
     rmap = radar_first_seen()
@@ -382,7 +430,7 @@ def enrich(payload):
     # never guessed: its own duplicate verdict, whether the estate has a property for the story, the
     # story's age against FRESH_HOURS, and how many outlets carry it.
     def why_not(it):
-        if ((it.get("dupcheck") or {}).get("verdict") or "").upper() == "CHECK":
+        if dup_blocking(it):
             return "duplicate-check"
         if it.get("needs_new_site"):
             return "no-property"
@@ -396,6 +444,9 @@ def enrich(payload):
 
     for it in items:
         it["why_not"] = why_not(it)
+        note = dup_note(it)
+        if note:
+            it["dupcheck_note"] = note
 
     # 25 Dec, main's decision: the three focus fields - aqeedah, history and civilisations, engineering
     # and architecture - set the priority of the feed, they do not cut it. Every story the engine found
@@ -484,7 +535,13 @@ def enrich(payload):
     # shortlist is ordered by fit, not by the engine score, and the weakest matches fall out of the five
     # slots instead of a hand-set threshold deciding it.
     eligible.sort(key=lambda r: (-(r.get("fit_score") or 0), -(float(r.get("score") or 0))))
-    shortlist = eligible[:SHORTLIST_MAX]
+    # 26 Dec, main on the 19:18Z shortlist: a crime blotter routed to a car-maintenance blog and a
+    # Christmas greeting routed to structural engineering both made the five at fit 70. Three strong
+    # rows beat five with two weak ones, so a row has to reach the fit floor to be shown at all, and a
+    # short cycle is allowed to carry fewer than the maximum.
+    SHORTLIST_MIN_FIT = float(os.environ.get("FEED_SHORTLIST_MIN_FIT") or 80)
+    shown = [r for r in eligible if (r.get("fit_score") or 0) >= SHORTLIST_MIN_FIT]
+    shortlist = shown[:SHORTLIST_MAX]
     payload["shortlist"] = shortlist
 
     page_counts = {
@@ -549,6 +606,8 @@ def enrich(payload):
                        "why_not": why_counts},
         "freshness": freshness_counts,
         "shortlist": {"max": SHORTLIST_MAX, "count": len(shortlist), "eligible": len(eligible),
+                      "min_fit": SHORTLIST_MIN_FIT,
+                      "below_fit_floor": len(eligible) - len(shown),
                       "of_items": len(items),
                       # main, 25 Dec: log the spread of the five across the properties every cycle. A
                       # single property taking the majority for five cycles running is not a taste
@@ -624,7 +683,12 @@ def thin_item(it):
     o = {k: v for k, v in it.items() if k not in THIN_ITEM_DROP}
     dc = o.get("dupcheck")
     if dc:
-        o["dupcheck"] = {"verdict": (dc or {}).get("verdict")}
+        # 26 Dec: the served feed kept only the verdict, so a reader could not tell a real duplicate
+        # from a checker that was unsure - the number that decides it now travels with it.
+        m = dc.get("match")
+        o["dupcheck"] = {"verdict": dc.get("verdict"),
+                         "title_overlap": dc.get("title_overlap"),
+                         "matched_title": (m.get("title") if isinstance(m, dict) else None)}
     comp = o.get("components")
     if comp:
         o["components"] = {k: {"score": (v or {}).get("score") if isinstance(v, dict) else v}
