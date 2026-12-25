@@ -27,40 +27,54 @@ def main():
         if not fn.endswith(".json"):
             continue
         rec = json.load(open(os.path.join(args.editorial, fn), encoding="utf-8"))
-        if str(rec.get("kind") or "").startswith("example"):
-            continue
-        ar = (rec.get("langs") or {}).get("ar") or {}
-        if not ar.get("title"):
-            continue
-        img = rec.get("image") or {}
-        q = ar.get("quote") or {}
-        stories.append({
-            "slug": rec["slug"],
-            "section": AR.get(rec.get("field"), "عالم"),
-            "title": ar["title"],
-            "dek": ar.get("dek", ""),
-            "published": rec.get("published_at"),
-            "dateline": "",
-            "meta": [],
-            "hero": False,
-            "caption": img.get("credit", ""),
-            "caption_url": img.get("source_page", ""),
-            "license": img.get("license", ""),
-            "alt": img.get("alt", ""),
-            "paras": ar.get("body") or [],
-            "numbers": [[n.get("label", ""), n.get("value", "")] for n in (ar.get("numbers") or [])],
-            "quote": ({"qlead": q.get("lead", ""), "text": q.get("text", ""),
-                       "cite_text": q.get("speaker", ""), "cite_outlet": q.get("outlet", ""),
-                       "cite_url": q.get("url", ""), "qmean": q.get("meaning", "")}
-                      if q.get("text") else None),
-            "angle": ar.get("angle", ""),
-            "context": ar.get("context") or [],
-            "sources": ar.get("sources") or [],
-            "sensitive": bool(rec.get("sensitive")),
-        })
-    stories.sort(key=lambda a: a.get("published") or "")
+        # ملف قديم على شكل قايمة (editorial/_legacy-*.json) كان بيوقف البناء بـAttributeError،
+        # والقصص اللي جواه صفحاتها بتتخدم فعلاً — فتخطّيه كان هيشيل 12 صفحة حيّة من الشجرة.
+        if isinstance(rec, list):
+            batch, rec = rec, None
+        else:
+            batch = [rec]
+        for item in batch:
+            rec = item
+            if not isinstance(rec, dict):
+                continue
+            _append(rec, stories, AR)
     json.dump(stories, open(args.content, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
-    print(f"جمعت {len(stories)} قصة من {args.editorial} → {args.content}")
+    print("جمعت %d قصة من %s → %s" % (len(stories), args.editorial, args.content))
+    return 0
+
+
+def _append(rec, stories, AR):
+    if str(rec.get("kind") or "").startswith("example"):
+        return
+    ar = (rec.get("langs") or {}).get("ar") or {}
+    if not ar.get("title"):
+        return
+    img = rec.get("image") or {}
+    q = ar.get("quote") or {}
+    stories.append({
+        "slug": rec["slug"],
+        "section": AR.get(rec.get("field"), "عالم"),
+        "title": ar["title"],
+        "dek": ar.get("dek", ""),
+        "published": rec.get("published_at"),
+        "dateline": "",
+        "meta": [],
+        "hero": False,
+        "caption": img.get("credit", ""),
+        "caption_url": img.get("source_page", ""),
+        "license": img.get("license", ""),
+        "alt": img.get("alt", ""),
+        "paras": ar.get("body") or [],
+        "numbers": [[n.get("label", ""), n.get("value", "")] for n in (ar.get("numbers") or [])],
+        "quote": ({"qlead": q.get("lead", ""), "text": q.get("text", ""),
+                   "cite_text": q.get("speaker", ""), "cite_outlet": q.get("outlet", ""),
+                   "cite_url": q.get("url", ""), "qmean": q.get("meaning", "")}
+                  if q.get("text") else None),
+        "angle": ar.get("angle", ""),
+        "context": ar.get("context") or [],
+        "sources": ar.get("sources") or [],
+        "sensitive": bool(rec.get("sensitive")),
+    })
 
 
 if __name__ == "__main__":
