@@ -11,3 +11,4 @@
 > فك القفل = سطر جديد بنفس رقم القفل و«انتهى» في عمود الملاحظة. ممنوع تعديل السطر الأصلي.
 
 | L-002 | coordination/LOCKS.md · OWNERSHIP.md · WORK.md | agent-01MACC75SY8MZW0S19RQP0ZK1K | 2026-12-25 13:50 | 2026-12-25 13:55 | إضافة سطور ملكية وشغل — append سطر واحد بس |
+| L-003 | coordination/DECISIONS.md | agent-01MAKTDAVSGYX2SXVE4S3Z0DCJ | 2026-12-25 13:52 | 2026-12-25 13:56 | سطر واحد: قاعدة شكل المحتوى الكسبان |
