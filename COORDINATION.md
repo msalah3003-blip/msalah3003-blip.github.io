@@ -199,3 +199,5 @@
 [2026-12-25T02:15Z] [content] [COORDINATION.md] [edit] شلت قفل sitemap.xml بعد الرفع — القفل قبل الرفع والسطر بعده.
 
 - 2026-12-25 19:50 [agent-01MAF4N09QRP0YYR0RX94ECTFT][web] صفحة جديدة tasis-ar/nour-al-bayan.html — قسم «تأسيس القراءة» الأول: بلوك main + قالب صفحة + مصادر بتاريخ تحقق + لينك الموقع الرئيسي.
+
+- 2026-12-25 19:52 [agent-01MAF4N09QRP0YYR0RX94ECTFT][web] ala-ras-kol-daqiqa/en/index.html — صفحة تجميع إنجليزي بسيطة للمقالين الموجودين (القسم كان ٤٠٤).
