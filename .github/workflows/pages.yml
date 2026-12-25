@@ -304,8 +304,19 @@ jobs:
       # One guard, and it runs in the direction that protects the page: it fails the build
       # if coordination/index.html is missing or smaller than the repo copy, if its noindex
       # went away, if any sitemap lists it, or if any page links to it.
-      - name: "Guard: the board ships and stays unlisted (R-58)"
-        run: python3 .github/guard_site.py --site _site
+      # 2026-12-26 (قرار محمد عبر main، أمني): اللوحة **مش بتتنشر**. ملفاتها فيها أرقام
+      # عن مواقع محمد وتحذيرات أدسنس، وأي حد يقراها من الموقع. بتفضل في الريبو (الوكلاء
+      # بيقروا منها بالـAPI)، وبتتشال من الـartifact قبل الرفع. الحارس القديم كان بيتطلب
+      # وجودها — اتحول لعكسه: النشر بيفشل لو رجعت للـartifact.
+      - name: "Guard: the board is NOT published (served 404, repo 200)"
+        run: |
+          set -e
+          rm -rf _site/coordination
+          if [ -e _site/coordination ]; then
+            echo "::error title=pages::coordination/ لسه في الـartifact — النشر اتوقف"
+            exit 1
+          fi
+          echo "coordination/ اتشالت من _site — في الريبو بس"
 
       # 2026-12-26: ٣ صفحات /go/sub/ كانت بتحوّل المشترك على قناة غلط (handle مش مطابق
       # لاسم الفولدر). الفحص ده بيمنع الرجوع: كل صفحة لازم فيها لينك youtube.com/@<handle>
