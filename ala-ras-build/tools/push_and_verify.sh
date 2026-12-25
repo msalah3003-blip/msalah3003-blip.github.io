@@ -11,9 +11,11 @@ set -u
 cd "$(dirname "$0")/.." || exit 1
 
 mapf=""
+msg=""
 prev=""
 for a in "$@"; do
   if [ "$prev" = "--map-file" ]; then mapf="$a"; fi
+  if [ "$prev" = "--message" ]; then msg="$a"; fi
   prev="$a"
 done
 # ملف حكم الاقتباس بيتدفع مع كل دفعة: الحكم القديم على سجل اتصلّح هو اللي حبس خبر طول اليوم
@@ -39,6 +41,15 @@ from datetime import datetime, timezone
 print(json.dumps({"commit": sys.argv[1], "at": datetime.now(timezone.utc).isoformat(timespec="seconds")},
                  ensure_ascii=False))
 PYEOF
+fi
+
+# §٢٦: سطر التأكيد بعد ما الدفعة تنزل، وبيدفع لوحده في دفعة من ملف واحد — فالسجل على main كامل.
+if [ -n "$commit" ] && [ "$commit" != "none" ]; then
+  python3 tools/announce.py confirm --line "دفعة: $msg" --files "ala-ras-kol-daqiqa/ · ala-ras-build/" \
+    --commit "$commit" --verify "ref=ok" >/dev/null 2>&1 || true
+  printf '%s=ala-ras-kol-daqiqa/COORDINATION.md\n' "$(pwd)/../ala-ras-kol-daqiqa/COORDINATION.md" > /tmp/announce-map.txt
+  python3 tools/push_tree.py --message "سجل §٢٦: تأكيد الدفعة $commit" --map-file /tmp/announce-map.txt \
+    >/dev/null 2>&1 || true
 fi
 
 # The wake is created from the tools box (this script runs where the tools CLI is not): the prompt

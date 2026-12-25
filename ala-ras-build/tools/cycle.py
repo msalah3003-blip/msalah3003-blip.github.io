@@ -151,6 +151,9 @@ def main():
         return code
 
     if not args.verify_only:
+        # §٢٦: السطر الأول قبل أول خطوة بناء، مش بعدها.
+        run(f'{PY} tools/announce.py announce --line "جولة نشر: تجميع · بوّابات · رسم · طبقات · فحص" '
+            f'--files "editorial/ · site/"', timeout=60)
         step("تجميع السجلات", f"{PY} tools/from_editorial.py --editorial editorial --content src/content.json")
         step("فحص الاقتباس", f"{PY} tools/quotecheck.py")
         step("بوّابة الاقتباس", f"{PY} tools/gate_quotes.py")
