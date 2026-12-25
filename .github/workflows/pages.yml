@@ -56,9 +56,12 @@ on:
 concurrency:
   # 2026-12-26 (main): ١٦٣ workflow · ١٠٣ منهم من غير concurrency، و٥٢ تشغيل في الطابور
   # على كل push. النشر أكبر مصدر: كل push + كل workflow_run بيفتحوا run جديد.
-  # واحد في المرة، والجديد يلغي القديم — الـartifact دايمًا من آخر كوميت.
+  # 26 Dec 01:31 — القياس: `cancel-in-progress: true` بيجوّع الديبلوي. ٤ تشغيلات
+  # اتلغت في دقيقتين (23:28–23:30) لأن وكيل تاني بيدفع كل ~٣٠ ثانية، فمفيش نسخة
+  # بتوصل والموقع بيفضل على artifact قديم. بقى `false`: طابور، كل ديبلوي بيكمل،
+  # وآخر واحد بيخدم آخر نسخة.
   group: ${{ github.workflow }}
-  cancel-in-progress: true
+  cancel-in-progress: false
 
 permissions:
   contents: read
