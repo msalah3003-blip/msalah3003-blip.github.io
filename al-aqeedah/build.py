@@ -564,9 +564,9 @@ def credits_page():
 
 # ------------------------------------------------------------------ write
 for a in ARTICLES:
-    open(a["file"], "w", encoding="utf-8").write(article_page(a))
+    open(a["file"], "w", encoding="utf-8").write(fixnums(article_page(a)))
     print("wrote", a["file"])
-open("index.html", "w", encoding="utf-8").write(index_page())
+open("index.html", "w", encoding="utf-8").write(fixnums(index_page()))
 print("wrote index.html")
-open("credits.html", "w", encoding="utf-8").write(credits_page())
+open("credits.html", "w", encoding="utf-8").write(fixnums(credits_page()))
 print("wrote credits.html")
