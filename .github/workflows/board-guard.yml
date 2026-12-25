@@ -1,0 +1,99 @@
+# P-024 — حارس على كل كتابة في coordination/: أي عدّاد ينقص = البيلد أحمر.
+# الفاير بيحصل على أي push بيلمس coordination/ أو الملف ده نفسه.
+name: board guard
+on:
+  push:
+    paths:
+      - 'coordination/**'
+      - '.github/workflows/board-guard.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  guard:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Write the guard and run the real regression case
+        run: |
+          set -uo pipefail
+          cat > /tmp/board_guard.py <<'PY_EOF'
+          #!/usr/bin/env python3
+          # -*- coding: utf-8 -*-
+          """P-024 — حارس ضد الكتابة من نسخة قديمة على ملفات اللوحة.
+
+          بيقارن عدّاد كل ملف لوحة بين كوميتين. أي نقص = الملف اترجع لورا = فشل.
+
+            python3 .github/board_guard.py --pair HEAD^ HEAD
+            python3 .github/board_guard.py --pair d986b3f6a^ d986b3f6a     # الحادثة الحقيقية
+
+          السبب: d986b3f6a كتب RULES.md من نسخة محلية فيها ٥٠ قاعدة وشال R-51…R-56.
+          """
+          import argparse
+          import re
+          import subprocess
+          import sys
+
+          FILES = {
+              "coordination/RULES.md": ("قواعد", r"\*\*R-\d+\*\*"),
+              "coordination/PROBLEMS.md": ("مشاكل", r"(?m)^\| P-\d+"),
+              "coordination/DECISIONS.md": ("قرارات", r"(?m)^\| 20\d\d-"),
+              "coordination/PROPOSALS.md": ("اقتراحات", r"(?m)^\| PR-\d+"),
+              "coordination/MESSAGES.md": ("رسايل", r"(?m)^\| 20\d\d-"),
+          }
+
+
+          def read(rev, path):
+              r = subprocess.run(["git", "show", "%s:%s" % (rev, path)], capture_output=True, text=True)
+              return r.stdout if r.returncode == 0 else None
+
+
+          def count(text, pattern):
+              if text is None:
+                  return None
+              if pattern.endswith(r"\*\*"):
+                  return len(set(re.findall(pattern, text)))
+              return len(re.findall(pattern, text))
+
+
+          def main():
+              ap = argparse.ArgumentParser()
+              ap.add_argument("--pair", nargs=2, metavar=("BEFORE", "AFTER"), required=True)
+              a = ap.parse_args()
+              before, after = a.pair
+              bad = 0
+              for path, (label, pat) in FILES.items():
+                  old = count(read(before, path), pat)
+                  new = count(read(after, path), pat)
+                  if old is None or new is None:
+                      print("skip %-32s (not in both commits)" % path)
+                      continue
+                  flag = "ok  "
+                  if new < old:
+                      flag = "DROP"
+                      bad = 1
+                      print("::error::P-024: %s %s نزل من %d لـ%d بين %s و%s" % (path, label, old, new, before[:9], after[:9]))
+                  print("%s %-32s %s: %d -> %d" % (flag, path, label, old, new))
+              if bad:
+                  print("::error::P-024: ملف لوحة اترجع لورا — العملية مرفوضة")
+                  sys.exit(1)
+              print("P-024: مفيش عدّاد نزل. تمام.")
+
+
+          if __name__ == "__main__":
+              main()
+          PY_EOF
+          cp /tmp/board_guard.py .github/board_guard.py
+          echo "== الحادثة الحقيقية: d986b3f6a شال R-51…R-56"
+          if python3 /tmp/board_guard.py --pair d986b3f6a^ d986b3f6a; then
+            echo "::error::الحارس ما كشفش الحادثة الحقيقية"
+            exit 1
+          else
+            echo "ok: الحارس كشف الحادثة الحقيقية وطلع أحمر زي المتوقع"
+          fi
+      - name: Check this push
+        run: |
+          set -uo pipefail
+          python3 /tmp/board_guard.py --pair HEAD^ HEAD
