@@ -108,6 +108,21 @@ def main():
     else:
         print("record already out of editorial/")
 
+    # durable: the SEO step reads this config and keeps the page noindex on every build
+    seo_path = os.path.join(ROOT, "ala-ras-build", "tools", "seo.json")
+    with open(seo_path, encoding="utf-8") as f:
+        seo = json.load(f)
+    key = SLUG + "/index.html"
+    entry = seo.setdefault("pages", {}).setdefault(key, {})
+    entry["title"] = "تصحيح: سحب تحقيق جرف الصخر · على رأس كل دقيقة"
+    entry["description"] = ("الصفحة دي كانت منشورة عن قصف بالمسيّرات في جرف الصخر، واتسحبت "
+                            "لأن مصدرها الأول بينفي وقوع القصف.")
+    entry["robots"] = "noindex,nofollow"
+    with open(seo_path, "w", encoding="utf-8") as f:
+        json.dump(seo, f, ensure_ascii=False, indent=1)
+    json.load(open(seo_path, encoding="utf-8"))
+    print("seo.json: %s pinned to noindex,nofollow" % key)
+
     os.makedirs(os.path.dirname(PAGE), exist_ok=True)
     with open(PAGE, "w", encoding="utf-8") as f:
         f.write(HTML)
