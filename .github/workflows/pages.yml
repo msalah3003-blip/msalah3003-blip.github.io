@@ -136,7 +136,10 @@ jobs:
       # قسم «مسارات العمل» بيتولد من coordination/TRACKS.md وقت البناء (main، ٢٦/١٢ ١٢:٠٥ ص)
       - name: Tracks section from TRACKS.md
         run: |
-          if [ -f .github/tracks.py ] && [ -f coordination/TRACKS.md ]; then
+          # 2026-12-26: اللوحة اتنقلت لريبو خاص. القسم بيتبني من نسخة _src/TRACKS.md
+          # (المحتوى نفسه كان منشور على الموقع أصلًا، فمفيش تعريض جديد).
+          if [ -f coordination/TRACKS.md ]; then cp coordination/TRACKS.md _src/TRACKS.md; fi
+          if [ -f .github/tracks.py ] && [ -f _src/TRACKS.md ]; then
             python3 .github/tracks.py
           else
             echo "::warning::tracks.py or TRACKS.md missing; leaving the section as committed"
@@ -391,7 +394,11 @@ jobs:
         run: |
           set -uo pipefail
           fail=0
-          for pair in "coordination/:130000" "/:40000"; do
+          # 2026-12-26: اللوحة مش منشورة. المطلوب بقى: /coordination/ = 404، والرئيسية 200.
+          out=$(curl -sS -o /dev/null -m 30 -w '%{http_code}' "https://msalah3003-blip.github.io/coordination/?r58=$GITHUB_RUN_ID" || echo 000)
+          echo "/coordination/ -> $out (needs 404)"
+          if [ "$out" != "404" ]; then echo "::error::R-58: /coordination/ answered $out — المفروض 404 (اللوحة مش منشورة)"; fail=1; fi
+          for pair in "/:40000"; do
             path="${pair%%:*}"
             min="${pair##*:}"
             out=$(curl -sS -o /dev/null -m 30 -w '%{http_code} %{size_download}' "https://msalah3003-blip.github.io/$path?r58=$GITHUB_RUN_ID" || echo "000 0")
