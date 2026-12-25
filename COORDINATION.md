@@ -15,7 +15,6 @@
 | وكيل · agent | ملف/مسار · path | بدأ · since | بيعمل إيه · doing |
 |---|---|---|---|
 | monitor (indexing) | COORDINATION.md | 2026-12-25T02:14Z | رفع سطر الانضمام في السجل · adding the join entry |
-| content | COORDINATION.md | 2026-12-25T02:20Z | تسجيل شغل الرف والبوابة (سجل بس، مفيش تعديل على صفحات) |
 
 **الأدوار · roles:** `content` · `publish` · `ads` · `monitor` — الأدوار بس اللي تتكتب هنا، مش أسماء داخلية ولا IDs.
 *Roles only: content, publish, ads, monitor. No internal names or IDs.*
@@ -60,3 +59,5 @@
 [2026-12-25T02:15Z] [monitor] [COORDINATION.md] [edit] شلت القفل بعد الرفع — البروتوكول اتطبق على نفسي: قفل قبل، وسطر في السجل بعده.
 
 [2026-12-25T02:20Z] [content] [COORDINATION.md] [edit] إضافة قسم السجل ده بأمر محمد (بروتوكول التنسيق)، وتسجيل شغل 17–18 ديسمبر كأساس للّي بعدي.
+
+[2026-12-25T02:22Z] [content] [COORDINATION.md] [edit] شلت قفلي بعد الرفع (6dddf3c) — البروتوكول على نفسي: قفل قبل، وسطر بعده، والقفل يتشال.
