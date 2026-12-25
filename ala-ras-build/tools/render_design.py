@@ -120,6 +120,24 @@ SEARCH_ICON = ('<a class="icon" href="{p}search.html" aria-label="بحث في ا
 
 # ------------------------------------------------------------------ chrome
 
+ADSENSE_CLIENT = "ca-pub-3196295792867801"
+ADSENSE_SLOT = "1182861638"
+
+
+def adsense_unit(lazy=False):
+    ins = ('<aside class="adslot" aria-label="إعلان"><span class="adlab">إعلان</span>'
+           '<ins class="adsbygoogle" style="display:block" data-ad-client="%s" data-ad-slot="%s" '
+           'data-ad-format="auto" data-full-width-responsive="true"></ins></aside>'
+           % (ADSENSE_CLIENT, ADSENSE_SLOT))
+    if not lazy:
+        return ins + '<script>(adsbygoogle=window.adsbygoogle||[]).push({});</script>'
+    return (ins + '<script>(function(){var e=document.currentScript.previousElementSibling;'
+            'function go(){(adsbygoogle=window.adsbygoogle||[]).push({});}'
+            'if("IntersectionObserver" in window){var o=new IntersectionObserver(function(ns){'
+            'for(var i=0;i<ns.length;i++){if(ns[i].isIntersecting){o.disconnect();go();break;}}},'
+            '{rootMargin:"250px"});o.observe(e);}else{go();}})();</script>')
+
+
 def head(prefix, title, desc, ld=None, extra=''):
     add = ('<meta content="#f8f5ee" name="theme-color"/>'
            f'<link as="font" crossorigin="" href="{prefix}fonts/naskh-ar-400.woff2" rel="preload" type="font/woff2"/>'
@@ -475,6 +493,8 @@ def article_page(site, a, stories):
     for i, p in enumerate(paras):
         cls = ' class="lede"' if i == 0 else ''
         prose.append(f'<p{cls}>{esc(p)}</p>')
+        if i == 1 and not a.get('sensitive'):
+            prose.append(adsense_unit())
         if i == 1:
             if a.get('sensitive'):
                 prose.append('<!-- إعلانات موقوفة: صفحة حساسة (article-sensitivity) -->')
@@ -491,6 +511,8 @@ def article_page(site, a, stories):
                     '</div></aside>' % (AD_KEY, AD_KEY))
                 prose.append(native_aside())
 
+    if not a.get('sensitive'):
+        prose.append(adsense_unit(lazy=True))
     pull = ''
     q = a.get('quote') or {}
     if q.get('text'):

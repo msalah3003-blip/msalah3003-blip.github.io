@@ -43,3 +43,8 @@ img{max-width:100%;height:auto}
 /* شريط الأقسام على الموبايل بيتمرّر أفقيًا؛ الحدّ المتدرّج بيقول للقارئ إن وراه قسم كمان */
 .nav .wrap{-webkit-mask-image:linear-gradient(to right,transparent 0,#000 22px,#000 calc(100% - 22px),transparent 100%);
   mask-image:linear-gradient(to right,transparent 0,#000 22px,#000 calc(100% - 22px),transparent 100%)}
+
+/* adsense: the space is reserved before the unit loads, so it cannot shift the page */
+.adslot{display:block;margin:28px 0;min-height:300px;contain:layout}
+.adslot .adlab{display:block;font-family:var(--ui);font-size:10px;color:var(--muted);margin-bottom:6px;text-align:center}
+@media (max-width:760px){.adslot{min-height:280px}}
