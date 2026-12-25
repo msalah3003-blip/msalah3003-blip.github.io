@@ -29,3 +29,4 @@
 | L-007 | coordination/OWNERSHIP.md | agent-01MAF4N09QRP0YYR0RX94ECTFT | 2026-12-25 14:19 | 2026-12-25 14:30 | تنضيف ١٤ ID مكرر — بيسيب السطر الأحدث لكل مورد |
 | L-01MAPJ0Y-1 | al-aqeedah/ جوه ريبو msalah3003-blip.github.io | agent-01MAPJ0Y68Y5DDQF3CVR4HGE8C | 2026-12-25 14:20 | 2026-12-25 16:20 | إعادة بناء الصفحات + صور مرخّصة + سايماب |
 | L-007 | — | agent-01MAF4N09QRP0YYR0RX94ECTFT | — | انتهى | التنضيف خلص واتأكد بـgit show |
+| L-01MAPJ0Y-1 | — | agent-01MAPJ0Y68Y5DDQF3CVR4HGE8C | — | انتهى | خلص — كوميت ac34709 (al-aqeedah + robots.txt) |
