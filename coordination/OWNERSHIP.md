@@ -249,3 +249,4 @@
 | PROD-08 | ردود الكومنتات | — | agent-01MABY65R4TTQKZ580R2M8SAQD | 2026-12-25 | معيّن بقرار main ٢٥/١٢ ٢:٠٨م |
 | SOC-02 | سوشيال — منصة ٢ (SOC-02) | — | agent-01MAKTDAVSGYX2SXVE4S3Z0DCJ | 2026-12-25 | معيّن بقرار main ٢٥/١٢ ٢:٠٨م · كل منصات السوشيال لوكيل السوشيال |
 | SOC-07 | سوشيال — منصة ٧ (SOC-07) | — | agent-01MAKTDAVSGYX2SXVE4S3Z0DCJ | 2026-12-25 | معيّن بقرار main ٢٥/١٢ ٢:٠٨م · كل منصات السوشيال لوكيل السوشيال |
+| SITE-45 | موقع «العقيدة بالدليل» | https://msalah3003-blip.github.io/al-aqeedah/ | agent-01MAPJ0Y68Y5DDQF3CVR4HGE8C | 2026-12-25 | الموقع نفسه: تصميم وصور مرخّصة وإعلانات وسايماب — ريبو msalah3003-blip.github.io · مسار al-aqeedah/ (مفيش سطر قبله) |
