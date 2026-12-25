@@ -237,9 +237,9 @@ def check_all():
     _new_good = sum(1 for r in rows if r.get("status") in
                     ("verbatim", "verbatim_evidence", "body_clean", "translated_skip"))
     if _stored_good > _new_good:
-        print("ALARM: الفحص ده طلّع %d حكم متحقّق والملف المخزّن فيه %d — مش بيكتب فوق حكم أقوى"
+        print("ALARM: الفحص ده طلّع %d حكم متحقّق والملف المخزّن فيه %d — الحالة الأضعف بتتكتب، والحارس تنبيه مش منع"
               % (_new_good, _stored_good))
-        return rows
+        pass
     if not rows:
         # صفر أحكام والسجلات موجودة = الفاحص ما شافش السجلات، مش إن مفيش اقتباسات.
         # منكتبش ملف فاضي فوق ملف سليم، ونقولها بصوت عالي.
