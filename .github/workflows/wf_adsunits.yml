@@ -1,0 +1,112 @@
+name: adsense display units on articles
+on:
+  push:
+    paths:
+      - '.github/workflows/wf_adsunits.yml'
+  workflow_dispatch:
+permissions:
+  contents: write
+  actions: write
+jobs:
+  edit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Add the two display units and the reserved space
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          import sys
+          p = 'ala-ras-build/tools/render_design.py'
+          s = open(p, encoding='utf-8').read()
+
+          if 'ADSENSE_SLOT' not in s:
+              fn = (
+                  'ADSENSE_CLIENT = "ca-pub-3196295792867801"\n'
+                  'ADSENSE_SLOT = "1182861638"\n'
+                  '\n'
+                  '\n'
+                  'def adsense_unit(lazy=False):\n'
+                  '    ins = (\'<aside class="adslot" aria-label="\u0625\u0639\u0644\u0627\u0646"><span class="adlab">\u0625\u0639\u0644\u0627\u0646</span>\'\n'
+                  '           \'<ins class="adsbygoogle" style="display:block" data-ad-client="%s" data-ad-slot="%s" \'\n'
+                  '           \'data-ad-format="auto" data-full-width-responsive="true"></ins></aside>\'\n'
+                  '           % (ADSENSE_CLIENT, ADSENSE_SLOT))\n'
+                  '    if not lazy:\n'
+                  '        return ins + \'<script>(adsbygoogle=window.adsbygoogle||[]).push({});</script>\'\n'
+                  '    return (ins + \'<script>(function(){var e=document.currentScript.previousElementSibling;\'\n'
+                  '            \'function go(){(adsbygoogle=window.adsbygoogle||[]).push({});}\'\n'
+                  '            \'if("IntersectionObserver" in window){var o=new IntersectionObserver(function(ns){\'\n'
+                  '            \'for(var i=0;i<ns.length;i++){if(ns[i].isIntersecting){o.disconnect();go();break;}}},\'\n'
+                  '            \'{rootMargin:"250px"});o.observe(e);}else{go();}})();</script>\')\n'
+                  '\n'
+                  '\n')
+              anchor = "def head(prefix, title, desc, ld=None, extra=''):"
+              if anchor not in s:
+                  sys.exit('head() not found')
+              s = s.replace(anchor, fn + anchor, 1)
+
+          mid = "        if i == 1:\n"
+          if s.count(mid) != 1:
+              sys.exit('mid anchor count %d' % s.count(mid))
+          if 'adsense_unit()' not in s:
+              s = s.replace(mid, "        if i == 1 and not a.get('sensitive'):\n            prose.append(adsense_unit())\n" + mid, 1)
+
+          end = "    pull = ''\n"
+          if s.count(end) != 1:
+              sys.exit('end anchor count %d' % s.count(end))
+          if 'adsense_unit(lazy=True)' not in s:
+              s = s.replace(end, "    if not a.get('sensitive'):\n        prose.append(adsense_unit(lazy=True))\n" + end, 1)
+
+          open(p, 'w', encoding='utf-8').write(s)
+          print('render_design patched')
+          PY
+          python3 -c "import ast;ast.parse(open('ala-ras-build/tools/render_design.py',encoding='utf-8').read());print('syntax ok')"
+          grep -n "adsense_unit" ala-ras-build/tools/render_design.py | head -5
+          python3 - <<'PY'
+          css = 'ala-ras-kol-daqiqa/ala-extra.css'
+          s = open(css, encoding='utf-8').read()
+          if '.adslot{' not in s:
+              s += ('\n/* adsense: the space is reserved before the unit loads, so it cannot shift the page */\n'
+                    '.adslot{display:block;margin:28px 0;min-height:300px;contain:layout}\n'
+                    '.adslot .adlab{display:block;font-family:var(--ui);font-size:10px;color:var(--muted);'
+                    'margin-bottom:6px;text-align:center}\n'
+                    '@media (max-width:760px){.adslot{min-height:280px}}\n')
+              open(css, 'w', encoding='utf-8').write(s)
+          print('css patched')
+          PY
+          git status --porcelain
+      - name: Commit
+        run: |
+          set -euo pipefail
+          git config user.name "ala-ras-kol-daqiqa"
+          git config user.email "actions@users.noreply.github.com"
+          git add ala-ras-build/tools/render_design.py ala-ras-kol-daqiqa/ala-extra.css
+          if git diff --cached --quiet; then echo "nothing to commit"; exit 0; fi
+          git commit -m "ads: adsense display unit after the lede and at the end, with reserved space"
+          pushed=no
+          for i in 1 2 3 4 5; do
+            git fetch origin main
+            git rebase origin/main || { git rebase --abort || true; sleep 5; continue; }
+            if git push origin HEAD:main; then pushed=yes; break; fi
+            sleep 8
+          done
+          [ "$pushed" = "yes" ] || { echo "::error::push failed"; exit 1; }
+          git log -1 --format='%H %s'
+      - name: Dispatch the build
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -e
+          sleep 5
+          curl -sS -X POST -H "Authorization: Bearer $GH_TOKEN" -H "Accept: application/vnd.github+json" \
+            "https://api.github.com/repos/${{ github.repository }}/actions/workflows/ala-ras-kol-daqiqa.yml/dispatches" \
+            -d '{"ref":"main"}' -w "\nbuild dispatch %{http_code}\n"
+      - name: Wait, then dispatch the deploy
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -e
+          sleep 260
+          curl -sS -X POST -H "Authorization: Bearer $GH_TOKEN" -H "Accept: application/vnd.github+json" \
+            "https://api.github.com/repos/${{ github.repository }}/actions/workflows/pages.yml/dispatches" \
+            -d '{"ref":"main"}' -w "\npages dispatch %{http_code}\n"
