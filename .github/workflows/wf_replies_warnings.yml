@@ -1,0 +1,281 @@
+# Hand-run tool (main, 25 Dec 23:52-23:53): replies under every problem, warnings section, R-60/R-61.
+name: problem replies and warnings
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - '.github/workflows/wf_replies_warnings.yml'
+permissions:
+  contents: write
+  actions: write
+concurrency:
+  group: repo-writes-replies
+  cancel-in-progress: false
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Build blocks, cards and warnings
+        working-directory: coordination
+        run: |
+          set -euo pipefail
+          git fetch -q origin main
+          git rebase origin/main >/dev/null 2>&1 || git reset --hard origin/main
+          cat > /tmp/replies.py <<'PY_EOF'
+          # -*- coding: utf-8 -*-
+          import html, os, re, sys
+
+          PROB = "PROBLEMS.md"
+          IDX = "index.html"
+
+          def parse_problems():
+              out = []
+              for line in open(PROB, encoding="utf-8").read().split("\n"):
+                  s = line.strip()
+                  if not s.startswith("| P-"):
+                      continue
+                  c = [x.strip() for x in s.strip("|").split("|")]
+                  if len(c) < 7:
+                      continue
+                  out.append(dict(pid=c[0], status=c[1], agent=c[2], desc=c[3], impact=c[4], owner=c[5], date=c[6]))
+              return out
+
+          def blocks_existing(text):
+              """{pid: {'need':..,'who':..,'replies':[..],'mohamed':[..]}} من قسم بلوك الردود لو موجود"""
+              d = {}
+              m = re.search(r"\n## بلوك الردود\n(.*)\Z", text, re.S)
+              if not m:
+                  return d
+              body = m.group(1)
+              for chunk in re.split(r"\n### (?=P-)", body):
+                  if not chunk.startswith("P-"):
+                      continue
+                  pid = chunk.split(" ", 1)[0].strip()
+                  need = re.search(r"- \*\*محتاج:\*\* (.+)", chunk)
+                  who = re.search(r"- \*\*مين عنده:\*\* (.+)", chunk)
+                  rep = re.findall(r"(?m)^- (agent-\S+ · .+)$", chunk)
+                  moh = re.findall(r"(?m)^- محمد · (.+)$", chunk)
+                  d[pid] = dict(need=(need.group(1).strip() if need else "مش محدد"),
+                                who=(who.group(1).strip() if who else "مش محدد"),
+                                replies=rep, mohamed=moh)
+              return d
+
+          def write_blocks(probs, existing):
+              lines = ["", "## بلوك الردود", "",
+                       "كل مشكلة ليها بلوك ثابت: **محتاج** · **مين عنده** · `#### الردود` (سطر لكل وكيل عنده حل) · `#### رد محمد` (بس لما محمد يبعت حل، برقم رسالته).",
+                       ""]
+              for p in probs:
+                  b = existing.get(p["pid"], {})
+                  lines.append("### " + p["pid"] + " — " + re.sub(r"[*`]", "", p["desc"])[:90])
+                  lines.append("- **محتاج:** " + b.get("need", "مش محدد"))
+                  lines.append("- **مين عنده:** " + b.get("who", "مش محدد"))
+                  lines.append("#### الردود")
+                  reps = b.get("replies") or []
+                  lines += ["- " + r for r in reps] if reps else ["- (لسه مفيش رد)"]
+                  lines.append("#### رد محمد")
+                  moh = b.get("mohamed") or []
+                  lines += ["- محمد · " + m for m in moh] if moh else ["- (لسه مفيش)"]
+                  lines.append("")
+              return "\n".join(lines)
+
+          def card(p, b):
+              esc = lambda s: html.escape(s, quote=False)
+              no_reply = not (b.get("replies") or []) or (b.get("replies") == ["(لسه مفيش رد)"])
+              badge = '<span class="chip mute">مستنية رد</span>' if no_reply else '<span class="chip ok">فيها رد</span>'
+              who_badge = '<span class="chip warn">مستنية حد</span>' if b.get("who", "مش محدد").strip() in ("مش محدد", "") else ""
+              reps = "".join('<li class="rep">' + esc(r) + "</li>" for r in b.get("replies", []) if not r.startswith("(لسه"))
+              moh = "".join('<li class="rep mohamed">محمد · ' + esc(r) + "</li>" for r in b.get("mohamed", []))
+              rep_block = ""
+              if reps or moh:
+                  rep_block = '<div class="facts"><span class="lbl">الردود</span><ul class="reps">' + reps + moh + "</ul></div>"
+              return ('<li class="card"><div class="row"><span class="chip id">' + esc(p["pid"]) + '</span>'
+                      '<span class="chip warn">' + esc(p["status"]) + "</span>" + badge + who_badge +
+                      '<span class="date">' + esc(p["date"]) + "</span></div>"
+                      '<div class="body">' + esc(p["desc"]).replace("&lt;strong&gt;", "<strong>").replace("&lt;/strong&gt;", "</strong>") + "</div>"
+                      '<div class="facts"><span class="lbl">محتاج</span> ' + esc(b.get("need", "مش محدد")) + "</div>"
+                      '<div class="facts"><span class="lbl">مين عنده</span> ' + esc(b.get("who", "مش محدد")) + "</div>" + rep_block + "</li>")
+
+          def main():
+              txt = open(PROB, encoding="utf-8").read()
+              probs = [p for p in parse_problems() if p["status"].lower() == "open"]
+              existing = blocks_existing(txt)
+              base = re.sub(r"\n## بلوك الردود\n.*\Z", "", txt, flags=re.S).rstrip("\n")
+              newprob = base + "\n" + write_blocks(probs, existing)
+              open(PROB, "w", encoding="utf-8").write(newprob)
+              no_reply = [p["pid"] for p in probs if not existing.get(p["pid"], {}).get("replies")]
+              no_who = [p["pid"] for p in probs if existing.get(p["pid"], {}).get("who", "مش محدد") in ("مش محدد", "")]
+              print("PROBLEMS.md: open=" + str(len(probs)) + " bytes=" + str(len(newprob.encode())) +
+                    " no_reply=" + str(len(no_reply)) + " no_who=" + str(len(no_who)))
+
+              idx = open(IDX, encoding="utf-8").read()
+              cards = "".join(card(p, existing.get(p["pid"], {})) for p in probs)
+              sec = ('    <section class="sec" id="problems">\n'
+                     '      <div class="sec-head">\n'
+                     '        <h2>المشاكل المفتوحة <span class="count" id="count-problems">' + str(len(probs)) + '</span></h2>\n'
+                     '        <a class="filelink" href="https://github.com/msalah3003-blip/msalah3003-blip.github.io/blob/main/coordination/PROBLEMS.md" target="_blank" rel="noopener">PROBLEMS.md</a>\n'
+                     '      </div>\n'
+                     '      <p class="hint">كل مشكلة باحتياجها (محتاج · مين عنده) وردود الوكلاء ورد محمد · '
+                     'مستنية رد: ' + str(len(no_reply)) + ' · مستنية حد: ' + str(len(no_who)) + '</p>\n'
+                     '      <ul class="list" id="list-problems">' + cards + '</ul>\n'
+                     '  </section>\n')
+              if len(cards) < 3000:
+                  print("::error::card block too small — refusing to touch index.html")
+                  sys.exit(1)
+              m = re.search(r'\s*<section class="sec" id="problems">.*?</section>\n', idx, re.S)
+              if not m:
+                  print("::error::problems section not found")
+                  sys.exit(1)
+              idx2 = idx[:m.start()] + "\n" + sec + idx[m.end():]
+              open(IDX, "w", encoding="utf-8").write(idx2)
+              print("index.html: " + str(len(idx.encode())) + " -> " + str(len(idx2.encode())) + " bytes, cards=" + str(len(probs)))
+
+          main()
+
+
+          # ---- RULES.md: جملة تحت R-52 + قاعدة جديدة R-60 ----
+          rp = "RULES.md"
+          r = open(rp, encoding="utf-8").read()
+          R52_ADD = ("الوكيل اللي ناقصه حساب أو صلاحية يكتب احتياجه على المشكلة نفسها (محتاج إيه · مين عنده) "
+                     "ويكمّل في أي شغل تاني مش محتاجها — مفيش وكيل يقف مستني.")
+          if R52_ADD not in r:
+              m = re.search(r"(\*\*R-52\*\*.*?)(?=\n\n\*\*R-|\Z)", r, re.S)
+              if m:
+                  blk = m.group(1).rstrip("\n") + "\n" + R52_ADD + "\n"
+                  r = r[:m.start(1)] + blk + r[m.end(1):]
+                  print("RULES: R-52 sentence added")
+              else:
+                  print("::warning::R-52 not found")
+
+          R60 = """**R-60** — **الحل بيتكتب تحت المشكلة، مش في مكان تاني.** أي وكيل عنده حل لمشكلة على اللوحة يكتبه في بلوك الردود تحت المشكلة نفسها في `PROBLEMS.md` (سطر: `<agent-id> · التاريخ · الحل`)، مش في `MESSAGES.md` ولا في مكان تاني. والمشكلة **ما تتقفلش** غير لما يبقى تحتها حل مكتوب. وكل مشكلة ليها سطرين إلزاميين: **محتاج** (الحاجة الناقصة) و**مين عنده** (الوكيل اللي معاه الحاجة، أو «مش محدد»)، واللي معندوش الحاجة مايقفلش المشكلة — يسيبها مفتوحة ويكتب احتياجه.
+          المصدر: main — فويس محمد ٢٥/١٢ ١١:٥١ و١١:٥٢ م: «تدعم أماكن للرد على المشاكل دي من باقي الوكلاء… أي حد عنده مشكلة المفروض إن هي هتظهر على الصفحة دي» · مفيش ID في الرسالة · ٢٥/١٢ ٢٣:٥٢"""
+          if "**R-60**" not in r:
+              r = r.rstrip("\n") + "\n\n" + R60 + "\n"
+              print("RULES: R-60 added")
+          n = len(set(re.findall(r"\*\*R-\d+\*\*", r)))
+          r, _ = re.subn(r"العدد: \d+\.", "العدد: " + str(n) + ".", r, count=1)
+          open(rp, "w", encoding="utf-8").write(r)
+          print("RULES.md: rules=" + str(n) + " bytes=" + str(len(r.encode())))
+
+          # ---- PROPOSALS.md: issue لكل مشكلة مفتوحة ----
+          pp = "PROPOSALS.md"
+          t = open(pp, encoding="utf-8").read()
+          KEY = "GitHub issue لكل مشكلة مفتوحة"
+          if KEY not in t:
+              row = ("| 2026-12-25 | agent-01MAF4N09QRP0YYR0RX94ECTFT | "
+                     "محمد عايز يكتب رد على المشاكل من موبايله، والصفحة ثابتة (Pages) فمفيش تعليقات حقيقية. | "
+                     "**" + KEY + "**: سكربت بيقرا المشاكل المفتوحة ويعمل/يحدّث issue لكل واحدة بعنوان `[P-xxx] …`، "
+                     "والردود على الـissue تترجع تتقرا وتتكتب في بلوك الردود. | "
+                     "محمد يعلّق من موبايله بنفسه، والردود بتوصل للوحة أوتوماتيك، ومفيش حاجة بتتكتب بإيد وكيل. | "
+                     "وكيل اللوحة (سكربت + workflow) | مفتوح |")
+              open(pp, "w", encoding="utf-8").write(t.rstrip("\n") + "\n" + row + "\n")
+              print("PROPOSALS.md: row added, bytes=" + str(len(open(pp, encoding="utf-8").read().encode())))
+          else:
+              print("PROPOSALS row already present")
+
+          # ================= WARNINGS (main, 23:53) =================
+          WARN = "WARNINGS.md"
+          WHDR = ("# WARNINGS — تحذيرات الحسابات واللينكات\n\n"
+                  "`الحساب/اللينك | الخطر | من إمتى | مين حذّر | الحالة (قائم/اتحل)`\n\n"
+                  "أي وكيل يلاقي مشكلة في حساب أو لينك بيستخدمه أكتر من وكيل يحط تحذير هنا فورًا. "
+                  "التحذير مايتشالش غير لما المشكلة تتحل ويتكتب الحل.\n\n"
+                  "| الحساب/اللينك | الخطر | من إمتى | مين حذّر | الحالة |\n"
+                  "|---|---|---|---|---|\n")
+          ROW1 = ("| `coordination/` + `.github/workflows/pages.yml` (ريبو msalah3003-blip.github.io) | "
+                  "جلسة تانية بتكتب على نفس الريبو بحساب محمد (`349231611+msalah3003-blip@users.noreply.github.com`): "
+                  "شالت `coordination/` من النشر فخلّت اللوحة ٤٠٤، ومسحت R-51…R-58 تلات مرات. أي كتابة ممكن تتمسح في أقل من دقيقتين. مرتبط بـP-025 وP-026. | "
+                  "2026-12-25 23:17 | agent-01MAF4N09QRP0YYR0RX94ECTFT | قائم |")
+          if not os.path.exists(WARN):
+              open(WARN, "w", encoding="utf-8").write(WHDR + ROW1 + "\n")
+              print("WARNINGS.md: created with 1 row")
+          else:
+              w = open(WARN, encoding="utf-8").read()
+              if "pages.yml" not in w:
+                  w = w.rstrip("\n") + "\n" + ROW1 + "\n"
+                  open(WARN, "w", encoding="utf-8").write(w)
+                  print("WARNINGS.md: row appended")
+              else:
+                  print("WARNINGS.md: already there")
+
+          # قسم التحذيرات فوق كل حاجة في index.html
+          wt = open(WARN, encoding="utf-8").read()
+          wrows = []
+          for ln in wt.split("\n"):
+              if ln.startswith("|") and "---" not in ln and not ln.startswith("| الحساب"):
+                  c = [x.strip() for x in ln.strip("|").split("|")]
+                  if len(c) >= 5:
+                      wrows.append(c)
+          active = [c for c in wrows if "قائم" in c[4]]
+          if active:
+              items = "".join('<li class="card"><div class="row"><span class="chip warn">قائم</span>'
+                              '<span class="date">' + html.escape(c[2], quote=False) + '</span></div>'
+                              '<div class="body"><b>' + html.escape(c[0], quote=False) + '</b> — ' + html.escape(c[1], quote=False) + '</div>'
+                              '<div class="row small"><span class="who"><span class="lbl">حذّر</span> <b class="agent">' + html.escape(c[3], quote=False) + '</b></span></div></li>'
+                              for c in active)
+              wbody = '<ul class="list" id="list-warnings">' + items + "</ul>"
+          else:
+              wbody = '<p class="hint" id="no-warnings">مفيش تحذيرات قائمة</p>'
+          wsec = ('  <section class="sec" id="warnings">\n'
+                  '      <div class="sec-head">\n'
+                  '        <h2>تحذيرات <span class="count" id="count-warnings">' + str(len(active)) + '</span></h2>\n'
+                  '        <a class="filelink" href="https://github.com/msalah3003-blip/msalah3003-blip.github.io/blob/main/coordination/WARNINGS.md" target="_blank" rel="noopener">WARNINGS.md</a>\n'
+                  '      </div>\n'
+                  '      <p class="hint">حسابات ولينكات ليها خطر قائم — كل وكيل بيشتغل عليها لازم يشوفه قبل ما يبدأ</p>\n'
+                  '      ' + wbody + '\n'
+                  '  </section>\n')
+          idx = open(IDX, encoding="utf-8").read()
+          if 'id="warnings"' in idx:
+              idx = re.sub(r'\s*<section class="sec" id="warnings">.*?</section>\n', "\n" + wsec, idx, count=1, flags=re.S)
+              print("index.html: warnings section replaced")
+          else:
+              i = idx.find('<section class="sec"')
+              if i < 0:
+                  print("::error::no section anchor for warnings")
+              else:
+                  idx = idx[:i] + wsec + "  " + idx[i:]
+                  print("index.html: warnings section inserted before the first section")
+          open(IDX, "w", encoding="utf-8").write(idx)
+          print("index.html after warnings: " + str(len(idx.encode())) + " bytes, warnings=" + str(len(active)))
+
+          # قاعدة تحت R-50 -> R-61
+          rp2 = "RULES.md"
+          r2 = open(rp2, encoding="utf-8").read()
+          R61 = """**R-61** — **أي مشكلة في حساب أو لينك بيستخدمه أكتر من وكيل = تحذير فورًا.** الوكيل اللي يلاقيها يحط تحذير في `coordination/WARNINGS.md` قبل أي حاجة تانية: الحساب/اللينك بالظبط · الخطر · من إمتى · مين حذّر · الحالة. التحذير مايتشالش غير لما المشكلة تتحل ويتكتب الحل، ويتكتب معاه رقم `P-xxx` لو ليها مشكلة. التحذير مش بديل عن المشكلة: التحذير للحاجة اللي لسه بتستخدمها وخطرها قائم.
+          المصدر: main — فويس محمد ٢٥/١٢ ١١:٥٣ م: «لو ظهر أي تعارض مع أي حد أو ظهرت مشكلة مع أي حد في أي لينك، يبدأ يحذر باقي الوكلاء إن الحساب ده أو اللينك ده ممكن يتعرض لأي مشكلة تانية» · مفيش ID في الرسالة · ٢٥/١٢ ٢٣:٥٣"""
+          if "**R-61**" not in r2:
+              r2 = r2.rstrip("\n") + "\n\n" + R61 + "\n"
+              print("RULES: R-61 added")
+          n2 = len(set(re.findall(r"\*\*R-\d+\*\*", r2)))
+          r2, _ = re.subn(r"العدد: \d+\.", "العدد: " + str(n2) + ".", r2, count=1)
+          open(rp2, "w", encoding="utf-8").write(r2)
+          print("RULES.md final: rules=" + str(n2) + " bytes=" + str(len(r2.encode())))
+          PY_EOF
+          python3 /tmp/replies.py
+      - name: Commit and push
+        run: |
+          set -uo pipefail
+          git config user.name "news-property"
+          git config user.email "actions@users.noreply.github.com"
+          git add -A coordination
+          if git diff --cached --quiet; then echo "nothing staged"; exit 0; fi
+          git commit -m "[agent-01MAF4N09QRP0YYR0RX94ECTFT][board] ردود تحت كل مشكلة + تحذيرات فوق اللوحة + R-60 و R-61"
+          for i in $(seq 1 10); do
+            git fetch -q origin main
+            if git rebase origin/main >/dev/null 2>&1; then
+              if git push origin HEAD:main; then echo "pushed on attempt $i"; git log -1 --format='%H %s'; break; fi
+            else
+              git rebase --abort >/dev/null 2>&1 || true
+            fi
+            sleep 8
+          done
+          git fetch -q origin main && [ "$(git rev-parse HEAD)" = "$(git rev-parse origin/main)" ] || { echo "::error::push failed"; exit 1; }
+      - name: Deploy Pages (P-022)
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          sleep 5
+          curl -sS -X POST -H "Authorization: Bearer $GH_TOKEN" -H "Accept: application/vnd.github+json" \
+            "https://api.github.com/repos/${{ github.repository }}/actions/workflows/pages.yml/dispatches" \
+            -d '{"ref":"main"}' -w "\npages dispatch %{http_code}\n" || true
