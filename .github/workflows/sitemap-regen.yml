@@ -30,15 +30,12 @@ jobs:
         run: python3 .github/gen_sitemap.py
       - name: Merge every section sitemap into sitemaps/main.xml
         run: python3 .github/gen_main_sitemap.py
-      - name: Split any aggregate sitemap over 200 URLs into parts + index
-        # Google reads small sitemaps far more reliably: a young site with one
-        # giant file gets crawled at ~2%. Each oversized file becomes
-        # <name>-1.xml, <name>-2.xml ... of at most 200 URLs, and <name>.xml
-        # turns into a sitemapindex pointing at them, so the URL robots.txt
-        # already advertises keeps working. Section sitemaps are left alone
-        # here: the merge above reads their <url> blocks and an index has none.
+      - name: Split the aggregate sitemap over 200 URLs into parts + index
+        # sitemap.xml is deliberately NOT split: it stays one flat urlset of every
+        # URL on the site, which is what robots.txt advertises and what a crawler
+        # should read first. Only sitemaps/main.xml is split, for the sections that
+        # want small files. The root sitemap is far below the 50k/50MB limits.
         run: |
-          python3 .github/gen_sitemap_split.py sitemap.xml
           python3 .github/gen_sitemap_split.py sitemaps/main.xml
       - name: Report sections the index cannot list
         # The index is built from section sitemaps. A section that publishes
@@ -52,6 +49,8 @@ jobs:
         # main, regenerate against what main now holds, and try again.
         run: |
           set -euo pipefail
+          # ملفات تجارب في الجذر: مالهاش لازمة وبتوسّخ الريبو
+          git rm -q --ignore-unmatch sitemap-mini.xml sitemap-test.xml sitemap-test2.xml
           git add -A sitemap.xml 'sitemap-*.xml' sitemaps/main.xml 'sitemaps/main-*.xml'
           if git diff --cached --quiet; then
             echo "sitemaps unchanged"
@@ -61,7 +60,7 @@ jobs:
           echo "main sitemap entries: $(grep -c '<loc>' sitemaps/main.xml || true)"
           git config user.name "sitemap-bot"
           git config user.email "sitemap-bot@users.noreply.github.com"
-          git commit -m "sitemap: regenerate and split oversized sitemaps into 200-URL parts"
+          git commit -m "sitemap: regenerate, keep the root sitemap flat, drop the test files"
           for attempt in 1 2 3; do
             if git push; then
               echo "pushed on attempt $attempt"
@@ -72,10 +71,9 @@ jobs:
             git rebase --autostash origin/main || { git rebase --abort || true; }
             python3 .github/gen_sitemap.py
             python3 .github/gen_main_sitemap.py
-            python3 .github/gen_sitemap_split.py sitemap.xml
             python3 .github/gen_sitemap_split.py sitemaps/main.xml
             git add -A sitemap.xml 'sitemap-*.xml' sitemaps/main.xml 'sitemaps/main-*.xml'
-            git commit -m "sitemap: regenerate and split oversized sitemaps into 200-URL parts" || true
+            git commit -m "sitemap: regenerate, keep the root sitemap flat, drop the test files" || true
             sleep 10
           done
           echo "::error::could not push the regenerated sitemap after 3 attempts"
