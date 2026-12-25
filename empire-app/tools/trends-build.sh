@@ -25,7 +25,12 @@ rm -rf "$DATA"
 mkdir -p "$DATA"
 
 # --- assemble DATA, naming every file that goes in ---------------------------------------------------
-cp data/trends/latest.json "$DATA/latest.json" || fail "missing data/trends/latest.json"
+# 25 Dec: the served feed is the thin copy now - items plus the few keys a reader uses. The app reads
+# the engine's whole payload (article_candidates, properties, production, fit), so it takes
+# latest-full.json when the publish step wrote one and falls back to the thin file on an older tree.
+FEED_SRC=data/trends/latest-full.json
+[ -f "$FEED_SRC" ] || FEED_SRC=data/trends/latest.json
+cp "$FEED_SRC" "$DATA/latest.json" || fail "missing data/trends/latest.json"
 # the engine writes a fresh demand list into .engine/data on every pass (trends.py:8636); the copy in
 # data/trends is only ever as fresh as the last time somebody committed it, and it was 16 hours old on
 # the morning of 13 Dec with the 24-hour refusal approaching. Prefer the engine's, fall back to the
