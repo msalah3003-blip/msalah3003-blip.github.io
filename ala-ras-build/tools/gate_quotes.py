@@ -48,12 +48,31 @@ def main():
     if not rows and recs:
         print("  ✗ ملف فحص الاقتباس فاضي و%d سجل موجود — البوّابة مش بتقرا حاجة" % len(recs))
         return 1
-    bad = [x for x in rows if x.get("status") in BAD]
+    # صف أحمر على صفحة منشورة بالفعل = عيب قديم بيتصلّح، ومش سبب لوقف ليلة نشر كاملة.
+    # صف أحمر على صفحة لسه هتتنشر = بوابة. الفرق بيتقاس بالملف نفسه: الصفحة موجودة على الموقع
+    # ولا لأ. القاعدة دي بتخلّي البوّابة تحبس السجل مش الجولة، ومحتاجة صاحب الصف يتصلّح
+    # بدل ما تخلّي الوكيل يشغّل الخطوات بإيده (وده اللي ضيّع خطوة from_editorial مرة).
+    site = os.path.join(ROOT, "site")
+    if not os.path.isdir(site):
+        # اللينك بيروح وقت الدفع (مش بينفع يفضل في الشجرة)، والبوّابة لازم تلاقي الموقع
+        # المنشور على أي حال — وإلا كل صف يبان «لسه هيتنشر» وتوقف الجولة على صف مش بتاعها.
+        alt = os.path.abspath(os.path.join(ROOT, "..", "ala-ras-kol-daqiqa"))
+        if os.path.isdir(alt):
+            site = alt
+    def _published(slug):
+        return os.path.exists(os.path.join(site, slug, "index.html"))
+    allbad = [x for x in rows if x.get("status") in BAD]
+    bad = [x for x in allbad if not _published(x["slug"])]
+    known = [x for x in allbad if _published(x["slug"])]
     # المقارنة الناقصة مش إخفاق ومش نجاح: بتتطبع كل جولة باسمها لحد ما تتقارن بكل مصادرها.
     partial = [x for x in rows if x.get("status") == "body_partial"]
     for x in partial:
         print("  ~ متن مقارن جزئياً %-40s %-2s %s/%s مصادر"
               % (x["slug"][:40], x["lang"], x.get("sources_fetched"), x.get("sources_declared")))
+    for x in known:
+        kind = x.get("kind") or "quote"
+        print("  ! %-14s %-46s %-2s %s — صفحة منشورة بالفعل: بتتبلّغ وما بتمنعش الجولة"
+              % (x["status"], x["slug"][:46], x["lang"], kind))
     for x in bad:
         kind = x.get("kind") or "quote"
         extra = (" run=%s" % x["longest_run"]) if kind == "body" else ""
@@ -62,7 +81,7 @@ def main():
         if x.get("fetch_error"):
             extra += " (%s)" % x["fetch_error"][:70]
         print("  ✗ %-14s %-46s %-2s %s%s" % (x["status"], x["slug"][:46], x["lang"], kind, extra))
-    print("  · %d فحص · %d مشكلة" % (len(rows), len(bad)))
+    print("  · %d فحص · %d مشكلة بتمنع · %d صف على صفحات منشورة (بيتبلّغ)" % (len(rows), len(bad), len(known)))
     return 1 if bad else 0
 
 

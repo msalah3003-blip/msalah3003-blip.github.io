@@ -11,7 +11,9 @@
 ملاحظة تشغيل: محتاج خط عربي فيه تشكيل حروف (raqm). الخط الافتراضي Noto Naskh Arabic
 لأنه نفس خط المتن في التصميم، وAmiri لو متاح.
 """
-import argparse, io, os, re, sys, hashlib
+import argparse
+import json
+import hashlib, io, os, re, sys, hashlib
 from urllib.parse import urljoin, urlparse
 from PIL import Image, ImageDraw, ImageFont, features
 from bs4 import BeautifulSoup
@@ -229,6 +231,12 @@ def main():
     ap.add_argument("--limit", type=int, default=0)
     a = ap.parse_args()
     os.makedirs(a.out, exist_ok=True)
+    state_path = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))),
+                              ".cards-state.json")
+    try:
+        state = json.load(open(state_path, encoding="utf-8"))
+    except Exception:
+        state = {}
     made = 0
     for root, _, files in os.walk(a.site):
         if "/img" in root or "/fonts" in root:
@@ -247,12 +255,25 @@ def main():
             art = read_article(p, a.base)
             if len(art["title"]) < 12:
                 continue
-            card(art, a.site, os.path.join(a.out, slug + ".jpg"))
-            og_card(art, a.site, os.path.join(a.out, slug + "-1200x630.jpg"))
+            # الكارت بيتولّد لو العنوان أو القسم اتغيّر أو الملف ناقص. قبل كده كل الجولة كانت
+            # بتعيد 160 كارت وتدفعهم، وده اللي خلّى الدفعة 281 ملف ووقعت على rate limit.
+            key = hashlib.sha1((art["title"] + "|" + (art.get("section") or "") + "|" + (art.get("date") or ""))
+                               .encode("utf-8")).hexdigest()[:16]
+            f1 = os.path.join(a.out, slug + ".jpg")
+            f2 = os.path.join(a.out, slug + "-1200x630.jpg")
+            if state.get(slug) == key and os.path.exists(f1) and os.path.exists(f2):
+                continue
+            card(art, a.site, f1)
+            og_card(art, a.site, f2)
+            state[slug] = key
             made += 1
             print("card:", slug, "|", art["title"][:50])
             if a.limit and made >= a.limit:
                 return
+    try:
+        json.dump(state, open(state_path, "w", encoding="utf-8"), ensure_ascii=False, indent=0)
+    except Exception as e:
+        print("cards state not saved:", e)
     print("done:", made, "cards")
 
 if __name__ == "__main__":

@@ -22,15 +22,35 @@ done
 if [ -n "$mapf" ] && [ -f data/quote-audit.json ] && ! grep -q "quote-audit.json" "$mapf"; then
   echo "data/quote-audit.json=ala-ras-build/data/quote-audit.json" >> "$mapf"
 fi
-out="$(python3 tools/push_tree.py "$@")"
-echo "$out"
-
-if ! echo "$out" | grep -q 'ref=ok'; then
-  echo "push failed — no dispatch, no verification scheduled"
-  exit 1
-fi
-
-commit="$(echo "$out" | sed -n 's/.*commit=\([0-9a-f]*\).*/\1/p' | head -1)"
+# الترتيب هنا مش تفضيل: الصفحات الأول، والسايتماب آخر حاجة. السايتماب بيعِد الزائر
+# بصفحة، فلو نزل قبلها الموقع بيعلن لينك 404 — وده الحاجة الوحيدة اللي القارئ بيشوفها
+# بنفسه. والتقسيم بيحترم حد جيت هاب (~50 ملف في الدفعة)، ولو الدفعة وقعت مرتين على
+# rate limit بنوقف الجولة كلها بدل ما نفضل نخبط (الحظر أغلى من تأخير كروت ليلة).
+mkdir -p /tmp/pushchunks && rm -f /tmp/pushchunks/*
+grep -vE '=ala-ras-kol-daqiqa/(sitemap\.xml|news-sitemap\.xml|feed\.xml)$' "$mapf" > /tmp/pushchunks/pages.txt
+grep -E '=ala-ras-kol-daqiqa/(sitemap\.xml|news-sitemap\.xml|feed\.xml)$' "$mapf" > /tmp/pushchunks/maps.txt
+split -l 40 -d /tmp/pushchunks/pages.txt /tmp/pushchunks/p_
+touch /tmp/pushchunks/maps.txt
+commit=""
+pushed=0
+for f in /tmp/pushchunks/p_* /tmp/pushchunks/maps.txt; do
+  [ -s "$f" ] || continue
+  out="$(python3 tools/push_tree.py --message "$msg" --map-file "$f")"
+  echo "$out"
+  if echo "$out" | grep -qi 'secondary rate limit'; then
+    echo "rate limit — وقفت الدفع في الجولة دي بعد $pushed دفعة. الملفات باقية، والجولة الجاية تعيد اللي فشل."
+    exit 2
+  fi
+  if ! echo "$out" | grep -q 'ref=ok'; then
+    echo "push failed — no dispatch, no verification scheduled"
+    exit 1
+  fi
+  c="$(echo "$out" | sed -n 's/.*commit=\([0-9a-f]*\).*/\1/p' | head -1)"
+  [ -n "$c" ] && [ "$c" != "none" ] && commit="$c"
+  pushed=$((pushed+1))
+  sleep 3
+done
+echo "slices pushed: $pushed"
 echo "pushed $commit"
 # سجل الدفعات: الفحص اليومي بيقارن بيه كوميتات الموقع عشان يعرف مين عدّل بعدنا.
 if [ -n "$commit" ] && [ "$commit" != "none" ]; then
