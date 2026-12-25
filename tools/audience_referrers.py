@@ -12,7 +12,13 @@ SLUGS = ["home","ala-ras-kol-daqiqa","shop","akhbar","awraq","namazij","en","mol
          "water-atlas","efham-elkora","mukhtabar-alsuluk","load-logic","al-riyadh-tamshi",
          "qisas-al-anbiya","al-aqeedah","al-fiqh","architecture-engineer","gelecegin-dunyasi",
          "le-monde-du-futur","die-welt-der-zukunft","el-mundo-del-futuro"]
-REFS = ["direct","google","youtube-com","m-youtube-com","youtube","bing","facebook","t-co"]
+# أسماء المصادر اللي /i18n.js بيكتبها فعلاً: بياخد hostname الـreferrer ويحوّل
+# كل حاجة مش حرف/رقم لشرطة — يعني google.com → google-com، bing.com → bing-com.
+# ٢٦/١٢: القايمة القديمة كانت بتقرا "google" و"bing" و"facebook" من غير -com،
+# والمفاتيح دي مش موجودة أبدًا (404 دايمًا) — فكانت قراءة «مفيش مصادر» وهي غلط.
+# المقاس: pv-bing-com موجود بقيَم (shop 14 · mozakra 16 · adawatik 19).
+REFS = ["direct","google-com","bing-com","youtube-com","m-youtube-com",
+        "facebook-com","t-co","instagram-com","x-com","duckduckgo-com"]
 def get(key, tries=3):
     """int = value · None = key missing (404) · 'unread' = not read (429/network)."""
     for i in range(tries):
@@ -39,8 +45,12 @@ def main():
         if a.startswith("--slugs="): slugs=[x for x in a.split("=",1)[1].split(",") if x]
         if a.startswith("--refs="): refs=[x for x in a.split("=",1)[1].split(",") if x]
     keys=[("pv-"+s, s, None) for s in slugs]+[("pv-%s--ref-%s"%(s,r), s, r) for s in slugs for r in refs]
-    with ThreadPoolExecutor(max_workers=3) as ex:
-        vals=list(ex.map(lambda k: get(k[0]), keys))
+    # abacus بيرمي 429 بسرعة على الطلبات المتزامنة، و429 معناه «مقروش» مش «صفر».
+    # عامل واحد + فاصل صغير = قراءة كاملة من غير unread.
+    vals=[]
+    for k in keys:
+        vals.append(get(k[0]))
+        time.sleep(0.5)
     pages={s:{"pageviews":None,"by_referrer":{}} for s in slugs}
     unread=0  # لازم قبل اللوب: unread += 1 جواه
     for (k,s,r),v in zip(keys,vals):
