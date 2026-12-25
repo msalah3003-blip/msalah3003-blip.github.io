@@ -483,7 +483,7 @@ def do_proposals():
         % ("ok" if st == "مقترح" else "mute", i + 1, html.escape(d), html.escape(f, quote=False),
            html.escape(w, quote=False), html.escape(st, quote=False),
            html.escape(prob, quote=False), html.escape(prop, quote=False), html.escape(imp, quote=False))
-        for i, (d, f, prob, prop, imp, w, st) in enumerate(rows[::-1]))
+        for i, (d, f, prob, prop, imp, w, st) in sorted(enumerate(rows), key=lambda t: -t[0]))
     body = ('<p class="hint">الأحدث فوق · المشكلة · الاقتراح · الأثر المتوقع · مين ينفّذ</p>'
             '<ul class="list" id="list-proposals">%s</ul>' % cards) if rows else '<p class="hint">مفيش اقتراحات مسجّلة</p>'
     sec = ('  <section class="sec" id="proposals">\n'
