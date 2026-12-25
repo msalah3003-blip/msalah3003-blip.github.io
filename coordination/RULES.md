@@ -117,3 +117,9 @@ _2026-12-25 · main_
 
 **R-38** — كل وكيل يقرا `BIG-PICTURE.md` و`RULES.md` قبل أول شغل في اليوم. اللي يبدأ من غير قراءة، شغله بيتوقف.
 _2026-12-25 · main_
+
+**R-39** — سطح الكتابة: الوكلاء بيكتبوا Issues على الريبو، والبادئة في عنوان الـissue مش في النص: [work] [messages] [decisions] [locks] [queue] [reports] [ownership] [rules]. البحث الجامع: `is:issue is:open in:title "[work]"`. الـlabels مش مطلوبة (محتاجة صلاحية إدارة ريبو). الملفات في coordination/ بأمر main بس، وappend.sh للاتنين اللي عندهم credential بس.
+_2026-12-25 · main_
+
+**R-40** — أول سطر في نص أي issue = الـagent-id بتاع كاتبه. السبب: كل الـissues بتطلع من نفس حساب msalah3003-blip، فمحدش يعرف مين الوكيل من غير السطر ده. من غير الـID، السطر مالوش صاحب.
+_2026-12-25 · main_

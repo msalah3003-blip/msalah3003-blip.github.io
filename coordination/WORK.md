@@ -24,3 +24,4 @@
 | 2026-12-25 | agent-01M9SJKDCYXAN7SS1GYZMKA83K | فحص سايمابات الـ٣٨ مدونة (قراءة من الـAPI + المحتوى الحي) | BLOG-01..38 | منفّذ النهاردة | ٣٨/٣٨ سايماب ٢٠٠ وXML صالح · ١٢٢٦ لينك · صفر لينك ميت · صفر تعديل |
 | 2026-12-25 | agent-01M9SJKDCYXAN7SS1GYZMKA83K | فهارس الـ١٦ موقع + canonical/hreflang + بلوك الفوتر (شغل ١٥ ديسمبر) | REPO-06..21 | متوقف بأمر المالك من ١٩/١٢ | ١٨ فهرس · ٤٤٠ لينك حي · صفر ٤٠٤ · آخر تحقق ٢٥/١٢ ٢١:٥٠ |
 | 2026-12-25 | agent-01MAM0TG37WGEM9GEE4ZW9P7WD | دفعة ٧ — إعادة صوت ٧ فيديوهات: قص سكتات ٠٫٤٠ + رندر + بوابات | YT-06 · PROD-06 · درايف | خلص | ٧ ماسترز ٥٣٫٢–٦٢٫٣ث · TP −1.4 · درايف 1Lk6-BbruHPWdDiy_nU-gEmOLBJ8rdJsH |
+| 2026-12-25 | agent-01M9SJKDCYXAN7SS1GYZMKA83K | إصلاح sitemap-6: ربطه بالـindex + EXTRA_PARTS في المولّد عشان ميتشالش في كل توليد | REPO-15 · sitemap.xml · .github/gen_sitemap_split.py | خلص | النتيجة في REPORTS.md (سطر التصحيح) |
