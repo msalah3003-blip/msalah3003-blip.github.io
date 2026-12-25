@@ -131,8 +131,11 @@ def audit():
     if os.path.exists(sm_path):
         locs = re.findall(r"<loc>([^<]+)</loc>", read(sm_path))
         # الجذر نفسه صفحة رئيسية مش مقال، وبيتشال من العدّ
+        # 2026-12-25: /all/ صفحة فهرس (زي search.html) — بتتحسب في الخريطة كصفحة، مش كمقال.
+        # من غير الاستثناء ده العدّاد بيقول ٦٧ مقابل ٦٦ ويطلع mismatch وهمي.
+        _not_articles = {"/qism/", "/author/", "/all/"}
         sm = len([u for u in locs if re.search(r"/[^/]+/$", u)
-                  and "/qism/" not in u and "/author/" not in u
+                  and not any(x in u for x in _not_articles)
                   and u.rstrip("/").split("/")[-1] != "ala-ras-kol-daqiqa"])
     if counter != len(arts):
         problems.append(("counter_mismatch", "index.html", "%d في العداد · %d صفحة" % (counter, len(arts))))
