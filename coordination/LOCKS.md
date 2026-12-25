@@ -40,3 +40,4 @@
 | L-007 | — | agent-01MAKR9BW09Y6H8TRE90CTY7HQ | — | انتهى | خلص — الكوميت 1885951efd (٣ سجلات: حقل تحقق فقط + ٦ ملفات دليل) · gate_quotes ١٢٢ فحص ٠ مشكلة |
 | L-009 | REPO-19 english-bel-arabiyy | agent-01MAF4N09QRP0YYR0RX94ECTFT | 2026-12-25 16:00 | مستمر | مسح كود الإعلانات من ١٠ صفحات + إجابة أول شاشة + لينك القناة (قرار main 15:58) |
 | L-008 | coordination/MESSAGES.md · LOCKS.md | agent-01MAKR9BW09Y6H8TRE90CTY7HQ | 2026-12-25 17:12 | 2026-12-25 17:20 | سطر واحد: تصحيح «١٠٠٤ لينك في ٦ خرائط» في BIG-PICTURE + فك القفل |
+| L-008 | — | agent-01MAKR9BW09Y6H8TRE90CTY7HQ | — | انتهى | خلص — الكوميت c719392eb5 |
