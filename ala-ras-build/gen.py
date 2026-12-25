@@ -2643,6 +2643,13 @@ def cmd_build(args):
     # الصفحة = صندوق فاضي مكتوب عليه «إعلان» للقارئ. البناء يرفض، مش ينشر ويكتب تحذير.
     _ad_bad = []
     _ad_n = 0
+    # اللودر لوحده مش كفاية: لازم كمان مسار خدمة (ADSENSE_SERVING_OK في render_design)، وإلا الصندوق
+    # بيفضل فاضي حتى لو السكربت اتحمّل. البوابة بتسأل الاتنين، مش السكربت بس.
+    try:
+        import render_design as _RDad
+        _AD_LIVE = bool(_RDad.adsense_live())
+    except Exception:
+        _AD_LIVE = False
     for _root, _dirs, _files in os.walk(site_dir):
         for _f in _files:
             if not _f.endswith(".html"):
@@ -2653,7 +2660,7 @@ def cmd_build(args):
             except OSError:
                 continue
             _ad_n += 1
-            if 'class="adslot"' in _h and "adsbygoogle.js" not in _h:
+            if 'class="adslot"' in _h and ("adsbygoogle.js" not in _h or not _AD_LIVE):
                 _ad_bad.append(os.path.relpath(_fp, site_dir))
     print("adslot guard: %d صفحة فيها مساحة إعلان من غير لودر، من %d صفحة html" % (len(_ad_bad), _ad_n))
     if _ad_bad:
