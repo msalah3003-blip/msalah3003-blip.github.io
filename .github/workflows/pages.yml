@@ -149,6 +149,10 @@ jobs:
             --exclude='.github' \
             --exclude='node_modules' \
             --exclude='*.md' \
+            # 2026-12-25: ala-ras-build is the source tree of «على رأس كل دقيقة» — gen.py،
+            # render_design.py، content.json، data/feed-urls.json. GitHub Pages بيخدم الريبو
+            # كله، فكانت بتخرج ٢٠٠ للعامة. البناء بيقراها من الريبو في الـCI، مش من _site.
+            --exclude='ala-ras-build/**' \
             --include='empire-app/' \
             --include='empire-app/latest.json' \
             --include='empire-app/index.html' \
