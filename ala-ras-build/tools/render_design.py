@@ -446,6 +446,27 @@ def river(stories, prefix, site):
 
 # ------------------------------------------------------------------ pages
 
+def bulletin_block(prefix=''):
+    """ملخص صوتي واحد في الرئيسية: مشغّل + النص المكتوب. البيانات من data/bulletins.json.
+    الارتفاع محجوز في ala-extra.css قبل التحميل، فالمشغّل مايحصلش بيه إزاحة لما يوصل."""
+    rows = _audit_json("../data/bulletins.json") or []
+    if not isinstance(rows, list) or not rows:
+        return ''
+    b = rows[0]
+    if not b.get('file'):
+        return ''
+    paras = ''.join('<p>%s</p>' % esc(t) for t in (b.get('transcript') or []))
+    return ('<section class="band tight bulletin"><div class="wrap"><div class="bcard">'
+            '<div class="btop"><span class="bkick">ملخص صوتي</span>'
+            '<h2>%s</h2><span class="bmeta">%s · %s</span></div>'
+            '<audio controls preload="none" src="%s%s"></audio>'
+            '<details class="btrans"><summary>النص المكتوب للملخص</summary>%s</details>'
+            '</div></div></section>') % (
+        esc(b.get('title') or 'ملخص اليوم'),
+        esc(b.get('date') or ''), esc(b.get('duration') or ''),
+        prefix, attr(b['file']), paras)
+
+
 def home_page(site, stories):
     global SENSITIVE_PAGE
     SENSITIVE_PAGE = False
@@ -458,7 +479,7 @@ def home_page(site, stories):
     side = rest[:4]
     latest = rest[:3]
     with_angle = next((a for a in stories if a.get('angle')), None)
-    body = [cover(lead, prefix, site), coverlines(side, prefix)]
+    body = [bulletin_block(prefix), cover(lead, prefix, site), coverlines(side, prefix)]
     body.append('<section class="band tight"><div class="wrap">'
                 + sechead('أحدث الصفحات', 'search.html', 'بحث في الموقع')
                 + card_grid(latest, prefix, site) + '</div></section>')
