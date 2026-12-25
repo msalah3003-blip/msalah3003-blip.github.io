@@ -1,98 +1,12 @@
 {
  "schema": "empire.trends.queue-export/1",
- "generated_at": "2026-12-25T17:57:01Z",
- "source_payload_generated_at": "2026-12-25T17:44:27Z",
+ "generated_at": "2026-12-25T18:22:04Z",
+ "source_payload_generated_at": "2026-12-25T18:09:46Z",
  "input_age_hours": 0.21,
  "age_note": "generated_at is when this file was BUILT. source_payload_generated_at is the engine payload it was built from, and input_age_hours is how old that input was at build time. Show the input age, not the build age: a fresh stamp on a stale input is how a frozen queue reads as a live one.",
  "note": "every row that passed every gate this build and is waiting for a publishing slot. Fields are the ones the production line asked for. Other surfaces (Medium, Quora, social) can take the same rows: the gate work is already done.",
- "count": 112,
+ "count": 111,
  "rows": [
-  {
-   "topic_id": "t-324d910d1b1e",
-   "topic": "هل سنفقد السيطرة عليه قريبا؟ إيلون ماسك: الذكاء الاصطناعي سيتجاوز قدرات جميع البشر بحلول 2027",
-   "question": "هل سنفقد السيطرة عليه قريبا؟ إيلون ماسك: الذكاء الاصطناعي سيتجاوز قدرات جميع البشر بحلول 2027",
-   "entity": null,
-   "site_slug": "mostaqbal-alalam",
-   "channel": "mostaqbal-alalam",
-   "language": "ar",
-   "kind": "news",
-   "kind_basis": "event_date=2026-12-25T15:34:18Z",
-   "why_now": "3073 views on «سنفقد السيطرة عليه»",
-   "demand_volume": 3073,
-   "demand_phrase": "سنفقد السيطرة عليه",
-   "demand_metric": "median views per video, uploads in the last 7 days (17 videos)",
-   "demand_endpoint": "https://www.youtube.com/results?search_query=%D8%B3%D9%86%D9%81%D9%82%D8%AF%20%D8%A7%D9%84%D8%B3%D9%8A%D8%B7%D8%B1%D8%A9%20%D8%B9%D9%84%D9%8A%D9%87&hl=ar&gl=EG&sp=EgIIAw%3D%3D",
-   "demand_fetched_at": "2026-12-25T17:52:16Z",
-   "demand_status": "the number was measured on «سنفقد السيطرة عليه», a fragment of the headline with no entity behind it: not this story's demand",
-   "source_urls": [
-    "https://www.almasryalyoum.com/news/details/4448345",
-    "https://msalah3003-blip.github.io/thikaa/",
-    "https://mostaqbal-alalam.blogspot.com/",
-    "https://msalah3003-blip.github.io/thughrat/"
-   ],
-   "source_outlets": [],
-   "predecessor_url": null,
-   "angle_hint": "the Arabic explainer is the gap",
-   "surfaces": [
-    {
-     "surface": "blogger",
-     "target": "mostaqbal-alalam",
-     "state": "paced",
-     "note": "Blogger API rate limit, not a daily quota: a 429 at 18:38 was writing again at 19:05. Writes need spacing, the rows are not stranded. Exact number and scope being read from the Cloud console by the production line."
-    },
-    {
-     "surface": "social",
-     "target": "x-mohamedsala7o",
-     "state": "open",
-     "note": "a short post on the row's own fact and link"
-    },
-    {
-     "surface": "social",
-     "target": "bluesky-estate",
-     "state": "open",
-     "note": "a short post on the row's own fact and link"
-    },
-    {
-     "surface": "social",
-     "target": "telegram-oneworldbyai",
-     "state": "open",
-     "note": "a short post on the row's own fact and link"
-    },
-    {
-     "surface": "social",
-     "target": "linkedin-personal",
-     "state": "open",
-     "note": "a short post on the row's own fact and link"
-    },
-    {
-     "surface": "social",
-     "target": "pinterest-msalah3003",
-     "state": "open",
-     "note": "a short post on the row's own fact and link"
-    },
-    {
-     "surface": "social",
-     "target": "tumblr-msalah3003",
-     "state": "open",
-     "note": "a short post on the row's own fact and link"
-    },
-    {
-     "surface": "quora",
-     "target": "question-shaped row",
-     "state": "open",
-     "note": "the row is a question, so it is an answer body, not a headline"
-    },
-    {
-     "surface": "medium",
-     "target": "article with sources",
-     "state": "open",
-     "note": "two or more independent sources are already attached"
-    }
-   ],
-   "gate_status": "passed every gate; waiting for a publishing slot",
-   "why_it_passed": "kind=news (event_date=2026-12-25T15:34:18Z); site fits: mostaqbal-alalam; phrase «سنفقد السيطرة عليه» measured at 3073 views from https://www.youtube.com/results?search_query=%D8%B3%D9%86%D9%81%D9%82%D8%AF%20%D8%A7%D9%84%D8%B3%D9%8A%D8%B7%D8%B1%D8%A9%20%D8%B9%D9%84%D9%8A%D9%87&hl=ar&gl=EG&sp=EgIIAw%3D%3D at 2026-12-25T17:52:16Z",
-   "age_days": 0.1
-  },
   {
    "topic_id": "t-77b339d28f10",
    "topic": "«جروب آي بي»: وكلاء ذكاء اصطناعي استهدفوا 54 مؤسسة مالية.. وتأكيد اختراق 6 بنوك و9 شركات مدفوعات",
@@ -102,13 +16,13 @@
    "channel": "mostaqbal-alalam",
    "language": "ar",
    "kind": "news",
-   "kind_basis": "event_date=2026-12-25T17:21:54Z",
-   "why_now": "23702 views on «وكلاء ذكاء اصطناعي»",
-   "demand_volume": 23702,
+   "kind_basis": "event_date=2026-12-25T17:23:47Z",
+   "why_now": "14051 views on «وكلاء ذكاء اصطناعي»",
+   "demand_volume": 14051,
    "demand_phrase": "وكلاء ذكاء اصطناعي",
-   "demand_metric": "median views per video, uploads in the last 7 days (15 videos)",
+   "demand_metric": "median views per video, uploads in the last 7 days (13 videos)",
    "demand_endpoint": "https://www.youtube.com/results?search_query=%D9%88%D9%83%D9%84%D8%A7%D8%A1%20%D8%B0%D9%83%D8%A7%D8%A1%20%D8%A7%D8%B5%D8%B7%D9%86%D8%A7%D8%B9%D9%8A&hl=ar&gl=EG&sp=EgIIAw%3D%3D",
-   "demand_fetched_at": "2026-12-25T17:51:51Z",
+   "demand_fetched_at": "2026-12-25T18:17:44Z",
    "demand_status": "the number was measured on «وكلاء ذكاء اصطناعي», a fragment of the headline with no entity behind it: not this story's demand",
    "source_urls": [
     "https://fintechgate.net/261124",
@@ -170,8 +84,8 @@
     }
    ],
    "gate_status": "passed every gate; waiting for a publishing slot",
-   "why_it_passed": "kind=news (event_date=2026-12-25T17:21:54Z); site fits: mostaqbal-alalam; phrase «وكلاء ذكاء اصطناعي» measured at 23702 views from https://www.youtube.com/results?search_query=%D9%88%D9%83%D9%84%D8%A7%D8%A1%20%D8%B0%D9%83%D8%A7%D8%A1%20%D8%A7%D8%B5%D8%B7%D9%86%D8%A7%D8%B9%D9%8A&hl=ar&gl=EG&sp=EgIIAw%3D%3D at 2026-12-25T17:51:51Z",
-   "age_days": 0.02
+   "why_it_passed": "kind=news (event_date=2026-12-25T17:23:47Z); site fits: mostaqbal-alalam; phrase «وكلاء ذكاء اصطناعي» measured at 14051 views from https://www.youtube.com/results?search_query=%D9%88%D9%83%D9%84%D8%A7%D8%A1%20%D8%B0%D9%83%D8%A7%D8%A1%20%D8%A7%D8%B5%D8%B7%D9%86%D8%A7%D8%B9%D9%8A&hl=ar&gl=EG&sp=EgIIAw%3D%3D at 2026-12-25T18:17:44Z",
+   "age_days": 0.04
   },
   {
    "topic_id": "t-d922eb1aa1a3",
@@ -182,13 +96,13 @@
    "channel": "ghumood-wa-alghaz",
    "language": "ar",
    "kind": "news",
-   "kind_basis": "event_date=2026-12-21T20:05:59Z",
-   "why_now": "11842 views on «لغز التلاميذ التونسيين»",
-   "demand_volume": 11842,
+   "kind_basis": "event_date=2026-12-21T20:07:13Z",
+   "why_now": "11863 views on «لغز التلاميذ التونسيين»",
+   "demand_volume": 11863,
    "demand_phrase": "لغز التلاميذ التونسيين",
    "demand_metric": "median views per video, uploads in the last 7 days (10 videos)",
    "demand_endpoint": "https://www.youtube.com/results?search_query=%D9%84%D8%BA%D8%B2%20%D8%A7%D9%84%D8%AA%D9%84%D8%A7%D9%85%D9%8A%D8%B0%20%D8%A7%D9%84%D8%AA%D9%88%D9%86%D8%B3%D9%8A%D9%8A%D9%86&hl=ar&gl=EG&sp=EgIIAw%3D%3D",
-   "demand_fetched_at": "2026-12-25T17:47:57Z",
+   "demand_fetched_at": "2026-12-25T18:13:11Z",
    "demand_status": "the phrase names the story, so the number ranks this row",
    "source_urls": [
     "https://www.bbc.com/arabic/articles/cqpvvyg8p9xdo",
@@ -197,7 +111,7 @@
    ],
    "source_outlets": [],
    "predecessor_url": null,
-   "angle_hint": "اكتب الشرح العربي: غطّته 5 من الجهات في 24 ساعة، والطلب 11,842 وسيط مشاهدات للفيديو في آخر 7 أيام — الفراغ في الشرح العربي مش في الخبر",
+   "angle_hint": "اكتب الشرح العربي: غطّته 5 من الجهات في 24 ساعة، والطلب 11,863 وسيط مشاهدات للفيديو في آخر 7 أيام — الفراغ في الشرح العربي مش في الخبر",
    "surfaces": [
     {
      "surface": "blogger",
@@ -249,168 +163,8 @@
     }
    ],
    "gate_status": "passed every gate; waiting for a publishing slot",
-   "why_it_passed": "kind=news (event_date=2026-12-21T20:05:59Z); site fits: ghumood-wa-alghaz; phrase «لغز التلاميذ التونسيين» measured at 11842 views from https://www.youtube.com/results?search_query=%D9%84%D8%BA%D8%B2%20%D8%A7%D9%84%D8%AA%D9%84%D8%A7%D9%85%D9%8A%D8%B0%20%D8%A7%D9%84%D8%AA%D9%88%D9%86%D8%B3%D9%8A%D9%8A%D9%86&hl=ar&gl=EG&sp=EgIIAw%3D%3D at 2026-12-25T17:47:57Z",
-   "age_days": 3.9
-  },
-  {
-   "topic_id": "t-9c673aa37e04",
-   "topic": "ChatGPT وGemini وClaude تستحوذ على 86% من نمو زيارات أدوات الذكاء الاصطناعى",
-   "question": "ChatGPT وGemini وClaude تستحوذ على 86% من نمو زيارات أدوات الذكاء الاصطناعى",
-   "entity": null,
-   "site_slug": "mostaqbal-alalam",
-   "channel": "mostaqbal-alalam",
-   "language": "ar",
-   "kind": "news",
-   "kind_basis": "event_date=2026-12-25T15:58:31Z",
-   "why_now": "604 views on «chatgpt وgemini وclaude»",
-   "demand_volume": 604,
-   "demand_phrase": "chatgpt وgemini وclaude",
-   "demand_metric": "median views per video, uploads in the last 7 days (38 videos)",
-   "demand_endpoint": "https://www.youtube.com/results?search_query=chatgpt%20%D9%88gemini%20%D9%88claude&hl=ar&gl=EG&sp=EgIIAw%3D%3D",
-   "demand_fetched_at": "2026-12-25T17:52:28Z",
-   "demand_status": "the number was measured on «chatgpt وgemini وclaude», a fragment of the headline with no entity behind it: not this story's demand",
-   "source_urls": [
-    "https://www.youm7.com/story/2026/12/25/ChatGPT-%D9%88Gemini-%D9%88Claude-%D8%AA%D8%B3%D8%AA%D8%AD%D9%88%D8%B0-%D8%B9%D9%84%D9%89-86-%D9%85%D9%86-%D9%86%D9%85%D9%88-%D8%B2%D9%8A%D8%A7%D8%B1%D8%A7%D8%AA-%D8%A3%D8%AF%D9%88%D8%A7%D8%AA/7668559",
-    "https://msalah3003-blip.github.io/thikaa/",
-    "https://mostaqbal-alalam.blogspot.com/",
-    "https://msalah3003-blip.github.io/thughrat/"
-   ],
-   "source_outlets": [],
-   "predecessor_url": null,
-   "angle_hint": "the Arabic explainer is the gap",
-   "surfaces": [
-    {
-     "surface": "blogger",
-     "target": "mostaqbal-alalam",
-     "state": "paced",
-     "note": "Blogger API rate limit, not a daily quota: a 429 at 18:38 was writing again at 19:05. Writes need spacing, the rows are not stranded. Exact number and scope being read from the Cloud console by the production line."
-    },
-    {
-     "surface": "social",
-     "target": "x-mohamedsala7o",
-     "state": "open",
-     "note": "a short post on the row's own fact and link"
-    },
-    {
-     "surface": "social",
-     "target": "bluesky-estate",
-     "state": "open",
-     "note": "a short post on the row's own fact and link"
-    },
-    {
-     "surface": "social",
-     "target": "telegram-oneworldbyai",
-     "state": "open",
-     "note": "a short post on the row's own fact and link"
-    },
-    {
-     "surface": "social",
-     "target": "linkedin-personal",
-     "state": "open",
-     "note": "a short post on the row's own fact and link"
-    },
-    {
-     "surface": "social",
-     "target": "pinterest-msalah3003",
-     "state": "open",
-     "note": "a short post on the row's own fact and link"
-    },
-    {
-     "surface": "social",
-     "target": "tumblr-msalah3003",
-     "state": "open",
-     "note": "a short post on the row's own fact and link"
-    },
-    {
-     "surface": "medium",
-     "target": "article with sources",
-     "state": "open",
-     "note": "two or more independent sources are already attached"
-    }
-   ],
-   "gate_status": "passed every gate; waiting for a publishing slot",
-   "why_it_passed": "kind=news (event_date=2026-12-25T15:58:31Z); site fits: mostaqbal-alalam; phrase «chatgpt وgemini وclaude» measured at 604 views from https://www.youtube.com/results?search_query=chatgpt%20%D9%88gemini%20%D9%88claude&hl=ar&gl=EG&sp=EgIIAw%3D%3D at 2026-12-25T17:52:28Z",
-   "age_days": 0.08
-  },
-  {
-   "topic_id": "t-35e466ccb0d6",
-   "topic": "محافظ المركزي الياباني: طفرة الذكاء الاصطناعي تضغط على التضخم وتؤثر في قرارات رفع الفائدة",
-   "question": "محافظ المركزي الياباني: طفرة الذكاء الاصطناعي تضغط على التضخم وتؤثر في قرارات رفع الفائدة",
-   "entity": null,
-   "site_slug": "mostaqbal-alalam",
-   "channel": "mostaqbal-alalam",
-   "language": "ar",
-   "kind": "news",
-   "kind_basis": "event_date=2026-12-25T12:20:37Z; news verb «قرار»",
-   "why_now": "165 views on «طفرة تضغط التضخم»",
-   "demand_volume": 165,
-   "demand_phrase": "طفرة تضغط التضخم",
-   "demand_metric": "median views per video, uploads in the last 7 days (39 videos)",
-   "demand_endpoint": "https://www.youtube.com/results?search_query=%D8%B7%D9%81%D8%B1%D8%A9%20%D8%AA%D8%B6%D8%BA%D8%B7%20%D8%A7%D9%84%D8%AA%D8%B6%D8%AE%D9%85&hl=ar&gl=EG&sp=EgIIAw%3D%3D",
-   "demand_fetched_at": "2026-12-25T17:50:35Z",
-   "demand_status": "the number was measured on «طفرة تضغط التضخم», a fragment of the headline with no entity behind it: not this story's demand",
-   "source_urls": [
-    "https://fintechgate.net/261101",
-    "https://msalah3003-blip.github.io/ashum/",
-    "https://mostaqbal-alalam.blogspot.com/",
-    "https://flosk-bebasata.blogspot.com/"
-   ],
-   "source_outlets": [],
-   "predecessor_url": null,
-   "angle_hint": "اكتب الشرح العربي: غطّته 6 من الجهات في 24 ساعة، والطلب 165 وسيط مشاهدات للفيديو في آخر 7 أيام — الفراغ في الشرح العربي مش في الخبر",
-   "surfaces": [
-    {
-     "surface": "blogger",
-     "target": "mostaqbal-alalam",
-     "state": "paced",
-     "note": "Blogger API rate limit, not a daily quota: a 429 at 18:38 was writing again at 19:05. Writes need spacing, the rows are not stranded. Exact number and scope being read from the Cloud console by the production line."
-    },
-    {
-     "surface": "social",
-     "target": "x-mohamedsala7o",
-     "state": "open",
-     "note": "a short post on the row's own fact and link"
-    },
-    {
-     "surface": "social",
-     "target": "bluesky-estate",
-     "state": "open",
-     "note": "a short post on the row's own fact and link"
-    },
-    {
-     "surface": "social",
-     "target": "telegram-oneworldbyai",
-     "state": "open",
-     "note": "a short post on the row's own fact and link"
-    },
-    {
-     "surface": "social",
-     "target": "linkedin-personal",
-     "state": "open",
-     "note": "a short post on the row's own fact and link"
-    },
-    {
-     "surface": "social",
-     "target": "pinterest-msalah3003",
-     "state": "open",
-     "note": "a short post on the row's own fact and link"
-    },
-    {
-     "surface": "social",
-     "target": "tumblr-msalah3003",
-     "state": "open",
-     "note": "a short post on the row's own fact and link"
-    },
-    {
-     "surface": "medium",
-     "target": "article with sources",
-     "state": "open",
-     "note": "two or more independent sources are already attached"
-    }
-   ],
-   "gate_status": "passed every gate; waiting for a publishing slot",
-   "why_it_passed": "kind=news (event_date=2026-12-25T12:20:37Z; news verb «قرار»); site fits: mostaqbal-alalam; phrase «طفرة تضغط التضخم» measured at 165 views from https://www.youtube.com/results?search_query=%D8%B7%D9%81%D8%B1%D8%A9%20%D8%AA%D8%B6%D8%BA%D8%B7%20%D8%A7%D9%84%D8%AA%D8%B6%D8%AE%D9%85&hl=ar&gl=EG&sp=EgIIAw%3D%3D at 2026-12-25T17:50:35Z",
-   "age_days": 0.23
+   "why_it_passed": "kind=news (event_date=2026-12-21T20:07:13Z); site fits: ghumood-wa-alghaz; phrase «لغز التلاميذ التونسيين» measured at 11863 views from https://www.youtube.com/results?search_query=%D9%84%D8%BA%D8%B2%20%D8%A7%D9%84%D8%AA%D9%84%D8%A7%D9%85%D9%8A%D8%B0%20%D8%A7%D9%84%D8%AA%D9%88%D9%86%D8%B3%D9%8A%D9%8A%D9%86&hl=ar&gl=EG&sp=EgIIAw%3D%3D at 2026-12-25T18:13:11Z",
+   "age_days": 3.92
   },
   {
    "topic_id": "t-96d49d590723",
@@ -422,12 +176,12 @@
    "language": "ar",
    "kind": null,
    "kind_basis": null,
-   "why_now": "36 views on «أم كلثوم (مطربة)»",
-   "demand_volume": 36,
+   "why_now": "1714 views on «أم كلثوم (مطربة)»",
+   "demand_volume": 1714,
    "demand_phrase": "أم كلثوم (مطربة)",
-   "demand_metric": "median views per video, uploads in the last 7 days (22 videos)",
+   "demand_metric": "median views per video, uploads in the last 7 days (19 videos)",
    "demand_endpoint": "https://www.youtube.com/results?search_query=%D8%A3%D9%85%20%D9%83%D9%84%D8%AB%D9%88%D9%85%20%28%D9%85%D8%B7%D8%B1%D8%A8%D8%A9%29&hl=ar&gl=EG&sp=EgIIAw%3D%3D",
-   "demand_fetched_at": "2026-12-25T17:47:04Z",
+   "demand_fetched_at": "2026-12-25T18:12:17Z",
    "demand_status": "the phrase names the story, so the number ranks this row",
    "source_urls": [
     "https://ar.wikipedia.org/wiki/أم_كلثوم_(مطربة)"
@@ -480,8 +234,88 @@
     }
    ],
    "gate_status": "passed every gate; waiting for a publishing slot",
-   "why_it_passed": "kind=unknown (no basis recorded); site fits: qisas-ar; phrase «أم كلثوم (مطربة)» measured at 36 views from https://www.youtube.com/results?search_query=%D8%A3%D9%85%20%D9%83%D9%84%D8%AB%D9%88%D9%85%20%28%D9%85%D8%B7%D8%B1%D8%A8%D8%A9%29&hl=ar&gl=EG&sp=EgIIAw%3D%3D at 2026-12-25T17:47:04Z",
+   "why_it_passed": "kind=unknown (no basis recorded); site fits: qisas-ar; phrase «أم كلثوم (مطربة)» measured at 1714 views from https://www.youtube.com/results?search_query=%D8%A3%D9%85%20%D9%83%D9%84%D8%AB%D9%88%D9%85%20%28%D9%85%D8%B7%D8%B1%D8%A8%D8%A9%29&hl=ar&gl=EG&sp=EgIIAw%3D%3D at 2026-12-25T18:12:17Z",
    "age_days": null
+  },
+  {
+   "topic_id": "t-35e466ccb0d6",
+   "topic": "محافظ المركزي الياباني: طفرة الذكاء الاصطناعي تضغط على التضخم وتؤثر في قرارات رفع الفائدة",
+   "question": "محافظ المركزي الياباني: طفرة الذكاء الاصطناعي تضغط على التضخم وتؤثر في قرارات رفع الفائدة",
+   "entity": null,
+   "site_slug": "mostaqbal-alalam",
+   "channel": "mostaqbal-alalam",
+   "language": "ar",
+   "kind": "news",
+   "kind_basis": "event_date=2026-12-25T12:22:21Z; news verb «قرار»",
+   "why_now": "234 views on «طفرة تضغط التضخم»",
+   "demand_volume": 234,
+   "demand_phrase": "طفرة تضغط التضخم",
+   "demand_metric": "median views per video, uploads in the last 7 days (39 videos)",
+   "demand_endpoint": "https://www.youtube.com/results?search_query=%D8%B7%D9%81%D8%B1%D8%A9%20%D8%AA%D8%B6%D8%BA%D8%B7%20%D8%A7%D9%84%D8%AA%D8%B6%D8%AE%D9%85&hl=ar&gl=EG&sp=EgIIAw%3D%3D",
+   "demand_fetched_at": "2026-12-25T18:16:18Z",
+   "demand_status": "the number was measured on «طفرة تضغط التضخم», a fragment of the headline with no entity behind it: not this story's demand",
+   "source_urls": [
+    "https://fintechgate.net/261101",
+    "https://msalah3003-blip.github.io/ashum/",
+    "https://mostaqbal-alalam.blogspot.com/",
+    "https://flosk-bebasata.blogspot.com/"
+   ],
+   "source_outlets": [],
+   "predecessor_url": null,
+   "angle_hint": "اكتب الشرح العربي: غطّته 6 من الجهات في 24 ساعة، والطلب 234 وسيط مشاهدات للفيديو في آخر 7 أيام — الفراغ في الشرح العربي مش في الخبر",
+   "surfaces": [
+    {
+     "surface": "blogger",
+     "target": "mostaqbal-alalam",
+     "state": "paced",
+     "note": "Blogger API rate limit, not a daily quota: a 429 at 18:38 was writing again at 19:05. Writes need spacing, the rows are not stranded. Exact number and scope being read from the Cloud console by the production line."
+    },
+    {
+     "surface": "social",
+     "target": "x-mohamedsala7o",
+     "state": "open",
+     "note": "a short post on the row's own fact and link"
+    },
+    {
+     "surface": "social",
+     "target": "bluesky-estate",
+     "state": "open",
+     "note": "a short post on the row's own fact and link"
+    },
+    {
+     "surface": "social",
+     "target": "telegram-oneworldbyai",
+     "state": "open",
+     "note": "a short post on the row's own fact and link"
+    },
+    {
+     "surface": "social",
+     "target": "linkedin-personal",
+     "state": "open",
+     "note": "a short post on the row's own fact and link"
+    },
+    {
+     "surface": "social",
+     "target": "pinterest-msalah3003",
+     "state": "open",
+     "note": "a short post on the row's own fact and link"
+    },
+    {
+     "surface": "social",
+     "target": "tumblr-msalah3003",
+     "state": "open",
+     "note": "a short post on the row's own fact and link"
+    },
+    {
+     "surface": "medium",
+     "target": "article with sources",
+     "state": "open",
+     "note": "two or more independent sources are already attached"
+    }
+   ],
+   "gate_status": "passed every gate; waiting for a publishing slot",
+   "why_it_passed": "kind=news (event_date=2026-12-25T12:22:21Z; news verb «قرار»); site fits: mostaqbal-alalam; phrase «طفرة تضغط التضخم» measured at 234 views from https://www.youtube.com/results?search_query=%D8%B7%D9%81%D8%B1%D8%A9%20%D8%AA%D8%B6%D8%BA%D8%B7%20%D8%A7%D9%84%D8%AA%D8%B6%D8%AE%D9%85&hl=ar&gl=EG&sp=EgIIAw%3D%3D at 2026-12-25T18:16:18Z",
+   "age_days": 0.25
   },
   {
    "topic_id": "t-5f19dfe113f3",
@@ -493,13 +327,13 @@
    "language": "ar",
    "kind": null,
    "kind_basis": null,
-   "why_now": "154236 views on «تيك توك»",
-   "demand_volume": 154236,
+   "why_now": "83672 views on «تيك توك»",
+   "demand_volume": 83672,
    "demand_phrase": "تيك توك",
-   "demand_metric": "median views per video, uploads in the last 7 days (8 videos)",
+   "demand_metric": "median views per video, uploads in the last 7 days (7 videos)",
    "demand_endpoint": "https://www.youtube.com/results?search_query=%D8%AA%D9%8A%D9%83%20%D8%AA%D9%88%D9%83&hl=ar&gl=EG&sp=EgIIAw%3D%3D",
-   "demand_fetched_at": "2026-12-25T17:47:22Z",
-   "demand_status": "none of the 8 video titles carries a word that names this story: the number is the search phrase's, not the story's",
+   "demand_fetched_at": "2026-12-25T18:12:34Z",
+   "demand_status": "none of the 7 video titles carries a word that names this story: the number is the search phrase's, not the story's",
    "source_urls": [
     "https://ar.wikipedia.org/wiki/تيك_توك"
    ],
@@ -551,7 +385,7 @@
     }
    ],
    "gate_status": "passed every gate; waiting for a publishing slot",
-   "why_it_passed": "kind=unknown (no basis recorded); site fits: qisas-ar; phrase «تيك توك» measured at 154236 views from https://www.youtube.com/results?search_query=%D8%AA%D9%8A%D9%83%20%D8%AA%D9%88%D9%83&hl=ar&gl=EG&sp=EgIIAw%3D%3D at 2026-12-25T17:47:22Z",
+   "why_it_passed": "kind=unknown (no basis recorded); site fits: qisas-ar; phrase «تيك توك» measured at 83672 views from https://www.youtube.com/results?search_query=%D8%AA%D9%8A%D9%83%20%D8%AA%D9%88%D9%83&hl=ar&gl=EG&sp=EgIIAw%3D%3D at 2026-12-25T18:12:34Z",
    "age_days": null
   },
   {
@@ -564,13 +398,13 @@
    "language": "ar",
    "kind": "evergreen",
    "kind_basis": "no dated event, no news verb, no casualty count",
-   "why_now": "44700 views on «تعلم الإنجليزية»",
-   "demand_volume": 44700,
+   "why_now": "49777 views on «تعلم الإنجليزية»",
+   "demand_volume": 49777,
    "demand_phrase": "تعلم الإنجليزية",
-   "demand_metric": "median views per video, uploads in the last 7 days (21 videos)",
+   "demand_metric": "median views per video, uploads in the last 7 days (13 videos)",
    "demand_endpoint": "https://www.youtube.com/results?search_query=%D8%AA%D8%B9%D9%84%D9%85%20%D8%A7%D9%84%D8%A5%D9%86%D8%AC%D9%84%D9%8A%D8%B2%D9%8A%D8%A9&hl=ar&gl=EG&sp=EgIIAw%3D%3D",
-   "demand_fetched_at": "2026-12-25T17:46:43Z",
-   "demand_status": "none of the 21 video titles carries a word that names this story: the number is the search phrase's, not the story's",
+   "demand_fetched_at": "2026-12-25T18:11:58Z",
+   "demand_status": "none of the 13 video titles carries a word that names this story: the number is the search phrase's, not the story's",
    "source_urls": [
     "https://www.youtube.com/results?search_query=تعلم%20الإنجليزية&hl=ar&gl=EG&sp=EgIIAw%3D%3D"
    ],
@@ -622,7 +456,377 @@
     }
    ],
    "gate_status": "passed every gate; waiting for a publishing slot",
-   "why_it_passed": "kind=evergreen (no dated event, no news verb, no casualty count); site fits: english-bel-arabiyy; phrase «تعلم الإنجليزية» measured at 44700 views from https://www.youtube.com/results?search_query=%D8%AA%D8%B9%D9%84%D9%85%20%D8%A7%D9%84%D8%A5%D9%86%D8%AC%D9%84%D9%8A%D8%B2%D9%8A%D8%A9&hl=ar&gl=EG&sp=EgIIAw%3D%3D at 2026-12-25T17:46:43Z",
+   "why_it_passed": "kind=evergreen (no dated event, no news verb, no casualty count); site fits: english-bel-arabiyy; phrase «تعلم الإنجليزية» measured at 49777 views from https://www.youtube.com/results?search_query=%D8%AA%D8%B9%D9%84%D9%85%20%D8%A7%D9%84%D8%A5%D9%86%D8%AC%D9%84%D9%8A%D8%B2%D9%8A%D8%A9&hl=ar&gl=EG&sp=EgIIAw%3D%3D at 2026-12-25T18:11:58Z",
+   "age_days": null
+  },
+  {
+   "topic_id": "t-8effdf82af32",
+   "topic": "عنبر الموت (مسلسل)",
+   "question": "عنبر الموت (مسلسل)",
+   "entity": null,
+   "site_slug": "qisas-ar",
+   "channel": "qisas-ar",
+   "language": "ar",
+   "kind": null,
+   "kind_basis": null,
+   "why_now": "36349 views on «عنبر الموت (مسلسل)»",
+   "demand_volume": 36349,
+   "demand_phrase": "عنبر الموت (مسلسل)",
+   "demand_metric": "median views per video, uploads in the last 7 days (17 videos)",
+   "demand_endpoint": "https://www.youtube.com/results?search_query=%D8%B9%D9%86%D8%A8%D8%B1%20%D8%A7%D9%84%D9%85%D9%88%D8%AA%20%28%D9%85%D8%B3%D9%84%D8%B3%D9%84%29&hl=ar&gl=EG&sp=EgIIAw%3D%3D",
+   "demand_fetched_at": "2026-12-25T18:12:03Z",
+   "demand_status": "none of the 17 video titles carries a word that names this story: the number is the search phrase's, not the story's",
+   "source_urls": [
+    "https://ar.wikipedia.org/wiki/عنبر_الموت_(مسلسل)"
+   ],
+   "source_outlets": [],
+   "predecessor_url": null,
+   "angle_hint": "عنبر الموت مسلسل",
+   "surfaces": [
+    {
+     "surface": "blogger",
+     "target": "qisas-ar",
+     "state": "paced",
+     "note": "Blogger API rate limit, not a daily quota: a 429 at 18:38 was writing again at 19:05. Writes need spacing, the rows are not stranded. Exact number and scope being read from the Cloud console by the production line."
+    },
+    {
+     "surface": "social",
+     "target": "x-mohamedsala7o",
+     "state": "open",
+     "note": "a short post on the row's own fact and link"
+    },
+    {
+     "surface": "social",
+     "target": "bluesky-estate",
+     "state": "open",
+     "note": "a short post on the row's own fact and link"
+    },
+    {
+     "surface": "social",
+     "target": "telegram-oneworldbyai",
+     "state": "open",
+     "note": "a short post on the row's own fact and link"
+    },
+    {
+     "surface": "social",
+     "target": "linkedin-personal",
+     "state": "open",
+     "note": "a short post on the row's own fact and link"
+    },
+    {
+     "surface": "social",
+     "target": "pinterest-msalah3003",
+     "state": "open",
+     "note": "a short post on the row's own fact and link"
+    },
+    {
+     "surface": "social",
+     "target": "tumblr-msalah3003",
+     "state": "open",
+     "note": "a short post on the row's own fact and link"
+    }
+   ],
+   "gate_status": "passed every gate; waiting for a publishing slot",
+   "why_it_passed": "kind=unknown (no basis recorded); site fits: qisas-ar; phrase «عنبر الموت (مسلسل)» measured at 36349 views from https://www.youtube.com/results?search_query=%D8%B9%D9%86%D8%A8%D8%B1%20%D8%A7%D9%84%D9%85%D9%88%D8%AA%20%28%D9%85%D8%B3%D9%84%D8%B3%D9%84%29&hl=ar&gl=EG&sp=EgIIAw%3D%3D at 2026-12-25T18:12:03Z",
+   "age_days": null
+  },
+  {
+   "topic_id": "t-5d1902e7a759",
+   "topic": "حلم أشرف (مسلسل)",
+   "question": "حلم أشرف (مسلسل)",
+   "entity": null,
+   "site_slug": "qisas-ar",
+   "channel": "qisas-ar",
+   "language": "ar",
+   "kind": null,
+   "kind_basis": null,
+   "why_now": "26033 views on «حلم أشرف (مسلسل)»",
+   "demand_volume": 26033,
+   "demand_phrase": "حلم أشرف (مسلسل)",
+   "demand_metric": "median views per video, uploads in the last 7 days (31 videos)",
+   "demand_endpoint": "https://www.youtube.com/results?search_query=%D8%AD%D9%84%D9%85%20%D8%A3%D8%B4%D8%B1%D9%81%20%28%D9%85%D8%B3%D9%84%D8%B3%D9%84%29&hl=ar&gl=EG&sp=EgIIAw%3D%3D",
+   "demand_fetched_at": "2026-12-25T18:12:22Z",
+   "demand_status": "none of the 31 video titles carries a word that names this story: the number is the search phrase's, not the story's",
+   "source_urls": [
+    "https://ar.wikipedia.org/wiki/حلم_أشرف_(مسلسل)"
+   ],
+   "source_outlets": [],
+   "predecessor_url": null,
+   "angle_hint": "حلم اشرف مسلسل",
+   "surfaces": [
+    {
+     "surface": "blogger",
+     "target": "qisas-ar",
+     "state": "paced",
+     "note": "Blogger API rate limit, not a daily quota: a 429 at 18:38 was writing again at 19:05. Writes need spacing, the rows are not stranded. Exact number and scope being read from the Cloud console by the production line."
+    },
+    {
+     "surface": "social",
+     "target": "x-mohamedsala7o",
+     "state": "open",
+     "note": "a short post on the row's own fact and link"
+    },
+    {
+     "surface": "social",
+     "target": "bluesky-estate",
+     "state": "open",
+     "note": "a short post on the row's own fact and link"
+    },
+    {
+     "surface": "social",
+     "target": "telegram-oneworldbyai",
+     "state": "open",
+     "note": "a short post on the row's own fact and link"
+    },
+    {
+     "surface": "social",
+     "target": "linkedin-personal",
+     "state": "open",
+     "note": "a short post on the row's own fact and link"
+    },
+    {
+     "surface": "social",
+     "target": "pinterest-msalah3003",
+     "state": "open",
+     "note": "a short post on the row's own fact and link"
+    },
+    {
+     "surface": "social",
+     "target": "tumblr-msalah3003",
+     "state": "open",
+     "note": "a short post on the row's own fact and link"
+    }
+   ],
+   "gate_status": "passed every gate; waiting for a publishing slot",
+   "why_it_passed": "kind=unknown (no basis recorded); site fits: qisas-ar; phrase «حلم أشرف (مسلسل)» measured at 26033 views from https://www.youtube.com/results?search_query=%D8%AD%D9%84%D9%85%20%D8%A3%D8%B4%D8%B1%D9%81%20%28%D9%85%D8%B3%D9%84%D8%B3%D9%84%29&hl=ar&gl=EG&sp=EgIIAw%3D%3D at 2026-12-25T18:12:22Z",
+   "age_days": null
+  },
+  {
+   "topic_id": "t-86043165194a",
+   "topic": "لغز اختفاء سفير تنزاني سابق.. أمنستي تتحرك لكشف مصيره ضمن حملة عالمية",
+   "question": "لغز اختفاء سفير تنزاني سابق.. أمنستي تتحرك لكشف مصيره ضمن حملة عالمية",
+   "entity": null,
+   "site_slug": "ghumood-wa-alghaz",
+   "channel": "ghumood-wa-alghaz",
+   "language": "ar",
+   "kind": "news",
+   "kind_basis": "event_date=2026-12-20T12:26:33Z",
+   "why_now": "13131 views on «لغز اختفاء سفير»",
+   "demand_volume": 13131,
+   "demand_phrase": "لغز اختفاء سفير",
+   "demand_metric": "median views per video, uploads in the last 7 days (40 videos)",
+   "demand_endpoint": "https://www.youtube.com/results?search_query=%D9%84%D8%BA%D8%B2%20%D8%A7%D8%AE%D8%AA%D9%81%D8%A7%D8%A1%20%D8%B3%D9%81%D9%8A%D8%B1&hl=ar&gl=EG&sp=EgIIAw%3D%3D",
+   "demand_fetched_at": "2026-12-25T18:14:31Z",
+   "demand_status": "none of the 40 video titles carries a word that names this story: the number is the search phrase's, not the story's",
+   "source_urls": [
+    "https://www.aljazeera.net/news/2026/12/20/%D9%84%D8%BA%D8%B2-%D8%A7%D8%AE%D8%AA%D9%81%D8%A7%D8%A1-%D8%B3%D9%81%D9%8A%D8%B1-%D8%AA%D9%86%D8%B2%D8%A7%D9%86%D9%8A-%D8%B3%D8%A7%D8%A8%D9%82-%D8%A3%D9%85%D9%86%D8%B3%D8%AA%D9%8A",
+    "https://ghumood-wa-alghaz.blogspot.com/"
+   ],
+   "source_outlets": [],
+   "predecessor_url": null,
+   "angle_hint": "the Arabic explainer is the gap",
+   "surfaces": [
+    {
+     "surface": "blogger",
+     "target": "ghumood-wa-alghaz",
+     "state": "paced",
+     "note": "Blogger API rate limit, not a daily quota: a 429 at 18:38 was writing again at 19:05. Writes need spacing, the rows are not stranded. Exact number and scope being read from the Cloud console by the production line."
+    },
+    {
+     "surface": "social",
+     "target": "x-mohamedsala7o",
+     "state": "open",
+     "note": "a short post on the row's own fact and link"
+    },
+    {
+     "surface": "social",
+     "target": "bluesky-estate",
+     "state": "open",
+     "note": "a short post on the row's own fact and link"
+    },
+    {
+     "surface": "social",
+     "target": "telegram-oneworldbyai",
+     "state": "open",
+     "note": "a short post on the row's own fact and link"
+    },
+    {
+     "surface": "social",
+     "target": "linkedin-personal",
+     "state": "open",
+     "note": "a short post on the row's own fact and link"
+    },
+    {
+     "surface": "social",
+     "target": "pinterest-msalah3003",
+     "state": "open",
+     "note": "a short post on the row's own fact and link"
+    },
+    {
+     "surface": "social",
+     "target": "tumblr-msalah3003",
+     "state": "open",
+     "note": "a short post on the row's own fact and link"
+    },
+    {
+     "surface": "medium",
+     "target": "article with sources",
+     "state": "open",
+     "note": "two or more independent sources are already attached"
+    }
+   ],
+   "gate_status": "passed every gate; waiting for a publishing slot",
+   "why_it_passed": "kind=news (event_date=2026-12-20T12:26:33Z); site fits: ghumood-wa-alghaz; phrase «لغز اختفاء سفير» measured at 13131 views from https://www.youtube.com/results?search_query=%D9%84%D8%BA%D8%B2%20%D8%A7%D8%AE%D8%AA%D9%81%D8%A7%D8%A1%20%D8%B3%D9%81%D9%8A%D8%B1&hl=ar&gl=EG&sp=EgIIAw%3D%3D at 2026-12-25T18:14:31Z",
+   "age_days": 5.24
+  },
+  {
+   "topic_id": "t-31ce5255ba31",
+   "topic": "اليابان تقر أكبر موازنة دفاعية في تاريخها بنحو 83 مليار دولار",
+   "question": "اليابان تقر أكبر موازنة دفاعية في تاريخها بنحو 83 مليار دولار",
+   "entity": null,
+   "site_slug": "tarikh-hadarat",
+   "channel": "tarikh-hadarat",
+   "language": "ar",
+   "kind": "news",
+   "kind_basis": "event_date=2026-12-25T11:57:45Z",
+   "why_now": "4265 views on «تقر أكبر موازنة»",
+   "demand_volume": 4265,
+   "demand_phrase": "تقر أكبر موازنة",
+   "demand_metric": "median views per video, uploads in the last 7 days (40 videos)",
+   "demand_endpoint": "https://www.youtube.com/results?search_query=%D8%AA%D9%82%D8%B1%20%D8%A3%D9%83%D8%A8%D8%B1%20%D9%85%D9%88%D8%A7%D8%B2%D9%86%D8%A9&hl=ar&gl=EG&sp=EgIIAw%3D%3D",
+   "demand_fetched_at": "2026-12-25T18:15:43Z",
+   "demand_status": "none of the 40 video titles carries a word that names this story: the number is the search phrase's, not the story's",
+   "source_urls": [
+    "https://asharq.com/politics/207331/%D8%A7%D9%84%D9%8A%D8%A7%D8%A8%D8%A7%D9%86-%D8%AA%D9%82%D8%B1-%D8%A3%D9%83%D8%A8%D8%B1-%D9%85%D9%88%D8%A7%D8%B2%D9%86%D8%A9-%D8%AF%D9%81%D8%A7%D8%B9%D9%8A%D8%A9-%D9%81%D9%8A-%D8%AA%D8%A7%D8%B1%D9%8A%D8%AE%D9%87%D8%A7-%D8%A8-82-8-%D9%85%D9%84%D9%8A%D8%A7%D8%B1-%D8%AF%D9%88%D9%84%D8%A7%D8%B1/",
+    "https://tarikh-hadarat.blogspot.com/",
+    "https://www.instagram.com/mohamedsala77o/"
+   ],
+   "source_outlets": [],
+   "predecessor_url": null,
+   "angle_hint": "اكتب الشرح العربي: غطّته 25 من الجهات في 24 ساعة، والطلب 4,265 وسيط مشاهدات للفيديو في آخر 7 أيام — الفراغ في الشرح العربي مش في الخبر",
+   "surfaces": [
+    {
+     "surface": "blogger",
+     "target": "tarikh-hadarat",
+     "state": "paced",
+     "note": "Blogger API rate limit, not a daily quota: a 429 at 18:38 was writing again at 19:05. Writes need spacing, the rows are not stranded. Exact number and scope being read from the Cloud console by the production line."
+    },
+    {
+     "surface": "social",
+     "target": "x-mohamedsala7o",
+     "state": "open",
+     "note": "a short post on the row's own fact and link"
+    },
+    {
+     "surface": "social",
+     "target": "bluesky-estate",
+     "state": "open",
+     "note": "a short post on the row's own fact and link"
+    },
+    {
+     "surface": "social",
+     "target": "telegram-oneworldbyai",
+     "state": "open",
+     "note": "a short post on the row's own fact and link"
+    },
+    {
+     "surface": "social",
+     "target": "linkedin-personal",
+     "state": "open",
+     "note": "a short post on the row's own fact and link"
+    },
+    {
+     "surface": "social",
+     "target": "pinterest-msalah3003",
+     "state": "open",
+     "note": "a short post on the row's own fact and link"
+    },
+    {
+     "surface": "social",
+     "target": "tumblr-msalah3003",
+     "state": "open",
+     "note": "a short post on the row's own fact and link"
+    },
+    {
+     "surface": "medium",
+     "target": "article with sources",
+     "state": "open",
+     "note": "two or more independent sources are already attached"
+    }
+   ],
+   "gate_status": "passed every gate; waiting for a publishing slot",
+   "why_it_passed": "kind=news (event_date=2026-12-25T11:57:45Z); site fits: tarikh-hadarat; phrase «تقر أكبر موازنة» measured at 4265 views from https://www.youtube.com/results?search_query=%D8%AA%D9%82%D8%B1%20%D8%A3%D9%83%D8%A8%D8%B1%20%D9%85%D9%88%D8%A7%D8%B2%D9%86%D8%A9&hl=ar&gl=EG&sp=EgIIAw%3D%3D at 2026-12-25T18:15:43Z",
+   "age_days": 0.26
+  },
+  {
+   "topic_id": "t-06ac4e2bb70f",
+   "topic": "حمل المراهقات",
+   "question": "حمل المراهقات",
+   "entity": null,
+   "site_slug": "3yadatmasr",
+   "channel": "3yadatmasr",
+   "language": "ar",
+   "kind": null,
+   "kind_basis": null,
+   "why_now": "2380 views on «حمل المراهقات»",
+   "demand_volume": 2380,
+   "demand_phrase": "حمل المراهقات",
+   "demand_metric": "median views per video, uploads in the last 7 days (40 videos)",
+   "demand_endpoint": "https://www.youtube.com/results?search_query=%D8%AD%D9%85%D9%84%20%D8%A7%D9%84%D9%85%D8%B1%D8%A7%D9%87%D9%82%D8%A7%D8%AA&hl=ar&gl=EG&sp=EgIIAw%3D%3D",
+   "demand_fetched_at": "2026-12-25T18:12:25Z",
+   "demand_status": "none of the 40 video titles carries a word that names this story: the number is the search phrase's, not the story's",
+   "source_urls": [
+    "https://ar.wikipedia.org/wiki/حمل_المراهقات"
+   ],
+   "source_outlets": [],
+   "predecessor_url": null,
+   "angle_hint": "اكتب الشرح العربي: غطّته 43 من الجهات في 24 ساعة، والطلب 2,380 وسيط مشاهدات للفيديو في آخر 7 أيام — الفراغ في الشرح العربي مش في الخبر",
+   "surfaces": [
+    {
+     "surface": "blogger",
+     "target": "3yadatmasr",
+     "state": "paced",
+     "note": "Blogger API rate limit, not a daily quota: a 429 at 18:38 was writing again at 19:05. Writes need spacing, the rows are not stranded. Exact number and scope being read from the Cloud console by the production line."
+    },
+    {
+     "surface": "social",
+     "target": "x-mohamedsala7o",
+     "state": "open",
+     "note": "a short post on the row's own fact and link"
+    },
+    {
+     "surface": "social",
+     "target": "bluesky-estate",
+     "state": "open",
+     "note": "a short post on the row's own fact and link"
+    },
+    {
+     "surface": "social",
+     "target": "telegram-oneworldbyai",
+     "state": "open",
+     "note": "a short post on the row's own fact and link"
+    },
+    {
+     "surface": "social",
+     "target": "linkedin-personal",
+     "state": "open",
+     "note": "a short post on the row's own fact and link"
+    },
+    {
+     "surface": "social",
+     "target": "pinterest-msalah3003",
+     "state": "open",
+     "note": "a short post on the row's own fact and link"
+    },
+    {
+     "surface": "social",
+     "target": "tumblr-msalah3003",
+     "state": "open",
+     "note": "a short post on the row's own fact and link"
+    }
+   ],
+   "gate_status": "passed every gate; waiting for a publishing slot",
+   "why_it_passed": "kind=unknown (no basis recorded); site fits: 3yadatmasr; phrase «حمل المراهقات» measured at 2380 views from https://www.youtube.com/results?search_query=%D8%AD%D9%85%D9%84%20%D8%A7%D9%84%D9%85%D8%B1%D8%A7%D9%87%D9%82%D8%A7%D8%AA&hl=ar&gl=EG&sp=EgIIAw%3D%3D at 2026-12-25T18:12:25Z",
    "age_days": null
   },
   {
@@ -635,12 +839,12 @@
    "language": "ar",
    "kind": null,
    "kind_basis": null,
-   "why_now": "44388 views on «سكر بنات»",
-   "demand_volume": 44388,
+   "why_now": "1995 views on «سكر بنات»",
+   "demand_volume": 1995,
    "demand_phrase": "سكر بنات",
    "demand_metric": "median views per video, uploads in the last 7 days (7 videos)",
    "demand_endpoint": "https://www.youtube.com/results?search_query=%D8%B3%D9%83%D8%B1%20%D8%A8%D9%86%D8%A7%D8%AA&hl=ar&gl=EG&sp=EgIIAw%3D%3D",
-   "demand_fetched_at": "2026-12-25T17:47:07Z",
+   "demand_fetched_at": "2026-12-25T18:12:19Z",
    "demand_status": "none of the 7 video titles carries a word that names this story: the number is the search phrase's, not the story's",
    "source_urls": [
     "https://ar.wikipedia.org/wiki/سكر_بنات"
@@ -693,306 +897,7 @@
     }
    ],
    "gate_status": "passed every gate; waiting for a publishing slot",
-   "why_it_passed": "kind=unknown (no basis recorded); site fits: dawak; phrase «سكر بنات» measured at 44388 views from https://www.youtube.com/results?search_query=%D8%B3%D9%83%D8%B1%20%D8%A8%D9%86%D8%A7%D8%AA&hl=ar&gl=EG&sp=EgIIAw%3D%3D at 2026-12-25T17:47:07Z",
-   "age_days": null
-  },
-  {
-   "topic_id": "t-86043165194a",
-   "topic": "لغز اختفاء سفير تنزاني سابق.. أمنستي تتحرك لكشف مصيره ضمن حملة عالمية",
-   "question": "لغز اختفاء سفير تنزاني سابق.. أمنستي تتحرك لكشف مصيره ضمن حملة عالمية",
-   "entity": null,
-   "site_slug": "ghumood-wa-alghaz",
-   "channel": "ghumood-wa-alghaz",
-   "language": "ar",
-   "kind": "news",
-   "kind_basis": "event_date=2026-12-20T12:31:13Z",
-   "why_now": "15062 views on «لغز اختفاء سفير»",
-   "demand_volume": 15062,
-   "demand_phrase": "لغز اختفاء سفير",
-   "demand_metric": "median views per video, uploads in the last 7 days (40 videos)",
-   "demand_endpoint": "https://www.youtube.com/results?search_query=%D9%84%D8%BA%D8%B2%20%D8%A7%D8%AE%D8%AA%D9%81%D8%A7%D8%A1%20%D8%B3%D9%81%D9%8A%D8%B1&hl=ar&gl=EG&sp=EgIIAw%3D%3D",
-   "demand_fetched_at": "2026-12-25T17:49:11Z",
-   "demand_status": "none of the 40 video titles carries a word that names this story: the number is the search phrase's, not the story's",
-   "source_urls": [
-    "https://www.aljazeera.net/news/2026/12/20/%D9%84%D8%BA%D8%B2-%D8%A7%D8%AE%D8%AA%D9%81%D8%A7%D8%A1-%D8%B3%D9%81%D9%8A%D8%B1-%D8%AA%D9%86%D8%B2%D8%A7%D9%86%D9%8A-%D8%B3%D8%A7%D8%A8%D9%82-%D8%A3%D9%85%D9%86%D8%B3%D8%AA%D9%8A",
-    "https://ghumood-wa-alghaz.blogspot.com/"
-   ],
-   "source_outlets": [],
-   "predecessor_url": null,
-   "angle_hint": "اكتب الشرح العربي: غطّته 1 من الجهات في 24 ساعة، والطلب 15,062 وسيط مشاهدات للفيديو في آخر 7 أيام — الفراغ في الشرح العربي مش في الخبر",
-   "surfaces": [
-    {
-     "surface": "blogger",
-     "target": "ghumood-wa-alghaz",
-     "state": "paced",
-     "note": "Blogger API rate limit, not a daily quota: a 429 at 18:38 was writing again at 19:05. Writes need spacing, the rows are not stranded. Exact number and scope being read from the Cloud console by the production line."
-    },
-    {
-     "surface": "social",
-     "target": "x-mohamedsala7o",
-     "state": "open",
-     "note": "a short post on the row's own fact and link"
-    },
-    {
-     "surface": "social",
-     "target": "bluesky-estate",
-     "state": "open",
-     "note": "a short post on the row's own fact and link"
-    },
-    {
-     "surface": "social",
-     "target": "telegram-oneworldbyai",
-     "state": "open",
-     "note": "a short post on the row's own fact and link"
-    },
-    {
-     "surface": "social",
-     "target": "linkedin-personal",
-     "state": "open",
-     "note": "a short post on the row's own fact and link"
-    },
-    {
-     "surface": "social",
-     "target": "pinterest-msalah3003",
-     "state": "open",
-     "note": "a short post on the row's own fact and link"
-    },
-    {
-     "surface": "social",
-     "target": "tumblr-msalah3003",
-     "state": "open",
-     "note": "a short post on the row's own fact and link"
-    },
-    {
-     "surface": "medium",
-     "target": "article with sources",
-     "state": "open",
-     "note": "two or more independent sources are already attached"
-    }
-   ],
-   "gate_status": "passed every gate; waiting for a publishing slot",
-   "why_it_passed": "kind=news (event_date=2026-12-20T12:31:13Z); site fits: ghumood-wa-alghaz; phrase «لغز اختفاء سفير» measured at 15062 views from https://www.youtube.com/results?search_query=%D9%84%D8%BA%D8%B2%20%D8%A7%D8%AE%D8%AA%D9%81%D8%A7%D8%A1%20%D8%B3%D9%81%D9%8A%D8%B1&hl=ar&gl=EG&sp=EgIIAw%3D%3D at 2026-12-25T17:49:11Z",
-   "age_days": 5.22
-  },
-  {
-   "topic_id": "t-5d1902e7a759",
-   "topic": "حلم أشرف (مسلسل)",
-   "question": "حلم أشرف (مسلسل)",
-   "entity": null,
-   "site_slug": "qisas-ar",
-   "channel": "qisas-ar",
-   "language": "ar",
-   "kind": null,
-   "kind_basis": null,
-   "why_now": "10770 views on «حلم أشرف (مسلسل)»",
-   "demand_volume": 10770,
-   "demand_phrase": "حلم أشرف (مسلسل)",
-   "demand_metric": "median views per video, uploads in the last 7 days (28 videos)",
-   "demand_endpoint": "https://www.youtube.com/results?search_query=%D8%AD%D9%84%D9%85%20%D8%A3%D8%B4%D8%B1%D9%81%20%28%D9%85%D8%B3%D9%84%D8%B3%D9%84%29&hl=ar&gl=EG&sp=EgIIAw%3D%3D",
-   "demand_fetched_at": "2026-12-25T17:47:10Z",
-   "demand_status": "none of the 28 video titles carries a word that names this story: the number is the search phrase's, not the story's",
-   "source_urls": [
-    "https://ar.wikipedia.org/wiki/حلم_أشرف_(مسلسل)"
-   ],
-   "source_outlets": [],
-   "predecessor_url": null,
-   "angle_hint": "حلم اشرف مسلسل",
-   "surfaces": [
-    {
-     "surface": "blogger",
-     "target": "qisas-ar",
-     "state": "paced",
-     "note": "Blogger API rate limit, not a daily quota: a 429 at 18:38 was writing again at 19:05. Writes need spacing, the rows are not stranded. Exact number and scope being read from the Cloud console by the production line."
-    },
-    {
-     "surface": "social",
-     "target": "x-mohamedsala7o",
-     "state": "open",
-     "note": "a short post on the row's own fact and link"
-    },
-    {
-     "surface": "social",
-     "target": "bluesky-estate",
-     "state": "open",
-     "note": "a short post on the row's own fact and link"
-    },
-    {
-     "surface": "social",
-     "target": "telegram-oneworldbyai",
-     "state": "open",
-     "note": "a short post on the row's own fact and link"
-    },
-    {
-     "surface": "social",
-     "target": "linkedin-personal",
-     "state": "open",
-     "note": "a short post on the row's own fact and link"
-    },
-    {
-     "surface": "social",
-     "target": "pinterest-msalah3003",
-     "state": "open",
-     "note": "a short post on the row's own fact and link"
-    },
-    {
-     "surface": "social",
-     "target": "tumblr-msalah3003",
-     "state": "open",
-     "note": "a short post on the row's own fact and link"
-    }
-   ],
-   "gate_status": "passed every gate; waiting for a publishing slot",
-   "why_it_passed": "kind=unknown (no basis recorded); site fits: qisas-ar; phrase «حلم أشرف (مسلسل)» measured at 10770 views from https://www.youtube.com/results?search_query=%D8%AD%D9%84%D9%85%20%D8%A3%D8%B4%D8%B1%D9%81%20%28%D9%85%D8%B3%D9%84%D8%B3%D9%84%29&hl=ar&gl=EG&sp=EgIIAw%3D%3D at 2026-12-25T17:47:10Z",
-   "age_days": null
-  },
-  {
-   "topic_id": "t-31ce5255ba31",
-   "topic": "اليابان تقر أكبر موازنة دفاعية في تاريخها بنحو 83 مليار دولار",
-   "question": "اليابان تقر أكبر موازنة دفاعية في تاريخها بنحو 83 مليار دولار",
-   "entity": null,
-   "site_slug": "tarikh-hadarat",
-   "channel": "tarikh-hadarat",
-   "language": "ar",
-   "kind": "news",
-   "kind_basis": "event_date=2026-12-25T11:55:00Z",
-   "why_now": "3640 views on «تقر أكبر موازنة»",
-   "demand_volume": 3640,
-   "demand_phrase": "تقر أكبر موازنة",
-   "demand_metric": "median views per video, uploads in the last 7 days (40 videos)",
-   "demand_endpoint": "https://www.youtube.com/results?search_query=%D8%AA%D9%82%D8%B1%20%D8%A3%D9%83%D8%A8%D8%B1%20%D9%85%D9%88%D8%A7%D8%B2%D9%86%D8%A9&hl=ar&gl=EG&sp=EgIIAw%3D%3D",
-   "demand_fetched_at": "2026-12-25T17:48:59Z",
-   "demand_status": "none of the 40 video titles carries a word that names this story: the number is the search phrase's, not the story's",
-   "source_urls": [
-    "https://asharq.com/politics/207331/%D8%A7%D9%84%D9%8A%D8%A7%D8%A8%D8%A7%D9%86-%D8%AA%D9%82%D8%B1-%D8%A3%D9%83%D8%A8%D8%B1-%D9%85%D9%88%D8%A7%D8%B2%D9%86%D8%A9-%D8%AF%D9%81%D8%A7%D8%B9%D9%8A%D8%A9-%D9%81%D9%8A-%D8%AA%D8%A7%D8%B1%D9%8A%D8%AE%D9%87%D8%A7-%D8%A8-82-8-%D9%85%D9%84%D9%8A%D8%A7%D8%B1-%D8%AF%D9%88%D9%84%D8%A7%D8%B1/",
-    "https://tarikh-hadarat.blogspot.com/",
-    "https://www.instagram.com/mohamedsala77o/"
-   ],
-   "source_outlets": [],
-   "predecessor_url": null,
-   "angle_hint": "اكتب الشرح العربي: غطّته 21 من الجهات في 24 ساعة، والطلب 3,640 وسيط مشاهدات للفيديو في آخر 7 أيام — الفراغ في الشرح العربي مش في الخبر",
-   "surfaces": [
-    {
-     "surface": "blogger",
-     "target": "tarikh-hadarat",
-     "state": "paced",
-     "note": "Blogger API rate limit, not a daily quota: a 429 at 18:38 was writing again at 19:05. Writes need spacing, the rows are not stranded. Exact number and scope being read from the Cloud console by the production line."
-    },
-    {
-     "surface": "social",
-     "target": "x-mohamedsala7o",
-     "state": "open",
-     "note": "a short post on the row's own fact and link"
-    },
-    {
-     "surface": "social",
-     "target": "bluesky-estate",
-     "state": "open",
-     "note": "a short post on the row's own fact and link"
-    },
-    {
-     "surface": "social",
-     "target": "telegram-oneworldbyai",
-     "state": "open",
-     "note": "a short post on the row's own fact and link"
-    },
-    {
-     "surface": "social",
-     "target": "linkedin-personal",
-     "state": "open",
-     "note": "a short post on the row's own fact and link"
-    },
-    {
-     "surface": "social",
-     "target": "pinterest-msalah3003",
-     "state": "open",
-     "note": "a short post on the row's own fact and link"
-    },
-    {
-     "surface": "social",
-     "target": "tumblr-msalah3003",
-     "state": "open",
-     "note": "a short post on the row's own fact and link"
-    },
-    {
-     "surface": "medium",
-     "target": "article with sources",
-     "state": "open",
-     "note": "two or more independent sources are already attached"
-    }
-   ],
-   "gate_status": "passed every gate; waiting for a publishing slot",
-   "why_it_passed": "kind=news (event_date=2026-12-25T11:55:00Z); site fits: tarikh-hadarat; phrase «تقر أكبر موازنة» measured at 3640 views from https://www.youtube.com/results?search_query=%D8%AA%D9%82%D8%B1%20%D8%A3%D9%83%D8%A8%D8%B1%20%D9%85%D9%88%D8%A7%D8%B2%D9%86%D8%A9&hl=ar&gl=EG&sp=EgIIAw%3D%3D at 2026-12-25T17:48:59Z",
-   "age_days": 0.25
-  },
-  {
-   "topic_id": "t-06ac4e2bb70f",
-   "topic": "حمل المراهقات",
-   "question": "حمل المراهقات",
-   "entity": null,
-   "site_slug": "3yadatmasr",
-   "channel": "3yadatmasr",
-   "language": "ar",
-   "kind": null,
-   "kind_basis": null,
-   "why_now": "2350 views on «حمل المراهقات»",
-   "demand_volume": 2350,
-   "demand_phrase": "حمل المراهقات",
-   "demand_metric": "median views per video, uploads in the last 7 days (40 videos)",
-   "demand_endpoint": "https://www.youtube.com/results?search_query=%D8%AD%D9%85%D9%84%20%D8%A7%D9%84%D9%85%D8%B1%D8%A7%D9%87%D9%82%D8%A7%D8%AA&hl=ar&gl=EG&sp=EgIIAw%3D%3D",
-   "demand_fetched_at": "2026-12-25T17:47:13Z",
-   "demand_status": "none of the 40 video titles carries a word that names this story: the number is the search phrase's, not the story's",
-   "source_urls": [
-    "https://ar.wikipedia.org/wiki/حمل_المراهقات"
-   ],
-   "source_outlets": [],
-   "predecessor_url": null,
-   "angle_hint": "اكتب الشرح العربي: غطّته 43 من الجهات في 24 ساعة، والطلب 2,350 وسيط مشاهدات للفيديو في آخر 7 أيام — الفراغ في الشرح العربي مش في الخبر",
-   "surfaces": [
-    {
-     "surface": "blogger",
-     "target": "3yadatmasr",
-     "state": "paced",
-     "note": "Blogger API rate limit, not a daily quota: a 429 at 18:38 was writing again at 19:05. Writes need spacing, the rows are not stranded. Exact number and scope being read from the Cloud console by the production line."
-    },
-    {
-     "surface": "social",
-     "target": "x-mohamedsala7o",
-     "state": "open",
-     "note": "a short post on the row's own fact and link"
-    },
-    {
-     "surface": "social",
-     "target": "bluesky-estate",
-     "state": "open",
-     "note": "a short post on the row's own fact and link"
-    },
-    {
-     "surface": "social",
-     "target": "telegram-oneworldbyai",
-     "state": "open",
-     "note": "a short post on the row's own fact and link"
-    },
-    {
-     "surface": "social",
-     "target": "linkedin-personal",
-     "state": "open",
-     "note": "a short post on the row's own fact and link"
-    },
-    {
-     "surface": "social",
-     "target": "pinterest-msalah3003",
-     "state": "open",
-     "note": "a short post on the row's own fact and link"
-    },
-    {
-     "surface": "social",
-     "target": "tumblr-msalah3003",
-     "state": "open",
-     "note": "a short post on the row's own fact and link"
-    }
-   ],
-   "gate_status": "passed every gate; waiting for a publishing slot",
-   "why_it_passed": "kind=unknown (no basis recorded); site fits: 3yadatmasr; phrase «حمل المراهقات» measured at 2350 views from https://www.youtube.com/results?search_query=%D8%AD%D9%85%D9%84%20%D8%A7%D9%84%D9%85%D8%B1%D8%A7%D9%87%D9%82%D8%A7%D8%AA&hl=ar&gl=EG&sp=EgIIAw%3D%3D at 2026-12-25T17:47:13Z",
+   "why_it_passed": "kind=unknown (no basis recorded); site fits: dawak; phrase «سكر بنات» measured at 1995 views from https://www.youtube.com/results?search_query=%D8%B3%D9%83%D8%B1%20%D8%A8%D9%86%D8%A7%D8%AA&hl=ar&gl=EG&sp=EgIIAw%3D%3D at 2026-12-25T18:12:19Z",
    "age_days": null
   },
   {
@@ -1005,13 +910,13 @@
    "language": "ar",
    "kind": null,
    "kind_basis": null,
-   "why_now": "427 views on «مياه عميقة (فلم)»",
-   "demand_volume": 427,
+   "why_now": "405 views on «مياه عميقة (فلم)»",
+   "demand_volume": 405,
    "demand_phrase": "مياه عميقة (فلم)",
-   "demand_metric": "median views per video, uploads in the last 7 days (17 videos)",
+   "demand_metric": "median views per video, uploads in the last 7 days (21 videos)",
    "demand_endpoint": "https://www.youtube.com/results?search_query=%D9%85%D9%8A%D8%A7%D9%87%20%D8%B9%D9%85%D9%8A%D9%82%D8%A9%20%28%D9%81%D9%84%D9%85%29&hl=ar&gl=EG&sp=EgIIAw%3D%3D",
-   "demand_fetched_at": "2026-12-25T17:46:59Z",
-   "demand_status": "none of the 17 video titles carries a word that names this story: the number is the search phrase's, not the story's",
+   "demand_fetched_at": "2026-12-25T18:12:12Z",
+   "demand_status": "none of the 21 video titles carries a word that names this story: the number is the search phrase's, not the story's",
    "source_urls": [
     "https://ar.wikipedia.org/wiki/مياه_عميقة_(فلم)"
    ],
@@ -1063,7 +968,7 @@
     }
    ],
    "gate_status": "passed every gate; waiting for a publishing slot",
-   "why_it_passed": "kind=unknown (no basis recorded); site fits: water-drainage; phrase «مياه عميقة (فلم)» measured at 427 views from https://www.youtube.com/results?search_query=%D9%85%D9%8A%D8%A7%D9%87%20%D8%B9%D9%85%D9%8A%D9%82%D8%A9%20%28%D9%81%D9%84%D9%85%29&hl=ar&gl=EG&sp=EgIIAw%3D%3D at 2026-12-25T17:46:59Z",
+   "why_it_passed": "kind=unknown (no basis recorded); site fits: water-drainage; phrase «مياه عميقة (فلم)» measured at 405 views from https://www.youtube.com/results?search_query=%D9%85%D9%8A%D8%A7%D9%87%20%D8%B9%D9%85%D9%8A%D9%82%D8%A9%20%28%D9%81%D9%84%D9%85%29&hl=ar&gl=EG&sp=EgIIAw%3D%3D at 2026-12-25T18:12:12Z",
    "age_days": null
   },
   {
