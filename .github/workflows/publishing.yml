@@ -28,6 +28,11 @@ on:
       - "data/radar/**"
       - "empire-app/tools/**"
       - "empire-app/data/**"
+      # 2026-12-26 (main): ٧٣٩ تشغيل/٢٤س. كوميتات الشجرة واللوحة مش بتغيّر خط النشر ده.
+      - "ala-ras-build/**"
+      - "ala-ras-kol-daqiqa/**"
+      - "_src/**"
+      - "coordination/**"
   workflow_dispatch:
 
 permissions:
@@ -42,7 +47,7 @@ concurrency:
   # The push race this was meant to prevent is handled by the rebase retry in the
   # commit step, which is the fix that actually works.
   group: repo-writes-${{ github.workflow }}
-  cancel-in-progress: false
+  cancel-in-progress: true
 
 jobs:
   rebuild:
