@@ -1,0 +1,124 @@
+name: panel artwork and the seven publisher photos
+
+# 1. New panel artwork: a designed mark, no denial text, no Arabic to shape.
+# 2. The seven remaining publisher images become the panel too.
+# 3. The template tagline is removed from the last paragraph of twelve bodies.
+# The commit is rebuilt against a fresh origin/main each attempt (binary-safe), and the
+# builder is dispatched at the end because a GITHUB_TOKEN push starts nothing.
+
+on:
+  push:
+    paths:
+      - '.github/workflows/wf_panel4.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  actions: write
+
+concurrency:
+  group: repo-writes-panel4
+  cancel-in-progress: false
+
+jobs:
+  panel:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Install Pillow
+        run: python3 -m pip install --quiet --disable-pip-version-check pillow
+      - name: Generate artwork, panels and text fixes
+        run: |
+          set -e
+          python3 - <<'PY'
+          import json, os, shutil, sys
+          from PIL import Image, ImageDraw
+
+          W, H = 1200, 750
+          im = Image.new('RGB', (W, H), '#f4f0e6')
+          d = ImageDraw.Draw(im)
+          for y in range(H):
+              t = y / float(H)
+              d.line([(0, y), (W, y)], fill=(int(244 - 14 * t), int(240 - 16 * t), int(230 - 20 * t)))
+          for x in range(-H, W, 26):
+              d.line([(x, 0), (x + H, H)], fill=(236, 231, 219), width=1)
+          cx, cy, R = W // 2, int(H * 0.46), 132
+          ink = (58, 56, 48)
+          d.arc([cx - R, cy - R, cx + R, cy + R], start=-58, end=238, fill=ink, width=9)
+          d.line([(cx, cy), (cx, cy - int(R * 0.62))], fill=ink, width=9)
+          d.ellipse([cx - 15, cy - R - 15, cx + 15, cy - R + 15], fill=ink)
+          d.line([(cx - 60, cy + R + 46), (cx + 60, cy + R + 46)], fill=(120, 116, 104), width=3)
+
+          IMG = os.path.join('ala-ras-kol-daqiqa', 'img')
+          im.save(os.path.join(IMG, 'fallback-panel-1200.webp'), 'WEBP', quality=86, method=4)
+          for w in (800, 400):
+              im.resize((w, int(H * w / W)), Image.LANCZOS).save(
+                  os.path.join(IMG, 'fallback-panel-%d.webp' % w), 'WEBP', quality=86, method=4)
+          print('panel artwork generated')
+
+          SLUGS = ['adobe-photoshop-generative-ai-off-switch', 'apple-ios-27-3-1-mobilebackup-flaw',
+                   'artex-ai-hacking-tool-60-countries', 'cairo-saqqara-tremor-1-5',
+                   'saudi-health-flu-icu-unvaccinated-9-in-10', 'unicef-ukraine-children-underground-1253',
+                   'zeng-ai-snapteks-egypt-launch', 'ahly-57357-visit-khatib-message',
+                   'anthropic-ipo-month-outperformance', 'inter-lazio-super-cup-2026',
+                   'supermoon-december-2026-closest-since-2018', 'trump-ai-chip-export-bill-congress-331-0']
+          for slug in SLUGS:
+              for w in (400, 800, 1200):
+                  shutil.copyfile(os.path.join(IMG, 'fallback-panel-%d.webp' % w),
+                                  os.path.join(IMG, '%s-%d.webp' % (slug, w)))
+          print('panel copied to', len(SLUGS), 'slugs')
+
+          TAG = 'صفحة لكل خبر مهم، مكتوبة بالعربي أول، بمصادرها وزاويتنا.'
+          CREDIT = 'لوحة مصمّمة داخل التحرير — ليست لقطة للحدث'
+          J = os.path.join('ala-ras-build', 'editorial', '_legacy-2026-12-23.json')
+          recs = json.load(open(J, encoding='utf-8'))
+          tagged = 0
+          for r in recs:
+              ar = r.get('langs', {}).get('ar') or {}
+              b = ar.get('body') or []
+              if b and b[-1].strip() == TAG:
+                  b.pop(); ar['body'] = b; tagged += 1
+              if r.get('slug') in SLUGS:
+                  r['image'] = {'src': 'img/%s-1200.webp' % r['slug'], 'alt': r.get('title') or '',
+                                'credit': CREDIT, 'license': 'تصميم داخلي — لا حقوق طرف ثالث',
+                                'generated': False, 'fallback': True}
+          open(J, 'w', encoding='utf-8').write(json.dumps(recs, ensure_ascii=False, indent=1) + '\n')
+          print('tagline removed:', tagged, '| records on the panel:', len(SLUGS))
+          PY
+      - name: Log and commit
+        run: |
+          set -e
+          cat >> COORDINATION.md <<'LOG'
+          - 2026-12-25T08:26Z · monitor · `ala-ras-kol-daqiqa/img/fallback-panel-*.webp` · edit · اللوحة القديمة كانت **نص نفي بخط عنوان** («لا توجد صورة متاحة بترخيص») والقارئ بيقراها صفحة بايظة. بقت لوحة تصميم: تدرّج كريمي + نقش مائل + علامة الساعة، ومن غير أي نص. سطر «لوحة مصمّمة داخل التحرير — ليست لقطة للحدث» بقى في الكريدت تحت الصورة بخط صغير.
+          - 2026-12-25T08:26Z · monitor · `ala-ras-build/editorial/_legacy-2026-12-23.json` · edit · ٧ صور ناشر كمان (أراجيك ×٣ · يوليو · المدينة · UNICEF · أراجيك) اتحوّلوا للوحة: صفر «صورة الناشر — نسبة ولينك للمقال» على الموقع. + شيل جملة «صفحة لكل خبر مهم، مكتوبة بالعربي أول، بمصادرها وزاويتنا» من آخر متن ١٢ مقال (تسريب من القالب مش محتوى).          LOG
+          git config user.name "one-world publisher"
+          git config user.email "publisher@users.noreply.github.com"
+          git add -A COORDINATION.md ala-ras-kol-daqiqa/img ala-ras-build/editorial
+          if git diff --cached --quiet; then echo "nothing staged"; exit 0; fi
+          git diff --cached --binary > /tmp/change.patch
+          for i in 1 2 3 4 5 6; do
+            git fetch -q origin main
+            git reset -q --hard origin/main
+            if ! git apply --whitespace=nowarn /tmp/change.patch; then
+              echo "::error::patch no longer applies"; exit 1
+            fi
+            git add -A COORDINATION.md ala-ras-kol-daqiqa/img ala-ras-build/editorial
+            git commit -q -m "images: designed panel replaces the last seven publisher photos; tagline out of bodies"
+            if git push -q origin HEAD:main; then echo "pushed on attempt $i"; exit 0; fi
+            echo "::warning::push rejected on attempt $i"; sleep 5
+          done
+          echo "::error::push rejected six times"; exit 1
+      - name: Dispatch the builder
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -e
+          curl -sS -f -X POST \
+            -H "Authorization: Bearer $GH_TOKEN" \
+            -H "Accept: application/vnd.github+json" \
+            "$GITHUB_API_URL/repos/$GITHUB_REPOSITORY/actions/workflows/ala-ras-kol-daqiqa.yml/dispatches" \
+            -d '{"ref":"main"}'
+          echo "builder dispatched"
