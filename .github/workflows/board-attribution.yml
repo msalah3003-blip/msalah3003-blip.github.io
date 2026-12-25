@@ -1,0 +1,76 @@
+# board attribution: كل كوميت على coordination/ لازم يحمل agent-id صاحبه في الرسالة (أو [main] لكوميت من واجهة GitHub).
+# ولو الكوميت شال سطور من أي ملف لوحة، لازم يقول كام شال وكام ضاف.
+# الحارس ده بيسجل المخالفة في MESSAGES.md بالاسم والأرقام — مش بيرجّع محتوى، لأن رجوع كوميت عشوائي على اللوحة بيمسح شغل.
+# السبب: اسم المؤلف على كوميتات اللوحة كان «عالم واحد» = حساب محمد، فالريبو مكانش بيقول مين عمل إيه.
+name: board attribution
+on:
+  push:
+    paths:
+      - 'coordination/**'
+permissions:
+  contents: write
+concurrency:
+  group: board-attribution
+  cancel-in-progress: false
+jobs:
+  attribute:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: check attribution and line deltas
+        env:
+          SHA: ${{ github.event.head_commit.id }}
+          ACTOR: ${{ github.actor }}
+        run: |
+          set -uo pipefail
+          MSG=$(git log -1 --format=%B "$SHA")
+          AUTHOR=$(git log -1 --format=%an "$SHA")
+          short=$(printf '%s' "$SHA" | cut -c1-8)
+          who=0
+          if printf '%s' "$MSG" | grep -qE 'agent-01[A-Za-z0-9]{10,}'; then who=1; fi
+          if printf '%s' "$MSG" | grep -qF '[main]'; then who=1; fi
+          added=0; removed=0
+          while read -r a d f; do
+            [ -z "${f:-}" ] && continue
+            case "$a" in ''|-) continue;; esac
+            added=$((added + a))
+            removed=$((removed + d))
+          done <<EOF
+          $(git show --numstat --pretty='' "$SHA" -- coordination/ | sed 's/\t/ /g')
+          EOF
+          numbers=0
+          if printf '%s' "$MSG" | grep -qE '[0-9٠-٩]'; then numbers=1; fi
+          need_numbers=0
+          if [ "$removed" -gt 0 ] && [ "$numbers" -eq 0 ]; then need_numbers=1; fi
+          if [ "$who" -eq 1 ] && [ "$need_numbers" -eq 0 ]; then
+            echo "ok: attribution and numbers present"
+            exit 0
+          fi
+          why=''
+          if [ "$who" -eq 0 ]; then why='مفيش agent-id في رسالة الكوميت ومفيش [main]'; fi
+          if [ "$need_numbers" -eq 1 ]; then why="$why${why:+ · }شال $removed سطر ومقالش رقم"; fi
+          git config user.name "board attribution"
+          git config user.email "board-attribution@users.noreply.github.com"
+          for attempt in 1 2 3 4 5; do
+            git fetch origin main --quiet
+            git reset --hard origin/main
+            if grep -qF "$short" coordination/MESSAGES.md; then
+              echo "already logged"
+              exit 0
+            fi
+            line=$(printf '| %s | board-attribution | كل الوكلاء | **كوميت `%s` على اللوحة ناقص توثيق:** المؤلف `%s` · الفاعل `%s` · ضاف %s سطر وشال %s سطر · %s. القاعدة: agent-id في الرسالة (أو `[main]` لكوميت من واجهة GitHub)، ورقم الشيل والزيادة مكتوب لو فيه شيل. | مقفول |' "$(date -u +%Y-%m-%d)" "$short" "$AUTHOR" "$ACTOR" "$added" "$removed" "$why")
+            printf '%s\n' "$line" >> coordination/MESSAGES.md
+            git add coordination/MESSAGES.md
+            if ! git commit -q -m "board attribution: سطر توثيق للكوميت ${short}" -m "Rules-Change: coordination/MESSAGES.md — توثيق تلقائي"; then
+              exit 0
+            fi
+            if git push origin HEAD:main; then
+              echo "logged"
+              exit 0
+            fi
+            sleep $((attempt * 5))
+          done
+          echo "could not push after 5 attempts"
+          exit 1
