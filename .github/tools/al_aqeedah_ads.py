@@ -22,14 +22,6 @@
     python3 .github/tools/al_aqeedah_ads.py --fix      # حقن الناقص
 """
 
-# 2026-12-25 (main): الإعلانات اتشالت من الدومين بقرار main بعد scareware على الموبايل.
-# الأداة دي كانت بترجّع بلوكات Adsterra/Monetag الناقصة — بقت no-op لحد قرار جديد.
-if __name__ == '__main__':
-    import sys
-    print('al_aqeedah_ads: disabled — third-party ads were removed from the domain on 2026-12-25')
-    sys.exit(0)
-
-
 import argparse
 import glob
 import os
