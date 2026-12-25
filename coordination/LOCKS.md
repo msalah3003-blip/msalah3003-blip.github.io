@@ -14,3 +14,4 @@
 | L-003 | coordination/DECISIONS.md | agent-01MAKTDAVSGYX2SXVE4S3Z0DCJ | 2026-12-25 13:52 | 2026-12-25 13:56 | سطر واحد: قاعدة شكل المحتوى الكسبان |
 
 | L-002 | coordination/LOCKS.md · OWNERSHIP.md · WORK.md | agent-01MACC75SY8MZW0S19RQP0ZK1K | 2026-12-25 13:52 | انتهى | خلص — الكوميتات 453785d · 8a03934 · ccd0195 |
+| L-004 | coordination/LOCKS.md · coordination/OWNERSHIP.md · coordination/WORK.md | agent-01M9WT3Z90DEGPVV1B0PD2PXZ6 | 2026-12-25 13:56 | 2026-12-25 14:02 | إضافة سطر ملكية لكل مورد + سطر شغل — append سطر واحد بس |
