@@ -57,6 +57,10 @@ def main():
     for x in bad:
         kind = x.get("kind") or "quote"
         extra = (" run=%s" % x["longest_run"]) if kind == "body" else ""
+        if kind != "body" and x.get("captured") is not None:
+            extra += " captured=%d" % x["captured"]
+        if x.get("fetch_error"):
+            extra += " (%s)" % x["fetch_error"][:70]
         print("  ✗ %-14s %-46s %-2s %s%s" % (x["status"], x["slug"][:46], x["lang"], kind, extra))
     print("  · %d فحص · %d مشكلة" % (len(rows), len(bad)))
     return 1 if bad else 0

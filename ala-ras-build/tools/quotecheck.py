@@ -19,7 +19,25 @@ import urllib.request
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
-CACHE = os.environ.get("QUOTE_CACHE", "/tmp/ala-quote-cache")
+# الكاش بيبقى لكل تشغيل لوحده. السبب إن 62 ملف قديم على نفس المسار (منتج تاني بنفس
+# مفاتيح الـsha1) كانوا بيقروا مكان الجلب، والفاحص يبان شغال وهو ما فتحش صفحة.
+# ملف الكاش بيبدأ بسطر بصمة فيه الرابط وبصمة النص ووقت الجلب، ومفيش قراءة من كاش
+# ما اتعملش في التشغيل ده إلا لو حد حدّد QUOTE_CACHE بنفسه (تشغيل أوفلاين مقصود).
+import time as _time
+RUN_TAG = os.environ.get("QUOTE_RUN_TAG") or ("%s-%d" % (_time.strftime("%Y%m%dT%H%M%S"), os.getpid()))
+CACHE = os.environ.get("QUOTE_CACHE") or os.path.join("/tmp/ala-quote-cache", "ala-ras-quotecheck-" + RUN_TAG)
+
+# الهيدرز اللي الفاحص بيقرا بيها. كانت UA مستخدمة في الطلب ومش معرّفة في الملف خالص،
+# فكل طلب كان بيرمي NameError، وexcept اللي تحتها كان بياكله ويرجّع نص فاضي — يعني
+# الفاحص ما جابش صفحة بنفسه ولا مرة، وكان بيبان شغال بس من كاش قديم على نفس المسار.
+UA = {
+    "User-Agent": ("Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 "
+                   "(KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36"),
+    "Accept-Language": "ar,ar-EG;q=0.9,en;q=0.5",
+    "Accept": "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8",
+}
+# سبب فشل الجلب لكل رابط — بيتكتب في تقرير الفحص عشان «متأكدش» تبان بسبب مش تبان حكم.
+FETCH_ERRORS = {}
 
 
 def evidence_text(slug, url):
@@ -52,19 +70,30 @@ def fetch_text(url):
     path = os.path.join(CACHE, key)
     if os.path.exists(path):
         with open(path, encoding="utf-8") as f:
-            return f.read()
+            cached = f.read()
+        head = cached.split("\n", 1)[0]
+        # سطر البصمة لازم يقول نفس الرابط — ملف مالوش بصمة أو لرابط تاني ما بيتقريش.
+        if head.startswith("#fetched ") and ("url=" + url) in head:
+            return cached.split("\n", 1)[1] if "\n" in cached else ""
     raw = b""
+    err = ""
     for _ in range(2):  # محاولة تانية قبل ما نقول «مش مقروء»
         try:
             req = urllib.request.Request(url, headers=UA)
             with urllib.request.urlopen(req, timeout=20) as r:
                 raw = r.read()
             if len(raw) > 500:
+                err = ""
                 break
-        except Exception:
+            err = "body %d bytes" % len(raw)
+            raw = b""
+        except Exception as e:
+            err = "%s: %s" % (type(e).__name__, str(e)[:120])
             raw = b""
     if not raw:
+        FETCH_ERRORS[url] = err or "empty"
         return ""
+    FETCH_ERRORS.pop(url, None)
     try:
         html = raw.decode("utf-8", "replace")
     except Exception:
@@ -73,7 +102,10 @@ def fetch_text(url):
     text = re.sub(r"(?s)<[^>]+>", " ", html)
     import html as H
     text = H.unescape(text)
+    os.makedirs(CACHE, exist_ok=True)
     with open(path, "w", encoding="utf-8") as f:
+        f.write("#fetched url=%s sha1=%s at=%s\n" % (url, hashlib.sha1(raw).hexdigest()[:16],
+                                                     _time.strftime("%Y-%m-%dT%H:%M:%S")))
         f.write(text)
     return text
 
@@ -106,9 +138,19 @@ def _runs(body_words, src_words):
     return best, where
 
 
+QUOTED = re.compile(r"«[^»]*»|\"[^\"]*\"|\u201c[^\u201d]*\u201d")
+
+
+def strip_quoted(text):
+    """النص المنسوب بين علامات تنصيص مش سرقة: الاقتباس ليه بوّابته الخاصة اللي بتتأكد
+    إنه حرفي في الصفحة المصدر ومنسوب لصاحبه. التداخل اللي بيتقاس هنا هو المتن بتاعنا،
+    فبنشيل المقتبس قبل القياس ونرجّعه في التشخيص لوحده."""
+    return QUOTED.sub(" ", text or "")
+
+
 def body_overlap(rec, body, texts):
-    """(longest shared run, snippet, url) across this page's sources."""
-    words = norm(" ".join(body.get("body") or [])).split()
+    """(longest shared run, snippet, url) across this page's sources — للمتن من غير المقتبس."""
+    words = norm(strip_quoted(" ".join(body.get("body") or []))).split()
     best, snippet, url = 0, "", ""
     for u, t in texts:
         n, sn = _runs(words, norm(t).split())
@@ -146,7 +188,8 @@ def check_all():
             nq = norm(q["text"])
             found_in = None
             urls = [q["url"]] + [s.get("url") for s in (body.get("sources") or []) if s.get("url")][:2]
-            primary_ok = len(fetch_text(q["url"])) >= 2500
+            src_text = fetch_text(q["url"])
+            primary_ok = len(src_text) >= 2500
             for u in urls:
                 t = fetch_text(u)
                 if len(t) < 2500:
@@ -177,7 +220,11 @@ def check_all():
             rows.append({"slug": rec["slug"], "lang": code, "status": status,
                          "quote": q.get("text")[:70], "quote_hash": qhash,
                          "speaker": q.get("speaker"),
-                         "outlet": q.get("outlet"), "found_in": found_in})
+                         "outlet": q.get("outlet"), "found_in": found_in,
+                         # كام حرف اتقرأ فعلاً من صفحة الاقتباس، وليه الجلب فشل لو فشل:
+                         # «متأكدش» من غير الرقمين دول شهادة مش قياس.
+                         "captured": len(src_text),
+                         "fetch_error": FETCH_ERRORS.get(q["url"], "")})
         for code, body in (rec.get("langs") or {}).items():
             texts = []
             declared = [s.get("url") for s in (body.get("sources") or []) if s.get("url")]
