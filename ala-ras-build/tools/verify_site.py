@@ -38,9 +38,24 @@ def pages_of(site):
     return sorted(out)
 
 
+def pages_root_of(site):
+    """جذر جيت هاب بيدجز: أقرب أب فيه .git — اللينكات اللي بتبدأ بـ/ بتتحل عليه مش على فولدر الموقع.
+
+    الموقع ده مش الجذر لوحده: /properties/ صفحة موجودة في جذر الريبو وبتتخدم على الدومين،
+    فلينك مطلق ليها سليم — والبوّابة كانت بتحله على فولدر الموقع فتفتكره مكسور.
+    """
+    p = os.path.abspath(site)
+    while p and p != os.path.dirname(p):
+        if os.path.isdir(os.path.join(p, ".git")):
+            return p
+        p = os.path.dirname(p)
+    return None
+
+
 def check_local(site):
     problems, warnings = [], []
     pages = pages_of(site)
+    root = pages_root_of(site)
     for rel in pages:
         path = os.path.join(site, rel)
         html = open(path, encoding="utf-8").read()
@@ -73,7 +88,18 @@ def check_local(site):
             href = a["href"]
             if href.startswith(("http", "#", "mailto:", "tel:", "javascript:", "data:")):
                 continue
-            target = os.path.normpath(os.path.join(os.path.dirname(path), href.split("#")[0].split("?")[0]))
+            raw = href.split("#")[0].split("?")[0]
+            # القالب بيركّب بادئة نسبية على لينك مطلق: ../../ /properties/ — نفك البادئة الأول
+            # عشان اللينك المطلق يتحل على جذر الريبو زي ما بيتخدم فعلاً، مش على فولدر الموقع.
+            rooted = re.sub(r"^(?:\.{1,2}/)+", "", raw)
+            if rooted.startswith("/"):
+                raw = rooted
+                if not root:
+                    problems.append(f"{rel}: لينك مطلق ومفيش جذر ريبو يتحل عليه ({href})")
+                    continue
+                target = os.path.normpath(os.path.join(root, raw.lstrip("/")))
+            else:
+                target = os.path.normpath(os.path.join(os.path.dirname(path), raw))
             if os.path.isdir(target):
                 target = os.path.join(target, "index.html")
             if not os.path.exists(target):
