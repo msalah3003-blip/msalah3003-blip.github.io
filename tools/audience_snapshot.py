@@ -3,7 +3,10 @@
 مصدر: صفحة /about العامة بـ curl (بلا API وبلا تسجيل دخول).
 قاعدة: أي قناة ما اتقرأتش بتتكتب "unread" — ممنوع تتكتب صفر.
 """
-import json, re, subprocess, sys, datetime
+import json, os, re, subprocess, sys, datetime
+
+# الدومين من متغير - عشان نقل الدومين ما يكسرش القياس
+SITE_HOST = os.environ.get('SITE_HOST', 'msalah3003-blip.github.io')
 
 UA = ("Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 "
       "(KHTML, like Gecko) Chrome/120 Safari/537.36")
@@ -34,8 +37,8 @@ def parse(h, html):
     out["videos"] = num(m.group(1).split()[0]) if m else None
     # روابط القسم الرسمي (Links) + الوصف
     links = re.findall(r'"channelExternalLinkViewModel":\{"title":\{"content":"[^"]*"\},"link":\{"content":"(https?://[^"]+)"', html)
-    desc = re.findall(r'https?://msalah3003-blip\.github\.io[^\s"\\]*', html)
-    out["site_links"] = sorted({u for u in links + desc if 'msalah3003-blip.github.io' in u})
+    desc = re.findall(r'https?://' + re.escape(SITE_HOST) + r'[^\s"\\]*', html)
+    out["site_links"] = sorted({u for u in links + desc if SITE_HOST in u})
     out["any_external_links"] = len(links)
     if out["subscribers"] is None and out["videos"] is None:
         return None
