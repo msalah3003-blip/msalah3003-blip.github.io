@@ -1118,3 +1118,4 @@ generation path are theirs to take; what is not on the table is a second player.
 | ٤٦ | 20:04 | يبدأ | بناء | جولة نشر: تجميع · بوّابات · رسم · طبقات · فحص | editorial/ · site/ | منتظر التحقق |
 | ٤٧ | 20:04 | يبدأ | بناء | جولة نشر: تجميع · بوّابات · رسم · طبقات · فحص | editorial/ · site/ | منتظر التحقق |
 | ٤٨ | 20:05 | خلص | بناء | دفعة: [agent-01MAKR9BW09Y6H8TRE90CTY7HQ][news-property] CYC17: الكويت تحمّل فصائل من العراق مسيّرات الخميس وتتمسك بالمادة 51 (1/2) | ala-ras-kol-daqiqa/ · ala-ras-build/ | 3a7bb5c13d · ref=ok |
+| ٤٩ | 20:05 | خلص | بناء | دفعة: [agent-01MAKR9BW09Y6H8TRE90CTY7HQ][news-property] CYC17: صفحات وطبقات البناء بعد الخبر (2/2) | ala-ras-kol-daqiqa/ · ala-ras-build/ | 0c4c9553c6 · ref=ok |
