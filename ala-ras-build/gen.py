@@ -1640,6 +1640,15 @@ def render_page(rec, code, all_langs, feed_stamp):
   <p>%(foot)s</p>
   <p><a href="%(home)s">%(home_label)s</a> · <a href="%(about)s">%(about_label)s</a> · <a href="/properties/">فهرس المواقع</a></p>
 </div></footer>
+
+<section data-ow-sub="end" class="ow-subscribe" dir="rtl" style="margin:40px 0 0;padding:34px 22px 30px;background:#14161A;border:1px solid rgba(255,255,255,.16);border-radius:20px;text-align:center">
+  <p style="margin:0 0 10px;font-size:14px;font-weight:800;letter-spacing:1px;color:#F5C451">قناة على يوتيوب</p>
+  <p style="margin:0 0 12px;font-size:27px;line-height:1.3;font-weight:900;color:#fff" data-ow-sub-name>قناة من قنواتنا</p>
+  <p style="margin:0 0 22px;font-size:17px;line-height:1.7;color:#E8EEF2">قناة من قنواتنا على يوتيوب، بتتغير كل زيارة.</p>
+  <p style="margin:0"><a data-ow-sub-rand href="/go/sub/ulumbasitascience/" rel="noopener" style="display:block;max-width:560px;margin:0 auto;background:#E02B20;color:#fff;font-size:19px;font-weight:900;padding:18px 24px;border-radius:14px;text-decoration:none">اشترك في القناة على يوتيوب</a></p>
+</section>
+<script src="/i18n.js" defer></script>
+<script src="/ow-rand.js" defer></script>
 </body></html>
 """ % {"brand": BRAND,
        "foot": ("صفحة لكل خبر مهم، مكتوبة بالعربي أول، بمصادرها وزاويتنا." if code == "ar" else
@@ -1782,6 +1791,15 @@ def render_roundup(rec, feed_stamp):
 <footer class="bottom"><div class="wrap">
   <p>%(brand)s · راوند أب يومي: القصص اللي عدّت البوابة لكن مش كفاية لصفحة لوحدها.</p>
 </div></footer>
+
+<section data-ow-sub="end" class="ow-subscribe" dir="rtl" style="margin:40px 0 0;padding:34px 22px 30px;background:#14161A;border:1px solid rgba(255,255,255,.16);border-radius:20px;text-align:center">
+  <p style="margin:0 0 10px;font-size:14px;font-weight:800;letter-spacing:1px;color:#F5C451">قناة على يوتيوب</p>
+  <p style="margin:0 0 12px;font-size:27px;line-height:1.3;font-weight:900;color:#fff" data-ow-sub-name>قناة من قنواتنا</p>
+  <p style="margin:0 0 22px;font-size:17px;line-height:1.7;color:#E8EEF2">قناة من قنواتنا على يوتيوب، بتتغير كل زيارة.</p>
+  <p style="margin:0"><a data-ow-sub-rand href="/go/sub/ulumbasitascience/" rel="noopener" style="display:block;max-width:560px;margin:0 auto;background:#E02B20;color:#fff;font-size:19px;font-weight:900;padding:18px 24px;border-radius:14px;text-decoration:none">اشترك في القناة على يوتيوب</a></p>
+</section>
+<script src="/i18n.js" defer></script>
+<script src="/ow-rand.js" defer></script>
 </body></html>
 """ % {"brand": BRAND})
     return "".join(out)
@@ -2094,6 +2112,15 @@ def render_board(recs, feed_stamp, stats):
   <p>%(brand)s · صفحات عربية أول، ومترجمة بلغات قنواتنا لما الخبر يستاهل. كل خبر مربوط بمصادره.</p>
   <p><a href="about.html">عن الموقع وقواعد النشر</a> · <a href="feed.xml">RSS</a> · <a href="sitemap.xml">خريطة الموقع</a> · <a href="https://ala-ras-kol-daqiqa.blogspot.com/" rel="noopener">المدونة</a></p>
 </div></footer>
+
+<section data-ow-sub="end" class="ow-subscribe" dir="rtl" style="margin:40px 0 0;padding:34px 22px 30px;background:#14161A;border:1px solid rgba(255,255,255,.16);border-radius:20px;text-align:center">
+  <p style="margin:0 0 10px;font-size:14px;font-weight:800;letter-spacing:1px;color:#F5C451">قناة على يوتيوب</p>
+  <p style="margin:0 0 12px;font-size:27px;line-height:1.3;font-weight:900;color:#fff" data-ow-sub-name>قناة من قنواتنا</p>
+  <p style="margin:0 0 22px;font-size:17px;line-height:1.7;color:#E8EEF2">قناة من قنواتنا على يوتيوب، بتتغير كل زيارة.</p>
+  <p style="margin:0"><a data-ow-sub-rand href="/go/sub/ulumbasitascience/" rel="noopener" style="display:block;max-width:560px;margin:0 auto;background:#E02B20;color:#fff;font-size:19px;font-weight:900;padding:18px 24px;border-radius:14px;text-decoration:none">اشترك في القناة على يوتيوب</a></p>
+</section>
+<script src="/i18n.js" defer></script>
+<script src="/ow-rand.js" defer></script>
 </body></html>
 """ % {"brand": BRAND})
     return "".join(out)
@@ -2131,6 +2158,15 @@ def render_about(recs, stats):
 <p class="dim">إحصائيات آخر دورة: %(cand)s مرشح في الفيد، %(passed)s عدّوا بوابة العربي.</p>
 </main>
 <footer class="bottom"><div class="wrap"><p><a href="./">الصفحة الرئيسية</a></p></div></footer>
+
+<section data-ow-sub="end" class="ow-subscribe" dir="rtl" style="margin:40px 0 0;padding:34px 22px 30px;background:#14161A;border:1px solid rgba(255,255,255,.16);border-radius:20px;text-align:center">
+  <p style="margin:0 0 10px;font-size:14px;font-weight:800;letter-spacing:1px;color:#F5C451">قناة على يوتيوب</p>
+  <p style="margin:0 0 12px;font-size:27px;line-height:1.3;font-weight:900;color:#fff" data-ow-sub-name>قناة من قنواتنا</p>
+  <p style="margin:0 0 22px;font-size:17px;line-height:1.7;color:#E8EEF2">قناة من قنواتنا على يوتيوب، بتتغير كل زيارة.</p>
+  <p style="margin:0"><a data-ow-sub-rand href="/go/sub/ulumbasitascience/" rel="noopener" style="display:block;max-width:560px;margin:0 auto;background:#E02B20;color:#fff;font-size:19px;font-weight:900;padding:18px 24px;border-radius:14px;text-decoration:none">اشترك في القناة على يوتيوب</a></p>
+</section>
+<script src="/i18n.js" defer></script>
+<script src="/ow-rand.js" defer></script>
 </body></html>
 """ % {"brand": BRAND, "base": BASE,
        "cand": esc(str((stats or {}).get("candidates_in"))),

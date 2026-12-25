@@ -16,7 +16,7 @@
   /* 26 Dec: الضغطة كانت بتضيع — اللينك كان رايح يوتيوب مباشرة من غير ما تتعدّ.
      القناة اللي ليها صفحة /go/sub/<slug>/ بتتحوّل عليها (بتعدّ الضغطة وتودّي يوتيوب
      في نفس اللحظة)؛ اللي ملهاش صفحة بيفضل على اللينك المباشر. */
-  var SUB_SLUG = {"UCGavIILx-JwoBVChQlQ4MtA":"ulumbasitascience","UCg4XKiWq6ejDjoOROp4GXEA":"el-mundo-del-futuro","UCKvRK5kjgwOeOmotrvCTLWg":"le-monde-du-futur","UC8IczfO4iR8ExdMYZdBfz2A":"die-welt-der-zukunft","UCho-X62KTMBjgv2keEHR2yg":"gelecegin-dunyasi","UCLhKW7lh5FMIum6b0m42J3g":"cairo-online","UC9N-Y8PuoMHx-WWiqXTM_OQ":"alaamaqar","UCDGHOxXXxwI5JV9GCOWjd4Q":"atlaswaterar","UCAyeLRExaX0own-DoW4llLw":"lemazanansa","UC-IX8wHjWiMW32Fi5Qklj7Q":"sharhbebasata"};
+  var SUB_SLUG = {"UCGavIILx-JwoBVChQlQ4MtA":"ulumbasitascience","UCg4XKiWq6ejDjoOROp4GXEA":"el-mundo-del-futuro","UCKvRK5kjgwOeOmotrvCTLWg":"le-monde-du-futur","UC8IczfO4iR8ExdMYZdBfz2A":"die-welt-der-zukunft","UCho-X62KTMBjgv2keEHR2yg":"gelecegin-dunyasi","UCLhKW7lh5FMIum6b0m42J3g":"cairo-online","UC9N-Y8PuoMHx-WWiqXTM_OQ":"alaamaqar","UCDGHOxXXxwI5JV9GCOWjd4Q":"atlaswaterar","UCAyeLRExaX0own-DoW4llLw":"lemazanansa","UC-IX8wHjWiMW32Fi5Qklj7Q":"sharhbebasata","UCUljN7NrnkK9OjHUHhxjj5Q":"architectureengineer","UCcz4HpFQbDJs8GY3yHzL-xw":"tarikhhikaya","UCu8KZUiwuY6AJrmKolysF7w":"ghumoodwaloghz","UCXpSGa-aMtJcBcqUthHWm2w":"hekayatalnojoom","UCU4RDytMW1I-sW8hX7B9zNg":"alamalhayawanbilarabi","UCR31my52W1u6EO8yaQu4o6g":"englishbelarabiyy","UC9tRFSF5RYQRNxKRxhn0xTQ":"mostaqbal3alam","UC2NlKF0lTfjAIiQt0AsDnPQ":"alamalquloob"};
   function apply(c) {
     var u = c.url || ('https://www.youtube.com/channel/' + c.id);
     var slug = SUB_SLUG[c.id];
