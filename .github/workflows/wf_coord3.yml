@@ -1,0 +1,46 @@
+# ownership transfers to the 3-channel agent + the P-012 correction
+name: coordination lines v3
+on:
+  push:
+    paths:
+      - '.github/workflows/wf_coord3.yml'
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  lines:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Append the lines
+        run: |
+          set -uo pipefail
+          add() {
+            if grep -q "$3" "$1" 2>/dev/null; then echo "skip $1 ($3 present)"; return 0; fi
+            printf '%s\n' "$2" >> "$1"; echo "appended $1"
+          }
+          add coordination/OWNERSHIP.md '| REPO-10 | sharh-bebasata (project site) | https://msalah3003-blip.github.io/sharh-bebasata/ | agent-01MAP51EY48N61DF7RB7W1BGC4 | 2026-12-25 | [ريبو] · نقل ملكية بقرار main — صفحة القناة، محتوى حقيقي بمصادر (٣٣٥ كلمة) |' 'TRANSFER-sharh-bebasata-3ch'
+          add coordination/OWNERSHIP.md '| REPO-08 | simple-science (project site) | https://msalah3003-blip.github.io/simple-science/ | agent-01MAP51EY48N61DF7RB7W1BGC4 | 2026-12-25 | [ريبو] · نقل ملكية بقرار main — صفحة القناة |' 'TRANSFER-simple-science-3ch'
+          add coordination/OWNERSHIP.md '| REPO-11 | oneworld-explained (project site) | https://msalah3003-blip.github.io/oneworld-explained/ | agent-01MAP51EY48N61DF7RB7W1BGC4 | 2026-12-25 | [ريبو] · نقل ملكية بقرار main — صفحة القناة |' 'TRANSFER-oneworld-explained-3ch'
+          add coordination/PROBLEMS.md '| P-013 | تصحيح P-012: sharh-bebasata خرجت من قايمة الخمسة الرقيقة — الصفحة بقت ٣٣٥ كلمة (كانت ٧٥) بتاريخ 2026-12-25. الفاضل: simple-explainers ٩٤ · brands ١٠٧ · thikaa ٢٧٩ · laab ٣٣٣ | محتوى | مفتوح | قياس main 16:28 |' 'P-013'
+          git --no-pager diff --stat
+      - name: Commit and push
+        run: |
+          set -uo pipefail
+          git config user.name "ala-ras-kol-daqiqa"
+          git config user.email "actions@users.noreply.github.com"
+          git add -A coordination
+          if git diff --cached --quiet; then echo "nothing staged"; exit 0; fi
+          git commit -m "[news-property][coordination] REPO-08/10/11 to the 3-channel agent + P-013 correction of P-012"
+          for i in $(seq 1 12); do
+            git fetch -q origin main
+            if git rebase origin/main >/dev/null 2>&1; then
+              if git push origin HEAD:main; then echo "pushed on attempt $i"; git log -1 --format='%H %s'; exit 0; fi
+            else
+              git rebase --abort >/dev/null 2>&1 || true
+            fi
+            sleep 10
+          done
+          echo "::error::push failed after 12 attempts"; exit 1
