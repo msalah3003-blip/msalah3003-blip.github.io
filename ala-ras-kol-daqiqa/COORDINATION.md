@@ -1109,3 +1109,5 @@ generation path are theirs to take; what is not on the table is a second player.
 | ٣٧ | 18:08 | خلص | بناء | دفعة: [agent-01MAKR9BW09Y6H8TRE90CTY7HQ][news-property] CYC15: صفحات وطبقات البناء بعد الخبر (2/2) | ala-ras-kol-daqiqa/ · ala-ras-build/ | 6bef36922c · ref=ok |
 | ٣٨ | 18:10 | خلص | بناء | نشر: مصر تدين عبور «الدعم السريع» من إثيوبيا وتطلب مجلس الأمن | editorial/egypt-…json · 3 صور · صفحة · كارت · سايتمابات | 8648ccebd5 · curl صفحة الخبر 200 · 35424 بايت · العنوان على الصفحة · sitemap 97 loc · news-sitemap 60 url · og 200 · share 200 |
 | ٣٩ | 18:10 | خلص | بناء | إصلاح بوّابة: verify_site كانت بتحل اللينك المطلق /properties/ على فولدر الموقع بدل جذر الريبو | tools/verify_site.py | 8648ccebd5 · verify_site محلي: 100 صفحة · 0 مشكلة |
+| ٤٠ | 19:04 | يبدأ | بناء | جولة نشر: تجميع · بوّابات · رسم · طبقات · فحص | editorial/ · site/ | منتظر التحقق |
+| ٤١ | 19:04 | يبدأ | بناء | جولة نشر: تجميع · بوّابات · رسم · طبقات · فحص | editorial/ · site/ | منتظر التحقق |
