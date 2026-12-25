@@ -1,0 +1,56 @@
+# first feed->page conversion: ChatGPT identity swap, with its panel images
+name: page chatgpt identity
+on:
+  push:
+    paths:
+      - '.github/workflows/wf_chatgpt.yml'
+  workflow_dispatch:
+permissions:
+  contents: write
+  actions: write
+jobs:
+  make:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Write the record, the panel copies and the credits entry
+        run: python3 .github/make_chatgpt_identity.py
+      - name: Commit
+        run: |
+          set -euo pipefail
+          git config user.name "ala-ras-kol-daqiqa"
+          git config user.email "actions@users.noreply.github.com"
+          git add ala-ras-build/editorial/chatgpt-claims-therapist-identity-swap.json \
+                  ala-ras-kol-daqiqa/img/chatgpt-claims-therapist-identity-swap-1200.webp \
+                  ala-ras-kol-daqiqa/img/chatgpt-claims-therapist-identity-swap-800.webp \
+                  ala-ras-kol-daqiqa/img/chatgpt-claims-therapist-identity-swap-400.webp \
+                  ala-ras-kol-daqiqa/img/credits.json
+          if git diff --cached --quiet; then echo "nothing to commit"; exit 0; fi
+          git commit -m "[news-property][news-property] page: ChatGPT identity swap (feed to page, first one)"
+          pushed=no
+          for i in 1 2 3 4 5; do
+            git fetch origin main
+            git rebase origin/main || { git rebase --abort || true; sleep 5; continue; }
+            if git push origin HEAD:main; then pushed=yes; break; fi
+            sleep 8
+          done
+          [ "$pushed" = "yes" ] || { echo "::error::push failed"; exit 1; }
+          git log -1 --format='%H %s'
+      - name: Dispatch the build
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -e
+          sleep 5
+          curl -sS -X POST -H "Authorization: Bearer $GH_TOKEN" -H "Accept: application/vnd.github+json" \
+            "https://api.github.com/repos/${{ github.repository }}/actions/workflows/ala-ras-kol-daqiqa.yml/dispatches" \
+            -d '{"ref":"main"}' -w "\nbuild dispatch %{http_code}\n"
+      - name: Wait, then dispatch the deploy
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -e
+          sleep 280
+          curl -sS -X POST -H "Authorization: Bearer $GH_TOKEN" -H "Accept: application/vnd.github+json" \
+            "https://api.github.com/repos/${{ github.repository }}/actions/workflows/pages.yml/dispatches" \
+            -d '{"ref":"main"}' -w "\npages dispatch %{http_code}\n"
