@@ -948,3 +948,34 @@ text — or they do not come back. Any one of the five landing alone is a defect
 with no function, a slot with no loader is an empty box, and live ads with a privacy page that says none is a
 false statement. The `adslot guard` in `gen.py` blocks the two mechanical cases; tying the loader to the same
 two flags blocks the third.*
+
+## ٢٤) الصوت: الموجز اليومي لخط واحد، ومشغّل واحد على الرئيسية (2026-12-25، 11:15)
+
+**قرار main، بعد ما لقى مشغّلين للموجز على الرئيسية في نفس الصباح.**
+
+**القاعدة:**
+- **الموجز الصوتي اليومي (الرئيسية): بتاع خط التاني.** واحد في اليوم، مشغّل واحد، ومحدش تاني ينتج موجز تاني.
+  ملف الموجز بيقعد في `audio/daily-brief-YYYY-MM-DD.mp3`، والماركب بتاعهم في `data/bulletins.json` +
+  `bulletin_block()` في `render_design.py`.
+- **صوت المقالات (جوه صفحة المقالة): بتاعنا.** المشغّلات الحالية على تلات مقالات بس، والملفات بأسماء الـslug:
+  `audio/telda-pay.mp3` (210 ثانية) لـ`telda-pay-android-offline-payments` ·
+  `audio/manchester-united.mp3` (207) لـ`manchester-united-relegation-broadcast-cost` ·
+  `audio/korea-customs.mp3` (241) لـ`korea-customs-ai-hack-860000-travelers`. الخط التاني ما يضيفش صوت مقالات.
+- **الفيد:** حلقة الموجز بس. قراءات المقالات مش بتدخل الفيد في المرحلة دي (قرار main، في ملاحظة التركيب).
+
+**اللي اتعمل النهاردة:** مشغّل الموجز اللي كنت لازقه على الرئيسية اتشال، والملف `audio/daily-brief-2026-12-25.mp3`
+بيفضل في الريبو. مشغّلات المقالات التلاتة زي ما هي. وفي مشغّل الخط التاني: `preload` اتغيّر من `none` لـ`metadata`
+عشان المدة تبان قبل التشغيل (كان بيعرض «0:00 / 0:00» لحد ما الملف يتحمّل).
+
+**لو عايزين صوت المنصة للموجز:** النص ومسار التوليد موجودين في `audio/` وفي ملاحظة التركيب — قرارهم،
+بس مش مشغّل تاني على نفس الصفحة.
+
+*Main's decision, made after two daily-brief players turned up on the home page in one morning. The daily audio
+brief belongs to the other line: one a day, one player, and nobody else produces a second one; its file is
+`audio/daily-brief-YYYY-MM-DD.mp3` and its markup is their `data/bulletins.json` + `bulletin_block()`. Article
+audio belongs to this line and lives on the three article pages only, named by slug — `telda-pay.mp3` (210s),
+`manchester-united.mp3` (207s), `korea-customs.mp3` (241s) — and the other line does not add article audio. The
+feed carries the brief only. Today: my front-page brief player was removed (the mp3 stays in `audio/`), the three
+article players are untouched, and their player's `preload` went from `none` to `metadata` so the reader sees the
+real length instead of «0:00 / 0:00». If they want the platform voice for the brief, the script and the
+generation path are theirs to take; what is not on the table is a second player.*

@@ -2639,6 +2639,45 @@ def cmd_build(args):
                 print("   ", _b)
             raise SystemExit("بناء مرفوض: البوبندر ممنوع بقرار main (24 ديسمبر) — شيله من render_design.py")
 
+    # بوابة المشاركة (2026-12-25، main): شريط المشاركة كان في الماركب على ١٢٦ صفحة ومن وراه ولا حاجة.
+    # أي صفحة فيها [data-share] ومن غير ala-share.js على نفس الصفحة = زر ميت للقارئ. البناء يرفض.
+    _sh_bad = []
+    _sh_n = 0
+    for _root, _dirs, _files in os.walk(site_dir):
+        for _f in _files:
+            if not _f.endswith(".html"):
+                continue
+            _fp = os.path.join(_root, _f)
+            try:
+                _h = open(_fp, encoding="utf-8", errors="ignore").read()
+            except OSError:
+                continue
+            if "data-share" not in _h:
+                continue
+            _sh_n += 1
+            if "ala-share.js" not in _h:
+                _sh_bad.append(os.path.relpath(_fp, site_dir))
+    print("share guard: %d صفحة فيها شريط مشاركة، %d منها من غير سكربت" % (_sh_n, len(_sh_bad)))
+    if _sh_bad:
+        for _b in sorted(_sh_bad)[:10]:
+            print("   ", _b)
+        raise SystemExit("بناء مرفوض: شريط مشاركة من غير ala-share.js — أزرار ميتة للقارئ.")
+
+    # كروت المشاركة: img/share/<slug>.jpg (١٠٨٠×١٣٥٠) و<slug>-1200x630.jpg. الشيت بيعرضها، ولو
+    # مش موجودة المعاينة والتحميل بيرجّعوا 404 — نفس عائلة الصندوق الفاضي. الخطوة بتتخطى بصوت عالي
+    # لو Pillow مش موجودة على الـrunner، والكروت المكومتة بتفضل شغالة.
+    _mk = os.path.join(HERE, "tools", "make-share-cards.py")
+    if os.path.exists(_mk):
+        try:
+            import subprocess as _sp
+            _r = _sp.run([sys.executable, _mk, "--site", site_dir, "--out", os.path.join(site_dir, "img", "share")],
+                         capture_output=True, text=True, timeout=900)
+            _tail = [x for x in (_r.stdout or "").strip().split("\n") if x][-1:] or [""]
+            print("share cards: %s" % (_tail[0][:120] if _r.returncode == 0 else
+                                       "FAILED rc=%d %s" % (_r.returncode, (_r.stderr or "")[-160:])))
+        except Exception as _e:  # noqa: BLE001
+            print("share cards: تعذّر التوليد —", str(_e)[:120])
+
     # بوابة «مصدر واحد لكل صفحة» (2026-12-25، التحسين اليومي): صفحة نصية ليها مصدرين = تعديل على
     # واحد منهم بيعدّي أخضر وما بيوصلش للقارئ (حصل مع terms.html: src/pages/terms.html.json كان ميت
     # وbuild_seo --compose بيغطي عليه في نفس البناء). البوابة بتقارن عناوين الصفحة المخدومة بعناوين

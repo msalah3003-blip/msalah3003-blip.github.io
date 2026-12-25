@@ -161,7 +161,8 @@ def head(prefix, title, desc, ld=None, extra=''):
     # (ADSENSE_LOADER + ADSENSE_SERVING_OK)، يعني مع مسار الخدمة في نفس الدفعة، مش لوحده.
     _ldr = (f'<script async crossorigin="anonymous" src="{ADSENSE_LOADER}?client={ADSENSE_CLIENT}"></script>'
             if adsense_live() else '')
-    add = ('<meta content="#f8f5ee" name="theme-color"/>' + _ldr
+    add = ('<meta content="#f8f5ee" name="theme-color"/>'
+           f'<link href="{prefix}ala-share.css" rel="stylesheet"/>' + _ldr
            + f'<link as="font" crossorigin="" href="{prefix}fonts/naskh-ar-400.woff2" rel="preload" type="font/woff2"/>'
            f'<link href="{prefix}ala-extra.css" rel="stylesheet"/>' + extra)
     return R.head(prefix, title, desc, ld, add)
@@ -244,7 +245,8 @@ def footer(prefix, present=None):
             f'<script src="{prefix}motion.js" defer></script>'
             + (SOCIAL_TAG if (ADS_ON and not SENSITIVE_PAGE) else '')
             + f'<script data-goatcounter="https://alasrkol-daqiqa.goatcounter.com/count"'
-            f' async src="//gc.zgo.at/count.js"></script></body></html>')
+            f' async src="//gc.zgo.at/count.js"></script>'
+            f'<script src="{prefix}ala-share.js" defer></script></body></html>')
 
 
 # ------------------------------------------------------------------ pictures
@@ -460,7 +462,7 @@ def bulletin_block(prefix=''):
     return ('<section class="band tight bulletin"><div class="wrap"><div class="bcard">'
             '<div class="btop"><span class="bkick">ملخص صوتي</span>'
             '<h2>%s</h2><span class="bmeta">%s · %s</span></div>'
-            '<audio controls preload="none" src="%s%s"></audio>'
+            '<audio controls preload="metadata" src="%s%s"></audio>'
             '<details class="btrans"><summary>النص المكتوب للملخص</summary>%s</details>'
             '</div></div></section>') % (
         esc(b.get('title') or 'ملخص اليوم'),
@@ -519,8 +521,9 @@ def home_page(site, stories):
     side = rest[:4]
     latest = rest[:3]
     with_angle = next((a for a in stories if a.get('angle')), None)
-    body = [bulletin_block(prefix), cover(lead, prefix, site)]
-    body.append(coverlines(side, prefix))
+    # 2026-12-25 (main): الموجز اليومي الصوتي لخط تاني — مشغّل واحد على الرئيسية، وهو بتاعهم.
+    # مشغّلنا اتشال من الرئيسية، وملف audio/daily-brief-…mp3 بيفضل، ومشغّلات المقالات زي ما هي.
+    body = [bulletin_block(prefix), cover(lead, prefix, site), coverlines(side, prefix)]
     body.append('<section class="band tight"><div class="wrap">'
                 + sechead('أحدث الصفحات', 'search.html', 'بحث في الموقع')
                 + card_grid(latest, prefix, site) + '</div></section>')
@@ -647,7 +650,7 @@ def article_page(site, a, stories):
         _src = esc(_m['file'])
         _w = _m.get('widths') or [400, 800, 1200]
         _base = _m['file'].rsplit('-', 1)[0]
-        _srcset = ', '.join(f'{prefix}{_base}-{w}.webp {w}w' for w in _w)
+        _srcset = ', '.join(f'{_base}-{w}.webp {w}w' for w in _w)
         body_media = ('<figure class="bodyfig">'
                       f'<img src="{prefix}{_src}" srcset="{_srcset}" '
                       f'sizes="(max-width:760px) 100vw, 720px" width="{_w[-1]}" height="{(int(_w[-1])*2)//3}" '

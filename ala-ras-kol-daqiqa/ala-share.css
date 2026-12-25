@@ -1,0 +1,52 @@
+/* على رأس كل دقيقة — طبقة المشاركة.
+   بتتسند على متغيرات نظام التصميم نفسه (--paper، --ink، --accent، --ui، --d، --e1)
+   فما بتضيفش لون ولا خط جديد. الفاتح والغامق بيشتغلوا من غير أي كود زيادة. */
+
+.sharebar{position:relative}
+
+/* زر واتساب هو أول زر وبياخد وزن أعلى: هو الطريق اللي المصري بيشارك بيه. */
+.sharebar .sbtn[data-share="wa"]{
+  border-color:var(--ink);color:var(--paper);background:var(--ink);
+  font-weight:600;
+}
+.sharebar .sbtn[data-share="wa"]:hover{background:var(--accent);border-color:var(--accent);color:var(--paper)}
+.sharebar .sbtn{text-decoration:none;transition:background var(--d) var(--e1),border-color var(--d) var(--e1),color var(--d) var(--e1)}
+.sharebar .sbtn[data-share="card"]::after{content:"↓";font-family:var(--ui);font-size:12px;margin-inline-start:2px}
+
+/* شيت المشاركة: بيتفتح على الموبايل من أي زر. على الديسكتوب الأزرار بتعمل شغلها مباشرة. */
+.ashare{position:fixed;inset:0;z-index:120;display:none}
+.ashare.on{display:block}
+.ashare .scrim{position:absolute;inset:0;background:rgba(12,10,7,.56);
+  opacity:0;transition:opacity var(--d) var(--e1)}
+.ashare.on .scrim{opacity:1}
+.ashare .sheet{position:absolute;inset-inline:0;bottom:0;background:var(--paper);
+  border-top:1px solid var(--rule);padding:14px var(--gut) calc(18px + env(safe-area-inset-bottom));
+  transform:translateY(14px);opacity:0;transition:transform var(--d) var(--e1),opacity var(--d) var(--e1)}
+.ashare.on .sheet{transform:none;opacity:1}
+.ashare .h{display:flex;align-items:center;gap:10px;margin-bottom:12px}
+.ashare .h .k{font-family:var(--ui);font-size:11px;letter-spacing:.14em;color:var(--muted);text-transform:uppercase}
+.ashare .h .x{margin-inline-start:auto;border:1px solid var(--rule);background:none;color:var(--ink);
+  font-family:var(--ui);font-size:12px;padding:6px 10px;border-radius:999px;cursor:pointer}
+.ashare .prev{display:flex;gap:12px;align-items:center;padding:10px;border:1px solid var(--rule);
+  background:var(--paper-2);margin-bottom:14px}
+.ashare .prev img{width:78px;height:98px;object-fit:cover;border:1px solid var(--rule)}
+.ashare .prev p{margin:0;font-family:var(--ui);font-size:12.5px;line-height:1.5;color:var(--ink-2);
+  display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.ashare .row{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.ashare .row a,.ashare .row button{display:flex;flex-direction:column;align-items:center;gap:7px;
+  padding:12px 6px;border:1px solid var(--rule);background:var(--paper);color:var(--ink);
+  font-family:var(--ui);font-size:11.5px;line-height:1.2;text-align:center;text-decoration:none;cursor:pointer}
+.ashare .row a:active,.ashare .row button:active{background:var(--paper-3)}
+.ashare .row .ic{font-family:var(--ui);font-size:15px;line-height:1}
+.ashare .row [data-share="wa"]{grid-column:span 3;flex-direction:row;justify-content:center;gap:10px;
+  background:var(--ink);color:var(--paper);border-color:var(--ink);font-size:13px;font-weight:600;padding:13px}
+.ashare .row [data-share="wa"] .ic{font-size:16px}
+.ashare .tip{margin:12px 0 0;font-family:var(--ui);font-size:11px;color:var(--muted);line-height:1.6}
+
+/* على الديسكتوب الشيت ما بيفتحش: الأزرار بتفتح النافذة أو تنسخ على طول. */
+@media (min-width:721px){.ashare{display:none!important}}
+
+@media (prefers-reduced-motion:reduce){
+  .ashare .scrim,.ashare .sheet,.sharebar .sbtn{transition:none}
+  .ashare.on .sheet{transform:none}
+}
