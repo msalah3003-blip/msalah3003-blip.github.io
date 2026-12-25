@@ -50,7 +50,19 @@ def i18n_tag():
 
 
 d = json.load(open(FEED, encoding='utf-8'))
-rows = d['properties']['rows']
+_PJ = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', 'empire-app', 'tools', 'properties.json')
+_rows = json.load(open(_PJ, encoding='utf-8'))['properties']
+try:
+    _feed = {r.get('slug'): r for r in d['properties']['rows']}
+except KeyError:
+    _feed = {}
+rows = []
+for _r in _rows:
+    _r = dict(_r)
+    _f = _feed.get(_r.get('slug')) or {}
+    _r['topics'] = _f.get('topics') or []
+    _r['topic_count'] = _f.get('topic_count')
+    rows.append(_r)
 BLOCKED = (d.get('dupcheck') or {}).get('blocked_list') or []
 
 
@@ -85,7 +97,7 @@ for r in rows:
         r["topic_count"] = max(0, (r.get("topic_count") or 0) - (len(tp) - len(keep)))
 
 gen = d.get('generated_at', '')
-note_props = d['properties'].get('note', '')
+note_props = (d.get('properties') or {}).get('note', '')
 e = html.escape
 
 CSS_TEXT = """/* فهرس المواقع · عالم واحد */
@@ -142,7 +154,7 @@ TITLES = {'sites': 'مواقع', 'blogs': 'مدونات', 'video': 'قنوات �
 def card(r):
     name = ltr(r.get('name') or r.get('slug'))
     url = e(r.get('url') or '')
-    subj = ltr(DESC_AR.get(r.get('slug')) or DESC_AR_URL.get((r.get('url') or '').rstrip('/')) or r.get('subject') or '') or 'لم يُكتب وصف بعد'
+    subj = ltr(r.get('subject_ar') or DESC_AR.get(r.get('slug')) or DESC_AR_URL.get((r.get('url') or '').rstrip('/')) or r.get('subject') or '') or 'لم يُكتب وصف بعد'
     lang = e(r.get('language') or '')
     n = r.get('topic_count')
     topics = r.get('topics') or []
