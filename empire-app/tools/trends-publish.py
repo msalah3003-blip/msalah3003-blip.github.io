@@ -356,6 +356,42 @@ def enrich(payload):
         it["page_exists"] = bool(page)
         it["page_slug"] = page
         it["page_url"] = ("https://msalah3003-blip.github.io/ala-ras-kol-daqiqa/%s/" % page) if page else None
+    # --- which candidates are ready to be built, and why the rest are not -----------------------------
+    # 25 Dec: the feed carried 47 stories and one of them had a page. The site line asked for an order
+    # to work in and a reason per row, so the reason is measured from facts the engine already holds -
+    # never guessed: its own duplicate verdict, whether the estate has a property for the story, the
+    # story's age against FRESH_HOURS, and how many outlets carry it.
+    def why_not(it):
+        if ((it.get("dupcheck") or {}).get("verdict") or "").upper() == "CHECK":
+            return "duplicate-check"
+        if it.get("needs_new_site"):
+            return "no-property"
+        age = it.get("story_age_hours")
+        if age is not None and age > FRESH_HOURS:
+            return "old"
+        if int(it.get("outlet_count") or 0) <= 1:
+            return "single-source"
+        return "ready"
+
+    for it in items:
+        it["why_not"] = why_not(it)
+
+    def rank_key(it):
+        return (0 if it.get("why_not") == "ready" else 1,
+                -(float(it.get("score") or 0)),
+                -(int(it.get("outlet_count") or 0)),
+                it.get("story_age_hours") if it.get("story_age_hours") is not None else 0.0)
+
+    open_candidates = sorted((i for i in items if not i.get("page_exists")), key=rank_key)
+    for n, it in enumerate(open_candidates, 1):
+        it["candidate_rank"] = n
+    for it in items:
+        if it.get("page_exists"):
+            it["candidate_rank"] = None
+    why_counts = {}
+    for it in items:
+        why_counts[it["why_not"]] = why_counts.get(it["why_not"], 0) + 1
+
     page_counts = {
         "on_site": sum(1 for i in items if i.get("page_exists")),
         "candidates": sum(1 for i in items if not i.get("page_exists")),
@@ -395,6 +431,8 @@ def enrich(payload):
         "status_counts": counts,
         "ledger_topics": len(ledger),
         "pages": page_counts,
+        "candidates": {"ready": why_counts.get("ready", 0), "open": len(open_candidates),
+                       "why_not": why_counts},
     }
     payload["feed_enrichment"] = summary
     print("enriched %(items)d items: published_at %(with_published_at)d, story_first_seen "
