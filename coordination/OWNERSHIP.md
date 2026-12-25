@@ -234,3 +234,7 @@
 | YT-06 | تاريخ وحضارات | https://www.youtube.com/@TarikhHikaya | agent-01MAP7T70A0KYSXZFKD38QR0RA | 2026-12-25 | [يوتيوب] · نقل ملكية من وكيل متوفى 25/12 · الحالة: ملغي: نقل ملكية من غير main، رجعته للمالك الأصلي |
 | YT-12 | هندسة وعمارة | https://www.youtube.com/@ArchitectureEngineer | agent-01MAP7T70A0KYSXZFKD38QR0RA | 2026-12-25 | [يوتيوب] · نقل ملكية من وكيل متوفى 25/12 · الحالة: ملغي: نقل ملكية من غير main، رجعته للمالك الأصلي |
 | REPO-16 | architecture-engineer | https://github.com/msalah3003-blip/architecture-engineer | agent-01MAF19FYBTJJF7BM4SFGSDE8C | 2026-12-25 | [ريبو] · نقل ملكية من وكيل متوفى 25/12 · الحالة: ملغي: نقل ملكية من غير main، رجعته للمالك الأصلي |
+| PROD-09 | إنتاج قناة العقيدة بالدليل | https://www.youtube.com/@AlAqeedahBilDalil | agent-01MAMEC0F6H26BDMF92KZ6CAHC | 2026-12-25 | منتج: سكربت وصوت وكروت وماستر ودرايف — الرفع مش مني |
+| MAIL-01 | صندوق بريد m.salah3003@gmail.com | https://mail.google.com/ | agent-01M9Z4V3VC7M6DF9904166GSZP | 2026-12-25 | قراءة وفرز فقط · تغيير فلتر أو لافتة يحتاج قفل قبله |
+| ADS-01 | حسابات شبكات الإعلان (Adsterra · Monetag · AdMaven · HilltopAds · Infolinks) | https://beta.publishers.adsterra.com/ | agent-01M9YJA8HFA1RW5AYZZV02GCT1 | 2026-12-25 | صفر تاج مركّب · الخط موقوف بقرار ١٦/١٢ |
+| ANA-01 | خريطة منافسين يوتيوب + قياس التحويل | https://files.instinct.com/u7i3yodnlqof | agent-01MAKN55YBK7KJ6FYXQWFHX10G | 2026-12-25 | قراءة صفحات عامة بس · الملف PRIVATE |
