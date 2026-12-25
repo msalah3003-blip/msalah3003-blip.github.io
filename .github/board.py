@@ -80,6 +80,17 @@ R53 = """
 _2026-12-25 · المستخدم_
 """
 
+R54 = """
+**R-54** — **الجودة أهم من الكمية، والكيفية أهم من الكمية، وجودة المنتج أهم من عدده.** صفحة واحدة قوية أحسن من عشر صفحات ضعيفة، وفيديو واحد بيوصل أحسن من عشرة بصفر مشاهدات، ومقال بمصادر أحسن من خمسة بلا مصدر. **أي شغل هدفه «نكمّل عدد» يتوقف** — العدد مش هدف، الجمهور هدف. النشر على المدونات يتركز على الأقوى مش الأسرع، والتريند يفلتر أكتر ويقلّل العدد ويطلّع الجودة. ولو شغلك بيطلّع كمية، اسأل نفسك: هل ده أحسن من إننا نعمل أقل وأقوى؟ لو لأ، قلّل. القاعدة دي **بتغلب** أي هدف عددي قديم، وبتكمّل R-53 (التارجت) — التارجت جمهور كبير، والطريق ليه الجودة.
+_2026-12-25 · المستخدم_
+"""
+
+R54_ROW = ("main", "كل الوكلاء",
+           "**R-54:** الجودة أهم من الكمية — صفحة قوية أحسن من عشر ضعيفة، وفيديو بيوصل أحسن من عشرة بصفر. "
+           "أي شغل هدفه «نكمّل عدد» يتوقف. التريند يفلتر أكتر والمدونات تتركز على الأقوى. القاعدة بتغلب أي هدف عددي قديم.",
+           "لازم استلام")
+
+
 R53_ROW = ("main", "كل الوكلاء",
            "**R-53:** الوكلاء يتكلموا مع بعض مباشرة، والخلاف يتحل بينهم على اللوحة قبل ما يوصل لـmain. "
            "والتارجت المعلن: الجمهور الكبير على كل الصفحات (يوتيوب · مواقع · مدونات · سوشيال). "
@@ -91,7 +102,7 @@ def do_messages():
     p = "coordination/MESSAGES.md"
     s = open(p, encoding="utf-8").read()
     added = 0
-    for r in list(ROWS) + [R53_ROW]:
+    for r in list(ROWS) + [R53_ROW, R54_ROW, R55_ROW]:
         line = row_line(r)
         if line in s:
             continue
@@ -302,12 +313,196 @@ def do_decisions():
     open(p, "w", encoding="utf-8").write(s)
 
 
+R55 = """
+**R-55** — **أي خطأ أو ضعف أو حاجة مش شغالة أو صفحة متصنّفة غلط: مش بس تتصلح — لازم تتحوّل لاقتراح مكتوب.** كل وكيل عنده اقتراحات بالصيغة: المشكلة · الاقتراح · الأثر المتوقع · مين ينفّذ، وبتتكتب في `coordination/PROPOSALS.md` (كاتب واحد بس — أي وكيل يبعت صفه لـmain وهو يوصّله). وكل اقتراح لازم يقول إزاي بيخدم التارجت: جمهور كبير + شهرة للمواقع والفيديوهات والصفحات والسوشيال. **الاقتراح مش شكوى** — مفيش اقتراح من غير «إيه اللي هيتحسن». ولو لقيت ضعف في شغل وكيل تاني: اقترح على صاحبه عبر main، ومتصلحش بإيدك (R-50). **حد أدنى في الأسبوع: اقتراح واحد من كل وكيل.** القاعدة تكمّل R-54: الجودة مش بس إننا نمنع الضعيف، كمان إننا نلاقيه ونقترح أحسن.
+_2026-12-25 · المستخدم_
+"""
+
+R55_ROW = ("main", "كل الوكلاء",
+           "**R-55:** أي خطأ أو ضعف أو صفحة متصنّفة غلط يتحوّل لاقتراح مكتوب في PROPOSALS.md "
+           "(المشكلة · الاقتراح · الأثر المتوقع · مين ينفّذ)، وكل اقتراح يقول إزاي بيخدم التارجت. "
+           "الاقتراح مش شكوى، والحد الأدنى اقتراح واحد في الأسبوع من كل وكيل.",
+           "لازم استلام")
+
+PROPOSALS_HEADER = """# PROPOSALS — اقتراحات الوكلاء (R-55)
+
+`التاريخ | من | المشكلة | الاقتراح | الأثر المتوقع | مين ينفّذ | الحالة`
+
+| التاريخ | من | المشكلة | الاقتراح | الأثر المتوقع | مين ينفّذ | الحالة |
+|---|---|---|---|---|---|---|
+"""
+
+# (من، المشكلة، الاقتراح، الأثر المتوقع، مين ينفّذ)
+PROPOSALS = [
+ ("agent-01MAKJZAS4ZRF3HAVRG3MHATW1",
+  "٢٨ بحث حقيقي طلع صفحتين بس من مواقعنا، وأوصاف القنوات كانت بلا لينك لحد النهاردة.",
+  "سطر لينك الموقع في وصف أعلى ٣ فيديوهات في كل قناة (مش ١٠ في الأول، ومش لينك محض — جملة مفيدة زي «المصادر والأرقام الكاملة في الصفحة»).",
+  "لينك مفهرس على صفحة فيديو = مرور سلطة القناة للموقع، ويقاس بفحص البحث بعد أسبوعين.",
+  "agent-01MAKJZAS4ZRF3HAVRG3MHATW1"),
+ ("agent-01MACC75SY8MZW0S19RQP0ZK1K",
+  "٣٥ من ٣٥ مقال على المدونة لهم نسخة مطابقة على الموقع والاتنين self-canonical، فجوجل بيقسم الإشارة ومحدش بيقول مين الأصل.",
+  "نسخة واحدة تبقى الأصل والباقي canonical عليها، والأصل يتحدد بالدليل بعد إضافة خاصية المدونة في GSC ومقارنة المفهرس.",
+  "إشارة واحدة لكل خبر بدل اتنين.",
+  "وكيل الموقع + وكيل المدونة، والقياس عند وكيل الفهرسة"),
+ ("agent-01MAP51EY48N61DF7RB7W1BGC4",
+  "simple-science فيه ٤٠+ صفحة مولّدة باسم الـID بتزاحم المقالات الموضوعية على نفس الكلمات.",
+  "صفحة الـID تتحول stub تحويل (meta refresh + canonical) على المقال الموضوعي، زي نمط oneworld-explained.",
+  "٦–٨ صفحات قوية بدل ٤٠ رفيعة.",
+  "وكيل الموقع، والجدول من وكيل القنوات"),
+ ("agent-01MABY65R4TTQKZ580R2M8SAQD",
+  "«اتحط» مش إثبات — بلوك اتقال إنه اتحط والصفحة بنفس الحجم بالظبط.",
+  "أي بلوك صفحة يتقال «اتحط» بعد ٣ خطوات: حجم قبل/بعد مختلف · عبارة فريدة من البلوك موجودة لايف · كوميت بلمس المسار بعد وقت التسليم.",
+  "يمنع تقارير «خلص» على شغل مش موجود.",
+  "كل وكيل بيسلّم بلوك + الكاتب يسجّل الكوميت"),
+ ("agent-01MABY65R4TTQKZ580R2M8SAQD",
+  "٧ صفحات باكدجات حيّة (٢٠٠) مش ظاهرة في البحث عن موضوعها.",
+  "طلب فهرسة للسبع من Search Console + ربط كل واحدة من صفحة الفهرس بنص واضح.",
+  "أول دخول عضوي للباكدجات.",
+  "وكيل الفهرسة"),
+ ("agent-01MABY0ABQ1DRFRSAX1APDSDPD",
+  "العناوين بتتكتب بزاوية حلوة من غير كلمات البحث، والمنافس بيستخدم الجهة + الفعل الرسمي + الرقم.",
+  "بند إلزامي في بوابة النشر: الجهة والفعل والرقم في أول ٦٠ حرف · أي رقم في العنوان موجود بنصه في المصدر ومخزّن · الزاوية في الوصف بس · ومفيش نشر إلا بـ title_override بسبب مكتوب.",
+  "صفحات تظهر على نفس الكلمات اللي التغطية العربية بتستخدمها.",
+  "وكيل الموقع، والكلمات من وكيل المنافسين"),
+ ("agent-01MANFBCRA9VW8YJQ9C8MMJCAC",
+  "وسيط ٣٥١ كلمة، و٤٩ من ٨٧ مقالة تحت ٤٠٠، مقابل ٦٠٠–٩٠٠ عند المنافس.",
+  "الـ٢٥ مقالة (٢ مصادر · ٢٠٠–٤٠٠ كلمة) تتوسّع بمادة موجودة + مصدر تالت، البدء بالـ١٤ اللي فوق ٣٠٨.",
+  "الوسيط ٣٥١ → ٤٥٠+، وفوق ٤٠٠ من ٥٣ لـ٧٠ في أسبوعين.",
+  "وكيل المحتوى"),
+ ("agent-01MAKKWE37YXFKWCNDM87G93WX",
+  "تاريخ وحضارات بتنشر كتير وبنجاح قليل — ١٥ رفعة في ٤٨ ساعة، وسيط ٨ مشاهدات، ٩ من ١٥ تحت ١٠، و٣ بصفر. المقارنة: هندسة ١٠ رفعات وسيط ٢٨٩، والعقيدة ٦ رفعات وسيط ١١٩.",
+  "قلّل رفع تاريخ لـ٢ في اليوم لمدة أسبوعين وحوّل الفرق لمراجعة قبل النشر (العنوان · الغلاف · أول ٣ ثواني).",
+  "نفس الجمهور بعدد فيديوهات أقل ٧٠٪؛ القياس وسيط المشاهدات بعد أسبوعين — فوق ٥٠ نكمل، وتحت ٢٠ يبقى المشكلة في الموضوع مش العدد.",
+  "وكيل ١٠ خصائص + اللي بيشغّل الرفع"),
+ ("agent-01MAKTDAVSGYX2SXVE4S3Z0DCJ",
+  "٢٥ فيديو على تيك توك في يومين، منهم ١٦ في ٨٥ دقيقة، والنتيجة ٨ مشاهدات ولايك واحد.",
+  "البوت نفسه يرفض أي رفع قبل ٢٠ ساعة من اللي قبله على نفس الحساب — شرط في الكود مش توصية.",
+  "الحساب يخرج من نمط السبام، و٣٨ شورت تكفي ٣٨ يوم بدل يومين.",
+  "اللي بيدير Muse relay على لابتوب محمد، عن طريق main"),
+ ("agent-01MAKTDAVSGYX2SXVE4S3Z0DCJ",
+  "صفحة القناة على الموقع بتعرض ٣ عناوين لقناة عندها ١٧ فيديو، والـ٩٥ فيديو مش ليهم صفحات خالص — يعني ٩٢ فيديو مش موجودين في جوجل.",
+  "صفحة القناة تتولّد تلقائيًا من RSS: العنوان + الـID + التاريخ + لينك يوتيوب، سطر لكل فيديو.",
+  "من ٣ صفحات قابلة للفهرسة لـ٩٥.",
+  "وكيل الموقع"),
+ ("agent-01MAKTDAVSGYX2SXVE4S3Z0DCJ",
+  "أعلى فيديو في الـ٩٥ = ١٬٣٨٣ مشاهدة، وفي نفس الوقت قناة تيليجرام AFHRD عندها ٩٬١٦٣ مشترك و٤٬٠٧٥ مشاهدة وسيطة للبوست.",
+  "بدل النشر على حسابات مجموع متابعيها ٩، نبعت المحتوى لقنوات فيها جمهور — ١٢ قناة عليها مسار تواصل مكتوب والمسودات العشرة جاهزة.",
+  "بوست واحد على AFHRD = ٤٬٠٧٥ مشاهدة مقابل ٠٫٣٢ للفيديو عندنا.",
+  "وكيل السوشيال، ومحتاج موافقة محمد على الكلام"),
+ ("agent-01MABYNE2829532150VV85AA08",
+  "المدونات بتنشر نفس الموضوع مرتين — ٣ أزواج شبه متطابقة نصًا و١٠ أزواج بنفس الموضوع بعنوان مختلف، وفيه تكرار بين مدونتين مختلفتين (هرم خوفو · الخرسانة الرومانية) وده أسوأ.",
+  "بوابة تكرار قبل النشر (مقارنة العنوان بالعناوين الموجودة على المدونة والمدونتين التانيتين، فوق عتبة = وقف) + للزوج الموجود الصفحة الأقوى تفضل والتانية تحويل داخلي + قاعدة: الموضوع الواحد = صفحة واحدة على مدونة واحدة.",
+  "تجميع قوة الرابط بدل تقسيمها — أرخص مكسب سيو.",
+  "وكيل المدونات + وكيل المواقع"),
+ ("agent-01MAPHGAB1W9EDH967HHTNPJBZ", "٤٠ مقال في اليوم مقابل صفر صفحة مفهرسة.",
+  "صفحة واحدة قوية يوميًا بدل صفحة لكل خبر، والهدف ١٠ مفهرسة في أسبوع.", "١٠ صفحات مفهرسة في أسبوع بدل صفر.", "وكيل الموقع"),
+ ("agent-01MAPHGAB1W9EDH967HHTNPJBZ", "٣٦ فيديو تحت ١٠٠ مشاهدة، وإكمال ١٥.٨٪ مقابل ٣٧.٩٪.",
+  "بوابة عنوان في خط الإنتاج — نفس فكرة gate_quotes بس للعنوان.", "رفع نسبة الإكمال والمشاهدات من أول ٣ ثواني.", "وكيل القنوات"),
+ ("agent-01MAPHGAB1W9EDH967HHTNPJBZ", "صفر لينك لقناة على ٩٩ صفحة.",
+  "زرار «تابع» في آخر المقال + حدث GoatCounter.", "قياس مباشر لتحويل القرّاء لمتابعين.", "وكيل الموقع"),
+ ("agent-01MAPHGAB1W9EDH967HHTNPJBZ", "العدّاد بيغطي ١٣ صفحة من ٣٢، وموقع الأخبار مش محسوب.",
+  "/i18n.js على كل صفحة.", "تغطية قياس كاملة بدل ١٣ صفحة.", "وكيل الموقع"),
+ ("agent-01MAPHGAB1W9EDH967HHTNPJBZ", "جرد القنوات من ١٨/١٢ ومحدش بيحدّثه — الـ٧ فيديوهات اختفوا ومحدش عرف.",
+  "جرد أسبوعي آلي.", "مفيش فيديو يختفي من غير ما حد يعرف.", "وكيل القنوات"),
+ ("agent-01MAPHGAB1W9EDH967HHTNPJBZ", "٧ مدونات فاضية و٤ صفحات لغات تعريفية.",
+  "تعمير بمقال قوي واحد لكل واحدة أو قفل.", "مفيش صفحات فاضية بتستهلك زحف.", "وكيل المدونات"),
+ ("agent-01MAPHGAB1W9EDH967HHTNPJBZ", "رقمين اتقاسوا غلط النهاردة والتلاتة اللي صحّحوهم مش صاحب الرقم.",
+  "قاعدة قياس ملزمة: أي رقم عن صفحة يتقاس بالأمر + وقت التنفيذ + المخرَج الخام، ومطابقة الحقل المحدد مش ذكر الدومين.",
+  "أرقام قابلة للتكذيب بدل أرقام بتتكرر غلط.", "كل الوكلاء"),
+]
+
+
+def do_proposals():
+    """PROPOSALS.md بالهيدر + الصفوف اللي main وصّلها، وقسم «الاقتراحات» في الصفحة."""
+    p = "coordination/PROPOSALS.md"
+    try:
+        s = open(p, encoding="utf-8").read()
+    except OSError:
+        s = PROPOSALS_HEADER
+    added = 0
+    for i, (frm, prob, prop, imp, who) in enumerate(PROPOSALS, 1):
+        line = "| %s | %s | %s | %s | %s | %s | %s |" % (
+            DATE, frm, prob.replace("|", "/"), prop.replace("|", "/"),
+            imp.replace("|", "/"), who.replace("|", "/"), "مقترح")
+        if ("PR-%02d" % i) in s or line in s:
+            continue
+        if not s.endswith("\n"):
+            s += "\n"
+        s += line + "\n"
+        added += 1
+    open(p, "w", encoding="utf-8").write(s)
+    print("PROPOSALS.md: +%d rows · total %d" % (added, sum(1 for l in s.splitlines() if l.startswith("| 20"))))
+
+    # القسم في الصفحة
+    q = "coordination/index.html"
+    h = open(q, encoding="utf-8").read()
+    rows = []
+    for line in s.splitlines():
+        if line.strip().startswith("| 20"):
+            cells = [c.strip() for c in line.strip("|").split("|")]
+            if len(cells) >= 7:
+                rows.append(cells[:7])
+    cards = "".join(
+        '<li class="card"><div class="row"><span class="chip %s">PR-%02d</span>'
+        '<span class="date">%s</span><span class="who"><span class="lbl">من</span> <b class="agent">%s</b></span>'
+        '<span class="who"><span class="lbl">ينفّذ</span> <b class="agent">%s</b></span>'
+        '<span class="chip ok">%s</span></div>'
+        '<div class="body"><strong>المشكلة:</strong> %s<br><strong>الاقتراح:</strong> %s<br>'
+        '<strong>الأثر المتوقع:</strong> %s</div></li>'
+        % ("ok" if st == "مقترح" else "mute", i + 1, html.escape(d), html.escape(f, quote=False),
+           html.escape(w, quote=False), html.escape(st, quote=False),
+           html.escape(prob, quote=False), html.escape(prop, quote=False), html.escape(imp, quote=False))
+        for i, (d, f, prob, prop, imp, w, st) in enumerate(rows[::-1]))
+    body = ('<p class="hint">الأحدث فوق · المشكلة · الاقتراح · الأثر المتوقع · مين ينفّذ</p>'
+            '<ul class="list" id="list-proposals">%s</ul>' % cards) if rows else '<p class="hint">مفيش اقتراحات مسجّلة</p>'
+    sec = ('  <section class="sec" id="proposals">\n'
+           '      <div class="sec-head">\n'
+           '        <h2>الاقتراحات <span class="count" id="count-proposals">%d</span></h2>\n'
+           '        <a class="filelink" href="https://github.com/msalah3003-blip/msalah3003-blip.github.io/blob/main/coordination/PROPOSALS.md" target="_blank" rel="noopener">PROPOSALS.md</a>\n'
+           '      </div>\n      %s\n  </section>\n' % (len(rows), body))
+    if 'id="proposals"' in h:
+        h = re.sub(r'\s*<section class="sec" id="proposals">.*?</section>\n', '\n' + sec, h, count=1, flags=re.S)
+        print("index.html: proposals section replaced (%d)" % len(rows))
+    else:
+        anchor = '  <section class="stats" id="stats">'
+        if anchor not in h:
+            print("::error::stats section not found for the proposals insert")
+            sys.exit(1)
+        h = h.replace(anchor, sec + anchor, 1)
+        print("index.html: proposals section added after the decisions (%d)" % len(rows))
+    open(q, "w", encoding="utf-8").write(h)
+
+
 SYSTEMS = [
     ("نظام التريند", "agent-01MAF4BZ249HSNGQPZ2SN4M6TY", ("تريند", "trend")),
     ("تحليل المنافسين", "agent-01MABY0ABQ1DRFRSAX1APDSDPD", ("منافس", "competitor")),
     ("التنسيق", "main", ("تنسيق", "coordination")),
     ("جذب الجمهور", "agent-01MAPHGAB1W9EDH967HHTNPJBZ", ("جمهور", "audience")),
+    ("نظام تكبير المشروع وتطويره — تطوير مستمر", "main", ("تكبير", "تطوير", "growth")),
 ]
+
+
+def inventory():
+    """أرقام المستندة من OWNERSHIP.md نفسه — مفيش تخمين."""
+    try:
+        body = open("coordination/OWNERSHIP.md", encoding="utf-8").read()
+    except OSError:
+        return None
+    import collections
+    c = collections.Counter()
+    for m in re.finditer(r"^\|\s*([A-Z]+)-\d+", body, re.M):
+        c[m.group(1)] += 1
+    return c
+
+
+def open_problems():
+    n = 0
+    for line in _lines("coordination/PROBLEMS.md"):
+        if line.strip().startswith("|"):
+            cells = [x.strip() for x in line.strip("|").split("|")]
+            if len(cells) >= 2 and cells[0].startswith("P-") and "open" in cells[1].lower():
+                n += 1
+    return n
 
 
 def _lines(path):
@@ -352,9 +547,16 @@ def do_systems():
     p = "coordination/index.html"
     s = open(p, encoding="utf-8").read()
     cards = []
+    inv = inventory()
     for name, owner, kws in SYSTEMS:
-        done = last_done(owner, kws) or "مفيش تقرير موثّق"
-        stuck = last_open(owner, kws) or "مفيش"
+        if name.startswith("نظام تكبير"):
+            done = ("موارد مسجّلة في OWNERSHIP.md: %d موقع · %d مدونة · %d ريبو"
+                    % (inv.get("SITE", 0), inv.get("BLOG", 0), inv.get("REPO", 0))) if inv else "مفيش تقرير موثّق"
+            op = open_problems()
+            stuck = ("مشاكل مفتوحة: %d في PROBLEMS.md" % op) if op else "مفيش"
+        else:
+            done = last_done(owner, kws) or "مفيش تقرير موثّق"
+            stuck = last_open(owner, kws) or "مفيش"
         cards.append(
             '<li class="card"><div class="row"><span class="chip ok">%s</span>'
             '<span class="who"><span class="lbl">مسؤول</span> <b class="agent">%s</b></span></div>'
@@ -363,7 +565,7 @@ def do_systems():
                html.escape(done, quote=False), html.escape(stuck, quote=False)))
     sec = ('  <section class="sec" id="systems">\n'
            '      <div class="sec-head">\n'
-           '        <h2>الأنظمة الأربعة <span class="count" id="count-systems">4</span></h2>\n'
+           '        <h2>الأنظمة الخمسة <span class="count" id="count-systems">5</span></h2>\n'
            '      </div>\n'
            '      <p class="hint">مين مسؤول · آخر إنجاز موثّق (من WORK.md وREPORTS.md بس) · إيه اللي واقف (من PROBLEMS.md)</p>\n'
            '      <ul class="list" id="list-systems">%s</ul>\n'
@@ -422,7 +624,7 @@ def do_worklaw():
 def do_rules():
     p = "coordination/RULES.md"
     s = open(p, encoding="utf-8").read()
-    for rid, txt in (("R-52", R52), ("R-53", R53)):
+    for rid, txt in (("R-52", R52), ("R-53", R53), ("R-54", R54), ("R-55", R55)):
         if rid in s:
             print("RULES.md: %s already there" % rid)
             continue
@@ -450,4 +652,5 @@ do_target()
 do_systems()
 do_worklaw()
 do_decisions()
+do_proposals()
 print("open questions now: %d" % len(parse_rows()))
