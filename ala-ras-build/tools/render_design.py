@@ -36,7 +36,7 @@ AD_KEY = "8447dd9fe112fc63f9d6cfebd56a6566"
 # صندوق رمادي فاضي مكتوب عليه «إعلان» في كل مقال — وده أوضح حاجة غلط في الموقع.
 # لما إعلان يشتغل فعلاً: ADS_ON = True. ساعتها البناء بيطبع عدد المساحات كتحذير معدود،
 # والـCSS في ala-extra.css بيخفي أي مساحة ما اتملّتش بدل ما تسيب صندوق فاضي.
-ADS_ON = True
+ADS_ON = False   # 2026-12-25: أدستيرا اتشالت — scareware على الموبايل (٣/٥ تحميلات). راجع §٦.
 AD_SLOTS = 0
 
 # 2026-12-24: أدستيرا مفيش عندها إعداد تكرار ولا تأخير ولا استثناء مسارات — الوحدة زرين بس.
@@ -55,7 +55,7 @@ POPUNDER_OK = False   # مفيش بوبندر. الراية باقية False و�
 
 # Social Bar: وحدة تالتة على نفس دومين الـNative. مفيش إعداد في اللوحة، فالمكان هنا.
 # بتتحط قبل </body> زي ما أدستيرا بتقول، ومش على المقالات الحساسة (نفس قاعدة بقية الوحدات).
-SOCIAL_TAG = ('<script data-cfasync="false" src="%s"></script>' % SOCIAL_SRC)
+SOCIAL_TAG = ''   # 2026-12-25: اتشال مع بقية أدستيرا (scareware على الموبايل).
 
 
 def ad_slots():
@@ -70,6 +70,7 @@ def ad_aside():
     ما اتملاش مفيش مساحة رمادية فاضية.
     """
     global AD_SLOTS
+    return ''   # 2026-12-25: أدستيرا اتشالت — scareware على الموبايل. راجع §٦.
     if not (ADS_ON and AD_KEY):
         return ''
     AD_SLOTS += 1
@@ -84,6 +85,7 @@ def ad_aside():
 
 def native_aside():
     """Native Banner — نفس ستايل الإعلان، حاوية واحدة بس في الصفحة."""
+    return ''   # 2026-12-25: اتشال مع بقية أدستيرا (scareware على الموبايل).
     if not ADS_ON:
         return ''
     return ('<aside aria-label="إعلان" class="ad native"><span class="lab">إعلان</span>'
