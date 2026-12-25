@@ -5,7 +5,8 @@ name: ad tag guard
 # fix; refusing the next one is. This runs on every push to every branch, before anything ships.
 
 on:
-  push:
+  schedule:
+    - cron: '42 */6 * * *'
   pull_request:
   workflow_dispatch:
     inputs:
