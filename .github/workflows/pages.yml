@@ -14,8 +14,16 @@ on:
     # (data/trends) is not here: it is a published file and must keep deploying.
     paths-ignore:
       - 'data/radar/**'
-      - 'empire-app/tools/state.json'
-      - 'empire-app/tools/last-report.json'
+      # 2026-12-26 (main): ١٨٣٦ نشر في ٢٤ ساعة. كوميت بيانات مش محتاج ينشر صفحة.
+      # data/trends/ مقصود إنه يفضل برّه القايمة — الفيد ملف منشور ولازم يتنشر.
+      - 'data/posts/**'
+      - 'data/production-line.json'
+      - 'empire-app/data/**'
+      - 'empire-app/tools/**'
+      - 'ala-ras-build/**'
+      - '_src/**'
+      - 'coordination/**'
+      - '.github/workflows/**'
   workflow_dispatch:
   # A push made with GITHUB_TOKEN does not start other workflows, so the trends workflow's own commits
   # never reached this one: measured 2026-12-13, commits at 23:45:56Z and 23:46:46Z produced no Pages run
