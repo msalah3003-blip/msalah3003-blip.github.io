@@ -246,17 +246,104 @@ def radar_first_seen():
     return m
 
 
-# --- is a duplicate verdict actually blocking? ---------------------------------------------------
+# --- which stories are repeats of published work ------------------------------------------------
 # 26 Dec, measured on the 18:09:46Z feed: 17 of 44 rows sat under verdict CHECK with a mean title
-# overlap of 0.07 and a maximum of 0.5, comparing unrelated stories - a baby born in flight against a
-# report on BBC bomb-making instructions. CHECK means the checker was unsure, not that the story is a
-# duplicate, so it stops being a veto on its own: a CHECK blocks only when the titles really do overlap.
-# No number at all keeps the old behaviour, because a verdict we cannot read is not a verdict we clear.
-DUP_BLOCK_OVERLAP = float(os.environ.get("FEED_DUP_BLOCK_OVERLAP") or 0.5)
+# overlap of 0.07 and a maximum of 0.11, comparing unrelated stories - a baby born in flight against a
+# report on BBC bomb-making instructions. The engine's checker compares a story with a title the
+# network has already PLANNED (dupcheck.match.where == "future"), so CHECK never measured repetition
+# of published work and cannot be a veto. The check that does measure it is the one below: it compares
+# the story with the pages the site has actually published inside the window.
+# The threshold is measured, not picked: among the 81 pages published in the window the highest overlap
+# between two different stories is 0.188, and a genuine repeat of one of them - the same event, the same
+# numbers, a headline written again - scores 0.357 (Japan's 2027 budget, published 24 Dec, offered again
+# on 25 Dec). 0.5 sat above the repeat and would have published it twice; 0.35 sits above every distinct
+# pair measured and below the repeat.
+DUP_BLOCK_OVERLAP = float(os.environ.get("FEED_DUP_BLOCK_OVERLAP") or 0.35)
+DUP_WINDOW_DAYS = int(os.environ.get("FEED_DUP_WINDOW_DAYS") or 30)
+DUP_NOTE_OVERLAP = float(os.environ.get("FEED_DUP_NOTE_OVERLAP") or 0.3)
+
+# Arabic titles for one event can share few tokens, so the comparison has to look past spelling: the
+# alef forms, the taa marbuta, the alef maqsura and the diacritics all fold before the words are
+# compared, and the words that carry no subject are dropped.
+_AR_DIACRITICS = u"\u064b\u064c\u064d\u064e\u064f\u0650\u0651\u0652\u0670\u0640"
+_AR_FOLD = {0x0623: u"\u0627", 0x0625: u"\u0627", 0x0622: u"\u0627",
+            0x0649: u"\u064a", 0x0629: u"\u0647", 0x0624: u"\u0648", 0x0626: u"\u064a"}
+_AR_STOP = set(u"""في من على عن الى الي مع هذا هذه ذلك تلك التي الذي الذين ان كان كانت يكون تكون بعد قبل
+بين كل ما لا هل ثم قد كما يوم اليوم امس غدا الان الآن خلال حول عند منذ حتى ايضا أيضا لكن او أو
+هو هي هم نحن انت انا لقد وفي ومن وعلى وعن ولم فلن""".split())
+
+
+def title_tokens(title):
+    """The words of a title that carry its subject, after folding Arabic spelling differences."""
+    t = (title or "").translate(_AR_FOLD)
+    for ch in _AR_DIACRITICS:
+        t = t.replace(ch, "")
+    t = "".join(c if (c.isalnum() or c.isspace()) else " " for c in t)
+    return set(w for w in t.split() if len(w) > 2 and w not in _AR_STOP)
+
+
+def title_overlap(a, b):
+    """How much two titles share, 0 to 1, as the Jaccard of their subject words."""
+    ta, tb = title_tokens(a), title_tokens(b)
+    if not ta or not tb:
+        return 0.0
+    return len(ta & tb) / float(len(ta | tb))
+
+
+def published_corpus(root="ala-ras-build/editorial", days=None, now=None):
+    """Every page the site has published inside the window: title, slug and date, one row per language."""
+    import datetime as _dt
+    days = DUP_WINDOW_DAYS if days is None else days
+    now = now or _dt.datetime.now(_dt.timezone.utc)
+    cutoff = now - _dt.timedelta(days=days)
+    rows = []
+    try:
+        names = sorted(f for f in os.listdir(root) if f.endswith(".json"))
+    except Exception:
+        return rows
+    for fn in names:
+        try:
+            rec = json.load(open(os.path.join(root, fn), encoding="utf-8"))
+        except Exception:
+            continue
+        for r in (rec if isinstance(rec, list) else [rec]):
+            if not isinstance(r, dict):
+                continue
+            stamp = r.get("published_at")
+            when = None
+            if stamp:
+                try:
+                    when = _dt.datetime.fromisoformat(str(stamp).replace("Z", "+00:00"))
+                    if when.tzinfo is None:
+                        when = when.replace(tzinfo=_dt.timezone.utc)
+                except Exception:
+                    when = None
+            if when is not None and when < cutoff:
+                continue
+            for lang, body in (r.get("langs") or {}).items():
+                title = (body or {}).get("title")
+                if title:
+                    rows.append({"title": title, "lang": lang, "slug": r.get("slug"),
+                                 "published_at": stamp})
+    return rows
+
+
+def published_duplicate(title, corpus, threshold=None):
+    """The published page this title repeats, when it repeats one past the threshold."""
+    threshold = DUP_BLOCK_OVERLAP if threshold is None else threshold
+    best, hit = 0.0, None
+    for row in corpus:
+        ov = title_overlap(title, row.get("title"))
+        if ov > best:
+            best, hit = ov, row
+    if hit is not None and best >= threshold:
+        return {"overlap": round(best, 3), "title": hit.get("title"), "slug": hit.get("slug"),
+                "published_at": hit.get("published_at")}
+    return None
 
 
 def dup_overlap(it):
-    """The measured title overlap behind a duplicate verdict, or None when the verdict carries none."""
+    """The measured title overlap behind the engine's duplicate verdict, or None when it carries none."""
     dc = it.get("dupcheck") or {}
     if (dc.get("verdict") or "").upper() != "CHECK":
         return None
@@ -265,20 +352,18 @@ def dup_overlap(it):
 
 
 def dup_blocking(it):
-    """True when the duplicate verdict should keep the story out of the build queue."""
-    v = ((it.get("dupcheck") or {}).get("verdict") or "").upper()
-    if v in ("", "CLEAR"):
-        return False
-    if v == "TAKEN":
+    """True when a story stays out of the build queue because it repeats published work."""
+    if it.get("duplicate_of_published"):
         return True
-    ov = dup_overlap(it)
-    if ov is None:
-        return True
-    return ov >= DUP_BLOCK_OVERLAP
+    return ((it.get("dupcheck") or {}).get("verdict") or "").upper() == "TAKEN"
 
 
 def dup_note(it):
     """The fact behind the verdict, so a reader sees the reason and not only the label."""
+    rep = it.get("duplicate_of_published")
+    if rep:
+        return 'duplicate of a published page: titles overlap %.2f with "%s" (%s)' % (
+            rep.get("overlap") or 0, (rep.get("title") or "")[:110], rep.get("published_at") or "no date")
     dc = it.get("dupcheck") or {}
     v = (dc.get("verdict") or "").upper()
     if v in ("", "CLEAR"):
@@ -286,12 +371,12 @@ def dup_note(it):
     ov = dup_overlap(it)
     m = dc.get("match")
     matched = m.get("title") if isinstance(m, dict) else (m if isinstance(m, str) else None)
-    if v == "CHECK" and ov is not None:
-        if ov >= DUP_BLOCK_OVERLAP:
-            return "duplicate: titles overlap %.2f with %s" % (ov, (matched or "an earlier story")[:120])
-        return "check-first: titles overlap only %.2f with %s - cleared to build" % (
-            ov, (matched or "an earlier story")[:120])
-    return "%s: %s" % (v.lower(), (matched or "no matched title recorded")[:120])
+    if v == "CHECK":
+        if ov is None:
+            return "similar_to_planned: the checker matched a planned title and carried no number"
+        return 'similar_to_planned: titles overlap %.2f with "%s" - a planned title, not a published one, not a block' % (
+            ov, (matched or "a planned title")[:110])
+    return "%s: %s" % (v.lower(), (matched or "no matched title recorded")[:110])
 
 
 def enrich(payload):
@@ -442,6 +527,24 @@ def enrich(payload):
             return "single-source"
         return "ready"
 
+    # The repeat check runs against what the site has actually published, which is the only definition
+    # of a duplicate that protects the index and the reader. A near miss is recorded, a repeat blocks.
+    corpus = published_corpus()
+    for it in items:
+        title = it.get("title_ar") or it.get("title")
+        rep = published_duplicate(title, corpus) if title else None
+        if rep:
+            it["duplicate_of_published"] = rep
+        else:
+            best = 0.0
+            near = None
+            for row in corpus:
+                ov = title_overlap(title or "", row.get("title"))
+                if ov > best:
+                    best, near = ov, row
+            if near is not None and best >= DUP_NOTE_OVERLAP:
+                it["near_published"] = {"overlap": round(best, 3), "title": near.get("title"),
+                                        "slug": near.get("slug")}
     for it in items:
         it["why_not"] = why_not(it)
         note = dup_note(it)
@@ -542,6 +645,11 @@ def enrich(payload):
     SHORTLIST_MIN_FIT = float(os.environ.get("FEED_SHORTLIST_MIN_FIT") or 80)
     shown = [r for r in eligible if (r.get("fit_score") or 0) >= SHORTLIST_MIN_FIT]
     shortlist = shown[:SHORTLIST_MAX]
+    # A row held under the floor is recorded rather than dropped silently: a story that is ready, fresh
+    # and has a property but no property good enough is a routing fact worth seeing, not a row to hide.
+    below_fit = [{"title_ar": r.get("title_ar"), "property": r.get("property"),
+                  "fit_score": r.get("fit_score"), "field": r.get("field")}
+                 for r in eligible if (r.get("fit_score") or 0) < SHORTLIST_MIN_FIT]
     payload["shortlist"] = shortlist
 
     page_counts = {
@@ -605,9 +713,20 @@ def enrich(payload):
         "candidates": {"ready": why_counts.get("ready", 0), "open": len(open_candidates),
                        "why_not": why_counts},
         "freshness": freshness_counts,
+        "duplicates": {
+            "window_days": DUP_WINDOW_DAYS,
+            "threshold": DUP_BLOCK_OVERLAP,
+            "corpus_rows": len(corpus),
+            "blocked": sum(1 for i in items if i.get("duplicate_of_published")),
+            "near_misses": sum(1 for i in items if i.get("near_published")),
+            "note": ("blocked counts stories that repeat a page published inside the window; near_misses "
+                     "counts stories within %.1f of the threshold and are recorded, not stopped"
+                     % DUP_NOTE_OVERLAP),
+        },
         "shortlist": {"max": SHORTLIST_MAX, "count": len(shortlist), "eligible": len(eligible),
                       "min_fit": SHORTLIST_MIN_FIT,
-                      "below_fit_floor": len(eligible) - len(shown),
+                      "below_fit_floor": len(below_fit),
+                      "below_fit": below_fit[:10],
                       "of_items": len(items),
                       # main, 25 Dec: log the spread of the five across the properties every cycle. A
                       # single property taking the majority for five cycles running is not a taste
