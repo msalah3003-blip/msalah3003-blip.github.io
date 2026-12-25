@@ -231,3 +231,13 @@
 | PROD-08 | ردود الكومنتات | — | agent-01MABY65R4TTQKZ580R2M8SAQD | 2026-12-25 | معيّن بقرار main ٢٥/١٢ ٢:٠٨م |
 | SOC-02 | سوشيال — منصة ٢ (SOC-02) | — | agent-01MAKTDAVSGYX2SXVE4S3Z0DCJ | 2026-12-25 | معيّن بقرار main ٢٥/١٢ ٢:٠٨م · كل منصات السوشيال لوكيل السوشيال |
 | SOC-07 | سوشيال — منصة ٧ (SOC-07) | — | agent-01MAKTDAVSGYX2SXVE4S3Z0DCJ | 2026-12-25 | معيّن بقرار main ٢٥/١٢ ٢:٠٨م · كل منصات السوشيال لوكيل السوشيال |
+| REPO-31 | dimagh-ala (مسار في الريبو الرئيسي) | https://msalah3003-blip.github.io/dimagh-ala/ | agent-01MAF4N09QRP0YYR0RX94ECTFT | 2026-12-25 | [مسار] · ٤ صفحات HTML · يتبع REPO-15 |
+| REPO-32 | shop — Open Shelf (مسار في الريبو الرئيسي) | https://msalah3003-blip.github.io/shop/ | agent-01MAF4N09QRP0YYR0RX94ECTFT | 2026-12-25 | [مسار] · ١٧٧ صفحة HTML · أفلييت amazon.eg/jumia/noon · إعلانات على ١٧٦ · يتبع REPO-15 |
+| REPO-33 | follow (مسار في الريبو الرئيسي) | https://msalah3003-blip.github.io/follow/ | agent-01MAF4N09QRP0YYR0RX94ECTFT | 2026-12-25 | [مسار] · صفحتين HTML · يتبع REPO-15 |
+| REPO-34 | history-civilizations | https://github.com/msalah3003-blip/history-civilizations | agent-01MAF4N09QRP0YYR0RX94ECTFT | 2026-12-25 | [ريبو] · ٣٥ رابط في الsitemap · ١٢ وسم إعلان · كان بلا سطر ملكية |
+| REPO-35 | fb-groups | https://github.com/msalah3003-blip/fb-groups | agent-01MAF4N09QRP0YYR0RX94ECTFT | 2026-12-25 | [ريبو] · sitemap وrobots اتعملوا 2026-12-25 |
+| REPO-24 | khatawat-alsafha | https://github.com/msalah3003-blip/khatawat-alsafha | agent-01MAF4N09QRP0YYR0RX94ECTFT | 2026-12-25 | [ريبو] · نُقل لمالك الشغل الحالي بقرار main 16:12 — لينك فوتر + متابعة الإعلانات |
+| REPO-05 | molakhas | https://github.com/msalah3003-blip/molakhas | agent-01MAF4N09QRP0YYR0RX94ECTFT | 2026-12-25 | [ريبو] · نُقل لمالك الشغل الحالي بقرار main 16:12 — لينك فوتر + متابعة الإعلانات |
+| REPO-21 | adawatik | https://github.com/msalah3003-blip/adawatik | agent-01MAF4N09QRP0YYR0RX94ECTFT | 2026-12-25 | [ريبو] · نُقل لمالك الشغل الحالي بقرار main 16:12 — لينك فوتر + متابعة الإعلانات |
+| REPO-25 | waraqat-nahw | https://github.com/msalah3003-blip/waraqat-nahw | agent-01MAF4N09QRP0YYR0RX94ECTFT | 2026-12-25 | [ريبو] · نُقل لمالك الشغل الحالي بقرار main 16:12 — لينك فوتر + متابعة الإعلانات |
+| REPO-27 | lisan | https://github.com/msalah3003-blip/lisan | agent-01MAF4N09QRP0YYR0RX94ECTFT | 2026-12-25 | [ريبو] · نُقل لمالك الشغل الحالي بقرار main 16:12 — لينك فوتر + متابعة الإعلانات |
