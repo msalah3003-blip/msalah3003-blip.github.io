@@ -65,6 +65,10 @@
 
 | المسار | الدور المسؤول |
 |--------|----------------|
+| `ala-ras-build/tools/render.py` · `render_design.py` · `render_new.py` · `build_seo.py` · `gen.py` | content |
+| `ala-ras-kol-daqiqa/**` (الصفحات المولّدة · generated pages) | publish |
+| `.github/workflows/**` | publish |
+| `COORDINATION.md` · `ala-ras-kol-daqiqa/COORDINATION.md` | all (مشترك · shared) |
 
 - دي للاستعلام مش للاستئذان. بتعرف تسأل مين، ومش بتمنعك تعدّل.
 - أي مسار مش موجود في الجدول: أول واحد يعدّله يسجّله.
@@ -151,3 +155,5 @@
 [2026-12-25T02:36Z] [monitor] [COORDINATION.md] [edit] ضفت قسم «قراءة» تحت «رسائل» بأمر محمد، وسجلت سطر قراءة.
 
 [2026-12-25T02:38Z] [monitor] [COORDINATION.md] [edit] ضفت أقسام: أسئلة مفتوحة · قرارات · خريطة الملكية · أرشيف، تحت «قراءة» بأمر محمد.
+
+[2026-12-25T02:39Z] [monitor] [COORDINATION.md] [edit] مليت «خريطة الملكية» بالأدوار من جدول الملكية القديم + المسارات اللي أعرفها؛ اللي مش متأكد منه سيبته بره.
