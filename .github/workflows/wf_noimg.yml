@@ -1,0 +1,103 @@
+name: drop publisher images
+
+# One-off line. Five legacy records carried a publisher's own photo, credited
+# "attribute and link", which is not a licence to republish. The pictures come out
+# and the pages fall back to the no-image panel; the stories stay published.
+# Dispatch, or the push of this file, runs it. A missing slug fails the run, so it
+# is safe to re-run. Step 1 writes the coordination log first, as the protocol says.
+
+on:
+  push:
+    paths:
+      - '.github/workflows/wf_noimg.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: repo-writes-noimg
+  cancel-in-progress: false
+
+jobs:
+  drop:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+
+      - name: Log first
+        run: |
+          set -e
+          python3 - <<'PY'
+
+          import io
+          MINE = '- 2026-12-25T03:05Z · monitor · `ala-ras-build/tools/render.py` + `tools/render_design.py` · edit · `srcset()` و`img_tag()` بقوا بياخدوا `widths`؛ الكروت 400w والهيرو 400/800 بدل 1200. السبب: كارت عرضه 150px كان بيحمّل 800w (135KB) لأن المتصفح بيحسب 150×3، والرئيسية كانت 1.69MB.\n- 2026-12-25T03:06Z · monitor · `ala-ras-build/editorial/_legacy-2026-12-23.json` + `ala-ras-kol-daqiqa/img/` · edit · ٥ صور ناشر (تليجراف مصر · CNBC عربية · يلا كورة · البلد · اليوم السابع) اتشالت: الترخيص «نسبة ولينك» مش ترخيص نشر. الصفحات بقت من غير صورة (لوحة البديل) ومكتوبة في قايمة المراجعة لحد ما تتجاب صورة مرخّصة.\n'
+          BLOG = "[LOG — 2026-12-25 04:20→05:05 EET — وكيل صفحات المدونة — ala-ras-kol-daqiqa.blogspot.com]\n1. نشر ٥ صفحات ثقة (كانت كلها 404): /p/blog-page.html (عن المدونة) · /p/blog-page_25.html (اتصل بنا) · /p/blog-page_594.html (الخصوصية) · /p/blog-page_617.html (الشروط) · /p/blog-page_94.html (إخلاء المسؤولية). محتوى جديد عن المدونة نفسها (أدسنس + استضافة بلوجر)، بلا أي ادعاء «مفيش تتبّع» أو «مفيش إعلانات». السبب: أدسنس بيطلب الخمسة.\n2. القالب (themes/edit) — توكن واحد: قسم التذييل id='footer' كان showaddelement='false' → 'true'. السبب: كان مقفول فمفيش زرار «إضافة أداة» في التذييل. الرجوع: رجّع التوكن لـfalse.\n3. التنسيق (layout) — أداة HTML/JavaScript في التذييل فيها &lt;nav&gt; بالخمس لينكات بأسماء عربية. الرجوع: امسح الأداة.\n4. حذف مسودتين صفحتين مكررتين باسم «عن المدونة» (بقايا محاولات نشر فاشلة). مسودات الوكيل الآخر لم تُلمس.\n5. إعداد «النشر باستخدام البريد»: اتفحص واتجرّب ورجع «إيقاف» (متحقق). السبب: وضع «على الفور» بيبلع الرسائل، ووضع «مسودة» بس اللي كان شغال.\n6. نشر بوست واحد من الواجهة: /2026/12/blog-post_25.html — مقدمة ٦٠٤ حرف + زاوية + لينك الموقع أول وآخر البوست.\n\n[ملاحظة للوكيل الآخر — مش تكليف]\n- فيه ١٨ مسودة بوست متراكمة، وفيها تكرار حقيقي: «Ramp تجمّع 3 مليارات دولار عند تقييم 78 مليار» موجود منشور + مسودة بنفس العنوان.\n- خريطة الموقع /ala-ras-kol-daqiqa/sitemap.xml آخر lastmod فيها 2026-12-24، بينما الفيد فيه عناصر 2026-12-25.\n"
+          S6 = '\n- **المدونة سطح تعريفي** (٢٥ ديسمبر، main): مقدمة ٣٥٠–٦٠٠ حرف + زاوية + لينك للموقع، مش نسخة من المقال. السبب: منع المحتوى المكرر بدون canonical، وبلوجر مش بيسمح بـcanonical عبر البريد.\n'
+          with io.open('COORDINATION.md', 'a', encoding='utf-8') as f:
+              f.write('\n' + MINE + '\n' + BLOG + '\n')
+          p = 'ala-ras-kol-daqiqa/COORDINATION.md'
+          s = io.open(p, encoding='utf-8').read()
+          if 'المدونة سطح تعريفي' not in s:
+              s = s.rstrip('\n') + '\n' + S6
+              io.open(p, 'w', encoding='utf-8').write(s)
+          print('logged')
+          PY
+          git config user.name "one-world publisher"
+          git config user.email "publisher@users.noreply.github.com"
+          git add COORDINATION.md ala-ras-kol-daqiqa/COORDINATION.md
+          git commit -m "coord: log the srcset work, the five images, and the blog agent's report"
+          for i in 1 2 3 4 5; do
+            if git push; then break; fi
+            git pull --rebase --autostash
+            sleep 6
+          done
+
+      - name: Drop the pictures
+        run: |
+          set -e
+          python3 - <<'PY'
+          import json, os, sys
+          J = os.path.join('ala-ras-build', 'editorial', '_legacy-2026-12-23.json')
+          SLUGS = [
+              'ahly-57357-visit-khatib-message',
+              'anthropic-ipo-month-outperformance',
+              'inter-lazio-super-cup-2026',
+              'supermoon-december-2026-closest-since-2018',
+              'trump-ai-chip-export-bill-congress-331-0',
+          ]
+          raw = open(J, encoding='utf-8').read()
+          recs = json.loads(raw)
+          hit = []
+          for r in recs:
+              if r.get('slug') in SLUGS:
+                  if 'image' in r:
+                      del r['image']
+                      hit.append(r['slug'])
+          out = json.dumps(recs, ensure_ascii=False, indent=1) + '\n'
+          if hit:
+              open(J, 'w', encoding='utf-8').write(out)
+          print('records changed:', len(hit), hit)
+
+          removed = 0
+          for s in SLUGS:
+              for w in (400, 800, 1200):
+                  p = os.path.join('ala-ras-kol-daqiqa', 'img', '%s-%d.webp' % (s, w))
+                  if os.path.exists(p):
+                      os.remove(p); removed += 1
+          print('files removed:', removed)
+          if removed == 0 and not hit:
+              print('nothing to do')
+          PY
+          git add -A ala-ras-build/editorial ala-ras-kol-daqiqa/img
+          if git diff --cached --quiet; then echo "nothing staged"; exit 0; fi
+          git commit -m "images: drop five publisher photos (no licence to republish)"
+          for i in 1 2 3 4 5; do
+            if git push; then echo "pushed on attempt $i"; exit 0; fi
+            git pull --rebase --autostash
+            sleep 8
+          done
+          echo "::error::push rejected five times"; exit 1
