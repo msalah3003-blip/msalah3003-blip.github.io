@@ -57,7 +57,7 @@ RD_NEW = """    # \u0635\u0648\u0631\u0629 \u062a\u0627\u0646\u064a\u0629 \u0623
         _src = esc(_m['file'])
         _w = _m.get('widths') or [400, 800, 1200]
         _base = _m['file'].rsplit('-', 1)[0]
-        _srcset = ', '.join(f'{_base}-{w}.webp {w}w' for w in _w)
+        _srcset = ', '.join(f'{prefix}{_base}-{w}.webp {w}w' for w in _w)
         body_media = ('<figure class="bodyfig">'
                       f'<img src="{prefix}{_src}" srcset="{_srcset}" '
                       f'sizes="(max-width:760px) 100vw, 720px" width="{_w[-1]}" height="{(int(_w[-1])*2)//3}" '
@@ -116,6 +116,14 @@ def patch(path, old, new, marker):
 
 
 def main():
+    # إصلاح: النسخة الأولى كتبت srcset من غير prefix، فالمتصفح كان بيطلب /slug/img/… وياخد 404.
+    with open(RD, encoding="utf-8") as f:
+        _src = f.read()
+    if _src.count("f'{_base}-{w}.webp {w}w'") == 1:
+        _src = _src.replace("f'{_base}-{w}.webp {w}w'", "f'{prefix}{_base}-{w}.webp {w}w'", 1)
+        with open(RD, "w", encoding="utf-8") as f:
+            f.write(_src)
+        print("render_design.py: srcset repaired with the page prefix")
     patch(RN, RN_OLD, RN_NEW, '"media": ar.get("media")')
     patch(RD, RD_OLD, RD_NEW, "body_media = ''")
     with open(CSS, encoding="utf-8") as f:
