@@ -1868,6 +1868,10 @@ def ad_slot():
     """One vertical unit beside the lead story on wide screens: Adsterra 160x600,
     labelled, banner (never a popup). It removes itself from the page when the
     unit does not render, so no empty box is left behind."""
+    # 2026-12-25: أدستيرا اتشالت من الموقع كله بعد scareware على الموبايل (٣/٥ تحميلات على ٣٩٠px:
+    # أوفرلاي «System Warning Detected» بيطلب تركيب تطبيق). النطاق فيه ٣٤ موقع، فتحذير أمان
+    # واحد من جوجل بيوقفهم كلهم. مفيش إعلان بيتولد من هنا لحد قرار جديد.
+    return ''
     _check_ad_key(AD_KEY, "board 160x600")
     if DEMO_AD:
         body = ('<div class="demo-ad">\u0645\u0633\u0627\u062d\u0629 \u0625\u0639\u0644\u0627\u0646 160&#215;600'
@@ -1915,6 +1919,10 @@ def article_ad():
     """One banner inside the article, after the second paragraph. Labelled, never
     above the headline and never inside a paragraph, and it hides itself when the
     unit does not render so the reader never sees an empty box."""
+    # 2026-12-25: أدستيرا اتشالت من الموقع كله بعد scareware على الموبايل (٣/٥ تحميلات على ٣٩٠px:
+    # أوفرلاي «System Warning Detected» بيطلب تركيب تطبيق). النطاق فيه ٣٤ موقع، فتحذير أمان
+    # واحد من جوجل بيوقفهم كلهم. مفيش إعلان بيتولد من هنا لحد قرار جديد.
+    return ''
     if DEMO_AD:
         body = ('<div class="demo-ad demo-ad-box">\u0645\u0633\u0627\u062d\u0629 \u0625\u0639\u0644\u0627\u0646 300&#215;250'
                 '<br><small>\u0639\u0631\u0636 \u062a\u062c\u0631\u064a\u0628\u064a</small></div>')
