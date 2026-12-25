@@ -63,6 +63,24 @@ def api(path, method="GET", data=None):
         return e.code, {"message": e.read().decode()[:300]}
 
 
+RAW = "https://raw.githubusercontent.com/msalah3003-blip/trend-engine/main/docs/index.html"
+
+
+def raw_stamp():
+    """بصمة النسخة اللي على main نفسها، مش المخدومة.
+
+    ليه الاتنين: المخدوم بيتأخر عن main بحوالي ساعة في طابور نشر Pages. لو main حديث والمخدوم قديم،
+    المشكلة في طابور النشر مش في البناء — وdispatch تاني بيزوّد الطابور ومش بيحل حاجة.
+    """
+    req = urllib.request.Request(RAW, headers={"User-Agent": UA})
+    with urllib.request.urlopen(req, timeout=30) as r:
+        html = r.read().decode("utf-8", "replace")
+    m = re.search(r'data-gen="([0-9T:\-]+Z)"', html)
+    if not m:
+        return None
+    return dt.datetime.strptime(m.group(1), "%Y-%m-%dT%H:%M:%SZ").replace(tzinfo=dt.timezone.utc)
+
+
 def page_stamp():
     req = urllib.request.Request(PAGE, headers={"User-Agent": UA})
     with urllib.request.urlopen(req, timeout=30) as r:
@@ -101,7 +119,16 @@ def main():
         print("trend dashboard: مفيش data-gen في الصفحة المخدومة — الفحص مش قادر يحكم")
         return 1
     age_min = int((now - stamp).total_seconds() // 60)
-    print("trend dashboard: data-gen=%s · عمرها %d دقيقة · الحد %d" % (stamp.strftime("%Y-%m-%dT%H:%M:%SZ"), age_min, STALE_MIN))
+    raw = raw_stamp()
+    raw_age = int((now - raw).total_seconds() // 60) if raw else None
+    print("trend dashboard: مخدوم data-gen=%s (عمرها %d دقيقة) · main %s · الحد %d"
+          % (stamp.strftime("%Y-%m-%dT%H:%M:%SZ"), age_min,
+             (raw.strftime("%Y-%m-%dT%H:%M:%SZ") + " (عمرها %d دقيقة)" % raw_age) if raw else "غير مقروء",
+             STALE_MIN))
+    if raw and raw_age is not None and raw_age <= STALE_MIN and age_min > STALE_MIN and not args.force:
+        print("  → main حديث والمخدوم متأخر: طابور نشر Pages، مش البناء. مفيش dispatch"
+              " (المتأخر %d دقيقة)" % (age_min - raw_age))
+        return 0
     if age_min <= STALE_MIN and not args.force:
         print("  → حديثة، مفيش dispatch")
         return 0
