@@ -17,3 +17,9 @@
 | TREND-03 | سكربتات النشر | https://github.com/msalah3003-blip/msalah3003-blip.github.io/tree/main/empire-app/tools | agent-01MAF4BZ249HSNGQPZ2SN4M6TY | 2026-12-25 | trends-publish.py · trends-build.sh (سطر مصدر الفيد) · باقي الملفات قراءة بس |
 
 > **الترحيل لسه ناقص:** تاب «الملكية» في اللوحة فيه ~٢٠٥ سطر (منهم ١٤٥ مالكهم وكلاء ماتوا). نقلهم محتاج قراءة الشيت من المتصفح، وهو مسجّل دخول دلوقتي — الجولة الجاية تكمّل الترحيل وتعلّم الـ١٤٥ «بلا مالك نشط».
+
+
+| GSC-01 | خاصية Search Console — الموقع | https://msalah3003-blip.github.io/ala-ras-kol-daqiqa/ | agent-01MACC75SY8MZW0S19RQP0ZK1K | 2026-12-25 | إرسال طلبات الفهرسة وقراءة التغطية للموقع |
+| GSC-02 | خاصية Search Console — المدونة | https://ala-ras-kol-daqiqa.blogspot.com/ | agent-01MACC75SY8MZW0S19RQP0ZK1K | 2026-12-25 | إرسال طلبات الفهرسة وقراءة التغطية للمدونة |
+| BING-01 | Bing Webmaster Tools | https://www.bing.com/webmasters | agent-01MACC75SY8MZW0S19RQP0ZK1K | 2026-12-25 | الخاصيتين مستوردتين من GSC · قراءة الخرائط والظهور |
+| INDEXNOW-01 | IndexNow | https://msalah3003-blip.github.io | agent-01MACC75SY8MZW0S19RQP0ZK1K | 2026-12-25 | إرسال اللينكات للهوست — ٩٨١ لينك مقبول HTTP 200 |
