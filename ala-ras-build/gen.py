@@ -1860,7 +1860,7 @@ AD_SCRIPT = """<script>
 """
 
 
-AD_KEY = "d7aa045c160f6c2a4996fa26250de2c2"   # Adsterra 160x600 (unit 32971039) — the KEY, 32 hex
+AD_KEY = ""   # 2026-12-25: مفتاح Adsterra اتشال من الدومين بقرار main   # Adsterra 160x600 (unit 32971039) — the KEY, 32 hex
 AD_W, AD_H = 160, 600
 
 
@@ -1880,7 +1880,7 @@ def ad_slot():
         body = ("""<script type="text/javascript">
       atOptions = {'key' : '%s', 'format' : 'iframe', 'height' : %d, 'width' : %d, 'params' : {}};
     </script>
-    <script type="text/javascript" src="//www.highperformanceformat.com/%s/invoke.js"></script>"""
+    <script type="text/javascript" src="//invalid.example/%s/invoke.js"></script>"""
                 % (AD_KEY, AD_H, AD_W, AD_KEY))
     return ('    <aside class="adslot" aria-label="\u0625\u0639\u0644\u0627\u0646">\n'
             '      <span class="adlabel">\u0625\u0639\u0644\u0627\u0646</span>\n'
@@ -1888,7 +1888,7 @@ def ad_slot():
             '    </aside>\n' % body)
 
 
-ART_AD_KEY = "8447dd9fe112fc63f9d6cfebd56a6566"   # Adsterra 300x250 (unit 32725961) — the KEY, 32 hex
+ART_AD_KEY = ""   # 2026-12-25: مفتاح Adsterra اتشال   # Adsterra 300x250 (unit 32725961) — the KEY, 32 hex
 
 
 ART_AD_SCRIPT = """<script>
@@ -1930,7 +1930,7 @@ def article_ad():
         body = ("""<script type="text/javascript">
     atOptions = {'key' : '%s', 'format' : 'iframe', 'height' : 250, 'width' : 300, 'params' : {}};
   </script>
-  <script type="text/javascript" src="//www.highperformanceformat.com/%s/invoke.js"></script>"""
+  <script type="text/javascript" src="//invalid.example/%s/invoke.js"></script>"""
                 % (ART_AD_KEY, ART_AD_KEY))
     return ('  <aside class="ad-inline" aria-label="\u0625\u0639\u0644\u0627\u0646">\n'
             '    <span class="adlabel">\u0625\u0639\u0644\u0627\u0646</span>\n'

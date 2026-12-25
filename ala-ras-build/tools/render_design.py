@@ -31,7 +31,7 @@ has_image, img_tag, wmask = R.has_image, R.img_tag, R.wmask
 SECTIONS, SECKEY, SECINTRO = R.SECTIONS, R.SECKEY, R.SECINTRO
 
 # مفتاح Adsterra 300x250 — نفس مفتاح gen.py:1819 (article_ad).
-AD_KEY = "8447dd9fe112fc63f9d6cfebd56a6566"
+AD_KEY = ""   # 2026-12-25: مفتاح Adsterra اتشال
 
 # الإعلانات مقفولة افتراضيًا: المفتاح موجود في الكود، بس مفيش إعلان بيتملّى، فالصفحة كانت بتطلع
 # صندوق رمادي فاضي مكتوب عليه «إعلان» في كل مقال — وده أوضح حاجة غلط في الموقع.
@@ -44,10 +44,10 @@ AD_SLOTS = 0
 # فالقاعدة بتتكتب هنا: مرة واحدة في اليوم لكل زائر، بعد ١٥ ثانية، ومش على الصفحات
 # الثابتة ولا على المقالات الحساسة. لو localStorage مش متاح (وضع خاص) منحقنش خالص:
 # الأفضل نضيّع ظهور على إننا نزعج زائر.
-SOCIAL_SRC = "https://bauval.org/14/0a5b3834612e35050acd3ccf38ee4bb9"
+SOCIAL_SRC = ""
 SENSITIVE_PAGE = False
-NATIVE_SRC = "https://bauval.org/21/e56e6994556221e1fc2ed70e67644e53"
-NATIVE_ID = "container-e56e6994556221e1fc2ed70e67644e53"
+NATIVE_SRC = ""
+NATIVE_ID = ""
 
 # 2026-12-24 — البوبندر ممنوع بقرار main. السبب قابل للفحص: بيفتح نافذة الزائر مطلبهاش،
 # والنمط ده مذكور بالاسم في سياسات AdSense كتنفيذ مرفوض، والموقع مستهدِف AdSense.
@@ -80,18 +80,14 @@ def ad_aside():
             '<script type="text/javascript">'
             "atOptions = {'key' : '%s', 'format' : 'iframe', 'height' : 250, 'width' : 300, 'params' : {}};"
             '</script>'
-            '<script type="text/javascript" src="//www.highperformanceformat.com/%s/invoke.js"></script>'
+            '<script type="text/javascript" src="//invalid.example/%s/invoke.js"></script>'
             '</div></aside>' % (AD_KEY, AD_KEY))
 
 
 def native_aside():
     """Native Banner — نفس ستايل الإعلان، حاوية واحدة بس في الصفحة."""
-    return ''   # 2026-12-25: اتشال مع بقية أدستيرا (scareware على الموبايل).
-    if not ADS_ON:
-        return ''
-    return ('<aside aria-label="إعلان" class="ad native"><span class="lab">إعلان</span>'
-            '<div class="slot"><script async fetchpriority="high" data-cfasync="false" '
-            'src="%s"></script><div id="%s"></div></div></aside>' % (NATIVE_SRC, NATIVE_ID))
+    return ''   # 2026-12-25: الإعلانات اتشالت من الدومين بقرار main — الكود الميت اتشال.
+
 SITE_NAME, TAGLINE, BASE, CAIRO = R.SITE_NAME, R.TAGLINE, R.BASE, R.CAIRO
 
 GEN_LABEL = 'صورة مولّدة بالذكاء الاصطناعي — ليست صورة للحدث'
@@ -707,7 +703,7 @@ def article_page(site, a, stories):
                     '<script type="text/javascript">'
                     "atOptions = {'key' : '%s', 'format' : 'iframe', 'height' : 250, 'width' : 300, 'params' : {}};"
                     '</script>'
-                    '<script type="text/javascript" src="//www.highperformanceformat.com/%s/invoke.js"></script>'
+                    '<script type="text/javascript" src="//invalid.example/%s/invoke.js"></script>'
                     '</div></aside>' % (AD_KEY, AD_KEY))
                 prose.append(native_aside())
 
