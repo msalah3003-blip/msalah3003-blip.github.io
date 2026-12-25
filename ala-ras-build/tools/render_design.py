@@ -14,6 +14,7 @@ plate, ahead, abody, prose, pull, aside, srcs, seclist, sres ...)، والقوا
 """
 import json
 import os
+import urllib.parse
 import sys
 from datetime import datetime
 
@@ -467,6 +468,45 @@ def bulletin_block(prefix=''):
         prefix, attr(b['file']), paras)
 
 
+def brief_player(prefix=''):
+    """مشغّل الموجز الصوتي اليومي على الرئيسية. الملف بيتحدد من data/brief-audio.json لو موجود."""
+    try:
+        cfg = json.load(open(os.path.join(HERE, '..', 'data', 'brief-audio.json'), encoding='utf-8'))
+    except Exception:
+        return ''
+    src = (cfg.get('src') or '').strip()
+    if not src:
+        return ''
+    dur = int(cfg.get('duration') or 0)
+    mm, ss = divmod(dur, 60)
+    title = esc(cfg.get('title') or 'الموجز الصوتي اليومي')
+    ep = esc(cfg.get('episode') or '')
+    return (f'<section class="band tight" aria-labelledby="ala-brief-h"><div class="wrap">'
+            f'<div class="ala-listen ala-listen--hero" data-playing="false" data-src="{attr(prefix + src)}" '
+            f'data-duration="{dur}" data-download="{attr(src.rsplit("/", 1)[-1])}">'
+            f'<div class="ala-listen__head"><span class="ala-listen__lab"><i></i>الموجز الصوتي اليومي</span>'
+            f'<span class="ala-listen__time" data-time>0:00 / {mm}:{ss:02d}</span></div>'
+            f'<p class="ala-listen__ep" id="ala-brief-h">{ep}</p>'
+            f'<p class="ala-listen__title">{title}</p>'
+            '<div class="ala-listen__row">'
+            '<button class="ala-listen__play" type="button" aria-label="تشغيل الموجز">'
+            '<svg class="ala-ico-play" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>'
+            '<svg class="ala-ico-pause" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6 5h4v14H6zM14 5h4v14h-4z"/></svg>'
+            '</button>'
+            '<div class="ala-listen__seekwrap"><input class="ala-listen__seek" type="range" min="0" max="100" '
+            'step="0.1" value="0" aria-label="شريط التقدّم" aria-valuetext="0:00"></div>'
+            '<div class="ala-listen__tools">'
+            '<button class="ala-listen__sp" type="button" data-rate="0.75" aria-pressed="false">0.75×</button>'
+            '<button class="ala-listen__sp" type="button" data-rate="1" aria-pressed="true">1×</button>'
+            '<button class="ala-listen__sp" type="button" data-rate="1.25" aria-pressed="false">1.25×</button>'
+            '<button class="ala-listen__sp" type="button" data-rate="1.5" aria-pressed="false">1.5×</button>'
+            f'<a class="ala-listen__dl" href="{attr(prefix + src)}" download="{attr(src.rsplit("/", 1)[-1])}" aria-label="تحميل الموجز الصوتي">'
+            '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 3v12m0 0l-4-4m4 4l4-4M4 21h16"/></svg>'
+            '<span>تحميل</span></a></div>'
+            f'<audio preload="metadata" src="{attr(prefix + src)}"></audio>'
+            '</div></div></div></section>')
+
+
 def home_page(site, stories):
     global SENSITIVE_PAGE
     SENSITIVE_PAGE = False
@@ -479,7 +519,11 @@ def home_page(site, stories):
     side = rest[:4]
     latest = rest[:3]
     with_angle = next((a for a in stories if a.get('angle')), None)
-    body = [bulletin_block(prefix), cover(lead, prefix, site), coverlines(side, prefix)]
+    body = [bulletin_block(prefix), cover(lead, prefix, site)]
+    _brief = brief_player(prefix)
+    if _brief:
+        body.append(_brief)
+    body.append(coverlines(side, prefix))
     body.append('<section class="band tight"><div class="wrap">'
                 + sechead('أحدث الصفحات', 'search.html', 'بحث في الموقع')
                 + card_grid(latest, prefix, site) + '</div></section>')
@@ -501,6 +545,39 @@ def home_page(site, stories):
             + nav(prefix, '', present)
             + '<main id="main">' + ''.join(body) + footer(prefix, present))
 
+
+def listen_block(a, prefix='../'):
+    """مشغّل الصوت للمقالة — ماركب الخط الصوتي (ala-listen)، بيظهر بس للسجلات اللي ليها audio."""
+    au = a.get('audio') or {}
+    src = (au.get('src') or '').strip()
+    if not src:
+        return ''
+    dur = int(au.get('duration') or 0)
+    mm, ss = divmod(dur, 60)
+    dl = au.get('download') or src.rsplit('/', 1)[-1]
+    title = esc(a.get('title') or '')
+    return (f'<div class="ala-listen" data-playing="false" data-src="{attr(prefix + src)}" '
+            f'data-duration="{dur}" data-download="{attr(dl)}">'
+            f'<div class="ala-listen__head"><span class="ala-listen__lab"><i></i>اسمع الخبر</span>'
+            f'<span class="ala-listen__time" data-time>0:00 / {mm}:{ss:02d}</span></div>'
+            f'<p class="ala-listen__title">{title}</p>'
+            '<div class="ala-listen__row">'
+            '<button class="ala-listen__play" type="button" aria-label="تشغيل الصوت">'
+            '<svg class="ala-ico-play" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>'
+            '<svg class="ala-ico-pause" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6 5h4v14H6zM14 5h4v14h-4z"/></svg>'
+            '</button>'
+            '<div class="ala-listen__seekwrap"><input class="ala-listen__seek" type="range" min="0" max="100" '
+            'step="0.1" value="0" aria-label="شريط التقدّم" aria-valuetext="0:00"></div>'
+            '<div class="ala-listen__tools">'
+            '<button class="ala-listen__sp" type="button" data-rate="0.75" aria-pressed="false">0.75×</button>'
+            '<button class="ala-listen__sp" type="button" data-rate="1" aria-pressed="true">1×</button>'
+            '<button class="ala-listen__sp" type="button" data-rate="1.25" aria-pressed="false">1.25×</button>'
+            '<button class="ala-listen__sp" type="button" data-rate="1.5" aria-pressed="false">1.5×</button>'
+            f'<a class="ala-listen__dl" href="{attr(prefix + src)}" download="{attr(dl)}" aria-label="تحميل الملف الصوتي">'
+            '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 3v12m0 0l-4-4m4 4l4-4M4 21h16"/></svg>'
+            '<span>تحميل</span></a></div>'
+            f'<audio preload="metadata" src="{attr(prefix + src)}"></audio>'
+            '</div></div>')
 
 def article_page(site, a, stories):
     global SENSITIVE_PAGE
@@ -573,7 +650,7 @@ def article_page(site, a, stories):
         _src = esc(_m['file'])
         _w = _m.get('widths') or [400, 800, 1200]
         _base = _m['file'].rsplit('-', 1)[0]
-        _srcset = ', '.join(f'{prefix}{_base}-{w}.webp {w}w' for w in _w)
+        _srcset = ', '.join(f'{_base}-{w}.webp {w}w' for w in _w)
         body_media = ('<figure class="bodyfig">'
                       f'<img src="{prefix}{_src}" srcset="{_srcset}" '
                       f'sizes="(max-width:760px) 100vw, 720px" width="{_w[-1]}" height="{(int(_w[-1])*2)//3}" '
@@ -628,10 +705,16 @@ def article_page(site, a, stories):
         items = ''.join(f'<li>{esc(c)}</li>' for c in a['context'])
         context = f'<div class="context"><h4>الخلفية</h4><ul>{items}</ul></div>'
 
-    srcs = ''.join(
-        f'<li><div><div class="t"><a href="{attr(s["url"])}" rel="noopener nofollow" target="_blank">'
-        f'{esc(s["title"])}</a></div><div class="o">{esc(s.get("outlet") or "")}</div></div></li>'
-        for s in a.get('sources') or [])
+    def _src_item(s):
+        # مصدر من غير رابط صالح بيتكتب نص عادي، مش لينك بيفتح صفحة عامة أو صفحة ميتة.
+        u = (s.get("url") or "").strip()
+        t = esc(urllib.parse.unquote(s.get("title") or ""))
+        o = esc(s.get("outlet") or "")
+        head = (f'<a href="{attr(u)}" rel="noopener nofollow" target="_blank">{t}</a>'
+                if u.startswith("http") else f'<span>{t}</span>')
+        return f'<li><div><div class="t">{head}</div><div class="o">{o}</div></div></li>'
+
+    srcs = ''.join(_src_item(s) for s in (a.get('sources') or []))
     sources = (f'<div class="srcs"><h4>المصادر <span>{src_label(a)}</span></h4>'
                f'<ol>{srcs}</ol></div>')
 
@@ -696,7 +779,8 @@ def article_page(site, a, stories):
               f'<span class="sep">·</span><span class="src">{src_label(a)}</span></div></header></div>'
             + hero + sens
             + f'<div class="wrap"><div class="abody"><div>'
-              f'<div class="prose">{"".join(prose)}</div>{pull}{context}{sources}{share}{pubbox}</div>'
+              + listen_block(a, '../')
+              + f'<div class="prose">{"".join(prose)}</div>{pull}{context}{sources}{share}{pubbox}</div>'
               + aside + '</div></div>'
             + f'<section class="band"><div class="wrap">' + sechead('صفحات ذات صلة', '', '')
             + card_grid(related, prefix, site) + '</div></section>'

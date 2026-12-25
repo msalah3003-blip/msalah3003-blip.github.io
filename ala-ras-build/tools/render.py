@@ -301,7 +301,7 @@ def article_page(site, a, stories):
             + '</head>\n' + body_open + '\n'
             + topbar(prefix, datetime.now(CAIRO))
             + nav(prefix, a['section'], present)
-            + f'''<main class="wrap">
+            + f'''<main class="wrap" id="main">
 <article class="post">
 <p class="crumbs"><a href="{prefix}index.html">الرئيسية</a><span>›</span><a href="{prefix}qism/{SECKEY.get(a['section'],'world')}/index.html">{esc(a['section'])}</a></p>
 <span class="kicker">{esc(a['section'])}</span>
@@ -351,7 +351,7 @@ def home_page(site, stories):
     lead = stories[0]
     latest = stories[1:4]
 
-    blocks = [f'<main class="wrap">\n{lead_block(lead, prefix, site)}']
+    blocks = [f'<main class="wrap" id="main">\n{lead_block(lead, prefix, site)}']
     blocks.append('<section class="section-block"><h2 class="sechead"><span>أحدث الصفحات</span>'
                   f'<a href="search.html">بحث في الموقع ←</a></h2>{card_grid(latest, prefix, site)}</section>')
 
@@ -405,7 +405,7 @@ def qism_page(site, name, key, stories):
     intro = f'<p style="font-family:var(--serif);font-size:15px;color:var(--muted);margin:16px 0 0">{SECINTRO.get(name,"")} — {count_ar(len(sec))}</p>'
     if not sec:
         return None  # قسم من غير صفحات ما بيتنشرش أصلاً
-    body = [f'<main class="wrap">\n{intro}\n{lead_block(sec[0], prefix, site)}',
+    body = [f'<main class="wrap" id="main">\n{intro}\n{lead_block(sec[0], prefix, site)}',
             f'<section class="section-block"><h2 class="sechead"><span>كل صفحات {name}</span></h2>'
             f'{card_grid(sec[1:] or sec[:1], prefix, site)}</section>']
     return (head(prefix, title, f'{SECINTRO.get(name,"")} — كل صفحات {name} في {SITE_NAME}')
@@ -417,7 +417,7 @@ def qism_page(site, name, key, stories):
 
 def notfound_page(present):
     prefix = ''
-    body = f'''<main class="wrap">
+    body = f'''<main class="wrap" id="main">
 <div class="post" style="padding:60px 0 40px;max-width:760px;margin:0 auto;text-align:center">
 <span class="kicker">خطأ 404</span>
 <h1 style="font-size:clamp(26px,5vw,40px);margin:0 0 14px">الصفحة دي مش موجودة</h1>
@@ -457,7 +457,7 @@ q.addEventListener('input', function(){ render(q.value); });
 var m = location.search.match(/[?&]q=([^&]*)/);
 if(m){ q.value = decodeURIComponent(m[1].replace(/\\+/g,' ')); render(q.value); }
 </script>'''
-    body = f'''<main class="wrap">
+    body = f'''<main class="wrap" id="main">
 <div class="post" style="padding-top:22px;max-width:860px;margin:0 auto">
 <h1 style="font-size:clamp(24px,4.6vw,34px);margin:0 0 14px;color:var(--ink)">بحث في الموقع</h1>
 <div class="searchbox"><input aria-label="بحث" id="q" placeholder="اكتب كلمة… مثال: الذكاء الاصطناعي، غزة، البورصة" type="search"/></div>

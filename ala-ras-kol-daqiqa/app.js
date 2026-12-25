@@ -177,3 +177,72 @@
   if (m) { q.value = decodeURIComponent(m[1].replace(/\+/g, ' ')); }
   run();
 })();
+
+/* ala-listen: JS مشغّل الصوت (حزمة الخط الصوتي) */
+قبل </body>.
+     بيشتغل على أي عدد من المشغّلات في نفس الصفحة.
+     ====================================================================== -->
+<script>
+(function(){
+  'use strict';
+  function fmt(s){
+    if(!isFinite(s)||s<0) s=0;
+    var m=Math.floor(s/60), x=Math.floor(s%60);
+    return m+':'+(x<10?'0':'')+x;
+  }
+  document.querySelectorAll('.ala-listen').forEach(function(root){
+    var audio=root.querySelector('audio');
+    var play=root.querySelector('.ala-listen__play');
+    var seek=root.querySelector('.ala-listen__seek');
+    var timeEl=root.querySelector('[data-time]');
+    var dl=root.querySelector('.ala-listen__dl');
+    var rates=root.querySelectorAll('.ala-listen__sp');
+    if(!audio||!play||!seek) return;
+    var known=parseFloat(root.getAttribute('data-duration')||'0');
+
+    function total(){ return isFinite(audio.duration)&&audio.duration>0 ? audio.duration : known; }
+    function paint(){
+      var t=total(), c=audio.currentTime||0;
+      var pct=t?Math.min(100,(c/t)*100):0;
+      root.style.setProperty('--ala-p',pct+'%');
+      if(document.activeElement!==seek) seek.value=pct;
+      seek.setAttribute('aria-valuetext',fmt(c));
+      if(timeEl) timeEl.textContent=fmt(c)+' / '+fmt(t);
+    }
+    function setPlaying(on){
+      root.setAttribute('data-playing',on?'true':'false');
+      play.setAttribute('aria-label',on?'إيقاف مؤقت':'تشغيل الصوت');
+    }
+    play.addEventListener('click',function(){
+      if(audio.paused){
+        var pr=audio.play();
+        if(pr&&pr.catch) pr.catch(function(){ setPlaying(false); });
+      } else { audio.pause(); }
+    });
+    audio.addEventListener('play',function(){ setPlaying(true); });
+    audio.addEventListener('pause',function(){ setPlaying(false); });
+    audio.addEventListener('ended',function(){ setPlaying(false); seek.value=0; root.style.setProperty('--ala-p','0%'); paint(); });
+    audio.addEventListener('timeupdate',paint);
+    audio.addEventListener('loadedmetadata',paint);
+    audio.addEventListener('durationchange',paint);
+    seek.addEventListener('input',function(){
+      var t=total();
+      if(t) audio.currentTime=(parseFloat(seek.value)/100)*t;
+      root.style.setProperty('--ala-p',seek.value+'%');
+    });
+    rates.forEach(function(b){
+      b.addEventListener('click',function(){
+        var r=parseFloat(b.getAttribute('data-rate'))||1;
+        audio.playbackRate=r;
+        rates.forEach(function(o){ o.setAttribute('aria-pressed',o===b?'true':'false'); });
+      });
+    });
+    if(dl){
+      var name=root.getAttribute('data-download');
+      if(name) dl.setAttribute('download',name);
+      var src=audio.getAttribute('src');
+      if(src) dl.setAttribute('href',src);
+    }
+    paint();
+  });
+})();

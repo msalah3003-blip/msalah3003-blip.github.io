@@ -55,6 +55,7 @@ def to_story(rec):
         "sensitive": bool(rec.get("sensitive")),
         "plate": bool(img.get("fallback")),
         "generated": bool(img.get("generated")),
+        "audio": rec.get("audio") or None,
     }
 
 
