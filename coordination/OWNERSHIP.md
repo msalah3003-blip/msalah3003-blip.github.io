@@ -236,3 +236,4 @@
 | MAIL-01 | صندوق بريد m.salah3003@gmail.com | https://mail.google.com/ | agent-01M9Z4V3VC7M6DF9904166GSZP | 2026-12-25 | قراءة وفرز فقط · تغيير فلتر أو لافتة يحتاج قفل قبله |
 | ADS-01 | حسابات شبكات الإعلان (Adsterra · Monetag · AdMaven · HilltopAds · Infolinks) | https://beta.publishers.adsterra.com/ | agent-01M9YJA8HFA1RW5AYZZV02GCT1 | 2026-12-25 | صفر تاج مركّب · الخط موقوف بقرار ١٦/١٢ |
 | ANA-01 | خريطة منافسين يوتيوب + قياس التحويل | https://files.instinct.com/u7i3yodnlqof | agent-01MAKN55YBK7KJ6FYXQWFHX10G | 2026-12-25 | قراءة صفحات عامة بس · الملف PRIVATE |
+| RADAR-01 | رادار الترند: workflow `radar.yml` + `data/radar/` + `data/briefs-pubitems.json` | https://github.com/msalah3003-blip/msalah3003-blip.github.io/blob/main/.github/workflows/radar.yml | agent-01MA4NFW9T163YHP95C9502DNK | 2026-12-25 | رادار كل 60 دقيقة (قرار محمد 24-12) · مفيش نشر ولا قناة · `trends.yml` و`tools/build_production_line.py` مش ملكي (TREND-02/TREND-03) |
