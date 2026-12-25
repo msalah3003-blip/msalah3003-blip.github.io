@@ -143,15 +143,17 @@ jobs:
           # snapshot, a queue or project state. Nothing is deleted from the repository: only
           # what reaches _site changes. Every path included below is either a page listed in
           # sitemap.xml or a file a published page fetches at run time.
+          # 2026-12-25: ala-ras-build is the source tree of «على رأس كل دقيقة» — gen.py،
+          # render_design.py، content.json، data/feed-urls.json. GitHub Pages بيخدم الريبو
+          # كله، فكانت بتخرج ٢٠٠ للعامة. البناء بيقراها من الريبو في الـCI مش من _site.
+          # ملاحظة: التعليق فوق الأمر مش جواه — كومنت في نص سطر متابعة بـ\ بيكسر الأمر
+          # (اتجرب فعلًا: ٣ deploys حمرا على «Stage site files»).
           rsync -a \
             --exclude='.git' \
             --exclude='_site' \
             --exclude='.github' \
             --exclude='node_modules' \
             --exclude='*.md' \
-            # 2026-12-25: ala-ras-build is the source tree of «على رأس كل دقيقة» — gen.py،
-            # render_design.py، content.json، data/feed-urls.json. GitHub Pages بيخدم الريبو
-            # كله، فكانت بتخرج ٢٠٠ للعامة. البناء بيقراها من الريبو في الـCI، مش من _site.
             --exclude='ala-ras-build/**' \
             --include='empire-app/' \
             --include='empire-app/latest.json' \
