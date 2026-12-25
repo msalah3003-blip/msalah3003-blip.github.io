@@ -1,0 +1,77 @@
+# Hand-run tool: properties/descriptions-ar.json, taken from the Arabic descriptions already on the
+# live index page, plus the one line in build_properties.py that reads it before the feed subject.
+# Does not regenerate the page: the feed still has no row for the news property.
+name: properties arabic descriptions
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  desc:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Write the descriptions file and patch the generator
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          import re, json, html, os, urllib.request
+          u = 'https://msalah3003-blip.github.io/properties/'
+          s = urllib.request.urlopen(urllib.request.Request(u, headers={'User-Agent': 'Mozilla/5.0'}), timeout=30).read().decode('utf-8')
+          cards = re.findall(r'<article class="pcard">.*?</article>', s, re.S)
+          slugs, urls = {}, {}
+          for c in cards:
+              m = re.search(r'<h3><a href="([^"]+)"', c)
+              j = re.search(r'<p class="subj">(.*?)</p>', c, re.S)
+              if not m or not j:
+                  continue
+              txt = html.unescape(re.sub('<[^>]+>', '', j.group(1))).strip()
+              if not txt:
+                  continue
+              url = m.group(1)
+              k = re.match(r'https://msalah3003-blip\.github\.io/([^/"]+)/?$', url)
+              if k:
+                  slugs[k.group(1)] = txt
+              urls[url.rstrip('/')] = txt
+          json.dump({'slugs': slugs, 'urls': urls}, open('properties/descriptions-ar.json', 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
+          print('descriptions-ar.json: %d slugs, %d urls' % (len(slugs), len(urls)))
+          
+          p = 'properties/tools/build_properties.py'
+          t = open(p, encoding='utf-8').read()
+          if 'DESC_AR' in t:
+              print('generator: already reads the Arabic descriptions')
+          else:
+              a = 'def ltr(text):'
+              load = ("_DESC_PATH = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'descriptions-ar.json')\n"
+                      "try:\n    _D = json.load(open(_DESC_PATH, encoding='utf-8'))\nexcept OSError:\n    _D = {}\n"
+                      "DESC_AR = _D.get('slugs') or {}\nDESC_AR_URL = _D.get('urls') or {}\n\n\n")
+              old = "    subj = ltr(r.get('subject') or '') or 'لم يُكتب وصف بعد'"
+              new = ("    subj = ltr(DESC_AR.get(r.get('slug')) or DESC_AR_URL.get((r.get('url') or '').rstrip('/'))"
+                     " or r.get('subject') or '') or 'لم يُكتب وصف بعد'")
+              if a not in t or old not in t:
+                  print('::error::generator anchors not found')
+                  raise SystemExit(1)
+              t = t.replace(a, load + a, 1).replace(old, new, 1)
+              open(p, 'w', encoding='utf-8').write(t)
+              print('generator: reads descriptions-ar.json first, the feed subject second')
+          PY
+          python3 -m py_compile properties/tools/build_properties.py
+          echo "py_compile ok"
+      - name: Commit and push
+        run: |
+          set -uo pipefail
+          git config user.name "news-property"
+          git config user.email "actions@users.noreply.github.com"
+          git add -A
+          if git diff --cached --quiet; then echo "nothing staged"; exit 0; fi
+          git commit -m "[agent-01MAF4N09QRP0YYR0RX94ECTFT][web] properties: Arabic descriptions in their own file, read before the feed subject"
+          for i in $(seq 1 10); do
+            git fetch -q origin main
+            if git rebase origin/main >/dev/null 2>&1; then
+              if git push origin HEAD:main; then echo "pushed on attempt $i"; git log -1 --format='%H %s'; exit 0; fi
+            else
+              git rebase --abort >/dev/null 2>&1 || true
+            fi
+            sleep 8
+          done
+          echo "::error::push failed"; exit 1
