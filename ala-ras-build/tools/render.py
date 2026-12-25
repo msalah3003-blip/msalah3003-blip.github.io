@@ -95,6 +95,21 @@ def srcset(slug, root='', widths=(400, 800, 1200)):
 _SITE = None
 
 
+def _img_dims(site, slug, w):
+    """(width, height) of img/<slug>-<w>.webp, so the page reserves the real box."""
+    base = site or _SITE or '.'
+    path = os.path.join(base, 'img', "%s-%d.webp" % (slug, w))
+    try:
+        from PIL import Image
+        with Image.open(path) as im:
+            iw, ih = im.size
+        if iw <= 0 or ih <= 0:
+            return w, 500
+        return w, int(round(ih * w / float(iw)))
+    except Exception:
+        return w, 500
+
+
 def has_image(site, a):
     site = site or _SITE or '.'
     return os.path.exists(os.path.join(site, 'img', f"{a['slug']}-800.webp"))
@@ -108,7 +123,8 @@ def img_tag(site, a, sizes, root='', loading='', cls='', widths=(400, 800, 1200)
                 '<span class="ph-text">لا توجد صورة متاحة بترخيص يسمح بإعادة النشر لهذا الخبر</span></div>')
     ld = f' loading="{loading}"' if loading else ''
     _w = max(widths)
-    return (f'<img alt="{attr(a.get("alt") or a["title"])}" class="{cls}" height="500"{ld} '
+    _w, _h = _img_dims(site, a['slug'], _w)
+    return (f'<img alt="{attr(a.get("alt") or a["title"])}" class="{cls}" height="{_h}"{ld} '
             f'sizes="{sizes}" src="{root}img/{a["slug"]}-{_w}.webp" '
             f'srcset="{srcset(a["slug"], root, widths)}" width="{_w}"/>')
 
