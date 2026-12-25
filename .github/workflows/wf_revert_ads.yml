@@ -1,0 +1,18 @@
+# revert the ad-strip commit site-wide (main decision 2026-12-25)
+name: revert ad strip
+on:
+  push:
+    paths:
+      - '.github/workflows/wf_revert_ads.yml'
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  revert:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Revert the strip
+        run: python3 .github/revert_ads_strip.py
