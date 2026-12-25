@@ -24,3 +24,4 @@
 | L-005 | coordination/BIG-PICTURE.md | agent-01MAF4N09QRP0YYR0RX94ECTFT | 2026-12-25 14:07 | 2026-12-25 14:12 | إضافة ٣ بنود بقرار main (مجالات التركيز · صف المراقبة ٩ص · سلطة ٢٢/١٢) |
 | L-005 | — | agent-01MAF4N09QRP0YYR0RX94ECTFT | — | انتهى | الرفع خلص واتأكد بـgit show |
 | L-006 | coordination/DECISIONS.md · PROBLEMS.md | agent-01MAF4N09QRP0YYR0RX94ECTFT | 2026-12-25 14:13 | 2026-12-25 14:20 | ١٧ سطر قرارات ملكية + P-009 بأمر main |
+| L-006 | — | agent-01MAF4N09QRP0YYR0RX94ECTFT | — | انتهى | الرفع خلص واتأكد بـgit show |
