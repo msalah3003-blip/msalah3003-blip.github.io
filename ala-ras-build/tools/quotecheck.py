@@ -127,6 +127,10 @@ def check_all():
         rec_paths += sorted(glob.glob(os.path.join(d, "*.json")))
     for fn in rec_paths:
         rec = json.load(open(fn, encoding="utf-8"))
+        if not isinstance(rec, dict):
+            # أرشيف قديم على شكل قايمة (editorial/_legacy-*.json) كان بيوقّع الفاحص بـAttributeError،
+            # والوقوع ده كان بيعدّي من البوّابة كأنه «صفر مشاكل». مش سجل، فبيتخطّى.
+            continue
         if str(rec.get("kind") or "").startswith("example"):
             continue          # shape examples are documentation, not pages
         for code, body in (rec.get("langs") or {}).items():

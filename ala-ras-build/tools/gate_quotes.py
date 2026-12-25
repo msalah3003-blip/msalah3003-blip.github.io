@@ -19,8 +19,19 @@ BAD = ("NOT_FOUND", "unverified_fetch", "BODY_OVERLAP")
 
 
 def main():
+    import time
+    audit_path = os.path.join(ROOT, "data", "quote-audit.json")
+    started = time.time() - 2
     r = subprocess.run([sys.executable, os.path.join(HERE, "quotecheck.py")],
                        capture_output=True, text=True, timeout=900)
+    # فاحص وقع وملف قديم = «صفر مشاكل» كذابة: الفاحص بيموت بكود 1، والبوّابة كانت بتقرا
+    # ملف الجولة اللي قبله. الملف لازم يكون اتكتب في الجولة دي، وإلا البوّابة بتقف.
+    if os.path.exists(audit_path) and os.path.getmtime(audit_path) < started:
+        err = (r.stderr or "").strip().splitlines()
+        print("  ✗ الفاحص ما كتبش data/quote-audit.json في الجولة دي — الحكم قديم، مش نظيف")
+        if err:
+            print("     " + err[-1][:200])
+        return 1
     # فاحص بيقع مش فاحص ناجح: لو الملف مش اتكتب من جديد، البوّابة بتقف بدل ما تقرا حكم قديم
     if r.returncode not in (0, 1):
         print("  ✗ فاحص الاقتباس وقع: " + (r.stderr or r.stdout or "")[-300:])

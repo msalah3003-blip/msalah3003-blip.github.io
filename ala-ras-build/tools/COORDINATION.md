@@ -249,3 +249,23 @@ injected it, and the served site still carried it on three pages. A guard must r
 and live outside the file that draws the thing. Prove it fires: inject one, watch it fail, remove it, watch it
 pass.*
 
+## ١٥) الحارس اتشال في `8657d3e`، وبوابة الاقتباس كانت بتعدّي فاحص وقع (2026-12-25، 02:04)
+
+**الأول — الحارس:** كوميت `8657d3e` «prune: never delete a page the gate did not reject; editorial files
+may hold a list» كتب `gen.py` من نسخة قديمة، فحارس البوبندر اللي أضفته في `667964e` اتشال. البوبندر نفسه
+**مرجعش** (الصفحات المخدومة فيها صفر `abscloud`)، فاللي ضاع هو الحارس مش المنع. أعدت الحارس زي ما هو،
+والبناء الجديد طبع `popunder guard: 0 ملف من 77`. الدرس: أي ملف بيكتبه وكيل تاني من نسخة قديمة بيمسح
+أي حارس جوه الملف ده — الحارس لازم يتعاد بعد كل كوميت خارجي، والقياس هو اللي بيقول.
+
+**التاني — بوابة الاقتباس كانت بتعدّي وهي واقعة:** `quotecheck.py` كان بيقع بـAttributeError على
+`editorial/_legacy-2026-12-23.json` (أرشيف على شكل قايمة مش قاموس). الفاحص بيطلع بكود 1، و`gate_quotes`
+كان بيعتبر 1 نتيجة طبيعية، فبيقرا `data/quote-audit.json` من الجولة اللي قبلها ويطبع «0 مشكلة». يعني
+اقتباسات جولتين اتقال عليها «تمام» وهي ما اتفحصتش. الإصلاح: الفاحص بيتخطّى السجلات اللي مش قاموس،
+والبوابة بقت تقارن وقت تعديل ملف الفحص بوقت بداية الجولة — لو الملف ما اتكتبش في الجولة دي، البوابة
+بتقف وتقول «الحكم قديم، مش نظيف». بعد الإصلاح: 82 فحص، 0 مشكلة، والسجل الجديد `verbatim_evidence`.
+
+*Two defects, both silent: the popunder guard was wiped by a stale-base rewrite of gen.py in `8657d3e`
+(the unit itself stayed out — 0 pages carry the domain), and the quote gate was passing while its checker
+crashed on a list-shaped legacy file, reading the previous run's audit as "clean". Both fixed; the gate now
+fails when the audit file is not written in the current run.*
+
