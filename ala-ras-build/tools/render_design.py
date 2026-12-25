@@ -201,6 +201,9 @@ def nav(prefix, active='', present=None):
             continue
         cur = ' aria-current="page"' if name == active else ''
         links.append(f'<a class="s"{cur} href="{prefix}qism/{key}/index.html" style="--i:{i}">{name}</a>')
+    # 2026-12-25: لينك الفهرس في الهيدر على كل صفحة: جوجل مبتجيبش الخريطة من الهوست،
+    # فالاكتشاف بيبقى باللينكات واللينك ده هو الباب.
+    links.append(f'<a class="s idx" href="{prefix}all/">كل الصفحات</a>')
     return (f'<nav aria-label="الأقسام" class="nav"><div class="wrap">' + ''.join(links)
             + f'<span class="grow">{THEME_BTN}{SEARCH_ICON.format(p=prefix)}</span></div></nav>')
 
@@ -632,6 +635,61 @@ def article_page(site, a, stories):
             + f'<section class="band"><div class="wrap">' + sechead('صفحات ذات صلة', '', '')
             + card_grid(related, prefix, site) + '</div></section>'
             + footer(prefix, present))
+
+
+def all_page(site, stories):
+    """صفحة فهرس HTML: كل صفحة على الموقع في مكان واحد، مرتبة بالأقسام.
+    السبب: جوجل مبتجيبش الخريطة من الهوست ده، فالاكتشاف لازم يبقى باللينكات.
+    لينك واحد لكل slug (صيغة المجلد بس: slug/)، ومفيش تكرار."""
+    global SENSITIVE_PAGE
+    SENSITIVE_PAGE = False
+    prefix = '../'
+    present = {a['section'] for a in stories}
+    order = [n for n, k in SECTIONS]
+    seen, groups = set(), {}
+    for a in stories:
+        if a['slug'] in seen:
+            continue
+        seen.add(a['slug'])
+        groups.setdefault(a.get('section') or 'عالم', []).append(a)
+    secs = [n for n in order if n in groups] + [n for n in groups if n not in order]
+    blocks = []
+    for name in secs:
+        key = SECKEY.get(name, 'world')
+        items = ''.join(
+            f'<li><a href="{prefix}{a["slug"]}/">{esc(a["title"])}</a>'
+            f'<span class="d">{date_ar(dt(a))}</span></li>'
+            for a in groups[name])
+        blocks.append(f'<section class="allsec"><h2>{esc(name)} <span class="n">{len(groups[name])}</span>'
+                      f'<a class="more" href="{prefix}qism/{key}/">صفحة القسم</a></h2>'
+                      f'<ol class="alllist">{items}</ol></section>')
+    total = len(seen)
+    now = datetime.now(CAIRO)
+    body = (f'<main id="main"><div class="wrap">'
+            f'<p class="crumbs"><a href="{prefix}index.html">الرئيسية</a>'
+            f'<span class="sl">›</span><span>كل الصفحات</span></p>'
+            f'<header class="ahead"><span class="kick">فهرس</span>'
+            f'<h1>كل الصفحات على «{SITE_NAME}»</h1>'
+            f'<div class="stand"><p class="dek">{total} صفحة، مرتبة بالقسم والأحدث أولًا. كل سطر لينك واحد لصفحة واحدة، والمجموع بيتجدد مع كل بناء.</p></div>'
+            f'</header>'
+            f'<div class="allwrap">{"".join(blocks)}'
+            f'<section class="allsec"><h2>صفحات الموقع</h2><ol class="alllist">'
+            f'<li><a href="{prefix}about.html">عن الموقع وقواعد النشر</a></li>'
+            f'<li><a href="{prefix}editorial-method.html">طريقة التحرير والمصادر</a></li>'
+            f'<li><a href="{prefix}data.html">أرقام التحرير</a></li>'
+            f'<li><a href="{prefix}search.html">بحث في الصفحات</a></li>'
+            f'<li><a href="{prefix}credits.html">مصادر الصور وحقوقها</a></li>'
+            f'<li><a href="{prefix}privacy.html">الخصوصية والكوكيز</a></li>'
+            f'<li><a href="{prefix}terms.html">شروط الاستخدام</a></li>'
+            f'<li><a href="{prefix}disclaimer.html">إخلاء المسؤولية</a></li>'
+            f'<li><a href="{prefix}contact.html">التواصل</a></li></ol></section>'
+            f'</div></div></main>')
+    return (head(prefix, f'كل الصفحات · {SITE_NAME}',
+                 f'{total} صفحة من «{SITE_NAME}»، مرتبة بالقسم والتاريخ.')
+            + '</head>\n<body>'
+            + f'<a class="skip" href="#main">تخطى إلى المحتوى</a>'
+            + top(prefix, now) + mast(prefix, now, live_pages(site) or total, small=True)
+            + nav(prefix, '', present) + body + footer(prefix, present))
 
 
 def qism_page(site, name, key, stories):

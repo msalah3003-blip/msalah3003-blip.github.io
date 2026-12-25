@@ -96,6 +96,9 @@ def write_pages(published, site_dir, write, all_recs=None, roundup_writer=None):
             continue  # قسم من غير صفحات: مفيش صفحة، ومفيش لينك
         write(f"qism/{key}/index.html", page)
     write("search.html", RD.search_page(stories, None, site_dir))
+    # فهرس HTML لكل الصفحات: بيتولّد من نفس قايمة الستوريز بتاعة المقالات
+    # والخريطة، فما بيقدمش عن البناء، ومفيش نسخة يدوية تتقدم.
+    write("all/index.html", RD.all_page(site_dir, stories))
     write("data.html", RD.data_page(stories, site_dir))
     write("feed.xml", R.feed(stories))
     if roundup_writer:
