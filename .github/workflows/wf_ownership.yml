@@ -1,0 +1,45 @@
+# Hand-run tool: one appended row in coordination/OWNERSHIP.md. SITE-21 (molakhas) and the 262
+# pages that carry a link to the news property were owned by an agent that is no longer alive.
+name: ownership row for SITE-21
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  own:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Append the row
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          p = 'coordination/OWNERSHIP.md'
+          row = ('| SITE-21 | ملخّص | https://msalah3003-blip.github.io/molakhas/ | agent-01MAF4N09QRP0YYR0RX94ECTFT | 2026-12-25 | '
+                 '[موقع] · نقل ملكية بقرار main 17:20 — المالك المسجل `agent-01MAF19FYBTJJF7BM4SFGSDE8C` مش في قايمة الوكلاء الحيّة · '
+                 'ومعاه الـ262 صفحة اللي فيها لينك للموقع الرئيسي (shop 177 · en 41 · dimagh-ala 4 · thikaa 40) |\n')
+          s = open(p, encoding='utf-8').read()
+          if 'agent-01MAF19FYBTJJF7BM4SFGSDE8C' in s and 'نقل ملكية بقرار main 17:20' in s:
+              print('row already appended')
+          else:
+              open(p, 'a', encoding='utf-8').write(row)
+              print('row appended')
+          PY
+      - name: Commit and push
+        run: |
+          set -uo pipefail
+          git config user.name "news-property"
+          git config user.email "actions@users.noreply.github.com"
+          git add -A coordination/OWNERSHIP.md
+          if git diff --cached --quiet; then echo "nothing staged"; exit 0; fi
+          git commit -m "[agent-01MAF4N09QRP0YYR0RX94ECTFT][web] OWNERSHIP: SITE-21 and the 262 linked pages go to this agent"
+          for i in $(seq 1 10); do
+            git fetch -q origin main
+            if git rebase origin/main >/dev/null 2>&1; then
+              if git push origin HEAD:main; then echo "pushed on attempt $i"; git log -1 --format='%H %s'; exit 0; fi
+            else
+              git rebase --abort >/dev/null 2>&1 || true
+            fi
+            sleep 8
+          done
+          echo "::error::push failed"; exit 1
