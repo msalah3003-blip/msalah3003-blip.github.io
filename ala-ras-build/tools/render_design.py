@@ -230,9 +230,9 @@ def is_plate(a):
     return bool(a.get('plate')) or 'لوحة مصممة' in (a.get('license') or '')
 
 
-def shot(a, prefix, site, ratio='r32', sizes='(max-width:760px) 100vw, 620px', loading=''):
+def shot(a, prefix, site, ratio='r32', sizes='(max-width:760px) 100vw, 620px', loading='', widths=(400, 800, 1200)):
     """الصورة في إطار التصميم. المولّدة بتاخد سطرها تحت الصورة في نفس مكان الكريدت."""
-    inner = img_tag(site, a, sizes, prefix, loading)
+    inner = img_tag(site, a, sizes, prefix, loading, widths=widths)
     if not has_image(site, a):
         return ('<div class="shot r32"><div class="genplate" role="img" '
                 'aria-label="لا توجد صورة مرخّصة لهذا الخبر">'
@@ -261,7 +261,7 @@ def src_label(a):
 def card(a, prefix, site, i=0):
     return (f'<article class="card" data-reveal="img" style="--i:{i}">'
             f'<a class="shotlink" href="{prefix}{a["slug"]}/index.html" tabindex="-1" aria-hidden="true">'
-            f'{shot(a, prefix, site, "r32", "(max-width:720px) 100vw, 380px", "lazy")}</a>'
+            f'{shot(a, prefix, site, "r32", "(max-width:720px) 100vw, 380px", "lazy", widths=(400,))}</a>'
             f'<span class="kick">{esc(a["section"])}</span>'
             f'<h3><a href="{prefix}{a["slug"]}/index.html" '
             f'style="view-transition-name:vtt-{a["slug"]}">{esc(a["title"])}</a></h3>'
@@ -284,7 +284,7 @@ def sechead(title, more_href='', more_text=''):
 def cover(a, prefix, site):
     """الغلاف: نفس الهوكس اللي motion.js بيدوّر عليها — cover-scene/data-scene، cover-media،
     cover-shade، cover-txt. من غير .cover-txt الطبقات مبتتحركش والنص بيفضل مخفي في الوضع المتحرك."""
-    img = img_tag(site, a, '100vw', prefix)
+    img = img_tag(site, a, '100vw', prefix, widths=(400, 800))
     img = img.replace('<img ', f'<img style="view-transition-name:vt-{a["slug"]}" ', 1)
     return (f'<section class="cover-scene" data-scene="cover">'
             f'<div class="cover"><div class="cover-media">{img}</div>'
@@ -397,7 +397,7 @@ def river(stories, prefix, site):
                    f'<a class="m" href="{prefix}qism/{key}/index.html">كل {name} ←</a></h3>'
                    f'<div class="top"><div><h4><a href="{prefix}{top["slug"]}/index.html">'
                    f'{esc(top["title"])}</a></h4><p>{esc(top["dek"])}</p></div>'
-                   f'<a class="shotlink" href="{prefix}{top["slug"]}/index.html">{shot(top, prefix, site, "r43", "150px")}</a>'
+                   f'<a class="shotlink" href="{prefix}{top["slug"]}/index.html">{shot(top, prefix, site, "r43", "150px", widths=(400,))}</a>'
                    f'</div><ul>{rest}</ul></div>')
     return f'<div class="river">{"".join(out)}</div>'
 
@@ -457,11 +457,11 @@ def article_page(site, a, stories):
                       if cap_url else '') + '</span>')
     if a.get('generated'):
         credit_html = f'<span class="credit gen">{esc(GEN_LABEL)}</span>'
-    hero_img = img_tag(site, a, '(max-width:760px) 100vw, 720px', prefix)
+    hero_img = img_tag(site, a, '(max-width:760px) 100vw, 720px', prefix, widths=(400, 800))
     hero_img = hero_img.replace('<img ', f'<img style="view-transition-name:vt-{a["slug"]}" ', 1)
     once = (not cap) or cap == (a.get('credit_text') or cap) or (cap in credit_html and len(cap) > 40)
     cap_span = '' if once else f'<span class="cap">{esc(cap)}</span>'
-    hero = (f'<div class="hero"><figure>{shot(a, prefix, site, "r219", "(max-width:900px) 100vw, 1100px")}'
+    hero = (f'<div class="hero"><figure>{shot(a, prefix, site, "r219", "(max-width:900px) 100vw, 1100px", widths=(400, 800))}'
             f'<figcaption>{cap_span}{credit_html}</figcaption>'
             f'</figure></div>') if has_image(site, a) else ''
     if not has_image(site, a):
@@ -598,7 +598,7 @@ def qism_page(site, name, key, stories):
     rest = sec[1:]
     rows = ''.join(
         f'<li><a href="{prefix}{a["slug"]}/index.html">'
-        f'<span class="shot">{img_tag(site, a, "96px", prefix, "lazy")}</span>'
+        f'<span class="shot">{img_tag(site, a, "96px", prefix, "lazy", widths=(400,))}</span>'
         f'<div><h3>{esc(a["title"])}</h3><p class="d">{esc(a["dek"])}</p>'
         f'<div class="meta"><time datetime="{attr(a["published"])}">{date_ar(dt(a))}</time>'
         f'<span class="sep">·</span><span class="src">{src_label(a)}</span></div></div></a></li>'
@@ -619,7 +619,7 @@ def qism_page(site, name, key, stories):
               f'<div class="meta"><time datetime="{attr(lead["published"])}">{date_ar(dt(lead))}</time>'
               f'<span class="sep">·</span><span class="src">{n_src(lead)} مصادر</span></div></div>'
               f'<a class="shotlink" href="{prefix}{lead["slug"]}/index.html">'
-              f'{shot(lead, prefix, site, "r32", "(max-width:760px) 100vw, 560px")}</a></div>'
+              f'{shot(lead, prefix, site, "r32", "(max-width:760px) 100vw, 560px", widths=(400, 800))}</a></div>'
               f'{_ad}<ul class="sec-list">{rows}</ul></div>'
             + footer(prefix, present))
 

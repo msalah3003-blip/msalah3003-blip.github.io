@@ -88,8 +88,8 @@ def read_time(a):
     return max(1, round(sum(len(p) for p in a.get('paras') or []) / 900))
 
 
-def srcset(slug, root=''):
-    return ', '.join(f'{root}img/{slug}-{w}.webp {w}w' for w in (400, 800, 1200))
+def srcset(slug, root='', widths=(400, 800, 1200)):
+    return ', '.join(f'{root}img/{slug}-{w}.webp {w}w' for w in widths)
 
 
 _SITE = None
@@ -100,16 +100,17 @@ def has_image(site, a):
     return os.path.exists(os.path.join(site, 'img', f"{a['slug']}-800.webp"))
 
 
-def img_tag(site, a, sizes, root='', loading='', cls=''):
+def img_tag(site, a, sizes, root='', loading='', cls='', widths=(400, 800, 1200)):
     """<img> بنفس شكل البناء الحالي، أو لوحة البديل لو مفيش صورة مرخّصة."""
     if not has_image(site, a):
         return ('<div class="hero-ph ph-fallback" role="img" aria-label="لا توجد صورة متاحة بترخيص يسمح بالنشر">'
                 '<span class="ph-mark">ع</span>'
                 '<span class="ph-text">لا توجد صورة متاحة بترخيص يسمح بإعادة النشر لهذا الخبر</span></div>')
     ld = f' loading="{loading}"' if loading else ''
+    _w = max(widths)
     return (f'<img alt="{attr(a.get("alt") or a["title"])}" class="{cls}" height="500"{ld} '
-            f'sizes="{sizes}" src="{root}img/{a["slug"]}-800.webp" '
-            f'srcset="{srcset(a["slug"], root)}" width="800"/>')
+            f'sizes="{sizes}" src="{root}img/{a["slug"]}-{_w}.webp" '
+            f'srcset="{srcset(a["slug"], root, widths)}" width="{_w}"/>')
 
 
 # ------------------------------------------------------------------ chrome
