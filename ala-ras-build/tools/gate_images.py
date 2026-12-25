@@ -61,8 +61,16 @@ def credit_without_picture():
         if claims_photo and is_plate:
             bad.append((slug, "الكريدت بيقول صورة والملف لوحة", cap[:90]))
         elif claims_photo and any(w in alt for w in ("مبنى", "صورة", "المفوضية", "building")):
-            f = (credits.get(slug) or {}).get("files") or {}
-            if not f:
+            # الدليل لازم يكون الملف المخدوم نفسه، مش وجود مفتاح «files» في credits.json.
+            # المفتاح الناقص بيقول إن السجل مش مكتمل، مش إن الصفحة بتنسب صورة لصاحبها غلط.
+            srcs = __import__("re").findall(r'<img[^>]+src="([^"]+)"', html)
+            hero = ""
+            for s0 in srcs:
+                if "/img/" in s0 and "-b1-" not in s0 and "plate" not in s0:
+                    hero = s0
+                    break
+            local = os.path.join(site, hero.replace("../", "").lstrip("/")) if hero else ""
+            if not hero or not os.path.exists(local):
                 bad.append((slug, "كريدت صورة بلا ملف صورة", cap[:90]))
     return bad
 
@@ -144,13 +152,13 @@ def main():
         hit = [m for m in must if m in blob]
         if not hit:
             rows.append((rec["slug"], "subject_mismatch", (meta.get("title") or "")[:60]))
-    for slug, why, extra in rows:
-        print("  ✗ %-18s %-46s %s" % (why, slug[:46], extra))
     # كريدت بيقول صورة والملف لوحة: تسبيب كاذب لشخص باسمه. الفحص ده على الصفحات المخدومة،
     # مش على السجل، عشان يلقط أي حد كتب فوق الصفحة بعدنا.
-    for slug, why, extra in credit_without_picture():
-        rows.append((slug, why, extra))
-    print("  · %d صورة مفحوصة · %d مشكلة" % (len(recs) - len(rows), len(rows)))
+    # كان بيتحسب في الإجمالي ومش بيتطبع — يعني مشكلة بالسكوت. دلوقتي بيتجمع قبل الطباعة.
+    rows.extend(credit_without_picture())
+    for slug, why, extra in rows:
+        print("  ✗ %-18s %-46s %s" % (why, slug[:46], extra))
+    print("  · %d سجل مفحوص · %d مشكلة" % (len(recs), len(rows)))
     return 1 if rows else 0
 
 
