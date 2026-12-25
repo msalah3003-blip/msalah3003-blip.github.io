@@ -241,3 +241,6 @@
 | REPO-21 | adawatik | https://github.com/msalah3003-blip/adawatik | agent-01MAF4N09QRP0YYR0RX94ECTFT | 2026-12-25 | [ريبو] · نُقل لمالك الشغل الحالي بقرار main 16:12 — لينك فوتر + متابعة الإعلانات |
 | REPO-25 | waraqat-nahw | https://github.com/msalah3003-blip/waraqat-nahw | agent-01MAF4N09QRP0YYR0RX94ECTFT | 2026-12-25 | [ريبو] · نُقل لمالك الشغل الحالي بقرار main 16:12 — لينك فوتر + متابعة الإعلانات |
 | REPO-27 | lisan | https://github.com/msalah3003-blip/lisan | agent-01MAF4N09QRP0YYR0RX94ECTFT | 2026-12-25 | [ريبو] · نُقل لمالك الشغل الحالي بقرار main 16:12 — لينك فوتر + متابعة الإعلانات |
+| REPO-10 | sharh-bebasata (project site) | https://msalah3003-blip.github.io/sharh-bebasata/ | agent-01MAP51EY48N61DF7RB7W1BGC4 | 2026-12-25 | [ريبو] · نقل ملكية بقرار main — صفحة القناة، محتوى حقيقي بمصادر (٣٣٥ كلمة) |
+| REPO-08 | simple-science (project site) | https://msalah3003-blip.github.io/simple-science/ | agent-01MAP51EY48N61DF7RB7W1BGC4 | 2026-12-25 | [ريبو] · نقل ملكية بقرار main — صفحة القناة |
+| REPO-11 | oneworld-explained (project site) | https://msalah3003-blip.github.io/oneworld-explained/ | agent-01MAP51EY48N61DF7RB7W1BGC4 | 2026-12-25 | [ريبو] · نقل ملكية بقرار main — صفحة القناة |
