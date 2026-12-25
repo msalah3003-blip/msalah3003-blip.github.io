@@ -2,6 +2,18 @@
 """يبني صفحات موقع العقيدة بالدليل من content.json."""
 import json, html, os, re
 
+AR_NUM = r"[\u0660-\u0669]+"
+
+def fixnums(x):
+    """١٧-٢٠ بتتقلب في العرض بسبب الشرطة المحايدة، فنكتبها «١٧ إلى ٢٠»."""
+    if isinstance(x, str):
+        return re.sub(r"(%s)\s*[-\u2013\u2014]\s*(%s)" % (AR_NUM, AR_NUM), r"\1 إلى \2", x)
+    if isinstance(x, list):
+        return [fixnums(i) for i in x]
+    if isinstance(x, dict):
+        return {k: fixnums(v) for k, v in x.items()}
+    return x
+
 BASE = "https://msalah3003-blip.github.io/al-aqeedah/"
 SITE = "العقيدة بالدليل"
 CHANNEL = "https://www.youtube.com/@AlAqeedahBilDalil"
@@ -147,7 +159,7 @@ def footer(links_html=""):
 </html>"""
 
 # ------------------------------------------------------------------ content
-content = json.load(open("content.json", encoding="utf-8"))
+content = fixnums(json.load(open("content.json", encoding="utf-8")))
 
 ARTICLES = [
     # file, nav-ish kicker, tag, image, alt, credit, credit_url, blog link
