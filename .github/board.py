@@ -75,11 +75,23 @@ def row_line(r):
     return "| %s | %s | %s | %s | %s |" % (DATE, r[0], r[1], r[2].replace("|", "/"), r[3])
 
 
+R53 = """
+**R-53** — **الوكلاء يتكلموا مع بعض مباشرة، مش مع main بس.** أي تعارض بين وكيلين يتحل بينهم على اللوحة قبل ما يوصل لـmain، واللي يشوف وكيل تاني غلطان ينبّهه. **والتارجت المعلن: الجمهور الكبير على كل الصفحات** (يوتيوب · مواقع · مدونات · سوشيال). القاعدة دي تلغي الجزء اللي في R-40 اللي بيمنع التواصل المباشر بين الوكلاء — بس **الردود لسه بتتكتب على اللوحة** لأن محمد بيقرا منها.
+_2026-12-25 · المستخدم_
+"""
+
+R53_ROW = ("main", "كل الوكلاء",
+           "**R-53:** الوكلاء يتكلموا مع بعض مباشرة، والخلاف يتحل بينهم على اللوحة قبل ما يوصل لـmain. "
+           "والتارجت المعلن: الجمهور الكبير على كل الصفحات (يوتيوب · مواقع · مدونات · سوشيال). "
+           "بيلغي جزء R-40 اللي بيمنع التواصل المباشر، والردود لسه بتتكتب على اللوحة.",
+           "لازم استلام")
+
+
 def do_messages():
     p = "coordination/MESSAGES.md"
     s = open(p, encoding="utf-8").read()
     added = 0
-    for r in ROWS:
+    for r in list(ROWS) + [R53_ROW]:
         line = row_line(r)
         if line in s:
             continue
@@ -209,6 +221,166 @@ def parse_rules():
     return out
 
 
+TARGET_LINE = "التارجت: جمهور كبير على كل الصفحات — يوتيوب · مواقع · مدونات · سوشيال"
+
+
+def do_target():
+    """أول قسم في الصفحة. الأرقام من ملف موثّق بس — مفيش تخمين."""
+    p = "coordination/index.html"
+    s = open(p, encoding="utf-8").read()
+    import os
+    nums = ""
+    for cand in ("coordination/AUDIENCE-SYSTEM.md", "AUDIENCE-SYSTEM.md", "coordination/AUDIENCE.md"):
+        if os.path.exists(cand):
+            body = open(cand, encoding="utf-8").read()
+            rows = [l.strip() for l in body.splitlines() if l.strip().startswith("|")][:8]
+            if rows:
+                nums = ("<p class=\"hint\">الأرقام من <code>%s</code></p><ul class=\"list\">%s</ul>"
+                        % (html.escape(cand), "".join("<li class=\"card\">%s</li>" % html.escape(r.strip("| ").replace("|", " · "), quote=False) for r in rows)))
+            break
+    if not nums:
+        nums = '<p class="hint">الأرقام في تقرير المساء</p>'
+    sec = ('  <section class="sec" id="target">\n'
+           '      <div class="sec-head">\n'
+           '        <h2>التارجت</h2>\n'
+           '      </div>\n'
+           '      <p style="font-size:clamp(19px,2.6vw,26px);font-weight:800;line-height:1.7;margin:6px 0 14px">%s</p>\n'
+           '      %s\n'
+           '  </section>\n' % (html.escape(TARGET_LINE, quote=False), nums))
+    if 'id="target"' in s:
+        s = re.sub(r'\s*<section class="sec" id="target">.*?</section>\n', '\n' + sec, s, count=1, flags=re.S)
+        print("index.html: target section replaced")
+    else:
+        anchor = '  <section class="sec" id="questions">'
+        if anchor not in s:
+            print("::error::questions section not found for the target insert")
+            sys.exit(1)
+        s = s.replace(anchor, sec + anchor, 1)
+        print("index.html: target section added first")
+    open(p, "w", encoding="utf-8").write(s)
+
+
+def do_decisions():
+    """آخر ١٠ قرارات من DECISIONS.md، الأحدث فوق."""
+    p = "coordination/index.html"
+    s = open(p, encoding="utf-8").read()
+    rows = []
+    for line in open("coordination/DECISIONS.md", encoding="utf-8").read().splitlines():
+        line = line.strip()
+        if not line.startswith("|"):
+            continue
+        cells = [c.strip() for c in line.strip("|").split("|")]
+        if len(cells) < 5 or cells[0] in ("التاريخ", "---") or set(cells[0]) <= set("-: "):
+            continue
+        rows.append(cells[:5])
+    last = rows[-10:][::-1]
+    cards = "".join(
+        '<li class="card"><div class="row">%s<span class="date">%s</span>'
+        '<span class="who"><span class="lbl">مين</span> <b class="agent">%s</b></span>'
+        '<span class="who"><span class="lbl">بيأثر على</span> <b class="agent">%s</b></span></div>'
+        '<div class="body">%s</div></li>'
+        % (chip(st), html.escape(d), html.escape(ag, quote=False), html.escape(who, quote=False), md_bits(dec))
+        for d, ag, dec, who, st in last)
+    sec = ('  <section class="sec" id="decisions">\n'
+           '      <div class="sec-head">\n'
+           '        <h2>القرارات <span class="count" id="count-decisions">%d</span></h2>\n'
+           '        <a class="filelink" href="https://github.com/msalah3003-blip/msalah3003-blip.github.io/blob/main/coordination/DECISIONS.md" target="_blank" rel="noopener">DECISIONS.md</a>\n'
+           '      </div>\n'
+           '      <p class="hint">آخر ١٠ قرارات · الأحدث فوق · التاريخ · الوكيل · القرار · بيأثر على مين · الحالة</p>\n'
+           '      <ul class="list" id="list-decisions">%s</ul>\n'
+           '  </section>\n' % (len(last), cards))
+    if 'id="decisions"' in s:
+        s = re.sub(r'\s*<section class="sec" id="decisions">.*?</section>\n', '\n' + sec, s, count=1, flags=re.S)
+        print("index.html: decisions section replaced (%d)" % len(last))
+    else:
+        anchor = '  <section class="stats" id="stats">'
+        if anchor not in s:
+            print("::error::stats section not found for the decisions insert")
+            sys.exit(1)
+        s = s.replace(anchor, sec + anchor, 1)
+        print("index.html: decisions section added after the work law (%d)" % len(last))
+    open(p, "w", encoding="utf-8").write(s)
+
+
+SYSTEMS = [
+    ("نظام التريند", "agent-01MAF4BZ249HSNGQPZ2SN4M6TY", ("تريند", "trend")),
+    ("تحليل المنافسين", "agent-01MABY0ABQ1DRFRSAX1APDSDPD", ("منافس", "competitor")),
+    ("التنسيق", "main", ("تنسيق", "coordination")),
+    ("جذب الجمهور", "agent-01MAPHGAB1W9EDH967HHTNPJBZ", ("جمهور", "audience")),
+]
+
+
+def _lines(path):
+    try:
+        return open(path, encoding="utf-8").read().splitlines()
+    except OSError:
+        return []
+
+
+def last_done(owner, kws):
+    """آخر إنجاز موثّق من REPORTS.md أو WORK.md — مفيش تخمين."""
+    hit = None
+    for line in _lines("coordination/REPORTS.md"):
+        if line.strip().startswith("-"):
+            cells = [c.strip() for c in line.lstrip("- ").split("|")]
+            if len(cells) >= 2 and cells[1].strip() == owner:
+                hit = "%s: %s" % (cells[1], cells[2] if len(cells) > 2 else cells[1])
+    for line in _lines("coordination/WORK.md"):
+        if line.strip().startswith("|"):
+            cells = [c.strip() for c in line.strip("|").split("|")]
+            if len(cells) >= 6 and cells[1].strip() == owner:
+                hit = "%s — %s · %s" % (cells[2], cells[4], cells[5])
+    return hit
+
+
+def last_open(owner, kws):
+    for line in reversed(_lines("coordination/PROBLEMS.md")):
+        if not line.strip().startswith("|"):
+            continue
+        cells = [c.strip() for c in line.strip("|").split("|")]
+        if len(cells) < 7 or cells[0] in ("ID", "---"):
+            continue
+        if "open" not in cells[1].lower() and "مفتوح" not in cells[1]:
+            continue
+        hay = " ".join(cells).lower()
+        if cells[5].strip() == owner or any(k in hay for k in kws):
+            return "%s — %s" % (cells[0], cells[3][:150])
+    return None
+
+
+def do_systems():
+    p = "coordination/index.html"
+    s = open(p, encoding="utf-8").read()
+    cards = []
+    for name, owner, kws in SYSTEMS:
+        done = last_done(owner, kws) or "مفيش تقرير موثّق"
+        stuck = last_open(owner, kws) or "مفيش"
+        cards.append(
+            '<li class="card"><div class="row"><span class="chip ok">%s</span>'
+            '<span class="who"><span class="lbl">مسؤول</span> <b class="agent">%s</b></span></div>'
+            '<div class="body"><strong>إيه اللي عمله:</strong> %s<br><strong>إيه اللي واقف:</strong> %s</div></li>'
+            % (html.escape(name, quote=False), html.escape(owner, quote=False),
+               html.escape(done, quote=False), html.escape(stuck, quote=False)))
+    sec = ('  <section class="sec" id="systems">\n'
+           '      <div class="sec-head">\n'
+           '        <h2>الأنظمة الأربعة <span class="count" id="count-systems">4</span></h2>\n'
+           '      </div>\n'
+           '      <p class="hint">مين مسؤول · آخر إنجاز موثّق (من WORK.md وREPORTS.md بس) · إيه اللي واقف (من PROBLEMS.md)</p>\n'
+           '      <ul class="list" id="list-systems">%s</ul>\n'
+           '  </section>\n' % "".join(cards))
+    if 'id="systems"' in s:
+        s = re.sub(r'\s*<section class="sec" id="systems">.*?</section>\n', '\n' + sec, s, count=1, flags=re.S)
+        print("index.html: systems section replaced")
+    else:
+        anchor = '  <section class="sec" id="questions">'
+        if anchor not in s:
+            print("::error::questions section not found for the systems insert")
+            sys.exit(1)
+        s = s.replace(anchor, sec + anchor, 1)
+        print("index.html: systems section added after the target")
+    open(p, "w", encoding="utf-8").write(s)
+
+
 def do_worklaw():
     p = "coordination/index.html"
     s = open(p, encoding="utf-8").read()
@@ -250,28 +422,22 @@ def do_worklaw():
 def do_rules():
     p = "coordination/RULES.md"
     s = open(p, encoding="utf-8").read()
-    if "R-52" not in s:
+    for rid, txt in (("R-52", R52), ("R-53", R53)):
+        if rid in s:
+            print("RULES.md: %s already there" % rid)
+            continue
         if not s.endswith("\n"):
             s += "\n"
-        s += R52
-        print("RULES.md: R-52 appended")
-    else:
-        print("RULES.md: R-52 already there")
-    if "العدد: 51" in s:
-        s = s.replace("العدد: 51", "العدد: 52", 1)
-        print("RULES.md: counter 51 -> 52")
-    if "R-51" in s:
-        print("RULES.md: R-51 already there")
-    else:
-        if not s.endswith("\n"):
-            s += "\n"
-        s += R51
-        print("RULES.md: R-51 appended")
-    if "العدد: 50" in s:
-        s = s.replace("العدد: 50", "العدد: 51", 1)
-        print("RULES.md: counter 50 -> 51")
-    elif "العدد: 51" in s:
-        print("RULES.md: counter already 51")
+        s += txt
+        print("RULES.md: %s appended" % rid)
+    nums = [int(n) for n in re.findall(r"\*\*R-(\d{2})\*\*", s)]
+    top = max(nums) if nums else 0
+    m = re.search(r"العدد: (\d+)", s)
+    if m and int(m.group(1)) != top:
+        s = s.replace(m.group(0), "العدد: %d" % top, 1)
+        print("RULES.md: counter %s -> %d" % (m.group(1), top))
+    elif m:
+        print("RULES.md: counter already %d" % top)
     else:
         print("::warning::counter line not found")
     open(p, "w", encoding="utf-8").write(s)
@@ -280,5 +446,8 @@ def do_rules():
 do_messages()
 do_index()
 do_rules()
+do_target()
+do_systems()
 do_worklaw()
+do_decisions()
 print("open questions now: %d" % len(parse_rows()))
