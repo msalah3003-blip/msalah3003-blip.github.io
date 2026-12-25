@@ -1,0 +1,34 @@
+# guard: a published record that vanished from the homepage
+name: index guard
+on:
+  push:
+    paths:
+      - 'ala-ras-kol-daqiqa/index.html'
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: write
+jobs:
+  guard:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check the newest records are on the homepage
+        id: check
+        continue-on-error: true
+        run: python3 .github/index_guard.py
+      - name: Rebuild from the current main
+        if: steps.check.outcome == 'failure'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -e
+          echo "::warning::index.html was built from a tree missing a record — dispatching a rebuild"
+          curl -sS -X POST -H "Authorization: Bearer $GH_TOKEN" -H "Accept: application/vnd.github+json" \
+            "https://api.github.com/repos/${{ github.repository }}/actions/workflows/ala-ras-kol-daqiqa.yml/dispatches" \
+            -d '{"ref":"main"}' -w "\nbuild dispatch %{http_code}\n"
+      - name: Fail loudly when a record is missing
+        if: steps.check.outcome == 'failure'
+        run: |
+          echo "::error::record missing from the homepage — rebuild dispatched"
+          exit 1
