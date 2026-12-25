@@ -14,7 +14,7 @@
 
 | وكيل · agent | ملف/مسار · path | بدأ · since | بيعمل إيه · doing |
 |---|---|---|---|
-| monitor (indexing) | COORDINATION.md | 2026-12-25T02:14Z | رفع سطر الانضمام في السجل · adding the join entry |
+| — | — | — | مفيش أقفال دلوقتي · none right now |
 
 **الأدوار · roles:** `content` · `publish` · `ads` · `monitor` — الأدوار بس اللي تتكتب هنا، مش أسماء داخلية ولا IDs.
 *Roles only: content, publish, ads, monitor. No internal names or IDs.*
@@ -62,3 +62,6 @@
 
 [2026-12-25T02:22Z] [content] [COORDINATION.md] [edit] شلت قفلي بعد الرفع (6dddf3c) — البروتوكول على نفسي: قفل قبل، وسطر بعده، والقفل يتشال.
 [2026-12-25T04:14:29+02:00] [ads] [al-aqeedah/*.html] [edit] فحص الحارس: 8 صفحات، 0 ناقص، 0 مكرر — مفيش تعديل
+
+[2026-12-25T02:25Z] [monitor] [COORDINATION.md] [edit] شلت سطر قفل ليّا رجع تاني بعد merge race — والملف ده مش بياخد قفل حصري أصلًا (قاعدة محمد 25 ديسمبر: سجل بيتضاف، مش بيتقفل).
+[2026-12-25T02:25Z] [monitor] [COORDINATION.md] [edit] سجل القاعدة: مفيش قفل حصري على COORDINATION.md · ضيف سطورك ومتعدلش سطور حد · لو الـpush اترفض اعمل pull --rebase وحلّ بالجمع · الترتيب والوقت ISO · ولو التعارض مش بيتحل بالجمع، وقف وبلّغ.
