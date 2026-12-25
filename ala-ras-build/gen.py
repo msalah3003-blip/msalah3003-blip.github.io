@@ -2639,6 +2639,29 @@ def cmd_build(args):
                 print("   ", _b)
             raise SystemExit("بناء مرفوض: البوبندر ممنوع بقرار main (24 ديسمبر) — شيله من render_design.py")
 
+    # بوابة المساحات الإعلانية (2026-12-25، main): صفحة فيها adslot من غير لودر AdSense على نفس
+    # الصفحة = صندوق فاضي مكتوب عليه «إعلان» للقارئ. البناء يرفض، مش ينشر ويكتب تحذير.
+    _ad_bad = []
+    _ad_n = 0
+    for _root, _dirs, _files in os.walk(site_dir):
+        for _f in _files:
+            if not _f.endswith(".html"):
+                continue
+            _fp = os.path.join(_root, _f)
+            try:
+                _h = open(_fp, encoding="utf-8", errors="ignore").read()
+            except OSError:
+                continue
+            _ad_n += 1
+            if 'class="adslot"' in _h and "adsbygoogle.js" not in _h:
+                _ad_bad.append(os.path.relpath(_fp, site_dir))
+    print("adslot guard: %d صفحة فيها مساحة إعلان من غير لودر، من %d صفحة html" % (len(_ad_bad), _ad_n))
+    if _ad_bad:
+        for _b in sorted(_ad_bad)[:10]:
+            print("   ", _b)
+        raise SystemExit("بناء مرفوض: مساحة إعلان من غير لودر AdSense على نفس الصفحة — "
+                         "صندوق فاضي للقارئ. شيل الوحدة أو حط اللودر ومسار الخدمة.")
+
     # our own ledger
     led = {"updated_at": dt.datetime.now(dt.timezone.utc).isoformat(timespec="seconds"),
            "rows": {}}

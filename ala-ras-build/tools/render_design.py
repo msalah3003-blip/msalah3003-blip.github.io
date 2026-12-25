@@ -120,11 +120,27 @@ SEARCH_ICON = ('<a class="icon" href="{p}search.html" aria-label="بحث في ا
 
 # ------------------------------------------------------------------ chrome
 
+# 2026-12-25 (main): الوحدة تترسم بس لو الصفحة فيها لودر AdSense فعلي *و* مسار خدمة يقدر يملاها.
+# الاتنين مش موجودين دلوقتي: مفيش adsbygoogle.js في القالب، ومفيش ads.txt على جذر الدومين لأن جذر
+# الدومين مش بتاعنا. فالماركب اللي الخط التاني كتبه بيفضل زي ما هو، بس ما بيتولدش في الصفحة.
+# اللي عايز يشغّلها: يحط ADSENSE_LOADER (مسار السكربت) ويخلي ADSENSE_SERVING_OK = True، وساعتها
+# بوابة gen.py هتسمح بالـadslot، وصفحة الخصوصية تتعدل في نفس الدفعة.
+ADSENSE_LOADER = ""          # مسار adsbygoogle.js في القالب — فاضي = مفيش لودر
+ADSENSE_SERVING_OK = False   # True لما يبقى فيه مسار خدمة فعلي (دومين وads.txt على جذره)
+
+
+def adsense_live():
+    """الوحدة تشتغل بس بالشرطين. شرط واحد مش كفاية."""
+    return bool(ADSENSE_LOADER) and ADSENSE_SERVING_OK
+
+
 ADSENSE_CLIENT = "ca-pub-3196295792867801"
 ADSENSE_SLOT = "1182861638"
 
 
 def adsense_unit(lazy=False):
+    if not adsense_live():
+        return ""
     ins = ('<aside class="adslot" aria-label="إعلان"><span class="adlab">إعلان</span>'
            '<ins class="adsbygoogle" style="display:block" data-ad-client="%s" data-ad-slot="%s" '
            'data-ad-format="auto" data-full-width-responsive="true"></ins></aside>'
