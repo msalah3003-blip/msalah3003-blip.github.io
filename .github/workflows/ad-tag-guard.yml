@@ -5,8 +5,10 @@ name: ad tag guard
 # fix; refusing the next one is. This runs on every push to every branch, before anything ships.
 
 on:
-  schedule:
-    - cron: '42 */6 * * *'
+  push:
+    paths:
+      - '**.html'
+      - '**.js'
   pull_request:
   workflow_dispatch:
     inputs:
@@ -14,7 +16,6 @@ on:
         description: 'Negative test: run the guard on a deliberately bad tag and fail on purpose'
         type: boolean
         default: false
-
 concurrency:
   group: ${{ github.workflow }}
   cancel-in-progress: false
