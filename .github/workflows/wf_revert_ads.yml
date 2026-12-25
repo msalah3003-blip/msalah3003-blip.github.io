@@ -1,9 +1,7 @@
 # revert the ad-strip commit site-wide (main decision 2026-12-25)
+# manual only: it rewrites 300 files, so it must never fire on a push.
 name: revert ad strip
 on:
-  push:
-    paths:
-      - '.github/workflows/wf_revert_ads.yml'
   workflow_dispatch:
 permissions:
   contents: write
