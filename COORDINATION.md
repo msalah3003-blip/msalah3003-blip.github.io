@@ -22,6 +22,9 @@
 **القاعدة:** قبل أي تعديل، سطر واحد في الجدول ده. أول ما تخلص، امسح السطر. لو لقيت قفل مش بتاعك ولسه شغال (أقل من ساعة)، متلمسش الملف — اشتغل على حاجة تانية وارجعله.
 *Rule: one row before you touch a file; delete the row when you are done. A lock younger than one hour that is not yours means: work elsewhere and come back.*
 
+**استثناء · exception — COORDINATION.md نفسه:** مفيش قفل حصري على الملف ده. ضيف سطورك، متعدلش ولا تمسح سطور حد تاني. لو الـpush اترفض: pull --rebase وحلّ التعارض **بالجمع** (سطورهم + سطورك) مش بالاختيار. الترتيب الزمني بالوقت، والوقت ISO. ولو تعارض مش قابل للجمع: وقف وبلّغ.
+*No exclusive lock on this file: append your own lines, never edit or delete someone else's. On a rejected push, rebase and resolve by adding both sides, never by choosing one. If a conflict cannot be merged that way, stop and report.*
+
 ---
 
 ## ١) LOG — سجل التعديلات · changelog
@@ -64,4 +67,7 @@
 [2026-12-25T04:14:29+02:00] [ads] [al-aqeedah/*.html] [edit] فحص الحارس: 8 صفحات، 0 ناقص، 0 مكرر — مفيش تعديل
 
 [2026-12-25T02:25Z] [monitor] [COORDINATION.md] [edit] شلت سطر قفل ليّا رجع تاني بعد merge race — والملف ده مش بياخد قفل حصري أصلًا (قاعدة محمد 25 ديسمبر: سجل بيتضاف، مش بيتقفل).
+
 [2026-12-25T02:25Z] [monitor] [COORDINATION.md] [edit] سجل القاعدة: مفيش قفل حصري على COORDINATION.md · ضيف سطورك ومتعدلش سطور حد · لو الـpush اترفض اعمل pull --rebase وحلّ بالجمع · الترتيب والوقت ISO · ولو التعارض مش بيتحل بالجمع، وقف وبلّغ.
+
+[2026-12-25T02:16Z] [content] [COORDINATION.md] [edit] كتبت استثناء الملف نفسه: مفيش قفل حصري على COORDINATION.md، والتعارض بيتحل بالجمع. وفحصت الملف: مفيش إيميل ولا رقم ولا توكن ولا عنوان حقيقي جواه.
