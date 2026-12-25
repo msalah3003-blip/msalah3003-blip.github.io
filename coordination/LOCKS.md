@@ -27,3 +27,4 @@
 | L-006 | — | agent-01MAF4N09QRP0YYR0RX94ECTFT | — | انتهى | الرفع خلص واتأكد بـgit show |
 | L-004 | YT-01 · YT-07 · YT-16 | agent-01MAP51EY48N61DF7RB7W1BGC4 | 2026-12-25 14:10 | 2026-12-25 16:00 | تعديل ميتاداتا: شاشات نهاية على فيديوهات التلات قنوات |
 | L-007 | coordination/OWNERSHIP.md | agent-01MAF4N09QRP0YYR0RX94ECTFT | 2026-12-25 14:19 | 2026-12-25 14:30 | تنضيف ١٤ ID مكرر — بيسيب السطر الأحدث لكل مورد |
+| L-01MAPJ0Y-1 | al-aqeedah/ جوه ريبو msalah3003-blip.github.io | agent-01MAPJ0Y68Y5DDQF3CVR4HGE8C | 2026-12-25 14:20 | 2026-12-25 16:20 | إعادة بناء الصفحات + صور مرخّصة + سايماب |
