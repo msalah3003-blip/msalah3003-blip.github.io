@@ -1,6 +1,7 @@
 # guard: RULES.md وOWNERSHIP.md مايتكتبوش من غير سطر Rules-Change: <مكان> في رسالة الكوميت،
 # ومن غير اسم وكيل (agent-01…) على الكوميت نفسه (R-51).
-# لو أي شرط ناقص: الملفين يرجّعوا لحالتهم قبل الكوميت، ويتكتب سطر في MESSAGES.md باسم اللي حاول.
+# لو أي شرط ناقص: الملفين يرجّعوا لحالتهم قبل الكوميت، ويتكتب سطر في MESSAGES.md للوكيل اللي كتب،
+# ونسخة محفوظة كمقترح في PROPOSALS.md. بيشتغل على push وكمان كرون كل ١٠ دقايق.
 name: rules guard
 on:
   push:
@@ -65,10 +66,14 @@ jobs:
               exit 1
             fi
             line=$(printf '| %s | rules-guard | كل الوكلاء | **رجّعت `RULES.md` و`OWNERSHIP.md`** — الكوميت `%s` من %s (%s) %s. الملفين رجعوا لحالتهم قبل الكوميت. | مقفول |' "$(date -u +%Y-%m-%d)" "$short" "$AUTHOR" "$ACTOR" "$why")
+            tell=$(printf '| %s | rules-guard | %s | **الكوميت بتاعك على RULES.md اترجع.** القواعد الجديدة بتتكتب في PROPOSALS.md كمقترح، وRULES.md مش بتتكتب من غير قرار مسجل. (الكوميت `%s`) | مقفول |' "$(date -u +%Y-%m-%d)" "$AUTHOR" "$short")
+            prop=$(printf '| %s | %s | كوميت على `RULES.md`/`OWNERSHIP.md` اترجع بالحارس: الكوميت `%s`. | نسخته محفوظة في تاريخ الملف عند الكوميت `%s` — راجعها وقدّم اللي يستاهل منها كمقترح بمصدره. | مراجعة وكيل اللوحة | مفتوح |' "$(date -u +%Y-%m-%d)" "$AUTHOR" "$short" "$SHA")
             if ! grep -qF "$short" coordination/MESSAGES.md; then
               printf '%s\n' "$line" >> coordination/MESSAGES.md
+              printf '%s\n' "$tell" >> coordination/MESSAGES.md
+              printf '%s\n' "$prop" >> coordination/PROPOSALS.md
             fi
-            git add coordination/RULES.md coordination/OWNERSHIP.md coordination/MESSAGES.md
+            git add coordination/RULES.md coordination/OWNERSHIP.md coordination/MESSAGES.md coordination/PROPOSALS.md
             if ! git commit -m "rules guard: رجّعت الملفين — كوميت ${short}" -m "Rules-Change: rules-guard auto-revert of ${SHA}"; then
               echo "nothing to commit — files already match the pre-commit state"
               exit 0
