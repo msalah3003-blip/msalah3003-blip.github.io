@@ -3,7 +3,7 @@
 الاستخدام: python3 referrers.py YYYY-MM-DD [--slugs a,b] [--refs x,y]
 null = المفتاح مش موجود (الصفحة مش محسوبة) — مش صفر.
 """
-import json, sys, datetime, urllib.request
+import json, sys, time, datetime, urllib.request, urllib.error
 from concurrent.futures import ThreadPoolExecutor
 BASE = "https://abacus.jasoncameron.dev/get/oneworld-evo/"
 SLUGS = ["home","ala-ras-kol-daqiqa","shop","akhbar","awraq","namazij","en","molakhas",
@@ -13,13 +13,25 @@ SLUGS = ["home","ala-ras-kol-daqiqa","shop","akhbar","awraq","namazij","en","mol
          "qisas-al-anbiya","al-aqeedah","al-fiqh","architecture-engineer","gelecegin-dunyasi",
          "le-monde-du-futur","die-welt-der-zukunft","el-mundo-del-futuro"]
 REFS = ["direct","google","youtube-com","m-youtube-com","youtube","bing","facebook","t-co"]
-def get(key):
-    try:
-        with urllib.request.urlopen(BASE+key, timeout=10) as r:
-            v = json.loads(r.read().decode())
-        return v.get("value") if "value" in v else None
-    except Exception:
-        return None
+def get(key, tries=3):
+    """int = value · None = key missing (404) · 'unread' = not read (429/network)."""
+    for i in range(tries):
+        try:
+            with urllib.request.urlopen(BASE+key, timeout=15) as r:
+                v = json.loads(r.read().decode())
+            return v.get("value") if "value" in v else None
+        except urllib.error.HTTPError as e:
+            if e.code == 404:
+                return None
+            if e.code in (429, 500, 502, 503, 504) and i < tries-1:
+                time.sleep(2 * (i+1)); continue
+            return 'unread'
+        except Exception:
+            if i < tries-1:
+                time.sleep(2 * (i+1)); continue
+            return 'unread'
+    return 'unread'
+
 def main():
     day = sys.argv[1] if len(sys.argv)>1 else datetime.date.today().isoformat()
     slugs, refs = SLUGS, REFS
@@ -27,13 +39,14 @@ def main():
         if a.startswith("--slugs="): slugs=[x for x in a.split("=",1)[1].split(",") if x]
         if a.startswith("--refs="): refs=[x for x in a.split("=",1)[1].split(",") if x]
     keys=[("pv-"+s, s, None) for s in slugs]+[("pv-%s--ref-%s"%(s,r), s, r) for s in slugs for r in refs]
-    with ThreadPoolExecutor(max_workers=16) as ex:
+    with ThreadPoolExecutor(max_workers=3) as ex:
         vals=list(ex.map(lambda k: get(k[0]), keys))
     pages={s:{"pageviews":None,"by_referrer":{}} for s in slugs}
     for (k,s,r),v in zip(keys,vals):
         if r is None: pages[s]["pageviews"]=v
+        elif v == "unread": unread += 1
         elif v is not None: pages[s]["by_referrer"][r]=v
-    counted=uncounted=0; yt=0; yt_seen=False
+    counted=uncounted=unread=0; yt=0; yt_seen=False
     for s,p in pages.items():
         if p["pageviews"] is None and not p["by_referrer"]:
             p["status"]="not_counted"; uncounted+=1
@@ -44,7 +57,7 @@ def main():
     out={"schema":"audience/referrers/1","date":day,
          "source":"abacus.jasoncameron.dev/get/oneworld-evo (عدّاد /i18n.js)",
          "note":"null = المفتاح مش موجود: الصفحة مش محسوبة أو مفيش زيارات مسجّلة — مش صفر مؤكد",
-         "totals":{"counted_pages":counted,"uncounted_pages":uncounted,"from_youtube":yt if yt_seen else None},
+         "totals":{"counted_pages":counted,"uncounted_pages":uncounted,"unread_keys":unread,"from_youtube":yt if yt_seen else None},
          "pages":pages}
     print(json.dumps(out, ensure_ascii=False, indent=1))
 if __name__=="__main__": main()
