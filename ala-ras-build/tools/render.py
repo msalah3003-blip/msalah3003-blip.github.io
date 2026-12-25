@@ -178,7 +178,6 @@ def head(prefix, title, desc, ld=None, extra=''):
 <meta content="width=device-width,initial-scale=1" name="viewport"/>
 <title>{esc(title)}</title>
 <meta content="{attr(desc)}" name="description"/>
-<link as="font" crossorigin="" href="{prefix}fonts/plex-ar-700.woff2" rel="preload" type="font/woff2"/>
 <script>try{{var t=localStorage.getItem('ard.theme');if(t)document.documentElement.dataset.theme=t;else if(matchMedia('(prefers-color-scheme:dark)').matches)document.documentElement.dataset.theme='dark';if(!matchMedia('(prefers-reduced-motion:reduce)').matches)document.documentElement.classList.add('mo');setTimeout(function(){{var r=document.querySelectorAll('[data-reveal]:not(.in)');for(var i=0;i<r.length;i++)r[i].classList.add('in')}},1600)}}catch(e){{}}</script>
 <link href="{prefix}style.css" rel="stylesheet"/>
 <link href="{prefix}feed.xml" rel="alternate" title="{SITE_NAME}" type="application/rss+xml"/>
