@@ -520,9 +520,6 @@ def home_page(site, stories):
     latest = rest[:3]
     with_angle = next((a for a in stories if a.get('angle')), None)
     body = [bulletin_block(prefix), cover(lead, prefix, site)]
-    _brief = brief_player(prefix)
-    if _brief:
-        body.append(_brief)
     body.append(coverlines(side, prefix))
     body.append('<section class="band tight"><div class="wrap">'
                 + sechead('أحدث الصفحات', 'search.html', 'بحث في الموقع')
