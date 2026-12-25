@@ -396,6 +396,13 @@ jobs:
           cd .engine
           python3 arabic_run.py
 
+      # 2026-12-26: the duplicate gate is the only thing between the feed and publishing the same story
+      # twice. A revert of the publisher would restore the old behaviour silently - a second session on
+      # this repository already deleted board rules three times tonight - so the test runs here, before
+      # the publish, and a broken gate fails the run instead of reaching the feed. It takes 0.1s.
+      - name: Check the duplicate gate before it publishes
+        run: python3 empire-app/tools/test_trends_publish_dupcheck.py
+
       - name: Publish the feed and its history
         run: |
           python3 empire-app/tools/trends-publish.py; rc=$?
