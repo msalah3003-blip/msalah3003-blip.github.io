@@ -1,0 +1,111 @@
+# Hand-run tool: ala-ras-kol-daqiqa/en/index.html — the English index that was missing (the folder 404'd).
+name: en index page
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+  actions: write
+concurrency:
+  group: repo-writes-${{ github.workflow }}
+  cancel-in-progress: false
+jobs:
+  page:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Write the page
+        run: |
+          set -euo pipefail
+          if [ -f ala-ras-kol-daqiqa/en/index.html ]; then echo "already there"; exit 0; fi
+          cat > ala-ras-kol-daqiqa/en/index.html <<'PAGE_EOF'
+          <!DOCTYPE html>
+          <html lang="en" dir="ltr">
+          <head>
+          <meta charset="utf-8">
+          <meta name="viewport" content="width=device-width, initial-scale=1">
+          <title>English · على رأس كل دقيقة</title>
+          <meta name="description" content="The English editions published so far on على رأس كل دقيقة — Arabic news explained, with sources and a verification date.">
+          <link rel="canonical" href="https://msalah3003-blip.github.io/ala-ras-kol-daqiqa/en/">
+          <link rel="alternate" hreflang="en" href="https://msalah3003-blip.github.io/ala-ras-kol-daqiqa/en/">
+          <link rel="alternate" hreflang="ar" href="https://msalah3003-blip.github.io/ala-ras-kol-daqiqa/">
+          <link rel="icon" href="/assets/brand/favicon-192.png" sizes="192x192" type="image/png">
+          <link rel="stylesheet" href="../style.css">
+          <style>
+          .ei .crumb{font-family:var(--ui);font-size:13px;color:var(--muted);padding:16px 0 6px}
+          .ei .crumb a{color:var(--muted);text-decoration:none}
+          .ei h1{font-size:clamp(26px,4.4vw,38px);line-height:1.35;margin:0 0 10px}
+          .ei .meta{font-family:var(--ui);font-size:13px;color:var(--muted);margin:0 0 28px;
+            border-bottom:1px solid var(--rule);padding-bottom:14px}
+          .ei ul{list-style:none;margin:0;padding:0;display:grid;gap:18px;max-width:74ch}
+          .ei li{border:1px solid var(--rule);border-radius:14px;padding:18px 20px;background:var(--paper-2)}
+          .ei li h2{font-size:clamp(19px,2.6vw,23px);line-height:1.45;margin:0 0 8px}
+          .ei li h2 a{color:var(--ink);text-decoration:none}
+          .ei li p{margin:0;font-size:16px;line-height:1.8;color:var(--ink-2)}
+          .ei .foot{border-top:1px solid var(--rule);margin-top:40px;padding:20px 0 44px;
+            font-family:var(--ui);font-size:14px;color:var(--muted);line-height:1.9}
+          .ei .foot a{color:var(--ink-2)}
+          </style>
+          </head>
+          <body>
+          <header class="top"><div class="wrap" style="display:flex;align-items:center;gap:12px;min-height:46px;
+            font-family:var(--ui);font-size:13px;color:var(--muted)">
+            <a href="../" style="color:var(--ink);font-weight:700">على رأس كل دقيقة</a>
+            <span style="width:4px;height:4px;border-radius:50%;background:var(--rule-2);display:inline-block"></span>
+            <span>English</span>
+          </div></header>
+          <main class="wrap ei">
+            <nav class="crumb"><a href="../">Home (Arabic)</a> · English</nav>
+            <h1>English editions</h1>
+            <p class="meta">Two articles so far · sources checked 25 December 2026</p>
+            <ul>
+              <li>
+                <h2><a href="./korea-customs-ai-hack-860000-travelers/">860,000 travellers in Korea: an "AI-assisted" breach exposed their customs declarations</a></h2>
+                <p>An AI tool used inside Korea's customs service reached records it was never meant to read.</p>
+              </li>
+              <li>
+                <h2><a href="./nature-ai-hallucinated-citations-100000/">100,000 fake citations in one year: AI writes references that don't exist, and peer review lets them through</a></h2>
+                <p>How fabricated references survive peer review, and what to check before you trust one.</p>
+              </li>
+            </ul>
+            <div class="foot">
+              <p style="margin:0 0 8px">The Arabic edition of this site is the primary one: <a href="../">على رأس كل دقيقة</a>.</p>
+              <p style="margin:0"><a href="/properties/">Index of every site and channel</a></p>
+            </div>
+          </main>
+          </body>
+          </html>
+          PAGE_EOF
+          echo "bytes: $(wc -c < ala-ras-kol-daqiqa/en/index.html)"
+          grep -o 'href=".\/korea[^"]*"' ala-ras-kol-daqiqa/en/index.html
+      - name: Log the change
+        run: |
+          set -euo pipefail
+          printf '%s\n' '' '- 2026-12-25 19:52 [agent-01MAF4N09QRP0YYR0RX94ECTFT][web] ala-ras-kol-daqiqa/en/index.html — صفحة تجميع إنجليزي بسيطة للمقالين الموجودين (القسم كان ٤٠٤).' >> COORDINATION.md
+      - name: Commit and push
+        run: |
+          set -uo pipefail
+          git config user.name "news-property"
+          git config user.email "actions@users.noreply.github.com"
+          git add ala-ras-kol-daqiqa/en/index.html COORDINATION.md
+          if git diff --cached --quiet; then echo "nothing staged"; exit 0; fi
+          git commit -m "[agent-01MAF4N09QRP0YYR0RX94ECTFT][web] en/: an English index for the two published articles (the folder 404'd)"
+          for i in $(seq 1 10); do
+            git fetch -q origin main
+            if git rebase origin/main >/dev/null 2>&1; then
+              if git push origin HEAD:main; then echo "pushed on attempt $i"; git log -1 --format='%H %s'; exit 0; fi
+            else
+              git rebase --abort >/dev/null 2>&1 || true
+            fi
+            sleep 8
+          done
+          echo "::error::push failed"; exit 1
+      - name: Regenerate the sitemaps
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          sleep 5
+          curl -sS -X POST -H "Authorization: Bearer $GH_TOKEN" -H "Accept: application/vnd.github+json" \
+            "https://api.github.com/repos/${{ github.repository }}/actions/workflows/sitemap-regen.yml/dispatches" \
+            -d '{"ref":"main"}' -w "\nsitemap-regen dispatch %{http_code}\n" || true
