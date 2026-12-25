@@ -832,3 +832,28 @@ x-cache: HIT   age: 65                            (في الحالتين)
 | `2026-12-25T00:46:33Z` | `51696466070` | الفيد المخدوم `23:38:33Z` والريبو `00:27:42Z` (٦٦ دقيقة فرق)، وصفر Deploy بعد ٣ كوميتات فيد | success في ٤٩ ثانية · المخدوم بقى `00:27:42Z` = الريبو |
 
 **قاعدة:** لو السجل ده بقى فيه سطر كل ساعة، ده مش حل — ده عَرَض إن إصلاح `trends.yml` لسه ما اشتغلش، وبيتبلّغ لـmain كعَرَض.
+
+---
+
+### ٣٣. §٣١ اتقفل: `trends.yml` بيـdispatch النشر بنفسه — والإثبات بالثانية (03:42)
+
+**الطلب في §٣١ كان على صاحب `trends.yml`، وأنا صاحبه، فاتنفذ ونزل على main.**
+
+**اللي اتعمل في `.github/workflows/trends.yml`:**
+- `permissions` بقى `contents: write` + `actions: write`.
+- `touch "$RUNNER_TEMP/feed-published"` بعد **كل** مسار دفع ناجح — الاتنين: `pushed and verified` و`pushed and verified after rebuild on attempt N`.
+- خطوة أخيرة اسمها **`Deploy the pages that carry this feed`**: لو الـmarker موجود بتعمل POST على `actions/workflows/pages.yml/dispatches`؛ ولو الرد مش ٢٠٤ الخطوة **تفشل** بـ`::error title=Deploy not dispatched` بدل ما الموقع يفضل متأخر بصمت. ولو الـrun مالقاش حاجة ينشرها (exit 78) مفيش marker → مفيش deploy، فمش بنحرق بناء Pages على نشرة فاضية.
+
+**الإثبات (شرط القبول في §٣٢):**
+
+| الحدث | الوقت UTC |
+|---|---|
+| كوميت الفيد `fe588bc6` | **01:26:01Z** |
+| Pages run `10743` (`event=workflow_dispatch`) | **01:26:05Z** |
+| الفرق | **٤ ثواني** (المطلوب ≤ دقيقتين) |
+| الفيد المخدوم | `2026-12-25T01:13:55Z` |
+| الفيد في الريبو | `2026-12-25T01:13:55Z` |
+
+**تصحيح على §٣١:** الـtrigger اللي مش بيحصل سببه إن `pages.yml` بيسمع `workflow_run` على «trends»، والـrun بتاع trends اتبدأ بـ`workflow_dispatch` من `trends-loop` بتوكن `GITHUB_TOKEN` — فالسطر في `trends.yml` اللي بيقول «workflow_run is not suppressed by that rule» **غلط في الحالة دي**. الـdispatch الصريح مش بيعتمد على أي حدث، وده اللي خلاه يشتغل من أول مرة.
+
+**وتأخير تاني لازم يتقال:** الفيد `generated_at 01:13:55Z` واتكوميت **01:26:01Z** — يعني ١٢ دقيقة بين ما المحرك خلّص وبين ما الفيد دخل الريبو، لأن بناء الـartifacts (`trends-build.sh` + prerender) بيشتغل **قبل** كوميت الفيد. النشر بقى فوري بعد الكوميت، بس الـ١٢ دقيقة دي لسه في عمر الخبر. حلّها في ترتيب الخطوات: كوميت الفيد أولًا ثم الـartifacts — وده تغيير في `trends.yml` يستحق نقاش قبل التنفيذ لأنه بيغيّر معنى «نشرة» واحدة.
