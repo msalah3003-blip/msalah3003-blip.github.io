@@ -93,5 +93,68 @@
   "src": "audio/korea-customs.mp3",
   "duration": 241,
   "download": "korea-customs.mp3"
+ },
+ "en_content": {
+  "title": "860,000 travellers in Korea: an \"AI-assisted\" breach exposed their customs declarations",
+  "dek": "Korea's customs service says a suspicious access, believed to have used AI, hit the travellers' declaration site. Names, dates of birth and the first three digits of passport numbers may have leaked.",
+  "body": [
+   "South Korea's Korea Customs Service said on Friday that a cyberattack on the electronic customs declaration site for travellers may have exposed the personal data of about 860,000 users, and that the attack is believed to have been assisted by artificial intelligence.",
+   "The service said it detected a suspicious access on Tuesday and blocked it immediately, and that the exact scale and circumstances are still under investigation.",
+   "The site that was hit is not a marginal one. It is where a traveller entering South Korea declares goods before or on arrival instead of filling in paper forms at the airport. Anyone who registers there gives a name, a date of birth, a passport number and details of accompanying travellers.",
+   "What was specifically exposed, according to the service itself, is names, dates of birth, the first three digits of passport numbers, some customs declaration records, the number of accompanying travellers, and whether the holder is a flight crew member. The last six digits of the nine-digit passport number were masked.",
+   "That matters because what left is not a complete passport number. What left is the text that is enough to build a convincing message: your name, your date of birth, the first three digits of your passport, and the fact that you were travelling on a particular date. That is exactly what a phishing message needs to begin with \"Dear traveller, regarding your customs declaration\".",
+   "The service's response was an emergency meeting on Thursday, the formation of a response team, and a pledge to notify everyone whose data may have been exposed. It also requested a joint inspection of the system with the National Intelligence Service, the National Police Agency and the Korea Internet and Security Agency, and apologised for the concern caused to the public.",
+   "The point that makes this more than the number 860,000 is the official description itself. The service did not say \"breach\". It said a suspicious access, believed to have used artificial intelligence. This is the first time a government body has described an attack on its own system in those terms, explicitly.",
+   "The difference is not cosmetic. A traditional intrusion tool looks for a known vulnerability or a weak password, and its request rate gives it away. A tool driven by a language model, or by an agent acting as a user would, distributes itself across inputs differently. That is what turns the gap between \"a suspicious access\" and \"a completed attack\" into a question for the investigation rather than for monitoring.",
+   "What a traveller can do now, as analysis rather than official advice: expect a message or a call claiming to be from customs or from an airline, and note that no official body will ask for a full passport number or card details over the phone. Verification happens on the service's official site or its announced channels, not through a link in a message.",
+   "One question is still unanswered. The service said the data may have been exposed and that the investigation is ongoing. The difference between \"may have been\" and \"was\" is the difference between 860,000 people who need to change how they treat any message that arrives in the name of customs, and 860,000 people who were actually exposed until the investigation ends. The prudent course is the first.",
+   "The wider context: government systems that collect traveller data have become a repeated target, because they hold complete identity information for a period of time and because they are open to everyone at all times. The question that repeats after every incident of this kind is who actually needs a passport number in a customs declaration record.",
+   "The angle that has no Arabic coverage: the news is not that a government site was hacked. The news is that the first official description of an AI-assisted attack came from Korea's customs service, that what actually left is data sufficient for convincing phishing, and that the traveller is the last person to know their data was exposed."
+  ],
+  "numbers": [
+   [
+    "860,000",
+    "users whose personal data may have been exposed, according to the Korea Customs Service"
+   ],
+   [
+    "3 digits",
+    "the portion of the passport number that was exposed; the last six were masked"
+   ],
+   [
+    "Thursday",
+    "the emergency meeting the service held after the access was detected on Tuesday"
+   ],
+   [
+    "2 agencies",
+    "joined the requested inspection alongside the customs service and the police"
+   ]
+  ],
+  "quote": {
+   "text": "\"It detected a suspicious access, believed to have used artificial intelligence, on Tuesday, and blocked it immediately\"",
+   "speaker": "Korea Customs Service, in its statement as reported by the agency",
+   "outlet": "The Korea Herald",
+   "url": "https://www.koreaherald.com/article/10980360",
+   "lead": "This sentence is the only published official description of the nature of the attack, and it is the basis of the whole story.",
+   "meaning": "\"Believed\" and \"suspicious\" are not linguistic detail: the service itself does not say the attack was carried out by AI, it says the suspicious access is believed to have involved it. That is the difference between a confirmed report and a hypothesis under investigation.",
+   "translated": false
+  },
+  "angle": "Arabic coverage carried the number. The angle that has no one else: the first official description of an AI-assisted attack on a government system, what part of the passport number actually left, and why that is enough for a convincing phishing message.",
+  "context": [
+   "The site in question is where travellers entering South Korea declare goods before or on arrival, instead of filling paper forms at the airport.",
+   "The service says the last six digits of the nine-digit passport number were masked, so what left is a partial number, not a complete one.",
+   "The service requested a joint inspection with the National Intelligence Service, the police and the Korea Internet and Security Agency."
+  ],
+  "sources": [
+   {
+    "url": "https://www.koreaherald.com/article/10980360",
+    "title": "Korea Customs Service says cyberattack may have exposed 860,000 travellers' data",
+    "outlet": "The Korea Herald"
+   },
+   {
+    "url": "https://en.yna.co.kr/view/AEN20261225002400315",
+    "title": "Data of 860,000 people believed leaked in AI-assisted hack of S. Korea's customs declaration website",
+    "outlet": "Yonhap News Agency"
+   }
+  ]
  }
 }
