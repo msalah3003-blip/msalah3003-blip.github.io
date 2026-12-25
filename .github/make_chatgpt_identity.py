@@ -95,6 +95,10 @@ IMAGE = {
 
 RECORD = {
     "slug": SLUG,
+    # the feed's own id for this story, so "story seen -> page live" is measured
+    # from the first moment instead of guessed from a timestamp (main, 2026-12-25)
+    "topic_id": "9db9cd08af9c",
+    "feed_first_published": "2026-12-25T06:33:00Z",
     "field": "tech",
     "score": 0,
     "published_at": "2026-12-25T14:45:00+02:00",
