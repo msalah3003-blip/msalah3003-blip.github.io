@@ -369,14 +369,15 @@ no ad key was touched.*
 | الإعلانات نفسها مطفية وحارس الشبكات قائم | `ADS_ON = False`، حارس البوبندر في `gen.py` دائم | **جاهز** |
 | حالة الحساب | `pub-3196295792867801` معلن على جذر الدومين — بس مين مالكه، وهل معتمد، وهل يقبل إضافة موقع، مش بيتحقق من بره | **سؤال لصاحب الموقع** |
 
-**٢. إعادة توليد ٣ صور مش بتوصف الموضوع** (`openai-codex-researcher-decisions`،
+**٢. مصدر واحد لكل صفحة** (§٢١): `src/pages/terms.html.json` ميت وبيتغطى في نفس البناء — أي تعديل فيه بيعدّي أخضر وما بيوصلش للقارئ. الإصلاح: مصدر واحد، وبوابة بتقارن عناوين الصفحة المخدومة بعناوين مصدرها.
+**٣. إعادة توليد ٣ صور مش بتوصف الموضوع** (`openai-codex-researcher-decisions`،
 `unicef-gaza-387-children-ceasefire-winter`، `musk-spacex-2-8b-trump-accounts`). الكريدت اتصلح في الفحص
 اليومي، بس الصورة نفسها لسه مش الموضوع — والحل توليد جديد، مش توسيع `img_subject_must`.
-**٣. الفهرسة:** Search Console + لينكات داخلية بين الأقسام. الموقع مش مفهرس على مساره، وأي شغل تحريري قبل ده
+**٤. الفهرسة:** Search Console + لينكات داخلية بين الأقسام. الموقع مش مفهرس على مساره، وأي شغل تحريري قبل ده
 مش بيتقرا.
-**٤. الأقسام الرقيقة:** سبورت خبر واحد، وثقافة ومصر ٣ لكل واحدة. القاعدة القائمة (جودة مش عدد) مش هتتغير —
+**٥. الأقسام الرقيقة:** سبورت خبر واحد، وثقافة ومصر ٣ لكل واحدة. القاعدة القائمة (جودة مش عدد) مش هتتغير —
 يعني الحل إن القسم مايظهرش في الناف بار لحد ما يوصل حد معقول، مش إننا نكتب حشو.
-**٥. الصفحة المرجعية (§٢٠)** — لسه محتاجة قرار صاحب الموقع على المصادر.
+**٦. الصفحة المرجعية (§٢٠)** — لسه محتاجة قرار صاحب الموقع على المصادر.
 
 *The ranked improvement list the daily pass draws from. Item 1 is the AdSense readiness checklist with the
 measured evidence per row: the site sits on a path under a host whose root is a different product and whose
@@ -384,5 +385,40 @@ measured evidence per row: the site sits on a path under a host whose root is a 
 pages run 500–766 words; about/contact/privacy/terms are all 200 and now truthful; robots and both sitemaps
 are served; a `site:` query returns zero pages from the news path while other projects on the host are
 indexed; ads are off with the guard permanent. Account ownership and approval status cannot be verified from
-outside and is the owner's question. Items 2–5 follow: three generated images that do not depict their
-subject, indexing, thin sections, and the reference-page proposal.*
+outside and is the owner's question. Items 2–6 follow: one source per page, three generated images that do not depict their subject,
+indexing, thin sections, and the reference-page proposal.*
+
+## ٢١) صفحة بمصدرين: التعديل على الملف الغلط بيعدّي بصمت (2026-12-25، 07:20)
+
+**اتلقط وأنا بصلّح شروط الاستخدام في §١٨.** عدّلت `src/pages/terms.html.json` وحطيت فيه سطر «الموقع مش
+بيعرض إعلانات دلوقتي»، والبناء عدّى، والنشرة نجحت — والصفحة المخدومة **ما اتغيرتش**:
+
+| القياس | النتيجة |
+|---|---|
+| عناوين `<h2>` في `terms.html` المخدومة | ملكية المحتوى · الاقتباس وإعادة النشر · المصادر · التصحيحات · استخدام الموقع · تعديل الشروط · التواصل |
+| عناوين `<h2>` في `src/pages/terms.html.json` | استخدام المحتوى · دقة المعلومات · الروابط الخارجية · الإعلانات · التعديلات |
+| مقاس الصفحة قبل وبعد | ١٤٤٠٧ بايت — نفس الحجم، ونفس العناوين |
+
+**السبب:** `terms.html` بيتولد من `tools/pages_src/terms.html` عن طريق `build_seo.py --compose`، والطبقة
+دي بتشتغل **بعد** حلقة `gen.py` اللي بتكتب `src/pages/*.json`، فبتغطي عليها. يعني `src/pages/terms.html.json`
+**ملف ميت**: بيتكتب، وبعدين بيتمسح فوقه في نفس البناء.
+
+**الأثر على النهاردة:** `privacy.html` **اتصلحت فعلًا** (مصدرها `src/pages/privacy.json` وهو الشغّال، واتحقق
+على المخدوم). `terms.html` المخدومة **ما كانتش بتقول إن فيه إعلانات شغالة** أصلًا — كل اللي فيها عن الإعلانات
+سطر جوّه «تعديل الشروط»: «الشروط بتتحدث لما يتغير نطاق النشر أو الإعلانات». فمفيش تصريح غلط على الصفحة دي،
+والتعديل اللي عملته في الملف الميت مضرّش، بس هو دليل على العيب.
+
+**الإصلاح المقترح (مش اتنفذ):** يفضل مصدر واحد لكل صفحة. يا إما `terms.html.json` يتشال من `src/pages/`،
+يا إما `build_seo --compose` يتخطى `terms` ويقرا من `src/pages`. أي حل لازم يبقى معاه بواب: البناء يقارن
+عنوان الصفحة المخدومة بعنوان مصدرها ويفشل لو مختلفين. **الدرس:** كوميت ناجح + بوابة خضراء + صفحة ما
+اتغيرتش = نفس عائلة §١٧ (بوابة بتقرا مكان مش موجود) — الفرق إن هنا اللي قرا مكان موجود، بس مش المكان اللي
+بيتحكم في الناتج.
+
+*Found while fixing the terms page: `terms.html` is generated from `tools/pages_src/terms.html` by
+`build_seo.py --compose`, which runs after `gen.py` writes the `src/pages/*.json` doc pages and overwrites
+them, so `src/pages/terms.html.json` is dead. Editing it produced a green build, a successful publish, and an
+unchanged page: the served page's `<h2>` list has seven headings that do not exist in the JSON, at the same
+14407 bytes before and after. The privacy fix was real (its JSON is the live source and the served page was
+verified). The served terms page never claimed ads were running, so nothing false reached a reader. The fix
+is one source per page plus a gate comparing the served page's heading set to its source; not executed here
+because it changes how the build resolves sources mid-cycle.*
