@@ -5,7 +5,7 @@
 #   AGENT_ID=agent-01XXXX bash coordination/append.sh <file> "<line>" "<tag>" "<commit subject>"
 #
 # <file>  : WORK.md · LOCKS.md · OWNERSHIP.md · MESSAGES.md · DECISIONS.md · RULES.md
-# <tag>   : news-property · channels · trend-engine · sites · coordination
+# <tag>   : news-property · channels · trend-engine · sites · coordination · mail
 #
 # المبدأ: السطر بيتضاف على نسخة origin/main لحظة التنفيذ، مش على نسخة قديمة.
 # لو حد دفع في نفس اللحظة، بنقرا من جديد ونعيد الإضافة — مش بنكتب نسختنا القديمة.
@@ -17,6 +17,8 @@ AGENT_ID="${AGENT_ID:-}"
 REPO="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 BRANCH="coordination-append"
 MAX_TRIES=5
+ERR="$(mktemp)"
+trap 'rm -f "$ERR"' EXIT
 
 die() { printf 'append: %s\n' "$1" >&2; exit "${2:-1}"; }
 say() { printf 'append: %s\n' "$1"; }
@@ -30,8 +32,8 @@ case "$FILE" in
   *) die "ملف غير مسموح: $FILE — المسموح: WORK.md LOCKS.md OWNERSHIP.md MESSAGES.md DECISIONS.md RULES.md" 2 ;;
 esac
 case "$TAG" in
-  news-property|channels|trend-engine|sites|coordination) ;;
-  *) die "tag غير مسموح: $TAG — المسموح: news-property · channels · trend-engine · sites · coordination" 2 ;;
+  news-property|channels|trend-engine|sites|coordination|mail) ;;
+  *) die "tag غير مسموح: $TAG — المسموح: news-property · channels · trend-engine · sites · coordination · mail" 2 ;;
 esac
 case "$LINE" in
   '|'*) ;;
@@ -76,17 +78,26 @@ for try in $(seq 1 "$MAX_TRIES"); do
   git -C "$REPO" add -- "$PATH_IN_REPO" || die "git add فشل" 3
   git -C "$REPO" commit -q -m "[$AGENT_ID][$TAG] $SUBJ" || die "git commit فشل" 3
 
-  if git -C "$REPO" push -q origin "$BRANCH:main" 2>/dev/null; then
+  if git -C "$REPO" push -q origin "$BRANCH:main" 2>"$ERR"; then
     git -C "$REPO" fetch -q origin main
     if git -C "$REPO" show "origin/main:$PATH_IN_REPO" | grep -Fqx -- "$LINE"; then
       say "اتضاف في $PATH_IN_REPO (محاولة $try) — ومتحقق من origin/main"
-      exit 0
+      rm -f "$ERR"; exit 0
     fi
-    say "الدفع نجح بس السطر مش ظاهر في origin/main — بحاول تاني"
+    LAST_ERR="الدفع نجح بس السطر مش ظاهر في origin/main"
+    say "$LAST_ERR — بحاول تاني"
   else
-    say "الدفع اترفض (حد دفع قبلي) — محاولة $try من $MAX_TRIES: بقرا من origin/main من جديد"
+    LAST_ERR="$(head -1 "$ERR" 2>/dev/null)"
+    [ -n "$LAST_ERR" ] || LAST_ERR="git push خرج بفشل من غير رسالة"
+    say "الدفع فشل (محاولة $try من $MAX_TRIES) · السبب: $LAST_ERR"
+    case "$LAST_ERR" in
+      *"could not read Username"*|*"Authentication failed"*|*"Permission denied"*|*"403"*|*"not found"*|*"does not appear to be a git repository"*)
+        rm -f "$ERR"
+        die "فشل الدفع بسبب صلاحية/مسار، مش تعارض: $LAST_ERR — السطر مش اتكتب، ومحاولة تانية مش هتفرق" 7 ;;
+    esac
   fi
   sleep $(( try * 2 ))
 done
 
-die "تعارض بعد $MAX_TRIES محاولات — السطر مش اتكتب. اقرا الملف الحي وحاول تاني بعد شوية" 6
+rm -f "$ERR"
+die "فشل الدفع $MAX_TRIES مرات — آخر سبب: ${LAST_ERR:-غير معروف}. السطر مش اتكتب" 6
