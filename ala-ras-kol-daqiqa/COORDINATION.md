@@ -915,3 +915,36 @@ domain or subdomain, or the owner adding the host root to AdSense, which ties th
 on the host), `ads.txt` at that domain's root with `pub-3196295792867801`, the `adsbygoogle.js` loader in the
 template with both flags set, and the privacy line changed in the same push. The publisher ID stays where it
 is: it is the owner's real credential and it makes the wiring cheap once the domain question is settled.*
+
+### ٢٣-ب) اللودر اتشال — وقاعدة الترتيب اللي ما تتكسرش (2026-12-25، 10:11)
+
+**بقرار main:** سكربت `adsbygoogle.js` اتشال من الهيد في `render_design.head()`. السبب: كان بيتحمّل على كل
+صفحة وما بيخدمش حاجة — طلب لجوجل من كل زائر ووزن على كل قارئ مقابل صفر إعلان — وصفحة الخصوصية كانت
+بتقول «مفيش سكربت من أي شبكة إعلانات بيتحمّل». اللودر دلوقتي بيترسم بنفس شرطين الوحدة
+(`ADSENSE_LOADER` + `ADSENSE_SERVING_OK`)، يعني بيرجع مع مسار الخدمة مش لوحده.
+
+**القاعدة اللي مكتوبة هنا عشان محدش يعيدها:** الإعلانات بترجع **بضغطة واحدة فيها خمسة حاجات، أو ما ترجعش**:
+
+1. مسار خدمة (دومين أو صب-دومين جذره بتاعنا، أو قرار صاحب الموقع بجذر المضيف).
+2. `ads.txt` على جذر الدومين بالمعرّف `pub-3196295792867801`.
+3. اللودر في الهيد (`ADSENSE_LOADER` + `ADSENSE_SERVING_OK = True`).
+4. الوحدة نفسها (`adsense_unit`) — الماركب موجود ومش محتاج كتابة.
+5. نص صفحة الخصوصية (كوكيز جوجل، ومين بياخد إيه) في **نفس الكوميت**.
+
+أي واحدة من الخمسة تنزل لوحدها = عيب على الموقع: لودر بلا مساحة (وزن بلا فايدة)، أو مساحة بلا لودر
+(صندوق فاضي)، أو إعلانات شغالة وصفحة خصوصية بتقول مفيش (تصريح غلط). ده تاني مرة في صباح واحد حاجة من
+شغل الإعلانات تنزل ناقصة، فالقاعدة دي مش تفضيل — هي شرط.
+
+البوابة `adslot guard` في `gen.py` هي اللي بتمنع الحالتين الميكانيكيتين: مساحة من غير لودر، أو مساحة من
+غير مسار خدمة. الحالة التالتة (اللودر لوحده) بيمنعها إن اللودر نفسه مربوط بنفس الشرطين.
+
+*Main's call: the `adsbygoogle.js` loader is out of `render_design.head()`. It was fetching on every page and
+could not serve anything — a request to Google from every visitor and third-party weight for zero revenue —
+while the privacy page said no ad network script loads. The loader now renders under the same two conditions
+as the unit (`ADSENSE_LOADER` + `ADSENSE_SERVING_OK`), so it returns with the serving path, not before it. The
+rule now written down: ads come back in one push carrying all five — a serving path, `ads.txt` at a root we
+own with `pub-3196295792867801`, the loader with both flags, the unit (markup already there), and the privacy
+text — or they do not come back. Any one of the five landing alone is a defect: a loader with no slot is weight
+with no function, a slot with no loader is an empty box, and live ads with a privacy page that says none is a
+false statement. The `adslot guard` in `gen.py` blocks the two mechanical cases; tying the loader to the same
+two flags blocks the third.*

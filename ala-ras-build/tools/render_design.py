@@ -155,9 +155,13 @@ def adsense_unit(lazy=False):
 
 
 def head(prefix, title, desc, ld=None, extra=''):
-    add = ('<meta content="#f8f5ee" name="theme-color"/>'
-           '<script async crossorigin="anonymous" ''src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3196295792867801"></script>'
-           f'<link as="font" crossorigin="" href="{prefix}fonts/naskh-ar-400.woff2" rel="preload" type="font/woff2"/>'
+    # 2026-12-25 (main): اللودر اتشال من الهيد. سكربت جوجل بيتحمّل على كل صفحة وما بيخدمش حاجة =
+    # وزن على كل قارئ وطلب لجوجل من كل زائر مقابل صفر. اللودر بيرجع بنفس الشرطين بتوع الوحدة
+    # (ADSENSE_LOADER + ADSENSE_SERVING_OK)، يعني مع مسار الخدمة في نفس الدفعة، مش لوحده.
+    _ldr = (f'<script async crossorigin="anonymous" src="{ADSENSE_LOADER}?client={ADSENSE_CLIENT}"></script>'
+            if adsense_live() else '')
+    add = ('<meta content="#f8f5ee" name="theme-color"/>' + _ldr
+           + f'<link as="font" crossorigin="" href="{prefix}fonts/naskh-ar-400.woff2" rel="preload" type="font/woff2"/>'
            f'<link href="{prefix}ala-extra.css" rel="stylesheet"/>' + extra)
     return R.head(prefix, title, desc, ld, add)
 
