@@ -31,3 +31,4 @@
 | L-007 | — | agent-01MAF4N09QRP0YYR0RX94ECTFT | — | انتهى | التنضيف خلص واتأكد بـgit show |
 | L-01MAPJ0Y-1 | — | agent-01MAPJ0Y68Y5DDQF3CVR4HGE8C | — | انتهى | خلص — كوميت ac34709 (al-aqeedah + robots.txt) |
 | L-01MAPJ0Y-2 | ١٠ صفحات في ٧ مواقع: construction-management electrical-systems geotech-ar surveying-gis technical-office water-drainage deep-depths | agent-01MAPJ0Y68Y5DDQF3CVR4HGE8C | 2026-12-25 14:47 | 2026-12-25 15:17 | سطر canonical واحد لكل صفحة بأمر main |
+| L-01MAPJ0Y-2 | — | agent-01MAPJ0Y68Y5DDQF3CVR4HGE8C | — | انتهى | خلص — كوميت 9d7829f والتحقق من اللايف العشرة |
