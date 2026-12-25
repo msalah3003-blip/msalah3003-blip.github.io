@@ -4,10 +4,14 @@
    channel's current title. If nothing can be read, the label says it is a channel of ours instead of
    naming the wrong one. */
 (function () {
+  var script = document.currentScript;
+  var SITE_BASE = (script && script.getAttribute('data-site-base')) ||
+    (script && script.src ? new URL(script.src, location.href).origin : location.origin);
+  SITE_BASE = String(SITE_BASE).replace(/\/$/, '');
   var SOURCES = [
-    'data/channel-stats.json',
-    'appdata/data/channel-stats.json',
-    '/empire-app/data/channel-stats.json'
+    SITE_BASE + '/data/channel-stats.json',
+    SITE_BASE + '/appdata/data/channel-stats.json',
+    SITE_BASE + '/empire-app/data/channel-stats.json'
   ];
   function channels(d) {
     var ch = (d && d.channels) || [];
@@ -20,10 +24,12 @@
   function apply(c) {
     var u = c.url || ('https://www.youtube.com/channel/' + c.id);
     var slug = SUB_SLUG[c.id];
-    var href = slug ? ('/go/sub/' + slug + '/') : (u + (u.indexOf('?') >= 0 ? '&' : '?') + 'sub_confirmation=1');
+    var href = slug ? (SITE_BASE + '/go/sub/' + slug + '/') : (u + (u.indexOf('?') >= 0 ? '&' : '?') + 'sub_confirmation=1');
     Array.prototype.forEach.call(document.querySelectorAll('a[data-ow-sub-rand]'), function (a) { a.href = href; });
     Array.prototype.forEach.call(document.querySelectorAll('[data-ow-sub-name]'), function (e) { e.textContent = c.name; });
+      Array.prototype.forEach.call(document.querySelectorAll('[data-ow-sub-box]'), function (e) { e.hidden = false; });
   }
+
   function fallback() {
     Array.prototype.forEach.call(document.querySelectorAll('[data-ow-sub-name]'), function (e) {
       if (e.textContent.trim()) e.textContent = 'قناة من قنواتنا';
