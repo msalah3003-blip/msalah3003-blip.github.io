@@ -86,6 +86,11 @@ jobs:
           python3 ala-ras-build/gen.py build --feed data/trends/latest.json --outdir ../ala-ras-kol-daqiqa
           python3 ala-ras-build/gen.py status --feed data/trends/latest.json --outdir ../ala-ras-kol-daqiqa
 
+      - name: canonical-map-after-build
+        # main, 2026-12-26: gen.py يكتب الـcanonical من الـslug، فأي زوج متحقق (coordination#741)
+        # بيتصلّح في البناء الجاي. الخريطة بتتطبق هنا كمان، على الشجرة نفسها، مش على المخدوم بس.
+        run: python3 .github/apply_canonical.py ala-ras-kol-daqiqa
+
       - name: Fail when a record was rejected (success is not a publish)
         # 2026-12-26: سجل دخل خط النشر، البناء طلع success، والصفحة طلعت 404.
         # السبب كان في rejected: no_arabic_page / no_own_angle / no_quote_link.
