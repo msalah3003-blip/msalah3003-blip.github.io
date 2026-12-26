@@ -15,6 +15,7 @@ import sys
 
 BANNED = ("atOptions", "bauval")
 SKIP_DIRS = {".git", "__pycache__", "node_modules", ".github"}
+SELF_FILES = {"gate_ad_networks.py", "strip_adsterra_static.py"}
 TEXT_EXT = {".py", ".html", ".htm", ".js", ".json", ".css", ".xml", ".txt", ".md", ".yml", ".yaml", ".sh", ".php"}
 
 
@@ -26,8 +27,8 @@ def scan(root):
         for name in filenames:
             if os.path.splitext(name)[1].lower() not in TEXT_EXT:
                 continue
-            if os.path.abspath(os.path.join(dirpath, name)) == os.path.abspath(__file__):
-                continue  # البوابة نفسها بتحمل أسماء الوسمين
+            if name in SELF_FILES:
+                continue  # أدوات البوابة والستريب بتحمل أسماء الوسمين في الـregex
             path = os.path.join(dirpath, name)
             files += 1
             try:
@@ -43,26 +44,36 @@ def scan(root):
 
 
 def main(argv):
-    roots = [a for a in argv[1:] if not a.startswith("-")] or [".", os.path.join("..", "ala-ras-kol-daqiqa")]
+    """بيفشل على أي أثر لأدسترا في نطاق ala-ras (المصدر والمخرج المبني)،
+    وبيبلّغ — من غير فشل — عن بقية الشجرة لأن مواقع تانية لسه شايلة الوسمين."""
+    scope = [a for a in argv[1:] if not a.startswith("-")] or [".", os.path.join("..", "ala-ras-kol-daqiqa")]
     total_files = 0
-    total_hits = []
-    for root in roots:
+    hits = []
+    for root in scope:
         if not os.path.isdir(root):
             print("gate_ad_networks: missing root %s" % root)
             continue
-        files, hits = scan(root)
+        files, found = scan(root)
         total_files += files
-        total_hits += hits
-        print("gate_ad_networks: %s — %d file(s) scanned, %d hit(s)" % (root, files, len(hits)))
-    for path, term, count in total_hits:
+        hits += found
+        print("gate_ad_networks: %s — %d file(s) scanned, %d hit(s)" % (root, files, len(found)))
+    for path, term, count in hits:
         print("  FAIL %s: %s x%d" % (path, term, count))
     if total_files == 0:
         print("gate_ad_networks: FAIL — 0 files scanned (empty input is not a pass)")
         return 1
-    if total_hits:
-        print("gate_ad_networks: %d file(s) carry a banned ad term — Adsterra must not return." % len(total_hits))
+    # تقرير عن بقية الشجرة: مواقع تانية مش في نطاقي، والرقم ده مش بيفشل البوابة.
+    repo = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", ".."))
+    others = 0
+    if os.path.isdir(repo):
+        o_files, o_hits = scan(repo)
+        ala = os.path.abspath(os.path.join(repo, "ala-ras-build")), os.path.abspath(os.path.join(repo, "ala-ras-kol-daqiqa"))
+        others = len({path for path, _t, _c in o_hits if not os.path.abspath(path).startswith(ala)})
+        print("gate_ad_networks: note — %d file(s) outside ala-ras still carry a banned term (not this gate's failure; other properties)" % others)
+    if hits:
+        print("gate_ad_networks: %d file(s) under ala-ras carry a banned ad term — Adsterra must not return." % len(hits))
         return 1
-    print("gate_ad_networks: 0 problems — %d file(s) scanned, 0 hits for %s" % (total_files, "/".join(BANNED)))
+    print("gate_ad_networks: 0 problems — %d file(s) scanned under ala-ras, 0 hits for %s" % (total_files, "/".join(BANNED)))
     return 0
 
 
