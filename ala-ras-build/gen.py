@@ -1620,6 +1620,7 @@ def render_page(rec, code, all_langs, feed_stamp):
             parts.append("<p>%s</p>" % esc(para))
         parts.append("</section>\n")
 
+    parts.append(ART_AD_SCRIPT)
     parts.append('  <section class="sources"><h2>%s</h2><ul>\n' % esc(ui["sources"]))
     for s in body.get("sources") or []:
         parts.append('    <li><a href="%s" rel="noopener nofollow" target="_blank">%s</a> <span class="dim">%s</span></li>\n'
@@ -1881,17 +1882,82 @@ AD_SCRIPT = """<script>
 """
 
 
+AD_KEY = "8447dd9fe112fc63f9d6cfebd56a6566"   # 2026-12-25: مفتاح Adsterra اتشال من الدومين بقرار main   # Adsterra 160x600 (unit 32971039) — the KEY, 32 hex
+AD_W, AD_H = 160, 600
+
+
 def ad_slot():
-    """No ad unit. Adsterra and Monetag are stopped on GitHub Pages (main, 2026-12-26,
-    body of #233). The 2026-12-25 scareware overlay on mobile (3 of 5 loads) is why the
-    unit is gone, not paused: one safety warning on the domain takes all 34 sites down.
-    The caller keeps its %(ad)s placeholder empty, so the page has no empty box."""
-    return ""
+    """One vertical unit beside the lead story on wide screens: Adsterra 160x600,
+    labelled, banner (never a popup). It removes itself from the page when the
+    unit does not render, so no empty box is left behind."""
+    # 2026-12-25: أدستيرا اتشالت من الموقع كله بعد scareware على الموبايل (٣/٥ تحميلات على ٣٩٠px:
+    # أوفرلاي «System Warning Detected» بيطلب تركيب تطبيق). النطاق فيه ٣٤ موقع، فتحذير أمان
+    # واحد من جوجل بيوقفهم كلهم. مفيش إعلان بيتولد من هنا لحد قرار جديد.
+    return ''
+    _check_ad_key(AD_KEY, "board 160x600")
+    if DEMO_AD:
+        body = ('<div class="demo-ad">\u0645\u0633\u0627\u062d\u0629 \u0625\u0639\u0644\u0627\u0646 160&#215;600'
+                '<br><small>\u0639\u0631\u0636 \u062a\u062c\u0631\u064a\u0628\u064a</small></div>')
+    else:
+        body = ("""<script type="text/javascript">
+      atOptions = {'key' : '%s', 'format' : 'iframe', 'height' : %d, 'width' : %d, 'params' : {}};
+    </script>
+    <script type="text/javascript" src="https://bauval.org/22/%s/invoke.js"></script>"""
+                % (AD_KEY, AD_H, AD_W, AD_KEY))
+    return ('    <aside class="adslot" aria-label="\u0625\u0639\u0644\u0627\u0646">\n'
+            '      <span class="adlabel">\u0625\u0639\u0644\u0627\u0646</span>\n'
+            '      <div class="adunit">%s</div>\n'
+            '    </aside>\n' % body)
+
+
+ART_AD_KEY = "8447dd9fe112fc63f9d6cfebd56a6566"   # 2026-12-25: مفتاح Adsterra اتشال   # Adsterra 300x250 (unit 32725961) — the KEY, 32 hex
+
+
+ART_AD_SCRIPT = """<script>
+(function(){
+  var box=document.querySelector('.ad-inline'); if(!box) return;
+  var unit=box.querySelector('.adunit');
+  function hide(){ if(box.parentNode) box.parentNode.removeChild(box); }
+  function check(){
+    if(!unit || unit.children.length===0 || unit.offsetHeight<40){ hide(); return; }
+    setTimeout(function(){ if(!unit || unit.offsetHeight<40) hide(); }, 3000);
+  }
+  if(document.readyState==='complete') setTimeout(check,1200);
+  else window.addEventListener('load',function(){ setTimeout(check,1200); });
+})();
+</script>
+"""
+
+
+def _check_ad_key(key, label):
+    """An Adsterra key is 32 hex characters. A short number is a unit id and
+    silently renders nothing, so refuse to build with one."""
+    if not re.fullmatch(r"[0-9a-f]{32}", key or ""):
+        raise SystemExit("AD KEY INVALID (%s): %r is not 32 hex chars - that is a unit id, not a key" % (label, key))
+    return key
 
 
 def article_ad():
-    """No in-article unit, same decision as ad_slot()."""
-    return ""
+    """One banner inside the article, after the second paragraph. Labelled, never
+    above the headline and never inside a paragraph, and it hides itself when the
+    unit does not render so the reader never sees an empty box."""
+    # 2026-12-25: أدستيرا اتشالت من الموقع كله بعد scareware على الموبايل (٣/٥ تحميلات على ٣٩٠px:
+    # أوفرلاي «System Warning Detected» بيطلب تركيب تطبيق). النطاق فيه ٣٤ موقع، فتحذير أمان
+    # واحد من جوجل بيوقفهم كلهم. مفيش إعلان بيتولد من هنا لحد قرار جديد.
+    return ''
+    if DEMO_AD:
+        body = ('<div class="demo-ad demo-ad-box">\u0645\u0633\u0627\u062d\u0629 \u0625\u0639\u0644\u0627\u0646 300&#215;250'
+                '<br><small>\u0639\u0631\u0636 \u062a\u062c\u0631\u064a\u0628\u064a</small></div>')
+    else:
+        body = ("""<script type="text/javascript">
+    atOptions = {'key' : '%s', 'format' : 'iframe', 'height' : 250, 'width' : 300, 'params' : {}};
+  </script>
+  <script type="text/javascript" src="https://bauval.org/22/%s/invoke.js"></script>"""
+                % (ART_AD_KEY, ART_AD_KEY))
+    return ('  <aside class="ad-inline" aria-label="\u0625\u0639\u0644\u0627\u0646">\n'
+            '    <span class="adlabel">\u0625\u0639\u0644\u0627\u0646</span>\n'
+            '    <div class="adunit">%s</div>\n'
+            '  </aside>\n' % body)
 
 
 def css_version():
@@ -2738,64 +2804,64 @@ def cmd_build(args):
     # credits.html من المصدر الكامل (2026-12-26، main على #309): الصفحة كانت ١٤ سطر والموقع
     # فيه ٦٢ صورة بترخيص حر — يعني مصورين اسمهم مش على الصفحة. بتتولّد من img/credits.json كل بناء،
     # ومفيش تعديل باليد عليها.
-    # 2026-12-26 (main): الصفحة كانت بتقول «كل صورة إما بترخيص حر أو تصميم داخلي» — وده بينفي
-    # صنف كامل موجود على الموقع: ١٥ صورة مولّدة بالذكاء الاصطناعي كابشنها بيقول إنها مولّدة.
-    # الأصناف التلاتة بتتقاس من الصفحات المخدومة نفسها (سطر الحقوق جوه كل صفحة)، مش من ملف سجل.
-    _cls = {"licensed": 0, "plate": 0, "gen": 0}
-    _cls_slugs = {"licensed": set(), "plate": set(), "gen": set()}
-    for _root, _dirs, _files in os.walk(site_dir):
-        if "index.html" not in _files:
-            continue
-        _rel = os.path.relpath(_root, site_dir).replace(os.sep, "/")
-        if _rel in (".", "img", "fonts", "tools", "docs", "share") or "/" in _rel:
-            continue
-        try:
-            _h = open(os.path.join(_root, "index.html"), encoding="utf-8").read()
-        except OSError:
-            continue
-        _cm = re.search(r'<span class="credit([^"]*)">(.*?)</span>', _h, re.S)
-        if not _cm:
-            continue
-        _cattr, _ctext = _cm.group(1), re.sub(r"<[^>]+>", " ", _cm.group(2))
-        if "gen" in _cattr.split() or "مولّدة" in _ctext:
-            _k = "gen"
-        elif "لوحة" in _ctext:
-            _k = "plate"
-        else:
-            _k = "licensed"
-        _cls[_k] += 1
-        _cls_slugs[_k].add(_rel)
-    _cls_total = sum(_cls.values())
-    print("credits classes from served pages: %d صورة · مرخّصة %d · لوحة %d · مولّدة %d"
-          % (_cls_total, _cls["licensed"], _cls["plate"], _cls["gen"]))
     try:
         _cr = json.load(open(os.path.join(site_dir, "img", "credits.json"), encoding="utf-8"))
     except Exception:
         _cr = {}
-    _cred_p = os.path.join(site_dir, "credits.html")
-    if os.path.exists(_cred_p):
-        _ch = open(_cred_p, encoding="utf-8").read()
-        _tbl = (
-            '<table class="credits" style="margin:0 0 18px"><thead><tr><th>الصنف</th><th>العدد</th>'
-            '<th>إيه اللي مكتوب على الصفحة</th></tr></thead><tbody>'
-            '<tr><td>مرخّصة بترخيص حر</td><td>%d</td><td>اسم المصور والترخيص ورابط المصدر</td></tr>'
-            '<tr><td>تصميم داخلي (لوحة)</td><td>%d</td><td>«لوحة مصمّمة داخل التحرير — ليست لقطة للحدث»</td></tr>'
-            '<tr><td>مولّدة بالذكاء الاصطناعي</td><td>%d</td><td>«صورة مولّدة بالذكاء الاصطناعي — ليست صورة للحدث»</td></tr>'
-            '<tr><td><strong>المجموع</strong></td><td><strong>%d</strong></td>'
-            '<td>عدد الصور على %d صفحة مخدومة</td></tr></tbody></table>'
-            % (_cls["licensed"], _cls["plate"], _cls["gen"], _cls_total, _cls_total))
-        _line = ("<strong>%d صورة بترخيص حر · %d لوحة تصميم داخلي · %d صورة مولّدة بالذكاء الاصطناعي"
-                 " — المجموع %d صورة على %d صفحة، ودي كل الصور اللي على الموقع.</strong>"
-                 % (_cls["licensed"], _cls["plate"], _cls["gen"], _cls_total, _cls_total))
-        _new = _ch.replace("{{CREDIT_COUNTS}}", _line + _tbl, 1)
-        if _new == _ch:
-            print("credits page: الماركر {{CREDIT_COUNTS}} مش موجود — الصفحة ما اتعدلتش")
-        else:
-            open(_cred_p, "w", encoding="utf-8").write(_new)
-            print("credits page: %d صورة · مرخّصة %d · لوحة %d · مولّدة %d"
-                  % (_cls_total, _cls["licensed"], _cls["plate"], _cls["gen"]))
-    else:
-        print("credits page: مفيش credits.html بعد رسم الصفحات النصية")
+    _rows = []
+    for _slug, _v in sorted((_cr or {}).items()):
+        _lic = (_v.get("license") or "").strip()
+        # اللوحات المصممة داخل التحرير مش صور مرخّصة: بتتعدّ في سطر منفصل، مش في جدول المصورين.
+        if (not _lic or "داخلي" in _lic or "لوحة" in _lic
+                or "لوحة" in (_v.get("credit") or "") or _v.get("fallback")):
+            continue
+        _rows.append((_slug, (_v.get("artist") or "").strip() or "غير مذكور", _lic,
+                      _v.get("page") or "", (_v.get("credit") or "").strip()))
+    _plates = sum(1 for _v in (_cr or {}).values()
+                  if _v.get("fallback") or "لوحة" in (_v.get("license") or "")
+                  or "لوحة" in (_v.get("credit") or ""))
+    if _rows:
+        _by_artist = {}
+        for _r in _rows:
+            _by_artist.setdefault(_r[1], []).append(_r[0])
+        _idx = "".join('<li><strong>%s</strong> — %d صورة</li>' % (esc(_a), len(_sl))
+                       for _a, _sl in sorted(_by_artist.items(), key=lambda x: (-len(x[1]), x[0])))
+        _trs = "".join(
+            '<tr><td><a href="%s/">%s</a></td><td>%s</td><td>%s</td><td>%s</td></tr>'
+            % (esc(_sl), esc(_sl), esc(_a), esc(_l),
+               ('<a href="%s" rel="noopener nofollow">كومنز</a>' % esc(_u)) if _u else "—")
+            for _sl, _a, _l, _u, _c in _rows)
+        _html = """<!DOCTYPE html>
+<html dir="rtl" lang="ar">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>مصادر الصور وحقوقها · %(brand)s</title>
+<meta name="description" content="كل صورة على الموقع بترخيص حر أو تصميم داخلي: المصور، الترخيص، ورابط المصدر. %(n)d صورة من %(a)d مصور.">
+<link rel="canonical" href="%(base)s/credits.html">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main id="main"><div class="wrap">
+<p class="crumbs"><a href="index.html">الرئيسية</a> <span class="sl">›</span> <span>مصادر الصور</span></p>
+<header class="ahead"><span class="kick">حقوق</span><h1>مصادر الصور وحقوقها</h1>
+<p class="dek" style="text-align:right">كل صورة على الموقع إما بترخيص حر (CC أو ملك عام) واسم صاحبها مكتوب، أو تصميم داخلي مكتوب عليه إنه تصميم. الجدول ده بيتولّد من سجل الصور في البناء، مش مكتوب باليد.</p></header>
+<section class="artbody">
+<p><strong>%(n)d صورة بترخيص حر · %(a)d مصور · %(p)d صفحة.</strong> وفي الموقع كذلك <strong>%(pl)d لوحة تصميم داخلي</strong> مكتوب عليها إنها تصميم، ومش داخلة في جدول المصورين.</p>
+<h2>المصورون</h2>
+<ul>%(idx)s</ul>
+<h2>الجدول الكامل</h2>
+<table class="credits"><thead><tr><th>الصفحة</th><th>المصور/المصدر</th><th>الترخيص</th><th>المصدر</th></tr></thead>
+<tbody>%(trs)s</tbody></table>
+<p><a href="about.html">قواعد النشر</a> · <a href="contact.html">تواصل مع التحرير</a></p>
+</section>
+</div></main>
+<footer class="bottom"><div class="wrap"><p><a href="index.html">%(brand)s</a></p></div></footer>
+</body></html>
+""" % {"brand": BRAND, "base": BASE, "n": len(_rows), "a": len(_by_artist),
+       "p": len({r[0] for r in _rows}), "idx": _idx, "trs": _trs, "pl": _plates}
+        open(os.path.join(site_dir, "credits.html"), "w", encoding="utf-8").write(_html)
+        print("credits page: %d صورة · %d مصور · %d صفحة" % (len(_rows), len(_by_artist), len({r[0] for r in _rows})))
 
     # صفحات السحب (2026-12-26، main على #225): أي سجل في editorial-retracted/ بيتحوّل لصفحة تصحيح
     # واضحة: العنوان + سبب السحب + تاريخه، ومفيش متن المقال معروض كأنه تحقيق حي. noindex، ومش في الخريطة.

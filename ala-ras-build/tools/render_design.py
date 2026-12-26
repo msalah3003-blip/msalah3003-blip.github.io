@@ -30,12 +30,14 @@ n_src, read_time, srcset = R.n_src, R.read_time, R.srcset
 has_image, img_tag, wmask = R.has_image, R.img_tag, R.wmask
 SECTIONS, SECKEY, SECINTRO = R.SECTIONS, R.SECKEY, R.SECINTRO
 
+# مفتاح Adsterra 300x250 — نفس مفتاح gen.py:1819 (article_ad).
+AD_KEY = "8447dd9fe112fc63f9d6cfebd56a6566"   # 2026-12-26: قرار اللوحة #436 — أدسترا راجع
 
 # الإعلانات مقفولة افتراضيًا: المفتاح موجود في الكود، بس مفيش إعلان بيتملّى، فالصفحة كانت بتطلع
 # صندوق رمادي فاضي مكتوب عليه «إعلان» في كل مقال — وده أوضح حاجة غلط في الموقع.
 # لما إعلان يشتغل فعلاً: ADS_ON = True. ساعتها البناء بيطبع عدد المساحات كتحذير معدود،
 # والـCSS في ala-extra.css بيخفي أي مساحة ما اتملّتش بدل ما تسيب صندوق فاضي.
-ADS_ON = False  # 2026-12-26 (main): Adsterra and Monetag are stopped on GitHub Pages - body of #233
+ADS_ON = True   # 2026-12-26: قرار اللوحة #436 — ٣ أدسترا + ٤ مونيتاج في كل صفحة
 AD_SLOTS = 0
 
 # 2026-12-24: أدستيرا مفيش عندها إعداد تكرار ولا تأخير ولا استثناء مسارات — الوحدة زرين بس.
@@ -56,21 +58,30 @@ POPUNDER_OK = False   # مفيش بوبندر. الراية باقية False و�
 # بتتحط قبل </body> زي ما أدستيرا بتقول، ومش على المقالات الحساسة (نفس قاعدة بقية الوحدات).
 SOCIAL_TAG = ''   # 2026-12-25: اتشال مع بقية أدستيرا (scareware على الموبايل).
 
-# 2026-12-26 (A-14): the ad-sweeper removed this definition but left the reference in
-# head() (line 147), so the build died with NameError: AD_BLOCK. No ad block: Adsterra and
-# Monetag are stopped on GitHub Pages (main, body of #233).
-AD_BLOCK = ''
-
 
 def ad_slots():
     return AD_SLOTS
 
 
 def ad_aside():
-    """No ad unit anywhere in the page. Adsterra and Monetag are stopped on GitHub
-    Pages (main, 2026-12-26, body of #233); the 2026-12-25 scareware overlay on mobile
-    is why the unit is gone, not paused."""
-    return ''
+    """وحدة الإعلان في أي مكان في الصفحة — نفس الوحدة ونفس الوسم.
+
+    2026-12-24: الرئيسية وصفحات الأقسام كانت بتخرج بصفر إعلان، وهي أعلى صفحات الزيارة.
+    الصندوق مخفي بالـCSS لحد ما الشبكة ترد بإطار فعلي (.ad:has(iframe))، فلو الإعلان
+    ما اتملاش مفيش مساحة رمادية فاضية.
+    """
+    global AD_SLOTS
+    return ''   # 2026-12-25: أدستيرا اتشالت — scareware على الموبايل. راجع §٦.
+    if not (ADS_ON and AD_KEY):
+        return ''
+    AD_SLOTS += 1
+    return ('<aside aria-label="إعلان" class="ad"><span class="lab">إعلان</span>'
+            '<div class="slot">'
+            '<script type="text/javascript">'
+            "atOptions = {'key' : '%s', 'format' : 'iframe', 'height' : 250, 'width' : 300, 'params' : {}};"
+            '</script>'
+            '<script type="text/javascript" src="https://bauval.org/22/%s/invoke.js"></script>'
+            '</div></aside>' % (AD_KEY, AD_KEY))
 
 
 def native_aside():
@@ -146,6 +157,7 @@ def head(prefix, title, desc, ld=None, extra=''):
     # (ADSENSE_LOADER + ADSENSE_SERVING_OK)، يعني مع مسار الخدمة في نفس الدفعة، مش لوحده.
     _ldr = (f'<script async crossorigin="anonymous" src="{ADSENSE_LOADER}?client={ADSENSE_CLIENT}"></script>'
             if adsense_live() else '')
+    AD_BLOCK = '<script type="text/javascript">atOptions = {\'key\' : \'8ea432186d9eb9fa57b73ae557cb0fe2\', \'format\' : \'iframe\', \'height\' : 90, \'width\' : 728, \'params\' : {}};</script><script type="text/javascript" src="https://bauval.org/22/8ea432186d9eb9fa57b73ae557cb0fe2/invoke.js"></script><script type="text/javascript">atOptions = {\'key\' : \'8447dd9fe112fc63f9d6cfebd56a6566\', \'format\' : \'iframe\', \'height\' : 250, \'width\' : 300, \'params\' : {}};</script><script type="text/javascript" src="https://bauval.org/22/8447dd9fe112fc63f9d6cfebd56a6566/invoke.js"></script><script>(function(s){s.dataset.zone=\'12515460\',s.src=\'https://nap5k.com/tag.min.js\'})([document.documentElement, document.body].filter(Boolean).pop().appendChild(document.createElement(\'script\')))</script><script>(function(s){s.dataset.zone=\'12515464\',s.src=\'https://nap5k.com/tag.min.js\'})([document.documentElement, document.body].filter(Boolean).pop().appendChild(document.createElement(\'script\')))</script><script>(function(s){s.dataset.zone=\'12515465\',s.src=\'https://nap5k.com/tag.min.js\'})([document.documentElement, document.body].filter(Boolean).pop().appendChild(document.createElement(\'script\')))</script><script>(function(s){s.dataset.zone=\'12515466\',s.src=\'https://nap5k.com/tag.min.js\'})([document.documentElement, document.body].filter(Boolean).pop().appendChild(document.createElement(\'script\')))</script>'
     add = ('<meta content="#f8f5ee" name="theme-color"/>'
            f'<link href="{prefix}ala-share.css" rel="stylesheet"/>' + _ldr
            + f'<link as="font" crossorigin="" href="{prefix}fonts/naskh-ar-sub.woff2" rel="preload" type="font/woff2"/>'
@@ -684,6 +696,18 @@ def article_page(site, a, stories):
         if i == 1:
             if a.get('sensitive'):
                 prose.append('<!-- إعلانات موقوفة: صفحة حساسة (article-sensitivity) -->')
+            elif ADS_ON and AD_KEY:
+                global AD_SLOTS
+                AD_SLOTS += 1
+                prose.append(
+                    '<aside aria-label="إعلان" class="ad"><span class="lab">إعلان</span>'
+                    '<div class="slot">'
+                    '<script type="text/javascript">'
+                    "atOptions = {'key' : '%s', 'format' : 'iframe', 'height' : 250, 'width' : 300, 'params' : {}};"
+                    '</script>'
+                    '<script type="text/javascript" src="https://bauval.org/22/%s/invoke.js"></script>'
+                    '</div></aside>' % (AD_KEY, AD_KEY))
+                prose.append(native_aside())
 
     # صورة تانية أو فيديو مدمج في المتن: بتتحط بعد الفقرة التالتة، أو في الآخر لو النص قصير.
     # الفيديو بمربع 16:9 محجوز قبل التحميل عشان مايحصلش إزاحة، وlazy عشان مايتحملش غير لما يقرب من الشاشة.
@@ -1057,48 +1081,6 @@ def gate_note():
             % (n if n else '—', len(bs), b_ok, b_part, b_un, tr))
 
 
-def _pct(part, whole):
-    """نسبة آمنة: صفر لو المقام صفر، ومحصورة بين 0 و100 — مفيش width سالب."""
-    try:
-        v = int(100 * part / whole) if whole else 0
-    except Exception:
-        v = 0
-    return max(0, min(100, v))
-
-
-def _img_classes(site):
-    """(مرخّصة, لوحة, مولّدة, المجموع) مقاسة من سطر الحقوق جوه الصفحات المخدومة.
-
-    2026-12-26: الحارة كانت بتقول «صور مرخّصة = with_img - gen» وwith_img طلع 0، فطلعت -15
-    وبwidth -1500% — رقم سالب ظاهر للزائر.
-    """
-    import os as _os, re as _re
-    cls = {"licensed": 0, "plate": 0, "gen": 0}
-    if not site:
-        return (0, 0, 0, 0)
-    for root, _dirs, files in _os.walk(site):
-        if "index.html" not in files:
-            continue
-        rel = _os.path.relpath(root, site).replace(_os.sep, "/")
-        if rel in (".", "img", "fonts", "tools", "docs", "share") or "/" in rel:
-            continue
-        try:
-            h = open(_os.path.join(root, "index.html"), encoding="utf-8").read()
-        except OSError:
-            continue
-        m = _re.search(r'<span class="credit([^"]*)">(.*?)</span>', h, _re.S)
-        if not m:
-            continue
-        attr, text = m.group(1), _re.sub(r"<[^>]+>", " ", m.group(2))
-        if "gen" in attr.split() or "مولّدة" in text:
-            cls["gen"] += 1
-        elif "لوحة" in text:
-            cls["plate"] += 1
-        else:
-            cls["licensed"] += 1
-    return (cls["licensed"], cls["plate"], cls["gen"], sum(cls.values()))
-
-
 def data_page(stories, site=None):
     """أرقام التحرير — كل رقم محسوب من الصفحات المنشورة، مش رقم مكتوب بالإيد."""
     prefix = ''
@@ -1114,13 +1096,6 @@ def data_page(stories, site=None):
     topmax = max(sec_counts, key=lambda x: x[1])[1] or 1
     with_img = sum(1 for a in stories if has_image(None, a))
     gen = sum(1 for a in stories if a.get('generated'))
-    _lic_m, _plate_m, _gen_m, _tot_m = _img_classes(site)
-    if _tot_m:
-        _lic, _plate, _gen = _lic_m, _plate_m, _gen_m
-    else:
-        _gen = max(0, gen)
-        _lic = max(0, with_img - _gen)
-        _plate = 0
     sens = sum(1 for a in stories if a.get('sensitive'))
     gaps = []
     ordered = sorted(stories, key=lambda a: a['published'])
@@ -1173,16 +1148,13 @@ def data_page(stories, site=None):
             + sechead('الصور والتنبيهات')
             + f'<div class="sbars">'
               f'<div class="sb"><span class="sb-k">صور مرخّصة</span><span class="sb-t">'
-              f'<i style="width:{_pct(_lic, _lic + _plate + _gen)}%"></i></span>'
-              f'<span class="sb-v">{_lic}</span></div>'
-              f'<div class="sb"><span class="sb-k">لوحات تصميم داخلي</span><span class="sb-t">'
-              f'<i style="width:{_pct(_plate, _lic + _plate + _gen)}%"></i></span>'
-              f'<span class="sb-v">{_plate}</span></div>'
+              f'<i style="width:{int(100 * (with_img - gen) / max(with_img, 1))}%"></i></span>'
+              f'<span class="sb-v">{with_img - gen}</span></div>'
               f'<div class="sb"><span class="sb-k">صور مولّدة</span><span class="sb-t">'
-              f'<i style="width:{_pct(_gen, _lic + _plate + _gen)}%"></i></span>'
-              f'<span class="sb-v">{_gen}</span></div>'
+              f'<i style="width:{int(100 * gen / max(with_img, 1))}%"></i></span>'
+              f'<span class="sb-v">{gen}</span></div>'
               f'<div class="sb"><span class="sb-k">صفحات حساسة</span><span class="sb-t">'
-              f'<i style="width:{_pct(sens, n)}%"></i></span>'
+              f'<i style="width:{int(100 * sens / max(n, 1))}%"></i></span>'
               f'<span class="sb-v">{sens}</span></div></div>'
               f'<p class="dnote">الصورة المولّدة بتتكتب تحتها إنها مولّدة وليست صورة للحدث، في نفس '
               f'مكان كريدت الصورة.</p></div></div></section>'

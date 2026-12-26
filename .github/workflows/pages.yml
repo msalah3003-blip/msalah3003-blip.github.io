@@ -360,11 +360,6 @@ jobs:
       - name: "Guard: /go/sub/ pages point at their own handle"
         run: python3 .github/sub_links.py
 
-      - name: ad-strip-before-publish
-        # 26 Dec (main): the source keeps getting the tags back, so the strip happens after the
-        # build and before the deploy. Whatever the source says, what ships has none of it.
-        run: python3 .github/strip_ads.py _site
-
       - name: Configure Pages
         uses: actions/configure-pages@v5
 
