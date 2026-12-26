@@ -21,7 +21,8 @@ every check below passes, per language:
      is not in our own published ledger.
   4. Our own angle: an analysis paragraph written for that language, not a
      translation of the Arabic one.
-  5. A short attributed quote with a link to the publisher.
+  5. A short attributed quote with a link to the publisher, when a source carries one. A
+     piece whose sources carry no direct statement says so in one line instead.
   6. Media is licensed: Commons (licence + attribution) or the publisher's own
      image with credit and a link.
 """
@@ -2167,7 +2168,7 @@ def render_about(recs, stats):
 <li><strong>مصدرين مستقلين على الأقل</strong> على نفس الحدث، بلينكات، وبنطاقين مختلفين. بلغة الصفحة نفسها.</li>
 <li><strong>مش متغطّي عندنا قبل كده:</strong> بنقارن بسجل المحرّك وبسجلنا.</li>
 <li><strong>زاوية مكتوبة عندنا:</strong> تحليل أو ربط أو معنى للقارئ العربي، مش موجود في المصدر. مفيش زاوية = مفيش صفحة.</li>
-<li><strong>اقتباس قصير منسوب</strong> لناشره، بلينك للمصدر. مفيش نسخ مقال.</li>
+<li><strong>اقتباس قصير منسوب</strong> لناشره، بلينك للمصدر — <strong>لما المصدر يكون فيه اقتباس</strong>. لو المصادر مبتقولش تصريحًا مباشرًا من شخص مسمّى، الصفحة بتقول ده في سطر صريح بدل ما يُخترع اقتباس.</li>
 <li><strong>صور بترخيص:</strong> صورة بترخيص حر (ويكيميديا كومنز أو زيها) بنسبة وترخيص. لو مفيش صورة مرخّصة للحدث، بنولّد صورة ونكتب عليها إنها مولّدة وليست صورة الحدث. صور الناشرين ما بتستخدمش، ومفيش صورة مسحوبة من موقع تاني.</li>
 </ol>
 <h2>الفيديو</h2>

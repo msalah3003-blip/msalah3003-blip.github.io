@@ -98,6 +98,14 @@ def validate(rec, existing):
         p.append(f"الزاوية {len((ar.get('angle') or '').strip())} حرف — لازم تحليل مكتوب (200+)")
 
     q = ar.get("quote") or {}
+    # main, 2026-12-26 23:32: a quote is required only when a source actually carries one. A gate
+    # that forces a quotation gets one invented, and an invented quote is the one mistake nobody
+    # can walk back. A piece with no quote must say so plainly, in the body, in one line.
+    if not q.get("text"):
+        said = any(("اقتباس" in x or "تصريح" in x) and ("مفيش" in x or "لا يوجد" in x or "من غير" in x)
+                   for x in body)
+        if not said:
+            p.append("مفيش اقتباس ومفيش سطر بيقول إن المصادر مبتقولش تصريح مباشر")
     if q.get("text"):
         if not (q.get("url") or "").startswith("http"):
             p.append("اقتباس من غير لينك مصدر")
