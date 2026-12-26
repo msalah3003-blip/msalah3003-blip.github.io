@@ -1,0 +1,115 @@
+name: subscribe rules
+
+# main 26 Dec 15:14:
+#  1) a site whose topic has a close channel shows that channel;
+#  2) a site with no close channel loses the box and gets three links to its own articles instead
+#     (a box that promises something the page does not deliver trains the reader to ignore boxes,
+#      and sends the visitor off the site where our ads are);
+#  3) "all our channels on YouTube" is not an offer and comes off everywhere.
+# Template-level: every page of a site, one rule. Removes itself.
+on:
+  push:
+    paths:
+      - '.github/workflows/wf_sub_rules.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: subscribe-rules
+  cancel-in-progress: false
+
+jobs:
+  fix:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Apply the subscribe rules
+        run: |
+          python3 - <<'PY'
+          import pathlib, re, random
+
+          CLOSE = {
+              'ai-amali-ar': ('مستقبل العالم', 'أخبار التقنية والذكاء الاصطناعي بالعربي، كل أسبوع.', 'mostaqbal3alam'),
+              'dimagh-ala': ('مستقبل العالم', 'أخبار التقنية والذكاء الاصطناعي بالعربي، كل أسبوع.', 'mostaqbal3alam'),
+              'empire-app': ('هندسة وعمارة', 'حلقات عن التصميم والتنفيذ في المباني، بالعربي.', 'handasa'),
+          }
+          REMOVE = ['ai-sehha', 'akhbar', 'ala-ras-kol-daqiqa', 'ashum', 'awraq', 'book', 'ci', 'dawak', 'en',
+                    'exams', 'iqtiisad-ai', 'maharat-ar', 'market', 'namazij', 'news', 'nusuk-codes', 'payroll',
+                    'petro', 'preipo', 'qisas-ar', 'shop', 'sihat-azma', 'thaqafa-ar', 'thughrat', 'water-atlas',
+                    'why-we-forget', 'about', 'follow', 'checklist', 'disclosure', 'trends', 'ala-ras-build']
+
+          SEC = re.compile(r'<section[^>]*ow-subscribe.*?</section>\s*', re.S | re.I)
+          NAME_P = re.compile(r'(<p[^>]*font-size:34px[^>]*>)([^<]*)(</p>)')
+          DESC_P = re.compile(r'(<p[^>]*font-size:19px[^>]*>)([^<]*)(</p>)')
+          LINK = re.compile(r'href="[^"]*/go/sub/[^"/]*/?"')
+
+          def links_for(site, current):
+              pages = []
+              for f in sorted(pathlib.Path(site).rglob('*.html')):
+                  rel = f.relative_to(site).as_posix()
+                  if rel == current or rel.endswith('index.html') and rel.count('/') == 0:
+                      continue
+                  pages.append(rel)
+              random.seed(site + current)
+              pick = random.sample(pages, min(3, len(pages))) if pages else []
+              items = ''.join('<li><a href="/%s/%s">%s</a></li>' % (site, p, p.rsplit('/', 1)[-1].replace('.html', '').replace('-', ' ')) for p in pick)
+              return ('<nav class="ow-more" style="margin:34px 0;padding:18px 20px;border-top:1px solid #e5e7eb">'
+                      '<p style="margin:0 0 10px;font-weight:700">اقرأ كمان على الموقع</p><ul style="margin:0;padding-inline-start:1.2rem">%s</ul></nav>' % items)
+
+          changed = 0
+          for site in REMOVE:
+              d = pathlib.Path(site)
+              if not d.is_dir():
+                  continue
+              for f in sorted(d.rglob('*.html')):
+                  s = f.read_text(encoding='utf-8', errors='surrogateescape')
+                  if 'ow-subscribe' not in s:
+                      continue
+                  rel = f.relative_to(d).as_posix()
+                  s2 = SEC.sub(lambda m: links_for(site, rel), s)
+                  if s2 != s:
+                      f.write_text(s2, encoding='utf-8', errors='surrogateescape')
+                      changed += 1
+
+          for site, (name, desc, slug) in CLOSE.items():
+              d = pathlib.Path(site)
+              if not d.is_dir():
+                  continue
+              for f in sorted(d.rglob('*.html')):
+                  s = f.read_text(encoding='utf-8', errors='surrogateescape')
+                  if 'ow-subscribe' not in s:
+                      continue
+                  def fix(m):
+                      sec = m.group(0)
+                      sec = NAME_P.sub(lambda x: x.group(1) + name + x.group(3), sec, count=1)
+                      sec = DESC_P.sub(lambda x: x.group(1) + desc + x.group(3), sec, count=1)
+                      sec = LINK.sub('href="/go/sub/%s/"' % slug, sec)
+                      return sec
+                  s2 = SEC.sub(fix, s)
+                  if s2 != s:
+                      f.write_text(s2, encoding='utf-8', errors='surrogateescape')
+                      changed += 1
+          print('pages changed: %d' % changed)
+          PY
+
+      - name: Commit and remove this workflow
+        run: |
+          set -euo pipefail
+          git rm -q .github/workflows/wf_sub_rules.yml
+          git add -A
+          if git diff --cached --quiet; then echo "nothing changed"; exit 0; fi
+          git config user.name "subscribe rules"
+          git config user.email "actions@users.noreply.github.com"
+          git commit -q -m "subscribe: close channel or three own links, never a generic offer (main 15:14)"
+          for i in 1 2 3 4 5; do
+            git pull --rebase origin main >/dev/null 2>&1 || true
+            if git push origin HEAD:main; then echo "pushed on attempt $i"; exit 0; fi
+            sleep 8
+          done
+          echo "::error::push failed after 5 attempts"
+          exit 1
