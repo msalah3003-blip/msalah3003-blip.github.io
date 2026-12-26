@@ -14,7 +14,13 @@ permissions:
   issues: write
 
 concurrency:
-  group: ownership-gate
+  # 26 Dec: the group was one per workflow, and GitHub keeps only one pending run per group, so the
+  # third push in a burst cancelled the queued gate run and that push was never judged at all. Measured
+  # on 174 runs between 05:33Z and 12:08Z: 65 success, 80 failure, 29 CANCELLED - about one push in six
+  # never checked, including the commit that removed the page_exists matcher (5667455c5e, run #80).
+  # One group per push means nothing can cancel anything; the cost is parallel runs, which is cheaper
+  # than a gate that silently skips.
+  group: ownership-gate-${{ github.sha }}
   cancel-in-progress: false
 
 jobs:
