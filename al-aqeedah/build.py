@@ -15,6 +15,15 @@ def fixnums(x):
     return x
 
 BASE = "https://msalah3003-blip.github.io/al-aqeedah/"
+
+# main, 2026-12-26 13:25: A-09 writes some articles as standalone files with their own markup.
+# They are not content.json entries, so build.py used to know nothing about them and the index
+# rebuilt without their link. extra.json is the list: [{"file","title","desc","tag"}, ...].
+EXTRA_PAGES = []
+_extra = os.path.join(os.path.dirname(os.path.abspath(__file__)), "extra.json")
+if os.path.exists(_extra):
+    EXTRA_PAGES = json.load(open(_extra, encoding="utf-8"))
+
 SITE = "العقيدة بالدليل"
 CHANNEL = "https://www.youtube.com/@AlAqeedahBilDalil"
 SUB = "/go/sub/alaqeedahbildalil/"  # صفحة الاشتراك على الموقع (خط /go/sub) — مطابقة للصفحات المخدومة
@@ -385,6 +394,16 @@ def index_page():
  <div class="body">
   <h3><a href="{a['file']}">{html.escape(d['h1'])}</a></h3>
   <p>{html.escape(d['ans'][:150])}{'…' if len(d['ans']) > 150 else ''}</p>
+  <a class="more" href="{a['file']}">اقرأ المسألة ←</a>
+ </div>
+</article>"""
+
+    for a in EXTRA_PAGES:
+        cards += f"""<article class="card rv d1">
+ <div class="body">
+  <span class="tag" style="position:static;align-self:flex-start;margin-bottom:4px">{html.escape(a.get('tag', ''))}</span>
+  <h3><a href="{a['file']}">{html.escape(a['title'])}</a></h3>
+  <p>{html.escape(a.get('desc', ''))}</p>
   <a class="more" href="{a['file']}">اقرأ المسألة ←</a>
  </div>
 </article>"""
