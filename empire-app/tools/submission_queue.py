@@ -33,7 +33,7 @@ import sys
 import urllib.error
 import urllib.request
 
-REPO_RAW = "https://raw.githubusercontent.com/msalah3003-blip/msalah3003-blip.github.io/main/sites.txt"
+REPO_RAW = "https://raw.githubusercontent.com/msalah3003-blip/msalah3003-blip.github.io/main/_src/sites.txt"
 INDEXNOW = "https://api.indexnow.org/indexnow"
 KEY = "c9020452ce434411ba17ab17d90c1843"
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -113,8 +113,19 @@ def load(path, default):
 
 
 def site_list():
-    """(blogs, extras). Blogs come from sites.txt; extras are the github.io sites."""
-    _, text = get(REPO_RAW)
+    """(blogs, extras). Blogs come from sites.txt; extras are the github.io sites.
+
+    2026-12-26 (agent-01MAJH4D3NRZ3RKBCZ0NCK33H4, authorized by main): sites.txt moved out of the
+    published tree to _src/, and the old raw URL 404'd, which killed this line for nine runs in a
+    row (run 51881886228: HTTPError 404 inside site_list -> get(REPO_RAW)). The path is fixed above;
+    this fallback means the next move of that file costs a warning instead of a night of silence.
+    """
+    try:
+        _, text = get(REPO_RAW)
+    except (urllib.error.URLError, OSError) as e:
+        print("site_list: %s unreachable (%s) - falling back to EXTRA_SITES only" % (REPO_RAW, e),
+              file=sys.stderr)
+        return [], list(EXTRA_SITES)
     blogs = [line.strip().rstrip("/") for line in text.splitlines() if line.strip().startswith("http")]
     blogs = list(dict.fromkeys(blogs))
     return blogs, list(EXTRA_SITES)
