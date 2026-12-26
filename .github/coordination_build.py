@@ -24,10 +24,9 @@ FILES = json.loads(r'''{"README.md": "# coordination/ — اقرا ده الأو
 
 
 def main():
-    # 2026-12-26 (main, security): the board moved to the private repo
-    # msalah3003-blip/coordination. This script recreated coordination/ in the PUBLIC
-    # repo on every cycle, undoing every deletion within seconds. Now it does nothing
-    # unless the folder already exists.
+    # 2026-12-26 (main, security): the board moved to a private repo. This script recreated
+    # coordination/ in the PUBLIC repo on every cycle, undoing every deletion within seconds.
+    # Now it does nothing unless the folder already exists.
     if not os.path.isdir(OUT):
         print("coordination/ is gone (board moved to the private repo) — nothing to build")
         return
