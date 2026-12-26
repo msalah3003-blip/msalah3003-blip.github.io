@@ -47,6 +47,8 @@ jobs:
           echo "dead recorded: $(grep -cv '^#' .github/dead_sitemap_paths.txt || true)"
 
       - name: commit only if the bytes changed
+        # 26 Dec 23:15: the first run rebuilt and audited fine and then lost the push to a race
+        # (the repo takes 10-20 commits a minute), so the work never landed. Rebase and retry.
         run: |
           set -e
           git config user.name "sitemap daily"
@@ -57,4 +59,13 @@ jobs:
             exit 0
           fi
           git commit -m "sitemap: rebuilt, audited, dead locs dropped (daily)"
-          git push
+          for attempt in 1 2 3 4 5; do
+            git pull --rebase --autostash origin main || true
+            if git push origin HEAD:main; then
+              echo "pushed on attempt $attempt"
+              exit 0
+            fi
+            sleep 8
+          done
+          echo "::error title=sitemap daily::push rejected five times"
+          exit 1
