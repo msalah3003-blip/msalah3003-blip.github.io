@@ -16,7 +16,7 @@ ai_generated, ai_disclosed, public_domain, differentiated, images_from_web, imag
 self_click. Only `title` and `body` are required.
 """
 import json
-import re, os, re, sys, ssl, argparse, urllib.request, urllib.error
+import re, os, sys, ssl, argparse, urllib.request, urllib.error
 
 BASE = "https://msalah3003-blip.github.io/empire-app"
 QUEUE = BASE + "/data/q-96d876d33df4a5694f901ea85c172fdf/queue-blogs.json"
