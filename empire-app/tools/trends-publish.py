@@ -1194,6 +1194,7 @@ def enrich(payload):
                 trend_page = ts
         it["page_exists"] = bool(page or trend_page)
         it["page_slug"] = page or trend_page
+        it["page_exists_editorial"] = bool(page)
         if trend_page:
             it["page_kind"] = "trend"
             it["page_url"] = "https://msalah3003-blip.github.io/ala-ras-kol-daqiqa/trends/%s/" % trend_page
@@ -1377,7 +1378,11 @@ def enrich(payload):
                 -(int(it.get("outlet_count") or 0)),
                 it.get("story_age_hours") if it.get("story_age_hours") is not None else 0.0)
 
-    open_candidates = sorted((i for i in items if not i.get("page_exists")), key=rank_key)
+    # 26 Dec, main 19:40: a trend page is a page for `pages.on_site`, but it is a quote and a label, not
+    # the article. Counting it as the row's page emptied the shortlist on the 17:27:30Z feed (eligible 6,
+    # count 0, briefs 0) because the best rows had just been given trend pages. Candidacy is about the
+    # editorial page; the counter is about any page at all.
+    open_candidates = sorted((i for i in items if not i.get("page_exists_editorial")), key=rank_key)
     for n, it in enumerate(open_candidates, 1):
         it["candidate_rank"] = n
     for it in items:
