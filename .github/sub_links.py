@@ -8,6 +8,14 @@
 import os, re, sys
 
 base = os.path.join("go", "sub")
+# 26 Dec: the folder name is the short link published in video descriptions; three of them are not
+# the channel handle (a handle cannot always be guessed from a slug). Reverting the pages to the real
+# handles broke the "slug must equal handle" rule, so the pairs are declared here instead of guessed.
+ALIASES = {
+    "waraqatnahw": "waraqat_nahw",
+    "efhamelkora": "efham",
+    "behaviorlabar": "behaviorlab_ar",
+}
 bad = 0
 if not os.path.isdir(base):
     print("::warning::go/sub missing")
@@ -25,9 +33,10 @@ for d in sorted(os.listdir(base)):
             print("::error::go/sub/%s: مفيش لينك youtube.com/@<handle>" % d)
             bad = 1
         continue
-    wrong = [l for l in links if l.lower() != d.lower()]
+    want = ALIASES.get(d, d)
+    wrong = [l for l in links if l.lower() != want.lower()]
     if wrong:
-        print("::error::go/sub/%s: بيحوّل على @%s — المفروض @%s" % (d, ", @".join(sorted(wrong)), d))
+        print("::error::go/sub/%s: بيحوّل على @%s — المفروض @%s" % (d, ", @".join(sorted(wrong)), want))
         bad = 1
     else:
         print("ok go/sub/%s -> @%s" % (d, sorted(links)[0]))
