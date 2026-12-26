@@ -37,7 +37,7 @@ AD_KEY = "8447dd9fe112fc63f9d6cfebd56a6566"   # 2026-12-26: قرار اللوح�
 # صندوق رمادي فاضي مكتوب عليه «إعلان» في كل مقال — وده أوضح حاجة غلط في الموقع.
 # لما إعلان يشتغل فعلاً: ADS_ON = True. ساعتها البناء بيطبع عدد المساحات كتحذير معدود،
 # والـCSS في ala-extra.css بيخفي أي مساحة ما اتملّتش بدل ما تسيب صندوق فاضي.
-ADS_ON = False  # 2026-12-26 (main): Adsterra/Monetag stopped on GitHub Pages - body of #233
+ADS_ON = True  # 2026-12-26: the owner's rule (ad-density) — ads stay on GitHub Pages
 AD_SLOTS = 0
 
 # 2026-12-24: أدستيرا مفيش عندها إعداد تكرار ولا تأخير ولا استثناء مسارات — الوحدة زرين بس.
