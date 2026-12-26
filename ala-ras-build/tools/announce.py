@@ -38,11 +38,15 @@ def main():
     ap.add_argument("--at", default="", help="HH:MM لو عايز تسجّل وقت حصل فعلًا")
     a = ap.parse_args()
 
+    # 26 Dec (main): سجل التنسيق انتقل للريبو الخاص. غياب الملف مش سبب لوقف النشر —
+    # الإعلان بيتخطى والبناء بيكمل. وقسم ٢٦ بيتضاف لوحده بدل ما يوقف الأداة.
     if not os.path.exists(COORD):
-        sys.exit("✗ مش لاقي COORDINATION.md في %s" % COORD)
+        print("تخطي الإعلان: COORDINATION.md مش هنا (السجل في الريبو الخاص) — النشر بيكمل")
+        sys.exit(0)
     text = open(COORD, encoding="utf-8").read()
     if "## ٢٦)" not in text:
-        sys.exit("✗ مفيش قسم §٢٦ في COORDINATION.md — السجل مالوش مكان")
+        text = text.rstrip() + "\n\n## ٢٦) سجل\n\n| # | الوقت | الحالة | الوكيل | البند | الملفات | التحقق |\n|---|---|---|---|---|---|---|\n"
+        print("قسم ٢٦ اتضاف — السجل مالوش مكان قبله")
 
     rows = re.findall(r"^\| [٠-٩]+ \|", text, re.M)
     nxt = len(rows) + 1
