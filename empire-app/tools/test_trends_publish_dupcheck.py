@@ -23,7 +23,9 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 PUBLISHER = os.path.join(HERE, "trends-publish.py")
 WANTED = ("title_tokens", "title_overlap", "published_corpus", "published_duplicate",
           "dup_overlap", "dup_blocking", "dup_note", "numbers_in", "material_new_fact",
-          "update_verdict", "_same_figure", "_as_number", "property_is_dead", "property_urls", "brief_from_html", "number_details")
+          "update_verdict", "_same_figure", "_as_number", "property_is_dead", "property_urls",
+          "brief_from_html", "number_details",
+          "property_languages", "is_arabic_language", "drop_non_arabic_targets")
 CONSTANTS = ("BRIEF_TIMEOUT", "BRIEF_FACTS", "BRIEF_SECTIONS", "_UNITS",
              "DEAD_STATUS", "PROPERTY_CHECK_TIMEOUT",
              "DUP_BLOCK_OVERLAP", "DUP_WINDOW_DAYS", "DUP_NOTE_OVERLAP",
@@ -199,7 +201,34 @@ def main():
         ("a redirect status is alive", ns["property_is_dead"](301) is False),
         ("a failed check is not a dead property", ns["property_is_dead"]("unreachable") is False),
     ]
-    extra = extra + dead_cases + brief_cases + num_cases
+    # 26 Dec, main's order: an English property is not a target for Arabic copy. The registry's own
+    # language label decides, and the story keeps its row.
+    import json as _json
+    import tempfile as _tempfile
+    _dir = _tempfile.mkdtemp()
+    _props = os.path.join(_dir, "properties.json")
+    _json.dump({"properties": [
+        {"slug": "oneworld-explained", "language": "English"},
+        {"slug": "load-logic", "language": "video · English"},
+        {"slug": "tarikh-hadarat", "language": "العربية"},
+    ]}, open(_props, "w", encoding="utf-8"))
+    _items = [{"route_to": "oneworld-explained", "target_blog": "oneworld-explained", "title_ar": "خبر"},
+              {"route_to": "tarikh-hadarat", "target_blog": "tarikh-hadarat", "title_ar": "خبر"}]
+    _n = ns["drop_non_arabic_targets"](_items, _props)
+    lang_cases = [
+        ("language: the English target is dropped",
+         _items[0].get("route_to") is None and _items[0].get("target_blog") is None),
+        ("language: the dropped target is recorded",
+         (_items[0].get("language_block") or {}).get("property_language") == "English"),
+        ("language: the story keeps its place",
+         _items[0].get("title_ar") == "خبر" and _items[0].get("needs_new_site") is True),
+        ("language: the Arabic property is untouched",
+         _items[1].get("route_to") == "tarikh-hadarat" and not _items[1].get("language_block")),
+        ("language: one story counted", _n == 1),
+        ("language: 'video · English' is not Arabic", ns["is_arabic_language"]("video · English") is False),
+        ("language: 'العربية' is Arabic", ns["is_arabic_language"]("العربية") is True),
+    ]
+    extra = extra + dead_cases + brief_cases + num_cases + lang_cases
     for label, ok in extra:
         print("%s %s" % ("ok  " if ok else "FAIL", label))
         if not ok:

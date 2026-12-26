@@ -470,6 +470,50 @@ def property_is_dead(status):
     return isinstance(status, int) and (status in DEAD_STATUS or 500 <= status <= 599)
 
 
+def property_languages(path="empire-app/tools/properties.json"):
+    """slug -> the language the estate registry gives for it."""
+    try:
+        d = json.load(open(path, encoding="utf-8"))
+    except Exception:
+        return {}
+    out = {}
+    for p in (d.get("properties") or []):
+        if isinstance(p, dict) and p.get("slug") and p.get("language"):
+            out[p["slug"]] = p["language"]
+    return out
+
+
+def is_arabic_language(label):
+    """The registry writes languages as 'العربية', 'video · العربية', 'English', 'Türkçe'..."""
+    s = (label or "").strip().lower()
+    return s in ("ar", "arabic") or "العربية" in s
+
+
+def drop_non_arabic_targets(items, path="empire-app/tools/properties.json"):
+    """Remove a target whose property is registered in another language; return how many were removed.
+
+    26 Dec, main's order after the measurement: oneworld-explained is registered English and was
+    being handed Arabic stories - its served page carried 3,559 Arabic characters and two English
+    words. This engine writes Arabic only, so a property registered in another language is not a
+    target for it, whatever the routing pass upstream said. The story keeps its row and loses its
+    target, so no writer is ever handed an Arabic brief pointed at an English site.
+    """
+    langs = property_languages(path)
+    non_arabic = {s for s, l in langs.items() if not is_arabic_language(l)}
+    dropped = 0
+    for it in items:
+        for key in ("route_to", "target_blog"):
+            slug = it.get(key)
+            if slug and slug in non_arabic:
+                it["language_block"] = {"slug": slug, "property_language": langs.get(slug),
+                                        "field": key}
+                it[key] = None
+        if it.get("language_block"):
+            it["needs_new_site"] = True
+            dropped += 1
+    return dropped
+
+
 # --- the brief: what a writer needs before the first sentence -------------------------------------
 # 26 Dec, main on #330: the feed carries sixteen buildable stories a cycle and none of them becomes a
 # page, while the site publishes from its own editorial line. The gap is not the choosing, it is the
@@ -746,6 +790,11 @@ def enrich(payload):
             it["freshness"] = "new"
         freshness_counts[it["freshness"]] += 1
 
+    # --- an English property is not a target for Arabic copy ------------------------------------------
+    # The story keeps its row and loses its target; see drop_non_arabic_targets. Nothing here can stop a
+    # publish: it only removes a wrong target.
+    drop_non_arabic_targets(items)
+
     # --- which candidates are ready to be built, and why the rest are not -----------------------------
     # 25 Dec: the feed carried 47 stories and one of them had a page. The site line asked for an order
     # to work in and a reason per row, so the reason is measured from facts the engine already holds -
@@ -1002,6 +1051,9 @@ def enrich(payload):
         "freshness": freshness_counts,
         "properties": {
             "checked": len(health),
+            "non_arabic_targets": sum(1 for i in items if i.get("language_block")),
+            "non_arabic_note": ("stories whose routed property is registered in another language: the "
+                                "target is dropped and the story waits for an Arabic property"),
             "dead": sorted({i["property_dead"]["slug"] for i in items if i.get("property_dead")}),
             "unreachable": sorted({s_ for s_, st in health.items() if st == "unreachable"}),
             "note": ("dead means the property answered 404/410 or a 5xx; unreachable is a failed check "
