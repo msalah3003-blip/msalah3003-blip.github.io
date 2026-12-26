@@ -1699,6 +1699,12 @@ def render_page(rec, code, all_langs, feed_stamp):
   <p><a href="%(home)s">%(home_label)s</a> · <a href="%(about)s">%(about_label)s</a> · <a href="/properties/">فهرس المواقع</a></p>
 </div></footer>
 
+<section data-ow-sub="end" class="ow-subscribe" dir="rtl" style="margin:40px 0 0;padding:34px 22px 30px;background:#14161A;border:1px solid rgba(255,255,255,.16);border-radius:20px;text-align:center">
+  <p style="margin:0 0 10px;font-size:14px;font-weight:800;letter-spacing:1px;color:#F5C451">قناة على يوتيوب</p>
+  <p style="margin:0 0 12px;font-size:27px;line-height:1.3;font-weight:900;color:#fff" data-ow-sub-name>قناة من قنواتنا</p>
+  <p style="margin:0 0 22px;font-size:17px;line-height:1.7;color:#E8EEF2">قناة من قنواتنا على يوتيوب، بتتغير كل زيارة.</p>
+  <p style="margin:0"><a data-ow-sub-rand href="#" rel="noopener" style="display:block;max-width:560px;margin:0 auto;background:#E02B20;color:#fff;font-size:19px;font-weight:900;padding:18px 24px;border-radius:14px;text-decoration:none">اشترك في القناة على يوتيوب</a></p>
+</section>
 <script src="/i18n.js" defer></script>
 <script src="/ow-rand.js" defer></script>
 
@@ -1846,6 +1852,12 @@ def render_roundup(rec, feed_stamp):
   <p>%(brand)s · راوند أب يومي: القصص اللي عدّت البوابة لكن مش كفاية لصفحة لوحدها.</p>
 </div></footer>
 
+<section data-ow-sub="end" class="ow-subscribe" dir="rtl" style="margin:40px 0 0;padding:34px 22px 30px;background:#14161A;border:1px solid rgba(255,255,255,.16);border-radius:20px;text-align:center">
+  <p style="margin:0 0 10px;font-size:14px;font-weight:800;letter-spacing:1px;color:#F5C451">قناة على يوتيوب</p>
+  <p style="margin:0 0 12px;font-size:27px;line-height:1.3;font-weight:900;color:#fff" data-ow-sub-name>قناة من قنواتنا</p>
+  <p style="margin:0 0 22px;font-size:17px;line-height:1.7;color:#E8EEF2">قناة من قنواتنا على يوتيوب، بتتغير كل زيارة.</p>
+  <p style="margin:0"><a data-ow-sub-rand href="#" rel="noopener" style="display:block;max-width:560px;margin:0 auto;background:#E02B20;color:#fff;font-size:19px;font-weight:900;padding:18px 24px;border-radius:14px;text-decoration:none">اشترك في القناة على يوتيوب</a></p>
+</section>
 <script src="/i18n.js" defer></script>
 <script src="/ow-rand.js" defer></script>
 
@@ -2138,6 +2150,12 @@ def render_board(recs, feed_stamp, stats):
   <p><a href="about.html">عن الموقع وقواعد النشر</a> · <a href="feed.xml">RSS</a> · <a href="sitemap.xml">خريطة الموقع</a> · <a href="https://ala-ras-kol-daqiqa.blogspot.com/" rel="noopener">المدونة</a></p>
 </div></footer>
 
+<section data-ow-sub="end" class="ow-subscribe" dir="rtl" style="margin:40px 0 0;padding:34px 22px 30px;background:#14161A;border:1px solid rgba(255,255,255,.16);border-radius:20px;text-align:center">
+  <p style="margin:0 0 10px;font-size:14px;font-weight:800;letter-spacing:1px;color:#F5C451">قناة على يوتيوب</p>
+  <p style="margin:0 0 12px;font-size:27px;line-height:1.3;font-weight:900;color:#fff" data-ow-sub-name>قناة من قنواتنا</p>
+  <p style="margin:0 0 22px;font-size:17px;line-height:1.7;color:#E8EEF2">قناة من قنواتنا على يوتيوب، بتتغير كل زيارة.</p>
+  <p style="margin:0"><a data-ow-sub-rand href="#" rel="noopener" style="display:block;max-width:560px;margin:0 auto;background:#E02B20;color:#fff;font-size:19px;font-weight:900;padding:18px 24px;border-radius:14px;text-decoration:none">اشترك في القناة على يوتيوب</a></p>
+</section>
 <script src="/i18n.js" defer></script>
 <script src="/ow-rand.js" defer></script>
 
@@ -2180,6 +2198,12 @@ def render_about(recs, stats):
 </main>
 <footer class="bottom"><div class="wrap"><p><a href="./">الصفحة الرئيسية</a></p></div></footer>
 
+<section data-ow-sub="end" class="ow-subscribe" dir="rtl" style="margin:40px 0 0;padding:34px 22px 30px;background:#14161A;border:1px solid rgba(255,255,255,.16);border-radius:20px;text-align:center">
+  <p style="margin:0 0 10px;font-size:14px;font-weight:800;letter-spacing:1px;color:#F5C451">قناة على يوتيوب</p>
+  <p style="margin:0 0 12px;font-size:27px;line-height:1.3;font-weight:900;color:#fff" data-ow-sub-name>قناة من قنواتنا</p>
+  <p style="margin:0 0 22px;font-size:17px;line-height:1.7;color:#E8EEF2">قناة من قنواتنا على يوتيوب، بتتغير كل زيارة.</p>
+  <p style="margin:0"><a data-ow-sub-rand href="#" rel="noopener" style="display:block;max-width:560px;margin:0 auto;background:#E02B20;color:#fff;font-size:19px;font-weight:900;padding:18px 24px;border-radius:14px;text-decoration:none">اشترك في القناة على يوتيوب</a></p>
+</section>
 <script src="/i18n.js" defer></script>
 <script src="/ow-rand.js" defer></script>
 
@@ -3054,9 +3078,43 @@ def cmd_build(args):
         if _cm_bad:
             raise SystemExit("بناء مرفوض: صفحة مقال من غير </body> عشان include التعليقات")
 
-    # 2026-12-26 (main): بلوك الاشتراك اتشال من الـDOM بالكامل (زر href="#" كان بيوصل القارئ
-    # لصفحة مكسورة)، فبوابة ow-subscribe اتشالت معاه — مفيش قالب تتعمّر منه ولا شرط يتفرض.
-    print("subscribe block: removed from the DOM by main's order (no CTA until a channel is chosen)")
+    # بوابة بلوك الاشتراك (2026-12-26، CYC23): كل صفحة مولّدة لازم تشيل ow-subscribe. سبب اختفائه من
+    # 106 صفحة لسه مش معروف — render_page وrender_roundup وrender_board وrender_about كلهم بيطبعوه،
+    # والبناء بيمسحه بعد الكتابة. فالضمان هنا: الصفحة الناقصة تتعمّر من قالب gen.py نفسه، وبعد كده
+    # البناء يرفض لو فيه صفحة لسه ناقصة. البناء ما ينشرش موقع بلا البلوك حتى لو السبب فضل مجهول.
+    _ow_block = None
+    _ow_missing = []
+    _ow_fixed = 0
+    for _root, _dirs, _files in os.walk(site_dir):
+        for _f in _files:
+            if not _f.endswith(".html"):
+                continue
+            _fp = os.path.join(_root, _f)
+            try:
+                _h = open(_fp, encoding="utf-8", errors="ignore").read()
+            except OSError:
+                continue
+            if "ow-subscribe" in _h:
+                continue
+            if "</body>" not in _h:
+                _ow_missing.append(os.path.relpath(_fp, site_dir))
+                continue
+            if _ow_block is None:
+                _gs = open(os.path.abspath(__file__), encoding="utf-8").read()
+                _i = _gs.find('<section data-ow-sub="end"')
+                _end = '<script src="/ow-rand.js" defer></script>'
+                _j = _gs.find(_end, _i) if _i >= 0 else -1
+                if _i < 0 or _j < 0:
+                    raise SystemExit("بناء مرفوض: قالب بلوك الاشتراك مش موجود في gen.py")
+                _ow_block = _gs[_i:_j + len(_end)]
+            open(_fp, "w", encoding="utf-8").write(_h.replace("</body>", _ow_block + "\n</body>", 1))
+            _ow_fixed += 1
+    print("subscribe block guard: %d صفحة اتعمّرت من القالب، %d صفحة لسه ناقصة" % (_ow_fixed, len(_ow_missing)))
+    if _ow_missing:
+        for _b in sorted(_ow_missing)[:10]:
+            print("   ", _b)
+        raise SystemExit("بناء مرفوض: صفحة مولّدة من غير بلوك الاشتراك ow-subscribe — "
+                         "بلوك موجود في الناتج بس بيتمسح عند أول بناء؛ لازم يكون في القالب.")
 
     # 2026-12-26 (main): 404.html بيترسم من tools/render.py (قالب تاني) فبيفضل بتاريخ بناء قديم —
     # صفحة بتقول «آخر تحديث 01:04» والموقع كله 06:25. البناء بيختمها بوقت البناء زي باقي الصفحات.
