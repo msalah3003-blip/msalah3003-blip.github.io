@@ -26,25 +26,6 @@ import os
 import re
 import sys
 
-# main 26 Dec 15:03: every page this module generates carries the Monetag block.
-# Adsterra is out of the network (25 Dec scareware), so this block is Monetag only.
-AD_BLOCK = ''.join(
-    "<script>(function(s){s.dataset.zone='%s',s.src='https://nap5k.com/tag.min.js'})"
-    "([document.documentElement, document.body].filter(Boolean).pop()"
-    ".appendChild(document.createElement('script')))</script>" % z
-    for z in ['12515460', '12515464', '12515465', '12515466'])
-
-
-def _ads(html_text):
-    if 'nap5k' in html_text:
-        return html_text
-    i = html_text.rfind('</body>')
-    if i == -1:
-        return html_text + AD_BLOCK
-    return html_text[:i] + AD_BLOCK + html_text[i:]
-
-
-
 PER_PAGE = 60
 FOOT_MARK = '<!-- allpages-foot -->'
 SIB_MARK = '<!-- siblings -->'
@@ -248,7 +229,7 @@ def catch_all(base, pages, seen):
         # main 11:03 — passing first_name=None here made `(None or 'all-pages.html')` the name of
         # chunk 1, so a 40-link catch-all overwrote the 1,022-link index on every build.
         name = 'all-pages-%d.html' % (i + 1)
-        open(os.path.join(base, name), 'w', encoding='utf-8').write(_ads(out))
+        open(os.path.join(base, name), 'w', encoding='utf-8').write(out)
         made += 1
     return made
 
@@ -314,7 +295,7 @@ def full_index(base, sections):
            '<h1>كل صفحات الموقع (%d)</h1><p>%d صفحة في %d قسمًا، مرتبة بالأقسام.</p>%s</body></html>'
            % (len(pages), len(pages), len(groups), len(pages), len(pages), len(groups),
               '\n'.join(rows)))
-    open(os.path.join(base, 'all-pages.html'), 'w', encoding='utf-8').write(_ads(out))
+    open(os.path.join(base, 'all-pages.html'), 'w', encoding='utf-8').write(out)
     return len(pages)
 
 
@@ -474,7 +455,7 @@ def sub_channels(base):
            'a{color:#0b57a4;text-decoration:none}a:hover{text-decoration:underline}</style>'
            '</head><body><h1>قنوات الاشتراك (%d)</h1><ol>%s</ol></body></html>'
            % (len(names), len(names), '\n'.join(rows)))
-    open(os.path.join(d, 'index.html'), 'w', encoding='utf-8').write(_ads(out))
+    open(os.path.join(d, 'index.html'), 'w', encoding='utf-8').write(out)
     link = '<a class="sub-channels" href="/go/sub/">قنوات الاشتراك (%d)</a>' % len(names)
     touched = 0
     for dirpath, dirnames, filenames in os.walk(base):
@@ -549,7 +530,7 @@ def main():
             next_href = '/%s/page-%d.html' % (name, i + 1) if i < total else None
             out = page_shell(base, os.path.join(rel, 'index.html'), name, i, total, chunk, prev_href, next_href)
             dest = os.path.join(rel, 'page-%d.html' % i) if i > 1 else os.path.join(rel, 'index-all.html')
-            open(dest, 'w', encoding='utf-8').write(_ads(out))
+            open(dest, 'w', encoding='utf-8').write(out)
             made += 1
         # the section root points at its own full list
         idx = os.path.join(rel, 'index.html')
