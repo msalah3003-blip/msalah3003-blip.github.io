@@ -19,7 +19,6 @@ from concurrent.futures import ThreadPoolExecutor
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 BASE = "https://msalah3003-blip.github.io/"
 TAG = '<script src="/assets/search.js" defer></script>'
-ADS_TAG = '<script src="/assets/adsense.js" defer></script>'
 UA = {"User-Agent": "Mozilla/5.0 (compatible; ow-search-index/1.0)"}
 
 
@@ -93,7 +92,7 @@ def main():
                     h = f.read()
             except OSError:
                 continue
-            if "assets/search.js" in h and "assets/adsense.js" in h:
+            if "assets/search.js" in h:
                 continue
             i = h.rfind("</body>")
             if i < 0:
@@ -103,8 +102,6 @@ def main():
             add = ""
             if "assets/search.js" not in h:
                 add += TAG + "\n"
-            if "assets/adsense.js" not in h:
-                add += ADS_TAG + "\n"
             if not add:
                 continue
             with open(p, "w", encoding="utf-8") as f:

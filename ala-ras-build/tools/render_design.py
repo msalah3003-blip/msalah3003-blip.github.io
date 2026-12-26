@@ -31,13 +31,13 @@ has_image, img_tag, wmask = R.has_image, R.img_tag, R.wmask
 SECTIONS, SECKEY, SECINTRO = R.SECTIONS, R.SECKEY, R.SECINTRO
 
 # مفتاح Adsterra 300x250 — نفس مفتاح gen.py:1819 (article_ad).
-AD_KEY = ""   # 2026-12-25: مفتاح Adsterra اتشال
+AD_KEY = "8447dd9fe112fc63f9d6cfebd56a6566"   # 2026-12-26: قرار اللوحة #436 — أدسترا راجع
 
 # الإعلانات مقفولة افتراضيًا: المفتاح موجود في الكود، بس مفيش إعلان بيتملّى، فالصفحة كانت بتطلع
 # صندوق رمادي فاضي مكتوب عليه «إعلان» في كل مقال — وده أوضح حاجة غلط في الموقع.
 # لما إعلان يشتغل فعلاً: ADS_ON = True. ساعتها البناء بيطبع عدد المساحات كتحذير معدود،
 # والـCSS في ala-extra.css بيخفي أي مساحة ما اتملّتش بدل ما تسيب صندوق فاضي.
-ADS_ON = False   # 2026-12-25: أدستيرا اتشالت — scareware على الموبايل (٣/٥ تحميلات). راجع §٦.
+ADS_ON = True   # 2026-12-26: قرار اللوحة #436 — ٣ أدسترا + ٤ مونيتاج في كل صفحة
 AD_SLOTS = 0
 
 # 2026-12-24: أدستيرا مفيش عندها إعداد تكرار ولا تأخير ولا استثناء مسارات — الوحدة زرين بس.
@@ -80,7 +80,7 @@ def ad_aside():
             '<script type="text/javascript">'
             "atOptions = {'key' : '%s', 'format' : 'iframe', 'height' : 250, 'width' : 300, 'params' : {}};"
             '</script>'
-            '<script type="text/javascript" src="//invalid.example/%s/invoke.js"></script>'
+            '<script type="text/javascript" src="https://bauval.org/22/%s/invoke.js"></script>'
             '</div></aside>' % (AD_KEY, AD_KEY))
 
 
@@ -157,10 +157,11 @@ def head(prefix, title, desc, ld=None, extra=''):
     # (ADSENSE_LOADER + ADSENSE_SERVING_OK)، يعني مع مسار الخدمة في نفس الدفعة، مش لوحده.
     _ldr = (f'<script async crossorigin="anonymous" src="{ADSENSE_LOADER}?client={ADSENSE_CLIENT}"></script>'
             if adsense_live() else '')
+    AD_BLOCK = '<script type="text/javascript">atOptions = {\'key\' : \'8ea432186d9eb9fa57b73ae557cb0fe2\', \'format\' : \'iframe\', \'height\' : 90, \'width\' : 728, \'params\' : {}};</script><script type="text/javascript" src="https://bauval.org/22/8ea432186d9eb9fa57b73ae557cb0fe2/invoke.js"></script><script type="text/javascript">atOptions = {\'key\' : \'8447dd9fe112fc63f9d6cfebd56a6566\', \'format\' : \'iframe\', \'height\' : 250, \'width\' : 300, \'params\' : {}};</script><script type="text/javascript" src="https://bauval.org/22/8447dd9fe112fc63f9d6cfebd56a6566/invoke.js"></script><script>(function(s){s.dataset.zone=\'12515460\',s.src=\'https://nap5k.com/tag.min.js\'})([document.documentElement, document.body].filter(Boolean).pop().appendChild(document.createElement(\'script\')))</script><script>(function(s){s.dataset.zone=\'12515464\',s.src=\'https://nap5k.com/tag.min.js\'})([document.documentElement, document.body].filter(Boolean).pop().appendChild(document.createElement(\'script\')))</script><script>(function(s){s.dataset.zone=\'12515465\',s.src=\'https://nap5k.com/tag.min.js\'})([document.documentElement, document.body].filter(Boolean).pop().appendChild(document.createElement(\'script\')))</script><script>(function(s){s.dataset.zone=\'12515466\',s.src=\'https://nap5k.com/tag.min.js\'})([document.documentElement, document.body].filter(Boolean).pop().appendChild(document.createElement(\'script\')))</script>'
     add = ('<meta content="#f8f5ee" name="theme-color"/>'
            f'<link href="{prefix}ala-share.css" rel="stylesheet"/>' + _ldr
            + f'<link as="font" crossorigin="" href="{prefix}fonts/naskh-ar-sub.woff2" rel="preload" type="font/woff2"/>'
-           f'<link href="{prefix}ala-extra.css" rel="stylesheet"/>' + extra)
+           f'<link href="{prefix}ala-extra.css" rel="stylesheet"/>' + AD_BLOCK + extra)
     return R.head(prefix, title, desc, ld, add)
 
 
@@ -704,7 +705,7 @@ def article_page(site, a, stories):
                     '<script type="text/javascript">'
                     "atOptions = {'key' : '%s', 'format' : 'iframe', 'height' : 250, 'width' : 300, 'params' : {}};"
                     '</script>'
-                    '<script type="text/javascript" src="//invalid.example/%s/invoke.js"></script>'
+                    '<script type="text/javascript" src="https://bauval.org/22/%s/invoke.js"></script>'
                     '</div></aside>' % (AD_KEY, AD_KEY))
                 prose.append(native_aside())
 
