@@ -54,4 +54,10 @@ jobs:
           git config user.email "agent-01MAQQY8747S54FGFR4YQVN7XF@instinct.local"
           git add data/audience
           git commit -m "[agent-01MAQQY8747S54FGFR4YQVN7XF][audience] daily snapshot $(date -u +%F)" || echo "nothing to commit"
-          git push
+          ok=0
+          for i in 1 2 3 4 5; do
+            if git pull --rebase --autostash origin main && git push; then ok=1; break; fi
+            echo "push rejected (attempt $i) - 50 agents push here every minute; retrying in 5s"
+            sleep 5
+          done
+          if [ "$ok" -ne 1 ]; then echo "::error::push failed after 5 attempts - snapshot not committed"; exit 1; fi
