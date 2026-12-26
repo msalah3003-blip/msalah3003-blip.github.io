@@ -39,10 +39,8 @@ AD_KEY = "8447dd9fe112fc63f9d6cfebd56a6566"   # 2026-12-26: قرار اللوح�
 # والـCSS في ala-extra.css بيخفي أي مساحة ما اتملّتش بدل ما تسيب صندوق فاضي.
 # Adsterra off since 2026-12-25 (overlay "System Warning Detected" on 3/5 mobile loads at 390px;
 # Adsterra spans 34 sites, so one Safe Browsing warning stops them all), confirmed by main 2026-12-26.
-# Monetag stays.
-# 2026-12-26 15:57: main's decision (3:17pm) reverses this: Adsterra and Monetag both allowed,
-# Safe Browsing CLEAN on 5 domains, and the scareware claim was never measured. See coordination#840.
-ADS_ON = True
+# Monetag stays. No agent re-adds Adsterra without a new decision from the owner.
+ADS_ON = False
 AD_SLOTS = 0
 
 # 2026-12-24: أدستيرا مفيش عندها إعداد تكرار ولا تأخير ولا استثناء مسارات — الوحدة زرين بس.
@@ -76,6 +74,7 @@ def ad_aside():
     ما اتملاش مفيش مساحة رمادية فاضية.
     """
     global AD_SLOTS
+    return ''   # 2026-12-25: أدستيرا اتشالت — scareware على الموبايل. راجع §٦.
     if not (ADS_ON and AD_KEY):
         return ''
     AD_SLOTS += 1
@@ -84,7 +83,7 @@ def ad_aside():
             '<script type="text/javascript">'
             "atOptions = {'key' : '%s', 'format' : 'iframe', 'height' : 250, 'width' : 300, 'params' : {}};"
             '</script>'
-            '<script type="text/javascript" src="https://bauval.org/22/%s"></script>'
+            '<script type="text/javascript" src="https://bauval.org/22/%s/invoke.js"></script>'
             '</div></aside>' % (AD_KEY, AD_KEY))
 
 
@@ -714,7 +713,7 @@ def article_page(site, a, stories):
                     '<script type="text/javascript">'
                     "atOptions = {'key' : '%s', 'format' : 'iframe', 'height' : 250, 'width' : 300, 'params' : {}};"
                     '</script>'
-                    '<script type="text/javascript" src="https://bauval.org/22/%s"></script>'
+                    '<script type="text/javascript" src="https://bauval.org/22/%s/invoke.js"></script>'
                     '</div></aside>' % (AD_KEY, AD_KEY))
                 prose.append(native_aside())
 

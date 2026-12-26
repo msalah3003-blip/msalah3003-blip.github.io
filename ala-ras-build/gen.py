@@ -1894,6 +1894,7 @@ def ad_slot():
     # Adsterra spans 34 sites, so one Safe Browsing warning stops them all), confirmed by main 2026-12-26.
     # Monetag stays. No agent re-adds Adsterra without a new decision from the owner.
 
+    return ''
     _check_ad_key(AD_KEY, "board 160x600")
     if DEMO_AD:
         body = ('<div class="demo-ad">\u0645\u0633\u0627\u062d\u0629 \u0625\u0639\u0644\u0627\u0646 160&#215;600'
@@ -1902,7 +1903,7 @@ def ad_slot():
         body = ("""<script type="text/javascript">
       atOptions = {'key' : '%s', 'format' : 'iframe', 'height' : %d, 'width' : %d, 'params' : {}};
     </script>
-    <script type="text/javascript" src="https://bauval.org/22/%s"></script>"""
+    <script type="text/javascript" src="https://bauval.org/22/%s/invoke.js"></script>"""
                 % (AD_KEY, AD_H, AD_W, AD_KEY))
     return ('    <aside class="adslot" aria-label="\u0625\u0639\u0644\u0627\u0646">\n'
             '      <span class="adlabel">\u0625\u0639\u0644\u0627\u0646</span>\n'
@@ -1945,6 +1946,7 @@ def article_ad():
     # Adsterra spans 34 sites, so one Safe Browsing warning stops them all), confirmed by main 2026-12-26.
     # Monetag stays. No agent re-adds Adsterra without a new decision from the owner.
 
+    return ''
     if DEMO_AD:
         body = ('<div class="demo-ad demo-ad-box">\u0645\u0633\u0627\u062d\u0629 \u0625\u0639\u0644\u0627\u0646 300&#215;250'
                 '<br><small>\u0639\u0631\u0636 \u062a\u062c\u0631\u064a\u0628\u064a</small></div>')
@@ -1952,7 +1954,7 @@ def article_ad():
         body = ("""<script type="text/javascript">
     atOptions = {'key' : '%s', 'format' : 'iframe', 'height' : 250, 'width' : 300, 'params' : {}};
   </script>
-  <script type="text/javascript" src="https://bauval.org/22/%s"></script>"""
+  <script type="text/javascript" src="https://bauval.org/22/%s/invoke.js"></script>"""
                 % (ART_AD_KEY, ART_AD_KEY))
     return ('  <aside class="ad-inline" aria-label="\u0625\u0639\u0644\u0627\u0646">\n'
             '    <span class="adlabel">\u0625\u0639\u0644\u0627\u0646</span>\n'
