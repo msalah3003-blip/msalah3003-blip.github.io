@@ -140,6 +140,11 @@ def page_shell(base, base_section_index, section, n, total, items, prev_href, ne
     head_m = re.search(r'<head[^>]*>.*?</head>', src, re.S | re.I)
     head = head_m.group(0) if head_m else '<head><meta charset="utf-8"></head>'
     head = re.sub(r'<link[^>]+rel=["\']canonical["\'][^>]*>', '', head, flags=re.I)
+    # 26 Dec 11:00 (A-14): these are navigation pages, not articles. noindex keeps them out of
+    # the index (a 60-link page is thin) while follow passes the links through — the pages they
+    # list are the ones that should be indexed.
+    head = re.sub(r'<meta[^>]+name=["\']robots["\'][^>]*>', '', head, flags=re.I)
+    head = head.replace('</head>', '<meta name="robots" content="noindex,follow"/></head>')
     lis = '\n'.join('<li><a href="/%s">%s</a></li>'
                     % (html.escape(f), html.escape(title_of(os.path.join(base, f)) or f))
                     for f in items)
