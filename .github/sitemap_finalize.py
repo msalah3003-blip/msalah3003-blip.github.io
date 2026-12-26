@@ -52,6 +52,11 @@ def keep(url, dead):
     rest = url[len(HOST):]
     if rest.lower().endswith('.xml'):
         return False
+    # 2026-12-27 00:25: /market/static/app.css was in the map. A sitemap lists pages; a stylesheet
+    # is not one. Any loc whose last segment carries an extension other than .html is not a page.
+    last = rest.rstrip('/').rsplit('/', 1)[-1]
+    if '.' in last and not last.lower().endswith(('.html', '.htm')):
+        return False
     if any(rest.startswith('/' + p) for p in UNPUBLISHED):
         return False
     if rest in dead:
