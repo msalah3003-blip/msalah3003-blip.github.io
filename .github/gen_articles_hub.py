@@ -6,6 +6,7 @@ noindex are left out - a hub exists to be read and followed, not to leak unindex
 """
 import html
 import os
+import pathlib
 import re
 import subprocess
 import sys
@@ -66,13 +67,35 @@ def main():
         open(os.path.join(d, 'all.html'), 'w', encoding='utf-8').write(shell('كل مقالات %s' % sec, body))
         made += 1
     sections = sorted(((s, len(i)) for s, i in by.items() if s != '(الجذر)' and len(i) >= 3), key=lambda x: -x[1])
-    lis = '\n'.join('<li><a href="/%s/all.html">%s</a> — %d صفحة</li>' % (s, html.escape(s), n) for s, n in sections)
+
+    # 2026-12-27 00:12 (main): of 3,679 urls only 902 were reachable by internal link, and 28 of
+    # the 99 sections on this host were not linked from the root at all - molakhas alone is 1,656
+    # pages that nothing pointed at. This hub only knew this repo's tree, so every sibling section
+    # (its own repo, its own index) was missing. Read the map, list every section on the host, and
+    # point at the sibling's own index - its index is what links its children.
+    local = {s for s, _ in sections}
+    sibling = {}
+    main_map = pathlib.Path(site) / 'sitemap-all.xml'
+    if main_map.exists():
+        for loc in re.findall(r'<loc>\s*([^<\s]+)\s*</loc>', main_map.read_text(encoding='utf-8')):
+            path = loc.split('msalah3003-blip.github.io', 1)[-1].strip('/')
+            if not path:
+                continue
+            sec = path.split('/')[0]
+            if sec and sec not in local:
+                sibling[sec] = sibling.get(sec, 0) + 1
+    lis = '\n'.join('<li><a href="/%s/all.html">%s</a> — %d صفحة</li>' % (s, html.escape(s), n)
+                    for s, n in sections)
+    if sibling:
+        lis += '\n' + '\n'.join('<li><a href="/%s/">%s</a> — %d صفحة</li>' % (s, html.escape(s), n)
+                                 for s, n in sorted(sibling.items(), key=lambda x: -x[1]))
     root = '\n'.join('<li><a href="/%s">%s</a></li>' % (f, html.escape(t)) for f, t in sorted(by.get('(الجذر)', [])))
     body = ('<h1>كل المقالات</h1><h2>الأقسام</h2><ul>%s</ul>'
             '<h2>صفحات الجذر</h2><ul>%s</ul>' % (lis, root))
     open(os.path.join(site, 'all-articles.html'), 'w', encoding='utf-8').write(
         shell('كل المقالات — عالم واحد', body))
-    print('section hubs: %d, root hub written, pages counted: %d' % (made, len(rows)))
+    print('section hubs: %d, sibling sections listed: %d, root hub written, pages counted: %d'
+          % (made, len(sibling), len(rows)))
 
 
 if __name__ == '__main__':
