@@ -44,6 +44,25 @@ jobs:
         # to it, and between two section maps the alphabetically first keeps it. Deterministic.
         run: python3 .github/dedupe_sitemaps.py
 
+      - name: Guard — every published sitemap must parse as XML
+        # 26 Dec 04:57: dedupe rewrote sitemap.xml and dropped the opening <urlset> (it split on
+        # '<url', which also matches '<urlset'). The file served 82 <loc> with no root element and
+        # Google answered "couldn't read sitemap". Parsing before commit makes that impossible.
+        run: |
+          python3 - <<'PYG'
+          import glob, sys, xml.etree.ElementTree as ET
+          bad = 0
+          files = sorted(glob.glob('sitemap*.xml') + glob.glob('**/sitemap*.xml', recursive=True))
+          for f in files:
+              try:
+                  ET.parse(f)
+              except Exception as exc:
+                  print('::error title=sitemap::%s does not parse: %s' % (f, exc))
+                  bad += 1
+          print('parsed %d sitemap files, %d bad' % (len(files), bad))
+          sys.exit(1 if bad else 0)
+          PYG
+
       - name: Guard — every URL appears in exactly one sitemap
         # Same check, no writes: fails the run if a duplicate comes back.
         run: python3 .github/dedupe_sitemaps.py --check

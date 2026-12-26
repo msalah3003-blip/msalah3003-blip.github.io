@@ -72,9 +72,15 @@ def main():
             dropped += removed
             touched.append((rel, removed))
             if not check:
-                head = text.split('<url', 1)[0]
+                # '<urlset' starts with '<url', so splitting on '<url' cut the opening tag off
+                # and served a sitemap with no urlset (26 Dec, 04:57). Rebuild the header explicitly.
+                head = ('<?xml version="1.0" encoding="UTF-8"?>\n'
+                        '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n')
                 tail = '</urlset>' if '</urlset>' in text else ''
-                open(rel, 'w', encoding='utf-8').write(head + ''.join(keep) + tail + '\n')
+                out = head + ''.join(keep) + tail + '\n'
+                import xml.etree.ElementTree as _ET
+                _ET.fromstring(out)  # never leave a sitemap on disk that does not parse
+                open(rel, 'w', encoding='utf-8').write(out)
     print('page URLs kept: %d | duplicate lines removed: %d | maps touched: %d' % (len(seen), dropped, len(touched)))
     for rel, n in touched[:15]:
         print('  %-46s -%d' % (rel, n))
