@@ -47,7 +47,7 @@ def to_story(rec):
                   if q.get("text") else None),
         "media": ar.get("media") or None,
         "angle": ar.get("angle", ""),
-        "context": ([ar["context"]] if isinstance(ar.get("context"), str) else (ar.get("context") or [])),
+        "context": ar.get("context") or [],
         "sources": ar.get("sources") or [],
         "n_sources": len({(u.split("//")[-1].split("/")[0].replace("www.", "")) for u in
                           [x.get("url") or "" for x in (ar.get("sources") or [])] if u}),
