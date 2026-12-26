@@ -685,6 +685,18 @@ def article_page(site, a, stories):
                 f'<span class="credit">اللوحة من تصميم الموقع</span></figcaption></figure></div>')
 
     prose = []
+    # 2026-12-26 (main): تحديث لحدث متدحرج — الصفحة بتقول صراحة إنها تحديث لصفحة سابقة،
+    # وبتنزل بلينك ليها، وبالرقم الجديد اللي برّر النشر. القاعدة في gen.update_ok.
+    _up = a.get('update_of') or {}
+    if _up.get('slug'):
+        _old_title = esc(_up.get('old_title') or _up['slug'])
+        _num = esc(_up.get('new_number') or '')
+        prose.append(
+            '<p class="update-note" style="margin:0 0 18px;padding:12px 14px;border-right:4px solid #F5C451;'
+            'background:rgba(245,196,81,.10);font-size:15px;line-height:1.7">'
+            '<strong>تحديث لصفحة سابقة، مش خبر مستقل.</strong> '
+            'الصفحة دي بتضيف رقماً جديداً على تغطيتنا السابقة: <a href="../%s/">«%s»</a> — '
+            'الرقم الجديد: <strong>%s</strong>.</p>' % (attr(_up['slug']), _old_title, _num))
     paras = a.get('paras') or []
     for i, p in enumerate(paras):
         cls = ' class="lede"' if i == 0 else ''

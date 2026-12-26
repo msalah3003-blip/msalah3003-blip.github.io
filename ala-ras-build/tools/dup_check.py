@@ -139,6 +139,58 @@ def compare(title, pool):
     return best
 
 
+_AR_DIGITS = str.maketrans("٠١٢٣٤٥٦٧٨٩", "0123456789")
+
+
+def _flat(t):
+    return (t or "").translate(_AR_DIGITS)
+
+
+def update_verdict(rec, slug):
+    """UPDATE (main، ٢٦/١٢): حدث متدحرج بياخد تحديث بدل حاجز، بشرط رقم جديد متحقق.
+
+    الشروط: الصفحة القديمة موجودة · الرقم الجديد مش موجود في السجل القديم · الرقم في العنوان
+    والليد · ومصدره (verified_url) من مصادر السجل. أي شرط ناقص = BLOCK زي ما هو.
+    """
+    ar = (rec.get("langs") or {}).get("ar") or {}
+    u = ar.get("update_of") or rec.get("update_of") or {}
+    if not isinstance(u, dict):
+        return None, "no_update_declared"
+    old = (u.get("slug") or "").strip()
+    num = _flat((u.get("new_number") or "").strip())
+    if not old or not num:
+        return None, "update_missing_slug_or_number"
+    old_path = os.path.join(ROOT, "editorial", old + ".json")
+    if not os.path.exists(old_path):
+        return None, "update_target_missing:%s" % old
+    try:
+        oldrec = json.load(open(old_path, encoding="utf-8"))
+    except Exception:
+        return None, "update_target_unreadable:%s" % old
+    if num in _flat(json.dumps(oldrec, ensure_ascii=False)):
+        return None, "update_number_not_new:%s" % num
+    if num not in _flat(ar.get("title") or ""):
+        return None, "update_number_not_in_title:%s" % num
+    if num not in _flat(ar.get("dek") or ""):
+        return None, "update_number_not_in_dek:%s" % num
+    srcs = {((x.get("url") or "").split("?")[0]).rstrip("/") for x in (ar.get("sources") or [])}
+    vurl = ((u.get("verified_url") or "").split("?")[0]).rstrip("/")
+    if not vurl or vurl not in srcs:
+        return None, "update_number_source_not_in_record"
+    return {"slug": old, "new_number": num, "verified_url": vurl,
+            "old_title": (((oldrec.get("langs") or {}).get("ar") or {}).get("title") or old)}, "ok"
+
+
+def log_update(slug, upd):
+    path = os.path.join(ROOT, "data", "update-log.jsonl")
+    row = {"at": __import__("datetime").datetime.now().astimezone().isoformat(timespec="seconds"),
+           "slug": slug, "update_of": upd["slug"], "new_number": upd["new_number"],
+           "verified_url": upd["verified_url"]}
+    with open(path, "a", encoding="utf-8") as fh:
+        fh.write(json.dumps(row, ensure_ascii=False) + "\n")
+    return path
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--slug")
@@ -184,6 +236,13 @@ def main():
             print("! تشابه مع %s (j=%.2f، %d كلمة) — والزاوية المختلفة مكتوبة في السجل: %s"
                   % (label[:44], j, sh, review["different_angle"][:120]))
             return 0
+        upd, why = update_verdict(rec, args.slug)
+        if upd:
+            log_update(args.slug, upd)
+            print("UPDATE — تحديث لصفحة سابقة: %s (j=%.2f مع %s)\n   الرقم الجديد اللي برّر النشر: %s"
+                  "\n   مصدره: %s" % (upd["slug"], j, label[:44], upd["new_number"], upd["verified_url"]))
+            return 0
+        print("   (UPDATE مرفوض: %s)" % why)
         print("✗ حاجز: العنوان ده متشابه مع %s (j=%.2f، %d كلمة مشتركة)\n   القديم: %s\n   الجديد: %s"
               % (label[:44], j, sh, other[:90], title[:90]))
         print("   عشان يعدّي: يا زاوية مختلفة فعلًا وتتكتب في `dup_review.different_angle` مع `against`، يا تتخطى.")

@@ -56,6 +56,7 @@ def to_story(rec):
         "license": img.get("license", ""),
         "alt": img.get("alt", ""),
         "paras": _as_list(ar.get("body")),
+        "update_of": ar.get("update_of") or None,
         "numbers": [[n.get("label", ""), n.get("value", "")] for n in (ar.get("numbers") or [])],
         "quote": ({"qlead": q.get("lead", ""), "text": q.get("text", ""),
                    "cite_text": q.get("speaker", ""), "cite_outlet": q.get("outlet", ""),

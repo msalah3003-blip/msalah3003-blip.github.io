@@ -1381,6 +1381,55 @@ def load_quote_audit(run=False):
     return QUOTE_AUDIT
 
 
+_AR_DIGITS = str.maketrans("٠١٢٣٤٥٦٧٨٩", "0123456789")
+
+
+def _flat_digits(t):
+    return (t or "").translate(_AR_DIGITS)
+
+
+def update_ok(rec):
+    """UPDATE (main، ٢٦/١٢): حدث متدحرج يتغطى بتحديث لو جاب رقم جديد مش موجود في تغطيتنا السابقة.
+
+    الشروط الخمسة: (١) الصفحة القديمة موجودة وبنفس الحدث، (٢) رقم/واقعة جديدة متحققة من مصدر
+    موجود في سجلاتنا ومش موجود في السجل القديم ولا اقتباساته، (٣) الرقم في العنوان والليد،
+    (٤) السجل بيسمّي الصفحة القديمة، (٥) الصفحة الجديدة بتعلن إنها تحديث (الرندر بيعملها).
+    أي شرط ناقص = مفيش UPDATE، والباقي BLOCK زي ما هو.
+    """
+    ar = (rec.get("langs") or {}).get("ar") or {}
+    u = ar.get("update_of") or rec.get("update_of") or {}
+    if not isinstance(u, dict):
+        return None, "update_bad_shape"
+    old_slug = (u.get("slug") or "").strip()
+    num = _flat_digits((u.get("new_number") or "").strip())
+    if not old_slug or not num:
+        return None, "update_missing_slug_or_number"
+    old_path = os.path.join(HERE, "editorial", old_slug + ".json")
+    if not os.path.exists(old_path):
+        return None, "update_target_missing:%s" % old_slug
+    try:
+        old = json.load(open(old_path, encoding="utf-8"))
+    except Exception:
+        return None, "update_target_unreadable:%s" % old_slug
+    old_txt = _flat_digits(json.dumps(old, ensure_ascii=False))
+    if num in old_txt:
+        return None, "update_number_not_new:%s" % num
+    title = _flat_digits(ar.get("title") or "")
+    dek = _flat_digits(ar.get("dek") or "")
+    if num not in title:
+        return None, "update_number_not_in_title:%s" % num
+    if num not in dek:
+        return None, "update_number_not_in_dek:%s" % num
+    srcs = {((s.get("url") or "").split("?")[0]).rstrip("/") for s in (ar.get("sources") or [])}
+    vurl = ((u.get("verified_url") or "").split("?")[0]).rstrip("/")
+    if not vurl or vurl not in srcs:
+        return None, "update_number_source_not_in_record"
+    u = dict(u)
+    u["new_number"] = num
+    u["old_title"] = (((old.get("langs") or {}).get("ar") or {}).get("title") or old_slug)
+    return u, "ok"
+
+
 def gate_record(rec, queue):
     """Every reason a record may not publish, per language. Empty list = publishable."""
     problems = []
@@ -1445,6 +1494,15 @@ def gate_record(rec, queue):
         if code != "ar" and body.get("translated_from_ar") is True:
             bad.append("translated_not_written")
         langs_out[code] = bad
+    # UPDATE (main، ٢٦/١٢): رقم جديد على حدث اتغطى قبل كده بيفكّ sources_not_same_event لوحده،
+    # وبشرط إن الرقم مش موجود في السجل القديم وفي العنوان والليد ومصدره من مصادر السجل.
+    if "sources_not_same_event" in (langs_out.get("ar") or []):
+        _up, _why = update_ok(rec)
+        if _up:
+            langs_out["ar"] = [x for x in langs_out["ar"] if x != "sources_not_same_event"]
+            rec["_update"] = _up
+        else:
+            rec["_update_blocked"] = _why
     publishable = [c for c, bad in langs_out.items() if not bad]
     if "ar" not in publishable:
         problems.append("no_arabic_page")
@@ -2604,6 +2662,31 @@ def cmd_build(args):
                 html_text = html_text.replace('href="../style.css"', 'href="%sstyle.css"' % depth)
                 path = (rec["slug"] + "/index.html") if code == "ar" else (rec["slug"] + "/" + code + "/index.html")
                 write(path, html_text)
+
+    # UPDATE log (main، ٢٦/١٢): كل تحديث لحدث متدحرج بيتسجل بالرقم الجديد ومصدره — عشان يبقى
+    # مقروء بعدين ليه الصفحة دي اتنشرت وهي بتغطي حدث قديم.
+    _upd_rows = []
+    _upd_path = os.path.join(HERE, "data", "update-log.jsonl")
+    _seen = set()
+    if os.path.exists(_upd_path):
+        try:
+            for _line in open(_upd_path, encoding="utf-8"):
+                if _line.strip():
+                    _seen.add(json.loads(_line).get("slug"))
+        except Exception:
+            pass
+    for _rec in published:
+        _u = _rec.get("_update") or {}
+        if not _u or _rec.get("slug") in _seen:
+            continue
+        _upd_rows.append({"at": dt.datetime.now().astimezone().isoformat(timespec="seconds"),
+                          "slug": _rec["slug"], "update_of": _u.get("slug"),
+                          "new_number": _u.get("new_number"), "verified_url": _u.get("verified_url")})
+    if _upd_rows:
+        with open(_upd_path, "a", encoding="utf-8") as _fh:
+            for _row in _upd_rows:
+                _fh.write(json.dumps(_row, ensure_ascii=False) + "\n")
+        print("update pages: %d تحديث لصفحة سابقة" % len(_upd_rows))
 
     stats = {
         "candidates_in": queue.get("candidates_in"),
