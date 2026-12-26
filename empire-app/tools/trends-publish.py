@@ -557,6 +557,31 @@ def wire_corroboration(items, wires, threshold=0.35):
     return sum(1 for i in items if i.get("wire_outlets_n")), hits
 
 
+def _ensure_arabic_wires(path="data/trends/arabic-feeds.json", max_age_min=90):
+    """The wire read is an untracked file, and a rejected push resets the tree before publishing again.
+
+    26 Dec, measured on run 51955696756: the wire step wrote arabic-feeds.json at 14:07:59Z, the push
+    was rejected, the retry ran `git reset --hard origin/main`, and the second publish read no file at
+    all - the feed said "no Arabic wire read on this cycle" while nine feeds had answered 200 a minute
+    earlier. The publisher now fetches the wires itself when the file is missing or old, so the order
+    of the steps cannot empty the block. Bounded, and never fatal.
+    """
+    import subprocess
+    import time
+    try:
+        if time.time() - os.path.getmtime(path) < max_age_min * 60:
+            return True
+    except Exception:
+        pass
+    root = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+    script = os.path.join(root, "empire-app", "tools", "trends-arabic-feeds.py")
+    try:
+        subprocess.run([sys.executable, script], cwd=root, capture_output=True, timeout=180)
+    except Exception:
+        return False
+    return os.path.exists(os.path.join(root, path))
+
+
 def read_arabic_wires(path="data/trends/arabic-feeds.json", top=5):
     """The Arabic wires' own read, carried into the feed so its size is visible instead of assumed.
 
@@ -1490,6 +1515,7 @@ def enrich(payload):
 
     # The world's own trend read, carried into the feed so a page can show it. Absent is a note, not a failure.
     global_trends = read_global_trends(os.path.join(pub, "global.json"))
+    _ensure_arabic_wires(os.path.join(pub, "arabic-feeds.json"))
     arabic_wires = read_arabic_wires(os.path.join(pub, "arabic-feeds.json"))
     try:
         _wires_raw = json.load(open(os.path.join(pub, "arabic-feeds.json"), encoding="utf-8")).get("items") or []
