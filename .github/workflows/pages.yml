@@ -370,7 +370,10 @@ jobs:
         # main, 2026-12-26 13:38: the map is generated from the tree, not from the other maps, so a
         # page that exists cannot be outside it. 223 live pages were missing from the old map
         # because its generator read the section sitemaps instead of the files.
-        run: python3 .github/gen_sitemap_tree.py --out _site/sitemap.xml
+        # the tree gives this repo's pages; the committed map carries the sections that live in
+        # their own repos on the same host, so both are merged. Measured 13:39: tree alone 1378,
+        # tree + map 3303.
+        run: python3 .github/gen_sitemap_tree.py --merge sitemap.xml --out _site/sitemap.xml
 
       - name: ad-conflict-before-publish
         # main, 2026-12-26 13:18: one page may carry AdSense or a third-party network, never both —
