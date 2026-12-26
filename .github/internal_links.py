@@ -393,12 +393,66 @@ def share_cards(base):
     return fixed
 
 
+def sub_channels(base):
+    """One page that reaches every /go/sub/ page, and a footer link to it.
+
+    Main 11:00: 28 subscription pages had no internal link and no visit. The footer link goes
+    on every page so a human reader can find them; the pages keep their noindex.
+    """
+    d = os.path.join(base, 'go', 'sub')
+    if not os.path.isdir(d):
+        return 0
+    # each subscription page is go/sub/<handle>/index.html
+    names = sorted(n for n in os.listdir(d)
+                   if os.path.isfile(os.path.join(d, n, 'index.html')))
+    if not names:
+        return 0
+    rows = []
+    for n in names:
+        t = title_of(os.path.join(d, n, 'index.html')) or n
+        rows.append('<li><a href="/go/sub/%s/">%s</a></li>' % (html.escape(n), html.escape(t)))
+    out = ('<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8">'
+           '<meta name="viewport" content="width=device-width, initial-scale=1">'
+           '<title>قنوات الاشتراك (%d)</title>'
+           '<meta name="robots" content="noindex,follow"/>'
+           '<style>body{font-family:system-ui,"Segoe UI",Tahoma,sans-serif;margin:0 auto;'
+           'max-width:44rem;padding:1.2rem;line-height:1.8}li{margin:.35rem 0}'
+           'a{color:#0b57a4;text-decoration:none}a:hover{text-decoration:underline}</style>'
+           '</head><body><h1>قنوات الاشتراك (%d)</h1><ol>%s</ol></body></html>'
+           % (len(names), len(names), '\n'.join(rows)))
+    open(os.path.join(d, 'index.html'), 'w', encoding='utf-8').write(out)
+    link = '<a class="sub-channels" href="/go/sub/">قنوات الاشتراك (%d)</a>' % len(names)
+    touched = 0
+    for dirpath, dirnames, filenames in os.walk(base):
+        dirnames[:] = [x for x in dirnames if not x.startswith('.')]
+        for f in filenames:
+            if not f.endswith('.html'):
+                continue
+            if re.match(r'^(all-pages(-\d+)?|index-all|page-\d+)\.html$', f):
+                continue
+            path = os.path.join(dirpath, f)
+            try:
+                h = open(path, encoding='utf-8', errors='ignore').read()
+            except OSError:
+                continue
+            if 'sub-channels' in h:
+                continue
+            for anchor in ('</footer>', '</body>'):
+                if anchor in h:
+                    h = h.replace(anchor, '<p class="sub-channels-wrap">' + link + '</p>' + anchor, 1)
+                    open(path, 'w', encoding='utf-8').write(h)
+                    touched += 1
+                    break
+    return touched
+
+
 def main():
     base = sys.argv[1] if len(sys.argv) > 1 and not sys.argv[1].startswith('-') else '_site'
     # 26 Dec 11:12: Pages here is legacy and serves gh-pages, so the cards added to the artifact
     # never reach a reader. --cards-only lets the gh-pages workflow run this one pass on the
     # branch that is actually served.
     if '--cards-only' in sys.argv:
+        print('subscription pages linked from the footer: %d pages' % sub_channels(base))
         print('share cards completed: %d pages' % share_cards(base))
         return 0
     report = '--report' in sys.argv
@@ -456,6 +510,7 @@ def main():
                     s = s[:j] + link + '\n' + s[j:]
                     break
             open(idx, 'w', encoding='utf-8').write(s)
+    subs = sub_channels(base)
     cards = share_cards(base)
     pages, seen = reachable(base)
     made_all = catch_all(base, pages, seen)   # writes all-pages-2.html and up, never page 1
@@ -469,6 +524,7 @@ def main():
                                                        encoding='utf-8', errors='ignore').read()))
     foot = add_footer_link(base, idx_total)
     if report:
+        print('subscription pages linked from the footer: %d pages' % subs)
         print('share cards completed: %d pages' % cards)
         print('full index: %d links in /all-pages.html' % idx_total)
         print('pages given a footer link to the index: %d' % foot)
