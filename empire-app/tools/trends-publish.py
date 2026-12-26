@@ -579,11 +579,13 @@ SOURCE_MIN_WORDS = int(os.environ.get("FEED_SOURCE_MIN_WORDS") or 80)
 # 26 Dec, main on the speed numbers: a 50-hour-old story is not a trend, it is an archive row taking a
 # fresh row's place, and it is what holds the p90 at 2,993 minutes. A row older than this many hours never
 # reaches the shortlist; it stays in the feed as the engine's record. The cutoff is on the source's own
-# publication time, never on when we noticed. It is module level, not a local of the publish flow: the
+# publication time, never on when we noticed. main raised it from 6 to 12 hours on 26 Dec, after a
+# six-hour cutoff measured zero rows for a cycle: no rows is worse than a higher median. It is module
+# level, not a local of the publish flow: the
 # first version assigned it inside the flow, the speed block above that line read it through a nested
 # function, and run 51901593733 died with NameError on a free variable - 20 minutes of engine work lost
 # to a name that was defined 300 lines too late.
-SHORTLIST_MAX_AGE_HOURS = float(os.environ.get("FEED_SHORTLIST_MAX_AGE_HOURS") or 6)
+SHORTLIST_MAX_AGE_HOURS = float(os.environ.get("FEED_SHORTLIST_MAX_AGE_HOURS") or 12)
 
 
 # The units a source states next to its numbers, so a figure can be carried with the thing it counts

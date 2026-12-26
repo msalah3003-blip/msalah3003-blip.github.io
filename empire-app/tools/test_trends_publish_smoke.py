@@ -1,0 +1,109 @@
+#!/usr/bin/env python3
+"""Run the publisher end to end on a tiny payload before spending twenty minutes of engine work on it.
+
+26 Dec: a commit of mine put a constant 300 lines below the place that read it. The engine ran for
+twenty minutes, published, and then the workflow died at the commit step with a NameError that the log
+presented as a push rejection. The unit tests all passed, because they read functions out of the file
+with ast and never ran the file. This runs the file.
+
+It builds a throwaway tree with the four inputs the publisher reads, runs it as a subprocess, and checks
+the feed it wrote. No network: the sources carry no URL and the fetch cap is zero, so a probe returns
+immediately and the row is kept.
+
+Run: python3 empire-app/tools/test_trends_publish_smoke.py
+"""
+import json
+import os
+import shutil
+import subprocess
+import sys
+import tempfile
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+PUBLISHER = os.path.join(HERE, "trends-publish.py")
+FAILS = []
+
+
+def check(label, ok):
+    print("%s %s" % ("ok  " if ok else "FAIL", label))
+    if not ok:
+        FAILS.append(label)
+
+
+def now_iso(hours=0.0):
+    import datetime
+    t = datetime.datetime.now(datetime.timezone.utc) - datetime.timedelta(hours=hours)
+    return t.strftime("%Y-%m-%dT%H:%M:%SZ")
+
+
+def build_tree(root):
+    os.makedirs(os.path.join(root, ".engine", "data"), exist_ok=True)
+    os.makedirs(os.path.join(root, "data", "trends"), exist_ok=True)
+    os.makedirs(os.path.join(root, "empire-app", "tools"), exist_ok=True)
+    items = [
+        {"title_ar": "خبر طازة للاختبار", "title": "fresh test story", "topic_id": "smoke-fresh",
+         "field": "world", "outlets": ["a", "b"], "outlet_count": 2, "source_url": "",
+         "published_at": now_iso(0.5), "story_first_seen": now_iso(0.25), "languages": ["ar"]},
+        {"title_ar": "خبر قديم للاختبار", "title": "old test story", "topic_id": "smoke-old",
+         "field": "world", "outlets": ["a", "b"], "outlet_count": 2, "source_url": "",
+         "published_at": now_iso(20), "story_first_seen": now_iso(19), "languages": ["ar"]},
+    ]
+    # the publisher refuses to run without the engine's own state files, on purpose: a green publish
+    # that carried yesterday's translations would be worse than a red one.
+    json.dump({"schema": "trends.topics/1", "count": 0, "topics": {}},
+              open(os.path.join(root, ".engine", "data", "topics.json"), "w", encoding="utf-8"))
+    json.dump({}, open(os.path.join(root, ".engine", "data", "translations.json"), "w", encoding="utf-8"))
+    json.dump({"generated_at": now_iso(0.1), "items": items},
+              open(os.path.join(root, ".engine", "data", "latest.json"), "w", encoding="utf-8"),
+              ensure_ascii=False)
+    json.dump({"generated_at": now_iso(3), "items": []},
+              open(os.path.join(root, "data", "trends", "latest.json"), "w", encoding="utf-8"),
+              ensure_ascii=False)
+    json.dump({"properties": [{"slug": "akhbar", "language": "العربية", "url": "https://example.invalid/"}]},
+              open(os.path.join(root, "empire-app", "tools", "properties.json"), "w", encoding="utf-8"),
+              ensure_ascii=False)
+    json.dump({"schema": "trends.global/1", "fetched_at": now_iso(0.2), "count": 1,
+               "age_minutes": {"n": 1, "median": 5, "fastest": 5, "under_60": 1},
+               "sources": [{"name": "google-trends", "geo": "EG", "status": 200, "count": 1}],
+               "trends": [{"source": "google-trends", "geo": "EG", "term": "اختبار", "traffic": "200+",
+                           "published_at": now_iso(0.1), "age_minutes": 5, "link": "https://example.invalid/"}]},
+              open(os.path.join(root, "data", "trends", "global.json"), "w", encoding="utf-8"),
+              ensure_ascii=False)
+
+
+def main():
+    root = tempfile.mkdtemp(prefix="smoke-trends-")
+    try:
+        build_tree(root)
+        env = dict(os.environ)
+        env.update({"FEED_SOURCE_FETCH_MAX": "0", "FEED_SOURCE_TIMEOUT": "1",
+                    "FEED_PROPERTY_TIMEOUT": "1", "FEED_BRIEF_TIMEOUT": "1"})
+        p = subprocess.run([sys.executable, PUBLISHER], cwd=root, env=env,
+                           capture_output=True, text=True, timeout=120)
+        check("the publisher runs to a clean exit", p.returncode == 0)
+        if p.returncode != 0:
+            print(p.stdout[-1500:])
+            print(p.stderr[-1500:])
+        out = os.path.join(root, "data", "trends", "latest.json")
+        check("it wrote a feed", os.path.exists(out))
+        if os.path.exists(out):
+            d = json.load(open(out, encoding="utf-8"))
+            fe = d.get("feed_enrichment") or {}
+            check("the feed carries items", len(d.get("items") or []) > 0)
+            check("the speed block is written", isinstance(fe.get("speed"), dict))
+            check("the source block is written", isinstance(fe.get("sources"), dict))
+            sl = fe.get("shortlist") or {}
+            check("the shortlist block carries the age cutoff", sl.get("max_age_hours") == 12.0)
+            check("the global read reaches the feed", (fe.get("global") or {}).get("count") == 1)
+            it = (d.get("items") or [{}])[0]
+            check("each row carries event_at and fetched_at",
+                  "event_at" in it and "fetched_at" in it)
+            check("each row carries a latency", "latency_minutes" in it)
+    finally:
+        shutil.rmtree(root, ignore_errors=True)
+    print("\n%d failed" % len(FAILS) if FAILS else "\nsmoke passed")
+    return 1 if FAILS else 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

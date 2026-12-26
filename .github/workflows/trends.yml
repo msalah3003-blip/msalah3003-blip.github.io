@@ -383,6 +383,13 @@ jobs:
           python3 -c "import trends, build_dashboard; print('module paths:', trends.ROOT, trends.DATA, trends.DOCS)"
           python3 undef_check.py trends.py build_dashboard.py arabic_run.py consume.py dupcheck.py
 
+      # 26 Dec: a commit of mine defined a constant 300 lines below the place that read it. The engine
+      # ran twenty minutes, published, and the run died at the commit step with a NameError that read
+      # like a push rejection. The unit tests passed because they never ran the file. This runs it, on a
+      # throwaway payload, in about a second - so a broken publisher costs a second instead of a build.
+      - name: Smoke the publisher before spending twenty minutes in the engine
+        run: python3 empire-app/tools/test_trends_publish_smoke.py
+
       - name: Run the engine
         env:
           # Reuse a fetch made by the previous hourly run (60 minutes old) instead of refetching the
@@ -461,6 +468,7 @@ jobs:
 
       - name: Commit and push
         run: |
+          set -x
           git config user.name "one-world publisher"
           git config user.email "publisher@users.noreply.github.com"
           # The status file is written on the happy path too. Writing it only in the retry loop meant the
