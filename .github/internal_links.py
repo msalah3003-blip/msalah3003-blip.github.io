@@ -24,7 +24,7 @@ import sys
 PER_PAGE = 60
 CATCHALL_SKIP = ('android/',)  # app assets, not pages of the site
 SKIP = {'.git', '_site', '.github', 'node_modules', 'assets', 'data', 'go', '_src',
-        'empire-app', 'ala-ras-build', 'sitemaps', 'og', 'img', 'fonts', 'css', 'js'}
+        'empire-app', 'ala-ras-build', 'sitemaps', 'og', 'img', 'fonts', 'css', 'js', '_design'}
 ROOT_MARK = ('<!-- all-sections:start -->', '<!-- all-sections:end -->')
 
 
@@ -52,6 +52,43 @@ def pages_in(base, name):
     return sorted(out)
 
 
+def direct_pages(base, rel):
+    """The pages that sit in this folder itself (sub-folders get their own list)."""
+    out = []
+    try:
+        names = sorted(os.listdir(os.path.join(base, rel)))
+    except OSError:
+        return out
+    for f in names:
+        if not f.endswith('.html') or f in ('index-all.html',):
+            continue
+        if re.match(r'^(page-\d+|all-pages(-\d+)?)\.html$', f):
+            continue
+        if f == 'index.html' and rel == '.':
+            continue
+        out.append((rel + '/' + f).lstrip('./'))
+    return out
+
+
+def find_sections(base, depth=2):
+    """Every folder up to `depth` levels deep that holds pages of its own."""
+    out = []
+    for dirpath, dirnames, filenames in os.walk(base):
+        rel = os.path.relpath(dirpath, base).replace(os.sep, '/')
+        if rel == '.':
+            dirnames[:] = [d for d in dirnames if d not in SKIP and not d.startswith('.')
+                           and not any(d.startswith(x) for x in CATCHALL_SKIP)]
+            continue
+        if rel.count('/') + 1 > depth:
+            dirnames[:] = []
+            continue
+        dirnames[:] = [d for d in dirnames if d not in SKIP and not d.startswith('.')]
+        pages = direct_pages(base, rel)
+        if pages:
+            out.append((rel, len(pages)))
+    return sorted(out)
+
+
 def title_of(path):
     try:
         head = open(path, encoding='utf-8', errors='ignore').read(4000)
@@ -69,8 +106,9 @@ def section_list_block(sections, base):
     for name, count in sections:
         t = title_of(os.path.join(base, name, 'index.html')) or name
         label = t.split('—')[0].split('|')[0].strip() or name
-        rows.append('<li><a href="/%s/">%s</a> <span class="n">%d</span></li>'
-                    % (html.escape(name), html.escape(label), count))
+        root = '/%s/' % html.escape(name) if os.path.isfile(os.path.join(base, name, 'index.html')) else '/%s/index-all.html' % html.escape(name)
+        rows.append('<li><a href="%s">%s</a> <span class="n">%d</span></li>'
+                    % (root, html.escape(label), count))
     return (ROOT_MARK[0] + '\n<nav class="all-sections" aria-label="كل الأقسام">'
             '<h2>كل الأقسام (%d)</h2><ul>\n' % len(sections)
             + '\n'.join(rows) + '\n</ul></nav>\n' + ROOT_MARK[1])
@@ -88,7 +126,10 @@ def insert_block(page, block):
 
 
 def page_shell(base, base_section_index, section, n, total, items, prev_href, next_href):
-    src = open(base_section_index, encoding='utf-8', errors='ignore').read()
+    try:
+        src = open(base_section_index, encoding='utf-8', errors='ignore').read()
+    except OSError:
+        src = ''  # a folder of pages with no index.html of its own: borrow nothing, keep it plain
     title = title_of(base_section_index) or section
     head_m = re.search(r'<head[^>]*>.*?</head>', src, re.S | re.I)
     head = head_m.group(0) if head_m else '<head><meta charset="utf-8"></head>'
@@ -200,11 +241,20 @@ def main():
     if not os.path.isdir(base):
         print('no %s directory' % base)
         return 2
+    # main 10:07: a section is every top-level folder that holds pages, not only the ones with
+    # an index.html. molakhas has 1,077 pages in folders with no index.html, and one all-pages
+    # list is a single path, not a network: each folder gets its own list and its own link.
     sections = []
     for name in sorted(os.listdir(base)):
         rel = os.path.join(base, name)
-        if os.path.isdir(rel) and is_section(base, name):
-            sections.append((name, len(pages_in(base, name)) + 1))
+        if not os.path.isdir(rel) or name in SKIP or name.startswith('.'):
+            continue
+        if any(name.startswith(x) for x in CATCHALL_SKIP):
+            continue
+        n = len(pages_in(base, name))
+        has_index = os.path.isfile(os.path.join(rel, 'index.html'))
+        if n or has_index:  # a landing folder with only an index.html is still a section
+            sections.append((name, n + (1 if has_index else 0)))
     home = os.path.join(base, 'index.html')
     if os.path.isfile(home):
         # 26 Dec 10:08 (A-14): build the text BEFORE opening the file for writing. open(...,'w')
@@ -231,6 +281,8 @@ def main():
             made += 1
         # the section root points at its own full list
         idx = os.path.join(rel, 'index.html')
+        if not os.path.isfile(idx):
+            continue  # no root page: the home page links this folder's list directly
         s = open(idx, encoding='utf-8', errors='ignore').read()
         link = '<p class="allpages-link"><a href="/%s/index-all.html">كل صفحات القسم (%d)</a></p>' % (name, len(files) + 1)
         if 'index-all.html' not in s:
