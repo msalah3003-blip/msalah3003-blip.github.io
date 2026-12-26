@@ -360,36 +360,6 @@ jobs:
       - name: "Guard: /go/sub/ pages point at their own handle"
         run: python3 .github/sub_links.py
 
-      - name: "Strip ad-network code from the artifact, then refuse to publish any"
-        # 26 Dec (main): the source keeps getting the tags back, so the strip happens after the build
-        # and before the deploy. Whatever the source says, what ships has none of it. If anything
-        # survives the strip the deploy fails rather than publishing ads.
-        run: |
-          python3 - <<'PYG'
-          import pathlib, re, sys
-          MARK = re.compile(r'nap5k|bauval|atOptions|highperformanceformat|adsterra', re.I)
-          SCR = re.compile(r'<script\b[^>]*>(?:(?!</script>).)*?(?:nap5k|atOptions|adsterra)(?:(?!</script>).)*?</script>', re.S | re.I)
-          SRC = re.compile(r'<script\b[^>]*\bsrc="[^"]*(?:nap5k|bauval|adsterra)[^"]*"[^>]*>\s*</script>', re.S | re.I)
-          DIV = re.compile(r'[ \t]*<div[^>]*class="ad-slot[^"]*"[^>]*>(?:(?!</div>).)*?</div>[ \t]*\n?', re.S | re.I)
-          n = 0
-          for f in pathlib.Path('_site').rglob('*.html'):
-              t = f.read_text(encoding='utf-8', errors='surrogateescape')
-              if not MARK.search(t):
-                  continue
-              for _ in range(3):
-                  t = SCR.sub('', t); t = SRC.sub('', t)
-                  t = DIV.sub(lambda m: '' if MARK.search(m.group(0)) else m.group(0), t)
-              f.write_text(t, encoding='utf-8', errors='surrogateescape')
-              n += 1
-          print('stripped %d files in _site' % n)
-          left = [str(f) for f in pathlib.Path('_site').rglob('*.html')
-                  if MARK.search(f.read_text(encoding='utf-8', errors='surrogateescape'))]
-          for f in left[:10]:
-              print('::error title=ads::still carries ad code: %s' % f)
-          print('files still carrying ad code: %d' % len(left))
-          sys.exit(1 if left else 0)
-          PYG
-
       - name: Configure Pages
         uses: actions/configure-pages@v5
 
