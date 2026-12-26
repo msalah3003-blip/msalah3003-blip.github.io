@@ -1,14 +1,15 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""Add the pages the build itself writes to the maps, and collapse index.html to its directory.
+"""The last thing that touches the map before it is published.
 
-coordination#893, 2026-12-26 18:47 (A-14): the maps are built from the git tree, but 40 pages
-exist only after the build - all-articles.html and one /SECTION/all.html per section, written by
-gen_articles_hub.py. They are live, 200, `index,follow`, and were in no map at all. Seven locs
-also carried index.html, which duplicates the directory URL the same page already answers on.
-Both are fixed here, on the built output, after the generators have run.
+coordination 2026-12-26 23:10 (main): three sitemaps reported three counts, 109 xml files were
+listed as pages, arabic paths were raw, and dead urls sat in the map. What google is given is now
+one file - sitemap-all.xml - and everything that decides its contents lives in sitemap_finalize.py.
 
-go/sub/ pages are deliberately left out: they are `noindex,nofollow` counters.
+This step runs after the hub generator, so the pages the build writes (all-articles.html and the
+per-section all.html) are in the map too, and it keeps the other two files honest:
+  * sitemap.xml        = byte-identical to sitemap-all.xml, so no second count can appear
+  * sitemap_index.xml  = one entry, pointing at sitemap-all.xml
 
 Usage: python3 .github/sitemap_include_generated.py --site _site
 """
@@ -16,11 +17,11 @@ import pathlib
 import re
 import sys
 
-HOST = 'https://msalah3003-blip.github.io'
+sys.path.insert(0, str(pathlib.Path(__file__).parent))
+import sitemap_finalize as fin  # noqa: E402
+
 LOC = re.compile(r'<loc>\s*([^<\s]+)\s*</loc>')
 NOINDEX = re.compile(r'<meta[^>]+name=["\']robots["\'][^>]+content=["\'][^"\']*noindex', re.I)
-HEAD = ('<?xml version="1.0" encoding="UTF-8"?>\n'
-        '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n')
 
 
 def is_noindex(p):
@@ -37,30 +38,26 @@ def generated(site):
             continue
         if is_noindex(p):
             continue
-        urls.add(HOST + '/' + p.relative_to(site).as_posix())
+        urls.add(fin.HOST + '/' + p.relative_to(site).as_posix())
     return urls
-
-
-def norm(u):
-    return u[:-len('index.html')] if u.endswith('/index.html') else u
 
 
 def main():
     site = pathlib.Path(sys.argv[sys.argv.index('--site') + 1])
+    main_map = site / 'sitemap-all.xml'
+    urls = set(LOC.findall(main_map.read_text(encoding='utf-8'))) if main_map.exists() else set()
+    before = len(urls)
     extra = generated(site)
-    for name in ('sitemap-all.xml', 'sitemap.xml'):
-        m = site / name
-        if not m.exists():
-            continue
-        # a sitemap lists pages, not other sitemaps: 109 section sitemap urls were inside the
-        # urlset on 26 Dec, 2.9% of the map, and google reads a .xml inside a urlset as junk.
-        urls = {norm(u) for u in LOC.findall(m.read_text(encoding='utf-8'))
-                if u.startswith('http') and not u.lower().endswith('.xml')}
-        before = len(urls)
-        urls |= extra
-        body = ''.join('  <url><loc>%s</loc></url>\n' % u for u in sorted(urls))
-        m.write_text(HEAD + body + '</urlset>\n', encoding='utf-8')
-        print('%s: %d locs -> %d (+%d generated, index.html collapsed)' % (name, before, len(urls), len(extra)))
+    urls = fin.finalize(urls | extra)
+    fin.write_xml(urls, main_map)
+    (site / 'sitemap.xml').write_text(main_map.read_text(encoding='utf-8'), encoding='utf-8')
+    (site / 'sitemap_index.xml').write_text(
+        '<?xml version="1.0" encoding="UTF-8"?>\n'
+        '<sitemapindex xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
+        '  <sitemap><loc>%s/sitemap-all.xml</loc></sitemap>\n'
+        '</sitemapindex>\n' % fin.HOST, encoding='utf-8')
+    print('sitemap: %d locs in -> %d written (+%d generated pages), sitemap.xml copied, '
+          'sitemap_index.xml points at sitemap-all.xml' % (before, len(urls), len(extra)))
 
 
 if __name__ == '__main__':

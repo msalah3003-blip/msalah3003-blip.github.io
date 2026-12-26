@@ -2,8 +2,11 @@ name: sitemap daily
 
 # 2026-12-26 (main): sitemap-all.xml كان بيتبني مع كل نشر — ١٥٨١ نشر في ٢٤ ساعة،
 # يعني المورد بيتغيّر كل ٥٥ ثانية وجوجل بيسيبه («تعذّر الجلب» على كل السايت‌مابات).
-# بقى بيتبني مرة واحدة في اليوم: sitemap-all.xml من الشجرة، وsitemap.xml بتاع الجذر
-# بيدمج نفسه القديم. الكوميت بس لو البايتات اتغيّرت.
+# بقى بيتبني مرة واحدة في اليوم، وبيكوميت بس لو البايتات اتغيّرت.
+#
+# 2026-12-26 23:10 (main): خريطة واحدة بس هي اللي robots بيسميها — sitemap-all.xml. الملف
+# sitemap.xml بقى نسخة منها بالحرف (مفيش رقم تاني)، وsitemap_index.xml بقى مدخل واحد بيشاور
+# عليها. والمراجعة بتلف على كل loc وتشيل الـ404/410 بس.
 
 on:
   schedule:
@@ -28,27 +31,30 @@ jobs:
       - name: rebuild sitemap-all.xml from the tree
         run: python3 .github/gen_sitemap_all.py --out sitemap-all.xml
 
-      - name: rebuild the root sitemap.xml
-        # --merge بيدمج الخريطة القديمة في الجديدة. لو الملف مش موجود أو فاضي، بنولّده
-        # من غير دمج بدل ما الـjob يفشل.
+      # Only 404 and 410 count as dead: a 429, a 403 or a connection error is "could not tell",
+      # and a loc is never dropped on a could-not-tell.
+      - name: audit every loc, then rebuild without the dead ones
         run: |
           set -e
-          if [ -s sitemap.xml ]; then
-            python3 .github/gen_sitemap_tree.py --merge sitemap.xml --out sitemap.xml
-          else
-            echo "sitemap.xml missing or empty - generating without --merge"
-            python3 .github/gen_sitemap_tree.py --out sitemap.xml
-          fi
+          python3 .github/sitemap_audit.py sitemap-all.xml
+          python3 .github/gen_sitemap_all.py --out sitemap-all.xml
+          cp sitemap-all.xml sitemap.xml
+          printf '%s\n' '<?xml version="1.0" encoding="UTF-8"?>' \
+            '<sitemapindex xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">' \
+            '  <sitemap><loc>https://msalah3003-blip.github.io/sitemap-all.xml</loc></sitemap>' \
+            '</sitemapindex>' > sitemap_index.xml
+          echo "locs: $(grep -c '<loc>' sitemap-all.xml)"
+          echo "dead recorded: $(grep -cv '^#' .github/dead_sitemap_paths.txt || true)"
 
       - name: commit only if the bytes changed
         run: |
           set -e
           git config user.name "sitemap daily"
           git config user.email "actions@users.noreply.github.com"
-          git add sitemap-all.xml sitemap.xml
+          git add sitemap-all.xml sitemap.xml sitemap_index.xml .github/dead_sitemap_paths.txt
           if git diff --cached --quiet; then
-            echo "both sitemaps unchanged"
+            echo "sitemap unchanged"
             exit 0
           fi
-          git commit -m "sitemap: daily rebuild from the tree (sitemap.xml + sitemap-all.xml)"
+          git commit -m "sitemap: rebuilt, audited, dead locs dropped (daily)"
           git push
