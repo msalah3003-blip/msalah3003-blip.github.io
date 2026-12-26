@@ -119,4 +119,11 @@ else
   echo "· مفيش صفحة جديدة في الدفعة — فحص الصور المخدومة اتخطى (مش نجاح، مفيش مدخل)"
 fi
 
+# 26/12 (main): أي صفحة منشورة مش معلنة في الخريطة اللي robots.txt بيعلنها = فشل، بالاسم.
+# البوابة بتقرا robots.txt → سطر Sitemap → الخريطة المعلنة، وبتقارنها بصفحات الشجرة.
+if ! python3 tools/gate_sitemap.py --site ../ala-ras-kol-daqiqa; then
+  echo "✗ بوابة الخريطة فشلت: صفحة قابلة للفهرسة مش معلنة لجوجل — النشر ما خلصش"
+  exit 1
+fi
+
 echo "wake prompt: /downloads/push-verify.txt"
