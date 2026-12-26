@@ -439,13 +439,6 @@ jobs:
         continue-on-error: true
         run: python3 empire-app/tools/trends-global.py
 
-      # 26 Dec, main 17:34: the target is visitors, and a feed nobody can land on is not distribution.
-      # Measured baseline: 1 page for 44 rows. One page per eligible row, written before the commit so
-      # it lands in the same cycle that publishes the feed. Idempotent by slug, never fatal.
-      - name: Build the trend pages
-        continue-on-error: true
-        run: python3 empire-app/tools/trends-pages.py
-
       - name: Publish the feed and its history
         run: |
           python3 empire-app/tools/trends-publish.py; rc=$?
@@ -453,6 +446,14 @@ jobs:
           # newer. It has already printed why, and for a stale payload it exits 1 instead.
           if [ "$rc" = "78" ]; then echo "nothing published this run"; exit 0; fi
           exit "$rc"
+
+      # 26 Dec, main 17:34: the target is visitors, and a feed nobody can land on is not distribution.
+      # Measured baseline: 1 page for 44 rows. One page per eligible row, written AFTER the feed exists
+      # (it reads data/trends/latest.json, which the publish step above writes) and before the commit,
+      # so the pages land in the same cycle. Idempotent by slug, never fatal.
+      - name: Build the trend pages
+        continue-on-error: true
+        run: python3 empire-app/tools/trends-pages.py
 
       # 2026-12-14: القياس بيتجدد من نفسه. بوابة البناء بترفض backlog أقدم من 48 ساعة، وكان
       # مفيش حاجة بتحدّث تاريخه، فالساعة كانت بتقدم لوحدها والببناء يقف. الخطوة دي بتقيس
