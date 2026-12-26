@@ -2571,6 +2571,14 @@ def cmd_build(args):
             if im.size[0] > 1200:
                 im = im.resize((1200, int(im.size[1] * 1200 / im.size[0])), Image.LANCZOS)
             im.save(dst, "WEBP", quality=82, method=4)
+            # 26/12 (main): النسخ التلاتة بتتعمل هنا، قبل النشر مش بعده. الصفحة كانت بتتنشر بـsrcset
+            # بيطلب ٤٠٠ و٨٠٠ مش موجودين، والـworkflow كان بيعملهم في خطوة تالية — فالصفحة عاشت دقيقتين
+            # بصور ٤٠٤. الصورة ما تتنشرش غير لما نسخها كلها تبقى على القرص.
+            for _w in (800, 400):
+                _d = os.path.join(_imgdir, "%s-%d.webp" % (slug, _w))
+                if not os.path.exists(_d):
+                    _h = int(im.size[1] * _w / im.size[0])
+                    im.resize((_w, _h), Image.LANCZOS).save(_d, "WEBP", quality=82)
         except Exception:
             with open(dst, "wb") as f:
                 f.write(raw)

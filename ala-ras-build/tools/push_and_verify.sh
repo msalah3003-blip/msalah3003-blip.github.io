@@ -91,4 +91,26 @@ Then classify what you are looking at, because three different things look the s
     that as a failed push and do not silently rebuild over it: say whose commit it was.
 Report to main what the pages say, and say plainly which of the three it is.
 EOF
+
+# 26/12 (main): النشر ما يخلصش غير لما الصفحة وصورها ترجع ٢٠٠ من الدومين المخدوم.
+# السبب: صفحة إيبولا اتنشرت بـsrcset بيطلب ٤٠٠ و٨٠٠، والنسختين اتعملوا في خطوة بعد النشر —
+# فالصفحة عاشت دقيقتين بصور ٤٠٤. الفحص هنا جزء من النشر، مش تقرير بعده.
+slugs="$(awk -F'=' '{print $2}' "$mapf" | sed -n 's|^ala-ras-kol-daqiqa/\([^/]*\)/index.html$|\1|p' | paste -sd, -)"
+if [ -n "$slugs" ]; then
+  base_url="https://msalah3003-blip.github.io/ala-ras-kol-daqiqa"
+  live_ok=0
+  for _try in 1 2 3 4 5 6 7 8 9 10; do
+    if python3 tools/gate_live_images.py --base-url "$base_url" --slug "$slugs"; then live_ok=1; break; fi
+    echo "… صور الصفحة مش كلها ٢٠٠ بعد المحاولة $_try — إعادة القياس بعد ٢٠ ثانية"
+    sleep 20
+  done
+  if [ "$live_ok" != "1" ]; then
+    echo "✗ النشر ما خلصش: صفحة أو صورة من [$slugs] مش ٢٠٠ على الدومين المخدوم بعد ٢٠٠ ثانية"
+    exit 1
+  fi
+  echo "✓ الصفحة وصورها ٢٠٠ على الدومين المخدوم: $slugs"
+else
+  echo "· مفيش صفحة جديدة في الدفعة — فحص الصور المخدومة اتخطى (مش نجاح، مفيش مدخل)"
+fi
+
 echo "wake prompt: /downloads/push-verify.txt"
