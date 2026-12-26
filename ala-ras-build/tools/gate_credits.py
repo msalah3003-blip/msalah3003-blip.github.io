@@ -148,25 +148,48 @@ def main():
           % (examined, checked, cached, len(rows), len(failures)))
     # بوابة ما فحصتش ولا سجل = بوابة بعدّاد صفر وفرع واحد. كانت بتقرا src/editorial (فيه evidence بس)
     # وبتقول «0 مشكلة» كل مرة. أي صفر هنا معناه مسار غلط، مش نظافة.
-    # تغطية صفحة الحقوق (main على #309): سطور credits.html لازم تساوي عدد الصور المرخّصة.
-    # أقل من كده = مصور اسمه مش على الصفحة، وده مش تحذير.
-    try:
-        _cred = json.load(open(os.path.join(ROOT, "..", "ala-ras-kol-daqiqa", "img", "credits.json"), encoding="utf-8"))
-    except Exception:
-        _cred = {}
-    _want = sum(1 for _v in (_cred or {}).values()
-                if (_v.get("license") or "").strip()
-                and "داخلي" not in (_v.get("license") or "")
-                and "لوحة" not in (_v.get("license") or "")
-                and "لوحة" not in (_v.get("credit") or "")
-                and not _v.get("fallback"))
-    _page = os.path.join(ROOT, "..", "ala-ras-kol-daqiqa", "credits.html")
-    _have = 0
-    if os.path.exists(_page):
-        _have = len(re.findall(r'<tr><td><a href=', open(_page, encoding="utf-8").read()))
-    print("  · صفحة الحقوق: %d سطر · المتوقع %d صورة مرخّصة" % (_have, _want))
-    if _want and _have < _want:
-        failures.append(("credits.html", "coverage", "%d سطر مقابل %d صورة" % (_have, _want)))
+    # بوابة أصناف الصور (main، ٢٦/١٢): الصفحة كانت بتنفي صنف كامل — «كل صورة إما بترخيص حر أو
+    # تصميم داخلي» — و١٥ صورة مولّدة موجودة على الموقع. الأصناف التلاتة بتتقاس من سطر الحقوق جوه
+    # الصفحات المخدومة، والمجموع لازم يساوي عدد الصور، وأي فرق بين الصفحة والمقاس = فشل.
+    # وصفر مدخلات = فشل، مش نظافة.
+    _site = os.path.join(ROOT, "..", "ala-ras-kol-daqiqa")
+    _cls = {"licensed": 0, "plate": 0, "gen": 0}
+    for _root, _dirs, _files in os.walk(_site):
+        if "index.html" not in _files:
+            continue
+        _rel = os.path.relpath(_root, _site).replace(os.sep, "/")
+        if _rel in (".", "img", "fonts", "tools", "docs", "share") or "/" in _rel:
+            continue
+        try:
+            _h = open(os.path.join(_root, "index.html"), encoding="utf-8").read()
+        except OSError:
+            continue
+        _m = re.search(r'<span class="credit([^"]*)">(.*?)</span>', _h, re.S)
+        if not _m:
+            continue
+        _attr, _txt = _m.group(1), re.sub(r"<[^>]+>", " ", _m.group(2))
+        if "gen" in _attr.split() or "مولّدة" in _txt:
+            _cls["gen"] += 1
+        elif "لوحة" in _txt:
+            _cls["plate"] += 1
+        else:
+            _cls["licensed"] += 1
+    _tot = sum(_cls.values())
+    _page = os.path.join(_site, "credits.html")
+    _ph = open(_page, encoding="utf-8").read() if os.path.exists(_page) else ""
+    _decl = [int(x) for x in re.findall(r'<td>(?:<strong>)?(\d+)(?:</strong>)?</td>', _ph)[:4]]
+    print("  · أصناف الصور: %d صورة على الصفحات · مرخّصة %d · لوحة %d · مولّدة %d · صفحة الحقوق: %s"
+          % (_tot, _cls["licensed"], _cls["plate"], _cls["gen"], _decl or "مفيش جدول"))
+    if not _tot:
+        failures.append(("credits.html", "zero", "مفيش صور مقاسة — البوابة مش شايفة حاجة"))
+    elif not _decl:
+        failures.append(("credits.html", "missing", "الصفحة مفيهاش جدول الأصناف"))
+    elif _decl[:4] != [_cls["licensed"], _cls["plate"], _cls["gen"], _tot]:
+        failures.append(("credits.html", "mismatch", "الصفحة %s مقابل المقاس %s"
+                         % (_decl[:4], [_cls["licensed"], _cls["plate"], _cls["gen"], _tot])))
+    elif sum(_decl[:3]) != _decl[3]:
+        failures.append(("credits.html", "sum", "%s مجموعها %d مش %d"
+                         % (_decl[:3], sum(_decl[:3]), _decl[3])))
 
     if not examined:
         print("✗ البوابة ما فحصتش ولا سجل — المسار غلط أو السجلات مش موجودة")

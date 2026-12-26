@@ -2804,64 +2804,64 @@ def cmd_build(args):
     # credits.html من المصدر الكامل (2026-12-26، main على #309): الصفحة كانت ١٤ سطر والموقع
     # فيه ٦٢ صورة بترخيص حر — يعني مصورين اسمهم مش على الصفحة. بتتولّد من img/credits.json كل بناء،
     # ومفيش تعديل باليد عليها.
+    # 2026-12-26 (main): الصفحة كانت بتقول «كل صورة إما بترخيص حر أو تصميم داخلي» — وده بينفي
+    # صنف كامل موجود على الموقع: ١٥ صورة مولّدة بالذكاء الاصطناعي كابشنها بيقول إنها مولّدة.
+    # الأصناف التلاتة بتتقاس من الصفحات المخدومة نفسها (سطر الحقوق جوه كل صفحة)، مش من ملف سجل.
+    _cls = {"licensed": 0, "plate": 0, "gen": 0}
+    _cls_slugs = {"licensed": set(), "plate": set(), "gen": set()}
+    for _root, _dirs, _files in os.walk(site_dir):
+        if "index.html" not in _files:
+            continue
+        _rel = os.path.relpath(_root, site_dir).replace(os.sep, "/")
+        if _rel in (".", "img", "fonts", "tools", "docs", "share") or "/" in _rel:
+            continue
+        try:
+            _h = open(os.path.join(_root, "index.html"), encoding="utf-8").read()
+        except OSError:
+            continue
+        _cm = re.search(r'<span class="credit([^"]*)">(.*?)</span>', _h, re.S)
+        if not _cm:
+            continue
+        _cattr, _ctext = _cm.group(1), re.sub(r"<[^>]+>", " ", _cm.group(2))
+        if "gen" in _cattr.split() or "مولّدة" in _ctext:
+            _k = "gen"
+        elif "لوحة" in _ctext:
+            _k = "plate"
+        else:
+            _k = "licensed"
+        _cls[_k] += 1
+        _cls_slugs[_k].add(_rel)
+    _cls_total = sum(_cls.values())
+    print("credits classes from served pages: %d صورة · مرخّصة %d · لوحة %d · مولّدة %d"
+          % (_cls_total, _cls["licensed"], _cls["plate"], _cls["gen"]))
     try:
         _cr = json.load(open(os.path.join(site_dir, "img", "credits.json"), encoding="utf-8"))
     except Exception:
         _cr = {}
-    _rows = []
-    for _slug, _v in sorted((_cr or {}).items()):
-        _lic = (_v.get("license") or "").strip()
-        # اللوحات المصممة داخل التحرير مش صور مرخّصة: بتتعدّ في سطر منفصل، مش في جدول المصورين.
-        if (not _lic or "داخلي" in _lic or "لوحة" in _lic
-                or "لوحة" in (_v.get("credit") or "") or _v.get("fallback")):
-            continue
-        _rows.append((_slug, (_v.get("artist") or "").strip() or "غير مذكور", _lic,
-                      _v.get("page") or "", (_v.get("credit") or "").strip()))
-    _plates = sum(1 for _v in (_cr or {}).values()
-                  if _v.get("fallback") or "لوحة" in (_v.get("license") or "")
-                  or "لوحة" in (_v.get("credit") or ""))
-    if _rows:
-        _by_artist = {}
-        for _r in _rows:
-            _by_artist.setdefault(_r[1], []).append(_r[0])
-        _idx = "".join('<li><strong>%s</strong> — %d صورة</li>' % (esc(_a), len(_sl))
-                       for _a, _sl in sorted(_by_artist.items(), key=lambda x: (-len(x[1]), x[0])))
-        _trs = "".join(
-            '<tr><td><a href="%s/">%s</a></td><td>%s</td><td>%s</td><td>%s</td></tr>'
-            % (esc(_sl), esc(_sl), esc(_a), esc(_l),
-               ('<a href="%s" rel="noopener nofollow">كومنز</a>' % esc(_u)) if _u else "—")
-            for _sl, _a, _l, _u, _c in _rows)
-        _html = """<!DOCTYPE html>
-<html dir="rtl" lang="ar">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>مصادر الصور وحقوقها · %(brand)s</title>
-<meta name="description" content="كل صورة على الموقع بترخيص حر أو تصميم داخلي: المصور، الترخيص، ورابط المصدر. %(n)d صورة من %(a)d مصور.">
-<link rel="canonical" href="%(base)s/credits.html">
-<link rel="stylesheet" href="style.css">
-</head>
-<body>
-<main id="main"><div class="wrap">
-<p class="crumbs"><a href="index.html">الرئيسية</a> <span class="sl">›</span> <span>مصادر الصور</span></p>
-<header class="ahead"><span class="kick">حقوق</span><h1>مصادر الصور وحقوقها</h1>
-<p class="dek" style="text-align:right">كل صورة على الموقع إما بترخيص حر (CC أو ملك عام) واسم صاحبها مكتوب، أو تصميم داخلي مكتوب عليه إنه تصميم. الجدول ده بيتولّد من سجل الصور في البناء، مش مكتوب باليد.</p></header>
-<section class="artbody">
-<p><strong>%(n)d صورة بترخيص حر · %(a)d مصور · %(p)d صفحة.</strong> وفي الموقع كذلك <strong>%(pl)d لوحة تصميم داخلي</strong> مكتوب عليها إنها تصميم، ومش داخلة في جدول المصورين.</p>
-<h2>المصورون</h2>
-<ul>%(idx)s</ul>
-<h2>الجدول الكامل</h2>
-<table class="credits"><thead><tr><th>الصفحة</th><th>المصور/المصدر</th><th>الترخيص</th><th>المصدر</th></tr></thead>
-<tbody>%(trs)s</tbody></table>
-<p><a href="about.html">قواعد النشر</a> · <a href="contact.html">تواصل مع التحرير</a></p>
-</section>
-</div></main>
-<footer class="bottom"><div class="wrap"><p><a href="index.html">%(brand)s</a></p></div></footer>
-</body></html>
-""" % {"brand": BRAND, "base": BASE, "n": len(_rows), "a": len(_by_artist),
-       "p": len({r[0] for r in _rows}), "idx": _idx, "trs": _trs, "pl": _plates}
-        open(os.path.join(site_dir, "credits.html"), "w", encoding="utf-8").write(_html)
-        print("credits page: %d صورة · %d مصور · %d صفحة" % (len(_rows), len(_by_artist), len({r[0] for r in _rows})))
+    _cred_p = os.path.join(site_dir, "credits.html")
+    if os.path.exists(_cred_p):
+        _ch = open(_cred_p, encoding="utf-8").read()
+        _tbl = (
+            '<table class="credits" style="margin:0 0 18px"><thead><tr><th>الصنف</th><th>العدد</th>'
+            '<th>إيه اللي مكتوب على الصفحة</th></tr></thead><tbody>'
+            '<tr><td>مرخّصة بترخيص حر</td><td>%d</td><td>اسم المصور والترخيص ورابط المصدر</td></tr>'
+            '<tr><td>تصميم داخلي (لوحة)</td><td>%d</td><td>«لوحة مصمّمة داخل التحرير — ليست لقطة للحدث»</td></tr>'
+            '<tr><td>مولّدة بالذكاء الاصطناعي</td><td>%d</td><td>«صورة مولّدة بالذكاء الاصطناعي — ليست صورة للحدث»</td></tr>'
+            '<tr><td><strong>المجموع</strong></td><td><strong>%d</strong></td>'
+            '<td>عدد الصور على %d صفحة مخدومة</td></tr></tbody></table>'
+            % (_cls["licensed"], _cls["plate"], _cls["gen"], _cls_total, _cls_total))
+        _line = ("<strong>%d صورة بترخيص حر · %d لوحة تصميم داخلي · %d صورة مولّدة بالذكاء الاصطناعي"
+                 " — المجموع %d صورة على %d صفحة، ودي كل الصور اللي على الموقع.</strong>"
+                 % (_cls["licensed"], _cls["plate"], _cls["gen"], _cls_total, _cls_total))
+        _new = _ch.replace("{{CREDIT_COUNTS}}", _line + _tbl, 1)
+        if _new == _ch:
+            print("credits page: الماركر {{CREDIT_COUNTS}} مش موجود — الصفحة ما اتعدلتش")
+        else:
+            open(_cred_p, "w", encoding="utf-8").write(_new)
+            print("credits page: %d صورة · مرخّصة %d · لوحة %d · مولّدة %d"
+                  % (_cls_total, _cls["licensed"], _cls["plate"], _cls["gen"]))
+    else:
+        print("credits page: مفيش credits.html بعد رسم الصفحات النصية")
 
     # صفحات السحب (2026-12-26، main على #225): أي سجل في editorial-retracted/ بيتحوّل لصفحة تصحيح
     # واضحة: العنوان + سبب السحب + تاريخه، ومفيش متن المقال معروض كأنه تحقيق حي. noindex، ومش في الخريطة.
