@@ -451,6 +451,14 @@ jobs:
           python3 empire-app/tools/prerender_trends.py
           python3 empire-app/tools/prerender_trends.py --check
 
+      # 26 Dec, main: the engine read news sites only, so it could never see a trend before it became a
+      # story. Google Trends' own RSS is the strongest free feed in this field and answers without a key;
+      # Reddit's rising feed is the second and may refuse this host, which is recorded rather than fixed
+      # by pretending. X's trends need a paid key and are named as not-read. Never stops a publish.
+      - name: Read the world's trend feeds
+        continue-on-error: true
+        run: python3 empire-app/tools/trends-global.py
+
       - name: Commit and push
         run: |
           set -x
