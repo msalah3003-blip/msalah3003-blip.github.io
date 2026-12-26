@@ -30,14 +30,12 @@ n_src, read_time, srcset = R.n_src, R.read_time, R.srcset
 has_image, img_tag, wmask = R.has_image, R.img_tag, R.wmask
 SECTIONS, SECKEY, SECINTRO = R.SECTIONS, R.SECKEY, R.SECINTRO
 
-# مفتاح Adsterra 300x250 — نفس مفتاح gen.py:1819 (article_ad).
-AD_KEY = "8447dd9fe112fc63f9d6cfebd56a6566"   # 2026-12-26: قرار اللوحة #436 — أدسترا راجع
 
 # الإعلانات مقفولة افتراضيًا: المفتاح موجود في الكود، بس مفيش إعلان بيتملّى، فالصفحة كانت بتطلع
 # صندوق رمادي فاضي مكتوب عليه «إعلان» في كل مقال — وده أوضح حاجة غلط في الموقع.
 # لما إعلان يشتغل فعلاً: ADS_ON = True. ساعتها البناء بيطبع عدد المساحات كتحذير معدود،
 # والـCSS في ala-extra.css بيخفي أي مساحة ما اتملّتش بدل ما تسيب صندوق فاضي.
-ADS_ON = True  # 2026-12-26: the owner's rule (ad-density) — ads stay on GitHub Pages
+ADS_ON = False  # 2026-12-26 (main): Adsterra and Monetag are stopped on GitHub Pages - body of #233
 AD_SLOTS = 0
 
 # 2026-12-24: أدستيرا مفيش عندها إعداد تكرار ولا تأخير ولا استثناء مسارات — الوحدة زرين بس.
@@ -64,22 +62,10 @@ def ad_slots():
 
 
 def ad_aside():
-    """وحدة الإعلان في أي مكان في الصفحة — نفس الوحدة ونفس الوسم.
-
-    2026-12-24: الرئيسية وصفحات الأقسام كانت بتخرج بصفر إعلان، وهي أعلى صفحات الزيارة.
-    الصندوق مخفي بالـCSS لحد ما الشبكة ترد بإطار فعلي (.ad:has(iframe))، فلو الإعلان
-    ما اتملاش مفيش مساحة رمادية فاضية.
-    """
-    global AD_SLOTS
-    return ''   # 2026-12-25: أدستيرا اتشالت — scareware على الموبايل. راجع §٦.
-    if not (ADS_ON and AD_KEY):
-        return ''
-    AD_SLOTS += 1
-    return ('<aside aria-label="إعلان" class="ad"><span class="lab">إعلان</span>'
-            '<div class="slot">'
-            '<script type="text/javascript">'
-            '</script>'
-            '</div></aside>' % (AD_KEY, AD_KEY))
+    """No ad unit anywhere in the page. Adsterra and Monetag are stopped on GitHub
+    Pages (main, 2026-12-26, body of #233); the 2026-12-25 scareware overlay on mobile
+    is why the unit is gone, not paused."""
+    return ''
 
 
 def native_aside():
@@ -693,16 +679,6 @@ def article_page(site, a, stories):
         if i == 1:
             if a.get('sensitive'):
                 prose.append('<!-- إعلانات موقوفة: صفحة حساسة (article-sensitivity) -->')
-            elif ADS_ON and AD_KEY:
-                global AD_SLOTS
-                AD_SLOTS += 1
-                prose.append(
-                    '<aside aria-label="إعلان" class="ad"><span class="lab">إعلان</span>'
-                    '<div class="slot">'
-                    '<script type="text/javascript">'
-                    '</script>'
-                    '</div></aside>' % (AD_KEY, AD_KEY))
-                prose.append(native_aside())
 
     # صورة تانية أو فيديو مدمج في المتن: بتتحط بعد الفقرة التالتة، أو في الآخر لو النص قصير.
     # الفيديو بمربع 16:9 محجوز قبل التحميل عشان مايحصلش إزاحة، وlazy عشان مايتحملش غير لما يقرب من الشاشة.

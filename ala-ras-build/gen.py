@@ -1620,7 +1620,6 @@ def render_page(rec, code, all_langs, feed_stamp):
             parts.append("<p>%s</p>" % esc(para))
         parts.append("</section>\n")
 
-    parts.append(ART_AD_SCRIPT)
     parts.append('  <section class="sources"><h2>%s</h2><ul>\n' % esc(ui["sources"]))
     for s in body.get("sources") or []:
         parts.append('    <li><a href="%s" rel="noopener nofollow" target="_blank">%s</a> <span class="dim">%s</span></li>\n'
@@ -1882,84 +1881,17 @@ AD_SCRIPT = """<script>
 """
 
 
-AD_KEY = "8447dd9fe112fc63f9d6cfebd56a6566"   # 2026-12-25: مفتاح Adsterra اتشال من الدومين بقرار main   # Adsterra 160x600 (unit 32971039) — the KEY, 32 hex
-AD_W, AD_H = 160, 600
-
-
 def ad_slot():
-    """One vertical unit beside the lead story on wide screens: Adsterra 160x600,
-    labelled, banner (never a popup). It removes itself from the page when the
-    unit does not render, so no empty box is left behind."""
-    return ""  # 2026-12-26 (main): Adsterra stopped on GitHub Pages - body of #233
-    # 2026-12-25: أدستيرا اتشالت من الموقع كله بعد scareware على الموبايل (٣/٥ تحميلات على ٣٩٠px:
-    # أوفرلاي «System Warning Detected» بيطلب تركيب تطبيق). النطاق فيه ٣٤ موقع، فتحذير أمان
-    # واحد من جوجل بيوقفهم كلهم. مفيش إعلان بيتولد من هنا لحد قرار جديد.
-    return ''
-    _check_ad_key(AD_KEY, "board 160x600")
-    if DEMO_AD:
-        body = ('<div class="demo-ad">\u0645\u0633\u0627\u062d\u0629 \u0625\u0639\u0644\u0627\u0646 160&#215;600'
-                '<br><small>\u0639\u0631\u0636 \u062a\u062c\u0631\u064a\u0628\u064a</small></div>')
-    else:
-        body = ("""<script type="text/javascript">
-      atOptions = {'key' : '%s', 'format' : 'iframe', 'height' : %d, 'width' : %d, 'params' : {}};
-    </script>
-    <script type="text/javascript" src="https://bauval.org/22/%s/invoke.js"></script>"""
-                % (AD_KEY, AD_H, AD_W, AD_KEY))
-    return ('    <aside class="adslot" aria-label="\u0625\u0639\u0644\u0627\u0646">\n'
-            '      <span class="adlabel">\u0625\u0639\u0644\u0627\u0646</span>\n'
-            '      <div class="adunit">%s</div>\n'
-            '    </aside>\n' % body)
-
-
-ART_AD_KEY = "8447dd9fe112fc63f9d6cfebd56a6566"   # 2026-12-25: مفتاح Adsterra اتشال   # Adsterra 300x250 (unit 32725961) — the KEY, 32 hex
-
-
-ART_AD_SCRIPT = """<script>
-(function(){
-  var box=document.querySelector('.ad-inline'); if(!box) return;
-  var unit=box.querySelector('.adunit');
-  function hide(){ if(box.parentNode) box.parentNode.removeChild(box); }
-  function check(){
-    if(!unit || unit.children.length===0 || unit.offsetHeight<40){ hide(); return; }
-    setTimeout(function(){ if(!unit || unit.offsetHeight<40) hide(); }, 3000);
-  }
-  if(document.readyState==='complete') setTimeout(check,1200);
-  else window.addEventListener('load',function(){ setTimeout(check,1200); });
-})();
-</script>
-"""
-
-
-def _check_ad_key(key, label):
-    """An Adsterra key is 32 hex characters. A short number is a unit id and
-    silently renders nothing, so refuse to build with one."""
-    if not re.fullmatch(r"[0-9a-f]{32}", key or ""):
-        raise SystemExit("AD KEY INVALID (%s): %r is not 32 hex chars - that is a unit id, not a key" % (label, key))
-    return key
+    """No ad unit. Adsterra and Monetag are stopped on GitHub Pages (main, 2026-12-26,
+    body of #233). The 2026-12-25 scareware overlay on mobile (3 of 5 loads) is why the
+    unit is gone, not paused: one safety warning on the domain takes all 34 sites down.
+    The caller keeps its %(ad)s placeholder empty, so the page has no empty box."""
+    return ""
 
 
 def article_ad():
-    """One banner inside the article, after the second paragraph. Labelled, never
-    above the headline and never inside a paragraph, and it hides itself when the
-    unit does not render so the reader never sees an empty box."""
-    return ""  # 2026-12-26 (main): Adsterra stopped on GitHub Pages - body of #233
-    # 2026-12-25: أدستيرا اتشالت من الموقع كله بعد scareware على الموبايل (٣/٥ تحميلات على ٣٩٠px:
-    # أوفرلاي «System Warning Detected» بيطلب تركيب تطبيق). النطاق فيه ٣٤ موقع، فتحذير أمان
-    # واحد من جوجل بيوقفهم كلهم. مفيش إعلان بيتولد من هنا لحد قرار جديد.
-    return ''
-    if DEMO_AD:
-        body = ('<div class="demo-ad demo-ad-box">\u0645\u0633\u0627\u062d\u0629 \u0625\u0639\u0644\u0627\u0646 300&#215;250'
-                '<br><small>\u0639\u0631\u0636 \u062a\u062c\u0631\u064a\u0628\u064a</small></div>')
-    else:
-        body = ("""<script type="text/javascript">
-    atOptions = {'key' : '%s', 'format' : 'iframe', 'height' : 250, 'width' : 300, 'params' : {}};
-  </script>
-  <script type="text/javascript" src="https://bauval.org/22/%s/invoke.js"></script>"""
-                % (ART_AD_KEY, ART_AD_KEY))
-    return ('  <aside class="ad-inline" aria-label="\u0625\u0639\u0644\u0627\u0646">\n'
-            '    <span class="adlabel">\u0625\u0639\u0644\u0627\u0646</span>\n'
-            '    <div class="adunit">%s</div>\n'
-            '  </aside>\n' % body)
+    """No in-article unit, same decision as ad_slot()."""
+    return ""
 
 
 def css_version():
