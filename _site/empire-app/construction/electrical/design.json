@@ -1,0 +1,434 @@
+{
+ "schema": "empire.elec.design/1",
+ "project": "demo-apt-150",
+ "title_ar": "مشروع تدريبي — شقة 150 م² (نموذجي، مش مشروع عميل)",
+ "computed_at": "2026-12-15T16:53:00+02:00",
+ "status": "design-stage — مش للتنفيذ",
+ "spaces": [
+  {
+   "id": "LIV",
+   "name": "معيشة",
+   "type": "living",
+   "area": 29.0,
+   "lux": 300,
+   "lights": 16,
+   "sockets": 6,
+   "switches": 2
+  },
+  {
+   "id": "DIN",
+   "name": "سفرة",
+   "type": "dining",
+   "area": 14.5,
+   "lux": 200,
+   "lights": 6,
+   "sockets": 4,
+   "switches": 1
+  },
+  {
+   "id": "KIT",
+   "name": "مطبخ",
+   "type": "kitchen",
+   "area": 12.43,
+   "lux": 300,
+   "lights": 7,
+   "sockets": 6,
+   "switches": 1
+  },
+  {
+   "id": "WC",
+   "name": "دورة مياه ضيوف",
+   "type": "wc",
+   "area": 3.62,
+   "lux": 150,
+   "lights": 1,
+   "sockets": 1,
+   "switches": 1
+  },
+  {
+   "id": "LAU",
+   "name": "غرفة غسيل",
+   "type": "laundry",
+   "area": 4.14,
+   "lux": 200,
+   "lights": 2,
+   "sockets": 3,
+   "switches": 1
+  },
+  {
+   "id": "ENT",
+   "name": "مدخل",
+   "type": "entrance",
+   "area": 1.77,
+   "lux": 100,
+   "lights": 1,
+   "sockets": 1,
+   "switches": 1
+  },
+  {
+   "id": "MST",
+   "name": "غرفة نوم رئيسية",
+   "type": "bedroom",
+   "area": 18.0,
+   "lux": 150,
+   "lights": 5,
+   "sockets": 4,
+   "switches": 2
+  },
+  {
+   "id": "BED2",
+   "name": "غرفة نوم 2",
+   "type": "bedroom",
+   "area": 14.0,
+   "lux": 150,
+   "lights": 4,
+   "sockets": 4,
+   "switches": 1
+  },
+  {
+   "id": "BED3",
+   "name": "غرفة نوم 3",
+   "type": "bedroom",
+   "area": 12.0,
+   "lux": 150,
+   "lights": 4,
+   "sockets": 4,
+   "switches": 1
+  },
+  {
+   "id": "BTH1",
+   "name": "حمام 1",
+   "type": "bathroom",
+   "area": 6.0,
+   "lux": 200,
+   "lights": 3,
+   "sockets": 2,
+   "switches": 1
+  },
+  {
+   "id": "BTH2",
+   "name": "حمام 2",
+   "type": "bathroom",
+   "area": 5.0,
+   "lux": 200,
+   "lights": 2,
+   "sockets": 2,
+   "switches": 1
+  },
+  {
+   "id": "COR",
+   "name": "طرقة",
+   "type": "corridor",
+   "area": 12.0,
+   "lux": 100,
+   "lights": 3,
+   "sockets": 2,
+   "switches": 1
+  },
+  {
+   "id": "BAL",
+   "name": "بلكونة",
+   "type": "balcony",
+   "area": 10.0,
+   "lux": 100,
+   "lights": 2,
+   "sockets": 1,
+   "switches": 1
+  },
+  {
+   "id": "TER",
+   "name": "تراس",
+   "type": "terrace",
+   "area": 8.0,
+   "lux": 100,
+   "lights": 2,
+   "sockets": 1,
+   "switches": 1
+  }
+ ],
+ "totals": {
+  "lights": 58,
+  "sockets": 41,
+  "switches": 16,
+  "circuits": 21,
+  "area": 150.46
+ },
+ "circuits": [
+  {
+   "desc": "إنارة — معيشة",
+   "kind": "lighting",
+   "points": 16,
+   "va": 213.3,
+   "ib": 0.97,
+   "breaker": 10,
+   "cable": 1.5,
+   "length": 18.4,
+   "vd": 0.24
+  },
+  {
+   "desc": "إنارة — سفرة",
+   "kind": "lighting",
+   "points": 6,
+   "va": 80.0,
+   "ib": 0.36,
+   "breaker": 10,
+   "cable": 1.5,
+   "length": 13.4,
+   "vd": 0.07
+  },
+  {
+   "desc": "إنارة — مطبخ · دورة مياه ضيوف · غرفة غسيل · مدخل",
+   "kind": "lighting",
+   "points": 11,
+   "va": 146.7,
+   "ib": 0.67,
+   "breaker": 10,
+   "cable": 1.5,
+   "length": 27.4,
+   "vd": 0.25
+  },
+  {
+   "desc": "إنارة — غرفة نوم رئيسية · غرفة نوم 2",
+   "kind": "lighting",
+   "points": 9,
+   "va": 120.0,
+   "ib": 0.55,
+   "breaker": 10,
+   "cable": 1.5,
+   "length": 36.8,
+   "vd": 0.27
+  },
+  {
+   "desc": "إنارة — غرفة نوم 3 · حمام 1 · حمام 2 · طرقة",
+   "kind": "lighting",
+   "points": 12,
+   "va": 160.0,
+   "ib": 0.73,
+   "breaker": 10,
+   "cable": 1.5,
+   "length": 48.6,
+   "vd": 0.48
+  },
+  {
+   "desc": "إنارة — بلكونة · تراس",
+   "kind": "lighting",
+   "points": 4,
+   "va": 53.3,
+   "ib": 0.24,
+   "breaker": 10,
+   "cable": 1.5,
+   "length": 15.8,
+   "vd": 0.05
+  },
+  {
+   "desc": "برايز — معيشة",
+   "kind": "socket",
+   "points": 6,
+   "va": 1200,
+   "ib": 5.45,
+   "breaker": 16,
+   "cable": 2.5,
+   "length": 18.4,
+   "vd": 0.82
+  },
+  {
+   "desc": "برايز — سفرة",
+   "kind": "socket",
+   "points": 4,
+   "va": 800,
+   "ib": 3.64,
+   "breaker": 16,
+   "cable": 2.5,
+   "length": 13.4,
+   "vd": 0.4
+  },
+  {
+   "desc": "برايز — مطبخ · دورة مياه ضيوف",
+   "kind": "socket",
+   "points": 7,
+   "va": 1400,
+   "ib": 6.36,
+   "breaker": 16,
+   "cable": 2.5,
+   "length": 16.9,
+   "vd": 0.88
+  },
+  {
+   "desc": "برايز — غرفة غسيل · مدخل · غرفة نوم رئيسية",
+   "kind": "socket",
+   "points": 8,
+   "va": 1600,
+   "ib": 7.27,
+   "breaker": 16,
+   "cable": 2.5,
+   "length": 31.4,
+   "vd": 1.87
+  },
+  {
+   "desc": "برايز — غرفة نوم 2 · غرفة نوم 3",
+   "kind": "socket",
+   "points": 8,
+   "va": 1600,
+   "ib": 7.27,
+   "breaker": 16,
+   "cable": 2.5,
+   "length": 31.7,
+   "vd": 1.89
+  },
+  {
+   "desc": "برايز — حمام 1 · حمام 2 · طرقة · بلكونة · تراس",
+   "kind": "socket",
+   "points": 8,
+   "va": 1600,
+   "ib": 7.27,
+   "breaker": 16,
+   "cable": 2.5,
+   "length": 48.6,
+   "vd": 2.89
+  },
+  {
+   "desc": "مخصص — تكييف معيشة",
+   "kind": "dedicated",
+   "points": 1,
+   "va": 1800,
+   "ib": 8.18,
+   "breaker": 16,
+   "cable": 2.5,
+   "length": 14,
+   "vd": 0.94
+  },
+  {
+   "desc": "مخصص — تكييف غرفة رئيسية",
+   "kind": "dedicated",
+   "points": 1,
+   "va": 1800,
+   "ib": 8.18,
+   "breaker": 16,
+   "cable": 2.5,
+   "length": 14,
+   "vd": 0.94
+  },
+  {
+   "desc": "مخصص — تكييف غرفة 2",
+   "kind": "dedicated",
+   "points": 1,
+   "va": 1200,
+   "ib": 5.45,
+   "breaker": 16,
+   "cable": 2.5,
+   "length": 14,
+   "vd": 0.62
+  },
+  {
+   "desc": "مخصص — سخان كهربائي 1",
+   "kind": "dedicated",
+   "points": 1,
+   "va": 2000,
+   "ib": 9.09,
+   "breaker": 16,
+   "cable": 2.5,
+   "length": 14,
+   "vd": 1.04
+  },
+  {
+   "desc": "مخصص — سخان كهربائي 2",
+   "kind": "dedicated",
+   "points": 1,
+   "va": 2000,
+   "ib": 9.09,
+   "breaker": 16,
+   "cable": 2.5,
+   "length": 14,
+   "vd": 1.04
+  },
+  {
+   "desc": "مخصص — بوتاجاز كهربائي 4.4 ك.و",
+   "kind": "dedicated",
+   "points": 1,
+   "va": 4400,
+   "ib": 20.0,
+   "breaker": 20,
+   "cable": 2.5,
+   "length": 14,
+   "vd": 2.29
+  },
+  {
+   "desc": "مخصص — غسالة",
+   "kind": "dedicated",
+   "points": 1,
+   "va": 2000,
+   "ib": 9.09,
+   "breaker": 16,
+   "cable": 2.5,
+   "length": 14,
+   "vd": 1.04
+  },
+  {
+   "desc": "مخصص — ثلاجة",
+   "kind": "dedicated",
+   "points": 1,
+   "va": 300,
+   "ib": 1.36,
+   "breaker": 16,
+   "cable": 2.5,
+   "length": 14,
+   "vd": 0.16
+  },
+  {
+   "desc": "مخصص — ميكروويف",
+   "kind": "dedicated",
+   "points": 1,
+   "va": 1200,
+   "ib": 5.45,
+   "breaker": 16,
+   "cable": 2.5,
+   "length": 14,
+   "vd": 0.62
+  }
+ ],
+ "demand": {
+  "lighting": 510,
+  "sockets": 4240,
+  "motors": 2700,
+  "heaters": 2000,
+  "cooking": 2420,
+  "fixed": 1500,
+  "total": 13370,
+  "original_total": 17970,
+  "original_ib": 81.7,
+  "load_management": [
+   "تعاقب بين التكييفات: أقصى اتنين شغالين في نفس الوقت",
+   "قاطع تعاقب بين السخانين والغسالة: واحد شغال في نفس الوقت"
+  ],
+  "connected": 25673,
+  "va_per_m2": 170.6
+ },
+ "incoming": {
+  "ib": 60.8,
+  "breaker": 63,
+  "cable": 16.0,
+  "vd": 0.93,
+  "supply_flag": "النسخة الأصلية 81.7 A محتاجة 3 أطوار أو تخفيض حمل"
+ },
+ "boq": {
+  "cable_m": {
+   "1.5": 160.4,
+   "2.5": 286.4
+  },
+  "breakers": {
+   "10": 6,
+   "16": 14,
+   "20": 1
+  },
+  "panel": 1,
+  "rcd": 6
+ },
+ "rate_check": {
+  "area": 150.46,
+  "low": 67,
+  "high": 133,
+  "total_low": 10081,
+  "total_high": 20011,
+  "source": "BOQ_priced r8 · kaydc-eg.com أغسطس 2026"
+ }
+}

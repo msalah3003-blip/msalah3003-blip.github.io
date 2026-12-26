@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="theme-color" content="#0f2a22">
+<title>مدخلات المشروع — لوحة الرسم · المنشآت</title>
+<meta name="description" content="لوحة رسم مدخلات المشروع: الرسمة بتتحفظ على الجهاز تلقائيًا، والتصدير بيطلع معطيات المشروع والرسمة وDXF.">
+<link rel="alternate" hreflang="ar" href="https://msalah3003-blip.github.io/empire-app/construction/canvas/index.html">
+<link rel="alternate" hreflang="x-default" href="https://msalah3003-blip.github.io/empire-app/construction/canvas/index.html">
+<link rel="stylesheet" href="app.css">
+<script>if(/[?&]fs=1/.test(location.search))document.documentElement.className=(document.documentElement.className+" fs").trim();</script>
+<style>
+.fs .ow-lang{display:none!important}.fs #brand{display:none!important}
+/* 2.7.0: شريط الأدوات صفين — كل الـ19 أداة ظاهرة من غير تمرير أفقي (موبايل فقط) */
+@media (max-width:899px){
+#tools{display:grid;grid-template-columns:repeat(10,1fr);gap:4px;padding:6px;overflow:visible}
+.tool{min-width:0;width:100%;padding:4px 2px;gap:0}
+.tool .ic{font-size:14px;line-height:1.15}
+.tool .lb{font-size:8px;line-height:1.15;white-space:normal;text-align:center}
+}
+</style>
+
+
+
+<meta property="og:image" content="https://msalah3003-blip.github.io/assets/brand/social-card-1200x630.png"/>
+<meta property="og:image:width" content="1200"/><meta property="og:image:height" content="630"/>
+<meta property="og:title" content="مدخلات المشروع — لوحة الرسم · المنشآت"/>
+<meta name="twitter:card" content="summary_large_image"/></head>
+<body>
+
+<header id="top">
+  <button id="btnMenu" class="iconbtn" aria-label="القائمة">☰</button>
+  <div id="brand"><h1 style="margin:0;font:inherit;font-size:inherit;display:inline"> <b>مدخلات المشروع</b> <span>لوحة الرسم</span></h1></div>
+  <div id="areaChip"></div>
+  <button id="btnUndo" class="iconbtn" aria-label="تراجع">↶</button>
+  <button id="btnRedo" class="iconbtn" aria-label="إعادة">↷</button>
+</header>
+
+<div id="stage">
+  <canvas id="cv"></canvas>
+  <div id="calLayer" style="position:absolute;inset:0;z-index:4;display:none;cursor:crosshair"></div>
+  <div id="prompt"></div>
+  <div id="hud">
+    <span id="coord" dir="ltr">0.00 , 0.00</span>
+    <span id="zoom" dir="ltr">1:100</span>
+  </div>
+  <div id="zoombar">
+    <button id="btnZoomIn" class="zbtn" aria-label="تكبير">+</button>
+    <button id="btnZoomOut" class="zbtn" aria-label="تصغير">−</button>
+    <button id="btnZoomFit" class="zbtn" aria-label="ملاءمة">⤢</button>
+  </div>
+  <div id="numeric">
+    <span id="numLabel" class="numlabel"></span>
+    <span id="numLenWrap" class="numfield"><input id="numLen" dir="ltr" inputmode="decimal" placeholder="م"><i>م</i></span>
+    <span id="numAngleWrap" class="numfield"><input id="numAngle" dir="ltr" inputmode="decimal" placeholder="°"><i>°</i></span>
+    <button id="numApply" class="btn small">تثبيت</button>
+  </div>
+  <div id="sideSheet" class="sidebar">
+    <span id="sideTitle" class="sbtitle">الضلع</span>
+    <label class="sbfield">طول<input id="sideLen" dir="ltr" inputmode="decimal"></label>
+    <label class="sbfield">اتجاه<input id="sideAngle" dir="ltr" inputmode="decimal"></label>
+    <button id="sideApply" class="sbbtn">طبّق</button>
+    <button id="sideClose" class="sbclose" aria-label="إغلاق">✕</button>
+  </div>
+  <div id="toast"></div>
+</div>
+
+<nav id="tools" aria-label="أدوات الرسم"></nav>
+
+
+<section data-ow-sub="end" class="ow-subscribe" dir="rtl" style="margin:44px 0;padding:38px 26px 34px;background:#14161A;border:1px solid rgba(255,255,255,.16);border-radius:20px;text-align:center;box-shadow:0 12px 34px rgba(0,0,0,.28)"><p style="margin:0 0 12px;font-size:15px;font-weight:800;letter-spacing:1px;color:#F5C451">قناة على يوتيوب</p><p style="margin:0 0 14px;font-size:34px;line-height:1.25;font-weight:900;color:#fff" data-ow-sub-name>علوم بسيطة</p><p style="margin:0 0 26px;font-size:19px;line-height:1.75;color:#E8EEF2">قناة من قنواتنا على يوتيوب، بتتغير كل زيارة.</p><p style="margin:0"><a data-ow-sub-rand href="/go/sub/ulumbasitascience/" target="_blank" rel="noopener" style="display:block;max-width:620px;margin:0 auto;background:#E02B20;color:#fff;font-size:21px;font-weight:900;padding:20px 26px;border-radius:14px;text-decoration:none;box-shadow:0 6px 18px rgba(224,43,32,.45)">اشترك في القناة على يوتيوب</a></p></section>
+<footer id="bar">
+  <button id="snapToggle" class="tog on">سناب</button>
+  <button id="orthoToggle" class="tog">أورثو</button>
+  <button id="gridToggle" class="tog on">شبكة</button>
+  <button id="btnFinish" class="tog finish" style="display:none">إنهاء الشكل</button>
+<a href="/disclosure/">إفصاح العمولة</a> </footer>
+
+<!-- text / level entry -->
+<div id="textSheet" class="sheet small">
+  <h3 id="textTitle">نص</h3>
+  <input id="textInput" dir="auto">
+  <div class="row">
+    <button id="textOk" class="btn">تم</button>
+    <button id="textCancel" class="btn ghost">إلغاء</button>
+  </div>
+</div>
+
+<!-- main sheet -->
+<div id="sheetMain" class="sheet">
+  <div class="sheethead">
+    <b>المشروع</b>
+    <button id="btnSheetClose" class="iconbtn" aria-label="إغلاق">✕</button>
+  </div>
+  <div class="tabs">
+    <button class="tab on" data-tab="proj">المشروع</button>
+    <button class="tab" data-tab="export">التصدير</button>
+    <button class="tab" data-tab="layers">الطبقات</button>
+    <button class="tab" data-tab="intake">المدخلات</button>
+    <button class="tab" data-tab="help">مساعدة</button>
+  </div>
+  <div class="sheetbody">
+
+    <section class="tabpane on" data-pane="proj">
+      <label class="field"><span>اسم المشروع</span><input id="fName" dir="auto"></label>
+      <label class="field"><span>مقياس الرسم (1:)</span><input id="fScale" dir="ltr" inputmode="numeric" value="100"></label>
+      <label class="field"><span>زاوية الشمال (من أعلى الشاشة، مع عقارب الساعة)</span><input id="fNorth" dir="ltr" inputmode="decimal" value="0"></label>
+      <label class="field"><span>عرض الطريق (م)</span><input id="fRoadWidth" dir="ltr" inputmode="decimal" value="6"></label>
+      <label class="field"><span>مسافة الإزاحة (م)</span><input id="fOffset" dir="ltr" inputmode="decimal" value="1.00"></label>
+      <label class="field"><span>ارتفاع النص (م)</span><input id="fTextH" dir="ltr" inputmode="decimal" value="0.35"></label>
+      <label class="field"><span>تباعد التظليل (م)</span><input id="fHatch" dir="ltr" inputmode="decimal" value="0.6"></label>
+      <div class="row">
+        <button id="btnNewDoc" class="btn ghost">رسمة جديدة</button>
+        <label class="btn ghost file">افتح رسمة JSON<input id="fileImport" type="file" accept=".json" hidden></label>
+      </div>
+      <p class="hint">الرسمة بتتحفظ على الجهاز تلقائيًا. التصدير بيطلع ملفات: معطيات المشروع، الرسمة، وDXF.</p>
+<section data-ow-sub="intro" class="ow-subscribe" dir="rtl" style="margin:44px 0;padding:38px 26px 34px;background:#14161A;border:1px solid rgba(255,255,255,.16);border-radius:20px;text-align:center;box-shadow:0 12px 34px rgba(0,0,0,.28)"><p style="margin:0 0 12px;font-size:15px;font-weight:800;letter-spacing:1px;color:#F5C451">قناة على يوتيوب</p><p style="margin:0 0 14px;font-size:34px;line-height:1.25;font-weight:900;color:#fff" data-ow-sub-name>علوم بسيطة</p><p style="margin:0 0 26px;font-size:19px;line-height:1.75;color:#E8EEF2">قناة من قنواتنا على يوتيوب، بتتغير كل زيارة.</p><p style="margin:0"><a data-ow-sub-rand href="/go/sub/ulumbasitascience/" target="_blank" rel="noopener" style="display:block;max-width:620px;margin:0 auto;background:#E02B20;color:#fff;font-size:21px;font-weight:900;padding:20px 26px;border-radius:14px;text-decoration:none;box-shadow:0 6px 18px rgba(224,43,32,.45)">اشترك في القناة على يوتيوب</a></p></section>
+
+    </section>
+
+    <section class="tabpane" data-pane="export">
+      <p class="hint">المعطيات بتتولد من الرسمة نفسها، وكل حقل معاه مصدره وحالته (مرسوم / محسوب / مفقود).</p>
+      <div class="row">
+        <button id="btnExportInputs" class="btn">معطيات المشروع JSON</button>
+        <button id="btnExportDrawing" class="btn ghost">الرسمة JSON</button>
+        <button id="btnExportDxf" class="btn ghost">DXF</button>
+      </div>
+      <button id="btnCopyInputs" class="btn ghost">انسخ معطيات المشروع</button>
+      <h4>ملخص اللي هيتصدّر</h4>
+      <pre id="exportPreview" dir="ltr"></pre>
+    </section>
+
+    <section class="tabpane" data-pane="layers">
+      <div id="layersPane"></div>
+    </section>
+
+    <section class="tabpane" data-pane="intake">
+      <div class="card small" id="underCard">
+      <b>صورة أو سكرين شوت تحت الرسم</b>
+      <p class="hint">ارفع صورة الورقة أو السكرين شوت، وبعدين عاير المقاس من نقطتين تعرف المسافة الحقيقية بينهم. الصورة بتتحط <b>تحت</b> الرسم كمرجع — مش بتتحول لأرقام، وكل قياس بييجي من الرسم اللي فوقها.</p>
+      <label class="btn ghost file wide">أضف صورة<input id="underFile" type="file" accept="image/*" hidden></label>
+      <div id="underList"></div>
+      <div id="nativeState" style="margin-top:8px;padding:8px;border:1px dashed var(--line);border-radius:10px;font-size:11.5px;line-height:1.7">حالة الجهاز: <b id="nativeStateText">مفيش طبقة جهاز متصلة (بتشتغل في المتصفح)</b></div>
+      <div style="margin-top:10px;padding-top:8px;border-top:1px solid var(--line)">
+        <b style="font-size:13px">صفحة PDF تحت الرسم</b>
+        <p class="hint">اختار ملف PDF ورقم الصفحة — الصفحة بتترسم وبتتحط تحت الرسم زي الصورة، وبتتعاير بنفس الطريقة. رقم الصفحة بيتسجل مع الطبقة.</p>
+        <div class="row">
+          <label class="btn ghost file" style="flex:1">اختار PDF<input id="pdfFile" type="file" accept="application/pdf" hidden></label>
+          <label class="field" style="width:90px;margin:0"><span>صفحة</span><input id="pdfPage" dir="ltr" inputmode="numeric" value="1"></label>
+          <button class="btn" id="pdfAdd" type="button">أضف الصفحة</button>
+        </div>
+        <div id="pdfMsg" class="hint"></div>
+      </div>
+      <div id="underCalib" style="display:none;margin-top:8px">
+        <div class="kv"><span>اضغط نقطتين على الصورة</span><span id="calCount">0 / 2</span></div>
+        <label class="field"><span>المسافة الحقيقية بين النقطتين (م)</span><input id="calDist" dir="ltr" inputmode="decimal"></label>
+        <div class="row"><button class="btn" id="calApply" type="button">عاير الصورة</button><button class="btn ghost" id="calCancel" type="button">إلغاء</button></div>
+      </div>
+    </div>
+      <div id="intakePane"></div>
+      <label class="btn ghost file wide">ارفع ملف (DXF / DWG / PDF / DOCX / XLSX / CSV / صورة)<input id="intakeFile" type="file" hidden></label>
+    </section>
+
+    <section class="tabpane" data-pane="help">
+      <h4>إيه اللي بيشتغل دلوقتي</h4>
+      <ul>
+        <li>حدود الأرض، خطوط، متعدد، مستطيل، دائرة، قوس (3 نقاط).</li>
+        <li>إزاحة، تشذيب (خطوط ومتعددات)، بُعد خطي وزاوي، نص، منسوب، تظليل، سهم شمال.</li>
+        <li>سناب: نهايات، منتصفات، تقاطعات، شبكة. أورثو، شبكة، تراجع/إعادة، زوم وسحب بإصبعين.</li>
+        <li>إدخال رقمي: طول + اتجاه بالدرجات من الشمال، بدل الرسم بالإصبع.</li>
+        <li><b>تعديل بعد الرسم</b>: أداة «تحديد» بتطلع مربعات على الرؤوس — اسحب أي رأس، اسحب النقطة الوسطى عشان تضيف رأس،
+          واضغط على أي ضلع عشان تكتب طوله واتجاهه بالأرقام.</li>
+        <li>طبقات: أرض، طريق، مبانى، مناسيب، خطوط، أبعاد، تظليل — بإظهار/إخفاء.</li>
+        <li>تصدير معطيات المشروع (JSON) + الرسمة (JSON) + DXF.</li>
+      </ul>
+      <h4>إيه اللي لسه</h4>
+      <ul>
+        <li>قراءة الملفات والصور والخرايط (شوف تبويب المدخلات).</li>
+        <li>طباعة ومقياس طباعة حقيقي، وقراءة الملفات (DXF بعد كده الصور).</li>
+        <li>تشذيب الدواير والأقواس.</li>
+      </ul>
+      <p class="hint">القياسات كلها بالمتر. المساحة محسوبة من الشكل (shoelace) — مش من مستند.</p>
+    </section>
+
+  </div>
+</div>
+
+<script src="pdfjs/pdf.min.js"></script>
+<script src="js/geom.js"></script>
+<script src="js/model.js"></script>
+<script src="js/render.js"></script>
+<script src="js/exporters.js"></script>
+<script src="js/dxf.js"></script>
+<script src="js/tools.js"></script>
+<script src="js/app.js"></script>
+<script src="js/intake.js"></script>
+<script src="/ow-rand.js" defer></script>
+<script src="/ow-rand.js" defer></script>
+<script data-goatcounter="https://alasrkol-daqiqa.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+
+<div class="ad-slot a" data-ad-slot="a" style="margin:18px 0;text-align:center;overflow:hidden;min-height:90px"><script>atOptions = { 'key' : '8ea432186d9eb9fa57b73ae557cb0fe2', 'format' : 'iframe', 'height' : 90, 'width' : 728, 'params' : {} };</script><script data-cfasync="false" src="https://bauval.org/22/8ea432186d9eb9fa57b73ae557cb0fe2"></script></div><div class="ad-slot b" data-ad-slot="b" style="margin:18px 0;text-align:center;overflow:hidden;min-height:250px"><script>atOptions = { 'key' : '8447dd9fe112fc63f9d6cfebd56a6566', 'format' : 'iframe', 'height' : 250, 'width' : 300, 'params' : {} };</script><script data-cfasync="false" src="https://bauval.org/22/8447dd9fe112fc63f9d6cfebd56a6566"></script></div><div class="ad-slot a" data-ad-slot="a" style="margin:18px 0;text-align:center;overflow:hidden;min-height:90px"><script>atOptions = { 'key' : '8ea432186d9eb9fa57b73ae557cb0fe2', 'format' : 'iframe', 'height' : 90, 'width' : 728, 'params' : {} };</script><script data-cfasync="false" src="https://bauval.org/22/8ea432186d9eb9fa57b73ae557cb0fe2"></script></div>
+</body>
+</html>

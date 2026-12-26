@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>حساب الحمل والقاطع: من الواط إلى الأمبير</title>
+<meta name="description" content="طريقة عملية لحساب الحمل الكهربائي واختيار القاطع ومقطع الكابل: الأمبير، معامل القدرة، هبوط الجهد، والتنسيق بين القاطع والكابل.">
+<link rel="canonical" href="https://msalah3003-blip.github.io/electrical-systems/load-and-breaker.html">
+<style>
+body{font-family:system-ui,"Segoe UI",Tahoma,sans-serif;line-height:1.9;max-width:760px;margin:0 auto;padding:24px;color:#1a1a1a}
+h1{font-size:1.7rem;line-height:1.4}h2{font-size:1.2rem;margin-top:2rem}
+code{background:#f4f4f4;padding:2px 6px;border-radius:4px}a{color:#0b5cad}
+table{border-collapse:collapse;width:100%;margin:1rem 0}td,th{border:1px solid #ddd;padding:6px 8px;text-align:right}
+</style>
+
+
+
+<meta property="og:image" content="https://msalah3003-blip.github.io/assets/brand/social-card-1200x630.png"/>
+<meta property="og:image:width" content="1200"/><meta property="og:image:height" content="630"/>
+<meta property="og:title" content="حساب الحمل والقاطع: من الواط إلى الأمبير"/>
+<meta name="twitter:card" content="summary_large_image"/></head>
+<body>
+<p><a href="index.html">← الكهرباء والتيار الخفيف</a></p>
+<h1>حساب الحمل والقاطع: من الواط إلى الأمبير</h1>
+
+<p>أكثر خطأ متكرر في التمديدات ليس في الكابل نفسه، بل في <strong>الترتيب</strong>: يُشترى الكابل أولًا ثم يُختار القاطع على مقاسه. الصح أن يُحسب الحمل أولًا، ثم الكابل، ثم القاطع الذي يحمي الكابل. الترتيب المقلوب بيخلّي القاطع بيحمي نفسه، والكابل بيحمي الحمل، ومحدش فيهم بيحمي التاني.</p>
+<section data-ow-sub="intro" class="ow-subscribe" dir="rtl" style="margin:44px 0;padding:38px 26px 34px;background:#263238;border:1px solid rgba(255,255,255,.16);border-radius:20px;text-align:center;box-shadow:0 12px 34px rgba(0,0,0,.28)"><p style="margin:0 0 12px;font-size:15px;font-weight:800;letter-spacing:1px;color:#B0BEC5">قناة على يوتيوب</p><p style="margin:0 0 14px;font-size:34px;line-height:1.25;font-weight:900;color:#fff">هندسة وعمارة</p><p style="margin:0 0 26px;font-size:19px;line-height:1.75;color:#E8EEF2">الهندسة اللي وراء المباني والمنشآت.</p><p style="margin:0"><a href="https://www.youtube.com/channel/UCUljN7NrnkK9OjHUHhxjj5Q?sub_confirmation=1" target="_blank" rel="noopener" style="display:block;max-width:620px;margin:0 auto;background:#E02B20;color:#fff;font-size:21px;font-weight:900;padding:20px 26px;border-radius:14px;text-decoration:none;box-shadow:0 6px 18px rgba(224,43,32,.45)">اشترك في القناة على يوتيوب</a></p></section>
+
+
+<h2>١) من الواط إلى الأمبير</h2>
+<p>لحمل أحادي الوجه:</p>
+<p><code>I = P / (V · cos φ)</code></p>
+<p>ولثلاثة أوجه:</p>
+<p><code>I = P / (√3 · V · cos φ)</code></p>
+<p>مثال مباشر: سخان ٣٠٠٠ واط على ٢٣٠ فولت بمعامل قدرة ١:</p>
+<p><strong>حسابنا: 3000 واط ÷ 230 فولت = 13.04 أمبير.</strong></p>
+<p>ونفس الحمل على محرك بمعامل قدرة ٠٫٨ بيسحب أكثر من كده بنسبة ٢٥٪، لأن التيار في المقام بيتقسم على ٠٫٨. <strong>إهمال معامل القدرة هو الفرق بين قاطع بيشتغل وقاطع بيفصل.</strong></p>
+
+<!-- AD SLOT 1 (بعد أول تلت المحتوى) — فاضي لحد ما zone id يجي من محمد -->
+<h2>٢) القاعدة اللي بتحكم الاختيار كله: IB ≤ In ≤ Iz</h2>
+<p>ده مش رأي هندسي، ده شرط تشغيل. دليل التمديدات الكهربائية بيصيغه كده: القاطع أو الفيوز بيشتغل صح لو تياره الاسمي أو تيار ضبطه <code>In</code> أكبر من أقصى تيار حمل <code>IB</code> وأقل من أقصى تيار مسموح للدائرة <code>Iz</code>، أي <code>IB ≤ In ≤ Iz</code>. وفيه شرط تانٍ: تيار الفصل التقليدي <code>I2</code> لازم يكون أقل من ١٫٤٥ × <code>Iz</code>، وزمن الفصل التقليدي ساعة أو ساعتين بحسب المواصفة المحلية. <a href="https://www.electrical-installation.org/enwiki/Practical_values_for_a_protective_scheme">الصياغة الكاملة للقاعدتين في دليل التمديدات</a>.</p>
+
+<p>الشرط التاني هو اللي بينسى. كتير بيتأكد إن القاطع أكبر من الحمل، وينسى إن القاطع لازم يفصل قبل ما الكابل يسخن، وده معناه إن <code>In</code> مربوط بسعة الكابل مش بحجم الحمل.</p>
+
+<h2>٣) <code>Iz</code> مش رقم الكتالوج</h2>
+<p>سعة الكابل في الكتالوج مقاسة على شروط مرجعية: درجة حرارة محيطة معينة، طريقة تركيب معينة، عدد دوائر معين. في الموقع الشروط دي بتتغير، فالسعة بتتصحح بمعاملات: <code>Iz = Ir × Pf</code> حيث <code>Pf</code> حاصل ضرب كل معاملات التصحيح (حرارة، تجميع، طريقة تركيب). <a href="https://www.ti-soft.com/en/support/help/electricaldesign/project/distribution/circuits/circuit-protection-checks/protection-against-overload">شرح الفحص في برنامج التصميم</a> بيوضح كمان إن قواطع IEC 60898 لو <code>In ≤ Iz</code> فشرط <code>I2 ≤ ١٫٤٥ Iz</code> بيتحقق تلقائيًا، لكن الفيوز لأ: المواصفة بتطلب إن ١٫٦ × <code>In</code> بيسيح الفيوز، فالشرط بيتحول لـ<code>In ≤ ٠٫٩ × Iz</code>.</p>
+<p>يعني نفس الكابل ونفس الحمل ممكن يحتاجوا قاطعًا أصغر لمجرد إن الكابل اتركب في مجرى مع كابلات تانية أو في مكان حرّاريًا أسوأ. المعاملات دي مش تفاصيل، هي الفرق بين تصميم شغال وتصميم بيقعد يفصل صيفًا.</p>
+
+<h2>٤) الحمل المستمر: قاعدة الـ١٢٥٪</h2>
+<p>الحمل المستمر (٣ ساعات أو أكتر) بيتعامل غير الحمل المتقطع. كود NEC في المادة 210.19(A)(1) بيطلب إن سعة الموصل ماتكونش أقل من مجموع الحمل غير المستمر + ١٢٥٪ من الحمل المستمر. والمقال الشارح بيورد مثالًا: حمل مستمر ٣٨ أمبير على دائرة فردية بيحتاج موصلًا سعته ١٫٢٥ × ٣٨ = ٤٧٫٥ أمبير على الأقل. <a href="https://eepower.com/technical-articles/national-electrical-code-basics-sizing-and-protecting-branch-circuit-conductors/">تفصيل المادة والمثال</a> بيوضح إن القاعدة بتحدد الحمل على الدائرة، مش سعة الموصل نفسه.</p>
+<p>وده بيرجّعنا لنفس نقطة البداية: لو حسبت الأمبير من الواط على أساس إن الحمل متقطع، هتختار قاطعًا وكابلًا أصغر من اللازم لدائرة شغالة ٨ ساعات في مصنع.</p>
+
+<h2>٥) قاطع ٨٠٪ ولا ١٠٠٪؟</h2>
+<p>في أمريكا الشمالية أغلب القواطع المقولبة (MCCB) مُصنَّفة ٨٠٪، يعني بتشتغل مستمرًا عند ٨٠٪ من تصنيفها الحراري فقط، وفيه نسخ مُصنَّفة ١٠٠٪ بتتكلف أكتر وبتحتاج شروط تركيب أضيق. <a href="https://literature.rockwellautomation.com/idc/groups/literature/documents/at/140g-at001_-en-p.pdf">ورقة اختيار القواطع ٨٠٪ أو ١٠٠٪</a> بتحيل لتعريف NEC في المادة 210.20(A) وبتشرح الفرق. النتيجة العملية: قاطع ١٠٠ أمبير مصنّف ٨٠٪ بيحمل ٨٠ أمبير مستمرة، والـ١٠٠٪ بيحمل ١٠٠. الفرق ٢٥٪ في الحمولة، وهو الفرق اللي بيحدد هل هتحتاج قاطعًا أكبر ولا لأ.</p>
+
+<h2>٦) الترتيب الصحيح للاختيار</h2>
+<table>
+<tr><th>الخطوة</th><th>المخرج</th></tr>
+<tr><td>١) احسب الحمل</td><td>تيار تصميم <code>IB</code> من الواط ومعامل القدرة</td></tr>
+<tr><td>٢) طبّق قاعدة الاستمرارية</td><td>١٢٥٪ على الحمل المستمر</td></tr>
+<tr><td>٣) اختر الكابل</td><td>سعة مصححة <code>Iz</code> أكبر من التيار</td></tr>
+<tr><td>٤) اختر القاطع</td><td><code>IB ≤ In ≤ Iz</code> مع تحقق <code>I2</code></td></tr>
+<tr><td>٥) راجع الانتقائية</td><td>القاطع الفرعي يفصل قبل الرئيسي</td></tr>
+</table>
+<p>الخطوة الخامسة هي اللي بتفرّق بين تصميم بيتحمّل تصميمًا. لو القاطع الرئيسي والقاطع الفرعي بنفس الحجم أو قريبين، أول عطل بيفصل الاتنين، وده مش خطأ في الحمل، ده خطأ في الاختيار.</p>
+
+<h2>٧) المواصفة اللي بتحيل عليها</h2>
+<p>لو التصميم على النظام البريطاني، الإصدار الحالي هو BS 7671:2018+A4:2026، وفترة الانتقال للإصدار السابق (A2:2022) انتهت في ١٥ أكتوبر ٢٠٢٦، ومعناها إن الإحالة ليه في المواصفات الجديدة بقت قديمة. <a href="https://electrical.theiet.org/bs-7671-18th-edition-wiring-regulations/">صفحة معهد الهندسة والتكنولوجيا عن الإصدار الحالي</a> بتوضح التواريخ دي. المرجع نفسه بيتكرر في أي مستند تعاقدي، فلو المواصفة مكتوبة على إصدار سابق، ده بند يستحق ملاحظة مكتوبة قبل التنفيذ مش بعده.</p>
+
+
+<h2>٨) مثال محسوب كامل: سخان ٣٠٠٠ واط في مطبخ</h2>
+<p>الخطوات بالترتيب على دائرة أحادية الوجه، كابل نحاس في مجرى مع كابلين آخرين، حرارة محيطة أعلى من المرجعية:</p>
+<ul>
+<li>التيار: ٣٠٠٠ واط ÷ ٢٣٠ فولت = ١٣٫٠٤ أمبير، وده <code>IB</code>.</li>
+<li>الحمل مستمر ساعات طويلة في مطبخ، فالقاعدة ١٢٥٪: ١٣٫٠٤ × ١٫٢٥ = ١٦٫٣ أمبير.</li>
+<li>كابل ٢٫٥ مم² سعته المرجعية حوالي ٢٤ أمبير، وبعد معامل حرارة وتجميع بيتحول لحوالي ١٧٫٥ أمبير، وده <code>Iz</code>.</li>
+<li>القاطع: <code>IB ≤ In ≤ Iz</code> يعني ١٦٫٣ ≤ <code>In</code> ≤ ١٧٫٥، فالمقاس المتاح ١٦ أمبير يقع تحت الحمل المستمر، والـ٢٠ أمبير فوق سعة الكابل. الحل هنا مش قاطع أكبر، الحل كابل أكبر.</li>
+</ul>
+<p><strong>حسابنا: 3000 واط × 1.25 ÷ 230 فولت = 16.3 أمبير.</strong></p>
+<p>المثال ده بيوضح إن القاطع مش بيتكبر لما الحمل يكبر، الكابل هو اللي بيتكبر. أي محاولة لعلاج المشكلة بقاطع أكبر بتخلّي الكابل هو اللي يفصل، والكابل مش بيفصل بأمان، بيسخن.</p>
+
+<h2>٩) مقاسات القواطع المتاحة والخطأ الشائع في الاختيار</h2>
+<p>المقاسات القياسية اللي بتلاقيها في السوق عادة: ٦ و١٠ و١٦ و٢٠ و٢٥ و٣٢ و٤٠ و٥٠ و٦٣ و٨٠ و١٠٠ أمبير. الخطأ الشائع إن الاختيار بيبدأ من أقرب مقاس فوق الحمل، والصح إنه يبدأ من أقرب مقاس فوق الحمل <em>وتحت سعة الكابل المصححة</em>. لو النافذة بين الرقمين مقفولة، يبقى الحمل والكابل مش متوافقين من الأساس، وده قرار تصميم مش قرار شراء.</p>
+<p>وفي القواطع القابلة للضبط (MCCB)، الرقم المطبوع على القاطع مش هو تيار الضبط. الضبط هو اللي بيدخل في معادلة <code>IB ≤ In ≤ Iz</code>، وكتير من لجان الاستلام بتقرأ الرقم المطبوع وتعتبره الضبط، والفارق بينهم ممكن يبقى ٢٠٪ من الحماية.</p>
+<section data-ow-sub="mid" class="ow-subscribe" dir="rtl" style="margin:44px 0;padding:38px 26px 34px;background:#263238;border:1px solid rgba(255,255,255,.16);border-radius:20px;text-align:center;box-shadow:0 12px 34px rgba(0,0,0,.28)"><p style="margin:0 0 12px;font-size:15px;font-weight:800;letter-spacing:1px;color:#B0BEC5">قناة على يوتيوب</p><p style="margin:0 0 14px;font-size:34px;line-height:1.25;font-weight:900;color:#fff">هندسة وعمارة</p><p style="margin:0 0 26px;font-size:19px;line-height:1.75;color:#E8EEF2">الهندسة اللي وراء المباني والمنشآت.</p><p style="margin:0"><a href="https://www.youtube.com/channel/UCUljN7NrnkK9OjHUHhxjj5Q?sub_confirmation=1" target="_blank" rel="noopener" style="display:block;max-width:620px;margin:0 auto;background:#E02B20;color:#fff;font-size:21px;font-weight:900;padding:20px 26px;border-radius:14px;text-decoration:none;box-shadow:0 6px 18px rgba(224,43,32,.45)">اشترك في القناة على يوتيوب</a></p></section>
+
+
+
+<h2>١٠) الانتقائية: القاطع اللي بيفصل الأول</h2>
+<p>الانتقائية معناها إن العطل يفصل أقرب قاطع ليه، مش القاطع الرئيسي. لو لوحة فيها قاطع رئيسي ٦٣ أمبير وخمس دوائر ١٦ أمبير، عطل في دائرة واحدة لازم يفصل قاطعها ١٦ بس. لو القاطع الرئيسي فصل معاه، يبقى فيه مشكلة في التنسيق، وده بيحصل في ثلاث حالات:</p>
+<ul>
+<li>الفرق بين تيارات الفصل مش كافي: قاطعان متتاليان بفرق مقاس صغير بيفصلوا مع بعض في العطل الكبير.</li>
+<li>زمن الفصل واحد: قواطع من نفس العائلة بنفس منحنى الفصل، فالزمن مش بيفرّق بينهم.</li>
+<li>القاطع الرئيسي مش متأخر زمنيًا: في الأنظمة اللي بتعتمد على التأخير الزمني، لو الإعداد مش مضبوط، الفرق بيساوي صفرًا.</li>
+</ul>
+<p>الحل في التصميم مش في الموقع: تختار منحنى فصل مختلف للرئيسي، أو تختار مقاسين بفرق كافي، أو تستخدم قاطعًا قابلًا للضبط بإعداد زمني. ولما يبقى النظام فيه أكثر من لوحة، الاختيار بيتكرر على كل مستوى، ولازم يتوثّق في جدول تنسيق واحد للمشروع. الجدول ده هو اللي بيتسلّم للجانب اللي بيستلم، مش المخططات وحدها.</p>
+<p>وأخيرًا: القاطع بيحمي الكابل، والكابل بيحمي الحمل. أي تعديل في أي طرف من الثلاثة لازم يمر على الجدول ده. التعديل الشائع في الموقع هو تغيير قاطع بمقاس أكبر لأن «الحمل بيفصل»، والنتيجة إن الكابل بقى غير محمي، والفرق مش بيظهر إلا في حريق أو في استلام.</p>
+
+<figure><img src="load-and-breaker-fig.svg" alt="بطاقة حساب بأرقام المقال: 3000 واط ÷ 230 فولت = 13" width="720" height="auto" loading="lazy"><figcaption>حسابنا بأرقام المقال.</figcaption></figure>
+<h2>الخلاصة</h2>
+<ul>
+<li>احسب التيار من الواط ومعامل القدرة، وابدأ بالقاطع من سعة الكابل لا من حجم الحمل.</li>
+<li>تحقق من <code>IB ≤ In ≤ Iz</code> ومن <code>I2 ≤ ١٫٤٥ Iz</code>، مش الأول بس.</li>
+<li>صحّح سعة الكابل بمعاملات الحرارة والتجميع قبل ما تختار القاطع.</li>
+<li>طبّق ١٢٥٪ على الحمل المستمر، واعرف تصنيف القاطع ٨٠٪ ولا ١٠٠٪.</li>
+<li>راجع الانتقائية بين القواطع، وسجّل إصدار المواصفة اللي صممت عليه.</li>
+</ul>
+<p>نفس المنطق بتاع «الوحدة اللي بتشتريها غير الوحدة اللي بتحسبها» موجود في الحديد كمان: <a href="../technical-office/bbs-weight.html">جدول كميات الحديد والوزن الصافي قبل الشراء</a> بيشرح إزاي الطن بيتحسب من الأطوال. ولو الشغل في مشروع فيه تأخير، <a href="../construction-management/delay-claims.html">مطالبات التأخير</a> بيشرح إزاي الأرقام دي بتتحوّل مستندًا. باقي صفحات القسم في <a href="index.html">صفحة التمديدات</a>، وكل المواقع في <a href="/book/all-channels.html">الصفحة الرئيسية</a>، والموضوعات التقنية في <a href="../thughrat/index.html">ثغرات</a>.</p>
+
+<p><small>المحتوى تعليمي. الاختيار النهائي للكابل والقاطع بيتم على المواصفة السارية في بلد المشروع، وبمراجعة مهندس مسؤول.</small></p>
+
+<p><a href="index.html">← رجوع</a></p>
+
+<section data-ow-sub="end" class="ow-subscribe" dir="rtl" style="margin:44px 0;padding:38px 26px 34px;background:#263238;border:1px solid rgba(255,255,255,.16);border-radius:20px;text-align:center;box-shadow:0 12px 34px rgba(0,0,0,.28)"><p style="margin:0 0 12px;font-size:15px;font-weight:800;letter-spacing:1px;color:#B0BEC5">قناة على يوتيوب</p><p style="margin:0 0 14px;font-size:34px;line-height:1.25;font-weight:900;color:#fff">هندسة وعمارة</p><p style="margin:0 0 26px;font-size:19px;line-height:1.75;color:#E8EEF2">الهندسة اللي وراء المباني والمنشآت.</p><p style="margin:0"><a href="https://www.youtube.com/channel/UCUljN7NrnkK9OjHUHhxjj5Q?sub_confirmation=1" target="_blank" rel="noopener" style="display:block;max-width:620px;margin:0 auto;background:#E02B20;color:#fff;font-size:21px;font-weight:900;padding:20px 26px;border-radius:14px;text-decoration:none;box-shadow:0 6px 18px rgba(224,43,32,.45)">اشترك في القناة على يوتيوب</a></p></section>
+<!-- AD SLOT 2 (قبل آخر المحتوى) — فاضي لحد ما zone id يجي من محمد -->
+<!-- AD SLOT 3 (الفوتر — ديسكتوب بس) — فاضي لحد ما zone id يجي من محمد -->
+
+
+<script src="/assets/search.js?v=2" defer></script>
+<script data-goatcounter="https://alasrkol-daqiqa.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+
+<div class="ad-slot a" data-ad-slot="a" style="margin:18px 0;text-align:center;overflow:hidden;min-height:90px"><script>atOptions = { 'key' : '8ea432186d9eb9fa57b73ae557cb0fe2', 'format' : 'iframe', 'height' : 90, 'width' : 728, 'params' : {} };</script><script data-cfasync="false" src="https://bauval.org/22/8ea432186d9eb9fa57b73ae557cb0fe2"></script></div><div class="ad-slot b" data-ad-slot="b" style="margin:18px 0;text-align:center;overflow:hidden;min-height:250px"><script>atOptions = { 'key' : '8447dd9fe112fc63f9d6cfebd56a6566', 'format' : 'iframe', 'height' : 250, 'width' : 300, 'params' : {} };</script><script data-cfasync="false" src="https://bauval.org/22/8447dd9fe112fc63f9d6cfebd56a6566"></script></div><div class="ad-slot a" data-ad-slot="a" style="margin:18px 0;text-align:center;overflow:hidden;min-height:90px"><script>atOptions = { 'key' : '8ea432186d9eb9fa57b73ae557cb0fe2', 'format' : 'iframe', 'height' : 90, 'width' : 728, 'params' : {} };</script><script data-cfasync="false" src="https://bauval.org/22/8ea432186d9eb9fa57b73ae557cb0fe2"></script></div>
+<!-- allpages-foot --><div class="allpages-foot" style="margin:0;padding:14px 16px;text-align:center;font-size:13px;line-height:1.6;direction:rtl"><a href="/all-pages.html" style="color:inherit;text-decoration:underline">كل صفحات الموقع (1022)</a></div></body>
+</html>
