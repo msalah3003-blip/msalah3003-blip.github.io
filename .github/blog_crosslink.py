@@ -1,0 +1,47 @@
+#!/usr/bin/env python3
+# -*- coding: utf-8 -*-
+"""Put a link to the blog post inside every site page that the blog is the original of.
+
+main, 2026-12-26 18:58 (أمر محمد): الموقع والمدونة يغذّوا بعض. الاتجاه الواحد للـcanonical
+موجود بالفعل في apply_canonical.py (الصفحة على الموقع بتشاور على المدونة)، وده الاتجاه
+التاني: الصفحة نفسها بتقول للقارئ إن النسخة الأصلية على المدونة وفيها لينك.
+
+Usage: python3 .github/blog_crosslink.py _site      (exit 1 if a mapped page has no anchor)
+"""
+import json
+import os
+import pathlib
+import sys
+
+ROOT = pathlib.Path(sys.argv[1] if len(sys.argv) > 1 else '_site')
+MAP = pathlib.Path(os.environ.get('CANONICAL_MAP', '.github/canonical_map.json'))
+ANCHOR = '<div class="sharebar">'
+BOX = ('<p class="ala-readon" style="margin:22px 0 6px;padding:14px 16px;border:1px solid #c9bea9;'
+       'border-right:4px solid #9c1d15;border-radius:10px;background:#f1ece1;font-size:14px;line-height:1.8">'
+       '<a href="%s" style="color:#9c1d15;font-weight:700;text-decoration:none">اقرأ الخبر على المدونة</a>'
+       '<span style="display:block;font-size:11.5px;color:#7b7266;margin-top:4px">'
+       'نفس المحتوى منشور على بلوجر، والنسخة الأصلية هناك.</span></p>')
+
+pairs = json.loads(MAP.read_text(encoding='utf-8'))
+added, present, missing, noanchor = 0, 0, [], []
+for slug, blog in sorted(pairs.items()):
+    f = ROOT / 'ala-ras-kol-daqiqa' / slug / 'index.html'
+    if not f.exists():
+        missing.append(slug)
+        continue
+    s = f.read_text(encoding='utf-8')
+    if 'ala-readon' in s:
+        present += 1
+        continue
+    if ANCHOR not in s:
+        noanchor.append(slug)
+        continue
+    f.write_text(s.replace(ANCHOR, BOX % blog + ANCHOR, 1), encoding='utf-8')
+    added += 1
+print('crosslink: %d added, %d already there, %d not in this build, %d without an anchor'
+      % (added, present, len(missing), len(noanchor)))
+if missing:
+    print('::notice::not in this build: %s' % ', '.join(missing[:10]))
+for slug in noanchor:
+    print('::error title=crosslink::no sharebar anchor in %s' % slug)
+sys.exit(1 if noanchor else 0)

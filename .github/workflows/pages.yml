@@ -411,6 +411,11 @@ jobs:
         # rebuild, so the map is applied here, on the build, right after the ad strip.
         run: python3 .github/apply_canonical.py _site
 
+      - name: blog-crosslink-before-publish
+        # أمر محمد 26/12 18:58: كل صفحة على الموقع أصلها بوست على المدونة لازم فيها لينك
+        # ليها. الـcanonical في اتجاه واحد (موقع -> مدونة) وده اللينك في الاتجاه التاني.
+        run: python3 .github/blog_crosslink.py _site
+
       - name: Configure Pages
         uses: actions/configure-pages@v5
 
