@@ -1329,6 +1329,30 @@ def enrich(payload):
             if near is not None and best >= DUP_NOTE_OVERLAP:
                 it["near_published"] = {"overlap": round(best, 3), "title": near.get("title"),
                                         "slug": near.get("slug")}
+    # main, 26 Dec 23:04: a news site serving a nineteen-hour-old story, let alone a twenty-five-day-old
+    # one, as "new" is a credibility problem, not a label detail. The engine's own freshness window is
+    # wider than the window a story has to be a trend in, so the served feed said "new" for rows the
+    # shortlist had already rejected as old: on the 20:19:57Z feed 26 rows said new and 6 of them were
+    # 18.8-31.5 hours old. The ceiling is the trend window itself, measured on whichever age is larger.
+    AGE_CEILING_HOURS = float(os.environ.get("FEED_NEW_MAX_AGE_HOURS") or 12)
+    aged_out = 0
+    for it in items:
+        ev = parse_dt(it.get("event_at"))
+        ev_h = round((NOW - ev).total_seconds() / 3600.0, 1) if ev else None
+        story_h = it.get("story_age_hours")
+        true_h = max([h for h in (ev_h, story_h) if isinstance(h, (int, float))] or [0.0])
+        it["age_hours_true"] = round(true_h, 1)
+        if it.get("freshness") == "new" and true_h > AGE_CEILING_HOURS:
+            it["freshness"] = "stale"
+            it["freshness_was_new"] = True
+            it["age_note"] = "أقدم من %s ساعة" % AGE_CEILING_HOURS
+            aged_out += 1
+    # the freshness counters were built before the ceiling, so they have to be rebuilt after it
+    freshness_counts = {"new": 0, "stale": 0, "unverified": 0}
+    for it in items:
+        f = it.get("freshness")
+        if f in freshness_counts:
+            freshness_counts[f] += 1
     for it in items:
         it["why_not"] = why_not(it)
         # main, 26 Dec 17:38: a single-source row is labelled, not dropped. Measured on the 13:33Z and
@@ -1583,6 +1607,7 @@ def enrich(payload):
         "with_story_first_seen": sum(1 for i in items if i.get("story_first_seen")),
         "from_radar": sum(1 for i in items if i.get("story_first_seen_source") == "radar"),
         "status_counts": counts,
+        "age_ceiling": {"hours": AGE_CEILING_HOURS, "labelled_new_to_stale": aged_out},
         "global": global_trends or {"note": "no global trend read on this cycle"},
         "arabic_wires": arabic_wires or {"note": "no Arabic wire read on this cycle"},
         "news_corroboration": {
