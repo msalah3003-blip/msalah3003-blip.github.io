@@ -54,10 +54,9 @@ ADSTERRA_PATTERNS = [
     re.compile(r"highperformanceformat\.com/", re.I),
 ]
 
+# A forbidden network is never part of the baseline: counting it as an asset would make the
+# gate fail on the *correct* change (removing it). Monetag is checked by `forbidden` only.
 BLOCK_PATTERNS = [
-    # Monetag loader (pop-under / in-page push) — must never appear, but counted so a
-    # page that carries one is visible in `blocks`.
-    re.compile(r"<script>\(function\(s\)\{s\.dataset\.zone=.*?</script>", re.S),
     # YouTube subscribe sections
     re.compile(r'<section data-ow-sub="(?:intro|end)".*?</section>', re.S),
     # ad-slot units (Adsterra banner units)
@@ -72,9 +71,20 @@ POPUNDER_PATTERNS = [
     re.compile(r"window\s*\.\s*open\s*\("),
 ]
 
+FLOATING_AD_PATTERNS = [
+    re.compile(r'class="[^"]*ad[^"]*"[^>]*style="[^"]*position\s*:\s*(?:fixed|sticky)', re.I),
+    re.compile(r'style="[^"]*position\s*:\s*(?:fixed|sticky)[^"]*"[^>]*class="[^"]*ad', re.I),
+]
+
 FLOATING_PATTERNS = [
-    re.compile(r'class="ad-slot[^"]*"[^>]*style="[^"]*position\s*:\s*(?:fixed|sticky)', re.I),
-    re.compile(r'style="[^"]*position\s*:\s*(?:fixed|sticky)[^"]*"[^>]*class="ad-slot', re.I),
+    # an ad container pinned to the viewport, whichever way the style is written
+    re.compile(r'class="[^"]*ad[^"]*"[^>]*style="[^"]*position\s*:\s*(?:fixed|sticky)', re.I),
+    re.compile(r'style="[^"]*position\s*:\s*(?:fixed|sticky)[^"]*"[^>]*class="[^"]*ad', re.I),
+    # anything pinned anywhere in the page: a runtime-injected overlay still needs this CSS
+    re.compile(r'position\s*:\s*(?:fixed|sticky)', re.I),
+    # a high z-index only makes a floating layer when the element is out of the flow
+    re.compile(r'position\s*:\s*(?:absolute|fixed|sticky)[^;"}]*z-index\s*:\s*[1-9]\d{3,}', re.I),
+    re.compile(r'z-index\s*:\s*[1-9]\d{3,}[^;"}]*position\s*:\s*(?:absolute|fixed|sticky)', re.I),
 ]
 
 ADSENSE_PATTERNS = [
@@ -185,14 +195,24 @@ def cmd_adsense(root):
 
 
 def cmd_floating(root):
-    hits = []
+    """Two lists: an ad container pinned to the viewport is a failure; any other pinned
+    element is printed for review (a sticky site header is legitimate)."""
+    ad_hits, other = [], []
     for rel, path in pages(root):
-        if has_any(FLOATING_PATTERNS, read(path)):
-            hits.append(rel)
-    for rel in hits:
-        print(rel)
-    print("%d pages carry a fixed/sticky ad container" % len(hits))
-    return 1 if hits else 0
+        text = read(path)
+        if not has_any(FLOATING_PATTERNS, text):
+            continue
+        if has_any(FLOATING_AD_PATTERNS, text):
+            ad_hits.append(rel)
+        else:
+            other.append(rel)
+    for rel in ad_hits:
+        print("FAIL  %s" % rel)
+    for rel in other:
+        print("review %s" % rel)
+    print("%d pages carry a fixed/sticky ad container, %d carry another pinned element"
+          % (len(ad_hits), len(other)))
+    return 1 if ad_hits else 0
 
 
 def forbidden_hits(paths):
