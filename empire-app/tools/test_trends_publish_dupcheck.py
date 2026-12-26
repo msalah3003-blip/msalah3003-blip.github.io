@@ -28,7 +28,7 @@ WANTED = ("title_tokens", "title_overlap", "published_corpus", "published_duplic
           "property_languages", "is_arabic_language", "drop_non_arabic_targets", "topic_link",
           "source_verdict", "latency_minutes", "source_host", "parse_dt")
 CONSTANTS = ("BRIEF_TIMEOUT", "BRIEF_FACTS", "BRIEF_SECTIONS", "_UNITS",
-             "DEAD_STATUS", "PROPERTY_CHECK_TIMEOUT",
+             "DEAD_STATUS", "PROPERTY_CHECK_TIMEOUT", "SOURCE_MIN_WORDS", "SPEED_TARGET_MINUTES",
              "DUP_BLOCK_OVERLAP", "DUP_WINDOW_DAYS", "DUP_NOTE_OVERLAP",
              "_AR_DIACRITICS", "_AR_FOLD", "_AR_STOP", "_AR_DIGITS", "_NEW_PARTY",
              "MAX_UPDATES_PER_PAGE")
@@ -253,6 +253,8 @@ def main():
     _lm = ns["latency_minutes"]
     source_cases = [
         ("source: a loaded page with a body is usable", _sv({"status": 200, "words": 428}) == "loaded"),
+        ("source: a body under 80 words is thin, not usable", _sv({"status": 200, "words": 40}) == "thin"),
+        ("source: exactly 80 words is usable", _sv({"status": 200, "words": 80}) == "loaded"),
         ("source: a loaded page with no body is dropped", _sv({"status": 200, "words": 0}) == "drop"),
         ("source: a 403 is not a verdict on the story", _sv({"status": 403, "words": 0}) == "unverified"),
         ("source: an unreachable host is not a verdict either", _sv({"status": "unreachable", "words": 0}) == "unverified"),

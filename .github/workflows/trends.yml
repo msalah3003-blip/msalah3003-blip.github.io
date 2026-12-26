@@ -124,12 +124,21 @@ permissions:
 
 concurrency:
   # 26 Dec, main on a queue of 52 runs: one group per workflow, and a newer run cancels the older one
-  # instead of waiting behind it. The gate job below is what makes that safe here - a push that lands
-  # minutes after a publish answers in seconds and never starts the engine, so what a new push cancels
-  # is almost always a cheap gate run, not twenty minutes of work. A full run that does get cancelled
-  # is retried by the 20-minute cron, which is the clock this workflow actually keeps.
+  # instead of waiting behind it.
+  #
+  # 26 Dec 04:51Z, corrected on the run history: cancel-in-progress cancelled four engine runs in a row
+  # and the feed stopped moving. 51895993553 (04:21Z), 51896696227 and 51896700835 (04:27Z) and
+  # 51898734835 (04:47Z) all completed as "cancelled" at step 9, "Run the engine" - each one killed by
+  # the next push, because the estate pushes a commit every few minutes and the engine needs about
+  # twenty. The gate cannot save it: the gate correctly decides a full run is needed, and the full run
+  # is what gets cancelled. The last publish was f8d66776d at 03:51:13Z while the payload stayed at
+  # 03:37:19Z.
+  #
+  # So the group still collapses duplicates, but a run in progress is allowed to finish. GitHub keeps
+  # one pending run per group and replaces it with the newest, so nothing piles up; what changes is
+  # that the engine now reaches its publish step instead of being killed before it.
   group: ${{ github.workflow }}
-  cancel-in-progress: true
+  cancel-in-progress: false
 
 jobs:
   gate:

@@ -47,8 +47,12 @@ permissions:
 # 26 Dec: a newer loop run cancels the older one. A loop run only dispatches the next hop, so a
 # cancelled one costs nothing - the 45-minute cron and the 20-minute trends cron both re-arm it.
 concurrency:
+  # 26 Dec 04:51Z: same correction as trends.yml. cancel-in-progress killed four engine runs in a row at
+  # "Run the engine" - each new push cancelled the run that was already working - and the feed stopped
+  # moving. One pending run per group still collapses duplicates; an engine run in progress is allowed
+  # to reach its publish step.
   group: ${{ github.workflow }}
-  cancel-in-progress: true
+  cancel-in-progress: false
 
 jobs:
   loop:

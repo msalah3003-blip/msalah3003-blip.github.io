@@ -548,6 +548,7 @@ SPEED_TARGET_MINUTES = float(os.environ.get("FEED_SPEED_TARGET_MINUTES") or 60)
 SOURCE_TIMEOUT = float(os.environ.get("FEED_SOURCE_TIMEOUT") or 8)
 SOURCE_WORKERS = int(os.environ.get("FEED_SOURCE_WORKERS") or 8)
 SOURCE_FETCH_MAX = int(os.environ.get("FEED_SOURCE_FETCH_MAX") or 60)
+SOURCE_MIN_WORDS = int(os.environ.get("FEED_SOURCE_MIN_WORDS") or 80)
 
 
 # The units a source states next to its numbers, so a figure can be carried with the thing it counts
@@ -671,16 +672,22 @@ def source_probe(url, timeout=None):
 
 
 def source_verdict(probe):
-    """What one probe means for the row: 'loaded', 'drop' or 'unverified'.
+    """What one probe means for the row: 'loaded', 'thin', 'drop' or 'unverified'.
 
-    Only a page that loaded and carried no body is dropped. A request that failed - a 403 from a site
-    that blocks bots, a timeout, a DNS miss - says nothing about the story, and removing a real story
-    because our fetch was refused is the mistake the dead-property check already learned not to make.
+    main, 26 Dec: a page has to rest on a source that answers 200 and carries at least 80 words. A source
+    thinner than that cannot support a page, so the row stays in the feed and is marked thin instead of
+    being handed to a writer. A page that loaded with NO body is dropped outright. A request that failed -
+    a 403 from a site that blocks bots, a timeout, a DNS miss - says nothing about the story, and removing
+    a real story because our fetch was refused is the mistake the dead-property check already learned not
+    to make.
     """
     if not probe:
         return None
     if probe.get("status") == 200:
-        return "loaded" if (probe.get("words") or 0) > 0 else "drop"
+        words = probe.get("words") or 0
+        if words <= 0:
+            return "drop"
+        return "loaded" if words >= SOURCE_MIN_WORDS else "thin"
     return "unverified"
 
 
@@ -853,7 +860,7 @@ def enrich(payload):
         if pr:
             it["source_http"] = pr.get("status")
             it["source_verdict"] = verdict
-            it["body_words"] = pr.get("words") if verdict == "loaded" else None
+            it["body_words"] = pr.get("words") if verdict in ("loaded", "thin") else None
             it["quote"] = pr.get("quote")
             it["quote_source"] = pr.get("quote_source")
             it["source_urls"] = [it.get("source_url")] if verdict == "loaded" else []
@@ -972,6 +979,8 @@ def enrich(payload):
             return "duplicate-check"
         if it.get("property_dead"):
             return "dead-property"
+        if it.get("source_verdict") == "thin":
+            return "thin-source"
         if it.get("needs_new_site"):
             return "no-property"
         if it.get("freshness") == "unverified":
