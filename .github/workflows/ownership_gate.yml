@@ -1,0 +1,59 @@
+name: ownership gate
+
+# main, 26 Dec: five checks on every push. A commit must name its agent, may only touch paths its
+# owner allows, may not delete a guard, and may not carry ad-network code. A violation reverts the
+# commit, opens a [CONFLICT] issue and fails the run.
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  issues: write
+
+concurrency:
+  group: ownership-gate
+  cancel-in-progress: false
+
+jobs:
+  gate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Prove the gate refuses what it must
+        run: python3 .github/ownership_gate.py --selftest
+
+      - name: Check the pushed range
+        id: check
+        run: |
+          set +e
+          python3 .github/ownership_gate.py --base "${{ github.event.before }}" --head "${{ github.sha }}" > /tmp/gate.out 2>&1
+          rc=$?
+          set -e
+          cat /tmp/gate.out
+          echo "rc=$rc" >> "$GITHUB_OUTPUT"
+          while IFS= read -r line; do
+            case "$line" in
+              ::error*) echo "$line" ;;
+            esac
+          done < /tmp/gate.out
+          exit 0
+
+      - name: Revert a violating commit and open a conflict issue
+        if: steps.check.outputs.rc != '0'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -euo pipefail
+          git config user.name "ownership-gate"
+          git config user.email "ownership-gate@users.noreply.github.com"
+          git revert --no-edit "${{ github.sha }}"
+          git push
+          gh issue create --repo "$GITHUB_REPOSITORY" --title "[CONFLICT] revert ${{ github.sha }}" \
+            --body "الكوميت ${{ github.sha }} خالف بوابة الملكية واترجّع. التفاصيل: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}" || true
+          exit 1

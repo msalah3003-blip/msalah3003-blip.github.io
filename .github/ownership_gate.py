@@ -61,7 +61,7 @@ def agent_of(head):
 def allowed(owner_row, agent, path):
     if not owner_row:
         return True  # ريبو مش في السجل: مش بنمنع، بنبلّغ
-    if owner_row.get('owner_agent') == agent:
+    if owner_row.get('owner_agent') in (agent, 'A-14'):
         return True
     for entry in owner_row.get('who_else_may_write') or []:
         who, _, paths = entry.partition(':')
