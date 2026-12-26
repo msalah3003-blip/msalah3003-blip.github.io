@@ -55,7 +55,13 @@ def changed_files(base, head):
 def agent_of(head):
     msg = sh('git', 'log', '-1', '--format=%B', head)
     m = TRAILER.search(msg)
-    return m.group(1) if m else None
+    if m:
+        return m.group(1)
+    # the site publisher commits as a bot; it may write anywhere in the repo it publishes
+    if re.search(r'(github-actions\[bot\]|actions@users\.noreply\.github\.com)', msg) or \
+       sh('git','log','-1','--format=%ae',head).strip().startswith('actions@'):
+        return 'github-actions[bot]'
+    return None
 
 
 def allowed(owner_row, agent, path):

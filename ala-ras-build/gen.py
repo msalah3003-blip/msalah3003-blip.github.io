@@ -1890,6 +1890,7 @@ def ad_slot():
     """One vertical unit beside the lead story on wide screens: Adsterra 160x600,
     labelled, banner (never a popup). It removes itself from the page when the
     unit does not render, so no empty box is left behind."""
+    return ""  # 2026-12-26 (main): Adsterra stopped on GitHub Pages - body of #233
     # 2026-12-25: أدستيرا اتشالت من الموقع كله بعد scareware على الموبايل (٣/٥ تحميلات على ٣٩٠px:
     # أوفرلاي «System Warning Detected» بيطلب تركيب تطبيق). النطاق فيه ٣٤ موقع، فتحذير أمان
     # واحد من جوجل بيوقفهم كلهم. مفيش إعلان بيتولد من هنا لحد قرار جديد.
@@ -1941,6 +1942,7 @@ def article_ad():
     """One banner inside the article, after the second paragraph. Labelled, never
     above the headline and never inside a paragraph, and it hides itself when the
     unit does not render so the reader never sees an empty box."""
+    return ""  # 2026-12-26 (main): Adsterra stopped on GitHub Pages - body of #233
     # 2026-12-25: أدستيرا اتشالت من الموقع كله بعد scareware على الموبايل (٣/٥ تحميلات على ٣٩٠px:
     # أوفرلاي «System Warning Detected» بيطلب تركيب تطبيق). النطاق فيه ٣٤ موقع، فتحذير أمان
     # واحد من جوجل بيوقفهم كلهم. مفيش إعلان بيتولد من هنا لحد قرار جديد.
