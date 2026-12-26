@@ -65,8 +65,19 @@ def norm(t):
     return re.sub(r"\s+", " ", t).strip()
 
 
-def fetch_text(url):
-    key = hashlib.sha1(url.encode()).hexdigest()[:20] + ".txt"
+def _quote_lang(text):
+    """لغة الاقتباس: لو حروفه لاتينية نطلب الصفحة بالإنجليزي، وإلا بالعربي.
+
+    ٢٦/١٢: الهيدرز كانت بتطلب Accept-Language: ar دايماً، فصفحة يوتيوب بترجع النسخة العربية
+    والاقتباس الإنجليزي ما بيتلاقاش — الفاحص كان بيقول NOT_FOUND والسبب لغة الطلب مش المصدر.
+    """
+    latin = len(re.findall(r"[A-Za-z]", text or ""))
+    arabic = len(re.findall(r"[\u0600-\u06FF]", text or ""))
+    return "en" if latin > arabic else "ar"
+
+
+def fetch_text(url, lang=None):
+    key = hashlib.sha1((url + "|" + (lang or "")).encode()).hexdigest()[:20] + ".txt"
     path = os.path.join(CACHE, key)
     if os.path.exists(path):
         with open(path, encoding="utf-8") as f:
@@ -79,7 +90,10 @@ def fetch_text(url):
     err = ""
     for _ in range(2):  # محاولة تانية قبل ما نقول «مش مقروء»
         try:
-            req = urllib.request.Request(url, headers=UA)
+            hdrs = dict(UA)
+            if lang:
+                hdrs["Accept-Language"] = "%s,%s;q=0.9,en;q=0.5" % (lang, lang)
+            req = urllib.request.Request(url, headers=hdrs)
             with urllib.request.urlopen(req, timeout=20) as r:
                 raw = r.read()
             if len(raw) > 500:
@@ -188,7 +202,7 @@ def check_all():
             nq = norm(q["text"])
             found_in = None
             urls = [q["url"]] + [s.get("url") for s in (body.get("sources") or []) if s.get("url")][:2]
-            src_text = fetch_text(q["url"])
+            src_text = fetch_text(q["url"], lang=_quote_lang(q.get("text") or ""))
             primary_ok = len(src_text) >= 2500
             for u in urls:
                 t = fetch_text(u)
