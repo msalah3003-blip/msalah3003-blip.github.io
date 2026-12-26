@@ -160,46 +160,6 @@ def norm_title(s):
     return " ".join(t.split()).lower()
 
 
-# The same story reaches the feed through a different outlet and under a rewritten headline, so an
-# exact URL or an exact title is not enough to say "this story already has a page". Measured on
-# 26 Dec against 43 feed rows and 61 published records: of five hand-checked pairs that were the
-# same story, the URL route found none (different outlets) and the title route found none (the site
-# rewrites the headline).
-_STOP = set("""من في على إلى عن مع بعد قبل بين عند لدى هذا هذه ذلك تلك التي الذي الذين ما لا لم لن
-هل قد كان كانت يكون أن إن أو ثم كما كل بعض غير حيث هو هي هم بل لكن حتى منذ خلال ضد نحو دون سوى
-إلا أي كيف متى أين هناك هنا اليوم أمس غدا الآن مليون مليار ألف دولار جنيه""".split())
-
-
-def story_tokens(s):
-    """The distinctive words in a headline, for deciding whether two headlines are one story."""
-    out = set()
-    for t in norm_title(s).split():
-        if len(t) < 3 or t in _STOP:
-            continue
-        for pre in ("وال", "بال", "كال", "فال", "ال"):
-            if t.startswith(pre) and len(t) - len(pre) >= 3:
-                t = t[len(pre):]
-                break
-        if len(t) >= 3 and t not in _STOP:
-            out.add(t)
-    return out
-
-
-def story_page(toks, by_tokens, df):
-    """The slug of the record this headline is the same story as, when one record clearly wins."""
-    if not toks:
-        return None
-    scored = sorted(((sum(1.0 / df[t] for t in toks & rec), len(toks & rec), slug)
-                     for rec, slug in by_tokens), reverse=True)
-    if not scored:
-        return None
-    evidence, shared, slug = scored[0]
-    second = scored[1][0] if len(scored) > 1 else 0.0
-    if shared < 2 or evidence < 2.5 or evidence <= second:
-        return None
-    return slug
-
-
 def site_index():
     """Which stories already have a page on the site, and what that page's address is.
 
@@ -221,7 +181,7 @@ def site_index():
                 have.add(n)
     except Exception:
         have = set()
-    by_url, by_title, by_tokens = {}, {}, []
+    by_url, by_title = {}, {}
     try:
         names = sorted(f for f in os.listdir(edir) if f.endswith(".json") and not f.startswith("_"))
     except Exception:
@@ -246,15 +206,7 @@ def site_index():
             k = norm_title(t)
             if k:
                 by_title.setdefault(k, slug)
-        toks = (story_tokens(rec.get("title"))
-                | story_tokens(((rec.get("langs") or {}).get("ar") or {}).get("title")))
-        if toks:
-            by_tokens.append((toks, slug))
-    df = {}
-    for toks, _ in by_tokens:
-        for t in toks:
-            df[t] = df.get(t, 0) + 1
-    return have, by_url, by_title, by_tokens, df
+    return have, by_url, by_title
 
 
 def page_date(url):
@@ -537,6 +489,26 @@ def is_arabic_language(label):
     return s in ("ar", "arabic") or "العربية" in s
 
 
+def read_arabic_wires(path="data/trends/arabic-feeds.json", top=5):
+    """The Arabic wires' own read, carried into the feed so its size is visible instead of assumed.
+
+    main, 26 Dec: more sources is the answer to a thin shortlist, and a source read that never appears in
+    the feed cannot be measured. A missing file is a note, never an error.
+    """
+    try:
+        d = json.load(open(path, encoding="utf-8"))
+    except Exception:
+        return None
+    items = d.get("items") or []
+    return {"schema": d.get("schema"), "fetched_at": d.get("fetched_at"),
+            "feeds": d.get("feeds"), "answered": d.get("answered"), "count": d.get("count"),
+            "age_minutes": d.get("age_minutes"),
+            "sources": [{k: s.get(k) for k in ("name", "status", "count", "error")}
+                        for s in (d.get("sources") or [])],
+            "sample": [{k: i.get(k) for k in ("feed", "title", "published_at", "age_minutes")}
+                       for i in (items[:top])]}
+
+
 def read_global_trends(path="data/trends/global.json", top=10):
     """What the world is searching right now, as the last global read left it.
 
@@ -737,6 +709,43 @@ def brief_with_retry(url, tries=2):
             return b
         last = b
     return last or {"source_url": url, "error": "no attempt made"}
+
+
+def alternate_urls(title, avoid_host, limit=2, timeout=None):
+    """Other outlets' links for the same headline, from Google News' own search.
+
+    main, 26 Dec: try the second source before dropping a row - most stories have more than one coverage.
+    The payload carries one article URL per story and outlet names without links (#452), so the second
+    coverage is found where the engine already finds its news. A blocked host is not a bad story; it is a
+    host that refused one fetch.
+    """
+    timeout = BRIEF_TIMEOUT if timeout is None else timeout
+    q = urllib.parse.quote('"%s"' % (title or "").strip())
+    if not q or q == "%22%22":
+        return []
+    url = ("https://news.google.com/rss/search?q=%s&hl=ar&gl=EG&ceid=EG:ar" % q)
+    try:
+        req = urllib.request.Request(url, headers={"User-Agent": BROWSER_UA})
+        with urllib.request.urlopen(req, timeout=timeout) as r:
+            raw = r.read(400000).decode("utf-8", "replace")
+    except Exception:
+        return []
+    out = []
+    for m in re.finditer(r"(?is)<item>(.*?)</item>", raw):
+        link = re.search(r"(?is)<link>(.*?)</link>", m.group(1))
+        if not link:
+            continue
+        u = html_mod.unescape(link.group(1).strip())
+        # Google News links are news.google.com redirects that resolve to the publisher's article, so they
+        # are kept: they are the only per-outlet link this feed has until #452 lands. Only a link back to
+        # the host that just refused us is skipped.
+        if source_host(u) == avoid_host:
+            continue
+        if u not in out:
+            out.append(u)
+        if len(out) >= limit:
+            break
+    return out
 
 
 def source_host(url):
@@ -1057,28 +1066,17 @@ def enrich(payload):
                  "to be a trend today"),
     }
 
-    have, by_url, by_title, by_tokens, df = site_index()
+    have, by_url, by_title = site_index()
     for it in items:
         page = by_url.get(canon_url(it.get("source_url"))) if it.get("source_url") else None
         if not page:
-            # story_instances carries a title per instance and no url - arabic_run.py writes title,
-            # title_ar, language, score and outlets - so reading inst["url"] matched nothing even on
-            # the rows that had instances. Read the titles instead.
             for inst in it.get("story_instances") or []:
-                if isinstance(inst, dict):
-                    u = canon_url(inst.get("url") or inst.get("source_url"))
-                    page = by_url.get(u) if u else None
-                    if not page:
-                        page = story_page(story_tokens(inst.get("title_ar") or inst.get("title")),
-                                          by_tokens, df)
-                else:
-                    page = by_url.get(canon_url(inst))
+                u = canon_url(inst.get("url") if isinstance(inst, dict) else inst)
+                page = by_url.get(u) if u else None
                 if page:
                     break
         if not page:
             page = by_title.get(norm_title(it.get("title_ar") or it.get("title")))
-        if not page:
-            page = story_page(story_tokens(it.get("title_ar") or it.get("title")), by_tokens, df)
         it["page_exists"] = bool(page)
         it["page_slug"] = page
         it["page_url"] = ("https://msalah3003-blip.github.io/ala-ras-kol-daqiqa/%s/" % page) if page else None
@@ -1342,6 +1340,14 @@ def enrich(payload):
             continue
         b = brief_with_retry(url)
         if len(b.get("numbers") or []) < BRIEF_MIN_NUMBERS:
+            # The row is not dropped on one host's refusal: another outlet's coverage is tried first.
+            for alt in alternate_urls(row.get("title_ar") or row.get("title"), source_host(url)):
+                b2 = brief_with_retry(alt)
+                if len(b2.get("numbers") or []) >= BRIEF_MIN_NUMBERS:
+                    b2["alternate_of"] = url
+                    b = b2
+                    break
+        if len(b.get("numbers") or []) < BRIEF_MIN_NUMBERS:
             dropped_no_brief.append({"title_ar": row.get("title_ar"),
                                      "reason": b.get("error") or ("%d numbers" % len(b.get("numbers") or []))})
             continue
@@ -1415,6 +1421,7 @@ def enrich(payload):
 
     # The world's own trend read, carried into the feed so a page can show it. Absent is a note, not a failure.
     global_trends = read_global_trends(os.path.join(pub, "global.json"))
+    arabic_wires = read_arabic_wires(os.path.join(pub, "arabic-feeds.json"))
 
     summary = {
         "schema": "trends.feed-enrichment/1",
@@ -1426,6 +1433,7 @@ def enrich(payload):
         "from_radar": sum(1 for i in items if i.get("story_first_seen_source") == "radar"),
         "status_counts": counts,
         "global": global_trends or {"note": "no global trend read on this cycle"},
+        "arabic_wires": arabic_wires or {"note": "no Arabic wire read on this cycle"},
         "speed": speed_summary,
         "sources": {
             "probed": len(probes),
