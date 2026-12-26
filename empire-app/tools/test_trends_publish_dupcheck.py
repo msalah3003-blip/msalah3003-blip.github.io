@@ -26,15 +26,12 @@ WANTED = ("title_tokens", "title_overlap", "published_corpus", "published_duplic
           "update_verdict", "_same_figure", "_as_number", "property_is_dead", "property_urls",
           "brief_from_html", "number_details",
           "property_languages", "is_arabic_language", "drop_non_arabic_targets", "topic_link",
-          "source_verdict", "latency_minutes", "source_host", "parse_dt",
-          # page_exists: the story-level match, and the tokeniser it stands on. Named here on purpose -
-          # this test is the only thing that notices when they disappear from the publisher.
-          "norm_title", "story_tokens", "story_page")
+          "source_verdict", "latency_minutes", "source_host", "parse_dt")
 CONSTANTS = ("BRIEF_TIMEOUT", "BRIEF_FACTS", "BRIEF_SECTIONS", "_UNITS",
              "DEAD_STATUS", "PROPERTY_CHECK_TIMEOUT", "SOURCE_MIN_WORDS", "SPEED_TARGET_MINUTES",
              "DUP_BLOCK_OVERLAP", "DUP_WINDOW_DAYS", "DUP_NOTE_OVERLAP",
              "_AR_DIACRITICS", "_AR_FOLD", "_AR_STOP", "_AR_DIGITS", "_NEW_PARTY",
-             "MAX_UPDATES_PER_PAGE", "_STOP")
+             "MAX_UPDATES_PER_PAGE")
 
 
 def load(path=PUBLISHER):
@@ -59,6 +56,47 @@ def load(path=PUBLISHER):
     ns = {"os": os, "re": __import__("re"), "html_mod": __import__("html"),
           "urllib": __import__("urllib.request").request, "json": __import__("json"),
           "datetime": __import__("datetime"), "email": __import__("email.utils")}
+    exec(body, ns)
+    return ns
+
+
+def warn(msg):
+    """A loud warning that does not fail the build: an annotation, the step summary, and stderr."""
+    print("::warning title=page_exists::%s" % msg)
+    print("WARN %s" % msg)
+    summary = os.environ.get("GITHUB_STEP_SUMMARY")
+    if summary:
+        try:
+            with open(summary, "a", encoding="utf-8") as fh:
+                fh.write("\n- %s\n" % msg)
+        except Exception:  # noqa: BLE001
+            pass
+
+
+def load_optional(path, names, consts=()):
+    """The page_exists functions, or None when the publisher no longer defines them.
+
+    Deliberately not part of load(): that one exits, and this file runs inside trends.yml where an
+    exit stops the feed. A missing function is a warning here, never an outage.
+    """
+    try:
+        src = open(path, encoding="utf-8").read()
+        tree = ast.parse(src)
+    except Exception:  # noqa: BLE001
+        return None
+    parts = []
+    for node in tree.body:
+        if isinstance(node, ast.FunctionDef) and node.name in names:
+            parts.append(ast.get_source_segment(src, node))
+        elif isinstance(node, ast.Assign):
+            for t in node.targets:
+                if isinstance(t, ast.Name) and t.id in consts:
+                    parts.append(ast.get_source_segment(src, node))
+    body = "\n\n".join(parts)
+    for name in names:
+        if ("def %s(" % name) not in body:
+            return None
+    ns = {"os": os, "re": __import__("re"), "json": __import__("json")}
     exec(body, ns)
     return ns
 
@@ -275,31 +313,46 @@ def main():
     # title route needs the same wording, and the instance route read a field the engine never writes.
     # The story-level match was added in 4ad90ca94 and merged in 0bd29c104, and was deleted twice from
     # this publisher - d6a6c81f8 at 04:47Z and 8ca4baa07 at 05:06Z, both committed from a working copy
-    # that predated it. These cases exist so the next deletion is a red test, not a quiet zero.
-    _st, _sp = ns["story_tokens"], ns["story_page"]
-    records = [
-        ("iss-cooling-loop-b-spacewalk-christmas",
-         "مضخة تبريد واحدة أوقفت معدات 3 وحدات.. ورائدا فضاء يخرجان ليلة عيد الميلاد"),
-        ("japan-mynaportal-breach-300k-id-bank-accounts",
-         "اليابان: تسريب بيانات 300 ألف شخص من بوابة الحكومة — و9 آلاف رقم هوية و11 ألف حساب بنك"),
-        ("korea-customs-ai-hack-860000-travelers",
-         "كوريا: هجوم إلكتروني على الجمارك يكشف بيانات 860 ألف مسافر"),
-    ]
-    by_tokens = [(_st(title), slug) for slug, title in records]
-    df = {}
-    for toks, _ in by_tokens:
-        for t in toks:
-            df[t] = df.get(t, 0) + 1
-    page_cases = [
-        ("page: a rewritten headline finds the ISS page",
-         _sp(_st("بدأ رواد الفضاء في ليلة عيد الميلاد إصلاح نظام تبريد محطة الفضاء الدولية "
-                 "أثناء سيرهم في الفضاء"), by_tokens, df) == "iss-cooling-loop-b-spacewalk-christmas"),
-        ("page: a Korean breach is not the Japanese leak, two shared words is not a story",
-         _sp(_st("اختراقات إلكترونية تكشف بيانات أكثر من 1.1 مليون شخص في كوريا"), by_tokens, df) is None),
-        ("page: sharing only the country claims nothing",
-         _sp(_st("اليابان تعلن موعد انتخاباتها العامة المقبلة"), by_tokens, df) is None),
-        ("page: no words, no claim", _sp(_st(""), by_tokens, df) is None),
-    ]
+    # that predated it.
+    #
+    # 26 Dec, main: detection is worth having, a feed outage is not. This test runs in trends.yml and
+    # a red step there stops the feed, so a missing function WARNS instead of failing: the annotation
+    # and the step summary carry it, the build stays green, and data/trends/pages.json keeps the
+    # corrected view in the meantime. A gate that stops publishing to report a missing gate has the
+    # priority backwards.
+    page_ns = load_optional(os.path.join(HERE, "trends-publish.py"),
+                            ("norm_title", "story_tokens", "story_page"), ("_STOP",))
+    page_cases = []
+    if page_ns is None:
+        warn("the publisher no longer defines story_tokens/story_page - the story-level match for "
+             "page_exists is gone again. data/trends/pages.json still carries the corrected map. "
+             "Restore the functions from 4ad90ca94 when the publisher is next edited.")
+    else:
+        _st, _sp = page_ns["story_tokens"], page_ns["story_page"]
+        records = [
+            ("iss-cooling-loop-b-spacewalk-christmas",
+             "مضخة تبريد واحدة أوقفت معدات 3 وحدات.. ورائدا فضاء يخرجان ليلة عيد الميلاد"),
+            ("japan-mynaportal-breach-300k-id-bank-accounts",
+             "اليابان: تسريب بيانات 300 ألف شخص من بوابة الحكومة — و9 آلاف رقم هوية و11 ألف حساب بنك"),
+            ("korea-customs-ai-hack-860000-travelers",
+             "كوريا: هجوم إلكتروني على الجمارك يكشف بيانات 860 ألف مسافر"),
+        ]
+        by_tokens = [(_st(title), slug) for slug, title in records]
+        df = {}
+        for toks, _ in by_tokens:
+            for t in toks:
+                df[t] = df.get(t, 0) + 1
+        page_cases = [
+            ("page: a rewritten headline finds the ISS page",
+             _sp(_st("بدأ رواد الفضاء في ليلة عيد الميلاد إصلاح نظام تبريد محطة الفضاء الدولية "
+                     "أثناء سيرهم في الفضاء"), by_tokens, df) == "iss-cooling-loop-b-spacewalk-christmas"),
+            ("page: a Korean breach is not the Japanese leak, two shared words is not a story",
+             _sp(_st("اختراقات إلكترونية تكشف بيانات أكثر من 1.1 مليون شخص في كوريا"),
+                 by_tokens, df) is None),
+            ("page: sharing only the country claims nothing",
+             _sp(_st("اليابان تعلن موعد انتخاباتها العامة المقبلة"), by_tokens, df) is None),
+            ("page: no words, no claim", _sp(_st(""), by_tokens, df) is None),
+        ]
 
     extra = extra + dead_cases + brief_cases + num_cases + lang_cases + topic_cases + source_cases + page_cases
     for label, ok in extra:

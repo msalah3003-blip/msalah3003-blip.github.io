@@ -1,0 +1,78 @@
+# The corrected page map, written by a workflow that is not the feed's.
+#
+# Why this exists: page_exists is computed inside trends-publish.py, and it reported zero for two
+# days - by_url needs the same outlet, by_title needs the same wording, and the instance route read
+# inst["url"], a field the engine never writes. The fix was added there twice and removed twice by
+# commits from a working copy that predated it. So the map is computed here, from the published feed
+# and the site itself, and written to data/trends/pages.json - one additive file that no other
+# workflow writes, so nothing here can break the feed's own publish.
+name: trends pages map
+
+on:
+  workflow_dispatch:
+  schedule:
+    # Not the clock this depends on: the push trigger below fires when the feed itself changes, which
+    # is when the map is stale. This is the fallback for a push that never arrives.
+    - cron: "*/30 * * * *"
+  push:
+    branches: [main]
+    paths:
+      - "data/trends/latest.json"
+      - "empire-app/tools/pages_map.py"
+      - ".github/workflows/trends-pages.yml"
+      - "ala-ras-build/editorial/**"
+      - "ala-ras-kol-daqiqa/**/index.html"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: trends-pages-map
+  cancel-in-progress: true
+
+jobs:
+  map:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          # The site is 66 MB and data/trends is 71 MB; this job needs the feed, the published pages,
+          # the editorial records and its own script. Nothing else.
+          sparse-checkout: |
+            data/trends/latest.json
+            data/trends/pages.json
+            ala-ras-build/editorial
+            ala-ras-kol-daqiqa
+            empire-app/tools/pages_map.py
+
+      - name: Compute the map
+        run: |
+          set -euo pipefail
+          python3 empire-app/tools/pages_map.py --root . --out data/trends/pages.json
+
+      - name: Commit it if it changed
+        run: |
+          set -euo pipefail
+          git config user.name "agent-01MAN1KX8Q4ECPHZF1DPH49SP1"
+          git config user.email "agent-01MAN1KX8Q4ECPHZF1DPH49SP1@instinct.local"
+          git add data/trends/pages.json
+          if git diff --cached --quiet; then
+            echo "the map is unchanged"
+            exit 0
+          fi
+          git commit -q -m "trends pages: $(python3 -c 'import json;d=json.load(open("data/trends/pages.json"));print("%d of %d rows have a page" % (d["on_site"], d["items"]))')"
+          # This repository takes a commit every few minutes from several directions, so a push is
+          # expected to be rejected sometimes. Rebase and retry; a rejected push is not a failure.
+          for attempt in 1 2 3 4 5; do
+            if git push 2>&1; then
+              echo "pushed on attempt $attempt"
+              exit 0
+            fi
+            echo "push rejected on attempt $attempt; rebasing on the new head"
+            git fetch -q origin main
+            git rebase -q origin/main || { echo "::error::could not rebase the map onto main"; exit 1; }
+          done
+          echo "::error::could not push the map after five attempts"
+          exit 1
