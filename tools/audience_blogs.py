@@ -58,10 +58,10 @@ def main():
     for h in hosts:
         r = measure(h)
         if r['status'] == 'unread':
-            time.sleep(6)          # بلوجر بيحجب على التسارع — استراحة وإعادة واحدة
+            time.sleep(4)          # بلوجر بيحجب على التسارع — استراحة وإعادة واحدة
             r = measure(h)
         rows.append(r)
-        time.sleep(2.5)
+        time.sleep(1.5)
     read = [r for r in rows if r["status"] == "read"]
     data = {
         "schema": "audience/blogs/1", "date": day,
