@@ -45,6 +45,23 @@ jobs:
           done < /tmp/guard.out
           exit "$rc"
 
+      - name: Refuse third-party ad networks in HTML
+        # 26 Dec (main): Adsterra (nap5k/bauval) and Monetag were decided out, and 144 pages
+        # still carried them because the earlier removal touched templates and i18n.js, not the
+        # HTML. adsbygoogle and aclib stay: those are the ad systems that were kept.
+        run: |
+          set +e
+          bad=$(grep -rlE 'nap5k|bauval|atOptions|adsterra' --include='*.html' . 2>/dev/null | grep -v '^./android/' | grep -v '^./data/tmp/')
+          rc=$?
+          set -e
+          if [ -n "$bad" ]; then
+            echo "$bad" | head -20
+            n=$(echo "$bad" | wc -l)
+            echo "::error title=ads::$n HTML file(s) still carry Adsterra/Monetag code"
+            exit 1
+          fi
+          echo "ok: no third-party ad network code in HTML"
+
       # A guard nobody has seen fail is a guard nobody knows works. This step builds the exact
       # mistake of 18 Dec in a scratch file, runs the same checker on it, and fails this run on
       # purpose when the checker refuses it: a red run here is the proof, not a defect.
