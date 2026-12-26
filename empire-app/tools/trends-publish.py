@@ -489,6 +489,23 @@ def is_arabic_language(label):
     return s in ("ar", "arabic") or "العربية" in s
 
 
+def topic_link(it, ledger):
+    """The earlier page on this story's topic, or None. A story never links to its own page.
+
+    main, 26 Dec: what brings an Arabic reader back is a line from the new page to the one before it on
+    the same subject. The engine already keys every story by topic_id and the ledger already keeps the
+    page that topic got, so this is a lookup, not a guess. A topic whose page does not exist yet simply
+    has no link, and nothing here can stop a publish.
+    """
+    e = (ledger or {}).get(it.get("topic_id") or "") or {}
+    prev = e.get("page_slug")
+    if not prev or prev == it.get("page_slug"):
+        return None
+    return {"slug": prev, "url": e.get("page_url"),
+            "title": e.get("page_title") or e.get("title_ar") or e.get("title"),
+            "published_at": e.get("page_published_at")}
+
+
 def drop_non_arabic_targets(items, path="empire-app/tools/properties.json"):
     """Remove a target whose property is registered in another language; return how many were removed.
 
@@ -869,6 +886,12 @@ def enrich(payload):
         if note:
             it["dupcheck_note"] = note
 
+    # --- the page a returning reader comes back to: the same topic's earlier page ---------------------
+    # A lookup in the ledger the engine already keeps, one line per story, and nothing that can stop a
+    # publish: a topic whose page does not exist yet has no link.
+    for it in items:
+        it["topic_prev"] = topic_link(it, ledger)
+
     # 25 Dec, main's decision: the three focus fields - aqeedah, history and civilisations, engineering
     # and architecture - set the priority of the feed, they do not cut it. Every story the engine found
     # stays in the feed and keeps its row; the ones that belong to a focus field come first, the rest
@@ -946,6 +969,7 @@ def enrich(payload):
             "published_at": it.get("first_published"),
             "source_url": it.get("source_url"),
             "story_age_hours": age,
+            "topic_prev": it.get("topic_prev"),
             "why": "%s outlets, %s old, property %s, fit %s" % (
                 it.get("outlet_count"),
                 ("%.1f h" % age) if isinstance(age, (int, float)) else "date unknown",
@@ -982,6 +1006,8 @@ def enrich(payload):
             ("%.1f h" % age) if isinstance(age, (int, float)) else "unknown age",
             row.get("property"), row.get("fit_score"))
         b["outline"] = list(BRIEF_SECTIONS)
+        # The line that gives a returning reader somewhere to go: the earlier page on this subject.
+        b["topic_prev"] = row.get("topic_prev")
         row["brief"] = b
     below_fit = [{"title_ar": r.get("title_ar"), "property": r.get("property"),
                   "fit_score": r.get("fit_score"), "field": r.get("field")}
@@ -1015,6 +1041,8 @@ def enrich(payload):
         if it.get("page_exists") and not e.get("page_published_at"):
             e["page_published_at"] = new
             e["page_slug"] = it.get("page_slug")
+            e["page_url"] = it.get("page_url")
+            e["page_title"] = it.get("title_ar") or it.get("title")
             fp = parse_dt(it.get("first_published"))
             e["write_latency_hours"] = round((NOW - fp).total_seconds() / 3600.0, 1) if fp else None
             # A stamp only measures the writing stage when the page appeared while we were watching.
@@ -1075,6 +1103,7 @@ def enrich(payload):
         "shortlist": {"max": SHORTLIST_MAX, "count": len(shortlist), "eligible": len(eligible),
                       "briefs": sum(1 for r in shortlist if (r.get("brief") or {}).get("facts")),
                       "brief_errors": sum(1 for r in shortlist if (r.get("brief") or {}).get("error")),
+                      "with_topic_link": sum(1 for r in shortlist if r.get("topic_prev")),
                       "min_fit": SHORTLIST_MIN_FIT,
                       "below_fit_floor": len(below_fit),
                       "below_fit": below_fit[:10],
