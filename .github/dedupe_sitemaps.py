@@ -1,0 +1,88 @@
+#!/usr/bin/env python3
+"""Keep every page URL in exactly one sitemap.
+
+26 Dec (main): 1,006 duplicate <loc> lines across the served sitemaps. A URL in three maps is
+three signals for one page, and it is how four agents ended up quoting four different totals for
+the same site. The root sitemap is the aggregator, so a URL that a section map already lists is
+dropped from the root; between two section maps the alphabetically first keeps it. Deterministic,
+so the same input always gives the same output.
+
+Usage: python3 .github/dedupe_sitemaps.py [--check]
+  --check  report only, exit 1 when duplicates exist
+"""
+import os
+import re
+import sys
+
+LOC = re.compile(r'<loc>\s*([^<\s]+)\s*</loc>')
+URL_BLOCK = re.compile(r'[ \t]*<url>.*?</url>[ \t]*\r?\n?', re.S)
+
+
+def sitemap_files(root='.'):
+    """Every urlset in the repo, section maps first (sorted), the root sitemap last."""
+    out = []
+    for dirpath, dirnames, filenames in os.walk(root):
+        dirnames[:] = [d for d in dirnames if d not in ('.git', 'node_modules')]
+        for name in filenames:
+            if not (name.startswith('sitemap') and name.endswith('.xml')):
+                continue
+            path = os.path.join(dirpath, name)
+            rel = os.path.relpath(path, root).replace(os.sep, '/')
+            try:
+                head = open(path, encoding='utf-8', errors='ignore').read(400)
+            except OSError:
+                continue
+            if '<sitemapindex' in head:
+                continue  # an index lists maps, not pages
+            out.append(rel)
+    out.sort()
+    if 'sitemap.xml' in out:  # the aggregator yields to the section maps
+        out.remove('sitemap.xml')
+        out.append('sitemap.xml')
+    return out
+
+
+def main():
+    check = '--check' in sys.argv
+    seen = {}
+    dropped = 0
+    touched = []
+    for rel in sitemap_files():
+        text = open(rel, encoding='utf-8', errors='replace').read()
+        blocks = URL_BLOCK.findall(text)
+        if not blocks:
+            continue
+        keep = []
+        removed = 0
+        for block in blocks:
+            m = LOC.search(block)
+            if not m:
+                keep.append(block)
+                continue
+            url = m.group(1)
+            if url.endswith('.xml'):  # a map reference, not a page
+                keep.append(block)
+                continue
+            if url in seen:
+                removed += 1
+                continue
+            seen[url] = rel
+            keep.append(block)
+        if removed:
+            dropped += removed
+            touched.append((rel, removed))
+            if not check:
+                head = text.split('<url', 1)[0]
+                tail = '</urlset>' if '</urlset>' in text else ''
+                open(rel, 'w', encoding='utf-8').write(head + ''.join(keep) + tail + '\n')
+    print('page URLs kept: %d | duplicate lines removed: %d | maps touched: %d' % (len(seen), dropped, len(touched)))
+    for rel, n in touched[:15]:
+        print('  %-46s -%d' % (rel, n))
+    if check and dropped:
+        print('::error title=sitemap::%d duplicate page URLs across sitemaps' % dropped)
+        return 1
+    return 0
+
+
+if __name__ == '__main__':
+    sys.exit(main())

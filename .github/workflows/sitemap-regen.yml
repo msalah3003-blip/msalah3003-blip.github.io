@@ -38,20 +38,16 @@ jobs:
         # فضل متدرج جوّه `sitemap_index.xml` خمسة أيام وجوجل بيرفض الولد ده كله.
         # دلوقتي بيكتب فعلًا، والحارس اللي بعده بيفشل لو رجع.
         run: python3 .github/gen_sitemap_index.py
+      - name: Dedupe — every page URL in exactly one sitemap
+        # 26 Dec (main): 1,006 duplicate <loc> lines across the served maps, and four agents quoted
+        # four different totals for one site. A section map keeps its URL; the root aggregator yields
+        # to it, and between two section maps the alphabetically first keeps it. Deterministic.
+        run: python3 .github/dedupe_sitemaps.py
+
       - name: Guard — every URL appears in exactly one sitemap
-        # 26 Dec (main): 1,006 lines were duplicates of URLs another sitemap already listed.
-        # A URL in three sitemaps is three signals for one page, and it spends crawl budget on
-        # a page Google already has. This fails the run if a duplicate comes back.
-        run: |
-          set -e
-          # صفحات بس — روابط الخرائط نفسها (…sitemap*.xml) مش صفحات، ومكانها في الفهرس عادي.
-          n=$(grep -ho '<loc>[^<]*</loc>' sitemap.xml sitemaps/main.xml */sitemap.xml 2>/dev/null | grep -v '\.xml</loc>' | sort | uniq -d | wc -l)
-          echo "duplicate URLs across sitemaps: $n"
-          if [ "$n" != "0" ]; then
-            grep -ho '<loc>[^<]*</loc>' sitemap.xml sitemaps/main.xml */sitemap.xml 2>/dev/null | grep -v '\.xml</loc>' | sort | uniq -d | head -10
-            echo "::error title=sitemap::$n URLs appear in more than one sitemap"
-            exit 1
-          fi
+        # Same check, no writes: fails the run if a duplicate comes back.
+        run: python3 .github/dedupe_sitemaps.py --check
+
       - name: Guard — a sitemap index may not list another index
         run: |
           set -e
