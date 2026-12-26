@@ -57,22 +57,26 @@ jobs:
           set -euo pipefail
           git config user.name "agent-01MAN1KX8Q4ECPHZF1DPH49SP1"
           git config user.email "agent-01MAN1KX8Q4ECPHZF1DPH49SP1@instinct.local"
-          git add data/trends/pages.json
-          if git diff --cached --quiet; then
-            echo "the map is unchanged"
-            exit 0
-          fi
-          git commit -q -m "trends pages: $(python3 -c 'import json;d=json.load(open("data/trends/pages.json"));print("%d of %d rows have a page" % (d["on_site"], d["items"]))')"
+          commit() {
+            git add data/trends/pages.json
+            if git diff --cached --quiet; then echo "the map is unchanged"; return 1; fi
+            git commit -q -m "trends pages: $(python3 -c 'import json;d=json.load(open("data/trends/pages.json"));print("%d of %d rows have a page" % (d["on_site"], d["items"]))')"
+            return 0
+          }
           # This repository takes a commit every few minutes from several directions, so a push is
-          # expected to be rejected sometimes. Rebase and retry; a rejected push is not a failure.
+          # expected to be rejected sometimes. A generated file cannot be rebased - the first attempt
+          # proved that: the rebase conflicted on pages.json itself. So on rejection the new head is
+          # taken and the map is regenerated on top of it, which is what "current" means here.
           for attempt in 1 2 3 4 5; do
+            if ! commit; then exit 0; fi
             if git push 2>&1; then
               echo "pushed on attempt $attempt"
               exit 0
             fi
-            echo "push rejected on attempt $attempt; rebasing on the new head"
+            echo "push rejected on attempt $attempt; taking the new head and regenerating"
             git fetch -q origin main
-            git rebase -q origin/main || { echo "::error::could not rebase the map onto main"; exit 1; }
+            git reset -q --hard origin/main
+            python3 empire-app/tools/pages_map.py --root . --out data/trends/pages.json
           done
           echo "::error::could not push the map after five attempts"
           exit 1
