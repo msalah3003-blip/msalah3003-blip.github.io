@@ -47,10 +47,6 @@ jobs:
         run: |
           D=$(date -u +%F)
           python3 tools/counter_coverage.py report "$D" > "data/audience/page-coverage-$D.json"
-      - name: ad fingerprint canary
-        run: |
-          D=$(date -u +%F)
-          python3 tools/audience_adwatch.py "$D" > "data/audience/adwatch-$D.json"
       - name: changes since yesterday
         run: |
           D=$(date -u +%F)
