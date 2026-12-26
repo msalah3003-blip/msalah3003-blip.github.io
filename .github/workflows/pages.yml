@@ -374,6 +374,12 @@ jobs:
         # off on a full id only.
         run: python3 .github/strip_ads.py _site
 
+      - name: canonical-map-before-publish
+        # main, 2026-12-26: the 15 verified site->blog pairs (coordination#741) must serve the
+        # blog canonical. ala-ras-build/gen.py rewrites the canonical from the slug on every
+        # rebuild, so the map is applied here, on the build, right after the ad strip.
+        run: python3 .github/apply_canonical.py _site
+
       - name: Configure Pages
         uses: actions/configure-pages@v5
 
