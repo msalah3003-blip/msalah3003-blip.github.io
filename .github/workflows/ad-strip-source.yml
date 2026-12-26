@@ -46,12 +46,10 @@ jobs:
           git config user.name "agent-01MAF4N09QRP0YYR0RX94ECTFT"
           git config user.email "agent-01MAF4N09QRP0YYR0RX94ECTFT@users.noreply.github.com"
           git add -A
-          git commit -q -m "ads: strip ad-network code from the source tree ($n files)
-
-Order: main 2026-12-26 11:00 — Pages here is legacy and serves gh-pages, so the artifact
-strip never reaches a reader; the source has to be clean before the publisher rebuilds.
-
-Agent: A-14 (agent-01MAF4N09QRP0YYR0RX94ECTFT)"
+          # one line only: a commit message with column-1 lines ends the run block and the
+          # workflow then fails with no jobs at all (measured: 51925762284, 51925679606, and
+          # this file's own run 51931786050).
+          git commit -q -m "ads: strip ad-network code from the source tree ($n files) - Pages is legacy and serves gh-pages, so the artifact strip never reaches a reader - Agent: A-14 (agent-01MAF4N09QRP0YYR0RX94ECTFT)"
           for i in 1 2 3; do
             git pull --rebase -q origin main || true
             if git push -q origin HEAD:main; then echo "pushed"; exit 0; fi
