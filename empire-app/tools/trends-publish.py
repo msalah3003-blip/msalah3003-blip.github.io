@@ -1018,6 +1018,40 @@ def enrich(payload):
     # publish: it only removes a wrong target.
     drop_non_arabic_targets(items)
 
+    # --- our own site is a target too -----------------------------------------------------------------
+    # main, 26 Dec: 28 cycles, 189 stories, 27 routing targets and not one story ever routed to
+    # ala-ras-kol-daqiqa. The site's own sections were read off the served page rather than guessed -
+    # تقنية · اقتصاد · علوم · عالم · مصر · ثقافة · رياضة · أديان - and each engine field is mapped to the
+    # section it belongs in. This claims only rows nobody else can take: a story that already has a
+    # property keeps it, because taking one away from another property is a decision for the estate, not
+    # for the publisher.
+    ROUTE_SITE = os.environ.get("FEED_ROUTE_SITE") or "ala-ras-kol-daqiqa"
+    ROUTE_SITE_FIELDS = {
+        "tech": "tech", "technology": "tech", "ai": "tech", "space": "science", "science": "science",
+        "nature": "science", "health": "science", "world": "world", "geography": "world",
+        "money": "money", "business": "money", "economy": "money", "cars": "money", "home": "money",
+        "egypt": "egypt", "culture": "culture", "mystery": "culture", "food": "culture",
+        "sport": "sport", "faith": "faith", "religion": "faith",
+        # travel and education are deliberately absent: the first two rows they would have claimed were a
+        # child-trafficking case and a university cheating punishment, and neither belongs under ثقافة. A
+        # field that needs a stretch to map is a field that should stay parked.
+    }
+    # The payload marks a story with no property by the literal string "needs a new property", not by an
+    # empty route - five rows carried it on the 04:59Z feed. Both spellings mean the same thing here.
+    NO_PROPERTY = {"", "needs a new property"}
+    routed_to_site = 0
+    for it in items:
+        if (it.get("route_to") or "").strip().lower() not in NO_PROPERTY:
+            continue
+        section = ROUTE_SITE_FIELDS.get((it.get("field") or "").strip().lower())
+        if not section:
+            continue
+        it["route_to"] = ROUTE_SITE
+        it["route_section"] = section
+        it["route_source"] = "site:field-no-property"
+        it["needs_new_site"] = False
+        routed_to_site += 1
+
     # --- which candidates are ready to be built, and why the rest are not -----------------------------
     # 25 Dec: the feed carried 47 stories and one of them had a page. The site line asked for an order
     # to work in and a reason per row, so the reason is measured from facts the engine already holds -
@@ -1314,6 +1348,9 @@ def enrich(payload):
         "properties": {
             "checked": len(health),
             "non_arabic_targets": sum(1 for i in items if i.get("language_block")),
+            "routed_to_site": routed_to_site,
+            "route_site": ROUTE_SITE,
+            "route_site_fields": sorted(ROUTE_SITE_FIELDS),
             "non_arabic_note": ("stories whose routed property is registered in another language: the "
                                 "target is dropped and the story waits for an Arabic property"),
             "dead": sorted({i["property_dead"]["slug"] for i in items if i.get("property_dead")}),
