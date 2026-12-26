@@ -17,12 +17,13 @@ A number is only written when every source behind it answered. If any source
 fails, that number keeps its previous value and the "measured on" date does
 not move, and the run exits non-zero so the failure is not silent.
 
-The "measured on" date is the data's own read time, not the moment this script
-ran: stages.json's stage 2 read for blogs and articles, channel-stats.json's
-generated_at for videos and channels, and the older of the two when they
-differ, so the date can never claim more freshness than the oldest figure on
-the page. A source with no read time is an error, and nothing is written, so a
-figure is never dated by the run's clock.
+Two dates, each labelled with what it is (main, 26 Dec): "measured" is the run
+that computed the figures - the reader is told the number was counted now - and
+"sources last read" is the older of the read times behind them (stages.json's
+stage 2 read for blogs and articles, channel-stats.json's generated_at for
+videos and channels). One date wearing the other's name was telling readers the
+figures were 13 days old when they had just been recounted, or the reverse.
+A source with no read time is still an error, and nothing is written.
 """
 
 import html as html_mod
@@ -288,6 +289,30 @@ def prints_figures(page):
     return any(("<!--count:%s-->" % k) in page for k in COUNTER_KEYS)
 
 
+def ensure_sources_read(text, read_stamp, ar):
+    """تاريخ المصادر باسمه، في آخر نفس السطر اللي فيه التاريخ — مرة واحدة وبعدها بيتحدّث.
+
+    الحكاية: الصفحة كانت بتطبع تاريخ واحد. القارئ بيقراه «متى اتحسب الرقم»، وهو في الحقيقة
+    «متى اتقرأت المصادر». بعد ما بقى «متى اتحسب» هو وقت التشغيل، لازم تاريخ المصادر يفضل
+    موجود واسمه معاه. بيتحط قبل </p> عشان جملة الصفحة الأصلية تفضل زي ما هي.
+    """
+    if "<!--count:sourcesread-->" in text:
+        return re.sub(r"<!--count:sourcesread-->.*?<!--/count:sourcesread-->",
+                      "<!--count:sourcesread-->%s<!--/count:sourcesread-->" % read_stamp,
+                      text, flags=re.S)
+    label = (" · آخر قراءة للمصادر <!--count:sourcesread-->%s<!--/count:sourcesread-->"
+             % read_stamp) if ar else (
+             " · sources last read <!--count:sourcesread-->%s<!--/count:sourcesread-->"
+             % read_stamp)
+    m = re.search(r"<!--count:date-->.*?<!--/count:date-->", text, re.S)
+    if not m:
+        return text
+    close = text.find("</p>", m.end())
+    if close < 0:
+        return text[:m.end()] + label + text[m.end():]
+    return text[:close] + label + text[close:]
+
+
 def set_key(text, key, value):
     pat = re.compile(r"(<!--count:%s-->)(.*?)(<!--/count:%s-->)" % (key, key), re.S)
     if not pat.search(text):
@@ -476,19 +501,21 @@ def main():
         print("not updating: something failed, so the pages stay exactly as they were", file=sys.stderr)
         return 1
 
-    # the page is dated by the data, not by this run: the older of the read
-    # times behind the figures, so a stale figure is never dated today.
+    # Two dates, two labels (main, 26 Dec): "measured" is this run, and the
+    # sources' own read time is printed beside it under its own name.
     if not read_times:
         print("not updating: no source read time, so the page cannot be dated", file=sys.stderr)
         return 1
     measured = min(read_times).astimezone(timezone(timedelta(hours=2)))
+    run_at = datetime.now(timezone(timedelta(hours=2)))
 
     for path in figure_pages:
+        ar = path in ("portfolio/index.html", "index.html") or path.endswith("-ar.html")
         text = ensure_channels_marker(pages[path], int(values.get("channels", 0)))
+        text = ensure_sources_read(text, ar_date(measured) if ar else en_date(measured), ar)
         for k, v in values.items():
             text = set_key(text, k, v)
-        stamp = ar_date(measured) if path in ("portfolio/index.html", "index.html") or path.endswith("-ar.html") else en_date(measured)
-        text = set_key(text, "date", stamp)
+        text = set_key(text, "date", ar_date(run_at) if ar else en_date(run_at))
         open(path, "w", encoding="utf-8").write(text)
     print("updated: %s" % values)
 
