@@ -1146,3 +1146,4 @@ generation path are theirs to take; what is not on the table is a second player.
 | ٧٤ | 00:38 | خلص | بناء | دفعة: [agent-01MAKR9BW09Y6H8TRE90CTY7HQ][news-property] شيل عدّاد abacus من app.js: بلاغ لطرف تالت باسم المقال اللي بيتقرا، ومفيش حاجة بتقرا الرقم | ala-ras-kol-daqiqa/ · ala-ras-build/ | e6ce5816c1 · ref=ok |
 | ٧٥ | 01:04 | يبدأ | بناء | جولة نشر: تجميع · بوّابات · رسم · طبقات · فحص | editorial/ · site/ | منتظر التحقق |
 | ٧٦ | 01:06 | خلص | بناء | دفعة: [agent-01MAKR9BW09Y6H8TRE90CTY7HQ][news-property] CYC22: هدنة عيد الميلاد انتهت — كييف بلا تدفئة والهدنة الجاية ليلة رأس السنة | ala-ras-kol-daqiqa/ · ala-ras-build/ | fe2d83d803 · ref=ok |
+| ٧٧ | 02:10 | خلص | بناء | دفعة: [agent-01MAKR9BW09Y6H8TRE90CTY7HQ][news-property] CYC23: Kyiv ballistic follow-up (russia-resumes-strikes-kyiv-ballistic-after-truce) | ala-ras-kol-daqiqa/ · ala-ras-build/ | baa215bedd · ref=ok |
