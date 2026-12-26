@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
 """
-حارس إعلانات al-aqeedah — بقى بيشيل كود الشبكات، مش بيحقن.
+حارس إعلانات الموقع كله — بيشيل كود الشبكات، مش بيحقن.
 
 2026-12-26 (main): Adsterra وMonetag موقوفين على GitHub Pages (جسم #233). الملف ده كان
 بياخد زونات Monetag ومفاتيح Adsterra من القالب .github/page-skeleton-al-aqeedah.html
@@ -11,8 +11,13 @@
 الخروج: 0 لو الصفحات نضيفة، 1 لو أي كود شبكة إعلانات لسه فيها.
 
 الاستخدام:
-    python3 .github/tools/al_aqeedah_ads.py            # فحص فقط
-    python3 .github/tools/al_aqeedah_ads.py --fix      # ينضّف ويكتب
+    python3 .github/tools/al_aqeedah_ads.py            # فحص al-aqeedah فقط
+    python3 .github/tools/al_aqeedah_ads.py --fix      # ينضّف al-aqeedah ويكتب
+    python3 .github/tools/al_aqeedah_ads.py --all      # فحص الموقع كله
+    python3 .github/tools/al_aqeedah_ads.py --all --fix  # ينضّف الموقع كله ويكتب
+
+2026-12-26 (main): اتوسّع ليشمل الموقع كله بعد ما أدستيرا رجعت على ٩١٣ صفحة
+بكوميت b5173f1. الحارس ده هو الجهة الوحيدة المسموح لها تلمس كود الإعلانات.
 """
 
 import argparse
@@ -23,6 +28,8 @@ import sys
 
 SITE_DIR = "al-aqeedah"
 SKIP = {"credits.html"}
+# فولدرات مبيتلمسش: القوالب (.github) بتتنضّف بإيد من جلسة المالك، والـbuild والـassets مش صفحات.
+EXCLUDE = {".git", "_site", "node_modules", ".github", "assets"}
 NET = r"nap5k|bauval|atOptions|highperformanceformat|effectivegatecpm|monetag|adsterra"
 FP = re.compile(NET, re.I)
 SCR = re.compile(r"<script\b[^>]*>(?:(?!</script>).)*?(?:%s)(?:(?!</script>).)*?</script>[ \t]*\n?" % NET, re.S | re.I)
@@ -43,14 +50,25 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--root", default=".")
     ap.add_argument("--fix", action="store_true")
+    ap.add_argument("--all", action="store_true")
     ap.add_argument("pages", nargs="*")
     args = ap.parse_args()
     root = args.root
 
-    pages = args.pages or sorted(
-        p for p in glob.glob(os.path.join(root, SITE_DIR, "*.html"))
-        if os.path.basename(p) not in SKIP and os.path.getsize(p) > 1500
-    )
+    if args.pages:
+        pages = args.pages
+    elif args.all:
+        pages = sorted(
+            p for p in glob.glob(os.path.join(root, "**", "*.html"), recursive=True)
+            if not (set(os.path.normpath(p).split(os.sep)) & EXCLUDE)
+            and os.path.basename(p) not in SKIP
+            and os.path.getsize(p) > 1500
+        )
+    else:
+        pages = sorted(
+            p for p in glob.glob(os.path.join(root, SITE_DIR, "*.html"))
+            if os.path.basename(p) not in SKIP and os.path.getsize(p) > 1500
+        )
     dirty = fixed = 0
     for page in pages:
         with open(page, encoding="utf-8", errors="surrogateescape") as fh:
