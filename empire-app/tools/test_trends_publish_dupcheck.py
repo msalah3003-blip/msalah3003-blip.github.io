@@ -25,7 +25,8 @@ WANTED = ("title_tokens", "title_overlap", "published_corpus", "published_duplic
           "dup_overlap", "dup_blocking", "dup_note", "numbers_in", "material_new_fact",
           "update_verdict", "_same_figure", "_as_number", "property_is_dead", "property_urls",
           "brief_from_html", "number_details",
-          "property_languages", "is_arabic_language", "drop_non_arabic_targets", "topic_link")
+          "property_languages", "is_arabic_language", "drop_non_arabic_targets", "topic_link",
+          "source_verdict", "latency_minutes", "source_host", "parse_dt")
 CONSTANTS = ("BRIEF_TIMEOUT", "BRIEF_FACTS", "BRIEF_SECTIONS", "_UNITS",
              "DEAD_STATUS", "PROPERTY_CHECK_TIMEOUT",
              "DUP_BLOCK_OVERLAP", "DUP_WINDOW_DAYS", "DUP_NOTE_OVERLAP",
@@ -53,7 +54,8 @@ def load(path=PUBLISHER):
         if name not in body:
             raise SystemExit("publisher no longer defines %s" % name)
     ns = {"os": os, "re": __import__("re"), "html_mod": __import__("html"),
-          "urllib": __import__("urllib.request").request, "json": __import__("json")}
+          "urllib": __import__("urllib.request").request, "json": __import__("json"),
+          "datetime": __import__("datetime"), "email": __import__("email.utils")}
     exec(body, ns)
     return ns
 
@@ -185,6 +187,7 @@ def main():
         ("brief: a bullet list is dropped", "3743" not in joined),
         ("brief: the skeleton has three sections", len(brief.get("sections") or []) == 3),
         ("brief: the numbers are carried", any(d.get("value") == "1.5" for d in (brief.get("numbers") or []))),
+        ("brief: the body word count is carried", (brief.get("body_words") or 0) > 0),
     ]
     nd = ns["number_details"]("ورفع البنك سعر الفائدة الرئيسي إلى 1.5% في اجتماعه يوم 18 ديسمبر")
     num_cases = [
@@ -245,7 +248,24 @@ def main():
         ("topic: a topic with no page has no link", _lk({"topic_id": "t3"}, _ledger) is None),
         ("topic: a story with no topic has no link", _lk({"page_slug": "x"}, _ledger) is None),
     ]
-    extra = extra + dead_cases + brief_cases + num_cases + lang_cases + topic_cases
+    # 26 Dec, main: the source itself is measured before the row is served - and speed is the metric.
+    _sv = ns["source_verdict"]
+    _lm = ns["latency_minutes"]
+    source_cases = [
+        ("source: a loaded page with a body is usable", _sv({"status": 200, "words": 428}) == "loaded"),
+        ("source: a loaded page with no body is dropped", _sv({"status": 200, "words": 0}) == "drop"),
+        ("source: a 403 is not a verdict on the story", _sv({"status": 403, "words": 0}) == "unverified"),
+        ("source: an unreachable host is not a verdict either", _sv({"status": "unreachable", "words": 0}) == "unverified"),
+        ("source: no probe means no verdict", _sv(None) is None),
+        ("speed: 21:55:17 to 22:09:44 is 14.4-14.5 minutes",
+         14.4 <= (_lm("2026-12-25T21:55:17Z", "2026-12-25T22:09:44Z") or 0) <= 14.5),
+        ("speed: a negative gap is an impossible clock, not speed",
+         _lm("2026-12-25T22:09:44Z", "2026-12-25T21:55:17Z") is None),
+        ("speed: a missing clock is no number", _lm(None, "2026-12-25T21:55:17Z") is None),
+        ("speed: the host is the domain without www",
+         ns["source_host"]("https://www.space.com/x") == "space.com"),
+    ]
+    extra = extra + dead_cases + brief_cases + num_cases + lang_cases + topic_cases + source_cases
     for label, ok in extra:
         print("%s %s" % ("ok  " if ok else "FAIL", label))
         if not ok:

@@ -542,6 +542,13 @@ BRIEF_TIMEOUT = float(os.environ.get("FEED_BRIEF_TIMEOUT") or 8)
 BRIEF_FACTS = int(os.environ.get("FEED_BRIEF_FACTS") or 5)
 BRIEF_SECTIONS = (u"ما حدث", u"الأرقام", u"لماذا يهم")
 
+# The speed goal main set on 26 Dec: a story should reach a brief inside an hour of the source
+# publishing it. The number is only a measurement when both clocks are read from the source itself.
+SPEED_TARGET_MINUTES = float(os.environ.get("FEED_SPEED_TARGET_MINUTES") or 60)
+SOURCE_TIMEOUT = float(os.environ.get("FEED_SOURCE_TIMEOUT") or 8)
+SOURCE_WORKERS = int(os.environ.get("FEED_SOURCE_WORKERS") or 8)
+SOURCE_FETCH_MAX = int(os.environ.get("FEED_SOURCE_FETCH_MAX") or 60)
+
 
 # The units a source states next to its numbers, so a figure can be carried with the thing it counts
 # instead of as a bare digit. This is a lexicon, not an interpretation: what a number measures is taken
@@ -614,7 +621,80 @@ def brief_from_html(raw, url=None):
             seen_n.add(k)
             numbers.append(d)
     return {"source_url": url, "facts": facts, "numbers": numbers[:12],
+            "body_words": len(body.split()) if body else 0,
             "sections": list(BRIEF_SECTIONS)}
+
+
+def source_host(url):
+    """The domain a URL sits on, without www - the unit a two-domain check counts in."""
+    m = re.match(r"https?://([^/]+)", (url or "").strip())
+    return m.group(1).lower().replace("www.", "") if m else ""
+
+
+def source_probe(url, timeout=None):
+    """What the source page itself gives: does it load, how many words, and its first numbered sentence.
+
+    26 Dec, main: the site gate refused every row of a shortlist - two rows had no attributed quote, one
+    source would not load, one body carried zero words. None of those four needed a writer to discover:
+    one request per row answers all of them, and the row can be fixed or removed before it is served.
+    A failed request is recorded, never raised: this can never stop a publish.
+    """
+    timeout = SOURCE_TIMEOUT if timeout is None else timeout
+    out = {"url": url, "ok": False, "status": None, "words": 0, "quote": None,
+           "quote_source": None, "host": source_host(url)}
+    if not url:
+        out["error"] = "no url"
+        return out
+    try:
+        req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0 (trend-engine source)"})
+        with urllib.request.urlopen(req, timeout=timeout) as r:
+            raw = r.read(600000).decode("utf-8", "replace")
+            out["status"] = r.status
+    except Exception as e:
+        code = getattr(e, "code", None)
+        out["status"] = code if isinstance(code, int) else "unreachable"
+        out["error"] = "%s: %s" % (type(e).__name__, str(e)[:80])
+        return out
+    try:
+        b = brief_from_html(raw, url)
+    except Exception:
+        b = {}
+    facts = b.get("facts") or []
+    out["words"] = int(b.get("body_words") or 0)
+    out["ok"] = bool(raw) and out["words"] > 0
+    for sent in facts:
+        if number_details(sent):
+            out["quote"] = sent.strip()
+            out["quote_source"] = url
+            break
+    return out
+
+
+def source_verdict(probe):
+    """What one probe means for the row: 'loaded', 'drop' or 'unverified'.
+
+    Only a page that loaded and carried no body is dropped. A request that failed - a 403 from a site
+    that blocks bots, a timeout, a DNS miss - says nothing about the story, and removing a real story
+    because our fetch was refused is the mistake the dead-property check already learned not to make.
+    """
+    if not probe:
+        return None
+    if probe.get("status") == 200:
+        return "loaded" if (probe.get("words") or 0) > 0 else "drop"
+    return "unverified"
+
+
+def latency_minutes(event, fetched):
+    """Minutes from the source's own publication time to the moment the engine saw the story.
+
+    A negative number means the clock is impossible - the story was 'seen' before it was published,
+    which is a date read wrong, not speed - so it is recorded as impossible and never averaged in.
+    """
+    a, b = parse_dt(event), parse_dt(fetched)
+    if not (a and b):
+        return None
+    m = (b - a).total_seconds() / 60.0
+    return round(m, 1) if m >= 0 else None
 
 
 def brief_from_page(url, timeout=None):
@@ -749,6 +829,43 @@ def enrich(payload):
             it["published_at_source"] = how
             it["published_at_checked"] = bool(t)
 
+    # --- the source itself: does it load, how much text does it carry, and what does it say in numbers --
+    # 26 Dec, main: the site gate refused every row of a shortlist - two rows had no attributed quote, one
+    # source would not load, one body carried zero words. None of that needs a writer to discover: one
+    # request per row answers all of it, and a row whose source has no body is removed here rather than
+    # handed on. Bounded and unraiseable: a failed probe leaves the row exactly as it was.
+    probe_targets, probes = [], {}
+    for it in items:
+        u = (it.get("source_url") or "").strip()
+        if u and u not in probe_targets:
+            probe_targets.append(u)
+    if probe_targets:
+        try:
+            with ThreadPoolExecutor(max_workers=SOURCE_WORKERS) as ex:
+                for pr in ex.map(source_probe, probe_targets[:SOURCE_FETCH_MAX]):
+                    probes[pr["url"]] = pr
+        except Exception:
+            probes = {}
+    dropped_no_body, kept = [], []
+    for it in items:
+        pr = probes.get((it.get("source_url") or "").strip())
+        verdict = source_verdict(pr)
+        if pr:
+            it["source_http"] = pr.get("status")
+            it["source_verdict"] = verdict
+            it["body_words"] = pr.get("words") if verdict == "loaded" else None
+            it["quote"] = pr.get("quote")
+            it["quote_source"] = pr.get("quote_source")
+            it["source_urls"] = [it.get("source_url")] if verdict == "loaded" else []
+            it["source_domains"] = sorted({source_host(u) for u in it["source_urls"] if u})
+            if verdict == "drop":
+                dropped_no_body.append({"title_ar": it.get("title_ar"), "url": it.get("source_url"),
+                                        "status": pr.get("status")})
+                continue
+        kept.append(it)
+    if dropped_no_body:
+        items = kept
+
     counts = {"fresh": 0, "stale": 0, "no_date": 0}
     for it in items:
         u = canon_url(it.get("source_url"))
@@ -772,6 +889,39 @@ def enrich(payload):
         else:
             it["status"] = "stale"
         counts[it["status"]] += 1
+
+    # --- how fast: the source's own publication time against the moment the engine saw the story -------
+    # main, 26 Dec: being first is the product, and the number that proves it is this gap, not the count
+    # of stories. Both clocks are already read from the source; a negative gap is an impossible clock and
+    # is counted separately instead of being averaged in.
+    for it in items:
+        it["event_at"] = it.get("published_at")
+        it["fetched_at"] = it.get("story_first_seen")
+        it["latency_minutes"] = latency_minutes(it.get("event_at"), it.get("fetched_at"))
+    speed = sorted(i["latency_minutes"] for i in items if i.get("latency_minutes") is not None)
+    impossible_clock = sum(1 for i in items
+                           if i.get("event_at") and i.get("fetched_at")
+                           and i.get("latency_minutes") is None)
+
+    def _pct(vals, p):
+        if not vals:
+            return None
+        k = max(1, int(round(len(vals) * p / 100.0)))
+        return vals[min(k, len(vals)) - 1]
+
+    speed_summary = {
+        "target_minutes": SPEED_TARGET_MINUTES,
+        "n": len(speed),
+        "median_minutes": _pct(speed, 50),
+        "p90_minutes": _pct(speed, 90),
+        "fastest_minutes": speed[0] if speed else None,
+        "slowest_minutes": speed[-1] if speed else None,
+        "under_target": sum(1 for x in speed if x <= SPEED_TARGET_MINUTES),
+        "impossible_clock": impossible_clock,
+        "note": ("minutes from the source's own publication time to the moment the engine saw the story; "
+                 "impossible_clock counts rows whose seen time is earlier than the source's own date and "
+                 "is never averaged in"),
+    }
 
     have, by_url, by_title = site_index()
     for it in items:
@@ -1072,6 +1222,21 @@ def enrich(payload):
         "with_story_first_seen": sum(1 for i in items if i.get("story_first_seen")),
         "from_radar": sum(1 for i in items if i.get("story_first_seen_source") == "radar"),
         "status_counts": counts,
+        "speed": speed_summary,
+        "sources": {
+            "probed": len(probes),
+            "loaded": sum(1 for p in probes.values() if p.get("ok")),
+            "failed": sum(1 for p in probes.values() if not p.get("ok")),
+            "with_quote": sum(1 for i in items if i.get("quote")),
+            "with_body": sum(1 for i in items if (i.get("body_words") or 0) > 0),
+            "dropped_no_body": len(dropped_no_body),
+            "dropped": dropped_no_body[:10],
+            "unverified": sum(1 for i in items if i.get("source_verdict") == "unverified"),
+            "two_domains": sum(1 for i in items if len(i.get("source_domains") or []) >= 2),
+            "note": ("one request per row: does the source load, how many words it carries, and the first "
+                     "sentence of it that states a number. The payload carries one article URL per story "
+                     "and outlet names without links, so two domains per row is measured here, never assumed"),
+        },
         "ledger_topics": len(ledger),
         "pages": page_counts,
         "candidates": {"ready": why_counts.get("ready", 0), "open": len(open_candidates),
