@@ -23,8 +23,8 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 PUBLISHER = os.path.join(HERE, "trends-publish.py")
 WANTED = ("title_tokens", "title_overlap", "published_corpus", "published_duplicate",
           "dup_overlap", "dup_blocking", "dup_note", "numbers_in", "material_new_fact",
-          "update_verdict", "_same_figure", "_as_number", "property_is_dead", "property_urls", "brief_from_html")
-CONSTANTS = ("BRIEF_TIMEOUT", "BRIEF_FACTS", "BRIEF_SECTIONS",
+          "update_verdict", "_same_figure", "_as_number", "property_is_dead", "property_urls", "brief_from_html", "number_details")
+CONSTANTS = ("BRIEF_TIMEOUT", "BRIEF_FACTS", "BRIEF_SECTIONS", "_UNITS",
              "DEAD_STATUS", "PROPERTY_CHECK_TIMEOUT",
              "DUP_BLOCK_OVERLAP", "DUP_WINDOW_DAYS", "DUP_NOTE_OVERLAP",
              "_AR_DIACRITICS", "_AR_FOLD", "_AR_STOP", "_AR_DIGITS", "_NEW_PARTY",
@@ -182,7 +182,14 @@ def main():
         ("brief: the navigation list is dropped", "i24NEWS" not in joined),
         ("brief: a bullet list is dropped", "3743" not in joined),
         ("brief: the skeleton has three sections", len(brief.get("sections") or []) == 3),
-        ("brief: the numbers are carried", "1.5" in (brief.get("numbers") or [])),
+        ("brief: the numbers are carried", any(d.get("value") == "1.5" for d in (brief.get("numbers") or []))),
+    ]
+    nd = ns["number_details"]("ورفع البنك سعر الفائدة الرئيسي إلى 1.5% في اجتماعه يوم 18 ديسمبر")
+    num_cases = [
+        ("numbers: the value is carried", any(d["value"] == "1.5" for d in nd)),
+        ("numbers: the percent unit is attached", any(d["unit"] == "%" for d in nd)),
+        ("numbers: the sentence comes with it", all(d.get("sentence") for d in nd)),
+        ("numbers: the year 18 keeps a place too", any(d["value"] == "18" for d in nd)),
     ]
     dead_cases = [
         ("a 404 is dead", ns["property_is_dead"](404) is True),
@@ -192,7 +199,7 @@ def main():
         ("a redirect status is alive", ns["property_is_dead"](301) is False),
         ("a failed check is not a dead property", ns["property_is_dead"]("unreachable") is False),
     ]
-    extra = extra + dead_cases + brief_cases
+    extra = extra + dead_cases + brief_cases + num_cases
     for label, ok in extra:
         print("%s %s" % ("ok  " if ok else "FAIL", label))
         if not ok:

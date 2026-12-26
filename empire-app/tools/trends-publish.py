@@ -482,6 +482,34 @@ BRIEF_FACTS = int(os.environ.get("FEED_BRIEF_FACTS") or 5)
 BRIEF_SECTIONS = (u"ما حدث", u"الأرقام", u"لماذا يهم")
 
 
+# The units a source states next to its numbers, so a figure can be carried with the thing it counts
+# instead of as a bare digit. This is a lexicon, not an interpretation: what a number measures is taken
+# from the words that follow it in the source's own sentence.
+_UNITS = (u"%", u"٪", u"مليار", u"مليون", u"ألف", u"تريليون", u"دولار", u"جنيه", u"يورو", u"ريال",
+          u"درهم", u"كيلومتر", u"كم", u"متر", u"طن", u"كيلو", u"عام", u"عامًا", u"سنة", u"سنوات",
+          u"شهر", u"يوم", u"ساعة", u"دقيقة", u"قتيل", u"قتلى", u"شخص", u"نسمة", u"فدان", u"ميجاوات",
+          u"جيجاوات", u"نقطة", u"مرة", u"ضعف", u"في المئة")
+
+
+def number_details(sentence):
+    """Each figure in a sentence with the unit and the words that follow it, taken from the sentence."""
+    t = (sentence or "").translate(_AR_DIGITS).replace(u"\u066b", ".")
+    out, seen = [], set()
+    for m in re.finditer(r"\d[\d.,]*", t):
+        value = m.group(0).strip(".,")
+        if not value:
+            continue
+        tail = t[m.end():].split()[:5]
+        unit = next((w.strip("،.:؛") for w in tail if w.strip("،.:؛") in _UNITS), None)
+        measures = " ".join(w for w in tail[:3])
+        key = (value, unit)
+        if key in seen:
+            continue
+        seen.add(key)
+        out.append({"value": value, "unit": unit, "measures": measures, "sentence": (sentence or "")[:240]})
+    return out
+
+
 def brief_from_html(raw, url=None):
     """The sentences of a source that carry numbers, longest-on-numbers first, plus its skeleton.
 
@@ -516,11 +544,14 @@ def brief_from_html(raw, url=None):
         sentences.append((len(nums), s))
     sentences.sort(key=lambda x: -x[0])
     facts = [s for _, s in sentences[:BRIEF_FACTS]]
-    numbers = []
+    numbers, seen_n = [], set()
     for f in facts:
-        for n in sorted(numbers_in(f)):
-            if n not in numbers:
-                numbers.append(n)
+        for d in number_details(f):
+            k = (d["value"], d["unit"])
+            if k in seen_n:
+                continue
+            seen_n.add(k)
+            numbers.append(d)
     return {"source_url": url, "facts": facts, "numbers": numbers[:12],
             "sections": list(BRIEF_SECTIONS)}
 
@@ -892,7 +923,17 @@ def enrich(payload):
         if not url:
             row["brief"] = {"error": "no source url on the row"}
             continue
-        row["brief"] = brief_from_page(url)
+        b = brief_from_page(url)
+        # The line that says why this row is on the list at all: how many outlets carried it, how old
+        # it is, and the property it fits with its score. Every part is a fact the feed already holds -
+        # it is a placement line, not an editorial angle, and it is labelled as one.
+        age = row.get("story_age_hours")
+        b["placement"] = "%s outlets, %s old, %s (fit %s)" % (
+            row.get("outlet_count"),
+            ("%.1f h" % age) if isinstance(age, (int, float)) else "unknown age",
+            row.get("property"), row.get("fit_score"))
+        b["outline"] = list(BRIEF_SECTIONS)
+        row["brief"] = b
     below_fit = [{"title_ar": r.get("title_ar"), "property": r.get("property"),
                   "fit_score": r.get("fit_score"), "field": r.get("field")}
                  for r in eligible if (r.get("fit_score") or 0) < SHORTLIST_MIN_FIT]
