@@ -122,7 +122,11 @@ jobs:
               exit 0
             fi
             echo "push rejected on attempt $attempt; rebuilding the snapshot on the new head"
-            rm -rf /tmp/radar-ours; mkdir -p /tmp/radar-ours; cp data/radar/* /tmp/radar-ours/
+            # 26 Dec: `cp data/radar/*` refused the briefs/ subdirectory, and `bash -e` killed the
+            # step on it - so the retry loop below never reached attempt 2 and every rejected
+            # push ended the run. Copy files only, and never let one odd entry end the retry.
+            rm -rf /tmp/radar-ours; mkdir -p /tmp/radar-ours
+            find data/radar -maxdepth 1 -type f -exec cp -t /tmp/radar-ours {} +
             # 2026-12-18: the delivery file and the brief bodies were NOT in this list, so every
             # rejected push rebuilt the snapshot and silently dropped data/briefs-pubitems.json from
             # the commit. Measured on the 15:10:43Z snapshot: the commit carried six files under
@@ -189,14 +193,22 @@ jobs:
       - name: 'Fail loudly if the published snapshot is stale'
         if: always()
         run: |
+          # 26 Dec: this step read data/radar/latest.json from the working tree, which the same run
+          # had just regenerated, so it printed "0.0 h old" while main's copy was two hours old - a
+          # gate measuring its own input. It reads the published copy now.
+          git fetch -q origin main
           python3 - <<'PY'
-          import json, datetime, pathlib, sys
-          p = pathlib.Path("data/radar/latest.json")
-          d = json.loads(p.read_text(encoding="utf-8"))
+          import json, datetime, subprocess, sys
+          raw = subprocess.run(["git", "show", "origin/main:data/radar/latest.json"],
+                               capture_output=True, text=True)
+          if raw.returncode != 0:
+              print("::error title=Radar unreadable::cannot read the published snapshot from origin/main")
+              sys.exit(1)
+          d = json.loads(raw.stdout)
           t = datetime.datetime.fromisoformat(d["taken_at"].replace("Z", "+00:00"))
           age_h = (datetime.datetime.now(datetime.timezone.utc) - t).total_seconds() / 3600.0
-          print("published snapshot %s, %.1f h old" % (d["taken_at"], age_h))
+          print("published snapshot on origin/main %s, %.1f h old" % (d["taken_at"], age_h))
           if age_h > 8:
-              print("::error title=Radar stale::the published snapshot is %.1f h old (the floor is 4 h): passes are running but their snapshots are not reaching main" % age_h)
+              print("::error title=Radar stale::the published snapshot is %.1f h old (this step fails past 8 h): passes are running but their snapshots are not reaching main" % age_h)
               sys.exit(1)
           PY
