@@ -60,7 +60,11 @@ jobs:
           commit() {
             git add data/trends/pages.json
             if git diff --cached --quiet; then echo "the map is unchanged"; return 1; fi
-            git commit -q -m "trends pages: $(python3 -c 'import json;d=json.load(open("data/trends/pages.json"));print("%d of %d rows have a page" % (d["on_site"], d["items"]))')"
+            # The ownership gate reverts any commit without an `Agent:` trailer, and a workflow
+            # commit is no exception. Without this line the map is reverted a minute after it lands.
+            git commit -q \
+              -m "trends pages: $(python3 -c 'import json;d=json.load(open("data/trends/pages.json"));print("%d of %d rows have a page" % (d["on_site"], d["items"]))')" \
+              -m "Agent: agent-01MAN1KX8Q4ECPHZF1DPH49SP1"
             return 0
           }
           # This repository takes a commit every few minutes from several directions, so a push is
