@@ -121,9 +121,17 @@ fi
 
 # 26/12 (main): أي صفحة منشورة مش معلنة في الخريطة اللي robots.txt بيعلنها = فشل، بالاسم.
 # البوابة بتقرا robots.txt → سطر Sitemap → الخريطة المعلنة، وبتقارنها بصفحات الشجرة.
-if ! python3 tools/gate_sitemap.py --site ../ala-ras-kol-daqiqa; then
-  echo "✗ بوابة الخريطة فشلت: صفحة قابلة للفهرسة مش معلنة لجوجل — النشر ما خلصش"
-  exit 1
+# 26/12 (main): بوابة الخريطة بتقيس الموقع كله. مشكلة في صفحة مش بتتنشر في الدفعة دي = تحذير،
+# مش وقف. اللي يوقف الدفع هو إن الصفحة اللي بننشرها دلوقتي هي الناقصة.
+if ! sm_out="$(python3 tools/gate_sitemap.py --site ../ala-ras-kol-daqiqa 2>&1)"; then
+  echo "$sm_out"
+  if [ -n "$slugs" ] && echo "$sm_out" | grep -qE "/($(echo "$slugs" | tr ',' '|'))/"; then
+    echo "✗ بوابة الخريطة: الصفحة اللي بننشرها مش معلنة — النشر ما خلصش"
+    exit 1
+  fi
+  echo "! بوابة الخريطة: صفحات تانية على الموقع مش معلنة (مش بتتنشر في الدفعة دي) — تحذير، والدفع مكمّل"
+else
+  echo "$sm_out" | tail -1
 fi
 
 echo "wake prompt: /downloads/push-verify.txt"

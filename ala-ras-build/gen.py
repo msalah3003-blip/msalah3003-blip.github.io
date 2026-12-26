@@ -2369,7 +2369,7 @@ def _ensure_deps():
     return False
 
 
-def run_layers(site_dir):
+def run_layers(site_dir, publishing_slugs=None):
     """طبقات المشاركة والسيو والفحص والبصمة — جوّا نفس الأمر.
 
     ليه هنا مش في الـworkflow: الأكشن بيعمل كوميت لكل اللي gen.py بيكتبه. لو الطبقات
@@ -2394,6 +2394,9 @@ def run_layers(site_dir):
         ("check", [py, os.path.join(tools, "check_seo.py"), "--site", site_dir, "--base-url", base], None),
         ("stamp", [py, os.path.join(tools, "verify_stamp.py"), "--site", site_dir, "--stamp", stamp], None),
     ]
+    # 26/12 (main): البوابات اللي بتقيس صفحات تانية على الموقع ما توقفش النشر — بتسجّل تحذير
+    # وبتكمّل. اللي يوقف النشر هو مشكلة في الصفحة اللي بتتنشر دلوقتي (أو مشكلة عامة مش مرتبطة بصفحة).
+    _publishing = {str(x).strip() for x in (publishing_slugs or []) if str(x).strip()}
     for name, cmd, needs in steps:
         if not os.path.exists(cmd[1]):
             print("[layers:%s] skipped — %s not present" % (name, cmd[1]))
@@ -2403,8 +2406,22 @@ def run_layers(site_dir):
             continue
         r = subprocess.run(cmd, cwd=HERE, capture_output=True, text=True)
         tail = "\n".join((r.stdout or "").strip().splitlines()[-8:])
-        print("[layers:%s] %s\n%s" % (name, "ok" if r.returncode == 0 else "FAILED", tail))
-        if r.returncode != 0:
+        ok = r.returncode == 0
+        if not ok and name == "check" and _publishing:
+            bad_lines = [ln.strip() for ln in (r.stdout or "").splitlines() if ln.strip().startswith("✗")]
+            def _path_of(ln):
+                return ln.lstrip("✗ ").split(":")[0].strip().lstrip("/")
+            mine = [ln for ln in bad_lines
+                    if any(_path_of(ln) == sl + "/index.html" or _path_of(ln).startswith(sl + "/")
+                           for sl in _publishing)]
+            if bad_lines and not mine:
+                print("[layers:%s] WARN — %d مشكلة على صفحات مش بتتنشر في الدورة دي، مش هتوقف النشر:\n%s"
+                      % (name, len(bad_lines), "\n".join(bad_lines[:8])))
+                ok = True
+            elif mine:
+                print("[layers:%s] FAILED — مشكلة في صفحة بتتنشر دلوقتي:\n%s" % (name, "\n".join(mine[:8])))
+        print("[layers:%s] %s\n%s" % (name, "ok" if ok else "FAILED", tail))
+        if not ok:
             sys.exit("layer %s failed — not publishing" % name)
 
 
@@ -2747,7 +2764,7 @@ def cmd_build(args):
     # في الأكشن ولا مرة: الخريطة كانت بترجع لنسخة gen.py (الرئيسية + المقالات بس)
     # والبوابات كانت بتشتغل عندي محليًا بس. الشرط بقى على «بناء حقيقي» مش على العلم.
     if OUTDIR and not PREVIEW:
-        run_layers(os.path.join(HERE, OUTDIR))
+        run_layers(os.path.join(HERE, OUTDIR), [r.get("slug") for r in published])
 
     # حارس البوبندر: main منعه في 24 ديسمبر 2026. الفحص على المخرَج نفسه مش على نيّة الكود،
     # لأن اللي حصل إنه رجع في كوميت من وكيل تاني بعد ما اتشال، والحارس نفسه اتشال في 8657d3e.
