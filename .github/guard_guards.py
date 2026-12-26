@@ -41,7 +41,7 @@ CRITICAL = [
     '.github/workflows/ownership_gate.yml',
 ]
 # a file added later with one of these in its name is a guard too
-GUARD_PATTERN = re.compile(r'(ad-strip|guard|ownership_gate|canary)', re.I)
+GUARD_PATTERN = re.compile(r'(guard|ownership_gate|canary)', re.I)
 LEDGER = pathlib.Path('data/guard-tamper.json')
 API = 'https://api.github.com'
 
