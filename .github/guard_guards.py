@@ -120,22 +120,12 @@ def main():
 
     for path, wid, how in fixed:
         found = dict((p, s) for p, i, s in off).get(path, 'unknown')
-        title = '[TAMPER] guard %s was %s' % (path.split('/')[-1], found)
-        body = '\n'.join([
-            '**حارس إعلانات كان متعطّل ورجع شغّال.**',
-            '',
-            '| البند | القيمة |',
-            '| --- | --- |',
-            '| الوركفلو | `%s` |' % path,
-            '| id | `%s` |' % wid,
-            '| الحالة اللي اتلقي عليها | `%s` |' % found,
-            '| وقت الرصد (UTC) | `%s` |' % now(),
-            '| نتيجة التشغيل | `%s` |' % how,
-            '| مرات التعطيل في آخر ٢٤ ساعة | **%d** |' % recent,
-            '',
-            'main، ٢٦/١٢ ١٢:٠٣: «حد عنده admin بيعطّل الحماية. ده مش تعارض محتوى، ده تجاوز.»',
-            'الحارس ده بيدوّر كل ٣٠ دقيقة: `.github/workflows/guard-guards.yml`.',
-        ])
+        # main, 2026-12-26 12:07: «أي [TAMPER] جديد في الريبو العام يبقى سطر واحد بلا تفاصيل
+        # (وقت + اسم الملف بس). التفاصيل في data/guard-tamper.json.» The public repo carries the
+        # fact, not the forensics: the ledger holds the id, the state found and the enable result.
+        title = '[TAMPER] %s was %s' % (path.split('/')[-1], found)
+        body = '%s · %s · %s · details in data/guard-tamper.json' % (
+            now(), path.split('/')[-1], found)
         if dry:
             print('[dry-run] would open: %s' % title)
             continue
