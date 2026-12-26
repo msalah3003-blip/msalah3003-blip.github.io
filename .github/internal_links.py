@@ -193,7 +193,7 @@ def reachable(base):
     return pages, seen
 
 
-def catch_all(base, pages, seen):
+def catch_all(base, pages, seen, first_name=None):
     """Any page the home page still cannot reach goes on a list at the root.
 
     molakhas measured 2,307 pages with 110 reachable: its pages sit in folders that have
@@ -219,7 +219,9 @@ def catch_all(base, pages, seen):
         out = ('<!doctype html><html lang="ar" dir="rtl">' + head + '<body><main class="wrap">'
                '<h1>كل صفحات الموقع — صفحة %d من %d</h1><ol>%s</ol><nav>%s</nav></main></body></html>'
                % (i, total, lis, ' · '.join(nav)))
-        name = 'all-pages-%d.html' % (i + 1)  # page 1 is the full index; never overwrite it
+        # page 1 is the full index when full_index() writes one; when it cannot (a repo with no
+        # usable sitemap, e.g. khatawat-alsafha) this list has to take the name the home page links.
+        name = (first_name or 'all-pages.html') if i == 1 else 'all-pages-%d.html' % i
         open(os.path.join(base, name), 'w', encoding='utf-8').write(out)
         made += 1
     return made
@@ -374,8 +376,8 @@ def main():
                     break
             open(idx, 'w', encoding='utf-8').write(s)
     pages, seen = reachable(base)
-    made_all = catch_all(base, pages, seen)
     idx_total = full_index(base, sections)
+    made_all = catch_all(base, pages, seen, first_name=None if idx_total else 'all-pages.html')
     foot = add_footer_link(base, idx_total)
     if report:
         print('full index: %d pages in /all-pages.html' % idx_total)
