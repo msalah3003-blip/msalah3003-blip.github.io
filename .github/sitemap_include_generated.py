@@ -52,7 +52,10 @@ def main():
         m = site / name
         if not m.exists():
             continue
-        urls = {norm(u) for u in LOC.findall(m.read_text(encoding='utf-8')) if u.startswith('http')}
+        # a sitemap lists pages, not other sitemaps: 109 section sitemap urls were inside the
+        # urlset on 26 Dec, 2.9% of the map, and google reads a .xml inside a urlset as junk.
+        urls = {norm(u) for u in LOC.findall(m.read_text(encoding='utf-8'))
+                if u.startswith('http') and not u.lower().endswith('.xml')}
         before = len(urls)
         urls |= extra
         body = ''.join('  <url><loc>%s</loc></url>\n' % u for u in sorted(urls))

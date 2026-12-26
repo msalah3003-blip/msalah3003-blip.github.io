@@ -99,6 +99,7 @@ def main():
     before = len(urls)
     urls = sorted(u for u in urls
                   if u.startswith('https://msalah3003-blip.github.io')
+                  and not u.lower().endswith('.xml')
                   and u.split('msalah3003-blip.github.io', 1)[1] not in noindex_paths)
     print('noindex dropped from the merged set: %d' % (before - len(urls)))
 
