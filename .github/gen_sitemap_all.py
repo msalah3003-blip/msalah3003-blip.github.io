@@ -1,0 +1,112 @@
+#!/usr/bin/env python3
+"""Build sitemap-all.xml: this repo's pages from the tree, plus every section
+sitemap served on the same host. Nothing here is a stored snapshot - the list
+of sibling repos comes from the API and their maps are read live, so a new
+section shows up on the next deploy with no edit.
+"""
+import json
+import re
+import subprocess
+import sys
+import urllib.request
+from concurrent.futures import ThreadPoolExecutor
+
+HOST = 'https://msalah3003-blip.github.io'
+OWNER = 'msalah3003-blip'
+UA = 'Mozilla/5.0 (compatible; Googlebot/2.1; +http://www.google.com/bot.html)'
+LOC = re.compile(r'<loc>\s*([^<\s]+)\s*</loc>')
+SKIP_REPOS = {'msalah3003-blip.github.io'}
+
+
+def fetch(url):
+    try:
+        req = urllib.request.Request(url, headers={'User-Agent': UA})
+        return urllib.request.urlopen(req, timeout=12).read().decode('utf-8', 'ignore')
+    except Exception:
+        return ''
+
+
+def locs(text):
+    return [u for u in LOC.findall(text) if u.startswith('http')]
+
+
+def repo_names():
+    names, page = [], 1
+    while page <= 4:
+        req = urllib.request.Request(
+            'https://api.github.com/users/%s/repos?per_page=100&page=%d' % (OWNER, page),
+            headers={'User-Agent': UA, 'Accept': 'application/vnd.github+json'})
+        try:
+            data = json.load(urllib.request.urlopen(req, timeout=25))
+        except Exception as e:
+            print('repo list stopped at page %d: %s' % (page, e))
+            break
+        if not data:
+            break
+        names += [r['name'] for r in data if not r.get('archived')]
+        page += 1
+    return [n for n in names if n not in SKIP_REPOS]
+
+
+def section(urls_out, repo):
+    base = '%s/%s/' % (HOST, repo)
+    found = set()
+    for cand in ('sitemap.xml', 'sitemap_index.xml', 'sitemaps/main.xml'):
+        text = fetch(base + cand)
+        if not text:
+            continue
+        for u in locs(text):
+            if u.endswith('.xml'):
+                found |= set(locs(fetch(u)))
+            else:
+                found.add(u)
+        if found:
+            break
+    return found
+
+
+def main():
+    out = sys.argv[sys.argv.index('--out') + 1] if '--out' in sys.argv else 'sitemap-all.xml'
+    subprocess.run([sys.executable, '.github/gen_sitemap_tree.py', '--out', '/tmp/tree_only.xml'], check=True)
+    urls = set(locs(open('/tmp/tree_only.xml').read()))
+
+    tracked = subprocess.run(['git', 'ls-files', '*.xml'], capture_output=True, text=True).stdout.split()
+    for f in tracked:
+        if 'sitemap' in f.lower() and f not in ('sitemap.xml', 'sitemap-all.xml'):
+            urls |= set(locs(open(f, encoding='utf-8', errors='ignore').read()))
+
+    repos = repo_names()
+    with ThreadPoolExecutor(max_workers=12) as pool:
+        results = list(pool.map(lambda r: section(None, r), repos))
+    hit = 0
+    for s in results:
+        if s:
+            hit += 1
+            urls |= s
+    # a section sitemap in this repo can still list a page whose own <meta> says noindex;
+    # the tree dropped those, so drop them here too - a noindex url in the map is a
+    # contradictory signal to the crawler.
+    noindex_paths = set()
+    for f in subprocess.run(['git', 'ls-files', '*.html'], capture_output=True, text=True).stdout.split():
+        try:
+            head = open(f, encoding='utf-8', errors='ignore').read(4000)
+        except OSError:
+            continue
+        if re.search(r'<meta[^>]+name=["\']robots["\'][^>]+content=["\'][^"\']*noindex', head, re.I):
+            noindex_paths.add('/' + f)
+    before = len(urls)
+    urls = sorted(u for u in urls
+                  if u.startswith('https://msalah3003-blip.github.io')
+                  and u.split('msalah3003-blip.github.io', 1)[1] not in noindex_paths)
+    print('noindex dropped from the merged set: %d' % (before - len(urls)))
+
+    body = ''.join('  <url><loc>%s</loc></url>\n' % u for u in urls)
+    with open(out, 'w', encoding='utf-8') as fh:
+        fh.write('<?xml version="1.0" encoding="UTF-8"?>\n'
+                 '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
+                 + body + '</urlset>\n')
+    print('repos checked: %d, with a sitemap: %d, urls written: %d' % (len(repos), hit, len(urls)))
+
+
+if __name__ == '__main__':
+    main()
