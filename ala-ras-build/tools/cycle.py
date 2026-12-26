@@ -156,6 +156,8 @@ def main():
             f'--files "editorial/ · site/"', timeout=60)
         step("تجميع السجلات", f"{PY} tools/from_editorial.py --editorial editorial --content src/content.json")
         step("فحص الاقتباس", f"{PY} tools/quotecheck.py")
+        # 26 Dec (main, #379): مفتاح «كيان + مجال» مطابق = رفض آلي، وتشابه المتن ≥ ٠٫١٠ = تحذير.
+        step("بوّابة التكرار", f"{PY} tools/gate_dup.py")
         step("بوّابة الاقتباس", f"{PY} tools/gate_quotes.py")
         step("بوّابة الصور", f"{PY} tools/gate_images.py")
         # الترخيص والمؤلف في سطر الحقوق لازم يطابقوا صفحة الملف على كومنز — بيتعاد كل 30 يوم.
