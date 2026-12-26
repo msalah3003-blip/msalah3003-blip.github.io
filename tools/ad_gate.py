@@ -11,9 +11,14 @@ the check that stops that from shipping:
   check DIR BASELINE      compare against the record; exit 1 if any page lost one
   adsense DIR             list pages that carry AdSense *and* a pop-under (not allowed)
   blocks DIR              print the block count for every page
+  forbidden PATH...       exit 1 if any file (including _src data) mentions a forbidden
+                          ad network; prints file:line for each hit
 
-Policy (Mohamed, 17 Dec 23:46): pop-under and in-page push are allowed on our sites.
-The one remaining rule: a page carrying AdSense code must not carry a pop-under.
+Policy (main, 25 Dec 2026, after the scareware overlay): AdSense only. Adsterra
+(bauval.org / highperformanceformat / abscloud) and Monetag (nap5k.com) are forbidden
+everywhere, in built pages and in the data files that build them. This supersedes the
+17 Dec note that allowed pop-unders: blocking Adsterra took the fake "your device is
+infected" overlay from 3/5 mobile loads to 0/3, so the network is out.
 
 Usage:
   python3 tools/ad_gate.py snapshot petro data/ad-baseline/petro.json
@@ -24,6 +29,14 @@ import json
 import os
 import re
 import sys
+
+FORBIDDEN_PATTERNS = [
+    re.compile(r"bauval\.org", re.I),
+    re.compile(r"highperformanceformat", re.I),
+    re.compile(r"abscloud", re.I),
+    re.compile(r"nap5k\.com", re.I),
+    re.compile(r"\badsterra\b", re.I),
+]
 
 BLOCK_PATTERNS = [
     # Monetag loader (pop-under / in-page push)
@@ -154,10 +167,41 @@ def cmd_adsense(root):
     return 0
 
 
+def forbidden_hits(paths):
+    hits = []
+    for root in paths:
+        walk = [root] if os.path.isfile(root) else None
+        if walk is None:
+            walk = []
+            for base, dirs, files in os.walk(root):
+                dirs[:] = [d for d in dirs if d not in (".git", "node_modules", "__pycache__")]
+                walk.extend(os.path.join(base, f) for f in files)
+        for path in walk:
+            if os.path.isdir(path):
+                continue
+            try:
+                with open(path, "r", encoding="utf-8", errors="ignore") as fh:
+                    for n, line in enumerate(fh, 1):
+                        if has_any(FORBIDDEN_PATTERNS, line):
+                            hits.append((path, n, line.strip()[:160]))
+            except OSError:
+                continue
+    return hits
+
+
 def main(argv):
     if len(argv) < 3:
         print(__doc__)
         return 2
+    if argv[1] == "forbidden":
+        hits = forbidden_hits(argv[2:])
+        for path, n, line in hits:
+            print("%s:%d: %s" % (path, n, line))
+        if hits:
+            print("FAIL: %d forbidden ad-network references" % len(hits))
+            return 1
+        print("OK: no forbidden ad-network references")
+        return 0
     cmd, root = argv[1], argv[2]
     if cmd == "blocks":
         return cmd_blocks(root)
