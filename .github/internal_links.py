@@ -207,7 +207,12 @@ def main():
             sections.append((name, len(pages_in(base, name)) + 1))
     home = os.path.join(base, 'index.html')
     if os.path.isfile(home):
-        open(home, 'w', encoding='utf-8').write(insert_block(home, section_list_block(sections, base)))
+        # 26 Dec 10:08 (A-14): build the text BEFORE opening the file for writing. open(...,'w')
+        # truncates first, and the argument was evaluated after it, so the page was read empty and
+        # replaced by the block alone — the home page went from 47 KB to 1.5 KB on molakhas and on
+        # this repo. This is that bug.
+        new_home = insert_block(home, section_list_block(sections, base))
+        open(home, 'w', encoding='utf-8').write(new_home)
     made = 0
     for name, count in sections:
         rel = os.path.join(base, name)
