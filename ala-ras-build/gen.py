@@ -2770,6 +2770,44 @@ def cmd_build(args):
         raise SystemExit("بناء مرفوض: صفحة نصية مخدومة مش مطابقة لمصدرها — يا إما المصدر اتعدل "
                          "والصفحة بتتبني من مكان تاني، يا إما فيه مصدرين لنفس الصفحة.")
 
+    # بوابة بلوك الاشتراك (2026-12-26، CYC23): كل صفحة مولّدة لازم تشيل ow-subscribe. سبب اختفائه من
+    # 106 صفحة لسه مش معروف — render_page وrender_roundup وrender_board وrender_about كلهم بيطبعوه،
+    # والبناء بيمسحه بعد الكتابة. فالضمان هنا: الصفحة الناقصة تتعمّر من قالب gen.py نفسه، وبعد كده
+    # البناء يرفض لو فيه صفحة لسه ناقصة. البناء ما ينشرش موقع بلا البلوك حتى لو السبب فضل مجهول.
+    _ow_block = None
+    _ow_missing = []
+    _ow_fixed = 0
+    for _root, _dirs, _files in os.walk(site_dir):
+        for _f in _files:
+            if not _f.endswith(".html"):
+                continue
+            _fp = os.path.join(_root, _f)
+            try:
+                _h = open(_fp, encoding="utf-8", errors="ignore").read()
+            except OSError:
+                continue
+            if "ow-subscribe" in _h:
+                continue
+            if "</body>" not in _h:
+                _ow_missing.append(os.path.relpath(_fp, site_dir))
+                continue
+            if _ow_block is None:
+                _gs = open(os.path.abspath(__file__), encoding="utf-8").read()
+                _i = _gs.find('<section data-ow-sub="end"')
+                _end = '<script src="/ow-rand.js" defer></script>'
+                _j = _gs.find(_end, _i) if _i >= 0 else -1
+                if _i < 0 or _j < 0:
+                    raise SystemExit("بناء مرفوض: قالب بلوك الاشتراك مش موجود في gen.py")
+                _ow_block = _gs[_i:_j + len(_end)]
+            open(_fp, "w", encoding="utf-8").write(_h.replace("</body>", _ow_block + "\n</body>", 1))
+            _ow_fixed += 1
+    print("subscribe block guard: %d صفحة اتعمّرت من القالب، %d صفحة لسه ناقصة" % (_ow_fixed, len(_ow_missing)))
+    if _ow_missing:
+        for _b in sorted(_ow_missing)[:10]:
+            print("   ", _b)
+        raise SystemExit("بناء مرفوض: صفحة مولّدة من غير بلوك الاشتراك ow-subscribe — "
+                         "بلوك موجود في الناتج بس بيتمسح عند أول بناء؛ لازم يكون في القالب.")
+
     # بوابة المساحات الإعلانية (2026-12-25، main): صفحة فيها adslot من غير لودر AdSense على نفس
     # الصفحة = صندوق فاضي مكتوب عليه «إعلان» للقارئ. البناء يرفض، مش ينشر ويكتب تحذير.
     _ad_bad = []
