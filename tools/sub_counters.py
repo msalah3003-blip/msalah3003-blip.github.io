@@ -62,7 +62,8 @@ def main():
     day = sys.argv[1] if len(sys.argv) > 1 else datetime.date.today().isoformat()
     rows = pages()
     for r in rows:
-        r['visits'] = value(r['key'])
+        r['opens'] = value(r['key'])
+        r['visits'] = r['opens']  # اسم قديم، للتوافق — المعنى: فتح صفحة التحويل
     seen = {}
     for r in rows:
         if r['key']:
@@ -77,7 +78,8 @@ def main():
         'totals': {
             'pages': len(rows),
             'pages_with_visits': len(visited),
-            'visits_sum': sum(r['visits'] for r in visited),
+            'opens_sum': sum(r['opens'] for r in visited),
+            'visits_sum': sum(r['opens'] for r in visited),  # اسم قديم
             'pages_never_visited': sum(1 for r in rows if r['visits'] is None),
             'pages_unread': len(unread),
         },

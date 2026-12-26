@@ -61,7 +61,13 @@ def main():
     vals=[]
     for k in keys:
         vals.append(get(k[0]))
-        time.sleep(0.5)
+        time.sleep(1.2)
+    # retry_unread: إعادة المحاولة على اللي رجع unread بس، بعد استراحة
+    time.sleep(5)
+    for i, v in enumerate(vals):
+        if v == 'unread':
+            vals[i] = get(keys[i][0], tries=2)
+            time.sleep(1.2)
     pages={s:{"pageviews":None,"by_referrer":{}} for s in slugs}
     unread=0  # لازم قبل اللوب: unread += 1 جواه
     for (k,s,r),v in zip(keys,vals):

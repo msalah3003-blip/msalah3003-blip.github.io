@@ -15,6 +15,7 @@
 import json
 import re
 import subprocess
+import time
 import sys
 import datetime
 
@@ -53,7 +54,14 @@ def measure(host):
 def main():
     day = sys.argv[1] if len(sys.argv) > 1 else datetime.date.today().isoformat()
     hosts = blog_hosts()
-    rows = [measure(h) for h in hosts]
+    rows = []
+    for h in hosts:
+        r = measure(h)
+        if r['status'] == 'unread':
+            time.sleep(6)          # بلوجر بيحجب على التسارع — استراحة وإعادة واحدة
+            r = measure(h)
+        rows.append(r)
+        time.sleep(2.5)
     read = [r for r in rows if r["status"] == "read"]
     data = {
         "schema": "audience/blogs/1", "date": day,
