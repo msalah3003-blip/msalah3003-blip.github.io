@@ -20,6 +20,11 @@ HOST = os.environ.get('SITE_HOST', 'msalah3003-blip.github.io')
 
 EXPECTED = {
     "alaamaqar": "@AlAamaqAR",
+    "qasasalanbiyabildalil": "@QasasAlAnbiyaBilDalil",
+    "alfiqhbildalil": "@AlFiqhBilDalil",
+    "waraqatnahw": "@waraqat_nahw",
+    "efhamelkora": "@efham-elkora",
+    "behaviorlabar": "@behaviorlab_ar",
     "alamalhayawanbilarabi": "@AlamAlHayawanBilArabi",
     "alamalquloob": "@AlamAlQuloob",
     "alaqeedahbildalil": "@AlAqeedahBilDalil",
