@@ -82,6 +82,25 @@ def refresh():
 
 
 def load_cache():
+    """كتالوج المدونات: data/blog-titles/<blog>.json (كامل، ملف لكل مدونة) وإلا الكاش القديم.
+
+    الكاش القديم (cross-blog-titles.json) كان ١٩٣ عنوان من فيدات وفهارس — تغطية ناقصة. الكتالوج
+    الكامل ٣٩٣ عنوان من ٣٩٣ صفحة، وده اللي بيتقارن بيه دلوقتي.
+    """
+    out = {}
+    d = os.path.join(ROOT, "data", "blog-titles")
+    if os.path.isdir(d):
+        for f in sorted(os.listdir(d)):
+            if not f.endswith(".json"):
+                continue
+            try:
+                j = json.load(open(os.path.join(d, f), encoding="utf-8"))
+            except Exception:
+                continue
+            name = j.get("blog") or f[:-5]
+            out[name] = [i["title"] for i in (j.get("items") or []) if i.get("title")]
+    if out and sum(len(v) for v in out.values()):
+        return out
     if not os.path.exists(CACHE):
         return {}
     try:
