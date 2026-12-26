@@ -1649,6 +1649,8 @@ def render_page(rec, code, all_langs, feed_stamp):
 </section>
 <script src="/i18n.js" defer></script>
 <script src="/ow-rand.js" defer></script>
+
+<div class="blog-links" style="margin:26px 0 0;padding:16px 18px;border:1px solid rgba(255,255,255,.14);border-radius:14px;text-align:center;font-size:15px;line-height:1.9">   <span style="opacity:.75">المدونة:</span>   <a href="https://ala-ras-kol-daqiqa.blogspot.com/" rel="noopener">المدونة</a> · <a href="https://ala-ras-kol-daqiqa.blogspot.com/p/blog-page.html" rel="noopener">عن المدونة</a> · <a href="https://ala-ras-kol-daqiqa.blogspot.com/p/blog-page_25.html" rel="noopener">اتصل بنا</a> </div> 
 </body></html>
 """ % {"brand": BRAND,
        "foot": ("صفحة لكل خبر مهم، مكتوبة بالعربي أول، بمصادرها وزاويتنا." if code == "ar" else
@@ -1800,6 +1802,8 @@ def render_roundup(rec, feed_stamp):
 </section>
 <script src="/i18n.js" defer></script>
 <script src="/ow-rand.js" defer></script>
+
+<div class="blog-links" style="margin:26px 0 0;padding:16px 18px;border:1px solid rgba(255,255,255,.14);border-radius:14px;text-align:center;font-size:15px;line-height:1.9">   <span style="opacity:.75">المدونة:</span>   <a href="https://ala-ras-kol-daqiqa.blogspot.com/" rel="noopener">المدونة</a> · <a href="https://ala-ras-kol-daqiqa.blogspot.com/p/blog-page.html" rel="noopener">عن المدونة</a> · <a href="https://ala-ras-kol-daqiqa.blogspot.com/p/blog-page_25.html" rel="noopener">اتصل بنا</a> </div> 
 </body></html>
 """ % {"brand": BRAND})
     return "".join(out)
@@ -2121,6 +2125,8 @@ def render_board(recs, feed_stamp, stats):
 </section>
 <script src="/i18n.js" defer></script>
 <script src="/ow-rand.js" defer></script>
+
+<div class="blog-links" style="margin:26px 0 0;padding:16px 18px;border:1px solid rgba(255,255,255,.14);border-radius:14px;text-align:center;font-size:15px;line-height:1.9">   <span style="opacity:.75">المدونة:</span>   <a href="https://ala-ras-kol-daqiqa.blogspot.com/" rel="noopener">المدونة</a> · <a href="https://ala-ras-kol-daqiqa.blogspot.com/p/blog-page.html" rel="noopener">عن المدونة</a> · <a href="https://ala-ras-kol-daqiqa.blogspot.com/p/blog-page_25.html" rel="noopener">اتصل بنا</a> </div> 
 </body></html>
 """ % {"brand": BRAND})
     return "".join(out)
@@ -2167,6 +2173,8 @@ def render_about(recs, stats):
 </section>
 <script src="/i18n.js" defer></script>
 <script src="/ow-rand.js" defer></script>
+
+<div class="blog-links" style="margin:26px 0 0;padding:16px 18px;border:1px solid rgba(255,255,255,.14);border-radius:14px;text-align:center;font-size:15px;line-height:1.9">   <span style="opacity:.75">المدونة:</span>   <a href="https://ala-ras-kol-daqiqa.blogspot.com/" rel="noopener">المدونة</a> · <a href="https://ala-ras-kol-daqiqa.blogspot.com/p/blog-page.html" rel="noopener">عن المدونة</a> · <a href="https://ala-ras-kol-daqiqa.blogspot.com/p/blog-page_25.html" rel="noopener">اتصل بنا</a> </div> 
 </body></html>
 """ % {"brand": BRAND, "base": BASE,
        "cand": esc(str((stats or {}).get("candidates_in"))),
