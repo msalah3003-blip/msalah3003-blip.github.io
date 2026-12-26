@@ -1,0 +1,145 @@
+name: subscribe v2
+
+# main 26 Dec 15:23, on the two defects found in the screenshots:
+#  1) the "read more" links showed raw English slugs in a colour that disappeared on dawak —
+#     they now use each target page's own <title> and a fixed contrasting colour;
+#  2) ai-amali-ar had a second box pointing at another channel — every box on those sites is fixed;
+#  3) the seven sites with no box get three links and no box.
+# Removes itself.
+on:
+  push:
+    paths:
+      - '.github/workflows/wf_sub_v2.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: subscribe-v2
+  cancel-in-progress: false
+
+jobs:
+  fix:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Links carry titles, every box matches, empty sites get links
+        run: |
+          python3 - <<'PY'
+          import pathlib, re, random, html
+
+          REMOVE = ['ai-sehha', 'akhbar', 'ala-ras-kol-daqiqa', 'ashum', 'awraq', 'book', 'ci', 'dawak', 'en',
+                    'exams', 'iqtiisad-ai', 'maharat-ar', 'market', 'namazij', 'news', 'nusuk-codes', 'payroll',
+                    'petro', 'preipo', 'qisas-ar', 'shop', 'sihat-azma', 'thaqafa-ar', 'thughrat', 'water-atlas',
+                    'why-we-forget', 'about', 'follow', 'checklist', 'disclosure', 'trends']
+          NOLINKS = ['al-aqeedah', 'fiqh-bebasata', 'khatawat-alsafha', 'qasas-al-anbiya', 'sallaha-codes', 'molakhas']
+          CLOSE = {
+              'ai-amali-ar': ('مستقبل العالم', 'أخبار التقنية والذكاء الاصطناعي بالعربي، كل أسبوع.', 'mostaqbal3alam'),
+              'dimagh-ala': ('مستقبل العالم', 'أخبار التقنية والذكاء الاصطناعي بالعربي، كل أسبوع.', 'mostaqbal3alam'),
+          }
+
+          MORE = re.compile(r'<nav class="ow-more".*?</nav>\s*', re.S)
+          SEC = re.compile(r'<section[^>]*ow-subscribe.*?</section>\s*', re.S | re.I)
+          NAME_P = re.compile(r'(<p[^>]*font-size:34px[^>]*>)([^<]*)(</p>)')
+          DESC_P = re.compile(r'(<p[^>]*font-size:19px[^>]*>)([^<]*)(</p>)')
+          LINK = re.compile(r'href="[^"]*/go/sub/[^"/]*/?"')
+
+          def title_of(p):
+              try:
+                  s = p.read_text(encoding='utf-8', errors='surrogateescape')
+              except Exception:
+                  return ''
+              m = re.search(r'<title[^>]*>(.*?)</title>', s, re.S | re.I)
+              if not m:
+                  return ''
+              t = re.split(r'\s*[—|·]\s*', html.unescape(m.group(1)))[0].strip()
+              return t[:70]
+
+          def block(site, rel):
+              d = pathlib.Path(site)
+              cands = [f for f in sorted(d.rglob('*.html'))
+                       if f.relative_to(d).as_posix() != rel and not f.relative_to(d).as_posix().startswith('_src/')]
+              random.seed(site + rel)
+              pick = random.sample(cands, min(3, len(cands))) if cands else []
+              items = ''
+              for f in pick:
+                  t = title_of(f) or f.stem.replace('-', ' ')
+                  items += ('<li style="margin:.25rem 0"><a style="color:#0b57a4;text-decoration:underline" '
+                            'href="/%s/%s">%s</a></li>' % (site, f.relative_to(d).as_posix(), html.escape(t)))
+              return ('<nav class="ow-more" style="margin:34px 0;padding:18px 20px;border-top:1px solid currentColor;'
+                      'font-size:1rem"><p style="margin:0 0 10px;font-weight:700">اقرأ كمان على الموقع</p>'
+                      '<ul style="margin:0;padding-inline-start:1.2rem">%s</ul></nav>\n' % items)
+
+          changed = 0
+          for site in REMOVE:
+              d = pathlib.Path(site)
+              if not d.is_dir():
+                  continue
+              for f in sorted(d.rglob('*.html')):
+                  s = f.read_text(encoding='utf-8', errors='surrogateescape')
+                  if 'ow-more' not in s:
+                      continue
+                  rel = f.relative_to(d).as_posix()
+                  s2 = MORE.sub(lambda m: block(site, rel), s)
+                  if s2 != s:
+                      f.write_text(s2, encoding='utf-8', errors='surrogateescape')
+                      changed += 1
+
+          for site, (name, desc, slug) in CLOSE.items():
+              d = pathlib.Path(site)
+              if not d.is_dir():
+                  continue
+              for f in sorted(d.rglob('*.html')):
+                  s = f.read_text(encoding='utf-8', errors='surrogateescape')
+                  if 'ow-subscribe' not in s:
+                      continue
+                  def fix(m):
+                      sec = m.group(0)
+                      sec = NAME_P.sub(lambda x: x.group(1) + name + x.group(3), sec, count=1)
+                      sec = DESC_P.sub(lambda x: x.group(1) + desc + x.group(3), sec, count=1)
+                      sec = LINK.sub('href="/go/sub/%s/"' % slug, sec)
+                      return sec
+                  s2 = SEC.sub(fix, s)
+                  if s2 != s:
+                      f.write_text(s2, encoding='utf-8', errors='surrogateescape')
+                      changed += 1
+
+          for site in NOLINKS:
+              d = pathlib.Path(site)
+              if not d.is_dir():
+                  continue
+              for f in sorted(d.rglob('*.html')):
+                  s = f.read_text(encoding='utf-8', errors='surrogateescape')
+                  if 'ow-more' in s:
+                      continue
+                  rel = f.relative_to(d).as_posix()
+                  b = block(site, rel)
+                  if '</body>' in s:
+                      s = s.replace('</body>', b + '</body>', 1)
+                  else:
+                      continue
+                  f.write_text(s, encoding='utf-8', errors='surrogateescape')
+                  changed += 1
+          print('pages changed: %d' % changed)
+          PY
+
+      - name: Commit and remove this workflow
+        run: |
+          set -euo pipefail
+          git rm -q .github/workflows/wf_sub_v2.yml
+          git add -A
+          if git diff --cached --quiet; then echo "nothing changed"; exit 0; fi
+          git config user.name "subscribe v2"
+          git config user.email "actions@users.noreply.github.com"
+          git commit -q -m "subscribe: titled readable links, every box on topic, links on the boxless sites (main 15:23)"
+          for i in 1 2 3 4 5; do
+            git pull --rebase origin main >/dev/null 2>&1 || true
+            if git push origin HEAD:main; then echo "pushed on attempt $i"; exit 0; fi
+            sleep 8
+          done
+          echo "::error::push failed after 5 attempts"
+          exit 1
