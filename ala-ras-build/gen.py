@@ -1703,7 +1703,7 @@ def render_page(rec, code, all_langs, feed_stamp):
   <p style="margin:0 0 10px;font-size:14px;font-weight:800;letter-spacing:1px;color:#F5C451">قناة على يوتيوب</p>
   <p style="margin:0 0 12px;font-size:27px;line-height:1.3;font-weight:900;color:#fff" data-ow-sub-name>قناة من قنواتنا</p>
   <p style="margin:0 0 22px;font-size:17px;line-height:1.7;color:#E8EEF2">قناة من قنواتنا على يوتيوب، بتتغير كل زيارة.</p>
-  <p style="margin:0"><a data-ow-sub-rand href="/go/sub/ulumbasitascience/" rel="noopener" style="display:block;max-width:560px;margin:0 auto;background:#E02B20;color:#fff;font-size:19px;font-weight:900;padding:18px 24px;border-radius:14px;text-decoration:none">اشترك في القناة على يوتيوب</a></p>
+  <p style="margin:0"><a data-ow-sub-rand href="#" rel="noopener" style="display:block;max-width:560px;margin:0 auto;background:#E02B20;color:#fff;font-size:19px;font-weight:900;padding:18px 24px;border-radius:14px;text-decoration:none">اشترك في القناة على يوتيوب</a></p>
 </section>
 <script src="/i18n.js" defer></script>
 <script src="/ow-rand.js" defer></script>
@@ -1856,7 +1856,7 @@ def render_roundup(rec, feed_stamp):
   <p style="margin:0 0 10px;font-size:14px;font-weight:800;letter-spacing:1px;color:#F5C451">قناة على يوتيوب</p>
   <p style="margin:0 0 12px;font-size:27px;line-height:1.3;font-weight:900;color:#fff" data-ow-sub-name>قناة من قنواتنا</p>
   <p style="margin:0 0 22px;font-size:17px;line-height:1.7;color:#E8EEF2">قناة من قنواتنا على يوتيوب، بتتغير كل زيارة.</p>
-  <p style="margin:0"><a data-ow-sub-rand href="/go/sub/ulumbasitascience/" rel="noopener" style="display:block;max-width:560px;margin:0 auto;background:#E02B20;color:#fff;font-size:19px;font-weight:900;padding:18px 24px;border-radius:14px;text-decoration:none">اشترك في القناة على يوتيوب</a></p>
+  <p style="margin:0"><a data-ow-sub-rand href="#" rel="noopener" style="display:block;max-width:560px;margin:0 auto;background:#E02B20;color:#fff;font-size:19px;font-weight:900;padding:18px 24px;border-radius:14px;text-decoration:none">اشترك في القناة على يوتيوب</a></p>
 </section>
 <script src="/i18n.js" defer></script>
 <script src="/ow-rand.js" defer></script>
@@ -2154,7 +2154,7 @@ def render_board(recs, feed_stamp, stats):
   <p style="margin:0 0 10px;font-size:14px;font-weight:800;letter-spacing:1px;color:#F5C451">قناة على يوتيوب</p>
   <p style="margin:0 0 12px;font-size:27px;line-height:1.3;font-weight:900;color:#fff" data-ow-sub-name>قناة من قنواتنا</p>
   <p style="margin:0 0 22px;font-size:17px;line-height:1.7;color:#E8EEF2">قناة من قنواتنا على يوتيوب، بتتغير كل زيارة.</p>
-  <p style="margin:0"><a data-ow-sub-rand href="/go/sub/ulumbasitascience/" rel="noopener" style="display:block;max-width:560px;margin:0 auto;background:#E02B20;color:#fff;font-size:19px;font-weight:900;padding:18px 24px;border-radius:14px;text-decoration:none">اشترك في القناة على يوتيوب</a></p>
+  <p style="margin:0"><a data-ow-sub-rand href="#" rel="noopener" style="display:block;max-width:560px;margin:0 auto;background:#E02B20;color:#fff;font-size:19px;font-weight:900;padding:18px 24px;border-radius:14px;text-decoration:none">اشترك في القناة على يوتيوب</a></p>
 </section>
 <script src="/i18n.js" defer></script>
 <script src="/ow-rand.js" defer></script>
@@ -2202,7 +2202,7 @@ def render_about(recs, stats):
   <p style="margin:0 0 10px;font-size:14px;font-weight:800;letter-spacing:1px;color:#F5C451">قناة على يوتيوب</p>
   <p style="margin:0 0 12px;font-size:27px;line-height:1.3;font-weight:900;color:#fff" data-ow-sub-name>قناة من قنواتنا</p>
   <p style="margin:0 0 22px;font-size:17px;line-height:1.7;color:#E8EEF2">قناة من قنواتنا على يوتيوب، بتتغير كل زيارة.</p>
-  <p style="margin:0"><a data-ow-sub-rand href="/go/sub/ulumbasitascience/" rel="noopener" style="display:block;max-width:560px;margin:0 auto;background:#E02B20;color:#fff;font-size:19px;font-weight:900;padding:18px 24px;border-radius:14px;text-decoration:none">اشترك في القناة على يوتيوب</a></p>
+  <p style="margin:0"><a data-ow-sub-rand href="#" rel="noopener" style="display:block;max-width:560px;margin:0 auto;background:#E02B20;color:#fff;font-size:19px;font-weight:900;padding:18px 24px;border-radius:14px;text-decoration:none">اشترك في القناة على يوتيوب</a></p>
 </section>
 <script src="/i18n.js" defer></script>
 <script src="/ow-rand.js" defer></script>
@@ -2407,7 +2407,7 @@ def run_layers(site_dir, publishing_slugs=None):
         r = subprocess.run(cmd, cwd=HERE, capture_output=True, text=True)
         tail = "\n".join((r.stdout or "").strip().splitlines()[-8:])
         ok = r.returncode == 0
-        if not ok and name == "check" and _publishing:
+        if not ok and name in ("check", "seo") and _publishing:
             bad_lines = [ln.strip() for ln in (r.stdout or "").splitlines() if ln.strip().startswith("✗")]
             def _path_of(ln):
                 return ln.lstrip("✗ ").split(":")[0].strip().lstrip("/")

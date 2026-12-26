@@ -51,11 +51,11 @@
     readConfig(function (cfg) {
       (function () {
         var want = cfg && (cfg.channel_id || '');
-        if (!want) { next(0); return; }
+        if (!want) { hideCta(); return; }
         var found = null;
         var idx = 0;
         (function scan() {
-          if (idx >= SOURCES.length) { if (found) { apply(found); } else { next(0); } return; }
+          if (idx >= SOURCES.length) { if (found) { apply(found); } else { hideCta(); } return; }
           fetch(SOURCES[idx], { cache: 'no-store' })
             .then(function (r) { return r.ok ? r.json() : null; })
             .then(function (d) {
@@ -70,6 +70,19 @@
     });
   }
 
+  // 26/12 (main): مفيش قناة محددة = مفيش تحويل. الزر بيتخفي، والقارئ ما بيتحوّلش لقناة عشوائية.
+  function hideCta() {
+    Array.prototype.forEach.call(document.querySelectorAll('[data-ow-sub], [data-ow-sub-box], .ow-subscribe'), function (e) {
+      e.hidden = true;
+      e.style.display = 'none';
+    });
+    Array.prototype.forEach.call(document.querySelectorAll('a[data-ow-sub-rand]'), function (a) {
+      a.removeAttribute('href');
+      a.style.display = 'none';
+    });
+    fallback();
+  }
+
   function next(i) {
     if (i >= SOURCES.length) { fallback(); return; }
     fetch(SOURCES[i], { cache: 'no-store' })
@@ -77,7 +90,7 @@
       .then(function (d) {
         var list = channels(d);
         if (!list.length) { next(i + 1); return; }
-        apply(list[Math.floor(Math.random() * list.length)]);
+        hideCta();  // 26/12 (main): مفيش اختيار عشوائي — القناة تتحدد من المفتاح بس
       })
       .catch(function () { next(i + 1); });
   }
