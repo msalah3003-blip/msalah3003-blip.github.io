@@ -10,6 +10,7 @@ import pathlib
 import re
 import subprocess
 import sys
+import urllib.parse
 
 SKIP = re.compile(r'(^|/)(404|all-pages(-\d+)?|index-all|page-\d+|all-articles|feed)\.html$')
 SKIP_DIRS = ('.github/', '_site/', 'node_modules/', 'assets/', 'ala-ras-build/', '_src/', 'data/')
@@ -61,7 +62,15 @@ def main():
         if sec == '(الجذر)' or len(items) < 3:
             continue
         items.sort()
-        lis = '\n'.join('<li><a href="/%s">%s</a></li>' % (f, html.escape(t)) for f, t in items)
+        # 2026-12-27 00:23: the hrefs were raw Arabic paths. A browser encodes them, a crawler that
+        # takes the href literally gets an error - 41 ala-ras trends pages measured unreachable for
+        # exactly that reason. Encode the path, and collapse index.html to the directory.
+        def href_of(f):
+            u = '/' + f
+            if u.endswith('/index.html'):
+                u = u[:-len('index.html')]
+            return urllib.parse.quote(u, safe="/-._~")
+        lis = '\n'.join('<li><a href="%s">%s</a></li>' % (href_of(f), html.escape(t)) for f, t in items)
         body = ('<h1>كل مقالات قسم %s</h1><p>%d صفحة.</p><ul>%s</ul>' % (html.escape(sec), len(items), lis))
         d = os.path.join(site, sec)
         os.makedirs(d, exist_ok=True)
