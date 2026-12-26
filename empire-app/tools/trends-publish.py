@@ -489,6 +489,38 @@ def is_arabic_language(label):
     return s in ("ar", "arabic") or "العربية" in s
 
 
+def news_corroboration(title, timeout=None, limit=6):
+    """The distinct outlets Google News shows carrying this headline, by name.
+
+    A desk feed carries one outlet by construction, so a story read from a single desk looks single-source
+    even when twenty outlets have it. This asks the news search the engine already uses and counts the
+    outlets it names in <source>. It returns names, not a verdict: the two-source rule stays main's, and
+    what it gets is a measured list to check against.
+    """
+    timeout = BRIEF_TIMEOUT if timeout is None else timeout
+    t = (title or "").strip()
+    if not t:
+        return []
+    url = "https://news.google.com/rss/search?q=%s&hl=ar&gl=EG&ceid=EG:ar" % urllib.parse.quote('"%s"' % t)
+    try:
+        req = urllib.request.Request(url, headers={"User-Agent": BROWSER_UA})
+        with urllib.request.urlopen(req, timeout=timeout) as r:
+            raw = r.read(400000).decode("utf-8", "replace")
+    except Exception:
+        return []
+    names = []
+    for m in re.finditer(r"(?is)<item>(.*?)</item>", raw):
+        src = re.search(r"(?is)<source[^>]*>(.*?)</source>", m.group(1))
+        if not src:
+            continue
+        name = html_mod.unescape(re.sub(r"(?s)<[^>]+>", "", src.group(1))).strip()
+        if name and name not in names:
+            names.append(name)
+        if len(names) >= limit:
+            break
+    return names
+
+
 def wire_corroboration(items, wires, threshold=0.35):
     """How many separate Arabic wires carry each story, by title.
 
@@ -631,6 +663,7 @@ SOURCE_TIMEOUT = float(os.environ.get("FEED_SOURCE_TIMEOUT") or 8)
 SOURCE_WORKERS = int(os.environ.get("FEED_SOURCE_WORKERS") or 8)
 SOURCE_FETCH_MAX = int(os.environ.get("FEED_SOURCE_FETCH_MAX") or 60)
 SOURCE_MIN_WORDS = int(os.environ.get("FEED_SOURCE_MIN_WORDS") or 80)
+NEWS_CHECK_MAX = int(os.environ.get("FEED_NEWS_CHECK_MAX") or 20)
 # main, 26 Dec: no brief without numbers. A source that states fewer than this many figures cannot
 # support the page the site gate demands, so the brief is dropped and the row leaves the shortlist -
 # three clean rows beat nine empty ones.
@@ -1463,6 +1496,19 @@ def enrich(payload):
     except Exception:
         _wires_raw = []
     wire_hits, _wire_map = wire_corroboration(items, _wires_raw)
+    # A row the engine calls single-source is checked against the news search, because a desk feed is one
+    # outlet by construction. Bounded to the rows it could change and never fatal.
+    news_checked = 0
+    for it in items:
+        if it.get("why_not") != "single-source" and int(it.get("outlet_count") or 0) > 1:
+            continue
+        if news_checked >= NEWS_CHECK_MAX:
+            break
+        names = news_corroboration(it.get("title_ar") or it.get("title"))
+        news_checked += 1
+        if names:
+            it["news_outlets"] = names
+            it["news_outlets_n"] = len(names)
 
     summary = {
         "schema": "trends.feed-enrichment/1",
@@ -1475,6 +1521,13 @@ def enrich(payload):
         "status_counts": counts,
         "global": global_trends or {"note": "no global trend read on this cycle"},
         "arabic_wires": arabic_wires or {"note": "no Arabic wire read on this cycle"},
+        "news_corroboration": {
+            "checked": news_checked,
+            "with_2plus": sum(1 for i in items if (i.get("news_outlets_n") or 0) >= 2),
+            "single_source_rows": sum(1 for i in items if i.get("why_not") == "single-source"),
+            "note": ("outlets Google News names for the same headline, checked on the rows the engine calls "
+                     "single-source; recorded only, the two-source rule is main's"),
+        },
         "wire_corroboration": {
             "items_with_matches": wire_hits,
             "threshold": 0.35,
