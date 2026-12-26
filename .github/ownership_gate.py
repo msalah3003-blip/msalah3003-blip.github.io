@@ -25,6 +25,11 @@ TRAILER = re.compile(r'Agent:\s*(A-\d{2}|agent-[A-Z0-9]{20,})')
 # their work as anonymous. The requirement is unchanged; the recogniser now sees both forms.
 SUBJECT_AGENT = re.compile(r'^\s*\[(agent-[A-Z0-9]{20,})\]', re.M)
 GUARD_HINT = re.compile(r'guard|canary|gate', re.I)
+# main, 2026-12-26 10:00: the ad strip was deleted four times in one hour (de6dddf7a,
+# ca873da73, df41b001e and the step removal before them). It is a guard, so it does not come
+# off by a commit at all: the file cannot be deleted and the step cannot leave pages.yml.
+STRIP_FILE = '.github/strip_ads.py'
+STRIP_STEP = 'ad-strip-before-publish'
 
 
 def sh(*args):
@@ -47,7 +52,10 @@ def repo_name():
     if name:
         return name
     url = sh('git', 'remote', 'get-url', 'origin').strip()
-    m = re.search(r'github\.com[:/]([^/]+/[^/.]+)', url)
+    # 26 Dec 10:00 (A-14): [^/.]+ cut the name at the first dot, so msalah3003-blip.github.io
+    # resolved to "msalah3003-blip/msalah3003-blip" — a row someone had added with another agent
+    # as owner, which is why every write of mine was reported as not allowed.
+    m = re.search(r'github\.com[:/]([^/]+/[^/]+?)(?:\.git)?/?$', url)
     return m.group(1) if m else ''
 
 
@@ -103,6 +111,13 @@ def check(base, head):
             problems.append('%s مش مسموح لـ%s (المالك: %s)' % (path, agent, (row or {}).get('owner_agent')))
         if path.startswith('.github/') and GUARD_HINT.search(path) and status == 'D':
             problems.append('حارس اتشال: %s' % path)
+        if path == STRIP_FILE and status == 'D':
+            problems.append('حارس الستريب اتشال: %s (أمر main 10:00)' % path)
+        if path == '.github/workflows/pages.yml' and status != 'D':
+            before = sh('git', 'show', '%s:%s' % (base, path))
+            after = sh('git', 'show', '%s:%s' % (head, path))
+            if STRIP_STEP in before and STRIP_STEP not in after:
+                problems.append('خطوة الستريب اتشالت من %s (أمر main 10:00)' % path)
         if path.endswith('.html') and status != 'D':
             try:
                 body = sh('git', 'show', '%s:%s' % (head, path))
@@ -129,6 +144,9 @@ def selftest():
     ok &= not allowed(row, 'agent-01MAQQY8747S54FGFR4YQVN7XF', 'index.html')
     ok &= not allowed(row, 'A-07', 'index.html')
     # ads
+    # the strip guard: deleting the file or dropping the step is a problem
+    ok &= STRIP_STEP in open('.github/workflows/pages.yml', encoding='utf-8').read()
+    ok &= os.path.exists(STRIP_FILE)
     ok &= bool(AD.search('<script src="https://nap5k.com/tag.min.js">'))
     ok &= not AD.search('<script>var x=1</script>')
     print('selftest:', 'PASS' if ok else 'FAIL')
