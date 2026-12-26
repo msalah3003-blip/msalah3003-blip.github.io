@@ -36,9 +36,10 @@ def sitemap_files(root='.'):
                 continue  # an index lists maps, not pages
             out.append(rel)
     out.sort()
-    if 'sitemap.xml' in out:  # the aggregator yields to the section maps
-        out.remove('sitemap.xml')
-        out.append('sitemap.xml')
+    # 26 Dec 09:05 (A-14): the root map is the flat complete map (main's decision), so it is not
+    # deduped against the section maps any more. Deduping it is what cut it from 1,020 URLs to 224.
+    # Section maps still yield to each other; the root is left as gen_sitemap.py wrote it.
+    out = [r for r in out if r != 'sitemap.xml']
     return out
 
 
@@ -74,8 +75,14 @@ def main():
             if not check:
                 # '<urlset' starts with '<url', so splitting on '<url' cut the opening tag off
                 # and served a sitemap with no urlset (26 Dec, 04:57). Rebuild the header explicitly.
+                # 26 Dec 09:06 (A-14): reuse the file's own <urlset ...> tag. Rebuilding a fixed
+                # header dropped the extra namespaces (image:/news:/xhtml:) that a section map
+                # declares, and the parse check below then killed the whole regen step.
+                import re as _re
+                m_head = _re.search(r'<urlset\b[^>]*>', text)
                 head = ('<?xml version="1.0" encoding="UTF-8"?>\n'
-                        '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n')
+                        + (m_head.group(0) if m_head else
+                           '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">') + '\n')
                 tail = '</urlset>' if '</urlset>' in text else ''
                 out = head + ''.join(keep) + tail + '\n'
                 import xml.etree.ElementTree as _ET

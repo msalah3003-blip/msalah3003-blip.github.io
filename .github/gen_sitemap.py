@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Generate sitemap.xml from the HTML pages actually in this repo.
 
-Rules:
+Rules (26 Dec, main: ONE flat map — urlset واحد، كل صفحة مرة واحدة، بلا index):
 - every *.html file is a candidate
 - a page that carries <meta name="robots" content="noindex"> is skipped
 - index.html maps to its directory URL (trailing slash)
@@ -126,10 +126,16 @@ def main():
     # مدرج في أكتر من خريطة، ٣٬٠٦٧ سطر زيادة. اللينك في تلات خرائط = تلات إشارات لنفس
     # الصفحة. القاعدة الجديدة: **كل URL في خريطة واحدة** — القسم صاحب الصفحة بيكسب،
     # والجذر بيمسك اللي مفيش قسم بيغطيه بس.
-    covered = covered_elsewhere()
+    # 26 Dec 09:05 (A-14): the root map is flat and complete. The old rule made it yield to every
+    # section map, which is how it fell to 224 URLs while the site had 1,020 pages, and it made the
+    # number depend on which section maps happened to exist that day. Now every indexable page is
+    # listed exactly once here; the section maps stay on disk but nothing subtracts them any more.
     before = len(entries)
-    entries = [(u, lm) for u, lm in entries if u not in covered]
-    print(f"root sitemap: {before} indexable pages, {len(covered)} covered by a section sitemap, {len(entries)} kept")
+    entries = sorted(set(entries))
+    print(f"root sitemap: {before} indexable pages, {len(entries)} unique URLs kept")
+    if len(entries) > 50000:
+        print("root sitemap: over the 50,000-URL protocol limit", file=sys.stderr)
+        return 1
     entries.sort()
     lines = ['<?xml version="1.0" encoding="UTF-8"?>',
              '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">']
