@@ -25,16 +25,23 @@ import datetime as dt
 import json
 import os
 import pathlib
+import re
 import sys
 import urllib.error
 import urllib.request
 
+# main, 2026-12-26 12:39: «سيب ad-strip-source.yml مسح … خليه يتابع التلاتة الباقيين بس …
+# وأي ملف جديد يضيفه في قائمة تلقائيًا.» So the core three are fixed, and any workflow whose
+# name marks it as a guard is picked up from the live list without an edit here. ad-strip-source
+# is deliberately not in the core list: it was deleted, and a guard that fails on a missing file
+# teaches nothing.
 CRITICAL = [
     '.github/workflows/pages.yml',
     '.github/workflows/ad-strip-gh-pages.yml',
-    '.github/workflows/ad-strip-source.yml',
     '.github/workflows/ownership_gate.yml',
 ]
+# a file added later with one of these in its name is a guard too
+GUARD_PATTERN = re.compile(r'(ad-strip|guard|ownership_gate|canary)', re.I)
 LEDGER = pathlib.Path('data/guard-tamper.json')
 API = 'https://api.github.com'
 
@@ -82,6 +89,9 @@ def main():
               % (status, data.get('error', '')))
         return 1
     by_path = {w.get('path'): w for w in data.get('workflows') or []}
+    for path in list(by_path):
+        if GUARD_PATTERN.search(path) and path not in CRITICAL and path.startswith('.github/workflows/'):
+            CRITICAL.append(path)
 
     ledger = load_ledger()
     cutoff = dt.datetime.now(dt.timezone.utc) - dt.timedelta(hours=24)
