@@ -270,7 +270,10 @@ def en_date(d):
 COUNTER_KEYS = ("channels", "videos", "articles", "blogs", "pages", "sitearticles", "date")
 # The two front doors must always print the figures. The workflow puts their counter block back when a
 # rebuild drops it, so a front page with no block is a fault, not a page that never had figures.
-MUST_PRINT_FIGURES = ("index.html", "en/index.html")
+# 2026-12-26: index.html was rebuilt as a page that prints its own figures in the browser
+# (hstat, computed from the DATA array in the page), so it carries no counter block to refresh or
+# repair. Requiring one there failed every run at the repair step and the recompute never ran.
+MUST_PRINT_FIGURES = ("en/index.html",)
 
 
 def prints_figures(page):
