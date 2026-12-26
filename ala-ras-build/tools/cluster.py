@@ -152,8 +152,7 @@ def main():
     ap.add_argument("--items", default=os.path.join(ROOT, "data", "items.json"))
     ap.add_argument("--content", default=os.path.join(ROOT, "src", "content.json"))
     ap.add_argument("--out", default=os.path.join(ROOT, "data", "queue.json"))
-    ap.add_argument("--window", type=int, default=720,
-                    help="نافذة العناصر بالدقايق (٧٢٠ = ١٢ ساعة، أمر main ٢٦/١٢)")
+    ap.add_argument("--window", type=int, default=180, help="نافذة العناصر بالدقايق")
     ap.add_argument("--json", action="store_true")
     args = ap.parse_args()
 
