@@ -104,8 +104,7 @@ jobs:
         run: |
           git config user.name "one-world publisher"
           git config user.email "publisher@users.noreply.github.com"
-          # 26/12: briefs/ اتشال من هنا — محتواه اتنقل للريبو الخاص msalah3003-blip/coordination
-          git add data/radar data/briefs-pubitems.json
+          git add data/radar data/briefs-pubitems.json briefs
           if git diff --cached --quiet; then
             echo "::notice title=Radar held::snapshot is younger than the floor, nothing to commit"
             exit 0
@@ -180,7 +179,7 @@ jobs:
             if [ -d /tmp/radar-ours/briefs ]; then
               mkdir -p briefs; cp -r /tmp/radar-ours/briefs/. briefs/ 2>/dev/null || true
             fi
-            git add data/radar data/briefs-pubitems.json
+            git add data/radar data/briefs-pubitems.json briefs
             if git diff --cached --quiet; then echo "the snapshot on main is already current"; exit 0; fi
             git commit -q -m "radar: snapshot $(python3 -c 'import json;print(json.load(open("data/radar/latest.json"))["taken_at"])')"
           done
