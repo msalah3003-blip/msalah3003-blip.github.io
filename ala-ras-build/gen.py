@@ -1853,14 +1853,6 @@ def image_kind(url):
     return kind
 
 
-
-# 26 Dec (main 14:44): Monetag only — In-Page Push, no pop-under, no Adsterra.
-MONETAG_ZONES = ['12515460', '12515464', '12515465', '12515466']
-MONETAG = ''.join(
-    "<script>(function(s){s.dataset.zone='%s',s.src='https://nap5k.com/tag.min.js'})"
-    "([document.documentElement, document.body].filter(Boolean).pop()"
-    ".appendChild(document.createElement('script')))</script>" % z for z in MONETAG_ZONES)
-
 DEMO_AD = os.environ.get("RASDAQ_DEMO_AD") == "1"
 
 AD_SCRIPT = """<script>
@@ -1900,13 +1892,8 @@ def ad_slot():
     unit does not render, so no empty box is left behind."""
     # 2026-12-25: أدستيرا اتشالت من الموقع كله بعد scareware على الموبايل (٣/٥ تحميلات على ٣٩٠px:
     # أوفرلاي «System Warning Detected» بيطلب تركيب تطبيق). النطاق فيه ٣٤ موقع، فتحذير أمان
-    # واحد من جوجل بيوقفهم كلهم.
-    # 2026-12-26 (main 14:44): مونيتاج بترجع مكانها — In-Page Push بس، من غير بوب-أندر،
-    # ومن غير أدستيرا خالص على الموقع ده.
-    return ('    <aside class="adslot" aria-label="\u0625\u0639\u0644\u0627\u0646">\n'
-            '      <span class="adlabel">\u0625\u0639\u0644\u0627\u0646</span>\n'
-            '      <div class="adunit">%s</div>\n'
-            '    </aside>\n' % MONETAG)
+    # واحد من جوجل بيوقفهم كلهم. مفيش إعلان بيتولد من هنا لحد قرار جديد.
+    return ''
     _check_ad_key(AD_KEY, "board 160x600")
     if DEMO_AD:
         body = ('<div class="demo-ad">\u0645\u0633\u0627\u062d\u0629 \u0625\u0639\u0644\u0627\u0646 160&#215;600'
@@ -1954,9 +1941,9 @@ def article_ad():
     """One banner inside the article, after the second paragraph. Labelled, never
     above the headline and never inside a paragraph, and it hides itself when the
     unit does not render so the reader never sees an empty box."""
-    # 2026-12-25: أدستيرا اتشالت بعد scareware على الموبايل.
-    # 2026-12-26 (main 14:44): البلوك الواحد في الصفحة بيتحط من ad_slot() — مفيش بلوك تاني هنا،
-    # عشان الصفحة متبقاش عليها ٨ تاجات.
+    # 2026-12-25: أدستيرا اتشالت من الموقع كله بعد scareware على الموبايل (٣/٥ تحميلات على ٣٩٠px:
+    # أوفرلاي «System Warning Detected» بيطلب تركيب تطبيق). النطاق فيه ٣٤ موقع، فتحذير أمان
+    # واحد من جوجل بيوقفهم كلهم. مفيش إعلان بيتولد من هنا لحد قرار جديد.
     return ''
     if DEMO_AD:
         body = ('<div class="demo-ad demo-ad-box">\u0645\u0633\u0627\u062d\u0629 \u0625\u0639\u0644\u0627\u0646 300&#215;250'
