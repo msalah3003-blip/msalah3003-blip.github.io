@@ -541,7 +541,7 @@ def credits_page():
             + "\n<body class=\"site-aqeedah\">" + nav() + f"""
 <main id="main">
 <section class="band"><div class="wrap">
- <div class="sec-head rv"><span class="orn">الشفافية</span><h2>مصادر الصور ورخصها</h2>
+ <div class="sec-head rv"><span class="orn">الشفافية</span><h1 style="font-size:inherit;font-weight:inherit;line-height:inherit;margin:0">مصادر الصور ورخصها</h1>
   <p>كل صورة في الموقع من ويكيميديا كومنز برخصة حرة، ومنسوخة على السيرفر ده — مفيش ربط مباشر بموقع تاني. الجدول بيذكر المؤلف، والرخصة، ورابط الملف الأصلي.</p></div>
  <div class="table-wrap rv"><table class="ev"><thead><tr><th>الموضع</th><th>المؤلف</th><th>الرخصة</th><th>المصدر</th></tr></thead>
  <tbody>{rows}</tbody></table></div>
