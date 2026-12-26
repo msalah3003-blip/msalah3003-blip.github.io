@@ -20,7 +20,7 @@ import urllib.request
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
-EDIT = os.path.join(ROOT, "src", "editorial")
+EDIT = os.path.join(ROOT, "editorial")
 CACHE = os.path.join(ROOT, "data", "credits-cache.json")
 API = "https://commons.wikimedia.org/w/api.php"
 UA = "AlaRasCreditsGate/1.0 (https://msalah3003-blip.github.io/ala-ras-kol-daqiqa/)"
@@ -34,9 +34,12 @@ def norm(s):
 
 
 def title_of(url):
-    if "File:" not in (url or ""):
+    # الرابط ممكن ييجي بترميز: File%3A… — لازم يتفك قبل التقسيم، وإلا العنوان يطلع فاضي
+    # والفحص يقول «الترخيص مش موجود» وهو أصلاً ما قراش الصفحة.
+    u = urllib.parse.unquote(url or "")
+    if "File:" not in u:
         return ""
-    return urllib.parse.unquote(url.split("File:", 1)[1]).replace("_", " ")
+    return u.split("File:", 1)[1].replace("_", " ")
 
 
 def commons_meta(title):
@@ -75,10 +78,14 @@ def main():
     cache = load_cache()
     rows, failures = [], []
     checked = 0
+    cached = 0
+    examined = 0
     for fn in sorted(os.listdir(EDIT)):
         if not fn.endswith(".json"):
             continue
         rec = json.load(open(os.path.join(EDIT, fn), encoding="utf-8"))
+        if not isinstance(rec, dict):
+            continue
         img = rec.get("image") or {}
         slug = rec.get("slug") or fn[:-5]
         if img.get("generated") or img.get("fallback") or not img.get("source_page"):
@@ -91,6 +98,7 @@ def main():
         fresh = ent.get("checked_at", 0) > time.time() - MAX_AGE and ent.get("licence")
         if fresh and not a.refresh:
             meta = ent
+            cached += 1
         else:
             try:
                 meta = commons_meta(title_of(url))
@@ -100,6 +108,7 @@ def main():
             checked += 1
             meta["checked_at"] = int(time.time())
             cache[slug] = meta
+        examined += 1
         rec_lic = (img.get("license") or "").strip()
         rec_credit = (img.get("credit") or "")
         def flat(x):
@@ -112,7 +121,17 @@ def main():
         # اسم المؤلف ممكن يكون بحروف تانية (Arab Idol مقابل أراب آيدول). المقارنة الحرفية
         # مستحيلة، فبنفحصها لما الحروف تكون واحدة، وبنقول «مش قادر أقارن» لما تكون مختلفة.
         same_script = bool(re.search(r"[A-Za-z]", artist)) == bool(re.search(r"[A-Za-z]", rec_credit))
-        artist_ok = (not artist) or (same_script and artist.lower()[:14] in rec_credit.lower())
+        # أسماء عسكرية: «Air Force Staff Sgt. John Wright» مقابل «Staff Sgt. John Wright» في السطر.
+        # المقارنة بتشيل الرتب والتصنيفات وبعدين تدوّر على الكلمة الأخيرة (اسم العائلة).
+        _stop = {"air", "force", "staff", "sgt", "sgt.", "tech", "master", "senior", "chief",
+                 "petty", "officer", "1st", "2nd", "class", "us", "u.s.", "navy", "army",
+                 "dod", "photo", "by", "the", "and", "of"}
+        _toks = [t for t in re.split(r"[\s,;/]+", (artist or "")) if t and t.lower() not in _stop]
+        _surname = _toks[-1] if _toks else ""
+        artist_ok = (not artist) or (
+            same_script and (
+                artist.lower()[:14] in rec_credit.lower()
+                or (_surname and _surname.lower()[:14] in rec_credit.lower())))
         if artist and not same_script:
             # حروف مختلفة: مش فشل ومش نجاح — ملاحظة للمراجعة بالعين.
             rows.append((slug, "author_script", artist[:30] + " — راجعها بالعين"))
@@ -125,8 +144,13 @@ def main():
         print("  · %-44s %-12s %s" % (slug[:44], why, extra))
     for slug, why, extra in failures:
         print("  ✗ %-44s %-8s %s" % (slug[:44], why, extra))
-    print("  · %d صورة مرخّصة · %d اتفحصت دلوقتي · %d مشكلة" %
-          (sum(1 for _ in rows) + len(failures) + checked, checked, len(failures)))
+    print("  · %d صورة مرخّصة اتفحصت · منها %d دلوقتي و%d من الكاش · %d ملاحظة · %d مشكلة"
+          % (examined, checked, cached, len(rows), len(failures)))
+    # بوابة ما فحصتش ولا سجل = بوابة بعدّاد صفر وفرع واحد. كانت بتقرا src/editorial (فيه evidence بس)
+    # وبتقول «0 مشكلة» كل مرة. أي صفر هنا معناه مسار غلط، مش نظافة.
+    if not examined:
+        print("✗ البوابة ما فحصتش ولا سجل — المسار غلط أو السجلات مش موجودة")
+        return 1
     return 1 if failures else 0
 
 
