@@ -338,7 +338,7 @@ def article_page(site, a, stories):
 <div class="mark">ع</div>
 <p><strong>{SITE_NAME}</strong>
     صفحة تحريرية مستقلة: كل صفحة بتتنشر بعد بوابة تحريرية — عنوان عربي حقيقي، مصدرين مستقلين على الأقل،
-    اقتباس منسوب، وزاوية مكتوبة عندنا. <a href="{prefix}about.html" style="text-decoration:underline">قواعد النشر</a></p>
+    اقتباس منسوب لو المصدر فيه، ولو المصادر مفيهاش تصريح بنقولها في سطر، وزاوية مكتوبة عندنا. <a href="{prefix}about.html" style="text-decoration:underline">قواعد النشر</a></p>
 </div>
 </article>
 <section class="related"><h2 class="sechead"><span>صفحات ذات صلة</span></h2>{card_grid(related, prefix, site)}</section>
