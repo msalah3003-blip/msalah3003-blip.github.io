@@ -19,18 +19,29 @@ SLUGS = ["home","ala-ras-kol-daqiqa","shop","akhbar","awraq","namazij","en","mol
 # المقاس: pv-bing-com موجود بقيَم (shop 14 · mozakra 16 · adawatik 19).
 REFS = ["direct","google-com","bing-com","youtube-com","m-youtube-com",
         "facebook-com","t-co","instagram-com","x-com","duckduckgo-com"]
+BREAKER = {"strikes": 0, "open": False}
+
+
 def get(key, tries=3):
     """int = value · None = key missing (404) · 'unread' = not read (429/network)."""
+    if BREAKER["open"]:
+        return 'unread'
     for i in range(tries):
         try:
             with urllib.request.urlopen(BASE+key, timeout=15) as r:
                 v = json.loads(r.read().decode())
+            BREAKER["strikes"] = 0
             return v.get("value") if "value" in v else None
         except urllib.error.HTTPError as e:
             if e.code == 404:
                 return None
-            if e.code in (429, 500, 502, 503, 504) and i < tries-1:
-                time.sleep(2 * (i+1)); continue
+            if e.code in (429, 500, 502, 503, 504):
+                BREAKER["strikes"] += 1
+                if BREAKER["strikes"] >= 6:
+                    BREAKER["open"] = True
+                    return 'unread'
+                if i < tries-1:
+                    time.sleep(2 * (i+1)); continue
             return 'unread'
         except Exception:
             if i < tries-1:
