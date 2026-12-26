@@ -27,20 +27,35 @@ LOC = re.compile(r'<loc>\s*([^<\s]+)\s*</loc>')
 OUT = Path(__file__).with_name('dead_sitemap_paths.txt')
 
 
+NOINDEX = re.compile(r'<meta[^>]+name=["\']robots["\'][^>]+content=["\'][^"\']*noindex', re.I)
+
+
 def status(url):
-    for method in ('HEAD', 'GET'):
-        try:
-            with urllib.request.urlopen(urllib.request.Request(url, headers=UA, method=method), timeout=20) as r:
-                return r.status
-        except urllib.error.HTTPError as e:
-            if method == 'HEAD' and e.code in (403, 405, 501):
-                continue
-            return e.code
-        except Exception:
-            if method == 'HEAD':
-                continue
-            return 'ERR'
-    return 'ERR'
+    """Return (verdict, why). verdict is 'ok', 'dead' or 'unknown'.
+
+    main 26/12 23:17: the map must hold only urls that answer 200 and are indexable. A page whose
+    own header says noindex while the map asks google to index it is a contradiction that costs
+    trust in the whole file, and a redirecting url is not the page the map promised either.
+    """
+    req = urllib.request.Request(url, headers=UA)
+    try:
+        with urllib.request.urlopen(req, timeout=20) as r:
+            final = r.geturl()
+            code = r.status
+            body = r.read(20000).decode('utf-8', 'ignore')
+    except urllib.error.HTTPError as e:
+        if e.code in (404, 410):
+            return 'dead', str(e.code)
+        return 'unknown', str(e.code)
+    except Exception as exc:
+        return 'unknown', type(exc).__name__
+    if code != 200:
+        return 'unknown', str(code)
+    if final.rstrip('/') != url.rstrip('/'):
+        return 'dead', 'redirect'
+    if NOINDEX.search(body):
+        return 'dead', 'noindex'
+    return 'ok', ''
 
 
 def main():
@@ -51,17 +66,20 @@ def main():
         print('::error title=sitemap audit::no locs in %s' % src)
         return 1
     dead, unknown = [], 0
+    reasons = {}
     with cf.ThreadPoolExecutor(max_workers=workers) as ex:
-        for u, st in zip(locs, ex.map(status, locs)):
-            if st in (404, 410):
+        for u, (verdict, why) in zip(locs, ex.map(status, locs)):
+            if verdict == 'dead':
                 dead.append(u[len(HOST):] if u.startswith(HOST) else u)
-            elif st != 200:
+                reasons[why] = reasons.get(why, 0) + 1
+            elif verdict == 'unknown':
                 unknown += 1
     dead = sorted(set(dead))
-    OUT.write_text('# written by .github/sitemap_audit.py - urls in the map that answered 404/410\n'
-                   '# %d locs, %d could-not-tell (kept)\n' % (len(locs), unknown)
+    OUT.write_text('# written by .github/sitemap_audit.py - urls that are gone, noindex or a redirect\n'
+                   '# %d locs, %d could-not-tell (kept), reasons %s\n' % (len(locs), unknown, reasons)
                    + ''.join(p + '\n' for p in dead), encoding='utf-8')
-    print('sitemap audit: %d locs, %d dead, %d could-not-tell' % (len(locs), len(dead), unknown))
+    print('sitemap audit: %d locs, %d removed %s, %d could-not-tell'
+          % (len(locs), len(dead), reasons, unknown))
     return 0
 
 
