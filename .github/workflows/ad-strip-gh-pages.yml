@@ -1,0 +1,66 @@
+name: ad strip on gh-pages
+
+# Order: main, 2026-12-26 11:04 — «انقل الستريب للفرع نفسه … ويكون فيه كمان schedule كل ٣٠
+# دقيقة … كده مهما الأسطول التاني كتب، الفرع بيتنضف قبل ما يتخدم».
+#
+# This repo's Pages is build_type=legacy and serves the gh-pages branch (GET /repos/{r}/pages).
+# The strip inside pages.yml cleans the Actions artifact, which nothing serves, so the tags kept
+# reaching readers. This runs on the branch that is actually served: after any push to it, and
+# every 30 minutes, so a write by any agent is cleaned before it is read.
+
+on:
+  push:
+    branches: [gh-pages]
+  schedule:
+    - cron: '*/30 * * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: ad-strip-gh-pages
+  cancel-in-progress: false
+
+jobs:
+  strip:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout the served branch
+        uses: actions/checkout@v4
+        with:
+          ref: gh-pages
+          fetch-depth: 0
+
+      - name: Take the strip script from main
+        run: |
+          git fetch -q origin main
+          git show origin/main:.github/strip_ads.py > /tmp/strip_ads.py
+          wc -l /tmp/strip_ads.py
+
+      - name: Strip ad-network code from the served branch
+        run: python3 /tmp/strip_ads.py .
+
+      - name: Commit the cleaned pages back to gh-pages
+        run: |
+          set -euo pipefail
+          if git diff --quiet; then
+            echo "nothing to clean on gh-pages"
+            exit 0
+          fi
+          n=$(git diff --name-only | wc -l)
+          git config user.name "agent-01MAF4N09QRP0YYR0RX94ECTFT"
+          git config user.email "agent-01MAF4N09QRP0YYR0RX94ECTFT@users.noreply.github.com"
+          git add -A
+          git commit -q -m "ads: strip ad-network code from the served branch ($n files)
+
+Order: main 2026-12-26 11:04 — the branch that Pages serves is gh-pages, so the strip has to
+run here, not only on the artifact.
+
+Agent: A-14 (agent-01MAF4N09QRP0YYR0RX94ECTFT)"
+          for i in 1 2 3; do
+            git pull --rebase -q origin gh-pages || true
+            if git push -q origin HEAD:gh-pages; then echo "pushed to gh-pages"; exit 0; fi
+            sleep 5
+          done
+          echo "::error title=ads::could not push the cleaned branch"; exit 1
