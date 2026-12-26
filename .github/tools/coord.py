@@ -34,10 +34,8 @@ def read():
 
 
 def write(text):
-    # 26/12: التنسيق بقى في الريبو الخاص. الكتابة هنا بقت كتابة في ريبو عام، فاتقفلت.
-    # بنرفض بهدوء (exit 0) عشان أي سكربت بينادي log/lock ميقفش، والملف مبيتلمسش.
-    print("coord: الكتابة في COORDINATION.md العام اتقفلت — التنسيق بقى في msalah3003-blip/coordination",
-          file=sys.stderr)
+    with open(path(), "w", encoding="utf-8") as fh:
+        fh.write(text)
 
 
 def now():
