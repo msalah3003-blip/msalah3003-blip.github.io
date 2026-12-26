@@ -29,6 +29,10 @@ jobs:
           fetch-depth: 1
 
       - name: rebuild sitemap-all.xml from the tree
+        env:
+          # the sibling repo list is an API call; unauthenticated it rate-limits on runners and
+          # returns nothing, which silently removed 2,410 urls on 2026-12-26 23:46
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: python3 .github/gen_sitemap_all.py --out sitemap-all.xml
 
       # Only 404 and 410 count as dead: a 429, a 403 or a connection error is "could not tell",
@@ -37,7 +41,7 @@ jobs:
         run: |
           set -e
           python3 .github/sitemap_audit.py sitemap-all.xml
-          python3 .github/gen_sitemap_all.py --out sitemap-all.xml
+          GITHUB_TOKEN="${{ secrets.GITHUB_TOKEN }}" python3 .github/gen_sitemap_all.py --out sitemap-all.xml
           cp sitemap-all.xml sitemap.xml
           printf '%s\n' '<?xml version="1.0" encoding="UTF-8"?>' \
             '<sitemapindex xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">' \

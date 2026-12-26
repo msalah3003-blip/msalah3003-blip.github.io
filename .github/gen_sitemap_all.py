@@ -5,6 +5,7 @@ of sibling repos comes from the API and their maps are read live, so a new
 section shows up on the next deploy with no edit.
 """
 import json
+import os
 import re
 import subprocess
 import sys
@@ -31,11 +32,18 @@ def locs(text):
 
 
 def repo_names():
+    # 2026-12-26 23:46: the unauthenticated listing hit 403 rate limit on a runner and returned
+    # zero repos. The map was written from this repo's tree alone and 2,410 sibling urls vanished
+    # with a green run. Use the token when the workflow provides one.
+    token = os.environ.get('GITHUB_TOKEN') or os.environ.get('GH_TOKEN')
+    headers = {'User-Agent': UA, 'Accept': 'application/vnd.github+json'}
+    if token:
+        headers['Authorization'] = 'Bearer ' + token
     names, page = [], 1
     while page <= 4:
         req = urllib.request.Request(
             'https://api.github.com/users/%s/repos?per_page=100&page=%d' % (OWNER, page),
-            headers={'User-Agent': UA, 'Accept': 'application/vnd.github+json'})
+            headers=headers)
         try:
             data = json.load(urllib.request.urlopen(req, timeout=25))
         except Exception as e:
@@ -102,6 +110,22 @@ def main():
                   and not u.lower().endswith('.xml')
                   and u.split('msalah3003-blip.github.io', 1)[1] not in noindex_paths)
     print('noindex dropped from the merged set: %d' % (before - len(urls)))
+
+    # A map is only trustworthy if the sections are in it. A listing that comes back empty is a
+    # failure, not a smaller site: refuse to write rather than commit a gutted map.
+    if len(repos) < 5:
+        sys.exit('refusing to write: repo listing returned %d repos (rate limit or API failure) - '
+                 'the sibling sections would silently disappear from the map' % len(repos))
+
+    # The audit may drop dead urls, but a big drop is a broken run, not a cleanup.
+    if os.path.exists(out):
+        try:
+            old_n = len(LOC.findall(open(out, encoding='utf-8').read()))
+        except OSError:
+            old_n = 0
+        if old_n > 500 and len(urls) < old_n * 0.9:
+            sys.exit('refusing to write: %d urls against %d in the current map - a drop over 10%% '
+                     'is a broken run, not an audit' % (len(urls), old_n))
 
     body = ''.join('  <url><loc>%s</loc></url>\n' % u for u in urls)
     with open(out, 'w', encoding='utf-8') as fh:
