@@ -15,7 +15,15 @@
 <p style="margin:26px 0 0"><a href="https://msalah3003-blip.github.io/ala-ras-kol-daqiqa/" style="color:#9FB3C0">على رأس كل دقيقة — آخر الأخبار مشروحة بالعربي</a></p>
 <script>
 try {
+  var ref = 'direct';
+  try {
+    if (document.referrer) {
+      var h = new URL(document.referrer).hostname.replace(/^www\./, '');
+      if (h && h !== location.hostname) ref = h.replace(/[^A-Za-z0-9]+/g, '-').slice(0, 40);
+    }
+  } catch (e2) {}
   fetch('https://abacus.jasoncameron.dev/hit/oneworld-evo/sub-alamalquloob', {mode: 'no-cors', keepalive: true}).catch(function () {});
+  fetch('https://abacus.jasoncameron.dev/hit/oneworld-evo/sub-alamalquloob--ref-' + ref, {mode: 'no-cors', keepalive: true}).catch(function () {});
 } catch (e) {}
 location.replace('https://www.youtube.com/@AlamAlQuloob?sub_confirmation=1');
 </script>
