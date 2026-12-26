@@ -2992,6 +2992,24 @@ def cmd_build(args):
         raise SystemExit("بناء مرفوض: صفحة مولّدة من غير بلوك الاشتراك ow-subscribe — "
                          "بلوك موجود في الناتج بس بيتمسح عند أول بناء؛ لازم يكون في القالب.")
 
+    # 2026-12-26 (main): 404.html بيترسم من tools/render.py (قالب تاني) فبيفضل بتاريخ بناء قديم —
+    # صفحة بتقول «آخر تحديث 01:04» والموقع كله 06:25. البناء بيختمها بوقت البناء زي باقي الصفحات.
+    _stamp = _now_local().strftime("%H:%M")
+    try:
+        _m404 = re.search(r"آخر تحديث\s*(\d\d:\d\d)",
+                          open(os.path.join(site_dir, "index.html"), encoding="utf-8").read())
+        if _m404:
+            _stamp = _m404.group(1)
+    except OSError:
+        pass
+    _p404 = os.path.join(site_dir, "404.html")
+    if os.path.exists(_p404):
+        _h404 = open(_p404, encoding="utf-8").read()
+        _h404b = re.sub(r"(آخر تحديث\s*)\d\d:\d\d", r"\g<1>" + _stamp, _h404, count=1)
+        if _h404b != _h404:
+            open(_p404, "w", encoding="utf-8").write(_h404b)
+            print("stamped 404.html -> %s" % _stamp)
+
     # بوابة المساحات الإعلانية (2026-12-25، main): صفحة فيها adslot من غير لودر AdSense على نفس
     # الصفحة = صندوق فاضي مكتوب عليه «إعلان» للقارئ. البناء يرفض، مش ينشر ويكتب تحذير.
     _ad_bad = []
