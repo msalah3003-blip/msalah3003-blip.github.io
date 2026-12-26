@@ -2817,9 +2817,48 @@ def cmd_build(args):
             continue
         _rows.append((_slug, (_v.get("artist") or "").strip() or "غير مذكور", _lic,
                       _v.get("page") or "", (_v.get("credit") or "").strip()))
-    _plates = sum(1 for _v in (_cr or {}).values()
-                  if _v.get("fallback") or "لوحة" in (_v.get("license") or "")
-                  or "لوحة" in (_v.get("credit") or ""))
+    # أصناف الصور بتتقاس من الصفحات المخدومة نفسها (نفس طريقة gate_credits)، مش من حقل الترخيص في
+    # credits.json: الصفحة كانت بتقول ٥٥ مرخّصة و١١ لوحة، والقياس من الصفحات ٤٧ · ٢٨ · ١٥. الرقم
+    # اللي القارئ بيشوفه هو اللي بيتحسب.
+    _cls = {"licensed": 0, "plate": 0, "gen": 0}
+    _not_licensed = set()
+    for _root, _dirs, _files in os.walk(site_dir):
+        if "index.html" not in _files:
+            continue
+        _rel = os.path.relpath(_root, site_dir).replace(os.sep, "/")
+        if _rel != "." and "/" in _rel:
+            continue
+        if _rel in ("img", "fonts", "tools", "docs", "share"):
+            continue
+        try:
+            _h = open(os.path.join(_root, "index.html"), encoding="utf-8").read()
+        except OSError:
+            continue
+        _m = re.search(r'<span class="credit([^"]*)">(.*?)</span>', _h, re.S)
+        if not _m:
+            continue
+        _attr, _txt = _m.group(1), re.sub(r"<[^>]+>", " ", _m.group(2))
+        if "gen" in _attr.split() or "مولّدة" in _txt:
+            _cls["gen"] += 1
+            _not_licensed.add(_rel)
+        elif "لوحة" in _txt:
+            _cls["plate"] += 1
+            _not_licensed.add(_rel)
+        else:
+            _cls["licensed"] += 1
+    _cls_tot = sum(_cls.values())
+    # نفس التصنيف بيتطبّق على جدول المصورين: الصفحة اللي كريدتها بتقول لوحة/مولّدة مش داخلة
+    # في «المرخّصة»، وإلا الصفحة تقول ٤٧ في النص وتوري ٥٥ في الجدول.
+    _registry_rows = len(_rows)
+    if _cls_tot:
+        _plates = _cls["plate"]
+        _n_lic = _cls["licensed"]
+        _n_gen = _cls["gen"]
+    else:
+        _plates = sum(1 for _v in (_cr or {}).values()
+                      if _v.get("fallback") or "لوحة" in (_v.get("license") or "")
+                      or "لوحة" in (_v.get("credit") or ""))
+        _n_lic, _n_gen = len(_rows), 0
     if _rows:
         _by_artist = {}
         for _r in _rows:
@@ -2847,7 +2886,8 @@ def cmd_build(args):
 <header class="ahead"><span class="kick">حقوق</span><h1>مصادر الصور وحقوقها</h1>
 <p class="dek" style="text-align:right">كل صورة على الموقع إما بترخيص حر (CC أو ملك عام) واسم صاحبها مكتوب، أو تصميم داخلي مكتوب عليه إنه تصميم. الجدول ده بيتولّد من سجل الصور في البناء، مش مكتوب باليد.</p></header>
 <section class="artbody">
-<p><strong>%(n)d صورة بترخيص حر · %(a)d مصور · %(p)d صفحة.</strong> وفي الموقع كذلك <strong>%(pl)d لوحة تصميم داخلي</strong> مكتوب عليها إنها تصميم، ومش داخلة في جدول المصورين.</p>
+<p>الموقع فيه <strong>%(tot)d صورة</strong>: <strong>%(n)d مرخّصة</strong> بترخيص حر، <strong>%(pl)d لوحة تصميم داخلي</strong> مكتوب عليها إنها تصميم، و<strong>%(gen)d مولّدة</strong> مكتوب عليها إنها مولّدة. الأرقام دي متقاسة من الصفحات نفسها وقت البناء.</p>
+<p>الجدول تحت بيسرد <strong>%(reg)d صورة</strong> من سجل الصور، وفيها <strong>%(a)d مصور</strong>. أي صورة مرخّصة على الصفحة ومش في السجل ناقصة بيانات مصور، والفرق بين الرقمين هو عددها.</p>
 <h2>المصورون</h2>
 <ul>%(idx)s</ul>
 <h2>الجدول الكامل</h2>
@@ -2859,7 +2899,8 @@ def cmd_build(args):
 <footer class="bottom"><div class="wrap"><p><a href="index.html">%(brand)s</a></p></div></footer>
 </body></html>
 """ % {"brand": BRAND, "base": BASE, "n": len(_rows), "a": len(_by_artist),
-       "p": len({r[0] for r in _rows}), "idx": _idx, "trs": _trs, "pl": _plates}
+       "p": len({r[0] for r in _rows}), "idx": _idx, "trs": _trs, "pl": _plates,
+       "n": _n_lic, "tot": _cls_tot or len(_rows), "gen": _n_gen, "reg": _registry_rows}
         open(os.path.join(site_dir, "credits.html"), "w", encoding="utf-8").write(_html)
         print("credits page: %d صورة · %d مصور · %d صفحة" % (len(_rows), len(_by_artist), len({r[0] for r in _rows})))
 

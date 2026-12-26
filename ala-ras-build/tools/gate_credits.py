@@ -144,8 +144,7 @@ def main():
         print("  · %-44s %-12s %s" % (slug[:44], why, extra))
     for slug, why, extra in failures:
         print("  ✗ %-44s %-8s %s" % (slug[:44], why, extra))
-    print("  · %d صورة مرخّصة اتفحصت · منها %d دلوقتي و%d من الكاش · %d ملاحظة · %d مشكلة"
-          % (examined, checked, cached, len(rows), len(failures)))
+
     # بوابة ما فحصتش ولا سجل = بوابة بعدّاد صفر وفرع واحد. كانت بتقرا src/editorial (فيه evidence بس)
     # وبتقول «0 مشكلة» كل مرة. أي صفر هنا معناه مسار غلط، مش نظافة.
     # بوابة أصناف الصور (main، ٢٦/١٢): الصفحة كانت بتنفي صنف كامل — «كل صورة إما بترخيص حر أو
@@ -178,6 +177,15 @@ def main():
     _page = os.path.join(_site, "credits.html")
     _ph = open(_page, encoding="utf-8").read() if os.path.exists(_page) else ""
     _decl = [int(x) for x in re.findall(r'<td>(?:<strong>)?(\d+)(?:</strong>)?</td>', _ph)[:4]]
+    if not _decl:
+        # الإعلان في نص الصفحة: «N صورة بترخيص حر · A مصور · P صفحة» و«pl لوحة تصميم داخلي».
+        _m1 = re.search(r'<strong>(\d+) مرخّصة</strong>', _ph) or re.search(r'<strong>(\d+) صورة بترخيص حر', _ph)
+        _m2 = re.search(r'<strong>(\d+) لوحة تصميم داخلي</strong>', _ph)
+        _m3 = re.search(r'<strong>(\d+) مولّدة</strong>', _ph)
+        if _m1 and _m2:
+            _lic_n, _pl_n = int(_m1.group(1)), int(_m2.group(1))
+            _gen_n = int(_m3.group(1)) if _m3 else max(0, _tot - _lic_n - _pl_n)
+            _decl = [_lic_n, _pl_n, _gen_n, _lic_n + _pl_n + _gen_n]
     print("  · أصناف الصور: %d صورة على الصفحات · مرخّصة %d · لوحة %d · مولّدة %d · صفحة الحقوق: %s"
           % (_tot, _cls["licensed"], _cls["plate"], _cls["gen"], _decl or "مفيش جدول"))
     if not _tot:
@@ -191,10 +199,17 @@ def main():
         failures.append(("credits.html", "sum", "%s مجموعها %d مش %d"
                          % (_decl[:3], sum(_decl[:3]), _decl[3])))
 
+    for slug, why, extra in failures:
+        print("  ✗ %-44s %-8s %s" % (slug[:44], why, extra))
+    print("  · %d صورة مرخّصة اتفحصت · منها %d دلوقتي و%d من الكاش · %d ملاحظة · %d مشكلة"
+          % (examined, checked, cached, len(rows), len(failures)))
     if not examined:
         print("✗ البوابة ما فحصتش ولا سجل — المسار غلط أو السجلات مش موجودة")
         return 1
-    return 1 if failures else 0
+    if failures:
+        print("✗ %d مشكلة حقيقية — البناء موقوف" % len(failures))
+        return 1
+    return 0
 
 
 if __name__ == "__main__":
