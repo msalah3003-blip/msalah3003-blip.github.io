@@ -1,0 +1,65 @@
+name: mobile images
+
+# main 26 Dec 15:08: the 704px layout on tarikh-jughrafia/thaqafa-ar at 390px is one image —
+# cities-on-water-four.svg renders at a fixed 640px inside a 262px figure. Every image is capped
+# to its container instead. No overflow-x:hidden: the defect is fixed, not hidden. Removes itself.
+on:
+  push:
+    paths:
+      - '.github/workflows/wf_fix_img.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: mobile-images
+  cancel-in-progress: false
+
+jobs:
+  fix:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Cap every image to its container
+        run: |
+          python3 - <<'PY'
+          import pathlib, re
+          DIRS = ['tarikh-jughrafia', 'thaqafa-ar']
+          RULE = 'img,figure img,table{max-width:100%;height:auto}'
+          changed = 0
+          for d in DIRS:
+              for f in sorted(pathlib.Path(d).rglob('*.html')):
+                  s = f.read_text(encoding='utf-8', errors='surrogateescape')
+                  if 'max-width:100%;height:auto' in s:
+                      continue
+                  if '</style>' in s:
+                      s = s.replace('</style>', RULE + '\n</style>', 1)
+                  elif '</head>' in s:
+                      s = s.replace('</head>', '<style>' + RULE + '</style>\n</head>', 1)
+                  else:
+                      continue
+                  f.write_text(s, encoding='utf-8', errors='surrogateescape')
+                  changed += 1
+          print('pages changed: %d' % changed)
+          PY
+
+      - name: Commit and remove this workflow
+        run: |
+          set -euo pipefail
+          git rm -q .github/workflows/wf_fix_img.yml
+          git add -A
+          if git diff --cached --quiet; then echo "nothing changed"; exit 0; fi
+          git config user.name "mobile images"
+          git config user.email "actions@users.noreply.github.com"
+          git commit -q -m "mobile: cap images and tables to their container on tarikh-jughrafia and thaqafa-ar (main 15:08)"
+          for i in 1 2 3 4 5; do
+            git pull --rebase origin main >/dev/null 2>&1 || true
+            if git push origin HEAD:main; then echo "pushed on attempt $i"; exit 0; fi
+            sleep 8
+          done
+          echo "::error::push failed after 5 attempts"
+          exit 1
