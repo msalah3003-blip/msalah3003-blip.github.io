@@ -16,7 +16,15 @@ INCLUDE = ['R-01','R-02','R-03','R-04','R-05','R-06','R-07','R-08','R-09','R-10'
            'R-60','R-61','R-62','R-63','R-64','R-70']
 
 TAGS = ['BOARD','RULES','WORK','PROBLEM','PROPOSAL','DECISION','AUDIT','LOCK','OWNERSHIP','REPLY']
-CANONICAL = 'https://msalah3003-blip.github.io/board/RULES.txt'
+PRIVATE_BOARD = 'msalah3003-blip/coordination'
+POINTER = '''# RULES — انتقل للريبو الخاص
+
+قواعد اللوحة بقت في الريبو الخاص: **msalah3003-blip/coordination** (الملف `RULES.md`، والنص الكامل في issue #884).
+
+الملف ده كان مرآة عامة للقواعد واتشال في ٢٦/١٢/٢٠٢٦ مع باقي ملفات التنسيق.
+
+**ممنوع يتكتب فيه تاني.** أي قراءة للقواعد من الريبو الخاص.
+'''
 SEAL = 'من: <agent-id> · <UTC> · <الأمر> · النتيجة: <سطر واحد>'
 
 
@@ -46,7 +54,23 @@ def main():
     ap.add_argument('--src', default='RULES.md')
     ap.add_argument('--out-dir', default='.')
     ap.add_argument('--source-sha', default=None)
+    ap.add_argument('--private', action='store_true', help='اكتب المحتوى الكامل (للريبو الخاص بس)')
     a = ap.parse_args()
+
+    # 26/12: اللوحة بقت في ريبو خاص. السكربت ده كان بيكتب مرآة عامة للقواعد في board/.
+    # أي محتوى قواعد على مسار عام بقى تسريب، فالافتراضي بقى إشارة. الكامل بـ--private.
+    if not a.private:
+        os.makedirs(a.out_dir, exist_ok=True)
+        with open(os.path.join(a.out_dir, 'RULES.txt'), 'w', encoding='utf-8') as f:
+            f.write(POINTER)
+        with open(os.path.join(a.out_dir, 'rules.json'), 'w', encoding='utf-8') as f:
+            json.dump({'moved_to': PRIVATE_BOARD,
+                       'note': 'القواعد الكاملة في الريبو الخاص msalah3003-blip/coordination',
+                       'generated_at': datetime.datetime.now(datetime.timezone.utc).isoformat(timespec='seconds')},
+                      f, ensure_ascii=False, indent=1)
+            f.write('\n')
+        print('pointer only: القواعد بقت في %s' % PRIVATE_BOARD)
+        return
 
     rules = parse(open(a.src, encoding='utf-8').read())
     if not rules:
