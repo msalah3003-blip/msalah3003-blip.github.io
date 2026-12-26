@@ -75,7 +75,10 @@ def main():
     # point at the sibling's own index - its index is what links its children.
     local = {s for s, _ in sections}
     sibling = {}
+    # the map is copied into _site by a later step, so read it from the repo root first
     main_map = pathlib.Path(site) / 'sitemap-all.xml'
+    if not main_map.exists():
+        main_map = pathlib.Path('sitemap-all.xml')
     if main_map.exists():
         for loc in re.findall(r'<loc>\s*([^<\s]+)\s*</loc>', main_map.read_text(encoding='utf-8')):
             path = loc.split('msalah3003-blip.github.io', 1)[-1].strip('/')
