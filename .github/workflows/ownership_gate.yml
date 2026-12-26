@@ -49,11 +49,27 @@ jobs:
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
-          set -euo pipefail
+          set -uo pipefail
           git config user.name "ownership-gate"
           git config user.email "ownership-gate@users.noreply.github.com"
-          git revert --no-edit "${{ github.sha }}"
-          git push
+          # 26 Dec, main: the record comes first. A revert push that loses a race used to take the
+          # [CONFLICT] issue down with it, which is how reverts ran for hours with nothing written.
           gh issue create --repo "$GITHUB_REPOSITORY" --title "[CONFLICT] revert ${{ github.sha }}" \
             --body "الكوميت ${{ github.sha }} خالف بوابة الملكية واترجّع. التفاصيل: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}" || true
+          ok=0
+          for i in 1 2 3; do
+            git fetch origin main
+            git reset --hard origin/main
+            if git revert --no-edit "${{ github.sha }}"; then
+              if git push; then ok=1; echo "reverted on attempt $i"; break; fi
+              echo "::warning::revert push rejected on attempt $i; rebuilding the revert on the new head"
+            else
+              git revert --abort || true
+              echo "::warning::revert conflicted on attempt $i; rebuilding the revert on the new head"
+            fi
+            sleep 5
+          done
+          if [ "$ok" != "1" ]; then
+            echo "::error::the revert could not be pushed after three attempts; the issue above is the record of it"
+          fi
           exit 1

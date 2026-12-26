@@ -33,11 +33,32 @@ jobs:
         run: |
           git config user.name "search-index bot"
           git config user.email "actions@users.noreply.github.com"
-          git add -A search-index.json ':(exclude)ala-ras-kol-daqiqa'
-          git add -A '*.html' ':(exclude)ala-ras-kol-daqiqa'
+          stage() {
+            git add -A search-index.json ':(exclude)ala-ras-kol-daqiqa'
+            git add -A '*.html' ':(exclude)ala-ras-kol-daqiqa'
+          }
+          stage
           if git diff --cached --quiet; then
             echo "nothing to commit"
-          else
-            git commit -m "Rebuild search index and wire site search"
-            git push
+            exit 0
           fi
+          git commit -m "Rebuild search index and wire site search"
+          # 26 Dec: one push loses on this repo's traffic - two runs failed on 51912834226 and
+          # 51913096992 because a newer commit landed first. The index is generated, so the answer is
+          # to regenerate it on the new head, never to merge two copies of it. Three attempts.
+          for i in 1 2 3; do
+            if git push; then echo "pushed on attempt $i"; exit 0; fi
+            echo "::warning::push rejected on attempt $i; rebuilding the index on the new head"
+            git fetch origin main
+            git reset --hard origin/main
+            python3 .github/scripts/build_search_index.py
+            stage
+            if git diff --cached --quiet; then
+              echo "::notice::the index on main already matches; another run did this work"
+              exit 0
+            fi
+            git commit -m "Rebuild search index and wire site search (rebuilt)"
+            sleep 5
+          done
+          echo "::error::push rejected three times; the index was not committed"
+          exit 1

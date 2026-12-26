@@ -90,14 +90,17 @@ jobs:
                   f.write(line)
           print(line)
           if stale:
-              print("::error title=akhbar feed is stale::the newest read day is %s, %0.1f hours old. "
+              # 26 Dec, main: this is a fact about the site, not a fault in the check. Nothing writes
+              # news.json, so a red run every six hours reports the same known thing and hides the next
+              # real failure behind it. The staleness is a warning; the run stays green; the state file
+              # is still written and committed, and the fact is recorded on the board as an issue.
+              print("::warning title=akhbar feed is stale::the newest read day is %s, %0.1f hours old. "
                     "Nothing failed: the five-line feed is written by hand and nobody has run it. "
                     "Either file a day's stories or close the sport label until someone can." % (newest, age_hours))
-              sys.exit(1)
           PY
 
       - name: Record the stale state
-        if: failure()
+        if: steps.age.outputs.stale == 'true'
         run: |
           set -euo pipefail
           git config user.name  "akhbar-staleness"
