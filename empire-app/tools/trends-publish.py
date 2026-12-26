@@ -160,53 +160,6 @@ def norm_title(s):
     return " ".join(t.split()).lower()
 
 
-# The same story reaches the feed through a different outlet and under a rewritten headline, so an
-# exact URL or an exact title is not enough to say "this story already has a page". Measured on
-# 26 Dec against 43 feed rows and 61 published records: of five hand-checked pairs that were the
-# same story, the URL route found none (different outlets) and the title route found none (the site
-# rewrites the headline). Same lesson dupcheck learned on the engine side - strip the Arabic article
-# prefix and the punctuation before comparing, or one word counts as three.
-_STOP = set("""من في على إلى عن مع بعد قبل بين عند لدى هذا هذه ذلك تلك التي الذي الذين ما لا لم لن
-هل قد كان كانت يكون أن إن أو ثم كما كل بعض غير حيث هو هي هم بل لكن حتى منذ خلال ضد نحو دون سوى
-إلا أي كيف متى أين هناك هنا اليوم أمس غدا الآن مليون مليار ألف دولار جنيه""".split())
-
-
-def story_tokens(s):
-    """The distinctive words in a headline, for deciding whether two headlines are one story."""
-    out = set()
-    for t in norm_title(s).split():
-        if len(t) < 3 or t in _STOP:
-            continue
-        for pre in ("وال", "بال", "كال", "فال", "ال"):
-            if t.startswith(pre) and len(t) - len(pre) >= 3:
-                t = t[len(pre):]
-                break
-        if len(t) >= 3 and t not in _STOP:
-            out.add(t)
-    return out
-
-
-def story_page(toks, by_tokens, df):
-    """The slug of the record this headline is the same story as, when one record clearly wins.
-
-    A word in one record's title is worth a full point, a word in three a third. Three rare shared
-    words score 3.0 and are a story; two shared topic words such as "data" and "AI" score 0.6 and are
-    a subject. 2.5 is where they separate on the 43 rows measured on 26 Dec: the verified pairs scored
-    4.0, 3.0 and 3.0, and the nearest wrong pairing scored 1.83. A tie claims nothing.
-    """
-    if not toks:
-        return None
-    scored = sorted(((sum(1.0 / df[t] for t in toks & rec), len(toks & rec), slug)
-                     for rec, slug in by_tokens), reverse=True)
-    if not scored:
-        return None
-    evidence, shared, slug = scored[0]
-    second = scored[1][0] if len(scored) > 1 else 0.0
-    if shared < 2 or evidence < 2.5 or evidence <= second:
-        return None
-    return slug
-
-
 def site_index():
     """Which stories already have a page on the site, and what that page's address is.
 
@@ -228,7 +181,7 @@ def site_index():
                 have.add(n)
     except Exception:
         have = set()
-    by_url, by_title, by_tokens = {}, {}, []
+    by_url, by_title = {}, {}
     try:
         names = sorted(f for f in os.listdir(edir) if f.endswith(".json") and not f.startswith("_"))
     except Exception:
@@ -253,15 +206,7 @@ def site_index():
             k = norm_title(t)
             if k:
                 by_title.setdefault(k, slug)
-        toks = (story_tokens(rec.get("title"))
-                | story_tokens(((rec.get("langs") or {}).get("ar") or {}).get("title")))
-        if toks:
-            by_tokens.append((toks, slug))
-    df = {}
-    for toks, _ in by_tokens:
-        for t in toks:
-            df[t] = df.get(t, 0) + 1
-    return have, by_url, by_title, by_tokens, df
+    return have, by_url, by_title
 
 
 def page_date(url):
@@ -630,6 +575,15 @@ SOURCE_TIMEOUT = float(os.environ.get("FEED_SOURCE_TIMEOUT") or 8)
 SOURCE_WORKERS = int(os.environ.get("FEED_SOURCE_WORKERS") or 8)
 SOURCE_FETCH_MAX = int(os.environ.get("FEED_SOURCE_FETCH_MAX") or 60)
 SOURCE_MIN_WORDS = int(os.environ.get("FEED_SOURCE_MIN_WORDS") or 80)
+
+# 26 Dec, main on the speed numbers: a 50-hour-old story is not a trend, it is an archive row taking a
+# fresh row's place, and it is what holds the p90 at 2,993 minutes. A row older than this many hours never
+# reaches the shortlist; it stays in the feed as the engine's record. The cutoff is on the source's own
+# publication time, never on when we noticed. It is module level, not a local of the publish flow: the
+# first version assigned it inside the flow, the speed block above that line read it through a nested
+# function, and run 51901593733 died with NameError on a free variable - 20 minutes of engine work lost
+# to a name that was defined 300 lines too late.
+SHORTLIST_MAX_AGE_HOURS = float(os.environ.get("FEED_SHORTLIST_MAX_AGE_HOURS") or 6)
 
 
 # The units a source states next to its numbers, so a figure can be carried with the thing it counts
@@ -1023,28 +977,17 @@ def enrich(payload):
                  "to be a trend today"),
     }
 
-    have, by_url, by_title, by_tokens, df = site_index()
+    have, by_url, by_title = site_index()
     for it in items:
         page = by_url.get(canon_url(it.get("source_url"))) if it.get("source_url") else None
         if not page:
-            # story_instances carries a title per instance and no url - arabic_run.py writes title,
-            # title_ar, language, score and outlets - so reading inst["url"] matched nothing even on
-            # the rows that had instances. Read the titles instead.
             for inst in it.get("story_instances") or []:
-                if isinstance(inst, dict):
-                    u = canon_url(inst.get("url") or inst.get("source_url"))
-                    page = by_url.get(u) if u else None
-                    if not page:
-                        page = story_page(story_tokens(inst.get("title_ar") or inst.get("title")),
-                                          by_tokens, df)
-                else:
-                    page = by_url.get(canon_url(inst))
+                u = canon_url(inst.get("url") if isinstance(inst, dict) else inst)
+                page = by_url.get(u) if u else None
                 if page:
                     break
         if not page:
             page = by_title.get(norm_title(it.get("title_ar") or it.get("title")))
-        if not page:
-            page = story_page(story_tokens(it.get("title_ar") or it.get("title")), by_tokens, df)
         it["page_exists"] = bool(page)
         it["page_slug"] = page
         it["page_url"] = ("https://msalah3003-blip.github.io/ala-ras-kol-daqiqa/%s/" % page) if page else None
@@ -1205,11 +1148,7 @@ def enrich(payload):
     # 17:44Z feed: 44 rows and 7 ready; the other 37 were duplicate checks, single-source, stale or
     # without a property. A reader should not have to run that filter in their head.
     SHORTLIST_MAX = int(os.environ.get("FEED_SHORTLIST_MAX") or 5)
-    # 26 Dec, main on the speed numbers: a 50-hour-old story is not a trend, it is an archive row taking
-    # a fresh row's place, and it is what holds the p90 at 2,993 minutes. A row older than this many hours
-    # never reaches the shortlist; it stays in the feed as the engine's record. The number is a cutoff on
-    # the source's own publication time, never on when we noticed.
-    SHORTLIST_MAX_AGE_HOURS = float(os.environ.get("FEED_SHORTLIST_MAX_AGE_HOURS") or 6)
+
     shortlist = []
     eligible = []
     skipped_old = []
