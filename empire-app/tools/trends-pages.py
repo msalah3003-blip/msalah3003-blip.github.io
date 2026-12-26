@@ -81,6 +81,9 @@ def page_html(it, brief, index_rows):
           "publisher": {"@type": "Organization", "name": "آخر كول دقيقة",
                         "url": "https://msalah3003-blip.github.io/ala-ras-kol-daqiqa/"}}
     ld = {k: v for k, v in ld.items() if v}
+    others = [r for r in index_rows if r["slug"] != slug][:10]
+    more = "".join('<li><a href="../%s/">%s</a></li>' % (esc(r["slug"]), esc(r["title"]))
+                   for r in others)
     return """<!DOCTYPE html>
 <html dir="rtl" lang="ar">
 <head>
@@ -113,6 +116,7 @@ def page_html(it, brief, index_rows):
 %s
 </article>
 <nav class="trend-nav"><a href="../">كل الترندات</a></nav>
+<section class="trend-more"><h2>ترندات اليوم</h2><ul>%s</ul></section>
 </main>
 <footer class="trend-foot"><p>الصفحة دي جزء من فيد الترند اليومي. المصدر الأصلي مذكور فوق، والصف موسوم بحالته.</p></footer>
 </body>
@@ -120,7 +124,7 @@ def page_html(it, brief, index_rows):
 """ % (esc(title), esc(desc), esc(canon), json.dumps(ld, ensure_ascii=False),
        esc(title), label_html, (esc(pubs) + " · ") if pubs else "",
        (esc(str(outlets)) + " مصدر · ") if outlets else "", esc(field),
-       "\n".join(body))
+       "\n".join(body), more)
 
 
 def index_html(rows):
@@ -174,6 +178,15 @@ def main():
         os.makedirs(OUTDIR, exist_ok=True)
         with open(os.path.join(OUTDIR, "index.html"), "w", encoding="utf-8") as f:
             f.write(index_html(rows))
+        # The pages are worth nothing if nothing points at them: the site's own sitemap is contested
+        # (#871) and 34 of 3093 pages are indexed. This one is small, generated from the same list the
+        # pages are, and carries only addresses that exist right now.
+        urls = "".join("<url><loc>%s%s/</loc><lastmod>%s</lastmod></url>"
+                       % (esc(SITE), esc(r["slug"]), esc(r["when"] or "")) for r in rows)
+        with open(os.path.join(OUTDIR, "sitemap.xml"), "w", encoding="utf-8") as f:
+            f.write('<?xml version="1.0" encoding="UTF-8"?>\n'
+                    '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'
+                    '<url><loc>%s</loc></url>%s</urlset>\n' % (esc(SITE), urls))
     print("trends-pages: %d eligible rows, %d pages written, %d already there -> %s"
           % (len(rows), made, skipped, os.path.relpath(OUTDIR, ROOT)))
     return 0
