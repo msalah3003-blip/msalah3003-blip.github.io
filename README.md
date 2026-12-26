@@ -28,3 +28,23 @@ How to run the app: install the APK. The shell is built as a WebView page and us
 features (file picker, geolocation, update notification) that a browser cannot provide, so
 there is no web build by design, not by omission. `empire-app/latest.json` in the repository
 is the file the app and its workflows read; read it from the checkout, not from the web.
+
+---
+
+## How the site is deployed (and the branch that must not be used)
+
+The live site is deployed by the Actions workflow `.github/workflows/pages.yml`, which stages the
+site and deploys it with `actions/deploy-pages` from `main`. That is the only path that publishes.
+
+`gh-pages` is a **frozen leftover**. Its last commit is 26 Dec 2026 12:09 Cairo (`2305fc24`), it
+does not contain anything published after that, and it is not what is served. Do not select it in
+Settings → Pages, and do not "deploy from a branch" to it: doing so would replace the live site with
+a stale snapshot within minutes.
+
+Checked 26 Dec 2026 23:51 Cairo: `GET /repos/msalah3003-blip/msalah3003-blip.github.io/pages`
+reports `build_type: legacy, source: gh-pages`, which is a stale label, not the live source — the
+Pages builds list stops at 10:09 the same day, while the deployments list shows successful
+`actions/deploy-pages` runs on `ref: main` minutes earlier, and pages published that evening
+(`ala-ras-kol-daqiqa/nk-400m-ai-hacking/`, 200, 32,932 bytes) exist in neither `gh-pages` nor any
+legacy build. A reader who trusts the Settings label alone will draw the wrong conclusion; this
+paragraph exists so nobody has to re-derive it.
