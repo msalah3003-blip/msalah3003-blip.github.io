@@ -22,6 +22,7 @@ import re
 import sys
 
 PER_PAGE = 60
+CATCHALL_SKIP = ('android/',)  # app assets, not pages of the site
 SKIP = {'.git', '_site', '.github', 'node_modules', 'assets', 'data', 'go', '_src',
         'empire-app', 'ala-ras-build', 'sitemaps', 'og', 'img', 'fonts', 'css', 'js'}
 ROOT_MARK = ('<!-- all-sections:start -->', '<!-- all-sections:end -->')
@@ -108,6 +109,91 @@ def page_shell(base, base_section_index, section, n, total, items, prev_href, ne
             % (html.escape(title.split('—')[0].strip() or section), n, total, PER_PAGE, lis, ' · '.join(nav)))
 
 
+def reachable(base):
+    from urllib.parse import unquote
+    pages = set()
+    for dp, dn, fn in os.walk(base):
+        dn[:] = [d for d in dn if not d.startswith('.')]
+        for f in fn:
+            if f.endswith('.html'):
+                pages.add(os.path.relpath(os.path.join(dp, f), base).replace(os.sep, '/'))
+
+    def norm(h):
+        h = h.split('#')[0].split('?')[0]
+        if h.startswith(('http', '//', 'mailto:', 'javascript:')):
+            return None
+        h = h.lstrip('/')
+        if h == '':
+            h = 'index.html'
+        if h.endswith('/'):
+            h += 'index.html'
+        return unquote(h)
+
+    seen = {'index.html'} if os.path.isfile(os.path.join(base, 'index.html')) else set()
+    stack = list(seen)
+    while stack:
+        cur = stack.pop()
+        try:
+            s = open(os.path.join(base, cur), encoding='utf-8', errors='ignore').read()
+        except OSError:
+            continue
+        for h in re.findall(r'href="([^"]+)"', s):
+            n = norm(h)
+            if not n or n in seen or n not in pages:
+                continue
+            seen.add(n)
+            stack.append(n)
+    return pages, seen
+
+
+def catch_all(base, pages, seen):
+    """Any page the home page still cannot reach goes on a list at the root.
+
+    molakhas measured 2,307 pages with 110 reachable: its pages sit in folders that have
+    no index.html, so there is no section root to hang a list on. This is the floor: the
+    rest of the site is listed and paginated at the root, and the home page links it.
+    """
+    left = sorted(p for p in pages - seen if not p.startswith(CATCHALL_SKIP))
+    if not left:
+        return 0
+    chunks = [left[i:i + PER_PAGE] for i in range(0, len(left), PER_PAGE)]
+    total = len(chunks)
+    head = ('<head><meta charset="utf-8"><title>كل صفحات الموقع</title>'
+            '<meta name="robots" content="noindex,follow"></head>')
+    made = 0
+    for i, chunk in enumerate(chunks, 1):
+        lis = '\n'.join('<li><a href="/%s">%s</a></li>' % (html.escape(f), html.escape(f)) for f in chunk)
+        nav = ['<a href="/all-pages.html">الأول</a>']
+        if i > 1:
+            nav.append('<a href="/%s" rel="prev">السابق</a>' % ('all-pages.html' if i == 2 else 'all-pages-%d.html' % (i - 1)))
+        nav.append('<span>صفحة %d من %d</span>' % (i, total))
+        if i < total:
+            nav.append('<a href="/all-pages-%d.html" rel="next">التالي</a>' % (i + 1))
+        out = ('<!doctype html><html lang="ar" dir="rtl">' + head + '<body><main class="wrap">'
+               '<h1>كل صفحات الموقع — صفحة %d من %d</h1><ol>%s</ol><nav>%s</nav></main></body></html>'
+               % (i, total, lis, ' · '.join(nav)))
+        name = 'all-pages.html' if i == 1 else 'all-pages-%d.html' % i
+        open(os.path.join(base, name), 'w', encoding='utf-8').write(out)
+        made += 1
+    home = os.path.join(base, 'index.html')
+    if os.path.isfile(home):
+        s = open(home, encoding='utf-8', errors='ignore').read()
+        if 'all-pages.html' not in s:
+            link = ('<p class="allpages-link"><a href="/all-pages.html">كل صفحات الموقع (%d)</a></p>'
+                    % len(left))
+            placed = False
+            for anchor in ('</main>', '<footer', '</body>', '</html>'):
+                j = s.find(anchor)
+                if j >= 0:
+                    s = s[:j] + link + '\n' + s[j:]
+                    placed = True
+                    break
+            if not placed:
+                s = s + link  # a home page with none of those anchors still gets the link
+            open(home, 'w', encoding='utf-8').write(s)
+    return made
+
+
 def main():
     base = sys.argv[1] if len(sys.argv) > 1 and not sys.argv[1].startswith('-') else '_site'
     report = '--report' in sys.argv
@@ -149,7 +235,12 @@ def main():
                     s = s[:j] + link + '\n' + s[j:]
                     break
             open(idx, 'w', encoding='utf-8').write(s)
+    pages, seen = reachable(base)
+    made_all = catch_all(base, pages, seen)
     if report:
+        pages2, seen2 = reachable(base)
+        print('catch-all: %d pages listed at the root (%d list pages)' % (len(pages) - len(seen), made_all))
+        print('reachable from home: %d of %d' % (len(seen2), len(pages2)))
         linked = sum(c for _, c in sections)
         print('sections linked from home: %d' % len(sections))
         print('section pages reachable through a section list: %d' % linked)
