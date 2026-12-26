@@ -16,6 +16,7 @@
 كل مرة القاعدة دي بتشتغل بتتسجل في data/breakouts.jsonl للمراجعة.
 """
 import argparse
+import collections
 import json
 import os
 import re
@@ -185,6 +186,26 @@ def main():
         cand.append(it)
 
     cand.sort(key=lambda x: x.get("published") or "", reverse=True)
+
+    # 2026-12-26 (main): مصدر واحد بيملى نص النافذة (rtarabic ١٩ من ٤٣ = ٤٤٪) بيشوّه التغطية —
+    # حدث بيغطّيه لوحده بيبان كأنه مش مغطّى، وحدث مغطّى من نطاقين بيغرق وسط الفيد الغزير.
+    DOMAIN_CAP = 8
+    _before = collections.Counter(x["domain"] for x in cand)
+    _kept, _per = [], collections.Counter()
+    for _it in cand:
+        if _per[_it["domain"]] >= DOMAIN_CAP:
+            continue
+        _per[_it["domain"]] += 1
+        _kept.append(_it)
+    _dropped = len(cand) - len(_kept)
+    print("توزيع النطاقات: %d عنصر · %d نطاق · أعلى حصة: %s"
+          % (len(cand), len(_before),
+             ", ".join("%s %d%%" % (d, round(100 * c / max(len(cand), 1)))
+                       for d, c in _before.most_common(4))))
+    if _dropped:
+        print("سقف %d لكل نطاق: اتشال %d عنصر · النافذة بقت %d"
+              % (DOMAIN_CAP, _dropped, len(_kept)))
+    cand = _kept
 
     # 2) كلسترينج جشع
     clusters = []
