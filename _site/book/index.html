@@ -1,0 +1,196 @@
+<!doctype html><html dir="rtl" lang="ar"><head>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1"><title>سكان مصر بالأرقام</title>
+<meta name="description" content="كل وحدة إدارية بصفحتها: سكانها في ١٩٩٦ و٢٠٠٦ و٢٠١٧ وتقدير ٢٠٢٣، ونموها، ونصيبها من المحافظة ومن مصر، وترتيبها على مستوى الجمهورية.">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<link rel="canonical" href="https://msalah3003-blip.github.io/book/">
+<style>
+:root{
+ --ink:#0B0C10; --paper:#FFF7E9; --accent:#FF4D2E; --blue:#2B50FF; --muted:#6B6558; --line:#0B0C1022;
+ --display:"Noto Kufi Arabic",system-ui,sans-serif; --body:"Noto Naskh Arabic",Georgia,serif;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--body);line-height:1.75;
+ -webkit-font-smoothing:antialiased}
+.wrap{max-width:1120px;margin:0 auto;padding:0 20px}
+a{color:inherit}
+/* hero */
+.hero{position:relative;overflow:hidden;background:var(--ink);color:var(--paper);padding:72px 0 64px}
+.hero-art{position:absolute;inset-inline-start:-60px;top:50%;transform:translateY(-50%);width:420px;height:420px;
+ pointer-events:none;display:none}
+@media(min-width:1000px){.hero-art{display:block}}
+.hero-art i{position:absolute;inset:0;border-radius:50%;border:1.5px solid #FFF7E933}
+.hero-art i:nth-child(1){inset:0}
+.hero-art i:nth-child(2){inset:56px;border-color:#FF4D2E66}
+.hero-art i:nth-child(3){inset:112px;border-color:#2B50FF88}
+.hero-art i:nth-child(4){inset:168px;border-color:#FFF7E955}
+.hero-art b{position:absolute;inset:200px;border-radius:50%;background:var(--accent);filter:blur(1px)}
+.hero-art:after{content:"";position:absolute;inset:120px;border-radius:50%;
+ background:conic-gradient(from 0deg,#FF4D2E00,#FF4D2E55,#2B50FF00 60%);animation:spin 22s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+@media (prefers-reduced-motion:reduce){.hero-art:after{animation:none}}
+.hero:before{content:"";position:absolute;inset:-40% -10% auto auto;width:70vw;height:70vw;border-radius:50%;
+ background:radial-gradient(circle at 30% 30%, #FF4D2E55, #2B50FF33 45%, transparent 70%);filter:blur(30px);
+ animation:float 18s ease-in-out infinite alternate}
+@keyframes float{from{transform:translate3d(0,0,0) scale(1)}to{transform:translate3d(-6%,4%,0) scale(1.12)}}
+@media (prefers-reduced-motion:reduce){.hero:before{animation:none}}
+.eyebrow{font-family:var(--display);font-size:.78rem;letter-spacing:0;text-transform:none;
+ color:#FF4D2E;margin:0 0 18px;font-weight:700}
+h1.display{font-family:var(--display);font-weight:800;font-size:clamp(2.1rem,6.2vw,4.4rem);line-height:1.12;
+ margin:0 0 20px;max-width:22ch}
+.hl-short{display:inline}
+.hl-full{display:none}
+@media(min-width:760px){.hl-short{display:none}.hl-full{display:inline}}
+@media(max-width:759px){h1.display{font-size:clamp(1.85rem,8.4vw,2.4rem)}}
+.lede{font-size:clamp(1.02rem,2.1vw,1.28rem);max-width:56ch;color:#FFF7E9cc;margin:0 0 28px}
+.cta{display:inline-flex;align-items:center;gap:12px;background:var(--accent);color:#fff;text-decoration:none;
+ font-family:var(--display);font-weight:700;font-size:1.05rem;padding:16px 28px;border-radius:999px;
+ transition:transform .18s ease,box-shadow .18s ease;box-shadow:0 10px 30px #FF4D2E44}
+.cta:hover{transform:translateY(-2px);box-shadow:0 16px 40px #FF4D2E66}
+.meta{display:flex;gap:22px;flex-wrap:wrap;margin-top:26px;font-size:.98rem;color:#FFF7E9;font-family:var(--display);font-weight:600}
+/* sections */
+section{padding:64px 0}
+h2.sec{font-family:var(--display);font-weight:800;font-size:clamp(1.4rem,3.4vw,2.2rem);margin:0 0 22px;line-height:1.25}
+.inside{display:grid;gap:14px;grid-template-columns:1fr}
+@media(min-width:760px){.inside{grid-template-columns:repeat(3,1fr)}}
+.inside div{border-top:3px solid var(--ink);padding-top:14px}
+.inside b{font-family:var(--display);display:block;margin-bottom:6px;font-size:1.06rem;color:var(--ink)}
+.inside p{margin:0;color:#3A362E;font-size:.98rem}
+/* channels */
+.ch-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+@media(min-width:700px){.ch-grid{grid-template-columns:repeat(3,1fr)}}
+@media(min-width:1000px){.ch-grid{grid-template-columns:repeat(5,1fr)}}
+.ch{display:flex;flex-direction:column;justify-content:space-between;gap:10px;background:#fff;border:1px solid var(--line);
+ border-radius:14px;padding:14px;min-height:104px;text-decoration:none;transition:transform .16s ease,box-shadow .16s ease}
+.ch:hover{transform:translateY(-3px);box-shadow:0 12px 24px #0B0C1014}
+.ch span{font-family:var(--display);font-weight:600;font-size:.95rem;line-height:1.35}
+.ch b{background:var(--ink);color:var(--paper);border-radius:999px;padding:8px;text-align:center;font-size:.88rem}
+/* form */
+.gift{background:var(--blue);color:#fff;border-radius:22px;padding:34px;margin-top:8px}
+.gift h3{font-family:var(--display);font-size:clamp(1.2rem,3vw,1.7rem);margin:0 0 8px}
+.gift p{margin:0 0 18px;color:#ffffffdd}
+.gift form{display:grid;gap:12px;grid-template-columns:1fr}
+@media(min-width:640px){.gift form{grid-template-columns:1fr auto}}
+.gift input[type=email]{padding:16px 18px;border-radius:12px;border:0;font-size:1rem;font-family:var(--display)}
+.gift button{background:var(--accent);color:#fff;border:0;border-radius:12px;padding:16px 26px;font-family:var(--display);
+ font-weight:700;font-size:1rem;cursor:pointer;transition:transform .16s ease}
+.gift button:hover{transform:translateY(-2px)}
+.honest{font-size:.92rem;color:#ffffff;opacity:.95;margin:16px 0 0;border-top:1px solid #ffffff44;padding-top:12px}
+.ok{display:none;margin-top:16px;font-family:var(--display)}
+.ok a{color:#fff}
+footer{padding:40px 0 60px;color:var(--muted);font-size:.86rem}
+footer a{color:var(--ink)}
+.reveal{transition:transform .25s ease}
+.inside div:hover{transform:translateY(-3px)}
+</style>
+
+
+<meta property="og:image" content="https://msalah3003-blip.github.io/assets/brand/social-card-1200x630.png"/>
+<meta property="og:image:width" content="1200"/><meta property="og:image:height" content="630"/>
+<meta property="og:title" content="سكان مصر بالأرقام"/>
+<meta name="twitter:card" content="summary_large_image"/></head><body>
+<header class="hero"><div class="hero-art" aria-hidden="true"><i></i><i></i><i></i><i></i><b></b></div><div class="wrap">
+  <p class="eyebrow">عالم واحد · بيانات مصرية</p>
+  <h1 class="display"><span class="hl-full">سكان مصر بالأرقام — ٤٠٤ صفحة، ٢٧ محافظة، و٣٢٣ مركز وقسم</span><span class="hl-short">سكان مصر: ٢٧ محافظة، ٤٠٤ صفحة</span></h1>
+  <p class="lede">كل وحدة إدارية بصفحتها: سكانها في ١٩٩٦ و٢٠٠٦ و٢٠١٧ وتقدير ٢٠٢٣، ونموها، ونصيبها من المحافظة ومن مصر، وترتيبها على مستوى الجمهورية.</p>
+  <a class="cta" href="#gift">خد الهدية مجانًا <span aria-hidden="true">↓</span></a>
+  <div class="meta"><span>٤٠٤ صفحة</span><span>٣٢٣ وحدة إدارية</span><span>١١ مؤشر: سكان ٤ سنوات ونمو ونصيب وترتيب</span></div>
+</div></header>
+
+<section><div class="wrap">
+  <h2 class="sec">إيه اللي جوّه</h2>
+  <div class="inside"><div class="reveal"><b>صفحة لكل وحدة إدارية</b><p>جدول من ١١ مؤشر محسوب من نفس المصدر، ومن غير أي رقم من غير سنة.</p></div>
+<div class="reveal"><b>تحليل لكل محافظة</b><p>ترتيبها ونموها وأكبر وأصغر وحدة فيها، في صفحة واحدة قابلة للقراءة.</p></div>
+<div class="reveal"><b>قائمة فحص</b><p>ست قواعد تمنع أشهر أخطاء استخدام الأرقام السكانية في أي تقرير.</p></div></div>
+</div></section>
+
+<section style="padding-top:0"><div class="wrap">
+  <!-- AD SLOT 1 (بعد أول تلت المحتوى) — فاضي لحد ما zone id يجي من محمد -->
+<h2 class="sec">اشترك في القنوات</h2>
+  <div class="ch-grid"><a class="ch" data-ch-id="UC2NlKF0lTfjAIiQt0AsDnPQ" href="https://www.youtube.com/channel/UC2NlKF0lTfjAIiQt0AsDnPQ?sub_confirmation=1" target="_blank" rel="noopener"><span></span><b>اشترك</b></a>
+<a class="ch" data-ch-id="UCGavIILx-JwoBVChQlQ4MtA" href="https://www.youtube.com/channel/UCGavIILx-JwoBVChQlQ4MtA?sub_confirmation=1" target="_blank" rel="noopener"><span></span><b>اشترك</b></a>
+<a class="ch" data-ch-id="UCXpSGa-aMtJcBcqUthHWm2w" href="https://www.youtube.com/channel/UCXpSGa-aMtJcBcqUthHWm2w?sub_confirmation=1" target="_blank" rel="noopener"><span></span><b>اشترك</b></a>
+<a class="ch" data-ch-id="UCU4RDytMW1I-sW8hX7B9zNg" href="https://www.youtube.com/channel/UCU4RDytMW1I-sW8hX7B9zNg?sub_confirmation=1" target="_blank" rel="noopener"><span></span><b>اشترك</b></a>
+<a class="ch" data-ch-id="UCUljN7NrnkK9OjHUHhxjj5Q" href="https://www.youtube.com/channel/UCUljN7NrnkK9OjHUHhxjj5Q?sub_confirmation=1" target="_blank" rel="noopener"><span></span><b>اشترك</b></a>
+<a class="ch" data-ch-id="UC-IX8wHjWiMW32Fi5Qklj7Q" href="https://www.youtube.com/channel/UC-IX8wHjWiMW32Fi5Qklj7Q?sub_confirmation=1" target="_blank" rel="noopener"><span></span><b>اشترك</b></a>
+<a class="ch" data-ch-id="UCcz4HpFQbDJs8GY3yHzL-xw" href="https://www.youtube.com/channel/UCcz4HpFQbDJs8GY3yHzL-xw?sub_confirmation=1" target="_blank" rel="noopener"><span></span><b>اشترك</b></a>
+<a class="ch" data-ch-id="UCR31my52W1u6EO8yaQu4o6g" href="https://www.youtube.com/channel/UCR31my52W1u6EO8yaQu4o6g?sub_confirmation=1" target="_blank" rel="noopener"><span></span><b>اشترك</b></a>
+<a class="ch" data-ch-id="UCu8KZUiwuY6AJrmKolysF7w" href="https://www.youtube.com/channel/UCu8KZUiwuY6AJrmKolysF7w?sub_confirmation=1" target="_blank" rel="noopener"><span></span><b>اشترك</b></a>
+<a class="ch" data-ch-id="UC9tRFSF5RYQRNxKRxhn0xTQ" href="https://www.youtube.com/channel/UC9tRFSF5RYQRNxKRxhn0xTQ?sub_confirmation=1" target="_blank" rel="noopener"><span></span><b>اشترك</b></a></div>
+</div></section>
+
+<!-- ===== عالم واحد — تحميلات مجانية، من غير أي شرط ===== -->
+<section class="ow-block ow-dl-block" dir="rtl" lang="ar">
+  <h2 class="ow-h">تحميلات مجانية</h2>
+  <p class="ow-p">ملفات PDF من إعدادنا، مفتوحة لأي حد: من غير تسجيل، ومن غير اشتراك في أي قناة.</p>
+  <ul class="ow-gifts">
+          <li><a href="/adawatik/assets/adawatik-magnet.pdf" download>دليل الأدوات — 42 صفحة <span class="ow-dl">PDF</span></a></li>
+          <li><a href="/book/book-gift.pdf" download>الكتاب: سكان مصر بالأرقام — 404 صفحة <span class="ow-dl">PDF</span></a></li>
+          <li><a href="/namazij/assets/namazij-magnet.pdf" download>نماذج ووثائق — 23 صفحة <span class="ow-dl">PDF</span></a></li>
+          <li><a href="/ashum/assets/qabl-awal-sahm.pdf" download>قبل أول سهم — 57 صفحة <span class="ow-dl">PDF</span></a></li>
+        </ul>
+</section>
+<style>
+.ow-block{max-width:900px;margin:24px auto;padding:0 16px;color:inherit}
+.ow-h{font-size:1.45rem;margin:0 0 6px}
+.ow-p{margin:0 0 14px}
+.ow-gifts{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr;gap:8px}
+@media(min-width:700px){.ow-gifts{grid-template-columns:repeat(2,1fr)}}
+.ow-gifts a{display:flex;justify-content:space-between;gap:10px;background:#f2f5f4;border:1px solid #dbe4e8;border-radius:9px;padding:11px 13px;text-decoration:none;color:#0f2e2a;font-size:.95rem}
+.ow-gifts a:hover{border-color:#0f766e}
+.ow-dl{color:#0f766e;font-weight:700}
+</style>
+
+
+
+
+
+
+<section data-ow-sub="end" class="ow-subscribe" dir="rtl" style="margin:44px 0;padding:38px 26px 34px;background:#14161A;border:1px solid rgba(255,255,255,.16);border-radius:20px;text-align:center;box-shadow:0 12px 34px rgba(0,0,0,.28)"><p style="margin:0 0 12px;font-size:15px;font-weight:800;letter-spacing:1px;color:#F5C451">قناة على يوتيوب</p><p style="margin:0 0 14px;font-size:34px;line-height:1.25;font-weight:900;color:#fff" data-ow-sub-name>علوم بسيطة</p><p style="margin:0 0 26px;font-size:19px;line-height:1.75;color:#E8EEF2">قناة من قنواتنا على يوتيوب، بتتغير كل زيارة.</p><p style="margin:0"><a data-ow-sub-rand href="https://www.youtube.com/channel/UCGavIILx-JwoBVChQlQ4MtA?sub_confirmation=1" target="_blank" rel="noopener" style="display:block;max-width:620px;margin:0 auto;background:#E02B20;color:#fff;font-size:21px;font-weight:900;padding:20px 26px;border-radius:14px;text-decoration:none;box-shadow:0 6px 18px rgba(224,43,32,.45)">اشترك في القناة على يوتيوب</a></p></section>
+
+<p class="allpages-link"><a href="/book/index-all.html">كل صفحات القسم (4)</a></p>
+<footer>
+<div class="wrap">بإرسال إيميلك بنحفظه في قايمة عندنا لإرسال الجديد، وتقدر تطلب الحذف في أي وقت. <a href="/book/all-channels.html">كل القنوات</a> · <a href="/privacy.html">سياسة الخصوصية</a><!-- AD SLOT 3 (الفوتر — ديسكتوب بس) — فاضي لحد ما zone id يجي من محمد -->
+<p class="sub-channels-wrap"><a class="sub-channels" href="/go/sub/">قنوات الاشتراك (28)</a></p><!-- allpages-foot --><div class="allpages-foot" style="margin:0;padding:14px 16px;text-align:center;font-size:13px;line-height:1.6;direction:rtl"><a href="/all-pages.html" style="color:inherit;text-decoration:underline">كل صفحات الموقع (1023)</a></div></footer>
+</div>
+<!-- AD SLOT 2 (قبل آخر المحتوى) — فاضي لحد ما zone id يجي من محمد -->
+<script src="/ow-rand.js" defer></script>
+<script src="/ow-rand.js" defer></script>
+
+<script>
+/* 18 Dec: the channel names are read from channel-stats.json, the file the YouTube refresh rewrites
+   with each channel's current title. A name typed into this page is a name nobody updates. */
+(function(){
+  var SRC=['data/channel-stats.json','/empire-app/data/channel-stats.json','appdata/data/channel-stats.json'];
+  function fill(map){
+    var got=false;
+    Array.prototype.forEach.call(document.querySelectorAll('[data-ch-id]'),function(a){
+      var n=map[a.getAttribute('data-ch-id')],s=a.querySelector('span');
+      if(n&&s){s.textContent=n;got=true;}
+    });
+    return got;
+  }
+  function giveUp(){
+    Array.prototype.forEach.call(document.querySelectorAll('[data-ch-id] span'),function(s){
+      if(!s.textContent.trim())s.textContent='قناة من قنواتنا';
+    });
+  }
+  function next(i){
+    if(i>=SRC.length){giveUp();return;}
+    fetch(SRC[i],{cache:'no-store'}).then(function(r){return r.ok?r.json():null}).then(function(d){
+      var map={},ch=(d&&d.channels)||[];
+      ch.forEach(function(c){if(c&&c.id&&c.name)map[c.id]=c.name;});
+      if(!Object.keys(map).length)return next(i+1);
+      fill(map);
+    }).catch(function(){next(i+1);});
+  }
+  next(0);
+})();
+</script>
+<script src="/assets/search.js?v=2" defer></script>
+<script data-goatcounter="https://alasrkol-daqiqa.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+
+<div class="ad-slot a" data-ad-slot="a" style="margin:18px 0;text-align:center;overflow:hidden;min-height:90px"><script>atOptions = { 'key' : '8ea432186d9eb9fa57b73ae557cb0fe2', 'format' : 'iframe', 'height' : 90, 'width' : 728, 'params' : {} };</script><script data-cfasync="false" src="https://bauval.org/22/8ea432186d9eb9fa57b73ae557cb0fe2"></script></div><div class="ad-slot b" data-ad-slot="b" style="margin:18px 0;text-align:center;overflow:hidden;min-height:250px"><script>atOptions = { 'key' : '8447dd9fe112fc63f9d6cfebd56a6566', 'format' : 'iframe', 'height' : 250, 'width' : 300, 'params' : {} };</script><script data-cfasync="false" src="https://bauval.org/22/8447dd9fe112fc63f9d6cfebd56a6566"></script></div><div class="ad-slot a" data-ad-slot="a" style="margin:18px 0;text-align:center;overflow:hidden;min-height:90px"><script>atOptions = { 'key' : '8ea432186d9eb9fa57b73ae557cb0fe2', 'format' : 'iframe', 'height' : 90, 'width' : 728, 'params' : {} };</script><script data-cfasync="false" src="https://bauval.org/22/8ea432186d9eb9fa57b73ae557cb0fe2"></script></div>
+</body></html>
