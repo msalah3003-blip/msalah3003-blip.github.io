@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>جدول كميات الحديد: الوزن الصافي قبل الشراء</title>
+<meta name="description" content="طريقة حساب وزن حديد التسليح من الأطوال: معامل d²/162، جدول قطع BBS، حساب الفاقد الحقيقي، والفرق بين الوزن النظري والوزن المشترى.">
+<link rel="canonical" href="https://msalah3003-blip.github.io/technical-office/bbs-weight.html">
+<style>
+body{font-family:system-ui,"Segoe UI",Tahoma,sans-serif;line-height:1.9;max-width:760px;margin:0 auto;padding:24px;color:#1a1a1a}
+h1{font-size:1.7rem;line-height:1.4}h2{font-size:1.2rem;margin-top:2rem}
+code{background:#f4f4f4;padding:2px 6px;border-radius:4px}a{color:#0b5cad}
+table{border-collapse:collapse;width:100%;margin:1rem 0}td,th{border:1px solid #ddd;padding:6px 8px;text-align:right}
+</style>
+
+
+
+</head>
+<body>
+<p><a href="index.html">← المكتب الفني</a></p>
+<h1>جدول كميات الحديد: الوزن الصافي قبل الشراء</h1>
+
+<p>خطأ شائع في المكتب الفني: تُحسب كمية الحديد بعدد الأسياخ، ثم يُطلب من الموقع «التصرف». الحقيقة أن الحديد يُشترى بالطن، والطن يُحسب من الأطوال، والأطوال تخرج من جدول قطع مكتوب. الفرق بين الحسابين ما بيظهرش في يوم الشراء، بيظهر في آخر الشهر على شكل حديد راكد في المخزن أو طلب إضافي بيوقف الصبّة.</p>
+<section data-ow-sub="intro" class="ow-subscribe" dir="rtl" style="margin:44px 0;padding:38px 26px 34px;background:#263238;border:1px solid rgba(255,255,255,.16);border-radius:20px;text-align:center;box-shadow:0 12px 34px rgba(0,0,0,.28)"><p style="margin:0 0 12px;font-size:15px;font-weight:800;letter-spacing:1px;color:#B0BEC5">قناة على يوتيوب</p><p style="margin:0 0 14px;font-size:34px;line-height:1.25;font-weight:900;color:#fff">هندسة وعمارة</p><p style="margin:0 0 26px;font-size:19px;line-height:1.75;color:#E8EEF2">الهندسة اللي وراء المباني والمنشآت.</p><p style="margin:0"><a href="https://www.youtube.com/channel/UCUljN7NrnkK9OjHUHhxjj5Q?sub_confirmation=1" target="_blank" rel="noopener" style="display:block;max-width:620px;margin:0 auto;background:#E02B20;color:#fff;font-size:21px;font-weight:900;padding:20px 26px;border-radius:14px;text-decoration:none;box-shadow:0 6px 18px rgba(224,43,32,.45)">اشترك في القناة على يوتيوب</a></p></section>
+
+
+<h2>١) من أين يأتي الرقم ١٦٢</h2>
+<p>وزن المتر الطولي هو حجم متر واحد من الحديد مضروبًا في كثافته. حجم أسطوانة قطرها <code>d</code> وطولها متر = π/4 × d² × ١ متر، والكثافة المعتادة للصلب ٧٨٥٠ كجم/م³. لما تحوّل المليمترات لمتر وتضرب في الكثافة، البسط بيطلع ٦١٦٥ على d² بالمليمتر، والقسمة على ١٠٠٠ ترجّع الرقم لمقام ١٦٢:</p>
+<p><code>وزن المتر (كجم/م) = d² ÷ 162</code></p>
+<p>الرقم ده تقريبي بطبيعته، لأنه بيفترض كثافة ثابتة ومقطعًا دائريًا. المواصفة الأمريكية ASTM A615 بتقول صراحةً إن الأبعاد الاسمية للسيخ المششّر مكافئة لسيخ أملس بنفس الكتلة للمتر، يعني الحساب النظري بيتم على القطر الاسمي مش على الشكل الخارجي للنتوءات. <a href="https://codes.iccsafe.org/content/ASTM-A615-A615M-15AE1">نص المواصفة على منصة الكود الدولي</a> بيحدد خمس درجات خضوع: ٢٨٠ و٤٢٠ و٥٢٠ و٥٥٠ و٦٩٠ ميجا باسكال، المعروفة عندنا بالـB420D اللي بيقابل Grade 60.</p>
+
+<!-- AD SLOT 1 (بعد أول تلت المحتوى) — فاضي لحد ما zone id يجي من محمد -->
+<h2>٢) جدول الأقطار اللي بتشتغل بيها فعلًا</h2>
+<p>الأرقام دي هي نفسها اللي في كتالوجات الموردين، لأنها مشتقة من نفس العلاقة. الفرق بينها وبين الفاتورة إن الفاتورة بالطن والجدول بالأسياخ:</p>
+<table>
+<tr><th>القطر</th><th>وزن المتر</th><th>وزن سيخ ١٢ م</th><th>عدد الأسياخ في الطن</th></tr>
+<tr><td>٨ مم</td><td>٠٫٣٩٥ كجم/م</td><td>٤٫٧ كجم</td><td>٢١١ سيخ</td></tr>
+<tr><td>١٠ مم</td><td>٠٫٦١٧ كجم/م</td><td>٧٫٤ كجم</td><td>١٣٥ سيخ</td></tr>
+<tr><td>١٢ مم</td><td>٠٫٨٨٩ كجم/م</td><td>١٠٫٧ كجم</td><td>٩٣ سيخ</td></tr>
+<tr><td>١٦ مم</td><td>١٫٥٨٠ كجم/م</td><td>١٩٫٠ كجم</td><td>٥٢ سيخ</td></tr>
+<tr><td>٢٠ مم</td><td>٢٫٤٦٩ كجم/م</td><td>٢٩٫٦ كجم</td><td>٣٣ سيخ</td></tr>
+<tr><td>٢٥ مم</td><td>٣٫٨٥٨ كجم/م</td><td>٤٦٫٣ كجم</td><td>٢١ سيخ</td></tr>
+<tr><td>٣٢ مم</td><td>٦٫٣١٣ كجم/م</td><td>٧٥٫٨ كجم</td><td>١٣ سيخ</td></tr>
+</table>
+
+<h2>٣) من الطن إلى عدد الأسياخ: الحساب اللي بيتنسى</h2>
+<p>أغلب الجدالات في الموقع بتبقى عن عدد الأسياخ في الطن، والرقم ده بيتحسب في ثانية:</p>
+<p><strong>حسابنا: 1000 كجم ÷ 10.66 كجم للسيخ = 93.8 سيخ في الطن.</strong> (سيخ ١٢ مم بطول ١٢ متر، ووزنه ١٢ × ٠٫٨٨٩ = ١٠٫٦٦ كجم.)</p>
+<p>الرقم ده هو أساس كل نقاش مع المورد. لو الطلب «١٠٠ سيخ ١٢ مم» فالوزن اللي هيوصل ١٠٦٦ كجم، مش طن. ولو الطلب «طن» فاللي هيوصل ٩٣ سيخًا وقطعة زيادة، والقطعة الزيادة دي هي اللي بتتحوّل فاقدًا في آخر المشروع.</p>
+
+
+<h2>٤) من الرسم إلى جدول القطع</h2>
+<p>كل سيخ في الرسم له طول تنفيذي، مش طول نظري. الطول التنفيذي = الطول الصافي داخل العنصر + الترجيع أو التقسيط عند الأطراف + وصلة التراكب + هامش القص. البنود دي مش «زيادات تحوّط»، هي أطوال بتتقص فعلًا وبتتوزن.</p>
+<p>وصلات التراكب بالذات هي البند اللي بيأكل الوزن من غير ما حد ياخد باله، لأن طولها بيتحدد بالقطر ومستوى التحميل. كود ACI 318-14 بيحيل تفاصيل التثبيت والتراكب إلى دليل معهد CRSI بدل ما يحددها برقم واحد، لأن طول التراكب بيتغير بحسب الدرجة والقطر والغطاء. <a href="https://www.concrete.org/Portals/0/Files/PDF/Previews/318-14_preview1.pdf">نسخة الكود المنشورة من المعهد الأمريكي للخرسانة</a> بتوضح إن التثبيت والتشغيل جزء من متطلبات الكود نفسه، مش ملحق اختياري.</p>
+
+<h2>٥) الثني والتشغيل الميداني: حدود مش تقديرات</h2>
+<p>الثني في الموقع مش حرية مفتوحة. أسئلة CRSI الشائعة بتحدد إن أسياخ Grade 40 وGrade 60 ممكن تتثني وتتفرد على البارد حتى ٩٠ درجة عند أقل قطر ثني مسموح، وإن التسخين لحد ١٥٠٠ درجة فهرنهايت (٨١٦ مئوية) ممكن يمنع التشقق لو حصل، وإن السيخ اللي بيتكسر أثناء الثني ينفع يتوصل بوصلة بره منطقة الثني. <a href="https://files.engineering.com/files/aad9b568-4d4d-4528-a010-ebf1728fba4f/CRSI_-_Freq_Asked_Questions_about_Bars.pdf">ملف الأسئلة الشائعة من معهد CRSI</a> فيه جدول أقطار الثني الدنيا لكل مقاس، وهو الجدول اللي بيتحاكم عليه الحداد في الاستلام.</p>
+<p>اللي يهم المكتب الفني: كل ثني أو فرد في الموقع بيغيّر الطول التنفيذي، فبيغيّر الوزن في الجدول. لو الجدول اتعمل على الأطوال الورقية والموقع فرد سيخين، الفرق بيظهر في الطن.</p>
+
+<h2>٦) الفاقد: مش نسبة ثابتة، ده رقم بيتحسب</h2>
+<p>الفاقد نتيجة مباشرة لتوزيع القطع على أطوال الأسياخ المتاحة (١٢ متر عادة). مثال حقيقي من جدول قطع لسقف:</p>
+<ul>
+<li>١٤ سيخًا بطول ١٢٫٧ متر لكل منها.</li>
+<li>كل سيخ محتاج قطعة ١٢ متر + قطعة ٠٫٧ متر + وصلة تراكب.</li>
+<li>القطع المتبقي من كل سيخ حوالي ٠٫٣ متر، مجموع الفاقد حوالي ٣٤ مترًا في الاتجاه الواحد.</li>
+<li>النسبة على المجموعة دي توصل ٢٥٪، مش ٥٪.</li>
+</ul>
+<p>وفي الاتجاه التاني، لو الطول ٥٫٨ متر، بيدخل سيخان في سيخ ١٢ متر بفاقد ٧٪ بس. <strong>الفاقد دالة في الطول، مش رقم واحد للمشروع.</strong> ولما تعيد توزيع القطع على مقاسات مختلفة (١٢ و٩ و٦ متر) بتقل النسبة قبل ما تشتري أي كيلو زيادة.</p>
+
+<h2>٧) الوزن النظري مقابل الوزن المشترى</h2>
+<p>الوزن المشترى = الوزن الصافي + فاقد القص + هالك الموقع (تخزين، ثني خاطئ، إعادة عمل). من يطلب الوزن النظري فقط يشتري ناقصًا ويوقف الصبّة، ومن يضيف نسبة عشوائية «للاحتياط» يشتري زائدًا ويجمّد رأس مال في حديد مش مستخدم. الحل مش نسبة، الحل جدول قطع مكتوب ومُراجع، وبعده طلب شراء بالطن مبني على الجدول مش على عدد الأسياخ.</p>
+
+<h2>٨) الحديد والاستدامة: سبب مهني للتدقيق</h2>
+<p>الصلب من أكتر المواد القابلة لإعادة التدوير، ومعهد CRSI بيذكر إن الحديد بيتعاد تدويره بالكامل في نهاية عمر المنشأ، وإنه متوفر في كل منطقة تقريبًا، وإنه متوافق مع الخرسانة من غير ما يحتاج تثبيت في الشدة. <a href="https://www.crsi.org/reinforcing-basics/reinforcing-steel/">صفحة معهد CRSI عن حديد التسليح</a> بتجمع الأسباب دي في مكان واحد. معنى ده عمليًا إن الفاقد مش خسارة فلوس بس، هو خسارة مادة كان ممكن ترجع للدورة من غير ما تتحوّل مخزونًا ميتًا في الموقع.</p>
+
+
+<h2>٩) نموذج جدول قطع لسقف: من السطر إلى طن الشراء</h2>
+<p>الجدول ده هو اللي بيتسلّم للمورد، وفيه كل سطر بيخص عنصرًا واحدًا. الأعمدة: العنصر، القطر، عدد الأسياخ، الطول التنفيذي، وزن المتر، الوزن الصافي:</p>
+<table>
+<tr><th>العنصر</th><th>القطر</th><th>العدد</th><th>الطول التنفيذي</th><th>الوزن الصافي</th></tr>
+<tr><td>فرش السقف — الاتجاه القصير</td><td>١٢ مم</td><td>١٤٠ سيخ</td><td>٦٫٢ م</td><td>٧٧٢ كجم</td></tr>
+<tr><td>غطاء السقف — الاتجاه الطويل</td><td>١٠ مم</td><td>١٢٠ سيخ</td><td>٥٫٨ م</td><td>٤٢٩ كجم</td></tr>
+<tr><td>كمرات — سفلي</td><td>١٦ مم</td><td>٦٤ سيخ</td><td>٧٫٤ م</td><td>٧٤٨ كجم</td></tr>
+<tr><td>كمرات — علوي</td><td>١٢ مم</td><td>٤٨ سيخ</td><td>٧٫٤ م</td><td>٣١٦ كجم</td></tr>
+<tr><td>أعمدة — رأسي</td><td>٢٠ مم</td><td>٣٦ سيخ</td><td>٣٫٦ م</td><td>٣٢٠ كجم</td></tr>
+</table>
+<p>مجموع الصافي في المثال ٢٥٨٥ كجم. لو ضفت فاقد القص المحسوب من توزيع القطع (٢٥٪ على مجموعة الأطوال ١٢٫٧ متر، و٧٪ على مجموعة ٥٫٨ متر) بيطلع طلب شراء حوالي ٣١٣٠ كجم، أي ٣٫٢ طن. الفرق بين الرقمين هو اللي بيتحول حديدًا راكدًا لو الطلب اتعمل على الصافي وحده.</p>
+<section data-ow-sub="mid" class="ow-subscribe" dir="rtl" style="margin:44px 0;padding:38px 26px 34px;background:#263238;border:1px solid rgba(255,255,255,.16);border-radius:20px;text-align:center;box-shadow:0 12px 34px rgba(0,0,0,.28)"><p style="margin:0 0 12px;font-size:15px;font-weight:800;letter-spacing:1px;color:#B0BEC5">قناة على يوتيوب</p><p style="margin:0 0 14px;font-size:34px;line-height:1.25;font-weight:900;color:#fff">هندسة وعمارة</p><p style="margin:0 0 26px;font-size:19px;line-height:1.75;color:#E8EEF2">الهندسة اللي وراء المباني والمنشآت.</p><p style="margin:0"><a href="https://www.youtube.com/channel/UCUljN7NrnkK9OjHUHhxjj5Q?sub_confirmation=1" target="_blank" rel="noopener" style="display:block;max-width:620px;margin:0 auto;background:#E02B20;color:#fff;font-size:21px;font-weight:900;padding:20px 26px;border-radius:14px;text-decoration:none;box-shadow:0 6px 18px rgba(224,43,32,.45)">اشترك في القناة على يوتيوب</a></p></section>
+
+<p>لاحظ إن الجدول ما فيهوش عمود «عدد الأسياخ في الطن». العمود ده بيستخدم في الموقع للاستلام السريع، مش في الشراء. الخلط بينهم هو أصل معظم فروق المخزن.</p>
+
+<h2>١٠) مراجعة الطلب قبل ما يتبعت</h2>
+<p>قبل أمر الشراء، خمس مراجعات بتوفر أسابيع:</p>
+<ul>
+<li>هل كل قطر في الجدول له مقابل في الرسم، ولا فيه قطر اتكتب بالعادة؟</li>
+<li>هل أطوال التراكب محسوبة على القطر الصحيح، ولا مأخوذة من جدول مشروع تاني؟</li>
+<li>هل الفاقد محسوب من توزيع القطع، ولا نسبة مضافة في الآخر؟</li>
+<li>هل الأطوال المطلوبة من المورد قابلة للنقل والتخزين في الموقع؟ سيخ ١٢ متر في موقع ضيق بيتحول فاقدًا عند أول قطعة.</li>
+<li>هل فيه بند في العقد بيحدد كيف تُقاس الكميات (بالوزن النظري ولا بالوزن المسلّم)؟ البند ده بيحدد مين اللي بيدفع فرق الفاقد.</li>
+</ul>
+<p>المراجعة دي بتاخد ربع ساعة في المكتب، وبتمنع جدالًا في الموقع بياخد أسبوع.</p>
+
+<p>وفي الخلفية في سبب تاني للتدقيق: صناعة الصلب نفسها بتتكلم عن أرقامها. الجمعية العالمية للصلب (worldsteel) بتقول إن أعضاؤها بيمثلوا حوالي ٨٥٪ من إنتاج الصلب في العالم، وبتنشر تقسيم استخدام الصلب في المباني كجزء من بياناتها القطاعية. <a href="https://worldsteel.org/about-steel/facts/steelfacts/steel-is-everywhere/steel-use-in-buildings-split/">صفحة تقسيم استخدام الصلب في المباني</a> بتوثّق إن المبنى مش مستهلك صغير للصلب، وده بيخلي أي ٥٪ فاقد في جدول قطع رقمًا كبيرًا على مستوى المشروع.</p>
+<figure><img src="bbs-weight-fig.svg" alt="بطاقة حساب بأرقام المقال: 66 كجم للسيخ = 93" width="720" height="auto" loading="lazy"><figcaption>حسابنا بأرقام المقال.</figcaption></figure>
+<h2>الخلاصة</h2>
+<ul>
+<li>احسب بالأطوال، لا بعدد الأسياخ، وابدأ من معامل d² ÷ ١٦٢.</li>
+<li>أضف التراكب والترجيع وهامش القص قبل حساب الوزن، مش بعده.</li>
+<li>احسب الفاقد من توزيع القطع على طول السيخ المتاح، وأعد التوزيع قبل الشراء.</li>
+<li>افصل في الجدول بين الصافي والفاقد والهالك، حتى تعرف أين ذهب الفرق.</li>
+<li>اطلب بالطن على جدول مُراجع، وسجّل عدد الأسياخ في الطلب حتى تُطابق الاستلام.</li>
+</ul>
+<p>الموضوع مش وقف على الحديد. نفس المنطق بيتكرر في الكابلات والقواطع، لأن كلها بتُشترى بوحدة والرسم بيحدد وحدة تانية. لو حابب تكمل، <a href="../electrical-systems/load-and-breaker.html">حساب الحمل والقاطع من الواط للأمبير</a> بيشرح نفس الترتيب على التمديدات، و<a href="../construction-management/delay-claims.html">مطالبات التأخير</a> بيشرح إزاي الأرقام دي بتتحوّل نزاعًا لو اتأخرت. باقي أدوات المكتب الفني في <a href="index.html">صفحة القسم</a>، وكل المواقع والقنوات في <a href="/book/all-channels.html">الصفحة الرئيسية لعالم واحد</a>، والموضوعات التقنية المتجددة في <a href="../thughrat/index.html">ثغرات</a>.</p>
+
+<p><small>المحتوى تعليمي، والكميات المعتمدة تُؤخذ من الرسومات المعتمدة وجداول القطع المصادق عليها. أرقام الأوزان محسوبة على كثافة ٧٨٥٠ كجم/م³ ومعامل d² ÷ ١٦٢، وقد تختلف قليلًا عن شهادة المورد.</small></p>
+
+<p><a href="index.html">← رجوع</a></p>
+
+<section data-ow-sub="end" class="ow-subscribe" dir="rtl" style="margin:44px 0;padding:38px 26px 34px;background:#263238;border:1px solid rgba(255,255,255,.16);border-radius:20px;text-align:center;box-shadow:0 12px 34px rgba(0,0,0,.28)"><p style="margin:0 0 12px;font-size:15px;font-weight:800;letter-spacing:1px;color:#B0BEC5">قناة على يوتيوب</p><p style="margin:0 0 14px;font-size:34px;line-height:1.25;font-weight:900;color:#fff">هندسة وعمارة</p><p style="margin:0 0 26px;font-size:19px;line-height:1.75;color:#E8EEF2">الهندسة اللي وراء المباني والمنشآت.</p><p style="margin:0"><a href="https://www.youtube.com/channel/UCUljN7NrnkK9OjHUHhxjj5Q?sub_confirmation=1" target="_blank" rel="noopener" style="display:block;max-width:620px;margin:0 auto;background:#E02B20;color:#fff;font-size:21px;font-weight:900;padding:20px 26px;border-radius:14px;text-decoration:none;box-shadow:0 6px 18px rgba(224,43,32,.45)">اشترك في القناة على يوتيوب</a></p></section>
+<!-- AD SLOT 2 (قبل آخر المحتوى) — فاضي لحد ما zone id يجي من محمد -->
+<!-- AD SLOT 3 (الفوتر — ديسكتوب بس) — فاضي لحد ما zone id يجي من محمد -->
+
+
+<script src="/assets/search.js?v=2" defer></script>
+<script data-goatcounter="https://alasrkol-daqiqa.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+
+<div class="ad-slot a" data-ad-slot="a" style="margin:18px 0;text-align:center;overflow:hidden;min-height:90px"><script>atOptions = { 'key' : '8ea432186d9eb9fa57b73ae557cb0fe2', 'format' : 'iframe', 'height' : 90, 'width' : 728, 'params' : {} };</script><script data-cfasync="false" src="https://bauval.org/22/8ea432186d9eb9fa57b73ae557cb0fe2"></script></div><div class="ad-slot b" data-ad-slot="b" style="margin:18px 0;text-align:center;overflow:hidden;min-height:250px"><script>atOptions = { 'key' : '8447dd9fe112fc63f9d6cfebd56a6566', 'format' : 'iframe', 'height' : 250, 'width' : 300, 'params' : {} };</script><script data-cfasync="false" src="https://bauval.org/22/8447dd9fe112fc63f9d6cfebd56a6566"></script></div><div class="ad-slot a" data-ad-slot="a" style="margin:18px 0;text-align:center;overflow:hidden;min-height:90px"><script>atOptions = { 'key' : '8ea432186d9eb9fa57b73ae557cb0fe2', 'format' : 'iframe', 'height' : 90, 'width' : 728, 'params' : {} };</script><script data-cfasync="false" src="https://bauval.org/22/8ea432186d9eb9fa57b73ae557cb0fe2"></script></div>
+<!-- allpages-foot --><div class="allpages-foot" style="margin:0;padding:14px 16px;text-align:center;font-size:13px;line-height:1.6;direction:rtl"><a href="/all-pages.html" style="color:inherit;text-decoration:underline">كل صفحات الموقع (1022)</a></div></body>
+</html>
