@@ -198,7 +198,7 @@ def reachable(base):
     return pages, seen
 
 
-def catch_all(base, pages, seen, first_name=None):
+def catch_all(base, pages, seen):
     """Any page the home page still cannot reach goes on a list at the root.
 
     molakhas measured 2,307 pages with 110 reachable: its pages sit in folders that have
@@ -224,9 +224,10 @@ def catch_all(base, pages, seen, first_name=None):
         out = ('<!doctype html><html lang="ar" dir="rtl">' + head + '<body><main class="wrap">'
                '<h1>كل صفحات الموقع — صفحة %d من %d</h1><ol>%s</ol><nav>%s</nav></main></body></html>'
                % (i, total, lis, ' · '.join(nav)))
-        # page 1 is the full index when full_index() writes one; when it cannot (a repo with no
-        # usable sitemap, e.g. khatawat-alsafha) this list has to take the name the home page links.
-        name = (first_name or 'all-pages.html') if i == 1 else 'all-pages-%d.html' % i
+        # /all-pages.html belongs to full_index(): this catch-all starts at -2 and never touches it.
+        # main 11:03 — passing first_name=None here made `(None or 'all-pages.html')` the name of
+        # chunk 1, so a 40-link catch-all overwrote the 1,022-link index on every build.
+        name = 'all-pages-%d.html' % (i + 1)
         open(os.path.join(base, name), 'w', encoding='utf-8').write(out)
         made += 1
     return made
@@ -451,12 +452,19 @@ def main():
             open(idx, 'w', encoding='utf-8').write(s)
     cards = share_cards(base)
     pages, seen = reachable(base)
-    idx_total = full_index(base, sections)
-    made_all = catch_all(base, pages, seen, first_name=None if idx_total else 'all-pages.html')
+    made_all = catch_all(base, pages, seen)   # writes all-pages-2.html and up, never page 1
+    idx_total = full_index(base, sections)    # the full index is written last, so nothing can win over it
+    if not idx_total:
+        # no usable sitemap: the catch-all's first page has to take the name the home page links
+        first = os.path.join(base, 'all-pages-2.html')
+        if os.path.isfile(first):
+            os.replace(first, os.path.join(base, 'all-pages.html'))
+            idx_total = len(re.findall(r'href="/', open(os.path.join(base, 'all-pages.html'),
+                                                       encoding='utf-8', errors='ignore').read()))
     foot = add_footer_link(base, idx_total)
     if report:
         print('share cards completed: %d pages' % cards)
-        print('full index: %d pages in /all-pages.html' % idx_total)
+        print('full index: %d links in /all-pages.html' % idx_total)
         print('pages given a footer link to the index: %d' % foot)
         pages2, seen2 = reachable(base)
         print('catch-all: %d pages listed at the root (%d list pages)' % (len(pages) - len(seen), made_all))
