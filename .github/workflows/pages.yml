@@ -373,11 +373,9 @@ jobs:
           MARK = re.compile(r'nap5k|bauval|atOptions|highperformanceformat|adsterra', re.I)
           SCR = re.compile(r'<script\b[^>]*>(?:(?!</script>).)*?(?:nap5k|bauval|atOptions|adsterra|highperformanceformat)(?:(?!</script>).)*?</script>', re.S | re.I)
           SRC = re.compile(r'<script\b[^>]*\bsrc="[^"]*(?:nap5k|bauval|adsterra|highperformanceformat)[^"]*"[^>]*>\s*</script>', re.S | re.I)
-          DIV = re.compile(r'[ \t]*<div[^>]*class="ad-slot[^"]*"[^>]*>(?:(?!</div>).)*?</div>[ \t]*\n?', re.S | re.I)
-          SLOT = re.compile(r'<div[^>]*\bclass="[^"]*\bad-slot\b[^"]*"[^>]*>.*?</div>', re.S | re.I)
+          ELEM = re.compile(r'<(div|aside|section)\b[^>]*\bclass="[^"]*\bad-slot\b[^"]*"[^>]*>.*?</\1>[ \t]*\n?', re.S | re.I)
           LIVE = re.compile(r'<script\b[^>]*\bsrc="[^"]*(?:nap5k|bauval|adsterra|highperformanceformat)[^"]*"'
-                            r'|atOptions\s*=|nap5k\.com|bauval\.org|highperformanceformat\.com'
-                            r'|data-ad-slot=', re.I)
+                            r'|atOptions\s*=|nap5k\.com|bauval\.org|highperformanceformat\.com', re.I)
           n = 0
           for f in pathlib.Path('_site').rglob('*.html'):
               t = f.read_text(encoding='utf-8', errors='surrogateescape')
@@ -386,8 +384,7 @@ jobs:
               b = t
               for _ in range(3):
                   t = SCR.sub('', t); t = SRC.sub('', t)
-                  t = DIV.sub('', t)
-                  t = SLOT.sub('', t)
+                  t = ELEM.sub('', t)
               if t != b:
                   f.write_text(t, encoding='utf-8', errors='surrogateescape')
                   n += 1
