@@ -392,6 +392,11 @@ jobs:
         # page that lists the sections. Built from the tree at deploy, so it cannot go stale.
         run: python3 .github/gen_articles_hub.py --site _site
 
+      - name: crosslink-map-before-publish
+        # 26/12 19:06 (بعد تسليم A-10): خريطة أزواج الموقع<->المدونة بتتولّد من
+        # .github/canonical_map.json في كل بناء، فمفيش نسخة قديمة تتنسى.
+        run: python3 .github/blog_crosslink_map.py _site
+
       - name: sitemap-generated-pages-before-publish
         # coordination#893, 2026-12-26 18:47 (A-14): 40 pages exist only after the build
         # (all-articles.html + one /SECTION/all.html per section). They were live, 200,
