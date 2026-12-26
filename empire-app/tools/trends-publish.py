@@ -1161,6 +1161,22 @@ def enrich(payload):
     }
 
     have, by_url, by_title = site_index()
+    # The trend pages this feed writes are pages too. 26 Dec, main: pages.on_site read 0 while sixteen
+    # pages sat in ala-ras-kol-daqiqa/trends/ - the index only knew the editorial corpus, so the number
+    # meant to answer "does this row have a page" was measuring the wrong thing.
+    trend_pages = set()
+    try:
+        _tdir = os.path.join("ala-ras-kol-daqiqa", "trends")
+        trend_pages = {d for d in os.listdir(_tdir) if os.path.isdir(os.path.join(_tdir, d))}
+    except Exception:
+        pass
+
+    def trend_slug(it):
+        s0 = (it.get("slug") or "").strip()
+        if not s0:
+            s0 = re.sub(r"[^\w\u0600-\u06FF]+", "-", (it.get("title_ar") or it.get("title") or "")).strip("-")[:70]
+        return s0.strip("-")
+
     for it in items:
         page = by_url.get(canon_url(it.get("source_url"))) if it.get("source_url") else None
         if not page:
@@ -1171,9 +1187,18 @@ def enrich(payload):
                     break
         if not page:
             page = by_title.get(norm_title(it.get("title_ar") or it.get("title")))
-        it["page_exists"] = bool(page)
-        it["page_slug"] = page
-        it["page_url"] = ("https://msalah3003-blip.github.io/ala-ras-kol-daqiqa/%s/" % page) if page else None
+        trend_page = None
+        if not page:
+            ts = trend_slug(it)
+            if ts and ts in trend_pages:
+                trend_page = ts
+        it["page_exists"] = bool(page or trend_page)
+        it["page_slug"] = page or trend_page
+        if trend_page:
+            it["page_kind"] = "trend"
+            it["page_url"] = "https://msalah3003-blip.github.io/ala-ras-kol-daqiqa/trends/%s/" % trend_page
+        else:
+            it["page_url"] = ("https://msalah3003-blip.github.io/ala-ras-kol-daqiqa/%s/" % page) if page else None
     # --- when the world first published it, and whether that is new ---------------------------------
     # 25 Dec, P-003 from the competitor agent: the feed read as if a story were new because the engine
     # had only just seen it. first_seen and runs say when WE met the story, never when the world did.
