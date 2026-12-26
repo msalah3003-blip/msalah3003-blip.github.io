@@ -29,7 +29,8 @@ SKIP_PREFIX = (
 
 
 def tracked_html():
-    out = subprocess.run(['git', 'ls-files', '*.html'], capture_output=True, text=True).stdout.split()
+    out = subprocess.run(['git', '-c', 'core.quotePath=false', 'ls-files', '-z', '*.html'],
+                     capture_output=True, text=True).stdout.split('\0')
     for f in out:
         p = pathlib.PurePosixPath(f)
         if set(p.parts) & SKIP_PARTS:

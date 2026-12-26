@@ -21,7 +21,8 @@ NOINDEX = re.compile(r'<meta[^>]+name=["\']robots["\'][^>]+content=["\'][^"\']*n
 
 
 def tracked_html():
-    out = subprocess.run(['git', 'ls-files', '*.html'], capture_output=True, text=True).stdout.split()
+    out = subprocess.run(['git', '-c', 'core.quotePath=false', 'ls-files', '-z', '*.html'],
+                        capture_output=True, text=True).stdout.split('\0')
     return [f for f in out
             if not SKIP.search(f)
             and not any(f.startswith(d) for d in SKIP_DIRS)

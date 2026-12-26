@@ -19,7 +19,8 @@ STYLE = ('<style>body{font-family:system-ui,"Segoe UI",Tahoma,sans-serif;line-he
 
 
 def pages():
-    out = subprocess.run(['git', 'ls-files', '*.html'], capture_output=True, text=True).stdout.split()
+    out = subprocess.run(['git', '-c', 'core.quotePath=false', 'ls-files', '-z', '*.html'],
+                        capture_output=True, text=True).stdout.split('\0')
     keep = []
     for f in out:
         if SKIP.search(f) or any(f.startswith(d) for d in SKIP_DIRS):

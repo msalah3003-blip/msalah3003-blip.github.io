@@ -70,7 +70,8 @@ def main():
     subprocess.run([sys.executable, '.github/gen_sitemap_tree.py', '--out', '/tmp/tree_only.xml'], check=True)
     urls = set(locs(open('/tmp/tree_only.xml').read()))
 
-    tracked = subprocess.run(['git', 'ls-files', '*.xml'], capture_output=True, text=True).stdout.split()
+    tracked = subprocess.run(['git', '-c', 'core.quotePath=false', 'ls-files', '-z', '*.xml'],
+                             capture_output=True, text=True).stdout.split('\0')
     for f in tracked:
         if 'sitemap' in f.lower() and f not in ('sitemap.xml', 'sitemap-all.xml'):
             urls |= set(locs(open(f, encoding='utf-8', errors='ignore').read()))
@@ -87,7 +88,8 @@ def main():
     # the tree dropped those, so drop them here too - a noindex url in the map is a
     # contradictory signal to the crawler.
     noindex_paths = set()
-    for f in subprocess.run(['git', 'ls-files', '*.html'], capture_output=True, text=True).stdout.split():
+    for f in subprocess.run(['git', '-c', 'core.quotePath=false', 'ls-files', '-z', '*.html'],
+                            capture_output=True, text=True).stdout.split('\0'):
         try:
             head = open(f, encoding='utf-8', errors='ignore').read(4000)
         except OSError:
