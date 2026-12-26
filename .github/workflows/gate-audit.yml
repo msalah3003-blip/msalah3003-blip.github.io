@@ -1,0 +1,37 @@
+name: gate audit
+
+# 26 Dec: a push made with a workflow's GITHUB_TOKEN does not trigger workflows, so ownership_gate.yml
+# never runs on one, and on 26 Dec a self-deleting workflow used exactly that to strip 1296 files with
+# nobody judging it. This is the after-the-fact look the gate cannot take from the inside: it re-reads
+# the last commits, keeps the token-authored ones, and re-runs the gate's own checks over each.
+#
+# It reports and it fails the run on findings. It never reverts, never pushes, never edits a file.
+on:
+  schedule:
+    - cron: "23 */3 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: gate-audit
+  cancel-in-progress: false
+
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 80
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Re-read the last 60 commits
+        env:
+          GITHUB_REPOSITORY: ${{ github.repository }}
+        run: python3 .github/gate_audit.py 60

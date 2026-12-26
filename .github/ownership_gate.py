@@ -25,6 +25,15 @@ TRAILER = re.compile(r'Agent:\s*(A-\d{2}|agent-[A-Z0-9]{20,})')
 # their work as anonymous. The requirement is unchanged; the recogniser now sees both forms.
 SUBJECT_AGENT = re.compile(r'^\s*\[(agent-[A-Z0-9]{20,})\]', re.M)
 GUARD_HINT = re.compile(r'guard|canary|gate', re.I)
+# 26 Dec: a push made with a workflow's GITHUB_TOKEN does not trigger workflows, so this gate never
+# runs on one. Two token identities were also granted '*' in owners.json - every path - which is how
+# a self-deleting workflow stripped 1296 files with nobody judging it. Token pushes keep writing site
+# content, because the publishers need that, but they may not touch the guard, this gate, its
+# registry, or any script: those are the paths that decide what everyone else may do.
+TOKEN_EMAILS = ('actions@users.noreply.github.com', 'github-actions[bot]')
+TOKEN_DENY_PREFIX = ('.github/',)
+TOKEN_DENY_EXACT = ('owners.json',)
+TOKEN_DENY_SUFFIX = ('.py',)
 
 
 def sh(*args):
@@ -73,13 +82,25 @@ def agent_of(head):
     if m:
         return m.group(1)
     # the site publisher commits as a bot; it may write anywhere in the repo it publishes
-    if re.search(r'(github-actions\[bot\]|actions@users\.noreply\.github\.com)', msg) or \
-       sh('git','log','-1','--format=%ae',head).strip().startswith('actions@'):
+    author = sh('git','log','-1','--format=%ae',head).strip()
+    committer = sh('git','log','-1','--format=%ce',head).strip()
+    if author in TOKEN_EMAILS or committer in TOKEN_EMAILS or \
+       re.search(r'(github-actions\[bot\]|actions@users\.noreply\.github\.com)', msg):
         return 'github-actions[bot]'
     return None
 
 
+def token_denied(path):
+    if path in TOKEN_DENY_EXACT:
+        return True
+    if any(path.startswith(pfx) for pfx in TOKEN_DENY_PREFIX):
+        return True
+    return any(path.endswith(sfx) for sfx in TOKEN_DENY_SUFFIX)
+
+
 def allowed(owner_row, agent, path):
+    if agent == 'github-actions[bot]':
+        return not token_denied(path)
     if not owner_row:
         return True  # ريبو مش في السجل: مش بنمنع، بنبلّغ
     if owner_row.get('owner_agent') == agent:
@@ -118,6 +139,11 @@ def selftest():
     # the subject bracket names the agent too, and a message that names nobody still fails
     ok &= bool(SUBJECT_AGENT.search('[agent-01MAF4BZ249HSNGQPZ2SN4M6TY][trend-engine] a fix\n'))
     ok &= not SUBJECT_AGENT.search('gate log 2026-12-26 (4 lines)\n')
+    # a token push writes site content but never the gate, its registry, or a script
+    ok &= allowed({'owner_agent': 'A-14'}, 'github-actions[bot]', 'shop/index.html')
+    ok &= not allowed({'owner_agent': 'A-14'}, 'github-actions[bot]', '.github/ownership_gate.py')
+    ok &= not allowed({'owner_agent': 'A-14'}, 'github-actions[bot]', 'owners.json')
+    ok &= not allowed({'owner_agent': 'A-14'}, 'github-actions[bot]', 'ala-ras-build/gen.py')
     # ownership
     row = {'owner_agent': 'A-14', 'who_else_may_write': ['agent-01MAQQY8747S54FGFR4YQVN7XF:data/audience/,audience_*']}
     ok &= allowed(row, 'A-14', 'anything.html')
