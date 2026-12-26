@@ -45,7 +45,7 @@ def handle_to_slug():
         if not os.path.isfile(p):
             continue
         body = open(p, encoding='utf-8', errors='replace').read()
-        m = re.search(r'youtube\.com/(@[A-Za-z0-9_]+)', body)
+        m = re.search(r'youtube\.com/(@[A-Za-z0-9_-]+)', body)
         if m:
             out[m.group(1).lower()] = slug
         for cid in re.findall(r'youtube\.com/channel/(UC[\w-]{22})', body):
