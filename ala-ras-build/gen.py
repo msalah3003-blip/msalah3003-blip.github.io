@@ -2225,6 +2225,7 @@ def render_sitemap(recs):
 
 
 TEMPLATE = "old"    # "new" = the newspaper template; "old" until it is approved live
+COMMENTS_ON = False  # include التعليقات (#227) — بيتفتح بس لما حساب Cloudflare يبقى موجود
 OUTDIR = ""          # set by --outdir: where the built pages go (the served tree)
 PREVIEW = False      # set by --preview: noindex every page (staging only, never live)
 
@@ -2777,6 +2778,40 @@ def cmd_build(args):
             print("   ", _b)
         raise SystemExit("بناء مرفوض: صفحة نصية مخدومة مش مطابقة لمصدرها — يا إما المصدر اتعدل "
                          "والصفحة بتتبني من مكان تاني، يا إما فيه مصدرين لنفس الصفحة.")
+
+    # include التعليقات (2026-12-26، main + #227): الودجت بيتحط من البناء، مش باليد.
+    # المفتاح data-page = الـslug من مسار الصفحة (اسم فولدر المقال)، مش من شكل الرابط، عشان
+    # /slug/ و /slug/index.html يبقوا نفس الثريد. COMMENTS_ON = False لحد ما حساب Cloudflare يبقى موجود.
+    if COMMENTS_ON:
+        _cm_n = _cm_bad = 0
+        for _root, _dirs, _files in os.walk(site_dir):
+            for _f in _files:
+                if _f != "index.html":
+                    continue
+                _fp = os.path.join(_root, _f)
+                _rel = os.path.relpath(_fp, site_dir).replace(os.sep, "/")
+                _parts = _rel.split("/")
+                _is_article = len(_parts) == 2 and _parts[0] not in (
+                    "all", "qism", "author", "go", "en", "img", "tools", "properties")
+                try:
+                    _h = open(_fp, encoding="utf-8", errors="ignore").read()
+                except OSError:
+                    continue
+                if "id=\"comments\"" in _h:
+                    continue
+                if not _is_article:
+                    continue
+                _slug = _parts[0]
+                _inc = ('<div id="comments" data-page="%s"></div>\n'
+                        '<script src="/comments.js" defer></script>\n' % _slug)
+                if "</body>" not in _h:
+                    _cm_bad += 1
+                    continue
+                open(_fp, "w", encoding="utf-8").write(_h.replace("</body>", _inc + "</body>", 1))
+                _cm_n += 1
+        print("comments include: %d صفحة اتعمّرت · %d صفحة من غير </body>" % (_cm_n, _cm_bad))
+        if _cm_bad:
+            raise SystemExit("بناء مرفوض: صفحة مقال من غير </body> عشان include التعليقات")
 
     # بوابة بلوك الاشتراك (2026-12-26، CYC23): كل صفحة مولّدة لازم تشيل ow-subscribe. سبب اختفائه من
     # 106 صفحة لسه مش معروف — render_page وrender_roundup وrender_board وrender_about كلهم بيطبعوه،
