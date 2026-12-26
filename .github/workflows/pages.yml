@@ -366,6 +366,12 @@ jobs:
       - name: "Guard: /go/sub/ pages point at their own handle"
         run: python3 .github/sub_links.py
 
+      - name: ad-strip-before-publish
+        # main, 2026-12-26: zero ad networks on any GitHub Pages repo. The step was removed twice
+        # today (df41b001e at 09:53, and the file itself deleted at 12:49 in 9f3ad86c5), and the
+        # served pages carried Adsterra again at 13:08 — measured on 9 of 10 pages.
+        run: python3 .github/strip_ads.py _site
+
       - name: canonical-map-before-publish
         # main, 2026-12-26: the 15 verified site->blog pairs (coordination#741) must serve the
         # blog canonical. ala-ras-build/gen.py rewrites the canonical from the slug on every
