@@ -47,13 +47,6 @@ FEEDS = [
     ("البورصة نيوز", "ar", "economy", "https://www.alborsaanews.com/rss"),
     ("فيتو", "ar", "world", "https://www.vetogate.com/rss"),
     ("اليوم السابع علوم", "ar", "science", "https://www.youm7.com/rss/SectionRss?SectionID=12"),
-    # 26 Dec, main: more Arabic wires, measured before adding - each answered 200 with items
-    # (empire-app/tools/trends-arabic-feeds.py). BBC عربي, سكاي نيوز, الجزيرة, CNN عربي and RT عربي were
-    # already above; these four were the ones missing.
-    ("سبوتنيك عربي", "ar", "world", "https://arabic.sputniknews.com/export/rss2/archive/index.xml"),
-    ("AJnet", "ar", "world", "https://www.ajnet.me/aljazeerarss/a7c186be-1baa-4bd4-9d80-a84db769f779/73d0e1b4-532f-45ef-b135-bfdff8b8cab9"),
-    ("مدى مصر", "ar", "world", "https://www.madamasr.com/feed/"),
-    ("القدس العربي", "ar", "world", "https://www.alquds.co.uk/feed/"),
     # ---- إنجليزي: علوم وصحة وحيوان ----
     ("BBC Science", "en", "science", "https://feeds.bbci.co.uk/news/science_and_environment/rss.xml"),
     ("BBC Health", "en", "health", "https://feeds.bbci.co.uk/news/health/rss.xml"),
