@@ -17,32 +17,14 @@ def fixnums(x):
 BASE = "https://msalah3003-blip.github.io/al-aqeedah/"
 SITE = "العقيدة بالدليل"
 CHANNEL = "https://www.youtube.com/@AlAqeedahBilDalil"
-SUB = CHANNEL + "?sub_confirmation=1"
+SUB = "/go/sub/alaqeedahbildalil/"  # صفحة الاشتراك على الموقع (خط /go/sub) — مطابقة للصفحات المخدومة
 BLOG = "https://thiqa-oneworld.blogspot.com/"
 ALL = "https://msalah3003-blip.github.io/book/all-channels.html"
 
-MONETAG_HEAD = (
-    "<script>(function(s){s.dataset.zone='12515471',s.src='https://nap5k.com/tag.min.js'})"
-    "([document.documentElement, document.body].filter(Boolean).pop().appendChild(document.createElement('script')))</script>"
-    "<script>(function(s){s.dataset.zone='12515472',s.src='https://nap5k.com/tag.min.js'})"
-    "([document.documentElement, document.body].filter(Boolean).pop().appendChild(document.createElement('script')))</script>"
-)
-MONETAG_END = (
-    "<script>(function(s){s.dataset.zone='12515473',s.src='https://nap5k.com/tag.min.js'})"
-    "([document.documentElement, document.body].filter(Boolean).pop().appendChild(document.createElement('script')))</script>"
-    "<script>(function(s){s.dataset.zone='12515477',s.src='https://nap5k.com/tag.min.js'})"
-    "([document.documentElement, document.body].filter(Boolean).pop().appendChild(document.createElement('script')))</script>"
-)
-
-def ad_banner():
-    return ('<div class="ad"><script>atOptions = { \'key\' : \'8ea432186d9eb9fa57b73ae557cb0fe2\', '
-            '\'format\' : \'iframe\', \'height\' : 90, \'width\' : 728, \'params\' : {} };</script>'
-            '<script data-cfasync="false" src="https://bauval.org/22/8ea432186d9eb9fa57b73ae557cb0fe2"></script></div>')
-
-def ad_box():
-    return ('<div class="ad tall"><script>atOptions = { \'key\' : \'8447dd9fe112fc63f9d6cfebd56a6566\', '
-            '\'format\' : \'iframe\', \'height\' : 250, \'width\' : 300, \'params\' : {} };</script>'
-            '<script data-cfasync="false" src="https://bauval.org/22/8447dd9fe112fc63f9d6cfebd56a6566"></script></div>')
+def ad_slot(name):
+    """AdSense slot. /assets/adsense.js fills .ad-slot; third-party networks are out of this site."""
+    h = 250 if name == 'in' else 90
+    return f'<div class="ad-slot" data-ad-slot="{name}" style="min-height:{h}px"></div>'
 
 STAR_SVG = ('<svg class="star" viewBox="0 0 100 100" aria-hidden="true">'
             '<defs><linearGradient id="g1" x1="0" y1="0" x2="1" y2="1">'
@@ -87,10 +69,9 @@ def head(title, desc, canonical, jsonld, extra_css=""):
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Reem+Kufi:wght@400;500;600;700&family=IBM+Plex+Sans+Arabic:wght@300;400;500;600&family=Amiri:wght@400;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/design.css?v=8">
+<link rel="stylesheet" href="assets/design.css?v=13">
 <link rel="icon" href="/assets/brand/favicon-32.png" sizes="32x32" type="image/png">
 <link rel="apple-touch-icon" href="/assets/brand/favicon-180.png">
-{MONETAG_HEAD}
 {ld}
 {extra_css}
 </head>"""
@@ -151,10 +132,12 @@ def footer(links_html=""):
  </div>
  <p class="fine">الصور في الموقع من ويكيميديا كومنز برخص حرة، ومنسوخة على السيرفر — مفيش ربط مباشر بموقع تاني. مصدر كل صورة ورخصتها في صفحة «مصادر الصور». المحتوى الشرعي مبني على الآيات والأحاديث الصحيحة، وكل مسألة مذكورة بمصدرها؛ ولا نُصدر فتاوى من عندنا.</p>
 </div></footer>
-{MONETAG_END}
-<script src="assets/design.js?v=8" defer></script>
+<script src="assets/design.js?v=13" defer></script>
 
 <script src="/assets/adsense.js" defer></script>
+<script src="/i18n.js" defer></script>
+<script src="/assets/search.js" defer></script>
+<script data-goatcounter="https://alasrkol-daqiqa.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </body>
 </html>"""
 
@@ -358,7 +341,7 @@ def article_page(a):
   <div class="chips">{chips}</div>
  </div>
 </section>
-{ad_banner()}
+<div class="wrap">{ad_slot('a')}</div>
 <div class="wrap article-layout">
  <article class="article">
 {''.join(body)}
@@ -372,10 +355,9 @@ def article_page(a):
   </div>
  </aside>
 </div>
-<div class="wrap">{ad_box()}</div>
-<div class="wrap">{ad_banner()}</div>
+<div class="wrap">{ad_slot('in')}</div>
 <div class="wrap">{subscribe()}</div>
-<div class="wrap">{ad_banner()}</div>
+<div class="wrap">{ad_slot('b')}</div>
 </main>
 """ + footer("".join('<li><a href="%s">%s</a></li>' % (o["file"], html.escape(content[o["file"]]["h1"]))
                      for o in ARTICLES)))
@@ -453,7 +435,7 @@ def index_page():
  </div>
  <div class="scroll-cue"><span></span></div>
 </section>
-{ad_banner()}
+<div class="wrap">{ad_slot('a')}</div>
 <section class="verse rv">
  <p>﴿فَاعْلَمْ أَنَّهُ لَا إِلَٰهَ إِلَّا اللَّهُ﴾</p>
  <cite>محمد: ١٩</cite>
@@ -472,7 +454,7 @@ def index_page():
 </article>
 </div>
 </div></section>
-<div class="wrap">{ad_box()}</div>
+<div class="wrap">{ad_slot('in')}</div>
 <section class="band tight" id="videos"><div class="wrap">
  <div class="sec-head rv"><span class="orn">القناة</span><h2>الحلقات على يوتيوب</h2>
   <p>كل حلقة بتاخد مسألة واحدة وتجاوب عليها من الآية نفسها.</p></div>
@@ -483,7 +465,7 @@ def index_page():
 </a>
 </div>
 </div></section>
-<div class="wrap">{ad_banner()}</div>
+<div class="wrap">{ad_slot('b')}</div>
 <section class="band" id="blog"><div class="wrap">
  <div class="sec-head rv"><span class="orn">المدونة</span><h2>مسائل كاملة على مدونة ثِقة</h2>
   <p>الشرح الكامل بالأدلة والجداول على المدونة، والملخص هنا.</p></div>
@@ -492,7 +474,6 @@ def index_page():
  <ul class="vlist rv">{bmore}</ul>
 </div></section>
 <div class="wrap">{subscribe()}</div>
-<div class="wrap">{ad_banner()}</div>
 </main>
 """ + footer("".join('<li><a href="%s">%s</a></li>' % (a["file"], html.escape(content[a["file"]]["h1"])) for a in ARTICLES)))
 
@@ -555,10 +536,9 @@ def credits_page():
  <tbody>{rows}</tbody></table></div>
  <p class="rv" style="margin-top:22px;color:var(--txt-dim);font-size:14.5px">الرخص المستخدمة: CC0، وCC BY، وCC BY-SA، وملكية عامة. رخصة CC BY-SA بتسمح بالاستخدام التجاري وبالنسخ مع نسبة العمل لأصحابه وترخيص أي عمل مشتق بنفس الرخصة.</p>
 </div></section>
-<div class="wrap">{ad_banner()}</div>
-<div class="wrap">{ad_box()}</div>
-<div class="wrap">{ad_banner()}</div>
-<div class="wrap">{ad_banner()}</div>
+<div class="wrap">{ad_slot('a')}</div>
+<div class="wrap">{ad_slot('in')}</div>
+<div class="wrap">{ad_slot('b')}</div>
 </main>
 """ + footer("".join('<li><a href="%s">%s</a></li>' % (a["file"], html.escape(content[a["file"]]["h1"])) for a in ARTICLES)))
 
