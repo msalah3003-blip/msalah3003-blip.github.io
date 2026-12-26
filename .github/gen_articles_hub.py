@@ -12,7 +12,8 @@ import subprocess
 import sys
 
 SKIP = re.compile(r'(^|/)(404|all-pages(-\d+)?|index-all|page-\d+|all-articles|feed)\.html$')
-SKIP_DIRS = ('.github/', '_site/', 'node_modules/', 'assets/', 'ala-ras-build/', '_src/', 'data/', 'ala-ras-kol-daqiqa/')
+SKIP_DIRS = ('.github/', '_site/', 'node_modules/', 'assets/', 'ala-ras-build/', '_src/', 'data/')
+fin_host = 'https://msalah3003-blip.github.io'
 NOINDEX = re.compile(r'<meta[^>]+name=["\']robots["\'][^>]+content=["\'][^"\']*noindex', re.I)
 STYLE = ('<style>body{font-family:system-ui,"Segoe UI",Tahoma,sans-serif;line-height:1.8;max-width:820px;'
          'margin:0 auto;padding:24px;color:#1a1a1a}h1{font-size:1.6rem}h2{font-size:1.15rem;margin-top:1.8rem}'
@@ -93,12 +94,38 @@ def main():
         lis += '\n' + '\n'.join('<li><a href="/%s/">%s</a> — %d صفحة</li>' % (s, html.escape(s), n)
                                  for s, n in sorted(sibling.items(), key=lambda x: -x[1]))
     root = '\n'.join('<li><a href="/%s">%s</a></li>' % (f, html.escape(t)) for f, t in sorted(by.get('(الجذر)', [])))
+    # Every url in the map gets one inbound link from the domain root, 200 to a page. A section
+    # whose own index is thin (market lists 17 of 105, ala-ras 60 of 172) still becomes reachable.
+    all_urls = []
+    if main_map.exists():
+        seen_u = set()
+        for loc in re.findall(r'<loc>\s*([^<\s]+)\s*</loc>', main_map.read_text(encoding='utf-8')):
+            u = loc.replace(fin_host, '')
+            if u and u not in seen_u:
+                seen_u.add(u)
+                all_urls.append(u)
+    all_urls.sort()
+    CHUNK = 200
+    chunks = [all_urls[i:i + CHUNK] for i in range(0, len(all_urls), CHUNK)]
+    for n, chunk in enumerate(chunks, start=1):
+        name = 'all-urls.html' if n == 1 else 'all-urls-%d.html' % n
+        lis2 = '\n'.join('<li><a href="%s">%s</a></li>' % (html.escape(u), html.escape(u)) for u in chunk)
+        nxt = ('<p><a href="/all-urls-%d.html">التالي</a></p>' % (n + 1)) if n < len(chunks) else ''
+        body2 = ('<h1>كل روابط الموقع (%d)</h1><p>صفحة %d من %d.</p><ul>%s</ul>%s'
+                 % (len(all_urls), n, len(chunks), lis2, nxt))
+        page = shell('كل روابط الموقع — %d' % n, body2).replace(
+            '<meta name="robots" content="index,follow">',
+            '<meta name="robots" content="noindex,follow">')
+        open(os.path.join(site, name), 'w', encoding='utf-8').write(page)
+
     body = ('<h1>كل المقالات</h1><h2>الأقسام</h2><ul>%s</ul>'
-            '<h2>صفحات الجذر</h2><ul>%s</ul>' % (lis, root))
+            '<h2>صفحات الجذر</h2><ul>%s</ul>'
+            '<h2>كل الروابط</h2><ul><li><a href="/all-urls.html">فهرس كامل لكل روابط الموقع — %d رابط</a></li></ul>'
+            % (lis, root, len(all_urls)))
     open(os.path.join(site, 'all-articles.html'), 'w', encoding='utf-8').write(
         shell('كل المقالات — عالم واحد', body))
-    print('section hubs: %d, sibling sections listed: %d, root hub written, pages counted: %d'
-          % (made, len(sibling), len(rows)))
+    print('section hubs: %d, sibling sections listed: %d, url index pages: %d (%d urls), pages counted: %d'
+          % (made, len(sibling), len(chunks), len(all_urls), len(rows)))
 
 
 if __name__ == '__main__':
