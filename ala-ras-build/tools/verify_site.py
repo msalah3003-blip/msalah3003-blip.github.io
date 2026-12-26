@@ -15,6 +15,7 @@ import json
 import os
 import re
 import sys
+import datetime as dt
 import time
 import urllib.error
 import urllib.request
@@ -52,6 +53,64 @@ def pages_root_of(site):
     return None
 
 
+DATE_STATS = {"dated": 0, "future": 0}
+
+
+def _walk_ld(node, out):
+    if isinstance(node, list):
+        for one in node:
+            _walk_ld(one, out)
+        return
+    if not isinstance(node, dict):
+        return
+    for key in ("datePublished", "dateModified"):
+        val = node.get(key)
+        if isinstance(val, str) and val.strip():
+            out.append((key, val.strip()))
+    for val in node.values():
+        if isinstance(val, (dict, list)):
+            _walk_ld(val, out)
+
+
+def ld_dates(soup):
+    """(key, iso) لكل datePublished/dateModified في JSON-LD الصفحة، جوه @graph كمان."""
+    out = []
+    for s in soup.find_all("script", attrs={"type": "application/ld+json"}):
+        try:
+            data = json.loads(s.string or s.get_text() or "{}")
+        except Exception:  # noqa: BLE001
+            continue
+        _walk_ld(data, out)
+    return out
+
+
+def date_ts(iso):
+    try:
+        t = dt.datetime.fromisoformat(iso.replace("Z", "+00:00"))
+    except Exception:  # noqa: BLE001
+        return None
+    if t.tzinfo is None:
+        t = t.replace(tzinfo=dt.timezone.utc)
+    return t.timestamp()
+
+
+def future_date_problems(rel, soup, now_ts):
+    """صفحة بتاريخ نشر/تحديث بعد دلوقتي = صفحة بتقول إنها نزلت بعد ما نزلت."""
+    global DATE_STATS
+    bad = []
+    dates = ld_dates(soup)
+    if dates:
+        DATE_STATS["dated"] += 1
+    for key, val in dates:
+        ts = date_ts(val)
+        if ts is None:
+            continue
+        if ts > now_ts:
+            DATE_STATS["future"] += 1
+            bad.append(f"{rel}: {key} في المستقبل ({val})")
+    return bad
+
+
 def check_local(site):
     problems, warnings = [], []
     pages = pages_of(site)
@@ -77,6 +136,7 @@ def check_local(site):
                 problems.append(f"{rel}: {prop} مكرر ({n})")
         if not soup.find("link", rel="canonical"):
             problems.append(f"{rel}: مفيش canonical")
+        problems.extend(future_date_problems(rel, soup, time.time()))
         for img in soup.find_all("img"):
             src = img.get("src") or ""
             if src.startswith(("http", "data:")):
@@ -134,6 +194,13 @@ def check_remote(base, limit=200):
         if status != 200:
             problems.append(f"{loc}: HTTP {status}")
             continue
+        if re.search(r'"date(?:Published|Modified)"', html):
+            DATE_STATS["dated"] += 1
+        for _m in re.finditer(r'"date(?:Published|Modified)"\s*:\s*"([^"]+)"', html):
+            _ts = date_ts(_m.group(1))
+            if _ts and _ts > time.time():
+                DATE_STATS["future"] += 1
+                problems.append(f"{loc}: تاريخ في المستقبل ({_m.group(1)})")
         t = re.search(r"<h1[^>]*>(.*?)</h1>", html, re.S)
         title = re.sub(r"<[^>]+>", "", t.group(1)).strip() if t else ""
         if not title:
@@ -194,9 +261,14 @@ def main():
     problems, warnings, pages = check_local(os.path.abspath(args.site))
     report["local"] = {"pages": len(pages), "problems": problems, "warnings": warnings}
     print(f"· محلي: {len(pages)} صفحة · {len(problems)} مشكلة")
+    print(f"· تواريخ النشر: {DATE_STATS['dated']} صفحة فيها datePublished · {DATE_STATS['future']} في المستقبل")
     for p in problems[:20]:
         print("   ✗ " + p)
     fails += problems
+    # صفر مدخلات = فشل: بوابة تواريخ ما شافتش ولا تاريخ مش بوابة نظيفة.
+    if DATE_STATS["dated"] == 0:
+        print("   ✗ مفيش أي صفحة فيها datePublished — فحص التواريخ مش شايف حاجة")
+        fails.append("zero dated pages")
 
     if args.live:
         problems, checked = check_remote(BASE)

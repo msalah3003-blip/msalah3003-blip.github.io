@@ -2399,6 +2399,28 @@ def cmd_build(args):
     if os.path.exists(qp):
         queue = json.load(open(qp, encoding="utf-8"))
     all_recs = load_editorial()
+    # 2026-12-26: صفحة ما ينفعش تقول إنها اتنشرت بعد ما نزلت. أي وقت نشر في المستقبل
+    # بيتقص لوقت البناء الفعلي، والقص بيتطبع بدل ما يعدّي ساكت.
+    _bnow = _now_local()
+    _clamped = []
+    for _r in all_recs:
+        _pa = _r.get("published_at") or ""
+        if not _pa:
+            continue
+        try:
+            _d = dt.datetime.fromisoformat(_pa.replace("Z", "+00:00"))
+        except Exception:
+            continue
+        if _d.tzinfo is None:
+            _d = _d.replace(tzinfo=dt.timezone(dt.timedelta(hours=2)))
+        if _d > _bnow:
+            _new = _bnow.replace(second=0, microsecond=0).isoformat()
+            _clamped.append((_r.get("slug") or "?", _pa, _new))
+            _r["published_at"] = _new
+    if _clamped:
+        print("published_at clamped to build time: %d" % len(_clamped))
+        for _s2, _o2, _n2 in _clamped:
+            print("  %s: %s -> %s" % (_s2, _o2, _n2))
     roundups = [r for r in all_recs if r.get("kind") == ROUNDUP_KIND]
     recs = [r for r in all_recs if r.get("kind") != ROUNDUP_KIND]
     _corpus = []
