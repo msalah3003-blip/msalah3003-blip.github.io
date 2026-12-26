@@ -2,7 +2,8 @@ name: sitemap daily
 
 # 2026-12-26 (main): sitemap-all.xml كان بيتبني مع كل نشر — ١٥٨١ نشر في ٢٤ ساعة،
 # يعني المورد بيتغيّر كل ٥٥ ثانية وجوجل بيسيبه («تعذّر الجلب» على كل السايت‌مابات).
-# بقى بيتبني مرة واحدة في اليوم، وبيكوميت بس لو البايتات اتغيّرت.
+# بقى بيتبني مرة واحدة في اليوم: sitemap-all.xml من الشجرة، وsitemap.xml بتاع الجذر
+# بيدمج نفسه القديم. الكوميت بس لو البايتات اتغيّرت.
 
 on:
   schedule:
@@ -27,15 +28,27 @@ jobs:
       - name: rebuild sitemap-all.xml from the tree
         run: python3 .github/gen_sitemap_all.py --out sitemap-all.xml
 
+      - name: rebuild the root sitemap.xml
+        # --merge بيدمج الخريطة القديمة في الجديدة. لو الملف مش موجود أو فاضي، بنولّده
+        # من غير دمج بدل ما الـjob يفشل.
+        run: |
+          set -e
+          if [ -s sitemap.xml ]; then
+            python3 .github/gen_sitemap_tree.py --merge sitemap.xml --out sitemap.xml
+          else
+            echo "sitemap.xml missing or empty - generating without --merge"
+            python3 .github/gen_sitemap_tree.py --out sitemap.xml
+          fi
+
       - name: commit only if the bytes changed
         run: |
           set -e
           git config user.name "sitemap daily"
           git config user.email "actions@users.noreply.github.com"
-          git add sitemap-all.xml
+          git add sitemap-all.xml sitemap.xml
           if git diff --cached --quiet; then
-            echo "sitemap-all.xml unchanged"
+            echo "both sitemaps unchanged"
             exit 0
           fi
-          git commit -m "sitemap-all: rebuilt from the tree (daily)"
+          git commit -m "sitemap: daily rebuild from the tree (sitemap.xml + sitemap-all.xml)"
           git push
