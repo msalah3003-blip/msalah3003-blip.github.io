@@ -489,6 +489,42 @@ def is_arabic_language(label):
     return s in ("ar", "arabic") or "العربية" in s
 
 
+def wire_corroboration(items, wires, threshold=0.35):
+    """How many separate Arabic wires carry each story, by title.
+
+    main, 26 Dec: seven ready rows sit under "single-source" and most of them come from the wires, where
+    one feed is one outlet by construction. This counts the other wires that carried the same story, so the
+    claim "one outlet" can be checked instead of assumed. It records a number; it does not change why_not -
+    the two-source rule is main's, and a measurement is not a licence to relax it.
+    """
+    rows = []
+    for w in (wires or []):
+        t = (w.get("title") or "").strip()
+        if t and w.get("feed"):
+            rows.append((w.get("feed"), t))
+    if not rows:
+        return 0, {}
+    hits = {}
+    for it in items:
+        title = it.get("title_ar") or it.get("title") or ""
+        if not title:
+            continue
+        feeds = set()
+        best = 0.0
+        for feed, t in rows:
+            ov = title_overlap(title, t)
+            if ov > best:
+                best = ov
+            if ov >= threshold:
+                feeds.add(feed)
+        if feeds:
+            it["wire_outlets"] = sorted(feeds)
+            it["wire_outlets_n"] = len(feeds)
+            it["wire_best_overlap"] = round(best, 3)
+            hits[it.get("topic_id") or title[:40]] = len(feeds)
+    return sum(1 for i in items if i.get("wire_outlets_n")), hits
+
+
 def read_arabic_wires(path="data/trends/arabic-feeds.json", top=5):
     """The Arabic wires' own read, carried into the feed so its size is visible instead of assumed.
 
@@ -1422,6 +1458,11 @@ def enrich(payload):
     # The world's own trend read, carried into the feed so a page can show it. Absent is a note, not a failure.
     global_trends = read_global_trends(os.path.join(pub, "global.json"))
     arabic_wires = read_arabic_wires(os.path.join(pub, "arabic-feeds.json"))
+    try:
+        _wires_raw = json.load(open(os.path.join(pub, "arabic-feeds.json"), encoding="utf-8")).get("items") or []
+    except Exception:
+        _wires_raw = []
+    wire_hits, _wire_map = wire_corroboration(items, _wires_raw)
 
     summary = {
         "schema": "trends.feed-enrichment/1",
@@ -1434,6 +1475,16 @@ def enrich(payload):
         "status_counts": counts,
         "global": global_trends or {"note": "no global trend read on this cycle"},
         "arabic_wires": arabic_wires or {"note": "no Arabic wire read on this cycle"},
+        "wire_corroboration": {
+            "items_with_matches": wire_hits,
+            "threshold": 0.35,
+            "single_source_items": sum(1 for i in items if i.get("why_not") == "single-source"),
+            "single_source_with_2plus_wires": sum(1 for i in items
+                                                  if i.get("why_not") == "single-source"
+                                                  and (i.get("wire_outlets_n") or 0) >= 2),
+            "note": ("how many separate Arabic wires carried each story, by title; recorded only - the "
+                     "two-source rule is main's and this number does not relax it"),
+        },
         "speed": speed_summary,
         "sources": {
             "probed": len(probes),
