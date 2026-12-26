@@ -1474,9 +1474,16 @@ def gate_record(rec, queue):
         bchars = sum(len(x or "") for x in (body.get("body") or []))
         if bchars < DEPTH_FLOOR:
             bad.append("below_depth_floor:%d" % bchars)
-        if not (body.get("quote") or {}).get("url"):
-            bad.append("no_quote_link")
         _q = body.get("quote") or {}
+        # main, 2026-12-26 23:32: a quote is required only when a source actually carries one. A
+        # gate that forces a quotation gets one invented, and an invented quote is the one mistake
+        # nobody can walk back. A piece whose sources carry no direct statement says so in one line.
+        if not _q.get("url"):
+            _said = any(("اقتباس" in x or "تصريح" in x) and
+                        ("مفيش" in x or "لا يوجد" in x or "من غير" in x)
+                        for x in (body.get("body") or []))
+            if not _said:
+                bad.append("no_quote_link")
         if _q.get("text") and (not _q.get("lead") or not _q.get("meaning")):
             bad.append("quote_no_context")
         if code == "ar":
