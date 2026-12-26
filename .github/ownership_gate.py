@@ -20,6 +20,10 @@ import sys
 
 AD = re.compile(r'nap5k|bauval|atOptions', re.I)
 TRAILER = re.compile(r'Agent:\s*(A-\d{2}|agent-[A-Z0-9]{20,})')
+# 26 Dec, main: an agent id in the subject bracket, "[agent-<id>][line]", names the agent just
+# as a trailer does. trend-engine and news-property sign that way, and the gate was reverting
+# their work as anonymous. The requirement is unchanged; the recogniser now sees both forms.
+SUBJECT_AGENT = re.compile(r'^\s*\[(agent-[A-Z0-9]{20,})\]', re.M)
 GUARD_HINT = re.compile(r'guard|canary|gate', re.I)
 
 
@@ -60,6 +64,9 @@ def changed_files(base, head):
 def agent_of(head):
     msg = sh('git', 'log', '-1', '--format=%B', head)
     m = TRAILER.search(msg)
+    if m:
+        return m.group(1)
+    m = SUBJECT_AGENT.search(msg)
     if m:
         return m.group(1)
     # the site publisher commits as a bot; it may write anywhere in the repo it publishes
@@ -112,6 +119,9 @@ def selftest():
     msg = 'ads: something\n\nAgent: A-14\n'
     ok &= bool(TRAILER.search(msg))
     ok &= not TRAILER.search('ads: no trailer here\n')
+    # the subject bracket names the agent too, and a message that names nobody still fails
+    ok &= bool(SUBJECT_AGENT.search('[agent-01MAF4BZ249HSNGQPZ2SN4M6TY][trend-engine] a fix\n'))
+    ok &= not SUBJECT_AGENT.search('gate log 2026-12-26 (4 lines)\n')
     # ownership
     row = {'owner_agent': 'A-14', 'who_else_may_write': ['agent-01MAQQY8747S54FGFR4YQVN7XF:data/audience/,audience_*']}
     ok &= allowed(row, 'A-14', 'anything.html')
