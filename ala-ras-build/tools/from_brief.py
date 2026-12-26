@@ -83,9 +83,10 @@ def evaluate(row, item):
     text = ' '.join(ps)
     if len(text.split()) < 120:
         return 'rejected', 'متن المصدر قصير (%d كلمة) — مش كفاية للعمق' % len(text.split()), None
+    # main, 2026-12-26 23:32 / 23:48: a quote is required only when a source actually carries one.
+    # Rejecting the brief here is what pushed the writer to invent one, so a brief whose source has
+    # no direct statement moves on and the piece says so in one line instead.
     q = quote_of(text)
-    if not q:
-        return 'rejected', 'مفيش اقتباس منسوب في المصدر', None
     outs = item.get('outlets') or []
     if len(outs) < 2:
         return 'rejected', 'منفذ واحد بس (%d) — بوابة المصدرين' % len(outs), None
@@ -101,14 +102,19 @@ def evaluate(row, item):
             'dek': '',
             'body': [],
             'numbers': [{'label': 'من المصدر', 'value': n} for n in numbers(text)[:6]],
-            'quote': {'text': q, 'speaker': '', 'outlet': outs[0] if outs else '', 'url': src},
+            'quote': ({'text': q, 'speaker': '', 'outlet': outs[0] if outs else '', 'url': src}
+                      if q else {}),
             'sources': [{'url': src, 'title': item.get('title_ar') or '', 'outlet': outs[0] if outs else domain(src)}],
             'angle': item.get('angle_ar') or '',
         }},
         'image': img,
-        '_needs': ['body', 'dek', 'quote.speaker', 'مصدر تاني على نطاق مستقل'],
+        '_needs': (['body', 'dek', 'quote.speaker', 'مصدر تاني على نطاق مستقل'] if q else
+                   ['body', 'dek', 'سطر: المصادر مفيهاش اقتباس مباشر من شخص مسمّى',
+                    'مصدر تاني على نطاق مستقل']),
     }
-    return 'needs_writer', 'المادة الميكانيكية كاملة (مصدر · اقتباس · صورة · أرقام) — ناقص المتن والزاوية', rec
+    if q:
+        return 'needs_writer', 'المادة الميكانيكية كاملة (مصدر · اقتباس · صورة · أرقام) — ناقص المتن والزاوية', rec
+    return 'needs_writer', 'المصدر مفيهوش اقتباس مباشر — المتن لازم يقولها في سطر بدل ما يُخترع اقتباس', rec
 
 
 def main():

@@ -212,7 +212,7 @@ def footer(prefix, present=None):
             f'<div><a class="fbrand" href="{prefix}index.html">{SITE_NAME}'
             f'<span aria-hidden="true" class="dot"></span></a>'
             f'<p>صفحة لكل حدث يستاهل، مش لكل خبر. كل صفحة بتتنشر بعد بوابة تحريرية: عنوان عربي، '
-            f'مصدرين مستقلين، اقتباس منسوب، وزاوية مكتوبة عندنا. مفيش زاوية = مفيش صفحة.</p></div>'
+            f'مصدرين مستقلين، اقتباس منسوب لو المصدر فيه، وزاوية مكتوبة عندنا. مفيش زاوية = مفيش صفحة.</p></div>'
             f'<div><h4>الأقسام</h4><ul>{secs}</ul></div>'
             f'<div><h4>الموقع</h4><ul>'
             f'<li><a href="{prefix}about.html">عن الموقع وقواعد النشر</a></li>'
