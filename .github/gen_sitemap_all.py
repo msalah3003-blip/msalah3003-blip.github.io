@@ -120,7 +120,17 @@ def main():
             return False
         return path not in noindex_paths
 
-    urls = sorted(u for u in urls if is_page(u))
+    # 2026-12-27 (main): تلات صفحات حقيقية الجينيريتور مكانش بيجيبهم، وأي إعادة بناء
+    # كانت بتشيلهم من الخريطة من غير ما حد ياخد باله. مثبّتين هنا.
+    # ملاحظة: ala-ras-kol-daqiqa/search.html مش في القايمة لأن الصفحة نفسها فيها
+    # <meta name="robots" content="noindex"> — سايتماب بيعلن صفحة بتقول لمحرك البحث
+    # ماتفهرسهاش إشارة متناقضة. لو عايزها في الخريطة، لازم تتشال الـnoindex منها الأول.
+    ALWAYS = (
+        'https://msalah3003-blip.github.io/molakhas-all.html',
+        'https://msalah3003-blip.github.io/all-pages.html',
+    )
+    urls = sorted(set(u for u in urls if is_page(u)) | set(ALWAYS))
+
     print('noindex dropped from the merged set: %d' % (before - len(urls)))
 
     # A map is only trustworthy if the sections are in it. A listing that comes back empty is a
