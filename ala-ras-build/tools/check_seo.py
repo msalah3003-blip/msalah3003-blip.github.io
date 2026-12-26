@@ -62,9 +62,9 @@ def main():
             problems.append(f"{rel}: مفيش title")
         else:
             title = t.group(1).strip()
-            if title in titles and not noindex:
-                problems.append(f"{rel}: عنوان مكرر مع {titles[title]}")
-            titles.setdefault(title, rel)
+            if title in titles and not noindex and titles[title][1] is False:
+                problems.append(f"{rel}: عنوان مكرر مع {titles[title][0]}")
+            titles.setdefault(title, (rel, noindex))
             if len(title) > TITLE_MAX:
                 warnings.append(f"{rel}: العنوان {len(title)} حرف (الحد {TITLE_MAX})")
 
@@ -72,9 +72,9 @@ def main():
             problems.append(f"{rel}: مفيش meta description")
         else:
             desc = d.group(1).strip()
-            if desc in descs and not noindex:
-                problems.append(f"{rel}: وصف مكرر مع {descs[desc]}")
-            descs.setdefault(desc, rel)
+            if desc in descs and not noindex and descs[desc][1] is False:
+                problems.append(f"{rel}: وصف مكرر مع {descs[desc][0]}")
+            descs.setdefault(desc, (rel, noindex))
             if len(desc) > DESC_MAX:
                 warnings.append(f"{rel}: الوصف {len(desc)} حرف (الحد {DESC_MAX})")
             if len(desc) < DESC_MIN:
@@ -119,7 +119,8 @@ def main():
                     warnings.append(f"{rel}: headline أطول من 110 حرف")
 
         h1s = re.findall(r"<h1[^>]*>", html)
-        if len(h1s) != 1:
+        # 26/12 (main): صفحة noindex مش صفحة محتوى — مش بنقيس h1 ولا الوصف عليها، وبنقول إننا خطيناها.
+        if len(h1s) != 1 and not noindex:
             problems.append(f"{rel}: عدد h1 = {len(h1s)}")
 
         for src in re.findall(r'<img[^>]+src="([^"]+)"', html):

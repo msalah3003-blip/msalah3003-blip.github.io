@@ -38,6 +38,9 @@ def strip_tags(html):
 
 def scan_page(path):
     html = open(path, encoding="utf-8", errors="replace").read()
+    # 26/12 (main): صفحة noindex مش صفحة محتوى — البوابة بتخطيها وبتقول العدد.
+    if re.search(r'<meta[^>]+name="robots"[^>]+noindex', html):
+        return {"li": 0, "tiny": 0, "sample": [], "noindex": True}
     lis = re.findall(r"(?is)<li\b[^>]*>(.*?)</li>", html)
     tiny = []
     for raw in lis:
@@ -89,8 +92,12 @@ def main():
 
     bad, warn = [], []
     total_li = total_tiny = 0
+    skipped_noindex = []
     for slug, idx in pages:
         r = scan_page(idx)
+        if r.get("noindex"):
+            skipped_noindex.append(slug)
+            continue
         total_li += r["li"]
         total_tiny += r["tiny"]
         if r["tiny"]:
@@ -122,6 +129,9 @@ def main():
                 kind = "فاضي"
             warn.append((slug, sel, int(h), round(h / mean, 1), cover, txt, kind))
 
+    if skipped_noindex:
+        print("· %d صفحة noindex اتخطت (مش محتوى، مش قابلة للفهرسة): %s"
+              % (len(skipped_noindex), ", ".join(skipped_noindex[:6])))
     print("· %d صفحة مخدومة · %d عنصر <li> · %d عنصر بحرف واحد أو أقل"
           % (len(pages), total_li, total_tiny))
     for slug, n, sample in bad[:20]:

@@ -92,6 +92,9 @@ def main(argv):
 
     print("gate_sitemap: %d صفحة · %d قابلة للفهرسة · %d noindex (مش معلنة عن قصد) · خريطة الموقع %d رابط"
           % (len(pages), len(indexable), len(skipped), len(site_sm)))
+    if skipped:
+        print("gate_sitemap: noindex اتخطت بالاسم (مش قابلة للفهرسة، الخريطة ما لازمش تعلنها): %s"
+              % ", ".join(sorted(u.replace(args.base_url, "/") for u in skipped)[:8]))
     problems = []
     for u in missing_site:
         problems.append(("missing_from_site_sitemap", u))
