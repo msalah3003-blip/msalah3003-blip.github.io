@@ -43,6 +43,18 @@ def tracked_html():
         yield f
 
 
+NOINDEX = re.compile(r'<meta[^>]+name="robots"[^>]+content="[^"]*noindex', re.I)
+
+
+def is_noindex(f):
+    """main, 2026-12-26 13:42: a noindex page inside the map is a contradictory signal and wasted
+    crawl budget, so the generator drops it instead of listing it."""
+    try:
+        return bool(NOINDEX.search(pathlib.Path(f).read_text(encoding='utf-8', errors='ignore')))
+    except OSError:
+        return False
+
+
 def url_of(f):
     p = pathlib.PurePosixPath(f)
     if p.name == 'index.html':
@@ -53,8 +65,14 @@ def url_of(f):
 
 def main():
     urls = {}
+    blocked = set()
     for f in tracked_html():
-        urls[url_of(f)] = LAST_MOD
+        u = url_of(f)
+        if is_noindex(f):
+            blocked.add(u)
+            continue
+        urls[u] = LAST_MOD
+    print('noindex pages dropped:', len(blocked))
 
     merged = 0
     if '--merge' in sys.argv:
@@ -63,7 +81,7 @@ def main():
         ns = '{http://www.sitemaps.org/schemas/sitemap/0.9}'
         for e in tree.getroot().iter(ns + 'loc'):
             u = (e.text or '').strip()
-            if u and u not in urls:
+            if u and u not in urls and u not in blocked:
                 urls[u] = LAST_MOD
                 merged += 1
 
