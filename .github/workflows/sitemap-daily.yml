@@ -15,6 +15,9 @@ on:
 
 permissions:
   contents: write
+  # the map this job writes is only live once pages.yml deploys it, and a push made with
+  # GITHUB_TOKEN does not start other workflows - so this job asks for the deploy itself
+  actions: write
 
 concurrency:
   group: sitemap-daily
@@ -73,3 +76,17 @@ jobs:
           done
           echo "::error title=sitemap daily::push rejected five times"
           exit 1
+
+      - name: publish the map this job just wrote
+        # 2026-12-27 00:00: the daily job restored 3,674 locs and the site kept serving 1,260 for
+        # the rest of the hour, because a GITHUB_TOKEN push starts no workflow and pages.yml is the
+        # only thing that publishes. Ask for the deploy explicitly, every run, changed or not.
+        if: always()
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          curl -s -o /dev/null -w 'deploy dispatch: %{http_code}\n' -X POST \
+            -H "Authorization: Bearer $GH_TOKEN" \
+            -H 'Accept: application/vnd.github+json' \
+            "https://api.github.com/repos/${{ github.repository }}/actions/workflows/pages.yml/dispatches" \
+            -d '{"ref":"main"}'
