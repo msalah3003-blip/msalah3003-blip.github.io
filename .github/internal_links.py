@@ -28,6 +28,7 @@ import sys
 
 PER_PAGE = 60
 FOOT_MARK = '<!-- allpages-foot -->'
+SIB_MARK = '<!-- siblings -->'
 CATCHALL_SKIP = ('android/',)  # app assets, not pages of the site
 SKIP = {'.git', '_site', '.github', 'node_modules', 'assets', 'data', 'go', '_src',
         'empire-app', 'ala-ras-build', 'sitemaps', 'og', 'img', 'fonts', 'css', 'js', '_design'}
@@ -299,7 +300,14 @@ def full_index(base, sections):
 
 
 def add_footer_link(base, total):
-    """End every published page with a link to the full index."""
+    """End every published page with a link to the full index, and give every
+    content page three direct links to its siblings.
+
+    Board #826 (26 Dec 12:03): a content page carried exactly one internal link,
+    so the crawler arrived through the paginated list pages and met near-identical
+    pages. Siblings are chosen from the same directory, so the link points at the
+    same subject rather than at a list.
+    """
     link = ('%s<div class="allpages-foot" style="margin:0;padding:14px 16px;text-align:center;'
             'font-size:13px;line-height:1.6;direction:rtl">'
             '<a href="/all-pages.html" style="color:inherit;text-decoration:underline">'
@@ -308,17 +316,44 @@ def add_footer_link(base, total):
     changed = 0
     for dirpath, dirnames, filenames in os.walk(base):
         dirnames[:] = [d for d in dirnames if not d.startswith('.') and d not in SKIP]
+        pages = sorted(f for f in filenames if f.endswith('.html') and not skip.match(f)
+                       and f != 'index.html')
         for f in filenames:
             if not f.endswith('.html') or skip.match(f):
                 continue
             p = os.path.join(dirpath, f)
             s = open(p, encoding='utf-8', errors='ignore').read()
+            sibs = ''
+            if SIB_MARK not in s and len(pages) > 1:
+                k = pages.index(f) if f in pages else 0
+                picked = [pages[(k + j) % len(pages)] for j in (1, 2, 3)]
+                picked = [x for x in picked if x != f][:3]
+                if picked:
+                    rel = os.path.relpath(dirpath, base).replace(os.sep, '/')
+                    rel = '' if rel == '.' else rel + '/'
+                    items = []
+                    for x in picked:
+                        t = title_of(os.path.join(dirpath, x)) or x.rsplit('.', 1)[0]
+                        items.append('<li style="margin:2px 0"><a href="/%s%s" '
+                                     'style="color:inherit">%s</a></li>'
+                                     % (rel, x, html.escape(t)))
+                    sibs = ('%s<div class="siblings" style="margin:0;padding:10px 16px 14px;'
+                            'font-size:13px;line-height:1.7;direction:rtl">'
+                            '<div style="opacity:.75;margin-bottom:4px">اقرأ كمان</div>'
+                            '<ul style="margin:0;padding-inline-start:18px">%s</ul></div>'
+                            % (SIB_MARK, ''.join(items)))
             if FOOT_MARK in s or 'href="/all-pages.html"' in s:
+                if sibs and SIB_MARK not in s:
+                    j = s.rfind('</body>')
+                    s = s[:j] + sibs + s[j:] if j >= 0 else s + sibs
+                    open(p, 'w', encoding='utf-8').write(s)
+                    changed += 1
                 continue
             i = s.rfind('</footer>')
             if i < 0:
                 i = s.rfind('</body>')
-            s = s[:i] + link + s[i:] if i >= 0 else s + link
+            block = link + sibs
+            s = s[:i] + block + s[i:] if i >= 0 else s + block
             open(p, 'w', encoding='utf-8').write(s)
             changed += 1
     return changed
