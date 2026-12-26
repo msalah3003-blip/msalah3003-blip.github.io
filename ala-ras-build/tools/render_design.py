@@ -75,16 +75,6 @@ def ad_aside():
     """
     global AD_SLOTS
     return ''   # 2026-12-25: أدستيرا اتشالت — scareware على الموبايل. راجع §٦.
-    if not (ADS_ON and AD_KEY):
-        return ''
-    AD_SLOTS += 1
-    return ('<aside aria-label="إعلان" class="ad"><span class="lab">إعلان</span>'
-            '<div class="slot">'
-            '<script type="text/javascript">'
-            "atOptions = {'key' : '%s', 'format' : 'iframe', 'height' : 250, 'width' : 300, 'params' : {}};"
-            '</script>'
-            '<script type="text/javascript" src="https://bauval.org/22/%s/invoke.js"></script>'
-            '</div></aside>' % (AD_KEY, AD_KEY))
 
 
 def native_aside():
@@ -704,18 +694,7 @@ def article_page(site, a, stories):
         if i == 1:
             if a.get('sensitive'):
                 prose.append('<!-- إعلانات موقوفة: صفحة حساسة (article-sensitivity) -->')
-            elif ADS_ON and AD_KEY:
-                global AD_SLOTS
-                AD_SLOTS += 1
-                prose.append(
-                    '<aside aria-label="إعلان" class="ad"><span class="lab">إعلان</span>'
-                    '<div class="slot">'
-                    '<script type="text/javascript">'
-                    "atOptions = {'key' : '%s', 'format' : 'iframe', 'height' : 250, 'width' : 300, 'params' : {}};"
-                    '</script>'
-                    '<script type="text/javascript" src="https://bauval.org/22/%s/invoke.js"></script>'
-                    '</div></aside>' % (AD_KEY, AD_KEY))
-                prose.append(native_aside())
+            # 2026-12-25: Adsterra off — no ad markup is written into article bodies.
 
     # صورة تانية أو فيديو مدمج في المتن: بتتحط بعد الفقرة التالتة، أو في الآخر لو النص قصير.
     # الفيديو بمربع 16:9 محجوز قبل التحميل عشان مايحصلش إزاحة، وlazy عشان مايتحملش غير لما يقرب من الشاشة.
