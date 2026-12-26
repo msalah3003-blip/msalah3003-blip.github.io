@@ -12,7 +12,12 @@ links away again.
 What it does
   1. the home page links every section that exists, with its page count;
   2. every section root lists all of its pages, 60 to a page, with prev/next;
-  3. every page it creates links back to its section root.
+  3. every page it creates links back to its section root;
+  4. /all-pages.html is rebuilt on every publish as the full index of every page the
+     sitemap declares, grouped by section (main 10:32: the deploy used to overwrite
+     the 174 KB index at that path with the 3.9 KB catch-all list, so readers got a
+     stub where the repo had the index);
+  5. every published page ends with a link to that index.
 
 Usage:  python3 .github/internal_links.py _site [--report]
 """
@@ -22,6 +27,7 @@ import re
 import sys
 
 PER_PAGE = 60
+FOOT_MARK = '<!-- allpages-foot -->'
 CATCHALL_SKIP = ('android/',)  # app assets, not pages of the site
 SKIP = {'.git', '_site', '.github', 'node_modules', 'assets', 'data', 'go', '_src',
         'empire-app', 'ala-ras-build', 'sitemaps', 'og', 'img', 'fonts', 'css', 'js', '_design'}
@@ -213,26 +219,101 @@ def catch_all(base, pages, seen):
         out = ('<!doctype html><html lang="ar" dir="rtl">' + head + '<body><main class="wrap">'
                '<h1>كل صفحات الموقع — صفحة %d من %d</h1><ol>%s</ol><nav>%s</nav></main></body></html>'
                % (i, total, lis, ' · '.join(nav)))
-        name = 'all-pages.html' if i == 1 else 'all-pages-%d.html' % i
+        name = 'all-pages-%d.html' % (i + 1)  # page 1 is the full index; never overwrite it
         open(os.path.join(base, name), 'w', encoding='utf-8').write(out)
         made += 1
-    home = os.path.join(base, 'index.html')
-    if os.path.isfile(home):
-        s = open(home, encoding='utf-8', errors='ignore').read()
-        if 'all-pages.html' not in s:
-            link = ('<p class="allpages-link"><a href="/all-pages.html">كل صفحات الموقع (%d)</a></p>'
-                    % len(left))
-            placed = False
-            for anchor in ('</main>', '<footer', '</body>', '</html>'):
-                j = s.find(anchor)
-                if j >= 0:
-                    s = s[:j] + link + '\n' + s[j:]
-                    placed = True
-                    break
-            if not placed:
-                s = s + link  # a home page with none of those anchors still gets the link
-            open(home, 'w', encoding='utf-8').write(s)
     return made
+
+
+def sitemap_pages(base):
+    """The pages the site declares to Google, as paths inside the built artifact."""
+    import xml.etree.ElementTree as ET
+    try:
+        root = ET.parse(os.path.join(base, 'sitemap.xml')).getroot()
+    except Exception:
+        return []
+    out = set()
+    for el in root.iter():
+        if not el.tag.endswith('loc') or not el.text:
+            continue
+        u = el.text.strip().split('#')[0].split('?')[0]
+        m = re.match(r'https?://[^/]+/(.*)$', u)
+        p = m.group(1) if m else u.lstrip('/')
+        if p == '' or p.endswith('/'):
+            p += 'index.html'
+        if os.path.isfile(os.path.join(base, p)):
+            out.add(p)
+    return sorted(out)
+
+
+def full_index(base, sections):
+    """Rebuild /all-pages.html as the full index of the sitemap's pages.
+
+    main 10:32: the deploy overwrote the hand-built 174 KB index at this path with the
+    3.9 KB catch-all, so the index the repo carries never reached a reader. The full
+    index is written here on every publish instead, from the sitemap the site ships.
+    """
+    pages = sitemap_pages(base)
+    if not pages:
+        return 0
+    label = {}
+    for name, _count in sections:
+        t = title_of(os.path.join(base, name, 'index.html')) or name
+        label[name] = re.split(r'\s*[—|:·]\s*', t)[0].strip()[:40] or name
+    groups = {}
+    for p in pages:
+        groups.setdefault(p.split('/')[0] if '/' in p else '', []).append(p)
+    rows = []
+    for top in sorted(groups, key=lambda t: (-len(groups[t]), t)):
+        items = groups[top]
+        head = label.get(top) or ('الصفحة الرئيسية' if top == '' else top)
+        rows.append('<h2>%s <span class="n">%d</span></h2>\n<ol>' % (html.escape(head), len(items)))
+        for p in items:
+            t = title_of(os.path.join(base, p)) or p
+            rows.append('<li><a href="/%s">%s</a></li>' % (html.escape(p), html.escape(t)))
+        rows.append('</ol>')
+    out = ('<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8">'
+           '<meta name="viewport" content="width=device-width, initial-scale=1">'
+           '<title>كل صفحات الموقع (%d)</title>'
+           '<meta name="description" content="فهرس كامل لكل صفحة على الموقع: %d صفحة في %d قسمًا.">'
+           '<meta name="robots" content="noindex,follow">'
+           '<link rel="canonical" href="https://msalah3003-blip.github.io/all-pages.html">'
+           '<style>body{font-family:system-ui,"Segoe UI",Tahoma,sans-serif;margin:0 auto;max-width:60rem;'
+           'padding:1.2rem;line-height:1.7}h1{font-size:1.4rem}h2{font-size:1.05rem;margin:1.4rem 0 .3rem;'
+           'border-bottom:1px solid #ddd;padding-bottom:.2rem}h2 .n{color:#777;font-weight:400;font-size:.85em}'
+           'ol{margin:.2rem 0;padding-inline-start:1.4rem}a{color:#0b57a4;text-decoration:none}'
+           'a:hover{text-decoration:underline}</style></head><body>'
+           '<h1>كل صفحات الموقع (%d)</h1><p>%d صفحة في %d قسمًا، مرتبة بالأقسام.</p>%s</body></html>'
+           % (len(pages), len(pages), len(groups), len(pages), len(pages), len(groups),
+              '\n'.join(rows)))
+    open(os.path.join(base, 'all-pages.html'), 'w', encoding='utf-8').write(out)
+    return len(pages)
+
+
+def add_footer_link(base, total):
+    """End every published page with a link to the full index."""
+    link = ('%s<div class="allpages-foot" style="margin:0;padding:14px 16px;text-align:center;'
+            'font-size:13px;line-height:1.6;direction:rtl">'
+            '<a href="/all-pages.html" style="color:inherit;text-decoration:underline">'
+            'كل صفحات الموقع (%d)</a></div>' % (FOOT_MARK, total))
+    skip = re.compile(r'^(all-pages(-\d+)?|index-all|page-\d+)\.html$')
+    changed = 0
+    for dirpath, dirnames, filenames in os.walk(base):
+        dirnames[:] = [d for d in dirnames if not d.startswith('.') and d not in SKIP]
+        for f in filenames:
+            if not f.endswith('.html') or skip.match(f):
+                continue
+            p = os.path.join(dirpath, f)
+            s = open(p, encoding='utf-8', errors='ignore').read()
+            if FOOT_MARK in s or 'href="/all-pages.html"' in s:
+                continue
+            i = s.rfind('</footer>')
+            if i < 0:
+                i = s.rfind('</body>')
+            s = s[:i] + link + s[i:] if i >= 0 else s + link
+            open(p, 'w', encoding='utf-8').write(s)
+            changed += 1
+    return changed
 
 
 def main():
@@ -294,7 +375,11 @@ def main():
             open(idx, 'w', encoding='utf-8').write(s)
     pages, seen = reachable(base)
     made_all = catch_all(base, pages, seen)
+    idx_total = full_index(base, sections)
+    foot = add_footer_link(base, idx_total)
     if report:
+        print('full index: %d pages in /all-pages.html' % idx_total)
+        print('pages given a footer link to the index: %d' % foot)
         pages2, seen2 = reachable(base)
         print('catch-all: %d pages listed at the root (%d list pages)' % (len(pages) - len(seen), made_all))
         print('reachable from home: %d of %d' % (len(seen2), len(pages2)))
