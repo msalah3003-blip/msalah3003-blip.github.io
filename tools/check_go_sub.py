@@ -1,47 +1,91 @@
 #!/usr/bin/env python3
-"""يفحص إن كل صفحة /go/sub/<slug>/ بتحوّل على القناة الصح.
-السبب: ٣ صفحات اتولدت من قالب alaamaqar والاستبدال ما طابقش الهاندل
-(@AlAamaqAR بحروف كبيرة)، فكانت بتحوّل المشترك على قناة تانية.
-الفحص بيفشل (exit 1) عشان الغلطة ما تعديش تاني.
+"""فحص صفحات /go/sub/<slug>/ — الوجهة والـcanonical ومفتاح العدّاد وأثر القالب.
+
+كل صفحة لازم:
+  1. تحوّل على قناة الوجهة المتوقعة في EXPECTED (وبـsub_confirmation=1).
+  2. لو فيه canonical، يشاور على نفس الصفحة مش على صفحة تانية.
+  3. مفتاح العدّاد `sub-<slug>` بتاعها، مش مفتاح صفحة تانية.
+  4. العنوان والاسم مفيهمش أثر قالب زي «(channel)» أو «(alaamaq)».
+
+السبب: ٣ صفحات اتولدت من قالب الأعماق والاستبدال ما طابقش الهاندل، والتسعة
+اللي بعدهم ورّثوا أثر القالب في العنوان. الحجم مش دليل — الفحص بيقارن النص.
+
+  python3 tools/check_go_sub.py
 """
 import os
+import re
 import sys
 
+HOST = os.environ.get('SITE_HOST', 'msalah3003-blip.github.io')
+
 EXPECTED = {
-    "alaamaqar": "youtube.com/@AlAamaqAR?sub_confirmation=1",
-    "atlaswaterar": "youtube.com/@AtlasWaterAR?sub_confirmation=1",
-    "cairo-online": "youtube.com/channel/UCLhKW7lh5FMIum6b0m42J3g?sub_confirmation=1",
-    "die-welt-der-zukunft": "youtube.com/channel/UC8IczfO4iR8ExdMYZdBfz2A?sub_confirmation=1",
-    "el-mundo-del-futuro": "youtube.com/channel/UCg4XKiWq6ejDjoOROp4GXEA?sub_confirmation=1",
-    "gelecegin-dunyasi": "youtube.com/channel/UCho-X62KTMBjgv2keEHR2yg?sub_confirmation=1",
-    "le-monde-du-futur": "youtube.com/channel/UCKvRK5kjgwOeOmotrvCTLWg?sub_confirmation=1",
-    "lemazanansa": "youtube.com/@LemazaNansa?sub_confirmation=1",
-    "loadlogicstudio": "youtube.com/@LoadLogicStudio?sub_confirmation=1",
-    "mapevidencefiles": "youtube.com/@MapEvidenceFiles?sub_confirmation=1",
-    "riyadhmovesar": "youtube.com/@RiyadhMovesAR?sub_confirmation=1",
-    "sharhbebasata": "youtube.com/@SharhBebasata?sub_confirmation=1",
-    "theworldexplainedar": "youtube.com/@TheWorldExplainedAr?sub_confirmation=1",
-    "ulumbasitascience": "youtube.com/@UlumBasitaScience?sub_confirmation=1",
+    "alaamaqar": "@AlAamaqAR",
+    "alamalhayawanbilarabi": "@AlamAlHayawanBilArabi",
+    "alamalquloob": "@AlamAlQuloob",
+    "alaqeedahbildalil": "@AlAqeedahBilDalil",
+    "architectureengineer": "@ArchitectureEngineer",
+    "atlaswaterar": "@AtlasWaterAR",
+    "cairo-online": "channel/UCLhKW7lh5FMIum6b0m42J3g",
+    "die-welt-der-zukunft": "channel/UC8IczfO4iR8ExdMYZdBfz2A",
+    "el-mundo-del-futuro": "channel/UCg4XKiWq6ejDjoOROp4GXEA",
+    "englishbelarabiyy": "@EnglishBelArabiyy",
+    "gelecegin-dunyasi": "channel/UCho-X62KTMBjgv2keEHR2yg",
+    "ghumoodwaloghz": "@GhumoodWaLoghz",
+    "hekayatalnojoom": "@HekayatAlNojoom",
+    "le-monde-du-futur": "channel/UCKvRK5kjgwOeOmotrvCTLWg",
+    "lemazanansa": "@LemazaNansa",
+    "loadlogicstudio": "@LoadLogicStudio",
+    "mapevidencefiles": "@MapEvidenceFiles",
+    "mostaqbal3alam": "@Mostaqbal3alam",
+    "riyadhmovesar": "@RiyadhMovesAR",
+    "sharhbebasata": "@SharhBebasata",
+    "tarikhhikaya": "@TarikhHikaya",
+    "theworldexplainedar": "@TheWorldExplainedAr",
+    "ulumbasitascience": "@UlumBasitaScience",
 }
 
 
 def main():
+    base = os.path.join('go', 'sub')
+    if not os.path.isdir(base):
+        print('::error::go/sub مش موجود'); return 1
+    found = sorted(d for d in os.listdir(base) if os.path.isfile(os.path.join(base, d, 'index.html')))
     bad = []
-    for slug, want in sorted(EXPECTED.items()):
-        path = os.path.join("go", "sub", slug, "index.html")
-        if not os.path.exists(path):
-            bad.append(slug); print("%-24s X missing page" % slug); continue
-        body = open(path, encoding="utf-8", errors="replace").read()
+    for slug in found:
+        body = open(os.path.join(base, slug, 'index.html'), encoding='utf-8', errors='replace').read()
         problems = []
-        if want not in body: problems.append("wrong target")
-        if "(alaamaq)" in body: problems.append("template artifact")
-        if problems:
-            bad.append(slug); print("%-24s X %s" % (slug, " / ".join(problems)))
+        want = EXPECTED.get(slug)
+        m = re.search(r"location\.replace\('(https://www\.youtube\.com/[^']+)'\)", body)
+        if not m:
+            problems.append('مفيش تحويل')
         else:
-            print("%-24s OK" % slug)
-    print("\n%d/%d correct" % (len(EXPECTED) - len(bad), len(EXPECTED)))
+            target = m.group(1)
+            if 'sub_confirmation=1' not in target:
+                problems.append('التحويل بلا sub_confirmation')
+            if want and ('youtube.com/' + want) not in target:
+                problems.append('الوجهة غلط: %s' % target.replace('https://www.youtube.com/', ''))
+        can = re.search(r'rel="canonical" href="([^"]*)"', body)
+        if can and can.group(1).rstrip('/') != ('https://%s/go/sub/%s' % (HOST, slug)):
+            problems.append('canonical مشاور على %s' % can.group(1))
+        if ('/hit/oneworld-evo/sub-%s' % slug) not in body:
+            problems.append('مفتاح العدّاد مش sub-%s' % slug)
+        title = re.search(r'<title>([^<]*)</title>', body)
+        name = re.search(r'font-weight:900">([^<]*)</p>', body)
+        for label, val in (('العنوان', title.group(1) if title else ''),
+                           ('الاسم', name.group(1) if name else '')):
+            if re.search(r'\([^)]*\)', val):
+                problems.append('%s فيه أثر قالب: %s' % (label, val))
+        if problems:
+            bad.append(slug)
+            print('%-24s X %s' % (slug, ' / '.join(problems)))
+        else:
+            print('%-24s OK' % slug)
+    missing = sorted(set(EXPECTED) - set(found))
+    for s in missing:
+        print('%-24s X متوقعة ومش موجودة' % s); bad.append(s)
+    print('\n%d/%d صح' % (len(found) - len([b for b in bad if b in found]), len(found)))
     return 1 if bad else 0
 
 
-if __name__ == "__main__":
+if __name__ == '__main__':
     sys.exit(main())
