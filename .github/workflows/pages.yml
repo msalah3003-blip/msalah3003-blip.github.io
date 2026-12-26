@@ -366,6 +366,12 @@ jobs:
       - name: "Guard: /go/sub/ pages point at their own handle"
         run: python3 .github/sub_links.py
 
+      - name: ad-conflict-before-publish
+        # main, 2026-12-26 13:18: one page may carry AdSense or a third-party network, never both —
+        # Google closes an AdSense account that shares a page with a paying network. This checks
+        # coexistence only; it never removes an ad.
+        run: python3 .github/check_ad_conflict.py _site
+
       - name: canonical-map-before-publish
         # main, 2026-12-26: the 15 verified site->blog pairs (coordination#741) must serve the
         # blog canonical. ala-ras-build/gen.py rewrites the canonical from the slug on every
