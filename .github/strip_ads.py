@@ -25,14 +25,16 @@ SCR = re.compile(r'<script\b[^>]*>(?:(?!</script>).)*?(?:%s)(?:(?!</script>).)*?
 SRC = re.compile(r'<script\b[^>]*\bsrc="[^"]*(?:%s)[^"]*"[^>]*>\s*</script>[ \t]*\n?' % NET, re.S | re.I)
 ELEM = re.compile(r'<(div|aside|section)\b[^>]*\bclass="[^"]*\bad-slot\b[^"]*"[^>]*>.*?</\1>[ \t]*\n?', re.S | re.I)
 LIVE = re.compile(r'<script\b[^>]*\bsrc="[^"]*(?:%s)[^"]*"'
+                  r'|<[^>]*\bclass="[^"]*\bad-slot\b'
                   r'|atOptions\s*=|nap5k\.com|bauval\.org|highperformanceformat\.com'
                   r'|effectivegatecpm\.com|monetag\.com' % NET, re.I)
 
 n = 0
 for f in sorted(ROOT.rglob('*.html')):
     s = f.read_text(encoding='utf-8', errors='surrogateescape')
-    if not FP.search(s):
-        continue
+    # 2026-12-26 (A-14): no fingerprint gate on the container strip. /exams/compare.html
+    # carried an empty <aside class="ad-slot"> with no network code in it, so the file was
+    # skipped whole and the container shipped. Only the script regexes need the gate.
     t = s
     for _ in range(3):
         t = SCR.sub('', t)
