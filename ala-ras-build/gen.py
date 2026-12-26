@@ -2779,6 +2779,63 @@ def cmd_build(args):
         raise SystemExit("بناء مرفوض: صفحة نصية مخدومة مش مطابقة لمصدرها — يا إما المصدر اتعدل "
                          "والصفحة بتتبني من مكان تاني، يا إما فيه مصدرين لنفس الصفحة.")
 
+    # صفحات السحب (2026-12-26، main على #225): أي سجل في editorial-retracted/ بيتحوّل لصفحة تصحيح
+    # واضحة: العنوان + سبب السحب + تاريخه، ومفيش متن المقال معروض كأنه تحقيق حي. noindex، ومش في الخريطة.
+    # السبب: الحالة اللي كانت مخدومة كانت نص علامة — الهيد متصحح والمتن لسه زي ما هو.
+    _ret_dir = os.path.join(HERE, "editorial-retracted")
+    _ret_n = 0
+    if os.path.isdir(_ret_dir):
+        for _rf in sorted(os.listdir(_ret_dir)):
+            if not _rf.endswith(".json"):
+                continue
+            try:
+                _rd = json.load(open(os.path.join(_ret_dir, _rf), encoding="utf-8"))
+            except Exception:
+                continue
+            if not isinstance(_rd, dict) or not _rd.get("slug"):
+                continue
+            _rs = _rd["slug"]
+            _rar = (_rd.get("langs") or {}).get("ar") or {}
+            _old = (_rar.get("title") or _rd.get("title") or "").strip()
+            _why = (_rd.get("retraction_reason") or _rd.get("retracted_reason") or "").strip()
+            _when = _rd.get("retracted_at") or _rd.get("published_at") or ""
+            _out = os.path.join(site_dir, _rs, "index.html")
+            os.makedirs(os.path.dirname(_out), exist_ok=True)
+            _html = """<!DOCTYPE html>
+<html dir="rtl" lang="ar">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>تصحيح: سحب تحقيق · %(brand)s</title>
+<meta name="description" content="صفحة اتصححت: التحقيق اللي كان منشور هنا اتسحب. السبب مكتوب في الصفحة.">
+<meta name="robots" content="noindex,nofollow">
+<link rel="canonical" href="%(base)s/%(slug)s/">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<main id="main"><div class="wrap">
+<p class="crumbs"><a href="../index.html">الرئيسية</a> <span class="sl">›</span> <span>تصحيح</span></p>
+<header class="ahead">
+<span class="kick">تصحيح</span>
+<h1>سحب تحقيق</h1>
+<p class="dek" style="text-align:right;margin:10px 0 0">الصفحة دي كانت منشورة باسم: «%(old)s». اتسحبت، والمتن الأصلي مش معروض هنا.</p>
+</header>
+<section class="artbody">
+<p><strong>السبب:</strong> %(why)s</p>
+<p><strong>تاريخ السحب:</strong> %(when)s</p>
+<p>السياسة اللي بنمشي عليها: أي تحقيق بيتسحب بيتسجل هنا بسبب مكتوب، والصفحة بتفضل على نفس الرابط عشان اللي وصله اللينك يعرف إنه اتسحب — مش يلاقي 404 من غير تفسير. <a href="../about.html">قواعد النشر</a></p>
+</section>
+</div></main>
+<footer class="bottom"><div class="wrap"><p><a href="../index.html">%(brand)s</a> · <a href="../about.html">عن الموقع</a></p></div></footer>
+</body></html>
+""" % {"brand": BRAND, "base": BASE, "slug": _rs, "old": _old,
+       "why": _why or "التحقيق اتسحب بعد مراجعة مصادره.",
+       "when": _when or "غير مسجل"}
+            open(_out, "w", encoding="utf-8").write(_html)
+            _ret_n += 1
+    if _ret_n:
+        print("retraction pages: %d صفحة تصحيح" % _ret_n)
+
     # include التعليقات (2026-12-26، main + #227): الودجت بيتحط من البناء، مش باليد.
     # المفتاح data-page = الـslug من مسار الصفحة (اسم فولدر المقال)، مش من شكل الرابط، عشان
     # /slug/ و /slug/index.html يبقوا نفس الثريد. COMMENTS_ON = False لحد ما حساب Cloudflare يبقى موجود.
