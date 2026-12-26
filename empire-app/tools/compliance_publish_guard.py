@@ -15,7 +15,8 @@ Draft fields: platform, asset_id, kind, title, body, links, ad_slots, published_
 ai_generated, ai_disclosed, public_domain, differentiated, images_from_web, images_licensed,
 self_click. Only `title` and `body` are required.
 """
-import json, os, re, sys, ssl, argparse, urllib.request, urllib.error
+import json
+import re, os, re, sys, ssl, argparse, urllib.request, urllib.error
 
 BASE = "https://msalah3003-blip.github.io/empire-app"
 QUEUE = BASE + "/data/q-96d876d33df4a5694f901ea85c172fdf/queue-blogs.json"
@@ -54,6 +55,18 @@ def estate_sites():
         if m: out.append(m.group(1))
     return sorted(set(out))
 
+def check_youtube_description(text):
+    """محمد: بلا هاشتاجات في وصف يوتيوب (main، 26/12 10:27).
+
+    بترجع (True, '') لو الوصف نضيف، و(False, السبب) لو فيه أي '#'. الوصف الفاضي يعدّي:
+    القاعدة عن الهاشتاج، مش عن طول الوصف.
+    """
+    hits = len(re.findall(r'#', text or ''))
+    if not hits:
+        return True, ''
+    return False, 'الوصف فيه %d علامة # — قاعدة محمد: بلا هاشتاجات في وصف يوتيوب' % hits
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--draft", required=True, help="path to the draft JSON, or - for stdin")
@@ -83,6 +96,15 @@ def main():
     elif not a.no_corpus:
         corpus = feed_corpus(estate_sites())
     res = cc.run(rules, draft, corpus)
+    # main 10:27: no '#' in a YouTube description, on every publish path.
+    if str(draft.get('platform', '')).lower() == 'youtube':
+        _ok, _why = check_youtube_description(draft.get('description') or draft.get('desc') or '')
+        if not _ok:
+            res['verdict'] = 'block'
+            res.setdefault('findings', []).insert(0, {
+                'level': 'block', 'rule_id': 'YT-NO-HASHTAG', 'why_ar': _why,
+                'title_ar': 'بلا هاشتاجات في وصف يوتيوب', 'read_at': 'main 2026-12-26 10:27',
+                'source_url': 'main message 2026-12-26'})
     res["corpus_posts"] = len(corpus or [])
     res["guard_version"] = GUARD_VERSION
     res["rules_generated_at"] = rules.get("generated_at")
