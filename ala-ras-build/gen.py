@@ -2230,6 +2230,43 @@ OUTDIR = ""          # set by --outdir: where the built pages go (the served tre
 PREVIEW = False      # set by --preview: noindex every page (staging only, never live)
 
 
+_ASSET_V = {}
+
+
+def _asset_hash(site_dir, path):
+    """sha1[0:8] لملف أصل (CSS/JS) على الديسك. الكاش بيتحسب مرة لكل ملف في البناء."""
+    full = os.path.join(site_dir, path.lstrip("/"))
+    key = (site_dir, full)
+    if key in _ASSET_V:
+        return _ASSET_V[key]
+    try:
+        with open(full, "rb") as f:
+            v = hashlib.sha1(f.read()).hexdigest()[:8]
+    except Exception:
+        v = ""
+    _ASSET_V[key] = v
+    return v
+
+
+def bust_assets(html, page_path, site_dir):
+    """2026-12-26 (main): روابط CSS/JS كانت من غير نسخة، فالمتصفح بيحتفظ بالنسخة القديمة
+    بعد أي تعديل في القالب — القياس: بعد ما صلّحنا الهيرو، القراءة من الكاش لسه بتقول
+    cover/2.333 لحد ما اتحمّل الملف بنسخة جديدة. كل href/src لملف CSS أو JS بياخد
+    ?v=<sha1[0:8]> من محتواه، والـhash بيتطابق مع الملف اللي على الديسك."""
+    import re as _re
+    base = os.path.dirname(page_path)
+
+    def fix(m):
+        attr, url = m.group(1), m.group(2)
+        if url.startswith(("http://", "https://", "data:", "//")) or "?v=" in url or "#" in url:
+            return m.group(0)
+        rel = url.lstrip("/") if url.startswith("/") else os.path.normpath(os.path.join(base, url))
+        v = _asset_hash(site_dir, rel)
+        return '%s="%s?v=%s"' % (attr, url, v) if v else m.group(0)
+
+    return _re.sub(r'(href|src)="([^"]+\.(?:css|js))"', fix, html)
+
+
 def write(path, text):
     # كان هنا حارس «preview»: أي بناء بـ--outdir بيحوّل كل صفحة لـnoindex,nofollow.
     # الحارس ده اتحط لما --outdir كان معناه «معاينة». لما البناء بقى بيكتب في الشجرة
@@ -2243,6 +2280,8 @@ def write(path, text):
         if "<meta name=\"robots\"" not in text:
             text = text.replace("</title>", "</title>\n<meta name=\"robots\" content=\"noindex,nofollow\">", 1)
     full = os.path.join(HERE, OUTDIR, path)
+    if path.endswith(".html"):
+        text = bust_assets(text, path, os.path.join(HERE, OUTDIR))
     os.makedirs(os.path.dirname(full), exist_ok=True)
     with open(full, "w", encoding="utf-8") as f:
         f.write(text)
