@@ -105,10 +105,22 @@ def main():
         if re.search(r'<meta[^>]+name=["\']robots["\'][^>]+content=["\'][^"\']*noindex', head, re.I):
             noindex_paths.add('/' + f)
     before = len(urls)
-    urls = sorted(u for u in urls
-                  if u.startswith('https://msalah3003-blip.github.io')
-                  and not u.lower().endswith('.xml')
-                  and u.split('msalah3003-blip.github.io', 1)[1] not in noindex_paths)
+    def is_page(u):
+        if not u.startswith('https://msalah3003-blip.github.io'):
+            return False
+        path = u.split('msalah3003-blip.github.io', 1)[1].split('?', 1)[0].split('#', 1)[0]
+        if path.lower().endswith('.xml'):
+            return False
+        # 2026-12-27 00:27: /market/static/app.css?v=89e8ffdc was in the map - a stylesheet with a
+        # cache-buster. A sitemap lists pages: no query string, no extension other than .html.
+        if '?' in u or '#' in u:
+            return False
+        last = path.rstrip('/').rsplit('/', 1)[-1]
+        if '.' in last and not last.lower().endswith(('.html', '.htm')):
+            return False
+        return path not in noindex_paths
+
+    urls = sorted(u for u in urls if is_page(u))
     print('noindex dropped from the merged set: %d' % (before - len(urls)))
 
     # A map is only trustworthy if the sections are in it. A listing that comes back empty is a
