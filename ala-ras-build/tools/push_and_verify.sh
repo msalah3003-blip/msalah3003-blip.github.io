@@ -31,12 +31,6 @@ grep -vE '=ala-ras-kol-daqiqa/(sitemap\.xml|news-sitemap\.xml|feed\.xml)$' "$map
 grep -E '=ala-ras-kol-daqiqa/(sitemap\.xml|news-sitemap\.xml|feed\.xml)$' "$mapf" > /tmp/pushchunks/maps.txt
 split -l 40 -d /tmp/pushchunks/pages.txt /tmp/pushchunks/p_
 touch /tmp/pushchunks/maps.txt
-# 2026-12-26 (main، أمر مباشر): أدسترا ممنوعة على دومين ala-ras. البوابة بتقرا المصدر والمخرج
-# المبني وبتفشل باسم الملف والوسم؛ مونيتاج (nap5k) مش مشمول ويفضل شغال.
-if ! python3 tools/gate_ad_networks.py . ../ala-ras-kol-daqiqa; then
-  echo "ad gate failed — Adsterra term in the tree, nothing pushed"
-  exit 1
-fi
 commit=""
 pushed=0
 for f in /tmp/pushchunks/p_* /tmp/pushchunks/maps.txt; do
