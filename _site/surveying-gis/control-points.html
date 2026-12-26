@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>نقاط التحكم: لماذا يبدأ كل مشروع بخطأ في الإحداثيات؟</title>
+<meta name="description" content="شرح عملي لشبكات نقاط التحكم المساحية: أنواعها، دقة القياس، فرق المراجع WGS84 والمحلي، وأثر خطأ الإحداثيات على المحاور والمناسيب والكميات.">
+<link rel="canonical" href="https://msalah3003-blip.github.io/surveying-gis/control-points.html">
+<style>
+body{font-family:system-ui,"Segoe UI",Tahoma,sans-serif;line-height:1.9;max-width:760px;margin:0 auto;padding:24px;color:#1a1a1a}
+h1{font-size:1.7rem;line-height:1.4}h2{font-size:1.2rem;margin-top:2rem}
+code{background:#f4f4f4;padding:2px 6px;border-radius:4px}a{color:#0b5cad}
+table{border-collapse:collapse;width:100%;margin:1rem 0}td,th{border:1px solid #ddd;padding:6px 8px;text-align:right}
+</style>
+<nav class="ow-related" aria-label="صفحات ذات صلة" style="max-width:760px;margin:28px auto;padding:14px 18px;border:1px solid rgba(128,128,128,.35);border-radius:12px;font-size:.95em"><p style="margin:0 0 8px;font-weight:700">صفحات ذات صلة</p><ul style="margin:0;padding-inline-start:20px;line-height:1.9"><li><a href="../geotech-ar/index.html">هندسة الجيوتكنيك</a></li><li><a href="../water-drainage/index.html">المياه والصرف</a></li><li><a href="../construction-management/index.html">إدارة مشاريع التشييد</a></li></ul></nav>
+
+
+
+<meta property="og:image" content="https://msalah3003-blip.github.io/assets/brand/social-card-1200x630.png"/>
+<meta property="og:image:width" content="1200"/><meta property="og:image:height" content="630"/>
+<meta property="og:title" content="نقاط التحكم: لماذا يبدأ كل مشروع بخطأ في الإحداثيات؟"/>
+<meta name="twitter:card" content="summary_large_image"/></head>
+<body>
+<p><a href="index.html">← المساحة ونظم المعلومات الجغرافية</a></p>
+<h1>نقاط التحكم: لماذا يبدأ كل مشروع بخطأ في الإحداثيات؟</h1>
+
+<p>في أغلب المشاريع التي «تزحف» فيها المحاور، لا يكون السبب في الرسم ولا في الشد، بل في <strong>نقطة البداية</strong>. المساحة ليست قياسًا للأطوال، بل بناء شبكة يمكن الرجوع إليها في أي يوم من أيام المشروع.</p>
+<section data-ow-sub="intro" class="ow-subscribe" dir="rtl" style="margin:44px 0;padding:38px 26px 34px;background:#263238;border:1px solid rgba(255,255,255,.16);border-radius:20px;text-align:center;box-shadow:0 12px 34px rgba(0,0,0,.28)"><p style="margin:0 0 12px;font-size:15px;font-weight:800;letter-spacing:1px;color:#B0BEC5">قناة على يوتيوب</p><p style="margin:0 0 14px;font-size:34px;line-height:1.25;font-weight:900;color:#fff">هندسة وعمارة</p><p style="margin:0 0 26px;font-size:19px;line-height:1.75;color:#E8EEF2">الهندسة اللي وراء المباني والمنشآت.</p>
+<p style="margin:0"><a href="https://www.youtube.com/channel/UCUljN7NrnkK9OjHUHhxjj5Q?sub_confirmation=1" target="_blank" rel="noopener" style="display:block;max-width:620px;margin:0 auto;background:#E02B20;color:#fff;font-size:21px;font-weight:900;padding:20px 26px;border-radius:14px;text-decoration:none;box-shadow:0 6px 18px rgba(224,43,32,.45)">اشترك في القناة على يوتيوب</a></p></section>
+
+
+<h2>١) ما هي نقطة التحكم</h2>
+<p>نقطة بإحداثيات ومنسوب معروفين بدقة معلنة، مثبتة على الأرض بعلامة لا تتحرك (مسمار في خرسانة، أو علامة على جدار ثابت). المشروع يحتاج <strong>شبكة</strong>، لا نقطة واحدة: ثلاث نقاط على الأقل للتحقق المتبادل، وأربع لضبط الدوران.</p>
+
+<!-- AD SLOT 1 (بعد أول تلت المحتوى) — فاضي لحد ما zone id يجي من محمد -->
+<h2>٢) الدقة تُعلَن، لا تُفترض</h2>
+<table>
+<tr><th>الطريقة</th><th>دقة أفقية نموذجية</th><th>متى تُستخدم</th></tr>
+<tr><td>شبكة بوليجون بمحطة كلية</td><td>٥–١٠ مم للنقطة القريبة</td><td>مباني ومحاور دقيقة</td></tr>
+<tr><td>GNSS (RTK)</td><td>١–٢ سم</td><td>مواقع مفتوحة، أعمال عامة</td></tr>
+<tr><td>GNSS ثابت (Static)</td><td>٥–١٠ مم بعد المعالجة</td><td>نقاط تحكم رئيسية</td></tr>
+</table>
+<p>الفرق بين ٥ مم و٢ سم يبدو صغيرًا، لكنه يصبح ١٠ سم على مسافة ٢٠ مترًا عند تمديد خط من نقطة ضعيفة. الخطأ يُضاعف بالمسافة، لا يبقى ثابتًا.</p>
+
+<h2>٣) المراجع: أخطر سطر في تقرير المساحة</h2>
+<p>الإحداثيات بلا مرجع لا معنى لها. الفرق بين <code>WGS84</code> والمجلي المحلي قد يصل إلى عشرات الأمتار، والفرق في المنسوب بين المرجع الجيوديتي والمنسوب المحلي قد يصل إلى أمتار. لذلك كل تقرير يجب أن يقول صراحة:</p>
+<ul>
+<li>نظام الإحداثيات (Datum) والمشروع (Projection).</li>
+<li>منسوب الصفر: بحرًا أم منسوبًا محليًا، وبأي تعريف.</li>
+<li>تاريخ الرصد والأجهزة والمعايرة.</li>
+</ul>
+<p>بدون هذه الثلاثة، الملف يُقرأ ويُستخدم ويُبنى عليه خطأ لا يظهر إلا في الموقع.</p>
+
+<h2>٤) التحقق قبل التسليم</h2>
+<ul>
+<li>قِس مسافة معلومة بين نقطتين وقارنها بالمحسوبة.</li>
+<li>أعد رصد نقطة سابقة وتحقق من الفرق.</li>
+<li>ثبّت نقاطًا خارج منطقة العمل: البناء يزيل العلامات، والمرجع يجب أن يبقى.</li>
+</ul>
+
+<h2>٥) أين تدخل نظم المعلومات الجغرافية</h2>
+<p>الـGIS ليس خريطة جميلة، بل <strong>طبقات</strong> مترابطة: شبكة المياه، الصرف، الكهرباء، الطرق، والمناسيب. قيمته أن يمنع تعارضًا قبل حدوثه: خط صرف يقطع كابلًا، أو منسوب طريق يغلق مصرفًا. المشروع الذي يرسم طبقاته في نظام واحد يكتشف التعارض على الشاشة، لا في الحفر.</p>
+
+<h2>الخلاصة</h2>
+<ul>
+<li>ابدأ بشبكة نقاط، لا بنقطة.</li>
+<li>اعلن الدقة والمرجع، ولا تفترضهما.</li>
+<li>تحقق من نقطة قديمة قبل الاعتماد على الجديدة.</li>
+<li>ثبّت نقاطًا بعيدة عن منطقة التنفيذ.</li>
+</ul>
+
+<p><small>المحتوى تعليمي، والأعمال المساحية تحتاج فريقًا مرخصًا وأجهزة معايرة.</small></p>
+<p><a href="index.html">← رجوع</a></p>
+
+<section data-ow-sub="end" class="ow-subscribe" dir="rtl" style="margin:44px 0;padding:38px 26px 34px;background:#263238;border:1px solid rgba(255,255,255,.16);border-radius:20px;text-align:center;box-shadow:0 12px 34px rgba(0,0,0,.28)"><p style="margin:0 0 12px;font-size:15px;font-weight:800;letter-spacing:1px;color:#B0BEC5">قناة على يوتيوب</p><p style="margin:0 0 14px;font-size:34px;line-height:1.25;font-weight:900;color:#fff">هندسة وعمارة</p><p style="margin:0 0 26px;font-size:19px;line-height:1.75;color:#E8EEF2">الهندسة اللي وراء المباني والمنشآت.</p><p style="margin:0"><a href="https://www.youtube.com/channel/UCUljN7NrnkK9OjHUHhxjj5Q?sub_confirmation=1" target="_blank" rel="noopener" style="display:block;max-width:620px;margin:0 auto;background:#E02B20;color:#fff;font-size:21px;font-weight:900;padding:20px 26px;border-radius:14px;text-decoration:none;box-shadow:0 6px 18px rgba(224,43,32,.45)">اشترك في القناة على يوتيوب</a></p></section>
+<!-- AD SLOT 2 (قبل آخر المحتوى) — فاضي لحد ما zone id يجي من محمد -->
+<!-- AD SLOT 3 (الفوتر — ديسكتوب بس) — فاضي لحد ما zone id يجي من محمد -->
+
+
+<script src="/assets/search.js?v=2" defer></script>
+<script data-goatcounter="https://alasrkol-daqiqa.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+
+<div class="ad-slot a" data-ad-slot="a" style="margin:18px 0;text-align:center;overflow:hidden;min-height:90px"><script>atOptions = { 'key' : '8ea432186d9eb9fa57b73ae557cb0fe2', 'format' : 'iframe', 'height' : 90, 'width' : 728, 'params' : {} };</script><script data-cfasync="false" src="https://bauval.org/22/8ea432186d9eb9fa57b73ae557cb0fe2"></script></div><div class="ad-slot b" data-ad-slot="b" style="margin:18px 0;text-align:center;overflow:hidden;min-height:250px"><script>atOptions = { 'key' : '8447dd9fe112fc63f9d6cfebd56a6566', 'format' : 'iframe', 'height' : 250, 'width' : 300, 'params' : {} };</script><script data-cfasync="false" src="https://bauval.org/22/8447dd9fe112fc63f9d6cfebd56a6566"></script></div><div class="ad-slot a" data-ad-slot="a" style="margin:18px 0;text-align:center;overflow:hidden;min-height:90px"><script>atOptions = { 'key' : '8ea432186d9eb9fa57b73ae557cb0fe2', 'format' : 'iframe', 'height' : 90, 'width' : 728, 'params' : {} };</script><script data-cfasync="false" src="https://bauval.org/22/8ea432186d9eb9fa57b73ae557cb0fe2"></script></div>
+<!-- allpages-foot --><div class="allpages-foot" style="margin:0;padding:14px 16px;text-align:center;font-size:13px;line-height:1.6;direction:rtl"><a href="/all-pages.html" style="color:inherit;text-decoration:underline">كل صفحات الموقع (1022)</a></div></body>
+</html>

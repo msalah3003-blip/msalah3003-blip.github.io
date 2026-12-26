@@ -1,0 +1,140 @@
+<!doctype html><html lang="ar" dir="rtl"><head>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1"><title>قبل أول سهم</title>
+<meta name="description" content="<!--count:pages-->٢١<!--/count:pages--> صفحة تجاوب على أربع أسئلة قبل أول جنيه: مين له حق ياخد فلوسك، والتكلفة كام بالأرقام، وإنت شاري إيه بالظبط، وكسبت ولا لأ بعد التضخم — عشان الخسارة اللي مش…">
+
+
+<style>
+:root{
+ --ink:#0B0C10; --paper:#FFF7E9; --accent:#FF4D2E; --blue:#2B50FF; --muted:#6B6558; --line:#0B0C1022;
+ --display:"Noto Kufi Arabic",system-ui,sans-serif; --body:"Noto Naskh Arabic",Georgia,serif;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--body);line-height:1.75;
+ -webkit-font-smoothing:antialiased}
+.wrap{max-width:1120px;margin:0 auto;padding:0 20px}
+a{color:inherit}
+/* hero */
+.hero{position:relative;overflow:hidden;background:var(--ink);color:var(--paper);padding:72px 0 64px}
+.hero-art{position:absolute;inset-inline-start:-60px;top:50%;transform:translateY(-50%);width:420px;height:420px;
+ pointer-events:none;display:none}
+@media(min-width:1000px){.hero-art{display:block}}
+.hero-art i{position:absolute;inset:0;border-radius:50%;border:1.5px solid #FFF7E933}
+.hero-art i:nth-child(1){inset:0}
+.hero-art i:nth-child(2){inset:56px;border-color:#FF4D2E66}
+.hero-art i:nth-child(3){inset:112px;border-color:#2B50FF88}
+.hero-art i:nth-child(4){inset:168px;border-color:#FFF7E955}
+.hero-art b{position:absolute;inset:200px;border-radius:50%;background:var(--accent);filter:blur(1px)}
+.hero-art:after{content:"";position:absolute;inset:120px;border-radius:50%;
+ background:conic-gradient(from 0deg,#FF4D2E00,#FF4D2E55,#2B50FF00 60%);animation:spin 22s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+@media (prefers-reduced-motion:reduce){.hero-art:after{animation:none}}
+.hero:before{content:"";position:absolute;inset:-40% -10% auto auto;width:70vw;height:70vw;border-radius:50%;
+ background:radial-gradient(circle at 30% 30%, #FF4D2E55, #2B50FF33 45%, transparent 70%);filter:blur(30px);
+ animation:float 18s ease-in-out infinite alternate}
+@keyframes float{from{transform:translate3d(0,0,0) scale(1)}to{transform:translate3d(-6%,4%,0) scale(1.12)}}
+@media (prefers-reduced-motion:reduce){.hero:before{animation:none}}
+.eyebrow{font-family:var(--display);font-size:.78rem;letter-spacing:0;text-transform:none;
+ color:#FF4D2E;margin:0 0 18px;font-weight:700}
+h1.display{font-family:var(--display);font-weight:800;font-size:clamp(2.1rem,6.2vw,4.4rem);line-height:1.12;
+ margin:0 0 20px;max-width:22ch}
+.hl-short{display:inline}
+.hl-full{display:none}
+@media(min-width:760px){.hl-short{display:none}.hl-full{display:inline}}
+@media(max-width:759px){h1.display{font-size:clamp(1.85rem,8.4vw,2.4rem)}}
+.lede{font-size:clamp(1.02rem,2.1vw,1.28rem);max-width:56ch;color:#FFF7E9cc;margin:0 0 28px}
+.cta{display:inline-flex;align-items:center;gap:12px;background:var(--accent);color:#fff;text-decoration:none;
+ font-family:var(--display);font-weight:700;font-size:1.05rem;padding:16px 28px;border-radius:999px;
+ transition:transform .18s ease,box-shadow .18s ease;box-shadow:0 10px 30px #FF4D2E44}
+.cta:hover{transform:translateY(-2px);box-shadow:0 16px 40px #FF4D2E66}
+.meta{display:flex;gap:22px;flex-wrap:wrap;margin-top:26px;font-size:.98rem;color:#FFF7E9;font-family:var(--display);font-weight:600}
+/* sections */
+section{padding:64px 0}
+h2.sec{font-family:var(--display);font-weight:800;font-size:clamp(1.4rem,3.4vw,2.2rem);margin:0 0 22px;line-height:1.25}
+.inside{display:grid;gap:14px;grid-template-columns:1fr}
+@media(min-width:760px){.inside{grid-template-columns:repeat(3,1fr)}}
+.inside div{border-top:3px solid var(--ink);padding-top:14px}
+.inside b{font-family:var(--display);display:block;margin-bottom:6px;font-size:1.06rem;color:var(--ink)}
+.inside p{margin:0;color:#3A362E;font-size:.98rem}
+/* channels */
+.ch-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+@media(min-width:700px){.ch-grid{grid-template-columns:repeat(3,1fr)}}
+@media(min-width:1000px){.ch-grid{grid-template-columns:repeat(5,1fr)}}
+.ch{display:flex;flex-direction:column;justify-content:space-between;gap:10px;background:#fff;border:1px solid var(--line);
+ border-radius:14px;padding:14px;min-height:104px;text-decoration:none;transition:transform .16s ease,box-shadow .16s ease}
+.ch:hover{transform:translateY(-3px);box-shadow:0 12px 24px #0B0C1014}
+.ch span{font-family:var(--display);font-weight:600;font-size:.95rem;line-height:1.35}
+.ch b{background:var(--ink);color:var(--paper);border-radius:999px;padding:8px;text-align:center;font-size:.88rem}
+/* form */
+.gift{background:var(--blue);color:#fff;border-radius:22px;padding:34px;margin-top:8px}
+.gift h3{font-family:var(--display);font-size:clamp(1.2rem,3vw,1.7rem);margin:0 0 8px}
+.gift p{margin:0 0 18px;color:#ffffffdd}
+.gift form{display:grid;gap:12px;grid-template-columns:1fr}
+@media(min-width:640px){.gift form{grid-template-columns:1fr auto}}
+.gift input[type=email]{padding:16px 18px;border-radius:12px;border:0;font-size:1rem;font-family:var(--display)}
+.gift button{background:var(--accent);color:#fff;border:0;border-radius:12px;padding:16px 26px;font-family:var(--display);
+ font-weight:700;font-size:1rem;cursor:pointer;transition:transform .16s ease}
+.gift button:hover{transform:translateY(-2px)}
+.honest{font-size:.92rem;color:#ffffff;opacity:.95;margin:16px 0 0;border-top:1px solid #ffffff44;padding-top:12px}
+.ok{display:none;margin-top:16px;font-family:var(--display)}
+.ok a{color:#fff}
+footer{padding:40px 0 60px;color:var(--muted);font-size:.86rem}
+footer a{color:var(--ink)}
+.reveal{transition:transform .25s ease}
+.inside div:hover{transform:translateY(-3px)}
+</style>
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="قبل أول سهم">
+<meta property="og:title" content="قبل أول سهم">
+<meta property="og:description" content="ما تحتاج معرفته قبل أن تدفع أول جنيه في البورصة">
+<meta property="og:url" content="https://msalah3003-blip.github.io/ashum/">
+<meta property="og:image" content="https://msalah3003-blip.github.io/og/og-ashum.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="قبل أول سهم — ما تحتاج معرفته قبل أن تدفع أول جنيه في البورصة">
+<meta property="og:locale" content="ar_EG">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="قبل أول سهم">
+<meta name="twitter:description" content="ما تحتاج معرفته قبل أن تدفع أول جنيه في البورصة">
+<meta name="twitter:image" content="https://msalah3003-blip.github.io/og/og-ashum.png">
+
+
+
+<meta name="robots" content="noindex,follow"/></head><body><main class="wrap"><h1>قبل أول سهم — صفحة 1 من 1</h1><p>كل صفحة في القسم، 60 في الصفحة.</p><ol class="allpages"><li><a href="/ashum/about.html">عن الموقع · دليل الأسهم · عالم واحد</a></li>
+<li><a href="/ashum/broker-check/en/index.html">Before you open an account: how to check the broker is really licensed · The sha</a></li>
+<li><a href="/ashum/broker-check/index.html">قبل ما تفتح حساب: إزاي تتأكد إن الوسيط مرخّص فعلًا · دليل الأسهم · عالم واحد</a></li>
+<li><a href="/ashum/contact/index.html">تواصل — دليل الأسهم · شراء الأسهم خطوة بخطوة · عالم واحد</a></li>
+<li><a href="/ashum/disclaimer.html">تنبيه · دليل الأسهم · عالم واحد</a></li>
+<li><a href="/ashum/diversification/en/index.html">How many shares are enough to be diversified? The answer is not a number · The s</a></li>
+<li><a href="/ashum/diversification/index.html">كام سهم يكفي عشان تبقى متنوّع؟ الإجابة مش رقم · دليل الأسهم · عالم واحد</a></li>
+<li><a href="/ashum/egx-33bn-session/en/index.html">Egypt&#x27;s stock market lost EGP 33bn in one session: what that number actually mea</a></li>
+<li><a href="/ashum/egx-33bn-session/index.html">البورصة المصرية خسرت 33 مليار جنيه في جلسة: الرقم ده معناه إيه؟ · دليل الأسهم · </a></li>
+<li><a href="/ashum/egx-fed-open-higher/index.html">البورصة المصرية فتحت عالية رغم رفع الفائدة الأمريكية: الفرق بين المؤشر والسوق · </a></li>
+<li><a href="/ashum/egx-insiders-10dec/index.html">الداخليين اشتروا في جلسة نزل فيها المؤشر: إزاي تقرا الرقم ده صح؟ · دليل الأسهم ·</a></li>
+<li><a href="/ashum/egx-liquidity-sideways/index.html">ضعف السيولة: ليه البورصة بتتحرك عرضي، وإيه اللي تعمله بفلوسك؟ · دليل الأسهم · عا</a></li>
+<li><a href="/ashum/egx-mixed-close/index.html">البورصة المصرية عند الإغلاق: إيجي إكس 30 نازل والأوسع طالع، إيه اللي يتغير للمست</a></li>
+<li><a href="/ashum/egx-morning-decline/index.html">إزاي تقرا مستهل الجلسة: الأرقام بتقول إيه قبل ما السوق يتحرك؟ · دليل الأسهم · عا</a></li>
+<li><a href="/ashum/en/about.html">About the site · The shares guide · One World</a></li>
+<li><a href="/ashum/en/disclaimer.html">Note · The shares guide · One World</a></li>
+<li><a href="/ashum/en/index.html">The shares guide · buying shares step by step · One World</a></li>
+<li><a href="/ashum/en/privacy.html">Privacy · The shares guide · One World</a></li>
+<li><a href="/ashum/first-account/en/index.html">How to buy a share for the first time: from opening the account to your first or</a></li>
+<li><a href="/ashum/first-account/index.html">إزاي تشتري سهم لأول مرة: من فتح الحساب لحد أول أمر · دليل الأسهم · عالم واحد</a></li>
+<li><a href="/ashum/five-questions/en/index.html">Five questions before your first purchase; if you have no answer to them, the de</a></li>
+<li><a href="/ashum/five-questions/index.html">خمس أسئلة قبل أول عملية شراء، لو مفيش إجابة عليها يبقى القرار بدري · دليل الأسهم</a></li>
+<li><a href="/ashum/guaranteed-profit/en/index.html">Guaranteed returns: five investment offers that repeat across the region, and wh</a></li>
+<li><a href="/ashum/guaranteed-profit/index.html">عوائد مضمونة: خمس عروض استثمار بتتكرر في المنطقة، وليه كلها بتقع · دليل الأسهم ·</a></li>
+<li><a href="/ashum/index-fund-or-stock/en/index.html">Index fund or a single share: the decision that sets most of your result · The s</a></li>
+<li><a href="/ashum/index-fund-or-stock/index.html">صندوق مؤشر ولا سهم واحد: القرار اللي بيحدد معظم نتيجتك · دليل الأسهم · عالم واحد</a></li>
+<li><a href="/ashum/investor-rights/index.html">حقوقك كمتعامل في سوق المال: 6 حقوق مكتوبة في دليل الرقابة المالية · دليل الأسهم </a></li>
+<li><a href="/ashum/order-types/index.html">أمر السوق وأمر الحد: إزاي نوع الأمر بيحدد السعر اللي هتدفعه · دليل الأسهم · عالم</a></li>
+<li><a href="/ashum/privacy.html">الخصوصية · دليل الأسهم · عالم واحد</a></li>
+<li><a href="/ashum/read-report/en/index.html">How to read a company&#x27;s annual report before you buy its share · The shares guid</a></li>
+<li><a href="/ashum/read-report/index.html">إزاي تقرا التقرير السنوي لشركة قبل ما تشتري سهمها · دليل الأسهم · عالم واحد</a></li>
+<li><a href="/ashum/real-cost/en/index.html">The commission is not the only thing: how to work out the real cost of a purchas</a></li>
+<li><a href="/ashum/real-cost/index.html">العمولة مش الحاجة الوحيدة: إزاي تحسب تكلفة الشراء الحقيقية · دليل الأسهم · عالم </a></li>
+<li><a href="/ashum/spacex-ai-datacenters-74bn/index.html">ماسك بيبني مركزين بيانات بـ74 مليار دولار: الفلوس رايحة فين، وإيه اللي بيخلي الم</a></li>
+<li><a href="/ashum/wsj-23-hour-trading/index.html">التداول 23 ساعة في وول ستريت: إيه اللي يتغير لمستثمر مصري؟ · عالم واحد</a></li></ol><nav class="pager"><a href="/ashum/">الأول</a> · <span>صفحة 1 من 1</span></nav></main></body></html>

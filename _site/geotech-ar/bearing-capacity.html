@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>قدرة التحمل والهبوط: أين يبدأ قرار الأساس؟</title>
+<meta name="description" content="شرح عملي لقدرة تحمل التربة والهبوط المسموح: معادلة تيرزاجي، معامل الأمان، قيم SPT، وأثر المياه الجوفية على الإجهاد الفعال.">
+<link rel="canonical" href="https://msalah3003-blip.github.io/geotech-ar/bearing-capacity.html">
+<style>
+body{font-family:system-ui,"Segoe UI",Tahoma,sans-serif;line-height:1.9;max-width:760px;margin:0 auto;padding:24px;color:#1a1a1a}
+h1{font-size:1.7rem;line-height:1.4}h2{font-size:1.2rem;margin-top:2rem}
+code{background:#f4f4f4;padding:2px 6px;border-radius:4px}a{color:#0b5cad}
+table{border-collapse:collapse;width:100%;margin:1rem 0}td,th{border:1px solid #ddd;padding:6px 8px;text-align:right}
+</style>
+<nav class="ow-related" aria-label="صفحات ذات صلة" style="max-width:760px;margin:28px auto;padding:14px 18px;border:1px solid rgba(128,128,128,.35);border-radius:12px;font-size:.95em"><p style="margin:0 0 8px;font-weight:700">صفحات ذات صلة</p><ul style="margin:0;padding-inline-start:20px;line-height:1.9"><li><a href="../construction-management/index.html">إدارة مشاريع التشييد</a></li><li><a href="../surveying-gis/index.html">المساحة ونظم المعلومات الجغرافية</a></li><li><a href="../electrical-systems/index.html">الكهرباء والتيار الخفيف في المباني</a></li></ul></nav>
+
+
+
+<meta property="og:image" content="https://msalah3003-blip.github.io/assets/brand/social-card-1200x630.png"/>
+<meta property="og:image:width" content="1200"/><meta property="og:image:height" content="630"/>
+<meta property="og:title" content="قدرة التحمل والهبوط: أين يبدأ قرار الأساس؟"/>
+<meta name="twitter:card" content="summary_large_image"/></head>
+<body>
+<p><a href="index.html">← هندسة الجيوتكنيك</a></p>
+<h1>قدرة التحمل والهبوط: أين يبدأ قرار الأساس؟</h1>
+
+<p>قرار نوع الأساس لا يُتخذ من مساحة المبنى ولا من عدد الأدوار. يُتخذ من رقمين: <strong>قدرة التحمل</strong> و<strong>الهبوط</strong>. والمشروع ينجح أو يفشل بحسب أيهما يتحكم أولًا.</p>
+<section data-ow-sub="intro" class="ow-subscribe" dir="rtl" style="margin:44px 0;padding:38px 26px 34px;background:#263238;border:1px solid rgba(255,255,255,.16);border-radius:20px;text-align:center;box-shadow:0 12px 34px rgba(0,0,0,.28)"><p style="margin:0 0 12px;font-size:15px;font-weight:800;letter-spacing:1px;color:#B0BEC5">قناة على يوتيوب</p><p style="margin:0 0 14px;font-size:34px;line-height:1.25;font-weight:900;color:#fff">هندسة وعمارة</p><p style="margin:0 0 26px;font-size:19px;line-height:1.75;color:#E8EEF2">الهندسة اللي وراء المباني والمنشآت.</p><p style="margin:0"><a href="https://www.youtube.com/channel/UCUljN7NrnkK9OjHUHhxjj5Q?sub_confirmation=1" target="_blank" rel="noopener" style="display:block;max-width:620px;margin:0 auto;background:#E02B20;color:#fff;font-size:21px;font-weight:900;padding:20px 26px;border-radius:14px;text-decoration:none;box-shadow:0 6px 18px rgba(224,43,32,.45)">اشترك في القناة على يوتيوب</a></p></section>
+
+
+<h2>١) قدرة التحمل: الرقم الذي نضرب فيه معامل أمان</h2>
+<p>قدرة التحمل القصوى للتربة تُحسب من معادلة من نوع تيرزاجي:</p>
+<p><code>q_ult = c·Nc + q·Nq + 0.5·γ·B·Nγ</code></p>
+
+<p>حيث <code>c</code> التماسك، و<code>q</code> الإجهاد الفعال عند منسوب التأسيس، و<code>γ</code> الوزن النوعي، و<code>B</code> عرض الأساس. معاملات <code>N</code> دالة في زاوية الاحتكاك الداخلي.</p>
+<p>ثم:</p>
+<p><code>q_all = q_ult / FS</code></p>
+<p>ومعامل الأمان المتعارف عليه للأساسات السطحية <strong>٣</strong>، ويقل في حالات خاصة عند وجود تحقق دقيق من الهبوط. الرقم المهم ليس <code>q_all</code> وحده، بل <strong>الضغط الصافي</strong> عند منسوب التأسيس: ضغط المبنى ناقص وزن التربة المزالة. من ينسى الطرح يبالغ في التحميل.</p>
+
+<!-- AD SLOT 1 (بعد أول تلت المحتوى) — فاضي لحد ما zone id يجي من محمد -->
+<h2>٢) الهبوط: الذي يقرر أكثر من القدرة</h2>
+<p>في أغلب التربة المصرية، وخصوصًا الرملية والمختلطة، <strong>الهبوط هو الذي يتحكم</strong> لا القدرة. الحدود العملية الشائعة:</p>
+<table>
+<tr><th>الحالة</th><th>الهبوط المسموح (تقريبي)</th></tr>
+<tr><td>أساسات منفصلة على رمل</td><td>٢٥ مم</td></tr>
+<tr><td>أساسات منفصلة على طمي صلب</td><td>٤٠ مم</td></tr>
+<tr><td>لبشة على تربة مختلطة</td><td>٥٠–٧٥ مم مع تحقق من الفرق بين الأعمدة</td></tr>
+</table>
+<p>الخطر الحقيقي هو <strong>الهبوط التفاضلي</strong>: عمود يهبط ١٥ مم وجاره ٤٠ مم يفتح شروخًا في الكمرات مهما كانت الخرسانة جيدة.</p>
+
+<h2>٣) قيم SPT: قراءة سريعة بحدودها</h2>
+<p>عدد الضربات <code>N</code> من الاختراق القياسي مؤشر، وليس تصميمًا. يُصحَّح لعمق وعمر الحفرة وقطر البئر، ويُستخدم في علاقات تجريبية لتقدير زاوية الاحتكاك ومعامل المرونة. الخطر أن يُؤخذ <code>N</code> من طبقة واحدة ويُعمَّم على الموقع كله، أو أن يُقرأ من تقرير تربة عمره سنوات على أرض تغيّر منسوبها.</p>
+
+<h2>٤) المياه الجوفية تغيّر الحساب كله</h2>
+<p>عند ارتفاع منسوب المياه، يقل الإجهاد الفعال:</p>
+<p><code>σ' = σ − u</code></p>
+<p>فينخفض مقاومة القص، ويزيد خطر الانتفاخ في التربة الانتفاخية، ويتغيّر وزن التربة الفعلي. أي حساب أساس بلا منسوب مياه موثق هو حساب ناقص.</p>
+
+<h2>الخلاصة</h2>
+<ul>
+<li>ابدأ بالضغط الصافي، لا بالضغط الكلي.</li>
+<li>احسب الهبوط حتى لو القدرة كافية: هو الذي يقرر غالبًا.</li>
+<li>لا تُعمّم قراءة اختبار واحدة على موقع كامل.</li>
+<li>منسوب المياه الجوفية جزء من الحساب، لا معلومة هامشية.</li>
+</ul>
+
+<p><small>المحتوى تعليمي. التصميم الفعلي يحتاج تقرير تربة معتمد ومراجعة مهندس مسؤول.</small></p>
+<p><a href="index.html">← رجوع للصفحة الرئيسية</a></p>
+
+<section data-ow-sub="end" class="ow-subscribe" dir="rtl" style="margin:44px 0;padding:38px 26px 34px;background:#263238;border:1px solid rgba(255,255,255,.16);border-radius:20px;text-align:center;box-shadow:0 12px 34px rgba(0,0,0,.28)"><p style="margin:0 0 12px;font-size:15px;font-weight:800;letter-spacing:1px;color:#B0BEC5">قناة على يوتيوب</p><p style="margin:0 0 14px;font-size:34px;line-height:1.25;font-weight:900;color:#fff">هندسة وعمارة</p><p style="margin:0 0 26px;font-size:19px;line-height:1.75;color:#E8EEF2">الهندسة اللي وراء المباني والمنشآت.</p><p style="margin:0"><a href="https://www.youtube.com/channel/UCUljN7NrnkK9OjHUHhxjj5Q?sub_confirmation=1" target="_blank" rel="noopener" style="display:block;max-width:620px;margin:0 auto;background:#E02B20;color:#fff;font-size:21px;font-weight:900;padding:20px 26px;border-radius:14px;text-decoration:none;box-shadow:0 6px 18px rgba(224,43,32,.45)">اشترك في القناة على يوتيوب</a></p></section>
+<!-- AD SLOT 2 (قبل آخر المحتوى) — فاضي لحد ما zone id يجي من محمد -->
+<!-- AD SLOT 3 (الفوتر — ديسكتوب بس) — فاضي لحد ما zone id يجي من محمد -->
+
+
+<script src="/assets/search.js?v=2" defer></script>
+<script data-goatcounter="https://alasrkol-daqiqa.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+
+<div class="ad-slot a" data-ad-slot="a" style="margin:18px 0;text-align:center;overflow:hidden;min-height:90px"><script>atOptions = { 'key' : '8ea432186d9eb9fa57b73ae557cb0fe2', 'format' : 'iframe', 'height' : 90, 'width' : 728, 'params' : {} };</script><script data-cfasync="false" src="https://bauval.org/22/8ea432186d9eb9fa57b73ae557cb0fe2"></script></div><div class="ad-slot b" data-ad-slot="b" style="margin:18px 0;text-align:center;overflow:hidden;min-height:250px"><script>atOptions = { 'key' : '8447dd9fe112fc63f9d6cfebd56a6566', 'format' : 'iframe', 'height' : 250, 'width' : 300, 'params' : {} };</script><script data-cfasync="false" src="https://bauval.org/22/8447dd9fe112fc63f9d6cfebd56a6566"></script></div><div class="ad-slot a" data-ad-slot="a" style="margin:18px 0;text-align:center;overflow:hidden;min-height:90px"><script>atOptions = { 'key' : '8ea432186d9eb9fa57b73ae557cb0fe2', 'format' : 'iframe', 'height' : 90, 'width' : 728, 'params' : {} };</script><script data-cfasync="false" src="https://bauval.org/22/8ea432186d9eb9fa57b73ae557cb0fe2"></script></div>
+<!-- allpages-foot --><div class="allpages-foot" style="margin:0;padding:14px 16px;text-align:center;font-size:13px;line-height:1.6;direction:rtl"><a href="/all-pages.html" style="color:inherit;text-decoration:underline">كل صفحات الموقع (1022)</a></div></body>
+</html>
