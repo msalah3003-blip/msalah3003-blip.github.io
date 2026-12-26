@@ -122,11 +122,14 @@ def main():
                 lastmod = datetime.date.fromtimestamp(os.path.getmtime(full)).isoformat()
             entries.append((url, lastmod))
 
-    # The root sitemap lists every indexable page, including pages a section
-    # sitemap already lists. Duplication across sitemaps costs nothing; a page
-    # that no sitemap lists costs a crawl. Section sitemaps are kept as they are.
+    # 26 Dec (main): القرار القديم («التكرار مابيكلفش») اتلغى. القياس: ١٬٣٠٠ لينك كان
+    # مدرج في أكتر من خريطة، ٣٬٠٦٧ سطر زيادة. اللينك في تلات خرائط = تلات إشارات لنفس
+    # الصفحة. القاعدة الجديدة: **كل URL في خريطة واحدة** — القسم صاحب الصفحة بيكسب،
+    # والجذر بيمسك اللي مفيش قسم بيغطيه بس.
+    covered = covered_elsewhere()
     before = len(entries)
-    print(f"root sitemap: {before} indexable pages, all listed")
+    entries = [(u, lm) for u, lm in entries if u not in covered]
+    print(f"root sitemap: {before} indexable pages, {len(covered)} covered by a section sitemap, {len(entries)} kept")
     entries.sort()
     lines = ['<?xml version="1.0" encoding="UTF-8"?>',
              '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">']
