@@ -1,0 +1,60 @@
+name: mobile widths
+
+# main 26 Dec 15:04: tarikh-jughrafia and thaqafa-ar render at a 704px layout viewport on a
+# 390px phone because the markup pins fixed pixel widths. Fixed widths become max-width so the
+# column still looks the same on a desktop and shrinks on a phone. overflow-x:hidden is not used:
+# it hides the defect instead of fixing it. Removes itself.
+on:
+  push:
+    paths:
+      - '.github/workflows/wf_fix_widths.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: mobile-widths
+  cancel-in-progress: false
+
+jobs:
+  fix:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Fixed pixel widths become max-width
+        run: |
+          python3 - <<'PY'
+          import pathlib, re
+          DIRS = ['tarikh-jughrafia', 'thaqafa-ar']
+          PAT = re.compile(r'(?<!max-)width:\s*(620|760|1000)px')
+          changed = 0
+          for d in DIRS:
+              for f in sorted(pathlib.Path(d).rglob('*.html')):
+                  s = f.read_text(encoding='utf-8', errors='surrogateescape')
+                  out = PAT.sub(lambda m: 'max-width:%spx;width:100%%' % m.group(1), s)
+                  if out != s:
+                      f.write_text(out, encoding='utf-8', errors='surrogateescape')
+                      changed += 1
+          print('pages changed: %d' % changed)
+          PY
+
+      - name: Commit and remove this workflow
+        run: |
+          set -euo pipefail
+          git rm -q .github/workflows/wf_fix_widths.yml
+          git add -A
+          if git diff --cached --quiet; then echo "nothing changed"; exit 0; fi
+          git config user.name "mobile widths"
+          git config user.email "actions@users.noreply.github.com"
+          git commit -q -m "mobile: fixed pixel widths become max-width on tarikh-jughrafia and thaqafa-ar (main 15:04)"
+          for i in 1 2 3 4 5; do
+            git pull --rebase origin main >/dev/null 2>&1 || true
+            if git push origin HEAD:main; then echo "pushed on attempt $i"; exit 0; fi
+            sleep 8
+          done
+          echo "::error::push failed after 5 attempts"
+          exit 1
