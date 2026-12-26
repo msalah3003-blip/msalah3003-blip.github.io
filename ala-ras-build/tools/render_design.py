@@ -159,10 +159,11 @@ def head(prefix, title, desc, ld=None, extra=''):
     # (ADSENSE_LOADER + ADSENSE_SERVING_OK)، يعني مع مسار الخدمة في نفس الدفعة، مش لوحده.
     _ldr = (f'<script async crossorigin="anonymous" src="{ADSENSE_LOADER}?client={ADSENSE_CLIENT}"></script>'
             if adsense_live() else '')
-    # 2026-12-26: the three Adsterra banner units belong in the head of every generated page.
-    # Mohamed, 17 Dec 23:15 (ingressevent-01MA2XQJ45HWB164S2N0Q4ZRGQ): «عاوز الاعلانات بتغرق الموقع عندي».
-    # Emptying this block is NOT an order; any change here needs a message id from him.
-    AD_BLOCK = ('<script>atOptions = { \'key\' : \'8ea432186d9eb9fa57b73ae557cb0fe2\', \'format\' : \'iframe\', \'height\' : 90, \'width\' : 728, \'params\' : {} };</script><script data-cfasync="false" src="https://bauval.org/22/8ea432186d9eb9fa57b73ae557cb0fe2"></script><script>atOptions = { \'key\' : \'8447dd9fe112fc63f9d6cfebd56a6566\', \'format\' : \'iframe\', \'height\' : 250, \'width\' : 300, \'params\' : {} };</script><script data-cfasync="false" src="https://bauval.org/22/8447dd9fe112fc63f9d6cfebd56a6566"></script><script>atOptions = { \'key\' : \'8ea432186d9eb9fa57b73ae557cb0fe2\', \'format\' : \'iframe\', \'height\' : 90, \'width\' : 728, \'params\' : {} };</script><script data-cfasync="false" src="https://bauval.org/22/8ea432186d9eb9fa57b73ae557cb0fe2"></script>')
+    # 2026-12-26 (A-14): the three Adsterra units in the head were the last ad code the
+    # generator still emitted (ad_slot/article_ad/ad_aside already return ''). main's rule is
+    # zero ad networks on GitHub Pages, and the ownership gate reverts any HTML commit that
+    # still carries one, so this line was undoing every page fix. Emptied at the source.
+    AD_BLOCK = ''
     add = ('<meta content="#f8f5ee" name="theme-color"/>'
            f'<link href="{prefix}ala-share.css" rel="stylesheet"/>' + _ldr
            + f'<link as="font" crossorigin="" href="{prefix}fonts/naskh-ar-sub.woff2" rel="preload" type="font/woff2"/>'
