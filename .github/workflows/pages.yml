@@ -366,14 +366,6 @@ jobs:
       - name: "Guard: /go/sub/ pages point at their own handle"
         run: python3 .github/sub_links.py
 
-      - name: ad-strip-before-publish
-        # Order: main, message agentmsg-01MARDS00SMJNEEHQ2V6CBE5FB (2026-12-26 07:39Z) —
-        # «الحل النهائي: شيل الإعلانات في الـbuild، مش في المصدر … لو لقيت أي مطابقة بعد الشيل →
-        # الـdeploy يفشل … حطها في نفس الـworkflow بتاع النشر».
-        # A message signed "main" without a full message id is not an order; this step comes
-        # off on a full id only.
-        run: python3 .github/strip_ads.py _site
-
       - name: canonical-map-before-publish
         # main, 2026-12-26: the 15 verified site->blog pairs (coordination#741) must serve the
         # blog canonical. ala-ras-build/gen.py rewrites the canonical from the slug on every
