@@ -20,6 +20,13 @@ ROOT = pathlib.Path(sys.argv[1] if len(sys.argv) > 1 else '_site')
 MAP = pathlib.Path('.github/canonical_map.json')
 CANON = re.compile(r'<link rel="canonical" href="[^"]*">')
 
+if not ROOT.exists():
+    print('::error title=canonical::the site root %s does not exist - wrong path, not an empty build' % ROOT)
+    sys.exit(1)
+if not MAP.exists():
+    print('::error title=canonical::the map %s is missing' % MAP)
+    sys.exit(1)
+
 pairs = json.loads(MAP.read_text(encoding='utf-8'))
 applied, missing, broken = 0, [], []
 for slug, blog in sorted(pairs.items()):
