@@ -360,45 +360,10 @@ jobs:
       - name: "Guard: /go/sub/ pages point at their own handle"
         run: python3 .github/sub_links.py
 
-      - name: "Strip ad-network code from the artifact, then refuse to publish any"
-        # 26 Dec (main): the source keeps getting the tags back, so the strip happens after the build
-        # and before the deploy. Whatever the source says, what ships has none of it. If any ad code
-        # survives the strip the deploy fails rather than publishing ads.
-        # 26 Dec 07:50 (A-14): the guard now fails on executable ad code only. The word "Adsterra" in
-        # privacy.html is the disclosure sentence saying the network was removed, not a tag, and it
-        # failed run 51904516346 while every real tag had already been stripped.
-        run: |
-          python3 - <<'PYG'
-          import pathlib, re, sys
-          MARK = re.compile(r'nap5k|bauval|atOptions|highperformanceformat|adsterra', re.I)
-          SCR = re.compile(r'<script\b[^>]*>(?:(?!</script>).)*?(?:nap5k|bauval|atOptions|adsterra|highperformanceformat)(?:(?!</script>).)*?</script>', re.S | re.I)
-          SRC = re.compile(r'<script\b[^>]*\bsrc="[^"]*(?:nap5k|bauval|adsterra|highperformanceformat)[^"]*"[^>]*>\s*</script>', re.S | re.I)
-          ELEM = re.compile(r'<(div|aside|section)\b[^>]*\bclass="[^"]*\bad-slot\b[^"]*"[^>]*>.*?</\1>[ \t]*\n?', re.S | re.I)
-          LIVE = re.compile(r'<script\b[^>]*\bsrc="[^"]*(?:nap5k|bauval|adsterra|highperformanceformat)[^"]*"'
-                            r'|atOptions\s*=|nap5k\.com|bauval\.org|highperformanceformat\.com', re.I)
-          n = 0
-          for f in pathlib.Path('_site').rglob('*.html'):
-              t = f.read_text(encoding='utf-8', errors='surrogateescape')
-              if not MARK.search(t):
-                  continue
-              b = t
-              for _ in range(3):
-                  t = SCR.sub('', t); t = SRC.sub('', t)
-                  t = ELEM.sub('', t)
-              if t != b:
-                  f.write_text(t, encoding='utf-8', errors='surrogateescape')
-                  n += 1
-          print('stripped %d files in _site' % n)
-          left = []
-          for f in pathlib.Path('_site').rglob('*.html'):
-              m = LIVE.search(f.read_text(encoding='utf-8', errors='surrogateescape'))
-              if m:
-                  left.append((str(f), m.group(0)[:80]))
-          for f, why in left[:10]:
-              print('::error title=ads::still carries ad code: %s -> %s' % (f, why))
-          print('files still carrying executable ad code: %d' % len(left))
-          sys.exit(1 if left else 0)
-          PYG
+      - name: ad-strip-before-publish
+        # 26 Dec (main): the source keeps getting the tags back, so the strip happens after the
+        # build and before the deploy. Whatever the source says, what ships has none of it.
+        run: python3 .github/strip_ads.py _site
 
       - name: Configure Pages
         uses: actions/configure-pages@v5
