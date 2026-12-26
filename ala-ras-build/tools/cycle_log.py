@@ -43,13 +43,16 @@ def main():
     ap.add_argument("--clusters", type=int, default=0)
     ap.add_argument("--domains", type=int, default=0)
     ap.add_argument("--alert-at", type=int, default=3)
+    ap.add_argument("--single-source", action="store_true",
+                    help="النشر كان بنطاق واحد (بار single_source_gate) — بيستهلك السقف اليومي")
     a = ap.parse_args()
 
     published = [] if a.published.strip().lower() in ("none", "", "-") else [
         x.strip() for x in a.published.split(",") if x.strip()]
     row = {"at": dt.datetime.now(CAIRO).isoformat(timespec="seconds"),
            "published": published, "reason": a.reason.strip(),
-           "items": a.items, "clusters": a.clusters, "domains": a.domains}
+           "items": a.items, "clusters": a.clusters, "domains": a.domains,
+           "single_source": bool(a.single_source)}
     os.makedirs(os.path.dirname(LOG), exist_ok=True)
     with open(LOG, "a", encoding="utf-8") as fh:
         fh.write(json.dumps(row, ensure_ascii=False) + "\n")
