@@ -62,6 +62,16 @@ def pages():
     return out
 
 
+def site_root():
+    """جذر الريبو: أقرب أب فيه .git — اللينكات المطلقة بتتحل عليه."""
+    p = os.path.abspath(SITE)
+    while p and p != os.path.dirname(p):
+        if os.path.isdir(os.path.join(p, ".git")):
+            return p
+        p = os.path.dirname(p)
+    return None
+
+
 def read(p):
     return open(p, encoding="utf-8").read()
 
@@ -95,7 +105,19 @@ def audit():
         for href in set(re.findall(r'href="([^"#:]+\.(?:html|xml)|[^"#:]+/)"', html)):
             if href.startswith(("http", "mailto", "//")):
                 continue
-            tgt = os.path.normpath(os.path.join(base, href))
+            if href.startswith("/"):
+                # 2026-12-26: اللينك المطلق بيتحل على جذر الدومين مش على فولدر الموقع.
+                # /properties/ و/go/sub/... موجودين في جذر الريبو وبيتخدموا، والفحص كان
+                # بيعدّهم مكسورين — 216 مشكلة وهمية في تدقيق واحد.
+                root = site_root()
+                if not root:
+                    problems.append(("absolute_link_no_root", rel, href))
+                    continue
+                tgt = os.path.normpath(os.path.join(root, href.lstrip("/")))
+                if href.endswith("/"):
+                    tgt = os.path.join(tgt, "index.html")
+            else:
+                tgt = os.path.normpath(os.path.join(base, href))
             if not os.path.exists(tgt):
                 problems.append(("broken_link", rel, href))
         for src in set(re.findall(r'src="([^":]+\.(?:webp|png|jpg|svg))"', html)):
@@ -196,25 +218,28 @@ def foreign_edits(hours=24):
             tzinfo=timezone.utc)
         msg = c["commit"]["message"].splitlines()[0]
         # كوميت البناء بتاعنا (الـworkflow بيبني ويكتب) مش تعديل خارجي
-        if when < cut or sha in mine or msg.startswith("ala-ras-kol-daqiqa: publish"):
+        # كوميتات دفعتنا بتوقيع الوكيل [agent-…] مش تعديل خارجي (push-log مش في الريبو،
+        # فالسجل المحلي مش موجود في التشغيل ده وكان بيعدّ 35 كوميت بتاعنا خارجي).
+        if (when < cut or sha in mine or msg.startswith("ala-ras-kol-daqiqa: publish")
+                or msg.startswith("[agent-")):
             continue
         out.append(("foreign_edit", sha, msg[:70]))
     return out
 
 
 def fix(stale):
+    """التدقيق بيلاحظ، والبناء هو اللي بيرسم.
+
+    2026-12-26: الدالة دي كانت بتشغّل render.py (الراسم القديم) على الموقع كله. الراسم ده
+    وقع بـIndexError في نص الكتابة، وخلّى index.html صفر بايت — صفحة رئيسية فاضية على وش
+    الدفع. الموقع بقى بيترسم بـgen.py، فالتدقيق ما بيعيدش الرسم بنفسه: بيسمّي الصفحات
+    القديمة، والبناء الجاي (أو build بعد الإصلاح) هو اللي يعيد رسمها.
+    """
     if not stale:
         return False
-    print("  · إعادة رسم %d صفحة بقوالب قديمة" % len(stale))
-    subprocess.run([sys.executable, os.path.join(HERE, "from_editorial.py")], cwd=ROOT,
-                   capture_output=True)
-    r = subprocess.run([sys.executable, os.path.join(HERE, "render.py"), "--site", SITE,
-                        "--content", os.path.join(ROOT, "src", "content.json"), "--force"],
-                       cwd=ROOT, capture_output=True, text=True)
-    if r.returncode != 0:
-        print("  ✗ إعادة الرسم فشلت: " + (r.stderr or "")[-200:])
-        return False
-    return True
+    print("  · %d صفحة قديمة التصميم — البناء (gen.py) هو اللي بيعيد رسمها، التدقيق ما بيرسمش"
+          % len(stale))
+    return False
 
 
 def main():
