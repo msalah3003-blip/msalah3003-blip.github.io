@@ -1,0 +1,82 @@
+#!/usr/bin/env python3
+# -*- coding: utf-8 -*-
+"""Build the root sitemap from the tree, not from the other sitemaps.
+
+main, 2026-12-26 13:38: «خلّي مولّد sitemap.xml يلف على الشجرة الفعلية (find على كل .html تحت
+الجذر، مستثني 404.html والملفات المؤقتة) بدل ما يقرا الخرائط الفرعية.» و«أي خريطة جديدة تتولّد من
+نفس المصدر، مش بإيد.»
+
+The tree is the source. Every tracked .html becomes one URL, `index.html` collapses to its
+directory, 404 and build/template leftovers are dropped. A map from A-16 is merged in when given,
+so nothing it found is lost.
+
+Usage:  python3 .github/gen_sitemap_tree.py [--merge extra.xml] [--out sitemap.xml]
+"""
+import pathlib
+import re
+import subprocess
+import sys
+import xml.etree.ElementTree as ET
+
+SITE = 'https://msalah3003-blip.github.io/'
+LAST_MOD = '2026-12-26'
+SKIP_PARTS = {'.git', '_site', 'node_modules', '__pycache__'}
+SKIP_NAMES = {'404.html', 'all-pages.html'}
+SKIP_PREFIX = (
+    '.github/', 'ala-ras-build/tools/', 'ai-sehha/_src/', 'android/app/src/main/assets/',
+    'empire-app/node_modules/',
+)
+
+
+def tracked_html():
+    out = subprocess.run(['git', 'ls-files', '*.html'], capture_output=True, text=True).stdout.split()
+    for f in out:
+        p = pathlib.PurePosixPath(f)
+        if set(p.parts) & SKIP_PARTS:
+            continue
+        if p.name in SKIP_NAMES:
+            continue
+        if f.startswith(SKIP_PREFIX):
+            continue
+        if re.match(r'^(all-pages-\d+|page-\d+)\.html$', p.name):
+            continue
+        yield f
+
+
+def url_of(f):
+    p = pathlib.PurePosixPath(f)
+    if p.name == 'index.html':
+        d = str(p.parent)
+        return SITE if d == '.' else SITE + d + '/'
+    return SITE + f
+
+
+def main():
+    urls = {}
+    for f in tracked_html():
+        urls[url_of(f)] = LAST_MOD
+
+    merged = 0
+    if '--merge' in sys.argv:
+        extra = sys.argv[sys.argv.index('--merge') + 1]
+        tree = ET.parse(extra)
+        ns = '{http://www.sitemaps.org/schemas/sitemap/0.9}'
+        for e in tree.getroot().iter(ns + 'loc'):
+            u = (e.text or '').strip()
+            if u and u not in urls:
+                urls[u] = LAST_MOD
+                merged += 1
+
+    out = sys.argv[sys.argv.index('--out') + 1] if '--out' in sys.argv else 'sitemap.xml'
+    lines = ['<?xml version="1.0" encoding="UTF-8"?>',
+             '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">']
+    for u in sorted(urls):
+        lines.append('  <url><loc>%s</loc><lastmod>%s</lastmod></url>'
+                     % (u.replace('&', '&amp;').replace('<', '&lt;').replace('>', '&gt;'), urls[u]))
+    lines.append('</urlset>')
+    pathlib.Path(out).write_text('\n'.join(lines) + '\n', encoding='utf-8')
+    print('urls:', len(urls), '| merged from the extra map:', merged, '| written:', out)
+
+
+if __name__ == '__main__':
+    main()
