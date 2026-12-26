@@ -496,7 +496,8 @@ def en_page(site, a, stories, prefix='../'):
     ctx = ''
     if a.get('context'):
         ctx = ('<div class="context"><h4>%s</h4><ul>%s</ul></div>' % (
-            EN_CHROME['context'], ''.join('<li>%s</li>' % esc(c) for c in a['context'])))
+            EN_CHROME['context'], ''.join('<li>%s</li>' % esc(c) for c in
+                                           ([a['context']] if isinstance(a['context'], str) else a['context']))))
     hero = ('<div class="hero"><figure><div class="shot r219"><div class="genplate">'
             '<span class="gmark">ع</span></div></div><figcaption>'
             '<span class="credit">Design panel by the site — not a picture of the event</span>'
