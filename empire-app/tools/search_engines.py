@@ -325,7 +325,16 @@ def sites_list():
         for p in d.get('properties') or []:
             if p.get('url'):
                 names[p['url'].rstrip('/').lower()] = p.get('name') or p.get('slug')
-    txt = ROOT / 'sites.txt'
+    # 2026-12-26 (agent-01MAJH4D3NRZ3RKBCZ0NCK33H4, authorized by main): sites.txt moved out of
+    # the published tree to _src/, and this reader kept looking at the root, so it silently read zero
+    # blogs and the read job's guard failed every run ("only 1 sites read"). Prefer the new path, keep
+    # the old one working, and say so on stderr when neither is there instead of returning one site.
+    txt = ROOT / '_src' / 'sites.txt'
+    if not txt.exists():
+        txt = ROOT / 'sites.txt'
+    if not txt.exists():
+        print('sites_list: no sites.txt at _src/sites.txt or sites.txt - reading the main site only',
+              file=sys.stderr)
     if txt.exists():
         for line in txt.read_text(encoding='utf-8').splitlines():
             u = line.strip()
