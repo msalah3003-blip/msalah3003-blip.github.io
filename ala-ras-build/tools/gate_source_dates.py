@@ -154,6 +154,10 @@ def main():
     for name, missing in bad_side[:10]:
         print("  ~ browser-sidecar ناقص  %-52s ناقص: %s — بيتحسب ناقص نطاق" % (name[:52], ",".join(missing)))
 
+    if checked == 0:
+        print("· البوابة ما فحصتش ولا مصدر — مفيش سجلات في النافذة أو الروابط مش موجودة")
+        return 1
+
     if stale:
         print("بناء مرفوض: مصدر بتاريخ أقدم من نافذة الخبر في ناتج الليلة — التاريخ مش بيتقري بالعين، البوابة بتقراه.")
         return 1

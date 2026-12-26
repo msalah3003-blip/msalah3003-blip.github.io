@@ -222,6 +222,10 @@ def main():
     if args.json:
         print(json.dumps(report, ensure_ascii=False, indent=1))
     print(f"  تقرير: {out}")
+    # صفر مدخلات = فشل (main على #290): بوابة ما فحصتش ولا صفحة مش بوابة نظيفة.
+    if not pages:
+        print("  ✗ البوابة ما فحصتش ولا صفحة — المسار غلط أو الموقع مش مبني")
+        return 1
     return 1 if fails else 0
 
 

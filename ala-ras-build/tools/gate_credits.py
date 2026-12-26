@@ -148,6 +148,26 @@ def main():
           % (examined, checked, cached, len(rows), len(failures)))
     # بوابة ما فحصتش ولا سجل = بوابة بعدّاد صفر وفرع واحد. كانت بتقرا src/editorial (فيه evidence بس)
     # وبتقول «0 مشكلة» كل مرة. أي صفر هنا معناه مسار غلط، مش نظافة.
+    # تغطية صفحة الحقوق (main على #309): سطور credits.html لازم تساوي عدد الصور المرخّصة.
+    # أقل من كده = مصور اسمه مش على الصفحة، وده مش تحذير.
+    try:
+        _cred = json.load(open(os.path.join(ROOT, "..", "ala-ras-kol-daqiqa", "img", "credits.json"), encoding="utf-8"))
+    except Exception:
+        _cred = {}
+    _want = sum(1 for _v in (_cred or {}).values()
+                if (_v.get("license") or "").strip()
+                and "داخلي" not in (_v.get("license") or "")
+                and "لوحة" not in (_v.get("license") or "")
+                and "لوحة" not in (_v.get("credit") or "")
+                and not _v.get("fallback"))
+    _page = os.path.join(ROOT, "..", "ala-ras-kol-daqiqa", "credits.html")
+    _have = 0
+    if os.path.exists(_page):
+        _have = len(re.findall(r'<tr><td><a href=', open(_page, encoding="utf-8").read()))
+    print("  · صفحة الحقوق: %d سطر · المتوقع %d صورة مرخّصة" % (_have, _want))
+    if _want and _have < _want:
+        failures.append(("credits.html", "coverage", "%d سطر مقابل %d صورة" % (_have, _want)))
+
     if not examined:
         print("✗ البوابة ما فحصتش ولا سجل — المسار غلط أو السجلات مش موجودة")
         return 1

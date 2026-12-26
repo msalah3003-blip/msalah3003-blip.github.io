@@ -62,6 +62,9 @@ def main():
         print("  · قيد التوسيع %-44s %4d/%d" % (slug[:44], n, FLOOR))
     for slug, n in fails:
         print("  ✗ تحت الحد %-46s %4d/%d" % (slug[:46], n, FLOOR))
+    if not (rows or fails or pending):
+        print("  ✗ البوابة ما فحصتش ولا سجل — المسار غلط أو السجلات مش موجودة")
+        return 1
     print("  · %d سجل · %d تحت الحد · %d قيد التوسيع"
           % (len(rows), len(fails), len(pending)))
     return 1 if fails else 0

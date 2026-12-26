@@ -2779,6 +2779,68 @@ def cmd_build(args):
         raise SystemExit("بناء مرفوض: صفحة نصية مخدومة مش مطابقة لمصدرها — يا إما المصدر اتعدل "
                          "والصفحة بتتبني من مكان تاني، يا إما فيه مصدرين لنفس الصفحة.")
 
+    # credits.html من المصدر الكامل (2026-12-26، main على #309): الصفحة كانت ١٤ سطر والموقع
+    # فيه ٦٢ صورة بترخيص حر — يعني مصورين اسمهم مش على الصفحة. بتتولّد من img/credits.json كل بناء،
+    # ومفيش تعديل باليد عليها.
+    try:
+        _cr = json.load(open(os.path.join(site_dir, "img", "credits.json"), encoding="utf-8"))
+    except Exception:
+        _cr = {}
+    _rows = []
+    for _slug, _v in sorted((_cr or {}).items()):
+        _lic = (_v.get("license") or "").strip()
+        # اللوحات المصممة داخل التحرير مش صور مرخّصة: بتتعدّ في سطر منفصل، مش في جدول المصورين.
+        if (not _lic or "داخلي" in _lic or "لوحة" in _lic
+                or "لوحة" in (_v.get("credit") or "") or _v.get("fallback")):
+            continue
+        _rows.append((_slug, (_v.get("artist") or "").strip() or "غير مذكور", _lic,
+                      _v.get("page") or "", (_v.get("credit") or "").strip()))
+    _plates = sum(1 for _v in (_cr or {}).values()
+                  if _v.get("fallback") or "لوحة" in (_v.get("license") or "")
+                  or "لوحة" in (_v.get("credit") or ""))
+    if _rows:
+        _by_artist = {}
+        for _r in _rows:
+            _by_artist.setdefault(_r[1], []).append(_r[0])
+        _idx = "".join('<li><strong>%s</strong> — %d صورة</li>' % (esc(_a), len(_sl))
+                       for _a, _sl in sorted(_by_artist.items(), key=lambda x: (-len(x[1]), x[0])))
+        _trs = "".join(
+            '<tr><td><a href="%s/">%s</a></td><td>%s</td><td>%s</td><td>%s</td></tr>'
+            % (esc(_sl), esc(_sl), esc(_a), esc(_l),
+               ('<a href="%s" rel="noopener nofollow">كومنز</a>' % esc(_u)) if _u else "—")
+            for _sl, _a, _l, _u, _c in _rows)
+        _html = """<!DOCTYPE html>
+<html dir="rtl" lang="ar">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>مصادر الصور وحقوقها · %(brand)s</title>
+<meta name="description" content="كل صورة على الموقع بترخيص حر أو تصميم داخلي: المصور، الترخيص، ورابط المصدر. %(n)d صورة من %(a)d مصور.">
+<link rel="canonical" href="%(base)s/credits.html">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main id="main"><div class="wrap">
+<p class="crumbs"><a href="index.html">الرئيسية</a> <span class="sl">›</span> <span>مصادر الصور</span></p>
+<header class="ahead"><span class="kick">حقوق</span><h1>مصادر الصور وحقوقها</h1>
+<p class="dek" style="text-align:right">كل صورة على الموقع إما بترخيص حر (CC أو ملك عام) واسم صاحبها مكتوب، أو تصميم داخلي مكتوب عليه إنه تصميم. الجدول ده بيتولّد من سجل الصور في البناء، مش مكتوب باليد.</p></header>
+<section class="artbody">
+<p><strong>%(n)d صورة بترخيص حر · %(a)d مصور · %(p)d صفحة.</strong> وفي الموقع كذلك <strong>%(pl)d لوحة تصميم داخلي</strong> مكتوب عليها إنها تصميم، ومش داخلة في جدول المصورين.</p>
+<h2>المصورون</h2>
+<ul>%(idx)s</ul>
+<h2>الجدول الكامل</h2>
+<table class="credits"><thead><tr><th>الصفحة</th><th>المصور/المصدر</th><th>الترخيص</th><th>المصدر</th></tr></thead>
+<tbody>%(trs)s</tbody></table>
+<p><a href="about.html">قواعد النشر</a> · <a href="contact.html">تواصل مع التحرير</a></p>
+</section>
+</div></main>
+<footer class="bottom"><div class="wrap"><p><a href="index.html">%(brand)s</a></p></div></footer>
+</body></html>
+""" % {"brand": BRAND, "base": BASE, "n": len(_rows), "a": len(_by_artist),
+       "p": len({r[0] for r in _rows}), "idx": _idx, "trs": _trs, "pl": _plates}
+        open(os.path.join(site_dir, "credits.html"), "w", encoding="utf-8").write(_html)
+        print("credits page: %d صورة · %d مصور · %d صفحة" % (len(_rows), len(_by_artist), len({r[0] for r in _rows})))
+
     # صفحات السحب (2026-12-26، main على #225): أي سجل في editorial-retracted/ بيتحوّل لصفحة تصحيح
     # واضحة: العنوان + سبب السحب + تاريخه، ومفيش متن المقال معروض كأنه تحقيق حي. noindex، ومش في الخريطة.
     # السبب: الحالة اللي كانت مخدومة كانت نص علامة — الهيد متصحح والمتن لسه زي ما هو.
