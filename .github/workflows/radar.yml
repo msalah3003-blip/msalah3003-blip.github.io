@@ -208,7 +208,7 @@ jobs:
           t = datetime.datetime.fromisoformat(d["taken_at"].replace("Z", "+00:00"))
           age_h = (datetime.datetime.now(datetime.timezone.utc) - t).total_seconds() / 3600.0
           print("published snapshot on origin/main %s, %.1f h old" % (d["taken_at"], age_h))
-          if age_h > 8:
-              print("::error title=Radar stale::the published snapshot is %.1f h old (this step fails past 8 h): passes are running but their snapshots are not reaching main" % age_h)
+          if age_h > 3:
+              print("::error title=Radar stale::the published snapshot is %.1f h old (this step fails past 3 h, three hourly passes): passes are running but their snapshots are not reaching main" % age_h)
               sys.exit(1)
           PY
