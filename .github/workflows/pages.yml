@@ -334,6 +334,12 @@ jobs:
       # 2026-12-26 (main): ملفين داخليين كانوا منشورين في الجذر — `sites.txt` و
       # `sites-github-paused.txt` — واحد منهم فيه قرار محمد الداخلي. اتنقلوا لـ`_src/`
       # (مستثنى من الـartifact)، والحارس ده بيمنع رجوعهم.
+      - name: internal links — every section from home, every page from its section
+        # Order: main, 2026-12-26 09:56 (A-04's numbers: 2,501 pages with no internal link,
+        # 9 of 88 sections linked from home, Google zero visits in 7 days). Runs on the artifact
+        # like the ad strip, so a generator that runs later cannot take the links away.
+        run: python3 .github/internal_links.py _site --report
+
       - name: "Guard: no internal notes at the site root"
         run: |
           set -e
