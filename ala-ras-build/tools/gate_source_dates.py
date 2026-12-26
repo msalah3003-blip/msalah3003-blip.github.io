@@ -9,6 +9,11 @@
 القاعدة: أي مصدر بتاريخ أقدم من نافذة الخبر = مرفوض (بيوقف الجولة).
 أي مصدر من غير تاريخ مقروء = صف بيتبلّغ، وبيتحسب ناقص نطاق واحد (يعني لازم يفضل نطاقين متأكدين).
 
+قاعدة القراءة بالمتصفح (main، 2026-12-26): القراءة بالمتصفح ما تتحسبش نطاق إلا لو الـsidecar فيه
+أربع حاجات: الرابط بالظبط، ووقت القراءة، وهاش النص المحفوظ، وتاريخ نشر الصفحة زي ما ظهر عليها
+(بي-لاين ظاهر أو ميتاداتا، مقتبس). لو التاريخ مش موجود، الـsidecar بيقول undated والمصدر بيتحسب
+ناقص نطاق واحد — زي fetch من غير تاريخ بالظبط. الطريق بيتغيّر، مستوى الدليل ما بيتغيّرش.
+
     python3 tools/gate_source_dates.py [--days 3] [--max-records 12] [--timeout 20]
 """
 import argparse, datetime, glob, json, os, re, sys, urllib.request
@@ -126,6 +131,29 @@ def main():
         print("  ~ مستثنى        %-46s %s (%s)" % (slug, d_, why))
     for slug, url, why in undated[:12]:
         print("  ~ undated       %-46s %s" % (slug, why))
+    # قاعدة القراءة بالمتصفح: sidecar لازم يشيل url + read_at + sha1 + published_date
+    ev = os.path.join(HERE, "src", "editorial", "evidence")
+    bad_side, ok_side = [], 0
+    for f in glob.glob(os.path.join(ev, "*.json")):
+        try:
+            j = json.load(open(f, encoding="utf-8"))
+        except Exception:
+            continue
+        if not isinstance(j, dict):
+            continue
+        if "browser" not in str(j.get("method", "")).lower():
+            continue
+        need = ("url", "read_at", "sha1", "published_date")
+        missing = [k for k in need if not j.get(k)]
+        if missing:
+            bad_side.append((os.path.basename(f), missing))
+        else:
+            ok_side += 1
+    print("· قراءات متصفح: %d مكتملة · %d ناقصة (لازم url + read_at + sha1 + published_date)"
+          % (ok_side, len(bad_side)))
+    for name, missing in bad_side[:10]:
+        print("  ~ browser-sidecar ناقص  %-52s ناقص: %s — بيتحسب ناقص نطاق" % (name[:52], ",".join(missing)))
+
     if stale:
         print("بناء مرفوض: مصدر بتاريخ أقدم من نافذة الخبر في ناتج الليلة — التاريخ مش بيتقري بالعين، البوابة بتقراه.")
         return 1
