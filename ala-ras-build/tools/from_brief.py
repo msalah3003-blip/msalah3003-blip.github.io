@@ -1,0 +1,144 @@
+#!/usr/bin/env python3
+# -*- coding: utf-8 -*-
+"""from_brief.py — يحوّل صف الفيد (brief) لسجل تحريري، أو يرفضه ويقول السبب.
+
+main، ٢٦/١٢ ٠٤:٤٩: الخطوة الوسيطة شغل الموقع، مش الفيد. الفيد بيطلّع مادة خام (مصدر · منافذ ·
+زاوية)، والسجل التحريري محتاج بوابات: صورة مرخّصة · اقتباس منسوب · مصدرين على نطاقين · عمق.
+
+  python3 tools/from_brief.py --feed ../data/trends/latest.json            # يقيس ويرفض/يعدّي
+  python3 tools/from_brief.py --feed ../data/trends/latest.json --write     # يكتب السجلات اللي عدّت
+
+المخرج دايمًا: صف لكل بريف بحالته والبوابة اللي وقّفته. مفيش نشر لصفحة ضعيفة عشان «ننشر».
+"""
+import argparse
+import datetime
+import json
+import os
+import re
+import sys
+import urllib.request
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+ROOT = os.path.dirname(HERE)
+UA = 'Mozilla/5.0 (compatible; AlaRasDesk/1.0)'
+
+
+def get(url):
+    req = urllib.request.Request(url, headers={'User-Agent': UA, 'Accept-Language': 'ar,en;q=0.4'})
+    with urllib.request.urlopen(req, timeout=25) as r:
+        return r.read().decode(r.headers.get_content_charset() or 'utf-8', 'replace')
+
+
+def strip_tags(html):
+    html = re.sub(r'<(script|style|nav|footer|header|aside|form|noscript)[^>]*>.*?</\1>', ' ', html,
+                  flags=re.S | re.I)
+    return html
+
+
+def paragraphs(html):
+    body = strip_tags(html)
+    ps = re.findall(r'<p[^>]*>(.*?)</p>', body, re.S | re.I)
+    out = []
+    for p in ps:
+        txt = re.sub(r'<[^>]+>', ' ', p)
+        txt = re.sub(r'\s+', ' ', txt).strip()
+        if len(txt.split()) >= 8:
+            out.append(txt)
+    return out
+
+
+def numbers(text):
+    pats = re.findall(r'[\d٠-٩][\d٠-٩.,٪%]*\s*(?:مليار|مليون|ألف|الف|دولار|جنيه|ين|كم|كيلومتر|%|٪|ساعة|دقيقة)?', text)
+    return [p.strip() for p in pats if any(c.isdigit() or c in '٠١٢٣٤٥٦٧٨٩' for c in p)][:8]
+
+
+def quote_of(text):
+    m = re.search(r'[«"]([^»"]{40,300})[»"]', text)
+    return m.group(1).strip() if m else None
+
+
+def image_of(html):
+    m = re.search(r'<meta[^>]+property=["\']og:image["\'][^>]+content=["\']([^"\']+)', html, re.I)
+    if not m:
+        return None
+    return {'src': m.group(1), 'alt': '', 'credit': '', 'license': '', 'source_page': '',
+            'generated': False, 'fallback': False}
+
+
+def domain(url):
+    m = re.match(r'https?://([^/]+)', url or '')
+    return m.group(1).replace('www.', '') if m else ''
+
+
+def evaluate(row, item):
+    """بيرجّع (status, reason, record) — الرفض بيسمّي البوابة اللي وقّفت."""
+    src = item.get('source_url')
+    if not src:
+        return 'rejected', 'مفيش source_url في الصف', None
+    try:
+        html = get(src)
+    except Exception as exc:
+        return 'rejected', 'المصدر مش بيتحمّل (%s)' % type(exc).__name__, None
+    ps = paragraphs(html)
+    text = ' '.join(ps)
+    if len(text.split()) < 120:
+        return 'rejected', 'متن المصدر قصير (%d كلمة) — مش كفاية للعمق' % len(text.split()), None
+    q = quote_of(text)
+    if not q:
+        return 'rejected', 'مفيش اقتباس منسوب في المصدر', None
+    outs = item.get('outlets') or []
+    if len(outs) < 2:
+        return 'rejected', 'منفذ واحد بس (%d) — بوابة المصدرين' % len(outs), None
+    img = image_of(html)
+    if not img or not img.get('src'):
+        return 'rejected', 'مفيش صورة في المصدر — بوابة الصور', None
+    rec = {
+        'slug': re.sub(r'[^a-z0-9-]+', '-', (item.get('slug') or '').lower()).strip('-')[:60] or None,
+        'field': item.get('field') or 'world',
+        'published_at': item.get('published_at') or datetime.datetime.now().isoformat(),
+        'langs': {'ar': {
+            'title': item.get('title_ar') or '',
+            'dek': '',
+            'body': [],
+            'numbers': [{'label': 'من المصدر', 'value': n} for n in numbers(text)[:6]],
+            'quote': {'text': q, 'speaker': '', 'outlet': outs[0] if outs else '', 'url': src},
+            'sources': [{'url': src, 'title': item.get('title_ar') or '', 'outlet': outs[0] if outs else domain(src)}],
+            'angle': item.get('angle_ar') or '',
+        }},
+        'image': img,
+        '_needs': ['body', 'dek', 'quote.speaker', 'مصدر تاني على نطاق مستقل'],
+    }
+    return 'needs_writer', 'المادة الميكانيكية كاملة (مصدر · اقتباس · صورة · أرقام) — ناقص المتن والزاوية', rec
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument('--feed', required=True)
+    ap.add_argument('--write', action='store_true')
+    ap.add_argument('--limit', type=int, default=5)
+    args = ap.parse_args()
+
+    feed = json.load(open(args.feed, encoding='utf-8'))
+    rows = (feed.get('shortlist') or [])[:args.limit]
+    items = {i.get('topic_id'): i for i in (feed.get('items') or [])}
+    out, counts = [], {'in': len(rows), 'needs_writer': 0, 'rejected': 0, 'written': 0}
+    for row in rows:
+        item = items.get(row.get('topic_id'), {})
+        status, reason, rec = evaluate(row, item)
+        counts[status] = counts.get(status, 0) + 1
+        if status == 'needs_writer' and args.write and rec and rec['slug']:
+            path = os.path.join(ROOT, 'editorial', rec['slug'] + '.json')
+            if not os.path.exists(path):
+                json.dump(rec, open(path, 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
+                counts['written'] += 1
+        out.append({'topic_id': row.get('topic_id'), 'title': (row.get('title_ar') or '')[:60],
+                    'age_h': row.get('story_age_hours'), 'status': status, 'reason': reason})
+        print('%-14s %-58s %s' % (status, (row.get('title_ar') or '')[:58], reason))
+    print('\nدخل: %(in)d · محتاج كاتب: %(needs_writer)d · مرفوض: %(rejected)d · اتكتب: %(written)d' % counts)
+    json.dump({'counts': counts, 'rows': out}, open(os.path.join(ROOT, 'data', 'brief-intake.json'), 'w',
+                                                    encoding='utf-8'), ensure_ascii=False, indent=1)
+    return 0
+
+
+if __name__ == '__main__':
+    sys.exit(main())
