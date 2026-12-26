@@ -575,6 +575,12 @@ SOURCE_TIMEOUT = float(os.environ.get("FEED_SOURCE_TIMEOUT") or 8)
 SOURCE_WORKERS = int(os.environ.get("FEED_SOURCE_WORKERS") or 8)
 SOURCE_FETCH_MAX = int(os.environ.get("FEED_SOURCE_FETCH_MAX") or 60)
 SOURCE_MIN_WORDS = int(os.environ.get("FEED_SOURCE_MIN_WORDS") or 80)
+# main, 26 Dec: no brief without numbers. A source that states fewer than this many figures cannot
+# support the page the site gate demands, so the brief is dropped and the row leaves the shortlist -
+# three clean rows beat nine empty ones.
+BRIEF_MIN_NUMBERS = int(os.environ.get("FEED_BRIEF_MIN_NUMBERS") or 2)
+BROWSER_UA = ("Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) "
+              "Chrome/120.0 Safari/537.36")
 
 # 26 Dec, main on the speed numbers: a 50-hour-old story is not a trend, it is an archive row taking a
 # fresh row's place, and it is what holds the p90 at 2,993 minutes. A row older than this many hours never
@@ -663,6 +669,23 @@ def brief_from_html(raw, url=None):
             "sections": list(BRIEF_SECTIONS)}
 
 
+def brief_with_retry(url, tries=2):
+    """The source brief, retried once with a browser user agent before it is called a failure.
+
+    A block is not always the site refusing us: some publishers answer the plain agent with 403 and the
+    browser one with the article. Measured 26 Dec on gate.ahram.org.eg: 403 for all three agents tried,
+    so the retry is cheap insurance rather than a fix - a source that refuses every agent still ends as
+    an error on the row, and the row is then dropped for having no numbers.
+    """
+    last = None
+    for i in range(tries):
+        b = brief_from_page(url, ua=(None if i == 0 else BROWSER_UA))
+        if not b.get("error"):
+            return b
+        last = b
+    return last or {"source_url": url, "error": "no attempt made"}
+
+
 def source_host(url):
     """The domain a URL sits on, without www - the unit a two-domain check counts in."""
     m = re.match(r"https?://([^/]+)", (url or "").strip())
@@ -741,11 +764,13 @@ def latency_minutes(event, fetched):
     return round(m, 1) if m >= 0 else None
 
 
-def brief_from_page(url, timeout=None):
+def brief_from_page(url, timeout=None, ua=None):
     """brief_from_html over one source page, or a named failure - never an exception."""
     timeout = BRIEF_TIMEOUT if timeout is None else timeout
     try:
-        req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0 (trend-engine brief)"})
+        req = urllib.request.Request(url, headers={"User-Agent": ua or "Mozilla/5.0 (trend-engine brief)",
+                                                   "Accept": "text/html,application/xhtml+xml",
+                                                   "Accept-Language": "ar,en;q=0.8"})
         with urllib.request.urlopen(req, timeout=timeout) as r:
             raw = r.read(400000).decode("utf-8", "replace")
     except Exception as e:
@@ -1219,6 +1244,7 @@ def enrich(payload):
             "source_url": it.get("source_url"),
             "story_age_hours": age,
             "topic_prev": it.get("topic_prev"),
+            "source_ok": it.get("source_verdict") == "loaded",
             "why": "%s outlets, %s old, property %s, fit %s" % (
                 it.get("outlet_count"),
                 ("%.1f h" % age) if isinstance(age, (int, float)) else "date unknown",
@@ -1229,7 +1255,10 @@ def enrich(payload):
     # that routes to a car-maintenance blog scores 70 while the AI and ocean rows score 90 and 85. So the
     # shortlist is ordered by fit, not by the engine score, and the weakest matches fall out of the five
     # slots instead of a hand-set threshold deciding it.
-    eligible.sort(key=lambda r: (-(r.get("fit_score") or 0), -(float(r.get("score") or 0))))
+    # A row whose source answered is worth more than a row whose source refused us: the brief has to come
+    # from the page, and a row that cannot produce one is dropped below anyway.
+    eligible.sort(key=lambda r: (0 if r.get("source_ok") else 1,
+                                 -(r.get("fit_score") or 0), -(float(r.get("score") or 0))))
     # 26 Dec, main on the 19:18Z shortlist: a crime blotter routed to a car-maintenance blog and a
     # Christmas greeting routed to structural engineering both made the five at fit 70. Three strong
     # rows beat five with two weak ones, so a row has to reach the fit floor to be shown at all, and a
@@ -1240,12 +1269,18 @@ def enrich(payload):
     # A row held under the floor is recorded rather than dropped silently: a story that is ready, fresh
     # and has a property but no property good enough is a routing fact worth seeing, not a row to hide.
     # Each shown row gets its brief, from its own source, with a hard timeout and no way to raise.
+    dropped_no_brief = []
+    kept_rows = []
     for row in shortlist:
         url = row.get("source_url")
         if not url:
-            row["brief"] = {"error": "no source url on the row"}
+            dropped_no_brief.append({"title_ar": row.get("title_ar"), "reason": "no source url"})
             continue
-        b = brief_from_page(url)
+        b = brief_with_retry(url)
+        if len(b.get("numbers") or []) < BRIEF_MIN_NUMBERS:
+            dropped_no_brief.append({"title_ar": row.get("title_ar"),
+                                     "reason": b.get("error") or ("%d numbers" % len(b.get("numbers") or []))})
+            continue
         # The line that says why this row is on the list at all: how many outlets carried it, how old
         # it is, and the property it fits with its score. Every part is a fact the feed already holds -
         # it is a placement line, not an editorial angle, and it is labelled as one.
@@ -1258,6 +1293,8 @@ def enrich(payload):
         # The line that gives a returning reader somewhere to go: the earlier page on this subject.
         b["topic_prev"] = row.get("topic_prev")
         row["brief"] = b
+        kept_rows.append(row)
+    shortlist = kept_rows
     below_fit = [{"title_ar": r.get("title_ar"), "property": r.get("property"),
                   "fit_score": r.get("fit_score"), "field": r.get("field")}
                  for r in eligible if (r.get("fit_score") or 0) < SHORTLIST_MIN_FIT]
@@ -1377,6 +1414,9 @@ def enrich(payload):
                       "with_topic_link": sum(1 for r in shortlist if r.get("topic_prev")),
                       "max_age_hours": SHORTLIST_MAX_AGE_HOURS,
                       "skipped_old": len(skipped_old),
+                      "min_numbers": BRIEF_MIN_NUMBERS,
+                      "dropped_no_brief": len(dropped_no_brief),
+                      "dropped_no_brief_sample": dropped_no_brief[:5],
                       "skipped_old_sample": skipped_old[:5],
                       "min_fit": SHORTLIST_MIN_FIT,
                       "below_fit_floor": len(below_fit),
