@@ -14,7 +14,7 @@ import sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SKIP = {"ala-ras-kol-daqiqa", "empire-app", "coordination", "sections", "thiqa",
-        "ala-ras-build", "data", "results", "transfers", "sitemaps", "assets", "og", "go"}
+        "ala-ras-build", "data", "results", "transfers", "sitemaps", "assets", "og", "go", "ci", ".github", "."}
 
 ADSENSE = re.compile(r"assets/adsense\.js|adsbygoogle", re.I)
 THIRD = re.compile(r"atOptions|nap5k\.com|bauval\.org")
