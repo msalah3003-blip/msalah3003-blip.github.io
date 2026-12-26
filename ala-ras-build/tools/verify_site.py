@@ -115,10 +115,17 @@ def check_local(site):
     problems, warnings = [], []
     pages = pages_of(site)
     root = pages_root_of(site)
+    skipped = []
     for rel in pages:
         path = os.path.join(site, rel)
         html = open(path, encoding="utf-8").read()
         soup = BeautifulSoup(html, "html.parser")
+        # 2026-12-26: صفحة noindex معلنة مش محتوى قارئ، فمش بتتحاسب على h1 ولا طول المتن —
+        # نفس القاعدة اللي gate_sitemap وcheck_seo وgate_page_blocks بتمشي عليها، وبتتطبع بالاسم.
+        _rob = soup.find("meta", attrs={"name": "robots"})
+        if _rob and "noindex" in (_rob.get("content") or "").lower():
+            skipped.append(rel)
+            continue
         if not soup.title or not soup.title.get_text(strip=True):
             problems.append(f"{rel}: مفيش title")
         if len(soup.find_all("h1")) != 1:
@@ -164,6 +171,8 @@ def check_local(site):
                 target = os.path.join(target, "index.html")
             if not os.path.exists(target):
                 problems.append(f"{rel}: لينك داخلي مكسور ({href})")
+    if skipped:
+        print("· %d صفحة noindex اتخطت (مش محتوى قارئ): %s" % (len(skipped), ", ".join(skipped)))
     return problems, warnings, pages
 
 
