@@ -15,6 +15,11 @@ ALIASES = {
     "waraqatnahw": "waraqat_nahw",
     "efhamelkora": "efham",
     "behaviorlabar": "behaviorlab_ar",
+    # 26 Dec 14:34: A-02's pinned-comment experiment needs its own counter per channel, so the
+    # experiment pages carry a -cm suffix and the same channel handle behind it.
+    "tarikhhikaya-cm": "TarikhHikaya",
+    "architectureengineer-cm": "ArchitectureEngineer",
+    "alqeedah-cm": "AlAqeedahBilDalil",
 }
 bad = 0
 if not os.path.isdir(base):
