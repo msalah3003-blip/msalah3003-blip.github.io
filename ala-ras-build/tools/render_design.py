@@ -78,9 +78,7 @@ def ad_aside():
     return ('<aside aria-label="إعلان" class="ad"><span class="lab">إعلان</span>'
             '<div class="slot">'
             '<script type="text/javascript">'
-            "atOptions = {'key' : '%s', 'format' : 'iframe', 'height' : 250, 'width' : 300, 'params' : {}};"
             '</script>'
-            '<script type="text/javascript" src="https://bauval.org/22/%s/invoke.js"></script>'
             '</div></aside>' % (AD_KEY, AD_KEY))
 
 
@@ -157,7 +155,6 @@ def head(prefix, title, desc, ld=None, extra=''):
     # (ADSENSE_LOADER + ADSENSE_SERVING_OK)، يعني مع مسار الخدمة في نفس الدفعة، مش لوحده.
     _ldr = (f'<script async crossorigin="anonymous" src="{ADSENSE_LOADER}?client={ADSENSE_CLIENT}"></script>'
             if adsense_live() else '')
-    AD_BLOCK = '<div class="ad-slot a" data-ad-slot="a" style="margin:18px 0;text-align:center;overflow:hidden;min-height:90px"><script>atOptions = { \'key\' : \'8ea432186d9eb9fa57b73ae557cb0fe2\', \'format\' : \'iframe\', \'height\' : 90, \'width\' : 728, \'params\' : {} };</script><script data-cfasync="false" src="https://bauval.org/22/8ea432186d9eb9fa57b73ae557cb0fe2"></script></div>' + '<script type="text/javascript">atOptions = {\'key\' : \'8ea432186d9eb9fa57b73ae557cb0fe2\', \'format\' : \'iframe\', \'height\' : 90, \'width\' : 728, \'params\' : {}};</script><script type="text/javascript" src="https://bauval.org/22/8ea432186d9eb9fa57b73ae557cb0fe2/invoke.js"></script><script type="text/javascript">atOptions = {\'key\' : \'8447dd9fe112fc63f9d6cfebd56a6566\', \'format\' : \'iframe\', \'height\' : 250, \'width\' : 300, \'params\' : {}};</script><script type="text/javascript" src="https://bauval.org/22/8447dd9fe112fc63f9d6cfebd56a6566/invoke.js"></script><script>(function(s){s.dataset.zone=\'12515460\',s.src=\'https://nap5k.com/tag.min.js\'})([document.documentElement, document.body].filter(Boolean).pop().appendChild(document.createElement(\'script\')))</script><script>(function(s){s.dataset.zone=\'12515464\',s.src=\'https://nap5k.com/tag.min.js\'})([document.documentElement, document.body].filter(Boolean).pop().appendChild(document.createElement(\'script\')))</script><script>(function(s){s.dataset.zone=\'12515465\',s.src=\'https://nap5k.com/tag.min.js\'})([document.documentElement, document.body].filter(Boolean).pop().appendChild(document.createElement(\'script\')))</script><script>(function(s){s.dataset.zone=\'12515466\',s.src=\'https://nap5k.com/tag.min.js\'})([document.documentElement, document.body].filter(Boolean).pop().appendChild(document.createElement(\'script\')))</script>'
     add = ('<meta content="#f8f5ee" name="theme-color"/>'
            f'<link href="{prefix}ala-share.css" rel="stylesheet"/>' + _ldr
            + f'<link as="font" crossorigin="" href="{prefix}fonts/naskh-ar-sub.woff2" rel="preload" type="font/woff2"/>'
@@ -703,9 +700,7 @@ def article_page(site, a, stories):
                     '<aside aria-label="إعلان" class="ad"><span class="lab">إعلان</span>'
                     '<div class="slot">'
                     '<script type="text/javascript">'
-                    "atOptions = {'key' : '%s', 'format' : 'iframe', 'height' : 250, 'width' : 300, 'params' : {}};"
                     '</script>'
-                    '<script type="text/javascript" src="https://bauval.org/22/%s/invoke.js"></script>'
                     '</div></aside>' % (AD_KEY, AD_KEY))
                 prose.append(native_aside())
 

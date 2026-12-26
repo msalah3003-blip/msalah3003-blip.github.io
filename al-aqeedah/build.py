@@ -23,19 +23,14 @@ ALL = "https://msalah3003-blip.github.io/book/all-channels.html"
 
 ZONES = ['12515471', '12515472', '12515473', '12515477']
 MONETAG_HEAD = "".join(
-    "<script>(function(s){s.dataset.zone='%s',s.src='https://nap5k.com/tag.min.js'})"
     "([document.documentElement, document.body].filter(Boolean).pop().appendChild(document.createElement('script')))</script>" % z
     for z in ZONES)
 
 def ad_banner():
-    return ('<div class="ad"><script>atOptions = { \'key\' : \'8ea432186d9eb9fa57b73ae557cb0fe2\', '
             '\'format\' : \'iframe\', \'height\' : 90, \'width\' : 728, \'params\' : {} };</script>'
-            '<script data-cfasync="false" src="https://bauval.org/22/8ea432186d9eb9fa57b73ae557cb0fe2"></script></div>')
 
 def ad_box():
-    return ('<div class="ad tall"><script>atOptions = { \'key\' : \'8447dd9fe112fc63f9d6cfebd56a6566\', '
             '\'format\' : \'iframe\', \'height\' : 250, \'width\' : 300, \'params\' : {} };</script>'
-            '<script data-cfasync="false" src="https://bauval.org/22/8447dd9fe112fc63f9d6cfebd56a6566"></script></div>')
 
 STAR_SVG = ('<svg class="star" viewBox="0 0 100 100" aria-hidden="true">'
             '<defs><linearGradient id="g1" x1="0" y1="0" x2="1" y2="1">'
