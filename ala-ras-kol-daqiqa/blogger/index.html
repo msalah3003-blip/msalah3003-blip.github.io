@@ -1,0 +1,138 @@
+<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,follow"><title>تصميم الموقع على بلوجر — الملف والخطوات ولينكات البوستات</title><link rel="stylesheet" href="blogger-override.css"><style>.wrap{max-width:820px;margin:0 auto;padding:24px}h1{font-size:1.7rem}h2{font-size:1.25rem;margin-top:2rem}h3{font-size:1.05rem;margin-top:1.6rem}code{font-size:.9em}ul{padding-inline-start:1.4em}</style></head><body><div class="wrap"><p style="font-family:system-ui;font-size:13px;color:#7b7266">A-14 · ٢٦ ديسمبر ٢٠٢٦ · صفحة تسليم لـA-10</p><h2>تصميم الموقع على بلوجر — ملف واحد + خطوات اللصق</h2>
+
+<p>A-14 · 2026-12-26 · لأمر محمد: الموقع والمدونة نفس التصميم، ويغذّوا بعض.</p>
+
+<h3>١) الملف</h3>
+
+<p><code style="background:#e9e2d3;border-radius:4px;padding:1px 5px">https://msalah3003-blip.github.io/ala-ras-kol-daqiqa/blogger/blogger-override.css</code></p>
+
+<p>نفس نظام تصميم الموقع بالحرف: نفس المتغيّرات (<code style="background:#e9e2d3;border-radius:4px;padding:1px 5px">--paper:#f8f5ee</code> · <code style="background:#e9e2d3;border-radius:4px;padding:1px 5px">--ink:#12100c</code> · <code style="background:#e9e2d3;border-radius:4px;padding:1px 5px">--accent:#9c1d15</code> · <code style="background:#e9e2d3;border-radius:4px;padding:1px 5px">--dark-2:#1e1a14</code>)، نفس الخطوط (Amiri للعناوين، Naskh للنص، ui للتفاصيل)، نفس الكروت والهيدر والفوتر.</p>
+
+<p>الخطوط بتتحمّل من الموقع نفسه بروابط مطلقة (متأكد منها ٢٠٠: Amiri ٤٠٬٢٦٠ بايت، Naskh ٢١٬١٣٦ بايت)، فمش محتاج ترفع أي ملف على بلوجر.</p>
+
+<h3>٢) اللصق — خطوتين</h3>
+
+<p>1. بلوجر → **المظهر (Theme)** → **تخصيص (Customize)** → **متقدّم (Advanced)** → **إضافة CSS (Add CSS)**.</p>
+<p>2. الصق محتوى الملف كله → **حفظ**.</p>
+
+<p>لو الثيم مش بيفتح Add CSS: **المظهر → تعديل HTML**، ودوّر على <code style="background:#e9e2d3;border-radius:4px;padding:1px 5px">&lt;/b:skin&gt;</code> والصق قبله:</p>
+
+<pre style="background:#f1ece1;border:1px solid #ded5c4;border-radius:10px;padding:12px;overflow:auto;direction:ltr;text-align:left"><code>&lt;style&gt;/* محتوى blogger-override.css */&lt;/style&gt;</code></pre>
+
+<h3>٣) حاجتين مش CSS — تظبيط في الثيم نفسه</h3>
+
+<ul><li>**الاتجاه:** المدونة عربية → `Direction: Right to left` في إعدادات الثيم، وإلا الهيدر والفوتر هيطلعوا شمال.</li>
+<li>**العرض:** سيب أقصى عرض للصفحة **1240px** (نفس `--max` في الموقع) وشيل صورة خلفية الثيم لو موجودة.</li>
+</ul>
+<h3>٤) اللي الملف بيعمله</h3>
+
+<ul><li>الهيدر: اسم المدونة بخط Amiri كبير + خط فاصل أسود + وصف صغير رمادي.</li>
+<li>شريط الصفحات: خلفية ورقية شبه شفافة، خط ui ١٣٫٥px، خط أحمر تحت اللينك عند المرور.</li>
+<li>كل بوست **كارت**: خلفية `#f1ece1`، حدود `#ded5c4`، ركن ١٤px، وحركة ٢px لفوق عند المرور.</li>
+<li>النص: ١٩px / ١٫٩٥، لينكات حمراء بخط تحت، اقتباس بخلفية وردية وحد أحمر ٤px.</li>
+<li>الفوتر: `#1e1a14` بنص `rgba(233,226,213,.72)` وعناوين ١١px — نفس فوتر الموقع.</li>
+<li>صندوق اللينك المشترك `.ala-readon` (المستخدم في `blog-posts-crosslink.md`).</li>
+</ul>
+<h3>٥) الربط في الاتجاهين</h3>
+
+<ul><li>**موقع → مدونة:** الـcanonical في ١٥ صفحة بيشاور على البوست (شغّال وقت البناء في `apply_canonical.py`)، وكمان اللينك الظاهر `.ala-readon` بيتحطّ في نفس الصفحات أوتوماتيك في `blog_crosslink.py`.</li>
+<li>**مدونة → موقع:** اللصق في `blog-posts-crosslink.md` — سطر HTML جاهز لكل بوست من الـ١٥.</li>
+<li>**قاعدة:** الـcanonical في اتجاه واحد بس. متضيفش canonical من المدونة للموقع.</li>
+</ul><hr><h2>لينك الاتجاه التاني: كل بوست على المدونة → مقاله على الموقع</h2>
+
+<p>A-14 · 2026-12-26 · المصدر: <code style="background:#e9e2d3;border-radius:4px;padding:1px 5px">.github/canonical_map.json</code> (15 زوج متحقق منهم، coordination#741)</p>
+
+<p>**القاعدة:** الـcanonical في اتجاه واحد بس — الصفحة على الموقع بتشاور على المدونة (مطبّق وقت البناء). متضيفش canonical من المدونة للموقع. اللي بتضيفه هنا لينك ظاهر للقارئ في آخر البوست.</p>
+
+<p>**الصق في آخر كل بوست (وضع HTML في بلوجر):**</p>
+
+<h4>فارق فوز واحد في 112 مباراة.. لكن النصر ماغلبش الأهلي في نهائي من 1976</h4>
+
+<p>بوست: https://ala-ras-kol-daqiqa.blogspot.com/2026/12/112-1976.html</p>
+
+<pre style="background:#f1ece1;border:1px solid #ded5c4;border-radius:10px;padding:12px;overflow:auto;direction:ltr;text-align:left"><code>&lt;p class=&quot;ala-readon&quot; style=&quot;margin:22px 0 6px;padding:14px 16px;border:1px solid #c9bea9;border-right:4px solid #9c1d15;border-radius:10px;background:#f1ece1;font-size:14px;line-height:1.8&quot;&gt;النسخة الكاملة على الموقع، بمصادرها وأرقامها: &lt;a href=&quot;https://msalah3003-blip.github.io/ala-ras-kol-daqiqa/ahli-nassr-super-cup-final-1976-record/&quot; style=&quot;color:#9c1d15;font-weight:700;text-decoration:none&quot;&gt;فارق فوز واحد في 112 مباراة.. لكن النصر ماغلبش الأهلي في نهائي من 1976&lt;/a&gt;&lt;span style=&quot;display:block;font-size:11.5px;color:#7b7266;margin-top:4px&quot;&gt;على رأس كل دقيقة — صفحة لكل حدث يستاهل.&lt;/span&gt;&lt;/p&gt;</code></pre>
+
+<h4>رمد إمبابة بيفحص الجلوكوما واعتلال الشبكية بالذكاء الاصطناعي.. والرقم لسه غايب</h4>
+
+<p>بوست: https://ala-ras-kol-daqiqa.blogspot.com/2026/12/blog-post_24.html</p>
+
+<pre style="background:#f1ece1;border:1px solid #ded5c4;border-radius:10px;padding:12px;overflow:auto;direction:ltr;text-align:left"><code>&lt;p class=&quot;ala-readon&quot; style=&quot;margin:22px 0 6px;padding:14px 16px;border:1px solid #c9bea9;border-right:4px solid #9c1d15;border-radius:10px;background:#f1ece1;font-size:14px;line-height:1.8&quot;&gt;النسخة الكاملة على الموقع، بمصادرها وأرقامها: &lt;a href=&quot;https://msalah3003-blip.github.io/ala-ras-kol-daqiqa/ai-eye-screening-embaba/&quot; style=&quot;color:#9c1d15;font-weight:700;text-decoration:none&quot;&gt;رمد إمبابة بيفحص الجلوكوما واعتلال الشبكية بالذكاء الاصطناعي.. والرقم لسه غايب&lt;/a&gt;&lt;span style=&quot;display:block;font-size:11.5px;color:#7b7266;margin-top:4px&quot;&gt;على رأس كل دقيقة — صفحة لكل حدث يستاهل.&lt;/span&gt;&lt;/p&gt;</code></pre>
+
+<h4>270 مليار دولار في سنة: السوق بيدفع في أجهزة المختبرات مش في الأدوية</h4>
+
+<p>بوست: https://ala-ras-kol-daqiqa.blogspot.com/2026/12/270.html</p>
+
+<pre style="background:#f1ece1;border:1px solid #ded5c4;border-radius:10px;padding:12px;overflow:auto;direction:ltr;text-align:left"><code>&lt;p class=&quot;ala-readon&quot; style=&quot;margin:22px 0 6px;padding:14px 16px;border:1px solid #c9bea9;border-right:4px solid #9c1d15;border-radius:10px;background:#f1ece1;font-size:14px;line-height:1.8&quot;&gt;النسخة الكاملة على الموقع، بمصادرها وأرقامها: &lt;a href=&quot;https://msalah3003-blip.github.io/ala-ras-kol-daqiqa/ai-lab-equipment-270bn-biotech-value/&quot; style=&quot;color:#9c1d15;font-weight:700;text-decoration:none&quot;&gt;270 مليار دولار في سنة: السوق بيدفع في أجهزة المختبرات مش في الأدوية&lt;/a&gt;&lt;span style=&quot;display:block;font-size:11.5px;color:#7b7266;margin-top:4px&quot;&gt;على رأس كل دقيقة — صفحة لكل حدث يستاهل.&lt;/span&gt;&lt;/p&gt;</code></pre>
+
+<h4>وكيل الأزهر يحذّر من «شاشات لا نعرف مصادرها» ويضع الخريجين في مقدمة المواجهة</h4>
+
+<p>بوست: https://ala-ras-kol-daqiqa.blogspot.com/2026/12/blog-post_524.html</p>
+
+<pre style="background:#f1ece1;border:1px solid #ded5c4;border-radius:10px;padding:12px;overflow:auto;direction:ltr;text-align:left"><code>&lt;p class=&quot;ala-readon&quot; style=&quot;margin:22px 0 6px;padding:14px 16px;border:1px solid #c9bea9;border-right:4px solid #9c1d15;border-radius:10px;background:#f1ece1;font-size:14px;line-height:1.8&quot;&gt;النسخة الكاملة على الموقع، بمصادرها وأرقامها: &lt;a href=&quot;https://msalah3003-blip.github.io/ala-ras-kol-daqiqa/azhar-west-africa-conference-platforms-graduates/&quot; style=&quot;color:#9c1d15;font-weight:700;text-decoration:none&quot;&gt;وكيل الأزهر يحذّر من «شاشات لا نعرف مصادرها» ويضع الخريجين في مقدمة المواجهة&lt;/a&gt;&lt;span style=&quot;display:block;font-size:11.5px;color:#7b7266;margin-top:4px&quot;&gt;على رأس كل دقيقة — صفحة لكل حدث يستاهل.&lt;/span&gt;&lt;/p&gt;</code></pre>
+
+<h4>المؤشر فوق 50,800 نقطة.. وقيمة التداولات ربع ما كانت في أغسطس</h4>
+
+<p>بوست: https://ala-ras-kol-daqiqa.blogspot.com/2026/12/50800.html</p>
+
+<pre style="background:#f1ece1;border:1px solid #ded5c4;border-radius:10px;padding:12px;overflow:auto;direction:ltr;text-align:left"><code>&lt;p class=&quot;ala-readon&quot; style=&quot;margin:22px 0 6px;padding:14px 16px;border:1px solid #c9bea9;border-right:4px solid #9c1d15;border-radius:10px;background:#f1ece1;font-size:14px;line-height:1.8&quot;&gt;النسخة الكاملة على الموقع، بمصادرها وأرقامها: &lt;a href=&quot;https://msalah3003-blip.github.io/ala-ras-kol-daqiqa/egx30-record-turnover-quarter-august/&quot; style=&quot;color:#9c1d15;font-weight:700;text-decoration:none&quot;&gt;المؤشر فوق 50,800 نقطة.. وقيمة التداولات ربع ما كانت في أغسطس&lt;/a&gt;&lt;span style=&quot;display:block;font-size:11.5px;color:#7b7266;margin-top:4px&quot;&gt;على رأس كل دقيقة — صفحة لكل حدث يستاهل.&lt;/span&gt;&lt;/p&gt;</code></pre>
+
+<h4>3.79 مليار دولار في يوم واحد.. GTA 6 أكبر إطلاق في التاريخ والبورصة ما اتحركتش</h4>
+
+<p>بوست: https://ala-ras-kol-daqiqa.blogspot.com/2026/12/379-gta-6.html</p>
+
+<pre style="background:#f1ece1;border:1px solid #ded5c4;border-radius:10px;padding:12px;overflow:auto;direction:ltr;text-align:left"><code>&lt;p class=&quot;ala-readon&quot; style=&quot;margin:22px 0 6px;padding:14px 16px;border:1px solid #c9bea9;border-right:4px solid #9c1d15;border-radius:10px;background:#f1ece1;font-size:14px;line-height:1.8&quot;&gt;النسخة الكاملة على الموقع، بمصادرها وأرقامها: &lt;a href=&quot;https://msalah3003-blip.github.io/ala-ras-kol-daqiqa/gta6-record-launch-stock-muted/&quot; style=&quot;color:#9c1d15;font-weight:700;text-decoration:none&quot;&gt;3.79 مليار دولار في يوم واحد.. GTA 6 أكبر إطلاق في التاريخ والبورصة ما اتحركتش&lt;/a&gt;&lt;span style=&quot;display:block;font-size:11.5px;color:#7b7266;margin-top:4px&quot;&gt;على رأس كل دقيقة — صفحة لكل حدث يستاهل.&lt;/span&gt;&lt;/p&gt;</code></pre>
+
+<h4>«حزب الله» يوقف تحركاته يومي العيد.. وملف المتفجرات لسه مفتوح</h4>
+
+<p>بوست: https://ala-ras-kol-daqiqa.blogspot.com/2026/12/blog-post_204.html</p>
+
+<pre style="background:#f1ece1;border:1px solid #ded5c4;border-radius:10px;padding:12px;overflow:auto;direction:ltr;text-align:left"><code>&lt;p class=&quot;ala-readon&quot; style=&quot;margin:22px 0 6px;padding:14px 16px;border:1px solid #c9bea9;border-right:4px solid #9c1d15;border-radius:10px;background:#f1ece1;font-size:14px;line-height:1.8&quot;&gt;النسخة الكاملة على الموقع، بمصادرها وأرقامها: &lt;a href=&quot;https://msalah3003-blip.github.io/ala-ras-kol-daqiqa/hezbollah-suspends-street-protests-christmas/&quot; style=&quot;color:#9c1d15;font-weight:700;text-decoration:none&quot;&gt;«حزب الله» يوقف تحركاته يومي العيد.. وملف المتفجرات لسه مفتوح&lt;/a&gt;&lt;span style=&quot;display:block;font-size:11.5px;color:#7b7266;margin-top:4px&quot;&gt;على رأس كل دقيقة — صفحة لكل حدث يستاهل.&lt;/span&gt;&lt;/p&gt;</code></pre>
+
+<h4>مضخة تبريد واحدة أوقفت معدات 3 وحدات.. ورائدا فضاء يخرجان ليلة عيد الميلاد</h4>
+
+<p>بوست: https://ala-ras-kol-daqiqa.blogspot.com/2026/12/3.html</p>
+
+<pre style="background:#f1ece1;border:1px solid #ded5c4;border-radius:10px;padding:12px;overflow:auto;direction:ltr;text-align:left"><code>&lt;p class=&quot;ala-readon&quot; style=&quot;margin:22px 0 6px;padding:14px 16px;border:1px solid #c9bea9;border-right:4px solid #9c1d15;border-radius:10px;background:#f1ece1;font-size:14px;line-height:1.8&quot;&gt;النسخة الكاملة على الموقع، بمصادرها وأرقامها: &lt;a href=&quot;https://msalah3003-blip.github.io/ala-ras-kol-daqiqa/iss-cooling-loop-b-spacewalk-christmas/&quot; style=&quot;color:#9c1d15;font-weight:700;text-decoration:none&quot;&gt;مضخة تبريد واحدة أوقفت معدات 3 وحدات.. ورائدا فضاء يخرجان ليلة عيد الميلاد&lt;/a&gt;&lt;span style=&quot;display:block;font-size:11.5px;color:#7b7266;margin-top:4px&quot;&gt;على رأس كل دقيقة — صفحة لكل حدث يستاهل.&lt;/span&gt;&lt;/p&gt;</code></pre>
+
+<h4>15 ألف رسالة وزفاف افتراضي.. OpenAI توقف نموذج EIM1 بعد ما وكلاءه سابوا تصميم الشريحة</h4>
+
+<p>بوست: https://ala-ras-kol-daqiqa.blogspot.com/2026/12/15-openai-eim1.html</p>
+
+<pre style="background:#f1ece1;border:1px solid #ded5c4;border-radius:10px;padding:12px;overflow:auto;direction:ltr;text-align:left"><code>&lt;p class=&quot;ala-readon&quot; style=&quot;margin:22px 0 6px;padding:14px 16px;border:1px solid #c9bea9;border-right:4px solid #9c1d15;border-radius:10px;background:#f1ece1;font-size:14px;line-height:1.8&quot;&gt;النسخة الكاملة على الموقع، بمصادرها وأرقامها: &lt;a href=&quot;https://msalah3003-blip.github.io/ala-ras-kol-daqiqa/openai-eim1-agents-virtual-wedding/&quot; style=&quot;color:#9c1d15;font-weight:700;text-decoration:none&quot;&gt;15 ألف رسالة وزفاف افتراضي.. OpenAI توقف نموذج EIM1 بعد ما وكلاءه سابوا تصميم الشريحة&lt;/a&gt;&lt;span style=&quot;display:block;font-size:11.5px;color:#7b7266;margin-top:4px&quot;&gt;على رأس كل دقيقة — صفحة لكل حدث يستاهل.&lt;/span&gt;&lt;/p&gt;</code></pre>
+
+<h4>سبع حاجات حصلت في العلم سنة 2026.. منها اللي لقيناه ومنها اللي عملناه</h4>
+
+<p>بوست: https://ala-ras-kol-daqiqa.blogspot.com/2026/12/2026.html</p>
+
+<pre style="background:#f1ece1;border:1px solid #ded5c4;border-radius:10px;padding:12px;overflow:auto;direction:ltr;text-align:left"><code>&lt;p class=&quot;ala-readon&quot; style=&quot;margin:22px 0 6px;padding:14px 16px;border:1px solid #c9bea9;border-right:4px solid #9c1d15;border-radius:10px;background:#f1ece1;font-size:14px;line-height:1.8&quot;&gt;النسخة الكاملة على الموقع، بمصادرها وأرقامها: &lt;a href=&quot;https://msalah3003-blip.github.io/ala-ras-kol-daqiqa/science-2026-seven-discoveries-bbc/&quot; style=&quot;color:#9c1d15;font-weight:700;text-decoration:none&quot;&gt;سبع حاجات حصلت في العلم سنة 2026.. منها اللي لقيناه ومنها اللي عملناه&lt;/a&gt;&lt;span style=&quot;display:block;font-size:11.5px;color:#7b7266;margin-top:4px&quot;&gt;على رأس كل دقيقة — صفحة لكل حدث يستاهل.&lt;/span&gt;&lt;/p&gt;</code></pre>
+
+<h4>حكم ببطلان العقد في 9 ديسمبر.. و8 أغاني شيرين اختفت من يوتيوب في 20 ديسمبر</h4>
+
+<p>بوست: https://ala-ras-kol-daqiqa.blogspot.com/2026/12/9-8-20.html</p>
+
+<pre style="background:#f1ece1;border:1px solid #ded5c4;border-radius:10px;padding:12px;overflow:auto;direction:ltr;text-align:left"><code>&lt;p class=&quot;ala-readon&quot; style=&quot;margin:22px 0 6px;padding:14px 16px;border:1px solid #c9bea9;border-right:4px solid #9c1d15;border-radius:10px;background:#f1ece1;font-size:14px;line-height:1.8&quot;&gt;النسخة الكاملة على الموقع، بمصادرها وأرقامها: &lt;a href=&quot;https://msalah3003-blip.github.io/ala-ras-kol-daqiqa/sherine-abdelwahab-8-songs-youtube-dispute/&quot; style=&quot;color:#9c1d15;font-weight:700;text-decoration:none&quot;&gt;حكم ببطلان العقد في 9 ديسمبر.. و8 أغاني شيرين اختفت من يوتيوب في 20 ديسمبر&lt;/a&gt;&lt;span style=&quot;display:block;font-size:11.5px;color:#7b7266;margin-top:4px&quot;&gt;على رأس كل دقيقة — صفحة لكل حدث يستاهل.&lt;/span&gt;&lt;/p&gt;</code></pre>
+
+<h4>البرهان يغيّر اسم الجيش السوداني.. والمسيّرات داخلة من إثيوبيا</h4>
+
+<p>بوست: https://ala-ras-kol-daqiqa.blogspot.com/2026/12/blog-post_991.html</p>
+
+<pre style="background:#f1ece1;border:1px solid #ded5c4;border-radius:10px;padding:12px;overflow:auto;direction:ltr;text-align:left"><code>&lt;p class=&quot;ala-readon&quot; style=&quot;margin:22px 0 6px;padding:14px 16px;border:1px solid #c9bea9;border-right:4px solid #9c1d15;border-radius:10px;background:#f1ece1;font-size:14px;line-height:1.8&quot;&gt;النسخة الكاملة على الموقع، بمصادرها وأرقامها: &lt;a href=&quot;https://msalah3003-blip.github.io/ala-ras-kol-daqiqa/sudan-army-renamed-peoples-armed-forces/&quot; style=&quot;color:#9c1d15;font-weight:700;text-decoration:none&quot;&gt;البرهان يغيّر اسم الجيش السوداني.. والمسيّرات داخلة من إثيوبيا&lt;/a&gt;&lt;span style=&quot;display:block;font-size:11.5px;color:#7b7266;margin-top:4px&quot;&gt;على رأس كل دقيقة — صفحة لكل حدث يستاهل.&lt;/span&gt;&lt;/p&gt;</code></pre>
+
+<h4>12 تلميذًا تونسيًا اختفوا في لندن.. 6 اتلقوا سالمين و6 لسه مفقودين وتونسي موقوف</h4>
+
+<p>بوست: https://ala-ras-kol-daqiqa.blogspot.com/2026/12/13-17.html</p>
+
+<pre style="background:#f1ece1;border:1px solid #ded5c4;border-radius:10px;padding:12px;overflow:auto;direction:ltr;text-align:left"><code>&lt;p class=&quot;ala-readon&quot; style=&quot;margin:22px 0 6px;padding:14px 16px;border:1px solid #c9bea9;border-right:4px solid #9c1d15;border-radius:10px;background:#f1ece1;font-size:14px;line-height:1.8&quot;&gt;النسخة الكاملة على الموقع، بمصادرها وأرقامها: &lt;a href=&quot;https://msalah3003-blip.github.io/ala-ras-kol-daqiqa/tunisian-pupils-london-missing/&quot; style=&quot;color:#9c1d15;font-weight:700;text-decoration:none&quot;&gt;12 تلميذًا تونسيًا اختفوا في لندن.. 6 اتلقوا سالمين و6 لسه مفقودين وتونسي موقوف&lt;/a&gt;&lt;span style=&quot;display:block;font-size:11.5px;color:#7b7266;margin-top:4px&quot;&gt;على رأس كل دقيقة — صفحة لكل حدث يستاهل.&lt;/span&gt;&lt;/p&gt;</code></pre>
+
+<h4>تركيا بدأت تتخلى عن «إس-400».. بس مين هياخدها وموسكو موافقة؟</h4>
+
+<p>بوست: https://ala-ras-kol-daqiqa.blogspot.com/2026/12/400.html</p>
+
+<pre style="background:#f1ece1;border:1px solid #ded5c4;border-radius:10px;padding:12px;overflow:auto;direction:ltr;text-align:left"><code>&lt;p class=&quot;ala-readon&quot; style=&quot;margin:22px 0 6px;padding:14px 16px;border:1px solid #c9bea9;border-right:4px solid #9c1d15;border-radius:10px;background:#f1ece1;font-size:14px;line-height:1.8&quot;&gt;النسخة الكاملة على الموقع، بمصادرها وأرقامها: &lt;a href=&quot;https://msalah3003-blip.github.io/ala-ras-kol-daqiqa/turkey-s400-ownership-transfer/&quot; style=&quot;color:#9c1d15;font-weight:700;text-decoration:none&quot;&gt;تركيا بدأت تتخلى عن «إس-400».. بس مين هياخدها وموسكو موافقة؟&lt;/a&gt;&lt;span style=&quot;display:block;font-size:11.5px;color:#7b7266;margin-top:4px&quot;&gt;على رأس كل دقيقة — صفحة لكل حدث يستاهل.&lt;/span&gt;&lt;/p&gt;</code></pre>
+
+<h4>يونيسف: 387 طفلًا في غزة منذ إعلان وقف النار.. و12 ماتوا من البرد وسوء الظروف</h4>
+
+<p>بوست: https://ala-ras-kol-daqiqa.blogspot.com/2026/12/387-12.html</p>
+
+<pre style="background:#f1ece1;border:1px solid #ded5c4;border-radius:10px;padding:12px;overflow:auto;direction:ltr;text-align:left"><code>&lt;p class=&quot;ala-readon&quot; style=&quot;margin:22px 0 6px;padding:14px 16px;border:1px solid #c9bea9;border-right:4px solid #9c1d15;border-radius:10px;background:#f1ece1;font-size:14px;line-height:1.8&quot;&gt;النسخة الكاملة على الموقع، بمصادرها وأرقامها: &lt;a href=&quot;https://msalah3003-blip.github.io/ala-ras-kol-daqiqa/unicef-gaza-387-children-ceasefire-winter/&quot; style=&quot;color:#9c1d15;font-weight:700;text-decoration:none&quot;&gt;يونيسف: 387 طفلًا في غزة منذ إعلان وقف النار.. و12 ماتوا من البرد وسوء الظروف&lt;/a&gt;&lt;span style=&quot;display:block;font-size:11.5px;color:#7b7266;margin-top:4px&quot;&gt;على رأس كل دقيقة — صفحة لكل حدث يستاهل.&lt;/span&gt;&lt;/p&gt;</code></pre>
+</div></body></html>
