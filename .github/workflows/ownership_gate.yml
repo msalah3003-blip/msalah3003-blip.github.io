@@ -44,7 +44,40 @@ jobs:
           done < /tmp/gate.out
           exit 0
 
-      - name: Revert a violating commit and open a conflict issue
+      - name: Open the [CONFLICT] issue before any revert
+        # 26 Dec, main (11:38): the record comes first, and a revert without one is refused.
+        # The creation used to end in `|| true`, so a failed call left a revert with no record:
+        # b78b180e2 was reverted at 09:31:43Z and no issue exists for it. It now retries, and a
+        # run that cannot write the record stops here, before anything is reverted.
+        if: steps.check.outputs.rc != '0'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -uo pipefail
+          {
+            echo "الكوميت ${{ github.sha }} خالف بوابة الملكية واترجّع."
+            echo
+            echo "**السبب:**"
+            echo '```'
+            cat /tmp/gate.out
+            echo '```'
+            echo
+            echo "التشغيل: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}"
+          } > /tmp/conflict-body.md
+          created=0
+          for i in 1 2 3; do
+            if gh issue create --repo "$GITHUB_REPOSITORY" --title "[CONFLICT] revert ${{ github.sha }}" --body-file /tmp/conflict-body.md; then
+              created=1; echo "record written on attempt $i"; break
+            fi
+            echo "::warning::the [CONFLICT] issue could not be created on attempt $i"
+            sleep 5
+          done
+          if [ "$created" != "1" ]; then
+            echo "::error::no [CONFLICT] record could be written; refusing to revert without one"
+            exit 1
+          fi
+
+      - name: Revert a violating commit
         if: steps.check.outputs.rc != '0'
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
@@ -52,10 +85,6 @@ jobs:
           set -uo pipefail
           git config user.name "ownership-gate"
           git config user.email "ownership-gate@users.noreply.github.com"
-          # 26 Dec, main: the record comes first. A revert push that loses a race used to take the
-          # [CONFLICT] issue down with it, which is how reverts ran for hours with nothing written.
-          gh issue create --repo "$GITHUB_REPOSITORY" --title "[CONFLICT] revert ${{ github.sha }}" \
-            --body "الكوميت ${{ github.sha }} خالف بوابة الملكية واترجّع. التفاصيل: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}" || true
           ok=0
           for i in 1 2 3; do
             git fetch origin main
