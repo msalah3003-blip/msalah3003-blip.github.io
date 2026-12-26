@@ -41,6 +41,13 @@ jobs:
       - name: Strip ad-network code from the served branch
         run: python3 /tmp/strip_ads.py .
 
+      - name: Share cards on the served branch
+        # The cards are added to the Actions artifact, which nothing serves here. This is the
+        # branch readers get, so a page without og:image shares with an empty card.
+        run: |
+          git show origin/main:.github/internal_links.py > /tmp/internal_links.py
+          python3 /tmp/internal_links.py . --cards-only
+
       - name: Commit the cleaned pages back to gh-pages
         run: |
           set -euo pipefail

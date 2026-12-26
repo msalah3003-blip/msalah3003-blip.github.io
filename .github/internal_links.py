@@ -395,6 +395,12 @@ def share_cards(base):
 
 def main():
     base = sys.argv[1] if len(sys.argv) > 1 and not sys.argv[1].startswith('-') else '_site'
+    # 26 Dec 11:12: Pages here is legacy and serves gh-pages, so the cards added to the artifact
+    # never reach a reader. --cards-only lets the gh-pages workflow run this one pass on the
+    # branch that is actually served.
+    if '--cards-only' in sys.argv:
+        print('share cards completed: %d pages' % share_cards(base))
+        return 0
     report = '--report' in sys.argv
     if not os.path.isdir(base):
         print('no %s directory' % base)
