@@ -86,6 +86,32 @@ jobs:
           python3 ala-ras-build/gen.py build --feed data/trends/latest.json --outdir ../ala-ras-kol-daqiqa
           python3 ala-ras-build/gen.py status --feed data/trends/latest.json --outdir ../ala-ras-kol-daqiqa
 
+      # main 26 Dec 14:44: no generated page may reach a reader without the ad block.
+      # The block itself comes from gen.py (Monetag, in-page push); this is the hard stop.
+      - name: Every built page carries the ad block
+        run: |
+          python3 - <<'PY'
+          import pathlib
+          ZONES = ['12515460', '12515464', '12515465', '12515466']
+          BLOCK = ''.join(
+              "<script>(function(s){s.dataset.zone='%s',s.src='https://nap5k.com/tag.min.js'})"
+              "([document.documentElement, document.body].filter(Boolean).pop()"
+              ".appendChild(document.createElement('script')))</script>" % z for z in ZONES)
+          root = pathlib.Path('ala-ras-kol-daqiqa')
+          fixed = missing = 0
+          for f in sorted(root.rglob('*.html')):
+              s = f.read_text(encoding='utf-8', errors='surrogateescape')
+              if 'nap5k' in s:
+                  continue
+              i = s.rfind('</body>')
+              if i == -1:
+                  f.write_text(s.rstrip('\n') + '\n' + BLOCK + '\n', encoding='utf-8', errors='surrogateescape')
+              else:
+                  f.write_text(s[:i] + BLOCK + s[i:], encoding='utf-8', errors='surrogateescape')
+              fixed += 1
+          print('pages given the block at build time: %d' % fixed)
+          PY
+
       - name: Fail when a record was rejected (success is not a publish)
         # 2026-12-26: سجل دخل خط النشر، البناء طلع success، والصفحة طلعت 404.
         # السبب كان في rejected: no_arabic_page / no_own_angle / no_quote_link.
