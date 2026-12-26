@@ -23,22 +23,6 @@ AR = {"tech": "تقنية", "money": "اقتصاد", "science": "علوم", "wor
       "faith": "أديان", "build": "تقنية البناء"}
 
 
-def _as_list(v):
-    """حقل المفروض يكون ليست (context/sources/numbers/paras) لو جه نص من السجل، بنلفه في ليست.
-
-    السبب: render_design بيلف على context بـ `for c in context` — والنص بيتلف حرف حرف، فكل حرف
-    بقى <li> (٢٠٧ عنصر = ٧٦٤٢ بكسل فراغ في صفحة واحدة). التطبيع هنا في المصدر مش في القالب.
-    """
-    if v is None:
-        return []
-    if isinstance(v, str):
-        v = v.strip()
-        return [v] if v else []
-    if isinstance(v, dict):
-        return [v]
-    return list(v)
-
-
 def to_story(rec):
     ar = (rec.get("langs") or {}).get("ar") or {}
     img = rec.get("image") or {}
@@ -55,7 +39,7 @@ def to_story(rec):
         "caption_url": img.get("source_page", ""),
         "license": img.get("license", ""),
         "alt": img.get("alt", ""),
-        "paras": _as_list(ar.get("body")),
+        "paras": ar.get("body") or [],
         "numbers": [[n.get("label", ""), n.get("value", "")] for n in (ar.get("numbers") or [])],
         "quote": ({"qlead": q.get("lead", ""), "text": q.get("text", ""),
                    "cite_text": q.get("speaker", ""), "cite_outlet": q.get("outlet", ""),
@@ -63,8 +47,8 @@ def to_story(rec):
                   if q.get("text") else None),
         "media": ar.get("media") or None,
         "angle": ar.get("angle", ""),
-        "context": _as_list(ar.get("context")),
-        "sources": _as_list(ar.get("sources")),
+        "context": ar.get("context") or [],
+        "sources": ar.get("sources") or [],
         "n_sources": len({(u.split("//")[-1].split("/")[0].replace("www.", "")) for u in
                           [x.get("url") or "" for x in (ar.get("sources") or [])] if u}),
         "independence": rec.get("source_independence") or {},
@@ -114,9 +98,9 @@ def write_pages(published, site_dir, write, all_recs=None, roundup_writer=None):
         if en:
             a_en = to_story(rec)
             a_en.update({"title": en.get("title", ""), "dek": en.get("dek", ""),
-                         "paras": _as_list(en.get("body")), "numbers": [[n[0], n[1]] for n in (en.get("numbers") or [])],
+                         "paras": en.get("body") or [], "numbers": [[n[0], n[1]] for n in (en.get("numbers") or [])],
                          "quote": en.get("quote") or None, "angle": en.get("angle", ""),
-                         "context": _as_list(en.get("context")), "sources": _as_list(en.get("sources")),
+                         "context": en.get("context") or [], "sources": en.get("sources") or [],
                          "ar_slug": rec["slug"], "published": rec.get("published_at")})
             write("en/" + rec["slug"] + "/index.html", RD.en_page(site_dir, a_en, stories, "../../"))
     write("index.html", RD.home_page(site_dir, stories))
