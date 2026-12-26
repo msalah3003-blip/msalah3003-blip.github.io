@@ -423,6 +423,13 @@ jobs:
       # story. Google Trends' own RSS is the strongest free feed in this field and answers without a key;
       # Reddit's rising feed is the second and may refuse this host, which is recorded rather than fixed
       # by pretending. X's trends need a paid key and are named as not-read. Never stops a publish.
+      # 26 Dec, main: two candidates a cycle is not enough, and the fix is more sources rather than a lower
+      # quality floor. Nine Arabic wires that answered 200 on the first measurement, read directly; the
+      # eleven that refused are recorded in the script. Never stops a publish.
+      - name: Read the Arabic news wires
+        continue-on-error: true
+        run: python3 empire-app/tools/trends-arabic-feeds.py
+
       - name: Read the world's trend feeds
         continue-on-error: true
         run: python3 empire-app/tools/trends-global.py
