@@ -392,6 +392,13 @@ jobs:
         # page that lists the sections. Built from the tree at deploy, so it cannot go stale.
         run: python3 .github/gen_articles_hub.py --site _site
 
+      - name: sitemap-generated-pages-before-publish
+        # coordination#893, 2026-12-26 18:47 (A-14): 40 pages exist only after the build
+        # (all-articles.html + one /SECTION/all.html per section). They were live, 200,
+        # index,follow and in no map, because the maps are built from the tree. This adds
+        # them to the built maps and collapses index.html locs to the directory URL.
+        run: python3 .github/sitemap_include_generated.py --site _site
+
       - name: ad-conflict-before-publish
         # main, 2026-12-26 13:18: one page may carry AdSense or a third-party network, never both —
         # Google closes an AdSense account that shares a page with a paying network. This checks
