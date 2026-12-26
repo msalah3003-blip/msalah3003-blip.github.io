@@ -211,3 +211,9 @@ img{max-width:100%;height:auto}
 @media (prefers-reduced-motion:reduce){
   .ala-listen *{transition:none!important}
 }
+
+/* 26/12 (main): قاعدة .shot.r219 img فوق كانت بتقص لوحة ١.٦:١ لـ٢.٣٣:١ بـobject-fit:cover،
+   والملف ده بيتحمّل بعد style.css فكان بيلغي إصلاح الهيرو. الهيرو بياخد نسبة الصورة نفسها. */
+.hero .shot.r219{overflow:visible;background:transparent}
+.hero .shot.r219 img{aspect-ratio:auto;object-fit:contain;height:auto;width:100%;max-width:1200px;
+  margin-inline:auto;transform:translate3d(0,var(--py,0px),0)}
