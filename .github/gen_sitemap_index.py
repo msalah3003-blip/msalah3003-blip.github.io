@@ -124,6 +124,14 @@ def main():
             if live_elsewhere(loc):
                 kept.append((loc, datetime.date.today().isoformat()))
     items = sorted(items + kept)
+    # A loc can arrive twice: once from the walk, once flattened out of a nested index
+    # (petro/ar and petro/en did exactly that - 6 maps listed twice, 117 lines for 111 maps).
+    # One line per map, newest lastmod wins.
+    dedup = {}
+    for loc, m in items:
+        if loc not in dedup or m > dedup[loc]:
+            dedup[loc] = m
+    items = sorted(dedup.items())
     # Final guard: whatever route a loc arrived by, a sitemap index may not list another index.
     def is_index(loc):
         rel = loc.replace(BASE, "")
