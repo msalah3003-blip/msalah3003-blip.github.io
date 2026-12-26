@@ -12,12 +12,13 @@ Usage:  python3 .github/apply_canonical.py _site      (exit 1 if a mapped page e
                                                        canonical tag to rewrite)
 """
 import json
+import os
 import pathlib
 import re
 import sys
 
 ROOT = pathlib.Path(sys.argv[1] if len(sys.argv) > 1 else '_site')
-MAP = pathlib.Path('.github/canonical_map.json')
+MAP = pathlib.Path(os.environ.get('CANONICAL_MAP', '.github/canonical_map.json'))
 CANON = re.compile(r'<link rel="canonical" href="[^"]*">')
 
 if not ROOT.exists():

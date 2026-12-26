@@ -48,6 +48,15 @@ jobs:
           git show origin/main:.github/internal_links.py > /tmp/internal_links.py
           python3 /tmp/internal_links.py . --cards-only
 
+      - name: Canonical map on the served branch
+        # 26 Dec: the 15 verified pairs (coordination#741) were corrected on main, but readers get
+        # this branch, and every publisher rebuild writes the canonical from the slug again. The map
+        # is applied here for the same reason the ad strip is: this is the copy that is read.
+        run: |
+          git show origin/main:.github/apply_canonical.py > /tmp/apply_canonical.py
+          git show origin/main:.github/canonical_map.json > /tmp/canonical_map.json
+          CANONICAL_MAP=/tmp/canonical_map.json python3 /tmp/apply_canonical.py .
+
       - name: Commit the cleaned pages back to gh-pages
         run: |
           set -euo pipefail
