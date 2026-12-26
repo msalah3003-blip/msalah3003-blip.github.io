@@ -21,11 +21,9 @@ SUB = "/go/sub/alaqeedahbildalil/"  # صفحة الاشتراك على المو�
 BLOG = "https://thiqa-oneworld.blogspot.com/"
 ALL = "https://msalah3003-blip.github.io/book/all-channels.html"
 
-ZONES = ['12515471', '12515472', '12515473', '12515477']
-MONETAG_HEAD = "".join(
-    "<script>(function(s){s.dataset.zone='%s',s.src='https://nap5k.com/tag.min.js'})"
-    "([document.documentElement, document.body].filter(Boolean).pop().appendChild(document.createElement('script')))</script>" % z
-    for z in ZONES)
+# 2026-12-26: Monetag is out (main's rule: an ad in its own space stays, a floating one goes -
+# the pop-under and the floating formats covered the header). Adsterra inline banners only.
+MONETAG_HEAD = ""
 
 def ad_banner():
     return ('<div class="ad"><script>atOptions = { \'key\' : \'8ea432186d9eb9fa57b73ae557cb0fe2\', '
