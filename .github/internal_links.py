@@ -323,6 +323,75 @@ def add_footer_link(base, total):
     return changed
 
 
+SITE_CARD = '/assets/brand/social-card-1200x630.png'
+
+
+def share_cards(base):
+    """Give every page a share card: og:image, og:title, twitter:card.
+
+    Main 11:02: 410 pages share with an empty card, 270 also miss og:title and twitter:card.
+    A link with no picture is a lost share, and sharing is distribution. A page that already
+    declares its own image keeps it; the rest fall back to a 1200x630 card from their own
+    section when one exists, and to the site card otherwise.
+    """
+    og_img = re.compile(r'property=["\']og:image["\']', re.I)
+    og_ttl = re.compile(r'property=["\']og:title["\']', re.I)
+    tw = re.compile(r'name=["\']twitter:card["\']', re.I)
+    ttl = re.compile(r'<title[^>]*>(.*?)</title>', re.S | re.I)
+    cards = {}
+    fixed = 0
+    for dirpath, dirnames, filenames in os.walk(base):
+        dirnames[:] = [d for d in dirnames if not d.startswith('.')]
+        for f in filenames:
+            if not f.endswith('.html'):
+                continue
+            path = os.path.join(dirpath, f)
+            rel = os.path.relpath(path, base).replace(os.sep, '/')
+            if re.match(r'^(all-pages(-\d+)?|index-all|page-\d+)\.html$', f):
+                continue
+            try:
+                s = open(path, encoding='utf-8', errors='ignore').read()
+            except OSError:
+                continue
+            if og_img.search(s) and og_ttl.search(s) and tw.search(s):
+                continue
+            top = rel.split('/')[0] if '/' in rel else ''
+            img = SITE_CARD
+            if top and top not in cards:
+                found = None
+                for cand in ('img/og', 'img/share', 'og', 'assets/og', 'img'):
+                    d = os.path.join(base, top, cand)
+                    if os.path.isdir(d):
+                        for n in sorted(os.listdir(d)):
+                            if n.lower().endswith(('.jpg', '.jpeg', '.png', '.webp')):
+                                found = '/%s/%s/%s' % (top, cand, n)
+                                break
+                    if found:
+                        break
+                cards[top] = found
+            if top:
+                img = cards.get(top) or SITE_CARD
+            add = []
+            if not og_img.search(s):
+                add.append('<meta property="og:image" content="https://msalah3003-blip.github.io%s"/>' % img)
+                add.append('<meta property="og:image:width" content="1200"/><meta property="og:image:height" content="630"/>')
+            if not og_ttl.search(s):
+                m = ttl.search(s)
+                t = html.unescape(re.sub(r'\s+', ' ', m.group(1)).strip()) if m else rel
+                add.append('<meta property="og:title" content="%s"/>' % html.escape(t[:120], quote=True))
+            if not tw.search(s):
+                add.append('<meta name="twitter:card" content="summary_large_image"/>')
+            if not add:
+                continue
+            if '</head>' in s:
+                s = s.replace('</head>', '\n'.join(add) + '</head>', 1)
+            else:
+                s = '\n'.join(add) + s
+            open(path, 'w', encoding='utf-8').write(s)
+            fixed += 1
+    return fixed
+
+
 def main():
     base = sys.argv[1] if len(sys.argv) > 1 and not sys.argv[1].startswith('-') else '_site'
     report = '--report' in sys.argv
@@ -380,11 +449,13 @@ def main():
                     s = s[:j] + link + '\n' + s[j:]
                     break
             open(idx, 'w', encoding='utf-8').write(s)
+    cards = share_cards(base)
     pages, seen = reachable(base)
     idx_total = full_index(base, sections)
     made_all = catch_all(base, pages, seen, first_name=None if idx_total else 'all-pages.html')
     foot = add_footer_link(base, idx_total)
     if report:
+        print('share cards completed: %d pages' % cards)
         print('full index: %d pages in /all-pages.html' % idx_total)
         print('pages given a footer link to the index: %d' % foot)
         pages2, seen2 = reachable(base)
