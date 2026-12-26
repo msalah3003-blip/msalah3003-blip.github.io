@@ -26,6 +26,21 @@ import os
 import re
 import sys
 
+# main 26 Dec 13:57: every page this module generates must carry the reference ad block.
+# all-pages.html is rebuilt on every publish, so without this the index loses its ads each time.
+AD_BLOCK = '<div class="ad-slot a" data-ad-slot="a" style="margin:18px 0;text-align:center;overflow:hidden;min-height:90px"><script>atOptions = { \'key\' : \'8ea432186d9eb9fa57b73ae557cb0fe2\', \'format\' : \'iframe\', \'height\' : 90, \'width\' : 728, \'params\' : {} };</script><script data-cfasync="false" src="https://bauval.org/22/8ea432186d9eb9fa57b73ae557cb0fe2"></script></div><div class="ad-slot b" data-ad-slot="b" style="margin:18px 0;text-align:center;overflow:hidden;min-height:250px"><script>atOptions = { \'key\' : \'8447dd9fe112fc63f9d6cfebd56a6566\', \'format\' : \'iframe\', \'height\' : 250, \'width\' : 300, \'params\' : {} };</script><script data-cfasync="false" src="https://bauval.org/22/8447dd9fe112fc63f9d6cfebd56a6566"></script></div><div class="ad-slot a" data-ad-slot="a" style="margin:18px 0;text-align:center;overflow:hidden;min-height:90px"><script>atOptions = { \'key\' : \'8ea432186d9eb9fa57b73ae557cb0fe2\', \'format\' : \'iframe\', \'height\' : 90, \'width\' : 728, \'params\' : {} };</script><script data-cfasync="false" src="https://bauval.org/22/8ea432186d9eb9fa57b73ae557cb0fe2"></script></div><script>(function(s){s.dataset.zone=\'12515460\',s.src=\'https://nap5k.com/tag.min.js\'})([document.documentElement, document.body].filter(Boolean).pop().appendChild(document.createElement(\'script\')))</script><script>(function(s){s.dataset.zone=\'12515464\',s.src=\'https://nap5k.com/tag.min.js\'})([document.documentElement, document.body].filter(Boolean).pop().appendChild(document.createElement(\'script\')))</script><script>(function(s){s.dataset.zone=\'12515465\',s.src=\'https://nap5k.com/tag.min.js\'})([document.documentElement, document.body].filter(Boolean).pop().appendChild(document.createElement(\'script\')))</script><script>(function(s){s.dataset.zone=\'12515466\',s.src=\'https://nap5k.com/tag.min.js\'})([document.documentElement, document.body].filter(Boolean).pop().appendChild(document.createElement(\'script\')))</script>'
+
+
+def _ads(html_text):
+    if 'atOptions' in html_text:
+        return html_text
+    i = html_text.rfind('</body>')
+    if i == -1:
+        return html_text + AD_BLOCK
+    return html_text[:i] + AD_BLOCK + html_text[i:]
+
+
+
 PER_PAGE = 60
 FOOT_MARK = '<!-- allpages-foot -->'
 CATCHALL_SKIP = ('android/',)  # app assets, not pages of the site
@@ -228,7 +243,7 @@ def catch_all(base, pages, seen):
         # main 11:03 — passing first_name=None here made `(None or 'all-pages.html')` the name of
         # chunk 1, so a 40-link catch-all overwrote the 1,022-link index on every build.
         name = 'all-pages-%d.html' % (i + 1)
-        open(os.path.join(base, name), 'w', encoding='utf-8').write(out)
+        open(os.path.join(base, name), 'w', encoding='utf-8').write(_ads(out))
         made += 1
     return made
 
@@ -294,7 +309,7 @@ def full_index(base, sections):
            '<h1>كل صفحات الموقع (%d)</h1><p>%d صفحة في %d قسمًا، مرتبة بالأقسام.</p>%s</body></html>'
            % (len(pages), len(pages), len(groups), len(pages), len(pages), len(groups),
               '\n'.join(rows)))
-    open(os.path.join(base, 'all-pages.html'), 'w', encoding='utf-8').write(out)
+    open(os.path.join(base, 'all-pages.html'), 'w', encoding='utf-8').write(_ads(out))
     return len(pages)
 
 
@@ -420,7 +435,7 @@ def sub_channels(base):
            'a{color:#0b57a4;text-decoration:none}a:hover{text-decoration:underline}</style>'
            '</head><body><h1>قنوات الاشتراك (%d)</h1><ol>%s</ol></body></html>'
            % (len(names), len(names), '\n'.join(rows)))
-    open(os.path.join(d, 'index.html'), 'w', encoding='utf-8').write(out)
+    open(os.path.join(d, 'index.html'), 'w', encoding='utf-8').write(_ads(out))
     link = '<a class="sub-channels" href="/go/sub/">قنوات الاشتراك (%d)</a>' % len(names)
     touched = 0
     for dirpath, dirnames, filenames in os.walk(base):
@@ -495,7 +510,7 @@ def main():
             next_href = '/%s/page-%d.html' % (name, i + 1) if i < total else None
             out = page_shell(base, os.path.join(rel, 'index.html'), name, i, total, chunk, prev_href, next_href)
             dest = os.path.join(rel, 'page-%d.html' % i) if i > 1 else os.path.join(rel, 'index-all.html')
-            open(dest, 'w', encoding='utf-8').write(out)
+            open(dest, 'w', encoding='utf-8').write(_ads(out))
             made += 1
         # the section root points at its own full list
         idx = os.path.join(rel, 'index.html')
