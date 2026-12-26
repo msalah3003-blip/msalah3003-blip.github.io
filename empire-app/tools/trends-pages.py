@@ -1,0 +1,175 @@
+#!/usr/bin/env python3
+# -*- coding: utf-8 -*-
+"""Turn the trend feed's eligible rows into pages on the site, in the same cycle that publishes them.
+
+main, 26 Dec 17:34: the target is visitors, and a feed nobody can land on is not distribution. The
+measured baseline was 1 page for 44 rows. This writes one page per eligible row - a row the publisher
+already decided is ready, fresh and titled - into ala-ras-kol-daqiqa/trends/<slug>/index.html, plus an
+index. It reads only what the feed itself carries, so a row with no brief still gets a page that quotes
+its source and says so, instead of a page that invents the rest.
+
+Idempotent by slug: a row that already has a page is left alone. Nothing here can fail a publish.
+"""
+import datetime
+import html
+import json
+import os
+import re
+import sys
+
+ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+FEED = os.path.join(ROOT, "data", "trends", "latest.json")
+OUTDIR = os.path.join(ROOT, "ala-ras-kol-daqiqa", "trends")
+SITE = "https://msalah3003-blip.github.io/ala-ras-kol-daqiqa/trends/"
+MAX_AGE_HOURS = float(os.environ.get("FEED_SHORTLIST_MAX_AGE_HOURS") or 12)
+LIMIT = int(os.environ.get("FEED_PAGES_MAX") or 40)
+
+FIELD_AR = {"history": "تاريخ", "engineering": "هندسة", "health": "صحة", "ai": "ذكاء اصطناعي",
+            "business": "أعمال", "cars": "سيارات", "science": "علوم", "entertainment": "فنون",
+            "sports": "رياضة", "world": "عالم", "economy": "اقتصاد", "education": "تعليم"}
+
+
+def esc(s):
+    return html.escape(str(s or ""), quote=True)
+
+
+def slugify(it):
+    s = (it.get("slug") or "").strip()
+    if not s:
+        s = re.sub(r"[^\w\u0600-\u06FF]+", "-", (it.get("title_ar") or "")).strip("-")[:70]
+    return s.strip("-") or ("trend-" + str(it.get("topic_id") or "")[:8])
+
+
+def when(iso):
+    try:
+        d = datetime.datetime.fromisoformat(str(iso).replace("Z", "+00:00"))
+        return d.strftime("%Y-%m-%d")
+    except Exception:
+        return ""
+
+
+def page_html(it, brief, index_rows):
+    title = (it.get("title_ar") or "").strip()
+    quote = (it.get("quote") or "").strip()
+    src = it.get("quote_source") or it.get("source_url") or ""
+    pubs = when(it.get("first_published") or it.get("published_at"))
+    outlets = it.get("outlet_count")
+    field = FIELD_AR.get(it.get("field") or "", it.get("field") or "")
+    slug = slugify(it)
+    canon = SITE + slug + "/"
+    desc = (quote or title)[:155]
+    body = []
+    if brief and brief.get("paragraphs"):
+        for p in brief["paragraphs"][:8]:
+            body.append("<p>%s</p>" % esc(p))
+    if quote:
+        body.append('<blockquote><p>%s</p><footer>المصدر: <a href="%s" rel="nofollow noopener" '
+                    'target="_blank">%s</a></footer></blockquote>'
+                    % (esc(quote), esc(src), esc(re.sub(r"^https?://(www\.)?", "", src)[:60])))
+    if not body:
+        body.append("<p>%s</p>" % esc(title))
+    labels = []
+    if (it.get("outlet_count") or 0) < 2:
+        labels.append("مصدر واحد")
+    if not (brief and brief.get("numbers")):
+        labels.append("ملخص أولي من المصدر")
+    label_html = "".join('<span class="trend-label">%s</span>' % esc(l) for l in labels)
+    ld = {"@context": "https://schema.org", "@type": "NewsArticle", "headline": title,
+          "inLanguage": "ar", "url": canon,
+          "datePublished": (it.get("first_published") or it.get("published_at") or ""),
+          "isBasedOn": src or None,
+          "publisher": {"@type": "Organization", "name": "آخر كول دقيقة",
+                        "url": "https://msalah3003-blip.github.io/ala-ras-kol-daqiqa/"}}
+    ld = {k: v for k, v in ld.items() if v}
+    return """<!DOCTYPE html>
+<html dir="rtl" lang="ar">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>%s</title>
+<meta name="description" content="%s">
+<meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1">
+<link rel="canonical" href="%s">
+<link rel="stylesheet" href="../../style.css">
+<link rel="stylesheet" href="../../ala-share.css">
+<link rel="stylesheet" href="../../ala-extra.css">
+<script type="application/ld+json">%s</script>
+</head>
+<body>
+<header class="trend-head"><a href="../">آخر كول دقيقة · الترند</a></header>
+<main class="trend-main">
+<article>
+<h1>%s</h1>
+<p class="trend-meta">%s%s%s</p>
+%s
+%s
+</article>
+<nav class="trend-nav"><a href="../">كل الترندات</a></nav>
+</main>
+<footer class="trend-foot"><p>الصفحة دي جزء من فيد الترند اليومي. المصدر الأصلي مذكور فوق، والصف موسوم بحالته.</p></footer>
+</body>
+</html>
+""" % (esc(title), esc(desc), esc(canon), json.dumps(ld, ensure_ascii=False),
+       esc(title), (esc(pubs) + " · ") if pubs else "",
+       (esc(str(outlets)) + " مصدر · ") if outlets else "", esc(field), label_html,
+       "\n".join(body))
+
+
+def index_html(rows):
+    items = "".join('<li><a href="%s/">%s</a> <small>%s</small></li>'
+                    % (esc(r["slug"]), esc(r["title"]), esc(r["when"])) for r in rows)
+    return """<!DOCTYPE html>
+<html dir="rtl" lang="ar"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>الترند — آخر كول دقيقة</title>
+<meta name="description" content="الترندات الجاهزة اليوم، صف واحد لكل قصة مع مصدرها.">
+<link rel="canonical" href="%s">
+<link rel="stylesheet" href="../style.css"><link rel="stylesheet" href="../ala-extra.css">
+</head><body><main class="trend-main"><h1>الترند</h1><ul class="trend-list">%s</ul></main></body></html>
+""" % (esc(SITE), items)
+
+
+def main():
+    try:
+        feed = json.load(open(FEED, encoding="utf-8"))
+    except Exception as e:
+        print("trends-pages: no feed (%s) - nothing to do" % e)
+        return 0
+    briefs = {}
+    try:
+        b = json.load(open(os.path.join(ROOT, "data", "trends", "briefs.json"), encoding="utf-8"))
+        briefs = {str(x.get("topic_id")): x for x in (b.get("briefs") or b.get("items") or [])}
+    except Exception:
+        pass
+    rows, made, skipped = [], 0, 0
+    for it in feed.get("items") or []:
+        if it.get("why_not") != "ready" or it.get("freshness") != "new":
+            continue
+        if not (it.get("title_ar") or "").strip():
+            continue
+        age = it.get("story_age_hours")
+        if isinstance(age, (int, float)) and age > MAX_AGE_HOURS:
+            continue
+        if len(rows) >= LIMIT:
+            break
+        slug = slugify(it)
+        d = os.path.join(OUTDIR, slug)
+        rows.append({"slug": slug, "title": it.get("title_ar"), "when": when(it.get("published_at"))})
+        if os.path.exists(os.path.join(d, "index.html")):
+            skipped += 1
+            continue
+        os.makedirs(d, exist_ok=True)
+        with open(os.path.join(d, "index.html"), "w", encoding="utf-8") as f:
+            f.write(page_html(it, briefs.get(str(it.get("topic_id"))), rows))
+        made += 1
+    if rows:
+        os.makedirs(OUTDIR, exist_ok=True)
+        with open(os.path.join(OUTDIR, "index.html"), "w", encoding="utf-8") as f:
+            f.write(index_html(rows))
+    print("trends-pages: %d eligible rows, %d pages written, %d already there -> %s"
+          % (len(rows), made, skipped, os.path.relpath(OUTDIR, ROOT)))
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

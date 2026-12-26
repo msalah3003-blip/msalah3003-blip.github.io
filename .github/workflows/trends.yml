@@ -439,6 +439,13 @@ jobs:
         continue-on-error: true
         run: python3 empire-app/tools/trends-global.py
 
+      # 26 Dec, main 17:34: the target is visitors, and a feed nobody can land on is not distribution.
+      # Measured baseline: 1 page for 44 rows. One page per eligible row, written before the commit so
+      # it lands in the same cycle that publishes the feed. Idempotent by slug, never fatal.
+      - name: Build the trend pages
+        continue-on-error: true
+        run: python3 empire-app/tools/trends-pages.py
+
       - name: Publish the feed and its history
         run: |
           python3 empire-app/tools/trends-publish.py; rc=$?
@@ -491,7 +498,7 @@ jobs:
           export ATTEMPT=0
           unset LAST_ERROR
             python3 -c 'import json,os,pathlib;p=pathlib.Path("empire-app/data/trends-status.json");d=json.loads(p.read_text()) if p.exists() else {};d.update({"schema":"empire.trends-status/1","what_ar":"حالة بناء التريندات لتُقرأ من بره الCI: آخر بناء، آخر دفع مؤكد، وآخر خطأ.","built_at":os.environ["BUILD_AT"],"built_stamp":os.environ["BUILD_STAMP"],"build_attempt":int(os.environ["ATTEMPT"])});d.setdefault("last_push_ok_at",None);d.setdefault("last_push_attempts",None);d["last_error"]=os.environ.get("LAST_ERROR") or None;p.write_text(json.dumps(d,ensure_ascii=False,indent=1),encoding="utf-8")'
-          git add data/trends empire-app/data trends/index.html || { echo "::error::git add failed: $(git status --porcelain | head -5)"; exit 1; }
+          git add data/trends empire-app/data trends/index.html ala-ras-kol-daqiqa/trends || { echo "::error::git add failed: $(git status --porcelain | head -5)"; exit 1; }
           if git diff --cached --quiet; then echo "nothing to publish"; exit 0; fi
           git commit -m "trends: publish $(date -u +%Y-%m-%dT%H:%MZ)" || { echo "::error::git commit failed: $(git status --porcelain | head -5)"; exit 1; }
           # a push that reports success while leaving HEAD behind is undetectable without this check,
@@ -542,7 +549,7 @@ jobs:
             export ATTEMPT="$attempt"
             unset LAST_ERROR
             python3 -c 'import json,os,pathlib;p=pathlib.Path("empire-app/data/trends-status.json");d=json.loads(p.read_text()) if p.exists() else {};d.update({"schema":"empire.trends-status/1","what_ar":"حالة بناء التريندات لتُقرأ من بره الCI: آخر بناء، آخر دفع مؤكد، وآخر خطأ.","built_at":os.environ["BUILD_AT"],"built_stamp":os.environ["BUILD_STAMP"],"build_attempt":int(os.environ["ATTEMPT"])});d.setdefault("last_push_ok_at",None);d.setdefault("last_push_attempts",None);d["last_error"]=os.environ.get("LAST_ERROR") or None;p.write_text(json.dumps(d,ensure_ascii=False,indent=1),encoding="utf-8")'
-            git add data/trends empire-app/data trends/index.html || { echo "::error::git add failed after rebuild"; exit 1; }
+            git add data/trends empire-app/data trends/index.html ala-ras-kol-daqiqa/trends || { echo "::error::git add failed after rebuild"; exit 1; }
             if git diff --cached --quiet; then echo "nothing to publish after rebuild"; exit 0; fi
             git commit -m "trends: publish $(date -u +%Y-%m-%dT%H:%MZ) (rebuilt against head, attempt $attempt)" || exit 1
             if push_out=$(git push 2>&1); then
