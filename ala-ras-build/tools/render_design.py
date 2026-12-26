@@ -56,6 +56,11 @@ POPUNDER_OK = False   # مفيش بوبندر. الراية باقية False و�
 # بتتحط قبل </body> زي ما أدستيرا بتقول، ومش على المقالات الحساسة (نفس قاعدة بقية الوحدات).
 SOCIAL_TAG = ''   # 2026-12-25: اتشال مع بقية أدستيرا (scareware على الموبايل).
 
+# 2026-12-26 (A-14): the ad-sweeper removed this definition but left the reference in
+# head() (line 147), so the build died with NameError: AD_BLOCK. No ad block: Adsterra and
+# Monetag are stopped on GitHub Pages (main, body of #233).
+AD_BLOCK = ''
+
 
 def ad_slots():
     return AD_SLOTS
