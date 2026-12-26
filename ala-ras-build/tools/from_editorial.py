@@ -7,6 +7,7 @@
 ده اللي بيخلي سجل التحرير هو مصدر الحقيقة، والرسم بيقرا منه.
 """
 import argparse
+import datetime
 import json
 import os
 import sys
@@ -59,12 +60,24 @@ def _append(rec, stories, AR):
         return
     img = rec.get("image") or {}
     q = ar.get("quote") or {}
+    # 26 Dec (main, #339): a record can carry a slot time that is still in the future while the cycle
+    # publishes it now - the page then said 06:25 while the server clock said 06:24, and that future
+    # datePublished reaches search engines. Clamp to the real publish moment.
+    _pub = rec.get("published_at")
+    try:
+        _dt = datetime.datetime.fromisoformat(_pub)
+        _now = datetime.datetime.now(_dt.tzinfo) if _dt.tzinfo else datetime.datetime.now()
+        if _dt > _now + datetime.timedelta(minutes=1):
+            print("::warning::%s carried a future published_at (%s) - clamped to now" % (rec.get("slug"), _pub))
+            _pub = _now.replace(microsecond=0).isoformat()
+    except Exception:
+        pass
     stories.append({
         "slug": rec["slug"],
         "section": AR.get(rec.get("field"), "عالم"),
         "title": ar["title"],
         "dek": ar.get("dek", ""),
-        "published": rec.get("published_at"),
+        "published": _pub,
         "dateline": "",
         "meta": [],
         "hero": False,
