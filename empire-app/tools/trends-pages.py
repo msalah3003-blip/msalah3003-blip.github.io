@@ -93,6 +93,14 @@ def page_html(it, brief, index_rows):
 <link rel="stylesheet" href="../../style.css">
 <link rel="stylesheet" href="../../ala-share.css">
 <link rel="stylesheet" href="../../ala-extra.css">
+<style>
+/* The label has to be visible to a reader, not only present in the markup: the site's stylesheet does
+   not know this class, and a label nobody sees is the same as no label. */
+.trend-label{display:inline-block;margin:0 6px 6px 0;padding:2px 8px;border-radius:10px;
+  font-size:.85em;background:#f1e9d8;color:#6b4b12;border:1px solid #d8c8a8}
+.trend-labels{margin:0 0 10px}
+.trend-meta{color:#555;font-size:.9em;margin:0 0 14px}
+</style>
 <script type="application/ld+json">%s</script>
 </head>
 <body>
@@ -100,8 +108,8 @@ def page_html(it, brief, index_rows):
 <main class="trend-main">
 <article>
 <h1>%s</h1>
+<p class="trend-labels">%s</p>
 <p class="trend-meta">%s%s%s</p>
-%s
 %s
 </article>
 <nav class="trend-nav"><a href="../">كل الترندات</a></nav>
@@ -110,8 +118,8 @@ def page_html(it, brief, index_rows):
 </body>
 </html>
 """ % (esc(title), esc(desc), esc(canon), json.dumps(ld, ensure_ascii=False),
-       esc(title), (esc(pubs) + " · ") if pubs else "",
-       (esc(str(outlets)) + " مصدر · ") if outlets else "", esc(field), label_html,
+       esc(title), label_html, (esc(pubs) + " · ") if pubs else "",
+       (esc(str(outlets)) + " مصدر · ") if outlets else "", esc(field),
        "\n".join(body))
 
 

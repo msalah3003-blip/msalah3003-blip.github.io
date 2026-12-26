@@ -1305,6 +1305,14 @@ def enrich(payload):
                                         "slug": near.get("slug")}
     for it in items:
         it["why_not"] = why_not(it)
+        # main, 26 Dec 17:38: a single-source row is labelled, not dropped. Measured on the 13:33Z and
+        # 14:44Z feeds, the news search named a second outlet for 0 of 14 rows and the Arabic wires for
+        # 1 of 9, so the two-source gate was not filtering weak stories - it was filtering all of them.
+        # A page carrying the source's own quote with a visible "single source" label is worth more than
+        # no page, and the row keeps the fact as a label so the count stays measurable.
+        if it["why_not"] == "single-source":
+            it["single_source"] = True
+            it["why_not"] = "ready"
         note = dup_note(it)
         if note:
             it["dupcheck_note"] = note
@@ -1526,7 +1534,7 @@ def enrich(payload):
     # outlet by construction. Bounded to the rows it could change and never fatal.
     news_checked = 0
     for it in items:
-        if it.get("why_not") != "single-source" and int(it.get("outlet_count") or 0) > 1:
+        if not it.get("single_source") and int(it.get("outlet_count") or 0) > 1:
             continue
         if news_checked >= NEWS_CHECK_MAX:
             break
@@ -1550,16 +1558,16 @@ def enrich(payload):
         "news_corroboration": {
             "checked": news_checked,
             "with_2plus": sum(1 for i in items if (i.get("news_outlets_n") or 0) >= 2),
-            "single_source_rows": sum(1 for i in items if i.get("why_not") == "single-source"),
+            "single_source_rows": sum(1 for i in items if i.get("single_source")),
             "note": ("outlets Google News names for the same headline, checked on the rows the engine calls "
                      "single-source; recorded only, the two-source rule is main's"),
         },
         "wire_corroboration": {
             "items_with_matches": wire_hits,
             "threshold": 0.35,
-            "single_source_items": sum(1 for i in items if i.get("why_not") == "single-source"),
+            "single_source_items": sum(1 for i in items if i.get("single_source")),
             "single_source_with_2plus_wires": sum(1 for i in items
-                                                  if i.get("why_not") == "single-source"
+                                                  if i.get("single_source")
                                                   and (i.get("wire_outlets_n") or 0) >= 2),
             "note": ("how many separate Arabic wires carried each story, by title; recorded only - the "
                      "two-source rule is main's and this number does not relax it"),
