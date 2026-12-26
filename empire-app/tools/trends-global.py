@@ -18,7 +18,10 @@ import sys
 import urllib.parse
 import urllib.request
 
-GEOS = [g.strip().upper() for g in (os.environ.get("TREND_GEOS") or "US,EG,SA,GB").split(",") if g.strip()]
+# 26 Dec: main's order is the Arabic audience first, so the default read is every Arab market Google
+# Trends answers for, plus the two largest English ones. Measured before adding them: all nine extra
+# Arab geos answer with 8-10 trends each.
+GEOS = [g.strip().upper() for g in (os.environ.get("TREND_GEOS") or "EG,SA,AE,MA,KW,QA,JO,IQ,LB,DZ,TN,US,GB").split(",") if g.strip()]
 OUT = os.environ.get("TREND_GLOBAL_OUT") or "data/trends/global.json"
 TIMEOUT = float(os.environ.get("TREND_GLOBAL_TIMEOUT") or 12)
 TOP = int(os.environ.get("TREND_GLOBAL_TOP") or 10)
@@ -112,6 +115,16 @@ def main():
     sources.append({"name": "x-trending", "geo": None, "status": "not-read",
                     "count": 0, "note": "X's trends endpoint needs a paid API key; recorded, not guessed"})
     ages = sorted(t["age_minutes"] for t in trends if t.get("age_minutes") is not None)
+    # Per geo, because a market's own freshness is what a page should pick from: the first read across
+    # four geos had a median of 85 minutes and the same read across thirteen had 422 - the small Arab
+    # markets answer with older trends, and a single blended median hides which list is actually fresh.
+    by_geo_age = {}
+    for t in trends:
+        if t.get("age_minutes") is None:
+            continue
+        by_geo_age.setdefault(t.get("geo") or "global", []).append(t["age_minutes"])
+    by_geo_age = {g: {"n": len(v), "median": sorted(v)[len(v) // 2], "fastest": min(v)}
+                  for g, v in by_geo_age.items()}
     fresh = sum(1 for a in ages if a <= 60)
     doc = {"schema": "trends.global/1", "fetched_at": now.isoformat().replace("+00:00", "Z"),
            "geos": GEOS, "top_per_geo": TOP,
@@ -119,6 +132,7 @@ def main():
            "age_minutes": {"n": len(ages), "median": ages[len(ages) // 2] if ages else None,
                            "fastest": ages[0] if ages else None,
                            "under_60": fresh},
+           "by_geo_age": by_geo_age,
            "trends": trends}
     os.makedirs(os.path.dirname(OUT) or ".", exist_ok=True)
     tmp = OUT + ".tmp"
