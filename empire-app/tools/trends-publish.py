@@ -942,6 +942,14 @@ def enrich(payload):
         k = max(1, int(round(len(vals) * p / 100.0)))
         return vals[min(k, len(vals)) - 1]
 
+    def _event_age_hours(it):
+        ev = parse_dt(it.get("event_at"))
+        return round((NOW - ev).total_seconds() / 3600.0, 1) if ev else None
+
+    live = sorted(i["latency_minutes"] for i in items
+                  if i.get("latency_minutes") is not None
+                  and (_event_age_hours(i) is None
+                       or _event_age_hours(i) <= SHORTLIST_MAX_AGE_HOURS))
     speed_summary = {
         "target_minutes": SPEED_TARGET_MINUTES,
         "n": len(speed),
@@ -951,9 +959,13 @@ def enrich(payload):
         "slowest_minutes": speed[-1] if speed else None,
         "under_target": sum(1 for x in speed if x <= SPEED_TARGET_MINUTES),
         "impossible_clock": impossible_clock,
+        "within_max_age": {"max_age_hours": SHORTLIST_MAX_AGE_HOURS, "n": len(live),
+                           "median_minutes": _pct(live, 50), "p90_minutes": _pct(live, 90),
+                           "under_target": sum(1 for x in live if x <= SPEED_TARGET_MINUTES)},
         "note": ("minutes from the source's own publication time to the moment the engine saw the story; "
                  "impossible_clock counts rows whose seen time is earlier than the source's own date and "
-                 "is never averaged in"),
+                 "is never averaged in; within_max_age is the same measure over the rows young enough "
+                 "to be a trend today"),
     }
 
     have, by_url, by_title = site_index()
@@ -1127,8 +1139,14 @@ def enrich(payload):
     # 17:44Z feed: 44 rows and 7 ready; the other 37 were duplicate checks, single-source, stale or
     # without a property. A reader should not have to run that filter in their head.
     SHORTLIST_MAX = int(os.environ.get("FEED_SHORTLIST_MAX") or 5)
+    # 26 Dec, main on the speed numbers: a 50-hour-old story is not a trend, it is an archive row taking
+    # a fresh row's place, and it is what holds the p90 at 2,993 minutes. A row older than this many hours
+    # never reaches the shortlist; it stays in the feed as the engine's record. The number is a cutoff on
+    # the source's own publication time, never on when we noticed.
+    SHORTLIST_MAX_AGE_HOURS = float(os.environ.get("FEED_SHORTLIST_MAX_AGE_HOURS") or 6)
     shortlist = []
     eligible = []
+    skipped_old = []
     for it in open_candidates:
         if it.get("why_not") != "ready" or it.get("freshness") != "new":
             continue
@@ -1137,7 +1155,12 @@ def enrich(payload):
         age = it.get("story_age_hours")
         # 48 hours is where the feed calls a story stale, but a row worth building today is younger
         # than that: a 31.7-hour-old item topped the first shortlist run, and R-54 is about quality.
-        if isinstance(age, (int, float)) and age > FRESH_HOURS:
+        # The cutoff is measured from the source's own publication time, not from when we noticed.
+        ev = parse_dt(it.get("event_at"))
+        ev_age = round((NOW - ev).total_seconds() / 3600.0, 1) if ev else None
+        if isinstance(ev_age, (int, float)) and ev_age > SHORTLIST_MAX_AGE_HOURS:
+            skipped_old.append({"title_ar": it.get("title_ar"), "age_hours": ev_age,
+                                "event_at": it.get("event_at")})
             continue
         fit = it.get("fit") or {}
         eligible.append({
@@ -1308,6 +1331,9 @@ def enrich(payload):
                       "briefs": sum(1 for r in shortlist if (r.get("brief") or {}).get("facts")),
                       "brief_errors": sum(1 for r in shortlist if (r.get("brief") or {}).get("error")),
                       "with_topic_link": sum(1 for r in shortlist if r.get("topic_prev")),
+                      "max_age_hours": SHORTLIST_MAX_AGE_HOURS,
+                      "skipped_old": len(skipped_old),
+                      "skipped_old_sample": skipped_old[:5],
                       "min_fit": SHORTLIST_MIN_FIT,
                       "below_fit_floor": len(below_fit),
                       "below_fit": below_fit[:10],
