@@ -36,15 +36,7 @@ concurrency:
 
 jobs:
   append:
-    # 26 Dec: opening an issue on this repo is also how lines talk to main, and issue #40 was one of
-    # those. feed_open_issues.py already skips an owner issue with no ```json block; the issues trigger
-    # did not, so every discussion issue ran the writer, which refuses a body with no entry and fails
-    # the run. The predicate is now the same on both paths. A body that carries ```json and is still
-    # malformed is a real submission: the writer refuses it and the run stays red.
-    if: >-
-      github.event_name != 'issues' ||
-      (github.event.issue.user.login == github.repository_owner &&
-       contains(github.event.issue.body, '```json'))
+    if: github.event_name != 'issues' || github.event.issue.user.login == github.repository_owner
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
