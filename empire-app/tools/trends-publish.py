@@ -104,6 +104,7 @@ if old and old >= new:
 # four-day-old story new. Both facts are written now, plus a stable id so one topic can be followed
 # across runs and matched to the radar.
 import hashlib, re, urllib.request, email.utils
+import html as html_mod
 from concurrent.futures import ThreadPoolExecutor
 
 NOW = datetime.datetime.now(datetime.timezone.utc)
@@ -159,55 +160,6 @@ def norm_title(s):
     return " ".join(t.split()).lower()
 
 
-# The same story reaches the feed through a different outlet and under a rewritten headline, so an
-# exact URL or an exact title is not enough to say "this story already has a page". Measured on
-# 26 Dec against 43 feed rows and 61 published records: of five hand-checked pairs that were the
-# same story, the URL route found none (different outlets) and the title route found none (the site
-# rewrites the headline). This is the same lesson dupcheck learned on the engine side - strip the
-# Arabic article prefix and the punctuation before comparing, or one word counts as three.
-_STOP = set("""من في على إلى عن مع بعد قبل بين عند لدى هذا هذه ذلك تلك التي الذي الذين ما لا لم لن
-هل قد كان كانت يكون أن إن أو ثم كما كل بعض غير حيث هو هي هم بل لكن حتى منذ خلال ضد نحو دون سوى
-إلا أي كيف متى أين هناك هنا اليوم أمس غدا الآن مليون مليار ألف دولار جنيه""".split())
-
-
-def story_tokens(s):
-    """The distinctive words in a headline, for deciding whether two headlines are one story."""
-    out = set()
-    for t in norm_title(s).split():
-        if len(t) < 3 or t in _STOP:
-            continue
-        for pre in ("وال", "بال", "كال", "فال", "ال"):
-            if t.startswith(pre) and len(t) - len(pre) >= 3:
-                t = t[len(pre):]
-                break
-        if len(t) >= 3 and t not in _STOP:
-            out.add(t)
-    return out
-
-
-def story_page(toks, by_tokens, df):
-    """The slug of the record this headline is the same story as, when one record clearly wins.
-
-    A word that appears in one record's title is worth a full point; a word that appears in three is
-    worth a third. Three rare shared words score 3.0 and are a story; two shared topic words such as
-    "data" and "AI" score 0.6 and are a subject, not a story. 2.5 is where the two separate on the
-    43 rows measured on 26 Dec: the three verified pairs scored 4.0, 3.0 and 3.0, and the nearest
-    wrong pairing - a Korean breach against a Japanese one - scored 1.83. A record that only ties
-    with another record is not evidence of one story, so nothing is claimed.
-    """
-    if not toks:
-        return None
-    scored = sorted(((sum(1.0 / df[t] for t in toks & rec), len(toks & rec), slug)
-                     for rec, slug in by_tokens), reverse=True)
-    if not scored:
-        return None
-    evidence, shared, slug = scored[0]
-    second = scored[1][0] if len(scored) > 1 else 0.0
-    if shared < 2 or evidence < 2.5 or evidence <= second:
-        return None
-    return slug
-
-
 def site_index():
     """Which stories already have a page on the site, and what that page's address is.
 
@@ -229,7 +181,7 @@ def site_index():
                 have.add(n)
     except Exception:
         have = set()
-    by_url, by_title, by_tokens = {}, {}, []
+    by_url, by_title = {}, {}
     try:
         names = sorted(f for f in os.listdir(edir) if f.endswith(".json") and not f.startswith("_"))
     except Exception:
@@ -254,15 +206,7 @@ def site_index():
             k = norm_title(t)
             if k:
                 by_title.setdefault(k, slug)
-        toks = (story_tokens(rec.get("title"))
-                | story_tokens(((rec.get("langs") or {}).get("ar") or {}).get("title")))
-        if toks:
-            by_tokens.append((toks, slug))
-    df = {}
-    for toks, _ in by_tokens:
-        for t in toks:
-            df[t] = df.get(t, 0) + 1
-    return have, by_url, by_title, by_tokens, df
+    return have, by_url, by_title
 
 
 def page_date(url):
@@ -526,6 +470,76 @@ def property_is_dead(status):
     return isinstance(status, int) and (status in DEAD_STATUS or 500 <= status <= 599)
 
 
+# --- the brief: what a writer needs before the first sentence -------------------------------------
+# 26 Dec, main on #330: the feed carries sixteen buildable stories a cycle and none of them becomes a
+# page, while the site publishes from its own editorial line. The gap is not the choosing, it is the
+# research step between choosing and writing. So each shortlisted row carries the facts its source
+# states, in the source's own sentences, and a three-part skeleton - extracted, never invented. This
+# runs after the feed is otherwise complete and cannot stop a publish: a source that will not load
+# leaves the row without a brief and the feed exactly as it was.
+BRIEF_TIMEOUT = float(os.environ.get("FEED_BRIEF_TIMEOUT") or 8)
+BRIEF_FACTS = int(os.environ.get("FEED_BRIEF_FACTS") or 5)
+BRIEF_SECTIONS = (u"ما حدث", u"الأرقام", u"لماذا يهم")
+
+
+def brief_from_html(raw, url=None):
+    """The sentences of a source that carry numbers, longest-on-numbers first, plus its skeleton.
+
+    A page is mostly not the article: menus, tag lists and sidebars carry numbers too, and the first
+    version of this returned "i24NEWS دقيقة 1 دقيقة 1 الولايات المتحدة..." as a fact. So navigation
+    and list blocks are dropped whole, the paragraphs are preferred over the page text, and a sentence
+    has to read like a sentence - eight words or more, and at least three words that carry a subject.
+    """
+    t = re.sub(r"(?is)<(script|style|noscript)[^>]*>.*?</\1>", " ", raw or "")
+    t = re.sub(r"(?is)<(nav|header|footer|aside|form|ul|ol|select)\b[^>]*>.*?</\1>", " ", t)
+    paras = re.findall(r"(?is)<p\b[^>]*>(.*?)</p>", t)
+    body = " ".join(paras) if paras else t
+    body = re.sub(r"(?s)<[^>]+>", " ", body)
+    body = html_mod.unescape(body)
+    body = re.sub(r"\s+", " ", body)
+    sentences, seen = [], set()
+    for s in re.split(r"(?<=[.!\u061f\u06d4])\s+", body):
+        s = s.strip()
+        if not (60 <= len(s) <= 400):
+            continue
+        if not re.search(r"[\u0600-\u06FF]", s):
+            continue
+        if len(s.split()) < 8 or len(title_tokens(s)) < 3:
+            continue
+        nums = numbers_in(s)
+        if not nums:
+            continue
+        key = s[:60]
+        if key in seen:
+            continue
+        seen.add(key)
+        sentences.append((len(nums), s))
+    sentences.sort(key=lambda x: -x[0])
+    facts = [s for _, s in sentences[:BRIEF_FACTS]]
+    numbers = []
+    for f in facts:
+        for n in sorted(numbers_in(f)):
+            if n not in numbers:
+                numbers.append(n)
+    return {"source_url": url, "facts": facts, "numbers": numbers[:12],
+            "sections": list(BRIEF_SECTIONS)}
+
+
+def brief_from_page(url, timeout=None):
+    """brief_from_html over one source page, or a named failure - never an exception."""
+    timeout = BRIEF_TIMEOUT if timeout is None else timeout
+    try:
+        req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0 (trend-engine brief)"})
+        with urllib.request.urlopen(req, timeout=timeout) as r:
+            raw = r.read(400000).decode("utf-8", "replace")
+    except Exception as e:
+        return {"source_url": url, "error": ("%s: %s" % (type(e).__name__, str(e)[:100]))}
+    try:
+        return brief_from_html(raw, url)
+    except Exception as e:
+        return {"source_url": url, "error": ("parse: %s" % str(e)[:100])}
+
+
 def dup_overlap(it):
     """The measured title overlap behind the engine's duplicate verdict, or None when it carries none."""
     dc = it.get("dupcheck") or {}
@@ -667,28 +681,17 @@ def enrich(payload):
             it["status"] = "stale"
         counts[it["status"]] += 1
 
-    have, by_url, by_title, by_tokens, df = site_index()
+    have, by_url, by_title = site_index()
     for it in items:
         page = by_url.get(canon_url(it.get("source_url"))) if it.get("source_url") else None
         if not page:
-            # story_instances carries a title per instance and no url - arabic_run.py writes title,
-            # title_ar, language, score and outlets - so reading inst["url"] matched nothing even on
-            # the rows that had instances. Read the titles instead.
             for inst in it.get("story_instances") or []:
-                if isinstance(inst, dict):
-                    u = canon_url(inst.get("url") or inst.get("source_url"))
-                    page = by_url.get(u) if u else None
-                    if not page:
-                        page = story_page(story_tokens(inst.get("title_ar") or inst.get("title")),
-                                          by_tokens, df)
-                else:
-                    page = by_url.get(canon_url(inst))
+                u = canon_url(inst.get("url") if isinstance(inst, dict) else inst)
+                page = by_url.get(u) if u else None
                 if page:
                     break
         if not page:
             page = by_title.get(norm_title(it.get("title_ar") or it.get("title")))
-        if not page:
-            page = story_page(story_tokens(it.get("title_ar") or it.get("title")), by_tokens, df)
         it["page_exists"] = bool(page)
         it["page_slug"] = page
         it["page_url"] = ("https://msalah3003-blip.github.io/ala-ras-kol-daqiqa/%s/" % page) if page else None
@@ -861,6 +864,7 @@ def enrich(payload):
             "fit_ar": it.get("fit_ar"),
             "outlet_count": it.get("outlet_count"),
             "published_at": it.get("first_published"),
+            "source_url": it.get("source_url"),
             "story_age_hours": age,
             "why": "%s outlets, %s old, property %s, fit %s" % (
                 it.get("outlet_count"),
@@ -882,6 +886,13 @@ def enrich(payload):
     shortlist = shown[:SHORTLIST_MAX]
     # A row held under the floor is recorded rather than dropped silently: a story that is ready, fresh
     # and has a property but no property good enough is a routing fact worth seeing, not a row to hide.
+    # Each shown row gets its brief, from its own source, with a hard timeout and no way to raise.
+    for row in shortlist:
+        url = row.get("source_url")
+        if not url:
+            row["brief"] = {"error": "no source url on the row"}
+            continue
+        row["brief"] = brief_from_page(url)
     below_fit = [{"title_ar": r.get("title_ar"), "property": r.get("property"),
                   "fit_score": r.get("fit_score"), "field": r.get("field")}
                  for r in eligible if (r.get("fit_score") or 0) < SHORTLIST_MIN_FIT]
@@ -969,6 +980,8 @@ def enrich(payload):
                      % DUP_NOTE_OVERLAP),
         },
         "shortlist": {"max": SHORTLIST_MAX, "count": len(shortlist), "eligible": len(eligible),
+                      "briefs": sum(1 for r in shortlist if (r.get("brief") or {}).get("facts")),
+                      "brief_errors": sum(1 for r in shortlist if (r.get("brief") or {}).get("error")),
                       "min_fit": SHORTLIST_MIN_FIT,
                       "below_fit_floor": len(below_fit),
                       "below_fit": below_fit[:10],

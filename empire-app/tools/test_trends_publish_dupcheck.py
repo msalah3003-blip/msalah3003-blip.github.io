@@ -23,8 +23,9 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 PUBLISHER = os.path.join(HERE, "trends-publish.py")
 WANTED = ("title_tokens", "title_overlap", "published_corpus", "published_duplicate",
           "dup_overlap", "dup_blocking", "dup_note", "numbers_in", "material_new_fact",
-          "update_verdict", "_same_figure", "_as_number", "property_is_dead", "property_urls")
-CONSTANTS = ("DEAD_STATUS", "PROPERTY_CHECK_TIMEOUT",
+          "update_verdict", "_same_figure", "_as_number", "property_is_dead", "property_urls", "brief_from_html")
+CONSTANTS = ("BRIEF_TIMEOUT", "BRIEF_FACTS", "BRIEF_SECTIONS",
+             "DEAD_STATUS", "PROPERTY_CHECK_TIMEOUT",
              "DUP_BLOCK_OVERLAP", "DUP_WINDOW_DAYS", "DUP_NOTE_OVERLAP",
              "_AR_DIACRITICS", "_AR_FOLD", "_AR_STOP", "_AR_DIGITS", "_NEW_PARTY",
              "MAX_UPDATES_PER_PAGE")
@@ -49,7 +50,8 @@ def load(path=PUBLISHER):
     for name in CONSTANTS:
         if name not in body:
             raise SystemExit("publisher no longer defines %s" % name)
-    ns = {"os": os, "re": __import__("re")}
+    ns = {"os": os, "re": __import__("re"), "html_mod": __import__("html"),
+          "urllib": __import__("urllib.request").request, "json": __import__("json")}
     exec(body, ns)
     return ns
 
@@ -168,6 +170,20 @@ def main():
         ("update: an unrelated story is neither", ns["update_verdict"](
             "زامبيا: أربع شركات للمياه تعزز إمدادات المياه", kuwait_old, corpus_u).get("verdict") == "new"),
     ]
+    snippet = (
+        "<html><body><nav>i24NEWS دقيقة 1 دقيقة 1 الولايات المتحدة السعودية إسرائيل</nav>"
+        "<p>ورفع البنك سعر الفائدة الرئيسي إلى 1.5% في اجتماعه يوم 18 ديسمبر، مقارنة بـ1.25% "
+        "سابقًا، وهو أعلى مستوى منذ 31 عامًا في تاريخ البنك.</p>"
+        "<ul><li>سعر الذهب 3743 جنيهًا</li></ul></body></html>")
+    brief = ns["brief_from_html"](snippet, "https://example.invalid/x")
+    joined = " ".join(brief.get("facts") or [])
+    brief_cases = [
+        ("brief: the article paragraph is kept", "1.5%" in joined and "31 عامًا" in joined),
+        ("brief: the navigation list is dropped", "i24NEWS" not in joined),
+        ("brief: a bullet list is dropped", "3743" not in joined),
+        ("brief: the skeleton has three sections", len(brief.get("sections") or []) == 3),
+        ("brief: the numbers are carried", "1.5" in (brief.get("numbers") or [])),
+    ]
     dead_cases = [
         ("a 404 is dead", ns["property_is_dead"](404) is True),
         ("a 410 is dead", ns["property_is_dead"](410) is True),
@@ -176,7 +192,7 @@ def main():
         ("a redirect status is alive", ns["property_is_dead"](301) is False),
         ("a failed check is not a dead property", ns["property_is_dead"]("unreachable") is False),
     ]
-    extra = extra + dead_cases
+    extra = extra + dead_cases + brief_cases
     for label, ok in extra:
         print("%s %s" % ("ok  " if ok else "FAIL", label))
         if not ok:
