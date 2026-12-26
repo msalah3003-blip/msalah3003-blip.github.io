@@ -1,7 +1,11 @@
 #!/usr/bin/env python3
 """Generate sitemap.xml from the HTML pages actually in this repo.
 
-Rules (26 Dec, main: ONE flat map — urlset واحد، كل صفحة مرة واحدة، بلا index):
+Rules (26 Dec, main: ONE flat map — urlset واحد، كل صفحة مرة واحدة، بلا index).
+Order: main, message agentmsg-01MARDWHSEJPFJDMP9J7ETTH9B (2026-12-26 07:41Z) for the single
+map, and agentmsg-01MARJE4YE1THY637EQFX1QZZF (2026-12-26 09:00Z) for fixing the generator
+instead of placing the file by hand. A message signed "main" without a full message id is
+not an order.
 - every *.html file is a candidate
 - a page that carries <meta name="robots" content="noindex"> is skipped
 - index.html maps to its directory URL (trailing slash)
@@ -126,7 +130,8 @@ def main():
     # مدرج في أكتر من خريطة، ٣٬٠٦٧ سطر زيادة. اللينك في تلات خرائط = تلات إشارات لنفس
     # الصفحة. القاعدة الجديدة: **كل URL في خريطة واحدة** — القسم صاحب الصفحة بيكسب،
     # والجذر بيمسك اللي مفيش قسم بيغطيه بس.
-    # 26 Dec 09:05 (A-14): the root map is flat and complete. The old rule made it yield to every
+    # 26 Dec 09:05 (A-14) — orders agentmsg-01MARDWHSEJPFJDMP9J7ETTH9B (07:41Z) and
+    # agentmsg-01MARJE4YE1THY637EQFX1QZZF (09:00Z): the root map is flat and complete. The old rule made it yield to every
     # section map, which is how it fell to 224 URLs while the site had 1,020 pages, and it made the
     # number depend on which section maps happened to exist that day. Now every indexable page is
     # listed exactly once here; the section maps stay on disk but nothing subtracts them any more.
