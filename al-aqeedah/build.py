@@ -62,7 +62,7 @@ NAV_ITEMS = [
     ("index.html#blog", "المدونة"),
 ]
 
-def head(title, desc, canonical, jsonld, extra_css=""):
+def head(title, desc, canonical, jsonld, extra_css="", image="assets/photos/og/hero-1200x630.jpg"):
     ld = "\n".join('<script type="application/ld+json">%s</script>' % json.dumps(x, ensure_ascii=False)
                    for x in jsonld)
     return f"""<!doctype html>
@@ -80,7 +80,10 @@ def head(title, desc, canonical, jsonld, extra_css=""):
 <meta property="og:title" content="{html.escape(title)}">
 <meta property="og:description" content="{html.escape(desc)}">
 <meta property="og:url" content="{canonical}">
-<meta property="og:image" content="{BASE}assets/photos/hero.jpg">
+<meta property="og:image" content="{BASE}{image}">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:image" content="{BASE}{image}">
 <meta property="og:locale" content="ar_AR">
 <meta name="twitter:card" content="summary_large_image">
 <script>(function(){{try{{var t=localStorage.getItem('aq-theme');if(t)document.documentElement.setAttribute('data-theme',t);}}catch(e){{}}}})();</script>
@@ -377,7 +380,8 @@ def article_page(a):
         jsonld.append({"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [
             {"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": x}} for q, x in faq_items]})
 
-    return (head(d["h1"], d["desc"], BASE + a["file"], jsonld)
+    return (head(d["h1"], d["desc"], BASE + a["file"], jsonld,
+                 image=f"assets/photos/og/{a['img'].rsplit('.', 1)[0]}-1200x630.jpg")
             + "\n<body class=\"site-aqeedah\">" + nav() + f"""
 <main id="main">
 <section class="ahero">
