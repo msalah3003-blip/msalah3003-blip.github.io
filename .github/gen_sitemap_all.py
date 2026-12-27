@@ -9,6 +9,7 @@ import os
 import re
 import subprocess
 import sys
+import urllib.parse
 import urllib.request
 from concurrent.futures import ThreadPoolExecutor
 
@@ -109,6 +110,21 @@ def main():
             # matched and a noindex page stayed in the sitemap. Add both spellings.
             if f.endswith('/index.html'):
                 noindex_paths.add('/' + f[:-len('index.html')])
+    # 2026-12-27 04:41: some section sitemaps in other repos carry raw Arabic locs (the trends
+    # pages). A raw loc is not a valid sitemap entry; the served page is the percent-encoded
+    # form. Normalise every merged url before the filters run, and leave ASCII urls untouched.
+    def norm(u):
+        try:
+            scheme, rest = u.split('://', 1)
+            host, _, path = rest.partition('/')
+            # only touch a path that still has non-ASCII in it: another repo's sitemap may
+            # already be percent-encoded, and quoting that again produced %25D8%25B7 (404).
+            if any(ord(ch) > 127 for ch in path):
+                path = urllib.parse.quote(path)
+            return scheme + '://' + host + '/' + path
+        except ValueError:
+            return u
+    urls = {norm(u) for u in urls}
     before = len(urls)
     def is_page(u):
         if not u.startswith('https://msalah3003-blip.github.io'):

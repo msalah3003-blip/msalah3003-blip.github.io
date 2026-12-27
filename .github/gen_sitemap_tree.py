@@ -16,6 +16,7 @@ import pathlib
 import re
 import subprocess
 import sys
+import urllib.parse
 import xml.etree.ElementTree as ET
 
 SITE = 'https://msalah3003-blip.github.io/'
@@ -23,9 +24,13 @@ LAST_MOD = '2026-12-26'
 SKIP_PARTS = {'.git', '_site', 'node_modules', '__pycache__'}
 SKIP_NAMES = {'404.html', 'all-pages.html'}
 SKIP_PREFIX = (
-    '.github/', 'ala-ras-build/tools/', 'ai-sehha/_src/', 'android/app/src/main/assets/',
+    '.github/', 'ala-ras-build/', 'ai-sehha/_src/', 'android/app/src/main/assets/',
     'empire-app/node_modules/',
 )
+# 2026-12-27 04:41: ala-ras-build is the SOURCE tree (gen.py, templates, editorial records).
+# Only 'ala-ras-build/tools/' was skipped, so ten source files were listed as published pages
+# and https://…/ala-ras-build/about.html answers 404. A map entry that 404s is worse than a
+# missing one: it spends crawl budget on a page that does not exist.
 
 
 def tracked_html():
@@ -57,11 +62,14 @@ def is_noindex(f):
 
 
 def url_of(f):
+    # 2026-12-27 04:41: the trends pages have Arabic folder names. They were written raw, which
+    # is not a valid sitemap loc; the served page is the percent-encoded form (it answers 200).
+    # quote() leaves already-ASCII paths untouched, so this cannot double-encode a plain slug.
     p = pathlib.PurePosixPath(f)
     if p.name == 'index.html':
         d = str(p.parent)
-        return SITE if d == '.' else SITE + d + '/'
-    return SITE + f
+        return SITE if d == '.' else SITE + urllib.parse.quote(d) + '/'
+    return SITE + urllib.parse.quote(f)
 
 
 def main():
