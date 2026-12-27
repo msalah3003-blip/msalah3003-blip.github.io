@@ -201,20 +201,46 @@ def main():
             return False
         return path not in noindex_paths
 
-    # 2026-12-27 (main): صفحة حقيقية الجينيريتور مكانش بيجيبها، وأي إعادة بناء كانت بتشيلها
-    # من الخريطة من غير ما حد ياخد باله. مثبّتة هنا.
+    # 2026-12-27 (main): ØµÙØ­Ø© Ø­ÙÙÙÙØ© Ø§ÙØ¬ÙÙÙØ±ÙØªÙØ± ÙÙØ§ÙØ´ Ø¨ÙØ¬ÙØ¨ÙØ§Ø ÙØ£Ù Ø¥Ø¹Ø§Ø¯Ø© Ø¨ÙØ§Ø¡ ÙØ§ÙØª Ø¨ØªØ´ÙÙÙØ§
+    # ÙÙ Ø§ÙØ®Ø±ÙØ·Ø© ÙÙ ØºÙØ± ÙØ§ Ø­Ø¯ ÙØ§Ø®Ø¯ Ø¨Ø§ÙÙ. ÙØ«Ø¨ÙØªØ© ÙÙØ§.
     #
-    # قاعدة إلزامية لأي إضافة في ALWAYS: الصفحة لازم تكون index,follow.
-    # ALWAYS بتضيف بعد الفلترة، يعني بتتحدى sitemap_finalize.keep() — وأي صفحة عليها
-    # <meta name="robots" content="noindex"> بتتشال في الفاينالايزر عند النشر مهما كتبنا هنا،
-    # لأن sitemap_audit.py بيكتبها في .github/dead_sitemap_paths.txt.
-    # وده اللي حصل مع all-pages.html: كانت هنا، والفاينالايزر رمّاها كل نشر.
-    # main 27 Dec 07:30: all-pages.html بتتشال من هنا — هي noindex,follow ومتلينكة من ١١٧١
-    # صفحة، فمكسبها في السايتماب صفر وتكلفتها إشارة متناقضة. نفس قاعدة search.html.
+    # ÙØ§Ø¹Ø¯Ø© Ø¥ÙØ²Ø§ÙÙØ© ÙØ£Ù Ø¥Ø¶Ø§ÙØ© ÙÙ ALWAYS: Ø§ÙØµÙØ­Ø© ÙØ§Ø²Ù ØªÙÙÙ index,follow.
+    # ALWAYS Ø¨ØªØ¶ÙÙ Ø¨Ø¹Ø¯ Ø§ÙÙÙØªØ±Ø©Ø ÙØ¹ÙÙ Ø¨ØªØªØ­Ø¯Ù sitemap_finalize.keep() â ÙØ£Ù ØµÙØ­Ø© Ø¹ÙÙÙØ§
+    # <meta name="robots" content="noindex"> Ø¨ØªØªØ´Ø§Ù ÙÙ Ø§ÙÙØ§ÙÙØ§ÙØ§ÙØ²Ø± Ø¹ÙØ¯ Ø§ÙÙØ´Ø± ÙÙÙØ§ ÙØªØ¨ÙØ§ ÙÙØ§Ø
+    # ÙØ£Ù sitemap_audit.py Ø¨ÙÙØªØ¨ÙØ§ ÙÙ .github/dead_sitemap_paths.txt.
+    # ÙØ¯Ù Ø§ÙÙÙ Ø­ØµÙ ÙØ¹ all-pages.html: ÙØ§ÙØª ÙÙØ§Ø ÙØ§ÙÙØ§ÙÙØ§ÙØ§ÙØ²Ø± Ø±ÙÙØ§ÙØ§ ÙÙ ÙØ´Ø±.
+    # main 27 Dec 07:30: all-pages.html Ø¨ØªØªØ´Ø§Ù ÙÙ ÙÙØ§ â ÙÙ noindex,follow ÙÙØªÙÙÙÙØ© ÙÙ Ù¡Ù¡Ù§Ù¡
+    # ØµÙØ­Ø©Ø ÙÙÙØ³Ø¨ÙØ§ ÙÙ Ø§ÙØ³Ø§ÙØªÙØ§Ø¨ ØµÙØ± ÙØªÙÙÙØªÙØ§ Ø¥Ø´Ø§Ø±Ø© ÙØªÙØ§ÙØ¶Ø©. ÙÙØ³ ÙØ§Ø¹Ø¯Ø© search.html.
     ALWAYS = (
         'https://msalah3003-blip.github.io/molakhas-all.html',
     )
     urls = sorted(set(u for u in urls if is_page(u)) | set(ALWAYS))
+
+    # 2026-12-27 15:15 (A-14), main's instruction: the served map is the reference, and this map
+    # must match it - in that direction only. Two things the publish step does that this one did
+    # not: it adds the pages the build writes (/all-articles.html plus one /SECTION/all.html per
+    # section of three or more pages), and it applies sitemap_finalize (dead_sitemap_paths,
+    # index.html -> directory). The section rule is imported from gen_articles_hub - the script
+    # that actually writes those pages - not copied: two rules for one page is how today's
+    # counts drifted apart in the first place.
+    sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+    try:
+        import gen_articles_hub as hub
+        per = {}
+        for f, _title in hub.pages():
+            if '/' in f:
+                sec = f.split('/')[0]
+                per[sec] = per.get(sec, 0) + 1
+        made = {HOST + '/' + s + '/all.html' for s, n in per.items() if n >= 3}
+        urls = sorted(set(urls) | made | {HOST + '/all-articles.html'})
+        print('build pages added: %d section hubs + all-articles' % len(made))
+    except Exception as exc:  # a hub that cannot be read must not empty the map
+        print('generated pages not added: %s' % exc)
+    try:
+        import sitemap_finalize as fin
+        urls = fin.finalize(urls)
+    except Exception as exc:
+        print('sitemap_finalize not applied: %s' % exc)
 
     # 2026-12-27 (A-14): a page in this repo gets the date of its last commit. Shallow checkouts
     # answer nothing, so the git dates only fill the gaps the section maps left.
@@ -253,7 +279,7 @@ def main():
                      'is a broken run, not an audit' % (len(urls), old_n))
 
     def entry(u):
-        lm = lastmods.get(u)
+        lm = lastmods.get(u) or lastmods.get(u + 'index.html')
         return ('  <url><loc>%s</loc><lastmod>%s</lastmod></url>\n' % (u, lm)) if lm \
             else ('  <url><loc>%s</loc></url>\n' % u)
     body = ''.join(entry(u) for u in urls)
