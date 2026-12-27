@@ -717,11 +717,18 @@ def _html_noindex(site, p):
     return bool(ROBOTS_NOINDEX.search(head))
 
 
+# Utility pages, not content: they stay linked from every page (AdSense review needs privacy
+# reachable) and stay at 200, but they are not stories and do not belong in the map. The list is
+# three filenames that will not grow.
+UTILITY = {"about.html", "privacy.html", "terms.html", "contact.html"}
+
+
 def write_sitemaps(site, cfg, base, pages):
     indexable = [
         p for p in pages
         if not cfg["pages"].get(p.rel, {}).get("robots", "").startswith("noindex")
         and not _html_noindex(site, p)
+        and os.path.basename(p.rel) not in UTILITY
     ]
     dates = [p.date_published[:10] for p in pages if p.date_published]
     newest = max(dates) if dates else datetime.now().strftime("%Y-%m-%d")
