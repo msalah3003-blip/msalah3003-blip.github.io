@@ -3058,6 +3058,7 @@ def cmd_build(args):
 <tbody>%(trs)s</tbody></table>
 <p><a href="about.html">قواعد النشر</a> · <a href="contact.html">تواصل مع التحرير</a></p>
 </section>
+<div class="blog-links" style="margin:26px 0 0;padding:16px 18px;border:1px solid rgba(255,255,255,.14);border-radius:14px;text-align:center;font-size:15px;line-height:1.9">   <span style="opacity:.75">المدونة:</span>   <a href="https://ala-ras-kol-daqiqa.blogspot.com/" rel="noopener">المدونة</a> · <a href="https://ala-ras-kol-daqiqa.blogspot.com/p/blog-page.html" rel="noopener">عن المدونة</a> · <a href="https://ala-ras-kol-daqiqa.blogspot.com/p/blog-page_25.html" rel="noopener">اتصل بنا</a> </div> 
 </div></main>
 <footer class="bottom"><div class="wrap"><p><a href="index.html">%(brand)s</a></p></div></footer>
 </body></html>
@@ -3113,6 +3114,7 @@ def cmd_build(args):
 <p><strong>تاريخ السحب:</strong> %(when)s</p>
 <p>السياسة اللي بنمشي عليها: أي تحقيق بيتسحب بيتسجل هنا بسبب مكتوب، والصفحة بتفضل على نفس الرابط عشان اللي وصله اللينك يعرف إنه اتسحب — مش يلاقي 404 من غير تفسير. <a href="../about.html">قواعد النشر</a></p>
 </section>
+<div class="blog-links" style="margin:26px 0 0;padding:16px 18px;border:1px solid rgba(255,255,255,.14);border-radius:14px;text-align:center;font-size:15px;line-height:1.9">   <span style="opacity:.75">المدونة:</span>   <a href="https://ala-ras-kol-daqiqa.blogspot.com/" rel="noopener">المدونة</a> · <a href="https://ala-ras-kol-daqiqa.blogspot.com/p/blog-page.html" rel="noopener">عن المدونة</a> · <a href="https://ala-ras-kol-daqiqa.blogspot.com/p/blog-page_25.html" rel="noopener">اتصل بنا</a> </div> 
 </div></main>
 <footer class="bottom"><div class="wrap"><p><a href="../index.html">%(brand)s</a> · <a href="../about.html">عن الموقع</a></p></div></footer>
 </body></html>

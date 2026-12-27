@@ -715,14 +715,34 @@ def _html_noindex(site, p):
     # a guard that silently reads nothing is worse than no guard, because the map looks clean.
     rel = getattr(p, "rel", "") or ""
     cands = [os.path.join(site, rel), os.path.join(site, os.path.basename(site), rel), rel]
+    # The url is the one thing that is always absolute and always right: build the file path from it
+    # instead of trusting rel, which is what kept the 115 trend cards in the map across two builds.
+    url = getattr(p, "url", "") or ""
+    m = re.match(r"https?://[^/]+/(.*)$", url)
+    if m:
+        path_part = m.group(1)
+        if path_part.endswith("/") or path_part == "":
+            path_part += "index.html"
+        cands = [os.path.join(site, path_part),
+                 os.path.join(site, os.path.basename(site), path_part)] + cands
     for path in cands:
         if not path or not os.path.isfile(path):
             continue
         try:
-            head = open(path, encoding="utf-8", errors="ignore").read(3000)
+            # the whole page: the summary sits well past the first 3,000 characters, and reading a
+            # window made every card look thin - the build after that dropped all 117 from the map.
+            head = open(path, encoding="utf-8", errors="ignore").read()
         except OSError:
             continue
-        return bool(ROBOTS_NOINDEX.search(head))
+        if ROBOTS_NOINDEX.search(head):
+            return True
+        # A trend card with no summary and no source is a stored guess whoever wrote it. Measured
+        # 27 Dec: 41 of the 113 cards in the map had no blockquote at all, because the sweep that
+        # marks them runs in the trends workflow and gen.py writes the same pages from the same
+        # feed - the first writer wins and never sees the sweep. The map decides from the page.
+        if '/trends/' in (getattr(p, "url", "") or "") and "<blockquote" not in head:
+            return True
+        return False
     return False
 
 
