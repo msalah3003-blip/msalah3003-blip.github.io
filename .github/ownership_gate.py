@@ -64,7 +64,12 @@ def repo_name():
 
 
 def changed_files(base, head):
-    out = sh('git', 'diff', '--name-status', base, head)
+    # 2026-12-27 (A-14): a file name with Arabic in it comes back from git quoted and
+    # octal-escaped ("ala-ras-build/editorial/trend-\331\205..."), so the leading quote stopped
+    # every prefix match and the gate refused a path its grant covers. Measured on commit 566e9dd:
+    # the trend engine held the grant for ala-ras-build/editorial/ and was refused on every
+    # non-ASCII file name in it. Ask git for raw names instead.
+    out = sh('git', '-c', 'core.quotePath=false', 'diff', '--name-status', base, head)
     files = []
     for line in out.splitlines():
         parts = line.split('\t')
@@ -127,7 +132,7 @@ def parents(rev):
 
 def commit_files(rev):
     """What one commit changed on its own (first-parent view)."""
-    out = sh('git', 'show', '--format=', '--name-status', rev)
+    out = sh('git', '-c', 'core.quotePath=false', 'show', '--format=', '--name-status', rev)
     files = []
     for line in out.splitlines():
         parts = line.split('\t')
@@ -144,7 +149,7 @@ def merge_own_files(rev):
     parents. This is a tree comparison, not a list of paths: the earlier path-set check let a merge
     rewrite a file the branch had touched, because the path was already in the set.
     """
-    out = sh('git', 'show', '--format=', '--name-status', '-c', rev)
+    out = sh('git', '-c', 'core.quotePath=false', 'show', '--format=', '--name-status', '-c', rev)
     files = []
     for line in out.splitlines():
         parts = line.split('\t')
