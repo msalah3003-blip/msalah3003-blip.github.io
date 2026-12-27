@@ -131,6 +131,10 @@ def main():
             # neither is a parser that found nothing on a page that had something.
             check("a blocked fetch and a prose-less page are counted apart",
                   "brief_blocked" in sl and "brief_thin_short_page" in sl)
+            # 27 Dec, 20:02: the alternate-outlet search was returning nothing and saying nothing.
+            # "Google rate-limited us" and "nobody else covered it" are different facts.
+            check("the alternate-outlet search reports its own result",
+                  isinstance(sl.get("brief_alternates"), dict))
             check("the thin-brief causes are counts, not flags",
                   all(isinstance(sl.get(k), int) for k in ("brief_thin_no_numbers",
                                                            "brief_thin_few_facts",

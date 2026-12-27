@@ -103,7 +103,7 @@ if old and old >= new:
 # old while the story is a week old, and a reader that treats the first as the second calls a
 # four-day-old story new. Both facts are written now, plus a stable id so one topic can be followed
 # across runs and matched to the radar.
-import hashlib, re, urllib.request, email.utils
+import hashlib, re, urllib.request, urllib.error, email.utils
 import html as html_mod
 from concurrent.futures import ThreadPoolExecutor
 
@@ -805,6 +805,16 @@ def brief_with_retry(url, tries=2):
     return last or {"source_url": url, "error": "no attempt made"}
 
 
+# 27 Dec, 20:02: the fallback that was supposed to save a blocked source was returning nothing.
+# Measured on the four blocked rows of the 17:30Z feed: alternate_urls gave 0 links for all four.
+# The reason is in the query, not the code around it - Google News answers the exact quoted title
+# with HTTP 429 (three of nine probes in one minute), the same query unquoted with 200 and 55 items,
+# and the first six words with 200 and 73. And the except below swallowed the 429, so "Google said
+# no" and "nobody else covered it" arrived at the caller as the same empty list. The counters say
+# which one happened.
+ALTERNATE_STATS = {"calls": 0, "http_429": 0, "empty": 0, "found": 0}
+
+
 def alternate_urls(title, avoid_host, limit=2, timeout=None):
     """Other outlets' links for the same headline, from Google News' own search.
 
@@ -814,15 +824,34 @@ def alternate_urls(title, avoid_host, limit=2, timeout=None):
     host that refused one fetch.
     """
     timeout = BRIEF_TIMEOUT if timeout is None else timeout
-    q = urllib.parse.quote('"%s"' % (title or "").strip())
-    if not q or q == "%22%22":
+    title = (title or "").strip()
+    if not title:
         return []
-    url = ("https://news.google.com/rss/search?q=%s&hl=ar&gl=EG&ceid=EG:ar" % q)
-    try:
-        req = urllib.request.Request(url, headers={"User-Agent": BROWSER_UA})
-        with urllib.request.urlopen(req, timeout=timeout) as r:
-            raw = r.read(400000).decode("utf-8", "replace")
-    except Exception:
+    # Two queries, cheapest first: the exact title, then its first six words. Google rate-limits the
+    # quoted form hardest, so an empty or refused answer from it is not the end of the search.
+    queries = ['"%s"' % title, " ".join(title.split()[:6])]
+    raw = None
+    ALTERNATE_STATS["calls"] += 1
+    for qi, query in enumerate(queries):
+        url = ("https://news.google.com/rss/search?q=%s&hl=ar&gl=EG&ceid=EG:ar"
+               % urllib.parse.quote(query))
+        try:
+            req = urllib.request.Request(url, headers={"User-Agent": BROWSER_UA})
+            with urllib.request.urlopen(req, timeout=timeout) as r:
+                raw = r.read(400000).decode("utf-8", "replace")
+        except urllib.error.HTTPError as e:
+            if e.code == 429:
+                ALTERNATE_STATS["http_429"] += 1
+            raw = None
+            continue
+        except Exception:
+            raw = None
+            continue
+        if raw and "<item>" in raw:
+            break
+        raw = None
+    if not raw:
+        ALTERNATE_STATS["empty"] += 1
         return []
     out = []
     for m in re.finditer(r"(?is)<item>(.*?)</item>", raw):
@@ -839,6 +868,10 @@ def alternate_urls(title, avoid_host, limit=2, timeout=None):
             out.append(u)
         if len(out) >= limit:
             break
+    if out:
+        ALTERNATE_STATS["found"] += 1
+    else:
+        ALTERNATE_STATS["empty"] += 1
     return out
 
 
@@ -1835,6 +1868,10 @@ def enrich(payload):
                       # (blocked) or the page holds almost no prose (short_page).
                       "brief_blocked": brief_blocked,
                       "brief_thin_short_page": brief_thin_short_page,
+                      # and whether the second outlet was even reachable: Google News answers the
+                      # exact quoted title with 429 more often than the six-word query, and the
+                      # difference is the whole fallback for a host that refused us.
+                      "brief_alternates": dict(ALTERNATE_STATS),
                       "briefs_breaking": sum(1 for i in items
                                              if (i.get("brief") or {}).get("shape") == "breaking"),
                       "briefs_shortlist": sum(1 for r in shortlist if (r.get("brief") or {}).get("facts")),
