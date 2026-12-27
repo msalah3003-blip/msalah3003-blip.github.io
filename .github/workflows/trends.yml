@@ -445,6 +445,15 @@ jobs:
       # Measured baseline: 1 page for 44 rows. One page per eligible row, written AFTER the feed exists
       # (it reads data/trends/latest.json, which the publish step above writes) and before the commit,
       # so the pages land in the same cycle. Idempotent by slug, never fatal.
+      # 27 Dec, the owner's law: no article goes live without an image. The card is drawn here from
+      # the row's own facts (headline, corroboration count, age) - nothing borrowed. Pillow is the only
+      # thing this needs and the runner does not ship it, so it is installed once per run, and a failure
+      # to install leaves the page building without a card rather than stopping the cycle.
+      - name: Make sure the card renderer can run
+        continue-on-error: true
+        run: |
+          python3 -c "import PIL" 2>/dev/null || python3 -m pip install --quiet --user pillow
+
       - name: Build the trend pages
         continue-on-error: true
         run: python3 empire-app/tools/trends-pages.py

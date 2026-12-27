@@ -21,6 +21,12 @@ import os
 import re
 import sys
 
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+try:
+    from trends_card import draw_card, alt_text
+except Exception:  # pillow missing is not a reason to lose the page
+    draw_card = alt_text = None
+
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 FEED = os.path.join(ROOT, "data", "trends", "latest.json")
 OUTDIR = os.path.join(ROOT, "ala-ras-kol-daqiqa", "trends")
@@ -84,6 +90,7 @@ def page_html(it, brief, index_rows):
     if not (brief and brief.get("numbers")):
         labels.append("ملخص أولي من المصدر")
     label_html = "".join('<span class="trend-label">%s</span>' % esc(l) for l in labels)
+    alt = alt_text(it) if alt_text else (title or "بطاقة الخبر")
     ld = {"@context": "https://schema.org", "@type": "NewsArticle", "headline": title,
           "inLanguage": "ar", "url": canon,
           "datePublished": (it.get("first_published") or it.get("published_at") or ""),
@@ -103,6 +110,17 @@ def page_html(it, brief, index_rows):
 <meta name="description" content="%s">
 <meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1">
 <link rel="canonical" href="%s">
+<meta property="og:type" content="article">
+<meta property="og:title" content="%s">
+<meta property="og:description" content="%s">
+<meta property="og:url" content="%s">
+<meta property="og:image" content="%scard.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="%s">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="%scard.png">
+<meta name="twitter:image:alt" content="%s">
 <link rel="stylesheet" href="../../style.css">
 <link rel="stylesheet" href="../../ala-share.css">
 <link rel="stylesheet" href="../../ala-extra.css">
@@ -113,6 +131,8 @@ def page_html(it, brief, index_rows):
   font-size:.85em;background:#f1e9d8;color:#6b4b12;border:1px solid #d8c8a8}
 .trend-labels{margin:0 0 10px}
 .trend-meta{color:#555;font-size:.9em;margin:0 0 14px}
+.trend-figure{margin:0 0 14px}
+.trend-figure img{display:block;width:100%%;height:auto;border-radius:10px}
 </style>
 <script type="application/ld+json">%s</script>
 </head>
@@ -121,6 +141,7 @@ def page_html(it, brief, index_rows):
 <main class="trend-main">
 <article>
 <h1>%s</h1>
+<figure class="trend-figure"><img src="card.png" alt="%s" width="1200" height="630"></figure>
 <p class="trend-labels">%s</p>
 <p class="trend-meta">%s%s%s</p>
 %s
@@ -131,8 +152,10 @@ def page_html(it, brief, index_rows):
 <footer class="trend-foot"><p>الصفحة دي جزء من فيد الترند اليومي. المصدر الأصلي مذكور فوق، والصف موسوم بحالته.</p></footer>
 </body>
 </html>
-""" % (esc(title), esc(desc), esc(canon), json.dumps(ld, ensure_ascii=False),
-       esc(title), label_html, (esc(pubs) + " · ") if pubs else "",
+""" % (esc(title), esc(desc), esc(canon),
+       esc(title), esc(desc), esc(canon), esc(canon), esc(alt), esc(canon), esc(alt),
+       json.dumps(ld, ensure_ascii=False),
+       esc(title), esc(alt), label_html, (esc(pubs) + " · ") if pubs else "",
        (esc(str(outlets)) + " مصدر · ") if outlets else "", esc(field),
        "\n".join(body), more)
 
@@ -196,6 +219,13 @@ def main():
         os.makedirs(d, exist_ok=True)
         with open(os.path.join(d, "index.html"), "w", encoding="utf-8") as f:
             f.write(page_html(it, briefs.get(str(it.get("topic_id"))), rows))
+        # the card the page points at: drawn here from the row's own facts, so the page and its
+        # og:image are never two different stories
+        if draw_card:
+            try:
+                draw_card(it, os.path.join(d, "card.png"))
+            except Exception as e:
+                print("trends-pages: card failed for %s (%s)" % (slug, e))
         made += 1
     if rows:
         os.makedirs(OUTDIR, exist_ok=True)
@@ -211,8 +241,9 @@ def main():
                     '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'
                     '<url><loc>%s</loc></url>%s</urlset>\n' % (esc(SITE), urls))
     print("trends-pages: %d eligible rows, %d pages written, %d already there, "
-          "%d single-source queued -> %s"
-          % (len(rows), made, skipped, queued, os.path.relpath(OUTDIR, ROOT)))
+          "%d single-source queued, cards %s -> %s"
+          % (len(rows), made, skipped, queued, "on" if draw_card else "OFF (no pillow)",
+             os.path.relpath(OUTDIR, ROOT)))
     return 0
 
 
