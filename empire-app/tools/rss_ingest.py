@@ -61,6 +61,12 @@ FEEDS = [
     ("ScienceDaily Science", "en", "science", "https://www.sciencedaily.com/rss/top/science.xml"),
     ("ScienceDaily Health", "en", "health", "https://www.sciencedaily.com/rss/health_medicine.xml"),
     ("ScienceDaily Animals", "en", "animals", "https://www.sciencedaily.com/rss/plants_animals.xml"),
+    # 27 Dec, main's decision: the animal blog has no material because the wires carry no animal
+    # story, not because its terms are too few - 682 rows today held none. Two more nature sources,
+    # both opened and answering with rows before they were added:
+    #   Phys.org Biology  30 items   ScienceAlert  10 items
+    ("Phys.org Biology", "en", "animals", "https://phys.org/rss-feed/biology-news/"),
+    ("ScienceAlert", "en", "animals", "https://www.sciencealert.com/rss"),
     ("Live Science", "en", "science", "https://www.livescience.com/feeds/all"),
     ("Science News", "en", "science", "https://www.sciencenews.org/feed"),
     ("NPR Science", "en", "science", "https://feeds.npr.org/1003/rss.xml"),

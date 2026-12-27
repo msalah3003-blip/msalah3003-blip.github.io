@@ -875,6 +875,46 @@ def alternate_urls(title, avoid_host, limit=2, timeout=None):
     return out
 
 
+def page_published_date(url, timeout=None):
+    """The date the page itself claims, from its own structured data, or None.
+
+    main's decision, 27 Dec 20:57: the age of a story is the age of the event, not the age of the
+    Arabic page that carried it. A republished four-month-old story reached the feed today as
+    "2.2 hours old, ready" - ABC published it on 2026-08-09. The page states its own date in
+    datePublished or article:published_time; reading it is the only way to see that.
+    """
+    timeout = BRIEF_TIMEOUT if timeout is None else timeout
+    try:
+        req = urllib.request.Request(url, headers={"User-Agent": BROWSER_UA,
+                                                   "Accept": "text/html,application/xhtml+xml"})
+        with urllib.request.urlopen(req, timeout=timeout) as r:
+            raw = r.read(400000).decode("utf-8", "replace")
+    except Exception:
+        return None
+    for pat in (r'"datePublished"\s*:\s*"([^"]+)"',
+                r'property=["\']article:published_time["\']\s+content=["\']([^"\']+)',
+                r'content=["\']([^"\']+)["\']\s+property=["\']article:published_time'):
+        m = re.search(pat, raw)
+        if m:
+            return m.group(1).strip()
+    return None
+
+
+def earliest_outlet_date(row, timeout=None):
+    """The oldest publication date among the other outlets' pages for this story, or None."""
+    title = row.get("title_ar") or row.get("title") or ""
+    avoid = source_host(row.get("source_url") or "")
+    dates = []
+    for u in alternate_urls(title, avoid, limit=2, timeout=timeout):
+        d = page_published_date(u, timeout=timeout)
+        if d:
+            dates.append((parse_dt(d) or 0, d))
+    dates = [x for x in dates if x[0]]
+    if not dates:
+        return None
+    return min(dates)[1]
+
+
 def source_host(url):
     """The domain a URL sits on, without www - the unit a two-domain check counts in."""
     m = re.match(r"https?://([^/]+)", (url or "").strip())
@@ -1598,7 +1638,29 @@ def enrich(payload):
         b["topic_prev"] = row.get("topic_prev")
         row["brief"] = b
         kept_rows.append(row)
-    shortlist = kept_rows
+    # main's decision, 27 Dec 20:57: a republished story is not a new story. Before the shortlist is
+    # final, the other outlets' own dates are read; when one of them is older than the freshness
+    # window, the row is marked republished-old and taken off the list a writer works from. It stays
+    # in the feed as the engine's record.
+    republished_old = 0
+    for row in kept_rows:
+        if int(row.get("outlet_count") or 0) < 2:
+            continue
+        try:
+            d = earliest_outlet_date(row)
+        except Exception:
+            d = None
+        if not d:
+            continue
+        row["earliest_outlet_at"] = d
+        ts = parse_dt(d) or 0
+        seen = parse_dt(row.get("published_at") or "") or 0
+        if ts and seen and (seen - ts) > SHORTLIST_MAX_AGE_HOURS * 3600:
+            row["republished_old"] = True
+            row["why_not"] = "republished-old"
+            row["republished_hours_older"] = round((seen - ts) / 3600.0, 1)
+            republished_old += 1
+    shortlist = [r for r in kept_rows if not r.get("republished_old")]
 
     # 27 Dec, main 15:15: the brief ceiling was costing more than it saved. Five rows a cycle got a
     # brief, so every article past those five meant reading the source by hand - twelve minutes of work
@@ -1872,6 +1934,9 @@ def enrich(payload):
                       # exact quoted title with 429 more often than the six-word query, and the
                       # difference is the whole fallback for a host that refused us.
                       "brief_alternates": dict(ALTERNATE_STATS),
+                      # a story republished today that an outlet carried weeks ago is not news:
+                      # counted here so the feed says how many were caught, not just that the rule exists.
+                      "republished_old": republished_old,
                       "briefs_breaking": sum(1 for i in items
                                              if (i.get("brief") or {}).get("shape") == "breaking"),
                       "briefs_shortlist": sum(1 for r in shortlist if (r.get("brief") or {}).get("facts")),
