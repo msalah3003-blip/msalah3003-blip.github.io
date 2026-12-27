@@ -141,14 +141,18 @@ def main():
             return False
         return path not in noindex_paths
 
-    # 2026-12-27 (main): تلات صفحات حقيقية الجينيريتور مكانش بيجيبهم، وأي إعادة بناء
-    # كانت بتشيلهم من الخريطة من غير ما حد ياخد باله. مثبّتين هنا.
-    # ملاحظة: ala-ras-kol-daqiqa/search.html مش في القايمة لأن الصفحة نفسها فيها
-    # <meta name="robots" content="noindex"> — سايتماب بيعلن صفحة بتقول لمحرك البحث
-    # ماتفهرسهاش إشارة متناقضة. لو عايزها في الخريطة، لازم تتشال الـnoindex منها الأول.
+    # 2026-12-27 (main): صفحة حقيقية الجينيريتور مكانش بيجيبها، وأي إعادة بناء كانت بتشيلها
+    # من الخريطة من غير ما حد ياخد باله. مثبّتة هنا.
+    #
+    # قاعدة إلزامية لأي إضافة في ALWAYS: الصفحة لازم تكون index,follow.
+    # ALWAYS بتضيف بعد الفلترة، يعني بتتحدى sitemap_finalize.keep() — وأي صفحة عليها
+    # <meta name="robots" content="noindex"> بتتشال في الفاينالايزر عند النشر مهما كتبنا هنا،
+    # لأن sitemap_audit.py بيكتبها في .github/dead_sitemap_paths.txt.
+    # وده اللي حصل مع all-pages.html: كانت هنا، والفاينالايزر رمّاها كل نشر.
+    # main 27 Dec 07:30: all-pages.html بتتشال من هنا — هي noindex,follow ومتلينكة من ١١٧١
+    # صفحة، فمكسبها في السايتماب صفر وتكلفتها إشارة متناقضة. نفس قاعدة search.html.
     ALWAYS = (
         'https://msalah3003-blip.github.io/molakhas-all.html',
-        'https://msalah3003-blip.github.io/all-pages.html',
     )
     urls = sorted(set(u for u in urls if is_page(u)) | set(ALWAYS))
 
