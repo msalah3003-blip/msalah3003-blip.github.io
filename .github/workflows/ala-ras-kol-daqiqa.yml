@@ -240,8 +240,13 @@ jobs:
           fi
           slugs=$(python3 -c "import json;raw=open('/tmp/status.out',encoding='utf-8',errors='replace').read();i=raw.find('{');d=json.JSONDecoder().raw_decode(raw[i:])[0] if i>=0 else {};print(' '.join(d.get('published') or []))" 2>/dev/null || echo "")
           if [ -z "$slugs" ]; then
+            # الصفحات اللي الكوميت ده كتبها بنفسه: ده الإثبات المباشر، مش استنتاج من الـeditorial.
+            slugs=$(git diff --name-only HEAD~1 HEAD -- ala-ras-kol-daqiqa 2>/dev/null | sed -n 's#^ala-ras-kol-daqiqa/\([^/]*\)/index\.html$#\1#p' | grep -v '^trends$' || true)
+            [ -n "$slugs" ] && echo "قائمة published[] مش موجودة في مخرج الحالة — راجع على الصفحات اللي الكوميت كتبها"
+          fi
+          if [ -z "$slugs" ]; then
             slugs=$(git diff --name-only HEAD~1 HEAD -- ala-ras-build/editorial 2>/dev/null | sed -n 's#ala-ras-build/editorial/\(.*\)\.json#\1#p' | grep -v '^_' || true)
-            [ -n "$slugs" ] && echo "مخرج الحالة مقروءش — راجع على slugs من فرق الـeditorial بدلًا منه"
+            [ -n "$slugs" ] && echo "مفيش صفحات في الكوميت — راجع على slugs من فرق الـeditorial"
           fi
           if [ -z "$slugs" ]; then echo "::warning title=ala-ras-kol-daqiqa::مفيش slugs من مخرج البناء ولا من فرق الـeditorial — مفيش إثبات ممكن في الـrun ده"; exit 0; fi
           echo "هتأكد على: $slugs"
