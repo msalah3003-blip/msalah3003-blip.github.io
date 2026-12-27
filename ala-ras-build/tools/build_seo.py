@@ -700,10 +700,28 @@ def _sitemap_url(u):
     return urlunsplit((p.scheme, p.netloc, quote(p.path, safe="/"), quote(p.query, safe="=&"), ""))
 
 
+ROBOTS_NOINDEX = re.compile(r'<meta[^>]+name=["\']robots["\'][^>]*noindex', re.I)
+
+
+def _html_noindex(site, p):
+    """A page that tells crawlers noindex must not be announced, whoever wrote the tag.
+
+    main 17:00 (27 Dec): the config only knows the pages the section generator writes. Cards,
+    print views and anything else marked in the HTML itself were still listed - 105 trend cards
+    in this map, 43 of them with no summary and no source. The page is the source of truth.
+    """
+    try:
+        head = open(os.path.join(site, p.rel), encoding="utf-8", errors="ignore").read(3000)
+    except OSError:
+        return False
+    return bool(ROBOTS_NOINDEX.search(head))
+
+
 def write_sitemaps(site, cfg, base, pages):
     indexable = [
         p for p in pages
         if not cfg["pages"].get(p.rel, {}).get("robots", "").startswith("noindex")
+        and not _html_noindex(site, p)
     ]
     dates = [p.date_published[:10] for p in pages if p.date_published]
     newest = max(dates) if dates else datetime.now().strftime("%Y-%m-%d")
