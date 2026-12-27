@@ -127,6 +127,10 @@ def main():
             check("the three causes of a thin brief reach the feed",
                   all(k in sl for k in ("brief_thin_no_numbers", "brief_thin_few_facts",
                                         "brief_thin_single_outlet")))
+            # 27 Dec, 19:58: a blocked page and a page with no prose are not the same cause, and
+            # neither is a parser that found nothing on a page that had something.
+            check("a blocked fetch and a prose-less page are counted apart",
+                  "brief_blocked" in sl and "brief_thin_short_page" in sl)
             check("the thin-brief causes are counts, not flags",
                   all(isinstance(sl.get(k), int) for k in ("brief_thin_no_numbers",
                                                            "brief_thin_few_facts",

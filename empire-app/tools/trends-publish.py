@@ -1584,6 +1584,16 @@ def enrich(payload):
     # is the difference between reading a cause and guessing at one.
     def _brief_reasons(b, row):
         out = []
+        # 27 Dec, 19:58: measured on the 17:30Z feed by fetching every source_url with the engine's own
+        # headers - 9 of 32 answered HTTP 403 (alarabiya, ft.com, mc-doualiya, darelhilal, investing,
+        # economygates, gate.ahram, alaraby). A blocked page carries no numbers because we never read
+        # it, not because it had none, and counting the two the same way hides the wall behind a
+        # parser story. body_words separates the other direction: a 30-word video blurb is a page that
+        # exists and holds no prose, so the row needs a different outlet, not a looser parser.
+        if b.get("error"):
+            out.append("blocked")
+        if (b.get("body_words") or 0) < 200:
+            out.append("short_page")
         if len(b.get("numbers") or []) < BRIEF_MIN_NUMBERS:
             out.append("no_numbers")
         if len([f for f in (b.get("facts") or []) if len(str(f).split()) >= 6]) < 2:
@@ -1617,6 +1627,8 @@ def enrich(payload):
     brief_thin_no_numbers = 0
     brief_thin_few_facts = 0
     brief_thin_single_outlet = 0
+    brief_blocked = 0
+    brief_thin_short_page = 0
     if brief_queue:
         with ThreadPoolExecutor(max_workers=6) as ex:
             for row, b, reasons in ex.map(_brief_one, brief_queue):
@@ -1633,6 +1645,10 @@ def enrich(payload):
                             brief_thin_few_facts += 1
                         if "single_outlet" in reasons:
                             brief_thin_single_outlet += 1
+                        if "blocked" in reasons:
+                            brief_blocked += 1
+                        if "short_page" in reasons:
+                            brief_thin_short_page += 1
                     continue
                 b["outline"] = list(BRIEF_SECTIONS)
                 b["placement"] = "%s outlets, %s old, %s (fit %s)" % (
@@ -1815,6 +1831,10 @@ def enrich(payload):
                       "brief_thin_no_numbers": brief_thin_no_numbers,
                       "brief_thin_few_facts": brief_thin_few_facts,
                       "brief_thin_single_outlet": brief_thin_single_outlet,
+                      # and the two that say the brief never had a chance: the page refused us
+                      # (blocked) or the page holds almost no prose (short_page).
+                      "brief_blocked": brief_blocked,
+                      "brief_thin_short_page": brief_thin_short_page,
                       "briefs_breaking": sum(1 for i in items
                                              if (i.get("brief") or {}).get("shape") == "breaking"),
                       "briefs_shortlist": sum(1 for r in shortlist if (r.get("brief") or {}).get("facts")),
