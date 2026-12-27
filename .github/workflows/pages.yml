@@ -18,8 +18,10 @@ on:
   # The push and workflow_run triggers below are deliberately gone, not forgotten:
   #   push (branches main)         - every commit republished the whole site
   #   workflow_run (3 workflows)   - every completion opened another full deploy
-  # If a page must be live immediately, workflow_dispatch is the way, and that is a decision
-  # someone makes rather than something a commit does by accident.
+  # workflow_dispatch stays, and it is for a stuck deploy only - a person deciding the site is
+  # wrong and forcing a publish. It is not a way to publish content: content waits for the clock.
+  # Nothing in this repository should call the dispatches API on a schedule; if a workflow needs a
+  # page live it commits and the clock carries it.
   schedule:
     - cron: "*/10 * * * *"
   workflow_dispatch:
