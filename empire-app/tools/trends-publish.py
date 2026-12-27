@@ -1548,6 +1548,52 @@ def enrich(payload):
         row["brief"] = b
         kept_rows.append(row)
     shortlist = kept_rows
+
+    # 27 Dec, main 15:15: the brief ceiling was costing more than it saved. Five rows a cycle got a
+    # brief, so every article past those five meant reading the source by hand - twelve minutes of work
+    # against four from a brief. The shortlist stays five, because it is the answer to "what do we
+    # write today"; the brief is now built for every eligible row, because it is the material a writer
+    # needs and it costs a fetch that runs beside the others.
+    BRIEF_MAX = int(os.environ.get("FEED_BRIEF_MAX") or 40)
+    already_briefed = {r.get("topic_id") for r in kept_rows}
+    brief_queue = [r for r in eligible if r.get("topic_id") not in already_briefed][:BRIEF_MAX]
+
+    def _brief_one(row):
+        url = row.get("source_url")
+        if not url:
+            return row, None
+        b = brief_with_retry(url)
+        if len(b.get("numbers") or []) < BRIEF_MIN_NUMBERS:
+            for alt in alternate_urls(row.get("title_ar") or row.get("title"), source_host(url)):
+                b2 = brief_with_retry(alt)
+                if len(b2.get("numbers") or []) >= BRIEF_MIN_NUMBERS:
+                    b2["alternate_of"] = url
+                    b = b2
+                    break
+        return row, (b if len(b.get("numbers") or []) >= BRIEF_MIN_NUMBERS else None)
+
+    briefed_extra = 0
+    if brief_queue:
+        with ThreadPoolExecutor(max_workers=6) as ex:
+            for row, b in ex.map(_brief_one, brief_queue):
+                if not b:
+                    continue
+                b["outline"] = list(BRIEF_SECTIONS)
+                b["placement"] = "%s outlets, %s old, %s (fit %s)" % (
+                    row.get("outlet_count"),
+                    ("%.1f h" % row.get("story_age_hours"))
+                    if isinstance(row.get("story_age_hours"), (int, float)) else "unknown age",
+                    row.get("property"), row.get("fit_score"))
+                row["brief"] = b
+                briefed_extra += 1
+
+    # the brief has to land on the item the payload serves, not on the copy built for the shortlist
+    _by_topic = {i.get("topic_id"): i for i in items}
+    for _row in kept_rows + brief_queue:
+        _it = _by_topic.get(_row.get("topic_id"))
+        if _it is not None and _row.get("brief"):
+            _it["brief"] = _row["brief"]
+
     below_fit = [{"title_ar": r.get("title_ar"), "property": r.get("property"),
                   "fit_score": r.get("fit_score"), "field": r.get("field")}
                  for r in eligible if (r.get("fit_score") or 0) < SHORTLIST_MIN_FIT]
@@ -1703,6 +1749,8 @@ def enrich(payload):
                      % DUP_NOTE_OVERLAP),
         },
         "shortlist": {"max": SHORTLIST_MAX, "count": len(shortlist), "eligible": len(eligible),
+                      "briefs": sum(1 for i in items if i.get("brief")),
+                      "brief_max": BRIEF_MAX, "briefs_extra": briefed_extra,
                       "briefs": sum(1 for r in shortlist if (r.get("brief") or {}).get("facts")),
                       "brief_errors": sum(1 for r in shortlist if (r.get("brief") or {}).get("error")),
                       "with_topic_link": sum(1 for r in shortlist if r.get("topic_prev")),
