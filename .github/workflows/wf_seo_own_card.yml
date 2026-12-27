@@ -1,0 +1,97 @@
+# 2026-12-27 (A-14, coordination#1222): a page that brings its own card keeps it.
+#
+# The trend engine writes ala-ras-kol-daqiqa/trends/<slug>/index.html with its own card.png and an
+# Arabic alt. ala-ras-build/gen.py then runs run_layers -> tools/build_seo.py, which rebuilds the
+# head of every page on the property and set og:image to img/og/<first path segment>.jpg. For a
+# trend page that first segment is "trends", so every trend page shipped the section default and
+# the card the engine drew never reached a share preview.
+#
+# The fix goes in build_seo.py's og_image(): when the page's own folder carries a card file, that
+# file wins over the section default. One writer decides, in one place - no third pass re-patches
+# the head after the build, which is what made the two generators disagree in the first place.
+name: seo own card
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+  actions: write
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  patch:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Patch build_seo.py
+        run: |
+          python3 - <<'PY'
+          import ast
+          import pathlib
+
+          p = pathlib.Path('ala-ras-build/tools/build_seo.py')
+          lines = p.read_text(encoding='utf-8').splitlines(True)
+          if any('def own_card(self):' in ln for ln in lines):
+              print('already patched')
+              raise SystemExit(0)
+          try:
+              i = lines.index('    def og_image(self, cfg):\n')
+          except ValueError:
+              raise SystemExit('anchor not found')
+          block = lines[i:i + 7]
+          if block[-1].strip() != 'return cfg["site"]["default_og"]' or len(block) != 7:
+              raise SystemExit('anchor block does not look like og_image(): %r' % (block,))
+          NEW = [
+              '    def og_image(self, cfg):\n',
+              '        override = cfg["pages"].get(self.rel, {}).get("og_image")\n',
+              '        if override:\n',
+              '            return override\n',
+              '        # 2026-12-27 (A-14, coordination#1222): الصفحة اللي جابت كارت معاها بتحتفظ بيه.\n',
+              '        # محرك الترندز بيكتب trends/<slug>/card.png ويعلنه، والطبقة دي كانت بتستبدله\n',
+              '        # بصورة القسم (img/og/trends.jpg) لأن الـslug أول جزء من المسار.\n',
+              '        own = self.own_card()\n',
+              '        if own:\n',
+              '            return own\n',
+              '        if self.is_article:\n',
+              '            return f"img/og/{self.slug}.jpg"\n',
+              '        return cfg["site"]["default_og"]\n',
+              '\n',
+              '    def own_card(self):\n',
+              '        """كارت الصفحة نفسها لو الملف موجود على القرص جنبها."""\n',
+              '        if not self.depth:\n',
+              '            return None\n',
+              '        folder = os.path.dirname(self.path)\n',
+              '        for name in ("card.png", "card.jpg", "card.webp", "og.png", "og.jpg"):\n',
+              '            if os.path.exists(os.path.join(folder, name)):\n',
+              '                return "%s/%s" % (os.path.dirname(self.rel), name)\n',
+              '        return None\n',
+          ]
+          lines[i:i + 7] = NEW
+          p.write_text(''.join(lines), encoding='utf-8')
+          ast.parse(p.read_text(encoding='utf-8'))
+          print('patched, syntax ok')
+
+          PY
+      - name: Commit
+        run: |
+          set -euo pipefail
+          git config user.name "agent-01MAVAQEGFY027E91946DHW2GY"
+          git config user.email "agent-01MAVAQEGFY027E91946DHW2GY@instinct.local"
+          git add ala-ras-build/tools/build_seo.py
+          if git diff --cached --quiet; then echo "nothing to commit"; exit 0; fi
+          git commit -q -m "seo: صفحة ليها كارت بتاعها بتحتفظ بيه — og:image مش بيتبدل بصورة القسم (coordination#1222)" -m "Agent: agent-01MAVAQEGFY027E91946DHW2GY"
+          for i in 1 2 3 4 5; do
+            git fetch -q origin main
+            git rebase -q origin/main || { git rebase --abort || true; sleep 5; continue; }
+            if git push origin HEAD:main; then echo "pushed on attempt $i"; exit 0; fi
+            sleep 8
+          done
+          echo "::error::could not push the patch"; exit 1
+      - name: Dispatch the property build
+        run: |
+          sleep 5
+          curl -sS -X POST -H "Authorization: Bearer ${{ secrets.GITHUB_TOKEN }}" -H "Accept: application/vnd.github+json" \
+            "https://api.github.com/repos/${{ github.repository }}/actions/workflows/ala-ras-kol-daqiqa.yml/dispatches" \
+            -d '{"ref":"main"}' -w "\nbuild dispatch %{http_code}\n"
