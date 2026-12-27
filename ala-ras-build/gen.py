@@ -1474,8 +1474,21 @@ def gate_record(rec, queue):
         if len(norm_words(body.get("title") or "", code)) < 3:
             bad.append("title_too_short")
         srcs = body.get("sources") or []
-        if len({publisher(s.get("url")) for s in srcs}) < 2:
+        pubs = {publisher(s.get("url")) for s in srcs}
+        # 2026-12-27 (main): an official statement carried by two outlets is normal newsroom
+        # sourcing, and refusing it would block most Egyptian news. What the gate refuses is the
+        # same statement dressed as independent verification. So two outlets count when the record
+        # discloses that they carry the same statement, and a record that claims independence while
+        # its own context says otherwise fails.
+        ctx = " ".join(body.get("context") or [])
+        disclosed_same = bool(re.search(r"نفس البيان|بيان رسمي|بيان واحد|نفس التصريح|نفس الخبر الرسمي|"
+                                        r"منسوب لنفس|بياكد نفس البيان", ctx))
+        claims_independent = bool(re.search(r"مصدرين مستقل|مصدران مستقل|تأكيد مستقل|تأكيدًا مستقل|"
+                                            r"مستقلين|مستقلان", ctx))
+        if len(pubs) < 2 and not (len(srcs) >= 2 and disclosed_same):
             bad.append("sources_below_two")
+        if len(srcs) >= 2 and disclosed_same and claims_independent:
+            bad.append("claims_independence_but_same_statement")
         if len(srcs) >= 2 and not same_event_ok(body.get("title") or "", srcs):
             bad.append("sources_not_same_event")
         if q:
