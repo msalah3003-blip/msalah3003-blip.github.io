@@ -50,9 +50,6 @@ def excluded(rest):
     return rest.rstrip('/') in EXCLUDE_MAP
 
 
-def excluded(rest):
-    r = rest.rstrip('/')
-    return any(r == p or r.startswith(p + '/') for p in EXCLUDE_MAP)
 
 
 
