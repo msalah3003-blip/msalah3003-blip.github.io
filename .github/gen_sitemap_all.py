@@ -278,6 +278,13 @@ def main():
             sys.exit('refusing to write: %d urls against %d in the current map - a drop over 10%% '
                      'is a broken run, not an audit' % (len(urls), old_n))
 
+    # 2026-12-27 20:33 (agent-01MAVAQEGFY027E91946DHW2GY, main approved): Mohamed's rule - the bare
+    # root https://msalah3003-blip.github.io/ must never be published anywhere, and a sitemap loc is
+    # a publication: robots.txt points Google at this map, and the root was its first entry. Every
+    # subpath is fine; only the root page is excluded, and the public directory of sections is
+    # /sections/ (93 section links, index,follow). Count: 3462 -> 3461 locs.
+    urls = [u for u in urls if u.rstrip('/') != HOST]
+
     def entry(u):
         lm = lastmods.get(u) or lastmods.get(u + 'index.html')
         return ('  <url><loc>%s</loc><lastmod>%s</lastmod></url>\n' % (u, lm)) if lm \
