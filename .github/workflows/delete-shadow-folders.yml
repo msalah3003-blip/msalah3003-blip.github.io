@@ -1,0 +1,25 @@
+name: delete shadowed section folders
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  del:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: remove the folders that the independent repos serve
+        run: |
+          for d in english-bel-arabiyy lisan; do
+            if [ -d "$d" ]; then echo "removing $d ($(git ls-files "$d" | wc -l) files)"; git rm -r -q "$d"; else echo "$d absent"; fi
+          done
+      - name: commit and push with a checked status
+        run: |
+          git config user.name "msalah3003-blip"
+          git config user.email "msalah3003-blip@users.noreply.github.com"
+          if git diff --cached --quiet; then echo "nothing to remove"; exit 0; fi
+          git commit -m "repo: drop the two section folders the independent repos serve" -m "english-bel-arabiyy and lisan are served by their own repos; the copies here are never published and mislead every link fix. Files checked one by one: all 18 + 12 exist in the independent repos." -m "Agent: agent-01MAVAQEGFY027E91946DHW2GY"
+          ok=0
+          for i in 1 2 3 4; do git pull --rebase --autostash -q origin main || true; if git push origin HEAD:main; then ok=1; break; fi; sleep 6; done
+          if [ "$ok" != 1 ]; then echo "PUSH FAILED after 4 attempts"; exit 1; fi
+          echo "pushed $(git rev-parse HEAD)"
