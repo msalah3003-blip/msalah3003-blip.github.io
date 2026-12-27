@@ -1,0 +1,253 @@
+# 2026-12-27 (A-14, coordination#1184): give sitemap-all.xml real lastmod dates.
+#
+# Measured today: 3,752 locs, 0 <lastmod>. Google cannot tell which pages changed, on a site that
+# publishes dozens of pages an hour. Two sources, both already available:
+#   - the section maps on this host carry <lastmod> (ala-ras 227/227, shop 136/136) and the merge
+#     threw it away;
+#   - this repo's own pages have a last commit date in git, once the checkout has history.
+# A malformed date or one in the future is dropped, never guessed.
+name: sitemap lastmod
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+  actions: write
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  patch:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Patch the generator and the daily job
+        run: |
+          python3 - <<'PY'
+          import ast
+          import pathlib
+
+          p = pathlib.Path('.github/gen_sitemap_all.py')
+          s = p.read_text(encoding='utf-8')
+          if 'LASTMOD' in s:
+              print('gen_sitemap_all.py already patched')
+
+          # 1) a pair reader next to the loc reader
+          OLD_LOCS = "def locs(text):\n    return [u for u in LOC.findall(text) if u.startswith('http')]\n"
+          NEW_LOCS = """def locs(text):
+              return [u for u in LOC.findall(text) if u.startswith('http')]
+
+
+          # 2026-12-27 (A-14, coordination#1184): the section maps already carry <lastmod> and the merge
+          # threw it away - 519 urls had a date in their own section map and lost it here. Read the date
+          # with the url, keep the first non-empty one, and write it back out. A date that is malformed or
+          # in the future is dropped rather than guessed: a wrong lastmod is worse than none.
+          LASTMOD = re.compile(r'<lastmod>\\s*([^<\\s]+)\\s*</lastmod>')
+          URLBLOCK = re.compile(r'<url>(.*?)</url>', re.S)
+
+
+          def pairs(text):
+              out = {}
+              for block in URLBLOCK.findall(text):
+                  m = LOC.search(block)
+                  if not m or not m.group(1).startswith('http'):
+                      continue
+                  lm = LASTMOD.search(block)
+                  out[m.group(1)] = lm.group(1).strip() if lm else ''
+              return out
+
+
+          def good_date(v):
+              if not v:
+                  return False
+              if not re.match(r'^\\d{4}-\\d{2}-\\d{2}([T ]\\d{2}:\\d{2}(:\\d{2})?)?', v):
+                  return False
+              try:
+                  d = datetime.datetime.fromisoformat(v.replace('Z', '+00:00'))
+              except ValueError:
+                  return False
+              if d.tzinfo is None:
+                  d = d.replace(tzinfo=datetime.timezone.utc)
+              return d <= datetime.datetime.now(datetime.timezone.utc) + datetime.timedelta(days=1)
+
+
+          def git_dates():
+              \"\"\"path -> last commit date, from one git call. Empty when the checkout is shallow.\"\"\"
+              try:
+                  out = subprocess.run(['git', 'log', '--format=%x00%cI', '--name-only', '--no-renames'],
+                                       capture_output=True, text=True).stdout
+              except OSError:
+                  return {}
+              dates, cur = {}, ''
+              for line in out.splitlines():
+                  if line.startswith('\\x00'):
+                      cur = line[1:].strip()
+                      continue
+                  path = line.strip()
+                  if path and cur and path not in dates:
+                      dates[path] = cur
+              return dates
+          """
+          assert OLD_LOCS in s
+          s = s.replace(OLD_LOCS, NEW_LOCS, 1)
+          s = s.replace('import json\nimport os\n', 'import datetime\nimport json\nimport os\n', 1)
+
+          # 2) section() returns url -> lastmod
+          OLD_SEC = """    base = '%s/%s/' % (HOST, repo)
+              found = set()
+              for cand in ('sitemap.xml', 'sitemap_index.xml', 'sitemaps/main.xml'):
+                  text = fetch(base + cand)
+                  if not text:
+                      continue
+                  for u in locs(text):
+                      if u.endswith('.xml'):
+                          found |= set(locs(fetch(u)))
+                      else:
+                          found.add(u)
+                  if found:
+                      break
+              return found
+          """
+          NEW_SEC = """    base = '%s/%s/' % (HOST, repo)
+              found = {}
+              for cand in ('sitemap.xml', 'sitemap_index.xml', 'sitemaps/main.xml'):
+                  text = fetch(base + cand)
+                  if not text:
+                      continue
+                  for u in locs(text):
+                      if u.endswith('.xml'):
+                          found.update(pairs(fetch(u)))
+                      else:
+                          found.setdefault(u, '')
+                  if found:
+                      break
+              return found
+          """
+          assert OLD_SEC in s
+          s = s.replace(OLD_SEC, NEW_SEC, 1)
+
+          # 3) merge the dates, and this repo's own tracked maps
+          OLD_MERGE = """    tracked = subprocess.run(['git', '-c', 'core.quotePath=false', 'ls-files', '-z', '*.xml'],
+                                       capture_output=True, text=True).stdout.split('\\0')
+              for f in tracked:
+                  if 'sitemap' in f.lower() and f not in ('sitemap.xml', 'sitemap-all.xml'):
+                      urls |= set(locs(open(f, encoding='utf-8', errors='ignore').read()))
+          """
+          NEW_MERGE = """    lastmods = {}
+              tracked = subprocess.run(['git', '-c', 'core.quotePath=false', 'ls-files', '-z', '*.xml'],
+                                       capture_output=True, text=True).stdout.split('\\0')
+              for f in tracked:
+                  if 'sitemap' in f.lower() and f not in ('sitemap.xml', 'sitemap-all.xml'):
+                      text = open(f, encoding='utf-8', errors='ignore').read()
+                      urls |= set(locs(text))
+                      for u, lm in pairs(text).items():
+                          if lm and u not in lastmods:
+                              lastmods[u] = lm
+          """
+          assert OLD_MERGE in s
+          s = s.replace(OLD_MERGE, NEW_MERGE, 1)
+
+          OLD_LOOP = """    hit = 0
+              for s in results:
+                  if s:
+                      hit += 1
+                      urls |= s
+          """
+          NEW_LOOP = """    hit = 0
+              for d in results:
+                  if d:
+                      hit += 1
+                      urls |= set(d)
+                      for u, lm in d.items():
+                          if lm and u not in lastmods:
+                              lastmods[u] = lm
+          """
+          assert OLD_LOOP in s
+          s = s.replace(OLD_LOOP, NEW_LOOP, 1)
+
+          # 4) this repo's pages: last commit date, only where no section map had one
+          OLD_FILTER = "    urls = sorted(set(u for u in urls if is_page(u)) | set(ALWAYS))\n"
+          NEW_FILTER = """    urls = sorted(set(u for u in urls if is_page(u)) | set(ALWAYS))
+
+              # 2026-12-27 (A-14): a page in this repo gets the date of its last commit. Shallow checkouts
+              # answer nothing, so the git dates only fill the gaps the section maps left.
+              dates = git_dates()
+              filled = 0
+              if dates:
+                  for u in urls:
+                      if u in lastmods:
+                          continue
+                      path = u.split('msalah3003-blip.github.io', 1)[-1].lstrip('/')
+                      if not path or path.endswith('/'):
+                          path += 'index.html'
+                      d = dates.get(path) or dates.get(urllib.parse.unquote(path))
+                      if d:
+                          lastmods[u] = d
+                          filled += 1
+              print('lastmod: %d from section maps, %d from git' % (len(lastmods) - filled, filled))
+              lastmods = {u: v for u, v in lastmods.items() if good_date(v)}
+          """
+          assert OLD_FILTER in s
+          s = s.replace(OLD_FILTER, NEW_FILTER, 1)
+
+          # 5) write the date out
+          OLD_BODY = "    body = ''.join('  <url><loc>%s</loc></url>\\n' % u for u in urls)\n"
+          NEW_BODY = """    def entry(u):
+                  lm = lastmods.get(u)
+                  return ('  <url><loc>%s</loc><lastmod>%s</lastmod></url>\\n' % (u, lm)) if lm \\
+                      else ('  <url><loc>%s</loc></url>\\n' % u)
+              body = ''.join(entry(u) for u in urls)
+          """
+          assert OLD_BODY in s
+          s = s.replace(OLD_BODY, NEW_BODY, 1)
+
+          OLD_PRINT = "    print('repos checked: %d, with a sitemap: %d, urls written: %d' % (len(repos), hit, len(urls)))\n"
+          NEW_PRINT = """    print('repos checked: %d, with a sitemap: %d, urls written: %d, with lastmod: %d'
+                    % (len(repos), hit, len(urls), sum(1 for u in urls if u in lastmods)))
+          """
+          assert OLD_PRINT in s
+          s = s.replace(OLD_PRINT, NEW_PRINT, 1)
+
+          p.write_text(s, encoding='utf-8')
+          ast.parse(p.read_text(encoding='utf-8'))
+          print('patched, syntax ok')
+
+
+          # 6) the daily job must see history, or git log answers nothing
+          w = pathlib.Path('.github/workflows/sitemap-daily.yml')
+          t = w.read_text(encoding='utf-8')
+          if 'fetch-depth: 0' not in t:
+              if '          fetch-depth: 1\n' not in t:
+                  raise SystemExit('fetch-depth anchor not found')
+              t = t.replace('          fetch-depth: 1\n',
+                            '          # 2026-12-27 (A-14, coordination#1184): lastmod for this repo\'s pages comes\n'
+                            '          # from the last commit that touched each file, so the job needs history.\n'
+                            '          fetch-depth: 0\n', 1)
+              w.write_text(t, encoding='utf-8')
+              print('sitemap-daily.yml: fetch-depth 0')
+          else:
+              print('sitemap-daily.yml already patched')
+
+          PY
+      - name: Commit
+        run: |
+          set -euo pipefail
+          git config user.name "agent-01MAVAQEGFY027E91946DHW2GY"
+          git config user.email "agent-01MAVAQEGFY027E91946DHW2GY@instinct.local"
+          git add .github/gen_sitemap_all.py .github/workflows/sitemap-daily.yml
+          if git diff --cached --quiet; then echo "nothing to commit"; exit 0; fi
+          git commit -q -m "sitemap: lastmod من خرائط الأقسام ومن git (coordination#1184)" -m "Agent: agent-01MAVAQEGFY027E91946DHW2GY"
+          for i in 1 2 3 4 5; do
+            git fetch -q origin main
+            git rebase -q origin/main || { git rebase --abort || true; sleep 5; continue; }
+            if git push origin HEAD:main; then echo "pushed on attempt $i"; exit 0; fi
+            sleep 8
+          done
+          echo "::error::could not push the patch"; exit 1
+      - name: Rebuild the map now
+        run: |
+          sleep 5
+          curl -sS -X POST -H "Authorization: Bearer ${{ secrets.GITHUB_TOKEN }}" -H "Accept: application/vnd.github+json" \
+            "https://api.github.com/repos/${{ github.repository }}/actions/workflows/sitemap-daily.yml/dispatches" \
+            -d '{"ref":"main"}' -w "\nsitemap dispatch %{http_code}\n"
