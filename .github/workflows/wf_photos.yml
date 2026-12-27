@@ -1,9 +1,6 @@
 # licensed body photos — rerun 25 Dec 11:16 to re-apply the srcset prefix after c50d7f2e
 name: licensed body photos
 on:
-  push:
-    paths:
-      - '.github/workflows/wf_photos.yml'
   workflow_dispatch:
 permissions:
   contents: write
@@ -17,6 +14,8 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+      - name: Record the starting head
+        run: echo "HEAD0=$(git rev-parse HEAD)" >> "$GITHUB_ENV"
       - name: Pillow, for the resizing
         run: python3 -m pip install --quiet --disable-pip-version-check pillow
       - name: Teach the renderer about a body picture
@@ -44,6 +43,10 @@ jobs:
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
+          if [ "${HEAD0:-}" = "$(git rev-parse HEAD)" ]; then
+            echo "this run changed nothing - no build dispatch"
+            exit 0
+          fi
           set -e
           sleep 5
           curl -sS -X POST -H "Authorization: Bearer $GH_TOKEN" -H "Accept: application/vnd.github+json" \

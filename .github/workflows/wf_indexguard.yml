@@ -13,6 +13,8 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+      - name: Record the starting head
+        run: echo "HEAD0=$(git rev-parse HEAD)" >> "$GITHUB_ENV"
       - name: Check the newest records are on the homepage
         id: check
         continue-on-error: true
@@ -22,6 +24,10 @@ jobs:
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
+          if [ "${HEAD0:-}" = "$(git rev-parse HEAD)" ]; then
+            echo "this run changed nothing - no build dispatch"
+            exit 0
+          fi
           set -e
           echo "::warning::index.html was built from a tree missing a record — dispatching a rebuild"
           curl -sS -X POST -H "Authorization: Bearer $GH_TOKEN" -H "Accept: application/vnd.github+json" \

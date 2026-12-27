@@ -1,8 +1,5 @@
 name: apply the adsense and sitemap fixes
 on:
-  push:
-    paths:
-      - '.github/workflows/wf_apply.yml'
   workflow_dispatch:
 permissions:
   contents: write
@@ -16,6 +13,8 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+      - name: Record the starting head
+        run: echo "HEAD0=$(git rev-parse HEAD)" >> "$GITHUB_ENV"
         with:
           fetch-depth: 0
       - name: Run the fix script
@@ -41,6 +40,10 @@ jobs:
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
+          if [ "${HEAD0:-}" = "$(git rev-parse HEAD)" ]; then
+            echo "this run changed nothing - no build dispatch"
+            exit 0
+          fi
           set -e
           sleep 5
           curl -sS -X POST -H "Authorization: Bearer $GH_TOKEN" -H "Accept: application/vnd.github+json" \

@@ -9,9 +9,6 @@ name: panel and lastmod together
 # takes a commit every few seconds, so a plain rebase loses the race.
 
 on:
-  push:
-    paths:
-      - '.github/workflows/wf_panel3.yml'
   workflow_dispatch:
 
 permissions:
@@ -27,6 +24,8 @@ jobs:
     timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
+      - name: Record the starting head
+        run: echo "HEAD0=$(git rev-parse HEAD)" >> "$GITHUB_ENV"
         with:
           fetch-depth: 0
 
@@ -133,6 +132,10 @@ jobs:
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
+          if [ "${HEAD0:-}" = "$(git rev-parse HEAD)" ]; then
+            echo "this run changed nothing - no build dispatch"
+            exit 0
+          fi
           set -e
           curl -sS -f -X POST \
             -H "Authorization: Bearer $GH_TOKEN" \

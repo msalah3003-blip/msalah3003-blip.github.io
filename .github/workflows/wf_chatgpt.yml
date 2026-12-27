@@ -1,9 +1,6 @@
 # first feed->page conversion: ChatGPT identity swap, with its panel images
 name: page chatgpt identity
 on:
-  push:
-    paths:
-      - '.github/workflows/wf_chatgpt.yml'
   workflow_dispatch:
 permissions:
   contents: write
@@ -17,6 +14,8 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+      - name: Record the starting head
+        run: echo "HEAD0=$(git rev-parse HEAD)" >> "$GITHUB_ENV"
       - name: Write the record, the panel copies and the credits entry
         run: python3 .github/make_chatgpt_identity.py
       - name: Commit
@@ -44,6 +43,10 @@ jobs:
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
+          if [ "${HEAD0:-}" = "$(git rev-parse HEAD)" ]; then
+            echo "this run changed nothing - no build dispatch"
+            exit 0
+          fi
           set -e
           sleep 5
           curl -sS -X POST -H "Authorization: Bearer $GH_TOKEN" -H "Accept: application/vnd.github+json" \
