@@ -9,6 +9,10 @@ index. It reads only what the feed itself carries, so a row with no brief still 
 its source and says so, instead of a page that invents the rest.
 
 Idempotent by slug: a row that already has a page is left alone. Nothing here can fail a publish.
+
+main, 27 Dec 07:55: a single-source item never becomes a published page - it stays in the feed, queued,
+until a second outlet carries it. So this skips any row under two outlets, and takes down a page it
+wrote earlier for a row that is still single-source in the current feed.
 """
 import datetime
 import html
@@ -153,7 +157,7 @@ def main():
         briefs = {str(x.get("topic_id")): x for x in (b.get("briefs") or b.get("items") or [])}
     except Exception:
         pass
-    rows, made, skipped = [], 0, 0
+    rows, made, skipped, queued = [], 0, 0, 0
     for it in feed.get("items") or []:
         if it.get("why_not") != "ready" or it.get("freshness") != "new":
             continue
@@ -161,6 +165,16 @@ def main():
             continue
         age = it.get("story_age_hours")
         if isinstance(age, (int, float)) and age > MAX_AGE_HOURS:
+            continue
+        if (it.get("outlet_count") or 0) < 2:
+            # Queued, not published: one outlet is not corroboration. If a page already exists for
+            # this row from before the rule, take it down - the feed row keeps the story visible.
+            queued += 1
+            stale_dir = os.path.join(OUTDIR, slugify(it))
+            if os.path.isdir(stale_dir):
+                import shutil
+                shutil.rmtree(stale_dir, ignore_errors=True)
+                print("trends-pages: removed single-source page %s" % slugify(it))
             continue
         if len(rows) >= LIMIT:
             break
@@ -187,8 +201,9 @@ def main():
             f.write('<?xml version="1.0" encoding="UTF-8"?>\n'
                     '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'
                     '<url><loc>%s</loc></url>%s</urlset>\n' % (esc(SITE), urls))
-    print("trends-pages: %d eligible rows, %d pages written, %d already there -> %s"
-          % (len(rows), made, skipped, os.path.relpath(OUTDIR, ROOT)))
+    print("trends-pages: %d eligible rows, %d pages written, %d already there, "
+          "%d single-source queued -> %s"
+          % (len(rows), made, skipped, queued, os.path.relpath(OUTDIR, ROOT)))
     return 0
 
 
