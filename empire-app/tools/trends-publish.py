@@ -1751,7 +1751,7 @@ def enrich(payload):
         "shortlist": {"max": SHORTLIST_MAX, "count": len(shortlist), "eligible": len(eligible),
                       "briefs": sum(1 for i in items if i.get("brief")),
                       "brief_max": BRIEF_MAX, "briefs_extra": briefed_extra,
-                      "briefs": sum(1 for r in shortlist if (r.get("brief") or {}).get("facts")),
+                      "briefs_shortlist": sum(1 for r in shortlist if (r.get("brief") or {}).get("facts")),
                       "brief_errors": sum(1 for r in shortlist if (r.get("brief") or {}).get("error")),
                       "with_topic_link": sum(1 for r in shortlist if r.get("topic_prev")),
                       "max_age_hours": SHORTLIST_MAX_AGE_HOURS,
