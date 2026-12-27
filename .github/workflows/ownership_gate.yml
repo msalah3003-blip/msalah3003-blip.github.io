@@ -48,6 +48,20 @@ jobs:
           done < /tmp/gate.out
           exit 0
 
+      - name: Name who pushed it and what was refused
+        # A-14, 2026-12-27 09:42 (main's order): a revert nobody can read is a silent loss. The
+        # publisher's images were reverted 54 seconds after they landed and its agent had no way
+        # to know. Everything the reader needs - the pusher recorded on the commit, the refused
+        # path, the missing trailer - is written here once and reused by the issue and the revert.
+        if: steps.check.outputs.rc != '0'
+        id: why
+        run: |
+          pusher=$(sed -n 's/^pusher: //p' /tmp/gate.out | head -1)
+          agent=$(sed -n 's/^agent: //p' /tmp/gate.out | head -1)
+          echo "pusher=$pusher" >> "$GITHUB_OUTPUT"
+          echo "agent=$agent" >> "$GITHUB_OUTPUT"
+          echo "::error::ownership gate refused ${{ github.sha }} — pushed by ${pusher:-unknown}; see the [CONFLICT] issue"
+
       - name: Open the [CONFLICT] issue before any revert
         # 26 Dec, main (11:38): the record comes first, and a revert without one is refused.
         # The creation used to end in `|| true`, so a failed call left a revert with no record:
@@ -59,7 +73,10 @@ jobs:
         run: |
           set -uo pipefail
           {
-            echo "الكوميت ${{ github.sha }} خالف بوابة الملكية واترجّع."
+            echo "الكوميت ${{ github.sha }} اترجّع. ده سجل السبب قبل أي حاجة تانية."
+            echo
+            echo "**الدافع:** ${{ steps.why.outputs.pusher }}"
+            echo "**الـagent اللي في الكوميت:** ${{ steps.why.outputs.agent }}"
             echo
             echo "**السبب:**"
             echo '```'
@@ -67,10 +84,12 @@ jobs:
             echo '```'
             echo
             echo "التشغيل: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}"
+            echo
+            echo "**إزاي ترجّعه:** ضيف الـtrailer الناقص (Agent: A-XX في آخر رسالة الكوميت) وارفع تاني، أو لو الملفات مسموحة لك في owners.json اعمل revert للـrevert."
           } > /tmp/conflict-body.md
           created=0
           for i in 1 2 3; do
-            if gh issue create --repo "$GITHUB_REPOSITORY" --title "[CONFLICT] revert ${{ github.sha }}" --body-file /tmp/conflict-body.md; then
+            if gh issue create --repo "$GITHUB_REPOSITORY" --title "[CONFLICT] revert ${{ github.sha }} — ${{ steps.why.outputs.pusher }}" --body-file /tmp/conflict-body.md; then
               created=1; echo "record written on attempt $i"; break
             fi
             echo "::warning::the [CONFLICT] issue could not be created on attempt $i"
@@ -89,11 +108,24 @@ jobs:
           set -uo pipefail
           git config user.name "ownership-gate"
           git config user.email "ownership-gate@users.noreply.github.com"
+          subject=$(git log -1 --format=%s "${{ github.sha }}")
+          {
+            echo "Revert \"$subject\""
+            echo
+            echo "ownership gate: رجّع الكوميت ${{ github.sha }}."
+            echo "pushed by: ${{ steps.why.outputs.pusher }}"
+            echo "agent in the commit: ${{ steps.why.outputs.agent }}"
+            echo
+            cat /tmp/gate.out
+            echo
+            echo "To restore it: fix what the gate refused (the trailer, or the path grant in owners.json),"
+            echo "then push again - or revert this revert."
+          } > /tmp/revert-msg.txt
           ok=0
           for i in 1 2 3; do
             git fetch origin main
             git reset --hard origin/main
-            if git revert --no-edit "${{ github.sha }}"; then
+            if git revert --no-commit "${{ github.sha }}" && git commit -q -F /tmp/revert-msg.txt; then
               if git push; then ok=1; echo "reverted on attempt $i"; break; fi
               echo "::warning::revert push rejected on attempt $i; rebuilding the revert on the new head"
             else

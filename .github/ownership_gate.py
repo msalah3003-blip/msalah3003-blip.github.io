@@ -116,17 +116,30 @@ def allowed(owner_row, agent, path):
     return False
 
 
+def pusher(head):
+    """Who actually pushed it: the author recorded on the commit, not the trailer it claims."""
+    return sh('git', 'log', '-1', '--format=%an <%ae>', head).strip()
+
+
 def check(base, head):
     problems = []
+    who = pusher(head)
+    # A-14, 2026-12-27 09:42: the gate must not judge its own commits. Its revert carried no
+    # trailer, so the next run saw a trailerless commit and reverted the revert - which restores
+    # the commit it had just removed and starts the same argument again. The tool is exempt.
+    if 'ownership-gate@users.noreply.github.com' in who or \
+       'ownership-gate@users.noreply.github.com' in sh('git', 'log', '-1', '--format=%ce', head):
+        return 'ownership-gate', []
     agent = agent_of(head)
     if not agent:
-        problems.append('مفيش trailer `Agent: A-XX` في رسالة الكوميت')
+        problems.append('مفيش trailer `Agent: A-XX` في رسالة الكوميت — الدافع: %s' % who)
     row = owners().get(repo_name())
     for status, path in changed_files(base, head):
         if agent and not allowed(row, agent, path):
-            problems.append('%s مش مسموح لـ%s (المالك: %s)' % (path, agent, (row or {}).get('owner_agent')))
+            problems.append('%s مش مسموح لـ%s (المالك: %s) — الدافع: %s'
+                            % (path, agent, (row or {}).get('owner_agent'), who))
         if path.startswith('.github/') and GUARD_HINT.search(path) and status == 'D':
-            problems.append('حارس اتشال: %s' % path)
+            problems.append('حارس اتشال: %s — الدافع: %s' % (path, who))
     return agent, problems
 
 
@@ -161,6 +174,8 @@ def main():
     head = sys.argv[sys.argv.index('--head') + 1] if '--head' in sys.argv else 'HEAD'
     agent, problems = check(base, head)
     print('agent: %s' % agent)
+    print('pusher: %s' % pusher(head))
+    print('head: %s' % head)
     for p in problems:
         print('::error title=ownership::' + p)
     print('problems: %d' % len(problems))
