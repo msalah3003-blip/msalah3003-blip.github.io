@@ -12,6 +12,7 @@ immediately and the row is kept.
 
 Run: python3 empire-app/tools/test_trends_publish_smoke.py
 """
+import ast
 import json
 import os
 import shutil
@@ -71,6 +72,27 @@ def build_tree(root):
               ensure_ascii=False)
 
 
+def duplicate_dict_keys(path):
+    """String keys a dict literal repeats, which Python silently collapses to the last one.
+
+    27 Dec, main 15:16: the brief count was reported under "briefs" twice in the same literal - the
+    old shortlist-only count and the new total. The last one won, so the payload said five while the
+    items carried twenty-eight. Every unit test passed; the number was simply not the number.
+    """
+    tree = ast.parse(open(path, encoding="utf-8").read())
+    dups = []
+    for node in ast.walk(tree):
+        if not isinstance(node, ast.Dict):
+            continue
+        seen = set()
+        for k in node.keys:
+            if isinstance(k, ast.Constant) and isinstance(k.value, str):
+                if k.value in seen:
+                    dups.append((k.value, node.lineno))
+                seen.add(k.value)
+    return dups
+
+
 def main():
     root = tempfile.mkdtemp(prefix="smoke-trends-")
     try:
@@ -94,6 +116,16 @@ def main():
             check("the source block is written", isinstance(fe.get("sources"), dict))
             sl = fe.get("shortlist") or {}
             check("the shortlist block carries the age cutoff", sl.get("max_age_hours") == 12.0)
+            # the field a reader counts, not the field the publisher hopes it wrote
+            briefs_on_items = sum(1 for i in (d.get("items") or []) if i.get("brief"))
+            check("the brief count and the brief_max are in the shortlist block",
+                  "briefs" in sl and "brief_max" in sl)
+            check("the reported brief count equals the briefs a reader can count",
+                  sl.get("briefs") == briefs_on_items)
+            dups = duplicate_dict_keys(PUBLISHER)
+            check("no dict literal in the publisher repeats a key", not dups)
+            if dups:
+                print("  repeated keys: %s" % dups[:5])
             check("the global read reaches the feed", (fe.get("global") or {}).get("count") == 1)
             it = (d.get("items") or [{}])[0]
             check("each row carries event_at and fetched_at",
