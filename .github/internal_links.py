@@ -493,14 +493,21 @@ RECENT_SKIP = {'qism', 'trends', 'live', 'assets', 'en', 'img', 'audio'}
 
 
 def _published_of(path):
+    """When the page went up on this site.
+
+    datePublished is the story's own date, and a story filed on 25 Dec but published here today
+    carries 25 Dec - which is why the first version of this block listed the wrong articles: the
+    eight newest folders sorted below older ones. The site stamps its own publish time in a <time>
+    element, so the key is the newest <time> on the page, with datePublished as the fallback.
+    """
     try:
         h = open(path, encoding='utf-8', errors='ignore').read()
     except OSError:
         return None
+    stamps = re.findall(r'<time[^>]*datetime="([^"]+)"', h)
+    if stamps:
+        return max(stamps)
     m = re.search(r'"datePublished"\s*:\s*"([^"]+)"', h)
-    if m:
-        return m.group(1)
-    m = re.search(r'<time[^>]*datetime="([^"]+)"', h)
     return m.group(1) if m else None
 
 
