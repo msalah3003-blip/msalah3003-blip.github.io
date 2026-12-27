@@ -583,6 +583,43 @@ def brief_player(prefix=''):
             '</div></div></div></section>')
 
 
+# 2026-12-27 (main): الصفحات اليومية (الدولار/الطقس/الأهلي/أخبار مصر) كانت بتظهر بس كسطر في
+# قايمة زمنية، فمفيش مكان ثابت ليها والزائر ما بيلاقيهاش. البلوك ده بيديها لينك ثابت من
+# الرئيسية ومن صفحة قسمها. البيانات في data/daily-services.json: لينك واحد لكل slug،
+# والستايل inline لأن ala-extra.css بتاع وكيل تاني ومش بتاعي.
+DAILY_SERVICES_FILE = os.path.join(os.path.dirname(HERE), 'data', 'daily-services.json')
+
+
+def daily_services(section=None):
+    try:
+        with open(DAILY_SERVICES_FILE, encoding='utf-8') as f:
+            rows = json.load(f).get('pages') or []
+    except (OSError, ValueError):
+        return []
+    if section:
+        rows = [r for r in rows if r.get('section') == section]
+    return rows
+
+
+def daily_services_block(prefix, section=None):
+    """بلوك ثابت للصفحات اليومية. كل عنوان هو عنوان الصفحة نفسه، واللينك صيغة المجلد."""
+    rows = daily_services(section)
+    if not rows:
+        return ''
+    items = ''.join(
+        '<li style="list-style:none">'
+        f'<a href="{prefix}{r["slug"]}/" style="display:block;padding:12px 14px;border:1px solid '
+        'rgba(128,128,128,.35);border-radius:10px;text-decoration:none">'
+        f'<b style="display:block;font-size:1.05rem">{esc(r["title"])}</b>'
+        f'<span style="display:block;font-size:.85rem;opacity:.75;margin-top:4px">{esc(r.get("note") or "")}</span>'
+        '</a></li>'
+        for r in rows)
+    return ('<section class="band tight"><div class="wrap">'
+            + sechead('خدمات يومية')
+            + '<ul style="display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));'
+              f'gap:10px;margin:0;padding:0">' + items + '</ul></div></section>')
+
+
 def home_page(site, stories):
     global SENSITIVE_PAGE
     SENSITIVE_PAGE = False
@@ -598,6 +635,7 @@ def home_page(site, stories):
     # 2026-12-25 (main): الموجز اليومي الصوتي لخط تاني — مشغّل واحد على الرئيسية، وهو بتاعهم.
     # مشغّلنا اتشال من الرئيسية، وملف audio/daily-brief-…mp3 بيفضل، ومشغّلات المقالات زي ما هي.
     body = [bulletin_block(prefix), cover(lead, prefix, site), coverlines(side, prefix)]
+    body.append(daily_services_block(prefix))
     body.append('<section class="band tight"><div class="wrap">'
                 + sechead('أحدث الصفحات', 'search.html', 'بحث في الموقع')
                 + card_grid(latest, prefix, site) + '</div></section>')
@@ -924,7 +962,12 @@ def all_page(site, stories):
             f'<div class="stand"><p class="dek">{total} صفحة، مرتبة بالقسم والأحدث أولًا. كل سطر لينك واحد لصفحة واحدة، والمجموع بيتجدد مع كل بناء.</p></div>'
             f'</header>'
             f'<div class="allwrap">{"".join(blocks)}'
+            f'<section class="allsec"><h2>خدمات يومية <span class="n">{len(daily_services())}</span></h2><ol class="alllist">'
+            + ''.join(f'<li><a href="{prefix}{r["slug"]}/">{esc(r["title"])}</a>'
+                      f'<span class="d">{esc(r.get("note") or "")}</span></li>' for r in daily_services())
+            + f'</ol></section>'
             f'<section class="allsec"><h2>صفحات الموقع</h2><ol class="alllist">'
+            f'<li><a href="{prefix}author/mohamed-salah/">صفحة الكاتب</a></li>'
             f'<li><a href="{prefix}about.html">عن الموقع وقواعد النشر</a></li>'
             f'<li><a href="/properties/">فهرس المواقع</a></li>'
             f'<li><a href="{prefix}editorial-method.html">طريقة التحرير والمصادر</a></li>'
@@ -980,7 +1023,9 @@ def qism_page(site, name, key, stories):
               f'<span class="sep">·</span><span class="src">{n_src(lead)} مصادر</span></div></div>'
               f'<a class="shotlink" href="{prefix}{lead["slug"]}/index.html">'
               f'{shot(lead, prefix, site, "r32", "(max-width:760px) 100vw, 560px", widths=(400, 800))}</a></div>'
-              f'{_ad}<ul class="sec-list">{rows}</ul></div>'
+              f'{_ad}<ul class="sec-list">{rows}</ul>'
+            + daily_services_block(prefix, name)
+            + '</div>'
             + footer(prefix, present))
 
 
