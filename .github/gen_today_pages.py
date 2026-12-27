@@ -109,6 +109,27 @@ def human(dt):
 
 HUB = SITE / 'qism' / 'egypt' / 'index.html'
 MARK = '<!--akhbar-misr-al-yom-->'
+HUB_SPORT = SITE / 'qism' / 'sport' / 'index.html'
+MARK_SPORT = '<!--al-ahly-heylab-emta-->'
+
+
+def link_hub(slug, section, label, updated):
+    """A path from a page readers browse, not only from /all-*."""
+    hub = SITE / 'qism' / section / 'index.html'
+    mark = '<!--%s-->' % slug
+    if not hub.exists():
+        return False
+    s = hub.read_text(encoding='utf-8')
+    s = re.sub(re.escape(mark) + r'.*?' + re.escape(mark), '', s, flags=re.S)
+    block = (mark + '<div class="wrap"><p style="margin:18px 0;padding:14px 16px;border:1px solid #c9bea9;'
+             'border-right:4px solid #9c1d15;border-radius:10px;background:#f1ece1;font-size:14.5px;'
+             'line-height:1.8"><a href="../../%s/index.html" style="color:#9c1d15;font-weight:700;'
+             'text-decoration:none">%s</a><span style="display:block;font-size:12px;color:#7b7266;'
+             'margin-top:4px">آخر تحديث: ' % (slug, label) + updated + '</span></p></div>' + mark)
+    if '<main id="main">' not in s:
+        return False
+    hub.write_text(s.replace('<main id="main">', '<main id="main">' + block, 1), encoding='utf-8')
+    return True
 
 
 def link_from_hub(updated):
@@ -222,6 +243,119 @@ def build_egypt(now, hours=72):
                       main, now), len(rows)
 
 
+# ---------------------------------------------------------------- الأهلي هيلعب امتى
+FILGOAL = ('https://www.filgoal.com/teams/1/matches-fixtures/'
+           '%D8%A7%D9%84%D8%A3%D9%87%D9%84%D9%8A')
+
+
+def ahly_fixtures(now):
+    """Read the fixtures from FilGoal's own markup. Returns [] when the shape is not the one
+    the parser knows - an empty list writes the honest fallback, never a guessed date."""
+    try:
+        raw = fetch(FILGOAL, timeout=30)
+    except Exception as e:
+        print('filgoal fetch failed: %s' % e)
+        return []
+    blocks = raw.split('<div class="cin_cntnr">')[1:]
+    out = []
+    for b in blocks:
+        champ = re.search(r'/championships/\d+/[^"]*">\s*([^<]+?)\s*</a>', b)
+        home = re.search(r'<div class="f">.*?<strong>(.*?)</strong>', b, re.S)
+        away = re.search(r'<div class="s">.*?<strong>(.*?)</strong>', b, re.S)
+        dt = re.search(r'(\d{2})-(\d{2})-(\d{4})\s*-\s*(\d{2}):(\d{2})', b)
+        venue = re.search(r'</svg>([^<]{3,60})</span>', b)
+        if venue and re.match(r'\s*\d{2}-\d{2}-\d{4}', venue.group(1)):
+            venue = None  # the date sits in the same span shape; a date is not a stadium
+        # the match url ends with «في-<البطولة>» and is written by FilGoal per match, so it
+        # beats the block header when a block holds more than one competition.
+        slug_champ = re.search(r'/matches/\d+/[^"]*?-في-([^"/]+)"', b)
+        if not (home and away and dt):
+            continue
+        d, mo, y, hh, mm = dt.groups()
+        try:
+            when = datetime.datetime(int(y), int(mo), int(d), int(hh), int(mm), tzinfo=CAIRO)
+        except ValueError:
+            continue
+        if when < now - datetime.timedelta(hours=3):
+            continue
+        out.append({'when': when, 'home': html.unescape(home.group(1)).strip(),
+                    'away': html.unescape(away.group(1)).strip(),
+                    'champ': (html.unescape(slug_champ.group(1)).replace('-', ' ').strip()
+                              if slug_champ else
+                              (html.unescape(champ.group(1)).strip() if champ else '')),
+                    'venue': html.unescape(venue.group(1)).strip() if venue else ''})
+    out.sort(key=lambda x: x['when'])
+    return out
+
+
+def build_ahly(now):
+    fx = ahly_fixtures(now)
+    read_at = human(now) + ' · ' + stamp(now)
+    if not fx:
+        main_html = ('<div class="wrap"><header class="ahead"><span class="kick">رياضة</span>'
+                     '<h1>الأهلي هيلعب امتى</h1></header>'
+                     '<div class="prose"><p class="lede">مش قادرين نقرا جدول المباريات دلوقتي. '
+                     'الصفحة دي مابتكتبش موعد من دماغها، فبدل ما نكتب تاريخ مش متأكدين منه، '
+                     'سيبناها فاضية. <a href="%s" rel="noopener nofollow" target="_blank">'
+                     'الجدول الرسمي على FilGoal</a>.</p>'
+                     '<p>آخر محاولة قراءة: {{UPDATED}} بتوقيت القاهرة.</p></div></div>' % FILGOAL)
+        return write_page('al-ahly-heylab-emta', 'الأهلي هيلعب امتى — جدول مباريات الأهلي القادمة',
+                          'مواعيد مباريات الأهلي القادمة بوقتها وملعبها وبطولتها، من جدول FilGoal، '
+                          'مع وقت آخر قراءة.', main_html, now), 0
+    nxt = fx[0]
+    days = (nxt['when'].date() - now.date()).days
+    when_txt = 'النهاردة' if days == 0 else ('بكرة' if days == 1 else
+                                            'بعد %d يوم' % days if days > 1 else 'امبارح')
+    rows = []
+    for f in fx:
+        rows.append('<li><time datetime="%s">%s · %s</time>'
+                    '<b>%s × %s</b><span class="o">%s%s</span></li>'
+                    % (f['when'].isoformat(), human(f['when']), stamp(f['when']),
+                       html.escape(f['home']), html.escape(f['away']),
+                       html.escape(f['champ']),
+                       (' · ' + html.escape(f['venue'])) if f['venue'] else ''))
+    main_html = ('<div class="wrap"><p class="crumbs"><a href="../index.html">الرئيسية</a>'
+                 '<span class="sl">›</span><a href="../qism/sport/index.html">رياضة</a>'
+                 '<span class="sl">›</span><span>الأهلي هيلعب امتى</span></p>'
+                 '<header class="ahead"><span class="kick">رياضة</span>'
+                 '<h1>الأهلي هيلعب امتى</h1>'
+                 '<div class="stand"><p class="dek">المباراة الجاية: <b>%s × %s</b> — %s %s '
+                 '(%s)، %s. ووراها %s مباريات. المواعيد من جدول FilGoal، والصفحة بتعيد '
+                 'القراءة كل ساعة.</p></div>'
+                 '<div class="meta"><time>آخر قراءة للجدول: {{UPDATED}} بتوقيت القاهرة</time></div>'
+                 '</header></div><div class="wrap"><div class="abody"><div><div class="prose">'
+                 '<ol class="todaylist">%s</ol>'
+                 '<h4>المصدر والطريقة</h4><p>المواعيد مأخوذة من صفحة مواعيد مباريات الأهلي على '
+                 '<a href="%s" rel="noopener nofollow" target="_blank">FilGoal</a>، ووقت كل '
+                 'مباراة هو اللي مكتوب هناك بتوقيت القاهرة. الصفحة بتقرا الجدول كل ساعة؛ '
+                 'لو الصفحة اتغيرت أو مارجعتش بيانات، بتمسح المواعيد وتقول إنها مش قادرة '
+                 'تقرا، بدل ما تعرض موعد قديم كأنه حالي.</p>'
+                 '<p>المواعيد بتتغير: التأجيل والتعديل بيحصلوا في الدوري والكؤوس، فاللي بيمشي '
+                 'عليه الملعب هو الإعلان الرسمي مش الصفحة دي.</p></div></div>'
+                 '<aside class="aside"><div class="sticky"><div class="blk"><div class="figures">'
+                 '<div class="row"><span class="k">المباراة الجاية</span><span class="v">%s</span></div>'
+                 '<div class="row"><span class="k">%s × %s</span><span class="v">%s %s</span></div>'
+                 '<div class="row"><span class="k">البطولة</span><span class="v">%s</span></div>'
+                 '<div class="row"><span class="k">الملعب</span><span class="v">%s</span></div>'
+                 '</div></div><div class="blk"><h3>صفحات قريبة</h3><ul class="more">'
+                 '<li><a href="../qism/sport/index.html">كل صفحات الرياضة<span class="s">رياضة</span></a></li>'
+                 '<li><a href="../all/">كل الصفحات<span class="s">فهرس</span></a></li>'
+                 '</ul></div></div></aside></div></div>'
+                 % (html.escape(nxt['home']), html.escape(nxt['away']), human(nxt['when']),
+                    stamp(nxt['when']), html.escape(nxt['champ']),
+                    ('· ' + html.escape(nxt['venue'])) if nxt['venue'] else '',
+                    str(max(len(fx) - 1, 0)),
+                    ''.join(rows), FILGOAL, when_txt,
+                    html.escape(nxt['home']), html.escape(nxt['away']),
+                    human(nxt['when']), stamp(nxt['when']), html.escape(nxt['champ']),
+                    html.escape(nxt['venue']) or 'مش مذكور'))
+    link_hub('al-ahly-heylab-emta', 'sport', 'الأهلي هيلعب امتى — مواعيد المباريات القادمة', read_at)
+    return write_page('al-ahly-heylab-emta',
+                      'الأهلي هيلعب امتى — مواعيد مباريات الأهلي القادمة بوقتها',
+                      'المباراة الجاية للأهلي ومواعيد اللي بعدها، بوقت كل مباراة وملعبها وبطولتها، '
+                      'من جدول FilGoal مع وقت آخر قراءة.', main_html, now), len(fx)
+
+
 def main():
     only = None
     if '--only' in sys.argv:
@@ -230,6 +364,9 @@ def main():
     built = []
     if only in (None, 'akhbar-misr-al-yom'):
         p, n = build_egypt(now)
+        built.append((p, n))
+    if only in (None, 'al-ahly-heylab-emta'):
+        p, n = build_ahly(now)
         built.append((p, n))
     for p, n in built:
         print('%s -> %s (%d items)' % (p.parent.name, p, n))
