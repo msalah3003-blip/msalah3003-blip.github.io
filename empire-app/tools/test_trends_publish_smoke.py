@@ -148,6 +148,9 @@ def main():
             if dups:
                 print("  repeated keys: %s" % dups[:5])
             check("the global read reaches the feed", (fe.get("global") or {}).get("count") == 1)
+            # 27 Dec, 21:40: a fixture that produced no rows made several of these checks pass by
+            # agreeing with themselves. The run has to have produced rows before any of it counts.
+            check("the fixture produced rows to check", len(d.get("items") or []) > 0)
             it = (d.get("items") or [{}])[0]
             check("each row carries event_at and fetched_at",
                   "event_at" in it and "fetched_at" in it)

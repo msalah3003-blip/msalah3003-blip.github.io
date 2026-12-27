@@ -130,8 +130,21 @@ def main():
             recs.append((os.path.basename(f), json.load(open(f, encoding="utf-8"))))
         failed = run(recs, d)
         return 0 if failed == 0 else 1
-    e = run(load_editorial(), "editorial")
-    q = run(load_queue(), "data/trends/articles.json")
+    ed = load_editorial()
+    qq = load_queue()
+    # 27 Dec, 21:40 (main's rule: zero has to be an error unless zero is the expected answer):
+    # this checker reported "0 records, 0 failed" and exited 0 whenever it found nothing to read -
+    # a renamed directory, a moved queue file, a bad glob. A clean result over an empty set is not
+    # a clean result, and the only way to tell the difference is to refuse to call it one.
+    if not ed:
+        print("editorial: no records found - a check over nothing is not a pass", file=sys.stderr)
+        return 2
+    if not qq:
+        print("data/trends/articles.json: no records found - a check over nothing is not a pass",
+              file=sys.stderr)
+        return 2
+    e = run(ed, "editorial")
+    q = run(qq, "data/trends/articles.json")
     if e is None and q is None:
         return 2
     return 0 if (e or 0) == 0 and (q or 0) == 0 else 1
