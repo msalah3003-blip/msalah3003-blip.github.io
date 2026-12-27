@@ -11,7 +11,7 @@ cta_en = ('<p class="sub-cta" style="margin:14px 0 20px;padding:12px 16px;border
  '<span style="display:block;font-size:12px;color:#7b7266;margin-top:4px">31 channels \u00b7 the subscription completes on YouTube.</span></p>')
 
 for f, anchor, cta in (('en/index.html', '<main class="wrap">', cta_en),
-                       ('shop/index.html', '<main>', cta_ar)):
+                       ('shop/index.html', '<main>', cta_ar.replace('/go/sub/', '/go/sub/shop/'))):
     s = open(f, encoding='utf-8').read()
     if 'sub-cta' in s:
         print('already there:', f)
