@@ -4,7 +4,10 @@
 
 main, 2026-12-26 18:58 (أمر محمد): الموقع والمدونة يغذّوا بعض. الاتجاه الواحد للـcanonical
 موجود بالفعل في apply_canonical.py (الصفحة على الموقع بتشاور على المدونة)، وده الاتجاه
-التاني: الصفحة نفسها بتقول للقارئ إن النسخة الأصلية على المدونة وفيها لينك.
+التاني: الصفحة نفسها بتقول للقارئ إن فيه نسخة تانية من الخبر على المدونة وفيها لينك.
+
+main, 2026-12-27 04:25: الاتنين مش نسخة واحدة (تشابه 0.05-0.12) فالجملة مابقتش
+«نفس المحتوى» ولا «النسخة الأصلية» — الاتنين مقالين عن نفس الخبر.
 
 Usage: python3 .github/blog_crosslink.py _site      (exit 1 if a mapped page has no anchor)
 """
@@ -18,9 +21,9 @@ MAP = pathlib.Path(os.environ.get('CANONICAL_MAP', '.github/canonical_map.json')
 ANCHOR = '<div class="sharebar">'
 BOX = ('<p class="ala-readon" style="margin:22px 0 6px;padding:14px 16px;border:1px solid #c9bea9;'
        'border-right:4px solid #9c1d15;border-radius:10px;background:#f1ece1;font-size:14px;line-height:1.8">'
-       '<a href="%s" style="color:#9c1d15;font-weight:700;text-decoration:none">اقرأ الخبر على المدونة</a>'
+       '<a href="%s" style="color:#9c1d15;font-weight:700;text-decoration:none">الخبر ده ليه نسخة تانية على المدونة</a>'
        '<span style="display:block;font-size:11.5px;color:#7b7266;margin-top:4px">'
-       'نفس المحتوى منشور على بلوجر، والنسخة الأصلية هناك.</span></p>')
+       'مكتوب بطريقة تانية، ولو حابب تقرا الاتنين.</span></p>')
 
 pairs = json.loads(MAP.read_text(encoding='utf-8'))
 added, present, missing, noanchor = 0, 0, [], []
