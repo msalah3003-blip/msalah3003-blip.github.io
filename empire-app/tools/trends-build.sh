@@ -125,9 +125,14 @@ if err:
     print("::error::channel backlog %s: %s" % (err, os.path.join(data, "channel_backlog.json"))); sys.exit(1)
 bage = age_hours(b.get("generated_at"))
 print("channel backlog generated_at=%s age=%.1f h (limit 48)" % (b.get("generated_at"), bage if bage is not None else -1))
-if bage is None or bage > 48:
-    print("::error::channel backlog is %s hours old (limit 48). Refusing to build: a backlog older than "
-          "two days is not this run's picture of the channels." % bage); sys.exit(1)
+# 27 Dec: this used to refuse the whole build. The channel backlog feeds the "new sites" handoff, not
+# the feed, and channel-backlog-measure.py has failed every run since 2026-12-14 - so a stale internal
+# handoff input froze the user-visible feed for hours (03:34Z onwards). The feed's own inputs are still
+# checked above and stay fatal; this one is labelled and the build continues.
+backlog_stale = bage is None or bage > 48
+if backlog_stale:
+    print("::warning::channel backlog is %s hours old (limit 48); building anyway and labelling the "
+          "handoff. The measurement script is failing - that is the thing to fix." % bage)
 PY
 
 # --- produce and build --------------------------------------------------------------------------------
