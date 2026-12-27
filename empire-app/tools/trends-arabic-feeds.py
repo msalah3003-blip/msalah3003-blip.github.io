@@ -32,6 +32,12 @@ FEEDS = [
     ("cnn-arabic", "https://arabic.cnn.com/api/v1/rss/rss.xml"),
     ("madamasr", "https://www.madamasr.com/feed/"),
     ("alquds", "https://www.alquds.co.uk/feed/"),
+    # main, 27 Dec 07:55: add Arabic sources - the audience and the site are Arabic, an English-shaped
+    # feed was wrong. Measured 27 Dec 08:00 EET with curl -sSL -m 12 against 12 candidates; only these
+    # two answered with items AND carried a story under 12 hours old: aawsat (300 items, newest 75 min)
+    # and france24-ar (24 items, newest 10 h). The rest are in the dead list below.
+    ("aawsat", "https://aawsat.com/feed"),
+    ("france24-ar", "https://www.france24.com/ar/rss"),
 ]
 
 # Tried and not usable on 26 Dec (recorded so nobody re-tests them blindly):
@@ -40,6 +46,12 @@ FEEDS = [
 #   youm7.com/rss/SectionRss -> redirects to an HTML page; almanar.com.lb/rss -> zero items;
 #   alghad.com/feed -> 403; alwatanvoice.com/arabic/rss.xml -> 404; addustour.com/rss -> 404;
 #   alayam.com/rss -> 403.
+# Re-tested 27 Dec 08:00 EET, added to the dead list with what each one actually did:
+#   alarabiya.net/.mrss/ar.xml -> 403; al-ain.com/rss -> 404; youm7 SectionRss -> 200 but zero items;
+#   elwatannews.com/rss -> 404; dostor.org/rss -> 403; cairo24.com/rss -> 404; elbalad.news/rss -> 404;
+#   extranews.tv/rss -> no response; shorouknews upload/rss -> 200 but zero items;
+#   independentarabia.com/rss -> 403; dw.com/ar -> 200 but its items carry no parseable date;
+#   almasryalyoum.com/rss/rssfeed -> 200 but its newest story was 7.7 days old (dead feed).
 
 
 def parse_dt(s):
