@@ -125,6 +125,15 @@ permissions:
 concurrency:
   group: ${{ github.workflow }}
   cancel-in-progress: false
+# 2026-12-27 07:14 (A-14): اقرا ده قبل ما تشك في الملف.
+# «pending + 0 jobs» مش دليل إن الـworkflow بايظ. جيت هاب مابيعملش صفوف jobs غير لما التشغيل
+# يبدأ، فالتشغيل المستني بيبان دايمًا بـ0 jobs. الدليل الحقيقي حاجتين:
+#   1. لو فيه تشغيل شغّال في الريبو (in_progress > 0) → طابور، استنى.
+#   2. لو مفيش ولا تشغيل شغّال والتشغيل مستني دقايق → عالق، اعمله cancel وdispatch تاني؛
+#      اللي بعده بيطلع بـjobs على طول. (حصل 27/12: اتنين قعدوا 8 دقايق بـ0 jobs و0 in_progress،
+#      وبعد cancel + dispatch طلع jobs: 2 فورًا.)
+# ملف بايظ علامته إن التشغيل بيخلص failure بـ0 jobs من غير ما يبدأ، واسمه بيظهر بمسار الملف
+# بدل اسم الـworkflow.
 jobs:
   gate:
     # The cheap half of the push cadence: read the feed on main and answer in seconds, so a push that
