@@ -15,9 +15,8 @@ permissions:
   contents: write
 
 concurrency:
-  group: canon-normalize
+  group: repo-writes
   cancel-in-progress: false
-
 jobs:
   normalize:
     runs-on: ubuntu-latest

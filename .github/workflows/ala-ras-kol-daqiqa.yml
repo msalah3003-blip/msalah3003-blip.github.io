@@ -25,9 +25,8 @@ on:
   workflow_dispatch:
 
 concurrency:
-  group: ala-ras-kol-daqiqa
+  group: repo-writes
   cancel-in-progress: false
-
 permissions:
   contents: write
 

@@ -16,9 +16,8 @@ permissions:
   contents: write
 
 concurrency:
-  group: search-index
-  cancel-in-progress: true
-
+  group: repo-writes
+  cancel-in-progress: false
 jobs:
   build:
     runs-on: ubuntu-latest

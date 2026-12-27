@@ -14,9 +14,8 @@ permissions:
   contents: write
 
 concurrency:
-  group: gate-noads
+  group: repo-writes
   cancel-in-progress: false
-
 jobs:
   apply:
     runs-on: ubuntu-latest

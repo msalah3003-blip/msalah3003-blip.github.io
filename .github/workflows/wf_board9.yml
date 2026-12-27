@@ -6,7 +6,7 @@ permissions:
   contents: write
   actions: write
 concurrency:
-  group: repo-writes-${{ github.workflow }}
+  group: repo-writes
   cancel-in-progress: false
 jobs:
   board:

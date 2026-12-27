@@ -5,6 +5,10 @@ on:
   workflow_dispatch:
 permissions:
   contents: write
+concurrency:
+  group: repo-writes
+  cancel-in-progress: false
+
 jobs:
   own:
     runs-on: ubuntu-latest

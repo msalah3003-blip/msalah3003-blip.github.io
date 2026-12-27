@@ -23,6 +23,10 @@ on:
     paths:
       - 'triggers/money-content-truth'
 
+concurrency:
+  group: repo-writes
+  cancel-in-progress: false
+
 jobs:
   patch:
     runs-on: ubuntu-latest

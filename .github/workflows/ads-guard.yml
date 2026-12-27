@@ -18,9 +18,8 @@ permissions:
   contents: write
 
 concurrency:
-  group: ads-guard
+  group: repo-writes
   cancel-in-progress: false
-
 jobs:
   guard:
     runs-on: ubuntu-latest

@@ -24,9 +24,8 @@ permissions:
   contents: write
 
 concurrency:
-  group: repo-writes-${{ github.workflow }}
+  group: repo-writes
   cancel-in-progress: false
-
 jobs:
   fingerprint:
     runs-on: ubuntu-latest

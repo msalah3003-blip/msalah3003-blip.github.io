@@ -29,9 +29,8 @@ permissions:
   actions: write
 
 concurrency:
-  group: radar-loop
+  group: repo-writes
   cancel-in-progress: false
-
 jobs:
   loop:
     runs-on: ubuntu-latest

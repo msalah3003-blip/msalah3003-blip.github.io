@@ -30,10 +30,8 @@ permissions:
   issues: write
 
 concurrency:
-  # its own queue, like every other line: a shared queue would let one long run silently cancel another
-  group: repo-writes-${{ github.workflow }}
+  group: repo-writes
   cancel-in-progress: false
-
 jobs:
   append:
     # 26 Dec: opening an issue on this repo is also how lines talk to main, and issue #40 was one of

@@ -12,6 +12,10 @@ permissions:
   contents: write
   actions: write
 
+concurrency:
+  group: repo-writes
+  cancel-in-progress: false
+
 jobs:
   fix:
     runs-on: ubuntu-latest

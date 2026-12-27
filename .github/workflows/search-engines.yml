@@ -32,9 +32,8 @@ permissions:
   contents: write
 
 concurrency:
-  group: search-engines
+  group: repo-writes
   cancel-in-progress: false
-
 jobs:
   read:
     if: github.event_name != 'workflow_run'

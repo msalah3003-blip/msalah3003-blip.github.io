@@ -7,6 +7,10 @@ on:
 permissions:
   contents: write
   actions: write
+concurrency:
+  group: repo-writes
+  cancel-in-progress: false
+
 jobs:
   batch:
     runs-on: ubuntu-latest

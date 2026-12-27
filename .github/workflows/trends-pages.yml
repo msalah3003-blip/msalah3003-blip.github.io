@@ -27,9 +27,8 @@ permissions:
   contents: write
 
 concurrency:
-  group: trends-pages-map
-  cancel-in-progress: true
-
+  group: repo-writes
+  cancel-in-progress: false
 jobs:
   map:
     runs-on: ubuntu-latest

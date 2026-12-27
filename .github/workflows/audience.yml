@@ -7,8 +7,8 @@ on:
 permissions:
   contents: write
 concurrency:
-  group: ${{ github.workflow }}
-  cancel-in-progress: true
+  group: repo-writes
+  cancel-in-progress: false
 jobs:
   snapshot:
     runs-on: ubuntu-latest

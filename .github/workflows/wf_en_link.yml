@@ -5,6 +5,10 @@ on:
 permissions:
   contents: write
   actions: write
+concurrency:
+  group: repo-writes
+  cancel-in-progress: false
+
 jobs:
   link:
     runs-on: ubuntu-latest

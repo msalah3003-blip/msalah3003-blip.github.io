@@ -15,9 +15,8 @@ permissions:
   actions: write
 
 concurrency:
-  group: repo-writes-fix5
+  group: repo-writes
   cancel-in-progress: false
-
 jobs:
   fix:
     runs-on: ubuntu-latest

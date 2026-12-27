@@ -20,9 +20,8 @@ permissions:
   actions: write
 
 concurrency:
-  group: sitemap-daily
+  group: repo-writes
   cancel-in-progress: false
-
 jobs:
   rebuild:
     runs-on: ubuntu-latest

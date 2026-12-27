@@ -6,6 +6,10 @@ on:
     - cron: '*/30 * * * *'
 permissions:
   contents: write
+concurrency:
+  group: repo-writes
+  cancel-in-progress: false
+
 jobs:
   guard:
     runs-on: ubuntu-latest

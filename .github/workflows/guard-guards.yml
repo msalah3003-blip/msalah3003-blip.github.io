@@ -28,9 +28,8 @@ permissions:
   issues: write
 
 concurrency:
-  group: guard-guards
+  group: repo-writes
   cancel-in-progress: false
-
 jobs:
   guard:
     runs-on: ubuntu-latest

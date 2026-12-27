@@ -14,6 +14,10 @@ on:
     paths:
       - 'triggers/money-merge'
 
+concurrency:
+  group: repo-writes
+  cancel-in-progress: false
+
 jobs:
   merge:
     runs-on: ubuntu-latest

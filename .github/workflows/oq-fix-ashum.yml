@@ -17,9 +17,8 @@ permissions:
   actions: write
 
 concurrency:
-  group: oq-fix-ashum
+  group: repo-writes
   cancel-in-progress: false
-
 jobs:
   apply:
     runs-on: ubuntu-latest

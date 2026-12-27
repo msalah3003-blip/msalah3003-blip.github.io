@@ -17,9 +17,8 @@ permissions:
   actions: write
 
 concurrency:
-  group: repo-writes-panel4
+  group: repo-writes
   cancel-in-progress: false
-
 jobs:
   panel:
     runs-on: ubuntu-latest

@@ -25,9 +25,8 @@ permissions:
   contents: write
 
 concurrency:
-  group: manual-queue-screen
+  group: repo-writes
   cancel-in-progress: false
-
 jobs:
   patch:
     runs-on: ubuntu-latest

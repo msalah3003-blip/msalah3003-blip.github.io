@@ -17,7 +17,7 @@ on:
 permissions:
   contents: write
 concurrency:
-  group: standards-check
+  group: repo-writes
   cancel-in-progress: false
 jobs:
   check:
