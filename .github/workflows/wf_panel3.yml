@@ -24,11 +24,11 @@ jobs:
     timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
-      - name: Record the starting head
-        run: echo "HEAD0=$(git rev-parse HEAD)" >> "$GITHUB_ENV"
         with:
           fetch-depth: 0
 
+      - name: Record the starting head
+        run: echo "HEAD0=$(git rev-parse HEAD)" >> "$GITHUB_ENV"
       - name: Apply both changes
         run: |
           set -e
