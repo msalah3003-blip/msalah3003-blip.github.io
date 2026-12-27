@@ -136,11 +136,27 @@ def eTLD1(url):
 
 
 def slugify(text, maxlen=64):
+    """A slug that stops at a word boundary.
+
+    27 Dec: the old version did text[:maxlen], which cut in the middle of a word. Arabic words are
+    longer than English ones, so a 64-character cut landed inside a word on most trends headlines:
+    the published slug ended in fragments like "…البالغ-500-م" or "…التلفزيون-ا". Those pages were
+    written under one name and announced in the sitemap under another, which is how five 404s ended
+    up in a map of 3737 links.
+    maxlen counts characters, not bytes - slicing bytes splits an Arabic letter in half.
+    """
     text = (text or "").strip()
     text = re.sub(r"[\"'«»“”\(\)\[\]،,\.\!\?؟:;|/\\]", " ", text)
-    text = re.sub(r"\s+", "-", text)
-    text = text.strip("-")
-    return text[:maxlen].strip("-")
+    words = [w for w in re.sub(r"\s+", " ", text).split(" ") if w]
+    out = ""
+    for w in words:
+        cand = w if not out else out + "-" + w
+        if len(cand) > maxlen:
+            break
+        out = cand
+    if not out and words:
+        out = words[0][:maxlen]   # one word longer than maxlen: no boundary to cut at
+    return out.strip("-")
 
 
 def title_hash(text):
