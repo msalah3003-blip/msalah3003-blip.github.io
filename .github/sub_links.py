@@ -30,6 +30,13 @@ for d in sorted(os.listdir(base)):
     if not os.path.isfile(p):
         continue
     t = open(p, encoding="utf-8").read()
+    # 2026-12-27 (A-14, coordination#1269): a section route is not a channel page. Six sections
+    # carry subscribe links but have no channel of their own, so their /go/sub/<section>/ page
+    # sends the reader to the chooser at /go/sub/. It has no youtube handle by design, and this
+    # guard was failing the whole deploy over it (run 52102044897).
+    if "location.replace('/go/sub/')" in t:
+        print("skip go/sub/%s (مسار قسم — بيوجّه لصفحة اختيار القناة، مفيش قناة ليه)" % d)
+        continue
     links = set(m.group(1) for m in re.finditer(r"youtube\.com/@([A-Za-z0-9_]+)", t))
     if not links:
         if "-" in d:
