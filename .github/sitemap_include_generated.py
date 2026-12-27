@@ -36,7 +36,10 @@ def is_noindex(p):
         return False
 
 
-SKIP_NAMES = {'404.html', 'all-pages.html'}
+# main, 2026-12-27 15:09: an index-all.html is an index of an index: it lists the same pages
+# a section already lists, and google spends crawl budget on it instead of on the articles.
+# all-pages.html left the map this morning for the same reason; these leave with it.
+SKIP_NAMES = {'404.html', 'all-pages.html', 'index-all.html'}
 SKIP_PREFIX = ('.github/', 'ala-ras-build/')
 
 
