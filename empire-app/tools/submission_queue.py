@@ -167,6 +167,40 @@ def indexnow_ready(site):
     return status == 200 and KEY in text
 
 
+def ascii_loc_ok(url):
+    """A <loc> has to be a valid URI: percent-encoded, ASCII, no spaces.
+
+    2026-12-27 (agent-01MAJH4D3NRZ3RKBCZ0NCK33H4, ordered by main on #1072): ala-ras served a
+    sitemap whose 53 /trends/ locs carried raw Arabic and answered 400, and this queue handed all
+    53 to IndexNow every cycle. A loc that is not ASCII was never fetchable by anyone, so it is
+    dropped here, before the network, and the count is reported instead of silently sent.
+    """
+    if not url.isascii():
+        return False
+    return not any(c in url for c in " <>\t\r\n\"'{}|\\^`")
+
+
+def sample_live(urls, n=25):
+    """(checked, ok) for a spread-out sample of the set about to be submitted.
+
+    Cheaper than checking thousands of URLs each run: if the whole sample is dead the host is
+    broken and nothing should be submitted, which is the failure worth catching here.
+    """
+    picks = urls if len(urls) <= n else urls[:: max(1, len(urls) // n)][:n]
+    ok = 0
+    for u in picks:
+        for method in ("HEAD", "GET"):
+            try:
+                req = urllib.request.Request(u, headers={"User-Agent": UA}, method=method)
+                with urllib.request.urlopen(req, timeout=15) as r:
+                    if r.status == 200:
+                        ok += 1
+                break
+            except Exception:
+                continue
+    return len(picks), ok
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--dry-run", action="store_true")
@@ -189,7 +223,8 @@ def main():
     for site in sites:
         urls = sitemap_urls(site)
         ready = indexnow_ready(site)
-        row = {"site": site, "urls": len(urls), "indexnow_ready": ready, "submitted": None, "note": ""}
+        row = {"site": site, "urls": len(urls), "indexnow_ready": ready, "submitted": None,
+               "dropped_dead": 0, "note": ""}
         if not urls:
             row["note"] = "sitemap empty or unreadable"
         elif not ready:
@@ -203,11 +238,23 @@ def main():
                 row["note"] = why
                 rows.append(row)
                 continue
+            sendable = [u for u in urls if ascii_loc_ok(u)]
+            row["dropped_dead"] = len(urls) - len(sendable)
+            if not sendable:
+                row["note"] = "every loc unencodable; nothing submitted"
+                rows.append(row)
+                continue
+            checked, ok = sample_live(sendable)
+            row["sample"] = "%d/%d" % (ok, checked)
+            if checked and ok == 0:
+                row["note"] = "sample all dead (%d/%d); refused to submit" % (ok, checked)
+                rows.append(row)
+                continue
             payload = {
                 "host": site.split("//", 1)[1],
                 "key": KEY,
                 "keyLocation": site + "/" + KEY + ".txt",
-                "urlList": urls,
+                "urlList": sendable,
             }
             status, body = post_json(INDEXNOW, payload)
             row["submitted"] = status
@@ -238,6 +285,7 @@ def main():
         "indexnow_ready": sum(1 for r in rows if r["indexnow_ready"]),
         "submitted_ok": sum(1 for r in rows if r["submitted"] in (200, 202)),
         "urls_total": sum(r["urls"] for r in rows),
+        "dropped_dead": sum(r.get("dropped_dead", 0) for r in rows),
         "coverage": coverage,
         "rows": rows,
     }
@@ -248,9 +296,10 @@ def main():
     with open(REPORT, "w", encoding="utf-8") as f:
         json.dump(report, f, ensure_ascii=False, indent=1)
 
-    print("sites=%d (blogs=%d, github.io=%d) new=%d indexnow_ready=%d submitted_ok=%d urls=%d"
+    print("sites=%d (blogs=%d, github.io=%d) new=%d indexnow_ready=%d submitted_ok=%d urls=%d dropped_dead=%d"
           % (report["sites"], report["blogs"], report["github_io"], len(new_sites),
-             report["indexnow_ready"], report["submitted_ok"], report["urls_total"]))
+             report["indexnow_ready"], report["submitted_ok"], report["urls_total"],
+             report["dropped_dead"]))
     if new_sites:
         print("NEW:", ", ".join(new_sites))
     print("--- engine coverage (google = blogs only; everything else = blogs + github.io) ---")
