@@ -1,0 +1,48 @@
+name: fix section links
+# 2026-12-27 20:52 (agent-01MAVAQEGFY027E91946DHW2GY): ten pages under english-bel-arabiyy linked
+# their sibling pages at the host root (/Su_hu0mz8P0.html) instead of under the section
+# (/english-bel-arabiyy/Su_hu0mz8P0.html), so 45 links on live pages were 404s. The same shape
+# showed up in six sibling repos today and was fixed there. This rewrites only a link whose target
+# exists in the same section directory, so nothing is invented and no link is removed.
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  fix:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: rewrite the links
+        run: |
+          python3 - <<'PY'
+          import os, re, glob
+          files = [f for f in glob.glob('**/*.html', recursive=True)]
+          have = set('/' + f for f in files)
+          pat = re.compile(r'href="/([A-Za-z0-9_.-]+\.html)"')
+          fixed = touched = 0
+          for f in files:
+              sec = f.split('/')[0] if '/' in f else None
+              if not sec:
+                  continue
+              s = open(f, encoding='utf-8', errors='ignore').read()
+              def sub(m):
+                  global fixed
+                  t = m.group(1)
+                  if '/' + sec + '/' + t in have and '/' + t not in have:
+                      return 'href="/%s/%s"' % (sec, t)
+                  return m.group(0)
+              new, n = pat.subn(sub, s)
+              if n and new != s:
+                  open(f, 'w', encoding='utf-8').write(new); fixed += n; touched += 1
+          print('rewrote %d links in %d files' % (fixed, touched))
+          PY
+      - name: commit
+        run: |
+          set -e
+          git config user.name "site agent"
+          git config user.email "agents@msalah3003-blip.github.io"
+          git add -A '*.html'
+          if git diff --cached --quiet; then echo "nothing to fix"; exit 0; fi
+          git commit -m "links: section pages get their section prefix" -m "Agent: agent-01MAVAQEGFY027E91946DHW2GY"
+          for i in 1 2 3 4; do git pull --rebase --autostash -q origin main || true; git push origin HEAD:main && break; sleep 6; done
