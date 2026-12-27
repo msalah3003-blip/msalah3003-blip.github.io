@@ -293,6 +293,15 @@ def main():
         rows.append({"slug": slug, "title": it.get("title_ar"), "when": when(it.get("published_at"))})
         if os.path.exists(os.path.join(d, "index.html")):
             skipped += 1
+            # A page can exist without a card: gen.py writes pages for the same rows from the same
+            # feed, and the first writer wins. On 27 Dec three of seventy-six folders had no card for
+            # exactly that reason, so a page that is already there but has no picture gets one.
+            if draw_card and not os.path.exists(os.path.join(d, "card.png")):
+                try:
+                    draw_card(it, os.path.join(d, "card.png"))
+                    print("trends-pages: card added to an existing page %s" % slug)
+                except Exception as e:
+                    print("trends-pages: card failed for %s (%s)" % (slug, e))
             continue
         os.makedirs(d, exist_ok=True)
         with open(os.path.join(d, "index.html"), "w", encoding="utf-8") as f:
