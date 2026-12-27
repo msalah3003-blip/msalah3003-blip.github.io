@@ -121,6 +121,61 @@ def pusher(head):
     return sh('git', 'log', '-1', '--format=%an <%ae>', head).strip()
 
 
+def parents(rev):
+    return sh('git', 'rev-list', '--parents', '-n', '1', rev).split()[1:]
+
+
+def commit_files(rev):
+    """What one commit changed on its own (first-parent view)."""
+    out = sh('git', 'show', '--format=', '--name-status', rev)
+    files = []
+    for line in out.splitlines():
+        parts = line.split('\t')
+        if len(parts) >= 2:
+            files.append((parts[0], parts[1]))
+    return files
+
+
+def check_merge(base, head):
+    """27 Dec, main (10:00Z): the gate judges a merge on the commits it brings, one by one.
+
+    A merge commit introduces no content of its own, so it carries no trailer and is exempt.
+    Each commit it brings must name its own agent, and that agent must be allowed every path that
+    commit itself touched. Reading the merge commit's trailer instead is what let a merger sign
+    another agent's work: ecb4ea96 on 27 Dec passed with `Agent: A-14` while its 1284 files were
+    authored by an agent with no row in owners.json, and that `success` proved nothing.
+    """
+    problems = []
+    row = owners().get(repo_name())
+    commits = sh('git', 'rev-list', '--no-merges', '%s..%s' % (base, head)).split()
+    agents = []
+    if not commits:
+        problems.append('merge %s لا يجلب ولا كوميت غير merge (base=%s) — مفيش حاجة تتحكم على ملكيتها'
+                        % (head[:9], base[:9]))
+    branch_paths = set()
+    for c in commits:
+        who = pusher(c)
+        agent = agent_of(c)
+        files = commit_files(c)
+        branch_paths.update(p for _, p in files)
+        if not agent:
+            problems.append('مفيش trailer `Agent: A-XX` في الكوميت %s — الدافع: %s' % (c[:9], who))
+            continue
+        agents.append(agent)
+        for status, path in files:
+            if not allowed(row, agent, path):
+                problems.append('%s: %s مش مسموح لـ%s (المالك: %s) — الدافع: %s'
+                                % (c[:9], path, agent, (row or {}).get('owner_agent'), who))
+            if path.startswith('.github/') and GUARD_HINT.search(path) and status == 'D':
+                problems.append('حارس اتشال في %s: %s — الدافع: %s' % (c[:9], path, who))
+    # a merge commit that writes paths no branch commit wrote is carrying content of its own
+    extra = [p for _, p in changed_files(base, head) if p not in branch_paths]
+    if extra:
+        problems.append('الmerge %s لمس %d مسار مش موجود في أي كوميت فرع (حل تعارض؟) — أولهم: %s'
+                        % (head[:9], len(extra), ', '.join(extra[:3])))
+    return (','.join(sorted(set(agents))) or 'merge'), problems
+
+
 def check(base, head):
     problems = []
     who = pusher(head)
@@ -130,6 +185,10 @@ def check(base, head):
     if 'ownership-gate@users.noreply.github.com' in who or \
        'ownership-gate@users.noreply.github.com' in sh('git', 'log', '-1', '--format=%ce', head):
         return 'ownership-gate', []
+    # 27 Dec, main: a merge commit is exempt from the trailer; the commits it brings are judged
+    # one by one, each against its own author and its own paths.
+    if len(parents(head)) > 1:
+        return check_merge(base, head)
     agent = agent_of(head)
     if not agent:
         problems.append('مفيش trailer `Agent: A-XX` في رسالة الكوميت — الدافع: %s' % who)
@@ -141,6 +200,119 @@ def check(base, head):
         if path.startswith('.github/') and GUARD_HINT.search(path) and status == 'D':
             problems.append('حارس اتشال: %s — الدافع: %s' % (path, who))
     return agent, problems
+
+
+def _git(*args, cwd=None):
+    return subprocess.run(('git',) + args, cwd=cwd, capture_output=True, text=True)
+
+
+def _write(root, rel, text):
+    path = os.path.join(root, rel)
+    os.makedirs(os.path.dirname(path) or root, exist_ok=True)
+    with open(path, 'w', encoding='utf-8') as fh:
+        fh.write(text)
+
+
+def selftest_merge():
+    """27 Dec, main (10:15Z): six end-to-end cases on a throwaway repo, built and judged here.
+
+    A merge that brings commits with the right trailers on their own paths passes; a commit whose
+    path is outside its agent's grant inside a merge is refused; a commit with no trailer is
+    refused; a path only the merge commit itself wrote is refused; and a direct push is judged
+    exactly as it was before this rule.
+    """
+    import tempfile
+    import shutil
+    ok = True
+    old_cwd = os.getcwd()
+    old_repo = os.environ.get('GITHUB_REPOSITORY')
+    tmp = tempfile.mkdtemp(prefix='gate-selftest-')
+    good = 'agent-01MAQQY8747S54FGFR4YQVN7XF'
+    try:
+        os.environ['GITHUB_REPOSITORY'] = 'selftest/repo'
+        os.chdir(tmp)
+        g = lambda *a: _git(*a, cwd=tmp)
+        g('init', '-q', '-b', 'main')
+        g('config', 'user.name', 'selftest')
+        g('config', 'user.email', 'selftest@example.invalid')
+        _write(tmp, 'owners.json', json.dumps({'repos': [{
+            'repo': 'selftest/repo', 'owner_agent': 'A-14',
+            'who_else_may_write': [good + ':site/']}]}))
+        _write(tmp, 'site/a.html', 'one\n')
+        _write(tmp, 'site/b.html', 'one\n')
+        _write(tmp, 'index.html', 'one\n')
+        g('add', '-A')
+        g('commit', '-q', '-m', 'base')
+        c0 = g('rev-parse', 'HEAD').stdout.strip()
+
+        def commit_on(branch, base, edits, trailer=True):
+            g('checkout', '-q', '-B', branch, base)
+            for rel, text in edits:
+                _write(tmp, rel, text)
+            g('add', '-A')
+            body = 'selftest: %s\n' % ','.join(r for r, _ in edits)
+            body += ('\nAgent: %s\n' % good) if trailer else '\n'
+            g('commit', '-q', '-m', body)
+            return g('rev-parse', 'HEAD').stdout.strip()
+
+        def merge_into_main(branch, base):
+            g('checkout', '-q', 'main')
+            g('reset', '-q', '--hard', base)
+            g('merge', '-q', '--no-ff', '-m', 'Merge branch %s' % branch, branch)
+            return g('rev-parse', 'HEAD').stdout.strip()
+
+        a1 = commit_on('pr1', c0, [('site/a.html', 'two\n')])
+        commit_on('pr1', a1, [('site/b.html', 'two\n')])
+        m1 = merge_into_main('pr1', c0)
+        n = len(check(c0, m1)[1])
+        ok &= (n == 0)
+        print('selftest merge, right trailers on their own paths: %d problems' % n)
+
+        commit_on('pr2', m1, [('index.html', 'two\n')])
+        m2 = merge_into_main('pr2', m1)
+        n = len(check(m1, m2)[1])
+        ok &= (n > 0)
+        print('selftest merge, a commit outside its grant inside a merge: %d problems' % n)
+
+        commit_on('pr3', m2, [('site/a.html', 'three\n')], trailer=False)
+        m3 = merge_into_main('pr3', m2)
+        n = len(check(m2, m3)[1])
+        ok &= (n > 0)
+        print('selftest merge, a commit with no trailer inside a merge: %d problems' % n)
+
+        # a merge commit that writes a path no branch commit wrote (conflict resolution) is refused
+        commit_on('pr4', m3, [('site/a.html', 'five\n')])
+        g('checkout', '-q', 'main')
+        g('reset', '-q', '--hard', m3)
+        g('merge', '-q', '--no-ff', '--no-commit', 'pr4')
+        _write(tmp, 'site/sneaked.html', 'x\n')
+        g('add', '-A')
+        g('commit', '-q', '-m', 'Merge branch pr4')
+        m4 = g('rev-parse', 'HEAD').stdout.strip()
+        n = len(check(m3, m4)[1])
+        ok &= (n > 0)
+        print('selftest merge, a path only the merge commit wrote: %d problems' % n)
+
+        d1 = commit_on('main', m4, [('site/a.html', 'four\n')])
+        n = len(check(m4, d1)[1])
+        ok &= (n == 0)
+        print('selftest direct push, right trailer: %d problems' % n)
+
+        d2 = commit_on('main', d1, [('site/b.html', 'four\n')], trailer=False)
+        n = len(check(d1, d2)[1])
+        ok &= (n > 0)
+        print('selftest direct push, no trailer: %d problems' % n)
+    except Exception as exc:
+        ok = False
+        print('selftest merge: EXCEPTION %r' % (exc,))
+    finally:
+        os.chdir(old_cwd)
+        if old_repo is None:
+            os.environ.pop('GITHUB_REPOSITORY', None)
+        else:
+            os.environ['GITHUB_REPOSITORY'] = old_repo
+        shutil.rmtree(tmp, ignore_errors=True)
+    return ok
 
 
 def selftest():
@@ -163,6 +335,7 @@ def selftest():
     ok &= allowed(row, 'agent-01MAQQY8747S54FGFR4YQVN7XF', 'data/audience/x.json')
     ok &= not allowed(row, 'agent-01MAQQY8747S54FGFR4YQVN7XF', 'index.html')
     ok &= not allowed(row, 'A-07', 'index.html')
+    ok &= selftest_merge()
     print('selftest:', 'PASS' if ok else 'FAIL')
     return 0 if ok else 1
 
