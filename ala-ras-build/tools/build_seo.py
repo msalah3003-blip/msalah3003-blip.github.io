@@ -265,9 +265,25 @@ class Page:
         override = cfg["pages"].get(self.rel, {}).get("og_image")
         if override:
             return override
+        # 2026-12-27 (A-14, coordination#1222): الصفحة اللي جابت كارت معاها بتحتفظ بيه.
+        # محرك الترندز بيكتب trends/<slug>/card.png ويعلنه، والطبقة دي كانت بتستبدله
+        # بصورة القسم (img/og/trends.jpg) لأن الـslug أول جزء من المسار.
+        own = self.own_card()
+        if own:
+            return own
         if self.is_article:
             return f"img/og/{self.slug}.jpg"
         return cfg["site"]["default_og"]
+
+    def own_card(self):
+        """كارت الصفحة نفسها لو الملف موجود على القرص جنبها."""
+        if not self.depth:
+            return None
+        folder = os.path.dirname(self.path)
+        for name in ("card.png", "card.jpg", "card.webp", "og.png", "og.jpg"):
+            if os.path.exists(os.path.join(folder, name)):
+                return "%s/%s" % (os.path.dirname(self.rel), name)
+        return None
 
 
 # ---------------------------------------------------------------- head build
