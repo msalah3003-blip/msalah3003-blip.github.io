@@ -39,6 +39,30 @@ def main():
         front.write_text(s.replace('</body>', LINK % sec + '</body>', 1),
                          encoding='utf-8', errors='surrogateescape')
         added += 1
+
+    # 2026-12-27 (A-14, coordination#1200): a subfolder landing page links its section's hub too.
+    # /ala-ras-kol-daqiqa/trends/ listed 3 pages while the section hub listed all 80 trend pages,
+    # so a reader who landed on the trends page had no way to browse the rest. Only folders that
+    # actually hold a set of pages (10 or more subfolders) get the line, so article language copies
+    # under <slug>/en/ are left alone.
+    for front in sorted(site.glob('*/*/index.html')):
+        folder = front.parent
+        sec = folder.parent.name
+        hub = folder.parent / 'all.html'
+        if not hub.exists():
+            continue
+        if sum(1 for sub in folder.iterdir()
+               if sub.is_dir() and (sub / 'index.html').exists()) < 10:
+            continue
+        s2 = front.read_text(encoding='utf-8', errors='surrogateescape')
+        if '/%s/all.html' % sec in s2 or 'href="all.html"' in s2:
+            already += 1
+            continue
+        if NOINDEX.search(s2[:8000]) or '</body>' not in s2:
+            continue
+        front.write_text(s2.replace('</body>', LINK % sec + '</body>', 1),
+                         encoding='utf-8', errors='surrogateescape')
+        added += 1
     print('section fronts linked to their hub: %d added, %d already linked, %d section(s) with a hub '
           'and no front page' % (added, already, len(missing_hub)))
     for s in missing_hub[:10]:
