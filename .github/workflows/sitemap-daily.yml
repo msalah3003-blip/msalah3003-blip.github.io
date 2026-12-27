@@ -10,7 +10,12 @@ name: sitemap daily
 
 on:
   schedule:
-    - cron: '23 2 * * *'
+    # 2026-12-27 (main 16:19): hourly instead of daily. The sitemap is the only file Google is
+    # told about, and it was changing several times an hour anyway because other workflows rebuild
+    # it; one owner on a fixed clock makes its contents a function of the tree once an hour and
+    # nothing else. The commit step already writes only when the bytes differ, so an hour with no
+    # change produces no commit.
+    - cron: '23 * * * *'
   workflow_dispatch:
 
 permissions:
