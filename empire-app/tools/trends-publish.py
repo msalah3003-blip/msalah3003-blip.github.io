@@ -1353,6 +1353,11 @@ def enrich(payload):
         f = it.get("freshness")
         if f in freshness_counts:
             freshness_counts[f] += 1
+    # main, 27 Dec: labelling is not enough. A row past the ceiling that stays in the pool keeps the
+    # feed's numbers down and the reader's page stale, so it leaves the pool entirely: 29 of 42 rows were
+    # stale on the 00:24:23Z feed, and leaving them in made eligible fall whatever the read cadence.
+    pruned_from_pool = len([it for it in items if it.get("freshness") != "new"])
+    items = [it for it in items if it.get("freshness") == "new"]
     for it in items:
         it["why_not"] = why_not(it)
         # main, 26 Dec 17:38: a single-source row is labelled, not dropped. Measured on the 13:33Z and
@@ -1607,7 +1612,8 @@ def enrich(payload):
         "with_story_first_seen": sum(1 for i in items if i.get("story_first_seen")),
         "from_radar": sum(1 for i in items if i.get("story_first_seen_source") == "radar"),
         "status_counts": counts,
-        "age_ceiling": {"hours": AGE_CEILING_HOURS, "labelled_new_to_stale": aged_out},
+        "age_ceiling": {"hours": AGE_CEILING_HOURS, "labelled_new_to_stale": aged_out,
+                        "pruned_from_pool": pruned_from_pool},
         "global": global_trends or {"note": "no global trend read on this cycle"},
         "arabic_wires": arabic_wires or {"note": "no Arabic wire read on this cycle"},
         "news_corroboration": {
