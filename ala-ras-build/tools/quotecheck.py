@@ -204,7 +204,16 @@ def check_all():
             urls = [q["url"]] + [s.get("url") for s in (body.get("sources") or []) if s.get("url")][:2]
             src_text = fetch_text(q["url"], lang=_quote_lang(q.get("text") or ""))
             primary_ok = len(src_text) >= 2500
+            # 2026-12-27: النص اللي بيتجلب بلغة الاقتباس كان بيُستخدم في سؤال واحد بس
+            # («الصفحة مقروءة؟»)، والبحث نفسه كان بيدور في نسخة بلا لغة — وصفحة جوجل
+            # بتتعرب تلقائيًا بترجع نسخة مترجمة مش فيها الجملة الإنجليزية، فاقتباس حقيقي
+            # في مصدر حقيقي كان بيرجع NOT_FOUND للأبد. القياس: 30008 حرف بالعربي من غير
+            # الجملة، 31703 بالإنجليزي والجملة موجودة. فالبحث بيبدأ من نسخة لغة الاقتباس.
+            if primary_ok and nq and nq in norm(src_text):
+                found_in = q["url"]
             for u in urls:
+                if found_in:
+                    break
                 t = fetch_text(u)
                 if len(t) < 2500:
                     continue
