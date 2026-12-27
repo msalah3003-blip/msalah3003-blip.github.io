@@ -16,6 +16,7 @@ What it checks, per record:
 Usage:
   python3 empire-app/tools/trends-articles-check.py            # check both paths
   python3 empire-app/tools/trends-articles-check.py --path DIR # check one directory
+  python3 empire-app/tools/trends-articles-check.py --parity-only # records and queue name the same articles
 Exit: 0 all good, 1 something is wrong, 2 nothing to check.
 """
 import glob
@@ -129,6 +130,21 @@ def run(records, label):
     return failed
 
 
+def parity(ed, qq):
+    """The editorial records and the queue have to name the same articles."""
+    ed_slugs = {n[:-5] for n, _ in ed}
+    q_slugs = {rec.get("slug") for _, rec in qq if rec.get("slug")}
+    failed = 0
+    for s_ in sorted(ed_slugs - q_slugs):
+        print("FAIL queue is missing %s (the record exists in ala-ras-build/editorial)" % s_)
+        failed += 1
+    for s_ in sorted(q_slugs - ed_slugs):
+        print("FAIL queue has %s with no editorial record" % s_)
+        failed += 1
+    print("parity: %d editorial, %d in queue, %d disagreed" % (len(ed_slugs), len(q_slugs), failed))
+    return failed
+
+
 def main():
     if "--path" in sys.argv:
         d = sys.argv[sys.argv.index("--path") + 1]
@@ -150,11 +166,19 @@ def main():
         print("data/trends/articles.json: no records found - a check over nothing is not a pass",
               file=sys.stderr)
         return 2
+    if "--parity-only" in sys.argv:
+        return 0 if parity(ed, qq) == 0 else 1
     e = run(ed, "editorial")
     q = run(qq, "data/trends/articles.json")
     if e is None and q is None:
         return 2
-    return 0 if (e or 0) == 0 and (q or 0) == 0 else 1
+    # 27 Dec, 22:52: twice tonight a record was published and then vanished from the queue - the
+    # builder wrote it, a `git checkout -- data/trends` reverted it, and `git add` staged the
+    # reverted file. Both checks above passed the whole time, because each one only reads its own
+    # set: a record missing from the queue is invisible to a check that reads the queue. The pair
+    # has to agree, so the pair is what gets checked.
+    p = parity(ed, qq)
+    return 0 if (e or 0) == 0 and (q or 0) == 0 and p == 0 else 1
 
 
 if __name__ == "__main__":

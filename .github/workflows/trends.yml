@@ -461,6 +461,14 @@ jobs:
         continue-on-error: true
         run: python3 empire-app/tools/trends-articles-check.py
 
+      # 27 Dec, 22:53: the check above is soft on purpose - a rule broken in a body is visible to
+      # anyone who reads the page. This one is not soft, because its failure is invisible: twice
+      # tonight a record was published and its queue entry was gone, and every check passed. An
+      # article the reader cannot find is not published, so the pair disagreeing stops the commit
+      # instead of being noted beside it.
+      - name: Refuse a record the queue does not carry
+        run: python3 empire-app/tools/trends-articles-check.py --parity-only
+
       - name: Build the trend pages
         continue-on-error: true
         run: python3 empire-app/tools/trends-pages.py
