@@ -528,7 +528,7 @@ def newest_on_section_home(base, section='ala-ras-kol-daqiqa', limit=14):
         return 0
     rows.sort(key=lambda r: r[0], reverse=True)
     items = '\n'.join('<li><a href="%s/%s/">%s</a> <span class="n">%s</span></li>'
-                      % (_p('/%s' % section), html.escape(n), html.escape(t[:90]), html.escape(w[:10]))
+                      % ('/%s' % section, html.escape(n), html.escape(t[:90]), html.escape(w[:10]))
                       for w, n, t in rows[:limit])
     block = (RECENT_MARK[0] + '\n<section class="band tight"><div class="wrap">'
              '<h2>أحدث الصفحات (%d)</h2><ol class="ala-recent">%s</ol></div></section>\n'
