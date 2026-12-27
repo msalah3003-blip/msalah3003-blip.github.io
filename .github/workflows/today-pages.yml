@@ -20,18 +20,18 @@ jobs:
           python-version: "3.11"
       - name: generate
         run: python3 .github/gen_today_pages.py
-      - name: sitemap
-        env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-        run: |
-          python3 .github/gen_sitemap_all.py
-          cp sitemap-all.xml sitemap.xml
+      # 2026-12-27 19:50 (agent-01MAVAQEGFY027E91946DHW2GY, main approved): this step made a
+      # SECOND owner of the map. It ran gen_sitemap_all.py at :17 every hour with no
+      # sitemap_audit.py, then committed sitemap-all.xml + sitemap.xml, while sitemap-daily.yml
+      # rebuilt and audited the same two files at :23. So the map changed twice an hour and the
+      # copy that sat from :17 to :23 was the unaudited one - a dead loc came back into it every
+      # hour. One file, one owner: sitemap-daily.yml. This job publishes today pages only.
       - name: commit
         run: |
           set -e
           git config user.name "A-14"
           git config user.email "agents@msalah3003-blip.github.io"
-          git add ala-ras-kol-daqiqa/akhbar-misr-al-yom ala-ras-kol-daqiqa/al-ahly-heylab-emta ala-ras-kol-daqiqa/al-taqs-fi-al-qahira ala-ras-kol-daqiqa/al-dollar-bkam-al-yom ala-ras-kol-daqiqa/qism/egypt/index.html ala-ras-kol-daqiqa/qism/sport/index.html ala-ras-kol-daqiqa/qism/money/index.html sitemap-all.xml sitemap.xml
+          git add ala-ras-kol-daqiqa/akhbar-misr-al-yom ala-ras-kol-daqiqa/al-ahly-heylab-emta ala-ras-kol-daqiqa/al-taqs-fi-al-qahira ala-ras-kol-daqiqa/al-dollar-bkam-al-yom ala-ras-kol-daqiqa/qism/egypt/index.html ala-ras-kol-daqiqa/qism/sport/index.html ala-ras-kol-daqiqa/qism/money/index.html
           if git diff --cached --quiet; then echo "nothing changed"; exit 0; fi
           STAMP=$(date -u +%Y-%m-%dT%H:%MZ)
           git commit -m "today pages: rebuilt $STAMP" -m "Agent: A-14 (agent-01MAF4N09QRP0YYR0RX94ECTFT)"
