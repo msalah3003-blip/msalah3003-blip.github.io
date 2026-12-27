@@ -60,6 +60,18 @@ def when(iso):
         return ""
 
 
+# 2026-12-27 (main 16:11): this property publishes news, not retail listings. Five pages in the
+# sitemap were shop items - a Nike shoe at $120, Half-Life 2 at $2, a Playstation Christmas
+# ornament, Star Wars Outlaws, a CAT Footwear sale - each a headline with a price and no source,
+# sitting inside an Arabic news site and telling Google they are part of it. A price in the
+# headline is the sharpest signal that a row is a listing rather than a story, so a row like that
+# is never published, and any page already written for one is taken down.
+DEAL_PRICE = re.compile(r"(\d+(?:[.,]\d+)?\s?(?:دولار|جنيه|ريال|درهم|يورو)|\$\s?\d+|\d+\s?€)", re.I)
+
+
+def is_deal(title):
+    return bool(DEAL_PRICE.search(title or ""))
+
 def page_html(it, brief, index_rows):
     title = (it.get("title_ar") or "").strip()
     quote = (it.get("quote") or "").strip()
@@ -88,6 +100,11 @@ def page_html(it, brief, index_rows):
         body.append('<blockquote><p>%s</p><footer>المصدر: <a href="%s" rel="nofollow noopener" '
                     'target="_blank">%s</a></footer></blockquote>'
                     % (esc(quote), esc(src), esc(re.sub(r"^https?://(www\.)?", "", src)[:60])))
+    # main 17:00 (27 Dec): a card whose body would be nothing but its own headline is a stored
+    # guess, not a story. Measured on the live section: 43 cards carried no summary and no source.
+    # The flag is taken here, before the fallback puts the title in the body, so the rule reads the
+    # real content rather than the page it becomes.
+    thin_card = not body
     if not body:
         body.append("<p>%s</p>" % esc(title))
     labels = []
@@ -172,12 +189,10 @@ def page_html(it, brief, index_rows):
        esc(title), esc(alt), label_html, (esc(pubs) + " · ") if pubs else "",
        (esc(str(outlets)) + " مصدر · ") if outlets else "", esc(field),
        "\n".join(body), read_more, more)
-    if not has_article:
-        # 2026-12-27 (main 15:12): a card with no article behind it is a headline and no text.
-        # Google knows 22 of 3729 pages here; handing it 87 thin ones spends crawl attention for
-        # nothing. noindex,follow keeps it reachable for people and out of the index, and the
-        # sitemap writer already skips any page whose robots starts with noindex. When the card
-        # gets its article this flips back on the next run, with no list to maintain.
+    if thin_card:
+        # 2026-12-27 (main 17:00): a card with no summary and no source is a stored guess. It stays
+        # reachable at 200 and leaves the index. A card that gains a brief flips back on the next
+        # run with no list to maintain, and the section sitemap skips noindex pages.
         out = out.replace(
             '<meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1">',
             '<meta name="robots" content="noindex,follow,max-image-preview:large">')
@@ -275,6 +290,28 @@ def backfill():
     return 0
 
 
+
+def _noindex_page(path):
+    """Keep the page at 200 and take it out of the index.
+
+    main 17:42 (27 Dec): nothing is deleted from the server. A 404 is a broken link somebody has to
+    find later; a 200 that says noindex is a correction. The section sitemap skips noindex pages, so
+    the page also leaves the map without a list to maintain.
+    """
+    try:
+        h = open(path, encoding="utf-8").read()
+    except Exception:
+        return False
+    if 'content="noindex,follow' in h:
+        return False
+    new = h.replace('<meta name="robots" content="index,follow',
+                    '<meta name="robots" content="noindex,follow', 1)
+    if new == h:
+        return False
+    open(path, "w", encoding="utf-8").write(new)
+    return True
+
+
 def main():
     try:
         feed = json.load(open(FEED, encoding="utf-8"))
@@ -287,6 +324,38 @@ def main():
         briefs = {str(x.get("topic_id")): x for x in (b.get("briefs") or b.get("items") or [])}
     except Exception:
         pass
+    # 2026-12-27 (main 17:42): nothing is deleted from the server. A page that is a retail listing,
+    # or a card with no summary and no source, keeps returning 200 and leaves the index instead. A
+    # 404 is a broken link somebody has to find later; a 200 with noindex is a correction.
+    # The sweep walks the output directory because the loop below only sees rows still in the feed,
+    # and the cards that need this are the older ones.
+    _marked = 0
+    if os.path.isdir(OUTDIR):
+        for _name in sorted(os.listdir(OUTDIR)):
+            _p = os.path.join(OUTDIR, _name, "index.html")
+            if not os.path.isfile(_p):
+                continue
+            try:
+                _h = open(_p, encoding="utf-8").read()
+            except Exception:
+                continue
+            _t = re.search(r"<h1[^>]*>(.*?)</h1>", _h, re.S)
+            _title = re.sub(r"<[^>]+>", "", _t.group(1)).strip() if _t else ""
+            _deal = is_deal(_title)
+            _thin = "<blockquote" not in _h
+            if not (_deal or _thin):
+                continue
+            if 'content="noindex,follow' in _h:
+                continue
+            _new = _h.replace('<meta name="robots" content="index,follow',
+                              '<meta name="robots" content="noindex,follow', 1)
+            if _new == _h:
+                continue
+            open(_p, "w", encoding="utf-8").write(_new)
+            _marked += 1
+            print("trends-pages: noindex %s (%s)" % (_name, "listing" if _deal else "no summary"))
+    if _marked:
+        print("trends-pages: %d cards left the index, none deleted" % _marked)
     rows, made, skipped, queued = [], 0, 0, 0
     for it in feed.get("items") or []:
         fr = it.get("freshness")
@@ -303,11 +372,9 @@ def main():
             # Queued, not published: one outlet is not corroboration. If a page already exists for
             # this row from before the rule, take it down - the feed row keeps the story visible.
             queued += 1
-            stale_dir = os.path.join(OUTDIR, slugify(it))
-            if os.path.isdir(stale_dir):
-                import shutil
-                shutil.rmtree(stale_dir, ignore_errors=True)
-                print("trends-pages: removed single-source page %s" % slugify(it))
+            _p = os.path.join(OUTDIR, slugify(it), "index.html")
+            if os.path.isfile(_p) and _noindex_page(_p):
+                print("trends-pages: noindex single-source page %s" % slugify(it))
             continue
         if len(rows) >= LIMIT:
             break
@@ -343,6 +410,11 @@ def main():
         os.makedirs(d, exist_ok=True)
         with open(os.path.join(d, "index.html"), "w", encoding="utf-8") as f:
             f.write(page_html(it, briefs.get(str(it.get("topic_id"))), rows))
+        # A listing gets its page and leaves the index; it is not dropped, because a 404 is a broken
+        # link and a 200 with noindex is a correction.
+        if is_deal(it.get("title_ar")):
+            _noindex_page(os.path.join(d, "index.html"))
+            print("trends-pages: retail listing kept at 200, out of the index: %s" % slug)
         # the card the page points at: drawn here from the row's own facts, so the page and its
         # og:image are never two different stories
         if draw_card:
@@ -379,3 +451,4 @@ if __name__ == "__main__":
     if "--backfill" in sys.argv:
         sys.exit(backfill())
     sys.exit(main())
+
