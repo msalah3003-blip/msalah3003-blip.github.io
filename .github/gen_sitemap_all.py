@@ -104,6 +104,11 @@ def main():
             continue
         if re.search(r'<meta[^>]+name=["\']robots["\'][^>]+content=["\'][^"\']*noindex', head, re.I):
             noindex_paths.add('/' + f)
+            # 2026-12-27 04:26: the urls in the map are directory style
+            # (/section/slug/) but this set held /section/slug/index.html, so the two never
+            # matched and a noindex page stayed in the sitemap. Add both spellings.
+            if f.endswith('/index.html'):
+                noindex_paths.add('/' + f[:-len('index.html')])
     before = len(urls)
     def is_page(u):
         if not u.startswith('https://msalah3003-blip.github.io'):
