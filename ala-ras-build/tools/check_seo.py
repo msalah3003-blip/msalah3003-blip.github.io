@@ -136,6 +136,13 @@ def main():
         try:
             tree = ET.parse(sm_path)
             locs = [e.text for e in tree.iter("{http://www.sitemaps.org/schemas/sitemap/0.9}loc")]
+            # 2026-12-27: <loc> لازم يكون مُرمَّز (العنوان العربي الخام بيرجع 400 من Pages)،
+            # فالمقارنة بمسار الملف الخام لازم تفك الترميز الأول. من غير كده كل صفحة اسمها
+            # عربي بتطلع «ناقصة من الخريطة» وهي موجودة فيها — قياس 27/12: ٥ صفحات trend
+            # عربية اتظنّت ناقصة، و14/14 موجودين مُرمَّزين. نفس مرض gate_live_images:
+            # اللي بيتطلب على الشبكة مش هو المسار الخام.
+            from urllib.parse import unquote as _unq
+            locs_cmp = set(locs) | {_unq(l or "") for l in locs}
             if not all(l.startswith(base) for l in locs):
                 problems.append("sitemap.xml: فيه روابط على أساس تاني")
             noindex_pages = set()
@@ -144,7 +151,7 @@ def main():
                 if 'name="robots" content="noindex' in _h:
                     noindex_pages.add(_r)
             missing = [r for r in pages if r not in ("search.html",) and r not in noindex_pages and
-                       (base if r == "index.html" else (base + r[: -len("index.html")] if r.endswith("/index.html") else base + r)) not in locs]
+                       (base if r == "index.html" else (base + r[: -len("index.html")] if r.endswith("/index.html") else base + r)) not in locs_cmp]
             if missing:
                 problems.append("sitemap.xml: ناقص صفحات: " + ", ".join(missing[:5]))
             if len(set(locs)) != len(locs):
