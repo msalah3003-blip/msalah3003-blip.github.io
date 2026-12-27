@@ -14,7 +14,12 @@ permissions:
   issues: write
 
 concurrency:
-  group: repo-writes
+  # 27 Dec: the gate is not a writer. It reads a pushed range and reverts a bad commit; it never
+  # competes for the tree. Putting it in `repo-writes` queued it behind every build, and a queued run
+  # that gets superseded is cancelled - 4 of 6 runs cancelled between 04:30Z and 04:51Z, so four
+  # commits went unjudged while the workflow looked present. One group per sha means nothing can
+  # cancel it; `repo-writes` stays with the workflows that actually write.
+  group: ownership-gate-${{ github.sha }}
   cancel-in-progress: false
 jobs:
   gate:
