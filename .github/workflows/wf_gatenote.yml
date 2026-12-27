@@ -59,3 +59,5 @@ jobs:
             -d '{"ref":"main"}' -w "\npages dispatch %{http_code}\n"
 
 # 27 Dec: marker only - a workflow-only push must not start a helper or a build.
+
+# 27 Dec: second marker - the previous commit carried a mistyped agent trailer and the gate refused it.
