@@ -842,11 +842,19 @@ def article_page(site, a, stories):
                 'قواعد النشر للحالات الإنسانية.</div>')
 
     # تصحيح بتاريخ تحت المقال (main، ٢٧/١٢): يظهر **بس** لما مصدر من المصادر اللي استشهدنا
-    # بيها هو اللي عدّل نفسه. خلاف بين مواقع مختلفة مش تصحيح. الكوميت 30719cb8 (وكيل تاني)
-    # أعاد كتابة القالب وشال البلوك، فاتعاد هنا — أي قالب جديد لازم يحافظ عليه.
+    # بيها هو اللي عدّل نفسه. خلاف بين مواقع مختلفة مش تصحيح.
+    #
+    # تاريخ البلوك، بالمقاس مش بالذاكرة: اتضاف في f4f13544e، وبوابة الملكية رجّعته في
+    # b0c62ab00 (15:11:47Z) لأن الكوميت كان فيه ala-ras-kol-daqiqa/ala-extra.css، والملف
+    # ده ملك A-14 ومش في صفي. يعني البلوك ما كانش موجود أصلًا حوالين 30719cb8 — التلاتة
+    # اللي أنا كتبتهم في التعليق القديم كانوا غلط، والتصحيح هنا.
+    # عشان كده التنسيق هنا inline مش في ala-extra.css: البلوك لازم يشتغل من غير ملف مش بتاعي.
     corr = ''
     for _c in (a.get('corrections') or []):
-        corr += (f'<aside class="correction"><p><strong>تصحيح {esc(_c.get("date") or "")}:</strong> '
+        corr += ('<aside class="correction" style="border-inline-start:3px solid #b3261e;'
+                 'background:rgba(179,38,30,.06);padding:12px 16px;margin:22px 0;'
+                 'border-radius:10px;font-size:16px;line-height:1.9">'
+                 f'<p style="margin:0"><strong>تصحيح {esc(_c.get("date") or "")}:</strong> '
                  f'{esc(_c.get("text") or "")}</p></aside>')
 
     head_ld = R.article_ld(a, prefix, has_image(site, a))
