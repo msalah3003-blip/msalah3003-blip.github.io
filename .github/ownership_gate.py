@@ -393,6 +393,44 @@ def selftest_merge():
     return ok
 
 
+
+def selftest_quoted_paths():
+    """2026-12-27 (A-14): a file name with Arabic in it must reach the ownership check unquoted.
+
+    Commit 566e9dd was reverted on every ala-ras-build/editorial/trend-<arabic>.json although the
+    grant covered that path: git answered with the name quoted and octal-escaped, so no prefix
+    matched. This builds a throwaway repo with one such file and asserts the name comes back raw.
+    """
+    import shutil
+    import subprocess
+    import tempfile
+    tmp = tempfile.mkdtemp()
+    try:
+        def git(*a):
+            return subprocess.run(('git',) + a, cwd=tmp, capture_output=True, text=True).stdout.strip()
+        git('init', '-q')
+        git('config', 'user.email', 'selftest@example.invalid')
+        git('config', 'user.name', 'selftest')
+        open(os.path.join(tmp, 'a.txt'), 'w').write('1')
+        git('add', 'a.txt')
+        git('commit', '-qm', 'one')
+        base = git('rev-parse', 'HEAD')
+        name = 'trend-مشروعات-مياه.json'
+        open(os.path.join(tmp, name), 'w').write('2')
+        git('add', name)
+        git('commit', '-qm', 'two')
+        head = git('rev-parse', 'HEAD')
+        old = os.getcwd()
+        os.chdir(tmp)
+        try:
+            files = [path for _, path in changed_files(base, head)]
+        finally:
+            os.chdir(old)
+        return any(path == name for path in files)
+    finally:
+        shutil.rmtree(tmp, ignore_errors=True)
+
+
 def selftest():
     ok = True
     # trailer
@@ -414,6 +452,8 @@ def selftest():
     ok &= not allowed(row, 'agent-01MAQQY8747S54FGFR4YQVN7XF', 'index.html')
     ok &= not allowed(row, 'A-07', 'index.html')
     ok &= selftest_merge()
+    # a non-ASCII file name must survive git's listing unquoted (see selftest_quoted_paths)
+    ok &= selftest_quoted_paths()
     print('selftest:', 'PASS' if ok else 'FAIL')
     return 0 if ok else 1
 
