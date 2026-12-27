@@ -400,6 +400,12 @@ jobs:
         # .github/canonical_map.json في كل بناء، فمفيش نسخة قديمة تتنسى.
         run: python3 .github/blog_crosslink_map.py _site
 
+      - name: every-page-has-a-path-before-publish
+        # main, 2026-12-27 03:53: pages were being born with no internal link. The counter is the
+        # other half, in counter_backfill.py. This fails the publish when more than twenty indexable
+        # pages are absent from /all-urls.html, the index the root links.
+        run: python3 .github/check_url_index.py --site _site
+
       - name: counter-on-every-page-before-publish
         # main, 2026-12-27 03:53: a page that ships without the counter cannot be measured, and
         # 2,486 of 5,199 served pages had none. This is the same kind of gate as the ad-script one:
