@@ -1,3 +1,7 @@
+# 2026-12-27 18:20: the same tree is written by three workflows - the property build, the
+# trend engine and the trend pages - and they race: 28 commits touched ala-ras-kol-daqiqa in
+# twelve hours, three of them merges and one a revert of someone else's work. One lock for the
+# tree, not one lock per workflow, so a build finishes before the next writer starts.
 name: ala-ras-kol-daqiqa
 
 # على رأس كل دقيقة — البوابة والبناء والنشر.
@@ -25,7 +29,7 @@ on:
   workflow_dispatch:
 
 concurrency:
-  group: ${{ github.workflow }}-${{ github.ref }}
+  group: ala-ras-tree
   cancel-in-progress: false
 permissions:
   contents: write
