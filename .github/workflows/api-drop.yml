@@ -15,7 +15,7 @@ jobs:
           api=https://api.github.com/repos/msalah3003-blip/msalah3003-blip.github.io
           drop() {
             p="$1"
-            enc=$(python3 -c "import urllib.parse,sys;print(urllib.parse.quote(sys.argv[1]))" "$p")
+            enc=$(python3 -c "import urllib.parse,sys;print(urllib.parse.quote(sys.argv[1], safe='/'))" "$p")
             sha=$(curl -s -H "Authorization: Bearer $GH_TOKEN" "$api/contents/$enc" | python3 -c "import sys,json;d=json.load(sys.stdin);print(d.get('sha','') if isinstance(d,dict) else '')" 2>/dev/null)
             if [ -z "$sha" ]; then echo "absent: $p"; return 0; fi
             echo "deleting $p"
