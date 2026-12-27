@@ -789,13 +789,6 @@ def article_page(site, a, stories):
                 if u.startswith("http") else f'<span>{t}</span>')
         return f'<li><div><div class="t">{head}</div><div class="o">{o}</div></div></li>'
 
-    # تصحيح بتاريخ تحت المقال (main، ٢٧/١٢): يظهر **بس** لما مصدر من المصادر اللي
-    # استشهدنا بيها هو اللي عدّل رقمه. خلاف بين مواقع مختلفة مش تصحيح، ومش بنجري وراه.
-    corr = ''
-    for _c in (a.get('corrections') or []):
-        corr += (f'<aside class="correction"><p><strong>تصحيح {esc(_c.get("date") or "")}:</strong> '
-                 f'{esc(_c.get("text") or "")}</p></aside>')
-
     srcs = ''.join(_src_item(s) for s in (a.get('sources') or []))
     sources = (f'<div class="srcs"><h4>المصادر <span>{src_label(a)}</span></h4>'
                f'<ol>{srcs}</ol></div>')
@@ -872,7 +865,7 @@ def article_page(site, a, stories):
             + hero + sens
             + f'<div class="wrap"><div class="abody"><div>'
               + listen_block(a, '../')
-              + f'<div class="prose">{"".join(prose)}</div>{corr}{pull}{context}{sources}{cardlink}{share}{pubbox}</div>'
+              + f'<div class="prose">{"".join(prose)}</div>{pull}{context}{sources}{cardlink}{share}{pubbox}</div>'
               + aside + '</div></div></article>'
             + f'<section class="band"><div class="wrap">' + sechead('صفحات ذات صلة', '', '')
             + card_grid(related, prefix, site) + '</div></section>'

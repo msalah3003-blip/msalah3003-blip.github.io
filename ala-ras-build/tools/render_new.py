@@ -66,7 +66,6 @@ def to_story(rec):
         "angle": ar.get("angle", ""),
         "context": _as_list(ar.get("context")),
         "sources": _as_list(ar.get("sources")),
-        "corrections": _as_list(ar.get("corrections")),
         "n_sources": len({(u.split("//")[-1].split("/")[0].replace("www.", "")) for u in
                           [x.get("url") or "" for x in (ar.get("sources") or [])] if u}),
         "independence": rec.get("source_independence") or {},

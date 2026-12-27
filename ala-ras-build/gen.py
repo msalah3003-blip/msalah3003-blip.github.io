@@ -1883,15 +1883,6 @@ def render_roundup(rec, feed_stamp):
        "u": esc(q.get("url") or ""), "outlet": esc(q.get("outlet") or ""),
        "lead": esc(q.get("lead") or ""), "meaning": esc(q.get("meaning") or "")})
 
-    # تصحيح بتاريخ تحت المقال (main، ٢٧/١٢): ملاحظة تتحط **بس** لما مصدر من المصادر
-    # اللي إحنا استشهدنا بيها يعدّل رقمه هو. خلاف بين مواقع مختلفة مش تصحيح، ومش بنجري وراه.
-    # السجل بيحمل corrections: [{"date": "2026-12-27", "text": "…"}] والسطر بيطلع تحت المقال.
-    for _c in (ar.get("corrections") or []):
-        out.append("""  <aside class="correction">
-    <p><strong>تصحيح %(d)s:</strong> %(t)s</p>
-  </aside>
-""" % {"d": esc(_c.get("date") or ""), "t": esc(_c.get("text") or "")})
-
     out.append('  <section class="sources"><h2>المصادر</h2><ul>\n')
     for src in (ar.get("sources") or []):
         out.append('    <li><a href="%s" rel="noopener nofollow" target="_blank">%s</a> <span class="dim">%s</span></li>\n'
