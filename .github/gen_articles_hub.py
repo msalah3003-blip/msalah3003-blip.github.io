@@ -141,9 +141,17 @@ def main():
     for n, chunk in enumerate(chunks, start=1):
         name = 'all-urls.html' if n == 1 else 'all-urls-%d.html' % n
         lis2 = '\n'.join('<li><a href="%s">%s</a></li>' % (html.escape(u), html.escape(u)) for u in chunk)
-        nxt = ('<p><a href="/all-urls-%d.html">التالي</a></p>' % (n + 1)) if n < len(chunks) else ''
-        body2 = ('<h1>كل روابط الموقع (%d)</h1><p>صفحة %d من %d.</p><ul>%s</ul>%s'
-                 % (len(all_urls), n, len(chunks), lis2, nxt))
+        # 2026-12-27 04:04: the pages chained forward only, so a crawler that landed on page 5 had
+        # no way back and a reader could not tell how far the list ran. Both directions now, and the
+        # page says how many urls the whole index carries.
+        nav = []
+        if n > 1:
+            nav.append('<a href="%s">السابق</a>' % ('/all-urls.html' if n == 2 else '/all-urls-%d.html' % (n - 1)))
+        if n < len(chunks):
+            nav.append('<a href="/all-urls-%d.html">التالي</a>' % (n + 1))
+        nxt = ('<p>%s</p>' % ' · '.join(nav)) if nav else ''
+        body2 = ('<h1>كل روابط الموقع (%d)</h1><p>صفحة %d من %d — كل صفحة فيها %d رابط.</p><ul>%s</ul>%s'
+                 % (len(all_urls), n, len(chunks), CHUNK, lis2, nxt))
         page = shell('كل روابط الموقع — %d' % n, body2).replace(
             '<meta name="robots" content="index,follow">',
             '<meta name="robots" content="noindex,follow">')
