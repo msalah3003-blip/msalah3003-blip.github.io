@@ -557,6 +557,13 @@ jobs:
             sleep "$delay"
             git fetch -q origin main
             git reset --hard origin/main
+            # The reset throws away everything the first pass wrote that was not committed, and the
+            # wire reads were exactly that: on 2026-12-27T07:34Z the Arabic step had written 11 feeds
+            # and 238 items, the reset put back the committed 9-feed file from ten hours earlier, and
+            # the rebuild published the old one. Every cycle that loses the push race lands here, so
+            # the wires are read again before the payload is built from them.
+            python3 empire-app/tools/trends-arabic-feeds.py || true
+            python3 empire-app/tools/trends-global.py || true
             python3 empire-app/tools/trends-publish.py; rc=$?
             if [ "$rc" = "78" ]; then echo "nothing to publish after rebuild: the hub already carries this payload or newer"; exit 0; fi
             [ "$rc" = "0" ] || exit "$rc"
