@@ -30,7 +30,7 @@ permissions:
   issues: write
 
 concurrency:
-  group: repo-writes
+  group: ${{ github.workflow }}-${{ github.ref }}
   cancel-in-progress: false
 jobs:
   append:

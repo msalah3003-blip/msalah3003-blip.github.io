@@ -19,7 +19,7 @@ permissions:
   actions: read
 
 concurrency:
-  group: gate-audit
+  group: ${{ github.workflow }}-${{ github.ref }}
   cancel-in-progress: false
 
 jobs:
