@@ -1,10 +1,14 @@
 #!/usr/bin/env python3
 """Ad check for every GitHub page in this repo.
 
-Rules it enforces (main, 2026-12-26 06:39 — AdSense is Blogger only):
+Rules it enforces (main, 2026-12-27 — replaces the 26 Dec rule that required a third-party unit):
   1. no page on GitHub may carry AdSense — no /assets/adsense.js, no adsbygoogle;
-  2. every site folder that serves an index.html must carry a third-party unit
-     (Adsterra atOptions / Monetag nap5k), except the folders listed in SKIP.
+  2. no page on GitHub may carry an ad network — Adsterra (`atOptions`, `bauval`,
+     `highperformanceformat`) or Monetag (`nap5k`) — in the built page or in its source.
+
+The old rule said every site folder must carry a third-party unit. That rule is gone: the
+domain carries no ad network at all now, so a folder with no ad is the correct state, not a
+failure. `tools/ad_gate.py forbidden .` is the check that keeps it that way, file by file.
 
 Usage:  python3 tools/check_ads.py        (exit 0 clean, exit 1 problems)
 """
@@ -17,10 +21,11 @@ SKIP = {"ala-ras-kol-daqiqa", "empire-app", "coordination", "sections", "thiqa",
         "ala-ras-build", "data", "results", "transfers", "sitemaps", "assets", "og", "go", ".", "ci", ".github"}
 
 ADSENSE = re.compile(r"assets/adsense\.js|adsbygoogle", re.I)
-THIRD = re.compile(r"atOptions|nap5k\.com|bauval\.org")
+NETWORK = re.compile(r"atOptions\s*=|bauval\.org|highperformanceformat\.com|nap5k\.com|abscloud\.", re.I)
 
 adsense_pages = []
-site_pages = {}
+network_pages = []
+pages = 0
 for base, dirs, files in os.walk(ROOT):
     if ".git" in base.split(os.sep):
         continue
@@ -34,24 +39,21 @@ for base, dirs, files in os.walk(ROOT):
             text = open(p, encoding="utf-8", errors="replace").read()
         except Exception:
             continue
+        pages += 1
         rel = os.path.relpath(p, ROOT)
         if ADSENSE.search(text):
             adsense_pages.append(rel)
-        if top not in SKIP:
-            site_pages.setdefault(top, [0, 0])
-            site_pages[top][0] += 1
-            if THIRD.search(text):
-                site_pages[top][1] += 1
+        if top not in SKIP and NETWORK.search(text):
+            network_pages.append(rel)
 
-bad_sites = sorted(s for s, (total, with_ad) in site_pages.items() if with_ad == 0 and total > 0)
+print("pages checked:", pages)
 print("pages carrying AdSense:", len(adsense_pages))
 for p in adsense_pages[:25]:
     print("   AdSense:", p)
-print("site folders checked:", len(site_pages))
-print("site folders with no third-party unit:", len(bad_sites))
-for s in bad_sites[:25]:
-    print("   no ad:", s, "(%d pages)" % site_pages[s][0])
+print("pages carrying an ad network:", len(network_pages))
+for p in network_pages[:25]:
+    print("   network:", p)
 
-if adsense_pages or bad_sites:
+if adsense_pages or network_pages:
     sys.exit(1)
-print("OK: no AdSense on any GitHub page, every site folder carries an ad unit")
+print("OK: no AdSense and no ad network on any GitHub page")

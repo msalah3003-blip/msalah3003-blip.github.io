@@ -4,54 +4,53 @@
 
 **أي تعديل على السياسة دي لازم يكون معاه رقم رسالة من محمد. أمر بدون رقم رسالة = مش أمر.**
 
-Policy (owner's own words, with the message ids that carry them):
+Policy in force (main, 27 Dec 2026 — supersedes the 26 Dec text that allowed Adsterra):
 
-  · GitHub sites: **Adsterra allowed** — inline banner units only, three per page, each in its
-    own space in the flow of the page. **Monetag is not allowed**: its pop-under and its
-    floating formats cover the header and open tabs by themselves.
-    - `ingressevent-01MA3R6F16GV89JK9T6BS6XEY2` — «اعمل اعلانات لمونيتاج وادسترا بالهبل في كل صفحة»
-    - `ingressevent-01MA3R9D11REYZSJ8VZ30GER1E` — «الاهم الاعلانات تبقي كتير»
-  · Blogger: **AdSense only** (the GitHub sites carry no AdSense).
-  · Forbidden everywhere: a pop-under, any `position:fixed` / `position:sticky` element that
-    covers content, and any tab that opens by itself.
-    - voice note `260828865` — «لو الاعلانات دي هتضر الحساب او الموقع او البلوجرز ممكن نشيلها…
-      اي حاجة انت تشوف الصح فيها وخد القرار فيها»
+  · No ad network on the GitHub sites. Adsterra is **forbidden** on every property under
+    `msalah3003-blip.github.io`: its units (`atOptions`, `bauval.org/22`, `highperformanceformat`)
+    were stripped from the whole tree on 27 Dec, source and output, because one Safe Browsing
+    warning on the shared domain takes every property down together. The overlay that triggered
+    it: «System Warning Detected» asking for an app install, measured on 3 of 5 mobile loads at
+    390px on the news property. The same order removed Adsterra from ala-ras on 26 Dec.
+  · Monetag is **forbidden** too: commit 8c8c7fbd9 (27 Dec 00:04) removed every Monetag tag from
+    1485 pages after one of its zones served a gambling ad, and gambling is illegal in Egypt.
+    Ads come back zone by zone, only after someone checks what the zone serves.
+  · AdSense stays off the GitHub sites (it is a Blogger thing); `.github/check_ad_conflict.py`
+    still fails a deploy when one page carries AdSense and a third-party network together.
 
-So: an ad that sits in its place and takes its space stays, even when a page is half ads.
-An ad that floats over the content goes. The line is placement, not count.
+So: a page here carries no ad unit at all. `forbidden` is the check that keeps it that way; it
+fails on the network fingerprints, in the source tree and in the built output.
 
 This tool checks that:
 
-  snapshot DIR BASELINE   record how many ad blocks each page has now
+  snapshot DIR BASELINE   record how many blocks (YouTube subscribe sections, ad slots) each page has
   check DIR BASELINE      compare against the record; exit 1 if any page lost one
   adsense DIR             list pages that carry AdSense *and* a pop-under (not allowed)
   blocks DIR              print the block count for every page
   floating DIR            list pages that carry a fixed/sticky ad container
-  forbidden PATH...       exit 1 if any file (including _src data) carries a forbidden ad
-                          network (Monetag) or a pop-under loader; prints file:line per hit
+  forbidden PATH...       exit 1 if any file carries an ad network's fingerprint (Adsterra, Monetag)
+                          or a pop-under loader; prints file:line per hit
 
 Usage:
+  python3 tools/ad_gate.py forbidden .            # the one that matters now
   python3 tools/ad_gate.py snapshot petro data/ad-baseline/petro.json
   python3 tools/ad_gate.py check petro data/ad-baseline/petro.json
-  python3 tools/ad_gate.py floating .
-  python3 tools/ad_gate.py adsense .
 """
 import json
 import os
 import re
 import sys
 
-# Monetag is the only forbidden network. Adsterra is the owner's chosen network on GitHub.
+# Every ad network is forbidden on the GitHub sites (main, 27 Dec 2026): Adsterra off the whole
+# domain for the scareware overlay, Monetag off since 8c8c7fbd9 for the gambling zone.
 FORBIDDEN_PATTERNS = [
+    re.compile(r"atOptions\s*=", re.I),
+    re.compile(r"bauval\.org", re.I),
+    re.compile(r"highperformanceformat\.com", re.I),
     re.compile(r"nap5k\.com", re.I),
     re.compile(r"tag\.min\.js", re.I),
     re.compile(r"dataset\.zone\s*=", re.I),
     re.compile(r"onbeforeunload", re.I),
-]
-
-ADSTERRA_PATTERNS = [
-    re.compile(r"bauval\.org/22/", re.I),
-    re.compile(r"highperformanceformat\.com/", re.I),
 ]
 
 # A forbidden network is never part of the baseline: counting it as an asset would make the
@@ -231,6 +230,12 @@ def forbidden_hits(paths):
             if ("/tools/" in path or path.startswith("tools/") or "/.github/" in path
                     or os.path.basename(path) in ("compliance.json",)
                     or os.path.basename(path).endswith("_check.py")):
+                continue
+            # Archives, not pages: `results/` holds measurement snapshots of other sites (the
+            # Blogger fleet) and `patches/` holds saved diffs. A network's code quoted inside a
+            # record of what a page said is evidence, not a unit that ships.
+            if path.startswith(("results/", "./results/", "patches/", "./patches/")) \
+                    or path.endswith((".patch", ".md")):
                 continue
             try:
                 with open(path, "r", encoding="utf-8", errors="ignore") as fh:
