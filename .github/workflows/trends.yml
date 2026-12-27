@@ -454,6 +454,13 @@ jobs:
         run: |
           python3 -c "import PIL" 2>/dev/null || python3 -m pip install --quiet --user pillow
 
+      # 27 Dec: fourteen records went through the editorial gate clean because five rules were checked
+      # by hand before every push. A rule enforced by hand lasts as long as the agent remembers it, so
+      # the check is a step now. It never blocks the publish: it names what is wrong and the run shows it.
+      - name: Check the trend articles against the gate's five rules
+        continue-on-error: true
+        run: python3 empire-app/tools/trends-articles-check.py
+
       - name: Build the trend pages
         continue-on-error: true
         run: python3 empire-app/tools/trends-pages.py

@@ -1,0 +1,141 @@
+#!/usr/bin/env python3
+# -*- coding: utf-8 -*-
+"""Refuse a trend article that the editorial gate would refuse.
+
+Fourteen records went in clean only because the five rules were checked by hand before every push.
+A rule enforced by hand is a rule that lasts as long as the agent remembers it, so this is the same
+check as a program: it reads the records, says exactly what is wrong with each, and exits non-zero.
+
+What it checks, per record:
+  body      at least 1000 characters, from the Arabic body paragraphs
+  angle     at least 120 characters, and it must not be a copy of the dek
+  sources   two or more, each with a url and a title
+  quote     text, lead, meaning and url all present
+  image     an object with src and license, and a src that is percent-encoded
+
+Usage:
+  python3 empire-app/tools/trends-articles-check.py            # check both paths
+  python3 empire-app/tools/trends-articles-check.py --path DIR # check one directory
+Exit: 0 all good, 1 something is wrong, 2 nothing to check.
+"""
+import glob
+import json
+import os
+import sys
+import urllib.parse
+
+ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+EDITORIAL = os.path.join(ROOT, "ala-ras-build", "editorial")
+QUEUE = os.path.join(ROOT, "data", "trends", "articles.json")
+
+MIN_BODY = 1000
+MIN_ANGLE = 120
+MIN_SOURCES = 2
+
+
+def ar_of(rec):
+    return ((rec.get("langs") or {}).get("ar") or {})
+
+
+def check_record(rec):
+    """Every way this record would fail the gate, as a list of sentences."""
+    bad = []
+    ar = ar_of(rec)
+    body = " ".join(ar.get("body") or [])
+    if len(body) < MIN_BODY:
+        bad.append("body %d < %d" % (len(body), MIN_BODY))
+    angle = (ar.get("angle") or "").strip()
+    if len(angle) < MIN_ANGLE:
+        bad.append("angle %d < %d" % (len(angle), MIN_ANGLE))
+    if angle and angle == (ar.get("dek") or "").strip():
+        bad.append("angle is the dek copied")
+    srcs = ar.get("sources") or []
+    if len(srcs) < MIN_SOURCES:
+        bad.append("sources %d < %d" % (len(srcs), MIN_SOURCES))
+    for i, s in enumerate(srcs):
+        if not (s.get("url") or "").strip():
+            bad.append("sources[%d] has no url" % i)
+        if not (s.get("title") or "").strip():
+            bad.append("sources[%d] has no title" % i)
+    q = ar.get("quote") or {}
+    for k in ("text", "lead", "meaning", "url"):
+        if not (q.get(k) or "").strip():
+            bad.append("quote.%s missing" % k)
+    img = rec.get("image") or {}
+    if not isinstance(img, dict):
+        bad.append("image is not an object")
+    else:
+        if not (img.get("src") or "").strip():
+            bad.append("image.src missing")
+        if not (img.get("license") or "").strip():
+            bad.append("image.license missing")
+        src = img.get("src") or ""
+        if src and any(ord(ch) > 127 for ch in src):
+            bad.append("image.src carries raw non-ASCII; percent-encode it")
+        if src.startswith("http") and urllib.parse.quote(src, safe=":/?#[]@!$&'()*+,;=%~") != src:
+            bad.append("image.src is not fully percent-encoded")
+    return bad
+
+
+def load_editorial():
+    out = []
+    for f in sorted(glob.glob(os.path.join(EDITORIAL, "trend-*.json"))):
+        try:
+            out.append((os.path.basename(f), json.load(open(f, encoding="utf-8"))))
+        except Exception as e:  # noqa: BLE001
+            out.append((os.path.basename(f), {"_broken": str(e)}))
+    return out
+
+
+def load_queue():
+    if not os.path.exists(QUEUE):
+        return []
+    try:
+        d = json.load(open(QUEUE, encoding="utf-8"))
+    except Exception as e:  # noqa: BLE001
+        return [("articles.json", {"_broken": str(e)})]
+    out = []
+    for a in d.get("articles") or []:
+        # the queue file keeps the flat shape, so rebuild the record the gate sees
+        flat = {"body": a.get("paras") or a.get("body") or [], "angle": a.get("angle"),
+                "dek": a.get("dek"), "sources": a.get("sources"), "quote": a.get("quote")}
+        out.append((a.get("slug") or "?", {"slug": a.get("slug"), "image": a.get("image") or {},
+                                           "langs": {"ar": flat}}))
+    return out
+
+
+def run(records, label):
+    if not records:
+        print("%s: nothing to check" % label)
+        return None
+    failed = 0
+    for name, rec in records:
+        if "_broken" in rec:
+            print("FAIL %s: unreadable (%s)" % (name[:60], rec["_broken"]))
+            failed += 1
+            continue
+        bad = check_record(rec)
+        if bad:
+            failed += 1
+            print("FAIL %s: %s" % (name[:60], "; ".join(bad)))
+    print("%s: %d records, %d failed" % (label, len(records), failed))
+    return failed
+
+
+def main():
+    if "--path" in sys.argv:
+        d = sys.argv[sys.argv.index("--path") + 1]
+        recs = []
+        for f in sorted(glob.glob(os.path.join(d, "*.json"))):
+            recs.append((os.path.basename(f), json.load(open(f, encoding="utf-8"))))
+        failed = run(recs, d)
+        return 0 if failed == 0 else 1
+    e = run(load_editorial(), "editorial")
+    q = run(load_queue(), "data/trends/articles.json")
+    if e is None and q is None:
+        return 2
+    return 0 if (e or 0) == 0 and (q or 0) == 0 else 1
+
+
+if __name__ == "__main__":
+    sys.exit(main())
