@@ -16,6 +16,7 @@ wrote earlier for a row that is still single-source in the current feed.
 """
 import datetime
 import html
+import html as html_mod
 import json
 import os
 import re
@@ -174,6 +175,83 @@ def index_html(rows):
 """ % (esc(SITE), items)
 
 
+def _source_link(html):
+    """The outlet the page itself cites, not the first link on it - the first link is our own site."""
+    m = re.search(r"<footer>.*?href=\"(https?://[^\"]+)\"", html, re.S)
+    if m:
+        return m.group(1)
+    m = re.search(r'class="trend-meta"[^>]*>.*?href="(https?://[^"]+)"', html, re.S)
+    return m.group(1) if m else ""
+
+
+def backfill():
+    """Give the pages written before the card existed the same picture the new ones get.
+
+    A page is skipped by slug once it exists, which is right for the cycle that wrote it and wrong for
+    the sixty-one that were written before the owner's image law. Their row has long left the feed, so
+    the only facts available are the ones the page itself already states: the headline, the outlet
+    count, the publication date. That is enough for the card and it is still the page's own data.
+    """
+    if not draw_card:
+        print("trends-pages: no pillow, cannot backfill cards")
+        return 0
+    if not os.path.isdir(OUTDIR):
+        return 0
+    done = skipped = 0
+    for name in sorted(os.listdir(OUTDIR)):
+        d = os.path.join(OUTDIR, name)
+        idx = os.path.join(d, "index.html")
+        if not os.path.isdir(d) or not os.path.exists(idx):
+            continue
+        with open(idx, encoding="utf-8") as f:
+            html = f.read()
+        if 'content="card.png"' in html or "%scard.png" % "" in html and "card.png" in html:
+            skipped += 1
+            continue
+        m = re.search(r"<h1>(.*?)</h1>", html, re.S)
+        title = html_mod.unescape(m.group(1)).strip() if m else ""
+        if not title:
+            continue
+        mo = re.search(r"<p class=\"trend-meta\">([^<]*)</p>", html)
+        meta = html_mod.unescape(mo.group(1)) if mo else ""
+        n = re.search(r"(\d+)\s*مصدر", meta)
+        outlets = int(n.group(1)) if n else 1
+        pub = re.search(r"(\d{4}-\d{2}-\d{2})", meta)
+        it = {"title_ar": title, "outlet_count": outlets,
+              "age_hours_true": None, "freshness": "backfill",
+              "source_url": _source_link(html)}
+        try:
+            draw_card(it, os.path.join(d, "card.png"))
+        except Exception as e:
+            print("trends-pages: card failed for %s (%s)" % (name[:30], e))
+            continue
+        alt = alt_text(it)
+        canon = SITE + name + "/"
+        tags = ('<meta property="og:type" content="article">'
+                '<meta property="og:image" content="%scard.png">'
+                '<meta property="og:image:width" content="1200">'
+                '<meta property="og:image:height" content="630">'
+                '<meta property="og:image:alt" content="%s">'
+                '<meta name="twitter:card" content="summary_large_image">'
+                '<meta name="twitter:image" content="%scard.png">'
+                % (esc(canon), esc(alt), esc(canon)))
+        # the page already carries a site-wide og:image, and the first tag wins: it has to go, or the
+        # card this step just drew is never the one a crawler reads
+        html = re.sub(r'<meta (?:property|name)="(?:og:image[^"]*|twitter:image[^"]*)"[^>]*>', "", html)
+        html = html.replace('<link rel="canonical"', tags + '<link rel="canonical"', 1)
+        fig = ('<figure class="trend-figure"><img src="card.png" alt="%s" width="1200" height="630">'
+               '</figure>' % esc(alt))
+        html = re.sub(r"(</h1>)", r"\1" + fig, html, count=1)
+        if "trend-figure" not in html.split("</head>")[0]:
+            html = html.replace("</style>", ".trend-figure img{display:block;width:100%%;height:auto;"
+                                "border-radius:10px}\n</style>", 1)
+        with open(idx, "w", encoding="utf-8") as f:
+            f.write(html)
+        done += 1
+    print("trends-pages: backfilled %d cards, %d already had one" % (done, skipped))
+    return 0
+
+
 def main():
     try:
         feed = json.load(open(FEED, encoding="utf-8"))
@@ -248,4 +326,6 @@ def main():
 
 
 if __name__ == "__main__":
+    if "--backfill" in sys.argv:
+        sys.exit(backfill())
     sys.exit(main())

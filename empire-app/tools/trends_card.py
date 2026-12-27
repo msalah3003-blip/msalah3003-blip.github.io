@@ -103,6 +103,8 @@ def draw_card(it, out_path):
     # the outlet that carried it, by name: a card that names its source is checkable
     src = (it.get("quote_source") or it.get("source_url") or "")
     src = re.sub(r"^https?://(www\.)?", "", src).split("/")[0]
+    if src and "msalah3003-blip.github.io" in src:
+        src = ""  # our own address is not the story's source
     if src:
         # the domain is Latin, and the Arabic font carries no Latin glyphs - it drew a row of boxes
         f_src = _font(["DejaVuSans.ttf", "LiberationSans-Regular.ttf"], 24)

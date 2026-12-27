@@ -458,6 +458,13 @@ jobs:
         continue-on-error: true
         run: python3 empire-app/tools/trends-pages.py
 
+      # A page is written once and then skipped by slug, which is right for the cycle that wrote it and
+      # wrong for the sixty-one written before the owner's image law. This gives them the same card,
+      # drawn from the facts the page already states, and swaps their site-wide og:image for it.
+      - name: Give the pages written before the card the same card
+        continue-on-error: true
+        run: python3 empire-app/tools/trends-pages.py --backfill
+
       # 2026-12-14: القياس بيتجدد من نفسه. بوابة البناء بترفض backlog أقدم من 48 ساعة، وكان
       # مفيش حاجة بتحدّث تاريخه، فالساعة كانت بتقدم لوحدها والببناء يقف. الخطوة دي بتقيس
       # نشاط القنوات من RSS وتكتب generated_at = وقت القياس الفعلي.
