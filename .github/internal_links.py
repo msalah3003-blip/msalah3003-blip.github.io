@@ -24,6 +24,7 @@ Usage:  python3 .github/internal_links.py _site [--report]
 import html
 import os
 import re
+import subprocess
 import sys
 
 PER_PAGE = 60
@@ -511,12 +512,36 @@ def _published_of(path):
     return m.group(1) if m else None
 
 
+def _git_dates():
+    """path -> the commit that last touched it, newest first, from one git call.
+
+    The publish time is what matters here, not the story's own date: an article filed on 25 Dec
+    and published today carries 25 Dec in datePublished, and a build-time stamp is identical on
+    every page. The last commit that touched the page is exactly when it went up.
+    """
+    try:
+        out = subprocess.run(['git', 'log', '--format=%x00%cI', '--name-only', '--no-renames'],
+                             capture_output=True, text=True).stdout
+    except OSError:
+        return {}
+    dates, cur = {}, ''
+    for line in out.splitlines():
+        if line.startswith('\x00'):
+            cur = line[1:].strip()
+            continue
+        p = line.strip()
+        if p and cur and p not in dates:
+            dates[p] = cur
+    return dates
+
+
 def newest_on_section_home(base, section='ala-ras-kol-daqiqa', limit=14):
     sec = os.path.join(base, section)
     home = os.path.join(sec, 'index.html')
     if not os.path.isfile(home):
         return 0
     rows = []
+    dates = _git_dates()
     try:
         names = sorted(os.listdir(sec))
     except OSError:
@@ -527,7 +552,7 @@ def newest_on_section_home(base, section='ala-ras-kol-daqiqa', limit=14):
         p = os.path.join(sec, name, 'index.html')
         if not os.path.isfile(p):
             continue
-        when = _published_of(p)
+        when = dates.get('%s/%s/index.html' % (section, name)) or _published_of(p)
         if not when:
             continue
         rows.append((when, name, title_of(p) or name))
@@ -538,8 +563,10 @@ def newest_on_section_home(base, section='ala-ras-kol-daqiqa', limit=14):
                       % ('/%s' % section, html.escape(n), html.escape(t[:90]), html.escape(w[:10]))
                       for w, n, t in rows[:limit])
     block = (RECENT_MARK[0] + '\n<section class="band tight"><div class="wrap">'
-             '<h2>أحدث الصفحات (%d)</h2><ol class="ala-recent">%s</ol></div></section>\n'
-             % (len(rows), items) + RECENT_MARK[1])
+             '<h2>أحدث الصفحات (%d)</h2><ol class="ala-recent">%s</ol>'
+             '<p class="ala-recent-all"><a href="/%s/index-all.html">كل صفحات القسم (%d)</a></p>'
+             '</div></section>\n'
+             % (len(rows), items, section, len(rows)) + RECENT_MARK[1])
     s = open(home, encoding='utf-8', errors='ignore').read()
     if RECENT_MARK[0] in s:
         s = re.sub(re.escape(RECENT_MARK[0]) + r'.*?' + re.escape(RECENT_MARK[1]), block, s, flags=re.S)
