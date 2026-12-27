@@ -1,0 +1,39 @@
+name: today pages
+# main, 2026-12-27 04:23: صفحات متكررة كل واحدة فيها رقم وتاريخه ومصدره. بتتولّد من مصدرها
+# وبتتكتب في الشجرة، لأن بوابات النشر (الفهرس، العدّاد، الخريطة) بتقرا الشجرة.
+on:
+  schedule:
+    - cron: '17 * * * *'
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: today-pages
+  cancel-in-progress: false
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: generate
+        run: python3 .github/gen_today_pages.py
+      - name: sitemap
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          python3 .github/gen_sitemap_all.py
+          cp sitemap-all.xml sitemap.xml
+      - name: commit
+        run: |
+          set -e
+          git config user.name "A-14"
+          git config user.email "agents@msalah3003-blip.github.io"
+          git add ala-ras-kol-daqiqa/akhbar-misr-al-yom ala-ras-kol-daqiqa/qism/egypt/index.html sitemap-all.xml sitemap.xml
+          if git diff --cached --quiet; then echo "nothing changed"; exit 0; fi
+          git commit -m "today pages: rebuilt $(date -u +%Y-%m-%dT%H:%MZ)
+
+Agent: A-14 (agent-01MAF4N09QRP0YYR0RX94ECTFT)"
+          git push
