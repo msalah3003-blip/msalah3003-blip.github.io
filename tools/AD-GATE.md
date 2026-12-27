@@ -1,7 +1,6 @@
 # Ad-block gate
 
-The ad and subscribe blocks on our sites (Monetag pop-unders, the ad-slot units, the YouTube
-subscribe sections) are injected into the built HTML by the ads line, not by the site
+The subscribe blocks on our sites (the YouTube subscribe sections) are injected into the built HTML by the ads line, not by the site
 generators. A rebuild that regenerates a page from its template therefore wipes them, and the
 page ships without ads and without anyone noticing.
 
@@ -23,10 +22,28 @@ carries the blocks from the page on disk and fails the build itself.
 
 ## Ads policy in force
 
-Mohamed, 17 Dec 2026 23:46: «ايوه املاهم مونيتاج حتي بانرز كتير وبوبواندر كتيير». Pop-under and
-in-page push are allowed on our sites. The rule that still holds is Google's: a page carrying
-AdSense code must not carry a pop-under on the same page. `ad_gate.py adsense` lists any page
-that breaks it.
+**No ad network on the GitHub sites.** main, 27 Dec 2026: Adsterra is forbidden on every property
+under `msalah3003-blip.github.io` — the units were stripped from the whole tree that day, source
+and output, because one Safe Browsing warning on the shared domain takes every property down
+together. The trigger was Adsterra's own overlay, «System Warning Detected», asking for an app
+install: measured on 3 of 5 mobile loads at 390px on the news property, and Adsterra runs on 34
+properties on the network.
+
+Monetag is forbidden too: commit `8c8c7fbd9` (27 Dec 00:04) removed every Monetag tag from 1485
+pages after one of its zones served a gambling ad, and gambling is illegal in Egypt. Ads come
+back zone by zone, only after someone checks what the zone serves.
+
+So a page here carries no ad unit, and `python3 tools/ad_gate.py forbidden .` is the check that
+keeps it that way: it fails on the network fingerprints (`atOptions=`, `bauval.org`,
+`highperformanceformat.com`, `nap5k.com`, `tag.min.js`, `dataset.zone=`, `onbeforeunload`) in the
+source tree and in the built output. It skips `tools/`, `.github/`, `results/` and `patches/`:
+a checker and a saved measurement are not pages that ship a unit.
+
+`tools/check_ads.py` carries the same two rules for pages (no AdSense, no network) and no longer
+requires a site folder to carry an ad — a folder with no ad is the correct state now.
+
+The AdSense rule that still holds is Google's: a page carrying AdSense code must not carry a
+pop-under on the same page. `ad_gate.py adsense` lists any page that breaks it.
 
 ## A filled .ad-slot is not an empty one
 
