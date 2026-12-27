@@ -21,6 +21,11 @@ sys.path.insert(0, str(pathlib.Path(__file__).parent))
 import sitemap_finalize as fin  # noqa: E402
 
 LOC = re.compile(r'<loc>\s*([^<\s]+)\s*</loc>')
+# A loc and the date that belongs to it, read as one block so the date is never lost.
+URL_BLOCK = re.compile(
+    r'<url>\s*<loc>\s*([^<\s]+)\s*</loc>\s*'
+    r'(?:<lastmod>\s*([^<\s]+)\s*</lastmod>\s*)?</url>',
+    re.S)
 NOINDEX = re.compile(r'<meta[^>]+name=["\']robots["\'][^>]+content=["\'][^"\']*noindex', re.I)
 
 
@@ -71,14 +76,26 @@ def generated(site):
     return urls
 
 
+def read_map(path):
+    """{loc: lastmod or ''} from the map the tree shipped."""
+    if not path.exists():
+        return {}
+    out = {}
+    for loc, lm in URL_BLOCK.findall(path.read_text(encoding='utf-8')):
+        if loc not in out or (lm and not out[loc]):
+            out[loc] = lm
+    return out
+
+
 def main():
     site = pathlib.Path(sys.argv[sys.argv.index('--site') + 1])
     main_map = site / 'sitemap-all.xml'
-    urls = set(LOC.findall(main_map.read_text(encoding='utf-8'))) if main_map.exists() else set()
-    before = len(urls)
+    known = read_map(main_map)
+    before = len(known)
     extra = generated(site)
-    staged = staged_pages(site) - urls
-    urls = fin.finalize(urls | extra | staged)
+    staged = staged_pages(site) - set(known)
+    final = fin.finalize(set(known) | extra | staged)
+    urls = {u: known.get(u) or known.get(u + 'index.html', '') for u in final}
     fin.write_xml(urls, main_map)
     (site / 'sitemap.xml').write_text(main_map.read_text(encoding='utf-8'), encoding='utf-8')
     (site / 'sitemap_index.xml').write_text(
@@ -87,8 +104,9 @@ def main():
         '  <sitemap><loc>%s/sitemap-all.xml</loc></sitemap>\n'
         '</sitemapindex>\n' % fin.HOST, encoding='utf-8')
     print('sitemap: %d locs in -> %d written (+%d generated pages, +%d staged pages the map had '
-          'not caught yet), sitemap.xml copied, sitemap_index.xml points at sitemap-all.xml'
-          % (before, len(urls), len(extra), len(staged)))
+          'not caught yet), %d with lastmod, sitemap.xml copied, sitemap_index.xml points at '
+          'sitemap-all.xml'
+          % (before, len(urls), len(extra), len(staged), sum(1 for v in urls.values() if v)))
 
 
 if __name__ == '__main__':
