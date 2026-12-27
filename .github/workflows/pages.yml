@@ -400,6 +400,11 @@ jobs:
         # .github/canonical_map.json في كل بناء، فمفيش نسخة قديمة تتنسى.
         run: python3 .github/blog_crosslink_map.py _site
 
+      - name: hubs-linked-from-their-section-before-publish
+        # main, 2026-12-27 04:06: 475 of 486 orphans sat in sections that already had a working hub.
+        # The hub existed and listed them; nothing a reader browses pointed at it.
+        run: python3 .github/link_hubs.py --site _site
+
       - name: every-page-has-a-path-before-publish
         # main, 2026-12-27 03:53: pages were being born with no internal link. The counter is the
         # other half, in counter_backfill.py. This fails the publish when more than twenty indexable
