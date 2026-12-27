@@ -106,13 +106,35 @@ def main():
     # Every url in the map gets one inbound link from the domain root, 200 to a page. A section
     # whose own index is thin (market lists 17 of 105, ala-ras 60 of 172) still becomes reachable.
     all_urls = []
+    seen_u = set()
     if main_map.exists():
-        seen_u = set()
         for loc in re.findall(r'<loc>\s*([^<\s]+)\s*</loc>', main_map.read_text(encoding='utf-8')):
             u = loc.replace(fin_host, '')
             if u and u not in seen_u:
                 seen_u.add(u)
                 all_urls.append(u)
+    # 2026-12-27 04:01: the map is rebuilt once a day, so pages published in this same run were
+    # absent from the index - sixteen of them, found by check_url_index.py on the first deploy.
+    # The staged tree is the truth: union it in, minus noindex pages and the generated list pages.
+    staged = 0
+    for f in sorted(pathlib.Path(site).rglob('*.html')):
+        rel = f.relative_to(site).as_posix()
+        if rel.startswith(('_design/', 'print/', '_src/')) or rel.split('/')[-1] in (
+                'all.html', 'all-articles.html', 'all-pages.html', '404.html') or rel.startswith('all-pages-'):
+            continue
+        try:
+            head = f.read_text(encoding='utf-8', errors='surrogateescape')[:8000]
+        except OSError:
+            continue
+        if 'noindex' in head.lower():
+            continue
+        u = '/' + (rel[:-len('index.html')] if rel.endswith('index.html') else rel)
+        if u not in seen_u:
+            seen_u.add(u)
+            all_urls.append(u)
+            staged += 1
+    if staged:
+        print('url index: %d page(s) added from the staged tree, not yet in the map' % staged)
     all_urls.sort()
     CHUNK = 200
     chunks = [all_urls[i:i + CHUNK] for i in range(0, len(all_urls), CHUNK)]
