@@ -421,6 +421,11 @@ jobs:
         # main, 2026-12-27 02:19: pages written as standalone HTML arrive with no og:image, and a
         # shared link with no card is a grey box. This gives every page its section's card
         # (/img/og/<section>.jpg, else /img/og/default.jpg) unless it already declares one.
+        # A-14, 2026-12-27 09:20: the same step now reads og:image:width/height from the image
+        # file itself — the file in _site, or over the host when the card lives in a sibling
+        # repo — and writes the numbers it measured. A declared number that disagrees with the
+        # file is corrected. Never pasted: a wrong 1200x630 is worse than no number, because
+        # platforms that trust it crop the card to fit.
         run: python3 .github/og_backfill.py --site _site
 
       - name: sitemap-generated-pages-before-publish
