@@ -729,7 +729,9 @@ def _html_noindex(site, p):
         if not path or not os.path.isfile(path):
             continue
         try:
-            head = open(path, encoding="utf-8", errors="ignore").read(3000)
+            # the whole page: the summary sits well past the first 3,000 characters, and reading a
+            # window made every card look thin - the build after that dropped all 117 from the map.
+            head = open(path, encoding="utf-8", errors="ignore").read()
         except OSError:
             continue
         if ROBOTS_NOINDEX.search(head):
