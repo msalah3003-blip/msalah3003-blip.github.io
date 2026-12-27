@@ -248,6 +248,27 @@ def backfill():
         with open(idx, "w", encoding="utf-8") as f:
             f.write(html)
         done += 1
+    # 27 Dec: the article page the editorial gate publishes lives at ala-ras-kol-daqiqa/trend-<slug>/,
+    # one folder over from the trend page. Its og:image fell back to a section default because the
+    # card was not in that folder: the page showed the picture while the tag pointed elsewhere. Copying
+    # the card next to the article is what lets the page's own og:image be the card it displays.
+    copied = 0
+    for name in sorted(os.listdir(OUTDIR)):
+        src = os.path.join(OUTDIR, name, "card.png")
+        if not os.path.exists(src):
+            continue
+        article_dir = os.path.join(os.path.dirname(OUTDIR), "trend-" + name)
+        if os.path.isdir(article_dir):
+            dst = os.path.join(article_dir, "card.png")
+            try:
+                if (not os.path.exists(dst)) or os.path.getsize(dst) != os.path.getsize(src):
+                    with open(src, "rb") as fi, open(dst, "wb") as fo:
+                        fo.write(fi.read())
+                    copied += 1
+            except Exception as e:  # noqa: BLE001
+                print("trends-pages: could not place a card beside %s (%s)" % (name[:30], e))
+    if copied:
+        print("trends-pages: placed %d cards beside their article pages" % copied)
     print("trends-pages: backfilled %d cards, %d already had one" % (done, skipped))
     return 0
 
