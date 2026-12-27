@@ -1,0 +1,84 @@
+name: push status guard
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  guard:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: make a failed push fail the step
+        run: |
+          python3 - <<'PY'
+          import re, pathlib
+          pat = re.compile(r'(?P<ind>[ \t]*)if\s+git\s+push(?P<rest>[^;\n]*);\s*then(?P<body>.*?)(?P<endif>\bfi\b)', re.S)
+          def loop_ranges(lines):
+              ranges = []; stack = []
+              for i, l in enumerate(lines):
+                  st = l.strip()
+                  if re.match(r'^for\b', st):
+                      stack.append(i)
+                  if re.match(r'^done\b', st) and stack:
+                      ranges.append((stack.pop(), i))
+              return ranges
+          plain = loops = 0
+          changed = []
+          for f in sorted(pathlib.Path('.github/workflows').glob('*.y*ml')):
+              s = f.read_text(encoding='utf-8')
+              orig = s
+              ranges = loop_ranges(s.splitlines())
+              def repl(m):
+                  global plain
+                  body = m.group('body')
+                  if 'else' in body:
+                      return m.group(0)
+                  ln = s[:m.start()].count('\n')
+                  if any(a < ln < b for a, b in ranges):
+                      return m.group(0)
+                  ind = m.group('ind'); plain += 1
+                  if '\n' in body:
+                      return f"{ind}if git push{m.group('rest')}; then{body.rstrip()}\n{ind}else\n{ind}  echo \"PUSH FAILED: git push returned non-zero\"; exit 1\n{ind}fi"
+                  return f"{ind}if git push{m.group('rest')}; then{body.rstrip()} else echo \"PUSH FAILED: git push returned non-zero\"; exit 1; fi"
+              s = pat.sub(repl, s)
+              ranges = loop_ranges(s.splitlines())
+              def flag(m):
+                  global loops
+                  body = m.group('body')
+                  if 'else' in body:
+                      return m.group(0)
+                  ln = s[:m.start()].count('\n')
+                  if not any(a < ln < b for a, b in ranges):
+                      return m.group(0)
+                  loops += 1
+                  return f"{m.group('ind')}if git push{m.group('rest')}; then push_ok=1;{body}else push_ok=0; fi"
+              s2 = pat.sub(flag, s)
+              if s2 != s:
+                  lines = s2.splitlines(keepends=True)
+                  rr = loop_ranges([l.rstrip('\n') for l in lines])
+                  if rr:
+                      out = []; added = 0
+                      for i, l in enumerate(lines):
+                          out.append(l)
+                          for a, b in rr:
+                              if i == b and added < len(rr):
+                                  ind = re.match(r'([ \t]*)', l).group(1)
+                                  out.append(f"{ind}if [ \"${{push_ok:-0}}\" != \"1\" ]; then echo \"PUSH FAILED after retries\"; exit 1; fi\n")
+                                  added += 1
+                      s2 = ''.join(out)
+              if s2 != orig:
+                  f.write_text(s2, encoding='utf-8')
+                  changed.append(str(f))
+          print('files changed', len(changed), '| standalone else', plain, '| loop guards', loops)
+          PY
+      - name: commit and push with a checked status
+        run: |
+          git config user.name "msalah3003-blip"
+          git config user.email "msalah3003-blip@users.noreply.github.com"
+          git add -A
+          if git diff --cached --quiet; then echo "nothing to change"; exit 0; fi
+          git commit -m "ci: a failed push fails the step now, and retries survive" -m "Standalone if-git-push blocks get an else that exits 1. Blocks inside a retry loop keep retrying: they set push_ok and a guard after the loop fails the step only when no attempt succeeded." -m "Agent: agent-01MAVAQEGFY027E91946DHW2GY"
+          ok=0
+          for i in 1 2 3 4; do git pull --rebase --autostash -q origin main || true; if git push origin HEAD:main; then ok=1; break; fi; sleep 6; done
+          if [ "$ok" != 1 ]; then echo "PUSH FAILED after 4 attempts"; exit 1; fi
+          echo "pushed $(git rev-parse HEAD)"
