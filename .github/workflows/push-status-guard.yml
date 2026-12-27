@@ -63,7 +63,7 @@ jobs:
                           for a, b in rr:
                               if i == b and added < len(rr):
                                   ind = re.match(r'([ \t]*)', l).group(1)
-                                  out.append(f"{ind}if [ \"${{push_ok:-0}}\" != \"1\" ]; then echo \"PUSH FAILED after retries\"; exit 1; fi\n")
+                                  out.append(ind + "if [ \"$" + "{push_ok:-0}" + "\" != \"1\" ]; then echo \"PUSH FAILED after retries\"; exit 1; fi\n")
                                   added += 1
                       s2 = ''.join(out)
               if s2 != orig:
