@@ -400,6 +400,12 @@ jobs:
         # .github/canonical_map.json في كل بناء، فمفيش نسخة قديمة تتنسى.
         run: python3 .github/blog_crosslink_map.py _site
 
+      - name: og-image-on-every-page-before-publish
+        # main, 2026-12-27 02:19: pages written as standalone HTML arrive with no og:image, and a
+        # shared link with no card is a grey box. This gives every page its section's card
+        # (/img/og/<section>.jpg, else /img/og/default.jpg) unless it already declares one.
+        run: python3 .github/og_backfill.py --site _site
+
       - name: sitemap-generated-pages-before-publish
         # coordination#893, 2026-12-26 18:47 (A-14): 40 pages exist only after the build
         # (all-articles.html + one /SECTION/all.html per section). They were live, 200,
