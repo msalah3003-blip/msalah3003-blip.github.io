@@ -1358,6 +1358,9 @@ def enrich(payload):
     # stale on the 00:24:23Z feed, and leaving them in made eligible fall whatever the read cadence.
     pruned_from_pool = len([it for it in items if it.get("freshness") != "new"])
     items = [it for it in items if it.get("freshness") == "new"]
+    # the served payload is this dict, so the cut has to happen there too: pruning only the local list
+    # left the feed at 41 items while the summary said 29 were pruned (00:49:15Z).
+    payload["items"] = items
     for it in items:
         it["why_not"] = why_not(it)
         # main, 26 Dec 17:38: a single-source row is labelled, not dropped. Measured on the 13:33Z and
