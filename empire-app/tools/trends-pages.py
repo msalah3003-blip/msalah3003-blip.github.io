@@ -314,8 +314,22 @@ def main():
         slug = slugify(it)
         d = os.path.join(OUTDIR, slug)
         rows.append({"slug": slug, "title": it.get("title_ar"), "when": when(it.get("published_at"))})
-        if os.path.exists(os.path.join(d, "index.html")):
+        _existing = os.path.join(d, "index.html")
+        if os.path.exists(_existing):
             skipped += 1
+            # 2026-12-27 (main 15:08): a template change never reached the pages already on disk,
+            # because an existing page was left alone. Render what this generator would write now
+            # and rewrite only when it differs, so the template converges and then stops.
+            try:
+                _want = page_html(it, briefs.get(str(it.get("topic_id"))), rows)
+                with open(_existing, encoding="utf-8") as _f:
+                    _have = _f.read()
+                if _want != _have:
+                    with open(_existing, "w", encoding="utf-8") as _f:
+                        _f.write(_want)
+                    print("trends-pages: rewrote %s to the current template" % slug)
+            except Exception as _e:
+                print("trends-pages: rewrite failed for %s (%s)" % (slug, _e))
             # A page can exist without a card: gen.py writes pages for the same rows from the same
             # feed, and the first writer wins. On 27 Dec three of seventy-six folders had no card for
             # exactly that reason, so a page that is already there but has no picture gets one.
