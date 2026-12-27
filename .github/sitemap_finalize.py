@@ -27,7 +27,27 @@ UNPUBLISHED = ('ala-ras-build/', '.github/', 'android/', 'ai-sehha/_src/', 'empi
 #   /simple-explainers/     retired into /sharh-bebasata/ (noindex + banner on its pages)
 #   /market/disclosure/     kept live, out of the map
 #   /market/en/disclosure/  kept live, out of the map
-EXCLUDE_MAP = ('/simple-explainers', '/market/disclosure', '/market/en/disclosure')
+EXCLUDE_MAP = frozenset((
+    # The hub page and the pages that only serve it. The articles under it are real
+    # content and stay in the map: noindex on a page does not inherit to its children,
+    # and neither does a sitemap exclusion. Every entry is an exact path, never a
+    # prefix - a prefix removes the whole tree under it.
+    '/simple-explainers',
+    '/simple-explainers/about.html',
+    '/simple-explainers/archive.html',
+    '/simple-explainers/disclaimer.html',
+    '/simple-explainers/privacy.html',
+    '/simple-explainers/start-here.html',
+    '/simple-explainers/en',
+    # Kept live, out of the map only. Each holds a single index.html, so an exact path
+    # covers the whole page - nothing sits under them.
+    '/market/disclosure',
+    '/market/en/disclosure',
+))
+
+
+def excluded(rest):
+    return rest.rstrip('/') in EXCLUDE_MAP
 
 
 def excluded(rest):
