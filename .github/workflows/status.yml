@@ -24,7 +24,7 @@ permissions:
   contents: write
 
 concurrency:
-  group: repo-writes
+  group: ${{ github.workflow }}
   cancel-in-progress: false
 jobs:
   fingerprint:
