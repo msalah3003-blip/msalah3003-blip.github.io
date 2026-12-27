@@ -732,7 +732,15 @@ def _html_noindex(site, p):
             head = open(path, encoding="utf-8", errors="ignore").read(3000)
         except OSError:
             continue
-        return bool(ROBOTS_NOINDEX.search(head))
+        if ROBOTS_NOINDEX.search(head):
+            return True
+        # A trend card with no summary and no source is a stored guess whoever wrote it. Measured
+        # 27 Dec: 41 of the 113 cards in the map had no blockquote at all, because the sweep that
+        # marks them runs in the trends workflow and gen.py writes the same pages from the same
+        # feed - the first writer wins and never sees the sweep. The map decides from the page.
+        if '/trends/' in (getattr(p, "url", "") or "") and "<blockquote" not in head:
+            return True
+        return False
     return False
 
 
