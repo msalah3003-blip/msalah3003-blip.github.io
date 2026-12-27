@@ -841,6 +841,14 @@ def article_page(site, a, stories):
         sens = ('<div class="sens-note">صفحة حساسة: الإعلانات موقوفة عليها، والمحتوى بيتعامل بحسب '
                 'قواعد النشر للحالات الإنسانية.</div>')
 
+    # تصحيح بتاريخ تحت المقال (main، ٢٧/١٢): يظهر **بس** لما مصدر من المصادر اللي استشهدنا
+    # بيها هو اللي عدّل نفسه. خلاف بين مواقع مختلفة مش تصحيح. الكوميت 30719cb8 (وكيل تاني)
+    # أعاد كتابة القالب وشال البلوك، فاتعاد هنا — أي قالب جديد لازم يحافظ عليه.
+    corr = ''
+    for _c in (a.get('corrections') or []):
+        corr += (f'<aside class="correction"><p><strong>تصحيح {esc(_c.get("date") or "")}:</strong> '
+                 f'{esc(_c.get("text") or "")}</p></aside>')
+
     head_ld = R.article_ld(a, prefix, has_image(site, a))
     sensitive_meta = ('<meta content="sensitive" name="article-sensitivity"/>\n'
                       '<meta content="off" name="page-ads"/>\n') if a.get('sensitive') else ''
@@ -865,7 +873,7 @@ def article_page(site, a, stories):
             + hero + sens
             + f'<div class="wrap"><div class="abody"><div>'
               + listen_block(a, '../')
-              + f'<div class="prose">{"".join(prose)}</div>{pull}{context}{sources}{cardlink}{share}{pubbox}</div>'
+              + f'<div class="prose">{"".join(prose)}</div>{corr}{pull}{context}{sources}{cardlink}{share}{pubbox}</div>'
               + aside + '</div></div></article>'
             + f'<section class="band"><div class="wrap">' + sechead('صفحات ذات صلة', '', '')
             + card_grid(related, prefix, site) + '</div></section>'
