@@ -19,6 +19,7 @@ Usage:
 Exit: 0 all good, 1 something is wrong, 2 nothing to check.
 """
 import glob
+import re
 import json
 import os
 import sys
@@ -44,6 +45,12 @@ def check_record(rec):
     body = " ".join(ar.get("body") or [])
     if len(body) < MIN_BODY:
         bad.append("body %d < %d" % (len(body), MIN_BODY))
+    # 27 Dec, 21:40 (Mohamed's rule 10): the article body is HTML, not markdown. Ten published
+    # records carried ** and the reader saw the asterisks on the live page - the record was fine
+    # and the reading was not. The gate says it now, before a page is built, instead of relying on
+    # whoever writes the next record to remember.
+    if "**" in body or re.search(r"(?m)^#{1,6}\s", body):
+        bad.append("body carries markdown (** or ##) - the page shows it literally; use <b>")
     angle = (ar.get("angle") or "").strip()
     if len(angle) < MIN_ANGLE:
         bad.append("angle %d < %d" % (len(angle), MIN_ANGLE))
