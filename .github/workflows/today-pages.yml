@@ -3,7 +3,7 @@ name: today pages
 # وبتتكتب في الشجرة، لأن بوابات النشر (الفهرس، العدّاد، الخريطة) بتقرا الشجرة.
 on:
   schedule:
-    - cron: '17 * * * *'
+    - cron: "17 * * * *"
   workflow_dispatch:
 permissions:
   contents: write
@@ -17,7 +17,7 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
-          python-version: '3.11'
+          python-version: "3.11"
       - name: generate
         run: python3 .github/gen_today_pages.py
       - name: sitemap
@@ -31,13 +31,8 @@ jobs:
           set -e
           git config user.name "A-14"
           git config user.email "agents@msalah3003-blip.github.io"
-          git add ala-ras-kol-daqiqa/akhbar-misr-al-yom ala-ras-kol-daqiqa/al-ahly-heylab-emta \
-            ala-ras-kol-daqiqa/al-taqs-fi-al-qahira ala-ras-kol-daqiqa/al-dollar-bkam-al-yom \
-            ala-ras-kol-daqiqa/qism/egypt/index.html ala-ras-kol-daqiqa/qism/sport/index.html \
-            ala-ras-kol-daqiqa/qism/money/index.html \
-            sitemap-all.xml sitemap.xml
+          git add ala-ras-kol-daqiqa/akhbar-misr-al-yom ala-ras-kol-daqiqa/al-ahly-heylab-emta ala-ras-kol-daqiqa/al-taqs-fi-al-qahira ala-ras-kol-daqiqa/al-dollar-bkam-al-yom ala-ras-kol-daqiqa/qism/egypt/index.html ala-ras-kol-daqiqa/qism/sport/index.html ala-ras-kol-daqiqa/qism/money/index.html sitemap-all.xml sitemap.xml
           if git diff --cached --quiet; then echo "nothing changed"; exit 0; fi
-          git commit -m "today pages: rebuilt $(date -u +%Y-%m-%dT%H:%MZ)
-
-Agent: A-14 (agent-01MAF4N09QRP0YYR0RX94ECTFT)"
+          STAMP=$(date -u +%Y-%m-%dT%H:%MZ)
+          git commit -m "today pages: rebuilt $STAMP" -m "Agent: A-14 (agent-01MAF4N09QRP0YYR0RX94ECTFT)"
           git push
