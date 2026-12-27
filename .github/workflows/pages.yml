@@ -400,6 +400,12 @@ jobs:
         # .github/canonical_map.json في كل بناء، فمفيش نسخة قديمة تتنسى.
         run: python3 .github/blog_crosslink_map.py _site
 
+      - name: counter-on-every-page-before-publish
+        # main, 2026-12-27 03:53: a page that ships without the counter cannot be measured, and
+        # 2,486 of 5,199 served pages had none. This is the same kind of gate as the ad-script one:
+        # the page does not go out uncounted.
+        run: python3 .github/counter_backfill.py --site _site
+
       - name: og-image-on-every-page-before-publish
         # main, 2026-12-27 02:19: pages written as standalone HTML arrive with no og:image, and a
         # shared link with no card is a grey box. This gives every page its section's card
