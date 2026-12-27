@@ -20,7 +20,6 @@ import sys
 ROOT = pathlib.Path(sys.argv[1] if len(sys.argv) > 1 else '_site')
 MAP = pathlib.Path(os.environ.get('CANONICAL_MAP', '.github/canonical_map.json'))
 CANON = re.compile(r'<link rel="canonical" href="[^"]*">')
-ROBOTS = re.compile(r'<meta name="robots" content="[^"]*">')
 
 if not ROOT.exists():
     print('::error title=canonical::the site root %s does not exist - wrong path, not an empty build' % ROOT)
@@ -40,13 +39,6 @@ for slug, blog in sorted(pairs.items()):
     t, k = CANON.subn('<link rel="canonical" href="%s">' % blog, s, count=1)
     if k != 1:
         broken.append(slug)
-        continue
-    # main, 2026-12-27 04:24: the blog is the indexable copy, so the site page must not compete
-    # with it. A canonical alone still lets this page be indexed; robots must say noindex too.
-    # follow, not nofollow: the page keeps passing its internal links to the section.
-    t, r = ROBOTS.subn('<meta name="robots" content="noindex,follow">', t, count=1)
-    if r != 1:
-        broken.append(slug + ' (no robots tag)')
         continue
     if t != s:
         f.write_text(t, encoding='utf-8')
