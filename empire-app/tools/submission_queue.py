@@ -24,6 +24,7 @@ Usage:
 """
 
 import argparse
+import concurrent.futures
 import datetime
 import hashlib
 import json
@@ -180,25 +181,52 @@ def ascii_loc_ok(url):
     return not any(c in url for c in " <>\t\r\n\"'{}|\\^`")
 
 
-def sample_live(urls, n=25):
-    """(checked, ok) for a spread-out sample of the set about to be submitted.
+STATUS_WORKERS = 16
+STATUS_TIMEOUT = 10
+DEAD_STATUSES = (404, 410)
 
-    Cheaper than checking thousands of URLs each run: if the whole sample is dead the host is
-    broken and nothing should be submitted, which is the failure worth catching here.
+
+def url_status(url):
+    """Final HTTP status, or None when the check itself failed.
+
+    HEAD first because it is cheap; GET when the server refuses HEAD (403/405/501) or the
+    connection fails. None means "could not tell", and the caller keeps the URL: an unreadable
+    check is not evidence that a page is gone.
     """
-    picks = urls if len(urls) <= n else urls[:: max(1, len(urls) // n)][:n]
-    ok = 0
-    for u in picks:
-        for method in ("HEAD", "GET"):
-            try:
-                req = urllib.request.Request(u, headers={"User-Agent": UA}, method=method)
-                with urllib.request.urlopen(req, timeout=15) as r:
-                    if r.status == 200:
-                        ok += 1
-                break
-            except Exception:
+    for method in ("HEAD", "GET"):
+        try:
+            req = urllib.request.Request(url, headers={"User-Agent": UA}, method=method)
+            with urllib.request.urlopen(req, timeout=STATUS_TIMEOUT) as r:
+                return r.status
+        except urllib.error.HTTPError as e:
+            if method == "HEAD" and e.code in (403, 405, 501):
                 continue
-    return len(picks), ok
+            return e.code
+        except Exception:
+            if method == "GET":
+                return None
+    return None
+
+
+def live_only(urls, workers=STATUS_WORKERS):
+    """(live, dead, unknown) — drops only what answered 404 or 410.
+
+    2026-12-27 (agent-01MAJH4D3NRZ3RKBCZ0NCK33H4, ordered by main): the queue was handing IndexNow
+    URLs that answer 404, so every cycle paid crawl budget for a closed door. Only 404 and 410
+    drop. Any other answer, and any check that could not be read, keeps the URL: a 5xx or a timeout
+    is the server having a bad minute, not the page being gone.
+    """
+    live, dead, unknown = [], [], []
+    with concurrent.futures.ThreadPoolExecutor(max_workers=workers) as pool:
+        for url, status in zip(urls, pool.map(url_status, urls)):
+            if status is None:
+                unknown.append(url)
+                live.append(url)
+            elif status in DEAD_STATUSES:
+                dead.append(url)
+            else:
+                live.append(url)
+    return live, dead, unknown
 
 
 def main():
@@ -224,7 +252,7 @@ def main():
         urls = sitemap_urls(site)
         ready = indexnow_ready(site)
         row = {"site": site, "urls": len(urls), "indexnow_ready": ready, "submitted": None,
-               "dropped_dead": 0, "note": ""}
+               "dropped_dead": 0, "dropped_404": 0, "unreadable": 0, "note": ""}
         if not urls:
             row["note"] = "sitemap empty or unreadable"
         elif not ready:
@@ -244,10 +272,11 @@ def main():
                 row["note"] = "every loc unencodable; nothing submitted"
                 rows.append(row)
                 continue
-            checked, ok = sample_live(sendable)
-            row["sample"] = "%d/%d" % (ok, checked)
-            if checked and ok == 0:
-                row["note"] = "sample all dead (%d/%d); refused to submit" % (ok, checked)
+            sendable, dead, unknown = live_only(sendable)
+            row["dropped_404"] = len(dead)
+            row["unreadable"] = len(unknown)
+            if not sendable:
+                row["note"] = "every loc dead or unencodable; nothing submitted"
                 rows.append(row)
                 continue
             payload = {
@@ -286,6 +315,7 @@ def main():
         "submitted_ok": sum(1 for r in rows if r["submitted"] in (200, 202)),
         "urls_total": sum(r["urls"] for r in rows),
         "dropped_dead": sum(r.get("dropped_dead", 0) for r in rows),
+        "dropped_404": sum(r.get("dropped_404", 0) for r in rows),
         "coverage": coverage,
         "rows": rows,
     }
@@ -296,10 +326,11 @@ def main():
     with open(REPORT, "w", encoding="utf-8") as f:
         json.dump(report, f, ensure_ascii=False, indent=1)
 
-    print("sites=%d (blogs=%d, github.io=%d) new=%d indexnow_ready=%d submitted_ok=%d urls=%d dropped_dead=%d"
+    print("sites=%d (blogs=%d, github.io=%d) new=%d indexnow_ready=%d submitted_ok=%d urls=%d"
+          " dropped_dead=%d dropped_404=%d"
           % (report["sites"], report["blogs"], report["github_io"], len(new_sites),
              report["indexnow_ready"], report["submitted_ok"], report["urls_total"],
-             report["dropped_dead"]))
+             report["dropped_dead"], report["dropped_404"]))
     if new_sites:
         print("NEW:", ", ".join(new_sites))
     print("--- engine coverage (google = blogs only; everything else = blogs + github.io) ---")
