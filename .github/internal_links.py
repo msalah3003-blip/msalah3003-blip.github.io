@@ -481,6 +481,81 @@ def sub_channels(base):
     return touched
 
 
+
+# ---------------------------------------------------------------- newest on the section home
+# main 18:03 (27 Dec): the section home listed 31 articles while 156 exist, and the eight newest
+# folders - published an hour earlier - were on none of them. The page is rendered from the
+# editorial records, and the publish line writes pages without adding a record, so the newest
+# stories never reach the page a crawler enters the section from. This block reads the tree:
+# every article folder, newest first by its own datePublished.
+RECENT_MARK = ('<!-- ala-recent:start -->', '<!-- ala-recent:end -->')
+RECENT_SKIP = {'qism', 'trends', 'live', 'assets', 'en', 'img', 'audio'}
+
+
+def _published_of(path):
+    """When the page went up on this site.
+
+    datePublished is the story's own date, and a story filed on 25 Dec but published here today
+    carries 25 Dec - which is why the first version of this block listed the wrong articles: the
+    eight newest folders sorted below older ones. The site stamps its own publish time in a <time>
+    element, so the key is the newest <time> on the page, with datePublished as the fallback.
+    """
+    try:
+        h = open(path, encoding='utf-8', errors='ignore').read()
+    except OSError:
+        return None
+    stamps = re.findall(r'<time[^>]*datetime="([^"]+)"', h)
+    if stamps:
+        return max(stamps)
+    m = re.search(r'"datePublished"\s*:\s*"([^"]+)"', h)
+    return m.group(1) if m else None
+
+
+def newest_on_section_home(base, section='ala-ras-kol-daqiqa', limit=14):
+    sec = os.path.join(base, section)
+    home = os.path.join(sec, 'index.html')
+    if not os.path.isfile(home):
+        return 0
+    rows = []
+    try:
+        names = sorted(os.listdir(sec))
+    except OSError:
+        return 0
+    for name in names:
+        if name in RECENT_SKIP or name.startswith(('.', '_')):
+            continue
+        p = os.path.join(sec, name, 'index.html')
+        if not os.path.isfile(p):
+            continue
+        when = _published_of(p)
+        if not when:
+            continue
+        rows.append((when, name, title_of(p) or name))
+    if not rows:
+        return 0
+    rows.sort(key=lambda r: r[0], reverse=True)
+    items = '\n'.join('<li><a href="%s/%s/">%s</a> <span class="n">%s</span></li>'
+                      % ('/%s' % section, html.escape(n), html.escape(t[:90]), html.escape(w[:10]))
+                      for w, n, t in rows[:limit])
+    block = (RECENT_MARK[0] + '\n<section class="band tight"><div class="wrap">'
+             '<h2>أحدث الصفحات (%d)</h2><ol class="ala-recent">%s</ol></div></section>\n'
+             % (len(rows), items) + RECENT_MARK[1])
+    s = open(home, encoding='utf-8', errors='ignore').read()
+    if RECENT_MARK[0] in s:
+        s = re.sub(re.escape(RECENT_MARK[0]) + r'.*?' + re.escape(RECENT_MARK[1]), block, s, flags=re.S)
+    else:
+        placed = False
+        for anchor in ('</main>', '<footer', '</body>'):
+            i = s.find(anchor)
+            if i >= 0:
+                s = s[:i] + block + '\n' + s[i:]
+                placed = True
+                break
+        if not placed:
+            s = s + block
+    open(home, 'w', encoding='utf-8').write(s)
+    return len(rows)
+
 def main():
     base = sys.argv[1] if len(sys.argv) > 1 and not sys.argv[1].startswith('-') else '_site'
     # 26 Dec 11:12: Pages here is legacy and serves gh-pages, so the cards added to the artifact
@@ -570,6 +645,12 @@ def main():
         print('sections linked from home: %d' % len(sections))
         print('section pages reachable through a section list: %d' % linked)
         print('list pages written: %d' % made)
+    try:
+        _n = newest_on_section_home(base)
+        if _n:
+            print('section home: %d articles listed, newest first' % _n)
+    except Exception as _e:
+        print('section home recent block skipped: %s' % _e)
     return 0
 
 
