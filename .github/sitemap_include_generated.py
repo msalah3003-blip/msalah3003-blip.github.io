@@ -56,8 +56,14 @@ def staged_pages(site):
         rel = p.relative_to(site).as_posix()
         if rel.startswith(SKIP_PREFIX) or p.name in SKIP_NAMES:
             continue
+        # 2026-12-27 21:26 (agent-01MAVAQEGFY027E91946DHW2GY): the root index maps to the bare
+        # host, and the bare root https://msalah3003-blip.github.io/ is the one link Mohamed
+        # forbids publishing anywhere. This step runs at every deploy, so dropping the root in
+        # gen_sitemap_all.py was not enough - every deploy put it straight back. Skip it here.
         if p.name == 'index.html':
-            u = fin.HOST + '/' + (rel[:-len('index.html')] if rel != 'index.html' else '')
+            if rel == 'index.html':
+                continue
+            u = fin.HOST + '/' + rel[:-len('index.html')]
         else:
             u = fin.HOST + '/' + rel
         if not u.endswith('/') and not u.endswith('.html'):
