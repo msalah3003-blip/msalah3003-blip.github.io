@@ -448,11 +448,17 @@ jobs:
       # old while the runs stayed red. A measurement is not allowed to stop a publication: the build
       # gate still refuses a backlog older than 48 hours and says so by name, so a real staleness
       # still stops the build at the next step with a reason instead of a silent 503.
-      - name: Refresh the channel backlog measurement
-        continue-on-error: true
-        run: |
-          python3 empire-app/tools/channel-backlog-measure.py .engine/data/channel_backlog.json || \
-            echo "::warning::channel backlog not refreshed this run (the measurement failed); the build gate decides on the backlog's own age"
+      # 2026-12-27: معطّلة — المصدر نفسه ميّت، مش السكربت. YouTube RSS بيرجّع 503 لكل قناة
+      # (حتى قنوات مش بتاعتنا) من ١٤/١٢، وصفحة القناة مبترجّعش تواريخ رفع من غير جلسة متصفح.
+      # متشغّلهاش تاني قبل ما تتأكد إن الأمر ده بيرجّع 200:
+      #   curl -s -o /dev/null -w '%{http_code}' 'https://www.youtube.com/feeds/videos.xml?channel_id=UC_x5XG1OV2P6uZZ5FSM9Ttw'
+      # الأثر: نشاط القنوات (آخر رفع · الفاصل · عدد الرفعات) مش مقاس من ١٤/١٢، وbacklog بتاعه
+      # بيقدم لوحده؛ بوابة trends-build.sh بتحذّر وبتكمّل (٢٧/١٢) فمش بتوقف النشر.
+      # - name: Refresh the channel backlog measurement
+      #   continue-on-error: true
+      #   run: |
+      #     python3 empire-app/tools/channel-backlog-measure.py .engine/data/channel_backlog.json || \
+      #       echo "::warning::channel backlog not refreshed this run (the measurement failed); the build gate decides on the backlog's own age"
 
       # 2026-12-13: the builder step. It assembles its own input directory and refuses to run on a
       # stale payload, a stale desk list, or an unreadable ledger. Everything it reads is named in the

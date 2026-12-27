@@ -1,4 +1,10 @@
 #!/usr/bin/env python3
+# ⚠️ معطّل ٢٧/١٢/٢٠٢٦ — متشغّلوش من غير ما تقرا ده:
+# المصدر اللي بيقيس منه (YouTube RSS: /feeds/videos.xml) بيرجّع HTTP 503 لكل قناة، حتى
+# قنوات مش بتاعتنا، من ١٤/١٢/٢٠٢٦. مش خطأ في السكربت. آخر قياس ناجح: ١٤/١٢.
+# الفحص اللي يثبت إن المصدر رجع:
+#   curl -s -o /dev/null -w '%{http_code}' 'https://www.youtube.com/feeds/videos.xml?channel_id=UC_x5XG1OV2P6uZZ5FSM9Ttw'
+# لو رجّع 200، شيل التعطيل من .github/workflows/trends.yml ورجّع الخطوة.
 # -*- coding: utf-8 -*-
 """channel-backlog-measure.py — يقيس نشاط القنوات ويسجّل القياس في channel_backlog.json.
 
