@@ -562,7 +562,9 @@ def main():
     ar = site_articles()
 
     ok_yt = [y for y in yt if y.get("ok")]
-    yt24 = sum(y["last24"] for y in ok_yt)
+    # 2026-12-27: نفس قاعدة الـhandoff — مصدر يوتيوب RSS بيرجّع 503 لكل قناة من ١٤/١٢.
+    yt_measured = bool(ok_yt)
+    yt24 = sum(y["last24"] for y in ok_yt) if yt_measured else None
     yt_last = max([y["last"] for y in ok_yt if y.get("last")] or [None])
     # 2.6.189: الحالة بقت مشتقة من قراءة حقيقية، مش نص ثابت. المصادر التلاتة:
     # يوتيوب (RSS مقروء دلوقتي)، سجل خط فيسبوك (queue-facebook.json)، وسجل مقالات المواقع
@@ -573,10 +575,12 @@ def main():
     soc_yest = (soc.get("yesterday") or {}).get("total")
     soc_last_at = soc.get("last_at")
     ar_today = ar.get("today") or 0
-    any_recent = (yt24 > 0) or (ar_today > 0) or (soc_today > 0)
+    any_recent = bool(yt24) or (ar_today > 0) or (soc_today > 0)
     st5 = "live" if any_recent else "partial"
     bits = []
-    if yt24 > 0:
+    if not ok_yt:
+        bits.append("يوتيوب غير مقاس: مصدر RSS مردّش على %s قناة — الرقم مش صفر" % len(yt))
+    elif yt24 > 0:
         bits.append("%s رفعًا على يوتيوب في آخر 24 ساعة عبر %s قناة (أحدث رفع %s)" % (yt24, len(ok_yt), yt_last))
     else:
         bits.append("مفيش رفع يوتيوب في آخر 24 ساعة على %s قناة مقروءة" % len(ok_yt))
@@ -597,7 +601,7 @@ def main():
         "refresh": "كل ساعة",
         "state": st5,
         "fields": {"channels_read": len(ok_yt), "channels_failed": [y["handle"] for y in yt if not y.get("ok")],
-                   "uploads_last_24h": yt24, "newest_upload_at": yt_last,
+                   "uploads_last_24h": yt24, "uploads_measured": yt_measured, "newest_upload_at": yt_last,
                    "social_source": soc.get("source"),
                    "social_mode": soc.get("mode"),
                    "social_today": soc.get("today"),

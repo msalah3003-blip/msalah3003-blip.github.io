@@ -259,7 +259,10 @@ def main():
         "done": (ctotal + (wpc_total or 0)) > 0})
 
     ok_yt = [y for y in yt if y.get("ok")]
-    yt24 = sum(y["last24"] for y in ok_yt)
+    # 2026-12-27: مصدر يوتيوب (RSS) بيرجّع 503 لكل قناة من ١٤/١٢. لو مفيش قناة اتقرأت، الرقم "مش مقاس"
+    # مش صفر — الصفر بيبان قياس حقيقي وحد يبني عليه. uploads_measured بيقول الحقيقة.
+    yt_measured = bool(ok_yt)
+    yt24 = sum(y["last24"] for y in ok_yt) if yt_measured else None
     yt_last = max([y["last"] for y in ok_yt if y.get("last")] or [None])
     stages.append({
         "id": 5, "title_ar": "النشر على صفحات السوشيال: ريلز وشورتس ومنشورات وصور وشرح",
@@ -268,11 +271,12 @@ def main():
         "refresh": "كل ساعة",
         "state": "partial",
         "fields": {"channels_read": len(ok_yt), "channels_failed": [y["handle"] for y in yt if not y.get("ok")],
-                   "uploads_last_24h": yt24, "newest_upload_at": yt_last,
+                   "uploads_last_24h": yt24, "uploads_measured": yt_measured, "newest_upload_at": yt_last,
                    "facebook_pages": "unavailable"},
-        "value_ar": "%s رفعًا على يوتيوب في آخر 24 ساعة عبر %s قناة، وأحدث رفع %s. فيسبوك غير مقروء من هذا المصدر." % (
-            yt24, len(ok_yt), yt_last),
-        "done": yt24 > 0})
+        "value_ar": (("%s رفعًا على يوتيوب في آخر 24 ساعة عبر %s قناة، وأحدث رفع %s. فيسبوك غير مقروء من هذا المصدر." % (
+            yt24, len(ok_yt), yt_last)) if yt_measured else
+            "يوتيوب غير مقاس: مصدر RSS مردّش على %s قناة — الرقم ده مش صفر." % len(yt)),
+        "done": bool(yt24)})
 
     stages.append({
         "id": 6, "title_ar": "الإعلانات على المواقع والمدونات",
