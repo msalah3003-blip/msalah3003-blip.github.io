@@ -190,12 +190,9 @@ jobs:
           print("::error title=ala-ras-kol-daqiqa::%d سجل اترفض — البناء مش ناجح" % len(rejected))
           sys.exit(1)
           PYEOF
-      - name: canonical-map-before-commit
-        # main, 2026-12-26: gen.py يكتب الـcanonical من الـslug في كل بناء، فأي زوج متحقق
-        # (coordination#741) بيرجع self-canonical في الشجرة. الخطوة دي بعد البناء والـstatus
-        # وقبل الكوميت — أول مرة حطيتها بعد البناء مباشرة، والـstatus بعدها كان بيعدّل الصفحات
-        # تاني، فالكوميت `7201593` طلع self-canonical رغم إن الخطوة قالت success.
-        run: python3 .github/apply_canonical.py ala-ras-kol-daqiqa
+      # 2026-12-27 04:28 (main): الأزواج الخمستاشر مقالين مختلفين عن نفس الخبر، مش نسخة واحدة،
+      # فالاتنين بيفضلوا indexable ومفيش canonical بيشاور على المدونة. الصفحة بتحتفظ
+      # بـself-canonical اللي gen.py بيكتبه، والربط بينهم بيحصل باللينك (blog_crosslink.py).
 
       - name: Commit only this property's directory
         run: |

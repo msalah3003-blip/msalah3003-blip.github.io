@@ -436,11 +436,10 @@ jobs:
         # coexistence only; it never removes an ad.
         run: python3 .github/check_ad_conflict.py _site
 
-      - name: canonical-map-before-publish
-        # main, 2026-12-26: the 15 verified site->blog pairs (coordination#741) must serve the
-        # blog canonical. ala-ras-build/gen.py rewrites the canonical from the slug on every
-        # rebuild, so the map is applied here, on the build, right after the ad strip.
-        run: python3 .github/apply_canonical.py _site
+      # 2026-12-27 04:28 (main): the 15 site<->blog pairs are two write-ups of one story, not one
+      # article copied (measured shingle similarity 0.05-0.12). Both stay indexable, neither is
+      # declared the original: the blog-pointing canonical is gone and the pages cross-link
+      # instead (blog_crosslink.py, which still reads canonical_map.json for the pair list).
 
       - name: blog-crosslink-before-publish
         # أمر محمد 26/12 18:58: كل صفحة على الموقع أصلها بوست على المدونة لازم فيها لينك
