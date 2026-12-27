@@ -1573,10 +1573,18 @@ def enrich(payload):
         return row, (b if len(b.get("numbers") or []) >= BRIEF_MIN_NUMBERS else None)
 
     briefed_extra = 0
+    brief_no_url = 0
+    brief_thin = 0
     if brief_queue:
         with ThreadPoolExecutor(max_workers=6) as ex:
             for row, b in ex.map(_brief_one, brief_queue):
                 if not b:
+                    # the payload has to say why a row went without, or the next reader counts a
+                    # gap it cannot explain: no source to fetch, or a source that gave too little.
+                    if not row.get("source_url"):
+                        brief_no_url += 1
+                    else:
+                        brief_thin += 1
                     continue
                 b["outline"] = list(BRIEF_SECTIONS)
                 b["placement"] = "%s outlets, %s old, %s (fit %s)" % (
@@ -1751,6 +1759,8 @@ def enrich(payload):
         "shortlist": {"max": SHORTLIST_MAX, "count": len(shortlist), "eligible": len(eligible),
                       "briefs": sum(1 for i in items if i.get("brief")),
                       "brief_max": BRIEF_MAX, "briefs_extra": briefed_extra,
+                      "briefs_missing": len(brief_queue) - briefed_extra,
+                      "brief_no_url": brief_no_url, "brief_thin": brief_thin,
                       "briefs_shortlist": sum(1 for r in shortlist if (r.get("brief") or {}).get("facts")),
                       "brief_errors": sum(1 for r in shortlist if (r.get("brief") or {}).get("error")),
                       "with_topic_link": sum(1 for r in shortlist if r.get("topic_prev")),
