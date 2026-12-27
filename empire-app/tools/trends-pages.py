@@ -290,6 +290,28 @@ def backfill():
     return 0
 
 
+
+def _noindex_page(path):
+    """Keep the page at 200 and take it out of the index.
+
+    main 17:42 (27 Dec): nothing is deleted from the server. A 404 is a broken link somebody has to
+    find later; a 200 that says noindex is a correction. The section sitemap skips noindex pages, so
+    the page also leaves the map without a list to maintain.
+    """
+    try:
+        h = open(path, encoding="utf-8").read()
+    except Exception:
+        return False
+    if 'content="noindex,follow' in h:
+        return False
+    new = h.replace('<meta name="robots" content="index,follow',
+                    '<meta name="robots" content="noindex,follow', 1)
+    if new == h:
+        return False
+    open(path, "w", encoding="utf-8").write(new)
+    return True
+
+
 def main():
     try:
         feed = json.load(open(FEED, encoding="utf-8"))
@@ -302,10 +324,12 @@ def main():
         briefs = {str(x.get("topic_id")): x for x in (b.get("briefs") or b.get("items") or [])}
     except Exception:
         pass
-    # A deal row that has left the feed still has its page on disk, and the loop below only walks
-    # the feed. So sweep the output directory once: any page whose own headline carries a price is
-    # a listing and goes, whether or not its row is still being fed.
-    _pruned = 0
+    # 2026-12-27 (main 17:42): nothing is deleted from the server. A page that is a retail listing,
+    # or a card with no summary and no source, keeps returning 200 and leaves the index instead. A
+    # 404 is a broken link somebody has to find later; a 200 with noindex is a correction.
+    # The sweep walks the output directory because the loop below only sees rows still in the feed,
+    # and the cards that need this are the older ones.
+    _marked = 0
     if os.path.isdir(OUTDIR):
         for _name in sorted(os.listdir(OUTDIR)):
             _p = os.path.join(OUTDIR, _name, "index.html")
@@ -317,13 +341,21 @@ def main():
                 continue
             _t = re.search(r"<h1[^>]*>(.*?)</h1>", _h, re.S)
             _title = re.sub(r"<[^>]+>", "", _t.group(1)).strip() if _t else ""
-            if is_deal(_title):
-                import shutil
-                shutil.rmtree(os.path.join(OUTDIR, _name), ignore_errors=True)
-                _pruned += 1
-                print("trends-pages: pruned retail listing page %s" % _name)
-    if _pruned:
-        print("trends-pages: %d retail listing pages pruned" % _pruned)
+            _deal = is_deal(_title)
+            _thin = "<blockquote" not in _h
+            if not (_deal or _thin):
+                continue
+            if 'content="noindex,follow' in _h:
+                continue
+            _new = _h.replace('<meta name="robots" content="index,follow',
+                              '<meta name="robots" content="noindex,follow', 1)
+            if _new == _h:
+                continue
+            open(_p, "w", encoding="utf-8").write(_new)
+            _marked += 1
+            print("trends-pages: noindex %s (%s)" % (_name, "listing" if _deal else "no summary"))
+    if _marked:
+        print("trends-pages: %d cards left the index, none deleted" % _marked)
     rows, made, skipped, queued = [], 0, 0, 0
     for it in feed.get("items") or []:
         fr = it.get("freshness")
@@ -340,22 +372,12 @@ def main():
             # Queued, not published: one outlet is not corroboration. If a page already exists for
             # this row from before the rule, take it down - the feed row keeps the story visible.
             queued += 1
-            stale_dir = os.path.join(OUTDIR, slugify(it))
-            if os.path.isdir(stale_dir):
-                import shutil
-                shutil.rmtree(stale_dir, ignore_errors=True)
-                print("trends-pages: removed single-source page %s" % slugify(it))
+            _p = os.path.join(OUTDIR, slugify(it), "index.html")
+            if os.path.isfile(_p) and _noindex_page(_p):
+                print("trends-pages: noindex single-source page %s" % slugify(it))
             continue
         if len(rows) >= LIMIT:
             break
-        if is_deal(it.get("title_ar")):
-            queued += 1
-            _deal_dir = os.path.join(OUTDIR, slugify(it))
-            if os.path.isdir(_deal_dir):
-                import shutil
-                shutil.rmtree(_deal_dir, ignore_errors=True)
-                print("trends-pages: removed retail listing page %s" % slugify(it))
-            continue
         slug = slugify(it)
         d = os.path.join(OUTDIR, slug)
         rows.append({"slug": slug, "title": it.get("title_ar"), "when": when(it.get("published_at"))})
@@ -388,6 +410,11 @@ def main():
         os.makedirs(d, exist_ok=True)
         with open(os.path.join(d, "index.html"), "w", encoding="utf-8") as f:
             f.write(page_html(it, briefs.get(str(it.get("topic_id"))), rows))
+        # A listing gets its page and leaves the index; it is not dropped, because a 404 is a broken
+        # link and a 200 with noindex is a correction.
+        if is_deal(it.get("title_ar")):
+            _noindex_page(os.path.join(d, "index.html"))
+            print("trends-pages: retail listing kept at 200, out of the index: %s" % slug)
         # the card the page points at: drawn here from the row's own facts, so the page and its
         # og:image are never two different stories
         if draw_card:
