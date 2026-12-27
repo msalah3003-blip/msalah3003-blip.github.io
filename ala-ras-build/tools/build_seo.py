@@ -673,6 +673,17 @@ def _lastmod_for(p, site, newest, ledger):
     return today
 
 
+def _sitemap_url(u):
+    """2026-12-27 (تدقيق): <loc> لازم يكون مُرمَّز — عنوان عربي خام بيرجع 400 من جيت هاب.
+
+    قياس 27/12 05:52Z على الخريطة المخدومة: 193 رابط، **53 منهم 400** وكلهم تحت /trends/ بأسماء عربية خام،
+    ونفس الرابط مُرمَّزاً بيرجع 200. يعني الصفحات موجودة والخريطة هي اللي بتعلن روابط مش صالحة.
+    """
+    from urllib.parse import urlsplit, urlunsplit, quote
+    p = urlsplit(u)
+    return urlunsplit((p.scheme, p.netloc, quote(p.path, safe="/"), quote(p.query, safe="=&"), ""))
+
+
 def write_sitemaps(site, cfg, base, pages):
     indexable = [
         p for p in pages
@@ -690,13 +701,13 @@ def write_sitemaps(site, cfg, base, pages):
         if p.is_article and p.images:
             img = (
                 "<image:image><image:loc>"
-                + p.images[0]
+                + _sitemap_url(p.images[0])
                 + "</image:loc><image:title>"
                 + escape(p.headline)
                 + "</image:title></image:image>"
             )
         rows.append(
-            f"  <url><loc>{p.url}</loc>{lm}{img}</url>"
+            f"  <url><loc>{_sitemap_url(p.url)}</loc>{lm}{img}</url>"
         )
     sm = (
         '<?xml version="1.0" encoding="UTF-8"?>\n'
@@ -729,7 +740,7 @@ def write_sitemaps(site, cfg, base, pages):
             "<news:name>{name}</news:name><news:language>ar</news:language>"
             "</news:publication><news:publication_date>{date}</news:publication_date>"
             "<news:title>{title}</news:title></news:news></url>".format(
-                loc=p.url,
+                loc=_sitemap_url(p.url),
                 name=escape(cfg["site"]["name"]),
                 date=p.date_published,
                 title=escape(p.headline),
