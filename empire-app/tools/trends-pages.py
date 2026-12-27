@@ -69,6 +69,16 @@ def page_html(it, brief, index_rows):
     field = FIELD_AR.get(it.get("field") or "", it.get("field") or "")
     slug = slugify(it)
     canon = SITE + slug + "/"
+    # 2026-12-27 (main 15:08): a card page repeats a headline and carries no body, and it was
+    # competing in the index with the article that has the reporting. The card keeps its own URL
+    # and stays indexable; it points its canonical at the article and links to it, so the two
+    # rank as one page instead of two thin ones. A card with no article keeps a self-canonical.
+    article_rel = "../../trend-" + slug + "/"
+    has_article = os.path.exists(os.path.join(ROOT, "ala-ras-kol-daqiqa", "trend-" + slug,
+                                              "index.html"))
+    canon_self = canon
+    if has_article:
+        canon = SITE.replace("/trends/", "/") + "trend-" + slug + "/"
     desc = (quote or title)[:155]
     body = []
     if brief and brief.get("paragraphs"):
@@ -93,16 +103,18 @@ def page_html(it, brief, index_rows):
     label_html = "".join('<span class="trend-label">%s</span>' % esc(l) for l in labels)
     alt = alt_text(it) if alt_text else (title or "بطاقة الخبر")
     ld = {"@context": "https://schema.org", "@type": "NewsArticle", "headline": title,
-          "inLanguage": "ar", "url": canon,
+          "inLanguage": "ar", "url": canon_self,
           "datePublished": (it.get("first_published") or it.get("published_at") or ""),
           "isBasedOn": src or None,
           "publisher": {"@type": "Organization", "name": "آخر كول دقيقة",
                         "url": "https://msalah3003-blip.github.io/ala-ras-kol-daqiqa/"}}
     ld = {k: v for k, v in ld.items() if v}
+    read_more = ('<p class="trend-readmore"><a href="%s">اقرأ التحقيق كامل</a></p>' % esc(article_rel)
+                 if has_article else "")
     others = [r for r in index_rows if r["slug"] != slug][:10]
     more = "".join('<li><a href="../%s/">%s</a></li>' % (esc(r["slug"]), esc(r["title"]))
                    for r in others)
-    return """<!DOCTYPE html>
+    out = """<!DOCTYPE html>
 <html dir="rtl" lang="ar">
 <head>
 <meta charset="utf-8">
@@ -146,6 +158,7 @@ def page_html(it, brief, index_rows):
 <p class="trend-labels">%s</p>
 <p class="trend-meta">%s%s%s</p>
 %s
+%s
 </article>
 <nav class="trend-nav"><a href="../">كل الترندات</a></nav>
 <section class="trend-more"><h2>ترندات اليوم</h2><ul>%s</ul></section>
@@ -154,11 +167,21 @@ def page_html(it, brief, index_rows):
 </body>
 </html>
 """ % (esc(title), esc(desc), esc(canon),
-       esc(title), esc(desc), esc(canon), esc(canon), esc(alt), esc(canon), esc(alt),
+       esc(title), esc(desc), esc(canon_self), esc(canon_self), esc(alt), esc(canon_self), esc(alt),
        json.dumps(ld, ensure_ascii=False),
        esc(title), esc(alt), label_html, (esc(pubs) + " · ") if pubs else "",
        (esc(str(outlets)) + " مصدر · ") if outlets else "", esc(field),
-       "\n".join(body), more)
+       "\n".join(body), read_more, more)
+    if not has_article:
+        # 2026-12-27 (main 15:12): a card with no article behind it is a headline and no text.
+        # Google knows 22 of 3729 pages here; handing it 87 thin ones spends crawl attention for
+        # nothing. noindex,follow keeps it reachable for people and out of the index, and the
+        # sitemap writer already skips any page whose robots starts with noindex. When the card
+        # gets its article this flips back on the next run, with no list to maintain.
+        out = out.replace(
+            '<meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1">',
+            '<meta name="robots" content="noindex,follow,max-image-preview:large">')
+    return out
 
 
 def index_html(rows):
@@ -248,27 +271,6 @@ def backfill():
         with open(idx, "w", encoding="utf-8") as f:
             f.write(html)
         done += 1
-    # 27 Dec: the article page the editorial gate publishes lives at ala-ras-kol-daqiqa/trend-<slug>/,
-    # one folder over from the trend page. Its og:image fell back to a section default because the
-    # card was not in that folder: the page showed the picture while the tag pointed elsewhere. Copying
-    # the card next to the article is what lets the page's own og:image be the card it displays.
-    copied = 0
-    for name in sorted(os.listdir(OUTDIR)):
-        src = os.path.join(OUTDIR, name, "card.png")
-        if not os.path.exists(src):
-            continue
-        article_dir = os.path.join(os.path.dirname(OUTDIR), "trend-" + name)
-        if os.path.isdir(article_dir):
-            dst = os.path.join(article_dir, "card.png")
-            try:
-                if (not os.path.exists(dst)) or os.path.getsize(dst) != os.path.getsize(src):
-                    with open(src, "rb") as fi, open(dst, "wb") as fo:
-                        fo.write(fi.read())
-                    copied += 1
-            except Exception as e:  # noqa: BLE001
-                print("trends-pages: could not place a card beside %s (%s)" % (name[:30], e))
-    if copied:
-        print("trends-pages: placed %d cards beside their article pages" % copied)
     print("trends-pages: backfilled %d cards, %d already had one" % (done, skipped))
     return 0
 
@@ -342,8 +344,12 @@ def main():
         # The pages are worth nothing if nothing points at them: the site's own sitemap is contested
         # (#871) and 34 of 3093 pages are indexed. This one is small, generated from the same list the
         # pages are, and carries only addresses that exist right now.
+        def _has_article(r):
+            return os.path.exists(os.path.join(ROOT, "ala-ras-kol-daqiqa",
+                                               "trend-" + slugify(r), "index.html"))
         urls = "".join("<url><loc>%s%s/</loc><lastmod>%s</lastmod></url>"
-                       % (esc(SITE), esc(r["slug"]), esc(r["when"] or "")) for r in rows)
+                       % (esc(SITE), esc(r["slug"]), esc(r["when"] or ""))
+                       for r in rows if _has_article(r))
         with open(os.path.join(OUTDIR, "sitemap.xml"), "w", encoding="utf-8") as f:
             f.write('<?xml version="1.0" encoding="UTF-8"?>\n'
                     '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'

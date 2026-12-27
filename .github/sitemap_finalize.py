@@ -75,9 +75,26 @@ def finalize(urls):
 
 
 def write_xml(urls, out):
-    body = ''.join('  <url><loc>%s</loc></url>\n' % u for u in urls)
+    """Write the map. `urls` is a list of locs, or a {loc: lastmod} mapping.
+
+    A-14, 2026-12-27 14:58: the deploy step passed a list, so the map it published had no
+    <lastmod> at all - 1,273 dates computed by gen_sitemap_all.py were thrown away on every
+    deploy. The dates ride through now; a page with no date stays undated instead of getting
+    a made-up one.
+    """
+    if isinstance(urls, dict):
+        items = sorted(urls.items())
+        body = ''.join(
+            '  <url><loc>%s</loc>%s</url>\n'
+            % (u, '<lastmod>%s</lastmod>' % lm if lm else '')
+            for u, lm in items)
+        n = len(items)
+    else:
+        urls = sorted(urls)
+        body = ''.join('  <url><loc>%s</loc></url>\n' % u for u in urls)
+        n = len(urls)
     pathlib.Path(out).write_text(
         '<?xml version="1.0" encoding="UTF-8"?>\n'
         '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + body + '</urlset>\n',
         encoding='utf-8')
-    return len(urls)
+    return n

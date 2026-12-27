@@ -544,6 +544,13 @@ def check_image(url, timeout=8):
     if not url:
         out["why"] = "no_url"
         return out
+    # 2026-12-27 (main): a card path with Arabic characters is a valid URL on the web; a
+    # checker that cannot fetch it is wrong, not the URL. Encode the non-ASCII part before asking.
+    # ENCODE_NON_ASCII
+    if any(ord(ch) > 127 for ch in url):
+        _scheme, _rest = url.split("://", 1)
+        _host, _, _path = _rest.partition("/")
+        url = _scheme + "://" + _host + "/" + urllib.parse.quote(_path)
     # NEW: صورة محلية جوّا الموقع (img/<slug>-1200.webp) — بنفحص الملف نفسه
     if "://" not in url:
         p = os.path.join(HERE, OUTDIR, url.lstrip("/"))
@@ -2442,6 +2449,61 @@ def run_layers(site_dir, publishing_slugs=None):
             sys.exit("layer %s failed — not publishing" % name)
 
 
+# ------------------------------------------------------- trend engine -> editorial
+# 2026-12-27 (main): the engine writes data/trends/articles.json; the build used to need a
+# separate dispatch to turn those into editorial records, so a stopped chain looked like a
+# quiet day. The merge now happens inside the build, which the property workflow already
+# runs: one chain, no hand dispatch.
+TREND_SOURCE_MARK = "trends.articles"
+
+def merge_trend_editorial(feed_path):
+    """articles.json -> editorial/<slug>.json. Idempotent; never touches a record a human wrote."""
+    tdir = os.path.dirname(os.path.abspath(feed_path or "")) or os.path.join(HERE, "data", "trends")
+    ap = os.path.join(tdir, "articles.json")
+    if not os.path.exists(ap):
+        print("trend merge: no articles.json next to the feed (%s)" % ap)
+        return 0
+    try:
+        with open(ap, encoding="utf-8") as f:
+            blob = json.load(f)
+    except Exception as e:
+        print("trend merge: articles.json unreadable (%s) — skipped" % type(e).__name__)
+        return 0
+    arts = blob.get("articles") if isinstance(blob, dict) else blob
+    if not isinstance(arts, list):
+        print("trend merge: articles.json has no article list — skipped")
+        return 0
+    d = os.path.join(HERE, "editorial")
+    if not os.path.isdir(d):
+        return 0
+    wrote = 0
+    for rec in arts:
+        if not isinstance(rec, dict) or not rec.get("slug"):
+            continue
+        slug = str(rec["slug"])
+        if "/" in slug or slug.startswith("."):
+            print("trend merge: refused a slug with a path in it: %r" % slug)
+            continue
+        out = dict(rec)
+        out["_source"] = TREND_SOURCE_MARK
+        p = os.path.join(d, slug + ".json")
+        if os.path.exists(p):
+            try:
+                with open(p, encoding="utf-8") as f:
+                    old = json.load(f)
+            except Exception:
+                old = None
+            if not (isinstance(old, dict) and str(old.get("_source") or "").startswith(TREND_SOURCE_MARK)):
+                continue                      # a human wrote this one: leave it alone
+            if old == out:
+                continue                      # nothing changed: no churn in the commit
+        with open(p, "w", encoding="utf-8") as f:
+            json.dump(out, f, ensure_ascii=False, indent=1)
+            f.write("\n")
+        wrote += 1
+    print("trend merge: %d of %d records written to editorial/" % (wrote, len(arts)))
+    return wrote
+
 def cmd_build(args):
     global OUTDIR, TEMPLATE, PREVIEW
     OUTDIR = getattr(args, "outdir", "") or ""
@@ -2465,6 +2527,7 @@ def cmd_build(args):
     qp = os.path.join(HERE, "data", "queue.json")
     if os.path.exists(qp):
         queue = json.load(open(qp, encoding="utf-8"))
+    merge_trend_editorial(getattr(args, "feed", ""))
     all_recs = load_editorial()
     # 2026-12-26: صفحة ما ينفعش تقول إنها اتنشرت بعد ما نزلت. أي وقت نشر في المستقبل
     # بيتقص لوقت البناء الفعلي، والقص بيتطبع بدل ما يعدّي ساكت.

@@ -814,6 +814,16 @@ def article_page(site, a, stories):
              + f'<div class="blk"><h3>صفحات قريبة</h3><ul class="more">{more}</ul></div>'
              + '</div></aside>')
 
+    # 2026-12-27 (main 15:08): the card page under trends/<slug>/ and this article are one story
+    # in two places. The card now canonicalises here and links here; this links back, so the pair
+    # reads as one cluster instead of two pages that never meet.
+    card_slug = a['slug'][6:] if str(a.get('slug') or '').startswith('trend-') else ''
+    card_file = (os.path.join(site, 'trends', card_slug, 'index.html')
+                 if card_slug and isinstance(site, str) else '')
+    cardlink = ''
+    if card_file and os.path.exists(card_file):
+        cardlink = (f'<p class="story-card-link"><a href="{prefix}trends/{card_slug}/">'
+                    f'بطاقة الخبر والمصادر</a></p>')
     share = (f'<div class="sharebar"><span class="lab">شارك</span>'
              f'<button class="sbtn" type="button" data-share="wa" aria-pressed="false">واتساب</button>'
              f'<button class="sbtn" type="button" data-share="x" aria-pressed="false">إكس</button>'
@@ -842,7 +852,7 @@ def article_page(site, a, stories):
             + top(prefix, datetime.now(CAIRO))
             + mast(prefix, datetime.now(CAIRO), live_pages(site) or len(stories), small=True)
             + nav(prefix, a['section'], present)
-            + f'<main id="main"><div class="wrap"><p class="crumbs">'
+            + f'<main id="main"><article class="story"><div class="wrap"><p class="crumbs">'
               f'<a href="{prefix}index.html">الرئيسية</a><span class="sl">›</span>'
               f'<a href="{prefix}qism/{SECKEY.get(a["section"], "world")}/index.html">{esc(a["section"])}</a>'
               f'<span class="sl">›</span><span>{esc(a["title"][:48])}</span></p>'
@@ -855,8 +865,8 @@ def article_page(site, a, stories):
             + hero + sens
             + f'<div class="wrap"><div class="abody"><div>'
               + listen_block(a, '../')
-              + f'<div class="prose">{"".join(prose)}</div>{pull}{context}{sources}{share}{pubbox}</div>'
-              + aside + '</div></div>'
+              + f'<div class="prose">{"".join(prose)}</div>{pull}{context}{sources}{cardlink}{share}{pubbox}</div>'
+              + aside + '</div></div></article>'
             + f'<section class="band"><div class="wrap">' + sechead('صفحات ذات صلة', '', '')
             + card_grid(related, prefix, site) + '</div></section>'
             + footer(prefix, present))
