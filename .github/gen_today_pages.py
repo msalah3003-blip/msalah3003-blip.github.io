@@ -355,6 +355,181 @@ def build_ahly(now):
                       'المباراة الجاية للأهلي ومواعيد اللي بعدها، بوقت كل مباراة وملعبها وبطولتها، '
                       'من جدول FilGoal مع وقت آخر قراءة.', main_html, now), len(fx)
 
+# ---------------------------------------------------------------- الطقس في القاهرة
+WEATHER_URL = ('https://api.open-meteo.com/v1/forecast?latitude=30.0444&longitude=31.2357'
+               '&current=temperature_2m,apparent_temperature,relative_humidity_2m,wind_speed_10m,weather_code'
+               '&daily=temperature_2m_max,temperature_2m_min,precipitation_probability_max'
+               '&hourly=temperature_2m&timezone=Africa/Cairo&forecast_days=2')
+WMO = {0: 'صافي', 1: 'صافي غالبًا', 2: 'غيوم متفرقة', 3: 'غائم', 45: 'شبورة', 48: 'شبورة متجمدة',
+       51: 'رذاذ خفيف', 53: 'رذاذ', 55: 'رذاذ كثيف', 61: 'مطر خفيف', 63: 'مطر', 65: 'مطر غزير',
+       71: 'تلج خفيف', 73: 'تلج', 75: 'تلج كثيف', 80: 'زخات مطر', 81: 'زخات قوية',
+       82: 'زخات عنيفة', 95: 'رعد وبرق', 96: 'رعد وبرق مع تلج', 99: 'رعد قوي مع تلج'}
+CREDIT = ('البيانات من <a href="https://open-meteo.com/" rel="noopener nofollow" target="_blank">'
+          'Open-Meteo</a>، اللي بيعتمد على خدمات الأرصاد الألمانية DWD والأوروبية ECMWF '
+          'والأميركية NOAA.')
+
+
+def build_weather(now):
+    try:
+        d = json.loads(fetch(WEATHER_URL, timeout=30))
+        cur = d['current']
+        read_at = datetime.datetime.fromisoformat(cur['time']).replace(tzinfo=CAIRO)
+        temp = cur['temperature_2m']
+        feels = cur['apparent_temperature']
+        hum = cur['relative_humidity_2m']
+        wind = cur['wind_speed_10m']
+        code = int(cur.get('weather_code') or 0)
+        tmax = d['daily']['temperature_2m_max'][0]
+        tmin = d['daily']['temperature_2m_min'][0]
+        rain = d['daily']['precipitation_probability_max'][0]
+        hours = d['hourly']['time']
+        temps = d['hourly']['temperature_2m']
+        upcoming = [(t, v) for t, v in zip(hours, temps)
+                    if t > cur['time'] and v is not None][:6]
+    except Exception as e:
+        print('weather fetch failed: %s' % e)
+        main_html = ('<div class="wrap"><header class="ahead"><span class="kick">مصر</span>'
+                     '<h1>الطقس في القاهرة</h1></header><div class="prose">'
+                     '<p class="lede">مش قادرين نقرا الطقس دلوقتي. الصفحة مابتخمّنش رقم، '
+                     'فبدل ما نعرض قراءة قديمة كأنها حاليّة، سايبينها فاضية.</p>'
+                     '<p>آخر محاولة قراءة: {{UPDATED}} بتوقيت القاهرة.</p></div></div>')
+        return write_page('al-taqs-fi-al-qahira', 'الطقس في القاهرة النهاردة — حرارة وريح ورطوبة',
+                          'حرارة القاهرة دلوقتي والجو والريح والرطوبة، بوقت القراءة، من Open-Meteo.',
+                          main_html, now), 0
+    hrows = ''.join('<tr><td>%s</td><td>%s°</td></tr>' % (t[11:16], v) for t, v in upcoming)
+    main_html = f'''<div class="wrap"><p class="crumbs"><a href="../index.html">الرئيسية</a>
+<span class="sl">›</span><a href="../qism/egypt/index.html">مصر</a><span class="sl">›</span>
+<span>الطقس في القاهرة</span></p>
+<header class="ahead"><span class="kick">مصر</span><h1>الطقس في القاهرة</h1>
+<div class="stand"><p class="dek">دلوقتي في القاهرة {temp}° والجو {WMO.get(code, 'مش معروف')}.
+باقي النهاردة بين {tmin}° و{tmax}°، واحتمال المطر {rain}%. الأرقام دي قراءة الساعة
+{stamp(read_at)} بتوقيت القاهرة، مش توقّع لكلام.</p></div>
+<div class="meta"><time>وقت القراءة من المصدر: {human(read_at)} · {stamp(read_at)} بتوقيت القاهرة</time></div>
+</header></div><div class="wrap"><div class="abody"><div><div class="prose">
+<p class="lede">درجة الحرارة المحسوسة {feels}°، الرطوبة {hum}%، والريح {wind} كم/ساعة.</p>
+<h4>الساعات الجاية</h4>
+<table style="width:100%;border-collapse:collapse;font-size:15px"><thead><tr>
+<th style="text-align:right;border-bottom:1px solid #ddd;padding:6px">الساعة</th>
+<th style="text-align:right;border-bottom:1px solid #ddd;padding:6px">الحرارة</th></tr></thead>
+<tbody>{hrows}</tbody></table>
+<h4>المصدر والطريقة</h4>
+<p>الأرقام من {CREDIT} وقت القراءة مكتوب فوق وهو وقت القراءة نفسها اللي راجع من الخدمة،
+مش وقت فتح الصفحة. الصفحة بتتحدّث كل ساعة؛ لو الخدمة مارجعتش بيانات، الصفحة بتقول إنها
+مش قادرة تقرا بدل ما تعرض قراءة قديمة على إنها حاليّة.</p>
+<p>الطقس بيتغير خلال اليوم، والقراءة دي لحظة واحدة في القاهرة. لو بتسافر أو بعيد عن القاهرة،
+الرقم ممكن يختلف.</p>
+</div></div><aside class="aside"><div class="sticky"><div class="blk"><div class="figures">
+<div class="row"><span class="k">الحرارة دلوقتي</span><span class="v">{temp}°</span></div>
+<div class="row"><span class="k">محسوسة</span><span class="v">{feels}°</span></div>
+<div class="row"><span class="k">الرطوبة</span><span class="v">{hum}%</span></div>
+<div class="row"><span class="k">الريح</span><span class="v">{wind} كم/س</span></div>
+<div class="row"><span class="k">وقت القراءة</span><span class="v">{stamp(read_at)}</span></div>
+</div></div><div class="blk"><h3>صفحات قريبة</h3><ul class="more">
+<li><a href="../akhbar-misr-al-yom/index.html">أخبار مصر اليوم<span class="s">مصر</span></a></li>
+<li><a href="../qism/egypt/index.html">كل صفحات مصر<span class="s">مصر</span></a></li>
+</ul></div></div></aside></div></div>'''
+    link_hub('al-taqs-fi-al-qahira', 'egypt', 'الطقس في القاهرة — قراءة الساعة ' + stamp(read_at),
+             human(now) + ' · ' + stamp(now))
+    return write_page('al-taqs-fi-al-qahira',
+                      'الطقس في القاهرة النهاردة — الحرارة والريح والرطوبة بوقت القراءة',
+                      'حرارة القاهرة دلوقتي، محسوسة، رطوبة، ريح، وباقي النهاردة، بوقت القراءة '
+                      'ومصدرها Open-Meteo.', main_html, now), 1
+
+
+# ---------------------------------------------------------------- الدولار بكام اليوم
+CBE_URL = 'https://www.cbe.org.eg/en/economic-research/statistics/exchange-rates'
+BROWSER_UA = ('Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 '
+              '(KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36')
+
+
+def cbe_dollar():
+    req = urllib.request.Request(CBE_URL, headers={
+        'User-Agent': BROWSER_UA,
+        'Accept': 'text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8',
+        'Accept-Language': 'en-US,en;q=0.9,ar;q=0.8'})
+    raw = urllib.request.urlopen(req, timeout=30).read().decode('utf-8', 'ignore')
+    text = re.sub(r'<[^>]+>', ' ', raw)
+    text = re.sub(r'\s+', ' ', text)
+    upd = re.search(r'Last Updated:?\s*(\d{1,2} \w{3} \w{4})', text)
+    row = re.search(r'US Dollar\s+([\d.]+)\s+([\d.]+)', text)
+    if not (upd and row):
+        return None
+    try:
+        when = datetime.datetime.strptime(upd.group(1), '%d %b %Y').replace(tzinfo=CAIRO)
+    except ValueError:
+        return None
+    return {'date': when, 'buy': row.group(1), 'sell': row.group(2)}
+
+
+def build_dollar(now):
+    d = None
+    try:
+        d = cbe_dollar()
+    except Exception as e:
+        print('cbe fetch failed: %s' % e)
+    if not d:
+        main_html = ('<div class="wrap"><header class="ahead"><span class="kick">اقتصاد</span>'
+                     '<h1>الدولار بكام النهاردة</h1></header><div class="prose">'
+                     '<p class="lede">مش قادرين نقرا جدول البنك المركزي دلوقتي. الصفحة '
+                     'مابتكتبش سعر من دماغها ولا بتعرض سعر قديم كأنه النهاردة.</p>'
+                     '<p>آخر محاولة قراءة: {{UPDATED}} بتوقيت القاهرة. '
+                     '<a href="' + CBE_URL + '" rel="noopener nofollow" target="_blank">'
+                     'الجدول الرسمي على موقع البنك المركزي</a>.</p></div></div>')
+        return write_page('al-dollar-bkam-al-yom', 'الدولار بكام النهاردة — سعر البنك المركزي بتاريخه',
+                          'سعر الدولار الرسمي من البنك المركزي المصري، بتاريخ آخر تحديث معلن '
+                          'على جدوله.', main_html, now), 0
+    lag = (now.date() - d['date'].date()).days
+    if lag <= 0:
+        why = 'البنك حدّث الجدول النهاردة.'
+    elif lag == 1:
+        why = 'البنك حدّث الجدول امبارح، ولسه مانزلش رقم النهاردة.'
+    else:
+        why = ('البنك المركزي بيحدّث الجدول في أيام العمل بس، وآخر تحديث معلن عليه بتاريخ %s، '
+               'يعني %d يوم قبل النهاردة. النهاردة %s.') % (
+                   human(d['date']), lag, human(now))
+    main_html = f'''<div class="wrap"><p class="crumbs"><a href="../index.html">الرئيسية</a>
+<span class="sl">›</span><a href="../qism/money/index.html">اقتصاد</a><span class="sl">›</span>
+<span>الدولار بكام النهاردة</span></p>
+<header class="ahead"><span class="kick">اقتصاد</span><h1>الدولار بكام النهاردة</h1>
+<div class="stand"><p class="dek">سعر الدولار الرسمي عند البنك المركزي المصري:
+<b>{d['buy']} جنيه للشراء</b> و<b>{d['sell']} جنيه للبيع</b>. الرقم ده بتاريخ
+<b>{human(d['date'])}</b> — ده تاريخ آخر تحديث البنك نفسه، مش تاريخ النهاردة.</p></div>
+<div class="meta"><time>آخر تحديث من البنك: {human(d['date'])}</time>
+<span class="sep">·</span><span>قراءة الصفحة: {human(now)} · {stamp(now)} بتوقيت القاهرة</span></div>
+</header></div><div class="wrap"><div class="abody"><div><div class="prose">
+<p class="lede">{why}</p>
+<p>عشان كده العنوان مكتوب «الدولار بكام النهاردة» والرقم جنبه تاريخه: السعر اللي فوق هو آخر
+سعر رسمي معلن، ولو النهاردة يوم أجازة أو البنك لسه مابعتش تحديث، فالرقم بيفضل بتاع آخر يوم
+عمل. صفحة بتقول «النهاردة» على رقم عمره تلات أيام بتعلّم القارئ ما يثقش فيها.</p>
+<h4>الأرقام</h4>
+<div class="figures"><div class="row"><span class="k">شراء</span><span class="v">{d['buy']} جنيه</span></div>
+<div class="row"><span class="k">بيع</span><span class="v">{d['sell']} جنيه</span></div>
+<div class="row"><span class="k">تاريخ البنك</span><span class="v">{human(d['date'])}</span></div>
+<div class="row"><span class="k">قراءة الصفحة</span><span class="v">{stamp(now)}</span></div></div>
+<h4>المصدر والطريقة</h4>
+<p>الرقم من <a href="{CBE_URL}" rel="noopener nofollow" target="_blank">جدول أسعار الصرف
+على موقع البنك المركزي المصري</a>، والصفحة بتقرا الجدول كل ساعة وبتنشر تاريخ آخر تحديث
+المكتوب عليه. لو الجدول مارجعش، الصفحة بتقول إنها مش قادرة تقرا بدل ما تعرض رقم قديم
+على إنه النهاردة.</p>
+<p>سعر البنك المركزي هو السعر الرسمي المعلن، مش بالضرورة السعر اللي هتلاقيه في صرافة أو
+بنك بعينه، والفرق بيبان أكتر في الأيام اللي مفيش فيها تحديث.</p>
+</div></div><aside class="aside"><div class="sticky"><div class="blk"><div class="figures">
+<div class="row"><span class="k">الدولار شراء</span><span class="v">{d['buy']}</span></div>
+<div class="row"><span class="k">الدولار بيع</span><span class="v">{d['sell']}</span></div>
+<div class="row"><span class="k">تاريخ البنك</span><span class="v">{human(d['date'])}</span></div>
+<div class="row"><span class="k">قراءة الصفحة</span><span class="v">{stamp(now)}</span></div>
+</div></div><div class="blk"><h3>صفحات قريبة</h3><ul class="more">
+<li><a href="../akhbar-misr-al-yom/index.html">أخبار مصر اليوم<span class="s">مصر</span></a></li>
+<li><a href="../qism/money/index.html">كل صفحات الاقتصاد<span class="s">اقتصاد</span></a></li>
+</ul></div></div></aside></div></div>'''
+    link_hub('al-dollar-bkam-al-yom', 'money',
+             'الدولار بكام النهاردة — آخر رقم رسمي بتاريخ ' + human(d['date']),
+             human(now) + ' · ' + stamp(now))
+    return write_page('al-dollar-bkam-al-yom',
+                      'الدولار بكام النهاردة — سعر البنك المركزي بتاريخ آخر تحديث',
+                      'سعر الدولار الرسمي شراء وبيع من البنك المركزي المصري، بتاريخ آخر تحديث '
+                      'معلن، مع وقت قراءة الصفحة.', main_html, now), 1
+
 
 def main():
     only = None
@@ -367,6 +542,12 @@ def main():
         built.append((p, n))
     if only in (None, 'al-ahly-heylab-emta'):
         p, n = build_ahly(now)
+        built.append((p, n))
+    if only in (None, 'al-taqs-fi-al-qahira'):
+        p, n = build_weather(now)
+        built.append((p, n))
+    if only in (None, 'al-dollar-bkam-al-yom'):
+        p, n = build_dollar(now)
         built.append((p, n))
     for p, n in built:
         print('%s -> %s (%d items)' % (p.parent.name, p, n))
