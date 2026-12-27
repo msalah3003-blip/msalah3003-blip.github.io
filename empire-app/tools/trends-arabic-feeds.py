@@ -38,6 +38,19 @@ FEEDS = [
     # and france24-ar (24 items, newest 10 h). The rest are in the dead list below.
     ("aawsat", "https://aawsat.com/feed"),
     ("france24-ar", "https://www.france24.com/ar/rss"),
+    # main, 27 Dec 21:30: add at least two sources for the animal blog and measure after a week.
+    # Measured 27 Dec 23:29-23:31 EET with this file's own fetch(), newest item age included, because
+    # a feed that answers 200 with month-old stories adds a source and no news:
+    #   cnn-ar-health  20 items, newest 8.9 h   -> added
+    #   dw-ar-sci      11 items, newest 54 h    -> refused, older than the 48 h window
+    #   cnn-ar-sci     20 items, newest 81 days -> refused
+    #   cnn-tech       20 items, newest 4 years -> refused
+    #   dw-ar-env 0 items; aljazeera science / skynews / youm7 / masrawy / aljadeed / nabd: 0 or dead
+    #   alarabiya, independent-ar, dostor, albawaba: 403 to a plain client
+    # One source verified fresh, not two. The animal blog's real gap is that the wires carry no
+    # animal story at all: 238 items on 27 Dec, zero animal headlines, and all five keyword hits
+    # were false (الأسد = Assad, جملة, دبابات, طائرات). Recorded on #1345 with the numbers.
+    ("cnn-ar-health", "https://arabic.cnn.com/api/v1/rss/health/rss.xml"),
 ]
 
 # Tried and not usable on 26 Dec (recorded so nobody re-tests them blindly):
@@ -84,7 +97,13 @@ def fetch(name, url, now):
         out["error"] = "%s: %s" % (type(e).__name__, str(e)[:80])
         return out
     rows = []
-    for block in re.findall(r"(?is)<item>(.*?)</item>", raw):
+    # 27 Dec 23:29: DW's Arabic science wire is RSS 1.0 (RDF), whose items carry an
+    # rdf:about attribute - <item> matched nothing and the feed read as empty while it answered
+    # 200 with twelve stories. The tag now tolerates attributes, which every other feed here
+    # also benefits from and none can be hurt by.
+    # \b after item matters: RSS 1.0 wraps its items in an <items> container, and without the
+    # boundary the container matched first and its own channel title ("DW") became item one.
+    for block in re.findall(r"(?is)<item\b[^>]*>(.*?)</item>", raw):
         def pick(tag):
             m = re.search(r"(?is)<%s[^>]*>(.*?)</%s>" % (tag, tag), block)
             if not m:
