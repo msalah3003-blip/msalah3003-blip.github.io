@@ -60,6 +60,18 @@ def when(iso):
         return ""
 
 
+# 2026-12-27 (main 16:11): this property publishes news, not retail listings. Five pages in the
+# sitemap were shop items - a Nike shoe at $120, Half-Life 2 at $2, a Playstation Christmas
+# ornament, Star Wars Outlaws, a CAT Footwear sale - each a headline with a price and no source,
+# sitting inside an Arabic news site and telling Google they are part of it. A price in the
+# headline is the sharpest signal that a row is a listing rather than a story, so a row like that
+# is never published, and any page already written for one is taken down.
+DEAL_PRICE = re.compile(r"(\d+(?:[.,]\d+)?\s?(?:دولار|جنيه|ريال|درهم|يورو)|\$\s?\d+|\d+\s?€)", re.I)
+
+
+def is_deal(title):
+    return bool(DEAL_PRICE.search(title or ""))
+
 def page_html(it, brief, index_rows):
     title = (it.get("title_ar") or "").strip()
     quote = (it.get("quote") or "").strip()
@@ -88,6 +100,11 @@ def page_html(it, brief, index_rows):
         body.append('<blockquote><p>%s</p><footer>المصدر: <a href="%s" rel="nofollow noopener" '
                     'target="_blank">%s</a></footer></blockquote>'
                     % (esc(quote), esc(src), esc(re.sub(r"^https?://(www\.)?", "", src)[:60])))
+    # main 17:00 (27 Dec): a card whose body would be nothing but its own headline is a stored
+    # guess, not a story. Measured on the live section: 43 cards carried no summary and no source.
+    # The flag is taken here, before the fallback puts the title in the body, so the rule reads the
+    # real content rather than the page it becomes.
+    thin_card = not body
     if not body:
         body.append("<p>%s</p>" % esc(title))
     labels = []
@@ -172,12 +189,10 @@ def page_html(it, brief, index_rows):
        esc(title), esc(alt), label_html, (esc(pubs) + " · ") if pubs else "",
        (esc(str(outlets)) + " مصدر · ") if outlets else "", esc(field),
        "\n".join(body), read_more, more)
-    if not has_article:
-        # 2026-12-27 (main 15:12): a card with no article behind it is a headline and no text.
-        # Google knows 22 of 3729 pages here; handing it 87 thin ones spends crawl attention for
-        # nothing. noindex,follow keeps it reachable for people and out of the index, and the
-        # sitemap writer already skips any page whose robots starts with noindex. When the card
-        # gets its article this flips back on the next run, with no list to maintain.
+    if thin_card:
+        # 2026-12-27 (main 17:00): a card with no summary and no source is a stored guess. It stays
+        # reachable at 200 and leaves the index. A card that gains a brief flips back on the next
+        # run with no list to maintain, and the section sitemap skips noindex pages.
         out = out.replace(
             '<meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1">',
             '<meta name="robots" content="noindex,follow,max-image-preview:large">')
@@ -287,6 +302,28 @@ def main():
         briefs = {str(x.get("topic_id")): x for x in (b.get("briefs") or b.get("items") or [])}
     except Exception:
         pass
+    # A deal row that has left the feed still has its page on disk, and the loop below only walks
+    # the feed. So sweep the output directory once: any page whose own headline carries a price is
+    # a listing and goes, whether or not its row is still being fed.
+    _pruned = 0
+    if os.path.isdir(OUTDIR):
+        for _name in sorted(os.listdir(OUTDIR)):
+            _p = os.path.join(OUTDIR, _name, "index.html")
+            if not os.path.isfile(_p):
+                continue
+            try:
+                _h = open(_p, encoding="utf-8").read()
+            except Exception:
+                continue
+            _t = re.search(r"<h1[^>]*>(.*?)</h1>", _h, re.S)
+            _title = re.sub(r"<[^>]+>", "", _t.group(1)).strip() if _t else ""
+            if is_deal(_title):
+                import shutil
+                shutil.rmtree(os.path.join(OUTDIR, _name), ignore_errors=True)
+                _pruned += 1
+                print("trends-pages: pruned retail listing page %s" % _name)
+    if _pruned:
+        print("trends-pages: %d retail listing pages pruned" % _pruned)
     rows, made, skipped, queued = [], 0, 0, 0
     for it in feed.get("items") or []:
         fr = it.get("freshness")
@@ -311,6 +348,14 @@ def main():
             continue
         if len(rows) >= LIMIT:
             break
+        if is_deal(it.get("title_ar")):
+            queued += 1
+            _deal_dir = os.path.join(OUTDIR, slugify(it))
+            if os.path.isdir(_deal_dir):
+                import shutil
+                shutil.rmtree(_deal_dir, ignore_errors=True)
+                print("trends-pages: removed retail listing page %s" % slugify(it))
+            continue
         slug = slugify(it)
         d = os.path.join(OUTDIR, slug)
         rows.append({"slug": slug, "title": it.get("title_ar"), "when": when(it.get("published_at"))})
@@ -379,3 +424,4 @@ if __name__ == "__main__":
     if "--backfill" in sys.argv:
         sys.exit(backfill())
     sys.exit(main())
+
