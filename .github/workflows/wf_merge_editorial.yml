@@ -1,0 +1,134 @@
+# 2026-12-27 (A-14, main 13:42): the trend feed becomes buildable records.
+#
+# gen.py builds from ala-ras-build/editorial/*.json, not from content.json - the merge I shipped at
+# 13:44 appended four articles to content.json and the build published none of them (commit
+# e8b1321f: 157 files, zero trend pages). This writes one editorial record per feed article, in the
+# shape gen.py reads, and skips anything whose slug, canonical or source url is already there.
+# Idempotent: a second run writes nothing.
+name: merge trend editorial
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+  actions: write
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  merge:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+      - name: Write editorial records from the feed
+        run: |
+          python3 - <<'PY'
+          import json
+          import pathlib
+          import re
+
+          ED = pathlib.Path('ala-ras-build/editorial')
+          FEED = pathlib.Path('data/trends/articles.json')
+          FIELD = {
+              'اقتصاد': 'money', 'تقنية': 'tech', 'سياسة': 'politics', 'رياضة': 'sport', 'صحة': 'health',
+              'علوم': 'science', 'تعليم': 'education', 'تاريخ': 'history', 'فن': 'culture',
+              'ثقافة': 'culture', 'ترفيه': 'entertainment', 'سيارات': 'cars', 'هندسة': 'engineering',
+              'فضاء': 'space', 'بيت': 'home', 'أطفال': 'kids', 'غموض': 'mystery', 'ذكاء اصطناعي': 'ai',
+          }
+          MONTHS = ['يناير', 'فبراير', 'مارس', 'أبريل', 'مايو', 'يونيو', 'يوليو', 'أغسطس', 'سبتمبر',
+                    'أكتوبر', 'نوفمبر', 'ديسمبر']
+
+
+          def human(iso):
+              m = re.match(r'(\d{4})-(\d{2})-(\d{2})', iso or '')
+              if not m:
+                  return ''
+              y, mo, d = m.groups()
+              return '%d %s %s' % (int(d), MONTHS[int(mo) - 1], y)
+
+
+          def known():
+              slugs, urls = set(), set()
+              for f in sorted(ED.glob('*.json')):
+                  try:
+                      rec = json.loads(f.read_text(encoding='utf-8'))
+                  except Exception:
+                      continue
+                  for one in (rec if isinstance(rec, list) else [rec]):
+                      if not isinstance(one, dict):
+                          continue
+                      slugs.add(one.get('slug'))
+                      for u in (one.get('canonical'), one.get('source_url'), (one.get('langs', {}) or {}).get('ar', {}).get('canonical')):
+                          if u:
+                              urls.add(u)
+                      for src in ((one.get('langs', {}) or {}).get('ar', {}) or {}).get('sources', []) or []:
+                          if isinstance(src, dict) and src.get('url'):
+                              urls.add(src['url'])
+              return slugs, urls
+
+
+          slugs, urls = known()
+          feed = json.loads(FEED.read_text(encoding='utf-8'))
+          added = 0
+          for a in feed.get('articles') or []:
+              slug = a.get('slug') or ''
+              if not slug or slug in slugs:
+                  continue
+              if a.get('canonical') and a['canonical'] in urls:
+                  continue
+              if a.get('source_url') and a['source_url'] in urls:
+                  continue
+              ar = {
+                  'title': a.get('title') or '',
+                  'dek': a.get('dek') or '',
+                  'body': a.get('paras') or [],
+                  'sources': [{'url': a.get('source_url') or a.get('canonical') or '',
+                               'title': a.get('quote_source') or a.get('byline') or ''}],
+                  'quote': ({'text': a['quote'], 'source': a.get('quote_source') or ''} if a.get('quote') else {}),
+                  'angle': '',
+                  'context': [],
+                  'numbers': [],
+              }
+              rec = {
+                  'slug': slug,
+                  'title': a.get('title') or '',
+                  'title_hash': '',
+                  'field': FIELD.get(a.get('section') or '', 'money'),
+                  'score': 0,
+                  'published_at': a.get('published') or '',
+                  'published_human': human(a.get('published') or ''),
+                  'sensitive': bool(a.get('sensitive')),
+                  'image': a.get('image') or '',
+                  'langs': {'ar': ar},
+              }
+              out = ED / (slug[:80].replace('/', '-') + '.json')
+              if out.exists():
+                  continue
+              out.write_text(json.dumps(rec, ensure_ascii=False, indent=1) + '\n', encoding='utf-8')
+              added += 1
+              print('  +', slug[:50])
+          print('editorial records written: %d (feed had %d)' % (added, len(feed.get('articles') or [])))
+
+          PY
+      - name: Commit and push
+        run: |
+          set -euo pipefail
+          git config user.name "agent-01MAVAQEGFY027E91946DHW2GY"
+          git config user.email "agent-01MAVAQEGFY027E91946DHW2GY@instinct.local"
+          git add ala-ras-build/editorial
+          if git diff --cached --quiet; then echo "nothing to commit"; exit 0; fi
+          git commit -q -m "ala-ras: سجل editorial لكل مقال ترند — البناء بيقرا من هنا مش من content.json (main 27/12)" -m "Agent: agent-01MAVAQEGFY027E91946DHW2GY"
+          for i in 1 2 3 4 5 6; do
+            git fetch -q origin main
+            git rebase --autostash -q origin/main || { git rebase --abort || true; sleep 6; continue; }
+            if git push origin HEAD:main; then echo "pushed on attempt $i"; exit 0; fi
+            sleep 10
+          done
+          echo "::error::could not push"; exit 1
+      - name: Build the property
+        run: |
+          sleep 5
+          curl -sS -X POST -H "Authorization: Bearer ${{ secrets.GITHUB_TOKEN }}" -H "Accept: application/vnd.github+json" \
+            "https://api.github.com/repos/${{ github.repository }}/actions/workflows/ala-ras-kol-daqiqa.yml/dispatches" \
+            -d '{"ref":"main"}' -w "\nbuild dispatch %{http_code}\n"
