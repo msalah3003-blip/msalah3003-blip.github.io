@@ -22,6 +22,37 @@ UNPUBLISHED = ('ala-ras-build/', '.github/', 'android/', 'ai-sehha/_src/', 'empi
                'node_modules/', '_site/')
 
 
+# 2026-12-27 (main): three paths stay off the map on purpose, and only the map changes -
+# the pages keep serving 200 and keep their canonical.
+#   /simple-explainers/     retired into /sharh-bebasata/ (noindex + banner on its pages)
+#   /market/disclosure/     kept live, out of the map
+#   /market/en/disclosure/  kept live, out of the map
+EXCLUDE_MAP = frozenset((
+    # The hub page and the pages that only serve it. The articles under it are real
+    # content and stay in the map: noindex on a page does not inherit to its children,
+    # and neither does a sitemap exclusion. Every entry is an exact path, never a
+    # prefix - a prefix removes the whole tree under it.
+    '/simple-explainers',
+    '/simple-explainers/about.html',
+    '/simple-explainers/archive.html',
+    '/simple-explainers/disclaimer.html',
+    '/simple-explainers/privacy.html',
+    '/simple-explainers/start-here.html',
+    '/simple-explainers/en',
+    # Kept live, out of the map only. Each holds a single index.html, so an exact path
+    # covers the whole page - nothing sits under them.
+    '/market/disclosure',
+    '/market/en/disclosure',
+))
+
+
+def excluded(rest):
+    return rest.rstrip('/') in EXCLUDE_MAP
+
+
+
+
+
 def dead_paths():
     if not DEAD_FILE.exists():
         return set()
@@ -59,7 +90,7 @@ def keep(url, dead):
         return False
     if any(rest.startswith('/' + p) for p in UNPUBLISHED):
         return False
-    if rest in dead:
+    if rest in dead or excluded(rest):
         return False
     return True
 
