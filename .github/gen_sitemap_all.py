@@ -186,6 +186,20 @@ def main():
             return u
     urls = {norm(u) for u in urls}
     before = len(urls)
+
+    # 2026-12-27 21:40 (A-03, coordination#1396, main's decision): the local-file read above only
+    # sees pages whose file is in THIS tree. Four /future-world/ video pages are generated in their
+    # own repo, carry <meta name="robots" content="noindex">, and still reached the map because a
+    # section sitemap lists them and this script merges section sitemaps. Reading them live was
+    # rejected: a full 3481-url crawl per deploy got this IP 429-limited by Pages for over five
+    # minutes (measured 27 Dec 21:25). So the exception is written out by name, and a named list is
+    # meant to shrink - delete an entry the day its page stops saying noindex.
+    NOINDEX_EXTRA = (
+        'https://msalah3003-blip.github.io/future-world/2jqX94D7hfQ.html',
+        'https://msalah3003-blip.github.io/future-world/MEGJLq3mmRg.html',
+        'https://msalah3003-blip.github.io/future-world/UWb0ZFGPzoo.html',
+        'https://msalah3003-blip.github.io/future-world/fw_6q3hWb6QC0o.html',
+    )
     def is_page(u):
         if not u.startswith('https://msalah3003-blip.github.io'):
             return False
@@ -199,7 +213,7 @@ def main():
         last = path.rstrip('/').rsplit('/', 1)[-1]
         if '.' in last and not last.lower().endswith(('.html', '.htm')):
             return False
-        return path not in noindex_paths
+        return path not in noindex_paths and u not in NOINDEX_EXTRA
 
     # 2026-12-27 (main): ØµÙØ­Ø© Ø­ÙÙÙÙØ© Ø§ÙØ¬ÙÙÙØ±ÙØªÙØ± ÙÙØ§ÙØ´ Ø¨ÙØ¬ÙØ¨ÙØ§Ø ÙØ£Ù Ø¥Ø¹Ø§Ø¯Ø© Ø¨ÙØ§Ø¡ ÙØ§ÙØª Ø¨ØªØ´ÙÙÙØ§
     # ÙÙ Ø§ÙØ®Ø±ÙØ·Ø© ÙÙ ØºÙØ± ÙØ§ Ø­Ø¯ ÙØ§Ø®Ø¯ Ø¨Ø§ÙÙ. ÙØ«Ø¨ÙØªØ© ÙÙØ§.
