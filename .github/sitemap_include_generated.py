@@ -31,6 +31,35 @@ def is_noindex(p):
         return False
 
 
+SKIP_NAMES = {'404.html', 'all-pages.html'}
+SKIP_PREFIX = ('.github/', 'ala-ras-build/')
+
+
+def staged_pages(site):
+    """Every indexable page that exists in the staged tree, whether the tree's own map knows it.
+
+    main, 2026-12-27 06:48: a page that exists and is not in the sitemap until the next daily
+    rebuild is the same defect as a page missing from /all-urls.html, in a different file. The
+    publish step unions the staged tree into the index; it does the same for the map now, and
+    sitemap-daily.yml stays as the reconciliation.
+    """
+    urls = set()
+    for p in site.rglob('*.html'):
+        rel = p.relative_to(site).as_posix()
+        if rel.startswith(SKIP_PREFIX) or p.name in SKIP_NAMES:
+            continue
+        if p.name == 'index.html':
+            u = fin.HOST + '/' + (rel[:-len('index.html')] if rel != 'index.html' else '')
+        else:
+            u = fin.HOST + '/' + rel
+        if not u.endswith('/') and not u.endswith('.html'):
+            continue
+        if is_noindex(p):
+            continue
+        urls.add(u)
+    return urls
+
+
 def generated(site):
     urls = set()
     for p in site.rglob('*.html'):
@@ -48,7 +77,8 @@ def main():
     urls = set(LOC.findall(main_map.read_text(encoding='utf-8'))) if main_map.exists() else set()
     before = len(urls)
     extra = generated(site)
-    urls = fin.finalize(urls | extra)
+    staged = staged_pages(site) - urls
+    urls = fin.finalize(urls | extra | staged)
     fin.write_xml(urls, main_map)
     (site / 'sitemap.xml').write_text(main_map.read_text(encoding='utf-8'), encoding='utf-8')
     (site / 'sitemap_index.xml').write_text(
@@ -56,8 +86,9 @@ def main():
         '<sitemapindex xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
         '  <sitemap><loc>%s/sitemap-all.xml</loc></sitemap>\n'
         '</sitemapindex>\n' % fin.HOST, encoding='utf-8')
-    print('sitemap: %d locs in -> %d written (+%d generated pages), sitemap.xml copied, '
-          'sitemap_index.xml points at sitemap-all.xml' % (before, len(urls), len(extra)))
+    print('sitemap: %d locs in -> %d written (+%d generated pages, +%d staged pages the map had '
+          'not caught yet), sitemap.xml copied, sitemap_index.xml points at sitemap-all.xml'
+          % (before, len(urls), len(extra), len(staged)))
 
 
 if __name__ == '__main__':

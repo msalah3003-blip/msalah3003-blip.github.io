@@ -1513,6 +1513,10 @@ def gate_record(rec, queue):
             rec["_update_blocked"] = _why
     publishable = [c for c, bad in langs_out.items() if not bad]
     if "ar" not in publishable:
+        # 2026-12-27 06:48 (A-14): اقرا langs_out كمان، مش problems بس. problems بتقول
+        # «no_arabic_page» وده عنوان عام؛ السبب الحقيقي في langs_out["ar"]، زي
+        # translation_not_declared (الـtranslation_of لازم يبقى على مستوى langs.ar مش جوّه
+        # quote). ضيّعت خمس محاولات نشر النهاردة وأنا بقرا problems لوحدها.
         problems.append("no_arabic_page")
     return problems, langs_out
 
