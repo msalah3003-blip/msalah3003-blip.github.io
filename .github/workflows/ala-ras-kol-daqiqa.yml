@@ -203,20 +203,47 @@ jobs:
             echo "nothing to commit"
           else
             git commit -m "ala-ras-kol-daqiqa: publish $(date -u +%FT%TZ)"
+            # 2026-12-27 21:34: أول rebase بيتعارض بيسيب الريبو في نص rebase، فالمحاولتين اللي
+            # بعده بيفشلوا بـ"already a rebase-merge directory"، والحلقة تخلص والخطوة ترجع صفر —
+            # الـrun يبقى أخضر والصفحة ما اتدفعتش. حصل فعلًا في run 52145527390. التنظيف بين
+            # المحاولات، وفشل حقيقي لو التلاتة فشلت، هو اللي يمنع «نجاح» من غير نشر.
+            pushed=0
             for i in 1 2 3; do
+              git rebase --abort 2>/dev/null || true
               if git fetch origin main && git rebase origin/main && git push origin HEAD:main; then
+                pushed=1
                 break
               fi
+              git rebase --abort 2>/dev/null || true
               sleep 5
             done
+            if [ "$pushed" != "1" ]; then
+              echo "::error title=ala-ras-kol-daqiqa::الكوميت ما اتدفعش بعد ٣ محاولات — الصفحات مش هتظهر للناس"
+              exit 1
+            fi
           fi
 
       - name: Verify the served pages return 200 (proof, not a green run)
         run: |
           set -e
           BASE="https://msalah3003-blip.github.io/ala-ras-kol-daqiqa"
-          slugs=$(git diff --name-only HEAD~1 HEAD -- ala-ras-build/editorial 2>/dev/null | sed -n 's#ala-ras-build/editorial/\(.*\)\.json#\1#p' | grep -v '^_' || true)
-          if [ -z "$slugs" ]; then echo "مفيش سجلات جديدة في الكوميت ده"; exit 0; fi
+          # 2026-12-27 21:34: الخطوة دي كانت بتقرا الـslug من فرق الـeditorial في آخر كوميت،
+          # والكوميت اللي بيكتبه الـworkflow نفسه بيلمس مجلد الـproperty بس — فكانت تطبع «مفيش
+          # سجلات جديدة» وتخرج صفر كل مرة، والـrun يبقى أخضر من غير أي إثبات على صفحة. المصدر
+          # الصح هو مخرج البناء نفسه: قائمة published[] اللي gen.py status بيكتبها.
+          # /tmp/status.out اتكتب في خطوة «Fail when a record was rejected» فوق، في نفس الـjob،
+          # فمش محتاجين نشغّل الحالة تاني. لو مش موجود أو مش مقروء، بنرجّع لفرق الـeditorial،
+          # ولو الاتنين فاضيين بنقولها تحذير ونخرج صفر — الخطوة ما تفشّلش بناءً سليم.
+          status_file=/tmp/status.out
+          if [ ! -s "$status_file" ]; then
+            python3 ala-ras-build/gen.py status --feed data/trends/latest.json --outdir ala-ras-kol-daqiqa > "$status_file" 2>&1 || true
+          fi
+          slugs=$(python3 -c "import json;raw=open('/tmp/status.out',encoding='utf-8',errors='replace').read();i=raw.find('{');d=json.JSONDecoder().raw_decode(raw[i:])[0] if i>=0 else {};print(' '.join(d.get('published') or []))" 2>/dev/null || echo "")
+          if [ -z "$slugs" ]; then
+            slugs=$(git diff --name-only HEAD~1 HEAD -- ala-ras-build/editorial 2>/dev/null | sed -n 's#ala-ras-build/editorial/\(.*\)\.json#\1#p' | grep -v '^_' || true)
+            [ -n "$slugs" ] && echo "مخرج الحالة مقروءش — راجع على slugs من فرق الـeditorial بدلًا منه"
+          fi
+          if [ -z "$slugs" ]; then echo "::warning title=ala-ras-kol-daqiqa::مفيش slugs من مخرج البناء ولا من فرق الـeditorial — مفيش إثبات ممكن في الـrun ده"; exit 0; fi
           echo "هتأكد على: $slugs"
           fail=0
           for s in $slugs; do
