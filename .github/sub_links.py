@@ -22,6 +22,8 @@ ALIASES = {
     "alqeedah-cm": "AlAqeedahBilDalil",
 }
 bad = 0
+# المسارات اللي مالهاش قناة: لازم توجّه لصفحة اختيار القناة.
+SECTION_ROUTES = {"ala-ras-kol-daqiqa", "shop", "petro", "market", "dawak", "namazij"}
 if not os.path.isdir(base):
     print("::warning::go/sub missing")
     sys.exit(0)
@@ -39,6 +41,17 @@ for d in sorted(os.listdir(base)):
         continue
     links = set(m.group(1) for m in re.finditer(r"youtube\.com/@([A-Za-z0-9_]+)", t))
     if not links:
+        # 2026-12-27 (A-14, coordination#1269): a section route has no channel and sends the
+        # reader to the chooser at /go/sub/. That redirect is the whole page - if it goes away the
+        # page is a dead end again, and the failure is silent. So it is checked, not assumed.
+        CHOOSER = "location.replace('/go/sub/')"
+        if CHOOSER in t:
+            print("ok go/sub/%s -> chooser (مسار قسم)" % d)
+            continue
+        if d in SECTION_ROUTES:
+            print("::error::go/sub/%s: مسار قسم ومش بيوجّه لصفحة الاختيار (%s)" % (d, CHOOSER))
+            bad = 1
+            continue
         if "-" in d:
             print("skip go/sub/%s (صفحة خاصية مش قناة، مفيهاش لينك يوتيوب)" % d)
         else:
