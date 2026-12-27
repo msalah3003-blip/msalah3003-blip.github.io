@@ -1514,6 +1514,21 @@ def enrich(payload):
     # A row held under the floor is recorded rather than dropped silently: a story that is ready, fresh
     # and has a property but no property good enough is a routing fact worth seeing, not a row to hide.
     # Each shown row gets its brief, from its own source, with a hard timeout and no way to raise.
+    def brief_accepts(b, row):
+        """Two shapes, two bars.
+
+        Analysis needs numbers: an analysis without numbers is an opinion, and we do not publish
+        opinions. Breaking needs a fact and a source: 1,200-1,800 characters about something that
+        happened, carried by two outlets, with two sentences that can be quoted verbatim. Holding a
+        breaking row to the numbers bar is why nine of twenty eligible rows sat unbriefed.
+        """
+        if len(b.get("numbers") or []) >= BRIEF_MIN_NUMBERS:
+            return True, "analysis"
+        quotes = [f for f in (b.get("facts") or []) if len(str(f).split()) >= 6]
+        if (row.get("outlet_count") or 0) >= 2 and len(quotes) >= 2:
+            return True, "breaking"
+        return False, "thin"
+
     dropped_no_brief = []
     kept_rows = []
     for row in shortlist:
@@ -1530,10 +1545,13 @@ def enrich(payload):
                     b2["alternate_of"] = url
                     b = b2
                     break
-        if len(b.get("numbers") or []) < BRIEF_MIN_NUMBERS:
+        _ok, _shape = brief_accepts(b, row)
+        if not _ok:
             dropped_no_brief.append({"title_ar": row.get("title_ar"),
-                                     "reason": b.get("error") or ("%d numbers" % len(b.get("numbers") or []))})
+                                     "reason": b.get("error") or ("%d numbers, %d outlets" % (
+                                         len(b.get("numbers") or []), row.get("outlet_count") or 0))})
             continue
+        b["shape"] = _shape
         # The line that says why this row is on the list at all: how many outlets carried it, how old
         # it is, and the property it fits with its score. Every part is a fact the feed already holds -
         # it is a placement line, not an editorial angle, and it is labelled as one.
@@ -1570,7 +1588,10 @@ def enrich(payload):
                     b2["alternate_of"] = url
                     b = b2
                     break
-        return row, (b if len(b.get("numbers") or []) >= BRIEF_MIN_NUMBERS else None)
+        _ok, _shape = brief_accepts(b, row)
+        if _ok:
+            b["shape"] = _shape
+        return row, (b if _ok else None)
 
     briefed_extra = 0
     brief_no_url = 0
@@ -1761,6 +1782,8 @@ def enrich(payload):
                       "brief_max": BRIEF_MAX, "briefs_extra": briefed_extra,
                       "briefs_missing": len(brief_queue) - briefed_extra,
                       "brief_no_url": brief_no_url, "brief_thin": brief_thin,
+                      "briefs_breaking": sum(1 for i in items
+                                             if (i.get("brief") or {}).get("shape") == "breaking"),
                       "briefs_shortlist": sum(1 for r in shortlist if (r.get("brief") or {}).get("facts")),
                       "brief_errors": sum(1 for r in shortlist if (r.get("brief") or {}).get("error")),
                       "with_topic_link": sum(1 for r in shortlist if r.get("topic_prev")),
