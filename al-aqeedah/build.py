@@ -87,7 +87,7 @@ def head(title, desc, canonical, jsonld, extra_css=""):
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Reem+Kufi:wght@400;500;600;700&family=IBM+Plex+Sans+Arabic:wght@300;400;500;600&family=Amiri:wght@400;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/design.css?v=14">
+<link rel="stylesheet" href="assets/design.css?v=15">
 {MONETAG_HEAD}
 <link rel="icon" href="/assets/brand/favicon-32.png" sizes="32x32" type="image/png">
 <link rel="apple-touch-icon" href="/assets/brand/favicon-180.png">
@@ -198,6 +198,8 @@ ARTICLES = [
          blog=BLOG, blog_label="مقال المدونة: مدونة ثِقة — الشرح الكامل"),
 ]
 
+# كل حلقات القناة. الترتيب هنا هو ترتيب الترقيم في صفحة كل مسألة (v1..v13.jpg)،
+# فالحلقات السبعة الأولى ما تتزحزحش: صفحات المسائل بتشاور على أرقامها.
 VIDEOS = [
     ("4fjIcyzvnqU", "شروط «لا إله إلا الله» — خمسة شروط بالدليل"),
     ("BBCCwWT1b1Y", "إيه معنى لكم دينكم ولي دين؟ | سورة الكافرون"),
@@ -206,7 +208,36 @@ VIDEOS = [
     ("z6jUXR5Orf0", "سورة الأعلى: الآيات ١-٥"),
     ("7vOUfJVetDM", "معنى «لا إله إلا الله» — نفي وإثبات، بالدليل من القرآن"),
     ("I10WAx4ks8I", "حق الله على العباد | حديث معاذ بن جبل | العقيدة بالدليل"),
+    ("MXdWcKRFG_g", "الإبل: ربنا قال «انظروا»… مش «آمنوا»"),
+    ("4pqfyK6eW08", "العنكبوت: بيته أوهن بيت، وهو نفسه فخّه"),
+    ("DroDGzQ2fk0", "النملة: جملة واحدة… والنبي ضحك"),
+    ("Fc3NZMkzApM", "الهدهد: طير صغير جاب خبر إمبراطورية"),
+    ("H1wS31SIeTk", "الحديد اللي في دمك جاي من نجم انفجر قبل ما الأرض تتكوّن"),
+    ("zEXIoyZQWv8", "سورة تعدل ثلث القرآن: أربع آيات قال النبي عنها كده"),
 ]
+
+# الحلقات مرتبة بالموضوع على صفحة القناة، وكل حلقة جنبها الصفحة اللي بتشرحها لو موجودة.
+VIDEO_TOPICS = [
+    ("التوحيد: لا إله إلا الله",
+     "المسألة اللي عليها مدار الدين: معناها، وشروطها، وحق الله على العباد — كل واحدة بدليلها.",
+     ["4fjIcyzvnqU", "7vOUfJVetDM", "I10WAx4ks8I"]),
+    ("تفسير سور قصيرة",
+     "آية آية: إيه اللي بتقوله السورة، وليه ابتدت بالشكل ده.",
+     ["z6jUXR5Orf0", "1AGtxXrE94w", "8SaqtikdXu8", "BBCCwWT1b1Y", "zEXIoyZQWv8"]),
+    ("آيات في الكون والحيوان",
+     "الآيات اللي بتوجّه النظر للخلق نفسه: الإبل، والنملة، والهدهد، والعنكبوت، والحديد اللي في الدم.",
+     ["MXdWcKRFG_g", "DroDGzQ2fk0", "Fc3NZMkzApM", "4pqfyK6eW08", "H1wS31SIeTk"]),
+]
+VIDEO_PAGE = {
+    "4fjIcyzvnqU": "shurut-la-ilaha-illa-allah.html",
+    "7vOUfJVetDM": "mana-la-ilaha-illa-allah.html",
+    "I10WAx4ks8I": "haq-allah-ala-ibad.html",
+    "z6jUXR5Orf0": "ala-1-5.html",
+    "1AGtxXrE94w": "altariq.html",
+    "8SaqtikdXu8": "ghashiyeh-17-20.html",
+    "BBCCwWT1b1Y": "lakum-dinikum.html",
+    "MXdWcKRFG_g": "ghashiyeh-17-20.html",
+}
 
 BLOG_CARDS = [
     ("https://thiqa-oneworld.blogspot.com/2026/12/blog-post.html", "أركان الإيمان",
@@ -408,13 +439,28 @@ def index_page():
  </div>
 </article>"""
 
+    VTITLES = dict(VIDEOS)
+    VINDEX = {v[0]: i for i, v in enumerate(VIDEOS, 1)}
     vcards = ""
-    for i, (vid, title) in enumerate(VIDEOS, 1):
-        vcards += f"""<a class="vcard rv d{min(i,6)}" href="https://www.youtube.com/watch?v={vid}" target="_blank" rel="noopener">
- <span class="thumb"><img src="assets/photos/v{i}.jpg" alt="غلاف حلقة: {html.escape(title)}" loading="lazy" decoding="async" width="480" height="360">
-  <span class="play"><i>{PLAY_SVG}</i></span></span>
- <span class="cap"><span>{i:02d}</span>{html.escape(title)}</span>
-</a>"""
+    for gtitle, gdesc, gids in VIDEO_TOPICS:
+        inner = ""
+        for n, vid in enumerate(gids, 1):
+            title = VTITLES[vid]
+            page = VIDEO_PAGE.get(vid)
+            plink = (f'\n   <a class="vpage" href="{page}">الصفحة اللي بتشرحها ←</a>') if page else ""
+            inner += f"""
+   <div class="vcard rv d{min(n,6)}">
+    <a class="thumb" href="https://www.youtube.com/watch?v={vid}" target="_blank" rel="noopener"><img src="assets/photos/v{VINDEX[vid]}.jpg" alt="غلاف حلقة: {html.escape(title)}" loading="lazy" decoding="async" width="480" height="360">
+     <span class="play"><i>{PLAY_SVG}</i></span></a>
+    <span class="cap"><span>{n:02d}</span>{html.escape(title)}</span>{plink}
+   </div>"""
+        vcards += f"""
+ <div class="vgroup">
+  <h3 class="vgroup-h">{html.escape(gtitle)}</h3>
+  <p class="vgroup-p">{html.escape(gdesc)}</p>
+  <div class="vgrid">{inner}
+  </div>
+ </div>"""
 
     bcards = ""
     for href, tag, title, desc in BLOG_CARDS:
@@ -438,6 +484,12 @@ def index_page():
         {"@context": "https://schema.org", "@type": "CollectionPage", "name": SITE + " — مسائل العقيدة بدليلها",
          "url": BASE, "inLanguage": "ar",
          "hasPart": [{"@type": "Article", "name": content[a["file"]]["h1"], "url": BASE + a["file"]} for a in ARTICLES]},
+        {"@context": "https://schema.org", "@type": "ItemList", "name": "حلقات قناة العقيدة بالدليل",
+         "url": BASE + "#videos", "numberOfItems": len(VIDEOS),
+         "itemListElement": [{"@type": "ListItem", "position": i,
+                              "item": {"@type": "VideoObject", "name": t,
+                                       "url": "https://www.youtube.com/watch?v=" + vid}}
+                             for i, (vid, t) in enumerate(VIDEOS, 1)]},
     ]
     desc = ("مسائل العقيدة بالدليل من القرآن والسنة: التوحيد، وأركان الإيمان، والقضاء والقدر، والولاء والبراء. "
             "كل مسألة بدليلها ومصدرها، وكل المحتوى مجاني.")
@@ -456,7 +508,7 @@ def index_page():
   </div>
   <div class="chips">
    <span class="chip"><b data-count="7">7</b> مسائل مكتوبة</span>
-   <span class="chip"><b data-count="7">7</b> حلقات على القناة</span>
+   <span class="chip"><b data-count="{len(VIDEOS)}">{len(VIDEOS)}</b> حلقة على القناة</span>
    <span class="chip"><b data-count="12">12</b> مسألة على المدونة</span>
    <span class="chip">كل المحتوى <b>مجاني</b></span>
   </div>
@@ -485,13 +537,13 @@ def index_page():
 <div class="wrap">{ad_box()}</div>
 <section class="band tight" id="videos"><div class="wrap">
  <div class="sec-head rv"><span class="orn">القناة</span><h2>الحلقات على يوتيوب</h2>
-  <p>كل حلقة بتاخد مسألة واحدة وتجاوب عليها من الآية نفسها.</p></div>
- <div class="vgrid">{vcards}
-<a class="vcard cta-card" href="{SUB}" target="_blank" rel="noopener">
+  <p>{len(VIDEOS)} حلقة على القناة، مرتبة بالموضوع. وجنب كل حلقة صفحتها على الموقع لو المسألة مشروحة هنا.</p></div>
+ <div class="vgroups">{vcards}
+ <div class="vgrid"><a class="vcard cta-card" href="{SUB}" target="_blank" rel="noopener">
  <span class="thumb cta-thumb"><span class="play"><i>{PLAY_SVG}</i></span></span>
  <span class="cap"><span>+</span>حلقة جديدة كل أسبوع — اشترك في القناة</span>
-</a>
-</div>
+</a></div>
+ </div>
 </div></section>
 <div class="wrap">{ad_banner()}</div>
 <section class="band" id="blog"><div class="wrap">
