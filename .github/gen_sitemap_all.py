@@ -262,7 +262,7 @@ def main():
     # 2026-12-27T19:26:37Z while their own last commits were hours earlier, so those
     # values are dropped here and the git date below fills them instead.
     lastmods = {u: v for u, v in lastmods.items()
-                if re.match(r'^\\d{4}-\\d{2}-\\d{2}$', v or '')}
+                if re.match(r'^\d{4}-\d{2}-\d{2}$', v or '')}
     dates = git_dates()
     filled = 0
     if dates:
