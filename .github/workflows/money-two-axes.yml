@@ -16,7 +16,7 @@ on:
       - 'triggers/money-two-axes'
 
 concurrency:
-  group: repo-writes
+  group: ${{ github.workflow }}-${{ github.ref }}
   cancel-in-progress: false
 
 jobs:
