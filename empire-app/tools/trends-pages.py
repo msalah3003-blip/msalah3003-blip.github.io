@@ -69,6 +69,16 @@ def page_html(it, brief, index_rows):
     field = FIELD_AR.get(it.get("field") or "", it.get("field") or "")
     slug = slugify(it)
     canon = SITE + slug + "/"
+    # 2026-12-27 (main 15:08): a card page repeats a headline and carries no body, and it was
+    # competing in the index with the article that has the reporting. The card keeps its own URL
+    # and stays indexable; it points its canonical at the article and links to it, so the two
+    # rank as one page instead of two thin ones. A card with no article keeps a self-canonical.
+    article_rel = "../../trend-" + slug + "/"
+    has_article = os.path.exists(os.path.join(ROOT, "ala-ras-kol-daqiqa", "trend-" + slug,
+                                              "index.html"))
+    canon_self = canon
+    if has_article:
+        canon = SITE.replace("/trends/", "/") + "trend-" + slug + "/"
     desc = (quote or title)[:155]
     body = []
     if brief and brief.get("paragraphs"):
@@ -93,12 +103,14 @@ def page_html(it, brief, index_rows):
     label_html = "".join('<span class="trend-label">%s</span>' % esc(l) for l in labels)
     alt = alt_text(it) if alt_text else (title or "بطاقة الخبر")
     ld = {"@context": "https://schema.org", "@type": "NewsArticle", "headline": title,
-          "inLanguage": "ar", "url": canon,
+          "inLanguage": "ar", "url": canon_self,
           "datePublished": (it.get("first_published") or it.get("published_at") or ""),
           "isBasedOn": src or None,
           "publisher": {"@type": "Organization", "name": "آخر كول دقيقة",
                         "url": "https://msalah3003-blip.github.io/ala-ras-kol-daqiqa/"}}
     ld = {k: v for k, v in ld.items() if v}
+    read_more = ('<p class="trend-readmore"><a href="%s">اقرأ التحقيق كامل</a></p>' % esc(article_rel)
+                 if has_article else "")
     others = [r for r in index_rows if r["slug"] != slug][:10]
     more = "".join('<li><a href="../%s/">%s</a></li>' % (esc(r["slug"]), esc(r["title"]))
                    for r in others)
@@ -146,6 +158,7 @@ def page_html(it, brief, index_rows):
 <p class="trend-labels">%s</p>
 <p class="trend-meta">%s%s%s</p>
 %s
+%s
 </article>
 <nav class="trend-nav"><a href="../">كل الترندات</a></nav>
 <section class="trend-more"><h2>ترندات اليوم</h2><ul>%s</ul></section>
@@ -154,11 +167,11 @@ def page_html(it, brief, index_rows):
 </body>
 </html>
 """ % (esc(title), esc(desc), esc(canon),
-       esc(title), esc(desc), esc(canon), esc(canon), esc(alt), esc(canon), esc(alt),
+       esc(title), esc(desc), esc(canon_self), esc(canon_self), esc(alt), esc(canon_self), esc(alt),
        json.dumps(ld, ensure_ascii=False),
        esc(title), esc(alt), label_html, (esc(pubs) + " · ") if pubs else "",
        (esc(str(outlets)) + " مصدر · ") if outlets else "", esc(field),
-       "\n".join(body), more)
+       "\n".join(body), read_more, more)
 
 
 def index_html(rows):
