@@ -6,23 +6,52 @@ name: Deploy to GitHub Pages
 # فالموقع كان بيفضل قديم من غير ما حد ياخد باله.
 
 on:
-  # 2026-12-27 (main 16:13): the deploy loop was the indexing problem. Measured over 24 hours:
-  # 712 runs, 434 successful deploys - a full republish of 3,748 pages every 3m19s - and 103 of
-  # 878 commits were reverts. Google reads the sitemap mid-deploy and gets "couldn't fetch the
-  # file"; molakhas, 1,664 pages and 44% of the content, has zero indexing.
-  #
-  # So the site is published on a 10-minute clock instead of on every push and every upstream
-  # workflow completing. Content now reaches a reader within ten minutes; the price is ~144 deploys a day
-  # instead of 434, and no deploy overlaps another.
-  #
-  # The push and workflow_run triggers below are deliberately gone, not forgotten:
-  #   push (branches main)         - every commit republished the whole site
-  #   workflow_run (3 workflows)   - every completion opened another full deploy
-  # If a page must be live immediately, workflow_dispatch is the way, and that is a decision
-  # someone makes rather than something a commit does by accident.
-  schedule:
-    - cron: "*/10 * * * *"
+  push:
+    branches: [main]
+    # 2026-12-24: measured 57 pages.yml runs in one hour (44 workflow_run + 13 push). The radar
+    # writes a snapshot every few minutes and every one of those commits deployed the whole site
+    # again. These paths change nothing a visitor reads, so they stop starting a deploy. The feed
+    # (data/trends) is not here: it is a published file and must keep deploying.
+    paths-ignore:
+      - 'data/radar/**'
+      # 2026-12-26 (main): ١٨٣٦ نشر في ٢٤ ساعة. كوميت بيانات مش محتاج ينشر صفحة.
+      # data/trends/ مقصود إنه يفضل برّه القايمة — الفيد ملف منشور ولازم يتنشر.
+      - 'data/posts/**'
+      - 'data/production-line.json'
+      - 'empire-app/data/**'
+      - 'empire-app/tools/**'
+      - 'ala-ras-build/**'
+      - '_src/**'
+      - 'coordination/**'
+      - '.github/workflows/**'
   workflow_dispatch:
+  # A push made with GITHUB_TOKEN does not start other workflows, so the trends workflow's own commits
+  # never reached this one: measured 2026-12-13, commits at 23:45:56Z and 23:46:46Z produced no Pages run
+  # at all while a token-pushed commit at 23:30:17Z did, and the site kept serving 17:27:37Z files that
+  # the repo had already replaced. workflow_run is not suppressed by that rule.
+  #
+  # 2026-12-17: every workflow in this repository pushes with GITHUB_TOKEN (checked: 28 of 28), so a
+  # bot commit never deploys by itself and only `trends` was listed here. Measured today: the counts
+  # run committed new figures to index.html, en/index.html and the portfolio pages at 13:54:40Z, no
+  # Pages run followed, and the live pages kept the old numbers while main carried the new ones. The
+  # site lagging main is this list being short, not the staging check. Every workflow whose commit can
+  # change a published file is listed; the ones that only write empire-app/data (site registry, gap
+  # scan) are not, because that path never reaches the artifact.
+  workflow_run:
+    workflows:
+      # 2026-12-26 (main): trends وpublishing وstandards-check اتشالوا. كوميتاتهم في
+      # paths-ignore أصلًا، فمش بينشروا صفحة — بس كل واحد فيهم كان بيفتح ديبلوي كامل.
+      # القياس: ١٥٨١ نشر في ٢٤ ساعة. شيلهم لوحده بينزّل الرقم ~٤٠٪.
+      - "refresh published counts"
+      # 2026-12-24: search-engines removed. Its two jobs already throttle their commits to one every
+      # three hours, but the workflow itself completes about twelve times an hour and each completion
+      # started a full build here (measured: 12 runs/hour, deploy skipped every time, because
+      # empire-app/data is excluded from the artifact). It publishes nothing a visitor reads.
+      - "search index"
+      # 2026-12-22: the ala-ras-kol-daqiqa pipeline publishes the «على رأس كل دقيقة» property,
+      # and its commits were not deploying because its name was missing here.
+      - "ala-ras-kol-daqiqa"
+    types: [completed]
 
 concurrency:
   # 2026-12-26 (main): ١٦٣ workflow · ١٠٣ منهم من غير concurrency، و٥٢ تشغيل في الطابور
@@ -31,11 +60,13 @@ concurrency:
   # اتلغت في دقيقتين (23:28–23:30) لأن وكيل تاني بيدفع كل ~٣٠ ثانية، فمفيش نسخة
   # بتوصل والموقع بيفضل على artifact قديم. بقى `false`: طابور، كل ديبلوي بيكمل،
   # وآخر واحد بيخدم آخر نسخة.
-  # 2026-12-27 (main 16:16): the competitor agent measured the median gap between one deploy
-  # ending and the next starting at minus one second - they overlap, and that is the mechanism
-  # behind a crawler fetching a sitemap that is being rewritten underneath it. One group for the
-  # whole workflow, and a new run cancels the one in flight, so the site is only ever written by
-  # one process.
+  # 2026-12-27 (main 16:19): kept from the cadence experiment because the overlap is real - the
+  # competitor agent measured the median gap between one deploy ending and the next starting at
+  # minus one second. One group for the whole workflow, a new run cancels the one in flight, so
+  # the site is only ever written by one process. The triggers are back to what they were: the
+  # indexing agent measured 28 consecutive sitemap fetches during three real deploys and got 200,
+  # valid XML, identical bytes, zero failures. Deploys do not break the fetch; a sitemap that
+  # changes 600 times a day makes Google defer processing it, and that is a sitemap problem.
   group: pages
   cancel-in-progress: true
 
