@@ -136,6 +136,23 @@ def commit_files(rev):
     return files
 
 
+def merge_own_files(rev):
+    """What a merge commit wrote itself: the combined diff against both parents.
+
+    A clean merge writes nothing of its own and this is empty. A conflict resolution, or a merger
+    editing a file the branch already touched, shows up here as a file that differs from both
+    parents. This is a tree comparison, not a list of paths: the earlier path-set check let a merge
+    rewrite a file the branch had touched, because the path was already in the set.
+    """
+    out = sh('git', 'show', '--format=', '--name-status', '-c', rev)
+    files = []
+    for line in out.splitlines():
+        parts = line.split('\t')
+        if len(parts) >= 2:
+            files.append((parts[0], parts[-1]))
+    return files
+
+
 def check_merge(base, head):
     """27 Dec, main (10:00Z): the gate judges a merge on the commits it brings, one by one.
 
@@ -147,17 +164,17 @@ def check_merge(base, head):
     """
     problems = []
     row = owners().get(repo_name())
-    commits = sh('git', 'rev-list', '--no-merges', '%s..%s' % (base, head)).split()
+    everything = sh('git', 'rev-list', '%s..%s' % (base, head)).split()
+    commits = [c for c in everything if len(parents(c)) <= 1]
+    inner = [c for c in everything if len(parents(c)) > 1 and c != head]
     agents = []
-    if not commits:
-        problems.append('merge %s لا يجلب ولا كوميت غير merge (base=%s) — مفيش حاجة تتحكم على ملكيتها'
+    if not everything:
+        problems.append('merge %s لا يجلب أي كوميت (base=%s) — مش هحكم على مدى فاضي'
                         % (head[:9], base[:9]))
-    branch_paths = set()
     for c in commits:
         who = pusher(c)
         agent = agent_of(c)
         files = commit_files(c)
-        branch_paths.update(p for _, p in files)
         if not agent:
             problems.append('مفيش trailer `Agent: A-XX` في الكوميت %s — الدافع: %s' % (c[:9], who))
             continue
@@ -168,12 +185,43 @@ def check_merge(base, head):
                                 % (c[:9], path, agent, (row or {}).get('owner_agent'), who))
             if path.startswith('.github/') and GUARD_HINT.search(path) and status == 'D':
                 problems.append('حارس اتشال في %s: %s — الدافع: %s' % (c[:9], path, who))
-    # a merge commit that writes paths no branch commit wrote is carrying content of its own
-    extra = [p for _, p in changed_files(base, head) if p not in branch_paths]
-    if extra:
-        problems.append('الmerge %s لمس %d مسار مش موجود في أي كوميت فرع (حل تعارض؟) — أولهم: %s'
-                        % (head[:9], len(extra), ', '.join(extra[:3])))
+    # a merge inside the branch that writes content of its own (a conflict resolved there)
+    for m in inner:
+        own = merge_own_files(m)
+        if own:
+            problems.append('merge جوّه الفرع %s بيكتب محتوى بنفسه: %s'
+                            % (m[:9], ', '.join(p for _, p in own[:3])))
+    # and the merge commit itself, against both of its parents
+    own = merge_own_files(head)
+    if own:
+        problems.append('الmerge %s بيكتب محتوى بنفسه (combined diff ضد الأبوين): %d ملف — أولهم: %s'
+                        % (head[:9], len(own), ', '.join(p for _, p in own[:3])))
     return (','.join(sorted(set(agents))) or 'merge'), problems
+
+
+def resolve_range(base, head):
+    """Return an error string when the pushed range cannot be trusted.
+
+    On workflow_dispatch `github.event.before` is empty, so the old gate saw an empty range, read
+    it as "this merge brings nothing", and reverted a good merge. A boundary that is missing or
+    does not name a commit that exists here is an error: the gate fails loudly and touches nothing.
+    """
+    def is_commit(rev):
+        if not rev:
+            return False
+        out = subprocess.run(('git', 'rev-parse', '--verify', '--quiet', rev + '^{commit}'),
+                             capture_output=True, text=True)
+        return out.returncode == 0
+
+    if not base or set(base) == {'0'}:
+        return 'base فاضي — مفيش مدى أتحكم عليه (workflow_dispatch؟ لازم base صريح)'
+    if not is_commit(base):
+        return 'base مش مرجع لكوميت موجود في الريبو: %r' % (base,)
+    if not head:
+        return 'head فاضي'
+    if not is_commit(head):
+        return 'head مش مرجع لكوميت موجود في الريبو: %r' % (head,)
+    return None
 
 
 def check(base, head):
@@ -214,7 +262,7 @@ def _write(root, rel, text):
 
 
 def selftest_merge():
-    """27 Dec, main (10:15Z): six end-to-end cases on a throwaway repo, built and judged here.
+    """27 Dec, main (10:15Z, extended 10:25Z): eight end-to-end cases on a throwaway repo.
 
     A merge that brings commits with the right trailers on their own paths passes; a commit whose
     path is outside its agent's grant inside a merge is refused; a commit with no trailer is
@@ -280,21 +328,46 @@ def selftest_merge():
         ok &= (n > 0)
         print('selftest merge, a commit with no trailer inside a merge: %d problems' % n)
 
-        # a merge commit that writes a path no branch commit wrote (conflict resolution) is refused
+        # the reviewer's case: a merge that rewrites a file the branch already touched. The old
+        # path-set check passed it, because the path was already in the branch's set.
         commit_on('pr4', m3, [('site/a.html', 'five\n')])
         g('checkout', '-q', 'main')
         g('reset', '-q', '--hard', m3)
         g('merge', '-q', '--no-ff', '--no-commit', 'pr4')
-        _write(tmp, 'site/sneaked.html', 'x\n')
+        _write(tmp, 'site/a.html', 'six\n')
         g('add', '-A')
         g('commit', '-q', '-m', 'Merge branch pr4')
         m4 = g('rev-parse', 'HEAD').stdout.strip()
         n = len(check(m3, m4)[1])
         ok &= (n > 0)
+        print('selftest merge, a merge that rewrites a branch file: %d problems' % n)
+
+        # and a merge that writes a path no branch commit wrote at all
+        commit_on('pr5', m4, [('site/b.html', 'seven\n')])
+        g('checkout', '-q', 'main')
+        g('reset', '-q', '--hard', m4)
+        g('merge', '-q', '--no-ff', '--no-commit', 'pr5')
+        _write(tmp, 'site/sneaked.html', 'x\n')
+        g('add', '-A')
+        g('commit', '-q', '-m', 'Merge branch pr5')
+        m5 = g('rev-parse', 'HEAD').stdout.strip()
+        n = len(check(m4, m5)[1])
+        ok &= (n > 0)
         print('selftest merge, a path only the merge commit wrote: %d problems' % n)
 
-        d1 = commit_on('main', m4, [('site/a.html', 'four\n')])
-        n = len(check(m4, d1)[1])
+        # workflow_dispatch: an empty or unknown boundary is an error, never a refusal, never a revert
+        bad = resolve_range('', m5)
+        ok &= (bad is not None)
+        print('selftest empty base: %s' % ('error, nothing judged' if bad else 'PASSED (wrong)'))
+        bad = resolve_range('no-such-ref-here', m5)
+        ok &= (bad is not None)
+        print('selftest unknown base: %s' % ('error, nothing judged' if bad else 'PASSED (wrong)'))
+        bad = resolve_range(c0, m5)
+        ok &= (bad is None)
+        print('selftest real boundaries: %s' % ('accepted' if bad is None else 'refused (wrong)'))
+
+        d1 = commit_on('main', m5, [('site/a.html', 'four\n')])
+        n = len(check(m5, d1)[1])
         ok &= (n == 0)
         print('selftest direct push, right trailer: %d problems' % n)
 
@@ -343,9 +416,23 @@ def selftest():
 def main():
     if '--selftest' in sys.argv:
         return selftest()
-    base = sys.argv[sys.argv.index('--base') + 1] if '--base' in sys.argv else 'HEAD~1'
-    head = sys.argv[sys.argv.index('--head') + 1] if '--head' in sys.argv else 'HEAD'
-    agent, problems = check(base, head)
+    base = sys.argv[sys.argv.index('--base') + 1] if '--base' in sys.argv else ''
+    head = sys.argv[sys.argv.index('--head') + 1] if '--head' in sys.argv else ''
+    error = resolve_range(base, head)
+    if error:
+        # exit 2 is "cannot judge": the workflow must fail loudly and revert nothing
+        print('cannot judge: %s' % error)
+        print('::error title=ownership::البوابة مش قادرة تحكم على الدفع ده (base=%r head=%r): %s'
+              % (base, head, error))
+        print('problems: -1')
+        return 2
+    try:
+        agent, problems = check(base, head)
+    except Exception as exc:
+        print('cannot judge: exception %r' % (exc,))
+        print('::error title=ownership::استثناء جوه البوابة — مش بحكم ومش برجّع حاجة: %r' % (exc,))
+        print('problems: -1')
+        return 2
     print('agent: %s' % agent)
     print('pusher: %s' % pusher(head))
     print('head: %s' % head)

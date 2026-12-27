@@ -8,6 +8,12 @@ on:
   push:
     branches: [main]
   workflow_dispatch:
+    inputs:
+      base:
+        # 27 Dec: a manual run has no github.event.before. Leave this empty and the run fails
+        # loudly instead of judging an empty range; the gate never guesses and never reverts.
+        description: 'base sha to judge from (empty = fail loudly, revert nothing)'
+        required: false
 
 permissions:
   contents: write
@@ -34,18 +40,31 @@ jobs:
 
       - name: Check the pushed range
         id: check
+        # 27 Dec, review: on workflow_dispatch `github.event.before` is empty, so the range was
+        # empty, the gate read that as "this merge brings nothing" and reverted a good merge.
+        # rc=2 now means "cannot judge": this step fails loudly and nothing is reverted.
+        env:
+          EVENT_BEFORE: ${{ github.event.before }}
+          MANUAL_BASE: ${{ inputs.base }}
         run: |
           set +e
-          python3 .github/ownership_gate.py --base "${{ github.event.before }}" --head "${{ github.sha }}" > /tmp/gate.out 2>&1
+          base="${EVENT_BEFORE:-$MANUAL_BASE}"
+          python3 .github/ownership_gate.py --base "$base" --head "${{ github.sha }}" > /tmp/gate.out 2>&1
           rc=$?
           set -e
           cat /tmp/gate.out
           echo "rc=$rc" >> "$GITHUB_OUTPUT"
+          echo "lines=$(wc -l < /tmp/gate.out | tr -d ' ')" >> "$GITHUB_OUTPUT"
+          echo "base=$base" >> "$GITHUB_OUTPUT"
           while IFS= read -r line; do
             case "$line" in
               ::error*) echo "$line" ;;
             esac
           done < /tmp/gate.out
+          if [ "$rc" = "2" ]; then
+            echo "::error title=ownership::could not judge this push (base='${base}'). Nothing was reverted: a gate that is not sure does not touch the tree."
+            exit 1
+          fi
           exit 0
 
       - name: Name who pushed it and what was refused
@@ -53,7 +72,7 @@ jobs:
         # publisher's images were reverted 54 seconds after they landed and its agent had no way
         # to know. Everything the reader needs - the pusher recorded on the commit, the refused
         # path, the missing trailer - is written here once and reused by the issue and the revert.
-        if: steps.check.outputs.rc != '0'
+        if: steps.check.outputs.rc == '1'
         id: why
         run: |
           pusher=$(sed -n 's/^pusher: //p' /tmp/gate.out | head -1)
@@ -62,12 +81,20 @@ jobs:
           echo "agent=$agent" >> "$GITHUB_OUTPUT"
           echo "::error::ownership gate refused ${{ github.sha }} — pushed by ${pusher:-unknown}; see the [CONFLICT] issue"
 
+      - name: Keep the full gate output
+        if: steps.check.outputs.rc == '1'
+        uses: actions/upload-artifact@v4
+        with:
+          name: gate-output-${{ github.sha }}
+          path: /tmp/gate.out
+          retention-days: 7
+
       - name: Open the [CONFLICT] issue before any revert
         # 26 Dec, main (11:38): the record comes first, and a revert without one is refused.
         # The creation used to end in `|| true`, so a failed call left a revert with no record:
         # b78b180e2 was reverted at 09:31:43Z and no issue exists for it. It now retries, and a
         # run that cannot write the record stops here, before anything is reverted.
-        if: steps.check.outputs.rc != '0'
+        if: steps.check.outputs.rc == '1'
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
@@ -78,15 +105,21 @@ jobs:
             echo "**الدافع:** ${{ steps.why.outputs.pusher }}"
             echo "**الـagent اللي في الكوميت:** ${{ steps.why.outputs.agent }}"
             echo
-            echo "**السبب:**"
+            echo "**السبب (أول ٥٠ سطر من ${{ steps.check.outputs.lines }}):**"
             echo '```'
-            cat /tmp/gate.out
+            head -50 /tmp/gate.out
             echo '```'
+            echo
+            echo "الملف الكامل مرفق بتشغيل ده: artifact \`gate-output-${{ github.sha }}\`."
             echo
             echo "التشغيل: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}"
             echo
             echo "**إزاي ترجّعه:** ضيف الـtrailer الناقص (Agent: A-XX في آخر رسالة الكوميت) وارفع تاني، أو لو الملفات مسموحة لك في owners.json اعمل revert للـrevert."
           } > /tmp/conflict-body.md
+          # 27 Dec, review: a 130 KB body made `gh issue create` fail, so the record was lost and the
+          # revert went with it. The body is capped; the whole file lives in the artifact.
+          head -c 12000 /tmp/conflict-body.md > /tmp/conflict-body.trim.md
+          mv /tmp/conflict-body.trim.md /tmp/conflict-body.md
           created=0
           for i in 1 2 3; do
             if gh issue create --repo "$GITHUB_REPOSITORY" --title "[CONFLICT] revert ${{ github.sha }} — ${{ steps.why.outputs.pusher }}" --body-file /tmp/conflict-body.md; then
@@ -101,7 +134,7 @@ jobs:
           fi
 
       - name: Revert a violating commit
-        if: steps.check.outputs.rc != '0'
+        if: steps.check.outputs.rc == '1'
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
