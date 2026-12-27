@@ -484,9 +484,10 @@ def build_dollar(now):
     elif lag == 1:
         why = 'البنك حدّث الجدول امبارح، ولسه مانزلش رقم النهاردة.'
     else:
+        ago = 'يومين' if lag == 2 else ('%d أيام' % lag)
         why = ('البنك المركزي بيحدّث الجدول في أيام العمل بس، وآخر تحديث معلن عليه بتاريخ %s، '
-               'يعني %d يوم قبل النهاردة. النهاردة %s.') % (
-                   human(d['date']), lag, human(now))
+               'يعني %s قبل النهاردة. النهاردة %s.') % (
+                   human(d['date']), ago, human(now))
     main_html = f'''<div class="wrap"><p class="crumbs"><a href="../index.html">الرئيسية</a>
 <span class="sl">›</span><a href="../qism/money/index.html">اقتصاد</a><span class="sl">›</span>
 <span>الدولار بكام النهاردة</span></p>
