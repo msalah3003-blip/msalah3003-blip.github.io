@@ -539,7 +539,6 @@ def index_page():
  <div class="sec-head rv"><span class="orn">القناة</span><h2>الحلقات على يوتيوب</h2>
   <p>{len(VIDEOS)} حلقة على القناة، مرتبة بالموضوع. وجنب كل حلقة صفحتها على الموقع لو المسألة مشروحة هنا.</p></div>
  <div class="vgroups">{vcards}
- <div class="subrow rv"><a class="btn primary" href="{SUB}" target="_blank" rel="noopener">{YT_ICON} حلقة جديدة كل أسبوع — اشترك في القناة</a></div>
  </div>
 </div></section>
 <div class="wrap">{ad_banner()}</div>
