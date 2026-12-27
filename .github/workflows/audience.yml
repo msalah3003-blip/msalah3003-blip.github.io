@@ -1,7 +1,8 @@
 name: audience-daily
 on:
-  schedule:
-    - cron: '0 4 * * *'
+  # 27 Dec, 05:33 EET: schedule removed on main's instruction. An unattended job that commits and
+  # pushes to main at 04:00Z, with nobody awake to see it, is the same risk we removed from ads-guard.
+  # Manual dispatch only until a person decides otherwise.
   workflow_dispatch: {}
 permissions:
   contents: write
