@@ -205,14 +205,14 @@ def backfill():
             continue
         with open(idx, encoding="utf-8") as f:
             html = f.read()
-        if 'content="card.png"' in html or "%scard.png" % "" in html and "card.png" in html:
+        if "card.png" in html:
             skipped += 1
             continue
         m = re.search(r"<h1>(.*?)</h1>", html, re.S)
         title = html_mod.unescape(m.group(1)).strip() if m else ""
         if not title:
             continue
-        mo = re.search(r"<p class=\"trend-meta\">([^<]*)</p>", html)
+        mo = re.search(r'<p class="trend-meta">([^<]*)</p>', html)
         meta = html_mod.unescape(mo.group(1)) if mo else ""
         n = re.search(r"(\d+)\s*مصدر", meta)
         outlets = int(n.group(1)) if n else 1
