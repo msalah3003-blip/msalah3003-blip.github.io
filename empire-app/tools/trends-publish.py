@@ -1356,8 +1356,10 @@ def enrich(payload):
     # main, 27 Dec: labelling is not enough. A row past the ceiling that stays in the pool keeps the
     # feed's numbers down and the reader's page stale, so it leaves the pool entirely: 29 of 42 rows were
     # stale on the 00:24:23Z feed, and leaving them in made eligible fall whatever the read cadence.
-    pruned_from_pool = len([it for it in items if it.get("freshness") != "new"])
-    items = [it for it in items if it.get("freshness") == "new"]
+    # only a row we can prove is past the ceiling leaves: "unverified" means no date was readable, and
+    # dropping those emptied the feed on the smoke fixture and turned five runs red (01:52-02:07Z).
+    pruned_from_pool = len([it for it in items if it.get("freshness") == "stale"])
+    items = [it for it in items if it.get("freshness") != "stale"]
     # the served payload is this dict, so the cut has to happen there too: pruning only the local list
     # left the feed at 41 items while the summary said 29 were pruned (00:49:15Z).
     payload["items"] = items
