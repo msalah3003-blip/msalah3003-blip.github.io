@@ -22,8 +22,18 @@ UA = "Mozilla/5.0 (compatible; ala-ras live image check)"
 TIMEOUT = 20
 
 
+def _wire(url):
+    """اللي القارئ بيطلبه فعلًا: المتصفح بيعمل percent-encoding للبايتات اللي مش ASCII
+    قبل ما يبعت. اسم ملف عربي في src مش 404 عند القارئ، لكن urllib بيبعته خام فبيرجع
+    404 من Pages. بنعمل نفس اللي بيعمله المتصفح، ومن غير double-encoding لـ%XX موجود."""
+    out = []
+    for ch in url:
+        out.append(ch if ord(ch) < 128 else urllib.parse.quote(ch, safe=""))
+    return "".join(out)
+
+
 def get(url):
-    req = urllib.request.Request(url, headers={"User-Agent": UA})
+    req = urllib.request.Request(_wire(url), headers={"User-Agent": UA})
     try:
         with urllib.request.urlopen(req, timeout=TIMEOUT) as r:
             return r.getcode(), r.read()
