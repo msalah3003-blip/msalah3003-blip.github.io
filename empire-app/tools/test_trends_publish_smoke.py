@@ -135,6 +135,10 @@ def main():
             # "Google rate-limited us" and "nobody else covered it" are different facts.
             check("the alternate-outlet search reports its own result",
                   isinstance(sl.get("brief_alternates"), dict))
+            # 27 Dec, 21:00: main's rule that a republished story is not new news needs a counter,
+            # or the next cycle cannot say whether the rule caught anything.
+            check("the republished-old count reaches the feed",
+                  isinstance(sl.get("republished_old"), int))
             check("the thin-brief causes are counts, not flags",
                   all(isinstance(sl.get(k), int) for k in ("brief_thin_no_numbers",
                                                            "brief_thin_few_facts",

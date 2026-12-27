@@ -1661,6 +1661,12 @@ def enrich(payload):
             row["republished_hours_older"] = round((seen - ts) / 3600.0, 1)
             republished_old += 1
     shortlist = [r for r in kept_rows if not r.get("republished_old")]
+    if republished_old:
+        # why_counts was built before this pass ran, so a row that just became republished-old would
+        # still be counted as ready in the summary while carrying the new label on the row itself.
+        why_counts = {}
+        for it in items:
+            why_counts[it["why_not"]] = why_counts.get(it["why_not"], 0) + 1
 
     # 27 Dec, main 15:15: the brief ceiling was costing more than it saved. Five rows a cycle got a
     # brief, so every article past those five meant reading the source by hand - twelve minutes of work
