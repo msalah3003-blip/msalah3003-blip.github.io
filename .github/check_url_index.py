@@ -23,7 +23,16 @@ import sys
 HREF = re.compile(r'<li><a href="([^"]+)">', re.I)
 NOINDEX = re.compile(r'<meta[^>]+name=["\']robots["\'][^>]+content=["\'][^"\']*noindex', re.I)
 EXEMPT = re.compile(r'(^|/)(all-urls(-\d+)?|all-articles|all|all-pages(-\d+)?|feed|404)\.html$')
-THRESHOLD = 20
+
+# main, 2026-12-27 04:13: a threshold of "more than twenty" is a number nobody owns. The rule is
+# that no page in this repo ships without a path, and the allowance is explicit: an empty dict means
+# zero exceptions. It only shrinks - a section named here that comes in under its number fails the
+# build until the number is lowered in the same commit, so an allowance can never quietly grow.
+#
+# The sibling sections (waraqat-nahw, lisan, architecture-engineer and the rest) live in their own
+# repos and are not in this staged site, so this gate cannot see them. Their 181 orphans are counted
+# on board issue #1061, one number per section, for the owners who can push there.
+ALLOW = {}
 
 
 def main():
@@ -53,8 +62,43 @@ def main():
           % (pages, pages - len(missing), len(missing)))
     for m in missing[:15]:
         print('  not linked:', m)
-    if len(missing) > THRESHOLD:
-        sys.exit('refusing to publish: %d pages have no path from the url index' % len(missing))
+
+    per = {}
+    for rel in missing:
+        sec = rel.split('/')[0] if '/' in rel else '(root)'
+        per[sec] = per.get(sec, 0) + 1
+
+    grew, shrank, unknown = [], [], []
+    for sec, n in sorted(per.items()):
+        if sec not in ALLOW:
+            unknown.append((sec, n))
+        elif n > ALLOW[sec]:
+            grew.append((sec, n, ALLOW[sec]))
+    present = set()
+    for p in site.rglob('*.html'):
+        rel = p.relative_to(site).as_posix()
+        if '/' in rel:
+            present.add(rel.split('/')[0])
+    for sec, allowed in sorted(ALLOW.items()):
+        if sec not in present:
+            continue
+        seen = per.get(sec, 0)
+        if seen < allowed:
+            shrank.append((sec, seen, allowed))
+
+    for sec, n in unknown:
+        print('  section with no allowance:', sec, n)
+    for sec, n, a in grew:
+        print('  allowance exceeded:', sec, n, '>', a)
+    for sec, n, a in shrank:
+        print('  fixed: %s is down to %d from %d - lower its number in ALLOW' % (sec, n, a))
+
+    if unknown or grew:
+        sys.exit('refusing to publish: %d section(s) with orphans and no allowance, %d over their '
+                 'allowance' % (len(unknown), len(grew)))
+    if shrank:
+        sys.exit('the allowance has to shrink: %d section(s) came in under their number; lower them '
+                 'in ALLOW in this commit' % len(shrank))
 
 
 if __name__ == '__main__':
