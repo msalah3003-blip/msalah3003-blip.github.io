@@ -91,6 +91,10 @@ jobs:
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
+          if ! git log -1 --name-only --format= | grep -qE '^(ala-ras-kol-daqiqa|ala-ras-build)/'; then
+            echo "no site change in this commit - no build dispatch"
+            exit 0
+          fi
           set -e
           sleep 5
           curl -sS -X POST -H "Authorization: Bearer $GH_TOKEN" -H "Accept: application/vnd.github+json" \
