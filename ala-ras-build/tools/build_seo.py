@@ -715,6 +715,16 @@ def _html_noindex(site, p):
     # a guard that silently reads nothing is worse than no guard, because the map looks clean.
     rel = getattr(p, "rel", "") or ""
     cands = [os.path.join(site, rel), os.path.join(site, os.path.basename(site), rel), rel]
+    # The url is the one thing that is always absolute and always right: build the file path from it
+    # instead of trusting rel, which is what kept the 115 trend cards in the map across two builds.
+    url = getattr(p, "url", "") or ""
+    m = re.match(r"https?://[^/]+/(.*)$", url)
+    if m:
+        path_part = m.group(1)
+        if path_part.endswith("/") or path_part == "":
+            path_part += "index.html"
+        cands = [os.path.join(site, path_part),
+                 os.path.join(site, os.path.basename(site), path_part)] + cands
     for path in cands:
         if not path or not os.path.isfile(path):
             continue
