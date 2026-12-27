@@ -710,11 +710,20 @@ def _html_noindex(site, p):
     print views and anything else marked in the HTML itself were still listed - 105 trend cards
     in this map, 43 of them with no summary and no source. The page is the source of truth.
     """
-    try:
-        head = open(os.path.join(site, p.rel), encoding="utf-8", errors="ignore").read(3000)
-    except OSError:
-        return False
-    return bool(ROBOTS_NOINDEX.search(head))
+    # p.rel is not guaranteed to be relative to the same root the writer used: the section site is
+    # one directory inside the built tree. Try the candidates before deciding a page has no tag -
+    # a guard that silently reads nothing is worse than no guard, because the map looks clean.
+    rel = getattr(p, "rel", "") or ""
+    cands = [os.path.join(site, rel), os.path.join(site, os.path.basename(site), rel), rel]
+    for path in cands:
+        if not path or not os.path.isfile(path):
+            continue
+        try:
+            head = open(path, encoding="utf-8", errors="ignore").read(3000)
+        except OSError:
+            continue
+        return bool(ROBOTS_NOINDEX.search(head))
+    return False
 
 
 # Utility pages, not content: they stay linked from every page (AdSense review needs privacy
