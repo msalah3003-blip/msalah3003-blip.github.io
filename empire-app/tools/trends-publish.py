@@ -1576,10 +1576,26 @@ def enrich(payload):
     already_briefed = {r.get("topic_id") for r in kept_rows}
     brief_queue = [r for r in eligible if r.get("topic_id") not in already_briefed][:BRIEF_MAX]
 
+    # 27 Dec, main 19:36: eleven of fourteen queued rows went without a brief and every one of them
+    # was counted as "thin". Thin is not a cause - a brief can miss the bar for three different
+    # reasons, and they call for three different fixes: the page gave no numbers (extraction or the
+    # source itself), the page gave numbers but no quotable sentences, or only one outlet carried the
+    # row so the breaking bar could never be met however good the page was. Counting them separately
+    # is the difference between reading a cause and guessing at one.
+    def _brief_reasons(b, row):
+        out = []
+        if len(b.get("numbers") or []) < BRIEF_MIN_NUMBERS:
+            out.append("no_numbers")
+        if len([f for f in (b.get("facts") or []) if len(str(f).split()) >= 6]) < 2:
+            out.append("few_facts")
+        if (row.get("outlet_count") or 0) < 2:
+            out.append("single_outlet")
+        return out
+
     def _brief_one(row):
         url = row.get("source_url")
         if not url:
-            return row, None
+            return row, None, ["no_url"]
         b = brief_with_retry(url)
         if len(b.get("numbers") or []) < BRIEF_MIN_NUMBERS:
             for alt in alternate_urls(row.get("title_ar") or row.get("title"), source_host(url)):
@@ -1591,14 +1607,19 @@ def enrich(payload):
         _ok, _shape = brief_accepts(b, row)
         if _ok:
             b["shape"] = _shape
-        return row, (b if _ok else None)
+            return row, b, []
+        return row, None, _brief_reasons(b, row)
 
     briefed_extra = 0
     brief_no_url = 0
     brief_thin = 0
+    # the three reasons behind a thin brief, counted separately so the next cycle can name the cause
+    brief_thin_no_numbers = 0
+    brief_thin_few_facts = 0
+    brief_thin_single_outlet = 0
     if brief_queue:
         with ThreadPoolExecutor(max_workers=6) as ex:
-            for row, b in ex.map(_brief_one, brief_queue):
+            for row, b, reasons in ex.map(_brief_one, brief_queue):
                 if not b:
                     # the payload has to say why a row went without, or the next reader counts a
                     # gap it cannot explain: no source to fetch, or a source that gave too little.
@@ -1606,6 +1627,12 @@ def enrich(payload):
                         brief_no_url += 1
                     else:
                         brief_thin += 1
+                        if "no_numbers" in reasons:
+                            brief_thin_no_numbers += 1
+                        if "few_facts" in reasons:
+                            brief_thin_few_facts += 1
+                        if "single_outlet" in reasons:
+                            brief_thin_single_outlet += 1
                     continue
                 b["outline"] = list(BRIEF_SECTIONS)
                 b["placement"] = "%s outlets, %s old, %s (fit %s)" % (
@@ -1782,6 +1809,12 @@ def enrich(payload):
                       "brief_max": BRIEF_MAX, "briefs_extra": briefed_extra,
                       "briefs_missing": len(brief_queue) - briefed_extra,
                       "brief_no_url": brief_no_url, "brief_thin": brief_thin,
+                      # a thin brief has three causes and they need three fixes: the page gave no
+                      # numbers, it gave no quotable sentences, or only one outlet carried the row.
+                      # The three are counted independently, so they need not sum to brief_thin.
+                      "brief_thin_no_numbers": brief_thin_no_numbers,
+                      "brief_thin_few_facts": brief_thin_few_facts,
+                      "brief_thin_single_outlet": brief_thin_single_outlet,
                       "briefs_breaking": sum(1 for i in items
                                              if (i.get("brief") or {}).get("shape") == "breaking"),
                       "briefs_shortlist": sum(1 for r in shortlist if (r.get("brief") or {}).get("facts")),

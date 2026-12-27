@@ -122,6 +122,15 @@ def main():
                   "briefs" in sl and "brief_max" in sl)
             check("the reported brief count equals the briefs a reader can count",
                   sl.get("briefs") == briefs_on_items)
+            # 27 Dec: a thin brief was one number with three different causes behind it. The three
+            # counters have to reach the feed, or the next cycle again reports "thin" and guesses.
+            check("the three causes of a thin brief reach the feed",
+                  all(k in sl for k in ("brief_thin_no_numbers", "brief_thin_few_facts",
+                                        "brief_thin_single_outlet")))
+            check("the thin-brief causes are counts, not flags",
+                  all(isinstance(sl.get(k), int) for k in ("brief_thin_no_numbers",
+                                                           "brief_thin_few_facts",
+                                                           "brief_thin_single_outlet")))
             dups = duplicate_dict_keys(PUBLISHER)
             check("no dict literal in the publisher repeats a key", not dups)
             if dups:
