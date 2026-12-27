@@ -1335,7 +1335,15 @@ def enrich(payload):
     # shortlist had already rejected as old: on the 20:19:57Z feed 26 rows said new and 6 of them were
     # 18.8-31.5 hours old. The ceiling is the trend window itself, measured on whichever age is larger.
     AGE_CEILING_HOURS = float(os.environ.get("FEED_NEW_MAX_AGE_HOURS") or 12)
+    # 27 Dec, my call (main, 08:32: internal decisions are the agent's): a two-hour window was
+    # starving the feed - on the 06:35:11Z feed 36 of 42 pool rows left as stale and eligible fell to
+    # 3. Widening "new" to 24h would call a twenty-hour-old story new, which is the credibility
+    # problem the owner named on 26 Dec. So the window keeps its edge and gains a name: under 12 hours
+    # is new, twelve to twenty-four is a follow-up and says so on the page, and only past twenty-four
+    # does a row leave the pool.
+    FOLLOWUP_MAX_AGE_HOURS = float(os.environ.get("FEED_FOLLOWUP_MAX_AGE_HOURS") or 24)
     aged_out = 0
+    followups = 0
     for it in items:
         ev = parse_dt(it.get("event_at"))
         ev_h = round((NOW - ev).total_seconds() / 3600.0, 1) if ev else None
@@ -1343,12 +1351,17 @@ def enrich(payload):
         true_h = max([h for h in (ev_h, story_h) if isinstance(h, (int, float))] or [0.0])
         it["age_hours_true"] = round(true_h, 1)
         if it.get("freshness") == "new" and true_h > AGE_CEILING_HOURS:
-            it["freshness"] = "stale"
             it["freshness_was_new"] = True
-            it["age_note"] = "أقدم من %s ساعة" % AGE_CEILING_HOURS
-            aged_out += 1
+            if true_h <= FOLLOWUP_MAX_AGE_HOURS:
+                it["freshness"] = "followup"
+                it["age_note"] = "متابعة — الخبر عمره %s ساعة" % it["age_hours_true"]
+                followups += 1
+            else:
+                it["freshness"] = "stale"
+                it["age_note"] = "أقدم من %s ساعة" % FOLLOWUP_MAX_AGE_HOURS
+                aged_out += 1
     # the freshness counters were built before the ceiling, so they have to be rebuilt after it
-    freshness_counts = {"new": 0, "stale": 0, "unverified": 0}
+    freshness_counts = {"new": 0, "followup": 0, "stale": 0, "unverified": 0}
     for it in items:
         f = it.get("freshness")
         if f in freshness_counts:
@@ -1442,7 +1455,7 @@ def enrich(payload):
     eligible = []
     skipped_old = []
     for it in open_candidates:
-        if it.get("why_not") != "ready" or it.get("freshness") != "new":
+        if it.get("why_not") != "ready" or it.get("freshness") not in ("new", "followup"):
             continue
         if not (it.get("title_ar") or "").strip():
             continue
@@ -1452,7 +1465,9 @@ def enrich(payload):
         # The cutoff is measured from the source's own publication time, not from when we noticed.
         ev = parse_dt(it.get("event_at"))
         ev_age = round((NOW - ev).total_seconds() / 3600.0, 1) if ev else None
-        if isinstance(ev_age, (int, float)) and ev_age > SHORTLIST_MAX_AGE_HOURS:
+        row_cap = (SHORTLIST_MAX_AGE_HOURS if it.get("freshness") == "new"
+                   else FOLLOWUP_MAX_AGE_HOURS)
+        if isinstance(ev_age, (int, float)) and ev_age > row_cap:
             skipped_old.append({"title_ar": it.get("title_ar"), "age_hours": ev_age,
                                 "event_at": it.get("event_at")})
             continue
@@ -1471,6 +1486,8 @@ def enrich(payload):
             "published_at": it.get("first_published"),
             "source_url": it.get("source_url"),
             "story_age_hours": age,
+            "freshness": it.get("freshness"),
+            "age_hours_true": it.get("age_hours_true"),
             "topic_prev": it.get("topic_prev"),
             "source_ok": it.get("source_verdict") == "loaded",
             "why": "%s outlets, %s old, property %s, fit %s" % (
@@ -1618,6 +1635,7 @@ def enrich(payload):
         "from_radar": sum(1 for i in items if i.get("story_first_seen_source") == "radar"),
         "status_counts": counts,
         "age_ceiling": {"hours": AGE_CEILING_HOURS, "labelled_new_to_stale": aged_out,
+                        "followup_hours": FOLLOWUP_MAX_AGE_HOURS, "labelled_followup": followups,
                         "pruned_from_pool": pruned_from_pool},
         "global": global_trends or {"note": "no global trend read on this cycle"},
         "arabic_wires": arabic_wires or {"note": "no Arabic wire read on this cycle"},

@@ -26,6 +26,7 @@ FEED = os.path.join(ROOT, "data", "trends", "latest.json")
 OUTDIR = os.path.join(ROOT, "ala-ras-kol-daqiqa", "trends")
 SITE = "https://msalah3003-blip.github.io/ala-ras-kol-daqiqa/trends/"
 MAX_AGE_HOURS = float(os.environ.get("FEED_SHORTLIST_MAX_AGE_HOURS") or 12)
+FOLLOWUP_MAX_HOURS = float(os.environ.get("FEED_FOLLOWUP_MAX_AGE_HOURS") or 24)
 LIMIT = int(os.environ.get("FEED_PAGES_MAX") or 40)
 
 FIELD_AR = {"history": "تاريخ", "engineering": "هندسة", "health": "صحة", "ai": "ذكاء اصطناعي",
@@ -73,6 +74,11 @@ def page_html(it, brief, index_rows):
     if not body:
         body.append("<p>%s</p>" % esc(title))
     labels = []
+    if it.get("freshness") == "followup":
+        # 27 Dec: a story past the twelve-hour window is published as a follow-up and says how old it
+        # is, rather than being called new or being dropped. The reader sees the age, not a label.
+        h = it.get("age_hours_true")
+        labels.append("متابعة — عمر الخبر %s ساعة" % (round(h) if isinstance(h, (int, float)) else "؟"))
     if (it.get("outlet_count") or 0) < 2:
         labels.append("مصدر واحد")
     if not (brief and brief.get("numbers")):
@@ -159,12 +165,15 @@ def main():
         pass
     rows, made, skipped, queued = [], 0, 0, 0
     for it in feed.get("items") or []:
-        if it.get("why_not") != "ready" or it.get("freshness") != "new":
+        fr = it.get("freshness")
+        if it.get("why_not") != "ready" or fr not in ("new", "followup"):
             continue
         if not (it.get("title_ar") or "").strip():
             continue
-        age = it.get("story_age_hours")
-        if isinstance(age, (int, float)) and age > MAX_AGE_HOURS:
+        age = it.get("age_hours_true")
+        if age is None:
+            age = it.get("story_age_hours")
+        if isinstance(age, (int, float)) and age > (MAX_AGE_HOURS if fr == "new" else FOLLOWUP_MAX_HOURS):
             continue
         if (it.get("outlet_count") or 0) < 2:
             # Queued, not published: one outlet is not corroboration. If a page already exists for
