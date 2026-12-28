@@ -170,6 +170,29 @@ def main():
             # matched and a noindex page stayed in the sitemap. Add both spellings.
             if f.endswith('/index.html'):
                 noindex_paths.add('/' + f[:-len('index.html')])
+    # 2026-12-28 (main 15:15): a page whose text is under 500 characters is not a page. thin_noindex.py
+    # already marks those noindex on _site, and a url that is noindex must not sit in the map: the map
+    # would say "crawl this" while the page says "do not index". Same measure as thin_noindex.py on
+    # purpose - strip script/style/nav/footer/header, strip tags, collapse whitespace - because two
+    # different measures would put a page in one list and out of the other.
+    _CHROME = re.compile(r'<(script|style|nav|footer|header)[^>]*>.*?</\1>', re.S | re.I)
+    _TAGS = re.compile(r'<[^>]+>')
+    thin_paths = set()
+    for f in subprocess.run(['git', '-c', 'core.quotePath=false', 'ls-files', '-z', '*.html'],
+                            capture_output=True, text=True).stdout.split('\0'):
+        if not f:
+            continue
+        try:
+            body = open(f, encoding='utf-8', errors='ignore').read()
+        except OSError:
+            continue
+        plain = re.sub(r'\s+', ' ', _TAGS.sub(' ', _CHROME.sub(' ', body))).strip()
+        if len(plain) < 500:
+            thin_paths.add('/' + f)
+            if f.endswith('/index.html'):
+                thin_paths.add('/' + f[:-len('index.html')])
+    print('[map] thin pages in this tree: %d' % len(thin_paths))
+
     # 2026-12-27 04:41: some section sitemaps in other repos carry raw Arabic locs (the trends
     # pages). A raw loc is not a valid sitemap entry; the served page is the percent-encoded
     # form. Normalise every merged url before the filters run, and leave ASCII urls untouched.
@@ -224,7 +247,7 @@ def main():
         last = path.rstrip('/').rsplit('/', 1)[-1]
         if '.' in last and not last.lower().endswith(('.html', '.htm')):
             return False
-        return path not in noindex_paths and u not in NOINDEX_EXTRA
+        return path not in noindex_paths and path not in thin_paths and u not in NOINDEX_EXTRA
 
     # 2026-12-27 (main): ØµÙØ­Ø© Ø­ÙÙÙÙØ© Ø§ÙØ¬ÙÙÙØ±ÙØªÙØ± ÙÙØ§ÙØ´ Ø¨ÙØ¬ÙØ¨ÙØ§Ø ÙØ£Ù Ø¥Ø¹Ø§Ø¯Ø© Ø¨ÙØ§Ø¡ ÙØ§ÙØª Ø¨ØªØ´ÙÙÙØ§
     # ÙÙ Ø§ÙØ®Ø±ÙØ·Ø© ÙÙ ØºÙØ± ÙØ§ Ø­Ø¯ ÙØ§Ø®Ø¯ Ø¨Ø§ÙÙ. ÙØ«Ø¨ÙØªØ© ÙÙØ§.
