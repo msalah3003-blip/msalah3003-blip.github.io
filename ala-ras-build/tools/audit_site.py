@@ -84,17 +84,33 @@ def read(p):
     return open(p, encoding="utf-8").read()
 
 
+# 2026-12-28 (main): الخمسة دول صفحات فهرس وأدوات، مش مقالات — ليها قالبها المختلف
+# المسموح، ومش مطلوب مننا ندوّبها على تصميم المقالات. السبب مكتوب لكل واحدة في سطر.
+ALLOWED_TEMPLATE = {
+    "all/index.html": "فهرس كل الصفحات — بيولّده سكربت الفهرس، مش gen.py، وجدوله أوسع من كارت مقال.",
+    "blogger/index.html": "صفحة أرشيف نسخة بلوجر — بتولّدها أداة المرآة، وبتشاور على المدونة مش على الموقع.",
+    "credits.html": "صفحة مصادر الصور — بيكتبها build_seo من سجل الصور، وجدولها هو المحتوى.",
+    "en/index.html": "فهرس النسخ الإنجليزية — نسخة موازية للرئيسية بقالب مختصر ومحتوى مختلف.",
+    "trends/index.html": "فهرس صفحات محرك التريند — ملك وكيل التريند، مش بيتولّد من سجلنا.",
+}
+
+
 def audit():
     problems = []   # (code, rel, detail) — مايتصلّحش لوحده
     fixable = []    # (code, rel, detail) — يتصلّح بإعادة رسم
     rows = pages()
     # 1. design
     stale = []
+    allowed = []   # صفحات بقالب مختلف مسموح — السبب مطبوع في التقرير
     for rel, path, kind in rows:
         html = read(path)
         marks = DESIGN_MARKS.get(kind, DESIGN_MARKS["article"])
         miss = [m for m in marks if m not in html]
         if miss:
+            if rel in ALLOWED_TEMPLATE:
+                # قالب مختلف مسموح ومقصود — بنعديه ونطبع السبب، مش بنصلّحه
+                allowed.append((rel, ALLOWED_TEMPLATE[rel]))
+                continue
             stale.append(rel)
             fixable.append(("stale_design", rel, "ناقص: " + ", ".join(miss)))
     # 2. depth + 5. section
@@ -224,7 +240,7 @@ def audit():
         if img.get("generated"):
             problems.append(("period_review", rec["slug"],
                              "خبر عن %d وصورته مولّدة — تتشاف بالعين" % min(years)))
-    return rows, problems, fixable, stale, foreign
+    return rows, problems, fixable, stale, foreign, allowed
 
 
 def foreign_edits(hours=24):
@@ -288,9 +304,9 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--check", action="store_true")
     a = ap.parse_args()
-    rows, problems, fixable, stale, foreign = audit()
+    rows, problems, fixable, stale, foreign, allowed = audit()
     if fixable and not a.check and fix(stale):
-        rows, problems, fixable, stale, foreign = audit()
+        rows, problems, fixable, stale, foreign, allowed = audit()
     print("  · %d صفحة مفحوصة · %d مشكلة · %d صفحة قديمة التصميم"
           % (len(rows), len(problems), len(stale)))
     by_code = {}
@@ -300,12 +316,17 @@ def main():
         items = by_code[code]
         print("  ✗ %-20s %d — %s" % (code, len(items),
                                      "; ".join("%s (%s)" % (r, d) for r, d in items[:4])))
+    if allowed:
+        print("  · %d صفحة بقالب مختلف مسموح (فهرس/أدوات — مش مقالات):" % len(allowed))
+        for rel, why in allowed:
+            print("    - %s — %s" % (rel, why))
     if foreign:
         print("  · ملكية: %d كوميت لمس الموقع ومش من دفعة عندنا — %s"
               % (len(foreign), "; ".join("%s (%s)" % (r, d) for _, r, d in foreign[:3])))
     out = os.path.join(ROOT, "data", "audit")
     os.makedirs(out, exist_ok=True)
     json.dump({"pages": len(rows), "problems": problems, "stale": stale,
+               "allowed_template": [{"page": r, "why": w} for r, w in allowed],
                "other_writers": [{"commit": r, "message": d} for _, r, d in foreign]},
               open(os.path.join(out, "latest.json"), "w", encoding="utf-8"),
               ensure_ascii=False, indent=1)
