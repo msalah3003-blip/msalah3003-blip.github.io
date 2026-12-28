@@ -28,7 +28,20 @@ ALIASES = {
 }
 bad = 0
 # المسارات اللي مالهاش قناة: لازم توجّه لصفحة اختيار القناة.
-SECTION_ROUTES = {"ala-ras-kol-daqiqa", "shop", "petro", "market", "dawak", "namazij"}
+# 2026-12-29 01:01 (main): a section route sends the reader to the section's own page, not to the
+# channel chooser. The six are sites on this host, so the route points at its own site; the guard
+# asks for its own site or the chooser, never another channel, and the page it sends to has to be
+# in the built tree.
+SECTION_ROUTES = {
+    "ala-ras-kol-daqiqa": "/ala-ras-kol-daqiqa/",
+    "shop": "/shop/",
+    "petro": "/petro/",
+    "market": "/market/",
+    "dawak": "/dawak/",
+    "namazij": "/namazij/",
+}
+CHOOSER = "/go/sub/"
+BUILT = "_site"
 if not os.path.isdir(base):
     print("::warning::go/sub missing")
     sys.exit(0)
@@ -41,8 +54,25 @@ for d in sorted(os.listdir(base)):
     # carry subscribe links but have no channel of their own, so their /go/sub/<section>/ page
     # sends the reader to the chooser at /go/sub/. It has no youtube handle by design, and this
     # guard was failing the whole deploy over it (run 52102044897).
-    if "location.replace('/go/sub/')" in t:
-        print("skip go/sub/%s (مسار قسم — بيوجّه لصفحة اختيار القناة، مفيش قناة ليه)" % d)
+    m_rep = re.search(r"location\.replace\('([^']+)'\)", t)
+    target = m_rep.group(1) if m_rep else ""
+    if d in SECTION_ROUTES:
+        want_site = SECTION_ROUTES[d]
+        if target == CHOOSER:
+            print("ok go/sub/%s -> chooser (مسار قسم)" % d)
+            continue
+        if target != want_site:
+            print("::error::go/sub/%s: بيوجّه على %s — المفروض %s أو %s"
+                  % (d, target or "لا حاجة", want_site, CHOOSER))
+            bad = 1
+            continue
+        page = os.path.join(BUILT, want_site.strip("/"), "index.html")
+        if not os.path.isfile(page):
+            print("::error::go/sub/%s: بيوجّه على %s والصفحة دي مش في الشجرة المبنية (%s)"
+                  % (d, want_site, page))
+            bad = 1
+            continue
+        print("ok go/sub/%s -> %s (صفحة موجودة في الشجرة)" % (d, want_site))
         continue
     links = set(m.group(1) for m in re.finditer(r"youtube\.com/@([A-Za-z0-9_]+)", t))
     if not links:
