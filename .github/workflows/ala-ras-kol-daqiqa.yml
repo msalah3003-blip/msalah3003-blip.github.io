@@ -318,6 +318,13 @@ jobs:
             fi
             python3 ala-ras-build/gen.py build --feed data/trends/latest.json --outdir ../ala-ras-kol-daqiqa || return 1
             python3 ala-ras-build/gen.py status --feed data/trends/latest.json --outdir ala-ras-kol-daqiqa > /tmp/status.rebuild.out 2>&1 || true
+            # 2026-12-29 01:30 (main): الأربع صفحات اليومية بتتولّد من gen_today_pages.py
+            # (today-pages.yml)، والبناء ده بيرسمهم كمان بقالبه العام فبيمسح وقت القراءة من
+            # العنوان. الاستثناء مش جوه gen.py لأنه محروس بـgen_guard (بيرجّعه لنسخة مالكه،
+            # فالتعديل جوّاه بيتمسح في ٣ دقايق — حصل فعلًا مع 635fe88). هنا: بنرجّع الملفات
+            # لنسخة HEAD اللي مولّدها كتبها قبل الـadd، فالتعديل اللي البناء عمله عليها
+            # مابيدخلش الكوميت. مفيش حذف، ومفيش لمس لأي ملف محروس.
+            git checkout -- ala-ras-kol-daqiqa/al-taqs-fi-al-qahira ala-ras-kol-daqiqa/al-dollar-bkam-al-yom ala-ras-kol-daqiqa/al-ahly-heylab-emta ala-ras-kol-daqiqa/akhbar-misr-al-yom || true
             git add ala-ras-kol-daqiqa ala-ras-build
             if git diff --cached --quiet; then
               echo "رأس الريموت شايل الدورة دي بالفعل — مفيش حاجة تتدفع"
@@ -327,6 +334,13 @@ jobs:
             return 0
           }
 
+          # 2026-12-29 01:30 (main): الأربع صفحات اليومية بتتولّد من gen_today_pages.py
+          # (today-pages.yml)، والبناء ده بيرسمهم كمان بقالبه العام فبيمسح وقت القراءة من
+          # العنوان. الاستثناء مش جوه gen.py لأنه محروس بـgen_guard (بيرجّعه لنسخة مالكه،
+          # فالتعديل جوّاه بيتمسح في ٣ دقايق — حصل فعلًا مع 635fe88). هنا: بنرجّع الملفات
+          # لنسخة HEAD اللي مولّدها كتبها قبل الـadd، فالتعديل اللي البناء عمله عليها
+          # مابيدخلش الكوميت. مفيش حذف، ومفيش لمس لأي ملف محروس.
+          git checkout -- ala-ras-kol-daqiqa/al-taqs-fi-al-qahira ala-ras-kol-daqiqa/al-dollar-bkam-al-yom ala-ras-kol-daqiqa/al-ahly-heylab-emta ala-ras-kol-daqiqa/akhbar-misr-al-yom || true
           git add ala-ras-kol-daqiqa ala-ras-build
           if git diff --cached --quiet; then
             echo "nothing to commit"
