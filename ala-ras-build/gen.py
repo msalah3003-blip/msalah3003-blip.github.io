@@ -2679,6 +2679,32 @@ def merge_trend_editorial(feed_path):
     print("trend merge: %d of %d records written to editorial/" % (wrote, len(arts)))
     return wrote
 
+SKIPPED_TREND = []
+
+
+def _reject(rec, problems, langs, rejected):
+    """سجل مرفوض: سجلنا بيفشل بصلابة، وسجل الترند بيتخطى ويتسجل.
+
+    main، ٢٨/١٢ ١٥:١٧: وكيل تاني ما يقدرش يوقف موقعنا بملف ناقص كتبه هو. سجل من مصدر
+    الرادار (`_source: trends.articles`) لو الباني رفضه، بيتكتب في
+    data/skipped-trend-records.json بالسبب وبيتخطى، وخطوة ٧ ما بتوقفش بسببه. سجلاتنا
+    إحنا بتفضل تفشل زي ما هي، لأن الرفض على شغلنا إشارة مش عقبة.
+    """
+    src = str((rec or {}).get("_source") or "")
+    row = {"slug": (rec or {}).get("slug"), "problems": problems,
+           "langs": langs, "source": src,
+           "at": dt.datetime.now(dt.timezone.utc).isoformat(timespec="seconds")}
+    # سجلات الرادار مش كلها بتحمل `_source` (اللي بيكتبها محرّك الترندس مباشرة بيحط
+    # الاسم في السلاج بس)، فالماركر الاتنين: الوسم لو موجود، والبريفكس `trend-` لو لأ.
+    _is_trend = src.startswith(TREND_SOURCE_MARK) or str((rec or {}).get("slug") or "").startswith("trend-")
+    if _is_trend:
+        SKIPPED_TREND.append(row)
+        print("  ~ سجل ترند اتخطى (ملك وكيل الترندس): %s — %s"
+              % (row["slug"], ", ".join(problems or [])))
+        return
+    rejected.append(row)
+
+
 def cmd_build(args):
     global OUTDIR, TEMPLATE, PREVIEW
     OUTDIR = getattr(args, "outdir", "") or ""
@@ -2807,8 +2833,7 @@ def cmd_build(args):
                     rec["langs"] = {c: rec["langs"][c] for c in rec["_langs_ok"]}
                     published.append(rec)
                     continue
-            rejected.append({"slug": rec.get("slug"), "problems": problems,
-                             "langs": {k: v for k, v in langs.items() if v}})
+            _reject(rec, problems, {k: v for k, v in langs.items() if v}, rejected)
             continue
         rec["langs"] = {c: rec["langs"][c] for c in rec["_langs_ok"]}
         published.append(rec)
@@ -2827,7 +2852,7 @@ def cmd_build(args):
     for rec in roundups:
         problems = gate_roundup(rec, verified_urls)
         if problems:
-            rejected.append({"slug": rec.get("slug"), "problems": problems, "langs": {}})
+            _reject(rec, problems, {}, rejected)
             continue
         published.append(rec)
 
@@ -2900,7 +2925,7 @@ def cmd_build(args):
             _kept_pub.append(_r)
         else:
             print("[isolate] no local share image, page not published: " + _s)
-            rejected.append({"slug": _s, "problems": ["no_local_share_image"], "langs": {}})
+            _reject(_r, ["no_local_share_image"], {}, rejected)
     published = _kept_pub
     try:
         import render_new
@@ -3421,7 +3446,24 @@ def cmd_build(args):
                       ensure_ascii=False, indent=1)
         except Exception:
             pass
+    if SKIPPED_TREND:
+        try:
+            prev = []
+            _p = os.path.join(HERE, "data", "skipped-trend-records.json")
+            if os.path.exists(_p):
+                prev = json.load(open(_p, encoding="utf-8"))
+                if not isinstance(prev, list):
+                    prev = []
+            keep = {(x.get("slug"), x.get("at")) for x in prev if isinstance(x, dict)}
+            for row in SKIPPED_TREND:
+                if (row.get("slug"), row.get("at")) not in keep:
+                    prev.append(row)
+            json.dump(prev[-300:], open(_p, "w", encoding="utf-8"),
+                      ensure_ascii=False, indent=1)
+        except Exception as e:  # noqa: BLE001
+            print("skipped-trend-records write failed: %s" % e)
     print(json.dumps({"published": [r["slug"] for r in published], "rejected": rejected,
+                      "skipped_trend": [r["slug"] for r in SKIPPED_TREND],
                       "stats": stats}, ensure_ascii=False, indent=1))
 
 
