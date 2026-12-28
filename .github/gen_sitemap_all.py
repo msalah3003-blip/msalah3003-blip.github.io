@@ -216,6 +216,17 @@ def main():
         'https://msalah3003-blip.github.io/future-world/UWb0ZFGPzoo.html',
         'https://msalah3003-blip.github.io/future-world/fw_6q3hWb6QC0o.html',
     )
+    # 2026-12-28 20:22 (coordination#1549, main 20:21): a page leaves this map for two reasons
+    # and two only: its own <meta name="robots"> says noindex, or it is named here with a written
+    # reason. "Thin" is a judgement, not evidence, and it is never a reason on its own.
+    # Every line is (path, reason) and every line prints in the run log.
+    EXCEPTIONS = {
+        '/future-world/2jqX94D7hfQ.html': 'noindex page built in its own repo; this tree cannot read its meta',
+        '/future-world/MEGJLq3mmRg.html': 'noindex page built in its own repo; this tree cannot read its meta',
+        '/future-world/UWb0ZFGPzoo.html': 'noindex page built in its own repo; this tree cannot read its meta',
+        '/future-world/fw_6q3hWb6QC0o.html': 'noindex page built in its own repo; this tree cannot read its meta',
+    }
+
     def is_page(u):
         if not u.startswith('https://msalah3003-blip.github.io'):
             return False
@@ -229,7 +240,7 @@ def main():
         last = path.rstrip('/').rsplit('/', 1)[-1]
         if '.' in last and not last.lower().endswith(('.html', '.htm')):
             return False
-        return path not in noindex_paths and u not in NOINDEX_EXTRA
+        return path not in noindex_paths and u not in NOINDEX_EXTRA and path not in EXCEPTIONS
 
     # 2026-12-27 (main): ØµÙØ­Ø© Ø­ÙÙÙÙØ© Ø§ÙØ¬ÙÙÙØ±ÙØªÙØ± ÙÙØ§ÙØ´ Ø¨ÙØ¬ÙØ¨ÙØ§Ø ÙØ£Ù Ø¥Ø¹Ø§Ø¯Ø© Ø¨ÙØ§Ø¡ ÙØ§ÙØª Ø¨ØªØ´ÙÙÙØ§
     # ÙÙ Ø§ÙØ®Ø±ÙØ·Ø© ÙÙ ØºÙØ± ÙØ§ Ø­Ø¯ ÙØ§Ø®Ø¯ Ø¨Ø§ÙÙ. ÙØ«Ø¨ÙØªØ© ÙÙØ§.
@@ -330,12 +341,16 @@ def main():
                     if loc in section_locs:
                         unexplained.append(loc)
                     continue
-                if path in noindex_paths or path in thin_paths:
+                if path in noindex_paths:
+                    print('drop  noindex  %s' % loc)
+                    continue
+                if path in EXCEPTIONS:
+                    print('drop  named    %s  (%s)' % (loc, EXCEPTIONS[path]))
                     continue
                 unexplained.append(loc)
             if unexplained:
-                sys.exit('refusing to write: %d urls against %d, and %d dropped page(s) are neither thin '
-                         'nor noindex - first: %s' % (len(urls), old_n, len(unexplained), unexplained[0]))
+                sys.exit('refusing to write: %d urls against %d, and %d dropped page(s) are neither '
+                         'noindex nor in EXCEPTIONS - first: %s' % (len(urls), old_n, len(unexplained), unexplained[0]))
             print('[map] large drop accepted: %d -> %d, no dropped page was still indexable'
                   % (old_n, len(urls)))
 
