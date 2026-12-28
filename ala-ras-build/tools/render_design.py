@@ -1160,8 +1160,11 @@ def all_page(site, stories):
             f'<li><a href="{prefix}disclaimer.html">إخلاء المسؤولية</a></li>'
             f'<li><a href="{prefix}contact.html">التواصل</a></li></ol></section>'
             f'</div></div></main>')
+    # 2026-12-29 01:18 (main): the archive is a way in for a reader, not a page that competes in
+    # the index. noindex, follow: the links still carry, the page does not rank.
     return (head(prefix, f'كل الصفحات · {SITE_NAME}',
-                 f'{total} صفحة من «{SITE_NAME}»، مرتبة بالقسم والتاريخ.')
+                 f'{total} صفحة من «{SITE_NAME}»، مرتبة بالقسم والتاريخ.',
+                 extra='<meta name="robots" content="noindex, follow">')
             + '</head>\n<body>'
             + f'<a class="skip" href="#main">تخطى إلى المحتوى</a>'
             + top(prefix, now) + mast(prefix, now, live_pages(site) or total, small=True)
@@ -1271,7 +1274,11 @@ def doc_page(page, site=None, present=None):
         body.append(f'<h2>{esc(sec.get("h") or "")}</h2>')
         for para in sec.get("p") or []:
             body.append(f'<p>{esc(para)}</p>')
-    return (head(prefix, f'{page["title"]} · {SITE_NAME}', page.get("lead") or page["title"])
+    # 2026-12-29 01:18 (main): four places build a title; this is the second. A page whose own
+    # title is the site name says it once, not "X · X".
+    _pt = (page.get("title") or "").strip()
+    _title = _pt if _pt == SITE_NAME.strip() else f'{_pt} · {SITE_NAME}'
+    return (head(prefix, _title, page.get("lead") or page["title"])
             + '</head>\n<body>\n' + f'<a class="skip" href="#main">تخطى إلى المحتوى</a>'
             + top(prefix, datetime.now(CAIRO))
             + mast(prefix, datetime.now(CAIRO), live_pages(site), small=True)

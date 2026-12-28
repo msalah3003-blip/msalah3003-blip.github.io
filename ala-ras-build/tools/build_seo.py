@@ -232,8 +232,11 @@ class Page:
         if override:
             return override
         if not self.is_article:
-            base = self.h1 or cfg["site"]["name"]
-            return f"{base} · {cfg['site']['name']}"
+            # 2026-12-29 01:18 (main): when the page's own heading is the site name, "X · X" is not
+            # a title. Say it once.
+            base = (self.h1 or cfg["site"]["name"]).strip()
+            name = cfg["site"]["name"].strip()
+            return base if base == name else f"{base} · {name}"
         # عنوان المقال: أول جملة من العنوان لو طلعت معقولة، وإلا قص عند كلمة
         head = self.headline
         if len(head) <= 62:
