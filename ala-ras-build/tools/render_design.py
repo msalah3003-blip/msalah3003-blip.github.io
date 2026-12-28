@@ -252,7 +252,8 @@ def live_pages(site):
     صفحة موجودة ومخدّمة للقارئ بتتحسب، حتى لو سجلها لسه محتاج شغل."""
     # 2026-12-28: العدّاد كان بيعدّ صفحات الفهرس (blogger/ trends/ all/) وصفحات السحب
     # (editorial-retracted/ بقالب noindex) كأنها مقالات، فيطلع 164 مقابل 163 في التدقيق
-    # mismatch كل يوم. العدّاد بقى بيعدّ اللي القارئ بيعتبره صفحة خبر: مش فهرس، ومش noindex.
+    # mismatch كل يوم. العدّاد بقى بيعدّ اللي القارئ بيعتبره صفحة خبر: مش فهرس.
+    # الـ`noindex` مش استثناء من العدّ: الصفحة على الموقع بتتحسب.
     # 2026-12-28 19:03 (main): 'en' joins the list. The English editions hub is an index page -
     # it lists the translated articles - and the counter read it as one more news page, so the
     # number stayed 142 while the audit said 141. An index is not an article in either language.
@@ -273,8 +274,10 @@ def live_pages(site):
                 head = open(idx, encoding='utf-8').read(4000)
             except OSError:
                 head = ''
-            if 'noindex' in head:
-                continue
+            # 2026-12-28 20:49 (main 19:28، باتش ٢٥-د): noindex توجيه لجوجل، مش عدّاد صفحات.
+            # صفحة سحب التحقيق (`jurf-al-sakhar-drone-strike`) موجودة والقارئ بيشوفها،
+            # فبتتحسب. الفهارس (`blogger`, `all`, `trends`, `en` نفسها) مستثناة من `keep` فوق،
+            # فمفيش فهرس بيتحسب مقال.
             n += 1
         # النسخ الإنجليزية متداخلة (en/<slug>/) وبتتحسب في الخريطة كمقال، فبتتحسب هنا كمان
         # وإلا العدّاد يطلع 160 والخريطة 162 والتدقيق mismatch كل يوم.
