@@ -302,6 +302,13 @@ def main():
                 sec = f.split('/')[0]
                 per[sec] = per.get(sec, 0) + 1
         made = {HOST + '/' + s + '/all.html' for s, n in per.items() if n >= 3}
+        # 2026-12-29 00:02 (A-03): the hub rule runs after the canonical filter, so a page the
+        # filter had just dropped came back through this set - /shop/all.html is the case, its own
+        # canonical is /shop/all/. The two sets the filter built are applied again to the pages
+        # added here; 29 of the 30 duplicate pages were dropped, this one was the survivor.
+        made = {u for u in made
+                if u.split('msalah3003-blip.github.io', 1)[-1] not in dup_canonical
+                and u.split('msalah3003-blip.github.io', 1)[-1] not in noindex_paths}
         urls = sorted(set(urls) | made | {HOST + '/all-articles.html'})
         print('build pages added: %d section hubs + all-articles' % len(made))
     except Exception as exc:  # a hub that cannot be read must not empty the map
