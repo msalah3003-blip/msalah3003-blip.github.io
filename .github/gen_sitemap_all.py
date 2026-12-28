@@ -177,6 +177,9 @@ def main():
     # different measures would put a page in one list and out of the other.
     _CHROME = re.compile(r'<(script|style|nav|footer|header)[^>]*>.*?</\1>', re.S | re.I)
     _TAGS = re.compile(r'<[^>]+>')
+    _TITLE = re.compile(r'<(title|h1)[^>]*>(.*?)</\1>', re.S | re.I)
+    _DASH = re.compile(r'\s[\u2014\u2013-]\s')
+    _DIGIT = re.compile(r'\d')
     thin_paths = set()
     for f in subprocess.run(['git', '-c', 'core.quotePath=false', 'ls-files', '-z', '*.html'],
                             capture_output=True, text=True).stdout.split('\0'):
@@ -187,7 +190,17 @@ def main():
         except OSError:
             continue
         plain = re.sub(r'\s+', ' ', _TAGS.sub(' ', _CHROME.sub(' ', body))).strip()
-        if len(plain) < 500:
+        if len(plain) >= 500:
+            continue
+        # 2026-12-28 (main 15:25): sixty khatawat-alsafha lesson pages were blocked as pagination and turned out
+        # to be 4700-6800 character worksheets titled like "حل صفحة ٤ — الكسور العشرية". A short page whose title
+        # is a sentence - a question, or a dash together with a number - is a real article and is never dropped.
+        _t = _TITLE.search(body)
+        if _t:
+            _tt = re.sub(r'\s+', ' ', _TAGS.sub(' ', _t.group(2))).strip()
+            if '\u061f' in _tt or (_DASH.search(_tt) and _DIGIT.search(_tt)):
+                continue
+        if True:
             thin_paths.add('/' + f)
             if f.endswith('/index.html'):
                 thin_paths.add('/' + f[:-len('index.html')])
