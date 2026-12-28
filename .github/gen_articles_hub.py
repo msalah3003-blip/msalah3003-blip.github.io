@@ -1,3 +1,13 @@
+SECTION_DESC = {
+    # وصف <القسم>/all.html لكل قسم ليه نسخته. القسم اللي مش هنا بياخد السطر العام.
+    'deep-depths': ('كل مقالات قسم الأعماق: الشعاب المرجانية مدن مش صخور، وأعمق نقطة في المحيط '
+                    'وليه المية هناك مش بتغلي، والحبار العملاق بعين بحجم طبق، والحوت اللي بيموت '
+                    'بيفتح مطعم في القاع. كل مقال بعنوانه ولينكه المباشر.'),
+    'water-atlas': ('كل مقالات أطلس الماء العربي: بحر قزوين بحر ولا بحيرة، وتحلية المية وطاقتها، '
+                    'ومية العالم المتجمدة في الجليد، والنيل اللي بيقطع صحرا، وقناة تحت الأرض بقالها '
+                    'ألفين سنة. كل مقال بعنوانه ولينكه المباشر.'),
+}
+
 #!/usr/bin/env python3
 """One page per section that lists every page in it, plus a root page that lists the sections.
 
@@ -111,8 +121,28 @@ def main():
         elif sec == 'al-aqeedah':
             desc = ('كل مقالات قسم العقيدة بالدليل، ١١ صفحة: تفسير سور قصيرة، ومعنى الشهادة وشروطها، '
                     'والفرق بين النبي والرسول، ومصادر الصور ورخصها. كل مسألة بدليلها.')
+        elif sec in SECTION_DESC:
+            # 2026-12-28 (main): the two hubs fell through to the generic line, which put the raw
+            # English slug inside Arabic copy ("كل مقالات قسم deep-depths"). Each section that has
+            # its own copy gets it here; no count, because a count drifts and the list below is
+            # already the index.
+            desc = SECTION_DESC[sec]
         else:
-            desc = 'كل مقالات قسم %s على الموقع: %d صفحة بالعنوان واللينك، محدَّثة.' % (sec, len(items))
+            # 2026-12-28 (main): no generated string may mix Arabic copy with an English slug.
+            # A section without its own description takes its Arabic name from its own index
+            # page, not from the folder name. The folder name is only a last resort.
+            title = ''
+            idx = os.path.join(site, sec, 'index.html')
+            if os.path.exists(idx):
+                with open(idx, encoding='utf-8') as fh:
+                    head = fh.read(4000)
+                mt = re.search(r'<title>(.*?)</title>', head, re.S)
+                if mt:
+                    title = re.sub(r'\s*[|·—-]\s*[^|·—-]{0,40}$', '', mt.group(1)).strip()
+            if title and not re.search(r'[A-Za-z]{3,}', title):
+                desc = '%s — كل المقالات في صفحة واحدة بالعنوان واللينك المباشر، محدَّثة كل ما ينشر مقال جديد.' % title
+            else:
+                desc = 'كل مقالات هذا القسم في صفحة واحدة: %d صفحة بالعنوان واللينك، محدَّثة.' % len(items)
         open(os.path.join(d, 'all.html'), 'w', encoding='utf-8').write(
             shell('كل مقالات %s' % sec, body, desc, '%s/%s/all.html' % (fin_host, sec)))
         made += 1
