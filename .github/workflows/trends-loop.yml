@@ -69,7 +69,12 @@ jobs:
       MAX_HOP: "24"
       # A build is only worth a slot once the feed is older than this. The build takes 20-22 minutes,
       # so a tick that fires during one is skipped by the busy check rather than queued.
-      MIN_AGE_MINUTES: "15"
+      # 2026-12-29 01:36 (main): 15 was below the build's own duration, so this number meant "build
+      # again as soon as the last one ends". Measured: the engine ran back to back, every pass fired 126
+      # Google News lookups, and the 23:04Z pass took 98 x HTTP 429 with both news sources failed.
+      # 45 leaves the feed inside the owner's 60-minute freshness target and gives the cache a chance
+      # to be warm on the next pass instead of cold on every one.
+      MIN_AGE_MINUTES: "45"
       ALARM_MINUTES: "45"
     steps:
       - name: Tick, dispatch, repeat

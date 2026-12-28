@@ -281,8 +281,13 @@ jobs:
       group: trends-writes
       cancel-in-progress: false
     # the desk verification job owns the daily cron; this job owns the hourly one and any manual run
-    # a dispatch is a person asking, so it always runs; a push or a workflow_run runs only when the
-    # gate says the published feed is old enough to be worth another pass.
+    # a dispatch is a person asking, so it always runs; a push, a workflow_run or the cron runs only
+    # when the gate says the published feed is old enough to be worth another pass.
+    # 2026-12-29 01:36 (main): the cron used to bypass the gate, so every */20 fire was a build whether
+    # the feed needed one or not. Measured tonight: the engine was never concurrent, it was continuous -
+    # a build takes 12-20 minutes and the loop asks again as soon as the feed passes its own minimum age,
+    # so the engine ran back to back and every pass fired 126 news lookups. The cron now asks like any
+    # other trigger and the gate answers; a fire that lands on a fresh feed costs a job that does nothing.
     # 2026-12-14: workflow_run was missing here. The workflow_run trigger woke this line every few
     # minutes (the publishing and site-registry workflows finish constantly), the gate ran and said
     # "the build runs", and then this job was skipped because its condition never mentioned
@@ -290,8 +295,7 @@ jobs:
     # while the log looked healthy. The gate already runs for workflow_run, so its answer decides.
     if: >-
       github.event_name == 'workflow_dispatch'
-      || github.event_name == 'schedule'
-      || ((github.event_name == 'push' || github.event_name == 'workflow_run') && needs.gate.outputs.go == 'true')
+      || ((github.event_name == 'push' || github.event_name == 'schedule' || github.event_name == 'workflow_run') && needs.gate.outputs.go == 'true')
     steps:
       - name: Checkout the hub
         uses: actions/checkout@v4
