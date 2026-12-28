@@ -161,6 +161,20 @@ def cmd_check(root, baseline_path):
         print("no baseline at %s: run snapshot first" % baseline_path, file=sys.stderr)
         return 2
     baseline = json.load(open(baseline_path, encoding="utf-8"))
+    if not baseline:
+        # An empty baseline used to print "gate ok: 0 pages" and exit 0: a gate that passes
+        # while checking nothing. Five sites sat like that with 355 pages between them.
+        # An empty baseline is only honest if the site really carries no ad blocks; if an ad
+        # block is back on a page, nobody has recorded what is expected and the gate is blind.
+        with_blocks = [(rel, block_count(read(path))) for rel, path in pages(root) if block_count(read(path))]
+        if with_blocks:
+            print("GATE BLIND: baseline is empty but %d page(s) carry ad blocks: %s"
+                  % (len(with_blocks), ", ".join(rel for rel, _ in with_blocks[:5])), file=sys.stderr)
+            print("record them with snapshot before trusting this gate", file=sys.stderr)
+            return 2
+        print("gate ok: baseline empty and no page carries an ad block (nothing to lose here; "
+              "the forbidden-network check is the one that applies)")
+        return 0
     failures = []
     checked = 0
     for rel, expected in sorted(baseline.items()):
