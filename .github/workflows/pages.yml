@@ -374,6 +374,14 @@ jobs:
       - name: "Guard: /go/sub/ pages point at their own handle"
         run: python3 .github/sub_links.py
 
+      - name: thin-noindex
+        # main, 2026-12-28 15:07: a page whose text is under 500 characters is not a page, and an
+        # indexed empty page lowers the whole site's assessment. It stays published, linked and
+        # reachable; it leaves the index with noindex,follow and returns when it grows.
+        # 15:13 — runs BEFORE the sitemap step, so the page also leaves the map in the same deploy
+        # (placed after it, the map kept the noindex page for a whole cycle: measured 3,471 locs).
+        run: python3 .github/thin_noindex.py --site _site
+
       - name: sitemap-from-tree-before-publish
         # main, 2026-12-26 13:38: the map is generated from the tree, not from the other maps, so a
         # page that exists cannot be outside it. 223 live pages were missing from the old map
@@ -453,12 +461,6 @@ jobs:
         # index,follow and in no map, because the maps are built from the tree. This adds
         # them to the built maps and collapses index.html locs to the directory URL.
         run: python3 .github/sitemap_include_generated.py --site _site
-
-      - name: thin-noindex
-        # main, 2026-12-28 15:07: a page whose text is under 500 characters is not a page, and an
-        # indexed empty page lowers the whole site's assessment. It stays published, linked and
-        # reachable; it leaves the index with noindex,follow and returns when it grows.
-        run: python3 .github/thin_noindex.py --site _site
 
       - name: ad-conflict-before-publish
         # main, 2026-12-26 13:18: one page may carry AdSense or a third-party network, never both —
