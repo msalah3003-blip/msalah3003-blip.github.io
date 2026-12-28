@@ -1332,6 +1332,53 @@ def enrich(payload):
         it["needs_new_site"] = False
         routed_to_site += 1
 
+    # --- geography: where the story happened, measured from the source and the headline ---------------
+    # main, 28 Dec 17:52: a geography field before any routing change. The queue could not answer
+    # "how many local Egyptian stories a day" without reading headlines by eye.
+    EG_DOMAINS = {
+        "masrawy.com", "youm7.com", "almasryalyoum.com", "dostor.org", "sada-elbalad.net",
+        "tahrirnews.com", "albawabhnews.com", "mobtada.com", "elfagr.org", "vetogate.com",
+        "cairo24.com", "shorouknews.com", "ahram.org.eg", "akhbarelyom.com", "algomhuria.net.eg",
+        "elwatannews.com",
+    }
+    EG_PLACES = (
+        "القاهرة", "الجيزة", "الإسكندرية", "الاسكندرية", "أسيوط", "اسيوط", "المنيا", "سوهاج", "قنا",
+        "الأقصر", "الاقصر", "أسوان", "اسوان", "البحر الأحمر", "مطروح", "شرم الشيخ", "الغردقة",
+        "بورسعيد", "السويس", "الإسماعيلية", "الاسماعيلية", "دمياط", "الدقهلية", "المنصورة",
+        "الشرقية", "الزقازيق", "القليوبية", "بنها", "كفر الشيخ", "الغربية", "طنطا", "المنوفية",
+        "شبين الكوم", "البحيرة", "دمنهور", "الفيوم", "بني سويف", "بنى سويف", "العريش", "سيناء",
+        "الوادي الجديد", "مرسى مطروح", "العاصمة الإدارية", "مدينة نصر", "المعادي", "حلوان",
+    )
+
+    def geo_of(it):
+        """{country, place, scope, basis} — من نطاق المصدر ومن العنوان، مش تخمين على النية."""
+        doms = [str(d).strip().lower() for d in (it.get("source_domains") or [])]
+        for o in (it.get("outlets") or []):
+            o = str(o).strip().lower()
+            if "." in o:
+                doms.append(o)
+        su = (it.get("source_url") or "").strip().lower()
+        if su:
+            doms.append(re.sub(r"^https?://([^/]+).*$", r"\1", su))
+        doms = [(d[4:] if d.startswith("www.") else d) for d in doms if d]
+        eg_domain = any(d.endswith(".eg") or d in EG_DOMAINS for d in doms)
+        title = (it.get("title_ar") or "") + " " + (it.get("title") or "")
+        place = next((p for p in EG_PLACES if p in title), None)
+        country = "EG" if (eg_domain or place) else None
+        if country == "EG":
+            scope = "domestic" if place else "egypt-related"
+        else:
+            scope = "unknown"
+        basis = "+".join([x for x in (("domain" if eg_domain else ""),
+                                      ("title" if place else "")) if x])
+        return {"country": country, "place": place, "scope": scope, "basis": basis}
+
+    for it in items:
+        it["geo"] = geo_of(it)
+    print("geo: %d of %d rows Egyptian (domestic %d)"
+          % (sum(1 for it in items if (it.get("geo") or {}).get("country") == "EG"), len(items),
+             sum(1 for it in items if (it.get("geo") or {}).get("scope") == "domestic")))
+
     # --- which candidates are ready to be built, and why the rest are not -----------------------------
     # 25 Dec: the feed carried 47 stories and one of them had a page. The site line asked for an order
     # to work in and a reason per row, so the reason is measured from facts the engine already holds -
@@ -2090,6 +2137,34 @@ os.replace(TMP, os.path.join(pub, "latest.json"))
 print("feed: %d bytes served, %d bytes full, %d items, %d with a page"
       % (os.path.getsize(os.path.join(pub, "latest.json")), os.path.getsize(FULL),
          len(thin["items"]), sum(1 for i in thin["items"] if i.get("page_exists"))))
+# --- the Egypt queue: the section's own feed, so local coverage stops waiting for leftovers -------
+# main, 28 Dec 17:52. Floor is main's condition: two outlets, so a water leak or a single-source
+# incident does not become news. Nothing is taken from another property here.
+EG_QUEUE = os.path.join(pub, "egypt-queue.json")
+eg_all = [it for it in payload.get("items") or []
+          if (it.get("geo") or {}).get("country") == "EG"]
+eg_rows = [it for it in eg_all
+           if int(it.get("outlet_count") or 0) >= 2
+           and it.get("why_not") in ("ready", "no-property")]
+eg_rows.sort(key=lambda it: (-float(it.get("score") or 0), str(it.get("story_first_seen") or "")))
+eg_doc = {"schema": "trends.egypt-queue/1", "generated_at": new,
+          "floor": "outlet_count >= 2", "count": len(eg_rows),
+          "rows": [{"slug": it.get("slug"), "title_ar": it.get("title_ar"),
+                    "title": it.get("title"), "score": it.get("score"),
+                    "outlet_count": it.get("outlet_count"),
+                    "place": (it.get("geo") or {}).get("place"),
+                    "scope": (it.get("geo") or {}).get("scope"),
+                    "source_url": it.get("source_url"),
+                    "story_first_seen": it.get("story_first_seen"),
+                    "page_exists": it.get("page_exists"),
+                    "why_not": it.get("why_not")} for it in eg_rows]}
+TMP = EG_QUEUE + ".tmp"
+with open(TMP, "w", encoding="utf-8") as f:
+    json.dump(eg_doc, f, ensure_ascii=False, indent=1)
+os.replace(TMP, EG_QUEUE)
+print("egypt queue: %d rows kept, %d Egyptian rows dropped for one outlet"
+      % (len(eg_rows), sum(1 for it in eg_all if int(it.get("outlet_count") or 0) < 2)))
+
 stamp = new.replace("-", "").replace(":", "")
 shutil.copyfile(FULL, os.path.join(pub, "history", stamp + ".json"))
 hdir = os.path.join(pub, "history")
