@@ -74,6 +74,7 @@ permissions:
   contents: read
   pages: write
   id-token: write
+  issues: write
 
 # 2026-12-14: the concurrency group lives on the deploy job now, not on the workflow. At workflow
 # level every run entered the `pages` group, and the group keeps one pending run only, so a run that
@@ -564,4 +565,39 @@ jobs:
               "https://api.github.com/repos/${{ github.repository }}/actions/workflows/pages.yml/dispatches" \
               -d '{"ref":"main"}' -w "\npages re-dispatch %{http_code}\n" || true
             exit 1
+          fi
+
+  notify:
+    # 2026-12-28 (main، #1397): الفشل الصامت هو العيب الأهم في المسار ده. بناء أحمر أو
+    # deploy فاشل معناه إن الموقع بيخدم نسخة أقدم ومحدش عارف — الزائر بيشوف 404 أو صفحة
+    # قديمة، والوكيل بيفتكر إنه نشر. كل فشل هنا بيسيب سجل في issues الريبو ده.
+    # (الـGITHUB_TOKEN بيكتب في issues الريبو ده بس؛ الـcoordination repo محتاج PAT
+    # ومفيش PAT في الريبو، فالسجل هنا وبيتبعت للوحة من الوكيل.)
+    needs: [build, deploy]
+    if: failure()
+    runs-on: ubuntu-latest
+    permissions:
+      issues: write
+    steps:
+      - name: Open or extend the deploy-failure record
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -uo pipefail
+          code=$(curl -sS -o /dev/null -m 20 -w '%{http_code}' "https://msalah3003-blip.github.io/" || echo 000)
+          title="[DEPLOY-FAIL] pages.yml ${GITHUB_SHA:0:8}"
+          body=$(printf '%s\n' \
+            "مسار النشر فشل — الموقع ممكن يكون بيخدم نسخة أقدم من \`main\`." \
+            "" \
+            "- التشغيل: $GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID" \
+            "- الكوميت: \`$GITHUB_SHA\` · الحدث: \`$GITHUB_EVENT_NAME\`" \
+            "- الرئيسية وقت الإشعار: \`$code\` (200 معناها الصفحة شغالة، بس مش بالضرورة بآخر كوميت)" \
+            "- أي خطوة فشلت: في اللينك فوق. \`build\` فشل = مفيش artifact جديد؛ \`deploy\` فشل = الـartifact ما اتنشرش." \
+            "" \
+            "قاعدة #1397: الكوميت في \`main\` ≠ صفحة مخدومة، والفشل لازم يبان من غير ما حد يفتح لوحة الأكشنز.")
+          existing=$(gh issue list --repo "$GITHUB_REPOSITORY" --state open --search "[DEPLOY-FAIL] pages.yml ${GITHUB_SHA:0:8} in:title" --json number --jq '.[0].number // empty' 2>/dev/null || true)
+          if [ -n "$existing" ]; then
+            gh issue comment "$existing" --repo "$GITHUB_REPOSITORY" --body "$body" && echo "commented on #$existing"
+          else
+            gh issue create --repo "$GITHUB_REPOSITORY" --title "$title" --body "$body" && echo "opened a new issue"
           fi

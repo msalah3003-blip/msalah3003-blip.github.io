@@ -29,6 +29,8 @@ concurrency:
   cancel-in-progress: false
 permissions:
   contents: write
+  actions: write
+  issues: write
 
 jobs:
   gate-build-publish:
@@ -244,21 +246,48 @@ jobs:
       # بـself-canonical اللي gen.py بيكتبه، والربط بينهم بيحصل باللينك (blog_crosslink.py).
 
       - name: Commit only this property's directory
+        id: publish
         run: |
           set -e
           git config user.name "ala-ras-kol-daqiqa"
           git config user.email "actions@users.noreply.github.com"
 
-          # محاولة الدفع: ٣ مرات، وكل مرة على رأس الريموت.
-          try_push() {
-            for i in 1 2 3; do
-              git fetch origin main || return 1
-              git rebase --abort 2>/dev/null || true
-              if git rebase origin/main && git push origin HEAD:main; then return 0; fi
-              git rebase --abort 2>/dev/null || true
-              sleep 5
-            done
+          # 2026-12-28 (main، #1398): التعارض مش رفض عابر، والقياس في اللوج:
+          # run 52263886969 خطوة «Commit only this property's directory» → ١٤+ ملف
+          # ala-ras-kol-daqiqa/trend-*/index.html بيتكتب من الاتنين (gen.py هنا،
+          # وtrends-pages.py عند وكيل تاني)، فالـrebase بيعارض على نفس الملفات في كل
+          # محاولة. التلات محاولات كانت بتخلص بنفس النتيجة، لأن إعادة المحاولة بنفس
+          # الشجرة مستحيل تنجح. الترتيب الجديد: rebase واحد، وبعد أول فشل على طول
+          # إعادة بناء على رأس الريموت (نفس اللي أثبت نفسه في trends.yml) — الشجرة
+          # بتتولد من جديد فوق الرأس فمفيش تعارض أصلًا.
+          echo "pushed=false" >> "$GITHUB_OUTPUT"
+
+          push_once() {
+            git fetch -q origin main || return 1
+            git rebase --abort 2>/dev/null || true
+            if git rebase -q origin/main && git push -q origin HEAD:main; then return 0; fi
+            git rebase --abort 2>/dev/null || true
             return 1
+          }
+
+          rebuild_on_head() {
+            git fetch -q origin main || return 1
+            # 2026-12-28: الباتش كان بيتاخد بـ`git diff` بعد الكوميت، يعني فاضي دايمًا،
+            # فحقول الأوديو كانت بتضيع في إعادة البناء. `git show HEAD` بياخد الكوميت نفسه.
+            git show HEAD -- ala-ras-build/editorial > /tmp/editorial.audio.patch || true
+            git reset --hard -q origin/main
+            if [ -s /tmp/editorial.audio.patch ]; then
+              git apply /tmp/editorial.audio.patch || echo "::warning::حقول الأوديو ما رجعتش — الصفحات هتتبني من غيرها"
+            fi
+            python3 ala-ras-build/gen.py build --feed data/trends/latest.json --outdir ../ala-ras-kol-daqiqa || return 1
+            python3 ala-ras-build/gen.py status --feed data/trends/latest.json --outdir ala-ras-kol-daqiqa > /tmp/status.rebuild.out 2>&1 || true
+            git add ala-ras-kol-daqiqa ala-ras-build
+            if git diff --cached --quiet; then
+              echo "رأس الريموت شايل الدورة دي بالفعل — مفيش حاجة تتدفع"
+              return 0
+            fi
+            git commit -q -m "ala-ras-kol-daqiqa: publish $(date -u +%FT%TZ) (rebuilt against head)"
+            return 0
           }
 
           git add ala-ras-kol-daqiqa ala-ras-build
@@ -266,31 +295,55 @@ jobs:
             echo "nothing to commit"
             exit 0
           fi
-          git commit -m "ala-ras-kol-daqiqa: publish $(date -u +%FT%TZ)"
-          if try_push; then echo pushed; exit 0; fi
+          git commit -q -m "ala-ras-kol-daqiqa: publish $(date -u +%FT%TZ)"
 
-          # main, 2026-12-28 11:18: تعارض الـrebase مش رفض عابر — إعادة المحاولة بنفس الشجرة
-          # مستحيل تنجح. في وكيل تاني بيكتب نفس الـproperty (صفحات تريند بتنزل في جذر
-          # ala-ras-kol-daqiqa/)، فالحل اللي أثبت نفسه في trends.yml: إعادة بناء على رأس الريموت.
-          # حقول الأوديو بتتحفظ في باتش وبتترجع بعد الـreset، عشان الصفحة ما تطلعش من غير مشغّل
-          # وهي معاها mp3.
-          echo "::warning::rebase/push فشل ٣ مرات — إعادة بناء على رأس الريموت"
-          git diff -- ala-ras-build/editorial > /tmp/editorial.audio.patch || true
-          git reset --hard origin/main
-          if [ -s /tmp/editorial.audio.patch ]; then
-            git apply /tmp/editorial.audio.patch || echo "::warning::حقول الأوديو ما رجعتش — الصفحات هتتبني من غيرها"
-          fi
-          python3 ala-ras-build/gen.py build --feed data/trends/latest.json --outdir ../ala-ras-kol-daqiqa
-          python3 ala-ras-build/gen.py status --feed data/trends/latest.json --outdir ala-ras-kol-daqiqa > /tmp/status.rebuild.out 2>&1 || true
-          git add ala-ras-kol-daqiqa ala-ras-build
-          if git diff --cached --quiet; then
-            echo "رأس الريموت شايل الدورة دي بالفعل — مفيش حاجة تتدفع"
+          if push_once; then
+            echo "pushed"
+            echo "pushed=true" >> "$GITHUB_OUTPUT"
             exit 0
           fi
-          git commit -m "ala-ras-kol-daqiqa: publish $(date -u +%FT%TZ) (rebuilt against head)"
-          if try_push; then echo "pushed (rebuilt against head)"; exit 0; fi
-          echo "::error title=ala-ras-kol-daqiqa::الكوميت ما اتدفعش بعد ٣ محاولات + إعادة بناء — الصفحات مش هتظهر للناس"
-          exit 1
+
+          echo "::warning::rebase/push فشل — إعادة بناء على رأس الريموت"
+          ok=0
+          for i in 1 2 3; do
+            if rebuild_on_head && git push -q origin HEAD:main; then
+              ok=1
+              echo "pushed (rebuilt against head, attempt $i)"
+              echo "pushed=true" >> "$GITHUB_OUTPUT"
+              break
+            fi
+            sleep 5
+          done
+          if [ "$ok" != "1" ]; then
+            echo "::error title=ala-ras-kol-daqiqa::الكوميت ما اتدفعش بعد rebase + ٣ إعادات بناء — الصفحات مش هتظهر للناس"
+            exit 1
+          fi
+
+      - name: Ask Pages to deploy this commit (coordination#1397)
+        # 2026-12-28 (main): كوميت الـbot مش بيشغّل push-workflows، فالنشر بيعتمد على
+        # workflow_run أو على المراقب. القاعدة في #1397: كل نشر بينتهي بطلب نشر صريح.
+        # بنطلبه بس لو الكوميت اللي دفعناه لسه رأس main، عشان ما نطلبش deploy لنسخة قديمة.
+        if: steps.publish.outputs.pushed == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -uo pipefail
+          git fetch -q origin main || true
+          head=$(git rev-parse origin/main)
+          ours=$(git rev-parse HEAD)
+          echo "main=$head ours=$ours"
+          if [ "$head" != "$ours" ]; then
+            echo "::notice::main اتحرك بعد الدفعة ($head) — النشر بتاعه هو اللي هيعمل deploy"
+            exit 0
+          fi
+          code=$(curl -sS -o /tmp/dispatch.out -w '%{http_code}' -X POST \
+            -H "Authorization: Bearer $GH_TOKEN" \
+            -H "Accept: application/vnd.github+json" \
+            "$GITHUB_API_URL/repos/$GITHUB_REPOSITORY/actions/workflows/pages.yml/dispatches" \
+            -d '{"ref":"main"}')
+          echo "pages dispatch -> $code"
+          cat /tmp/dispatch.out || true
+          [ "$code" = "204" ] || echo "::warning title=ala-ras-kol-daqiqa::pages dispatch رجع $code — النشر هيعتمد على المراقب"
 
       - name: Verify the served pages return 200 (proof, not a green run)
         run: |
@@ -353,3 +406,29 @@ jobs:
             echo "status ok"
           fi
           exit 0
+
+      - name: Say it in an issue when this cycle failed (silent failure = a 404 nobody knows about)
+        # 2026-12-28 (main، #1398): الفشل كان صامت. كوميت ما اتدفعش = الصفحات مش
+        # هتظهر، ومحدش بيعرف غير لو فتح لوحة الأكشنز. الإشعار بقى جزء من التشغيل.
+        # الـGITHUB_TOKEN بيكتب في issues الريبو ده بس (مفيش PAT في الريبو)، فالسجل
+        # هنا — واللينك بيتبعت لـcoordination#1398 من الوكيل المسؤول.
+        if: failure()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -uo pipefail
+          title="[PUBLISH-FAIL] ala-ras-kol-daqiqa ${GITHUB_SHA:0:8}"
+          body=$(printf '%s\n' \
+            "تشغيل فاشل على \`ala-ras-kol-daqiqa\` — الصفحات الجديدة ممكن تكون **مش** على الموقع." \
+            "" \
+            "- التشغيل: $GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID" \
+            "- الكوميت: \`$GITHUB_SHA\` · الحدث: \`$GITHUB_EVENT_NAME\`" \
+            "- الخطوات اللي فشلت: موجودة في اللينك فوق. لو «Commit only this property's directory» يبقى البناء اتعمل وما اتدفعش." \
+            "" \
+            "قاعدة #1398: أي كوميت بيفشل لازم يبعت إشعار — وده الإشعار.")
+          existing=$(gh issue list --repo "$GITHUB_REPOSITORY" --state open --search "[PUBLISH-FAIL] ala-ras-kol-daqiqa ${GITHUB_SHA:0:8} in:title" --json number --jq '.[0].number // empty' 2>/dev/null || true)
+          if [ -n "$existing" ]; then
+            gh issue comment "$existing" --repo "$GITHUB_REPOSITORY" --body "$body" && echo "commented on #$existing"
+          else
+            gh issue create --repo "$GITHUB_REPOSITORY" --title "$title" --body "$body" && echo "opened a new issue"
+          fi
