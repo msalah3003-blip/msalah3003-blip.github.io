@@ -306,6 +306,13 @@ def build_head(page, cfg, base):
     og = base + page.og_image(cfg)
     rel_prefix = "../" * page.depth
     robots = cfg["pages"].get(page.rel, {}).get("robots", "index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1")
+    # 2026-12-29 01:24 (main): the section archive is a way in for a reader, not a page that
+    # competes in the index. Set here because this file writes the robots tag last - the tag the
+    # page itself carries was being overwritten with index,follow on every deploy.
+    _rel = '/' + (page.rel or '').lstrip('/')
+    if _rel.endswith('/all/index.html') or _rel.endswith('/all.html'):
+        robots = 'noindex,follow'
+
 
     org = {
         "@type": "NewsMediaOrganization",
