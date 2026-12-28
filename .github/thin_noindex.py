@@ -1,0 +1,73 @@
+#!/usr/bin/env python3
+# -*- coding: utf-8 -*-
+"""Take thin pages out of the index until they are written.
+
+main, 2026-12-28 14:52: every one of the 3471 sitemap URLs was fetched and its text counted: 36% are under
+1500 characters and 500 are under 500. A page with 200 characters is not a page, and an indexed empty page
+lowers the whole site's assessment, so it also hurts the 44 pages that do rank. This does not delete anything
+and does not unlink anything: the page stays, it just leaves the index with noindex,follow, and comes back on
+its own the day it grows past the limit.
+
+Measured the same way as the audit: strip script/style/nav/footer/header, strip tags, collapse whitespace.
+
+Usage: python3 .github/thin_noindex.py --site _site [--limit 500] [--dry-run]
+"""
+import argparse
+import os
+import re
+import sys
+
+CHROME = re.compile(r'<(script|style|nav|footer|header)[^>]*>.*?</\1>', re.S | re.I)
+TAGS = re.compile(r'<[^>]+>')
+ROBOTS = re.compile(r'<meta[^>]+name=["\']robots["\'][^>]*>', re.I)
+ENT = re.compile(r'&[a-zA-Z#0-9]+;')
+
+
+def text_len(html):
+    s = CHROME.sub(' ', html)
+    s = TAGS.sub(' ', s)
+    s = ENT.sub(' ', s)
+    return len(re.sub(r'\s+', ' ', s).strip())
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument('--site', default='_site')
+    ap.add_argument('--limit', type=int, default=500)
+    ap.add_argument('--dry-run', action='store_true')
+    a = ap.parse_args()
+    scanned = thin = marked = already = nohead = 0
+    for root, _d, files in os.walk(a.site):
+        for name in files:
+            if not name.endswith(('.html', '.htm')):
+                continue
+            p = os.path.join(root, name)
+            try:
+                s = open(p, encoding='utf-8', errors='surrogateescape').read()
+            except OSError:
+                continue
+            scanned += 1
+            n = text_len(s)
+            if n >= a.limit:
+                continue
+            thin += 1
+            if 'noindex' in s:
+                already += 1
+                continue
+            if '</head>' not in s:
+                nohead += 1
+                continue
+            tag = '<meta name="robots" content="noindex,follow">'
+            new = ROBOTS.sub(tag, s, count=1) if ROBOTS.search(s) else s.replace('</head>', tag + '</head>', 1)
+            if not a.dry_run:
+                open(p, 'w', encoding='utf-8', errors='surrogateescape').write(new)
+            marked += 1
+    print('pages scanned   : %d' % scanned)
+    print('thin (<%d chars): %d' % (a.limit, thin))
+    print('noindex added   : %d' % marked)
+    print('already noindex : %d' % already)
+    print('no </head>      : %d' % nohead)
+
+
+if __name__ == '__main__':
+    main()
