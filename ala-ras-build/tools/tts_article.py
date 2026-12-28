@@ -14,6 +14,7 @@ main، ٢٨/١٢ ١٠:٣٥: خط TTS في البايبلاين، صوت عربي
 import argparse
 import asyncio
 import json
+import time
 import os
 import sys
 
@@ -43,7 +44,7 @@ def article_text(rec):
     return text
 
 
-def _chunks(text, limit=900):
+def _chunks(text, limit=400):
     """يقسّم النص لفقرات تحت الحد اللي الخدمة بتقبله، وبيحافظ على ترتيب الفقرات."""
     out, cur = [], ""
     for para in [p.strip() for p in text.split("\n") if p.strip()]:
@@ -103,9 +104,21 @@ def main():
     try:
         for i, ch in enumerate(chunks):
             tmp = out + ".part%d" % i
-            asyncio.run(edge_tts.Communicate(ch, a.voice, rate=a.rate).save(tmp))
-            if not os.path.exists(tmp) or os.path.getsize(tmp) < 5000:
-                raise RuntimeError("chunk %d came back empty" % i)
+            # الخدمة بترفض النصوص الأطول بـclose code 1000، فبنجرب كل جزء تلات مرات
+            # بفاصل قصير قبل ما نستسلم — والفشل هنا مش بيمنع النشر بأي حال.
+            last = None
+            for attempt in range(3):
+                try:
+                    asyncio.run(edge_tts.Communicate(ch, a.voice, rate=a.rate).save(tmp))
+                    if os.path.exists(tmp) and os.path.getsize(tmp) >= 3000:
+                        last = None
+                        break
+                    last = RuntimeError("chunk %d came back empty" % i)
+                except Exception as e:  # noqa: BLE001
+                    last = e
+                time.sleep(1.5)
+            if last is not None:
+                raise last
             tmp_paths.append(tmp)
         with open(out, "wb") as w:
             for tmp in tmp_paths:
