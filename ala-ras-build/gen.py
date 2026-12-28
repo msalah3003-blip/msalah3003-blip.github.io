@@ -2972,6 +2972,50 @@ def cmd_build(args):
         print("render_new unavailable (%s) — falling back to the old renderer" % e)
         render_new = None
 
+    # 2026-12-28 18:38/18:48: data_page is rendered inside write_pages, so the section map must
+    # exist before that call. It also has to cover three kinds of page the record list alone misses:
+    # the four daily service pages (their own generator, section in daily-services.json), the English
+    # editions under en/<slug>/, and records whose section name is not a canonical key (economy, ai).
+    # Anything still unknown is printed - a value nobody can place must be visible, not absorbed.
+    _SEC_KEYS = {'tech', 'money', 'science', 'world', 'egypt', 'culture', 'sport', 'faith', 'build'}
+    _SEC_ALIAS = {"economy": "money", "business": "money", "ai": "tech", "technology": "tech",
+                  "space": "science", "health": "science", "religion": "faith"}
+    try:
+        _sec_map = {rec["slug"]: (rec.get("field") or rec.get("section") or "")
+                    for rec in published if rec.get("slug")}
+        try:
+            _ds = json.load(open(os.path.join(HERE, "data", "daily-services.json"), encoding="utf-8"))
+            for _row in _ds.get("pages") or []:
+                if _row.get("slug") and _row.get("section"):
+                    _sec_map.setdefault(_row["slug"], _row["section"])
+        except (OSError, ValueError):
+            pass
+        for _rec in published:
+            _s = (_rec.get("slug") or "").strip()
+            if _s and "en" in (_rec.get("langs") or {}):
+                _sec_map.setdefault("en/" + _s, _rec.get("field") or _rec.get("section") or "")
+        _unknown = {}
+        for _slug, _sec in list(_sec_map.items()):
+            _s = str(_sec or "").strip()
+            _k = (_s.lower() if _s.lower() in _SEC_KEYS
+                  else _SEC_ALIAS.get(_s.lower(), ""))
+            if not _k:
+                _unknown[_s] = _unknown.get(_s, 0) + 1
+                _sec_map.pop(_slug, None)
+                continue
+            _sec_map[_slug] = _k
+        if _unknown:
+            print("page-sections: أقسام مش معروفة اتشالت: %s"
+                  % ", ".join("%s×%d" % (k or "فاضي", v) for k, v in sorted(_unknown.items())))
+        _p = os.path.join(HERE, "data", "page-sections.json")
+        os.makedirs(os.path.dirname(_p), exist_ok=True)
+        with open(_p, "w", encoding="utf-8") as _fh:
+            json.dump({"updated_at": dt.datetime.now().isoformat(timespec="seconds"),
+                       "count": len(_sec_map), "sections": _sec_map},
+                      _fh, ensure_ascii=False, indent=1, sort_keys=True)
+        print("page-sections: %d صفحة مصنّفة" % len(_sec_map))
+    except Exception as _e:  # noqa: BLE001
+        print("page-sections: اتخطى (%s)" % _e)
     if render_new is not None:
         render_new.write_pages(
             published, site_dir, write,
