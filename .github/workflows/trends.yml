@@ -420,9 +420,14 @@ jobs:
           FEED_TTL_MIN: "60"
           # CPU seconds. A healthy pass spends 90-150; this is a ceiling, not a target.
           TREND_PASS_DEADLINE: "900"
-          # 2026-12-28 21:21: restored after the diagnostic run (52366552296) that used a 300-second
-          # wall ceiling to make the hang name its stage. The values below are the shipped ones.
-          # TREND_WALL_CEILING stays at its default (1800) - not set here on purpose.
+          # 2026-12-28 21:26: set here for good, at half the 1800 default. A pass that hangs on the
+          # network must give up inside a cycle, not hold the runner for half an hour with a frozen
+          # feed behind it (#1558). Healthy passes finish in minutes, so this is still a runaway guard.
+          TREND_WALL_CEILING: "900"
+          # 2026-12-28 21:26: stdout in CI is a pipe, so Python block-buffers it and a pass that dies
+          # takes its last minutes of log lines with it. Unbuffered, the stage and source lines are in
+          # the log when the ceiling fires.
+          PYTHONUNBUFFERED: "1"
         run: |
           cd .engine
           python3 arabic_run.py
