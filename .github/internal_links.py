@@ -439,8 +439,13 @@ def sub_channels(base):
     if not os.path.isdir(d):
         return 0
     # each subscription page is go/sub/<handle>/index.html
+    # 2026-12-28: the chooser listed every go/sub/ folder, so a channel with a second counter
+    # folder (sub-<handle>-cm, the pinned-comment experiment) appeared twice and the reader had
+    # no way to tell the two rows apart. The -cm folders keep their pages and their counters;
+    # they just stop being a second row for a channel that is already listed.
     names = sorted(n for n in os.listdir(d)
-                   if os.path.isfile(os.path.join(d, n, 'index.html')))
+                   if os.path.isfile(os.path.join(d, n, 'index.html'))
+                   and not n.endswith('-cm'))
     if not names:
         return 0
     rows = []
