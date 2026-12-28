@@ -36,7 +36,9 @@ import subprocess
 import sys
 import urllib.parse
 
-SKIP = re.compile(r'(^|/)(404|all-pages(-\d+)?|index-all|page-\d+|all-articles|feed)\.html$')
+# 2026-12-29 01:18 (main): `all` joins the skip list - /SECTION/all.html was linking to itself
+# from the hub it lives on. /SECTION/all/ is the archive; the .html twin is a redirect.
+SKIP = re.compile(r'(^|/)(404|all|all-pages(-\d+)?|index-all|page-\d+|all-articles|feed)\.html$')
 SKIP_DIRS = ('.github/', '_site/', 'node_modules/', 'assets/', 'ala-ras-build/', '_src/', 'data/')
 fin_host = 'https://msalah3003-blip.github.io'
 NOINDEX = re.compile(r'<meta[^>]+name=["\']robots["\'][^>]+content=["\'][^"\']*noindex', re.I)
@@ -168,6 +170,22 @@ def main():
                 desc = '%s — كل المقالات في صفحة واحدة بالعنوان واللينك المباشر، محدَّثة كل ما ينشر مقال جديد.' % title
             else:
                 desc = 'كل مقالات هذا القسم في صفحة واحدة: %d صفحة بالعنوان واللينك، محدَّثة.' % len(items)
+        # 2026-12-29 01:18 (main): one archive per section. A section whose builder already writes
+        # its archive at all/index.html (ala-ras-kol-daqiqa) must not also get a full all.html page -
+        # two archives of the same content, both index,follow, both in the sitemap. The .html twin
+        # becomes a redirect to the archive: same URL people may already hold, one page in the index.
+        if os.path.exists(os.path.join(d, 'all', 'index.html')):
+            open(os.path.join(d, 'all.html'), 'w', encoding='utf-8').write(
+                '<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8">'
+                '<title>كل الصفحات — %s</title>'
+                '<meta name="robots" content="noindex, follow">'
+                '<link rel="canonical" href="%s/%s/all/">'
+                '<meta http-equiv="refresh" content="0; url=/%s/all/">'
+                "<script>location.replace('/%s/all/')</script>"
+                '</head><body><p><a href="/%s/all/">كل الصفحات</a></p></body></html>'
+                % (sec, fin_host, sec, sec, sec, sec))
+            made += 1
+            continue
         open(os.path.join(d, 'all.html'), 'w', encoding='utf-8').write(
             shell(sec_head, body, desc, '%s/%s/all.html' % (fin_host, sec)))
         made += 1
