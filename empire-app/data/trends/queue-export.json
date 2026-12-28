@@ -1,11 +1,11 @@
 {
  "schema": "empire.trends.queue-export/1",
- "generated_at": "2026-12-28T05:21:28Z",
- "source_payload_generated_at": "2026-12-28T05:07:01Z",
+ "generated_at": "2026-12-28T05:47:56Z",
+ "source_payload_generated_at": "2026-12-28T05:33:31Z",
  "input_age_hours": 0.24,
  "age_note": "generated_at is when this file was BUILT. source_payload_generated_at is the engine payload it was built from, and input_age_hours is how old that input was at build time. Show the input age, not the build age: a fresh stamp on a stale input is how a frozen queue reads as a live one.",
  "note": "every row that passed every gate this build and is waiting for a publishing slot. Fields are the ones the production line asked for. Other surfaces (Medium, Quora, social) can take the same rows: the gate work is already done.",
- "count": 111,
+ "count": 112,
  "rows": [
   {
    "topic_id": "t-0deca13f54c3",
@@ -16,13 +16,13 @@
    "channel": "mostaqbal-alalam",
    "language": "ar",
    "kind": "news",
-   "kind_basis": "event_date=2026-12-27T21:58:21Z",
-   "why_now": "9888 views on «تعدين البتكوين»",
-   "demand_volume": 9888,
+   "kind_basis": "event_date=2026-12-27T22:00:36Z",
+   "why_now": "9434 views on «تعدين البتكوين»",
+   "demand_volume": 9434,
    "demand_phrase": "تعدين البتكوين",
-   "demand_metric": "median views per video, uploads in the last 7 days (10 videos)",
+   "demand_metric": "median views per video, uploads in the last 7 days (12 videos)",
    "demand_endpoint": "https://www.youtube.com/results?search_query=%D8%AA%D8%B9%D8%AF%D9%8A%D9%86%20%D8%A7%D9%84%D8%A8%D8%AA%D9%83%D9%88%D9%8A%D9%86&hl=ar&gl=EG&sp=EgIIAw%3D%3D",
-   "demand_fetched_at": "2026-12-28T05:10:19Z",
+   "demand_fetched_at": "2026-12-28T05:36:34Z",
    "demand_status": "the number was measured on «تعدين البتكوين», a fragment of the headline with no entity behind it: not this story's demand",
    "source_urls": [
     "https://enterpriseam.com/uae-ar/2026/12/28/%D8%B4%D8%B1%D9%83%D8%A7%D8%AA-%D8%AA%D8%B9%D8%AF%D9%8A%D9%86-%D8%A7%D9%84%D8%A8%D8%AA%D9%83%D9%88%D9%8A%D9%86-%D8%A7%D9%84%D8%A5%D9%85%D8%A7%D8%B1%D8%A7%D8%AA%D9%8A%D8%A9-%D8%AA%D8%B1%D8%A7%D9%87/",
@@ -84,8 +84,79 @@
     }
    ],
    "gate_status": "passed every gate; waiting for a publishing slot",
-   "why_it_passed": "kind=news (event_date=2026-12-27T21:58:21Z); site fits: mostaqbal-alalam; phrase «تعدين البتكوين» measured at 9888 views from https://www.youtube.com/results?search_query=%D8%AA%D8%B9%D8%AF%D9%8A%D9%86%20%D8%A7%D9%84%D8%A8%D8%AA%D9%83%D9%88%D9%8A%D9%86&hl=ar&gl=EG&sp=EgIIAw%3D%3D at 2026-12-28T05:10:19Z",
-   "age_days": 0.3
+   "why_it_passed": "kind=news (event_date=2026-12-27T22:00:36Z); site fits: mostaqbal-alalam; phrase «تعدين البتكوين» measured at 9434 views from https://www.youtube.com/results?search_query=%D8%AA%D8%B9%D8%AF%D9%8A%D9%86%20%D8%A7%D9%84%D8%A8%D8%AA%D9%83%D9%88%D9%8A%D9%86&hl=ar&gl=EG&sp=EgIIAw%3D%3D at 2026-12-28T05:36:34Z",
+   "age_days": 0.32
+  },
+  {
+   "topic_id": "t-96d49d590723",
+   "topic": "أم كلثوم (مطربة)",
+   "question": "أم كلثوم (مطربة)",
+   "entity": null,
+   "site_slug": "qisas-ar",
+   "channel": "qisas-ar",
+   "language": "ar",
+   "kind": null,
+   "kind_basis": null,
+   "why_now": "11004 views on «أم كلثوم (مطربة)»",
+   "demand_volume": 11004,
+   "demand_phrase": "أم كلثوم (مطربة)",
+   "demand_metric": "median views per video, uploads in the last 7 days (6 videos)",
+   "demand_endpoint": "https://www.youtube.com/results?search_query=%D8%A3%D9%85%20%D9%83%D9%84%D8%AB%D9%88%D9%85%20%28%D9%85%D8%B7%D8%B1%D8%A8%D8%A9%29&hl=ar&gl=EG&sp=EgIIAw%3D%3D",
+   "demand_fetched_at": "2026-12-28T05:36:21Z",
+   "demand_status": "the phrase names the story, so the number ranks this row",
+   "source_urls": [
+    "https://ar.wikipedia.org/wiki/أم_كلثوم_(مطربة)"
+   ],
+   "source_outlets": [],
+   "predecessor_url": null,
+   "angle_hint": "أم كلثوم مطربة",
+   "surfaces": [
+    {
+     "surface": "blogger",
+     "target": "qisas-ar",
+     "state": "paced",
+     "note": "Blogger API rate limit, not a daily quota: a 429 at 18:38 was writing again at 19:05. Writes need spacing, the rows are not stranded. Exact number and scope being read from the Cloud console by the production line."
+    },
+    {
+     "surface": "social",
+     "target": "x-mohamedsala7o",
+     "state": "open",
+     "note": "a short post on the row's own fact and link"
+    },
+    {
+     "surface": "social",
+     "target": "bluesky-estate",
+     "state": "open",
+     "note": "a short post on the row's own fact and link"
+    },
+    {
+     "surface": "social",
+     "target": "telegram-oneworldbyai",
+     "state": "open",
+     "note": "a short post on the row's own fact and link"
+    },
+    {
+     "surface": "social",
+     "target": "linkedin-personal",
+     "state": "open",
+     "note": "a short post on the row's own fact and link"
+    },
+    {
+     "surface": "social",
+     "target": "pinterest-msalah3003",
+     "state": "open",
+     "note": "a short post on the row's own fact and link"
+    },
+    {
+     "surface": "social",
+     "target": "tumblr-msalah3003",
+     "state": "open",
+     "note": "a short post on the row's own fact and link"
+    }
+   ],
+   "gate_status": "passed every gate; waiting for a publishing slot",
+   "why_it_passed": "kind=unknown (no basis recorded); site fits: qisas-ar; phrase «أم كلثوم (مطربة)» measured at 11004 views from https://www.youtube.com/results?search_query=%D8%A3%D9%85%20%D9%83%D9%84%D8%AB%D9%88%D9%85%20%28%D9%85%D8%B7%D8%B1%D8%A8%D8%A9%29&hl=ar&gl=EG&sp=EgIIAw%3D%3D at 2026-12-28T05:36:21Z",
+   "age_days": null
   },
   {
    "topic_id": "t-f6efecf1d50d",
@@ -95,21 +166,22 @@
    "site_slug": "ulum-basita-science",
    "channel": "ulum-basita-science",
    "language": "ar",
-   "kind": null,
-   "kind_basis": null,
-   "why_now": "9419 views on «ليه الاحلام تتكرر»",
-   "demand_volume": 9419,
+   "kind": "evergreen",
+   "kind_basis": "no dated event, no news verb, no casualty count",
+   "why_now": "9546 views on «ليه الاحلام تتكرر»",
+   "demand_volume": 9546,
    "demand_phrase": "ليه الاحلام تتكرر",
    "demand_metric": "median views per video, uploads in the last 7 days (38 videos)",
    "demand_endpoint": "https://www.youtube.com/results?search_query=%D9%84%D9%8A%D9%87%20%D8%A7%D9%84%D8%A7%D8%AD%D9%84%D8%A7%D9%85%20%D8%AA%D8%AA%D9%83%D8%B1%D8%B1&hl=ar&gl=EG&sp=EgIIAw%3D%3D",
-   "demand_fetched_at": "2026-12-28T05:09:32Z",
+   "demand_fetched_at": "2026-12-28T05:35:56Z",
    "demand_status": "the phrase names the story, so the number ranks this row",
    "source_urls": [
-    "https://ar.wikipedia.org/wiki/%D8%A7%D9%84%D8%A3%D8%AD%D9%84%D8%A7%D9%85"
+    "https://ar.wikipedia.org/wiki/%D8%A7%D9%84%D8%A3%D8%AD%D9%84%D8%A7%D9%85",
+    "https://news.google.com/rss/articles/CBMi2AJBVV95cUxNN2YzVjlpZWhHR2gwRkhuRHA4VHpheHRDNHpxdTk1bG5SaWxBcGtydXhGZnRtcGR6cS1NMkFDSXVwWGFXd1JPVDlwaC0zOUJjcUt5ajZJU2ZPLXpQcjNrMld3aXZHcWtyTkhSeXdrZU1Vck15c3dldVcwV3JFc3NBakNPZFAyckFINmJnaElZT3ZZd0JJbkg0UUtoN0FOc29lbzlhekRtMVF6Q3owakI0Rzg2dlhsNVB3U0dZY25BTklzejhXMHhlQUJMWmxjUVdCaGdTVm5oUlNfUWFGdkdJR01JLV9OdHFLdTAwbDZSZUJZQXFUc0xXVjJadlkzM3BHNVdlcjRGRU11VVpweWtfQUVrZlRBY1RFQllzUUF2OXpTUDExY0hIQ1kzZTRtVnYzOHRoQ3ZVLUYyQkszbXVOMjAtNV9RTExNZm81dTlNMHFtUFlpcnBxVA?oc=5"
    ],
    "source_outlets": [],
    "predecessor_url": null,
-   "angle_hint": "9,355 وسيط مشاهدات في 7 أيام. الصفحة المرجعية: مقال «الأحلام» على ويكيبيديا العربية.",
+   "angle_hint": "10,117 وسيط مشاهدات في 7 أيام. الصفحة المرجعية: مقال «الأحلام» على ويكيبيديا العربية.",
    "surfaces": [
     {
      "surface": "blogger",
@@ -158,10 +230,16 @@
      "target": "question-shaped row",
      "state": "open",
      "note": "the row is a question, so it is an answer body, not a headline"
+    },
+    {
+     "surface": "medium",
+     "target": "article with sources",
+     "state": "open",
+     "note": "two or more independent sources are already attached"
     }
    ],
    "gate_status": "passed every gate; waiting for a publishing slot",
-   "why_it_passed": "kind=unknown (no basis recorded); site fits: ulum-basita-science; phrase «ليه الاحلام تتكرر» measured at 9419 views from https://www.youtube.com/results?search_query=%D9%84%D9%8A%D9%87%20%D8%A7%D9%84%D8%A7%D8%AD%D9%84%D8%A7%D9%85%20%D8%AA%D8%AA%D9%83%D8%B1%D8%B1&hl=ar&gl=EG&sp=EgIIAw%3D%3D at 2026-12-28T05:09:32Z",
+   "why_it_passed": "kind=evergreen (no dated event, no news verb, no casualty count); site fits: ulum-basita-science; phrase «ليه الاحلام تتكرر» measured at 9546 views from https://www.youtube.com/results?search_query=%D9%84%D9%8A%D9%87%20%D8%A7%D9%84%D8%A7%D8%AD%D9%84%D8%A7%D9%85%20%D8%AA%D8%AA%D9%83%D8%B1%D8%B1&hl=ar&gl=EG&sp=EgIIAw%3D%3D at 2026-12-28T05:35:56Z",
    "age_days": null
   },
   {
@@ -173,13 +251,13 @@
    "channel": "ghumood-wa-alghaz",
    "language": "ar",
    "kind": "news",
-   "kind_basis": "event_date=2026-12-21T19:23:19Z",
+   "kind_basis": "event_date=2026-12-21T19:26:11Z",
    "why_now": "7600 views on «لغز التلاميذ التونسيين»",
    "demand_volume": 7600,
    "demand_phrase": "لغز التلاميذ التونسيين",
    "demand_metric": "median views per video, uploads in the last 7 days (10 videos)",
    "demand_endpoint": "https://www.youtube.com/results?search_query=%D9%84%D8%BA%D8%B2%20%D8%A7%D9%84%D8%AA%D9%84%D8%A7%D9%85%D9%8A%D8%B0%20%D8%A7%D9%84%D8%AA%D9%88%D9%86%D8%B3%D9%8A%D9%8A%D9%86&hl=ar&gl=EG&sp=EgIIAw%3D%3D",
-   "demand_fetched_at": "2026-12-28T05:11:17Z",
+   "demand_fetched_at": "2026-12-28T05:38:09Z",
    "demand_status": "the phrase names the story, so the number ranks this row",
    "source_urls": [
     "https://www.bbc.com/arabic/watch/cqpvvyg8p9xdo",
@@ -240,8 +318,8 @@
     }
    ],
    "gate_status": "passed every gate; waiting for a publishing slot",
-   "why_it_passed": "kind=news (event_date=2026-12-21T19:23:19Z); site fits: ghumood-wa-alghaz; phrase «لغز التلاميذ التونسيين» measured at 7600 views from https://www.youtube.com/results?search_query=%D9%84%D8%BA%D8%B2%20%D8%A7%D9%84%D8%AA%D9%84%D8%A7%D9%85%D9%8A%D8%B0%20%D8%A7%D9%84%D8%AA%D9%88%D9%86%D8%B3%D9%8A%D9%8A%D9%86&hl=ar&gl=EG&sp=EgIIAw%3D%3D at 2026-12-28T05:11:17Z",
-   "age_days": 6.41
+   "why_it_passed": "kind=news (event_date=2026-12-21T19:26:11Z); site fits: ghumood-wa-alghaz; phrase «لغز التلاميذ التونسيين» measured at 7600 views from https://www.youtube.com/results?search_query=%D9%84%D8%BA%D8%B2%20%D8%A7%D9%84%D8%AA%D9%84%D8%A7%D9%85%D9%8A%D8%B0%20%D8%A7%D9%84%D8%AA%D9%88%D9%86%D8%B3%D9%8A%D9%8A%D9%86&hl=ar&gl=EG&sp=EgIIAw%3D%3D at 2026-12-28T05:38:09Z",
+   "age_days": 6.42
   },
   {
    "topic_id": "t-c075be4a4d95",
@@ -252,13 +330,13 @@
    "channel": "mostaqbal-alalam",
    "language": "ar",
    "kind": "news",
-   "kind_basis": "event_date=2026-12-28T03:57:07Z",
+   "kind_basis": "event_date=2026-12-28T04:01:24Z",
    "why_now": "1179 views on «وحدة الرقائق xpeng»",
    "demand_volume": 1179,
    "demand_phrase": "وحدة الرقائق xpeng",
    "demand_metric": "median views per video, uploads in the last 7 days (9 videos)",
    "demand_endpoint": "https://www.youtube.com/results?search_query=%D9%88%D8%AD%D8%AF%D8%A9%20%D8%A7%D9%84%D8%B1%D9%82%D8%A7%D8%A6%D9%82%20xpeng&hl=ar&gl=EG&sp=EgIIAw%3D%3D",
-   "demand_fetched_at": "2026-12-28T05:15:06Z",
+   "demand_fetched_at": "2026-12-28T05:43:22Z",
    "demand_status": "the number was measured on «وحدة الرقائق xpeng», a fragment of the headline with no entity behind it: not this story's demand",
    "source_urls": [
     "https://www.unite.ai/ar/xpeng-chip-unit-signs-heavy-duty-physical-ai-partnership/",
@@ -320,36 +398,36 @@
     }
    ],
    "gate_status": "passed every gate; waiting for a publishing slot",
-   "why_it_passed": "kind=news (event_date=2026-12-28T03:57:07Z); site fits: mostaqbal-alalam; phrase «وحدة الرقائق xpeng» measured at 1179 views from https://www.youtube.com/results?search_query=%D9%88%D8%AD%D8%AF%D8%A9%20%D8%A7%D9%84%D8%B1%D9%82%D8%A7%D8%A6%D9%82%20xpeng&hl=ar&gl=EG&sp=EgIIAw%3D%3D at 2026-12-28T05:15:06Z",
-   "age_days": 0.05
+   "why_it_passed": "kind=news (event_date=2026-12-28T04:01:24Z); site fits: mostaqbal-alalam; phrase «وحدة الرقائق xpeng» measured at 1179 views from https://www.youtube.com/results?search_query=%D9%88%D8%AD%D8%AF%D8%A9%20%D8%A7%D9%84%D8%B1%D9%82%D8%A7%D8%A6%D9%82%20xpeng&hl=ar&gl=EG&sp=EgIIAw%3D%3D at 2026-12-28T05:43:22Z",
+   "age_days": 0.07
   },
   {
-   "topic_id": "t-96d49d590723",
-   "topic": "أم كلثوم (مطربة)",
-   "question": "أم كلثوم (مطربة)",
+   "topic_id": "t-7d2cf45200e4",
+   "topic": "ليه الزلازل بتحصل",
+   "question": "ليه الزلازل بتحصل",
    "entity": null,
-   "site_slug": "qisas-ar",
-   "channel": "qisas-ar",
+   "site_slug": "ulum-basita-science",
+   "channel": "ulum-basita-science",
    "language": "ar",
-   "kind": null,
-   "kind_basis": null,
-   "why_now": "159 views on «أم كلثوم (مطربة)»",
-   "demand_volume": 159,
-   "demand_phrase": "أم كلثوم (مطربة)",
-   "demand_metric": "median views per video, uploads in the last 7 days (35 videos)",
-   "demand_endpoint": "https://www.youtube.com/results?search_query=%D8%A3%D9%85%20%D9%83%D9%84%D8%AB%D9%88%D9%85%20%28%D9%85%D8%B7%D8%B1%D8%A8%D8%A9%29&hl=ar&gl=EG&sp=EgIIAw%3D%3D",
-   "demand_fetched_at": "2026-12-28T05:09:55Z",
+   "kind": "evergreen",
+   "kind_basis": "no dated event, no news verb, no casualty count",
+   "why_now": "957 views on «ليه الزلازل بتحصل»",
+   "demand_volume": 957,
+   "demand_phrase": "ليه الزلازل بتحصل",
+   "demand_metric": "median views per video, uploads in the last 7 days (23 videos)",
+   "demand_endpoint": "https://www.youtube.com/results?search_query=%D9%84%D9%8A%D9%87%20%D8%A7%D9%84%D8%B2%D9%84%D8%A7%D8%B2%D9%84%20%D8%A8%D8%AA%D8%AD%D8%B5%D9%84&hl=ar&gl=EG&sp=EgIIAw%3D%3D",
+   "demand_fetched_at": "2026-12-28T05:35:52Z",
    "demand_status": "the phrase names the story, so the number ranks this row",
    "source_urls": [
-    "https://ar.wikipedia.org/wiki/أم_كلثوم_(مطربة)"
+    "https://ar.wikipedia.org/wiki/%D8%A7%D9%84%D8%B2%D9%84%D8%A7%D8%B2%D9%84"
    ],
    "source_outlets": [],
    "predecessor_url": null,
-   "angle_hint": "أم كلثوم مطربة",
+   "angle_hint": "950 وسيط مشاهدات في 7 أيام. الصفحة المرجعية: مقال «الزلازل» على ويكيبيديا العربية.",
    "surfaces": [
     {
      "surface": "blogger",
-     "target": "qisas-ar",
+     "target": "ulum-basita-science",
      "state": "paced",
      "note": "Blogger API rate limit, not a daily quota: a 429 at 18:38 was writing again at 19:05. Writes need spacing, the rows are not stranded. Exact number and scope being read from the Cloud console by the production line."
     },
@@ -388,10 +466,16 @@
      "target": "tumblr-msalah3003",
      "state": "open",
      "note": "a short post on the row's own fact and link"
+    },
+    {
+     "surface": "quora",
+     "target": "question-shaped row",
+     "state": "open",
+     "note": "the row is a question, so it is an answer body, not a headline"
     }
    ],
    "gate_status": "passed every gate; waiting for a publishing slot",
-   "why_it_passed": "kind=unknown (no basis recorded); site fits: qisas-ar; phrase «أم كلثوم (مطربة)» measured at 159 views from https://www.youtube.com/results?search_query=%D8%A3%D9%85%20%D9%83%D9%84%D8%AB%D9%88%D9%85%20%28%D9%85%D8%B7%D8%B1%D8%A8%D8%A9%29&hl=ar&gl=EG&sp=EgIIAw%3D%3D at 2026-12-28T05:09:55Z",
+   "why_it_passed": "kind=evergreen (no dated event, no news verb, no casualty count); site fits: ulum-basita-science; phrase «ليه الزلازل بتحصل» measured at 957 views from https://www.youtube.com/results?search_query=%D9%84%D9%8A%D9%87%20%D8%A7%D9%84%D8%B2%D9%84%D8%A7%D8%B2%D9%84%20%D8%A8%D8%AA%D8%AD%D8%B5%D9%84&hl=ar&gl=EG&sp=EgIIAw%3D%3D at 2026-12-28T05:35:52Z",
    "age_days": null
   },
   {
@@ -403,21 +487,21 @@
    "channel": "ghumood-wa-alghaz",
    "language": "ar",
    "kind": "news",
-   "kind_basis": "event_date=2026-12-27T08:41:31Z",
-   "why_now": "13511 views on «لغز اختفاء مراهقة»",
-   "demand_volume": 13511,
+   "kind_basis": "event_date=2026-12-27T08:44:25Z",
+   "why_now": "48580 views on «لغز اختفاء مراهقة»",
+   "demand_volume": 48580,
    "demand_phrase": "لغز اختفاء مراهقة",
-   "demand_metric": "median views per video, uploads in the last 7 days (3 videos)",
+   "demand_metric": "median views per video, uploads in the last 7 days (7 videos)",
    "demand_endpoint": "https://www.youtube.com/results?search_query=%D9%84%D8%BA%D8%B2%20%D8%A7%D8%AE%D8%AA%D9%81%D8%A7%D8%A1%20%D9%85%D8%B1%D8%A7%D9%87%D9%82%D8%A9&hl=ar&gl=EG&sp=EgIIAw%3D%3D",
-   "demand_fetched_at": "2026-12-28T05:11:29Z",
-   "demand_status": "none of the 3 video titles carries a word that names this story: the number is the search phrase's, not the story's",
+   "demand_fetched_at": "2026-12-28T05:38:23Z",
+   "demand_status": "none of the 7 video titles carries a word that names this story: the number is the search phrase's, not the story's",
    "source_urls": [
     "https://arabic.cnn.com/science-and-health/article/2026/12/27/colorado-cold-case-murder-charges",
     "https://ghumood-wa-alghaz.blogspot.com/"
    ],
    "source_outlets": [],
    "predecessor_url": null,
-   "angle_hint": "the Arabic explainer is the gap",
+   "angle_hint": "اكتب الشرح العربي: غطّته 3 من الجهات في 24 ساعة، والطلب 48,580 وسيط مشاهدات للفيديو في آخر 7 أيام — الفراغ في الشرح العربي مش في الخبر",
    "surfaces": [
     {
      "surface": "blogger",
@@ -469,8 +553,8 @@
     }
    ],
    "gate_status": "passed every gate; waiting for a publishing slot",
-   "why_it_passed": "kind=news (event_date=2026-12-27T08:41:31Z); site fits: ghumood-wa-alghaz; phrase «لغز اختفاء مراهقة» measured at 13511 views from https://www.youtube.com/results?search_query=%D9%84%D8%BA%D8%B2%20%D8%A7%D8%AE%D8%AA%D9%81%D8%A7%D8%A1%20%D9%85%D8%B1%D8%A7%D9%87%D9%82%D8%A9&hl=ar&gl=EG&sp=EgIIAw%3D%3D at 2026-12-28T05:11:29Z",
-   "age_days": 0.85
+   "why_it_passed": "kind=news (event_date=2026-12-27T08:44:25Z); site fits: ghumood-wa-alghaz; phrase «لغز اختفاء مراهقة» measured at 48580 views from https://www.youtube.com/results?search_query=%D9%84%D8%BA%D8%B2%20%D8%A7%D8%AE%D8%AA%D9%81%D8%A7%D8%A1%20%D9%85%D8%B1%D8%A7%D9%87%D9%82%D8%A9&hl=ar&gl=EG&sp=EgIIAw%3D%3D at 2026-12-28T05:38:23Z",
+   "age_days": 0.87
   },
   {
    "topic_id": "t-0aeec16fe08f",
@@ -482,13 +566,13 @@
    "language": "ar",
    "kind": "evergreen",
    "kind_basis": "no dated event, no news verb, no casualty count",
-   "why_now": "24614 views on «تعلم الإنجليزية»",
-   "demand_volume": 24614,
+   "why_now": "59078 views on «تعلم الإنجليزية»",
+   "demand_volume": 59078,
    "demand_phrase": "تعلم الإنجليزية",
-   "demand_metric": "median views per video, uploads in the last 7 days (9 videos)",
+   "demand_metric": "median views per video, uploads in the last 7 days (19 videos)",
    "demand_endpoint": "https://www.youtube.com/results?search_query=%D8%AA%D8%B9%D9%84%D9%85%20%D8%A7%D9%84%D8%A5%D9%86%D8%AC%D9%84%D9%8A%D8%B2%D9%8A%D8%A9&hl=ar&gl=EG&sp=EgIIAw%3D%3D",
-   "demand_fetched_at": "2026-12-28T05:09:16Z",
-   "demand_status": "none of the 9 video titles carries a word that names this story: the number is the search phrase's, not the story's",
+   "demand_fetched_at": "2026-12-28T05:35:40Z",
+   "demand_status": "none of the 19 video titles carries a word that names this story: the number is the search phrase's, not the story's",
    "source_urls": [
     "https://www.youtube.com/results?search_query=تعلم%20الإنجليزية&hl=ar&gl=EG&sp=EgIIAw%3D%3D"
    ],
@@ -540,7 +624,7 @@
     }
    ],
    "gate_status": "passed every gate; waiting for a publishing slot",
-   "why_it_passed": "kind=evergreen (no dated event, no news verb, no casualty count); site fits: english-bel-arabiyy; phrase «تعلم الإنجليزية» measured at 24614 views from https://www.youtube.com/results?search_query=%D8%AA%D8%B9%D9%84%D9%85%20%D8%A7%D9%84%D8%A5%D9%86%D8%AC%D9%84%D9%8A%D8%B2%D9%8A%D8%A9&hl=ar&gl=EG&sp=EgIIAw%3D%3D at 2026-12-28T05:09:16Z",
+   "why_it_passed": "kind=evergreen (no dated event, no news verb, no casualty count); site fits: english-bel-arabiyy; phrase «تعلم الإنجليزية» measured at 59078 views from https://www.youtube.com/results?search_query=%D8%AA%D8%B9%D9%84%D9%85%20%D8%A7%D9%84%D8%A5%D9%86%D8%AC%D9%84%D9%8A%D8%B2%D9%8A%D8%A9&hl=ar&gl=EG&sp=EgIIAw%3D%3D at 2026-12-28T05:35:40Z",
    "age_days": null
   },
   {
@@ -553,13 +637,13 @@
    "language": "ar",
    "kind": null,
    "kind_basis": null,
-   "why_now": "23790 views on «أريد رجلا (مسلسل)»",
-   "demand_volume": 23790,
+   "why_now": "49224 views on «أريد رجلا (مسلسل)»",
+   "demand_volume": 49224,
    "demand_phrase": "أريد رجلا (مسلسل)",
-   "demand_metric": "median views per video, uploads in the last 7 days (28 videos)",
+   "demand_metric": "median views per video, uploads in the last 7 days (25 videos)",
    "demand_endpoint": "https://www.youtube.com/results?search_query=%D8%A3%D8%B1%D9%8A%D8%AF%20%D8%B1%D8%AC%D9%84%D8%A7%20%28%D9%85%D8%B3%D9%84%D8%B3%D9%84%29&hl=ar&gl=EG&sp=EgIIAw%3D%3D",
-   "demand_fetched_at": "2026-12-28T05:09:43Z",
-   "demand_status": "none of the 28 video titles carries a word that names this story: the number is the search phrase's, not the story's",
+   "demand_fetched_at": "2026-12-28T05:36:09Z",
+   "demand_status": "none of the 25 video titles carries a word that names this story: the number is the search phrase's, not the story's",
    "source_urls": [
     "https://ar.wikipedia.org/wiki/أريد_رجلا_(مسلسل)"
    ],
@@ -611,78 +695,7 @@
     }
    ],
    "gate_status": "passed every gate; waiting for a publishing slot",
-   "why_it_passed": "kind=unknown (no basis recorded); site fits: qisas-ar; phrase «أريد رجلا (مسلسل)» measured at 23790 views from https://www.youtube.com/results?search_query=%D8%A3%D8%B1%D9%8A%D8%AF%20%D8%B1%D8%AC%D9%84%D8%A7%20%28%D9%85%D8%B3%D9%84%D8%B3%D9%84%29&hl=ar&gl=EG&sp=EgIIAw%3D%3D at 2026-12-28T05:09:43Z",
-   "age_days": null
-  },
-  {
-   "topic_id": "t-ba3034c42d94",
-   "topic": "جنات (مغنية)",
-   "question": "جنات (مغنية)",
-   "entity": null,
-   "site_slug": "qisas-ar",
-   "channel": "qisas-ar",
-   "language": "ar",
-   "kind": null,
-   "kind_basis": null,
-   "why_now": "14662 views on «جنات (مغنية)»",
-   "demand_volume": 14662,
-   "demand_phrase": "جنات (مغنية)",
-   "demand_metric": "median views per video, uploads in the last 7 days (8 videos)",
-   "demand_endpoint": "https://www.youtube.com/results?search_query=%D8%AC%D9%86%D8%A7%D8%AA%20%28%D9%85%D8%BA%D9%86%D9%8A%D8%A9%29&hl=ar&gl=EG&sp=EgIIAw%3D%3D",
-   "demand_fetched_at": "2026-12-28T05:09:34Z",
-   "demand_status": "none of the 8 video titles carries a word that names this story: the number is the search phrase's, not the story's",
-   "source_urls": [
-    "https://ar.wikipedia.org/wiki/جنات_(مغنية)"
-   ],
-   "source_outlets": [],
-   "predecessor_url": null,
-   "angle_hint": "جنات مغنية",
-   "surfaces": [
-    {
-     "surface": "blogger",
-     "target": "qisas-ar",
-     "state": "paced",
-     "note": "Blogger API rate limit, not a daily quota: a 429 at 18:38 was writing again at 19:05. Writes need spacing, the rows are not stranded. Exact number and scope being read from the Cloud console by the production line."
-    },
-    {
-     "surface": "social",
-     "target": "x-mohamedsala7o",
-     "state": "open",
-     "note": "a short post on the row's own fact and link"
-    },
-    {
-     "surface": "social",
-     "target": "bluesky-estate",
-     "state": "open",
-     "note": "a short post on the row's own fact and link"
-    },
-    {
-     "surface": "social",
-     "target": "telegram-oneworldbyai",
-     "state": "open",
-     "note": "a short post on the row's own fact and link"
-    },
-    {
-     "surface": "social",
-     "target": "linkedin-personal",
-     "state": "open",
-     "note": "a short post on the row's own fact and link"
-    },
-    {
-     "surface": "social",
-     "target": "pinterest-msalah3003",
-     "state": "open",
-     "note": "a short post on the row's own fact and link"
-    },
-    {
-     "surface": "social",
-     "target": "tumblr-msalah3003",
-     "state": "open",
-     "note": "a short post on the row's own fact and link"
-    }
-   ],
-   "gate_status": "passed every gate; waiting for a publishing slot",
-   "why_it_passed": "kind=unknown (no basis recorded); site fits: qisas-ar; phrase «جنات (مغنية)» measured at 14662 views from https://www.youtube.com/results?search_query=%D8%AC%D9%86%D8%A7%D8%AA%20%28%D9%85%D8%BA%D9%86%D9%8A%D8%A9%29&hl=ar&gl=EG&sp=EgIIAw%3D%3D at 2026-12-28T05:09:34Z",
+   "why_it_passed": "kind=unknown (no basis recorded); site fits: qisas-ar; phrase «أريد رجلا (مسلسل)» measured at 49224 views from https://www.youtube.com/results?search_query=%D8%A3%D8%B1%D9%8A%D8%AF%20%D8%B1%D8%AC%D9%84%D8%A7%20%28%D9%85%D8%B3%D9%84%D8%B3%D9%84%29&hl=ar&gl=EG&sp=EgIIAw%3D%3D at 2026-12-28T05:36:09Z",
    "age_days": null
   },
   {
@@ -694,14 +707,14 @@
    "channel": "tarikh-hadarat",
    "language": "ar",
    "kind": "news",
-   "kind_basis": "event_date=2026-12-27T09:59:05Z",
-   "why_now": "8256 views on «اكتشافات أثرية جديدة»",
-   "demand_volume": 8256,
+   "kind_basis": "event_date=2026-12-27T09:56:01Z",
+   "why_now": "8682 views on «اكتشافات أثرية جديدة»",
+   "demand_volume": 8682,
    "demand_phrase": "اكتشافات أثرية جديدة",
-   "demand_metric": "median views per video, uploads in the last 7 days (36 videos)",
+   "demand_metric": "median views per video, uploads in the last 7 days (24 videos)",
    "demand_endpoint": "https://www.youtube.com/results?search_query=%D8%A7%D9%83%D8%AA%D8%B4%D8%A7%D9%81%D8%A7%D8%AA%20%D8%A3%D8%AB%D8%B1%D9%8A%D8%A9%20%D8%AC%D8%AF%D9%8A%D8%AF%D8%A9&hl=ar&gl=EG&sp=EgIIAw%3D%3D",
-   "demand_fetched_at": "2026-12-28T05:17:03Z",
-   "demand_status": "none of the 36 video titles carries a word that names this story: the number is the search phrase's, not the story's",
+   "demand_fetched_at": "2026-12-28T05:43:59Z",
+   "demand_status": "none of the 24 video titles carries a word that names this story: the number is the search phrase's, not the story's",
    "source_urls": [
     "https://www.mc-doualiya.com/%D8%A8%D8%B1%D8%A7%D9%85%D8%AC/%D9%83%D8%A7%D9%81%D9%8A%D9%87-%D8%B4%D9%88/20261227-%D8%A7%D9%84%D8%B3%D9%8A%D8%A7%D8%AD%D8%A9-%D9%81%D9%8A-%D9%85%D8%B5%D8%B1-2026-%D8%A7%D9%83%D8%AA%D8%B4%D8%A7%D9%81%D8%A7%D8%AA-%D8%A3%D8%AB%D8%B1%D9%8A%D8%A9-%D8%AC%D8%AF%D9%8A%D8%AF%D8%A9-%D9%88%D8%A3%D8%B3%D8%B1%D8%A7%D8%B1-%D8%A7%D9%84%D8%AA%D8%A7%D8%B1%D9%8A%D8%AE-%D8%A7%D9%84%D9%85%D8%B5%D8%B1%D9%8A-%D8%A7%D9%84%D9%82%D8%AF%D9%8A%D9%85-%D9%85%D8%B9-%D8%A7%D9%84%D9%85%D8%A4%D8%B1%D8%AE-%D8%A8%D8%B3%D8%A7%D9%85-%D8%B1%D8%B6%D9%88%D8%A7%D9%86-%D8%A7%D9%84%D8%B4%D9%85%D9%91%D8%A7%D8%B9",
     "https://tarikh-hadarat.blogspot.com/",
@@ -761,8 +774,8 @@
     }
    ],
    "gate_status": "passed every gate; waiting for a publishing slot",
-   "why_it_passed": "kind=news (event_date=2026-12-27T09:59:05Z); site fits: tarikh-hadarat; phrase «اكتشافات أثرية جديدة» measured at 8256 views from https://www.youtube.com/results?search_query=%D8%A7%D9%83%D8%AA%D8%B4%D8%A7%D9%81%D8%A7%D8%AA%20%D8%A3%D8%AB%D8%B1%D9%8A%D8%A9%20%D8%AC%D8%AF%D9%8A%D8%AF%D8%A9&hl=ar&gl=EG&sp=EgIIAw%3D%3D at 2026-12-28T05:17:03Z",
-   "age_days": 0.8
+   "why_it_passed": "kind=news (event_date=2026-12-27T09:56:01Z); site fits: tarikh-hadarat; phrase «اكتشافات أثرية جديدة» measured at 8682 views from https://www.youtube.com/results?search_query=%D8%A7%D9%83%D8%AA%D8%B4%D8%A7%D9%81%D8%A7%D8%AA%20%D8%A3%D8%AB%D8%B1%D9%8A%D8%A9%20%D8%AC%D8%AF%D9%8A%D8%AF%D8%A9&hl=ar&gl=EG&sp=EgIIAw%3D%3D at 2026-12-28T05:43:59Z",
+   "age_days": 0.83
   },
   {
    "topic_id": "t-8effdf82af32",
@@ -774,13 +787,13 @@
    "language": "ar",
    "kind": null,
    "kind_basis": null,
-   "why_now": "4769 views on «عنبر الموت (مسلسل)»",
-   "demand_volume": 4769,
+   "why_now": "4400 views on «عنبر الموت (مسلسل)»",
+   "demand_volume": 4400,
    "demand_phrase": "عنبر الموت (مسلسل)",
-   "demand_metric": "median views per video, uploads in the last 7 days (15 videos)",
+   "demand_metric": "median views per video, uploads in the last 7 days (16 videos)",
    "demand_endpoint": "https://www.youtube.com/results?search_query=%D8%B9%D9%86%D8%A8%D8%B1%20%D8%A7%D9%84%D9%85%D9%88%D8%AA%20%28%D9%85%D8%B3%D9%84%D8%B3%D9%84%29&hl=ar&gl=EG&sp=EgIIAw%3D%3D",
-   "demand_fetched_at": "2026-12-28T05:09:39Z",
-   "demand_status": "none of the 15 video titles carries a word that names this story: the number is the search phrase's, not the story's",
+   "demand_fetched_at": "2026-12-28T05:36:05Z",
+   "demand_status": "none of the 16 video titles carries a word that names this story: the number is the search phrase's, not the story's",
    "source_urls": [
     "https://ar.wikipedia.org/wiki/عنبر_الموت_(مسلسل)"
    ],
@@ -832,7 +845,7 @@
     }
    ],
    "gate_status": "passed every gate; waiting for a publishing slot",
-   "why_it_passed": "kind=unknown (no basis recorded); site fits: qisas-ar; phrase «عنبر الموت (مسلسل)» measured at 4769 views from https://www.youtube.com/results?search_query=%D8%B9%D9%86%D8%A8%D8%B1%20%D8%A7%D9%84%D9%85%D9%88%D8%AA%20%28%D9%85%D8%B3%D9%84%D8%B3%D9%84%29&hl=ar&gl=EG&sp=EgIIAw%3D%3D at 2026-12-28T05:09:39Z",
+   "why_it_passed": "kind=unknown (no basis recorded); site fits: qisas-ar; phrase «عنبر الموت (مسلسل)» measured at 4400 views from https://www.youtube.com/results?search_query=%D8%B9%D9%86%D8%A8%D8%B1%20%D8%A7%D9%84%D9%85%D9%88%D8%AA%20%28%D9%85%D8%B3%D9%84%D8%B3%D9%84%29&hl=ar&gl=EG&sp=EgIIAw%3D%3D at 2026-12-28T05:36:05Z",
    "age_days": null
   },
   {
@@ -844,21 +857,21 @@
    "channel": "ghumood-wa-alghaz",
    "language": "ar",
    "kind": "news",
-   "kind_basis": "event_date=2026-12-23T13:54:45Z",
-   "why_now": "4142 views on «اكتشاف يكشف هوية»",
-   "demand_volume": 4142,
+   "kind_basis": "event_date=2026-12-23T13:57:29Z",
+   "why_now": "4217 views on «اكتشاف يكشف هوية»",
+   "demand_volume": 4217,
    "demand_phrase": "اكتشاف يكشف هوية",
-   "demand_metric": "median views per video, uploads in the last 7 days (12 videos)",
+   "demand_metric": "median views per video, uploads in the last 7 days (23 videos)",
    "demand_endpoint": "https://www.youtube.com/results?search_query=%D8%A7%D9%83%D8%AA%D8%B4%D8%A7%D9%81%20%D9%8A%D9%83%D8%B4%D9%81%20%D9%87%D9%88%D9%8A%D8%A9&hl=ar&gl=EG&sp=EgIIAw%3D%3D",
-   "demand_fetched_at": "2026-12-28T05:12:43Z",
-   "demand_status": "none of the 12 video titles carries a word that names this story: the number is the search phrase's, not the story's",
+   "demand_fetched_at": "2026-12-28T05:39:27Z",
+   "demand_status": "none of the 23 video titles carries a word that names this story: the number is the search phrase's, not the story's",
    "source_urls": [
     "https://www.i24news.tv/ar/%D8%A3%D8%AE%D8%A8%D8%A7%D8%B1/%D8%A7%D9%84%D8%AA%D9%83%D9%86%D9%88%D9%84%D9%88%D8%AC%D9%8A%D8%A7/artc-0bb85a08",
     "https://ghumood-wa-alghaz.blogspot.com/"
    ],
    "source_outlets": [],
    "predecessor_url": null,
-   "angle_hint": "اكتب الشرح العربي: غطّته 4 من الجهات في 24 ساعة، والطلب 4,142 وسيط مشاهدات للفيديو في آخر 7 أيام — الفراغ في الشرح العربي مش في الخبر",
+   "angle_hint": "the Arabic explainer is the gap",
    "surfaces": [
     {
      "surface": "blogger",
@@ -910,8 +923,79 @@
     }
    ],
    "gate_status": "passed every gate; waiting for a publishing slot",
-   "why_it_passed": "kind=news (event_date=2026-12-23T13:54:45Z); site fits: ghumood-wa-alghaz; phrase «اكتشاف يكشف هوية» measured at 4142 views from https://www.youtube.com/results?search_query=%D8%A7%D9%83%D8%AA%D8%B4%D8%A7%D9%81%20%D9%8A%D9%83%D8%B4%D9%81%20%D9%87%D9%88%D9%8A%D8%A9&hl=ar&gl=EG&sp=EgIIAw%3D%3D at 2026-12-28T05:12:43Z",
-   "age_days": 4.64
+   "why_it_passed": "kind=news (event_date=2026-12-23T13:57:29Z); site fits: ghumood-wa-alghaz; phrase «اكتشاف يكشف هوية» measured at 4217 views from https://www.youtube.com/results?search_query=%D8%A7%D9%83%D8%AA%D8%B4%D8%A7%D9%81%20%D9%8A%D9%83%D8%B4%D9%81%20%D9%87%D9%88%D9%8A%D8%A9&hl=ar&gl=EG&sp=EgIIAw%3D%3D at 2026-12-28T05:39:27Z",
+   "age_days": 4.65
+  },
+  {
+   "topic_id": "t-ba3034c42d94",
+   "topic": "جنات (مغنية)",
+   "question": "جنات (مغنية)",
+   "entity": null,
+   "site_slug": "qisas-ar",
+   "channel": "qisas-ar",
+   "language": "ar",
+   "kind": null,
+   "kind_basis": null,
+   "why_now": "3343 views on «جنات (مغنية)»",
+   "demand_volume": 3343,
+   "demand_phrase": "جنات (مغنية)",
+   "demand_metric": "median views per video, uploads in the last 7 days (24 videos)",
+   "demand_endpoint": "https://www.youtube.com/results?search_query=%D8%AC%D9%86%D8%A7%D8%AA%20%28%D9%85%D8%BA%D9%86%D9%8A%D8%A9%29&hl=ar&gl=EG&sp=EgIIAw%3D%3D",
+   "demand_fetched_at": "2026-12-28T05:35:59Z",
+   "demand_status": "none of the 24 video titles carries a word that names this story: the number is the search phrase's, not the story's",
+   "source_urls": [
+    "https://ar.wikipedia.org/wiki/جنات_(مغنية)"
+   ],
+   "source_outlets": [],
+   "predecessor_url": null,
+   "angle_hint": "جنات مغنية",
+   "surfaces": [
+    {
+     "surface": "blogger",
+     "target": "qisas-ar",
+     "state": "paced",
+     "note": "Blogger API rate limit, not a daily quota: a 429 at 18:38 was writing again at 19:05. Writes need spacing, the rows are not stranded. Exact number and scope being read from the Cloud console by the production line."
+    },
+    {
+     "surface": "social",
+     "target": "x-mohamedsala7o",
+     "state": "open",
+     "note": "a short post on the row's own fact and link"
+    },
+    {
+     "surface": "social",
+     "target": "bluesky-estate",
+     "state": "open",
+     "note": "a short post on the row's own fact and link"
+    },
+    {
+     "surface": "social",
+     "target": "telegram-oneworldbyai",
+     "state": "open",
+     "note": "a short post on the row's own fact and link"
+    },
+    {
+     "surface": "social",
+     "target": "linkedin-personal",
+     "state": "open",
+     "note": "a short post on the row's own fact and link"
+    },
+    {
+     "surface": "social",
+     "target": "pinterest-msalah3003",
+     "state": "open",
+     "note": "a short post on the row's own fact and link"
+    },
+    {
+     "surface": "social",
+     "target": "tumblr-msalah3003",
+     "state": "open",
+     "note": "a short post on the row's own fact and link"
+    }
+   ],
+   "gate_status": "passed every gate; waiting for a publishing slot",
+   "why_it_passed": "kind=unknown (no basis recorded); site fits: qisas-ar; phrase «جنات (مغنية)» measured at 3343 views from https://www.youtube.com/results?search_query=%D8%AC%D9%86%D8%A7%D8%AA%20%28%D9%85%D8%BA%D9%86%D9%8A%D8%A9%29&hl=ar&gl=EG&sp=EgIIAw%3D%3D at 2026-12-28T05:35:59Z",
+   "age_days": null
   },
   {
    "topic_id": "t-a13a9d5b7e8a",
@@ -928,7 +1012,7 @@
    "demand_phrase": "منصة حجز العملة الأجنبية",
    "demand_metric": "median views per video, uploads in the last 7 days (3 videos)",
    "demand_endpoint": "https://www.youtube.com/results?search_query=%D9%85%D9%86%D8%B5%D8%A9%20%D8%AD%D8%AC%D8%B2%20%D8%A7%D9%84%D8%B9%D9%85%D9%84%D8%A9%20%D8%A7%D9%84%D8%A3%D8%AC%D9%86%D8%A8%D9%8A%D8%A9&hl=ar&gl=EG&sp=EgIIAw%3D%3D",
-   "demand_fetched_at": "2026-12-28T05:09:49Z",
+   "demand_fetched_at": "2026-12-28T05:36:15Z",
    "demand_status": "none of the 3 video titles carries a word that names this story: the number is the search phrase's, not the story's",
    "source_urls": [
     "https://ar.wikipedia.org/wiki/منصة_حجز_العملة_الأجنبية"
@@ -981,7 +1065,7 @@
     }
    ],
    "gate_status": "passed every gate; waiting for a publishing slot",
-   "why_it_passed": "kind=unknown (no basis recorded); site fits: awraq; phrase «منصة حجز العملة الأجنبية» measured at 2966 views from https://www.youtube.com/results?search_query=%D9%85%D9%86%D8%B5%D8%A9%20%D8%AD%D8%AC%D8%B2%20%D8%A7%D9%84%D8%B9%D9%85%D9%84%D8%A9%20%D8%A7%D9%84%D8%A3%D8%AC%D9%86%D8%A8%D9%8A%D8%A9&hl=ar&gl=EG&sp=EgIIAw%3D%3D at 2026-12-28T05:09:49Z",
+   "why_it_passed": "kind=unknown (no basis recorded); site fits: awraq; phrase «منصة حجز العملة الأجنبية» measured at 2966 views from https://www.youtube.com/results?search_query=%D9%85%D9%86%D8%B5%D8%A9%20%D8%AD%D8%AC%D8%B2%20%D8%A7%D9%84%D8%B9%D9%85%D9%84%D8%A9%20%D8%A7%D9%84%D8%A3%D8%AC%D9%86%D8%A8%D9%8A%D8%A9&hl=ar&gl=EG&sp=EgIIAw%3D%3D at 2026-12-28T05:36:15Z",
    "age_days": null
   },
   {
@@ -1377,8 +1461,8 @@
    "site_slug": "ulum-basita-science",
    "channel": "ulum-basita-science",
    "language": "ar",
-   "kind": null,
-   "kind_basis": null,
+   "kind": "evergreen",
+   "kind_basis": "no dated event, no news verb, no casualty count",
    "why_now": "93 views on «مقاومة السلك»",
    "demand_volume": 93,
    "demand_phrase": "مقاومة السلك",
@@ -1443,7 +1527,7 @@
     }
    ],
    "gate_status": "passed every gate; waiting for a publishing slot",
-   "why_it_passed": "kind=unknown (no basis recorded); site fits: ulum-basita-science; phrase «مقاومة السلك» measured at 93 views from YouTube Data API v3 (playlistItems.list + videos.list) at 2026-12-12T03:17:34Z",
+   "why_it_passed": "kind=evergreen (no dated event, no news verb, no casualty count); site fits: ulum-basita-science; phrase «مقاومة السلك» measured at 93 views from YouTube Data API v3 (playlistItems.list + videos.list) at 2026-12-12T03:17:34Z",
    "age_days": null
   },
   {
@@ -1454,8 +1538,8 @@
    "site_slug": "ulum-basita-science",
    "channel": "ulum-basita-science",
    "language": "ar",
-   "kind": null,
-   "kind_basis": null,
+   "kind": "evergreen",
+   "kind_basis": "no dated event, no news verb, no casualty count",
    "why_now": "86 views on «قانون لنز»",
    "demand_volume": 86,
    "demand_phrase": "قانون لنز",
@@ -1520,7 +1604,7 @@
     }
    ],
    "gate_status": "passed every gate; waiting for a publishing slot",
-   "why_it_passed": "kind=unknown (no basis recorded); site fits: ulum-basita-science; phrase «قانون لنز» measured at 86 views from YouTube Data API v3 (playlistItems.list + videos.list) at 2026-12-12T03:17:34Z",
+   "why_it_passed": "kind=evergreen (no dated event, no news verb, no casualty count); site fits: ulum-basita-science; phrase «قانون لنز» measured at 86 views from YouTube Data API v3 (playlistItems.list + videos.list) at 2026-12-12T03:17:34Z",
    "age_days": null
   },
   {
@@ -1531,8 +1615,8 @@
    "site_slug": "ulum-basita-science",
    "channel": "ulum-basita-science",
    "language": "ar",
-   "kind": null,
-   "kind_basis": null,
+   "kind": "evergreen",
+   "kind_basis": "no dated event, no news verb, no casualty count",
    "why_now": "72 views on «مقاومتان على التوازي»",
    "demand_volume": 72,
    "demand_phrase": "مقاومتان على التوازي",
@@ -1597,7 +1681,7 @@
     }
    ],
    "gate_status": "passed every gate; waiting for a publishing slot",
-   "why_it_passed": "kind=unknown (no basis recorded); site fits: ulum-basita-science; phrase «مقاومتان على التوازي» measured at 72 views from YouTube Data API v3 (playlistItems.list + videos.list) at 2026-12-12T03:17:34Z",
+   "why_it_passed": "kind=evergreen (no dated event, no news verb, no casualty count); site fits: ulum-basita-science; phrase «مقاومتان على التوازي» measured at 72 views from YouTube Data API v3 (playlistItems.list + videos.list) at 2026-12-12T03:17:34Z",
    "age_days": null
   },
   {
