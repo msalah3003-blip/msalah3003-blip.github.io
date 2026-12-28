@@ -256,7 +256,12 @@ def indexnow_state():
     keys = indexnow_keys()
     rows = []
     for k in keys:
-        st, _, err = get('%s%s.txt' % (MAIN_SITE.get('audit_root') or MAIN_SITE['url'], k), timeout=15)
+        # 2026-12-28: audit_root has no trailing slash, so the old format glued the key straight
+        # onto the host and produced "https://msalah3003-blip.github.io5053....txt". Every request
+        # failed, every key was recorded live: false, and the file answered "no key works" while
+        # all six were serving. Join with exactly one slash instead of trusting the constant.
+        root = (MAIN_SITE.get('audit_root') or MAIN_SITE['url']).rstrip('/') + '/'
+        st, _, err = get('%s%s.txt' % (root, k), timeout=15)
         rows.append({'key': k, 'status': st, 'live': st == 200})
     live = [r for r in rows if r['live']]
     return {'keys': rows, 'keys_live': len(live), 'keys_total': len(rows), 'read_at': read_at}
