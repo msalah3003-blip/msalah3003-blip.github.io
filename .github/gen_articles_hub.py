@@ -41,16 +41,18 @@ def pages():
     return keep
 
 
-def shell(title, body, desc=''):
+def shell(title, body, desc='', canonical=''):
     # 2026-12-28 (main 15:28): every hub page was written with a title and no description at all.
     # A hub with no description is the one page a search result shows with nothing under the link.
     d = '<meta name="description" content="%s">' % html.escape(desc, quote=True) if desc else ''
+    # 2026-12-28 18:28 (main): the hub pages carried no canonical at all. Each one names itself.
+    c = '<link rel="canonical" href="%s">' % html.escape(canonical, quote=True) if canonical else ''
     return ('<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8">'
             '<meta name="viewport" content="width=device-width,initial-scale=1">'
-            '<title>%s</title>%s<meta name="robots" content="index,follow">%s</head><body>'
+            '<title>%s</title>%s%s<meta name="robots" content="index,follow">%s</head><body>'
             '<p><a href="/">الرئيسية</a> · <a href="/all-articles.html">كل الأقسام</a></p>%s'
             '<p style="margin-top:30px;font-size:13px;color:#666">آخر تحديث: ٢٦ ديسمبر ٢٠٢٦</p>'
-            '</body></html>' % (title, d, STYLE, body))
+            '</body></html>' % (title, d, c, STYLE, body))
 
 
 def main():
@@ -93,7 +95,8 @@ def main():
                     'والفرق بين النبي والرسول، ومصادر الصور ورخصها. كل مسألة بدليلها.')
         else:
             desc = 'كل مقالات قسم %s على الموقع: %d صفحة بالعنوان واللينك، محدَّثة.' % (sec, len(items))
-        open(os.path.join(d, 'all.html'), 'w', encoding='utf-8').write(shell('كل مقالات %s' % sec, body, desc))
+        open(os.path.join(d, 'all.html'), 'w', encoding='utf-8').write(
+            shell('كل مقالات %s' % sec, body, desc, '%s/%s/all.html' % (fin_host, sec)))
         made += 1
     sections = sorted(((s, len(i)) for s, i in by.items() if s != '(الجذر)' and len(i) >= 3), key=lambda x: -x[1])
 
