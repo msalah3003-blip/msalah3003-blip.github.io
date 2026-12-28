@@ -30,6 +30,7 @@ main، ٢٨/١٢ ١١:٤٥: تلات محركات، والتبديل بينهم 
 """
 import argparse
 import asyncio
+import datetime as dt
 import glob
 import json
 import os
@@ -133,6 +134,17 @@ def _record_date(rec):
     pa = rec.get("published_at") or ""
     return (0, pa) if pa else (1, "")
 
+def _age_hours(rec):
+    """عمر السجل بالساعات من published_at، أو None لو مالوش تاريخ مفهوم."""
+    pa = rec.get("published_at") or ""
+    try:
+        when = dt.datetime.fromisoformat(pa)
+    except ValueError:
+        return None
+    if when.tzinfo is None:
+        when = when.replace(tzinfo=dt.timezone.utc)
+    return (dt.datetime.now(dt.timezone.utc) - when).total_seconds() / 3600.0
+
 
 def queue_candidates(n, retry_failed=False, include_done=False, order="newest"):
     """أحدث N سجل مفيهوش صوت (الافتراضي)، أو الأقدم بـorder="oldest" للباكفيل.
@@ -146,6 +158,13 @@ def queue_candidates(n, retry_failed=False, include_done=False, order="newest"):
         slug = os.path.basename(path)[:-5]
         if slug.startswith("_"):
             continue
+        # main، ٢٨/١٢ ٢٢:٢٦: صوت لسجل مالوش صفحة = ملف مالوش مكان. الأوديو بيتولد قبل
+        # البناء (خطوة ٩٦ قبل ١٤٢)، فسجل جديد لسه من غير مجلد صفحة وده طبيعي — بنستنى
+        # ١٢ ساعة قبل ما نعتبر السجل مش مقال.
+        if not os.path.isdir(os.path.join(SITE, slug)):
+            age = _age_hours(rec)
+            if age is None or age > 12:
+                continue
         try:
             rec = json.load(open(path, encoding="utf-8"))
         except (OSError, ValueError):
