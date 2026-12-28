@@ -439,6 +439,11 @@ jobs:
           # takes its last minutes of log lines with it. Unbuffered, the stage and source lines are in
           # the log when the ceiling fires.
           PYTHONUNBUFFERED: "1"
+          # 2026-12-29 00:35 (main): a brief carried five source sentences, about 175 words of material,
+          # and the article target is 250. Eight sentences, and only sentences the source actually
+          # carries: brief_from_html keeps one copy of each sentence and number_details drops a figure
+          # it has already seen, so a shorter source gives fewer facts rather than repeated ones.
+          FEED_BRIEF_FACTS: "8"
         run: |
           cd .engine
           python3 arabic_run.py
