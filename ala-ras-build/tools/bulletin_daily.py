@@ -110,12 +110,20 @@ def title_for(rows):
 
 
 def duration_of(path):
-    """مدة الملف بالثواني، مقاسة مش مقدّرة.
+    """مدة الملف بالثواني — من الهيدر، مش بتقدير.
 
-    الترتيب: ffprobe، وبعده ffmpeg (اللي بنستخدمه في التطبيع أصلًا فمضمون وجوده)، وأخيرًا صفر = «مش عارف».
-    الدرس (٢٨/١٢ ١٣:٢٣): نسخة قدّرت المدة من حجم الملف على أساس 96k CBR، والملف الحقيقي ~64k،
-    فطلعت 2:48 لملف مدته 4:12. ونسخة قبلها قدّرتها من عدد الحروف فطلعت 3:11. القياس بس هو الصح.
+    main، ٢٨/١٢ ١٣:٣٥: mutagen الأول (`MP3(path).info.length`)، لأنه بيقرا الهيدر من غير
+    أي أداة خارجية. بعده ffprobe، بعده ffmpeg. ولو التلاتة غابوا، بنرجّع ٠ وmain بيكتب
+    المدة فاضية — مفيش تقدير من عدد الحروف ولا من حجم الملف (الاتنين جربتهم وطلعوا غلط:
+    3:11 و2:48 لملف مدته 4:12).
     """
+    try:
+        from mutagen.mp3 import MP3
+        secs = int(round(MP3(path).info.length))
+        if secs > 0:
+            return secs
+    except Exception:  # noqa: BLE001 — mutagen مش موجود أو الملف مش mp3
+        pass
     ff = shutil.which("ffprobe")
     if ff:
         try:
@@ -128,8 +136,6 @@ def duration_of(path):
             pass
     ffm = shutil.which("ffmpeg")
     if ffm:
-        # الطريقة اللي بتشتغل على أي نسخة: المدة في سطر Duration وقت فتح الملف.
-        # (المحاولة الأولى كانت بتقرا سطر time= من تقدم التحويل، وما طلعتش على الـrunner.)
         try:
             r = subprocess.run([ffm, "-nostdin", "-i", path], capture_output=True, text=True, timeout=90)
             hits = re.findall(r"Duration:\s*(\d+):(\d+):(\d+(?:\.\d+)?)", r.stderr or "")
@@ -140,7 +146,6 @@ def duration_of(path):
                     return secs
         except subprocess.SubprocessError:
             pass
-    # مفيش أدوات = مدة مش معروفة. ما بنخترعش رقماً: main بيكتب المدة فاضية بدل 0:00.
     return 0
 
 
