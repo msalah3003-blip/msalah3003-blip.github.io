@@ -3134,10 +3134,23 @@ def cmd_build(args):
     # منتج وكيل الترند وليها صفحاتها؛ إعلانها هنا خلّى الخلاصة واجهة تانية لخط إنتاج حد تاني.
     # الفلتر على الخلاصة بس — `published` و`all_recs` ما يتلمسوش، وإلا صفحات الترند توقف
     # عن البناء. (اتطبق ١٩:١٤ واتمسح لما الملف اتكتب من نسخة أقدم — ده إعادة تطبيق.)
-    _feed_recs = [r for r in published
-                  if not (str((r or {}).get("_source") or "").startswith(TREND_SOURCE_MARK)
-                          or str((r or {}).get("slug") or "").startswith("trend-"))]
-    print("feed: %d items, %d trend records held back" % (len(_feed_recs), len(published) - len(_feed_recs)))
+    # 2026-12-28 20:55 (main 19:48، باتش ١٩-س): الترند يرجع للخلاصة بسقف ٣٠٪.
+    # الخلاصة كانت بتشيل كل الترند، والترند منتج حقيقي للقراء. السقف على اللي بيظهر فعلاً:
+    # ٩ من ٣٠. لو الفيد قل عن ٣٠، السقف بيتحسب على اللي ظهر مش على ٣٠ ثابت.
+    _feed_all = sorted(published,
+                       key=lambda r: str(r.get('published') or r.get('published_at') or ''),
+                       reverse=True)
+    _is_trend = lambda r: str(r.get('slug') or r.get('id') or '').startswith('trend-')
+    _feed_recs, _ntrend = [], 0
+    for _r in _feed_all:
+        if len(_feed_recs) >= 30:
+            break
+        if _is_trend(_r):
+            if _ntrend >= 9:          # 30% of 30 items
+                continue
+            _ntrend += 1
+        _feed_recs.append(_r)
+    print("feed: %d items, %d trend (cap 30%%)" % (len(_feed_recs), _ntrend))
     write("feed.xml", render_feed(_feed_recs))
     write("sitemap.xml", render_sitemap(published))
     # الطبقات (براند/كارت/سيو/فحص/بصمة) كانت بتشتغل بس لما --outdir ما يتحددش.
