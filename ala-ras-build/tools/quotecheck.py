@@ -25,7 +25,17 @@ ROOT = os.path.dirname(HERE)
 # ما اتعملش في التشغيل ده إلا لو حد حدّد QUOTE_CACHE بنفسه (تشغيل أوفلاين مقصود).
 import time as _time
 RUN_TAG = os.environ.get("QUOTE_RUN_TAG") or ("%s-%d" % (_time.strftime("%Y%m%dT%H%M%S"), os.getpid()))
-CACHE = os.environ.get("QUOTE_CACHE") or os.path.join("/tmp/ala-quote-cache", "ala-ras-quotecheck-" + RUN_TAG)
+# ٢٩/١٢ (أمر main): كاش لكل تشغيل كان معناه إن أي إعادة تشغيل للساندبوكس بتبدأ الفحص من
+# الصفر، والفحص بيتفوّت المهلة بلا أي مخرج — يعني بوابة ما بتكملش = بوابة مش موجودة.
+# الكاش بقى على مسار ثابت، والملف ما بيتقريش إلا لو عمره أقل من MAX_AGE (٦ ساعات).
+# السبب اللي كان خلا الكاش لكل تشغيل: ٦٢ ملف قديم على نفس المسار كانوا بيدّوا pass كاذب —
+# الصلاحية الزمنية هي اللي بتمنع ده بدل ما نمسح الكاش كله كل مرة.
+_DURABLE = "/workspace/.cache/ala-quotecheck"
+CACHE = os.environ.get("QUOTE_CACHE") or (_DURABLE if os.path.isdir("/workspace") else
+                                           os.path.join("/tmp/ala-quote-cache", "ala-ras-shared"))
+MAX_AGE = int(os.environ.get("QUOTE_MAX_AGE", "21600"))  # ٦ ساعات
+DEADLINE = int(os.environ.get("QUOTE_DEADLINE", "300"))  # مهلة الفحص بالثواني
+_START = _time.time()
 
 # الهيدرز اللي الفاحص بيقرا بيها. كانت UA مستخدمة في الطلب ومش معرّفة في الملف خالص،
 # فكل طلب كان بيرمي NameError، وexcept اللي تحتها كان بياكله ويرجّع نص فاضي — يعني
@@ -84,8 +94,18 @@ def fetch_text(url, lang=None):
             cached = f.read()
         head = cached.split("\n", 1)[0]
         # سطر البصمة لازم يقول نفس الرابط — ملف مالوش بصمة أو لرابط تاني ما بيتقريش.
+        # وكمان لازم يكون حديث: ملف أقدم من MAX_AGE بيتجاب من جديد.
         if head.startswith("#fetched ") and ("url=" + url) in head:
-            return cached.split("\n", 1)[1] if "\n" in cached else ""
+            _fresh = True
+            _m = re.search(r" at=(\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2})", head)
+            if _m:
+                try:
+                    _age = _time.time() - _time.mktime(_time.strptime(_m.group(1), "%Y-%m-%dT%H:%M:%S"))
+                    _fresh = _age <= MAX_AGE
+                except Exception:
+                    _fresh = True
+            if _fresh:
+                return cached.split("\n", 1)[1] if "\n" in cached else ""
     raw = b""
     err = ""
     for _ in range(2):  # محاولة تانية قبل ما نقول «مش مقروء»
@@ -182,6 +202,10 @@ def check_all():
     for d in (os.path.join(ROOT, "src", "editorial"), os.path.join(ROOT, "editorial")):
         rec_paths += sorted(glob.glob(os.path.join(d, "*.json")))
     for fn in rec_paths:
+        # مهلة الفحص: لو عدّت DEADLINE، الفحص يخرج فشل (كود ٢) بصوت عالي، مش يعدّي بصمت.
+        if _time.time() - _START > DEADLINE:
+            print("ALARM: quotecheck عدّى المهلة (%d ثانية) قبل ما يخلص — الفحص ناقص ومش حكم" % DEADLINE)
+            sys.exit(2)
         rec = json.load(open(fn, encoding="utf-8"))
         if not isinstance(rec, dict):
             # أرشيف قديم على شكل قايمة (editorial/_legacy-*.json) كان بيوقّع الفاحص بـAttributeError،
