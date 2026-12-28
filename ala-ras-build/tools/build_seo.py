@@ -752,12 +752,20 @@ def _html_noindex(site, p):
 UTILITY = {"about.html", "privacy.html", "terms.html", "contact.html"}
 
 
+def _trend_path(url):
+    """Trend cards and trend articles are another product on this domain; the news map announces news.
+    2026-12-28: 152 of 310 locs were /trends/ (123) and /trend- (29)."""
+    u = url or ""
+    return "/trends/" in u or "/trend-" in u
+
+
 def write_sitemaps(site, cfg, base, pages):
     indexable = [
         p for p in pages
         if not cfg["pages"].get(p.rel, {}).get("robots", "").startswith("noindex")
         and not _html_noindex(site, p)
         and os.path.basename(p.rel) not in UTILITY
+        and not _trend_path(p.url)
     ]
     dates = [p.date_published[:10] for p in pages if p.date_published]
     newest = max(dates) if dates else datetime.now().strftime("%Y-%m-%d")
@@ -798,6 +806,8 @@ def write_sitemaps(site, cfg, base, pages):
     news_rows = []
     for p in pages:
         if not p.is_article or not p.date_published:
+            continue
+        if _trend_path(p.url):
             continue
         try:
             d = datetime.strptime(p.date_published[:10], "%Y-%m-%d")
