@@ -579,6 +579,19 @@ jobs:
     permissions:
       issues: write
     steps:
+      - name: Which job and steps failed
+        # 2026-12-28 (main): الإشعار لازم يقول الخطوة الفاشلة، مش يبعت القارئ للوج.
+        id: failed
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -uo pipefail
+          steps=$(curl -sS -H "Authorization: Bearer $GH_TOKEN" -H "Accept: application/vnd.github+json" \
+            "$GITHUB_API_URL/repos/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID/jobs" \
+            | python3 -c "import json,sys;d=json.load(sys.stdin);print(' · '.join('%s / %s %s' % (j.get('name'), x.get('number'), x.get('name')) for j in d.get('jobs') or [] if j.get('conclusion')=='failure' for x in j.get('steps') or [] if x.get('conclusion')=='failure') or 'غير معروف')" 2>/dev/null || echo 'غير معروف')
+          echo "failed=$steps" >> "$GITHUB_OUTPUT"
+          echo "failed: $steps"
+
       - name: Open or extend the deploy-failure record
         env:
           GH_TOKEN: ${{ github.token }}
@@ -592,7 +605,7 @@ jobs:
             "- التشغيل: $GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID" \
             "- الكوميت: \`$GITHUB_SHA\` · الحدث: \`$GITHUB_EVENT_NAME\`" \
             "- الرئيسية وقت الإشعار: \`$code\` (200 معناها الصفحة شغالة، بس مش بالضرورة بآخر كوميت)" \
-            "- أي خطوة فشلت: في اللينك فوق. \`build\` فشل = مفيش artifact جديد؛ \`deploy\` فشل = الـartifact ما اتنشرش." \
+            "- اللي فشل: ${{ steps.failed.outputs.failed }} — \`build\` فشل = مفيش artifact جديد؛ \`deploy\` فشل = الـartifact ما اتنشرش." \
             "" \
             "قاعدة #1397: الكوميت في \`main\` ≠ صفحة مخدومة، والفشل لازم يبان من غير ما حد يفتح لوحة الأكشنز.")
           existing=$(gh issue list --repo "$GITHUB_REPOSITORY" --state open --search "[DEPLOY-FAIL] pages.yml ${GITHUB_SHA:0:8} in:title" --json number --jq '.[0].number // empty' 2>/dev/null || true)

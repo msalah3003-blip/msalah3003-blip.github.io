@@ -407,6 +407,21 @@ jobs:
           fi
           exit 0
 
+      - name: Which steps failed (so the issue says it, not the log)
+        # 2026-12-28 (main): الإشعار الأول (issue 287) قال «شوف اللينك» بدل ما يقول
+        # الخطوة. القارئ مش لازم يفتح لوج عشان يعرف السبب.
+        if: failure()
+        id: failed
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -uo pipefail
+          steps=$(curl -sS -H "Authorization: Bearer $GH_TOKEN" -H "Accept: application/vnd.github+json" \
+            "$GITHUB_API_URL/repos/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID/jobs" \
+            | python3 -c "import json,sys;d=json.load(sys.stdin);print(' · '.join('%s %s' % (x.get('number'), x.get('name')) for j in d.get('jobs') or [] for x in j.get('steps') or [] if x.get('conclusion')=='failure') or 'غير معروف')" 2>/dev/null || echo 'غير معروف')
+          echo "failed=$steps" >> "$GITHUB_OUTPUT"
+          echo "failed steps: $steps"
+
       - name: Say it in an issue when this cycle failed (silent failure = a 404 nobody knows about)
         # 2026-12-28 (main، #1398): الفشل كان صامت. كوميت ما اتدفعش = الصفحات مش
         # هتظهر، ومحدش بيعرف غير لو فتح لوحة الأكشنز. الإشعار بقى جزء من التشغيل.
@@ -423,7 +438,8 @@ jobs:
             "" \
             "- التشغيل: $GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID" \
             "- الكوميت: \`$GITHUB_SHA\` · الحدث: \`$GITHUB_EVENT_NAME\`" \
-            "- الخطوات اللي فشلت: موجودة في اللينك فوق. لو «Commit only this property's directory» يبقى البناء اتعمل وما اتدفعش." \
+            "- الخطوات اللي فشلت: ${{ steps.failed.outputs.failed }}" \
+            "- لو الخطوة الفاشلة «Commit only this property's directory» يبقى البناء اتعمل وما اتدفعش؛ ولو «Build from the editorial set» يبقى البناء نفسه وقع." \
             "" \
             "قاعدة #1398: أي كوميت بيفشل لازم يبعت إشعار — وده الإشعار.")
           existing=$(gh issue list --repo "$GITHUB_REPOSITORY" --state open --search "[PUBLISH-FAIL] ala-ras-kol-daqiqa ${GITHUB_SHA:0:8} in:title" --json number --jq '.[0].number // empty' 2>/dev/null || true)
