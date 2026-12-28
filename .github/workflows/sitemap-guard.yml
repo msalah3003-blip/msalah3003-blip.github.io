@@ -18,7 +18,9 @@ on:
   workflow_dispatch:
     inputs:
       force_age_minutes:
-        description: 'Use this age instead of the real one, to exercise the stale branch'
+        # MANUAL TESTING ONLY. Ignored on workflow_run and schedule - the env line below
+        # gates it on github.event_name == 'workflow_dispatch'.
+        description: 'MANUAL TEST ONLY: pretend the map is this many minutes old'
         required: false
 permissions:
   actions: write
@@ -31,7 +33,9 @@ jobs:
       - name: how old is the map
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-          FORCE_AGE: ${{ github.event.inputs.force_age_minutes }}
+          # workflow_dispatch only: on workflow_run and schedule this is always empty,
+          # so a production trigger can never make the guard think the map is old.
+          FORCE_AGE: ${{ github.event_name == 'workflow_dispatch' && github.event.inputs.force_age_minutes || '' }}
         run: |
           python3 - <<'PY'
           import json, os, subprocess, sys, datetime
@@ -45,11 +49,15 @@ jobs:
           data = json.loads(out)
           stamp = data[0]['commit']['committer']['date']
           when = datetime.datetime.fromisoformat(stamp.replace('Z', '+00:00'))
-          age = (datetime.datetime.now(datetime.timezone.utc) - when).total_seconds() / 60
+          age_real = (datetime.datetime.now(datetime.timezone.utc) - when).total_seconds() / 60
+          age = age_real
           forced = (os.environ.get('FORCE_AGE') or '').strip()
           if forced:
-              print('TEST RUN: using a forced age of %s minutes instead of %.0f' % (forced, age))
-              age = float(forced)
+              try:
+                  age = float(forced)
+                  print('TEST RUN: forced age %.0f minutes (real age was %.0f)' % (age, age_real))
+              except ValueError:
+                  print('ignoring a non-numeric force_age_minutes: %r' % forced)
           print('map last changed %s (%.0f minutes ago)' % (stamp, age))
           if age < 60:
               print('fresh, nothing to do')
