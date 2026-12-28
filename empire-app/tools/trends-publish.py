@@ -761,9 +761,21 @@ def brief_from_html(raw, url=None):
         s = s.strip()
         if not (60 <= len(s) <= 400):
             continue
-        if not re.search(r"[\u0600-\u06FF]", s):
+        # 2026-12-28 23:10 (main): a source page is not required to be Arabic. An Arabic site writing
+        # about a launch covered by space.com writes Arabic from an English page, and the Arabic-only
+        # filter threw every sentence away: the Artemis row's page carried 99,752 digit characters and
+        # the extractor saw none, because no sentence held an Arabic letter. The filter now tells prose
+        # from chrome in either script, and each script is asked for what makes a sentence in it: three
+        # subject words in Arabic, five distinct words of three letters or more in Latin text.
+        arabic = bool(re.search(r"[\u0600-\u06FF]", s))
+        if not arabic and not re.search(r"[A-Za-z]{3}", s):
             continue
-        if len(s.split()) < 8 or len(title_tokens(s)) < 3:
+        if len(s.split()) < 8:
+            continue
+        if arabic:
+            if len(title_tokens(s)) < 3:
+                continue
+        elif len(set(w.lower() for w in re.findall(r"[A-Za-z][A-Za-z'-]{2,}", s))) < 5:
             continue
         nums = numbers_in(s)
         if not nums:
