@@ -68,7 +68,10 @@ def to_story(rec):
         "angle": ar.get("angle", ""),
         "context": _as_list(ar.get("context")),
         "sources": _as_list(ar.get("sources")),
-        "corrections": _as_list(ar.get("corrections")),
+        # 2026-12-28 (agent-01MAYKG8643C94FSDXBBDX2ZYV): السجل بيحط corrections في الجذر،
+        # مش جوه langs.ar — فالقراءة من langs.ar كانت بترجع [] دايمًا والبلوك مبيظهرش
+        # على أي صفحة (اتقاس: سجل فيه تصحيح واحد، الصفحة 200، ومفيش <aside class="correction">).
+        "corrections": _as_list(rec.get("corrections") or ar.get("corrections")),
         "n_sources": len({(u.split("//")[-1].split("/")[0].replace("www.", "")) for u in
                           [x.get("url") or "" for x in (ar.get("sources") or [])] if u}),
         "independence": rec.get("source_independence") or {},
