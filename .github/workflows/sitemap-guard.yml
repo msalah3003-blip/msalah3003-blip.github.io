@@ -10,6 +10,11 @@ on:
   workflow_run:
     workflows: ["Deploy to GitHub Pages"]
     types: [completed]
+  # 2026-12-28 (main): workflow_run has not fired once since this file landed on main while two
+  # successful deploys completed after it, so it is not relied on alone. The cron is the second
+  # net: hourly at :17, offset from sitemap-daily's :23 so the two never race.
+  schedule:
+    - cron: '17 * * * *'
   workflow_dispatch:
 permissions:
   actions: write
