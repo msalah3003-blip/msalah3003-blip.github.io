@@ -1801,6 +1801,10 @@ def enrich(payload):
     # list tonight without a name attached. The sample carries the title, the url and the error of up to
     # five refusals so the next reader can see which publishers said no and why.
     brief_blocked_sample = []
+    # The count says there is a problem; the name says where it is. A row with fewer than two numbers
+    # leaves with its title, its source and what the page actually gave the extractor, so the next
+    # reader opens the page instead of guessing which of fifteen rows it was.
+    brief_no_numbers_sample = []
     brief_thin_short_page = 0
     if brief_queue:
         with ThreadPoolExecutor(max_workers=6) as ex:
@@ -1814,6 +1818,13 @@ def enrich(payload):
                         brief_thin += 1
                         if "no_numbers" in reasons:
                             brief_thin_no_numbers += 1
+                            if len(brief_no_numbers_sample) < 5:
+                                brief_no_numbers_sample.append({
+                                    "title_ar": row.get("title_ar"),
+                                    "source_url": row.get("source_url"),
+                                    "numbers_found": len(b.get("numbers") or []),
+                                    "body_words": b.get("body_words"),
+                                    "error": (b.get("error") or "")[:80] or None})
                         if "few_facts" in reasons:
                             brief_thin_few_facts += 1
                         if "single_outlet" in reasons:
@@ -2013,6 +2024,7 @@ def enrich(payload):
                       # (blocked) or the page holds almost no prose (short_page).
                       "brief_blocked": brief_blocked,
                       "brief_blocked_sample": brief_blocked_sample,
+                      "brief_no_numbers_sample": brief_no_numbers_sample,
                       "brief_thin_short_page": brief_thin_short_page,
                       # and whether the second outlet was even reachable: Google News answers the
                       # exact quoted title with 429 more often than the six-word query, and the
