@@ -233,7 +233,9 @@ jobs:
               # 2026-12-29 01:20: كائن الحالة نفسه مش بيحمل `rejected` (gen.py محروس)، فبنقرا
               # الملف اللي البناء بيكتبه. لو الملف قديم، بنقول كده بدل ما نطبع صفر كاذب.
               try:
-                  rejected = json.load(open("ala-ras-build/data/rejected.json", encoding="utf-8")) or []
+                  _rj = json.load(open("ala-ras-build/data/rejected.json", encoding="utf-8"))
+                  # الملف شكله {"updated_at": ..., "rows": [...]} — ولو قايمة قديمة، بناخدها زي ما هي.
+                  rejected = (_rj.get("rows") if isinstance(_rj, dict) else _rj) or []
                   print("[publish-guard] rejected من data/rejected.json (البناء مش بيكتبه في الحالة)")
               except Exception:
                   rejected = []
