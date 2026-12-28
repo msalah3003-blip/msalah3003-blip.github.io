@@ -22,6 +22,12 @@ CACHE = os.environ.get("QUOTE_CACHE", "/tmp/ala-quote-cache")
 os.makedirs(CACHE, exist_ok=True)
 
 UA = {"User-Agent": "Mozilla/5.0 (compatible; ala-ras-kol-daqiqa-quotecheck/1.0)"}
+# 2026-12-29: أي مصدر اتقرا بالمحاولة التانية بيتسجل هنا — عشان نقول كام واحد
+# «اتصلح بالقارئ التاني» بدل ما نحسبهم فشل أداة أو فشل محتوى.
+RETRY_HITS = set()
+UA_STRONG = {"User-Agent": ("Mozilla/5.0 (Windows NT 10.0; Win64; x64) "
+             "AppleWebKit/537.36 (KHTML, like Gecko) Chrome/122.0 Safari/537.36"),
+             "Accept-Language": "ar,en;q=0.8"}
 DIAC = re.compile("[\u0610-\u061a\u064b-\u065f\u0670\u06d6-\u06ed\u0640]")
 DROP = re.compile("[«»\"'’‘“”\\[\\](){}<>.,،؛;:!?؟…ـ\\-–—/\\\\|*_]+")
 
@@ -39,11 +45,22 @@ def fetch_text(url):
     if os.path.exists(path):
         with open(path, encoding="utf-8") as f:
             return f.read()
-    try:
-        req = urllib.request.Request(url, headers=UA)
-        with urllib.request.urlopen(req, timeout=15) as r:
-            raw = r.read()
-    except Exception as e:
+    raw = None
+    # 2026-12-29 01:30 (main): محاولة تانية بقارئ أقوى. فشل القراءة الأولى مش دليل على
+    # نسخ — ده دليل على أداة ضعيفة. المحاولة التانية بتغيّر الـUA وتستنى أطول، وبعدها
+    # بس نحكم إن المصدر ما اتقريش.
+    for _i, (_hdr, _to) in enumerate(((UA, 15), (UA_STRONG, 25))):
+        try:
+            req = urllib.request.Request(url, headers=_hdr)
+            with urllib.request.urlopen(req, timeout=_to) as r:
+                raw = r.read()
+            if _i:
+                RETRY_HITS.add(url)
+            break
+        except Exception:
+            raw = None
+            continue
+    if raw is None:
         return ""
     try:
         html = raw.decode("utf-8", "replace")
@@ -138,13 +155,34 @@ def check_all():
                          "outlet": q.get("outlet"), "found_in": found_in})
         for code, body in (rec.get("langs") or {}).items():
             texts = []
-            for u in [s.get("url") for s in (body.get("sources") or []) if s.get("url")]:
+            urls = [s.get("url") for s in (body.get("sources") or []) if s.get("url")]
+            short = 0
+            for u in urls:
                 t = fetch_text(u)
                 if len(t) >= 2500:
                     texts.append((u, t))
+                else:
+                    short += 1
             n, snippet, url = body_overlap(rec, body, texts)
+            # 2026-12-29 01:30 (main): «مقارناش» كان بيتحسب «نظيف». قبل كده كان أي مصدر
+            # ما اتقريش بيتشال من القايمة، والمقارنة على الفاضي بترجّع ٠ → body_clean.
+            # دلوقتي الحالة بتقول الحقيقة: كام مصدر اتقري وكام لأ.
+            if not urls:
+                status = "body_unchecked"
+            elif not texts:
+                status = "body_unchecked"
+            elif short:
+                status = "body_partial"
+            elif n >= NGRAM:
+                status = "BODY_OVERLAP"
+            else:
+                status = "body_clean"
+            if n >= NGRAM:
+                status = "BODY_OVERLAP"
             rows.append({"slug": rec["slug"], "lang": code, "kind": "body",
-                         "status": "BODY_OVERLAP" if n >= NGRAM else "body_clean",
+                         "status": status, "sources_total": len(urls),
+                         "sources_read": len(texts), "sources_short": short,
+                         "recovered": any(u in RETRY_HITS for u in urls),
                          "longest_run": n, "snippet": snippet, "found_in": url})
     out = os.path.join(HERE, "data", "quote-audit.json")
     json.dump(rows, open(out, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
