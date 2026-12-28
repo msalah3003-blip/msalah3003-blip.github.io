@@ -293,19 +293,48 @@ _LIVE_SEC = {}
 
 
 def live_section_counts(site):
-    """عدد الصفحات المخدومة في كل قسم، من الشجرة نفسها.
+    """عدد الصفحات المخدّمة في كل قسم، وكل صفحة بتتحسب مرة واحدة بالظبط.
 
-    العدّاد القديم كان بيعدّ السجلات، فقسم أديان طلع ٣ ومفيش فيه ولا صفحة مخدومة،
-    وتقنية طلعت ٢١ وفيها ٢٧. القسم هو اللي الصفحة نفسها بتعلنه في الـnav بـaria-current.
+    2026-12-28 19:29 (باتش ٢٥-ج، معاد تطبيقه بعد ما الملف اترجع لنسخة أقدم): الدالة كانت بتستثني
+    أي صفحة فيها `noindex`، و`blogger` و`jurf-al-sakhar-drone-strike` (صفحة سحب تحقيق) الاتنين
+    noindex — فالاتنين كانوا بيختفوا من الجدول، والجدول قال ١٣٨ والإجمالي ١٤١. المشكلة كانت
+    **تصنيف ناقص**، مش حساب غلط. كل مجلد فيه `index.html` بيتحسب مرة واحدة: قسمه من الـcrumb،
+    وإلا من خريطة الباني (للنسخ الإنجليزية اللي ملهاش crumb قسم)، وإلا «تصحيح»، وإلا «خدمة» —
+    ومفيش صفحة بتختفي ومفيش صفحة بتتحسب مرتين.
     """
     key_site = site or '.'
     if key_site in _LIVE_SEC:
         return _LIVE_SEC[key_site]
     counts = {k: 0 for _, k in SECTIONS}
+    counts['تصحيح'] = 0
+    counts['خدمة'] = 0
+    keep = {'qism', 'author', 'img', 'fonts', 'share', 'tools', 'data', 'editorial', 'docs',
+            'assets', 'screenshots', 'preview', 'blogger', 'trends', 'all', 'en'}
+    # الخريطة بتتكتب في `ala-ras-build/data/` (اللي gen.py بيكتب فيه)، مش في مجلد الموقع —
+    # بنجرّب المكانين، ولو مش موجودة بنكمّل بالـcrumb لوحده بدل ما نقع ساكت.
+    _secmap = {}
+    for _cand in (os.path.join(key_site, 'data', 'page-sections.json'),
+                  os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))),
+                               'data', 'page-sections.json')):
+        try:
+            _secmap = json.load(open(_cand, encoding='utf-8')).get('sections') or {}
+        except (OSError, ValueError):
+            continue
+        if _secmap:
+            break
+    def _classify(html, slug):
+        m2 = re.search(r'class="crumbs">.{0,400}?qism/([a-z-]+)/index\.html', html, re.S)
+        if m2 and m2.group(1) in counts:
+            return m2.group(1)
+        if _secmap.get(slug) in counts:
+            return _secmap[slug]
+        if re.search(r'class="crumbs">.{0,400}?تصحيح', html, re.S):
+            return 'تصحيح'
+        return 'خدمة'
     try:
-        for name in os.listdir(key_site):
+        for name in sorted(os.listdir(key_site)):
             full = os.path.join(key_site, name)
-            if (not os.path.isdir(full) or name.startswith(('.', '_'))
+            if (not os.path.isdir(full) or name in keep or name.startswith('.')
                     or name.startswith('trend-')):
                 continue
             idx = os.path.join(full, 'index.html')
@@ -315,13 +344,18 @@ def live_section_counts(site):
                 html = open(idx, encoding='utf-8', errors='ignore').read()
             except OSError:
                 continue
-            if 'noindex' in html[:4000]:
-                continue
-            m2 = re.search(r'class="crumbs">.{0,400}?qism/([a-z-]+)/index\.html', html, re.S)
-            if not m2:
-                m2 = re.search(r'class="kick">([^<]+)<', html) and None
-            if m2 and m2.group(1) in counts:
-                counts[m2.group(1)] += 1
+            counts[_classify(html, name)] += 1
+        en = os.path.join(key_site, 'en')
+        if os.path.isdir(en):
+            for name in sorted(os.listdir(en)):
+                idx = os.path.join(en, name, 'index.html')
+                if not os.path.exists(idx):
+                    continue
+                try:
+                    html = open(idx, encoding='utf-8', errors='ignore').read()
+                except OSError:
+                    continue
+                counts[_classify(html, 'en/' + name)] += 1
     except OSError:
         pass
     _LIVE_SEC[key_site] = counts
@@ -1275,6 +1309,10 @@ def data_page(stories, site=None):
     peak = max(hours) or 1
     _live_sec = live_section_counts(site)
     sec_counts = [(name, _live_sec.get(key, 0)) for name, key in SECTIONS]
+    # 2026-12-28 19:29 (٢٥-ج): صفحة التصحيح وصفحات الخدمة صفحات مخدومة، والجدول بيقولهم
+    # بسطرين بدل ما يخليهم يختفوا من المجموع.
+    sec_counts += [('تصحيح', _live_sec.get('تصحيح', 0)),
+                   ('صفحات خدمة', _live_sec.get('خدمة', 0))]
     topmax = max(sec_counts, key=lambda x: x[1])[1] or 1
     with_img = sum(1 for a in stories if has_image(site, a))
     gen = sum(1 for a in stories if a.get('generated'))
