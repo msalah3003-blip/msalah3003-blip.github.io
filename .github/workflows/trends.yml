@@ -114,7 +114,16 @@ on:
   # build. The push trigger stays as the safety net. The `if:` conditions below still name
   # workflow_run; they can never be true now, and they are left in place so the reasoning stays
   # readable rather than being rewritten into a shape nobody can follow.
-  workflow_dispatch: {}
+  # 2026-12-28 21:35: an input, so a diagnostic can run against an engine ref without editing this
+  # file. Empty (the default) means main, so every schedule, push and workflow_run is unchanged. It
+  # exists because the engine's arabic_run.py is shared with another agent: when a pass has to be run
+  # against one branch only, editing the checkout in place would change production for every other run.
+  workflow_dispatch:
+    inputs:
+      engine_ref:
+        description: trend-engine ref to check out (empty = main)
+        required: false
+        default: ""
 
 permissions:
   contents: write
@@ -347,6 +356,8 @@ jobs:
         uses: actions/checkout@v4
         with:
           repository: msalah3003-blip/trend-engine
+          # inputs.engine_ref is only ever set by a workflow_dispatch; everything else gets main.
+          ref: ${{ inputs.engine_ref || 'main' }}
           path: .engine
 
       - name: Restore engine state (first_seen stamps and the translation cache)
