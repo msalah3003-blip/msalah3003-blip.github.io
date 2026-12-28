@@ -1682,7 +1682,20 @@ def gate_record(rec, queue):
         if len(srcs) >= 2 and disclosed_same and claims_independent:
             bad.append("claims_independence_but_same_statement")
         if len(srcs) >= 2 and not same_event_ok(body.get("title") or "", srcs):
-            bad.append("sources_not_same_event")
+            # 2026-12-29 01:09 (main): الحكم ما بيتغيرش — التسمية بس. لو المصادر بتتكلم عن
+            # نفس الحدث وبتختلف في تفصيل (مكان/توقيت/رقم)، السبب `conflicting_detail`؛
+            # `sources_not_same_event` تفضل للحدثين المختلفين. تسمية غلط بتخلّي الوكيل الجاي
+            # يعدّل شرط سليم، وده اللي كان هيحصل مع سجل إيران.
+            _t = [str(s.get("title") or "") for s in srcs if s.get("title")]
+            _same = False
+            for _i in range(len(_t)):
+                for _j in range(_i + 1, len(_t)):
+                    if len(entity_sig(_t[_i]) & entity_sig(_t[_j])) >= 3:
+                        _same = True
+                        break
+                if _same:
+                    break
+            bad.append("conflicting_detail" if _same else "sources_not_same_event")
         if q:
             def _u(u):
                 return urllib.parse.unquote((u or "").split("?")[0]).rstrip("/")
@@ -2860,7 +2873,10 @@ def cmd_build(args):
             # floor is reported loudly, but unpublishing a live page is worse than
             # fixing it later: the gate blocks NEW pages, it never retracts an old
             # one. Everything else still rejects.
-            KEEP_LIVE = ("image_unreachable", "below_depth_floor", "sources_not_same_event")
+            # 2026-12-29: `conflicting_detail` هو نفس الرفض بتسمية أدق، فالصفحة الحية
+            # بتفضل حية زي `sources_not_same_event` بالظبط. التسمية ما تغيّرش سلوك النشر.
+            KEEP_LIVE = ("image_unreachable", "below_depth_floor",
+                         "sources_not_same_event", "conflicting_detail")
             live_bad = ([x for x in problems if x.startswith(KEEP_LIVE)]
                         + [x for bad in langs.values() for x in bad if x.startswith(KEEP_LIVE)])
             if live_bad and rec.get("slug") in ledger:
@@ -3593,6 +3609,26 @@ def cmd_build(args):
                       ensure_ascii=False, indent=1)
         except Exception as e:  # noqa: BLE001
             print("skipped-trend-records write failed: %s" % e)
+    # 2026-12-29 01:09 (main): الرفض بيتحفظ في ملف. `status` مش بيعيد تشغيل البوابة، فكان
+    # بيطبع rejected=0 والصح ٢ — عدّاد كاذب بيخلي كل تقرير بعده غلط. ملف واحد = مصدر واحد.
+    try:
+        _rp = os.path.join(HERE, "data", "rejected.json")
+        _prev_rej = []
+        if os.path.exists(_rp):
+            try:
+                _prev_rej = json.load(open(_rp, encoding="utf-8")) or []
+            except Exception:
+                _prev_rej = []
+        if not isinstance(_prev_rej, list):
+            _prev_rej = []
+        _seen_rej = {(x.get("slug"), x.get("at")) for x in _prev_rej if isinstance(x, dict)}
+        for _row in rejected:
+            if (_row.get("slug"), _row.get("at")) not in _seen_rej:
+                _prev_rej.append(_row)
+        json.dump(_prev_rej[-500:], open(_rp, "w", encoding="utf-8"),
+                  ensure_ascii=False, indent=1)
+    except Exception as e:  # noqa: BLE001
+        print("rejected.json write failed: %s" % e)
     print(json.dumps({"published": [r["slug"] for r in published], "rejected": rejected,
                       "skipped_trend": [r["slug"] for r in SKIPPED_TREND],
                       "stats": stats}, ensure_ascii=False, indent=1))
@@ -3740,6 +3776,17 @@ def cmd_status(args):
     roundup_pages = [r for r in pages if r.get("kind") == ROUNDUP_KIND]
     depth_rows = depth_ledger(story_pages)
     live_slugs = {r.get("slug") for r in story_pages if r.get("slug")}
+    # 2026-12-29 01:09 (main): عدّاد الرفض من ملف البناء، مش من عدّاد في الذاكرة.
+    _rej_rows = []
+    try:
+        _rejp = os.path.join(HERE, "data", "rejected.json")
+        if os.path.exists(_rejp):
+            _rej_rows = json.load(open(_rejp, encoding="utf-8")) or []
+    except Exception:
+        _rej_rows = []
+    if not isinstance(_rej_rows, list):
+        _rej_rows = []
+    _rej_rows = [r for r in _rej_rows if isinstance(r, dict)]
     status = {
         "updated_at": now.isoformat(timespec="seconds"),
         "depth": depth_summary(depth_rows, today, live=live_slugs),
@@ -3757,6 +3804,13 @@ def cmd_status(args):
         "last_page_at": last_page or None,
         "pages_total": len(pages),
         "pages_today": pages_today,
+        "rejected_total": len(_rej_rows),
+        "rejected_today": len([r for r in _rej_rows
+                               if str(r.get("at") or "")[:10] == today]),
+        "rejected": [{"slug": r.get("slug"),
+                      "problems": r.get("problems") or [],
+                      "langs_ar": (r.get("langs") or {}).get("ar") or [],
+                      "at": r.get("at")} for r in _rej_rows[-50:]],
         "state": state,
         "state_reason": reason,
         "runs": runs,

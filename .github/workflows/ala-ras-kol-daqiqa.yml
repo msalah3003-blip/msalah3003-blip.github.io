@@ -193,19 +193,38 @@ jobs:
           import datetime as dt
           import json, os, sys
           raw = open("/tmp/status.out", encoding="utf-8", errors="replace").read()
+          # 2026-12-29 01:09 (main): الأول `{` في المخرجات مش دايماً الـJSON بتاع الحالة،
+          # فالحارس كان بيقرا كائن مالوش `rejected` ويطبع rejected=0 والصح ٢. بنختار
+          # آخر كائن فيه `pages_total` — ده الـJSON بتاع status وخلاص.
           data = None
           dec = json.JSONDecoder()
           for i, ch in enumerate(raw):
-              if ch == "{":
-                  try:
-                      data, _ = dec.raw_decode(raw[i:]); break
-                  except Exception:
-                      continue
+              if ch != "{":
+                  continue
+              try:
+                  cand, _ = dec.raw_decode(raw[i:])
+              except Exception:
+                  continue
+              if isinstance(cand, dict) and "pages_total" in cand:
+                  data = cand
+          if data is None:
+              for i, ch in enumerate(raw):
+                  if ch == "{":
+                      try:
+                          data, _ = dec.raw_decode(raw[i:]); break
+                      except Exception:
+                          continue
           if not isinstance(data, dict):
               print("::warning title=ala-ras-kol-daqiqa::status JSON غير مقروء — الحارس مش قادر يحكم")
               sys.exit(0)
           rejected = data.get("rejected") or []
           print("[publish-guard] pages_total=%s rejected=%d" % (data.get("pages_total"), len(rejected)))
+          # سطر واحد لكل سجل مرفوض: أي وكيل يقرا اللوج يعرف من غير ما يفتح JSON.
+          for r in rejected:
+              print("REJECTED %s %s %s" % (
+                  r.get("slug") or "?",
+                  ",".join(r.get("problems") or []) or "-",
+                  ",".join((r.get("langs") or {}).get("ar") or []) or "-"))
           if not rejected:
               sys.exit(0)
 
