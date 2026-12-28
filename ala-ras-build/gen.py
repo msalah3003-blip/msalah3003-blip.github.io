@@ -2979,6 +2979,24 @@ def cmd_build(args):
         print("render_new unavailable (%s) — falling back to the old renderer" % e)
         render_new = None
 
+    # 2026-12-28 18:38: data_page is rendered inside write_pages, so the section map has to exist
+    # before that call - written after it, the first build read a missing file and the section
+    # table came out with zero rows.
+    # قسم كل صفحة، من الباني نفسه لا من الـnav. 2026-12-28: العدّاد كان بيستنتج القسم من
+    # aria-current، فطلع الجدول 138 والقياس المستقل 143 والإجمالي 142 — تلات أرقام لحاجة واحدة.
+    # الباني عارف القسم وهو بيكتب، فالخريطة دي هي الحقيقة.
+    try:
+        _sec_map = {rec["slug"]: (rec.get("section") or "")
+                    for rec in published if rec.get("slug")}
+        _p = os.path.join(HERE, "data", "page-sections.json")
+        os.makedirs(os.path.dirname(_p), exist_ok=True)
+        with open(_p, "w", encoding="utf-8") as _fh:
+            json.dump({"updated_at": dt.datetime.now().isoformat(timespec="seconds"),
+                       "count": len(_sec_map), "sections": _sec_map},
+                      _fh, ensure_ascii=False, indent=1, sort_keys=True)
+        print("page-sections: %d صفحة مصنّفة" % len(_sec_map))
+    except Exception as _e:  # noqa: BLE001
+        print("page-sections: اتخطى (%s)" % _e)
     if render_new is not None:
         render_new.write_pages(
             published, site_dir, write,
@@ -3105,21 +3123,6 @@ def cmd_build(args):
             print("page_exists: صحّح %d صف في data/trends/latest.json" % _fixed)
     except Exception as _e:  # noqa: BLE001
         print("page_exists: اتخطى (%s)" % _e)
-    # قسم كل صفحة، من الباني نفسه لا من الـnav. 2026-12-28: العدّاد كان بيستنتج القسم من
-    # aria-current، فطلع الجدول 138 والقياس المستقل 143 والإجمالي 142 — تلات أرقام لحاجة واحدة.
-    # الباني عارف القسم وهو بيكتب، فالخريطة دي هي الحقيقة.
-    try:
-        _sec_map = {rec["slug"]: (rec.get("section") or "")
-                    for rec in published if rec.get("slug")}
-        _p = os.path.join(HERE, "data", "page-sections.json")
-        os.makedirs(os.path.dirname(_p), exist_ok=True)
-        with open(_p, "w", encoding="utf-8") as _fh:
-            json.dump({"updated_at": dt.datetime.now().isoformat(timespec="seconds"),
-                       "count": len(_sec_map), "sections": _sec_map},
-                      _fh, ensure_ascii=False, indent=1, sort_keys=True)
-        print("page-sections: %d صفحة مصنّفة" % len(_sec_map))
-    except Exception as _e:  # noqa: BLE001
-        print("page-sections: اتخطى (%s)" % _e)
     write("feed.xml", render_feed(published))
     write("sitemap.xml", render_sitemap(published))
     # الطبقات (براند/كارت/سيو/فحص/بصمة) كانت بتشتغل بس لما --outdir ما يتحددش.

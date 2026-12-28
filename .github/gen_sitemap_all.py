@@ -188,6 +188,16 @@ def main():
             return u
     urls = {norm(u) for u in urls}
     before = len(urls)
+    # main, 28 Dec 18:39: robots.txt names sitemap-all.xml as the only map, and it carried 194
+    # /ala-ras-kol-daqiqa/trends/ links and 30 /trend- links: the trend product announced as news
+    # pages on the one map Google is told to read. The news map was cleaned first; this is the map
+    # that counts. The root /trends/ property is a separate site and keeps its entries.
+    _TREND_IN_NEWS = re.compile(r'^/ala-ras-kol-daqiqa/(?:trends/|trend-[^/]+/?)')
+    _before_trend = len(urls)
+    urls = {u for u in urls
+            if not _TREND_IN_NEWS.match(urllib.parse.urlsplit(u).path)}
+    print('trend filter: %d urls removed (%d -> %d)'
+          % (_before_trend - len(urls), _before_trend, len(urls)))
 
     # 2026-12-27 21:40 (A-03, coordination#1396, main's decision): the local-file read above only
     # sees pages whose file is in THIS tree. Four /future-world/ video pages are generated in their

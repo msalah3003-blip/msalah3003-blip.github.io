@@ -454,10 +454,10 @@ def log_block(stories, prefix):
             + f'<div class="loggrid">{"".join(html)}</div></div></section>')
 
 
-def plate(stories, prefix):
+def plate(stories, prefix, site=None):
     """لوحة الرقم: رقم محسوب من الصفحات نفسها، مش رقم تصميم. الرابط لصفحة الأرقام."""
     srcs = sum(n_src(a) for a in stories)
-    n = len(stories)
+    n = live_pages(site) or len(stories)
     return (f'<section class="plate" data-reveal="plate"><div class="wrap"><div class="plate-in">'
             f'<div class="plab">{MARK}<span>رقم العدد</span></div>'
             f'<div><div class="pnum">{srcs}<small>مصدر</small></div>'
@@ -709,7 +709,7 @@ def home_page(site, stories):
         body.append('<section class="band tight"><div class="wrap">' + _ad + '</div></section>')
     body.append(log_block(stories[:15], prefix))
     body.append(tape(stories, prefix))
-    body.append(plate(stories, prefix))
+    body.append(plate(stories, prefix, site))
     if with_angle:
         body.append(angle_strip(with_angle, prefix))
     body.append('<section class="band"><div class="wrap">'
