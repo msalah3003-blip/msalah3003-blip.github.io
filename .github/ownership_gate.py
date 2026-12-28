@@ -6,13 +6,15 @@ main، ٢٦/١٢ ٠٧:٣٢. الخمس فحوص:
  1) كل كوميت لازم trailer `Agent: A-XX` (أو agent-id كامل). مفيش → رفض.
  2) الملفات المعدّلة لازم تكون تحت ملكية الوكيل في owners.json (أو who_else_may_write).
  3) مخالفة → الكوميت يترجع (revert) + issue [CONFLICT] + فشل.
- 4) ملف حارس اتشال أو اتغيّر في .github/ → يترجع.
- 5) مفيش فحص لكود الإعلانات: مواقع جيت هاب بتاخد إعلانات بأمر محمد `259812050`،
+ 4) ملف حارس اتشال في .github/ → يترجع. وتعديل محتواه مسموح لمالكه بس.
+ 5) مسارات محمية (DENY): gen.py · owners.json · .github/ · sitemap* — تُفحص قبل المنحة.
+ 6) مفيش فحص لكود الإعلانات: مواقع جيت هاب بتاخد إعلانات بأمر محمد `259812050`،
     وقرار main #763 ألغى `agentmsg-01MARDS00SMJNEEHQ2V6CBE5FB`.
 
   python3 .github/ownership_gate.py --base <sha> --head <sha>   # الفحص الحقيقي
   python3 .github/ownership_gate.py --selftest                  # إثبات إنه بيرفض
 """
+import fnmatch
 import json
 import os
 import re
@@ -103,11 +105,43 @@ def token_denied(path):
     return any(path.endswith(sfx) for sfx in TOKEN_DENY_SUFFIX)
 
 
+# 2026-12-28 19:00 (main order, coordination#1459 thread): a grant that names a directory covers
+# every file in it - allowed() is a prefix match - so it cannot express "this one file belongs to
+# one agent". Four paths are worth saying out loud: gen.py builds every page, owners.json is the
+# registry of grants itself, .github/ holds the guards, and a sitemap is what search engines read.
+# Deny is checked before the grant and names who may still write. The publisher bot is exempt:
+# every build regenerates sitemaps with the workflow token, and a deny that stops the build stops
+# the site. Selftest covers both directions.
+DENY = [
+    ('ala-ras-build/gen.py', {'A-14', 'agent-01MAYKG8S6QVKKVHYQ2RPF75RY',
+                              'agent-01MAQN0BFQZGTQ4FY8KG1AEMK3'}),
+    ('owners.json', {'A-14', 'agent-01MAQN0BFQZGTQ4FY8KG1AEMK3'}),
+    ('.github/', {'A-14', 'agent-01MAN1KX8Q4ECPHZF1DPH49SP1', 'agent-01MAVAQEGFY027E91946DHW2GY',
+                  'agent-01MAYKG8643C94FSDXBBDX2ZYV', 'agent-01MAQN0BFQZGTQ4FY8KG1AEMK3'}),
+    ('sitemap*.xml', {'A-14', 'A-08', 'agent-01M9SJKDCYXAN7SS1GYZMKA83K',
+                      'agent-01MAQN0BFQZGTQ4FY8KG1AEMK3'}),
+    ('sitemap*.py', {'A-14', 'agent-01M9SJKDCYXAN7SS1GYZMKA83K',
+                     'agent-01MAQN0BFQZGTQ4FY8KG1AEMK3'}),
+]
+
+
+def deny_hit(path, agent):
+    """The deny pattern that stops this agent on this path, or ''. Empty means not denied."""
+    base = path.rsplit('/', 1)[-1]
+    for pat, ok in DENY:
+        if path.startswith(pat) or fnmatch.fnmatch(base, pat) or fnmatch.fnmatch(path, pat):
+            if agent not in ok:
+                return pat
+    return ''
+
+
 def allowed(owner_row, agent, path):
     if agent == 'github-actions[bot]':
         return not token_denied(path)
     if not owner_row:
         return True  # ريبو مش في السجل: مش بنمنع، بنبلّغ
+    if deny_hit(path, agent):
+        return False
     if owner_row.get('owner_agent') == agent:
         return True
     for entry in owner_row.get('who_else_may_write') or []:
@@ -186,8 +220,10 @@ def check_merge(base, head):
         agents.append(agent)
         for status, path in files:
             if not allowed(row, agent, path):
-                problems.append('%s: %s مش مسموح لـ%s (المالك: %s) — الدافع: %s'
-                                % (c[:9], path, agent, (row or {}).get('owner_agent'), who))
+                hit = deny_hit(path, agent)
+                problems.append('%s: %s %s لـ%s — الدافع: %s'
+                                % (c[:9], path, ('محمي' if hit else 'مش مسموح') + (' (%s)' % hit if hit else ''),
+                                   agent, who))
             if path.startswith('.github/') and GUARD_HINT.search(path) and status == 'D':
                 problems.append('حارس اتشال في %s: %s — الدافع: %s' % (c[:9], path, who))
     # a merge inside the branch that writes content of its own (a conflict resolved there)
@@ -248,8 +284,10 @@ def check(base, head):
     row = owners().get(repo_name())
     for status, path in changed_files(base, head):
         if agent and not allowed(row, agent, path):
-            problems.append('%s مش مسموح لـ%s (المالك: %s) — الدافع: %s'
-                            % (path, agent, (row or {}).get('owner_agent'), who))
+            hit = deny_hit(path, agent)
+            problems.append('%s %s لـ%s — الدافع: %s'
+                            % (path, ('محمي' if hit else 'مش مسموح') + (' (%s)' % hit if hit else ''),
+                               agent, who))
         if path.startswith('.github/') and GUARD_HINT.search(path) and status == 'D':
             problems.append('حارس اتشال: %s — الدافع: %s' % (path, who))
     return agent, problems
