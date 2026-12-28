@@ -41,13 +41,16 @@ def pages():
     return keep
 
 
-def shell(title, body):
+def shell(title, body, desc=''):
+    # 2026-12-28 (main 15:28): every hub page was written with a title and no description at all.
+    # A hub with no description is the one page a search result shows with nothing under the link.
+    d = '<meta name="description" content="%s">' % html.escape(desc, quote=True) if desc else ''
     return ('<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8">'
             '<meta name="viewport" content="width=device-width,initial-scale=1">'
-            '<title>%s</title><meta name="robots" content="index,follow">%s</head><body>'
+            '<title>%s</title>%s<meta name="robots" content="index,follow">%s</head><body>'
             '<p><a href="/">الرئيسية</a> · <a href="/all-articles.html">كل الأقسام</a></p>%s'
             '<p style="margin-top:30px;font-size:13px;color:#666">آخر تحديث: ٢٦ ديسمبر ٢٠٢٦</p>'
-            '</body></html>' % (title, STYLE, body))
+            '</body></html>' % (title, d, STYLE, body))
 
 
 def main():
@@ -74,7 +77,12 @@ def main():
         body = ('<h1>كل مقالات قسم %s</h1><p>%d صفحة.</p><ul>%s</ul>' % (html.escape(sec), len(items), lis))
         d = os.path.join(site, sec)
         os.makedirs(d, exist_ok=True)
-        open(os.path.join(d, 'all.html'), 'w', encoding='utf-8').write(shell('كل مقالات %s' % sec, body))
+        if sec == 'al-aqeedah':
+            desc = ('كل مقالات قسم العقيدة بالدليل، ١١ صفحة: تفسير سور قصيرة، ومعنى الشهادة وشروطها، '
+                    'والفرق بين النبي والرسول، ومصادر الصور ورخصها. كل مسألة بدليلها.')
+        else:
+            desc = 'كل مقالات قسم %s على الموقع: %d صفحة بالعنوان واللينك، محدَّثة.' % (sec, len(items))
+        open(os.path.join(d, 'all.html'), 'w', encoding='utf-8').write(shell('كل مقالات %s' % sec, body, desc))
         made += 1
     sections = sorted(((s, len(i)) for s, i in by.items() if s != '(الجذر)' and len(i) >= 3), key=lambda x: -x[1])
 
