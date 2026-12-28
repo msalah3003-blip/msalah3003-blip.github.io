@@ -32,6 +32,22 @@ ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)
 FEED = os.path.join(ROOT, "data", "trends", "latest.json")
 OUTDIR = os.path.join(ROOT, "ala-ras-kol-daqiqa", "trends")
 SITE = "https://msalah3003-blip.github.io/ala-ras-kol-daqiqa/trends/"
+
+# 2026-12-28 (A-14): <loc> carried the Arabic slug raw, and the host answers a request with raw
+# Arabic 400 before it ever looks for the file - so the section map pointed at addresses nobody
+# could fetch. Same encoder as the main map (.github/sitemap_finalize.py), not a second copy of
+# the rule: one encoder, one safe set.
+sys.path.insert(0, os.path.join(ROOT, ".github"))
+try:
+    from sitemap_finalize import encode as encode_url  # noqa: E402
+except Exception:  # the .github tools are not importable here; same rule, same safe set
+    import urllib.parse as _up
+
+    def encode_url(url):
+        parts = _up.urlsplit(url)
+        return _up.urlunsplit((parts.scheme, parts.netloc,
+                               _up.quote(_up.unquote(parts.path), safe="/!$&'()*+,;=:@-._~"),
+                               parts.query, parts.fragment))
 MAX_AGE_HOURS = float(os.environ.get("FEED_SHORTLIST_MAX_AGE_HOURS") or 12)
 FOLLOWUP_MAX_HOURS = float(os.environ.get("FEED_FOLLOWUP_MAX_AGE_HOURS") or 24)
 LIMIT = int(os.environ.get("FEED_PAGES_MAX") or 40)
@@ -433,13 +449,13 @@ def main():
         def _has_article(r):
             return os.path.exists(os.path.join(ROOT, "ala-ras-kol-daqiqa",
                                                "trend-" + slugify(r), "index.html"))
-        urls = "".join("<url><loc>%s%s/</loc><lastmod>%s</lastmod></url>"
-                       % (esc(SITE), esc(r["slug"]), esc(r["when"] or ""))
+        urls = "".join("<url><loc>%s</loc><lastmod>%s</lastmod></url>"
+                       % (encode_url(SITE + r["slug"] + "/"), esc(r["when"] or ""))
                        for r in rows if _has_article(r))
         with open(os.path.join(OUTDIR, "sitemap.xml"), "w", encoding="utf-8") as f:
             f.write('<?xml version="1.0" encoding="UTF-8"?>\n'
                     '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'
-                    '<url><loc>%s</loc></url>%s</urlset>\n' % (esc(SITE), urls))
+                    '<url><loc>%s</loc></url>%s</urlset>\n' % (encode_url(SITE), urls))
     print("trends-pages: %d eligible rows, %d pages written, %d already there, "
           "%d single-source queued, cards %s -> %s"
           % (len(rows), made, skipped, queued, "on" if draw_card else "OFF (no pillow)",
