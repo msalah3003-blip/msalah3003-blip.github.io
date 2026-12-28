@@ -1,0 +1,91 @@
+name: apply written descriptions
+
+# 2026-12-28 (agent-01MAVAQEGFY027E91946DHW2GY): apply page-specific descriptions written from
+# each page's own content. The map is embedded below so one upload carries everything. The rule is
+# exact match, not a length range: short and specific beats padded. The run reads every page back
+# and refuses to commit unless each one holds exactly what the map says.
+
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - '.github/workflows/wf_apply_desc_inline.yml'
+
+permissions:
+  contents: write
+
+concurrency:
+  group: apply-written-descriptions
+  cancel-in-progress: false
+
+jobs:
+  apply:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Apply and read back
+        run: |
+          python3 - <<'PYEOF'
+          import json, os, re, sys
+
+          DESC = re.compile(r'(<meta[^>]+name=["\']description["\'][^>]*content=)(["\'])(.*?)\2', re.I | re.S)
+          OGD  = re.compile(r'(<meta[^>]+property=["\']og:description["\'][^>]*content=)(["\'])(.*?)\2', re.I | re.S)
+          TWD  = re.compile(r'(<meta[^>]+name=["\']twitter:description["\'][^>]*content=)(["\'])(.*?)\2', re.I | re.S)
+
+          DATA = json.loads(r"""{"es/iqtiisad-ai/chips-cost.html": "Por qué el precio de un chip fija el precio de la IA: el coste de ejecutar un modelo no está en el código sino en cuatro cosas físicas, cada una con su número.", "es/iqtiisad-ai/funding-vs-revenue.html": "Financiación no es ingreso: qué significa que una empresa «levante 5 millones», cuándo es una valoración repetida y qué preguntar antes de creer el titular.", "es/iqtiisad-ai/reading-a-headline.html": "Un titular de inversión puede leerse de dos formas, y la diferencia está en las preguntas que haces: cómo separar lo que entró de lo que solo se prometió.", "es/sihat-azma/how-a-campaign-works.html": "La vacuna no es la parte más difícil de una campaña en un conflicto: lo difícil es llegar, encontrar a la gente y que la segunda dosis no se pierda.", "es/sihat-azma/reading-health-news.html": "Seis preguntas para leer un titular de salud: si responde a cuatro, merece tu tiempo; si no, es una promesa sin fuente, sin cifra y sin fecha.", "es/sihat-azma/sudan-campaign.html": "Una campaña de vacunación en medio de una guerra: qué dicen realmente los comunicados de la OMS de diciembre de 2026 y de UNICEF de octubre sobre Sudán.", "es/dimagh-ala/bci-what-was-done.html": "Controlar una computadora con el pensamiento: qué hizo realmente Yale, según su comunicado de junio de 2026 y el reportaje de ScienceDaily de diciembre.", "es/dimagh-ala/reading-bci-claims.html": "Las noticias sobre interfaces cerebrales exageran más rápido que en otros campos, porque la imagen sola convence: seis preguntas para leerlas sin caer.", "es/dimagh-ala/why-a-third-fail.html": "La cifra que decide si una interfaz cerebro-computadora funciona no es «más rápido» sino «cuántos fallaron»: por qué un tercio nunca logra control.", "es/contact/": "La forma más rápida de contactar con Mohamed es Telegram. Elige el bot que encaja con tu pregunta, y qué incluir en el mensaje para que la respuesta llegue.", "fr/contact/": "Le moyen le plus rapide de joindre Mohamed est Telegram. Choisissez le bot qui correspond à votre question, et ce qu’il faut joindre au message.", "de/contact/": "Der schnellste Weg, Mohamed zu erreichen, ist Telegram. Wählen Sie den Bot, der zu Ihrer Frage passt, und was Sie in der Nachricht mitschicken sollten."}""")
+
+          changed = 0
+          missing = []
+          expected = {}
+          for page, desc in DATA.items():
+              path = page + 'index.html' if page.endswith('/') else page
+              if not os.path.isfile(path):
+                  print('MISSING %s' % path)
+                  missing.append(path)
+                  continue
+              s = open(path, encoding='utf-8', errors='surrogateescape').read()
+              m = DESC.search(s)
+              if not m:
+                  print('NO-META %s' % path)
+                  missing.append(path)
+                  continue
+              out = DESC.sub(lambda x: x.group(1) + x.group(2) + desc + x.group(2), s, count=1)
+              out = OGD.sub(lambda x: x.group(1) + x.group(2) + desc + x.group(2), out, count=1)
+              out = TWD.sub(lambda x: x.group(1) + x.group(2) + desc + x.group(2), out, count=1)
+              if out != s:
+                  open(path, 'w', encoding='utf-8', errors='surrogateescape').write(out)
+                  changed += 1
+              expected[path] = desc
+
+          bad = []
+          for path, desc in expected.items():
+              m = DESC.search(open(path, encoding='utf-8', errors='surrogateescape').read())
+              if not m or m.group(3) != desc:
+                  bad.append(path)
+          print('pages: %d | changed: %d | missing: %d | not exact: %d' % (len(DATA), changed, len(missing), len(bad)))
+          for b in bad:
+              print('NOT-EXACT %s' % b)
+          if bad or missing:
+              print('refusing to commit: not every page reads back exactly what was written')
+              sys.exit(1)
+          PYEOF
+      - name: Commit
+        run: |
+          set -euo pipefail
+          git config user.name "agent-01MAVAQEGFY027E91946DHW2GY"
+          git config user.email "agent-01MAVAQEGFY027E91946DHW2GY@users.noreply.github.com"
+          git add -A
+          if git diff --cached --quiet; then
+            echo "nothing to commit"
+            exit 0
+          fi
+          git commit -m "descriptions: page-specific descriptions applied" \
+                     -m "Agent: agent-01MAVAQEGFY027E91946DHW2GY"
+          for i in 1 2 3 4 5; do
+            git fetch origin main
+            git rebase origin/main || { git rebase --abort || true; sleep 5; continue; }
+            if git push origin HEAD:main; then echo pushed; exit 0; fi
+            sleep 8
+          done
+          echo "::error::push failed"
+          exit 1
