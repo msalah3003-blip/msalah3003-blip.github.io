@@ -20,8 +20,8 @@ main، ٢٨/١٢ ١١:٤٥: تلات محركات، والتبديل بينهم 
 `--engine auto` بيجرب بالترتيب اللي في ENGINE_ORDER وبيقف عند أول واحد ينجح.
 
     python3 tools/tts_article.py --slug <slug> [--engine gtts] [--force]
-    python3 tools/tts_article.py --queue 3            # الدورة العادية
-    python3 tools/tts_article.py --queue 20           # باكفيل يدوي
+    python3 tools/tts_article.py --queue 3            # الدورة العادية: أحدث ٣ من غير صوت
+    python3 tools/tts_article.py --queue 20 --order oldest   # باكفيل يدوي: الأقدم الأول
     python3 tools/tts_article.py --queue 3 --dry-run  # يقول هيعمل إيه من غير ما يعمله
 
 مهلة لكل جزء (20 ثانية) وسقف 90 ثانية للسجل: الخدمة أحيانًا بتفتح الاتصال وما بتبعتش
@@ -134,8 +134,12 @@ def _record_date(rec):
     return (0, pa) if pa else (1, "")
 
 
-def queue_candidates(n, retry_failed=False, include_done=False):
-    """أقدم N سجل مفيهوش صوت."""
+def queue_candidates(n, retry_failed=False, include_done=False, order="newest"):
+    """أحدث N سجل مفيهوش صوت (الافتراضي)، أو الأقدم بـorder="oldest" للباكفيل.
+
+    main، ٢٨/١٢ ١٢:٢٣: الترتيب اتعكس. الأقدم-أول كان بيأجل صوت المقال الجديد ورا ١٤٦
+    سجل قديم (٤٨ ساعة)، وده غلط: اللي نزل النهاردة لازم ياخد صوته في نفس الدورة.
+    """
     fails, permanent, done = _log_state()
     rows = []
     for path in glob.glob(os.path.join(EDITORIAL, "*.json")):
@@ -157,7 +161,10 @@ def queue_candidates(n, retry_failed=False, include_done=False):
         if len(article_text(rec)) < 200:
             continue
         rows.append((_record_date(rec), slug, rec))
-    rows.sort(key=lambda r: (r[0], r[1]))
+    # ترتيبين مستقرين: الأول بالتاريخ (الجديد الأول، ومالوش تاريخ يروح آخر)،
+    # والتاني بيثبّت اللي مالوش تاريخ في الآخر من غير ما يلخبط تواريخ الباقي.
+    rows.sort(key=lambda r: r[0][1], reverse=(order == "newest"))
+    rows.sort(key=lambda r: 1 if not r[0][1] else 0)
     return [(slug, rec) for _, slug, rec in rows[:n]]
 
 
@@ -354,6 +361,7 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--slug", default=None)
     ap.add_argument("--queue", type=int, default=0)
+    ap.add_argument("--order", default="newest", choices=("newest", "oldest"))
     ap.add_argument("--engine", default="auto", choices=ENGINES + ("auto",))
     ap.add_argument("--dry-run", action="store_true")
     ap.add_argument("--retry-failed", action="store_true")
@@ -369,7 +377,7 @@ def main():
         voice_one(a.slug, a.engine, a.voice, a.rate, a.force)
         return 0
 
-    picked = queue_candidates(a.queue, a.retry_failed)
+    picked = queue_candidates(a.queue, a.retry_failed, order=a.order)
     if not picked:
         print("tts: الطابور فاضي — كل السجلات ليها صوت")
         return 0
