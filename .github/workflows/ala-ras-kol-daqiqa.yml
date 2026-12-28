@@ -77,6 +77,26 @@ jobs:
           print("[widths] derived %d files" % made)
           PY
 
+      # main, 2026-12-28 10:45: خط الأوديو. ala-ras-build/tools/tts_article.py (commit c9421d8acf)
+      # بيكتب audio/<slug>.mp3 وحقل audio في السجل، والباني (render_new.py) بيركّب المشغّل من
+      # الحقل ده. عشان كده بيشتغل **قبل** البناء مش بعده: لو اشتغل بعده، الكوميت هيبقى شايل سجل
+      # بيقول عنده صوت وصفحة مش عارضة المشغّل لحد الدورة الجاية.
+      # الأداة نفسها fail-soft (كل فشل بيخرج 0 ويكتب سطر لوج)، و`|| true` هنا عشان أي عطل في
+      # التبعية ما يوقفش النشر أبدًا.
+      - name: Article audio for this cycle (fail-soft, never blocks the publish)
+        run: |
+          python3 -m pip install --quiet --disable-pip-version-check edge-tts || true
+          slugs=$(git diff --name-only HEAD~1 HEAD -- ala-ras-build/editorial 2>/dev/null | sed -n 's#ala-ras-build/editorial/\(.*\)\.json#\1#p' | grep -v '^_' || true)
+          if [ -z "$slugs" ]; then
+            echo "audio: no editorial record in the last commit — nothing to voice this run"
+            exit 0
+          fi
+          echo "audio: slugs from the last commit = $slugs"
+          for slug in $slugs; do
+            python3 ala-ras-build/tools/tts_article.py --slug "$slug" || true
+          done
+          exit 0
+
       - name: Build from the editorial set the cycle wrote
         # «all» كان بيشغّل sources الأول، فالمصنّف بيعيد بناء قايمة المرشحين من الفيد ويبني منها،
         # وبيسيب صفحات قديمة على الشجرة. دلوقتي البناء بيقرا editorial/ — اللي الدورة كتبته —
