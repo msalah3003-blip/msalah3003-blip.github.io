@@ -1098,17 +1098,6 @@ def enrich(payload):
                 if k and k not in ledger:
                     ledger[k] = {"first_seen": old.get("generated_at"), "runs": 0}
 
-    # published_at, in the order the site line asked for: the publisher's own page first, then the
-    # feed's date, then a page fetched here for the rows that have neither.
-    #
-    # 2026-12-25: every row said published_at_source "discovery", which is the feed item's pubDate.
-    # For a story the outlet wrote that is the outlet's date; for a Google News item it is Google's
-    # index time, and for a syndicated copy it is the copy's date, not the story's. The engine now
-    # reads the article page for the lead and takes the page's own datePublished while it is there,
-    # so the date is the publisher's own statement and costs no extra request. published_at is the
-    # earliest of the two - the first time the story was published anywhere we can see - and
-    # published_at_checked says whether a page was actually read, so a consumer can tell a verified
-    # date from a feed date instead of trusting both the same.
     missing = []
     for it in items:
         it["topic_id"] = topic_key(it)
@@ -1118,27 +1107,9 @@ def enrich(payload):
             t = parse_dt(sig.get("published_at") or sig.get("pub_date"))
             if t:
                 dates.append(t)
-        feed_pub = min(dates) if dates else None
-        page_pub = parse_dt((it.get("lead_source") or {}).get("published_at"))
-        if page_pub and feed_pub:
-            it["published_at"] = iso(min(page_pub, feed_pub))
-            it["published_at_source"] = "article_page" if page_pub <= feed_pub else "feed_pubdate"
-            it["published_at_checked"] = True
-            it["published_at_gap_hours"] = round(
-                abs((feed_pub - page_pub).total_seconds()) / 3600.0, 1)
-        elif page_pub:
-            it["published_at"] = iso(page_pub)
-            it["published_at_source"] = "article_page"
-            it["published_at_checked"] = True
-        elif feed_pub:
-            it["published_at"] = iso(feed_pub)
-            it["published_at_source"] = "feed_pubdate"
-            it["published_at_checked"] = False
-        else:
-            it["published_at"] = None
-            it["published_at_source"] = None
-            it["published_at_checked"] = False
-        if not feed_pub and not page_pub and it.get("source_url"):
+        it["published_at"] = iso(min(dates)) if dates else None
+        it["published_at_source"] = "discovery" if dates else None
+        if not dates and it.get("source_url"):
             missing.append(it)
     if missing:
         with ThreadPoolExecutor(max_workers=6) as ex:
@@ -1146,7 +1117,6 @@ def enrich(payload):
         for it, (t, how) in zip(missing, got):
             it["published_at"] = iso(t)
             it["published_at_source"] = how
-            it["published_at_checked"] = bool(t)
 
     # --- the source itself: does it load, how much text does it carry, and what does it say in numbers --
     # 26 Dec, main: the site gate refused every row of a shortlist - two rows had no attributed quote, one
