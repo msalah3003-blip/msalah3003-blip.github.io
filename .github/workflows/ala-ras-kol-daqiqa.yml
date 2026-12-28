@@ -94,7 +94,7 @@ jobs:
       - name: Article audio for this cycle (fail-soft, never blocks the publish)
         run: |
           set -u
-          python3 -m pip install --quiet --disable-pip-version-check gTTS edge-tts piper-tts || true
+          python3 -m pip install --quiet --disable-pip-version-check gTTS edge-tts piper-tts mutagen || true
           mkdir -p "$HOME/piper"
           if [ ! -s "$HOME/piper/ar_JO-kareem-medium.onnx" ]; then
             curl -sL --max-time 150 -o "$HOME/piper/ar_JO-kareem-medium.onnx" \
