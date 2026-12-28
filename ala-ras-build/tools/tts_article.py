@@ -311,6 +311,25 @@ def _normalize(raw, out):
     return "ok", out
 
 
+def duration_of(path):
+    """مدة الملف بالثواني — mutagen، وإلا ffprobe، وإلا صفر (صفر = نخزّن فاضي، مش رقم مخترع)."""
+    try:
+        from mutagen.mp3 import MP3
+        return float(MP3(path).info.length)
+    except Exception:
+        pass
+    ff = shutil.which("ffprobe")
+    if ff:
+        try:
+            r = subprocess.run([ff, "-v", "error", "-show_entries", "format=duration",
+                                "-of", "default=nw=1:nk=1", path],
+                               capture_output=True, timeout=30)
+            return float((r.stdout or b"0").decode().strip() or 0)
+        except Exception:
+            pass
+    return 0.0
+
+
 def _existing_audio(slug):
     """الملف الصوتي الموجود للسجل، بأي امتداد سليم (mp3 أو wav)."""
     for ext in (".mp3", ".wav"):
@@ -359,8 +378,10 @@ def voice_one(slug, engine, voice, rate, force=False):
             if size < 20000:
                 raise RuntimeError("%s produced %d bytes" % (name, size))
             ext = os.path.splitext(final)[1] or ".mp3"
+            _dur = duration_of(final)
             rec["audio"] = {"src": "audio/%s%s" % (slug, ext),
-                            "download": "%s%s" % (slug, ext)}
+                            "download": "%s%s" % (slug, ext),
+                            "duration": int(round(_dur or 0))}
             json.dump(rec, open(path, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
             _log({"slug": slug, "status": "ok", "engine": name, "bytes": size,
                   "chars": len(text), "voice": voice, "normalize": norm,
