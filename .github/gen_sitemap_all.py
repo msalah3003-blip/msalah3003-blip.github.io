@@ -146,9 +146,11 @@ def main():
     with ThreadPoolExecutor(max_workers=12) as pool:
         results = list(pool.map(lambda r: section(None, r), repos))
     hit = 0
+    section_locs = set()
     for d in results:
         if d:
             hit += 1
+            section_locs |= set(d)
             urls |= set(d)
             for u, lm in d.items():
                 if lm and u not in lastmods:
@@ -170,42 +172,6 @@ def main():
             # matched and a noindex page stayed in the sitemap. Add both spellings.
             if f.endswith('/index.html'):
                 noindex_paths.add('/' + f[:-len('index.html')])
-    # 2026-12-28 (main 15:15): a page whose text is under 500 characters is not a page. thin_noindex.py
-    # already marks those noindex on _site, and a url that is noindex must not sit in the map: the map
-    # would say "crawl this" while the page says "do not index". Same measure as thin_noindex.py on
-    # purpose - strip script/style/nav/footer/header, strip tags, collapse whitespace - because two
-    # different measures would put a page in one list and out of the other.
-    _CHROME = re.compile(r'<(script|style|nav|footer|header)[^>]*>.*?</\1>', re.S | re.I)
-    _TAGS = re.compile(r'<[^>]+>')
-    _TITLE = re.compile(r'<(title|h1)[^>]*>(.*?)</\1>', re.S | re.I)
-    _DASH = re.compile(r'\s[\u2014\u2013-]\s')
-    _DIGIT = re.compile(r'\d')
-    thin_paths = set()
-    for f in subprocess.run(['git', '-c', 'core.quotePath=false', 'ls-files', '-z', '*.html'],
-                            capture_output=True, text=True).stdout.split('\0'):
-        if not f:
-            continue
-        try:
-            body = open(f, encoding='utf-8', errors='ignore').read()
-        except OSError:
-            continue
-        plain = re.sub(r'\s+', ' ', _TAGS.sub(' ', _CHROME.sub(' ', body))).strip()
-        if len(plain) >= 500:
-            continue
-        # 2026-12-28 (main 15:25): sixty khatawat-alsafha lesson pages were blocked as pagination and turned out
-        # to be 4700-6800 character worksheets titled like "حل صفحة ٤ — الكسور العشرية". A short page whose title
-        # is a sentence - a question, or a dash together with a number - is a real article and is never dropped.
-        _t = _TITLE.search(body)
-        if _t:
-            _tt = re.sub(r'\s+', ' ', _TAGS.sub(' ', _t.group(2))).strip()
-            if '\u061f' in _tt or (_DASH.search(_tt) and _DIGIT.search(_tt)):
-                continue
-        if True:
-            thin_paths.add('/' + f)
-            if f.endswith('/index.html'):
-                thin_paths.add('/' + f[:-len('index.html')])
-    print('[map] thin pages in this tree: %d' % len(thin_paths))
-
     # 2026-12-27 04:41: some section sitemaps in other repos carry raw Arabic locs (the trends
     # pages). A raw loc is not a valid sitemap entry; the served page is the percent-encoded
     # form. Normalise every merged url before the filters run, and leave ASCII urls untouched.
@@ -222,17 +188,6 @@ def main():
             return u
     urls = {norm(u) for u in urls}
     before = len(urls)
-
-    # 2026-12-28 (main 14:13): khatawat-alsafha is a paginated worksheet series served from its own repo.
-    # page-2..page-60 repeat the same lesson layout with near-identical titles and seven of them were exactly
-    # what Google crawled and refused. They stay reachable and stay linked, but they are navigation, not
-    # content, so they do not belong in the map. The rest of the map is NOT shrunk: a page Google cannot
-    # index costs nothing, a page it might index should never be hidden.
-    _pageN = re.compile(r'^https://msalah3003-blip\.github\.io/khatawat-alsafha/page-([2-9]|\d{2,})\.html$')
-    _before_pages = len(urls)
-    urls = {u for u in urls if not _pageN.match(u)}
-    if len(urls) != _before_pages:
-        print('[map] dropped %d paginated khatawat pages' % (_before_pages - len(urls)))
 
     # 2026-12-27 21:40 (A-03, coordination#1396, main's decision): the local-file read above only
     # sees pages whose file is in THIS tree. Four /future-world/ video pages are generated in their
@@ -260,7 +215,7 @@ def main():
         last = path.rstrip('/').rsplit('/', 1)[-1]
         if '.' in last and not last.lower().endswith(('.html', '.htm')):
             return False
-        return path not in noindex_paths and path not in thin_paths and u not in NOINDEX_EXTRA
+        return path not in noindex_paths and u not in NOINDEX_EXTRA
 
     # 2026-12-27 (main): ØµÙØ­Ø© Ø­ÙÙÙÙØ© Ø§ÙØ¬ÙÙÙØ±ÙØªÙØ± ÙÙØ§ÙØ´ Ø¨ÙØ¬ÙØ¨ÙØ§Ø ÙØ£Ù Ø¥Ø¹Ø§Ø¯Ø© Ø¨ÙØ§Ø¡ ÙØ§ÙØª Ø¨ØªØ´ÙÙÙØ§
     # ÙÙ Ø§ÙØ®Ø±ÙØ·Ø© ÙÙ ØºÙØ± ÙØ§ Ø­Ø¯ ÙØ§Ø®Ø¯ Ø¨Ø§ÙÙ. ÙØ«Ø¨ÙØªØ© ÙÙØ§.
@@ -342,9 +297,33 @@ def main():
             old_n = len(LOC.findall(open(out, encoding='utf-8').read()))
         except OSError:
             old_n = 0
+        # 2026-12-28 (main 15:36): a drop is not a failure by itself. Removing thin pages and noindex
+        # pages is the point of this script now, and it took the map from 3471 to 3080 - a real cleanup
+        # that the old "over 10% is broken" rule refused to write. The rule is now about evidence: a
+        # large drop is allowed when every dropped page is thin, noindex, or already gone from its own
+        # section's map; one page that is none of those means the run lost something and is refused.
         if old_n > 500 and len(urls) < old_n * 0.9:
-            sys.exit('refusing to write: %d urls against %d in the current map - a drop over 10%% '
-                     'is a broken run, not an audit' % (len(urls), old_n))
+            kept = set(urls)
+            unexplained = []
+            for loc in LOC.findall(open(out, encoding='utf-8').read()):
+                if loc in kept:
+                    continue
+                path = loc.split(HOST, 1)[-1].split('?', 1)[0].split('#', 1)[0]
+                f = path.lstrip('/')
+                if not f or not os.path.exists(f if os.path.isfile(f) else os.path.join(f, 'index.html')):
+                    # not this tree: a sibling section. It is only justified if the section's own
+                    # current map no longer lists it either - otherwise this merge lost a live page.
+                    if loc in section_locs:
+                        unexplained.append(loc)
+                    continue
+                if path in noindex_paths or path in thin_paths:
+                    continue
+                unexplained.append(loc)
+            if unexplained:
+                sys.exit('refusing to write: %d urls against %d, and %d dropped page(s) are neither thin '
+                         'nor noindex - first: %s' % (len(urls), old_n, len(unexplained), unexplained[0]))
+            print('[map] large drop accepted: %d -> %d, no dropped page was still indexable'
+                  % (old_n, len(urls)))
 
     # 2026-12-27 20:33 (agent-01MAVAQEGFY027E91946DHW2GY, main approved): Mohamed's rule - the bare
     # root https://msalah3003-blip.github.io/ must never be published anywhere, and a sitemap loc is
