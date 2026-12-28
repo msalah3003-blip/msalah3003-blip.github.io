@@ -216,9 +216,15 @@ def page_html(it, brief, index_rows):
     return out
 
 
-def index_html(rows):
+def index_html(rows, art_rows=None):
     items = "".join('<li><a href="%s/">%s</a> <small>%s</small></li>'
                     % (esc(r["slug"]), esc(r["title"]), esc(r["when"])) for r in rows)
+    # 2026-12-28 20:01: eighteen of the twenty-nine trend articles had no internal link anywhere,
+    # which is why the hub listed the summary pages and pointed at none of the articles. Every
+    # article that exists on disk gets one link from here, so none of them is an orphan.
+    arts = "".join('<li><a href="../%s/">%s</a> <small>%s</small></li>'
+                   % (esc(a["slug"]), esc(a["title"]), esc(a["when"])) for a in (art_rows or []))
+    art_block = ('<h2>المقالات</h2><ul class="trend-list">%s</ul>' % arts) if arts else ""
     return """<!DOCTYPE html>
 <html dir="rtl" lang="ar"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -226,8 +232,8 @@ def index_html(rows):
 <meta name="description" content="الترندات الجاهزة اليوم، صف واحد لكل قصة مع مصدرها.">
 <link rel="canonical" href="%s">
 <link rel="stylesheet" href="../style.css"><link rel="stylesheet" href="../ala-extra.css">
-</head><body><main class="trend-main"><h1>الترند</h1><ul class="trend-list">%s</ul></main></body></html>
-""" % (esc(SITE), items)
+</head><body><main class="trend-main"><h1>الترند</h1><ul class="trend-list">%s</ul>%s</main></body></html>
+""" % (esc(SITE), items, art_block)
 
 
 def _source_link(html):
@@ -569,8 +575,23 @@ def main():
             disk_rows.append({"slug": _name, "title": _ti, "when": _git_date(_name)})
     if disk_rows:
         os.makedirs(OUTDIR, exist_ok=True)
+        # the articles live one level up, at ala-ras-kol-daqiqa/trend-<slug>/ - read them from the
+        # queue and keep only the ones that actually have a page on disk
+        _art_rows = []
+        try:
+            _q = json.load(open(os.path.join(ROOT, "data", "trends", "articles.json"), encoding="utf-8"))
+            for _a in (_q.get("articles") or []):
+                _sl = (_a.get("slug") or "").strip()
+                if not _sl:
+                    continue
+                _dir = os.path.join(ROOT, "ala-ras-kol-daqiqa", _sl)
+                if os.path.isfile(os.path.join(_dir, "index.html")):
+                    _art_rows.append({"slug": _sl, "title": _a.get("title") or _sl,
+                                      "when": ""})
+        except Exception:
+            _art_rows = []
         with open(os.path.join(OUTDIR, "index.html"), "w", encoding="utf-8") as f:
-            f.write(index_html(disk_rows))
+            f.write(index_html(disk_rows, _art_rows))
         # The pages are worth nothing if nothing points at them: the site's own sitemap is contested
         # (#871) and 34 of 3093 pages are indexed.
         write_sitemap(rows)
