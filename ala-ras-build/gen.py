@@ -1682,20 +1682,22 @@ def gate_record(rec, queue):
         if len(srcs) >= 2 and disclosed_same and claims_independent:
             bad.append("claims_independence_but_same_statement")
         if len(srcs) >= 2 and not same_event_ok(body.get("title") or "", srcs):
-            # 2026-12-29 01:09 (main): الحكم ما بيتغيرش — التسمية بس. لو المصادر بتتكلم عن
-            # نفس الحدث وبتختلف في تفصيل (مكان/توقيت/رقم)، السبب `conflicting_detail`؛
-            # `sources_not_same_event` تفضل للحدثين المختلفين. تسمية غلط بتخلّي الوكيل الجاي
-            # يعدّل شرط سليم، وده اللي كان هيحصل مع سجل إيران.
+            # main 2026-12-29 01:11: حدثين مختلفين = مرفوض دايمًا (`sources_not_same_event`).
+            # نفس الحدث بتفصيل متعارض = `conflicting_detail`، ويعدّي بشرط واحد بس:
+            # التعارض مكتوب في المتن وباسم المصدرين. تعارض مخفي = مرفوض زي الأول.
             _t = [str(s.get("title") or "") for s in srcs if s.get("title")]
             _same = False
             for _i in range(len(_t)):
                 for _j in range(_i + 1, len(_t)):
-                    if len(entity_sig(_t[_i]) & entity_sig(_t[_j])) >= 3:
+                    if dup_signal(entity_sig(_t[_i]), entity_sig(_t[_j])):
                         _same = True
                         break
                 if _same:
                     break
-            bad.append("conflicting_detail" if _same else "sources_not_same_event")
+            if _same and conflict_named_in_body(body, srcs):
+                print("  = conflicting_detail named in body, accepted: %s/%s" % (slug, code))
+            else:
+                bad.append("conflicting_detail" if _same else "sources_not_same_event")
         if q:
             def _u(u):
                 return urllib.parse.unquote((u or "").split("?")[0]).rstrip("/")
@@ -2742,6 +2744,25 @@ def merge_trend_editorial(feed_path):
     return wrote
 
 SKIPPED_TREND = []
+
+
+def conflict_named_in_body(body, srcs):
+    """main 2026-12-29 01:11: تعارض مكتوب بالاسم في المتن = يعدّي؛ تعارض مخفي = رفض.
+
+    سجل مصدرينه على نفس الحدث وبيختلفوا في تفصيل مش عيب — ده أصدق من إجماع ملفّق.
+    بس بشرط واحد: سطر في المتن بيسمّي المصدرين ويقول الاختلاف. تسمية تعارض من غير
+    ما تقوله للقارئ = بتخبّي خلاف.
+    """
+    outlets = {str(s.get("outlet") or "").strip() for s in (srcs or [])}
+    outlets = {o for o in outlets if len(o) >= 3}
+    if len(outlets) < 2:
+        return False
+    words = ("مختلف", "تعارض", "خلاف", "بينما", "في المقابل", "لكن", "على عكس")
+    for p in (body.get("body") or []):
+        p = str(p or "")
+        if len({o for o in outlets if o in p}) >= 2 and any(w in p for w in words):
+            return True
+    return False
 
 
 def _reject(rec, problems, langs, rejected):
