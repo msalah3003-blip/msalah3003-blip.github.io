@@ -45,6 +45,17 @@ jobs:
         with:
           fetch-depth: 0
 
+      - name: One quote checker, not two
+        # 2026-12-29 01:32 (main): نسختين من نفس الفاحص = الفاحص اللي بيشتغل مش اللي بتعدّله.
+        # `gen.py` بيستورد من `ala-ras-build/tools` (sys.path)، فنسخة تانية في مكان تاني
+        # بتتعدّل ومحدش بيشوف أثرها. الحارس بيمنع الصنف، مش يصلّحه بعدين.
+        run: |
+          set -e
+          n=$(git ls-files '*quotecheck.py' | wc -l)
+          echo "quotecheck.py copies: $n"
+          git ls-files '*quotecheck.py'
+          test "$n" -eq 1 || { echo "::error::أكتر من quotecheck.py واحد في الشجرة ($n) — واحدة بس"; exit 1; }
+
       - name: Layer dependencies
         # الطبقات (كروت المشاركة + إعادة كتابة الـhead) محتاجة bs4 وPillow.
         # صورة الـrunner مفيهاش الاتنين، والخطوة دي بتسيب gen.py وعقده زي ما هو.
