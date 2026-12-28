@@ -20,6 +20,7 @@ import datetime as dt
 import glob
 import json
 import os
+import re
 import shutil
 import subprocess
 import sys
@@ -109,9 +110,12 @@ def title_for(rows):
 
 
 def duration_of(path):
-    """المدة: ffprobe لو موجود، وإلا من حجم الملف (إحنا بنرمّزه 96k CBR)، وإلا تقدير من الحروف.
-    الترتيب مهم: التقدير من الحروف طلع 3:11 لملف مدته 4:12 على المخدوم، لأن gTTS بينطق أبطأ
-    من 8.3 حرف/ثانية في نص فيه أرقام وأسماء."""
+    """مدة الملف بالثواني، مقاسة مش مقدّرة.
+
+    الترتيب: ffprobe، وبعده ffmpeg (اللي بنستخدمه في التطبيع أصلًا فمضمون وجوده)، وأخيرًا صفر = «مش عارف».
+    الدرس (٢٨/١٢ ١٣:٢٣): نسخة قدّرت المدة من حجم الملف على أساس 96k CBR، والملف الحقيقي ~64k،
+    فطلعت 2:48 لملف مدته 4:12. ونسخة قبلها قدّرتها من عدد الحروف فطلعت 3:11. القياس بس هو الصح.
+    """
     ff = shutil.which("ffprobe")
     if ff:
         try:
@@ -122,12 +126,17 @@ def duration_of(path):
                 return secs
         except (ValueError, subprocess.SubprocessError):
             pass
-    try:
-        secs = int(os.path.getsize(path) * 8 / 96000)   # 96 kbps CBR
-        if secs > 0:
-            return secs
-    except OSError:
-        pass
+    ffm = shutil.which("ffmpeg")
+    if ffm:
+        try:
+            r = subprocess.run([ffm, "-v", "info", "-i", path, "-f", "null", "-"],
+                               capture_output=True, text=True, timeout=90)
+            hits = re.findall(r"time=(\d+):(\d+):(\d+(?:\.\d+)?)", r.stderr or "")
+            if hits:
+                h, m, sec = hits[-1]
+                return int(int(h) * 3600 + int(m) * 60 + float(sec))
+        except subprocess.SubprocessError:
+            pass
     return 0
 
 
@@ -199,9 +208,7 @@ def main():
             T._normalize(raw, out)
             if os.path.getsize(out) < 40000:
                 raise RuntimeError("bulletin too small (%d bytes)" % os.path.getsize(out))
-            secs = duration_of(out)
-            if not secs:
-                secs = int(len(text) / 8.3)
+            secs = duration_of(out)   # 0 = مش معروفة، بنكتبها صفر بدل رقم مخترع
             mm, ss = divmod(secs, 60)
             title = title_for(rows)
             entry = {"date": day, "file": "audio/ala-ras-bulletin-%s.mp3" % day,
