@@ -1,3 +1,9 @@
+SECTION_TITLE = {
+    # الاسم العربي للقسم في العنوان والـh1. القسم اللي مش هنا بياخد عنوان صفحته.
+    'deep-depths': 'الأعماق',
+    'water-atlas': 'أطلس الماء العربي',
+}
+
 SECTION_DESC = {
     # وصف <القسم>/all.html لكل قسم ليه نسخته. القسم اللي مش هنا بياخد السطر العام.
     'deep-depths': ('كل مقالات قسم الأعماق: الشعاب المرجانية مدن مش صخور، وأعمق نقطة في المحيط '
@@ -104,7 +110,8 @@ def main():
                 u = u[:-len('index.html')]
             return urllib.parse.quote(u, safe="/-._~")
         lis = '\n'.join('<li><a href="%s">%s</a></li>' % (href_of(f), html.escape(t)) for f, t in items)
-        body = ('<h1>كل مقالات قسم %s</h1><p>%d صفحة.</p><ul>%s</ul>' % (html.escape(sec), len(items), lis))
+        sec_name = SECTION_TITLE.get(sec) or sec
+        body = ('<h1>كل مقالات قسم %s</h1><p>%d صفحة.</p><ul>%s</ul>' % (html.escape(sec_name), len(items), lis))
         d = os.path.join(site, sec)
         os.makedirs(d, exist_ok=True)
         if sec == 'es':
@@ -144,7 +151,7 @@ def main():
             else:
                 desc = 'كل مقالات هذا القسم في صفحة واحدة: %d صفحة بالعنوان واللينك، محدَّثة.' % len(items)
         open(os.path.join(d, 'all.html'), 'w', encoding='utf-8').write(
-            shell('كل مقالات %s' % sec, body, desc, '%s/%s/all.html' % (fin_host, sec)))
+            shell('كل مقالات %s' % sec_name, body, desc, '%s/%s/all.html' % (fin_host, sec)))
         made += 1
     sections = sorted(((s, len(i)) for s, i in by.items() if s != '(الجذر)' and len(i) >= 3), key=lambda x: -x[1])
 
