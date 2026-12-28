@@ -546,6 +546,15 @@ jobs:
         continue-on-error: true
         run: python3 empire-app/tools/trends-pages.py --backfill
 
+      # main, 2026-12-29 00:20: the generator is idempotent by slug, so a card whose row has left the
+      # feed is never rendered again and a template change reaches only the pages the current feed
+      # still carries - measured tonight: 18 of 230 had the timeline and known-unknown blocks. The
+      # migration below adds whatever block a page on disk is missing, from the page's own facts, and
+      # refuses any page whose text would change. It runs every cycle so the stock cannot freeze again.
+      - name: Every card on disk carries the blocks the template writes
+        continue-on-error: true
+        run: python3 .github/trend-cards-migrate.py .
+
       # 2026-12-14: القياس بيتجدد من نفسه. بوابة البناء بترفض backlog أقدم من 48 ساعة، وكان
       # مفيش حاجة بتحدّث تاريخه، فالساعة كانت بتقدم لوحدها والببناء يقف. الخطوة دي بتقيس
       # نشاط القنوات من RSS وتكتب generated_at = وقت القياس الفعلي.
