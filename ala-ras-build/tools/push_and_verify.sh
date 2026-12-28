@@ -33,6 +33,11 @@ split -l 40 -d /tmp/pushchunks/pages.txt /tmp/pushchunks/p_
 touch /tmp/pushchunks/maps.txt
 # 2026-12-26 (main، أمر مباشر): أدسترا ممنوعة على دومين ala-ras. البوابة بتقرا المصدر والمخرج
 # المبني وبتفشل باسم الملف والوسم؛ مونيتاج (nap5k) مش مشمول ويفضل شغال.
+# 2026-12-28 (main، ١٢:٥٣): اسم وكالة في المتن من غير مصدر معلن. البوابات الشكلية ما بتمسكهوش.
+if ! python3 tools/gate_named_sources.py; then
+  echo "named-source gate failed — اسم مصدر في المتن ومش في بلوك المصادر، مفيش دفع"
+  exit 1
+fi
 if ! python3 tools/gate_ad_networks.py . ../ala-ras-kol-daqiqa ../go/sub; then
   echo "ad gate failed — Adsterra term in the tree, nothing pushed"
   exit 1
