@@ -309,6 +309,14 @@ def live_section_counts(site):
     counts['خدمة'] = 0
     keep = {'qism', 'author', 'img', 'fonts', 'share', 'tools', 'data', 'editorial', 'docs',
             'assets', 'screenshots', 'preview', 'blogger', 'trends', 'all', 'en'}
+    # 2026-12-28 19:21: الشاهد التاني. النسختين الإنجليزيتين مالهمش crumb قسم، فكانوا بيتحسبوا
+    # «خدمة» — مقال بيتحسب صفحة خدمة. الخريطة اللي الباني بيكتبها بتعرف قسمهم؛ والـcrumb يفضل
+    # الأول لأنه الصفحة بتتكلم عن نفسها.
+    try:
+        _secmap = json.load(open(os.path.join(key_site, 'data', 'page-sections.json'),
+                                 encoding='utf-8')).get('sections') or {}
+    except (OSError, ValueError):
+        _secmap = {}
     try:
         for name in sorted(os.listdir(key_site)):
             full = os.path.join(key_site, name)
@@ -325,6 +333,8 @@ def live_section_counts(site):
             m2 = re.search(r'class="crumbs">.{0,400}?qism/([a-z-]+)/index\.html', html, re.S)
             if m2 and m2.group(1) in counts:
                 counts[m2.group(1)] += 1
+            elif _secmap.get(name) in counts:
+                counts[_secmap[name]] += 1
             elif re.search(r'class="crumbs">.{0,400}?تصحيح', html, re.S):
                 counts['تصحيح'] += 1
             else:
@@ -343,6 +353,8 @@ def live_section_counts(site):
                 m2 = re.search(r'class="crumbs">.{0,400}?qism/([a-z-]+)/index\.html', html, re.S)
                 if m2 and m2.group(1) in counts:
                     counts[m2.group(1)] += 1
+                elif _secmap.get('en/' + name) in counts:
+                    counts[_secmap['en/' + name]] += 1
                 elif re.search(r'class="crumbs">.{0,400}?تصحيح', html, re.S):
                     counts['تصحيح'] += 1
                 else:
