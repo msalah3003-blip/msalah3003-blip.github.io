@@ -293,37 +293,59 @@ _LIVE_SEC = {}
 
 
 def live_section_counts(site):
-    """عدد الصفحات المخدومة في كل قسم، من الشجرة نفسها.
+    """عدد الصفحات المخدّمة في كل قسم، من الخريطة اللي الباني بيكتبها.
 
-    العدّاد القديم كان بيعدّ السجلات، فقسم أديان طلع ٣ ومفيش فيه ولا صفحة مخدومة،
-    وتقنية طلعت ٢١ وفيها ٢٧. القسم هو اللي الصفحة نفسها بتعلنه في الـnav بـaria-current.
+    2026-12-28 19:14 (main, باتش ٢٥): كان بيقرا القسم من الـbreadcrumb في HTML الصفحة
+    (`class="crumbs">...qism/<key>/`). ده تخمين من تخطيط الصفحة، مش من البيانات: صفحة واحدة
+    (`akhbar-misr-al-yom`) ملهاش crumbs مطابق فكانت بتختفي من الجدول، والجدول قال ١٣٨
+    والرئيسية قالت ١٤١. القسم بقى من `data/page-sections.json` اللي `gen.py` بيكتبها من
+    حقل السجل، والقاعدة هي نفس قاعدة `live_pages` بالحرف: مجلد موجود، مش فهرس، مش noindex،
+    مش `trend-`، والنسخ الإنجليزية `en/<slug>/` بتتحسب.
     """
     key_site = site or '.'
     if key_site in _LIVE_SEC:
         return _LIVE_SEC[key_site]
     counts = {k: 0 for _, k in SECTIONS}
+    keep = {'qism', 'author', 'img', 'fonts', 'share', 'tools', 'data', 'editorial', 'docs',
+            'assets', 'screenshots', 'preview', 'blogger', 'trends', 'all', 'en'}
     try:
-        for name in os.listdir(key_site):
-            full = os.path.join(key_site, name)
-            if (not os.path.isdir(full) or name.startswith(('.', '_'))
-                    or name.startswith('trend-')):
+        blob = json.load(open(os.path.join(key_site, 'data', 'page-sections.json'),
+                              encoding='utf-8'))
+        sec = blob.get('sections') or {}
+    except (OSError, ValueError):
+        sec = {}
+    if not sec:
+        print('live_section_counts: مفيش data/page-sections.json — الجدول مش هيتحسب')
+        _LIVE_SEC[key_site] = counts
+        return counts
+    unplaced = []
+    for slug, key in sec.items():
+        key = str(key or '')
+        if key not in counts:
+            continue
+        s = str(slug or '').strip('/')
+        if not s:
+            continue
+        if s.startswith('en/'):
+            idx = os.path.join(key_site, 'en', s[3:], 'index.html')
+        else:
+            if s in keep or s.startswith('trend-') or s.startswith('.'):
                 continue
-            idx = os.path.join(full, 'index.html')
-            if not os.path.exists(idx):
-                continue
-            try:
-                html = open(idx, encoding='utf-8', errors='ignore').read()
-            except OSError:
-                continue
-            if 'noindex' in html[:4000]:
-                continue
-            m2 = re.search(r'class="crumbs">.{0,400}?qism/([a-z-]+)/index\.html', html, re.S)
-            if not m2:
-                m2 = re.search(r'class="kick">([^<]+)<', html) and None
-            if m2 and m2.group(1) in counts:
-                counts[m2.group(1)] += 1
-    except OSError:
-        pass
+            idx = os.path.join(key_site, s, 'index.html')
+        if not os.path.exists(idx):
+            unplaced.append(s)
+            continue
+        try:
+            head = open(idx, encoding='utf-8', errors='ignore').read(4000)
+        except OSError:
+            unplaced.append(s)
+            continue
+        if 'noindex' in head:
+            continue
+        counts[key] += 1
+    if unplaced:
+        print('live_section_counts: %d صفحة في الخريطة ومجلدها مش موجود — أولهم: %s'
+              % (len(unplaced), ', '.join(unplaced[:3])))
     _LIVE_SEC[key_site] = counts
     return counts
 
