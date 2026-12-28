@@ -3130,7 +3130,15 @@ def cmd_build(args):
               % (_RDa.ad_slots(), "on" if _RDa.ADS_ON else "off"))
     except Exception as _e:
         print("ads: تعذّر عدّ مساحات الإعلان:", _e)
-    write("feed.xml", render_feed(published))
+    # 2026-12-28 19:32 (coordination#1493, main): الخلاصة تخص الشغل الإخباري. مقالات الترند
+    # منتج وكيل الترند وليها صفحاتها؛ إعلانها هنا خلّى الخلاصة واجهة تانية لخط إنتاج حد تاني.
+    # الفلتر على الخلاصة بس — `published` و`all_recs` ما يتلمسوش، وإلا صفحات الترند توقف
+    # عن البناء. (اتطبق ١٩:١٤ واتمسح لما الملف اتكتب من نسخة أقدم — ده إعادة تطبيق.)
+    _feed_recs = [r for r in published
+                  if not (str((r or {}).get("_source") or "").startswith(TREND_SOURCE_MARK)
+                          or str((r or {}).get("slug") or "").startswith("trend-"))]
+    print("feed: %d items, %d trend records held back" % (len(_feed_recs), len(published) - len(_feed_recs)))
+    write("feed.xml", render_feed(_feed_recs))
     write("sitemap.xml", render_sitemap(published))
     # الطبقات (براند/كارت/سيو/فحص/بصمة) كانت بتشتغل بس لما --outdir ما يتحددش.
     # الأكشن بيبعت --outdir في كل بناء، فمعناه إن السيو والخريطة والبوابات ما اشتغلوش
