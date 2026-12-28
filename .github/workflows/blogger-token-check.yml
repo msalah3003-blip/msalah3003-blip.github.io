@@ -4,6 +4,8 @@ name: blogger-token-check
 # Read-only: does BLOGGER_ACCESS_TOKEN see more than the one blog it publishes to?
 # It reads each blog's numeric id from the public page, then calls GET /blogger/v3/blogs/<id>.
 # Nothing is written and nothing is published.
+# It fails when the secret is absent, and that failure IS the answer: there is no token.
+# A red run here is a finding, not a fault.
 on:
   workflow_dispatch:
 
