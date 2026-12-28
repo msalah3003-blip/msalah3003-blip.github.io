@@ -443,11 +443,32 @@ def sub_channels(base):
     # folder (sub-<handle>-cm, the pinned-comment experiment) appeared twice and the reader had
     # no way to tell the two rows apart. The -cm folders keep their pages and their counters;
     # they just stop being a second row for a channel that is already listed.
+    # 2026-12-28: two kinds of duplicate row showed up here.
+    #  1. A channel with a second counter folder (sub-<handle>-cm, the pinned-comment experiment)
+    #     was listed twice, and the reader could not tell the rows apart. The -cm folders keep
+    #     their pages and their counters; they stop being a second row.
+    #  2. Two folders can point at the same channel through the same counter key
+    #     (the-world-explained / theworldexplainedar, ulum-basita / ulumbasitascience). Keep the
+    #     first by name and drop the rest, so one channel is one row.
     names = sorted(n for n in os.listdir(d)
                    if os.path.isfile(os.path.join(d, n, 'index.html'))
                    and not n.endswith('-cm'))
     if not names:
         return 0
+    seen_keys = set()
+    kept = []
+    for n in names:
+        try:
+            head = open(os.path.join(d, n, 'index.html'), encoding='utf-8', errors='ignore').read(6000)
+        except OSError:
+            head = ''
+        mk = re.search(r'sub-[a-z0-9-]+', head)
+        if mk:
+            if mk.group(0) in seen_keys:
+                continue
+            seen_keys.add(mk.group(0))
+        kept.append(n)
+    names = kept
     rows = []
     for n in names:
         t = title_of(os.path.join(d, n, 'index.html')) or n
