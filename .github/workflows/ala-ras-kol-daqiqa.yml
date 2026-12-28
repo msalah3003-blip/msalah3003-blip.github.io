@@ -107,6 +107,15 @@ jobs:
           python3 ala-ras-build/tools/tts_article.py --queue 3 || true
           exit 0
 
+      # main, 2026-12-28 13:12: النشرة الصوتية اليومية. الباني بيرسم الرئيسية من
+      # ala-ras-build/data/bulletins.json، فلازم تتولد قبله. mp3 والـjson بيتكومتوا من خطوة
+      # الكوميت نفسها (بتضيف ala-ras-kol-daqiqa وala-ras-build)، فمفيش صلاحيات زيادة.
+      # fail-soft زي الأوديو: `|| true` و`exit 0`، النشرة ما توقفش النشر.
+      - name: Daily audio bulletin (fail-soft)
+        run: |
+          python3 ala-ras-build/tools/bulletin_daily.py --limit 7 || true
+          exit 0
+
       # main, 2026-12-28 11:50: ملفات `*.part*` صفر بايت من محاولات توليد مقطوعة بتتراكم في
       # audio/، وأي وكيل بيمسحها بيرجعها gate الملكية لأن `audio/` مش في صف حد. فالتنضيف بيمشي من
       # الرن نفسه قبل الكوميت، وما بيحتاجش صلاحية جديدة لأي وكيل.
