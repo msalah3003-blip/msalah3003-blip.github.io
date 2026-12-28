@@ -47,12 +47,30 @@ def shell(title, body, desc='', canonical=''):
     d = '<meta name="description" content="%s">' % html.escape(desc, quote=True) if desc else ''
     # 2026-12-28 18:28 (main): the hub pages carried no canonical at all. Each one names itself.
     c = '<link rel="canonical" href="%s">' % html.escape(canonical, quote=True) if canonical else ''
+    # 2026-12-28 18:41 (main): the hubs carried no og tags at all, so a shared link showed no card.
+    # Same title/description as the page, a section image when the brand set has one, and the url.
+    og = ''
+    if canonical:
+        sec = canonical.rstrip('/').split('/')[-2] if canonical.rstrip('/').endswith('all.html') else ''
+        img = os.path.join('assets', 'brand', 'og-%s-1200x630.png' % sec) if sec else ''
+        if not img or not os.path.isfile(img):
+            img = os.path.join('assets', 'brand', 'og-about-1200x630.png')
+        og = ('<meta property="og:type" content="website">'
+              '<meta property="og:title" content="%s">'
+              '<meta property="og:url" content="%s">'
+              '<meta property="og:image" content="%s/%s">'
+              '<meta name="twitter:card" content="summary_large_image">'
+              % (html.escape(title, quote=True), html.escape(canonical, quote=True), fin_host, img.replace(os.sep, '/')))
+        if desc:
+            og += ('<meta property="og:description" content="%s">'
+                   '<meta name="twitter:description" content="%s">'
+                   % (html.escape(desc, quote=True), html.escape(desc, quote=True)))
     return ('<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8">'
             '<meta name="viewport" content="width=device-width,initial-scale=1">'
-            '<title>%s</title>%s%s<meta name="robots" content="index,follow">%s</head><body>'
+            '<title>%s</title>%s%s%s<meta name="robots" content="index,follow">%s</head><body>'
             '<p><a href="/">الرئيسية</a> · <a href="/all-articles.html">كل الأقسام</a></p>%s'
             '<p style="margin-top:30px;font-size:13px;color:#666">آخر تحديث: ٢٦ ديسمبر ٢٠٢٦</p>'
-            '</body></html>' % (title, d, c, STYLE, body))
+            '</body></html>' % (title, d, c, og, STYLE, body))
 
 
 def main():
