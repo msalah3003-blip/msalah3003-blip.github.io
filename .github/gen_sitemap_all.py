@@ -159,31 +159,20 @@ def main():
     # the tree dropped those, so drop them here too - a noindex url in the map is a
     # contradictory signal to the crawler.
     noindex_paths = set()
-    # 2026-12-28 19:00 (coordination#1459): 39 published pages are placeholders - they say
-    # «مرحلة بناء المحتوى» and carry no lesson - and all 39 were announced in this map while
-    # returning 200. A placeholder is the same contradictory signal as a noindex page: the map
-    # promises a lesson and the reader gets "coming soon". Same set, same two spellings.
-    # The whole file is read now, not the first 4000 bytes: the sentence sits inside the body.
-    PLACEHOLDER = re.compile('مرحلة بناء المحتوى')
-    _placeholders = 0
     for f in subprocess.run(['git', '-c', 'core.quotePath=false', 'ls-files', '-z', '*.html'],
                             capture_output=True, text=True).stdout.split('\0'):
         try:
-            text = open(f, encoding='utf-8', errors='ignore').read()
+            head = open(f, encoding='utf-8', errors='ignore').read(4000)
         except OSError:
             continue
-        head = text[:4000]
-        _ph = bool(PLACEHOLDER.search(text))
-        if _ph:
-            _placeholders += 1
-        if (_ph or re.search(r'<meta[^>]+name=["\']robots["\'][^>]+content=["\'][^"\']*noindex', head, re.I)):
+        if re.search(r'<meta[^>]+name=["\']robots["\'][^>]+content=["\'][^"\']*noindex', head, re.I):
             noindex_paths.add('/' + f)
             # 2026-12-27 04:26: the urls in the map are directory style
             # (/section/slug/) but this set held /section/slug/index.html, so the two never
             # matched and a noindex page stayed in the sitemap. Add both spellings.
             if f.endswith('/index.html'):
                 noindex_paths.add('/' + f[:-len('index.html')])
-    print('placeholders («مرحلة بناء المحتوى») dropped from the map: %d' % _placeholders)
+
     # 2026-12-27 04:41: some section sitemaps in other repos carry raw Arabic locs (the trends
     # pages). A raw loc is not a valid sitemap entry; the served page is the percent-encoded
     # form. Normalise every merged url before the filters run, and leave ASCII urls untouched.
