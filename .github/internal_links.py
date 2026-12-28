@@ -547,7 +547,7 @@ def newest_on_section_home(base, section='ala-ras-kol-daqiqa', limit=14):
     except OSError:
         return 0
     for name in names:
-        if name in RECENT_SKIP or name.startswith(('.', '_')):
+        if name in RECENT_SKIP or name.startswith(('.', '_', 'trend-')):
             continue
         p = os.path.join(sec, name, 'index.html')
         if not os.path.isfile(p):
@@ -564,7 +564,7 @@ def newest_on_section_home(base, section='ala-ras-kol-daqiqa', limit=14):
                       for w, n, t in rows[:limit])
     block = (RECENT_MARK[0] + '\n<section class="band tight"><div class="wrap">'
              '<h2>أحدث الصفحات (%d)</h2><ol class="ala-recent">%s</ol>'
-             '<p class="ala-recent-all"><a href="/%s/index-all.html">كل صفحات القسم (%d)</a></p>'
+             '<p class="ala-recent-all"><a href="/%s/index-all.html">كل صفحات الموقع (%d مدخل)</a></p>'
              '</div></section>\n'
              % (len(rows), items, section, len(rows)) + RECENT_MARK[1])
     s = open(home, encoding='utf-8', errors='ignore').read()
@@ -639,7 +639,8 @@ def main():
         if not os.path.isfile(idx):
             continue  # no root page: the home page links this folder's list directly
         s = open(idx, encoding='utf-8', errors='ignore').read()
-        link = '<p class="allpages-link"><a href="/%s/index-all.html">كل صفحات القسم (%d)</a></p>' % (name, len(files) + 1)
+        link = ('<p class="allpages-link"><a href="/%s/index-all.html">'
+                'كل صفحات الموقع (%d مدخل)</a></p>' % (name, len(files) + 1))
         if 'index-all.html' not in s:
             for anchor in ('</main>', '<footer', '</body>'):
                 j = s.find(anchor)

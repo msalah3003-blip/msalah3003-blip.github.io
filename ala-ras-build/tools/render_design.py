@@ -183,7 +183,7 @@ def mast(prefix, today, count, small=False):
             f'<a aria-label="{SITE_NAME} — الصفحة الرئيسية" class="brand" href="{prefix}index.html">'
             f'{MARK}<span class="word">{words}<span aria-hidden="true" class="dot"></span></span></a>'
             f'<div class="side l"><b>عدد {day_ar(today).split()[0]}</b>'
-            f'آخر تحديث {time_ar(datetime.now(CAIRO))}</div>'
+            f'آخر بناء {time_ar(datetime.now(CAIRO))}</div>'
             f'<p class="tag">كل حدث يستاهل صفحة: الخبر بالعربي، بمصادره، وزاويتنا</p>'
             f'<p class="edition">{MARK}<span><b>{count} صفحة</b> في هذا العدد</span>'
             f'<span>القاهرة</span><span>يوميّاً</span></p>'
@@ -259,7 +259,8 @@ def live_pages(site):
     try:
         for name in os.listdir(site):
             full = os.path.join(site, name)
-            if not os.path.isdir(full) or name in keep or name.startswith('.'):
+            if (not os.path.isdir(full) or name in keep or name.startswith('.')
+                    or name.startswith('trend-')):
                 continue
             idx = os.path.join(full, 'index.html')
             if not os.path.exists(idx):
@@ -282,6 +283,43 @@ def live_pages(site):
         pass
     return n or len([])
 
+
+
+_LIVE_SEC = {}
+
+
+def live_section_counts(site):
+    """عدد الصفحات المخدومة في كل قسم، من الشجرة نفسها.
+
+    العدّاد القديم كان بيعدّ السجلات، فقسم أديان طلع ٣ ومفيش فيه ولا صفحة مخدومة،
+    وتقنية طلعت ٢١ وفيها ٢٧. القسم هو اللي الصفحة نفسها بتعلنه في الـnav بـaria-current.
+    """
+    key_site = site or '.'
+    if key_site in _LIVE_SEC:
+        return _LIVE_SEC[key_site]
+    counts = {k: 0 for _, k in SECTIONS}
+    try:
+        for name in os.listdir(key_site):
+            full = os.path.join(key_site, name)
+            if (not os.path.isdir(full) or name.startswith(('.', '_'))
+                    or name.startswith('trend-')):
+                continue
+            idx = os.path.join(full, 'index.html')
+            if not os.path.exists(idx):
+                continue
+            try:
+                html = open(idx, encoding='utf-8', errors='ignore').read()
+            except OSError:
+                continue
+            if 'noindex' in html[:4000]:
+                continue
+            m2 = re.search(r'aria-current="page"\s+href="[^"]*qism/([a-z-]+)/index\.html"', html)
+            if m2 and m2.group(1) in counts:
+                counts[m2.group(1)] += 1
+    except OSError:
+        pass
+    _LIVE_SEC[key_site] = counts
+    return counts
 
 def is_plate(a):
     """لوحة مصممة؟ السجل بيقولها في الترخيص، ومحرك السجلات بيقولها في plate."""
@@ -962,7 +1000,7 @@ def all_page(site, stories):
     order = [n for n, k in SECTIONS]
     seen, groups = set(), {}
     for a in stories:
-        if a['slug'] in seen:
+        if a['slug'] in seen or a['slug'].startswith('trend-'):
             continue
         seen.add(a['slug'])
         groups.setdefault(a.get('section') or 'عالم', []).append(a)
@@ -984,7 +1022,7 @@ def all_page(site, stories):
             f'<span class="sl">›</span><span>كل الصفحات</span></p>'
             f'<header class="ahead"><span class="kick">فهرس</span>'
             f'<h1>كل الصفحات على «{SITE_NAME}»</h1>'
-            f'<div class="stand"><p class="dek">{total} صفحة، مرتبة بالقسم والأحدث أولًا. كل سطر لينك واحد لصفحة واحدة، والمجموع بيتجدد مع كل بناء.</p></div>'
+            f'<div class="stand"><p class="dek">{live_pages(site) or total} صفحة، مرتبة بالقسم والأحدث أولًا. كل سطر لينك واحد لصفحة واحدة، والمجموع بيتجدد مع كل بناء.</p></div>'
             f'</header>'
             f'<div class="allwrap">{"".join(blocks)}'
             f'<section class="allsec"><h2>خدمات يومية <span class="n">{len(daily_services())}</span></h2><ol class="alllist">'
@@ -1041,7 +1079,7 @@ def qism_page(site, name, key, stories):
             + f'<main id="main"><div class="wrap"><header class="sechero">'
               f'<h1>{name}</h1>'
               f'<p class="sub"><span>{SECINTRO.get(name, "")}</span>'
-              f'<span>·</span><b>{R.count_ar(len(sec))}</b></p></header>'
+              f'<span>·</span><b>{R.count_ar(live_section_counts(site).get(key, 0))}</b></p></header>'
               f'<div class="sec-lead"><div><h2><a href="{prefix}{lead["slug"]}/index.html">'
               f'{esc(lead["title"])}</a></h2><p class="dek">{esc(lead["dek"])}</p>'
               f'<div class="meta"><time datetime="{attr(lead["published"])}">{date_ar(dt(lead))}</time>'
@@ -1094,7 +1132,7 @@ def notfound_page(present=None, site=None):
     return (head(prefix, f'الصفحة مش موجودة · {SITE_NAME}', 'الصفحة اللي طلبتها مش موجودة') + '</head>\n<body>\n'
             + f'<a class="skip" href="#main">تخطى إلى المحتوى</a>'
             + top(prefix, datetime.now(CAIRO))
-            + mast(prefix, datetime.now(CAIRO), 0, small=True)
+            + mast(prefix, datetime.now(CAIRO), live_pages(site) or len(stories), small=True)
             + nav(prefix, '', present)
             + f'<main id="main"><div class="wrap"><div class="empty">'
               f'<div class="glyph">٤٠٤</div><h1>الصفحة دي مش موجودة</h1>'
@@ -1168,7 +1206,7 @@ def gate_note():
     b_part = len([r for r in bs if r.get("status") == "body_partial"])
     b_un = len([r for r in bs if r.get("status") == "body_unchecked"])
     tr = len([r for r in q if r.get("status") == "translated_skip"])
-    return ('الفحص بيشتغل مع كل بناء، ونتيجته بتتنشر هنا: %s صفحة في آخر فحص يومي. '
+    return ('الفحص بيشتغل مع كل بناء، ونتيجته بتتنشر هنا: %s صفحة اتفحصت في آخر فحص يومي. '
             'لو الأرقام دي اختفت، يبقى الفحص ما اشتغلش — مش إن كل حاجة تمام. '
             'وفي فحص المتن: %d فحص، منهم %d اتقابل بالكامل و%d جزئي و%d لسه من غير فحص — '
             'فالرقم فوق بيقول اللي اتقارن، مش إن كل حاجة اتقابلت. '
@@ -1187,9 +1225,10 @@ def data_page(stories, site=None):
     for a in stories:
         hours[dt(a).hour] += 1
     peak = max(hours) or 1
-    sec_counts = [(name, len([a for a in stories if a['section'] == name])) for name, _ in SECTIONS]
+    _live_sec = live_section_counts(site)
+    sec_counts = [(name, _live_sec.get(key, 0)) for name, key in SECTIONS]
     topmax = max(sec_counts, key=lambda x: x[1])[1] or 1
-    with_img = sum(1 for a in stories if has_image(None, a))
+    with_img = sum(1 for a in stories if has_image(site, a))
     gen = sum(1 for a in stories if a.get('generated'))
     sens = sum(1 for a in stories if a.get('sensitive'))
     gaps = []
@@ -1207,7 +1246,7 @@ def data_page(stories, site=None):
         f'<span class="hb-h">{h}</span></div>' for h, c in enumerate(hours))
     sbs = ''.join(f'<div class="sb"><span class="sb-k">{name}</span>'
                   f'<span class="sb-t"><i style="width:{int(100 * c / topmax)}%"></i></span>'
-                  f'<span class="sb-v">{c}</span></div>' for name, c in sec_counts)
+                  f'<span class="sb-v">{c}</span></div>' for name, c in sec_counts if c)
     tl = ''.join(
         f'<div class="tl-row"><span class="tl-day">{date_ar(datetime(d.year, d.month, d.day, tzinfo=CAIRO))}</span>'
         f'<span class="tl-track">' + ''.join(
@@ -1219,7 +1258,7 @@ def data_page(stories, site=None):
                  'كل رقم في الصفحة دي محسوب من صفحات الموقع نفسه: مواعيد النشر، الأقسام، والمصادر.')
             + '</head>\n<body>\n' + f'<a class="skip" href="#main">تخطى إلى المحتوى</a>'
             + top(prefix, datetime.now(CAIRO))
-            + mast(prefix, datetime.now(CAIRO), n, small=True)
+            + mast(prefix, datetime.now(CAIRO), live_pages(site) or n, small=True)
             + nav(prefix, '', present)
             + f'<main id="main"><div class="wrap"><header class="datahead">'
               f'<span class="kick">أرقام التحرير</span><h1>الصفحة دي بتتحسب من الموقع نفسه</h1>'
