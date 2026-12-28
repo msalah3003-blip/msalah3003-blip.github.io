@@ -2,6 +2,7 @@ SECTION_HEAD = {
     # عنوان الصفحة والـh1 لكل قسم، بلغة القسم كاملة. ممنوع أي أثر لاسم الفولدر:
     # "كل مقالات es" كان عنوان صفحة إسبانية، و"كل مقالات al-aqeedah" عنوان عربي بسلاج إنجليزي.
     'es': 'Todos los artículos',
+    'en': 'All articles',
     'fr': 'Tous les articles',
     'de': 'Alle Artikel',
     'deep-depths': 'كل مقالات قسم الأعماق',
@@ -10,6 +11,8 @@ SECTION_HEAD = {
 }
 
 SECTION_DESC = {
+    'en': ('Every article on the site in one page, with the title and the direct link, '
+           'updated whenever a new article is published.'),
     # وصف <القسم>/all.html لكل قسم ليه نسخته. القسم اللي مش هنا بياخد السطر العام.
     'deep-depths': ('كل مقالات قسم الأعماق: الشعاب المرجانية مدن مش صخور، وأعمق نقطة في المحيط '
                     'وليه المية هناك مش بتغلي، والحبار العملاق بعين بحجم طبق، والحوت اللي بيموت '
