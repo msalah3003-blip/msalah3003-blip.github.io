@@ -435,6 +435,18 @@ jobs:
         # platforms that trust it crop the card to fit.
         run: python3 .github/og_backfill.py --site _site
 
+      - name: scroll-margin-under-sticky-header
+        # main, 2026-12-28 13:50: every heading with an id is scrolled under the 118px sticky
+        # header. This gives it scroll-margin-top so the anchor lands below the header, on
+        # every served page, without touching a section's own CSS.
+        run: python3 .github/scroll_margin.py --site _site
+
+      - name: canonical-points-at-the-blog
+        # main, 2026-12-28 13:54: 15 site pages are the second write-up of a story the blog
+        # already publishes. apply_canonical.py reads .github/canonical_map.json (15 pairs) and
+        # touches nothing else; a page not in the map keeps its own canonical.
+        run: python3 .github/apply_canonical.py --site _site
+
       - name: sitemap-generated-pages-before-publish
         # coordination#893, 2026-12-26 18:47 (A-14): 40 pages exist only after the build
         # (all-articles.html + one /SECTION/all.html per section). They were live, 200,

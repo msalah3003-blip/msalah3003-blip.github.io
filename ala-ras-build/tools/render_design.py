@@ -547,6 +547,13 @@ def bulletin_block(prefix=''):
     rows = _audit_json("../data/bulletins.json") or []
     if not isinstance(rows, list) or not rows:
         return ''
+    # 2026-12-28 (main، ١٢:٥٤): «ملخص اليوم» كان بيعرض نشرة ٢٥/١٢ والقارئ بيدوس play
+    # فيسمع الخميس. القاعدة: البلوك بيظهر بس لو النشرة بتاريخ النهاردة (القاهرة)،
+    # وإلا بيتخفي بدل ما يعلن نفسه كاذب.
+    today = datetime.now(CAIRO).strftime('%Y-%m-%d')
+    rows = [r for r in rows if isinstance(r, dict) and (r.get('date') or '') == today]
+    if not rows:
+        return ''
     b = rows[0]
     if not b.get('file'):
         return ''

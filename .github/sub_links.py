@@ -20,6 +20,11 @@ ALIASES = {
     "tarikhhikaya-cm": "TarikhHikaya",
     "architectureengineer-cm": "ArchitectureEngineer",
     "alqeedah-cm": "AlAqeedahBilDalil",
+    # 28 Dec (main 14:36): two channels had no page under the slug their videos already use.
+    # the-world-explained and ulum-basita are the short links in 78 video descriptions;
+    # the handles are TheWorldExplainedAr and UlumBasitaScience.
+    "the-world-explained": "TheWorldExplainedAr",
+    "ulum-basita": "UlumBasitaScience",
 }
 bad = 0
 # المسارات اللي مالهاش قناة: لازم توجّه لصفحة اختيار القناة.

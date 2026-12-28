@@ -100,6 +100,26 @@ def search_html(recs):
     return RD.search_page(stories_of(recs))
 
 
+# 2026-12-28 (main، ١٢:٥٤): صفحات الترند في جذر الموقع كانت بتظهر كأنها أخبار عادية —
+# صفر إشارة إنها من رادار الترند. الشريط ده بيتحط على صفحات `trend-*` بس، فوق المتن
+# وتحت فتات الخبز، والتنسيق inline عن قصد: ملف الستايل مش من حق وكيل النشر.
+TREND_BADGE = (
+    '<p class="trend-badge" style="margin:12px 0 0;padding:9px 13px;border-radius:10px;'
+    'background:#f4efe4;border:1px solid #d9cfba;color:#5b4a2f;font-size:14px;font-weight:600;'
+    'line-height:1.5">من رادار الترند، مش من غرفة الأخبار</p>')
+
+
+def _with_trend_badge(html):
+    """شريط «من رادار الترند» بعد فتات الخبز وقبل العنوان. مفيش فتات = الصفحة زي ما هي."""
+    i = html.find('<p class="crumbs">')
+    if i < 0:
+        return html
+    j = html.find('</p>', i)
+    if j < 0:
+        return html
+    return html[:j + 4] + TREND_BADGE + html[j + 4:]
+
+
 def write_pages(published, site_dir, write, all_recs=None, roundup_writer=None):
     """بيرسم كل الصفحات من السجلات المقبولة. write(path, text) هي كتابة gen.py نفسها."""
     recs = [r for r in published if r.get("kind") != "roundup"]
@@ -118,7 +138,10 @@ def write_pages(published, site_dir, write, all_recs=None, roundup_writer=None):
         ar = (rec.get("langs") or {}).get("ar")
         if not ar:
             continue
-        write(rec["slug"] + "/index.html", RD.article_page(site_dir, to_story(rec), stories))
+        _html = RD.article_page(site_dir, to_story(rec), stories)
+        if str(rec.get("slug") or "").startswith("trend-"):
+            _html = _with_trend_badge(_html)
+        write(rec["slug"] + "/index.html", _html)
         # النسخة الإنجليزية: /<slug>/en/ — من نفس السجل، وبتتكتب بس لو فيه langs.en
         # المحتوى الإنجليزي بره عن langs: أي مفتاح جوه langs بيشغّل القالب القديم في gen.py،
         # وده مش التصميم اللي الموقع عليه دلوقتي.

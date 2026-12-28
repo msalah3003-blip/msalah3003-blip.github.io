@@ -187,6 +187,17 @@ def main():
     urls = {norm(u) for u in urls}
     before = len(urls)
 
+    # 2026-12-28 (main 14:13): khatawat-alsafha is a paginated worksheet series served from its own repo.
+    # page-2..page-60 repeat the same lesson layout with near-identical titles and seven of them were exactly
+    # what Google crawled and refused. They stay reachable and stay linked, but they are navigation, not
+    # content, so they do not belong in the map. The rest of the map is NOT shrunk: a page Google cannot
+    # index costs nothing, a page it might index should never be hidden.
+    _pageN = re.compile(r'^https://msalah3003-blip\.github\.io/khatawat-alsafha/page-([2-9]|\d{2,})\.html$')
+    _before_pages = len(urls)
+    urls = {u for u in urls if not _pageN.match(u)}
+    if len(urls) != _before_pages:
+        print('[map] dropped %d paginated khatawat pages' % (_before_pages - len(urls)))
+
     # 2026-12-27 21:40 (A-03, coordination#1396, main's decision): the local-file read above only
     # sees pages whose file is in THIS tree. Four /future-world/ video pages are generated in their
     # own repo, carry <meta name="robots" content="noindex">, and still reached the map because a

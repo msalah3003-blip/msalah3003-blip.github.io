@@ -428,10 +428,10 @@ def article_page(a):
 
     # related
     rel = ""
-    for other in ARTICLES:
+    for other in ARTICLES + EXTRA_PAGES:
         if other["file"] == a["file"]:
             continue
-        od = content[other["file"]]
+        od = content.get(other["file"], {"h1": other.get("title","")})
         rel += '<li><a href="%s"><span class="n">◇</span><span class="t">%s<span>%s</span></span></a></li>' % (
             other["file"], html.escape(od["h1"]), html.escape(other["tag"]))
     body.append('<h2 id="more" class="rv">اقرأ كمان</h2>')
