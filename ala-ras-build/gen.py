@@ -2989,7 +2989,10 @@ def cmd_build(args):
     # Anything still unknown is printed - a value nobody can place must be visible, not absorbed.
     _SEC_KEYS = {'tech', 'money', 'science', 'world', 'egypt', 'culture', 'sport', 'faith', 'build'}
     _SEC_ALIAS = {"economy": "money", "business": "money", "ai": "tech", "technology": "tech",
-                  "space": "science", "health": "science", "religion": "faith"}
+                  "space": "science", "health": "science", "religion": "faith",
+                  # 2026-12-28 21:38 (قرار main): «طقس» مش قسم (صفحة واحدة مش هتعمل hub)،
+                  # والصفحة خبر عن حدث بيضرب ناس في مكان → عالم.
+                  "weather": "world"}
     # 2026-12-28 21:30: أقسام الموقع بتتكتب بالعربي في السجلات (اقتصاد · مصر · رياضة …)،
     # والمطابقة كانت إنجليزي بس، فكل صف بقسم عربي كان بيتشال من الخريطة في كل بناء
     # (سجل 19:24:01: weather×1, اقتصاد×1, رياضة×1, مصر×2). الأسماء دي من SECTIONS نفسها.
