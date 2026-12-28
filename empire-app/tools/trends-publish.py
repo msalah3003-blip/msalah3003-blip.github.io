@@ -800,17 +800,26 @@ def brief_from_html(raw, url=None):
             "sections": list(BRIEF_SECTIONS)}
 
 
-def brief_with_retry(url, tries=2):
-    """The source brief, retried once with a browser user agent before it is called a failure.
+# 2026-12-28 23:10 (main): a publisher that refuses one agent is not a publisher that refuses all of
+# them. Three agents now, and the third is a phone browser - some sites answer a desktop UA with 403 and
+# a mobile one with the article. A source that still refuses is counted as a refused source in the
+# payload, with its title and its error, so the number does not fall without anyone seeing it.
+MOBILE_UA = ("Mozilla/5.0 (iPhone; CPU iPhone OS 17_0 like Mac OS X) AppleWebKit/605.1.15 "
+             "(KHTML, like Gecko) Version/17.0 Mobile/15E148 Safari/604.1")
 
-    A block is not always the site refusing us: some publishers answer the plain agent with 403 and the
-    browser one with the article. Measured 26 Dec on gate.ahram.org.eg: 403 for all three agents tried,
-    so the retry is cheap insurance rather than a fix - a source that refuses every agent still ends as
-    an error on the row, and the row is then dropped for having no numbers.
+
+def brief_with_retry(url, tries=3):
+    """The source brief, asked of up to three agents before the source is called refused.
+
+    A block is not always the site refusing us: some publishers answer the plain agent with 403 and a
+    browser one with the article. Measured 26 Dec on gate.ahram.org.eg: 403 for every agent tried, so
+    the retries are cheap insurance rather than a fix - a source that refuses all of them still ends as
+    an error on the row, and the row is then counted as refused rather than dropped in silence.
     """
     last = None
-    for i in range(tries):
-        b = brief_from_page(url, ua=(None if i == 0 else BROWSER_UA))
+    agents = (None, BROWSER_UA, MOBILE_UA)
+    for i in range(max(1, min(tries, len(agents)))):
+        b = brief_from_page(url, ua=agents[i])
         if not b.get("error"):
             return b
         last = b
@@ -1788,6 +1797,10 @@ def enrich(payload):
     brief_thin_few_facts = 0
     brief_thin_single_outlet = 0
     brief_blocked = 0
+    # A refused source is a fact about access, not a quiet gap: the count alone let four rows leave the
+    # list tonight without a name attached. The sample carries the title, the url and the error of up to
+    # five refusals so the next reader can see which publishers said no and why.
+    brief_blocked_sample = []
     brief_thin_short_page = 0
     if brief_queue:
         with ThreadPoolExecutor(max_workers=6) as ex:
@@ -1807,6 +1820,11 @@ def enrich(payload):
                             brief_thin_single_outlet += 1
                         if "blocked" in reasons:
                             brief_blocked += 1
+                            if len(brief_blocked_sample) < 5:
+                                brief_blocked_sample.append({
+                                    "title_ar": row.get("title_ar"),
+                                    "source_url": row.get("source_url"),
+                                    "error": (b.get("error") or "")[:120]})
                         if "short_page" in reasons:
                             brief_thin_short_page += 1
                     continue
@@ -1994,6 +2012,7 @@ def enrich(payload):
                       # and the two that say the brief never had a chance: the page refused us
                       # (blocked) or the page holds almost no prose (short_page).
                       "brief_blocked": brief_blocked,
+                      "brief_blocked_sample": brief_blocked_sample,
                       "brief_thin_short_page": brief_thin_short_page,
                       # and whether the second outlet was even reachable: Google News answers the
                       # exact quoted title with 429 more often than the six-word query, and the
