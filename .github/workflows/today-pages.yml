@@ -33,19 +33,36 @@ jobs:
           python-version: "3.11"
       # Heartbeat runs are capped at one per 30 minutes so a busy push hour cannot turn into
       # thirty commits and thirty page builds. The hourly cron is never throttled.
+      # 2026-12-28 20:40Z (fix): v1 measured `git log -1 --format=%ct -- <page>`. In a depth-1
+      # clone that returns HEAD's time for any path that exists in HEAD, so the age read as ~0
+      # and every heartbeat skipped - the page stayed on 13:30 while nine runs reported success.
+      # It now reads the reading time printed in the page itself: the fact the throttle is about.
       - name: throttle heartbeat
         id: throttle
+        env:
+          EVENT: ${{ github.event_name }}
         run: |
-          set -e
-          LAST=$(git log -1 --format=%ct -- ala-ras-kol-daqiqa/al-taqs-fi-al-qahira/index.html 2>/dev/null || echo 0)
-          NOW=$(date +%s)
-          AGE=$(( (NOW - LAST) / 60 ))
-          echo "last generation was ${AGE} minutes ago"
-          if [ "${{ github.event_name }}" = "workflow_run" ] && [ "$AGE" -lt 30 ]; then
-            echo "skip=true" >> "$GITHUB_OUTPUT"
-          else
-            echo "skip=false" >> "$GITHUB_OUTPUT"
-          fi
+          python3 - <<'PY'
+          import datetime, os, pathlib, re
+          skip = 'false'
+          if os.environ.get('EVENT') == 'workflow_run':
+              page = pathlib.Path('ala-ras-kol-daqiqa/al-taqs-fi-al-qahira/index.html')
+              try:
+                  m = re.search(r'\u0642\u0631\u0627\u0621\u0629 \u0627\u0644\u0633\u0627\u0639\u0629\s*(\d{1,2}):(\d{2})', page.read_text(encoding='utf-8'))
+              except FileNotFoundError:
+                  m = None
+              if m:
+                  cairo = datetime.timezone(datetime.timedelta(hours=2))
+                  now = datetime.datetime.now(cairo)
+                  when = now.replace(hour=int(m.group(1)), minute=int(m.group(2)), second=0, microsecond=0)
+                  age = (now - when).total_seconds() / 60
+                  print('reading age: %d minutes' % age)
+                  if 0 <= age < 30:
+                      skip = 'true'
+          print('skip=%s' % skip)
+          with open(os.environ['GITHUB_OUTPUT'], 'a') as fh:
+              fh.write('skip=%s\n' % skip)
+          PY
       - name: generate
         if: steps.throttle.outputs.skip != 'true'
         run: python3 .github/gen_today_pages.py
