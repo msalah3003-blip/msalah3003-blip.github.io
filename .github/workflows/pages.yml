@@ -454,6 +454,12 @@ jobs:
         # them to the built maps and collapses index.html locs to the directory URL.
         run: python3 .github/sitemap_include_generated.py --site _site
 
+      - name: thin-noindex
+        # main, 2026-12-28 15:07: a page whose text is under 500 characters is not a page, and an
+        # indexed empty page lowers the whole site's assessment. It stays published, linked and
+        # reachable; it leaves the index with noindex,follow and returns when it grows.
+        run: python3 .github/thin_noindex.py --site _site
+
       - name: ad-conflict-before-publish
         # main, 2026-12-26 13:18: one page may carry AdSense or a third-party network, never both —
         # Google closes an AdSense account that shares a page with a paying network. This checks
