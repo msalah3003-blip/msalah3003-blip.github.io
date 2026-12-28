@@ -736,12 +736,9 @@ def _html_noindex(site, p):
             continue
         if ROBOTS_NOINDEX.search(head):
             return True
-        # A trend card with no summary and no source is a stored guess whoever wrote it. Measured
-        # 27 Dec: 41 of the 113 cards in the map had no blockquote at all, because the sweep that
-        # marks them runs in the trends workflow and gen.py writes the same pages from the same
-        # feed - the first writer wins and never sees the sweep. The map decides from the page.
-        if '/trends/' in (getattr(p, "url", "") or "") and "<blockquote" not in head:
-            return True
+        # main، ٢٨/١٢ ٢٠:٥٦: قاعدة الاستبعاد بقت صريحة — صفحة تخرج من الخريطة لو `noindex`
+        # أو مش ٢٠٠. مفيش «thin» ولا تقدير: الحكم على المحتوى بيتاخد وقت الكتابة، والخريطة
+        # بتسجّل الحقيقة بس. (الاستثناء التاني الوحيد هو فصل خريطة الترند — وهو مكتوب تحت بالاسم.)
         return False
     return False
 
@@ -797,6 +794,36 @@ def write_sitemaps(site, cfg, base, pages):
     write(os.path.join(site, "sitemap.xml"), sm)
     _stamp_save(ledger)
 
+    # main، ٢٨/١٢ ٢٠:٥٦: صفحة شغالة ومش noindex لازم تكون في خريطة واحدة على الأقل.
+    # خريطة الترند بيكتبها محرّك الترند، ومش بتشمل صفحات trend- في جذر الموقع — فبنكتب
+    # الناقص في ملف مستقل ونعلنه في robots.txt، بدل ما نعدّل ملف مش بتاعنا (كان هيتمسح
+    # مع أول نشر للترند، والنتيجة نفس الغياب بعد ساعة).
+    trend_locs = set()
+    _tsm = os.path.join(site, "trends", "sitemap.xml")
+    if os.path.isfile(_tsm):
+        try:
+            trend_locs = set(re.findall(r"<loc>([^<]+)</loc>",
+                                        open(_tsm, encoding="utf-8", errors="ignore").read()))
+        except OSError:
+            trend_locs = set()
+    missing_trend = [
+        p for p in pages
+        if _trend_path(p.url)
+        and not cfg["pages"].get(p.rel, {}).get("robots", "").startswith("noindex")
+        and not _html_noindex(site, p)
+        and _sitemap_url(p.url) not in trend_locs
+    ]
+    trows = []
+    for p in sorted(missing_trend, key=lambda x: x.url):
+        lastmod = _lastmod_for(p, site, newest, ledger)
+        lm = ("<lastmod>%s</lastmod>" % lastmod) if lastmod else ""
+        trows.append(f"  <url><loc>{_sitemap_url(p.url)}</loc>{lm}</url>")
+    if trows:
+        tsm_out = ('<?xml version="1.0" encoding="UTF-8"?>\n'
+                   '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
+                   + "\n".join(trows) + "\n</urlset>\n")
+        write(os.path.join(site, "trends-root-sitemap.xml"), tsm_out)
+
     # خريطة أخبار: آخر 48 ساعة من أحدث نشر
     from datetime import timedelta
     try:
@@ -843,9 +870,10 @@ def write_sitemaps(site, cfg, base, pages):
         "\n"
         f"Sitemap: {base}sitemap.xml\n"
         + (f"Sitemap: {base}news-sitemap.xml\n" if news_rows else "")
+        + (f"Sitemap: {base}trends-root-sitemap.xml\n" if trows else "")
     )
     write(os.path.join(site, "robots.txt"), robots)
-    print(f"  · sitemap: {len(rows)} صفحة · news: {len(news_rows)} · robots.txt")
+    print(f"  · sitemap: {len(rows)} صفحة · news: {len(news_rows)} · trend-root: {len(trows)} · robots.txt")
     return newest
 
 
