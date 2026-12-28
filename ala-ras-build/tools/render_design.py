@@ -253,8 +253,11 @@ def live_pages(site):
     # 2026-12-28: العدّاد كان بيعدّ صفحات الفهرس (blogger/ trends/ all/) وصفحات السحب
     # (editorial-retracted/ بقالب noindex) كأنها مقالات، فيطلع 164 مقابل 163 في التدقيق
     # mismatch كل يوم. العدّاد بقى بيعدّ اللي القارئ بيعتبره صفحة خبر: مش فهرس، ومش noindex.
+    # 2026-12-28 19:03 (main): 'en' joins the list. The English editions hub is an index page -
+    # it lists the translated articles - and the counter read it as one more news page, so the
+    # number stayed 142 while the audit said 141. An index is not an article in either language.
     keep = {'qism', 'author', 'img', 'fonts', 'share', 'tools', 'data', 'editorial', 'docs',
-            'assets', 'screenshots', 'preview', 'blogger', 'trends', 'all'}
+            'assets', 'screenshots', 'preview', 'blogger', 'trends', 'all', 'en'}
     site = site or '.'
     n = 0
     try:
