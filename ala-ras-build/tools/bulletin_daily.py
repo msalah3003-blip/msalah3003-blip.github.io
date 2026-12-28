@@ -128,15 +128,19 @@ def duration_of(path):
             pass
     ffm = shutil.which("ffmpeg")
     if ffm:
+        # الطريقة اللي بتشتغل على أي نسخة: المدة في سطر Duration وقت فتح الملف.
+        # (المحاولة الأولى كانت بتقرا سطر time= من تقدم التحويل، وما طلعتش على الـrunner.)
         try:
-            r = subprocess.run([ffm, "-v", "info", "-i", path, "-f", "null", "-"],
-                               capture_output=True, text=True, timeout=90)
-            hits = re.findall(r"time=(\d+):(\d+):(\d+(?:\.\d+)?)", r.stderr or "")
+            r = subprocess.run([ffm, "-nostdin", "-i", path], capture_output=True, text=True, timeout=90)
+            hits = re.findall(r"Duration:\s*(\d+):(\d+):(\d+(?:\.\d+)?)", r.stderr or "")
             if hits:
-                h, m, sec = hits[-1]
-                return int(int(h) * 3600 + int(m) * 60 + float(sec))
+                h, m, sec = hits[0]
+                secs = int(int(h) * 3600 + int(m) * 60 + float(sec))
+                if secs > 0:
+                    return secs
         except subprocess.SubprocessError:
             pass
+    # مفيش أدوات = مدة مش معروفة. ما بنخترعش رقماً: main بيكتب المدة فاضية بدل 0:00.
     return 0
 
 
@@ -181,7 +185,7 @@ def main():
             return 0
         mm, ss = divmod(secs or 0, 60)
         entry = {"date": day, "file": "audio/ala-ras-bulletin-%s.mp3" % day,
-                 "duration": "%d:%02d" % (mm, ss), "title": title,
+                 "duration": ("%d:%02d" % (mm, ss)) if secs else "", "title": title,
                  "seconds": secs, "transcript": lines}
         json.dump([entry] + [e for e in prev if not (isinstance(e, dict) and e.get("date") == day)],
                   open(BULLETINS, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
@@ -212,7 +216,7 @@ def main():
             mm, ss = divmod(secs, 60)
             title = title_for(rows)
             entry = {"date": day, "file": "audio/ala-ras-bulletin-%s.mp3" % day,
-                     "duration": "%d:%02d" % (mm, ss), "title": title,
+                     "duration": ("%d:%02d" % (mm, ss)) if secs else "", "title": title,
                      "seconds": secs, "transcript": lines}
             try:
                 rows_prev = json.load(open(BULLETINS, encoding="utf-8"))
