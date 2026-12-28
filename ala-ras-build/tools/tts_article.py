@@ -268,17 +268,34 @@ def _synth_piper(text, voice, rate, raw_out, t0):
 SYNTH = {"edge": _synth_edge, "gtts": _synth_gtts, "piper": _synth_piper}
 
 
+def _looks_mp3(path):
+    """mp3 حقيقي ولا لأ — من الهيدر، مش من الامتداد."""
+    try:
+        head = open(path, "rb").read(3)
+    except OSError:
+        return False
+    if head[:3] == b"ID3":
+        return True
+    return len(head) >= 2 and head[0] == 0xFF and (head[1] & 0xE0) == 0xE0
+
+
 def _normalize(raw, out):
-    """التطبيع والـlimiter — لكل محرك، مش مربوط بواحد.
+    """التطبيع والـlimiter — لكل محرك، مش مربوط بواحد. بيرجّع (التسمية، المسار النهائي).
 
     piper بيطلع الذروة عند 0.0dB (بيلمس الحد)، وgTTS عند ‎-2.2dB. loudnorm بيوحّد
     المستوى على ‎-16 LUFS وبينزّل الذروة لـ‎-1.5dB، فالصوت ما بيتقطّعش.
     لو ffmpeg مش موجود، بناخد الملف زي ما هو ونسجّل ده — الصوت أهم من التطبيع.
+    بس مش بنسمّي WAV باسم mp3: piper بيطلع PCM، والملف بيتحفظ `.wav` واسمه في
+    السجل بيتغيّر معاه، لأن مشغل iOS بيرفض mp3 مش mp3.
     """
     ff = shutil.which("ffmpeg")
     if not ff:
-        shutil.move(raw, out)
-        return "no_ffmpeg"
+        if _looks_mp3(raw):
+            shutil.move(raw, out)
+            return "no_ffmpeg", out
+        wav_out = os.path.splitext(out)[0] + ".wav"
+        shutil.move(raw, wav_out)
+        return "no_ffmpeg_wav", wav_out
     r = subprocess.run(
         [ff, "-y", "-v", "error", "-i", raw,
          "-af", "loudnorm=I=-16:TP=-1.5:LRA=11",
@@ -291,7 +308,16 @@ def _normalize(raw, out):
         pass
     if r.returncode != 0 or not os.path.exists(out):
         raise RuntimeError("ffmpeg normalize failed: %s" % r.stderr.decode()[:120])
-    return "ok"
+    return "ok", out
+
+
+def _existing_audio(slug):
+    """الملف الصوتي الموجود للسجل، بأي امتداد سليم (mp3 أو wav)."""
+    for ext in (".mp3", ".wav"):
+        cand = os.path.join(AUDIO, slug + ext)
+        if os.path.exists(cand) and os.path.getsize(cand) >= 20000:
+            return cand
+    return None
 
 
 def voice_one(slug, engine, voice, rate, force=False):
@@ -304,10 +330,14 @@ def voice_one(slug, engine, voice, rate, force=False):
     rec = json.load(open(path, encoding="utf-8"))
     if rec.get("audio") and not force:
         return "exists"
-    if os.path.exists(out) and os.path.getsize(out) >= 20000 and not force:
-        rec["audio"] = {"src": "audio/%s.mp3" % slug, "download": "%s.mp3" % slug}
+    existing = _existing_audio(slug)
+    if existing and not force:
+        ext = os.path.splitext(existing)[1]
+        rec["audio"] = {"src": "audio/%s%s" % (slug, ext),
+                        "download": "%s%s" % (slug, ext)}
         json.dump(rec, open(path, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
-        _log({"slug": slug, "status": "attached", "bytes": os.path.getsize(out)})
+        _log({"slug": slug, "status": "attached", "bytes": os.path.getsize(existing),
+              "container": ext.lstrip(".")})
         return "attached"
     text = article_text(rec)
     if len(text) < 200:
@@ -324,21 +354,24 @@ def voice_one(slug, engine, voice, rate, force=False):
             SYNTH[name](text, voice, rate, raw, t0)
             if not os.path.exists(raw) or os.path.getsize(raw) < 5000:
                 raise RuntimeError("%s came back empty" % name)
-            norm = _normalize(raw, out)
-            size = os.path.getsize(out)
+            norm, final = _normalize(raw, out)
+            size = os.path.getsize(final)
             if size < 20000:
                 raise RuntimeError("%s produced %d bytes" % (name, size))
-            rec["audio"] = {"src": "audio/%s.mp3" % slug, "download": "%s.mp3" % slug}
+            ext = os.path.splitext(final)[1] or ".mp3"
+            rec["audio"] = {"src": "audio/%s%s" % (slug, ext),
+                            "download": "%s%s" % (slug, ext)}
             json.dump(rec, open(path, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
             _log({"slug": slug, "status": "ok", "engine": name, "bytes": size,
                   "chars": len(text), "voice": voice, "normalize": norm,
+                  "container": ext.lstrip("."),
                   "secs": round(time.time() - t0, 1)})
-            print("tts: %s.mp3 · %d بايت · %d حرف · %s · %.1fث"
-                  % (slug, size, len(text), name, time.time() - t0))
+            print("tts: %s%s · %d بايت · %d حرف · %s · %.1fث"
+                  % (slug, ext, size, len(text), name, time.time() - t0))
             return "ok"
         except Exception as e:  # noqa: BLE001
             errors.append("%s: %s" % (name, (str(e) or type(e).__name__)[:120]))
-            for f in (raw, out):
+            for f in (raw, out, os.path.splitext(out)[0] + ".wav"):
                 try:
                     os.remove(f)
                 except OSError:
@@ -383,7 +416,7 @@ def main():
         return 0
     if a.dry_run:
         for slug, rec in picked:
-            has = os.path.exists(os.path.join(AUDIO, slug + ".mp3"))
+            has = bool(_existing_audio(slug))
             print("queue: %s · %s · %s" % (slug, rec.get("published_at") or "بلا تاريخ",
                                            "mp3 موجود — هيتلزق" if has else "هيتولّد"))
         print("queue: اختار %d سجل" % len(picked))
