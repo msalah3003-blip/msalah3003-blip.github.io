@@ -405,15 +405,185 @@ def cluster_sources_v2(sources):
     return [], len(groups)
 
 
+AR_SCRIPT_RE = re.compile(r"[\u0600-\u06FF]")
+
+# 2026-12-28 (main، 08:08): التغطية الأجنبية بقت تأكيد إضافي، بشرط إنها هي نفسها
+# تتشارك اسمًا نادرًا (مدينة/شخص) حاطّاه في عنوانها وفي مسار رابطها. القايمتين دول
+# هما اللي بيمنعوا كلمة عامة إنها تعدّي كأنها اسم: أسماء بلاد وقارات، وأسماء شائعة
+# في أخبار الحوادث بأكتر من لغة. سبب القاعدة: حادثة ليفركوزن ٢٨/١٢ — «vermissten»
+# (مفقودين) موجودة في عنوانين وفي سلَغ واحد منهم، وهي مش دليل على أي حدث بعينه.
+FOREIGN_GENERIC = set("""
+germany deutschland allemagne germania niemcy niemiec german europe europa european
+china chinese japan japanese israel israeli america american usa states france
+frankreich francia frankrig britain britain england british london russia russian
+ukraine ukrainian egypt egyptian saudi arabia qatar turkey turkish india pakistan
+italy italia spain espana canada australia world news report update live
+""".split())
+FOREIGN_NEWS_NOUN = set("""
+hauseinsturz einsturz eingestuerzt eingestürzt wohnhaus mehrfamilienhaus gebaeude
+feuerwehr polizei rettung rettungskraefte rettungskräfte vermisst vermisste
+vermissten vermisster verletzte verletzten tote toten opfer explosion brand
+eumitürzt evakuierung evakuierungen liveblog liveticker nacht morgen stunden
+traegt stuerzt zahl steigt sucht menschen personen wohnung wohnungen stadt stadtteil
+building house collapse collapsed fire brigade police rescue missing people person
+persons injured dead victims blast explosion street city district night morning
+immeuble effondre effondrement pompiers police disparus recherche personnes
+""".split())
+FOREIGN_WINDOW_HOURS = 24
+
+
+def is_arabic_source(s):
+    """مصدر عنوانه عربي؟ العنوان هو اللي بينتشر، فده اللي بنقيسه."""
+    return bool(AR_SCRIPT_RE.search((s.get("title") or "")))
+
+
+def src_ts(s):
+    """وقت نشر المصدر من أي شكل عندنا: RFC822 من الفيد أو ISO من السجل."""
+    return _pub_ts(s) or _ts_any(s.get("published_at"))
+
+
+def foreign_confirm_group(arabic, foreign):
+    """المصادر الأجنبية اللي بتأكد نفس الحدث — أو [] لو مفيش تأكيد.
+
+    الشرط: توكن واحد نادر يتشاركه مصدرين أجنبيين على الأقل من نطاقين مختلفين،
+    وموجود في عنوان كل واحد منهم وفي مسار رابطه (الاسم اللي المحرر نفسه حطّه في
+    اللينك، مش كلمة من المتن)، ومش اسم بلد ولا كلمة حادثة عامة، وكلهم في نافذة
+    ٢٤ ساعة مع المصدر العربي. غياب أي شرط = مفيش تأكيد، والسجل يتمنع زي الأول.
+    """
+    if not arabic or len(foreign) < 2:
+        return []
+    for cand in foreign:
+        sig = entity_sig(cand.get("title") or "")
+        for tok in sorted(sig, key=len, reverse=True):
+            if len(tok) < 5 or tok in FOREIGN_GENERIC or tok in FOREIGN_NEWS_NOUN:
+                continue
+            group = [cand] + [o for o in foreign
+                              if o is not cand and tok in entity_sig(o.get("title") or "")]
+            if len({eTLD1(x.get("url")) for x in group}) < 2:
+                continue
+            # الاسم لازم يكون في مسار رابط كل مصدر في المجموعة، مش في عنوانه بس
+            slugs = [urllib.parse.unquote(x.get("url") or "").lower() for x in group]
+            if not all(tok in slug for slug in slugs):
+                continue
+            ts = [t for t in (src_ts(x) for x in (list(arabic) + group)) if t is not None]
+            if len(ts) >= 2 and (max(ts) - min(ts)) > FOREIGN_WINDOW_HOURS * 3600:
+                continue
+            return group
+    return []
+
+
 def same_event_ok(title, sources, n_expected=None):
     """Gate helper: the sources must describe ONE event, not just exist, at any
     source count. Two outlets writing about the same topic a month apart are two
-    events and zero sources."""
+    events and zero sources.
+
+    2026-12-28 (main): التغطية مش لازم تكون بنفس اللغة. لو المصادر نفسها ما
+    اتقاطعتش (مصدر عربي + مصادر أجنبية)، التأكيد بيجي من المجموعة الأجنبية
+    المتقاطعة (foreign_confirm_group). وجود مصدر عربي شرط منفصل في بوابة السجل
+    (`no_arabic_source`)، فسجل بمصادر أجنبية بس بيترفض هناك."""
     srcs = sources or []
     if len(srcs) < 2:
         return False
+    ar = [s for s in srcs if is_arabic_source(s)]
+    fo = [s for s in srcs if not is_arabic_source(s)]
+    if ar and fo:
+        # مجموعة مختلطة اللغات: العربي مش هيقاطع الأجنبي في التوكنات، فالمسار القديم
+        # هيفشل دايمًا. لو الجانب العربي لوحده فيه نطاقين على نفس الحدث، ده كفاية؛
+        # وإلا التأكيد لازم يجي من المجموعة الأجنبية المتقاطعة (اسم نادر، مش كلمة عامة).
+        if len({eTLD1(x.get("url")) for x in ar}) >= 2:
+            keep, _ = cluster_sources_v2(ar)
+            if len({eTLD1(x.get("url")) for x in keep}) >= 2:
+                return True
+        return bool(foreign_confirm_group(ar, fo))
     keep, _ = cluster_sources_v2(srcs)
     return len({eTLD1(x.get("url")) for x in keep}) >= 2
+
+
+def record_sources_ok(sources):
+    """بوابة المصادر للسجل كله: مصدر عربي إلزامي + تأكيد على نفس الحدث.
+    دي اللي بتتفش في selftest، عشان الحالتين يتقاسوا مع بعض مش كل واحدة لوحدها."""
+    srcs = sources or []
+    if not any(is_arabic_source(s) for s in srcs):
+        return False
+    return same_event_ok("", srcs)
+
+
+# 2026-12-28 (main، 08:08): حالة الاختبار دي من الحادثة اللي كشفت البوابة: انهيار
+# مبنى في ليفركوزن ٢٨ ديسمبر ٢٠٢٦. العناوين والروابط حقيقية زي ما نزلت. الهدف إن
+# أي تعديل جاي في same_event يعدّي من هنا قبل ما يعدّي على الدنيا.
+SAME_EVENT_CASES = [
+    ("ليفركوزن: عربي + بر24 + rp-online (اسم المدينة في العنوان والرابط)", [
+        {"title": "11 مفقودا بانهيار مبنى سكني في ألمانيا",
+         "url": "https://aawsat.com/node/5357593", "published_at": "2026-12-28"},
+        {"title": "Hauseinsturz in Leverkusen: Feuerwehr spricht von elf Vermissten",
+         "url": "https://www.br.de/nachrichten/deutschland-welt/hauseinsturz-in-leverkusen-feuerwehr-spricht-von-elf-vermissten,Vf4WIUT",
+         "published_at": "2026-12-28"},
+        {"title": "Liveblog: Wohnhaus in Leverkusen eingestürzt – elf Vermisste",
+         "url": "https://rp-online.de/nrw/staedte/leverkusen/liveblog-wohnhaus-in-leverkusen-eingestuerzt-elf-vermisste_aid-160658973",
+         "published_at": "2026-12-28"},
+    ], True),
+    ("نفس الحادثة بدون اسم المدينة (WELT + WEB.DE): توكن مشترك عام زي vermissten", [
+        {"title": "11 مفقودا بانهيار مبنى سكني في ألمانيا",
+         "url": "https://aawsat.com/node/5357593", "published_at": "2026-12-28"},
+        {"title": "Hauseinsturz: Feuerwehr geht von elf Vermissten aus",
+         "url": "https://www.welt.de/newsticker/dpa_nt/infoline_nt/eilmeldungen/article6b31f299a11b8fcd3184b432/hauseinsturz-feuerwehr-geht-von-elf-vermissten-aus.html",
+         "published_at": "2026-12-28"},
+        {"title": "Wohnhaus stürzt mitten in der Nacht ein – Zahl der Vermissten steigt",
+         "url": "https://web.de/magazine/panorama/unfaelle-ungluecke/wohnhaus-stuerzt-mitten-nacht-vermisste-43091166",
+         "published_at": "2026-12-28"},
+    ], False),
+    ("مصادر أجنبية بس من غير أي مصدر عربي", [
+        {"title": "Hauseinsturz in Leverkusen: Feuerwehr spricht von elf Vermissten",
+         "url": "https://www.br.de/nachrichten/deutschland-welt/hauseinsturz-in-leverkusen-feuerwehr-spricht-von-elf-vermissten,Vf4WIUT",
+         "published_at": "2026-12-28"},
+        {"title": "Liveblog: Wohnhaus in Leverkusen eingestürzt – elf Vermisste",
+         "url": "https://rp-online.de/nrw/staedte/leverkusen/liveblog-wohnhaus-in-leverkusen-eingestuerzt-elf-vermisste_aid-160658973",
+         "published_at": "2026-12-28"},
+    ], False),
+    ("مصدر عربي واحد لوحده", [
+        {"title": "11 مفقودا بانهيار مبنى سكني في ألمانيا",
+         "url": "https://aawsat.com/node/5357593", "published_at": "2026-12-28"},
+    ], False),
+    ("مصدرين عربيين على نفس الحدث (المسار القديم لازم يفضل شغّال)", [
+        {"title": "فنلندا تؤكد إسقاط صاروخ كروز روسي يحمل متفجرات",
+         "url": "https://www.skynewsarabia.com/world/1914039-x", "published_at": "2026-12-28"},
+        {"title": "فنلندا تؤكد أن جسما أسقطه سلاح الجو كان صاروخ كروز روسيا",
+         "url": "https://mrqb.news/e/4YfdyLCy", "published_at": "2026-12-28"},
+    ], True),
+    ("مصدرين أجنبيين بيتشاركوا اسم البلد بس", [
+        {"title": "11 مفقودا بانهيار مبنى سكني في ألمانيا",
+         "url": "https://aawsat.com/node/5357593", "published_at": "2026-12-28"},
+        {"title": "Deutschland: Feuerwehr sucht nach Vermissten",
+         "url": "https://example-news.de/deutschland/feuerwehr-sucht-nach-vermissten",
+         "published_at": "2026-12-28"},
+        {"title": "Deutschland: Wohnhaus in der Nacht eingestürzt",
+         "url": "https://example-zwei.de/deutschland/wohnhaus-in-der-nacht-eingestuerzt",
+         "published_at": "2026-12-28"},
+    ], False),
+    ("نفس مصادر ليفركوزن بس بينها ٥ أيام (بره نافذة ٢٤ ساعة)", [
+        {"title": "11 مفقودا بانهيار مبنى سكني في ألمانيا",
+         "url": "https://aawsat.com/node/5357593", "published_at": "2026-12-28"},
+        {"title": "Hauseinsturz in Leverkusen: Feuerwehr spricht von elf Vermissten",
+         "url": "https://www.br.de/nachrichten/deutschland-welt/hauseinsturz-in-leverkusen-feuerwehr-spricht-von-elf-vermissten,Vf4WIUT",
+         "published_at": "2026-12-23"},
+        {"title": "Liveblog: Wohnhaus in Leverkusen eingestürzt – elf Vermisste",
+         "url": "https://rp-online.de/nrw/staedte/leverkusen/liveblog-wohnhaus-in-leverkusen-eingestuerzt-elf-vermisste_aid-160658973",
+         "published_at": "2026-12-28"},
+    ], False),
+]
+
+
+def selftest_same_event(verbose=True):
+    """بيشغّل حالات ليفركوزن وغيرها على البوابة. بيرجع عدد الحالات الفاشلة."""
+    fails = 0
+    for name, srcs, expected in SAME_EVENT_CASES:
+        got = record_sources_ok(srcs)
+        ok = (got == expected)
+        if not ok:
+            fails += 1
+        if verbose:
+            print("  %s %s → %s (المتوقع %s)" % ("✓" if ok else "✗", name, got, expected))
+    return fails
 
 
 AR_WD = ["الاثنين","الثلاثاء","الأربعاء","الخميس","الجمعة","السبت","الأحد"]
@@ -1482,6 +1652,11 @@ def gate_record(rec, queue):
             bad.append("title_too_short")
         srcs = body.get("sources") or []
         pubs = {publisher(s.get("url")) for s in srcs}
+        # 2026-12-28 (main، 08:08): مفيش خبر من غير مصدر عربي — شرط منفصل عن
+        # عدّ المصادر وعن same_event. سجل مصادره أجنبية بس بيترفض هنا حتى لو
+        # التأكيد الأجنبي عدّى.
+        if not any(is_arabic_source(s) for s in srcs):
+            bad.append("no_arabic_source")
         # 2026-12-27 (main): an official statement carried by two outlets is normal newsroom
         # sourcing, and refusing it would block most Egyptian news. What the gate refuses is the
         # same statement dressed as independent verification. So two outlets count when the record
@@ -3435,7 +3610,7 @@ def cmd_status(args):
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("cmd", choices=["sources", "build", "all", "status"])
+    ap.add_argument("cmd", choices=["sources", "build", "all", "status", "selftest"])
     ap.add_argument("--feed", default=os.path.join(HERE, "..", "data", "trends", "latest.json"))
     ap.add_argument("--only", default="")
     ap.add_argument("--outdir", default="")
@@ -3451,6 +3626,12 @@ def main():
         cmd_build(args)
     if args.cmd in ("status", "all"):
         cmd_status(args)
+    if args.cmd == "selftest":
+        # 2026-12-28 (main): حالة اختبار بوابة «نفس الحدث» — ليفركوزن وغيرها.
+        print("selftest: same_event")
+        n = selftest_same_event()
+        print("selftest: %d حالة فاشلة من %d" % (n, len(SAME_EVENT_CASES)))
+        sys.exit(1 if n else 0)
 
 
 if __name__ == "__main__":
