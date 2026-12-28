@@ -99,6 +99,16 @@ def read_map(path):
 def main():
     site = pathlib.Path(sys.argv[sys.argv.index('--site') + 1])
     main_map = site / 'sitemap-all.xml'
+    # 2026-12-28 (main, coordination#1298): Search Console says every submitted sitemap is
+    # "Couldn't fetch" with 0 pages discovered - google has never read this map, and the 62 pages
+    # it knows came from crawling links. The cause was this step: it rewrote the served map on
+    # every deploy, and the site deploys 1500+ times a day, so the file google is told about never
+    # sat still. sitemap-daily.yml alone owns sitemap-all.xml now - the map changes once an hour,
+    # byte for byte. This step only proves the deploy publishes the committed file.
+    if not main_map.exists():
+        sys.exit('::error::sitemap-all.xml is missing from the built site')
+    print('sitemap: not rewritten here - sitemap-daily.yml owns the map (%d bytes served)' % main_map.stat().st_size)
+    return
     known = read_map(main_map)
     before = len(known)
     extra = generated(site)
