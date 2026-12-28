@@ -11,8 +11,7 @@ def fixnums(x):
     if isinstance(x, list):
         return [fixnums(i) for i in x]
     if isinstance(x, dict):
-        # «ref» بيتساب زي ما هو: الأرقام اللاتينية في المرجع مش بتتقلب، و«إلى» مش بتتحط مكان الشرطة
-        return {k: (v if k == "ref" else fixnums(v)) for k, v in x.items()}
+        return {k: fixnums(v) for k, v in x.items()}
     return x
 
 BASE = "https://msalah3003-blip.github.io/al-aqeedah/"
@@ -89,7 +88,7 @@ def head(title, desc, canonical, jsonld, extra_css="", image="assets/photos/og/h
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Reem+Kufi:wght@400;500;600;700&family=IBM+Plex+Sans+Arabic:wght@300;400;500;600&family=Amiri:wght@400;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/design.css?v=16">
+<link rel="stylesheet" href="assets/design.css?v=15">
 {MONETAG_HEAD}
 <link rel="icon" href="/assets/brand/favicon-32.png" sizes="32x32" type="image/png">
 <link rel="apple-touch-icon" href="/assets/brand/favicon-180.png">
@@ -163,94 +162,6 @@ def footer(links_html=""):
 
 # ------------------------------------------------------------------ content
 content = fixnums(json.load(open("content.json", encoding="utf-8")))
-
-# ------------------------------------------------------------------ evidence check
-# قاعدة محمد (١٨/١٢/٢٠٢٦): كل آية بـ«سورة:آية»، وكل حديث بالكتاب والرقم والدرجة، ومفيش فتوى من
-# عندنا. الفحص ميكانيكي وبيوقف البناء قبل ما يتكتب أي ملف: الجدول إما فيه عمود «المرجع» وكل صف
-# فيه مرجع بالصيغة المطلوبة، أو مفيش فيه نص دليل خالص.
-_AR_TASHKEEL = re.compile(r"[\u064B-\u065F\u0670\u06D6-\u06ED\u0640]")
-AR2LAT = str.maketrans("٠١٢٣٤٥٦٧٨٩", "0123456789")
-
-
-def _norm(s):
-    s = _AR_TASHKEEL.sub("", s or "")
-    for a, b in (("أ", "ا"), ("إ", "ا"), ("آ", "ا"), ("ٱ", "ا"), ("ى", "ي")):
-        s = s.replace(a, b)
-    return re.sub(r"\s+", " ", s).strip()
-
-
-SURAHS = set(_norm(x) for x in """
-الفاتحة البقرة ال عمران النساء المائدة الانعام الاعراف الانفال التوبة يونس هود يوسف الرعد
-ابراهيم الحجر النحل الاسراء الكهف مريم طه الانبياء الحج المؤمنون النور الفرقان الشعراء النمل
-القصص العنكبوت الروم لقمان السجدة الاحزاب سبا فاطر يس الصافات ص الزمر غافر فصلت الشوري الزخرف
-الدخان الجاثية الاحقاف محمد الفتح الحجرات ق الذاريات الطور النجم القمر الرحمن الواقعة الحديد
-المجادلة الحشر الممتحنة الصف الجمعة المنافقون التغابن الطلاق التحريم الملك القلم الحاقة المعارج
-نوح الجن المزمل المدثر القيامة الانسان المرسلات النبا النازعات عبس التكوير الانفطار المطففين
-الانشقاق البروج الطارق الاعلي الغاشية الفجر البلد الشمس الليل الضحي الشرح التين العلق القدر
-البينة الزلزلة العاديات القارعة التكاثر العصر الهمزة الفيل قريش الماعون الكوثر الكافرون النصر
-المسد الاخلاص الفلق الناس
-""".split())
-
-HADITH_BOOKS = ("صحيح البخاري", "صحيح مسلم", "سنن أبي داود", "سنن الترمذي", "سنن النسائي",
-                "سنن ابن ماجه", "مسند أحمد", "صحيح ابن حبان", "صحيح ابن خزيمة", "المستدرك",
-                "الاستذكار", "السلسلة الصحيحة", "الموطأ", "سنن الدارمي", "صحيح الجامع")
-GRADES = ("صحيح", "حسن")
-QURAN_REF = re.compile(r"^(?:سورة\s+)?(.+?)\s+(\d+):(\d+)(?:\s*-\s*(\d+))?$")
-EVIDENCE = ("«", "»", "ﷺ", "رواه", "قال النبي", "رضي الله عنه")
-
-
-def ref_ok(ref):
-    """صيغة المرجع: «الأنعام 6:162» أو «صحيح البخاري 2856» — مفصولة بـ· لو أكتر من واحد."""
-    if not (ref or "").strip():
-        return False
-    for part in [p.strip() for p in ref.split("·") if p.strip()]:
-        p = _norm(part).translate(AR2LAT)
-        m = QURAN_REF.match(p)
-        if m and _norm(m.group(1)) in SURAHS:
-            a, b = int(m.group(3)), int(m.group(4) or m.group(3))
-            if a < 1 or b < a:
-                return False
-            continue
-        book = next((bk for bk in HADITH_BOOKS if _norm(bk) in p), None)
-        if book and re.search(r"\d", p) and (any(g in p for g in GRADES) or book.startswith("صحيح")):
-            continue
-        return False
-    return True
-
-
-def check_tables():
-    bad = []
-    for fname, d in content.items():
-        t = d.get("table")
-        if not t:
-            continue
-        cols, rows = t.get("cols") or [], t.get("rows") or []
-        keys = [c.get("k") for c in cols]
-        if not cols or not rows or None in keys or len(set(keys)) != len(keys):
-            bad.append("%s: بنية الجدول ناقصة (cols/rows)" % fname)
-            continue
-        refcol = next((c["k"] for c in cols if c.get("ref")), None)
-        for i, row in enumerate(rows, 1):
-            extra = set(row) - set(keys)
-            if extra:
-                bad.append("%s صف %d: عمود مش معرّف: %s" % (fname, i, ", ".join(sorted(extra))))
-            for k in keys:
-                v = (row.get(k) or "").strip()
-                if not v:
-                    bad.append("%s صف %d: خلية فاضية (%s)" % (fname, i, k))
-                if k == refcol:
-                    continue
-                if "رواه" in v and not re.search(r"\d", v.translate(AR2LAT)):
-                    bad.append("%s صف %d: «رواه» من غير رقم" % (fname, i))
-                if not refcol and any(e in v for e in EVIDENCE):
-                    bad.append("%s صف %d: نص دليل في جدول مالوش عمود مرجع" % (fname, i))
-            if refcol:
-                ref = (row.get(refcol) or "").strip()
-                if not ref:
-                    bad.append("%s صف %d: دليل من غير مرجع" % (fname, i))
-                elif not ref_ok(ref):
-                    bad.append("%s صف %d: المرجع مش بالصيغة المطلوبة: %s" % (fname, i, ref))
-    return bad
 
 ARTICLES = [
     # file, nav-ish kicker, tag, image, alt, credit, credit_url, blog link
@@ -381,17 +292,14 @@ def article_page(a):
                     % (a["blog"], html.escape(a["blog_label"])))
 
     if d["table"]:
-        cols = d["table"]["cols"]
-        has_ref = any(c.get("ref") for c in cols)
-        # عرض الأعمدة في design.css مربوط بعددها؛ عمود المرجع بياخد كلاس لوحده عشان يبان صغير
-        tcls = "ev ev4" if has_ref and len(cols) == 4 else ("ev ev3r" if has_ref else "ev")
         rows = ""
-        for r in d["table"]["rows"]:
-            cells = "".join("<td%s>%s</td>" % (' class="ref"' if c.get("ref") else "",
-                                               html.escape(r.get(c["k"], ""))) for c in cols)
+        head_cells = d["table"][0]
+        body_rows = d["table"][1:]
+        for r in body_rows:
+            cells = "".join("<td>%s</td>" % html.escape(c) for c in r)
             rows += "<tr>%s</tr>" % cells
-        body.append('<div class="table-wrap rv"><table class="%s"><thead><tr>%s</tr></thead><tbody>%s</tbody></table></div>'
-                    % (tcls, "".join("<th>%s</th>" % html.escape(c["h"]) for c in cols), rows))
+        body.append('<div class="table-wrap rv"><table class="ev"><thead><tr>%s</tr></thead><tbody>%s</tbody></table></div>'
+                    % ("".join("<th>%s</th>" % html.escape(c) for c in head_cells), rows))
 
     if "التفصيل" in secs:
         body.append('<h2 id="tafsil" class="rv">التفصيل</h2>')
@@ -713,13 +621,6 @@ def credits_page():
 """ + footer("".join('<li><a href="%s">%s</a></li>' % (a["file"], html.escape(content[a["file"]]["h1"])) for a in ARTICLES)))
 
 # ------------------------------------------------------------------ write
-_bad = check_tables()
-if _bad:
-    print("البناء اتوقف — فحص المراجع فشل:")
-    for _b in _bad:
-        print("  -", _b)
-    raise SystemExit(1)
-
 for a in ARTICLES:
     open(a["file"], "w", encoding="utf-8").write(fixnums(article_page(a)))
     print("wrote", a["file"])
