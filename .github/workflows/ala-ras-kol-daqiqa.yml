@@ -81,21 +81,31 @@ jobs:
           print("[widths] derived %d files" % made)
           PY
 
-      # main, 2026-12-28 10:45: خط الأوديو. ala-ras-build/tools/tts_article.py (commit c9421d8acf)
-      # بيكتب audio/<slug>.mp3 وحقل audio في السجل، والباني (render_new.py) بيركّب المشغّل من
-      # الحقل ده. عشان كده بيشتغل **قبل** البناء مش بعده: لو اشتغل بعده، الكوميت هيبقى شايل سجل
-      # بيقول عنده صوت وصفحة مش عارضة المشغّل لحد الدورة الجاية.
-      # الأداة fail-soft (كل فشل بيخرج 0 ويكتب سطر لوج)، و`|| true` هنا عشان أي عطل في التبعية ما
-      # يوقفش النشر أبدًا.
-      # main, 2026-12-28 11:50: بقى `--queue 3` بدل حلقة السلاجات. الحلقة كانت بتقرا
-      # `git diff HEAD~1 HEAD`، والـconcurrency بتلغي الرن المعلّق لما يجي دفع تاني — فالمقال اللي
-      # في الكوميت الملغي كان صوته بيضيع للأبد. --queue بياخد أقدم ٣ سجلات من غير صوت، فالجديد
-      # بياخد صوته في نفس الدورة والملغي مش بيضيّع حاجة، والباكفيل بيمشي لوحده.
-      # gtts هو الأساسي في الأداة (ENGINE_ORDER)، فبيتثبت هنا مع edge كاحتياطي.
+      # main, 2026-12-28 12:28: piper كاحتياطي offline، بموديل متخزّن في الكاش. gtts أساسي،
+      # وedge ميت من الخدمة، فالسلسلة كانت gtts لوحده؛ البلوك ده بيديها احتياطي حقيقي من غير
+      # شبكة عند التوليد. الأداة بتقرا PIPER_MODEL وPIPER_BIN، فالتصديرين كافيين.
+      # القاعدة زي ما هي: الأوديو ما يوقفش النشر — كل سطر بـ`|| true` والخطوة بتخرج 0.
+      - name: Cache the piper voice model (offline fallback)
+        uses: actions/cache@v4
+        with:
+          path: ~/piper
+          key: piper-ar_JO-kareem-medium-v1
+
       - name: Article audio for this cycle (fail-soft, never blocks the publish)
         run: |
-          python3 -m pip install --quiet --disable-pip-version-check gtts edge-tts || true
+          set -u
+          python3 -m pip install --quiet --disable-pip-version-check gTTS edge-tts piper-tts || true
+          mkdir -p "$HOME/piper"
+          if [ ! -s "$HOME/piper/ar_JO-kareem-medium.onnx" ]; then
+            curl -sL --max-time 150 -o "$HOME/piper/ar_JO-kareem-medium.onnx" \
+              https://huggingface.co/rhasspy/piper-voices/resolve/main/ar/ar_JO/kareem/medium/ar_JO-kareem-medium.onnx || true
+            curl -sL --max-time 60 -o "$HOME/piper/ar_JO-kareem-medium.onnx.json" \
+              https://huggingface.co/rhasspy/piper-voices/resolve/main/ar/ar_JO/kareem/medium/ar_JO-kareem-medium.onnx.json || true
+          fi
+          export PIPER_MODEL="$HOME/piper/ar_JO-kareem-medium.onnx"
+          export PIPER_BIN="$(command -v piper || echo "$HOME/.local/bin/piper")"
           python3 ala-ras-build/tools/tts_article.py --queue 3 || true
+          exit 0
 
       # main, 2026-12-28 11:50: ملفات `*.part*` صفر بايت من محاولات توليد مقطوعة بتتراكم في
       # audio/، وأي وكيل بيمسحها بيرجعها gate الملكية لأن `audio/` مش في صف حد. فالتنضيف بيمشي من
