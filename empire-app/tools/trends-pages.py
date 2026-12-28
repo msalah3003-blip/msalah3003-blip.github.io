@@ -121,9 +121,39 @@ def page_html(it, brief, index_rows):
     # guess, not a story. Measured on the live section: 43 cards carried no summary and no source.
     # The flag is taken here, before the fallback puts the title in the body, so the rule reads the
     # real content rather than the page it becomes.
-    thin_card = not body
+    # 2026-12-28 23:00 (main): كارت بلا أي مصدر = عنوان مش صفحة. ٦٦ كارت من ١٩٦ مالهمش
+    # لينك مصدر خالص، وميديان متن الـ١٩٦ ٢٤٢ حرف — فالحكم على المصدر، مش على الطول.
+    thin_card = not body or not src
     if not body:
         body.append("<p>%s</p>" % esc(title))
+
+    # 2026-12-28 23:00 (main): ١٩٦ كارت بميديان ٢٤٢ حرف. مش هنكتب محتوى من الخيال، بس هنقول
+    # كل اللي السجل عنده: تاريخه ومصدره، وإيه اللي لسه مش معروف. الاقتباس المنسوب هو المصدر،
+    # مش نسخ فقرات منه (نسخ فقرتين = إعادة نشر ومحتوى مكرر، مش اقتباس).
+    _seen = when(it.get("first_seen") or it.get("first_published") or it.get("published_at"))
+    _upd = when(it.get("last_updated") or it.get("updated_at"))
+    _tl = []
+    if _seen:
+        _tl.append("ظهرت في الفيد: %s" % esc(_seen))
+    if _upd and _upd != _seen:
+        _tl.append("آخر تحديث: %s" % esc(_upd))
+    if src:
+        _tl.append("المصدر الأصلي: %s" % (
+            '<a href="%s" rel="nofollow noopener" target="_blank">%s</a>'
+            % (esc(src), esc(re.sub(r"^https?://(www\.)?", "", src)[:60]))))
+    if _tl:
+        body.append('<ul class="trend-timeline">%s</ul>'
+                    % "".join("<li>%s</li>" % x for x in _tl))
+    _known, _unknown = [], []
+    (_known if (brief and brief.get("paragraphs")) else _unknown).append("ملخص مكتوب من المصدر")
+    (_known if quote else _unknown).append("اقتباس منسوب")
+    (_known if (it.get("outlet_count") or 0) >= 2 else _unknown).append("مصدرين مستقلين")
+    (_known if (brief and brief.get("numbers")) else _unknown).append("أرقام موثّقة")
+    if _known or _unknown:
+        _k = "".join("<li>%s</li>" % esc(x) for x in _known)
+        _u = "".join("<li>%s</li>" % esc(x) for x in _unknown)
+        body.append('<section class="trend-state"><h2>اللي عندنا</h2><ul>%s</ul>%s</section>'
+                    % (_k, ('<h2>اللي لسه مش معروف</h2><ul>%s</ul>' % _u) if _u else ""))
     labels = []
     if it.get("freshness") == "followup":
         # 27 Dec: a story past the twelve-hour window is published as a follow-up and says how old it
