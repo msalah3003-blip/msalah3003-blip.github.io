@@ -3593,6 +3593,35 @@ def cmd_build(args):
                       ensure_ascii=False, indent=1)
         except Exception as e:  # noqa: BLE001
             print("skipped-trend-records write failed: %s" % e)
+    # 2026-12-29 01:25 (main): الحالة المخدومة لازم تقول كام سجل مرفوض. الحارس بيطبع العدد
+    # وبس، و`gen.py status` مش شايفه. بنحفظ المرفوضين في data/rejected.json (آخر ٧ أيام)
+    # عشان الحالة تقرا عدّاد حقيقي بدل ما تخمّن.
+    try:
+        _rj = os.path.join(HERE, "data", "rejected.json")
+        _now = dt.datetime.now(dt.timezone.utc)
+        _cut = (_now - dt.timedelta(days=7)).date().isoformat()
+        _rows = []
+        if os.path.exists(_rj):
+            try:
+                _old = json.load(open(_rj, encoding="utf-8")).get("rows") or []
+            except Exception:
+                _old = []
+            _rows = [r for r in _old
+                     if str(r.get("at") or "")[:10] >= _cut and r.get("slug")]
+        _seen = {(r.get("slug"), str(r.get("at") or "")[:10]) for r in _rows}
+        for _r in rejected:
+            _slug = _r.get("slug")
+            if not _slug or (_slug, _now.date().isoformat()) in _seen:
+                continue
+            _rows.append({"slug": _slug, "problems": _r.get("problems") or [],
+                          "langs_ar": bool((_r.get("langs") or {}).get("ar")),
+                          "at": _now.isoformat(timespec="seconds")})
+        os.makedirs(os.path.dirname(_rj), exist_ok=True)
+        with open(_rj, "w", encoding="utf-8") as _fh:
+            json.dump({"updated_at": _now.isoformat(timespec="seconds"), "rows": _rows},
+                      _fh, ensure_ascii=False, indent=1)
+    except Exception as _e:  # noqa: BLE001
+        print("rejected.json not written:", _e)
     print(json.dumps({"published": [r["slug"] for r in published], "rejected": rejected,
                       "skipped_trend": [r["slug"] for r in SKIPPED_TREND],
                       "stats": stats}, ensure_ascii=False, indent=1))
@@ -3683,6 +3712,16 @@ def cmd_status(args):
     qp = os.path.join(HERE, "data", "queue.json")
     if os.path.exists(qp):
         q = json.load(open(qp, encoding="utf-8"))
+    # 2026-12-29: عدّاد المرفوضين من الملف اللي البناء بيكتبه — قياس، مش تقدير.
+    rejected_total = rejected_today = 0
+    try:
+        _rj = json.load(open(os.path.join(HERE, "data", "rejected.json"), encoding="utf-8"))
+        _rows = _rj.get("rows") or []
+        rejected_total = len(_rows)
+        _today = now.date().isoformat()
+        rejected_today = sum(1 for _r in _rows if str(_r.get("at") or "").startswith(_today))
+    except (OSError, ValueError):
+        pass
     sp = os.path.join(HERE, "data", "status.json")
     prev = {}
     if os.path.exists(sp):
@@ -3757,6 +3796,8 @@ def cmd_status(args):
         "last_page_at": last_page or None,
         "pages_total": len(pages),
         "pages_today": pages_today,
+        "rejected_total": rejected_total,
+        "rejected_today": rejected_today,
         "state": state,
         "state_reason": reason,
         "runs": runs,
@@ -3769,7 +3810,10 @@ def cmd_status(args):
     # أسوأ من مفيش ملف — دي الحاجة الوحيدة اللي قارئ مراقب بيثق فيها.
     # status.json حالة داخلية (الوكيل والمراقب بيقرواها)، مش صفحة — بتتكتب في شجرة المصدر
     # عشان ما تبقاش مخدومة على الموقع زي ما كانت.
-    pub = os.path.join(HERE, "data", "status.json")
+    # 2026-12-29 01:25 (main): `pub` كان بيكتب نفس مسار `sp` — يعني الحالة ما كانتش
+    # بتوصل الموقع خالص، و`status.json` بيرجع ٤٠٤. سطح المراقبة الوحيد اللي أي وكيل
+    # يقدر يقراه من غير ما يفتح الريبو. بقت بتتكتب في جذر الموقع.
+    pub = os.path.join(os.path.dirname(HERE), "ala-ras-kol-daqiqa", "status.json")
     try:
         os.makedirs(os.path.dirname(pub), exist_ok=True)
         with open(pub, "w", encoding="utf-8") as f:
