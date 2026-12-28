@@ -20,6 +20,7 @@ import html as html_mod
 import json
 import os
 import re
+import subprocess
 import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
@@ -32,6 +33,22 @@ ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)
 FEED = os.path.join(ROOT, "data", "trends", "latest.json")
 OUTDIR = os.path.join(ROOT, "ala-ras-kol-daqiqa", "trends")
 SITE = "https://msalah3003-blip.github.io/ala-ras-kol-daqiqa/trends/"
+
+# 2026-12-28 (A-14): <loc> carried the Arabic slug raw, and the host answers a request with raw
+# Arabic 400 before it ever looks for the file - so the section map pointed at addresses nobody
+# could fetch. Same encoder as the main map (.github/sitemap_finalize.py), not a second copy of
+# the rule: one encoder, one safe set.
+sys.path.insert(0, os.path.join(ROOT, ".github"))
+try:
+    from sitemap_finalize import encode as encode_url  # noqa: E402
+except Exception:  # the .github tools are not importable here; same rule, same safe set
+    import urllib.parse as _up
+
+    def encode_url(url):
+        parts = _up.urlsplit(url)
+        return _up.urlunsplit((parts.scheme, parts.netloc,
+                               _up.quote(_up.unquote(parts.path), safe="/!$&'()*+,;=:@-._~"),
+                               parts.query, parts.fragment))
 MAX_AGE_HOURS = float(os.environ.get("FEED_SHORTLIST_MAX_AGE_HOURS") or 12)
 FOLLOWUP_MAX_HOURS = float(os.environ.get("FEED_FOLLOWUP_MAX_AGE_HOURS") or 24)
 LIMIT = int(os.environ.get("FEED_PAGES_MAX") or 40)
@@ -230,10 +247,11 @@ def backfill():
     the only facts available are the ones the page itself already states: the headline, the outlet
     count, the publication date. That is enough for the card and it is still the page's own data.
     """
-    if not draw_card:
-        print("trends-pages: no pillow, cannot backfill cards")
-        return 0
     if not os.path.isdir(OUTDIR):
+        return 0
+    if not draw_card:
+        print("trends-pages: no pillow, cannot backfill cards - the map is still written")
+        write_sitemap()
         return 0
     done = skipped = 0
     for name in sorted(os.listdir(OUTDIR)):
@@ -287,8 +305,35 @@ def backfill():
             f.write(html)
         done += 1
     print("trends-pages: backfilled %d cards, %d already had one" % (done, skipped))
+    # main, 28 Dec: the fix that lives only in main() is undone by the next run's first step, so the
+    # map is written here as well - backfill is the step that already walks every page folder.
+    write_sitemap()
     return 0
 
+
+
+def _text_len(html):
+    """Visible length of the page body, so "richer" is a number and not an opinion."""
+    m = re.search(r"<article[^>]*>(.*?)</article>", html, re.S)
+    return len(re.sub(r"<[^>]+>", " ", m.group(1))) if m else 0
+
+
+def _is_noindex(html):
+    return 'content="noindex' in (html or "")[:4000]
+
+
+def _thinner(have, want):
+    """Why the render must not replace what is on disk, or "" when it may.
+
+    main 28 Dec 10:42: a run without briefs rewrote 86 good pages as thin cards in half an hour,
+    and the noindex was only the label on what had already been lost. The page that is on disk is
+    content; a render is a proposal. A proposal that is thinner than the page does not win.
+    """
+    if _is_noindex(want) and not _is_noindex(have):
+        return "النسخة الجديدة رقيقة (noindex) والموجودة مفهرسة"
+    if _text_len(want) + 40 < _text_len(have):
+        return "متن أقصر: %d حرف مقابل %d" % (_text_len(want), _text_len(have))
+    return ""
 
 
 def _noindex_page(path):
@@ -310,6 +355,72 @@ def _noindex_page(path):
         return False
     open(path, "w", encoding="utf-8").write(new)
     return True
+
+
+def _git_date(slug):
+    """The page's own commit date, not the checkout's.
+
+    A shallow clone answers `git log -1 -- <path>` with the HEAD commit for every path, which is the
+    checkout date wearing a different hat - so trends.yml now checks out with full history. When this
+    still knows nothing, the row gets no lastmod at all: a map with no lastmod is cleaner than a map
+    that lies about one (main, 28 Dec 10:00).
+    """
+    path = os.path.join("ala-ras-kol-daqiqa", "trends", slug, "index.html")
+    try:
+        r = subprocess.run(["git", "-C", ROOT, "log", "-1", "--format=%cs", "--", path],
+                           capture_output=True, text=True, timeout=30)
+        v = r.stdout.strip()
+        return v if re.fullmatch(r"\d{4}-\d{2}-\d{2}", v or "") else ""
+    except Exception:
+        return ""
+
+
+def write_sitemap(rows=None):
+    """One writer, and it lists the pages that exist rather than the rows of this run.
+
+    Measured 28 Dec: a map built from the current feed carried 3 of the 167 pages on disk - an
+    announcement of 2% of the site, and it moved every time the feed did. lastmod comes from the feed
+    while the story is still in it, from the page's own commit when it is not, and is left out when
+    neither knows. --backfill calls this too, so the next run cannot put the count back (main, 28 Dec).
+    """
+    if not os.path.isdir(OUTDIR):
+        return 0
+    feed_when = {}
+    if rows is None:
+        try:
+            with open(FEED, encoding="utf-8") as f:
+                feed = json.load(f)
+            rows = feed.get("items") or feed.get("rows") or []
+        except Exception:
+            rows = []
+    for r in rows or []:
+        w = r.get("when") or when(r.get("published_at") or "")
+        if r.get("slug") and w:
+            feed_when[r["slug"]] = w
+    urls = []
+    for slug in sorted(os.listdir(OUTDIR)):
+        d = os.path.join(OUTDIR, slug)
+        idx = os.path.join(d, "index.html")
+        if not os.path.isdir(d) or not os.path.exists(idx):
+            continue
+        # _noindex_page's rule, applied here too: a page taken out of the index leaves the map.
+        try:
+            with open(idx, encoding="utf-8") as _f:
+                if 'content="noindex' in _f.read(4000):
+                    continue
+        except Exception:
+            pass
+        stamp = feed_when.get(slug) or _git_date(slug)
+        urls.append("<url><loc>%s</loc>%s</url>"
+                    % (encode_url(SITE + slug + "/"),
+                       ("<lastmod>%s</lastmod>" % esc(stamp)) if stamp else ""))
+    with open(os.path.join(OUTDIR, "sitemap.xml"), "w", encoding="utf-8") as f:
+        f.write('<?xml version="1.0" encoding="UTF-8"?>\n'
+                '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'
+                '<url><loc>%s</loc></url>%s</urlset>\n' % (encode_url(SITE), "".join(urls)))
+    print("trends-pages: sitemap lists %d pages, %d with lastmod"
+          % (len(urls), sum(1 for u in urls if "<lastmod>" in u)))
+    return len(urls)
 
 
 def main():
@@ -347,16 +458,18 @@ def main():
                 continue
             if 'content="noindex,follow' in _h:
                 continue
-            _new = _h.replace('<meta name="robots" content="index,follow',
-                              '<meta name="robots" content="noindex,follow', 1)
-            if _new == _h:
-                continue
-            open(_p, "w", encoding="utf-8").write(_new)
+            # main 28 Dec 10:42: noindex is written when a page is BORN thin, not when an old page
+            # is re-read. This sweep used to rewrite existing pages to noindex on every run, and a
+            # run without briefs took 86 good pages out of the index in half an hour. Nothing is
+            # deleted and nothing is re-labelled here now - the count is printed and left alone.
             _marked += 1
-            print("trends-pages: noindex %s (%s)" % (_name, "listing" if _deal else "no summary"))
+            print("trends-pages: على الديسك ورقيقة (مش هتتلمس) %s (%s)"
+                  % (_name, "listing" if _deal else "no summary"))
     if _marked:
-        print("trends-pages: %d cards left the index, none deleted" % _marked)
+        print("trends-pages: %d صفحة رقيقة على الديسك — من غير تعديل" % _marked)
     rows, made, skipped, queued = [], 0, 0, 0
+    skipped_thin = 0
+    noquote = 0
     for it in feed.get("items") or []:
         fr = it.get("freshness")
         if it.get("why_not") != "ready" or fr not in ("new", "followup"):
@@ -392,9 +505,14 @@ def main():
                 with open(_existing, encoding="utf-8") as _f:
                     _have = _f.read()
                 if _want != _have:
-                    with open(_existing, "w", encoding="utf-8") as _f:
-                        _f.write(_want)
-                    print("trends-pages: rewrote %s to the current template" % slug)
+                    _why = _thinner(_have, _want)
+                    if _why:
+                        skipped_thin += 1
+                        print("trends-pages: تخطّي %s — %s" % (slug, _why))
+                    else:
+                        with open(_existing, "w", encoding="utf-8") as _f:
+                            _f.write(_want)
+                        print("trends-pages: rewrote %s to the current template" % slug)
             except Exception as _e:
                 print("trends-pages: rewrite failed for %s (%s)" % (slug, _e))
             # A page can exist without a card: gen.py writes pages for the same rows from the same
@@ -407,9 +525,17 @@ def main():
                 except Exception as e:
                     print("trends-pages: card failed for %s (%s)" % (slug, e))
             continue
+        # main 28 Dec 10:46: a page with no quote and no brief has no body, and a page with no body
+        # is a headline with a URL. It does not get published at all - the rule is applied when the
+        # page would be born, so the section never fills with cards that have to be un-indexed later.
+        _brief = briefs.get(str(it.get("topic_id")))
+        if not ((_brief or {}).get("paragraphs") or (it.get("quote") or "").strip()):
+            noquote += 1
+            print("trends-pages: من غير اقتباس — مش هتتنشر %s" % slug)
+            continue
         os.makedirs(d, exist_ok=True)
         with open(os.path.join(d, "index.html"), "w", encoding="utf-8") as f:
-            f.write(page_html(it, briefs.get(str(it.get("topic_id"))), rows))
+            f.write(page_html(it, _brief, rows))
         # A listing gets its page and leaves the index; it is not dropped, because a 404 is a broken
         # link and a 200 with noindex is a correction.
         if is_deal(it.get("title_ar")):
@@ -423,23 +549,46 @@ def main():
             except Exception as e:
                 print("trends-pages: card failed for %s (%s)" % (slug, e))
         made += 1
-    if rows:
+    # 2026-12-28 (main 10:46): the section index is generated from the pages on disk, not
+    # from the rows of this run. A feed row goes stale in twenty minutes and the index
+    # shrank with it - down to one link while 171 card pages existed - and the links a
+    # repair job added were wiped on the next publish. write_sitemap already reads the
+    # disk; this is the same rule for the index.
+    disk_rows = []
+    if os.path.isdir(OUTDIR):
+        for _name in sorted(os.listdir(OUTDIR)):
+            _p = os.path.join(OUTDIR, _name, "index.html")
+            if not os.path.isfile(_p):
+                continue
+            try:
+                _h = open(_p, encoding="utf-8").read(4000)
+            except Exception:
+                continue
+            _t = re.search(r"<title>(.*?)</title>", _h, re.S)
+            _ti = re.sub(r"\s*[|\u00b7]\s*.*$", "", _t.group(1)).strip() if _t else _name
+            disk_rows.append({"slug": _name, "title": _ti, "when": _git_date(_name)})
+    if disk_rows:
         os.makedirs(OUTDIR, exist_ok=True)
         with open(os.path.join(OUTDIR, "index.html"), "w", encoding="utf-8") as f:
-            f.write(index_html(rows))
+            f.write(index_html(disk_rows))
         # The pages are worth nothing if nothing points at them: the site's own sitemap is contested
-        # (#871) and 34 of 3093 pages are indexed. This one is small, generated from the same list the
-        # pages are, and carries only addresses that exist right now.
-        def _has_article(r):
-            return os.path.exists(os.path.join(ROOT, "ala-ras-kol-daqiqa",
-                                               "trend-" + slugify(r), "index.html"))
-        urls = "".join("<url><loc>%s%s/</loc><lastmod>%s</lastmod></url>"
-                       % (esc(SITE), esc(r["slug"]), esc(r["when"] or ""))
-                       for r in rows if _has_article(r))
-        with open(os.path.join(OUTDIR, "sitemap.xml"), "w", encoding="utf-8") as f:
-            f.write('<?xml version="1.0" encoding="UTF-8"?>\n'
-                    '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'
-                    '<url><loc>%s</loc></url>%s</urlset>\n' % (esc(SITE), urls))
+        # (#871) and 34 of 3093 pages are indexed.
+        write_sitemap(rows)
+    _rich = _thin_n = 0
+    if os.path.isdir(OUTDIR):
+        for _n in sorted(os.listdir(OUTDIR)):
+            _f = os.path.join(OUTDIR, _n, "index.html")
+            if not os.path.isfile(_f):
+                continue
+            try:
+                if _is_noindex(open(_f, encoding="utf-8").read()):
+                    _thin_n += 1
+                else:
+                    _rich += 1
+            except Exception:
+                pass
+    print("trends-pages: على الديسك %d غنية · %d رقيقة · تخطّي النسخة الأرقّ في التشغيل ده: %d · "
+          "من غير اقتباس ومتنشرتش: %d" % (_rich, _thin_n, skipped_thin, noquote))
     print("trends-pages: %d eligible rows, %d pages written, %d already there, "
           "%d single-source queued, cards %s -> %s"
           % (len(rows), made, skipped, queued, "on" if draw_card else "OFF (no pillow)",

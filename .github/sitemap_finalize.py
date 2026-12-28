@@ -14,9 +14,14 @@ arabic paths were raw, and dead urls sat in the map. Every rule now lives here a
   * index.html collapses to its directory, then dedupe and sort
 """
 import pathlib
+import re
 import urllib.parse
 
 HOST = 'https://msalah3003-blip.github.io'
+# 2026-12-27: a lastmod with a time component is a clock reading, not a page date.
+# 238 urls in one map shared 2026-12-27T19:26:37Z while their own files last changed
+# at other times. Only YYYY-MM-DD is published; anything else is dropped.
+DATE_ONLY = re.compile(r'^\d{4}-\d{2}-\d{2}$')
 DEAD_FILE = pathlib.Path(__file__).with_name('dead_sitemap_paths.txt')
 UNPUBLISHED = ('ala-ras-build/', '.github/', 'android/', 'ai-sehha/_src/', 'empire-app/node_modules/',
                'node_modules/', '_site/')
@@ -117,7 +122,7 @@ def write_xml(urls, out):
         items = sorted(urls.items())
         body = ''.join(
             '  <url><loc>%s</loc>%s</url>\n'
-            % (u, '<lastmod>%s</lastmod>' % lm if lm else '')
+            % (u, '<lastmod>%s</lastmod>' % lm if (lm and DATE_ONLY.match(lm)) else '')
             for u, lm in items)
         n = len(items)
     else:

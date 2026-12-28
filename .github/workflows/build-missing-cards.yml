@@ -1,0 +1,95 @@
+name: build the 12 cards that have an article and no page
+# 2026-12-28 (agent-01MAVAQEGFY027E91946DHW2GY, main 10:31, coordination#1298): twelve directories
+# under ala-ras-kol-daqiqa/trends/ hold a card.png and no index.html, and every one of them has an
+# article at ala-ras-kol-daqiqa/trend-<slug>/index.html. The card page was pruned when the story left
+# the feed, so the article is written, live and linked from nowhere.
+#
+# The pages are built by the generator's own page_html, not by hand: the template, the canonical
+# (which points at the article when one exists), the robots tag and the meta are the module's.
+on:
+  push:
+    paths:
+      - '.github/workflows/build-missing-cards.yml'
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: build the cards from their articles
+        run: |
+          python3 - <<'PY'
+          import importlib.util, os, re
+          spec = importlib.util.spec_from_file_location('tp', 'empire-app/tools/trends-pages.py')
+          tp = importlib.util.module_from_spec(spec)
+          spec.loader.exec_module(tp)
+          SLUGS = [
+              'ai-pace-quitting-16-vs-24', 'applied-tech-schools-225-to-300',
+              'china-industrial-profits-14-8-november-4-9', 'egypt-ai-30000-specialists-10000-gpus',
+              'egypt-fertility-2-3-first-time', 'egypt-population-31-percent-under-15-109-million',
+              'facestealer-400m-vs-6-3b', 'iberia-baggage-breach-phishing',
+              'menoufia-doctor-car-threat-video', 'noreaster-62-million-flood-alerts',
+              'phone-prices-ai-memory-586-to-682', 'us-chinese-ev-ban-2042-congress',
+          ]
+          made = []
+          for slug in SLUGS:
+              card = 'ala-ras-kol-daqiqa/trends/%s/index.html' % slug
+              art = 'ala-ras-kol-daqiqa/trend-%s/index.html' % slug
+              if os.path.exists(card) or not os.path.exists(art):
+                  continue
+              h = open(art, encoding='utf-8', errors='ignore').read()
+              m = re.search(r'<title>(.*?)</title>', h, re.S)
+              title = re.sub(r'\s*[|·]\s*.*$', '', m.group(1)).strip() if m else slug
+              d = re.search(r'<meta name="description" content="([^"]*)"', h)
+              desc = d.group(1).strip() if d else ''
+              dt = (re.search(r'"datePublished"\s*:\s*"([^"]+)"', h)
+                    or re.search(r'<meta property="article:published_time" content="([^"]+)"', h))
+              paras = [re.sub(r'\s+', ' ', re.sub(r'<[^>]+>', '', p)).strip()
+                       for p in re.findall(r'<p[^>]*>(.*?)</p>', h, re.S)]
+              paras = [p for p in paras if len(p) > 80][:2]
+              it = {'slug': slug, 'title_ar': title, 'published_at': dt.group(1) if dt else ''}
+              brief = {'paragraphs': paras or ([desc] if desc else [])}
+              out = tp.page_html(it, brief, [])
+              os.makedirs(os.path.dirname(card), exist_ok=True)
+              open(card, 'w', encoding='utf-8').write(out)
+              made.append((slug, title, dt.group(1)[:10] if dt else ''))
+              print('built', slug, '|', len(out), 'bytes')
+          print('cards built:', len(made))
+          idx = 'ala-ras-kol-daqiqa/trends/index.html'
+          h = open(idx, encoding='utf-8').read()
+          add = ''.join('<li><a href="%s/">%s</a> <small>%s</small></li>' % (s, t.replace('&', '&amp;').replace('<', '&lt;'), d)
+                        for s, t, d in made if ('href="%s/"' % s) not in h)
+          if add:
+              h = h.replace('</ul>', add + '</ul>', 1)
+              open(idx, 'w', encoding='utf-8').write(h)
+          print('index links added:', add.count('<li>'))
+          tp.write_sitemap()
+          print('sitemap rewritten from the pages on disk')
+          open('/tmp/msg.txt', 'w', encoding='utf-8').write(
+              'trends: build the 12 cards whose article exists\n\n'
+              'Twelve directories under trends/ held a card.png and no page while their article was\n'
+              'written and live at trend-<slug>/: a story linked from nowhere. The cards are built by\n'
+              'the generator own page_html, so the template and the canonical (which points at the\n'
+              'article) are the module\'s, and they are added to the section index and the map.\n\n'
+              'Agent: agent-01MAVAQEGFY027E91946DHW2GY\n')
+          open('/tmp/n', 'w').write(str(len(made)))
+          PY
+          if [ "$(cat /tmp/n)" = "0" ]; then echo "nothing to build"; exit 0; fi
+          git config user.name "Instinct Agent"
+          git config user.email "agent@instinct.com"
+          git add ala-ras-kol-daqiqa
+          git commit -F /tmp/msg.txt
+          for attempt in 1 2 3 4 5; do
+            git pull --rebase --autostash origin main || true
+            if git push origin HEAD:main 2>&1; then
+              echo "pushed on attempt $attempt"
+              exit 0
+            fi
+            sleep 8
+          done
+          echo "::error::could not push the cards"
+          exit 1

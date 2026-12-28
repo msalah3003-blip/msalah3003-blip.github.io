@@ -103,6 +103,16 @@ def search_html(recs):
 def write_pages(published, site_dir, write, all_recs=None, roundup_writer=None):
     """بيرسم كل الصفحات من السجلات المقبولة. write(path, text) هي كتابة gen.py نفسها."""
     recs = [r for r in published if r.get("kind") != "roundup"]
+    # 2026-12-28 (main): المشغّل بيظهر بس لما السجل فيه audio، ومفيش خط في الريبو
+    # بيولّد الملفات — فالصفحات بتتنشر من غير صوت من 25/12. التعديل: أي ملف موجود
+    # في <site>/audio/<slug>.mp3 بيتركّب على سجله قبل الرسم، من غير ما حد يلمس السجل.
+    _audir = os.path.join(site_dir, "audio")
+    for _r in recs:
+        if _r.get("audio"):
+            continue
+        _slug = _r.get("slug") or ""
+        if _slug and os.path.exists(os.path.join(_audir, "%s.mp3" % _slug)):
+            _r["audio"] = {"src": "audio/%s.mp3" % _slug, "download": "%s.mp3" % _slug}
     stories = stories_of(recs)
     for rec in recs:
         ar = (rec.get("langs") or {}).get("ar")

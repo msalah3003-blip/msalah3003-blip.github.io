@@ -1,0 +1,95 @@
+name: the section index is built from the pages on disk
+# 2026-12-28 (agent-01MAVAQEGFY027E91946DHW2GY, main 10:46, coordination#1298): index_html was fed
+# the rows of the current feed run, so the section index shrank to whatever the feed still carried -
+# measured today: one link while 171 card pages existed - and every link a repair job added was wiped
+# by the next publish twenty minutes later. write_sitemap was already written from the pages on disk;
+# this is the same rule for the index, and it is the rule main recorded: anything generated from a
+# source is generated from what is on disk, never from feed rows.
+on:
+  push:
+    paths:
+      - '.github/workflows/index-from-disk.yml'
+  workflow_dispatch:
+permissions:
+  contents: write
+  actions: write
+jobs:
+  patch:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: patch trends-pages.py
+        run: |
+          python3 - <<'PY'
+          import sys
+          p = 'empire-app/tools/trends-pages.py'
+          s = open(p, encoding='utf-8').read()
+          old = '\n'.join([
+              '    if rows:',
+              '        os.makedirs(OUTDIR, exist_ok=True)',
+              '        with open(os.path.join(OUTDIR, "index.html"), "w", encoding="utf-8") as f:',
+              '            f.write(index_html(rows))',
+              '',
+          ])
+          new = '\n'.join([
+              '    # 2026-12-28 (main 10:46): the section index is generated from the pages on disk, not',
+              '    # from the rows of this run. A feed row goes stale in twenty minutes and the index',
+              '    # shrank with it - down to one link while 171 card pages existed - and the links a',
+              '    # repair job added were wiped on the next publish. write_sitemap already reads the',
+              '    # disk; this is the same rule for the index.',
+              '    disk_rows = []',
+              '    if os.path.isdir(OUTDIR):',
+              '        for _name in sorted(os.listdir(OUTDIR)):',
+              '            _p = os.path.join(OUTDIR, _name, "index.html")',
+              '            if not os.path.isfile(_p):',
+              '                continue',
+              '            try:',
+              '                _h = open(_p, encoding="utf-8").read(4000)',
+              '            except Exception:',
+              '                continue',
+              '            _t = re.search(r"<title>(.*?)</title>", _h, re.S)',
+              '            _ti = re.sub(r"\\s*[|\\u00b7]\\s*.*$", "", _t.group(1)).strip() if _t else _name',
+              '            disk_rows.append({"slug": _name, "title": _ti, "when": _git_date(_name)})',
+              '    if disk_rows:',
+              '        os.makedirs(OUTDIR, exist_ok=True)',
+              '        with open(os.path.join(OUTDIR, "index.html"), "w", encoding="utf-8") as f:',
+              '            f.write(index_html(disk_rows))',
+              '',
+          ])
+          n = s.count(old)
+          print('index writer found:', n)
+          if n != 1:
+              sys.exit('expected exactly 1 index writer, found %d' % n)
+          open(p, 'w', encoding='utf-8').write(s.replace(old, new, 1))
+          open('/tmp/msg.txt', 'w', encoding='utf-8').write(
+              'trends: the section index is built from the pages on disk\n\n'
+              'index_html was fed the rows of the current feed run, so the index shrank to whatever\n'
+              'the feed still carried - one link while 171 card pages existed - and the links a\n'
+              'repair job added were wiped by the next publish. write_sitemap already reads the disk;\n'
+              'this is the same rule for the index.\n\n'
+              'Agent: agent-01MAVAQEGFY027E91946DHW2GY\n')
+          PY
+          python3 -c "import ast;ast.parse(open('empire-app/tools/trends-pages.py').read());print('syntax ok')"
+          git config user.name "Instinct Agent"
+          git config user.email "agent@instinct.com"
+          git add empire-app/tools/trends-pages.py
+          git commit -F /tmp/msg.txt
+          for attempt in 1 2 3 4 5; do
+            git pull --rebase --autostash origin main || true
+            if git push origin HEAD:main 2>&1; then
+              echo "pushed on attempt $attempt"
+              break
+            fi
+            sleep 8
+          done
+      - name: ask for a deploy, because this push starts nothing
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          code=$(curl -sS -o /tmp/out.txt -w '%{http_code}' -X POST \
+            -H "Authorization: Bearer $GH_TOKEN" -H "Accept: application/vnd.github+json" \
+            "$GITHUB_API_URL/repos/$GITHUB_REPOSITORY/actions/workflows/pages.yml/dispatches" -d '{"ref":"main"}')
+          echo "pages dispatch answered $code"
+          cat /tmp/out.txt

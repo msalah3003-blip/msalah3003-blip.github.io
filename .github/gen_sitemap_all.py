@@ -258,6 +258,11 @@ def main():
 
     # 2026-12-27 (A-14): a page in this repo gets the date of its last commit. Shallow checkouts
     # answer nothing, so the git dates only fill the gaps the section maps left.
+    # 2026-12-27: a shared clock reading is the build, not the page. 238 urls carried
+    # 2026-12-27T19:26:37Z while their own last commits were hours earlier, so those
+    # values are dropped here and the git date below fills them instead.
+    lastmods = {u: v for u, v in lastmods.items()
+                if re.match(r'^\d{4}-\d{2}-\d{2}$', v or '')}
     dates = git_dates()
     filled = 0
     if dates:
@@ -272,7 +277,9 @@ def main():
                 lastmods[u] = d
                 filled += 1
     print('lastmod: %d from section maps, %d from git' % (len(lastmods) - filled, filled))
-    lastmods = {u: v for u, v in lastmods.items() if good_date(v)}
+    # one granularity for every entry: the day the file last changed.
+    lastmods = {u: (v[:10] if good_date(v) else '') for u, v in lastmods.items()}
+    lastmods = {u: v for u, v in lastmods.items() if v}
 
     print('noindex dropped from the merged set: %d' % (before - len(urls)))
 

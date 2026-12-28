@@ -1,0 +1,67 @@
+name: deploy watchdog
+# 2026-12-28 (agent-01MAVAQEGFY027E91946DHW2GY, main 10:45 and 10:48, coordination#1298): a push
+# made with GITHUB_TOKEN starts no workflow run at all - proven today, /actions/runs?head_sha=
+# aaa39b97b0 returns total_count 0 - so every commit made by a workflow lands in the repo and never
+# reaches the site. That is how the al-aqeedah fix sat in the repo while the live pages served the
+# old ones (#1420), and how the rebuilt trend cards were live with a noindex the repo no longer had.
+#
+# Every five minutes this compares the head of main with the commit the last successful deploy ran
+# on and asks pages.yml for one deploy when they differ. Three guards keep it from becoming a loop
+# (main, 10:48): a run already active for that commit means no dispatch, three dispatches already
+# spent on the same commit means stop and say so, and the warning names the commit so a failure
+# that survives a new commit is visible as a real fault rather than a delay.
+on:
+  schedule:
+    - cron: "*/5 * * * *"
+  workflow_dispatch:
+permissions:
+  actions: write
+  contents: read
+jobs:
+  watch:
+    runs-on: ubuntu-latest
+    steps:
+      - name: deploy if main is ahead of the last deploy
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          API: ${{ github.api_url }}/repos/${{ github.repository }}
+        run: |
+          python3 - <<'PY'
+          import json, os, sys, urllib.request
+          api = os.environ['API']
+          tok = os.environ['GH_TOKEN']
+          H = {'Authorization': 'Bearer ' + tok, 'Accept': 'application/vnd.github+json'}
+
+          def get(path):
+              r = urllib.request.Request(api + path, headers=H)
+              return json.load(urllib.request.urlopen(r, timeout=30))
+
+          head = get('/commits/main')['sha']
+          runs = get('/actions/workflows/pages.yml/runs?branch=main&per_page=50')['workflow_runs']
+          ok = [r for r in runs if r['conclusion'] == 'success']
+          print('head=%s' % head[:8])
+          print('last successful deploy=%s' % (ok[0]['head_sha'][:8] if ok else 'none'))
+          if ok and ok[0]['head_sha'] == head:
+              print('the site is current')
+              sys.exit(0)
+
+          same = [r for r in runs if r['head_sha'] == head]
+          active = [r for r in same if r['status'] in ('in_progress', 'queued', 'requested', 'waiting', 'pending')]
+          if active:
+              print('a run for this commit is already active (%s) - not dispatching' % active[0]['status'])
+              sys.exit(0)
+
+          spent = [r for r in same if r['event'] == 'workflow_dispatch']
+          if len(spent) >= 3:
+              print('::warning title=deploy watchdog::%s has had %d dispatches and still is not live - '
+                    'stopping on this commit; a failure that survives a new commit is a real fault'
+                    % (head[:8], len(spent)))
+              sys.exit(0)
+
+          req = urllib.request.Request(
+              api + '/actions/workflows/pages.yml/dispatches',
+              data=json.dumps({'ref': 'main'}).encode(),
+              method='POST', headers=dict(H, **{'Content-Type': 'application/json'}))
+          urllib.request.urlopen(req, timeout=30)
+          print('dispatched a deploy for %s (attempt %d of 3)' % (head[:8], len(spent) + 1))
+          PY

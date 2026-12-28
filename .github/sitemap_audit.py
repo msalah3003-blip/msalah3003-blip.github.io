@@ -1,18 +1,37 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""Fetch every loc in the map and record the ones that do not exist.
+"""Fetch every loc in the map and record the ones that must not be in it.
 
 main, 2026-12-26 23:10: a sitemap google cannot trust is the door shut. The map merged section
 sitemaps verbatim, so dead urls sat in it. This runs in the daily job (not on every deploy - the
-site deploys about 1500 times a day), writes .github/dead_sitemap_paths.txt, and
-sitemap_finalize.py drops those paths on the next build.
+site deploys about 1500 times a day) and writes the lists sitemap_finalize.py applies on the next
+build.
 
-Only 404 and 410 mean the page does not exist. A 403, a 429, a 5xx or a connection error is
-"we could not tell", and a loc is never dropped on a could-not-tell - a rate-limited audit must
-not empty the map.
+2026-12-28 (agent-01MAVAQEGFY027E91946DHW2GY, coordination#1298): the audit read the map in the
+checkout, but the file google is given is written again at every deploy - sitemap_include_generated
+unions the staged tree into it - so the two are not the same file, and a bad loc that only the
+deploy step adds was never audited. That is how /molakhas/all.html stayed 404 inside the published
+map, and how three noindex oneworld pages came back through their own section map. Audit both: the
+file in the checkout and the served map, over the union of their locs.
 
-Usage:  python3 .github/sitemap_audit.py sitemap-all.xml [--workers 8]
-Exit 1 if the file has no locs at all (a broken audit must not look like a clean one).
+Three outcomes, three places:
+  * dead     404/410, a redirect, or the page's own header says noindex -> dead_sitemap_paths.txt
+  * alias    the page's canonical points at another page that answers 200 and is indexable
+             -> canonical_elsewhere.txt. REPORT ONLY: it is printed by name and decided one at a
+             time, because a canonical on another path is sometimes the right answer
+  * broken   the canonical points at a page that is noindex or dead: the page itself is the one
+             google should index, so it stays in the map and is printed for a human to fix
+
+Only 404 and 410 are dead. A 403, a 429, a 5xx or a connection error is "we could not tell", and
+nothing is dropped on a could-not-tell - a rate-limited audit must not empty the map.
+
+RULE (main, 2026-12-28 09:22): the map in the repo is not the map google is given - the deploy
+step writes it again. So the check always reads the served map as well, and both over the union of
+their locs. A check that reads only the checkout audits a file nobody fetches.
+
+Usage:  python3 .github/sitemap_audit.py [source ...] [--workers 8]
+        a source is a local xml path or an http url; with none, the served map is used.
+Exit 1 if the sources hold no locs at all (a broken audit must not look like a clean one).
 """
 import concurrent.futures as cf
 import re
@@ -21,65 +40,152 @@ import urllib.error
 import urllib.request
 from pathlib import Path
 
-HOST = 'https://msalah3003-blip.github.io'
+sys.path.insert(0, str(Path(__file__).parent))
+import sitemap_finalize as fin  # noqa: E402
+
+HOST = fin.HOST
 UA = {'User-Agent': 'Mozilla/5.0 (compatible; Googlebot/2.1; +http://www.google.com/bot.html)'}
 LOC = re.compile(r'<loc>\s*([^<\s]+)\s*</loc>')
-OUT = Path(__file__).with_name('dead_sitemap_paths.txt')
-
-
 NOINDEX = re.compile(r'<meta[^>]+name=["\']robots["\'][^>]+content=["\'][^"\']*noindex', re.I)
+CANON = re.compile(r'<link[^>]+rel=["\']?canonical["\']?[^>]*>', re.I)
+HREF = re.compile(r'href\s*=\s*["\']([^"\']+)["\']', re.I)
+READ = 200_000
+OUT = Path(__file__).with_name('dead_sitemap_paths.txt')
+ALIAS_OUT = Path(__file__).with_name('canonical_elsewhere.txt')
 
 
-def status(url):
-    """Return (verdict, why). verdict is 'ok', 'dead' or 'unknown'.
+# main, 2026-12-28 09:30 and 09:31: these are the aliases he approved one by one, after the audit
+# named them and the pages were measured. A path lands here only by name and only with his word -
+# the audit never drops an alias on its own, because a canonical on another path is sometimes the
+# right answer. /brands/ and /petro/ are here because they are meta-refresh hops, not pages.
+REVIEWED_ALIASES = (
+    '/simple-science/Yrj7p1fONvA.html',
+    '/simple-science/xbJka8lSjv4.html',
+    '/simple-science/why-ocean-salty.html',
+    '/simple-science/tides-twice-a-day.html',
+    '/simple-science/why-two-tides-a-day.html',
+    '/simple-explainers/why-is-the-sea-salty.html',
+    '/simple-explainers/why-thunder-comes-after-lightning.html',
+    '/simple-explainers/reading-unfamiliar-physics-question.html',
+    '/sharh-bebasata/lightning-body.html',
+    '/oneworld-explained/8-disclaimer.html',
+    '/little-hearts-world/Nrva6A6kebU.html',
+    '/lisan/toefl.html',
+    '/brands/',
+    '/petro/',
+)
 
-    main 26/12 23:17: the map must hold only urls that answer 200 and are indexable. A page whose
-    own header says noindex while the map asks google to index it is a contradiction that costs
-    trust in the whole file, and a redirecting url is not the page the map promised either.
-    """
+def fetch(url, cap=READ):
     req = urllib.request.Request(url, headers=UA)
+    with urllib.request.urlopen(req, timeout=20) as r:
+        return r.status, r.geturl(), r.read(cap).decode('utf-8', 'ignore')
+
+
+def check(url):
+    """(verdict, why, canonical) for one loc. verdict is 'ok', 'dead' or 'unknown'."""
     try:
-        with urllib.request.urlopen(req, timeout=20) as r:
-            final = r.geturl()
-            code = r.status
-            body = r.read(20000).decode('utf-8', 'ignore')
+        code, final, body = fetch(url)
     except urllib.error.HTTPError as e:
-        if e.code in (404, 410):
-            return 'dead', str(e.code)
-        return 'unknown', str(e.code)
+        return ('dead' if e.code in (404, 410) else 'unknown'), str(e.code), None
     except Exception as exc:
-        return 'unknown', type(exc).__name__
+        return 'unknown', type(exc).__name__, None
     if code != 200:
-        return 'unknown', str(code)
+        return 'unknown', str(code), None
     if final.rstrip('/') != url.rstrip('/'):
-        return 'dead', 'redirect'
+        return 'dead', 'redirect', None
     if NOINDEX.search(body):
-        return 'dead', 'noindex'
-    return 'ok', ''
+        return 'dead', 'noindex', None
+    m = CANON.search(body)
+    canon = None
+    if m:
+        h = HREF.search(m.group(0))
+        if h:
+            canon = h.group(1).strip()
+    return 'ok', '', canon
+
+
+def locs_of(src):
+    if src.startswith('http'):
+        try:
+            return LOC.findall(fetch(src, cap=4_000_000)[2])
+        except Exception as exc:
+            print('::warning title=sitemap audit::could not read %s (%s)' % (src, exc))
+            return []
+    p = Path(src)
+    if not p.exists():
+        print('::warning title=sitemap audit::%s not found' % src)
+        return []
+    return LOC.findall(p.read_text(encoding='utf-8'))
+
+
+def short(u):
+    return u[len(HOST):] if u.startswith(HOST) else u
 
 
 def main():
-    src = sys.argv[1] if len(sys.argv) > 1 else 'sitemap-all.xml'
+    args = [a for a in sys.argv[1:] if not a.startswith('--')]
     workers = int(sys.argv[sys.argv.index('--workers') + 1]) if '--workers' in sys.argv else 8
-    locs = LOC.findall(Path(src).read_text(encoding='utf-8'))
+    sources = args or ['sitemap-all.xml']
+    if HOST + '/sitemap-all.xml' not in sources:
+        sources.append(HOST + '/sitemap-all.xml')
+    locs = []
+    for s in sources:
+        got = locs_of(s)
+        print('audit source %s: %d locs' % (s, len(got)))
+        locs += got
+    locs = sorted(set(locs))
     if not locs:
-        print('::error title=sitemap audit::no locs in %s' % src)
+        print('::error title=sitemap audit::no locs in %s' % ' '.join(sources))
         return 1
-    dead, unknown = [], 0
-    reasons = {}
+
+    dead, unknown, reasons, aliases = [], 0, {}, []
     with cf.ThreadPoolExecutor(max_workers=workers) as ex:
-        for u, (verdict, why) in zip(locs, ex.map(status, locs)):
-            if verdict == 'dead':
-                dead.append(u[len(HOST):] if u.startswith(HOST) else u)
-                reasons[why] = reasons.get(why, 0) + 1
-            elif verdict == 'unknown':
-                unknown += 1
-    dead = sorted(set(dead))
+        results = list(ex.map(check, locs))
+    for u, (verdict, why, canon) in zip(locs, results):
+        if verdict == 'dead':
+            dead.append(short(u))
+            reasons[why] = reasons.get(why, 0) + 1
+        elif verdict == 'unknown':
+            unknown += 1
+        elif canon:
+            target = fin.normalize(canon)
+            if target != fin.normalize(u):
+                aliases.append((u, target))
+
+    # A canonical that points at a page which is noindex or dead is this page's own bug: the page
+    # is the one google should index, so it stays in the map and is printed instead of dropped.
+    keep_alias, broken = [], []
+    if aliases:
+        targets = sorted({t for _u, t in aliases})
+        with cf.ThreadPoolExecutor(max_workers=workers) as ex:
+            verdicts = dict(zip(targets, ex.map(check, targets)))
+        for u, t in aliases:
+            verdict, why, _c = verdicts.get(t, ('unknown', '', None))
+            if verdict == 'ok':
+                keep_alias.append(short(u))
+            else:
+                broken.append('%s -> %s (%s %s)' % (short(u), short(t), verdict, why))
+
+    # only the paths main approved leave the map as aliases; the rest stay and stay visible
+    dead = sorted(set(dead) | {a for a in keep_alias if a in REVIEWED_ALIASES})
+    keep_alias = [a for a in keep_alias if a not in REVIEWED_ALIASES]
     OUT.write_text('# written by .github/sitemap_audit.py - urls that are gone, noindex or a redirect\n'
                    '# %d locs, %d could-not-tell (kept), reasons %s\n' % (len(locs), unknown, reasons)
                    + ''.join(p + '\n' for p in dead), encoding='utf-8')
-    print('sitemap audit: %d locs, %d removed %s, %d could-not-tell'
-          % (len(locs), len(dead), reasons, unknown))
+    # An alias is reported, not dropped (main, 2026-12-28 09:22): a page whose canonical points at
+    # another path can be right - a print copy, a section root - and can be wrong. The list is
+    # written out by name and decided one at a time; nothing here changes the map.
+    keep_alias = sorted(set(keep_alias))
+    ALIAS_OUT.write_text('# written by .github/sitemap_audit.py - pages whose canonical points at another\n'
+                         '# page that answers 200 and is indexable. REPORT ONLY: nothing drops these.\n'
+                         '# %d locs, %d aliases\n' % (len(locs), len(keep_alias))
+                         + ''.join(p + '\n' for p in keep_alias), encoding='utf-8')
+    for a in keep_alias:
+        print('  alias, report only (not approved): %s' % a)
+    print('sitemap audit: %d locs, %d dropped %s, %d aliases, %d broken canonical, %d could-not-tell'
+          % (len(locs), len(dead), reasons, len(keep_alias), len(broken), unknown))
+    for b in broken:
+        print('  needs a content fix, kept in the map: %s' % b)
     return 0
 
 
